@@ -168,7 +168,7 @@ func (t Type) NaturalSize() int {
 		return 4
 	case KindLong, KindULong, KindLongLong, KindULongLong, KindDouble, KindId, KindClass, KindSEL, KindPointer, KindBlock:
 		return 8
-	case KindBitfield:
+	case KindBitfield, KindUnknown:
 		return -1
 	case KindArray:
 		if t.Elem != nil {
