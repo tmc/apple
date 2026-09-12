@@ -162,26 +162,33 @@ func BestMatch(observations []TextObservation, needle string, opts SearchOptions
 }
 
 func (s *Service) recognizeTextInData(data foundation.INSData, width, height int) ([]TextObservation, error) {
+	results, err := s.recognizeAtLevel(data, vision.VNRequestTextRecognitionLevelAccurate, width, height)
+	if err != nil {
+		// Retry with fresh objects so the failed attempt's cached state
+		// cannot carry into the fast recognizer.
+		results, err = s.recognizeAtLevel(data, vision.VNRequestTextRecognitionLevelFast, width, height)
+	}
+	return results, err
+}
+
+// recognizeAtLevel performs a single recognition at the given level using a
+// fresh handler and request, then releases both. Callers wrap it in an
+// autorelease pool so intermediate Vision objects are drained per request.
+func (s *Service) recognizeAtLevel(data foundation.INSData, level vision.VNRequestTextRecognitionLevel, width, height int) ([]TextObservation, error) {
 	handler := vision.NewImageRequestHandlerWithDataOptions(foundation.NSDataFromID(data.GetID()), nil)
 	defer handler.Release()
 
 	request := vision.NewVNRecognizeTextRequest()
 	defer request.Release()
-	request.SetRecognitionLevel(vision.VNRequestTextRecognitionLevelAccurate)
+	request.SetRecognitionLevel(level)
 	request.SetUsesLanguageCorrection(true)
+	if level == vision.VNRequestTextRecognitionLevelFast {
+		request.SetMinimumTextHeight(0)
+	}
 
 	ok, err := handler.PerformRequestsError([]vision.VNRequest{
 		vision.VNRequestFromID(request.ID),
 	})
-	if err != nil || !ok {
-		// The accurate recognizer can fail after repeated requests on macOS 27.
-		// Retry with the fast recognizer, which uses a different model.
-		request.SetRecognitionLevel(vision.VNRequestTextRecognitionLevelFast)
-		request.SetMinimumTextHeight(0)
-		ok, err = handler.PerformRequestsError([]vision.VNRequest{
-			vision.VNRequestFromID(request.ID),
-		})
-	}
 	if err != nil {
 		return nil, fmt.Errorf("perform requests: %w", err)
 	}
