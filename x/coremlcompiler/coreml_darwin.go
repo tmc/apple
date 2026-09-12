@@ -3,8 +3,14 @@
 package coremlcompiler
 
 import (
+	"bytes"
 	"context"
+	"errors"
 	"fmt"
+	"io/fs"
+	"os"
+	"path/filepath"
+	"text/scanner"
 	"unsafe"
 
 	"github.com/tmc/apple/coreml"
@@ -31,12 +37,60 @@ type CoreMLModel struct {
 // LoadCoreMLModel loads a compiled .mlmodelc from disk using
 // [MLModel modelWithContentsOfURL:error:].
 func LoadCoreMLModel(modelcPath string) (*CoreMLModel, error) {
+	if err := checkLoadable(modelcPath); err != nil {
+		return nil, fmt.Errorf("coreml: load model: %w", err)
+	}
 	url := foundation.NewURLFileURLWithPath(modelcPath)
 	model, err := coreml.NewModelWithContentsOfURLError(url)
 	if err != nil {
 		return nil, fmt.Errorf("coreml: load model: %w", err)
 	}
 	return &CoreMLModel{model: model}, nil
+}
+
+// checkLoadable screens the compiled MIL for the measured macOS 27 crash:
+// constexpr_affine_dequantize with parameters in its input list. This older
+// operation takes attributes even in an iOS18 program; newer constexpr
+// operations can legitimately take inputs.
+func checkLoadable(modelcPath string) error {
+	mil, err := os.ReadFile(filepath.Join(modelcPath, "model.mil"))
+	if errors.Is(err, fs.ErrNotExist) {
+		// Neural-network bundles need not contain a MIL architecture file.
+		return nil
+	}
+	if err != nil {
+		return fmt.Errorf("read model.mil: %w", err)
+	}
+	// Tokenize to avoid matching operation spellings in strings or comments.
+	// This is a check for one unsupported construct, not MIL validation.
+	var s scanner.Scanner
+	s.Init(bytes.NewReader(mil))
+	s.Mode = scanner.ScanIdents | scanner.ScanStrings | scanner.ScanComments | scanner.SkipComments
+	var scanErr error
+	s.Error = func(s *scanner.Scanner, msg string) {
+		if scanErr == nil {
+			scanErr = fmt.Errorf("scan model.mil at %s: %s", s.Position, msg)
+		}
+	}
+	state := 0
+	for tok := s.Scan(); tok != scanner.EOF; tok = s.Scan() {
+		switch {
+		case tok == '=':
+			state = 1
+		case state == 1 && tok == scanner.Ident && s.TokenText() == "constexpr_affine_dequantize":
+			state = 2
+		case state == 2 && tok == '(':
+			state = 3
+		case state == 3:
+			if tok != ')' {
+				return fmt.Errorf("constexpr_affine_dequantize takes attributes, not runtime inputs")
+			}
+			state = 0
+		default:
+			state = 0
+		}
+	}
+	return scanErr
 }
 
 // Predict runs inference with the given named inputs and returns the
