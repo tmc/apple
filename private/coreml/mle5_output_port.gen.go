@@ -121,7 +121,7 @@ type IMLE5OutputPort interface {
 	DebugDescription() string
 	Description() string
 	Hash() uint64
-	Superclass() objectivec.Class
+	Superclass() objc.Class
 }
 
 // Init initializes the instance.
@@ -143,7 +143,7 @@ func NewMLE5OutputPort() MLE5OutputPort {
 	return rv
 }
 
-func NewE5OutputPortWithPortHandleNameFeatureDescription(handle E5rtIOPortRef, name objectivec.IObject, description objectivec.IObject) MLE5OutputPort {
+func NewMLE5OutputPortWithPortHandleNameFeatureDescription(handle E5rtIOPortRef, name objectivec.IObject, description objectivec.IObject) MLE5OutputPort {
 	instance := getMLE5OutputPortClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithPortHandle:name:featureDescription:"), handle, name, description)
 	return MLE5OutputPortFromID(rv)
@@ -225,7 +225,7 @@ func (m MLE5OutputPort) PortHandle() E5rtIOPortRef {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("portHandle"))
 	return E5rtIOPortRef(rv)
 }
-func (m MLE5OutputPort) Superclass() objectivec.Class {
-	rv := objc.SendIfResponds[objectivec.Class](m.ID, objc.Sel("superclass"))
-	return objectivec.Class(rv)
+func (m MLE5OutputPort) Superclass() objc.Class {
+	rv := objc.SendIfResponds[objc.Class](m.ID, objc.Sel("superclass"))
+	return rv
 }

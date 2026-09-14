@@ -166,8 +166,8 @@ type ISLSXPCService interface {
 	SetNotifyQueue(value objectivec.Object)
 	ReinitConnection() bool
 	SendNSError(nSError objectivec.IObject)
-	SendXPCConnectionClosed() int
-	SendXPCDictionary(xPCDictionary objectivec.IObject) int
+	SendXPCConnectionClosed() int32
+	SendXPCDictionary(xPCDictionary objectivec.IObject) int32
 	SendXPCDictionarySync(sync objectivec.IObject) objectivec.IObject
 	SetClientErrorBlock(block VoidHandler)
 	SetClientNotificationBlock(block VoidHandler)
@@ -180,7 +180,7 @@ type ISLSXPCService interface {
 	DebugDescription() string
 	Description() string
 	Hash() uint64
-	Superclass() objectivec.Class
+	Superclass() objc.Class
 }
 
 // Init initializes the instance.
@@ -254,12 +254,12 @@ func (s SLSXPCService) ReinitConnection() bool {
 func (s SLSXPCService) SendNSError(nSError objectivec.IObject) {
 	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("sendNSError:"), nSError)
 }
-func (s SLSXPCService) SendXPCConnectionClosed() int {
-	rv := objc.SendIfResponds[int](s.ID, objc.Sel("sendXPCConnectionClosed"))
+func (s SLSXPCService) SendXPCConnectionClosed() int32 {
+	rv := objc.SendIfResponds[int32](s.ID, objc.Sel("sendXPCConnectionClosed"))
 	return rv
 }
-func (s SLSXPCService) SendXPCDictionary(xPCDictionary objectivec.IObject) int {
-	rv := objc.SendIfResponds[int](s.ID, objc.Sel("sendXPCDictionary:"), xPCDictionary)
+func (s SLSXPCService) SendXPCDictionary(xPCDictionary objectivec.IObject) int32 {
+	rv := objc.SendIfResponds[int32](s.ID, objc.Sel("sendXPCDictionary:"), xPCDictionary)
 	return rv
 }
 func (s SLSXPCService) SendXPCDictionarySync(sync objectivec.IObject) objectivec.IObject {
@@ -361,9 +361,9 @@ func (s SLSXPCService) SetTarget() bool {
 func (s SLSXPCService) SetSetTarget(value bool) {
 	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setSetTarget:"), value)
 }
-func (s SLSXPCService) Superclass() objectivec.Class {
-	rv := objc.SendIfResponds[objectivec.Class](s.ID, objc.Sel("superclass"))
-	return objectivec.Class(rv)
+func (s SLSXPCService) Superclass() objc.Class {
+	rv := objc.SendIfResponds[objc.Class](s.ID, objc.Sel("superclass"))
+	return rv
 }
 
 // CreateNoSenderRecvPairWithQueueErrorHandlerEventHandlerSync is a synchronous wrapper around [SLSXPCService.CreateNoSenderRecvPairWithQueueErrorHandlerEventHandler].

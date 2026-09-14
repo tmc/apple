@@ -74,8 +74,8 @@ type IFileLocalXPC interface {
 	// Topic: Methods
 
 	InitWithBackend(backend unsafe.Pointer) FileLocalXPC
-	InitWithFileDescriptorWritableLocked(descriptor int, writable bool, locked bool) FileLocalXPC
-	InitWithURLFileOpenFlags(url foundation.NSURL, flags int) FileLocalXPC
+	InitWithFileDescriptorWritableLocked(descriptor int32, writable bool, locked bool) FileLocalXPC
+	InitWithURLFileOpenFlags(url foundation.NSURL, flags int32) FileLocalXPC
 }
 
 // Init initializes the instance.
@@ -109,13 +109,13 @@ func NewFileLocalXPCWithCoder(coder objectivec.IObject) FileLocalXPC {
 	return FileLocalXPCFromID(rv)
 }
 
-func NewFileLocalXPCWithFileDescriptorWritableLocked(descriptor int, writable bool, locked bool) FileLocalXPC {
+func NewFileLocalXPCWithFileDescriptorWritableLocked(descriptor int32, writable bool, locked bool) FileLocalXPC {
 	instance := getFileLocalXPCClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithFileDescriptor:writable:locked:"), descriptor, writable, locked)
 	return FileLocalXPCFromID(rv)
 }
 
-func NewFileLocalXPCWithURLFileOpenFlags(url foundation.NSURL, flags int) FileLocalXPC {
+func NewFileLocalXPCWithURLFileOpenFlags(url foundation.NSURL, flags int32) FileLocalXPC {
 	instance := getFileLocalXPCClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithURL:fileOpenFlags:"), url, flags)
 	return FileLocalXPCFromID(rv)
@@ -125,11 +125,11 @@ func (f FileLocalXPC) InitWithBackend(backend unsafe.Pointer) FileLocalXPC {
 	rv := objc.SendIfResponds[FileLocalXPC](f.ID, objc.Sel("initWithBackend:"), backend)
 	return rv
 }
-func (f FileLocalXPC) InitWithFileDescriptorWritableLocked(descriptor int, writable bool, locked bool) FileLocalXPC {
+func (f FileLocalXPC) InitWithFileDescriptorWritableLocked(descriptor int32, writable bool, locked bool) FileLocalXPC {
 	rv := objc.SendIfResponds[FileLocalXPC](f.ID, objc.Sel("initWithFileDescriptor:writable:locked:"), descriptor, writable, locked)
 	return rv
 }
-func (f FileLocalXPC) InitWithURLFileOpenFlags(url foundation.NSURL, flags int) FileLocalXPC {
+func (f FileLocalXPC) InitWithURLFileOpenFlags(url foundation.NSURL, flags int32) FileLocalXPC {
 	rv := objc.SendIfResponds[FileLocalXPC](f.ID, objc.Sel("initWithURL:fileOpenFlags:"), url, flags)
 	return rv
 }

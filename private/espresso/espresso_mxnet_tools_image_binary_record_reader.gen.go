@@ -143,7 +143,7 @@ func NewEspressoMxnetToolsImageBinaryRecordReader() EspressoMxnetToolsImageBinar
 	return rv
 }
 
-func NewEspresso_mxnetTools_ImageBinaryRecordReaderWithRecFileError(file objectivec.IObject) (EspressoMxnetToolsImageBinaryRecordReader, error) {
+func NewEspressoMxnetToolsImageBinaryRecordReaderWithRecFileError(file objectivec.IObject) (EspressoMxnetToolsImageBinaryRecordReader, error) {
 	var errorPtr objc.ID
 	instance := getEspressoMxnetToolsImageBinaryRecordReaderClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithRecFile:error:"), file, unsafe.Pointer(&errorPtr))

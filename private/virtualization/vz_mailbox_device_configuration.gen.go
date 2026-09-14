@@ -94,7 +94,7 @@ type IVZMailboxDeviceConfiguration interface {
 	DebugDescription() string
 	Description() string
 	Hash() uint64
-	Superclass() objectivec.Class
+	Superclass() objc.Class
 }
 
 // Init initializes the instance.
@@ -170,7 +170,7 @@ func (v VZMailboxDeviceConfiguration) Hash() uint64 {
 	rv := objc.SendIfResponds[uint64](v.ID, objc.Sel("hash"))
 	return rv
 }
-func (v VZMailboxDeviceConfiguration) Superclass() objectivec.Class {
-	rv := objc.SendIfResponds[objectivec.Class](v.ID, objc.Sel("superclass"))
-	return objectivec.Class(rv)
+func (v VZMailboxDeviceConfiguration) Superclass() objc.Class {
+	rv := objc.SendIfResponds[objc.Class](v.ID, objc.Sel("superclass"))
+	return rv
 }

@@ -86,11 +86,11 @@ type IGTShaderProfilerMCABinary interface {
 
 	// Topic: Methods
 
-	AllocatedGPRCount() int
+	AllocatedGPRCount() int32
 	GenerateAGX2Assembly() objectivec.IObject
 	GenerateAPSAssembly() objectivec.IObject
 	GenerateAssemblyContent() objectivec.IObject
-	HighRegisterCount() int
+	HighRegisterCount() int32
 	ProgramType() uint32
 	UniqueIdentifier() uint64
 	InitWithAGX2BinaryProgramTypeUniqueIdentifier(aGX2Binary unsafe.Pointer, type_ uint32, identifier uint64) GTShaderProfilerMCABinary
@@ -160,12 +160,12 @@ func (g GTShaderProfilerMCABinary) InitWithMioBinaryProgramTypeUniqueIdentifier(
 	return rv
 }
 
-func (g GTShaderProfilerMCABinary) AllocatedGPRCount() int {
-	rv := objc.SendIfResponds[int](g.ID, objc.Sel("allocatedGPRCount"))
+func (g GTShaderProfilerMCABinary) AllocatedGPRCount() int32 {
+	rv := objc.SendIfResponds[int32](g.ID, objc.Sel("allocatedGPRCount"))
 	return rv
 }
-func (g GTShaderProfilerMCABinary) HighRegisterCount() int {
-	rv := objc.SendIfResponds[int](g.ID, objc.Sel("highRegisterCount"))
+func (g GTShaderProfilerMCABinary) HighRegisterCount() int32 {
+	rv := objc.SendIfResponds[int32](g.ID, objc.Sel("highRegisterCount"))
 	return rv
 }
 func (g GTShaderProfilerMCABinary) ProgramType() uint32 {

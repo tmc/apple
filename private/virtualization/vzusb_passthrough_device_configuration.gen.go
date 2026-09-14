@@ -98,7 +98,7 @@ type IVZUSBPassthroughDeviceConfiguration interface {
 	DebugDescription() string
 	Description() string
 	Hash() uint64
-	Superclass() objectivec.Class
+	Superclass() objc.Class
 }
 
 // Init initializes the instance.
@@ -159,9 +159,9 @@ func (v VZUSBPassthroughDeviceConfiguration) Signature() foundation.NSData {
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("signature"))
 	return foundation.NSDataFromID(objc.ID(rv))
 }
-func (v VZUSBPassthroughDeviceConfiguration) Superclass() objectivec.Class {
-	rv := objc.SendIfResponds[objectivec.Class](v.ID, objc.Sel("superclass"))
-	return objectivec.Class(rv)
+func (v VZUSBPassthroughDeviceConfiguration) Superclass() objc.Class {
+	rv := objc.SendIfResponds[objc.Class](v.ID, objc.Sel("superclass"))
+	return rv
 }
 func (v VZUSBPassthroughDeviceConfiguration) Uuid() foundation.NSUUID {
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("uuid"))

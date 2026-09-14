@@ -96,7 +96,7 @@ type IMLModelAssetResourceFactoryOnDiskImpl interface {
 	DebugDescription() string
 	Description() string
 	Hash() uint64
-	Superclass() objectivec.Class
+	Superclass() objc.Class
 }
 
 // Init initializes the instance.
@@ -118,7 +118,7 @@ func NewMLModelAssetResourceFactoryOnDiskImpl() MLModelAssetResourceFactoryOnDis
 	return rv
 }
 
-func NewModelAssetResourceFactoryOnDiskImplWithModelURLError(url foundation.NSURL) (MLModelAssetResourceFactoryOnDiskImpl, error) {
+func NewMLModelAssetResourceFactoryOnDiskImplWithModelURLError(url foundation.NSURL) (MLModelAssetResourceFactoryOnDiskImpl, error) {
 	var errorPtr objc.ID
 	instance := getMLModelAssetResourceFactoryOnDiskImplClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithModelURL:error:"), url, unsafe.Pointer(&errorPtr))
@@ -193,7 +193,7 @@ func (m MLModelAssetResourceFactoryOnDiskImpl) ModelURL() foundation.NSURL {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("modelURL"))
 	return foundation.NSURLFromID(objc.ID(rv))
 }
-func (m MLModelAssetResourceFactoryOnDiskImpl) Superclass() objectivec.Class {
-	rv := objc.SendIfResponds[objectivec.Class](m.ID, objc.Sel("superclass"))
-	return objectivec.Class(rv)
+func (m MLModelAssetResourceFactoryOnDiskImpl) Superclass() objc.Class {
+	rv := objc.SendIfResponds[objc.Class](m.ID, objc.Sel("superclass"))
+	return rv
 }

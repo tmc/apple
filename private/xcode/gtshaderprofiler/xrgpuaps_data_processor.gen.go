@@ -235,7 +235,7 @@ type IXRGPUAPSDataProcessor interface {
 	AddBufferAtRDESourceIndexRdeBufferIndexBufferLength(index uint32, index2 uint32, buffer string, length uint64)
 	AddBufferAtUSCIndexBuffer(uSCIndex uint32, buffer objectivec.IObject)
 	AddBufferAtUSCIndexBufferLength(uSCIndex uint32, buffer string, length uint64)
-	AddShaderMapDataVariant(data objectivec.IObject, variant int)
+	AddShaderMapDataVariant(data objectivec.IObject, variant int32)
 	AggregateAPSCounters(aPSCounters uint64) bool
 	AggregateRDESourceBuffer(buffer unsafe.Pointer) bool
 	AggregateShaders()
@@ -292,13 +292,13 @@ type IXRGPUAPSDataProcessor interface {
 	NumValidUSCs() uint32
 	ParseData() bool
 	ParseDataLengthUscIndex(data string, length uint64, index uint32) bool
-	PidFromKickTraceId(id uint32) int
+	PidFromKickTraceId(id uint32) int32
 	PulsePeriod() uint64
 	RdeDerivedCountersAtSourceIndex(index uint32) objectivec.IObject
 	RdeRawCounterNamesAtSourceIndex(index uint32) objectivec.IObject
 	SampleInterval() uint64
 	ShaderFromId(id uint32) objectivec.IObject
-	ShaderFromPCPidTimeUscIndex(pc uint64, pid int, time uint64, index uint32) objectivec.IObject
+	ShaderFromPCPidTimeUscIndex(pc uint64, pid int32, time uint64, index uint32) objectivec.IObject
 	TimestampRefToNsUscTimeIndexUscIndex(ns uint64, index uint64, index2 uint32) uint64
 	TimestampRefsToNsCountResultUscIndex(ns unsafe.Pointer, count uint64, result *uint64, index uint32)
 	InitWithGPUGenerationVariantRevConfigOptions(gPUGeneration uint32, variant uint32, rev uint32, config foundation.INSDictionary, options uint32) XRGPUAPSDataProcessor
@@ -422,7 +422,7 @@ func (x XRGPUAPSDataProcessor) AddBufferAtUSCIndexBuffer(uSCIndex uint32, buffer
 func (x XRGPUAPSDataProcessor) AddBufferAtUSCIndexBufferLength(uSCIndex uint32, buffer string, length uint64) {
 	objc.SendIfResponds[objc.ID](x.ID, objc.Sel("addBufferAtUSCIndex:buffer:length:"), uSCIndex, unsafe.Pointer(unsafe.StringData(buffer+"\x00")), length)
 }
-func (x XRGPUAPSDataProcessor) AddShaderMapDataVariant(data objectivec.IObject, variant int) {
+func (x XRGPUAPSDataProcessor) AddShaderMapDataVariant(data objectivec.IObject, variant int32) {
 	objc.SendIfResponds[objc.ID](x.ID, objc.Sel("addShaderMapData:variant:"), data, variant)
 }
 func (x XRGPUAPSDataProcessor) AggregateAPSCounters(aPSCounters uint64) bool {
@@ -596,8 +596,8 @@ func (x XRGPUAPSDataProcessor) ParseDataLengthUscIndex(data string, length uint6
 	rv := objc.SendIfResponds[bool](x.ID, objc.Sel("parseData:length:uscIndex:"), unsafe.Pointer(unsafe.StringData(data+"\x00")), length, index)
 	return rv
 }
-func (x XRGPUAPSDataProcessor) PidFromKickTraceId(id uint32) int {
-	rv := objc.SendIfResponds[int](x.ID, objc.Sel("pidFromKickTraceId:"), id)
+func (x XRGPUAPSDataProcessor) PidFromKickTraceId(id uint32) int32 {
+	rv := objc.SendIfResponds[int32](x.ID, objc.Sel("pidFromKickTraceId:"), id)
 	return rv
 }
 func (x XRGPUAPSDataProcessor) RdeDerivedCountersAtSourceIndex(index uint32) objectivec.IObject {
@@ -612,7 +612,7 @@ func (x XRGPUAPSDataProcessor) ShaderFromId(id uint32) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](x.ID, objc.Sel("shaderFromId:"), id)
 	return objectivec.Object{ID: rv}
 }
-func (x XRGPUAPSDataProcessor) ShaderFromPCPidTimeUscIndex(pc uint64, pid int, time uint64, index uint32) objectivec.IObject {
+func (x XRGPUAPSDataProcessor) ShaderFromPCPidTimeUscIndex(pc uint64, pid int32, time uint64, index uint32) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](x.ID, objc.Sel("shaderFromPC:pid:time:uscIndex:"), pc, pid, time, index)
 	return objectivec.Object{ID: rv}
 }

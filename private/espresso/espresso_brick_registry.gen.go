@@ -78,6 +78,6 @@ func NewEspressoBrickRegistry() EspressoBrickRegistry {
 	return rv
 }
 
-func (_EspressoBrickRegistryClass EspressoBrickRegistryClass) RegisterBrickClass(class objectivec.Class) {
+func (_EspressoBrickRegistryClass EspressoBrickRegistryClass) RegisterBrickClass(class objc.Class) {
 	objc.SendIfResponds[objc.ID](objc.ID(_EspressoBrickRegistryClass.class), objc.Sel("registerBrickClass:"), class)
 }

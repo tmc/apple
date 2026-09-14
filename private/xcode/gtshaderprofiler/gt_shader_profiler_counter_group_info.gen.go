@@ -88,7 +88,7 @@ type IGTShaderProfilerCounterGroupInfo interface {
 
 	// Topic: Methods
 
-	BasisCondition() int
+	BasisCondition() int32
 	BasisCounter() string
 	Counters() foundation.INSArray
 	DisplayStyle() uint64
@@ -96,7 +96,7 @@ type IGTShaderProfilerCounterGroupInfo interface {
 	Name() string
 	ResourceLink() uint64
 	SumCounterIndex() uint64
-	ValueRange() foundation.NSRange
+	ValueRange() foundation.Range
 	InitWithSpecParent(spec objectivec.IObject, parent objectivec.IObject) GTShaderProfilerCounterGroupInfo
 	Description() string
 }
@@ -136,8 +136,8 @@ func (_GTShaderProfilerCounterGroupInfoClass GTShaderProfilerCounterGroupInfoCla
 	return rv
 }
 
-func (g GTShaderProfilerCounterGroupInfo) BasisCondition() int {
-	rv := objc.SendIfResponds[int](g.ID, objc.Sel("basisCondition"))
+func (g GTShaderProfilerCounterGroupInfo) BasisCondition() int32 {
+	rv := objc.SendIfResponds[int32](g.ID, objc.Sel("basisCondition"))
 	return rv
 }
 func (g GTShaderProfilerCounterGroupInfo) BasisCounter() string {
@@ -172,7 +172,7 @@ func (g GTShaderProfilerCounterGroupInfo) SumCounterIndex() uint64 {
 	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("sumCounterIndex"))
 	return rv
 }
-func (g GTShaderProfilerCounterGroupInfo) ValueRange() foundation.NSRange {
+func (g GTShaderProfilerCounterGroupInfo) ValueRange() foundation.Range {
 	rv := objc.SendIfResponds[foundation.NSRange](g.ID, objc.Sel("valueRange"))
-	return foundation.NSRange(rv)
+	return foundation.Range(rv)
 }

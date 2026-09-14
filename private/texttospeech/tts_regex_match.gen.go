@@ -76,8 +76,8 @@ type ITTSRegexMatch interface {
 
 	CaptureGroups() foundation.INSArray
 	SetCaptureGroups(value foundation.INSArray)
-	Utf8Range() foundation.NSRange
-	SetUtf8Range(value foundation.NSRange)
+	Utf8Range() foundation.Range
+	SetUtf8Range(value foundation.Range)
 }
 
 // Init initializes the instance.
@@ -106,10 +106,10 @@ func (t TTSRegexMatch) CaptureGroups() foundation.INSArray {
 func (t TTSRegexMatch) SetCaptureGroups(value foundation.INSArray) {
 	objc.SendIfResponds[struct{}](t.ID, objc.Sel("setCaptureGroups:"), value)
 }
-func (t TTSRegexMatch) Utf8Range() foundation.NSRange {
+func (t TTSRegexMatch) Utf8Range() foundation.Range {
 	rv := objc.SendIfResponds[foundation.NSRange](t.ID, objc.Sel("utf8Range"))
-	return foundation.NSRange(rv)
+	return foundation.Range(rv)
 }
-func (t TTSRegexMatch) SetUtf8Range(value foundation.NSRange) {
+func (t TTSRegexMatch) SetUtf8Range(value foundation.Range) {
 	objc.SendIfResponds[struct{}](t.ID, objc.Sel("setUtf8Range:"), value)
 }

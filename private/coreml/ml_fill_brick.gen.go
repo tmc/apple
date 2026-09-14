@@ -101,7 +101,7 @@ type IMLFillBrick interface {
 	DebugDescription() string
 	Description() string
 	Hash() uint64
-	Superclass() objectivec.Class
+	Superclass() objc.Class
 }
 
 // Init initializes the instance.
@@ -123,7 +123,7 @@ func NewMLFillBrick() MLFillBrick {
 	return rv
 }
 
-func NewFillBrickWithParameters(parameters objectivec.IObject) MLFillBrick {
+func NewMLFillBrickWithParameters(parameters objectivec.IObject) MLFillBrick {
 	instance := getMLFillBrickClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithParameters:"), parameters)
 	return MLFillBrickFromID(rv)
@@ -173,7 +173,7 @@ func (m MLFillBrick) OutputShapes() foundation.INSArray {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("outputShapes"))
 	return foundation.NSArrayFromID(objc.ID(rv))
 }
-func (m MLFillBrick) Superclass() objectivec.Class {
-	rv := objc.SendIfResponds[objectivec.Class](m.ID, objc.Sel("superclass"))
-	return objectivec.Class(rv)
+func (m MLFillBrick) Superclass() objc.Class {
+	rv := objc.SendIfResponds[objc.Class](m.ID, objc.Sel("superclass"))
+	return rv
 }

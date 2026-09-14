@@ -137,7 +137,7 @@ type IGTAGX2ShaderProfilerEncoder interface {
 	DebugDescription() string
 	Description() string
 	Hash() uint64
-	Superclass() objectivec.Class
+	Superclass() objc.Class
 }
 
 // Init initializes the instance.
@@ -246,9 +246,9 @@ func (g GTAGX2ShaderProfilerEncoder) StoreTime() uint64 {
 func (g GTAGX2ShaderProfilerEncoder) SetStoreTime(value uint64) {
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setStoreTime:"), value)
 }
-func (g GTAGX2ShaderProfilerEncoder) Superclass() objectivec.Class {
-	rv := objc.SendIfResponds[objectivec.Class](g.ID, objc.Sel("superclass"))
-	return objectivec.Class(rv)
+func (g GTAGX2ShaderProfilerEncoder) Superclass() objc.Class {
+	rv := objc.SendIfResponds[objc.Class](g.ID, objc.Sel("superclass"))
+	return rv
 }
 func (g GTAGX2ShaderProfilerEncoder) TimingInfo() IGTShaderProfilerTimingInfo {
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("timingInfo"))

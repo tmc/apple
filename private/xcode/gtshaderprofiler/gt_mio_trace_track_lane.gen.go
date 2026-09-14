@@ -82,8 +82,8 @@ type IGTMioTraceTrackLane interface {
 	IndexCount() uint64
 	Indexes() unsafe.Pointer
 	IsEmpty() bool
-	LaneId() int
-	InitWithId(id int) GTMioTraceTrackLane
+	LaneId() int32
+	InitWithId(id int32) GTMioTraceTrackLane
 }
 
 // Init initializes the instance.
@@ -105,7 +105,7 @@ func NewGTMioTraceTrackLane() GTMioTraceTrackLane {
 	return rv
 }
 
-func NewGTMioTraceTrackLaneWithId(id int) GTMioTraceTrackLane {
+func NewGTMioTraceTrackLaneWithId(id int32) GTMioTraceTrackLane {
 	instance := getGTMioTraceTrackLaneClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithId:"), id)
 	return GTMioTraceTrackLaneFromID(rv)
@@ -118,7 +118,7 @@ func (g GTMioTraceTrackLane) IsEmpty() bool {
 	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("isEmpty"))
 	return rv
 }
-func (g GTMioTraceTrackLane) InitWithId(id int) GTMioTraceTrackLane {
+func (g GTMioTraceTrackLane) InitWithId(id int32) GTMioTraceTrackLane {
 	rv := objc.SendIfResponds[GTMioTraceTrackLane](g.ID, objc.Sel("initWithId:"), id)
 	return rv
 }
@@ -131,7 +131,7 @@ func (g GTMioTraceTrackLane) Indexes() unsafe.Pointer {
 	rv := objc.SendIfResponds[unsafe.Pointer](g.ID, objc.Sel("indexes"))
 	return rv
 }
-func (g GTMioTraceTrackLane) LaneId() int {
-	rv := objc.SendIfResponds[int](g.ID, objc.Sel("laneId"))
+func (g GTMioTraceTrackLane) LaneId() int32 {
+	rv := objc.SendIfResponds[int32](g.ID, objc.Sel("laneId"))
 	return rv
 }

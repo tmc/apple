@@ -56,12 +56,12 @@ type AvpTouchScreen struct {
 
 // Battery
 type Battery struct {
-	Field1 unsafe.Pointer
+	Field1 [4]uint64
 }
 
 // BifrostDevice
 type BifrostDevice struct {
-	Field1 unsafe.Pointer
+	Field1 [4]uint64
 	Field2 uint64
 }
 
@@ -78,7 +78,7 @@ type Breadcrumb struct {
 
 // Bridged
 type Bridged struct {
-	Field1 unsafe.Pointer
+	Field1 [3]uint64
 	Field2 bool
 }
 
@@ -88,11 +88,6 @@ type CGColorSpace struct {
 
 // CGContext
 type CGContext struct {
-}
-
-// Connection
-type Connection struct {
-	_object OpaqueIdRef
 }
 
 // Coprocessor
@@ -111,7 +106,7 @@ type Coprocessor struct {
 
 // CoprocessorMailbox
 type CoprocessorMailbox struct {
-	Field1 unsafe.Pointer
+	Field1 [3]uint64
 	Field2 [2]uint32
 }
 
@@ -119,7 +114,7 @@ type CoprocessorMailbox struct {
 type CpuEmulator struct {
 	Field1 int32
 	Field2 [2]uint32
-	Field3 unsafe.Pointer
+	Field3 [3]uint64
 	Field4 [2]uint64
 }
 
@@ -195,13 +190,13 @@ type Display struct {
 	Field2 uint64
 	Field3 int32
 	Field4 int32
-	Field5 unsafe.Pointer
+	Field5 [4]uint64
 	Field6 Uuid
 }
 
 // Element
 type Element struct {
-	Field1              unsafe.Pointer
+	Field1              [2]uint16
 	Bytes_written       uint32
 	Guest_read_buffers  GuestDescriptors
 	Guest_write_buffers GuestDescriptors
@@ -238,7 +233,7 @@ type GuestDescriptors struct {
 type Handle struct {
 	Field1 *byte
 	Field2 uint64
-	Field3 unsafe.Pointer
+	Field3 [3]uint64
 }
 
 // HostOnly
@@ -276,7 +271,7 @@ type LinearFramebuffer struct {
 // Linux
 type Linux struct {
 	Field1 FileDescriptor
-	Field2 unsafe.Pointer
+	Field2 [3]uint64
 	Field3 FileDescriptor
 }
 
@@ -298,7 +293,7 @@ type MacNeuralEngineAcceleratorDevice struct {
 
 // MacOs
 type MacOs struct {
-	Field1 unsafe.Pointer
+	Field1 [2]uint32
 }
 
 // MacTouchIDBiometricDevice
@@ -389,8 +384,8 @@ type PipePair struct {
 
 // PluginIdentifier
 type PluginIdentifier struct {
-	Field1 unsafe.Pointer
-	Field2 unsafe.Pointer
+	Field1 [3]uint64
+	Field2 [3]uint64
 }
 
 // PluginInstance
@@ -405,7 +400,7 @@ type PointingDeviceProperties struct {
 
 // PowerSourceDevice
 type PowerSourceDevice struct {
-	Field1 unsafe.Pointer
+	Field1 [5]uint64
 }
 
 // PropertyBag
@@ -426,7 +421,7 @@ type Segment struct {
 type SerialPort struct {
 	Field1 int32
 	Field2 [2]uint32
-	Field3 unsafe.Pointer
+	Field3 [6]uint32
 }
 
 // Server
@@ -523,7 +518,7 @@ type VariableStore struct {
 
 // VhostUser
 type VhostUser struct {
-	Field1 unsafe.Pointer
+	Field1 [3]uint64
 	Field2 int32
 	Field3 uint64
 	Field4 [2]uint8
@@ -549,7 +544,7 @@ type Vmnet struct {
 
 // VncAuthentication
 type VncAuthentication struct {
-	Password unsafe.Pointer
+	Password [3]uint64
 }
 
 // Wall
@@ -577,7 +572,7 @@ type XpcClient = XPCClient
 
 // XPCServer
 type XPCServer struct {
-	Field1 Connection
+	Field1 xpc.Connection
 }
 
 // XpcServer is a type alias for XPCServer for use in objc.Send[T] calls.
@@ -619,7 +614,7 @@ type Rep struct {
 
 // Repr
 type Repr struct {
-	Field1 unsafe.Pointer
+	Field1 [5]uint64
 	Field2 bool
 }
 
@@ -650,7 +645,7 @@ type Os_unfair_lock_s = OSUnfairLockS
 
 // Path
 type Path struct {
-	Field1 unsafe.Pointer
+	Field1 [3]uint64
 }
 
 // Sockaddr

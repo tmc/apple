@@ -102,7 +102,7 @@ func NewIOGPUMetalResourceStateCommandEncoder() IOGPUMetalResourceStateCommandEn
 	return rv
 }
 
-func NewGPUMetalResourceStateCommandEncoderWithCommandBuffer(buffer objectivec.IObject) IOGPUMetalResourceStateCommandEncoder {
+func NewIOGPUMetalResourceStateCommandEncoderWithCommandBuffer(buffer objectivec.IObject) IOGPUMetalResourceStateCommandEncoder {
 	instance := getIOGPUMetalResourceStateCommandEncoderClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCommandBuffer:"), buffer)
 	return IOGPUMetalResourceStateCommandEncoderFromID(rv)

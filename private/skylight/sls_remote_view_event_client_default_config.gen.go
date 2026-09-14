@@ -83,7 +83,7 @@ type ISLSRemoteViewEventClientDefaultConfig interface {
 	DebugDescription() string
 	Description() string
 	Hash() uint64
-	Superclass() objectivec.Class
+	Superclass() objc.Class
 }
 
 // Init initializes the instance.
@@ -126,7 +126,7 @@ func (s SLSRemoteViewEventClientDefaultConfig) Hash() uint64 {
 	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("hash"))
 	return rv
 }
-func (s SLSRemoteViewEventClientDefaultConfig) Superclass() objectivec.Class {
-	rv := objc.SendIfResponds[objectivec.Class](s.ID, objc.Sel("superclass"))
-	return objectivec.Class(rv)
+func (s SLSRemoteViewEventClientDefaultConfig) Superclass() objc.Class {
+	rv := objc.SendIfResponds[objc.Class](s.ID, objc.Sel("superclass"))
+	return rv
 }

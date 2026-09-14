@@ -86,7 +86,7 @@ type IMLCPUComputeDeviceRegistry interface {
 	DebugDescription() string
 	Description() string
 	Hash() uint64
-	Superclass() objectivec.Class
+	Superclass() objc.Class
 }
 
 // Init initializes the instance.
@@ -108,7 +108,7 @@ func NewMLCPUComputeDeviceRegistry() MLCPUComputeDeviceRegistry {
 	return rv
 }
 
-func NewCPUComputeDeviceRegistryWithCpuDevice(device objectivec.IObject) MLCPUComputeDeviceRegistry {
+func NewMLCPUComputeDeviceRegistryWithCpuDevice(device objectivec.IObject) MLCPUComputeDeviceRegistry {
 	instance := getMLCPUComputeDeviceRegistryClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCpuDevice:"), device)
 	return MLCPUComputeDeviceRegistryFromID(rv)
@@ -144,7 +144,7 @@ func (m MLCPUComputeDeviceRegistry) RegisteredComputeDevices() foundation.INSArr
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("registeredComputeDevices"))
 	return foundation.NSArrayFromID(objc.ID(rv))
 }
-func (m MLCPUComputeDeviceRegistry) Superclass() objectivec.Class {
-	rv := objc.SendIfResponds[objectivec.Class](m.ID, objc.Sel("superclass"))
-	return objectivec.Class(rv)
+func (m MLCPUComputeDeviceRegistry) Superclass() objc.Class {
+	rv := objc.SendIfResponds[objc.Class](m.ID, objc.Sel("superclass"))
+	return rv
 }

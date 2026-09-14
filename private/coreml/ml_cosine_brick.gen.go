@@ -101,7 +101,7 @@ type IMLCosineBrick interface {
 	DebugDescription() string
 	Description() string
 	Hash() uint64
-	Superclass() objectivec.Class
+	Superclass() objc.Class
 }
 
 // Init initializes the instance.
@@ -123,7 +123,7 @@ func NewMLCosineBrick() MLCosineBrick {
 	return rv
 }
 
-func NewCosineBrickWithParameters(parameters objectivec.IObject) MLCosineBrick {
+func NewMLCosineBrickWithParameters(parameters objectivec.IObject) MLCosineBrick {
 	instance := getMLCosineBrickClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithParameters:"), parameters)
 	return MLCosineBrickFromID(rv)
@@ -173,7 +173,7 @@ func (m MLCosineBrick) OutputShapes() foundation.INSArray {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("outputShapes"))
 	return foundation.NSArrayFromID(objc.ID(rv))
 }
-func (m MLCosineBrick) Superclass() objectivec.Class {
-	rv := objc.SendIfResponds[objectivec.Class](m.ID, objc.Sel("superclass"))
-	return objectivec.Class(rv)
+func (m MLCosineBrick) Superclass() objc.Class {
+	rv := objc.SendIfResponds[objc.Class](m.ID, objc.Sel("superclass"))
+	return rv
 }

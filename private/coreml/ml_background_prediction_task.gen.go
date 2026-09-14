@@ -105,15 +105,15 @@ func NewMLBackgroundPredictionTask() MLBackgroundPredictionTask {
 	return rv
 }
 
-func NewBackgroundPredictionTaskWithCoder(coder objectivec.IObject) MLBackgroundPredictionTask {
+func NewMLBackgroundPredictionTaskWithCoder(coder objectivec.IObject) MLBackgroundPredictionTask {
 	instance := getMLBackgroundPredictionTaskClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return MLBackgroundPredictionTaskFromID(rv)
 }
 
-func (_MLBackgroundPredictionTaskClass MLBackgroundPredictionTaskClass) TaskRunnerClass() objectivec.Class {
-	rv := objc.SendIfResponds[objectivec.Class](objc.ID(_MLBackgroundPredictionTaskClass.class), objc.Sel("taskRunnerClass"))
-	return objectivec.Class(rv)
+func (_MLBackgroundPredictionTaskClass MLBackgroundPredictionTaskClass) TaskRunnerClass() objc.Class {
+	rv := objc.SendIfResponds[objc.Class](objc.ID(_MLBackgroundPredictionTaskClass.class), objc.Sel("taskRunnerClass"))
+	return rv
 }
 
 func (m MLBackgroundPredictionTask) ModelConfiguration() IMLModelConfiguration {

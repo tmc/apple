@@ -95,7 +95,7 @@ type ICPXRemoteViewEventServer interface {
 	DebugDescription() string
 	Description() string
 	Hash() uint64
-	Superclass() objectivec.Class
+	Superclass() objc.Class
 }
 
 // Init initializes the instance.
@@ -162,7 +162,7 @@ func (c CPXRemoteViewEventServer) Hash() uint64 {
 	rv := objc.SendIfResponds[uint64](c.ID, objc.Sel("hash"))
 	return rv
 }
-func (c CPXRemoteViewEventServer) Superclass() objectivec.Class {
-	rv := objc.SendIfResponds[objectivec.Class](c.ID, objc.Sel("superclass"))
-	return objectivec.Class(rv)
+func (c CPXRemoteViewEventServer) Superclass() objc.Class {
+	rv := objc.SendIfResponds[objc.Class](c.ID, objc.Sel("superclass"))
+	return rv
 }

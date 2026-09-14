@@ -96,7 +96,7 @@ func NewMLMetalDeviceChangeInfo() MLMetalDeviceChangeInfo {
 	return rv
 }
 
-func NewMetalDeviceChangeInfoWithMetalDeviceChangeType(device objectivec.IObject, type_ int64) MLMetalDeviceChangeInfo {
+func NewMLMetalDeviceChangeInfoWithMetalDeviceChangeType(device objectivec.IObject, type_ int64) MLMetalDeviceChangeInfo {
 	instance := getMLMetalDeviceChangeInfoClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithMetalDevice:changeType:"), device, type_)
 	return MLMetalDeviceChangeInfoFromID(rv)

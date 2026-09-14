@@ -8,7 +8,6 @@ import (
 
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
-	"github.com/tmc/apple/objectivec"
 )
 
 // The class instance for the [AVAudioEnvironmentNode] class.
@@ -84,7 +83,7 @@ type IAVAudioEnvironmentNode interface {
 	Hash() uint64
 	ListenerHeadTrackingEnabled() bool
 	SetListenerHeadTrackingEnabled(value bool)
-	Superclass() objectivec.Class
+	Superclass() objc.Class
 }
 
 // Init initializes the instance.
@@ -106,7 +105,7 @@ func NewAVAudioEnvironmentNode() AVAudioEnvironmentNode {
 	return rv
 }
 
-func NewAudioEnvironmentNodeWithImpl(impl unsafe.Pointer) AVAudioEnvironmentNode {
+func NewAVAudioEnvironmentNodeWithImpl(impl unsafe.Pointer) AVAudioEnvironmentNode {
 	instance := getAVAudioEnvironmentNodeClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithImpl:"), impl)
 	return AVAudioEnvironmentNodeFromID(rv)
@@ -131,7 +130,7 @@ func (a AVAudioEnvironmentNode) ListenerHeadTrackingEnabled() bool {
 func (a AVAudioEnvironmentNode) SetListenerHeadTrackingEnabled(value bool) {
 	objc.SendIfResponds[struct{}](a.ID, objc.Sel("setListenerHeadTrackingEnabled:"), value)
 }
-func (a AVAudioEnvironmentNode) Superclass() objectivec.Class {
-	rv := objc.SendIfResponds[objectivec.Class](a.ID, objc.Sel("superclass"))
-	return objectivec.Class(rv)
+func (a AVAudioEnvironmentNode) Superclass() objc.Class {
+	rv := objc.SendIfResponds[objc.Class](a.ID, objc.Sel("superclass"))
+	return rv
 }

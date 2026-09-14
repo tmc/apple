@@ -102,7 +102,7 @@ func NewAVVCDuckFadeDuration() AVVCDuckFadeDuration {
 	return rv
 }
 
-func NewVCDuckFadeDurationWithFadeInFadeOut(in objectivec.IObject, out objectivec.IObject) AVVCDuckFadeDuration {
+func NewAVVCDuckFadeDurationWithFadeInFadeOut(in objectivec.IObject, out objectivec.IObject) AVVCDuckFadeDuration {
 	instance := getAVVCDuckFadeDurationClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithFadeIn:fadeOut:"), in, out)
 	return AVVCDuckFadeDurationFromID(rv)

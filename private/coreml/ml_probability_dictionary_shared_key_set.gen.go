@@ -105,7 +105,7 @@ func NewMLProbabilityDictionarySharedKeySet() MLProbabilityDictionarySharedKeySe
 	return rv
 }
 
-func NewProbabilityDictionarySharedKeySetWithLabels(labels objectivec.IObject) MLProbabilityDictionarySharedKeySet {
+func NewMLProbabilityDictionarySharedKeySetWithLabels(labels objectivec.IObject) MLProbabilityDictionarySharedKeySet {
 	instance := getMLProbabilityDictionarySharedKeySetClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithLabels:"), labels)
 	return MLProbabilityDictionarySharedKeySetFromID(rv)

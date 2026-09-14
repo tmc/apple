@@ -107,7 +107,7 @@ type IMLBroadcastToBrick interface {
 	DebugDescription() string
 	Description() string
 	Hash() uint64
-	Superclass() objectivec.Class
+	Superclass() objc.Class
 }
 
 // Init initializes the instance.
@@ -129,7 +129,7 @@ func NewMLBroadcastToBrick() MLBroadcastToBrick {
 	return rv
 }
 
-func NewBroadcastToBrickWithParameters(parameters objectivec.IObject) MLBroadcastToBrick {
+func NewMLBroadcastToBrickWithParameters(parameters objectivec.IObject) MLBroadcastToBrick {
 	instance := getMLBroadcastToBrickClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithParameters:"), parameters)
 	return MLBroadcastToBrickFromID(rv)
@@ -183,9 +183,9 @@ func (m MLBroadcastToBrick) ShapeInfoNeeded() bool {
 	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("shapeInfoNeeded"))
 	return rv
 }
-func (m MLBroadcastToBrick) Superclass() objectivec.Class {
-	rv := objc.SendIfResponds[objectivec.Class](m.ID, objc.Sel("superclass"))
-	return objectivec.Class(rv)
+func (m MLBroadcastToBrick) Superclass() objc.Class {
+	rv := objc.SendIfResponds[objc.Class](m.ID, objc.Sel("superclass"))
+	return rv
 }
 func (m MLBroadcastToBrick) TargetShape() foundation.INSArray {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("targetShape"))

@@ -103,7 +103,7 @@ func NewAVAudioClock() AVAudioClock {
 	return rv
 }
 
-func NewAudioClockWithNode(node unsafe.Pointer) AVAudioClock {
+func NewAVAudioClockWithNode(node unsafe.Pointer) AVAudioClock {
 	instance := getAVAudioClockClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithNode:"), node)
 	return AVAudioClockFromID(rv)

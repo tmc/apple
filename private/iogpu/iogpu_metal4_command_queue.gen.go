@@ -146,25 +146,25 @@ func NewIOGPUMetal4CommandQueue() IOGPUMetal4CommandQueue {
 	return rv
 }
 
-func NewGPUMetal4CommandQueueIOGPUMTL4CommandQueueDescriptorArgsArgsSize(queue objectivec.IObject, descriptor objectivec.IObject, args *IOGPUDeviceNewCommandQueueArgs, size uint32) IOGPUMetal4CommandQueue {
+func NewIOGPUMetal4CommandQueueIOGPUMTL4CommandQueueDescriptorArgsArgsSize(queue objectivec.IObject, descriptor objectivec.IObject, args *IOGPUDeviceNewCommandQueueArgs, size uint32) IOGPUMetal4CommandQueue {
 	instance := getIOGPUMetal4CommandQueueClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initIOGPUMTL4CommandQueue:descriptor:args:argsSize:"), queue, descriptor, unsafe.Pointer(args), size)
 	return IOGPUMetal4CommandQueueFromID(rv)
 }
 
-func NewGPUMetal4CommandQueueWithDevice(device objectivec.IObject) IOGPUMetal4CommandQueue {
+func NewIOGPUMetal4CommandQueueWithDevice(device objectivec.IObject) IOGPUMetal4CommandQueue {
 	instance := getIOGPUMetal4CommandQueueClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithDevice:"), device)
 	return IOGPUMetal4CommandQueueFromID(rv)
 }
 
-func NewGPUMetal4CommandQueueWithDeviceDescriptor(device objectivec.IObject, descriptor objectivec.IObject) IOGPUMetal4CommandQueue {
+func NewIOGPUMetal4CommandQueueWithDeviceDescriptor(device objectivec.IObject, descriptor objectivec.IObject) IOGPUMetal4CommandQueue {
 	instance := getIOGPUMetal4CommandQueueClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithDevice:descriptor:"), device, descriptor)
 	return IOGPUMetal4CommandQueueFromID(rv)
 }
 
-func NewGPUMetal4CommandQueueWithDeviceDescriptorArgsArgsSize(device objectivec.IObject, descriptor objectivec.IObject, args *IOGPUDeviceNewCommandQueueArgs, size uint32) IOGPUMetal4CommandQueue {
+func NewIOGPUMetal4CommandQueueWithDeviceDescriptorArgsArgsSize(device objectivec.IObject, descriptor objectivec.IObject, args *IOGPUDeviceNewCommandQueueArgs, size uint32) IOGPUMetal4CommandQueue {
 	instance := getIOGPUMetal4CommandQueueClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithDevice:descriptor:args:argsSize:"), device, descriptor, unsafe.Pointer(args), size)
 	return IOGPUMetal4CommandQueueFromID(rv)

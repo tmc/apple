@@ -96,7 +96,7 @@ type IWSHIDEventDeliveryManagerServer interface {
 	DebugDescription() string
 	Description() string
 	Hash() uint64
-	Superclass() objectivec.Class
+	Superclass() objc.Class
 }
 
 // Init initializes the instance.
@@ -158,7 +158,7 @@ func (w WSHIDEventDeliveryManagerServer) Server() unsafe.Pointer {
 	rv := objc.SendIfResponds[unsafe.Pointer](w.ID, objc.Sel("server"))
 	return rv
 }
-func (w WSHIDEventDeliveryManagerServer) Superclass() objectivec.Class {
-	rv := objc.SendIfResponds[objectivec.Class](w.ID, objc.Sel("superclass"))
-	return objectivec.Class(rv)
+func (w WSHIDEventDeliveryManagerServer) Superclass() objc.Class {
+	rv := objc.SendIfResponds[objc.Class](w.ID, objc.Sel("superclass"))
+	return rv
 }

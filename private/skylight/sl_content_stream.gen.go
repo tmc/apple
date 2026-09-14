@@ -153,7 +153,7 @@ type ISLContentStream interface {
 	DebugDescription() string
 	Description() string
 	Hash() uint64
-	Superclass() objectivec.Class
+	Superclass() objc.Class
 }
 
 // Init initializes the instance.
@@ -337,9 +337,9 @@ func (s SLContentStream) Stream() coregraphics.CGDisplayStreamRef {
 func (s SLContentStream) SetStream(value coregraphics.CGDisplayStreamRef) {
 	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setStream:"), value)
 }
-func (s SLContentStream) Superclass() objectivec.Class {
-	rv := objc.SendIfResponds[objectivec.Class](s.ID, objc.Sel("superclass"))
-	return objectivec.Class(rv)
+func (s SLContentStream) Superclass() objc.Class {
+	rv := objc.SendIfResponds[objc.Class](s.ID, objc.Sel("superclass"))
+	return rv
 }
 func (s SLContentStream) ZeroWeakSelf() VoidHandler {
 	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("zeroWeakSelf"))

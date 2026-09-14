@@ -139,7 +139,7 @@ type IGTMioShaderProfilerResult interface {
 	Encoders() foundation.INSArray
 	SetEncoders(value foundation.INSArray)
 	Gpu() uint32
-	GpuCommandForFunctionIndexSubCommandIndex(index uint64, index2 int) objectivec.IObject
+	GpuCommandForFunctionIndexSubCommandIndex(index uint64, index2 int32) objectivec.IObject
 	GpuCommands() foundation.INSArray
 	SetGpuCommands(value foundation.INSArray)
 	GpuGeneration() uint32
@@ -164,7 +164,7 @@ type IGTMioShaderProfilerResult interface {
 	DebugDescription() string
 	Description() string
 	Hash() uint64
-	Superclass() objectivec.Class
+	Superclass() objc.Class
 }
 
 // Init initializes the instance.
@@ -223,7 +223,7 @@ func (g GTMioShaderProfilerResult) EncoderForFunctionIndex(index uint64) objecti
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("encoderForFunctionIndex:"), index)
 	return objectivec.Object{ID: rv}
 }
-func (g GTMioShaderProfilerResult) GpuCommandForFunctionIndexSubCommandIndex(index uint64, index2 int) objectivec.IObject {
+func (g GTMioShaderProfilerResult) GpuCommandForFunctionIndexSubCommandIndex(index uint64, index2 int32) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("gpuCommandForFunctionIndex:subCommandIndex:"), index, index2)
 	return objectivec.Object{ID: rv}
 }
@@ -328,9 +328,9 @@ func (g GTMioShaderProfilerResult) ShaderBinaries() foundation.INSDictionary {
 func (g GTMioShaderProfilerResult) SetShaderBinaries(value foundation.INSDictionary) {
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setShaderBinaries:"), value)
 }
-func (g GTMioShaderProfilerResult) Superclass() objectivec.Class {
-	rv := objc.SendIfResponds[objectivec.Class](g.ID, objc.Sel("superclass"))
-	return objectivec.Class(rv)
+func (g GTMioShaderProfilerResult) Superclass() objc.Class {
+	rv := objc.SendIfResponds[objc.Class](g.ID, objc.Sel("superclass"))
+	return rv
 }
 func (g GTMioShaderProfilerResult) TimingInfo() IGTShaderProfilerTimingInfo {
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("timingInfo"))

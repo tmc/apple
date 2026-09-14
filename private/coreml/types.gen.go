@@ -8,8 +8,8 @@ import (
 
 // C struct types
 
-// BayesianProbitRegression
-type BayesianProbitRegression struct {
+// BayesianProbitRegressionCStruct
+type BayesianProbitRegressionCStruct struct {
 }
 
 // CGImage
@@ -50,12 +50,12 @@ type MLModelSpecification struct {
 type MMappedFile struct {
 }
 
-// Model
-type Model struct {
+// ModelCStruct
+type ModelCStruct struct {
 }
 
-// MultiArrayBufferLayout
-type MultiArrayBufferLayout struct {
+// MultiArrayBufferLayoutCStruct
+type MultiArrayBufferLayoutCStruct struct {
 }
 
 // OpaqueVTPixelTransferSession

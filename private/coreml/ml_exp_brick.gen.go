@@ -104,7 +104,7 @@ type IMLExpBrick interface {
 	DebugDescription() string
 	Description() string
 	Hash() uint64
-	Superclass() objectivec.Class
+	Superclass() objc.Class
 }
 
 // Init initializes the instance.
@@ -126,7 +126,7 @@ func NewMLExpBrick() MLExpBrick {
 	return rv
 }
 
-func NewExpBrickWithParameters(parameters objectivec.IObject) MLExpBrick {
+func NewMLExpBrickWithParameters(parameters objectivec.IObject) MLExpBrick {
 	instance := getMLExpBrickClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithParameters:"), parameters)
 	return MLExpBrickFromID(rv)
@@ -176,9 +176,9 @@ func (m MLExpBrick) OutputShapes() foundation.INSArray {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("outputShapes"))
 	return foundation.NSArrayFromID(objc.ID(rv))
 }
-func (m MLExpBrick) Superclass() objectivec.Class {
-	rv := objc.SendIfResponds[objectivec.Class](m.ID, objc.Sel("superclass"))
-	return objectivec.Class(rv)
+func (m MLExpBrick) Superclass() objc.Class {
+	rv := objc.SendIfResponds[objc.Class](m.ID, objc.Sel("superclass"))
+	return rv
 }
 func (m MLExpBrick) WithBase2() bool {
 	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("withBase2"))

@@ -156,8 +156,8 @@ type IMLCompilerOptions interface {
 	SetKeyID(value string)
 	KeyInfoVersion() foundation.NSNumber
 	SetKeyInfoVersion(value foundation.NSNumber)
-	MlProgramAddDuringCompilationMode() int
-	SetMlProgramAddDuringCompilationMode(value int)
+	MlProgramAddDuringCompilationMode() int32
+	SetMlProgramAddDuringCompilationMode(value int32)
 	Mlsinf() foundation.NSData
 	SetMlsinf(value foundation.NSData)
 	Platform() string
@@ -263,11 +263,11 @@ func (m MLCompilerOptions) KeyInfoVersion() foundation.NSNumber {
 func (m MLCompilerOptions) SetKeyInfoVersion(value foundation.NSNumber) {
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setKeyInfoVersion:"), value)
 }
-func (m MLCompilerOptions) MlProgramAddDuringCompilationMode() int {
-	rv := objc.SendIfResponds[int](m.ID, objc.Sel("mlProgramAddDuringCompilationMode"))
+func (m MLCompilerOptions) MlProgramAddDuringCompilationMode() int32 {
+	rv := objc.SendIfResponds[int32](m.ID, objc.Sel("mlProgramAddDuringCompilationMode"))
 	return rv
 }
-func (m MLCompilerOptions) SetMlProgramAddDuringCompilationMode(value int) {
+func (m MLCompilerOptions) SetMlProgramAddDuringCompilationMode(value int32) {
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setMlProgramAddDuringCompilationMode:"), value)
 }
 func (m MLCompilerOptions) Mlsinf() foundation.NSData {

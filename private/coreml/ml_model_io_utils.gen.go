@@ -134,7 +134,7 @@ func (_MLModelIOUtilsClass MLModelIOUtilsClass) InputDescriptionFromInterface(in
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_MLModelIOUtilsClass.class), objc.Sel("inputDescriptionFromInterface:"), interface_)
 	return objectivec.Object{ID: rv}
 }
-func (_MLModelIOUtilsClass MLModelIOUtilsClass) LoadFromModelSpecificationInArchiveWithClassVersionInfoConfigurationError(archive unsafe.Pointer, class objectivec.Class, info objectivec.IObject, configuration objectivec.IObject) (objectivec.IObject, error) {
+func (_MLModelIOUtilsClass MLModelIOUtilsClass) LoadFromModelSpecificationInArchiveWithClassVersionInfoConfigurationError(archive unsafe.Pointer, class objc.Class, info objectivec.IObject, configuration objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](objc.ID(_MLModelIOUtilsClass.class), objc.Sel("loadFromModelSpecificationInArchive:withClass:versionInfo:configuration:error:"), archive, class, info, configuration, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
@@ -168,7 +168,7 @@ func (_MLModelIOUtilsClass MLModelIOUtilsClass) OutputDescriptionFromInterface(i
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_MLModelIOUtilsClass.class), objc.Sel("outputDescriptionFromInterface:"), interface_)
 	return objectivec.Object{ID: rv}
 }
-func (_MLModelIOUtilsClass MLModelIOUtilsClass) PopulateConstraintsForArrayFeatureTypeDataTypeConstraintClassDefaultOptionalValue(type_ unsafe.Pointer, type_2 int64, class objectivec.Class, value objectivec.IObject) objectivec.IObject {
+func (_MLModelIOUtilsClass MLModelIOUtilsClass) PopulateConstraintsForArrayFeatureTypeDataTypeConstraintClassDefaultOptionalValue(type_ unsafe.Pointer, type_2 int64, class objc.Class, value objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_MLModelIOUtilsClass.class), objc.Sel("populateConstraintsForArrayFeatureType:dataType:constraintClass:defaultOptionalValue:"), type_, type_2, class, value)
 	return objectivec.Object{ID: rv}
 }

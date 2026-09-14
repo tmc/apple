@@ -162,19 +162,19 @@ func NewMLModelAsset() MLModelAsset {
 	return rv
 }
 
-func NewModelAssetWithArchiveData(data objectivec.IObject) MLModelAsset {
+func NewMLModelAssetWithArchiveData(data objectivec.IObject) MLModelAsset {
 	instance := getMLModelAssetClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithArchiveData:"), data)
 	return MLModelAssetFromID(rv)
 }
 
-func NewModelAssetWithResourceFactoryConfiguration(factory objectivec.IObject, configuration objectivec.IObject) MLModelAsset {
+func NewMLModelAssetWithResourceFactoryConfiguration(factory objectivec.IObject, configuration objectivec.IObject) MLModelAsset {
 	instance := getMLModelAssetClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithResourceFactory:configuration:"), factory, configuration)
 	return MLModelAssetFromID(rv)
 }
 
-func NewModelAssetWithURLConfigurationError(url foundation.NSURL, configuration objectivec.IObject) (MLModelAsset, error) {
+func NewMLModelAssetWithURLConfigurationError(url foundation.NSURL, configuration objectivec.IObject) (MLModelAsset, error) {
 	var errorPtr objc.ID
 	instance := getMLModelAssetClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithURL:configuration:error:"), url, configuration, unsafe.Pointer(&errorPtr))
@@ -188,7 +188,7 @@ func NewModelAssetWithURLConfigurationError(url foundation.NSURL, configuration 
 	return MLModelAssetFromID(rv), nil
 }
 
-func NewModelAssetWithURLError(url foundation.NSURL) (MLModelAsset, error) {
+func NewMLModelAssetWithURLError(url foundation.NSURL) (MLModelAsset, error) {
 	var errorPtr objc.ID
 	instance := getMLModelAssetClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithURL:error:"), url, unsafe.Pointer(&errorPtr))

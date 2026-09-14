@@ -176,31 +176,6 @@ func NewGTMioUSCTraceDataGTMioUSCKickMetadataUint64Block(handler GTMioUSCTraceDa
 	return objc.ID(block), func() { block.Release() }
 }
 
-// Uint32Handler handles completion with a primitive value.
-//
-// Used by:
-//   - [GTMioTraceDataProtocol.EnumerateDrawsForEncoderEnumerator]
-//   - [GTMioTraceDataProtocol.EnumerateDrawsForPipelineStateEnumerator]
-//   - [GTMioTraceDataProtocol.EnumerateEncoders]
-type Uint32Handler = func(uint32)
-
-// NewUint32Block wraps a Go [Uint32Handler] as an Objective-C block.
-// The caller must defer the returned cleanup function.
-//
-// Used by:
-//   - [GTMioTraceDataProtocol.EnumerateDrawsForEncoderEnumerator]
-//   - [GTMioTraceDataProtocol.EnumerateDrawsForPipelineStateEnumerator]
-//   - [GTMioTraceDataProtocol.EnumerateEncoders]
-func NewUint32Block(handler Uint32Handler) (objc.ID, func()) {
-	if handler == nil {
-		return 0, func() {}
-	}
-	block := objc.NewBlock(func(b objc.Block, primitiveVal uint32) {
-		handler(primitiveVal)
-	})
-	return objc.ID(block), func() { block.Release() }
-}
-
 // VoidHandler is the signature for a completion handler block.
 //
 // Used by:
@@ -380,18 +355,43 @@ func NewVoidBlock(handler VoidHandler) (objc.ID, func()) {
 	return objc.ID(block), func() { block.Release() }
 }
 
-// unsignedlongHandler handles completion with a primitive value.
+// unsignedintHandler handles completion with a primitive value.
+//
+// Used by:
+//   - [GTMioTraceDataProtocol.EnumerateDrawsForEncoderEnumerator]
+//   - [GTMioTraceDataProtocol.EnumerateDrawsForPipelineStateEnumerator]
+//   - [GTMioTraceDataProtocol.EnumerateEncoders]
+type unsignedintHandler = func(uint32)
+
+// NewunsignedintBlock wraps a Go [unsignedintHandler] as an Objective-C block.
+// The caller must defer the returned cleanup function.
+//
+// Used by:
+//   - [GTMioTraceDataProtocol.EnumerateDrawsForEncoderEnumerator]
+//   - [GTMioTraceDataProtocol.EnumerateDrawsForPipelineStateEnumerator]
+//   - [GTMioTraceDataProtocol.EnumerateEncoders]
+func NewunsignedintBlock(handler unsignedintHandler) (objc.ID, func()) {
+	if handler == nil {
+		return 0, func() {}
+	}
+	block := objc.NewBlock(func(b objc.Block, primitiveVal uint32) {
+		handler(primitiveVal)
+	})
+	return objc.ID(block), func() { block.Release() }
+}
+
+// unsignedlonglongHandler handles completion with a primitive value.
 //
 // Used by:
 //   - [GTMioTraceDataProtocol.EnumeratePipelineStates]
-type unsignedlongHandler = func(uint64)
+type unsignedlonglongHandler = func(uint64)
 
-// NewunsignedlongBlock wraps a Go [unsignedlongHandler] as an Objective-C block.
+// NewunsignedlonglongBlock wraps a Go [unsignedlonglongHandler] as an Objective-C block.
 // The caller must defer the returned cleanup function.
 //
 // Used by:
 //   - [GTMioTraceDataProtocol.EnumeratePipelineStates]
-func NewunsignedlongBlock(handler unsignedlongHandler) (objc.ID, func()) {
+func NewunsignedlonglongBlock(handler unsignedlonglongHandler) (objc.ID, func()) {
 	if handler == nil {
 		return 0, func() {}
 	}

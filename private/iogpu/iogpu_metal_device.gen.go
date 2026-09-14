@@ -215,7 +215,7 @@ type IIOGPUMetalDevice interface {
 	AkResourceListPool() objectivec.IObject
 	AllocBufferSubDataWithLengthOptionsAlignmentHeapIndexBufferIndexBufferOffset(length uint64, options uint64, alignment uint64, index *int16, index2 *int16, offset *uint64) objectivec.IObject
 	AllocBufferSubDataWithLengthOptionsAlignmentHeapIndexBufferIndexBufferOffsetParentAddressParentLength(length uint64, options uint64, alignment uint64, index *int16, index2 *int16, offset *uint64, address uint64, length2 uint64) objectivec.IObject
-	BufferClass() objectivec.Class
+	BufferClass() objc.Class
 	CmdBufArgsSize() uint32
 	DeallocBufferSubDataHeapIndexBufferIndexBufferOffsetLength(data objectivec.IObject, index int16, index2 int16, offset uint64, length uint64)
 	DedicatedMemorySize() uint64
@@ -223,7 +223,7 @@ type IIOGPUMetalDevice interface {
 	GetBuiltInGPUPropertiesTransferRate(gPUProperties *uint64, rate *uint64)
 	GetExternalGPUPropertiesTransferRate(gPUProperties *uint64, rate *uint64)
 	GetSlottedGPUPropertiesTransferRate(gPUProperties *uint64, rate *uint64)
-	GetSurfaceModeWidthHeightForId(mode *uint64, width *uint32, height *uint32, id uint32) int
+	GetSurfaceModeWidthHeightForId(mode *uint64, width *uint32, height *uint32, id uint32) int32
 	HwResourcePoolCount() uint32
 	HwResourcePools() []objectivec.IObject
 	IndirectArgumentBufferDecodingData() objectivec.IObject
@@ -254,11 +254,11 @@ type IIOGPUMetalDevice interface {
 	NewUncachedIOFileHandleWithURLError(url foundation.NSURL) (objectivec.IObject, error)
 	NewUncachedIOHandleWithURLCompressionTypeError(url foundation.NSURL, type_ int64) (objectivec.IObject, error)
 	NewUncachedIOHandleWithURLError(url foundation.NSURL) (objectivec.IObject, error)
-	NumCommandBuffers() int
+	NumCommandBuffers() int32
 	ReleasePeerConnection(connection objectivec.IObject)
 	RetainPeerConnection(connection objectivec.IObject) bool
 	SetComputePipelineStateCommandShmemSize(size uint32)
-	SetHwResourcePoolCount(pool []objectivec.IObject, count int)
+	SetHwResourcePoolCount(pool []objectivec.IObject, count int32)
 	SetIndirectArgumentBufferDecodingData(data objectivec.IObject)
 	SetSegmentListShmemSize(size uint32)
 	SharedMemorySize() uint64
@@ -293,13 +293,13 @@ func NewIOGPUMetalDevice() IOGPUMetalDevice {
 	return rv
 }
 
-func NewGPUMetalDeviceWithAcceleratorPort(port uint32) IOGPUMetalDevice {
+func NewIOGPUMetalDeviceWithAcceleratorPort(port uint32) IOGPUMetalDevice {
 	instance := getIOGPUMetalDeviceClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithAcceleratorPort:"), port)
 	return IOGPUMetalDeviceFromID(rv)
 }
 
-func NewGPUMetalDeviceWithAcceleratorPortOptions(port uint32, options uint64) IOGPUMetalDevice {
+func NewIOGPUMetalDeviceWithAcceleratorPortOptions(port uint32, options uint64) IOGPUMetalDevice {
 	instance := getIOGPUMetalDeviceClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithAcceleratorPort:options:"), port, options)
 	return IOGPUMetalDeviceFromID(rv)
@@ -449,8 +449,8 @@ func (i IOGPUMetalDevice) GetExternalGPUPropertiesTransferRate(gPUProperties *ui
 func (i IOGPUMetalDevice) GetSlottedGPUPropertiesTransferRate(gPUProperties *uint64, rate *uint64) {
 	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("getSlottedGPUProperties:transferRate:"), unsafe.Pointer(gPUProperties), unsafe.Pointer(rate))
 }
-func (i IOGPUMetalDevice) GetSurfaceModeWidthHeightForId(mode *uint64, width *uint32, height *uint32, id uint32) int {
-	rv := objc.SendIfResponds[int](i.ID, objc.Sel("getSurfaceMode:width:height:forId:"), unsafe.Pointer(mode), unsafe.Pointer(width), unsafe.Pointer(height), id)
+func (i IOGPUMetalDevice) GetSurfaceModeWidthHeightForId(mode *uint64, width *uint32, height *uint32, id uint32) int32 {
+	rv := objc.SendIfResponds[int32](i.ID, objc.Sel("getSurfaceMode:width:height:forId:"), unsafe.Pointer(mode), unsafe.Pointer(width), unsafe.Pointer(height), id)
 	return rv
 }
 func (i IOGPUMetalDevice) IndirectArgumentBufferDecodingData() objectivec.IObject {
@@ -604,7 +604,7 @@ func (i IOGPUMetalDevice) RetainPeerConnection(connection objectivec.IObject) bo
 func (i IOGPUMetalDevice) SetComputePipelineStateCommandShmemSize(size uint32) {
 	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("setComputePipelineStateCommandShmemSize:"), size)
 }
-func (i IOGPUMetalDevice) SetHwResourcePoolCount(pool []objectivec.IObject, count int) {
+func (i IOGPUMetalDevice) SetHwResourcePoolCount(pool []objectivec.IObject, count int32) {
 	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("setHwResourcePool:count:"), objc.CArray(pool), count)
 }
 func (i IOGPUMetalDevice) SetIndirectArgumentBufferDecodingData(data objectivec.IObject) {
@@ -644,9 +644,9 @@ func (i IOGPUMetalDevice) AcceleratorPort() uint32 {
 	rv := objc.SendIfResponds[uint32](i.ID, objc.Sel("acceleratorPort"))
 	return rv
 }
-func (i IOGPUMetalDevice) BufferClass() objectivec.Class {
-	rv := objc.SendIfResponds[objectivec.Class](i.ID, objc.Sel("bufferClass"))
-	return objectivec.Class(rv)
+func (i IOGPUMetalDevice) BufferClass() objc.Class {
+	rv := objc.SendIfResponds[objc.Class](i.ID, objc.Sel("bufferClass"))
+	return rv
 }
 func (i IOGPUMetalDevice) DedicatedMemorySize() uint64 {
 	rv := objc.SendIfResponds[uint64](i.ID, objc.Sel("dedicatedMemorySize"))
@@ -674,8 +674,8 @@ func (i IOGPUMetalDevice) MemoryInfo() IIOGPUMemoryInfo {
 	rv := objc.SendIfResponds[objc.ID](i.ID, objc.Sel("memoryInfo"))
 	return IOGPUMemoryInfoFromID(objc.ID(rv))
 }
-func (i IOGPUMetalDevice) NumCommandBuffers() int {
-	rv := objc.SendIfResponds[int](i.ID, objc.Sel("numCommandBuffers"))
+func (i IOGPUMetalDevice) NumCommandBuffers() int32 {
+	rv := objc.SendIfResponds[int32](i.ID, objc.Sel("numCommandBuffers"))
 	return rv
 }
 func (i IOGPUMetalDevice) Removable() bool {

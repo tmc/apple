@@ -101,7 +101,7 @@ func NewAVMIDIPlayer() AVMIDIPlayer {
 	return rv
 }
 
-func NewMIDIPlayerBase() AVMIDIPlayer {
+func NewAVMIDIPlayerBase() AVMIDIPlayer {
 	instance := getAVMIDIPlayerClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initBase"))
 	return AVMIDIPlayerFromID(rv)

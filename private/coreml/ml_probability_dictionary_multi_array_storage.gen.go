@@ -98,7 +98,7 @@ func NewMLProbabilityDictionaryMultiArrayStorage() MLProbabilityDictionaryMultiA
 	return rv
 }
 
-func NewProbabilityDictionaryMultiArrayStorageWithMultiArray(array objectivec.IObject) MLProbabilityDictionaryMultiArrayStorage {
+func NewMLProbabilityDictionaryMultiArrayStorageWithMultiArray(array objectivec.IObject) MLProbabilityDictionaryMultiArrayStorage {
 	instance := getMLProbabilityDictionaryMultiArrayStorageClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithMultiArray:"), array)
 	return MLProbabilityDictionaryMultiArrayStorageFromID(rv)

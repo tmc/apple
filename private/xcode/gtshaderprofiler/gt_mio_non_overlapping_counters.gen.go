@@ -114,7 +114,7 @@ type IGTMioNonOverlappingCounters interface {
 	// Topic: Methods
 
 	CounterValuesForEncoderAtFunctionIndex(index uint32) unsafe.Pointer
-	CounterValuesForGPUCommandAtFunctionIndexSubCommandIndex(index uint32, index2 int) unsafe.Pointer
+	CounterValuesForGPUCommandAtFunctionIndexSubCommandIndex(index uint32, index2 int32) unsafe.Pointer
 	CounterValuesForPipelineStateIdEncoderFunctionIndex(id uint64, index uint32) unsafe.Pointer
 	DataIndexForEncoderCounterDataMaster(counter objectivec.IObject, master uint16) uint64
 	DataIndexForGPUCommandCounterDataMasterRequiresBatchIDFiltering(counter objectivec.IObject, master uint16, iDFiltering *bool) uint64
@@ -167,7 +167,7 @@ func (g GTMioNonOverlappingCounters) CounterValuesForEncoderAtFunctionIndex(inde
 	rv := objc.SendIfResponds[unsafe.Pointer](g.ID, objc.Sel("counterValuesForEncoderAtFunctionIndex:"), index)
 	return rv
 }
-func (g GTMioNonOverlappingCounters) CounterValuesForGPUCommandAtFunctionIndexSubCommandIndex(index uint32, index2 int) unsafe.Pointer {
+func (g GTMioNonOverlappingCounters) CounterValuesForGPUCommandAtFunctionIndexSubCommandIndex(index uint32, index2 int32) unsafe.Pointer {
 	rv := objc.SendIfResponds[unsafe.Pointer](g.ID, objc.Sel("counterValuesForGPUCommandAtFunctionIndex:subCommandIndex:"), index, index2)
 	return rv
 }

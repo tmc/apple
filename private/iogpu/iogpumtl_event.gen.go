@@ -123,13 +123,13 @@ func NewIOGPUMTLEvent() IOGPUMTLEvent {
 	return rv
 }
 
-func NewGPUMTLEventWithDeviceRef(ref *uintptr) IOGPUMTLEvent {
+func NewIOGPUMTLEventWithDeviceRef(ref *uintptr) IOGPUMTLEvent {
 	instance := getIOGPUMTLEventClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithDeviceRef:"), ref)
 	return IOGPUMTLEventFromID(rv)
 }
 
-func NewGPUMTLEventWithDeviceRefOptions(ref *uintptr, options uint64) IOGPUMTLEvent {
+func NewIOGPUMTLEventWithDeviceRefOptions(ref *uintptr, options uint64) IOGPUMTLEvent {
 	instance := getIOGPUMTLEventClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithDeviceRef:options:"), ref, options)
 	return IOGPUMTLEventFromID(rv)

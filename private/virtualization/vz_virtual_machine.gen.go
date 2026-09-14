@@ -187,7 +187,7 @@ type IVZVirtualMachine interface {
 	_resetWithTypeCompletionHandler(type_ int64, handler ErrorHandler)
 	_saveMachineStateToURLOptionsCompletionHandler(url foundation.NSURL, options objectivec.IObject, handler ErrorHandler)
 	_serialPorts() foundation.INSArray
-	_serviceProcessIdentifier() int
+	_serviceProcessIdentifier() int32
 	_setCrashContextMessage(message objectivec.IObject)
 	_setName(name objectivec.IObject)
 	_shouldSendHIDReports() bool
@@ -774,8 +774,8 @@ func (v VZVirtualMachine) SerialPorts() (foundation.INSArray, error) {
 	}
 	return v._serialPorts(), nil
 }
-func (v VZVirtualMachine) _serviceProcessIdentifier() int {
-	rv := objc.SendIfResponds[int](v.ID, objc.Sel("_serviceProcessIdentifier"))
+func (v VZVirtualMachine) _serviceProcessIdentifier() int32 {
+	rv := objc.SendIfResponds[int32](v.ID, objc.Sel("_serviceProcessIdentifier"))
 	return rv
 }
 
@@ -785,7 +785,7 @@ func (v VZVirtualMachine) CanServiceProcessIdentifier() bool {
 }
 
 // ServiceProcessIdentifier is an exported wrapper for the private property _serviceProcessIdentifier.
-func (v VZVirtualMachine) ServiceProcessIdentifier() (int, error) {
+func (v VZVirtualMachine) ServiceProcessIdentifier() (int32, error) {
 	if !objc.RespondsToSelector(v.ID, objc.Sel("_serviceProcessIdentifier")) {
 		return 0, &objc.UnrecognizedSelectorError{Selector: "_serviceProcessIdentifier"}
 	}

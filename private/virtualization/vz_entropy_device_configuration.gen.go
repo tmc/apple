@@ -78,12 +78,12 @@ type IVZEntropyDeviceConfiguration interface {
 
 	// Topic: Methods
 
-	_entropyDevice() int
+	_entropyDevice() int32
 	_init() objectivec.IObject
 	DebugDescription() string
 	Description() string
 	Hash() uint64
-	Superclass() objectivec.Class
+	Superclass() objc.Class
 }
 
 // Init initializes the instance.
@@ -110,8 +110,8 @@ func (v VZEntropyDeviceConfiguration) _init() objectivec.IObject {
 	return objectivec.Object{ID: rv}
 }
 
-func (v VZEntropyDeviceConfiguration) _entropyDevice() int {
-	rv := objc.SendIfResponds[int](v.ID, objc.Sel("_entropyDevice"))
+func (v VZEntropyDeviceConfiguration) _entropyDevice() int32 {
+	rv := objc.SendIfResponds[int32](v.ID, objc.Sel("_entropyDevice"))
 	return rv
 }
 
@@ -121,7 +121,7 @@ func (v VZEntropyDeviceConfiguration) CanEntropyDevice() bool {
 }
 
 // EntropyDevice is an exported wrapper for the private property _entropyDevice.
-func (v VZEntropyDeviceConfiguration) EntropyDevice() (int, error) {
+func (v VZEntropyDeviceConfiguration) EntropyDevice() (int32, error) {
 	if !objc.RespondsToSelector(v.ID, objc.Sel("_entropyDevice")) {
 		return 0, &objc.UnrecognizedSelectorError{Selector: "_entropyDevice"}
 	}
@@ -139,7 +139,7 @@ func (v VZEntropyDeviceConfiguration) Hash() uint64 {
 	rv := objc.SendIfResponds[uint64](v.ID, objc.Sel("hash"))
 	return rv
 }
-func (v VZEntropyDeviceConfiguration) Superclass() objectivec.Class {
-	rv := objc.SendIfResponds[objectivec.Class](v.ID, objc.Sel("superclass"))
-	return objectivec.Class(rv)
+func (v VZEntropyDeviceConfiguration) Superclass() objc.Class {
+	rv := objc.SendIfResponds[objc.Class](v.ID, objc.Sel("superclass"))
+	return rv
 }

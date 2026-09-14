@@ -93,7 +93,7 @@ type IMLModelAssetResourceFactoryInMemoryImpl interface {
 	DebugDescription() string
 	Description() string
 	Hash() uint64
-	Superclass() objectivec.Class
+	Superclass() objc.Class
 }
 
 // Init initializes the instance.
@@ -115,7 +115,7 @@ func NewMLModelAssetResourceFactoryInMemoryImpl() MLModelAssetResourceFactoryInM
 	return rv
 }
 
-func NewModelAssetResourceFactoryInMemoryImplWithArchiveData(data objectivec.IObject) MLModelAssetResourceFactoryInMemoryImpl {
+func NewMLModelAssetResourceFactoryInMemoryImplWithArchiveData(data objectivec.IObject) MLModelAssetResourceFactoryInMemoryImpl {
 	instance := getMLModelAssetResourceFactoryInMemoryImplClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithArchiveData:"), data)
 	return MLModelAssetResourceFactoryInMemoryImplFromID(rv)
@@ -172,7 +172,7 @@ func (m MLModelAssetResourceFactoryInMemoryImpl) Hash() uint64 {
 	rv := objc.SendIfResponds[uint64](m.ID, objc.Sel("hash"))
 	return rv
 }
-func (m MLModelAssetResourceFactoryInMemoryImpl) Superclass() objectivec.Class {
-	rv := objc.SendIfResponds[objectivec.Class](m.ID, objc.Sel("superclass"))
-	return objectivec.Class(rv)
+func (m MLModelAssetResourceFactoryInMemoryImpl) Superclass() objc.Class {
+	rv := objc.SendIfResponds[objc.Class](m.ID, objc.Sel("superclass"))
+	return rv
 }

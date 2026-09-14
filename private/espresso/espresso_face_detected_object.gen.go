@@ -105,7 +105,7 @@ type IEspressoFaceDetectedObject interface {
 	DebugDescription() string
 	Description() string
 	Hash() uint64
-	Superclass() objectivec.Class
+	Superclass() objc.Class
 }
 
 // Init initializes the instance.
@@ -178,7 +178,7 @@ func (e EspressoFaceDetectedObject) ObjectType() int64 {
 func (e EspressoFaceDetectedObject) SetObjectType(value int64) {
 	objc.SendIfResponds[struct{}](e.ID, objc.Sel("setObjectType:"), value)
 }
-func (e EspressoFaceDetectedObject) Superclass() objectivec.Class {
-	rv := objc.SendIfResponds[objectivec.Class](e.ID, objc.Sel("superclass"))
-	return objectivec.Class(rv)
+func (e EspressoFaceDetectedObject) Superclass() objc.Class {
+	rv := objc.SendIfResponds[objc.Class](e.ID, objc.Sel("superclass"))
+	return rv
 }

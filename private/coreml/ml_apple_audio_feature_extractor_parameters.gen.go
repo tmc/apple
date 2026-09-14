@@ -92,7 +92,7 @@ func NewMLAppleAudioFeatureExtractorParameters() MLAppleAudioFeatureExtractorPar
 	return rv
 }
 
-func NewAppleAudioFeatureExtractorParametersWithSoundPrintParameters(parameters objectivec.IObject) MLAppleAudioFeatureExtractorParameters {
+func NewMLAppleAudioFeatureExtractorParametersWithSoundPrintParameters(parameters objectivec.IObject) MLAppleAudioFeatureExtractorParameters {
 	instance := getMLAppleAudioFeatureExtractorParametersClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithSoundPrintParameters:"), parameters)
 	return MLAppleAudioFeatureExtractorParametersFromID(rv)

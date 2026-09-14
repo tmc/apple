@@ -86,7 +86,7 @@ type IMLAllComputeDeviceRegistry interface {
 	DebugDescription() string
 	Description() string
 	Hash() uint64
-	Superclass() objectivec.Class
+	Superclass() objc.Class
 }
 
 // Init initializes the instance.
@@ -108,7 +108,7 @@ func NewMLAllComputeDeviceRegistry() MLAllComputeDeviceRegistry {
 	return rv
 }
 
-func NewAllComputeDeviceRegistryWithDeviceRegistries(registries objectivec.IObject) MLAllComputeDeviceRegistry {
+func NewMLAllComputeDeviceRegistryWithDeviceRegistries(registries objectivec.IObject) MLAllComputeDeviceRegistry {
 	instance := getMLAllComputeDeviceRegistryClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithDeviceRegistries:"), registries)
 	return MLAllComputeDeviceRegistryFromID(rv)
@@ -148,7 +148,7 @@ func (m MLAllComputeDeviceRegistry) RegisteredComputeDevices() foundation.INSArr
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("registeredComputeDevices"))
 	return foundation.NSArrayFromID(objc.ID(rv))
 }
-func (m MLAllComputeDeviceRegistry) Superclass() objectivec.Class {
-	rv := objc.SendIfResponds[objectivec.Class](m.ID, objc.Sel("superclass"))
-	return objectivec.Class(rv)
+func (m MLAllComputeDeviceRegistry) Superclass() objc.Class {
+	rv := objc.SendIfResponds[objc.Class](m.ID, objc.Sel("superclass"))
+	return rv
 }

@@ -104,7 +104,7 @@ func NewMLState() MLState {
 	return rv
 }
 
-func NewStateWithBackings(backings objectivec.IObject) MLState {
+func NewMLStateWithBackings(backings objectivec.IObject) MLState {
 	instance := getMLStateClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithBackings:"), backings)
 	return MLStateFromID(rv)

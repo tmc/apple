@@ -104,7 +104,7 @@ func NewVZMacGraphicsDisplay() VZMacGraphicsDisplay {
 	return rv
 }
 
-func NewMacGraphicsDisplayWithConfigurationError(configuration objectivec.IObject) (VZMacGraphicsDisplay, error) {
+func NewVZMacGraphicsDisplayWithConfigurationError(configuration objectivec.IObject) (VZMacGraphicsDisplay, error) {
 	var errorPtr objc.ID
 	instance := getVZMacGraphicsDisplayClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithConfiguration:error:"), configuration, unsafe.Pointer(&errorPtr))
@@ -118,7 +118,7 @@ func NewMacGraphicsDisplayWithConfigurationError(configuration objectivec.IObjec
 	return VZMacGraphicsDisplayFromID(rv), nil
 }
 
-func NewMacGraphicsDisplayWithVirtualMachineGraphicsDeviceIndexFramebufferIndexUuid(machine objectivec.IObject, index uint64, index2 uint64, uuid objectivec.IObject) VZMacGraphicsDisplay {
+func NewVZMacGraphicsDisplayWithVirtualMachineGraphicsDeviceIndexFramebufferIndexUuid(machine objectivec.IObject, index uint64, index2 uint64, uuid objectivec.IObject) VZMacGraphicsDisplay {
 	instance := getVZMacGraphicsDisplayClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithVirtualMachine:graphicsDeviceIndex:framebufferIndex:uuid:"), machine, index, index2, uuid)
 	return VZMacGraphicsDisplayFromID(rv)

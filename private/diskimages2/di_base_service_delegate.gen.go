@@ -110,7 +110,7 @@ type IDIBaseServiceDelegate interface {
 	DebugDescription() string
 	Description() string
 	Hash() uint64
-	Superclass() objectivec.Class
+	Superclass() objc.Class
 }
 
 // Init initializes the instance.
@@ -184,7 +184,7 @@ func (d DIBaseServiceDelegate) Listener() foundation.NSXPCListener {
 func (d DIBaseServiceDelegate) SetListener(value foundation.NSXPCListener) {
 	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setListener:"), value)
 }
-func (d DIBaseServiceDelegate) Superclass() objectivec.Class {
-	rv := objc.SendIfResponds[objectivec.Class](d.ID, objc.Sel("superclass"))
-	return objectivec.Class(rv)
+func (d DIBaseServiceDelegate) Superclass() objc.Class {
+	rv := objc.SendIfResponds[objc.Class](d.ID, objc.Sel("superclass"))
+	return rv
 }

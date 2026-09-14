@@ -114,7 +114,7 @@ type IGTMioShaderProfilerPipelineState interface {
 	DebugDescription() string
 	Description() string
 	Hash() uint64
-	Superclass() objectivec.Class
+	Superclass() objc.Class
 }
 
 // Init initializes the instance.
@@ -197,9 +197,9 @@ func (g GTMioShaderProfilerPipelineState) ShaderFunctions() foundation.INSDictio
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("shaderFunctions"))
 	return foundation.NSDictionaryFromID(objc.ID(rv))
 }
-func (g GTMioShaderProfilerPipelineState) Superclass() objectivec.Class {
-	rv := objc.SendIfResponds[objectivec.Class](g.ID, objc.Sel("superclass"))
-	return objectivec.Class(rv)
+func (g GTMioShaderProfilerPipelineState) Superclass() objc.Class {
+	rv := objc.SendIfResponds[objc.Class](g.ID, objc.Sel("superclass"))
+	return rv
 }
 func (g GTMioShaderProfilerPipelineState) TimingInfo() IGTShaderProfilerTimingInfo {
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("timingInfo"))

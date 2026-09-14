@@ -116,7 +116,7 @@ func NewGTMioTraceShaderCliqueInstructionTraceTrackGroup() GTMioTraceShaderCliqu
 	return rv
 }
 
-func NewGTMioTraceShaderCliqueInstructionTraceTrackGroupWithIdScopeScopeIdentifierLevelLevelIdentifier(id int, scope uint16, identifier uint64, level uint16, identifier2 uint32) GTMioTraceShaderCliqueInstructionTraceTrackGroup {
+func NewGTMioTraceShaderCliqueInstructionTraceTrackGroupWithIdScopeScopeIdentifierLevelLevelIdentifier(id int32, scope uint16, identifier uint64, level uint16, identifier2 uint32) GTMioTraceShaderCliqueInstructionTraceTrackGroup {
 	instance := getGTMioTraceShaderCliqueInstructionTraceTrackGroupClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithId:scope:scopeIdentifier:level:levelIdentifier:"), id, scope, identifier, level, identifier2)
 	return GTMioTraceShaderCliqueInstructionTraceTrackGroupFromID(rv)

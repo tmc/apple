@@ -109,7 +109,7 @@ type IEspressoInnerProductWeightsForMPS interface {
 	DebugDescription() string
 	Description() string
 	Hash() uint64
-	Superclass() objectivec.Class
+	Superclass() objc.Class
 }
 
 // Init initializes the instance.
@@ -189,7 +189,7 @@ func (e EspressoInnerProductWeightsForMPS) Hash() uint64 {
 	rv := objc.SendIfResponds[uint64](e.ID, objc.Sel("hash"))
 	return rv
 }
-func (e EspressoInnerProductWeightsForMPS) Superclass() objectivec.Class {
-	rv := objc.SendIfResponds[objectivec.Class](e.ID, objc.Sel("superclass"))
-	return objectivec.Class(rv)
+func (e EspressoInnerProductWeightsForMPS) Superclass() objc.Class {
+	rv := objc.SendIfResponds[objc.Class](e.ID, objc.Sel("superclass"))
+	return rv
 }

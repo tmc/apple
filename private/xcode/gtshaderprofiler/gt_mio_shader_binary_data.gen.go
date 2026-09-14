@@ -204,7 +204,7 @@ type IGTMioShaderBinaryData interface {
 
 	Address() uint64
 	AddressForInstructionAtIndex(index uint32) uint64
-	AllocatedRegisterCount() int
+	AllocatedRegisterCount() int32
 	BinaryRangeIndexForInstructionIndex(index uint32) uint32
 	CachedISAFileURL() foundation.NSURL
 	Cost() *GTMioCostInfo
@@ -253,7 +253,7 @@ type IGTMioShaderBinaryData interface {
 	IsaPrefixForInstructionAtIndex(index uint32) objectivec.IObject
 	IsaStrings() foundation.INSArray
 	ProgramType() uint16
-	RegisterCountForInstructionAtIndexType(index uint32, type_ uint32) int
+	RegisterCountForInstructionAtIndexType(index uint32, type_ uint32) int32
 	TotalCostForScopeScopeIdentifierDataMaster(scope uint16, identifier uint64, master uint16) float64
 	TraceCount() uint64
 	TraceData() unsafe.Pointer
@@ -268,7 +268,7 @@ type IGTMioShaderBinaryData interface {
 	DebugDescription() string
 	Description() string
 	Hash() uint64
-	Superclass() objectivec.Class
+	Superclass() objc.Class
 }
 
 // Init initializes the instance.
@@ -300,8 +300,8 @@ func (g GTMioShaderBinaryData) AddressForInstructionAtIndex(index uint32) uint64
 	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("addressForInstructionAtIndex:"), index)
 	return rv
 }
-func (g GTMioShaderBinaryData) AllocatedRegisterCount() int {
-	rv := objc.SendIfResponds[int](g.ID, objc.Sel("allocatedRegisterCount"))
+func (g GTMioShaderBinaryData) AllocatedRegisterCount() int32 {
+	rv := objc.SendIfResponds[int32](g.ID, objc.Sel("allocatedRegisterCount"))
 	return rv
 }
 func (g GTMioShaderBinaryData) BinaryRangeIndexForInstructionIndex(index uint32) uint32 {
@@ -424,8 +424,8 @@ func (g GTMioShaderBinaryData) IsaPrefixForInstructionAtIndex(index uint32) obje
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("isaPrefixForInstructionAtIndex:"), index)
 	return objectivec.Object{ID: rv}
 }
-func (g GTMioShaderBinaryData) RegisterCountForInstructionAtIndexType(index uint32, type_ uint32) int {
-	rv := objc.SendIfResponds[int](g.ID, objc.Sel("registerCountForInstructionAtIndex:type:"), index, type_)
+func (g GTMioShaderBinaryData) RegisterCountForInstructionAtIndexType(index uint32, type_ uint32) int32 {
+	rv := objc.SendIfResponds[int32](g.ID, objc.Sel("registerCountForInstructionAtIndex:type:"), index, type_)
 	return rv
 }
 func (g GTMioShaderBinaryData) TotalCostForScopeScopeIdentifierDataMaster(scope uint16, identifier uint64, master uint16) float64 {
@@ -545,9 +545,9 @@ func (g GTMioShaderBinaryData) ProgramType() uint16 {
 	rv := objc.SendIfResponds[uint16](g.ID, objc.Sel("programType"))
 	return rv
 }
-func (g GTMioShaderBinaryData) Superclass() objectivec.Class {
-	rv := objc.SendIfResponds[objectivec.Class](g.ID, objc.Sel("superclass"))
-	return objectivec.Class(rv)
+func (g GTMioShaderBinaryData) Superclass() objc.Class {
+	rv := objc.SendIfResponds[objc.Class](g.ID, objc.Sel("superclass"))
+	return rv
 }
 func (g GTMioShaderBinaryData) TraceCount() uint64 {
 	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("traceCount"))

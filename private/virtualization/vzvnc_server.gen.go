@@ -144,7 +144,7 @@ type IVZVNCServer interface {
 	DebugDescription() string
 	Description() string
 	Hash() uint64
-	Superclass() objectivec.Class
+	Superclass() objc.Class
 }
 
 // Init initializes the instance.
@@ -288,9 +288,9 @@ func (v VZVNCServer) State() int64 {
 func (v VZVNCServer) SetState(value int64) {
 	objc.SendIfResponds[struct{}](v.ID, objc.Sel("setState:"), value)
 }
-func (v VZVNCServer) Superclass() objectivec.Class {
-	rv := objc.SendIfResponds[objectivec.Class](v.ID, objc.Sel("superclass"))
-	return objectivec.Class(rv)
+func (v VZVNCServer) Superclass() objc.Class {
+	rv := objc.SendIfResponds[objc.Class](v.ID, objc.Sel("superclass"))
+	return rv
 }
 func (v VZVNCServer) VirtualMachine() IVZVirtualMachine {
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("virtualMachine"))

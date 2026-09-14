@@ -89,7 +89,7 @@ func (_MLParameterUtilsClass MLParameterUtilsClass) NumberForKeyInDictionary(key
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_MLParameterUtilsClass.class), objc.Sel("numberForKey:inDictionary:"), key, dictionary)
 	return objectivec.Object{ID: rv}
 }
-func (_MLParameterUtilsClass MLParameterUtilsClass) ObjectForKeyClassDictionary(key objectivec.IObject, class objectivec.Class, dictionary objectivec.IObject) objectivec.IObject {
+func (_MLParameterUtilsClass MLParameterUtilsClass) ObjectForKeyClassDictionary(key objectivec.IObject, class objc.Class, dictionary objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_MLParameterUtilsClass.class), objc.Sel("objectForKey:class:dictionary:"), key, class, dictionary)
 	return objectivec.Object{ID: rv}
 }

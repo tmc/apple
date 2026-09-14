@@ -138,7 +138,7 @@ func NewMLTask() MLTask {
 	return rv
 }
 
-func NewTaskWithState(state int64) MLTask {
+func NewMLTaskWithState(state int64) MLTask {
 	instance := getMLTaskClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithState:"), state)
 	return MLTaskFromID(rv)

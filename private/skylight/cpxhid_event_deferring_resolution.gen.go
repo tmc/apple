@@ -91,7 +91,7 @@ type ICPXHIDEventDeferringResolution interface {
 
 	ConnectionID() uint32
 	Environment() unsafe.Pointer
-	Pid() int
+	Pid() int32
 	ProcessRecord() *CPSProcessRec
 	Token() unsafe.Pointer
 	InitWithProcess(process *CPSProcessRec) CPXHIDEventDeferringResolution
@@ -99,7 +99,7 @@ type ICPXHIDEventDeferringResolution interface {
 	DebugDescription() string
 	Description() string
 	Hash() uint64
-	Superclass() objectivec.Class
+	Superclass() objc.Class
 }
 
 // Init initializes the instance.
@@ -162,17 +162,17 @@ func (c CPXHIDEventDeferringResolution) Hash() uint64 {
 	rv := objc.SendIfResponds[uint64](c.ID, objc.Sel("hash"))
 	return rv
 }
-func (c CPXHIDEventDeferringResolution) Pid() int {
-	rv := objc.SendIfResponds[int](c.ID, objc.Sel("pid"))
+func (c CPXHIDEventDeferringResolution) Pid() int32 {
+	rv := objc.SendIfResponds[int32](c.ID, objc.Sel("pid"))
 	return rv
 }
 func (c CPXHIDEventDeferringResolution) ProcessRecord() *CPSProcessRec {
 	rv := objc.SendIfResponds[unsafe.Pointer](c.ID, objc.Sel("processRecord"))
 	return (*CPSProcessRec)(rv)
 }
-func (c CPXHIDEventDeferringResolution) Superclass() objectivec.Class {
-	rv := objc.SendIfResponds[objectivec.Class](c.ID, objc.Sel("superclass"))
-	return objectivec.Class(rv)
+func (c CPXHIDEventDeferringResolution) Superclass() objc.Class {
+	rv := objc.SendIfResponds[objc.Class](c.ID, objc.Sel("superclass"))
+	return rv
 }
 func (c CPXHIDEventDeferringResolution) Token() unsafe.Pointer {
 	rv := objc.SendIfResponds[unsafe.Pointer](c.ID, objc.Sel("token"))

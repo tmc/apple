@@ -130,7 +130,7 @@ type IMLE5RangeShapeExecutionStreamOperationPool interface {
 	DebugDescription() string
 	Description() string
 	Hash() uint64
-	Superclass() objectivec.Class
+	Superclass() objc.Class
 }
 
 // Init initializes the instance.
@@ -152,7 +152,7 @@ func NewMLE5RangeShapeExecutionStreamOperationPool() MLE5RangeShapeExecutionStre
 	return rv
 }
 
-func NewE5RangeShapeExecutionStreamOperationPoolWithProgramLibraryFunctionNameModelDescriptionConfigurationModelSignpostIdCompilerVersionInfo(library objectivec.IObject, name objectivec.IObject, description objectivec.IObject, configuration objectivec.IObject, id uint64, info objectivec.IObject) MLE5RangeShapeExecutionStreamOperationPool {
+func NewMLE5RangeShapeExecutionStreamOperationPoolWithProgramLibraryFunctionNameModelDescriptionConfigurationModelSignpostIdCompilerVersionInfo(library objectivec.IObject, name objectivec.IObject, description objectivec.IObject, configuration objectivec.IObject, id uint64, info objectivec.IObject) MLE5RangeShapeExecutionStreamOperationPool {
 	instance := getMLE5RangeShapeExecutionStreamOperationPoolClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithProgramLibrary:functionName:modelDescription:configuration:modelSignpostId:compilerVersionInfo:"), library, name, description, configuration, id, info)
 	return MLE5RangeShapeExecutionStreamOperationPoolFromID(rv)
@@ -286,7 +286,7 @@ func (m MLE5RangeShapeExecutionStreamOperationPool) ShapeHashToPoolMap() foundat
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("shapeHashToPoolMap"))
 	return foundation.NSDictionaryFromID(objc.ID(rv))
 }
-func (m MLE5RangeShapeExecutionStreamOperationPool) Superclass() objectivec.Class {
-	rv := objc.SendIfResponds[objectivec.Class](m.ID, objc.Sel("superclass"))
-	return objectivec.Class(rv)
+func (m MLE5RangeShapeExecutionStreamOperationPool) Superclass() objc.Class {
+	rv := objc.SendIfResponds[objc.Class](m.ID, objc.Sel("superclass"))
+	return rv
 }

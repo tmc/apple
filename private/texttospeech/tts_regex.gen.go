@@ -91,7 +91,7 @@ type ITTSRegex interface {
 
 	// Topic: Methods
 
-	_matchFromOvectorMatchesStringLength(ovector *uint64, matches int, string_ string, length uint64) objectivec.IObject
+	_matchFromOvectorMatchesStringLength(ovector *uint64, matches int32, string_ string, length uint64) objectivec.IObject
 	CompiledPCRERegex() Pcre2RealCode8Ref
 	SetCompiledPCRERegex(value Pcre2RealCode8Ref)
 	EnumerateMatchesInCStringLengthUsingBlock(cString string, length uint64, block VoidHandler)
@@ -154,13 +154,13 @@ func NewTTSRegexWithPerlPattern(pattern objectivec.IObject) TTSRegex {
 	return TTSRegexFromID(rv)
 }
 
-func (t TTSRegex) _matchFromOvectorMatchesStringLength(ovector *uint64, matches int, string_ string, length uint64) objectivec.IObject {
+func (t TTSRegex) _matchFromOvectorMatchesStringLength(ovector *uint64, matches int32, string_ string, length uint64) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](t.ID, objc.Sel("_matchFromOvector:matches:string:length:"), unsafe.Pointer(ovector), matches, unsafe.Pointer(unsafe.StringData(string_+"\x00")), length)
 	return objectivec.Object{ID: rv}
 }
 
 // MatchFromOvectorMatchesStringLength is an exported wrapper for the private method _matchFromOvectorMatchesStringLength.
-func (t TTSRegex) MatchFromOvectorMatchesStringLength(ovector *uint64, matches int, string_ string, length uint64) (objectivec.IObject, error) {
+func (t TTSRegex) MatchFromOvectorMatchesStringLength(ovector *uint64, matches int32, string_ string, length uint64) (objectivec.IObject, error) {
 	if !objc.RespondsToSelector(t.ID, objc.Sel("_matchFromOvector:matches:string:length:")) {
 		err := &objc.UnrecognizedSelectorError{Selector: "_matchFromOvector:matches:string:length:"}
 		return nil, err

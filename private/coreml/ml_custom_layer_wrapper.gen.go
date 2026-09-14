@@ -108,7 +108,7 @@ type IMLCustomLayerWrapper interface {
 	DebugDescription() string
 	Description() string
 	Hash() uint64
-	Superclass() objectivec.Class
+	Superclass() objc.Class
 }
 
 // Init initializes the instance.
@@ -130,7 +130,7 @@ func NewMLCustomLayerWrapper() MLCustomLayerWrapper {
 	return rv
 }
 
-func NewCustomLayerWrapperWithParameters(parameters objectivec.IObject) MLCustomLayerWrapper {
+func NewMLCustomLayerWrapperWithParameters(parameters objectivec.IObject) MLCustomLayerWrapper {
 	instance := getMLCustomLayerWrapperClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithParameters:"), parameters)
 	return MLCustomLayerWrapperFromID(rv)
@@ -222,7 +222,7 @@ func (m MLCustomLayerWrapper) NdMode() bool {
 	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("ndMode"))
 	return rv
 }
-func (m MLCustomLayerWrapper) Superclass() objectivec.Class {
-	rv := objc.SendIfResponds[objectivec.Class](m.ID, objc.Sel("superclass"))
-	return objectivec.Class(rv)
+func (m MLCustomLayerWrapper) Superclass() objc.Class {
+	rv := objc.SendIfResponds[objc.Class](m.ID, objc.Sel("superclass"))
+	return rv
 }

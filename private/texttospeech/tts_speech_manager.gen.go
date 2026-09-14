@@ -307,8 +307,8 @@ type ITTSSpeechManager interface {
 	SetAudioOperationQueue(value objectivec.Object)
 	AudioQueueFlags() uint32
 	SetAudioQueueFlags(value uint32)
-	AudioSession() objectivec.IObject
-	SetAudioSession(value objectivec.IObject)
+	AudioSession() objc.ID
+	SetAudioSession(value objc.ID)
 	AudioSessionCategory() string
 	SetAudioSessionCategory(value string)
 	AudioSessionCategoryOptions() uint64
@@ -367,7 +367,7 @@ type ITTSSpeechManager interface {
 	DebugDescription() string
 	Description() string
 	Hash() uint64
-	Superclass() objectivec.Class
+	Superclass() objc.Class
 }
 
 // Init initializes the instance.
@@ -986,11 +986,11 @@ func (t TTSSpeechManager) AudioQueueFlags() uint32 {
 func (t TTSSpeechManager) SetAudioQueueFlags(value uint32) {
 	objc.SendIfResponds[struct{}](t.ID, objc.Sel("setAudioQueueFlags:"), value)
 }
-func (t TTSSpeechManager) AudioSession() objectivec.IObject {
+func (t TTSSpeechManager) AudioSession() objc.ID {
 	rv := objc.SendIfResponds[objc.ID](t.ID, objc.Sel("audioSession"))
-	return objectivec.Object{ID: rv}
+	return rv
 }
-func (t TTSSpeechManager) SetAudioSession(value objectivec.IObject) {
+func (t TTSSpeechManager) SetAudioSession(value objc.ID) {
 	objc.SendIfResponds[struct{}](t.ID, objc.Sel("setAudioSession:"), value)
 }
 func (t TTSSpeechManager) AudioSessionCategory() string {
@@ -1118,9 +1118,9 @@ func (t TTSSpeechManager) SpeechSource() string {
 func (t TTSSpeechManager) SetSpeechSource(value string) {
 	objc.SendIfResponds[struct{}](t.ID, objc.Sel("setSpeechSource:"), objc.String(value))
 }
-func (t TTSSpeechManager) Superclass() objectivec.Class {
-	rv := objc.SendIfResponds[objectivec.Class](t.ID, objc.Sel("superclass"))
-	return objectivec.Class(rv)
+func (t TTSSpeechManager) Superclass() objc.Class {
+	rv := objc.SendIfResponds[objc.Class](t.ID, objc.Sel("superclass"))
+	return rv
 }
 func (t TTSSpeechManager) UsesAuxiliarySession() bool {
 	rv := objc.SendIfResponds[bool](t.ID, objc.Sel("usesAuxiliarySession"))

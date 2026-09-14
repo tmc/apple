@@ -82,9 +82,9 @@ func NewDiskImages2() DiskImages2 {
 	return rv
 }
 
-func (_DiskImages2Class DiskImages2Class) AttachWithParamsHandleError(params IDIAttachParams, handle IDIDeviceHandle) (bool, error) {
+func (_DiskImages2Class DiskImages2Class) AttachWithParamsHandleError(params IDIAttachParams, handle *DIDeviceHandle) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](objc.ID(_DiskImages2Class.class), objc.Sel("attachWithParams:handle:error:"), params, handle, unsafe.Pointer(&errorPtr))
+	rv := objc.Send[bool](objc.ID(_DiskImages2Class.class), objc.Sel("attachWithParams:handle:error:"), params, unsafe.Pointer(handle), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -95,9 +95,9 @@ func (_DiskImages2Class DiskImages2Class) AttachWithParamsHandleError(params IDI
 	return rv, nil
 
 }
-func (_DiskImages2Class DiskImages2Class) ManagedAttachWithParamsHandleError(params IDIAttachParams, handle IDIDeviceHandle) (bool, error) {
+func (_DiskImages2Class DiskImages2Class) ManagedAttachWithParamsHandleError(params IDIAttachParams, handle *DIDeviceHandle) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](objc.ID(_DiskImages2Class.class), objc.Sel("managedAttachWithParams:handle:error:"), params, handle, unsafe.Pointer(&errorPtr))
+	rv := objc.Send[bool](objc.ID(_DiskImages2Class.class), objc.Sel("managedAttachWithParams:handle:error:"), params, unsafe.Pointer(handle), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)

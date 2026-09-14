@@ -123,7 +123,7 @@ type IGTAGX2ShaderDiassembly interface {
 	DebugDescription() string
 	Description() string
 	Hash() uint64
-	Superclass() objectivec.Class
+	Superclass() objc.Class
 }
 
 // Init initializes the instance.
@@ -229,7 +229,7 @@ func (g GTAGX2ShaderDiassembly) OpcodeType() uint32 {
 func (g GTAGX2ShaderDiassembly) SetOpcodeType(value uint32) {
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setOpcodeType:"), value)
 }
-func (g GTAGX2ShaderDiassembly) Superclass() objectivec.Class {
-	rv := objc.SendIfResponds[objectivec.Class](g.ID, objc.Sel("superclass"))
-	return objectivec.Class(rv)
+func (g GTAGX2ShaderDiassembly) Superclass() objc.Class {
+	rv := objc.SendIfResponds[objc.Class](g.ID, objc.Sel("superclass"))
+	return rv
 }

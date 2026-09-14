@@ -7,7 +7,6 @@ import (
 
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
-	"github.com/tmc/apple/objectivec"
 )
 
 // The class instance for the [VZUSBMassStorageDevice] class.
@@ -99,7 +98,7 @@ type IVZUSBMassStorageDevice interface {
 	DebugDescription() string
 	Description() string
 	Hash() uint64
-	Superclass() objectivec.Class
+	Superclass() objc.Class
 	UsbController() IVZUSBController
 	SetUsbController(value IVZUSBController)
 }
@@ -146,9 +145,9 @@ func (v VZUSBMassStorageDevice) IsPointingDevice() bool {
 	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("isPointingDevice"))
 	return rv
 }
-func (v VZUSBMassStorageDevice) Superclass() objectivec.Class {
-	rv := objc.SendIfResponds[objectivec.Class](v.ID, objc.Sel("superclass"))
-	return objectivec.Class(rv)
+func (v VZUSBMassStorageDevice) Superclass() objc.Class {
+	rv := objc.SendIfResponds[objc.Class](v.ID, objc.Sel("superclass"))
+	return rv
 }
 func (v VZUSBMassStorageDevice) UsbController() IVZUSBController {
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("usbController"))

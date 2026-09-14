@@ -86,7 +86,7 @@ type IMLNeuralEngineComputeDeviceRegistry interface {
 	DebugDescription() string
 	Description() string
 	Hash() uint64
-	Superclass() objectivec.Class
+	Superclass() objc.Class
 }
 
 // Init initializes the instance.
@@ -108,7 +108,7 @@ func NewMLNeuralEngineComputeDeviceRegistry() MLNeuralEngineComputeDeviceRegistr
 	return rv
 }
 
-func NewNeuralEngineComputeDeviceRegistryWithNeuralEngineDevice(device objectivec.IObject) MLNeuralEngineComputeDeviceRegistry {
+func NewMLNeuralEngineComputeDeviceRegistryWithNeuralEngineDevice(device objectivec.IObject) MLNeuralEngineComputeDeviceRegistry {
 	instance := getMLNeuralEngineComputeDeviceRegistryClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithNeuralEngineDevice:"), device)
 	return MLNeuralEngineComputeDeviceRegistryFromID(rv)
@@ -144,7 +144,7 @@ func (m MLNeuralEngineComputeDeviceRegistry) RegisteredComputeDevices() foundati
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("registeredComputeDevices"))
 	return foundation.NSArrayFromID(objc.ID(rv))
 }
-func (m MLNeuralEngineComputeDeviceRegistry) Superclass() objectivec.Class {
-	rv := objc.SendIfResponds[objectivec.Class](m.ID, objc.Sel("superclass"))
-	return objectivec.Class(rv)
+func (m MLNeuralEngineComputeDeviceRegistry) Superclass() objc.Class {
+	rv := objc.SendIfResponds[objc.Class](m.ID, objc.Sel("superclass"))
+	return rv
 }

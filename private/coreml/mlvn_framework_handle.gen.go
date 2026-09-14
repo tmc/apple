@@ -112,7 +112,7 @@ type IMLVNFrameworkHandle interface {
 
 	// Topic: Methods
 
-	VNImageBufferClass() objectivec.Class
+	VNImageBufferClass() objc.Class
 	CreatePixelBufferFromCGImageConstraintCropRectCropAndScaleOptionOptionsError(cGImage coregraphics.CGImageRef, constraint objectivec.IObject, rect corefoundation.CGRect, option uint64, options objectivec.IObject) (corevideo.CVImageBufferRef, error)
 	CreatePixelBufferFromImageAtURLConstraintCropRectCropAndScaleOptionOptionsError(url foundation.NSURL, constraint objectivec.IObject, rect corefoundation.CGRect, option uint64, options objectivec.IObject) (corevideo.CVImageBufferRef, error)
 	CreatePixelBufferFromVNImageBufferConstraintCropRectCropAndScaleOptionOptionsError(buffer objectivec.IObject, constraint objectivec.IObject, rect corefoundation.CGRect, option uint64, options objectivec.IObject) (corevideo.CVImageBufferRef, error)
@@ -234,9 +234,9 @@ func (_MLVNFrameworkHandleClass MLVNFrameworkHandleClass) SharedHandle() MLVNFra
 	return MLVNFrameworkHandleFromID(rv)
 }
 
-func (m MLVNFrameworkHandle) VNImageBufferClass() objectivec.Class {
-	rv := objc.SendIfResponds[objectivec.Class](m.ID, objc.Sel("VNImageBufferClass"))
-	return objectivec.Class(rv)
+func (m MLVNFrameworkHandle) VNImageBufferClass() objc.Class {
+	rv := objc.SendIfResponds[objc.Class](m.ID, objc.Sel("VNImageBufferClass"))
+	return rv
 }
 func (m MLVNFrameworkHandle) DetectionPrintShapesImpl() VoidHandler {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("detectionPrintShapesImpl"))

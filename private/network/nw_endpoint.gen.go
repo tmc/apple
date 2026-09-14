@@ -108,7 +108,7 @@ type INWEndpoint interface {
 	SetAlternatePort(value uint16)
 	CopyCEndpoint() objectivec.IObject
 	CreateProtocolBufferObject() objectivec.IObject
-	DescriptionWithIndentShowFullContent(indent int, content bool) objectivec.IObject
+	DescriptionWithIndentShowFullContent(indent int32, content bool) objectivec.IObject
 	EncodeWithCoder(coder foundation.INSCoder)
 	EncodedData() objectivec.IObject
 	Interface() INWInterface
@@ -164,7 +164,7 @@ func (n NWEndpoint) CreateProtocolBufferObject() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](n.ID, objc.Sel("createProtocolBufferObject"))
 	return objectivec.Object{ID: rv}
 }
-func (n NWEndpoint) DescriptionWithIndentShowFullContent(indent int, content bool) objectivec.IObject {
+func (n NWEndpoint) DescriptionWithIndentShowFullContent(indent int32, content bool) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](n.ID, objc.Sel("descriptionWithIndent:showFullContent:"), indent, content)
 	return objectivec.Object{ID: rv}
 }
@@ -184,9 +184,9 @@ func (n NWEndpoint) InitWithEndpoint(endpoint objectivec.IObject) NWEndpoint {
 	return rv
 }
 
-func (_NWEndpointClass NWEndpointClass) CopyClassForEndpointType(type_ int) objectivec.Class {
-	rv := objc.SendIfResponds[objectivec.Class](objc.ID(_NWEndpointClass.class), objc.Sel("copyClassForEndpointType:"), type_)
-	return objectivec.Class(rv)
+func (_NWEndpointClass NWEndpointClass) CopyClassForEndpointType(type_ int32) objc.Class {
+	rv := objc.SendIfResponds[objc.Class](objc.ID(_NWEndpointClass.class), objc.Sel("copyClassForEndpointType:"), type_)
+	return rv
 }
 func (_NWEndpointClass NWEndpointClass) EndpointType() uint32 {
 	rv := objc.SendIfResponds[uint32](objc.ID(_NWEndpointClass.class), objc.Sel("endpointType"))

@@ -113,7 +113,7 @@ type IMLSlidingWindowsBrick interface {
 	DebugDescription() string
 	Description() string
 	Hash() uint64
-	Superclass() objectivec.Class
+	Superclass() objc.Class
 }
 
 // Init initializes the instance.
@@ -135,7 +135,7 @@ func NewMLSlidingWindowsBrick() MLSlidingWindowsBrick {
 	return rv
 }
 
-func NewSlidingWindowsBrickWithParameters(parameters objectivec.IObject) MLSlidingWindowsBrick {
+func NewMLSlidingWindowsBrickWithParameters(parameters objectivec.IObject) MLSlidingWindowsBrick {
 	instance := getMLSlidingWindowsBrickClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithParameters:"), parameters)
 	return MLSlidingWindowsBrickFromID(rv)
@@ -201,7 +201,7 @@ func (m MLSlidingWindowsBrick) Step() foundation.NSNumber {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("step"))
 	return foundation.NSNumberFromID(objc.ID(rv))
 }
-func (m MLSlidingWindowsBrick) Superclass() objectivec.Class {
-	rv := objc.SendIfResponds[objectivec.Class](m.ID, objc.Sel("superclass"))
-	return objectivec.Class(rv)
+func (m MLSlidingWindowsBrick) Superclass() objc.Class {
+	rv := objc.SendIfResponds[objc.Class](m.ID, objc.Sel("superclass"))
+	return rv
 }

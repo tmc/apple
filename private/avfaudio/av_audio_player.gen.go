@@ -132,7 +132,7 @@ func NewAVAudioPlayer() AVAudioPlayer {
 	return rv
 }
 
-func NewAudioPlayerBase() AVAudioPlayer {
+func NewAVAudioPlayerBase() AVAudioPlayer {
 	instance := getAVAudioPlayerClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initBase"))
 	return AVAudioPlayerFromID(rv)

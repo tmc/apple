@@ -86,12 +86,12 @@ type ITTSStringTransformation interface {
 
 	// Topic: Methods
 
-	FinalRange() foundation.NSRange
-	SetFinalRange(value foundation.NSRange)
+	FinalRange() foundation.Range
+	SetFinalRange(value foundation.Range)
 	OffsetFromEnd() uint64
 	SetOffsetFromEnd(value uint64)
-	Range() foundation.NSRange
-	SetRange(value foundation.NSRange)
+	Range() foundation.Range
+	SetRange(value foundation.Range)
 	Replacement() string
 	SetReplacement(value string)
 	SizeDelta() int64
@@ -132,11 +132,11 @@ func (t TTSStringTransformation) InitWithRangeAndReplacement(range_ foundation.N
 	return rv
 }
 
-func (t TTSStringTransformation) FinalRange() foundation.NSRange {
+func (t TTSStringTransformation) FinalRange() foundation.Range {
 	rv := objc.SendIfResponds[foundation.NSRange](t.ID, objc.Sel("finalRange"))
-	return foundation.NSRange(rv)
+	return foundation.Range(rv)
 }
-func (t TTSStringTransformation) SetFinalRange(value foundation.NSRange) {
+func (t TTSStringTransformation) SetFinalRange(value foundation.Range) {
 	objc.SendIfResponds[struct{}](t.ID, objc.Sel("setFinalRange:"), value)
 }
 func (t TTSStringTransformation) OffsetFromEnd() uint64 {
@@ -146,11 +146,11 @@ func (t TTSStringTransformation) OffsetFromEnd() uint64 {
 func (t TTSStringTransformation) SetOffsetFromEnd(value uint64) {
 	objc.SendIfResponds[struct{}](t.ID, objc.Sel("setOffsetFromEnd:"), value)
 }
-func (t TTSStringTransformation) Range() foundation.NSRange {
+func (t TTSStringTransformation) Range() foundation.Range {
 	rv := objc.SendIfResponds[foundation.NSRange](t.ID, objc.Sel("range"))
-	return foundation.NSRange(rv)
+	return foundation.Range(rv)
 }
-func (t TTSStringTransformation) SetRange(value foundation.NSRange) {
+func (t TTSStringTransformation) SetRange(value foundation.Range) {
 	objc.SendIfResponds[struct{}](t.ID, objc.Sel("setRange:"), value)
 }
 func (t TTSStringTransformation) Replacement() string {

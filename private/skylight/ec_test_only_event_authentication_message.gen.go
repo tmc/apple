@@ -119,7 +119,7 @@ type IECTestOnlyEventAuthenticationMessage interface {
 	DebugDescription() string
 	Description() string
 	Hash() uint64
-	Superclass() objectivec.Class
+	Superclass() objc.Class
 }
 
 // Init initializes the instance.
@@ -214,9 +214,9 @@ func (e ECTestOnlyEventAuthenticationMessage) ProxyTargetProcess() unsafe.Pointe
 	rv := objc.SendIfResponds[unsafe.Pointer](e.ID, objc.Sel("proxyTargetProcess"))
 	return rv
 }
-func (e ECTestOnlyEventAuthenticationMessage) Superclass() objectivec.Class {
-	rv := objc.SendIfResponds[objectivec.Class](e.ID, objc.Sel("superclass"))
-	return objectivec.Class(rv)
+func (e ECTestOnlyEventAuthenticationMessage) Superclass() objc.Class {
+	rv := objc.SendIfResponds[objc.Class](e.ID, objc.Sel("superclass"))
+	return rv
 }
 func (e ECTestOnlyEventAuthenticationMessage) TargetProcess() unsafe.Pointer {
 	rv := objc.SendIfResponds[unsafe.Pointer](e.ID, objc.Sel("targetProcess"))

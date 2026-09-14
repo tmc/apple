@@ -104,7 +104,7 @@ type IMLAddBroadcastableBrick interface {
 	DebugDescription() string
 	Description() string
 	Hash() uint64
-	Superclass() objectivec.Class
+	Superclass() objc.Class
 }
 
 // Init initializes the instance.
@@ -126,7 +126,7 @@ func NewMLAddBroadcastableBrick() MLAddBroadcastableBrick {
 	return rv
 }
 
-func NewAddBroadcastableBrickWithParameters(parameters objectivec.IObject) MLAddBroadcastableBrick {
+func NewMLAddBroadcastableBrickWithParameters(parameters objectivec.IObject) MLAddBroadcastableBrick {
 	instance := getMLAddBroadcastableBrickClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithParameters:"), parameters)
 	return MLAddBroadcastableBrickFromID(rv)
@@ -180,7 +180,7 @@ func (m MLAddBroadcastableBrick) ShapeInfoNeeded() bool {
 	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("shapeInfoNeeded"))
 	return rv
 }
-func (m MLAddBroadcastableBrick) Superclass() objectivec.Class {
-	rv := objc.SendIfResponds[objectivec.Class](m.ID, objc.Sel("superclass"))
-	return objectivec.Class(rv)
+func (m MLAddBroadcastableBrick) Superclass() objc.Class {
+	rv := objc.SendIfResponds[objc.Class](m.ID, objc.Sel("superclass"))
+	return rv
 }

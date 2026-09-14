@@ -5,6 +5,7 @@ package iogpu
 import (
 	"unsafe"
 
+	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -30,8 +31,8 @@ type IOGPUCommandQueueCommandBufferArgs struct {
 	Field1 uint32
 	Field2 uint32
 	Field3 uint32
-	Field4 unsafe.Pointer
-	Field5 unsafe.Pointer
+	Field4 [1]uint64
+	Field5 [1]uint64
 	Field6 uint32
 	Field7 uint64
 }
@@ -181,19 +182,49 @@ type IOGPUMetalDeviceShmemPoolPrivate struct {
 	Lock       OSUnfairLockS
 	Count      int32
 	ShmemClass objc.Class
-	Device     *IOGPUMetalDevice
+	Device     IOGPUMetalDevice
 	ShmemSize  uint32
 	ShmemType  int32
 }
 
 // IOGPUMetalDeviceShmemPrivate
 type IOGPUMetalDeviceShmemPrivate struct {
-	Pool               *IOGPUMetalDeviceShmemPool
+	Pool               IOGPUMetalDeviceShmemPool
 	Entry              [2]uint64
 	Time_added         uint64
 	Trim_level         int64
 	Used_history       [8]int64
 	Used_history_index int32
+}
+
+// IOGPUMetalResourceCStruct
+type IOGPUMetalResourceCStruct struct {
+	Vendor                   [4]uint64
+	Info                     IOGPUResourceInfo
+	SharedAllocationUniqueId uint64
+	CachedAllocationUniqueId uint64
+	GpuAddress               uint64
+	Device                   IOGPUMetalDevice
+	Label                    *foundation.NSString
+	GlobalTraceObjectID      uint64
+	LabelTraceID             uint64
+	ResourceRef              IOGPUResourceRef
+	ClientSharedRO           IOGPUClientSharedRORef
+	VirtualAddress           unsafe.Pointer
+	Options                  uint64
+	StorageMode              uint64
+	CpuCacheMode             uint64
+	ResponsibleProcess       int32
+	PurgeableState           uint64
+	PurgeableAllowed         bool
+	Heap                     IOGPUMetalHeap
+	Resource                 *IOGPUMetalResourceCStruct
+	Offset                   uint64
+	Length                   uint64
+	Pinned                   bool
+	LabelLock                OSUnfairLockS
+	MetadataVirtualAddress   unsafe.Pointer
+	RemoteStorageResource    *IOGPUMetalResourceCStruct
 }
 
 // IOGPUMetalResourcePoolPrivate
@@ -206,7 +237,7 @@ type IOGPUMetalResourcePoolPrivate struct {
 
 // IOGPUMetalResourcePrivate
 type IOGPUMetalResourcePrivate struct {
-	Pool            *IOGPUMetalResourcePool
+	Pool            IOGPUMetalResourcePool
 	Entry           [2]uint64
 	Time_added      uint64
 	Pool_generation uint32
@@ -214,7 +245,7 @@ type IOGPUMetalResourcePrivate struct {
 
 // IOGPUMetalResourceQueue
 type IOGPUMetalResourceQueue struct {
-	Tqh_first *IOGPUMetalPooledResource
+	Tqh_first IOGPUMetalPooledResource
 	Tqh_last  objc.ID
 }
 
@@ -245,7 +276,7 @@ type IOGPUNewResourceData struct {
 	Field14 uint64
 	Field15 uint32
 	Field16 uint32
-	Field17 unsafe.Pointer
+	Field17 [4]uint64
 }
 
 // IOGPUResourceInfo
@@ -290,10 +321,11 @@ type IOGPUSegmentKernelCommmandListHeader struct {
 
 // IOGPUSegmentListHeader
 type IOGPUSegmentListHeader struct {
+	// Field4 is a flexible tail. Preserve its alignment without adding storage.
+	_      [0]IOGPUSegmentResourceListHeader
 	Field1 uint64
 	Field2 uint32
 	Field3 uint32
-	Field4 unsafe.Pointer
 }
 
 // IOGPUSegmentListShmemHeader
@@ -311,6 +343,8 @@ type IOGPUSegmentResourceDescriptorGroup struct {
 
 // IOGPUSegmentResourceListHeader
 type IOGPUSegmentResourceListHeader struct {
+	// Field8 is a flexible tail. Preserve its alignment without adding storage.
+	_      [0]IOGPUSegmentResourceDescriptorGroup
 	Field1 uint64
 	Field2 uint32
 	Field3 uint32
@@ -318,7 +352,6 @@ type IOGPUSegmentResourceListHeader struct {
 	Field5 uint32
 	Field6 uint32
 	Field7 uint32
-	Field8 unsafe.Pointer
 }
 
 // MTLIndirectCommandBufferHeader
@@ -432,6 +465,8 @@ type IOGPUIOCommandQueue struct {
 
 // IOGPUResource
 type IOGPUResource struct {
+	// Field16 is a flexible tail. Preserve its alignment without adding storage.
+	_       [0]uint64
 	Field1  CFRuntimeBase
 	Field2  IOGPUDeviceRef
 	Field3  unsafe.Pointer
@@ -447,7 +482,6 @@ type IOGPUResource struct {
 	Field13 uint64
 	Field14 uint64
 	Field15 unsafe.Pointer
-	Field16 unsafe.Pointer
 }
 
 // IOSurface
@@ -504,7 +538,7 @@ type S_shmemlog_ = SShmemlog
 
 // ShmemPoolQueue
 type ShmemPoolQueue struct {
-	Tqh_first *IOGPUMetalDeviceShmem
+	Tqh_first IOGPUMetalDeviceShmem
 	Tqh_last  objc.ID
 }
 

@@ -96,7 +96,7 @@ type ITTSGenericMarker interface {
 	DebugDescription() string
 	Description() string
 	Hash() uint64
-	Superclass() objectivec.Class
+	Superclass() objc.Class
 }
 
 // Init initializes the instance.
@@ -152,7 +152,7 @@ func (t TTSGenericMarker) Name() string {
 func (t TTSGenericMarker) SetName(value string) {
 	objc.SendIfResponds[struct{}](t.ID, objc.Sel("setName:"), objc.String(value))
 }
-func (t TTSGenericMarker) Superclass() objectivec.Class {
-	rv := objc.SendIfResponds[objectivec.Class](t.ID, objc.Sel("superclass"))
-	return objectivec.Class(rv)
+func (t TTSGenericMarker) Superclass() objc.Class {
+	rv := objc.SendIfResponds[objc.Class](t.ID, objc.Sel("superclass"))
+	return rv
 }

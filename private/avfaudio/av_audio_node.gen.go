@@ -175,7 +175,7 @@ func NewAVAudioNode() AVAudioNode {
 	return rv
 }
 
-func NewAudioNodeWithImpl(impl unsafe.Pointer) AVAudioNode {
+func NewAVAudioNodeWithImpl(impl unsafe.Pointer) AVAudioNode {
 	instance := getAVAudioNodeClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithImpl:"), impl)
 	return AVAudioNodeFromID(rv)

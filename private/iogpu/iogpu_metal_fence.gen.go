@@ -81,7 +81,7 @@ type IIOGPUMetalFence interface {
 	DebugDescription() string
 	Description() string
 	Hash() uint64
-	Superclass() objectivec.Class
+	Superclass() objc.Class
 }
 
 // Init initializes the instance.
@@ -103,7 +103,7 @@ func NewIOGPUMetalFence() IOGPUMetalFence {
 	return rv
 }
 
-func NewGPUMetalFenceWithDevice(device objectivec.IObject) IOGPUMetalFence {
+func NewIOGPUMetalFenceWithDevice(device objectivec.IObject) IOGPUMetalFence {
 	instance := getIOGPUMetalFenceClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithDevice:"), device)
 	return IOGPUMetalFenceFromID(rv)
@@ -126,7 +126,7 @@ func (i IOGPUMetalFence) Hash() uint64 {
 	rv := objc.SendIfResponds[uint64](i.ID, objc.Sel("hash"))
 	return rv
 }
-func (i IOGPUMetalFence) Superclass() objectivec.Class {
-	rv := objc.SendIfResponds[objectivec.Class](i.ID, objc.Sel("superclass"))
-	return objectivec.Class(rv)
+func (i IOGPUMetalFence) Superclass() objc.Class {
+	rv := objc.SendIfResponds[objc.Class](i.ID, objc.Sel("superclass"))
+	return rv
 }

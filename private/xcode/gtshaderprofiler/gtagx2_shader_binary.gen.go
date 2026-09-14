@@ -145,7 +145,7 @@ type IGTAGX2ShaderBinary interface {
 
 	// Topic: Methods
 
-	AddBinaryRangeColumnAddrStartAddrEndFunctionNameFullPath(range_ int, column int, start uint32, end uint32, name objectivec.IObject, path objectivec.IObject) objectivec.IObject
+	AddBinaryRangeColumnAddrStartAddrEndFunctionNameFullPath(range_ int32, column int32, start uint32, end uint32, name objectivec.IObject, path objectivec.IObject) objectivec.IObject
 	AddCostForAddrCostDrawIdxIsALU(addr uint32, cost float64, idx uint32, alu bool)
 	AddString(string_ objectivec.IObject) uint64
 	AddrEnd() uint32
@@ -167,10 +167,10 @@ type IGTAGX2ShaderBinary interface {
 	SetIsDylib(value bool)
 	Key() string
 	SetKey(value string)
-	LineMax() int
-	SetLineMax(value int)
-	LineMin() int
-	SetLineMin(value int)
+	LineMax() int32
+	SetLineMax(value int32)
+	LineMin() int32
+	SetLineMin(value int32)
 	NumSamples() uint64
 	StringFromIndex(index uint64) objectivec.IObject
 	TotalCost() float64
@@ -183,7 +183,7 @@ type IGTAGX2ShaderBinary interface {
 	DebugDescription() string
 	Description() string
 	Hash() uint64
-	Superclass() objectivec.Class
+	Superclass() objc.Class
 }
 
 // Init initializes the instance.
@@ -217,7 +217,7 @@ func NewGTAGX2ShaderBinaryWithKeyTypeTypeNameDylibAnalysisResult(key objectivec.
 	return GTAGX2ShaderBinaryFromID(rv)
 }
 
-func (g GTAGX2ShaderBinary) AddBinaryRangeColumnAddrStartAddrEndFunctionNameFullPath(range_ int, column int, start uint32, end uint32, name objectivec.IObject, path objectivec.IObject) objectivec.IObject {
+func (g GTAGX2ShaderBinary) AddBinaryRangeColumnAddrStartAddrEndFunctionNameFullPath(range_ int32, column int32, start uint32, end uint32, name objectivec.IObject, path objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("addBinaryRange:column:addrStart:addrEnd:functionName:fullPath:"), range_, column, start, end, name, path)
 	return objectivec.Object{ID: rv}
 }
@@ -327,27 +327,27 @@ func (g GTAGX2ShaderBinary) Key() string {
 func (g GTAGX2ShaderBinary) SetKey(value string) {
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setKey:"), objc.String(value))
 }
-func (g GTAGX2ShaderBinary) LineMax() int {
-	rv := objc.SendIfResponds[int](g.ID, objc.Sel("lineMax"))
+func (g GTAGX2ShaderBinary) LineMax() int32 {
+	rv := objc.SendIfResponds[int32](g.ID, objc.Sel("lineMax"))
 	return rv
 }
-func (g GTAGX2ShaderBinary) SetLineMax(value int) {
+func (g GTAGX2ShaderBinary) SetLineMax(value int32) {
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setLineMax:"), value)
 }
-func (g GTAGX2ShaderBinary) LineMin() int {
-	rv := objc.SendIfResponds[int](g.ID, objc.Sel("lineMin"))
+func (g GTAGX2ShaderBinary) LineMin() int32 {
+	rv := objc.SendIfResponds[int32](g.ID, objc.Sel("lineMin"))
 	return rv
 }
-func (g GTAGX2ShaderBinary) SetLineMin(value int) {
+func (g GTAGX2ShaderBinary) SetLineMin(value int32) {
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setLineMin:"), value)
 }
 func (g GTAGX2ShaderBinary) NumSamples() uint64 {
 	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("numSamples"))
 	return rv
 }
-func (g GTAGX2ShaderBinary) Superclass() objectivec.Class {
-	rv := objc.SendIfResponds[objectivec.Class](g.ID, objc.Sel("superclass"))
-	return objectivec.Class(rv)
+func (g GTAGX2ShaderBinary) Superclass() objc.Class {
+	rv := objc.SendIfResponds[objc.Class](g.ID, objc.Sel("superclass"))
+	return rv
 }
 func (g GTAGX2ShaderBinary) TotalCost() float64 {
 	rv := objc.SendIfResponds[float64](g.ID, objc.Sel("totalCost"))

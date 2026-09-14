@@ -96,7 +96,7 @@ func NewAVAudioUnit() AVAudioUnit {
 	return rv
 }
 
-func NewAudioUnitWithImpl(impl unsafe.Pointer) AVAudioUnit {
+func NewAVAudioUnitWithImpl(impl unsafe.Pointer) AVAudioUnit {
 	instance := getAVAudioUnitClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithImpl:"), impl)
 	return AVAudioUnitFromID(rv)

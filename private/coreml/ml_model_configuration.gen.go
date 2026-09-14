@@ -262,7 +262,7 @@ func NewMLModelConfiguration() MLModelConfiguration {
 	return rv
 }
 
-func NewModelConfigurationWithComputeUnits(units int64) MLModelConfiguration {
+func NewMLModelConfigurationWithComputeUnits(units int64) MLModelConfiguration {
 	instance := getMLModelConfigurationClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithComputeUnits:"), units)
 	return MLModelConfigurationFromID(rv)

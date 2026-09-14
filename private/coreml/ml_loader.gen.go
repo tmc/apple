@@ -240,7 +240,7 @@ func (_MLLoaderClass MLLoaderClass) LoadModelFromAssetAtURLConfigurationLoaderEv
 func (_MLLoaderClass MLLoaderClass) CanLoadModelFromAssetAtURLConfigurationLoaderEventError() bool {
 	return objc.RespondsToSelector(objc.ID(_MLLoaderClass.class), objc.Sel("_loadModelFromAssetAtURL:configuration:loaderEvent:error:"))
 }
-func (_MLLoaderClass MLLoaderClass) _loadModelWithClassFromArchiveModelVersionInfoCompilerVersionInfoConfigurationError(class objectivec.Class, archive unsafe.Pointer, info objectivec.IObject, info2 objectivec.IObject, configuration objectivec.IObject) (objectivec.IObject, error) {
+func (_MLLoaderClass MLLoaderClass) _loadModelWithClassFromArchiveModelVersionInfoCompilerVersionInfoConfigurationError(class objc.Class, archive unsafe.Pointer, info objectivec.IObject, info2 objectivec.IObject, configuration objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](objc.ID(_MLLoaderClass.class), objc.Sel("_loadModelWithClass:fromArchive:modelVersionInfo:compilerVersionInfo:configuration:error:"), class, archive, info, info2, configuration, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
@@ -252,7 +252,7 @@ func (_MLLoaderClass MLLoaderClass) _loadModelWithClassFromArchiveModelVersionIn
 }
 
 // LoadModelWithClassFromArchiveModelVersionInfoCompilerVersionInfoConfigurationError is an exported wrapper for the private method _loadModelWithClassFromArchiveModelVersionInfoCompilerVersionInfoConfigurationError.
-func (_MLLoaderClass MLLoaderClass) LoadModelWithClassFromArchiveModelVersionInfoCompilerVersionInfoConfigurationError(class objectivec.Class, archive unsafe.Pointer, info objectivec.IObject, info2 objectivec.IObject, configuration objectivec.IObject) (objectivec.IObject, error) {
+func (_MLLoaderClass MLLoaderClass) LoadModelWithClassFromArchiveModelVersionInfoCompilerVersionInfoConfigurationError(class objc.Class, archive unsafe.Pointer, info objectivec.IObject, info2 objectivec.IObject, configuration objectivec.IObject) (objectivec.IObject, error) {
 	if !objc.RespondsToSelector(objc.ID(_MLLoaderClass.class), objc.Sel("_loadModelWithClass:fromArchive:modelVersionInfo:compilerVersionInfo:configuration:error:")) {
 		err := &objc.UnrecognizedSelectorError{Selector: "_loadModelWithClass:fromArchive:modelVersionInfo:compilerVersionInfo:configuration:error:"}
 		return nil, err
@@ -264,7 +264,7 @@ func (_MLLoaderClass MLLoaderClass) LoadModelWithClassFromArchiveModelVersionInf
 func (_MLLoaderClass MLLoaderClass) CanLoadModelWithClassFromArchiveModelVersionInfoCompilerVersionInfoConfigurationError() bool {
 	return objc.RespondsToSelector(objc.ID(_MLLoaderClass.class), objc.Sel("_loadModelWithClass:fromArchive:modelVersionInfo:compilerVersionInfo:configuration:error:"))
 }
-func (_MLLoaderClass MLLoaderClass) _loadUpdatableModelWithClassFromArchiveModelVersionInfoCompilerVersionInfoConfigurationError(class objectivec.Class, archive unsafe.Pointer, info objectivec.IObject, info2 objectivec.IObject, configuration objectivec.IObject) (objectivec.IObject, error) {
+func (_MLLoaderClass MLLoaderClass) _loadUpdatableModelWithClassFromArchiveModelVersionInfoCompilerVersionInfoConfigurationError(class objc.Class, archive unsafe.Pointer, info objectivec.IObject, info2 objectivec.IObject, configuration objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](objc.ID(_MLLoaderClass.class), objc.Sel("_loadUpdatableModelWithClass:fromArchive:modelVersionInfo:compilerVersionInfo:configuration:error:"), class, archive, info, info2, configuration, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
@@ -276,7 +276,7 @@ func (_MLLoaderClass MLLoaderClass) _loadUpdatableModelWithClassFromArchiveModel
 }
 
 // LoadUpdatableModelWithClassFromArchiveModelVersionInfoCompilerVersionInfoConfigurationError is an exported wrapper for the private method _loadUpdatableModelWithClassFromArchiveModelVersionInfoCompilerVersionInfoConfigurationError.
-func (_MLLoaderClass MLLoaderClass) LoadUpdatableModelWithClassFromArchiveModelVersionInfoCompilerVersionInfoConfigurationError(class objectivec.Class, archive unsafe.Pointer, info objectivec.IObject, info2 objectivec.IObject, configuration objectivec.IObject) (objectivec.IObject, error) {
+func (_MLLoaderClass MLLoaderClass) LoadUpdatableModelWithClassFromArchiveModelVersionInfoCompilerVersionInfoConfigurationError(class objc.Class, archive unsafe.Pointer, info objectivec.IObject, info2 objectivec.IObject, configuration objectivec.IObject) (objectivec.IObject, error) {
 	if !objc.RespondsToSelector(objc.ID(_MLLoaderClass.class), objc.Sel("_loadUpdatableModelWithClass:fromArchive:modelVersionInfo:compilerVersionInfo:configuration:error:")) {
 		err := &objc.UnrecognizedSelectorError{Selector: "_loadUpdatableModelWithClass:fromArchive:modelVersionInfo:compilerVersionInfo:configuration:error:"}
 		return nil, err

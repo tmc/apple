@@ -132,8 +132,8 @@ type IGTLLVMConnectionManager interface {
 	IsLLVMValid(lLVMValid uint32) bool
 	NLLVMClients() uint32
 	ShaderProfilerBinaryInfo(info uint32) GTShaderProfilerBinaryInfo
-	TargetIndex() int
-	InitWithGPUNameWithTargetIndexBinaryPathWithGenWithSocketNameForNumClients(gPUName objectivec.IObject, index int, path objectivec.IObject, gen byte, name objectivec.IObject, clients uint32) GTLLVMConnectionManager
+	TargetIndex() int32
+	InitWithGPUNameWithTargetIndexBinaryPathWithGenWithSocketNameForNumClients(gPUName objectivec.IObject, index int32, path objectivec.IObject, gen byte, name objectivec.IObject, clients uint32) GTLLVMConnectionManager
 	Version() uint32
 }
 
@@ -156,7 +156,7 @@ func NewGTLLVMConnectionManager() GTLLVMConnectionManager {
 	return rv
 }
 
-func NewGTLLVMConnectionManagerWithGPUNameWithTargetIndexBinaryPathWithGenWithSocketNameForNumClients(gPUName objectivec.IObject, index int, path objectivec.IObject, gen byte, name objectivec.IObject, clients uint32) GTLLVMConnectionManager {
+func NewGTLLVMConnectionManagerWithGPUNameWithTargetIndexBinaryPathWithGenWithSocketNameForNumClients(gPUName objectivec.IObject, index int32, path objectivec.IObject, gen byte, name objectivec.IObject, clients uint32) GTLLVMConnectionManager {
 	instance := getGTLLVMConnectionManagerClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithGPUName:withTargetIndex:binaryPath:withGen:withSocketName:forNumClients:"), gPUName, index, path, gen, name, clients)
 	return GTLLVMConnectionManagerFromID(rv)
@@ -360,7 +360,7 @@ func (g GTLLVMConnectionManager) ShaderProfilerBinaryInfo(info uint32) GTShaderP
 	rv := objc.SendIfResponds[GTShaderProfilerBinaryInfo](g.ID, objc.Sel("shaderProfilerBinaryInfo:"), info)
 	return GTShaderProfilerBinaryInfo(rv)
 }
-func (g GTLLVMConnectionManager) InitWithGPUNameWithTargetIndexBinaryPathWithGenWithSocketNameForNumClients(gPUName objectivec.IObject, index int, path objectivec.IObject, gen byte, name objectivec.IObject, clients uint32) GTLLVMConnectionManager {
+func (g GTLLVMConnectionManager) InitWithGPUNameWithTargetIndexBinaryPathWithGenWithSocketNameForNumClients(gPUName objectivec.IObject, index int32, path objectivec.IObject, gen byte, name objectivec.IObject, clients uint32) GTLLVMConnectionManager {
 	rv := objc.SendIfResponds[GTLLVMConnectionManager](g.ID, objc.Sel("initWithGPUName:withTargetIndex:binaryPath:withGen:withSocketName:forNumClients:"), gPUName, index, path, gen, name, clients)
 	return rv
 }
@@ -373,8 +373,8 @@ func (g GTLLVMConnectionManager) NLLVMClients() uint32 {
 	rv := objc.SendIfResponds[uint32](g.ID, objc.Sel("nLLVMClients"))
 	return rv
 }
-func (g GTLLVMConnectionManager) TargetIndex() int {
-	rv := objc.SendIfResponds[int](g.ID, objc.Sel("targetIndex"))
+func (g GTLLVMConnectionManager) TargetIndex() int32 {
+	rv := objc.SendIfResponds[int32](g.ID, objc.Sel("targetIndex"))
 	return rv
 }
 func (g GTLLVMConnectionManager) Version() uint32 {

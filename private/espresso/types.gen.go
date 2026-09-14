@@ -276,8 +276,8 @@ type Padding_params_t = PaddingParams
 
 // PostprocessingSettings
 type PostprocessingSettings struct {
-	Name                               unsafe.Pointer
-	Network                            unsafe.Pointer
+	Name                               [3]uint64
+	Network                            [3]uint64
 	Do_blend                           int32
 	Blend_alpha                        float32
 	Grayscale_i0                       int32

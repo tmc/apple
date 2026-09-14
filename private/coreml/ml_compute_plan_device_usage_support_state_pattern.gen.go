@@ -99,7 +99,7 @@ func NewMLComputePlanDeviceUsageSupportStatePattern() MLComputePlanDeviceUsageSu
 	return rv
 }
 
-func NewComputePlanDeviceUsageSupportStatePatternWithPatternSupportState(pattern objectivec.IObject, state int64) MLComputePlanDeviceUsageSupportStatePattern {
+func NewMLComputePlanDeviceUsageSupportStatePatternWithPatternSupportState(pattern objectivec.IObject, state int64) MLComputePlanDeviceUsageSupportStatePattern {
 	instance := getMLComputePlanDeviceUsageSupportStatePatternClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithPattern:supportState:"), pattern, state)
 	return MLComputePlanDeviceUsageSupportStatePatternFromID(rv)

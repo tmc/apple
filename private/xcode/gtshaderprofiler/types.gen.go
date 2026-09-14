@@ -33,7 +33,7 @@ type CounterValuePerDM struct {
 
 // ExecutionHistoryCacheKey
 type ExecutionHistoryCacheKey struct {
-	Key    unsafe.Pointer
+	Key    [2]uint32
 	Opaque uint64
 }
 
@@ -59,8 +59,8 @@ type GTAGX2ShaderProfilerGRCProcessedUSCSample struct {
 
 // GTAGX2ShaderProfilerProgramAddress
 type GTAGX2ShaderProfilerProgramAddress struct {
-	Field1 unsafe.Pointer
-	Field2 unsafe.Pointer
+	Field1 [2]uint32
+	Field2 [2]uint64
 }
 
 // GTAGX2ShaderProfilerTimingCStruct
@@ -97,7 +97,7 @@ type GTMessageTransportIPC struct {
 	CallbackHandler                CallbackHandlerRef
 	ServerCommunicationSemaphores  *foundation.NSMutableArray
 	SemaMutex                      objectivec.NSObject
-	SocketName                     unsafe.Pointer
+	SocketName                     [3]uint64
 	Listen                         bool
 }
 
@@ -135,8 +135,8 @@ type GTMioCliqueFragmentPosition struct {
 type GTMioCostContext struct {
 	Field1 uint16
 	Field2 uint16
-	Field3 unsafe.Pointer
-	Field4 unsafe.Pointer
+	Field3 [1]uint32
+	Field4 [1]uint64
 }
 
 // GTMioCostInfo
@@ -276,7 +276,7 @@ type GTMioPerEncoderShaderTrackStore struct {
 
 // GTMioQuadLocation
 type GTMioQuadLocation struct {
-	Field1 unsafe.Pointer
+	Field1 [1]uint64
 }
 
 // GTMioRIATrace
@@ -374,7 +374,7 @@ type GTMioTraceDataShaderStatInternal struct {
 
 // GTMioUSCCliqueIndex
 type GTMioUSCCliqueIndex struct {
-	Field1 unsafe.Pointer
+	Field1 [1]uint64
 }
 
 // GTMioUSCCliqueMetadata
@@ -550,19 +550,6 @@ type SampleNormFactor struct {
 
 // ShaderBinaryStatsInfo
 type ShaderBinaryStatsInfo struct {
-}
-
-// ShaderProfilerUSCSampleInfo
-type ShaderProfilerUSCSampleInfo struct {
-	Field1 uint32
-	Field2 uint32
-	Field3 uint32
-	Field4 uint32
-	Field5 uint32
-	Field6 unsafe.Pointer
-	Field7 unsafe.Pointer
-	Field8 uint32
-	Field9 uint32
 }
 
 // Statistics
