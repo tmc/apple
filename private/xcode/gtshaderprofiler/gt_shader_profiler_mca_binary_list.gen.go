@@ -74,8 +74,8 @@ type IGTShaderProfilerMCABinaryList interface {
 
 	// Topic: Methods
 
-	AllocatedGPRCount() int
-	HighRegisterCount() int
+	AllocatedGPRCount() int32
+	HighRegisterCount() int32
 	McaBinaries() foundation.INSArray
 	InitWithShaderProfilerResultPipelineStateIdProgramType(result objectivec.IObject, id uint64, type_ uint32) GTShaderProfilerMCABinaryList
 }
@@ -110,12 +110,12 @@ func (g GTShaderProfilerMCABinaryList) InitWithShaderProfilerResultPipelineState
 	return rv
 }
 
-func (g GTShaderProfilerMCABinaryList) AllocatedGPRCount() int {
-	rv := objc.SendIfResponds[int](g.ID, objc.Sel("allocatedGPRCount"))
+func (g GTShaderProfilerMCABinaryList) AllocatedGPRCount() int32 {
+	rv := objc.SendIfResponds[int32](g.ID, objc.Sel("allocatedGPRCount"))
 	return rv
 }
-func (g GTShaderProfilerMCABinaryList) HighRegisterCount() int {
-	rv := objc.SendIfResponds[int](g.ID, objc.Sel("highRegisterCount"))
+func (g GTShaderProfilerMCABinaryList) HighRegisterCount() int32 {
+	rv := objc.SendIfResponds[int32](g.ID, objc.Sel("highRegisterCount"))
 	return rv
 }
 func (g GTShaderProfilerMCABinaryList) McaBinaries() foundation.INSArray {

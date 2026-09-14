@@ -77,7 +77,7 @@ type IMLCPUComputeDevice interface {
 	DebugDescription() string
 	Description() string
 	Hash() uint64
-	Superclass() objectivec.Class
+	Superclass() objc.Class
 }
 
 // Init initializes the instance.
@@ -116,7 +116,7 @@ func (m MLCPUComputeDevice) Hash() uint64 {
 	rv := objc.SendIfResponds[uint64](m.ID, objc.Sel("hash"))
 	return rv
 }
-func (m MLCPUComputeDevice) Superclass() objectivec.Class {
-	rv := objc.SendIfResponds[objectivec.Class](m.ID, objc.Sel("superclass"))
-	return objectivec.Class(rv)
+func (m MLCPUComputeDevice) Superclass() objc.Class {
+	rv := objc.SendIfResponds[objc.Class](m.ID, objc.Sel("superclass"))
+	return rv
 }

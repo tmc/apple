@@ -49,12 +49,12 @@ func (tc TTSSpeechThreadClass) Alloc() TTSSpeechThread {
 //   - [TTSSpeechThread.Voucher]
 //   - [TTSSpeechThread.SetVoucher]
 type TTSSpeechThread struct {
-	foundation.NSThread
+	foundation.Thread
 }
 
 // TTSSpeechThreadFromID constructs a [TTSSpeechThread] from an objc.ID.
 func TTSSpeechThreadFromID(id objc.ID) TTSSpeechThread {
-	return TTSSpeechThread{NSThread: foundation.NSThreadFromID(id)}
+	return TTSSpeechThread{Thread: foundation.ThreadFromID(id)}
 }
 
 // Ensure TTSSpeechThread implements ITTSSpeechThread.
@@ -96,12 +96,6 @@ func NewTTSSpeechThread() TTSSpeechThread {
 	return rv
 }
 
-func (t TTSSpeechThread) Cancel() {
-	objc.SendIfResponds[objc.ID](t.ID, objc.Sel("cancel"))
-}
-func (t TTSSpeechThread) Main() {
-	objc.SendIfResponds[objc.ID](t.ID, objc.Sel("main"))
-}
 func (t TTSSpeechThread) Stop() {
 	objc.SendIfResponds[objc.ID](t.ID, objc.Sel("stop"))
 }

@@ -119,7 +119,7 @@ func NewMLModelAssetResourceFactory() MLModelAssetResourceFactory {
 	return rv
 }
 
-func NewModelAssetResourceFactoryWithImpl(impl objectivec.IObject) MLModelAssetResourceFactory {
+func NewMLModelAssetResourceFactoryWithImpl(impl objectivec.IObject) MLModelAssetResourceFactory {
 	instance := getMLModelAssetResourceFactoryClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithImpl:"), impl)
 	return MLModelAssetResourceFactoryFromID(rv)

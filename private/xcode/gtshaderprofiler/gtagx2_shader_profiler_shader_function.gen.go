@@ -125,7 +125,7 @@ type IGTAGX2ShaderProfilerShaderFunction interface {
 	DebugDescription() string
 	Description() string
 	Hash() uint64
-	Superclass() objectivec.Class
+	Superclass() objc.Class
 }
 
 // Init initializes the instance.
@@ -220,9 +220,9 @@ func (g GTAGX2ShaderProfilerShaderFunction) PointerId() uint64 {
 func (g GTAGX2ShaderProfilerShaderFunction) SetPointerId(value uint64) {
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setPointerId:"), value)
 }
-func (g GTAGX2ShaderProfilerShaderFunction) Superclass() objectivec.Class {
-	rv := objc.SendIfResponds[objectivec.Class](g.ID, objc.Sel("superclass"))
-	return objectivec.Class(rv)
+func (g GTAGX2ShaderProfilerShaderFunction) Superclass() objc.Class {
+	rv := objc.SendIfResponds[objc.Class](g.ID, objc.Sel("superclass"))
+	return rv
 }
 func (g GTAGX2ShaderProfilerShaderFunction) Type() uint32 {
 	rv := objc.SendIfResponds[uint32](g.ID, objc.Sel("type"))

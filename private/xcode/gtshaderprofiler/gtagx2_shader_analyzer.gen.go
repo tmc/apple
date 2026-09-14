@@ -76,11 +76,11 @@ type IGTAGX2ShaderAnalyzer interface {
 
 	// Topic: Methods
 
-	_calculatePerDrawCallWithGRCSampleDataTargetIndexShaderBinary(data objectivec.IObject, index int, binary objectivec.IObject)
-	_calculatePerLineCostWithSampleDataAnalysisResultTargetIndexWithALUBlocksBinaryInfo(data objectivec.IObject, result objectivec.IObject, index int, aLUBlocks unsafe.Pointer, info objectivec.IObject) objectivec.IObject
-	AnalyzedBinaryProcessedUscSamplesTargetIndexWithALUBlocksBinaryInfo(binary objectivec.IObject, samples objectivec.IObject, index int, aLUBlocks unsafe.Pointer, info objectivec.IObject) objectivec.IObject
+	_calculatePerDrawCallWithGRCSampleDataTargetIndexShaderBinary(data objectivec.IObject, index int32, binary objectivec.IObject)
+	_calculatePerLineCostWithSampleDataAnalysisResultTargetIndexWithALUBlocksBinaryInfo(data objectivec.IObject, result objectivec.IObject, index int32, aLUBlocks unsafe.Pointer, info objectivec.IObject) objectivec.IObject
+	AnalyzedBinaryProcessedUscSamplesTargetIndexWithALUBlocksBinaryInfo(binary objectivec.IObject, samples objectivec.IObject, index int32, aLUBlocks unsafe.Pointer, info objectivec.IObject) objectivec.IObject
 	DisassembleBinary(binary objectivec.IObject) objectivec.IObject
-	GetShaderBinaryForTargetIndexBinaryInfo(binary objectivec.IObject, index int, info objectivec.IObject) objectivec.IObject
+	GetShaderBinaryForTargetIndexBinaryInfo(binary objectivec.IObject, index int32, info objectivec.IObject) objectivec.IObject
 }
 
 // Init initializes the instance.
@@ -102,12 +102,12 @@ func NewGTAGX2ShaderAnalyzer() GTAGX2ShaderAnalyzer {
 	return rv
 }
 
-func (g GTAGX2ShaderAnalyzer) _calculatePerDrawCallWithGRCSampleDataTargetIndexShaderBinary(data objectivec.IObject, index int, binary objectivec.IObject) {
+func (g GTAGX2ShaderAnalyzer) _calculatePerDrawCallWithGRCSampleDataTargetIndexShaderBinary(data objectivec.IObject, index int32, binary objectivec.IObject) {
 	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("_calculatePerDrawCallWithGRCSampleData:targetIndex:shaderBinary:"), data, index, binary)
 }
 
 // CalculatePerDrawCallWithGRCSampleDataTargetIndexShaderBinary is an exported wrapper for the private method _calculatePerDrawCallWithGRCSampleDataTargetIndexShaderBinary.
-func (g GTAGX2ShaderAnalyzer) CalculatePerDrawCallWithGRCSampleDataTargetIndexShaderBinary(data objectivec.IObject, index int, binary objectivec.IObject) error {
+func (g GTAGX2ShaderAnalyzer) CalculatePerDrawCallWithGRCSampleDataTargetIndexShaderBinary(data objectivec.IObject, index int32, binary objectivec.IObject) error {
 	if !objc.RespondsToSelector(g.ID, objc.Sel("_calculatePerDrawCallWithGRCSampleData:targetIndex:shaderBinary:")) {
 		err := &objc.UnrecognizedSelectorError{Selector: "_calculatePerDrawCallWithGRCSampleData:targetIndex:shaderBinary:"}
 		return err
@@ -120,13 +120,13 @@ func (g GTAGX2ShaderAnalyzer) CalculatePerDrawCallWithGRCSampleDataTargetIndexSh
 func (g GTAGX2ShaderAnalyzer) CanCalculatePerDrawCallWithGRCSampleDataTargetIndexShaderBinary() bool {
 	return objc.RespondsToSelector(g.ID, objc.Sel("_calculatePerDrawCallWithGRCSampleData:targetIndex:shaderBinary:"))
 }
-func (g GTAGX2ShaderAnalyzer) _calculatePerLineCostWithSampleDataAnalysisResultTargetIndexWithALUBlocksBinaryInfo(data objectivec.IObject, result objectivec.IObject, index int, aLUBlocks unsafe.Pointer, info objectivec.IObject) objectivec.IObject {
+func (g GTAGX2ShaderAnalyzer) _calculatePerLineCostWithSampleDataAnalysisResultTargetIndexWithALUBlocksBinaryInfo(data objectivec.IObject, result objectivec.IObject, index int32, aLUBlocks unsafe.Pointer, info objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("_calculatePerLineCostWithSampleData:analysisResult:targetIndex:withALUBlocks:binaryInfo:"), data, result, index, aLUBlocks, info)
 	return objectivec.Object{ID: rv}
 }
 
 // CalculatePerLineCostWithSampleDataAnalysisResultTargetIndexWithALUBlocksBinaryInfo is an exported wrapper for the private method _calculatePerLineCostWithSampleDataAnalysisResultTargetIndexWithALUBlocksBinaryInfo.
-func (g GTAGX2ShaderAnalyzer) CalculatePerLineCostWithSampleDataAnalysisResultTargetIndexWithALUBlocksBinaryInfo(data objectivec.IObject, result objectivec.IObject, index int, aLUBlocks unsafe.Pointer, info objectivec.IObject) (objectivec.IObject, error) {
+func (g GTAGX2ShaderAnalyzer) CalculatePerLineCostWithSampleDataAnalysisResultTargetIndexWithALUBlocksBinaryInfo(data objectivec.IObject, result objectivec.IObject, index int32, aLUBlocks unsafe.Pointer, info objectivec.IObject) (objectivec.IObject, error) {
 	if !objc.RespondsToSelector(g.ID, objc.Sel("_calculatePerLineCostWithSampleData:analysisResult:targetIndex:withALUBlocks:binaryInfo:")) {
 		err := &objc.UnrecognizedSelectorError{Selector: "_calculatePerLineCostWithSampleData:analysisResult:targetIndex:withALUBlocks:binaryInfo:"}
 		return nil, err
@@ -138,7 +138,7 @@ func (g GTAGX2ShaderAnalyzer) CalculatePerLineCostWithSampleDataAnalysisResultTa
 func (g GTAGX2ShaderAnalyzer) CanCalculatePerLineCostWithSampleDataAnalysisResultTargetIndexWithALUBlocksBinaryInfo() bool {
 	return objc.RespondsToSelector(g.ID, objc.Sel("_calculatePerLineCostWithSampleData:analysisResult:targetIndex:withALUBlocks:binaryInfo:"))
 }
-func (g GTAGX2ShaderAnalyzer) AnalyzedBinaryProcessedUscSamplesTargetIndexWithALUBlocksBinaryInfo(binary objectivec.IObject, samples objectivec.IObject, index int, aLUBlocks unsafe.Pointer, info objectivec.IObject) objectivec.IObject {
+func (g GTAGX2ShaderAnalyzer) AnalyzedBinaryProcessedUscSamplesTargetIndexWithALUBlocksBinaryInfo(binary objectivec.IObject, samples objectivec.IObject, index int32, aLUBlocks unsafe.Pointer, info objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("analyzedBinary:processedUscSamples:targetIndex:withALUBlocks:binaryInfo:"), binary, samples, index, aLUBlocks, info)
 	return objectivec.Object{ID: rv}
 }
@@ -146,7 +146,7 @@ func (g GTAGX2ShaderAnalyzer) DisassembleBinary(binary objectivec.IObject) objec
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("disassembleBinary:"), binary)
 	return objectivec.Object{ID: rv}
 }
-func (g GTAGX2ShaderAnalyzer) GetShaderBinaryForTargetIndexBinaryInfo(binary objectivec.IObject, index int, info objectivec.IObject) objectivec.IObject {
+func (g GTAGX2ShaderAnalyzer) GetShaderBinaryForTargetIndexBinaryInfo(binary objectivec.IObject, index int32, info objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("getShaderBinary:forTargetIndex:binaryInfo:"), binary, index, info)
 	return objectivec.Object{ID: rv}
 }

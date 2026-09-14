@@ -97,8 +97,8 @@ type IWSEventProcessor interface {
 
 	// Topic: Methods
 
-	AnnotateAnnotationParams(annotate *SLSEventRecord, params objectivec.IObject) int
-	Annotate_internalAnnotationParamsWindowConnEventRegionIDIsCapturedDefaultWindowOverrideCaptureCid(annotate_internal *SLSEventRecord, params objectivec.IObject, conn uint32, id *uint64, captured bool, window bool, cid *bool) int
+	AnnotateAnnotationParams(annotate *SLSEventRecord, params objectivec.IObject) int32
+	Annotate_internalAnnotationParamsWindowConnEventRegionIDIsCapturedDefaultWindowOverrideCaptureCid(annotate_internal *SLSEventRecord, params objectivec.IObject, conn uint32, id *uint64, captured bool, window bool, cid *bool) int32
 	Can_handle(can_handle *SLSEventRecord) bool
 	ClearEventState()
 	CreateAnnotationParams(params *SLSEventRecord) objectivec.IObject
@@ -111,7 +111,7 @@ type IWSEventProcessor interface {
 	DebugDescription() string
 	Description() string
 	Hash() uint64
-	Superclass() objectivec.Class
+	Superclass() objc.Class
 }
 
 // Init initializes the instance.
@@ -139,12 +139,12 @@ func NewWSEventProcessorWithSession(session *CGXSession) WSEventProcessor {
 	return WSEventProcessorFromID(rv)
 }
 
-func (w WSEventProcessor) AnnotateAnnotationParams(annotate *SLSEventRecord, params objectivec.IObject) int {
-	rv := objc.SendIfResponds[int](w.ID, objc.Sel("annotate:annotationParams:"), unsafe.Pointer(annotate), params)
+func (w WSEventProcessor) AnnotateAnnotationParams(annotate *SLSEventRecord, params objectivec.IObject) int32 {
+	rv := objc.SendIfResponds[int32](w.ID, objc.Sel("annotate:annotationParams:"), unsafe.Pointer(annotate), params)
 	return rv
 }
-func (w WSEventProcessor) Annotate_internalAnnotationParamsWindowConnEventRegionIDIsCapturedDefaultWindowOverrideCaptureCid(annotate_internal *SLSEventRecord, params objectivec.IObject, conn uint32, id *uint64, captured bool, window bool, cid *bool) int {
-	rv := objc.SendIfResponds[int](w.ID, objc.Sel("annotate_internal:annotationParams:windowConn:eventRegionID:isCaptured:defaultWindow:overrideCaptureCid:"), unsafe.Pointer(annotate_internal), params, conn, unsafe.Pointer(id), captured, window, cid)
+func (w WSEventProcessor) Annotate_internalAnnotationParamsWindowConnEventRegionIDIsCapturedDefaultWindowOverrideCaptureCid(annotate_internal *SLSEventRecord, params objectivec.IObject, conn uint32, id *uint64, captured bool, window bool, cid *bool) int32 {
+	rv := objc.SendIfResponds[int32](w.ID, objc.Sel("annotate_internal:annotationParams:windowConn:eventRegionID:isCaptured:defaultWindow:overrideCaptureCid:"), unsafe.Pointer(annotate_internal), params, conn, unsafe.Pointer(id), captured, window, cid)
 	return rv
 }
 func (w WSEventProcessor) Can_handle(can_handle *SLSEventRecord) bool {
@@ -192,7 +192,7 @@ func (w WSEventProcessor) Hash() uint64 {
 	rv := objc.SendIfResponds[uint64](w.ID, objc.Sel("hash"))
 	return rv
 }
-func (w WSEventProcessor) Superclass() objectivec.Class {
-	rv := objc.SendIfResponds[objectivec.Class](w.ID, objc.Sel("superclass"))
-	return objectivec.Class(rv)
+func (w WSEventProcessor) Superclass() objc.Class {
+	rv := objc.SendIfResponds[objc.Class](w.ID, objc.Sel("superclass"))
+	return rv
 }

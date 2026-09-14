@@ -137,12 +137,12 @@ type ISLSEventAuthenticationMessage interface {
 	ValidateWithOptionsAndResultBlock(options objectivec.IObject, block VoidHandler)
 	InitWithBasisSignature(basis objectivec.IObject, signature objectivec.IObject) SLSEventAuthenticationMessage
 	InitWithCoder(coder foundation.INSCoder) SLSEventAuthenticationMessage
-	InitWithEventRecordPidVersion(record *SLSEventRecord, pid int, version uint32) SLSEventAuthenticationMessage
+	InitWithEventRecordPidVersion(record *SLSEventRecord, pid int32, version uint32) SLSEventAuthenticationMessage
 	InitWithMessageInitData(data *MessageInitData) SLSEventAuthenticationMessage
 	DebugDescription() string
 	Description() string
 	Hash() uint64
-	Superclass() objectivec.Class
+	Superclass() objc.Class
 }
 
 // Init initializes the instance.
@@ -176,7 +176,7 @@ func NewSLSEventAuthenticationMessageWithCoder(coder objectivec.IObject) SLSEven
 	return SLSEventAuthenticationMessageFromID(rv)
 }
 
-func NewSLSEventAuthenticationMessageWithEventRecordPidVersion(record *SLSEventRecord, pid int, version uint32) SLSEventAuthenticationMessage {
+func NewSLSEventAuthenticationMessageWithEventRecordPidVersion(record *SLSEventRecord, pid int32, version uint32) SLSEventAuthenticationMessage {
 	instance := getSLSEventAuthenticationMessageClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithEventRecord:pid:version:"), unsafe.Pointer(record), pid, version)
 	return SLSEventAuthenticationMessageFromID(rv)
@@ -232,7 +232,7 @@ func (s SLSEventAuthenticationMessage) InitWithCoder(coder foundation.INSCoder) 
 	rv := objc.SendIfResponds[SLSEventAuthenticationMessage](s.ID, objc.Sel("initWithCoder:"), coder)
 	return rv
 }
-func (s SLSEventAuthenticationMessage) InitWithEventRecordPidVersion(record *SLSEventRecord, pid int, version uint32) SLSEventAuthenticationMessage {
+func (s SLSEventAuthenticationMessage) InitWithEventRecordPidVersion(record *SLSEventRecord, pid int32, version uint32) SLSEventAuthenticationMessage {
 	rv := objc.SendIfResponds[SLSEventAuthenticationMessage](s.ID, objc.Sel("initWithEventRecord:pid:version:"), unsafe.Pointer(record), pid, version)
 	return rv
 }
@@ -245,11 +245,11 @@ func (_SLSEventAuthenticationMessageClass SLSEventAuthenticationMessageClass) Ba
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_SLSEventAuthenticationMessageClass.class), objc.Sel("basisMessage:signedByKey:"), message, key)
 	return objectivec.Object{ID: rv}
 }
-func (_SLSEventAuthenticationMessageClass SLSEventAuthenticationMessageClass) ClassForEventType(type_ uint32) objectivec.Class {
-	rv := objc.SendIfResponds[objectivec.Class](objc.ID(_SLSEventAuthenticationMessageClass.class), objc.Sel("classForEventType:"), type_)
-	return objectivec.Class(rv)
+func (_SLSEventAuthenticationMessageClass SLSEventAuthenticationMessageClass) ClassForEventType(type_ uint32) objc.Class {
+	rv := objc.SendIfResponds[objc.Class](objc.ID(_SLSEventAuthenticationMessageClass.class), objc.Sel("classForEventType:"), type_)
+	return rv
 }
-func (_SLSEventAuthenticationMessageClass SLSEventAuthenticationMessageClass) MessageWithEventRecordPidVersion(record *SLSEventRecord, pid int, version uint32) objectivec.IObject {
+func (_SLSEventAuthenticationMessageClass SLSEventAuthenticationMessageClass) MessageWithEventRecordPidVersion(record *SLSEventRecord, pid int32, version uint32) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_SLSEventAuthenticationMessageClass.class), objc.Sel("messageWithEventRecord:pid:version:"), unsafe.Pointer(record), pid, version)
 	return objectivec.Object{ID: rv}
 }
@@ -294,9 +294,9 @@ func (s SLSEventAuthenticationMessage) Signature() foundation.NSData {
 	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("signature"))
 	return foundation.NSDataFromID(objc.ID(rv))
 }
-func (s SLSEventAuthenticationMessage) Superclass() objectivec.Class {
-	rv := objc.SendIfResponds[objectivec.Class](s.ID, objc.Sel("superclass"))
-	return objectivec.Class(rv)
+func (s SLSEventAuthenticationMessage) Superclass() objc.Class {
+	rv := objc.SendIfResponds[objc.Class](s.ID, objc.Sel("superclass"))
+	return rv
 }
 func (s SLSEventAuthenticationMessage) TargetProcess() ISLSEventAuthenticationMessageVersionedPID {
 	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("targetProcess"))

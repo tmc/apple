@@ -202,7 +202,7 @@ func NewAVSpeechSynthesisVoice() AVSpeechSynthesisVoice {
 	return rv
 }
 
-func NewSpeechSynthesisVoiceWithLanguage(language objectivec.IObject) AVSpeechSynthesisVoice {
+func NewAVSpeechSynthesisVoiceWithLanguage(language objectivec.IObject) AVSpeechSynthesisVoice {
 	instance := getAVSpeechSynthesisVoiceClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithLanguage:"), language)
 	return AVSpeechSynthesisVoiceFromID(rv)

@@ -108,7 +108,7 @@ type IVZUSBPassthroughDevice interface {
 	DebugDescription() string
 	Description() string
 	Hash() uint64
-	Superclass() objectivec.Class
+	Superclass() objc.Class
 }
 
 // Init initializes the instance.
@@ -182,9 +182,9 @@ func (v VZUSBPassthroughDevice) IsPointingDevice() bool {
 	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("isPointingDevice"))
 	return rv
 }
-func (v VZUSBPassthroughDevice) Superclass() objectivec.Class {
-	rv := objc.SendIfResponds[objectivec.Class](v.ID, objc.Sel("superclass"))
-	return objectivec.Class(rv)
+func (v VZUSBPassthroughDevice) Superclass() objc.Class {
+	rv := objc.SendIfResponds[objc.Class](v.ID, objc.Sel("superclass"))
+	return rv
 }
 func (v VZUSBPassthroughDevice) UsbController() IVZUSBController {
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("usbController"))

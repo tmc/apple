@@ -127,7 +127,7 @@ func NewPKGSystemStatusIndicatorsShim() PKGSystemStatusIndicatorsShim {
 	return rv
 }
 
-func NewGSystemStatusIndicatorsShimWithWindowSize(size corefoundation.CGSize) PKGSystemStatusIndicatorsShim {
+func NewPKGSystemStatusIndicatorsShimWithWindowSize(size corefoundation.CGSize) PKGSystemStatusIndicatorsShim {
 	instance := getPKGSystemStatusIndicatorsShimClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithWindowSize:"), size)
 	return PKGSystemStatusIndicatorsShimFromID(rv)

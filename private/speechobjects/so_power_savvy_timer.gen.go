@@ -52,15 +52,15 @@ func (sc SOPowerSavvyTimerClass) Alloc() SOPowerSavvyTimer {
 //   - [SOPowerSavvyTimer.SetSelector]
 //   - [SOPowerSavvyTimer.Target]
 //   - [SOPowerSavvyTimer.SetTarget]
-//   - [SOPowerSavvyTimer.Timer]
-//   - [SOPowerSavvyTimer.SetTimer]
+//   - [SOPowerSavvyTimer.GetTimer]
+//   - [SOPowerSavvyTimer.SetGetTimer]
 type SOPowerSavvyTimer struct {
-	foundation.NSTimer
+	foundation.Timer
 }
 
 // SOPowerSavvyTimerFromID constructs a [SOPowerSavvyTimer] from an objc.ID.
 func SOPowerSavvyTimerFromID(id objc.ID) SOPowerSavvyTimer {
-	return SOPowerSavvyTimer{NSTimer: foundation.NSTimerFromID(id)}
+	return SOPowerSavvyTimer{Timer: foundation.TimerFromID(id)}
 }
 
 // Ensure SOPowerSavvyTimer implements ISOPowerSavvyTimer.
@@ -77,22 +77,22 @@ var _ ISOPowerSavvyTimer = SOPowerSavvyTimer{}
 //   - [ISOPowerSavvyTimer.SetSelector]
 //   - [ISOPowerSavvyTimer.Target]
 //   - [ISOPowerSavvyTimer.SetTarget]
-//   - [ISOPowerSavvyTimer.Timer]
-//   - [ISOPowerSavvyTimer.SetTimer]
+//   - [ISOPowerSavvyTimer.GetTimer]
+//   - [ISOPowerSavvyTimer.SetGetTimer]
 type ISOPowerSavvyTimer interface {
-	foundation.INSTimer
+	foundation.ITimer
 
 	// Topic: Methods
 
 	_target(_target objectivec.IObject)
 	Repeats() bool
 	SetRepeats(value bool)
-	Selector() objectivec.SEL
-	SetSelector(value objectivec.SEL)
+	Selector() objc.SEL
+	SetSelector(value objc.SEL)
 	Target() objectivec.IObject
 	SetTarget(value objectivec.IObject)
-	Timer() foundation.Timer
-	SetTimer(value foundation.Timer)
+	GetTimer() foundation.Timer
+	SetGetTimer(value foundation.Timer)
 }
 
 // Init initializes the instance.
@@ -133,11 +133,11 @@ func (s SOPowerSavvyTimer) Repeats() bool {
 func (s SOPowerSavvyTimer) SetRepeats(value bool) {
 	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setRepeats:"), value)
 }
-func (s SOPowerSavvyTimer) Selector() objectivec.SEL {
+func (s SOPowerSavvyTimer) Selector() objc.SEL {
 	rv := objc.SendIfResponds[objc.SEL](s.ID, objc.Sel("selector"))
-	return objectivec.SEL(rv)
+	return rv
 }
-func (s SOPowerSavvyTimer) SetSelector(value objectivec.SEL) {
+func (s SOPowerSavvyTimer) SetSelector(value objc.SEL) {
 	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setSelector:"), value)
 }
 func (s SOPowerSavvyTimer) Target() objectivec.IObject {
@@ -147,10 +147,10 @@ func (s SOPowerSavvyTimer) Target() objectivec.IObject {
 func (s SOPowerSavvyTimer) SetTarget(value objectivec.IObject) {
 	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setTarget:"), value)
 }
-func (s SOPowerSavvyTimer) Timer() foundation.Timer {
+func (s SOPowerSavvyTimer) GetTimer() foundation.Timer {
 	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("timer"))
 	return foundation.TimerFromID(objc.ID(rv))
 }
-func (s SOPowerSavvyTimer) SetTimer(value foundation.Timer) {
+func (s SOPowerSavvyTimer) SetGetTimer(value foundation.Timer) {
 	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setTimer:"), value)
 }

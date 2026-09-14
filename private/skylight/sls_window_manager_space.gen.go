@@ -107,8 +107,8 @@ type ISLSWindowManagerSpace interface {
 	SetManager(value ISLSSpaceWindowManager)
 	SpaceID() uint64
 	SetSpaceID(value uint64)
-	Type() int
-	SetType(value int)
+	Type() int32
+	SetType(value int32)
 	WindowIDs() foundation.INSSet
 	SetWindowIDs(value foundation.INSSet)
 	CurrentSpace() bool
@@ -194,11 +194,11 @@ func (s SLSWindowManagerSpace) SpaceID() uint64 {
 func (s SLSWindowManagerSpace) SetSpaceID(value uint64) {
 	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setSpaceID:"), value)
 }
-func (s SLSWindowManagerSpace) Type() int {
-	rv := objc.SendIfResponds[int](s.ID, objc.Sel("type"))
+func (s SLSWindowManagerSpace) Type() int32 {
+	rv := objc.SendIfResponds[int32](s.ID, objc.Sel("type"))
 	return rv
 }
-func (s SLSWindowManagerSpace) SetType(value int) {
+func (s SLSWindowManagerSpace) SetType(value int32) {
 	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setType:"), value)
 }
 func (s SLSWindowManagerSpace) WindowIDs() foundation.INSSet {

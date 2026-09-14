@@ -118,8 +118,8 @@ type IXRGPUShaderInfo interface {
 	SetLength(value uint64)
 	Name() string
 	SetName(value string)
-	Pid() int
-	SetPid(value int)
+	Pid() int32
+	SetPid(value int32)
 	PipelineLabel() string
 	SetPipelineLabel(value string)
 	PipelineStateId() uint64
@@ -196,11 +196,11 @@ func (x XRGPUShaderInfo) Name() string {
 func (x XRGPUShaderInfo) SetName(value string) {
 	objc.SendIfResponds[struct{}](x.ID, objc.Sel("setName:"), objc.String(value))
 }
-func (x XRGPUShaderInfo) Pid() int {
-	rv := objc.SendIfResponds[int](x.ID, objc.Sel("pid"))
+func (x XRGPUShaderInfo) Pid() int32 {
+	rv := objc.SendIfResponds[int32](x.ID, objc.Sel("pid"))
 	return rv
 }
-func (x XRGPUShaderInfo) SetPid(value int) {
+func (x XRGPUShaderInfo) SetPid(value int32) {
 	objc.SendIfResponds[struct{}](x.ID, objc.Sel("setPid:"), value)
 }
 func (x XRGPUShaderInfo) PipelineLabel() string {

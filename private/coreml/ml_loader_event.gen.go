@@ -216,7 +216,7 @@ type IMLLoaderEvent interface {
 	DebugDescription() string
 	Description() string
 	Hash() uint64
-	Superclass() objectivec.Class
+	Superclass() objc.Class
 }
 
 // Init initializes the instance.
@@ -413,7 +413,7 @@ func (m MLLoaderEvent) ProcessName() string {
 func (m MLLoaderEvent) SetProcessName(value string) {
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setProcessName:"), objc.String(value))
 }
-func (m MLLoaderEvent) Superclass() objectivec.Class {
-	rv := objc.SendIfResponds[objectivec.Class](m.ID, objc.Sel("superclass"))
-	return objectivec.Class(rv)
+func (m MLLoaderEvent) Superclass() objc.Class {
+	rv := objc.SendIfResponds[objc.Class](m.ID, objc.Sel("superclass"))
+	return rv
 }

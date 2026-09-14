@@ -123,7 +123,7 @@ type IMLPipelineClassifier interface {
 	ModelDescription() IMLModelDescription
 	PredictionTypeForKTrace() uint64
 	RecordsPredictionEvent() bool
-	Superclass() objectivec.Class
+	Superclass() objc.Class
 	SupportsConcurrentSubmissions() bool
 }
 
@@ -146,7 +146,7 @@ func NewMLPipelineClassifier() MLPipelineClassifier {
 	return rv
 }
 
-func NewPipelineClassifierWithEngineDescriptionConfigurationError(engine objectivec.IObject, description objectivec.IObject, configuration objectivec.IObject) (MLPipelineClassifier, error) {
+func NewMLPipelineClassifierWithEngineDescriptionConfigurationError(engine objectivec.IObject, description objectivec.IObject, configuration objectivec.IObject) (MLPipelineClassifier, error) {
 	var errorPtr objc.ID
 	instance := getMLPipelineClassifierClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithEngine:description:configuration:error:"), engine, description, configuration, unsafe.Pointer(&errorPtr))
@@ -239,9 +239,9 @@ func (m MLPipelineClassifier) SignpostID() uint64 {
 	rv := objc.SendIfResponds[uint64](m.ID, objc.Sel("signpostID"))
 	return rv
 }
-func (m MLPipelineClassifier) Superclass() objectivec.Class {
-	rv := objc.SendIfResponds[objectivec.Class](m.ID, objc.Sel("superclass"))
-	return objectivec.Class(rv)
+func (m MLPipelineClassifier) Superclass() objc.Class {
+	rv := objc.SendIfResponds[objc.Class](m.ID, objc.Sel("superclass"))
+	return rv
 }
 func (m MLPipelineClassifier) SupportsConcurrentSubmissions() bool {
 	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("supportsConcurrentSubmissions"))

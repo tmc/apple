@@ -388,7 +388,7 @@ type IGTMioTraceTimelineData interface {
 	DebugDescription() string
 	Description() string
 	Hash() uint64
-	Superclass() objectivec.Class
+	Superclass() objc.Class
 }
 
 // Init initializes the instance.
@@ -873,9 +873,9 @@ func (g GTMioTraceTimelineData) StreamData() IGTShaderProfilerStreamData {
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("streamData"))
 	return GTShaderProfilerStreamDataFromID(objc.ID(rv))
 }
-func (g GTMioTraceTimelineData) Superclass() objectivec.Class {
-	rv := objc.SendIfResponds[objectivec.Class](g.ID, objc.Sel("superclass"))
-	return objectivec.Class(rv)
+func (g GTMioTraceTimelineData) Superclass() objc.Class {
+	rv := objc.SendIfResponds[objc.Class](g.ID, objc.Sel("superclass"))
+	return rv
 }
 func (g GTMioTraceTimelineData) TimelineCounters() IGTMioTimelineCounters {
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("timelineCounters"))

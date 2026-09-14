@@ -97,8 +97,8 @@ type IGTShaderProfilerDeviceInfo interface {
 	SetMetalVersion(value string)
 	Name() string
 	SetName(value string)
-	Platform() int
-	SetPlatform(value int)
+	Platform() int32
+	SetPlatform(value int32)
 	InitWithCoder(coder foundation.INSCoder) GTShaderProfilerDeviceInfo
 	Version() string
 	SetVersion(value string)
@@ -163,11 +163,11 @@ func (g GTShaderProfilerDeviceInfo) Name() string {
 func (g GTShaderProfilerDeviceInfo) SetName(value string) {
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setName:"), objc.String(value))
 }
-func (g GTShaderProfilerDeviceInfo) Platform() int {
-	rv := objc.SendIfResponds[int](g.ID, objc.Sel("platform"))
+func (g GTShaderProfilerDeviceInfo) Platform() int32 {
+	rv := objc.SendIfResponds[int32](g.ID, objc.Sel("platform"))
 	return rv
 }
-func (g GTShaderProfilerDeviceInfo) SetPlatform(value int) {
+func (g GTShaderProfilerDeviceInfo) SetPlatform(value int32) {
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setPlatform:"), value)
 }
 func (g GTShaderProfilerDeviceInfo) Version() string {

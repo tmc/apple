@@ -138,7 +138,7 @@ type IMLPipelineUpdateEngine interface {
 	PredictionTypeForKTrace() uint64
 	RecordsPredictionEvent() bool
 	SignpostID() uint64
-	Superclass() objectivec.Class
+	Superclass() objc.Class
 	SupportsConcurrentSubmissions() bool
 }
 
@@ -161,7 +161,7 @@ func NewMLPipelineUpdateEngine() MLPipelineUpdateEngine {
 	return rv
 }
 
-func NewPipelineUpdateEngineFromCompiledArchiveModelVersionInfoCompilerVersionInfoConfigurationError(archive unsafe.Pointer, info objectivec.IObject, info2 objectivec.IObject, configuration objectivec.IObject) (MLPipelineUpdateEngine, error) {
+func NewMLPipelineUpdateEngineFromCompiledArchiveModelVersionInfoCompilerVersionInfoConfigurationError(archive unsafe.Pointer, info objectivec.IObject, info2 objectivec.IObject, configuration objectivec.IObject) (MLPipelineUpdateEngine, error) {
 	var errorPtr objc.ID
 	instance := getMLPipelineUpdateEngineClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initFromCompiledArchive:modelVersionInfo:compilerVersionInfo:configuration:error:"), archive, info, info2, configuration, unsafe.Pointer(&errorPtr))
@@ -285,9 +285,9 @@ func (m MLPipelineUpdateEngine) SignpostID() uint64 {
 	rv := objc.SendIfResponds[uint64](m.ID, objc.Sel("signpostID"))
 	return rv
 }
-func (m MLPipelineUpdateEngine) Superclass() objectivec.Class {
-	rv := objc.SendIfResponds[objectivec.Class](m.ID, objc.Sel("superclass"))
-	return objectivec.Class(rv)
+func (m MLPipelineUpdateEngine) Superclass() objc.Class {
+	rv := objc.SendIfResponds[objc.Class](m.ID, objc.Sel("superclass"))
+	return rv
 }
 func (m MLPipelineUpdateEngine) SupportsConcurrentSubmissions() bool {
 	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("supportsConcurrentSubmissions"))

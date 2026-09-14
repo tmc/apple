@@ -123,7 +123,7 @@ type IGTAGX2ShaderBinaryRange interface {
 	DebugDescription() string
 	Description() string
 	Hash() uint64
-	Superclass() objectivec.Class
+	Superclass() objc.Class
 }
 
 // Init initializes the instance.
@@ -226,9 +226,9 @@ func (g GTAGX2ShaderBinaryRange) NumSamples() uint64 {
 func (g GTAGX2ShaderBinaryRange) SetNumSamples(value uint64) {
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setNumSamples:"), value)
 }
-func (g GTAGX2ShaderBinaryRange) Superclass() objectivec.Class {
-	rv := objc.SendIfResponds[objectivec.Class](g.ID, objc.Sel("superclass"))
-	return objectivec.Class(rv)
+func (g GTAGX2ShaderBinaryRange) Superclass() objc.Class {
+	rv := objc.SendIfResponds[objc.Class](g.ID, objc.Sel("superclass"))
+	return rv
 }
 func (g GTAGX2ShaderBinaryRange) TotalCost() float64 {
 	rv := objc.SendIfResponds[float64](g.ID, objc.Sel("totalCost"))

@@ -83,7 +83,7 @@ type IPluginInstanceDelegate interface {
 	DebugDescription() string
 	Description() string
 	Hash() uint64
-	Superclass() objectivec.Class
+	Superclass() objc.Class
 }
 
 // Init initializes the instance.
@@ -124,7 +124,7 @@ func (p PluginInstanceDelegate) Hash() uint64 {
 	rv := objc.SendIfResponds[uint64](p.ID, objc.Sel("hash"))
 	return rv
 }
-func (p PluginInstanceDelegate) Superclass() objectivec.Class {
-	rv := objc.SendIfResponds[objectivec.Class](p.ID, objc.Sel("superclass"))
-	return objectivec.Class(rv)
+func (p PluginInstanceDelegate) Superclass() objc.Class {
+	rv := objc.SendIfResponds[objc.Class](p.ID, objc.Sel("superclass"))
+	return rv
 }

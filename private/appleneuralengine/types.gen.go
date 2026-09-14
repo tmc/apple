@@ -50,9 +50,10 @@ type ANENotificationMessageStruct struct {
 
 // AnalyticsData
 type AnalyticsData struct {
+	// Field3 is a flexible tail. Preserve its alignment without adding storage.
+	_      [0]int8
 	Field1 uint32
 	Field2 uint32
-	Field3 unsafe.Pointer
 }
 
 // AnalyticsGroupInfo
@@ -192,7 +193,7 @@ type MPSCommandBufferDescriptor struct {
 type MPSGraphExecutableCacheValue struct {
 	Field1 MPSGraphExecutableSpecializedModuleRef
 	Field2 BaseModuleRefRef
-	Field3 unsafe.Pointer
+	Field3 [3]uint64
 }
 
 // MPSGraphExecutableSpecializedModule
@@ -691,8 +692,8 @@ type Padding_params_t = PaddingParams
 
 // PostprocessingSettings
 type PostprocessingSettings struct {
-	Name                               unsafe.Pointer
-	Network                            unsafe.Pointer
+	Name                               [3]uint64
+	Network                            [3]uint64
 	Do_blend                           int32
 	Blend_alpha                        float32
 	Grayscale_i0                       int32

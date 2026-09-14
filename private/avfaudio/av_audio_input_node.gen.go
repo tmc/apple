@@ -8,7 +8,6 @@ import (
 
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
-	"github.com/tmc/apple/objectivec"
 )
 
 // The class instance for the [AVAudioInputNode] class.
@@ -90,7 +89,7 @@ type IAVAudioInputNode interface {
 	DebugDescription() string
 	Description() string
 	Hash() uint64
-	Superclass() objectivec.Class
+	Superclass() objc.Class
 	VoiceProcessingAGCEnabled() bool
 	SetVoiceProcessingAGCEnabled(value bool)
 	VoiceProcessingBypassed() bool
@@ -118,13 +117,13 @@ func NewAVAudioInputNode() AVAudioInputNode {
 	return rv
 }
 
-func NewAudioInputNodeWithIOUnitIsInput(iOUnit unsafe.Pointer, input bool) AVAudioInputNode {
+func NewAVAudioInputNodeWithIOUnitIsInput(iOUnit unsafe.Pointer, input bool) AVAudioInputNode {
 	instance := getAVAudioInputNodeClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithIOUnit:isInput:"), iOUnit, input)
 	return AVAudioInputNodeFromID(rv)
 }
 
-func NewAudioInputNodeWithImpl(impl unsafe.Pointer) AVAudioInputNode {
+func NewAVAudioInputNodeWithImpl(impl unsafe.Pointer) AVAudioInputNode {
 	instance := getAVAudioInputNodeClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithImpl:"), impl)
 	return AVAudioInputNodeFromID(rv)
@@ -142,9 +141,9 @@ func (a AVAudioInputNode) Hash() uint64 {
 	rv := objc.SendIfResponds[uint64](a.ID, objc.Sel("hash"))
 	return rv
 }
-func (a AVAudioInputNode) Superclass() objectivec.Class {
-	rv := objc.SendIfResponds[objectivec.Class](a.ID, objc.Sel("superclass"))
-	return objectivec.Class(rv)
+func (a AVAudioInputNode) Superclass() objc.Class {
+	rv := objc.SendIfResponds[objc.Class](a.ID, objc.Sel("superclass"))
+	return rv
 }
 func (a AVAudioInputNode) VoiceProcessingAGCEnabled() bool {
 	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("voiceProcessingAGCEnabled"))

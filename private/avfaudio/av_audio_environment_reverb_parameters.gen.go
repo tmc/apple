@@ -90,7 +90,7 @@ func NewAVAudioEnvironmentReverbParameters() AVAudioEnvironmentReverbParameters 
 	return rv
 }
 
-func NewAudioEnvironmentReverbParametersWithEnvironment(environment unsafe.Pointer) AVAudioEnvironmentReverbParameters {
+func NewAVAudioEnvironmentReverbParametersWithEnvironment(environment unsafe.Pointer) AVAudioEnvironmentReverbParameters {
 	instance := getAVAudioEnvironmentReverbParametersClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithEnvironment:"), environment)
 	return AVAudioEnvironmentReverbParametersFromID(rv)

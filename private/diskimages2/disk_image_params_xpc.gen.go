@@ -146,7 +146,7 @@ type IDiskImageParamsXPC interface {
 	MountedOnAPFS() bool
 	NumBlocks() uint64
 	SetBlockSizeError(size uint64) (bool, error)
-	SetSizeWithDiskImageNewSize(image unsafe.Pointer, size uint64) int
+	SetSizeWithDiskImageNewSize(image unsafe.Pointer, size uint64) int32
 	ShadowChain() IDIShadowChain
 	SetShadowChain(value IDIShadowChain)
 	InitWithBackendXPC(xpc objectivec.IObject) DiskImageParamsXPC
@@ -258,8 +258,8 @@ func (d DiskImageParamsXPC) SetBlockSizeError(size uint64) (bool, error) {
 	return rv, nil
 
 }
-func (d DiskImageParamsXPC) SetSizeWithDiskImageNewSize(image unsafe.Pointer, size uint64) int {
-	rv := objc.SendIfResponds[int](d.ID, objc.Sel("setSizeWithDiskImage:newSize:"), image, size)
+func (d DiskImageParamsXPC) SetSizeWithDiskImageNewSize(image unsafe.Pointer, size uint64) int32 {
+	rv := objc.SendIfResponds[int32](d.ID, objc.Sel("setSizeWithDiskImage:newSize:"), image, size)
 	return rv
 }
 func (d DiskImageParamsXPC) InitWithBackendXPC(xpc objectivec.IObject) DiskImageParamsXPC {

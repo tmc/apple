@@ -137,7 +137,7 @@ func NewMLModelCollection() MLModelCollection {
 	return rv
 }
 
-func NewModelCollectionWithIdentifier(identifier objectivec.IObject) MLModelCollection {
+func NewMLModelCollectionWithIdentifier(identifier objectivec.IObject) MLModelCollection {
 	instance := getMLModelCollectionClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithIdentifier:"), identifier)
 	return MLModelCollectionFromID(rv)
@@ -305,33 +305,33 @@ func (_MLModelCollectionClass MLModelCollectionClass) EndAccessingModelCollectio
 	_block1, _ := NewErrorBlock(handler)
 	objc.SendIfResponds[objc.ID](objc.ID(_MLModelCollectionClass.class), objc.Sel("endAccessingModelCollectionWithIdentifier:completionHandler:"), identifier, _block1)
 }
-func (_MLModelCollectionClass MLModelCollectionClass) GetTrialClientClass() objectivec.Class {
-	rv := objc.SendIfResponds[objectivec.Class](objc.ID(_MLModelCollectionClass.class), objc.Sel("getTrialClientClass"))
-	return objectivec.Class(rv)
+func (_MLModelCollectionClass MLModelCollectionClass) GetTrialClientClass() objc.Class {
+	rv := objc.SendIfResponds[objc.Class](objc.ID(_MLModelCollectionClass.class), objc.Sel("getTrialClientClass"))
+	return rv
 }
-func (_MLModelCollectionClass MLModelCollectionClass) GetTrialDownloadOptionsClass() objectivec.Class {
-	rv := objc.SendIfResponds[objectivec.Class](objc.ID(_MLModelCollectionClass.class), objc.Sel("getTrialDownloadOptionsClass"))
-	return objectivec.Class(rv)
+func (_MLModelCollectionClass MLModelCollectionClass) GetTrialDownloadOptionsClass() objc.Class {
+	rv := objc.SendIfResponds[objc.Class](objc.ID(_MLModelCollectionClass.class), objc.Sel("getTrialDownloadOptionsClass"))
+	return rv
 }
-func (_MLModelCollectionClass MLModelCollectionClass) GetTrialExperimentIdentifiersClass() objectivec.Class {
-	rv := objc.SendIfResponds[objectivec.Class](objc.ID(_MLModelCollectionClass.class), objc.Sel("getTrialExperimentIdentifiersClass"))
-	return objectivec.Class(rv)
+func (_MLModelCollectionClass MLModelCollectionClass) GetTrialExperimentIdentifiersClass() objc.Class {
+	rv := objc.SendIfResponds[objc.Class](objc.ID(_MLModelCollectionClass.class), objc.Sel("getTrialExperimentIdentifiersClass"))
+	return rv
 }
-func (_MLModelCollectionClass MLModelCollectionClass) GetTrialFactorClass() objectivec.Class {
-	rv := objc.SendIfResponds[objectivec.Class](objc.ID(_MLModelCollectionClass.class), objc.Sel("getTrialFactorClass"))
-	return objectivec.Class(rv)
+func (_MLModelCollectionClass MLModelCollectionClass) GetTrialFactorClass() objc.Class {
+	rv := objc.SendIfResponds[objc.Class](objc.ID(_MLModelCollectionClass.class), objc.Sel("getTrialFactorClass"))
+	return rv
 }
-func (_MLModelCollectionClass MLModelCollectionClass) GetTrialFactorLevelClass() objectivec.Class {
-	rv := objc.SendIfResponds[objectivec.Class](objc.ID(_MLModelCollectionClass.class), objc.Sel("getTrialFactorLevelClass"))
-	return objectivec.Class(rv)
+func (_MLModelCollectionClass MLModelCollectionClass) GetTrialFactorLevelClass() objc.Class {
+	rv := objc.SendIfResponds[objc.Class](objc.ID(_MLModelCollectionClass.class), objc.Sel("getTrialFactorLevelClass"))
+	return rv
 }
-func (_MLModelCollectionClass MLModelCollectionClass) GetTrialFileClass() objectivec.Class {
-	rv := objc.SendIfResponds[objectivec.Class](objc.ID(_MLModelCollectionClass.class), objc.Sel("getTrialFileClass"))
-	return objectivec.Class(rv)
+func (_MLModelCollectionClass MLModelCollectionClass) GetTrialFileClass() objc.Class {
+	rv := objc.SendIfResponds[objc.Class](objc.ID(_MLModelCollectionClass.class), objc.Sel("getTrialFileClass"))
+	return rv
 }
-func (_MLModelCollectionClass MLModelCollectionClass) GetTrialLevelClass() objectivec.Class {
-	rv := objc.SendIfResponds[objectivec.Class](objc.ID(_MLModelCollectionClass.class), objc.Sel("getTrialLevelClass"))
-	return objectivec.Class(rv)
+func (_MLModelCollectionClass MLModelCollectionClass) GetTrialLevelClass() objc.Class {
+	rv := objc.SendIfResponds[objc.Class](objc.ID(_MLModelCollectionClass.class), objc.Sel("getTrialLevelClass"))
+	return rv
 }
 
 func (m MLModelCollection) DeploymentID() string {

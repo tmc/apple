@@ -79,7 +79,7 @@ func NewAVAudioSinkNode() AVAudioSinkNode {
 	return rv
 }
 
-func NewAudioSinkNodeWithImpl(impl unsafe.Pointer) AVAudioSinkNode {
+func NewAVAudioSinkNodeWithImpl(impl unsafe.Pointer) AVAudioSinkNode {
 	instance := getAVAudioSinkNodeClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithImpl:"), impl)
 	return AVAudioSinkNodeFromID(rv)

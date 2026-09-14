@@ -230,7 +230,7 @@ func (_MLCompilerClass MLCompilerClass) CompileModelAtURLToURLOptionsError(url f
 	return objectivec.Object{ID: rv}, nil
 
 }
-func (_MLCompilerClass MLCompilerClass) CompileSpecificationBlobMappingCompilerClassToArchiveOptionsError(specification unsafe.Pointer, mapping objectivec.IObject, class objectivec.Class, archive unsafe.Pointer, options objectivec.IObject) (objectivec.IObject, error) {
+func (_MLCompilerClass MLCompilerClass) CompileSpecificationBlobMappingCompilerClassToArchiveOptionsError(specification unsafe.Pointer, mapping objectivec.IObject, class objc.Class, archive unsafe.Pointer, options objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](objc.ID(_MLCompilerClass.class), objc.Sel("compileSpecification:blobMapping:compilerClass:toArchive:options:error:"), specification, mapping, class, archive, options, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {

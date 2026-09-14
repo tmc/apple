@@ -102,22 +102,22 @@ type IGTAGX2ShaderBinaryLocation interface {
 	// Topic: Methods
 
 	Binary() unsafe.Pointer
-	Column() int
-	SetColumn(value int)
+	Column() int32
+	SetColumn(value int32)
 	EncodeWithCoder(coder foundation.INSCoder)
 	FileIndex() uint64
 	FullPath() string
 	FunctionName() string
 	FunctionNameIndex() uint64
-	Line() int
-	SetLine(value int)
+	Line() int32
+	SetLine(value int32)
 	SetParent(parent objectivec.IObject)
 	InitWithCoder(coder foundation.INSCoder) GTAGX2ShaderBinaryLocation
-	InitWithFunctionNameIndexFullPathIndexLineColumnBinary(index uint64, index2 uint64, line int, column int, binary objectivec.IObject) GTAGX2ShaderBinaryLocation
+	InitWithFunctionNameIndexFullPathIndexLineColumnBinary(index uint64, index2 uint64, line int32, column int32, binary objectivec.IObject) GTAGX2ShaderBinaryLocation
 	DebugDescription() string
 	Description() string
 	Hash() uint64
-	Superclass() objectivec.Class
+	Superclass() objc.Class
 }
 
 // Init initializes the instance.
@@ -145,7 +145,7 @@ func NewGTAGX2ShaderBinaryLocationWithCoder(coder objectivec.IObject) GTAGX2Shad
 	return GTAGX2ShaderBinaryLocationFromID(rv)
 }
 
-func NewGTAGX2ShaderBinaryLocationWithFunctionNameIndexFullPathIndexLineColumnBinary(index uint64, index2 uint64, line int, column int, binary objectivec.IObject) GTAGX2ShaderBinaryLocation {
+func NewGTAGX2ShaderBinaryLocationWithFunctionNameIndexFullPathIndexLineColumnBinary(index uint64, index2 uint64, line int32, column int32, binary objectivec.IObject) GTAGX2ShaderBinaryLocation {
 	instance := getGTAGX2ShaderBinaryLocationClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithFunctionNameIndex:fullPathIndex:line:column:binary:"), index, index2, line, column, binary)
 	return GTAGX2ShaderBinaryLocationFromID(rv)
@@ -161,7 +161,7 @@ func (g GTAGX2ShaderBinaryLocation) InitWithCoder(coder foundation.INSCoder) GTA
 	rv := objc.SendIfResponds[GTAGX2ShaderBinaryLocation](g.ID, objc.Sel("initWithCoder:"), coder)
 	return rv
 }
-func (g GTAGX2ShaderBinaryLocation) InitWithFunctionNameIndexFullPathIndexLineColumnBinary(index uint64, index2 uint64, line int, column int, binary objectivec.IObject) GTAGX2ShaderBinaryLocation {
+func (g GTAGX2ShaderBinaryLocation) InitWithFunctionNameIndexFullPathIndexLineColumnBinary(index uint64, index2 uint64, line int32, column int32, binary objectivec.IObject) GTAGX2ShaderBinaryLocation {
 	rv := objc.SendIfResponds[GTAGX2ShaderBinaryLocation](g.ID, objc.Sel("initWithFunctionNameIndex:fullPathIndex:line:column:binary:"), index, index2, line, column, binary)
 	return rv
 }
@@ -175,11 +175,11 @@ func (g GTAGX2ShaderBinaryLocation) Binary() unsafe.Pointer {
 	rv := objc.SendIfResponds[unsafe.Pointer](g.ID, objc.Sel("binary"))
 	return rv
 }
-func (g GTAGX2ShaderBinaryLocation) Column() int {
-	rv := objc.SendIfResponds[int](g.ID, objc.Sel("column"))
+func (g GTAGX2ShaderBinaryLocation) Column() int32 {
+	rv := objc.SendIfResponds[int32](g.ID, objc.Sel("column"))
 	return rv
 }
-func (g GTAGX2ShaderBinaryLocation) SetColumn(value int) {
+func (g GTAGX2ShaderBinaryLocation) SetColumn(value int32) {
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setColumn:"), value)
 }
 func (g GTAGX2ShaderBinaryLocation) DebugDescription() string {
@@ -210,14 +210,14 @@ func (g GTAGX2ShaderBinaryLocation) Hash() uint64 {
 	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("hash"))
 	return rv
 }
-func (g GTAGX2ShaderBinaryLocation) Line() int {
-	rv := objc.SendIfResponds[int](g.ID, objc.Sel("line"))
+func (g GTAGX2ShaderBinaryLocation) Line() int32 {
+	rv := objc.SendIfResponds[int32](g.ID, objc.Sel("line"))
 	return rv
 }
-func (g GTAGX2ShaderBinaryLocation) SetLine(value int) {
+func (g GTAGX2ShaderBinaryLocation) SetLine(value int32) {
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setLine:"), value)
 }
-func (g GTAGX2ShaderBinaryLocation) Superclass() objectivec.Class {
-	rv := objc.SendIfResponds[objectivec.Class](g.ID, objc.Sel("superclass"))
-	return objectivec.Class(rv)
+func (g GTAGX2ShaderBinaryLocation) Superclass() objc.Class {
+	rv := objc.SendIfResponds[objc.Class](g.ID, objc.Sel("superclass"))
+	return rv
 }

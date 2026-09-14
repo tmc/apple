@@ -90,7 +90,7 @@ type IANEPerformanceStats interface {
 	PStatsRawData() foundation.NSData
 	PerfCounterData() foundation.NSData
 	PerformanceCounters() objectivec.IObject
-	StringForPerfCounter(counter int) objectivec.IObject
+	StringForPerfCounter(counter int32) objectivec.IObject
 	InitWithHardwareExecutionPerfCounterDataANEStatsRawData(execution uint64, data objectivec.IObject, data2 objectivec.IObject) ANEPerformanceStats
 	InitWithReconstructedDataHardwareExecutionNS(data objectivec.IObject, ns uint64) ANEPerformanceStats
 	InitWithRequestPerformanceBufferStatsBufferSize(buffer unsafe.Pointer, size *uint32) ANEPerformanceStats
@@ -140,7 +140,7 @@ func (a ANEPerformanceStats) PerformanceCounters() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](a.ID, objc.Sel("performanceCounters"))
 	return objectivec.Object{ID: rv}
 }
-func (a ANEPerformanceStats) StringForPerfCounter(counter int) objectivec.IObject {
+func (a ANEPerformanceStats) StringForPerfCounter(counter int32) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](a.ID, objc.Sel("stringForPerfCounter:"), counter)
 	return objectivec.Object{ID: rv}
 }

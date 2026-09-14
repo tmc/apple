@@ -210,7 +210,7 @@ func (_ANEErrorsClass ANEErrorsClass) VirtualizationHostErrorError(hostError obj
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_ANEErrorsClass.class), objc.Sel("virtualizationHostError:error:"), hostError, underlyingError)
 	return objectivec.Object{ID: rv}
 }
-func (_ANEErrorsClass ANEErrorsClass) VirtualizationKernelErrorKernelErrorCode(error_ objectivec.IObject, code int) objectivec.IObject {
+func (_ANEErrorsClass ANEErrorsClass) VirtualizationKernelErrorKernelErrorCode(error_ objectivec.IObject, code int32) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_ANEErrorsClass.class), objc.Sel("virtualizationKernelError:kernelErrorCode:"), error_, code)
 	return objectivec.Object{ID: rv}
 }

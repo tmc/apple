@@ -127,7 +127,7 @@ type IMLUpdateTask interface {
 	DebugDescription() string
 	Description() string
 	Hash() uint64
-	Superclass() objectivec.Class
+	Superclass() objc.Class
 }
 
 // Init initializes the instance.
@@ -149,7 +149,7 @@ func NewMLUpdateTask() MLUpdateTask {
 	return rv
 }
 
-func NewUpdateTaskWithModelAtURLTrainingDataConfigurationProgressHandlersError(url foundation.NSURL, data objectivec.IObject, configuration objectivec.IObject, handlers objectivec.IObject) (MLUpdateTask, error) {
+func NewMLUpdateTaskWithModelAtURLTrainingDataConfigurationProgressHandlersError(url foundation.NSURL, data objectivec.IObject, configuration objectivec.IObject, handlers objectivec.IObject) (MLUpdateTask, error) {
 	var errorPtr objc.ID
 	instance := getMLUpdateTaskClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithModelAtURL:trainingData:configuration:progressHandlers:error:"), url, data, configuration, handlers, unsafe.Pointer(&errorPtr))
@@ -163,7 +163,7 @@ func NewUpdateTaskWithModelAtURLTrainingDataConfigurationProgressHandlersError(u
 	return MLUpdateTaskFromID(rv), nil
 }
 
-func NewUpdateTaskWithState(state int64) MLUpdateTask {
+func NewMLUpdateTaskWithState(state int64) MLUpdateTask {
 	instance := getMLUpdateTaskClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithState:"), state)
 	return MLUpdateTaskFromID(rv)
@@ -299,9 +299,9 @@ func (m MLUpdateTask) ProgressHandlers() IMLUpdateProgressHandlers {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("progressHandlers"))
 	return MLUpdateProgressHandlersFromID(objc.ID(rv))
 }
-func (m MLUpdateTask) Superclass() objectivec.Class {
-	rv := objc.SendIfResponds[objectivec.Class](m.ID, objc.Sel("superclass"))
-	return objectivec.Class(rv)
+func (m MLUpdateTask) Superclass() objc.Class {
+	rv := objc.SendIfResponds[objc.Class](m.ID, objc.Sel("superclass"))
+	return rv
 }
 func (m MLUpdateTask) TrainingData() unsafe.Pointer {
 	rv := objc.SendIfResponds[unsafe.Pointer](m.ID, objc.Sel("trainingData"))

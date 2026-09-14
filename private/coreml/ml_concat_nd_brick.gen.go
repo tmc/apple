@@ -107,7 +107,7 @@ type IMLConcatNDBrick interface {
 	DebugDescription() string
 	Description() string
 	Hash() uint64
-	Superclass() objectivec.Class
+	Superclass() objc.Class
 }
 
 // Init initializes the instance.
@@ -129,7 +129,7 @@ func NewMLConcatNDBrick() MLConcatNDBrick {
 	return rv
 }
 
-func NewConcatNDBrickWithParameters(parameters objectivec.IObject) MLConcatNDBrick {
+func NewMLConcatNDBrickWithParameters(parameters objectivec.IObject) MLConcatNDBrick {
 	instance := getMLConcatNDBrickClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithParameters:"), parameters)
 	return MLConcatNDBrickFromID(rv)
@@ -187,7 +187,7 @@ func (m MLConcatNDBrick) ShapeInfoNeeded() bool {
 	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("shapeInfoNeeded"))
 	return rv
 }
-func (m MLConcatNDBrick) Superclass() objectivec.Class {
-	rv := objc.SendIfResponds[objectivec.Class](m.ID, objc.Sel("superclass"))
-	return objectivec.Class(rv)
+func (m MLConcatNDBrick) Superclass() objc.Class {
+	rv := objc.SendIfResponds[objc.Class](m.ID, objc.Sel("superclass"))
+	return rv
 }

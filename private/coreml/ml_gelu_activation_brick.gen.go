@@ -92,7 +92,7 @@ type IMLGeluActivationBrick interface {
 	DebugDescription() string
 	Description() string
 	Hash() uint64
-	Superclass() objectivec.Class
+	Superclass() objc.Class
 }
 
 // Init initializes the instance.
@@ -114,7 +114,7 @@ func NewMLGeluActivationBrick() MLGeluActivationBrick {
 	return rv
 }
 
-func NewGeluActivationBrickWithParameters(parameters objectivec.IObject) MLGeluActivationBrick {
+func NewMLGeluActivationBrickWithParameters(parameters objectivec.IObject) MLGeluActivationBrick {
 	instance := getMLGeluActivationBrickClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithParameters:"), parameters)
 	return MLGeluActivationBrickFromID(rv)
@@ -152,7 +152,7 @@ func (m MLGeluActivationBrick) Size() uint64 {
 	rv := objc.SendIfResponds[uint64](m.ID, objc.Sel("size"))
 	return rv
 }
-func (m MLGeluActivationBrick) Superclass() objectivec.Class {
-	rv := objc.SendIfResponds[objectivec.Class](m.ID, objc.Sel("superclass"))
-	return objectivec.Class(rv)
+func (m MLGeluActivationBrick) Superclass() objc.Class {
+	rv := objc.SendIfResponds[objc.Class](m.ID, objc.Sel("superclass"))
+	return rv
 }

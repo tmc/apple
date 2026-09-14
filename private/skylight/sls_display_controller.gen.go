@@ -217,8 +217,8 @@ type ISLSDisplayController interface {
 	SetContainerId(value foundation.NSUUID)
 	DisplayAttachmentSeed() uint64
 	SetDisplayAttachmentSeed(value uint64)
-	DisplayId() int
-	SetDisplayId(value int)
+	DisplayId() int32
+	SetDisplayId(value int32)
 	DisplayInfo() objectivec.IObject
 	DisplayType() uint32
 	SetDisplayType(value uint32)
@@ -266,13 +266,13 @@ type ISLSDisplayController interface {
 	SetWhitePointAvailable(value bool)
 	WhitePointD50XYZ() bool
 	SetWhitePointD50XYZ(value bool)
-	InitWithDisplayIdCapabilitiesClient(id int, capabilities objectivec.IObject, client objectivec.IObject) SLSDisplayController
+	InitWithDisplayIdCapabilitiesClient(id int32, capabilities objectivec.IObject, client objectivec.IObject) SLSDisplayController
 	DebugDescription() string
 	Description() string
 	Hash() uint64
 	Online() bool
 	SetOnline(value bool)
-	Superclass() objectivec.Class
+	Superclass() objc.Class
 }
 
 // Init initializes the instance.
@@ -294,7 +294,7 @@ func NewSLSDisplayController() SLSDisplayController {
 	return rv
 }
 
-func NewSLSDisplayControllerWithDisplayIdCapabilitiesClient(id int, capabilities objectivec.IObject, client objectivec.IObject) SLSDisplayController {
+func NewSLSDisplayControllerWithDisplayIdCapabilitiesClient(id int32, capabilities objectivec.IObject, client objectivec.IObject) SLSDisplayController {
 	instance := getSLSDisplayControllerClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithDisplayId:capabilities:client:"), id, capabilities, client)
 	return SLSDisplayControllerFromID(rv)
@@ -475,7 +475,7 @@ func (s SLSDisplayController) SetWhitePointRampDurationError(point unsafe.Pointe
 func (s SLSDisplayController) UnregisterNotificationBlocks() {
 	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("unregisterNotificationBlocks"))
 }
-func (s SLSDisplayController) InitWithDisplayIdCapabilitiesClient(id int, capabilities objectivec.IObject, client objectivec.IObject) SLSDisplayController {
+func (s SLSDisplayController) InitWithDisplayIdCapabilitiesClient(id int32, capabilities objectivec.IObject, client objectivec.IObject) SLSDisplayController {
 	rv := objc.SendIfResponds[SLSDisplayController](s.ID, objc.Sel("initWithDisplayId:capabilities:client:"), id, capabilities, client)
 	return rv
 }
@@ -516,11 +516,11 @@ func (s SLSDisplayController) DisplayAttachmentSeed() uint64 {
 func (s SLSDisplayController) SetDisplayAttachmentSeed(value uint64) {
 	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setDisplayAttachmentSeed:"), value)
 }
-func (s SLSDisplayController) DisplayId() int {
-	rv := objc.SendIfResponds[int](s.ID, objc.Sel("displayId"))
+func (s SLSDisplayController) DisplayId() int32 {
+	rv := objc.SendIfResponds[int32](s.ID, objc.Sel("displayId"))
 	return rv
 }
-func (s SLSDisplayController) SetDisplayId(value int) {
+func (s SLSDisplayController) SetDisplayId(value int32) {
 	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setDisplayId:"), value)
 }
 func (s SLSDisplayController) DisplayType() uint32 {
@@ -569,9 +569,9 @@ func (s SLSDisplayController) SerialNumber() uint64 {
 func (s SLSDisplayController) SetSerialNumber(value uint64) {
 	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setSerialNumber:"), value)
 }
-func (s SLSDisplayController) Superclass() objectivec.Class {
-	rv := objc.SendIfResponds[objectivec.Class](s.ID, objc.Sel("superclass"))
-	return objectivec.Class(rv)
+func (s SLSDisplayController) Superclass() objc.Class {
+	rv := objc.SendIfResponds[objc.Class](s.ID, objc.Sel("superclass"))
+	return rv
 }
 func (s SLSDisplayController) Uuid() foundation.NSUUID {
 	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("uuid"))

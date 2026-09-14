@@ -108,7 +108,7 @@ func NewAVVCContextSettings() AVVCContextSettings {
 	return rv
 }
 
-func NewVCContextSettingsWithModeDeviceUID(mode int64, uid objectivec.IObject) AVVCContextSettings {
+func NewAVVCContextSettingsWithModeDeviceUID(mode int64, uid objectivec.IObject) AVVCContextSettings {
 	instance := getAVVCContextSettingsClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithMode:deviceUID:"), mode, uid)
 	return AVVCContextSettingsFromID(rv)

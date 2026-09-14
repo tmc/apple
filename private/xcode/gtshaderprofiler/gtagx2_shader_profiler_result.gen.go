@@ -152,7 +152,7 @@ type IGTAGX2ShaderProfilerResult interface {
 	Encoders() foundation.INSArray
 	SetEncoders(value foundation.INSArray)
 	Gpu() uint32
-	GpuCommandForFunctionIndexSubCommandIndex(index uint64, index2 int) objectivec.IObject
+	GpuCommandForFunctionIndexSubCommandIndex(index uint64, index2 int32) objectivec.IObject
 	GpuCommands() foundation.INSArray
 	SetGpuCommands(value foundation.INSArray)
 	GpuGeneration() uint32
@@ -182,7 +182,7 @@ type IGTAGX2ShaderProfilerResult interface {
 	DebugDescription() string
 	Description() string
 	Hash() uint64
-	Superclass() objectivec.Class
+	Superclass() objc.Class
 }
 
 // Init initializes the instance.
@@ -235,7 +235,7 @@ func (g GTAGX2ShaderProfilerResult) EncoderForFunctionIndex(index uint64) object
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("encoderForFunctionIndex:"), index)
 	return objectivec.Object{ID: rv}
 }
-func (g GTAGX2ShaderProfilerResult) GpuCommandForFunctionIndexSubCommandIndex(index uint64, index2 int) objectivec.IObject {
+func (g GTAGX2ShaderProfilerResult) GpuCommandForFunctionIndexSubCommandIndex(index uint64, index2 int32) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("gpuCommandForFunctionIndex:subCommandIndex:"), index, index2)
 	return objectivec.Object{ID: rv}
 }
@@ -341,9 +341,9 @@ func (g GTAGX2ShaderProfilerResult) ShaderBinaries() foundation.INSDictionary {
 func (g GTAGX2ShaderProfilerResult) SetShaderBinaries(value foundation.INSDictionary) {
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setShaderBinaries:"), value)
 }
-func (g GTAGX2ShaderProfilerResult) Superclass() objectivec.Class {
-	rv := objc.SendIfResponds[objectivec.Class](g.ID, objc.Sel("superclass"))
-	return objectivec.Class(rv)
+func (g GTAGX2ShaderProfilerResult) Superclass() objc.Class {
+	rv := objc.SendIfResponds[objc.Class](g.ID, objc.Sel("superclass"))
+	return rv
 }
 func (g GTAGX2ShaderProfilerResult) TimelineGPUDuration() uint64 {
 	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("timelineGPUDuration"))

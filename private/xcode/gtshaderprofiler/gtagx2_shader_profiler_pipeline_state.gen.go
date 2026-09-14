@@ -155,7 +155,7 @@ type IGTAGX2ShaderProfilerPipelineState interface {
 	DebugDescription() string
 	Description() string
 	Hash() uint64
-	Superclass() objectivec.Class
+	Superclass() objc.Class
 }
 
 // Init initializes the instance.
@@ -275,9 +275,9 @@ func (g GTAGX2ShaderProfilerPipelineState) ShaderFunctions() foundation.INSDicti
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("shaderFunctions"))
 	return foundation.NSDictionaryFromID(objc.ID(rv))
 }
-func (g GTAGX2ShaderProfilerPipelineState) Superclass() objectivec.Class {
-	rv := objc.SendIfResponds[objectivec.Class](g.ID, objc.Sel("superclass"))
-	return objectivec.Class(rv)
+func (g GTAGX2ShaderProfilerPipelineState) Superclass() objc.Class {
+	rv := objc.SendIfResponds[objc.Class](g.ID, objc.Sel("superclass"))
+	return rv
 }
 func (g GTAGX2ShaderProfilerPipelineState) Timing() GTAGX2ShaderProfilerTiming {
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("timing"))

@@ -44,7 +44,7 @@ type CGGestureData struct {
 	Field8  float32
 	Field9  uint16
 	Field10 uint8
-	Field11 unsafe.Pointer
+	Field11 [11]uint32
 }
 
 // CGSRegionObject
@@ -289,7 +289,7 @@ type CGXSession struct {
 	Field9  bool
 	Field10 *byte
 	Field11 *byte
-	Field12 *byte
+	Field12 **byte
 	Field13 bool
 	Field14 bool
 	Field15 bool
@@ -569,7 +569,7 @@ type SLSEventRecord struct {
 	Field10 uint32
 	Field11 CGEventSourceData
 	Field12 CGEventProcess
-	Field13 unsafe.Pointer
+	Field13 [10]uint64
 	Field14 unsafe.Pointer
 	Field15 uint16
 	Field16 uint16
@@ -769,12 +769,20 @@ type CGEventSourceData struct {
 type CGSEventAppendix struct {
 }
 
+// CGXConnectionBoxCStruct
+type CGXConnectionBoxCStruct struct {
+}
+
 // IOHIDEvent
 type IOHIDEvent struct {
 }
 
 // Lsasn
 type Lsasn struct {
+}
+
+// SLSSigningKeyCStruct
+type SLSSigningKeyCStruct struct {
 }
 
 // SharedWeakCount

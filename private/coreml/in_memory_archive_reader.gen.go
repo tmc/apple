@@ -93,7 +93,7 @@ type IInMemoryArchiveReader interface {
 	DebugDescription() string
 	Description() string
 	Hash() uint64
-	Superclass() objectivec.Class
+	Superclass() objc.Class
 }
 
 // Init initializes the instance.
@@ -168,7 +168,7 @@ func (i InMemoryArchiveReader) ModelPath() string {
 	rv := objc.SendIfResponds[objc.ID](i.ID, objc.Sel("modelPath"))
 	return foundation.NSStringFromID(rv).String()
 }
-func (i InMemoryArchiveReader) Superclass() objectivec.Class {
-	rv := objc.SendIfResponds[objectivec.Class](i.ID, objc.Sel("superclass"))
-	return objectivec.Class(rv)
+func (i InMemoryArchiveReader) Superclass() objc.Class {
+	rv := objc.SendIfResponds[objc.Class](i.ID, objc.Sel("superclass"))
+	return rv
 }

@@ -84,25 +84,25 @@ func NewDiskImageParamsASIFXPC() DiskImageParamsASIFXPC {
 	return rv
 }
 
-func NewDiskImageParamsASIF_XPCWithBackendXPC(xpc objectivec.IObject) DiskImageParamsASIFXPC {
+func NewDiskImageParamsASIFXPCWithBackendXPC(xpc objectivec.IObject) DiskImageParamsASIFXPC {
 	instance := getDiskImageParamsASIFXPCClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithBackendXPC:"), xpc)
 	return DiskImageParamsASIFXPCFromID(rv)
 }
 
-func NewDiskImageParamsASIF_XPCWithBackendXPCBlockSize(xpc objectivec.IObject, size uint64) DiskImageParamsASIFXPC {
+func NewDiskImageParamsASIFXPCWithBackendXPCBlockSize(xpc objectivec.IObject, size uint64) DiskImageParamsASIFXPC {
 	instance := getDiskImageParamsASIFXPCClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithBackendXPC:blockSize:"), xpc, size)
 	return DiskImageParamsASIFXPCFromID(rv)
 }
 
-func NewDiskImageParamsASIF_XPCWithBackendXPCHeader(xpc objectivec.IObject, header unsafe.Pointer) DiskImageParamsASIFXPC {
+func NewDiskImageParamsASIFXPCWithBackendXPCHeader(xpc objectivec.IObject, header unsafe.Pointer) DiskImageParamsASIFXPC {
 	instance := getDiskImageParamsASIFXPCClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithBackendXPC:header:"), xpc, header)
 	return DiskImageParamsASIFXPCFromID(rv)
 }
 
-func NewDiskImageParamsASIF_XPCWithCoder(coder objectivec.IObject) DiskImageParamsASIFXPC {
+func NewDiskImageParamsASIFXPCWithCoder(coder objectivec.IObject) DiskImageParamsASIFXPC {
 	instance := getDiskImageParamsASIFXPCClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return DiskImageParamsASIFXPCFromID(rv)

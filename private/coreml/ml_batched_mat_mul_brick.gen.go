@@ -110,7 +110,7 @@ type IMLBatchedMatMulBrick interface {
 	DebugDescription() string
 	Description() string
 	Hash() uint64
-	Superclass() objectivec.Class
+	Superclass() objc.Class
 }
 
 // Init initializes the instance.
@@ -132,7 +132,7 @@ func NewMLBatchedMatMulBrick() MLBatchedMatMulBrick {
 	return rv
 }
 
-func NewBatchedMatMulBrickWithParameters(parameters objectivec.IObject) MLBatchedMatMulBrick {
+func NewMLBatchedMatMulBrickWithParameters(parameters objectivec.IObject) MLBatchedMatMulBrick {
 	instance := getMLBatchedMatMulBrickClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithParameters:"), parameters)
 	return MLBatchedMatMulBrickFromID(rv)
@@ -186,9 +186,9 @@ func (m MLBatchedMatMulBrick) ShapeInfoNeeded() bool {
 	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("shapeInfoNeeded"))
 	return rv
 }
-func (m MLBatchedMatMulBrick) Superclass() objectivec.Class {
-	rv := objc.SendIfResponds[objectivec.Class](m.ID, objc.Sel("superclass"))
-	return objectivec.Class(rv)
+func (m MLBatchedMatMulBrick) Superclass() objc.Class {
+	rv := objc.SendIfResponds[objc.Class](m.ID, objc.Sel("superclass"))
+	return rv
 }
 func (m MLBatchedMatMulBrick) TransposeA() foundation.NSNumber {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("transposeA"))

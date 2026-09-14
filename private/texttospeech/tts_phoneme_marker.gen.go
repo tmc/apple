@@ -105,7 +105,7 @@ type ITTSPhonemeMarker interface {
 	DebugDescription() string
 	Description() string
 	Hash() uint64
-	Superclass() objectivec.Class
+	Superclass() objc.Class
 }
 
 // Init initializes the instance.
@@ -173,7 +173,7 @@ func (t TTSPhonemeMarker) Phoneme() string {
 func (t TTSPhonemeMarker) SetPhoneme(value string) {
 	objc.SendIfResponds[struct{}](t.ID, objc.Sel("setPhoneme:"), objc.String(value))
 }
-func (t TTSPhonemeMarker) Superclass() objectivec.Class {
-	rv := objc.SendIfResponds[objectivec.Class](t.ID, objc.Sel("superclass"))
-	return objectivec.Class(rv)
+func (t TTSPhonemeMarker) Superclass() objc.Class {
+	rv := objc.SendIfResponds[objc.Class](t.ID, objc.Sel("superclass"))
+	return rv
 }

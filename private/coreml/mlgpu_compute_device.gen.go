@@ -80,7 +80,7 @@ type IMLGPUComputeDevice interface {
 	DebugDescription() string
 	Description() string
 	Hash() uint64
-	Superclass() objectivec.Class
+	Superclass() objc.Class
 }
 
 // Init initializes the instance.
@@ -102,7 +102,7 @@ func NewMLGPUComputeDevice() MLGPUComputeDevice {
 	return rv
 }
 
-func NewGPUComputeDeviceWithMetalDevice(device objectivec.IObject) MLGPUComputeDevice {
+func NewMLGPUComputeDeviceWithMetalDevice(device objectivec.IObject) MLGPUComputeDevice {
 	instance := getMLGPUComputeDeviceClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithMetalDevice:"), device)
 	return MLGPUComputeDeviceFromID(rv)
@@ -130,7 +130,7 @@ func (m MLGPUComputeDevice) Hash() uint64 {
 	rv := objc.SendIfResponds[uint64](m.ID, objc.Sel("hash"))
 	return rv
 }
-func (m MLGPUComputeDevice) Superclass() objectivec.Class {
-	rv := objc.SendIfResponds[objectivec.Class](m.ID, objc.Sel("superclass"))
-	return objectivec.Class(rv)
+func (m MLGPUComputeDevice) Superclass() objc.Class {
+	rv := objc.SendIfResponds[objc.Class](m.ID, objc.Sel("superclass"))
+	return rv
 }

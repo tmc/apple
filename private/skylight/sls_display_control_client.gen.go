@@ -133,7 +133,7 @@ type ISLSDisplayControlClient interface {
 	Enabled() bool
 	SetEnabled(value bool)
 	EncodeCommandWithUUIDPayloadTypePayload(command uint64, uuid *uint64, type_ uint64, payload objectivec.IObject) objectivec.IObject
-	IsTypeOfClassAClassError(class objectivec.IObject, class2 objectivec.Class) (int, bool)
+	IsTypeOfClassAClassError(class objectivec.IObject, class2 objc.Class) (int, bool)
 	PayloadTypeToCFType(cFType uint64) uint64
 	RegisterClientPortNotifyQueueNotificationTypeNotificationBlock(client []objectivec.IObject, port uint32, queue objectivec.IObject, type_ uint64, block VoidHandler)
 	RegisterDaemonClientWithAutoreconnectErrorNotifyQueueNotificationTypeNotificationBlock(client objectivec.IObject, autoreconnect bool, error_ []objectivec.IObject, queue objectivec.IObject, type_ uint64, block VoidHandler) objectivec.IObject
@@ -141,14 +141,14 @@ type ISLSDisplayControlClient interface {
 	Semaphore() objectivec.Object
 	SetSemaphore(value objectivec.Object)
 	SemaphoreSignal()
-	SemaphoreWait(wait byte) int
+	SemaphoreWait(wait byte) int32
 	SetNotification(notification VoidHandler)
 	TerminateConnection()
 	XpcEventToNotification(notification objectivec.IObject) objectivec.IObject
 	DebugDescription() string
 	Description() string
 	Hash() uint64
-	Superclass() objectivec.Class
+	Superclass() objc.Class
 }
 
 // Init initializes the instance.
@@ -193,7 +193,7 @@ func (s SLSDisplayControlClient) EncodeCommandWithUUIDPayloadTypePayload(command
 	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("encodeCommand:withUUID:payloadType:payload:"), command, unsafe.Pointer(uuid), type_, payload)
 	return objectivec.Object{ID: rv}
 }
-func (s SLSDisplayControlClient) IsTypeOfClassAClassError(class objectivec.IObject, class2 objectivec.Class) (int, bool) {
+func (s SLSDisplayControlClient) IsTypeOfClassAClassError(class objectivec.IObject, class2 objc.Class) (int, bool) {
 	var error_ int
 	rv := objc.Send[bool](s.ID, objc.Sel("isTypeOfClass:aClass:error:"), class, class2, unsafe.Pointer(&error_))
 	return error_, rv
@@ -219,8 +219,8 @@ func (s SLSDisplayControlClient) RegisterGUIClientConnectionPortErrorNotifyQueue
 func (s SLSDisplayControlClient) SemaphoreSignal() {
 	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("semaphoreSignal"))
 }
-func (s SLSDisplayControlClient) SemaphoreWait(wait byte) int {
-	rv := objc.SendIfResponds[int](s.ID, objc.Sel("semaphoreWait:"), wait)
+func (s SLSDisplayControlClient) SemaphoreWait(wait byte) int32 {
+	rv := objc.SendIfResponds[int32](s.ID, objc.Sel("semaphoreWait:"), wait)
 	return rv
 }
 func (s SLSDisplayControlClient) SetNotification(notification VoidHandler) {
@@ -268,9 +268,9 @@ func (s SLSDisplayControlClient) Semaphore() objectivec.Object {
 func (s SLSDisplayControlClient) SetSemaphore(value objectivec.Object) {
 	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setSemaphore:"), value)
 }
-func (s SLSDisplayControlClient) Superclass() objectivec.Class {
-	rv := objc.SendIfResponds[objectivec.Class](s.ID, objc.Sel("superclass"))
-	return objectivec.Class(rv)
+func (s SLSDisplayControlClient) Superclass() objc.Class {
+	rv := objc.SendIfResponds[objc.Class](s.ID, objc.Sel("superclass"))
+	return rv
 }
 
 // SetNotificationSync is a synchronous wrapper around [SLSDisplayControlClient.SetNotification].

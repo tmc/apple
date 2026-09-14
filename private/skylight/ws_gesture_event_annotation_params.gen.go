@@ -68,8 +68,8 @@ type IWSGestureEventAnnotationParams interface {
 
 	// Topic: Methods
 
-	GestureStreamState() int
-	SetGestureStreamState(value int)
+	GestureStreamState() int32
+	SetGestureStreamState(value int32)
 }
 
 // Init initializes the instance.
@@ -91,10 +91,10 @@ func NewWSGestureEventAnnotationParams() WSGestureEventAnnotationParams {
 	return rv
 }
 
-func (w WSGestureEventAnnotationParams) GestureStreamState() int {
-	rv := objc.SendIfResponds[int](w.ID, objc.Sel("gestureStreamState"))
+func (w WSGestureEventAnnotationParams) GestureStreamState() int32 {
+	rv := objc.SendIfResponds[int32](w.ID, objc.Sel("gestureStreamState"))
 	return rv
 }
-func (w WSGestureEventAnnotationParams) SetGestureStreamState(value int) {
+func (w WSGestureEventAnnotationParams) SetGestureStreamState(value int32) {
 	objc.SendIfResponds[struct{}](w.ID, objc.Sel("setGestureStreamState:"), value)
 }

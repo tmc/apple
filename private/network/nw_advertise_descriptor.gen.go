@@ -91,7 +91,7 @@ type INWAdvertiseDescriptor interface {
 	BonjourServiceDomain() string
 	BonjourServiceName() string
 	BonjourServiceType() string
-	DescriptionWithIndentShowFullContent(indent int, content bool) objectivec.IObject
+	DescriptionWithIndentShowFullContent(indent int32, content bool) objectivec.IObject
 	InternalDescriptor() objectivec.Object
 	SetInternalDescriptor(value objectivec.Object)
 	PrivateDescription() objectivec.IObject
@@ -132,7 +132,7 @@ func NewNWAdvertiseDescriptorWithNameTypeDomain(name objectivec.IObject, type_ o
 	return NWAdvertiseDescriptorFromID(rv)
 }
 
-func (n NWAdvertiseDescriptor) DescriptionWithIndentShowFullContent(indent int, content bool) objectivec.IObject {
+func (n NWAdvertiseDescriptor) DescriptionWithIndentShowFullContent(indent int32, content bool) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](n.ID, objc.Sel("descriptionWithIndent:showFullContent:"), indent, content)
 	return objectivec.Object{ID: rv}
 }

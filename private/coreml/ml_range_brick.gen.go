@@ -104,7 +104,7 @@ type IMLRangeBrick interface {
 	HasDynamicOutputShape(shape uint64) bool
 	HasGPUSupport() bool
 	SetupForInputShapesWithParameters(shapes objectivec.IObject, parameters objectivec.IObject) objectivec.IObject
-	Size() int
+	Size() int32
 	Start() float32
 	StartValueParameter() float32
 	StepSize() float32
@@ -113,7 +113,7 @@ type IMLRangeBrick interface {
 	DebugDescription() string
 	Description() string
 	Hash() uint64
-	Superclass() objectivec.Class
+	Superclass() objc.Class
 }
 
 // Init initializes the instance.
@@ -135,7 +135,7 @@ func NewMLRangeBrick() MLRangeBrick {
 	return rv
 }
 
-func NewRangeBrickWithParameters(parameters objectivec.IObject) MLRangeBrick {
+func NewMLRangeBrickWithParameters(parameters objectivec.IObject) MLRangeBrick {
 	instance := getMLRangeBrickClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithParameters:"), parameters)
 	return MLRangeBrickFromID(rv)
@@ -181,8 +181,8 @@ func (m MLRangeBrick) Hash() uint64 {
 	rv := objc.SendIfResponds[uint64](m.ID, objc.Sel("hash"))
 	return rv
 }
-func (m MLRangeBrick) Size() int {
-	rv := objc.SendIfResponds[int](m.ID, objc.Sel("size"))
+func (m MLRangeBrick) Size() int32 {
+	rv := objc.SendIfResponds[int32](m.ID, objc.Sel("size"))
 	return rv
 }
 func (m MLRangeBrick) Start() float32 {
@@ -201,7 +201,7 @@ func (m MLRangeBrick) StepSizeValueParameter() float32 {
 	rv := objc.SendIfResponds[float32](m.ID, objc.Sel("stepSizeValueParameter"))
 	return rv
 }
-func (m MLRangeBrick) Superclass() objectivec.Class {
-	rv := objc.SendIfResponds[objectivec.Class](m.ID, objc.Sel("superclass"))
-	return objectivec.Class(rv)
+func (m MLRangeBrick) Superclass() objc.Class {
+	rv := objc.SendIfResponds[objc.Class](m.ID, objc.Sel("superclass"))
+	return rv
 }

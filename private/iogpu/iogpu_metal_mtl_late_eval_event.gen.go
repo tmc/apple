@@ -100,7 +100,7 @@ type IIOGPUMetalMTLLateEvalEvent interface {
 	DebugDescription() string
 	Description() string
 	Hash() uint64
-	Superclass() objectivec.Class
+	Superclass() objc.Class
 }
 
 // Init initializes the instance.
@@ -168,9 +168,9 @@ func (i IOGPUMetalMTLLateEvalEvent) Label() string {
 func (i IOGPUMetalMTLLateEvalEvent) SetLabel(value string) {
 	objc.SendIfResponds[struct{}](i.ID, objc.Sel("setLabel:"), objc.String(value))
 }
-func (i IOGPUMetalMTLLateEvalEvent) Superclass() objectivec.Class {
-	rv := objc.SendIfResponds[objectivec.Class](i.ID, objc.Sel("superclass"))
-	return objectivec.Class(rv)
+func (i IOGPUMetalMTLLateEvalEvent) Superclass() objc.Class {
+	rv := objc.SendIfResponds[objc.Class](i.ID, objc.Sel("superclass"))
+	return rv
 }
 
 // NotifyListenerAtValueBlockSync is a synchronous wrapper around [IOGPUMetalMTLLateEvalEvent.NotifyListenerAtValueBlock].

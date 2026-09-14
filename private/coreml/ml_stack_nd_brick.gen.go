@@ -107,7 +107,7 @@ type IMLStackNDBrick interface {
 	DebugDescription() string
 	Description() string
 	Hash() uint64
-	Superclass() objectivec.Class
+	Superclass() objc.Class
 }
 
 // Init initializes the instance.
@@ -129,7 +129,7 @@ func NewMLStackNDBrick() MLStackNDBrick {
 	return rv
 }
 
-func NewStackNDBrickWithParameters(parameters objectivec.IObject) MLStackNDBrick {
+func NewMLStackNDBrickWithParameters(parameters objectivec.IObject) MLStackNDBrick {
 	instance := getMLStackNDBrickClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithParameters:"), parameters)
 	return MLStackNDBrickFromID(rv)
@@ -187,7 +187,7 @@ func (m MLStackNDBrick) ShapeInfoNeeded() bool {
 	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("shapeInfoNeeded"))
 	return rv
 }
-func (m MLStackNDBrick) Superclass() objectivec.Class {
-	rv := objc.SendIfResponds[objectivec.Class](m.ID, objc.Sel("superclass"))
-	return objectivec.Class(rv)
+func (m MLStackNDBrick) Superclass() objc.Class {
+	rv := objc.SendIfResponds[objc.Class](m.ID, objc.Sel("superclass"))
+	return rv
 }

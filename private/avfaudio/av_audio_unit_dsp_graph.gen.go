@@ -103,7 +103,7 @@ func NewAVAudioUnitDSPGraph() AVAudioUnitDSPGraph {
 	return rv
 }
 
-func NewAudioUnitDSPGraphWithImpl(impl unsafe.Pointer) AVAudioUnitDSPGraph {
+func NewAVAudioUnitDSPGraphWithImpl(impl unsafe.Pointer) AVAudioUnitDSPGraph {
 	instance := getAVAudioUnitDSPGraphClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithImpl:"), impl)
 	return AVAudioUnitDSPGraphFromID(rv)

@@ -204,7 +204,7 @@ type IANEVirtualClient interface {
 	BeginRealTimeTask() bool
 	CallIOUserClientInParamsOutParams(client uint32, params *VirtANEModel, params2 *VirtANEModel) bool
 	CallIOUserClientWithDictionaryInDictionaryError(dictionary uint32, dictionary2 corefoundation.CFDictionaryRef) (corefoundation.CFDictionaryRef, error)
-	CheckKernReturnValueSelectorOutParams(value int, selector uint32, params *VirtANEModel)
+	CheckKernReturnValueSelectorOutParams(value int32, selector uint32, params *VirtANEModel)
 	CompileModelOptionsQosError(model objectivec.IObject, options objectivec.IObject, qos uint32) (bool, error)
 	CompiledModelExistsFor(for_ objectivec.IObject) bool
 	CompiledModelExistsMatchingHash(hash objectivec.IObject) bool
@@ -319,7 +319,7 @@ func (a ANEVirtualClient) CallIOUserClientWithDictionaryInDictionaryError(dictio
 	return rv, nil
 
 }
-func (a ANEVirtualClient) CheckKernReturnValueSelectorOutParams(value int, selector uint32, params *VirtANEModel) {
+func (a ANEVirtualClient) CheckKernReturnValueSelectorOutParams(value int32, selector uint32, params *VirtANEModel) {
 	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("checkKernReturnValue:selector:outParams:"), value, selector, unsafe.Pointer(params))
 }
 func (a ANEVirtualClient) CompileModelOptionsQosError(model objectivec.IObject, options objectivec.IObject, qos uint32) (bool, error) {
@@ -688,7 +688,7 @@ func (_ANEVirtualClientClass ANEVirtualClientClass) GetDictionaryWithJSONEncodin
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_ANEVirtualClientClass.class), objc.Sel("getDictionaryWithJSONEncodingFromIOSurface:withArchivedDataSize:"), iOSurface, size)
 	return objectivec.Object{ID: rv}
 }
-func (_ANEVirtualClientClass ANEVirtualClientClass) GetObjectFromIOSurfaceClassTypeLength(iOSurface iosurface.IOSurfaceRef, type_ objectivec.Class, length uint64) objectivec.IObject {
+func (_ANEVirtualClientClass ANEVirtualClientClass) GetObjectFromIOSurfaceClassTypeLength(iOSurface iosurface.IOSurfaceRef, type_ objc.Class, length uint64) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_ANEVirtualClientClass.class), objc.Sel("getObjectFromIOSurface:classType:length:"), iOSurface, type_, length)
 	return objectivec.Object{ID: rv}
 }

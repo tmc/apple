@@ -9,7 +9,6 @@ import (
 
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
-	"github.com/tmc/apple/objectivec"
 )
 
 // The class instance for the [AVAudioPlayerNode] class.
@@ -85,7 +84,7 @@ type IAVAudioPlayerNode interface {
 	Description() string
 	Hash() uint64
 	Playing() bool
-	Superclass() objectivec.Class
+	Superclass() objc.Class
 }
 
 // Init initializes the instance.
@@ -107,7 +106,7 @@ func NewAVAudioPlayerNode() AVAudioPlayerNode {
 	return rv
 }
 
-func NewAudioPlayerNodeWithImpl(impl unsafe.Pointer) AVAudioPlayerNode {
+func NewAVAudioPlayerNodeWithImpl(impl unsafe.Pointer) AVAudioPlayerNode {
 	instance := getAVAudioPlayerNodeClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithImpl:"), impl)
 	return AVAudioPlayerNodeFromID(rv)
@@ -134,9 +133,9 @@ func (a AVAudioPlayerNode) Playing() bool {
 	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("playing"))
 	return rv
 }
-func (a AVAudioPlayerNode) Superclass() objectivec.Class {
-	rv := objc.SendIfResponds[objectivec.Class](a.ID, objc.Sel("superclass"))
-	return objectivec.Class(rv)
+func (a AVAudioPlayerNode) Superclass() objc.Class {
+	rv := objc.SendIfResponds[objc.Class](a.ID, objc.Sel("superclass"))
+	return rv
 }
 
 // CallLegacyCompletionHandlerForTypeLegacyHandlerSync is a synchronous wrapper around [AVAudioPlayerNode.CallLegacyCompletionHandlerForTypeLegacyHandler].

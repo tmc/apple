@@ -86,7 +86,7 @@ type ICPXLaunchServicesProvider interface {
 	DebugDescription() string
 	Description() string
 	Hash() uint64
-	Superclass() objectivec.Class
+	Superclass() objc.Class
 }
 
 // Init initializes the instance.
@@ -132,7 +132,7 @@ func (c CPXLaunchServicesProvider) LaunchServicesInterface() ICPXLaunchServicesI
 func (c CPXLaunchServicesProvider) SetLaunchServicesInterface(value ICPXLaunchServicesInterface) {
 	objc.SendIfResponds[struct{}](c.ID, objc.Sel("setLaunchServicesInterface:"), value)
 }
-func (c CPXLaunchServicesProvider) Superclass() objectivec.Class {
-	rv := objc.SendIfResponds[objectivec.Class](c.ID, objc.Sel("superclass"))
-	return objectivec.Class(rv)
+func (c CPXLaunchServicesProvider) Superclass() objc.Class {
+	rv := objc.SendIfResponds[objc.Class](c.ID, objc.Sel("superclass"))
+	return rv
 }

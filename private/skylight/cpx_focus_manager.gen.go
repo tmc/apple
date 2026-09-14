@@ -129,7 +129,7 @@ type ICPXFocusManager interface {
 	DebugDescription() string
 	Description() string
 	Hash() uint64
-	Superclass() objectivec.Class
+	Superclass() objc.Class
 }
 
 // Init initializes the instance.
@@ -255,7 +255,7 @@ func (c CPXFocusManager) KeyThiefConnectionID() uint32 {
 	rv := objc.SendIfResponds[uint32](c.ID, objc.Sel("keyThiefConnectionID"))
 	return rv
 }
-func (c CPXFocusManager) Superclass() objectivec.Class {
-	rv := objc.SendIfResponds[objectivec.Class](c.ID, objc.Sel("superclass"))
-	return objectivec.Class(rv)
+func (c CPXFocusManager) Superclass() objc.Class {
+	rv := objc.SendIfResponds[objc.Class](c.ID, objc.Sel("superclass"))
+	return rv
 }

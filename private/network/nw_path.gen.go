@@ -272,11 +272,11 @@ type INWPath interface {
 	CreateProtocolBufferObject() objectivec.IObject
 	DelegateInterface() objectivec.IObject
 	DerivedParameters() INWParameters
-	DescriptionWithIndentShowFullContent(indent int, content bool) objectivec.IObject
+	DescriptionWithIndentShowFullContent(indent int32, content bool) objectivec.IObject
 	DnsSearchDomains() foundation.INSArray
 	DnsServers() foundation.INSArray
 	DnsServersAsStrings() foundation.INSArray
-	DnsServiceID() int
+	DnsServiceID() int32
 	EffectiveLocalEndpoint() INWEndpoint
 	EffectiveRemoteEndpoint() INWEndpoint
 	Endpoint() INWEndpoint
@@ -320,7 +320,7 @@ type INWPath interface {
 	IsViable() bool
 	MaximumDatagramSize() int64
 	Mtu() int64
-	NetworkAgentsOfType(type_ objectivec.Class) objectivec.IObject
+	NetworkAgentsOfType(type_ objc.Class) objectivec.IObject
 	OverrideDNSSearchDomains() foundation.INSArray
 	OverrideDNSServers() foundation.INSArray
 	OverrideDNSServersAsStrings() foundation.INSArray
@@ -342,7 +342,7 @@ type INWPath interface {
 	UsesCompanion() bool
 	UsesInterfaceType(type_ int64) bool
 	UsesNetworkAgent(agent objectivec.IObject) bool
-	UsesNetworkAgentType(type_ objectivec.Class) bool
+	UsesNetworkAgentType(type_ objc.Class) bool
 	InitWithPath(path objectivec.IObject) NWPath
 	Constrained() bool
 	Direct() bool
@@ -410,7 +410,7 @@ func (n NWPath) DelegateInterface() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](n.ID, objc.Sel("delegateInterface"))
 	return objectivec.Object{ID: rv}
 }
-func (n NWPath) DescriptionWithIndentShowFullContent(indent int, content bool) objectivec.IObject {
+func (n NWPath) DescriptionWithIndentShowFullContent(indent int32, content bool) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](n.ID, objc.Sel("descriptionWithIndent:showFullContent:"), indent, content)
 	return objectivec.Object{ID: rv}
 }
@@ -486,7 +486,7 @@ func (n NWPath) IsViable() bool {
 	rv := objc.SendIfResponds[bool](n.ID, objc.Sel("isViable"))
 	return rv
 }
-func (n NWPath) NetworkAgentsOfType(type_ objectivec.Class) objectivec.IObject {
+func (n NWPath) NetworkAgentsOfType(type_ objc.Class) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](n.ID, objc.Sel("networkAgentsOfType:"), type_)
 	return objectivec.Object{ID: rv}
 }
@@ -511,7 +511,7 @@ func (n NWPath) UsesNetworkAgent(agent objectivec.IObject) bool {
 	rv := objc.SendIfResponds[bool](n.ID, objc.Sel("usesNetworkAgent:"), agent)
 	return rv
 }
-func (n NWPath) UsesNetworkAgentType(type_ objectivec.Class) bool {
+func (n NWPath) UsesNetworkAgentType(type_ objc.Class) bool {
 	rv := objc.SendIfResponds[bool](n.ID, objc.Sel("usesNetworkAgentType:"), type_)
 	return rv
 }
@@ -585,8 +585,8 @@ func (n NWPath) DnsServersAsStrings() foundation.INSArray {
 	rv := objc.SendIfResponds[objc.ID](n.ID, objc.Sel("dnsServersAsStrings"))
 	return foundation.NSArrayFromID(objc.ID(rv))
 }
-func (n NWPath) DnsServiceID() int {
-	rv := objc.SendIfResponds[int](n.ID, objc.Sel("dnsServiceID"))
+func (n NWPath) DnsServiceID() int32 {
+	rv := objc.SendIfResponds[int32](n.ID, objc.Sel("dnsServiceID"))
 	return rv
 }
 func (n NWPath) EffectiveLocalEndpoint() INWEndpoint {

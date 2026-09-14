@@ -107,7 +107,7 @@ type IMLTileBrick interface {
 	DebugDescription() string
 	Description() string
 	Hash() uint64
-	Superclass() objectivec.Class
+	Superclass() objc.Class
 }
 
 // Init initializes the instance.
@@ -129,7 +129,7 @@ func NewMLTileBrick() MLTileBrick {
 	return rv
 }
 
-func NewTileBrickWithParameters(parameters objectivec.IObject) MLTileBrick {
+func NewMLTileBrickWithParameters(parameters objectivec.IObject) MLTileBrick {
 	instance := getMLTileBrickClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithParameters:"), parameters)
 	return MLTileBrickFromID(rv)
@@ -187,7 +187,7 @@ func (m MLTileBrick) ShapeInfoNeeded() bool {
 	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("shapeInfoNeeded"))
 	return rv
 }
-func (m MLTileBrick) Superclass() objectivec.Class {
-	rv := objc.SendIfResponds[objectivec.Class](m.ID, objc.Sel("superclass"))
-	return objectivec.Class(rv)
+func (m MLTileBrick) Superclass() objc.Class {
+	rv := objc.SendIfResponds[objc.Class](m.ID, objc.Sel("superclass"))
+	return rv
 }

@@ -154,7 +154,7 @@ type IIOGPUMetalResidencySet interface {
 	Description() string
 	Hash() uint64
 	Label() string
-	Superclass() objectivec.Class
+	Superclass() objc.Class
 }
 
 // Init initializes the instance.
@@ -176,7 +176,7 @@ func NewIOGPUMetalResidencySet() IOGPUMetalResidencySet {
 	return rv
 }
 
-func NewGPUMetalResidencySetWithDeviceDescriptorArgsArgsSize(device objectivec.IObject, descriptor objectivec.IObject, args *IOGPUNewResourceArgs, size uint64) IOGPUMetalResidencySet {
+func NewIOGPUMetalResidencySetWithDeviceDescriptorArgsArgsSize(device objectivec.IObject, descriptor objectivec.IObject, args *IOGPUNewResourceArgs, size uint64) IOGPUMetalResidencySet {
 	instance := getIOGPUMetalResidencySetClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithDevice:descriptor:args:argsSize:"), device, descriptor, unsafe.Pointer(args), size)
 	return IOGPUMetalResidencySetFromID(rv)
@@ -327,7 +327,7 @@ func (i IOGPUMetalResidencySet) Label() string {
 	rv := objc.SendIfResponds[objc.ID](i.ID, objc.Sel("label"))
 	return foundation.NSStringFromID(rv).String()
 }
-func (i IOGPUMetalResidencySet) Superclass() objectivec.Class {
-	rv := objc.SendIfResponds[objectivec.Class](i.ID, objc.Sel("superclass"))
-	return objectivec.Class(rv)
+func (i IOGPUMetalResidencySet) Superclass() objc.Class {
+	rv := objc.SendIfResponds[objc.Class](i.ID, objc.Sel("superclass"))
+	return rv
 }

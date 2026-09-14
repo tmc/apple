@@ -89,7 +89,7 @@ func NewMLComputePlanCost() MLComputePlanCost {
 	return rv
 }
 
-func NewComputePlanCostWithWeight(weight float64) MLComputePlanCost {
+func NewMLComputePlanCostWithWeight(weight float64) MLComputePlanCost {
 	instance := getMLComputePlanCostClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithWeight:"), weight)
 	return MLComputePlanCostFromID(rv)

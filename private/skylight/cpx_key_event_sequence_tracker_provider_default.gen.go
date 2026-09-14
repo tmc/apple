@@ -96,7 +96,7 @@ type ICPXKeyEventSequenceTrackerProviderDefault interface {
 	DebugDescription() string
 	Description() string
 	Hash() uint64
-	Superclass() objectivec.Class
+	Superclass() objc.Class
 }
 
 // Init initializes the instance.
@@ -155,7 +155,7 @@ func (c CPXKeyEventSequenceTrackerProviderDefault) MainDisplayHeight() uint16 {
 	rv := objc.SendIfResponds[uint16](c.ID, objc.Sel("mainDisplayHeight"))
 	return rv
 }
-func (c CPXKeyEventSequenceTrackerProviderDefault) Superclass() objectivec.Class {
-	rv := objc.SendIfResponds[objectivec.Class](c.ID, objc.Sel("superclass"))
-	return objectivec.Class(rv)
+func (c CPXKeyEventSequenceTrackerProviderDefault) Superclass() objc.Class {
+	rv := objc.SendIfResponds[objc.Class](c.ID, objc.Sel("superclass"))
+	return rv
 }

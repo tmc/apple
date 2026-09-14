@@ -149,12 +149,12 @@ type IGTAGX2ShaderProfiler interface {
 	_calculateEffectiveGPUEncoderCostForFrameIndex(index uint32)
 	_calculatePerDrawCostsResult(costs objectivec.IObject, result objectivec.IObject)
 	_cleanup()
-	_computeSampleNormFactorForSampleForProgramStartAddressForProgramEndAddress(sample *ShaderProfilerUSCSampleInfo, address uint64, address2 uint64) uint32
+	_computeSampleNormFactorForSampleForProgramStartAddressForProgramEndAddress(sample *uintptr, address uint64, address2 uint64) uint32
 	_conservativeLatencyAdjustmentWithLimiter(adjustment float64, limiter float64) float64
 	_dumpAggregatedGPUTimePerBatchForFrame(frame uint32)
 	_dumpLimiterBatchInfoCostsForRingBufferForFrame(costs unsafe.Pointer, buffer uint32, frame uint32)
 	_dumpShaderBinaries()
-	_dumpTraceBufferPacketsInFileUsingTracePacketsWithExtractedSamplesWithTraceBufferCountForTargetIndex(file appleneuralengine.SFILE, packets *uint32, samples unsafe.Pointer, count uint32, index int)
+	_dumpTraceBufferPacketsInFileUsingTracePacketsWithExtractedSamplesWithTraceBufferCountForTargetIndex(file appleneuralengine.SFILE, packets *uint32, samples unsafe.Pointer, count uint32, index int32)
 	_initiateConnectionToLLVMHelper() bool
 	_latencyAdjustmentEstimateWithLimiter(estimate float64, limiter float64) float64
 	_latencyAdjustmentFactorWithLimiterDataForIndexWithLimiterTypeIndexMapForLimiterType(data []float64, index uint64, map_ unsafe.Pointer, type_ uint32) float64
@@ -162,14 +162,14 @@ type IGTAGX2ShaderProfiler interface {
 	_latencyAdjustmentFactorWithLimiterDataWithLerpForIndexWithLimiterTypeIndexMapForLimiterType(lerp []float64, index uint64, map_ unsafe.Pointer, type_ uint32) float64
 	_latencyAdjustmentWithLimiterDataForIndexWithLimiterTypeIndexMap(data []float64, index uint64, map_ unsafe.Pointer) float64
 	_mergeLegacyAndNewShadersInShaderInfoDictionary(dictionary objectivec.IObject) objectivec.IObject
-	_processTracePacketsForRenderIndexAndGenerateSampleListForTargetIndexForLimiterIndex(packets *uint32, index uint32, list unsafe.Pointer, index2 int, index3 uint32)
+	_processTracePacketsForRenderIndexAndGenerateSampleListForTargetIndexForLimiterIndex(packets *uint32, index uint32, list unsafe.Pointer, index2 int32, index3 uint32)
 	_setupShaderBinaryInfoWithBinaryKeyAndNumDraws(info objectivec.IObject, key unsafe.Pointer, draws uint32)
 	_waitLatencyAdjustmentWithLimiterDataForIndexWithLimiterTypeIndexMap(data []float64, index uint64, map_ unsafe.Pointer) float64
 	AdjustHWBiasAndFinalizeResultBlitKickIndicesBlitTimesResult(result objectivec.IObject, indices objectivec.IObject, times objectivec.IObject, result2 objectivec.IObject) float64
 	AveragePerDrawKickDurations() foundation.INSArray
 	DumpShaderBinarySamples(samples unsafe.Pointer)
 	EffectiveKickTimes() foundation.INSArray
-	EvaluateStreamingSamplesWithUSCSampleNumWithProgramAddressLUTTargetIndexForRingBufferIndexWithMinEncoderIndexWithMaxEncoderIndexWithEncoderIdToEncoderIndexMapWithProfilingData(samples *uint64, num uint32, lut unsafe.Pointer, index int, index2 uint32, index3 uint32, index4 uint32, map_ unsafe.Pointer, data objectivec.IObject)
+	EvaluateStreamingSamplesWithUSCSampleNumWithProgramAddressLUTTargetIndexForRingBufferIndexWithMinEncoderIndexWithMaxEncoderIndexWithEncoderIdToEncoderIndexMapWithProfilingData(samples *uint64, num uint32, lut unsafe.Pointer, index int32, index2 uint32, index3 uint32, index4 uint32, map_ unsafe.Pointer, data objectivec.IObject)
 	HandleHarvestedBinaryInfo(info objectivec.IObject)
 	IsaPrinter() unsafe.Pointer
 	SetIsaPrinter(value unsafe.Pointer)
@@ -178,7 +178,7 @@ type IGTAGX2ShaderProfiler interface {
 	SetRingBufferCount(count uint32)
 	StoreActionTimes() foundation.INSArray
 	TimingInfo() IGTShaderProfilerTimingInfo
-	InitWithStreamDataForTargetIndex(data objectivec.IObject, index int) GTAGX2ShaderProfiler
+	InitWithStreamDataForTargetIndex(data objectivec.IObject, index int32) GTAGX2ShaderProfiler
 }
 
 // Init initializes the instance.
@@ -200,7 +200,7 @@ func NewGTAGX2ShaderProfiler() GTAGX2ShaderProfiler {
 	return rv
 }
 
-func NewGTAGX2ShaderProfilerWithStreamDataForTargetIndex(data objectivec.IObject, index int) GTAGX2ShaderProfiler {
+func NewGTAGX2ShaderProfilerWithStreamDataForTargetIndex(data objectivec.IObject, index int32) GTAGX2ShaderProfiler {
 	instance := getGTAGX2ShaderProfilerClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithStreamData:forTargetIndex:"), data, index)
 	return GTAGX2ShaderProfilerFromID(rv)
@@ -332,13 +332,13 @@ func (g GTAGX2ShaderProfiler) Cleanup() error {
 func (g GTAGX2ShaderProfiler) CanCleanup() bool {
 	return objc.RespondsToSelector(g.ID, objc.Sel("_cleanup"))
 }
-func (g GTAGX2ShaderProfiler) _computeSampleNormFactorForSampleForProgramStartAddressForProgramEndAddress(sample *ShaderProfilerUSCSampleInfo, address uint64, address2 uint64) uint32 {
-	rv := objc.SendIfResponds[uint32](g.ID, objc.Sel("_computeSampleNormFactorForSample:forProgramStartAddress:forProgramEndAddress:"), unsafe.Pointer(sample), address, address2)
+func (g GTAGX2ShaderProfiler) _computeSampleNormFactorForSampleForProgramStartAddressForProgramEndAddress(sample *uintptr, address uint64, address2 uint64) uint32 {
+	rv := objc.SendIfResponds[uint32](g.ID, objc.Sel("_computeSampleNormFactorForSample:forProgramStartAddress:forProgramEndAddress:"), sample, address, address2)
 	return rv
 }
 
 // ComputeSampleNormFactorForSampleForProgramStartAddressForProgramEndAddress is an exported wrapper for the private method _computeSampleNormFactorForSampleForProgramStartAddressForProgramEndAddress.
-func (g GTAGX2ShaderProfiler) ComputeSampleNormFactorForSampleForProgramStartAddressForProgramEndAddress(sample *ShaderProfilerUSCSampleInfo, address uint64, address2 uint64) (uint32, error) {
+func (g GTAGX2ShaderProfiler) ComputeSampleNormFactorForSampleForProgramStartAddressForProgramEndAddress(sample *uintptr, address uint64, address2 uint64) (uint32, error) {
 	if !objc.RespondsToSelector(g.ID, objc.Sel("_computeSampleNormFactorForSample:forProgramStartAddress:forProgramEndAddress:")) {
 		err := &objc.UnrecognizedSelectorError{Selector: "_computeSampleNormFactorForSample:forProgramStartAddress:forProgramEndAddress:"}
 		return 0, err
@@ -422,12 +422,12 @@ func (g GTAGX2ShaderProfiler) DumpShaderBinaries() error {
 func (g GTAGX2ShaderProfiler) CanDumpShaderBinaries() bool {
 	return objc.RespondsToSelector(g.ID, objc.Sel("_dumpShaderBinaries"))
 }
-func (g GTAGX2ShaderProfiler) _dumpTraceBufferPacketsInFileUsingTracePacketsWithExtractedSamplesWithTraceBufferCountForTargetIndex(file appleneuralengine.SFILE, packets *uint32, samples unsafe.Pointer, count uint32, index int) {
+func (g GTAGX2ShaderProfiler) _dumpTraceBufferPacketsInFileUsingTracePacketsWithExtractedSamplesWithTraceBufferCountForTargetIndex(file appleneuralengine.SFILE, packets *uint32, samples unsafe.Pointer, count uint32, index int32) {
 	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("_dumpTraceBufferPacketsInFile:usingTracePackets:withExtractedSamples:withTraceBufferCount:forTargetIndex:"), file, unsafe.Pointer(packets), samples, count, index)
 }
 
 // DumpTraceBufferPacketsInFileUsingTracePacketsWithExtractedSamplesWithTraceBufferCountForTargetIndex is an exported wrapper for the private method _dumpTraceBufferPacketsInFileUsingTracePacketsWithExtractedSamplesWithTraceBufferCountForTargetIndex.
-func (g GTAGX2ShaderProfiler) DumpTraceBufferPacketsInFileUsingTracePacketsWithExtractedSamplesWithTraceBufferCountForTargetIndex(file appleneuralengine.SFILE, packets *uint32, samples unsafe.Pointer, count uint32, index int) error {
+func (g GTAGX2ShaderProfiler) DumpTraceBufferPacketsInFileUsingTracePacketsWithExtractedSamplesWithTraceBufferCountForTargetIndex(file appleneuralengine.SFILE, packets *uint32, samples unsafe.Pointer, count uint32, index int32) error {
 	if !objc.RespondsToSelector(g.ID, objc.Sel("_dumpTraceBufferPacketsInFile:usingTracePackets:withExtractedSamples:withTraceBufferCount:forTargetIndex:")) {
 		err := &objc.UnrecognizedSelectorError{Selector: "_dumpTraceBufferPacketsInFile:usingTracePackets:withExtractedSamples:withTraceBufferCount:forTargetIndex:"}
 		return err
@@ -566,12 +566,12 @@ func (g GTAGX2ShaderProfiler) MergeLegacyAndNewShadersInShaderInfoDictionary(dic
 func (g GTAGX2ShaderProfiler) CanMergeLegacyAndNewShadersInShaderInfoDictionary() bool {
 	return objc.RespondsToSelector(g.ID, objc.Sel("_mergeLegacyAndNewShadersInShaderInfoDictionary:"))
 }
-func (g GTAGX2ShaderProfiler) _processTracePacketsForRenderIndexAndGenerateSampleListForTargetIndexForLimiterIndex(packets *uint32, index uint32, list unsafe.Pointer, index2 int, index3 uint32) {
+func (g GTAGX2ShaderProfiler) _processTracePacketsForRenderIndexAndGenerateSampleListForTargetIndexForLimiterIndex(packets *uint32, index uint32, list unsafe.Pointer, index2 int32, index3 uint32) {
 	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("_processTracePackets:forRenderIndex:andGenerateSampleList:forTargetIndex:forLimiterIndex:"), unsafe.Pointer(packets), index, list, index2, index3)
 }
 
 // ProcessTracePacketsForRenderIndexAndGenerateSampleListForTargetIndexForLimiterIndex is an exported wrapper for the private method _processTracePacketsForRenderIndexAndGenerateSampleListForTargetIndexForLimiterIndex.
-func (g GTAGX2ShaderProfiler) ProcessTracePacketsForRenderIndexAndGenerateSampleListForTargetIndexForLimiterIndex(packets *uint32, index uint32, list unsafe.Pointer, index2 int, index3 uint32) error {
+func (g GTAGX2ShaderProfiler) ProcessTracePacketsForRenderIndexAndGenerateSampleListForTargetIndexForLimiterIndex(packets *uint32, index uint32, list unsafe.Pointer, index2 int32, index3 uint32) error {
 	if !objc.RespondsToSelector(g.ID, objc.Sel("_processTracePackets:forRenderIndex:andGenerateSampleList:forTargetIndex:forLimiterIndex:")) {
 		err := &objc.UnrecognizedSelectorError{Selector: "_processTracePackets:forRenderIndex:andGenerateSampleList:forTargetIndex:forLimiterIndex:"}
 		return err
@@ -627,7 +627,7 @@ func (g GTAGX2ShaderProfiler) AdjustHWBiasAndFinalizeResultBlitKickIndicesBlitTi
 func (g GTAGX2ShaderProfiler) DumpShaderBinarySamples(samples unsafe.Pointer) {
 	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("dumpShaderBinarySamples:"), samples)
 }
-func (g GTAGX2ShaderProfiler) EvaluateStreamingSamplesWithUSCSampleNumWithProgramAddressLUTTargetIndexForRingBufferIndexWithMinEncoderIndexWithMaxEncoderIndexWithEncoderIdToEncoderIndexMapWithProfilingData(samples *uint64, num uint32, lut unsafe.Pointer, index int, index2 uint32, index3 uint32, index4 uint32, map_ unsafe.Pointer, data objectivec.IObject) {
+func (g GTAGX2ShaderProfiler) EvaluateStreamingSamplesWithUSCSampleNumWithProgramAddressLUTTargetIndexForRingBufferIndexWithMinEncoderIndexWithMaxEncoderIndexWithEncoderIdToEncoderIndexMapWithProfilingData(samples *uint64, num uint32, lut unsafe.Pointer, index int32, index2 uint32, index3 uint32, index4 uint32, map_ unsafe.Pointer, data objectivec.IObject) {
 	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("evaluateStreamingSamples:withUSCSampleNum:withProgramAddressLUT:targetIndex:forRingBufferIndex:withMinEncoderIndex:withMaxEncoderIndex:withEncoderIdToEncoderIndexMap:withProfilingData:"), unsafe.Pointer(samples), num, lut, index, index2, index3, index4, map_, data)
 }
 func (g GTAGX2ShaderProfiler) HandleHarvestedBinaryInfo(info objectivec.IObject) {
@@ -636,7 +636,7 @@ func (g GTAGX2ShaderProfiler) HandleHarvestedBinaryInfo(info objectivec.IObject)
 func (g GTAGX2ShaderProfiler) SetRingBufferCount(count uint32) {
 	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("setRingBufferCount:"), count)
 }
-func (g GTAGX2ShaderProfiler) InitWithStreamDataForTargetIndex(data objectivec.IObject, index int) GTAGX2ShaderProfiler {
+func (g GTAGX2ShaderProfiler) InitWithStreamDataForTargetIndex(data objectivec.IObject, index int32) GTAGX2ShaderProfiler {
 	rv := objc.SendIfResponds[GTAGX2ShaderProfiler](g.ID, objc.Sel("initWithStreamData:forTargetIndex:"), data, index)
 	return rv
 }

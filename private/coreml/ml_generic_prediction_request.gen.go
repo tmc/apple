@@ -100,7 +100,7 @@ type IMLGenericPredictionRequest interface {
 	DebugDescription() string
 	Description() string
 	Hash() uint64
-	Superclass() objectivec.Class
+	Superclass() objc.Class
 }
 
 // Init initializes the instance.
@@ -122,7 +122,7 @@ func NewMLGenericPredictionRequest() MLGenericPredictionRequest {
 	return rv
 }
 
-func NewGenericPredictionRequestForModelInputFeaturesOptions(model objectivec.IObject, features objectivec.IObject, options objectivec.IObject) MLGenericPredictionRequest {
+func NewMLGenericPredictionRequestForModelInputFeaturesOptions(model objectivec.IObject, features objectivec.IObject, options objectivec.IObject) MLGenericPredictionRequest {
 	instance := getMLGenericPredictionRequestClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initForModel:inputFeatures:options:"), model, features, options)
 	return MLGenericPredictionRequestFromID(rv)
@@ -168,9 +168,9 @@ func (m MLGenericPredictionRequest) PredictionOptions() IMLPredictionOptions {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("predictionOptions"))
 	return MLPredictionOptionsFromID(objc.ID(rv))
 }
-func (m MLGenericPredictionRequest) Superclass() objectivec.Class {
-	rv := objc.SendIfResponds[objectivec.Class](m.ID, objc.Sel("superclass"))
-	return objectivec.Class(rv)
+func (m MLGenericPredictionRequest) Superclass() objc.Class {
+	rv := objc.SendIfResponds[objc.Class](m.ID, objc.Sel("superclass"))
+	return rv
 }
 
 // Submit is a synchronous wrapper around [MLGenericPredictionRequest.SubmitWithCompletionHandler].

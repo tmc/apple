@@ -122,7 +122,7 @@ type IVZFramebufferView interface {
 	DebugDescription() string
 	Description() string
 	Hash() uint64
-	Superclass() objectivec.Class
+	Superclass() objc.Class
 }
 
 // Init initializes the instance.
@@ -212,9 +212,9 @@ func (v VZFramebufferView) ShowsCursor() bool {
 func (v VZFramebufferView) SetShowsCursor(value bool) {
 	objc.SendIfResponds[struct{}](v.ID, objc.Sel("setShowsCursor:"), value)
 }
-func (v VZFramebufferView) Superclass() objectivec.Class {
-	rv := objc.SendIfResponds[objectivec.Class](v.ID, objc.Sel("superclass"))
-	return objectivec.Class(rv)
+func (v VZFramebufferView) Superclass() objc.Class {
+	rv := objc.SendIfResponds[objc.Class](v.ID, objc.Sel("superclass"))
+	return rv
 }
 func (v VZFramebufferView) SuppressFrameUpdates() bool {
 	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("suppressFrameUpdates"))

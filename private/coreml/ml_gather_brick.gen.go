@@ -107,7 +107,7 @@ type IMLGatherBrick interface {
 	DebugDescription() string
 	Description() string
 	Hash() uint64
-	Superclass() objectivec.Class
+	Superclass() objc.Class
 }
 
 // Init initializes the instance.
@@ -129,7 +129,7 @@ func NewMLGatherBrick() MLGatherBrick {
 	return rv
 }
 
-func NewGatherBrickWithParameters(parameters objectivec.IObject) MLGatherBrick {
+func NewMLGatherBrickWithParameters(parameters objectivec.IObject) MLGatherBrick {
 	instance := getMLGatherBrickClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithParameters:"), parameters)
 	return MLGatherBrickFromID(rv)
@@ -187,7 +187,7 @@ func (m MLGatherBrick) ShapeInfoNeeded() bool {
 	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("shapeInfoNeeded"))
 	return rv
 }
-func (m MLGatherBrick) Superclass() objectivec.Class {
-	rv := objc.SendIfResponds[objectivec.Class](m.ID, objc.Sel("superclass"))
-	return objectivec.Class(rv)
+func (m MLGatherBrick) Superclass() objc.Class {
+	rv := objc.SendIfResponds[objc.Class](m.ID, objc.Sel("superclass"))
+	return rv
 }

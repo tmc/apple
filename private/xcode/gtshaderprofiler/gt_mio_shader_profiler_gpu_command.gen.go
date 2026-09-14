@@ -114,13 +114,13 @@ type IGTMioShaderProfilerGPUCommand interface {
 	Index() uint32
 	PipelineInfoIndex() uint32
 	PipelineStateObjectId() uint64
-	SubCommandIndex() int
+	SubCommandIndex() int32
 	TimingInfo() IGTShaderProfilerTimingInfo
 	InitWithMioGPUCommandStreamGPUCommandTraceData(gPUCommand *GTMioDrawMetadata, gPUCommand2 unsafe.Pointer, data objectivec.IObject) GTMioShaderProfilerGPUCommand
 	DebugDescription() string
 	Description() string
 	Hash() uint64
-	Superclass() objectivec.Class
+	Superclass() objc.Class
 }
 
 // Init initializes the instance.
@@ -208,13 +208,13 @@ func (g GTMioShaderProfilerGPUCommand) PipelineStateObjectId() uint64 {
 	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("pipelineStateObjectId"))
 	return rv
 }
-func (g GTMioShaderProfilerGPUCommand) SubCommandIndex() int {
-	rv := objc.SendIfResponds[int](g.ID, objc.Sel("subCommandIndex"))
+func (g GTMioShaderProfilerGPUCommand) SubCommandIndex() int32 {
+	rv := objc.SendIfResponds[int32](g.ID, objc.Sel("subCommandIndex"))
 	return rv
 }
-func (g GTMioShaderProfilerGPUCommand) Superclass() objectivec.Class {
-	rv := objc.SendIfResponds[objectivec.Class](g.ID, objc.Sel("superclass"))
-	return objectivec.Class(rv)
+func (g GTMioShaderProfilerGPUCommand) Superclass() objc.Class {
+	rv := objc.SendIfResponds[objc.Class](g.ID, objc.Sel("superclass"))
+	return rv
 }
 func (g GTMioShaderProfilerGPUCommand) TimingInfo() IGTShaderProfilerTimingInfo {
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("timingInfo"))

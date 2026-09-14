@@ -92,7 +92,7 @@ type IMLErfActivationBrick interface {
 	DebugDescription() string
 	Description() string
 	Hash() uint64
-	Superclass() objectivec.Class
+	Superclass() objc.Class
 }
 
 // Init initializes the instance.
@@ -114,7 +114,7 @@ func NewMLErfActivationBrick() MLErfActivationBrick {
 	return rv
 }
 
-func NewErfActivationBrickWithParameters(parameters objectivec.IObject) MLErfActivationBrick {
+func NewMLErfActivationBrickWithParameters(parameters objectivec.IObject) MLErfActivationBrick {
 	instance := getMLErfActivationBrickClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithParameters:"), parameters)
 	return MLErfActivationBrickFromID(rv)
@@ -152,7 +152,7 @@ func (m MLErfActivationBrick) Size() uint64 {
 	rv := objc.SendIfResponds[uint64](m.ID, objc.Sel("size"))
 	return rv
 }
-func (m MLErfActivationBrick) Superclass() objectivec.Class {
-	rv := objc.SendIfResponds[objectivec.Class](m.ID, objc.Sel("superclass"))
-	return objectivec.Class(rv)
+func (m MLErfActivationBrick) Superclass() objc.Class {
+	rv := objc.SendIfResponds[objc.Class](m.ID, objc.Sel("superclass"))
+	return rv
 }

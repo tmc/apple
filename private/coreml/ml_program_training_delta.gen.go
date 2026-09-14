@@ -93,7 +93,7 @@ func NewMLProgramTrainingDelta() MLProgramTrainingDelta {
 	return rv
 }
 
-func NewProgramTrainingDeltaWithFlattenedModelUpdate(update objectivec.IObject) MLProgramTrainingDelta {
+func NewMLProgramTrainingDeltaWithFlattenedModelUpdate(update objectivec.IObject) MLProgramTrainingDelta {
 	instance := getMLProgramTrainingDeltaClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithFlattenedModelUpdate:"), update)
 	return MLProgramTrainingDeltaFromID(rv)

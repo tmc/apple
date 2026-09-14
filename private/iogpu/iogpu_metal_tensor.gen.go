@@ -153,37 +153,37 @@ func NewIOGPUMetalTensor() IOGPUMetalTensor {
 	return rv
 }
 
-func NewGPUMetalTensorMemorylessDescriptor(memoryless objectivec.IObject, descriptor objectivec.IObject) IOGPUMetalTensor {
+func NewIOGPUMetalTensorMemorylessDescriptor(memoryless objectivec.IObject, descriptor objectivec.IObject) IOGPUMetalTensor {
 	instance := getIOGPUMetalTensorClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initMemoryless:descriptor:"), memoryless, descriptor)
 	return IOGPUMetalTensorFromID(rv)
 }
 
-func NewGPUMetalTensorStandinWithDevice(device objectivec.IObject) IOGPUMetalTensor {
+func NewIOGPUMetalTensorStandinWithDevice(device objectivec.IObject) IOGPUMetalTensor {
 	instance := getIOGPUMetalTensorClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initStandinWithDevice:"), device)
 	return IOGPUMetalTensorFromID(rv)
 }
 
-func NewGPUMetalTensorWithBuffer(buffer objectivec.IObject) IOGPUMetalTensor {
+func NewIOGPUMetalTensorWithBuffer(buffer objectivec.IObject) IOGPUMetalTensor {
 	instance := getIOGPUMetalTensorClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithBuffer:"), buffer)
 	return IOGPUMetalTensorFromID(rv)
 }
 
-func NewGPUMetalTensorWithDeviceOptionsArgsArgsSize(device objectivec.IObject, options uint64, args *IOGPUNewResourceArgs, size uint32) IOGPUMetalTensor {
+func NewIOGPUMetalTensorWithDeviceOptionsArgsArgsSize(device objectivec.IObject, options uint64, args *IOGPUNewResourceArgs, size uint32) IOGPUMetalTensor {
 	instance := getIOGPUMetalTensorClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithDevice:options:args:argsSize:"), device, options, unsafe.Pointer(args), size)
 	return IOGPUMetalTensorFromID(rv)
 }
 
-func NewGPUMetalTensorWithDeviceRemoteStorageResourceOptionsArgsArgsSize(device objectivec.IObject, resource objectivec.IObject, options uint64, args *IOGPUNewResourceArgs, size uint32) IOGPUMetalTensor {
+func NewIOGPUMetalTensorWithDeviceRemoteStorageResourceOptionsArgsArgsSize(device objectivec.IObject, resource objectivec.IObject, options uint64, args *IOGPUNewResourceArgs, size uint32) IOGPUMetalTensor {
 	instance := getIOGPUMetalTensorClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithDevice:remoteStorageResource:options:args:argsSize:"), device, resource, options, unsafe.Pointer(args), size)
 	return IOGPUMetalTensorFromID(rv)
 }
 
-func NewGPUMetalTensorWithResource(resource objectivec.IObject) IOGPUMetalTensor {
+func NewIOGPUMetalTensorWithResource(resource objectivec.IObject) IOGPUMetalTensor {
 	instance := getIOGPUMetalTensorClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithResource:"), resource)
 	return IOGPUMetalTensorFromID(rv)

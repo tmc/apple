@@ -109,7 +109,7 @@ func (_DIErrorClass DIErrorClass) ErrorWithEnumValueVerboseInfo(value int64, inf
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_DIErrorClass.class), objc.Sel("errorWithEnumValue:verboseInfo:"), value, info)
 	return objectivec.Object{ID: rv}
 }
-func (_DIErrorClass DIErrorClass) ErrorWithPOSIXCodeVerboseInfo(pOSIXCode int, info objectivec.IObject) objectivec.IObject {
+func (_DIErrorClass DIErrorClass) ErrorWithPOSIXCodeVerboseInfo(pOSIXCode int32, info objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_DIErrorClass.class), objc.Sel("errorWithPOSIXCode:verboseInfo:"), pOSIXCode, info)
 	return objectivec.Object{ID: rv}
 }

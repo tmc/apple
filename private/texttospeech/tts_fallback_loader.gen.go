@@ -78,7 +78,7 @@ func NewTTSFallbackLoader() TTSFallbackLoader {
 	return rv
 }
 
-func (_TTSFallbackLoaderClass TTSFallbackLoaderClass) FallbackRendererClass() objectivec.Class {
-	rv := objc.SendIfResponds[objectivec.Class](objc.ID(_TTSFallbackLoaderClass.class), objc.Sel("fallbackRendererClass"))
-	return objectivec.Class(rv)
+func (_TTSFallbackLoaderClass TTSFallbackLoaderClass) FallbackRendererClass() objc.Class {
+	rv := objc.SendIfResponds[objc.Class](objc.ID(_TTSFallbackLoaderClass.class), objc.Sel("fallbackRendererClass"))
+	return rv
 }

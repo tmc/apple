@@ -96,7 +96,7 @@ type ICPXKeyboardEventProcessingExtras interface {
 	DebugDescription() string
 	Description() string
 	Hash() uint64
-	Superclass() objectivec.Class
+	Superclass() objc.Class
 }
 
 // Init initializes the instance.
@@ -151,9 +151,9 @@ func (c CPXKeyboardEventProcessingExtras) MainDisplayHeight() uint16 {
 	rv := objc.SendIfResponds[uint16](c.ID, objc.Sel("mainDisplayHeight"))
 	return rv
 }
-func (c CPXKeyboardEventProcessingExtras) Superclass() objectivec.Class {
-	rv := objc.SendIfResponds[objectivec.Class](c.ID, objc.Sel("superclass"))
-	return objectivec.Class(rv)
+func (c CPXKeyboardEventProcessingExtras) Superclass() objc.Class {
+	rv := objc.SendIfResponds[objc.Class](c.ID, objc.Sel("superclass"))
+	return rv
 }
 func (c CPXKeyboardEventProcessingExtras) Window() uint32 {
 	rv := objc.SendIfResponds[uint32](c.ID, objc.Sel("window"))

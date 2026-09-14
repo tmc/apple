@@ -222,7 +222,7 @@ type IGTShaderProfilerStreamData interface {
 	GpuGeneration() uint32
 	MetalDeviceName() string
 	MetalPluginName() string
-	GPUCommandInfoFromFunctionIndexSubCommandIndex(index uint32, index2 int) unsafe.Pointer
+	GPUCommandInfoFromFunctionIndexSubCommandIndex(index uint32, index2 int32) unsafe.Pointer
 	_setupDataPath() objectivec.IObject
 	_writeLocalDataDataPathTo(data objectivec.IObject, path objectivec.IObject, to objectivec.IObject)
 	BatchIdFilterableCounters() foundation.INSArray
@@ -232,7 +232,7 @@ type IGTShaderProfilerStreamData interface {
 	CommandBuffers() objectivec.IObject
 	DataFileURL() foundation.NSURL
 	DataFromUnarchvedMetadata(metadata objectivec.IObject) objectivec.IObject
-	DataSourceCaptureRange() foundation.NSRange
+	DataSourceCaptureRange() foundation.Range
 	DataSourceHasUnusedResources() bool
 	DebugDump(dump objectivec.IObject)
 	EncodeError(encode objectivec.IObject) (objectivec.IObject, error)
@@ -323,7 +323,7 @@ func NewGTShaderProfilerStreamDataWithPreSiBundle(bundle objectivec.IObject) GTS
 func (g GTShaderProfilerStreamData) CleanupLocalFiles() {
 	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("cleanupLocalFiles"))
 }
-func (g GTShaderProfilerStreamData) GPUCommandInfoFromFunctionIndexSubCommandIndex(index uint32, index2 int) unsafe.Pointer {
+func (g GTShaderProfilerStreamData) GPUCommandInfoFromFunctionIndexSubCommandIndex(index uint32, index2 int32) unsafe.Pointer {
 	rv := objc.SendIfResponds[unsafe.Pointer](g.ID, objc.Sel("GPUCommandInfoFromFunctionIndex:subCommandIndex:"), index, index2)
 	return rv
 }
@@ -510,9 +510,9 @@ func (g GTShaderProfilerStreamData) DataFileURL() foundation.NSURL {
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("dataFileURL"))
 	return foundation.NSURLFromID(objc.ID(rv))
 }
-func (g GTShaderProfilerStreamData) DataSourceCaptureRange() foundation.NSRange {
+func (g GTShaderProfilerStreamData) DataSourceCaptureRange() foundation.Range {
 	rv := objc.SendIfResponds[foundation.NSRange](g.ID, objc.Sel("dataSourceCaptureRange"))
-	return foundation.NSRange(rv)
+	return foundation.Range(rv)
 }
 func (g GTShaderProfilerStreamData) DataSourceHasUnusedResources() bool {
 	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("dataSourceHasUnusedResources"))

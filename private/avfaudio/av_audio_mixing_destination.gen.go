@@ -77,7 +77,7 @@ type IAVAudioMixingDestination interface {
 	DebugDescription() string
 	Description() string
 	Hash() uint64
-	Superclass() objectivec.Class
+	Superclass() objc.Class
 }
 
 // Init initializes the instance.
@@ -111,7 +111,7 @@ func (a AVAudioMixingDestination) Hash() uint64 {
 	rv := objc.SendIfResponds[uint64](a.ID, objc.Sel("hash"))
 	return rv
 }
-func (a AVAudioMixingDestination) Superclass() objectivec.Class {
-	rv := objc.SendIfResponds[objectivec.Class](a.ID, objc.Sel("superclass"))
-	return objectivec.Class(rv)
+func (a AVAudioMixingDestination) Superclass() objc.Class {
+	rv := objc.SendIfResponds[objc.Class](a.ID, objc.Sel("superclass"))
+	return rv
 }

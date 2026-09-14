@@ -113,7 +113,7 @@ func NewMLModelAssetModelVendor() MLModelAssetModelVendor {
 	return rv
 }
 
-func NewModelAssetModelVendorWithResourceFactory(factory objectivec.IObject) MLModelAssetModelVendor {
+func NewMLModelAssetModelVendorWithResourceFactory(factory objectivec.IObject) MLModelAssetModelVendor {
 	instance := getMLModelAssetModelVendorClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithResourceFactory:"), factory)
 	return MLModelAssetModelVendorFromID(rv)

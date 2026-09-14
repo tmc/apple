@@ -147,15 +147,15 @@ type IGTAGX2ShaderProfilerGPUCommand interface {
 	SetPipelineInfoIndex(value uint32)
 	PipelineStateObjectId() uint64
 	SetPipelineStateObjectId(value uint64)
-	SubCommandIndex() int
-	SetSubCommandIndex(value int)
+	SubCommandIndex() int32
+	SetSubCommandIndex(value int32)
 	TimingInfo() IGTShaderProfilerTimingInfo
 	SetTimingInfo(value IGTShaderProfilerTimingInfo)
 	InitWithCoder(coder foundation.INSCoder) GTAGX2ShaderProfilerGPUCommand
 	DebugDescription() string
 	Description() string
 	Hash() uint64
-	Superclass() objectivec.Class
+	Superclass() objc.Class
 }
 
 // Init initializes the instance.
@@ -279,16 +279,16 @@ func (g GTAGX2ShaderProfilerGPUCommand) PipelineStateObjectId() uint64 {
 func (g GTAGX2ShaderProfilerGPUCommand) SetPipelineStateObjectId(value uint64) {
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setPipelineStateObjectId:"), value)
 }
-func (g GTAGX2ShaderProfilerGPUCommand) SubCommandIndex() int {
-	rv := objc.SendIfResponds[int](g.ID, objc.Sel("subCommandIndex"))
+func (g GTAGX2ShaderProfilerGPUCommand) SubCommandIndex() int32 {
+	rv := objc.SendIfResponds[int32](g.ID, objc.Sel("subCommandIndex"))
 	return rv
 }
-func (g GTAGX2ShaderProfilerGPUCommand) SetSubCommandIndex(value int) {
+func (g GTAGX2ShaderProfilerGPUCommand) SetSubCommandIndex(value int32) {
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setSubCommandIndex:"), value)
 }
-func (g GTAGX2ShaderProfilerGPUCommand) Superclass() objectivec.Class {
-	rv := objc.SendIfResponds[objectivec.Class](g.ID, objc.Sel("superclass"))
-	return objectivec.Class(rv)
+func (g GTAGX2ShaderProfilerGPUCommand) Superclass() objc.Class {
+	rv := objc.SendIfResponds[objc.Class](g.ID, objc.Sel("superclass"))
+	return rv
 }
 func (g GTAGX2ShaderProfilerGPUCommand) TimingInfo() IGTShaderProfilerTimingInfo {
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("timingInfo"))

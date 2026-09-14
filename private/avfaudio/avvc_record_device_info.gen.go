@@ -115,7 +115,7 @@ func NewAVVCRecordDeviceInfo() AVVCRecordDeviceInfo {
 	return rv
 }
 
-func NewVCRecordDeviceInfoWithRecordingEngine(engine unsafe.Pointer) AVVCRecordDeviceInfo {
+func NewAVVCRecordDeviceInfoWithRecordingEngine(engine unsafe.Pointer) AVVCRecordDeviceInfo {
 	instance := getAVVCRecordDeviceInfoClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithRecordingEngine:"), engine)
 	return AVVCRecordDeviceInfoFromID(rv)

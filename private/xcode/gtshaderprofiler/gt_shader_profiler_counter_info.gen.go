@@ -123,10 +123,10 @@ type IGTShaderProfilerCounterInfo interface {
 	MaskInCompute() bool
 	MaskInDraw() bool
 	Name() string
-	NonOverlappingEncoderDataIndex() int
-	SetNonOverlappingEncoderDataIndex(value int)
-	NonOverlappingGPUCommandDataIndex() int
-	SetNonOverlappingGPUCommandDataIndex(value int)
+	NonOverlappingEncoderDataIndex() int32
+	SetNonOverlappingEncoderDataIndex(value int32)
+	NonOverlappingGPUCommandDataIndex() int32
+	SetNonOverlappingGPUCommandDataIndex(value int32)
 	RequiresBatchIDFiltering() bool
 	SetRequiresBatchIDFiltering(value bool)
 	StringFromMemoryByteCount(count uint64) objectivec.IObject
@@ -227,18 +227,18 @@ func (g GTShaderProfilerCounterInfo) Name() string {
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("name"))
 	return foundation.NSStringFromID(rv).String()
 }
-func (g GTShaderProfilerCounterInfo) NonOverlappingEncoderDataIndex() int {
-	rv := objc.SendIfResponds[int](g.ID, objc.Sel("nonOverlappingEncoderDataIndex"))
+func (g GTShaderProfilerCounterInfo) NonOverlappingEncoderDataIndex() int32 {
+	rv := objc.SendIfResponds[int32](g.ID, objc.Sel("nonOverlappingEncoderDataIndex"))
 	return rv
 }
-func (g GTShaderProfilerCounterInfo) SetNonOverlappingEncoderDataIndex(value int) {
+func (g GTShaderProfilerCounterInfo) SetNonOverlappingEncoderDataIndex(value int32) {
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setNonOverlappingEncoderDataIndex:"), value)
 }
-func (g GTShaderProfilerCounterInfo) NonOverlappingGPUCommandDataIndex() int {
-	rv := objc.SendIfResponds[int](g.ID, objc.Sel("nonOverlappingGPUCommandDataIndex"))
+func (g GTShaderProfilerCounterInfo) NonOverlappingGPUCommandDataIndex() int32 {
+	rv := objc.SendIfResponds[int32](g.ID, objc.Sel("nonOverlappingGPUCommandDataIndex"))
 	return rv
 }
-func (g GTShaderProfilerCounterInfo) SetNonOverlappingGPUCommandDataIndex(value int) {
+func (g GTShaderProfilerCounterInfo) SetNonOverlappingGPUCommandDataIndex(value int32) {
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setNonOverlappingGPUCommandDataIndex:"), value)
 }
 func (g GTShaderProfilerCounterInfo) RequiresBatchIDFiltering() bool {

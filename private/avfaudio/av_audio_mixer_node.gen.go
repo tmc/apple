@@ -8,7 +8,6 @@ import (
 
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
-	"github.com/tmc/apple/objectivec"
 )
 
 // The class instance for the [AVAudioMixerNode] class.
@@ -87,7 +86,7 @@ type IAVAudioMixerNode interface {
 	DebugDescription() string
 	Description() string
 	Hash() uint64
-	Superclass() objectivec.Class
+	Superclass() objc.Class
 }
 
 // Init initializes the instance.
@@ -109,7 +108,7 @@ func NewAVAudioMixerNode() AVAudioMixerNode {
 	return rv
 }
 
-func NewAudioMixerNodeWithImpl(impl unsafe.Pointer) AVAudioMixerNode {
+func NewAVAudioMixerNodeWithImpl(impl unsafe.Pointer) AVAudioMixerNode {
 	instance := getAVAudioMixerNodeClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithImpl:"), impl)
 	return AVAudioMixerNodeFromID(rv)
@@ -137,7 +136,7 @@ func (a AVAudioMixerNode) Hash() uint64 {
 	rv := objc.SendIfResponds[uint64](a.ID, objc.Sel("hash"))
 	return rv
 }
-func (a AVAudioMixerNode) Superclass() objectivec.Class {
-	rv := objc.SendIfResponds[objectivec.Class](a.ID, objc.Sel("superclass"))
-	return objectivec.Class(rv)
+func (a AVAudioMixerNode) Superclass() objc.Class {
+	rv := objc.SendIfResponds[objc.Class](a.ID, objc.Sel("superclass"))
+	return rv
 }

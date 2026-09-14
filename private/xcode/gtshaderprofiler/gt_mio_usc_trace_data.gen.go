@@ -223,7 +223,7 @@ type IGTMioUSCTraceData interface {
 	DebugDescription() string
 	Description() string
 	Hash() uint64
-	Superclass() objectivec.Class
+	Superclass() objc.Class
 }
 
 // Init initializes the instance.
@@ -428,9 +428,9 @@ func (g GTMioUSCTraceData) MGPUIndex() uint64 {
 	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("mGPUIndex"))
 	return rv
 }
-func (g GTMioUSCTraceData) Superclass() objectivec.Class {
-	rv := objc.SendIfResponds[objectivec.Class](g.ID, objc.Sel("superclass"))
-	return objectivec.Class(rv)
+func (g GTMioUSCTraceData) Superclass() objc.Class {
+	rv := objc.SendIfResponds[objc.Class](g.ID, objc.Sel("superclass"))
+	return rv
 }
 func (g GTMioUSCTraceData) TileCliqueIndexes() unsafe.Pointer {
 	rv := objc.SendIfResponds[unsafe.Pointer](g.ID, objc.Sel("tileCliqueIndexes"))

@@ -9,7 +9,6 @@ import (
 
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
-	"github.com/tmc/apple/objectivec"
 )
 
 // The class instance for the [AVAudioSourceNode] class.
@@ -79,7 +78,7 @@ type IAVAudioSourceNode interface {
 	DebugDescription() string
 	Description() string
 	Hash() uint64
-	Superclass() objectivec.Class
+	Superclass() objc.Class
 }
 
 // Init initializes the instance.
@@ -101,7 +100,7 @@ func NewAVAudioSourceNode() AVAudioSourceNode {
 	return rv
 }
 
-func NewAudioSourceNodeWithImpl(impl unsafe.Pointer) AVAudioSourceNode {
+func NewAVAudioSourceNodeWithImpl(impl unsafe.Pointer) AVAudioSourceNode {
 	instance := getAVAudioSourceNodeClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithImpl:"), impl)
 	return AVAudioSourceNodeFromID(rv)
@@ -124,9 +123,9 @@ func (a AVAudioSourceNode) Hash() uint64 {
 	rv := objc.SendIfResponds[uint64](a.ID, objc.Sel("hash"))
 	return rv
 }
-func (a AVAudioSourceNode) Superclass() objectivec.Class {
-	rv := objc.SendIfResponds[objectivec.Class](a.ID, objc.Sel("superclass"))
-	return objectivec.Class(rv)
+func (a AVAudioSourceNode) Superclass() objc.Class {
+	rv := objc.SendIfResponds[objc.Class](a.ID, objc.Sel("superclass"))
+	return rv
 }
 
 // PullInputBlockFromRenderBlockSync is a synchronous wrapper around [AVAudioSourceNode.PullInputBlockFromRenderBlock].

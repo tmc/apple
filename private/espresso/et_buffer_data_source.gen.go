@@ -120,7 +120,7 @@ type IETBufferDataSource interface {
 	DebugDescription() string
 	Description() string
 	Hash() uint64
-	Superclass() objectivec.Class
+	Superclass() objc.Class
 }
 
 // Init initializes the instance.
@@ -232,7 +232,7 @@ func (e ETBufferDataSource) Number_of_data_points() uint64 {
 func (e ETBufferDataSource) SetNumber_of_data_points(value uint64) {
 	objc.SendIfResponds[struct{}](e.ID, objc.Sel("setNumber_of_data_points:"), value)
 }
-func (e ETBufferDataSource) Superclass() objectivec.Class {
-	rv := objc.SendIfResponds[objectivec.Class](e.ID, objc.Sel("superclass"))
-	return objectivec.Class(rv)
+func (e ETBufferDataSource) Superclass() objc.Class {
+	rv := objc.SendIfResponds[objc.Class](e.ID, objc.Sel("superclass"))
+	return rv
 }

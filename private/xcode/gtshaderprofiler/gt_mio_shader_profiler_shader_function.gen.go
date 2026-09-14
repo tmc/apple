@@ -102,7 +102,7 @@ type IGTMioShaderProfilerShaderFunction interface {
 	DebugDescription() string
 	Description() string
 	Hash() uint64
-	Superclass() objectivec.Class
+	Superclass() objc.Class
 }
 
 // Init initializes the instance.
@@ -171,9 +171,9 @@ func (g GTMioShaderProfilerShaderFunction) PointerId() uint64 {
 	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("pointerId"))
 	return rv
 }
-func (g GTMioShaderProfilerShaderFunction) Superclass() objectivec.Class {
-	rv := objc.SendIfResponds[objectivec.Class](g.ID, objc.Sel("superclass"))
-	return objectivec.Class(rv)
+func (g GTMioShaderProfilerShaderFunction) Superclass() objc.Class {
+	rv := objc.SendIfResponds[objc.Class](g.ID, objc.Sel("superclass"))
+	return rv
 }
 func (g GTMioShaderProfilerShaderFunction) Type() uint32 {
 	rv := objc.SendIfResponds[uint32](g.ID, objc.Sel("type"))

@@ -94,7 +94,7 @@ type IDIIOObject interface {
 	// Topic: Methods
 
 	CopyParentWithError() (objectivec.IObject, error)
-	CopyPropertyWithClassKey(class objectivec.Class, key objectivec.IObject) objectivec.IObject
+	CopyPropertyWithClassKey(class objc.Class, key objectivec.IObject) objectivec.IObject
 	IoClassName() string
 	IoObj() uint32
 	IoObjectWithClassNameIterateParentError(name objectivec.IObject, parent bool) (objectivec.IObject, error)
@@ -189,7 +189,7 @@ func (d DIIOObject) CopyParentWithError() (objectivec.IObject, error) {
 	return objectivec.Object{ID: rv}, nil
 
 }
-func (d DIIOObject) CopyPropertyWithClassKey(class objectivec.Class, key objectivec.IObject) objectivec.IObject {
+func (d DIIOObject) CopyPropertyWithClassKey(class objc.Class, key objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("copyPropertyWithClass:key:"), class, key)
 	return objectivec.Object{ID: rv}
 }
