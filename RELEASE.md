@@ -2,6 +2,25 @@
 
 ## v0.7.0
 
+### API changes
+
+**`private/diskimages2` constructors lost their underscores.** Twenty-four
+exported constructors were renamed, `NewDiskImageParamsASIF_XPCWithBackendXPC`
+becoming `NewDiskImageParamsASIFXPCWithBackendXPC` and so on across the ASIF,
+Locked, Plugin, RAM, Raw, SparseBundle and UDIF parameter classes. The mapping
+is one to one: every one of the twenty-four removed names is the new name with
+its underscores stripped, and no other declaration changed. Callers using the
+old spellings will not compile.
+
+This is confined to `private/diskimages2`. Underscore-bearing exported
+declarations elsewhere in `private/*` are untouched at this release —
+`private/espresso` still carries seventy-four, `private/coreml` twelve and
+`private/skylight` three, unchanged from `v0.6.17` — so this is a one-package
+change, not a tree-wide naming convention.
+
+The package also gains two declarations, `BindFunc` and `SymbolAddress`. Those
+are additive.
+
 ### Known issues
 
 `internal/signaturegate` fails on this release. The failures are recorded
@@ -74,6 +93,13 @@ baseline for that comparison was checked file by file against this tree: all
 the generator's, not the baseline's. Do not claim in any announcement that
 v0.7.0 was regenerated from `applegen` HEAD; it was not, and the two do not
 agree.
+
+The public constructor prefixing is also not in this release. The generator
+renames bare constructor spellings to their prefixed forms — `NewNSString`
+rather than `NewString` — but none of that has reached the committed bindings:
+`foundation` declares the same 1131 `New*` constructors at this release as at
+`v0.6.17`, with nothing added and nothing removed. It lands in v0.7.1 together
+with deprecated aliases for the old spellings, so it is not a flag day.
 
 Some of that difference is repair rather than regression — flexible-array tails
 and vector unions are corrected to their measured C sizes — and the same
