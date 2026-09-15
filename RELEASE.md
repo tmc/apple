@@ -10,8 +10,20 @@ generated bindings. The gate is differential against `v0.6.17`, so a finding
 means "this differs from the pin", never "this is wrong" — and a green gate
 means only that nothing new differs.
 
-Twenty-one type degradations are outstanding, all in `private/*`, in three
-groups.
+The gate reports twenty-five degradations against the `v0.6.17` pin: four
+already recorded in `knownFindings`, and twenty-one new. All twenty-one are in
+`private/*`, and they fall into the two groups below headed *Dual-spelled
+Foundation classes* (eight findings across five classes) and *Cross-package
+references* (thirteen findings).
+
+A third defect is described here as well, and it is the most serious: the
+anonymous-union collapse. It is **not** among the twenty-one. `degradedTo` only
+reports the direction that loses information, so a field going from
+`unsafe.Pointer` to a named type reads to the gate as a repair — and this
+collapse is exactly that shape, `unsafe.Pointer` becoming
+`private/virtualization.Union`. The gate is structurally unable to see it. This
+is the same blind spot as the `allOpaqueRecords` note below, and the reason the
+union group is counted separately here rather than folded into the twenty-one.
 
 **Anonymous unions collapse to one identity.** Anonymous union members lower to
 the bare word `union`, which resolves to a single owner,
@@ -53,8 +65,27 @@ The gate's census walks the working tree, so untracked generated files are
 counted. Qualify a release from a clean checkout, or the record counts will
 describe a tree that is not in the repository.
 
+The generator does not reproduce this tree. The committed bindings build clean,
+but a cold regeneration from `appledocs` at `801ee0e29a` differs from the
+committed output by 4062 added, 5893 removed and 1265 changed exported
+declarations — a net loss of 1831, of which 1787 are on the public surface. The
+baseline for that comparison was checked file by file against this tree: all
+5860 committed `.gen.go` files are byte-identical to it, so the difference is
+the generator's, not the baseline's. Do not claim in any announcement that
+v0.7.0 was regenerated from `applegen` HEAD; it was not, and the two do not
+agree.
+
+Some of that difference is repair rather than regression — flexible-array tails
+and vector unions are corrected to their measured C sizes — and the same
+regeneration removes eighteen union-member setters and makes eight public
+`accelerate` vector types opaque. That work is v0.7.1 material; none of it is in
+this release.
+
 `private/appleneuralengine.AnalyticsData` is laid out incorrectly. The runtime
 encoding is `{uint32, uint32, char[0]}`, eight bytes with a flexible array
 member; the Go declaration ends in an `unsafe.Pointer` and measures sixteen.
 This predates `v0.6.17`, so it is identical on both sides of the gate's diff and
-the gate cannot see it.
+the gate cannot see it. It is fixed in the generator — `appledocs`
+`3689d505cb6` emits the flexible array member as zero storage, bringing the
+declaration to eight bytes and alignment four — but that fix is not in this
+release's output.
