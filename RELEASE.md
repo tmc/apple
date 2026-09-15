@@ -115,3 +115,16 @@ the gate cannot see it. It is fixed in the generator — `appledocs`
 `3689d505cb6` emits the flexible array member as zero storage, bringing the
 declaration to eight bytes and alignment four — but that fix is not in this
 release's output.
+
+The signature-evidence comments in `private/espresso/functions.gen.go` cite
+third-party headers by absolute path in a local home directory — 139 exported
+functions carry such a citation in their doc comment, so it is what pkg.go.dev
+renders. Nothing like it appears at `v0.6.18`; all of it is new here. It is a
+polish defect rather than a correctness one, and it cannot be repaired without
+regenerating the package, so it stands for v0.7.1: the generator should emit the
+citation as a repository-relative or bare path.
+
+`go vet ./...` reports 703 findings, every one `possible misuse of
+unsafe.Pointer`. This is not new: 650 of the 703 are in files byte-identical to
+`v0.6.18`, so at most 53 could have been introduced here, and the check has been
+red across previous releases. `go build ./...` is clean.
