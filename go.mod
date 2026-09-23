@@ -3,6 +3,6 @@ module github.com/tmc/apple
 go 1.25.0
 
 require (
-	github.com/ebitengine/purego v0.11.0-alpha.6
+	github.com/ebitengine/purego v0.11.1
 	golang.org/x/image v0.38.0
 )
