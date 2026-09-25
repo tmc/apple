@@ -2452,15 +2452,6 @@ func NewModelStructureNeuralNetworkWithLayers(layers objectivec.IObject) MLModel
 	return NewMLModelStructureNeuralNetworkWithLayers(layers)
 }
 
-// NewModelStructurePathWithCppPath is the pre-v0.6.19 name of NewMLModelStructurePathWithCppPath.
-//
-// Deprecated: use NewMLModelStructurePathWithCppPath.
-//
-//go:fix inline
-func NewModelStructurePathWithCppPath(path Path) MLModelStructurePath {
-	return NewMLModelStructurePathWithCppPath(path)
-}
-
 // NewModelStructurePathWithMLProgramOperationPathComponentsScopedModelNamesError is the pre-v0.6.19 name of NewMLModelStructurePathWithMLProgramOperationPathComponentsScopedModelNamesError.
 //
 // Deprecated: use NewMLModelStructurePathWithMLProgramOperationPathComponentsScopedModelNamesError.
