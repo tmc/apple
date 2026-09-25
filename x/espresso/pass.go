@@ -2,7 +2,12 @@
 
 package espresso
 
-import "github.com/tmc/apple/private/espresso"
+import (
+	"errors"
+	"fmt"
+
+	"github.com/tmc/apple/private/espresso"
+)
 
 // pass wraps an Espresso pass class.
 type pass struct {
@@ -12,11 +17,18 @@ type pass struct {
 
 func (p *pass) Name() string { return p.name }
 
+// Run reports false without running the pass; see errPassNetwork.
 func (p *pass) Run(n *Network) bool {
-	// The underlying Espresso pass expects a raw pointer to the espresso_net_t struct,
-	// which is the ObjC object returned by Net(). We pass the object ID as the pointer.
-	return p.p.RunOnNetwork(n.net.Net())
+	return false
 }
+
+// errPassNetwork is why the built-in passes cannot run.
+// -[EspressoCustomPass runOnNetwork:] takes a void * to the network's C++
+// state, which these bindings have no verified way to obtain: -[EspressoNetwork
+// net] returns a std::shared_ptr<Espresso::net> through a caller-supplied
+// buffer, so its binding read x0 instead of the pointer, and the generator
+// now withholds it.
+var errPassNetwork = errors.New("espresso: built-in passes need the network's C++ state, which the bindings cannot obtain")
 
 // Fusion passes.
 
@@ -161,6 +173,9 @@ func OptimizeWith(n *Network, passes ...Pass) error {
 		return ErrClosed
 	}
 	for _, p := range passes {
+		if _, ok := p.(*pass); ok {
+			return fmt.Errorf("espresso: pass %s: %w", p.Name(), errPassNetwork)
+		}
 		p.Run(n)
 	}
 	return nil

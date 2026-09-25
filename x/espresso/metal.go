@@ -191,20 +191,6 @@ func (a *ANESurface) MatchesIOSurface(ref coregraphics.IOSurfaceRef) bool {
 	return a.s.CheckIfMatchesIOSurface(iosurface.IOSurfaceRef(ref))
 }
 
-// AliasingMem returns the external storage blob used for aliasing memory.
-func (a *ANESurface) AliasingMem() objectivec.IObject {
-	raw := a.s.External_storage_blob_for_aliasing_mem()
-	if raw == nil {
-		return nil
-	}
-	return objectivec.ObjectFromID(objc.ID(uintptr(raw)))
-}
-
-// SetAliasingMem sets the external storage blob for aliasing memory.
-func (a *ANESurface) SetAliasingMem(blob objectivec.IObject) {
-	a.s.SetExternal_storage_blob_for_aliasing_mem(objectPointer(blob))
-}
-
 // WriteFrame writes raw bytes to the IOSurface backing the given frame.
 func (a *ANESurface) WriteFrame(frame uint64, data []byte) error {
 	ref := a.s.IoSurfaceForMultiBufferFrame(frame)

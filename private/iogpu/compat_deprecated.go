@@ -10,7 +10,6 @@ import (
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/iosurface"
 	"github.com/tmc/apple/objectivec"
-	"unsafe"
 )
 
 // NewGPUMTLEventWithDeviceRef is the pre-v0.6.19 name of NewIOGPUMTLEventWithDeviceRef.
@@ -985,15 +984,6 @@ func NewGPUMetalTextureWithResource(resource objectivec.IObject) IOGPUMetalTextu
 	return NewIOGPUMetalTextureWithResource(resource)
 }
 
-// NewGPUMetalTextureWithTextureInternalPixelFormatTextureTypeLevelsSlicesSwizzleCompressedView is the pre-v0.6.19 name of NewIOGPUMetalTextureWithTextureInternalPixelFormatTextureTypeLevelsSlicesSwizzleCompressedView.
-//
-// Deprecated: use NewIOGPUMetalTextureWithTextureInternalPixelFormatTextureTypeLevelsSlicesSwizzleCompressedView.
-//
-//go:fix inline
-func NewGPUMetalTextureWithTextureInternalPixelFormatTextureTypeLevelsSlicesSwizzleCompressedView(internal objectivec.IObject, format uint64, type_ uint64, levels foundation.NSRange, slices foundation.NSRange, swizzle unsafe.Pointer, view bool) IOGPUMetalTexture {
-	return NewIOGPUMetalTextureWithTextureInternalPixelFormatTextureTypeLevelsSlicesSwizzleCompressedView(internal, format, type_, levels, slices, swizzle, view)
-}
-
 // NewGPUMetalTextureWithTexturePixelFormat is the pre-v0.6.19 name of NewIOGPUMetalTextureWithTexturePixelFormat.
 //
 // Deprecated: use NewIOGPUMetalTextureWithTexturePixelFormat.
@@ -1010,15 +1000,6 @@ func NewGPUMetalTextureWithTexturePixelFormat(texture objectivec.IObject, format
 //go:fix inline
 func NewGPUMetalTextureWithTexturePixelFormatTextureTypeLevelsSlices(texture objectivec.IObject, format uint64, type_ uint64, levels foundation.NSRange, slices foundation.NSRange) IOGPUMetalTexture {
 	return NewIOGPUMetalTextureWithTexturePixelFormatTextureTypeLevelsSlices(texture, format, type_, levels, slices)
-}
-
-// NewGPUMetalTextureWithTexturePixelFormatTextureTypeLevelsSlicesSwizzle is the pre-v0.6.19 name of NewIOGPUMetalTextureWithTexturePixelFormatTextureTypeLevelsSlicesSwizzle.
-//
-// Deprecated: use NewIOGPUMetalTextureWithTexturePixelFormatTextureTypeLevelsSlicesSwizzle.
-//
-//go:fix inline
-func NewGPUMetalTextureWithTexturePixelFormatTextureTypeLevelsSlicesSwizzle(texture objectivec.IObject, format uint64, type_ uint64, levels foundation.NSRange, slices foundation.NSRange, swizzle unsafe.Pointer) IOGPUMetalTexture {
-	return NewIOGPUMetalTextureWithTexturePixelFormatTextureTypeLevelsSlicesSwizzle(texture, format, type_, levels, slices, swizzle)
 }
 
 // NewGPUMetalVisibleFunctionTableMemorylessDescriptor is the pre-v0.6.19 name of NewIOGPUMetalVisibleFunctionTableMemorylessDescriptor.

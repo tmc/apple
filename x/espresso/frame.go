@@ -108,19 +108,12 @@ func (f *Frame) SetInputANESurface(name string, surface *ANESurface, frame uint6
 }
 
 // SetInputCVPixelBuffer attaches a named input from a CVPixelBuffer.
-// Uses EspressoDataFrameTensorAttachment.CopyFromCVPixelBuffer.
+//
+// It always fails: +[EspressoDataFrameTensorAttachment copyFromCVPixelBuffer:]
+// returns an anonymous 168-byte struct through a caller-supplied
+// buffer, not an object, and the generator withholds its binding.
 func (f *Frame) SetInputCVPixelBuffer(name string, buf corevideo.CVImageBufferRef) error {
-	cls := espresso.GetEspressoDataFrameTensorAttachmentClass()
-	raw := cls.CopyFromCVPixelBuffer(buf)
-	if raw == nil {
-		return fmt.Errorf("espresso set input %q: failed to copy from CVPixelBuffer", name)
-	}
-	att := objectivec.ObjectFromID(objc.ID(uintptr(raw)))
-
-	dict := f.inputDict()
-	dict.SetObjectForKey(att, foundation.NSStringFromID(objc.String(name)))
-	f.df.SetInputAttachments(dict)
-	return nil
+	return fmt.Errorf("espresso set input %q: copyFromCVPixelBuffer: returns a struct by value, which the bindings cannot receive", name)
 }
 
 // SetInputImage attaches a named image input with raw pixel data and channel count.

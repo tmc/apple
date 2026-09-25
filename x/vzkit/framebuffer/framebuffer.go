@@ -157,15 +157,6 @@ func (v View) SetSuppressFrameUpdates(suppress bool) {
 	v.raw.SetSuppressFrameUpdates(suppress)
 }
 
-// DisplayProtectionOptions returns the current display protection options.
-func (v View) DisplayProtectionOptions() objectivec.IObject {
-	raw := v.raw.GetDisplayProtectionOptions()
-	if raw == nil {
-		return nil
-	}
-	return objectivec.ObjectFromID(objc.ID(uintptr(raw)))
-}
-
 // AttachFramebuffer allocates a framebuffer and attaches it to the view.
 func (v View) AttachFramebuffer(framebuffer *pvz.VZFramebuffer) error {
 	if framebuffer == nil || framebuffer.ID == 0 {

@@ -3,7 +3,7 @@
 package espresso
 
 import (
-	"context"
+	"errors"
 	"fmt"
 	"time"
 
@@ -62,9 +62,19 @@ func (n *Network) EvalAsyncWithCallback(f *Frame, fn func(error)) {
 	}()
 }
 
+// errNetworkByValue is why the evaluation paths fail. Espresso's
+// -[EspressoDataFrameExecutor bindInputsFromFrame:toNetwork:], its
+// bindOutputs counterpart and -[EspressoDataFrameStorageExecutor
+// executeDataFrameStorage:withNetwork:block:] take an espresso_network_t
+// -- a plan pointer and a network index, 16 bytes -- by value. The
+// bindings passed the EspressoNetwork object pointer in its place, so the
+// callee read an object as a plan and took the index from whatever the
+// next register held. The generator now withholds those methods.
+var errNetworkByValue = errors.New("espresso: executor methods take espresso_network_t by value, which the bindings cannot pass")
+
 // EvalWithStorage executes the network using pre-allocated storage.
-// Each frame in the storage has its inputs bound before execution and
-// outputs bound after execution.
+//
+// It always fails; see errNetworkByValue.
 func (n *Network) EvalWithStorage(fs *FrameStorage, opts EvalOptions) error {
 	n.mu.Lock()
 	defer n.mu.Unlock()
@@ -72,55 +82,12 @@ func (n *Network) EvalWithStorage(fs *FrameStorage, opts EvalOptions) error {
 	if n.closed {
 		return ErrClosed
 	}
-
-	if opts.UseCVPixelBuffers {
-		n.binder.SetUse_cvpixelbuffer(1)
-	}
-	net := n.rawNetwork()
-
-	// Bind inputs for each frame in storage.
-	nFrames := fs.storage.NumberOfDataFrames()
-	for i := range nFrames {
-		obj := fs.storage.DataFrameAtIndex(i)
-		if obj == nil || obj.GetID() == 0 {
-			continue
-		}
-		df := espresso.EspressoDataFrameFromID(obj.GetID())
-		rc := n.binder.BindInputsFromFrameToNetwork(df, net)
-		if rc != 0 {
-			return fmt.Errorf("%w: bind returned %d for frame %d", ErrBindInput, rc, i)
-		}
-	}
-
-	timeout := opts.Timeout
-	if timeout == 0 {
-		timeout = 30 * time.Second
-	}
-	ctx, cancel := context.WithTimeout(context.Background(), timeout)
-	defer cancel()
-
-	err := n.storExec.ExecuteDataFrameStorageWithNetworkBlockSync(ctx, fs.storage, net)
-	if err != nil {
-		return fmt.Errorf("%w: %v", ErrEval, err)
-	}
-
-	// Bind outputs for each frame in storage.
-	for i := range nFrames {
-		obj := fs.storage.DataFrameAtIndex(i)
-		if obj == nil || obj.GetID() == 0 {
-			continue
-		}
-		df := espresso.EspressoDataFrameFromID(obj.GetID())
-		rc := n.binder.BindOutputsFromFrameToNetwork(df, net)
-		if rc != 0 {
-			return fmt.Errorf("%w: bind returned %d for frame %d", ErrBindOutput, rc, i)
-		}
-	}
-
-	return nil
+	return fmt.Errorf("%w: %w", ErrEval, errNetworkByValue)
 }
 
 // EvalWithOptions executes with custom options.
+//
+// It always fails; see errNetworkByValue.
 func (n *Network) EvalWithOptions(f *Frame, opts EvalOptions) error {
 	n.mu.Lock()
 	defer n.mu.Unlock()
@@ -128,41 +95,5 @@ func (n *Network) EvalWithOptions(f *Frame, opts EvalOptions) error {
 	if n.closed {
 		return ErrClosed
 	}
-
-	if opts.UseCVPixelBuffers {
-		n.binder.SetUse_cvpixelbuffer(1)
-	}
-	net := n.rawNetwork()
-
-	// Bind inputs from frame to network.
-	rc := n.binder.BindInputsFromFrameToNetwork(f.df, net)
-	if rc != 0 {
-		return fmt.Errorf("%w: bind returned %d", ErrBindInput, rc)
-	}
-
-	// Create a single-frame storage for the storage executor.
-	storage := espresso.NewEspressoDataFrameStorage()
-	frames := foundation.NewArrayWithObject(f.df)
-	storage.SetDataFrames(frames)
-
-	// Execute with timeout.
-	timeout := opts.Timeout
-	if timeout == 0 {
-		timeout = 30 * time.Second
-	}
-	ctx, cancel := context.WithTimeout(context.Background(), timeout)
-	defer cancel()
-
-	err := n.storExec.ExecuteDataFrameStorageWithNetworkBlockSync(ctx, storage, net)
-	if err != nil {
-		return fmt.Errorf("%w: %v", ErrEval, err)
-	}
-
-	// Bind outputs from frame to network after execution.
-	rc = n.binder.BindOutputsFromFrameToNetwork(f.df, net)
-	if rc != 0 {
-		return fmt.Errorf("%w: bind returned %d", ErrBindOutput, rc)
-	}
-
-	return nil
+	return fmt.Errorf("%w: %w", ErrEval, errNetworkByValue)
 }

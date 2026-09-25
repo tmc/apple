@@ -20,18 +20,13 @@ import (
 
 // Network is a loaded Espresso neural network ready for execution.
 type Network struct {
-	net      espresso.EspressoNetwork
-	ctx      *Context
-	binder   espresso.EspressoDataFrameExecutor
-	storExec espresso.EspressoDataFrameStorageExecutor
-	irJSON   []byte // original IR JSON for introspection
+	net    espresso.EspressoNetwork
+	ctx    *Context
+	binder espresso.EspressoDataFrameExecutor
+	irJSON []byte // original IR JSON for introspection
 
 	mu     sync.Mutex
 	closed bool
-}
-
-func (n *Network) rawNetwork() unsafe.Pointer {
-	return unsafe.Pointer(uintptr(n.net.ID))
 }
 
 type networkConfig struct {
@@ -96,14 +91,12 @@ func (c *Context) LoadNetwork(ir []byte, opts ...NetworkOption) (*Network, error
 	}
 
 	binder := espresso.NewEspressoDataFrameExecutor()
-	storExec := espresso.NewEspressoDataFrameStorageExecutor()
 
 	n := &Network{
-		net:      net,
-		ctx:      c,
-		binder:   binder,
-		storExec: storExec,
-		irJSON:   ir,
+		net:    net,
+		ctx:    c,
+		binder: binder,
+		irJSON: ir,
 	}
 	runtime.SetFinalizer(n, (*Network).Close)
 	return n, nil

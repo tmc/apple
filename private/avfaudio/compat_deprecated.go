@@ -13,15 +13,6 @@ import (
 	"unsafe"
 )
 
-// NewAudioApplicationDelegateForProcessProcessAttribution is the pre-v0.6.19 name of NewAVAudioApplicationDelegateForProcessProcessAttribution.
-//
-// Deprecated: use NewAVAudioApplicationDelegateForProcessProcessAttribution.
-//
-//go:fix inline
-func NewAudioApplicationDelegateForProcessProcessAttribution(process unsafe.Pointer, attribution objectivec.IObject) AVAudioApplication {
-	return NewAVAudioApplicationDelegateForProcessProcessAttribution(process, attribution)
-}
-
 // NewAudioApplicationPrivate is the pre-v0.6.19 name of NewAVAudioApplicationPrivate.
 //
 // Deprecated: use NewAVAudioApplicationPrivate.
@@ -29,15 +20,6 @@ func NewAudioApplicationDelegateForProcessProcessAttribution(process unsafe.Poin
 //go:fix inline
 func NewAudioApplicationPrivate(private objectivec.IObject) AVAudioApplication {
 	return NewAVAudioApplicationPrivate(private)
-}
-
-// NewAudioApplicationProxyForProcess is the pre-v0.6.19 name of NewAVAudioApplicationProxyForProcess.
-//
-// Deprecated: use NewAVAudioApplicationProxyForProcess.
-//
-//go:fix inline
-func NewAudioApplicationProxyForProcess(process unsafe.Pointer) AVAudioApplication {
-	return NewAVAudioApplicationProxyForProcess(process)
 }
 
 // NewAudioApplicationWithSpecification is the pre-v0.6.19 name of NewAVAudioApplicationWithSpecification.
