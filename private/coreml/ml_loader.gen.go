@@ -101,7 +101,7 @@ func (_MLLoaderClass MLLoaderClass) CanConformConfigurationUsingModelArchive() b
 }
 func (_MLLoaderClass MLLoaderClass) _createDecryptSessionForModelAtURLConfigurationDecryptSessionLoaderEventError(url foundation.NSURL, configuration objectivec.IObject, session []objectivec.IObject, event objectivec.IObject) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](objc.ID(_MLLoaderClass.class), objc.Sel("_createDecryptSessionForModelAtURL:configuration:decryptSession:loaderEvent:error:"), url, configuration, objectivec.IObjectSliceToNSArray(session), event, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](objc.ID(_MLLoaderClass.class), objc.Sel("_createDecryptSessionForModelAtURL:configuration:decryptSession:loaderEvent:error:"), url, configuration, objectivec.IObjectSliceToNSArray(session), event, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -146,7 +146,7 @@ func (_MLLoaderClass MLLoaderClass) CanFindCodedObjectURLInModelArchive() bool {
 }
 func (_MLLoaderClass MLLoaderClass) _loadModelAssetDescriptionFromArchiveConfigurationModelVersionCompilerVersionLoadingClassesError(archive unsafe.Pointer, configuration objectivec.IObject, version objectivec.IObject, version2 objectivec.IObject, classes objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](objc.ID(_MLLoaderClass.class), objc.Sel("_loadModelAssetDescriptionFromArchive:configuration:modelVersion:compilerVersion:loadingClasses:error:"), archive, configuration, version, version2, classes, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](objc.ID(_MLLoaderClass.class), objc.Sel("_loadModelAssetDescriptionFromArchive:configuration:modelVersion:compilerVersion:loadingClasses:error:"), archive, configuration, version, version2, classes, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
@@ -170,7 +170,7 @@ func (_MLLoaderClass MLLoaderClass) CanLoadModelAssetDescriptionFromArchiveConfi
 }
 func (_MLLoaderClass MLLoaderClass) _loadModelFromArchiveConfigurationLoaderEventUseUpdatableModelLoadersError(archive unsafe.Pointer, configuration objectivec.IObject, event objectivec.IObject, loaders bool) (objectivec.IObject, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](objc.ID(_MLLoaderClass.class), objc.Sel("_loadModelFromArchive:configuration:loaderEvent:useUpdatableModelLoaders:error:"), archive, configuration, event, loaders, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](objc.ID(_MLLoaderClass.class), objc.Sel("_loadModelFromArchive:configuration:loaderEvent:useUpdatableModelLoaders:error:"), archive, configuration, event, loaders, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
@@ -194,7 +194,7 @@ func (_MLLoaderClass MLLoaderClass) CanLoadModelFromArchiveConfigurationLoaderEv
 }
 func (_MLLoaderClass MLLoaderClass) _loadModelFromArchiveConfigurationModelVersionCompilerVersionLoaderEventUseUpdatableModelLoadersLoadingClassesError(archive unsafe.Pointer, configuration objectivec.IObject, version objectivec.IObject, version2 objectivec.IObject, event objectivec.IObject, loaders bool, classes objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](objc.ID(_MLLoaderClass.class), objc.Sel("_loadModelFromArchive:configuration:modelVersion:compilerVersion:loaderEvent:useUpdatableModelLoaders:loadingClasses:error:"), archive, configuration, version, version2, event, loaders, classes, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](objc.ID(_MLLoaderClass.class), objc.Sel("_loadModelFromArchive:configuration:modelVersion:compilerVersion:loaderEvent:useUpdatableModelLoaders:loadingClasses:error:"), archive, configuration, version, version2, event, loaders, classes, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
@@ -218,7 +218,7 @@ func (_MLLoaderClass MLLoaderClass) CanLoadModelFromArchiveConfigurationModelVer
 }
 func (_MLLoaderClass MLLoaderClass) _loadModelFromAssetAtURLConfigurationLoaderEventError(url foundation.NSURL, configuration objectivec.IObject, event objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](objc.ID(_MLLoaderClass.class), objc.Sel("_loadModelFromAssetAtURL:configuration:loaderEvent:error:"), url, configuration, event, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](objc.ID(_MLLoaderClass.class), objc.Sel("_loadModelFromAssetAtURL:configuration:loaderEvent:error:"), url, configuration, event, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
@@ -242,7 +242,7 @@ func (_MLLoaderClass MLLoaderClass) CanLoadModelFromAssetAtURLConfigurationLoade
 }
 func (_MLLoaderClass MLLoaderClass) _loadModelWithClassFromArchiveModelVersionInfoCompilerVersionInfoConfigurationError(class objc.Class, archive unsafe.Pointer, info objectivec.IObject, info2 objectivec.IObject, configuration objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](objc.ID(_MLLoaderClass.class), objc.Sel("_loadModelWithClass:fromArchive:modelVersionInfo:compilerVersionInfo:configuration:error:"), class, archive, info, info2, configuration, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](objc.ID(_MLLoaderClass.class), objc.Sel("_loadModelWithClass:fromArchive:modelVersionInfo:compilerVersionInfo:configuration:error:"), class, archive, info, info2, configuration, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
@@ -266,7 +266,7 @@ func (_MLLoaderClass MLLoaderClass) CanLoadModelWithClassFromArchiveModelVersion
 }
 func (_MLLoaderClass MLLoaderClass) _loadUpdatableModelWithClassFromArchiveModelVersionInfoCompilerVersionInfoConfigurationError(class objc.Class, archive unsafe.Pointer, info objectivec.IObject, info2 objectivec.IObject, configuration objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](objc.ID(_MLLoaderClass.class), objc.Sel("_loadUpdatableModelWithClass:fromArchive:modelVersionInfo:compilerVersionInfo:configuration:error:"), class, archive, info, info2, configuration, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](objc.ID(_MLLoaderClass.class), objc.Sel("_loadUpdatableModelWithClass:fromArchive:modelVersionInfo:compilerVersionInfo:configuration:error:"), class, archive, info, info2, configuration, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
@@ -290,7 +290,7 @@ func (_MLLoaderClass MLLoaderClass) CanLoadUpdatableModelWithClassFromArchiveMod
 }
 func (_MLLoaderClass MLLoaderClass) _loadWithModelLoaderFromArchiveConfigurationLoaderEventUseUpdatableModelLoadersError(archive unsafe.Pointer, configuration objectivec.IObject, event objectivec.IObject, loaders bool) (objectivec.IObject, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](objc.ID(_MLLoaderClass.class), objc.Sel("_loadWithModelLoaderFromArchive:configuration:loaderEvent:useUpdatableModelLoaders:error:"), archive, configuration, event, loaders, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](objc.ID(_MLLoaderClass.class), objc.Sel("_loadWithModelLoaderFromArchive:configuration:loaderEvent:useUpdatableModelLoaders:error:"), archive, configuration, event, loaders, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
@@ -332,7 +332,7 @@ func (_MLLoaderClass MLLoaderClass) CanPopulateLoaderAndPredictionEventModelConf
 }
 func (_MLLoaderClass MLLoaderClass) _unarchiveCodedModelObjectAtURLError(url foundation.NSURL) (objectivec.IObject, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](objc.ID(_MLLoaderClass.class), objc.Sel("_unarchiveCodedModelObjectAtURL:error:"), url, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](objc.ID(_MLLoaderClass.class), objc.Sel("_unarchiveCodedModelObjectAtURL:error:"), url, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
@@ -356,7 +356,7 @@ func (_MLLoaderClass MLLoaderClass) CanUnarchiveCodedModelObjectAtURLError() boo
 }
 func (_MLLoaderClass MLLoaderClass) CheckAssetPathError(path objectivec.IObject) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](objc.ID(_MLLoaderClass.class), objc.Sel("checkAssetPath:error:"), path, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](objc.ID(_MLLoaderClass.class), objc.Sel("checkAssetPath:error:"), path, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -369,7 +369,7 @@ func (_MLLoaderClass MLLoaderClass) CheckAssetPathError(path objectivec.IObject)
 }
 func (_MLLoaderClass MLLoaderClass) LoadModelAssetDescriptionFromArchiveError(archive unsafe.Pointer) (objectivec.IObject, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](objc.ID(_MLLoaderClass.class), objc.Sel("loadModelAssetDescriptionFromArchive:error:"), archive, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](objc.ID(_MLLoaderClass.class), objc.Sel("loadModelAssetDescriptionFromArchive:error:"), archive, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
@@ -379,7 +379,7 @@ func (_MLLoaderClass MLLoaderClass) LoadModelAssetDescriptionFromArchiveError(ar
 }
 func (_MLLoaderClass MLLoaderClass) LoadModelAssetDescriptionFromAssetAtURLError(url foundation.NSURL) (objectivec.IObject, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](objc.ID(_MLLoaderClass.class), objc.Sel("loadModelAssetDescriptionFromAssetAtURL:error:"), url, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](objc.ID(_MLLoaderClass.class), objc.Sel("loadModelAssetDescriptionFromAssetAtURL:error:"), url, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
@@ -389,7 +389,7 @@ func (_MLLoaderClass MLLoaderClass) LoadModelAssetDescriptionFromAssetAtURLError
 }
 func (_MLLoaderClass MLLoaderClass) LoadModelFromArchiveConfigurationError(archive unsafe.Pointer, configuration objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](objc.ID(_MLLoaderClass.class), objc.Sel("loadModelFromArchive:configuration:error:"), archive, configuration, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](objc.ID(_MLLoaderClass.class), objc.Sel("loadModelFromArchive:configuration:error:"), archive, configuration, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
@@ -399,7 +399,7 @@ func (_MLLoaderClass MLLoaderClass) LoadModelFromArchiveConfigurationError(archi
 }
 func (_MLLoaderClass MLLoaderClass) LoadModelFromArchiveError(archive unsafe.Pointer) (objectivec.IObject, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](objc.ID(_MLLoaderClass.class), objc.Sel("loadModelFromArchive:error:"), archive, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](objc.ID(_MLLoaderClass.class), objc.Sel("loadModelFromArchive:error:"), archive, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
@@ -409,7 +409,7 @@ func (_MLLoaderClass MLLoaderClass) LoadModelFromArchiveError(archive unsafe.Poi
 }
 func (_MLLoaderClass MLLoaderClass) LoadModelFromAssetAtURLConfigurationError(url foundation.NSURL, configuration objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](objc.ID(_MLLoaderClass.class), objc.Sel("loadModelFromAssetAtURL:configuration:error:"), url, configuration, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](objc.ID(_MLLoaderClass.class), objc.Sel("loadModelFromAssetAtURL:configuration:error:"), url, configuration, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
@@ -419,7 +419,7 @@ func (_MLLoaderClass MLLoaderClass) LoadModelFromAssetAtURLConfigurationError(ur
 }
 func (_MLLoaderClass MLLoaderClass) LoadModelFromAssetAtURLError(url foundation.NSURL) (objectivec.IObject, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](objc.ID(_MLLoaderClass.class), objc.Sel("loadModelFromAssetAtURL:error:"), url, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](objc.ID(_MLLoaderClass.class), objc.Sel("loadModelFromAssetAtURL:error:"), url, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
@@ -429,7 +429,7 @@ func (_MLLoaderClass MLLoaderClass) LoadModelFromAssetAtURLError(url foundation.
 }
 func (_MLLoaderClass MLLoaderClass) LoadUpdatableModelFromArchiveConfigurationError(archive unsafe.Pointer, configuration objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](objc.ID(_MLLoaderClass.class), objc.Sel("loadUpdatableModelFromArchive:configuration:error:"), archive, configuration, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](objc.ID(_MLLoaderClass.class), objc.Sel("loadUpdatableModelFromArchive:configuration:error:"), archive, configuration, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
@@ -439,7 +439,7 @@ func (_MLLoaderClass MLLoaderClass) LoadUpdatableModelFromArchiveConfigurationEr
 }
 func (_MLLoaderClass MLLoaderClass) LoadUpdatableModelFromAssetAtURLConfigurationError(url foundation.NSURL, configuration objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](objc.ID(_MLLoaderClass.class), objc.Sel("loadUpdatableModelFromAssetAtURL:configuration:error:"), url, configuration, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](objc.ID(_MLLoaderClass.class), objc.Sel("loadUpdatableModelFromAssetAtURL:configuration:error:"), url, configuration, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)

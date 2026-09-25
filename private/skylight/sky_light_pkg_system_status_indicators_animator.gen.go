@@ -59,21 +59,8 @@ type ISkyLightPKGSystemStatusIndicatorsAnimator interface {
 	objectivec.IObject
 }
 
-// Init initializes the instance.
-func (s SkyLightPKGSystemStatusIndicatorsAnimator) Init() SkyLightPKGSystemStatusIndicatorsAnimator {
-	rv := objc.SendIfResponds[SkyLightPKGSystemStatusIndicatorsAnimator](s.ID, objc.Sel("init"))
-	return rv
-}
-
 // Autorelease adds the receiver to the current autorelease pool.
 func (s SkyLightPKGSystemStatusIndicatorsAnimator) Autorelease() SkyLightPKGSystemStatusIndicatorsAnimator {
 	rv := objc.SendIfResponds[SkyLightPKGSystemStatusIndicatorsAnimator](s.ID, objc.Sel("autorelease"))
-	return rv
-}
-
-// NewSkyLightPKGSystemStatusIndicatorsAnimator creates a new SkyLightPKGSystemStatusIndicatorsAnimator instance.
-func NewSkyLightPKGSystemStatusIndicatorsAnimator() SkyLightPKGSystemStatusIndicatorsAnimator {
-	class := getSkyLightPKGSystemStatusIndicatorsAnimatorClass()
-	rv := objc.SendIfResponds[SkyLightPKGSystemStatusIndicatorsAnimator](objc.ID(class.class), objc.Sel("new"))
 	return rv
 }

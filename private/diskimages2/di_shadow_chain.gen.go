@@ -151,7 +151,7 @@ func NewDIShadowChainWithCoder(coder objectivec.IObject) DIShadowChain {
 
 func (d DIShadowChain) AddShadowNodesError(nodes objectivec.IObject) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](d.ID, objc.Sel("addShadowNodes:error:"), nodes, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("addShadowNodes:error:"), nodes, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -164,7 +164,7 @@ func (d DIShadowChain) AddShadowNodesError(nodes objectivec.IObject) (bool, erro
 }
 func (d DIShadowChain) AddShadowNodesWrapReadOnlyError(nodes objectivec.IObject, only bool) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](d.ID, objc.Sel("addShadowNodes:wrapReadOnly:error:"), nodes, only, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("addShadowNodes:wrapReadOnly:error:"), nodes, only, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -177,7 +177,7 @@ func (d DIShadowChain) AddShadowNodesWrapReadOnlyError(nodes objectivec.IObject,
 }
 func (d DIShadowChain) AddShadowURLsError(uRLs objectivec.IObject) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](d.ID, objc.Sel("addShadowURLs:error:"), uRLs, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("addShadowURLs:error:"), uRLs, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -196,7 +196,7 @@ func (d DIShadowChain) OpenWritableCreateNonExisting(writable bool, existing boo
 }
 func (d DIShadowChain) StatWithError() (objectivec.IObject, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](d.ID, objc.Sel("statWithError:"), unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("statWithError:"), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
@@ -206,7 +206,7 @@ func (d DIShadowChain) StatWithError() (objectivec.IObject, error) {
 }
 func (d DIShadowChain) VerifyNodesError(nodes objectivec.IObject) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](d.ID, objc.Sel("verifyNodes:error:"), nodes, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("verifyNodes:error:"), nodes, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)

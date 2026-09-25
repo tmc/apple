@@ -44,7 +44,7 @@ func (vc VZSharedDirectoryClass) Alloc() VZSharedDirectory {
 
 // # Methods
 //
-//   - [VZSharedDirectory.ReadOnly]
+//   - [VZSharedDirectory.IsReadOnly]
 type VZSharedDirectory struct {
 	objectivec.Object
 }
@@ -61,13 +61,13 @@ var _ IVZSharedDirectory = VZSharedDirectory{}
 //
 // # Methods
 //
-//   - [IVZSharedDirectory.ReadOnly]
+//   - [IVZSharedDirectory.IsReadOnly]
 type IVZSharedDirectory interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
-	ReadOnly() bool
+	IsReadOnly() bool
 }
 
 // Init initializes the instance.
@@ -89,7 +89,7 @@ func NewVZSharedDirectory() VZSharedDirectory {
 	return rv
 }
 
-func (v VZSharedDirectory) ReadOnly() bool {
-	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("readOnly"))
+func (v VZSharedDirectory) IsReadOnly() bool {
+	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("isReadOnly"))
 	return rv
 }

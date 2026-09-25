@@ -54,7 +54,6 @@ func (gc GTLLVMConnectionManagerClass) Alloc() GTLLVMConnectionManager {
 //   - [GTLLVMConnectionManager._releaseAvailableClientAtIndex]
 //   - [GTLLVMConnectionManager._releaseHost]
 //   - [GTLLVMConnectionManager._tryAcquireHost]
-//   - [GTLLVMConnectionManager.BinaryInfo]
 //   - [GTLLVMConnectionManager.BinarySize]
 //   - [GTLLVMConnectionManager.CreateLLMVAnalyzerForBinaryForKey]
 //   - [GTLLVMConnectionManager.CreateLLMVAnalyzerForFilePath]
@@ -64,7 +63,6 @@ func (gc GTLLVMConnectionManagerClass) Alloc() GTLLVMConnectionManager {
 //   - [GTLLVMConnectionManager.GpuName]
 //   - [GTLLVMConnectionManager.IsLLVMValid]
 //   - [GTLLVMConnectionManager.NLLVMClients]
-//   - [GTLLVMConnectionManager.ShaderProfilerBinaryInfo]
 //   - [GTLLVMConnectionManager.TargetIndex]
 //   - [GTLLVMConnectionManager.InitWithGPUNameWithTargetIndexBinaryPathWithGenWithSocketNameForNumClients]
 //   - [GTLLVMConnectionManager.Version]
@@ -93,7 +91,6 @@ var _ IGTLLVMConnectionManager = GTLLVMConnectionManager{}
 //   - [IGTLLVMConnectionManager._releaseAvailableClientAtIndex]
 //   - [IGTLLVMConnectionManager._releaseHost]
 //   - [IGTLLVMConnectionManager._tryAcquireHost]
-//   - [IGTLLVMConnectionManager.BinaryInfo]
 //   - [IGTLLVMConnectionManager.BinarySize]
 //   - [IGTLLVMConnectionManager.CreateLLMVAnalyzerForBinaryForKey]
 //   - [IGTLLVMConnectionManager.CreateLLMVAnalyzerForFilePath]
@@ -103,7 +100,6 @@ var _ IGTLLVMConnectionManager = GTLLVMConnectionManager{}
 //   - [IGTLLVMConnectionManager.GpuName]
 //   - [IGTLLVMConnectionManager.IsLLVMValid]
 //   - [IGTLLVMConnectionManager.NLLVMClients]
-//   - [IGTLLVMConnectionManager.ShaderProfilerBinaryInfo]
 //   - [IGTLLVMConnectionManager.TargetIndex]
 //   - [IGTLLVMConnectionManager.InitWithGPUNameWithTargetIndexBinaryPathWithGenWithSocketNameForNumClients]
 //   - [IGTLLVMConnectionManager.Version]
@@ -121,7 +117,6 @@ type IGTLLVMConnectionManager interface {
 	_releaseAvailableClientAtIndex(index uint64)
 	_releaseHost(host uint32)
 	_tryAcquireHost(host uint32) bool
-	BinaryInfo(info uint32) GTAPSBinaryInfo
 	BinarySize(size uint32) uint32
 	CreateLLMVAnalyzerForBinaryForKey(binary objectivec.IObject, key uint32) uint32
 	CreateLLMVAnalyzerForFilePath(path objectivec.IObject) uint32
@@ -131,7 +126,6 @@ type IGTLLVMConnectionManager interface {
 	GpuName() string
 	IsLLVMValid(lLVMValid uint32) bool
 	NLLVMClients() uint32
-	ShaderProfilerBinaryInfo(info uint32) GTShaderProfilerBinaryInfo
 	TargetIndex() int32
 	InitWithGPUNameWithTargetIndexBinaryPathWithGenWithSocketNameForNumClients(gPUName objectivec.IObject, index int32, path objectivec.IObject, gen byte, name objectivec.IObject, clients uint32) GTLLVMConnectionManager
 	Version() uint32
@@ -324,10 +318,6 @@ func (g GTLLVMConnectionManager) TryAcquireHost(host uint32) (bool, error) {
 func (g GTLLVMConnectionManager) CanTryAcquireHost() bool {
 	return objc.RespondsToSelector(g.ID, objc.Sel("_tryAcquireHost:"))
 }
-func (g GTLLVMConnectionManager) BinaryInfo(info uint32) GTAPSBinaryInfo {
-	rv := objc.SendIfResponds[GTAPSBinaryInfo](g.ID, objc.Sel("binaryInfo:"), info)
-	return GTAPSBinaryInfo(rv)
-}
 func (g GTLLVMConnectionManager) BinarySize(size uint32) uint32 {
 	rv := objc.SendIfResponds[uint32](g.ID, objc.Sel("binarySize:"), size)
 	return rv
@@ -355,10 +345,6 @@ func (g GTLLVMConnectionManager) EstablishConnectionWithLLVMHosts(lLVMHosts obje
 func (g GTLLVMConnectionManager) IsLLVMValid(lLVMValid uint32) bool {
 	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("isLLVMValid:"), lLVMValid)
 	return rv
-}
-func (g GTLLVMConnectionManager) ShaderProfilerBinaryInfo(info uint32) GTShaderProfilerBinaryInfo {
-	rv := objc.SendIfResponds[GTShaderProfilerBinaryInfo](g.ID, objc.Sel("shaderProfilerBinaryInfo:"), info)
-	return GTShaderProfilerBinaryInfo(rv)
 }
 func (g GTLLVMConnectionManager) InitWithGPUNameWithTargetIndexBinaryPathWithGenWithSocketNameForNumClients(gPUName objectivec.IObject, index int32, path objectivec.IObject, gen byte, name objectivec.IObject, clients uint32) GTLLVMConnectionManager {
 	rv := objc.SendIfResponds[GTLLVMConnectionManager](g.ID, objc.Sel("initWithGPUName:withTargetIndex:binaryPath:withGen:withSocketName:forNumClients:"), gPUName, index, path, gen, name, clients)

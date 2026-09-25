@@ -112,9 +112,6 @@ func (ic IOGPUMetalDeviceClass) Alloc() IOGPUMetalDevice {
 //   - [IOGPUMetalDevice.UpdateGPUSelectionProperties]
 //   - [IOGPUMetalDevice.InitWithAcceleratorPort]
 //   - [IOGPUMetalDevice.InitWithAcceleratorPortOptions]
-//   - [IOGPUMetalDevice.Headless]
-//   - [IOGPUMetalDevice.LowPower]
-//   - [IOGPUMetalDevice.Removable]
 type IOGPUMetalDevice struct {
 	metal.MTLDeviceObject
 }
@@ -196,9 +193,6 @@ var _ IIOGPUMetalDevice = IOGPUMetalDevice{}
 //   - [IIOGPUMetalDevice.UpdateGPUSelectionProperties]
 //   - [IIOGPUMetalDevice.InitWithAcceleratorPort]
 //   - [IIOGPUMetalDevice.InitWithAcceleratorPortOptions]
-//   - [IIOGPUMetalDevice.Headless]
-//   - [IIOGPUMetalDevice.LowPower]
-//   - [IIOGPUMetalDevice.Removable]
 type IIOGPUMetalDevice interface {
 	metal.MTLDevice
 
@@ -227,11 +221,11 @@ type IIOGPUMetalDevice interface {
 	HwResourcePoolCount() uint32
 	HwResourcePools() []objectivec.IObject
 	IndirectArgumentBufferDecodingData() objectivec.IObject
-	InitialDebugBufferShmemSize() IOGPUMetalDevice
-	InitialIOKernelCommandListShmemSize() IOGPUMetalDevice
-	InitialKernelCommandShmemSize() IOGPUMetalDevice
-	InitialSegmentListShmemSize() IOGPUMetalDevice
-	InitialSidebandShmemSize() IOGPUMetalDevice
+	InitialDebugBufferShmemSize() uint32
+	InitialIOKernelCommandListShmemSize() uint32
+	InitialKernelCommandShmemSize() uint32
+	InitialSegmentListShmemSize() uint32
+	InitialSidebandShmemSize() uint32
 	IsBuiltIn() bool
 	IsSlotted() bool
 	LaunchMappingThread()
@@ -269,9 +263,6 @@ type IIOGPUMetalDevice interface {
 	UpdateGPUSelectionProperties()
 	InitWithAcceleratorPort(port uint32) IOGPUMetalDevice
 	InitWithAcceleratorPortOptions(port uint32, options uint64) IOGPUMetalDevice
-	Headless() bool
-	LowPower() bool
-	Removable() bool
 }
 
 // Init initializes the instance.
@@ -457,24 +448,24 @@ func (i IOGPUMetalDevice) IndirectArgumentBufferDecodingData() objectivec.IObjec
 	rv := objc.SendIfResponds[objc.ID](i.ID, objc.Sel("indirectArgumentBufferDecodingData"))
 	return objectivec.Object{ID: rv}
 }
-func (i IOGPUMetalDevice) InitialDebugBufferShmemSize() IOGPUMetalDevice {
-	rv := objc.SendIfResponds[IOGPUMetalDevice](i.ID, objc.Sel("initialDebugBufferShmemSize"))
+func (i IOGPUMetalDevice) InitialDebugBufferShmemSize() uint32 {
+	rv := objc.SendIfResponds[uint32](i.ID, objc.Sel("initialDebugBufferShmemSize"))
 	return rv
 }
-func (i IOGPUMetalDevice) InitialIOKernelCommandListShmemSize() IOGPUMetalDevice {
-	rv := objc.SendIfResponds[IOGPUMetalDevice](i.ID, objc.Sel("initialIOKernelCommandListShmemSize"))
+func (i IOGPUMetalDevice) InitialIOKernelCommandListShmemSize() uint32 {
+	rv := objc.SendIfResponds[uint32](i.ID, objc.Sel("initialIOKernelCommandListShmemSize"))
 	return rv
 }
-func (i IOGPUMetalDevice) InitialKernelCommandShmemSize() IOGPUMetalDevice {
-	rv := objc.SendIfResponds[IOGPUMetalDevice](i.ID, objc.Sel("initialKernelCommandShmemSize"))
+func (i IOGPUMetalDevice) InitialKernelCommandShmemSize() uint32 {
+	rv := objc.SendIfResponds[uint32](i.ID, objc.Sel("initialKernelCommandShmemSize"))
 	return rv
 }
-func (i IOGPUMetalDevice) InitialSegmentListShmemSize() IOGPUMetalDevice {
-	rv := objc.SendIfResponds[IOGPUMetalDevice](i.ID, objc.Sel("initialSegmentListShmemSize"))
+func (i IOGPUMetalDevice) InitialSegmentListShmemSize() uint32 {
+	rv := objc.SendIfResponds[uint32](i.ID, objc.Sel("initialSegmentListShmemSize"))
 	return rv
 }
-func (i IOGPUMetalDevice) InitialSidebandShmemSize() IOGPUMetalDevice {
-	rv := objc.SendIfResponds[IOGPUMetalDevice](i.ID, objc.Sel("initialSidebandShmemSize"))
+func (i IOGPUMetalDevice) InitialSidebandShmemSize() uint32 {
+	rv := objc.SendIfResponds[uint32](i.ID, objc.Sel("initialSidebandShmemSize"))
 	return rv
 }
 func (i IOGPUMetalDevice) IsBuiltIn() bool {
@@ -518,7 +509,7 @@ func (i IOGPUMetalDevice) NewGLDrawable() objectivec.IObject {
 }
 func (i IOGPUMetalDevice) NewIOHandleWithURLCompressionTypeError(url foundation.NSURL, type_ int64) (objectivec.IObject, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](i.ID, objc.Sel("newIOHandleWithURL:compressionType:error:"), url, type_, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](i.ID, objc.Sel("newIOHandleWithURL:compressionType:error:"), url, type_, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
@@ -556,7 +547,7 @@ func (i IOGPUMetalDevice) NewTiledTextureWithBytesNoCopyLengthDescriptorOffsetBy
 }
 func (i IOGPUMetalDevice) NewUncachedIOFileHandleWithURLCompressionMethodError(url foundation.NSURL, method int64) (objectivec.IObject, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](i.ID, objc.Sel("newUncachedIOFileHandleWithURL:compressionMethod:error:"), url, method, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](i.ID, objc.Sel("newUncachedIOFileHandleWithURL:compressionMethod:error:"), url, method, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
@@ -566,7 +557,7 @@ func (i IOGPUMetalDevice) NewUncachedIOFileHandleWithURLCompressionMethodError(u
 }
 func (i IOGPUMetalDevice) NewUncachedIOFileHandleWithURLError(url foundation.NSURL) (objectivec.IObject, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](i.ID, objc.Sel("newUncachedIOFileHandleWithURL:error:"), url, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](i.ID, objc.Sel("newUncachedIOFileHandleWithURL:error:"), url, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
@@ -576,7 +567,7 @@ func (i IOGPUMetalDevice) NewUncachedIOFileHandleWithURLError(url foundation.NSU
 }
 func (i IOGPUMetalDevice) NewUncachedIOHandleWithURLCompressionTypeError(url foundation.NSURL, type_ int64) (objectivec.IObject, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](i.ID, objc.Sel("newUncachedIOHandleWithURL:compressionType:error:"), url, type_, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](i.ID, objc.Sel("newUncachedIOHandleWithURL:compressionType:error:"), url, type_, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
@@ -586,7 +577,7 @@ func (i IOGPUMetalDevice) NewUncachedIOHandleWithURLCompressionTypeError(url fou
 }
 func (i IOGPUMetalDevice) NewUncachedIOHandleWithURLError(url foundation.NSURL) (objectivec.IObject, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](i.ID, objc.Sel("newUncachedIOHandleWithURL:error:"), url, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](i.ID, objc.Sel("newUncachedIOHandleWithURL:error:"), url, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
@@ -652,10 +643,6 @@ func (i IOGPUMetalDevice) DedicatedMemorySize() uint64 {
 	rv := objc.SendIfResponds[uint64](i.ID, objc.Sel("dedicatedMemorySize"))
 	return rv
 }
-func (i IOGPUMetalDevice) Headless() bool {
-	rv := objc.SendIfResponds[bool](i.ID, objc.Sel("headless"))
-	return rv
-}
 func (i IOGPUMetalDevice) HwResourcePoolCount() uint32 {
 	rv := objc.SendIfResponds[uint32](i.ID, objc.Sel("hwResourcePoolCount"))
 	return rv
@@ -666,20 +653,12 @@ func (i IOGPUMetalDevice) HwResourcePools() []objectivec.IObject {
 		return objectivec.Object{ID: id}
 	})
 }
-func (i IOGPUMetalDevice) LowPower() bool {
-	rv := objc.SendIfResponds[bool](i.ID, objc.Sel("lowPower"))
-	return rv
-}
 func (i IOGPUMetalDevice) MemoryInfo() IIOGPUMemoryInfo {
 	rv := objc.SendIfResponds[objc.ID](i.ID, objc.Sel("memoryInfo"))
 	return IOGPUMemoryInfoFromID(objc.ID(rv))
 }
 func (i IOGPUMetalDevice) NumCommandBuffers() int32 {
 	rv := objc.SendIfResponds[int32](i.ID, objc.Sel("numCommandBuffers"))
-	return rv
-}
-func (i IOGPUMetalDevice) Removable() bool {
-	rv := objc.SendIfResponds[bool](i.ID, objc.Sel("removable"))
 	return rv
 }
 func (i IOGPUMetalDevice) SharedMemorySize() uint64 {

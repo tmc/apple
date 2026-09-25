@@ -123,7 +123,7 @@ func NewDIUserDataParamsWithURLError(url foundation.NSURL) (DIUserDataParams, er
 
 func (d DIUserDataParams) EmbedWithError() (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](d.ID, objc.Sel("embedWithError:"), unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("embedWithError:"), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -136,7 +136,7 @@ func (d DIUserDataParams) EmbedWithError() (bool, error) {
 }
 func (d DIUserDataParams) RetrieveWithError() (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](d.ID, objc.Sel("retrieveWithError:"), unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("retrieveWithError:"), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)

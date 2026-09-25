@@ -4,7 +4,6 @@ package virtualization
 
 import (
 	"sync"
-	"unsafe"
 
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
@@ -47,7 +46,6 @@ func (vc VZVirtioSocketDeviceClass) Alloc() VZVirtioSocketDevice {
 //
 //   - [VZVirtioSocketDevice._configurationOptions]
 //   - [VZVirtioSocketDevice._setDelegate]
-//   - [VZVirtioSocketDevice._virtualMachineClientAuditToken]
 type VZVirtioSocketDevice struct {
 	VZSocketDevice
 }
@@ -66,7 +64,6 @@ var _ IVZVirtioSocketDevice = VZVirtioSocketDevice{}
 //
 //   - [IVZVirtioSocketDevice._configurationOptions]
 //   - [IVZVirtioSocketDevice._setDelegate]
-//   - [IVZVirtioSocketDevice._virtualMachineClientAuditToken]
 type IVZVirtioSocketDevice interface {
 	IVZSocketDevice
 
@@ -74,7 +71,6 @@ type IVZVirtioSocketDevice interface {
 
 	_configurationOptions() objectivec.IObject
 	_setDelegate(delegate objectivec.IObject)
-	_virtualMachineClientAuditToken() unsafe.Pointer
 }
 
 // Init initializes the instance.
@@ -131,22 +127,4 @@ func (v VZVirtioSocketDevice) SetDelegate(delegate objectivec.IObject) error {
 // CanSetDelegate reports whether the receiver responds to the private selector _setDelegate:.
 func (v VZVirtioSocketDevice) CanSetDelegate() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_setDelegate:"))
-}
-func (v VZVirtioSocketDevice) _virtualMachineClientAuditToken() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](v.ID, objc.Sel("_virtualMachineClientAuditToken"))
-	return rv
-}
-
-// VirtualMachineClientAuditToken is an exported wrapper for the private method _virtualMachineClientAuditToken.
-func (v VZVirtioSocketDevice) VirtualMachineClientAuditToken() (unsafe.Pointer, error) {
-	if !objc.RespondsToSelector(v.ID, objc.Sel("_virtualMachineClientAuditToken")) {
-		err := &objc.UnrecognizedSelectorError{Selector: "_virtualMachineClientAuditToken"}
-		return nil, err
-	}
-	return v._virtualMachineClientAuditToken(), nil
-}
-
-// CanVirtualMachineClientAuditToken reports whether the receiver responds to the private selector _virtualMachineClientAuditToken.
-func (v VZVirtioSocketDevice) CanVirtualMachineClientAuditToken() bool {
-	return objc.RespondsToSelector(v.ID, objc.Sel("_virtualMachineClientAuditToken"))
 }

@@ -4,7 +4,6 @@ package virtualization
 
 import (
 	"sync"
-	"unsafe"
 
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
@@ -47,7 +46,6 @@ func (vc VZMultiTouchDeviceConfigurationClass) Alloc() VZMultiTouchDeviceConfigu
 // # Methods
 //
 //   - [VZMultiTouchDeviceConfiguration._init]
-//   - [VZMultiTouchDeviceConfiguration._multiTouchDevice]
 //   - [VZMultiTouchDeviceConfiguration.AssociationIdentifier]
 //   - [VZMultiTouchDeviceConfiguration.SetAssociationIdentifier]
 //   - [VZMultiTouchDeviceConfiguration.MakeMultiTouchDeviceForVirtualMachineMultiTouchDeviceIndex]
@@ -72,7 +70,6 @@ var _ IVZMultiTouchDeviceConfiguration = VZMultiTouchDeviceConfiguration{}
 // # Methods
 //
 //   - [IVZMultiTouchDeviceConfiguration._init]
-//   - [IVZMultiTouchDeviceConfiguration._multiTouchDevice]
 //   - [IVZMultiTouchDeviceConfiguration.AssociationIdentifier]
 //   - [IVZMultiTouchDeviceConfiguration.SetAssociationIdentifier]
 //   - [IVZMultiTouchDeviceConfiguration.MakeMultiTouchDeviceForVirtualMachineMultiTouchDeviceIndex]
@@ -86,7 +83,6 @@ type IVZMultiTouchDeviceConfiguration interface {
 	// Topic: Methods
 
 	_init() objectivec.IObject
-	_multiTouchDevice() unsafe.Pointer
 	AssociationIdentifier() foundation.NSUUID
 	SetAssociationIdentifier(value foundation.NSUUID)
 	MakeMultiTouchDeviceForVirtualMachineMultiTouchDeviceIndex(machine objectivec.IObject, index uint64) objectivec.IObject
@@ -124,23 +120,6 @@ func (v VZMultiTouchDeviceConfiguration) MakeMultiTouchDeviceForVirtualMachineMu
 	return objectivec.Object{ID: rv}
 }
 
-func (v VZMultiTouchDeviceConfiguration) _multiTouchDevice() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](v.ID, objc.Sel("_multiTouchDevice"))
-	return rv
-}
-
-// CanMultiTouchDevice reports whether the receiver responds to the private selector _multiTouchDevice.
-func (v VZMultiTouchDeviceConfiguration) CanMultiTouchDevice() bool {
-	return objc.RespondsToSelector(v.ID, objc.Sel("_multiTouchDevice"))
-}
-
-// MultiTouchDevice is an exported wrapper for the private property _multiTouchDevice.
-func (v VZMultiTouchDeviceConfiguration) MultiTouchDevice() (unsafe.Pointer, error) {
-	if !objc.RespondsToSelector(v.ID, objc.Sel("_multiTouchDevice")) {
-		return nil, &objc.UnrecognizedSelectorError{Selector: "_multiTouchDevice"}
-	}
-	return v._multiTouchDevice(), nil
-}
 func (v VZMultiTouchDeviceConfiguration) AssociationIdentifier() foundation.NSUUID {
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("associationIdentifier"))
 	return foundation.NSUUIDFromID(objc.ID(rv))

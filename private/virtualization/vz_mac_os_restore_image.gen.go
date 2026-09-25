@@ -47,7 +47,7 @@ func (vc VZMacOSRestoreImageClass) Alloc() VZMacOSRestoreImage {
 // # Methods
 //
 //   - [VZMacOSRestoreImage._configurations]
-//   - [VZMacOSRestoreImage.Supported]
+//   - [VZMacOSRestoreImage.IsSupported]
 type VZMacOSRestoreImage struct {
 	objectivec.Object
 }
@@ -65,14 +65,14 @@ var _ IVZMacOSRestoreImage = VZMacOSRestoreImage{}
 // # Methods
 //
 //   - [IVZMacOSRestoreImage._configurations]
-//   - [IVZMacOSRestoreImage.Supported]
+//   - [IVZMacOSRestoreImage.IsSupported]
 type IVZMacOSRestoreImage interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
 	_configurations() foundation.INSArray
-	Supported() bool
+	IsSupported() bool
 }
 
 // Init initializes the instance.
@@ -188,8 +188,8 @@ func (v VZMacOSRestoreImage) Configurations() (foundation.INSArray, error) {
 	}
 	return v._configurations(), nil
 }
-func (v VZMacOSRestoreImage) Supported() bool {
-	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("supported"))
+func (v VZMacOSRestoreImage) IsSupported() bool {
+	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("isSupported"))
 	return rv
 }
 

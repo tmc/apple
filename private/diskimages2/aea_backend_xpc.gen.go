@@ -46,7 +46,6 @@ func (ac AEABackendXPCClass) Alloc() AEABackendXPC {
 // # Methods
 //
 //   - [AEABackendXPC.BaseBackendXPC]
-//   - [AEABackendXPC.Key]
 //   - [AEABackendXPC.InitWithBackendKey]
 type AEABackendXPC struct {
 	BackendXPC
@@ -65,7 +64,6 @@ var _ IAEABackendXPC = AEABackendXPC{}
 // # Methods
 //
 //   - [IAEABackendXPC.BaseBackendXPC]
-//   - [IAEABackendXPC.Key]
 //   - [IAEABackendXPC.InitWithBackendKey]
 type IAEABackendXPC interface {
 	IBackendXPC
@@ -73,7 +71,6 @@ type IAEABackendXPC interface {
 	// Topic: Methods
 
 	BaseBackendXPC() IBackendXPC
-	Key() unsafe.Pointer
 	InitWithBackendKey(backend objectivec.IObject, key unsafe.Pointer) AEABackendXPC
 }
 
@@ -116,8 +113,4 @@ func (a AEABackendXPC) InitWithBackendKey(backend objectivec.IObject, key unsafe
 func (a AEABackendXPC) BaseBackendXPC() IBackendXPC {
 	rv := objc.SendIfResponds[objc.ID](a.ID, objc.Sel("baseBackendXPC"))
 	return BackendXPCFromID(objc.ID(rv))
-}
-func (a AEABackendXPC) Key() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](a.ID, objc.Sel("key"))
-	return rv
 }

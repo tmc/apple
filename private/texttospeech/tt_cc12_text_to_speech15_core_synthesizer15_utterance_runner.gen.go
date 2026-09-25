@@ -59,21 +59,8 @@ type IUtteranceRunner interface {
 	objectivec.IObject
 }
 
-// Init initializes the instance.
-func (u UtteranceRunner) Init() UtteranceRunner {
-	rv := objc.SendIfResponds[UtteranceRunner](u.ID, objc.Sel("init"))
-	return rv
-}
-
 // Autorelease adds the receiver to the current autorelease pool.
 func (u UtteranceRunner) Autorelease() UtteranceRunner {
 	rv := objc.SendIfResponds[UtteranceRunner](u.ID, objc.Sel("autorelease"))
-	return rv
-}
-
-// NewUtteranceRunner creates a new UtteranceRunner instance.
-func NewUtteranceRunner() UtteranceRunner {
-	class := getUtteranceRunnerClass()
-	rv := objc.SendIfResponds[UtteranceRunner](objc.ID(class.class), objc.Sel("new"))
 	return rv
 }

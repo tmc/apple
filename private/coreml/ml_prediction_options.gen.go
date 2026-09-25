@@ -229,7 +229,7 @@ func (m MLPredictionOptions) EncodeWithCoder(coder foundation.INSCoder) {
 }
 func (m MLPredictionOptions) ValidateExpectationsWithDirectlyBoundInputsOutputsError(inputs objectivec.IObject, outputs objectivec.IObject) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](m.ID, objc.Sel("validateExpectationsWithDirectlyBoundInputs:outputs:error:"), inputs, outputs, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("validateExpectationsWithDirectlyBoundInputs:outputs:error:"), inputs, outputs, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)

@@ -57,7 +57,7 @@ func (mc MLFeatureDescriptionClass) Alloc() MLFeatureDescription {
 //   - [MLFeatureDescription.ValueConstraints]
 //   - [MLFeatureDescription.SetValueConstraints]
 //   - [MLFeatureDescription.InitWithNameTypeOptionalContraints]
-//   - [MLFeatureDescription.Optional]
+//   - [MLFeatureDescription.IsOptional]
 type MLFeatureDescription struct {
 	objectivec.Object
 }
@@ -84,7 +84,7 @@ var _ IMLFeatureDescription = MLFeatureDescription{}
 //   - [IMLFeatureDescription.ValueConstraints]
 //   - [IMLFeatureDescription.SetValueConstraints]
 //   - [IMLFeatureDescription.InitWithNameTypeOptionalContraints]
-//   - [IMLFeatureDescription.Optional]
+//   - [IMLFeatureDescription.IsOptional]
 type IMLFeatureDescription interface {
 	objectivec.IObject
 
@@ -100,7 +100,7 @@ type IMLFeatureDescription interface {
 	ValueConstraints() foundation.INSDictionary
 	SetValueConstraints(value foundation.INSDictionary)
 	InitWithNameTypeOptionalContraints(name objectivec.IObject, type_ int64, optional bool, contraints objectivec.IObject) MLFeatureDescription
-	Optional() bool
+	IsOptional() bool
 }
 
 // Init initializes the instance.
@@ -138,7 +138,7 @@ func (m MLFeatureDescription) DebugQuickLookObject() objectivec.IObject {
 }
 func (m MLFeatureDescription) IsAllowedValueError(value objectivec.IObject) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](m.ID, objc.Sel("isAllowedValue:error:"), value, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("isAllowedValue:error:"), value, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -175,8 +175,8 @@ func (m MLFeatureDescription) MultiArrayConstraintCached() IMLMultiArrayConstrai
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("multiArrayConstraintCached"))
 	return MLMultiArrayConstraintFromID(objc.ID(rv))
 }
-func (m MLFeatureDescription) Optional() bool {
-	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("optional"))
+func (m MLFeatureDescription) IsOptional() bool {
+	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("isOptional"))
 	return rv
 }
 func (m MLFeatureDescription) SequenceConstraintCached() IMLSequenceConstraint {

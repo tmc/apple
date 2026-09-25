@@ -50,7 +50,7 @@ func (ac AVAudioPlayerNodeClass) Alloc() AVAudioPlayerNode {
 //   - [AVAudioPlayerNode.DebugDescription]
 //   - [AVAudioPlayerNode.Description]
 //   - [AVAudioPlayerNode.Hash]
-//   - [AVAudioPlayerNode.Playing]
+//   - [AVAudioPlayerNode.IsPlaying]
 //   - [AVAudioPlayerNode.Superclass]
 type AVAudioPlayerNode struct {
 	AVAudioNode
@@ -72,7 +72,7 @@ var _ IAVAudioPlayerNode = AVAudioPlayerNode{}
 //   - [IAVAudioPlayerNode.DebugDescription]
 //   - [IAVAudioPlayerNode.Description]
 //   - [IAVAudioPlayerNode.Hash]
-//   - [IAVAudioPlayerNode.Playing]
+//   - [IAVAudioPlayerNode.IsPlaying]
 //   - [IAVAudioPlayerNode.Superclass]
 type IAVAudioPlayerNode interface {
 	IAVAudioNode
@@ -83,7 +83,7 @@ type IAVAudioPlayerNode interface {
 	DebugDescription() string
 	Description() string
 	Hash() uint64
-	Playing() bool
+	IsPlaying() bool
 	Superclass() objc.Class
 }
 
@@ -129,8 +129,8 @@ func (a AVAudioPlayerNode) Hash() uint64 {
 	rv := objc.SendIfResponds[uint64](a.ID, objc.Sel("hash"))
 	return rv
 }
-func (a AVAudioPlayerNode) Playing() bool {
-	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("playing"))
+func (a AVAudioPlayerNode) IsPlaying() bool {
+	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("isPlaying"))
 	return rv
 }
 func (a AVAudioPlayerNode) Superclass() objc.Class {

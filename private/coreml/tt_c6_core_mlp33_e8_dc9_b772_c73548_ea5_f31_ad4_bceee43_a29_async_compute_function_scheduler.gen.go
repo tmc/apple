@@ -59,21 +59,8 @@ type IEA5F31AD4BCEEE43A29AsyncComputeFunctionScheduler interface {
 	objectivec.IObject
 }
 
-// Init initializes the instance.
-func (e EA5F31AD4BCEEE43A29AsyncComputeFunctionScheduler) Init() EA5F31AD4BCEEE43A29AsyncComputeFunctionScheduler {
-	rv := objc.SendIfResponds[EA5F31AD4BCEEE43A29AsyncComputeFunctionScheduler](e.ID, objc.Sel("init"))
-	return rv
-}
-
 // Autorelease adds the receiver to the current autorelease pool.
 func (e EA5F31AD4BCEEE43A29AsyncComputeFunctionScheduler) Autorelease() EA5F31AD4BCEEE43A29AsyncComputeFunctionScheduler {
 	rv := objc.SendIfResponds[EA5F31AD4BCEEE43A29AsyncComputeFunctionScheduler](e.ID, objc.Sel("autorelease"))
-	return rv
-}
-
-// NewEA5F31AD4BCEEE43A29AsyncComputeFunctionScheduler creates a new EA5F31AD4BCEEE43A29AsyncComputeFunctionScheduler instance.
-func NewEA5F31AD4BCEEE43A29AsyncComputeFunctionScheduler() EA5F31AD4BCEEE43A29AsyncComputeFunctionScheduler {
-	class := getEA5F31AD4BCEEE43A29AsyncComputeFunctionSchedulerClass()
-	rv := objc.SendIfResponds[EA5F31AD4BCEEE43A29AsyncComputeFunctionScheduler](objc.ID(class.class), objc.Sel("new"))
 	return rv
 }

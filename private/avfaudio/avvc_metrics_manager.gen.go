@@ -130,8 +130,8 @@ type IAVVCMetricsManager interface {
 	// Topic: Methods
 
 	_disposeADAM() int32
-	AdamAnalyzeBufferNumFramesTimeStampShouldAnalyze(buffer coreaudiotypes.AudioBufferList, frames uint32, stamp coreaudiotypes.AudioTimeStamp, analyze bool) int32
-	AudioIssueDetectorAnalyzeBufferNumFramesTimeStampShouldAnalyze(buffer coreaudiotypes.AudioBufferList, frames uint32, stamp coreaudiotypes.AudioTimeStamp, analyze bool) int32
+	AdamAnalyzeBufferNumFramesTimeStampShouldAnalyze(buffer coreaudiotypes.AudioBufferList, frames uint32, stamp *coreaudiotypes.AudioTimeStamp, analyze bool) int32
+	AudioIssueDetectorAnalyzeBufferNumFramesTimeStampShouldAnalyze(buffer coreaudiotypes.AudioBufferList, frames uint32, stamp *coreaudiotypes.AudioTimeStamp, analyze bool) int32
 	AvvcProfilingInfoDictionary() foundation.INSDictionary
 	SetAvvcProfilingInfoDictionary(value foundation.INSDictionary)
 	CallToStartRecordHostTime() uint64
@@ -184,11 +184,11 @@ func (a AVVCMetricsManager) _disposeADAM() int32 {
 	rv := objc.SendIfResponds[int32](a.ID, objc.Sel("_disposeADAM"))
 	return rv
 }
-func (a AVVCMetricsManager) AdamAnalyzeBufferNumFramesTimeStampShouldAnalyze(buffer coreaudiotypes.AudioBufferList, frames uint32, stamp coreaudiotypes.AudioTimeStamp, analyze bool) int32 {
+func (a AVVCMetricsManager) AdamAnalyzeBufferNumFramesTimeStampShouldAnalyze(buffer coreaudiotypes.AudioBufferList, frames uint32, stamp *coreaudiotypes.AudioTimeStamp, analyze bool) int32 {
 	rv := objc.SendIfResponds[int32](a.ID, objc.Sel("adamAnalyzeBuffer:numFrames:timeStamp:shouldAnalyze:"), buffer, frames, stamp, analyze)
 	return rv
 }
-func (a AVVCMetricsManager) AudioIssueDetectorAnalyzeBufferNumFramesTimeStampShouldAnalyze(buffer coreaudiotypes.AudioBufferList, frames uint32, stamp coreaudiotypes.AudioTimeStamp, analyze bool) int32 {
+func (a AVVCMetricsManager) AudioIssueDetectorAnalyzeBufferNumFramesTimeStampShouldAnalyze(buffer coreaudiotypes.AudioBufferList, frames uint32, stamp *coreaudiotypes.AudioTimeStamp, analyze bool) int32 {
 	rv := objc.SendIfResponds[int32](a.ID, objc.Sel("audioIssueDetectorAnalyzeBuffer:numFrames:timeStamp:shouldAnalyze:"), buffer, frames, stamp, analyze)
 	return rv
 }

@@ -46,10 +46,9 @@ func (sc SLSecureCursorAssertionClass) Alloc() SLSecureCursorAssertion {
 // # Methods
 //
 //   - [SLSecureCursorAssertion.Invalidate]
-//   - [SLSecureCursorAssertion.IsValid]
 //   - [SLSecureCursorAssertion.Uuid]
 //   - [SLSecureCursorAssertion.SetUuid]
-//   - [SLSecureCursorAssertion.Valid]
+//   - [SLSecureCursorAssertion.IsValid]
 type SLSecureCursorAssertion struct {
 	objectivec.Object
 }
@@ -67,20 +66,18 @@ var _ ISLSecureCursorAssertion = SLSecureCursorAssertion{}
 // # Methods
 //
 //   - [ISLSecureCursorAssertion.Invalidate]
-//   - [ISLSecureCursorAssertion.IsValid]
 //   - [ISLSecureCursorAssertion.Uuid]
 //   - [ISLSecureCursorAssertion.SetUuid]
-//   - [ISLSecureCursorAssertion.Valid]
+//   - [ISLSecureCursorAssertion.IsValid]
 type ISLSecureCursorAssertion interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
 	Invalidate()
-	IsValid() bool
 	Uuid() foundation.NSUUID
 	SetUuid(value foundation.NSUUID)
-	Valid() bool
+	IsValid() bool
 }
 
 // Init initializes the instance.
@@ -105,10 +102,6 @@ func NewSLSecureCursorAssertion() SLSecureCursorAssertion {
 func (s SLSecureCursorAssertion) Invalidate() {
 	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("invalidate"))
 }
-func (s SLSecureCursorAssertion) IsValid() bool {
-	rv := objc.SendIfResponds[bool](s.ID, objc.Sel("isValid"))
-	return rv
-}
 
 func (_SLSecureCursorAssertionClass SLSecureCursorAssertionClass) Assertion() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_SLSecureCursorAssertionClass.class), objc.Sel("assertion"))
@@ -125,7 +118,7 @@ func (s SLSecureCursorAssertion) Uuid() foundation.NSUUID {
 func (s SLSecureCursorAssertion) SetUuid(value foundation.NSUUID) {
 	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setUuid:"), value)
 }
-func (s SLSecureCursorAssertion) Valid() bool {
-	rv := objc.SendIfResponds[bool](s.ID, objc.Sel("valid"))
+func (s SLSecureCursorAssertion) IsValid() bool {
+	rv := objc.SendIfResponds[bool](s.ID, objc.Sel("isValid"))
 	return rv
 }

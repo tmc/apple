@@ -274,7 +274,7 @@ func (a AAS3DownloadSession) StreamBase() unsafe.Pointer {
 	return rv
 }
 func (a AAS3DownloadSession) Url() foundation.NSURL {
-	rv := objc.SendIfResponds[objc.ID](a.ID, objc.Sel("URL"))
+	rv := objc.SendIfResponds[objc.ID](a.ID, objc.Sel("url"))
 	return foundation.NSURLFromID(objc.ID(rv))
 }
 func (a AAS3DownloadSession) UrlSession() foundation.URLSession {

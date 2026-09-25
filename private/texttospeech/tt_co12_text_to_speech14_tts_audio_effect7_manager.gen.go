@@ -59,21 +59,8 @@ type IManager interface {
 	objectivec.IObject
 }
 
-// Init initializes the instance.
-func (m Manager) Init() Manager {
-	rv := objc.SendIfResponds[Manager](m.ID, objc.Sel("init"))
-	return rv
-}
-
 // Autorelease adds the receiver to the current autorelease pool.
 func (m Manager) Autorelease() Manager {
 	rv := objc.SendIfResponds[Manager](m.ID, objc.Sel("autorelease"))
-	return rv
-}
-
-// NewManager creates a new Manager instance.
-func NewManager() Manager {
-	class := getManagerClass()
-	rv := objc.SendIfResponds[Manager](objc.ID(class.class), objc.Sel("new"))
 	return rv
 }

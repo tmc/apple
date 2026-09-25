@@ -59,21 +59,8 @@ type ITTSTaskRunnerStore interface {
 	objectivec.IObject
 }
 
-// Init initializes the instance.
-func (t TTSTaskRunnerStore) Init() TTSTaskRunnerStore {
-	rv := objc.SendIfResponds[TTSTaskRunnerStore](t.ID, objc.Sel("init"))
-	return rv
-}
-
 // Autorelease adds the receiver to the current autorelease pool.
 func (t TTSTaskRunnerStore) Autorelease() TTSTaskRunnerStore {
 	rv := objc.SendIfResponds[TTSTaskRunnerStore](t.ID, objc.Sel("autorelease"))
-	return rv
-}
-
-// NewTTSTaskRunnerStore creates a new TTSTaskRunnerStore instance.
-func NewTTSTaskRunnerStore() TTSTaskRunnerStore {
-	class := getTTSTaskRunnerStoreClass()
-	rv := objc.SendIfResponds[TTSTaskRunnerStore](objc.ID(class.class), objc.Sel("new"))
 	return rv
 }

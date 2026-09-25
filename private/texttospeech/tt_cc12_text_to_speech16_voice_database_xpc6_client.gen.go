@@ -59,21 +59,8 @@ type IClient interface {
 	objectivec.IObject
 }
 
-// Init initializes the instance.
-func (c Client) Init() Client {
-	rv := objc.SendIfResponds[Client](c.ID, objc.Sel("init"))
-	return rv
-}
-
 // Autorelease adds the receiver to the current autorelease pool.
 func (c Client) Autorelease() Client {
 	rv := objc.SendIfResponds[Client](c.ID, objc.Sel("autorelease"))
-	return rv
-}
-
-// NewClient creates a new Client instance.
-func NewClient() Client {
-	class := getClientClass()
-	rv := objc.SendIfResponds[Client](objc.ID(class.class), objc.Sel("new"))
 	return rv
 }

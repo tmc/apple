@@ -4,7 +4,6 @@ package virtualization
 
 import (
 	"sync"
-	"unsafe"
 
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
@@ -45,7 +44,6 @@ func (vc VZCustomVirtioDeviceProviderClass) Alloc() VZCustomVirtioDeviceProvider
 
 // # Methods
 //
-//   - [VZCustomVirtioDeviceProvider._connectionIdentifier]
 //   - [VZCustomVirtioDeviceProvider._init]
 type VZCustomVirtioDeviceProvider struct {
 	objectivec.Object
@@ -63,14 +61,12 @@ var _ IVZCustomVirtioDeviceProvider = VZCustomVirtioDeviceProvider{}
 //
 // # Methods
 //
-//   - [IVZCustomVirtioDeviceProvider._connectionIdentifier]
 //   - [IVZCustomVirtioDeviceProvider._init]
 type IVZCustomVirtioDeviceProvider interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
-	_connectionIdentifier() unsafe.Pointer
 	_init() objectivec.IObject
 }
 
@@ -96,22 +92,4 @@ func NewVZCustomVirtioDeviceProvider() VZCustomVirtioDeviceProvider {
 func (v VZCustomVirtioDeviceProvider) _init() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_init"))
 	return objectivec.Object{ID: rv}
-}
-
-func (v VZCustomVirtioDeviceProvider) _connectionIdentifier() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](v.ID, objc.Sel("_connectionIdentifier"))
-	return rv
-}
-
-// CanConnectionIdentifier reports whether the receiver responds to the private selector _connectionIdentifier.
-func (v VZCustomVirtioDeviceProvider) CanConnectionIdentifier() bool {
-	return objc.RespondsToSelector(v.ID, objc.Sel("_connectionIdentifier"))
-}
-
-// ConnectionIdentifier is an exported wrapper for the private property _connectionIdentifier.
-func (v VZCustomVirtioDeviceProvider) ConnectionIdentifier() (unsafe.Pointer, error) {
-	if !objc.RespondsToSelector(v.ID, objc.Sel("_connectionIdentifier")) {
-		return nil, &objc.UnrecognizedSelectorError{Selector: "_connectionIdentifier"}
-	}
-	return v._connectionIdentifier(), nil
 }

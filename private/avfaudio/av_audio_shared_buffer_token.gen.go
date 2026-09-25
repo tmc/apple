@@ -4,7 +4,6 @@ package avfaudio
 
 import (
 	"sync"
-	"unsafe"
 
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/iosurface"
@@ -48,7 +47,6 @@ func (ac AVAudioSharedBufferTokenClass) Alloc() AVAudioSharedBufferToken {
 // # Methods
 //
 //   - [AVAudioSharedBufferToken.EncodeWithCoder]
-//   - [AVAudioSharedBufferToken.Surface]
 //   - [AVAudioSharedBufferToken.SurfaceXPCType]
 //   - [AVAudioSharedBufferToken.TaskToken]
 //   - [AVAudioSharedBufferToken.TaskTokenXPCType]
@@ -71,7 +69,6 @@ var _ IAVAudioSharedBufferToken = AVAudioSharedBufferToken{}
 // # Methods
 //
 //   - [IAVAudioSharedBufferToken.EncodeWithCoder]
-//   - [IAVAudioSharedBufferToken.Surface]
 //   - [IAVAudioSharedBufferToken.SurfaceXPCType]
 //   - [IAVAudioSharedBufferToken.TaskToken]
 //   - [IAVAudioSharedBufferToken.TaskTokenXPCType]
@@ -83,7 +80,6 @@ type IAVAudioSharedBufferToken interface {
 	// Topic: Methods
 
 	EncodeWithCoder(coder foundation.INSCoder)
-	Surface() unsafe.Pointer
 	SurfaceXPCType() XPCTypeSRef
 	TaskToken() uint32
 	TaskTokenXPCType() XPCTypeSRef
@@ -124,10 +120,6 @@ func NewAVAudioSharedBufferTokenWithSurfaceTaskToken(surface iosurface.IOSurface
 
 func (a AVAudioSharedBufferToken) EncodeWithCoder(coder foundation.INSCoder) {
 	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("encodeWithCoder:"), coder)
-}
-func (a AVAudioSharedBufferToken) Surface() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](a.ID, objc.Sel("surface"))
-	return rv
 }
 func (a AVAudioSharedBufferToken) SurfaceXPCType() XPCTypeSRef {
 	rv := objc.SendIfResponds[objc.ID](a.ID, objc.Sel("surfaceXPCType"))

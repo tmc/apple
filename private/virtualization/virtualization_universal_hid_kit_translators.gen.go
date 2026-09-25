@@ -59,21 +59,8 @@ type IVirtualizationUniversalHIDKitTranslators interface {
 	objectivec.IObject
 }
 
-// Init initializes the instance.
-func (v VirtualizationUniversalHIDKitTranslators) Init() VirtualizationUniversalHIDKitTranslators {
-	rv := objc.SendIfResponds[VirtualizationUniversalHIDKitTranslators](v.ID, objc.Sel("init"))
-	return rv
-}
-
 // Autorelease adds the receiver to the current autorelease pool.
 func (v VirtualizationUniversalHIDKitTranslators) Autorelease() VirtualizationUniversalHIDKitTranslators {
 	rv := objc.SendIfResponds[VirtualizationUniversalHIDKitTranslators](v.ID, objc.Sel("autorelease"))
-	return rv
-}
-
-// NewVirtualizationUniversalHIDKitTranslators creates a new VirtualizationUniversalHIDKitTranslators instance.
-func NewVirtualizationUniversalHIDKitTranslators() VirtualizationUniversalHIDKitTranslators {
-	class := getVirtualizationUniversalHIDKitTranslatorsClass()
-	rv := objc.SendIfResponds[VirtualizationUniversalHIDKitTranslators](objc.ID(class.class), objc.Sel("new"))
 	return rv
 }

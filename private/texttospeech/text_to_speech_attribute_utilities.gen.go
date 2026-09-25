@@ -59,21 +59,8 @@ type ITextToSpeechAttributeUtilities interface {
 	objectivec.IObject
 }
 
-// Init initializes the instance.
-func (t TextToSpeechAttributeUtilities) Init() TextToSpeechAttributeUtilities {
-	rv := objc.SendIfResponds[TextToSpeechAttributeUtilities](t.ID, objc.Sel("init"))
-	return rv
-}
-
 // Autorelease adds the receiver to the current autorelease pool.
 func (t TextToSpeechAttributeUtilities) Autorelease() TextToSpeechAttributeUtilities {
 	rv := objc.SendIfResponds[TextToSpeechAttributeUtilities](t.ID, objc.Sel("autorelease"))
-	return rv
-}
-
-// NewTextToSpeechAttributeUtilities creates a new TextToSpeechAttributeUtilities instance.
-func NewTextToSpeechAttributeUtilities() TextToSpeechAttributeUtilities {
-	class := getTextToSpeechAttributeUtilitiesClass()
-	rv := objc.SendIfResponds[TextToSpeechAttributeUtilities](objc.ID(class.class), objc.Sel("new"))
 	return rv
 }

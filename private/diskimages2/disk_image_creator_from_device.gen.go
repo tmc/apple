@@ -125,7 +125,7 @@ func NewDiskImageCreatorFromDeviceWithURLError(url foundation.NSURL) (DiskImageC
 
 func (d DiskImageCreatorFromDevice) CreateImageWithSrcDeviceError(device objectivec.IObject) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](d.ID, objc.Sel("createImageWithSrcDevice:error:"), device, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("createImageWithSrcDevice:error:"), device, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -138,7 +138,7 @@ func (d DiskImageCreatorFromDevice) CreateImageWithSrcDeviceError(device objecti
 }
 func (d DiskImageCreatorFromDevice) InitWithURLError(url foundation.NSURL) (DiskImageCreatorFromDevice, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](d.ID, objc.Sel("initWithURL:error:"), url, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("initWithURL:error:"), url, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return DiskImageCreatorFromDevice{}, foundation.NSErrorFrom(errorPtr)

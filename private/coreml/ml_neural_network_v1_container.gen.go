@@ -100,7 +100,7 @@ func NewMLNeuralNetworkV1ContainerWithFilePathInputLayerNamesOutputLayerNamesPar
 
 func (_MLNeuralNetworkV1ContainerClass MLNeuralNetworkV1ContainerClass) ReaderFromArchiveError(archive unsafe.Pointer) (objectivec.IObject, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](objc.ID(_MLNeuralNetworkV1ContainerClass.class), objc.Sel("readerFromArchive:error:"), archive, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](objc.ID(_MLNeuralNetworkV1ContainerClass.class), objc.Sel("readerFromArchive:error:"), archive, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)

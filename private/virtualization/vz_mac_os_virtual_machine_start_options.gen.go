@@ -185,7 +185,7 @@ func (v VZMacOSVirtualMachineStartOptions) ForceDFU() (bool, error) {
 	return v._forceDFU(), nil
 }
 func (v VZMacOSVirtualMachineStartOptions) Set_forceDFU(value bool) {
-	objc.SendIfResponds[struct{}](v.ID, objc.Sel("set_forceDFU:"), value)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setForceDFU:"), value)
 }
 func (v VZMacOSVirtualMachineStartOptions) _stopInIBootStage1() bool {
 	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("_stopInIBootStage1"))
@@ -205,7 +205,7 @@ func (v VZMacOSVirtualMachineStartOptions) StopInIBootStage1() (bool, error) {
 	return v._stopInIBootStage1(), nil
 }
 func (v VZMacOSVirtualMachineStartOptions) Set_stopInIBootStage1(value bool) {
-	objc.SendIfResponds[struct{}](v.ID, objc.Sel("set_stopInIBootStage1:"), value)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setStopInIBootStage1:"), value)
 }
 func (v VZMacOSVirtualMachineStartOptions) _stopInIBootStage2() bool {
 	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("_stopInIBootStage2"))
@@ -225,5 +225,5 @@ func (v VZMacOSVirtualMachineStartOptions) StopInIBootStage2() (bool, error) {
 	return v._stopInIBootStage2(), nil
 }
 func (v VZMacOSVirtualMachineStartOptions) Set_stopInIBootStage2(value bool) {
-	objc.SendIfResponds[struct{}](v.ID, objc.Sel("set_stopInIBootStage2:"), value)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setStopInIBootStage2:"), value)
 }

@@ -141,7 +141,7 @@ func NewDiskImageCreatorFromFolderWithURLError(url foundation.NSURL) (DiskImageC
 
 func (d DiskImageCreatorFromFolder) CompactAndEjectWithCreateParamsError(params objectivec.IObject) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](d.ID, objc.Sel("compactAndEjectWithCreateParams:error:"), params, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("compactAndEjectWithCreateParams:error:"), params, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -159,7 +159,7 @@ func (d DiskImageCreatorFromFolder) CreateImageWithSrcFolderCompletionBlock(fold
 }
 func (d DiskImageCreatorFromFolder) CreateImageWithSrcFolderProgressCreateParamsConvertParamsError(folder objectivec.IObject, progress objectivec.IObject, params objectivec.IObject, params2 []objectivec.IObject) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](d.ID, objc.Sel("createImageWithSrcFolder:progress:createParams:convertParams:error:"), folder, progress, params, objectivec.IObjectSliceToNSArray(params2), unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("createImageWithSrcFolder:progress:createParams:convertParams:error:"), folder, progress, params, objectivec.IObjectSliceToNSArray(params2), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -172,7 +172,7 @@ func (d DiskImageCreatorFromFolder) CreateImageWithSrcFolderProgressCreateParams
 }
 func (d DiskImageCreatorFromFolder) ResizeDataPartitionWithError() (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](d.ID, objc.Sel("resizeDataPartitionWithError:"), unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("resizeDataPartitionWithError:"), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -188,7 +188,7 @@ func (d DiskImageCreatorFromFolder) UpdateNumBlocksWithFolderSizeNumFiles(size u
 }
 func (d DiskImageCreatorFromFolder) UpdatePartitionMapWithError() (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](d.ID, objc.Sel("updatePartitionMapWithError:"), unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("updatePartitionMapWithError:"), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -201,7 +201,7 @@ func (d DiskImageCreatorFromFolder) UpdatePartitionMapWithError() (bool, error) 
 }
 func (d DiskImageCreatorFromFolder) InitWithURLError(url foundation.NSURL) (DiskImageCreatorFromFolder, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](d.ID, objc.Sel("initWithURL:error:"), url, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("initWithURL:error:"), url, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return DiskImageCreatorFromFolder{}, foundation.NSErrorFrom(errorPtr)
@@ -213,7 +213,7 @@ func (d DiskImageCreatorFromFolder) InitWithURLError(url foundation.NSURL) (Disk
 func (_DiskImageCreatorFromFolderClass DiskImageCreatorFromFolderClass) AllowParallelModeWithURLOutModeError(url foundation.NSURL) (bool, error) {
 	var mode bool
 	var errorPtr objc.ID
-	rv := objc.Send[bool](objc.ID(_DiskImageCreatorFromFolderClass.class), objc.Sel("allowParallelModeWithURL:outMode:error:"), url, unsafe.Pointer(&mode), unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](objc.ID(_DiskImageCreatorFromFolderClass.class), objc.Sel("allowParallelModeWithURL:outMode:error:"), url, unsafe.Pointer(&mode), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)

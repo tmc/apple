@@ -142,7 +142,7 @@ func NewVZWrappingKeyWithPasswordError(password objectivec.IObject) (VZWrappingK
 
 func (v VZWrappingKey) InitWithAESKeyError(aESKey objectivec.IObject) (VZWrappingKey, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](v.ID, objc.Sel("initWithAESKey:error:"), aESKey, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("initWithAESKey:error:"), aESKey, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return *new(VZWrappingKey), foundation.NSErrorFrom(errorPtr)
@@ -152,7 +152,7 @@ func (v VZWrappingKey) InitWithAESKeyError(aESKey objectivec.IObject) (VZWrappin
 }
 func (v VZWrappingKey) InitWithAsymmetricKeyError(key security.SecKeyRef) (VZWrappingKey, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](v.ID, objc.Sel("initWithAsymmetricKey:error:"), key, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("initWithAsymmetricKey:error:"), key, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return *new(VZWrappingKey), foundation.NSErrorFrom(errorPtr)
@@ -162,7 +162,7 @@ func (v VZWrappingKey) InitWithAsymmetricKeyError(key security.SecKeyRef) (VZWra
 }
 func (v VZWrappingKey) InitWithPasswordError(password objectivec.IObject) (VZWrappingKey, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](v.ID, objc.Sel("initWithPassword:error:"), password, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("initWithPassword:error:"), password, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return *new(VZWrappingKey), foundation.NSErrorFrom(errorPtr)

@@ -142,7 +142,7 @@ func (m MLNeuralNetworkBasicTensorDataStore) TensorDataForOffsetExpectedLength(o
 }
 func (m MLNeuralNetworkBasicTensorDataStore) WriteToFileError(file objectivec.IObject) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](m.ID, objc.Sel("writeToFile:error:"), file, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("writeToFile:error:"), file, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -155,7 +155,7 @@ func (m MLNeuralNetworkBasicTensorDataStore) WriteToFileError(file objectivec.IO
 }
 func (m MLNeuralNetworkBasicTensorDataStore) InitWithContentsOfFileError(file objectivec.IObject) (MLNeuralNetworkBasicTensorDataStore, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](m.ID, objc.Sel("initWithContentsOfFile:error:"), file, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("initWithContentsOfFile:error:"), file, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return *new(MLNeuralNetworkBasicTensorDataStore), foundation.NSErrorFrom(errorPtr)

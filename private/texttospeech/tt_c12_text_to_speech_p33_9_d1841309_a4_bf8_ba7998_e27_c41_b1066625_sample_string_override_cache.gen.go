@@ -59,21 +59,8 @@ type ISampleStringOverrideCache interface {
 	objectivec.IObject
 }
 
-// Init initializes the instance.
-func (s SampleStringOverrideCache) Init() SampleStringOverrideCache {
-	rv := objc.SendIfResponds[SampleStringOverrideCache](s.ID, objc.Sel("init"))
-	return rv
-}
-
 // Autorelease adds the receiver to the current autorelease pool.
 func (s SampleStringOverrideCache) Autorelease() SampleStringOverrideCache {
 	rv := objc.SendIfResponds[SampleStringOverrideCache](s.ID, objc.Sel("autorelease"))
-	return rv
-}
-
-// NewSampleStringOverrideCache creates a new SampleStringOverrideCache instance.
-func NewSampleStringOverrideCache() SampleStringOverrideCache {
-	class := getSampleStringOverrideCacheClass()
-	rv := objc.SendIfResponds[SampleStringOverrideCache](objc.ID(class.class), objc.Sel("new"))
 	return rv
 }

@@ -59,21 +59,8 @@ type ISkyLightPKGSystemStatusIndicatorsDisplayItemGenerator interface {
 	objectivec.IObject
 }
 
-// Init initializes the instance.
-func (s SkyLightPKGSystemStatusIndicatorsDisplayItemGenerator) Init() SkyLightPKGSystemStatusIndicatorsDisplayItemGenerator {
-	rv := objc.SendIfResponds[SkyLightPKGSystemStatusIndicatorsDisplayItemGenerator](s.ID, objc.Sel("init"))
-	return rv
-}
-
 // Autorelease adds the receiver to the current autorelease pool.
 func (s SkyLightPKGSystemStatusIndicatorsDisplayItemGenerator) Autorelease() SkyLightPKGSystemStatusIndicatorsDisplayItemGenerator {
 	rv := objc.SendIfResponds[SkyLightPKGSystemStatusIndicatorsDisplayItemGenerator](s.ID, objc.Sel("autorelease"))
-	return rv
-}
-
-// NewSkyLightPKGSystemStatusIndicatorsDisplayItemGenerator creates a new SkyLightPKGSystemStatusIndicatorsDisplayItemGenerator instance.
-func NewSkyLightPKGSystemStatusIndicatorsDisplayItemGenerator() SkyLightPKGSystemStatusIndicatorsDisplayItemGenerator {
-	class := getSkyLightPKGSystemStatusIndicatorsDisplayItemGeneratorClass()
-	rv := objc.SendIfResponds[SkyLightPKGSystemStatusIndicatorsDisplayItemGenerator](objc.ID(class.class), objc.Sel("new"))
 	return rv
 }

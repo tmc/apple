@@ -59,21 +59,8 @@ type ICoreMLMLTensorStorageView interface {
 	objectivec.IObject
 }
 
-// Init initializes the instance.
-func (c CoreMLMLTensorStorageView) Init() CoreMLMLTensorStorageView {
-	rv := objc.SendIfResponds[CoreMLMLTensorStorageView](c.ID, objc.Sel("init"))
-	return rv
-}
-
 // Autorelease adds the receiver to the current autorelease pool.
 func (c CoreMLMLTensorStorageView) Autorelease() CoreMLMLTensorStorageView {
 	rv := objc.SendIfResponds[CoreMLMLTensorStorageView](c.ID, objc.Sel("autorelease"))
-	return rv
-}
-
-// NewCoreMLMLTensorStorageView creates a new CoreMLMLTensorStorageView instance.
-func NewCoreMLMLTensorStorageView() CoreMLMLTensorStorageView {
-	class := getCoreMLMLTensorStorageViewClass()
-	rv := objc.SendIfResponds[CoreMLMLTensorStorageView](objc.ID(class.class), objc.Sel("new"))
 	return rv
 }

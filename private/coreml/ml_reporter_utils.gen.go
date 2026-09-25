@@ -83,7 +83,7 @@ func NewMLReporterUtils() MLReporterUtils {
 
 func (_MLReporterUtilsClass MLReporterUtilsClass) ArchiveModelDetailsWithNameToArchiveError(details unsafe.Pointer, name unsafe.Pointer, archive unsafe.Pointer) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](objc.ID(_MLReporterUtilsClass.class), objc.Sel("archiveModelDetails:withName:toArchive:error:"), details, name, archive, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](objc.ID(_MLReporterUtilsClass.class), objc.Sel("archiveModelDetails:withName:toArchive:error:"), details, name, archive, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -96,7 +96,7 @@ func (_MLReporterUtilsClass MLReporterUtilsClass) ArchiveModelDetailsWithNameToA
 }
 func (_MLReporterUtilsClass MLReporterUtilsClass) HashFileAtError(at objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](objc.ID(_MLReporterUtilsClass.class), objc.Sel("hashFileAt:error:"), at, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](objc.ID(_MLReporterUtilsClass.class), objc.Sel("hashFileAt:error:"), at, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)

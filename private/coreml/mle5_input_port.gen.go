@@ -145,7 +145,7 @@ func NewMLE5InputPortWithPortHandleNameFeatureDescription(handle E5rtIOPortRef, 
 
 func (m MLE5InputPort) CopyFeatureValueError(value objectivec.IObject) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](m.ID, objc.Sel("copyFeatureValue:error:"), value, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("copyFeatureValue:error:"), value, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -158,7 +158,7 @@ func (m MLE5InputPort) CopyFeatureValueError(value objectivec.IObject) (bool, er
 }
 func (m MLE5InputPort) PrepareForFeatureValueError(value objectivec.IObject) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](m.ID, objc.Sel("prepareForFeatureValue:error:"), value, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("prepareForFeatureValue:error:"), value, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -174,7 +174,7 @@ func (m MLE5InputPort) Reset() {
 }
 func (m MLE5InputPort) ReusableForFeatureValueWillBindDirectly(value objectivec.IObject) (bool, bool) {
 	var directly bool
-	rv := objc.Send[bool](m.ID, objc.Sel("reusableForFeatureValue:willBindDirectly:"), value, unsafe.Pointer(&directly))
+	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("reusableForFeatureValue:willBindDirectly:"), value, unsafe.Pointer(&directly))
 	return directly, rv
 }
 func (m MLE5InputPort) InitWithPortHandleNameFeatureDescription(handle E5rtIOPortRef, name objectivec.IObject, description objectivec.IObject) MLE5InputPort {

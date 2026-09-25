@@ -49,10 +49,6 @@ func (ec ETDataPointDictionaryClass) Alloc() ETDataPointDictionary {
 //
 //   - [ETDataPointDictionary.DataArrayForKeyError]
 //   - [ETDataPointDictionary.DataForKeyError]
-//   - [ETDataPointDictionary.Float_buffers]
-//   - [ETDataPointDictionary.SetFloat_buffers]
-//   - [ETDataPointDictionary.Image_buffers]
-//   - [ETDataPointDictionary.SetImage_buffers]
 //   - [ETDataPointDictionary.SetDataSizeForKeyFreeWhenDone]
 //   - [ETDataPointDictionary.SetImageForKey]
 type ETDataPointDictionary struct {
@@ -73,10 +69,6 @@ var _ IETDataPointDictionary = ETDataPointDictionary{}
 //
 //   - [IETDataPointDictionary.DataArrayForKeyError]
 //   - [IETDataPointDictionary.DataForKeyError]
-//   - [IETDataPointDictionary.Float_buffers]
-//   - [IETDataPointDictionary.SetFloat_buffers]
-//   - [IETDataPointDictionary.Image_buffers]
-//   - [IETDataPointDictionary.SetImage_buffers]
 //   - [IETDataPointDictionary.SetDataSizeForKeyFreeWhenDone]
 //   - [IETDataPointDictionary.SetImageForKey]
 type IETDataPointDictionary interface {
@@ -86,10 +78,6 @@ type IETDataPointDictionary interface {
 
 	DataArrayForKeyError(key objectivec.IObject) (objectivec.IObject, error)
 	DataForKeyError(key objectivec.IObject) (unsafe.Pointer, error)
-	Float_buffers() unsafe.Pointer
-	SetFloat_buffers(value unsafe.Pointer)
-	Image_buffers() unsafe.Pointer
-	SetImage_buffers(value unsafe.Pointer)
 	SetDataSizeForKeyFreeWhenDone(size uint64, key objectivec.IObject, done bool) (float32, bool)
 	SetImageForKey(image appleneuralengine.VImageBuffer, key objectivec.IObject) bool
 }
@@ -115,7 +103,7 @@ func NewETDataPointDictionary() ETDataPointDictionary {
 
 func (e ETDataPointDictionary) DataArrayForKeyError(key objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](e.ID, objc.Sel("dataArrayForKey:error:"), key, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](e.ID, objc.Sel("dataArrayForKey:error:"), key, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
@@ -125,7 +113,7 @@ func (e ETDataPointDictionary) DataArrayForKeyError(key objectivec.IObject) (obj
 }
 func (e ETDataPointDictionary) DataForKeyError(key objectivec.IObject) (unsafe.Pointer, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[unsafe.Pointer](e.ID, objc.Sel("dataForKey:error:"), key, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[unsafe.Pointer](e.ID, objc.Sel("dataForKey:error:"), key, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
@@ -135,25 +123,10 @@ func (e ETDataPointDictionary) DataForKeyError(key objectivec.IObject) (unsafe.P
 }
 func (e ETDataPointDictionary) SetDataSizeForKeyFreeWhenDone(size uint64, key objectivec.IObject, done bool) (float32, bool) {
 	var data float32
-	rv := objc.Send[bool](e.ID, objc.Sel("setData:size:forKey:freeWhenDone:"), unsafe.Pointer(&data), size, key, done)
+	rv := objc.SendIfResponds[bool](e.ID, objc.Sel("setData:size:forKey:freeWhenDone:"), unsafe.Pointer(&data), size, key, done)
 	return data, rv
 }
 func (e ETDataPointDictionary) SetImageForKey(image appleneuralengine.VImageBuffer, key objectivec.IObject) bool {
 	rv := objc.SendIfResponds[bool](e.ID, objc.Sel("setImage:forKey:"), image, key)
 	return rv
-}
-
-func (e ETDataPointDictionary) Float_buffers() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](e.ID, objc.Sel("float_buffers"))
-	return rv
-}
-func (e ETDataPointDictionary) SetFloat_buffers(value unsafe.Pointer) {
-	objc.SendIfResponds[struct{}](e.ID, objc.Sel("setFloat_buffers:"), value)
-}
-func (e ETDataPointDictionary) Image_buffers() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](e.ID, objc.Sel("image_buffers"))
-	return rv
-}
-func (e ETDataPointDictionary) SetImage_buffers(value unsafe.Pointer) {
-	objc.SendIfResponds[struct{}](e.ID, objc.Sel("setImage_buffers:"), value)
 }

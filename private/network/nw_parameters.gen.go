@@ -105,9 +105,6 @@ func (nc NWParametersClass) Alloc() NWParameters {
 //   - [NWParameters.InternalParameters]
 //   - [NWParameters.SetInternalParameters]
 //   - [NWParameters.IpProtocol]
-//   - [NWParameters.IsDiscretionary]
-//   - [NWParameters.IsDryRun]
-//   - [NWParameters.IsValid]
 //   - [NWParameters.KeepAlive]
 //   - [NWParameters.SetKeepAlive]
 //   - [NWParameters.KeepAliveIdleTime]
@@ -189,7 +186,6 @@ func (nc NWParametersClass) Alloc() NWParameters {
 //   - [NWParameters.SanitizedURL]
 //   - [NWParameters.SetInitialDataPayload]
 //   - [NWParameters.SetSourceApplicationWithBundleID]
-//   - [NWParameters.SetSourceApplicationWithToken]
 //   - [NWParameters.TlsVersionWithSSLProtocol]
 //   - [NWParameters.TrafficClass]
 //   - [NWParameters.SetTrafficClass]
@@ -208,10 +204,10 @@ func (nc NWParametersClass) Alloc() NWParameters {
 //   - [NWParameters.SetUseP2P]
 //   - [NWParameters.InitWithCoder]
 //   - [NWParameters.InitWithParameters]
-//   - [NWParameters.Discretionary]
+//   - [NWParameters.IsDiscretionary]
 //   - [NWParameters.SetDiscretionary]
-//   - [NWParameters.DryRun]
-//   - [NWParameters.Valid]
+//   - [NWParameters.IsDryRun]
+//   - [NWParameters.IsValid]
 type NWParameters struct {
 	objectivec.Object
 }
@@ -287,9 +283,6 @@ var _ INWParameters = NWParameters{}
 //   - [INWParameters.InternalParameters]
 //   - [INWParameters.SetInternalParameters]
 //   - [INWParameters.IpProtocol]
-//   - [INWParameters.IsDiscretionary]
-//   - [INWParameters.IsDryRun]
-//   - [INWParameters.IsValid]
 //   - [INWParameters.KeepAlive]
 //   - [INWParameters.SetKeepAlive]
 //   - [INWParameters.KeepAliveIdleTime]
@@ -371,7 +364,6 @@ var _ INWParameters = NWParameters{}
 //   - [INWParameters.SanitizedURL]
 //   - [INWParameters.SetInitialDataPayload]
 //   - [INWParameters.SetSourceApplicationWithBundleID]
-//   - [INWParameters.SetSourceApplicationWithToken]
 //   - [INWParameters.TlsVersionWithSSLProtocol]
 //   - [INWParameters.TrafficClass]
 //   - [INWParameters.SetTrafficClass]
@@ -390,10 +382,10 @@ var _ INWParameters = NWParameters{}
 //   - [INWParameters.SetUseP2P]
 //   - [INWParameters.InitWithCoder]
 //   - [INWParameters.InitWithParameters]
-//   - [INWParameters.Discretionary]
+//   - [INWParameters.IsDiscretionary]
 //   - [INWParameters.SetDiscretionary]
-//   - [INWParameters.DryRun]
-//   - [INWParameters.Valid]
+//   - [INWParameters.IsDryRun]
+//   - [INWParameters.IsValid]
 type INWParameters interface {
 	objectivec.IObject
 
@@ -458,9 +450,6 @@ type INWParameters interface {
 	InternalParameters() objectivec.Object
 	SetInternalParameters(value objectivec.Object)
 	IpProtocol() byte
-	IsDiscretionary() bool
-	IsDryRun() bool
-	IsValid() bool
 	KeepAlive() bool
 	SetKeepAlive(value bool)
 	KeepAliveIdleTime() uint64
@@ -542,7 +531,6 @@ type INWParameters interface {
 	SanitizedURL() foundation.NSURL
 	SetInitialDataPayload(payload objectivec.IObject)
 	SetSourceApplicationWithBundleID(id objectivec.IObject)
-	SetSourceApplicationWithToken(token unsafe.Pointer)
 	TlsVersionWithSSLProtocol(sSLProtocol int32) uint16
 	TrafficClass() uint64
 	SetTrafficClass(value uint64)
@@ -561,10 +549,10 @@ type INWParameters interface {
 	SetUseP2P(value bool)
 	InitWithCoder(coder foundation.INSCoder) NWParameters
 	InitWithParameters(parameters objectivec.IObject) NWParameters
-	Discretionary() bool
+	IsDiscretionary() bool
 	SetDiscretionary(value bool)
-	DryRun() bool
-	Valid() bool
+	IsDryRun() bool
+	IsValid() bool
 }
 
 // Init initializes the instance.
@@ -651,18 +639,6 @@ func (n NWParameters) HasRequiredNetworkAgents() bool {
 	rv := objc.SendIfResponds[bool](n.ID, objc.Sel("hasRequiredNetworkAgents"))
 	return rv
 }
-func (n NWParameters) IsDiscretionary() bool {
-	rv := objc.SendIfResponds[bool](n.ID, objc.Sel("isDiscretionary"))
-	return rv
-}
-func (n NWParameters) IsDryRun() bool {
-	rv := objc.SendIfResponds[bool](n.ID, objc.Sel("isDryRun"))
-	return rv
-}
-func (n NWParameters) IsValid() bool {
-	rv := objc.SendIfResponds[bool](n.ID, objc.Sel("isValid"))
-	return rv
-}
 func (n NWParameters) PreferNetworkAgentWithDomainType(domain objectivec.IObject, type_ objectivec.IObject) {
 	objc.SendIfResponds[objc.ID](n.ID, objc.Sel("preferNetworkAgentWithDomain:type:"), domain, type_)
 }
@@ -695,9 +671,6 @@ func (n NWParameters) SetInitialDataPayload(payload objectivec.IObject) {
 }
 func (n NWParameters) SetSourceApplicationWithBundleID(id objectivec.IObject) {
 	objc.SendIfResponds[objc.ID](n.ID, objc.Sel("setSourceApplicationWithBundleID:"), id)
-}
-func (n NWParameters) SetSourceApplicationWithToken(token unsafe.Pointer) {
-	objc.SendIfResponds[objc.ID](n.ID, objc.Sel("setSourceApplicationWithToken:"), token)
 }
 func (n NWParameters) TlsVersionWithSSLProtocol(sSLProtocol int32) uint16 {
 	rv := objc.SendIfResponds[uint16](n.ID, objc.Sel("tlsVersionWithSSLProtocol:"), sSLProtocol)
@@ -802,15 +775,15 @@ func (n NWParameters) DisableNagleAlgorithm() bool {
 func (n NWParameters) SetDisableNagleAlgorithm(value bool) {
 	objc.SendIfResponds[struct{}](n.ID, objc.Sel("setDisableNagleAlgorithm:"), value)
 }
-func (n NWParameters) Discretionary() bool {
-	rv := objc.SendIfResponds[bool](n.ID, objc.Sel("discretionary"))
+func (n NWParameters) IsDiscretionary() bool {
+	rv := objc.SendIfResponds[bool](n.ID, objc.Sel("isDiscretionary"))
 	return rv
 }
 func (n NWParameters) SetDiscretionary(value bool) {
 	objc.SendIfResponds[struct{}](n.ID, objc.Sel("setDiscretionary:"), value)
 }
-func (n NWParameters) DryRun() bool {
-	rv := objc.SendIfResponds[bool](n.ID, objc.Sel("dryRun"))
+func (n NWParameters) IsDryRun() bool {
+	rv := objc.SendIfResponds[bool](n.ID, objc.Sel("isDryRun"))
 	return rv
 }
 func (n NWParameters) EffectiveBundleID() string {
@@ -1167,7 +1140,7 @@ func (n NWParameters) SetUid(value uint32) {
 	objc.SendIfResponds[struct{}](n.ID, objc.Sel("setUid:"), value)
 }
 func (n NWParameters) Url() foundation.NSURL {
-	rv := objc.SendIfResponds[objc.ID](n.ID, objc.Sel("URL"))
+	rv := objc.SendIfResponds[objc.ID](n.ID, objc.Sel("url"))
 	return foundation.NSURLFromID(objc.ID(rv))
 }
 func (n NWParameters) SetUrl(value foundation.NSURL) {
@@ -1194,7 +1167,7 @@ func (n NWParameters) UseP2P() bool {
 func (n NWParameters) SetUseP2P(value bool) {
 	objc.SendIfResponds[struct{}](n.ID, objc.Sel("setUseP2P:"), value)
 }
-func (n NWParameters) Valid() bool {
-	rv := objc.SendIfResponds[bool](n.ID, objc.Sel("valid"))
+func (n NWParameters) IsValid() bool {
+	rv := objc.SendIfResponds[bool](n.ID, objc.Sel("isValid"))
 	return rv
 }

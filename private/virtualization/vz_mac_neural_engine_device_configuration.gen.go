@@ -43,7 +43,6 @@ func (vc VZMacNeuralEngineDeviceConfigurationClass) Alloc() VZMacNeuralEngineDev
 
 // # Methods
 //
-//   - [VZMacNeuralEngineDeviceConfiguration._isSignatureMismatchAllowed]
 //   - [VZMacNeuralEngineDeviceConfiguration._setSignatureMismatchAllowed]
 //   - [VZMacNeuralEngineDeviceConfiguration._signatureMismatchAllowed]
 //   - [VZMacNeuralEngineDeviceConfiguration.Set_signatureMismatchAllowed]
@@ -63,7 +62,6 @@ var _ IVZMacNeuralEngineDeviceConfiguration = VZMacNeuralEngineDeviceConfigurati
 //
 // # Methods
 //
-//   - [IVZMacNeuralEngineDeviceConfiguration._isSignatureMismatchAllowed]
 //   - [IVZMacNeuralEngineDeviceConfiguration._setSignatureMismatchAllowed]
 //   - [IVZMacNeuralEngineDeviceConfiguration._signatureMismatchAllowed]
 //   - [IVZMacNeuralEngineDeviceConfiguration.Set_signatureMismatchAllowed]
@@ -72,7 +70,6 @@ type IVZMacNeuralEngineDeviceConfiguration interface {
 
 	// Topic: Methods
 
-	_isSignatureMismatchAllowed() bool
 	_setSignatureMismatchAllowed(allowed bool)
 	_signatureMismatchAllowed() bool
 	Set_signatureMismatchAllowed(value bool)
@@ -97,24 +94,6 @@ func NewVZMacNeuralEngineDeviceConfiguration() VZMacNeuralEngineDeviceConfigurat
 	return rv
 }
 
-func (v VZMacNeuralEngineDeviceConfiguration) _isSignatureMismatchAllowed() bool {
-	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("_isSignatureMismatchAllowed"))
-	return rv
-}
-
-// IsSignatureMismatchAllowed is an exported wrapper for the private method _isSignatureMismatchAllowed.
-func (v VZMacNeuralEngineDeviceConfiguration) IsSignatureMismatchAllowed() (bool, error) {
-	if !objc.RespondsToSelector(v.ID, objc.Sel("_isSignatureMismatchAllowed")) {
-		err := &objc.UnrecognizedSelectorError{Selector: "_isSignatureMismatchAllowed"}
-		return false, err
-	}
-	return v._isSignatureMismatchAllowed(), nil
-}
-
-// CanIsSignatureMismatchAllowed reports whether the receiver responds to the private selector _isSignatureMismatchAllowed.
-func (v VZMacNeuralEngineDeviceConfiguration) CanIsSignatureMismatchAllowed() bool {
-	return objc.RespondsToSelector(v.ID, objc.Sel("_isSignatureMismatchAllowed"))
-}
 func (v VZMacNeuralEngineDeviceConfiguration) _setSignatureMismatchAllowed(allowed bool) {
 	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_setSignatureMismatchAllowed:"), allowed)
 }
@@ -135,22 +114,22 @@ func (v VZMacNeuralEngineDeviceConfiguration) CanSetSignatureMismatchAllowed() b
 }
 
 func (v VZMacNeuralEngineDeviceConfiguration) _signatureMismatchAllowed() bool {
-	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("_signatureMismatchAllowed"))
+	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("_isSignatureMismatchAllowed"))
 	return rv
 }
 
-// CanSignatureMismatchAllowed reports whether the receiver responds to the private selector _signatureMismatchAllowed.
+// CanSignatureMismatchAllowed reports whether the receiver responds to the private selector _isSignatureMismatchAllowed.
 func (v VZMacNeuralEngineDeviceConfiguration) CanSignatureMismatchAllowed() bool {
-	return objc.RespondsToSelector(v.ID, objc.Sel("_signatureMismatchAllowed"))
+	return objc.RespondsToSelector(v.ID, objc.Sel("_isSignatureMismatchAllowed"))
 }
 
 // SignatureMismatchAllowed is an exported wrapper for the private property _signatureMismatchAllowed.
 func (v VZMacNeuralEngineDeviceConfiguration) SignatureMismatchAllowed() (bool, error) {
-	if !objc.RespondsToSelector(v.ID, objc.Sel("_signatureMismatchAllowed")) {
-		return false, &objc.UnrecognizedSelectorError{Selector: "_signatureMismatchAllowed"}
+	if !objc.RespondsToSelector(v.ID, objc.Sel("_isSignatureMismatchAllowed")) {
+		return false, &objc.UnrecognizedSelectorError{Selector: "_isSignatureMismatchAllowed"}
 	}
 	return v._signatureMismatchAllowed(), nil
 }
 func (v VZMacNeuralEngineDeviceConfiguration) Set_signatureMismatchAllowed(value bool) {
-	objc.SendIfResponds[struct{}](v.ID, objc.Sel("set_signatureMismatchAllowed:"), value)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setSignatureMismatchAllowed:"), value)
 }

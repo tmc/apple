@@ -59,21 +59,8 @@ type ITextToSpeechStringStream interface {
 	objectivec.IObject
 }
 
-// Init initializes the instance.
-func (t TextToSpeechStringStream) Init() TextToSpeechStringStream {
-	rv := objc.SendIfResponds[TextToSpeechStringStream](t.ID, objc.Sel("init"))
-	return rv
-}
-
 // Autorelease adds the receiver to the current autorelease pool.
 func (t TextToSpeechStringStream) Autorelease() TextToSpeechStringStream {
 	rv := objc.SendIfResponds[TextToSpeechStringStream](t.ID, objc.Sel("autorelease"))
-	return rv
-}
-
-// NewTextToSpeechStringStream creates a new TextToSpeechStringStream instance.
-func NewTextToSpeechStringStream() TextToSpeechStringStream {
-	class := getTextToSpeechStringStreamClass()
-	rv := objc.SendIfResponds[TextToSpeechStringStream](objc.ID(class.class), objc.Sel("new"))
 	return rv
 }

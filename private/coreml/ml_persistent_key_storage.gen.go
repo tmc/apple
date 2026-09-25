@@ -91,7 +91,7 @@ func (_MLPersistentKeyStorageClass MLPersistentKeyStorageClass) RetrieveKeyBlobF
 }
 func (_MLPersistentKeyStorageClass MLPersistentKeyStorageClass) StoreKeyBlobForKeyIdentifierError(blob objectivec.IObject, identifier objectivec.IObject) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](objc.ID(_MLPersistentKeyStorageClass.class), objc.Sel("storeKeyBlob:forKeyIdentifier:error:"), blob, identifier, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](objc.ID(_MLPersistentKeyStorageClass.class), objc.Sel("storeKeyBlob:forKeyIdentifier:error:"), blob, identifier, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)

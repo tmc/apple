@@ -54,7 +54,7 @@ func (vc VZGenericPlatformConfigurationClass) Alloc() VZGenericPlatformConfigura
 //   - [VZGenericPlatformConfiguration._setFineGrainedTrapsEmulationEnabled]
 //   - [VZGenericPlatformConfiguration._setGuestType]
 //   - [VZGenericPlatformConfiguration._setPerformanceMonitoringUnitEmulationEnabled]
-//   - [VZGenericPlatformConfiguration.NestedVirtualizationEnabled]
+//   - [VZGenericPlatformConfiguration.IsNestedVirtualizationEnabled]
 //   - [VZGenericPlatformConfiguration.SetNestedVirtualizationEnabled]
 type VZGenericPlatformConfiguration struct {
 	VZPlatformConfiguration
@@ -81,7 +81,7 @@ var _ IVZGenericPlatformConfiguration = VZGenericPlatformConfiguration{}
 //   - [IVZGenericPlatformConfiguration._setFineGrainedTrapsEmulationEnabled]
 //   - [IVZGenericPlatformConfiguration._setGuestType]
 //   - [IVZGenericPlatformConfiguration._setPerformanceMonitoringUnitEmulationEnabled]
-//   - [IVZGenericPlatformConfiguration.NestedVirtualizationEnabled]
+//   - [IVZGenericPlatformConfiguration.IsNestedVirtualizationEnabled]
 //   - [IVZGenericPlatformConfiguration.SetNestedVirtualizationEnabled]
 type IVZGenericPlatformConfiguration interface {
 	IVZPlatformConfiguration
@@ -97,7 +97,7 @@ type IVZGenericPlatformConfiguration interface {
 	_setFineGrainedTrapsEmulationEnabled(enabled bool)
 	_setGuestType(type_ objectivec.IObject)
 	_setPerformanceMonitoringUnitEmulationEnabled(enabled bool)
-	NestedVirtualizationEnabled() bool
+	IsNestedVirtualizationEnabled() bool
 	SetNestedVirtualizationEnabled(value bool)
 }
 
@@ -193,7 +193,21 @@ func (v VZGenericPlatformConfiguration) FineGrainTrapsEmulationEnabled() (bool, 
 	return v._fineGrainTrapsEmulationEnabled(), nil
 }
 func (v VZGenericPlatformConfiguration) Set_fineGrainTrapsEmulationEnabled(value bool) {
-	objc.SendIfResponds[struct{}](v.ID, objc.Sel("set_fineGrainTrapsEmulationEnabled:"), value)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setFineGrainedTrapsEmulationEnabled:"), value)
+}
+
+// CanSetFineGrainTrapsEmulationEnabled reports whether the receiver responds to the private selector _setFineGrainedTrapsEmulationEnabled:.
+func (v VZGenericPlatformConfiguration) CanSetFineGrainTrapsEmulationEnabled() bool {
+	return objc.RespondsToSelector(v.ID, objc.Sel("_setFineGrainedTrapsEmulationEnabled:"))
+}
+
+// SetFineGrainTrapsEmulationEnabled is an exported wrapper for the private property setter Set_fineGrainTrapsEmulationEnabled.
+func (v VZGenericPlatformConfiguration) SetFineGrainTrapsEmulationEnabled(value bool) error {
+	if !objc.RespondsToSelector(v.ID, objc.Sel("_setFineGrainedTrapsEmulationEnabled:")) {
+		return &objc.UnrecognizedSelectorError{Selector: "_setFineGrainedTrapsEmulationEnabled:"}
+	}
+	v.Set_fineGrainTrapsEmulationEnabled(value)
+	return nil
 }
 func (v VZGenericPlatformConfiguration) _guestType() string {
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_guestType"))
@@ -213,7 +227,7 @@ func (v VZGenericPlatformConfiguration) GuestType() (string, error) {
 	return v._guestType(), nil
 }
 func (v VZGenericPlatformConfiguration) Set_guestType(value string) {
-	objc.SendIfResponds[struct{}](v.ID, objc.Sel("set_guestType:"), objc.String(value))
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setGuestType:"), objc.String(value))
 }
 func (v VZGenericPlatformConfiguration) _performanceMonitoringUnitEmulationEnabled() bool {
 	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("_performanceMonitoringUnitEmulationEnabled"))
@@ -233,10 +247,10 @@ func (v VZGenericPlatformConfiguration) PerformanceMonitoringUnitEmulationEnable
 	return v._performanceMonitoringUnitEmulationEnabled(), nil
 }
 func (v VZGenericPlatformConfiguration) Set_performanceMonitoringUnitEmulationEnabled(value bool) {
-	objc.SendIfResponds[struct{}](v.ID, objc.Sel("set_performanceMonitoringUnitEmulationEnabled:"), value)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setPerformanceMonitoringUnitEmulationEnabled:"), value)
 }
-func (v VZGenericPlatformConfiguration) NestedVirtualizationEnabled() bool {
-	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("nestedVirtualizationEnabled"))
+func (v VZGenericPlatformConfiguration) IsNestedVirtualizationEnabled() bool {
+	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("isNestedVirtualizationEnabled"))
 	return rv
 }
 func (v VZGenericPlatformConfiguration) SetNestedVirtualizationEnabled(value bool) {

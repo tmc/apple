@@ -211,7 +211,7 @@ func NewANEInMemoryModelWithDesctiptor(desctiptor objectivec.IObject) ANEInMemor
 
 func (a ANEInMemoryModel) CompileWithQoSOptionsError(s uint32, options objectivec.IObject) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](a.ID, objc.Sel("compileWithQoS:options:error:"), s, options, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("compileWithQoS:options:error:"), s, options, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -232,7 +232,7 @@ func (a ANEInMemoryModel) CompilerOptionsWithOptionsIsCompiledModelCached(option
 }
 func (a ANEInMemoryModel) EvaluateWithQoSOptionsRequestError(s uint32, options objectivec.IObject, request objectivec.IObject) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](a.ID, objc.Sel("evaluateWithQoS:options:request:error:"), s, options, request, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("evaluateWithQoS:options:request:error:"), s, options, request, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -245,7 +245,7 @@ func (a ANEInMemoryModel) EvaluateWithQoSOptionsRequestError(s uint32, options o
 }
 func (a ANEInMemoryModel) LoadWithQoSOptionsError(s uint32, options objectivec.IObject) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](a.ID, objc.Sel("loadWithQoS:options:error:"), s, options, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("loadWithQoS:options:error:"), s, options, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -262,7 +262,7 @@ func (a ANEInMemoryModel) LocalModelPath() objectivec.IObject {
 }
 func (a ANEInMemoryModel) MapIOSurfacesWithRequestCacheInferenceError(request objectivec.IObject, inference bool) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](a.ID, objc.Sel("mapIOSurfacesWithRequest:cacheInference:error:"), request, inference, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("mapIOSurfacesWithRequest:cacheInference:error:"), request, inference, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -282,7 +282,7 @@ func (a ANEInMemoryModel) SaveModelFiles() objectivec.IObject {
 }
 func (a ANEInMemoryModel) UnloadWithQoSError(s uint32) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](a.ID, objc.Sel("unloadWithQoS:error:"), s, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("unloadWithQoS:error:"), s, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)

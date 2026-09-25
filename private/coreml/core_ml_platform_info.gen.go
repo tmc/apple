@@ -59,21 +59,8 @@ type ICoreMLPlatformInfo interface {
 	objectivec.IObject
 }
 
-// Init initializes the instance.
-func (c CoreMLPlatformInfo) Init() CoreMLPlatformInfo {
-	rv := objc.SendIfResponds[CoreMLPlatformInfo](c.ID, objc.Sel("init"))
-	return rv
-}
-
 // Autorelease adds the receiver to the current autorelease pool.
 func (c CoreMLPlatformInfo) Autorelease() CoreMLPlatformInfo {
 	rv := objc.SendIfResponds[CoreMLPlatformInfo](c.ID, objc.Sel("autorelease"))
-	return rv
-}
-
-// NewCoreMLPlatformInfo creates a new CoreMLPlatformInfo instance.
-func NewCoreMLPlatformInfo() CoreMLPlatformInfo {
-	class := getCoreMLPlatformInfoClass()
-	rv := objc.SendIfResponds[CoreMLPlatformInfo](objc.ID(class.class), objc.Sel("new"))
 	return rv
 }

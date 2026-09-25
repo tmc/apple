@@ -90,21 +90,10 @@ func (nc NWPathClass) Alloc() NWPath {
 //   - [NWPath.InactiveNetworkAgentUUIDsOnlyVoluntary]
 //   - [NWPath.Interface]
 //   - [NWPath.InternalPath]
-//   - [NWPath.IsConstrained]
-//   - [NWPath.IsDirect]
-//   - [NWPath.IsEligibleForCrazyIvan46]
 //   - [NWPath.IsEqualToPath]
-//   - [NWPath.IsExpensive]
-//   - [NWPath.IsFiltered]
-//   - [NWPath.IsFlowDivert]
 //   - [NWPath.IsLinkQualityAbort]
-//   - [NWPath.IsListener]
 //   - [NWPath.IsListenerInterfaceSpecific]
-//   - [NWPath.IsLocal]
-//   - [NWPath.IsPerAppVPN]
-//   - [NWPath.IsRoaming]
 //   - [NWPath.IsUltraConstrained]
-//   - [NWPath.IsViable]
 //   - [NWPath.MaximumDatagramSize]
 //   - [NWPath.Mtu]
 //   - [NWPath.NetworkAgentsOfType]
@@ -131,17 +120,17 @@ func (nc NWPathClass) Alloc() NWPath {
 //   - [NWPath.UsesNetworkAgent]
 //   - [NWPath.UsesNetworkAgentType]
 //   - [NWPath.InitWithPath]
-//   - [NWPath.Constrained]
-//   - [NWPath.Direct]
-//   - [NWPath.EligibleForCrazyIvan46]
-//   - [NWPath.Expensive]
-//   - [NWPath.Filtered]
-//   - [NWPath.FlowDivert]
-//   - [NWPath.Listener]
-//   - [NWPath.Local]
-//   - [NWPath.PerAppVPN]
-//   - [NWPath.Roaming]
-//   - [NWPath.Viable]
+//   - [NWPath.IsConstrained]
+//   - [NWPath.IsDirect]
+//   - [NWPath.IsEligibleForCrazyIvan46]
+//   - [NWPath.IsExpensive]
+//   - [NWPath.IsFiltered]
+//   - [NWPath.IsFlowDivert]
+//   - [NWPath.IsListener]
+//   - [NWPath.IsLocal]
+//   - [NWPath.IsPerAppVPN]
+//   - [NWPath.IsRoaming]
+//   - [NWPath.IsViable]
 type NWPath struct {
 	objectivec.Object
 }
@@ -202,21 +191,10 @@ var _ INWPath = NWPath{}
 //   - [INWPath.InactiveNetworkAgentUUIDsOnlyVoluntary]
 //   - [INWPath.Interface]
 //   - [INWPath.InternalPath]
-//   - [INWPath.IsConstrained]
-//   - [INWPath.IsDirect]
-//   - [INWPath.IsEligibleForCrazyIvan46]
 //   - [INWPath.IsEqualToPath]
-//   - [INWPath.IsExpensive]
-//   - [INWPath.IsFiltered]
-//   - [INWPath.IsFlowDivert]
 //   - [INWPath.IsLinkQualityAbort]
-//   - [INWPath.IsListener]
 //   - [INWPath.IsListenerInterfaceSpecific]
-//   - [INWPath.IsLocal]
-//   - [INWPath.IsPerAppVPN]
-//   - [INWPath.IsRoaming]
 //   - [INWPath.IsUltraConstrained]
-//   - [INWPath.IsViable]
 //   - [INWPath.MaximumDatagramSize]
 //   - [INWPath.Mtu]
 //   - [INWPath.NetworkAgentsOfType]
@@ -243,17 +221,17 @@ var _ INWPath = NWPath{}
 //   - [INWPath.UsesNetworkAgent]
 //   - [INWPath.UsesNetworkAgentType]
 //   - [INWPath.InitWithPath]
-//   - [INWPath.Constrained]
-//   - [INWPath.Direct]
-//   - [INWPath.EligibleForCrazyIvan46]
-//   - [INWPath.Expensive]
-//   - [INWPath.Filtered]
-//   - [INWPath.FlowDivert]
-//   - [INWPath.Listener]
-//   - [INWPath.Local]
-//   - [INWPath.PerAppVPN]
-//   - [INWPath.Roaming]
-//   - [INWPath.Viable]
+//   - [INWPath.IsConstrained]
+//   - [INWPath.IsDirect]
+//   - [INWPath.IsEligibleForCrazyIvan46]
+//   - [INWPath.IsExpensive]
+//   - [INWPath.IsFiltered]
+//   - [INWPath.IsFlowDivert]
+//   - [INWPath.IsListener]
+//   - [INWPath.IsLocal]
+//   - [INWPath.IsPerAppVPN]
+//   - [INWPath.IsRoaming]
+//   - [INWPath.IsViable]
 type INWPath interface {
 	objectivec.IObject
 
@@ -303,21 +281,10 @@ type INWPath interface {
 	InactiveNetworkAgentUUIDsOnlyVoluntary(voluntary bool) objectivec.IObject
 	Interface() INWInterface
 	InternalPath() objectivec.Object
-	IsConstrained() bool
-	IsDirect() bool
-	IsEligibleForCrazyIvan46() bool
 	IsEqualToPath(path objectivec.IObject) bool
-	IsExpensive() bool
-	IsFiltered() bool
-	IsFlowDivert() bool
 	IsLinkQualityAbort() bool
-	IsListener() bool
 	IsListenerInterfaceSpecific() bool
-	IsLocal() bool
-	IsPerAppVPN() bool
-	IsRoaming() bool
 	IsUltraConstrained() bool
-	IsViable() bool
 	MaximumDatagramSize() int64
 	Mtu() int64
 	NetworkAgentsOfType(type_ objc.Class) objectivec.IObject
@@ -344,17 +311,17 @@ type INWPath interface {
 	UsesNetworkAgent(agent objectivec.IObject) bool
 	UsesNetworkAgentType(type_ objc.Class) bool
 	InitWithPath(path objectivec.IObject) NWPath
-	Constrained() bool
-	Direct() bool
-	EligibleForCrazyIvan46() bool
-	Expensive() bool
-	Filtered() bool
-	FlowDivert() bool
-	Listener() bool
-	Local() bool
-	PerAppVPN() bool
-	Roaming() bool
-	Viable() bool
+	IsConstrained() bool
+	IsDirect() bool
+	IsEligibleForCrazyIvan46() bool
+	IsExpensive() bool
+	IsFiltered() bool
+	IsFlowDivert() bool
+	IsListener() bool
+	IsLocal() bool
+	IsPerAppVPN() bool
+	IsRoaming() bool
+	IsViable() bool
 }
 
 // Init initializes the instance.
@@ -426,64 +393,20 @@ func (n NWPath) InactiveNetworkAgentUUIDsOnlyVoluntary(voluntary bool) objective
 	rv := objc.SendIfResponds[objc.ID](n.ID, objc.Sel("inactiveNetworkAgentUUIDsOnlyVoluntary:"), voluntary)
 	return objectivec.Object{ID: rv}
 }
-func (n NWPath) IsConstrained() bool {
-	rv := objc.SendIfResponds[bool](n.ID, objc.Sel("isConstrained"))
-	return rv
-}
-func (n NWPath) IsDirect() bool {
-	rv := objc.SendIfResponds[bool](n.ID, objc.Sel("isDirect"))
-	return rv
-}
-func (n NWPath) IsEligibleForCrazyIvan46() bool {
-	rv := objc.SendIfResponds[bool](n.ID, objc.Sel("isEligibleForCrazyIvan46"))
-	return rv
-}
 func (n NWPath) IsEqualToPath(path objectivec.IObject) bool {
 	rv := objc.SendIfResponds[bool](n.ID, objc.Sel("isEqualToPath:"), path)
-	return rv
-}
-func (n NWPath) IsExpensive() bool {
-	rv := objc.SendIfResponds[bool](n.ID, objc.Sel("isExpensive"))
-	return rv
-}
-func (n NWPath) IsFiltered() bool {
-	rv := objc.SendIfResponds[bool](n.ID, objc.Sel("isFiltered"))
-	return rv
-}
-func (n NWPath) IsFlowDivert() bool {
-	rv := objc.SendIfResponds[bool](n.ID, objc.Sel("isFlowDivert"))
 	return rv
 }
 func (n NWPath) IsLinkQualityAbort() bool {
 	rv := objc.SendIfResponds[bool](n.ID, objc.Sel("isLinkQualityAbort"))
 	return rv
 }
-func (n NWPath) IsListener() bool {
-	rv := objc.SendIfResponds[bool](n.ID, objc.Sel("isListener"))
-	return rv
-}
 func (n NWPath) IsListenerInterfaceSpecific() bool {
 	rv := objc.SendIfResponds[bool](n.ID, objc.Sel("isListenerInterfaceSpecific"))
 	return rv
 }
-func (n NWPath) IsLocal() bool {
-	rv := objc.SendIfResponds[bool](n.ID, objc.Sel("isLocal"))
-	return rv
-}
-func (n NWPath) IsPerAppVPN() bool {
-	rv := objc.SendIfResponds[bool](n.ID, objc.Sel("isPerAppVPN"))
-	return rv
-}
-func (n NWPath) IsRoaming() bool {
-	rv := objc.SendIfResponds[bool](n.ID, objc.Sel("isRoaming"))
-	return rv
-}
 func (n NWPath) IsUltraConstrained() bool {
 	rv := objc.SendIfResponds[bool](n.ID, objc.Sel("isUltraConstrained"))
-	return rv
-}
-func (n NWPath) IsViable() bool {
-	rv := objc.SendIfResponds[bool](n.ID, objc.Sel("isViable"))
 	return rv
 }
 func (n NWPath) NetworkAgentsOfType(type_ objc.Class) objectivec.IObject {
@@ -496,7 +419,7 @@ func (n NWPath) ShouldProbeConnectivity() bool {
 }
 func (n NWPath) UnsatisfiedVoluntaryAgentMatchesAddressTriggerImmediately(address objectivec.IObject) (bool, bool) {
 	var immediately bool
-	rv := objc.Send[bool](n.ID, objc.Sel("unsatisfiedVoluntaryAgentMatchesAddress:triggerImmediately:"), address, unsafe.Pointer(&immediately))
+	rv := objc.SendIfResponds[bool](n.ID, objc.Sel("unsatisfiedVoluntaryAgentMatchesAddress:triggerImmediately:"), address, unsafe.Pointer(&immediately))
 	return immediately, rv
 }
 func (n NWPath) UsesCompanion() bool {
@@ -561,16 +484,16 @@ func (n NWPath) ConnectedInterface() INWInterface {
 	rv := objc.SendIfResponds[objc.ID](n.ID, objc.Sel("connectedInterface"))
 	return NWInterfaceFromID(objc.ID(rv))
 }
-func (n NWPath) Constrained() bool {
-	rv := objc.SendIfResponds[bool](n.ID, objc.Sel("constrained"))
+func (n NWPath) IsConstrained() bool {
+	rv := objc.SendIfResponds[bool](n.ID, objc.Sel("isConstrained"))
 	return rv
 }
 func (n NWPath) DerivedParameters() INWParameters {
 	rv := objc.SendIfResponds[objc.ID](n.ID, objc.Sel("derivedParameters"))
 	return NWParametersFromID(objc.ID(rv))
 }
-func (n NWPath) Direct() bool {
-	rv := objc.SendIfResponds[bool](n.ID, objc.Sel("direct"))
+func (n NWPath) IsDirect() bool {
+	rv := objc.SendIfResponds[bool](n.ID, objc.Sel("isDirect"))
 	return rv
 }
 func (n NWPath) DnsSearchDomains() foundation.INSArray {
@@ -597,16 +520,16 @@ func (n NWPath) EffectiveRemoteEndpoint() INWEndpoint {
 	rv := objc.SendIfResponds[objc.ID](n.ID, objc.Sel("effectiveRemoteEndpoint"))
 	return NWEndpointFromID(objc.ID(rv))
 }
-func (n NWPath) EligibleForCrazyIvan46() bool {
-	rv := objc.SendIfResponds[bool](n.ID, objc.Sel("eligibleForCrazyIvan46"))
+func (n NWPath) IsEligibleForCrazyIvan46() bool {
+	rv := objc.SendIfResponds[bool](n.ID, objc.Sel("isEligibleForCrazyIvan46"))
 	return rv
 }
 func (n NWPath) Endpoint() INWEndpoint {
 	rv := objc.SendIfResponds[objc.ID](n.ID, objc.Sel("endpoint"))
 	return NWEndpointFromID(objc.ID(rv))
 }
-func (n NWPath) Expensive() bool {
-	rv := objc.SendIfResponds[bool](n.ID, objc.Sel("expensive"))
+func (n NWPath) IsExpensive() bool {
+	rv := objc.SendIfResponds[bool](n.ID, objc.Sel("isExpensive"))
 	return rv
 }
 func (n NWPath) FallbackEligible() bool {
@@ -633,12 +556,12 @@ func (n NWPath) FilterControlUnit() uint32 {
 	rv := objc.SendIfResponds[uint32](n.ID, objc.Sel("filterControlUnit"))
 	return rv
 }
-func (n NWPath) Filtered() bool {
-	rv := objc.SendIfResponds[bool](n.ID, objc.Sel("filtered"))
+func (n NWPath) IsFiltered() bool {
+	rv := objc.SendIfResponds[bool](n.ID, objc.Sel("isFiltered"))
 	return rv
 }
-func (n NWPath) FlowDivert() bool {
-	rv := objc.SendIfResponds[bool](n.ID, objc.Sel("flowDivert"))
+func (n NWPath) IsFlowDivert() bool {
+	rv := objc.SendIfResponds[bool](n.ID, objc.Sel("isFlowDivert"))
 	return rv
 }
 func (n NWPath) FlowDivertAggregateUnit() uint32 {
@@ -697,12 +620,12 @@ func (n NWPath) InternalPath() objectivec.Object {
 	rv := objc.SendIfResponds[objc.ID](n.ID, objc.Sel("internalPath"))
 	return objectivec.ObjectFromID(objc.ID(rv))
 }
-func (n NWPath) Listener() bool {
-	rv := objc.SendIfResponds[bool](n.ID, objc.Sel("listener"))
+func (n NWPath) IsListener() bool {
+	rv := objc.SendIfResponds[bool](n.ID, objc.Sel("isListener"))
 	return rv
 }
-func (n NWPath) Local() bool {
-	rv := objc.SendIfResponds[bool](n.ID, objc.Sel("local"))
+func (n NWPath) IsLocal() bool {
+	rv := objc.SendIfResponds[bool](n.ID, objc.Sel("isLocal"))
 	return rv
 }
 func (n NWPath) MaximumDatagramSize() int64 {
@@ -729,8 +652,8 @@ func (n NWPath) Parameters() INWParameters {
 	rv := objc.SendIfResponds[objc.ID](n.ID, objc.Sel("parameters"))
 	return NWParametersFromID(objc.ID(rv))
 }
-func (n NWPath) PerAppVPN() bool {
-	rv := objc.SendIfResponds[bool](n.ID, objc.Sel("perAppVPN"))
+func (n NWPath) IsPerAppVPN() bool {
+	rv := objc.SendIfResponds[bool](n.ID, objc.Sel("isPerAppVPN"))
 	return rv
 }
 func (n NWPath) PolicyID() uint32 {
@@ -753,8 +676,8 @@ func (n NWPath) ReasonDescription() string {
 	rv := objc.SendIfResponds[objc.ID](n.ID, objc.Sel("reasonDescription"))
 	return foundation.NSStringFromID(rv).String()
 }
-func (n NWPath) Roaming() bool {
-	rv := objc.SendIfResponds[bool](n.ID, objc.Sel("roaming"))
+func (n NWPath) IsRoaming() bool {
+	rv := objc.SendIfResponds[bool](n.ID, objc.Sel("isRoaming"))
 	return rv
 }
 func (n NWPath) ScopedInterface() INWInterface {
@@ -785,7 +708,7 @@ func (n NWPath) SupportsIPv6() bool {
 	rv := objc.SendIfResponds[bool](n.ID, objc.Sel("supportsIPv6"))
 	return rv
 }
-func (n NWPath) Viable() bool {
-	rv := objc.SendIfResponds[bool](n.ID, objc.Sel("viable"))
+func (n NWPath) IsViable() bool {
+	rv := objc.SendIfResponds[bool](n.ID, objc.Sel("isViable"))
 	return rv
 }

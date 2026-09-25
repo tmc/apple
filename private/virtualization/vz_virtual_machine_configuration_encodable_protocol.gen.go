@@ -3,8 +3,6 @@
 package virtualization
 
 import (
-	"unsafe"
-
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -12,9 +10,6 @@ import (
 // _VZVirtualMachineConfigurationEncodable protocol.
 type VZVirtualMachineConfigurationEncodable interface {
 	objectivec.IObject
-
-	// EncodeWithEncoder protocol.
-	EncodeWithEncoder(encoder objectivec.IObject) unsafe.Pointer
 }
 
 // VZVirtualMachineConfigurationEncodableObject wraps an existing Objective-C object that conforms to the VZVirtualMachineConfigurationEncodable protocol.
@@ -32,9 +27,4 @@ func VZVirtualMachineConfigurationEncodableObjectFromID(id objc.ID) VZVirtualMac
 	return VZVirtualMachineConfigurationEncodableObject{
 		Object: objectivec.ObjectFromID(id),
 	}
-}
-
-func (o VZVirtualMachineConfigurationEncodableObject) EncodeWithEncoder(encoder objectivec.IObject) unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](o.ID, objc.Sel("encodeWithEncoder:"), encoder)
-	return rv
 }

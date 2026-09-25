@@ -100,13 +100,13 @@ type IVoiceVerificationEndpointer interface {
 
 	// Topic: Methods
 
-	ConfigureWithASBDAndFrameRate(asbd coreaudiotypes.AudioStreamBasicDescription, rate uint32) bool
+	ConfigureWithASBDAndFrameRate(asbd *coreaudiotypes.AudioStreamBasicDescription, rate uint32) bool
 	ConfigureWithSampleRateAndFrameRate(rate float64, rate2 uint32) bool
 	EndWaitTime() float64
 	SetEndWaitTime(value float64)
 	EndpointMode() int32
 	SetEndpointMode(value int32)
-	GetStatus(status audiotoolbox.AudioQueueBuffer) int32
+	GetStatus(status *audiotoolbox.AudioQueueBuffer) int32
 	InterspeechWaitTime() float64
 	SetInterspeechWaitTime(value float64)
 	Reset()
@@ -137,7 +137,7 @@ func NewVoiceVerificationEndpointer() VoiceVerificationEndpointer {
 	return rv
 }
 
-func (v VoiceVerificationEndpointer) ConfigureWithASBDAndFrameRate(asbd coreaudiotypes.AudioStreamBasicDescription, rate uint32) bool {
+func (v VoiceVerificationEndpointer) ConfigureWithASBDAndFrameRate(asbd *coreaudiotypes.AudioStreamBasicDescription, rate uint32) bool {
 	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("configureWithASBD:andFrameRate:"), asbd, rate)
 	return rv
 }
@@ -145,7 +145,7 @@ func (v VoiceVerificationEndpointer) ConfigureWithSampleRateAndFrameRate(rate fl
 	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("configureWithSampleRate:andFrameRate:"), rate, rate2)
 	return rv
 }
-func (v VoiceVerificationEndpointer) GetStatus(status audiotoolbox.AudioQueueBuffer) int32 {
+func (v VoiceVerificationEndpointer) GetStatus(status *audiotoolbox.AudioQueueBuffer) int32 {
 	rv := objc.SendIfResponds[int32](v.ID, objc.Sel("getStatus:"), status)
 	return rv
 }

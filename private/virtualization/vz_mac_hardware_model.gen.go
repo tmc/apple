@@ -4,7 +4,6 @@ package virtualization
 
 import (
 	"sync"
-	"unsafe"
 
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
@@ -48,10 +47,9 @@ func (vc VZMacHardwareModelClass) Alloc() VZMacHardwareModel {
 //
 //   - [VZMacHardwareModel._boardID]
 //   - [VZMacHardwareModel._isa]
-//   - [VZMacHardwareModel._minimumSupportedHostOSVersion]
 //   - [VZMacHardwareModel._variantID]
 //   - [VZMacHardwareModel._variantName]
-//   - [VZMacHardwareModel.Supported]
+//   - [VZMacHardwareModel.IsSupported]
 type VZMacHardwareModel struct {
 	objectivec.Object
 }
@@ -70,10 +68,9 @@ var _ IVZMacHardwareModel = VZMacHardwareModel{}
 //
 //   - [IVZMacHardwareModel._boardID]
 //   - [IVZMacHardwareModel._isa]
-//   - [IVZMacHardwareModel._minimumSupportedHostOSVersion]
 //   - [IVZMacHardwareModel._variantID]
 //   - [IVZMacHardwareModel._variantName]
-//   - [IVZMacHardwareModel.Supported]
+//   - [IVZMacHardwareModel.IsSupported]
 type IVZMacHardwareModel interface {
 	objectivec.IObject
 
@@ -81,10 +78,9 @@ type IVZMacHardwareModel interface {
 
 	_boardID() uint32
 	_isa() int64
-	_minimumSupportedHostOSVersion() unsafe.Pointer
 	_variantID() uint32
 	_variantName() string
-	Supported() bool
+	IsSupported() bool
 }
 
 // Init initializes the instance.
@@ -195,23 +191,6 @@ func (v VZMacHardwareModel) Isa() (int64, error) {
 	}
 	return v._isa(), nil
 }
-func (v VZMacHardwareModel) _minimumSupportedHostOSVersion() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](v.ID, objc.Sel("_minimumSupportedHostOSVersion"))
-	return rv
-}
-
-// CanMinimumSupportedHostOSVersion reports whether the receiver responds to the private selector _minimumSupportedHostOSVersion.
-func (v VZMacHardwareModel) CanMinimumSupportedHostOSVersion() bool {
-	return objc.RespondsToSelector(v.ID, objc.Sel("_minimumSupportedHostOSVersion"))
-}
-
-// MinimumSupportedHostOSVersion is an exported wrapper for the private property _minimumSupportedHostOSVersion.
-func (v VZMacHardwareModel) MinimumSupportedHostOSVersion() (unsafe.Pointer, error) {
-	if !objc.RespondsToSelector(v.ID, objc.Sel("_minimumSupportedHostOSVersion")) {
-		return nil, &objc.UnrecognizedSelectorError{Selector: "_minimumSupportedHostOSVersion"}
-	}
-	return v._minimumSupportedHostOSVersion(), nil
-}
 func (v VZMacHardwareModel) _variantID() uint32 {
 	rv := objc.SendIfResponds[uint32](v.ID, objc.Sel("_variantID"))
 	return rv
@@ -246,7 +225,7 @@ func (v VZMacHardwareModel) VariantName() (string, error) {
 	}
 	return v._variantName(), nil
 }
-func (v VZMacHardwareModel) Supported() bool {
-	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("supported"))
+func (v VZMacHardwareModel) IsSupported() bool {
+	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("isSupported"))
 	return rv
 }

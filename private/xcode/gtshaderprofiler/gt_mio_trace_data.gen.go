@@ -388,7 +388,7 @@ func NewGTMioTraceDataWithStreamDataLlvmHelperPathOptions(data objectivec.IObjec
 
 func (g GTMioTraceData) _storeError(_store bool) (objectivec.IObject, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](g.ID, objc.Sel("_store:error:"), _store, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("_store:error:"), _store, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
@@ -412,7 +412,7 @@ func (g GTMioTraceData) CanStoreError() bool {
 }
 func (g GTMioTraceData) ArchiveToFileCompressDataError(file objectivec.IObject, data bool) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](g.ID, objc.Sel("archiveToFile:compressData:error:"), file, data, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("archiveToFile:compressData:error:"), file, data, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -425,7 +425,7 @@ func (g GTMioTraceData) ArchiveToFileCompressDataError(file objectivec.IObject, 
 }
 func (g GTMioTraceData) ArchivedDataError(data bool) (objectivec.IObject, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](g.ID, objc.Sel("archivedData:error:"), data, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("archivedData:error:"), data, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
@@ -694,7 +694,7 @@ func (g GTMioTraceData) Uscs() objectivec.IObject {
 }
 func (g GTMioTraceData) InitWithArchivedDataError(data objectivec.IObject) (GTMioTraceData, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](g.ID, objc.Sel("initWithArchivedData:error:"), data, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("initWithArchivedData:error:"), data, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return GTMioTraceData{}, foundation.NSErrorFrom(errorPtr)
@@ -725,7 +725,7 @@ func (_GTMioTraceDataClass GTMioTraceDataClass) SupportsSecureCoding() bool {
 }
 func (_GTMioTraceDataClass GTMioTraceDataClass) TraceDataFromCompressedDataOriginalSizeCompressionAlgorithmError(data objectivec.IObject, size uint64, algorithm int64) (objectivec.IObject, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](objc.ID(_GTMioTraceDataClass.class), objc.Sel("traceDataFromCompressedData:originalSize:compressionAlgorithm:error:"), data, size, algorithm, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](objc.ID(_GTMioTraceDataClass.class), objc.Sel("traceDataFromCompressedData:originalSize:compressionAlgorithm:error:"), data, size, algorithm, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
@@ -735,7 +735,7 @@ func (_GTMioTraceDataClass GTMioTraceDataClass) TraceDataFromCompressedDataOrigi
 }
 func (_GTMioTraceDataClass GTMioTraceDataClass) TraceDataFromDataError(data objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](objc.ID(_GTMioTraceDataClass.class), objc.Sel("traceDataFromData:error:"), data, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](objc.ID(_GTMioTraceDataClass.class), objc.Sel("traceDataFromData:error:"), data, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
@@ -745,7 +745,7 @@ func (_GTMioTraceDataClass GTMioTraceDataClass) TraceDataFromDataError(data obje
 }
 func (_GTMioTraceDataClass GTMioTraceDataClass) TraceDataFromURLError(url foundation.NSURL) (objectivec.IObject, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](objc.ID(_GTMioTraceDataClass.class), objc.Sel("traceDataFromURL:error:"), url, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](objc.ID(_GTMioTraceDataClass.class), objc.Sel("traceDataFromURL:error:"), url, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
@@ -755,7 +755,7 @@ func (_GTMioTraceDataClass GTMioTraceDataClass) TraceDataFromURLError(url founda
 }
 func (_GTMioTraceDataClass GTMioTraceDataClass) UnarchiverFromDataError(data objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](objc.ID(_GTMioTraceDataClass.class), objc.Sel("unarchiverFromData:error:"), data, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](objc.ID(_GTMioTraceDataClass.class), objc.Sel("unarchiverFromData:error:"), data, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)

@@ -4,7 +4,6 @@ package virtualization
 
 import (
 	"sync"
-	"unsafe"
 
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
@@ -45,7 +44,6 @@ func (vc VZDebugStubClass) Alloc() VZDebugStub {
 
 // # Methods
 //
-//   - [VZDebugStub._debugStub]
 //   - [VZDebugStub._init]
 type VZDebugStub struct {
 	objectivec.Object
@@ -63,14 +61,12 @@ var _ IVZDebugStub = VZDebugStub{}
 //
 // # Methods
 //
-//   - [IVZDebugStub._debugStub]
 //   - [IVZDebugStub._init]
 type IVZDebugStub interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
-	_debugStub() unsafe.Pointer
 	_init() objectivec.IObject
 }
 
@@ -96,22 +92,4 @@ func NewVZDebugStub() VZDebugStub {
 func (v VZDebugStub) _init() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_init"))
 	return objectivec.Object{ID: rv}
-}
-
-func (v VZDebugStub) _debugStub() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](v.ID, objc.Sel("_debugStub"))
-	return rv
-}
-
-// CanDebugStub reports whether the receiver responds to the private selector _debugStub.
-func (v VZDebugStub) CanDebugStub() bool {
-	return objc.RespondsToSelector(v.ID, objc.Sel("_debugStub"))
-}
-
-// DebugStub is an exported wrapper for the private property _debugStub.
-func (v VZDebugStub) DebugStub() (unsafe.Pointer, error) {
-	if !objc.RespondsToSelector(v.ID, objc.Sel("_debugStub")) {
-		return nil, &objc.UnrecognizedSelectorError{Selector: "_debugStub"}
-	}
-	return v._debugStub(), nil
 }

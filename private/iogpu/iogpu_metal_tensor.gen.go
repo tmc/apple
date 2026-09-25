@@ -209,7 +209,7 @@ func (i IOGPUMetalTensor) IsTensorViewableWithReshapedDescriptor(descriptor obje
 }
 func (i IOGPUMetalTensor) NewTensorViewWithReshapedDescriptorError(descriptor objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](i.ID, objc.Sel("newTensorViewWithReshapedDescriptor:error:"), descriptor, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](i.ID, objc.Sel("newTensorViewWithReshapedDescriptor:error:"), descriptor, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
@@ -219,7 +219,7 @@ func (i IOGPUMetalTensor) NewTensorViewWithReshapedDescriptorError(descriptor ob
 }
 func (i IOGPUMetalTensor) NewTensorViewWithSliceError(slice MTLTensorSlice) (objectivec.IObject, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](i.ID, objc.Sel("newTensorViewWithSlice:error:"), slice, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](i.ID, objc.Sel("newTensorViewWithSlice:error:"), slice, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)

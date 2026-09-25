@@ -59,21 +59,8 @@ type ITextToSpeechTTSSettings interface {
 	objectivec.IObject
 }
 
-// Init initializes the instance.
-func (t TextToSpeechTTSSettings) Init() TextToSpeechTTSSettings {
-	rv := objc.SendIfResponds[TextToSpeechTTSSettings](t.ID, objc.Sel("init"))
-	return rv
-}
-
 // Autorelease adds the receiver to the current autorelease pool.
 func (t TextToSpeechTTSSettings) Autorelease() TextToSpeechTTSSettings {
 	rv := objc.SendIfResponds[TextToSpeechTTSSettings](t.ID, objc.Sel("autorelease"))
-	return rv
-}
-
-// NewTextToSpeechTTSSettings creates a new TextToSpeechTTSSettings instance.
-func NewTextToSpeechTTSSettings() TextToSpeechTTSSettings {
-	class := getTextToSpeechTTSSettingsClass()
-	rv := objc.SendIfResponds[TextToSpeechTTSSettings](objc.ID(class.class), objc.Sel("new"))
 	return rv
 }

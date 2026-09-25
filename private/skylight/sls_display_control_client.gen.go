@@ -195,7 +195,7 @@ func (s SLSDisplayControlClient) EncodeCommandWithUUIDPayloadTypePayload(command
 }
 func (s SLSDisplayControlClient) IsTypeOfClassAClassError(class objectivec.IObject, class2 objc.Class) (int, bool) {
 	var error_ int
-	rv := objc.Send[bool](s.ID, objc.Sel("isTypeOfClass:aClass:error:"), class, class2, unsafe.Pointer(&error_))
+	rv := objc.SendIfResponds[bool](s.ID, objc.Sel("isTypeOfClass:aClass:error:"), class, class2, unsafe.Pointer(&error_))
 	return error_, rv
 }
 func (s SLSDisplayControlClient) PayloadTypeToCFType(cFType uint64) uint64 {

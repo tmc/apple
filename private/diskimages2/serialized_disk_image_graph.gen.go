@@ -228,7 +228,7 @@ func NewSerializedDiskImageGraphWithPstackURLError(url foundation.NSURL) (Serial
 
 func (s SerializedDiskImageGraph) InitWithBaseImageURLPstackURLTagError(url foundation.NSURL, url2 foundation.NSURL, tag objectivec.IObject) (SerializedDiskImageGraph, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](s.ID, objc.Sel("initWithBaseImageURL:pstackURL:tag:error:"), url, url2, tag, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("initWithBaseImageURL:pstackURL:tag:error:"), url, url2, tag, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return SerializedDiskImageGraph{}, foundation.NSErrorFrom(errorPtr)
@@ -238,7 +238,7 @@ func (s SerializedDiskImageGraph) InitWithBaseImageURLPstackURLTagError(url foun
 }
 func (s SerializedDiskImageGraph) InitWithGraphDBPstackURLError(db objectivec.IObject, url foundation.NSURL) (SerializedDiskImageGraph, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](s.ID, objc.Sel("initWithGraphDB:pstackURL:error:"), db, url, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("initWithGraphDB:pstackURL:error:"), db, url, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return SerializedDiskImageGraph{}, foundation.NSErrorFrom(errorPtr)
@@ -248,7 +248,7 @@ func (s SerializedDiskImageGraph) InitWithGraphDBPstackURLError(db objectivec.IO
 }
 func (s SerializedDiskImageGraph) InitWithPluginNamePluginParamsPstackURLTagError(name objectivec.IObject, params objectivec.IObject, url foundation.NSURL, tag objectivec.IObject) (SerializedDiskImageGraph, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](s.ID, objc.Sel("initWithPluginName:pluginParams:pstackURL:tag:error:"), name, params, url, tag, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("initWithPluginName:pluginParams:pstackURL:tag:error:"), name, params, url, tag, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return SerializedDiskImageGraph{}, foundation.NSErrorFrom(errorPtr)

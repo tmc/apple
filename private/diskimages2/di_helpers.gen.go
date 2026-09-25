@@ -87,7 +87,7 @@ func (_DIHelpersClass DIHelpersClass) CopyDevicePathWithStatfs(statfs *Statfs) o
 }
 func (_DIHelpersClass DIHelpersClass) ExecuteWithPathArgumentsError(path objectivec.IObject, arguments objectivec.IObject) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](objc.ID(_DIHelpersClass.class), objc.Sel("executeWithPath:arguments:error:"), path, arguments, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](objc.ID(_DIHelpersClass.class), objc.Sel("executeWithPath:arguments:error:"), path, arguments, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -100,7 +100,7 @@ func (_DIHelpersClass DIHelpersClass) ExecuteWithPathArgumentsError(path objecti
 }
 func (_DIHelpersClass DIHelpersClass) GetBlockSizeFromStrError(str objectivec.IObject) (uint32, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[uint32](objc.ID(_DIHelpersClass.class), objc.Sel("getBlockSizeFromStr:error:"), str, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[uint32](objc.ID(_DIHelpersClass.class), objc.Sel("getBlockSizeFromStr:error:"), str, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return 0, foundation.NSErrorFrom(errorPtr)

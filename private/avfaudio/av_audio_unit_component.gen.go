@@ -50,7 +50,7 @@ func (ac AVAudioUnitComponentClass) Alloc() AVAudioUnitComponent {
 //   - [AVAudioUnitComponent.ComponentURL]
 //   - [AVAudioUnitComponent.LocaleChanged]
 //   - [AVAudioUnitComponent.ValidateWithResultsInCompletionHandler]
-//   - [AVAudioUnitComponent.SandboxSafe]
+//   - [AVAudioUnitComponent.IsSandboxSafe]
 type AVAudioUnitComponent struct {
 	objectivec.Object
 }
@@ -71,7 +71,7 @@ var _ IAVAudioUnitComponent = AVAudioUnitComponent{}
 //   - [IAVAudioUnitComponent.ComponentURL]
 //   - [IAVAudioUnitComponent.LocaleChanged]
 //   - [IAVAudioUnitComponent.ValidateWithResultsInCompletionHandler]
-//   - [IAVAudioUnitComponent.SandboxSafe]
+//   - [IAVAudioUnitComponent.IsSandboxSafe]
 type IAVAudioUnitComponent interface {
 	objectivec.IObject
 
@@ -81,7 +81,7 @@ type IAVAudioUnitComponent interface {
 	ComponentURL() foundation.NSURL
 	LocaleChanged()
 	ValidateWithResultsInCompletionHandler(results objectivec.IObject, handler ErrorHandler) bool
-	SandboxSafe() bool
+	IsSandboxSafe() bool
 }
 
 // Init initializes the instance.
@@ -120,8 +120,8 @@ func (a AVAudioUnitComponent) ComponentURL() foundation.NSURL {
 	rv := objc.SendIfResponds[objc.ID](a.ID, objc.Sel("componentURL"))
 	return foundation.NSURLFromID(objc.ID(rv))
 }
-func (a AVAudioUnitComponent) SandboxSafe() bool {
-	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("sandboxSafe"))
+func (a AVAudioUnitComponent) IsSandboxSafe() bool {
+	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("isSandboxSafe"))
 	return rv
 }
 

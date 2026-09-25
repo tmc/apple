@@ -162,5 +162,19 @@ func (v VZGraphicsDisplayConfiguration) Uuid() (foundation.NSUUID, error) {
 	return v._uuid(), nil
 }
 func (v VZGraphicsDisplayConfiguration) Set_uuid(value foundation.NSUUID) {
-	objc.SendIfResponds[struct{}](v.ID, objc.Sel("set_uuid:"), value)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setUUID:"), value)
+}
+
+// CanSetUuid reports whether the receiver responds to the private selector _setUUID:.
+func (v VZGraphicsDisplayConfiguration) CanSetUuid() bool {
+	return objc.RespondsToSelector(v.ID, objc.Sel("_setUUID:"))
+}
+
+// SetUuid is an exported wrapper for the private property setter Set_uuid.
+func (v VZGraphicsDisplayConfiguration) SetUuid(value foundation.NSUUID) error {
+	if !objc.RespondsToSelector(v.ID, objc.Sel("_setUUID:")) {
+		return &objc.UnrecognizedSelectorError{Selector: "_setUUID:"}
+	}
+	v.Set_uuid(value)
+	return nil
 }

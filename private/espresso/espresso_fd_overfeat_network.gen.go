@@ -51,10 +51,6 @@ func (ec EspressoFDOverfeatNetworkClass) Alloc() EspressoFDOverfeatNetwork {
 //   - [EspressoFDOverfeatNetwork.AutoSetupNetBaseNameWeightsScaleConfigSetupModeComputePathAutoAspectRatioForceResetUseLowPriorityModeGpuPriority]
 //   - [EspressoFDOverfeatNetwork.Basename]
 //   - [EspressoFDOverfeatNetwork.SetBasename]
-//   - [EspressoFDOverfeatNetwork.Context_cpu]
-//   - [EspressoFDOverfeatNetwork.SetContext_cpu]
-//   - [EspressoFDOverfeatNetwork.Context_metal]
-//   - [EspressoFDOverfeatNetwork.SetContext_metal]
 //   - [EspressoFDOverfeatNetwork.Cpin]
 //   - [EspressoFDOverfeatNetwork.SetCpin]
 //   - [EspressoFDOverfeatNetwork.Default_retile_outputs]
@@ -84,7 +80,6 @@ func (ec EspressoFDOverfeatNetworkClass) Alloc() EspressoFDOverfeatNetwork {
 //   - [EspressoFDOverfeatNetwork.SetContextCpu]
 //   - [EspressoFDOverfeatNetwork.SetContextMetal]
 //   - [EspressoFDOverfeatNetwork.Setup_retile]
-//   - [EspressoFDOverfeatNetwork.StrideConfiguration]
 //   - [EspressoFDOverfeatNetwork.UseGPUScaler]
 //   - [EspressoFDOverfeatNetwork.SetUseGPUScaler]
 //   - [EspressoFDOverfeatNetwork.Weights]
@@ -110,10 +105,6 @@ var _ IEspressoFDOverfeatNetwork = EspressoFDOverfeatNetwork{}
 //   - [IEspressoFDOverfeatNetwork.AutoSetupNetBaseNameWeightsScaleConfigSetupModeComputePathAutoAspectRatioForceResetUseLowPriorityModeGpuPriority]
 //   - [IEspressoFDOverfeatNetwork.Basename]
 //   - [IEspressoFDOverfeatNetwork.SetBasename]
-//   - [IEspressoFDOverfeatNetwork.Context_cpu]
-//   - [IEspressoFDOverfeatNetwork.SetContext_cpu]
-//   - [IEspressoFDOverfeatNetwork.Context_metal]
-//   - [IEspressoFDOverfeatNetwork.SetContext_metal]
 //   - [IEspressoFDOverfeatNetwork.Cpin]
 //   - [IEspressoFDOverfeatNetwork.SetCpin]
 //   - [IEspressoFDOverfeatNetwork.Default_retile_outputs]
@@ -143,7 +134,6 @@ var _ IEspressoFDOverfeatNetwork = EspressoFDOverfeatNetwork{}
 //   - [IEspressoFDOverfeatNetwork.SetContextCpu]
 //   - [IEspressoFDOverfeatNetwork.SetContextMetal]
 //   - [IEspressoFDOverfeatNetwork.Setup_retile]
-//   - [IEspressoFDOverfeatNetwork.StrideConfiguration]
 //   - [IEspressoFDOverfeatNetwork.UseGPUScaler]
 //   - [IEspressoFDOverfeatNetwork.SetUseGPUScaler]
 //   - [IEspressoFDOverfeatNetwork.Weights]
@@ -158,10 +148,6 @@ type IEspressoFDOverfeatNetwork interface {
 	AutoSetupNetBaseNameWeightsScaleConfigSetupModeComputePathAutoAspectRatioForceResetUseLowPriorityModeGpuPriority(name objectivec.IObject, weights objectivec.IObject, config int32, mode int32, path int32, ratio float32, reset bool, mode2 bool, priority uint32)
 	Basename() string
 	SetBasename(value string)
-	Context_cpu() unsafe.Pointer
-	SetContext_cpu(value unsafe.Pointer)
-	Context_metal() unsafe.Pointer
-	SetContext_metal(value unsafe.Pointer)
 	Cpin() int32
 	SetCpin(value int32)
 	Default_retile_outputs() int32
@@ -179,7 +165,7 @@ type IEspressoFDOverfeatNetwork interface {
 	NeedRetiling(retiling int32) bool
 	ProcessBlobTex(blob unsafe.Pointer, tex objectivec.IObject)
 	ProcessBlobNoRotationTexDoBGRA2RGBA(rotation unsafe.Pointer, tex objectivec.IObject, bgra2rgba bool)
-	ProcessVimageNoRotationTexDoBGRA2RGBA(rotation appleneuralengine.VImageBuffer, tex objectivec.IObject, bgra2rgba bool)
+	ProcessVimageNoRotationTexDoBGRA2RGBA(rotation *appleneuralengine.VImageBuffer, tex objectivec.IObject, bgra2rgba bool)
 	Reset()
 	ResizerCount() int32
 	Retile_and_forward_espresso_gpu_network_at_indexNetPyr(retile_and_forward_espresso_gpu_network_at_index int32, net unsafe.Pointer, pyr unsafe.Pointer)
@@ -191,7 +177,6 @@ type IEspressoFDOverfeatNetwork interface {
 	SetContextCpu(cpu objectivec.IObject)
 	SetContextMetal(metal objectivec.IObject)
 	Setup_retile()
-	StrideConfiguration() appleneuralengine.NetStridesConfiguration
 	UseGPUScaler() bool
 	SetUseGPUScaler(value bool)
 	Weights() string
@@ -256,7 +241,7 @@ func (e EspressoFDOverfeatNetwork) ProcessBlobTex(blob unsafe.Pointer, tex objec
 func (e EspressoFDOverfeatNetwork) ProcessBlobNoRotationTexDoBGRA2RGBA(rotation unsafe.Pointer, tex objectivec.IObject, bgra2rgba bool) {
 	objc.SendIfResponds[objc.ID](e.ID, objc.Sel("processBlobNoRotation:tex:doBGRA2RGBA:"), rotation, tex, bgra2rgba)
 }
-func (e EspressoFDOverfeatNetwork) ProcessVimageNoRotationTexDoBGRA2RGBA(rotation appleneuralengine.VImageBuffer, tex objectivec.IObject, bgra2rgba bool) {
+func (e EspressoFDOverfeatNetwork) ProcessVimageNoRotationTexDoBGRA2RGBA(rotation *appleneuralengine.VImageBuffer, tex objectivec.IObject, bgra2rgba bool) {
 	objc.SendIfResponds[objc.ID](e.ID, objc.Sel("processVimageNoRotation:tex:doBGRA2RGBA:"), rotation, tex, bgra2rgba)
 }
 func (e EspressoFDOverfeatNetwork) Reset() {
@@ -281,10 +266,6 @@ func (e EspressoFDOverfeatNetwork) SetContextMetal(metal objectivec.IObject) {
 func (e EspressoFDOverfeatNetwork) Setup_retile() {
 	objc.SendIfResponds[objc.ID](e.ID, objc.Sel("setup_retile"))
 }
-func (e EspressoFDOverfeatNetwork) StrideConfiguration() appleneuralengine.NetStridesConfiguration {
-	rv := objc.SendIfResponds[appleneuralengine.NetStridesConfiguration](e.ID, objc.Sel("strideConfiguration"))
-	return appleneuralengine.NetStridesConfiguration(rv)
-}
 func (e EspressoFDOverfeatNetwork) WipeLayersMemory() {
 	objc.SendIfResponds[objc.ID](e.ID, objc.Sel("wipeLayersMemory"))
 }
@@ -295,20 +276,6 @@ func (e EspressoFDOverfeatNetwork) Basename() string {
 }
 func (e EspressoFDOverfeatNetwork) SetBasename(value string) {
 	objc.SendIfResponds[struct{}](e.ID, objc.Sel("setBasename:"), objc.String(value))
-}
-func (e EspressoFDOverfeatNetwork) Context_cpu() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](e.ID, objc.Sel("context_cpu"))
-	return rv
-}
-func (e EspressoFDOverfeatNetwork) SetContext_cpu(value unsafe.Pointer) {
-	objc.SendIfResponds[struct{}](e.ID, objc.Sel("setContext_cpu:"), value)
-}
-func (e EspressoFDOverfeatNetwork) Context_metal() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](e.ID, objc.Sel("context_metal"))
-	return rv
-}
-func (e EspressoFDOverfeatNetwork) SetContext_metal(value unsafe.Pointer) {
-	objc.SendIfResponds[struct{}](e.ID, objc.Sel("setContext_metal:"), value)
 }
 func (e EspressoFDOverfeatNetwork) Cpin() int32 {
 	rv := objc.SendIfResponds[int32](e.ID, objc.Sel("cpin"))

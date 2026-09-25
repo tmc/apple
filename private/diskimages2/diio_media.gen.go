@@ -165,7 +165,7 @@ func NewDIIOMediaWithRegistryEntryIDError(id uint64) (DIIOMedia, error) {
 
 func (d DIIOMedia) CopyBlockDeviceWithError() (objectivec.IObject, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](d.ID, objc.Sel("copyBlockDeviceWithError:"), unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("copyBlockDeviceWithError:"), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
@@ -175,7 +175,7 @@ func (d DIIOMedia) CopyBlockDeviceWithError() (objectivec.IObject, error) {
 }
 func (d DIIOMedia) InitWithDevNameError(name objectivec.IObject) (DIIOMedia, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](d.ID, objc.Sel("initWithDevName:error:"), name, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("initWithDevName:error:"), name, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return DIIOMedia{}, foundation.NSErrorFrom(errorPtr)

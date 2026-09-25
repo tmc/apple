@@ -4,7 +4,6 @@ package virtualization
 
 import (
 	"sync"
-	"unsafe"
 
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
@@ -46,7 +45,6 @@ func (vc VZNetworkDeviceAttachmentClass) Alloc() VZNetworkDeviceAttachment {
 
 // # Methods
 //
-//   - [VZNetworkDeviceAttachment._attachment]
 //   - [VZNetworkDeviceAttachment._init]
 //   - [VZNetworkDeviceAttachment.DebugDescription]
 //   - [VZNetworkDeviceAttachment.Description]
@@ -68,7 +66,6 @@ var _ IVZNetworkDeviceAttachment = VZNetworkDeviceAttachment{}
 //
 // # Methods
 //
-//   - [IVZNetworkDeviceAttachment._attachment]
 //   - [IVZNetworkDeviceAttachment._init]
 //   - [IVZNetworkDeviceAttachment.DebugDescription]
 //   - [IVZNetworkDeviceAttachment.Description]
@@ -79,7 +76,6 @@ type IVZNetworkDeviceAttachment interface {
 
 	// Topic: Methods
 
-	_attachment() unsafe.Pointer
 	_init() objectivec.IObject
 	DebugDescription() string
 	Description() string
@@ -111,23 +107,6 @@ func (v VZNetworkDeviceAttachment) _init() objectivec.IObject {
 	return objectivec.Object{ID: rv}
 }
 
-func (v VZNetworkDeviceAttachment) _attachment() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](v.ID, objc.Sel("_attachment"))
-	return rv
-}
-
-// CanAttachment reports whether the receiver responds to the private selector _attachment.
-func (v VZNetworkDeviceAttachment) CanAttachment() bool {
-	return objc.RespondsToSelector(v.ID, objc.Sel("_attachment"))
-}
-
-// Attachment is an exported wrapper for the private property _attachment.
-func (v VZNetworkDeviceAttachment) Attachment() (unsafe.Pointer, error) {
-	if !objc.RespondsToSelector(v.ID, objc.Sel("_attachment")) {
-		return nil, &objc.UnrecognizedSelectorError{Selector: "_attachment"}
-	}
-	return v._attachment(), nil
-}
 func (v VZNetworkDeviceAttachment) DebugDescription() string {
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("debugDescription"))
 	return foundation.NSStringFromID(rv).String()

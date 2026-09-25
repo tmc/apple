@@ -59,21 +59,8 @@ type ISkyLightPKGPrivacyIndicatorWindowContainer interface {
 	objectivec.IObject
 }
 
-// Init initializes the instance.
-func (s SkyLightPKGPrivacyIndicatorWindowContainer) Init() SkyLightPKGPrivacyIndicatorWindowContainer {
-	rv := objc.SendIfResponds[SkyLightPKGPrivacyIndicatorWindowContainer](s.ID, objc.Sel("init"))
-	return rv
-}
-
 // Autorelease adds the receiver to the current autorelease pool.
 func (s SkyLightPKGPrivacyIndicatorWindowContainer) Autorelease() SkyLightPKGPrivacyIndicatorWindowContainer {
 	rv := objc.SendIfResponds[SkyLightPKGPrivacyIndicatorWindowContainer](s.ID, objc.Sel("autorelease"))
-	return rv
-}
-
-// NewSkyLightPKGPrivacyIndicatorWindowContainer creates a new SkyLightPKGPrivacyIndicatorWindowContainer instance.
-func NewSkyLightPKGPrivacyIndicatorWindowContainer() SkyLightPKGPrivacyIndicatorWindowContainer {
-	class := getSkyLightPKGPrivacyIndicatorWindowContainerClass()
-	rv := objc.SendIfResponds[SkyLightPKGPrivacyIndicatorWindowContainer](objc.ID(class.class), objc.Sel("new"))
 	return rv
 }

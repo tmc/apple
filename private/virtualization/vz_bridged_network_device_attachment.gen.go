@@ -131,5 +131,5 @@ func (v VZBridgedNetworkDeviceAttachment) MacNatEnabled() (bool, error) {
 	return v._macNatEnabled(), nil
 }
 func (v VZBridgedNetworkDeviceAttachment) Set_macNatEnabled(value bool) {
-	objc.SendIfResponds[struct{}](v.ID, objc.Sel("set_macNatEnabled:"), value)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setMacNatEnabled:"), value)
 }

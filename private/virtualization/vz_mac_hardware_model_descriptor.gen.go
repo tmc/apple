@@ -4,7 +4,6 @@ package virtualization
 
 import (
 	"sync"
-	"unsafe"
 
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
@@ -47,8 +46,6 @@ func (vc VZMacHardwareModelDescriptorClass) Alloc() VZMacHardwareModelDescriptor
 //
 //   - [VZMacHardwareModelDescriptor.SetBoardID]
 //   - [VZMacHardwareModelDescriptor.SetISA]
-//   - [VZMacHardwareModelDescriptor.SetInitialGuestMacOSVersion]
-//   - [VZMacHardwareModelDescriptor.SetMinimumSupportedHostOSVersion]
 //   - [VZMacHardwareModelDescriptor.SetPlatformVersion]
 //   - [VZMacHardwareModelDescriptor.SetVariantIDVariantName]
 type VZMacHardwareModelDescriptor struct {
@@ -69,8 +66,6 @@ var _ IVZMacHardwareModelDescriptor = VZMacHardwareModelDescriptor{}
 //
 //   - [IVZMacHardwareModelDescriptor.SetBoardID]
 //   - [IVZMacHardwareModelDescriptor.SetISA]
-//   - [IVZMacHardwareModelDescriptor.SetInitialGuestMacOSVersion]
-//   - [IVZMacHardwareModelDescriptor.SetMinimumSupportedHostOSVersion]
 //   - [IVZMacHardwareModelDescriptor.SetPlatformVersion]
 //   - [IVZMacHardwareModelDescriptor.SetVariantIDVariantName]
 type IVZMacHardwareModelDescriptor interface {
@@ -80,8 +75,6 @@ type IVZMacHardwareModelDescriptor interface {
 
 	SetBoardID(id uint32)
 	SetISA(isa int64)
-	SetInitialGuestMacOSVersion(oSVersion unsafe.Pointer)
-	SetMinimumSupportedHostOSVersion(oSVersion unsafe.Pointer)
 	SetPlatformVersion(version uint32)
 	SetVariantIDVariantName(id uint32, name objectivec.IObject)
 }
@@ -110,12 +103,6 @@ func (v VZMacHardwareModelDescriptor) SetBoardID(id uint32) {
 }
 func (v VZMacHardwareModelDescriptor) SetISA(isa int64) {
 	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("setISA:"), isa)
-}
-func (v VZMacHardwareModelDescriptor) SetInitialGuestMacOSVersion(oSVersion unsafe.Pointer) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("setInitialGuestMacOSVersion:"), oSVersion)
-}
-func (v VZMacHardwareModelDescriptor) SetMinimumSupportedHostOSVersion(oSVersion unsafe.Pointer) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("setMinimumSupportedHostOSVersion:"), oSVersion)
 }
 func (v VZMacHardwareModelDescriptor) SetPlatformVersion(version uint32) {
 	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("setPlatformVersion:"), version)

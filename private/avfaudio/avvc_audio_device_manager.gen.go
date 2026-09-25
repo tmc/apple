@@ -137,7 +137,7 @@ func (a AVVCAudioDeviceManager) SelectDeviceForActivationMode(mode objectivec.IO
 }
 func (a AVVCAudioDeviceManager) InitWithActivationContextWithError(context objectivec.IObject) (AVVCAudioDeviceManager, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](a.ID, objc.Sel("initWithActivationContext:withError:"), context, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](a.ID, objc.Sel("initWithActivationContext:withError:"), context, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return AVVCAudioDeviceManager{}, foundation.NSErrorFrom(errorPtr)
@@ -147,7 +147,7 @@ func (a AVVCAudioDeviceManager) InitWithActivationContextWithError(context objec
 }
 func (a AVVCAudioDeviceManager) InitWithError() (AVVCAudioDeviceManager, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](a.ID, objc.Sel("initWithError:"), unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](a.ID, objc.Sel("initWithError:"), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return AVVCAudioDeviceManager{}, foundation.NSErrorFrom(errorPtr)

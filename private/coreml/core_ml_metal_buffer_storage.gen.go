@@ -59,21 +59,8 @@ type ICoreMLMetalBufferStorage interface {
 	objectivec.IObject
 }
 
-// Init initializes the instance.
-func (c CoreMLMetalBufferStorage) Init() CoreMLMetalBufferStorage {
-	rv := objc.SendIfResponds[CoreMLMetalBufferStorage](c.ID, objc.Sel("init"))
-	return rv
-}
-
 // Autorelease adds the receiver to the current autorelease pool.
 func (c CoreMLMetalBufferStorage) Autorelease() CoreMLMetalBufferStorage {
 	rv := objc.SendIfResponds[CoreMLMetalBufferStorage](c.ID, objc.Sel("autorelease"))
-	return rv
-}
-
-// NewCoreMLMetalBufferStorage creates a new CoreMLMetalBufferStorage instance.
-func NewCoreMLMetalBufferStorage() CoreMLMetalBufferStorage {
-	class := getCoreMLMetalBufferStorageClass()
-	rv := objc.SendIfResponds[CoreMLMetalBufferStorage](objc.ID(class.class), objc.Sel("new"))
 	return rv
 }

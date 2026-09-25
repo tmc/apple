@@ -57,9 +57,9 @@ func (ac AVAudioPlayerClass) Alloc() AVAudioPlayer {
 //   - [AVAudioPlayer.Url]
 //   - [AVAudioPlayer.UseInjectionDevice]
 //   - [AVAudioPlayer.InitBase]
-//   - [AVAudioPlayer.MeteringEnabled]
+//   - [AVAudioPlayer.IsMeteringEnabled]
 //   - [AVAudioPlayer.SetMeteringEnabled]
-//   - [AVAudioPlayer.Playing]
+//   - [AVAudioPlayer.IsPlaying]
 type AVAudioPlayer struct {
 	objectivec.Object
 }
@@ -88,9 +88,9 @@ var _ IAVAudioPlayer = AVAudioPlayer{}
 //   - [IAVAudioPlayer.Url]
 //   - [IAVAudioPlayer.UseInjectionDevice]
 //   - [IAVAudioPlayer.InitBase]
-//   - [IAVAudioPlayer.MeteringEnabled]
+//   - [IAVAudioPlayer.IsMeteringEnabled]
 //   - [IAVAudioPlayer.SetMeteringEnabled]
-//   - [IAVAudioPlayer.Playing]
+//   - [IAVAudioPlayer.IsPlaying]
 type IAVAudioPlayer interface {
 	objectivec.IObject
 
@@ -108,9 +108,9 @@ type IAVAudioPlayer interface {
 	Url() foundation.NSURL
 	UseInjectionDevice() bool
 	InitBase() AVAudioPlayer
-	MeteringEnabled() bool
+	IsMeteringEnabled() bool
 	SetMeteringEnabled(value bool)
-	Playing() bool
+	IsPlaying() bool
 }
 
 // Init initializes the instance.
@@ -177,18 +177,18 @@ func (a AVAudioPlayer) InitBase() AVAudioPlayer {
 	return rv
 }
 
-func (a AVAudioPlayer) MeteringEnabled() bool {
-	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("meteringEnabled"))
+func (a AVAudioPlayer) IsMeteringEnabled() bool {
+	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("isMeteringEnabled"))
 	return rv
 }
 func (a AVAudioPlayer) SetMeteringEnabled(value bool) {
 	objc.SendIfResponds[struct{}](a.ID, objc.Sel("setMeteringEnabled:"), value)
 }
-func (a AVAudioPlayer) Playing() bool {
-	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("playing"))
+func (a AVAudioPlayer) IsPlaying() bool {
+	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("isPlaying"))
 	return rv
 }
 func (a AVAudioPlayer) Url() foundation.NSURL {
-	rv := objc.SendIfResponds[objc.ID](a.ID, objc.Sel("URL"))
+	rv := objc.SendIfResponds[objc.ID](a.ID, objc.Sel("url"))
 	return foundation.NSURLFromID(objc.ID(rv))
 }

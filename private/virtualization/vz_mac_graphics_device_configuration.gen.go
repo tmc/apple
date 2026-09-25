@@ -258,7 +258,7 @@ func (v VZMacGraphicsDeviceConfiguration) DeviceFeatureLevel() (int64, error) {
 	return v._deviceFeatureLevel(), nil
 }
 func (v VZMacGraphicsDeviceConfiguration) Set_deviceFeatureLevel(value int64) {
-	objc.SendIfResponds[struct{}](v.ID, objc.Sel("set_deviceFeatureLevel:"), value)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setDeviceFeatureLevel:"), value)
 }
 func (v VZMacGraphicsDeviceConfiguration) _displayPortCount() uint64 {
 	rv := objc.SendIfResponds[uint64](v.ID, objc.Sel("_displayPortCount"))
@@ -278,7 +278,7 @@ func (v VZMacGraphicsDeviceConfiguration) DisplayPortCount() (uint64, error) {
 	return v._displayPortCount(), nil
 }
 func (v VZMacGraphicsDeviceConfiguration) Set_displayPortCount(value uint64) {
-	objc.SendIfResponds[struct{}](v.ID, objc.Sel("set_displayPortCount:"), value)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setDisplayPortCount:"), value)
 }
 func (v VZMacGraphicsDeviceConfiguration) _enableProcessIsolation() bool {
 	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("_enableProcessIsolation"))
@@ -298,7 +298,7 @@ func (v VZMacGraphicsDeviceConfiguration) EnableProcessIsolation() (bool, error)
 	return v._enableProcessIsolation(), nil
 }
 func (v VZMacGraphicsDeviceConfiguration) Set_enableProcessIsolation(value bool) {
-	objc.SendIfResponds[struct{}](v.ID, objc.Sel("set_enableProcessIsolation:"), value)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setEnableProcessIsolation:"), value)
 }
 func (v VZMacGraphicsDeviceConfiguration) _implicitlyAddsVideoToolboxDevice() bool {
 	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("_implicitlyAddsVideoToolboxDevice"))
@@ -318,7 +318,7 @@ func (v VZMacGraphicsDeviceConfiguration) ImplicitlyAddsVideoToolboxDevice() (bo
 	return v._implicitlyAddsVideoToolboxDevice(), nil
 }
 func (v VZMacGraphicsDeviceConfiguration) Set_implicitlyAddsVideoToolboxDevice(value bool) {
-	objc.SendIfResponds[struct{}](v.ID, objc.Sel("set_implicitlyAddsVideoToolboxDevice:"), value)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setImplicitlyAddsVideoToolboxDevice:"), value)
 }
 func (v VZMacGraphicsDeviceConfiguration) _prefersLowPower() bool {
 	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("_prefersLowPower"))
@@ -338,5 +338,5 @@ func (v VZMacGraphicsDeviceConfiguration) PrefersLowPower() (bool, error) {
 	return v._prefersLowPower(), nil
 }
 func (v VZMacGraphicsDeviceConfiguration) Set_prefersLowPower(value bool) {
-	objc.SendIfResponds[struct{}](v.ID, objc.Sel("set_prefersLowPower:"), value)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setPrefersLowPower:"), value)
 }

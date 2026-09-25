@@ -96,7 +96,7 @@ func (_MLArchivingUtilsClass MLArchivingUtilsClass) CodedObjectURLFromOutputArch
 func (_MLArchivingUtilsClass MLArchivingUtilsClass) ParseModelArchiveModelTypeCompilerVersionModelVersionError(archive unsafe.Pointer, version []objectivec.IObject, version2 []objectivec.IObject) (int, error) {
 	var type_ int
 	var errorPtr objc.ID
-	rv := objc.Send[bool](objc.ID(_MLArchivingUtilsClass.class), objc.Sel("parseModelArchive:modelType:compilerVersion:modelVersion:error:"), archive, unsafe.Pointer(&type_), version, version2, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](objc.ID(_MLArchivingUtilsClass.class), objc.Sel("parseModelArchive:modelType:compilerVersion:modelVersion:error:"), archive, unsafe.Pointer(&type_), version, version2, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return 0, foundation.NSErrorFrom(errorPtr)

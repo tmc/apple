@@ -59,21 +59,8 @@ type ITextToSpeechSSEVoiceManager interface {
 	objectivec.IObject
 }
 
-// Init initializes the instance.
-func (t TextToSpeechSSEVoiceManager) Init() TextToSpeechSSEVoiceManager {
-	rv := objc.SendIfResponds[TextToSpeechSSEVoiceManager](t.ID, objc.Sel("init"))
-	return rv
-}
-
 // Autorelease adds the receiver to the current autorelease pool.
 func (t TextToSpeechSSEVoiceManager) Autorelease() TextToSpeechSSEVoiceManager {
 	rv := objc.SendIfResponds[TextToSpeechSSEVoiceManager](t.ID, objc.Sel("autorelease"))
-	return rv
-}
-
-// NewTextToSpeechSSEVoiceManager creates a new TextToSpeechSSEVoiceManager instance.
-func NewTextToSpeechSSEVoiceManager() TextToSpeechSSEVoiceManager {
-	class := getTextToSpeechSSEVoiceManagerClass()
-	rv := objc.SendIfResponds[TextToSpeechSSEVoiceManager](objc.ID(class.class), objc.Sel("new"))
 	return rv
 }

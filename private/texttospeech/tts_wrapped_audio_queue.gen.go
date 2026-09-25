@@ -206,7 +206,7 @@ type ITTSWrappedAudioQueue interface {
 	AudioQueueActive() bool
 	AudioQueueFlags() uint32
 	SetAudioQueueFlags(value uint32)
-	BufferCallback(callback audiotoolbox.AudioQueueBuffer)
+	BufferCallback(callback *audiotoolbox.AudioQueueBuffer)
 	CachedAudioConverter() unsafe.Pointer
 	SetCachedAudioConverter(value unsafe.Pointer)
 	CallbackQueue() objectivec.Object
@@ -482,7 +482,7 @@ func (t TTSWrappedAudioQueue) TearDownDSPGraphAU() error {
 func (t TTSWrappedAudioQueue) CanTearDownDSPGraphAU() bool {
 	return objc.RespondsToSelector(t.ID, objc.Sel("_tearDownDSPGraphAU"))
 }
-func (t TTSWrappedAudioQueue) BufferCallback(callback audiotoolbox.AudioQueueBuffer) {
+func (t TTSWrappedAudioQueue) BufferCallback(callback *audiotoolbox.AudioQueueBuffer) {
 	objc.SendIfResponds[objc.ID](t.ID, objc.Sel("bufferCallback:"), callback)
 }
 func (t TTSWrappedAudioQueue) ConvertBufferIfNecessary(necessary objectivec.IObject) objectivec.IObject {

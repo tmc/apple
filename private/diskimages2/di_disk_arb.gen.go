@@ -175,7 +175,7 @@ func (d DIDiskArb) CopyDescriptionWithBSDName(bSDName objectivec.IObject) object
 }
 func (d DIDiskArb) EjectWithBSDNameError(bSDName objectivec.IObject) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](d.ID, objc.Sel("ejectWithBSDName:error:"), bSDName, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("ejectWithBSDName:error:"), bSDName, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -188,7 +188,7 @@ func (d DIDiskArb) EjectWithBSDNameError(bSDName objectivec.IObject) (bool, erro
 }
 func (d DIDiskArb) MountWithDeviceNameArgsFilesystemMountURLError(name objectivec.IObject, args objectivec.IObject, filesystem objectivec.IObject, url foundation.NSURL) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](d.ID, objc.Sel("mountWithDeviceName:args:filesystem:mountURL:error:"), name, args, filesystem, url, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("mountWithDeviceName:args:filesystem:mountURL:error:"), name, args, filesystem, url, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -207,7 +207,7 @@ func (d DIDiskArb) Stop() {
 }
 func (d DIDiskArb) UnmountWithMountPointError(point objectivec.IObject) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](d.ID, objc.Sel("unmountWithMountPoint:error:"), point, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("unmountWithMountPoint:error:"), point, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -220,7 +220,7 @@ func (d DIDiskArb) UnmountWithMountPointError(point objectivec.IObject) (bool, e
 }
 func (d DIDiskArb) WaitForDAIdleWithError() (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](d.ID, objc.Sel("waitForDAIdleWithError:"), unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("waitForDAIdleWithError:"), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -233,7 +233,7 @@ func (d DIDiskArb) WaitForDAIdleWithError() (bool, error) {
 }
 func (d DIDiskArb) InitWithError() (DIDiskArb, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](d.ID, objc.Sel("initWithError:"), unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("initWithError:"), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return DIDiskArb{}, foundation.NSErrorFrom(errorPtr)
@@ -244,7 +244,7 @@ func (d DIDiskArb) InitWithError() (DIDiskArb, error) {
 
 func (_DIDiskArbClass DIDiskArbClass) DiskArbWithError() (objectivec.IObject, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](objc.ID(_DIDiskArbClass.class), objc.Sel("diskArbWithError:"), unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](objc.ID(_DIDiskArbClass.class), objc.Sel("diskArbWithError:"), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)

@@ -17,7 +17,7 @@ type CPXConnectionManaging interface {
 	ConnectionForID(id uint32) *CGXConnection
 
 	// PidForConnection protocol.
-	PidForConnection(connection *CGXConnection) int
+	PidForConnection(connection *CGXConnection) int32
 }
 
 // CPXConnectionManagingObject wraps an existing Objective-C object that conforms to the CPXConnectionManaging protocol.
@@ -41,7 +41,7 @@ func (o CPXConnectionManagingObject) ConnectionForID(id uint32) *CGXConnection {
 	rv := objc.SendIfResponds[unsafe.Pointer](o.ID, objc.Sel("connectionForID:"), id)
 	return (*CGXConnection)(rv)
 }
-func (o CPXConnectionManagingObject) PidForConnection(connection *CGXConnection) int {
-	rv := objc.SendIfResponds[int](o.ID, objc.Sel("pidForConnection:"), unsafe.Pointer(connection))
+func (o CPXConnectionManagingObject) PidForConnection(connection *CGXConnection) int32 {
+	rv := objc.SendIfResponds[int32](o.ID, objc.Sel("pidForConnection:"), unsafe.Pointer(connection))
 	return rv
 }

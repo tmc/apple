@@ -12,7 +12,7 @@ type SLDataTimelineProcess interface {
 	objectivec.IObject
 
 	// Pid protocol.
-	Pid() int
+	Pid() int32
 
 	// WindowData protocol.
 	WindowData() objectivec.IObject
@@ -35,8 +35,8 @@ func SLDataTimelineProcessObjectFromID(id objc.ID) SLDataTimelineProcessObject {
 	}
 }
 
-func (o SLDataTimelineProcessObject) Pid() int {
-	rv := objc.SendIfResponds[int](o.ID, objc.Sel("pid"))
+func (o SLDataTimelineProcessObject) Pid() int32 {
+	rv := objc.SendIfResponds[int32](o.ID, objc.Sel("pid"))
 	return rv
 }
 func (o SLDataTimelineProcessObject) WindowData() objectivec.IObject {

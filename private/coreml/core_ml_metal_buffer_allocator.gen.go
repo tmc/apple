@@ -59,21 +59,8 @@ type ICoreMLMetalBufferAllocator interface {
 	objectivec.IObject
 }
 
-// Init initializes the instance.
-func (c CoreMLMetalBufferAllocator) Init() CoreMLMetalBufferAllocator {
-	rv := objc.SendIfResponds[CoreMLMetalBufferAllocator](c.ID, objc.Sel("init"))
-	return rv
-}
-
 // Autorelease adds the receiver to the current autorelease pool.
 func (c CoreMLMetalBufferAllocator) Autorelease() CoreMLMetalBufferAllocator {
 	rv := objc.SendIfResponds[CoreMLMetalBufferAllocator](c.ID, objc.Sel("autorelease"))
-	return rv
-}
-
-// NewCoreMLMetalBufferAllocator creates a new CoreMLMetalBufferAllocator instance.
-func NewCoreMLMetalBufferAllocator() CoreMLMetalBufferAllocator {
-	class := getCoreMLMetalBufferAllocatorClass()
-	rv := objc.SendIfResponds[CoreMLMetalBufferAllocator](objc.ID(class.class), objc.Sel("new"))
 	return rv
 }

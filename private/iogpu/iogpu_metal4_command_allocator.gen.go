@@ -90,7 +90,7 @@ type IIOGPUMetal4CommandAllocator interface {
 	ReturnCommandBufferStorageCommandAllocatorGeneration(storage *IOGPUMetalCommandBufferStorage, generation uint32)
 	SetCurrentCommandEncoder(encoder objectivec.IObject)
 	SetHwResourcePoolCount(pool []objectivec.IObject, count uint32)
-	InitAllocatorWithDevice(device objectivec.IObject) IOGPUMetal4CommandAllocator
+	InitAllocatorWithDevice(device objectivec.IObject) bool
 	InitWithDevice(device objectivec.IObject) IOGPUMetal4CommandAllocator
 	InitWithDeviceDescriptor(device objectivec.IObject, descriptor objectivec.IObject) IOGPUMetal4CommandAllocator
 	InitWithDeviceAndAliasToDevicePools(pools objectivec.IObject) IOGPUMetal4CommandAllocator
@@ -150,8 +150,8 @@ func (i IOGPUMetal4CommandAllocator) SetCurrentCommandEncoder(encoder objectivec
 func (i IOGPUMetal4CommandAllocator) SetHwResourcePoolCount(pool []objectivec.IObject, count uint32) {
 	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("setHwResourcePool:count:"), objc.CArray(pool), count)
 }
-func (i IOGPUMetal4CommandAllocator) InitAllocatorWithDevice(device objectivec.IObject) IOGPUMetal4CommandAllocator {
-	rv := objc.SendIfResponds[IOGPUMetal4CommandAllocator](i.ID, objc.Sel("initAllocatorWithDevice:"), device)
+func (i IOGPUMetal4CommandAllocator) InitAllocatorWithDevice(device objectivec.IObject) bool {
+	rv := objc.SendIfResponds[bool](i.ID, objc.Sel("initAllocatorWithDevice:"), device)
 	return rv
 }
 func (i IOGPUMetal4CommandAllocator) InitWithDevice(device objectivec.IObject) IOGPUMetal4CommandAllocator {

@@ -4,7 +4,6 @@ package iogpu
 
 import (
 	"sync"
-	"unsafe"
 
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
@@ -50,9 +49,6 @@ func (ic IOGPUMetalBlitCommandEncoderClass) Alloc() IOGPUMetalBlitCommandEncoder
 //   - [IOGPUMetalBlitCommandEncoder.CopyFromTextureToTexture]
 //   - [IOGPUMetalBlitCommandEncoder.CopyIndirectCommandBufferSourceRangeDestinationDestinationIndex]
 //   - [IOGPUMetalBlitCommandEncoder.FillBufferRangePattern4]
-//   - [IOGPUMetalBlitCommandEncoder.FillTextureLevelSliceRegionBytesLength]
-//   - [IOGPUMetalBlitCommandEncoder.FillTextureLevelSliceRegionColor]
-//   - [IOGPUMetalBlitCommandEncoder.FillTextureLevelSliceRegionColorPixelFormat]
 //   - [IOGPUMetalBlitCommandEncoder.GetType]
 //   - [IOGPUMetalBlitCommandEncoder.OptimizeContentsForCPUAccess]
 //   - [IOGPUMetalBlitCommandEncoder.OptimizeContentsForCPUAccessSliceLevel]
@@ -86,9 +82,6 @@ var _ IIOGPUMetalBlitCommandEncoder = IOGPUMetalBlitCommandEncoder{}
 //   - [IIOGPUMetalBlitCommandEncoder.CopyFromTextureToTexture]
 //   - [IIOGPUMetalBlitCommandEncoder.CopyIndirectCommandBufferSourceRangeDestinationDestinationIndex]
 //   - [IIOGPUMetalBlitCommandEncoder.FillBufferRangePattern4]
-//   - [IIOGPUMetalBlitCommandEncoder.FillTextureLevelSliceRegionBytesLength]
-//   - [IIOGPUMetalBlitCommandEncoder.FillTextureLevelSliceRegionColor]
-//   - [IIOGPUMetalBlitCommandEncoder.FillTextureLevelSliceRegionColorPixelFormat]
 //   - [IIOGPUMetalBlitCommandEncoder.GetType]
 //   - [IIOGPUMetalBlitCommandEncoder.OptimizeContentsForCPUAccess]
 //   - [IIOGPUMetalBlitCommandEncoder.OptimizeContentsForCPUAccessSliceLevel]
@@ -111,9 +104,6 @@ type IIOGPUMetalBlitCommandEncoder interface {
 	CopyFromTextureToTexture(texture objectivec.IObject, texture2 objectivec.IObject)
 	CopyIndirectCommandBufferSourceRangeDestinationDestinationIndex(buffer objectivec.IObject, range_ foundation.NSRange, destination objectivec.IObject, index uint64)
 	FillBufferRangePattern4(buffer objectivec.IObject, range_ foundation.NSRange, pattern4 uint32)
-	FillTextureLevelSliceRegionBytesLength(texture objectivec.IObject, level uint64, slice uint64, region unsafe.Pointer, bytes []byte)
-	FillTextureLevelSliceRegionColor(texture objectivec.IObject, level uint64, slice uint64, region unsafe.Pointer, color unsafe.Pointer)
-	FillTextureLevelSliceRegionColorPixelFormat(texture objectivec.IObject, level uint64, slice uint64, region unsafe.Pointer, color unsafe.Pointer, format uint64)
 	GetType() uint64
 	OptimizeContentsForCPUAccess(cPUAccess objectivec.IObject)
 	OptimizeContentsForCPUAccessSliceLevel(cPUAccess objectivec.IObject, slice uint64, level uint64)
@@ -165,15 +155,6 @@ func (i IOGPUMetalBlitCommandEncoder) CopyIndirectCommandBufferSourceRangeDestin
 }
 func (i IOGPUMetalBlitCommandEncoder) FillBufferRangePattern4(buffer objectivec.IObject, range_ foundation.NSRange, pattern4 uint32) {
 	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("fillBuffer:range:pattern4:"), buffer, range_, pattern4)
-}
-func (i IOGPUMetalBlitCommandEncoder) FillTextureLevelSliceRegionBytesLength(texture objectivec.IObject, level uint64, slice uint64, region unsafe.Pointer, bytes []byte) {
-	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("fillTexture:level:slice:region:bytes:length:"), texture, level, slice, region, objc.BytesPointer(bytes), uint(len(bytes)))
-}
-func (i IOGPUMetalBlitCommandEncoder) FillTextureLevelSliceRegionColor(texture objectivec.IObject, level uint64, slice uint64, region unsafe.Pointer, color unsafe.Pointer) {
-	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("fillTexture:level:slice:region:color:"), texture, level, slice, region, color)
-}
-func (i IOGPUMetalBlitCommandEncoder) FillTextureLevelSliceRegionColorPixelFormat(texture objectivec.IObject, level uint64, slice uint64, region unsafe.Pointer, color unsafe.Pointer, format uint64) {
-	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("fillTexture:level:slice:region:color:pixelFormat:"), texture, level, slice, region, color, format)
 }
 func (i IOGPUMetalBlitCommandEncoder) GetType() uint64 {
 	rv := objc.SendIfResponds[uint64](i.ID, objc.Sel("getType"))

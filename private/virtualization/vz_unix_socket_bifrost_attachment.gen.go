@@ -110,7 +110,7 @@ func NewVZUnixSocketBifrostAttachmentWithPathError(path objectivec.IObject) (VZU
 
 func (v VZUnixSocketBifrostAttachment) InitWithPathError(path objectivec.IObject) (VZUnixSocketBifrostAttachment, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](v.ID, objc.Sel("initWithPath:error:"), path, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("initWithPath:error:"), path, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return *new(VZUnixSocketBifrostAttachment), foundation.NSErrorFrom(errorPtr)

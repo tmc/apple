@@ -59,21 +59,8 @@ type ITextToSpeechTTSExecutor interface {
 	objectivec.IObject
 }
 
-// Init initializes the instance.
-func (t TextToSpeechTTSExecutor) Init() TextToSpeechTTSExecutor {
-	rv := objc.SendIfResponds[TextToSpeechTTSExecutor](t.ID, objc.Sel("init"))
-	return rv
-}
-
 // Autorelease adds the receiver to the current autorelease pool.
 func (t TextToSpeechTTSExecutor) Autorelease() TextToSpeechTTSExecutor {
 	rv := objc.SendIfResponds[TextToSpeechTTSExecutor](t.ID, objc.Sel("autorelease"))
-	return rv
-}
-
-// NewTextToSpeechTTSExecutor creates a new TextToSpeechTTSExecutor instance.
-func NewTextToSpeechTTSExecutor() TextToSpeechTTSExecutor {
-	class := getTextToSpeechTTSExecutorClass()
-	rv := objc.SendIfResponds[TextToSpeechTTSExecutor](objc.ID(class.class), objc.Sel("new"))
 	return rv
 }

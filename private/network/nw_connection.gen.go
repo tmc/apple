@@ -71,14 +71,13 @@ func (nc NWConnectionClass) Alloc() NWConnection {
 //   - [NWConnection.SetInternalIsViable]
 //   - [NWConnection.InternalPath]
 //   - [NWConnection.SetInternalPath]
-//   - [NWConnection.IsViable]
 //   - [NWConnection.Parameters]
 //   - [NWConnection.Start]
 //   - [NWConnection.TlsConnectionTime]
 //   - [NWConnection.InitWithConnectedSocket]
 //   - [NWConnection.InitWithEndpointParameters]
 //   - [NWConnection.InitWithInternalConnection]
-//   - [NWConnection.Viable]
+//   - [NWConnection.IsViable]
 type NWConnection struct {
 	objectivec.Object
 }
@@ -120,14 +119,13 @@ var _ INWConnection = NWConnection{}
 //   - [INWConnection.SetInternalIsViable]
 //   - [INWConnection.InternalPath]
 //   - [INWConnection.SetInternalPath]
-//   - [INWConnection.IsViable]
 //   - [INWConnection.Parameters]
 //   - [INWConnection.Start]
 //   - [INWConnection.TlsConnectionTime]
 //   - [INWConnection.InitWithConnectedSocket]
 //   - [INWConnection.InitWithEndpointParameters]
 //   - [INWConnection.InitWithInternalConnection]
-//   - [INWConnection.Viable]
+//   - [INWConnection.IsViable]
 type INWConnection interface {
 	objectivec.IObject
 
@@ -158,14 +156,13 @@ type INWConnection interface {
 	SetInternalIsViable(value bool)
 	InternalPath() INWPath
 	SetInternalPath(value INWPath)
-	IsViable() bool
 	Parameters() INWParameters
 	Start()
 	TlsConnectionTime() uint32
 	InitWithConnectedSocket(socket int32) NWConnection
 	InitWithEndpointParameters(endpoint objectivec.IObject, parameters objectivec.IObject) NWConnection
 	InitWithInternalConnection(connection objectivec.IObject) NWConnection
-	Viable() bool
+	IsViable() bool
 }
 
 // Init initializes the instance.
@@ -224,10 +221,6 @@ func (n NWConnection) ForceCancel() {
 }
 func (n NWConnection) GetConnectedSocket() int32 {
 	rv := objc.SendIfResponds[int32](n.ID, objc.Sel("getConnectedSocket"))
-	return rv
-}
-func (n NWConnection) IsViable() bool {
-	rv := objc.SendIfResponds[bool](n.ID, objc.Sel("isViable"))
 	return rv
 }
 func (n NWConnection) Start() {
@@ -341,7 +334,7 @@ func (n NWConnection) TlsConnectionTime() uint32 {
 	rv := objc.SendIfResponds[uint32](n.ID, objc.Sel("tlsConnectionTime"))
 	return rv
 }
-func (n NWConnection) Viable() bool {
-	rv := objc.SendIfResponds[bool](n.ID, objc.Sel("viable"))
+func (n NWConnection) IsViable() bool {
+	rv := objc.SendIfResponds[bool](n.ID, objc.Sel("isViable"))
 	return rv
 }

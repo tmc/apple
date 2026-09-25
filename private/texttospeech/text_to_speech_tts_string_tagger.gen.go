@@ -59,21 +59,8 @@ type ITextToSpeechTTSStringTagger interface {
 	objectivec.IObject
 }
 
-// Init initializes the instance.
-func (t TextToSpeechTTSStringTagger) Init() TextToSpeechTTSStringTagger {
-	rv := objc.SendIfResponds[TextToSpeechTTSStringTagger](t.ID, objc.Sel("init"))
-	return rv
-}
-
 // Autorelease adds the receiver to the current autorelease pool.
 func (t TextToSpeechTTSStringTagger) Autorelease() TextToSpeechTTSStringTagger {
 	rv := objc.SendIfResponds[TextToSpeechTTSStringTagger](t.ID, objc.Sel("autorelease"))
-	return rv
-}
-
-// NewTextToSpeechTTSStringTagger creates a new TextToSpeechTTSStringTagger instance.
-func NewTextToSpeechTTSStringTagger() TextToSpeechTTSStringTagger {
-	class := getTextToSpeechTTSStringTaggerClass()
-	rv := objc.SendIfResponds[TextToSpeechTTSStringTagger](objc.ID(class.class), objc.Sel("new"))
 	return rv
 }

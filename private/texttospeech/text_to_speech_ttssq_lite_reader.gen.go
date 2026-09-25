@@ -59,21 +59,8 @@ type ITextToSpeechTTSSQLiteReader interface {
 	objectivec.IObject
 }
 
-// Init initializes the instance.
-func (t TextToSpeechTTSSQLiteReader) Init() TextToSpeechTTSSQLiteReader {
-	rv := objc.SendIfResponds[TextToSpeechTTSSQLiteReader](t.ID, objc.Sel("init"))
-	return rv
-}
-
 // Autorelease adds the receiver to the current autorelease pool.
 func (t TextToSpeechTTSSQLiteReader) Autorelease() TextToSpeechTTSSQLiteReader {
 	rv := objc.SendIfResponds[TextToSpeechTTSSQLiteReader](t.ID, objc.Sel("autorelease"))
-	return rv
-}
-
-// NewTextToSpeechTTSSQLiteReader creates a new TextToSpeechTTSSQLiteReader instance.
-func NewTextToSpeechTTSSQLiteReader() TextToSpeechTTSSQLiteReader {
-	class := getTextToSpeechTTSSQLiteReaderClass()
-	rv := objc.SendIfResponds[TextToSpeechTTSSQLiteReader](objc.ID(class.class), objc.Sel("new"))
 	return rv
 }

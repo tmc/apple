@@ -105,7 +105,7 @@ func NewSLSGUIClient() SLSGUIClient {
 
 func (s SLSGUIClient) RequestDisplaysIdleError(idle objectivec.IObject) (uint64, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[uint64](s.ID, objc.Sel("requestDisplaysIdle:error:"), idle, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("requestDisplaysIdle:error:"), idle, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return 0, foundation.NSErrorFrom(errorPtr)

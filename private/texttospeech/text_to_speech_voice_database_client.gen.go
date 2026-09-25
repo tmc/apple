@@ -59,21 +59,8 @@ type ITextToSpeechVoiceDatabaseClient interface {
 	objectivec.IObject
 }
 
-// Init initializes the instance.
-func (t TextToSpeechVoiceDatabaseClient) Init() TextToSpeechVoiceDatabaseClient {
-	rv := objc.SendIfResponds[TextToSpeechVoiceDatabaseClient](t.ID, objc.Sel("init"))
-	return rv
-}
-
 // Autorelease adds the receiver to the current autorelease pool.
 func (t TextToSpeechVoiceDatabaseClient) Autorelease() TextToSpeechVoiceDatabaseClient {
 	rv := objc.SendIfResponds[TextToSpeechVoiceDatabaseClient](t.ID, objc.Sel("autorelease"))
-	return rv
-}
-
-// NewTextToSpeechVoiceDatabaseClient creates a new TextToSpeechVoiceDatabaseClient instance.
-func NewTextToSpeechVoiceDatabaseClient() TextToSpeechVoiceDatabaseClient {
-	class := getTextToSpeechVoiceDatabaseClientClass()
-	rv := objc.SendIfResponds[TextToSpeechVoiceDatabaseClient](objc.ID(class.class), objc.Sel("new"))
 	return rv
 }

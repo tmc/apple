@@ -4,7 +4,6 @@ package virtualization
 
 import (
 	"sync"
-	"unsafe"
 
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
@@ -46,7 +45,6 @@ func (vc VZCustomMMIODeviceProviderClass) Alloc() VZCustomMMIODeviceProvider {
 
 // # Methods
 //
-//   - [VZCustomMMIODeviceProvider._connectionIdentifier]
 //   - [VZCustomMMIODeviceProvider._init]
 //   - [VZCustomMMIODeviceProvider.DebugDescription]
 //   - [VZCustomMMIODeviceProvider.Description]
@@ -68,7 +66,6 @@ var _ IVZCustomMMIODeviceProvider = VZCustomMMIODeviceProvider{}
 //
 // # Methods
 //
-//   - [IVZCustomMMIODeviceProvider._connectionIdentifier]
 //   - [IVZCustomMMIODeviceProvider._init]
 //   - [IVZCustomMMIODeviceProvider.DebugDescription]
 //   - [IVZCustomMMIODeviceProvider.Description]
@@ -79,7 +76,6 @@ type IVZCustomMMIODeviceProvider interface {
 
 	// Topic: Methods
 
-	_connectionIdentifier() unsafe.Pointer
 	_init() objectivec.IObject
 	DebugDescription() string
 	Description() string
@@ -111,23 +107,6 @@ func (v VZCustomMMIODeviceProvider) _init() objectivec.IObject {
 	return objectivec.Object{ID: rv}
 }
 
-func (v VZCustomMMIODeviceProvider) _connectionIdentifier() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](v.ID, objc.Sel("_connectionIdentifier"))
-	return rv
-}
-
-// CanConnectionIdentifier reports whether the receiver responds to the private selector _connectionIdentifier.
-func (v VZCustomMMIODeviceProvider) CanConnectionIdentifier() bool {
-	return objc.RespondsToSelector(v.ID, objc.Sel("_connectionIdentifier"))
-}
-
-// ConnectionIdentifier is an exported wrapper for the private property _connectionIdentifier.
-func (v VZCustomMMIODeviceProvider) ConnectionIdentifier() (unsafe.Pointer, error) {
-	if !objc.RespondsToSelector(v.ID, objc.Sel("_connectionIdentifier")) {
-		return nil, &objc.UnrecognizedSelectorError{Selector: "_connectionIdentifier"}
-	}
-	return v._connectionIdentifier(), nil
-}
 func (v VZCustomMMIODeviceProvider) DebugDescription() string {
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("debugDescription"))
 	return foundation.NSStringFromID(rv).String()

@@ -59,21 +59,8 @@ type ITextToSpeechTTSSpeechQueue interface {
 	objectivec.IObject
 }
 
-// Init initializes the instance.
-func (t TextToSpeechTTSSpeechQueue) Init() TextToSpeechTTSSpeechQueue {
-	rv := objc.SendIfResponds[TextToSpeechTTSSpeechQueue](t.ID, objc.Sel("init"))
-	return rv
-}
-
 // Autorelease adds the receiver to the current autorelease pool.
 func (t TextToSpeechTTSSpeechQueue) Autorelease() TextToSpeechTTSSpeechQueue {
 	rv := objc.SendIfResponds[TextToSpeechTTSSpeechQueue](t.ID, objc.Sel("autorelease"))
-	return rv
-}
-
-// NewTextToSpeechTTSSpeechQueue creates a new TextToSpeechTTSSpeechQueue instance.
-func NewTextToSpeechTTSSpeechQueue() TextToSpeechTTSSpeechQueue {
-	class := getTextToSpeechTTSSpeechQueueClass()
-	rv := objc.SendIfResponds[TextToSpeechTTSSpeechQueue](objc.ID(class.class), objc.Sel("new"))
 	return rv
 }

@@ -177,7 +177,7 @@ func NewSLContentStream() SLContentStream {
 
 func (s SLContentStream) CreateStreamWithFilterError(filter objectivec.IObject) (coregraphics.CGDisplayStreamRef, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[coregraphics.CGDisplayStreamRef](s.ID, objc.Sel("createStreamWithFilter:error:"), filter, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[coregraphics.CGDisplayStreamRef](s.ID, objc.Sel("createStreamWithFilter:error:"), filter, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return *new(coregraphics.CGDisplayStreamRef), foundation.NSErrorFrom(errorPtr)
@@ -187,7 +187,7 @@ func (s SLContentStream) CreateStreamWithFilterError(filter objectivec.IObject) 
 }
 func (s SLContentStream) CreateStreamWithSessionError(session objectivec.IObject) (coregraphics.CGDisplayStreamRef, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[coregraphics.CGDisplayStreamRef](s.ID, objc.Sel("createStreamWithSession:error:"), session, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[coregraphics.CGDisplayStreamRef](s.ID, objc.Sel("createStreamWithSession:error:"), session, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return *new(coregraphics.CGDisplayStreamRef), foundation.NSErrorFrom(errorPtr)
@@ -212,7 +212,7 @@ func (s SLContentStream) Stop(stop []objectivec.IObject) bool {
 }
 func (s SLContentStream) UpdateFilterError(filter objectivec.IObject) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](s.ID, objc.Sel("updateFilter:error:"), filter, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](s.ID, objc.Sel("updateFilter:error:"), filter, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -225,7 +225,7 @@ func (s SLContentStream) UpdateFilterError(filter objectivec.IObject) (bool, err
 }
 func (s SLContentStream) UpdatePropertiesError(properties objectivec.IObject) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](s.ID, objc.Sel("updateProperties:error:"), properties, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](s.ID, objc.Sel("updateProperties:error:"), properties, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -244,7 +244,7 @@ func (s SLContentStream) InitWithFilterPropertiesQueueHandler(filter objectivec.
 func (s SLContentStream) InitWithFilterPropertiesQueueHandlerError(filter objectivec.IObject, properties objectivec.IObject, queue objectivec.IObject, handler func()) (SLContentStream, error) {
 	_block3, _ := NewVoidBlock(handler)
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](s.ID, objc.Sel("initWithFilter:properties:queue:handler:error:"), filter, properties, queue, _block3, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("initWithFilter:properties:queue:handler:error:"), filter, properties, queue, _block3, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return SLContentStream{}, foundation.NSErrorFrom(errorPtr)
@@ -256,7 +256,7 @@ func (s SLContentStream) InitWithFilterPropertiesQueueHandlerError(filter object
 func (_SLContentStreamClass SLContentStreamClass) CreateScreenshotPropertiesQueueHandlerError(screenshot objectivec.IObject, properties objectivec.IObject, queue objectivec.IObject, handler func()) (bool, error) {
 	_block3, _ := NewVoidBlock(handler)
 	var errorPtr objc.ID
-	rv := objc.Send[bool](objc.ID(_SLContentStreamClass.class), objc.Sel("createScreenshot:properties:queue:handler:error:"), screenshot, properties, queue, _block3, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](objc.ID(_SLContentStreamClass.class), objc.Sel("createScreenshot:properties:queue:handler:error:"), screenshot, properties, queue, _block3, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -269,7 +269,7 @@ func (_SLContentStreamClass SLContentStreamClass) CreateScreenshotPropertiesQueu
 }
 func (_SLContentStreamClass SLContentStreamClass) CreateSessionContentWithFilterError(filter objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](objc.ID(_SLContentStreamClass.class), objc.Sel("createSessionContentWithFilter:error:"), filter, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](objc.ID(_SLContentStreamClass.class), objc.Sel("createSessionContentWithFilter:error:"), filter, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)

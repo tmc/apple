@@ -4,7 +4,6 @@ package virtualization
 
 import (
 	"sync"
-	"unsafe"
 
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
@@ -46,7 +45,6 @@ func (vc VZDirectorySharingDeviceConfigurationClass) Alloc() VZDirectorySharingD
 
 // # Methods
 //
-//   - [VZDirectorySharingDeviceConfiguration._directorySharingDevice]
 //   - [VZDirectorySharingDeviceConfiguration._init]
 //   - [VZDirectorySharingDeviceConfiguration._makeDirectorySharingDeviceForVirtualMachineDirectorySharingDeviceIndex]
 //   - [VZDirectorySharingDeviceConfiguration.DebugDescription]
@@ -69,7 +67,6 @@ var _ IVZDirectorySharingDeviceConfiguration = VZDirectorySharingDeviceConfigura
 //
 // # Methods
 //
-//   - [IVZDirectorySharingDeviceConfiguration._directorySharingDevice]
 //   - [IVZDirectorySharingDeviceConfiguration._init]
 //   - [IVZDirectorySharingDeviceConfiguration._makeDirectorySharingDeviceForVirtualMachineDirectorySharingDeviceIndex]
 //   - [IVZDirectorySharingDeviceConfiguration.DebugDescription]
@@ -81,7 +78,6 @@ type IVZDirectorySharingDeviceConfiguration interface {
 
 	// Topic: Methods
 
-	_directorySharingDevice() unsafe.Pointer
 	_init() objectivec.IObject
 	_makeDirectorySharingDeviceForVirtualMachineDirectorySharingDeviceIndex(machine objectivec.IObject, index uint64) objectivec.IObject
 	DebugDescription() string
@@ -132,23 +128,6 @@ func (v VZDirectorySharingDeviceConfiguration) CanMakeDirectorySharingDeviceForV
 	return objc.RespondsToSelector(v.ID, objc.Sel("_makeDirectorySharingDeviceForVirtualMachine:directorySharingDeviceIndex:"))
 }
 
-func (v VZDirectorySharingDeviceConfiguration) _directorySharingDevice() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](v.ID, objc.Sel("_directorySharingDevice"))
-	return rv
-}
-
-// CanDirectorySharingDevice reports whether the receiver responds to the private selector _directorySharingDevice.
-func (v VZDirectorySharingDeviceConfiguration) CanDirectorySharingDevice() bool {
-	return objc.RespondsToSelector(v.ID, objc.Sel("_directorySharingDevice"))
-}
-
-// DirectorySharingDevice is an exported wrapper for the private property _directorySharingDevice.
-func (v VZDirectorySharingDeviceConfiguration) DirectorySharingDevice() (unsafe.Pointer, error) {
-	if !objc.RespondsToSelector(v.ID, objc.Sel("_directorySharingDevice")) {
-		return nil, &objc.UnrecognizedSelectorError{Selector: "_directorySharingDevice"}
-	}
-	return v._directorySharingDevice(), nil
-}
 func (v VZDirectorySharingDeviceConfiguration) DebugDescription() string {
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("debugDescription"))
 	return foundation.NSStringFromID(rv).String()

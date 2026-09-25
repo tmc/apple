@@ -108,7 +108,7 @@ func NewMLFairPlayDecryptSession() MLFairPlayDecryptSession {
 
 func (_MLFairPlayDecryptSessionClass MLFairPlayDecryptSessionClass) DecryptSessionForModelAtPathUsesCodeSigningIdentityForEncryptionKeyBlobError(path objectivec.IObject, encryption bool, blob objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](objc.ID(_MLFairPlayDecryptSessionClass.class), objc.Sel("decryptSessionForModelAtPath:usesCodeSigningIdentityForEncryption:keyBlob:error:"), path, encryption, blob, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](objc.ID(_MLFairPlayDecryptSessionClass.class), objc.Sel("decryptSessionForModelAtPath:usesCodeSigningIdentityForEncryption:keyBlob:error:"), path, encryption, blob, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)

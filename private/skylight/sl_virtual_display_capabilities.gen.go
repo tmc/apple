@@ -4,7 +4,6 @@ package skylight
 
 import (
 	"sync"
-	"unsafe"
 
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
@@ -46,9 +45,6 @@ func (sc SLVirtualDisplayCapabilitiesClass) Alloc() SLVirtualDisplayCapabilities
 // # Methods
 //
 //   - [SLVirtualDisplayCapabilities.DictionaryRepresentation]
-//   - [SLVirtualDisplayCapabilities.MaximumPixelsPerPoint]
-//   - [SLVirtualDisplayCapabilities.MaximumSizeInPixels]
-//   - [SLVirtualDisplayCapabilities.MinimumPixelsPerPoint]
 //   - [SLVirtualDisplayCapabilities.MinimumRefreshRate]
 type SLVirtualDisplayCapabilities struct {
 	objectivec.Object
@@ -67,9 +63,6 @@ var _ ISLVirtualDisplayCapabilities = SLVirtualDisplayCapabilities{}
 // # Methods
 //
 //   - [ISLVirtualDisplayCapabilities.DictionaryRepresentation]
-//   - [ISLVirtualDisplayCapabilities.MaximumPixelsPerPoint]
-//   - [ISLVirtualDisplayCapabilities.MaximumSizeInPixels]
-//   - [ISLVirtualDisplayCapabilities.MinimumPixelsPerPoint]
 //   - [ISLVirtualDisplayCapabilities.MinimumRefreshRate]
 type ISLVirtualDisplayCapabilities interface {
 	objectivec.IObject
@@ -77,9 +70,6 @@ type ISLVirtualDisplayCapabilities interface {
 	// Topic: Methods
 
 	DictionaryRepresentation() objectivec.IObject
-	MaximumPixelsPerPoint() unsafe.Pointer
-	MaximumSizeInPixels() unsafe.Pointer
-	MinimumPixelsPerPoint() unsafe.Pointer
 	MinimumRefreshRate() float32
 }
 
@@ -107,18 +97,6 @@ func (s SLVirtualDisplayCapabilities) DictionaryRepresentation() objectivec.IObj
 	return objectivec.Object{ID: rv}
 }
 
-func (s SLVirtualDisplayCapabilities) MaximumPixelsPerPoint() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](s.ID, objc.Sel("maximumPixelsPerPoint"))
-	return rv
-}
-func (s SLVirtualDisplayCapabilities) MaximumSizeInPixels() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](s.ID, objc.Sel("maximumSizeInPixels"))
-	return rv
-}
-func (s SLVirtualDisplayCapabilities) MinimumPixelsPerPoint() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](s.ID, objc.Sel("minimumPixelsPerPoint"))
-	return rv
-}
 func (s SLVirtualDisplayCapabilities) MinimumRefreshRate() float32 {
 	rv := objc.SendIfResponds[float32](s.ID, objc.Sel("minimumRefreshRate"))
 	return rv

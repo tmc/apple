@@ -102,7 +102,7 @@ func NewMLCustomModelLoader() MLCustomModelLoader {
 
 func (_MLCustomModelLoaderClass MLCustomModelLoaderClass) CustomModelWithNameModelDescriptionModelConfigurationParameterDictionaryError(name objectivec.IObject, description objectivec.IObject, configuration objectivec.IObject, dictionary objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](objc.ID(_MLCustomModelLoaderClass.class), objc.Sel("customModelWithName:modelDescription:modelConfiguration:parameterDictionary:error:"), name, description, configuration, dictionary, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](objc.ID(_MLCustomModelLoaderClass.class), objc.Sel("customModelWithName:modelDescription:modelConfiguration:parameterDictionary:error:"), name, description, configuration, dictionary, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
@@ -112,7 +112,7 @@ func (_MLCustomModelLoaderClass MLCustomModelLoaderClass) CustomModelWithNameMod
 }
 func (_MLCustomModelLoaderClass MLCustomModelLoaderClass) LoadModelFromSpecificationConfigurationError(specification unsafe.Pointer, configuration objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](objc.ID(_MLCustomModelLoaderClass.class), objc.Sel("loadModelFromSpecification:configuration:error:"), specification, configuration, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](objc.ID(_MLCustomModelLoaderClass.class), objc.Sel("loadModelFromSpecification:configuration:error:"), specification, configuration, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
@@ -122,7 +122,7 @@ func (_MLCustomModelLoaderClass MLCustomModelLoaderClass) LoadModelFromSpecifica
 }
 func (_MLCustomModelLoaderClass MLCustomModelLoaderClass) ParametersFromCustomModelSpecError(spec unsafe.Pointer) (objectivec.IObject, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](objc.ID(_MLCustomModelLoaderClass.class), objc.Sel("parametersFromCustomModelSpec:error:"), spec, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](objc.ID(_MLCustomModelLoaderClass.class), objc.Sel("parametersFromCustomModelSpec:error:"), spec, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)

@@ -24,9 +24,6 @@ type VZFramebufferObserver interface {
 
 	// FramebufferDidUpdateColorSpace protocol.
 	FramebufferDidUpdateColorSpace(space objectivec.IObject)
-
-	// GetDisplayProtectionOptions protocol.
-	GetDisplayProtectionOptions() unsafe.Pointer
 }
 
 // VZFramebufferObserverObject wraps an existing Objective-C object that conforms to the VZFramebufferObserver protocol.
@@ -57,8 +54,4 @@ func (o VZFramebufferObserverObject) FramebufferDidUpdateGraphicsOrientation(fra
 }
 func (o VZFramebufferObserverObject) FramebufferDidUpdateColorSpace(space objectivec.IObject) {
 	objc.SendIfResponds[struct{}](o.ID, objc.Sel("framebufferDidUpdateColorSpace:"), space)
-}
-func (o VZFramebufferObserverObject) GetDisplayProtectionOptions() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](o.ID, objc.Sel("getDisplayProtectionOptions"))
-	return rv
 }

@@ -59,21 +59,8 @@ type IVirtualizationUniversalHIDFilters interface {
 	objectivec.IObject
 }
 
-// Init initializes the instance.
-func (v VirtualizationUniversalHIDFilters) Init() VirtualizationUniversalHIDFilters {
-	rv := objc.SendIfResponds[VirtualizationUniversalHIDFilters](v.ID, objc.Sel("init"))
-	return rv
-}
-
 // Autorelease adds the receiver to the current autorelease pool.
 func (v VirtualizationUniversalHIDFilters) Autorelease() VirtualizationUniversalHIDFilters {
 	rv := objc.SendIfResponds[VirtualizationUniversalHIDFilters](v.ID, objc.Sel("autorelease"))
-	return rv
-}
-
-// NewVirtualizationUniversalHIDFilters creates a new VirtualizationUniversalHIDFilters instance.
-func NewVirtualizationUniversalHIDFilters() VirtualizationUniversalHIDFilters {
-	class := getVirtualizationUniversalHIDFiltersClass()
-	rv := objc.SendIfResponds[VirtualizationUniversalHIDFilters](objc.ID(class.class), objc.Sel("new"))
 	return rv
 }

@@ -42,7 +42,7 @@ type GTShaderProfilerGPUCommand interface {
 	PipelineStateObjectId() uint64
 
 	// SubCommandIndex protocol.
-	SubCommandIndex() int
+	SubCommandIndex() int32
 
 	// TimingInfo protocol.
 	TimingInfo() objectivec.IObject
@@ -105,8 +105,8 @@ func (o GTShaderProfilerGPUCommandObject) PipelineStateObjectId() uint64 {
 	rv := objc.SendIfResponds[uint64](o.ID, objc.Sel("pipelineStateObjectId"))
 	return rv
 }
-func (o GTShaderProfilerGPUCommandObject) SubCommandIndex() int {
-	rv := objc.SendIfResponds[int](o.ID, objc.Sel("subCommandIndex"))
+func (o GTShaderProfilerGPUCommandObject) SubCommandIndex() int32 {
+	rv := objc.SendIfResponds[int32](o.ID, objc.Sel("subCommandIndex"))
 	return rv
 }
 func (o GTShaderProfilerGPUCommandObject) TimingInfo() objectivec.IObject {

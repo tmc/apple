@@ -4,7 +4,6 @@ package virtualization
 
 import (
 	"sync"
-	"unsafe"
 
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
@@ -47,7 +46,6 @@ func (vc VZPowerSourceDeviceConfigurationClass) Alloc() VZPowerSourceDeviceConfi
 // # Methods
 //
 //   - [VZPowerSourceDeviceConfiguration._init]
-//   - [VZPowerSourceDeviceConfiguration._powerSourceDevice]
 //   - [VZPowerSourceDeviceConfiguration.MakePowerSourceDeviceForVirtualMachinePowerSourceDeviceIndex]
 //   - [VZPowerSourceDeviceConfiguration.DebugDescription]
 //   - [VZPowerSourceDeviceConfiguration.Description]
@@ -70,7 +68,6 @@ var _ IVZPowerSourceDeviceConfiguration = VZPowerSourceDeviceConfiguration{}
 // # Methods
 //
 //   - [IVZPowerSourceDeviceConfiguration._init]
-//   - [IVZPowerSourceDeviceConfiguration._powerSourceDevice]
 //   - [IVZPowerSourceDeviceConfiguration.MakePowerSourceDeviceForVirtualMachinePowerSourceDeviceIndex]
 //   - [IVZPowerSourceDeviceConfiguration.DebugDescription]
 //   - [IVZPowerSourceDeviceConfiguration.Description]
@@ -82,7 +79,6 @@ type IVZPowerSourceDeviceConfiguration interface {
 	// Topic: Methods
 
 	_init() objectivec.IObject
-	_powerSourceDevice() unsafe.Pointer
 	MakePowerSourceDeviceForVirtualMachinePowerSourceDeviceIndex(machine objectivec.IObject, index uint64) objectivec.IObject
 	DebugDescription() string
 	Description() string
@@ -118,23 +114,6 @@ func (v VZPowerSourceDeviceConfiguration) MakePowerSourceDeviceForVirtualMachine
 	return objectivec.Object{ID: rv}
 }
 
-func (v VZPowerSourceDeviceConfiguration) _powerSourceDevice() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](v.ID, objc.Sel("_powerSourceDevice"))
-	return rv
-}
-
-// CanPowerSourceDevice reports whether the receiver responds to the private selector _powerSourceDevice.
-func (v VZPowerSourceDeviceConfiguration) CanPowerSourceDevice() bool {
-	return objc.RespondsToSelector(v.ID, objc.Sel("_powerSourceDevice"))
-}
-
-// PowerSourceDevice is an exported wrapper for the private property _powerSourceDevice.
-func (v VZPowerSourceDeviceConfiguration) PowerSourceDevice() (unsafe.Pointer, error) {
-	if !objc.RespondsToSelector(v.ID, objc.Sel("_powerSourceDevice")) {
-		return nil, &objc.UnrecognizedSelectorError{Selector: "_powerSourceDevice"}
-	}
-	return v._powerSourceDevice(), nil
-}
 func (v VZPowerSourceDeviceConfiguration) DebugDescription() string {
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("debugDescription"))
 	return foundation.NSStringFromID(rv).String()

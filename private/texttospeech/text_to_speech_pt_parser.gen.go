@@ -59,21 +59,8 @@ type ITextToSpeechPTParser interface {
 	objectivec.IObject
 }
 
-// Init initializes the instance.
-func (t TextToSpeechPTParser) Init() TextToSpeechPTParser {
-	rv := objc.SendIfResponds[TextToSpeechPTParser](t.ID, objc.Sel("init"))
-	return rv
-}
-
 // Autorelease adds the receiver to the current autorelease pool.
 func (t TextToSpeechPTParser) Autorelease() TextToSpeechPTParser {
 	rv := objc.SendIfResponds[TextToSpeechPTParser](t.ID, objc.Sel("autorelease"))
-	return rv
-}
-
-// NewTextToSpeechPTParser creates a new TextToSpeechPTParser instance.
-func NewTextToSpeechPTParser() TextToSpeechPTParser {
-	class := getTextToSpeechPTParserClass()
-	rv := objc.SendIfResponds[TextToSpeechPTParser](objc.ID(class.class), objc.Sel("new"))
 	return rv
 }

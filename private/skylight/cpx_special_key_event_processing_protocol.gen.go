@@ -26,10 +26,10 @@ type CPXSpecialKeyEventProcessing interface {
 	ProcessHotKeyEventHotKeyIDIsDownContextDispatcher(event *SLSEventRecord, id uint64, down bool, context *CPXEventProcessorContext, dispatcher objectivec.IObject) int64
 
 	// RegisterSpecialKeyConnectionForProcess protocol.
-	RegisterSpecialKeyConnectionForProcess(key uint32, connection *CGXConnection, process *CPSProcessRec) int
+	RegisterSpecialKeyConnectionForProcess(key uint32, connection *CGXConnection, process *CPSProcessRec) int32
 
 	// UnregisterSpecialKeyForProcess protocol.
-	UnregisterSpecialKeyForProcess(key uint32, process *CPSProcessRec) int
+	UnregisterSpecialKeyForProcess(key uint32, process *CPSProcessRec) int32
 }
 
 // CPXSpecialKeyEventProcessingObject wraps an existing Objective-C object that conforms to the CPXSpecialKeyEventProcessing protocol.
@@ -62,11 +62,11 @@ func (o CPXSpecialKeyEventProcessingObject) ProcessHotKeyEventHotKeyIDIsDownCont
 	rv := objc.SendIfResponds[int64](o.ID, objc.Sel("processHotKeyEvent:hotKeyID:isDown:context:dispatcher:"), unsafe.Pointer(event), id, down, unsafe.Pointer(context), dispatcher)
 	return rv
 }
-func (o CPXSpecialKeyEventProcessingObject) RegisterSpecialKeyConnectionForProcess(key uint32, connection *CGXConnection, process *CPSProcessRec) int {
-	rv := objc.SendIfResponds[int](o.ID, objc.Sel("registerSpecialKey:connection:forProcess:"), key, unsafe.Pointer(connection), unsafe.Pointer(process))
+func (o CPXSpecialKeyEventProcessingObject) RegisterSpecialKeyConnectionForProcess(key uint32, connection *CGXConnection, process *CPSProcessRec) int32 {
+	rv := objc.SendIfResponds[int32](o.ID, objc.Sel("registerSpecialKey:connection:forProcess:"), key, unsafe.Pointer(connection), unsafe.Pointer(process))
 	return rv
 }
-func (o CPXSpecialKeyEventProcessingObject) UnregisterSpecialKeyForProcess(key uint32, process *CPSProcessRec) int {
-	rv := objc.SendIfResponds[int](o.ID, objc.Sel("unregisterSpecialKey:forProcess:"), key, unsafe.Pointer(process))
+func (o CPXSpecialKeyEventProcessingObject) UnregisterSpecialKeyForProcess(key uint32, process *CPSProcessRec) int32 {
+	rv := objc.SendIfResponds[int32](o.ID, objc.Sel("unregisterSpecialKey:forProcess:"), key, unsafe.Pointer(process))
 	return rv
 }

@@ -59,21 +59,8 @@ type IComputeFunction interface {
 	objectivec.IObject
 }
 
-// Init initializes the instance.
-func (c ComputeFunction) Init() ComputeFunction {
-	rv := objc.SendIfResponds[ComputeFunction](c.ID, objc.Sel("init"))
-	return rv
-}
-
 // Autorelease adds the receiver to the current autorelease pool.
 func (c ComputeFunction) Autorelease() ComputeFunction {
 	rv := objc.SendIfResponds[ComputeFunction](c.ID, objc.Sel("autorelease"))
-	return rv
-}
-
-// NewComputeFunction creates a new ComputeFunction instance.
-func NewComputeFunction() ComputeFunction {
-	class := getComputeFunctionClass()
-	rv := objc.SendIfResponds[ComputeFunction](objc.ID(class.class), objc.Sel("new"))
 	return rv
 }

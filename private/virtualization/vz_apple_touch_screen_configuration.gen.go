@@ -133,5 +133,5 @@ func (v VZAppleTouchScreenConfiguration) RegistryProperties() (foundation.INSDic
 	return v._registryProperties(), nil
 }
 func (v VZAppleTouchScreenConfiguration) Set_registryProperties(value foundation.INSDictionary) {
-	objc.SendIfResponds[struct{}](v.ID, objc.Sel("set_registryProperties:"), value)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setRegistryProperties:"), value)
 }

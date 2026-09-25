@@ -132,5 +132,5 @@ func (v VZEFIBootLoader) ROMImageURL() (foundation.NSURL, error) {
 	return v._ROMImageURL(), nil
 }
 func (v VZEFIBootLoader) Set_ROMImageURL(value foundation.NSURL) {
-	objc.SendIfResponds[struct{}](v.ID, objc.Sel("set_ROMImageURL:"), value)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setROMImageURL:"), value)
 }

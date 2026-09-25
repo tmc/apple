@@ -59,21 +59,8 @@ type ICoreMLMultiArrayStorage interface {
 	objectivec.IObject
 }
 
-// Init initializes the instance.
-func (c CoreMLMultiArrayStorage) Init() CoreMLMultiArrayStorage {
-	rv := objc.SendIfResponds[CoreMLMultiArrayStorage](c.ID, objc.Sel("init"))
-	return rv
-}
-
 // Autorelease adds the receiver to the current autorelease pool.
 func (c CoreMLMultiArrayStorage) Autorelease() CoreMLMultiArrayStorage {
 	rv := objc.SendIfResponds[CoreMLMultiArrayStorage](c.ID, objc.Sel("autorelease"))
-	return rv
-}
-
-// NewCoreMLMultiArrayStorage creates a new CoreMLMultiArrayStorage instance.
-func NewCoreMLMultiArrayStorage() CoreMLMultiArrayStorage {
-	class := getCoreMLMultiArrayStorageClass()
-	rv := objc.SendIfResponds[CoreMLMultiArrayStorage](objc.ID(class.class), objc.Sel("new"))
 	return rv
 }

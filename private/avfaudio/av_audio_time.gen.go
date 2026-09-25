@@ -44,8 +44,8 @@ func (ac AVAudioTimeClass) Alloc() AVAudioTime {
 
 // # Methods
 //
-//   - [AVAudioTime.HostTimeValid]
-//   - [AVAudioTime.SampleTimeValid]
+//   - [AVAudioTime.IsHostTimeValid]
+//   - [AVAudioTime.IsSampleTimeValid]
 type AVAudioTime struct {
 	objectivec.Object
 }
@@ -62,15 +62,15 @@ var _ IAVAudioTime = AVAudioTime{}
 //
 // # Methods
 //
-//   - [IAVAudioTime.HostTimeValid]
-//   - [IAVAudioTime.SampleTimeValid]
+//   - [IAVAudioTime.IsHostTimeValid]
+//   - [IAVAudioTime.IsSampleTimeValid]
 type IAVAudioTime interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
-	HostTimeValid() bool
-	SampleTimeValid() bool
+	IsHostTimeValid() bool
+	IsSampleTimeValid() bool
 }
 
 // Init initializes the instance.
@@ -92,11 +92,11 @@ func NewAVAudioTime() AVAudioTime {
 	return rv
 }
 
-func (a AVAudioTime) HostTimeValid() bool {
-	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("hostTimeValid"))
+func (a AVAudioTime) IsHostTimeValid() bool {
+	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("isHostTimeValid"))
 	return rv
 }
-func (a AVAudioTime) SampleTimeValid() bool {
-	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("sampleTimeValid"))
+func (a AVAudioTime) IsSampleTimeValid() bool {
+	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("isSampleTimeValid"))
 	return rv
 }

@@ -142,7 +142,7 @@ func NewANEProgramForEvaluationWithControllerIntermediateBufferHandleQueueDepth(
 
 func (a ANEProgramForEvaluation) ProcessInputBuffersModelOptionsError(buffers objectivec.IObject, model objectivec.IObject, options objectivec.IObject) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](a.ID, objc.Sel("processInputBuffers:model:options:error:"), buffers, model, options, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("processInputBuffers:model:options:error:"), buffers, model, options, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -155,7 +155,7 @@ func (a ANEProgramForEvaluation) ProcessInputBuffersModelOptionsError(buffers ob
 }
 func (a ANEProgramForEvaluation) ProcessOutputSetModelOptionsError(set objectivec.IObject, model objectivec.IObject, options objectivec.IObject) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](a.ID, objc.Sel("processOutputSet:model:options:error:"), set, model, options, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("processOutputSet:model:options:error:"), set, model, options, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -168,7 +168,7 @@ func (a ANEProgramForEvaluation) ProcessOutputSetModelOptionsError(set objective
 }
 func (a ANEProgramForEvaluation) ProcessRequestModelQosQIndexModelStringIDOptionsReturnValueError(request objectivec.IObject, model objectivec.IObject, qos uint32, index uint64, id uint64, options objectivec.IObject, value *uint32) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](a.ID, objc.Sel("processRequest:model:qos:qIndex:modelStringID:options:returnValue:error:"), request, model, qos, index, id, options, unsafe.Pointer(value), unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("processRequest:model:qos:qIndex:modelStringID:options:returnValue:error:"), request, model, qos, index, id, options, unsafe.Pointer(value), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -181,7 +181,7 @@ func (a ANEProgramForEvaluation) ProcessRequestModelQosQIndexModelStringIDOption
 }
 func (a ANEProgramForEvaluation) ProcessSessionHintOptionsReportError(hint objectivec.IObject, options objectivec.IObject, report objectivec.IObject) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](a.ID, objc.Sel("processSessionHint:options:report:error:"), hint, options, report, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("processSessionHint:options:report:error:"), hint, options, report, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)

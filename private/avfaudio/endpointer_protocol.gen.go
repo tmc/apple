@@ -14,7 +14,7 @@ type Endpointer interface {
 	objectivec.IObject
 
 	// ConfigureWithASBDAndFrameRate protocol.
-	ConfigureWithASBDAndFrameRate(asbd coreaudiotypes.AudioStreamBasicDescription, rate uint32) bool
+	ConfigureWithASBDAndFrameRate(asbd *coreaudiotypes.AudioStreamBasicDescription, rate uint32) bool
 
 	// ConfigureWithSampleRateAndFrameRate protocol.
 	ConfigureWithSampleRateAndFrameRate(rate float64, rate2 uint32) bool
@@ -23,10 +23,10 @@ type Endpointer interface {
 	EndWaitTime() float64
 
 	// EndpointMode protocol.
-	EndpointMode() int
+	EndpointMode() int32
 
 	// GetStatus protocol.
-	GetStatus(status audiotoolbox.AudioQueueBuffer) int
+	GetStatus(status *audiotoolbox.AudioQueueBuffer) int32
 
 	// InterspeechWaitTime protocol.
 	InterspeechWaitTime() float64
@@ -67,7 +67,7 @@ func EndpointerObjectFromID(id objc.ID) EndpointerObject {
 	}
 }
 
-func (o EndpointerObject) ConfigureWithASBDAndFrameRate(asbd coreaudiotypes.AudioStreamBasicDescription, rate uint32) bool {
+func (o EndpointerObject) ConfigureWithASBDAndFrameRate(asbd *coreaudiotypes.AudioStreamBasicDescription, rate uint32) bool {
 	rv := objc.SendIfResponds[bool](o.ID, objc.Sel("configureWithASBD:andFrameRate:"), asbd, rate)
 	return rv
 }
@@ -79,12 +79,12 @@ func (o EndpointerObject) EndWaitTime() float64 {
 	rv := objc.SendIfResponds[float64](o.ID, objc.Sel("endWaitTime"))
 	return rv
 }
-func (o EndpointerObject) EndpointMode() int {
-	rv := objc.SendIfResponds[int](o.ID, objc.Sel("endpointMode"))
+func (o EndpointerObject) EndpointMode() int32 {
+	rv := objc.SendIfResponds[int32](o.ID, objc.Sel("endpointMode"))
 	return rv
 }
-func (o EndpointerObject) GetStatus(status audiotoolbox.AudioQueueBuffer) int {
-	rv := objc.SendIfResponds[int](o.ID, objc.Sel("getStatus:"), status)
+func (o EndpointerObject) GetStatus(status *audiotoolbox.AudioQueueBuffer) int32 {
+	rv := objc.SendIfResponds[int32](o.ID, objc.Sel("getStatus:"), status)
 	return rv
 }
 func (o EndpointerObject) InterspeechWaitTime() float64 {

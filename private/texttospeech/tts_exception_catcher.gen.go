@@ -85,7 +85,7 @@ func (_TTSExceptionCatcherClass TTSExceptionCatcherClass) CatchExceptionError(ex
 	_block0, _cleanup0 := NewVoidBlock(exception)
 	defer _cleanup0()
 	var errorPtr objc.ID
-	rv := objc.Send[bool](objc.ID(_TTSExceptionCatcherClass.class), objc.Sel("catchException:error:"), objc.ID(_block0), unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](objc.ID(_TTSExceptionCatcherClass.class), objc.Sel("catchException:error:"), objc.ID(_block0), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)

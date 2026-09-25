@@ -144,7 +144,7 @@ func NewAVAudioFileSecondaryReaderFormatError(reader objectivec.IObject, format 
 
 func (a AVAudioFile) InitForReadingFromExtAudioFileCommonFormatInterleavedError(file OpaqueExtAudioFileRef, format uint64, interleaved bool) (AVAudioFile, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](a.ID, objc.Sel("initForReadingFromExtAudioFile:commonFormat:interleaved:error:"), file, format, interleaved, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](a.ID, objc.Sel("initForReadingFromExtAudioFile:commonFormat:interleaved:error:"), file, format, interleaved, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return AVAudioFile{}, foundation.NSErrorFrom(errorPtr)
@@ -154,7 +154,7 @@ func (a AVAudioFile) InitForReadingFromExtAudioFileCommonFormatInterleavedError(
 }
 func (a AVAudioFile) InitForReadingFromExtAudioFileError(file OpaqueExtAudioFileRef) (AVAudioFile, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](a.ID, objc.Sel("initForReadingFromExtAudioFile:error:"), file, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](a.ID, objc.Sel("initForReadingFromExtAudioFile:error:"), file, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return AVAudioFile{}, foundation.NSErrorFrom(errorPtr)
@@ -164,7 +164,7 @@ func (a AVAudioFile) InitForReadingFromExtAudioFileError(file OpaqueExtAudioFile
 }
 func (a AVAudioFile) InitSecondaryReaderFormatError(reader objectivec.IObject, format objectivec.IObject) (AVAudioFile, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](a.ID, objc.Sel("initSecondaryReader:format:error:"), reader, format, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](a.ID, objc.Sel("initSecondaryReader:format:error:"), reader, format, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return AVAudioFile{}, foundation.NSErrorFrom(errorPtr)
@@ -174,6 +174,6 @@ func (a AVAudioFile) InitSecondaryReaderFormatError(reader objectivec.IObject, f
 }
 
 func (a AVAudioFile) Url() foundation.NSURL {
-	rv := objc.SendIfResponds[objc.ID](a.ID, objc.Sel("URL"))
+	rv := objc.SendIfResponds[objc.ID](a.ID, objc.Sel("url"))
 	return foundation.NSURLFromID(objc.ID(rv))
 }

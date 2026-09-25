@@ -76,8 +76,8 @@ func (ac AVSpeechSynthesizerClass) Alloc() AVSpeechSynthesizer {
 //   - [AVSpeechSynthesizer.SpeechSource]
 //   - [AVSpeechSynthesizer.SetSpeechSource]
 //   - [AVSpeechSynthesizer.SupportsAccurateWordCallbacks]
-//   - [AVSpeechSynthesizer.Paused]
-//   - [AVSpeechSynthesizer.Speaking]
+//   - [AVSpeechSynthesizer.IsPaused]
+//   - [AVSpeechSynthesizer.IsSpeaking]
 type AVSpeechSynthesizer struct {
 	objectivec.Object
 }
@@ -125,8 +125,8 @@ var _ IAVSpeechSynthesizer = AVSpeechSynthesizer{}
 //   - [IAVSpeechSynthesizer.SpeechSource]
 //   - [IAVSpeechSynthesizer.SetSpeechSource]
 //   - [IAVSpeechSynthesizer.SupportsAccurateWordCallbacks]
-//   - [IAVSpeechSynthesizer.Paused]
-//   - [IAVSpeechSynthesizer.Speaking]
+//   - [IAVSpeechSynthesizer.IsPaused]
+//   - [IAVSpeechSynthesizer.IsSpeaking]
 type IAVSpeechSynthesizer interface {
 	objectivec.IObject
 
@@ -163,8 +163,8 @@ type IAVSpeechSynthesizer interface {
 	SpeechSource() string
 	SetSpeechSource(value string)
 	SupportsAccurateWordCallbacks() objectivec.IObject
-	Paused() bool
-	Speaking() bool
+	IsPaused() bool
+	IsSpeaking() bool
 }
 
 // Init initializes the instance.
@@ -385,12 +385,12 @@ func (a AVSpeechSynthesizer) IsInternalSynth() bool {
 func (a AVSpeechSynthesizer) SetIsInternalSynth(value bool) {
 	objc.SendIfResponds[struct{}](a.ID, objc.Sel("setIsInternalSynth:"), value)
 }
-func (a AVSpeechSynthesizer) Paused() bool {
-	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("paused"))
+func (a AVSpeechSynthesizer) IsPaused() bool {
+	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("isPaused"))
 	return rv
 }
-func (a AVSpeechSynthesizer) Speaking() bool {
-	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("speaking"))
+func (a AVSpeechSynthesizer) IsSpeaking() bool {
+	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("isSpeaking"))
 	return rv
 }
 func (a AVSpeechSynthesizer) SpeechSource() string {

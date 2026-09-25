@@ -4,7 +4,6 @@ package virtualization
 
 import (
 	"sync"
-	"unsafe"
 
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
@@ -46,7 +45,6 @@ func (vc VZAudioInputStreamSourceClass) Alloc() VZAudioInputStreamSource {
 
 // # Methods
 //
-//   - [VZAudioInputStreamSource._attachment]
 //   - [VZAudioInputStreamSource._init]
 //   - [VZAudioInputStreamSource.DebugDescription]
 //   - [VZAudioInputStreamSource.Description]
@@ -68,7 +66,6 @@ var _ IVZAudioInputStreamSource = VZAudioInputStreamSource{}
 //
 // # Methods
 //
-//   - [IVZAudioInputStreamSource._attachment]
 //   - [IVZAudioInputStreamSource._init]
 //   - [IVZAudioInputStreamSource.DebugDescription]
 //   - [IVZAudioInputStreamSource.Description]
@@ -79,7 +76,6 @@ type IVZAudioInputStreamSource interface {
 
 	// Topic: Methods
 
-	_attachment() unsafe.Pointer
 	_init() objectivec.IObject
 	DebugDescription() string
 	Description() string
@@ -111,23 +107,6 @@ func (v VZAudioInputStreamSource) _init() objectivec.IObject {
 	return objectivec.Object{ID: rv}
 }
 
-func (v VZAudioInputStreamSource) _attachment() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](v.ID, objc.Sel("_attachment"))
-	return rv
-}
-
-// CanAttachment reports whether the receiver responds to the private selector _attachment.
-func (v VZAudioInputStreamSource) CanAttachment() bool {
-	return objc.RespondsToSelector(v.ID, objc.Sel("_attachment"))
-}
-
-// Attachment is an exported wrapper for the private property _attachment.
-func (v VZAudioInputStreamSource) Attachment() (unsafe.Pointer, error) {
-	if !objc.RespondsToSelector(v.ID, objc.Sel("_attachment")) {
-		return nil, &objc.UnrecognizedSelectorError{Selector: "_attachment"}
-	}
-	return v._attachment(), nil
-}
 func (v VZAudioInputStreamSource) DebugDescription() string {
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("debugDescription"))
 	return foundation.NSStringFromID(rv).String()

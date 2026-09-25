@@ -90,7 +90,7 @@ func (_MLFeatureTypeUtilsClass MLFeatureTypeUtilsClass) DescriptionForType(type_
 }
 func (_MLFeatureTypeUtilsClass MLFeatureTypeUtilsClass) FeatureDescriptionWithNameConsistentWithFeatureValuesError(name objectivec.IObject, values objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](objc.ID(_MLFeatureTypeUtilsClass.class), objc.Sel("featureDescriptionWithName:consistentWithFeatureValues:error:"), name, values, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](objc.ID(_MLFeatureTypeUtilsClass.class), objc.Sel("featureDescriptionWithName:consistentWithFeatureValues:error:"), name, values, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
@@ -104,7 +104,7 @@ func (_MLFeatureTypeUtilsClass MLFeatureTypeUtilsClass) FeatureTypeForObject(obj
 }
 func (_MLFeatureTypeUtilsClass MLFeatureTypeUtilsClass) FeatureTypeForValuesInArrayError(array objectivec.IObject) (int64, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[int64](objc.ID(_MLFeatureTypeUtilsClass.class), objc.Sel("featureTypeForValuesInArray:error:"), array, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[int64](objc.ID(_MLFeatureTypeUtilsClass.class), objc.Sel("featureTypeForValuesInArray:error:"), array, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return 0, foundation.NSErrorFrom(errorPtr)
@@ -114,7 +114,7 @@ func (_MLFeatureTypeUtilsClass MLFeatureTypeUtilsClass) FeatureTypeForValuesInAr
 }
 func (_MLFeatureTypeUtilsClass MLFeatureTypeUtilsClass) FeatureValuesWithConsistentTypeFromArrayError(array objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](objc.ID(_MLFeatureTypeUtilsClass.class), objc.Sel("featureValuesWithConsistentTypeFromArray:error:"), array, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](objc.ID(_MLFeatureTypeUtilsClass.class), objc.Sel("featureValuesWithConsistentTypeFromArray:error:"), array, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)

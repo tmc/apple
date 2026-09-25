@@ -42,9 +42,6 @@ func (gc GTAGX2InstructionPCStatInfoClassClass) Alloc() GTAGX2InstructionPCStatI
 	return rv
 }
 
-// # Methods
-//
-//   - [GTAGX2InstructionPCStatInfoClass.InstructionPCStatInfo]
 type GTAGX2InstructionPCStatInfoClass struct {
 	objectivec.Object
 }
@@ -58,16 +55,8 @@ func GTAGX2InstructionPCStatInfoClassFromID(id objc.ID) GTAGX2InstructionPCStatI
 var _ IGTAGX2InstructionPCStatInfoClass = GTAGX2InstructionPCStatInfoClass{}
 
 // An interface definition for the [GTAGX2InstructionPCStatInfoClass] class.
-//
-// # Methods
-//
-//   - [IGTAGX2InstructionPCStatInfoClass.InstructionPCStatInfo]
 type IGTAGX2InstructionPCStatInfoClass interface {
 	objectivec.IObject
-
-	// Topic: Methods
-
-	InstructionPCStatInfo() InstructionPCStatInfo
 }
 
 // Init initializes the instance.
@@ -87,9 +76,4 @@ func NewGTAGX2InstructionPCStatInfoClass() GTAGX2InstructionPCStatInfoClass {
 	class := getGTAGX2InstructionPCStatInfoClassClass()
 	rv := objc.SendIfResponds[GTAGX2InstructionPCStatInfoClass](objc.ID(class.class), objc.Sel("new"))
 	return rv
-}
-
-func (g GTAGX2InstructionPCStatInfoClass) InstructionPCStatInfo() InstructionPCStatInfo {
-	rv := objc.SendIfResponds[InstructionPCStatInfo](g.ID, objc.Sel("instructionPCStatInfo"))
-	return InstructionPCStatInfo(rv)
 }

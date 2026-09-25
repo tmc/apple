@@ -4,7 +4,6 @@ package virtualization
 
 import (
 	"sync"
-	"unsafe"
 
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
@@ -47,7 +46,6 @@ func (vc VZLinuxRosettaCachingOptionsClass) Alloc() VZLinuxRosettaCachingOptions
 // # Methods
 //
 //   - [VZLinuxRosettaCachingOptions._init]
-//   - [VZLinuxRosettaCachingOptions._options]
 //   - [VZLinuxRosettaCachingOptions.DebugDescription]
 //   - [VZLinuxRosettaCachingOptions.Description]
 //   - [VZLinuxRosettaCachingOptions.Hash]
@@ -69,7 +67,6 @@ var _ IVZLinuxRosettaCachingOptions = VZLinuxRosettaCachingOptions{}
 // # Methods
 //
 //   - [IVZLinuxRosettaCachingOptions._init]
-//   - [IVZLinuxRosettaCachingOptions._options]
 //   - [IVZLinuxRosettaCachingOptions.DebugDescription]
 //   - [IVZLinuxRosettaCachingOptions.Description]
 //   - [IVZLinuxRosettaCachingOptions.Hash]
@@ -80,7 +77,6 @@ type IVZLinuxRosettaCachingOptions interface {
 	// Topic: Methods
 
 	_init() objectivec.IObject
-	_options() unsafe.Pointer
 	DebugDescription() string
 	Description() string
 	Hash() uint64
@@ -111,23 +107,6 @@ func (v VZLinuxRosettaCachingOptions) _init() objectivec.IObject {
 	return objectivec.Object{ID: rv}
 }
 
-func (v VZLinuxRosettaCachingOptions) _options() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](v.ID, objc.Sel("_options"))
-	return rv
-}
-
-// CanOptions reports whether the receiver responds to the private selector _options.
-func (v VZLinuxRosettaCachingOptions) CanOptions() bool {
-	return objc.RespondsToSelector(v.ID, objc.Sel("_options"))
-}
-
-// Options is an exported wrapper for the private property _options.
-func (v VZLinuxRosettaCachingOptions) Options() (unsafe.Pointer, error) {
-	if !objc.RespondsToSelector(v.ID, objc.Sel("_options")) {
-		return nil, &objc.UnrecognizedSelectorError{Selector: "_options"}
-	}
-	return v._options(), nil
-}
 func (v VZLinuxRosettaCachingOptions) DebugDescription() string {
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("debugDescription"))
 	return foundation.NSStringFromID(rv).String()

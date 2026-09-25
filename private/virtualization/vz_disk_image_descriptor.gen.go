@@ -50,12 +50,11 @@ func (vc VZDiskImageDescriptorClass) Alloc() VZDiskImageDescriptor {
 //   - [VZDiskImageDescriptor.BackendType]
 //   - [VZDiskImageDescriptor.CachingMode]
 //   - [VZDiskImageDescriptor.SetCachingMode]
-//   - [VZDiskImageDescriptor.IsReadOnly]
 //   - [VZDiskImageDescriptor.SetBackendType]
 //   - [VZDiskImageDescriptor.SynchronizationMode]
 //   - [VZDiskImageDescriptor.SetSynchronizationMode]
 //   - [VZDiskImageDescriptor.InitWithURL]
-//   - [VZDiskImageDescriptor.ReadOnly]
+//   - [VZDiskImageDescriptor.IsReadOnly]
 //   - [VZDiskImageDescriptor.SetReadOnly]
 type VZDiskImageDescriptor struct {
 	objectivec.Object
@@ -78,12 +77,11 @@ var _ IVZDiskImageDescriptor = VZDiskImageDescriptor{}
 //   - [IVZDiskImageDescriptor.BackendType]
 //   - [IVZDiskImageDescriptor.CachingMode]
 //   - [IVZDiskImageDescriptor.SetCachingMode]
-//   - [IVZDiskImageDescriptor.IsReadOnly]
 //   - [IVZDiskImageDescriptor.SetBackendType]
 //   - [IVZDiskImageDescriptor.SynchronizationMode]
 //   - [IVZDiskImageDescriptor.SetSynchronizationMode]
 //   - [IVZDiskImageDescriptor.InitWithURL]
-//   - [IVZDiskImageDescriptor.ReadOnly]
+//   - [IVZDiskImageDescriptor.IsReadOnly]
 //   - [IVZDiskImageDescriptor.SetReadOnly]
 type IVZDiskImageDescriptor interface {
 	objectivec.IObject
@@ -95,12 +93,11 @@ type IVZDiskImageDescriptor interface {
 	BackendType() int64
 	CachingMode() int64
 	SetCachingMode(value int64)
-	IsReadOnly() bool
 	SetBackendType(type_ int64)
 	SynchronizationMode() int64
 	SetSynchronizationMode(value int64)
 	InitWithURL(url foundation.NSURL) VZDiskImageDescriptor
-	ReadOnly() bool
+	IsReadOnly() bool
 	SetReadOnly(value bool)
 }
 
@@ -133,10 +130,6 @@ func (v VZDiskImageDescriptor) BackendType() int64 {
 	rv := objc.SendIfResponds[int64](v.ID, objc.Sel("backendType"))
 	return rv
 }
-func (v VZDiskImageDescriptor) IsReadOnly() bool {
-	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("isReadOnly"))
-	return rv
-}
 func (v VZDiskImageDescriptor) SetBackendType(type_ int64) {
 	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("setBackendType:"), type_)
 }
@@ -159,8 +152,8 @@ func (v VZDiskImageDescriptor) CachingMode() int64 {
 func (v VZDiskImageDescriptor) SetCachingMode(value int64) {
 	objc.SendIfResponds[struct{}](v.ID, objc.Sel("setCachingMode:"), value)
 }
-func (v VZDiskImageDescriptor) ReadOnly() bool {
-	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("readOnly"))
+func (v VZDiskImageDescriptor) IsReadOnly() bool {
+	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("isReadOnly"))
 	return rv
 }
 func (v VZDiskImageDescriptor) SetReadOnly(value bool) {

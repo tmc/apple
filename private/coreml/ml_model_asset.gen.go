@@ -204,7 +204,7 @@ func NewMLModelAssetWithURLError(url foundation.NSURL) (MLModelAsset, error) {
 
 func (m MLModelAsset) ClassifierWithError() (objectivec.IObject, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](m.ID, objc.Sel("classifierWithError:"), unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("classifierWithError:"), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
@@ -222,7 +222,7 @@ func (m MLModelAsset) ModelStructureWithCompletionHandler(handler ErrorHandler) 
 }
 func (m MLModelAsset) ModelWithConfigurationError(configuration objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](m.ID, objc.Sel("modelWithConfiguration:error:"), configuration, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("modelWithConfiguration:error:"), configuration, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
@@ -232,7 +232,7 @@ func (m MLModelAsset) ModelWithConfigurationError(configuration objectivec.IObje
 }
 func (m MLModelAsset) ModelWithError() (objectivec.IObject, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](m.ID, objc.Sel("modelWithError:"), unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("modelWithError:"), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
@@ -242,7 +242,7 @@ func (m MLModelAsset) ModelWithError() (objectivec.IObject, error) {
 }
 func (m MLModelAsset) RegressorWithError() (objectivec.IObject, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](m.ID, objc.Sel("regressorWithError:"), unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("regressorWithError:"), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
@@ -264,7 +264,7 @@ func (m MLModelAsset) InitWithResourceFactoryConfiguration(factory objectivec.IO
 }
 func (m MLModelAsset) InitWithURLConfigurationError(url foundation.NSURL, configuration objectivec.IObject) (MLModelAsset, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](m.ID, objc.Sel("initWithURL:configuration:error:"), url, configuration, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("initWithURL:configuration:error:"), url, configuration, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return MLModelAsset{}, foundation.NSErrorFrom(errorPtr)
@@ -274,7 +274,7 @@ func (m MLModelAsset) InitWithURLConfigurationError(url foundation.NSURL, config
 }
 func (m MLModelAsset) InitWithURLError(url foundation.NSURL) (MLModelAsset, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](m.ID, objc.Sel("initWithURL:error:"), url, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("initWithURL:error:"), url, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return MLModelAsset{}, foundation.NSErrorFrom(errorPtr)
@@ -285,7 +285,7 @@ func (m MLModelAsset) InitWithURLError(url foundation.NSURL) (MLModelAsset, erro
 
 func (_MLModelAssetClass MLModelAssetClass) _modelAssetWithSpecificationDataBlobMappingError(data objectivec.IObject, mapping objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](objc.ID(_MLModelAssetClass.class), objc.Sel("_modelAssetWithSpecificationData:blobMapping:error:"), data, mapping, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](objc.ID(_MLModelAssetClass.class), objc.Sel("_modelAssetWithSpecificationData:blobMapping:error:"), data, mapping, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
@@ -295,7 +295,7 @@ func (_MLModelAssetClass MLModelAssetClass) _modelAssetWithSpecificationDataBlob
 }
 func (_MLModelAssetClass MLModelAssetClass) FetchNetworkURLFromCompiledModelAtURLError(url foundation.NSURL) (objectivec.IObject, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](objc.ID(_MLModelAssetClass.class), objc.Sel("fetchNetworkURLFromCompiledModelAtURL:error:"), url, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](objc.ID(_MLModelAssetClass.class), objc.Sel("fetchNetworkURLFromCompiledModelAtURL:error:"), url, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
@@ -309,7 +309,7 @@ func (_MLModelAssetClass MLModelAssetClass) IsANESupported() bool {
 }
 func (_MLModelAssetClass MLModelAssetClass) ModelAssetDataByLoadingBlobFileReferencesInModelSpecificationAtURLBlobMappingError(url foundation.NSURL, mapping []objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](objc.ID(_MLModelAssetClass.class), objc.Sel("modelAssetDataByLoadingBlobFileReferencesInModelSpecificationAtURL:blobMapping:error:"), url, objectivec.IObjectSliceToNSArray(mapping), unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](objc.ID(_MLModelAssetClass.class), objc.Sel("modelAssetDataByLoadingBlobFileReferencesInModelSpecificationAtURL:blobMapping:error:"), url, objectivec.IObjectSliceToNSArray(mapping), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
@@ -319,7 +319,7 @@ func (_MLModelAssetClass MLModelAssetClass) ModelAssetDataByLoadingBlobFileRefer
 }
 func (_MLModelAssetClass MLModelAssetClass) ModelAssetDataByResolvingBlobFileReferencesIntoInMemoryValuesInModelSpecificationAtURLError(url foundation.NSURL) (objectivec.IObject, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](objc.ID(_MLModelAssetClass.class), objc.Sel("modelAssetDataByResolvingBlobFileReferencesIntoInMemoryValuesInModelSpecificationAtURL:error:"), url, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](objc.ID(_MLModelAssetClass.class), objc.Sel("modelAssetDataByResolvingBlobFileReferencesIntoInMemoryValuesInModelSpecificationAtURL:error:"), url, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
@@ -329,7 +329,7 @@ func (_MLModelAssetClass MLModelAssetClass) ModelAssetDataByResolvingBlobFileRef
 }
 func (_MLModelAssetClass MLModelAssetClass) ModelAssetWithSpecificationCompilerOptionsError(specification unsafe.Pointer, options objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](objc.ID(_MLModelAssetClass.class), objc.Sel("modelAssetWithSpecification:compilerOptions:error:"), specification, options, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](objc.ID(_MLModelAssetClass.class), objc.Sel("modelAssetWithSpecification:compilerOptions:error:"), specification, options, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
@@ -339,7 +339,7 @@ func (_MLModelAssetClass MLModelAssetClass) ModelAssetWithSpecificationCompilerO
 }
 func (_MLModelAssetClass MLModelAssetClass) ModelAssetWithSpecificationError(specification unsafe.Pointer) (objectivec.IObject, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](objc.ID(_MLModelAssetClass.class), objc.Sel("modelAssetWithSpecification:error:"), specification, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](objc.ID(_MLModelAssetClass.class), objc.Sel("modelAssetWithSpecification:error:"), specification, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
@@ -349,7 +349,7 @@ func (_MLModelAssetClass MLModelAssetClass) ModelAssetWithSpecificationError(spe
 }
 func (_MLModelAssetClass MLModelAssetClass) ModelAssetWithSpecificationDataBlobMappingError(data objectivec.IObject, mapping objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](objc.ID(_MLModelAssetClass.class), objc.Sel("modelAssetWithSpecificationData:blobMapping:error:"), data, mapping, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](objc.ID(_MLModelAssetClass.class), objc.Sel("modelAssetWithSpecificationData:blobMapping:error:"), data, mapping, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
@@ -359,7 +359,7 @@ func (_MLModelAssetClass MLModelAssetClass) ModelAssetWithSpecificationDataBlobM
 }
 func (_MLModelAssetClass MLModelAssetClass) ModelAssetWithSpecificationDataError(data objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](objc.ID(_MLModelAssetClass.class), objc.Sel("modelAssetWithSpecificationData:error:"), data, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](objc.ID(_MLModelAssetClass.class), objc.Sel("modelAssetWithSpecificationData:error:"), data, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
@@ -369,7 +369,7 @@ func (_MLModelAssetClass MLModelAssetClass) ModelAssetWithSpecificationDataError
 }
 func (_MLModelAssetClass MLModelAssetClass) ModelAssetWithSpecificationURLCompilerOptionsError(url foundation.NSURL, options objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](objc.ID(_MLModelAssetClass.class), objc.Sel("modelAssetWithSpecificationURL:compilerOptions:error:"), url, options, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](objc.ID(_MLModelAssetClass.class), objc.Sel("modelAssetWithSpecificationURL:compilerOptions:error:"), url, options, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
@@ -379,7 +379,7 @@ func (_MLModelAssetClass MLModelAssetClass) ModelAssetWithSpecificationURLCompil
 }
 func (_MLModelAssetClass MLModelAssetClass) ModelAssetWithSpecificationURLError(url foundation.NSURL) (objectivec.IObject, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](objc.ID(_MLModelAssetClass.class), objc.Sel("modelAssetWithSpecificationURL:error:"), url, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](objc.ID(_MLModelAssetClass.class), objc.Sel("modelAssetWithSpecificationURL:error:"), url, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
@@ -389,7 +389,7 @@ func (_MLModelAssetClass MLModelAssetClass) ModelAssetWithSpecificationURLError(
 }
 func (_MLModelAssetClass MLModelAssetClass) ModelAssetWithURLConfigurationError(url foundation.NSURL, configuration objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](objc.ID(_MLModelAssetClass.class), objc.Sel("modelAssetWithURL:configuration:error:"), url, configuration, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](objc.ID(_MLModelAssetClass.class), objc.Sel("modelAssetWithURL:configuration:error:"), url, configuration, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
@@ -399,7 +399,7 @@ func (_MLModelAssetClass MLModelAssetClass) ModelAssetWithURLConfigurationError(
 }
 func (_MLModelAssetClass MLModelAssetClass) ModelAssetWithURLError(url foundation.NSURL) (objectivec.IObject, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](objc.ID(_MLModelAssetClass.class), objc.Sel("modelAssetWithURL:error:"), url, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](objc.ID(_MLModelAssetClass.class), objc.Sel("modelAssetWithURL:error:"), url, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
@@ -410,7 +410,7 @@ func (_MLModelAssetClass MLModelAssetClass) ModelAssetWithURLError(url foundatio
 func (_MLModelAssetClass MLModelAssetClass) NeedsANECompilationForModelAtURLResultError(url foundation.NSURL) (bool, error) {
 	var result bool
 	var errorPtr objc.ID
-	rv := objc.Send[bool](objc.ID(_MLModelAssetClass.class), objc.Sel("needsANECompilationForModelAtURL:result:error:"), url, unsafe.Pointer(&result), unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](objc.ID(_MLModelAssetClass.class), objc.Sel("needsANECompilationForModelAtURL:result:error:"), url, unsafe.Pointer(&result), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -422,7 +422,7 @@ func (_MLModelAssetClass MLModelAssetClass) NeedsANECompilationForModelAtURLResu
 }
 func (_MLModelAssetClass MLModelAssetClass) PurgeANEBinaryForModelAtURLError(url foundation.NSURL) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](objc.ID(_MLModelAssetClass.class), objc.Sel("purgeANEBinaryForModelAtURL:error:"), url, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](objc.ID(_MLModelAssetClass.class), objc.Sel("purgeANEBinaryForModelAtURL:error:"), url, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -435,7 +435,7 @@ func (_MLModelAssetClass MLModelAssetClass) PurgeANEBinaryForModelAtURLError(url
 }
 func (_MLModelAssetClass MLModelAssetClass) PurgeANEIRForModelAtURLError(url foundation.NSURL) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](objc.ID(_MLModelAssetClass.class), objc.Sel("purgeANEIRForModelAtURL:error:"), url, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](objc.ID(_MLModelAssetClass.class), objc.Sel("purgeANEIRForModelAtURL:error:"), url, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)

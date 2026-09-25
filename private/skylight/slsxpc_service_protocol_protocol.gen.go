@@ -44,7 +44,7 @@ type SLSXPCServiceProtocol interface {
 	NotifyQueue() objectivec.IObject
 
 	// SendXPCDictionary protocol.
-	SendXPCDictionary(xPCDictionary objectivec.IObject) int
+	SendXPCDictionary(xPCDictionary objectivec.IObject) int32
 
 	// SendXPCDictionarySync protocol.
 	SendXPCDictionarySync(sync objectivec.IObject) objectivec.IObject
@@ -113,8 +113,8 @@ func (o SLSXPCServiceProtocolObject) NotifyQueue() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](o.ID, objc.Sel("notifyQueue"))
 	return objectivec.Object{ID: rv}
 }
-func (o SLSXPCServiceProtocolObject) SendXPCDictionary(xPCDictionary objectivec.IObject) int {
-	rv := objc.SendIfResponds[int](o.ID, objc.Sel("sendXPCDictionary:"), xPCDictionary)
+func (o SLSXPCServiceProtocolObject) SendXPCDictionary(xPCDictionary objectivec.IObject) int32 {
+	rv := objc.SendIfResponds[int32](o.ID, objc.Sel("sendXPCDictionary:"), xPCDictionary)
 	return rv
 }
 func (o SLSXPCServiceProtocolObject) SendXPCDictionarySync(sync objectivec.IObject) objectivec.IObject {

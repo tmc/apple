@@ -59,21 +59,8 @@ type ITextToSpeechBufferedAudioQueue interface {
 	objectivec.IObject
 }
 
-// Init initializes the instance.
-func (t TextToSpeechBufferedAudioQueue) Init() TextToSpeechBufferedAudioQueue {
-	rv := objc.SendIfResponds[TextToSpeechBufferedAudioQueue](t.ID, objc.Sel("init"))
-	return rv
-}
-
 // Autorelease adds the receiver to the current autorelease pool.
 func (t TextToSpeechBufferedAudioQueue) Autorelease() TextToSpeechBufferedAudioQueue {
 	rv := objc.SendIfResponds[TextToSpeechBufferedAudioQueue](t.ID, objc.Sel("autorelease"))
-	return rv
-}
-
-// NewTextToSpeechBufferedAudioQueue creates a new TextToSpeechBufferedAudioQueue instance.
-func NewTextToSpeechBufferedAudioQueue() TextToSpeechBufferedAudioQueue {
-	class := getTextToSpeechBufferedAudioQueueClass()
-	rv := objc.SendIfResponds[TextToSpeechBufferedAudioQueue](objc.ID(class.class), objc.Sel("new"))
 	return rv
 }

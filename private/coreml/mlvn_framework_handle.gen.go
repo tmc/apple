@@ -61,15 +61,13 @@ func (mc MLVNFrameworkHandleClass) Alloc() MLVNFrameworkHandle {
 //   - [MLVNFrameworkHandle.DetectionPrintsFromPixelBuffersImpl]
 //   - [MLVNFrameworkHandle.DetectionPrintsFromPixelBuffersUsesCPUOnlyImpl]
 //   - [MLVNFrameworkHandle.ElementCountForScenePrintRequestRevision]
-//   - [MLVNFrameworkHandle.IsValid]
 //   - [MLVNFrameworkHandle.LengthInBytesForScenePrintRequestRevision]
 //   - [MLVNFrameworkHandle.ScenePrintElementCountImpl]
 //   - [MLVNFrameworkHandle.ScenePrintLengthImpl]
 //   - [MLVNFrameworkHandle.ScenePrintsFromPixelBuffersVersionAugmentationOptionsUseCPUOnlyError]
 //   - [MLVNFrameworkHandle.ScenePrintsFromPixelBuffersImpl]
 //   - [MLVNFrameworkHandle.ScenePrintsFromPixelBuffersUsesCPUOnlyImpl]
-//   - [MLVNFrameworkHandle.ValidForObjectprint]
-//   - [MLVNFrameworkHandle.ValidForSceneprint]
+//   - [MLVNFrameworkHandle.IsValid]
 type MLVNFrameworkHandle struct {
 	objectivec.Object
 }
@@ -98,15 +96,13 @@ var _ IMLVNFrameworkHandle = MLVNFrameworkHandle{}
 //   - [IMLVNFrameworkHandle.DetectionPrintsFromPixelBuffersImpl]
 //   - [IMLVNFrameworkHandle.DetectionPrintsFromPixelBuffersUsesCPUOnlyImpl]
 //   - [IMLVNFrameworkHandle.ElementCountForScenePrintRequestRevision]
-//   - [IMLVNFrameworkHandle.IsValid]
 //   - [IMLVNFrameworkHandle.LengthInBytesForScenePrintRequestRevision]
 //   - [IMLVNFrameworkHandle.ScenePrintElementCountImpl]
 //   - [IMLVNFrameworkHandle.ScenePrintLengthImpl]
 //   - [IMLVNFrameworkHandle.ScenePrintsFromPixelBuffersVersionAugmentationOptionsUseCPUOnlyError]
 //   - [IMLVNFrameworkHandle.ScenePrintsFromPixelBuffersImpl]
 //   - [IMLVNFrameworkHandle.ScenePrintsFromPixelBuffersUsesCPUOnlyImpl]
-//   - [IMLVNFrameworkHandle.ValidForObjectprint]
-//   - [IMLVNFrameworkHandle.ValidForSceneprint]
+//   - [IMLVNFrameworkHandle.IsValid]
 type IMLVNFrameworkHandle interface {
 	objectivec.IObject
 
@@ -124,15 +120,13 @@ type IMLVNFrameworkHandle interface {
 	DetectionPrintsFromPixelBuffersImpl() VoidHandler
 	DetectionPrintsFromPixelBuffersUsesCPUOnlyImpl() VoidHandler
 	ElementCountForScenePrintRequestRevision(revision uint64) uint64
-	IsValid() bool
 	LengthInBytesForScenePrintRequestRevision(revision uint64) uint64
 	ScenePrintElementCountImpl() VoidHandler
 	ScenePrintLengthImpl() VoidHandler
 	ScenePrintsFromPixelBuffersVersionAugmentationOptionsUseCPUOnlyError(buffers corevideo.CVImageBufferRef, version uint64, options objectivec.IObject, cPUOnly bool) (objectivec.IObject, error)
 	ScenePrintsFromPixelBuffersImpl() VoidHandler
 	ScenePrintsFromPixelBuffersUsesCPUOnlyImpl() VoidHandler
-	ValidForObjectprint() bool
-	ValidForSceneprint() bool
+	IsValid() bool
 }
 
 // Init initializes the instance.
@@ -156,7 +150,7 @@ func NewMLVNFrameworkHandle() MLVNFrameworkHandle {
 
 func (m MLVNFrameworkHandle) CreatePixelBufferFromCGImageConstraintCropRectCropAndScaleOptionOptionsError(cGImage coregraphics.CGImageRef, constraint objectivec.IObject, rect corefoundation.CGRect, option uint64, options objectivec.IObject) (corevideo.CVImageBufferRef, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[corevideo.CVImageBufferRef](m.ID, objc.Sel("createPixelBufferFromCGImage:constraint:cropRect:cropAndScaleOption:options:error:"), cGImage, constraint, rect, option, options, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[corevideo.CVImageBufferRef](m.ID, objc.Sel("createPixelBufferFromCGImage:constraint:cropRect:cropAndScaleOption:options:error:"), cGImage, constraint, rect, option, options, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return *new(corevideo.CVImageBufferRef), foundation.NSErrorFrom(errorPtr)
@@ -166,7 +160,7 @@ func (m MLVNFrameworkHandle) CreatePixelBufferFromCGImageConstraintCropRectCropA
 }
 func (m MLVNFrameworkHandle) CreatePixelBufferFromImageAtURLConstraintCropRectCropAndScaleOptionOptionsError(url foundation.NSURL, constraint objectivec.IObject, rect corefoundation.CGRect, option uint64, options objectivec.IObject) (corevideo.CVImageBufferRef, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[corevideo.CVImageBufferRef](m.ID, objc.Sel("createPixelBufferFromImageAtURL:constraint:cropRect:cropAndScaleOption:options:error:"), url, constraint, rect, option, options, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[corevideo.CVImageBufferRef](m.ID, objc.Sel("createPixelBufferFromImageAtURL:constraint:cropRect:cropAndScaleOption:options:error:"), url, constraint, rect, option, options, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return *new(corevideo.CVImageBufferRef), foundation.NSErrorFrom(errorPtr)
@@ -176,7 +170,7 @@ func (m MLVNFrameworkHandle) CreatePixelBufferFromImageAtURLConstraintCropRectCr
 }
 func (m MLVNFrameworkHandle) CreatePixelBufferFromVNImageBufferConstraintCropRectCropAndScaleOptionOptionsError(buffer objectivec.IObject, constraint objectivec.IObject, rect corefoundation.CGRect, option uint64, options objectivec.IObject) (corevideo.CVImageBufferRef, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[corevideo.CVImageBufferRef](m.ID, objc.Sel("createPixelBufferFromVNImageBuffer:constraint:cropRect:cropAndScaleOption:options:error:"), buffer, constraint, rect, option, options, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[corevideo.CVImageBufferRef](m.ID, objc.Sel("createPixelBufferFromVNImageBuffer:constraint:cropRect:cropAndScaleOption:options:error:"), buffer, constraint, rect, option, options, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return *new(corevideo.CVImageBufferRef), foundation.NSErrorFrom(errorPtr)
@@ -194,7 +188,7 @@ func (m MLVNFrameworkHandle) DetectionPrintSupportedRevisions() objectivec.IObje
 }
 func (m MLVNFrameworkHandle) DetectionPrintsFromPixelBuffersVersionAugmentationOptionsUseCPUOnlyError(buffers corevideo.CVImageBufferRef, version uint64, options objectivec.IObject, cPUOnly bool) (objectivec.IObject, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](m.ID, objc.Sel("detectionPrintsFromPixelBuffers:version:augmentationOptions:useCPUOnly:error:"), buffers, version, options, cPUOnly, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("detectionPrintsFromPixelBuffers:version:augmentationOptions:useCPUOnly:error:"), buffers, version, options, cPUOnly, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
@@ -206,17 +200,13 @@ func (m MLVNFrameworkHandle) ElementCountForScenePrintRequestRevision(revision u
 	rv := objc.SendIfResponds[uint64](m.ID, objc.Sel("elementCountForScenePrintRequestRevision:"), revision)
 	return rv
 }
-func (m MLVNFrameworkHandle) IsValid() bool {
-	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("isValid"))
-	return rv
-}
 func (m MLVNFrameworkHandle) LengthInBytesForScenePrintRequestRevision(revision uint64) uint64 {
 	rv := objc.SendIfResponds[uint64](m.ID, objc.Sel("lengthInBytesForScenePrintRequestRevision:"), revision)
 	return rv
 }
 func (m MLVNFrameworkHandle) ScenePrintsFromPixelBuffersVersionAugmentationOptionsUseCPUOnlyError(buffers corevideo.CVImageBufferRef, version uint64, options objectivec.IObject, cPUOnly bool) (objectivec.IObject, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](m.ID, objc.Sel("scenePrintsFromPixelBuffers:version:augmentationOptions:useCPUOnly:error:"), buffers, version, options, cPUOnly, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("scenePrintsFromPixelBuffers:version:augmentationOptions:useCPUOnly:error:"), buffers, version, options, cPUOnly, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
@@ -278,11 +268,7 @@ func (m MLVNFrameworkHandle) ScenePrintsFromPixelBuffersUsesCPUOnlyImpl() VoidHa
 	_ = rv
 	return nil
 }
-func (m MLVNFrameworkHandle) ValidForObjectprint() bool {
-	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("validForObjectprint"))
-	return rv
-}
-func (m MLVNFrameworkHandle) ValidForSceneprint() bool {
-	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("validForSceneprint"))
+func (m MLVNFrameworkHandle) IsValid() bool {
+	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("isValid"))
 	return rv
 }

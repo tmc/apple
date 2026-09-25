@@ -59,21 +59,8 @@ type ISkyLightPKGSystemStatusIndicatorsLayerGenerator interface {
 	objectivec.IObject
 }
 
-// Init initializes the instance.
-func (s SkyLightPKGSystemStatusIndicatorsLayerGenerator) Init() SkyLightPKGSystemStatusIndicatorsLayerGenerator {
-	rv := objc.SendIfResponds[SkyLightPKGSystemStatusIndicatorsLayerGenerator](s.ID, objc.Sel("init"))
-	return rv
-}
-
 // Autorelease adds the receiver to the current autorelease pool.
 func (s SkyLightPKGSystemStatusIndicatorsLayerGenerator) Autorelease() SkyLightPKGSystemStatusIndicatorsLayerGenerator {
 	rv := objc.SendIfResponds[SkyLightPKGSystemStatusIndicatorsLayerGenerator](s.ID, objc.Sel("autorelease"))
-	return rv
-}
-
-// NewSkyLightPKGSystemStatusIndicatorsLayerGenerator creates a new SkyLightPKGSystemStatusIndicatorsLayerGenerator instance.
-func NewSkyLightPKGSystemStatusIndicatorsLayerGenerator() SkyLightPKGSystemStatusIndicatorsLayerGenerator {
-	class := getSkyLightPKGSystemStatusIndicatorsLayerGeneratorClass()
-	rv := objc.SendIfResponds[SkyLightPKGSystemStatusIndicatorsLayerGenerator](objc.ID(class.class), objc.Sel("new"))
 	return rv
 }

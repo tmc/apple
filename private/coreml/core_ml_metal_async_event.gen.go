@@ -59,21 +59,8 @@ type ICoreMLMetalAsyncEvent interface {
 	objectivec.IObject
 }
 
-// Init initializes the instance.
-func (c CoreMLMetalAsyncEvent) Init() CoreMLMetalAsyncEvent {
-	rv := objc.SendIfResponds[CoreMLMetalAsyncEvent](c.ID, objc.Sel("init"))
-	return rv
-}
-
 // Autorelease adds the receiver to the current autorelease pool.
 func (c CoreMLMetalAsyncEvent) Autorelease() CoreMLMetalAsyncEvent {
 	rv := objc.SendIfResponds[CoreMLMetalAsyncEvent](c.ID, objc.Sel("autorelease"))
-	return rv
-}
-
-// NewCoreMLMetalAsyncEvent creates a new CoreMLMetalAsyncEvent instance.
-func NewCoreMLMetalAsyncEvent() CoreMLMetalAsyncEvent {
-	class := getCoreMLMetalAsyncEventClass()
-	rv := objc.SendIfResponds[CoreMLMetalAsyncEvent](objc.ID(class.class), objc.Sel("new"))
 	return rv
 }

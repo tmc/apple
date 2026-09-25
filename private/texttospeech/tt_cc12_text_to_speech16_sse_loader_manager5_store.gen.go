@@ -59,21 +59,8 @@ type ISSELoaderManagerStore interface {
 	objectivec.IObject
 }
 
-// Init initializes the instance.
-func (s SSELoaderManagerStore) Init() SSELoaderManagerStore {
-	rv := objc.SendIfResponds[SSELoaderManagerStore](s.ID, objc.Sel("init"))
-	return rv
-}
-
 // Autorelease adds the receiver to the current autorelease pool.
 func (s SSELoaderManagerStore) Autorelease() SSELoaderManagerStore {
 	rv := objc.SendIfResponds[SSELoaderManagerStore](s.ID, objc.Sel("autorelease"))
-	return rv
-}
-
-// NewSSELoaderManagerStore creates a new SSELoaderManagerStore instance.
-func NewSSELoaderManagerStore() SSELoaderManagerStore {
-	class := getSSELoaderManagerStoreClass()
-	rv := objc.SendIfResponds[SSELoaderManagerStore](objc.ID(class.class), objc.Sel("new"))
 	return rv
 }

@@ -45,7 +45,6 @@ func (ec EspressoContextClass) Alloc() EspressoContext {
 
 // # Methods
 //
-//   - [EspressoContext.Ctx]
 //   - [EspressoContext.Platform]
 //   - [EspressoContext.Set_priorityLow_priority_max_ms_per_command_bufferGpu_priority]
 //   - [EspressoContext.InitWithDeviceAndWisdomParams]
@@ -67,7 +66,6 @@ var _ IEspressoContext = EspressoContext{}
 //
 // # Methods
 //
-//   - [IEspressoContext.Ctx]
 //   - [IEspressoContext.Platform]
 //   - [IEspressoContext.Set_priorityLow_priority_max_ms_per_command_bufferGpu_priority]
 //   - [IEspressoContext.InitWithDeviceAndWisdomParams]
@@ -78,7 +76,6 @@ type IEspressoContext interface {
 
 	// Topic: Methods
 
-	Ctx() unsafe.Pointer
 	Platform() int32
 	Set_priorityLow_priority_max_ms_per_command_bufferGpu_priority(set_priority bool, low_priority_max_ms_per_command_buffer float32, gpu_priority uint32)
 	InitWithDeviceAndWisdomParams(device objectivec.IObject, params objectivec.IObject) EspressoContext
@@ -145,10 +142,6 @@ func (e EspressoContext) InitWithPlatform(platform int32) EspressoContext {
 	return rv
 }
 
-func (e EspressoContext) Ctx() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](e.ID, objc.Sel("ctx"))
-	return rv
-}
 func (e EspressoContext) Platform() int32 {
 	rv := objc.SendIfResponds[int32](e.ID, objc.Sel("platform"))
 	return rv

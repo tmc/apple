@@ -10,10 +10,10 @@
 //   - [ETImageDescriptorExtractor]
 //   - [ETDataTensor]
 //   - [ETTask]
-//   - [ETModelDef]
 //   - [ETVariable]
-//   - [EspressoANEIOSurface]
 //   - [ETDataSourceFromFolderData]
+//   - [EspressoANEIOSurface]
+//   - [ANECompilerAnalytics]
 package espresso
 
 import (

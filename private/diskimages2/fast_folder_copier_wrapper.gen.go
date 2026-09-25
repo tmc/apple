@@ -47,13 +47,12 @@ func (fc FastFolderCopierWrapperClass) Alloc() FastFolderCopierWrapper {
 
 // # Methods
 //
-//   - [FastFolderCopierWrapper.Copier]
-//   - [FastFolderCopierWrapper.SetCopier]
 //   - [FastFolderCopierWrapper.CopyWithDstFolderProgressError]
 //   - [FastFolderCopierWrapper.FolderSize]
 //   - [FastFolderCopierWrapper.NumFiles]
 //   - [FastFolderCopierWrapper.Progress]
 //   - [FastFolderCopierWrapper.SetProgress]
+//   - [FastFolderCopierWrapper.SetCopier]
 //   - [FastFolderCopierWrapper.TraverseSrcFolderWithProgressError]
 //   - [FastFolderCopierWrapper.InitWithSrcFolderParallelModeAuditToken]
 type FastFolderCopierWrapper struct {
@@ -72,13 +71,12 @@ var _ IFastFolderCopierWrapper = FastFolderCopierWrapper{}
 //
 // # Methods
 //
-//   - [IFastFolderCopierWrapper.Copier]
-//   - [IFastFolderCopierWrapper.SetCopier]
 //   - [IFastFolderCopierWrapper.CopyWithDstFolderProgressError]
 //   - [IFastFolderCopierWrapper.FolderSize]
 //   - [IFastFolderCopierWrapper.NumFiles]
 //   - [IFastFolderCopierWrapper.Progress]
 //   - [IFastFolderCopierWrapper.SetProgress]
+//   - [IFastFolderCopierWrapper.SetCopier]
 //   - [IFastFolderCopierWrapper.TraverseSrcFolderWithProgressError]
 //   - [IFastFolderCopierWrapper.InitWithSrcFolderParallelModeAuditToken]
 type IFastFolderCopierWrapper interface {
@@ -86,13 +84,12 @@ type IFastFolderCopierWrapper interface {
 
 	// Topic: Methods
 
-	Copier() unsafe.Pointer
-	SetCopier(value unsafe.Pointer)
 	CopyWithDstFolderProgressError(folder objectivec.IObject, progress objectivec.IObject) (bool, error)
 	FolderSize() uint64
 	NumFiles() uint64
 	Progress() foundation.Progress
 	SetProgress(value foundation.Progress)
+	SetCopier(copier unsafe.Pointer)
 	TraverseSrcFolderWithProgressError(progress objectivec.IObject) (bool, error)
 	InitWithSrcFolderParallelModeAuditToken(folder objectivec.IObject, mode bool, token unsafe.Pointer) FastFolderCopierWrapper
 }
@@ -124,7 +121,7 @@ func NewFastFolderCopierWrapperWithSrcFolderParallelModeAuditToken(folder object
 
 func (f FastFolderCopierWrapper) CopyWithDstFolderProgressError(folder objectivec.IObject, progress objectivec.IObject) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](f.ID, objc.Sel("copyWithDstFolder:progress:error:"), folder, progress, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](f.ID, objc.Sel("copyWithDstFolder:progress:error:"), folder, progress, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -135,9 +132,12 @@ func (f FastFolderCopierWrapper) CopyWithDstFolderProgressError(folder objective
 	return rv, nil
 
 }
+func (f FastFolderCopierWrapper) SetCopier(copier unsafe.Pointer) {
+	objc.SendIfResponds[objc.ID](f.ID, objc.Sel("setCopier:"), copier)
+}
 func (f FastFolderCopierWrapper) TraverseSrcFolderWithProgressError(progress objectivec.IObject) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](f.ID, objc.Sel("traverseSrcFolderWithProgress:error:"), progress, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](f.ID, objc.Sel("traverseSrcFolderWithProgress:error:"), progress, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -153,13 +153,6 @@ func (f FastFolderCopierWrapper) InitWithSrcFolderParallelModeAuditToken(folder 
 	return rv
 }
 
-func (f FastFolderCopierWrapper) Copier() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](f.ID, objc.Sel("copier"))
-	return rv
-}
-func (f FastFolderCopierWrapper) SetCopier(value unsafe.Pointer) {
-	objc.SendIfResponds[struct{}](f.ID, objc.Sel("setCopier:"), value)
-}
 func (f FastFolderCopierWrapper) FolderSize() uint64 {
 	rv := objc.SendIfResponds[uint64](f.ID, objc.Sel("folderSize"))
 	return rv

@@ -83,7 +83,7 @@ func NewDICommonAttach() DICommonAttach {
 
 func (_DICommonAttachClass DICommonAttachClass) DiskImageAttachReadOnlyAutoMountBSDNameError(url foundation.NSURL, readOnly bool, autoMount bool, bsdName *foundation.NSString) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](objc.ID(_DICommonAttachClass.class), objc.Sel("diskImageAttach:readOnly:autoMount:BSDName:error:"), url, readOnly, autoMount, unsafe.Pointer(bsdName), unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](objc.ID(_DICommonAttachClass.class), objc.Sel("diskImageAttach:readOnly:autoMount:BSDName:error:"), url, readOnly, autoMount, unsafe.Pointer(bsdName), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -96,7 +96,7 @@ func (_DICommonAttachClass DICommonAttachClass) DiskImageAttachReadOnlyAutoMount
 }
 func (_DICommonAttachClass DICommonAttachClass) DiskImageAttachBSDNameError(url foundation.NSURL, bsdName *foundation.NSString) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](objc.ID(_DICommonAttachClass.class), objc.Sel("diskImageAttach:BSDName:error:"), url, unsafe.Pointer(bsdName), unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](objc.ID(_DICommonAttachClass.class), objc.Sel("diskImageAttach:BSDName:error:"), url, unsafe.Pointer(bsdName), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -109,7 +109,7 @@ func (_DICommonAttachClass DICommonAttachClass) DiskImageAttachBSDNameError(url 
 }
 func (_DICommonAttachClass DICommonAttachClass) DefaultDiskImageAttachBSDNameError(url foundation.NSURL, bsdName *foundation.NSString) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](objc.ID(_DICommonAttachClass.class), objc.Sel("defaultDiskImageAttach:BSDName:error:"), url, unsafe.Pointer(bsdName), unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](objc.ID(_DICommonAttachClass.class), objc.Sel("defaultDiskImageAttach:BSDName:error:"), url, unsafe.Pointer(bsdName), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -122,7 +122,7 @@ func (_DICommonAttachClass DICommonAttachClass) DefaultDiskImageAttachBSDNameErr
 }
 func (_DICommonAttachClass DICommonAttachClass) DI1_attachWithDictionaryBSDNameError(dictionary objectivec.IObject, sDName []objectivec.IObject) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](objc.ID(_DICommonAttachClass.class), objc.Sel("DI1_attachWithDictionary:BSDName:error:"), dictionary, objectivec.IObjectSliceToNSArray(sDName), unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](objc.ID(_DICommonAttachClass.class), objc.Sel("DI1_attachWithDictionary:BSDName:error:"), dictionary, objectivec.IObjectSliceToNSArray(sDName), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -135,7 +135,7 @@ func (_DICommonAttachClass DICommonAttachClass) DI1_attachWithDictionaryBSDNameE
 }
 func (_DICommonAttachClass DICommonAttachClass) DI2_attachWithParamsBSDNameError(params objectivec.IObject, sDName []objectivec.IObject) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](objc.ID(_DICommonAttachClass.class), objc.Sel("DI2_attachWithParams:BSDName:error:"), params, objectivec.IObjectSliceToNSArray(sDName), unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](objc.ID(_DICommonAttachClass.class), objc.Sel("DI2_attachWithParams:BSDName:error:"), params, objectivec.IObjectSliceToNSArray(sDName), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -148,7 +148,7 @@ func (_DICommonAttachClass DICommonAttachClass) DI2_attachWithParamsBSDNameError
 }
 func (_DICommonAttachClass DICommonAttachClass) FailWithDI1errorCodeError(code int) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](objc.ID(_DICommonAttachClass.class), objc.Sel("failWithDI1errorCode:error:"), code, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](objc.ID(_DICommonAttachClass.class), objc.Sel("failWithDI1errorCode:error:"), code, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)

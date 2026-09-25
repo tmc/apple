@@ -5,6 +5,7 @@ package texttospeech
 import (
 	"context"
 	"sync"
+	"unsafe"
 
 	"github.com/tmc/apple/audiotoolbox"
 	"github.com/tmc/apple/coreaudiotypes"
@@ -80,8 +81,8 @@ type ITTSWrappedAudioQueueBuffer interface {
 
 	// Topic: Methods
 
-	AqBuffer() audiotoolbox.AudioQueueBuffer
-	SetAqBuffer(value audiotoolbox.AudioQueueBuffer)
+	AqBuffer() *audiotoolbox.AudioQueueBuffer
+	SetAqBuffer(value *audiotoolbox.AudioQueueBuffer)
 	ByteSize() uint64
 	QueuedTimeStamp() coreaudiotypes.AudioTimeStamp
 	SetQueuedTimeStamp(value coreaudiotypes.AudioTimeStamp)
@@ -112,11 +113,11 @@ func (t TTSWrappedAudioQueueBuffer) SetCompletionHandler(handler ErrorHandler) {
 	objc.SendIfResponds[objc.ID](t.ID, objc.Sel("setCompletionHandler:"), _block0)
 }
 
-func (t TTSWrappedAudioQueueBuffer) AqBuffer() audiotoolbox.AudioQueueBuffer {
-	rv := objc.SendIfResponds[audiotoolbox.AudioQueueBuffer](t.ID, objc.Sel("aqBuffer"))
-	return audiotoolbox.AudioQueueBuffer(rv)
+func (t TTSWrappedAudioQueueBuffer) AqBuffer() *audiotoolbox.AudioQueueBuffer {
+	rv := objc.SendIfResponds[unsafe.Pointer](t.ID, objc.Sel("aqBuffer"))
+	return (*audiotoolbox.AudioQueueBuffer)(rv)
 }
-func (t TTSWrappedAudioQueueBuffer) SetAqBuffer(value audiotoolbox.AudioQueueBuffer) {
+func (t TTSWrappedAudioQueueBuffer) SetAqBuffer(value *audiotoolbox.AudioQueueBuffer) {
 	objc.SendIfResponds[struct{}](t.ID, objc.Sel("setAqBuffer:"), value)
 }
 func (t TTSWrappedAudioQueueBuffer) ByteSize() uint64 {

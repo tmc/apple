@@ -54,8 +54,6 @@ func (ec ETTaskDefinitionClass) Alloc() ETTaskDefinition {
 //   - [ETTaskDefinition.GetParameterOfTypeForLayerNamedError]
 //   - [ETTaskDefinition.GetTensorNamed]
 //   - [ETTaskDefinition.GetTensorNamedDirectBind]
-//   - [ETTaskDefinition.InferenceGraphNetPtr]
-//   - [ETTaskDefinition.SetInferenceGraphNetPtr]
 //   - [ETTaskDefinition.InferenceModel]
 //   - [ETTaskDefinition.SetInferenceModel]
 //   - [ETTaskDefinition.Optimizer]
@@ -75,8 +73,6 @@ func (ec ETTaskDefinitionClass) Alloc() ETTaskDefinition {
 //   - [ETTaskDefinition.ShareWeights]
 //   - [ETTaskDefinition.TaskState]
 //   - [ETTaskDefinition.SetTaskState]
-//   - [ETTaskDefinition.TrainingGraphNetPtr]
-//   - [ETTaskDefinition.SetTrainingGraphNetPtr]
 //   - [ETTaskDefinition.InitWithModelDefinitionLossDefinitionVariablesDefinitionOptimizerDefinitionForPlatformError]
 //   - [ETTaskDefinition.InitWithTrainingModelDefinitionForPlatformError]
 type ETTaskDefinition struct {
@@ -102,8 +98,6 @@ var _ IETTaskDefinition = ETTaskDefinition{}
 //   - [IETTaskDefinition.GetParameterOfTypeForLayerNamedError]
 //   - [IETTaskDefinition.GetTensorNamed]
 //   - [IETTaskDefinition.GetTensorNamedDirectBind]
-//   - [IETTaskDefinition.InferenceGraphNetPtr]
-//   - [IETTaskDefinition.SetInferenceGraphNetPtr]
 //   - [IETTaskDefinition.InferenceModel]
 //   - [IETTaskDefinition.SetInferenceModel]
 //   - [IETTaskDefinition.Optimizer]
@@ -123,8 +117,6 @@ var _ IETTaskDefinition = ETTaskDefinition{}
 //   - [IETTaskDefinition.ShareWeights]
 //   - [IETTaskDefinition.TaskState]
 //   - [IETTaskDefinition.SetTaskState]
-//   - [IETTaskDefinition.TrainingGraphNetPtr]
-//   - [IETTaskDefinition.SetTrainingGraphNetPtr]
 //   - [IETTaskDefinition.InitWithModelDefinitionLossDefinitionVariablesDefinitionOptimizerDefinitionForPlatformError]
 //   - [IETTaskDefinition.InitWithTrainingModelDefinitionForPlatformError]
 type IETTaskDefinition interface {
@@ -139,8 +131,6 @@ type IETTaskDefinition interface {
 	GetParameterOfTypeForLayerNamedError(type_ uint64, named objectivec.IObject) (objectivec.IObject, error)
 	GetTensorNamed(named objectivec.IObject) objectivec.IObject
 	GetTensorNamedDirectBind(named objectivec.IObject, bind bool) objectivec.IObject
-	InferenceGraphNetPtr() unsafe.Pointer
-	SetInferenceGraphNetPtr(value unsafe.Pointer)
 	InferenceModel() IETModelDefinition
 	SetInferenceModel(value IETModelDefinition)
 	Optimizer() IETOptimizerDefinition
@@ -160,8 +150,6 @@ type IETTaskDefinition interface {
 	ShareWeights()
 	TaskState() IETTaskState
 	SetTaskState(value IETTaskState)
-	TrainingGraphNetPtr() unsafe.Pointer
-	SetTrainingGraphNetPtr(value unsafe.Pointer)
 	InitWithModelDefinitionLossDefinitionVariablesDefinitionOptimizerDefinitionForPlatformError(definition objectivec.IObject, definition2 objectivec.IObject, definition3 objectivec.IObject, definition4 objectivec.IObject, platform uint64) (ETTaskDefinition, error)
 	InitWithTrainingModelDefinitionForPlatformError(definition objectivec.IObject, platform uint64) (ETTaskDefinition, error)
 }
@@ -215,7 +203,7 @@ func NewETTaskDefinitionWithTrainingModelDefinitionForPlatformError(definition o
 
 func (e ETTaskDefinition) CheckShapesWithSampleWithError(shapes unsafe.Pointer, sample unsafe.Pointer) error {
 	var errorPtr objc.ID
-	objc.Send[struct{}](e.ID, objc.Sel("checkShapes:withSample:withError:"), shapes, sample, unsafe.Pointer(&errorPtr))
+	objc.SendIfResponds[struct{}](e.ID, objc.Sel("checkShapes:withSample:withError:"), shapes, sample, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return foundation.NSErrorFrom(errorPtr)
@@ -229,7 +217,7 @@ func (e ETTaskDefinition) DataTypeForParameterOfTypeFromLayerNamed(type_ uint64,
 }
 func (e ETTaskDefinition) DoInferenceOnDataError(data objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](e.ID, objc.Sel("doInferenceOnData:error:"), data, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](e.ID, objc.Sel("doInferenceOnData:error:"), data, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
@@ -239,7 +227,7 @@ func (e ETTaskDefinition) DoInferenceOnDataError(data objectivec.IObject) (objec
 }
 func (e ETTaskDefinition) DoTrainingOnDataForNumberOfEpochsWithCallbackError(data objectivec.IObject, epochs uint64, callback objectivec.IObject) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](e.ID, objc.Sel("doTrainingOnData:forNumberOfEpochs:withCallback:error:"), data, epochs, callback, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](e.ID, objc.Sel("doTrainingOnData:forNumberOfEpochs:withCallback:error:"), data, epochs, callback, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -252,7 +240,7 @@ func (e ETTaskDefinition) DoTrainingOnDataForNumberOfEpochsWithCallbackError(dat
 }
 func (e ETTaskDefinition) GetParameterOfTypeForLayerNamedError(type_ uint64, named objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](e.ID, objc.Sel("getParameterOfType:forLayerNamed:error:"), type_, named, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](e.ID, objc.Sel("getParameterOfType:forLayerNamed:error:"), type_, named, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
@@ -270,7 +258,7 @@ func (e ETTaskDefinition) GetTensorNamedDirectBind(named objectivec.IObject, bin
 }
 func (e ETTaskDefinition) PlatformForLayerNamedError(named objectivec.IObject) (uint64, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[uint64](e.ID, objc.Sel("platformForLayerNamed:error:"), named, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[uint64](e.ID, objc.Sel("platformForLayerNamed:error:"), named, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return 0, foundation.NSErrorFrom(errorPtr)
@@ -280,7 +268,7 @@ func (e ETTaskDefinition) PlatformForLayerNamedError(named objectivec.IObject) (
 }
 func (e ETTaskDefinition) PrivateDoTrainingOnDataForNumberOfEpochsWithCallbackError(data objectivec.IObject, epochs uint64, callback objectivec.IObject) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](e.ID, objc.Sel("privateDoTrainingOnData:forNumberOfEpochs:withCallback:error:"), data, epochs, callback, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](e.ID, objc.Sel("privateDoTrainingOnData:forNumberOfEpochs:withCallback:error:"), data, epochs, callback, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -296,7 +284,7 @@ func (e ETTaskDefinition) ReloadOnRuntimePlatform(platform []objectivec.IObject)
 }
 func (e ETTaskDefinition) SaveNetworkInplaceError(network objectivec.IObject, inplace bool) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](e.ID, objc.Sel("saveNetwork:inplace:error:"), network, inplace, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](e.ID, objc.Sel("saveNetwork:inplace:error:"), network, inplace, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -309,7 +297,7 @@ func (e ETTaskDefinition) SaveNetworkInplaceError(network objectivec.IObject, in
 }
 func (e ETTaskDefinition) SaveTrainingNetworkCheckpointError(network objectivec.IObject, checkpoint objectivec.IObject) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](e.ID, objc.Sel("saveTrainingNetwork:checkpoint:error:"), network, checkpoint, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](e.ID, objc.Sel("saveTrainingNetwork:checkpoint:error:"), network, checkpoint, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -322,7 +310,7 @@ func (e ETTaskDefinition) SaveTrainingNetworkCheckpointError(network objectivec.
 }
 func (e ETTaskDefinition) SetParameterOfTypeForLayerNamedWithValueError(type_ uint64, named objectivec.IObject, value objectivec.IObject) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](e.ID, objc.Sel("setParameterOfType:forLayerNamed:withValue:error:"), type_, named, value, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](e.ID, objc.Sel("setParameterOfType:forLayerNamed:withValue:error:"), type_, named, value, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -335,7 +323,7 @@ func (e ETTaskDefinition) SetParameterOfTypeForLayerNamedWithValueError(type_ ui
 }
 func (e ETTaskDefinition) SetTensorNamedWithValueError(named objectivec.IObject, value objectivec.IObject) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](e.ID, objc.Sel("setTensorNamed:withValue:error:"), named, value, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](e.ID, objc.Sel("setTensorNamed:withValue:error:"), named, value, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -348,7 +336,7 @@ func (e ETTaskDefinition) SetTensorNamedWithValueError(named objectivec.IObject,
 }
 func (e ETTaskDefinition) SetWeightsOfInferenceNetworkLoadedFromAndSaveToError(from objectivec.IObject, to objectivec.IObject) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](e.ID, objc.Sel("setWeightsOfInferenceNetworkLoadedFrom:AndSaveTo:error:"), from, to, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](e.ID, objc.Sel("setWeightsOfInferenceNetworkLoadedFrom:AndSaveTo:error:"), from, to, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -364,7 +352,7 @@ func (e ETTaskDefinition) SetupInputOutputShapes(shapes []objectivec.IObject) {
 }
 func (e ETTaskDefinition) SetupShapesForBlobsWithError(shapes unsafe.Pointer, blobs objectivec.IObject) error {
 	var errorPtr objc.ID
-	objc.Send[struct{}](e.ID, objc.Sel("setupShapes:forBlobs:withError:"), shapes, blobs, unsafe.Pointer(&errorPtr))
+	objc.SendIfResponds[struct{}](e.ID, objc.Sel("setupShapes:forBlobs:withError:"), shapes, blobs, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return foundation.NSErrorFrom(errorPtr)
@@ -377,7 +365,7 @@ func (e ETTaskDefinition) ShareWeights() {
 }
 func (e ETTaskDefinition) InitWithModelDefinitionLossDefinitionVariablesDefinitionOptimizerDefinitionForPlatformError(definition objectivec.IObject, definition2 objectivec.IObject, definition3 objectivec.IObject, definition4 objectivec.IObject, platform uint64) (ETTaskDefinition, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](e.ID, objc.Sel("initWithModelDefinition:lossDefinition:variablesDefinition:optimizerDefinition:forPlatform:error:"), definition, definition2, definition3, definition4, platform, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](e.ID, objc.Sel("initWithModelDefinition:lossDefinition:variablesDefinition:optimizerDefinition:forPlatform:error:"), definition, definition2, definition3, definition4, platform, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return ETTaskDefinition{}, foundation.NSErrorFrom(errorPtr)
@@ -387,7 +375,7 @@ func (e ETTaskDefinition) InitWithModelDefinitionLossDefinitionVariablesDefiniti
 }
 func (e ETTaskDefinition) InitWithTrainingModelDefinitionForPlatformError(definition objectivec.IObject, platform uint64) (ETTaskDefinition, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](e.ID, objc.Sel("initWithTrainingModelDefinition:forPlatform:error:"), definition, platform, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](e.ID, objc.Sel("initWithTrainingModelDefinition:forPlatform:error:"), definition, platform, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return ETTaskDefinition{}, foundation.NSErrorFrom(errorPtr)
@@ -396,13 +384,6 @@ func (e ETTaskDefinition) InitWithTrainingModelDefinitionForPlatformError(defini
 
 }
 
-func (e ETTaskDefinition) InferenceGraphNetPtr() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](e.ID, objc.Sel("inferenceGraphNetPtr"))
-	return rv
-}
-func (e ETTaskDefinition) SetInferenceGraphNetPtr(value unsafe.Pointer) {
-	objc.SendIfResponds[struct{}](e.ID, objc.Sel("setInferenceGraphNetPtr:"), value)
-}
 func (e ETTaskDefinition) InferenceModel() IETModelDefinition {
 	rv := objc.SendIfResponds[objc.ID](e.ID, objc.Sel("inferenceModel"))
 	return ETModelDefinitionFromID(objc.ID(rv))
@@ -430,11 +411,4 @@ func (e ETTaskDefinition) TaskState() IETTaskState {
 }
 func (e ETTaskDefinition) SetTaskState(value IETTaskState) {
 	objc.SendIfResponds[struct{}](e.ID, objc.Sel("setTaskState:"), value)
-}
-func (e ETTaskDefinition) TrainingGraphNetPtr() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](e.ID, objc.Sel("trainingGraphNetPtr"))
-	return rv
-}
-func (e ETTaskDefinition) SetTrainingGraphNetPtr(value unsafe.Pointer) {
-	objc.SendIfResponds[struct{}](e.ID, objc.Sel("setTrainingGraphNetPtr:"), value)
 }

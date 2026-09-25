@@ -83,7 +83,7 @@ func NewMLCompiler() MLCompiler {
 
 func (_MLCompilerClass MLCompilerClass) _compileSpecificationBlobMappingToArchiveOptionsError(specification unsafe.Pointer, mapping objectivec.IObject, archive unsafe.Pointer, options objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](objc.ID(_MLCompilerClass.class), objc.Sel("_compileSpecification:blobMapping:toArchive:options:error:"), specification, mapping, archive, options, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](objc.ID(_MLCompilerClass.class), objc.Sel("_compileSpecification:blobMapping:toArchive:options:error:"), specification, mapping, archive, options, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
@@ -93,7 +93,7 @@ func (_MLCompilerClass MLCompilerClass) _compileSpecificationBlobMappingToArchiv
 }
 func (_MLCompilerClass MLCompilerClass) _compileSpecificationAtURLToURLCompiledModelNameOverridingModelDescriptionOptionsError(url foundation.NSURL, url2 foundation.NSURL, name objectivec.IObject, description objectivec.IObject, options objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](objc.ID(_MLCompilerClass.class), objc.Sel("_compileSpecificationAtURL:toURL:compiledModelName:overridingModelDescription:options:error:"), url, url2, name, description, options, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](objc.ID(_MLCompilerClass.class), objc.Sel("_compileSpecificationAtURL:toURL:compiledModelName:overridingModelDescription:options:error:"), url, url2, name, description, options, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
@@ -117,7 +117,7 @@ func (_MLCompilerClass MLCompilerClass) CanCompileSpecificationAtURLToURLCompile
 }
 func (_MLCompilerClass MLCompilerClass) _loadSpecificationAtURLToError(url foundation.NSURL, to unsafe.Pointer) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](objc.ID(_MLCompilerClass.class), objc.Sel("_loadSpecificationAtURL:to:error:"), url, to, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](objc.ID(_MLCompilerClass.class), objc.Sel("_loadSpecificationAtURL:to:error:"), url, to, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -198,7 +198,7 @@ func (_MLCompilerClass MLCompilerClass) CanUpdateSpecificationWithModelDescripti
 }
 func (_MLCompilerClass MLCompilerClass) AddMLProgramToCompiledModelAtURLError(url foundation.NSURL) (objectivec.IObject, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](objc.ID(_MLCompilerClass.class), objc.Sel("addMLProgramToCompiledModelAtURL:error:"), url, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](objc.ID(_MLCompilerClass.class), objc.Sel("addMLProgramToCompiledModelAtURL:error:"), url, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
@@ -208,7 +208,7 @@ func (_MLCompilerClass MLCompilerClass) AddMLProgramToCompiledModelAtURLError(ur
 }
 func (_MLCompilerClass MLCompilerClass) AddMLProgramToCompiledModelAtURLWithCompilationModeDryRunOarchiveForModelCompilationCompilerEventError(url foundation.NSURL, mode int, run bool, compilation unsafe.Pointer, event objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](objc.ID(_MLCompilerClass.class), objc.Sel("addMLProgramToCompiledModelAtURL:withCompilationMode:dryRun:oarchiveForModelCompilation:compilerEvent:error:"), url, mode, run, compilation, event, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](objc.ID(_MLCompilerClass.class), objc.Sel("addMLProgramToCompiledModelAtURL:withCompilationMode:dryRun:oarchiveForModelCompilation:compilerEvent:error:"), url, mode, run, compilation, event, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
@@ -222,7 +222,7 @@ func (_MLCompilerClass MLCompilerClass) CanAddMLProgramToCompiledModelAtURL(url 
 }
 func (_MLCompilerClass MLCompilerClass) CompileModelAtURLToURLOptionsError(url foundation.NSURL, url2 foundation.NSURL, options objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](objc.ID(_MLCompilerClass.class), objc.Sel("compileModelAtURL:toURL:options:error:"), url, url2, options, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](objc.ID(_MLCompilerClass.class), objc.Sel("compileModelAtURL:toURL:options:error:"), url, url2, options, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
@@ -232,7 +232,7 @@ func (_MLCompilerClass MLCompilerClass) CompileModelAtURLToURLOptionsError(url f
 }
 func (_MLCompilerClass MLCompilerClass) CompileSpecificationBlobMappingCompilerClassToArchiveOptionsError(specification unsafe.Pointer, mapping objectivec.IObject, class objc.Class, archive unsafe.Pointer, options objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](objc.ID(_MLCompilerClass.class), objc.Sel("compileSpecification:blobMapping:compilerClass:toArchive:options:error:"), specification, mapping, class, archive, options, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](objc.ID(_MLCompilerClass.class), objc.Sel("compileSpecification:blobMapping:compilerClass:toArchive:options:error:"), specification, mapping, class, archive, options, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
@@ -242,7 +242,7 @@ func (_MLCompilerClass MLCompilerClass) CompileSpecificationBlobMappingCompilerC
 }
 func (_MLCompilerClass MLCompilerClass) CompileSpecificationBlobMappingToArchiveOptionsCompilerEventError(specification unsafe.Pointer, mapping objectivec.IObject, archive unsafe.Pointer, options objectivec.IObject, event objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](objc.ID(_MLCompilerClass.class), objc.Sel("compileSpecification:blobMapping:toArchive:options:compilerEvent:error:"), specification, mapping, archive, options, event, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](objc.ID(_MLCompilerClass.class), objc.Sel("compileSpecification:blobMapping:toArchive:options:compilerEvent:error:"), specification, mapping, archive, options, event, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
@@ -252,7 +252,7 @@ func (_MLCompilerClass MLCompilerClass) CompileSpecificationBlobMappingToArchive
 }
 func (_MLCompilerClass MLCompilerClass) CompileSpecificationBlobMappingToArchiveOptionsError(specification unsafe.Pointer, mapping objectivec.IObject, archive unsafe.Pointer, options objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](objc.ID(_MLCompilerClass.class), objc.Sel("compileSpecification:blobMapping:toArchive:options:error:"), specification, mapping, archive, options, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](objc.ID(_MLCompilerClass.class), objc.Sel("compileSpecification:blobMapping:toArchive:options:error:"), specification, mapping, archive, options, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
@@ -262,7 +262,7 @@ func (_MLCompilerClass MLCompilerClass) CompileSpecificationBlobMappingToArchive
 }
 func (_MLCompilerClass MLCompilerClass) CompileSpecificationToArchiveOptionsError(specification unsafe.Pointer, archive unsafe.Pointer, options objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](objc.ID(_MLCompilerClass.class), objc.Sel("compileSpecification:toArchive:options:error:"), specification, archive, options, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](objc.ID(_MLCompilerClass.class), objc.Sel("compileSpecification:toArchive:options:error:"), specification, archive, options, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
@@ -272,7 +272,7 @@ func (_MLCompilerClass MLCompilerClass) CompileSpecificationToArchiveOptionsErro
 }
 func (_MLCompilerClass MLCompilerClass) CompileSpecificationAtURLToURLOptionsError(url foundation.NSURL, url2 foundation.NSURL, options objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](objc.ID(_MLCompilerClass.class), objc.Sel("compileSpecificationAtURL:toURL:options:error:"), url, url2, options, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](objc.ID(_MLCompilerClass.class), objc.Sel("compileSpecificationAtURL:toURL:options:error:"), url, url2, options, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
@@ -282,7 +282,7 @@ func (_MLCompilerClass MLCompilerClass) CompileSpecificationAtURLToURLOptionsErr
 }
 func (_MLCompilerClass MLCompilerClass) CompiledVersionForModelAtURLOptionsError(url foundation.NSURL, options objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](objc.ID(_MLCompilerClass.class), objc.Sel("compiledVersionForModelAtURL:options:error:"), url, options, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](objc.ID(_MLCompilerClass.class), objc.Sel("compiledVersionForModelAtURL:options:error:"), url, options, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
@@ -292,7 +292,7 @@ func (_MLCompilerClass MLCompilerClass) CompiledVersionForModelAtURLOptionsError
 }
 func (_MLCompilerClass MLCompilerClass) CompiledVersionForSpecificationOptionsError(specification unsafe.Pointer, options objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](objc.ID(_MLCompilerClass.class), objc.Sel("compiledVersionForSpecification:options:error:"), specification, options, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](objc.ID(_MLCompilerClass.class), objc.Sel("compiledVersionForSpecification:options:error:"), specification, options, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
@@ -302,7 +302,7 @@ func (_MLCompilerClass MLCompilerClass) CompiledVersionForSpecificationOptionsEr
 }
 func (_MLCompilerClass MLCompilerClass) CompiledVersionForSpecificationAtURLOptionsError(url foundation.NSURL, options objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](objc.ID(_MLCompilerClass.class), objc.Sel("compiledVersionForSpecificationAtURL:options:error:"), url, options, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](objc.ID(_MLCompilerClass.class), objc.Sel("compiledVersionForSpecificationAtURL:options:error:"), url, options, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
@@ -312,7 +312,7 @@ func (_MLCompilerClass MLCompilerClass) CompiledVersionForSpecificationAtURLOpti
 }
 func (_MLCompilerClass MLCompilerClass) ContentsOfDirectoryAtURLError(url foundation.NSURL) (objectivec.IObject, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](objc.ID(_MLCompilerClass.class), objc.Sel("contentsOfDirectoryAtURL:error:"), url, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](objc.ID(_MLCompilerClass.class), objc.Sel("contentsOfDirectoryAtURL:error:"), url, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
@@ -322,7 +322,7 @@ func (_MLCompilerClass MLCompilerClass) ContentsOfDirectoryAtURLError(url founda
 }
 func (_MLCompilerClass MLCompilerClass) EncryptCompiledModelAtURLOptionsError(url foundation.NSURL, options objectivec.IObject) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](objc.ID(_MLCompilerClass.class), objc.Sel("encryptCompiledModelAtURL:options:error:"), url, options, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](objc.ID(_MLCompilerClass.class), objc.Sel("encryptCompiledModelAtURL:options:error:"), url, options, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -335,7 +335,7 @@ func (_MLCompilerClass MLCompilerClass) EncryptCompiledModelAtURLOptionsError(ur
 }
 func (_MLCompilerClass MLCompilerClass) EncryptFileAtURLOptionsError(url foundation.NSURL, options objectivec.IObject) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](objc.ID(_MLCompilerClass.class), objc.Sel("encryptFileAtURL:options:error:"), url, options, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](objc.ID(_MLCompilerClass.class), objc.Sel("encryptFileAtURL:options:error:"), url, options, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -348,7 +348,7 @@ func (_MLCompilerClass MLCompilerClass) EncryptFileAtURLOptionsError(url foundat
 }
 func (_MLCompilerClass MLCompilerClass) FillCompilerEventWithMetadataFromModelAtError(event objectivec.IObject, at objectivec.IObject) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](objc.ID(_MLCompilerClass.class), objc.Sel("fillCompilerEvent:withMetadataFromModelAt:error:"), event, at, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](objc.ID(_MLCompilerClass.class), objc.Sel("fillCompilerEvent:withMetadataFromModelAt:error:"), event, at, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -361,7 +361,7 @@ func (_MLCompilerClass MLCompilerClass) FillCompilerEventWithMetadataFromModelAt
 }
 func (_MLCompilerClass MLCompilerClass) FingerprintSpecificationAtURLToArchiveHashError(url foundation.NSURL, archive unsafe.Pointer, hash objectivec.IObject) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](objc.ID(_MLCompilerClass.class), objc.Sel("fingerprintSpecificationAtURL:toArchive:hash:error:"), url, archive, hash, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](objc.ID(_MLCompilerClass.class), objc.Sel("fingerprintSpecificationAtURL:toArchive:hash:error:"), url, archive, hash, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -378,7 +378,7 @@ func (_MLCompilerClass MLCompilerClass) HashSpecificationAtURL(url foundation.NS
 }
 func (_MLCompilerClass MLCompilerClass) StoreEncryptionInfoInCompiledArchiveOptionsError(archive unsafe.Pointer, options objectivec.IObject) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](objc.ID(_MLCompilerClass.class), objc.Sel("storeEncryptionInfoInCompiledArchive:options:error:"), archive, options, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](objc.ID(_MLCompilerClass.class), objc.Sel("storeEncryptionInfoInCompiledArchive:options:error:"), archive, options, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)

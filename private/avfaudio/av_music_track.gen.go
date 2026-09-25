@@ -56,11 +56,11 @@ func (ac AVMusicTrackClass) Alloc() AVMusicTrack {
 //   - [AVMusicTrack.DoAddUserEventAtBeat]
 //   - [AVMusicTrack.Index]
 //   - [AVMusicTrack.Track]
-//   - [AVMusicTrack.LoopingEnabled]
+//   - [AVMusicTrack.IsLoopingEnabled]
 //   - [AVMusicTrack.SetLoopingEnabled]
-//   - [AVMusicTrack.Muted]
+//   - [AVMusicTrack.IsMuted]
 //   - [AVMusicTrack.SetMuted]
-//   - [AVMusicTrack.Soloed]
+//   - [AVMusicTrack.IsSoloed]
 //   - [AVMusicTrack.SetSoloed]
 type AVMusicTrack struct {
 	objectivec.Object
@@ -90,11 +90,11 @@ var _ IAVMusicTrack = AVMusicTrack{}
 //   - [IAVMusicTrack.DoAddUserEventAtBeat]
 //   - [IAVMusicTrack.Index]
 //   - [IAVMusicTrack.Track]
-//   - [IAVMusicTrack.LoopingEnabled]
+//   - [IAVMusicTrack.IsLoopingEnabled]
 //   - [IAVMusicTrack.SetLoopingEnabled]
-//   - [IAVMusicTrack.Muted]
+//   - [IAVMusicTrack.IsMuted]
 //   - [IAVMusicTrack.SetMuted]
-//   - [IAVMusicTrack.Soloed]
+//   - [IAVMusicTrack.IsSoloed]
 //   - [IAVMusicTrack.SetSoloed]
 type IAVMusicTrack interface {
 	objectivec.IObject
@@ -113,11 +113,11 @@ type IAVMusicTrack interface {
 	DoAddUserEventAtBeat(event objectivec.IObject, beat float64)
 	Index() uint64
 	Track() OpaqueMusicTrackRef
-	LoopingEnabled() bool
+	IsLoopingEnabled() bool
 	SetLoopingEnabled(value bool)
-	Muted() bool
+	IsMuted() bool
 	SetMuted(value bool)
-	Soloed() bool
+	IsSoloed() bool
 	SetSoloed(value bool)
 }
 
@@ -180,22 +180,22 @@ func (a AVMusicTrack) Track() OpaqueMusicTrackRef {
 	return OpaqueMusicTrackRef(rv)
 }
 
-func (a AVMusicTrack) LoopingEnabled() bool {
-	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("loopingEnabled"))
+func (a AVMusicTrack) IsLoopingEnabled() bool {
+	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("isLoopingEnabled"))
 	return rv
 }
 func (a AVMusicTrack) SetLoopingEnabled(value bool) {
 	objc.SendIfResponds[struct{}](a.ID, objc.Sel("setLoopingEnabled:"), value)
 }
-func (a AVMusicTrack) Muted() bool {
-	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("muted"))
+func (a AVMusicTrack) IsMuted() bool {
+	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("isMuted"))
 	return rv
 }
 func (a AVMusicTrack) SetMuted(value bool) {
 	objc.SendIfResponds[struct{}](a.ID, objc.Sel("setMuted:"), value)
 }
-func (a AVMusicTrack) Soloed() bool {
-	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("soloed"))
+func (a AVMusicTrack) IsSoloed() bool {
+	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("isSoloed"))
 	return rv
 }
 func (a AVMusicTrack) SetSoloed(value bool) {

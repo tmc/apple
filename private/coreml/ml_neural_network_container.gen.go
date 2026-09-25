@@ -292,7 +292,7 @@ func (m MLNeuralNetworkContainer) InitWithFilePathInputLayerNamesOutputLayerName
 
 func (_MLNeuralNetworkContainerClass MLNeuralNetworkContainerClass) ContainerFromCompiledArchiveModelVersionInfoCompilerVersionInfoConfigurationError(archive unsafe.Pointer, info objectivec.IObject, info2 objectivec.IObject, configuration objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](objc.ID(_MLNeuralNetworkContainerClass.class), objc.Sel("containerFromCompiledArchive:modelVersionInfo:compilerVersionInfo:configuration:error:"), archive, info, info2, configuration, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](objc.ID(_MLNeuralNetworkContainerClass.class), objc.Sel("containerFromCompiledArchive:modelVersionInfo:compilerVersionInfo:configuration:error:"), archive, info, info2, configuration, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
@@ -302,7 +302,7 @@ func (_MLNeuralNetworkContainerClass MLNeuralNetworkContainerClass) ContainerFro
 }
 func (_MLNeuralNetworkContainerClass MLNeuralNetworkContainerClass) ContainerFromCompiledArchiveCommonFilenameModelVersionInfoCompilerVersionInfoConfigurationError(common unsafe.Pointer, filename objectivec.IObject, info objectivec.IObject, info2 objectivec.IObject, configuration objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](objc.ID(_MLNeuralNetworkContainerClass.class), objc.Sel("containerFromCompiledArchiveCommon:filename:modelVersionInfo:compilerVersionInfo:configuration:error:"), common, filename, info, info2, configuration, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](objc.ID(_MLNeuralNetworkContainerClass.class), objc.Sel("containerFromCompiledArchiveCommon:filename:modelVersionInfo:compilerVersionInfo:configuration:error:"), common, filename, info, info2, configuration, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)

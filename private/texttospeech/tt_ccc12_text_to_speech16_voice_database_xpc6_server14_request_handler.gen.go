@@ -59,21 +59,8 @@ type IRequestHandler interface {
 	objectivec.IObject
 }
 
-// Init initializes the instance.
-func (r RequestHandler) Init() RequestHandler {
-	rv := objc.SendIfResponds[RequestHandler](r.ID, objc.Sel("init"))
-	return rv
-}
-
 // Autorelease adds the receiver to the current autorelease pool.
 func (r RequestHandler) Autorelease() RequestHandler {
 	rv := objc.SendIfResponds[RequestHandler](r.ID, objc.Sel("autorelease"))
-	return rv
-}
-
-// NewRequestHandler creates a new RequestHandler instance.
-func NewRequestHandler() RequestHandler {
-	class := getRequestHandlerClass()
-	rv := objc.SendIfResponds[RequestHandler](objc.ID(class.class), objc.Sel("new"))
 	return rv
 }

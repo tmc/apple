@@ -108,7 +108,7 @@ func NewSLSDisplayPowerControlClient() SLSDisplayPowerControlClient {
 
 func (s SLSDisplayPowerControlClient) RequestStateChangeError(change objectivec.IObject) (uint64, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[uint64](s.ID, objc.Sel("requestStateChange:error:"), change, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("requestStateChange:error:"), change, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return 0, foundation.NSErrorFrom(errorPtr)

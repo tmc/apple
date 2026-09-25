@@ -4,7 +4,6 @@ package virtualization
 
 import (
 	"sync"
-	"unsafe"
 
 	"github.com/tmc/apple/appkit"
 	"github.com/tmc/apple/corefoundation"
@@ -57,7 +56,6 @@ func (vc VZFramebufferViewClass) Alloc() VZFramebufferView {
 //   - [VZFramebufferView.FramebufferDidUpdateGraphicsOrientation]
 //   - [VZFramebufferView.FramebufferDidUpdateColorSpace]
 //   - [VZFramebufferView.FramebufferSize]
-//   - [VZFramebufferView.GetDisplayProtectionOptions]
 //   - [VZFramebufferView.ShowsCursor]
 //   - [VZFramebufferView.SetShowsCursor]
 //   - [VZFramebufferView.SuppressFrameUpdates]
@@ -91,7 +89,6 @@ var _ IVZFramebufferView = VZFramebufferView{}
 //   - [IVZFramebufferView.FramebufferDidUpdateGraphicsOrientation]
 //   - [IVZFramebufferView.FramebufferDidUpdateColorSpace]
 //   - [IVZFramebufferView.FramebufferSize]
-//   - [IVZFramebufferView.GetDisplayProtectionOptions]
 //   - [IVZFramebufferView.ShowsCursor]
 //   - [IVZFramebufferView.SetShowsCursor]
 //   - [IVZFramebufferView.SuppressFrameUpdates]
@@ -114,7 +111,6 @@ type IVZFramebufferView interface {
 	FramebufferDidUpdateGraphicsOrientation(framebuffer objectivec.IObject, orientation int64)
 	FramebufferDidUpdateColorSpace(space objectivec.IObject)
 	FramebufferSize() corefoundation.CGSize
-	GetDisplayProtectionOptions() unsafe.Pointer
 	ShowsCursor() bool
 	SetShowsCursor(value bool)
 	SuppressFrameUpdates() bool
@@ -165,10 +161,6 @@ func (v VZFramebufferView) FramebufferDidUpdateGraphicsOrientation(framebuffer o
 }
 func (v VZFramebufferView) FramebufferDidUpdateColorSpace(space objectivec.IObject) {
 	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("framebufferDidUpdateColorSpace:"), space)
-}
-func (v VZFramebufferView) GetDisplayProtectionOptions() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](v.ID, objc.Sel("getDisplayProtectionOptions"))
-	return rv
 }
 
 func (v VZFramebufferView) Cursor() appkit.NSCursor {

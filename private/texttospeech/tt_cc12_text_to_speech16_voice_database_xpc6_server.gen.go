@@ -59,21 +59,8 @@ type IServer interface {
 	objectivec.IObject
 }
 
-// Init initializes the instance.
-func (s Server) Init() Server {
-	rv := objc.SendIfResponds[Server](s.ID, objc.Sel("init"))
-	return rv
-}
-
 // Autorelease adds the receiver to the current autorelease pool.
 func (s Server) Autorelease() Server {
 	rv := objc.SendIfResponds[Server](s.ID, objc.Sel("autorelease"))
-	return rv
-}
-
-// NewServer creates a new Server instance.
-func NewServer() Server {
-	class := getServerClass()
-	rv := objc.SendIfResponds[Server](objc.ID(class.class), objc.Sel("new"))
 	return rv
 }

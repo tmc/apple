@@ -59,21 +59,8 @@ type ICoreMLMLComputePlan interface {
 	objectivec.IObject
 }
 
-// Init initializes the instance.
-func (c CoreMLMLComputePlan) Init() CoreMLMLComputePlan {
-	rv := objc.SendIfResponds[CoreMLMLComputePlan](c.ID, objc.Sel("init"))
-	return rv
-}
-
 // Autorelease adds the receiver to the current autorelease pool.
 func (c CoreMLMLComputePlan) Autorelease() CoreMLMLComputePlan {
 	rv := objc.SendIfResponds[CoreMLMLComputePlan](c.ID, objc.Sel("autorelease"))
-	return rv
-}
-
-// NewCoreMLMLComputePlan creates a new CoreMLMLComputePlan instance.
-func NewCoreMLMLComputePlan() CoreMLMLComputePlan {
-	class := getCoreMLMLComputePlanClass()
-	rv := objc.SendIfResponds[CoreMLMLComputePlan](objc.ID(class.class), objc.Sel("new"))
 	return rv
 }

@@ -48,14 +48,8 @@ func (ec ETBufferDataSourceClass) Alloc() ETBufferDataSource {
 //
 //   - [ETBufferDataSource.BatchSize]
 //   - [ETBufferDataSource.SetBatchSize]
-//   - [ETBufferDataSource.BlobShapes]
-//   - [ETBufferDataSource.SetBlobShapes]
 //   - [ETBufferDataSource.DataAtIndexKey]
 //   - [ETBufferDataSource.DataPointAtIndexError]
-//   - [ETBufferDataSource.DataStorage]
-//   - [ETBufferDataSource.SetDataStorage]
-//   - [ETBufferDataSource.NonBatchBlobNames]
-//   - [ETBufferDataSource.SetNonBatchBlobNames]
 //   - [ETBufferDataSource.NumberOfDataPoints]
 //   - [ETBufferDataSource.Number_of_data_points]
 //   - [ETBufferDataSource.SetNumber_of_data_points]
@@ -82,14 +76,8 @@ var _ IETBufferDataSource = ETBufferDataSource{}
 //
 //   - [IETBufferDataSource.BatchSize]
 //   - [IETBufferDataSource.SetBatchSize]
-//   - [IETBufferDataSource.BlobShapes]
-//   - [IETBufferDataSource.SetBlobShapes]
 //   - [IETBufferDataSource.DataAtIndexKey]
 //   - [IETBufferDataSource.DataPointAtIndexError]
-//   - [IETBufferDataSource.DataStorage]
-//   - [IETBufferDataSource.SetDataStorage]
-//   - [IETBufferDataSource.NonBatchBlobNames]
-//   - [IETBufferDataSource.SetNonBatchBlobNames]
 //   - [IETBufferDataSource.NumberOfDataPoints]
 //   - [IETBufferDataSource.Number_of_data_points]
 //   - [IETBufferDataSource.SetNumber_of_data_points]
@@ -105,14 +93,8 @@ type IETBufferDataSource interface {
 
 	BatchSize() uint64
 	SetBatchSize(value uint64)
-	BlobShapes() unsafe.Pointer
-	SetBlobShapes(value unsafe.Pointer)
 	DataAtIndexKey(index uint64, key unsafe.Pointer) unsafe.Pointer
 	DataPointAtIndexError(index uint64) (objectivec.IObject, error)
-	DataStorage() unsafe.Pointer
-	SetDataStorage(value unsafe.Pointer)
-	NonBatchBlobNames() unsafe.Pointer
-	SetNonBatchBlobNames(value unsafe.Pointer)
 	NumberOfDataPoints() uint64
 	Number_of_data_points() uint64
 	SetNumber_of_data_points(value uint64)
@@ -162,7 +144,7 @@ func (e ETBufferDataSource) DataAtIndexKey(index uint64, key unsafe.Pointer) uns
 }
 func (e ETBufferDataSource) DataPointAtIndexError(index uint64) (objectivec.IObject, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](e.ID, objc.Sel("dataPointAtIndex:error:"), index, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](e.ID, objc.Sel("dataPointAtIndex:error:"), index, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
@@ -176,7 +158,7 @@ func (e ETBufferDataSource) NumberOfDataPoints() uint64 {
 }
 func (e ETBufferDataSource) InitWithBlobShapesNumberOfDataPointsBatchSizeError(shapes unsafe.Pointer, points uint64, size uint64) (ETBufferDataSource, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](e.ID, objc.Sel("initWithBlobShapes:numberOfDataPoints:batchSize:error:"), shapes, points, size, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](e.ID, objc.Sel("initWithBlobShapes:numberOfDataPoints:batchSize:error:"), shapes, points, size, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return *new(ETBufferDataSource), foundation.NSErrorFrom(errorPtr)
@@ -192,20 +174,6 @@ func (e ETBufferDataSource) BatchSize() uint64 {
 func (e ETBufferDataSource) SetBatchSize(value uint64) {
 	objc.SendIfResponds[struct{}](e.ID, objc.Sel("setBatchSize:"), value)
 }
-func (e ETBufferDataSource) BlobShapes() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](e.ID, objc.Sel("blobShapes"))
-	return rv
-}
-func (e ETBufferDataSource) SetBlobShapes(value unsafe.Pointer) {
-	objc.SendIfResponds[struct{}](e.ID, objc.Sel("setBlobShapes:"), value)
-}
-func (e ETBufferDataSource) DataStorage() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](e.ID, objc.Sel("dataStorage"))
-	return rv
-}
-func (e ETBufferDataSource) SetDataStorage(value unsafe.Pointer) {
-	objc.SendIfResponds[struct{}](e.ID, objc.Sel("setDataStorage:"), value)
-}
 func (e ETBufferDataSource) DebugDescription() string {
 	rv := objc.SendIfResponds[objc.ID](e.ID, objc.Sel("debugDescription"))
 	return foundation.NSStringFromID(rv).String()
@@ -217,13 +185,6 @@ func (e ETBufferDataSource) Description() string {
 func (e ETBufferDataSource) Hash() uint64 {
 	rv := objc.SendIfResponds[uint64](e.ID, objc.Sel("hash"))
 	return rv
-}
-func (e ETBufferDataSource) NonBatchBlobNames() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](e.ID, objc.Sel("nonBatchBlobNames"))
-	return rv
-}
-func (e ETBufferDataSource) SetNonBatchBlobNames(value unsafe.Pointer) {
-	objc.SendIfResponds[struct{}](e.ID, objc.Sel("setNonBatchBlobNames:"), value)
 }
 func (e ETBufferDataSource) Number_of_data_points() uint64 {
 	rv := objc.SendIfResponds[uint64](e.ID, objc.Sel("number_of_data_points"))

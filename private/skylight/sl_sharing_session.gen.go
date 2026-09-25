@@ -4,7 +4,6 @@ package skylight
 
 import (
 	"sync"
-	"unsafe"
 
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
@@ -48,7 +47,6 @@ func (sc SLSharingSessionClass) Alloc() SLSharingSession {
 //
 //   - [SLSharingSession.Content]
 //   - [SLSharingSession.GetUUID]
-//   - [SLSharingSession.GetUUIDBytes]
 //   - [SLSharingSession.IsEqualToSharingSession]
 //   - [SLSharingSession.LifetimePort]
 //   - [SLSharingSession.SetLifetimePort]
@@ -82,7 +80,6 @@ var _ ISLSharingSession = SLSharingSession{}
 //
 //   - [ISLSharingSession.Content]
 //   - [ISLSharingSession.GetUUID]
-//   - [ISLSharingSession.GetUUIDBytes]
 //   - [ISLSharingSession.IsEqualToSharingSession]
 //   - [ISLSharingSession.LifetimePort]
 //   - [ISLSharingSession.SetLifetimePort]
@@ -105,7 +102,6 @@ type ISLSharingSession interface {
 
 	Content() objectivec.IObject
 	GetUUID() objectivec.IObject
-	GetUUIDBytes() unsafe.Pointer
 	IsEqualToSharingSession(session objectivec.IObject) bool
 	LifetimePort() uint32
 	SetLifetimePort(value uint32)
@@ -167,10 +163,6 @@ func (s SLSharingSession) Content() objectivec.IObject {
 func (s SLSharingSession) GetUUID() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("getUUID"))
 	return objectivec.Object{ID: rv}
-}
-func (s SLSharingSession) GetUUIDBytes() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](s.ID, objc.Sel("getUUIDBytes"))
-	return rv
 }
 func (s SLSharingSession) IsEqualToSharingSession(session objectivec.IObject) bool {
 	rv := objc.SendIfResponds[bool](s.ID, objc.Sel("isEqualToSharingSession:"), session)

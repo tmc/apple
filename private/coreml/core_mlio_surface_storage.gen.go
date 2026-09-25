@@ -59,21 +59,8 @@ type ICoreMLIOSurfaceStorage interface {
 	objectivec.IObject
 }
 
-// Init initializes the instance.
-func (c CoreMLIOSurfaceStorage) Init() CoreMLIOSurfaceStorage {
-	rv := objc.SendIfResponds[CoreMLIOSurfaceStorage](c.ID, objc.Sel("init"))
-	return rv
-}
-
 // Autorelease adds the receiver to the current autorelease pool.
 func (c CoreMLIOSurfaceStorage) Autorelease() CoreMLIOSurfaceStorage {
 	rv := objc.SendIfResponds[CoreMLIOSurfaceStorage](c.ID, objc.Sel("autorelease"))
-	return rv
-}
-
-// NewCoreMLIOSurfaceStorage creates a new CoreMLIOSurfaceStorage instance.
-func NewCoreMLIOSurfaceStorage() CoreMLIOSurfaceStorage {
-	class := getCoreMLIOSurfaceStorageClass()
-	rv := objc.SendIfResponds[CoreMLIOSurfaceStorage](objc.ID(class.class), objc.Sel("new"))
 	return rv
 }

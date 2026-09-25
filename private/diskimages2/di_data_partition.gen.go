@@ -148,7 +148,7 @@ func NewDIDataPartition() DIDataPartition {
 
 func (d DIDataPartition) FindPartitionWithDeviceBSDNameError(bSDName objectivec.IObject) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](d.ID, objc.Sel("findPartitionWithDeviceBSDName:error:"), bSDName, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("findPartitionWithDeviceBSDName:error:"), bSDName, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -161,7 +161,7 @@ func (d DIDataPartition) FindPartitionWithDeviceBSDNameError(bSDName objectivec.
 }
 func (d DIDataPartition) FindVolumeBSDNameWithError() (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](d.ID, objc.Sel("findVolumeBSDNameWithError:"), unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("findVolumeBSDNameWithError:"), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -174,7 +174,7 @@ func (d DIDataPartition) FindVolumeBSDNameWithError() (bool, error) {
 }
 func (d DIDataPartition) FormatWithVolumeNameError(name objectivec.IObject) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](d.ID, objc.Sel("formatWithVolumeName:error:"), name, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("formatWithVolumeName:error:"), name, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -191,7 +191,7 @@ func (d DIDataPartition) GetFileSystemMinimalBlocks(blocks []objectivec.IObject)
 }
 func (d DIDataPartition) NewMountVolumeWithDiskArbError(arb objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](d.ID, objc.Sel("newMountVolumeWithDiskArb:error:"), arb, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("newMountVolumeWithDiskArb:error:"), arb, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
@@ -201,7 +201,7 @@ func (d DIDataPartition) NewMountVolumeWithDiskArbError(arb objectivec.IObject) 
 }
 func (d DIDataPartition) ResizeFileSystemToMinimumWithError() (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](d.ID, objc.Sel("resizeFileSystemToMinimumWithError:"), unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("resizeFileSystemToMinimumWithError:"), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -214,7 +214,7 @@ func (d DIDataPartition) ResizeFileSystemToMinimumWithError() (bool, error) {
 }
 func (d DIDataPartition) ResizeFileSystemWithNumBlocksError(blocks uint64) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](d.ID, objc.Sel("resizeFileSystemWithNumBlocks:error:"), blocks, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("resizeFileSystemWithNumBlocks:error:"), blocks, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -228,7 +228,7 @@ func (d DIDataPartition) ResizeFileSystemWithNumBlocksError(blocks uint64) (bool
 
 func (_DIDataPartitionClass DIDataPartitionClass) FindPartitionSchemeWithIOMediaError(iOMedia objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](objc.ID(_DIDataPartitionClass.class), objc.Sel("findPartitionSchemeWithIOMedia:error:"), iOMedia, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](objc.ID(_DIDataPartitionClass.class), objc.Sel("findPartitionSchemeWithIOMedia:error:"), iOMedia, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
@@ -238,7 +238,7 @@ func (_DIDataPartitionClass DIDataPartitionClass) FindPartitionSchemeWithIOMedia
 }
 func (_DIDataPartitionClass DIDataPartitionClass) NewMountURLWithError() (objectivec.IObject, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](objc.ID(_DIDataPartitionClass.class), objc.Sel("newMountURLWithError:"), unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](objc.ID(_DIDataPartitionClass.class), objc.Sel("newMountURLWithError:"), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)

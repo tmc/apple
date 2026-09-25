@@ -114,7 +114,7 @@ func (a AVAudioRoutingArbiter) BeginArbitrationWithAudioSessionCategoryModeOptio
 }
 func (a AVAudioRoutingArbiter) BeginArbitrationWithAudioSessionCategoryModeOptionsError(category objectivec.IObject, mode objectivec.IObject, options uint64) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](a.ID, objc.Sel("beginArbitrationWithAudioSessionCategory:mode:options:error:"), category, mode, options, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("beginArbitrationWithAudioSessionCategory:mode:options:error:"), category, mode, options, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)

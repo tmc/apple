@@ -4,7 +4,6 @@ package virtualization
 
 import (
 	"sync"
-	"unsafe"
 
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
@@ -45,7 +44,6 @@ func (vc VZVirtioDeviceSpecificConfigurationClass) Alloc() VZVirtioDeviceSpecifi
 
 // # Methods
 //
-//   - [VZVirtioDeviceSpecificConfiguration._configuration]
 //   - [VZVirtioDeviceSpecificConfiguration._init]
 type VZVirtioDeviceSpecificConfiguration struct {
 	objectivec.Object
@@ -63,14 +61,12 @@ var _ IVZVirtioDeviceSpecificConfiguration = VZVirtioDeviceSpecificConfiguration
 //
 // # Methods
 //
-//   - [IVZVirtioDeviceSpecificConfiguration._configuration]
 //   - [IVZVirtioDeviceSpecificConfiguration._init]
 type IVZVirtioDeviceSpecificConfiguration interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
-	_configuration() unsafe.Pointer
 	_init() objectivec.IObject
 }
 
@@ -96,22 +92,4 @@ func NewVZVirtioDeviceSpecificConfiguration() VZVirtioDeviceSpecificConfiguratio
 func (v VZVirtioDeviceSpecificConfiguration) _init() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_init"))
 	return objectivec.Object{ID: rv}
-}
-
-func (v VZVirtioDeviceSpecificConfiguration) _configuration() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](v.ID, objc.Sel("_configuration"))
-	return rv
-}
-
-// CanConfiguration reports whether the receiver responds to the private selector _configuration.
-func (v VZVirtioDeviceSpecificConfiguration) CanConfiguration() bool {
-	return objc.RespondsToSelector(v.ID, objc.Sel("_configuration"))
-}
-
-// Configuration is an exported wrapper for the private property _configuration.
-func (v VZVirtioDeviceSpecificConfiguration) Configuration() (unsafe.Pointer, error) {
-	if !objc.RespondsToSelector(v.ID, objc.Sel("_configuration")) {
-		return nil, &objc.UnrecognizedSelectorError{Selector: "_configuration"}
-	}
-	return v._configuration(), nil
 }

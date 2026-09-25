@@ -59,21 +59,8 @@ type ICoreMLMLModelTensorSharedEvent interface {
 	objectivec.IObject
 }
 
-// Init initializes the instance.
-func (c CoreMLMLModelTensorSharedEvent) Init() CoreMLMLModelTensorSharedEvent {
-	rv := objc.SendIfResponds[CoreMLMLModelTensorSharedEvent](c.ID, objc.Sel("init"))
-	return rv
-}
-
 // Autorelease adds the receiver to the current autorelease pool.
 func (c CoreMLMLModelTensorSharedEvent) Autorelease() CoreMLMLModelTensorSharedEvent {
 	rv := objc.SendIfResponds[CoreMLMLModelTensorSharedEvent](c.ID, objc.Sel("autorelease"))
-	return rv
-}
-
-// NewCoreMLMLModelTensorSharedEvent creates a new CoreMLMLModelTensorSharedEvent instance.
-func NewCoreMLMLModelTensorSharedEvent() CoreMLMLModelTensorSharedEvent {
-	class := getCoreMLMLModelTensorSharedEventClass()
-	rv := objc.SendIfResponds[CoreMLMLModelTensorSharedEvent](objc.ID(class.class), objc.Sel("new"))
 	return rv
 }

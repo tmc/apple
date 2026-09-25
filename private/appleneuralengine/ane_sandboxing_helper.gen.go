@@ -83,7 +83,7 @@ func NewANESandboxingHelper() ANESandboxingHelper {
 
 func (_ANESandboxingHelperClass ANESandboxingHelperClass) CanAccessPathAtMethodNameError(at objectivec.IObject, name objectivec.IObject) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](objc.ID(_ANESandboxingHelperClass.class), objc.Sel("canAccessPathAt:methodName:error:"), at, name, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](objc.ID(_ANESandboxingHelperClass.class), objc.Sel("canAccessPathAt:methodName:error:"), at, name, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -96,7 +96,7 @@ func (_ANESandboxingHelperClass ANESandboxingHelperClass) CanAccessPathAtMethodN
 }
 func (_ANESandboxingHelperClass ANESandboxingHelperClass) ConsumeSandboxExtensionForModelError(extension objectivec.IObject, model objectivec.IObject) (int64, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[int64](objc.ID(_ANESandboxingHelperClass.class), objc.Sel("consumeSandboxExtension:forModel:error:"), extension, model, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[int64](objc.ID(_ANESandboxingHelperClass.class), objc.Sel("consumeSandboxExtension:forModel:error:"), extension, model, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return 0, foundation.NSErrorFrom(errorPtr)
@@ -106,7 +106,7 @@ func (_ANESandboxingHelperClass ANESandboxingHelperClass) ConsumeSandboxExtensio
 }
 func (_ANESandboxingHelperClass ANESandboxingHelperClass) ConsumeSandboxExtensionForPathError(extension objectivec.IObject, path objectivec.IObject) (int64, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[int64](objc.ID(_ANESandboxingHelperClass.class), objc.Sel("consumeSandboxExtension:forPath:error:"), extension, path, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[int64](objc.ID(_ANESandboxingHelperClass.class), objc.Sel("consumeSandboxExtension:forPath:error:"), extension, path, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return 0, foundation.NSErrorFrom(errorPtr)
@@ -116,7 +116,7 @@ func (_ANESandboxingHelperClass ANESandboxingHelperClass) ConsumeSandboxExtensio
 }
 func (_ANESandboxingHelperClass ANESandboxingHelperClass) IssueSandboxExtensionForModelError(model objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](objc.ID(_ANESandboxingHelperClass.class), objc.Sel("issueSandboxExtensionForModel:error:"), model, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](objc.ID(_ANESandboxingHelperClass.class), objc.Sel("issueSandboxExtensionForModel:error:"), model, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
@@ -126,7 +126,7 @@ func (_ANESandboxingHelperClass ANESandboxingHelperClass) IssueSandboxExtensionF
 }
 func (_ANESandboxingHelperClass ANESandboxingHelperClass) IssueSandboxExtensionForPathError(path objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](objc.ID(_ANESandboxingHelperClass.class), objc.Sel("issueSandboxExtensionForPath:error:"), path, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](objc.ID(_ANESandboxingHelperClass.class), objc.Sel("issueSandboxExtensionForPath:error:"), path, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)

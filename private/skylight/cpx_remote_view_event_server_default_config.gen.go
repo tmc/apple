@@ -49,10 +49,8 @@ func (cc CPXRemoteViewEventServerDefaultConfigClass) Alloc() CPXRemoteViewEventS
 //   - [CPXRemoteViewEventServerDefaultConfig.ListenerService]
 //   - [CPXRemoteViewEventServerDefaultConfig.RemoteViewEventManagerForConnection]
 //   - [CPXRemoteViewEventServerDefaultConfig.ServiceInterface]
-//   - [CPXRemoteViewEventServerDefaultConfig.SignEventSigningKey]
 //   - [CPXRemoteViewEventServerDefaultConfig.SigningKeyForConnection]
 //   - [CPXRemoteViewEventServerDefaultConfig.VerifyEventOrderMostRecentEventTime]
-//   - [CPXRemoteViewEventServerDefaultConfig.VerifyEventSignatureSigningKey]
 //   - [CPXRemoteViewEventServerDefaultConfig.DebugDescription]
 //   - [CPXRemoteViewEventServerDefaultConfig.Description]
 //   - [CPXRemoteViewEventServerDefaultConfig.Hash]
@@ -77,10 +75,8 @@ var _ ICPXRemoteViewEventServerDefaultConfig = CPXRemoteViewEventServerDefaultCo
 //   - [ICPXRemoteViewEventServerDefaultConfig.ListenerService]
 //   - [ICPXRemoteViewEventServerDefaultConfig.RemoteViewEventManagerForConnection]
 //   - [ICPXRemoteViewEventServerDefaultConfig.ServiceInterface]
-//   - [ICPXRemoteViewEventServerDefaultConfig.SignEventSigningKey]
 //   - [ICPXRemoteViewEventServerDefaultConfig.SigningKeyForConnection]
 //   - [ICPXRemoteViewEventServerDefaultConfig.VerifyEventOrderMostRecentEventTime]
-//   - [ICPXRemoteViewEventServerDefaultConfig.VerifyEventSignatureSigningKey]
 //   - [ICPXRemoteViewEventServerDefaultConfig.DebugDescription]
 //   - [ICPXRemoteViewEventServerDefaultConfig.Description]
 //   - [ICPXRemoteViewEventServerDefaultConfig.Hash]
@@ -94,10 +90,8 @@ type ICPXRemoteViewEventServerDefaultConfig interface {
 	ListenerService() objectivec.IObject
 	RemoteViewEventManagerForConnection(connection objectivec.IObject) objectivec.IObject
 	ServiceInterface() objectivec.IObject
-	SignEventSigningKey(event *CGEvent, key SLSSigningKeyRef)
 	SigningKeyForConnection(connection objectivec.IObject) objectivec.IObject
 	VerifyEventOrderMostRecentEventTime(order *CGEvent, time uint64) bool
-	VerifyEventSignatureSigningKey(signature *CGEvent, key SLSSigningKeyRef) bool
 	DebugDescription() string
 	Description() string
 	Hash() uint64
@@ -139,19 +133,12 @@ func (c CPXRemoteViewEventServerDefaultConfig) ServiceInterface() objectivec.IOb
 	rv := objc.SendIfResponds[objc.ID](c.ID, objc.Sel("serviceInterface"))
 	return objectivec.Object{ID: rv}
 }
-func (c CPXRemoteViewEventServerDefaultConfig) SignEventSigningKey(event *CGEvent, key SLSSigningKeyRef) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("signEvent:signingKey:"), event, key)
-}
 func (c CPXRemoteViewEventServerDefaultConfig) SigningKeyForConnection(connection objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](c.ID, objc.Sel("signingKeyForConnection:"), connection)
 	return objectivec.Object{ID: rv}
 }
 func (c CPXRemoteViewEventServerDefaultConfig) VerifyEventOrderMostRecentEventTime(order *CGEvent, time uint64) bool {
 	rv := objc.SendIfResponds[bool](c.ID, objc.Sel("verifyEventOrder:mostRecentEventTime:"), order, time)
-	return rv
-}
-func (c CPXRemoteViewEventServerDefaultConfig) VerifyEventSignatureSigningKey(signature *CGEvent, key SLSSigningKeyRef) bool {
-	rv := objc.SendIfResponds[bool](c.ID, objc.Sel("verifyEventSignature:signingKey:"), signature, key)
 	return rv
 }
 

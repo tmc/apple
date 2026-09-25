@@ -133,7 +133,7 @@ func NewDIOpenParamsWithURLOpenModeError(url foundation.NSURL, mode int64) (DIOp
 
 func (d DIOpenParams) OpenWithError() (objectivec.IObject, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](d.ID, objc.Sel("openWithError:"), unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("openWithError:"), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
@@ -143,7 +143,7 @@ func (d DIOpenParams) OpenWithError() (objectivec.IObject, error) {
 }
 func (d DIOpenParams) InitWithURLOpenModeError(url foundation.NSURL, mode int64) (DIOpenParams, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](d.ID, objc.Sel("initWithURL:openMode:error:"), url, mode, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("initWithURL:openMode:error:"), url, mode, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return DIOpenParams{}, foundation.NSErrorFrom(errorPtr)

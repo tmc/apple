@@ -49,12 +49,8 @@ func (ec ETModelDefClass) Alloc() ETModelDef {
 //   - [ETModelDef.All_variables]
 //   - [ETModelDef.SetAll_variables]
 //   - [ETModelDef.ConfigureLayersToTrainReinitializeVariables]
-//   - [ETModelDef.Gb]
-//   - [ETModelDef.SetGb]
 //   - [ETModelDef.LayerForName]
 //   - [ETModelDef.LayerNames]
-//   - [ETModelDef.Network]
-//   - [ETModelDef.SetNetwork]
 //   - [ETModelDef.RandomizeWeightsForLayerWithSeed]
 //   - [ETModelDef.SetupVariablesDef]
 //   - [ETModelDef.UpdateLayerWithBiasesLength]
@@ -82,12 +78,8 @@ var _ IETModelDef = ETModelDef{}
 //   - [IETModelDef.All_variables]
 //   - [IETModelDef.SetAll_variables]
 //   - [IETModelDef.ConfigureLayersToTrainReinitializeVariables]
-//   - [IETModelDef.Gb]
-//   - [IETModelDef.SetGb]
 //   - [IETModelDef.LayerForName]
 //   - [IETModelDef.LayerNames]
-//   - [IETModelDef.Network]
-//   - [IETModelDef.SetNetwork]
 //   - [IETModelDef.RandomizeWeightsForLayerWithSeed]
 //   - [IETModelDef.SetupVariablesDef]
 //   - [IETModelDef.UpdateLayerWithBiasesLength]
@@ -104,12 +96,8 @@ type IETModelDef interface {
 	All_variables() foundation.INSArray
 	SetAll_variables(value foundation.INSArray)
 	ConfigureLayersToTrainReinitializeVariables(train objectivec.IObject, variables bool) int32
-	Gb() unsafe.Pointer
-	SetGb(value unsafe.Pointer)
 	LayerForName(name objectivec.IObject) unsafe.Pointer
 	LayerNames() objectivec.IObject
-	Network() unsafe.Pointer
-	SetNetwork(value unsafe.Pointer)
 	RandomizeWeightsForLayerWithSeed(layer objectivec.IObject, seed float32)
 	SetupVariablesDef()
 	UpdateLayerWithBiasesLength(layer objectivec.IObject, biases unsafe.Pointer, length uint64)
@@ -192,18 +180,4 @@ func (e ETModelDef) All_variables() foundation.INSArray {
 }
 func (e ETModelDef) SetAll_variables(value foundation.INSArray) {
 	objc.SendIfResponds[struct{}](e.ID, objc.Sel("setAll_variables:"), value)
-}
-func (e ETModelDef) Gb() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](e.ID, objc.Sel("gb"))
-	return rv
-}
-func (e ETModelDef) SetGb(value unsafe.Pointer) {
-	objc.SendIfResponds[struct{}](e.ID, objc.Sel("setGb:"), value)
-}
-func (e ETModelDef) Network() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](e.ID, objc.Sel("network"))
-	return rv
-}
-func (e ETModelDef) SetNetwork(value unsafe.Pointer) {
-	objc.SendIfResponds[struct{}](e.ID, objc.Sel("setNetwork:"), value)
 }

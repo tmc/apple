@@ -4,7 +4,6 @@ package virtualization
 
 import (
 	"sync"
-	"unsafe"
 
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
@@ -47,7 +46,6 @@ func (vc VZMacBatterySourceClass) Alloc() VZMacBatterySource {
 // # Methods
 //
 //   - [VZMacBatterySource._init]
-//   - [VZMacBatterySource._source]
 //   - [VZMacBatterySource.RegisterObserver]
 //   - [VZMacBatterySource.UnregisterObserver]
 //   - [VZMacBatterySource.DebugDescription]
@@ -71,7 +69,6 @@ var _ IVZMacBatterySource = VZMacBatterySource{}
 // # Methods
 //
 //   - [IVZMacBatterySource._init]
-//   - [IVZMacBatterySource._source]
 //   - [IVZMacBatterySource.RegisterObserver]
 //   - [IVZMacBatterySource.UnregisterObserver]
 //   - [IVZMacBatterySource.DebugDescription]
@@ -84,7 +81,6 @@ type IVZMacBatterySource interface {
 	// Topic: Methods
 
 	_init() objectivec.IObject
-	_source() unsafe.Pointer
 	RegisterObserver(observer objectivec.IObject)
 	UnregisterObserver(observer objectivec.IObject)
 	DebugDescription() string
@@ -123,23 +119,6 @@ func (v VZMacBatterySource) UnregisterObserver(observer objectivec.IObject) {
 	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("unregisterObserver:"), observer)
 }
 
-func (v VZMacBatterySource) _source() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](v.ID, objc.Sel("_source"))
-	return rv
-}
-
-// CanSource reports whether the receiver responds to the private selector _source.
-func (v VZMacBatterySource) CanSource() bool {
-	return objc.RespondsToSelector(v.ID, objc.Sel("_source"))
-}
-
-// Source is an exported wrapper for the private property _source.
-func (v VZMacBatterySource) Source() (unsafe.Pointer, error) {
-	if !objc.RespondsToSelector(v.ID, objc.Sel("_source")) {
-		return nil, &objc.UnrecognizedSelectorError{Selector: "_source"}
-	}
-	return v._source(), nil
-}
 func (v VZMacBatterySource) DebugDescription() string {
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("debugDescription"))
 	return foundation.NSStringFromID(rv).String()

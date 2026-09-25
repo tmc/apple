@@ -12,7 +12,7 @@ type SLDataTimelineSessionProcessCollection interface {
 	objectivec.IObject
 
 	// ForegroundAppPID protocol.
-	ForegroundAppPID() int
+	ForegroundAppPID() int32
 
 	// Processes protocol.
 	Processes() objectivec.IObject
@@ -41,8 +41,8 @@ func SLDataTimelineSessionProcessCollectionObjectFromID(id objc.ID) SLDataTimeli
 	}
 }
 
-func (o SLDataTimelineSessionProcessCollectionObject) ForegroundAppPID() int {
-	rv := objc.SendIfResponds[int](o.ID, objc.Sel("foregroundAppPID"))
+func (o SLDataTimelineSessionProcessCollectionObject) ForegroundAppPID() int32 {
+	rv := objc.SendIfResponds[int32](o.ID, objc.Sel("foregroundAppPID"))
 	return rv
 }
 func (o SLDataTimelineSessionProcessCollectionObject) Processes() objectivec.IObject {

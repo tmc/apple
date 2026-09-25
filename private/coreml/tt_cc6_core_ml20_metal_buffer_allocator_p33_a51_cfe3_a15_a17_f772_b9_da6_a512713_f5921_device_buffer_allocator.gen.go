@@ -59,21 +59,8 @@ type IDeviceBufferAllocator interface {
 	objectivec.IObject
 }
 
-// Init initializes the instance.
-func (d DeviceBufferAllocator) Init() DeviceBufferAllocator {
-	rv := objc.SendIfResponds[DeviceBufferAllocator](d.ID, objc.Sel("init"))
-	return rv
-}
-
 // Autorelease adds the receiver to the current autorelease pool.
 func (d DeviceBufferAllocator) Autorelease() DeviceBufferAllocator {
 	rv := objc.SendIfResponds[DeviceBufferAllocator](d.ID, objc.Sel("autorelease"))
-	return rv
-}
-
-// NewDeviceBufferAllocator creates a new DeviceBufferAllocator instance.
-func NewDeviceBufferAllocator() DeviceBufferAllocator {
-	class := getDeviceBufferAllocatorClass()
-	rv := objc.SendIfResponds[DeviceBufferAllocator](objc.ID(class.class), objc.Sel("new"))
 	return rv
 }

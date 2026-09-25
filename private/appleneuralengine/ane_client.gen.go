@@ -230,7 +230,7 @@ func (a ANEClient) BeginRealTimeTask() bool {
 }
 func (a ANEClient) BuffersReadyWithModelInputBuffersOptionsQosError(model objectivec.IObject, buffers objectivec.IObject, options objectivec.IObject, qos uint32) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](a.ID, objc.Sel("buffersReadyWithModel:inputBuffers:options:qos:error:"), model, buffers, options, qos, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("buffersReadyWithModel:inputBuffers:options:qos:error:"), model, buffers, options, qos, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -243,7 +243,7 @@ func (a ANEClient) BuffersReadyWithModelInputBuffersOptionsQosError(model object
 }
 func (a ANEClient) CompileModelOptionsQosError(model objectivec.IObject, options objectivec.IObject, qos uint32) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](a.ID, objc.Sel("compileModel:options:qos:error:"), model, options, qos, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("compileModel:options:qos:error:"), model, options, qos, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -272,7 +272,7 @@ func (a ANEClient) ConnectionUsedForLoadingModel(model objectivec.IObject) objec
 }
 func (a ANEClient) DoBuffersReadyWithModelInputBuffersOptionsQosError(model objectivec.IObject, buffers objectivec.IObject, options objectivec.IObject, qos uint32) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](a.ID, objc.Sel("doBuffersReadyWithModel:inputBuffers:options:qos:error:"), model, buffers, options, qos, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("doBuffersReadyWithModel:inputBuffers:options:qos:error:"), model, buffers, options, qos, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -285,7 +285,7 @@ func (a ANEClient) DoBuffersReadyWithModelInputBuffersOptionsQosError(model obje
 }
 func (a ANEClient) DoEnqueueSetsWithModelOutputSetOptionsQosError(model objectivec.IObject, set IANEOutputSetEnqueue, options objectivec.IObject, qos uint32) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](a.ID, objc.Sel("doEnqueueSetsWithModel:outputSet:options:qos:error:"), model, set, options, qos, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("doEnqueueSetsWithModel:outputSet:options:qos:error:"), model, set, options, qos, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -298,7 +298,7 @@ func (a ANEClient) DoEnqueueSetsWithModelOutputSetOptionsQosError(model objectiv
 }
 func (a ANEClient) DoEvaluateDirectWithModelOptionsRequestQosError(model objectivec.IObject, options objectivec.IObject, request objectivec.IObject, qos uint32) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](a.ID, objc.Sel("doEvaluateDirectWithModel:options:request:qos:error:"), model, options, request, qos, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("doEvaluateDirectWithModel:options:request:qos:error:"), model, options, request, qos, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -311,7 +311,7 @@ func (a ANEClient) DoEvaluateDirectWithModelOptionsRequestQosError(model objecti
 }
 func (a ANEClient) DoLoadModelOptionsQosError(model objectivec.IObject, options objectivec.IObject, qos uint32) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](a.ID, objc.Sel("doLoadModel:options:qos:error:"), model, options, qos, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("doLoadModel:options:qos:error:"), model, options, qos, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -324,7 +324,7 @@ func (a ANEClient) DoLoadModelOptionsQosError(model objectivec.IObject, options 
 }
 func (a ANEClient) DoLoadModelNewInstanceOptionsModelInstParamsQosError(instance objectivec.IObject, options objectivec.IObject, params objectivec.IObject, qos uint32) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](a.ID, objc.Sel("doLoadModelNewInstance:options:modelInstParams:qos:error:"), instance, options, params, qos, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("doLoadModelNewInstance:options:modelInstParams:qos:error:"), instance, options, params, qos, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -337,7 +337,7 @@ func (a ANEClient) DoLoadModelNewInstanceOptionsModelInstParamsQosError(instance
 }
 func (a ANEClient) DoPrepareChainingWithModelOptionsChainingReqQosError(model objectivec.IObject, options objectivec.IObject, req objectivec.IObject, qos uint32) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](a.ID, objc.Sel("doPrepareChainingWithModel:options:chainingReq:qos:error:"), model, options, req, qos, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("doPrepareChainingWithModel:options:chainingReq:qos:error:"), model, options, req, qos, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -350,7 +350,7 @@ func (a ANEClient) DoPrepareChainingWithModelOptionsChainingReqQosError(model ob
 }
 func (a ANEClient) DoUnloadModelOptionsQosError(model objectivec.IObject, options objectivec.IObject, qos uint32) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](a.ID, objc.Sel("doUnloadModel:options:qos:error:"), model, options, qos, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("doUnloadModel:options:qos:error:"), model, options, qos, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -371,7 +371,7 @@ func (a ANEClient) EndRealTimeTask() bool {
 }
 func (a ANEClient) EnqueueSetsWithModelOutputSetOptionsQosError(model objectivec.IObject, set IANEOutputSetEnqueue, options objectivec.IObject, qos uint32) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](a.ID, objc.Sel("enqueueSetsWithModel:outputSet:options:qos:error:"), model, set, options, qos, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("enqueueSetsWithModel:outputSet:options:qos:error:"), model, set, options, qos, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -384,7 +384,7 @@ func (a ANEClient) EnqueueSetsWithModelOutputSetOptionsQosError(model objectivec
 }
 func (a ANEClient) EvaluateRealTimeWithModelOptionsRequestError(model objectivec.IObject, options objectivec.IObject, request objectivec.IObject) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](a.ID, objc.Sel("evaluateRealTimeWithModel:options:request:error:"), model, options, request, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("evaluateRealTimeWithModel:options:request:error:"), model, options, request, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -397,7 +397,7 @@ func (a ANEClient) EvaluateRealTimeWithModelOptionsRequestError(model objectivec
 }
 func (a ANEClient) EvaluateWithModelOptionsRequestQosError(model objectivec.IObject, options objectivec.IObject, request objectivec.IObject, qos uint32) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](a.ID, objc.Sel("evaluateWithModel:options:request:qos:error:"), model, options, request, qos, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("evaluateWithModel:options:request:qos:error:"), model, options, request, qos, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -422,7 +422,7 @@ func (a ANEClient) IsVirtualClient() bool {
 }
 func (a ANEClient) LoadModelOptionsQosError(model objectivec.IObject, options objectivec.IObject, qos uint32) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](a.ID, objc.Sel("loadModel:options:qos:error:"), model, options, qos, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("loadModel:options:qos:error:"), model, options, qos, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -435,7 +435,7 @@ func (a ANEClient) LoadModelOptionsQosError(model objectivec.IObject, options ob
 }
 func (a ANEClient) LoadModelNewInstanceOptionsModelInstParamsQosError(instance objectivec.IObject, options objectivec.IObject, params objectivec.IObject, qos uint32) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](a.ID, objc.Sel("loadModelNewInstance:options:modelInstParams:qos:error:"), instance, options, params, qos, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("loadModelNewInstance:options:modelInstParams:qos:error:"), instance, options, params, qos, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -448,7 +448,7 @@ func (a ANEClient) LoadModelNewInstanceOptionsModelInstParamsQosError(instance o
 }
 func (a ANEClient) LoadRealTimeModelOptionsQosError(model objectivec.IObject, options objectivec.IObject, qos uint32) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](a.ID, objc.Sel("loadRealTimeModel:options:qos:error:"), model, options, qos, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("loadRealTimeModel:options:qos:error:"), model, options, qos, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -461,7 +461,7 @@ func (a ANEClient) LoadRealTimeModelOptionsQosError(model objectivec.IObject, op
 }
 func (a ANEClient) MapIOSurfacesWithModelRequestCacheInferenceError(model objectivec.IObject, request objectivec.IObject, inference bool) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](a.ID, objc.Sel("mapIOSurfacesWithModel:request:cacheInference:error:"), model, request, inference, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("mapIOSurfacesWithModel:request:cacheInference:error:"), model, request, inference, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -474,7 +474,7 @@ func (a ANEClient) MapIOSurfacesWithModelRequestCacheInferenceError(model object
 }
 func (a ANEClient) PrepareChainingWithModelOptionsChainingReqQosError(model objectivec.IObject, options objectivec.IObject, req objectivec.IObject, qos uint32) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](a.ID, objc.Sel("prepareChainingWithModel:options:chainingReq:qos:error:"), model, options, req, qos, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("prepareChainingWithModel:options:chainingReq:qos:error:"), model, options, req, qos, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -496,7 +496,7 @@ func (a ANEClient) ReportEvaluateFailureFailureReasonQIdx(failure objectivec.IOb
 }
 func (a ANEClient) SessionHintWithModelHintOptionsReportError(model objectivec.IObject, hint objectivec.IObject, options objectivec.IObject, report objectivec.IObject) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](a.ID, objc.Sel("sessionHintWithModel:hint:options:report:error:"), model, hint, options, report, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("sessionHintWithModel:hint:options:report:error:"), model, hint, options, report, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -509,7 +509,7 @@ func (a ANEClient) SessionHintWithModelHintOptionsReportError(model objectivec.I
 }
 func (a ANEClient) UnloadModelOptionsQosError(model objectivec.IObject, options objectivec.IObject, qos uint32) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](a.ID, objc.Sel("unloadModel:options:qos:error:"), model, options, qos, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("unloadModel:options:qos:error:"), model, options, qos, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -522,7 +522,7 @@ func (a ANEClient) UnloadModelOptionsQosError(model objectivec.IObject, options 
 }
 func (a ANEClient) UnloadRealTimeModelOptionsQosError(model objectivec.IObject, options objectivec.IObject, qos uint32) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](a.ID, objc.Sel("unloadRealTimeModel:options:qos:error:"), model, options, qos, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("unloadRealTimeModel:options:qos:error:"), model, options, qos, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)

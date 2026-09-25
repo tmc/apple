@@ -50,7 +50,6 @@ func (sc SLSScreenTelemetryResultsSnapshotDataWrapperClass) Alloc() SLSScreenTel
 //   - [SLSScreenTelemetryResultsSnapshotDataWrapper.AZL_min]
 //   - [SLSScreenTelemetryResultsSnapshotDataWrapper.EDR_headroom]
 //   - [SLSScreenTelemetryResultsSnapshotDataWrapper.ColumnCount]
-//   - [SLSScreenTelemetryResultsSnapshotDataWrapper.Data]
 //   - [SLSScreenTelemetryResultsSnapshotDataWrapper.ObjectAtIndexedSubscript]
 //   - [SLSScreenTelemetryResultsSnapshotDataWrapper.Panel]
 //   - [SLSScreenTelemetryResultsSnapshotDataWrapper.RawData]
@@ -79,7 +78,6 @@ var _ ISLSScreenTelemetryResultsSnapshotDataWrapper = SLSScreenTelemetryResultsS
 //   - [ISLSScreenTelemetryResultsSnapshotDataWrapper.AZL_min]
 //   - [ISLSScreenTelemetryResultsSnapshotDataWrapper.EDR_headroom]
 //   - [ISLSScreenTelemetryResultsSnapshotDataWrapper.ColumnCount]
-//   - [ISLSScreenTelemetryResultsSnapshotDataWrapper.Data]
 //   - [ISLSScreenTelemetryResultsSnapshotDataWrapper.ObjectAtIndexedSubscript]
 //   - [ISLSScreenTelemetryResultsSnapshotDataWrapper.Panel]
 //   - [ISLSScreenTelemetryResultsSnapshotDataWrapper.RawData]
@@ -97,7 +95,6 @@ type ISLSScreenTelemetryResultsSnapshotDataWrapper interface {
 	AZL_min() float32
 	EDR_headroom() float32
 	ColumnCount() uint64
-	Data() unsafe.Pointer
 	ObjectAtIndexedSubscript(subscript uint64) objectivec.IObject
 	Panel() objectivec.IObject
 	RawData() unsafe.Pointer
@@ -194,9 +191,4 @@ func (_SLSScreenTelemetryResultsSnapshotDataWrapperClass SLSScreenTelemetryResul
 func (_SLSScreenTelemetryResultsSnapshotDataWrapperClass SLSScreenTelemetryResultsSnapshotDataWrapperClass) WrapperWithXPCObject(xPCObject objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_SLSScreenTelemetryResultsSnapshotDataWrapperClass.class), objc.Sel("wrapperWithXPCObject:"), xPCObject)
 	return objectivec.Object{ID: rv}
-}
-
-func (s SLSScreenTelemetryResultsSnapshotDataWrapper) Data() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](s.ID, objc.Sel("data"))
-	return rv
 }

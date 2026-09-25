@@ -206,7 +206,7 @@ func (e ETTask) FitNumberOfEpochsWithProgress(fit objectivec.IObject, epochs int
 }
 func (e ETTask) MoveToGPUError(gpu int) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](e.ID, objc.Sel("moveToGPU:error:"), gpu, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](e.ID, objc.Sel("moveToGPU:error:"), gpu, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)

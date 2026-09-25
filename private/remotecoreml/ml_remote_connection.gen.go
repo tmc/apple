@@ -148,7 +148,7 @@ func (m MLRemoteConnection) DoReceiveContextIsCompleteError(receive objectivec.I
 }
 func (m MLRemoteConnection) LoadFromURLOptionsError(url foundation.NSURL, options objectivec.IObject) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](m.ID, objc.Sel("loadFromURL:options:error:"), url, options, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("loadFromURL:options:error:"), url, options, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -161,7 +161,7 @@ func (m MLRemoteConnection) LoadFromURLOptionsError(url foundation.NSURL, option
 }
 func (m MLRemoteConnection) PredictionFromURLFeaturesOutputOptionsError(url foundation.NSURL, features objectivec.IObject, output objectivec.IObject, options objectivec.IObject) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](m.ID, objc.Sel("predictionFromURL:features:output:options:error:"), url, features, output, options, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("predictionFromURL:features:output:options:error:"), url, features, output, options, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -181,7 +181,7 @@ func (m MLRemoteConnection) SendDataAndWaitForAcknowledgementOrTimeout(timeout o
 }
 func (m MLRemoteConnection) UnloadFromURLOptionsError(url foundation.NSURL, options objectivec.IObject) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](m.ID, objc.Sel("unloadFromURL:options:error:"), url, options, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("unloadFromURL:options:error:"), url, options, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)

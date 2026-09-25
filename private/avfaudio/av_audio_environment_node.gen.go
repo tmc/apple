@@ -48,7 +48,7 @@ func (ac AVAudioEnvironmentNodeClass) Alloc() AVAudioEnvironmentNode {
 //   - [AVAudioEnvironmentNode.DebugDescription]
 //   - [AVAudioEnvironmentNode.Description]
 //   - [AVAudioEnvironmentNode.Hash]
-//   - [AVAudioEnvironmentNode.ListenerHeadTrackingEnabled]
+//   - [AVAudioEnvironmentNode.IsListenerHeadTrackingEnabled]
 //   - [AVAudioEnvironmentNode.SetListenerHeadTrackingEnabled]
 //   - [AVAudioEnvironmentNode.Superclass]
 type AVAudioEnvironmentNode struct {
@@ -70,7 +70,7 @@ var _ IAVAudioEnvironmentNode = AVAudioEnvironmentNode{}
 //   - [IAVAudioEnvironmentNode.DebugDescription]
 //   - [IAVAudioEnvironmentNode.Description]
 //   - [IAVAudioEnvironmentNode.Hash]
-//   - [IAVAudioEnvironmentNode.ListenerHeadTrackingEnabled]
+//   - [IAVAudioEnvironmentNode.IsListenerHeadTrackingEnabled]
 //   - [IAVAudioEnvironmentNode.SetListenerHeadTrackingEnabled]
 //   - [IAVAudioEnvironmentNode.Superclass]
 type IAVAudioEnvironmentNode interface {
@@ -81,7 +81,7 @@ type IAVAudioEnvironmentNode interface {
 	DebugDescription() string
 	Description() string
 	Hash() uint64
-	ListenerHeadTrackingEnabled() bool
+	IsListenerHeadTrackingEnabled() bool
 	SetListenerHeadTrackingEnabled(value bool)
 	Superclass() objc.Class
 }
@@ -123,8 +123,8 @@ func (a AVAudioEnvironmentNode) Hash() uint64 {
 	rv := objc.SendIfResponds[uint64](a.ID, objc.Sel("hash"))
 	return rv
 }
-func (a AVAudioEnvironmentNode) ListenerHeadTrackingEnabled() bool {
-	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("listenerHeadTrackingEnabled"))
+func (a AVAudioEnvironmentNode) IsListenerHeadTrackingEnabled() bool {
+	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("isListenerHeadTrackingEnabled"))
 	return rv
 }
 func (a AVAudioEnvironmentNode) SetListenerHeadTrackingEnabled(value bool) {

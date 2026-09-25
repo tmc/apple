@@ -47,18 +47,10 @@ func (mc MLTreeEnsembleXGBoostUpdateEngineClass) Alloc() MLTreeEnsembleXGBoostUp
 
 // # Methods
 //
-//   - [MLTreeEnsembleXGBoostUpdateEngine.CachedModel]
-//   - [MLTreeEnsembleXGBoostUpdateEngine.SetCachedModel]
 //   - [MLTreeEnsembleXGBoostUpdateEngine.CancelUpdate]
-//   - [MLTreeEnsembleXGBoostUpdateEngine.ClassesByInt]
-//   - [MLTreeEnsembleXGBoostUpdateEngine.SetClassesByInt]
-//   - [MLTreeEnsembleXGBoostUpdateEngine.ClassesByString]
-//   - [MLTreeEnsembleXGBoostUpdateEngine.SetClassesByString]
 //   - [MLTreeEnsembleXGBoostUpdateEngine.ContinueWithUpdate]
 //   - [MLTreeEnsembleXGBoostUpdateEngine.SetContinueWithUpdate]
 //   - [MLTreeEnsembleXGBoostUpdateEngine.LoadParameterDescriptionsAndContainerFromConfigurationModelDescriptionError]
-//   - [MLTreeEnsembleXGBoostUpdateEngine.MmappedModel]
-//   - [MLTreeEnsembleXGBoostUpdateEngine.SetMmappedModel]
 //   - [MLTreeEnsembleXGBoostUpdateEngine.NumDimensions]
 //   - [MLTreeEnsembleXGBoostUpdateEngine.SetNumDimensions]
 //   - [MLTreeEnsembleXGBoostUpdateEngine.ParameterContainer]
@@ -106,18 +98,10 @@ var _ IMLTreeEnsembleXGBoostUpdateEngine = MLTreeEnsembleXGBoostUpdateEngine{}
 //
 // # Methods
 //
-//   - [IMLTreeEnsembleXGBoostUpdateEngine.CachedModel]
-//   - [IMLTreeEnsembleXGBoostUpdateEngine.SetCachedModel]
 //   - [IMLTreeEnsembleXGBoostUpdateEngine.CancelUpdate]
-//   - [IMLTreeEnsembleXGBoostUpdateEngine.ClassesByInt]
-//   - [IMLTreeEnsembleXGBoostUpdateEngine.SetClassesByInt]
-//   - [IMLTreeEnsembleXGBoostUpdateEngine.ClassesByString]
-//   - [IMLTreeEnsembleXGBoostUpdateEngine.SetClassesByString]
 //   - [IMLTreeEnsembleXGBoostUpdateEngine.ContinueWithUpdate]
 //   - [IMLTreeEnsembleXGBoostUpdateEngine.SetContinueWithUpdate]
 //   - [IMLTreeEnsembleXGBoostUpdateEngine.LoadParameterDescriptionsAndContainerFromConfigurationModelDescriptionError]
-//   - [IMLTreeEnsembleXGBoostUpdateEngine.MmappedModel]
-//   - [IMLTreeEnsembleXGBoostUpdateEngine.SetMmappedModel]
 //   - [IMLTreeEnsembleXGBoostUpdateEngine.NumDimensions]
 //   - [IMLTreeEnsembleXGBoostUpdateEngine.SetNumDimensions]
 //   - [IMLTreeEnsembleXGBoostUpdateEngine.ParameterContainer]
@@ -154,18 +138,10 @@ type IMLTreeEnsembleXGBoostUpdateEngine interface {
 
 	// Topic: Methods
 
-	CachedModel() unsafe.Pointer
-	SetCachedModel(value unsafe.Pointer)
 	CancelUpdate()
-	ClassesByInt() unsafe.Pointer
-	SetClassesByInt(value unsafe.Pointer)
-	ClassesByString() unsafe.Pointer
-	SetClassesByString(value unsafe.Pointer)
 	ContinueWithUpdate() bool
 	SetContinueWithUpdate(value bool)
 	LoadParameterDescriptionsAndContainerFromConfigurationModelDescriptionError(configuration objectivec.IObject, description objectivec.IObject) (objectivec.IObject, error)
-	MmappedModel() unsafe.Pointer
-	SetMmappedModel(value unsafe.Pointer)
 	NumDimensions() uint64
 	SetNumDimensions(value uint64)
 	ParameterContainer() IMLParameterContainer
@@ -251,7 +227,7 @@ func (m MLTreeEnsembleXGBoostUpdateEngine) CancelUpdate() {
 }
 func (m MLTreeEnsembleXGBoostUpdateEngine) LoadParameterDescriptionsAndContainerFromConfigurationModelDescriptionError(configuration objectivec.IObject, description objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](m.ID, objc.Sel("loadParameterDescriptionsAndContainerFromConfiguration:modelDescription:error:"), configuration, description, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("loadParameterDescriptionsAndContainerFromConfiguration:modelDescription:error:"), configuration, description, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
@@ -265,7 +241,7 @@ func (m MLTreeEnsembleXGBoostUpdateEngine) ParameterValueForKey(key objectivec.I
 }
 func (m MLTreeEnsembleXGBoostUpdateEngine) ParameterValueForKeyError(key objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](m.ID, objc.Sel("parameterValueForKey:error:"), key, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("parameterValueForKey:error:"), key, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
@@ -281,7 +257,7 @@ func (m MLTreeEnsembleXGBoostUpdateEngine) ResumeUpdateWithParameters(parameters
 }
 func (m MLTreeEnsembleXGBoostUpdateEngine) SetBoosterParametersError(parameters unsafe.Pointer) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](m.ID, objc.Sel("setBoosterParameters:error:"), parameters, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("setBoosterParameters:error:"), parameters, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -304,7 +280,7 @@ func (m MLTreeEnsembleXGBoostUpdateEngine) UpdateParameters() objectivec.IObject
 }
 func (m MLTreeEnsembleXGBoostUpdateEngine) WriteToURLError(url foundation.NSURL) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](m.ID, objc.Sel("writeToURL:error:"), url, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("writeToURL:error:"), url, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -317,7 +293,7 @@ func (m MLTreeEnsembleXGBoostUpdateEngine) WriteToURLError(url foundation.NSURL)
 }
 func (m MLTreeEnsembleXGBoostUpdateEngine) InitWithCompiledArchiveConfigurationError(archive unsafe.Pointer, configuration objectivec.IObject) (MLTreeEnsembleXGBoostUpdateEngine, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](m.ID, objc.Sel("initWithCompiledArchive:configuration:error:"), archive, configuration, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("initWithCompiledArchive:configuration:error:"), archive, configuration, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return MLTreeEnsembleXGBoostUpdateEngine{}, foundation.NSErrorFrom(errorPtr)
@@ -328,7 +304,7 @@ func (m MLTreeEnsembleXGBoostUpdateEngine) InitWithCompiledArchiveConfigurationE
 
 func (_MLTreeEnsembleXGBoostUpdateEngineClass MLTreeEnsembleXGBoostUpdateEngineClass) LoadModelFromCompiledArchiveModelVersionInfoCompilerVersionInfoConfigurationError(archive unsafe.Pointer, info objectivec.IObject, info2 objectivec.IObject, configuration objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](objc.ID(_MLTreeEnsembleXGBoostUpdateEngineClass.class), objc.Sel("loadModelFromCompiledArchive:modelVersionInfo:compilerVersionInfo:configuration:error:"), archive, info, info2, configuration, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](objc.ID(_MLTreeEnsembleXGBoostUpdateEngineClass.class), objc.Sel("loadModelFromCompiledArchive:modelVersionInfo:compilerVersionInfo:configuration:error:"), archive, info, info2, configuration, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
@@ -337,27 +313,6 @@ func (_MLTreeEnsembleXGBoostUpdateEngineClass MLTreeEnsembleXGBoostUpdateEngineC
 
 }
 
-func (m MLTreeEnsembleXGBoostUpdateEngine) CachedModel() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](m.ID, objc.Sel("cachedModel"))
-	return rv
-}
-func (m MLTreeEnsembleXGBoostUpdateEngine) SetCachedModel(value unsafe.Pointer) {
-	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setCachedModel:"), value)
-}
-func (m MLTreeEnsembleXGBoostUpdateEngine) ClassesByInt() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](m.ID, objc.Sel("classesByInt"))
-	return rv
-}
-func (m MLTreeEnsembleXGBoostUpdateEngine) SetClassesByInt(value unsafe.Pointer) {
-	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setClassesByInt:"), value)
-}
-func (m MLTreeEnsembleXGBoostUpdateEngine) ClassesByString() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](m.ID, objc.Sel("classesByString"))
-	return rv
-}
-func (m MLTreeEnsembleXGBoostUpdateEngine) SetClassesByString(value unsafe.Pointer) {
-	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setClassesByString:"), value)
-}
 func (m MLTreeEnsembleXGBoostUpdateEngine) Configuration() IMLModelConfiguration {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("configuration"))
 	return MLModelConfigurationFromID(objc.ID(rv))
@@ -384,13 +339,6 @@ func (m MLTreeEnsembleXGBoostUpdateEngine) Hash() uint64 {
 func (m MLTreeEnsembleXGBoostUpdateEngine) Metadata() IMLModelMetadata {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("metadata"))
 	return MLModelMetadataFromID(objc.ID(rv))
-}
-func (m MLTreeEnsembleXGBoostUpdateEngine) MmappedModel() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](m.ID, objc.Sel("mmappedModel"))
-	return rv
-}
-func (m MLTreeEnsembleXGBoostUpdateEngine) SetMmappedModel(value unsafe.Pointer) {
-	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setMmappedModel:"), value)
 }
 func (m MLTreeEnsembleXGBoostUpdateEngine) ModelDescription() IMLModelDescription {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("modelDescription"))

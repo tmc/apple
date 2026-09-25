@@ -132,5 +132,19 @@ func (v VZMacOSBootLoader) RomURL() (foundation.NSURL, error) {
 	return v._romURL(), nil
 }
 func (v VZMacOSBootLoader) Set_romURL(value foundation.NSURL) {
-	objc.SendIfResponds[struct{}](v.ID, objc.Sel("set_romURL:"), value)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setROMURL:"), value)
+}
+
+// CanSetRomURL reports whether the receiver responds to the private selector _setROMURL:.
+func (v VZMacOSBootLoader) CanSetRomURL() bool {
+	return objc.RespondsToSelector(v.ID, objc.Sel("_setROMURL:"))
+}
+
+// SetRomURL is an exported wrapper for the private property setter Set_romURL.
+func (v VZMacOSBootLoader) SetRomURL(value foundation.NSURL) error {
+	if !objc.RespondsToSelector(v.ID, objc.Sel("_setROMURL:")) {
+		return &objc.UnrecognizedSelectorError{Selector: "_setROMURL:"}
+	}
+	v.Set_romURL(value)
+	return nil
 }

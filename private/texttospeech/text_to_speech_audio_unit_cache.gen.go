@@ -59,21 +59,8 @@ type ITextToSpeechAudioUnitCache interface {
 	objectivec.IObject
 }
 
-// Init initializes the instance.
-func (t TextToSpeechAudioUnitCache) Init() TextToSpeechAudioUnitCache {
-	rv := objc.SendIfResponds[TextToSpeechAudioUnitCache](t.ID, objc.Sel("init"))
-	return rv
-}
-
 // Autorelease adds the receiver to the current autorelease pool.
 func (t TextToSpeechAudioUnitCache) Autorelease() TextToSpeechAudioUnitCache {
 	rv := objc.SendIfResponds[TextToSpeechAudioUnitCache](t.ID, objc.Sel("autorelease"))
-	return rv
-}
-
-// NewTextToSpeechAudioUnitCache creates a new TextToSpeechAudioUnitCache instance.
-func NewTextToSpeechAudioUnitCache() TextToSpeechAudioUnitCache {
-	class := getTextToSpeechAudioUnitCacheClass()
-	rv := objc.SendIfResponds[TextToSpeechAudioUnitCache](objc.ID(class.class), objc.Sel("new"))
 	return rv
 }

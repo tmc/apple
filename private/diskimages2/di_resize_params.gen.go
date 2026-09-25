@@ -154,7 +154,7 @@ func NewDIResizeParamsWithURLSizeError(url foundation.NSURL, size uint64) (DIRes
 
 func (d DIResizeParams) ResizeWithError() (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](d.ID, objc.Sel("resizeWithError:"), unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("resizeWithError:"), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -167,7 +167,7 @@ func (d DIResizeParams) ResizeWithError() (bool, error) {
 }
 func (d DIResizeParams) InitWithURLSizeError(url foundation.NSURL, size uint64) (DIResizeParams, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](d.ID, objc.Sel("initWithURL:size:error:"), url, size, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("initWithURL:size:error:"), url, size, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return DIResizeParams{}, foundation.NSErrorFrom(errorPtr)
@@ -177,7 +177,7 @@ func (d DIResizeParams) InitWithURLSizeError(url foundation.NSURL, size uint64) 
 }
 func (d DIResizeParams) InitWithExistingParamsSizeError(params IDIResizeParams, size uint64) (DIResizeParams, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](d.ID, objc.Sel("initWithExistingParams:size:error:"), params, size, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("initWithExistingParams:size:error:"), params, size, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return DIResizeParams{}, foundation.NSErrorFrom(errorPtr)

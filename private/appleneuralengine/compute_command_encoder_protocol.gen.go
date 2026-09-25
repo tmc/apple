@@ -14,15 +14,6 @@ import (
 type MTLComputeCommandEncoder interface {
 	objectivec.IObject
 
-	// DispatchThreadgroupsThreadsPerThreadgroup protocol.
-	DispatchThreadgroupsThreadsPerThreadgroup(threadgroups unsafe.Pointer, threadgroup unsafe.Pointer)
-
-	// DispatchThreadgroupsWithIndirectBufferIndirectBufferOffsetThreadsPerThreadgroup protocol.
-	DispatchThreadgroupsWithIndirectBufferIndirectBufferOffsetThreadsPerThreadgroup(buffer objectivec.IObject, offset uint64, threadgroup unsafe.Pointer)
-
-	// DispatchThreadsThreadsPerThreadgroup protocol.
-	DispatchThreadsThreadsPerThreadgroup(threads unsafe.Pointer, threadgroup unsafe.Pointer)
-
 	// DispatchType protocol.
 	DispatchType() uint64
 
@@ -92,9 +83,6 @@ type MTLComputeCommandEncoder interface {
 	// SetSamplerStatesWithRange protocol.
 	SetSamplerStatesWithRange(states []objectivec.IObject, range_ foundation.NSRange)
 
-	// SetStageInRegion protocol.
-	SetStageInRegion(region unsafe.Pointer)
-
 	// SetStageInRegionWithIndirectBufferIndirectBufferOffset protocol.
 	SetStageInRegionWithIndirectBufferIndirectBufferOffset(buffer objectivec.IObject, offset uint64)
 
@@ -149,15 +137,6 @@ func MTLComputeCommandEncoderObjectFromID(id objc.ID) MTLComputeCommandEncoderOb
 	}
 }
 
-func (o MTLComputeCommandEncoderObject) DispatchThreadgroupsThreadsPerThreadgroup(threadgroups unsafe.Pointer, threadgroup unsafe.Pointer) {
-	objc.SendIfResponds[struct{}](o.ID, objc.Sel("dispatchThreadgroups:threadsPerThreadgroup:"), threadgroups, threadgroup)
-}
-func (o MTLComputeCommandEncoderObject) DispatchThreadgroupsWithIndirectBufferIndirectBufferOffsetThreadsPerThreadgroup(buffer objectivec.IObject, offset uint64, threadgroup unsafe.Pointer) {
-	objc.SendIfResponds[struct{}](o.ID, objc.Sel("dispatchThreadgroupsWithIndirectBuffer:indirectBufferOffset:threadsPerThreadgroup:"), buffer, offset, threadgroup)
-}
-func (o MTLComputeCommandEncoderObject) DispatchThreadsThreadsPerThreadgroup(threads unsafe.Pointer, threadgroup unsafe.Pointer) {
-	objc.SendIfResponds[struct{}](o.ID, objc.Sel("dispatchThreads:threadsPerThreadgroup:"), threads, threadgroup)
-}
 func (o MTLComputeCommandEncoderObject) DispatchType() uint64 {
 	rv := objc.SendIfResponds[uint64](o.ID, objc.Sel("dispatchType"))
 	return rv
@@ -227,9 +206,6 @@ func (o MTLComputeCommandEncoderObject) SetSamplerStatesLodMinClampsLodMaxClamps
 }
 func (o MTLComputeCommandEncoderObject) SetSamplerStatesWithRange(states []objectivec.IObject, range_ foundation.NSRange) {
 	objc.SendIfResponds[struct{}](o.ID, objc.Sel("setSamplerStates:withRange:"), objectivec.IObjectSliceToNSArray(states), range_)
-}
-func (o MTLComputeCommandEncoderObject) SetStageInRegion(region unsafe.Pointer) {
-	objc.SendIfResponds[struct{}](o.ID, objc.Sel("setStageInRegion:"), region)
 }
 func (o MTLComputeCommandEncoderObject) SetStageInRegionWithIndirectBufferIndirectBufferOffset(buffer objectivec.IObject, offset uint64) {
 	objc.SendIfResponds[struct{}](o.ID, objc.Sel("setStageInRegionWithIndirectBuffer:indirectBufferOffset:"), buffer, offset)

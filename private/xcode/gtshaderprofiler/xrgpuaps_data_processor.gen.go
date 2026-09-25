@@ -256,22 +256,22 @@ type IXRGPUAPSDataProcessor interface {
 	EnumerateShaders(shaders VoidHandler)
 	FirstAPSTimestamp() uint64
 	FirstRDETimestamp() uint64
-	GetAPSDerivedCounterDataTimestampsSampleCountCounterIndexCount(data float64, timestamps *uint64, index uint32, count2 uint32) (uint64, bool)
-	GetAPSDerivedCounterDataAtUSCIndexBufferTimestampsSampleCountCounterIndexCount(uSCIndex uint32, buffer float64, timestamps *uint64, index uint32, count2 uint32) (uint64, bool)
-	GetAPSRawCounterDataTimestampsSampleCountCounterIndexCount(data *uint64, timestamps *uint64, index uint32, count2 uint32) (uint64, bool)
-	GetAPSRawCounterDataAtUSCIndexBufferTimestampsSampleCountCounterIndexCount(uSCIndex uint32, buffer *uint64, timestamps *uint64, index uint32, count2 uint32) (uint64, bool)
+	GetAPSDerivedCounterDataTimestampsSampleCountCounterIndexCount(data **float64, timestamps **uint64, index uint32, count2 uint32) (uint64, bool)
+	GetAPSDerivedCounterDataAtUSCIndexBufferTimestampsSampleCountCounterIndexCount(uSCIndex uint32, buffer **float64, timestamps **uint64, index uint32, count2 uint32) (uint64, bool)
+	GetAPSRawCounterDataTimestampsSampleCountCounterIndexCount(data **uint64, timestamps **uint64, index uint32, count2 uint32) (uint64, bool)
+	GetAPSRawCounterDataAtUSCIndexBufferTimestampsSampleCountCounterIndexCount(uSCIndex uint32, buffer **uint64, timestamps **uint64, index uint32, count2 uint32) (uint64, bool)
 	GetBufferAtRDESourceIndexRdeBufferIndexBufferLength(index uint32, index2 uint32, buffer *int8) (uint64, bool)
 	GetBufferAtUSCIndexBufferLength(uSCIndex uint32, buffer *int8) (uint64, bool)
-	GetKickTraceIdsGlobalTraceIdsCount(ids *uint32, ids2 *uint32) (uint64, bool)
-	GetKickTraceIdsAtUSCIndexKickTraceIdsGlobalTraceIdsCount(uSCIndex uint32, ids *uint32, ids2 *uint32) (uint64, bool)
+	GetKickTraceIdsGlobalTraceIdsCount(ids **uint32, ids2 **uint32) (uint64, bool)
+	GetKickTraceIdsAtUSCIndexKickTraceIdsGlobalTraceIdsCount(uSCIndex uint32, ids **uint32, ids2 **uint32) (uint64, bool)
 	GetProfileDataAtUSCIndex(uSCIndex uint64) uint64
-	GetRDEDerivedCounterAtSourceIndexBufferTimestampsSampleCountCounterIndexCount(index uint32, buffer float64, timestamps *uint64, index2 uint32, count2 uint32) (uint64, bool)
-	GetRDEDerivedCounterAtSourceIndexRdeBufferIndexBufferTimestampsSampleCountCounterIndexCount(index uint32, index2 uint32, buffer float64, timestamps *uint64, index3 uint32, count2 uint32) (uint64, bool)
-	GetRDERawCounterAtSourceIndexBufferTimestampsSampleCountCounterIndexCount(index uint32, buffer *uint64, timestamps *uint64, index2 uint32, count2 uint32) (uint64, bool)
-	GetRDERawCounterAtSourceIndexRdeBufferIndexBufferTimestampsSampleCountCounterIndexCount(index uint32, index2 uint32, buffer *uint64, timestamps *uint64, index3 uint32, count2 uint32) (uint64, bool)
-	GetShaderIdsKickTraceIdShaderIdsShaderPCsDataMastersCount(ids unsafe.Pointer, id uint32, ids2 *uint32, pCs *uint64, masters *uint32) (uint64, bool)
-	GetShaderIdsShaderIdsShaderPCsDataMastersCount(ids uint32, ids2 *uint32, pCs *uint64, masters *uint32) (uint64, bool)
-	GetShaderIdsAtUSCIndexKickTraceIdShaderIdsShaderPCsDataMastersCount(uSCIndex uint32, id uint32, ids *uint32, pCs *uint64, masters *uint32) (uint64, bool)
+	GetRDEDerivedCounterAtSourceIndexBufferTimestampsSampleCountCounterIndexCount(index uint32, buffer **float64, timestamps **uint64, index2 uint32, count2 uint32) (uint64, bool)
+	GetRDEDerivedCounterAtSourceIndexRdeBufferIndexBufferTimestampsSampleCountCounterIndexCount(index uint32, index2 uint32, buffer **float64, timestamps **uint64, index3 uint32, count2 uint32) (uint64, bool)
+	GetRDERawCounterAtSourceIndexBufferTimestampsSampleCountCounterIndexCount(index uint32, buffer **uint64, timestamps **uint64, index2 uint32, count2 uint32) (uint64, bool)
+	GetRDERawCounterAtSourceIndexRdeBufferIndexBufferTimestampsSampleCountCounterIndexCount(index uint32, index2 uint32, buffer **uint64, timestamps **uint64, index3 uint32, count2 uint32) (uint64, bool)
+	GetShaderIdsKickTraceIdShaderIdsShaderPCsDataMastersCount(ids unsafe.Pointer, id uint32, ids2 **uint32, pCs **uint64, masters **uint32) (uint64, bool)
+	GetShaderIdsShaderIdsShaderPCsDataMastersCount(ids uint32, ids2 **uint32, pCs **uint64, masters **uint32) (uint64, bool)
+	GetShaderIdsAtUSCIndexKickTraceIdShaderIdsShaderPCsDataMastersCount(uSCIndex uint32, id uint32, ids **uint32, pCs **uint64, masters **uint32) (uint64, bool)
 	GetShaderIntervalsKickTraceIdShaderIdIntervalsCount(intervals unsafe.Pointer, id uint32, id2 uint32, intervals2 *XRGPUIntervalRef) (uint64, bool)
 	GetShaderIntervalsShaderIdIntervalsCount(intervals uint32, id uint32, intervals2 *XRGPUIntervalRef) (uint64, bool)
 	GetShaderIntervalsAtUSCIndexKickTraceIdShaderIdIntervalsCount(uSCIndex uint32, id uint32, id2 uint32, intervals *XRGPUIntervalRef) (uint64, bool)
@@ -462,98 +462,98 @@ func (x XRGPUAPSDataProcessor) EnumerateShaders(shaders VoidHandler) {
 	_block0, _ := NewVoidBlock(shaders)
 	objc.SendIfResponds[objc.ID](x.ID, objc.Sel("enumerateShaders:"), _block0)
 }
-func (x XRGPUAPSDataProcessor) GetAPSDerivedCounterDataTimestampsSampleCountCounterIndexCount(data float64, timestamps *uint64, index uint32, count2 uint32) (uint64, bool) {
+func (x XRGPUAPSDataProcessor) GetAPSDerivedCounterDataTimestampsSampleCountCounterIndexCount(data **float64, timestamps **uint64, index uint32, count2 uint32) (uint64, bool) {
 	var count uint64
-	rv := objc.Send[bool](x.ID, objc.Sel("getAPSDerivedCounterData:timestamps:sampleCount:counterIndex:count:"), data, timestamps, unsafe.Pointer(&count), index, count2)
+	rv := objc.SendIfResponds[bool](x.ID, objc.Sel("getAPSDerivedCounterData:timestamps:sampleCount:counterIndex:count:"), data, timestamps, unsafe.Pointer(&count), index, count2)
 	return count, rv
 }
-func (x XRGPUAPSDataProcessor) GetAPSDerivedCounterDataAtUSCIndexBufferTimestampsSampleCountCounterIndexCount(uSCIndex uint32, buffer float64, timestamps *uint64, index uint32, count2 uint32) (uint64, bool) {
+func (x XRGPUAPSDataProcessor) GetAPSDerivedCounterDataAtUSCIndexBufferTimestampsSampleCountCounterIndexCount(uSCIndex uint32, buffer **float64, timestamps **uint64, index uint32, count2 uint32) (uint64, bool) {
 	var count uint64
-	rv := objc.Send[bool](x.ID, objc.Sel("getAPSDerivedCounterDataAtUSCIndex:buffer:timestamps:sampleCount:counterIndex:count:"), uSCIndex, buffer, timestamps, unsafe.Pointer(&count), index, count2)
+	rv := objc.SendIfResponds[bool](x.ID, objc.Sel("getAPSDerivedCounterDataAtUSCIndex:buffer:timestamps:sampleCount:counterIndex:count:"), uSCIndex, buffer, timestamps, unsafe.Pointer(&count), index, count2)
 	return count, rv
 }
-func (x XRGPUAPSDataProcessor) GetAPSRawCounterDataTimestampsSampleCountCounterIndexCount(data *uint64, timestamps *uint64, index uint32, count2 uint32) (uint64, bool) {
+func (x XRGPUAPSDataProcessor) GetAPSRawCounterDataTimestampsSampleCountCounterIndexCount(data **uint64, timestamps **uint64, index uint32, count2 uint32) (uint64, bool) {
 	var count uint64
-	rv := objc.Send[bool](x.ID, objc.Sel("getAPSRawCounterData:timestamps:sampleCount:counterIndex:count:"), data, timestamps, unsafe.Pointer(&count), index, count2)
+	rv := objc.SendIfResponds[bool](x.ID, objc.Sel("getAPSRawCounterData:timestamps:sampleCount:counterIndex:count:"), data, timestamps, unsafe.Pointer(&count), index, count2)
 	return count, rv
 }
-func (x XRGPUAPSDataProcessor) GetAPSRawCounterDataAtUSCIndexBufferTimestampsSampleCountCounterIndexCount(uSCIndex uint32, buffer *uint64, timestamps *uint64, index uint32, count2 uint32) (uint64, bool) {
+func (x XRGPUAPSDataProcessor) GetAPSRawCounterDataAtUSCIndexBufferTimestampsSampleCountCounterIndexCount(uSCIndex uint32, buffer **uint64, timestamps **uint64, index uint32, count2 uint32) (uint64, bool) {
 	var count uint64
-	rv := objc.Send[bool](x.ID, objc.Sel("getAPSRawCounterDataAtUSCIndex:buffer:timestamps:sampleCount:counterIndex:count:"), uSCIndex, buffer, timestamps, unsafe.Pointer(&count), index, count2)
+	rv := objc.SendIfResponds[bool](x.ID, objc.Sel("getAPSRawCounterDataAtUSCIndex:buffer:timestamps:sampleCount:counterIndex:count:"), uSCIndex, buffer, timestamps, unsafe.Pointer(&count), index, count2)
 	return count, rv
 }
 func (x XRGPUAPSDataProcessor) GetBufferAtRDESourceIndexRdeBufferIndexBufferLength(index uint32, index2 uint32, buffer *int8) (uint64, bool) {
 	var length uint64
-	rv := objc.Send[bool](x.ID, objc.Sel("getBufferAtRDESourceIndex:rdeBufferIndex:buffer:length:"), index, index2, buffer, unsafe.Pointer(&length))
+	rv := objc.SendIfResponds[bool](x.ID, objc.Sel("getBufferAtRDESourceIndex:rdeBufferIndex:buffer:length:"), index, index2, buffer, unsafe.Pointer(&length))
 	return length, rv
 }
 func (x XRGPUAPSDataProcessor) GetBufferAtUSCIndexBufferLength(uSCIndex uint32, buffer *int8) (uint64, bool) {
 	var length uint64
-	rv := objc.Send[bool](x.ID, objc.Sel("getBufferAtUSCIndex:buffer:length:"), uSCIndex, buffer, unsafe.Pointer(&length))
+	rv := objc.SendIfResponds[bool](x.ID, objc.Sel("getBufferAtUSCIndex:buffer:length:"), uSCIndex, buffer, unsafe.Pointer(&length))
 	return length, rv
 }
-func (x XRGPUAPSDataProcessor) GetKickTraceIdsGlobalTraceIdsCount(ids *uint32, ids2 *uint32) (uint64, bool) {
+func (x XRGPUAPSDataProcessor) GetKickTraceIdsGlobalTraceIdsCount(ids **uint32, ids2 **uint32) (uint64, bool) {
 	var count uint64
-	rv := objc.Send[bool](x.ID, objc.Sel("getKickTraceIds:globalTraceIds:count:"), ids, ids2, unsafe.Pointer(&count))
+	rv := objc.SendIfResponds[bool](x.ID, objc.Sel("getKickTraceIds:globalTraceIds:count:"), ids, ids2, unsafe.Pointer(&count))
 	return count, rv
 }
-func (x XRGPUAPSDataProcessor) GetKickTraceIdsAtUSCIndexKickTraceIdsGlobalTraceIdsCount(uSCIndex uint32, ids *uint32, ids2 *uint32) (uint64, bool) {
+func (x XRGPUAPSDataProcessor) GetKickTraceIdsAtUSCIndexKickTraceIdsGlobalTraceIdsCount(uSCIndex uint32, ids **uint32, ids2 **uint32) (uint64, bool) {
 	var count uint64
-	rv := objc.Send[bool](x.ID, objc.Sel("getKickTraceIdsAtUSCIndex:kickTraceIds:globalTraceIds:count:"), uSCIndex, ids, ids2, unsafe.Pointer(&count))
+	rv := objc.SendIfResponds[bool](x.ID, objc.Sel("getKickTraceIdsAtUSCIndex:kickTraceIds:globalTraceIds:count:"), uSCIndex, ids, ids2, unsafe.Pointer(&count))
 	return count, rv
 }
 func (x XRGPUAPSDataProcessor) GetProfileDataAtUSCIndex(uSCIndex uint64) uint64 {
 	rv := objc.SendIfResponds[uint64](x.ID, objc.Sel("getProfileDataAtUSCIndex:"), uSCIndex)
 	return rv
 }
-func (x XRGPUAPSDataProcessor) GetRDEDerivedCounterAtSourceIndexBufferTimestampsSampleCountCounterIndexCount(index uint32, buffer float64, timestamps *uint64, index2 uint32, count2 uint32) (uint64, bool) {
+func (x XRGPUAPSDataProcessor) GetRDEDerivedCounterAtSourceIndexBufferTimestampsSampleCountCounterIndexCount(index uint32, buffer **float64, timestamps **uint64, index2 uint32, count2 uint32) (uint64, bool) {
 	var count uint64
-	rv := objc.Send[bool](x.ID, objc.Sel("getRDEDerivedCounterAtSourceIndex:buffer:timestamps:sampleCount:counterIndex:count:"), index, buffer, timestamps, unsafe.Pointer(&count), index2, count2)
+	rv := objc.SendIfResponds[bool](x.ID, objc.Sel("getRDEDerivedCounterAtSourceIndex:buffer:timestamps:sampleCount:counterIndex:count:"), index, buffer, timestamps, unsafe.Pointer(&count), index2, count2)
 	return count, rv
 }
-func (x XRGPUAPSDataProcessor) GetRDEDerivedCounterAtSourceIndexRdeBufferIndexBufferTimestampsSampleCountCounterIndexCount(index uint32, index2 uint32, buffer float64, timestamps *uint64, index3 uint32, count2 uint32) (uint64, bool) {
+func (x XRGPUAPSDataProcessor) GetRDEDerivedCounterAtSourceIndexRdeBufferIndexBufferTimestampsSampleCountCounterIndexCount(index uint32, index2 uint32, buffer **float64, timestamps **uint64, index3 uint32, count2 uint32) (uint64, bool) {
 	var count uint64
-	rv := objc.Send[bool](x.ID, objc.Sel("getRDEDerivedCounterAtSourceIndex:rdeBufferIndex:buffer:timestamps:sampleCount:counterIndex:count:"), index, index2, buffer, timestamps, unsafe.Pointer(&count), index3, count2)
+	rv := objc.SendIfResponds[bool](x.ID, objc.Sel("getRDEDerivedCounterAtSourceIndex:rdeBufferIndex:buffer:timestamps:sampleCount:counterIndex:count:"), index, index2, buffer, timestamps, unsafe.Pointer(&count), index3, count2)
 	return count, rv
 }
-func (x XRGPUAPSDataProcessor) GetRDERawCounterAtSourceIndexBufferTimestampsSampleCountCounterIndexCount(index uint32, buffer *uint64, timestamps *uint64, index2 uint32, count2 uint32) (uint64, bool) {
+func (x XRGPUAPSDataProcessor) GetRDERawCounterAtSourceIndexBufferTimestampsSampleCountCounterIndexCount(index uint32, buffer **uint64, timestamps **uint64, index2 uint32, count2 uint32) (uint64, bool) {
 	var count uint64
-	rv := objc.Send[bool](x.ID, objc.Sel("getRDERawCounterAtSourceIndex:buffer:timestamps:sampleCount:counterIndex:count:"), index, buffer, timestamps, unsafe.Pointer(&count), index2, count2)
+	rv := objc.SendIfResponds[bool](x.ID, objc.Sel("getRDERawCounterAtSourceIndex:buffer:timestamps:sampleCount:counterIndex:count:"), index, buffer, timestamps, unsafe.Pointer(&count), index2, count2)
 	return count, rv
 }
-func (x XRGPUAPSDataProcessor) GetRDERawCounterAtSourceIndexRdeBufferIndexBufferTimestampsSampleCountCounterIndexCount(index uint32, index2 uint32, buffer *uint64, timestamps *uint64, index3 uint32, count2 uint32) (uint64, bool) {
+func (x XRGPUAPSDataProcessor) GetRDERawCounterAtSourceIndexRdeBufferIndexBufferTimestampsSampleCountCounterIndexCount(index uint32, index2 uint32, buffer **uint64, timestamps **uint64, index3 uint32, count2 uint32) (uint64, bool) {
 	var count uint64
-	rv := objc.Send[bool](x.ID, objc.Sel("getRDERawCounterAtSourceIndex:rdeBufferIndex:buffer:timestamps:sampleCount:counterIndex:count:"), index, index2, buffer, timestamps, unsafe.Pointer(&count), index3, count2)
+	rv := objc.SendIfResponds[bool](x.ID, objc.Sel("getRDERawCounterAtSourceIndex:rdeBufferIndex:buffer:timestamps:sampleCount:counterIndex:count:"), index, index2, buffer, timestamps, unsafe.Pointer(&count), index3, count2)
 	return count, rv
 }
-func (x XRGPUAPSDataProcessor) GetShaderIdsKickTraceIdShaderIdsShaderPCsDataMastersCount(ids unsafe.Pointer, id uint32, ids2 *uint32, pCs *uint64, masters *uint32) (uint64, bool) {
+func (x XRGPUAPSDataProcessor) GetShaderIdsKickTraceIdShaderIdsShaderPCsDataMastersCount(ids unsafe.Pointer, id uint32, ids2 **uint32, pCs **uint64, masters **uint32) (uint64, bool) {
 	var count uint64
-	rv := objc.Send[bool](x.ID, objc.Sel("getShaderIds:kickTraceId:shaderIds:shaderPCs:dataMasters:count:"), ids, id, ids2, pCs, masters, unsafe.Pointer(&count))
+	rv := objc.SendIfResponds[bool](x.ID, objc.Sel("getShaderIds:kickTraceId:shaderIds:shaderPCs:dataMasters:count:"), ids, id, ids2, pCs, masters, unsafe.Pointer(&count))
 	return count, rv
 }
-func (x XRGPUAPSDataProcessor) GetShaderIdsShaderIdsShaderPCsDataMastersCount(ids uint32, ids2 *uint32, pCs *uint64, masters *uint32) (uint64, bool) {
+func (x XRGPUAPSDataProcessor) GetShaderIdsShaderIdsShaderPCsDataMastersCount(ids uint32, ids2 **uint32, pCs **uint64, masters **uint32) (uint64, bool) {
 	var count uint64
-	rv := objc.Send[bool](x.ID, objc.Sel("getShaderIds:shaderIds:shaderPCs:dataMasters:count:"), ids, ids2, pCs, masters, unsafe.Pointer(&count))
+	rv := objc.SendIfResponds[bool](x.ID, objc.Sel("getShaderIds:shaderIds:shaderPCs:dataMasters:count:"), ids, ids2, pCs, masters, unsafe.Pointer(&count))
 	return count, rv
 }
-func (x XRGPUAPSDataProcessor) GetShaderIdsAtUSCIndexKickTraceIdShaderIdsShaderPCsDataMastersCount(uSCIndex uint32, id uint32, ids *uint32, pCs *uint64, masters *uint32) (uint64, bool) {
+func (x XRGPUAPSDataProcessor) GetShaderIdsAtUSCIndexKickTraceIdShaderIdsShaderPCsDataMastersCount(uSCIndex uint32, id uint32, ids **uint32, pCs **uint64, masters **uint32) (uint64, bool) {
 	var count uint64
-	rv := objc.Send[bool](x.ID, objc.Sel("getShaderIdsAtUSCIndex:kickTraceId:shaderIds:shaderPCs:dataMasters:count:"), uSCIndex, id, ids, pCs, masters, unsafe.Pointer(&count))
+	rv := objc.SendIfResponds[bool](x.ID, objc.Sel("getShaderIdsAtUSCIndex:kickTraceId:shaderIds:shaderPCs:dataMasters:count:"), uSCIndex, id, ids, pCs, masters, unsafe.Pointer(&count))
 	return count, rv
 }
 func (x XRGPUAPSDataProcessor) GetShaderIntervalsKickTraceIdShaderIdIntervalsCount(intervals unsafe.Pointer, id uint32, id2 uint32, intervals2 *XRGPUIntervalRef) (uint64, bool) {
 	var count uint64
-	rv := objc.Send[bool](x.ID, objc.Sel("getShaderIntervals:kickTraceId:shaderId:intervals:count:"), intervals, id, id2, intervals2, unsafe.Pointer(&count))
+	rv := objc.SendIfResponds[bool](x.ID, objc.Sel("getShaderIntervals:kickTraceId:shaderId:intervals:count:"), intervals, id, id2, intervals2, unsafe.Pointer(&count))
 	return count, rv
 }
 func (x XRGPUAPSDataProcessor) GetShaderIntervalsShaderIdIntervalsCount(intervals uint32, id uint32, intervals2 *XRGPUIntervalRef) (uint64, bool) {
 	var count uint64
-	rv := objc.Send[bool](x.ID, objc.Sel("getShaderIntervals:shaderId:intervals:count:"), intervals, id, intervals2, unsafe.Pointer(&count))
+	rv := objc.SendIfResponds[bool](x.ID, objc.Sel("getShaderIntervals:shaderId:intervals:count:"), intervals, id, intervals2, unsafe.Pointer(&count))
 	return count, rv
 }
 func (x XRGPUAPSDataProcessor) GetShaderIntervalsAtUSCIndexKickTraceIdShaderIdIntervalsCount(uSCIndex uint32, id uint32, id2 uint32, intervals *XRGPUIntervalRef) (uint64, bool) {
 	var count uint64
-	rv := objc.Send[bool](x.ID, objc.Sel("getShaderIntervalsAtUSCIndex:kickTraceId:shaderId:intervals:count:"), uSCIndex, id, id2, intervals, unsafe.Pointer(&count))
+	rv := objc.SendIfResponds[bool](x.ID, objc.Sel("getShaderIntervalsAtUSCIndex:kickTraceId:shaderId:intervals:count:"), uSCIndex, id, id2, intervals, unsafe.Pointer(&count))
 	return count, rv
 }
 func (x XRGPUAPSDataProcessor) IsUSCEnabled(uSCEnabled uint32) bool {

@@ -59,21 +59,8 @@ type IMetalDeviceSharedEvent interface {
 	objectivec.IObject
 }
 
-// Init initializes the instance.
-func (m MetalDeviceSharedEvent) Init() MetalDeviceSharedEvent {
-	rv := objc.SendIfResponds[MetalDeviceSharedEvent](m.ID, objc.Sel("init"))
-	return rv
-}
-
 // Autorelease adds the receiver to the current autorelease pool.
 func (m MetalDeviceSharedEvent) Autorelease() MetalDeviceSharedEvent {
 	rv := objc.SendIfResponds[MetalDeviceSharedEvent](m.ID, objc.Sel("autorelease"))
-	return rv
-}
-
-// NewMetalDeviceSharedEvent creates a new MetalDeviceSharedEvent instance.
-func NewMetalDeviceSharedEvent() MetalDeviceSharedEvent {
-	class := getMetalDeviceSharedEventClass()
-	rv := objc.SendIfResponds[MetalDeviceSharedEvent](objc.ID(class.class), objc.Sel("new"))
 	return rv
 }

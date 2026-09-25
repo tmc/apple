@@ -48,8 +48,6 @@ func (sc SLSWindowManagerSpaceClass) Alloc() SLSWindowManagerSpace {
 //   - [SLSWindowManagerSpace._effectiveDisplayID]
 //   - [SLSWindowManagerSpace.DisplayUUID]
 //   - [SLSWindowManagerSpace.SetDisplayUUID]
-//   - [SLSWindowManagerSpace.IsCurrentSpace]
-//   - [SLSWindowManagerSpace.IsManagedSpace]
 //   - [SLSWindowManagerSpace.Manager]
 //   - [SLSWindowManagerSpace.SetManager]
 //   - [SLSWindowManagerSpace.SpaceID]
@@ -58,8 +56,8 @@ func (sc SLSWindowManagerSpaceClass) Alloc() SLSWindowManagerSpace {
 //   - [SLSWindowManagerSpace.SetType]
 //   - [SLSWindowManagerSpace.WindowIDs]
 //   - [SLSWindowManagerSpace.SetWindowIDs]
-//   - [SLSWindowManagerSpace.CurrentSpace]
-//   - [SLSWindowManagerSpace.ManagedSpace]
+//   - [SLSWindowManagerSpace.IsCurrentSpace]
+//   - [SLSWindowManagerSpace.IsManagedSpace]
 //   - [SLSWindowManagerSpace.SetManagedSpace]
 type SLSWindowManagerSpace struct {
 	objectivec.Object
@@ -80,8 +78,6 @@ var _ ISLSWindowManagerSpace = SLSWindowManagerSpace{}
 //   - [ISLSWindowManagerSpace._effectiveDisplayID]
 //   - [ISLSWindowManagerSpace.DisplayUUID]
 //   - [ISLSWindowManagerSpace.SetDisplayUUID]
-//   - [ISLSWindowManagerSpace.IsCurrentSpace]
-//   - [ISLSWindowManagerSpace.IsManagedSpace]
 //   - [ISLSWindowManagerSpace.Manager]
 //   - [ISLSWindowManagerSpace.SetManager]
 //   - [ISLSWindowManagerSpace.SpaceID]
@@ -90,8 +86,8 @@ var _ ISLSWindowManagerSpace = SLSWindowManagerSpace{}
 //   - [ISLSWindowManagerSpace.SetType]
 //   - [ISLSWindowManagerSpace.WindowIDs]
 //   - [ISLSWindowManagerSpace.SetWindowIDs]
-//   - [ISLSWindowManagerSpace.CurrentSpace]
-//   - [ISLSWindowManagerSpace.ManagedSpace]
+//   - [ISLSWindowManagerSpace.IsCurrentSpace]
+//   - [ISLSWindowManagerSpace.IsManagedSpace]
 //   - [ISLSWindowManagerSpace.SetManagedSpace]
 type ISLSWindowManagerSpace interface {
 	objectivec.IObject
@@ -101,8 +97,6 @@ type ISLSWindowManagerSpace interface {
 	_effectiveDisplayID() objectivec.IObject
 	DisplayUUID() string
 	SetDisplayUUID(value string)
-	IsCurrentSpace() bool
-	IsManagedSpace() bool
 	Manager() ISLSSpaceWindowManager
 	SetManager(value ISLSSpaceWindowManager)
 	SpaceID() uint64
@@ -111,8 +105,8 @@ type ISLSWindowManagerSpace interface {
 	SetType(value int32)
 	WindowIDs() foundation.INSSet
 	SetWindowIDs(value foundation.INSSet)
-	CurrentSpace() bool
-	ManagedSpace() bool
+	IsCurrentSpace() bool
+	IsManagedSpace() bool
 	SetManagedSpace(value bool)
 }
 
@@ -153,17 +147,9 @@ func (s SLSWindowManagerSpace) EffectiveDisplayID() (objectivec.IObject, error) 
 func (s SLSWindowManagerSpace) CanEffectiveDisplayID() bool {
 	return objc.RespondsToSelector(s.ID, objc.Sel("_effectiveDisplayID"))
 }
+
 func (s SLSWindowManagerSpace) IsCurrentSpace() bool {
 	rv := objc.SendIfResponds[bool](s.ID, objc.Sel("isCurrentSpace"))
-	return rv
-}
-func (s SLSWindowManagerSpace) IsManagedSpace() bool {
-	rv := objc.SendIfResponds[bool](s.ID, objc.Sel("isManagedSpace"))
-	return rv
-}
-
-func (s SLSWindowManagerSpace) CurrentSpace() bool {
-	rv := objc.SendIfResponds[bool](s.ID, objc.Sel("currentSpace"))
 	return rv
 }
 func (s SLSWindowManagerSpace) DisplayUUID() string {
@@ -173,8 +159,8 @@ func (s SLSWindowManagerSpace) DisplayUUID() string {
 func (s SLSWindowManagerSpace) SetDisplayUUID(value string) {
 	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setDisplayUUID:"), objc.String(value))
 }
-func (s SLSWindowManagerSpace) ManagedSpace() bool {
-	rv := objc.SendIfResponds[bool](s.ID, objc.Sel("managedSpace"))
+func (s SLSWindowManagerSpace) IsManagedSpace() bool {
+	rv := objc.SendIfResponds[bool](s.ID, objc.Sel("isManagedSpace"))
 	return rv
 }
 func (s SLSWindowManagerSpace) SetManagedSpace(value bool) {

@@ -50,7 +50,6 @@ func (gc GTAGX2ShaderProfilerTimingClass) Alloc() GTAGX2ShaderProfilerTiming {
 //   - [GTAGX2ShaderProfilerTiming.MinCycles]
 //   - [GTAGX2ShaderProfilerTiming.MinTime]
 //   - [GTAGX2ShaderProfilerTiming.Time]
-//   - [GTAGX2ShaderProfilerTiming.InitWithTiming]
 type GTAGX2ShaderProfilerTiming struct {
 	objectivec.Object
 }
@@ -73,7 +72,6 @@ var _ IGTAGX2ShaderProfilerTiming = GTAGX2ShaderProfilerTiming{}
 //   - [IGTAGX2ShaderProfilerTiming.MinCycles]
 //   - [IGTAGX2ShaderProfilerTiming.MinTime]
 //   - [IGTAGX2ShaderProfilerTiming.Time]
-//   - [IGTAGX2ShaderProfilerTiming.InitWithTiming]
 type IGTAGX2ShaderProfilerTiming interface {
 	objectivec.IObject
 
@@ -85,7 +83,6 @@ type IGTAGX2ShaderProfilerTiming interface {
 	MinCycles() float64
 	MinTime() float64
 	Time() float64
-	InitWithTiming(timing GTAGX2ShaderProfilerTiming) GTAGX2ShaderProfilerTiming
 }
 
 // Init initializes the instance.
@@ -105,12 +102,6 @@ func NewGTAGX2ShaderProfilerTiming() GTAGX2ShaderProfilerTiming {
 	class := getGTAGX2ShaderProfilerTimingClass()
 	rv := objc.SendIfResponds[GTAGX2ShaderProfilerTiming](objc.ID(class.class), objc.Sel("new"))
 	return rv
-}
-
-func NewGTAGX2ShaderProfilerTimingWithTiming(timing GTAGX2ShaderProfilerTiming) GTAGX2ShaderProfilerTiming {
-	instance := getGTAGX2ShaderProfilerTimingClass().Alloc()
-	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithTiming:"), timing)
-	return GTAGX2ShaderProfilerTimingFromID(rv)
 }
 
 func (g GTAGX2ShaderProfilerTiming) Cycles() float64 {
@@ -135,9 +126,5 @@ func (g GTAGX2ShaderProfilerTiming) MinTime() float64 {
 }
 func (g GTAGX2ShaderProfilerTiming) Time() float64 {
 	rv := objc.SendIfResponds[float64](g.ID, objc.Sel("time"))
-	return rv
-}
-func (g GTAGX2ShaderProfilerTiming) InitWithTiming(timing GTAGX2ShaderProfilerTiming) GTAGX2ShaderProfilerTiming {
-	rv := objc.SendIfResponds[GTAGX2ShaderProfilerTiming](g.ID, objc.Sel("initWithTiming:"), timing)
 	return rv
 }

@@ -59,21 +59,8 @@ type ICoreMLMetalDevice interface {
 	objectivec.IObject
 }
 
-// Init initializes the instance.
-func (c CoreMLMetalDevice) Init() CoreMLMetalDevice {
-	rv := objc.SendIfResponds[CoreMLMetalDevice](c.ID, objc.Sel("init"))
-	return rv
-}
-
 // Autorelease adds the receiver to the current autorelease pool.
 func (c CoreMLMetalDevice) Autorelease() CoreMLMetalDevice {
 	rv := objc.SendIfResponds[CoreMLMetalDevice](c.ID, objc.Sel("autorelease"))
-	return rv
-}
-
-// NewCoreMLMetalDevice creates a new CoreMLMetalDevice instance.
-func NewCoreMLMetalDevice() CoreMLMetalDevice {
-	class := getCoreMLMetalDeviceClass()
-	rv := objc.SendIfResponds[CoreMLMetalDevice](objc.ID(class.class), objc.Sel("new"))
 	return rv
 }

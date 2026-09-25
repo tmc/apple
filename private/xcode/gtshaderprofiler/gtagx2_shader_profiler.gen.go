@@ -154,7 +154,7 @@ type IGTAGX2ShaderProfiler interface {
 	_dumpAggregatedGPUTimePerBatchForFrame(frame uint32)
 	_dumpLimiterBatchInfoCostsForRingBufferForFrame(costs unsafe.Pointer, buffer uint32, frame uint32)
 	_dumpShaderBinaries()
-	_dumpTraceBufferPacketsInFileUsingTracePacketsWithExtractedSamplesWithTraceBufferCountForTargetIndex(file appleneuralengine.SFILE, packets *uint32, samples unsafe.Pointer, count uint32, index int32)
+	_dumpTraceBufferPacketsInFileUsingTracePacketsWithExtractedSamplesWithTraceBufferCountForTargetIndex(file *appleneuralengine.SFILE, packets *uint32, samples unsafe.Pointer, count uint32, index int32)
 	_initiateConnectionToLLVMHelper() bool
 	_latencyAdjustmentEstimateWithLimiter(estimate float64, limiter float64) float64
 	_latencyAdjustmentFactorWithLimiterDataForIndexWithLimiterTypeIndexMapForLimiterType(data []float64, index uint64, map_ unsafe.Pointer, type_ uint32) float64
@@ -422,12 +422,12 @@ func (g GTAGX2ShaderProfiler) DumpShaderBinaries() error {
 func (g GTAGX2ShaderProfiler) CanDumpShaderBinaries() bool {
 	return objc.RespondsToSelector(g.ID, objc.Sel("_dumpShaderBinaries"))
 }
-func (g GTAGX2ShaderProfiler) _dumpTraceBufferPacketsInFileUsingTracePacketsWithExtractedSamplesWithTraceBufferCountForTargetIndex(file appleneuralengine.SFILE, packets *uint32, samples unsafe.Pointer, count uint32, index int32) {
+func (g GTAGX2ShaderProfiler) _dumpTraceBufferPacketsInFileUsingTracePacketsWithExtractedSamplesWithTraceBufferCountForTargetIndex(file *appleneuralengine.SFILE, packets *uint32, samples unsafe.Pointer, count uint32, index int32) {
 	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("_dumpTraceBufferPacketsInFile:usingTracePackets:withExtractedSamples:withTraceBufferCount:forTargetIndex:"), file, unsafe.Pointer(packets), samples, count, index)
 }
 
 // DumpTraceBufferPacketsInFileUsingTracePacketsWithExtractedSamplesWithTraceBufferCountForTargetIndex is an exported wrapper for the private method _dumpTraceBufferPacketsInFileUsingTracePacketsWithExtractedSamplesWithTraceBufferCountForTargetIndex.
-func (g GTAGX2ShaderProfiler) DumpTraceBufferPacketsInFileUsingTracePacketsWithExtractedSamplesWithTraceBufferCountForTargetIndex(file appleneuralengine.SFILE, packets *uint32, samples unsafe.Pointer, count uint32, index int32) error {
+func (g GTAGX2ShaderProfiler) DumpTraceBufferPacketsInFileUsingTracePacketsWithExtractedSamplesWithTraceBufferCountForTargetIndex(file *appleneuralengine.SFILE, packets *uint32, samples unsafe.Pointer, count uint32, index int32) error {
 	if !objc.RespondsToSelector(g.ID, objc.Sel("_dumpTraceBufferPacketsInFile:usingTracePackets:withExtractedSamples:withTraceBufferCount:forTargetIndex:")) {
 		err := &objc.UnrecognizedSelectorError{Selector: "_dumpTraceBufferPacketsInFile:usingTracePackets:withExtractedSamples:withTraceBufferCount:forTargetIndex:"}
 		return err

@@ -275,7 +275,7 @@ func (v VZVirtualMachineView) Delegate() (unsafe.Pointer, error) {
 	return v._delegate(), nil
 }
 func (v VZVirtualMachineView) Set_delegate(value unsafe.Pointer) {
-	objc.SendIfResponds[struct{}](v.ID, objc.Sel("set_delegate:"), value)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setDelegate:"), value)
 }
 func (v VZVirtualMachineView) _graphicsDisplay() IVZGraphicsDisplay {
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_graphicsDisplay"))
@@ -295,7 +295,7 @@ func (v VZVirtualMachineView) GraphicsDisplay() (IVZGraphicsDisplay, error) {
 	return v._graphicsDisplay(), nil
 }
 func (v VZVirtualMachineView) Set_graphicsDisplay(value IVZGraphicsDisplay) {
-	objc.SendIfResponds[struct{}](v.ID, objc.Sel("set_graphicsDisplay:"), value)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setGraphicsDisplay:"), value)
 }
 func (v VZVirtualMachineView) _scaleMode() int64 {
 	rv := objc.SendIfResponds[int64](v.ID, objc.Sel("_scaleMode"))
@@ -315,7 +315,7 @@ func (v VZVirtualMachineView) ScaleMode() (int64, error) {
 	return v._scaleMode(), nil
 }
 func (v VZVirtualMachineView) Set_scaleMode(value int64) {
-	objc.SendIfResponds[struct{}](v.ID, objc.Sel("set_scaleMode:"), value)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setScaleMode:"), value)
 }
 func (v VZVirtualMachineView) DebugDescription() string {
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("debugDescription"))

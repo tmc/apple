@@ -15,7 +15,7 @@ type GTShaderProfilerShaderBinaryLocation interface {
 	Binary() objectivec.IObject
 
 	// Column protocol.
-	Column() int
+	Column() int32
 
 	// FileIndex protocol.
 	FileIndex() uint64
@@ -30,7 +30,7 @@ type GTShaderProfilerShaderBinaryLocation interface {
 	FunctionNameIndex() uint64
 
 	// Line protocol.
-	Line() int
+	Line() int32
 }
 
 // GTShaderProfilerShaderBinaryLocationObject wraps an existing Objective-C object that conforms to the GTShaderProfilerShaderBinaryLocation protocol.
@@ -54,8 +54,8 @@ func (o GTShaderProfilerShaderBinaryLocationObject) Binary() objectivec.IObject 
 	rv := objc.SendIfResponds[objc.ID](o.ID, objc.Sel("binary"))
 	return objectivec.Object{ID: rv}
 }
-func (o GTShaderProfilerShaderBinaryLocationObject) Column() int {
-	rv := objc.SendIfResponds[int](o.ID, objc.Sel("column"))
+func (o GTShaderProfilerShaderBinaryLocationObject) Column() int32 {
+	rv := objc.SendIfResponds[int32](o.ID, objc.Sel("column"))
 	return rv
 }
 func (o GTShaderProfilerShaderBinaryLocationObject) FileIndex() uint64 {
@@ -74,7 +74,7 @@ func (o GTShaderProfilerShaderBinaryLocationObject) FunctionNameIndex() uint64 {
 	rv := objc.SendIfResponds[uint64](o.ID, objc.Sel("functionNameIndex"))
 	return rv
 }
-func (o GTShaderProfilerShaderBinaryLocationObject) Line() int {
-	rv := objc.SendIfResponds[int](o.ID, objc.Sel("line"))
+func (o GTShaderProfilerShaderBinaryLocationObject) Line() int32 {
+	rv := objc.SendIfResponds[int32](o.ID, objc.Sel("line"))
 	return rv
 }

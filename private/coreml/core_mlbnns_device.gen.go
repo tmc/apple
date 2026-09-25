@@ -59,21 +59,8 @@ type ICoreMLBNNSDevice interface {
 	objectivec.IObject
 }
 
-// Init initializes the instance.
-func (c CoreMLBNNSDevice) Init() CoreMLBNNSDevice {
-	rv := objc.SendIfResponds[CoreMLBNNSDevice](c.ID, objc.Sel("init"))
-	return rv
-}
-
 // Autorelease adds the receiver to the current autorelease pool.
 func (c CoreMLBNNSDevice) Autorelease() CoreMLBNNSDevice {
 	rv := objc.SendIfResponds[CoreMLBNNSDevice](c.ID, objc.Sel("autorelease"))
-	return rv
-}
-
-// NewCoreMLBNNSDevice creates a new CoreMLBNNSDevice instance.
-func NewCoreMLBNNSDevice() CoreMLBNNSDevice {
-	class := getCoreMLBNNSDeviceClass()
-	rv := objc.SendIfResponds[CoreMLBNNSDevice](objc.ID(class.class), objc.Sel("new"))
 	return rv
 }

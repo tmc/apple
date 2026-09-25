@@ -4,9 +4,7 @@ package skylight
 
 import (
 	"sync"
-	"unsafe"
 
-	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -55,9 +53,6 @@ func (sc SLVirtualDisplayModeClass) Alloc() SLVirtualDisplayMode {
 //   - [SLVirtualDisplayMode.RefreshDeadline]
 //   - [SLVirtualDisplayMode.SetRefreshDeadline]
 //   - [SLVirtualDisplayMode.RefreshRate]
-//   - [SLVirtualDisplayMode.SizeInPixels]
-//   - [SLVirtualDisplayMode.SizeInPoints]
-//   - [SLVirtualDisplayMode.InitWithSizeInPixelsSizeInPointsRefreshRateError]
 type SLVirtualDisplayMode struct {
 	objectivec.Object
 }
@@ -83,9 +78,6 @@ var _ ISLVirtualDisplayMode = SLVirtualDisplayMode{}
 //   - [ISLVirtualDisplayMode.RefreshDeadline]
 //   - [ISLVirtualDisplayMode.SetRefreshDeadline]
 //   - [ISLVirtualDisplayMode.RefreshRate]
-//   - [ISLVirtualDisplayMode.SizeInPixels]
-//   - [ISLVirtualDisplayMode.SizeInPoints]
-//   - [ISLVirtualDisplayMode.InitWithSizeInPixelsSizeInPointsRefreshRateError]
 type ISLVirtualDisplayMode interface {
 	objectivec.IObject
 
@@ -100,9 +92,6 @@ type ISLVirtualDisplayMode interface {
 	RefreshDeadline() float64
 	SetRefreshDeadline(value float64)
 	RefreshRate() float32
-	SizeInPixels() unsafe.Pointer
-	SizeInPoints() unsafe.Pointer
-	InitWithSizeInPixelsSizeInPointsRefreshRateError(pixels unsafe.Pointer, points unsafe.Pointer, rate float32) (SLVirtualDisplayMode, error)
 }
 
 // Init initializes the instance.
@@ -124,20 +113,6 @@ func NewSLVirtualDisplayMode() SLVirtualDisplayMode {
 	return rv
 }
 
-func NewSLVirtualDisplayModeWithSizeInPixelsSizeInPointsRefreshRateError(pixels unsafe.Pointer, points unsafe.Pointer, rate float32) (SLVirtualDisplayMode, error) {
-	var errorPtr objc.ID
-	instance := getSLVirtualDisplayModeClass().Alloc()
-	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithSizeInPixels:sizeInPoints:refreshRate:error:"), pixels, points, rate, unsafe.Pointer(&errorPtr))
-	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
-		return SLVirtualDisplayMode{}, foundation.NSErrorFrom(errorPtr)
-	}
-	if rv == 0 {
-		return SLVirtualDisplayMode{}, objc.ErrInitFailed
-	}
-	return SLVirtualDisplayModeFromID(rv), nil
-}
-
 func (s SLVirtualDisplayMode) DictionaryRepresentation() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("dictionaryRepresentation"))
 	return objectivec.Object{ID: rv}
@@ -145,16 +120,6 @@ func (s SLVirtualDisplayMode) DictionaryRepresentation() objectivec.IObject {
 func (s SLVirtualDisplayMode) IsEqualToMode(mode objectivec.IObject) bool {
 	rv := objc.SendIfResponds[bool](s.ID, objc.Sel("isEqualToMode:"), mode)
 	return rv
-}
-func (s SLVirtualDisplayMode) InitWithSizeInPixelsSizeInPointsRefreshRateError(pixels unsafe.Pointer, points unsafe.Pointer, rate float32) (SLVirtualDisplayMode, error) {
-	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](s.ID, objc.Sel("initWithSizeInPixels:sizeInPoints:refreshRate:error:"), pixels, points, rate, unsafe.Pointer(&errorPtr))
-	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
-		return SLVirtualDisplayMode{}, foundation.NSErrorFrom(errorPtr)
-	}
-	return SLVirtualDisplayModeFromID(rv), nil
-
 }
 
 func (_SLVirtualDisplayModeClass SLVirtualDisplayModeClass) ModeWithBackendMode(mode objectivec.IObject) objectivec.IObject {
@@ -189,13 +154,5 @@ func (s SLVirtualDisplayMode) SetRefreshDeadline(value float64) {
 }
 func (s SLVirtualDisplayMode) RefreshRate() float32 {
 	rv := objc.SendIfResponds[float32](s.ID, objc.Sel("refreshRate"))
-	return rv
-}
-func (s SLVirtualDisplayMode) SizeInPixels() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](s.ID, objc.Sel("sizeInPixels"))
-	return rv
-}
-func (s SLVirtualDisplayMode) SizeInPoints() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](s.ID, objc.Sel("sizeInPoints"))
 	return rv
 }

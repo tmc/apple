@@ -178,7 +178,7 @@ func (s SLSBrightnessControlClient) ControllerWithId(id uint32) objectivec.IObje
 }
 func (s SLSBrightnessControlClient) GetFloatWithKeyFromReply(key string, reply objectivec.IObject) (float32, bool) {
 	var float float32
-	rv := objc.Send[bool](s.ID, objc.Sel("getFloat:withKey:fromReply:"), unsafe.Pointer(&float), key, reply)
+	rv := objc.SendIfResponds[bool](s.ID, objc.Sel("getFloat:withKey:fromReply:"), unsafe.Pointer(&float), key, reply)
 	return float, rv
 }
 func (s SLSBrightnessControlClient) GetWhitePointMatrixWithKeyFromReply(matrix unsafe.Pointer, key string, reply objectivec.IObject) bool {
@@ -190,7 +190,7 @@ func (s SLSBrightnessControlClient) HandleServerMessage(message objectivec.IObje
 }
 func (s SLSBrightnessControlClient) RequestAbortRampCommandDisplayError(ramp unsafe.Pointer, command uint64, display int) (int32, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[int32](s.ID, objc.Sel("requestAbortRamp:command:display:error:"), ramp, command, display, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[int32](s.ID, objc.Sel("requestAbortRamp:command:display:error:"), ramp, command, display, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return 0, foundation.NSErrorFrom(errorPtr)
@@ -200,7 +200,7 @@ func (s SLSBrightnessControlClient) RequestAbortRampCommandDisplayError(ramp uns
 }
 func (s SLSBrightnessControlClient) RequestBrightnessPolicyError(policy objectivec.IObject) (uint64, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[uint64](s.ID, objc.Sel("requestBrightnessPolicy:error:"), policy, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("requestBrightnessPolicy:error:"), policy, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return 0, foundation.NSErrorFrom(errorPtr)
@@ -210,7 +210,7 @@ func (s SLSBrightnessControlClient) RequestBrightnessPolicyError(policy objectiv
 }
 func (s SLSBrightnessControlClient) RequestBrightnessTimeoutsError(timeouts objectivec.IObject) (uint64, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[uint64](s.ID, objc.Sel("requestBrightnessTimeouts:error:"), timeouts, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("requestBrightnessTimeouts:error:"), timeouts, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return 0, foundation.NSErrorFrom(errorPtr)
@@ -220,7 +220,7 @@ func (s SLSBrightnessControlClient) RequestBrightnessTimeoutsError(timeouts obje
 }
 func (s SLSBrightnessControlClient) RequestBulkBrightnessChangeError(change objectivec.IObject) (uint64, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[uint64](s.ID, objc.Sel("requestBulkBrightnessChange:error:"), change, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("requestBulkBrightnessChange:error:"), change, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return 0, foundation.NSErrorFrom(errorPtr)
@@ -230,7 +230,7 @@ func (s SLSBrightnessControlClient) RequestBulkBrightnessChangeError(change obje
 }
 func (s SLSBrightnessControlClient) RequestGetValueCommandDisplayError(value unsafe.Pointer, command uint64, display int) (int32, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[int32](s.ID, objc.Sel("requestGetValue:command:display:error:"), value, command, display, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[int32](s.ID, objc.Sel("requestGetValue:command:display:error:"), value, command, display, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return 0, foundation.NSErrorFrom(errorPtr)
@@ -240,7 +240,7 @@ func (s SLSBrightnessControlClient) RequestGetValueCommandDisplayError(value uns
 }
 func (s SLSBrightnessControlClient) RequestSetContrastEnhancerDurationDisplayError(enhancer float32, duration float64, display int) (uint64, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[uint64](s.ID, objc.Sel("requestSetContrastEnhancer:duration:display:error:"), enhancer, duration, display, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("requestSetContrastEnhancer:duration:display:error:"), enhancer, duration, display, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return 0, foundation.NSErrorFrom(errorPtr)
@@ -250,7 +250,7 @@ func (s SLSBrightnessControlClient) RequestSetContrastEnhancerDurationDisplayErr
 }
 func (s SLSBrightnessControlClient) RequestSetWhitePointDurationDisplayError(point unsafe.Pointer, duration float64, display int) (uint64, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[uint64](s.ID, objc.Sel("requestSetWhitePoint:duration:display:error:"), point, duration, display, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("requestSetWhitePoint:duration:display:error:"), point, duration, display, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return 0, foundation.NSErrorFrom(errorPtr)
@@ -260,7 +260,7 @@ func (s SLSBrightnessControlClient) RequestSetWhitePointDurationDisplayError(poi
 }
 func (s SLSBrightnessControlClient) SendRequestCommandError(request objectivec.IObject, command uint64) (uint64, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[uint64](s.ID, objc.Sel("sendRequest:command:error:"), request, command, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("sendRequest:command:error:"), request, command, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return 0, foundation.NSErrorFrom(errorPtr)
@@ -270,7 +270,7 @@ func (s SLSBrightnessControlClient) SendRequestCommandError(request objectivec.I
 }
 func (s SLSBrightnessControlClient) SendSynchronousRequestCommandError(request objectivec.IObject, command uint64) (objectivec.IObject, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](s.ID, objc.Sel("sendSynchronousRequest:command:error:"), request, command, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("sendSynchronousRequest:command:error:"), request, command, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)

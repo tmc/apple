@@ -45,17 +45,15 @@ func (sc SOSRLanguageRowClass) Alloc() SOSRLanguageRow {
 
 // # Methods
 //
-//   - [SOSRLanguageRow.IsGroupRow]
-//   - [SOSRLanguageRow.IsSelected]
 //   - [SOSRLanguageRow.SetSelectedUsingLanguageCodeOnlyToSelectItems]
 //   - [SOSRLanguageRow.SrLanguageItem]
 //   - [SOSRLanguageRow.TableIndex]
 //   - [SOSRLanguageRow.SetTableIndex]
 //   - [SOSRLanguageRow.Title]
 //   - [SOSRLanguageRow.InitWithTitleSrLanguageItem]
-//   - [SOSRLanguageRow.GroupRow]
+//   - [SOSRLanguageRow.IsGroupRow]
 //   - [SOSRLanguageRow.SetGroupRow]
-//   - [SOSRLanguageRow.Selected]
+//   - [SOSRLanguageRow.IsSelected]
 //   - [SOSRLanguageRow.SetSelected]
 type SOSRLanguageRow struct {
 	objectivec.Object
@@ -73,34 +71,30 @@ var _ ISOSRLanguageRow = SOSRLanguageRow{}
 //
 // # Methods
 //
-//   - [ISOSRLanguageRow.IsGroupRow]
-//   - [ISOSRLanguageRow.IsSelected]
 //   - [ISOSRLanguageRow.SetSelectedUsingLanguageCodeOnlyToSelectItems]
 //   - [ISOSRLanguageRow.SrLanguageItem]
 //   - [ISOSRLanguageRow.TableIndex]
 //   - [ISOSRLanguageRow.SetTableIndex]
 //   - [ISOSRLanguageRow.Title]
 //   - [ISOSRLanguageRow.InitWithTitleSrLanguageItem]
-//   - [ISOSRLanguageRow.GroupRow]
+//   - [ISOSRLanguageRow.IsGroupRow]
 //   - [ISOSRLanguageRow.SetGroupRow]
-//   - [ISOSRLanguageRow.Selected]
+//   - [ISOSRLanguageRow.IsSelected]
 //   - [ISOSRLanguageRow.SetSelected]
 type ISOSRLanguageRow interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
-	IsGroupRow() bool
-	IsSelected() bool
 	SetSelectedUsingLanguageCodeOnlyToSelectItems(items bool)
 	SrLanguageItem() ISOSRLanguageItem
 	TableIndex() uint64
 	SetTableIndex(value uint64)
 	Title() string
 	InitWithTitleSrLanguageItem(title objectivec.IObject, item objectivec.IObject) SOSRLanguageRow
-	GroupRow() bool
+	IsGroupRow() bool
 	SetGroupRow(value bool)
-	Selected() bool
+	IsSelected() bool
 	SetSelected(value bool)
 }
 
@@ -129,14 +123,6 @@ func NewSOSRLanguageRowWithTitleSrLanguageItem(title objectivec.IObject, item ob
 	return SOSRLanguageRowFromID(rv)
 }
 
-func (s SOSRLanguageRow) IsGroupRow() bool {
-	rv := objc.SendIfResponds[bool](s.ID, objc.Sel("isGroupRow"))
-	return rv
-}
-func (s SOSRLanguageRow) IsSelected() bool {
-	rv := objc.SendIfResponds[bool](s.ID, objc.Sel("isSelected"))
-	return rv
-}
 func (s SOSRLanguageRow) SetSelectedUsingLanguageCodeOnlyToSelectItems(items bool) {
 	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("setSelectedUsingLanguageCodeOnlyToSelectItems:"), items)
 }
@@ -150,15 +136,15 @@ func (_SOSRLanguageRowClass SOSRLanguageRowClass) ArrangedRowsFromSRLanguageItem
 	return objectivec.Object{ID: rv}
 }
 
-func (s SOSRLanguageRow) GroupRow() bool {
-	rv := objc.SendIfResponds[bool](s.ID, objc.Sel("groupRow"))
+func (s SOSRLanguageRow) IsGroupRow() bool {
+	rv := objc.SendIfResponds[bool](s.ID, objc.Sel("isGroupRow"))
 	return rv
 }
 func (s SOSRLanguageRow) SetGroupRow(value bool) {
 	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setGroupRow:"), value)
 }
-func (s SOSRLanguageRow) Selected() bool {
-	rv := objc.SendIfResponds[bool](s.ID, objc.Sel("selected"))
+func (s SOSRLanguageRow) IsSelected() bool {
+	rv := objc.SendIfResponds[bool](s.ID, objc.Sel("isSelected"))
 	return rv
 }
 func (s SOSRLanguageRow) SetSelected(value bool) {

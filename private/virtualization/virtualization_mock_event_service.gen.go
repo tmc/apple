@@ -59,21 +59,8 @@ type IVirtualizationMockEventService interface {
 	objectivec.IObject
 }
 
-// Init initializes the instance.
-func (v VirtualizationMockEventService) Init() VirtualizationMockEventService {
-	rv := objc.SendIfResponds[VirtualizationMockEventService](v.ID, objc.Sel("init"))
-	return rv
-}
-
 // Autorelease adds the receiver to the current autorelease pool.
 func (v VirtualizationMockEventService) Autorelease() VirtualizationMockEventService {
 	rv := objc.SendIfResponds[VirtualizationMockEventService](v.ID, objc.Sel("autorelease"))
-	return rv
-}
-
-// NewVirtualizationMockEventService creates a new VirtualizationMockEventService instance.
-func NewVirtualizationMockEventService() VirtualizationMockEventService {
-	class := getVirtualizationMockEventServiceClass()
-	rv := objc.SendIfResponds[VirtualizationMockEventService](objc.ID(class.class), objc.Sel("new"))
 	return rv
 }

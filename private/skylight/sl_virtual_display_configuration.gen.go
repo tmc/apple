@@ -4,7 +4,6 @@ package skylight
 
 import (
 	"sync"
-	"unsafe"
 
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
@@ -46,15 +45,12 @@ func (sc SLVirtualDisplayConfigurationClass) Alloc() SLVirtualDisplayConfigurati
 
 // # Methods
 //
-//   - [SLVirtualDisplayConfiguration.Chromaticities]
 //   - [SLVirtualDisplayConfiguration.DictionaryRepresentation]
-//   - [SLVirtualDisplayConfiguration.MaximumSizeInPixels]
 //   - [SLVirtualDisplayConfiguration.Name]
 //   - [SLVirtualDisplayConfiguration.Options]
 //   - [SLVirtualDisplayConfiguration.SetOptions]
 //   - [SLVirtualDisplayConfiguration.ProductID]
 //   - [SLVirtualDisplayConfiguration.SerialNumber]
-//   - [SLVirtualDisplayConfiguration.SizeInMillimeters]
 //   - [SLVirtualDisplayConfiguration.Subtype]
 //   - [SLVirtualDisplayConfiguration.SetSubtype]
 //   - [SLVirtualDisplayConfiguration.Type]
@@ -62,7 +58,6 @@ func (sc SLVirtualDisplayConfigurationClass) Alloc() SLVirtualDisplayConfigurati
 //   - [SLVirtualDisplayConfiguration.Uti]
 //   - [SLVirtualDisplayConfiguration.SetUti]
 //   - [SLVirtualDisplayConfiguration.VendorID]
-//   - [SLVirtualDisplayConfiguration.InitWithNameVendorIDProductIDSerialNumberSizeInMillimetersMaximumSizeInPixelsChromaticitiesError]
 type SLVirtualDisplayConfiguration struct {
 	objectivec.Object
 }
@@ -79,15 +74,12 @@ var _ ISLVirtualDisplayConfiguration = SLVirtualDisplayConfiguration{}
 //
 // # Methods
 //
-//   - [ISLVirtualDisplayConfiguration.Chromaticities]
 //   - [ISLVirtualDisplayConfiguration.DictionaryRepresentation]
-//   - [ISLVirtualDisplayConfiguration.MaximumSizeInPixels]
 //   - [ISLVirtualDisplayConfiguration.Name]
 //   - [ISLVirtualDisplayConfiguration.Options]
 //   - [ISLVirtualDisplayConfiguration.SetOptions]
 //   - [ISLVirtualDisplayConfiguration.ProductID]
 //   - [ISLVirtualDisplayConfiguration.SerialNumber]
-//   - [ISLVirtualDisplayConfiguration.SizeInMillimeters]
 //   - [ISLVirtualDisplayConfiguration.Subtype]
 //   - [ISLVirtualDisplayConfiguration.SetSubtype]
 //   - [ISLVirtualDisplayConfiguration.Type]
@@ -95,21 +87,17 @@ var _ ISLVirtualDisplayConfiguration = SLVirtualDisplayConfiguration{}
 //   - [ISLVirtualDisplayConfiguration.Uti]
 //   - [ISLVirtualDisplayConfiguration.SetUti]
 //   - [ISLVirtualDisplayConfiguration.VendorID]
-//   - [ISLVirtualDisplayConfiguration.InitWithNameVendorIDProductIDSerialNumberSizeInMillimetersMaximumSizeInPixelsChromaticitiesError]
 type ISLVirtualDisplayConfiguration interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
-	Chromaticities() unsafe.Pointer
 	DictionaryRepresentation() objectivec.IObject
-	MaximumSizeInPixels() unsafe.Pointer
 	Name() string
 	Options() uint64
 	SetOptions(value uint64)
 	ProductID() uint64
 	SerialNumber() uint64
-	SizeInMillimeters() unsafe.Pointer
 	Subtype() uint64
 	SetSubtype(value uint64)
 	Type() uint64
@@ -117,7 +105,6 @@ type ISLVirtualDisplayConfiguration interface {
 	Uti() string
 	SetUti(value string)
 	VendorID() uint64
-	InitWithNameVendorIDProductIDSerialNumberSizeInMillimetersMaximumSizeInPixelsChromaticitiesError(name objectivec.IObject, id uint64, id2 uint64, number uint64, millimeters unsafe.Pointer, pixels unsafe.Pointer, chromaticities unsafe.Pointer) (SLVirtualDisplayConfiguration, error)
 }
 
 // Init initializes the instance.
@@ -139,33 +126,9 @@ func NewSLVirtualDisplayConfiguration() SLVirtualDisplayConfiguration {
 	return rv
 }
 
-func NewSLVirtualDisplayConfigurationWithNameVendorIDProductIDSerialNumberSizeInMillimetersMaximumSizeInPixelsChromaticitiesError(name objectivec.IObject, id uint64, id2 uint64, number uint64, millimeters unsafe.Pointer, pixels unsafe.Pointer, chromaticities unsafe.Pointer) (SLVirtualDisplayConfiguration, error) {
-	var errorPtr objc.ID
-	instance := getSLVirtualDisplayConfigurationClass().Alloc()
-	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithName:vendorID:productID:serialNumber:sizeInMillimeters:maximumSizeInPixels:chromaticities:error:"), name, id, id2, number, millimeters, pixels, chromaticities, unsafe.Pointer(&errorPtr))
-	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
-		return SLVirtualDisplayConfiguration{}, foundation.NSErrorFrom(errorPtr)
-	}
-	if rv == 0 {
-		return SLVirtualDisplayConfiguration{}, objc.ErrInitFailed
-	}
-	return SLVirtualDisplayConfigurationFromID(rv), nil
-}
-
 func (s SLVirtualDisplayConfiguration) DictionaryRepresentation() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("dictionaryRepresentation"))
 	return objectivec.Object{ID: rv}
-}
-func (s SLVirtualDisplayConfiguration) InitWithNameVendorIDProductIDSerialNumberSizeInMillimetersMaximumSizeInPixelsChromaticitiesError(name objectivec.IObject, id uint64, id2 uint64, number uint64, millimeters unsafe.Pointer, pixels unsafe.Pointer, chromaticities unsafe.Pointer) (SLVirtualDisplayConfiguration, error) {
-	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](s.ID, objc.Sel("initWithName:vendorID:productID:serialNumber:sizeInMillimeters:maximumSizeInPixels:chromaticities:error:"), name, id, id2, number, millimeters, pixels, chromaticities, unsafe.Pointer(&errorPtr))
-	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
-		return SLVirtualDisplayConfiguration{}, foundation.NSErrorFrom(errorPtr)
-	}
-	return SLVirtualDisplayConfigurationFromID(rv), nil
-
 }
 
 func (_SLVirtualDisplayConfigurationClass SLVirtualDisplayConfigurationClass) ConfigurationWithBackendOptions(options objectivec.IObject) objectivec.IObject {
@@ -181,14 +144,6 @@ func (_SLVirtualDisplayConfigurationClass SLVirtualDisplayConfigurationClass) Co
 	return objectivec.Object{ID: rv}
 }
 
-func (s SLVirtualDisplayConfiguration) Chromaticities() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](s.ID, objc.Sel("chromaticities"))
-	return rv
-}
-func (s SLVirtualDisplayConfiguration) MaximumSizeInPixels() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](s.ID, objc.Sel("maximumSizeInPixels"))
-	return rv
-}
 func (s SLVirtualDisplayConfiguration) Name() string {
 	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("name"))
 	return foundation.NSStringFromID(rv).String()
@@ -206,10 +161,6 @@ func (s SLVirtualDisplayConfiguration) ProductID() uint64 {
 }
 func (s SLVirtualDisplayConfiguration) SerialNumber() uint64 {
 	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("serialNumber"))
-	return rv
-}
-func (s SLVirtualDisplayConfiguration) SizeInMillimeters() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](s.ID, objc.Sel("sizeInMillimeters"))
 	return rv
 }
 func (s SLVirtualDisplayConfiguration) Subtype() uint64 {

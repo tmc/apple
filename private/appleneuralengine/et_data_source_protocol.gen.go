@@ -15,7 +15,7 @@ type ETDataSource interface {
 	DataPointAtIndex(index int32) objectivec.IObject
 
 	// NumberOfDataPoints protocol.
-	NumberOfDataPoints() int
+	NumberOfDataPoints() int32
 }
 
 // ETDataSourceObject wraps an existing Objective-C object that conforms to the ETDataSource protocol.
@@ -39,7 +39,7 @@ func (o ETDataSourceObject) DataPointAtIndex(index int32) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](o.ID, objc.Sel("dataPointAtIndex:"), index)
 	return objectivec.Object{ID: rv}
 }
-func (o ETDataSourceObject) NumberOfDataPoints() int {
-	rv := objc.SendIfResponds[int](o.ID, objc.Sel("numberOfDataPoints"))
+func (o ETDataSourceObject) NumberOfDataPoints() int32 {
+	rv := objc.SendIfResponds[int32](o.ID, objc.Sel("numberOfDataPoints"))
 	return rv
 }

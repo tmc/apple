@@ -59,21 +59,8 @@ type IMLModelTensorSharedEventRegistry interface {
 	objectivec.IObject
 }
 
-// Init initializes the instance.
-func (m MLModelTensorSharedEventRegistry) Init() MLModelTensorSharedEventRegistry {
-	rv := objc.SendIfResponds[MLModelTensorSharedEventRegistry](m.ID, objc.Sel("init"))
-	return rv
-}
-
 // Autorelease adds the receiver to the current autorelease pool.
 func (m MLModelTensorSharedEventRegistry) Autorelease() MLModelTensorSharedEventRegistry {
 	rv := objc.SendIfResponds[MLModelTensorSharedEventRegistry](m.ID, objc.Sel("autorelease"))
-	return rv
-}
-
-// NewMLModelTensorSharedEventRegistry creates a new MLModelTensorSharedEventRegistry instance.
-func NewMLModelTensorSharedEventRegistry() MLModelTensorSharedEventRegistry {
-	class := getMLModelTensorSharedEventRegistryClass()
-	rv := objc.SendIfResponds[MLModelTensorSharedEventRegistry](objc.ID(class.class), objc.Sel("new"))
 	return rv
 }

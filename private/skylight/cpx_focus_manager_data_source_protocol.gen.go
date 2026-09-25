@@ -41,7 +41,7 @@ type CPXFocusManagerDataSource interface {
 	SetKeyThiefConnectionID(id uint32)
 
 	// SetProcessToBringForwardAtNextCheckin protocol.
-	SetProcessToBringForwardAtNextCheckin(checkin CPSProcessSerNum) int
+	SetProcessToBringForwardAtNextCheckin(checkin CPSProcessSerNum) int32
 }
 
 // CPXFocusManagerDataSourceObject wraps an existing Objective-C object that conforms to the CPXFocusManagerDataSource protocol.
@@ -96,7 +96,7 @@ func (o CPXFocusManagerDataSourceObject) SetFrontmostProcess(process *CPSProcess
 func (o CPXFocusManagerDataSourceObject) SetKeyThiefConnectionID(id uint32) {
 	objc.SendIfResponds[struct{}](o.ID, objc.Sel("setKeyThiefConnectionID:"), id)
 }
-func (o CPXFocusManagerDataSourceObject) SetProcessToBringForwardAtNextCheckin(checkin CPSProcessSerNum) int {
-	rv := objc.SendIfResponds[int](o.ID, objc.Sel("setProcessToBringForwardAtNextCheckin:"), checkin)
+func (o CPXFocusManagerDataSourceObject) SetProcessToBringForwardAtNextCheckin(checkin CPSProcessSerNum) int32 {
+	rv := objc.SendIfResponds[int32](o.ID, objc.Sel("setProcessToBringForwardAtNextCheckin:"), checkin)
 	return rv
 }

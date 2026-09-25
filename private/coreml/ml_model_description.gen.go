@@ -373,7 +373,7 @@ func (m MLModelDescription) ModelDescriptionBySettingMetadata(metadata objective
 }
 func (m MLModelDescription) ValidateAsClassifierDescriptionAndReturnError() (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](m.ID, objc.Sel("validateAsClassifierDescriptionAndReturnError:"), unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("validateAsClassifierDescriptionAndReturnError:"), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -386,7 +386,7 @@ func (m MLModelDescription) ValidateAsClassifierDescriptionAndReturnError() (boo
 }
 func (m MLModelDescription) ValidateAsRegressorDescriptionAndReturnError() (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](m.ID, objc.Sel("validateAsRegressorDescriptionAndReturnError:"), unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("validateAsRegressorDescriptionAndReturnError:"), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -399,7 +399,7 @@ func (m MLModelDescription) ValidateAsRegressorDescriptionAndReturnError() (bool
 }
 func (m MLModelDescription) VerifyInputError(input objectivec.IObject) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](m.ID, objc.Sel("verifyInput:error:"), input, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("verifyInput:error:"), input, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -416,7 +416,7 @@ func (m MLModelDescription) InitFromModelDescriptionSpecification(specification 
 }
 func (m MLModelDescription) InitFromRawCompiledModelArchiveError(archive MLModelInputArchiverRef) (MLModelDescription, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](m.ID, objc.Sel("initFromRawCompiledModelArchive:error:"), archive, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("initFromRawCompiledModelArchive:error:"), archive, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return MLModelDescription{}, foundation.NSErrorFrom(errorPtr)
@@ -434,7 +434,7 @@ func (m MLModelDescription) InitFromRawModelSpecification(specification unsafe.P
 }
 func (m MLModelDescription) InitFromSingleFunctionCompiledModelArchiveError(archive MLModelInputArchiverRef) (MLModelDescription, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](m.ID, objc.Sel("initFromSingleFunctionCompiledModelArchive:error:"), archive, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("initFromSingleFunctionCompiledModelArchive:error:"), archive, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return MLModelDescription{}, foundation.NSErrorFrom(errorPtr)
@@ -476,7 +476,7 @@ func (m MLModelDescription) InitWithInputDescriptionsOutputDescriptionsStateDesc
 }
 func (m MLModelDescription) InitWithModelDescriptionSpecificationError(specification unsafe.Pointer) (MLModelDescription, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](m.ID, objc.Sel("initWithModelDescriptionSpecification:error:"), specification, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("initWithModelDescriptionSpecification:error:"), specification, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return MLModelDescription{}, foundation.NSErrorFrom(errorPtr)
@@ -486,7 +486,7 @@ func (m MLModelDescription) InitWithModelDescriptionSpecificationError(specifica
 }
 func (m MLModelDescription) InitWithModelSpecificationError(specification unsafe.Pointer) (MLModelDescription, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](m.ID, objc.Sel("initWithModelSpecification:error:"), specification, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("initWithModelSpecification:error:"), specification, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return MLModelDescription{}, foundation.NSErrorFrom(errorPtr)

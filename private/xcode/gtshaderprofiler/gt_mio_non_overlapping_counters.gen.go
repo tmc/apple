@@ -134,7 +134,7 @@ type IGTMioNonOverlappingCounters interface {
 	StatsForDrawCounterAtDataIndexMinValueMaxValueTotalMedian(index uint64, value []float64, value2 []float64, total []float64, median []float64)
 	StatsForEncoderCounterAtDataIndexMinValueMaxValueTotalMedian(index uint64, value []float64, value2 []float64, total []float64, median []float64)
 	UpdatePerDrawCounters()
-	InitBatchIDCountersDrawFunctionIndexes(iDCounters unsafe.Pointer, indexes unsafe.Pointer) GTMioNonOverlappingCounters
+	InitBatchIDCountersDrawFunctionIndexes(iDCounters unsafe.Pointer, indexes unsafe.Pointer)
 	InitWithNonOverlappingCountersScopeScopeIndexDatabase(counters unsafe.Pointer, scope uint16, index uint32, database objectivec.IObject) GTMioNonOverlappingCounters
 }
 
@@ -212,9 +212,8 @@ func (g GTMioNonOverlappingCounters) StatsForEncoderCounterAtDataIndexMinValueMa
 func (g GTMioNonOverlappingCounters) UpdatePerDrawCounters() {
 	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("updatePerDrawCounters"))
 }
-func (g GTMioNonOverlappingCounters) InitBatchIDCountersDrawFunctionIndexes(iDCounters unsafe.Pointer, indexes unsafe.Pointer) GTMioNonOverlappingCounters {
-	rv := objc.SendIfResponds[GTMioNonOverlappingCounters](g.ID, objc.Sel("initBatchIDCounters:drawFunctionIndexes:"), iDCounters, indexes)
-	return rv
+func (g GTMioNonOverlappingCounters) InitBatchIDCountersDrawFunctionIndexes(iDCounters unsafe.Pointer, indexes unsafe.Pointer) {
+	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("initBatchIDCounters:drawFunctionIndexes:"), iDCounters, indexes)
 }
 func (g GTMioNonOverlappingCounters) InitWithNonOverlappingCountersScopeScopeIndexDatabase(counters unsafe.Pointer, scope uint16, index uint32, database objectivec.IObject) GTMioNonOverlappingCounters {
 	rv := objc.SendIfResponds[GTMioNonOverlappingCounters](g.ID, objc.Sel("initWithNonOverlappingCounters:scope:scopeIndex:database:"), counters, scope, index, database)

@@ -87,7 +87,6 @@ func (ac AVVoiceControllerClass) Alloc() AVVoiceController {
 //   - [AVVoiceController.HandleAudioHALDeviceWentAway]
 //   - [AVVoiceController.HandlePluginDidPublishDeviceWithDevice]
 //   - [AVVoiceController.HandlePluginDidUnpublishDeviceWithDevice]
-//   - [AVVoiceController.Impl]
 //   - [AVVoiceController.InterspeechPointDetectedAtTime]
 //   - [AVVoiceController.IsDuckingSupportedOnPickedRouteForStreamError]
 //   - [AVVoiceController.IsMeteringEnabledForStream]
@@ -191,7 +190,6 @@ var _ IAVVoiceController = AVVoiceController{}
 //   - [IAVVoiceController.HandleAudioHALDeviceWentAway]
 //   - [IAVVoiceController.HandlePluginDidPublishDeviceWithDevice]
 //   - [IAVVoiceController.HandlePluginDidUnpublishDeviceWithDevice]
-//   - [IAVVoiceController.Impl]
 //   - [IAVVoiceController.InterspeechPointDetectedAtTime]
 //   - [IAVVoiceController.IsDuckingSupportedOnPickedRouteForStreamError]
 //   - [IAVVoiceController.IsMeteringEnabledForStream]
@@ -284,7 +282,6 @@ type IAVVoiceController interface {
 	HandleAudioHALDeviceWentAway(away uint64)
 	HandlePluginDidPublishDeviceWithDevice(device objectivec.IObject, device2 objectivec.IObject)
 	HandlePluginDidUnpublishDeviceWithDevice(device objectivec.IObject, device2 objectivec.IObject)
-	Impl() unsafe.Pointer
 	InterspeechPointDetectedAtTime(time float64)
 	IsDuckingSupportedOnPickedRouteForStreamError(stream uint64) (bool, error)
 	IsMeteringEnabledForStream(stream uint64) bool
@@ -384,7 +381,7 @@ func NewAVVoiceControllerWithError() (AVVoiceController, error) {
 
 func (a AVVoiceController) IsDeviceAvailableInLocalRouteError(route objectivec.IObject) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](a.ID, objc.Sel("IsDeviceAvailableInLocalRoute:error:"), route, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("IsDeviceAvailableInLocalRoute:error:"), route, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -397,7 +394,7 @@ func (a AVVoiceController) IsDeviceAvailableInLocalRouteError(route objectivec.I
 }
 func (a AVVoiceController) _bringUpWithError(up int64) (int64, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[int64](a.ID, objc.Sel("_bringUp:withError:"), up, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[int64](a.ID, objc.Sel("_bringUp:withError:"), up, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return 0, foundation.NSErrorFrom(errorPtr)
@@ -421,7 +418,7 @@ func (a AVVoiceController) CanBringUpWithError() bool {
 }
 func (a AVVoiceController) _teardownWithError() error {
 	var errorPtr objc.ID
-	objc.Send[struct{}](a.ID, objc.Sel("_teardownWithError:"), unsafe.Pointer(&errorPtr))
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("_teardownWithError:"), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return foundation.NSErrorFrom(errorPtr)
@@ -431,7 +428,7 @@ func (a AVVoiceController) _teardownWithError() error {
 }
 func (a AVVoiceController) ActivateAudioSessionForStreamIsPrewarmError(stream uint64, prewarm bool) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](a.ID, objc.Sel("activateAudioSessionForStream:isPrewarm:error:"), stream, prewarm, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("activateAudioSessionForStream:isPrewarm:error:"), stream, prewarm, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -444,7 +441,7 @@ func (a AVVoiceController) ActivateAudioSessionForStreamIsPrewarmError(stream ui
 }
 func (a AVVoiceController) ActivateAudioSessionForStreamIsPrewarmRecordModeError(stream uint64, prewarm bool, mode bool) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](a.ID, objc.Sel("activateAudioSessionForStream:isPrewarm:recordMode:error:"), stream, prewarm, mode, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("activateAudioSessionForStream:isPrewarm:recordMode:error:"), stream, prewarm, mode, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -463,7 +460,7 @@ func (a AVVoiceController) BeganRecordingStatus(recording uint64, status int32) 
 }
 func (a AVVoiceController) CleanSlateWithError() error {
 	var errorPtr objc.ID
-	objc.Send[struct{}](a.ID, objc.Sel("cleanSlateWithError:"), unsafe.Pointer(&errorPtr))
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("cleanSlateWithError:"), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return foundation.NSErrorFrom(errorPtr)
@@ -477,7 +474,7 @@ func (a AVVoiceController) ConfigureAlertBehaviorForStreamCompletion(stream obje
 }
 func (a AVVoiceController) ConfigureAlertBehaviorForStreamError(stream objectivec.IObject) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](a.ID, objc.Sel("configureAlertBehaviorForStream:error:"), stream, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("configureAlertBehaviorForStream:error:"), stream, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -497,7 +494,7 @@ func (a AVVoiceController) DeactivateAudioSessionForStreamWithOptionsCompletion(
 }
 func (a AVVoiceController) DeactivateAudioSessionForStreamWithOptionsError(stream uint64, options uint64) error {
 	var errorPtr objc.ID
-	objc.Send[struct{}](a.ID, objc.Sel("deactivateAudioSessionForStream:withOptions:error:"), stream, options, unsafe.Pointer(&errorPtr))
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("deactivateAudioSessionForStream:withOptions:error:"), stream, options, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return foundation.NSErrorFrom(errorPtr)
@@ -510,7 +507,7 @@ func (a AVVoiceController) DeactivateAudioSessionWithOptions(options uint64) {
 }
 func (a AVVoiceController) EnableSmartRoutingConsiderationForStreamEnableError(stream uint64, enable bool) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](a.ID, objc.Sel("enableSmartRoutingConsiderationForStream:enable:error:"), stream, enable, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("enableSmartRoutingConsiderationForStream:enable:error:"), stream, enable, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -568,7 +565,7 @@ func (a AVVoiceController) GetPlaybackRouteForStreamWithCompletion(stream uint64
 }
 func (a AVVoiceController) GetPlaybackRouteForStreamWithError(stream uint64) (objectivec.IObject, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](a.ID, objc.Sel("getPlaybackRouteForStream:withError:"), stream, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](a.ID, objc.Sel("getPlaybackRouteForStream:withError:"), stream, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
@@ -601,16 +598,12 @@ func (a AVVoiceController) HandlePluginDidPublishDeviceWithDevice(device objecti
 func (a AVVoiceController) HandlePluginDidUnpublishDeviceWithDevice(device objectivec.IObject, device2 objectivec.IObject) {
 	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("handlePluginDidUnpublishDevice:withDevice:"), device, device2)
 }
-func (a AVVoiceController) Impl() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](a.ID, objc.Sel("impl"))
-	return rv
-}
 func (a AVVoiceController) InterspeechPointDetectedAtTime(time float64) {
 	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("interspeechPointDetectedAtTime:"), time)
 }
 func (a AVVoiceController) IsDuckingSupportedOnPickedRouteForStreamError(stream uint64) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](a.ID, objc.Sel("isDuckingSupportedOnPickedRouteForStream:error:"), stream, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("isDuckingSupportedOnPickedRouteForStream:error:"), stream, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -649,7 +642,7 @@ func (a AVVoiceController) PrepareRecordForStreamCompletion(stream objectivec.IO
 }
 func (a AVVoiceController) PrepareRecordForStreamError(stream objectivec.IObject) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](a.ID, objc.Sel("prepareRecordForStream:error:"), stream, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("prepareRecordForStream:error:"), stream, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -678,7 +671,7 @@ func (a AVVoiceController) SetContextCompletion(context objectivec.IObject, comp
 }
 func (a AVVoiceController) SetContextError(context objectivec.IObject) (uint64, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[uint64](a.ID, objc.Sel("setContext:error:"), context, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[uint64](a.ID, objc.Sel("setContext:error:"), context, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return 0, foundation.NSErrorFrom(errorPtr)
@@ -688,7 +681,7 @@ func (a AVVoiceController) SetContextError(context objectivec.IObject) (uint64, 
 }
 func (a AVVoiceController) SetContextStreamTypeError(context objectivec.IObject, type_ *int64) (uint64, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[uint64](a.ID, objc.Sel("setContext:streamType:error:"), context, type_, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[uint64](a.ID, objc.Sel("setContext:streamType:error:"), context, type_, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return 0, foundation.NSErrorFrom(errorPtr)
@@ -698,7 +691,7 @@ func (a AVVoiceController) SetContextStreamTypeError(context objectivec.IObject,
 }
 func (a AVVoiceController) SetContextForStreamForStreamError(stream objectivec.IObject, stream2 uint64) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](a.ID, objc.Sel("setContextForStream:forStream:error:"), stream, stream2, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("setContextForStream:forStream:error:"), stream, stream2, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -711,7 +704,7 @@ func (a AVVoiceController) SetContextForStreamForStreamError(stream objectivec.I
 }
 func (a AVVoiceController) SetDuckOthersForStreamWithSettingsError(stream uint64, settings objectivec.IObject) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](a.ID, objc.Sel("setDuckOthersForStream:withSettings:error:"), stream, settings, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("setDuckOthersForStream:withSettings:error:"), stream, settings, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -724,7 +717,7 @@ func (a AVVoiceController) SetDuckOthersForStreamWithSettingsError(stream uint64
 }
 func (a AVVoiceController) SetEnableInterruptionByRecordingClientsForStreamEnableError(stream uint64, enable bool) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](a.ID, objc.Sel("setEnableInterruptionByRecordingClientsForStream:enable:error:"), stream, enable, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("setEnableInterruptionByRecordingClientsForStream:enable:error:"), stream, enable, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -737,7 +730,7 @@ func (a AVVoiceController) SetEnableInterruptionByRecordingClientsForStreamEnabl
 }
 func (a AVVoiceController) SetRecordModeForStreamRecordModeError(stream uint64, mode int64) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](a.ID, objc.Sel("setRecordModeForStream:recordMode:error:"), stream, mode, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("setRecordModeForStream:recordMode:error:"), stream, mode, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -765,7 +758,7 @@ func (a AVVoiceController) StartRecordForStreamCompletion(stream objectivec.IObj
 }
 func (a AVVoiceController) StartRecordForStreamError(stream objectivec.IObject) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](a.ID, objc.Sel("startRecordForStream:error:"), stream, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("startRecordForStream:error:"), stream, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -795,7 +788,7 @@ func (a AVVoiceController) StopRecordForStreamCompletion(stream uint64, completi
 }
 func (a AVVoiceController) StopRecordForStreamError(stream uint64) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](a.ID, objc.Sel("stopRecordForStream:error:"), stream, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("stopRecordForStream:error:"), stream, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -808,7 +801,7 @@ func (a AVVoiceController) StopRecordForStreamError(stream uint64) (bool, error)
 }
 func (a AVVoiceController) TeardownWithError() error {
 	var errorPtr objc.ID
-	objc.Send[struct{}](a.ID, objc.Sel("teardownWithError:"), unsafe.Pointer(&errorPtr))
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("teardownWithError:"), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return foundation.NSErrorFrom(errorPtr)
@@ -822,7 +815,7 @@ func (a AVVoiceController) UpdateMeterForStream(stream uint64) bool {
 }
 func (a AVVoiceController) InitVoiceControllerForClientWithError(client int64) (AVVoiceController, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](a.ID, objc.Sel("initVoiceControllerForClient:withError:"), client, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](a.ID, objc.Sel("initVoiceControllerForClient:withError:"), client, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return AVVoiceController{}, foundation.NSErrorFrom(errorPtr)
@@ -832,7 +825,7 @@ func (a AVVoiceController) InitVoiceControllerForClientWithError(client int64) (
 }
 func (a AVVoiceController) InitWithError() (AVVoiceController, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](a.ID, objc.Sel("initWithError:"), unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](a.ID, objc.Sel("initWithError:"), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return AVVoiceController{}, foundation.NSErrorFrom(errorPtr)

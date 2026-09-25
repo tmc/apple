@@ -59,21 +59,8 @@ type ITextToSpeechStreamingTokenizer interface {
 	objectivec.IObject
 }
 
-// Init initializes the instance.
-func (t TextToSpeechStreamingTokenizer) Init() TextToSpeechStreamingTokenizer {
-	rv := objc.SendIfResponds[TextToSpeechStreamingTokenizer](t.ID, objc.Sel("init"))
-	return rv
-}
-
 // Autorelease adds the receiver to the current autorelease pool.
 func (t TextToSpeechStreamingTokenizer) Autorelease() TextToSpeechStreamingTokenizer {
 	rv := objc.SendIfResponds[TextToSpeechStreamingTokenizer](t.ID, objc.Sel("autorelease"))
-	return rv
-}
-
-// NewTextToSpeechStreamingTokenizer creates a new TextToSpeechStreamingTokenizer instance.
-func NewTextToSpeechStreamingTokenizer() TextToSpeechStreamingTokenizer {
-	class := getTextToSpeechStreamingTokenizerClass()
-	rv := objc.SendIfResponds[TextToSpeechStreamingTokenizer](objc.ID(class.class), objc.Sel("new"))
 	return rv
 }

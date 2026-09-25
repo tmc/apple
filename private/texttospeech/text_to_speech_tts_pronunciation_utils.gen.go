@@ -59,21 +59,8 @@ type ITextToSpeechTTSPronunciationUtils interface {
 	objectivec.IObject
 }
 
-// Init initializes the instance.
-func (t TextToSpeechTTSPronunciationUtils) Init() TextToSpeechTTSPronunciationUtils {
-	rv := objc.SendIfResponds[TextToSpeechTTSPronunciationUtils](t.ID, objc.Sel("init"))
-	return rv
-}
-
 // Autorelease adds the receiver to the current autorelease pool.
 func (t TextToSpeechTTSPronunciationUtils) Autorelease() TextToSpeechTTSPronunciationUtils {
 	rv := objc.SendIfResponds[TextToSpeechTTSPronunciationUtils](t.ID, objc.Sel("autorelease"))
-	return rv
-}
-
-// NewTextToSpeechTTSPronunciationUtils creates a new TextToSpeechTTSPronunciationUtils instance.
-func NewTextToSpeechTTSPronunciationUtils() TextToSpeechTTSPronunciationUtils {
-	class := getTextToSpeechTTSPronunciationUtilsClass()
-	rv := objc.SendIfResponds[TextToSpeechTTSPronunciationUtils](objc.ID(class.class), objc.Sel("new"))
 	return rv
 }

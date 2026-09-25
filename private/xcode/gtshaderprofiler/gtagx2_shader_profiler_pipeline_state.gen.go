@@ -49,11 +49,7 @@ func (gc GTAGX2ShaderProfilerPipelineStateClass) Alloc() GTAGX2ShaderProfilerPip
 //   - [GTAGX2ShaderProfilerPipelineState.AddFunctionForType]
 //   - [GTAGX2ShaderProfilerPipelineState.AllBinaryKeys]
 //   - [GTAGX2ShaderProfilerPipelineState.BinaryKeys]
-//   - [GTAGX2ShaderProfilerPipelineState.ComputeTiming]
-//   - [GTAGX2ShaderProfilerPipelineState.SetComputeTiming]
 //   - [GTAGX2ShaderProfilerPipelineState.EncodeWithCoder]
-//   - [GTAGX2ShaderProfilerPipelineState.FragmentTiming]
-//   - [GTAGX2ShaderProfilerPipelineState.SetFragmentTiming]
 //   - [GTAGX2ShaderProfilerPipelineState.FunctionIndex]
 //   - [GTAGX2ShaderProfilerPipelineState.SetFunctionIndex]
 //   - [GTAGX2ShaderProfilerPipelineState.Index]
@@ -65,11 +61,7 @@ func (gc GTAGX2ShaderProfilerPipelineStateClass) Alloc() GTAGX2ShaderProfilerPip
 //   - [GTAGX2ShaderProfilerPipelineState.PointerId]
 //   - [GTAGX2ShaderProfilerPipelineState.SetPointerId]
 //   - [GTAGX2ShaderProfilerPipelineState.ShaderFunctions]
-//   - [GTAGX2ShaderProfilerPipelineState.Timing]
-//   - [GTAGX2ShaderProfilerPipelineState.SetTiming]
 //   - [GTAGX2ShaderProfilerPipelineState.TimingInfo]
-//   - [GTAGX2ShaderProfilerPipelineState.VertexTiming]
-//   - [GTAGX2ShaderProfilerPipelineState.SetVertexTiming]
 //   - [GTAGX2ShaderProfilerPipelineState.InitWithCoder]
 //   - [GTAGX2ShaderProfilerPipelineState.DebugDescription]
 //   - [GTAGX2ShaderProfilerPipelineState.Description]
@@ -95,11 +87,7 @@ var _ IGTAGX2ShaderProfilerPipelineState = GTAGX2ShaderProfilerPipelineState{}
 //   - [IGTAGX2ShaderProfilerPipelineState.AddFunctionForType]
 //   - [IGTAGX2ShaderProfilerPipelineState.AllBinaryKeys]
 //   - [IGTAGX2ShaderProfilerPipelineState.BinaryKeys]
-//   - [IGTAGX2ShaderProfilerPipelineState.ComputeTiming]
-//   - [IGTAGX2ShaderProfilerPipelineState.SetComputeTiming]
 //   - [IGTAGX2ShaderProfilerPipelineState.EncodeWithCoder]
-//   - [IGTAGX2ShaderProfilerPipelineState.FragmentTiming]
-//   - [IGTAGX2ShaderProfilerPipelineState.SetFragmentTiming]
 //   - [IGTAGX2ShaderProfilerPipelineState.FunctionIndex]
 //   - [IGTAGX2ShaderProfilerPipelineState.SetFunctionIndex]
 //   - [IGTAGX2ShaderProfilerPipelineState.Index]
@@ -111,11 +99,7 @@ var _ IGTAGX2ShaderProfilerPipelineState = GTAGX2ShaderProfilerPipelineState{}
 //   - [IGTAGX2ShaderProfilerPipelineState.PointerId]
 //   - [IGTAGX2ShaderProfilerPipelineState.SetPointerId]
 //   - [IGTAGX2ShaderProfilerPipelineState.ShaderFunctions]
-//   - [IGTAGX2ShaderProfilerPipelineState.Timing]
-//   - [IGTAGX2ShaderProfilerPipelineState.SetTiming]
 //   - [IGTAGX2ShaderProfilerPipelineState.TimingInfo]
-//   - [IGTAGX2ShaderProfilerPipelineState.VertexTiming]
-//   - [IGTAGX2ShaderProfilerPipelineState.SetVertexTiming]
 //   - [IGTAGX2ShaderProfilerPipelineState.InitWithCoder]
 //   - [IGTAGX2ShaderProfilerPipelineState.DebugDescription]
 //   - [IGTAGX2ShaderProfilerPipelineState.Description]
@@ -130,11 +114,7 @@ type IGTAGX2ShaderProfilerPipelineState interface {
 	AddFunctionForType(function objectivec.IObject, type_ uint32)
 	AllBinaryKeys() foundation.INSDictionary
 	BinaryKeys() foundation.INSDictionary
-	ComputeTiming() GTAGX2ShaderProfilerTiming
-	SetComputeTiming(value GTAGX2ShaderProfilerTiming)
 	EncodeWithCoder(coder foundation.INSCoder)
-	FragmentTiming() GTAGX2ShaderProfilerTiming
-	SetFragmentTiming(value GTAGX2ShaderProfilerTiming)
 	FunctionIndex() uint64
 	SetFunctionIndex(value uint64)
 	Index() uint32
@@ -146,11 +126,7 @@ type IGTAGX2ShaderProfilerPipelineState interface {
 	PointerId() uint64
 	SetPointerId(value uint64)
 	ShaderFunctions() foundation.INSDictionary
-	Timing() GTAGX2ShaderProfilerTiming
-	SetTiming(value GTAGX2ShaderProfilerTiming)
 	TimingInfo() IGTShaderProfilerTimingInfo
-	VertexTiming() GTAGX2ShaderProfilerTiming
-	SetVertexTiming(value GTAGX2ShaderProfilerTiming)
 	InitWithCoder(coder foundation.INSCoder) GTAGX2ShaderProfilerPipelineState
 	DebugDescription() string
 	Description() string
@@ -210,13 +186,6 @@ func (g GTAGX2ShaderProfilerPipelineState) BinaryKeys() foundation.INSDictionary
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("binaryKeys"))
 	return foundation.NSDictionaryFromID(objc.ID(rv))
 }
-func (g GTAGX2ShaderProfilerPipelineState) ComputeTiming() GTAGX2ShaderProfilerTiming {
-	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("computeTiming"))
-	return GTAGX2ShaderProfilerTimingFromID(objc.ID(rv))
-}
-func (g GTAGX2ShaderProfilerPipelineState) SetComputeTiming(value GTAGX2ShaderProfilerTiming) {
-	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setComputeTiming:"), value)
-}
 func (g GTAGX2ShaderProfilerPipelineState) DebugDescription() string {
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("debugDescription"))
 	return foundation.NSStringFromID(rv).String()
@@ -224,13 +193,6 @@ func (g GTAGX2ShaderProfilerPipelineState) DebugDescription() string {
 func (g GTAGX2ShaderProfilerPipelineState) Description() string {
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("description"))
 	return foundation.NSStringFromID(rv).String()
-}
-func (g GTAGX2ShaderProfilerPipelineState) FragmentTiming() GTAGX2ShaderProfilerTiming {
-	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("fragmentTiming"))
-	return GTAGX2ShaderProfilerTimingFromID(objc.ID(rv))
-}
-func (g GTAGX2ShaderProfilerPipelineState) SetFragmentTiming(value GTAGX2ShaderProfilerTiming) {
-	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setFragmentTiming:"), value)
 }
 func (g GTAGX2ShaderProfilerPipelineState) FunctionIndex() uint64 {
 	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("functionIndex"))
@@ -279,21 +241,7 @@ func (g GTAGX2ShaderProfilerPipelineState) Superclass() objc.Class {
 	rv := objc.SendIfResponds[objc.Class](g.ID, objc.Sel("superclass"))
 	return rv
 }
-func (g GTAGX2ShaderProfilerPipelineState) Timing() GTAGX2ShaderProfilerTiming {
-	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("timing"))
-	return GTAGX2ShaderProfilerTimingFromID(objc.ID(rv))
-}
-func (g GTAGX2ShaderProfilerPipelineState) SetTiming(value GTAGX2ShaderProfilerTiming) {
-	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setTiming:"), value)
-}
 func (g GTAGX2ShaderProfilerPipelineState) TimingInfo() IGTShaderProfilerTimingInfo {
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("timingInfo"))
 	return GTShaderProfilerTimingInfoFromID(objc.ID(rv))
-}
-func (g GTAGX2ShaderProfilerPipelineState) VertexTiming() GTAGX2ShaderProfilerTiming {
-	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("vertexTiming"))
-	return GTAGX2ShaderProfilerTimingFromID(objc.ID(rv))
-}
-func (g GTAGX2ShaderProfilerPipelineState) SetVertexTiming(value GTAGX2ShaderProfilerTiming) {
-	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setVertexTiming:"), value)
 }

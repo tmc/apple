@@ -59,21 +59,8 @@ type ITextToSpeechDebouncer interface {
 	objectivec.IObject
 }
 
-// Init initializes the instance.
-func (t TextToSpeechDebouncer) Init() TextToSpeechDebouncer {
-	rv := objc.SendIfResponds[TextToSpeechDebouncer](t.ID, objc.Sel("init"))
-	return rv
-}
-
 // Autorelease adds the receiver to the current autorelease pool.
 func (t TextToSpeechDebouncer) Autorelease() TextToSpeechDebouncer {
 	rv := objc.SendIfResponds[TextToSpeechDebouncer](t.ID, objc.Sel("autorelease"))
-	return rv
-}
-
-// NewTextToSpeechDebouncer creates a new TextToSpeechDebouncer instance.
-func NewTextToSpeechDebouncer() TextToSpeechDebouncer {
-	class := getTextToSpeechDebouncerClass()
-	rv := objc.SendIfResponds[TextToSpeechDebouncer](objc.ID(class.class), objc.Sel("new"))
 	return rv
 }

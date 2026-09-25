@@ -59,21 +59,8 @@ type ITextToSpeechAUParamWrapper interface {
 	objectivec.IObject
 }
 
-// Init initializes the instance.
-func (t TextToSpeechAUParamWrapper) Init() TextToSpeechAUParamWrapper {
-	rv := objc.SendIfResponds[TextToSpeechAUParamWrapper](t.ID, objc.Sel("init"))
-	return rv
-}
-
 // Autorelease adds the receiver to the current autorelease pool.
 func (t TextToSpeechAUParamWrapper) Autorelease() TextToSpeechAUParamWrapper {
 	rv := objc.SendIfResponds[TextToSpeechAUParamWrapper](t.ID, objc.Sel("autorelease"))
-	return rv
-}
-
-// NewTextToSpeechAUParamWrapper creates a new TextToSpeechAUParamWrapper instance.
-func NewTextToSpeechAUParamWrapper() TextToSpeechAUParamWrapper {
-	class := getTextToSpeechAUParamWrapperClass()
-	rv := objc.SendIfResponds[TextToSpeechAUParamWrapper](objc.ID(class.class), objc.Sel("new"))
 	return rv
 }

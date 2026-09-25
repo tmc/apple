@@ -4,7 +4,6 @@ package virtualization
 
 import (
 	"sync"
-	"unsafe"
 
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
@@ -46,7 +45,6 @@ func (vc VZAudioDeviceConfigurationClass) Alloc() VZAudioDeviceConfiguration {
 
 // # Methods
 //
-//   - [VZAudioDeviceConfiguration._audioDevice]
 //   - [VZAudioDeviceConfiguration._init]
 //   - [VZAudioDeviceConfiguration._makeAudioDeviceForVirtualMachineAudioDeviceIndex]
 //   - [VZAudioDeviceConfiguration._role]
@@ -72,7 +70,6 @@ var _ IVZAudioDeviceConfiguration = VZAudioDeviceConfiguration{}
 //
 // # Methods
 //
-//   - [IVZAudioDeviceConfiguration._audioDevice]
 //   - [IVZAudioDeviceConfiguration._init]
 //   - [IVZAudioDeviceConfiguration._makeAudioDeviceForVirtualMachineAudioDeviceIndex]
 //   - [IVZAudioDeviceConfiguration._role]
@@ -87,7 +84,6 @@ type IVZAudioDeviceConfiguration interface {
 
 	// Topic: Methods
 
-	_audioDevice() unsafe.Pointer
 	_init() objectivec.IObject
 	_makeAudioDeviceForVirtualMachineAudioDeviceIndex(machine objectivec.IObject, index uint64) objectivec.IObject
 	_role() int64
@@ -159,23 +155,6 @@ func (v VZAudioDeviceConfiguration) CanSetRole() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_setRole:"))
 }
 
-func (v VZAudioDeviceConfiguration) _audioDevice() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](v.ID, objc.Sel("_audioDevice"))
-	return rv
-}
-
-// CanAudioDevice reports whether the receiver responds to the private selector _audioDevice.
-func (v VZAudioDeviceConfiguration) CanAudioDevice() bool {
-	return objc.RespondsToSelector(v.ID, objc.Sel("_audioDevice"))
-}
-
-// AudioDevice is an exported wrapper for the private property _audioDevice.
-func (v VZAudioDeviceConfiguration) AudioDevice() (unsafe.Pointer, error) {
-	if !objc.RespondsToSelector(v.ID, objc.Sel("_audioDevice")) {
-		return nil, &objc.UnrecognizedSelectorError{Selector: "_audioDevice"}
-	}
-	return v._audioDevice(), nil
-}
 func (v VZAudioDeviceConfiguration) _role() int64 {
 	rv := objc.SendIfResponds[int64](v.ID, objc.Sel("_role"))
 	return rv
@@ -194,7 +173,7 @@ func (v VZAudioDeviceConfiguration) Role() (int64, error) {
 	return v._role(), nil
 }
 func (v VZAudioDeviceConfiguration) Set_role(value int64) {
-	objc.SendIfResponds[struct{}](v.ID, objc.Sel("set_role:"), value)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setRole:"), value)
 }
 func (v VZAudioDeviceConfiguration) DebugDescription() string {
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("debugDescription"))

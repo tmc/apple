@@ -47,7 +47,6 @@ func (sc SLSScreenTelemetryResultsSnapshotZoneDataWrapperClass) Alloc() SLSScree
 //
 //   - [SLSScreenTelemetryResultsSnapshotZoneDataWrapper.Column]
 //   - [SLSScreenTelemetryResultsSnapshotZoneDataWrapper.Count]
-//   - [SLSScreenTelemetryResultsSnapshotZoneDataWrapper.Data]
 //   - [SLSScreenTelemetryResultsSnapshotZoneDataWrapper.RawData]
 //   - [SLSScreenTelemetryResultsSnapshotZoneDataWrapper.Row]
 //   - [SLSScreenTelemetryResultsSnapshotZoneDataWrapper.ZAverage]
@@ -72,7 +71,6 @@ var _ ISLSScreenTelemetryResultsSnapshotZoneDataWrapper = SLSScreenTelemetryResu
 //
 //   - [ISLSScreenTelemetryResultsSnapshotZoneDataWrapper.Column]
 //   - [ISLSScreenTelemetryResultsSnapshotZoneDataWrapper.Count]
-//   - [ISLSScreenTelemetryResultsSnapshotZoneDataWrapper.Data]
 //   - [ISLSScreenTelemetryResultsSnapshotZoneDataWrapper.RawData]
 //   - [ISLSScreenTelemetryResultsSnapshotZoneDataWrapper.Row]
 //   - [ISLSScreenTelemetryResultsSnapshotZoneDataWrapper.ZAverage]
@@ -86,7 +84,6 @@ type ISLSScreenTelemetryResultsSnapshotZoneDataWrapper interface {
 
 	Column() uint64
 	Count() float32
-	Data() unsafe.Pointer
 	RawData() unsafe.Pointer
 	Row() uint64
 	ZAverage() float32
@@ -156,9 +153,4 @@ func (s SLSScreenTelemetryResultsSnapshotZoneDataWrapper) InitWithObject(object 
 func (_SLSScreenTelemetryResultsSnapshotZoneDataWrapperClass SLSScreenTelemetryResultsSnapshotZoneDataWrapperClass) WrapperWithObject(object unsafe.Pointer) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_SLSScreenTelemetryResultsSnapshotZoneDataWrapperClass.class), objc.Sel("wrapperWithObject:"), object)
 	return objectivec.Object{ID: rv}
-}
-
-func (s SLSScreenTelemetryResultsSnapshotZoneDataWrapper) Data() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](s.ID, objc.Sel("data"))
-	return rv
 }

@@ -340,7 +340,7 @@ type IGTMioTraceTimelineData interface {
 	GpuCost() *GTMioCostInfo
 	GpuInfo() IGTMioGPUInfo
 	GpuTime() uint64
-	InitializeFromDatabase() GTMioTraceTimelineData
+	InitializeFromDatabase()
 	InstructionCountForScopeScopeIdentifierDataMaster(scope uint16, identifier uint64, master uint16) uint64
 	KickDurationForEncoder(encoder uint32) uint64
 	KickDurationForEncoderDataMaster(encoder uint32, master uint16) uint64
@@ -476,7 +476,7 @@ func (g GTMioTraceTimelineData) ArchivedData(data []objectivec.IObject) objectiv
 }
 func (g GTMioTraceTimelineData) ArchivedDataWithCompressionOriginalSizeError(compression int64, size *uint64) (objectivec.IObject, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](g.ID, objc.Sel("archivedDataWithCompression:originalSize:error:"), compression, unsafe.Pointer(size), unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("archivedDataWithCompression:originalSize:error:"), compression, unsafe.Pointer(size), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
@@ -522,7 +522,7 @@ func (g GTMioTraceTimelineData) DurationForDrawDataMaster(draw uint32, master ui
 }
 func (g GTMioTraceTimelineData) EncodeError(encode bool) (objectivec.IObject, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](g.ID, objc.Sel("encode:error:"), encode, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("encode:error:"), encode, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
@@ -612,9 +612,8 @@ func (g GTMioTraceTimelineData) ExecutionHistoryForPipelineStateDelegateProgress
 func (g GTMioTraceTimelineData) ExecutionHistoryForPipelineStateProgramTypeDelegateProgressController(state uint64, type_ uint16, delegate objectivec.IObject, controller objectivec.IObject) {
 	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("executionHistoryForPipelineState:programType:delegate:progressController:"), state, type_, delegate, controller)
 }
-func (g GTMioTraceTimelineData) InitializeFromDatabase() GTMioTraceTimelineData {
-	rv := objc.SendIfResponds[GTMioTraceTimelineData](g.ID, objc.Sel("initializeFromDatabase"))
-	return rv
+func (g GTMioTraceTimelineData) InitializeFromDatabase() {
+	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("initializeFromDatabase"))
 }
 func (g GTMioTraceTimelineData) InstructionCountForScopeScopeIdentifierDataMaster(scope uint16, identifier uint64, master uint16) uint64 {
 	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("instructionCountForScope:scopeIdentifier:dataMaster:"), scope, identifier, master)

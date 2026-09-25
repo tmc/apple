@@ -109,7 +109,7 @@ func NewDIClient2IODaemonXPCHandlerWithEndpoint(endpoint objectivec.IObject) DIC
 
 func (d DIClient2IODaemonXPCHandler) AddToRefCountWithError() (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](d.ID, objc.Sel("addToRefCountWithError:"), unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("addToRefCountWithError:"), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)

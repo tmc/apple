@@ -100,7 +100,7 @@ func (t TextToSpeechSSMLServices) MakeProsodySnippetWithStringRatePitchVolume(st
 }
 func (t TextToSpeechSSMLServices) ParseSSMLToPlainTextError(text objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](t.ID, objc.Sel("parseSSMLToPlainText:error:"), text, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](t.ID, objc.Sel("parseSSMLToPlainText:error:"), text, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)

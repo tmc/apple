@@ -44,8 +44,8 @@ func (ac AVAudioFormatClass) Alloc() AVAudioFormat {
 
 // # Methods
 //
-//   - [AVAudioFormat.Interleaved]
-//   - [AVAudioFormat.Standard]
+//   - [AVAudioFormat.IsInterleaved]
+//   - [AVAudioFormat.IsStandard]
 type AVAudioFormat struct {
 	objectivec.Object
 }
@@ -62,15 +62,15 @@ var _ IAVAudioFormat = AVAudioFormat{}
 //
 // # Methods
 //
-//   - [IAVAudioFormat.Interleaved]
-//   - [IAVAudioFormat.Standard]
+//   - [IAVAudioFormat.IsInterleaved]
+//   - [IAVAudioFormat.IsStandard]
 type IAVAudioFormat interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
-	Interleaved() bool
-	Standard() bool
+	IsInterleaved() bool
+	IsStandard() bool
 }
 
 // Init initializes the instance.
@@ -101,11 +101,11 @@ func (_AVAudioFormatClass AVAudioFormatClass) SupportsSecureCoding() bool {
 	return rv
 }
 
-func (a AVAudioFormat) Interleaved() bool {
-	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("interleaved"))
+func (a AVAudioFormat) IsInterleaved() bool {
+	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("isInterleaved"))
 	return rv
 }
-func (a AVAudioFormat) Standard() bool {
-	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("standard"))
+func (a AVAudioFormat) IsStandard() bool {
+	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("isStandard"))
 	return rv
 }

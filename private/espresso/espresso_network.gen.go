@@ -47,7 +47,6 @@ func (ec EspressoNetworkClass) Alloc() EspressoNetwork {
 //
 //   - [EspressoNetwork.Ctx]
 //   - [EspressoNetwork.Layers_size]
-//   - [EspressoNetwork.Net]
 //   - [EspressoNetwork.Wipe_layers_blobs]
 //   - [EspressoNetwork.InitWithJSFileBinSerializerIdContextComputePath]
 //   - [EspressoNetwork.InitWithJSFileContextComputePath]
@@ -69,7 +68,6 @@ var _ IEspressoNetwork = EspressoNetwork{}
 //
 //   - [IEspressoNetwork.Ctx]
 //   - [IEspressoNetwork.Layers_size]
-//   - [IEspressoNetwork.Net]
 //   - [IEspressoNetwork.Wipe_layers_blobs]
 //   - [IEspressoNetwork.InitWithJSFileBinSerializerIdContextComputePath]
 //   - [IEspressoNetwork.InitWithJSFileContextComputePath]
@@ -80,7 +78,6 @@ type IEspressoNetwork interface {
 
 	Ctx() IEspressoContext
 	Layers_size() uint64
-	Net() unsafe.Pointer
 	Wipe_layers_blobs()
 	InitWithJSFileBinSerializerIdContextComputePath(jSFile string, id string, context objectivec.IObject, path int32) EspressoNetwork
 	InitWithJSFileContextComputePath(jSFile string, context objectivec.IObject, path int32) EspressoNetwork
@@ -135,9 +132,5 @@ func (e EspressoNetwork) Ctx() IEspressoContext {
 }
 func (e EspressoNetwork) Layers_size() uint64 {
 	rv := objc.SendIfResponds[uint64](e.ID, objc.Sel("layers_size"))
-	return rv
-}
-func (e EspressoNetwork) Net() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](e.ID, objc.Sel("net"))
 	return rv
 }

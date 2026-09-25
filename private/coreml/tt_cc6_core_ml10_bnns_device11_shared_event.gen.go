@@ -59,21 +59,8 @@ type IBNNSDeviceSharedEvent interface {
 	objectivec.IObject
 }
 
-// Init initializes the instance.
-func (b BNNSDeviceSharedEvent) Init() BNNSDeviceSharedEvent {
-	rv := objc.SendIfResponds[BNNSDeviceSharedEvent](b.ID, objc.Sel("init"))
-	return rv
-}
-
 // Autorelease adds the receiver to the current autorelease pool.
 func (b BNNSDeviceSharedEvent) Autorelease() BNNSDeviceSharedEvent {
 	rv := objc.SendIfResponds[BNNSDeviceSharedEvent](b.ID, objc.Sel("autorelease"))
-	return rv
-}
-
-// NewBNNSDeviceSharedEvent creates a new BNNSDeviceSharedEvent instance.
-func NewBNNSDeviceSharedEvent() BNNSDeviceSharedEvent {
-	class := getBNNSDeviceSharedEventClass()
-	rv := objc.SendIfResponds[BNNSDeviceSharedEvent](objc.ID(class.class), objc.Sel("new"))
 	return rv
 }

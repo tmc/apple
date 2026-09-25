@@ -59,21 +59,8 @@ type ITextToSpeechAudioRenderer interface {
 	objectivec.IObject
 }
 
-// Init initializes the instance.
-func (t TextToSpeechAudioRenderer) Init() TextToSpeechAudioRenderer {
-	rv := objc.SendIfResponds[TextToSpeechAudioRenderer](t.ID, objc.Sel("init"))
-	return rv
-}
-
 // Autorelease adds the receiver to the current autorelease pool.
 func (t TextToSpeechAudioRenderer) Autorelease() TextToSpeechAudioRenderer {
 	rv := objc.SendIfResponds[TextToSpeechAudioRenderer](t.ID, objc.Sel("autorelease"))
-	return rv
-}
-
-// NewTextToSpeechAudioRenderer creates a new TextToSpeechAudioRenderer instance.
-func NewTextToSpeechAudioRenderer() TextToSpeechAudioRenderer {
-	class := getTextToSpeechAudioRendererClass()
-	rv := objc.SendIfResponds[TextToSpeechAudioRenderer](objc.ID(class.class), objc.Sel("new"))
 	return rv
 }

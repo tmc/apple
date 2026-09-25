@@ -48,10 +48,6 @@ func (ec ETDataTensorClass) Alloc() ETDataTensor {
 
 // # Methods
 //
-//   - [ETDataTensor.AllocatedImageData]
-//   - [ETDataTensor.SetAllocatedImageData]
-//   - [ETDataTensor.Blob]
-//   - [ETDataTensor.SetBlob]
 //   - [ETDataTensor.DataArray]
 //   - [ETDataTensor.SetDataArray]
 //   - [ETDataTensor.DataPointer]
@@ -86,10 +82,6 @@ var _ IETDataTensor = ETDataTensor{}
 //
 // # Methods
 //
-//   - [IETDataTensor.AllocatedImageData]
-//   - [IETDataTensor.SetAllocatedImageData]
-//   - [IETDataTensor.Blob]
-//   - [IETDataTensor.SetBlob]
 //   - [IETDataTensor.DataArray]
 //   - [IETDataTensor.SetDataArray]
 //   - [IETDataTensor.DataPointer]
@@ -113,10 +105,6 @@ type IETDataTensor interface {
 
 	// Topic: Methods
 
-	AllocatedImageData() unsafe.Pointer
-	SetAllocatedImageData(value unsafe.Pointer)
-	Blob() unsafe.Pointer
-	SetBlob(value unsafe.Pointer)
 	DataArray() foundation.INSArray
 	SetDataArray(value foundation.INSArray)
 	DataPointer() unsafe.Pointer
@@ -190,7 +178,7 @@ func NewETDataTensorWithDataTypeShapeStrides(data unsafe.Pointer, type_ uint64, 
 
 func (e ETDataTensor) InitWithCVPixelBufferImageParametersError(buffer corevideo.CVImageBufferRef, parameters objectivec.IObject) (ETDataTensor, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](e.ID, objc.Sel("initWithCVPixelBuffer:imageParameters:error:"), buffer, parameters, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](e.ID, objc.Sel("initWithCVPixelBuffer:imageParameters:error:"), buffer, parameters, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return ETDataTensor{}, foundation.NSErrorFrom(errorPtr)
@@ -203,20 +191,6 @@ func (e ETDataTensor) InitWithDataTypeShapeStrides(data unsafe.Pointer, type_ ui
 	return rv
 }
 
-func (e ETDataTensor) AllocatedImageData() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](e.ID, objc.Sel("allocatedImageData"))
-	return rv
-}
-func (e ETDataTensor) SetAllocatedImageData(value unsafe.Pointer) {
-	objc.SendIfResponds[struct{}](e.ID, objc.Sel("setAllocatedImageData:"), value)
-}
-func (e ETDataTensor) Blob() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](e.ID, objc.Sel("blob"))
-	return rv
-}
-func (e ETDataTensor) SetBlob(value unsafe.Pointer) {
-	objc.SendIfResponds[struct{}](e.ID, objc.Sel("setBlob:"), value)
-}
 func (e ETDataTensor) DataArray() foundation.INSArray {
 	rv := objc.SendIfResponds[objc.ID](e.ID, objc.Sel("dataArray"))
 	return foundation.NSArrayFromID(objc.ID(rv))

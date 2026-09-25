@@ -194,7 +194,7 @@ func (a AVAudioNode) DidAttachToEngine(engine objectivec.IObject) {
 }
 func (a AVAudioNode) DidDetachFromEngineError(engine objectivec.IObject) error {
 	var errorPtr objc.ID
-	objc.Send[struct{}](a.ID, objc.Sel("didDetachFromEngine:error:"), engine, unsafe.Pointer(&errorPtr))
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("didDetachFromEngine:error:"), engine, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return foundation.NSErrorFrom(errorPtr)

@@ -59,21 +59,8 @@ type IMPSGraphOperation interface {
 	objectivec.IObject
 }
 
-// Init initializes the instance.
-func (m MPSGraphOperation) Init() MPSGraphOperation {
-	rv := objc.SendIfResponds[MPSGraphOperation](m.ID, objc.Sel("init"))
-	return rv
-}
-
 // Autorelease adds the receiver to the current autorelease pool.
 func (m MPSGraphOperation) Autorelease() MPSGraphOperation {
 	rv := objc.SendIfResponds[MPSGraphOperation](m.ID, objc.Sel("autorelease"))
-	return rv
-}
-
-// NewMPSGraphOperation creates a new MPSGraphOperation instance.
-func NewMPSGraphOperation() MPSGraphOperation {
-	class := getMPSGraphOperationClass()
-	rv := objc.SendIfResponds[MPSGraphOperation](objc.ID(class.class), objc.Sel("new"))
 	return rv
 }

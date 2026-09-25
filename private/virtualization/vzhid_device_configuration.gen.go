@@ -45,7 +45,6 @@ func (vc VZHIDDeviceConfigurationClass) Alloc() VZHIDDeviceConfiguration {
 
 // # Methods
 //
-//   - [VZHIDDeviceConfiguration._hidDevice]
 //   - [VZHIDDeviceConfiguration._init]
 //   - [VZHIDDeviceConfiguration.MakeHIDDeviceForVirtualMachineHidDeviceIndex]
 //   - [VZHIDDeviceConfiguration.DebugDescription]
@@ -68,7 +67,6 @@ var _ IVZHIDDeviceConfiguration = VZHIDDeviceConfiguration{}
 //
 // # Methods
 //
-//   - [IVZHIDDeviceConfiguration._hidDevice]
 //   - [IVZHIDDeviceConfiguration._init]
 //   - [IVZHIDDeviceConfiguration.MakeHIDDeviceForVirtualMachineHidDeviceIndex]
 //   - [IVZHIDDeviceConfiguration.DebugDescription]
@@ -80,7 +78,6 @@ type IVZHIDDeviceConfiguration interface {
 
 	// Topic: Methods
 
-	_hidDevice() AvpHidGenericDevice
 	_init() objectivec.IObject
 	MakeHIDDeviceForVirtualMachineHidDeviceIndex(machine objectivec.IObject, index uint64) objectivec.IObject
 	DebugDescription() string
@@ -117,23 +114,6 @@ func (v VZHIDDeviceConfiguration) MakeHIDDeviceForVirtualMachineHidDeviceIndex(m
 	return objectivec.Object{ID: rv}
 }
 
-func (v VZHIDDeviceConfiguration) _hidDevice() AvpHidGenericDevice {
-	rv := objc.SendIfResponds[AvpHidGenericDevice](v.ID, objc.Sel("_hidDevice"))
-	return AvpHidGenericDevice(rv)
-}
-
-// CanHidDevice reports whether the receiver responds to the private selector _hidDevice.
-func (v VZHIDDeviceConfiguration) CanHidDevice() bool {
-	return objc.RespondsToSelector(v.ID, objc.Sel("_hidDevice"))
-}
-
-// HidDevice is an exported wrapper for the private property _hidDevice.
-func (v VZHIDDeviceConfiguration) HidDevice() (AvpHidGenericDevice, error) {
-	if !objc.RespondsToSelector(v.ID, objc.Sel("_hidDevice")) {
-		return AvpHidGenericDevice{}, &objc.UnrecognizedSelectorError{Selector: "_hidDevice"}
-	}
-	return v._hidDevice(), nil
-}
 func (v VZHIDDeviceConfiguration) DebugDescription() string {
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("debugDescription"))
 	return foundation.NSStringFromID(rv).String()

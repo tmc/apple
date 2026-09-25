@@ -82,7 +82,7 @@ func NewMLCloudDeploymentUtils() MLCloudDeploymentUtils {
 
 func (_MLCloudDeploymentUtilsClass MLCloudDeploymentUtilsClass) ExtractTeamIdentifierAndReturnError() (objectivec.IObject, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](objc.ID(_MLCloudDeploymentUtilsClass.class), objc.Sel("extractTeamIdentifierAndReturnError:"), unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](objc.ID(_MLCloudDeploymentUtilsClass.class), objc.Sel("extractTeamIdentifierAndReturnError:"), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)

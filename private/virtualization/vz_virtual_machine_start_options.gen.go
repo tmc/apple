@@ -133,5 +133,5 @@ func (v VZVirtualMachineStartOptions) DelegatedExceptionClasses() (foundation.IN
 	return v._delegatedExceptionClasses(), nil
 }
 func (v VZVirtualMachineStartOptions) Set_delegatedExceptionClasses(value foundation.INSArray) {
-	objc.SendIfResponds[struct{}](v.ID, objc.Sel("set_delegatedExceptionClasses:"), value)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setDelegatedExceptionClasses:"), value)
 }

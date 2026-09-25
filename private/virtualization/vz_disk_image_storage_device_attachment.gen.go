@@ -45,7 +45,7 @@ func (vc VZDiskImageStorageDeviceAttachmentClass) Alloc() VZDiskImageStorageDevi
 // # Methods
 //
 //   - [VZDiskImageStorageDeviceAttachment._updateDiskSize]
-//   - [VZDiskImageStorageDeviceAttachment.ReadOnly]
+//   - [VZDiskImageStorageDeviceAttachment.IsReadOnly]
 type VZDiskImageStorageDeviceAttachment struct {
 	VZStorageDeviceAttachment
 }
@@ -63,14 +63,14 @@ var _ IVZDiskImageStorageDeviceAttachment = VZDiskImageStorageDeviceAttachment{}
 // # Methods
 //
 //   - [IVZDiskImageStorageDeviceAttachment._updateDiskSize]
-//   - [IVZDiskImageStorageDeviceAttachment.ReadOnly]
+//   - [IVZDiskImageStorageDeviceAttachment.IsReadOnly]
 type IVZDiskImageStorageDeviceAttachment interface {
 	IVZStorageDeviceAttachment
 
 	// Topic: Methods
 
 	_updateDiskSize(size uint64)
-	ReadOnly() bool
+	IsReadOnly() bool
 }
 
 // Init initializes the instance.
@@ -130,7 +130,7 @@ func (_VZDiskImageStorageDeviceAttachmentClass VZDiskImageStorageDeviceAttachmen
 	return objc.RespondsToSelector(objc.ID(_VZDiskImageStorageDeviceAttachmentClass.class), objc.Sel("_diskImageStorageDeviceAttachmentWithDiskImage:"))
 }
 
-func (v VZDiskImageStorageDeviceAttachment) ReadOnly() bool {
-	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("readOnly"))
+func (v VZDiskImageStorageDeviceAttachment) IsReadOnly() bool {
+	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("isReadOnly"))
 	return rv
 }

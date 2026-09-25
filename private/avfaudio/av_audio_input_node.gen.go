@@ -49,11 +49,11 @@ func (ac AVAudioInputNodeClass) Alloc() AVAudioInputNode {
 //   - [AVAudioInputNode.Description]
 //   - [AVAudioInputNode.Hash]
 //   - [AVAudioInputNode.Superclass]
-//   - [AVAudioInputNode.VoiceProcessingAGCEnabled]
+//   - [AVAudioInputNode.IsVoiceProcessingAGCEnabled]
 //   - [AVAudioInputNode.SetVoiceProcessingAGCEnabled]
-//   - [AVAudioInputNode.VoiceProcessingBypassed]
+//   - [AVAudioInputNode.IsVoiceProcessingBypassed]
 //   - [AVAudioInputNode.SetVoiceProcessingBypassed]
-//   - [AVAudioInputNode.VoiceProcessingInputMuted]
+//   - [AVAudioInputNode.IsVoiceProcessingInputMuted]
 //   - [AVAudioInputNode.SetVoiceProcessingInputMuted]
 type AVAudioInputNode struct {
 	AVAudioIONode
@@ -75,11 +75,11 @@ var _ IAVAudioInputNode = AVAudioInputNode{}
 //   - [IAVAudioInputNode.Description]
 //   - [IAVAudioInputNode.Hash]
 //   - [IAVAudioInputNode.Superclass]
-//   - [IAVAudioInputNode.VoiceProcessingAGCEnabled]
+//   - [IAVAudioInputNode.IsVoiceProcessingAGCEnabled]
 //   - [IAVAudioInputNode.SetVoiceProcessingAGCEnabled]
-//   - [IAVAudioInputNode.VoiceProcessingBypassed]
+//   - [IAVAudioInputNode.IsVoiceProcessingBypassed]
 //   - [IAVAudioInputNode.SetVoiceProcessingBypassed]
-//   - [IAVAudioInputNode.VoiceProcessingInputMuted]
+//   - [IAVAudioInputNode.IsVoiceProcessingInputMuted]
 //   - [IAVAudioInputNode.SetVoiceProcessingInputMuted]
 type IAVAudioInputNode interface {
 	IAVAudioIONode
@@ -90,11 +90,11 @@ type IAVAudioInputNode interface {
 	Description() string
 	Hash() uint64
 	Superclass() objc.Class
-	VoiceProcessingAGCEnabled() bool
+	IsVoiceProcessingAGCEnabled() bool
 	SetVoiceProcessingAGCEnabled(value bool)
-	VoiceProcessingBypassed() bool
+	IsVoiceProcessingBypassed() bool
 	SetVoiceProcessingBypassed(value bool)
-	VoiceProcessingInputMuted() bool
+	IsVoiceProcessingInputMuted() bool
 	SetVoiceProcessingInputMuted(value bool)
 }
 
@@ -145,22 +145,22 @@ func (a AVAudioInputNode) Superclass() objc.Class {
 	rv := objc.SendIfResponds[objc.Class](a.ID, objc.Sel("superclass"))
 	return rv
 }
-func (a AVAudioInputNode) VoiceProcessingAGCEnabled() bool {
-	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("voiceProcessingAGCEnabled"))
+func (a AVAudioInputNode) IsVoiceProcessingAGCEnabled() bool {
+	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("isVoiceProcessingAGCEnabled"))
 	return rv
 }
 func (a AVAudioInputNode) SetVoiceProcessingAGCEnabled(value bool) {
 	objc.SendIfResponds[struct{}](a.ID, objc.Sel("setVoiceProcessingAGCEnabled:"), value)
 }
-func (a AVAudioInputNode) VoiceProcessingBypassed() bool {
-	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("voiceProcessingBypassed"))
+func (a AVAudioInputNode) IsVoiceProcessingBypassed() bool {
+	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("isVoiceProcessingBypassed"))
 	return rv
 }
 func (a AVAudioInputNode) SetVoiceProcessingBypassed(value bool) {
 	objc.SendIfResponds[struct{}](a.ID, objc.Sel("setVoiceProcessingBypassed:"), value)
 }
-func (a AVAudioInputNode) VoiceProcessingInputMuted() bool {
-	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("voiceProcessingInputMuted"))
+func (a AVAudioInputNode) IsVoiceProcessingInputMuted() bool {
+	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("isVoiceProcessingInputMuted"))
 	return rv
 }
 func (a AVAudioInputNode) SetVoiceProcessingInputMuted(value bool) {

@@ -59,21 +59,8 @@ type ITextToSpeechAXOnDiskVoiceLoader interface {
 	objectivec.IObject
 }
 
-// Init initializes the instance.
-func (t TextToSpeechAXOnDiskVoiceLoader) Init() TextToSpeechAXOnDiskVoiceLoader {
-	rv := objc.SendIfResponds[TextToSpeechAXOnDiskVoiceLoader](t.ID, objc.Sel("init"))
-	return rv
-}
-
 // Autorelease adds the receiver to the current autorelease pool.
 func (t TextToSpeechAXOnDiskVoiceLoader) Autorelease() TextToSpeechAXOnDiskVoiceLoader {
 	rv := objc.SendIfResponds[TextToSpeechAXOnDiskVoiceLoader](t.ID, objc.Sel("autorelease"))
-	return rv
-}
-
-// NewTextToSpeechAXOnDiskVoiceLoader creates a new TextToSpeechAXOnDiskVoiceLoader instance.
-func NewTextToSpeechAXOnDiskVoiceLoader() TextToSpeechAXOnDiskVoiceLoader {
-	class := getTextToSpeechAXOnDiskVoiceLoaderClass()
-	rv := objc.SendIfResponds[TextToSpeechAXOnDiskVoiceLoader](objc.ID(class.class), objc.Sel("new"))
 	return rv
 }

@@ -59,21 +59,8 @@ type ICoreMLMetalComputeStream interface {
 	objectivec.IObject
 }
 
-// Init initializes the instance.
-func (c CoreMLMetalComputeStream) Init() CoreMLMetalComputeStream {
-	rv := objc.SendIfResponds[CoreMLMetalComputeStream](c.ID, objc.Sel("init"))
-	return rv
-}
-
 // Autorelease adds the receiver to the current autorelease pool.
 func (c CoreMLMetalComputeStream) Autorelease() CoreMLMetalComputeStream {
 	rv := objc.SendIfResponds[CoreMLMetalComputeStream](c.ID, objc.Sel("autorelease"))
-	return rv
-}
-
-// NewCoreMLMetalComputeStream creates a new CoreMLMetalComputeStream instance.
-func NewCoreMLMetalComputeStream() CoreMLMetalComputeStream {
-	class := getCoreMLMetalComputeStreamClass()
-	rv := objc.SendIfResponds[CoreMLMetalComputeStream](objc.ID(class.class), objc.Sel("new"))
 	return rv
 }

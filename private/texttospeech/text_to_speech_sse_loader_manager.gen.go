@@ -59,21 +59,8 @@ type ITextToSpeechSSELoaderManager interface {
 	objectivec.IObject
 }
 
-// Init initializes the instance.
-func (t TextToSpeechSSELoaderManager) Init() TextToSpeechSSELoaderManager {
-	rv := objc.SendIfResponds[TextToSpeechSSELoaderManager](t.ID, objc.Sel("init"))
-	return rv
-}
-
 // Autorelease adds the receiver to the current autorelease pool.
 func (t TextToSpeechSSELoaderManager) Autorelease() TextToSpeechSSELoaderManager {
 	rv := objc.SendIfResponds[TextToSpeechSSELoaderManager](t.ID, objc.Sel("autorelease"))
-	return rv
-}
-
-// NewTextToSpeechSSELoaderManager creates a new TextToSpeechSSELoaderManager instance.
-func NewTextToSpeechSSELoaderManager() TextToSpeechSSELoaderManager {
-	class := getTextToSpeechSSELoaderManagerClass()
-	rv := objc.SendIfResponds[TextToSpeechSSELoaderManager](objc.ID(class.class), objc.Sel("new"))
 	return rv
 }

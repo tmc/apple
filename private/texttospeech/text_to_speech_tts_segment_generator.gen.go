@@ -59,21 +59,8 @@ type ITextToSpeechTTSSegmentGenerator interface {
 	objectivec.IObject
 }
 
-// Init initializes the instance.
-func (t TextToSpeechTTSSegmentGenerator) Init() TextToSpeechTTSSegmentGenerator {
-	rv := objc.SendIfResponds[TextToSpeechTTSSegmentGenerator](t.ID, objc.Sel("init"))
-	return rv
-}
-
 // Autorelease adds the receiver to the current autorelease pool.
 func (t TextToSpeechTTSSegmentGenerator) Autorelease() TextToSpeechTTSSegmentGenerator {
 	rv := objc.SendIfResponds[TextToSpeechTTSSegmentGenerator](t.ID, objc.Sel("autorelease"))
-	return rv
-}
-
-// NewTextToSpeechTTSSegmentGenerator creates a new TextToSpeechTTSSegmentGenerator instance.
-func NewTextToSpeechTTSSegmentGenerator() TextToSpeechTTSSegmentGenerator {
-	class := getTextToSpeechTTSSegmentGeneratorClass()
-	rv := objc.SendIfResponds[TextToSpeechTTSSegmentGenerator](objc.ID(class.class), objc.Sel("new"))
 	return rv
 }

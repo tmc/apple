@@ -128,7 +128,7 @@ func (m MLMultiArrayConstraint) DefaultOptionalValue() objectivec.IObject {
 }
 func (m MLMultiArrayConstraint) IsAllowedDataTypeError(type_ int64) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](m.ID, objc.Sel("isAllowedDataType:error:"), type_, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("isAllowedDataType:error:"), type_, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -141,7 +141,7 @@ func (m MLMultiArrayConstraint) IsAllowedDataTypeError(type_ int64) (bool, error
 }
 func (m MLMultiArrayConstraint) IsAllowedShapeError(shape objectivec.IObject) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](m.ID, objc.Sel("isAllowedShape:error:"), shape, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("isAllowedShape:error:"), shape, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -154,7 +154,7 @@ func (m MLMultiArrayConstraint) IsAllowedShapeError(shape objectivec.IObject) (b
 }
 func (m MLMultiArrayConstraint) IsAllowedValueError(value objectivec.IObject) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](m.ID, objc.Sel("isAllowedValue:error:"), value, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("isAllowedValue:error:"), value, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -167,7 +167,7 @@ func (m MLMultiArrayConstraint) IsAllowedValueError(value objectivec.IObject) (b
 }
 func (m MLMultiArrayConstraint) IsAllowedValueIsNeuralNetworkInputOrOutputUsingRank5MappingFeatureNameError(value objectivec.IObject, output bool, rank5Mapping bool, name objectivec.IObject) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](m.ID, objc.Sel("isAllowedValue:isNeuralNetworkInputOrOutput:usingRank5Mapping:featureName:error:"), value, output, rank5Mapping, name, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("isAllowedValue:isNeuralNetworkInputOrOutput:usingRank5Mapping:featureName:error:"), value, output, rank5Mapping, name, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)

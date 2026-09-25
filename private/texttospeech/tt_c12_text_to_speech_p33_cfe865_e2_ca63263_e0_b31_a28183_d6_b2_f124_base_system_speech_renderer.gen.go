@@ -59,21 +59,8 @@ type IBaseSystemSpeechRenderer interface {
 	objectivec.IObject
 }
 
-// Init initializes the instance.
-func (b BaseSystemSpeechRenderer) Init() BaseSystemSpeechRenderer {
-	rv := objc.SendIfResponds[BaseSystemSpeechRenderer](b.ID, objc.Sel("init"))
-	return rv
-}
-
 // Autorelease adds the receiver to the current autorelease pool.
 func (b BaseSystemSpeechRenderer) Autorelease() BaseSystemSpeechRenderer {
 	rv := objc.SendIfResponds[BaseSystemSpeechRenderer](b.ID, objc.Sel("autorelease"))
-	return rv
-}
-
-// NewBaseSystemSpeechRenderer creates a new BaseSystemSpeechRenderer instance.
-func NewBaseSystemSpeechRenderer() BaseSystemSpeechRenderer {
-	class := getBaseSystemSpeechRendererClass()
-	rv := objc.SendIfResponds[BaseSystemSpeechRenderer](objc.ID(class.class), objc.Sel("new"))
 	return rv
 }

@@ -4,7 +4,6 @@ package virtualization
 
 import (
 	"sync"
-	"unsafe"
 
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
@@ -48,14 +47,10 @@ func (vc VZVirtualMachineConfigurationClass) Alloc() VZVirtualMachineConfigurati
 //
 //   - [VZVirtualMachineConfiguration._acceleratorDevices]
 //   - [VZVirtualMachineConfiguration.Set_acceleratorDevices]
-//   - [VZVirtualMachineConfiguration._apConfiguration]
-//   - [VZVirtualMachineConfiguration.Set_apConfiguration]
 //   - [VZVirtualMachineConfiguration._bifrostDevices]
 //   - [VZVirtualMachineConfiguration.Set_bifrostDevices]
 //   - [VZVirtualMachineConfiguration._biometricDevices]
 //   - [VZVirtualMachineConfiguration.Set_biometricDevices]
-//   - [VZVirtualMachineConfiguration._coprocessorStorageFileDescriptor]
-//   - [VZVirtualMachineConfiguration.Set_coprocessorStorageFileDescriptor]
 //   - [VZVirtualMachineConfiguration._coprocessors]
 //   - [VZVirtualMachineConfiguration.Set_coprocessors]
 //   - [VZVirtualMachineConfiguration._cpuEmulator]
@@ -107,8 +102,6 @@ func (vc VZVirtualMachineConfigurationClass) Alloc() VZVirtualMachineConfigurati
 //   - [VZVirtualMachineConfiguration._setRestartAction]
 //   - [VZVirtualMachineConfiguration._setTerminationUnderMemoryPressureEnabled]
 //   - [VZVirtualMachineConfiguration._setTestIgnoreEntitlementChecks]
-//   - [VZVirtualMachineConfiguration._sharedRamRegions]
-//   - [VZVirtualMachineConfiguration.Set_sharedRamRegions]
 //   - [VZVirtualMachineConfiguration._terminationUnderMemoryPressureEnabled]
 //   - [VZVirtualMachineConfiguration.Set_terminationUnderMemoryPressureEnabled]
 //   - [VZVirtualMachineConfiguration._testIgnoreEntitlementChecks]
@@ -131,14 +124,10 @@ var _ IVZVirtualMachineConfiguration = VZVirtualMachineConfiguration{}
 //
 //   - [IVZVirtualMachineConfiguration._acceleratorDevices]
 //   - [IVZVirtualMachineConfiguration.Set_acceleratorDevices]
-//   - [IVZVirtualMachineConfiguration._apConfiguration]
-//   - [IVZVirtualMachineConfiguration.Set_apConfiguration]
 //   - [IVZVirtualMachineConfiguration._bifrostDevices]
 //   - [IVZVirtualMachineConfiguration.Set_bifrostDevices]
 //   - [IVZVirtualMachineConfiguration._biometricDevices]
 //   - [IVZVirtualMachineConfiguration.Set_biometricDevices]
-//   - [IVZVirtualMachineConfiguration._coprocessorStorageFileDescriptor]
-//   - [IVZVirtualMachineConfiguration.Set_coprocessorStorageFileDescriptor]
 //   - [IVZVirtualMachineConfiguration._coprocessors]
 //   - [IVZVirtualMachineConfiguration.Set_coprocessors]
 //   - [IVZVirtualMachineConfiguration._cpuEmulator]
@@ -190,8 +179,6 @@ var _ IVZVirtualMachineConfiguration = VZVirtualMachineConfiguration{}
 //   - [IVZVirtualMachineConfiguration._setRestartAction]
 //   - [IVZVirtualMachineConfiguration._setTerminationUnderMemoryPressureEnabled]
 //   - [IVZVirtualMachineConfiguration._setTestIgnoreEntitlementChecks]
-//   - [IVZVirtualMachineConfiguration._sharedRamRegions]
-//   - [IVZVirtualMachineConfiguration.Set_sharedRamRegions]
 //   - [IVZVirtualMachineConfiguration._terminationUnderMemoryPressureEnabled]
 //   - [IVZVirtualMachineConfiguration.Set_terminationUnderMemoryPressureEnabled]
 //   - [IVZVirtualMachineConfiguration._testIgnoreEntitlementChecks]
@@ -203,14 +190,10 @@ type IVZVirtualMachineConfiguration interface {
 
 	_acceleratorDevices() foundation.INSArray
 	Set_acceleratorDevices(value foundation.INSArray)
-	_apConfiguration() unsafe.Pointer
-	Set_apConfiguration(value unsafe.Pointer)
 	_bifrostDevices() foundation.INSArray
 	Set_bifrostDevices(value foundation.INSArray)
 	_biometricDevices() foundation.INSArray
 	Set_biometricDevices(value foundation.INSArray)
-	_coprocessorStorageFileDescriptor() unsafe.Pointer
-	Set_coprocessorStorageFileDescriptor(value unsafe.Pointer)
 	_coprocessors() foundation.INSArray
 	Set_coprocessors(value foundation.INSArray)
 	_cpuEmulator() IVZCPUEmulatorConfiguration
@@ -262,8 +245,6 @@ type IVZVirtualMachineConfiguration interface {
 	_setRestartAction(action int64)
 	_setTerminationUnderMemoryPressureEnabled(enabled bool)
 	_setTestIgnoreEntitlementChecks(checks bool)
-	_sharedRamRegions() unsafe.Pointer
-	Set_sharedRamRegions(value unsafe.Pointer)
 	_terminationUnderMemoryPressureEnabled() bool
 	Set_terminationUnderMemoryPressureEnabled(value bool)
 	_testIgnoreEntitlementChecks() bool
@@ -712,27 +693,7 @@ func (v VZVirtualMachineConfiguration) AcceleratorDevices() (foundation.INSArray
 	return v._acceleratorDevices(), nil
 }
 func (v VZVirtualMachineConfiguration) Set_acceleratorDevices(value foundation.INSArray) {
-	objc.SendIfResponds[struct{}](v.ID, objc.Sel("set_acceleratorDevices:"), value)
-}
-func (v VZVirtualMachineConfiguration) _apConfiguration() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](v.ID, objc.Sel("_apConfiguration"))
-	return rv
-}
-
-// CanApConfiguration reports whether the receiver responds to the private selector _apConfiguration.
-func (v VZVirtualMachineConfiguration) CanApConfiguration() bool {
-	return objc.RespondsToSelector(v.ID, objc.Sel("_apConfiguration"))
-}
-
-// ApConfiguration is an exported wrapper for the private property _apConfiguration.
-func (v VZVirtualMachineConfiguration) ApConfiguration() (unsafe.Pointer, error) {
-	if !objc.RespondsToSelector(v.ID, objc.Sel("_apConfiguration")) {
-		return nil, &objc.UnrecognizedSelectorError{Selector: "_apConfiguration"}
-	}
-	return v._apConfiguration(), nil
-}
-func (v VZVirtualMachineConfiguration) Set_apConfiguration(value unsafe.Pointer) {
-	objc.SendIfResponds[struct{}](v.ID, objc.Sel("set_apConfiguration:"), value)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setAcceleratorDevices:"), value)
 }
 func (v VZVirtualMachineConfiguration) _bifrostDevices() foundation.INSArray {
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_bifrostDevices"))
@@ -752,7 +713,7 @@ func (v VZVirtualMachineConfiguration) BifrostDevices() (foundation.INSArray, er
 	return v._bifrostDevices(), nil
 }
 func (v VZVirtualMachineConfiguration) Set_bifrostDevices(value foundation.INSArray) {
-	objc.SendIfResponds[struct{}](v.ID, objc.Sel("set_bifrostDevices:"), value)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setBifrostDevices:"), value)
 }
 func (v VZVirtualMachineConfiguration) _biometricDevices() foundation.INSArray {
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_biometricDevices"))
@@ -772,27 +733,7 @@ func (v VZVirtualMachineConfiguration) BiometricDevices() (foundation.INSArray, 
 	return v._biometricDevices(), nil
 }
 func (v VZVirtualMachineConfiguration) Set_biometricDevices(value foundation.INSArray) {
-	objc.SendIfResponds[struct{}](v.ID, objc.Sel("set_biometricDevices:"), value)
-}
-func (v VZVirtualMachineConfiguration) _coprocessorStorageFileDescriptor() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](v.ID, objc.Sel("_coprocessorStorageFileDescriptor"))
-	return rv
-}
-
-// CanCoprocessorStorageFileDescriptor reports whether the receiver responds to the private selector _coprocessorStorageFileDescriptor.
-func (v VZVirtualMachineConfiguration) CanCoprocessorStorageFileDescriptor() bool {
-	return objc.RespondsToSelector(v.ID, objc.Sel("_coprocessorStorageFileDescriptor"))
-}
-
-// CoprocessorStorageFileDescriptor is an exported wrapper for the private property _coprocessorStorageFileDescriptor.
-func (v VZVirtualMachineConfiguration) CoprocessorStorageFileDescriptor() (unsafe.Pointer, error) {
-	if !objc.RespondsToSelector(v.ID, objc.Sel("_coprocessorStorageFileDescriptor")) {
-		return nil, &objc.UnrecognizedSelectorError{Selector: "_coprocessorStorageFileDescriptor"}
-	}
-	return v._coprocessorStorageFileDescriptor(), nil
-}
-func (v VZVirtualMachineConfiguration) Set_coprocessorStorageFileDescriptor(value unsafe.Pointer) {
-	objc.SendIfResponds[struct{}](v.ID, objc.Sel("set_coprocessorStorageFileDescriptor:"), value)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setBiometricDevices:"), value)
 }
 func (v VZVirtualMachineConfiguration) _coprocessors() foundation.INSArray {
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_coprocessors"))
@@ -812,7 +753,7 @@ func (v VZVirtualMachineConfiguration) Coprocessors() (foundation.INSArray, erro
 	return v._coprocessors(), nil
 }
 func (v VZVirtualMachineConfiguration) Set_coprocessors(value foundation.INSArray) {
-	objc.SendIfResponds[struct{}](v.ID, objc.Sel("set_coprocessors:"), value)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setCoprocessors:"), value)
 }
 func (v VZVirtualMachineConfiguration) _cpuEmulator() IVZCPUEmulatorConfiguration {
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_cpuEmulator"))
@@ -832,7 +773,21 @@ func (v VZVirtualMachineConfiguration) CpuEmulator() (IVZCPUEmulatorConfiguratio
 	return v._cpuEmulator(), nil
 }
 func (v VZVirtualMachineConfiguration) Set_cpuEmulator(value IVZCPUEmulatorConfiguration) {
-	objc.SendIfResponds[struct{}](v.ID, objc.Sel("set_cpuEmulator:"), value)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setCPUEmulator:"), value)
+}
+
+// CanSetCpuEmulator reports whether the receiver responds to the private selector _setCPUEmulator:.
+func (v VZVirtualMachineConfiguration) CanSetCpuEmulator() bool {
+	return objc.RespondsToSelector(v.ID, objc.Sel("_setCPUEmulator:"))
+}
+
+// SetCpuEmulator is an exported wrapper for the private property setter Set_cpuEmulator.
+func (v VZVirtualMachineConfiguration) SetCpuEmulator(value IVZCPUEmulatorConfiguration) error {
+	if !objc.RespondsToSelector(v.ID, objc.Sel("_setCPUEmulator:")) {
+		return &objc.UnrecognizedSelectorError{Selector: "_setCPUEmulator:"}
+	}
+	v.Set_cpuEmulator(value)
+	return nil
 }
 func (v VZVirtualMachineConfiguration) _customMMIODevices() foundation.INSArray {
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_customMMIODevices"))
@@ -852,7 +807,7 @@ func (v VZVirtualMachineConfiguration) CustomMMIODevices() (foundation.INSArray,
 	return v._customMMIODevices(), nil
 }
 func (v VZVirtualMachineConfiguration) Set_customMMIODevices(value foundation.INSArray) {
-	objc.SendIfResponds[struct{}](v.ID, objc.Sel("set_customMMIODevices:"), value)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setCustomMMIODevices:"), value)
 }
 func (v VZVirtualMachineConfiguration) _customVirtioDevices() foundation.INSArray {
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_customVirtioDevices"))
@@ -872,7 +827,7 @@ func (v VZVirtualMachineConfiguration) CustomVirtioDevices() (foundation.INSArra
 	return v._customVirtioDevices(), nil
 }
 func (v VZVirtualMachineConfiguration) Set_customVirtioDevices(value foundation.INSArray) {
-	objc.SendIfResponds[struct{}](v.ID, objc.Sel("set_customVirtioDevices:"), value)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setCustomVirtioDevices:"), value)
 }
 func (v VZVirtualMachineConfiguration) _debugStub() IVZDebugStubConfiguration {
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_debugStub"))
@@ -892,7 +847,7 @@ func (v VZVirtualMachineConfiguration) DebugStub() (IVZDebugStubConfiguration, e
 	return v._debugStub(), nil
 }
 func (v VZVirtualMachineConfiguration) Set_debugStub(value IVZDebugStubConfiguration) {
-	objc.SendIfResponds[struct{}](v.ID, objc.Sel("set_debugStub:"), value)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setDebugStub:"), value)
 }
 func (v VZVirtualMachineConfiguration) _fatalErrorAction() int64 {
 	rv := objc.SendIfResponds[int64](v.ID, objc.Sel("_fatalErrorAction"))
@@ -912,7 +867,7 @@ func (v VZVirtualMachineConfiguration) FatalErrorAction() (int64, error) {
 	return v._fatalErrorAction(), nil
 }
 func (v VZVirtualMachineConfiguration) Set_fatalErrorAction(value int64) {
-	objc.SendIfResponds[struct{}](v.ID, objc.Sel("set_fatalErrorAction:"), value)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setFatalErrorAction:"), value)
 }
 func (v VZVirtualMachineConfiguration) _hidDevices() foundation.INSArray {
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_hidDevices"))
@@ -932,7 +887,21 @@ func (v VZVirtualMachineConfiguration) HidDevices() (foundation.INSArray, error)
 	return v._hidDevices(), nil
 }
 func (v VZVirtualMachineConfiguration) Set_hidDevices(value foundation.INSArray) {
-	objc.SendIfResponds[struct{}](v.ID, objc.Sel("set_hidDevices:"), value)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setHIDDevices:"), value)
+}
+
+// CanSetHidDevices reports whether the receiver responds to the private selector _setHIDDevices:.
+func (v VZVirtualMachineConfiguration) CanSetHidDevices() bool {
+	return objc.RespondsToSelector(v.ID, objc.Sel("_setHIDDevices:"))
+}
+
+// SetHidDevices is an exported wrapper for the private property setter Set_hidDevices.
+func (v VZVirtualMachineConfiguration) SetHidDevices(value foundation.INSArray) error {
+	if !objc.RespondsToSelector(v.ID, objc.Sel("_setHIDDevices:")) {
+		return &objc.UnrecognizedSelectorError{Selector: "_setHIDDevices:"}
+	}
+	v.Set_hidDevices(value)
+	return nil
 }
 func (v VZVirtualMachineConfiguration) _mailboxDevices() foundation.INSArray {
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_mailboxDevices"))
@@ -952,7 +921,7 @@ func (v VZVirtualMachineConfiguration) MailboxDevices() (foundation.INSArray, er
 	return v._mailboxDevices(), nil
 }
 func (v VZVirtualMachineConfiguration) Set_mailboxDevices(value foundation.INSArray) {
-	objc.SendIfResponds[struct{}](v.ID, objc.Sel("set_mailboxDevices:"), value)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setMailboxDevices:"), value)
 }
 func (v VZVirtualMachineConfiguration) _memoryOvercommitmentAllowed() bool {
 	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("_memoryOvercommitmentAllowed"))
@@ -972,7 +941,7 @@ func (v VZVirtualMachineConfiguration) MemoryOvercommitmentAllowed() (bool, erro
 	return v._memoryOvercommitmentAllowed(), nil
 }
 func (v VZVirtualMachineConfiguration) Set_memoryOvercommitmentAllowed(value bool) {
-	objc.SendIfResponds[struct{}](v.ID, objc.Sel("set_memoryOvercommitmentAllowed:"), value)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setMemoryOvercommitmentAllowed:"), value)
 }
 func (v VZVirtualMachineConfiguration) _multiTouchDevices() foundation.INSArray {
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_multiTouchDevices"))
@@ -992,7 +961,7 @@ func (v VZVirtualMachineConfiguration) MultiTouchDevices() (foundation.INSArray,
 	return v._multiTouchDevices(), nil
 }
 func (v VZVirtualMachineConfiguration) Set_multiTouchDevices(value foundation.INSArray) {
-	objc.SendIfResponds[struct{}](v.ID, objc.Sel("set_multiTouchDevices:"), value)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setMultiTouchDevices:"), value)
 }
 func (v VZVirtualMachineConfiguration) _panicAction() int64 {
 	rv := objc.SendIfResponds[int64](v.ID, objc.Sel("_panicAction"))
@@ -1012,7 +981,7 @@ func (v VZVirtualMachineConfiguration) PanicAction() (int64, error) {
 	return v._panicAction(), nil
 }
 func (v VZVirtualMachineConfiguration) Set_panicAction(value int64) {
-	objc.SendIfResponds[struct{}](v.ID, objc.Sel("set_panicAction:"), value)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setPanicAction:"), value)
 }
 func (v VZVirtualMachineConfiguration) _panicDevice() IVZPanicDeviceConfiguration {
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_panicDevice"))
@@ -1032,7 +1001,7 @@ func (v VZVirtualMachineConfiguration) PanicDevice() (IVZPanicDeviceConfiguratio
 	return v._panicDevice(), nil
 }
 func (v VZVirtualMachineConfiguration) Set_panicDevice(value IVZPanicDeviceConfiguration) {
-	objc.SendIfResponds[struct{}](v.ID, objc.Sel("set_panicDevice:"), value)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setPanicDevice:"), value)
 }
 func (v VZVirtualMachineConfiguration) _pciPassthroughDevices() foundation.INSArray {
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_pciPassthroughDevices"))
@@ -1052,7 +1021,21 @@ func (v VZVirtualMachineConfiguration) PciPassthroughDevices() (foundation.INSAr
 	return v._pciPassthroughDevices(), nil
 }
 func (v VZVirtualMachineConfiguration) Set_pciPassthroughDevices(value foundation.INSArray) {
-	objc.SendIfResponds[struct{}](v.ID, objc.Sel("set_pciPassthroughDevices:"), value)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setPCIPassthroughDevices:"), value)
+}
+
+// CanSetPciPassthroughDevices reports whether the receiver responds to the private selector _setPCIPassthroughDevices:.
+func (v VZVirtualMachineConfiguration) CanSetPciPassthroughDevices() bool {
+	return objc.RespondsToSelector(v.ID, objc.Sel("_setPCIPassthroughDevices:"))
+}
+
+// SetPciPassthroughDevices is an exported wrapper for the private property setter Set_pciPassthroughDevices.
+func (v VZVirtualMachineConfiguration) SetPciPassthroughDevices(value foundation.INSArray) error {
+	if !objc.RespondsToSelector(v.ID, objc.Sel("_setPCIPassthroughDevices:")) {
+		return &objc.UnrecognizedSelectorError{Selector: "_setPCIPassthroughDevices:"}
+	}
+	v.Set_pciPassthroughDevices(value)
+	return nil
 }
 func (v VZVirtualMachineConfiguration) _powerSourceDevices() foundation.INSArray {
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_powerSourceDevices"))
@@ -1072,7 +1055,7 @@ func (v VZVirtualMachineConfiguration) PowerSourceDevices() (foundation.INSArray
 	return v._powerSourceDevices(), nil
 }
 func (v VZVirtualMachineConfiguration) Set_powerSourceDevices(value foundation.INSArray) {
-	objc.SendIfResponds[struct{}](v.ID, objc.Sel("set_powerSourceDevices:"), value)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setPowerSourceDevices:"), value)
 }
 func (v VZVirtualMachineConfiguration) _restartAction() int64 {
 	rv := objc.SendIfResponds[int64](v.ID, objc.Sel("_restartAction"))
@@ -1092,27 +1075,7 @@ func (v VZVirtualMachineConfiguration) RestartAction() (int64, error) {
 	return v._restartAction(), nil
 }
 func (v VZVirtualMachineConfiguration) Set_restartAction(value int64) {
-	objc.SendIfResponds[struct{}](v.ID, objc.Sel("set_restartAction:"), value)
-}
-func (v VZVirtualMachineConfiguration) _sharedRamRegions() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](v.ID, objc.Sel("_sharedRamRegions"))
-	return rv
-}
-
-// CanSharedRamRegions reports whether the receiver responds to the private selector _sharedRamRegions.
-func (v VZVirtualMachineConfiguration) CanSharedRamRegions() bool {
-	return objc.RespondsToSelector(v.ID, objc.Sel("_sharedRamRegions"))
-}
-
-// SharedRamRegions is an exported wrapper for the private property _sharedRamRegions.
-func (v VZVirtualMachineConfiguration) SharedRamRegions() (unsafe.Pointer, error) {
-	if !objc.RespondsToSelector(v.ID, objc.Sel("_sharedRamRegions")) {
-		return nil, &objc.UnrecognizedSelectorError{Selector: "_sharedRamRegions"}
-	}
-	return v._sharedRamRegions(), nil
-}
-func (v VZVirtualMachineConfiguration) Set_sharedRamRegions(value unsafe.Pointer) {
-	objc.SendIfResponds[struct{}](v.ID, objc.Sel("set_sharedRamRegions:"), value)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setRestartAction:"), value)
 }
 func (v VZVirtualMachineConfiguration) _terminationUnderMemoryPressureEnabled() bool {
 	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("_terminationUnderMemoryPressureEnabled"))
@@ -1132,7 +1095,7 @@ func (v VZVirtualMachineConfiguration) TerminationUnderMemoryPressureEnabled() (
 	return v._terminationUnderMemoryPressureEnabled(), nil
 }
 func (v VZVirtualMachineConfiguration) Set_terminationUnderMemoryPressureEnabled(value bool) {
-	objc.SendIfResponds[struct{}](v.ID, objc.Sel("set_terminationUnderMemoryPressureEnabled:"), value)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setTerminationUnderMemoryPressureEnabled:"), value)
 }
 func (v VZVirtualMachineConfiguration) _testIgnoreEntitlementChecks() bool {
 	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("_testIgnoreEntitlementChecks"))
@@ -1152,7 +1115,7 @@ func (v VZVirtualMachineConfiguration) TestIgnoreEntitlementChecks() (bool, erro
 	return v._testIgnoreEntitlementChecks(), nil
 }
 func (v VZVirtualMachineConfiguration) Set_testIgnoreEntitlementChecks(value bool) {
-	objc.SendIfResponds[struct{}](v.ID, objc.Sel("set_testIgnoreEntitlementChecks:"), value)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setTestIgnoreEntitlementChecks:"), value)
 }
 
 // The number of CPUs for the virtual machine. Must be between

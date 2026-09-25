@@ -383,7 +383,7 @@ func NewTTSSpeechSynthesizer() TTSSpeechSynthesizer {
 
 func (t TTSSpeechSynthesizer) _continueSpeakingRequestWithError(request objectivec.IObject) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](t.ID, objc.Sel("_continueSpeakingRequest:withError:"), request, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](t.ID, objc.Sel("_continueSpeakingRequest:withError:"), request, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -432,7 +432,7 @@ func (t TTSSpeechSynthesizer) CanMediaServicesDied() bool {
 }
 func (t TTSSpeechSynthesizer) _pauseSpeakingRequestAtNextBoundarySynchronouslyError(request objectivec.IObject, boundary int64, synchronously bool) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](t.ID, objc.Sel("_pauseSpeakingRequest:atNextBoundary:synchronously:error:"), request, boundary, synchronously, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](t.ID, objc.Sel("_pauseSpeakingRequest:atNextBoundary:synchronously:error:"), request, boundary, synchronously, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -502,7 +502,7 @@ func (t TTSSpeechSynthesizer) _setDelegate(delegate objectivec.IObject) {
 }
 func (t TTSSpeechSynthesizer) _startSpeakingStringOrSSMLStringWithLanguageCodeJobIdRequestError(string_ objectivec.IObject, sSMLString objectivec.IObject, code objectivec.IObject, id objectivec.IObject, request []objectivec.IObject) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](t.ID, objc.Sel("_startSpeakingString:orSSMLString:withLanguageCode:jobId:request:error:"), string_, sSMLString, code, id, objectivec.IObjectSliceToNSArray(request), unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](t.ID, objc.Sel("_startSpeakingString:orSSMLString:withLanguageCode:jobId:request:error:"), string_, sSMLString, code, id, objectivec.IObjectSliceToNSArray(request), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -529,7 +529,7 @@ func (t TTSSpeechSynthesizer) CanStartSpeakingStringOrSSMLStringWithLanguageCode
 }
 func (t TTSSpeechSynthesizer) _stopSpeakingRequestAtNextBoundarySynchronouslyError(request objectivec.IObject, boundary int64, synchronously bool) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](t.ID, objc.Sel("_stopSpeakingRequest:atNextBoundary:synchronously:error:"), request, boundary, synchronously, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](t.ID, objc.Sel("_stopSpeakingRequest:atNextBoundary:synchronously:error:"), request, boundary, synchronously, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -542,7 +542,7 @@ func (t TTSSpeechSynthesizer) _stopSpeakingRequestAtNextBoundarySynchronouslyErr
 }
 func (t TTSSpeechSynthesizer) ContinueSpeakingRequestWithError(request objectivec.IObject) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](t.ID, objc.Sel("continueSpeakingRequest:withError:"), request, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](t.ID, objc.Sel("continueSpeakingRequest:withError:"), request, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -555,7 +555,7 @@ func (t TTSSpeechSynthesizer) ContinueSpeakingRequestWithError(request objective
 }
 func (t TTSSpeechSynthesizer) ContinueSpeakingWithError() (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](t.ID, objc.Sel("continueSpeakingWithError:"), unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](t.ID, objc.Sel("continueSpeakingWithError:"), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -588,7 +588,7 @@ func (t TTSSpeechSynthesizer) MinimumRate() float32 {
 }
 func (t TTSSpeechSynthesizer) PauseSpeakingAtNextBoundaryError(boundary int64) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](t.ID, objc.Sel("pauseSpeakingAtNextBoundary:error:"), boundary, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](t.ID, objc.Sel("pauseSpeakingAtNextBoundary:error:"), boundary, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -601,7 +601,7 @@ func (t TTSSpeechSynthesizer) PauseSpeakingAtNextBoundaryError(boundary int64) (
 }
 func (t TTSSpeechSynthesizer) PauseSpeakingAtNextBoundarySynchronouslyError(boundary int64, synchronously bool) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](t.ID, objc.Sel("pauseSpeakingAtNextBoundary:synchronously:error:"), boundary, synchronously, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](t.ID, objc.Sel("pauseSpeakingAtNextBoundary:synchronously:error:"), boundary, synchronously, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -614,7 +614,7 @@ func (t TTSSpeechSynthesizer) PauseSpeakingAtNextBoundarySynchronouslyError(boun
 }
 func (t TTSSpeechSynthesizer) PauseSpeakingRequestAtNextBoundaryError(request objectivec.IObject, boundary int64) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](t.ID, objc.Sel("pauseSpeakingRequest:atNextBoundary:error:"), request, boundary, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](t.ID, objc.Sel("pauseSpeakingRequest:atNextBoundary:error:"), request, boundary, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -627,7 +627,7 @@ func (t TTSSpeechSynthesizer) PauseSpeakingRequestAtNextBoundaryError(request ob
 }
 func (t TTSSpeechSynthesizer) PauseSpeakingRequestAtNextBoundarySynchronouslyError(request objectivec.IObject, boundary int64, synchronously bool) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](t.ID, objc.Sel("pauseSpeakingRequest:atNextBoundary:synchronously:error:"), request, boundary, synchronously, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](t.ID, objc.Sel("pauseSpeakingRequest:atNextBoundary:synchronously:error:"), request, boundary, synchronously, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -673,7 +673,7 @@ func (t TTSSpeechSynthesizer) SpeechString() objectivec.IObject {
 }
 func (t TTSSpeechSynthesizer) StartSpeakingSSMLWithLanguageCodeJobIdentifierRequestError(ssml objectivec.IObject, code objectivec.IObject, identifier objectivec.IObject, request []objectivec.IObject) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](t.ID, objc.Sel("startSpeakingSSML:withLanguageCode:jobIdentifier:request:error:"), ssml, code, identifier, objectivec.IObjectSliceToNSArray(request), unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](t.ID, objc.Sel("startSpeakingSSML:withLanguageCode:jobIdentifier:request:error:"), ssml, code, identifier, objectivec.IObjectSliceToNSArray(request), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -686,7 +686,7 @@ func (t TTSSpeechSynthesizer) StartSpeakingSSMLWithLanguageCodeJobIdentifierRequ
 }
 func (t TTSSpeechSynthesizer) StartSpeakingSSMLWithLanguageCodeRequestError(ssml objectivec.IObject, code objectivec.IObject, request []objectivec.IObject) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](t.ID, objc.Sel("startSpeakingSSML:withLanguageCode:request:error:"), ssml, code, objectivec.IObjectSliceToNSArray(request), unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](t.ID, objc.Sel("startSpeakingSSML:withLanguageCode:request:error:"), ssml, code, objectivec.IObjectSliceToNSArray(request), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -699,7 +699,7 @@ func (t TTSSpeechSynthesizer) StartSpeakingSSMLWithLanguageCodeRequestError(ssml
 }
 func (t TTSSpeechSynthesizer) StartSpeakingStringError(string_ objectivec.IObject) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](t.ID, objc.Sel("startSpeakingString:error:"), string_, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](t.ID, objc.Sel("startSpeakingString:error:"), string_, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -712,7 +712,7 @@ func (t TTSSpeechSynthesizer) StartSpeakingStringError(string_ objectivec.IObjec
 }
 func (t TTSSpeechSynthesizer) StartSpeakingStringRequestError(string_ objectivec.IObject, request []objectivec.IObject) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](t.ID, objc.Sel("startSpeakingString:request:error:"), string_, objectivec.IObjectSliceToNSArray(request), unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](t.ID, objc.Sel("startSpeakingString:request:error:"), string_, objectivec.IObjectSliceToNSArray(request), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -725,7 +725,7 @@ func (t TTSSpeechSynthesizer) StartSpeakingStringRequestError(string_ objectivec
 }
 func (t TTSSpeechSynthesizer) StartSpeakingStringToURLWithLanguageCodeError(string_ objectivec.IObject, url foundation.NSURL, code objectivec.IObject) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](t.ID, objc.Sel("startSpeakingString:toURL:withLanguageCode:error:"), string_, url, code, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](t.ID, objc.Sel("startSpeakingString:toURL:withLanguageCode:error:"), string_, url, code, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -738,7 +738,7 @@ func (t TTSSpeechSynthesizer) StartSpeakingStringToURLWithLanguageCodeError(stri
 }
 func (t TTSSpeechSynthesizer) StartSpeakingStringToURLWithLanguageCodeRequestError(string_ objectivec.IObject, url foundation.NSURL, code objectivec.IObject, request []objectivec.IObject) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](t.ID, objc.Sel("startSpeakingString:toURL:withLanguageCode:request:error:"), string_, url, code, objectivec.IObjectSliceToNSArray(request), unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](t.ID, objc.Sel("startSpeakingString:toURL:withLanguageCode:request:error:"), string_, url, code, objectivec.IObjectSliceToNSArray(request), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -751,7 +751,7 @@ func (t TTSSpeechSynthesizer) StartSpeakingStringToURLWithLanguageCodeRequestErr
 }
 func (t TTSSpeechSynthesizer) StartSpeakingStringWithLanguageCodeError(string_ objectivec.IObject, code objectivec.IObject) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](t.ID, objc.Sel("startSpeakingString:withLanguageCode:error:"), string_, code, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](t.ID, objc.Sel("startSpeakingString:withLanguageCode:error:"), string_, code, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -764,7 +764,7 @@ func (t TTSSpeechSynthesizer) StartSpeakingStringWithLanguageCodeError(string_ o
 }
 func (t TTSSpeechSynthesizer) StartSpeakingStringWithLanguageCodeJobIdentifierRequestError(string_ objectivec.IObject, code objectivec.IObject, identifier objectivec.IObject, request []objectivec.IObject) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](t.ID, objc.Sel("startSpeakingString:withLanguageCode:jobIdentifier:request:error:"), string_, code, identifier, objectivec.IObjectSliceToNSArray(request), unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](t.ID, objc.Sel("startSpeakingString:withLanguageCode:jobIdentifier:request:error:"), string_, code, identifier, objectivec.IObjectSliceToNSArray(request), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -777,7 +777,7 @@ func (t TTSSpeechSynthesizer) StartSpeakingStringWithLanguageCodeJobIdentifierRe
 }
 func (t TTSSpeechSynthesizer) StartSpeakingStringWithLanguageCodeRequestError(string_ objectivec.IObject, code objectivec.IObject, request []objectivec.IObject) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](t.ID, objc.Sel("startSpeakingString:withLanguageCode:request:error:"), string_, code, objectivec.IObjectSliceToNSArray(request), unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](t.ID, objc.Sel("startSpeakingString:withLanguageCode:request:error:"), string_, code, objectivec.IObjectSliceToNSArray(request), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -790,7 +790,7 @@ func (t TTSSpeechSynthesizer) StartSpeakingStringWithLanguageCodeRequestError(st
 }
 func (t TTSSpeechSynthesizer) StopSpeakingAtNextBoundaryError(boundary int64) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](t.ID, objc.Sel("stopSpeakingAtNextBoundary:error:"), boundary, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](t.ID, objc.Sel("stopSpeakingAtNextBoundary:error:"), boundary, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -803,7 +803,7 @@ func (t TTSSpeechSynthesizer) StopSpeakingAtNextBoundaryError(boundary int64) (b
 }
 func (t TTSSpeechSynthesizer) StopSpeakingAtNextBoundarySynchronouslyError(boundary int64, synchronously bool) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](t.ID, objc.Sel("stopSpeakingAtNextBoundary:synchronously:error:"), boundary, synchronously, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](t.ID, objc.Sel("stopSpeakingAtNextBoundary:synchronously:error:"), boundary, synchronously, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -816,7 +816,7 @@ func (t TTSSpeechSynthesizer) StopSpeakingAtNextBoundarySynchronouslyError(bound
 }
 func (t TTSSpeechSynthesizer) StopSpeakingRequestAtNextBoundaryError(request objectivec.IObject, boundary int64) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](t.ID, objc.Sel("stopSpeakingRequest:atNextBoundary:error:"), request, boundary, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](t.ID, objc.Sel("stopSpeakingRequest:atNextBoundary:error:"), request, boundary, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -829,7 +829,7 @@ func (t TTSSpeechSynthesizer) StopSpeakingRequestAtNextBoundaryError(request obj
 }
 func (t TTSSpeechSynthesizer) StopSpeakingRequestAtNextBoundarySynchronouslyError(request objectivec.IObject, boundary int64, synchronously bool) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](t.ID, objc.Sel("stopSpeakingRequest:atNextBoundary:synchronously:error:"), request, boundary, synchronously, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](t.ID, objc.Sel("stopSpeakingRequest:atNextBoundary:synchronously:error:"), request, boundary, synchronously, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)

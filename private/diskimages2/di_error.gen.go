@@ -87,7 +87,7 @@ func (_DIErrorClass DIErrorClass) CopyDefaultLocalizedStringForDIErrorCode(code 
 }
 func (_DIErrorClass DIErrorClass) ErrorWithDIExceptionDescriptionPrefixError(dIException unsafe.Pointer, description objectivec.IObject, prefix objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](objc.ID(_DIErrorClass.class), objc.Sel("errorWithDIException:description:prefix:error:"), dIException, description, prefix, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](objc.ID(_DIErrorClass.class), objc.Sel("errorWithDIException:description:prefix:error:"), dIException, description, prefix, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
@@ -97,7 +97,7 @@ func (_DIErrorClass DIErrorClass) ErrorWithDIExceptionDescriptionPrefixError(dIE
 }
 func (_DIErrorClass DIErrorClass) ErrorWithDomainCodeDescriptionVerboseInfoError(domain objectivec.IObject, code int64, description objectivec.IObject, info objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](objc.ID(_DIErrorClass.class), objc.Sel("errorWithDomain:code:description:verboseInfo:error:"), domain, code, description, info, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](objc.ID(_DIErrorClass.class), objc.Sel("errorWithDomain:code:description:verboseInfo:error:"), domain, code, description, info, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
@@ -115,7 +115,7 @@ func (_DIErrorClass DIErrorClass) ErrorWithPOSIXCodeVerboseInfo(pOSIXCode int32,
 }
 func (_DIErrorClass DIErrorClass) FailWithDIExceptionDescriptionError(dIException unsafe.Pointer, description objectivec.IObject) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](objc.ID(_DIErrorClass.class), objc.Sel("failWithDIException:description:error:"), dIException, description, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](objc.ID(_DIErrorClass.class), objc.Sel("failWithDIException:description:error:"), dIException, description, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -128,7 +128,7 @@ func (_DIErrorClass DIErrorClass) FailWithDIExceptionDescriptionError(dIExceptio
 }
 func (_DIErrorClass DIErrorClass) FailWithDIExceptionPrefixError(dIException unsafe.Pointer, prefix objectivec.IObject) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](objc.ID(_DIErrorClass.class), objc.Sel("failWithDIException:prefix:error:"), dIException, prefix, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](objc.ID(_DIErrorClass.class), objc.Sel("failWithDIException:prefix:error:"), dIException, prefix, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -141,7 +141,7 @@ func (_DIErrorClass DIErrorClass) FailWithDIExceptionPrefixError(dIException uns
 }
 func (_DIErrorClass DIErrorClass) FailWithEnumValueDescriptionError(value int64, description objectivec.IObject) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](objc.ID(_DIErrorClass.class), objc.Sel("failWithEnumValue:description:error:"), value, description, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](objc.ID(_DIErrorClass.class), objc.Sel("failWithEnumValue:description:error:"), value, description, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -154,7 +154,7 @@ func (_DIErrorClass DIErrorClass) FailWithEnumValueDescriptionError(value int64,
 }
 func (_DIErrorClass DIErrorClass) FailWithEnumValueVerboseInfoError(value int64, info objectivec.IObject) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](objc.ID(_DIErrorClass.class), objc.Sel("failWithEnumValue:verboseInfo:error:"), value, info, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](objc.ID(_DIErrorClass.class), objc.Sel("failWithEnumValue:verboseInfo:error:"), value, info, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -167,7 +167,7 @@ func (_DIErrorClass DIErrorClass) FailWithEnumValueVerboseInfoError(value int64,
 }
 func (_DIErrorClass DIErrorClass) FailWithInErrorOutError(error_ objectivec.IObject) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](objc.ID(_DIErrorClass.class), objc.Sel("failWithInError:outError:"), error_, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](objc.ID(_DIErrorClass.class), objc.Sel("failWithInError:outError:"), error_, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -180,7 +180,7 @@ func (_DIErrorClass DIErrorClass) FailWithInErrorOutError(error_ objectivec.IObj
 }
 func (_DIErrorClass DIErrorClass) FailWithOSStatusDescriptionError(oSStatus int, description objectivec.IObject) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](objc.ID(_DIErrorClass.class), objc.Sel("failWithOSStatus:description:error:"), oSStatus, description, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](objc.ID(_DIErrorClass.class), objc.Sel("failWithOSStatus:description:error:"), oSStatus, description, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -193,7 +193,7 @@ func (_DIErrorClass DIErrorClass) FailWithOSStatusDescriptionError(oSStatus int,
 }
 func (_DIErrorClass DIErrorClass) FailWithOSStatusVerboseInfoError(oSStatus int, info objectivec.IObject) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](objc.ID(_DIErrorClass.class), objc.Sel("failWithOSStatus:verboseInfo:error:"), oSStatus, info, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](objc.ID(_DIErrorClass.class), objc.Sel("failWithOSStatus:verboseInfo:error:"), oSStatus, info, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -206,7 +206,7 @@ func (_DIErrorClass DIErrorClass) FailWithOSStatusVerboseInfoError(oSStatus int,
 }
 func (_DIErrorClass DIErrorClass) FailWithPOSIXCodeDescriptionError(pOSIXCode int, description objectivec.IObject) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](objc.ID(_DIErrorClass.class), objc.Sel("failWithPOSIXCode:description:error:"), pOSIXCode, description, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](objc.ID(_DIErrorClass.class), objc.Sel("failWithPOSIXCode:description:error:"), pOSIXCode, description, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -219,7 +219,7 @@ func (_DIErrorClass DIErrorClass) FailWithPOSIXCodeDescriptionError(pOSIXCode in
 }
 func (_DIErrorClass DIErrorClass) FailWithPOSIXCodeError(pOSIXCode int) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](objc.ID(_DIErrorClass.class), objc.Sel("failWithPOSIXCode:error:"), pOSIXCode, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](objc.ID(_DIErrorClass.class), objc.Sel("failWithPOSIXCode:error:"), pOSIXCode, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -232,7 +232,7 @@ func (_DIErrorClass DIErrorClass) FailWithPOSIXCodeError(pOSIXCode int) (bool, e
 }
 func (_DIErrorClass DIErrorClass) FailWithPOSIXCodeVerboseInfoError(pOSIXCode int, info objectivec.IObject) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](objc.ID(_DIErrorClass.class), objc.Sel("failWithPOSIXCode:verboseInfo:error:"), pOSIXCode, info, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](objc.ID(_DIErrorClass.class), objc.Sel("failWithPOSIXCode:verboseInfo:error:"), pOSIXCode, info, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -249,7 +249,7 @@ func (_DIErrorClass DIErrorClass) FrameworkBundle() objectivec.IObject {
 }
 func (_DIErrorClass DIErrorClass) MandatoryArgumentFailWithError() (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](objc.ID(_DIErrorClass.class), objc.Sel("mandatoryArgumentFailWithError:"), unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](objc.ID(_DIErrorClass.class), objc.Sel("mandatoryArgumentFailWithError:"), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -262,7 +262,7 @@ func (_DIErrorClass DIErrorClass) MandatoryArgumentFailWithError() (bool, error)
 }
 func (_DIErrorClass DIErrorClass) NilWithDIExceptionDescriptionError(dIException unsafe.Pointer, description objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](objc.ID(_DIErrorClass.class), objc.Sel("nilWithDIException:description:error:"), dIException, description, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](objc.ID(_DIErrorClass.class), objc.Sel("nilWithDIException:description:error:"), dIException, description, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
@@ -272,7 +272,7 @@ func (_DIErrorClass DIErrorClass) NilWithDIExceptionDescriptionError(dIException
 }
 func (_DIErrorClass DIErrorClass) NilWithDIExceptionPrefixError(dIException unsafe.Pointer, prefix objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](objc.ID(_DIErrorClass.class), objc.Sel("nilWithDIException:prefix:error:"), dIException, prefix, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](objc.ID(_DIErrorClass.class), objc.Sel("nilWithDIException:prefix:error:"), dIException, prefix, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
@@ -282,7 +282,7 @@ func (_DIErrorClass DIErrorClass) NilWithDIExceptionPrefixError(dIException unsa
 }
 func (_DIErrorClass DIErrorClass) NilWithEnumValueDescriptionError(value int64, description objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](objc.ID(_DIErrorClass.class), objc.Sel("nilWithEnumValue:description:error:"), value, description, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](objc.ID(_DIErrorClass.class), objc.Sel("nilWithEnumValue:description:error:"), value, description, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
@@ -292,7 +292,7 @@ func (_DIErrorClass DIErrorClass) NilWithEnumValueDescriptionError(value int64, 
 }
 func (_DIErrorClass DIErrorClass) NilWithEnumValueVerboseInfoError(value int64, info objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](objc.ID(_DIErrorClass.class), objc.Sel("nilWithEnumValue:verboseInfo:error:"), value, info, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](objc.ID(_DIErrorClass.class), objc.Sel("nilWithEnumValue:verboseInfo:error:"), value, info, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
@@ -302,7 +302,7 @@ func (_DIErrorClass DIErrorClass) NilWithEnumValueVerboseInfoError(value int64, 
 }
 func (_DIErrorClass DIErrorClass) NilWithOSStatusVerboseInfoError(oSStatus int, info objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](objc.ID(_DIErrorClass.class), objc.Sel("nilWithOSStatus:verboseInfo:error:"), oSStatus, info, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](objc.ID(_DIErrorClass.class), objc.Sel("nilWithOSStatus:verboseInfo:error:"), oSStatus, info, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
@@ -312,7 +312,7 @@ func (_DIErrorClass DIErrorClass) NilWithOSStatusVerboseInfoError(oSStatus int, 
 }
 func (_DIErrorClass DIErrorClass) NilWithPOSIXCodeDescriptionError(pOSIXCode int, description objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](objc.ID(_DIErrorClass.class), objc.Sel("nilWithPOSIXCode:description:error:"), pOSIXCode, description, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](objc.ID(_DIErrorClass.class), objc.Sel("nilWithPOSIXCode:description:error:"), pOSIXCode, description, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
@@ -322,7 +322,7 @@ func (_DIErrorClass DIErrorClass) NilWithPOSIXCodeDescriptionError(pOSIXCode int
 }
 func (_DIErrorClass DIErrorClass) NilWithPOSIXCodeVerboseInfoError(pOSIXCode int, info objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](objc.ID(_DIErrorClass.class), objc.Sel("nilWithPOSIXCode:verboseInfo:error:"), pOSIXCode, info, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](objc.ID(_DIErrorClass.class), objc.Sel("nilWithPOSIXCode:verboseInfo:error:"), pOSIXCode, info, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)

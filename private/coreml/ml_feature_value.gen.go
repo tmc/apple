@@ -59,7 +59,7 @@ func (mc MLFeatureValueClass) Alloc() MLFeatureValue {
 //   - [MLFeatureValue.SetValue]
 //   - [MLFeatureValue.InitWithUndefinedValueAndType]
 //   - [MLFeatureValue.InitWithValueType]
-//   - [MLFeatureValue.Undefined]
+//   - [MLFeatureValue.IsUndefined]
 type MLFeatureValue struct {
 	objectivec.Object
 }
@@ -87,7 +87,7 @@ var _ IMLFeatureValue = MLFeatureValue{}
 //   - [IMLFeatureValue.SetValue]
 //   - [IMLFeatureValue.InitWithUndefinedValueAndType]
 //   - [IMLFeatureValue.InitWithValueType]
-//   - [IMLFeatureValue.Undefined]
+//   - [IMLFeatureValue.IsUndefined]
 type IMLFeatureValue interface {
 	objectivec.IObject
 
@@ -104,7 +104,7 @@ type IMLFeatureValue interface {
 	SetValue(value objectivec.IObject)
 	InitWithUndefinedValueAndType(type_ int64) MLFeatureValue
 	InitWithValueType(value objectivec.IObject, type_ int64) MLFeatureValue
-	Undefined() bool
+	IsUndefined() bool
 }
 
 // Init initializes the instance.
@@ -169,7 +169,7 @@ func (m MLFeatureValue) InitWithValueType(value objectivec.IObject, type_ int64)
 
 func (_MLFeatureValueClass MLFeatureValueClass) FeatureValueOfTypeFromObjectError(type_ int64, object objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](objc.ID(_MLFeatureValueClass.class), objc.Sel("featureValueOfType:fromObject:error:"), type_, object, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](objc.ID(_MLFeatureValueClass.class), objc.Sel("featureValueOfType:fromObject:error:"), type_, object, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
@@ -179,7 +179,7 @@ func (_MLFeatureValueClass MLFeatureValueClass) FeatureValueOfTypeFromObjectErro
 }
 func (_MLFeatureValueClass MLFeatureValueClass) FeatureValueWithCGImageConstraintOptionsError(cGImage coregraphics.CGImageRef, constraint objectivec.IObject, options objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](objc.ID(_MLFeatureValueClass.class), objc.Sel("featureValueWithCGImage:constraint:options:error:"), cGImage, constraint, options, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](objc.ID(_MLFeatureValueClass.class), objc.Sel("featureValueWithCGImage:constraint:options:error:"), cGImage, constraint, options, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
@@ -189,7 +189,7 @@ func (_MLFeatureValueClass MLFeatureValueClass) FeatureValueWithCGImageConstrain
 }
 func (_MLFeatureValueClass MLFeatureValueClass) FeatureValueWithCGImageOrientationConstraintOptionsError(cGImage coregraphics.CGImageRef, orientation uint32, constraint objectivec.IObject, options objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](objc.ID(_MLFeatureValueClass.class), objc.Sel("featureValueWithCGImage:orientation:constraint:options:error:"), cGImage, orientation, constraint, options, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](objc.ID(_MLFeatureValueClass.class), objc.Sel("featureValueWithCGImage:orientation:constraint:options:error:"), cGImage, orientation, constraint, options, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
@@ -199,7 +199,7 @@ func (_MLFeatureValueClass MLFeatureValueClass) FeatureValueWithCGImageOrientati
 }
 func (_MLFeatureValueClass MLFeatureValueClass) FeatureValueWithCGImageOrientationPixelsWidePixelsHighPixelFormatTypeOptionsError(cGImage coregraphics.CGImageRef, orientation uint32, wide int64, high int64, type_ uint32, options objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](objc.ID(_MLFeatureValueClass.class), objc.Sel("featureValueWithCGImage:orientation:pixelsWide:pixelsHigh:pixelFormatType:options:error:"), cGImage, orientation, wide, high, type_, options, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](objc.ID(_MLFeatureValueClass.class), objc.Sel("featureValueWithCGImage:orientation:pixelsWide:pixelsHigh:pixelFormatType:options:error:"), cGImage, orientation, wide, high, type_, options, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
@@ -209,7 +209,7 @@ func (_MLFeatureValueClass MLFeatureValueClass) FeatureValueWithCGImageOrientati
 }
 func (_MLFeatureValueClass MLFeatureValueClass) FeatureValueWithCGImagePixelsWidePixelsHighPixelFormatTypeOptionsError(cGImage coregraphics.CGImageRef, wide int64, high int64, type_ uint32, options objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](objc.ID(_MLFeatureValueClass.class), objc.Sel("featureValueWithCGImage:pixelsWide:pixelsHigh:pixelFormatType:options:error:"), cGImage, wide, high, type_, options, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](objc.ID(_MLFeatureValueClass.class), objc.Sel("featureValueWithCGImage:pixelsWide:pixelsHigh:pixelFormatType:options:error:"), cGImage, wide, high, type_, options, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
@@ -219,7 +219,7 @@ func (_MLFeatureValueClass MLFeatureValueClass) FeatureValueWithCGImagePixelsWid
 }
 func (_MLFeatureValueClass MLFeatureValueClass) FeatureValueWithDictionaryError(dictionary objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](objc.ID(_MLFeatureValueClass.class), objc.Sel("featureValueWithDictionary:error:"), dictionary, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](objc.ID(_MLFeatureValueClass.class), objc.Sel("featureValueWithDictionary:error:"), dictionary, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
@@ -233,7 +233,7 @@ func (_MLFeatureValueClass MLFeatureValueClass) FeatureValueWithDouble(double fl
 }
 func (_MLFeatureValueClass MLFeatureValueClass) FeatureValueWithImageAtURLConstraintOptionsError(url foundation.NSURL, constraint objectivec.IObject, options objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](objc.ID(_MLFeatureValueClass.class), objc.Sel("featureValueWithImageAtURL:constraint:options:error:"), url, constraint, options, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](objc.ID(_MLFeatureValueClass.class), objc.Sel("featureValueWithImageAtURL:constraint:options:error:"), url, constraint, options, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
@@ -243,7 +243,7 @@ func (_MLFeatureValueClass MLFeatureValueClass) FeatureValueWithImageAtURLConstr
 }
 func (_MLFeatureValueClass MLFeatureValueClass) FeatureValueWithImageAtURLOrientationConstraintOptionsError(url foundation.NSURL, orientation uint32, constraint objectivec.IObject, options objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](objc.ID(_MLFeatureValueClass.class), objc.Sel("featureValueWithImageAtURL:orientation:constraint:options:error:"), url, orientation, constraint, options, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](objc.ID(_MLFeatureValueClass.class), objc.Sel("featureValueWithImageAtURL:orientation:constraint:options:error:"), url, orientation, constraint, options, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
@@ -253,7 +253,7 @@ func (_MLFeatureValueClass MLFeatureValueClass) FeatureValueWithImageAtURLOrient
 }
 func (_MLFeatureValueClass MLFeatureValueClass) FeatureValueWithImageAtURLOrientationPixelsWidePixelsHighPixelFormatTypeOptionsError(url foundation.NSURL, orientation uint32, wide int64, high int64, type_ uint32, options objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](objc.ID(_MLFeatureValueClass.class), objc.Sel("featureValueWithImageAtURL:orientation:pixelsWide:pixelsHigh:pixelFormatType:options:error:"), url, orientation, wide, high, type_, options, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](objc.ID(_MLFeatureValueClass.class), objc.Sel("featureValueWithImageAtURL:orientation:pixelsWide:pixelsHigh:pixelFormatType:options:error:"), url, orientation, wide, high, type_, options, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
@@ -263,7 +263,7 @@ func (_MLFeatureValueClass MLFeatureValueClass) FeatureValueWithImageAtURLOrient
 }
 func (_MLFeatureValueClass MLFeatureValueClass) FeatureValueWithImageAtURLPixelsWidePixelsHighPixelFormatTypeOptionsError(url foundation.NSURL, wide int64, high int64, type_ uint32, options objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](objc.ID(_MLFeatureValueClass.class), objc.Sel("featureValueWithImageAtURL:pixelsWide:pixelsHigh:pixelFormatType:options:error:"), url, wide, high, type_, options, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](objc.ID(_MLFeatureValueClass.class), objc.Sel("featureValueWithImageAtURL:pixelsWide:pixelsHigh:pixelFormatType:options:error:"), url, wide, high, type_, options, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
@@ -327,8 +327,8 @@ func (m MLFeatureValue) ObjectValue() objectivec.Object {
 func (m MLFeatureValue) SetObjectValue(value objectivec.Object) {
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setObjectValue:"), value)
 }
-func (m MLFeatureValue) Undefined() bool {
-	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("undefined"))
+func (m MLFeatureValue) IsUndefined() bool {
+	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("isUndefined"))
 	return rv
 }
 func (m MLFeatureValue) Value() objectivec.IObject {

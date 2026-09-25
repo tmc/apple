@@ -83,7 +83,7 @@ func NewMLSaver() MLSaver {
 
 func (_MLSaverClass MLSaverClass) CopyModelAtURLToURLError(url foundation.NSURL, url2 foundation.NSURL) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](objc.ID(_MLSaverClass.class), objc.Sel("copyModelAtURL:toURL:error:"), url, url2, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](objc.ID(_MLSaverClass.class), objc.Sel("copyModelAtURL:toURL:error:"), url, url2, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -96,7 +96,7 @@ func (_MLSaverClass MLSaverClass) CopyModelAtURLToURLError(url foundation.NSURL,
 }
 func (_MLSaverClass MLSaverClass) SaveModelToArchiveModelCompilerOptionsError(archive unsafe.Pointer, model objectivec.IObject, options objectivec.IObject) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](objc.ID(_MLSaverClass.class), objc.Sel("saveModelToArchive:model:compilerOptions:error:"), archive, model, options, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](objc.ID(_MLSaverClass.class), objc.Sel("saveModelToArchive:model:compilerOptions:error:"), archive, model, options, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -109,7 +109,7 @@ func (_MLSaverClass MLSaverClass) SaveModelToArchiveModelCompilerOptionsError(ar
 }
 func (_MLSaverClass MLSaverClass) SaveModelToArchiveModelError(archive unsafe.Pointer, model objectivec.IObject) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](objc.ID(_MLSaverClass.class), objc.Sel("saveModelToArchive:model:error:"), archive, model, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](objc.ID(_MLSaverClass.class), objc.Sel("saveModelToArchive:model:error:"), archive, model, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -122,7 +122,7 @@ func (_MLSaverClass MLSaverClass) SaveModelToArchiveModelError(archive unsafe.Po
 }
 func (_MLSaverClass MLSaverClass) SaveModelToAssetAtURLModelError(url foundation.NSURL, model objectivec.IObject) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](objc.ID(_MLSaverClass.class), objc.Sel("saveModelToAssetAtURL:model:error:"), url, model, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](objc.ID(_MLSaverClass.class), objc.Sel("saveModelToAssetAtURL:model:error:"), url, model, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)

@@ -113,7 +113,7 @@ func NewETVariablesDefinitionForLayersError(layers objectivec.IObject) (ETVariab
 
 func (e ETVariablesDefinition) InitForLayersError(layers objectivec.IObject) (ETVariablesDefinition, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](e.ID, objc.Sel("initForLayers:error:"), layers, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](e.ID, objc.Sel("initForLayers:error:"), layers, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return ETVariablesDefinition{}, foundation.NSErrorFrom(errorPtr)

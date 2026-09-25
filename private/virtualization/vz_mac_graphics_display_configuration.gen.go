@@ -187,7 +187,7 @@ func (v VZMacGraphicsDisplayConfiguration) ConnectionType() (int64, error) {
 	return v._connectionType(), nil
 }
 func (v VZMacGraphicsDisplayConfiguration) Set_connectionType(value int64) {
-	objc.SendIfResponds[struct{}](v.ID, objc.Sel("set_connectionType:"), value)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setConnectionType:"), value)
 }
 func (v VZMacGraphicsDisplayConfiguration) _displayIdentifier() string {
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_displayIdentifier"))
@@ -207,7 +207,7 @@ func (v VZMacGraphicsDisplayConfiguration) DisplayIdentifier() (string, error) {
 	return v._displayIdentifier(), nil
 }
 func (v VZMacGraphicsDisplayConfiguration) Set_displayIdentifier(value string) {
-	objc.SendIfResponds[struct{}](v.ID, objc.Sel("set_displayIdentifier:"), objc.String(value))
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setDisplayIdentifier:"), objc.String(value))
 }
 func (v VZMacGraphicsDisplayConfiguration) _displayMode() int64 {
 	rv := objc.SendIfResponds[int64](v.ID, objc.Sel("_displayMode"))
@@ -227,5 +227,5 @@ func (v VZMacGraphicsDisplayConfiguration) DisplayMode() (int64, error) {
 	return v._displayMode(), nil
 }
 func (v VZMacGraphicsDisplayConfiguration) Set_displayMode(value int64) {
-	objc.SendIfResponds[struct{}](v.ID, objc.Sel("set_displayMode:"), value)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setDisplayMode:"), value)
 }

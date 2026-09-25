@@ -46,9 +46,7 @@ func (ic IOGPUMetalResourceStateCommandEncoderClass) Alloc() IOGPUMetalResourceS
 // # Methods
 //
 //   - [IOGPUMetalResourceStateCommandEncoder.GetType]
-//   - [IOGPUMetalResourceStateCommandEncoder.MoveTextureMappingsFromTextureSourceSliceSourceLevelSourceOriginSourceSizeToTextureDestinationSliceDestinationLevelDestinationOrigin]
 //   - [IOGPUMetalResourceStateCommandEncoder.UpdateTextureMappingModeIndirectBufferIndirectBufferOffset]
-//   - [IOGPUMetalResourceStateCommandEncoder.UpdateTextureMappingModeRegionMipLevelSlice]
 //   - [IOGPUMetalResourceStateCommandEncoder.UpdateTextureMappingsModeRegionsMipLevelsSlicesNumRegions]
 type IOGPUMetalResourceStateCommandEncoder struct {
 	IOGPUMetalCommandEncoder
@@ -67,9 +65,7 @@ var _ IIOGPUMetalResourceStateCommandEncoder = IOGPUMetalResourceStateCommandEnc
 // # Methods
 //
 //   - [IIOGPUMetalResourceStateCommandEncoder.GetType]
-//   - [IIOGPUMetalResourceStateCommandEncoder.MoveTextureMappingsFromTextureSourceSliceSourceLevelSourceOriginSourceSizeToTextureDestinationSliceDestinationLevelDestinationOrigin]
 //   - [IIOGPUMetalResourceStateCommandEncoder.UpdateTextureMappingModeIndirectBufferIndirectBufferOffset]
-//   - [IIOGPUMetalResourceStateCommandEncoder.UpdateTextureMappingModeRegionMipLevelSlice]
 //   - [IIOGPUMetalResourceStateCommandEncoder.UpdateTextureMappingsModeRegionsMipLevelsSlicesNumRegions]
 type IIOGPUMetalResourceStateCommandEncoder interface {
 	IIOGPUMetalCommandEncoder
@@ -77,9 +73,7 @@ type IIOGPUMetalResourceStateCommandEncoder interface {
 	// Topic: Methods
 
 	GetType() uint64
-	MoveTextureMappingsFromTextureSourceSliceSourceLevelSourceOriginSourceSizeToTextureDestinationSliceDestinationLevelDestinationOrigin(texture objectivec.IObject, slice uint64, level uint64, origin unsafe.Pointer, size unsafe.Pointer, texture2 objectivec.IObject, slice2 uint64, level2 uint64, origin2 unsafe.Pointer)
 	UpdateTextureMappingModeIndirectBufferIndirectBufferOffset(mapping objectivec.IObject, mode uint64, buffer objectivec.IObject, offset uint64)
-	UpdateTextureMappingModeRegionMipLevelSlice(mapping objectivec.IObject, mode uint64, region unsafe.Pointer, level uint64, slice uint64)
 	UpdateTextureMappingsModeRegionsMipLevelsSlicesNumRegions(mappings objectivec.IObject, mode uint64, regions unsafe.Pointer, levels *uint64, slices *uint64, regions2 uint64)
 }
 
@@ -112,14 +106,8 @@ func (i IOGPUMetalResourceStateCommandEncoder) GetType() uint64 {
 	rv := objc.SendIfResponds[uint64](i.ID, objc.Sel("getType"))
 	return rv
 }
-func (i IOGPUMetalResourceStateCommandEncoder) MoveTextureMappingsFromTextureSourceSliceSourceLevelSourceOriginSourceSizeToTextureDestinationSliceDestinationLevelDestinationOrigin(texture objectivec.IObject, slice uint64, level uint64, origin unsafe.Pointer, size unsafe.Pointer, texture2 objectivec.IObject, slice2 uint64, level2 uint64, origin2 unsafe.Pointer) {
-	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("moveTextureMappingsFromTexture:sourceSlice:sourceLevel:sourceOrigin:sourceSize:toTexture:destinationSlice:destinationLevel:destinationOrigin:"), texture, slice, level, origin, size, texture2, slice2, level2, origin2)
-}
 func (i IOGPUMetalResourceStateCommandEncoder) UpdateTextureMappingModeIndirectBufferIndirectBufferOffset(mapping objectivec.IObject, mode uint64, buffer objectivec.IObject, offset uint64) {
 	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("updateTextureMapping:mode:indirectBuffer:indirectBufferOffset:"), mapping, mode, buffer, offset)
-}
-func (i IOGPUMetalResourceStateCommandEncoder) UpdateTextureMappingModeRegionMipLevelSlice(mapping objectivec.IObject, mode uint64, region unsafe.Pointer, level uint64, slice uint64) {
-	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("updateTextureMapping:mode:region:mipLevel:slice:"), mapping, mode, region, level, slice)
 }
 func (i IOGPUMetalResourceStateCommandEncoder) UpdateTextureMappingsModeRegionsMipLevelsSlicesNumRegions(mappings objectivec.IObject, mode uint64, regions unsafe.Pointer, levels *uint64, slices *uint64, regions2 uint64) {
 	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("updateTextureMappings:mode:regions:mipLevels:slices:numRegions:"), mappings, mode, regions, unsafe.Pointer(levels), unsafe.Pointer(slices), regions2)

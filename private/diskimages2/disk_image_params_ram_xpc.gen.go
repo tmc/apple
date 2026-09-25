@@ -133,7 +133,7 @@ func NewDiskImageParamsRAMXPCWithURLError(url foundation.NSURL) (DiskImageParams
 
 func (d DiskImageParamsRAMXPC) InitWithURLError(url foundation.NSURL) (DiskImageParamsRAMXPC, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](d.ID, objc.Sel("initWithURL:error:"), url, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("initWithURL:error:"), url, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return *new(DiskImageParamsRAMXPC), foundation.NSErrorFrom(errorPtr)

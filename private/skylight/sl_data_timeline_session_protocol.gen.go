@@ -12,7 +12,7 @@ type SLDataTimelineSession interface {
 	objectivec.IObject
 
 	// AuditID protocol.
-	AuditID() int
+	AuditID() int32
 
 	// CgID protocol.
 	CgID() uint32
@@ -41,8 +41,8 @@ func SLDataTimelineSessionObjectFromID(id objc.ID) SLDataTimelineSessionObject {
 	}
 }
 
-func (o SLDataTimelineSessionObject) AuditID() int {
-	rv := objc.SendIfResponds[int](o.ID, objc.Sel("auditID"))
+func (o SLDataTimelineSessionObject) AuditID() int32 {
+	rv := objc.SendIfResponds[int32](o.ID, objc.Sel("auditID"))
 	return rv
 }
 func (o SLDataTimelineSessionObject) CgID() uint32 {

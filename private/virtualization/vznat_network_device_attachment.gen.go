@@ -131,5 +131,5 @@ func (v VZNATNetworkDeviceAttachment) InterfaceIsolationEnabled() (bool, error) 
 	return v._interfaceIsolationEnabled(), nil
 }
 func (v VZNATNetworkDeviceAttachment) Set_interfaceIsolationEnabled(value bool) {
-	objc.SendIfResponds[struct{}](v.ID, objc.Sel("set_interfaceIsolationEnabled:"), value)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setInterfaceIsolationEnabled:"), value)
 }

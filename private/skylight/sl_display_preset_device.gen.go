@@ -59,7 +59,6 @@ func (sc SLDisplayPresetDeviceClass) Alloc() SLDisplayPresetDevice {
 //   - [SLDisplayPresetDevice.FactoryDefaultPresetIndex]
 //   - [SLDisplayPresetDevice.FactoryResetWithType]
 //   - [SLDisplayPresetDevice.GetUserAdjustmentPowerLimit]
-//   - [SLDisplayPresetDevice.GetUserAdjustmentRangeWithInput]
 //   - [SLDisplayPresetDevice.InvalidateLiveUserAdjustmentForPreset]
 //   - [SLDisplayPresetDevice.InvalidateUserAdjustment]
 //   - [SLDisplayPresetDevice.InvalidateUserAdjustmentForPreset]
@@ -113,7 +112,6 @@ var _ ISLDisplayPresetDevice = SLDisplayPresetDevice{}
 //   - [ISLDisplayPresetDevice.FactoryDefaultPresetIndex]
 //   - [ISLDisplayPresetDevice.FactoryResetWithType]
 //   - [ISLDisplayPresetDevice.GetUserAdjustmentPowerLimit]
-//   - [ISLDisplayPresetDevice.GetUserAdjustmentRangeWithInput]
 //   - [ISLDisplayPresetDevice.InvalidateLiveUserAdjustmentForPreset]
 //   - [ISLDisplayPresetDevice.InvalidateUserAdjustment]
 //   - [ISLDisplayPresetDevice.InvalidateUserAdjustmentForPreset]
@@ -156,7 +154,6 @@ type ISLDisplayPresetDevice interface {
 	FactoryDefaultPresetIndex() uint32
 	FactoryResetWithType(type_ byte) bool
 	GetUserAdjustmentPowerLimit() float32
-	GetUserAdjustmentRangeWithInput(range_ uint32, input unsafe.Pointer) unsafe.Pointer
 	InvalidateLiveUserAdjustmentForPreset(preset uint32) bool
 	InvalidateUserAdjustment() bool
 	InvalidateUserAdjustmentForPreset(preset uint32) bool
@@ -258,10 +255,6 @@ func (s SLDisplayPresetDevice) FactoryResetWithType(type_ byte) bool {
 }
 func (s SLDisplayPresetDevice) GetUserAdjustmentPowerLimit() float32 {
 	rv := objc.SendIfResponds[float32](s.ID, objc.Sel("getUserAdjustmentPowerLimit"))
-	return rv
-}
-func (s SLDisplayPresetDevice) GetUserAdjustmentRangeWithInput(range_ uint32, input unsafe.Pointer) unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](s.ID, objc.Sel("getUserAdjustmentRange:withInput:"), range_, input)
 	return rv
 }
 func (s SLDisplayPresetDevice) InvalidateLiveUserAdjustmentForPreset(preset uint32) bool {

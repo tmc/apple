@@ -67,11 +67,8 @@ func (sc SLSDisplayControllerClass) Alloc() SLSDisplayController {
 //   - [SLSDisplayController.SetDisplayType]
 //   - [SLSDisplayController.GetLinearBrightnessError]
 //   - [SLSDisplayController.GetNitsError]
-//   - [SLSDisplayController.IsOnline]
 //   - [SLSDisplayController.MaximumLuminance]
 //   - [SLSDisplayController.SetMaximumLuminance]
-//   - [SLSDisplayController.NativeWhitePoint]
-//   - [SLSDisplayController.SetNativeWhitePoint]
 //   - [SLSDisplayController.NotificationQueue]
 //   - [SLSDisplayController.PostNotificationPayload]
 //   - [SLSDisplayController.ProductId]
@@ -113,7 +110,7 @@ func (sc SLSDisplayControllerClass) Alloc() SLSDisplayController {
 //   - [SLSDisplayController.DebugDescription]
 //   - [SLSDisplayController.Description]
 //   - [SLSDisplayController.Hash]
-//   - [SLSDisplayController.Online]
+//   - [SLSDisplayController.IsOnline]
 //   - [SLSDisplayController.SetOnline]
 //   - [SLSDisplayController.Superclass]
 type SLSDisplayController struct {
@@ -151,11 +148,8 @@ var _ ISLSDisplayController = SLSDisplayController{}
 //   - [ISLSDisplayController.SetDisplayType]
 //   - [ISLSDisplayController.GetLinearBrightnessError]
 //   - [ISLSDisplayController.GetNitsError]
-//   - [ISLSDisplayController.IsOnline]
 //   - [ISLSDisplayController.MaximumLuminance]
 //   - [ISLSDisplayController.SetMaximumLuminance]
-//   - [ISLSDisplayController.NativeWhitePoint]
-//   - [ISLSDisplayController.SetNativeWhitePoint]
 //   - [ISLSDisplayController.NotificationQueue]
 //   - [ISLSDisplayController.PostNotificationPayload]
 //   - [ISLSDisplayController.ProductId]
@@ -197,7 +191,7 @@ var _ ISLSDisplayController = SLSDisplayController{}
 //   - [ISLSDisplayController.DebugDescription]
 //   - [ISLSDisplayController.Description]
 //   - [ISLSDisplayController.Hash]
-//   - [ISLSDisplayController.Online]
+//   - [ISLSDisplayController.IsOnline]
 //   - [ISLSDisplayController.SetOnline]
 //   - [ISLSDisplayController.Superclass]
 type ISLSDisplayController interface {
@@ -224,11 +218,8 @@ type ISLSDisplayController interface {
 	SetDisplayType(value uint32)
 	GetLinearBrightnessError() (float32, error)
 	GetNitsError() (float32, error)
-	IsOnline() bool
 	MaximumLuminance() float32
 	SetMaximumLuminance(value float32)
-	NativeWhitePoint() unsafe.Pointer
-	SetNativeWhitePoint(value unsafe.Pointer)
 	NotificationQueue() objectivec.IObject
 	PostNotificationPayload(notification objectivec.IObject, payload objectivec.IObject)
 	ProductId() uint64
@@ -270,7 +261,7 @@ type ISLSDisplayController interface {
 	DebugDescription() string
 	Description() string
 	Hash() uint64
-	Online() bool
+	IsOnline() bool
 	SetOnline(value bool)
 	Superclass() objc.Class
 }
@@ -303,7 +294,7 @@ func NewSLSDisplayControllerWithDisplayIdCapabilitiesClient(id int32, capabiliti
 func (s SLSDisplayController) AbortContrastEnhancerRampError() (float32, error) {
 	var ramp float32
 	var errorPtr objc.ID
-	rv := objc.Send[bool](s.ID, objc.Sel("abortContrastEnhancerRamp:error:"), unsafe.Pointer(&ramp), unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](s.ID, objc.Sel("abortContrastEnhancerRamp:error:"), unsafe.Pointer(&ramp), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return 0.0, foundation.NSErrorFrom(errorPtr)
@@ -315,7 +306,7 @@ func (s SLSDisplayController) AbortContrastEnhancerRampError() (float32, error) 
 }
 func (s SLSDisplayController) AbortWhitePointRampError(ramp unsafe.Pointer) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](s.ID, objc.Sel("abortWhitePointRamp:error:"), ramp, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](s.ID, objc.Sel("abortWhitePointRamp:error:"), ramp, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -341,7 +332,7 @@ func (s SLSDisplayController) DisplayInfo() objectivec.IObject {
 func (s SLSDisplayController) GetLinearBrightnessError() (float32, error) {
 	var brightness float32
 	var errorPtr objc.ID
-	rv := objc.Send[bool](s.ID, objc.Sel("getLinearBrightness:error:"), unsafe.Pointer(&brightness), unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](s.ID, objc.Sel("getLinearBrightness:error:"), unsafe.Pointer(&brightness), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return 0.0, foundation.NSErrorFrom(errorPtr)
@@ -354,7 +345,7 @@ func (s SLSDisplayController) GetLinearBrightnessError() (float32, error) {
 func (s SLSDisplayController) GetNitsError() (float32, error) {
 	var nits float32
 	var errorPtr objc.ID
-	rv := objc.Send[bool](s.ID, objc.Sel("getNits:error:"), unsafe.Pointer(&nits), unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](s.ID, objc.Sel("getNits:error:"), unsafe.Pointer(&nits), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return 0.0, foundation.NSErrorFrom(errorPtr)
@@ -363,10 +354,6 @@ func (s SLSDisplayController) GetNitsError() (float32, error) {
 		return 0.0, errors.New("getNits:error: returned NO with nil NSError")
 	}
 	return nits, nil
-}
-func (s SLSDisplayController) IsOnline() bool {
-	rv := objc.SendIfResponds[bool](s.ID, objc.Sel("isOnline"))
-	return rv
 }
 func (s SLSDisplayController) NotificationQueue() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("notificationQueue"))
@@ -393,7 +380,7 @@ func (s SLSDisplayController) SetContrastEnhancer(enhancer float32) {
 }
 func (s SLSDisplayController) SetContrastEnhancerRampDurationError(enhancer float32, duration float64) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](s.ID, objc.Sel("setContrastEnhancer:rampDuration:error:"), enhancer, duration, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](s.ID, objc.Sel("setContrastEnhancer:rampDuration:error:"), enhancer, duration, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -427,7 +414,7 @@ func (s SLSDisplayController) SetIndicatorBrightnessLimit(limit float32) {
 }
 func (s SLSDisplayController) SetLinearBrightnessError(brightness float32) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](s.ID, objc.Sel("setLinearBrightness:error:"), brightness, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](s.ID, objc.Sel("setLinearBrightness:error:"), brightness, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -461,7 +448,7 @@ func (s SLSDisplayController) SetSleepMessagingTimeout(timeout float64) {
 }
 func (s SLSDisplayController) SetWhitePointRampDurationError(point unsafe.Pointer, duration float64) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](s.ID, objc.Sel("setWhitePoint:rampDuration:error:"), point, duration, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](s.ID, objc.Sel("setWhitePoint:rampDuration:error:"), point, duration, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -541,15 +528,8 @@ func (s SLSDisplayController) MaximumLuminance() float32 {
 func (s SLSDisplayController) SetMaximumLuminance(value float32) {
 	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setMaximumLuminance:"), value)
 }
-func (s SLSDisplayController) NativeWhitePoint() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](s.ID, objc.Sel("nativeWhitePoint"))
-	return rv
-}
-func (s SLSDisplayController) SetNativeWhitePoint(value unsafe.Pointer) {
-	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setNativeWhitePoint:"), value)
-}
-func (s SLSDisplayController) Online() bool {
-	rv := objc.SendIfResponds[bool](s.ID, objc.Sel("online"))
+func (s SLSDisplayController) IsOnline() bool {
+	rv := objc.SendIfResponds[bool](s.ID, objc.Sel("isOnline"))
 	return rv
 }
 func (s SLSDisplayController) SetOnline(value bool) {

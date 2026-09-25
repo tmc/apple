@@ -62,11 +62,7 @@ func (nc NWInterfaceClass) Alloc() NWInterface {
 //   - [NWInterface.SetInternalInterface]
 //   - [NWInterface.Ipv4Broadcast]
 //   - [NWInterface.Ipv4Netmask]
-//   - [NWInterface.IsConstrained]
 //   - [NWInterface.IsDeepEqual]
-//   - [NWInterface.IsExpensive]
-//   - [NWInterface.IsIPv4Routable]
-//   - [NWInterface.IsIPv6Routable]
 //   - [NWInterface.IsShallowEqual]
 //   - [NWInterface.IsUltraConstrained]
 //   - [NWInterface.Mtu]
@@ -80,10 +76,10 @@ func (nc NWInterfaceClass) Alloc() NWInterface {
 //   - [NWInterface.InitWithInterfaceIndex]
 //   - [NWInterface.InitWithInterfaceIndexInterfaceName]
 //   - [NWInterface.InitWithInterfaceName]
-//   - [NWInterface.Constrained]
-//   - [NWInterface.Expensive]
-//   - [NWInterface.Ipv4Routable]
-//   - [NWInterface.Ipv6Routable]
+//   - [NWInterface.IsConstrained]
+//   - [NWInterface.IsExpensive]
+//   - [NWInterface.IsIPv4Routable]
+//   - [NWInterface.IsIPv6Routable]
 type NWInterface struct {
 	objectivec.Object
 }
@@ -117,11 +113,7 @@ var _ INWInterface = NWInterface{}
 //   - [INWInterface.SetInternalInterface]
 //   - [INWInterface.Ipv4Broadcast]
 //   - [INWInterface.Ipv4Netmask]
-//   - [INWInterface.IsConstrained]
 //   - [INWInterface.IsDeepEqual]
-//   - [INWInterface.IsExpensive]
-//   - [INWInterface.IsIPv4Routable]
-//   - [INWInterface.IsIPv6Routable]
 //   - [INWInterface.IsShallowEqual]
 //   - [INWInterface.IsUltraConstrained]
 //   - [INWInterface.Mtu]
@@ -135,10 +127,10 @@ var _ INWInterface = NWInterface{}
 //   - [INWInterface.InitWithInterfaceIndex]
 //   - [INWInterface.InitWithInterfaceIndexInterfaceName]
 //   - [INWInterface.InitWithInterfaceName]
-//   - [INWInterface.Constrained]
-//   - [INWInterface.Expensive]
-//   - [INWInterface.Ipv4Routable]
-//   - [INWInterface.Ipv6Routable]
+//   - [INWInterface.IsConstrained]
+//   - [INWInterface.IsExpensive]
+//   - [INWInterface.IsIPv4Routable]
+//   - [INWInterface.IsIPv6Routable]
 type INWInterface interface {
 	objectivec.IObject
 
@@ -161,11 +153,7 @@ type INWInterface interface {
 	SetInternalInterface(value objectivec.Object)
 	Ipv4Broadcast() objectivec.IObject
 	Ipv4Netmask() objectivec.IObject
-	IsConstrained() bool
 	IsDeepEqual(equal objectivec.IObject) bool
-	IsExpensive() bool
-	IsIPv4Routable() bool
-	IsIPv6Routable() bool
 	IsShallowEqual(equal objectivec.IObject) bool
 	IsUltraConstrained() bool
 	Mtu() int64
@@ -179,10 +167,10 @@ type INWInterface interface {
 	InitWithInterfaceIndex(index uint64) NWInterface
 	InitWithInterfaceIndexInterfaceName(index uint64, name objectivec.IObject) NWInterface
 	InitWithInterfaceName(name objectivec.IObject) NWInterface
-	Constrained() bool
-	Expensive() bool
-	Ipv4Routable() bool
-	Ipv6Routable() bool
+	IsConstrained() bool
+	IsExpensive() bool
+	IsIPv4Routable() bool
+	IsIPv6Routable() bool
 }
 
 // Init initializes the instance.
@@ -265,24 +253,8 @@ func (n NWInterface) Ipv4Netmask() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](n.ID, objc.Sel("ipv4Netmask"))
 	return objectivec.Object{ID: rv}
 }
-func (n NWInterface) IsConstrained() bool {
-	rv := objc.SendIfResponds[bool](n.ID, objc.Sel("isConstrained"))
-	return rv
-}
 func (n NWInterface) IsDeepEqual(equal objectivec.IObject) bool {
 	rv := objc.SendIfResponds[bool](n.ID, objc.Sel("isDeepEqual:"), equal)
-	return rv
-}
-func (n NWInterface) IsExpensive() bool {
-	rv := objc.SendIfResponds[bool](n.ID, objc.Sel("isExpensive"))
-	return rv
-}
-func (n NWInterface) IsIPv4Routable() bool {
-	rv := objc.SendIfResponds[bool](n.ID, objc.Sel("isIPv4Routable"))
-	return rv
-}
-func (n NWInterface) IsIPv6Routable() bool {
-	rv := objc.SendIfResponds[bool](n.ID, objc.Sel("isIPv6Routable"))
 	return rv
 }
 func (n NWInterface) IsShallowEqual(equal objectivec.IObject) bool {
@@ -335,16 +307,16 @@ func (n NWInterface) CInterface() objectivec.Object {
 	rv := objc.SendIfResponds[objc.ID](n.ID, objc.Sel("cInterface"))
 	return objectivec.ObjectFromID(objc.ID(rv))
 }
-func (n NWInterface) Constrained() bool {
-	rv := objc.SendIfResponds[bool](n.ID, objc.Sel("constrained"))
+func (n NWInterface) IsConstrained() bool {
+	rv := objc.SendIfResponds[bool](n.ID, objc.Sel("isConstrained"))
 	return rv
 }
 func (n NWInterface) DelegateInterface() INWInterface {
 	rv := objc.SendIfResponds[objc.ID](n.ID, objc.Sel("delegateInterface"))
 	return NWInterfaceFromID(objc.ID(rv))
 }
-func (n NWInterface) Expensive() bool {
-	rv := objc.SendIfResponds[bool](n.ID, objc.Sel("expensive"))
+func (n NWInterface) IsExpensive() bool {
+	rv := objc.SendIfResponds[bool](n.ID, objc.Sel("isExpensive"))
 	return rv
 }
 func (n NWInterface) Generation() uint64 {
@@ -374,12 +346,12 @@ func (n NWInterface) InternalInterface() objectivec.Object {
 func (n NWInterface) SetInternalInterface(value objectivec.Object) {
 	objc.SendIfResponds[struct{}](n.ID, objc.Sel("setInternalInterface:"), value)
 }
-func (n NWInterface) Ipv4Routable() bool {
-	rv := objc.SendIfResponds[bool](n.ID, objc.Sel("ipv4Routable"))
+func (n NWInterface) IsIPv4Routable() bool {
+	rv := objc.SendIfResponds[bool](n.ID, objc.Sel("isIPv4Routable"))
 	return rv
 }
-func (n NWInterface) Ipv6Routable() bool {
-	rv := objc.SendIfResponds[bool](n.ID, objc.Sel("ipv6Routable"))
+func (n NWInterface) IsIPv6Routable() bool {
+	rv := objc.SendIfResponds[bool](n.ID, objc.Sel("isIPv6Routable"))
 	return rv
 }
 func (n NWInterface) Mtu() int64 {

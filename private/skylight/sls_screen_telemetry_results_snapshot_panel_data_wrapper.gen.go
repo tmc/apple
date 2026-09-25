@@ -48,7 +48,6 @@ func (sc SLSScreenTelemetryResultsSnapshotPanelDataWrapperClass) Alloc() SLSScre
 //   - [SLSScreenTelemetryResultsSnapshotPanelDataWrapper.AvgB]
 //   - [SLSScreenTelemetryResultsSnapshotPanelDataWrapper.AvgG]
 //   - [SLSScreenTelemetryResultsSnapshotPanelDataWrapper.AvgR]
-//   - [SLSScreenTelemetryResultsSnapshotPanelDataWrapper.Data]
 //   - [SLSScreenTelemetryResultsSnapshotPanelDataWrapper.RawData]
 //   - [SLSScreenTelemetryResultsSnapshotPanelDataWrapper.TotalPixelCount]
 //   - [SLSScreenTelemetryResultsSnapshotPanelDataWrapper.InitWithObject]
@@ -71,7 +70,6 @@ var _ ISLSScreenTelemetryResultsSnapshotPanelDataWrapper = SLSScreenTelemetryRes
 //   - [ISLSScreenTelemetryResultsSnapshotPanelDataWrapper.AvgB]
 //   - [ISLSScreenTelemetryResultsSnapshotPanelDataWrapper.AvgG]
 //   - [ISLSScreenTelemetryResultsSnapshotPanelDataWrapper.AvgR]
-//   - [ISLSScreenTelemetryResultsSnapshotPanelDataWrapper.Data]
 //   - [ISLSScreenTelemetryResultsSnapshotPanelDataWrapper.RawData]
 //   - [ISLSScreenTelemetryResultsSnapshotPanelDataWrapper.TotalPixelCount]
 //   - [ISLSScreenTelemetryResultsSnapshotPanelDataWrapper.InitWithObject]
@@ -83,7 +81,6 @@ type ISLSScreenTelemetryResultsSnapshotPanelDataWrapper interface {
 	AvgB() float32
 	AvgG() float32
 	AvgR() float32
-	Data() unsafe.Pointer
 	RawData() unsafe.Pointer
 	TotalPixelCount() float32
 	InitWithObject(object unsafe.Pointer) SLSScreenTelemetryResultsSnapshotPanelDataWrapper
@@ -142,9 +139,4 @@ func (s SLSScreenTelemetryResultsSnapshotPanelDataWrapper) InitWithObject(object
 func (_SLSScreenTelemetryResultsSnapshotPanelDataWrapperClass SLSScreenTelemetryResultsSnapshotPanelDataWrapperClass) WrapperWithObject(object unsafe.Pointer) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_SLSScreenTelemetryResultsSnapshotPanelDataWrapperClass.class), objc.Sel("wrapperWithObject:"), object)
 	return objectivec.Object{ID: rv}
-}
-
-func (s SLSScreenTelemetryResultsSnapshotPanelDataWrapper) Data() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](s.ID, objc.Sel("data"))
-	return rv
 }

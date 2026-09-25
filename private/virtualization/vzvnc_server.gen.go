@@ -50,7 +50,6 @@ func (vc VZVNCServerClass) Alloc() VZVNCServer {
 //   - [VZVNCServer.SetDelegate]
 //   - [VZVNCServer.FramebufferDidUpdateGraphicsOrientation]
 //   - [VZVNCServer.FramebufferDidUpdateColorSpace]
-//   - [VZVNCServer.GetDisplayProtectionOptions]
 //   - [VZVNCServer.GraphicsDisplay]
 //   - [VZVNCServer.SetGraphicsDisplay]
 //   - [VZVNCServer.Port]
@@ -92,7 +91,6 @@ var _ IVZVNCServer = VZVNCServer{}
 //   - [IVZVNCServer.SetDelegate]
 //   - [IVZVNCServer.FramebufferDidUpdateGraphicsOrientation]
 //   - [IVZVNCServer.FramebufferDidUpdateColorSpace]
-//   - [IVZVNCServer.GetDisplayProtectionOptions]
 //   - [IVZVNCServer.GraphicsDisplay]
 //   - [IVZVNCServer.SetGraphicsDisplay]
 //   - [IVZVNCServer.Port]
@@ -123,7 +121,6 @@ type IVZVNCServer interface {
 	SetDelegate(value unsafe.Pointer)
 	FramebufferDidUpdateGraphicsOrientation(framebuffer objectivec.IObject, orientation int64)
 	FramebufferDidUpdateColorSpace(space objectivec.IObject)
-	GetDisplayProtectionOptions() unsafe.Pointer
 	GraphicsDisplay() IVZGraphicsDisplay
 	SetGraphicsDisplay(value IVZGraphicsDisplay)
 	Port() uint16
@@ -207,10 +204,6 @@ func (v VZVNCServer) FramebufferDidUpdateGraphicsOrientation(framebuffer objecti
 }
 func (v VZVNCServer) FramebufferDidUpdateColorSpace(space objectivec.IObject) {
 	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("framebufferDidUpdateColorSpace:"), space)
-}
-func (v VZVNCServer) GetDisplayProtectionOptions() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](v.ID, objc.Sel("getDisplayProtectionOptions"))
-	return rv
 }
 func (v VZVNCServer) Start() {
 	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("start"))

@@ -158,7 +158,7 @@ func (v VZMacKeyboardConfiguration) SoftwareKeyboard() (bool, error) {
 	return v._softwareKeyboard(), nil
 }
 func (v VZMacKeyboardConfiguration) Set_softwareKeyboard(value bool) {
-	objc.SendIfResponds[struct{}](v.ID, objc.Sel("set_softwareKeyboard:"), value)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setSoftwareKeyboard:"), value)
 }
 func (v VZMacKeyboardConfiguration) _supportsGlobeKey() bool {
 	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("_supportsGlobeKey"))
@@ -178,5 +178,5 @@ func (v VZMacKeyboardConfiguration) SupportsGlobeKey() (bool, error) {
 	return v._supportsGlobeKey(), nil
 }
 func (v VZMacKeyboardConfiguration) Set_supportsGlobeKey(value bool) {
-	objc.SendIfResponds[struct{}](v.ID, objc.Sel("set_supportsGlobeKey:"), value)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setSupportsGlobeKey:"), value)
 }

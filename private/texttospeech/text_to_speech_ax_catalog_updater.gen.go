@@ -59,21 +59,8 @@ type ITextToSpeechAXCatalogUpdater interface {
 	objectivec.IObject
 }
 
-// Init initializes the instance.
-func (t TextToSpeechAXCatalogUpdater) Init() TextToSpeechAXCatalogUpdater {
-	rv := objc.SendIfResponds[TextToSpeechAXCatalogUpdater](t.ID, objc.Sel("init"))
-	return rv
-}
-
 // Autorelease adds the receiver to the current autorelease pool.
 func (t TextToSpeechAXCatalogUpdater) Autorelease() TextToSpeechAXCatalogUpdater {
 	rv := objc.SendIfResponds[TextToSpeechAXCatalogUpdater](t.ID, objc.Sel("autorelease"))
-	return rv
-}
-
-// NewTextToSpeechAXCatalogUpdater creates a new TextToSpeechAXCatalogUpdater instance.
-func NewTextToSpeechAXCatalogUpdater() TextToSpeechAXCatalogUpdater {
-	class := getTextToSpeechAXCatalogUpdaterClass()
-	rv := objc.SendIfResponds[TextToSpeechAXCatalogUpdater](objc.ID(class.class), objc.Sel("new"))
 	return rv
 }

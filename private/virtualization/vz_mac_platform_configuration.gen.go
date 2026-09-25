@@ -48,11 +48,6 @@ func (vc VZMacPlatformConfigurationClass) Alloc() VZMacPlatformConfiguration {
 //   - [VZMacPlatformConfiguration.Set_guestEncryptionWrappingKey]
 //   - [VZMacPlatformConfiguration._hostAttributeShareOptions]
 //   - [VZMacPlatformConfiguration.Set_hostAttributeShareOptions]
-//   - [VZMacPlatformConfiguration._isFairPlayEnabled]
-//   - [VZMacPlatformConfiguration._isFakeEncryptionEnabled]
-//   - [VZMacPlatformConfiguration._isProductionModeEnabled]
-//   - [VZMacPlatformConfiguration._isSIODescramblerEnabled]
-//   - [VZMacPlatformConfiguration._isStrongIdentityEnabled]
 //   - [VZMacPlatformConfiguration._remoteServiceDiscoveryConfiguration]
 //   - [VZMacPlatformConfiguration.Set_remoteServiceDiscoveryConfiguration]
 //   - [VZMacPlatformConfiguration._setFairPlayEnabled]
@@ -93,11 +88,6 @@ var _ IVZMacPlatformConfiguration = VZMacPlatformConfiguration{}
 //   - [IVZMacPlatformConfiguration.Set_guestEncryptionWrappingKey]
 //   - [IVZMacPlatformConfiguration._hostAttributeShareOptions]
 //   - [IVZMacPlatformConfiguration.Set_hostAttributeShareOptions]
-//   - [IVZMacPlatformConfiguration._isFairPlayEnabled]
-//   - [IVZMacPlatformConfiguration._isFakeEncryptionEnabled]
-//   - [IVZMacPlatformConfiguration._isProductionModeEnabled]
-//   - [IVZMacPlatformConfiguration._isSIODescramblerEnabled]
-//   - [IVZMacPlatformConfiguration._isStrongIdentityEnabled]
 //   - [IVZMacPlatformConfiguration._remoteServiceDiscoveryConfiguration]
 //   - [IVZMacPlatformConfiguration.Set_remoteServiceDiscoveryConfiguration]
 //   - [IVZMacPlatformConfiguration._setFairPlayEnabled]
@@ -127,11 +117,6 @@ type IVZMacPlatformConfiguration interface {
 	Set_guestEncryptionWrappingKey(value IVZWrappingKey)
 	_hostAttributeShareOptions() uint64
 	Set_hostAttributeShareOptions(value uint64)
-	_isFairPlayEnabled() bool
-	_isFakeEncryptionEnabled() bool
-	_isProductionModeEnabled() bool
-	_isSIODescramblerEnabled() bool
-	_isStrongIdentityEnabled() bool
 	_remoteServiceDiscoveryConfiguration() IVZMacRemoteServiceDiscoveryConfiguration
 	Set_remoteServiceDiscoveryConfiguration(value IVZMacRemoteServiceDiscoveryConfiguration)
 	_setFairPlayEnabled(enabled bool)
@@ -173,96 +158,6 @@ func NewVZMacPlatformConfiguration() VZMacPlatformConfiguration {
 	return rv
 }
 
-func (v VZMacPlatformConfiguration) _isFairPlayEnabled() bool {
-	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("_isFairPlayEnabled"))
-	return rv
-}
-
-// IsFairPlayEnabled is an exported wrapper for the private method _isFairPlayEnabled.
-func (v VZMacPlatformConfiguration) IsFairPlayEnabled() (bool, error) {
-	if !objc.RespondsToSelector(v.ID, objc.Sel("_isFairPlayEnabled")) {
-		err := &objc.UnrecognizedSelectorError{Selector: "_isFairPlayEnabled"}
-		return false, err
-	}
-	return v._isFairPlayEnabled(), nil
-}
-
-// CanIsFairPlayEnabled reports whether the receiver responds to the private selector _isFairPlayEnabled.
-func (v VZMacPlatformConfiguration) CanIsFairPlayEnabled() bool {
-	return objc.RespondsToSelector(v.ID, objc.Sel("_isFairPlayEnabled"))
-}
-func (v VZMacPlatformConfiguration) _isFakeEncryptionEnabled() bool {
-	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("_isFakeEncryptionEnabled"))
-	return rv
-}
-
-// IsFakeEncryptionEnabled is an exported wrapper for the private method _isFakeEncryptionEnabled.
-func (v VZMacPlatformConfiguration) IsFakeEncryptionEnabled() (bool, error) {
-	if !objc.RespondsToSelector(v.ID, objc.Sel("_isFakeEncryptionEnabled")) {
-		err := &objc.UnrecognizedSelectorError{Selector: "_isFakeEncryptionEnabled"}
-		return false, err
-	}
-	return v._isFakeEncryptionEnabled(), nil
-}
-
-// CanIsFakeEncryptionEnabled reports whether the receiver responds to the private selector _isFakeEncryptionEnabled.
-func (v VZMacPlatformConfiguration) CanIsFakeEncryptionEnabled() bool {
-	return objc.RespondsToSelector(v.ID, objc.Sel("_isFakeEncryptionEnabled"))
-}
-func (v VZMacPlatformConfiguration) _isProductionModeEnabled() bool {
-	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("_isProductionModeEnabled"))
-	return rv
-}
-
-// IsProductionModeEnabled is an exported wrapper for the private method _isProductionModeEnabled.
-func (v VZMacPlatformConfiguration) IsProductionModeEnabled() (bool, error) {
-	if !objc.RespondsToSelector(v.ID, objc.Sel("_isProductionModeEnabled")) {
-		err := &objc.UnrecognizedSelectorError{Selector: "_isProductionModeEnabled"}
-		return false, err
-	}
-	return v._isProductionModeEnabled(), nil
-}
-
-// CanIsProductionModeEnabled reports whether the receiver responds to the private selector _isProductionModeEnabled.
-func (v VZMacPlatformConfiguration) CanIsProductionModeEnabled() bool {
-	return objc.RespondsToSelector(v.ID, objc.Sel("_isProductionModeEnabled"))
-}
-func (v VZMacPlatformConfiguration) _isSIODescramblerEnabled() bool {
-	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("_isSIODescramblerEnabled"))
-	return rv
-}
-
-// IsSIODescramblerEnabled is an exported wrapper for the private method _isSIODescramblerEnabled.
-func (v VZMacPlatformConfiguration) IsSIODescramblerEnabled() (bool, error) {
-	if !objc.RespondsToSelector(v.ID, objc.Sel("_isSIODescramblerEnabled")) {
-		err := &objc.UnrecognizedSelectorError{Selector: "_isSIODescramblerEnabled"}
-		return false, err
-	}
-	return v._isSIODescramblerEnabled(), nil
-}
-
-// CanIsSIODescramblerEnabled reports whether the receiver responds to the private selector _isSIODescramblerEnabled.
-func (v VZMacPlatformConfiguration) CanIsSIODescramblerEnabled() bool {
-	return objc.RespondsToSelector(v.ID, objc.Sel("_isSIODescramblerEnabled"))
-}
-func (v VZMacPlatformConfiguration) _isStrongIdentityEnabled() bool {
-	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("_isStrongIdentityEnabled"))
-	return rv
-}
-
-// IsStrongIdentityEnabled is an exported wrapper for the private method _isStrongIdentityEnabled.
-func (v VZMacPlatformConfiguration) IsStrongIdentityEnabled() (bool, error) {
-	if !objc.RespondsToSelector(v.ID, objc.Sel("_isStrongIdentityEnabled")) {
-		err := &objc.UnrecognizedSelectorError{Selector: "_isStrongIdentityEnabled"}
-		return false, err
-	}
-	return v._isStrongIdentityEnabled(), nil
-}
-
-// CanIsStrongIdentityEnabled reports whether the receiver responds to the private selector _isStrongIdentityEnabled.
-func (v VZMacPlatformConfiguration) CanIsStrongIdentityEnabled() bool {
-	return objc.RespondsToSelector(v.ID, objc.Sel("_isStrongIdentityEnabled"))
-}
 func (v VZMacPlatformConfiguration) _setFairPlayEnabled(enabled bool) {
 	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_setFairPlayEnabled:"), enabled)
 }
@@ -409,44 +304,44 @@ func (v VZMacPlatformConfiguration) CanSetStrongIdentityEnabled() bool {
 }
 
 func (v VZMacPlatformConfiguration) _fairPlayEnabled() bool {
-	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("_fairPlayEnabled"))
+	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("_isFairPlayEnabled"))
 	return rv
 }
 
-// CanFairPlayEnabled reports whether the receiver responds to the private selector _fairPlayEnabled.
+// CanFairPlayEnabled reports whether the receiver responds to the private selector _isFairPlayEnabled.
 func (v VZMacPlatformConfiguration) CanFairPlayEnabled() bool {
-	return objc.RespondsToSelector(v.ID, objc.Sel("_fairPlayEnabled"))
+	return objc.RespondsToSelector(v.ID, objc.Sel("_isFairPlayEnabled"))
 }
 
 // FairPlayEnabled is an exported wrapper for the private property _fairPlayEnabled.
 func (v VZMacPlatformConfiguration) FairPlayEnabled() (bool, error) {
-	if !objc.RespondsToSelector(v.ID, objc.Sel("_fairPlayEnabled")) {
-		return false, &objc.UnrecognizedSelectorError{Selector: "_fairPlayEnabled"}
+	if !objc.RespondsToSelector(v.ID, objc.Sel("_isFairPlayEnabled")) {
+		return false, &objc.UnrecognizedSelectorError{Selector: "_isFairPlayEnabled"}
 	}
 	return v._fairPlayEnabled(), nil
 }
 func (v VZMacPlatformConfiguration) Set_fairPlayEnabled(value bool) {
-	objc.SendIfResponds[struct{}](v.ID, objc.Sel("set_fairPlayEnabled:"), value)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setFairPlayEnabled:"), value)
 }
 func (v VZMacPlatformConfiguration) _fakeEncryptionEnabled() bool {
-	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("_fakeEncryptionEnabled"))
+	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("_isFakeEncryptionEnabled"))
 	return rv
 }
 
-// CanFakeEncryptionEnabled reports whether the receiver responds to the private selector _fakeEncryptionEnabled.
+// CanFakeEncryptionEnabled reports whether the receiver responds to the private selector _isFakeEncryptionEnabled.
 func (v VZMacPlatformConfiguration) CanFakeEncryptionEnabled() bool {
-	return objc.RespondsToSelector(v.ID, objc.Sel("_fakeEncryptionEnabled"))
+	return objc.RespondsToSelector(v.ID, objc.Sel("_isFakeEncryptionEnabled"))
 }
 
 // FakeEncryptionEnabled is an exported wrapper for the private property _fakeEncryptionEnabled.
 func (v VZMacPlatformConfiguration) FakeEncryptionEnabled() (bool, error) {
-	if !objc.RespondsToSelector(v.ID, objc.Sel("_fakeEncryptionEnabled")) {
-		return false, &objc.UnrecognizedSelectorError{Selector: "_fakeEncryptionEnabled"}
+	if !objc.RespondsToSelector(v.ID, objc.Sel("_isFakeEncryptionEnabled")) {
+		return false, &objc.UnrecognizedSelectorError{Selector: "_isFakeEncryptionEnabled"}
 	}
 	return v._fakeEncryptionEnabled(), nil
 }
 func (v VZMacPlatformConfiguration) Set_fakeEncryptionEnabled(value bool) {
-	objc.SendIfResponds[struct{}](v.ID, objc.Sel("set_fakeEncryptionEnabled:"), value)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setFakeEncryptionEnabled:"), value)
 }
 func (v VZMacPlatformConfiguration) _guestEncryptionWrappingKey() IVZWrappingKey {
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_guestEncryptionWrappingKey"))
@@ -466,7 +361,7 @@ func (v VZMacPlatformConfiguration) GuestEncryptionWrappingKey() (IVZWrappingKey
 	return v._guestEncryptionWrappingKey(), nil
 }
 func (v VZMacPlatformConfiguration) Set_guestEncryptionWrappingKey(value IVZWrappingKey) {
-	objc.SendIfResponds[struct{}](v.ID, objc.Sel("set_guestEncryptionWrappingKey:"), value)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setGuestEncryptionWrappingKey:"), value)
 }
 func (v VZMacPlatformConfiguration) _hostAttributeShareOptions() uint64 {
 	rv := objc.SendIfResponds[uint64](v.ID, objc.Sel("_hostAttributeShareOptions"))
@@ -486,27 +381,27 @@ func (v VZMacPlatformConfiguration) HostAttributeShareOptions() (uint64, error) 
 	return v._hostAttributeShareOptions(), nil
 }
 func (v VZMacPlatformConfiguration) Set_hostAttributeShareOptions(value uint64) {
-	objc.SendIfResponds[struct{}](v.ID, objc.Sel("set_hostAttributeShareOptions:"), value)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setHostAttributeShareOptions:"), value)
 }
 func (v VZMacPlatformConfiguration) _productionModeEnabled() bool {
-	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("_productionModeEnabled"))
+	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("_isProductionModeEnabled"))
 	return rv
 }
 
-// CanProductionModeEnabled reports whether the receiver responds to the private selector _productionModeEnabled.
+// CanProductionModeEnabled reports whether the receiver responds to the private selector _isProductionModeEnabled.
 func (v VZMacPlatformConfiguration) CanProductionModeEnabled() bool {
-	return objc.RespondsToSelector(v.ID, objc.Sel("_productionModeEnabled"))
+	return objc.RespondsToSelector(v.ID, objc.Sel("_isProductionModeEnabled"))
 }
 
 // ProductionModeEnabled is an exported wrapper for the private property _productionModeEnabled.
 func (v VZMacPlatformConfiguration) ProductionModeEnabled() (bool, error) {
-	if !objc.RespondsToSelector(v.ID, objc.Sel("_productionModeEnabled")) {
-		return false, &objc.UnrecognizedSelectorError{Selector: "_productionModeEnabled"}
+	if !objc.RespondsToSelector(v.ID, objc.Sel("_isProductionModeEnabled")) {
+		return false, &objc.UnrecognizedSelectorError{Selector: "_isProductionModeEnabled"}
 	}
 	return v._productionModeEnabled(), nil
 }
 func (v VZMacPlatformConfiguration) Set_productionModeEnabled(value bool) {
-	objc.SendIfResponds[struct{}](v.ID, objc.Sel("set_productionModeEnabled:"), value)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setProductionModeEnabled:"), value)
 }
 func (v VZMacPlatformConfiguration) _remoteServiceDiscoveryConfiguration() IVZMacRemoteServiceDiscoveryConfiguration {
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_remoteServiceDiscoveryConfiguration"))
@@ -526,45 +421,59 @@ func (v VZMacPlatformConfiguration) RemoteServiceDiscoveryConfiguration() (IVZMa
 	return v._remoteServiceDiscoveryConfiguration(), nil
 }
 func (v VZMacPlatformConfiguration) Set_remoteServiceDiscoveryConfiguration(value IVZMacRemoteServiceDiscoveryConfiguration) {
-	objc.SendIfResponds[struct{}](v.ID, objc.Sel("set_remoteServiceDiscoveryConfiguration:"), value)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setRemoteServiceDiscoveryConfiguration:"), value)
 }
 func (v VZMacPlatformConfiguration) _sioDescramblerEnabled() bool {
-	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("_sioDescramblerEnabled"))
+	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("_isSIODescramblerEnabled"))
 	return rv
 }
 
-// CanSioDescramblerEnabled reports whether the receiver responds to the private selector _sioDescramblerEnabled.
+// CanSioDescramblerEnabled reports whether the receiver responds to the private selector _isSIODescramblerEnabled.
 func (v VZMacPlatformConfiguration) CanSioDescramblerEnabled() bool {
-	return objc.RespondsToSelector(v.ID, objc.Sel("_sioDescramblerEnabled"))
+	return objc.RespondsToSelector(v.ID, objc.Sel("_isSIODescramblerEnabled"))
 }
 
 // SioDescramblerEnabled is an exported wrapper for the private property _sioDescramblerEnabled.
 func (v VZMacPlatformConfiguration) SioDescramblerEnabled() (bool, error) {
-	if !objc.RespondsToSelector(v.ID, objc.Sel("_sioDescramblerEnabled")) {
-		return false, &objc.UnrecognizedSelectorError{Selector: "_sioDescramblerEnabled"}
+	if !objc.RespondsToSelector(v.ID, objc.Sel("_isSIODescramblerEnabled")) {
+		return false, &objc.UnrecognizedSelectorError{Selector: "_isSIODescramblerEnabled"}
 	}
 	return v._sioDescramblerEnabled(), nil
 }
 func (v VZMacPlatformConfiguration) Set_sioDescramblerEnabled(value bool) {
-	objc.SendIfResponds[struct{}](v.ID, objc.Sel("set_sioDescramblerEnabled:"), value)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setSIODescramblerEnabled:"), value)
+}
+
+// CanSetSioDescramblerEnabled reports whether the receiver responds to the private selector _setSIODescramblerEnabled:.
+func (v VZMacPlatformConfiguration) CanSetSioDescramblerEnabled() bool {
+	return objc.RespondsToSelector(v.ID, objc.Sel("_setSIODescramblerEnabled:"))
+}
+
+// SetSioDescramblerEnabled is an exported wrapper for the private property setter Set_sioDescramblerEnabled.
+func (v VZMacPlatformConfiguration) SetSioDescramblerEnabled(value bool) error {
+	if !objc.RespondsToSelector(v.ID, objc.Sel("_setSIODescramblerEnabled:")) {
+		return &objc.UnrecognizedSelectorError{Selector: "_setSIODescramblerEnabled:"}
+	}
+	v.Set_sioDescramblerEnabled(value)
+	return nil
 }
 func (v VZMacPlatformConfiguration) _strongIdentityEnabled() bool {
-	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("_strongIdentityEnabled"))
+	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("_isStrongIdentityEnabled"))
 	return rv
 }
 
-// CanStrongIdentityEnabled reports whether the receiver responds to the private selector _strongIdentityEnabled.
+// CanStrongIdentityEnabled reports whether the receiver responds to the private selector _isStrongIdentityEnabled.
 func (v VZMacPlatformConfiguration) CanStrongIdentityEnabled() bool {
-	return objc.RespondsToSelector(v.ID, objc.Sel("_strongIdentityEnabled"))
+	return objc.RespondsToSelector(v.ID, objc.Sel("_isStrongIdentityEnabled"))
 }
 
 // StrongIdentityEnabled is an exported wrapper for the private property _strongIdentityEnabled.
 func (v VZMacPlatformConfiguration) StrongIdentityEnabled() (bool, error) {
-	if !objc.RespondsToSelector(v.ID, objc.Sel("_strongIdentityEnabled")) {
-		return false, &objc.UnrecognizedSelectorError{Selector: "_strongIdentityEnabled"}
+	if !objc.RespondsToSelector(v.ID, objc.Sel("_isStrongIdentityEnabled")) {
+		return false, &objc.UnrecognizedSelectorError{Selector: "_isStrongIdentityEnabled"}
 	}
 	return v._strongIdentityEnabled(), nil
 }
 func (v VZMacPlatformConfiguration) Set_strongIdentityEnabled(value bool) {
-	objc.SendIfResponds[struct{}](v.ID, objc.Sel("set_strongIdentityEnabled:"), value)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setStrongIdentityEnabled:"), value)
 }

@@ -49,7 +49,7 @@ func (ac AVAudioIONodeClass) Alloc() AVAudioIONode {
 //   - [AVAudioIONode.IsInManualRenderingMode]
 //   - [AVAudioIONode.ManualRenderingMode]
 //   - [AVAudioIONode.InitWithIOUnitIsInput]
-//   - [AVAudioIONode.VoiceProcessingEnabled]
+//   - [AVAudioIONode.IsVoiceProcessingEnabled]
 type AVAudioIONode struct {
 	AVAudioNode
 }
@@ -71,7 +71,7 @@ var _ IAVAudioIONode = AVAudioIONode{}
 //   - [IAVAudioIONode.IsInManualRenderingMode]
 //   - [IAVAudioIONode.ManualRenderingMode]
 //   - [IAVAudioIONode.InitWithIOUnitIsInput]
-//   - [IAVAudioIONode.VoiceProcessingEnabled]
+//   - [IAVAudioIONode.IsVoiceProcessingEnabled]
 type IAVAudioIONode interface {
 	IAVAudioNode
 
@@ -82,7 +82,7 @@ type IAVAudioIONode interface {
 	IsInManualRenderingMode() bool
 	ManualRenderingMode() int64
 	InitWithIOUnitIsInput(iOUnit unsafe.Pointer, input bool) AVAudioIONode
-	VoiceProcessingEnabled() bool
+	IsVoiceProcessingEnabled() bool
 }
 
 // Init initializes the instance.
@@ -137,7 +137,7 @@ func (a AVAudioIONode) InitWithIOUnitIsInput(iOUnit unsafe.Pointer, input bool) 
 	return rv
 }
 
-func (a AVAudioIONode) VoiceProcessingEnabled() bool {
-	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("voiceProcessingEnabled"))
+func (a AVAudioIONode) IsVoiceProcessingEnabled() bool {
+	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("isVoiceProcessingEnabled"))
 	return rv
 }

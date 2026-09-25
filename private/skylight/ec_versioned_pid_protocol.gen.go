@@ -12,7 +12,7 @@ type ECVersionedPID interface {
 	objectivec.IObject
 
 	// Pid protocol.
-	Pid() int
+	Pid() int32
 
 	// Version protocol.
 	Version() uint32
@@ -35,8 +35,8 @@ func ECVersionedPIDObjectFromID(id objc.ID) ECVersionedPIDObject {
 	}
 }
 
-func (o ECVersionedPIDObject) Pid() int {
-	rv := objc.SendIfResponds[int](o.ID, objc.Sel("pid"))
+func (o ECVersionedPIDObject) Pid() int32 {
+	rv := objc.SendIfResponds[int32](o.ID, objc.Sel("pid"))
 	return rv
 }
 func (o ECVersionedPIDObject) Version() uint32 {

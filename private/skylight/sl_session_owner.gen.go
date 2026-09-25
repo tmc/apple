@@ -48,14 +48,13 @@ func (sc SLSessionOwnerClass) Alloc() SLSessionOwner {
 //   - [SLSessionOwner.AuditSessionID]
 //   - [SLSessionOwner.SetAuditSessionID]
 //   - [SLSessionOwner.CreateXPCSerializationAndInvalidate]
-//   - [SLSessionOwner.IsValid]
 //   - [SLSessionOwner.Port]
 //   - [SLSessionOwner.SetPort]
 //   - [SLSessionOwner.SessionID]
 //   - [SLSessionOwner.SetSessionID]
 //   - [SLSessionOwner.InitWithPortAuditSessionIDCgSessionID]
 //   - [SLSessionOwner.InitWithXPCSerialization]
-//   - [SLSessionOwner.Valid]
+//   - [SLSessionOwner.IsValid]
 type SLSessionOwner struct {
 	objectivec.Object
 }
@@ -75,14 +74,13 @@ var _ ISLSessionOwner = SLSessionOwner{}
 //   - [ISLSessionOwner.AuditSessionID]
 //   - [ISLSessionOwner.SetAuditSessionID]
 //   - [ISLSessionOwner.CreateXPCSerializationAndInvalidate]
-//   - [ISLSessionOwner.IsValid]
 //   - [ISLSessionOwner.Port]
 //   - [ISLSessionOwner.SetPort]
 //   - [ISLSessionOwner.SessionID]
 //   - [ISLSessionOwner.SetSessionID]
 //   - [ISLSessionOwner.InitWithPortAuditSessionIDCgSessionID]
 //   - [ISLSessionOwner.InitWithXPCSerialization]
-//   - [ISLSessionOwner.Valid]
+//   - [ISLSessionOwner.IsValid]
 type ISLSessionOwner interface {
 	objectivec.IObject
 
@@ -91,14 +89,13 @@ type ISLSessionOwner interface {
 	AuditSessionID() foundation.NSNumber
 	SetAuditSessionID(value foundation.NSNumber)
 	CreateXPCSerializationAndInvalidate() objectivec.IObject
-	IsValid() bool
 	Port() uint32
 	SetPort(value uint32)
 	SessionID() foundation.NSNumber
 	SetSessionID(value foundation.NSNumber)
 	InitWithPortAuditSessionIDCgSessionID(port uint32, id int32, id2 uint32) SLSessionOwner
 	InitWithXPCSerialization(xPCSerialization objectivec.IObject) SLSessionOwner
-	Valid() bool
+	IsValid() bool
 }
 
 // Init initializes the instance.
@@ -135,10 +132,6 @@ func NewSLSessionOwnerWithXPCSerialization(xPCSerialization objectivec.IObject) 
 func (s SLSessionOwner) CreateXPCSerializationAndInvalidate() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("createXPCSerializationAndInvalidate"))
 	return objectivec.Object{ID: rv}
-}
-func (s SLSessionOwner) IsValid() bool {
-	rv := objc.SendIfResponds[bool](s.ID, objc.Sel("isValid"))
-	return rv
 }
 func (s SLSessionOwner) InitWithPortAuditSessionIDCgSessionID(port uint32, id int32, id2 uint32) SLSessionOwner {
 	rv := objc.SendIfResponds[SLSessionOwner](s.ID, objc.Sel("initWithPort:auditSessionID:cgSessionID:"), port, id, id2)
@@ -191,7 +184,7 @@ func (s SLSessionOwner) SessionID() foundation.NSNumber {
 func (s SLSessionOwner) SetSessionID(value foundation.NSNumber) {
 	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setSessionID:"), value)
 }
-func (s SLSessionOwner) Valid() bool {
-	rv := objc.SendIfResponds[bool](s.ID, objc.Sel("valid"))
+func (s SLSessionOwner) IsValid() bool {
+	rv := objc.SendIfResponds[bool](s.ID, objc.Sel("isValid"))
 	return rv
 }

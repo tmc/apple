@@ -53,8 +53,6 @@ func (ac AVAudioApplicationClass) Alloc() AVAudioApplication {
 //   - [AVAudioApplication.PrivateCallInputMuteHandlerBlockInputMutedIsTopDownMuteContext]
 //   - [AVAudioApplication.PrivateCreateAudioApplicationInServer]
 //   - [AVAudioApplication.PrivateEnableSystemMute]
-//   - [AVAudioApplication.PrivateGetAppProperty]
-//   - [AVAudioApplication.PrivateGetMXProperty]
 //   - [AVAudioApplication.PrivateHandlePing]
 //   - [AVAudioApplication.PrivateOptInToStemClickMuting]
 //   - [AVAudioApplication.PrivateRecreateAudioApplicationInServer]
@@ -70,11 +68,9 @@ func (ac AVAudioApplicationClass) Alloc() AVAudioApplication {
 //   - [AVAudioApplication.SessionIDs]
 //   - [AVAudioApplication.SetInputMutedContextError]
 //   - [AVAudioApplication.StemClickMutingEnabled]
-//   - [AVAudioApplication.InitDelegateForProcessProcessAttribution]
 //   - [AVAudioApplication.InitPrivate]
-//   - [AVAudioApplication.InitProxyForProcess]
 //   - [AVAudioApplication.InitWithSpecification]
-//   - [AVAudioApplication.InputMuted]
+//   - [AVAudioApplication.IsInputMuted]
 type AVAudioApplication struct {
 	objectivec.Object
 }
@@ -96,8 +92,6 @@ var _ IAVAudioApplication = AVAudioApplication{}
 //   - [IAVAudioApplication.PrivateCallInputMuteHandlerBlockInputMutedIsTopDownMuteContext]
 //   - [IAVAudioApplication.PrivateCreateAudioApplicationInServer]
 //   - [IAVAudioApplication.PrivateEnableSystemMute]
-//   - [IAVAudioApplication.PrivateGetAppProperty]
-//   - [IAVAudioApplication.PrivateGetMXProperty]
 //   - [IAVAudioApplication.PrivateHandlePing]
 //   - [IAVAudioApplication.PrivateOptInToStemClickMuting]
 //   - [IAVAudioApplication.PrivateRecreateAudioApplicationInServer]
@@ -113,11 +107,9 @@ var _ IAVAudioApplication = AVAudioApplication{}
 //   - [IAVAudioApplication.SessionIDs]
 //   - [IAVAudioApplication.SetInputMutedContextError]
 //   - [IAVAudioApplication.StemClickMutingEnabled]
-//   - [IAVAudioApplication.InitDelegateForProcessProcessAttribution]
 //   - [IAVAudioApplication.InitPrivate]
-//   - [IAVAudioApplication.InitProxyForProcess]
 //   - [IAVAudioApplication.InitWithSpecification]
-//   - [IAVAudioApplication.InputMuted]
+//   - [IAVAudioApplication.IsInputMuted]
 type IAVAudioApplication interface {
 	objectivec.IObject
 
@@ -128,8 +120,6 @@ type IAVAudioApplication interface {
 	PrivateCallInputMuteHandlerBlockInputMutedIsTopDownMuteContext(block VoidHandler, muted bool, mute bool, context objectivec.IObject) objectivec.IObject
 	PrivateCreateAudioApplicationInServer(server objectivec.IObject) bool
 	PrivateEnableSystemMute(mute bool)
-	PrivateGetAppProperty(property objectivec.IObject) unsafe.Pointer
-	PrivateGetMXProperty(mXProperty objectivec.IObject) unsafe.Pointer
 	PrivateHandlePing()
 	PrivateOptInToStemClickMuting()
 	PrivateRecreateAudioApplicationInServer() bool
@@ -145,11 +135,9 @@ type IAVAudioApplication interface {
 	SessionIDs() objectivec.IObject
 	SetInputMutedContextError(muted bool, context objectivec.IObject) (bool, error)
 	StemClickMutingEnabled() bool
-	InitDelegateForProcessProcessAttribution(process unsafe.Pointer, attribution objectivec.IObject) AVAudioApplication
 	InitPrivate(private objectivec.IObject) AVAudioApplication
-	InitProxyForProcess(process unsafe.Pointer) AVAudioApplication
 	InitWithSpecification(specification objectivec.IObject) AVAudioApplication
-	InputMuted() bool
+	IsInputMuted() bool
 }
 
 // Init initializes the instance.
@@ -171,21 +159,9 @@ func NewAVAudioApplication() AVAudioApplication {
 	return rv
 }
 
-func NewAVAudioApplicationDelegateForProcessProcessAttribution(process unsafe.Pointer, attribution objectivec.IObject) AVAudioApplication {
-	instance := getAVAudioApplicationClass().Alloc()
-	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initDelegateForProcess:processAttribution:"), process, attribution)
-	return AVAudioApplicationFromID(rv)
-}
-
 func NewAVAudioApplicationPrivate(private objectivec.IObject) AVAudioApplication {
 	instance := getAVAudioApplicationClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initPrivate:"), private)
-	return AVAudioApplicationFromID(rv)
-}
-
-func NewAVAudioApplicationProxyForProcess(process unsafe.Pointer) AVAudioApplication {
-	instance := getAVAudioApplicationClass().Alloc()
-	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initProxyForProcess:"), process)
 	return AVAudioApplicationFromID(rv)
 }
 
@@ -210,14 +186,6 @@ func (a AVAudioApplication) PrivateCreateAudioApplicationInServer(server objecti
 func (a AVAudioApplication) PrivateEnableSystemMute(mute bool) {
 	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("privateEnableSystemMute:"), mute)
 }
-func (a AVAudioApplication) PrivateGetAppProperty(property objectivec.IObject) unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](a.ID, objc.Sel("privateGetAppProperty:"), property)
-	return rv
-}
-func (a AVAudioApplication) PrivateGetMXProperty(mXProperty objectivec.IObject) unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](a.ID, objc.Sel("privateGetMXProperty:"), mXProperty)
-	return rv
-}
 func (a AVAudioApplication) PrivateHandlePing() {
 	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("privateHandlePing"))
 }
@@ -239,7 +207,7 @@ func (a AVAudioApplication) PrivateSetAppPropertyValueGuard(property objectivec.
 func (a AVAudioApplication) PrivateSetInputMuteStateChangeHandlerError(handler func()) (bool, error) {
 	_block0, _ := NewVoidBlock(handler)
 	var errorPtr objc.ID
-	rv := objc.Send[bool](a.ID, objc.Sel("privateSetInputMuteStateChangeHandler:error:"), _block0, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("privateSetInputMuteStateChangeHandler:error:"), _block0, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -252,7 +220,7 @@ func (a AVAudioApplication) PrivateSetInputMuteStateChangeHandlerError(handler f
 }
 func (a AVAudioApplication) PrivateSetInputMutedContextError(muted bool, context objectivec.IObject) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](a.ID, objc.Sel("privateSetInputMuted:context:error:"), muted, context, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("privateSetInputMuted:context:error:"), muted, context, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -265,7 +233,7 @@ func (a AVAudioApplication) PrivateSetInputMutedContextError(muted bool, context
 }
 func (a AVAudioApplication) PrivateSetInputMutedPrimaryOrDelegateContextError(delegate bool, context objectivec.IObject) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](a.ID, objc.Sel("privateSetInputMutedPrimaryOrDelegate:context:error:"), delegate, context, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("privateSetInputMutedPrimaryOrDelegate:context:error:"), delegate, context, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -278,7 +246,7 @@ func (a AVAudioApplication) PrivateSetInputMutedPrimaryOrDelegateContextError(de
 }
 func (a AVAudioApplication) PrivateSetInputMutedProxyError(proxy bool) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](a.ID, objc.Sel("privateSetInputMutedProxy:error:"), proxy, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("privateSetInputMutedProxy:error:"), proxy, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -307,7 +275,7 @@ func (a AVAudioApplication) SessionIDs() objectivec.IObject {
 }
 func (a AVAudioApplication) SetInputMutedContextError(muted bool, context objectivec.IObject) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](a.ID, objc.Sel("setInputMuted:context:error:"), muted, context, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("setInputMuted:context:error:"), muted, context, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -322,16 +290,8 @@ func (a AVAudioApplication) StemClickMutingEnabled() bool {
 	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("stemClickMutingEnabled"))
 	return rv
 }
-func (a AVAudioApplication) InitDelegateForProcessProcessAttribution(process unsafe.Pointer, attribution objectivec.IObject) AVAudioApplication {
-	rv := objc.SendIfResponds[AVAudioApplication](a.ID, objc.Sel("initDelegateForProcess:processAttribution:"), process, attribution)
-	return rv
-}
 func (a AVAudioApplication) InitPrivate(private objectivec.IObject) AVAudioApplication {
 	rv := objc.SendIfResponds[AVAudioApplication](a.ID, objc.Sel("initPrivate:"), private)
-	return rv
-}
-func (a AVAudioApplication) InitProxyForProcess(process unsafe.Pointer) AVAudioApplication {
-	rv := objc.SendIfResponds[AVAudioApplication](a.ID, objc.Sel("initProxyForProcess:"), process)
 	return rv
 }
 func (a AVAudioApplication) InitWithSpecification(specification objectivec.IObject) AVAudioApplication {
@@ -341,7 +301,7 @@ func (a AVAudioApplication) InitWithSpecification(specification objectivec.IObje
 
 func (_AVAudioApplicationClass AVAudioApplicationClass) AllowAppToInitiatePlaybackTemporarilyError(temporarily objectivec.IObject) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](objc.ID(_AVAudioApplicationClass.class), objc.Sel("allowAppToInitiatePlaybackTemporarily:error:"), temporarily, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](objc.ID(_AVAudioApplicationClass.class), objc.Sel("allowAppToInitiatePlaybackTemporarily:error:"), temporarily, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -363,7 +323,7 @@ func (_AVAudioApplicationClass AVAudioApplicationClass) CurrentRouteSupportsEnha
 func (_AVAudioApplicationClass AVAudioApplicationClass) GetEnhanceDialogueLevelError() (int64, error) {
 	var level int64
 	var errorPtr objc.ID
-	rv := objc.Send[bool](objc.ID(_AVAudioApplicationClass.class), objc.Sel("getEnhanceDialogueLevel:error:"), unsafe.Pointer(&level), unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](objc.ID(_AVAudioApplicationClass.class), objc.Sel("getEnhanceDialogueLevel:error:"), unsafe.Pointer(&level), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return 0, foundation.NSErrorFrom(errorPtr)
@@ -383,7 +343,7 @@ func (_AVAudioApplicationClass AVAudioApplicationClass) MuteRunningInputs(inputs
 }
 func (_AVAudioApplicationClass AVAudioApplicationClass) SetEnhanceDialogueLevelError(level int64) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](objc.ID(_AVAudioApplicationClass.class), objc.Sel("setEnhanceDialogueLevel:error:"), level, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](objc.ID(_AVAudioApplicationClass.class), objc.Sel("setEnhanceDialogueLevel:error:"), level, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -396,7 +356,7 @@ func (_AVAudioApplicationClass AVAudioApplicationClass) SetEnhanceDialogueLevelE
 }
 func (_AVAudioApplicationClass AVAudioApplicationClass) SetEnhanceDialoguePreferenceError(preference int64) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](objc.ID(_AVAudioApplicationClass.class), objc.Sel("setEnhanceDialoguePreference:error:"), preference, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](objc.ID(_AVAudioApplicationClass.class), objc.Sel("setEnhanceDialoguePreference:error:"), preference, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -420,8 +380,8 @@ func (a AVAudioApplication) ClientID() uint32 {
 	rv := objc.SendIfResponds[uint32](a.ID, objc.Sel("clientID"))
 	return rv
 }
-func (a AVAudioApplication) InputMuted() bool {
-	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("inputMuted"))
+func (a AVAudioApplication) IsInputMuted() bool {
+	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("isInputMuted"))
 	return rv
 }
 

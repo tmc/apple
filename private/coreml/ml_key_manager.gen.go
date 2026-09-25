@@ -82,7 +82,7 @@ func NewMLKeyManager() MLKeyManager {
 
 func (_MLKeyManagerClass MLKeyManagerClass) CreatePersistentKeyBlobForKeyIDUsesCodeSigningIdentityForEncryptionError(id objectivec.IObject, encryption bool) (objectivec.IObject, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](objc.ID(_MLKeyManagerClass.class), objc.Sel("createPersistentKeyBlobForKeyID:usesCodeSigningIdentityForEncryption:error:"), id, encryption, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](objc.ID(_MLKeyManagerClass.class), objc.Sel("createPersistentKeyBlobForKeyID:usesCodeSigningIdentityForEncryption:error:"), id, encryption, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
@@ -92,7 +92,7 @@ func (_MLKeyManagerClass MLKeyManagerClass) CreatePersistentKeyBlobForKeyIDUsesC
 }
 func (_MLKeyManagerClass MLKeyManagerClass) DecryptSessionForModelAtURLError(url foundation.NSURL) (objectivec.IObject, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](objc.ID(_MLKeyManagerClass.class), objc.Sel("decryptSessionForModelAtURL:error:"), url, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](objc.ID(_MLKeyManagerClass.class), objc.Sel("decryptSessionForModelAtURL:error:"), url, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
@@ -102,7 +102,7 @@ func (_MLKeyManagerClass MLKeyManagerClass) DecryptSessionForModelAtURLError(url
 }
 func (_MLKeyManagerClass MLKeyManagerClass) ExtractKeyIdentifierFromModelAtURLUsesCodeSigningIdentityForEncryptionError(url foundation.NSURL, encryption *bool) (objectivec.IObject, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](objc.ID(_MLKeyManagerClass.class), objc.Sel("extractKeyIdentifierFromModelAtURL:usesCodeSigningIdentityForEncryption:error:"), url, encryption, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](objc.ID(_MLKeyManagerClass.class), objc.Sel("extractKeyIdentifierFromModelAtURL:usesCodeSigningIdentityForEncryption:error:"), url, encryption, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
@@ -116,7 +116,7 @@ func (_MLKeyManagerClass MLKeyManagerClass) IsModelEncrypted(encrypted objective
 }
 func (_MLKeyManagerClass MLKeyManagerClass) LoadDecryptionKeyForModelAtURLRetUsesCodeSigningIdentityForEncryptionError(url foundation.NSURL, encryption *bool) (objectivec.IObject, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](objc.ID(_MLKeyManagerClass.class), objc.Sel("loadDecryptionKeyForModelAtURL:retUsesCodeSigningIdentityForEncryption:error:"), url, encryption, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](objc.ID(_MLKeyManagerClass.class), objc.Sel("loadDecryptionKeyForModelAtURL:retUsesCodeSigningIdentityForEncryption:error:"), url, encryption, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)

@@ -4,7 +4,6 @@ package skylight
 
 import (
 	"sync"
-	"unsafe"
 
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
@@ -47,9 +46,7 @@ func (sc SLDisplayPresetDeviceManagerClass) Alloc() SLDisplayPresetDeviceManager
 //
 //   - [SLDisplayPresetDeviceManager._serviceAdded]
 //   - [SLDisplayPresetDeviceManager._serviceRemoved]
-//   - [SLDisplayPresetDeviceManager.CopyDeviceForContainer]
 //   - [SLDisplayPresetDeviceManager.CopyDevices]
-//   - [SLDisplayPresetDeviceManager.ServiceIsValidFor]
 //   - [SLDisplayPresetDeviceManager.StartWithBlockOnQueue]
 //   - [SLDisplayPresetDeviceManager.Stop]
 type SLDisplayPresetDeviceManager struct {
@@ -70,9 +67,7 @@ var _ ISLDisplayPresetDeviceManager = SLDisplayPresetDeviceManager{}
 //
 //   - [ISLDisplayPresetDeviceManager._serviceAdded]
 //   - [ISLDisplayPresetDeviceManager._serviceRemoved]
-//   - [ISLDisplayPresetDeviceManager.CopyDeviceForContainer]
 //   - [ISLDisplayPresetDeviceManager.CopyDevices]
-//   - [ISLDisplayPresetDeviceManager.ServiceIsValidFor]
 //   - [ISLDisplayPresetDeviceManager.StartWithBlockOnQueue]
 //   - [ISLDisplayPresetDeviceManager.Stop]
 type ISLDisplayPresetDeviceManager interface {
@@ -82,9 +77,7 @@ type ISLDisplayPresetDeviceManager interface {
 
 	_serviceAdded(added uint32)
 	_serviceRemoved(removed uint32)
-	CopyDeviceForContainer(container unsafe.Pointer) objectivec.IObject
 	CopyDevices() objectivec.IObject
-	ServiceIsValidFor(for_ unsafe.Pointer) bool
 	StartWithBlockOnQueue(block VoidHandler, queue objectivec.IObject)
 	Stop()
 }
@@ -144,17 +137,9 @@ func (s SLDisplayPresetDeviceManager) ServiceRemoved(removed uint32) error {
 func (s SLDisplayPresetDeviceManager) CanServiceRemoved() bool {
 	return objc.RespondsToSelector(s.ID, objc.Sel("_serviceRemoved:"))
 }
-func (s SLDisplayPresetDeviceManager) CopyDeviceForContainer(container unsafe.Pointer) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("copyDeviceForContainer:"), container)
-	return objectivec.Object{ID: rv}
-}
 func (s SLDisplayPresetDeviceManager) CopyDevices() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("copyDevices"))
 	return objectivec.Object{ID: rv}
-}
-func (s SLDisplayPresetDeviceManager) ServiceIsValidFor(for_ unsafe.Pointer) bool {
-	rv := objc.SendIfResponds[bool](s.ID, objc.Sel("serviceIsValidFor:"), for_)
-	return rv
 }
 func (s SLDisplayPresetDeviceManager) StartWithBlockOnQueue(block VoidHandler, queue objectivec.IObject) {
 	_block0, _ := NewVoidBlock(block)

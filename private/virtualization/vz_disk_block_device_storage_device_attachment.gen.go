@@ -48,7 +48,7 @@ func (vc VZDiskBlockDeviceStorageDeviceAttachmentClass) Alloc() VZDiskBlockDevic
 //
 //   - [VZDiskBlockDeviceStorageDeviceAttachment._initWithURLReadOnlySynchronizationModeError]
 //   - [VZDiskBlockDeviceStorageDeviceAttachment._url]
-//   - [VZDiskBlockDeviceStorageDeviceAttachment.ReadOnly]
+//   - [VZDiskBlockDeviceStorageDeviceAttachment.IsReadOnly]
 type VZDiskBlockDeviceStorageDeviceAttachment struct {
 	VZStorageDeviceAttachment
 }
@@ -67,7 +67,7 @@ var _ IVZDiskBlockDeviceStorageDeviceAttachment = VZDiskBlockDeviceStorageDevice
 //
 //   - [IVZDiskBlockDeviceStorageDeviceAttachment._initWithURLReadOnlySynchronizationModeError]
 //   - [IVZDiskBlockDeviceStorageDeviceAttachment._url]
-//   - [IVZDiskBlockDeviceStorageDeviceAttachment.ReadOnly]
+//   - [IVZDiskBlockDeviceStorageDeviceAttachment.IsReadOnly]
 type IVZDiskBlockDeviceStorageDeviceAttachment interface {
 	IVZStorageDeviceAttachment
 
@@ -75,7 +75,7 @@ type IVZDiskBlockDeviceStorageDeviceAttachment interface {
 
 	_initWithURLReadOnlySynchronizationModeError(url foundation.NSURL, only bool, mode int64) (objectivec.IObject, error)
 	_url() foundation.NSURL
-	ReadOnly() bool
+	IsReadOnly() bool
 }
 
 // Init initializes the instance.
@@ -99,7 +99,7 @@ func NewVZDiskBlockDeviceStorageDeviceAttachment() VZDiskBlockDeviceStorageDevic
 
 func (v VZDiskBlockDeviceStorageDeviceAttachment) _initWithURLReadOnlySynchronizationModeError(url foundation.NSURL, only bool, mode int64) (objectivec.IObject, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](v.ID, objc.Sel("_initWithURL:readOnly:synchronizationMode:error:"), url, only, mode, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_initWithURL:readOnly:synchronizationMode:error:"), url, only, mode, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
@@ -139,7 +139,7 @@ func (v VZDiskBlockDeviceStorageDeviceAttachment) Url() (foundation.NSURL, error
 	}
 	return v._url(), nil
 }
-func (v VZDiskBlockDeviceStorageDeviceAttachment) ReadOnly() bool {
-	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("readOnly"))
+func (v VZDiskBlockDeviceStorageDeviceAttachment) IsReadOnly() bool {
+	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("isReadOnly"))
 	return rv
 }

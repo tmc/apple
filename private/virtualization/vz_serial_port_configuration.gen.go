@@ -4,7 +4,6 @@ package virtualization
 
 import (
 	"sync"
-	"unsafe"
 
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
@@ -47,7 +46,6 @@ func (vc VZSerialPortConfigurationClass) Alloc() VZSerialPortConfiguration {
 // # Methods
 //
 //   - [VZSerialPortConfiguration._init]
-//   - [VZSerialPortConfiguration._serialPort]
 //   - [VZSerialPortConfiguration.MakeSerialPortForVirtualMachineSerialPortIndex]
 //   - [VZSerialPortConfiguration.DebugDescription]
 //   - [VZSerialPortConfiguration.Description]
@@ -70,7 +68,6 @@ var _ IVZSerialPortConfiguration = VZSerialPortConfiguration{}
 // # Methods
 //
 //   - [IVZSerialPortConfiguration._init]
-//   - [IVZSerialPortConfiguration._serialPort]
 //   - [IVZSerialPortConfiguration.MakeSerialPortForVirtualMachineSerialPortIndex]
 //   - [IVZSerialPortConfiguration.DebugDescription]
 //   - [IVZSerialPortConfiguration.Description]
@@ -82,7 +79,6 @@ type IVZSerialPortConfiguration interface {
 	// Topic: Methods
 
 	_init() objectivec.IObject
-	_serialPort() unsafe.Pointer
 	MakeSerialPortForVirtualMachineSerialPortIndex(machine objectivec.IObject, index uint64) objectivec.IObject
 	DebugDescription() string
 	Description() string
@@ -123,23 +119,6 @@ func (_VZSerialPortConfigurationClass VZSerialPortConfigurationClass) SerialPort
 	return rv
 }
 
-func (v VZSerialPortConfiguration) _serialPort() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](v.ID, objc.Sel("_serialPort"))
-	return rv
-}
-
-// CanSerialPort reports whether the receiver responds to the private selector _serialPort.
-func (v VZSerialPortConfiguration) CanSerialPort() bool {
-	return objc.RespondsToSelector(v.ID, objc.Sel("_serialPort"))
-}
-
-// SerialPort is an exported wrapper for the private property _serialPort.
-func (v VZSerialPortConfiguration) SerialPort() (unsafe.Pointer, error) {
-	if !objc.RespondsToSelector(v.ID, objc.Sel("_serialPort")) {
-		return nil, &objc.UnrecognizedSelectorError{Selector: "_serialPort"}
-	}
-	return v._serialPort(), nil
-}
 func (v VZSerialPortConfiguration) DebugDescription() string {
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("debugDescription"))
 	return foundation.NSStringFromID(rv).String()

@@ -4,7 +4,6 @@ package espresso
 
 import (
 	"sync"
-	"unsafe"
 
 	"github.com/tmc/apple/corevideo"
 	"github.com/tmc/apple/iosurface"
@@ -54,8 +53,6 @@ func (ec EspressoANEIOSurfaceClass) Alloc() EspressoANEIOSurface {
 //   - [EspressoANEIOSurface.Cleanup]
 //   - [EspressoANEIOSurface.CreateIOSurfaceWithExtraProperties]
 //   - [EspressoANEIOSurface.DoNonLazyAllocation]
-//   - [EspressoANEIOSurface.External_storage_blob_for_aliasing_mem]
-//   - [EspressoANEIOSurface.SetExternal_storage_blob_for_aliasing_mem]
 //   - [EspressoANEIOSurface.IoSurfaceForMultiBufferFrame]
 //   - [EspressoANEIOSurface.IoSurfaceForMultiBufferFrameNoLazyForTesting]
 //   - [EspressoANEIOSurface.LazilyAutoCreateSurfaceForFrame]
@@ -89,8 +86,6 @@ var _ IEspressoANEIOSurface = EspressoANEIOSurface{}
 //   - [IEspressoANEIOSurface.Cleanup]
 //   - [IEspressoANEIOSurface.CreateIOSurfaceWithExtraProperties]
 //   - [IEspressoANEIOSurface.DoNonLazyAllocation]
-//   - [IEspressoANEIOSurface.External_storage_blob_for_aliasing_mem]
-//   - [IEspressoANEIOSurface.SetExternal_storage_blob_for_aliasing_mem]
 //   - [IEspressoANEIOSurface.IoSurfaceForMultiBufferFrame]
 //   - [IEspressoANEIOSurface.IoSurfaceForMultiBufferFrameNoLazyForTesting]
 //   - [IEspressoANEIOSurface.LazilyAutoCreateSurfaceForFrame]
@@ -113,8 +108,6 @@ type IEspressoANEIOSurface interface {
 	Cleanup()
 	CreateIOSurfaceWithExtraProperties(properties objectivec.IObject) iosurface.IOSurfaceRef
 	DoNonLazyAllocation(allocation objectivec.IObject)
-	External_storage_blob_for_aliasing_mem() unsafe.Pointer
-	SetExternal_storage_blob_for_aliasing_mem(value unsafe.Pointer)
 	IoSurfaceForMultiBufferFrame(frame uint64) iosurface.IOSurfaceRef
 	IoSurfaceForMultiBufferFrameNoLazyForTesting(testing uint64) iosurface.IOSurfaceRef
 	LazilyAutoCreateSurfaceForFrame(frame uint64)
@@ -211,13 +204,6 @@ func (e EspressoANEIOSurface) InitWithIOSurfacePropertiesAndPixelFormats(propert
 	return rv
 }
 
-func (e EspressoANEIOSurface) External_storage_blob_for_aliasing_mem() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](e.ID, objc.Sel("external_storage_blob_for_aliasing_mem"))
-	return rv
-}
-func (e EspressoANEIOSurface) SetExternal_storage_blob_for_aliasing_mem(value unsafe.Pointer) {
-	objc.SendIfResponds[struct{}](e.ID, objc.Sel("setExternal_storage_blob_for_aliasing_mem:"), value)
-}
 func (e EspressoANEIOSurface) PixelFormat() uint32 {
 	rv := objc.SendIfResponds[uint32](e.ID, objc.Sel("pixelFormat"))
 	return rv

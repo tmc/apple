@@ -45,8 +45,8 @@ func (ac AVAudioSessionCapabilityClass) Alloc() AVAudioSessionCapability {
 // # Methods
 //
 //   - [AVAudioSessionCapability.InitWithIsSupportedIsEnabled]
-//   - [AVAudioSessionCapability.Enabled]
-//   - [AVAudioSessionCapability.Supported]
+//   - [AVAudioSessionCapability.IsEnabled]
+//   - [AVAudioSessionCapability.IsSupported]
 type AVAudioSessionCapability struct {
 	objectivec.Object
 }
@@ -64,16 +64,16 @@ var _ IAVAudioSessionCapability = AVAudioSessionCapability{}
 // # Methods
 //
 //   - [IAVAudioSessionCapability.InitWithIsSupportedIsEnabled]
-//   - [IAVAudioSessionCapability.Enabled]
-//   - [IAVAudioSessionCapability.Supported]
+//   - [IAVAudioSessionCapability.IsEnabled]
+//   - [IAVAudioSessionCapability.IsSupported]
 type IAVAudioSessionCapability interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
 	InitWithIsSupportedIsEnabled(supported bool, enabled bool) AVAudioSessionCapability
-	Enabled() bool
-	Supported() bool
+	IsEnabled() bool
+	IsSupported() bool
 }
 
 // Init initializes the instance.
@@ -106,11 +106,11 @@ func (a AVAudioSessionCapability) InitWithIsSupportedIsEnabled(supported bool, e
 	return rv
 }
 
-func (a AVAudioSessionCapability) Enabled() bool {
-	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("enabled"))
+func (a AVAudioSessionCapability) IsEnabled() bool {
+	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("isEnabled"))
 	return rv
 }
-func (a AVAudioSessionCapability) Supported() bool {
-	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("supported"))
+func (a AVAudioSessionCapability) IsSupported() bool {
+	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("isSupported"))
 	return rv
 }

@@ -446,7 +446,7 @@ func (v VZCustomVirtioDeviceConfiguration) PluginName() (string, error) {
 	return v._pluginName(), nil
 }
 func (v VZCustomVirtioDeviceConfiguration) Set_pluginName(value string) {
-	objc.SendIfResponds[struct{}](v.ID, objc.Sel("set_pluginName:"), objc.String(value))
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setPluginName:"), objc.String(value))
 }
 func (v VZCustomVirtioDeviceConfiguration) _pluginPersonality() string {
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_pluginPersonality"))
@@ -466,7 +466,7 @@ func (v VZCustomVirtioDeviceConfiguration) PluginPersonality() (string, error) {
 	return v._pluginPersonality(), nil
 }
 func (v VZCustomVirtioDeviceConfiguration) Set_pluginPersonality(value string) {
-	objc.SendIfResponds[struct{}](v.ID, objc.Sel("set_pluginPersonality:"), objc.String(value))
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setPluginPersonality:"), objc.String(value))
 }
 func (v VZCustomVirtioDeviceConfiguration) DeviceID() uint16 {
 	rv := objc.SendIfResponds[uint16](v.ID, objc.Sel("deviceID"))

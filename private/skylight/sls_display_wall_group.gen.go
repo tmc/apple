@@ -4,7 +4,6 @@ package skylight
 
 import (
 	"sync"
-	"unsafe"
 
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
@@ -48,7 +47,6 @@ func (sc SLSDisplayWallGroupClass) Alloc() SLSDisplayWallGroup {
 //
 //   - [SLSDisplayWallGroup.DisplayIDs]
 //   - [SLSDisplayWallGroup.GroupID]
-//   - [SLSDisplayWallGroup.InitWithCGDisplayWallGroup]
 type SLSDisplayWallGroup struct {
 	objectivec.Object
 }
@@ -67,7 +65,6 @@ var _ ISLSDisplayWallGroup = SLSDisplayWallGroup{}
 //
 //   - [ISLSDisplayWallGroup.DisplayIDs]
 //   - [ISLSDisplayWallGroup.GroupID]
-//   - [ISLSDisplayWallGroup.InitWithCGDisplayWallGroup]
 type ISLSDisplayWallGroup interface {
 	objectivec.IObject
 
@@ -75,7 +72,6 @@ type ISLSDisplayWallGroup interface {
 
 	DisplayIDs() foundation.INSArray
 	GroupID() foundation.NSNumber
-	InitWithCGDisplayWallGroup(group unsafe.Pointer) SLSDisplayWallGroup
 }
 
 // Init initializes the instance.
@@ -94,17 +90,6 @@ func (s SLSDisplayWallGroup) Autorelease() SLSDisplayWallGroup {
 func NewSLSDisplayWallGroup() SLSDisplayWallGroup {
 	class := getSLSDisplayWallGroupClass()
 	rv := objc.SendIfResponds[SLSDisplayWallGroup](objc.ID(class.class), objc.Sel("new"))
-	return rv
-}
-
-func NewSLSDisplayWallGroupWithCGDisplayWallGroup(group unsafe.Pointer) SLSDisplayWallGroup {
-	instance := getSLSDisplayWallGroupClass().Alloc()
-	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCGDisplayWallGroup:"), group)
-	return SLSDisplayWallGroupFromID(rv)
-}
-
-func (s SLSDisplayWallGroup) InitWithCGDisplayWallGroup(group unsafe.Pointer) SLSDisplayWallGroup {
-	rv := objc.SendIfResponds[SLSDisplayWallGroup](s.ID, objc.Sel("initWithCGDisplayWallGroup:"), group)
 	return rv
 }
 

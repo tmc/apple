@@ -108,7 +108,7 @@ func NewDIClient2ControllerXPCHandler() DIClient2ControllerXPCHandler {
 
 func (d DIClient2ControllerXPCHandler) GUIAskForPassphraseWithEncryptionFrontendUsageError(frontend objectivec.IObject, usage int64) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](d.ID, objc.Sel("GUIAskForPassphraseWithEncryptionFrontend:usage:error:"), frontend, usage, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("GUIAskForPassphraseWithEncryptionFrontend:usage:error:"), frontend, usage, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -121,7 +121,7 @@ func (d DIClient2ControllerXPCHandler) GUIAskForPassphraseWithEncryptionFrontend
 }
 func (d DIClient2ControllerXPCHandler) CreateAndStoreInSystemKeychainWithCreatorAccountError(creator objectivec.IObject, account objectivec.IObject) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](d.ID, objc.Sel("createAndStoreInSystemKeychainWithCreator:account:error:"), creator, account, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("createAndStoreInSystemKeychainWithCreator:account:error:"), creator, account, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -134,7 +134,7 @@ func (d DIClient2ControllerXPCHandler) CreateAndStoreInSystemKeychainWithCreator
 }
 func (d DIClient2ControllerXPCHandler) KeychainUnlockWithEncryptionUnlockerError(unlocker objectivec.IObject) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](d.ID, objc.Sel("keychainUnlockWithEncryptionUnlocker:error:"), unlocker, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("keychainUnlockWithEncryptionUnlocker:error:"), unlocker, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -147,7 +147,7 @@ func (d DIClient2ControllerXPCHandler) KeychainUnlockWithEncryptionUnlockerError
 }
 func (d DIClient2ControllerXPCHandler) NewAttachWithParamsError(params objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](d.ID, objc.Sel("newAttachWithParams:error:"), params, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("newAttachWithParams:error:"), params, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)

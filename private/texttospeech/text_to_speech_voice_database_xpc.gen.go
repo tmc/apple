@@ -59,21 +59,8 @@ type ITextToSpeechVoiceDatabaseXPC interface {
 	objectivec.IObject
 }
 
-// Init initializes the instance.
-func (t TextToSpeechVoiceDatabaseXPC) Init() TextToSpeechVoiceDatabaseXPC {
-	rv := objc.SendIfResponds[TextToSpeechVoiceDatabaseXPC](t.ID, objc.Sel("init"))
-	return rv
-}
-
 // Autorelease adds the receiver to the current autorelease pool.
 func (t TextToSpeechVoiceDatabaseXPC) Autorelease() TextToSpeechVoiceDatabaseXPC {
 	rv := objc.SendIfResponds[TextToSpeechVoiceDatabaseXPC](t.ID, objc.Sel("autorelease"))
-	return rv
-}
-
-// NewTextToSpeechVoiceDatabaseXPC creates a new TextToSpeechVoiceDatabaseXPC instance.
-func NewTextToSpeechVoiceDatabaseXPC() TextToSpeechVoiceDatabaseXPC {
-	class := getTextToSpeechVoiceDatabaseXPCClass()
-	rv := objc.SendIfResponds[TextToSpeechVoiceDatabaseXPC](objc.ID(class.class), objc.Sel("new"))
 	return rv
 }

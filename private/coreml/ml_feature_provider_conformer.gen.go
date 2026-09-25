@@ -123,7 +123,7 @@ func NewMLFeatureProviderConformerWithFeatureDescriptionsDefaultValuesUsingRank5
 
 func (m MLFeatureProviderConformer) _fabricateFeatureForDescriptionError(description objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](m.ID, objc.Sel("_fabricateFeatureForDescription:error:"), description, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("_fabricateFeatureForDescription:error:"), description, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
@@ -165,7 +165,7 @@ func (m MLFeatureProviderConformer) CanSequenceConcatConsumesOptionalInputNamed(
 }
 func (m MLFeatureProviderConformer) ConformFeaturesError(features objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](m.ID, objc.Sel("conformFeatures:error:"), features, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("conformFeatures:error:"), features, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)

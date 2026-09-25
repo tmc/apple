@@ -225,7 +225,7 @@ func NewBaseDiskImageCreatorWithURLDefaultFormatError(url foundation.NSURL, form
 
 func (b BaseDiskImageCreator) CreateEmptyImageWithError() (objectivec.IObject, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](b.ID, objc.Sel("createEmptyImageWithError:"), unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](b.ID, objc.Sel("createEmptyImageWithError:"), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
@@ -235,7 +235,7 @@ func (b BaseDiskImageCreator) CreateEmptyImageWithError() (objectivec.IObject, e
 }
 func (b BaseDiskImageCreator) EjectWithError() (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](b.ID, objc.Sel("ejectWithError:"), unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](b.ID, objc.Sel("ejectWithError:"), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -248,7 +248,7 @@ func (b BaseDiskImageCreator) EjectWithError() (bool, error) {
 }
 func (b BaseDiskImageCreator) FormatImageWithCreateParamsError(params objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](b.ID, objc.Sel("formatImageWithCreateParams:error:"), params, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](b.ID, objc.Sel("formatImageWithCreateParams:error:"), params, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
@@ -258,7 +258,7 @@ func (b BaseDiskImageCreator) FormatImageWithCreateParamsError(params objectivec
 }
 func (b BaseDiskImageCreator) NewAttachWithCreateParamsError(params objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](b.ID, objc.Sel("newAttachWithCreateParams:error:"), params, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](b.ID, objc.Sel("newAttachWithCreateParams:error:"), params, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
@@ -268,7 +268,7 @@ func (b BaseDiskImageCreator) NewAttachWithCreateParamsError(params objectivec.I
 }
 func (b BaseDiskImageCreator) NewMKDIDeviceWithError() (objectivec.IObject, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](b.ID, objc.Sel("newMKDIDeviceWithError:"), unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](b.ID, objc.Sel("newMKDIDeviceWithError:"), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
@@ -278,7 +278,7 @@ func (b BaseDiskImageCreator) NewMKDIDeviceWithError() (objectivec.IObject, erro
 }
 func (b BaseDiskImageCreator) PartitionDiskWithError() (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](b.ID, objc.Sel("partitionDiskWithError:"), unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](b.ID, objc.Sel("partitionDiskWithError:"), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -294,7 +294,7 @@ func (b BaseDiskImageCreator) SetPassphraseEncryptionMethod(passphrase string, m
 }
 func (b BaseDiskImageCreator) InitWithURLDefaultFormatError(url foundation.NSURL, format int64) (BaseDiskImageCreator, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](b.ID, objc.Sel("initWithURL:defaultFormat:error:"), url, format, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](b.ID, objc.Sel("initWithURL:defaultFormat:error:"), url, format, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return BaseDiskImageCreator{}, foundation.NSErrorFrom(errorPtr)

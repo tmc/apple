@@ -70,22 +70,9 @@ type ITextToSpeechSpokenContentSelectionProvider interface {
 	SiriVoiceChanged()
 }
 
-// Init initializes the instance.
-func (t TextToSpeechSpokenContentSelectionProvider) Init() TextToSpeechSpokenContentSelectionProvider {
-	rv := objc.SendIfResponds[TextToSpeechSpokenContentSelectionProvider](t.ID, objc.Sel("init"))
-	return rv
-}
-
 // Autorelease adds the receiver to the current autorelease pool.
 func (t TextToSpeechSpokenContentSelectionProvider) Autorelease() TextToSpeechSpokenContentSelectionProvider {
 	rv := objc.SendIfResponds[TextToSpeechSpokenContentSelectionProvider](t.ID, objc.Sel("autorelease"))
-	return rv
-}
-
-// NewTextToSpeechSpokenContentSelectionProvider creates a new TextToSpeechSpokenContentSelectionProvider instance.
-func NewTextToSpeechSpokenContentSelectionProvider() TextToSpeechSpokenContentSelectionProvider {
-	class := getTextToSpeechSpokenContentSelectionProviderClass()
-	rv := objc.SendIfResponds[TextToSpeechSpokenContentSelectionProvider](objc.ID(class.class), objc.Sel("new"))
 	return rv
 }
 

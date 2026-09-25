@@ -59,21 +59,8 @@ type ITextToSpeechAXVoiceLoader interface {
 	objectivec.IObject
 }
 
-// Init initializes the instance.
-func (t TextToSpeechAXVoiceLoader) Init() TextToSpeechAXVoiceLoader {
-	rv := objc.SendIfResponds[TextToSpeechAXVoiceLoader](t.ID, objc.Sel("init"))
-	return rv
-}
-
 // Autorelease adds the receiver to the current autorelease pool.
 func (t TextToSpeechAXVoiceLoader) Autorelease() TextToSpeechAXVoiceLoader {
 	rv := objc.SendIfResponds[TextToSpeechAXVoiceLoader](t.ID, objc.Sel("autorelease"))
-	return rv
-}
-
-// NewTextToSpeechAXVoiceLoader creates a new TextToSpeechAXVoiceLoader instance.
-func NewTextToSpeechAXVoiceLoader() TextToSpeechAXVoiceLoader {
-	class := getTextToSpeechAXVoiceLoaderClass()
-	rv := objc.SendIfResponds[TextToSpeechAXVoiceLoader](objc.ID(class.class), objc.Sel("new"))
 	return rv
 }

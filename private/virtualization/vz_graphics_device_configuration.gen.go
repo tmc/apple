@@ -47,7 +47,6 @@ func (vc VZGraphicsDeviceConfigurationClass) Alloc() VZGraphicsDeviceConfigurati
 
 // # Methods
 //
-//   - [VZGraphicsDeviceConfiguration._graphicsDevice]
 //   - [VZGraphicsDeviceConfiguration._init]
 //   - [VZGraphicsDeviceConfiguration._initWithConfiguration]
 //   - [VZGraphicsDeviceConfiguration.MakeGraphicsDeviceForVirtualMachineGraphicsDeviceIndex]
@@ -72,7 +71,6 @@ var _ IVZGraphicsDeviceConfiguration = VZGraphicsDeviceConfiguration{}
 //
 // # Methods
 //
-//   - [IVZGraphicsDeviceConfiguration._graphicsDevice]
 //   - [IVZGraphicsDeviceConfiguration._init]
 //   - [IVZGraphicsDeviceConfiguration._initWithConfiguration]
 //   - [IVZGraphicsDeviceConfiguration.MakeGraphicsDeviceForVirtualMachineGraphicsDeviceIndex]
@@ -86,7 +84,6 @@ type IVZGraphicsDeviceConfiguration interface {
 
 	// Topic: Methods
 
-	_graphicsDevice() unsafe.Pointer
 	_init() objectivec.IObject
 	_initWithConfiguration(configuration unsafe.Pointer) objectivec.IObject
 	MakeGraphicsDeviceForVirtualMachineGraphicsDeviceIndex(machine objectivec.IObject, index uint64) objectivec.IObject
@@ -144,7 +141,7 @@ func (v VZGraphicsDeviceConfiguration) MakeGraphicsDeviceForVirtualMachineGraphi
 }
 func (v VZGraphicsDeviceConfiguration) ValidateWithError() (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](v.ID, objc.Sel("validateWithError:"), unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("validateWithError:"), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -156,23 +153,6 @@ func (v VZGraphicsDeviceConfiguration) ValidateWithError() (bool, error) {
 
 }
 
-func (v VZGraphicsDeviceConfiguration) _graphicsDevice() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](v.ID, objc.Sel("_graphicsDevice"))
-	return rv
-}
-
-// CanGraphicsDevice reports whether the receiver responds to the private selector _graphicsDevice.
-func (v VZGraphicsDeviceConfiguration) CanGraphicsDevice() bool {
-	return objc.RespondsToSelector(v.ID, objc.Sel("_graphicsDevice"))
-}
-
-// GraphicsDevice is an exported wrapper for the private property _graphicsDevice.
-func (v VZGraphicsDeviceConfiguration) GraphicsDevice() (unsafe.Pointer, error) {
-	if !objc.RespondsToSelector(v.ID, objc.Sel("_graphicsDevice")) {
-		return nil, &objc.UnrecognizedSelectorError{Selector: "_graphicsDevice"}
-	}
-	return v._graphicsDevice(), nil
-}
 func (v VZGraphicsDeviceConfiguration) DebugDescription() string {
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("debugDescription"))
 	return foundation.NSStringFromID(rv).String()

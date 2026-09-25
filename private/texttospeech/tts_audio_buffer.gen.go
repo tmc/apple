@@ -4,6 +4,7 @@ package texttospeech
 
 import (
 	"sync"
+	"unsafe"
 
 	"github.com/tmc/apple/avfaudio"
 	"github.com/tmc/apple/coreaudiotypes"
@@ -88,7 +89,7 @@ type ITTSAudioBuffer interface {
 	FrameCapacity() uint32
 	FrameLength() uint32
 	SetFrameLength(value uint32)
-	MutableAudioBufferList() coreaudiotypes.AudioBufferList
+	MutableAudioBufferList() *coreaudiotypes.AudioBufferList
 	InitWithAVBuffer(aVBuffer objectivec.IObject) TTSAudioBuffer
 	InitWithFormatFrameCapacity(format objectivec.IObject, capacity uint32) TTSAudioBuffer
 }
@@ -152,7 +153,7 @@ func (t TTSAudioBuffer) FrameLength() uint32 {
 func (t TTSAudioBuffer) SetFrameLength(value uint32) {
 	objc.SendIfResponds[struct{}](t.ID, objc.Sel("setFrameLength:"), value)
 }
-func (t TTSAudioBuffer) MutableAudioBufferList() coreaudiotypes.AudioBufferList {
-	rv := objc.SendIfResponds[coreaudiotypes.AudioBufferList](t.ID, objc.Sel("mutableAudioBufferList"))
-	return coreaudiotypes.AudioBufferList(rv)
+func (t TTSAudioBuffer) MutableAudioBufferList() *coreaudiotypes.AudioBufferList {
+	rv := objc.SendIfResponds[unsafe.Pointer](t.ID, objc.Sel("mutableAudioBufferList"))
+	return (*coreaudiotypes.AudioBufferList)(rv)
 }

@@ -53,9 +53,9 @@ func (ac AVAudioRecorderClass) Alloc() AVAudioRecorder {
 //   - [AVAudioRecorder.PrivSetDelegate]
 //   - [AVAudioRecorder.SetInstantaneousMetering]
 //   - [AVAudioRecorder.Url]
-//   - [AVAudioRecorder.MeteringEnabled]
+//   - [AVAudioRecorder.IsMeteringEnabled]
 //   - [AVAudioRecorder.SetMeteringEnabled]
-//   - [AVAudioRecorder.Recording]
+//   - [AVAudioRecorder.IsRecording]
 type AVAudioRecorder struct {
 	objectivec.Object
 }
@@ -80,9 +80,9 @@ var _ IAVAudioRecorder = AVAudioRecorder{}
 //   - [IAVAudioRecorder.PrivSetDelegate]
 //   - [IAVAudioRecorder.SetInstantaneousMetering]
 //   - [IAVAudioRecorder.Url]
-//   - [IAVAudioRecorder.MeteringEnabled]
+//   - [IAVAudioRecorder.IsMeteringEnabled]
 //   - [IAVAudioRecorder.SetMeteringEnabled]
-//   - [IAVAudioRecorder.Recording]
+//   - [IAVAudioRecorder.IsRecording]
 type IAVAudioRecorder interface {
 	objectivec.IObject
 
@@ -96,9 +96,9 @@ type IAVAudioRecorder interface {
 	PrivSetDelegate(delegate objectivec.IObject)
 	SetInstantaneousMetering(metering bool)
 	Url() foundation.NSURL
-	MeteringEnabled() bool
+	IsMeteringEnabled() bool
 	SetMeteringEnabled(value bool)
-	Recording() bool
+	IsRecording() bool
 }
 
 // Init initializes the instance.
@@ -144,18 +144,18 @@ func (a AVAudioRecorder) SetInstantaneousMetering(metering bool) {
 	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("setInstantaneousMetering:"), metering)
 }
 
-func (a AVAudioRecorder) MeteringEnabled() bool {
-	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("meteringEnabled"))
+func (a AVAudioRecorder) IsMeteringEnabled() bool {
+	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("isMeteringEnabled"))
 	return rv
 }
 func (a AVAudioRecorder) SetMeteringEnabled(value bool) {
 	objc.SendIfResponds[struct{}](a.ID, objc.Sel("setMeteringEnabled:"), value)
 }
-func (a AVAudioRecorder) Recording() bool {
-	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("recording"))
+func (a AVAudioRecorder) IsRecording() bool {
+	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("isRecording"))
 	return rv
 }
 func (a AVAudioRecorder) Url() foundation.NSURL {
-	rv := objc.SendIfResponds[objc.ID](a.ID, objc.Sel("URL"))
+	rv := objc.SendIfResponds[objc.ID](a.ID, objc.Sel("url"))
 	return foundation.NSURLFromID(objc.ID(rv))
 }

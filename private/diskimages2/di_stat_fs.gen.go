@@ -144,7 +144,7 @@ func (d DIStatFS) InitWithCoder(coder foundation.INSCoder) DIStatFS {
 }
 func (d DIStatFS) InitWithFileDescriptorError(descriptor int) (DIStatFS, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](d.ID, objc.Sel("initWithFileDescriptor:error:"), descriptor, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("initWithFileDescriptor:error:"), descriptor, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return DIStatFS{}, foundation.NSErrorFrom(errorPtr)

@@ -46,8 +46,6 @@ func (bc BackendXPCClass) Alloc() BackendXPC {
 
 // # Methods
 //
-//   - [BackendXPC.Backend]
-//   - [BackendXPC.SetBackend]
 //   - [BackendXPC.CryptoHeader]
 //   - [BackendXPC.EncodeWithCoder]
 //   - [BackendXPC.InstanceID]
@@ -55,6 +53,7 @@ func (bc BackendXPCClass) Alloc() BackendXPC {
 //   - [BackendXPC.Lock]
 //   - [BackendXPC.NewWithCryptoFormatError]
 //   - [BackendXPC.ReplaceWithBackendXPC]
+//   - [BackendXPC.SetBackend]
 //   - [BackendXPC.TryCreatingCryptoHeader]
 //   - [BackendXPC.InitWithCoder]
 type BackendXPC struct {
@@ -73,8 +72,6 @@ var _ IBackendXPC = BackendXPC{}
 //
 // # Methods
 //
-//   - [IBackendXPC.Backend]
-//   - [IBackendXPC.SetBackend]
 //   - [IBackendXPC.CryptoHeader]
 //   - [IBackendXPC.EncodeWithCoder]
 //   - [IBackendXPC.InstanceID]
@@ -82,6 +79,7 @@ var _ IBackendXPC = BackendXPC{}
 //   - [IBackendXPC.Lock]
 //   - [IBackendXPC.NewWithCryptoFormatError]
 //   - [IBackendXPC.ReplaceWithBackendXPC]
+//   - [IBackendXPC.SetBackend]
 //   - [IBackendXPC.TryCreatingCryptoHeader]
 //   - [IBackendXPC.InitWithCoder]
 type IBackendXPC interface {
@@ -89,8 +87,6 @@ type IBackendXPC interface {
 
 	// Topic: Methods
 
-	Backend() unsafe.Pointer
-	SetBackend(value unsafe.Pointer)
 	CryptoHeader() unsafe.Pointer
 	EncodeWithCoder(coder foundation.INSCoder)
 	InstanceID() foundation.NSUUID
@@ -98,6 +94,7 @@ type IBackendXPC interface {
 	Lock() int32
 	NewWithCryptoFormatError(format unsafe.Pointer) (objectivec.IObject, error)
 	ReplaceWithBackendXPC(xpc objectivec.IObject)
+	SetBackend(backend unsafe.Pointer)
 	TryCreatingCryptoHeader() bool
 	InitWithCoder(coder foundation.INSCoder) BackendXPC
 }
@@ -140,7 +137,7 @@ func (b BackendXPC) Lock() int32 {
 }
 func (b BackendXPC) NewWithCryptoFormatError(format unsafe.Pointer) (objectivec.IObject, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](b.ID, objc.Sel("newWithCryptoFormat:error:"), format, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](b.ID, objc.Sel("newWithCryptoFormat:error:"), format, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
@@ -150,6 +147,9 @@ func (b BackendXPC) NewWithCryptoFormatError(format unsafe.Pointer) (objectivec.
 }
 func (b BackendXPC) ReplaceWithBackendXPC(xpc objectivec.IObject) {
 	objc.SendIfResponds[objc.ID](b.ID, objc.Sel("replaceWithBackendXPC:"), xpc)
+}
+func (b BackendXPC) SetBackend(backend unsafe.Pointer) {
+	objc.SendIfResponds[objc.ID](b.ID, objc.Sel("setBackend:"), backend)
 }
 func (b BackendXPC) TryCreatingCryptoHeader() bool {
 	rv := objc.SendIfResponds[bool](b.ID, objc.Sel("tryCreatingCryptoHeader"))
@@ -162,7 +162,7 @@ func (b BackendXPC) InitWithCoder(coder foundation.INSCoder) BackendXPC {
 
 func (_BackendXPCClass BackendXPCClass) NewFileBackendWithURLFileOpenFlagsError(url foundation.NSURL, flags int) (objectivec.IObject, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](objc.ID(_BackendXPCClass.class), objc.Sel("newFileBackendWithURL:fileOpenFlags:error:"), url, flags, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](objc.ID(_BackendXPCClass.class), objc.Sel("newFileBackendWithURL:fileOpenFlags:error:"), url, flags, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
@@ -175,13 +175,6 @@ func (_BackendXPCClass BackendXPCClass) SupportsSecureCoding() bool {
 	return rv
 }
 
-func (b BackendXPC) Backend() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](b.ID, objc.Sel("backend"))
-	return rv
-}
-func (b BackendXPC) SetBackend(value unsafe.Pointer) {
-	objc.SendIfResponds[struct{}](b.ID, objc.Sel("setBackend:"), value)
-}
 func (b BackendXPC) CryptoHeader() unsafe.Pointer {
 	rv := objc.SendIfResponds[unsafe.Pointer](b.ID, objc.Sel("cryptoHeader"))
 	return rv

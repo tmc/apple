@@ -59,21 +59,8 @@ type ITextToSpeechSiriVoiceLoader interface {
 	objectivec.IObject
 }
 
-// Init initializes the instance.
-func (t TextToSpeechSiriVoiceLoader) Init() TextToSpeechSiriVoiceLoader {
-	rv := objc.SendIfResponds[TextToSpeechSiriVoiceLoader](t.ID, objc.Sel("init"))
-	return rv
-}
-
 // Autorelease adds the receiver to the current autorelease pool.
 func (t TextToSpeechSiriVoiceLoader) Autorelease() TextToSpeechSiriVoiceLoader {
 	rv := objc.SendIfResponds[TextToSpeechSiriVoiceLoader](t.ID, objc.Sel("autorelease"))
-	return rv
-}
-
-// NewTextToSpeechSiriVoiceLoader creates a new TextToSpeechSiriVoiceLoader instance.
-func NewTextToSpeechSiriVoiceLoader() TextToSpeechSiriVoiceLoader {
-	class := getTextToSpeechSiriVoiceLoaderClass()
-	rv := objc.SendIfResponds[TextToSpeechSiriVoiceLoader](objc.ID(class.class), objc.Sel("new"))
 	return rv
 }

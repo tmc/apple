@@ -9,9 +9,9 @@
 //   - [DIAttachParams]
 //   - [BaseDiskImageCreator]
 //   - [DIEncryptionFrontend]
-//   - [DiskImageParamsXPC]
 //   - [DICreateParams]
 //   - [DIBaseParams]
+//   - [DiskImageParamsXPC]
 //   - [DiskImageGraphNode]
 //   - [DIError]
 package diskimages2

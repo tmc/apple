@@ -47,7 +47,6 @@ func (vc VZConsoleDeviceConfigurationClass) Alloc() VZConsoleDeviceConfiguration
 
 // # Methods
 //
-//   - [VZConsoleDeviceConfiguration._consoleDevice]
 //   - [VZConsoleDeviceConfiguration._init]
 //   - [VZConsoleDeviceConfiguration.MakeConsoleDeviceForVirtualMachineConsoleDeviceIndex]
 //   - [VZConsoleDeviceConfiguration.ValidateWithError]
@@ -71,7 +70,6 @@ var _ IVZConsoleDeviceConfiguration = VZConsoleDeviceConfiguration{}
 //
 // # Methods
 //
-//   - [IVZConsoleDeviceConfiguration._consoleDevice]
 //   - [IVZConsoleDeviceConfiguration._init]
 //   - [IVZConsoleDeviceConfiguration.MakeConsoleDeviceForVirtualMachineConsoleDeviceIndex]
 //   - [IVZConsoleDeviceConfiguration.ValidateWithError]
@@ -84,7 +82,6 @@ type IVZConsoleDeviceConfiguration interface {
 
 	// Topic: Methods
 
-	_consoleDevice() unsafe.Pointer
 	_init() objectivec.IObject
 	MakeConsoleDeviceForVirtualMachineConsoleDeviceIndex(machine objectivec.IObject, index uint64) objectivec.IObject
 	ValidateWithError() (bool, error)
@@ -123,7 +120,7 @@ func (v VZConsoleDeviceConfiguration) MakeConsoleDeviceForVirtualMachineConsoleD
 }
 func (v VZConsoleDeviceConfiguration) ValidateWithError() (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](v.ID, objc.Sel("validateWithError:"), unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("validateWithError:"), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -135,23 +132,6 @@ func (v VZConsoleDeviceConfiguration) ValidateWithError() (bool, error) {
 
 }
 
-func (v VZConsoleDeviceConfiguration) _consoleDevice() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](v.ID, objc.Sel("_consoleDevice"))
-	return rv
-}
-
-// CanConsoleDevice reports whether the receiver responds to the private selector _consoleDevice.
-func (v VZConsoleDeviceConfiguration) CanConsoleDevice() bool {
-	return objc.RespondsToSelector(v.ID, objc.Sel("_consoleDevice"))
-}
-
-// ConsoleDevice is an exported wrapper for the private property _consoleDevice.
-func (v VZConsoleDeviceConfiguration) ConsoleDevice() (unsafe.Pointer, error) {
-	if !objc.RespondsToSelector(v.ID, objc.Sel("_consoleDevice")) {
-		return nil, &objc.UnrecognizedSelectorError{Selector: "_consoleDevice"}
-	}
-	return v._consoleDevice(), nil
-}
 func (v VZConsoleDeviceConfiguration) DebugDescription() string {
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("debugDescription"))
 	return foundation.NSStringFromID(rv).String()

@@ -59,21 +59,8 @@ type ITextToSpeechTTSTaskRunner interface {
 	objectivec.IObject
 }
 
-// Init initializes the instance.
-func (t TextToSpeechTTSTaskRunner) Init() TextToSpeechTTSTaskRunner {
-	rv := objc.SendIfResponds[TextToSpeechTTSTaskRunner](t.ID, objc.Sel("init"))
-	return rv
-}
-
 // Autorelease adds the receiver to the current autorelease pool.
 func (t TextToSpeechTTSTaskRunner) Autorelease() TextToSpeechTTSTaskRunner {
 	rv := objc.SendIfResponds[TextToSpeechTTSTaskRunner](t.ID, objc.Sel("autorelease"))
-	return rv
-}
-
-// NewTextToSpeechTTSTaskRunner creates a new TextToSpeechTTSTaskRunner instance.
-func NewTextToSpeechTTSTaskRunner() TextToSpeechTTSTaskRunner {
-	class := getTextToSpeechTTSTaskRunnerClass()
-	rv := objc.SendIfResponds[TextToSpeechTTSTaskRunner](objc.ID(class.class), objc.Sel("new"))
 	return rv
 }

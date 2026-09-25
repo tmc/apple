@@ -59,21 +59,8 @@ type IPreferences interface {
 	objectivec.IObject
 }
 
-// Init initializes the instance.
-func (p Preferences) Init() Preferences {
-	rv := objc.SendIfResponds[Preferences](p.ID, objc.Sel("init"))
-	return rv
-}
-
 // Autorelease adds the receiver to the current autorelease pool.
 func (p Preferences) Autorelease() Preferences {
 	rv := objc.SendIfResponds[Preferences](p.ID, objc.Sel("autorelease"))
-	return rv
-}
-
-// NewPreferences creates a new Preferences instance.
-func NewPreferences() Preferences {
-	class := getPreferencesClass()
-	rv := objc.SendIfResponds[Preferences](objc.ID(class.class), objc.Sel("new"))
 	return rv
 }

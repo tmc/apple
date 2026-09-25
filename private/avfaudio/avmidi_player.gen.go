@@ -48,7 +48,7 @@ func (ac AVMIDIPlayerClass) Alloc() AVMIDIPlayer {
 //   - [AVMIDIPlayer.DestroyBase]
 //   - [AVMIDIPlayer.HostTimeForBeats]
 //   - [AVMIDIPlayer.InitBase]
-//   - [AVMIDIPlayer.Playing]
+//   - [AVMIDIPlayer.IsPlaying]
 type AVMIDIPlayer struct {
 	objectivec.Object
 }
@@ -69,7 +69,7 @@ var _ IAVMIDIPlayer = AVMIDIPlayer{}
 //   - [IAVMIDIPlayer.DestroyBase]
 //   - [IAVMIDIPlayer.HostTimeForBeats]
 //   - [IAVMIDIPlayer.InitBase]
-//   - [IAVMIDIPlayer.Playing]
+//   - [IAVMIDIPlayer.IsPlaying]
 type IAVMIDIPlayer interface {
 	objectivec.IObject
 
@@ -79,7 +79,7 @@ type IAVMIDIPlayer interface {
 	DestroyBase()
 	HostTimeForBeats(beats float64) uint64
 	InitBase() AVMIDIPlayer
-	Playing() bool
+	IsPlaying() bool
 }
 
 // Init initializes the instance.
@@ -123,7 +123,7 @@ func (a AVMIDIPlayer) InitBase() AVMIDIPlayer {
 	return rv
 }
 
-func (a AVMIDIPlayer) Playing() bool {
-	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("playing"))
+func (a AVMIDIPlayer) IsPlaying() bool {
+	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("isPlaying"))
 	return rv
 }

@@ -108,12 +108,12 @@ type IAVVCAudioBuffer interface {
 	Data() unsafe.Pointer
 	PacketDescriptionCapacity() int32
 	PacketDescriptionCount() int32
-	PacketDescriptions() coreaudiotypes.AudioStreamPacketDescription
+	PacketDescriptions() *coreaudiotypes.AudioStreamPacketDescription
 	RemoteVoiceActivityAvailable() bool
 	RemoteVoiceActivityRMS() byte
 	RemoteVoiceActivityVAD() byte
 	SetPacketDescriptionsCount(descriptions []coreaudiotypes.AudioStreamPacketDescription, count int32)
-	StreamDescription() coreaudiotypes.AudioStreamBasicDescription
+	StreamDescription() *coreaudiotypes.AudioStreamBasicDescription
 	TimeStamp() uint64
 	SetTimeStamp(value uint64)
 	UpsamplingSourceAudio() bool
@@ -180,9 +180,9 @@ func (a AVVCAudioBuffer) PacketDescriptionCount() int32 {
 	rv := objc.SendIfResponds[int32](a.ID, objc.Sel("packetDescriptionCount"))
 	return rv
 }
-func (a AVVCAudioBuffer) PacketDescriptions() coreaudiotypes.AudioStreamPacketDescription {
-	rv := objc.SendIfResponds[coreaudiotypes.AudioStreamPacketDescription](a.ID, objc.Sel("packetDescriptions"))
-	return coreaudiotypes.AudioStreamPacketDescription(rv)
+func (a AVVCAudioBuffer) PacketDescriptions() *coreaudiotypes.AudioStreamPacketDescription {
+	rv := objc.SendIfResponds[unsafe.Pointer](a.ID, objc.Sel("packetDescriptions"))
+	return (*coreaudiotypes.AudioStreamPacketDescription)(rv)
 }
 func (a AVVCAudioBuffer) RemoteVoiceActivityAvailable() bool {
 	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("remoteVoiceActivityAvailable"))
@@ -196,9 +196,9 @@ func (a AVVCAudioBuffer) RemoteVoiceActivityVAD() byte {
 	rv := objc.SendIfResponds[byte](a.ID, objc.Sel("remoteVoiceActivityVAD"))
 	return rv
 }
-func (a AVVCAudioBuffer) StreamDescription() coreaudiotypes.AudioStreamBasicDescription {
-	rv := objc.SendIfResponds[coreaudiotypes.AudioStreamBasicDescription](a.ID, objc.Sel("streamDescription"))
-	return coreaudiotypes.AudioStreamBasicDescription(rv)
+func (a AVVCAudioBuffer) StreamDescription() *coreaudiotypes.AudioStreamBasicDescription {
+	rv := objc.SendIfResponds[unsafe.Pointer](a.ID, objc.Sel("streamDescription"))
+	return (*coreaudiotypes.AudioStreamBasicDescription)(rv)
 }
 func (a AVVCAudioBuffer) TimeStamp() uint64 {
 	rv := objc.SendIfResponds[uint64](a.ID, objc.Sel("timeStamp"))

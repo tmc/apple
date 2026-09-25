@@ -48,7 +48,6 @@ func (vc VZMailboxDeviceConfigurationClass) Alloc() VZMailboxDeviceConfiguration
 // # Methods
 //
 //   - [VZMailboxDeviceConfiguration._init]
-//   - [VZMailboxDeviceConfiguration._mailboxDevice]
 //   - [VZMailboxDeviceConfiguration.Attachment]
 //   - [VZMailboxDeviceConfiguration.SetAttachment]
 //   - [VZMailboxDeviceConfiguration.ValidateWithError]
@@ -73,7 +72,6 @@ var _ IVZMailboxDeviceConfiguration = VZMailboxDeviceConfiguration{}
 // # Methods
 //
 //   - [IVZMailboxDeviceConfiguration._init]
-//   - [IVZMailboxDeviceConfiguration._mailboxDevice]
 //   - [IVZMailboxDeviceConfiguration.Attachment]
 //   - [IVZMailboxDeviceConfiguration.SetAttachment]
 //   - [IVZMailboxDeviceConfiguration.ValidateWithError]
@@ -87,7 +85,6 @@ type IVZMailboxDeviceConfiguration interface {
 	// Topic: Methods
 
 	_init() objectivec.IObject
-	_mailboxDevice() unsafe.Pointer
 	Attachment() IVZMailboxDeviceAttachment
 	SetAttachment(value IVZMailboxDeviceAttachment)
 	ValidateWithError() (bool, error)
@@ -122,7 +119,7 @@ func (v VZMailboxDeviceConfiguration) _init() objectivec.IObject {
 }
 func (v VZMailboxDeviceConfiguration) ValidateWithError() (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](v.ID, objc.Sel("validateWithError:"), unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("validateWithError:"), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -134,23 +131,6 @@ func (v VZMailboxDeviceConfiguration) ValidateWithError() (bool, error) {
 
 }
 
-func (v VZMailboxDeviceConfiguration) _mailboxDevice() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](v.ID, objc.Sel("_mailboxDevice"))
-	return rv
-}
-
-// CanMailboxDevice reports whether the receiver responds to the private selector _mailboxDevice.
-func (v VZMailboxDeviceConfiguration) CanMailboxDevice() bool {
-	return objc.RespondsToSelector(v.ID, objc.Sel("_mailboxDevice"))
-}
-
-// MailboxDevice is an exported wrapper for the private property _mailboxDevice.
-func (v VZMailboxDeviceConfiguration) MailboxDevice() (unsafe.Pointer, error) {
-	if !objc.RespondsToSelector(v.ID, objc.Sel("_mailboxDevice")) {
-		return nil, &objc.UnrecognizedSelectorError{Selector: "_mailboxDevice"}
-	}
-	return v._mailboxDevice(), nil
-}
 func (v VZMailboxDeviceConfiguration) Attachment() IVZMailboxDeviceAttachment {
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("attachment"))
 	return VZMailboxDeviceAttachmentFromID(objc.ID(rv))

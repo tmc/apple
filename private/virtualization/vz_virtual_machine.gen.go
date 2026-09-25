@@ -471,7 +471,7 @@ func (v VZVirtualMachine) CanShouldSendHIDReports() bool {
 }
 func (v VZVirtualMachine) _validateRestrictedModeSupportWithError() (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](v.ID, objc.Sel("_validateRestrictedModeSupportWithError:"), unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("_validateRestrictedModeSupportWithError:"), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -599,7 +599,7 @@ func (v VZVirtualMachine) CrashContextMessage() (string, error) {
 	return v._crashContextMessage(), nil
 }
 func (v VZVirtualMachine) Set_crashContextMessage(value string) {
-	objc.SendIfResponds[struct{}](v.ID, objc.Sel("set_crashContextMessage:"), objc.String(value))
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setCrashContextMessage:"), objc.String(value))
 }
 func (v VZVirtualMachine) _currentConfiguration() IVZVirtualMachineConfiguration {
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_currentConfiguration"))
@@ -721,7 +721,7 @@ func (v VZVirtualMachine) Name() (string, error) {
 	return v._name(), nil
 }
 func (v VZVirtualMachine) Set_name(value string) {
-	objc.SendIfResponds[struct{}](v.ID, objc.Sel("set_name:"), objc.String(value))
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setName:"), objc.String(value))
 }
 func (v VZVirtualMachine) _pointingDevices() foundation.INSArray {
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_pointingDevices"))

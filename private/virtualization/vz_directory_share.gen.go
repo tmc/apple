@@ -4,7 +4,6 @@ package virtualization
 
 import (
 	"sync"
-	"unsafe"
 
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
@@ -47,7 +46,6 @@ func (vc VZDirectoryShareClass) Alloc() VZDirectoryShare {
 // # Methods
 //
 //   - [VZDirectoryShare._init]
-//   - [VZDirectoryShare._share]
 //   - [VZDirectoryShare.DebugDescription]
 //   - [VZDirectoryShare.Description]
 //   - [VZDirectoryShare.Hash]
@@ -69,7 +67,6 @@ var _ IVZDirectoryShare = VZDirectoryShare{}
 // # Methods
 //
 //   - [IVZDirectoryShare._init]
-//   - [IVZDirectoryShare._share]
 //   - [IVZDirectoryShare.DebugDescription]
 //   - [IVZDirectoryShare.Description]
 //   - [IVZDirectoryShare.Hash]
@@ -80,7 +77,6 @@ type IVZDirectoryShare interface {
 	// Topic: Methods
 
 	_init() objectivec.IObject
-	_share() unsafe.Pointer
 	DebugDescription() string
 	Description() string
 	Hash() uint64
@@ -111,23 +107,6 @@ func (v VZDirectoryShare) _init() objectivec.IObject {
 	return objectivec.Object{ID: rv}
 }
 
-func (v VZDirectoryShare) _share() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](v.ID, objc.Sel("_share"))
-	return rv
-}
-
-// CanShare reports whether the receiver responds to the private selector _share.
-func (v VZDirectoryShare) CanShare() bool {
-	return objc.RespondsToSelector(v.ID, objc.Sel("_share"))
-}
-
-// Share is an exported wrapper for the private property _share.
-func (v VZDirectoryShare) Share() (unsafe.Pointer, error) {
-	if !objc.RespondsToSelector(v.ID, objc.Sel("_share")) {
-		return nil, &objc.UnrecognizedSelectorError{Selector: "_share"}
-	}
-	return v._share(), nil
-}
 func (v VZDirectoryShare) DebugDescription() string {
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("debugDescription"))
 	return foundation.NSStringFromID(rv).String()

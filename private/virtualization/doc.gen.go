@@ -11,8 +11,8 @@
 //   - [VZVNCServer]
 //   - [VZFramebufferView]
 //   - [VZMacPlatformConfiguration]
-//   - [VZCustomMMIODeviceConfiguration]
 //   - [VZIOUSBHostPassthroughDevice]
+//   - [VZCustomMMIODeviceConfiguration]
 //   - [VZMacGraphicsDeviceConfiguration]
 package virtualization
 

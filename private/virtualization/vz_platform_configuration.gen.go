@@ -4,7 +4,6 @@ package virtualization
 
 import (
 	"sync"
-	"unsafe"
 
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
@@ -47,7 +46,6 @@ func (vc VZPlatformConfigurationClass) Alloc() VZPlatformConfiguration {
 // # Methods
 //
 //   - [VZPlatformConfiguration._init]
-//   - [VZPlatformConfiguration._platform]
 //   - [VZPlatformConfiguration.DebugDescription]
 //   - [VZPlatformConfiguration.Description]
 //   - [VZPlatformConfiguration.Hash]
@@ -69,7 +67,6 @@ var _ IVZPlatformConfiguration = VZPlatformConfiguration{}
 // # Methods
 //
 //   - [IVZPlatformConfiguration._init]
-//   - [IVZPlatformConfiguration._platform]
 //   - [IVZPlatformConfiguration.DebugDescription]
 //   - [IVZPlatformConfiguration.Description]
 //   - [IVZPlatformConfiguration.Hash]
@@ -80,7 +77,6 @@ type IVZPlatformConfiguration interface {
 	// Topic: Methods
 
 	_init() objectivec.IObject
-	_platform() unsafe.Pointer
 	DebugDescription() string
 	Description() string
 	Hash() uint64
@@ -111,23 +107,6 @@ func (v VZPlatformConfiguration) _init() objectivec.IObject {
 	return objectivec.Object{ID: rv}
 }
 
-func (v VZPlatformConfiguration) _platform() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](v.ID, objc.Sel("_platform"))
-	return rv
-}
-
-// CanPlatform reports whether the receiver responds to the private selector _platform.
-func (v VZPlatformConfiguration) CanPlatform() bool {
-	return objc.RespondsToSelector(v.ID, objc.Sel("_platform"))
-}
-
-// Platform is an exported wrapper for the private property _platform.
-func (v VZPlatformConfiguration) Platform() (unsafe.Pointer, error) {
-	if !objc.RespondsToSelector(v.ID, objc.Sel("_platform")) {
-		return nil, &objc.UnrecognizedSelectorError{Selector: "_platform"}
-	}
-	return v._platform(), nil
-}
 func (v VZPlatformConfiguration) DebugDescription() string {
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("debugDescription"))
 	return foundation.NSStringFromID(rv).String()

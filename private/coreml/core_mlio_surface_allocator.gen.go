@@ -59,21 +59,8 @@ type ICoreMLIOSurfaceAllocator interface {
 	objectivec.IObject
 }
 
-// Init initializes the instance.
-func (c CoreMLIOSurfaceAllocator) Init() CoreMLIOSurfaceAllocator {
-	rv := objc.SendIfResponds[CoreMLIOSurfaceAllocator](c.ID, objc.Sel("init"))
-	return rv
-}
-
 // Autorelease adds the receiver to the current autorelease pool.
 func (c CoreMLIOSurfaceAllocator) Autorelease() CoreMLIOSurfaceAllocator {
 	rv := objc.SendIfResponds[CoreMLIOSurfaceAllocator](c.ID, objc.Sel("autorelease"))
-	return rv
-}
-
-// NewCoreMLIOSurfaceAllocator creates a new CoreMLIOSurfaceAllocator instance.
-func NewCoreMLIOSurfaceAllocator() CoreMLIOSurfaceAllocator {
-	class := getCoreMLIOSurfaceAllocatorClass()
-	rv := objc.SendIfResponds[CoreMLIOSurfaceAllocator](objc.ID(class.class), objc.Sel("new"))
 	return rv
 }

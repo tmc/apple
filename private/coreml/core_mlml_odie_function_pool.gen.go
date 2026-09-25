@@ -59,21 +59,8 @@ type ICoreMLMLOdieFunctionPool interface {
 	objectivec.IObject
 }
 
-// Init initializes the instance.
-func (c CoreMLMLOdieFunctionPool) Init() CoreMLMLOdieFunctionPool {
-	rv := objc.SendIfResponds[CoreMLMLOdieFunctionPool](c.ID, objc.Sel("init"))
-	return rv
-}
-
 // Autorelease adds the receiver to the current autorelease pool.
 func (c CoreMLMLOdieFunctionPool) Autorelease() CoreMLMLOdieFunctionPool {
 	rv := objc.SendIfResponds[CoreMLMLOdieFunctionPool](c.ID, objc.Sel("autorelease"))
-	return rv
-}
-
-// NewCoreMLMLOdieFunctionPool creates a new CoreMLMLOdieFunctionPool instance.
-func NewCoreMLMLOdieFunctionPool() CoreMLMLOdieFunctionPool {
-	class := getCoreMLMLOdieFunctionPoolClass()
-	rv := objc.SendIfResponds[CoreMLMLOdieFunctionPool](objc.ID(class.class), objc.Sel("new"))
 	return rv
 }

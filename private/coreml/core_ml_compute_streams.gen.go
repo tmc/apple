@@ -59,21 +59,8 @@ type ICoreMLComputeStreams interface {
 	objectivec.IObject
 }
 
-// Init initializes the instance.
-func (c CoreMLComputeStreams) Init() CoreMLComputeStreams {
-	rv := objc.SendIfResponds[CoreMLComputeStreams](c.ID, objc.Sel("init"))
-	return rv
-}
-
 // Autorelease adds the receiver to the current autorelease pool.
 func (c CoreMLComputeStreams) Autorelease() CoreMLComputeStreams {
 	rv := objc.SendIfResponds[CoreMLComputeStreams](c.ID, objc.Sel("autorelease"))
-	return rv
-}
-
-// NewCoreMLComputeStreams creates a new CoreMLComputeStreams instance.
-func NewCoreMLComputeStreams() CoreMLComputeStreams {
-	class := getCoreMLComputeStreamsClass()
-	rv := objc.SendIfResponds[CoreMLComputeStreams](objc.ID(class.class), objc.Sel("new"))
 	return rv
 }

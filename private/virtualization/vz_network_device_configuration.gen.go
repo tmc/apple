@@ -4,7 +4,6 @@ package virtualization
 
 import (
 	"sync"
-	"unsafe"
 
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
@@ -47,7 +46,6 @@ func (vc VZNetworkDeviceConfigurationClass) Alloc() VZNetworkDeviceConfiguration
 // # Methods
 //
 //   - [VZNetworkDeviceConfiguration._init]
-//   - [VZNetworkDeviceConfiguration._networkDevice]
 //   - [VZNetworkDeviceConfiguration.MakeNetworkDeviceForVirtualMachineNetworkDeviceIndex]
 //   - [VZNetworkDeviceConfiguration.DebugDescription]
 //   - [VZNetworkDeviceConfiguration.Description]
@@ -70,7 +68,6 @@ var _ IVZNetworkDeviceConfiguration = VZNetworkDeviceConfiguration{}
 // # Methods
 //
 //   - [IVZNetworkDeviceConfiguration._init]
-//   - [IVZNetworkDeviceConfiguration._networkDevice]
 //   - [IVZNetworkDeviceConfiguration.MakeNetworkDeviceForVirtualMachineNetworkDeviceIndex]
 //   - [IVZNetworkDeviceConfiguration.DebugDescription]
 //   - [IVZNetworkDeviceConfiguration.Description]
@@ -82,7 +79,6 @@ type IVZNetworkDeviceConfiguration interface {
 	// Topic: Methods
 
 	_init() objectivec.IObject
-	_networkDevice() unsafe.Pointer
 	MakeNetworkDeviceForVirtualMachineNetworkDeviceIndex(machine objectivec.IObject, index uint64) objectivec.IObject
 	DebugDescription() string
 	Description() string
@@ -118,23 +114,6 @@ func (v VZNetworkDeviceConfiguration) MakeNetworkDeviceForVirtualMachineNetworkD
 	return objectivec.Object{ID: rv}
 }
 
-func (v VZNetworkDeviceConfiguration) _networkDevice() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](v.ID, objc.Sel("_networkDevice"))
-	return rv
-}
-
-// CanNetworkDevice reports whether the receiver responds to the private selector _networkDevice.
-func (v VZNetworkDeviceConfiguration) CanNetworkDevice() bool {
-	return objc.RespondsToSelector(v.ID, objc.Sel("_networkDevice"))
-}
-
-// NetworkDevice is an exported wrapper for the private property _networkDevice.
-func (v VZNetworkDeviceConfiguration) NetworkDevice() (unsafe.Pointer, error) {
-	if !objc.RespondsToSelector(v.ID, objc.Sel("_networkDevice")) {
-		return nil, &objc.UnrecognizedSelectorError{Selector: "_networkDevice"}
-	}
-	return v._networkDevice(), nil
-}
 func (v VZNetworkDeviceConfiguration) DebugDescription() string {
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("debugDescription"))
 	return foundation.NSStringFromID(rv).String()

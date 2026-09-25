@@ -84,7 +84,7 @@ func NewDiskImages2() DiskImages2 {
 
 func (_DiskImages2Class DiskImages2Class) AttachWithParamsHandleError(params IDIAttachParams, handle *DIDeviceHandle) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](objc.ID(_DiskImages2Class.class), objc.Sel("attachWithParams:handle:error:"), params, unsafe.Pointer(handle), unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](objc.ID(_DiskImages2Class.class), objc.Sel("attachWithParams:handle:error:"), params, unsafe.Pointer(handle), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -97,7 +97,7 @@ func (_DiskImages2Class DiskImages2Class) AttachWithParamsHandleError(params IDI
 }
 func (_DiskImages2Class DiskImages2Class) ManagedAttachWithParamsHandleError(params IDIAttachParams, handle *DIDeviceHandle) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](objc.ID(_DiskImages2Class.class), objc.Sel("managedAttachWithParams:handle:error:"), params, unsafe.Pointer(handle), unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](objc.ID(_DiskImages2Class.class), objc.Sel("managedAttachWithParams:handle:error:"), params, unsafe.Pointer(handle), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -110,7 +110,7 @@ func (_DiskImages2Class DiskImages2Class) ManagedAttachWithParamsHandleError(par
 }
 func (_DiskImages2Class DiskImages2Class) CreateBlankWithParamsError(params IDICreateASIFParams) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](objc.ID(_DiskImages2Class.class), objc.Sel("createBlankWithParams:error:"), params, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](objc.ID(_DiskImages2Class.class), objc.Sel("createBlankWithParams:error:"), params, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -123,7 +123,7 @@ func (_DiskImages2Class DiskImages2Class) CreateBlankWithParamsError(params IDIC
 }
 func (_DiskImages2Class DiskImages2Class) ResizeWithParamsError(params IDIResizeParams) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](objc.ID(_DiskImages2Class.class), objc.Sel("resizeWithParams:error:"), params, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](objc.ID(_DiskImages2Class.class), objc.Sel("resizeWithParams:error:"), params, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -136,7 +136,7 @@ func (_DiskImages2Class DiskImages2Class) ResizeWithParamsError(params IDIResize
 }
 func (_DiskImages2Class DiskImages2Class) RetrieveInfoWithParamsError(params IDIImageInfoParams) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](objc.ID(_DiskImages2Class.class), objc.Sel("retrieveInfoWithParams:error:"), params, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](objc.ID(_DiskImages2Class.class), objc.Sel("retrieveInfoWithParams:error:"), params, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -149,7 +149,7 @@ func (_DiskImages2Class DiskImages2Class) RetrieveInfoWithParamsError(params IDI
 }
 func (_DiskImages2Class DiskImages2Class) ConvertWithParamsError(params objectivec.IObject) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](objc.ID(_DiskImages2Class.class), objc.Sel("convertWithParams:error:"), params, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](objc.ID(_DiskImages2Class.class), objc.Sel("convertWithParams:error:"), params, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -162,7 +162,7 @@ func (_DiskImages2Class DiskImages2Class) ConvertWithParamsError(params objectiv
 }
 func (_DiskImages2Class DiskImages2Class) VerifyWithParamsError(params objectivec.IObject) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](objc.ID(_DiskImages2Class.class), objc.Sel("verifyWithParams:error:"), params, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](objc.ID(_DiskImages2Class.class), objc.Sel("verifyWithParams:error:"), params, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -175,7 +175,7 @@ func (_DiskImages2Class DiskImages2Class) VerifyWithParamsError(params objective
 }
 func (_DiskImages2Class DiskImages2Class) ChangePasswordWithParamsError(params objectivec.IObject) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](objc.ID(_DiskImages2Class.class), objc.Sel("changePasswordWithParams:error:"), params, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](objc.ID(_DiskImages2Class.class), objc.Sel("changePasswordWithParams:error:"), params, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -188,7 +188,7 @@ func (_DiskImages2Class DiskImages2Class) ChangePasswordWithParamsError(params o
 }
 func (_DiskImages2Class DiskImages2Class) EmbedUserDataWithParamsError(params objectivec.IObject) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](objc.ID(_DiskImages2Class.class), objc.Sel("embedUserDataWithParams:error:"), params, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](objc.ID(_DiskImages2Class.class), objc.Sel("embedUserDataWithParams:error:"), params, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -201,7 +201,7 @@ func (_DiskImages2Class DiskImages2Class) EmbedUserDataWithParamsError(params ob
 }
 func (_DiskImages2Class DiskImages2Class) RetrieveUserDataWithParamsError(params objectivec.IObject) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](objc.ID(_DiskImages2Class.class), objc.Sel("retrieveUserDataWithParams:error:"), params, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](objc.ID(_DiskImages2Class.class), objc.Sel("retrieveUserDataWithParams:error:"), params, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -214,7 +214,7 @@ func (_DiskImages2Class DiskImages2Class) RetrieveUserDataWithParamsError(params
 }
 func (_DiskImages2Class DiskImages2Class) ImageURLFromDeviceError(device string) (foundation.NSURL, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](objc.ID(_DiskImages2Class.class), objc.Sel("imageURLFromDevice:error:"), objc.String(device), unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](objc.ID(_DiskImages2Class.class), objc.Sel("imageURLFromDevice:error:"), objc.String(device), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return foundation.NSURL{}, foundation.NSErrorFrom(errorPtr)
@@ -224,7 +224,7 @@ func (_DiskImages2Class DiskImages2Class) ImageURLFromDeviceError(device string)
 }
 func (_DiskImages2Class DiskImages2Class) IsEncryptedImageWithURLError(url foundation.NSURL) (foundation.NSNumber, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](objc.ID(_DiskImages2Class.class), objc.Sel("isEncryptedImageWithURL:error:"), url, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](objc.ID(_DiskImages2Class.class), objc.Sel("isEncryptedImageWithURL:error:"), url, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return foundation.NSNumber{}, foundation.NSErrorFrom(errorPtr)

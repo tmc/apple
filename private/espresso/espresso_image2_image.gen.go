@@ -48,11 +48,8 @@ func (ec EspressoImage2ImageClass) Alloc() EspressoImage2Image {
 //   - [EspressoImage2Image.AddNoiseLayer]
 //   - [EspressoImage2Image.AggregateWisdom]
 //   - [EspressoImage2Image.Benchmark]
-//   - [EspressoImage2Image.EncodeToCommandBufferSourceTextureDestinationTextureCropRect]
-//   - [EspressoImage2Image.EncodeToCommandBufferSourceTextureDestinationTextureCropRectDestinationRect]
 //   - [EspressoImage2Image.Flip_y]
 //   - [EspressoImage2Image.SetFlip_y]
-//   - [EspressoImage2Image.GetEspressoNetwork]
 //   - [EspressoImage2Image.GetInternalDataForKey]
 //   - [EspressoImage2Image.Height]
 //   - [EspressoImage2Image.Load]
@@ -64,14 +61,12 @@ func (ec EspressoImage2ImageClass) Alloc() EspressoImage2Image {
 //   - [EspressoImage2Image.ReshapeToResolutionPreset]
 //   - [EspressoImage2Image.ReshapeToResolutionPresetAspectRatio]
 //   - [EspressoImage2Image.ReshapeToWidthAndHeight]
-//   - [EspressoImage2Image.ResolutionForPreset]
 //   - [EspressoImage2Image.Rotation_degrees]
 //   - [EspressoImage2Image.SetRotation_degrees]
 //   - [EspressoImage2Image.SetupWithQueue]
 //   - [EspressoImage2Image.SimpleLinearResizeSourceTextureDestinationTexture]
 //   - [EspressoImage2Image.StyleName]
 //   - [EspressoImage2Image.SubmitToQueueWithSourceTextureDestinationTexture]
-//   - [EspressoImage2Image.SubmitToQueueWithSourceTextureDestinationTextureCropRect]
 //   - [EspressoImage2Image.Tune]
 //   - [EspressoImage2Image.TweakValue]
 //   - [EspressoImage2Image.WasReshaped]
@@ -100,11 +95,8 @@ var _ IEspressoImage2Image = EspressoImage2Image{}
 //   - [IEspressoImage2Image.AddNoiseLayer]
 //   - [IEspressoImage2Image.AggregateWisdom]
 //   - [IEspressoImage2Image.Benchmark]
-//   - [IEspressoImage2Image.EncodeToCommandBufferSourceTextureDestinationTextureCropRect]
-//   - [IEspressoImage2Image.EncodeToCommandBufferSourceTextureDestinationTextureCropRectDestinationRect]
 //   - [IEspressoImage2Image.Flip_y]
 //   - [IEspressoImage2Image.SetFlip_y]
-//   - [IEspressoImage2Image.GetEspressoNetwork]
 //   - [IEspressoImage2Image.GetInternalDataForKey]
 //   - [IEspressoImage2Image.Height]
 //   - [IEspressoImage2Image.Load]
@@ -116,14 +108,12 @@ var _ IEspressoImage2Image = EspressoImage2Image{}
 //   - [IEspressoImage2Image.ReshapeToResolutionPreset]
 //   - [IEspressoImage2Image.ReshapeToResolutionPresetAspectRatio]
 //   - [IEspressoImage2Image.ReshapeToWidthAndHeight]
-//   - [IEspressoImage2Image.ResolutionForPreset]
 //   - [IEspressoImage2Image.Rotation_degrees]
 //   - [IEspressoImage2Image.SetRotation_degrees]
 //   - [IEspressoImage2Image.SetupWithQueue]
 //   - [IEspressoImage2Image.SimpleLinearResizeSourceTextureDestinationTexture]
 //   - [IEspressoImage2Image.StyleName]
 //   - [IEspressoImage2Image.SubmitToQueueWithSourceTextureDestinationTexture]
-//   - [IEspressoImage2Image.SubmitToQueueWithSourceTextureDestinationTextureCropRect]
 //   - [IEspressoImage2Image.Tune]
 //   - [IEspressoImage2Image.TweakValue]
 //   - [IEspressoImage2Image.WasReshaped]
@@ -141,11 +131,8 @@ type IEspressoImage2Image interface {
 	AddNoiseLayer()
 	AggregateWisdom(wisdom unsafe.Pointer)
 	Benchmark() float32
-	EncodeToCommandBufferSourceTextureDestinationTextureCropRect(buffer objectivec.IObject, texture objectivec.IObject, texture2 objectivec.IObject, rect unsafe.Pointer) int32
-	EncodeToCommandBufferSourceTextureDestinationTextureCropRectDestinationRect(buffer objectivec.IObject, texture objectivec.IObject, texture2 objectivec.IObject, rect unsafe.Pointer, rect2 unsafe.Pointer) int32
 	Flip_y() int32
 	SetFlip_y(value int32)
-	GetEspressoNetwork() unsafe.Pointer
 	GetInternalDataForKey(key objectivec.IObject) objectivec.IObject
 	Height() int32
 	Load(load objectivec.IObject) int32
@@ -157,14 +144,12 @@ type IEspressoImage2Image interface {
 	ReshapeToResolutionPreset(preset int64) int32
 	ReshapeToResolutionPresetAspectRatio(preset int64, ratio float32) int32
 	ReshapeToWidthAndHeight(width int32, height int32) int32
-	ResolutionForPreset(preset int64) unsafe.Pointer
 	Rotation_degrees() int32
 	SetRotation_degrees(value int32)
 	SetupWithQueue(queue objectivec.IObject) objectivec.IObject
 	SimpleLinearResizeSourceTextureDestinationTexture(resize objectivec.IObject, texture objectivec.IObject, texture2 objectivec.IObject)
 	StyleName() objectivec.IObject
 	SubmitToQueueWithSourceTextureDestinationTexture(texture objectivec.IObject, texture2 objectivec.IObject) int32
-	SubmitToQueueWithSourceTextureDestinationTextureCropRect(texture objectivec.IObject, texture2 objectivec.IObject, rect unsafe.Pointer) int32
 	Tune()
 	TweakValue(tweak objectivec.IObject, value float32)
 	WasReshaped() int32
@@ -211,18 +196,6 @@ func (e EspressoImage2Image) Benchmark() float32 {
 	rv := objc.SendIfResponds[float32](e.ID, objc.Sel("benchmark"))
 	return rv
 }
-func (e EspressoImage2Image) EncodeToCommandBufferSourceTextureDestinationTextureCropRect(buffer objectivec.IObject, texture objectivec.IObject, texture2 objectivec.IObject, rect unsafe.Pointer) int32 {
-	rv := objc.SendIfResponds[int32](e.ID, objc.Sel("encodeToCommandBuffer:sourceTexture:destinationTexture:cropRect:"), buffer, texture, texture2, rect)
-	return rv
-}
-func (e EspressoImage2Image) EncodeToCommandBufferSourceTextureDestinationTextureCropRectDestinationRect(buffer objectivec.IObject, texture objectivec.IObject, texture2 objectivec.IObject, rect unsafe.Pointer, rect2 unsafe.Pointer) int32 {
-	rv := objc.SendIfResponds[int32](e.ID, objc.Sel("encodeToCommandBuffer:sourceTexture:destinationTexture:cropRect:destinationRect:"), buffer, texture, texture2, rect, rect2)
-	return rv
-}
-func (e EspressoImage2Image) GetEspressoNetwork() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](e.ID, objc.Sel("getEspressoNetwork"))
-	return rv
-}
 func (e EspressoImage2Image) GetInternalDataForKey(key objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](e.ID, objc.Sel("getInternalDataForKey:"), key)
 	return objectivec.Object{ID: rv}
@@ -265,10 +238,6 @@ func (e EspressoImage2Image) ReshapeToWidthAndHeight(width int32, height int32) 
 	rv := objc.SendIfResponds[int32](e.ID, objc.Sel("reshapeToWidth:andHeight:"), width, height)
 	return rv
 }
-func (e EspressoImage2Image) ResolutionForPreset(preset int64) unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](e.ID, objc.Sel("resolutionForPreset:"), preset)
-	return rv
-}
 func (e EspressoImage2Image) SetupWithQueue(queue objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](e.ID, objc.Sel("setupWithQueue:"), queue)
 	return objectivec.Object{ID: rv}
@@ -282,10 +251,6 @@ func (e EspressoImage2Image) StyleName() objectivec.IObject {
 }
 func (e EspressoImage2Image) SubmitToQueueWithSourceTextureDestinationTexture(texture objectivec.IObject, texture2 objectivec.IObject) int32 {
 	rv := objc.SendIfResponds[int32](e.ID, objc.Sel("submitToQueueWithSourceTexture:destinationTexture:"), texture, texture2)
-	return rv
-}
-func (e EspressoImage2Image) SubmitToQueueWithSourceTextureDestinationTextureCropRect(texture objectivec.IObject, texture2 objectivec.IObject, rect unsafe.Pointer) int32 {
-	rv := objc.SendIfResponds[int32](e.ID, objc.Sel("submitToQueueWithSourceTexture:destinationTexture:cropRect:"), texture, texture2, rect)
 	return rv
 }
 func (e EspressoImage2Image) Tune() {

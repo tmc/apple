@@ -59,21 +59,8 @@ type ICoreMLMLModelTensorAsyncEvent interface {
 	objectivec.IObject
 }
 
-// Init initializes the instance.
-func (c CoreMLMLModelTensorAsyncEvent) Init() CoreMLMLModelTensorAsyncEvent {
-	rv := objc.SendIfResponds[CoreMLMLModelTensorAsyncEvent](c.ID, objc.Sel("init"))
-	return rv
-}
-
 // Autorelease adds the receiver to the current autorelease pool.
 func (c CoreMLMLModelTensorAsyncEvent) Autorelease() CoreMLMLModelTensorAsyncEvent {
 	rv := objc.SendIfResponds[CoreMLMLModelTensorAsyncEvent](c.ID, objc.Sel("autorelease"))
-	return rv
-}
-
-// NewCoreMLMLModelTensorAsyncEvent creates a new CoreMLMLModelTensorAsyncEvent instance.
-func NewCoreMLMLModelTensorAsyncEvent() CoreMLMLModelTensorAsyncEvent {
-	class := getCoreMLMLModelTensorAsyncEventClass()
-	rv := objc.SendIfResponds[CoreMLMLModelTensorAsyncEvent](objc.ID(class.class), objc.Sel("new"))
 	return rv
 }

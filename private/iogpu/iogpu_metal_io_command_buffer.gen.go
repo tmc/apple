@@ -59,7 +59,6 @@ func (ic IOGPUMetalIOCommandBufferClass) Alloc() IOGPUMetalIOCommandBuffer {
 //   - [IOGPUMetalIOCommandBuffer.HasFollowOnWork]
 //   - [IOGPUMetalIOCommandBuffer.IsCommitted]
 //   - [IOGPUMetalIOCommandBuffer.LoadBufferOffsetSizeHandleHandleOffset]
-//   - [IOGPUMetalIOCommandBuffer.LoadTextureSliceLevelSizeBytesPerRowBytesPerImageDstOriginHandleHandleOffset]
 //   - [IOGPUMetalIOCommandBuffer.ValidateNotificationCount]
 //   - [IOGPUMetalIOCommandBuffer.InitWithQueue]
 //   - [IOGPUMetalIOCommandBuffer.InitWithQueueResourceListRetained]
@@ -92,7 +91,6 @@ var _ IIOGPUMetalIOCommandBuffer = IOGPUMetalIOCommandBuffer{}
 //   - [IIOGPUMetalIOCommandBuffer.HasFollowOnWork]
 //   - [IIOGPUMetalIOCommandBuffer.IsCommitted]
 //   - [IIOGPUMetalIOCommandBuffer.LoadBufferOffsetSizeHandleHandleOffset]
-//   - [IIOGPUMetalIOCommandBuffer.LoadTextureSliceLevelSizeBytesPerRowBytesPerImageDstOriginHandleHandleOffset]
 //   - [IIOGPUMetalIOCommandBuffer.ValidateNotificationCount]
 //   - [IIOGPUMetalIOCommandBuffer.InitWithQueue]
 //   - [IIOGPUMetalIOCommandBuffer.InitWithQueueResourceListRetained]
@@ -114,7 +112,6 @@ type IIOGPUMetalIOCommandBuffer interface {
 	HasFollowOnWork() bool
 	IsCommitted() bool
 	LoadBufferOffsetSizeHandleHandleOffset(buffer objectivec.IObject, offset uint64, size uint64, handle objectivec.IObject, offset2 uint64)
-	LoadTextureSliceLevelSizeBytesPerRowBytesPerImageDstOriginHandleHandleOffset(texture objectivec.IObject, slice uint64, level uint64, size unsafe.Pointer, row uint64, image uint64, origin unsafe.Pointer, handle objectivec.IObject, offset uint64)
 	ValidateNotificationCount() bool
 	InitWithQueue(queue objectivec.IObject) IOGPUMetalIOCommandBuffer
 	InitWithQueueResourceListRetained(queue objectivec.IObject, list objectivec.IObject, retained bool) IOGPUMetalIOCommandBuffer
@@ -193,9 +190,6 @@ func (i IOGPUMetalIOCommandBuffer) IsCommitted() bool {
 }
 func (i IOGPUMetalIOCommandBuffer) LoadBufferOffsetSizeHandleHandleOffset(buffer objectivec.IObject, offset uint64, size uint64, handle objectivec.IObject, offset2 uint64) {
 	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("loadBuffer:offset:size:handle:handleOffset:"), buffer, offset, size, handle, offset2)
-}
-func (i IOGPUMetalIOCommandBuffer) LoadTextureSliceLevelSizeBytesPerRowBytesPerImageDstOriginHandleHandleOffset(texture objectivec.IObject, slice uint64, level uint64, size unsafe.Pointer, row uint64, image uint64, origin unsafe.Pointer, handle objectivec.IObject, offset uint64) {
-	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("loadTexture:slice:level:size:bytesPerRow:bytesPerImage:dstOrigin:handle:handleOffset:"), texture, slice, level, size, row, image, origin, handle, offset)
 }
 func (i IOGPUMetalIOCommandBuffer) ValidateNotificationCount() bool {
 	rv := objc.SendIfResponds[bool](i.ID, objc.Sel("validateNotificationCount"))

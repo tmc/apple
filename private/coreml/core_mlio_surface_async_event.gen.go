@@ -59,21 +59,8 @@ type ICoreMLIOSurfaceAsyncEvent interface {
 	objectivec.IObject
 }
 
-// Init initializes the instance.
-func (c CoreMLIOSurfaceAsyncEvent) Init() CoreMLIOSurfaceAsyncEvent {
-	rv := objc.SendIfResponds[CoreMLIOSurfaceAsyncEvent](c.ID, objc.Sel("init"))
-	return rv
-}
-
 // Autorelease adds the receiver to the current autorelease pool.
 func (c CoreMLIOSurfaceAsyncEvent) Autorelease() CoreMLIOSurfaceAsyncEvent {
 	rv := objc.SendIfResponds[CoreMLIOSurfaceAsyncEvent](c.ID, objc.Sel("autorelease"))
-	return rv
-}
-
-// NewCoreMLIOSurfaceAsyncEvent creates a new CoreMLIOSurfaceAsyncEvent instance.
-func NewCoreMLIOSurfaceAsyncEvent() CoreMLIOSurfaceAsyncEvent {
-	class := getCoreMLIOSurfaceAsyncEventClass()
-	rv := objc.SendIfResponds[CoreMLIOSurfaceAsyncEvent](objc.ID(class.class), objc.Sel("new"))
 	return rv
 }

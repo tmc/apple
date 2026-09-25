@@ -147,7 +147,7 @@ func (s SLDataTimelineConfig) CreateCancellableMachRecvSourceWithQueueCancelActi
 	_block1, _cleanup1 := NewVoidBlock(action)
 	defer _cleanup1()
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](s.ID, objc.Sel("createCancellableMachRecvSourceWithQueue:cancelAction:error:"), queue, objc.ID(_block1), unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("createCancellableMachRecvSourceWithQueue:cancelAction:error:"), queue, objc.ID(_block1), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)

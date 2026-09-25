@@ -91,7 +91,7 @@ func (_MLModelIOUtilsClass MLModelIOUtilsClass) DescriptionFromProto(proto unsaf
 }
 func (_MLModelIOUtilsClass MLModelIOUtilsClass) DeserializeInterfaceFormatArchiveError(format unsafe.Pointer, archive unsafe.Pointer) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](objc.ID(_MLModelIOUtilsClass.class), objc.Sel("deserializeInterfaceFormat:archive:error:"), format, archive, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](objc.ID(_MLModelIOUtilsClass.class), objc.Sel("deserializeInterfaceFormat:archive:error:"), format, archive, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -104,7 +104,7 @@ func (_MLModelIOUtilsClass MLModelIOUtilsClass) DeserializeInterfaceFormatArchiv
 }
 func (_MLModelIOUtilsClass MLModelIOUtilsClass) DeserializeMetadataAndInterfaceFromArchiveError(archive unsafe.Pointer) (objectivec.IObject, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](objc.ID(_MLModelIOUtilsClass.class), objc.Sel("deserializeMetadataAndInterfaceFromArchive:error:"), archive, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](objc.ID(_MLModelIOUtilsClass.class), objc.Sel("deserializeMetadataAndInterfaceFromArchive:error:"), archive, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
@@ -114,7 +114,7 @@ func (_MLModelIOUtilsClass MLModelIOUtilsClass) DeserializeMetadataAndInterfaceF
 }
 func (_MLModelIOUtilsClass MLModelIOUtilsClass) DeserializeVersionInfoFromArchiveError(archive unsafe.Pointer) (objectivec.IObject, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](objc.ID(_MLModelIOUtilsClass.class), objc.Sel("deserializeVersionInfoFromArchive:error:"), archive, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](objc.ID(_MLModelIOUtilsClass.class), objc.Sel("deserializeVersionInfoFromArchive:error:"), archive, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
@@ -136,7 +136,7 @@ func (_MLModelIOUtilsClass MLModelIOUtilsClass) InputDescriptionFromInterface(in
 }
 func (_MLModelIOUtilsClass MLModelIOUtilsClass) LoadFromModelSpecificationInArchiveWithClassVersionInfoConfigurationError(archive unsafe.Pointer, class objc.Class, info objectivec.IObject, configuration objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](objc.ID(_MLModelIOUtilsClass.class), objc.Sel("loadFromModelSpecificationInArchive:withClass:versionInfo:configuration:error:"), archive, class, info, configuration, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](objc.ID(_MLModelIOUtilsClass.class), objc.Sel("loadFromModelSpecificationInArchive:withClass:versionInfo:configuration:error:"), archive, class, info, configuration, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
@@ -190,7 +190,7 @@ func (_MLModelIOUtilsClass MLModelIOUtilsClass) RangeFromAllowedSizeRangeProtoMe
 }
 func (_MLModelIOUtilsClass MLModelIOUtilsClass) SerializeInterfaceFormatArchiveError(format unsafe.Pointer, archive unsafe.Pointer) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](objc.ID(_MLModelIOUtilsClass.class), objc.Sel("serializeInterfaceFormat:archive:error:"), format, archive, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](objc.ID(_MLModelIOUtilsClass.class), objc.Sel("serializeInterfaceFormat:archive:error:"), format, archive, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -203,7 +203,7 @@ func (_MLModelIOUtilsClass MLModelIOUtilsClass) SerializeInterfaceFormatArchiveE
 }
 func (_MLModelIOUtilsClass MLModelIOUtilsClass) SerializeMetadataAndInterfaceFromSpecificationArchiveError(specification unsafe.Pointer, archive unsafe.Pointer) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](objc.ID(_MLModelIOUtilsClass.class), objc.Sel("serializeMetadataAndInterfaceFromSpecification:archive:error:"), specification, archive, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](objc.ID(_MLModelIOUtilsClass.class), objc.Sel("serializeMetadataAndInterfaceFromSpecification:archive:error:"), specification, archive, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -216,7 +216,7 @@ func (_MLModelIOUtilsClass MLModelIOUtilsClass) SerializeMetadataAndInterfaceFro
 }
 func (_MLModelIOUtilsClass MLModelIOUtilsClass) SerializeSpecificationToArchiveError(specification unsafe.Pointer, archive unsafe.Pointer) (objectivec.IObject, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](objc.ID(_MLModelIOUtilsClass.class), objc.Sel("serializeSpecification:toArchive:error:"), specification, archive, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](objc.ID(_MLModelIOUtilsClass.class), objc.Sel("serializeSpecification:toArchive:error:"), specification, archive, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
@@ -226,7 +226,7 @@ func (_MLModelIOUtilsClass MLModelIOUtilsClass) SerializeSpecificationToArchiveE
 }
 func (_MLModelIOUtilsClass MLModelIOUtilsClass) SerializeVersionInfoArchiveError(info objectivec.IObject, archive unsafe.Pointer) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](objc.ID(_MLModelIOUtilsClass.class), objc.Sel("serializeVersionInfo:archive:error:"), info, archive, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](objc.ID(_MLModelIOUtilsClass.class), objc.Sel("serializeVersionInfo:archive:error:"), info, archive, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -239,7 +239,7 @@ func (_MLModelIOUtilsClass MLModelIOUtilsClass) SerializeVersionInfoArchiveError
 }
 func (_MLModelIOUtilsClass MLModelIOUtilsClass) SpecificationURLFromModelAtURLError(url foundation.NSURL) (objectivec.IObject, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](objc.ID(_MLModelIOUtilsClass.class), objc.Sel("specificationURLFromModelAtURL:error:"), url, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](objc.ID(_MLModelIOUtilsClass.class), objc.Sel("specificationURLFromModelAtURL:error:"), url, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
@@ -257,7 +257,7 @@ func (_MLModelIOUtilsClass MLModelIOUtilsClass) TrainingInputDescriptionFromInte
 }
 func (_MLModelIOUtilsClass MLModelIOUtilsClass) VersionForSerializedSpecificationOptionsError(specification unsafe.Pointer, options objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](objc.ID(_MLModelIOUtilsClass.class), objc.Sel("versionForSerializedSpecification:options:error:"), specification, options, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](objc.ID(_MLModelIOUtilsClass.class), objc.Sel("versionForSerializedSpecification:options:error:"), specification, options, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)

@@ -59,21 +59,8 @@ type ISkyLightPresetSpecificationsShim interface {
 	objectivec.IObject
 }
 
-// Init initializes the instance.
-func (s SkyLightPresetSpecificationsShim) Init() SkyLightPresetSpecificationsShim {
-	rv := objc.SendIfResponds[SkyLightPresetSpecificationsShim](s.ID, objc.Sel("init"))
-	return rv
-}
-
 // Autorelease adds the receiver to the current autorelease pool.
 func (s SkyLightPresetSpecificationsShim) Autorelease() SkyLightPresetSpecificationsShim {
 	rv := objc.SendIfResponds[SkyLightPresetSpecificationsShim](s.ID, objc.Sel("autorelease"))
-	return rv
-}
-
-// NewSkyLightPresetSpecificationsShim creates a new SkyLightPresetSpecificationsShim instance.
-func NewSkyLightPresetSpecificationsShim() SkyLightPresetSpecificationsShim {
-	class := getSkyLightPresetSpecificationsShimClass()
-	rv := objc.SendIfResponds[SkyLightPresetSpecificationsShim](objc.ID(class.class), objc.Sel("new"))
 	return rv
 }

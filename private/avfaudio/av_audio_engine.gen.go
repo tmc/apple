@@ -49,9 +49,9 @@ func (ac AVAudioEngineClass) Alloc() AVAudioEngine {
 //   - [AVAudioEngine.ConnectMIDIToFormatBlock]
 //   - [AVAudioEngine.ConnectMIDIToNodesFormatBlock]
 //   - [AVAudioEngine.Implementation]
-//   - [AVAudioEngine.AutoShutdownEnabled]
+//   - [AVAudioEngine.IsAutoShutdownEnabled]
 //   - [AVAudioEngine.SetAutoShutdownEnabled]
-//   - [AVAudioEngine.Running]
+//   - [AVAudioEngine.IsRunning]
 type AVAudioEngine struct {
 	objectivec.Object
 }
@@ -71,9 +71,9 @@ var _ IAVAudioEngine = AVAudioEngine{}
 //   - [IAVAudioEngine.ConnectMIDIToFormatBlock]
 //   - [IAVAudioEngine.ConnectMIDIToNodesFormatBlock]
 //   - [IAVAudioEngine.Implementation]
-//   - [IAVAudioEngine.AutoShutdownEnabled]
+//   - [IAVAudioEngine.IsAutoShutdownEnabled]
 //   - [IAVAudioEngine.SetAutoShutdownEnabled]
-//   - [IAVAudioEngine.Running]
+//   - [IAVAudioEngine.IsRunning]
 type IAVAudioEngine interface {
 	objectivec.IObject
 
@@ -82,9 +82,9 @@ type IAVAudioEngine interface {
 	ConnectMIDIToFormatBlock(midi objectivec.IObject, to objectivec.IObject, format objectivec.IObject, block VoidHandler)
 	ConnectMIDIToNodesFormatBlock(midi objectivec.IObject, nodes objectivec.IObject, format objectivec.IObject, block VoidHandler)
 	Implementation() unsafe.Pointer
-	AutoShutdownEnabled() bool
+	IsAutoShutdownEnabled() bool
 	SetAutoShutdownEnabled(value bool)
-	Running() bool
+	IsRunning() bool
 }
 
 // Init initializes the instance.
@@ -119,15 +119,15 @@ func (a AVAudioEngine) Implementation() unsafe.Pointer {
 	return rv
 }
 
-func (a AVAudioEngine) AutoShutdownEnabled() bool {
-	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("autoShutdownEnabled"))
+func (a AVAudioEngine) IsAutoShutdownEnabled() bool {
+	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("isAutoShutdownEnabled"))
 	return rv
 }
 func (a AVAudioEngine) SetAutoShutdownEnabled(value bool) {
 	objc.SendIfResponds[struct{}](a.ID, objc.Sel("setAutoShutdownEnabled:"), value)
 }
-func (a AVAudioEngine) Running() bool {
-	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("running"))
+func (a AVAudioEngine) IsRunning() bool {
+	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("isRunning"))
 	return rv
 }
 

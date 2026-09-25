@@ -59,21 +59,8 @@ type ITextToSpeechSQLiteVoiceBackingStore interface {
 	objectivec.IObject
 }
 
-// Init initializes the instance.
-func (t TextToSpeechSQLiteVoiceBackingStore) Init() TextToSpeechSQLiteVoiceBackingStore {
-	rv := objc.SendIfResponds[TextToSpeechSQLiteVoiceBackingStore](t.ID, objc.Sel("init"))
-	return rv
-}
-
 // Autorelease adds the receiver to the current autorelease pool.
 func (t TextToSpeechSQLiteVoiceBackingStore) Autorelease() TextToSpeechSQLiteVoiceBackingStore {
 	rv := objc.SendIfResponds[TextToSpeechSQLiteVoiceBackingStore](t.ID, objc.Sel("autorelease"))
-	return rv
-}
-
-// NewTextToSpeechSQLiteVoiceBackingStore creates a new TextToSpeechSQLiteVoiceBackingStore instance.
-func NewTextToSpeechSQLiteVoiceBackingStore() TextToSpeechSQLiteVoiceBackingStore {
-	class := getTextToSpeechSQLiteVoiceBackingStoreClass()
-	rv := objc.SendIfResponds[TextToSpeechSQLiteVoiceBackingStore](objc.ID(class.class), objc.Sel("new"))
 	return rv
 }

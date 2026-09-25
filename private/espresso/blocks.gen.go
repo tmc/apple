@@ -16,9 +16,6 @@ import (
 //   - [ETTask.FitNumberOfEpochsWithProgress]
 //   - [ETTask.RunBatchesNumberOfBatchesOutputNamesBatchCallback]
 //   - [ETTask.RunInferenceOutputNamesBatchCallback]
-//   - [EspressoDataFrameStorageExecutor.ExecuteDataFrameStorageWithNetworkBlockBlockPrepareForIndex]
-//   - [EspressoDataFrameStorageExecutor.ExecuteDataFrameStorageWithNetworkBlock]
-//   - [EspressoDataFrameStorageExecutor.ExecuteDataFrameStorageWithNetworkReferenceNetworkBlockBlockPrepareForIndex]
 type VoidHandler = func()
 
 // NewVoidBlock wraps a Go [VoidHandler] as an Objective-C block.
@@ -32,9 +29,6 @@ type VoidHandler = func()
 //   - [ETTask.FitNumberOfEpochsWithProgress]
 //   - [ETTask.RunBatchesNumberOfBatchesOutputNamesBatchCallback]
 //   - [ETTask.RunInferenceOutputNamesBatchCallback]
-//   - [EspressoDataFrameStorageExecutor.ExecuteDataFrameStorageWithNetworkBlockBlockPrepareForIndex]
-//   - [EspressoDataFrameStorageExecutor.ExecuteDataFrameStorageWithNetworkBlock]
-//   - [EspressoDataFrameStorageExecutor.ExecuteDataFrameStorageWithNetworkReferenceNetworkBlockBlockPrepareForIndex]
 func NewVoidBlock(handler VoidHandler) (objc.ID, func()) {
 	if handler == nil {
 		return 0, func() {}

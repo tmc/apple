@@ -290,7 +290,7 @@ func (d DiskImageGraph) URLRelativeToPstackParentWithURL(url foundation.NSURL) o
 }
 func (d DiskImageGraph) ActiveInfoWithExtraError(extra bool) (objectivec.IObject, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](d.ID, objc.Sel("activeInfoWithExtra:error:"), extra, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("activeInfoWithExtra:error:"), extra, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
@@ -300,7 +300,7 @@ func (d DiskImageGraph) ActiveInfoWithExtraError(extra bool) (objectivec.IObject
 }
 func (d DiskImageGraph) AppendCacheWithURLTagError(url foundation.NSURL, tag objectivec.IObject) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](d.ID, objc.Sel("appendCacheWithURL:tag:error:"), url, tag, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("appendCacheWithURL:tag:error:"), url, tag, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -313,7 +313,7 @@ func (d DiskImageGraph) AppendCacheWithURLTagError(url foundation.NSURL, tag obj
 }
 func (d DiskImageGraph) AppendOverlayWithURLTagError(url foundation.NSURL, tag objectivec.IObject) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](d.ID, objc.Sel("appendOverlayWithURL:tag:error:"), url, tag, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("appendOverlayWithURL:tag:error:"), url, tag, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -326,7 +326,7 @@ func (d DiskImageGraph) AppendOverlayWithURLTagError(url foundation.NSURL, tag o
 }
 func (d DiskImageGraph) AppendOverlayWithURLTagNumBlocksError(url foundation.NSURL, tag objectivec.IObject, blocks uint64) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](d.ID, objc.Sel("appendOverlayWithURL:tag:numBlocks:error:"), url, tag, blocks, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("appendOverlayWithURL:tag:numBlocks:error:"), url, tag, blocks, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -339,7 +339,7 @@ func (d DiskImageGraph) AppendOverlayWithURLTagNumBlocksError(url foundation.NSU
 }
 func (d DiskImageGraph) AppendWithURLIsCacheTagNumBlocksSetNewActiveError(url foundation.NSURL, cache bool, tag objectivec.IObject, blocks uint64, active bool) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](d.ID, objc.Sel("appendWithURL:isCache:tag:numBlocks:setNewActive:error:"), url, cache, tag, blocks, active, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("appendWithURL:isCache:tag:numBlocks:setNewActive:error:"), url, cache, tag, blocks, active, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -352,7 +352,7 @@ func (d DiskImageGraph) AppendWithURLIsCacheTagNumBlocksSetNewActiveError(url fo
 }
 func (d DiskImageGraph) AppendWithURLIsCacheTagNumBlocksToNodeSetNewActiveError(url foundation.NSURL, cache bool, tag objectivec.IObject, blocks uint64, node objectivec.IObject, active bool) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](d.ID, objc.Sel("appendWithURL:isCache:tag:numBlocks:toNode:setNewActive:error:"), url, cache, tag, blocks, node, active, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("appendWithURL:isCache:tag:numBlocks:toNode:setNewActive:error:"), url, cache, tag, blocks, node, active, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -365,7 +365,7 @@ func (d DiskImageGraph) AppendWithURLIsCacheTagNumBlocksToNodeSetNewActiveError(
 }
 func (d DiskImageGraph) AppendWithURLTagError(url foundation.NSURL, tag objectivec.IObject) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](d.ID, objc.Sel("appendWithURL:tag:error:"), url, tag, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("appendWithURL:tag:error:"), url, tag, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -382,7 +382,7 @@ func (d DiskImageGraph) BaseNode() objectivec.IObject {
 }
 func (d DiskImageGraph) CheckStackValidityWithError() (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](d.ID, objc.Sel("checkStackValidityWithError:"), unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("checkStackValidityWithError:"), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -395,7 +395,7 @@ func (d DiskImageGraph) CheckStackValidityWithError() (bool, error) {
 }
 func (d DiskImageGraph) CloneToURLError(url foundation.NSURL) (objectivec.IObject, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](d.ID, objc.Sel("cloneToURL:error:"), url, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("cloneToURL:error:"), url, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
@@ -405,7 +405,7 @@ func (d DiskImageGraph) CloneToURLError(url foundation.NSURL) (objectivec.IObjec
 }
 func (d DiskImageGraph) GetImageWithTagError(tag objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](d.ID, objc.Sel("getImageWithTag:error:"), tag, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("getImageWithTag:error:"), tag, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
@@ -415,7 +415,7 @@ func (d DiskImageGraph) GetImageWithTagError(tag objectivec.IObject) (objectivec
 }
 func (d DiskImageGraph) GetImageWithUUIDError(uuid objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](d.ID, objc.Sel("getImageWithUUID:error:"), uuid, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("getImageWithUUID:error:"), uuid, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
@@ -425,7 +425,7 @@ func (d DiskImageGraph) GetImageWithUUIDError(uuid objectivec.IObject) (objectiv
 }
 func (d DiskImageGraph) InfoWithExtraError(extra bool) (objectivec.IObject, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](d.ID, objc.Sel("infoWithExtra:error:"), extra, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("infoWithExtra:error:"), extra, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
@@ -435,7 +435,7 @@ func (d DiskImageGraph) InfoWithExtraError(extra bool) (objectivec.IObject, erro
 }
 func (d DiskImageGraph) RemoveNodeWithTagRecursiveError(tag objectivec.IObject, recursive bool) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](d.ID, objc.Sel("removeNodeWithTag:recursive:error:"), tag, recursive, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("removeNodeWithTag:recursive:error:"), tag, recursive, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -448,7 +448,7 @@ func (d DiskImageGraph) RemoveNodeWithTagRecursiveError(tag objectivec.IObject, 
 }
 func (d DiskImageGraph) RemoveNodeWithUUIDRecursiveError(uuid objectivec.IObject, recursive bool) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](d.ID, objc.Sel("removeNodeWithUUID:recursive:error:"), uuid, recursive, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("removeNodeWithUUID:recursive:error:"), uuid, recursive, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -461,7 +461,7 @@ func (d DiskImageGraph) RemoveNodeWithUUIDRecursiveError(uuid objectivec.IObject
 }
 func (d DiskImageGraph) RemoveWithNodeRecursiveError(node objectivec.IObject, recursive bool) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](d.ID, objc.Sel("removeWithNode:recursive:error:"), node, recursive, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("removeWithNode:recursive:error:"), node, recursive, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -474,7 +474,7 @@ func (d DiskImageGraph) RemoveWithNodeRecursiveError(node objectivec.IObject, re
 }
 func (d DiskImageGraph) SavePstackWithError() (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](d.ID, objc.Sel("savePstackWithError:"), unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("savePstackWithError:"), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -487,7 +487,7 @@ func (d DiskImageGraph) SavePstackWithError() (bool, error) {
 }
 func (d DiskImageGraph) SavePstackWithURLError(url foundation.NSURL) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](d.ID, objc.Sel("savePstackWithURL:error:"), url, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("savePstackWithURL:error:"), url, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -500,7 +500,7 @@ func (d DiskImageGraph) SavePstackWithURLError(url foundation.NSURL) (bool, erro
 }
 func (d DiskImageGraph) SetActiveNodeWithTagError(tag objectivec.IObject) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](d.ID, objc.Sel("setActiveNodeWithTag:error:"), tag, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("setActiveNodeWithTag:error:"), tag, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -513,7 +513,7 @@ func (d DiskImageGraph) SetActiveNodeWithTagError(tag objectivec.IObject) (bool,
 }
 func (d DiskImageGraph) SetActiveNodeWithUUIDError(uuid objectivec.IObject) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](d.ID, objc.Sel("setActiveNodeWithUUID:error:"), uuid, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("setActiveNodeWithUUID:error:"), uuid, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -526,7 +526,7 @@ func (d DiskImageGraph) SetActiveNodeWithUUIDError(uuid objectivec.IObject) (boo
 }
 func (d DiskImageGraph) ValidateAppendedImageWithURLParentNodeIsCacheError(url foundation.NSURL, node objectivec.IObject, cache bool) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](d.ID, objc.Sel("validateAppendedImageWithURL:parentNode:isCache:error:"), url, node, cache, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("validateAppendedImageWithURL:parentNode:isCache:error:"), url, node, cache, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -539,7 +539,7 @@ func (d DiskImageGraph) ValidateAppendedImageWithURLParentNodeIsCacheError(url f
 }
 func (d DiskImageGraph) InitWithBaseImageURLNewPstackURLTagError(url foundation.NSURL, url2 foundation.NSURL, tag objectivec.IObject) (DiskImageGraph, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](d.ID, objc.Sel("initWithBaseImageURL:newPstackURL:tag:error:"), url, url2, tag, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("initWithBaseImageURL:newPstackURL:tag:error:"), url, url2, tag, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return DiskImageGraph{}, foundation.NSErrorFrom(errorPtr)
@@ -549,7 +549,7 @@ func (d DiskImageGraph) InitWithBaseImageURLNewPstackURLTagError(url foundation.
 }
 func (d DiskImageGraph) InitWithBaseImageURLTagError(url foundation.NSURL, tag objectivec.IObject) (DiskImageGraph, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](d.ID, objc.Sel("initWithBaseImageURL:tag:error:"), url, tag, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("initWithBaseImageURL:tag:error:"), url, tag, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return DiskImageGraph{}, foundation.NSErrorFrom(errorPtr)
@@ -559,7 +559,7 @@ func (d DiskImageGraph) InitWithBaseImageURLTagError(url foundation.NSURL, tag o
 }
 func (d DiskImageGraph) InitWithGraphDBError(db objectivec.IObject) (DiskImageGraph, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](d.ID, objc.Sel("initWithGraphDB:error:"), db, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("initWithGraphDB:error:"), db, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return DiskImageGraph{}, foundation.NSErrorFrom(errorPtr)
@@ -569,7 +569,7 @@ func (d DiskImageGraph) InitWithGraphDBError(db objectivec.IObject) (DiskImageGr
 }
 func (d DiskImageGraph) InitWithGraphDBWorkDirError(db objectivec.IObject, dir objectivec.IObject) (DiskImageGraph, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](d.ID, objc.Sel("initWithGraphDB:workDir:error:"), db, dir, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("initWithGraphDB:workDir:error:"), db, dir, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return DiskImageGraph{}, foundation.NSErrorFrom(errorPtr)
@@ -579,7 +579,7 @@ func (d DiskImageGraph) InitWithGraphDBWorkDirError(db objectivec.IObject, dir o
 }
 func (d DiskImageGraph) InitWithPluginNamePluginParamsTagError(name objectivec.IObject, params objectivec.IObject, tag objectivec.IObject) (DiskImageGraph, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](d.ID, objc.Sel("initWithPluginName:pluginParams:tag:error:"), name, params, tag, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("initWithPluginName:pluginParams:tag:error:"), name, params, tag, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return DiskImageGraph{}, foundation.NSErrorFrom(errorPtr)
@@ -589,7 +589,7 @@ func (d DiskImageGraph) InitWithPluginNamePluginParamsTagError(name objectivec.I
 }
 func (d DiskImageGraph) InitWithPstackURLError(url foundation.NSURL) (DiskImageGraph, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](d.ID, objc.Sel("initWithPstackURL:error:"), url, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("initWithPstackURL:error:"), url, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return DiskImageGraph{}, foundation.NSErrorFrom(errorPtr)
@@ -600,7 +600,7 @@ func (d DiskImageGraph) InitWithPstackURLError(url foundation.NSURL) (DiskImageG
 
 func (_DiskImageGraphClass DiskImageGraphClass) CopyDictNodesToFolderDictError(folder objectivec.IObject, dict objectivec.IObject) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](objc.ID(_DiskImageGraphClass.class), objc.Sel("copyDictNodesToFolder:dict:error:"), folder, dict, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](objc.ID(_DiskImageGraphClass.class), objc.Sel("copyDictNodesToFolder:dict:error:"), folder, dict, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -617,7 +617,7 @@ func (_DiskImageGraphClass DiskImageGraphClass) CreateGraphDictWithNode(node obj
 }
 func (_DiskImageGraphClass DiskImageGraphClass) CreateNodesConnectivityWithNodesDictError(dict objectivec.IObject) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](objc.ID(_DiskImageGraphClass.class), objc.Sel("createNodesConnectivityWithNodesDict:error:"), dict, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](objc.ID(_DiskImageGraphClass.class), objc.Sel("createNodesConnectivityWithNodesDict:error:"), dict, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -630,7 +630,7 @@ func (_DiskImageGraphClass DiskImageGraphClass) CreateNodesConnectivityWithNodes
 }
 func (_DiskImageGraphClass DiskImageGraphClass) FailWithNoPstackError() (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](objc.ID(_DiskImageGraphClass.class), objc.Sel("failWithNoPstackError:"), unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](objc.ID(_DiskImageGraphClass.class), objc.Sel("failWithNoPstackError:"), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -643,7 +643,7 @@ func (_DiskImageGraphClass DiskImageGraphClass) FailWithNoPstackError() (bool, e
 }
 func (_DiskImageGraphClass DiskImageGraphClass) GetFirstNonCacheAncestorWithNodeError(node objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](objc.ID(_DiskImageGraphClass.class), objc.Sel("getFirstNonCacheAncestorWithNode:error:"), node, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](objc.ID(_DiskImageGraphClass.class), objc.Sel("getFirstNonCacheAncestorWithNode:error:"), node, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
@@ -653,7 +653,7 @@ func (_DiskImageGraphClass DiskImageGraphClass) GetFirstNonCacheAncestorWithNode
 }
 func (_DiskImageGraphClass DiskImageGraphClass) GetImageInfoDictWithURLError(url foundation.NSURL) (objectivec.IObject, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](objc.ID(_DiskImageGraphClass.class), objc.Sel("getImageInfoDictWithURL:error:"), url, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](objc.ID(_DiskImageGraphClass.class), objc.Sel("getImageInfoDictWithURL:error:"), url, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
@@ -663,7 +663,7 @@ func (_DiskImageGraphClass DiskImageGraphClass) GetImageInfoDictWithURLError(url
 }
 func (_DiskImageGraphClass DiskImageGraphClass) GetImageUUIDStrWithIdentityInfoStackableUUIDFallbackError(info objectivec.IObject, uUIDFallback bool) (objectivec.IObject, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](objc.ID(_DiskImageGraphClass.class), objc.Sel("getImageUUIDStrWithIdentityInfo:stackableUUIDFallback:error:"), info, uUIDFallback, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](objc.ID(_DiskImageGraphClass.class), objc.Sel("getImageUUIDStrWithIdentityInfo:stackableUUIDFallback:error:"), info, uUIDFallback, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
@@ -673,7 +673,7 @@ func (_DiskImageGraphClass DiskImageGraphClass) GetImageUUIDStrWithIdentityInfoS
 }
 func (_DiskImageGraphClass DiskImageGraphClass) GetImageUUIDWithURLAllowMissingUUIDError(url foundation.NSURL, uuid bool) (objectivec.IObject, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](objc.ID(_DiskImageGraphClass.class), objc.Sel("getImageUUIDWithURL:allowMissingUUID:error:"), url, uuid, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](objc.ID(_DiskImageGraphClass.class), objc.Sel("getImageUUIDWithURL:allowMissingUUID:error:"), url, uuid, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
@@ -683,7 +683,7 @@ func (_DiskImageGraphClass DiskImageGraphClass) GetImageUUIDWithURLAllowMissingU
 }
 func (_DiskImageGraphClass DiskImageGraphClass) LoadPlistDictFromFileHandleDictError(handle objectivec.IObject, dict []objectivec.IObject) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](objc.ID(_DiskImageGraphClass.class), objc.Sel("loadPlistDictFromFileHandle:dict:error:"), handle, objectivec.IObjectSliceToNSArray(dict), unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](objc.ID(_DiskImageGraphClass.class), objc.Sel("loadPlistDictFromFileHandle:dict:error:"), handle, objectivec.IObjectSliceToNSArray(dict), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -696,7 +696,7 @@ func (_DiskImageGraphClass DiskImageGraphClass) LoadPlistDictFromFileHandleDictE
 }
 func (_DiskImageGraphClass DiskImageGraphClass) PopulateNodesDictsWithArrayWorkDirNodesDictError(array objectivec.IObject, dir objectivec.IObject, dict objectivec.IObject) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](objc.ID(_DiskImageGraphClass.class), objc.Sel("populateNodesDictsWithArray:workDir:nodesDict:error:"), array, dir, dict, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](objc.ID(_DiskImageGraphClass.class), objc.Sel("populateNodesDictsWithArray:workDir:nodesDict:error:"), array, dir, dict, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -709,7 +709,7 @@ func (_DiskImageGraphClass DiskImageGraphClass) PopulateNodesDictsWithArrayWorkD
 }
 func (_DiskImageGraphClass DiskImageGraphClass) SaveToPlistWithDictionaryURLError(dictionary objectivec.IObject, rl objectivec.IObject) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](objc.ID(_DiskImageGraphClass.class), objc.Sel("saveToPlistWithDictionary:URL:error:"), dictionary, rl, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](objc.ID(_DiskImageGraphClass.class), objc.Sel("saveToPlistWithDictionary:URL:error:"), dictionary, rl, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -722,7 +722,7 @@ func (_DiskImageGraphClass DiskImageGraphClass) SaveToPlistWithDictionaryURLErro
 }
 func (_DiskImageGraphClass DiskImageGraphClass) ValidateWithDictionaryError(dictionary objectivec.IObject) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](objc.ID(_DiskImageGraphClass.class), objc.Sel("validateWithDictionary:error:"), dictionary, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](objc.ID(_DiskImageGraphClass.class), objc.Sel("validateWithDictionary:error:"), dictionary, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)

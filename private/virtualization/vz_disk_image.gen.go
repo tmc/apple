@@ -49,13 +49,12 @@ func (vc VZDiskImageClass) Alloc() VZDiskImage {
 //   - [VZDiskImage.URL]
 //   - [VZDiskImage.CachingMode]
 //   - [VZDiskImage.Identifier]
-//   - [VZDiskImage.IsReadOnly]
 //   - [VZDiskImage.SynchronizationMode]
 //   - [VZDiskImage.UpdateDiskSize]
 //   - [VZDiskImage.SetUpdateDiskSize]
 //   - [VZDiskImage.InitWithDescriptorError]
 //   - [VZDiskImage.InitWithURLReadOnlyError]
-//   - [VZDiskImage.ReadOnly]
+//   - [VZDiskImage.IsReadOnly]
 type VZDiskImage struct {
 	objectivec.Object
 }
@@ -75,13 +74,12 @@ var _ IVZDiskImage = VZDiskImage{}
 //   - [IVZDiskImage.URL]
 //   - [IVZDiskImage.CachingMode]
 //   - [IVZDiskImage.Identifier]
-//   - [IVZDiskImage.IsReadOnly]
 //   - [IVZDiskImage.SynchronizationMode]
 //   - [IVZDiskImage.UpdateDiskSize]
 //   - [IVZDiskImage.SetUpdateDiskSize]
 //   - [IVZDiskImage.InitWithDescriptorError]
 //   - [IVZDiskImage.InitWithURLReadOnlyError]
-//   - [IVZDiskImage.ReadOnly]
+//   - [IVZDiskImage.IsReadOnly]
 type IVZDiskImage interface {
 	objectivec.IObject
 
@@ -90,13 +88,12 @@ type IVZDiskImage interface {
 	URL() foundation.NSURL
 	CachingMode() int64
 	Identifier() string
-	IsReadOnly() bool
 	SynchronizationMode() int64
 	UpdateDiskSize() foundation.NSNumber
 	SetUpdateDiskSize(value foundation.NSNumber)
 	InitWithDescriptorError(descriptor objectivec.IObject) (VZDiskImage, error)
 	InitWithURLReadOnlyError(url foundation.NSURL, only bool) (VZDiskImage, error)
-	ReadOnly() bool
+	IsReadOnly() bool
 }
 
 // Init initializes the instance.
@@ -146,13 +143,9 @@ func NewVZDiskImageWithURLReadOnlyError(url foundation.NSURL, only bool) (VZDisk
 	return VZDiskImageFromID(rv), nil
 }
 
-func (v VZDiskImage) IsReadOnly() bool {
-	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("isReadOnly"))
-	return rv
-}
 func (v VZDiskImage) InitWithDescriptorError(descriptor objectivec.IObject) (VZDiskImage, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](v.ID, objc.Sel("initWithDescriptor:error:"), descriptor, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("initWithDescriptor:error:"), descriptor, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return *new(VZDiskImage), foundation.NSErrorFrom(errorPtr)
@@ -162,7 +155,7 @@ func (v VZDiskImage) InitWithDescriptorError(descriptor objectivec.IObject) (VZD
 }
 func (v VZDiskImage) InitWithURLReadOnlyError(url foundation.NSURL, only bool) (VZDiskImage, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](v.ID, objc.Sel("initWithURL:readOnly:error:"), url, only, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("initWithURL:readOnly:error:"), url, only, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return *new(VZDiskImage), foundation.NSErrorFrom(errorPtr)
@@ -183,8 +176,8 @@ func (v VZDiskImage) Identifier() string {
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("identifier"))
 	return foundation.NSStringFromID(rv).String()
 }
-func (v VZDiskImage) ReadOnly() bool {
-	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("readOnly"))
+func (v VZDiskImage) IsReadOnly() bool {
+	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("isReadOnly"))
 	return rv
 }
 func (v VZDiskImage) SynchronizationMode() int64 {

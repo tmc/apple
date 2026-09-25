@@ -43,7 +43,7 @@ func (vc VZNetworkBlockDeviceStorageDeviceAttachmentClass) Alloc() VZNetworkBloc
 
 // # Methods
 //
-//   - [VZNetworkBlockDeviceStorageDeviceAttachment.ForcedReadOnly]
+//   - [VZNetworkBlockDeviceStorageDeviceAttachment.IsForcedReadOnly]
 type VZNetworkBlockDeviceStorageDeviceAttachment struct {
 	VZStorageDeviceAttachment
 }
@@ -60,13 +60,13 @@ var _ IVZNetworkBlockDeviceStorageDeviceAttachment = VZNetworkBlockDeviceStorage
 //
 // # Methods
 //
-//   - [IVZNetworkBlockDeviceStorageDeviceAttachment.ForcedReadOnly]
+//   - [IVZNetworkBlockDeviceStorageDeviceAttachment.IsForcedReadOnly]
 type IVZNetworkBlockDeviceStorageDeviceAttachment interface {
 	IVZStorageDeviceAttachment
 
 	// Topic: Methods
 
-	ForcedReadOnly() bool
+	IsForcedReadOnly() bool
 }
 
 // Init initializes the instance.
@@ -143,7 +143,7 @@ func (_VZNetworkBlockDeviceStorageDeviceAttachmentClass VZNetworkBlockDeviceStor
 	return objc.RespondsToSelector(objc.ID(_VZNetworkBlockDeviceStorageDeviceAttachmentClass.class), objc.Sel("_defaultTimeout"))
 }
 
-func (v VZNetworkBlockDeviceStorageDeviceAttachment) ForcedReadOnly() bool {
-	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("forcedReadOnly"))
+func (v VZNetworkBlockDeviceStorageDeviceAttachment) IsForcedReadOnly() bool {
+	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("isForcedReadOnly"))
 	return rv
 }

@@ -59,21 +59,8 @@ type ICoreMLBNNSComputeStream interface {
 	objectivec.IObject
 }
 
-// Init initializes the instance.
-func (c CoreMLBNNSComputeStream) Init() CoreMLBNNSComputeStream {
-	rv := objc.SendIfResponds[CoreMLBNNSComputeStream](c.ID, objc.Sel("init"))
-	return rv
-}
-
 // Autorelease adds the receiver to the current autorelease pool.
 func (c CoreMLBNNSComputeStream) Autorelease() CoreMLBNNSComputeStream {
 	rv := objc.SendIfResponds[CoreMLBNNSComputeStream](c.ID, objc.Sel("autorelease"))
-	return rv
-}
-
-// NewCoreMLBNNSComputeStream creates a new CoreMLBNNSComputeStream instance.
-func NewCoreMLBNNSComputeStream() CoreMLBNNSComputeStream {
-	class := getCoreMLBNNSComputeStreamClass()
-	rv := objc.SendIfResponds[CoreMLBNNSComputeStream](objc.ID(class.class), objc.Sel("new"))
 	return rv
 }

@@ -176,7 +176,7 @@ type ISLSXPCService interface {
 	SetTarget() bool
 	SetSetTarget(value bool)
 	InitConnectionWithNameNotificationQueueWithAutoreconnectErrorHandlerNotificationBlock(name objectivec.IObject, queue objectivec.IObject, autoreconnect bool, handler VoidHandler, block VoidHandler) SLSXPCService
-	InitWithConnectionErrorHandlerNotificationBlock(connection objectivec.IObject, handler VoidHandler, block VoidHandler) SLSXPCService
+	InitWithConnectionErrorHandlerNotificationBlock(connection objectivec.IObject, handler VoidHandler, block VoidHandler)
 	DebugDescription() string
 	Description() string
 	Hash() uint64
@@ -300,11 +300,10 @@ func (s SLSXPCService) InitConnectionWithNameNotificationQueueWithAutoreconnectE
 	rv := objc.SendIfResponds[SLSXPCService](s.ID, objc.Sel("initConnectionWithName:notificationQueue:withAutoreconnect:errorHandler:notificationBlock:"), name, queue, autoreconnect, _block3, _block4)
 	return rv
 }
-func (s SLSXPCService) InitWithConnectionErrorHandlerNotificationBlock(connection objectivec.IObject, handler VoidHandler, block VoidHandler) SLSXPCService {
+func (s SLSXPCService) InitWithConnectionErrorHandlerNotificationBlock(connection objectivec.IObject, handler VoidHandler, block VoidHandler) {
 	_block1, _ := NewVoidBlock(handler)
 	_block2, _ := NewVoidBlock(block)
-	rv := objc.SendIfResponds[SLSXPCService](s.ID, objc.Sel("initWithConnection:errorHandler:notificationBlock:"), connection, _block1, _block2)
-	return rv
+	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("initWithConnection:errorHandler:notificationBlock:"), connection, _block1, _block2)
 }
 
 func (s SLSXPCService) Autoreconnect() bool {

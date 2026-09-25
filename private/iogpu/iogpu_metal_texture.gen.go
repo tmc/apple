@@ -55,12 +55,9 @@ func (ic IOGPUMetalTextureClass) Alloc() IOGPUMetalTexture {
 //   - [IOGPUMetalTexture.BufferBytesPerRow]
 //   - [IOGPUMetalTexture.BufferOffset]
 //   - [IOGPUMetalTexture.CompressionFeedback]
-//   - [IOGPUMetalTexture.CopyFromPixelsRowBytesImageBytesToSliceMipmapLevelOriginSize]
-//   - [IOGPUMetalTexture.CopyFromSliceMipmapLevelOriginSizeToPixelsRowBytesImageBytes]
 //   - [IOGPUMetalTexture.Depth]
 //   - [IOGPUMetalTexture.DidModifyData]
 //   - [IOGPUMetalTexture.FormattedDescription]
-//   - [IOGPUMetalTexture.GetBytesBytesPerRowFromRegionMipmapLevel]
 //   - [IOGPUMetalTexture.GpuHandle]
 //   - [IOGPUMetalTexture.GpuResourceID]
 //   - [IOGPUMetalTexture.Height]
@@ -68,8 +65,6 @@ func (ic IOGPUMetalTextureClass) Alloc() IOGPUMetalTexture {
 //   - [IOGPUMetalTexture.IosurfacePlane]
 //   - [IOGPUMetalTexture.IsCompressed]
 //   - [IOGPUMetalTexture.IsDrawable]
-//   - [IOGPUMetalTexture.IsFramebufferOnly]
-//   - [IOGPUMetalTexture.IsShareable]
 //   - [IOGPUMetalTexture.IsSparse]
 //   - [IOGPUMetalTexture.MipmapLevelCount]
 //   - [IOGPUMetalTexture.NewRemoteTextureViewForDevice]
@@ -81,12 +76,10 @@ func (ic IOGPUMetalTextureClass) Alloc() IOGPUMetalTexture {
 //   - [IOGPUMetalTexture.PixelFormat]
 //   - [IOGPUMetalTexture.PlacementSparsePageSize]
 //   - [IOGPUMetalTexture.RemoteStorageTexture]
-//   - [IOGPUMetalTexture.ReplaceRegionMipmapLevelWithBytesBytesPerRow]
 //   - [IOGPUMetalTexture.RootResource]
 //   - [IOGPUMetalTexture.RootResourceIsSuballocatedBuffer]
 //   - [IOGPUMetalTexture.Rotation]
 //   - [IOGPUMetalTexture.SampleCount]
-//   - [IOGPUMetalTexture.Swizzle]
 //   - [IOGPUMetalTexture.SwizzleKey]
 //   - [IOGPUMetalTexture.TextureType]
 //   - [IOGPUMetalTexture.UniqueIdentifier]
@@ -106,10 +99,8 @@ func (ic IOGPUMetalTextureClass) Alloc() IOGPUMetalTexture {
 //   - [IOGPUMetalTexture.InitWithPrimaryBufferHeapIndexBufferIndexBufferOffsetLengthDescriptorSysMemRowBytesVidMemSizeVidMemRowBytesArgsArgsSize]
 //   - [IOGPUMetalTexture.InitWithTexturePixelFormat]
 //   - [IOGPUMetalTexture.InitWithTexturePixelFormatTextureTypeLevelsSlices]
-//   - [IOGPUMetalTexture.InitWithTexturePixelFormatTextureTypeLevelsSlicesSwizzle]
-//   - [IOGPUMetalTexture.InitWithTextureInternalPixelFormatTextureTypeLevelsSlicesSwizzleCompressedView]
-//   - [IOGPUMetalTexture.FramebufferOnly]
-//   - [IOGPUMetalTexture.Shareable]
+//   - [IOGPUMetalTexture.IsFramebufferOnly]
+//   - [IOGPUMetalTexture.IsShareable]
 type IOGPUMetalTexture struct {
 	IOGPUMetalResource
 }
@@ -132,12 +123,9 @@ var _ IIOGPUMetalTexture = IOGPUMetalTexture{}
 //   - [IIOGPUMetalTexture.BufferBytesPerRow]
 //   - [IIOGPUMetalTexture.BufferOffset]
 //   - [IIOGPUMetalTexture.CompressionFeedback]
-//   - [IIOGPUMetalTexture.CopyFromPixelsRowBytesImageBytesToSliceMipmapLevelOriginSize]
-//   - [IIOGPUMetalTexture.CopyFromSliceMipmapLevelOriginSizeToPixelsRowBytesImageBytes]
 //   - [IIOGPUMetalTexture.Depth]
 //   - [IIOGPUMetalTexture.DidModifyData]
 //   - [IIOGPUMetalTexture.FormattedDescription]
-//   - [IIOGPUMetalTexture.GetBytesBytesPerRowFromRegionMipmapLevel]
 //   - [IIOGPUMetalTexture.GpuHandle]
 //   - [IIOGPUMetalTexture.GpuResourceID]
 //   - [IIOGPUMetalTexture.Height]
@@ -145,8 +133,6 @@ var _ IIOGPUMetalTexture = IOGPUMetalTexture{}
 //   - [IIOGPUMetalTexture.IosurfacePlane]
 //   - [IIOGPUMetalTexture.IsCompressed]
 //   - [IIOGPUMetalTexture.IsDrawable]
-//   - [IIOGPUMetalTexture.IsFramebufferOnly]
-//   - [IIOGPUMetalTexture.IsShareable]
 //   - [IIOGPUMetalTexture.IsSparse]
 //   - [IIOGPUMetalTexture.MipmapLevelCount]
 //   - [IIOGPUMetalTexture.NewRemoteTextureViewForDevice]
@@ -158,12 +144,10 @@ var _ IIOGPUMetalTexture = IOGPUMetalTexture{}
 //   - [IIOGPUMetalTexture.PixelFormat]
 //   - [IIOGPUMetalTexture.PlacementSparsePageSize]
 //   - [IIOGPUMetalTexture.RemoteStorageTexture]
-//   - [IIOGPUMetalTexture.ReplaceRegionMipmapLevelWithBytesBytesPerRow]
 //   - [IIOGPUMetalTexture.RootResource]
 //   - [IIOGPUMetalTexture.RootResourceIsSuballocatedBuffer]
 //   - [IIOGPUMetalTexture.Rotation]
 //   - [IIOGPUMetalTexture.SampleCount]
-//   - [IIOGPUMetalTexture.Swizzle]
 //   - [IIOGPUMetalTexture.SwizzleKey]
 //   - [IIOGPUMetalTexture.TextureType]
 //   - [IIOGPUMetalTexture.UniqueIdentifier]
@@ -183,10 +167,8 @@ var _ IIOGPUMetalTexture = IOGPUMetalTexture{}
 //   - [IIOGPUMetalTexture.InitWithPrimaryBufferHeapIndexBufferIndexBufferOffsetLengthDescriptorSysMemRowBytesVidMemSizeVidMemRowBytesArgsArgsSize]
 //   - [IIOGPUMetalTexture.InitWithTexturePixelFormat]
 //   - [IIOGPUMetalTexture.InitWithTexturePixelFormatTextureTypeLevelsSlices]
-//   - [IIOGPUMetalTexture.InitWithTexturePixelFormatTextureTypeLevelsSlicesSwizzle]
-//   - [IIOGPUMetalTexture.InitWithTextureInternalPixelFormatTextureTypeLevelsSlicesSwizzleCompressedView]
-//   - [IIOGPUMetalTexture.FramebufferOnly]
-//   - [IIOGPUMetalTexture.Shareable]
+//   - [IIOGPUMetalTexture.IsFramebufferOnly]
+//   - [IIOGPUMetalTexture.IsShareable]
 type IIOGPUMetalTexture interface {
 	IIOGPUMetalResource
 
@@ -198,12 +180,9 @@ type IIOGPUMetalTexture interface {
 	BufferBytesPerRow() uint64
 	BufferOffset() uint64
 	CompressionFeedback() int64
-	CopyFromPixelsRowBytesImageBytesToSliceMipmapLevelOriginSize(pixels unsafe.Pointer, bytes uint64, bytes2 uint64, slice uint64, level uint64, origin unsafe.Pointer, size unsafe.Pointer)
-	CopyFromSliceMipmapLevelOriginSizeToPixelsRowBytesImageBytes(slice uint64, level uint64, origin unsafe.Pointer, size unsafe.Pointer, pixels unsafe.Pointer, bytes uint64, bytes2 uint64)
 	Depth() uint64
 	DidModifyData()
 	FormattedDescription(description uint64) objectivec.IObject
-	GetBytesBytesPerRowFromRegionMipmapLevel(bytes unsafe.Pointer, row uint64, region unsafe.Pointer, level uint64)
 	GpuHandle() uint64
 	GpuResourceID() metal.MTLResourceID
 	Height() uint64
@@ -211,8 +190,6 @@ type IIOGPUMetalTexture interface {
 	IosurfacePlane() uint64
 	IsCompressed() bool
 	IsDrawable() bool
-	IsFramebufferOnly() bool
-	IsShareable() bool
 	IsSparse() bool
 	MipmapLevelCount() uint64
 	NewRemoteTextureViewForDevice(device objectivec.IObject) objectivec.IObject
@@ -224,12 +201,10 @@ type IIOGPUMetalTexture interface {
 	PixelFormat() uint64
 	PlacementSparsePageSize() int64
 	RemoteStorageTexture() unsafe.Pointer
-	ReplaceRegionMipmapLevelWithBytesBytesPerRow(region unsafe.Pointer, level uint64, bytes unsafe.Pointer, row uint64)
 	RootResource() IOGPUMetalResource
 	RootResourceIsSuballocatedBuffer() bool
 	Rotation() uint64
 	SampleCount() uint64
-	Swizzle() unsafe.Pointer
 	SwizzleKey() uint32
 	TextureType() uint64
 	UniqueIdentifier() uint64
@@ -249,10 +224,8 @@ type IIOGPUMetalTexture interface {
 	InitWithPrimaryBufferHeapIndexBufferIndexBufferOffsetLengthDescriptorSysMemRowBytesVidMemSizeVidMemRowBytesArgsArgsSize(buffer objectivec.IObject, index int16, index2 int16, offset uint64, length uint64, descriptor objectivec.IObject, bytes uint64, size uint64, bytes2 uint64, args *IOGPUNewResourceArgs, size2 uint32) IOGPUMetalTexture
 	InitWithTexturePixelFormat(texture objectivec.IObject, format uint64) IOGPUMetalTexture
 	InitWithTexturePixelFormatTextureTypeLevelsSlices(texture objectivec.IObject, format uint64, type_ uint64, levels foundation.NSRange, slices foundation.NSRange) IOGPUMetalTexture
-	InitWithTexturePixelFormatTextureTypeLevelsSlicesSwizzle(texture objectivec.IObject, format uint64, type_ uint64, levels foundation.NSRange, slices foundation.NSRange, swizzle unsafe.Pointer) IOGPUMetalTexture
-	InitWithTextureInternalPixelFormatTextureTypeLevelsSlicesSwizzleCompressedView(internal objectivec.IObject, format uint64, type_ uint64, levels foundation.NSRange, slices foundation.NSRange, swizzle unsafe.Pointer, view bool) IOGPUMetalTexture
-	FramebufferOnly() bool
-	Shareable() bool
+	IsFramebufferOnly() bool
+	IsShareable() bool
 }
 
 // Init initializes the instance.
@@ -370,12 +343,6 @@ func NewIOGPUMetalTextureWithResource(resource objectivec.IObject) IOGPUMetalTex
 	return IOGPUMetalTextureFromID(rv)
 }
 
-func NewIOGPUMetalTextureWithTextureInternalPixelFormatTextureTypeLevelsSlicesSwizzleCompressedView(internal objectivec.IObject, format uint64, type_ uint64, levels foundation.NSRange, slices foundation.NSRange, swizzle unsafe.Pointer, view bool) IOGPUMetalTexture {
-	instance := getIOGPUMetalTextureClass().Alloc()
-	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithTextureInternal:pixelFormat:textureType:levels:slices:swizzle:compressedView:"), internal, format, type_, levels, slices, swizzle, view)
-	return IOGPUMetalTextureFromID(rv)
-}
-
 func NewIOGPUMetalTextureWithTexturePixelFormat(texture objectivec.IObject, format uint64) IOGPUMetalTexture {
 	instance := getIOGPUMetalTextureClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithTexture:pixelFormat:"), texture, format)
@@ -388,35 +355,12 @@ func NewIOGPUMetalTextureWithTexturePixelFormatTextureTypeLevelsSlices(texture o
 	return IOGPUMetalTextureFromID(rv)
 }
 
-func NewIOGPUMetalTextureWithTexturePixelFormatTextureTypeLevelsSlicesSwizzle(texture objectivec.IObject, format uint64, type_ uint64, levels foundation.NSRange, slices foundation.NSRange, swizzle unsafe.Pointer) IOGPUMetalTexture {
-	instance := getIOGPUMetalTextureClass().Alloc()
-	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithTexture:pixelFormat:textureType:levels:slices:swizzle:"), texture, format, type_, levels, slices, swizzle)
-	return IOGPUMetalTextureFromID(rv)
-}
-
-func (i IOGPUMetalTexture) CopyFromPixelsRowBytesImageBytesToSliceMipmapLevelOriginSize(pixels unsafe.Pointer, bytes uint64, bytes2 uint64, slice uint64, level uint64, origin unsafe.Pointer, size unsafe.Pointer) {
-	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("copyFromPixels:rowBytes:imageBytes:toSlice:mipmapLevel:origin:size:"), pixels, bytes, bytes2, slice, level, origin, size)
-}
-func (i IOGPUMetalTexture) CopyFromSliceMipmapLevelOriginSizeToPixelsRowBytesImageBytes(slice uint64, level uint64, origin unsafe.Pointer, size unsafe.Pointer, pixels unsafe.Pointer, bytes uint64, bytes2 uint64) {
-	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("copyFromSlice:mipmapLevel:origin:size:toPixels:rowBytes:imageBytes:"), slice, level, origin, size, pixels, bytes, bytes2)
-}
 func (i IOGPUMetalTexture) DidModifyData() {
 	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("didModifyData"))
 }
 func (i IOGPUMetalTexture) FormattedDescription(description uint64) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](i.ID, objc.Sel("formattedDescription:"), description)
 	return objectivec.Object{ID: rv}
-}
-func (i IOGPUMetalTexture) GetBytesBytesPerRowFromRegionMipmapLevel(bytes unsafe.Pointer, row uint64, region unsafe.Pointer, level uint64) {
-	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("getBytes:bytesPerRow:fromRegion:mipmapLevel:"), bytes, row, region, level)
-}
-func (i IOGPUMetalTexture) IsFramebufferOnly() bool {
-	rv := objc.SendIfResponds[bool](i.ID, objc.Sel("isFramebufferOnly"))
-	return rv
-}
-func (i IOGPUMetalTexture) IsShareable() bool {
-	rv := objc.SendIfResponds[bool](i.ID, objc.Sel("isShareable"))
-	return rv
 }
 func (i IOGPUMetalTexture) IsSparse() bool {
 	rv := objc.SendIfResponds[bool](i.ID, objc.Sel("isSparse"))
@@ -429,9 +373,6 @@ func (i IOGPUMetalTexture) NewRemoteTextureViewForDevice(device objectivec.IObje
 func (i IOGPUMetalTexture) NewSharedTextureHandle() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](i.ID, objc.Sel("newSharedTextureHandle"))
 	return objectivec.Object{ID: rv}
-}
-func (i IOGPUMetalTexture) ReplaceRegionMipmapLevelWithBytesBytesPerRow(region unsafe.Pointer, level uint64, bytes unsafe.Pointer, row uint64) {
-	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("replaceRegion:mipmapLevel:withBytes:bytesPerRow:"), region, level, bytes, row)
 }
 func (i IOGPUMetalTexture) InitWithBufferDescriptorOffsetBytesPerRow(buffer objectivec.IObject, descriptor objectivec.IObject, offset uint64, row uint64) IOGPUMetalTexture {
 	rv := objc.SendIfResponds[IOGPUMetalTexture](i.ID, objc.Sel("initWithBuffer:descriptor:offset:bytesPerRow:"), buffer, descriptor, offset, row)
@@ -493,18 +434,9 @@ func (i IOGPUMetalTexture) InitWithTexturePixelFormatTextureTypeLevelsSlices(tex
 	rv := objc.SendIfResponds[IOGPUMetalTexture](i.ID, objc.Sel("initWithTexture:pixelFormat:textureType:levels:slices:"), texture, format, type_, levels, slices)
 	return rv
 }
-func (i IOGPUMetalTexture) InitWithTexturePixelFormatTextureTypeLevelsSlicesSwizzle(texture objectivec.IObject, format uint64, type_ uint64, levels foundation.NSRange, slices foundation.NSRange, swizzle unsafe.Pointer) IOGPUMetalTexture {
-	rv := objc.SendIfResponds[IOGPUMetalTexture](i.ID, objc.Sel("initWithTexture:pixelFormat:textureType:levels:slices:swizzle:"), texture, format, type_, levels, slices, swizzle)
-	return rv
-}
-func (i IOGPUMetalTexture) InitWithTextureInternalPixelFormatTextureTypeLevelsSlicesSwizzleCompressedView(internal objectivec.IObject, format uint64, type_ uint64, levels foundation.NSRange, slices foundation.NSRange, swizzle unsafe.Pointer, view bool) IOGPUMetalTexture {
-	rv := objc.SendIfResponds[IOGPUMetalTexture](i.ID, objc.Sel("initWithTextureInternal:pixelFormat:textureType:levels:slices:swizzle:compressedView:"), internal, format, type_, levels, slices, swizzle, view)
-	return rv
-}
 
-func (_IOGPUMetalTextureClass IOGPUMetalTextureClass) InitNewTextureDataWithDeviceDescriptorSysMemSizeSysMemRowBytesVidMemSizeVidMemRowBytesArgs(device objectivec.IObject, descriptor objectivec.IObject, size uint64, bytes uint64, size2 uint64, bytes2 uint64, args *IOGPUNewResourceArgs) IOGPUMetalTexture {
-	rv := objc.SendIfResponds[IOGPUMetalTexture](objc.ID(_IOGPUMetalTextureClass.class), objc.Sel("initNewTextureDataWithDevice:descriptor:sysMemSize:sysMemRowBytes:vidMemSize:vidMemRowBytes:args:"), device, descriptor, size, bytes, size2, bytes2, unsafe.Pointer(args))
-	return rv
+func (_IOGPUMetalTextureClass IOGPUMetalTextureClass) InitNewTextureDataWithDeviceDescriptorSysMemSizeSysMemRowBytesVidMemSizeVidMemRowBytesArgs(device objectivec.IObject, descriptor objectivec.IObject, size uint64, bytes uint64, size2 uint64, bytes2 uint64, args *IOGPUNewResourceArgs) {
+	objc.SendIfResponds[objc.ID](objc.ID(_IOGPUMetalTextureClass.class), objc.Sel("initNewTextureDataWithDevice:descriptor:sysMemSize:sysMemRowBytes:vidMemSize:vidMemRowBytes:args:"), device, descriptor, size, bytes, size2, bytes2, unsafe.Pointer(args))
 }
 
 func (i IOGPUMetalTexture) AllowGPUOptimizedContents() bool {
@@ -535,8 +467,8 @@ func (i IOGPUMetalTexture) Depth() uint64 {
 	rv := objc.SendIfResponds[uint64](i.ID, objc.Sel("depth"))
 	return rv
 }
-func (i IOGPUMetalTexture) FramebufferOnly() bool {
-	rv := objc.SendIfResponds[bool](i.ID, objc.Sel("framebufferOnly"))
+func (i IOGPUMetalTexture) IsFramebufferOnly() bool {
+	rv := objc.SendIfResponds[bool](i.ID, objc.Sel("isFramebufferOnly"))
 	return rv
 }
 func (i IOGPUMetalTexture) GpuHandle() uint64 {
@@ -615,12 +547,8 @@ func (i IOGPUMetalTexture) SampleCount() uint64 {
 	rv := objc.SendIfResponds[uint64](i.ID, objc.Sel("sampleCount"))
 	return rv
 }
-func (i IOGPUMetalTexture) Shareable() bool {
-	rv := objc.SendIfResponds[bool](i.ID, objc.Sel("shareable"))
-	return rv
-}
-func (i IOGPUMetalTexture) Swizzle() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](i.ID, objc.Sel("swizzle"))
+func (i IOGPUMetalTexture) IsShareable() bool {
+	rv := objc.SendIfResponds[bool](i.ID, objc.Sel("isShareable"))
 	return rv
 }
 func (i IOGPUMetalTexture) SwizzleKey() uint32 {

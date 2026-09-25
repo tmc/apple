@@ -4,7 +4,6 @@ package skylight
 
 import (
 	"sync"
-	"unsafe"
 
 	"github.com/tmc/apple/corefoundation"
 	"github.com/tmc/apple/objc"
@@ -46,7 +45,6 @@ func (pc PKGSystemStatusIndicatorsShimClass) Alloc() PKGSystemStatusIndicatorsSh
 
 // # Methods
 //
-//   - [PKGSystemStatusIndicatorsShim.DisplayNeedsSecureIndicatorFlush]
 //   - [PKGSystemStatusIndicatorsShim.GlobalEnableSecureIndicators]
 //   - [PKGSystemStatusIndicatorsShim.SetGlobalEnableSecureIndicators]
 //   - [PKGSystemStatusIndicatorsShim.HasIndicatorWindows]
@@ -54,7 +52,6 @@ func (pc PKGSystemStatusIndicatorsShimClass) Alloc() PKGSystemStatusIndicatorsSh
 //   - [PKGSystemStatusIndicatorsShim.RebuildDisplays]
 //   - [PKGSystemStatusIndicatorsShim.RebuildLayers]
 //   - [PKGSystemStatusIndicatorsShim.RebuildOcclusionMetadata]
-//   - [PKGSystemStatusIndicatorsShim.SetDisplayNeedsSecureIndicatorFlush]
 //   - [PKGSystemStatusIndicatorsShim.SuspendUpdates]
 //   - [PKGSystemStatusIndicatorsShim.SetSuspendUpdates]
 //   - [PKGSystemStatusIndicatorsShim.UpdateForIndicators]
@@ -75,7 +72,6 @@ var _ IPKGSystemStatusIndicatorsShim = PKGSystemStatusIndicatorsShim{}
 //
 // # Methods
 //
-//   - [IPKGSystemStatusIndicatorsShim.DisplayNeedsSecureIndicatorFlush]
 //   - [IPKGSystemStatusIndicatorsShim.GlobalEnableSecureIndicators]
 //   - [IPKGSystemStatusIndicatorsShim.SetGlobalEnableSecureIndicators]
 //   - [IPKGSystemStatusIndicatorsShim.HasIndicatorWindows]
@@ -83,7 +79,6 @@ var _ IPKGSystemStatusIndicatorsShim = PKGSystemStatusIndicatorsShim{}
 //   - [IPKGSystemStatusIndicatorsShim.RebuildDisplays]
 //   - [IPKGSystemStatusIndicatorsShim.RebuildLayers]
 //   - [IPKGSystemStatusIndicatorsShim.RebuildOcclusionMetadata]
-//   - [IPKGSystemStatusIndicatorsShim.SetDisplayNeedsSecureIndicatorFlush]
 //   - [IPKGSystemStatusIndicatorsShim.SuspendUpdates]
 //   - [IPKGSystemStatusIndicatorsShim.SetSuspendUpdates]
 //   - [IPKGSystemStatusIndicatorsShim.UpdateForIndicators]
@@ -93,7 +88,6 @@ type IPKGSystemStatusIndicatorsShim interface {
 
 	// Topic: Methods
 
-	DisplayNeedsSecureIndicatorFlush(flush unsafe.Pointer) bool
 	GlobalEnableSecureIndicators() bool
 	SetGlobalEnableSecureIndicators(value bool)
 	HasIndicatorWindows() bool
@@ -101,7 +95,6 @@ type IPKGSystemStatusIndicatorsShim interface {
 	RebuildDisplays(displays bool)
 	RebuildLayers()
 	RebuildOcclusionMetadata() uint32
-	SetDisplayNeedsSecureIndicatorFlush(display unsafe.Pointer, flush bool)
 	SuspendUpdates() bool
 	SetSuspendUpdates(value bool)
 	UpdateForIndicators(indicators uint32)
@@ -133,10 +126,6 @@ func NewPKGSystemStatusIndicatorsShimWithWindowSize(size corefoundation.CGSize) 
 	return PKGSystemStatusIndicatorsShimFromID(rv)
 }
 
-func (p PKGSystemStatusIndicatorsShim) DisplayNeedsSecureIndicatorFlush(flush unsafe.Pointer) bool {
-	rv := objc.SendIfResponds[bool](p.ID, objc.Sel("displayNeedsSecureIndicatorFlush:"), flush)
-	return rv
-}
 func (p PKGSystemStatusIndicatorsShim) HasIndicatorWindows() bool {
 	rv := objc.SendIfResponds[bool](p.ID, objc.Sel("hasIndicatorWindows"))
 	return rv
@@ -153,9 +142,6 @@ func (p PKGSystemStatusIndicatorsShim) RebuildLayers() {
 func (p PKGSystemStatusIndicatorsShim) RebuildOcclusionMetadata() uint32 {
 	rv := objc.SendIfResponds[uint32](p.ID, objc.Sel("rebuildOcclusionMetadata"))
 	return rv
-}
-func (p PKGSystemStatusIndicatorsShim) SetDisplayNeedsSecureIndicatorFlush(display unsafe.Pointer, flush bool) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("setDisplay:needsSecureIndicatorFlush:"), display, flush)
 }
 func (p PKGSystemStatusIndicatorsShim) UpdateForIndicators(indicators uint32) {
 	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("updateForIndicators:"), indicators)

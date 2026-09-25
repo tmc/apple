@@ -59,21 +59,8 @@ type ISpringBehavior interface {
 	objectivec.IObject
 }
 
-// Init initializes the instance.
-func (s SpringBehavior) Init() SpringBehavior {
-	rv := objc.SendIfResponds[SpringBehavior](s.ID, objc.Sel("init"))
-	return rv
-}
-
 // Autorelease adds the receiver to the current autorelease pool.
 func (s SpringBehavior) Autorelease() SpringBehavior {
 	rv := objc.SendIfResponds[SpringBehavior](s.ID, objc.Sel("autorelease"))
-	return rv
-}
-
-// NewSpringBehavior creates a new SpringBehavior instance.
-func NewSpringBehavior() SpringBehavior {
-	class := getSpringBehaviorClass()
-	rv := objc.SendIfResponds[SpringBehavior](objc.ID(class.class), objc.Sel("new"))
 	return rv
 }

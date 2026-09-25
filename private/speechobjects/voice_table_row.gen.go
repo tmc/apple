@@ -45,17 +45,15 @@ func (vc VoiceTableRowClass) Alloc() VoiceTableRow {
 
 // # Methods
 //
-//   - [VoiceTableRow.IsGroupRow]
-//   - [VoiceTableRow.IsSelected]
 //   - [VoiceTableRow.SetSelectedUsingLanguageCodeOnlyToSelectVoices]
 //   - [VoiceTableRow.TableIndex]
 //   - [VoiceTableRow.SetTableIndex]
 //   - [VoiceTableRow.Title]
 //   - [VoiceTableRow.VoiceObject]
 //   - [VoiceTableRow.InitWithTitleVoiceObject]
-//   - [VoiceTableRow.GroupRow]
+//   - [VoiceTableRow.IsGroupRow]
 //   - [VoiceTableRow.SetGroupRow]
-//   - [VoiceTableRow.Selected]
+//   - [VoiceTableRow.IsSelected]
 //   - [VoiceTableRow.SetSelected]
 type VoiceTableRow struct {
 	objectivec.Object
@@ -73,34 +71,30 @@ var _ IVoiceTableRow = VoiceTableRow{}
 //
 // # Methods
 //
-//   - [IVoiceTableRow.IsGroupRow]
-//   - [IVoiceTableRow.IsSelected]
 //   - [IVoiceTableRow.SetSelectedUsingLanguageCodeOnlyToSelectVoices]
 //   - [IVoiceTableRow.TableIndex]
 //   - [IVoiceTableRow.SetTableIndex]
 //   - [IVoiceTableRow.Title]
 //   - [IVoiceTableRow.VoiceObject]
 //   - [IVoiceTableRow.InitWithTitleVoiceObject]
-//   - [IVoiceTableRow.GroupRow]
+//   - [IVoiceTableRow.IsGroupRow]
 //   - [IVoiceTableRow.SetGroupRow]
-//   - [IVoiceTableRow.Selected]
+//   - [IVoiceTableRow.IsSelected]
 //   - [IVoiceTableRow.SetSelected]
 type IVoiceTableRow interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
-	IsGroupRow() bool
-	IsSelected() bool
 	SetSelectedUsingLanguageCodeOnlyToSelectVoices(voices bool)
 	TableIndex() uint64
 	SetTableIndex(value uint64)
 	Title() string
 	VoiceObject() ISOVoiceObject
 	InitWithTitleVoiceObject(title objectivec.IObject, object objectivec.IObject) VoiceTableRow
-	GroupRow() bool
+	IsGroupRow() bool
 	SetGroupRow(value bool)
-	Selected() bool
+	IsSelected() bool
 	SetSelected(value bool)
 }
 
@@ -129,14 +123,6 @@ func NewVoiceTableRowWithTitleVoiceObject(title objectivec.IObject, object objec
 	return VoiceTableRowFromID(rv)
 }
 
-func (v VoiceTableRow) IsGroupRow() bool {
-	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("isGroupRow"))
-	return rv
-}
-func (v VoiceTableRow) IsSelected() bool {
-	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("isSelected"))
-	return rv
-}
 func (v VoiceTableRow) SetSelectedUsingLanguageCodeOnlyToSelectVoices(voices bool) {
 	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("setSelectedUsingLanguageCodeOnlyToSelectVoices:"), voices)
 }
@@ -150,15 +136,15 @@ func (_VoiceTableRowClass VoiceTableRowClass) ArrangedRowsFromVoiceObjectsUseLan
 	return objectivec.Object{ID: rv}
 }
 
-func (v VoiceTableRow) GroupRow() bool {
-	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("groupRow"))
+func (v VoiceTableRow) IsGroupRow() bool {
+	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("isGroupRow"))
 	return rv
 }
 func (v VoiceTableRow) SetGroupRow(value bool) {
 	objc.SendIfResponds[struct{}](v.ID, objc.Sel("setGroupRow:"), value)
 }
-func (v VoiceTableRow) Selected() bool {
-	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("selected"))
+func (v VoiceTableRow) IsSelected() bool {
+	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("isSelected"))
 	return rv
 }
 func (v VoiceTableRow) SetSelected(value bool) {

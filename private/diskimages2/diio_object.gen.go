@@ -181,7 +181,7 @@ func NewDIIOObjectWithRegistryEntryIDError(id uint64) (DIIOObject, error) {
 
 func (d DIIOObject) CopyParentWithError() (objectivec.IObject, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](d.ID, objc.Sel("copyParentWithError:"), unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("copyParentWithError:"), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
@@ -195,7 +195,7 @@ func (d DIIOObject) CopyPropertyWithClassKey(class objc.Class, key objectivec.IO
 }
 func (d DIIOObject) IoObjectWithClassNameIterateParentError(name objectivec.IObject, parent bool) (objectivec.IObject, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](d.ID, objc.Sel("ioObjectWithClassName:iterateParent:error:"), name, parent, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("ioObjectWithClassName:iterateParent:error:"), name, parent, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
@@ -205,7 +205,7 @@ func (d DIIOObject) IoObjectWithClassNameIterateParentError(name objectivec.IObj
 }
 func (d DIIOObject) NewIteratorWithOptionsError(options uint32) (objectivec.IObject, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](d.ID, objc.Sel("newIteratorWithOptions:error:"), options, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("newIteratorWithOptions:error:"), options, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
@@ -215,7 +215,7 @@ func (d DIIOObject) NewIteratorWithOptionsError(options uint32) (objectivec.IObj
 }
 func (d DIIOObject) RegistryEntryIDWithError() (uint64, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[uint64](d.ID, objc.Sel("registryEntryIDWithError:"), unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[uint64](d.ID, objc.Sel("registryEntryIDWithError:"), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return 0, foundation.NSErrorFrom(errorPtr)
@@ -225,7 +225,7 @@ func (d DIIOObject) RegistryEntryIDWithError() (uint64, error) {
 }
 func (d DIIOObject) InitWithClassNameError(name objectivec.IObject) (DIIOObject, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](d.ID, objc.Sel("initWithClassName:error:"), name, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("initWithClassName:error:"), name, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return DIIOObject{}, foundation.NSErrorFrom(errorPtr)
@@ -251,7 +251,7 @@ func (d DIIOObject) InitWithIteratorNext(next objectivec.IObject) DIIOObject {
 }
 func (d DIIOObject) InitWithRegistryEntryIDError(id uint64) (DIIOObject, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](d.ID, objc.Sel("initWithRegistryEntryID:error:"), id, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("initWithRegistryEntryID:error:"), id, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return DIIOObject{}, foundation.NSErrorFrom(errorPtr)
@@ -262,7 +262,7 @@ func (d DIIOObject) InitWithRegistryEntryIDError(id uint64) (DIIOObject, error) 
 
 func (_DIIOObjectClass DIIOObjectClass) CopyDiskImagesControllerWithError() (objectivec.IObject, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](objc.ID(_DIIOObjectClass.class), objc.Sel("copyDiskImagesControllerWithError:"), unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](objc.ID(_DIIOObjectClass.class), objc.Sel("copyDiskImagesControllerWithError:"), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)

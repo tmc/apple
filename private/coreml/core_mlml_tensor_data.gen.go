@@ -59,21 +59,8 @@ type ICoreMLMLTensorData interface {
 	objectivec.IObject
 }
 
-// Init initializes the instance.
-func (c CoreMLMLTensorData) Init() CoreMLMLTensorData {
-	rv := objc.SendIfResponds[CoreMLMLTensorData](c.ID, objc.Sel("init"))
-	return rv
-}
-
 // Autorelease adds the receiver to the current autorelease pool.
 func (c CoreMLMLTensorData) Autorelease() CoreMLMLTensorData {
 	rv := objc.SendIfResponds[CoreMLMLTensorData](c.ID, objc.Sel("autorelease"))
-	return rv
-}
-
-// NewCoreMLMLTensorData creates a new CoreMLMLTensorData instance.
-func NewCoreMLMLTensorData() CoreMLMLTensorData {
-	class := getCoreMLMLTensorDataClass()
-	rv := objc.SendIfResponds[CoreMLMLTensorData](objc.ID(class.class), objc.Sel("new"))
 	return rv
 }

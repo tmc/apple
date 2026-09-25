@@ -83,7 +83,7 @@ func NewMLNNLayerComputeUnitSelectionUtils() MLNNLayerComputeUnitSelectionUtils 
 
 func (_MLNNLayerComputeUnitSelectionUtilsClass MLNNLayerComputeUnitSelectionUtilsClass) GetLayerHintsError(hints objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](objc.ID(_MLNNLayerComputeUnitSelectionUtilsClass.class), objc.Sel("getLayerHints:error:"), hints, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](objc.ID(_MLNNLayerComputeUnitSelectionUtilsClass.class), objc.Sel("getLayerHints:error:"), hints, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
@@ -93,7 +93,7 @@ func (_MLNNLayerComputeUnitSelectionUtilsClass MLNNLayerComputeUnitSelectionUtil
 }
 func (_MLNNLayerComputeUnitSelectionUtilsClass MLNNLayerComputeUnitSelectionUtilsClass) GetLayerTypesError(types objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](objc.ID(_MLNNLayerComputeUnitSelectionUtilsClass.class), objc.Sel("getLayerTypes:error:"), types, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](objc.ID(_MLNNLayerComputeUnitSelectionUtilsClass.class), objc.Sel("getLayerTypes:error:"), types, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
@@ -103,7 +103,7 @@ func (_MLNNLayerComputeUnitSelectionUtilsClass MLNNLayerComputeUnitSelectionUtil
 }
 func (_MLNNLayerComputeUnitSelectionUtilsClass MLNNLayerComputeUnitSelectionUtilsClass) GetNetJsonError(json objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](objc.ID(_MLNNLayerComputeUnitSelectionUtilsClass.class), objc.Sel("getNetJson:error:"), json, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](objc.ID(_MLNNLayerComputeUnitSelectionUtilsClass.class), objc.Sel("getNetJson:error:"), json, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
@@ -113,7 +113,7 @@ func (_MLNNLayerComputeUnitSelectionUtilsClass MLNNLayerComputeUnitSelectionUtil
 }
 func (_MLNNLayerComputeUnitSelectionUtilsClass MLNNLayerComputeUnitSelectionUtilsClass) UndoLastHintUpdateError(update objectivec.IObject) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](objc.ID(_MLNNLayerComputeUnitSelectionUtilsClass.class), objc.Sel("undoLastHintUpdate:error:"), update, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](objc.ID(_MLNNLayerComputeUnitSelectionUtilsClass.class), objc.Sel("undoLastHintUpdate:error:"), update, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -126,7 +126,7 @@ func (_MLNNLayerComputeUnitSelectionUtilsClass MLNNLayerComputeUnitSelectionUtil
 }
 func (_MLNNLayerComputeUnitSelectionUtilsClass MLNNLayerComputeUnitSelectionUtilsClass) UpdateHintsHintsError(hints objectivec.IObject, hints2 objectivec.IObject) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](objc.ID(_MLNNLayerComputeUnitSelectionUtilsClass.class), objc.Sel("updateHints:hints:error:"), hints, hints2, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](objc.ID(_MLNNLayerComputeUnitSelectionUtilsClass.class), objc.Sel("updateHints:hints:error:"), hints, hints2, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)

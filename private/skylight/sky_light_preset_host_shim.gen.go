@@ -59,21 +59,8 @@ type ISkyLightPresetHostShim interface {
 	objectivec.IObject
 }
 
-// Init initializes the instance.
-func (s SkyLightPresetHostShim) Init() SkyLightPresetHostShim {
-	rv := objc.SendIfResponds[SkyLightPresetHostShim](s.ID, objc.Sel("init"))
-	return rv
-}
-
 // Autorelease adds the receiver to the current autorelease pool.
 func (s SkyLightPresetHostShim) Autorelease() SkyLightPresetHostShim {
 	rv := objc.SendIfResponds[SkyLightPresetHostShim](s.ID, objc.Sel("autorelease"))
-	return rv
-}
-
-// NewSkyLightPresetHostShim creates a new SkyLightPresetHostShim instance.
-func NewSkyLightPresetHostShim() SkyLightPresetHostShim {
-	class := getSkyLightPresetHostShimClass()
-	rv := objc.SendIfResponds[SkyLightPresetHostShim](objc.ID(class.class), objc.Sel("new"))
 	return rv
 }

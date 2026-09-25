@@ -20,7 +20,7 @@ type CPXHIDEventDeferringResolutionProtocol interface {
 	Environment() objectivec.IObject
 
 	// Pid protocol.
-	Pid() int
+	Pid() int32
 
 	// ProcessRecord protocol.
 	ProcessRecord() *CPSProcessRec
@@ -54,8 +54,8 @@ func (o CPXHIDEventDeferringResolutionProtocolObject) Environment() objectivec.I
 	rv := objc.SendIfResponds[objc.ID](o.ID, objc.Sel("environment"))
 	return objectivec.Object{ID: rv}
 }
-func (o CPXHIDEventDeferringResolutionProtocolObject) Pid() int {
-	rv := objc.SendIfResponds[int](o.ID, objc.Sel("pid"))
+func (o CPXHIDEventDeferringResolutionProtocolObject) Pid() int32 {
+	rv := objc.SendIfResponds[int32](o.ID, objc.Sel("pid"))
 	return rv
 }
 func (o CPXHIDEventDeferringResolutionProtocolObject) ProcessRecord() *CPSProcessRec {

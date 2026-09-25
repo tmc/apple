@@ -31,7 +31,7 @@ type SLSBrightnessControl interface {
 	ContainerId() objectivec.IObject
 
 	// DisplayId protocol.
-	DisplayId() int
+	DisplayId() int32
 
 	// DisplayType protocol.
 	DisplayType() uint32
@@ -47,9 +47,6 @@ type SLSBrightnessControl interface {
 
 	// MaximumLuminance protocol.
 	MaximumLuminance() float32
-
-	// NativeWhitePoint protocol.
-	NativeWhitePoint() unsafe.Pointer
 
 	// ProductId protocol.
 	ProductId() uint64
@@ -108,7 +105,7 @@ func SLSBrightnessControlObjectFromID(id objc.ID) SLSBrightnessControlObject {
 func (o SLSBrightnessControlObject) AbortContrastEnhancerRampError() (float32, error) {
 	var ramp float32
 	var errorPtr objc.ID
-	rv := objc.Send[bool](o.ID, objc.Sel("abortContrastEnhancerRamp:error:"), unsafe.Pointer(&ramp), unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](o.ID, objc.Sel("abortContrastEnhancerRamp:error:"), unsafe.Pointer(&ramp), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return 0.0, foundation.NSErrorFrom(errorPtr)
@@ -137,8 +134,8 @@ func (o SLSBrightnessControlObject) ContainerId() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](o.ID, objc.Sel("containerId"))
 	return objectivec.Object{ID: rv}
 }
-func (o SLSBrightnessControlObject) DisplayId() int {
-	rv := objc.SendIfResponds[int](o.ID, objc.Sel("displayId"))
+func (o SLSBrightnessControlObject) DisplayId() int32 {
+	rv := objc.SendIfResponds[int32](o.ID, objc.Sel("displayId"))
 	return rv
 }
 func (o SLSBrightnessControlObject) DisplayType() uint32 {
@@ -148,7 +145,7 @@ func (o SLSBrightnessControlObject) DisplayType() uint32 {
 func (o SLSBrightnessControlObject) GetLinearBrightnessError() (float32, error) {
 	var brightness float32
 	var errorPtr objc.ID
-	rv := objc.Send[bool](o.ID, objc.Sel("getLinearBrightness:error:"), unsafe.Pointer(&brightness), unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](o.ID, objc.Sel("getLinearBrightness:error:"), unsafe.Pointer(&brightness), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return 0.0, foundation.NSErrorFrom(errorPtr)
@@ -161,7 +158,7 @@ func (o SLSBrightnessControlObject) GetLinearBrightnessError() (float32, error) 
 func (o SLSBrightnessControlObject) GetNitsError() (float32, error) {
 	var nits float32
 	var errorPtr objc.ID
-	rv := objc.Send[bool](o.ID, objc.Sel("getNits:error:"), unsafe.Pointer(&nits), unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](o.ID, objc.Sel("getNits:error:"), unsafe.Pointer(&nits), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return 0.0, foundation.NSErrorFrom(errorPtr)
@@ -177,10 +174,6 @@ func (o SLSBrightnessControlObject) IsOnline() bool {
 }
 func (o SLSBrightnessControlObject) MaximumLuminance() float32 {
 	rv := objc.SendIfResponds[float32](o.ID, objc.Sel("maximumLuminance"))
-	return rv
-}
-func (o SLSBrightnessControlObject) NativeWhitePoint() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](o.ID, objc.Sel("nativeWhitePoint"))
 	return rv
 }
 func (o SLSBrightnessControlObject) ProductId() uint64 {

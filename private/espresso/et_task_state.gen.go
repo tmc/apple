@@ -45,10 +45,6 @@ func (ec ETTaskStateClass) Alloc() ETTaskState {
 
 // # Methods
 //
-//   - [ETTaskState.Blobs]
-//   - [ETTaskState.SetBlobs]
-//   - [ETTaskState.NetworkPointer]
-//   - [ETTaskState.SetNetworkPointer]
 //   - [ETTaskState.InitWithBlobMap]
 type ETTaskState struct {
 	objectivec.Object
@@ -66,20 +62,12 @@ var _ IETTaskState = ETTaskState{}
 //
 // # Methods
 //
-//   - [IETTaskState.Blobs]
-//   - [IETTaskState.SetBlobs]
-//   - [IETTaskState.NetworkPointer]
-//   - [IETTaskState.SetNetworkPointer]
 //   - [IETTaskState.InitWithBlobMap]
 type IETTaskState interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
-	Blobs() unsafe.Pointer
-	SetBlobs(value unsafe.Pointer)
-	NetworkPointer() unsafe.Pointer
-	SetNetworkPointer(value unsafe.Pointer)
 	InitWithBlobMap(map_ unsafe.Pointer) ETTaskState
 }
 
@@ -117,19 +105,4 @@ func NewETTaskStateWithNetwork(network unsafe.Pointer) ETTaskState {
 func (e ETTaskState) InitWithBlobMap(map_ unsafe.Pointer) ETTaskState {
 	rv := objc.SendIfResponds[ETTaskState](e.ID, objc.Sel("initWithBlobMap:"), map_)
 	return rv
-}
-
-func (e ETTaskState) Blobs() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](e.ID, objc.Sel("blobs"))
-	return rv
-}
-func (e ETTaskState) SetBlobs(value unsafe.Pointer) {
-	objc.SendIfResponds[struct{}](e.ID, objc.Sel("setBlobs:"), value)
-}
-func (e ETTaskState) NetworkPointer() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](e.ID, objc.Sel("networkPointer"))
-	return rv
-}
-func (e ETTaskState) SetNetworkPointer(value unsafe.Pointer) {
-	objc.SendIfResponds[struct{}](e.ID, objc.Sel("setNetworkPointer:"), value)
 }

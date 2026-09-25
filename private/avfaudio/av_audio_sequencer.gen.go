@@ -54,7 +54,7 @@ func (ac AVAudioSequencerClass) Alloc() AVAudioSequencer {
 //   - [AVAudioSequencer.SetupTracks]
 //   - [AVAudioSequencer.TrackArray]
 //   - [AVAudioSequencer.InitWithImpl]
-//   - [AVAudioSequencer.Playing]
+//   - [AVAudioSequencer.IsPlaying]
 type AVAudioSequencer struct {
 	objectivec.Object
 }
@@ -80,7 +80,7 @@ var _ IAVAudioSequencer = AVAudioSequencer{}
 //   - [IAVAudioSequencer.SetupTracks]
 //   - [IAVAudioSequencer.TrackArray]
 //   - [IAVAudioSequencer.InitWithImpl]
-//   - [IAVAudioSequencer.Playing]
+//   - [IAVAudioSequencer.IsPlaying]
 type IAVAudioSequencer interface {
 	objectivec.IObject
 
@@ -95,7 +95,7 @@ type IAVAudioSequencer interface {
 	SetupTracks()
 	TrackArray() objectivec.IObject
 	InitWithImpl(impl unsafe.Pointer) AVAudioSequencer
-	Playing() bool
+	IsPlaying() bool
 }
 
 // Init initializes the instance.
@@ -155,7 +155,7 @@ func (a AVAudioSequencer) InitWithImpl(impl unsafe.Pointer) AVAudioSequencer {
 	return rv
 }
 
-func (a AVAudioSequencer) Playing() bool {
-	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("playing"))
+func (a AVAudioSequencer) IsPlaying() bool {
+	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("isPlaying"))
 	return rv
 }
