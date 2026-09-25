@@ -24,7 +24,7 @@ type GTShaderProfilerResult interface {
 	Gpu() uint32
 
 	// GpuCommandForFunctionIndexSubCommandIndex protocol.
-	GpuCommandForFunctionIndexSubCommandIndex(index uint64, index2 int) objectivec.IObject
+	GpuCommandForFunctionIndexSubCommandIndex(index uint64, index2 int32) objectivec.IObject
 
 	// GpuCommands protocol.
 	GpuCommands() objectivec.IObject
@@ -102,7 +102,7 @@ func (o GTShaderProfilerResultObject) Gpu() uint32 {
 	rv := objc.SendIfResponds[uint32](o.ID, objc.Sel("gpu"))
 	return rv
 }
-func (o GTShaderProfilerResultObject) GpuCommandForFunctionIndexSubCommandIndex(index uint64, index2 int) objectivec.IObject {
+func (o GTShaderProfilerResultObject) GpuCommandForFunctionIndexSubCommandIndex(index uint64, index2 int32) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](o.ID, objc.Sel("gpuCommandForFunctionIndex:subCommandIndex:"), index, index2)
 	return objectivec.Object{ID: rv}
 }

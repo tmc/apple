@@ -42,7 +42,7 @@ type MTLResourceSPI interface {
 	SetOwnerWithIdentity(identity uint32) int
 
 	// SetResponsibleProcess protocol.
-	SetResponsibleProcess(process int)
+	SetResponsibleProcess(process int32)
 
 	// UnfilteredResourceOptions protocol.
 	UnfilteredResourceOptions() uint64
@@ -108,7 +108,7 @@ func (o MTLResourceSPIObject) SetOwnerWithIdentity(identity uint32) int {
 	rv := objc.SendIfResponds[int](o.ID, objc.Sel("setOwnerWithIdentity:"), identity)
 	return rv
 }
-func (o MTLResourceSPIObject) SetResponsibleProcess(process int) {
+func (o MTLResourceSPIObject) SetResponsibleProcess(process int32) {
 	objc.SendIfResponds[struct{}](o.ID, objc.Sel("setResponsibleProcess:"), process)
 }
 func (o MTLResourceSPIObject) UnfilteredResourceOptions() uint64 {

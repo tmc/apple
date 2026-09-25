@@ -38,7 +38,7 @@ type Endpointer interface {
 	SetEndWaitTime(time float64)
 
 	// SetEndpointMode protocol.
-	SetEndpointMode(mode int)
+	SetEndpointMode(mode int32)
 
 	// SetInterspeechWaitTime protocol.
 	SetInterspeechWaitTime(time float64)
@@ -97,7 +97,7 @@ func (o EndpointerObject) Reset() {
 func (o EndpointerObject) SetEndWaitTime(time float64) {
 	objc.SendIfResponds[struct{}](o.ID, objc.Sel("setEndWaitTime:"), time)
 }
-func (o EndpointerObject) SetEndpointMode(mode int) {
+func (o EndpointerObject) SetEndpointMode(mode int32) {
 	objc.SendIfResponds[struct{}](o.ID, objc.Sel("setEndpointMode:"), mode)
 }
 func (o EndpointerObject) SetInterspeechWaitTime(time float64) {

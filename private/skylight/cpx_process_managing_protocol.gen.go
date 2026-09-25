@@ -20,7 +20,7 @@ type CPXProcessManaging interface {
 	IsValidConnectionIDForPSN(id uint32, psn CPSProcessSerNum) bool
 
 	// ProcessForPID protocol.
-	ProcessForPID(pid int) *CPSProcessRec
+	ProcessForPID(pid int32) *CPSProcessRec
 
 	// ProcessForPSN protocol.
 	ProcessForPSN(psn CPSProcessSerNum) *CPSProcessRec
@@ -72,7 +72,7 @@ func (o CPXProcessManagingObject) IsValidConnectionIDForPSN(id uint32, psn CPSPr
 	rv := objc.SendIfResponds[bool](o.ID, objc.Sel("isValidConnectionID:forPSN:"), id, psn)
 	return rv
 }
-func (o CPXProcessManagingObject) ProcessForPID(pid int) *CPSProcessRec {
+func (o CPXProcessManagingObject) ProcessForPID(pid int32) *CPSProcessRec {
 	rv := objc.SendIfResponds[unsafe.Pointer](o.ID, objc.Sel("processForPID:"), pid)
 	return (*CPSProcessRec)(rv)
 }
