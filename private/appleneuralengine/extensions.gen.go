@@ -115,7 +115,9 @@ func (a ANEVirtualClient) DoEvaluateWithModelLegacyOptionsRequestQosCompletionEv
 
 // ModelWithMILTextWeightsOptionsPlistIsMILModel calls
 // modelWithMILText:weights:optionsPlist:isMILModel: when available.
+// It returns an object with a zero ID when the class does not respond to the
+// selector; macOS 26.6 does not have it.
 func (_ANEInMemoryModelDescriptorClass ANEInMemoryModelDescriptorClass) ModelWithMILTextWeightsOptionsPlistIsMILModel(mILText objectivec.IObject, weights objectivec.IObject, plist objectivec.IObject, isMILModel bool) objectivec.IObject {
-	rv := objc.Send[objc.ID](objc.ID(_ANEInMemoryModelDescriptorClass.class), objc.Sel("modelWithMILText:weights:optionsPlist:isMILModel:"), mILText, weights, plist, isMILModel)
+	rv := objc.SendIfResponds[objc.ID](objc.ID(_ANEInMemoryModelDescriptorClass.class), objc.Sel("modelWithMILText:weights:optionsPlist:isMILModel:"), mILText, weights, plist, isMILModel)
 	return objectivec.Object{ID: rv}
 }
