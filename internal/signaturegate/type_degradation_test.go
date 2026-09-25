@@ -136,11 +136,25 @@ const baselineRev = "7b66b9767d1b39c5565beaed0c06361b586a8103"
 // passed too few arguments, so the gate cannot tell the two apart and each
 // one has to be adjudicated by reading the evidence. All four were read out
 // of GTShaderProfiler's own disassembly; the reason strings name the address.
+//
+// The remaining six came from regenerating fourteen private packages with
+// their sibling packages visible. The diskimages2 pair is deliberate: appledocs
+// 12451cb8cdf renders a class out-parameter as a pointer to its wrapper,
+// because a callee cannot write through an interface. The AudioSession pairs
+// are a small real loss. Both properties are typed AVAudioSession, which has
+// no binding in this tree, so the old and new spellings are equally untyped
+// and only the objectivec wrapper is gone.
 var knownFindings = map[string]string{
-	"private/xcode/gtshaderprofiler/functions.gen.go: AgxpsGPUCreate(arity): 3 params, 2 results -> 4 params, 2 results (signature arity changed)":         "correction, not degradation: 0x49b528 reads a fourth argument into x23 and 0x49b5a8 tests its bit 0. Three parameters left x3 holding whatever the previous call put there, so the revision fallback ran at random",
-	"private/xcode/gtshaderprofiler/functions.gen.go: tryAgxpsGPUCreate(arity): 3 params, 2 results -> 4 params, 2 results (signature arity changed)":      "the unexported binder for AgxpsGPUCreate; same correction",
-	"private/xcode/gtshaderprofiler/functions.gen.go: AgxpsApsParserParse(arity): 4 params, 2 results -> 5 params, 2 results (signature arity changed)":    "correction, not degradation: 0x4ea634 preserves x0..x4 and stores the error through x4. The four-parameter form passed profileDataOut in x3, which the callee reads as flags, and left x4 wild",
-	"private/xcode/gtshaderprofiler/functions.gen.go: tryAgxpsApsParserParse(arity): 4 params, 2 results -> 5 params, 2 results (signature arity changed)": "the unexported binder for AgxpsApsParserParse; same correction",
+	"private/xcode/gtshaderprofiler/functions.gen.go: AgxpsGPUCreate(arity): 3 params, 2 results -> 4 params, 2 results (signature arity changed)":                             "correction, not degradation: 0x49b528 reads a fourth argument into x23 and 0x49b5a8 tests its bit 0. Three parameters left x3 holding whatever the previous call put there, so the revision fallback ran at random",
+	"private/xcode/gtshaderprofiler/functions.gen.go: tryAgxpsGPUCreate(arity): 3 params, 2 results -> 4 params, 2 results (signature arity changed)":                          "the unexported binder for AgxpsGPUCreate; same correction",
+	"private/xcode/gtshaderprofiler/functions.gen.go: AgxpsApsParserParse(arity): 4 params, 2 results -> 5 params, 2 results (signature arity changed)":                        "correction, not degradation: 0x4ea634 preserves x0..x4 and stores the error through x4. The four-parameter form passed profileDataOut in x3, which the callee reads as flags, and left x4 wild",
+	"private/xcode/gtshaderprofiler/functions.gen.go: tryAgxpsApsParserParse(arity): 4 params, 2 results -> 5 params, 2 results (signature arity changed)":                     "the unexported binder for AgxpsApsParserParse; same correction",
+	"private/avfaudio/avvc_session_manager.gen.go: AVVCSessionManager.AudioSession(result 0): objectivec.IObject -> objc.ID (named type lost its identity)":                    "AVAudioSession has no binding; both spellings are untyped",
+	"private/avfaudio/avvc_session_manager.gen.go: AVVCSessionManager.SetAudioSession(param 0): objectivec.IObject -> objc.ID (named type lost its identity)":                  "AVAudioSession has no binding; both spellings are untyped",
+	"private/diskimages2/disk_images2.gen.go: DiskImages2Class.AttachWithParamsHandleError(param 1): IDIDeviceHandle -> *DIDeviceHandle (named type lost its identity)":        "correction, not degradation: handle is a DIDeviceHandle ** out-parameter, and appledocs 12451cb8cdf makes it writable",
+	"private/diskimages2/disk_images2.gen.go: DiskImages2Class.ManagedAttachWithParamsHandleError(param 1): IDIDeviceHandle -> *DIDeviceHandle (named type lost its identity)": "correction, not degradation: same out-parameter as AttachWithParamsHandleError",
+	"private/texttospeech/tts_speech_manager.gen.go: TTSSpeechManager.AudioSession(result 0): objectivec.IObject -> objc.ID (named type lost its identity)":                    "AVAudioSession has no binding; both spellings are untyped",
+	"private/texttospeech/tts_speech_manager.gen.go: TTSSpeechManager.SetAudioSession(param 0): objectivec.IObject -> objc.ID (named type lost its identity)":                  "AVAudioSession has no binding; both spellings are untyped",
 }
 
 func TestNoTypeDegradationAgainstBaseline(t *testing.T) {

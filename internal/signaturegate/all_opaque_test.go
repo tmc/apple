@@ -123,16 +123,12 @@ var allOpaqueRecords = map[string]string{
 	// UNADJUDICATED. Private-framework records with no public header to read,
 	// so the SDK cannot settle these the way it settled CMDeviceInfo.
 	//
-	// Keyed by Go PACKAGE name, not by directory. These three live under
-	// private/ but declare packages diskimages2, gtshaderprofiler and
-	// virtualization; the first draft of this list used the directory and the
-	// gate reported all three as both unlisted and stale in one run. A key that
-	// names the wrong thing is suppression that protects nothing.
+	// Keyed by Go PACKAGE name, not by directory. This one lives under
+	// private/ but declares package diskimages2; the first draft of this list
+	// used the directory and the gate reported every such entry as both
+	// unlisted and stale in one run. A key that names the wrong thing is
+	// suppression that protects nothing.
 	"diskimages2.AAAsyncByteStreamImpl": "UNADJUDICATED: private framework, no public header",
-	// Keep this entry until Class C is fixed: the virtualization.Union fields
-	// are cross-framework anonymous-union misattribution, not a resolution.
-	"gtshaderprofiler.GTAGX2ShaderProfilerProgramAddress": "UNADJUDICATED: private framework, no public header",
-	"virtualization.PluginIdentifier":                     "UNADJUDICATED: private framework, no public header",
 
 	// UNADJUDICATED. CSSM is a deprecated C API whose headers are no longer
 	// shipped in the SDK, so there is nothing to adjudicate against on this
