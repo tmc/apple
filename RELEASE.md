@@ -23,70 +23,72 @@ are additive.
 
 ### Known issues
 
-`internal/signaturegate` fails on this release. The failures are recorded
-deliberately rather than suppressed; each one names a real defect in the
-generated bindings. The gate is differential against `v0.6.17`, so a finding
-means "this differs from the pin", never "this is wrong" — and a green gate
-means only that nothing new differs.
+`internal/signaturegate` passes on this release. The degradation gate compares
+against the `v0.6.17` pin and reports ten findings, all recorded in
+`knownFindings`: four gtshaderprofiler arity corrections and the six described
+below. A finding means "this differs from the pin", never "this is wrong", and
+a green gate means only that nothing unrecorded differs. A defect present on
+both sides of the diff is invisible to it.
 
-The gate reports twenty-five degradations against the `v0.6.17` pin: four
-already recorded in `knownFindings`, and twenty-one new. All twenty-one are in
-`private/*`, and they fall into the two groups below headed *Dual-spelled
-Foundation classes* (eight findings across five classes) and *Cross-package
-references* (thirteen findings).
+Fourteen packages under `private/` were regenerated for this release, one at a
+time with their sibling packages present. An earlier batch regeneration had run
+without the packages that own their cross-framework types, and `applegen`
+degrades a type it cannot find rather than failing. Regenerating repairs all
+twenty-one degradations that batch introduced, including the dual-spelled
+Foundation classes and the cross-package references. The anonymous-union
+collapse is also gone: no field in the tree is typed
+`private/virtualization.Union` any more. Each such field in `private/iogpu`,
+`private/skylight` and `private/xcode/gtshaderprofiler` now has storage of its
+record's measured size.
 
-A third defect is described here as well, and it is the most serious: the
-anonymous-union collapse. It is **not** among the twenty-one. `degradedTo` only
-reports the direction that loses information, so a field going from
-`unsafe.Pointer` to a named type reads to the gate as a repair — and this
-collapse is exactly that shape, `unsafe.Pointer` becoming
-`private/virtualization.Union`. The gate is structurally unable to see it. This
-is the same blind spot as the `allOpaqueRecords` note below, and the reason the
-union group is counted separately here rather than folded into the twenty-one.
+What the regeneration lost:
 
-**Anonymous unions collapse to one identity.** Anonymous union members lower to
-the bare word `union`, which resolves to a single owner,
-`private/virtualization.Union`. That type describes a Virtualization serial
-port, and it is now the declared type of fourteen fields across
-`private/iogpu`, `private/skylight` and `private/xcode/gtshaderprofiler`, none
-of which are serial ports. It is also a layout change: the affected structs
-measure four times their previous size, and the three packages gained an import
-of `private/virtualization` they did not have at `v0.6.17`. Callers passing
-these structs across the framework boundary will have the wrong layout. This is
-the most serious item here.
+- `AVVCSessionManager.AudioSession` and `TTSSpeechManager.AudioSession`, with
+  their setters, return and take `objc.ID` where they had `objectivec.IObject`.
+  The property is typed `AVAudioSession`, which has no binding here, so both
+  spellings are untyped.
+- `SOPowerSavvyTimer.Timer` and `SetTimer` are gone. The type now embeds
+  `foundation.Timer`, and the embedded field's name takes the method's.
+- `CoreMLModelSecurityServiceToClientProtocol.ClientFeatureNamesWithReply` and
+  `AUMessageChannel.SetCallHostBlock` are gone from their protocols, together
+  with the block constructors only they used.
+- `private/appleneuralengine.Location`, which nothing referenced, is gone.
+  Another package declares an unrelated `Location`, and the generator gives the
+  name to that one.
+- `private/xcode/gtshaderprofiler.ShaderProfilerUSCSampleInfo` is unbound, and
+  the one method that took a pointer to it now takes `*uintptr`. Its bitfields
+  measure 8 or 16 bytes depending on declared types that the ObjC encoding
+  omits, so no layout can be derived. The gate does not report this
+  substitution.
 
-**Dual-spelled Foundation classes resolve to neither spelling.** Five Foundation
-classes carry both a bare and an `NS`-prefixed Go name — `NSUserDefaults`,
-`NSURLSession`, `NSProgress`, `NSFileHandle` and `NSTimer`. Sites that had
-selected the bare spelling now select nothing and fall back to
-`unsafe.Pointer`, even where the `NS` spelling is declared in the same file.
-Both spellings still exist; nothing was renamed or removed. This is lossy but
-not unsound.
+The diskimages2 change to `AttachWithParamsHandleError` and
+`ManagedAttachWithParamsHandleError` is a correction, not a loss. `handle` is an
+object out-parameter (`^@`), which the method can now write through.
 
-**Cross-package references between private packages are lost.** Where the
-consumer had no local copy, the reference degrades to `unsafe.Pointer`
-(`private/coreml` and `private/avfaudio`). Where the generator synthesized one,
-the declaration is duplicated into the consumer package, byte-identical to the
-original (`private/espresso` holds copies of five `private/appleneuralengine`
-analytics types). Both are the same ownership failure.
+Two layout defects remain:
+
+- `private/xcode/gtshaderprofiler.ExecutionHistoryCacheKey` is declared as a
+  16-byte struct. Its runtime encoding is a union, which is 8 bytes.
+- `private/virtualization` still declares `Union` and `Short`, placeholder
+  records named after C keywords. Nothing references them.
 
 ### Notes for maintainers
-
-`TestNoAllOpaqueRecords` reports that the `allOpaqueRecords` entry for
-`gtshaderprofiler.GTAGX2ShaderProfilerProgramAddress` no longer reproduces and
-asks for its deletion. **Do not delete it.** It stopped reproducing because the
-record degraded rather than improved: its two `unsafe.Pointer` fields became
-`virtualization.Union` fields under the collapse described above. The predicate
-is satisfied because the fields are no longer opaque, not because they are now
-right.
 
 The gate's census walks the working tree, so untracked generated files are
 counted. Qualify a release from a clean checkout, or the record counts will
 describe a tree that is not in the repository.
 
-The generator does not reproduce this tree. The committed bindings build clean,
-but a cold regeneration from `appledocs` at `801ee0e29a` differs from the
-committed output by 4062 added, 5893 removed and 1265 changed exported
+The fourteen regenerated packages come from `appledocs` `ef0949cd214` (branch
+`fix-bitfield-layout`, not yet merged). That branch sizes records containing
+bitfields and empty C++ classes. Without it, `private/xcode/gtshaderprofiler`,
+`private/skylight` and `private/virtualization` abort on such records.
+Regenerating the fourteen again, in the same order, reproduces them byte for
+byte. Empty C++ base classes are still omitted from the encoding and so from
+the computed size.
+
+The generator does not reproduce the rest of this tree. Before the fourteen
+packages above were regenerated, a cold regeneration from `appledocs` at
+`801ee0e29a` differed from the committed output by 4062 added, 5893 removed and 1265 changed exported
 declarations — a net loss of 1831, of which 1787 are on the public surface. The
 baseline for that comparison was checked file by file against this tree: all
 5860 committed `.gen.go` files are byte-identical to it, so the difference is
@@ -104,17 +106,17 @@ with deprecated aliases for the old spellings, so it is not a flag day.
 Some of that difference is repair rather than regression — flexible-array tails
 and vector unions are corrected to their measured C sizes — and the same
 regeneration removes eighteen union-member setters and makes eight public
-`accelerate` vector types opaque. That work is v0.7.1 material; none of it is in
-this release.
+`accelerate` vector types opaque. Outside the fourteen regenerated packages,
+that work is v0.7.1 material.
 
-`private/appleneuralengine.AnalyticsData` is laid out incorrectly. The runtime
-encoding is `{uint32, uint32, char[0]}`, eight bytes with a flexible array
-member; the Go declaration ends in an `unsafe.Pointer` and measures sixteen.
-This predates `v0.6.17`, so it is identical on both sides of the gate's diff and
-the gate cannot see it. It is fixed in the generator — `appledocs`
-`3689d505cb6` emits the flexible array member as zero storage, bringing the
-declaration to eight bytes and alignment four — but that fix is not in this
-release's output.
+`private/appleneuralengine.AnalyticsData` is now eight bytes, matching its
+runtime encoding `{uint32, uint32, char[0]}`. It was declared with a trailing
+`unsafe.Pointer` and measured sixteen. The regeneration brought in `appledocs`
+`3689d505cb6`, which emits a flexible array member as zero storage. The same fix
+removes the trailing `unsafe.Pointer` field from three `private/iogpu`
+records, `IOGPUResource`, `IOGPUSegmentListHeader` and
+`IOGPUSegmentResourceListHeader`, whose encodings end in a flexible array
+member. gorelease reports those three fields as removed.
 
 The signature-evidence comments in `private/espresso/functions.gen.go` cite
 third-party headers by absolute path in a local home directory — 139 exported
