@@ -140,7 +140,7 @@ func tryCGEventSetWindowLocation(event coregraphics.CGEvent, point corefoundatio
 	return nil
 }
 
-// CGEventSetWindowLocation.
+// CGEventSetWindowLocation signature evidence: none recorded; the argument count, order, and types are unverified and may all be wrong.
 func CGEventSetWindowLocation(event coregraphics.CGEvent, point corefoundation.CGPoint) error {
 	return tryCGEventSetWindowLocation(event, point)
 }
@@ -155,7 +155,7 @@ func tryCGSMainConnectionID() (CGSConnectionID, error) {
 	return _cGSMainConnectionID(), nil
 }
 
-// CGSMainConnectionID.
+// CGSMainConnectionID signature evidence: none recorded; the argument count, order, and types are unverified and may all be wrong.
 func CGSMainConnectionID() (CGSConnectionID, error) {
 	return tryCGSMainConnectionID()
 }
@@ -170,7 +170,7 @@ func trySLEventPostToPSN(psn *applicationservices.ProcessSerialNumber, event cor
 	return _sLEventPostToPSN(psn, event), nil
 }
 
-// SLEventPostToPSN.
+// SLEventPostToPSN signature evidence: none recorded; the argument count, order, and types are unverified and may all be wrong.
 func SLEventPostToPSN(psn *applicationservices.ProcessSerialNumber, event coregraphics.CGEvent) (int32, error) {
 	return trySLEventPostToPSN(psn, event)
 }
@@ -185,7 +185,7 @@ func trySLEventPostToPid(pid int32, event coregraphics.CGEvent) (int32, error) {
 	return _sLEventPostToPid(pid, event), nil
 }
 
-// SLEventPostToPid.
+// SLEventPostToPid signature evidence: none recorded; the argument count, order, and types are unverified and may all be wrong.
 func SLEventPostToPid(pid int32, event coregraphics.CGEvent) (int32, error) {
 	return trySLEventPostToPid(pid, event)
 }
@@ -201,7 +201,7 @@ func trySLEventSetAuthenticationMessage(event coregraphics.CGEvent, message obje
 	return nil
 }
 
-// SLEventSetAuthenticationMessage.
+// SLEventSetAuthenticationMessage signature evidence: none recorded; the argument count, order, and types are unverified and may all be wrong.
 func SLEventSetAuthenticationMessage(event coregraphics.CGEvent, message objectivec.Object) error {
 	return trySLEventSetAuthenticationMessage(event, message)
 }
@@ -217,7 +217,7 @@ func trySLEventSetIntegerValueField(event coregraphics.CGEvent, field coregraphi
 	return nil
 }
 
-// SLEventSetIntegerValueField.
+// SLEventSetIntegerValueField signature evidence: none recorded; the argument count, order, and types are unverified and may all be wrong.
 func SLEventSetIntegerValueField(event coregraphics.CGEvent, field coregraphics.CGEventField, value int64) error {
 	return trySLEventSetIntegerValueField(event, field, value)
 }
@@ -232,7 +232,7 @@ func trySLPSPostEventRecordTo(psn *applicationservices.ProcessSerialNumber, reco
 	return _sLPSPostEventRecordTo(psn, unsafe.SliceData(record)), nil
 }
 
-// SLPSPostEventRecordTo.
+// SLPSPostEventRecordTo signature evidence: none recorded; the argument count, order, and types are unverified and may all be wrong.
 func SLPSPostEventRecordTo(psn *applicationservices.ProcessSerialNumber, record []byte) (int32, error) {
 	return trySLPSPostEventRecordTo(psn, record)
 }
@@ -247,7 +247,7 @@ func trySLSCopySpacesForWindows(cid CGSConnectionID, mask uint, wids corefoundat
 	return _sLSCopySpacesForWindows(cid, mask, wids), nil
 }
 
-// SLSCopySpacesForWindows.
+// SLSCopySpacesForWindows signature evidence: none recorded; the argument count, order, and types are unverified and may all be wrong.
 func SLSCopySpacesForWindows(cid CGSConnectionID, mask uint, wids corefoundation.CFArrayRef) (corefoundation.CFArrayRef, error) {
 	return trySLSCopySpacesForWindows(cid, mask, wids)
 }
@@ -262,7 +262,7 @@ func trySLSGetActiveSpace(cid CGSConnectionID) (uint64, error) {
 	return _sLSGetActiveSpace(cid), nil
 }
 
-// SLSGetActiveSpace.
+// SLSGetActiveSpace signature evidence: none recorded; the argument count, order, and types are unverified and may all be wrong.
 func SLSGetActiveSpace(cid CGSConnectionID) (uint64, error) {
 	return trySLSGetActiveSpace(cid)
 }
@@ -277,7 +277,7 @@ func trySLSGetConnectionPSN(cid CGSConnectionID, psn *applicationservices.Proces
 	return _sLSGetConnectionPSN(cid, psn), nil
 }
 
-// SLSGetConnectionPSN.
+// SLSGetConnectionPSN signature evidence: none recorded; the argument count, order, and types are unverified and may all be wrong.
 func SLSGetConnectionPSN(cid CGSConnectionID, psn *applicationservices.ProcessSerialNumber) (coregraphics.CGError, error) {
 	return trySLSGetConnectionPSN(cid, psn)
 }
@@ -292,7 +292,7 @@ func trySLSGetWindowOwner(cid CGSConnectionID, wid coregraphics.CGWindowID, owne
 	return _sLSGetWindowOwner(cid, wid, owner), nil
 }
 
-// SLSGetWindowOwner.
+// SLSGetWindowOwner signature evidence: none recorded; the argument count, order, and types are unverified and may all be wrong.
 func SLSGetWindowOwner(cid CGSConnectionID, wid coregraphics.CGWindowID, owner *CGSConnectionID) (coregraphics.CGError, error) {
 	return trySLSGetWindowOwner(cid, wid, owner)
 }
@@ -307,7 +307,7 @@ func trySLSMainConnectionID() (CGSConnectionID, error) {
 	return _sLSMainConnectionID(), nil
 }
 
-// SLSMainConnectionID.
+// SLSMainConnectionID signature evidence: none recorded; the argument count, order, and types are unverified and may all be wrong.
 func SLSMainConnectionID() (CGSConnectionID, error) {
 	return trySLSMainConnectionID()
 }
@@ -322,7 +322,7 @@ func trySLPSGetFrontProcess(psn *applicationservices.ProcessSerialNumber) (int32
 	return _sLPSGetFrontProcess(psn), nil
 }
 
-// SLPSGetFrontProcess.
+// SLPSGetFrontProcess signature evidence: none recorded; the argument count, order, and types are unverified and may all be wrong.
 func SLPSGetFrontProcess(psn *applicationservices.ProcessSerialNumber) (int32, error) {
 	return trySLPSGetFrontProcess(psn)
 }
@@ -337,7 +337,7 @@ func trySLPSSetFrontProcessWithOptions(psn *applicationservices.ProcessSerialNum
 	return _sLPSSetFrontProcessWithOptions(psn, wid, mode), nil
 }
 
-// SLPSSetFrontProcessWithOptions.
+// SLPSSetFrontProcessWithOptions signature evidence: none recorded; the argument count, order, and types are unverified and may all be wrong.
 func SLPSSetFrontProcessWithOptions(psn *applicationservices.ProcessSerialNumber, wid uint32, mode uint32) (int32, error) {
 	return trySLPSSetFrontProcessWithOptions(psn, wid, mode)
 }
