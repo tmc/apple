@@ -1,25 +1,27 @@
 # Release notes
 
-## v0.7.0
+## v0.6.20
 
 ### API changes
 
-**`private/diskimages2` constructors lost their underscores.** Twenty-four
-exported constructors were renamed, `NewDiskImageParamsASIF_XPCWithBackendXPC`
-becoming `NewDiskImageParamsASIFXPCWithBackendXPC` and so on across the ASIF,
-Locked, Plugin, RAM, Raw, SparseBundle and UDIF parameter classes. The mapping
-is one to one: every one of the twenty-four removed names is the new name with
-its underscores stripped, and no other declaration changed. Callers using the
-old spellings will not compile.
+Packages under `private/` make no compatibility promise, and this release
+changes their API substantially: gorelease against `v0.6.18` reports 899
+signature changes there, mostly `int` to `int32` width corrections. Outside
+`private/`, `cmd/systap` is removed and `x/ane/mil.BlobInt8` changes from 8 to
+4, the correct MIL Blob Storage type code.
 
-This is confined to `private/diskimages2`. Underscore-bearing exported
-declarations elsewhere in `private/*` are untouched at this release —
-`private/espresso` still carries seventy-four, `private/coreml` twelve and
-`private/skylight` three, unchanged from `v0.6.17` — so this is a one-package
-change, not a tree-wide naming convention.
+**Renamed constructors keep their old names.** The regeneration renames 699
+constructors. For 667 of them the generated name now keeps the framework's type
+prefix (`NewGraphicsDisplayWith…` becomes `NewVZGraphicsDisplayWith…`); v0.6.19
+added those names. The other 32 are new here: twenty-four `private/diskimages2`
+constructors lose their underscores
+(`NewDiskImageParamsASIF_XPCWithBackendXPC` becomes
+`NewDiskImageParamsASIFXPCWithBackendXPC`), and eight `private/skylight`
+constructors lose a mangled Swift class prefix. Every old name remains as a
+deprecated wrapper in `compat_deprecated.go` marked `//go:fix inline`, so
+`go fix ./...` rewrites callers. The wrappers are removed in v0.7.0.
 
-The package also gains two declarations, `BindFunc` and `SymbolAddress`. Those
-are additive.
+`private/diskimages2` also gains `BindFunc` and `SymbolAddress`.
 
 ### Known issues
 
@@ -79,7 +81,7 @@ counted. Qualify a release from a clean checkout, or the record counts will
 describe a tree that is not in the repository.
 
 The fourteen regenerated packages come from `appledocs` `ef0949cd214` (branch
-`fix-bitfield-layout`, not yet merged). That branch sizes records containing
+`applegen-improvements`). That branch sizes records containing
 bitfields and empty C++ classes. Without it, `private/xcode/gtshaderprofiler`,
 `private/skylight` and `private/virtualization` abort on such records.
 Regenerating the fourteen again, in the same order, reproduces them byte for
@@ -93,21 +95,21 @@ declarations — a net loss of 1831, of which 1787 are on the public surface. Th
 baseline for that comparison was checked file by file against this tree: all
 5860 committed `.gen.go` files are byte-identical to it, so the difference is
 the generator's, not the baseline's. Do not claim in any announcement that
-v0.7.0 was regenerated from `applegen` HEAD; it was not, and the two do not
+v0.6.20 was regenerated from `applegen` HEAD; it was not, and the two do not
 agree.
 
 The public constructor prefixing is also not in this release. The generator
 renames bare constructor spellings to their prefixed forms — `NewNSString`
 rather than `NewString` — but none of that has reached the committed bindings:
 `foundation` declares the same 1131 `New*` constructors at this release as at
-`v0.6.17`, with nothing added and nothing removed. It lands in v0.7.1 together
+`v0.6.17`, with nothing added and nothing removed. It lands in a later release together
 with deprecated aliases for the old spellings, so it is not a flag day.
 
 Some of that difference is repair rather than regression — flexible-array tails
 and vector unions are corrected to their measured C sizes — and the same
 regeneration removes eighteen union-member setters and makes eight public
 `accelerate` vector types opaque. Outside the fourteen regenerated packages,
-that work is v0.7.1 material.
+that work is left for a later release.
 
 `private/appleneuralengine.AnalyticsData` is now eight bytes, matching its
 runtime encoding `{uint32, uint32, char[0]}`. It was declared with a trailing
@@ -123,7 +125,7 @@ third-party headers by absolute path in a local home directory — 139 exported
 functions carry such a citation in their doc comment, so it is what pkg.go.dev
 renders. Nothing like it appears at `v0.6.18`; all of it is new here. It is a
 polish defect rather than a correctness one, and it cannot be repaired without
-regenerating the package, so it stands for v0.7.1: the generator should emit the
+regenerating the package, so it is left for a later release: the generator should emit the
 citation as a repository-relative or bare path.
 
 `go vet ./...` reports 703 findings, every one `possible misuse of
