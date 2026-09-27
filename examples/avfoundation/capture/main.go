@@ -23,6 +23,9 @@ import (
 	"github.com/tmc/apple/coremedia"
 	"github.com/tmc/apple/corevideo"
 	"github.com/tmc/apple/dispatch"
+	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/objc"
+	"github.com/tmc/apple/objectivec"
 )
 
 func main() {
@@ -68,15 +71,24 @@ func capture() error {
 	session.AddInput(audioInput)
 
 	videoOutput := avfoundation.NewAVCaptureVideoDataOutput()
+	settings := foundation.GetNSDictionaryClass().DictionaryWithObjectsForKeys(
+		[]objectivec.IObject{foundation.NewNumberWithUnsignedInt(uint32(corevideo.KCVPixelFormatType_32BGRA))},
+		[]objectivec.IObject{foundation.NSStringFromID(objc.String(corevideo.KCVPixelBufferPixelFormatTypeKey))},
+	)
+	videoOutput.SetVideoSettings(settings)
 	audioOutput := avfoundation.NewAVCaptureAudioDataOutput()
 	if !session.CanAddOutput(videoOutput) || !session.CanAddOutput(audioOutput) {
 		return errors.New("capture session cannot add video or audio output")
 	}
+	started := time.Now()
 	frames := make(chan image.Image, 1)
 	audio := make(chan audioChunk, 32)
 	captureErr := make(chan error, 2)
 	videoDelegate := avfoundation.NewAVCaptureVideoDataOutputSampleBufferDelegate(avfoundation.AVCaptureVideoDataOutputSampleBufferDelegateConfig{
 		CaptureOutputDidOutputSampleBufferFromConnection: func(_ avfoundation.AVCaptureOutput, sample coremedia.CMSampleBufferRef, _ avfoundation.AVCaptureConnection) {
+			if time.Since(started) < time.Second {
+				return
+			}
 			img, err := frameImage(sample)
 			if err != nil {
 				select {
@@ -105,7 +117,7 @@ func capture() error {
 			}
 			select {
 			case audio <- chunk:
-			default:
+			case <-ctx.Done():
 			}
 		},
 	})
@@ -231,8 +243,14 @@ func samplePCM(sample coremedia.CMSampleBufferRef) (audioChunk, error) {
 		return audioChunk{}, errors.New("audio sample has no format description")
 	}
 	asbd := coremedia.CMAudioFormatDescriptionGetStreamBasicDescription(coremedia.CMAudioFormatDescriptionRef(fd))
-	if asbd == nil || asbd.MFormatID != coreaudiotypes.KAudioFormatLinearPCM || asbd.MBitsPerChannel != 16 && asbd.MBitsPerChannel != 32 {
-		return audioChunk{}, errors.New("audio sample is not 16-bit or 32-bit linear PCM")
+	if asbd == nil || asbd.MFormatID != coreaudiotypes.KAudioFormatLinearPCM {
+		return audioChunk{}, errors.New("audio sample is not linear PCM")
+	}
+	flags := asbd.MFormatFlags
+	if flags&coreaudiotypes.KAudioFormatFlagIsBigEndian != 0 ||
+		!(asbd.MBitsPerChannel == 16 && flags&coreaudiotypes.KAudioFormatFlagIsSignedInteger != 0 ||
+			asbd.MBitsPerChannel == 32 && (flags&coreaudiotypes.KAudioFormatFlagIsFloat != 0 || flags&coreaudiotypes.KAudioFormatFlagIsSignedInteger != 0)) {
+		return audioChunk{}, errors.New("audio sample is not little-endian 16-bit or 32-bit PCM")
 	}
 	buffer := coremedia.CMSampleBufferGetDataBuffer(sample)
 	if buffer == 0 {
@@ -262,11 +280,16 @@ func samplePCM(sample coremedia.CMSampleBufferRef) (audioChunk, error) {
 		}
 		raw = interleaved
 	}
-	if asbd.MFormatFlags&coreaudiotypes.KAudioFormatFlagIsFloat != 0 && asbd.MBitsPerChannel == 32 {
+	if asbd.MBitsPerChannel == 32 {
 		converted := make([]byte, frames*channels*2)
 		for i := 0; i+4 <= n; i += 4 {
-			f := math.Float32frombits(binary.LittleEndian.Uint32(raw[i : i+4]))
-			v := int16(max(-32768, min(32767, int(math.Round(float64(f)*32767)))))
+			var v int16
+			if flags&coreaudiotypes.KAudioFormatFlagIsFloat != 0 {
+				f := math.Float32frombits(binary.LittleEndian.Uint32(raw[i : i+4]))
+				v = int16(max(-32768, min(32767, int(math.Round(float64(f)*32767)))))
+			} else {
+				v = int16(int32(binary.LittleEndian.Uint32(raw[i:i+4])) >> 16)
+			}
 			binary.LittleEndian.PutUint16(converted[i/2:], uint16(v))
 		}
 		raw = converted
