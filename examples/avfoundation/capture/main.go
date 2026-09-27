@@ -86,7 +86,7 @@ func capture() error {
 	captureErr := make(chan error, 2)
 	videoDelegate := avfoundation.NewAVCaptureVideoDataOutputSampleBufferDelegate(avfoundation.AVCaptureVideoDataOutputSampleBufferDelegateConfig{
 		CaptureOutputDidOutputSampleBufferFromConnection: func(_ avfoundation.AVCaptureOutput, sample coremedia.CMSampleBufferRef, _ avfoundation.AVCaptureConnection) {
-			if time.Since(started) < time.Second {
+			if time.Since(started) < 500*time.Millisecond {
 				return
 			}
 			img, err := frameImage(sample)
@@ -206,28 +206,7 @@ func frameImage(sample coremedia.CMSampleBufferRef) (image.Image, error) {
 	}
 	yBytes := unsafe.Slice((*byte)(yBase), yStride*h)
 	cBytes := unsafe.Slice((*byte)(cBase), cStride*((h+1)/2))
-	img := image.NewYCbCr(image.Rect(0, 0, w, h), image.YCbCrSubsampleRatio420)
-	videoRange := format == fourCC("420v")
-	for y := range h {
-		for x := range w {
-			v := yBytes[y*yStride+x]
-			if videoRange {
-				v = clamp((int(v) - 16) * 255 / 219)
-			}
-			img.Y[y*img.YStride+x] = v
-		}
-	}
-	cw, ch := (w+1)/2, (h+1)/2
-	for y := range ch {
-		for x := range cw {
-			cb, cr := int(cBytes[y*cStride+2*x]), int(cBytes[y*cStride+2*x+1])
-			if videoRange {
-				cb, cr = int(clamp((cb-128)*255/224+128)), int(clamp((cr-128)*255/224+128))
-			}
-			img.Cb[y*img.CStride+x], img.Cr[y*img.CStride+x] = byte(cb), byte(cr)
-		}
-	}
-	return img, nil
+	return ycbcr420(yBytes, cBytes, w, h, yStride, cStride, format == fourCC("420v"))
 }
 
 type audioChunk struct {
@@ -247,54 +226,88 @@ func samplePCM(sample coremedia.CMSampleBufferRef) (audioChunk, error) {
 		return audioChunk{}, errors.New("audio sample is not linear PCM")
 	}
 	flags := asbd.MFormatFlags
-	if flags&coreaudiotypes.KAudioFormatFlagIsBigEndian != 0 ||
-		!(asbd.MBitsPerChannel == 16 && flags&coreaudiotypes.KAudioFormatFlagIsSignedInteger != 0 ||
-			asbd.MBitsPerChannel == 32 && (flags&coreaudiotypes.KAudioFormatFlagIsFloat != 0 || flags&coreaudiotypes.KAudioFormatFlagIsSignedInteger != 0)) {
-		return audioChunk{}, errors.New("audio sample is not little-endian 16-bit or 32-bit PCM")
-	}
 	buffer := coremedia.CMSampleBufferGetDataBuffer(sample)
 	if buffer == 0 {
 		return audioChunk{}, errors.New("audio sample has no data buffer")
 	}
 	frames := int(coremedia.CMSampleBufferGetNumSamples(sample))
 	channels := int(asbd.MChannelsPerFrame)
-	bytesPerSample := int(asbd.MBitsPerChannel / 8)
 	n := int(coremedia.CMBlockBufferGetDataLength(buffer))
-	want := frames * channels * bytesPerSample
-	if frames <= 0 || channels <= 0 || n != want {
-		return audioChunk{}, fmt.Errorf("invalid audio data length %d, want %d", n, want)
+	if n <= 0 || n > 1<<25 {
+		return audioChunk{}, fmt.Errorf("invalid audio data length %d", n)
 	}
 	raw := make([]byte, n)
 	if status := coremedia.CMBlockBufferCopyDataBytes(buffer, 0, uintptr(n), unsafe.Pointer(&raw[0])); status != 0 {
 		return audioChunk{}, fmt.Errorf("copy audio sample: OSStatus %d", status)
 	}
-	if asbd.MFormatFlags&coreaudiotypes.KAudioFormatFlagIsNonInterleaved != 0 && channels > 1 {
-		interleaved := make([]byte, n)
-		planeBytes := frames * bytesPerSample
+	pcm, err := pcmToS16LE(raw, frames, channels, asbd.MBitsPerChannel, uint32(flags))
+	if err != nil {
+		return audioChunk{}, err
+	}
+	return audioChunk{rate: uint32(asbd.MSampleRate), channels: uint16(channels), frames: frames, pcm: pcm}, nil
+}
+
+func pcmToS16LE(raw []byte, frames, channels int, bits, flags uint32) ([]byte, error) {
+	const (
+		isFloat        = uint32(coreaudiotypes.KAudioFormatFlagIsFloat)
+		isBigEndian    = uint32(coreaudiotypes.KAudioFormatFlagIsBigEndian)
+		isSigned       = uint32(coreaudiotypes.KAudioFormatFlagIsSignedInteger)
+		nonInterleaved = uint32(coreaudiotypes.KAudioFormatFlagIsNonInterleaved)
+	)
+	if frames <= 0 || channels <= 0 {
+		return nil, errors.New("invalid audio dimensions")
+	}
+	if flags&isBigEndian != 0 {
+		return nil, errors.New("big-endian PCM is unsupported")
+	}
+	floatSamples := flags&isFloat != 0
+	switch {
+	case bits == 16 && !floatSamples && flags&isSigned != 0:
+	case bits == 32 && floatSamples && flags&isSigned == 0:
+	case bits == 32 && !floatSamples && flags&isSigned != 0:
+	default:
+		return nil, fmt.Errorf("unsupported %d-bit PCM flags %#x", bits, flags)
+	}
+	bytesPerSample := int(bits / 8)
+	if frames > int(^uint(0)>>1)/(channels*bytesPerSample) || len(raw) != frames*channels*bytesPerSample {
+		return nil, fmt.Errorf("invalid PCM data length %d for %d frames and %d channels", len(raw), frames, channels)
+	}
+	input := raw
+	if flags&nonInterleaved != 0 && channels > 1 {
+		input = make([]byte, len(raw))
+		planeSize := frames * bytesPerSample
 		for frame := range frames {
 			for channel := range channels {
-				src := channel*planeBytes + frame*bytesPerSample
+				src := channel*planeSize + frame*bytesPerSample
 				dst := (frame*channels + channel) * bytesPerSample
-				copy(interleaved[dst:dst+bytesPerSample], raw[src:src+bytesPerSample])
+				copy(input[dst:dst+bytesPerSample], raw[src:src+bytesPerSample])
 			}
 		}
-		raw = interleaved
 	}
-	if asbd.MBitsPerChannel == 32 {
-		converted := make([]byte, frames*channels*2)
-		for i := 0; i+4 <= n; i += 4 {
-			var v int16
-			if flags&coreaudiotypes.KAudioFormatFlagIsFloat != 0 {
-				f := math.Float32frombits(binary.LittleEndian.Uint32(raw[i : i+4]))
-				v = int16(max(-32768, min(32767, int(math.Round(float64(f)*32767)))))
-			} else {
-				v = int16(int32(binary.LittleEndian.Uint32(raw[i:i+4])) >> 16)
+	if bits == 16 {
+		return append([]byte(nil), input...), nil
+	}
+	out := make([]byte, frames*channels*2)
+	for i := 0; i < len(input); i += 4 {
+		var sample int16
+		if floatSamples {
+			f := math.Float32frombits(binary.LittleEndian.Uint32(input[i : i+4]))
+			switch {
+			case math.IsNaN(float64(f)):
+				sample = 0
+			case f <= -1:
+				sample = -32768
+			case f >= 1:
+				sample = 32767
+			default:
+				sample = int16(math.Round(float64(f) * 32767))
 			}
-			binary.LittleEndian.PutUint16(converted[i/2:], uint16(v))
+		} else {
+			sample = int16(int32(binary.LittleEndian.Uint32(input[i:i+4])) >> 16)
 		}
-		raw = converted
+		binary.LittleEndian.PutUint16(out[i/2:], uint16(sample))
 	}
-	return audioChunk{rate: uint32(asbd.MSampleRate), channels: uint16(channels), frames: frames, pcm: raw}, nil
+	return out, nil
 }
 
 func makeWAV(channels uint16, rate uint32, pcm []byte) []byte {
@@ -313,6 +326,35 @@ func makeWAV(channels uint16, rate uint32, pcm []byte) []byte {
 	copy(b[36:], "data")
 	binary.LittleEndian.PutUint32(b[40:], uint32(len(pcm)))
 	return append(b, pcm...)
+}
+
+func ycbcr420(yPlane, chromaPlane []byte, width, height, yStride, chromaStride int, videoRange bool) (*image.YCbCr, error) {
+	chromaWidth, chromaHeight := (width+1)/2, (height+1)/2
+	if width <= 0 || height <= 0 || yStride < width || chromaStride < 2*chromaWidth ||
+		len(yPlane) < yStride*height || len(chromaPlane) < chromaStride*chromaHeight {
+		return nil, errors.New("invalid 420 image planes")
+	}
+	img := image.NewYCbCr(image.Rect(0, 0, width, height), image.YCbCrSubsampleRatio420)
+	for y := range height {
+		for x := range width {
+			v := yPlane[y*yStride+x]
+			if videoRange {
+				v = clamp((int(v) - 16) * 255 / 219)
+			}
+			img.Y[y*img.YStride+x] = v
+		}
+	}
+	for y := range chromaHeight {
+		for x := range chromaWidth {
+			cb, cr := int(chromaPlane[y*chromaStride+2*x]), int(chromaPlane[y*chromaStride+2*x+1])
+			if videoRange {
+				cb = int(clamp((cb-128)*255/224 + 128))
+				cr = int(clamp((cr-128)*255/224 + 128))
+			}
+			img.Cb[y*img.CStride+x], img.Cr[y*img.CStride+x] = byte(cb), byte(cr)
+		}
+	}
+	return img, nil
 }
 
 func writePNG(path string, img image.Image) error {
