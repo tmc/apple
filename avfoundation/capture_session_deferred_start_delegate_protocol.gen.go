@@ -91,9 +91,12 @@ type AVCaptureSessionDeferredStartDelegateConfig struct {
 
 // NewAVCaptureSessionDeferredStartDelegate creates an Objective-C object implementing the [AVCaptureSessionDeferredStartDelegate] protocol.
 //
-// Each call registers a unique Objective-C class containing only the methods
-// set in config. This means [NSObject.RespondsToSelector] works correctly
-// for optional delegate methods — only non-nil callbacks are registered.
+// The object implements only the methods set in config, so
+// [NSObject.RespondsToSelector] reports optional delegate methods
+// accurately. Objects with the same set of methods share one Objective-C
+// class, registered on first use, so creating many of them costs no
+// class or callback registration. The caller owns the returned object;
+// config is dropped when it deallocates.
 //
 // The returned [AVCaptureSessionDeferredStartDelegateObject] satisfies the [AVCaptureSessionDeferredStartDelegate] interface
 // and can be passed directly to SetDelegate and similar methods.
@@ -102,70 +105,66 @@ type AVCaptureSessionDeferredStartDelegateConfig struct {
 //
 // [Apple Documentation]: https://developer.apple.com/documentation/avfoundation/avcapturesessiondeferredstartdelegate
 func NewAVCaptureSessionDeferredStartDelegate(config AVCaptureSessionDeferredStartDelegateConfig) AVCaptureSessionDeferredStartDelegateObject {
-	n := delegateClassCounter.Add(1)
-	className := fmt.Sprintf("GoAVCaptureSessionDeferredStartDelegate_%d", n)
-
-	var methods []objc.MethodDef
-
-	if config.SessionDidRunDeferredStart != nil {
-		fn := config.SessionDidRunDeferredStart
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("sessionDidRunDeferredStart:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, sessionID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("AVCaptureSessionDeferredStartDelegate", "sessionDidRunDeferredStart:")
-					}
-				}()
-				session := AVCaptureSessionFromID(sessionID)
-				fn(session)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.SessionWillRunDeferredStart != nil {
-		fn := config.SessionWillRunDeferredStart
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("sessionWillRunDeferredStart:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, sessionID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("AVCaptureSessionDeferredStartDelegate", "sessionWillRunDeferredStart:")
-					}
-				}()
-				session := AVCaptureSessionFromID(sessionID)
-				fn(session)
-				_delegateDone = true
-			},
-		})
-	}
-
-	nsObjectClass := objc.GetClass("NSObject")
-	proto := objc.GetProtocol("AVCaptureSessionDeferredStartDelegate")
-
-	var protocols []*objc.Protocol
-	if proto != nil {
-		protocols = append(protocols, proto)
-	}
-
-	cls, err := objc.RegisterClass(className, nsObjectClass, protocols, nil, methods)
+	instance, err := delegateClassAVCaptureSessionDeferredStartDelegate.New(&config, []bool{
+		config.SessionDidRunDeferredStart != nil,
+		config.SessionWillRunDeferredStart != nil,
+	})
 	if err != nil {
-		panic(fmt.Sprintf("NewAVCaptureSessionDeferredStartDelegate: RegisterClass %s: %v", className, err))
+		panic(fmt.Sprintf("NewAVCaptureSessionDeferredStartDelegate: %v", err))
 	}
-
-	instance := objc.ID(cls).Send(objc.RegisterName("alloc")).Send(objc.RegisterName("init"))
 	return AVCaptureSessionDeferredStartDelegateObjectFromID(instance)
 }
+
+// delegateClassAVCaptureSessionDeferredStartDelegate holds the Objective-C classes behind
+// [NewAVCaptureSessionDeferredStartDelegate]. Its methods are shared by every object and find the
+// object's [AVCaptureSessionDeferredStartDelegateConfig] with [objc.DelegateConfig].
+var delegateClassAVCaptureSessionDeferredStartDelegate = objc.NewDelegateClass("AVCaptureSessionDeferredStartDelegate",
+	objc.DelegateMethod{
+		Selector: "sessionDidRunDeferredStart:",
+		Fn: func(self objc.ID, _cmd objc.SEL, sessionID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*AVCaptureSessionDeferredStartDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.SessionDidRunDeferredStart == nil {
+				return
+			}
+			fn := _delegateConfig.SessionDidRunDeferredStart
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("AVCaptureSessionDeferredStartDelegate", "sessionDidRunDeferredStart:")
+				}
+			}()
+			session := AVCaptureSessionFromID(sessionID)
+			fn(session)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "sessionWillRunDeferredStart:",
+		Fn: func(self objc.ID, _cmd objc.SEL, sessionID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*AVCaptureSessionDeferredStartDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.SessionWillRunDeferredStart == nil {
+				return
+			}
+			fn := _delegateConfig.SessionWillRunDeferredStart
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("AVCaptureSessionDeferredStartDelegate", "sessionWillRunDeferredStart:")
+				}
+			}()
+			session := AVCaptureSessionFromID(sessionID)
+			fn(session)
+			_delegateDone = true
+		},
+	},
+)

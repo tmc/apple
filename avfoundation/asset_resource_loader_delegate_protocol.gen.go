@@ -207,9 +207,12 @@ type AVAssetResourceLoaderDelegateConfig struct {
 
 // NewAVAssetResourceLoaderDelegate creates an Objective-C object implementing the [AVAssetResourceLoaderDelegate] protocol.
 //
-// Each call registers a unique Objective-C class containing only the methods
-// set in config. This means [NSObject.RespondsToSelector] works correctly
-// for optional delegate methods — only non-nil callbacks are registered.
+// The object implements only the methods set in config, so
+// [NSObject.RespondsToSelector] reports optional delegate methods
+// accurately. Objects with the same set of methods share one Objective-C
+// class, registered on first use, so creating many of them costs no
+// class or callback registration. The caller owns the returned object;
+// config is dropped when it deallocates.
 //
 // The returned [AVAssetResourceLoaderDelegateObject] satisfies the [AVAssetResourceLoaderDelegate] interface
 // and can be passed directly to SetDelegate and similar methods.
@@ -218,147 +221,149 @@ type AVAssetResourceLoaderDelegateConfig struct {
 //
 // [Apple Documentation]: https://developer.apple.com/documentation/avfoundation/avassetresourceloaderdelegate
 func NewAVAssetResourceLoaderDelegate(config AVAssetResourceLoaderDelegateConfig) AVAssetResourceLoaderDelegateObject {
-	n := delegateClassCounter.Add(1)
-	className := fmt.Sprintf("GoAVAssetResourceLoaderDelegate_%d", n)
-
-	var methods []objc.MethodDef
-
-	if config.ResourceLoaderShouldWaitForLoadingOfRequestedResource != nil {
-		fn := config.ResourceLoaderShouldWaitForLoadingOfRequestedResource
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("resourceLoader:shouldWaitForLoadingOfRequestedResource:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, resourceLoaderID objc.ID, loadingRequestID objc.ID) bool {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("AVAssetResourceLoaderDelegate", "resourceLoader:shouldWaitForLoadingOfRequestedResource:")
-					}
-				}()
-				resourceLoader := AVAssetResourceLoaderFromID(resourceLoaderID)
-				loadingRequest := AVAssetResourceLoadingRequestFromID(loadingRequestID)
-				_delegateResult := fn(resourceLoader, loadingRequest)
-				_delegateDone = true
-				return _delegateResult
-			},
-		})
-	}
-
-	if config.ResourceLoaderShouldWaitForRenewalOfRequestedResource != nil {
-		fn := config.ResourceLoaderShouldWaitForRenewalOfRequestedResource
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("resourceLoader:shouldWaitForRenewalOfRequestedResource:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, resourceLoaderID objc.ID, renewalRequestID objc.ID) bool {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("AVAssetResourceLoaderDelegate", "resourceLoader:shouldWaitForRenewalOfRequestedResource:")
-					}
-				}()
-				resourceLoader := AVAssetResourceLoaderFromID(resourceLoaderID)
-				renewalRequest := AVAssetResourceRenewalRequestFromID(renewalRequestID)
-				_delegateResult := fn(resourceLoader, renewalRequest)
-				_delegateDone = true
-				return _delegateResult
-			},
-		})
-	}
-
-	if config.ResourceLoaderDidCancelLoadingRequest != nil {
-		fn := config.ResourceLoaderDidCancelLoadingRequest
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("resourceLoader:didCancelLoadingRequest:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, resourceLoaderID objc.ID, loadingRequestID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("AVAssetResourceLoaderDelegate", "resourceLoader:didCancelLoadingRequest:")
-					}
-				}()
-				resourceLoader := AVAssetResourceLoaderFromID(resourceLoaderID)
-				loadingRequest := AVAssetResourceLoadingRequestFromID(loadingRequestID)
-				fn(resourceLoader, loadingRequest)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.ResourceLoaderShouldWaitForResponseToAuthenticationChallenge != nil {
-		fn := config.ResourceLoaderShouldWaitForResponseToAuthenticationChallenge
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("resourceLoader:shouldWaitForResponseToAuthenticationChallenge:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, resourceLoaderID objc.ID, authenticationChallengeID objc.ID) bool {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("AVAssetResourceLoaderDelegate", "resourceLoader:shouldWaitForResponseToAuthenticationChallenge:")
-					}
-				}()
-				resourceLoader := AVAssetResourceLoaderFromID(resourceLoaderID)
-				authenticationChallenge := foundation.NSURLAuthenticationChallengeFromID(authenticationChallengeID)
-				_delegateResult := fn(resourceLoader, authenticationChallenge)
-				_delegateDone = true
-				return _delegateResult
-			},
-		})
-	}
-
-	if config.ResourceLoaderDidCancelAuthenticationChallenge != nil {
-		fn := config.ResourceLoaderDidCancelAuthenticationChallenge
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("resourceLoader:didCancelAuthenticationChallenge:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, resourceLoaderID objc.ID, authenticationChallengeID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("AVAssetResourceLoaderDelegate", "resourceLoader:didCancelAuthenticationChallenge:")
-					}
-				}()
-				resourceLoader := AVAssetResourceLoaderFromID(resourceLoaderID)
-				authenticationChallenge := foundation.NSURLAuthenticationChallengeFromID(authenticationChallengeID)
-				fn(resourceLoader, authenticationChallenge)
-				_delegateDone = true
-			},
-		})
-	}
-
-	nsObjectClass := objc.GetClass("NSObject")
-	proto := objc.GetProtocol("AVAssetResourceLoaderDelegate")
-
-	var protocols []*objc.Protocol
-	if proto != nil {
-		protocols = append(protocols, proto)
-	}
-
-	cls, err := objc.RegisterClass(className, nsObjectClass, protocols, nil, methods)
+	instance, err := delegateClassAVAssetResourceLoaderDelegate.New(&config, []bool{
+		config.ResourceLoaderShouldWaitForLoadingOfRequestedResource != nil,
+		config.ResourceLoaderShouldWaitForRenewalOfRequestedResource != nil,
+		config.ResourceLoaderDidCancelLoadingRequest != nil,
+		config.ResourceLoaderShouldWaitForResponseToAuthenticationChallenge != nil,
+		config.ResourceLoaderDidCancelAuthenticationChallenge != nil,
+	})
 	if err != nil {
-		panic(fmt.Sprintf("NewAVAssetResourceLoaderDelegate: RegisterClass %s: %v", className, err))
+		panic(fmt.Sprintf("NewAVAssetResourceLoaderDelegate: %v", err))
 	}
-
-	instance := objc.ID(cls).Send(objc.RegisterName("alloc")).Send(objc.RegisterName("init"))
 	return AVAssetResourceLoaderDelegateObjectFromID(instance)
 }
+
+// delegateClassAVAssetResourceLoaderDelegate holds the Objective-C classes behind
+// [NewAVAssetResourceLoaderDelegate]. Its methods are shared by every object and find the
+// object's [AVAssetResourceLoaderDelegateConfig] with [objc.DelegateConfig].
+var delegateClassAVAssetResourceLoaderDelegate = objc.NewDelegateClass("AVAssetResourceLoaderDelegate",
+	objc.DelegateMethod{
+		Selector: "resourceLoader:shouldWaitForLoadingOfRequestedResource:",
+		Fn: func(self objc.ID, _cmd objc.SEL, resourceLoaderID objc.ID, loadingRequestID objc.ID) (_delegateResult bool) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*AVAssetResourceLoaderDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.ResourceLoaderShouldWaitForLoadingOfRequestedResource == nil {
+				return
+			}
+			fn := _delegateConfig.ResourceLoaderShouldWaitForLoadingOfRequestedResource
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("AVAssetResourceLoaderDelegate", "resourceLoader:shouldWaitForLoadingOfRequestedResource:")
+				}
+			}()
+			resourceLoader := AVAssetResourceLoaderFromID(resourceLoaderID)
+			loadingRequest := AVAssetResourceLoadingRequestFromID(loadingRequestID)
+			_delegateResult = fn(resourceLoader, loadingRequest)
+			_delegateDone = true
+			return _delegateResult
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "resourceLoader:shouldWaitForRenewalOfRequestedResource:",
+		Fn: func(self objc.ID, _cmd objc.SEL, resourceLoaderID objc.ID, renewalRequestID objc.ID) (_delegateResult bool) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*AVAssetResourceLoaderDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.ResourceLoaderShouldWaitForRenewalOfRequestedResource == nil {
+				return
+			}
+			fn := _delegateConfig.ResourceLoaderShouldWaitForRenewalOfRequestedResource
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("AVAssetResourceLoaderDelegate", "resourceLoader:shouldWaitForRenewalOfRequestedResource:")
+				}
+			}()
+			resourceLoader := AVAssetResourceLoaderFromID(resourceLoaderID)
+			renewalRequest := AVAssetResourceRenewalRequestFromID(renewalRequestID)
+			_delegateResult = fn(resourceLoader, renewalRequest)
+			_delegateDone = true
+			return _delegateResult
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "resourceLoader:didCancelLoadingRequest:",
+		Fn: func(self objc.ID, _cmd objc.SEL, resourceLoaderID objc.ID, loadingRequestID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*AVAssetResourceLoaderDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.ResourceLoaderDidCancelLoadingRequest == nil {
+				return
+			}
+			fn := _delegateConfig.ResourceLoaderDidCancelLoadingRequest
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("AVAssetResourceLoaderDelegate", "resourceLoader:didCancelLoadingRequest:")
+				}
+			}()
+			resourceLoader := AVAssetResourceLoaderFromID(resourceLoaderID)
+			loadingRequest := AVAssetResourceLoadingRequestFromID(loadingRequestID)
+			fn(resourceLoader, loadingRequest)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "resourceLoader:shouldWaitForResponseToAuthenticationChallenge:",
+		Fn: func(self objc.ID, _cmd objc.SEL, resourceLoaderID objc.ID, authenticationChallengeID objc.ID) (_delegateResult bool) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*AVAssetResourceLoaderDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.ResourceLoaderShouldWaitForResponseToAuthenticationChallenge == nil {
+				return
+			}
+			fn := _delegateConfig.ResourceLoaderShouldWaitForResponseToAuthenticationChallenge
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("AVAssetResourceLoaderDelegate", "resourceLoader:shouldWaitForResponseToAuthenticationChallenge:")
+				}
+			}()
+			resourceLoader := AVAssetResourceLoaderFromID(resourceLoaderID)
+			authenticationChallenge := foundation.NSURLAuthenticationChallengeFromID(authenticationChallengeID)
+			_delegateResult = fn(resourceLoader, authenticationChallenge)
+			_delegateDone = true
+			return _delegateResult
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "resourceLoader:didCancelAuthenticationChallenge:",
+		Fn: func(self objc.ID, _cmd objc.SEL, resourceLoaderID objc.ID, authenticationChallengeID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*AVAssetResourceLoaderDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.ResourceLoaderDidCancelAuthenticationChallenge == nil {
+				return
+			}
+			fn := _delegateConfig.ResourceLoaderDidCancelAuthenticationChallenge
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("AVAssetResourceLoaderDelegate", "resourceLoader:didCancelAuthenticationChallenge:")
+				}
+			}()
+			resourceLoader := AVAssetResourceLoaderFromID(resourceLoaderID)
+			authenticationChallenge := foundation.NSURLAuthenticationChallengeFromID(authenticationChallengeID)
+			fn(resourceLoader, authenticationChallenge)
+			_delegateDone = true
+		},
+	},
+)

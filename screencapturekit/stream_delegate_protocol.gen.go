@@ -124,9 +124,12 @@ type SCStreamDelegateConfig struct {
 
 // NewSCStreamDelegate creates an Objective-C object implementing the [SCStreamDelegate] protocol.
 //
-// Each call registers a unique Objective-C class containing only the methods
-// set in config. This means [NSObject.RespondsToSelector] works correctly
-// for optional delegate methods — only non-nil callbacks are registered.
+// The object implements only the methods set in config, so
+// [NSObject.RespondsToSelector] reports optional delegate methods
+// accurately. Objects with the same set of methods share one Objective-C
+// class, registered on first use, so creating many of them costs no
+// class or callback registration. The caller owns the returned object;
+// config is dropped when it deallocates.
 //
 // The returned [SCStreamDelegateObject] satisfies the [SCStreamDelegate] interface
 // and can be passed directly to SetDelegate and similar methods.
@@ -135,140 +138,142 @@ type SCStreamDelegateConfig struct {
 //
 // [Apple Documentation]: https://developer.apple.com/documentation/screencapturekit/scstreamdelegate
 func NewSCStreamDelegate(config SCStreamDelegateConfig) SCStreamDelegateObject {
-	n := delegateClassCounter.Add(1)
-	className := fmt.Sprintf("GoSCStreamDelegate_%d", n)
-
-	var methods []objc.MethodDef
-
-	if config.OutputVideoEffectDidStartForStream != nil {
-		fn := config.OutputVideoEffectDidStartForStream
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("outputVideoEffectDidStartForStream:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, streamID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("SCStreamDelegate", "outputVideoEffectDidStartForStream:")
-					}
-				}()
-				stream := SCStreamFromID(streamID)
-				fn(stream)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.OutputVideoEffectDidStopForStream != nil {
-		fn := config.OutputVideoEffectDidStopForStream
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("outputVideoEffectDidStopForStream:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, streamID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("SCStreamDelegate", "outputVideoEffectDidStopForStream:")
-					}
-				}()
-				stream := SCStreamFromID(streamID)
-				fn(stream)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.StreamDidStopWithError != nil {
-		fn := config.StreamDidStopWithError
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("stream:didStopWithError:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, streamID objc.ID, error_ID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("SCStreamDelegate", "stream:didStopWithError:")
-					}
-				}()
-				stream := SCStreamFromID(streamID)
-				error_ := foundation.NSErrorFromID(error_ID)
-				fn(stream, error_)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.StreamDidBecomeActive != nil {
-		fn := config.StreamDidBecomeActive
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("streamDidBecomeActive:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, streamID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("SCStreamDelegate", "streamDidBecomeActive:")
-					}
-				}()
-				stream := SCStreamFromID(streamID)
-				fn(stream)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.StreamDidBecomeInactive != nil {
-		fn := config.StreamDidBecomeInactive
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("streamDidBecomeInactive:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, streamID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("SCStreamDelegate", "streamDidBecomeInactive:")
-					}
-				}()
-				stream := SCStreamFromID(streamID)
-				fn(stream)
-				_delegateDone = true
-			},
-		})
-	}
-
-	nsObjectClass := objc.GetClass("NSObject")
-	proto := objc.GetProtocol("SCStreamDelegate")
-
-	var protocols []*objc.Protocol
-	if proto != nil {
-		protocols = append(protocols, proto)
-	}
-
-	cls, err := objc.RegisterClass(className, nsObjectClass, protocols, nil, methods)
+	instance, err := delegateClassSCStreamDelegate.New(&config, []bool{
+		config.OutputVideoEffectDidStartForStream != nil,
+		config.OutputVideoEffectDidStopForStream != nil,
+		config.StreamDidStopWithError != nil,
+		config.StreamDidBecomeActive != nil,
+		config.StreamDidBecomeInactive != nil,
+	})
 	if err != nil {
-		panic(fmt.Sprintf("NewSCStreamDelegate: RegisterClass %s: %v", className, err))
+		panic(fmt.Sprintf("NewSCStreamDelegate: %v", err))
 	}
-
-	instance := objc.ID(cls).Send(objc.RegisterName("alloc")).Send(objc.RegisterName("init"))
 	return SCStreamDelegateObjectFromID(instance)
 }
+
+// delegateClassSCStreamDelegate holds the Objective-C classes behind
+// [NewSCStreamDelegate]. Its methods are shared by every object and find the
+// object's [SCStreamDelegateConfig] with [objc.DelegateConfig].
+var delegateClassSCStreamDelegate = objc.NewDelegateClass("SCStreamDelegate",
+	objc.DelegateMethod{
+		Selector: "outputVideoEffectDidStartForStream:",
+		Fn: func(self objc.ID, _cmd objc.SEL, streamID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*SCStreamDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.OutputVideoEffectDidStartForStream == nil {
+				return
+			}
+			fn := _delegateConfig.OutputVideoEffectDidStartForStream
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("SCStreamDelegate", "outputVideoEffectDidStartForStream:")
+				}
+			}()
+			stream := SCStreamFromID(streamID)
+			fn(stream)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "outputVideoEffectDidStopForStream:",
+		Fn: func(self objc.ID, _cmd objc.SEL, streamID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*SCStreamDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.OutputVideoEffectDidStopForStream == nil {
+				return
+			}
+			fn := _delegateConfig.OutputVideoEffectDidStopForStream
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("SCStreamDelegate", "outputVideoEffectDidStopForStream:")
+				}
+			}()
+			stream := SCStreamFromID(streamID)
+			fn(stream)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "stream:didStopWithError:",
+		Fn: func(self objc.ID, _cmd objc.SEL, streamID objc.ID, error_ID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*SCStreamDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.StreamDidStopWithError == nil {
+				return
+			}
+			fn := _delegateConfig.StreamDidStopWithError
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("SCStreamDelegate", "stream:didStopWithError:")
+				}
+			}()
+			stream := SCStreamFromID(streamID)
+			error_ := foundation.NSErrorFromID(error_ID)
+			fn(stream, error_)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "streamDidBecomeActive:",
+		Fn: func(self objc.ID, _cmd objc.SEL, streamID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*SCStreamDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.StreamDidBecomeActive == nil {
+				return
+			}
+			fn := _delegateConfig.StreamDidBecomeActive
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("SCStreamDelegate", "streamDidBecomeActive:")
+				}
+			}()
+			stream := SCStreamFromID(streamID)
+			fn(stream)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "streamDidBecomeInactive:",
+		Fn: func(self objc.ID, _cmd objc.SEL, streamID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*SCStreamDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.StreamDidBecomeInactive == nil {
+				return
+			}
+			fn := _delegateConfig.StreamDidBecomeInactive
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("SCStreamDelegate", "streamDidBecomeInactive:")
+				}
+			}()
+			stream := SCStreamFromID(streamID)
+			fn(stream)
+			_delegateDone = true
+		},
+	},
+)

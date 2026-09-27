@@ -73,9 +73,12 @@ type AVCaptureBroadcastVideoOutputDelegateConfig struct {
 
 // NewAVCaptureBroadcastVideoOutputDelegate creates an Objective-C object implementing the [AVCaptureBroadcastVideoOutputDelegate] protocol.
 //
-// Each call registers a unique Objective-C class containing only the methods
-// set in config. This means [NSObject.RespondsToSelector] works correctly
-// for optional delegate methods — only non-nil callbacks are registered.
+// The object implements only the methods set in config, so
+// [NSObject.RespondsToSelector] reports optional delegate methods
+// accurately. Objects with the same set of methods share one Objective-C
+// class, registered on first use, so creating many of them costs no
+// class or callback registration. The caller owns the returned object;
+// config is dropped when it deallocates.
 //
 // The returned [AVCaptureBroadcastVideoOutputDelegateObject] satisfies the [AVCaptureBroadcastVideoOutputDelegate] interface
 // and can be passed directly to SetDelegate and similar methods.
@@ -84,48 +87,42 @@ type AVCaptureBroadcastVideoOutputDelegateConfig struct {
 //
 // [Apple Documentation]: https://developer.apple.com/documentation/avfoundation/avcapturebroadcastvideooutputdelegate
 func NewAVCaptureBroadcastVideoOutputDelegate(config AVCaptureBroadcastVideoOutputDelegateConfig) AVCaptureBroadcastVideoOutputDelegateObject {
-	n := delegateClassCounter.Add(1)
-	className := fmt.Sprintf("GoAVCaptureBroadcastVideoOutputDelegate_%d", n)
-
-	var methods []objc.MethodDef
-
-	if config.BroadcastVideoOutputDidDropVideoFrameWithPresentationTimeStampFromConnection != nil {
-		fn := config.BroadcastVideoOutputDidDropVideoFrameWithPresentationTimeStampFromConnection
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("broadcastVideoOutput:didDropVideoFrameWithPresentationTimeStamp:fromConnection:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, outputID objc.ID, presentationTimeStamp coremedia.CMTime, connectionID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("AVCaptureBroadcastVideoOutputDelegate", "broadcastVideoOutput:didDropVideoFrameWithPresentationTimeStamp:fromConnection:")
-					}
-				}()
-				output := AVCaptureBroadcastVideoOutputFromID(outputID)
-				connection := AVCaptureConnectionFromID(connectionID)
-				fn(output, presentationTimeStamp, connection)
-				_delegateDone = true
-			},
-		})
-	}
-
-	nsObjectClass := objc.GetClass("NSObject")
-	proto := objc.GetProtocol("AVCaptureBroadcastVideoOutputDelegate")
-
-	var protocols []*objc.Protocol
-	if proto != nil {
-		protocols = append(protocols, proto)
-	}
-
-	cls, err := objc.RegisterClass(className, nsObjectClass, protocols, nil, methods)
+	instance, err := delegateClassAVCaptureBroadcastVideoOutputDelegate.New(&config, []bool{
+		config.BroadcastVideoOutputDidDropVideoFrameWithPresentationTimeStampFromConnection != nil,
+	})
 	if err != nil {
-		panic(fmt.Sprintf("NewAVCaptureBroadcastVideoOutputDelegate: RegisterClass %s: %v", className, err))
+		panic(fmt.Sprintf("NewAVCaptureBroadcastVideoOutputDelegate: %v", err))
 	}
-
-	instance := objc.ID(cls).Send(objc.RegisterName("alloc")).Send(objc.RegisterName("init"))
 	return AVCaptureBroadcastVideoOutputDelegateObjectFromID(instance)
 }
+
+// delegateClassAVCaptureBroadcastVideoOutputDelegate holds the Objective-C classes behind
+// [NewAVCaptureBroadcastVideoOutputDelegate]. Its methods are shared by every object and find the
+// object's [AVCaptureBroadcastVideoOutputDelegateConfig] with [objc.DelegateConfig].
+var delegateClassAVCaptureBroadcastVideoOutputDelegate = objc.NewDelegateClass("AVCaptureBroadcastVideoOutputDelegate",
+	objc.DelegateMethod{
+		Selector: "broadcastVideoOutput:didDropVideoFrameWithPresentationTimeStamp:fromConnection:",
+		Fn: func(self objc.ID, _cmd objc.SEL, outputID objc.ID, presentationTimeStamp coremedia.CMTime, connectionID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*AVCaptureBroadcastVideoOutputDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.BroadcastVideoOutputDidDropVideoFrameWithPresentationTimeStampFromConnection == nil {
+				return
+			}
+			fn := _delegateConfig.BroadcastVideoOutputDidDropVideoFrameWithPresentationTimeStampFromConnection
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("AVCaptureBroadcastVideoOutputDelegate", "broadcastVideoOutput:didDropVideoFrameWithPresentationTimeStamp:fromConnection:")
+				}
+			}()
+			output := AVCaptureBroadcastVideoOutputFromID(outputID)
+			connection := AVCaptureConnectionFromID(connectionID)
+			fn(output, presentationTimeStamp, connection)
+			_delegateDone = true
+		},
+	},
+)

@@ -70,9 +70,12 @@ type AVCapturePhotoOutputReadinessCoordinatorDelegateConfig struct {
 
 // NewAVCapturePhotoOutputReadinessCoordinatorDelegate creates an Objective-C object implementing the [AVCapturePhotoOutputReadinessCoordinatorDelegate] protocol.
 //
-// Each call registers a unique Objective-C class containing only the methods
-// set in config. This means [NSObject.RespondsToSelector] works correctly
-// for optional delegate methods — only non-nil callbacks are registered.
+// The object implements only the methods set in config, so
+// [NSObject.RespondsToSelector] reports optional delegate methods
+// accurately. Objects with the same set of methods share one Objective-C
+// class, registered on first use, so creating many of them costs no
+// class or callback registration. The caller owns the returned object;
+// config is dropped when it deallocates.
 //
 // The returned [AVCapturePhotoOutputReadinessCoordinatorDelegateObject] satisfies the [AVCapturePhotoOutputReadinessCoordinatorDelegate] interface
 // and can be passed directly to SetDelegate and similar methods.
@@ -81,47 +84,41 @@ type AVCapturePhotoOutputReadinessCoordinatorDelegateConfig struct {
 //
 // [Apple Documentation]: https://developer.apple.com/documentation/avfoundation/avcapturephotooutputreadinesscoordinatordelegate
 func NewAVCapturePhotoOutputReadinessCoordinatorDelegate(config AVCapturePhotoOutputReadinessCoordinatorDelegateConfig) AVCapturePhotoOutputReadinessCoordinatorDelegateObject {
-	n := delegateClassCounter.Add(1)
-	className := fmt.Sprintf("GoAVCapturePhotoOutputReadinessCoordinatorDelegate_%d", n)
-
-	var methods []objc.MethodDef
-
-	if config.ReadinessCoordinatorCaptureReadinessDidChange != nil {
-		fn := config.ReadinessCoordinatorCaptureReadinessDidChange
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("readinessCoordinator:captureReadinessDidChange:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, coordinatorID objc.ID, captureReadiness AVCapturePhotoOutputCaptureReadiness) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("AVCapturePhotoOutputReadinessCoordinatorDelegate", "readinessCoordinator:captureReadinessDidChange:")
-					}
-				}()
-				coordinator := AVCapturePhotoOutputReadinessCoordinatorFromID(coordinatorID)
-				fn(coordinator, captureReadiness)
-				_delegateDone = true
-			},
-		})
-	}
-
-	nsObjectClass := objc.GetClass("NSObject")
-	proto := objc.GetProtocol("AVCapturePhotoOutputReadinessCoordinatorDelegate")
-
-	var protocols []*objc.Protocol
-	if proto != nil {
-		protocols = append(protocols, proto)
-	}
-
-	cls, err := objc.RegisterClass(className, nsObjectClass, protocols, nil, methods)
+	instance, err := delegateClassAVCapturePhotoOutputReadinessCoordinatorDelegate.New(&config, []bool{
+		config.ReadinessCoordinatorCaptureReadinessDidChange != nil,
+	})
 	if err != nil {
-		panic(fmt.Sprintf("NewAVCapturePhotoOutputReadinessCoordinatorDelegate: RegisterClass %s: %v", className, err))
+		panic(fmt.Sprintf("NewAVCapturePhotoOutputReadinessCoordinatorDelegate: %v", err))
 	}
-
-	instance := objc.ID(cls).Send(objc.RegisterName("alloc")).Send(objc.RegisterName("init"))
 	return AVCapturePhotoOutputReadinessCoordinatorDelegateObjectFromID(instance)
 }
+
+// delegateClassAVCapturePhotoOutputReadinessCoordinatorDelegate holds the Objective-C classes behind
+// [NewAVCapturePhotoOutputReadinessCoordinatorDelegate]. Its methods are shared by every object and find the
+// object's [AVCapturePhotoOutputReadinessCoordinatorDelegateConfig] with [objc.DelegateConfig].
+var delegateClassAVCapturePhotoOutputReadinessCoordinatorDelegate = objc.NewDelegateClass("AVCapturePhotoOutputReadinessCoordinatorDelegate",
+	objc.DelegateMethod{
+		Selector: "readinessCoordinator:captureReadinessDidChange:",
+		Fn: func(self objc.ID, _cmd objc.SEL, coordinatorID objc.ID, captureReadiness AVCapturePhotoOutputCaptureReadiness) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*AVCapturePhotoOutputReadinessCoordinatorDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.ReadinessCoordinatorCaptureReadinessDidChange == nil {
+				return
+			}
+			fn := _delegateConfig.ReadinessCoordinatorCaptureReadinessDidChange
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("AVCapturePhotoOutputReadinessCoordinatorDelegate", "readinessCoordinator:captureReadinessDidChange:")
+				}
+			}()
+			coordinator := AVCapturePhotoOutputReadinessCoordinatorFromID(coordinatorID)
+			fn(coordinator, captureReadiness)
+			_delegateDone = true
+		},
+	},
+)

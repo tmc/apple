@@ -69,9 +69,12 @@ type SCRecordingOutputDelegateConfig struct {
 
 // NewSCRecordingOutputDelegate creates an Objective-C object implementing the [SCRecordingOutputDelegate] protocol.
 //
-// Each call registers a unique Objective-C class containing only the methods
-// set in config. This means [NSObject.RespondsToSelector] works correctly
-// for optional delegate methods — only non-nil callbacks are registered.
+// The object implements only the methods set in config, so
+// [NSObject.RespondsToSelector] reports optional delegate methods
+// accurately. Objects with the same set of methods share one Objective-C
+// class, registered on first use, so creating many of them costs no
+// class or callback registration. The caller owns the returned object;
+// config is dropped when it deallocates.
 //
 // The returned [SCRecordingOutputDelegateObject] satisfies the [SCRecordingOutputDelegate] interface
 // and can be passed directly to SetDelegate and similar methods.
@@ -80,94 +83,92 @@ type SCRecordingOutputDelegateConfig struct {
 //
 // [Apple Documentation]: https://developer.apple.com/documentation/screencapturekit/screcordingoutputdelegate
 func NewSCRecordingOutputDelegate(config SCRecordingOutputDelegateConfig) SCRecordingOutputDelegateObject {
-	n := delegateClassCounter.Add(1)
-	className := fmt.Sprintf("GoSCRecordingOutputDelegate_%d", n)
-
-	var methods []objc.MethodDef
-
-	if config.RecordingOutputDidFailWithError != nil {
-		fn := config.RecordingOutputDidFailWithError
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("recordingOutput:didFailWithError:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, recordingOutputID objc.ID, error_ID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("SCRecordingOutputDelegate", "recordingOutput:didFailWithError:")
-					}
-				}()
-				recordingOutput := SCRecordingOutputFromID(recordingOutputID)
-				error_ := foundation.NSErrorFromID(error_ID)
-				fn(recordingOutput, error_)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.RecordingOutputDidFinishRecording != nil {
-		fn := config.RecordingOutputDidFinishRecording
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("recordingOutputDidFinishRecording:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, recordingOutputID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("SCRecordingOutputDelegate", "recordingOutputDidFinishRecording:")
-					}
-				}()
-				recordingOutput := SCRecordingOutputFromID(recordingOutputID)
-				fn(recordingOutput)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.RecordingOutputDidStartRecording != nil {
-		fn := config.RecordingOutputDidStartRecording
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("recordingOutputDidStartRecording:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, recordingOutputID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("SCRecordingOutputDelegate", "recordingOutputDidStartRecording:")
-					}
-				}()
-				recordingOutput := SCRecordingOutputFromID(recordingOutputID)
-				fn(recordingOutput)
-				_delegateDone = true
-			},
-		})
-	}
-
-	nsObjectClass := objc.GetClass("NSObject")
-	proto := objc.GetProtocol("SCRecordingOutputDelegate")
-
-	var protocols []*objc.Protocol
-	if proto != nil {
-		protocols = append(protocols, proto)
-	}
-
-	cls, err := objc.RegisterClass(className, nsObjectClass, protocols, nil, methods)
+	instance, err := delegateClassSCRecordingOutputDelegate.New(&config, []bool{
+		config.RecordingOutputDidFailWithError != nil,
+		config.RecordingOutputDidFinishRecording != nil,
+		config.RecordingOutputDidStartRecording != nil,
+	})
 	if err != nil {
-		panic(fmt.Sprintf("NewSCRecordingOutputDelegate: RegisterClass %s: %v", className, err))
+		panic(fmt.Sprintf("NewSCRecordingOutputDelegate: %v", err))
 	}
-
-	instance := objc.ID(cls).Send(objc.RegisterName("alloc")).Send(objc.RegisterName("init"))
 	return SCRecordingOutputDelegateObjectFromID(instance)
 }
+
+// delegateClassSCRecordingOutputDelegate holds the Objective-C classes behind
+// [NewSCRecordingOutputDelegate]. Its methods are shared by every object and find the
+// object's [SCRecordingOutputDelegateConfig] with [objc.DelegateConfig].
+var delegateClassSCRecordingOutputDelegate = objc.NewDelegateClass("SCRecordingOutputDelegate",
+	objc.DelegateMethod{
+		Selector: "recordingOutput:didFailWithError:",
+		Fn: func(self objc.ID, _cmd objc.SEL, recordingOutputID objc.ID, error_ID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*SCRecordingOutputDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.RecordingOutputDidFailWithError == nil {
+				return
+			}
+			fn := _delegateConfig.RecordingOutputDidFailWithError
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("SCRecordingOutputDelegate", "recordingOutput:didFailWithError:")
+				}
+			}()
+			recordingOutput := SCRecordingOutputFromID(recordingOutputID)
+			error_ := foundation.NSErrorFromID(error_ID)
+			fn(recordingOutput, error_)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "recordingOutputDidFinishRecording:",
+		Fn: func(self objc.ID, _cmd objc.SEL, recordingOutputID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*SCRecordingOutputDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.RecordingOutputDidFinishRecording == nil {
+				return
+			}
+			fn := _delegateConfig.RecordingOutputDidFinishRecording
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("SCRecordingOutputDelegate", "recordingOutputDidFinishRecording:")
+				}
+			}()
+			recordingOutput := SCRecordingOutputFromID(recordingOutputID)
+			fn(recordingOutput)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "recordingOutputDidStartRecording:",
+		Fn: func(self objc.ID, _cmd objc.SEL, recordingOutputID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*SCRecordingOutputDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.RecordingOutputDidStartRecording == nil {
+				return
+			}
+			fn := _delegateConfig.RecordingOutputDidStartRecording
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("SCRecordingOutputDelegate", "recordingOutputDidStartRecording:")
+				}
+			}()
+			recordingOutput := SCRecordingOutputFromID(recordingOutputID)
+			fn(recordingOutput)
+			_delegateDone = true
+		},
+	},
+)

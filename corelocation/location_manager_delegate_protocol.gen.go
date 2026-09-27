@@ -510,9 +510,12 @@ type CLLocationManagerDelegateConfig struct {
 
 // NewCLLocationManagerDelegate creates an Objective-C object implementing the [CLLocationManagerDelegate] protocol.
 //
-// Each call registers a unique Objective-C class containing only the methods
-// set in config. This means [NSObject.RespondsToSelector] works correctly
-// for optional delegate methods — only non-nil callbacks are registered.
+// The object implements only the methods set in config, so
+// [NSObject.RespondsToSelector] reports optional delegate methods
+// accurately. Objects with the same set of methods share one Objective-C
+// class, registered on first use, so creating many of them costs no
+// class or callback registration. The caller owns the returned object;
+// config is dropped when it deallocates.
 //
 // The returned [CLLocationManagerDelegateObject] satisfies the [CLLocationManagerDelegate] interface
 // and can be passed directly to SetDelegate and similar methods.
@@ -521,384 +524,406 @@ type CLLocationManagerDelegateConfig struct {
 //
 // [Apple Documentation]: https://developer.apple.com/documentation/corelocation/cllocationmanagerdelegate
 func NewCLLocationManagerDelegate(config CLLocationManagerDelegateConfig) CLLocationManagerDelegateObject {
-	n := delegateClassCounter.Add(1)
-	className := fmt.Sprintf("GoCLLocationManagerDelegate_%d", n)
-
-	var methods []objc.MethodDef
-
-	if config.LocationManagerDidChangeAuthorization != nil {
-		fn := config.LocationManagerDidChangeAuthorization
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("locationManagerDidChangeAuthorization:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, managerID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("CLLocationManagerDelegate", "locationManagerDidChangeAuthorization:")
-					}
-				}()
-				manager := CLLocationManagerFromID(managerID)
-				fn(manager)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.LocationManagerDidFailWithError != nil {
-		fn := config.LocationManagerDidFailWithError
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("locationManager:didFailWithError:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, managerID objc.ID, error_ID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("CLLocationManagerDelegate", "locationManager:didFailWithError:")
-					}
-				}()
-				manager := CLLocationManagerFromID(managerID)
-				error_ := foundation.NSErrorFromID(error_ID)
-				fn(manager, error_)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.LocationManagerDidUpdateToLocationFromLocation != nil {
-		fn := config.LocationManagerDidUpdateToLocationFromLocation
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("locationManager:didUpdateToLocation:fromLocation:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, managerID objc.ID, newLocationID objc.ID, oldLocationID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("CLLocationManagerDelegate", "locationManager:didUpdateToLocation:fromLocation:")
-					}
-				}()
-				manager := CLLocationManagerFromID(managerID)
-				newLocation := CLLocationFromID(newLocationID)
-				oldLocation := CLLocationFromID(oldLocationID)
-				fn(manager, newLocation, oldLocation)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.LocationManagerDidFinishDeferredUpdatesWithError != nil {
-		fn := config.LocationManagerDidFinishDeferredUpdatesWithError
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("locationManager:didFinishDeferredUpdatesWithError:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, managerID objc.ID, error_ID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("CLLocationManagerDelegate", "locationManager:didFinishDeferredUpdatesWithError:")
-					}
-				}()
-				manager := CLLocationManagerFromID(managerID)
-				error_ := foundation.NSErrorFromID(error_ID)
-				fn(manager, error_)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.LocationManagerDidPauseLocationUpdates != nil {
-		fn := config.LocationManagerDidPauseLocationUpdates
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("locationManagerDidPauseLocationUpdates:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, managerID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("CLLocationManagerDelegate", "locationManagerDidPauseLocationUpdates:")
-					}
-				}()
-				manager := CLLocationManagerFromID(managerID)
-				fn(manager)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.LocationManagerDidResumeLocationUpdates != nil {
-		fn := config.LocationManagerDidResumeLocationUpdates
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("locationManagerDidResumeLocationUpdates:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, managerID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("CLLocationManagerDelegate", "locationManagerDidResumeLocationUpdates:")
-					}
-				}()
-				manager := CLLocationManagerFromID(managerID)
-				fn(manager)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.LocationManagerDidVisit != nil {
-		fn := config.LocationManagerDidVisit
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("locationManager:didVisit:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, managerID objc.ID, visitID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("CLLocationManagerDelegate", "locationManager:didVisit:")
-					}
-				}()
-				manager := CLLocationManagerFromID(managerID)
-				visit := CLVisitFromID(visitID)
-				fn(manager, visit)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.LocationManagerDidUpdateHeading != nil {
-		fn := config.LocationManagerDidUpdateHeading
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("locationManager:didUpdateHeading:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, managerID objc.ID, newHeadingID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("CLLocationManagerDelegate", "locationManager:didUpdateHeading:")
-					}
-				}()
-				manager := CLLocationManagerFromID(managerID)
-				newHeading := CLHeadingFromID(newHeadingID)
-				fn(manager, newHeading)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.LocationManagerShouldDisplayHeadingCalibration != nil {
-		fn := config.LocationManagerShouldDisplayHeadingCalibration
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("locationManagerShouldDisplayHeadingCalibration:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, managerID objc.ID) bool {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("CLLocationManagerDelegate", "locationManagerShouldDisplayHeadingCalibration:")
-					}
-				}()
-				manager := CLLocationManagerFromID(managerID)
-				_delegateResult := fn(manager)
-				_delegateDone = true
-				return _delegateResult
-			},
-		})
-	}
-
-	if config.LocationManagerDidEnterRegion != nil {
-		fn := config.LocationManagerDidEnterRegion
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("locationManager:didEnterRegion:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, managerID objc.ID, regionID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("CLLocationManagerDelegate", "locationManager:didEnterRegion:")
-					}
-				}()
-				manager := CLLocationManagerFromID(managerID)
-				region := CLRegionFromID(regionID)
-				fn(manager, region)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.LocationManagerDidExitRegion != nil {
-		fn := config.LocationManagerDidExitRegion
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("locationManager:didExitRegion:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, managerID objc.ID, regionID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("CLLocationManagerDelegate", "locationManager:didExitRegion:")
-					}
-				}()
-				manager := CLLocationManagerFromID(managerID)
-				region := CLRegionFromID(regionID)
-				fn(manager, region)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.LocationManagerDidDetermineStateForRegion != nil {
-		fn := config.LocationManagerDidDetermineStateForRegion
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("locationManager:didDetermineState:forRegion:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, managerID objc.ID, state CLRegionState, regionID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("CLLocationManagerDelegate", "locationManager:didDetermineState:forRegion:")
-					}
-				}()
-				manager := CLLocationManagerFromID(managerID)
-				region := CLRegionFromID(regionID)
-				fn(manager, state, region)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.LocationManagerMonitoringDidFailForRegionWithError != nil {
-		fn := config.LocationManagerMonitoringDidFailForRegionWithError
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("locationManager:monitoringDidFailForRegion:withError:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, managerID objc.ID, regionID objc.ID, error_ID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("CLLocationManagerDelegate", "locationManager:monitoringDidFailForRegion:withError:")
-					}
-				}()
-				manager := CLLocationManagerFromID(managerID)
-				region := CLRegionFromID(regionID)
-				error_ := foundation.NSErrorFromID(error_ID)
-				fn(manager, region, error_)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.LocationManagerDidStartMonitoringForRegion != nil {
-		fn := config.LocationManagerDidStartMonitoringForRegion
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("locationManager:didStartMonitoringForRegion:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, managerID objc.ID, regionID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("CLLocationManagerDelegate", "locationManager:didStartMonitoringForRegion:")
-					}
-				}()
-				manager := CLLocationManagerFromID(managerID)
-				region := CLRegionFromID(regionID)
-				fn(manager, region)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.LocationManagerDidFailRangingBeaconsForConstraintError != nil {
-		fn := config.LocationManagerDidFailRangingBeaconsForConstraintError
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("locationManager:didFailRangingBeaconsForConstraint:error:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, managerID objc.ID, beaconConstraintID objc.ID, error_ID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("CLLocationManagerDelegate", "locationManager:didFailRangingBeaconsForConstraint:error:")
-					}
-				}()
-				manager := CLLocationManagerFromID(managerID)
-				beaconConstraint := CLBeaconIdentityConstraintFromID(beaconConstraintID)
-				error_ := foundation.NSErrorFromID(error_ID)
-				fn(manager, beaconConstraint, error_)
-				_delegateDone = true
-			},
-		})
-	}
-
-	nsObjectClass := objc.GetClass("NSObject")
-	proto := objc.GetProtocol("CLLocationManagerDelegate")
-
-	var protocols []*objc.Protocol
-	if proto != nil {
-		protocols = append(protocols, proto)
-	}
-
-	cls, err := objc.RegisterClass(className, nsObjectClass, protocols, nil, methods)
+	instance, err := delegateClassCLLocationManagerDelegate.New(&config, []bool{
+		config.LocationManagerDidChangeAuthorization != nil,
+		config.LocationManagerDidFailWithError != nil,
+		config.LocationManagerDidUpdateToLocationFromLocation != nil,
+		config.LocationManagerDidFinishDeferredUpdatesWithError != nil,
+		config.LocationManagerDidPauseLocationUpdates != nil,
+		config.LocationManagerDidResumeLocationUpdates != nil,
+		config.LocationManagerDidVisit != nil,
+		config.LocationManagerDidUpdateHeading != nil,
+		config.LocationManagerShouldDisplayHeadingCalibration != nil,
+		config.LocationManagerDidEnterRegion != nil,
+		config.LocationManagerDidExitRegion != nil,
+		config.LocationManagerDidDetermineStateForRegion != nil,
+		config.LocationManagerMonitoringDidFailForRegionWithError != nil,
+		config.LocationManagerDidStartMonitoringForRegion != nil,
+		config.LocationManagerDidFailRangingBeaconsForConstraintError != nil,
+	})
 	if err != nil {
-		panic(fmt.Sprintf("NewCLLocationManagerDelegate: RegisterClass %s: %v", className, err))
+		panic(fmt.Sprintf("NewCLLocationManagerDelegate: %v", err))
 	}
-
-	instance := objc.ID(cls).Send(objc.RegisterName("alloc")).Send(objc.RegisterName("init"))
 	return CLLocationManagerDelegateObjectFromID(instance)
 }
+
+// delegateClassCLLocationManagerDelegate holds the Objective-C classes behind
+// [NewCLLocationManagerDelegate]. Its methods are shared by every object and find the
+// object's [CLLocationManagerDelegateConfig] with [objc.DelegateConfig].
+var delegateClassCLLocationManagerDelegate = objc.NewDelegateClass("CLLocationManagerDelegate",
+	objc.DelegateMethod{
+		Selector: "locationManagerDidChangeAuthorization:",
+		Fn: func(self objc.ID, _cmd objc.SEL, managerID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*CLLocationManagerDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.LocationManagerDidChangeAuthorization == nil {
+				return
+			}
+			fn := _delegateConfig.LocationManagerDidChangeAuthorization
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("CLLocationManagerDelegate", "locationManagerDidChangeAuthorization:")
+				}
+			}()
+			manager := CLLocationManagerFromID(managerID)
+			fn(manager)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "locationManager:didFailWithError:",
+		Fn: func(self objc.ID, _cmd objc.SEL, managerID objc.ID, error_ID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*CLLocationManagerDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.LocationManagerDidFailWithError == nil {
+				return
+			}
+			fn := _delegateConfig.LocationManagerDidFailWithError
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("CLLocationManagerDelegate", "locationManager:didFailWithError:")
+				}
+			}()
+			manager := CLLocationManagerFromID(managerID)
+			error_ := foundation.NSErrorFromID(error_ID)
+			fn(manager, error_)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "locationManager:didUpdateToLocation:fromLocation:",
+		Fn: func(self objc.ID, _cmd objc.SEL, managerID objc.ID, newLocationID objc.ID, oldLocationID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*CLLocationManagerDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.LocationManagerDidUpdateToLocationFromLocation == nil {
+				return
+			}
+			fn := _delegateConfig.LocationManagerDidUpdateToLocationFromLocation
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("CLLocationManagerDelegate", "locationManager:didUpdateToLocation:fromLocation:")
+				}
+			}()
+			manager := CLLocationManagerFromID(managerID)
+			newLocation := CLLocationFromID(newLocationID)
+			oldLocation := CLLocationFromID(oldLocationID)
+			fn(manager, newLocation, oldLocation)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "locationManager:didFinishDeferredUpdatesWithError:",
+		Fn: func(self objc.ID, _cmd objc.SEL, managerID objc.ID, error_ID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*CLLocationManagerDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.LocationManagerDidFinishDeferredUpdatesWithError == nil {
+				return
+			}
+			fn := _delegateConfig.LocationManagerDidFinishDeferredUpdatesWithError
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("CLLocationManagerDelegate", "locationManager:didFinishDeferredUpdatesWithError:")
+				}
+			}()
+			manager := CLLocationManagerFromID(managerID)
+			error_ := foundation.NSErrorFromID(error_ID)
+			fn(manager, error_)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "locationManagerDidPauseLocationUpdates:",
+		Fn: func(self objc.ID, _cmd objc.SEL, managerID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*CLLocationManagerDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.LocationManagerDidPauseLocationUpdates == nil {
+				return
+			}
+			fn := _delegateConfig.LocationManagerDidPauseLocationUpdates
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("CLLocationManagerDelegate", "locationManagerDidPauseLocationUpdates:")
+				}
+			}()
+			manager := CLLocationManagerFromID(managerID)
+			fn(manager)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "locationManagerDidResumeLocationUpdates:",
+		Fn: func(self objc.ID, _cmd objc.SEL, managerID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*CLLocationManagerDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.LocationManagerDidResumeLocationUpdates == nil {
+				return
+			}
+			fn := _delegateConfig.LocationManagerDidResumeLocationUpdates
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("CLLocationManagerDelegate", "locationManagerDidResumeLocationUpdates:")
+				}
+			}()
+			manager := CLLocationManagerFromID(managerID)
+			fn(manager)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "locationManager:didVisit:",
+		Fn: func(self objc.ID, _cmd objc.SEL, managerID objc.ID, visitID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*CLLocationManagerDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.LocationManagerDidVisit == nil {
+				return
+			}
+			fn := _delegateConfig.LocationManagerDidVisit
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("CLLocationManagerDelegate", "locationManager:didVisit:")
+				}
+			}()
+			manager := CLLocationManagerFromID(managerID)
+			visit := CLVisitFromID(visitID)
+			fn(manager, visit)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "locationManager:didUpdateHeading:",
+		Fn: func(self objc.ID, _cmd objc.SEL, managerID objc.ID, newHeadingID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*CLLocationManagerDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.LocationManagerDidUpdateHeading == nil {
+				return
+			}
+			fn := _delegateConfig.LocationManagerDidUpdateHeading
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("CLLocationManagerDelegate", "locationManager:didUpdateHeading:")
+				}
+			}()
+			manager := CLLocationManagerFromID(managerID)
+			newHeading := CLHeadingFromID(newHeadingID)
+			fn(manager, newHeading)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "locationManagerShouldDisplayHeadingCalibration:",
+		Fn: func(self objc.ID, _cmd objc.SEL, managerID objc.ID) (_delegateResult bool) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*CLLocationManagerDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.LocationManagerShouldDisplayHeadingCalibration == nil {
+				return
+			}
+			fn := _delegateConfig.LocationManagerShouldDisplayHeadingCalibration
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("CLLocationManagerDelegate", "locationManagerShouldDisplayHeadingCalibration:")
+				}
+			}()
+			manager := CLLocationManagerFromID(managerID)
+			_delegateResult = fn(manager)
+			_delegateDone = true
+			return _delegateResult
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "locationManager:didEnterRegion:",
+		Fn: func(self objc.ID, _cmd objc.SEL, managerID objc.ID, regionID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*CLLocationManagerDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.LocationManagerDidEnterRegion == nil {
+				return
+			}
+			fn := _delegateConfig.LocationManagerDidEnterRegion
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("CLLocationManagerDelegate", "locationManager:didEnterRegion:")
+				}
+			}()
+			manager := CLLocationManagerFromID(managerID)
+			region := CLRegionFromID(regionID)
+			fn(manager, region)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "locationManager:didExitRegion:",
+		Fn: func(self objc.ID, _cmd objc.SEL, managerID objc.ID, regionID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*CLLocationManagerDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.LocationManagerDidExitRegion == nil {
+				return
+			}
+			fn := _delegateConfig.LocationManagerDidExitRegion
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("CLLocationManagerDelegate", "locationManager:didExitRegion:")
+				}
+			}()
+			manager := CLLocationManagerFromID(managerID)
+			region := CLRegionFromID(regionID)
+			fn(manager, region)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "locationManager:didDetermineState:forRegion:",
+		Fn: func(self objc.ID, _cmd objc.SEL, managerID objc.ID, state CLRegionState, regionID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*CLLocationManagerDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.LocationManagerDidDetermineStateForRegion == nil {
+				return
+			}
+			fn := _delegateConfig.LocationManagerDidDetermineStateForRegion
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("CLLocationManagerDelegate", "locationManager:didDetermineState:forRegion:")
+				}
+			}()
+			manager := CLLocationManagerFromID(managerID)
+			region := CLRegionFromID(regionID)
+			fn(manager, state, region)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "locationManager:monitoringDidFailForRegion:withError:",
+		Fn: func(self objc.ID, _cmd objc.SEL, managerID objc.ID, regionID objc.ID, error_ID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*CLLocationManagerDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.LocationManagerMonitoringDidFailForRegionWithError == nil {
+				return
+			}
+			fn := _delegateConfig.LocationManagerMonitoringDidFailForRegionWithError
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("CLLocationManagerDelegate", "locationManager:monitoringDidFailForRegion:withError:")
+				}
+			}()
+			manager := CLLocationManagerFromID(managerID)
+			region := CLRegionFromID(regionID)
+			error_ := foundation.NSErrorFromID(error_ID)
+			fn(manager, region, error_)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "locationManager:didStartMonitoringForRegion:",
+		Fn: func(self objc.ID, _cmd objc.SEL, managerID objc.ID, regionID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*CLLocationManagerDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.LocationManagerDidStartMonitoringForRegion == nil {
+				return
+			}
+			fn := _delegateConfig.LocationManagerDidStartMonitoringForRegion
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("CLLocationManagerDelegate", "locationManager:didStartMonitoringForRegion:")
+				}
+			}()
+			manager := CLLocationManagerFromID(managerID)
+			region := CLRegionFromID(regionID)
+			fn(manager, region)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "locationManager:didFailRangingBeaconsForConstraint:error:",
+		Fn: func(self objc.ID, _cmd objc.SEL, managerID objc.ID, beaconConstraintID objc.ID, error_ID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*CLLocationManagerDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.LocationManagerDidFailRangingBeaconsForConstraintError == nil {
+				return
+			}
+			fn := _delegateConfig.LocationManagerDidFailRangingBeaconsForConstraintError
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("CLLocationManagerDelegate", "locationManager:didFailRangingBeaconsForConstraint:error:")
+				}
+			}()
+			manager := CLLocationManagerFromID(managerID)
+			beaconConstraint := CLBeaconIdentityConstraintFromID(beaconConstraintID)
+			error_ := foundation.NSErrorFromID(error_ID)
+			fn(manager, beaconConstraint, error_)
+			_delegateDone = true
+		},
+	},
+)
