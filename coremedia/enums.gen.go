@@ -6,6 +6,116 @@ import (
 	"fmt"
 )
 
+const (
+	// KCMAudioCodecType_AAC_AudibleProtected: Audible’s protected AAC.
+	KCMAudioCodecType_AAC_AudibleProtected CMAudioCodecType = 'a'<<24 | 'a'<<16 | 'a'<<8 | 'c' // 'aaac'
+	// KCMAudioCodecType_AAC_LCProtected: iTMS protected low-complexity AAC.
+	KCMAudioCodecType_AAC_LCProtected CMAudioCodecType = 'p'<<24 | 'a'<<16 | 'a'<<8 | 'c' // 'paac'
+)
+
+const (
+	// KCMAudioFormatDescriptionMask_All: A mask that represents all parts of an audio format description.
+	KCMAudioFormatDescriptionMask_All CMAudioFormatDescriptionMask = 15
+	// KCMAudioFormatDescriptionMask_ChannelLayout: A mask that represents the audio channel layout.
+	KCMAudioFormatDescriptionMask_ChannelLayout CMAudioFormatDescriptionMask = 4
+	// KCMAudioFormatDescriptionMask_Extensions: A mask that represents the format description extensions.
+	KCMAudioFormatDescriptionMask_Extensions CMAudioFormatDescriptionMask = 8
+	// KCMAudioFormatDescriptionMask_MagicCookie: A mask that represents the magic cookie.
+	KCMAudioFormatDescriptionMask_MagicCookie CMAudioFormatDescriptionMask = 2
+	// KCMAudioFormatDescriptionMask_StreamBasicDescription: A mask that represents the audio stream description.
+	KCMAudioFormatDescriptionMask_StreamBasicDescription CMAudioFormatDescriptionMask = 1
+)
+
+const (
+	// KCMBlockBufferAlwaysCopyDataFlag: Used with CMBlockBuffer to cause it to always produce an allocated copy of the desired data.
+	KCMBlockBufferAlwaysCopyDataFlag CMBlockBufferFlags = 2
+	// KCMBlockBufferAssureMemoryNowFlag: When passed to routines that accept block allocators, causes the memory block to be allocated immediately.
+	KCMBlockBufferAssureMemoryNowFlag CMBlockBufferFlags = 1
+	// KCMBlockBufferDontOptimizeDepthFlag: Passed to block buffers to suppress reference depth optimization.
+	KCMBlockBufferDontOptimizeDepthFlag CMBlockBufferFlags = 4
+	// KCMBlockBufferPermitEmptyReferenceFlag: Passed to CMBlockBuffer and CMBlockBuffer to allow references into a [CMBlockBuffer] that may not yet be populated.
+	KCMBlockBufferPermitEmptyReferenceFlag CMBlockBufferFlags = 8
+)
+
+const (
+	// KCMBufferQueueTrigger_WhenBufferCountBecomesGreaterThan: Trigger fires when buffer count becomes > the specified threshold number.
+	KCMBufferQueueTrigger_WhenBufferCountBecomesGreaterThan CMBufferQueueTriggerCondition = 11
+	// KCMBufferQueueTrigger_WhenBufferCountBecomesLessThan: Trigger fires when buffer count becomes less than the specified threshold number.
+	KCMBufferQueueTrigger_WhenBufferCountBecomesLessThan CMBufferQueueTriggerCondition = 10
+	// KCMBufferQueueTrigger_WhenDataBecomesReady: Trigger fires when next dequeueable buffer becomes ready (that is, CMBufferQueueDequeueIfDataReady(_:) will now succeed).
+	KCMBufferQueueTrigger_WhenDataBecomesReady CMBufferQueueTriggerCondition = 7
+	// KCMBufferQueueTrigger_WhenDurationBecomesGreaterThan: Trigger fires when queue duration becomes greater than the specified duration.
+	KCMBufferQueueTrigger_WhenDurationBecomesGreaterThan CMBufferQueueTriggerCondition = 3
+	// KCMBufferQueueTrigger_WhenDurationBecomesGreaterThanOrEqualTo: Trigger fires when queue duration becomes greater than or equal to the specified duration.
+	KCMBufferQueueTrigger_WhenDurationBecomesGreaterThanOrEqualTo                                 CMBufferQueueTriggerCondition = 4
+	KCMBufferQueueTrigger_WhenDurationBecomesGreaterThanOrEqualToAndBufferCountBecomesGreaterThan CMBufferQueueTriggerCondition = 12
+	// KCMBufferQueueTrigger_WhenDurationBecomesLessThan: Trigger fires when queue duration becomes less than the specified duration.
+	KCMBufferQueueTrigger_WhenDurationBecomesLessThan CMBufferQueueTriggerCondition = 1
+	// KCMBufferQueueTrigger_WhenDurationBecomesLessThanOrEqualTo: Trigger fires when queue duration becomes less than or equal to the specified duration.
+	KCMBufferQueueTrigger_WhenDurationBecomesLessThanOrEqualTo CMBufferQueueTriggerCondition = 2
+	// KCMBufferQueueTrigger_WhenEndOfDataReached: Trigger fires when CMBufferQueueIsAtEndOfData’s condition becomes true.
+	KCMBufferQueueTrigger_WhenEndOfDataReached CMBufferQueueTriggerCondition = 8
+	// KCMBufferQueueTrigger_WhenMaxPresentationTimeStampChanges: Trigger fires when the maximum presentation timestamp changes (triggerDuration is ignored).
+	KCMBufferQueueTrigger_WhenMaxPresentationTimeStampChanges CMBufferQueueTriggerCondition = 6
+	// KCMBufferQueueTrigger_WhenMinPresentationTimeStampChanges: Trigger fires when the minimum presentation timestamp changes (triggerDuration is ignored).
+	KCMBufferQueueTrigger_WhenMinPresentationTimeStampChanges CMBufferQueueTriggerCondition = 5
+	// KCMBufferQueueTrigger_WhenReset: Trigger fires when CMBufferQueueReset called.
+	KCMBufferQueueTrigger_WhenReset CMBufferQueueTriggerCondition = 9
+)
+
+const (
+	// KCMClosedCaptionFormatType_ATSC: A type that describes ATSC-compliant samples.
+	KCMClosedCaptionFormatType_ATSC CMClosedCaptionFormatType = 'a'<<24 | 't'<<16 | 'c'<<8 | 'c' // 'atcc'
+	// KCMClosedCaptionFormatType_CEA608: A type that describes CEA 608-compliant samples.
+	KCMClosedCaptionFormatType_CEA608 CMClosedCaptionFormatType = 'c'<<24 | '6'<<16 | '0'<<8 | '8' // 'c608'
+	// KCMClosedCaptionFormatType_CEA708: A type that describes CEA 708-compliant samples.
+	KCMClosedCaptionFormatType_CEA708 CMClosedCaptionFormatType = 'c'<<24 | '7'<<16 | '0'<<8 | '8' // 'c708'
+)
+
+const (
+	// KCMMediaType_Audio: Audio media.
+	KCMMediaType_Audio            CMMediaType = 's'<<24 | 'o'<<16 | 'u'<<8 | 'n' // 'soun'
+	KCMMediaType_AuxiliaryPicture CMMediaType = 'a'<<24 | 'u'<<16 | 'x'<<8 | 'v' // 'auxv'
+	// KCMMediaType_ClosedCaption: Closed-caption media.
+	KCMMediaType_ClosedCaption CMMediaType = 'c'<<24 | 'l'<<16 | 'c'<<8 | 'p' // 'clcp'
+	// KCMMediaType_Metadata: Meta data.
+	KCMMediaType_Metadata CMMediaType = 'm'<<24 | 'e'<<16 | 't'<<8 | 'a' // 'meta'
+	// KCMMediaType_Muxed: Muxed media.
+	KCMMediaType_Muxed CMMediaType = 'm'<<24 | 'u'<<16 | 'x'<<8 | 'x' // 'muxx'
+	// KCMMediaType_Subtitle: Subtitle media.
+	KCMMediaType_Subtitle CMMediaType = 's'<<24 | 'b'<<16 | 't'<<8 | 'l' // 'sbtl'
+	// KCMMediaType_TaggedBufferGroup: Media containing a tagged buffer group.
+	KCMMediaType_TaggedBufferGroup CMMediaType = 't'<<24 | 'b'<<16 | 'g'<<8 | 'r' // 'tbgr'
+	// KCMMediaType_Text: Text media.
+	KCMMediaType_Text CMMediaType = 't'<<24 | 'e'<<16 | 'x'<<8 | 't' // 'text'
+	// KCMMediaType_TimeCode: Time code media.
+	KCMMediaType_TimeCode CMMediaType = 't'<<24 | 'm'<<16 | 'c'<<8 | 'd' // 'tmcd'
+	// KCMMediaType_Video: Video media.
+	KCMMediaType_Video CMMediaType = 'v'<<24 | 'i'<<16 | 'd'<<8 | 'e' // 'vide'
+)
+
+const (
+	// KCMMetadataFormatType_Boxed: CoreMedia boxed format.
+	KCMMetadataFormatType_Boxed CMMetadataFormatType = 'm'<<24 | 'e'<<16 | 'b'<<8 | 'x' // 'mebx'
+	KCMMetadataFormatType_EMSG  CMMetadataFormatType = 'e'<<24 | 'm'<<16 | 's'<<8 | 'g' // 'emsg'
+	// KCMMetadataFormatType_ICY: SHOUTCast format.
+	KCMMetadataFormatType_ICY CMMetadataFormatType = 'i'<<24 | 'c'<<16 | 'y'<<8 | ' ' // 'icy '
+	// KCMMetadataFormatType_ID3: ID3 format.
+	KCMMetadataFormatType_ID3 CMMetadataFormatType = 'i'<<24 | 'd'<<16 | '3'<<8 | ' ' // 'id3 '
+)
+
+const (
+	// KCMMuxedStreamType_DV: DV stream.
+	KCMMuxedStreamType_DV                            CMMuxedStreamType = 'd'<<24 | 'v'<<16 | ' '<<8 | ' ' // 'dv  '
+	KCMMuxedStreamType_EmbeddedDeviceScreenRecording CMMuxedStreamType = 'i'<<24 | 's'<<16 | 'r'<<8 | ' ' // 'isr '
+	// KCMMuxedStreamType_MPEG1System: MPEG-1 System stream.
+	KCMMuxedStreamType_MPEG1System CMMuxedStreamType = 'm'<<24 | 'p'<<16 | '1'<<8 | 's' // 'mp1s'
+	// KCMMuxedStreamType_MPEG2Program: MPEG-2 Program stream.
+	KCMMuxedStreamType_MPEG2Program CMMuxedStreamType = 'm'<<24 | 'p'<<16 | '2'<<8 | 'p' // 'mp2p'
+	// KCMMuxedStreamType_MPEG2Transport: MPEG-2 Transport stream.
+	KCMMuxedStreamType_MPEG2Transport CMMuxedStreamType = 'm'<<24 | 'p'<<16 | '2'<<8 | 't' // 'mp2t'
+)
+
 // See: https://developer.apple.com/documentation/CoreMedia/CMPackingType
 type CMPackingType uint64
 
@@ -30,6 +140,46 @@ func (e CMPackingType) String() string {
 		return fmt.Sprintf("CMPackingType(%d)", e)
 	}
 }
+
+const (
+	// KCMPersistentTrackID_Invalid: Indicates an invalid track ID.
+	KCMPersistentTrackID_Invalid CMPersistentTrackID = 0
+)
+
+const (
+	// KCMPixelFormat_16BE555: A type that describes 16-bit big-endian 5-5-5.
+	KCMPixelFormat_16BE555 CMPixelFormatType = 16
+	// KCMPixelFormat_16BE565: A type that describes 16-bit big-endian 5-6-5.
+	KCMPixelFormat_16BE565 CMPixelFormatType = 'B'<<24 | '5'<<16 | '6'<<8 | '5' // 'B565'
+	// KCMPixelFormat_16LE555: A type that describes 16-bit little-endian 5-5-5.
+	KCMPixelFormat_16LE555 CMPixelFormatType = 'L'<<24 | '5'<<16 | '5'<<8 | '5' // 'L555'
+	// KCMPixelFormat_16LE5551: A type that describes 16-bit little-endian 5-5-5-1.
+	KCMPixelFormat_16LE5551 CMPixelFormatType = '5'<<24 | '5'<<16 | '5'<<8 | '1' // '5551'
+	// KCMPixelFormat_16LE565: A type that describes 16-bit little-endian 5-6-5.
+	KCMPixelFormat_16LE565 CMPixelFormatType = 'L'<<24 | '5'<<16 | '6'<<8 | '5' // 'L565'
+	// KCMPixelFormat_24RGB: A type that describes 24-bit RGB.
+	KCMPixelFormat_24RGB CMPixelFormatType = 24
+	// KCMPixelFormat_32ARGB: A type that describes 32-bit ARGB.
+	KCMPixelFormat_32ARGB CMPixelFormatType = 32
+	// KCMPixelFormat_32BGRA: A type that describes 32-bit BGRA.
+	KCMPixelFormat_32BGRA CMPixelFormatType = 'B'<<24 | 'G'<<16 | 'R'<<8 | 'A' // 'BGRA'
+	// KCMPixelFormat_422YpCbCr10: A type that describes component Y’CbCr 10-bit 4:2:2.
+	KCMPixelFormat_422YpCbCr10 CMPixelFormatType = 'v'<<24 | '2'<<16 | '1'<<8 | '0' // 'v210'
+	// KCMPixelFormat_422YpCbCr16: A type that describes component Y’CbCr 10,12,14,16-bit 4:2:2.
+	KCMPixelFormat_422YpCbCr16 CMPixelFormatType = 'v'<<24 | '2'<<16 | '1'<<8 | '6' // 'v216'
+	// KCMPixelFormat_422YpCbCr8: A type that describes component Y’CbCr 8-bit 4:2:2 ordered Cb Y’0 Cr Y’1.
+	KCMPixelFormat_422YpCbCr8 CMPixelFormatType = '2'<<24 | 'v'<<16 | 'u'<<8 | 'y' // '2vuy'
+	// KCMPixelFormat_422YpCbCr8_yuvs: A type that describes component Y’CbCr 8-bit 4:2:2 ordered Y’0 Cb Y’1 Cr.
+	KCMPixelFormat_422YpCbCr8_yuvs CMPixelFormatType = 'y'<<24 | 'u'<<16 | 'v'<<8 | 's' // 'yuvs'
+	// KCMPixelFormat_4444YpCbCrA8: A type that describes component Y’CbCrA 8-bit 4:4:4:4.
+	KCMPixelFormat_4444YpCbCrA8 CMPixelFormatType = 'v'<<24 | '4'<<16 | '0'<<8 | '8' // 'v408'
+	// KCMPixelFormat_444YpCbCr10: A type that describes component Y’CbCr 10-bit 4:4:4
+	KCMPixelFormat_444YpCbCr10 CMPixelFormatType = 'v'<<24 | '4'<<16 | '1'<<8 | '0' // 'v410'
+	// KCMPixelFormat_444YpCbCr8: A type that describes component Y’CbCr 8-bit 4:4:4.
+	KCMPixelFormat_444YpCbCr8 CMPixelFormatType = 'v'<<24 | '3'<<16 | '0'<<8 | '8' // 'v308'
+	// KCMPixelFormat_8IndexedGray_WhiteIsZero: A type that describes 8-bit indexed gray, white is zero.
+	KCMPixelFormat_8IndexedGray_WhiteIsZero CMPixelFormatType = 0x28
+)
 
 // See: https://developer.apple.com/documentation/CoreMedia/CMProjectionType
 type CMProjectionType uint64
@@ -112,6 +262,11 @@ func (e CMStereoViewInterpretationOptions) String() string {
 		return fmt.Sprintf("CMStereoViewInterpretationOptions(%d)", e)
 	}
 }
+
+const (
+	KCMSubtitleFormatType_3GText CMSubtitleFormatType = 't'<<24 | 'x'<<16 | '3'<<8 | 'g' // 'tx3g'
+	KCMSubtitleFormatType_WebVTT CMSubtitleFormatType = 'w'<<24 | 'v'<<16 | 't'<<8 | 't' // 'wvtt'
+)
 
 // See: https://developer.apple.com/documentation/CoreMedia/CMTagCategory
 type CMTagCategory uint32
@@ -302,6 +457,66 @@ func (e CMTaggedBufferGroupError) String() string {
 	}
 }
 
+const (
+	KCMTaggedBufferGroupFormatType_TaggedBufferGroup CMTaggedBufferGroupFormatType = 't'<<24 | 'b'<<16 | 'g'<<8 | 'r' // 'tbgr'
+)
+
+const (
+	// KCMTextDisplayFlag_allSubtitlesForced: A flag that describes treating all subtitle samples as if they contain forced subtitles.
+	KCMTextDisplayFlag_allSubtitlesForced CMTextDisplayFlags = 0x80000000
+	// KCMTextDisplayFlag_continuousKaraoke: A flag that describes enabling the continuous karaoke mode where the range of karaoke highlighting extends to include additional ranges rather than the highlighting moves onto the next range.
+	KCMTextDisplayFlag_continuousKaraoke CMTextDisplayFlags = 0x800
+	// KCMTextDisplayFlag_fillTextRegion: A flag that describes the subtitle display bounds are to be filled with the color specified by `kCMTextFormatDescriptionExtension_BackgroundColor`.
+	KCMTextDisplayFlag_fillTextRegion CMTextDisplayFlags = 0x40000
+	// KCMTextDisplayFlag_forcedSubtitlesPresent: A flag that describes forcing subtitles are present, for example, a subtitle which only displays during foreign language sections of the video.
+	KCMTextDisplayFlag_forcedSubtitlesPresent CMTextDisplayFlags = 0x40000000
+	// KCMTextDisplayFlag_obeySubtitleFormatting: A flag that describes using the subtitle display bounds to determine if the system places the subtitltes near the top or bottom of the video.
+	KCMTextDisplayFlag_obeySubtitleFormatting CMTextDisplayFlags = 0x20000000
+	// KCMTextDisplayFlag_scrollDirectionMask: A flag that describes the scrolling direction is set by a two-bit field, obtained from displayFlags using kCMTextDisplayFlag_scrollDirectionMask.
+	KCMTextDisplayFlag_scrollDirectionMask CMTextDisplayFlags = 0x180
+	// KCMTextDisplayFlag_scrollDirection_bottomToTop: A flag that describes the text is vertically scrolled up (“credits style”), entering from the bottom and leaving towards the top.
+	KCMTextDisplayFlag_scrollDirection_bottomToTop CMTextDisplayFlags = 0
+	// KCMTextDisplayFlag_scrollDirection_leftToRight: A flag that describes the text is horizontally scrolled, entering from the left and leaving towards the right.
+	KCMTextDisplayFlag_scrollDirection_leftToRight CMTextDisplayFlags = 0x180
+	// KCMTextDisplayFlag_scrollDirection_rightToLeft: A flag that describes the text is horizontally scrolled (“marquee style”), entering from the right and leaving towards the left.
+	KCMTextDisplayFlag_scrollDirection_rightToLeft CMTextDisplayFlags = 0x80
+	// KCMTextDisplayFlag_scrollDirection_topToBottom: A flag that describes the text is vertically scrolled down, entering from the top and leaving towards the bottom.
+	KCMTextDisplayFlag_scrollDirection_topToBottom CMTextDisplayFlags = 0x100
+	// KCMTextDisplayFlag_scrollIn: A flag that describes the text scrolls into the display region.
+	KCMTextDisplayFlag_scrollIn CMTextDisplayFlags = 0x20
+	// KCMTextDisplayFlag_scrollOut: A flag that describes the text scrolls out of the display region.
+	KCMTextDisplayFlag_scrollOut CMTextDisplayFlags = 0x40
+	// KCMTextDisplayFlag_writeTextVertically: A flag that describes the text renders vertically.
+	KCMTextDisplayFlag_writeTextVertically CMTextDisplayFlags = 0x20000
+)
+
+const (
+	// KCMTextFormatType_3GText: A type that describes 3GPP text media.
+	KCMTextFormatType_3GText CMTextFormatType = 't'<<24 | 'x'<<16 | '3'<<8 | 'g' // 'tx3g'
+	// KCMTextFormatType_QTText: A type that describes QuickTime text media.
+	KCMTextFormatType_QTText CMTextFormatType = 't'<<24 | 'e'<<16 | 'x'<<8 | 't' // 'text'
+)
+
+const (
+	// KCMTextJustification_bottom_right: A type that describes bottom justification when specified for vertical justification, right justification for horizontal justification.
+	KCMTextJustification_bottom_right CMTextJustificationValue = -1
+	// KCMTextJustification_centered: A type that describes center justification (both horizontal and vertical justification).
+	KCMTextJustification_centered CMTextJustificationValue = 1
+	// KCMTextJustification_left_top: A type that describes left justification when specified for horizontal justification, top justification for vertical justification.
+	KCMTextJustification_left_top CMTextJustificationValue = 0
+)
+
+const (
+	// KCMTimeCodeFormatType_Counter32: 32-bit counter-mode sample.
+	KCMTimeCodeFormatType_Counter32 CMTimeCodeFormatType = 'c'<<24 | 'n'<<16 | '3'<<8 | '2' // 'cn32'
+	// KCMTimeCodeFormatType_Counter64: 64-bit counter-mode sample.
+	KCMTimeCodeFormatType_Counter64 CMTimeCodeFormatType = 'c'<<24 | 'n'<<16 | '6'<<8 | '4' // 'cn64'
+	// KCMTimeCodeFormatType_TimeCode32: 32-bit time code sample.
+	KCMTimeCodeFormatType_TimeCode32 CMTimeCodeFormatType = 't'<<24 | 'm'<<16 | 'c'<<8 | 'd' // 'tmcd'
+	// KCMTimeCodeFormatType_TimeCode64: 64-bit time code sample.
+	KCMTimeCodeFormatType_TimeCode64 CMTimeCodeFormatType = 't'<<24 | 'c'<<16 | '6'<<8 | '4' // 'tc64'
+)
+
 // See: https://developer.apple.com/documentation/CoreMedia/CMTimeFlags
 type CMTimeFlags uint32
 
@@ -378,63 +593,134 @@ func (e CMTimeRoundingMethod) String() string {
 	}
 }
 
-type KCMAudioFormatDescriptionMask uint32
-
 const (
-	// KCMAudioFormatDescriptionMask_All: A mask that represents all parts of an audio format description.
-	KCMAudioFormatDescriptionMask_All KCMAudioFormatDescriptionMask = 15
-	// KCMAudioFormatDescriptionMask_ChannelLayout: A mask that represents the audio channel layout.
-	KCMAudioFormatDescriptionMask_ChannelLayout KCMAudioFormatDescriptionMask = 4
-	// KCMAudioFormatDescriptionMask_Extensions: A mask that represents the format description extensions.
-	KCMAudioFormatDescriptionMask_Extensions KCMAudioFormatDescriptionMask = 8
-	// KCMAudioFormatDescriptionMask_MagicCookie: A mask that represents the magic cookie.
-	KCMAudioFormatDescriptionMask_MagicCookie KCMAudioFormatDescriptionMask = 2
-	// KCMAudioFormatDescriptionMask_StreamBasicDescription: A mask that represents the audio stream description.
-	KCMAudioFormatDescriptionMask_StreamBasicDescription KCMAudioFormatDescriptionMask = 1
+	// KCMVideoCodecType_422YpCbCr8: A type that identifies a component with the format of Y’CbCr 8-bit 4:2:2 ordered Cb Y’0 Cr Y’1.
+	KCMVideoCodecType_422YpCbCr8 CMVideoCodecType = '2'<<24 | 'v'<<16 | 'u'<<8 | 'y' // '2vuy'
+	KCMVideoCodecType_AV1        CMVideoCodecType = 'a'<<24 | 'v'<<16 | '0'<<8 | '1' // 'av01'
+	// KCMVideoCodecType_Animation: A type that identifies the apple animation format.
+	KCMVideoCodecType_Animation CMVideoCodecType = 'r'<<24 | 'l'<<16 | 'e'<<8 | ' ' // 'rle '
+	// KCMVideoCodecType_AppleProRes422: A type that identifies the Apple ProRes 422 format.
+	KCMVideoCodecType_AppleProRes422 CMVideoCodecType = 'a'<<24 | 'p'<<16 | 'c'<<8 | 'n' // 'apcn'
+	// KCMVideoCodecType_AppleProRes422HQ: A type that identifies the Apple ProRes 422 HQ format.
+	KCMVideoCodecType_AppleProRes422HQ CMVideoCodecType = 'a'<<24 | 'p'<<16 | 'c'<<8 | 'h' // 'apch'
+	// KCMVideoCodecType_AppleProRes422LT: A type that identifies the Apple ProRes 422 LT format.
+	KCMVideoCodecType_AppleProRes422LT CMVideoCodecType = 'a'<<24 | 'p'<<16 | 'c'<<8 | 's' // 'apcs'
+	// KCMVideoCodecType_AppleProRes422Proxy: A type that identifies the Apple ProRes 422 proxy format.
+	KCMVideoCodecType_AppleProRes422Proxy CMVideoCodecType = 'a'<<24 | 'p'<<16 | 'c'<<8 | 'o' // 'apco'
+	// KCMVideoCodecType_AppleProRes4444: A type that identifies the Apple ProRes 4444 format.
+	KCMVideoCodecType_AppleProRes4444 CMVideoCodecType = 'a'<<24 | 'p'<<16 | '4'<<8 | 'h' // 'ap4h'
+	// KCMVideoCodecType_AppleProRes4444XQ: A type that identifies the Apple ProRes 4444 XQ format.
+	KCMVideoCodecType_AppleProRes4444XQ CMVideoCodecType = 'a'<<24 | 'p'<<16 | '4'<<8 | 'x' // 'ap4x'
+	// KCMVideoCodecType_AppleProResRAW: A type that identifies the Apple ProRes RAW format.
+	KCMVideoCodecType_AppleProResRAW CMVideoCodecType = 'a'<<24 | 'p'<<16 | 'r'<<8 | 'n' // 'aprn'
+	// KCMVideoCodecType_AppleProResRAWHQ: A type that identifies the Apple ProRes RAW HQ format.
+	KCMVideoCodecType_AppleProResRAWHQ CMVideoCodecType = 'a'<<24 | 'p'<<16 | 'r'<<8 | 'h' // 'aprh'
+	// KCMVideoCodecType_Cinepak: A type that identifies the cinepak format.
+	KCMVideoCodecType_Cinepak CMVideoCodecType = 'c'<<24 | 'v'<<16 | 'i'<<8 | 'd' // 'cvid'
+	// KCMVideoCodecType_DVCNTSC: A type that identifies the DV NTSC format.
+	KCMVideoCodecType_DVCNTSC CMVideoCodecType = 'd'<<24 | 'v'<<16 | 'c'<<8 | ' ' // 'dvc '
+	// KCMVideoCodecType_DVCPAL: A type that identifies the DV PAL format.
+	KCMVideoCodecType_DVCPAL CMVideoCodecType = 'd'<<24 | 'v'<<16 | 'c'<<8 | 'p' // 'dvcp'
+	// KCMVideoCodecType_DVCPROHD1080i50: A type that identifies the Panasonic DVCPro-HD 1080i50 format.
+	KCMVideoCodecType_DVCPROHD1080i50 CMVideoCodecType = 'd'<<24 | 'v'<<16 | 'h'<<8 | '5' // 'dvh5'
+	// KCMVideoCodecType_DVCPROHD1080i60: A type that identifies the Panasonic DVCPro-HD 1080i60 format.
+	KCMVideoCodecType_DVCPROHD1080i60 CMVideoCodecType = 'd'<<24 | 'v'<<16 | 'h'<<8 | '6' // 'dvh6'
+	// KCMVideoCodecType_DVCPROHD1080p25: A type that identifies the Panasonic DVCPro-HD 1080p25 format.
+	KCMVideoCodecType_DVCPROHD1080p25 CMVideoCodecType = 'd'<<24 | 'v'<<16 | 'h'<<8 | '2' // 'dvh2'
+	// KCMVideoCodecType_DVCPROHD1080p30: A type that identifies the Panasonic DVCPro-HD 1080p30 format.
+	KCMVideoCodecType_DVCPROHD1080p30 CMVideoCodecType = 'd'<<24 | 'v'<<16 | 'h'<<8 | '3' // 'dvh3'
+	// KCMVideoCodecType_DVCPROHD720p50: A type that identifies the Panasonic DVCPro-HD 720p50 format.
+	KCMVideoCodecType_DVCPROHD720p50 CMVideoCodecType = 'd'<<24 | 'v'<<16 | 'h'<<8 | 'q' // 'dvhq'
+	// KCMVideoCodecType_DVCPROHD720p60: A type that identifies the Panasonic DVCPro-HD 720p60 format.
+	KCMVideoCodecType_DVCPROHD720p60 CMVideoCodecType = 'd'<<24 | 'v'<<16 | 'h'<<8 | 'p' // 'dvhp'
+	// KCMVideoCodecType_DVCPro50NTSC: A type that identifies the Panasonic DVCPro-50 NTSC format.
+	KCMVideoCodecType_DVCPro50NTSC CMVideoCodecType = 'd'<<24 | 'v'<<16 | '5'<<8 | 'n' // 'dv5n'
+	// KCMVideoCodecType_DVCPro50PAL: A type that identifies the Panasonic DVCPro-50 PAL format.
+	KCMVideoCodecType_DVCPro50PAL CMVideoCodecType = 'd'<<24 | 'v'<<16 | '5'<<8 | 'p' // 'dv5p'
+	// KCMVideoCodecType_DVCProPAL: A type that identifies the Panasonic DVCPro PAL format.
+	KCMVideoCodecType_DVCProPAL CMVideoCodecType = 'd'<<24 | 'v'<<16 | 'p'<<8 | 'p' // 'dvpp'
+	// KCMVideoCodecType_DepthHEVC: A type that identifies the depth HEVC format.
+	KCMVideoCodecType_DepthHEVC CMVideoCodecType = 'd'<<24 | 'e'<<16 | 'p'<<8 | 'h' // 'deph'
+	// KCMVideoCodecType_DisparityHEVC: A type that identifies the disparity HEVC format.
+	KCMVideoCodecType_DisparityHEVC CMVideoCodecType = 'd'<<24 | 'i'<<16 | 's'<<8 | 'h' // 'dish'
+	// KCMVideoCodecType_DolbyVisionHEVC: A type that identifies the Dolby Vision HEVC format.
+	KCMVideoCodecType_DolbyVisionHEVC CMVideoCodecType = 'd'<<24 | 'v'<<16 | 'h'<<8 | '1' // 'dvh1'
+	// KCMVideoCodecType_H263: A type that identifies the ITU-T H.263 format.
+	KCMVideoCodecType_H263 CMVideoCodecType = 'h'<<24 | '2'<<16 | '6'<<8 | '3' // 'h263'
+	// KCMVideoCodecType_H264: A type that identifies the ITU-T H.264 format.
+	KCMVideoCodecType_H264 CMVideoCodecType = 'a'<<24 | 'v'<<16 | 'c'<<8 | '1' // 'avc1'
+	// KCMVideoCodecType_HEVC: A type that identifies the ITU-T HEVC format.
+	KCMVideoCodecType_HEVC CMVideoCodecType = 'h'<<24 | 'v'<<16 | 'c'<<8 | '1' // 'hvc1'
+	// KCMVideoCodecType_HEVCWithAlpha: A type that identifies the HEVC format with alpha support.
+	KCMVideoCodecType_HEVCWithAlpha CMVideoCodecType = 'm'<<24 | 'u'<<16 | 'x'<<8 | 'a' // 'muxa'
+	// KCMVideoCodecType_JPEG: A type that identifies the Joint Photographic Experts Group (JPEG) format.
+	KCMVideoCodecType_JPEG CMVideoCodecType = 'j'<<24 | 'p'<<16 | 'e'<<8 | 'g' // 'jpeg'
+	// KCMVideoCodecType_JPEG_OpenDML: A type that identifies the JPEG format with Open-DML extensions.
+	KCMVideoCodecType_JPEG_OpenDML CMVideoCodecType = 'd'<<24 | 'm'<<16 | 'b'<<8 | '1' // 'dmb1'
+	KCMVideoCodecType_JPEG_XL      CMVideoCodecType = 'j'<<24 | 'x'<<16 | 'l'<<8 | 'c' // 'jxlc'
+	// KCMVideoCodecType_MPEG1Video: A type that identifies the MPEG-1 video format.
+	KCMVideoCodecType_MPEG1Video CMVideoCodecType = 'm'<<24 | 'p'<<16 | '1'<<8 | 'v' // 'mp1v'
+	// KCMVideoCodecType_MPEG2Video: A type that identifies the MPEG-2 video format.
+	KCMVideoCodecType_MPEG2Video CMVideoCodecType = 'm'<<24 | 'p'<<16 | '2'<<8 | 'v' // 'mp2v'
+	// KCMVideoCodecType_MPEG4Video: A type that identifies the Moving Picture Experts Group (MPEG) MPEG-4 Part 2 video format.
+	KCMVideoCodecType_MPEG4Video CMVideoCodecType = 'm'<<24 | 'p'<<16 | '4'<<8 | 'v' // 'mp4v'
+	// KCMVideoCodecType_SorensonVideo: A type that identifies the sorenson video format.
+	KCMVideoCodecType_SorensonVideo CMVideoCodecType = 'S'<<24 | 'V'<<16 | 'Q'<<8 | '1' // 'SVQ1'
+	// KCMVideoCodecType_SorensonVideo3: A type that identifies the sorenson 3 video format.
+	KCMVideoCodecType_SorensonVideo3 CMVideoCodecType = 'S'<<24 | 'V'<<16 | 'Q'<<8 | '3' // 'SVQ3'
+	// KCMVideoCodecType_VP9: A type that identifies the VP9 format.
+	KCMVideoCodecType_VP9 CMVideoCodecType = 'v'<<24 | 'p'<<16 | '0'<<8 | '9' // 'vp09'
 )
 
-func (e KCMAudioFormatDescriptionMask) String() string {
-	switch e {
-	case KCMAudioFormatDescriptionMask_All:
-		return "KCMAudioFormatDescriptionMask_All"
-	case KCMAudioFormatDescriptionMask_ChannelLayout:
-		return "KCMAudioFormatDescriptionMask_ChannelLayout"
-	case KCMAudioFormatDescriptionMask_Extensions:
-		return "KCMAudioFormatDescriptionMask_Extensions"
-	case KCMAudioFormatDescriptionMask_MagicCookie:
-		return "KCMAudioFormatDescriptionMask_MagicCookie"
-	case KCMAudioFormatDescriptionMask_StreamBasicDescription:
-		return "KCMAudioFormatDescriptionMask_StreamBasicDescription"
-	default:
-		return fmt.Sprintf("KCMAudioFormatDescriptionMask(%d)", e)
-	}
-}
-
-type KCMBlockBufferAssureMemoryNowFlag uint32
+type KCMBlockBuffer int32
 
 const (
-	// KCMBlockBufferAlwaysCopyDataFlag: Used with CMBlockBuffer to cause it to always produce an allocated copy of the desired data.
-	KCMBlockBufferAlwaysCopyDataFlag KCMBlockBufferAssureMemoryNowFlag = 2
-	// KCMBlockBufferAssureMemoryNowFlagValue: When passed to routines that accept block allocators, causes the memory block to be allocated immediately.
-	KCMBlockBufferAssureMemoryNowFlagValue KCMBlockBufferAssureMemoryNowFlag = 1
-	// KCMBlockBufferDontOptimizeDepthFlag: Passed to block buffers to suppress reference depth optimization.
-	KCMBlockBufferDontOptimizeDepthFlag KCMBlockBufferAssureMemoryNowFlag = 4
-	// KCMBlockBufferPermitEmptyReferenceFlag: Passed to CMBlockBuffer and CMBlockBuffer to allow references into a [CMBlockBuffer] that may not yet be populated.
-	KCMBlockBufferPermitEmptyReferenceFlag KCMBlockBufferAssureMemoryNowFlag = 8
+	// KCMBlockBufferBadCustomBlockSourceErr: An error code that indicates the custom block source is invalid.
+	KCMBlockBufferBadCustomBlockSourceErr KCMBlockBuffer = -12702
+	// KCMBlockBufferBadLengthParameterErr: An error code that indicates the block length is zero or doesn’t equal the size of the memory block.
+	KCMBlockBufferBadLengthParameterErr KCMBlockBuffer = -12704
+	// KCMBlockBufferBadOffsetParameterErr: An error code that indicates the offset doesn’t point to the location of data in the memory block.
+	KCMBlockBufferBadOffsetParameterErr KCMBlockBuffer = -12703
+	// KCMBlockBufferBadPointerParameterErr: An error code that indicates the block buffer reference is invalid.
+	KCMBlockBufferBadPointerParameterErr KCMBlockBuffer = -12705
+	// KCMBlockBufferBlockAllocationFailedErr: An error code that indicates the block allocator failed to allocate a memory block.
+	KCMBlockBufferBlockAllocationFailedErr KCMBlockBuffer = -12701
+	// KCMBlockBufferEmptyBBufErr: An error code that indicates the block buffer is empty.
+	KCMBlockBufferEmptyBBufErr KCMBlockBuffer = -12706
+	// KCMBlockBufferInsufficientSpaceErr: An error code that indicates the system failed to create a new buffer because of insufficient space at the buffer out location.
+	KCMBlockBufferInsufficientSpaceErr KCMBlockBuffer = -12708
+	// KCMBlockBufferNoErr: A code that indicates the system successfully created a block buffer with no errors.
+	KCMBlockBufferNoErr KCMBlockBuffer = 0
+	// KCMBlockBufferStructureAllocationFailedErr: An error code that indicates the structure allocator failed to allocate a block buffer.
+	KCMBlockBufferStructureAllocationFailedErr KCMBlockBuffer = -12700
+	// KCMBlockBufferUnallocatedBlockErr: An error code that indicates the system encountered an unallocated memory block.
+	KCMBlockBufferUnallocatedBlockErr KCMBlockBuffer = -12707
 )
 
-func (e KCMBlockBufferAssureMemoryNowFlag) String() string {
+func (e KCMBlockBuffer) String() string {
 	switch e {
-	case KCMBlockBufferAlwaysCopyDataFlag:
-		return "KCMBlockBufferAlwaysCopyDataFlag"
-	case KCMBlockBufferAssureMemoryNowFlagValue:
-		return "KCMBlockBufferAssureMemoryNowFlagValue"
-	case KCMBlockBufferDontOptimizeDepthFlag:
-		return "KCMBlockBufferDontOptimizeDepthFlag"
-	case KCMBlockBufferPermitEmptyReferenceFlag:
-		return "KCMBlockBufferPermitEmptyReferenceFlag"
+	case KCMBlockBufferBadCustomBlockSourceErr:
+		return "KCMBlockBufferBadCustomBlockSourceErr"
+	case KCMBlockBufferBadLengthParameterErr:
+		return "KCMBlockBufferBadLengthParameterErr"
+	case KCMBlockBufferBadOffsetParameterErr:
+		return "KCMBlockBufferBadOffsetParameterErr"
+	case KCMBlockBufferBadPointerParameterErr:
+		return "KCMBlockBufferBadPointerParameterErr"
+	case KCMBlockBufferBlockAllocationFailedErr:
+		return "KCMBlockBufferBlockAllocationFailedErr"
+	case KCMBlockBufferEmptyBBufErr:
+		return "KCMBlockBufferEmptyBBufErr"
+	case KCMBlockBufferInsufficientSpaceErr:
+		return "KCMBlockBufferInsufficientSpaceErr"
+	case KCMBlockBufferNoErr:
+		return "KCMBlockBufferNoErr"
+	case KCMBlockBufferStructureAllocationFailedErr:
+		return "KCMBlockBufferStructureAllocationFailedErr"
+	case KCMBlockBufferUnallocatedBlockErr:
+		return "KCMBlockBufferUnallocatedBlockErr"
 	default:
-		return fmt.Sprintf("KCMBlockBufferAssureMemoryNowFlag(%d)", e)
+		return fmt.Sprintf("KCMBlockBuffer(%d)", e)
 	}
 }
 
@@ -451,58 +737,6 @@ func (e KCMBlockBufferCustomBlockSource) String() string {
 		return "KCMBlockBufferCustomBlockSourceVersion"
 	default:
 		return fmt.Sprintf("KCMBlockBufferCustomBlockSource(%d)", e)
-	}
-}
-
-type KCMBlockBufferNoErr int32
-
-const (
-	// KCMBlockBufferBadCustomBlockSourceErr: An error code that indicates the custom block source is invalid.
-	KCMBlockBufferBadCustomBlockSourceErr KCMBlockBufferNoErr = -12702
-	// KCMBlockBufferBadLengthParameterErr: An error code that indicates the block length is zero or doesn’t equal the size of the memory block.
-	KCMBlockBufferBadLengthParameterErr KCMBlockBufferNoErr = -12704
-	// KCMBlockBufferBadOffsetParameterErr: An error code that indicates the offset doesn’t point to the location of data in the memory block.
-	KCMBlockBufferBadOffsetParameterErr KCMBlockBufferNoErr = -12703
-	// KCMBlockBufferBadPointerParameterErr: An error code that indicates the block buffer reference is invalid.
-	KCMBlockBufferBadPointerParameterErr KCMBlockBufferNoErr = -12705
-	// KCMBlockBufferBlockAllocationFailedErr: An error code that indicates the block allocator failed to allocate a memory block.
-	KCMBlockBufferBlockAllocationFailedErr KCMBlockBufferNoErr = -12701
-	// KCMBlockBufferEmptyBBufErr: An error code that indicates the block buffer is empty.
-	KCMBlockBufferEmptyBBufErr KCMBlockBufferNoErr = -12706
-	// KCMBlockBufferInsufficientSpaceErr: An error code that indicates the system failed to create a new buffer because of insufficient space at the buffer out location.
-	KCMBlockBufferInsufficientSpaceErr KCMBlockBufferNoErr = -12708
-	// KCMBlockBufferNoErrValue: A code that indicates the system successfully created a block buffer with no errors.
-	KCMBlockBufferNoErrValue KCMBlockBufferNoErr = 0
-	// KCMBlockBufferStructureAllocationFailedErr: An error code that indicates the structure allocator failed to allocate a block buffer.
-	KCMBlockBufferStructureAllocationFailedErr KCMBlockBufferNoErr = -12700
-	// KCMBlockBufferUnallocatedBlockErr: An error code that indicates the system encountered an unallocated memory block.
-	KCMBlockBufferUnallocatedBlockErr KCMBlockBufferNoErr = -12707
-)
-
-func (e KCMBlockBufferNoErr) String() string {
-	switch e {
-	case KCMBlockBufferBadCustomBlockSourceErr:
-		return "KCMBlockBufferBadCustomBlockSourceErr"
-	case KCMBlockBufferBadLengthParameterErr:
-		return "KCMBlockBufferBadLengthParameterErr"
-	case KCMBlockBufferBadOffsetParameterErr:
-		return "KCMBlockBufferBadOffsetParameterErr"
-	case KCMBlockBufferBadPointerParameterErr:
-		return "KCMBlockBufferBadPointerParameterErr"
-	case KCMBlockBufferBlockAllocationFailedErr:
-		return "KCMBlockBufferBlockAllocationFailedErr"
-	case KCMBlockBufferEmptyBBufErr:
-		return "KCMBlockBufferEmptyBBufErr"
-	case KCMBlockBufferInsufficientSpaceErr:
-		return "KCMBlockBufferInsufficientSpaceErr"
-	case KCMBlockBufferNoErrValue:
-		return "KCMBlockBufferNoErrValue"
-	case KCMBlockBufferStructureAllocationFailedErr:
-		return "KCMBlockBufferStructureAllocationFailedErr"
-	case KCMBlockBufferUnallocatedBlockErr:
-		return "KCMBlockBufferUnallocatedBlockErr"
-	default:
-		return fmt.Sprintf("KCMBlockBufferNoErr(%d)", e)
 	}
 }
 
@@ -583,30 +817,6 @@ func (e KCMClockError) String() string {
 		return "KCMClockError_UnsupportedOperation"
 	default:
 		return fmt.Sprintf("KCMClockError(%d)", e)
-	}
-}
-
-type KCMClosedCaptionFormatType uint32
-
-const (
-	// KCMClosedCaptionFormatType_ATSC: A type that describes ATSC-compliant samples.
-	KCMClosedCaptionFormatType_ATSC KCMClosedCaptionFormatType = 'a'<<24 | 't'<<16 | 'c'<<8 | 'c' // 'atcc'
-	// KCMClosedCaptionFormatType_CEA608: A type that describes CEA 608-compliant samples.
-	KCMClosedCaptionFormatType_CEA608 KCMClosedCaptionFormatType = 'c'<<24 | '6'<<16 | '0'<<8 | '8' // 'c608'
-	// KCMClosedCaptionFormatType_CEA708: A type that describes CEA 708-compliant samples.
-	KCMClosedCaptionFormatType_CEA708 KCMClosedCaptionFormatType = 'c'<<24 | '7'<<16 | '0'<<8 | '8' // 'c708'
-)
-
-func (e KCMClosedCaptionFormatType) String() string {
-	switch e {
-	case KCMClosedCaptionFormatType_ATSC:
-		return "KCMClosedCaptionFormatType_ATSC"
-	case KCMClosedCaptionFormatType_CEA608:
-		return "KCMClosedCaptionFormatType_CEA608"
-	case KCMClosedCaptionFormatType_CEA708:
-		return "KCMClosedCaptionFormatType_CEA708"
-	default:
-		return fmt.Sprintf("KCMClosedCaptionFormatType(%d)", e)
 	}
 }
 
@@ -894,33 +1104,6 @@ func (e KCMMetadataDataTypeRegistryError) String() string {
 	}
 }
 
-type KCMMetadataFormatType uint32
-
-const (
-	// KCMMetadataFormatType_Boxed: CoreMedia boxed format.
-	KCMMetadataFormatType_Boxed KCMMetadataFormatType = 'm'<<24 | 'e'<<16 | 'b'<<8 | 'x' // 'mebx'
-	KCMMetadataFormatType_EMSG  KCMMetadataFormatType = 'e'<<24 | 'm'<<16 | 's'<<8 | 'g' // 'emsg'
-	// KCMMetadataFormatType_ICY: SHOUTCast format.
-	KCMMetadataFormatType_ICY KCMMetadataFormatType = 'i'<<24 | 'c'<<16 | 'y'<<8 | ' ' // 'icy '
-	// KCMMetadataFormatType_ID3: ID3 format.
-	KCMMetadataFormatType_ID3 KCMMetadataFormatType = 'i'<<24 | 'd'<<16 | '3'<<8 | ' ' // 'id3 '
-)
-
-func (e KCMMetadataFormatType) String() string {
-	switch e {
-	case KCMMetadataFormatType_Boxed:
-		return "KCMMetadataFormatType_Boxed"
-	case KCMMetadataFormatType_EMSG:
-		return "KCMMetadataFormatType_EMSG"
-	case KCMMetadataFormatType_ICY:
-		return "KCMMetadataFormatType_ICY"
-	case KCMMetadataFormatType_ID3:
-		return "KCMMetadataFormatType_ID3"
-	default:
-		return fmt.Sprintf("KCMMetadataFormatType(%d)", e)
-	}
-}
-
 type KCMMetadataIdentifierError int32
 
 const (
@@ -966,129 +1149,6 @@ func (e KCMMetadataIdentifierError) String() string {
 		return "KCMMetadataIdentifierError_RequiredParameterMissing"
 	default:
 		return fmt.Sprintf("KCMMetadataIdentifierError(%d)", e)
-	}
-}
-
-type KCMMuxedStreamType uint32
-
-const (
-	// KCMMuxedStreamType_DV: DV stream.
-	KCMMuxedStreamType_DV                            KCMMuxedStreamType = 'd'<<24 | 'v'<<16 | ' '<<8 | ' ' // 'dv  '
-	KCMMuxedStreamType_EmbeddedDeviceScreenRecording KCMMuxedStreamType = 'i'<<24 | 's'<<16 | 'r'<<8 | ' ' // 'isr '
-	// KCMMuxedStreamType_MPEG1System: MPEG-1 System stream.
-	KCMMuxedStreamType_MPEG1System KCMMuxedStreamType = 'm'<<24 | 'p'<<16 | '1'<<8 | 's' // 'mp1s'
-	// KCMMuxedStreamType_MPEG2Program: MPEG-2 Program stream.
-	KCMMuxedStreamType_MPEG2Program KCMMuxedStreamType = 'm'<<24 | 'p'<<16 | '2'<<8 | 'p' // 'mp2p'
-	// KCMMuxedStreamType_MPEG2Transport: MPEG-2 Transport stream.
-	KCMMuxedStreamType_MPEG2Transport KCMMuxedStreamType = 'm'<<24 | 'p'<<16 | '2'<<8 | 't' // 'mp2t'
-)
-
-func (e KCMMuxedStreamType) String() string {
-	switch e {
-	case KCMMuxedStreamType_DV:
-		return "KCMMuxedStreamType_DV"
-	case KCMMuxedStreamType_EmbeddedDeviceScreenRecording:
-		return "KCMMuxedStreamType_EmbeddedDeviceScreenRecording"
-	case KCMMuxedStreamType_MPEG1System:
-		return "KCMMuxedStreamType_MPEG1System"
-	case KCMMuxedStreamType_MPEG2Program:
-		return "KCMMuxedStreamType_MPEG2Program"
-	case KCMMuxedStreamType_MPEG2Transport:
-		return "KCMMuxedStreamType_MPEG2Transport"
-	default:
-		return fmt.Sprintf("KCMMuxedStreamType(%d)", e)
-	}
-}
-
-type KCMPersistentTrackID int32
-
-const (
-	// KCMPersistentTrackID_Invalid: Indicates an invalid track ID.
-	KCMPersistentTrackID_Invalid KCMPersistentTrackID = 0
-)
-
-func (e KCMPersistentTrackID) String() string {
-	switch e {
-	case KCMPersistentTrackID_Invalid:
-		return "KCMPersistentTrackID_Invalid"
-	default:
-		return fmt.Sprintf("KCMPersistentTrackID(%d)", e)
-	}
-}
-
-type KCMPixelFormat uint32
-
-const (
-	// KCMPixelFormat_16BE555: A type that describes 16-bit big-endian 5-5-5.
-	KCMPixelFormat_16BE555 KCMPixelFormat = 16
-	// KCMPixelFormat_16BE565: A type that describes 16-bit big-endian 5-6-5.
-	KCMPixelFormat_16BE565 KCMPixelFormat = 'B'<<24 | '5'<<16 | '6'<<8 | '5' // 'B565'
-	// KCMPixelFormat_16LE555: A type that describes 16-bit little-endian 5-5-5.
-	KCMPixelFormat_16LE555 KCMPixelFormat = 'L'<<24 | '5'<<16 | '5'<<8 | '5' // 'L555'
-	// KCMPixelFormat_16LE5551: A type that describes 16-bit little-endian 5-5-5-1.
-	KCMPixelFormat_16LE5551 KCMPixelFormat = '5'<<24 | '5'<<16 | '5'<<8 | '1' // '5551'
-	// KCMPixelFormat_16LE565: A type that describes 16-bit little-endian 5-6-5.
-	KCMPixelFormat_16LE565 KCMPixelFormat = 'L'<<24 | '5'<<16 | '6'<<8 | '5' // 'L565'
-	// KCMPixelFormat_24RGB: A type that describes 24-bit RGB.
-	KCMPixelFormat_24RGB KCMPixelFormat = 24
-	// KCMPixelFormat_32ARGB: A type that describes 32-bit ARGB.
-	KCMPixelFormat_32ARGB KCMPixelFormat = 32
-	// KCMPixelFormat_32BGRA: A type that describes 32-bit BGRA.
-	KCMPixelFormat_32BGRA KCMPixelFormat = 'B'<<24 | 'G'<<16 | 'R'<<8 | 'A' // 'BGRA'
-	// KCMPixelFormat_422YpCbCr10: A type that describes component Y’CbCr 10-bit 4:2:2.
-	KCMPixelFormat_422YpCbCr10 KCMPixelFormat = 'v'<<24 | '2'<<16 | '1'<<8 | '0' // 'v210'
-	// KCMPixelFormat_422YpCbCr16: A type that describes component Y’CbCr 10,12,14,16-bit 4:2:2.
-	KCMPixelFormat_422YpCbCr16 KCMPixelFormat = 'v'<<24 | '2'<<16 | '1'<<8 | '6' // 'v216'
-	// KCMPixelFormat_422YpCbCr8: A type that describes component Y’CbCr 8-bit 4:2:2 ordered Cb Y’0 Cr Y’1.
-	KCMPixelFormat_422YpCbCr8 KCMPixelFormat = '2'<<24 | 'v'<<16 | 'u'<<8 | 'y' // '2vuy'
-	// KCMPixelFormat_422YpCbCr8_yuvs: A type that describes component Y’CbCr 8-bit 4:2:2 ordered Y’0 Cb Y’1 Cr.
-	KCMPixelFormat_422YpCbCr8_yuvs KCMPixelFormat = 'y'<<24 | 'u'<<16 | 'v'<<8 | 's' // 'yuvs'
-	// KCMPixelFormat_4444YpCbCrA8: A type that describes component Y’CbCrA 8-bit 4:4:4:4.
-	KCMPixelFormat_4444YpCbCrA8 KCMPixelFormat = 'v'<<24 | '4'<<16 | '0'<<8 | '8' // 'v408'
-	// KCMPixelFormat_444YpCbCr10: A type that describes component Y’CbCr 10-bit 4:4:4
-	KCMPixelFormat_444YpCbCr10 KCMPixelFormat = 'v'<<24 | '4'<<16 | '1'<<8 | '0' // 'v410'
-	// KCMPixelFormat_444YpCbCr8: A type that describes component Y’CbCr 8-bit 4:4:4.
-	KCMPixelFormat_444YpCbCr8 KCMPixelFormat = 'v'<<24 | '3'<<16 | '0'<<8 | '8' // 'v308'
-	// KCMPixelFormat_8IndexedGray_WhiteIsZero: A type that describes 8-bit indexed gray, white is zero.
-	KCMPixelFormat_8IndexedGray_WhiteIsZero KCMPixelFormat = 0x28
-)
-
-func (e KCMPixelFormat) String() string {
-	switch e {
-	case KCMPixelFormat_16BE555:
-		return "KCMPixelFormat_16BE555"
-	case KCMPixelFormat_16BE565:
-		return "KCMPixelFormat_16BE565"
-	case KCMPixelFormat_16LE555:
-		return "KCMPixelFormat_16LE555"
-	case KCMPixelFormat_16LE5551:
-		return "KCMPixelFormat_16LE5551"
-	case KCMPixelFormat_16LE565:
-		return "KCMPixelFormat_16LE565"
-	case KCMPixelFormat_24RGB:
-		return "KCMPixelFormat_24RGB"
-	case KCMPixelFormat_32ARGB:
-		return "KCMPixelFormat_32ARGB"
-	case KCMPixelFormat_32BGRA:
-		return "KCMPixelFormat_32BGRA"
-	case KCMPixelFormat_422YpCbCr10:
-		return "KCMPixelFormat_422YpCbCr10"
-	case KCMPixelFormat_422YpCbCr16:
-		return "KCMPixelFormat_422YpCbCr16"
-	case KCMPixelFormat_422YpCbCr8:
-		return "KCMPixelFormat_422YpCbCr8"
-	case KCMPixelFormat_422YpCbCr8_yuvs:
-		return "KCMPixelFormat_422YpCbCr8_yuvs"
-	case KCMPixelFormat_4444YpCbCrA8:
-		return "KCMPixelFormat_4444YpCbCrA8"
-	case KCMPixelFormat_444YpCbCr10:
-		return "KCMPixelFormat_444YpCbCr10"
-	case KCMPixelFormat_444YpCbCr8:
-		return "KCMPixelFormat_444YpCbCr8"
-	case KCMPixelFormat_8IndexedGray_WhiteIsZero:
-		return "KCMPixelFormat_8IndexedGray_WhiteIsZero"
-	default:
-		return fmt.Sprintf("KCMPixelFormat(%d)", e)
 	}
 }
 
@@ -1200,24 +1260,6 @@ func (e KCMSimpleQueueError) String() string {
 	}
 }
 
-type KCMSubtitleFormatType uint32
-
-const (
-	KCMSubtitleFormatType_3GText KCMSubtitleFormatType = 't'<<24 | 'x'<<16 | '3'<<8 | 'g' // 'tx3g'
-	KCMSubtitleFormatType_WebVTT KCMSubtitleFormatType = 'w'<<24 | 'v'<<16 | 't'<<8 | 't' // 'wvtt'
-)
-
-func (e KCMSubtitleFormatType) String() string {
-	switch e {
-	case KCMSubtitleFormatType_3GText:
-		return "KCMSubtitleFormatType_3GText"
-	case KCMSubtitleFormatType_WebVTT:
-		return "KCMSubtitleFormatType_WebVTT"
-	default:
-		return fmt.Sprintf("KCMSubtitleFormatType(%d)", e)
-	}
-}
-
 type KCMSyncError int32
 
 const (
@@ -1246,127 +1288,6 @@ func (e KCMSyncError) String() string {
 	}
 }
 
-type KCMTaggedBufferGroupFormatType uint32
-
-const (
-	KCMTaggedBufferGroupFormatType_TaggedBufferGroup KCMTaggedBufferGroupFormatType = 't'<<24 | 'b'<<16 | 'g'<<8 | 'r' // 'tbgr'
-)
-
-func (e KCMTaggedBufferGroupFormatType) String() string {
-	switch e {
-	case KCMTaggedBufferGroupFormatType_TaggedBufferGroup:
-		return "KCMTaggedBufferGroupFormatType_TaggedBufferGroup"
-	default:
-		return fmt.Sprintf("KCMTaggedBufferGroupFormatType(%d)", e)
-	}
-}
-
-type KCMTextDisplayFlag uint32
-
-const (
-	// KCMTextDisplayFlag_allSubtitlesForced: A flag that describes treating all subtitle samples as if they contain forced subtitles.
-	KCMTextDisplayFlag_allSubtitlesForced KCMTextDisplayFlag = 0x80000000
-	// KCMTextDisplayFlag_continuousKaraoke: A flag that describes enabling the continuous karaoke mode where the range of karaoke highlighting extends to include additional ranges rather than the highlighting moves onto the next range.
-	KCMTextDisplayFlag_continuousKaraoke KCMTextDisplayFlag = 0x800
-	// KCMTextDisplayFlag_fillTextRegion: A flag that describes the subtitle display bounds are to be filled with the color specified by `kCMTextFormatDescriptionExtension_BackgroundColor`.
-	KCMTextDisplayFlag_fillTextRegion KCMTextDisplayFlag = 0x40000
-	// KCMTextDisplayFlag_forcedSubtitlesPresent: A flag that describes forcing subtitles are present, for example, a subtitle which only displays during foreign language sections of the video.
-	KCMTextDisplayFlag_forcedSubtitlesPresent KCMTextDisplayFlag = 0x40000000
-	// KCMTextDisplayFlag_obeySubtitleFormatting: A flag that describes using the subtitle display bounds to determine if the system places the subtitltes near the top or bottom of the video.
-	KCMTextDisplayFlag_obeySubtitleFormatting KCMTextDisplayFlag = 0x20000000
-	// KCMTextDisplayFlag_scrollDirectionMask: A flag that describes the scrolling direction is set by a two-bit field, obtained from displayFlags using kCMTextDisplayFlag_scrollDirectionMask.
-	KCMTextDisplayFlag_scrollDirectionMask KCMTextDisplayFlag = 0x180
-	// KCMTextDisplayFlag_scrollDirection_bottomToTop: A flag that describes the text is vertically scrolled up (“credits style”), entering from the bottom and leaving towards the top.
-	KCMTextDisplayFlag_scrollDirection_bottomToTop KCMTextDisplayFlag = 0
-	// KCMTextDisplayFlag_scrollDirection_leftToRight: A flag that describes the text is horizontally scrolled, entering from the left and leaving towards the right.
-	KCMTextDisplayFlag_scrollDirection_leftToRight KCMTextDisplayFlag = 0x180
-	// KCMTextDisplayFlag_scrollDirection_rightToLeft: A flag that describes the text is horizontally scrolled (“marquee style”), entering from the right and leaving towards the left.
-	KCMTextDisplayFlag_scrollDirection_rightToLeft KCMTextDisplayFlag = 0x80
-	// KCMTextDisplayFlag_scrollDirection_topToBottom: A flag that describes the text is vertically scrolled down, entering from the top and leaving towards the bottom.
-	KCMTextDisplayFlag_scrollDirection_topToBottom KCMTextDisplayFlag = 0x100
-	// KCMTextDisplayFlag_scrollIn: A flag that describes the text scrolls into the display region.
-	KCMTextDisplayFlag_scrollIn KCMTextDisplayFlag = 0x20
-	// KCMTextDisplayFlag_scrollOut: A flag that describes the text scrolls out of the display region.
-	KCMTextDisplayFlag_scrollOut KCMTextDisplayFlag = 0x40
-	// KCMTextDisplayFlag_writeTextVertically: A flag that describes the text renders vertically.
-	KCMTextDisplayFlag_writeTextVertically KCMTextDisplayFlag = 0x20000
-)
-
-func (e KCMTextDisplayFlag) String() string {
-	switch e {
-	case KCMTextDisplayFlag_allSubtitlesForced:
-		return "KCMTextDisplayFlag_allSubtitlesForced"
-	case KCMTextDisplayFlag_continuousKaraoke:
-		return "KCMTextDisplayFlag_continuousKaraoke"
-	case KCMTextDisplayFlag_fillTextRegion:
-		return "KCMTextDisplayFlag_fillTextRegion"
-	case KCMTextDisplayFlag_forcedSubtitlesPresent:
-		return "KCMTextDisplayFlag_forcedSubtitlesPresent"
-	case KCMTextDisplayFlag_obeySubtitleFormatting:
-		return "KCMTextDisplayFlag_obeySubtitleFormatting"
-	case KCMTextDisplayFlag_scrollDirectionMask:
-		return "KCMTextDisplayFlag_scrollDirectionMask"
-	case KCMTextDisplayFlag_scrollDirection_bottomToTop:
-		return "KCMTextDisplayFlag_scrollDirection_bottomToTop"
-	case KCMTextDisplayFlag_scrollDirection_rightToLeft:
-		return "KCMTextDisplayFlag_scrollDirection_rightToLeft"
-	case KCMTextDisplayFlag_scrollDirection_topToBottom:
-		return "KCMTextDisplayFlag_scrollDirection_topToBottom"
-	case KCMTextDisplayFlag_scrollIn:
-		return "KCMTextDisplayFlag_scrollIn"
-	case KCMTextDisplayFlag_scrollOut:
-		return "KCMTextDisplayFlag_scrollOut"
-	case KCMTextDisplayFlag_writeTextVertically:
-		return "KCMTextDisplayFlag_writeTextVertically"
-	default:
-		return fmt.Sprintf("KCMTextDisplayFlag(%d)", e)
-	}
-}
-
-type KCMTextFormatType uint32
-
-const (
-	// KCMTextFormatType_3GText: A type that describes 3GPP text media.
-	KCMTextFormatType_3GText KCMTextFormatType = 't'<<24 | 'x'<<16 | '3'<<8 | 'g' // 'tx3g'
-	// KCMTextFormatType_QTText: A type that describes QuickTime text media.
-	KCMTextFormatType_QTText KCMTextFormatType = 't'<<24 | 'e'<<16 | 'x'<<8 | 't' // 'text'
-)
-
-func (e KCMTextFormatType) String() string {
-	switch e {
-	case KCMTextFormatType_3GText:
-		return "KCMTextFormatType_3GText"
-	case KCMTextFormatType_QTText:
-		return "KCMTextFormatType_QTText"
-	default:
-		return fmt.Sprintf("KCMTextFormatType(%d)", e)
-	}
-}
-
-type KCMTextJustification int8
-
-const (
-	// KCMTextJustification_bottom_right: A type that describes bottom justification when specified for vertical justification, right justification for horizontal justification.
-	KCMTextJustification_bottom_right KCMTextJustification = -1
-	// KCMTextJustification_centered: A type that describes center justification (both horizontal and vertical justification).
-	KCMTextJustification_centered KCMTextJustification = 1
-	// KCMTextJustification_left_top: A type that describes left justification when specified for horizontal justification, top justification for vertical justification.
-	KCMTextJustification_left_top KCMTextJustification = 0
-)
-
-func (e KCMTextJustification) String() string {
-	switch e {
-	case KCMTextJustification_bottom_right:
-		return "KCMTextJustification_bottom_right"
-	case KCMTextJustification_centered:
-		return "KCMTextJustification_centered"
-	case KCMTextJustification_left_top:
-		return "KCMTextJustification_left_top"
-	default:
-		return fmt.Sprintf("KCMTextJustification(%d)", e)
-	}
-}
-
 type KCMTimeCodeFlag uint32
 
 const (
@@ -1388,34 +1309,6 @@ func (e KCMTimeCodeFlag) String() string {
 		return "KCMTimeCodeFlag_NegTimesOK"
 	default:
 		return fmt.Sprintf("KCMTimeCodeFlag(%d)", e)
-	}
-}
-
-type KCMTimeCodeFormatType uint32
-
-const (
-	// KCMTimeCodeFormatType_Counter32: 32-bit counter-mode sample.
-	KCMTimeCodeFormatType_Counter32 KCMTimeCodeFormatType = 'c'<<24 | 'n'<<16 | '3'<<8 | '2' // 'cn32'
-	// KCMTimeCodeFormatType_Counter64: 64-bit counter-mode sample.
-	KCMTimeCodeFormatType_Counter64 KCMTimeCodeFormatType = 'c'<<24 | 'n'<<16 | '6'<<8 | '4' // 'cn64'
-	// KCMTimeCodeFormatType_TimeCode32: 32-bit time code sample.
-	KCMTimeCodeFormatType_TimeCode32 KCMTimeCodeFormatType = 't'<<24 | 'm'<<16 | 'c'<<8 | 'd' // 'tmcd'
-	// KCMTimeCodeFormatType_TimeCode64: 64-bit time code sample.
-	KCMTimeCodeFormatType_TimeCode64 KCMTimeCodeFormatType = 't'<<24 | 'c'<<16 | '6'<<8 | '4' // 'tc64'
-)
-
-func (e KCMTimeCodeFormatType) String() string {
-	switch e {
-	case KCMTimeCodeFormatType_Counter32:
-		return "KCMTimeCodeFormatType_Counter32"
-	case KCMTimeCodeFormatType_Counter64:
-		return "KCMTimeCodeFormatType_Counter64"
-	case KCMTimeCodeFormatType_TimeCode32:
-		return "KCMTimeCodeFormatType_TimeCode32"
-	case KCMTimeCodeFormatType_TimeCode64:
-		return "KCMTimeCodeFormatType_TimeCode64"
-	default:
-		return fmt.Sprintf("KCMTimeCodeFormatType(%d)", e)
 	}
 }
 
@@ -1451,172 +1344,6 @@ func (e KCMTimebaseError) String() string {
 	}
 }
 
-type KCMVideoCodecType uint32
-
-const (
-	// KCMVideoCodecType_422YpCbCr8: A type that identifies a component with the format of Y’CbCr 8-bit 4:2:2 ordered Cb Y’0 Cr Y’1.
-	KCMVideoCodecType_422YpCbCr8 KCMVideoCodecType = '2'<<24 | 'v'<<16 | 'u'<<8 | 'y' // '2vuy'
-	KCMVideoCodecType_AV1        KCMVideoCodecType = 'a'<<24 | 'v'<<16 | '0'<<8 | '1' // 'av01'
-	// KCMVideoCodecType_Animation: A type that identifies the apple animation format.
-	KCMVideoCodecType_Animation KCMVideoCodecType = 'r'<<24 | 'l'<<16 | 'e'<<8 | ' ' // 'rle '
-	// KCMVideoCodecType_AppleProRes422: A type that identifies the Apple ProRes 422 format.
-	KCMVideoCodecType_AppleProRes422 KCMVideoCodecType = 'a'<<24 | 'p'<<16 | 'c'<<8 | 'n' // 'apcn'
-	// KCMVideoCodecType_AppleProRes422HQ: A type that identifies the Apple ProRes 422 HQ format.
-	KCMVideoCodecType_AppleProRes422HQ KCMVideoCodecType = 'a'<<24 | 'p'<<16 | 'c'<<8 | 'h' // 'apch'
-	// KCMVideoCodecType_AppleProRes422LT: A type that identifies the Apple ProRes 422 LT format.
-	KCMVideoCodecType_AppleProRes422LT KCMVideoCodecType = 'a'<<24 | 'p'<<16 | 'c'<<8 | 's' // 'apcs'
-	// KCMVideoCodecType_AppleProRes422Proxy: A type that identifies the Apple ProRes 422 proxy format.
-	KCMVideoCodecType_AppleProRes422Proxy KCMVideoCodecType = 'a'<<24 | 'p'<<16 | 'c'<<8 | 'o' // 'apco'
-	// KCMVideoCodecType_AppleProRes4444: A type that identifies the Apple ProRes 4444 format.
-	KCMVideoCodecType_AppleProRes4444 KCMVideoCodecType = 'a'<<24 | 'p'<<16 | '4'<<8 | 'h' // 'ap4h'
-	// KCMVideoCodecType_AppleProRes4444XQ: A type that identifies the Apple ProRes 4444 XQ format.
-	KCMVideoCodecType_AppleProRes4444XQ KCMVideoCodecType = 'a'<<24 | 'p'<<16 | '4'<<8 | 'x' // 'ap4x'
-	// KCMVideoCodecType_AppleProResRAW: A type that identifies the Apple ProRes RAW format.
-	KCMVideoCodecType_AppleProResRAW KCMVideoCodecType = 'a'<<24 | 'p'<<16 | 'r'<<8 | 'n' // 'aprn'
-	// KCMVideoCodecType_AppleProResRAWHQ: A type that identifies the Apple ProRes RAW HQ format.
-	KCMVideoCodecType_AppleProResRAWHQ KCMVideoCodecType = 'a'<<24 | 'p'<<16 | 'r'<<8 | 'h' // 'aprh'
-	// KCMVideoCodecType_Cinepak: A type that identifies the cinepak format.
-	KCMVideoCodecType_Cinepak KCMVideoCodecType = 'c'<<24 | 'v'<<16 | 'i'<<8 | 'd' // 'cvid'
-	// KCMVideoCodecType_DVCNTSC: A type that identifies the DV NTSC format.
-	KCMVideoCodecType_DVCNTSC KCMVideoCodecType = 'd'<<24 | 'v'<<16 | 'c'<<8 | ' ' // 'dvc '
-	// KCMVideoCodecType_DVCPAL: A type that identifies the DV PAL format.
-	KCMVideoCodecType_DVCPAL KCMVideoCodecType = 'd'<<24 | 'v'<<16 | 'c'<<8 | 'p' // 'dvcp'
-	// KCMVideoCodecType_DVCPROHD1080i50: A type that identifies the Panasonic DVCPro-HD 1080i50 format.
-	KCMVideoCodecType_DVCPROHD1080i50 KCMVideoCodecType = 'd'<<24 | 'v'<<16 | 'h'<<8 | '5' // 'dvh5'
-	// KCMVideoCodecType_DVCPROHD1080i60: A type that identifies the Panasonic DVCPro-HD 1080i60 format.
-	KCMVideoCodecType_DVCPROHD1080i60 KCMVideoCodecType = 'd'<<24 | 'v'<<16 | 'h'<<8 | '6' // 'dvh6'
-	// KCMVideoCodecType_DVCPROHD1080p25: A type that identifies the Panasonic DVCPro-HD 1080p25 format.
-	KCMVideoCodecType_DVCPROHD1080p25 KCMVideoCodecType = 'd'<<24 | 'v'<<16 | 'h'<<8 | '2' // 'dvh2'
-	// KCMVideoCodecType_DVCPROHD1080p30: A type that identifies the Panasonic DVCPro-HD 1080p30 format.
-	KCMVideoCodecType_DVCPROHD1080p30 KCMVideoCodecType = 'd'<<24 | 'v'<<16 | 'h'<<8 | '3' // 'dvh3'
-	// KCMVideoCodecType_DVCPROHD720p50: A type that identifies the Panasonic DVCPro-HD 720p50 format.
-	KCMVideoCodecType_DVCPROHD720p50 KCMVideoCodecType = 'd'<<24 | 'v'<<16 | 'h'<<8 | 'q' // 'dvhq'
-	// KCMVideoCodecType_DVCPROHD720p60: A type that identifies the Panasonic DVCPro-HD 720p60 format.
-	KCMVideoCodecType_DVCPROHD720p60 KCMVideoCodecType = 'd'<<24 | 'v'<<16 | 'h'<<8 | 'p' // 'dvhp'
-	// KCMVideoCodecType_DVCPro50NTSC: A type that identifies the Panasonic DVCPro-50 NTSC format.
-	KCMVideoCodecType_DVCPro50NTSC KCMVideoCodecType = 'd'<<24 | 'v'<<16 | '5'<<8 | 'n' // 'dv5n'
-	// KCMVideoCodecType_DVCPro50PAL: A type that identifies the Panasonic DVCPro-50 PAL format.
-	KCMVideoCodecType_DVCPro50PAL KCMVideoCodecType = 'd'<<24 | 'v'<<16 | '5'<<8 | 'p' // 'dv5p'
-	// KCMVideoCodecType_DVCProPAL: A type that identifies the Panasonic DVCPro PAL format.
-	KCMVideoCodecType_DVCProPAL KCMVideoCodecType = 'd'<<24 | 'v'<<16 | 'p'<<8 | 'p' // 'dvpp'
-	// KCMVideoCodecType_DepthHEVC: A type that identifies the depth HEVC format.
-	KCMVideoCodecType_DepthHEVC KCMVideoCodecType = 'd'<<24 | 'e'<<16 | 'p'<<8 | 'h' // 'deph'
-	// KCMVideoCodecType_DisparityHEVC: A type that identifies the disparity HEVC format.
-	KCMVideoCodecType_DisparityHEVC KCMVideoCodecType = 'd'<<24 | 'i'<<16 | 's'<<8 | 'h' // 'dish'
-	// KCMVideoCodecType_DolbyVisionHEVC: A type that identifies the Dolby Vision HEVC format.
-	KCMVideoCodecType_DolbyVisionHEVC KCMVideoCodecType = 'd'<<24 | 'v'<<16 | 'h'<<8 | '1' // 'dvh1'
-	// KCMVideoCodecType_H263: A type that identifies the ITU-T H.263 format.
-	KCMVideoCodecType_H263 KCMVideoCodecType = 'h'<<24 | '2'<<16 | '6'<<8 | '3' // 'h263'
-	// KCMVideoCodecType_H264: A type that identifies the ITU-T H.264 format.
-	KCMVideoCodecType_H264 KCMVideoCodecType = 'a'<<24 | 'v'<<16 | 'c'<<8 | '1' // 'avc1'
-	// KCMVideoCodecType_HEVC: A type that identifies the ITU-T HEVC format.
-	KCMVideoCodecType_HEVC KCMVideoCodecType = 'h'<<24 | 'v'<<16 | 'c'<<8 | '1' // 'hvc1'
-	// KCMVideoCodecType_HEVCWithAlpha: A type that identifies the HEVC format with alpha support.
-	KCMVideoCodecType_HEVCWithAlpha KCMVideoCodecType = 'm'<<24 | 'u'<<16 | 'x'<<8 | 'a' // 'muxa'
-	// KCMVideoCodecType_JPEG: A type that identifies the Joint Photographic Experts Group (JPEG) format.
-	KCMVideoCodecType_JPEG KCMVideoCodecType = 'j'<<24 | 'p'<<16 | 'e'<<8 | 'g' // 'jpeg'
-	// KCMVideoCodecType_JPEG_OpenDML: A type that identifies the JPEG format with Open-DML extensions.
-	KCMVideoCodecType_JPEG_OpenDML KCMVideoCodecType = 'd'<<24 | 'm'<<16 | 'b'<<8 | '1' // 'dmb1'
-	KCMVideoCodecType_JPEG_XL      KCMVideoCodecType = 'j'<<24 | 'x'<<16 | 'l'<<8 | 'c' // 'jxlc'
-	// KCMVideoCodecType_MPEG1Video: A type that identifies the MPEG-1 video format.
-	KCMVideoCodecType_MPEG1Video KCMVideoCodecType = 'm'<<24 | 'p'<<16 | '1'<<8 | 'v' // 'mp1v'
-	// KCMVideoCodecType_MPEG2Video: A type that identifies the MPEG-2 video format.
-	KCMVideoCodecType_MPEG2Video KCMVideoCodecType = 'm'<<24 | 'p'<<16 | '2'<<8 | 'v' // 'mp2v'
-	// KCMVideoCodecType_MPEG4Video: A type that identifies the Moving Picture Experts Group (MPEG) MPEG-4 Part 2 video format.
-	KCMVideoCodecType_MPEG4Video KCMVideoCodecType = 'm'<<24 | 'p'<<16 | '4'<<8 | 'v' // 'mp4v'
-	// KCMVideoCodecType_SorensonVideo: A type that identifies the sorenson video format.
-	KCMVideoCodecType_SorensonVideo KCMVideoCodecType = 'S'<<24 | 'V'<<16 | 'Q'<<8 | '1' // 'SVQ1'
-	// KCMVideoCodecType_SorensonVideo3: A type that identifies the sorenson 3 video format.
-	KCMVideoCodecType_SorensonVideo3 KCMVideoCodecType = 'S'<<24 | 'V'<<16 | 'Q'<<8 | '3' // 'SVQ3'
-	// KCMVideoCodecType_VP9: A type that identifies the VP9 format.
-	KCMVideoCodecType_VP9 KCMVideoCodecType = 'v'<<24 | 'p'<<16 | '0'<<8 | '9' // 'vp09'
-)
-
-func (e KCMVideoCodecType) String() string {
-	switch e {
-	case KCMVideoCodecType_422YpCbCr8:
-		return "KCMVideoCodecType_422YpCbCr8"
-	case KCMVideoCodecType_AV1:
-		return "KCMVideoCodecType_AV1"
-	case KCMVideoCodecType_Animation:
-		return "KCMVideoCodecType_Animation"
-	case KCMVideoCodecType_AppleProRes422:
-		return "KCMVideoCodecType_AppleProRes422"
-	case KCMVideoCodecType_AppleProRes422HQ:
-		return "KCMVideoCodecType_AppleProRes422HQ"
-	case KCMVideoCodecType_AppleProRes422LT:
-		return "KCMVideoCodecType_AppleProRes422LT"
-	case KCMVideoCodecType_AppleProRes422Proxy:
-		return "KCMVideoCodecType_AppleProRes422Proxy"
-	case KCMVideoCodecType_AppleProRes4444:
-		return "KCMVideoCodecType_AppleProRes4444"
-	case KCMVideoCodecType_AppleProRes4444XQ:
-		return "KCMVideoCodecType_AppleProRes4444XQ"
-	case KCMVideoCodecType_AppleProResRAW:
-		return "KCMVideoCodecType_AppleProResRAW"
-	case KCMVideoCodecType_AppleProResRAWHQ:
-		return "KCMVideoCodecType_AppleProResRAWHQ"
-	case KCMVideoCodecType_Cinepak:
-		return "KCMVideoCodecType_Cinepak"
-	case KCMVideoCodecType_DVCNTSC:
-		return "KCMVideoCodecType_DVCNTSC"
-	case KCMVideoCodecType_DVCPAL:
-		return "KCMVideoCodecType_DVCPAL"
-	case KCMVideoCodecType_DVCPROHD1080i50:
-		return "KCMVideoCodecType_DVCPROHD1080i50"
-	case KCMVideoCodecType_DVCPROHD1080i60:
-		return "KCMVideoCodecType_DVCPROHD1080i60"
-	case KCMVideoCodecType_DVCPROHD1080p25:
-		return "KCMVideoCodecType_DVCPROHD1080p25"
-	case KCMVideoCodecType_DVCPROHD1080p30:
-		return "KCMVideoCodecType_DVCPROHD1080p30"
-	case KCMVideoCodecType_DVCPROHD720p50:
-		return "KCMVideoCodecType_DVCPROHD720p50"
-	case KCMVideoCodecType_DVCPROHD720p60:
-		return "KCMVideoCodecType_DVCPROHD720p60"
-	case KCMVideoCodecType_DVCPro50NTSC:
-		return "KCMVideoCodecType_DVCPro50NTSC"
-	case KCMVideoCodecType_DVCPro50PAL:
-		return "KCMVideoCodecType_DVCPro50PAL"
-	case KCMVideoCodecType_DVCProPAL:
-		return "KCMVideoCodecType_DVCProPAL"
-	case KCMVideoCodecType_DepthHEVC:
-		return "KCMVideoCodecType_DepthHEVC"
-	case KCMVideoCodecType_DisparityHEVC:
-		return "KCMVideoCodecType_DisparityHEVC"
-	case KCMVideoCodecType_DolbyVisionHEVC:
-		return "KCMVideoCodecType_DolbyVisionHEVC"
-	case KCMVideoCodecType_H263:
-		return "KCMVideoCodecType_H263"
-	case KCMVideoCodecType_H264:
-		return "KCMVideoCodecType_H264"
-	case KCMVideoCodecType_HEVC:
-		return "KCMVideoCodecType_HEVC"
-	case KCMVideoCodecType_HEVCWithAlpha:
-		return "KCMVideoCodecType_HEVCWithAlpha"
-	case KCMVideoCodecType_JPEG:
-		return "KCMVideoCodecType_JPEG"
-	case KCMVideoCodecType_JPEG_OpenDML:
-		return "KCMVideoCodecType_JPEG_OpenDML"
-	case KCMVideoCodecType_JPEG_XL:
-		return "KCMVideoCodecType_JPEG_XL"
-	case KCMVideoCodecType_MPEG1Video:
-		return "KCMVideoCodecType_MPEG1Video"
-	case KCMVideoCodecType_MPEG2Video:
-		return "KCMVideoCodecType_MPEG2Video"
-	case KCMVideoCodecType_MPEG4Video:
-		return "KCMVideoCodecType_MPEG4Video"
-	case KCMVideoCodecType_SorensonVideo:
-		return "KCMVideoCodecType_SorensonVideo"
-	case KCMVideoCodecType_SorensonVideo3:
-		return "KCMVideoCodecType_SorensonVideo3"
-	case KCMVideoCodecType_VP9:
-		return "KCMVideoCodecType_VP9"
-	default:
-		return fmt.Sprintf("KCMVideoCodecType(%d)", e)
-	}
-}
-
 type KcmattachmentmodeShould uint32
 
 const (
@@ -1634,148 +1361,6 @@ func (e KcmattachmentmodeShould) String() string {
 		return "KCMAttachmentMode_ShouldPropagate"
 	default:
 		return fmt.Sprintf("KcmattachmentmodeShould(%d)", e)
-	}
-}
-
-type KcmaudiocodectypeAac uint32
-
-const (
-	// KCMAudioCodecType_AAC_AudibleProtected: Audible’s protected AAC.
-	KCMAudioCodecType_AAC_AudibleProtected KcmaudiocodectypeAac = 'a'<<24 | 'a'<<16 | 'a'<<8 | 'c' // 'aaac'
-	// KCMAudioCodecType_AAC_LCProtected: iTMS protected low-complexity AAC.
-	KCMAudioCodecType_AAC_LCProtected KcmaudiocodectypeAac = 'p'<<24 | 'a'<<16 | 'a'<<8 | 'c' // 'paac'
-)
-
-func (e KcmaudiocodectypeAac) String() string {
-	switch e {
-	case KCMAudioCodecType_AAC_AudibleProtected:
-		return "KCMAudioCodecType_AAC_AudibleProtected"
-	case KCMAudioCodecType_AAC_LCProtected:
-		return "KCMAudioCodecType_AAC_LCProtected"
-	default:
-		return fmt.Sprintf("KcmaudiocodectypeAac(%d)", e)
-	}
-}
-
-type KcmbufferqueuetriggerWhen int32
-
-const (
-	// KCMBufferQueueTrigger_WhenBufferCountBecomesGreaterThan: Trigger fires when buffer count becomes > the specified threshold number.
-	KCMBufferQueueTrigger_WhenBufferCountBecomesGreaterThan KcmbufferqueuetriggerWhen = 11
-	// KCMBufferQueueTrigger_WhenBufferCountBecomesLessThan: Trigger fires when buffer count becomes less than the specified threshold number.
-	KCMBufferQueueTrigger_WhenBufferCountBecomesLessThan KcmbufferqueuetriggerWhen = 10
-	// KCMBufferQueueTrigger_WhenDataBecomesReady: Trigger fires when next dequeueable buffer becomes ready (that is, CMBufferQueueDequeueIfDataReady(_:) will now succeed).
-	KCMBufferQueueTrigger_WhenDataBecomesReady KcmbufferqueuetriggerWhen = 7
-	// KCMBufferQueueTrigger_WhenDurationBecomesGreaterThan: Trigger fires when queue duration becomes greater than the specified duration.
-	KCMBufferQueueTrigger_WhenDurationBecomesGreaterThan KcmbufferqueuetriggerWhen = 3
-	// KCMBufferQueueTrigger_WhenDurationBecomesGreaterThanOrEqualTo: Trigger fires when queue duration becomes greater than or equal to the specified duration.
-	KCMBufferQueueTrigger_WhenDurationBecomesGreaterThanOrEqualTo                                 KcmbufferqueuetriggerWhen = 4
-	KCMBufferQueueTrigger_WhenDurationBecomesGreaterThanOrEqualToAndBufferCountBecomesGreaterThan KcmbufferqueuetriggerWhen = 12
-	// KCMBufferQueueTrigger_WhenDurationBecomesLessThan: Trigger fires when queue duration becomes less than the specified duration.
-	KCMBufferQueueTrigger_WhenDurationBecomesLessThan KcmbufferqueuetriggerWhen = 1
-	// KCMBufferQueueTrigger_WhenDurationBecomesLessThanOrEqualTo: Trigger fires when queue duration becomes less than or equal to the specified duration.
-	KCMBufferQueueTrigger_WhenDurationBecomesLessThanOrEqualTo KcmbufferqueuetriggerWhen = 2
-	// KCMBufferQueueTrigger_WhenEndOfDataReached: Trigger fires when CMBufferQueueIsAtEndOfData’s condition becomes true.
-	KCMBufferQueueTrigger_WhenEndOfDataReached KcmbufferqueuetriggerWhen = 8
-	// KCMBufferQueueTrigger_WhenMaxPresentationTimeStampChanges: Trigger fires when the maximum presentation timestamp changes (triggerDuration is ignored).
-	KCMBufferQueueTrigger_WhenMaxPresentationTimeStampChanges KcmbufferqueuetriggerWhen = 6
-	// KCMBufferQueueTrigger_WhenMinPresentationTimeStampChanges: Trigger fires when the minimum presentation timestamp changes (triggerDuration is ignored).
-	KCMBufferQueueTrigger_WhenMinPresentationTimeStampChanges KcmbufferqueuetriggerWhen = 5
-	// KCMBufferQueueTrigger_WhenReset: Trigger fires when CMBufferQueueReset called.
-	KCMBufferQueueTrigger_WhenReset KcmbufferqueuetriggerWhen = 9
-)
-
-func (e KcmbufferqueuetriggerWhen) String() string {
-	switch e {
-	case KCMBufferQueueTrigger_WhenBufferCountBecomesGreaterThan:
-		return "KCMBufferQueueTrigger_WhenBufferCountBecomesGreaterThan"
-	case KCMBufferQueueTrigger_WhenBufferCountBecomesLessThan:
-		return "KCMBufferQueueTrigger_WhenBufferCountBecomesLessThan"
-	case KCMBufferQueueTrigger_WhenDataBecomesReady:
-		return "KCMBufferQueueTrigger_WhenDataBecomesReady"
-	case KCMBufferQueueTrigger_WhenDurationBecomesGreaterThan:
-		return "KCMBufferQueueTrigger_WhenDurationBecomesGreaterThan"
-	case KCMBufferQueueTrigger_WhenDurationBecomesGreaterThanOrEqualTo:
-		return "KCMBufferQueueTrigger_WhenDurationBecomesGreaterThanOrEqualTo"
-	case KCMBufferQueueTrigger_WhenDurationBecomesGreaterThanOrEqualToAndBufferCountBecomesGreaterThan:
-		return "KCMBufferQueueTrigger_WhenDurationBecomesGreaterThanOrEqualToAndBufferCountBecomesGreaterThan"
-	case KCMBufferQueueTrigger_WhenDurationBecomesLessThan:
-		return "KCMBufferQueueTrigger_WhenDurationBecomesLessThan"
-	case KCMBufferQueueTrigger_WhenDurationBecomesLessThanOrEqualTo:
-		return "KCMBufferQueueTrigger_WhenDurationBecomesLessThanOrEqualTo"
-	case KCMBufferQueueTrigger_WhenEndOfDataReached:
-		return "KCMBufferQueueTrigger_WhenEndOfDataReached"
-	case KCMBufferQueueTrigger_WhenMaxPresentationTimeStampChanges:
-		return "KCMBufferQueueTrigger_WhenMaxPresentationTimeStampChanges"
-	case KCMBufferQueueTrigger_WhenMinPresentationTimeStampChanges:
-		return "KCMBufferQueueTrigger_WhenMinPresentationTimeStampChanges"
-	case KCMBufferQueueTrigger_WhenReset:
-		return "KCMBufferQueueTrigger_WhenReset"
-	default:
-		return fmt.Sprintf("KcmbufferqueuetriggerWhen(%d)", e)
-	}
-}
-
-type KcmmediatypeAuxiliarypicture uint32
-
-const (
-	KCMMediaType_AuxiliaryPicture KcmmediatypeAuxiliarypicture = 'a'<<24 | 'u'<<16 | 'x'<<8 | 'v' // 'auxv'
-)
-
-func (e KcmmediatypeAuxiliarypicture) String() string {
-	switch e {
-	case KCMMediaType_AuxiliaryPicture:
-		return "KCMMediaType_AuxiliaryPicture"
-	default:
-		return fmt.Sprintf("KcmmediatypeAuxiliarypicture(%d)", e)
-	}
-}
-
-type KcmmediatypeVideo uint32
-
-const (
-	// KCMMediaType_Audio: Audio media.
-	KCMMediaType_Audio KcmmediatypeVideo = 's'<<24 | 'o'<<16 | 'u'<<8 | 'n' // 'soun'
-	// KCMMediaType_ClosedCaption: Closed-caption media.
-	KCMMediaType_ClosedCaption KcmmediatypeVideo = 'c'<<24 | 'l'<<16 | 'c'<<8 | 'p' // 'clcp'
-	// KCMMediaType_Metadata: Meta data.
-	KCMMediaType_Metadata KcmmediatypeVideo = 'm'<<24 | 'e'<<16 | 't'<<8 | 'a' // 'meta'
-	// KCMMediaType_Muxed: Muxed media.
-	KCMMediaType_Muxed KcmmediatypeVideo = 'm'<<24 | 'u'<<16 | 'x'<<8 | 'x' // 'muxx'
-	// KCMMediaType_Subtitle: Subtitle media.
-	KCMMediaType_Subtitle KcmmediatypeVideo = 's'<<24 | 'b'<<16 | 't'<<8 | 'l' // 'sbtl'
-	// KCMMediaType_TaggedBufferGroup: Media containing a tagged buffer group.
-	KCMMediaType_TaggedBufferGroup KcmmediatypeVideo = 't'<<24 | 'b'<<16 | 'g'<<8 | 'r' // 'tbgr'
-	// KCMMediaType_Text: Text media.
-	KCMMediaType_Text KcmmediatypeVideo = 't'<<24 | 'e'<<16 | 'x'<<8 | 't' // 'text'
-	// KCMMediaType_TimeCode: Time code media.
-	KCMMediaType_TimeCode KcmmediatypeVideo = 't'<<24 | 'm'<<16 | 'c'<<8 | 'd' // 'tmcd'
-	// KCMMediaType_Video: Video media.
-	KCMMediaType_Video KcmmediatypeVideo = 'v'<<24 | 'i'<<16 | 'd'<<8 | 'e' // 'vide'
-)
-
-func (e KcmmediatypeVideo) String() string {
-	switch e {
-	case KCMMediaType_Audio:
-		return "KCMMediaType_Audio"
-	case KCMMediaType_ClosedCaption:
-		return "KCMMediaType_ClosedCaption"
-	case KCMMediaType_Metadata:
-		return "KCMMediaType_Metadata"
-	case KCMMediaType_Muxed:
-		return "KCMMediaType_Muxed"
-	case KCMMediaType_Subtitle:
-		return "KCMMediaType_Subtitle"
-	case KCMMediaType_TaggedBufferGroup:
-		return "KCMMediaType_TaggedBufferGroup"
-	case KCMMediaType_Text:
-		return "KCMMediaType_Text"
-	case KCMMediaType_TimeCode:
-		return "KCMMediaType_TimeCode"
-	case KCMMediaType_Video:
-		return "KCMMediaType_Video"
-	default:
-		return fmt.Sprintf("KcmmediatypeVideo(%d)", e)
 	}
 }
 

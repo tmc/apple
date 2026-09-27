@@ -83,6 +83,54 @@ func registerSymbol(dst *uintptr, errDst *error, handle uintptr, name, introduce
 	*errDst = nil
 }
 
+// SymbolAddress returns the address of name in CoreMedia, whether or not
+// this package generated a binding for it.
+//
+// What is generated is bounded by what is documented, and for a private
+// framework that is whatever a manifest happened to enumerate. The dylib
+// usually exports far more. Without this, a symbol nobody wrote down is
+// unreachable from a package that has already loaded the image holding it, and
+// the generated surface becomes a ceiling instead of a floor.
+//
+// The lookup is scoped to this framework's handle, not RTLD_DEFAULT, so a
+// symbol some other loaded image exports is not reported as this one's.
+func SymbolAddress(name string) (uintptr, error) {
+	if frameworkHandle == 0 {
+		return 0, fmt.Errorf("CoreMedia: symbol %s unavailable because the framework could not be loaded", name)
+	}
+	sym, err := purego.Dlsym(frameworkHandle, name)
+	if err != nil || sym == 0 {
+		return 0, missingSymbolError(name, "", err)
+	}
+	return sym, nil
+}
+
+// BindFunc binds the CoreMedia symbol name into fptr, which must be a
+// pointer to a func variable.
+//
+// The caller supplies the signature, and nothing checks it. A dylib records no
+// argument count or types for a C symbol, so a wrong signature here is not a
+// type error: it is the wrong number of machine words moved on a live stack,
+// and the failure surfaces somewhere else entirely. Prefer a generated binding,
+// whose signature carries recorded evidence, and reach for this only for a
+// symbol that has none.
+// purego.RegisterFunc panics on a signature it cannot lower; that is recovered
+// and returned, because an escape hatch that takes down the process on a
+// mistyped experiment is not one anybody can experiment with.
+func BindFunc(fptr any, name string) (err error) {
+	sym, err := SymbolAddress(name)
+	if err != nil {
+		return err
+	}
+	defer func() {
+		if r := recover(); r != nil {
+			err = fmt.Errorf("CoreMedia: bind symbol %s: %v", name, r)
+		}
+	}()
+	purego.RegisterFunc(fptr, sym)
+	return nil
+}
+
 var _cMAudioDeviceClockCreate func(allocator corefoundation.CFAllocatorRef, deviceUID corefoundation.CFStringRef, clockOut *CMClockRef) int32
 var _cMAudioDeviceClockCreateErr error
 
@@ -606,12 +654,12 @@ func CMAudioSampleBufferCreateWithPacketDescriptionsAndMakeDataReadyHandler(allo
 	return result
 }
 
-var _cMBlockBufferAccessDataBytes func(theBuffer CMBlockBufferRef, offset uintptr, length uintptr, temporaryBlock unsafe.Pointer, returnedPointerOut string) int32
+var _cMBlockBufferAccessDataBytes func(theBuffer CMBlockBufferRef, offset uintptr, length uintptr, temporaryBlock unsafe.Pointer, returnedPointerOut **byte) int32
 var _cMBlockBufferAccessDataBytesErr error
 
 // TryCMBlockBufferAccessDataBytes is like [CMBlockBufferAccessDataBytes] but returns an error
 // instead of panicking if CMBlockBufferAccessDataBytes is unavailable at run time.
-func TryCMBlockBufferAccessDataBytes(theBuffer CMBlockBufferRef, offset uintptr, length uintptr, temporaryBlock unsafe.Pointer, returnedPointerOut string) (int32, error) {
+func TryCMBlockBufferAccessDataBytes(theBuffer CMBlockBufferRef, offset uintptr, length uintptr, temporaryBlock unsafe.Pointer, returnedPointerOut **byte) (int32, error) {
 	if _cMBlockBufferAccessDataBytes == nil {
 		return 0, symbolCallError("CMBlockBufferAccessDataBytes", "10.7", _cMBlockBufferAccessDataBytesErr)
 	}
@@ -624,7 +672,7 @@ func TryCMBlockBufferAccessDataBytes(theBuffer CMBlockBufferRef, offset uintptr,
 // use [TryCMBlockBufferAccessDataBytes] to get an error instead.
 //
 // See: https://developer.apple.com/documentation/CoreMedia/CMBlockBufferAccessDataBytes(_:atOffset:length:temporaryBlock:returnedPointerOut:)
-func CMBlockBufferAccessDataBytes(theBuffer CMBlockBufferRef, offset uintptr, length uintptr, temporaryBlock unsafe.Pointer, returnedPointerOut string) int32 {
+func CMBlockBufferAccessDataBytes(theBuffer CMBlockBufferRef, offset uintptr, length uintptr, temporaryBlock unsafe.Pointer, returnedPointerOut **byte) int32 {
 	result, callErr := TryCMBlockBufferAccessDataBytes(theBuffer, offset, length, temporaryBlock, returnedPointerOut)
 	if callErr != nil {
 		panic(callErr)
@@ -892,12 +940,12 @@ func CMBlockBufferGetDataLength(theBuffer CMBlockBufferRef) uintptr {
 	return result
 }
 
-var _cMBlockBufferGetDataPointer func(theBuffer CMBlockBufferRef, offset uintptr, lengthAtOffsetOut *uintptr, totalLengthOut *uintptr, dataPointerOut string) int32
+var _cMBlockBufferGetDataPointer func(theBuffer CMBlockBufferRef, offset uintptr, lengthAtOffsetOut *uintptr, totalLengthOut *uintptr, dataPointerOut **byte) int32
 var _cMBlockBufferGetDataPointerErr error
 
 // TryCMBlockBufferGetDataPointer is like [CMBlockBufferGetDataPointer] but returns an error
 // instead of panicking if CMBlockBufferGetDataPointer is unavailable at run time.
-func TryCMBlockBufferGetDataPointer(theBuffer CMBlockBufferRef, offset uintptr, lengthAtOffsetOut *uintptr, totalLengthOut *uintptr, dataPointerOut string) (int32, error) {
+func TryCMBlockBufferGetDataPointer(theBuffer CMBlockBufferRef, offset uintptr, lengthAtOffsetOut *uintptr, totalLengthOut *uintptr, dataPointerOut **byte) (int32, error) {
 	if _cMBlockBufferGetDataPointer == nil {
 		return 0, symbolCallError("CMBlockBufferGetDataPointer", "10.7", _cMBlockBufferGetDataPointerErr)
 	}
@@ -910,7 +958,7 @@ func TryCMBlockBufferGetDataPointer(theBuffer CMBlockBufferRef, offset uintptr, 
 // use [TryCMBlockBufferGetDataPointer] to get an error instead.
 //
 // See: https://developer.apple.com/documentation/CoreMedia/CMBlockBufferGetDataPointer(_:atOffset:lengthAtOffsetOut:totalLengthOut:dataPointerOut:)
-func CMBlockBufferGetDataPointer(theBuffer CMBlockBufferRef, offset uintptr, lengthAtOffsetOut *uintptr, totalLengthOut *uintptr, dataPointerOut string) int32 {
+func CMBlockBufferGetDataPointer(theBuffer CMBlockBufferRef, offset uintptr, lengthAtOffsetOut *uintptr, totalLengthOut *uintptr, dataPointerOut **byte) int32 {
 	result, callErr := TryCMBlockBufferGetDataPointer(theBuffer, offset, lengthAtOffsetOut, totalLengthOut, dataPointerOut)
 	if callErr != nil {
 		panic(callErr)
@@ -9404,16 +9452,16 @@ func CMVideoFormatDescriptionGetExtensionKeysCommonWithImageBuffers() corefounda
 	return result
 }
 
-var _cMVideoFormatDescriptionGetH264ParameterSetAtIndex func(videoDesc CMFormatDescriptionRef, parameterSetIndex uintptr, parameterSetPointerOut *byte, parameterSetSizeOut *uintptr, parameterSetCountOut *uintptr, NALUnitHeaderLengthOut *int32) int32
+var _cMVideoFormatDescriptionGetH264ParameterSetAtIndex func(videoDesc CMFormatDescriptionRef, parameterSetIndex uintptr, parameterSetPointerOut **uint8, parameterSetSizeOut *uintptr, parameterSetCountOut *uintptr, NALUnitHeaderLengthOut *int32) int32
 var _cMVideoFormatDescriptionGetH264ParameterSetAtIndexErr error
 
 // TryCMVideoFormatDescriptionGetH264ParameterSetAtIndex is like [CMVideoFormatDescriptionGetH264ParameterSetAtIndex] but returns an error
 // instead of panicking if CMVideoFormatDescriptionGetH264ParameterSetAtIndex is unavailable at run time.
-func TryCMVideoFormatDescriptionGetH264ParameterSetAtIndex(videoDesc CMFormatDescriptionRef, parameterSetIndex uintptr, parameterSetPointerOut []byte, parameterSetSizeOut *uintptr, parameterSetCountOut *uintptr, NALUnitHeaderLengthOut *int32) (int32, error) {
+func TryCMVideoFormatDescriptionGetH264ParameterSetAtIndex(videoDesc CMFormatDescriptionRef, parameterSetIndex uintptr, parameterSetPointerOut **uint8, parameterSetSizeOut *uintptr, parameterSetCountOut *uintptr, NALUnitHeaderLengthOut *int32) (int32, error) {
 	if _cMVideoFormatDescriptionGetH264ParameterSetAtIndex == nil {
 		return 0, symbolCallError("CMVideoFormatDescriptionGetH264ParameterSetAtIndex", "10.9", _cMVideoFormatDescriptionGetH264ParameterSetAtIndexErr)
 	}
-	return _cMVideoFormatDescriptionGetH264ParameterSetAtIndex(videoDesc, parameterSetIndex, unsafe.SliceData(parameterSetPointerOut), parameterSetSizeOut, parameterSetCountOut, NALUnitHeaderLengthOut), nil
+	return _cMVideoFormatDescriptionGetH264ParameterSetAtIndex(videoDesc, parameterSetIndex, parameterSetPointerOut, parameterSetSizeOut, parameterSetCountOut, NALUnitHeaderLengthOut), nil
 }
 
 // CMVideoFormatDescriptionGetH264ParameterSetAtIndex returns a parameter set that an H.264 format description contains.
@@ -9422,7 +9470,7 @@ func TryCMVideoFormatDescriptionGetH264ParameterSetAtIndex(videoDesc CMFormatDes
 // use [TryCMVideoFormatDescriptionGetH264ParameterSetAtIndex] to get an error instead.
 //
 // See: https://developer.apple.com/documentation/CoreMedia/CMVideoFormatDescriptionGetH264ParameterSetAtIndex(_:parameterSetIndex:parameterSetPointerOut:parameterSetSizeOut:parameterSetCountOut:nalUnitHeaderLengthOut:)
-func CMVideoFormatDescriptionGetH264ParameterSetAtIndex(videoDesc CMFormatDescriptionRef, parameterSetIndex uintptr, parameterSetPointerOut []byte, parameterSetSizeOut *uintptr, parameterSetCountOut *uintptr, NALUnitHeaderLengthOut *int32) int32 {
+func CMVideoFormatDescriptionGetH264ParameterSetAtIndex(videoDesc CMFormatDescriptionRef, parameterSetIndex uintptr, parameterSetPointerOut **uint8, parameterSetSizeOut *uintptr, parameterSetCountOut *uintptr, NALUnitHeaderLengthOut *int32) int32 {
 	result, callErr := TryCMVideoFormatDescriptionGetH264ParameterSetAtIndex(videoDesc, parameterSetIndex, parameterSetPointerOut, parameterSetSizeOut, parameterSetCountOut, NALUnitHeaderLengthOut)
 	if callErr != nil {
 		panic(callErr)
@@ -9430,16 +9478,16 @@ func CMVideoFormatDescriptionGetH264ParameterSetAtIndex(videoDesc CMFormatDescri
 	return result
 }
 
-var _cMVideoFormatDescriptionGetHEVCParameterSetAtIndex func(videoDesc CMFormatDescriptionRef, parameterSetIndex uintptr, parameterSetPointerOut *byte, parameterSetSizeOut *uintptr, parameterSetCountOut *uintptr, NALUnitHeaderLengthOut *int32) int32
+var _cMVideoFormatDescriptionGetHEVCParameterSetAtIndex func(videoDesc CMFormatDescriptionRef, parameterSetIndex uintptr, parameterSetPointerOut **uint8, parameterSetSizeOut *uintptr, parameterSetCountOut *uintptr, NALUnitHeaderLengthOut *int32) int32
 var _cMVideoFormatDescriptionGetHEVCParameterSetAtIndexErr error
 
 // TryCMVideoFormatDescriptionGetHEVCParameterSetAtIndex is like [CMVideoFormatDescriptionGetHEVCParameterSetAtIndex] but returns an error
 // instead of panicking if CMVideoFormatDescriptionGetHEVCParameterSetAtIndex is unavailable at run time.
-func TryCMVideoFormatDescriptionGetHEVCParameterSetAtIndex(videoDesc CMFormatDescriptionRef, parameterSetIndex uintptr, parameterSetPointerOut []byte, parameterSetSizeOut *uintptr, parameterSetCountOut *uintptr, NALUnitHeaderLengthOut *int32) (int32, error) {
+func TryCMVideoFormatDescriptionGetHEVCParameterSetAtIndex(videoDesc CMFormatDescriptionRef, parameterSetIndex uintptr, parameterSetPointerOut **uint8, parameterSetSizeOut *uintptr, parameterSetCountOut *uintptr, NALUnitHeaderLengthOut *int32) (int32, error) {
 	if _cMVideoFormatDescriptionGetHEVCParameterSetAtIndex == nil {
 		return 0, symbolCallError("CMVideoFormatDescriptionGetHEVCParameterSetAtIndex", "10.13", _cMVideoFormatDescriptionGetHEVCParameterSetAtIndexErr)
 	}
-	return _cMVideoFormatDescriptionGetHEVCParameterSetAtIndex(videoDesc, parameterSetIndex, unsafe.SliceData(parameterSetPointerOut), parameterSetSizeOut, parameterSetCountOut, NALUnitHeaderLengthOut), nil
+	return _cMVideoFormatDescriptionGetHEVCParameterSetAtIndex(videoDesc, parameterSetIndex, parameterSetPointerOut, parameterSetSizeOut, parameterSetCountOut, NALUnitHeaderLengthOut), nil
 }
 
 // CMVideoFormatDescriptionGetHEVCParameterSetAtIndex returns a parameter set contained in an HEVC (H.265) format description.
@@ -9448,7 +9496,7 @@ func TryCMVideoFormatDescriptionGetHEVCParameterSetAtIndex(videoDesc CMFormatDes
 // use [TryCMVideoFormatDescriptionGetHEVCParameterSetAtIndex] to get an error instead.
 //
 // See: https://developer.apple.com/documentation/CoreMedia/CMVideoFormatDescriptionGetHEVCParameterSetAtIndex(_:parameterSetIndex:parameterSetPointerOut:parameterSetSizeOut:parameterSetCountOut:nalUnitHeaderLengthOut:)
-func CMVideoFormatDescriptionGetHEVCParameterSetAtIndex(videoDesc CMFormatDescriptionRef, parameterSetIndex uintptr, parameterSetPointerOut []byte, parameterSetSizeOut *uintptr, parameterSetCountOut *uintptr, NALUnitHeaderLengthOut *int32) int32 {
+func CMVideoFormatDescriptionGetHEVCParameterSetAtIndex(videoDesc CMFormatDescriptionRef, parameterSetIndex uintptr, parameterSetPointerOut **uint8, parameterSetSizeOut *uintptr, parameterSetCountOut *uintptr, NALUnitHeaderLengthOut *int32) int32 {
 	result, callErr := TryCMVideoFormatDescriptionGetHEVCParameterSetAtIndex(videoDesc, parameterSetIndex, parameterSetPointerOut, parameterSetSizeOut, parameterSetCountOut, NALUnitHeaderLengthOut)
 	if callErr != nil {
 		panic(callErr)

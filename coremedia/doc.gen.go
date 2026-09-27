@@ -58,7 +58,6 @@ import (
 // shared cache as bundles.
 var frameworkPaths = []string{
 	"/System/Library/Frameworks/CoreMedia.framework/CoreMedia",
-	"/usr/lib/libCoreMedia.dylib",
 }
 
 // frameworkHandle is the handle to the loaded framework.

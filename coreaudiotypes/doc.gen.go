@@ -72,7 +72,6 @@ import (
 // shared cache as bundles.
 var frameworkPaths = []string{
 	"/System/Library/Frameworks/CoreAudioTypes.framework/CoreAudioTypes",
-	"/usr/lib/libCoreAudioTypes.dylib",
 }
 
 // frameworkHandle is the handle to the loaded framework.
