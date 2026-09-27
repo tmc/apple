@@ -29,6 +29,28 @@ func ExampleCVPixelBufferCreate() {
 	// PixelBuffer created: 640x480, bytesPerRow: 2560, return code: 0
 }
 
+func ExampleTryCVPixelBufferGetWidth() {
+	var pixelBuffer corevideo.CVPixelBufferRef
+	const pixelFormatBGRA = 0x42475241
+	if ret := corevideo.CVPixelBufferCreate(0, 640, 480, pixelFormatBGRA, 0, &pixelBuffer); ret != 0 {
+		fmt.Printf("Failed to create pixel buffer: %d\n", ret)
+		return
+	}
+	defer corevideo.CVPixelBufferRelease(pixelBuffer)
+
+	// TryCVPixelBufferGetWidth returns an error instead of panicking
+	// when the symbol is missing, as on an older macOS release.
+	width, err := corevideo.TryCVPixelBufferGetWidth(pixelBuffer)
+	if err != nil {
+		fmt.Println("width unavailable:", err)
+		return
+	}
+	fmt.Println("width:", width)
+
+	// Output:
+	// width: 640
+}
+
 func ExampleCVTime() {
 	cvTime := corevideo.CVTime{
 		TimeValue: 1000,
