@@ -686,8 +686,9 @@ func QueueFromHandle(handle uintptr) Queue {
 	return Queue{queue: dispatch_queue_t(handle)}
 }
 
-// Release releases a queue the caller owns. Work already submitted to the
-// queue still runs: libdispatch keeps the queue alive until it has. The queue
+// Release releases the caller's queue reference. Calling it twice, including
+// through a copy, is invalid. Work already submitted to the queue still runs:
+// libdispatch keeps the queue alive until it has. The queue
 // must not be used after Release. A suspended or still-inactive queue must be
 // resumed or activated first; libdispatch traps when either is released.
 func (q Queue) Release() {
@@ -880,7 +881,8 @@ func (g Group) Handle() uintptr {
 	return uintptr(g.group)
 }
 
-// Release releases a group the caller owns. Every Enter must already be
+// Release releases the caller's group reference. Calling it twice, including
+// through a copy, is invalid. Every Enter must already be
 // balanced by Leave; libdispatch traps when a group with outstanding work is
 // deallocated. The group must not be used after Release.
 func (g Group) Release() {
@@ -913,7 +915,8 @@ func (s Semaphore) Handle() uintptr {
 	return uintptr(s.sema)
 }
 
-// Release releases a semaphore the caller owns. Its count must be at least
+// Release releases the caller's semaphore reference. Calling it twice, including
+// through a copy, is invalid. Its count must be at least
 // the value it was created with; libdispatch traps when a semaphore is
 // deallocated while it is in use. The semaphore must not be used after
 // Release.

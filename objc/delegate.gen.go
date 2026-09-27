@@ -8,6 +8,7 @@ import (
 	"reflect"
 	"strings"
 	"sync"
+	"sync/atomic"
 
 	purego "github.com/ebitengine/purego"
 )
@@ -35,13 +36,14 @@ type DelegateMethod struct {
 // cannot be freed, so this is what lets a program create delegates without
 // bound.
 //
-// A DelegateClass is safe for concurrent use.
+// Runtime changes to a shared class, including method addition and swizzling,
+// affect every delegate with the same method set. A DelegateClass is safe for
+// concurrent use.
 type DelegateClass struct {
 	protocol string
 	methods  []DelegateMethod
 
 	mu      sync.Mutex
-	imps    []IMP            // imps[i] implements methods[i]; 0 until first used
 	types   []string         // types[i] is the type encoding of methods[i]
 	classes map[string]Class // keyed by delegateMethodSet
 	next    int              // suffix of the last class name tried
@@ -51,10 +53,10 @@ type DelegateClass struct {
 // given methods. It does not touch the Objective-C runtime; classes are
 // registered by [DelegateClass.New] as they are needed.
 func NewDelegateClass(protocol string, methods ...DelegateMethod) *DelegateClass {
+	methods = append([]DelegateMethod(nil), methods...)
 	return &DelegateClass{
 		protocol: protocol,
 		methods:  methods,
-		imps:     make([]IMP, len(methods)),
 		types:    make([]string, len(methods)),
 		classes:  make(map[string]Class),
 	}
@@ -71,6 +73,7 @@ func (d *DelegateClass) New(config any, implemented []bool) (ID, error) {
 	if len(implemented) != len(d.methods) {
 		return 0, fmt.Errorf("delegate %s: %d implemented flags for %d methods", d.protocol, len(implemented), len(d.methods))
 	}
+	implemented = append([]bool(nil), implemented...)
 	cls, err := d.class(implemented)
 	if err != nil {
 		return 0, err
@@ -79,21 +82,46 @@ func (d *DelegateClass) New(config any, implemented []bool) (ID, error) {
 	if obj == 0 {
 		return 0, fmt.Errorf("delegate %s: %w", d.protocol, ErrInitFailed)
 	}
-	delegateConfigs.Store(obj, config)
+	methods := make(map[SEL]reflect.Value)
+	for i, method := range d.methods {
+		if implemented[i] {
+			methods[Sel(method.Selector)] = reflect.ValueOf(method.Fn)
+		}
+	}
+	delegateConfigs.Store(obj, &delegateInstance{config: config, methods: methods})
 	return obj, nil
 }
 
 // DelegateConfig returns the config passed to [DelegateClass.New] for the
 // object self, or nil if self was not created by New or has deallocated.
 func DelegateConfig(self ID) any {
-	config, _ := delegateConfigs.Load(self)
-	return config
+	instance, _ := delegateConfigs.Load(self)
+	if instance == nil {
+		return nil
+	}
+	return instance.(*delegateInstance).config
+}
+
+type delegateInstance struct {
+	config  any
+	methods map[SEL]reflect.Value
 }
 
 // delegateConfigs maps each live DelegateClass object to its config. An
 // object's dealloc deletes its entry before the memory is freed, so a later
 // object allocated at the same address never sees a stale config.
-var delegateConfigs sync.Map // ID → any
+var delegateConfigs sync.Map // ID → *delegateInstance
+var delegateCallbackCount atomic.Uint64
+
+type delegateIMPKey struct {
+	selector SEL
+	typ      reflect.Type
+}
+
+var delegateIMPs = struct {
+	sync.Mutex
+	items map[delegateIMPKey]IMP
+}{items: make(map[delegateIMPKey]IMP)}
 
 // delegateMethodSet returns the key under which the class implementing the
 // flagged methods is cached.
@@ -176,9 +204,6 @@ func (d *DelegateClass) register(implemented []bool) (Class, error) {
 // method returns the shared implementation of methods[i] and its type
 // encoding, creating the implementation on first use. d.mu is held.
 func (d *DelegateClass) method(i int, proto *Protocol) (IMP, string, error) {
-	if d.imps[i] != 0 {
-		return d.imps[i], d.types[i], nil
-	}
 	m := d.methods[i]
 	// The protocol records the encoding its compiler produced, which is
 	// more precise than one derived from Go types: it names structs and
@@ -190,12 +215,55 @@ func (d *DelegateClass) method(i int, proto *Protocol) (IMP, string, error) {
 			return 0, "", fmt.Errorf("method %s: %w", m.Selector, err)
 		}
 	}
-	imp, err := newDelegateIMP(m.Fn)
+	imp, err := sharedDelegateIMP(m.Selector, m.Fn)
 	if err != nil {
 		return 0, "", fmt.Errorf("method %s: %w", m.Selector, err)
 	}
-	d.imps[i], d.types[i] = imp, types
+	d.types[i] = types
 	return imp, types, nil
+}
+
+func sharedDelegateIMP(selector string, fn any) (IMP, error) {
+	typ := reflect.TypeOf(fn)
+	if typ == nil || typ.Kind() != reflect.Func || typ.NumIn() < 2 {
+		return 0, errors.New("implementation must be a function taking self and selector")
+	}
+	key := delegateIMPKey{selector: Sel(selector), typ: typ}
+	delegateIMPs.Lock()
+	defer delegateIMPs.Unlock()
+	if imp := delegateIMPs.items[key]; imp != 0 {
+		return imp, nil
+	}
+	dispatch := reflect.MakeFunc(typ, func(args []reflect.Value) []reflect.Value {
+		self := ID(args[0].Uint())
+		cmd := SEL(args[1].Uint())
+		Send[ID](self, Sel("retain"))
+		defer Send[struct{}](self, Sel("release"))
+		value, ok := delegateConfigs.Load(self)
+		if !ok {
+			return zeroResults(typ)
+		}
+		instance := value.(*delegateInstance)
+		method, ok := instance.methods[cmd]
+		if !ok {
+			return zeroResults(typ)
+		}
+		return method.Call(args)
+	})
+	imp, err := newDelegateIMP(dispatch.Interface())
+	if err != nil {
+		return 0, err
+	}
+	delegateIMPs.items[key] = imp
+	return imp, nil
+}
+
+func zeroResults(typ reflect.Type) []reflect.Value {
+	results := make([]reflect.Value, typ.NumOut())
+	for i := range results {
+		results[i] = reflect.Zero(typ.Out(i))
+	}
+	return results
 }
 
 func newDelegateIMP(fn any) (imp IMP, err error) {
@@ -204,7 +272,9 @@ func newDelegateIMP(fn any) (imp IMP, err error) {
 			err = fmt.Errorf("create implementation: %v", r)
 		}
 	}()
-	return NewIMP(fn), nil
+	imp = NewIMP(fn)
+	delegateCallbackCount.Add(1)
+	return imp, nil
 }
 
 // objcMethodDescription is struct objc_method_description.
@@ -289,6 +359,9 @@ func delegateMethodTypes(fn any) (string, error) {
 	case 0:
 		b.WriteByte('v')
 	case 1:
+		if typ.Out(0).Kind() == reflect.Float32 || typ.Out(0).Kind() == reflect.Float64 {
+			return "", errors.New("floating-point callback returns are not supported by purego")
+		}
 		enc, err := delegateTypeEncoding(typ.Out(0), false)
 		if err != nil {
 			return "", err

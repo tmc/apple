@@ -4,6 +4,7 @@ package objc
 
 import (
 	"fmt"
+	"reflect"
 	"sync"
 	"testing"
 
@@ -64,11 +65,12 @@ func delegateConfigCount() int {
 }
 
 func delegateIMPCount(d *DelegateClass) int {
-	d.mu.Lock()
-	defer d.mu.Unlock()
+	delegateIMPs.Lock()
+	defer delegateIMPs.Unlock()
 	count := 0
-	for _, imp := range d.imps {
-		if imp != 0 {
+	for _, method := range d.methods {
+		key := delegateIMPKey{selector: Sel(method.Selector), typ: reflect.TypeOf(method.Fn)}
+		if delegateIMPs.items[key] != 0 {
 			count++
 		}
 	}
@@ -151,6 +153,38 @@ func TestDelegateClassRoutesToOwnConfig(t *testing.T) {
 	}
 }
 
+func TestDelegateCallbackRetainsSelf(t *testing.T) {
+	entered := make(chan struct{})
+	resume := make(chan struct{})
+	d := NewDelegateClass("GoTestCallbackRetain", DelegateMethod{
+		Selector: "block:",
+		Fn: func(ID, SEL, ID) {
+			close(entered)
+			<-resume
+		},
+	})
+	obj, err := d.New(&testDelegateConfig{}, []bool{true})
+	if err != nil {
+		t.Fatal(err)
+	}
+	finished := make(chan struct{})
+	go func() {
+		Send[struct{}](obj, Sel("block:"), ID(0))
+		close(finished)
+	}()
+	<-entered
+	release(obj)
+	config := DelegateConfig(obj)
+	close(resume)
+	<-finished
+	if config == nil {
+		t.Fatal("config was dropped while callback was running")
+	}
+	if DelegateConfig(obj) != nil {
+		t.Error("config was retained after callback returned and object deallocated")
+	}
+}
+
 func TestDelegateClassMethodSets(t *testing.T) {
 	d := newTestDelegateClass("GoTestMethodSets")
 	valueOnly, err := d.New(&testDelegateConfig{}, []bool{true, false})
@@ -189,6 +223,44 @@ func TestDelegateClassMethodSets(t *testing.T) {
 	}
 }
 
+func TestDelegateIMPCountAcrossProtocolsAndMethodSets(t *testing.T) {
+	if err := ensureDelegateRuntime(); err != nil {
+		t.Fatal(err)
+	}
+	before := delegateCallbackCount.Load()
+	const protocols = 20
+	for i := range protocols {
+		d := NewDelegateClass(fmt.Sprintf("GoTestSharedIMP%d", i),
+			DelegateMethod{Selector: "sharedValue:", Fn: func(_ ID, _ SEL, _ int) int { return i }},
+			DelegateMethod{Selector: "sharedNotify:", Fn: func(ID, SEL, ID) {}},
+		)
+		flags := []bool{true, i%2 == 0}
+		obj, err := d.New(&testDelegateConfig{}, flags)
+		if err != nil {
+			t.Fatalf("protocol %d: %v", i, err)
+		}
+		if got := Send[int](obj, Sel("sharedValue:"), 0); got != i {
+			t.Fatalf("protocol %d routed to %d", i, got)
+		}
+		release(obj)
+	}
+	got := delegateCallbackCount.Load()
+	if got != before+2 {
+		t.Fatalf("purego callback count = %d, want %d (two distinct selector/signature pairs)", got, before+2)
+	}
+}
+
+func TestNewDelegateClassCopiesMethods(t *testing.T) {
+	methods := []DelegateMethod{
+		{Selector: "first:", Fn: func(ID, SEL, ID) {}},
+	}
+	d := NewDelegateClass("GoTestMethodCopy", methods...)
+	methods[0].Selector = "changed:"
+	if got := d.methods[0].Selector; got != "first:" {
+		t.Fatalf("stored selector = %q, want first:", got)
+	}
+}
+
 func TestDelegateClassDeallocDropsConfig(t *testing.T) {
 	d := newTestDelegateClass("GoTestDealloc")
 	before := delegateConfigCount()
@@ -217,6 +289,46 @@ func TestDelegateClassDeallocDropsConfig(t *testing.T) {
 	if got := Send[uint](objects, Sel("count")); got != 0 {
 		t.Errorf("live objects after release = %d, want 0", got)
 	}
+}
+
+func TestDelegateClassKVODealloc(t *testing.T) {
+	observed := NewDelegateClass("GoTestKVOObserved",
+		DelegateMethod{Selector: "description", Fn: func(ID, SEL) ID {
+			return Send[ID](ID(GetClass("NSString")), Sel("stringWithUTF8String:"), "observed")
+		}},
+	)
+	target, err := observed.New(&testDelegateConfig{}, []bool{true})
+	if err != nil {
+		t.Fatal(err)
+	}
+	called := false
+	observerClass := NewDelegateClass("GoTestKVOObserver",
+		DelegateMethod{Selector: "observeValueForKeyPath:ofObject:change:context:", Fn: func(ID, SEL, ID, ID, ID, uintptr) {
+			called = true
+		}},
+	)
+	observer, err := observerClass.New(nil, []bool{true})
+	if err != nil {
+		release(target)
+		t.Fatal(err)
+	}
+	key := Send[ID](ID(GetClass("NSString")), Sel("stringWithUTF8String:"), "description")
+	Send[struct{}](target, Sel("addObserver:forKeyPath:options:context:"), observer, key, uintptr(0), uintptr(0))
+	Send[struct{}](target, Sel("willChangeValueForKey:"), key)
+	Send[struct{}](target, Sel("didChangeValueForKey:"), key)
+	if !called {
+		release(target)
+		release(observer)
+		t.Fatal("KVO did not dispatch to observer")
+	}
+	if DelegateConfig(target) == nil {
+		t.Fatal("target lost config before deallocation")
+	}
+	release(target)
+	if DelegateConfig(target) != nil {
+		t.Error("KVO-observed target kept config after deallocation")
+	}
+	release(observer)
 }
 
 func TestDelegateClassConcurrentNew(t *testing.T) {
@@ -323,5 +435,16 @@ func TestDelegateMethodTypes(t *testing.T) {
 				t.Errorf("types = %q, want %q", got, tt.want)
 			}
 		})
+	}
+}
+
+func TestDelegateMethodTypesRejectFloatReturns(t *testing.T) {
+	for _, fn := range []any{
+		func(ID, SEL) float32 { return 0 },
+		func(ID, SEL) float64 { return 0 },
+	} {
+		if _, err := delegateMethodTypes(fn); err == nil || err.Error() != "floating-point callback returns are not supported by purego" {
+			t.Errorf("delegateMethodTypes(%T) error = %v, want floating-point callback return error", fn, err)
+		}
 	}
 }
