@@ -77,6 +77,18 @@ type AVAudioSequencerInfoDictionaryKey = string
 // See: https://developer.apple.com/documentation/AVFAudio/AVAudioSequencerUserCallback
 type AVAudioSequencerUserCallback = func(track AVMusicTrack, userData foundation.NSData, timeStamp float64)
 
+type AVAudioSessionCategory = string
+
+type AVAudioSessionLocation = string
+
+type AVAudioSessionMode = string
+
+type AVAudioSessionOrientation = string
+
+type AVAudioSessionPolarPattern = string
+
+type AVAudioSessionPort = string
+
 // AVAudioSinkNodeReceiverBlock is a block that receives audio data from an audio sink node.
 //
 // See: https://developer.apple.com/documentation/AVFAudio/AVAudioSinkNodeReceiverBlock

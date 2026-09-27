@@ -205,68 +205,24 @@ var (
 	AVAudioSessionUserIntentToUnmuteOutputNotification foundation.NSNotification
 )
 
+var ()
+
 var (
-	// See: https://developer.apple.com/documentation/avfaudio/avaudiosession/category-swift.struct/ambient
-	AVAudioSessionCategoryAmbient objc.ID
-	// See: https://developer.apple.com/documentation/avfaudio/avaudiosession/category-swift.struct/audioprocessing
-	AVAudioSessionCategoryAudioProcessing objc.ID
-	// See: https://developer.apple.com/documentation/avfaudio/avaudiosession/category-swift.struct/multiroute
-	AVAudioSessionCategoryMultiRoute objc.ID
 	// See: https://developer.apple.com/documentation/avfaudio/avaudiosession/category-swift.struct/playandrecord
 	AVAudioSessionCategoryPlayAndRecord objc.ID
 	// See: https://developer.apple.com/documentation/avfaudio/avaudiosession/category-swift.struct/playback
 	AVAudioSessionCategoryPlayback objc.ID
 	// See: https://developer.apple.com/documentation/avfaudio/avaudiosession/category-swift.struct/record
 	AVAudioSessionCategoryRecord objc.ID
-	// See: https://developer.apple.com/documentation/avfaudio/avaudiosession/category-swift.struct/soloambient
-	AVAudioSessionCategorySoloAmbient objc.ID
-	// AVAudioSessionLocationLower is a value that indicates that the data source is located near the bottom end of the device.
-	//
-	// See: https://developer.apple.com/documentation/AVFAudio/AVAudioSession/Location/lower
-	AVAudioSessionLocationLower objc.ID
-	// AVAudioSessionLocationUpper is a value that indicates that the data source is located near the top end of the device.
-	//
-	// See: https://developer.apple.com/documentation/AVFAudio/AVAudioSession/Location/upper
-	AVAudioSessionLocationUpper objc.ID
-	// AVAudioSessionOrientationBack is a data source that points outward from the back of the device, away from the user.
-	//
-	// See: https://developer.apple.com/documentation/AVFAudio/AVAudioSession/Orientation/back
-	AVAudioSessionOrientationBack objc.ID
-	// AVAudioSessionOrientationBottom is a data source that points downward.
-	//
-	// See: https://developer.apple.com/documentation/AVFAudio/AVAudioSession/Orientation/bottom
-	AVAudioSessionOrientationBottom objc.ID
-	// AVAudioSessionOrientationFront is a data source that points outward from the front of the device, toward the user.
-	//
-	// See: https://developer.apple.com/documentation/AVFAudio/AVAudioSession/Orientation/front
-	AVAudioSessionOrientationFront objc.ID
-	// AVAudioSessionOrientationLeft is a data source that points outward to the left of the device, away from the user.
-	//
-	// See: https://developer.apple.com/documentation/AVFAudio/AVAudioSession/Orientation/left
-	AVAudioSessionOrientationLeft objc.ID
-	// AVAudioSessionOrientationRight is a data source that points outward to the right of the device, away from the user.
-	//
-	// See: https://developer.apple.com/documentation/AVFAudio/AVAudioSession/Orientation/right
-	AVAudioSessionOrientationRight objc.ID
-	// AVAudioSessionOrientationTop is a data source that points upward.
-	//
-	// See: https://developer.apple.com/documentation/AVFAudio/AVAudioSession/Orientation/top
-	AVAudioSessionOrientationTop objc.ID
-	// AVAudioSessionPolarPatternCardioid is a data source that’s most sensitive to sound from the direction of the data source and is nearly insensitive to sound from the opposite direction.
-	//
-	// See: https://developer.apple.com/documentation/AVFAudio/AVAudioSession/PolarPattern/cardioid
-	AVAudioSessionPolarPatternCardioid objc.ID
-	// AVAudioSessionPolarPatternOmnidirectional is a data source that’s equally sensitive to sound from any direction.
-	//
-	// See: https://developer.apple.com/documentation/AVFAudio/AVAudioSession/PolarPattern/omnidirectional
-	AVAudioSessionPolarPatternOmnidirectional objc.ID
-	// See: https://developer.apple.com/documentation/avfaudio/avaudiosession/polarpattern/stereo
-	AVAudioSessionPolarPatternStereo objc.ID
-	// AVAudioSessionPolarPatternSubcardioid is a data source that’s most sensitive to sound from the direction of the data source and is less sensitive to sound from the opposite direction.
-	//
-	// See: https://developer.apple.com/documentation/AVFAudio/AVAudioSession/PolarPattern/subcardioid
-	AVAudioSessionPolarPatternSubcardioid objc.ID
 )
+
+var ()
+
+var ()
+
+var ()
+
+var ()
 
 var ()
 
@@ -602,15 +558,33 @@ func init() {
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "AVAudioSessionCategoryAmbient"); err == nil && ptr != 0 {
-		AVAudioSessionCategoryAmbient = objc.ValueAt[objc.ID](ptr)
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				AVAudioSessionCategorys.Ambient = AVAudioSessionCategory(objc.GoString(cstr))
+			}
+		}
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "AVAudioSessionCategoryAudioProcessing"); err == nil && ptr != 0 {
-		AVAudioSessionCategoryAudioProcessing = objc.ValueAt[objc.ID](ptr)
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				AVAudioSessionCategorys.AudioProcessing = AVAudioSessionCategory(objc.GoString(cstr))
+			}
+		}
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "AVAudioSessionCategoryMultiRoute"); err == nil && ptr != 0 {
-		AVAudioSessionCategoryMultiRoute = objc.ValueAt[objc.ID](ptr)
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				AVAudioSessionCategorys.MultiRoute = AVAudioSessionCategory(objc.GoString(cstr))
+			}
+		}
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "AVAudioSessionCategoryPlayAndRecord"); err == nil && ptr != 0 {
@@ -626,7 +600,13 @@ func init() {
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "AVAudioSessionCategorySoloAmbient"); err == nil && ptr != 0 {
-		AVAudioSessionCategorySoloAmbient = objc.ValueAt[objc.ID](ptr)
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				AVAudioSessionCategorys.SoloAmbient = AVAudioSessionCategory(objc.GoString(cstr))
+			}
+		}
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "AVAudioSessionInterruptionNotification"); err == nil && ptr != 0 {
@@ -634,11 +614,23 @@ func init() {
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "AVAudioSessionLocationLower"); err == nil && ptr != 0 {
-		AVAudioSessionLocationLower = objc.ValueAt[objc.ID](ptr)
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				AVAudioSessionLocations.Lower = AVAudioSessionLocation(objc.GoString(cstr))
+			}
+		}
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "AVAudioSessionLocationUpper"); err == nil && ptr != 0 {
-		AVAudioSessionLocationUpper = objc.ValueAt[objc.ID](ptr)
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				AVAudioSessionLocations.Upper = AVAudioSessionLocation(objc.GoString(cstr))
+			}
+		}
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "AVAudioSessionMediaServicesWereLostNotification"); err == nil && ptr != 0 {
@@ -654,47 +646,113 @@ func init() {
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "AVAudioSessionModeDefault"); err == nil && ptr != 0 {
-		uints.Default = objc.ValueAt[uint](ptr)
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				AVAudioSessionModes.Default = AVAudioSessionMode(objc.GoString(cstr))
+			}
+		}
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "AVAudioSessionModeDualRoute"); err == nil && ptr != 0 {
-		uints.DualRoute = objc.ValueAt[uint](ptr)
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				AVAudioSessionModes.DualRoute = AVAudioSessionMode(objc.GoString(cstr))
+			}
+		}
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "AVAudioSessionModeGameChat"); err == nil && ptr != 0 {
-		uints.GameChat = objc.ValueAt[uint](ptr)
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				AVAudioSessionModes.GameChat = AVAudioSessionMode(objc.GoString(cstr))
+			}
+		}
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "AVAudioSessionModeMeasurement"); err == nil && ptr != 0 {
-		uints.Measurement = objc.ValueAt[uint](ptr)
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				AVAudioSessionModes.Measurement = AVAudioSessionMode(objc.GoString(cstr))
+			}
+		}
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "AVAudioSessionModeMoviePlayback"); err == nil && ptr != 0 {
-		uints.MoviePlayback = objc.ValueAt[uint](ptr)
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				AVAudioSessionModes.MoviePlayback = AVAudioSessionMode(objc.GoString(cstr))
+			}
+		}
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "AVAudioSessionModeShortFormVideo"); err == nil && ptr != 0 {
-		uints.ShortFormVideo = objc.ValueAt[uint](ptr)
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				AVAudioSessionModes.ShortFormVideo = AVAudioSessionMode(objc.GoString(cstr))
+			}
+		}
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "AVAudioSessionModeSpokenAudio"); err == nil && ptr != 0 {
-		uints.SpokenAudio = objc.ValueAt[uint](ptr)
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				AVAudioSessionModes.SpokenAudio = AVAudioSessionMode(objc.GoString(cstr))
+			}
+		}
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "AVAudioSessionModeVideoChat"); err == nil && ptr != 0 {
-		uints.VideoChat = objc.ValueAt[uint](ptr)
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				AVAudioSessionModes.VideoChat = AVAudioSessionMode(objc.GoString(cstr))
+			}
+		}
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "AVAudioSessionModeVideoRecording"); err == nil && ptr != 0 {
-		uints.VideoRecording = objc.ValueAt[uint](ptr)
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				AVAudioSessionModes.VideoRecording = AVAudioSessionMode(objc.GoString(cstr))
+			}
+		}
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "AVAudioSessionModeVoiceChat"); err == nil && ptr != 0 {
-		uints.VoiceChat = objc.ValueAt[uint](ptr)
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				AVAudioSessionModes.VoiceChat = AVAudioSessionMode(objc.GoString(cstr))
+			}
+		}
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "AVAudioSessionModeVoicePrompt"); err == nil && ptr != 0 {
-		uints.VoicePrompt = objc.ValueAt[uint](ptr)
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				AVAudioSessionModes.VoicePrompt = AVAudioSessionMode(objc.GoString(cstr))
+			}
+		}
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "AVAudioSessionMuteStateKey"); err == nil && ptr != 0 {
@@ -708,27 +766,63 @@ func init() {
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "AVAudioSessionOrientationBack"); err == nil && ptr != 0 {
-		AVAudioSessionOrientationBack = objc.ValueAt[objc.ID](ptr)
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				AVAudioSessionOrientations.Back = AVAudioSessionOrientation(objc.GoString(cstr))
+			}
+		}
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "AVAudioSessionOrientationBottom"); err == nil && ptr != 0 {
-		AVAudioSessionOrientationBottom = objc.ValueAt[objc.ID](ptr)
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				AVAudioSessionOrientations.Bottom = AVAudioSessionOrientation(objc.GoString(cstr))
+			}
+		}
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "AVAudioSessionOrientationFront"); err == nil && ptr != 0 {
-		AVAudioSessionOrientationFront = objc.ValueAt[objc.ID](ptr)
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				AVAudioSessionOrientations.Front = AVAudioSessionOrientation(objc.GoString(cstr))
+			}
+		}
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "AVAudioSessionOrientationLeft"); err == nil && ptr != 0 {
-		AVAudioSessionOrientationLeft = objc.ValueAt[objc.ID](ptr)
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				AVAudioSessionOrientations.Left = AVAudioSessionOrientation(objc.GoString(cstr))
+			}
+		}
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "AVAudioSessionOrientationRight"); err == nil && ptr != 0 {
-		AVAudioSessionOrientationRight = objc.ValueAt[objc.ID](ptr)
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				AVAudioSessionOrientations.Right = AVAudioSessionOrientation(objc.GoString(cstr))
+			}
+		}
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "AVAudioSessionOrientationTop"); err == nil && ptr != 0 {
-		AVAudioSessionOrientationTop = objc.ValueAt[objc.ID](ptr)
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				AVAudioSessionOrientations.Top = AVAudioSessionOrientation(objc.GoString(cstr))
+			}
+		}
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "AVAudioSessionOutputMuteStateChangeNotification"); err == nil && ptr != 0 {
@@ -736,19 +830,253 @@ func init() {
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "AVAudioSessionPolarPatternCardioid"); err == nil && ptr != 0 {
-		AVAudioSessionPolarPatternCardioid = objc.ValueAt[objc.ID](ptr)
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				AVAudioSessionPolarPatterns.Cardioid = AVAudioSessionPolarPattern(objc.GoString(cstr))
+			}
+		}
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "AVAudioSessionPolarPatternOmnidirectional"); err == nil && ptr != 0 {
-		AVAudioSessionPolarPatternOmnidirectional = objc.ValueAt[objc.ID](ptr)
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				AVAudioSessionPolarPatterns.Omnidirectional = AVAudioSessionPolarPattern(objc.GoString(cstr))
+			}
+		}
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "AVAudioSessionPolarPatternStereo"); err == nil && ptr != 0 {
-		AVAudioSessionPolarPatternStereo = objc.ValueAt[objc.ID](ptr)
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				AVAudioSessionPolarPatterns.Stereo = AVAudioSessionPolarPattern(objc.GoString(cstr))
+			}
+		}
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "AVAudioSessionPolarPatternSubcardioid"); err == nil && ptr != 0 {
-		AVAudioSessionPolarPatternSubcardioid = objc.ValueAt[objc.ID](ptr)
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				AVAudioSessionPolarPatterns.Subcardioid = AVAudioSessionPolarPattern(objc.GoString(cstr))
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "AVAudioSessionPortAVB"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				AVAudioSessionPorts.AVB = AVAudioSessionPort(objc.GoString(cstr))
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "AVAudioSessionPortAirPlay"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				AVAudioSessionPorts.AirPlay = AVAudioSessionPort(objc.GoString(cstr))
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "AVAudioSessionPortBluetoothA2DP"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				AVAudioSessionPorts.BluetoothA2DP = AVAudioSessionPort(objc.GoString(cstr))
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "AVAudioSessionPortBluetoothHFP"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				AVAudioSessionPorts.BluetoothHFP = AVAudioSessionPort(objc.GoString(cstr))
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "AVAudioSessionPortBluetoothLE"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				AVAudioSessionPorts.BluetoothLE = AVAudioSessionPort(objc.GoString(cstr))
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "AVAudioSessionPortBuiltInMic"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				AVAudioSessionPorts.BuiltInMic = AVAudioSessionPort(objc.GoString(cstr))
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "AVAudioSessionPortBuiltInReceiver"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				AVAudioSessionPorts.BuiltInReceiver = AVAudioSessionPort(objc.GoString(cstr))
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "AVAudioSessionPortBuiltInSpeaker"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				AVAudioSessionPorts.BuiltInSpeaker = AVAudioSessionPort(objc.GoString(cstr))
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "AVAudioSessionPortCarAudio"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				AVAudioSessionPorts.CarAudio = AVAudioSessionPort(objc.GoString(cstr))
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "AVAudioSessionPortContinuityMicrophone"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				AVAudioSessionPorts.ContinuityMicrophone = AVAudioSessionPort(objc.GoString(cstr))
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "AVAudioSessionPortDisplayPort"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				AVAudioSessionPorts.DisplayPort = AVAudioSessionPort(objc.GoString(cstr))
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "AVAudioSessionPortFireWire"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				AVAudioSessionPorts.FireWire = AVAudioSessionPort(objc.GoString(cstr))
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "AVAudioSessionPortHDMI"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				AVAudioSessionPorts.HDMI = AVAudioSessionPort(objc.GoString(cstr))
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "AVAudioSessionPortHeadphones"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				AVAudioSessionPorts.Headphones = AVAudioSessionPort(objc.GoString(cstr))
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "AVAudioSessionPortHeadsetMic"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				AVAudioSessionPorts.HeadsetMic = AVAudioSessionPort(objc.GoString(cstr))
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "AVAudioSessionPortLineIn"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				AVAudioSessionPorts.LineIn = AVAudioSessionPort(objc.GoString(cstr))
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "AVAudioSessionPortLineOut"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				AVAudioSessionPorts.LineOut = AVAudioSessionPort(objc.GoString(cstr))
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "AVAudioSessionPortPCI"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				AVAudioSessionPorts.PCI = AVAudioSessionPort(objc.GoString(cstr))
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "AVAudioSessionPortThunderbolt"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				AVAudioSessionPorts.Thunderbolt = AVAudioSessionPort(objc.GoString(cstr))
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "AVAudioSessionPortUSBAudio"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				AVAudioSessionPorts.USBAudio = AVAudioSessionPort(objc.GoString(cstr))
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "AVAudioSessionPortVirtual"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				AVAudioSessionPorts.Virtual = AVAudioSessionPort(objc.GoString(cstr))
+			}
+		}
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "AVAudioSessionRenderingCapabilitiesChangeNotification"); err == nil && ptr != 0 {
@@ -1221,28 +1549,122 @@ var AVAudioSequencerInfoDictionaryKeys struct {
 	Year AVAudioSequencerInfoDictionaryKey
 }
 
-// uints provides typed accessors for [uint] constants.
-var uints struct {
+// AVAudioSessionCategorys provides typed accessors for [AVAudioSessionCategory] constants.
+var AVAudioSessionCategorys struct {
+	// Ambient: The category for an app in which sound playback is nonprimary — that is, your app also works with the sound turned off.
+	Ambient AVAudioSessionCategory
+	// AudioProcessing: The category for using an audio hardware codec or signal processor while not playing or recording audio.
+	AudioProcessing AVAudioSessionCategory
+	// MultiRoute: The category for routing distinct streams of audio data to different output devices at the same time.
+	MultiRoute AVAudioSessionCategory
+	// SoloAmbient: The default audio session category.
+	SoloAmbient AVAudioSessionCategory
+}
+
+// AVAudioSessionLocations provides typed accessors for [AVAudioSessionLocation] constants.
+var AVAudioSessionLocations struct {
+	// Lower: A value that indicates that the data source is located near the bottom end of the device.
+	Lower AVAudioSessionLocation
+	// Upper: A value that indicates that the data source is located near the top end of the device.
+	Upper AVAudioSessionLocation
+}
+
+// AVAudioSessionModes provides typed accessors for [AVAudioSessionMode] constants.
+var AVAudioSessionModes struct {
 	// Default: The default audio session mode.
-	Default uint
+	Default AVAudioSessionMode
 	// DualRoute: A mode that provides simultaneous use of the built-in microphone/speaker and a secondary audio device that supports input and output.
-	DualRoute uint
+	DualRoute AVAudioSessionMode
 	// GameChat: A mode that the GameKit framework sets on behalf of an application that uses GameKit’s voice chat service.
-	GameChat uint
+	GameChat AVAudioSessionMode
 	// Measurement: A mode that indicates that your app is performing measurement of audio input or output.
-	Measurement uint
+	Measurement AVAudioSessionMode
 	// MoviePlayback: A mode that indicates that your app is playing back movie content.
-	MoviePlayback uint
+	MoviePlayback AVAudioSessionMode
 	// ShortFormVideo: Appropriate for applications playing short-form video content.
-	ShortFormVideo uint
+	ShortFormVideo AVAudioSessionMode
 	// SpokenAudio: A mode used for continuous spoken audio to pause the audio when another app plays a short audio prompt.
-	SpokenAudio uint
+	SpokenAudio AVAudioSessionMode
 	// VideoChat: A mode that indicates that your app is engaging in online video conferencing.
-	VideoChat uint
+	VideoChat AVAudioSessionMode
 	// VideoRecording: A mode that indicates that your app is recording a movie.
-	VideoRecording uint
+	VideoRecording AVAudioSessionMode
 	// VoiceChat: A mode that indicates that your app is performing two-way voice communication, such as using Voice over Internet Protocol (VoIP).
-	VoiceChat uint
+	VoiceChat AVAudioSessionMode
 	// VoicePrompt: A mode that indicates that your app plays audio using text-to-speech.
-	VoicePrompt uint
+	VoicePrompt AVAudioSessionMode
+}
+
+// AVAudioSessionOrientations provides typed accessors for [AVAudioSessionOrientation] constants.
+var AVAudioSessionOrientations struct {
+	// Back: A data source that points outward from the back of the device, away from the user.
+	Back AVAudioSessionOrientation
+	// Bottom: A data source that points downward.
+	Bottom AVAudioSessionOrientation
+	// Front: A data source that points outward from the front of the device, toward the user.
+	Front AVAudioSessionOrientation
+	// Left: A data source that points outward to the left of the device, away from the user.
+	Left AVAudioSessionOrientation
+	// Right: A data source that points outward to the right of the device, away from the user.
+	Right AVAudioSessionOrientation
+	// Top: A data source that points upward.
+	Top AVAudioSessionOrientation
+}
+
+// AVAudioSessionPolarPatterns provides typed accessors for [AVAudioSessionPolarPattern] constants.
+var AVAudioSessionPolarPatterns struct {
+	// Cardioid: A data source that’s most sensitive to sound from the direction of the data source and is nearly insensitive to sound from the opposite direction.
+	Cardioid AVAudioSessionPolarPattern
+	// Omnidirectional: A data source that’s equally sensitive to sound from any direction.
+	Omnidirectional AVAudioSessionPolarPattern
+	// Stereo: A polar pattern that captures a stereo image of an audio source.
+	Stereo AVAudioSessionPolarPattern
+	// Subcardioid: A data source that’s most sensitive to sound from the direction of the data source and is less sensitive to sound from the opposite direction.
+	Subcardioid AVAudioSessionPolarPattern
+}
+
+// AVAudioSessionPorts provides typed accessors for [AVAudioSessionPort] constants.
+var AVAudioSessionPorts struct {
+	// AVB: An I/O connection to an Audio Video Bridging (AVB) device.
+	AVB AVAudioSessionPort
+	// AirPlay: An output to an AirPlay device.
+	AirPlay AVAudioSessionPort
+	// BluetoothA2DP: An output to a Bluetooth A2DP device.
+	BluetoothA2DP AVAudioSessionPort
+	// BluetoothHFP: An I/O connection to a Bluetooth Hands-Free Profile device.
+	BluetoothHFP AVAudioSessionPort
+	// BluetoothLE: An output to a Bluetooth Low Energy (LE) device.
+	BluetoothLE AVAudioSessionPort
+	// BuiltInMic: An input from a device’s built-in microphone.
+	BuiltInMic AVAudioSessionPort
+	// BuiltInReceiver: An output to the speaker you hold to your ear when you’re on a phone call.
+	BuiltInReceiver AVAudioSessionPort
+	// BuiltInSpeaker: An output to the device’s built-in speaker.
+	BuiltInSpeaker AVAudioSessionPort
+	// CarAudio: An I/O connection through Car Audio.
+	CarAudio AVAudioSessionPort
+	// ContinuityMicrophone: An input from a Continuity Microphone on Apple TV.
+	ContinuityMicrophone AVAudioSessionPort
+	// DisplayPort: An I/O connection to a DisplayPort device.
+	DisplayPort AVAudioSessionPort
+	// FireWire: An I/O connection to a FireWire device.
+	FireWire AVAudioSessionPort
+	// HDMI: An output to a High-Definition Multimedia Interface (HDMI) device.
+	HDMI AVAudioSessionPort
+	// Headphones: An output to wired headphones.
+	Headphones AVAudioSessionPort
+	// HeadsetMic: An input from a wired headset’s built-in microphone.
+	HeadsetMic AVAudioSessionPort
+	// LineIn: A line-level input from the dock connector.
+	LineIn AVAudioSessionPort
+	// LineOut: A line-level output to the dock connector.
+	LineOut AVAudioSessionPort
+	// PCI: An I/O connection to a Peripheral Component Interconnect (PCI) device.
+	PCI AVAudioSessionPort
+	// Thunderbolt: An I/O connection to a Thunderbolt device.
+	Thunderbolt AVAudioSessionPort
+	// USBAudio: An I/O connection to a Universal Serial Bus (USB) device.
+	USBAudio AVAudioSessionPort
+	// Virtual: An I/O connection that doesn’t correspond to physical audio hardware.
+	Virtual AVAudioSessionPort
 }
