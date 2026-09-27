@@ -514,8 +514,10 @@ const (
 
 // Queue wraps a dispatch queue with Go-friendly methods.
 //
-// Dispatch queues created by this package are never released. Create them
-// once and reuse them.
+// The caller owns a queue returned by QueueCreate, QueueCreateConcurrent,
+// QueueCreateWithAttr or QueueCreateWithTarget and releases it with
+// [Queue.Release]. The queues returned by GetGlobalQueue and MainQueue, and a
+// queue wrapped by QueueFromHandle, are not owned and must not be released.
 type Queue struct {
 	queue dispatch_queue_t
 }
@@ -537,16 +539,18 @@ func (q Queue) GetID() objc.ID {
 
 // Group wraps a dispatch group for coordinating multiple async operations.
 //
-// Dispatch groups created by this package are never released. Create them
-// once and reuse them.
+// The caller owns a group returned by GroupCreate and releases it with
+// [Group.Release]. A group wrapped by GroupFromHandle is not owned and must
+// not be released.
 type Group struct {
 	group dispatch_group_t
 }
 
 // Semaphore wraps a dispatch semaphore for resource counting.
 //
-// Dispatch semaphores created by this package are never released. Create them
-// once and reuse them.
+// The caller owns a semaphore returned by SemaphoreCreate and releases it with
+// [Semaphore.Release]. A semaphore wrapped by SemaphoreFromHandle is not owned
+// and must not be released.
 type Semaphore struct {
 	sema dispatch_semaphore_t
 }
@@ -676,10 +680,20 @@ func (q Queue) QOSClass() (QOS, int) {
 	return QOS(qos), int(relativePriority)
 }
 
-// QueueFromHandle wraps a borrowed queue handle. The caller retains ownership;
-// the wrapper never releases it.
+// QueueFromHandle wraps a borrowed queue handle. The caller retains ownership,
+// so the result must not be released.
 func QueueFromHandle(handle uintptr) Queue {
 	return Queue{queue: dispatch_queue_t(handle)}
+}
+
+// Release releases a queue the caller owns. Work already submitted to the
+// queue still runs: libdispatch keeps the queue alive until it has. The queue
+// must not be used after Release. A suspended or still-inactive queue must be
+// resumed or activated first; libdispatch traps when either is released.
+func (q Queue) Release() {
+	if q.queue != 0 {
+		_dispatch_release(uintptr(q.queue))
+	}
 }
 
 // SetTargetQueue changes the queue's target queue.
@@ -866,6 +880,15 @@ func (g Group) Handle() uintptr {
 	return uintptr(g.group)
 }
 
+// Release releases a group the caller owns. Every Enter must already be
+// balanced by Leave; libdispatch traps when a group with outstanding work is
+// deallocated. The group must not be used after Release.
+func (g Group) Release() {
+	if g.group != 0 {
+		_dispatch_release(uintptr(g.group))
+	}
+}
+
 // SemaphoreCreate creates a counting semaphore with the given initial value.
 // Use value=0 for signaling, value>0 for resource counting.
 func SemaphoreCreate(value int) Semaphore {
@@ -890,14 +913,24 @@ func (s Semaphore) Handle() uintptr {
 	return uintptr(s.sema)
 }
 
+// Release releases a semaphore the caller owns. Its count must be at least
+// the value it was created with; libdispatch traps when a semaphore is
+// deallocated while it is in use. The semaphore must not be used after
+// Release.
+func (s Semaphore) Release() {
+	if s.sema != 0 {
+		_dispatch_release(uintptr(s.sema))
+	}
+}
+
 // SemaphoreFromHandle wraps a borrowed semaphore handle. The caller retains
-// ownership; the wrapper never releases it.
+// ownership, so the result must not be released.
 func SemaphoreFromHandle(handle uintptr) Semaphore {
 	return Semaphore{sema: dispatch_semaphore_t(handle)}
 }
 
-// GroupFromHandle wraps a borrowed group handle. The caller retains ownership;
-// the wrapper never releases it.
+// GroupFromHandle wraps a borrowed group handle. The caller retains ownership,
+// so the result must not be released.
 func GroupFromHandle(handle uintptr) Group {
 	return Group{group: dispatch_group_t(handle)}
 }
