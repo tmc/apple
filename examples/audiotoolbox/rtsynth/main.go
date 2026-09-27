@@ -214,7 +214,7 @@ func main() {
 	}{
 		sampleRate:       sampleRate,
 		formatID:         lpcm,
-		formatFlags:      uint32(coreaudiotypes.KAudioFormatFlagIsFloatValue) | uint32(coreaudiotypes.KAudioFormatFlagIsPacked),
+		formatFlags:      uint32(coreaudiotypes.KAudioFormatFlagIsFloat) | uint32(coreaudiotypes.KAudioFormatFlagIsPacked),
 		bytesPerPacket:   4 * channels,
 		framesPerPacket:  1,
 		bytesPerFrame:    4 * channels,

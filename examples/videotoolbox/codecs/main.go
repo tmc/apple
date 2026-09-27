@@ -92,7 +92,7 @@ func listEncoders() error {
 func reportHardwareDecode() {
 	codecs := []struct {
 		name string
-		typ  coremedia.KCMVideoCodecType
+		typ  coremedia.CMVideoCodecType
 	}{
 		{"H.264", coremedia.KCMVideoCodecType_H264},
 		{"HEVC", coremedia.KCMVideoCodecType_HEVC},
