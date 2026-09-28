@@ -9,7 +9,7 @@ import (
 // IOUSBHostCompletionHandler is the completion handler for asynchronous control, bulk, and interrupt transfers.
 //
 // See: https://developer.apple.com/documentation/IOUSBHost/IOUSBHostCompletionHandler
-type IOUSBHostCompletionHandler = func(status int32, bytesTransferred uint32)
+type IOUSBHostCompletionHandler = func(status int32, bytesTransferred uint64)
 
 // See: https://developer.apple.com/documentation/IOUSBHost/IOUSBHostControllerInterfaceCommandHandler
 type IOUSBHostControllerInterfaceCommandHandler = func(IOUSBHostControllerInterface, IOUSBHostCIMessage)

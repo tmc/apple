@@ -81,10 +81,60 @@ func registerSymbol(dst *uintptr, errDst *error, handle uintptr, name, introduce
 	*errDst = nil
 }
 
-var _nSAllHashTableObjects func(table *NSHashTable) NSArray
+// SymbolAddress returns the address of name in Foundation, whether or not
+// this package generated a binding for it.
+//
+// What is generated is bounded by what is documented, and for a private
+// framework that is whatever a manifest happened to enumerate. The dylib
+// usually exports far more. Without this, a symbol nobody wrote down is
+// unreachable from a package that has already loaded the image holding it, and
+// the generated surface becomes a ceiling instead of a floor.
+//
+// The lookup is scoped to this framework's handle, not RTLD_DEFAULT, so a
+// symbol some other loaded image exports is not reported as this one's.
+func SymbolAddress(name string) (uintptr, error) {
+	if frameworkHandle == 0 {
+		return 0, fmt.Errorf("Foundation: symbol %s unavailable because the framework could not be loaded", name)
+	}
+	sym, err := purego.Dlsym(frameworkHandle, name)
+	if err != nil || sym == 0 {
+		return 0, missingSymbolError(name, "", err)
+	}
+	return sym, nil
+}
+
+// BindFunc binds the Foundation symbol name into fptr, which must be a
+// pointer to a func variable.
+//
+// The caller supplies the signature, and nothing checks it. A dylib records no
+// argument count or types for a C symbol, so a wrong signature here is not a
+// type error: it is the wrong number of machine words moved on a live stack,
+// and the failure surfaces somewhere else entirely. Prefer a generated binding,
+// whose signature carries recorded evidence, and reach for this only for a
+// symbol that has none.
+// purego.RegisterFunc panics on a signature it cannot lower; that is recovered
+// and returned, because an escape hatch that takes down the process on a
+// mistyped experiment is not one anybody can experiment with.
+func BindFunc(fptr any, name string) (err error) {
+	sym, err := SymbolAddress(name)
+	if err != nil {
+		return err
+	}
+	defer func() {
+		if r := recover(); r != nil {
+			err = fmt.Errorf("Foundation: bind symbol %s: %v", name, r)
+		}
+	}()
+	purego.RegisterFunc(fptr, sym)
+	return nil
+}
+
+var _nSAllHashTableObjects func(table NSHashTable) NSArray
 var _nSAllHashTableObjectsErr error
 
-func tryNSAllHashTableObjects(table *NSHashTable) (NSArray, error) {
+// TryNSAllHashTableObjects is like [NSAllHashTableObjects] but returns an error
+// instead of panicking if NSAllHashTableObjects is unavailable at run time.
+func TryNSAllHashTableObjects(table NSHashTable) (NSArray, error) {
 	if _nSAllHashTableObjects == nil {
 		return NSArray{}, symbolCallError("NSAllHashTableObjects", "10.0", _nSAllHashTableObjectsErr)
 	}
@@ -93,19 +143,24 @@ func tryNSAllHashTableObjects(table *NSHashTable) (NSArray, error) {
 
 // NSAllHashTableObjects returns all of the elements in the specified hash table.
 //
+// It panics if NSAllHashTableObjects is unavailable at run time;
+// use [TryNSAllHashTableObjects] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Foundation/NSAllHashTableObjects(_:)
-func NSAllHashTableObjects(table *NSHashTable) NSArray {
-	result, callErr := tryNSAllHashTableObjects(table)
+func NSAllHashTableObjects(table NSHashTable) NSArray {
+	result, callErr := TryNSAllHashTableObjects(table)
 	if callErr != nil {
 		panic(callErr)
 	}
 	return result
 }
 
-var _nSAllMapTableKeys func(table *NSMapTable) NSArray
+var _nSAllMapTableKeys func(table NSMapTable) NSArray
 var _nSAllMapTableKeysErr error
 
-func tryNSAllMapTableKeys(table *NSMapTable) (NSArray, error) {
+// TryNSAllMapTableKeys is like [NSAllMapTableKeys] but returns an error
+// instead of panicking if NSAllMapTableKeys is unavailable at run time.
+func TryNSAllMapTableKeys(table NSMapTable) (NSArray, error) {
 	if _nSAllMapTableKeys == nil {
 		return NSArray{}, symbolCallError("NSAllMapTableKeys", "10.0", _nSAllMapTableKeysErr)
 	}
@@ -114,19 +169,24 @@ func tryNSAllMapTableKeys(table *NSMapTable) (NSArray, error) {
 
 // NSAllMapTableKeys returns all of the keys in the specified map table.
 //
+// It panics if NSAllMapTableKeys is unavailable at run time;
+// use [TryNSAllMapTableKeys] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Foundation/NSAllMapTableKeys(_:)
-func NSAllMapTableKeys(table *NSMapTable) NSArray {
-	result, callErr := tryNSAllMapTableKeys(table)
+func NSAllMapTableKeys(table NSMapTable) NSArray {
+	result, callErr := TryNSAllMapTableKeys(table)
 	if callErr != nil {
 		panic(callErr)
 	}
 	return result
 }
 
-var _nSAllMapTableValues func(table *NSMapTable) NSArray
+var _nSAllMapTableValues func(table NSMapTable) NSArray
 var _nSAllMapTableValuesErr error
 
-func tryNSAllMapTableValues(table *NSMapTable) (NSArray, error) {
+// TryNSAllMapTableValues is like [NSAllMapTableValues] but returns an error
+// instead of panicking if NSAllMapTableValues is unavailable at run time.
+func TryNSAllMapTableValues(table NSMapTable) (NSArray, error) {
 	if _nSAllMapTableValues == nil {
 		return NSArray{}, symbolCallError("NSAllMapTableValues", "10.0", _nSAllMapTableValuesErr)
 	}
@@ -135,9 +195,12 @@ func tryNSAllMapTableValues(table *NSMapTable) (NSArray, error) {
 
 // NSAllMapTableValues returns all of the values in the specified table.
 //
+// It panics if NSAllMapTableValues is unavailable at run time;
+// use [TryNSAllMapTableValues] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Foundation/NSAllMapTableValues(_:)
-func NSAllMapTableValues(table *NSMapTable) NSArray {
-	result, callErr := tryNSAllMapTableValues(table)
+func NSAllMapTableValues(table NSMapTable) NSArray {
+	result, callErr := TryNSAllMapTableValues(table)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -147,7 +210,9 @@ func NSAllMapTableValues(table *NSMapTable) NSArray {
 var _nSAllocateCollectable func(size uint, options uint) unsafe.Pointer
 var _nSAllocateCollectableErr error
 
-func tryNSAllocateCollectable(size uint, options uint) (unsafe.Pointer, error) {
+// TryNSAllocateCollectable is like [NSAllocateCollectable] but returns an error
+// instead of panicking if NSAllocateCollectable is unavailable at run time.
+func TryNSAllocateCollectable(size uint, options uint) (unsafe.Pointer, error) {
 	if _nSAllocateCollectable == nil {
 		return nil, symbolCallError("NSAllocateCollectable", "10.0", _nSAllocateCollectableErr)
 	}
@@ -156,11 +221,12 @@ func tryNSAllocateCollectable(size uint, options uint) (unsafe.Pointer, error) {
 
 // NSAllocateCollectable allocates collectable memory.
 //
-// Deprecated: Garbage collection is deprecated in OS X v10.8; instead,you should use AutomaticReference Counting—see [Transitioning to ARC Release Notes](<https://developer.apple.com/library/archive/releasenotes/ObjectiveC/RN-TransitioningToARC/Introduction/Introduction.html#//apple_ref/doc/uid/TP40011226>).
+// It panics if NSAllocateCollectable is unavailable at run time;
+// use [TryNSAllocateCollectable] to get an error instead.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSAllocateCollectable
 func NSAllocateCollectable(size uint, options uint) unsafe.Pointer {
-	result, callErr := tryNSAllocateCollectable(size, options)
+	result, callErr := TryNSAllocateCollectable(size, options)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -170,7 +236,9 @@ func NSAllocateCollectable(size uint, options uint) unsafe.Pointer {
 var _nSAllocateMemoryPages func(bytes uint) unsafe.Pointer
 var _nSAllocateMemoryPagesErr error
 
-func tryNSAllocateMemoryPages(bytes uint) (unsafe.Pointer, error) {
+// TryNSAllocateMemoryPages is like [NSAllocateMemoryPages] but returns an error
+// instead of panicking if NSAllocateMemoryPages is unavailable at run time.
+func TryNSAllocateMemoryPages(bytes uint) (unsafe.Pointer, error) {
 	if _nSAllocateMemoryPages == nil {
 		return nil, symbolCallError("NSAllocateMemoryPages", "10.0", _nSAllocateMemoryPagesErr)
 	}
@@ -179,9 +247,12 @@ func tryNSAllocateMemoryPages(bytes uint) (unsafe.Pointer, error) {
 
 // NSAllocateMemoryPages allocates a new block of memory.
 //
+// It panics if NSAllocateMemoryPages is unavailable at run time;
+// use [TryNSAllocateMemoryPages] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Foundation/NSAllocateMemoryPages(_:)
 func NSAllocateMemoryPages(bytes uint) unsafe.Pointer {
-	result, callErr := tryNSAllocateMemoryPages(bytes)
+	result, callErr := TryNSAllocateMemoryPages(bytes)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -191,7 +262,9 @@ func NSAllocateMemoryPages(bytes uint) unsafe.Pointer {
 var _nSAllocateObject func(aClass objc.Class, extraBytes uint, zone *NSZone) objectivec.Object
 var _nSAllocateObjectErr error
 
-func tryNSAllocateObject(aClass objc.Class, extraBytes uint, zone *NSZone) (objectivec.Object, error) {
+// TryNSAllocateObject is like [NSAllocateObject] but returns an error
+// instead of panicking if NSAllocateObject is unavailable at run time.
+func TryNSAllocateObject(aClass objc.Class, extraBytes uint, zone *NSZone) (objectivec.Object, error) {
 	if _nSAllocateObject == nil {
 		return objectivec.Object{}, symbolCallError("NSAllocateObject", "10.0", _nSAllocateObjectErr)
 	}
@@ -200,9 +273,12 @@ func tryNSAllocateObject(aClass objc.Class, extraBytes uint, zone *NSZone) (obje
 
 // NSAllocateObject creates and returns a new instance of a given class.
 //
+// It panics if NSAllocateObject is unavailable at run time;
+// use [TryNSAllocateObject] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Foundation/NSAllocateObject
 func NSAllocateObject(aClass objc.Class, extraBytes uint, zone *NSZone) objectivec.Object {
-	result, callErr := tryNSAllocateObject(aClass, extraBytes, zone)
+	result, callErr := TryNSAllocateObject(aClass, extraBytes, zone)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -212,7 +288,9 @@ func NSAllocateObject(aClass objc.Class, extraBytes uint, zone *NSZone) objectiv
 var _nSClassFromString func(aClassName NSString) objc.Class
 var _nSClassFromStringErr error
 
-func tryNSClassFromString(aClassName NSString) (objc.Class, error) {
+// TryNSClassFromString is like [NSClassFromString] but returns an error
+// instead of panicking if NSClassFromString is unavailable at run time.
+func TryNSClassFromString(aClassName NSString) (objc.Class, error) {
 	if _nSClassFromString == nil {
 		return 0, symbolCallError("NSClassFromString", "10.0", _nSClassFromStringErr)
 	}
@@ -221,19 +299,24 @@ func tryNSClassFromString(aClassName NSString) (objc.Class, error) {
 
 // NSClassFromString obtains a class by name.
 //
+// It panics if NSClassFromString is unavailable at run time;
+// use [TryNSClassFromString] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Foundation/NSClassFromString(_:)
 func NSClassFromString(aClassName NSString) objc.Class {
-	result, callErr := tryNSClassFromString(aClassName)
+	result, callErr := TryNSClassFromString(aClassName)
 	if callErr != nil {
 		panic(callErr)
 	}
 	return result
 }
 
-var _nSCompareHashTables func(table1 *NSHashTable, table2 *NSHashTable) bool
+var _nSCompareHashTables func(table1 NSHashTable, table2 NSHashTable) bool
 var _nSCompareHashTablesErr error
 
-func tryNSCompareHashTables(table1 *NSHashTable, table2 *NSHashTable) (bool, error) {
+// TryNSCompareHashTables is like [NSCompareHashTables] but returns an error
+// instead of panicking if NSCompareHashTables is unavailable at run time.
+func TryNSCompareHashTables(table1 NSHashTable, table2 NSHashTable) (bool, error) {
 	if _nSCompareHashTables == nil {
 		return false, symbolCallError("NSCompareHashTables", "10.0", _nSCompareHashTablesErr)
 	}
@@ -242,19 +325,24 @@ func tryNSCompareHashTables(table1 *NSHashTable, table2 *NSHashTable) (bool, err
 
 // NSCompareHashTables returns a Boolean value that indicates whether the elements of two hash tables are equal.
 //
+// It panics if NSCompareHashTables is unavailable at run time;
+// use [TryNSCompareHashTables] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Foundation/NSCompareHashTables(_:_:)
-func NSCompareHashTables(table1 *NSHashTable, table2 *NSHashTable) bool {
-	result, callErr := tryNSCompareHashTables(table1, table2)
+func NSCompareHashTables(table1 NSHashTable, table2 NSHashTable) bool {
+	result, callErr := TryNSCompareHashTables(table1, table2)
 	if callErr != nil {
 		panic(callErr)
 	}
 	return result
 }
 
-var _nSCompareMapTables func(table1 *NSMapTable, table2 *NSMapTable) bool
+var _nSCompareMapTables func(table1 NSMapTable, table2 NSMapTable) bool
 var _nSCompareMapTablesErr error
 
-func tryNSCompareMapTables(table1 *NSMapTable, table2 *NSMapTable) (bool, error) {
+// TryNSCompareMapTables is like [NSCompareMapTables] but returns an error
+// instead of panicking if NSCompareMapTables is unavailable at run time.
+func TryNSCompareMapTables(table1 NSMapTable, table2 NSMapTable) (bool, error) {
 	if _nSCompareMapTables == nil {
 		return false, symbolCallError("NSCompareMapTables", "10.0", _nSCompareMapTablesErr)
 	}
@@ -263,9 +351,12 @@ func tryNSCompareMapTables(table1 *NSMapTable, table2 *NSMapTable) (bool, error)
 
 // NSCompareMapTables compares the elements of two map tables for equality.
 //
+// It panics if NSCompareMapTables is unavailable at run time;
+// use [TryNSCompareMapTables] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Foundation/NSCompareMapTables(_:_:)
-func NSCompareMapTables(table1 *NSMapTable, table2 *NSMapTable) bool {
-	result, callErr := tryNSCompareMapTables(table1, table2)
+func NSCompareMapTables(table1 NSMapTable, table2 NSMapTable) bool {
+	result, callErr := TryNSCompareMapTables(table1, table2)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -279,42 +370,52 @@ func NSContainsRect(aRect corefoundation.CGRect, bRect corefoundation.CGRect) bo
 	return nsContainsRect(aRect, bRect)
 }
 
-var _nSCopyHashTableWithZone func(table *NSHashTable, zone *NSZone) *NSHashTable
+var _nSCopyHashTableWithZone func(table NSHashTable, zone *NSZone) NSHashTable
 var _nSCopyHashTableWithZoneErr error
 
-func tryNSCopyHashTableWithZone(table *NSHashTable, zone *NSZone) (*NSHashTable, error) {
+// TryNSCopyHashTableWithZone is like [NSCopyHashTableWithZone] but returns an error
+// instead of panicking if NSCopyHashTableWithZone is unavailable at run time.
+func TryNSCopyHashTableWithZone(table NSHashTable, zone *NSZone) (NSHashTable, error) {
 	if _nSCopyHashTableWithZone == nil {
-		return nil, symbolCallError("NSCopyHashTableWithZone", "10.0", _nSCopyHashTableWithZoneErr)
+		return NSHashTable{}, symbolCallError("NSCopyHashTableWithZone", "10.0", _nSCopyHashTableWithZoneErr)
 	}
 	return _nSCopyHashTableWithZone(table, zone), nil
 }
 
 // NSCopyHashTableWithZone performs a shallow copy of the specified hash table.
 //
+// It panics if NSCopyHashTableWithZone is unavailable at run time;
+// use [TryNSCopyHashTableWithZone] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Foundation/NSCopyHashTableWithZone(_:_:)
-func NSCopyHashTableWithZone(table *NSHashTable, zone *NSZone) *NSHashTable {
-	result, callErr := tryNSCopyHashTableWithZone(table, zone)
+func NSCopyHashTableWithZone(table NSHashTable, zone *NSZone) NSHashTable {
+	result, callErr := TryNSCopyHashTableWithZone(table, zone)
 	if callErr != nil {
 		panic(callErr)
 	}
 	return result
 }
 
-var _nSCopyMapTableWithZone func(table *NSMapTable, zone *NSZone) *NSMapTable
+var _nSCopyMapTableWithZone func(table NSMapTable, zone *NSZone) NSMapTable
 var _nSCopyMapTableWithZoneErr error
 
-func tryNSCopyMapTableWithZone(table *NSMapTable, zone *NSZone) (*NSMapTable, error) {
+// TryNSCopyMapTableWithZone is like [NSCopyMapTableWithZone] but returns an error
+// instead of panicking if NSCopyMapTableWithZone is unavailable at run time.
+func TryNSCopyMapTableWithZone(table NSMapTable, zone *NSZone) (NSMapTable, error) {
 	if _nSCopyMapTableWithZone == nil {
-		return nil, symbolCallError("NSCopyMapTableWithZone", "10.0", _nSCopyMapTableWithZoneErr)
+		return NSMapTable{}, symbolCallError("NSCopyMapTableWithZone", "10.0", _nSCopyMapTableWithZoneErr)
 	}
 	return _nSCopyMapTableWithZone(table, zone), nil
 }
 
 // NSCopyMapTableWithZone performs a shallow copy of the specified map table.
 //
+// It panics if NSCopyMapTableWithZone is unavailable at run time;
+// use [TryNSCopyMapTableWithZone] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Foundation/NSCopyMapTableWithZone(_:_:)
-func NSCopyMapTableWithZone(table *NSMapTable, zone *NSZone) *NSMapTable {
-	result, callErr := tryNSCopyMapTableWithZone(table, zone)
+func NSCopyMapTableWithZone(table NSMapTable, zone *NSZone) NSMapTable {
+	result, callErr := TryNSCopyMapTableWithZone(table, zone)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -324,7 +425,9 @@ func NSCopyMapTableWithZone(table *NSMapTable, zone *NSZone) *NSMapTable {
 var _nSCopyMemoryPages func(source unsafe.Pointer, dest unsafe.Pointer, bytes uint)
 var _nSCopyMemoryPagesErr error
 
-func tryNSCopyMemoryPages(source unsafe.Pointer, dest unsafe.Pointer, bytes uint) error {
+// TryNSCopyMemoryPages is like [NSCopyMemoryPages] but returns an error
+// instead of panicking if NSCopyMemoryPages is unavailable at run time.
+func TryNSCopyMemoryPages(source unsafe.Pointer, dest unsafe.Pointer, bytes uint) error {
 	if _nSCopyMemoryPages == nil {
 		return symbolCallError("NSCopyMemoryPages", "10.0", _nSCopyMemoryPagesErr)
 	}
@@ -334,9 +437,12 @@ func tryNSCopyMemoryPages(source unsafe.Pointer, dest unsafe.Pointer, bytes uint
 
 // NSCopyMemoryPages copies a block of memory.
 //
+// It panics if NSCopyMemoryPages is unavailable at run time;
+// use [TryNSCopyMemoryPages] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Foundation/NSCopyMemoryPages(_:_:_:)
 func NSCopyMemoryPages(source unsafe.Pointer, dest unsafe.Pointer, bytes uint) {
-	if callErr := tryNSCopyMemoryPages(source, dest, bytes); callErr != nil {
+	if callErr := TryNSCopyMemoryPages(source, dest, bytes); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -344,7 +450,9 @@ func NSCopyMemoryPages(source unsafe.Pointer, dest unsafe.Pointer, bytes uint) {
 var _nSCopyObject func(object objectivec.Object, extraBytes uint, zone *NSZone) objectivec.Object
 var _nSCopyObjectErr error
 
-func tryNSCopyObject(object objectivec.Object, extraBytes uint, zone *NSZone) (objectivec.Object, error) {
+// TryNSCopyObject is like [NSCopyObject] but returns an error
+// instead of panicking if NSCopyObject is unavailable at run time.
+func TryNSCopyObject(object objectivec.Object, extraBytes uint, zone *NSZone) (objectivec.Object, error) {
 	if _nSCopyObject == nil {
 		return objectivec.Object{}, symbolCallError("NSCopyObject", "10.0", _nSCopyObjectErr)
 	}
@@ -353,11 +461,14 @@ func tryNSCopyObject(object objectivec.Object, extraBytes uint, zone *NSZone) (o
 
 // NSCopyObject creates an exact copy of an object.
 //
+// It panics if NSCopyObject is unavailable at run time;
+// use [TryNSCopyObject] to get an error instead.
+//
 // Deprecated: Deprecated since macOS 10.8.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSCopyObject
 func NSCopyObject(object objectivec.Object, extraBytes uint, zone *NSZone) objectivec.Object {
-	result, callErr := tryNSCopyObject(object, extraBytes, zone)
+	result, callErr := TryNSCopyObject(object, extraBytes, zone)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -367,7 +478,9 @@ func NSCopyObject(object objectivec.Object, extraBytes uint, zone *NSZone) objec
 var _nSCountFrames func() uint
 var _nSCountFramesErr error
 
-func tryNSCountFrames() (uint, error) {
+// TryNSCountFrames is like [NSCountFrames] but returns an error
+// instead of panicking if NSCountFrames is unavailable at run time.
+func TryNSCountFrames() (uint, error) {
 	if _nSCountFrames == nil {
 		return 0, symbolCallError("NSCountFrames", "10.0", _nSCountFramesErr)
 	}
@@ -376,19 +489,24 @@ func tryNSCountFrames() (uint, error) {
 
 // NSCountFrames returns the number of call frames on the stack.
 //
+// It panics if NSCountFrames is unavailable at run time;
+// use [TryNSCountFrames] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Foundation/NSCountFrames
 func NSCountFrames() uint {
-	result, callErr := tryNSCountFrames()
+	result, callErr := TryNSCountFrames()
 	if callErr != nil {
 		panic(callErr)
 	}
 	return result
 }
 
-var _nSCountHashTable func(table *NSHashTable) uint
+var _nSCountHashTable func(table NSHashTable) uint
 var _nSCountHashTableErr error
 
-func tryNSCountHashTable(table *NSHashTable) (uint, error) {
+// TryNSCountHashTable is like [NSCountHashTable] but returns an error
+// instead of panicking if NSCountHashTable is unavailable at run time.
+func TryNSCountHashTable(table NSHashTable) (uint, error) {
 	if _nSCountHashTable == nil {
 		return 0, symbolCallError("NSCountHashTable", "10.0", _nSCountHashTableErr)
 	}
@@ -397,19 +515,24 @@ func tryNSCountHashTable(table *NSHashTable) (uint, error) {
 
 // NSCountHashTable returns the number of elements in a hash table.
 //
+// It panics if NSCountHashTable is unavailable at run time;
+// use [TryNSCountHashTable] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Foundation/NSCountHashTable(_:)
-func NSCountHashTable(table *NSHashTable) uint {
-	result, callErr := tryNSCountHashTable(table)
+func NSCountHashTable(table NSHashTable) uint {
+	result, callErr := TryNSCountHashTable(table)
 	if callErr != nil {
 		panic(callErr)
 	}
 	return result
 }
 
-var _nSCountMapTable func(table *NSMapTable) uint
+var _nSCountMapTable func(table NSMapTable) uint
 var _nSCountMapTableErr error
 
-func tryNSCountMapTable(table *NSMapTable) (uint, error) {
+// TryNSCountMapTable is like [NSCountMapTable] but returns an error
+// instead of panicking if NSCountMapTable is unavailable at run time.
+func TryNSCountMapTable(table NSMapTable) (uint, error) {
 	if _nSCountMapTable == nil {
 		return 0, symbolCallError("NSCountMapTable", "10.0", _nSCountMapTableErr)
 	}
@@ -418,93 +541,116 @@ func tryNSCountMapTable(table *NSMapTable) (uint, error) {
 
 // NSCountMapTable returns the number of elements in a map table.
 //
+// It panics if NSCountMapTable is unavailable at run time;
+// use [TryNSCountMapTable] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Foundation/NSCountMapTable(_:)
-func NSCountMapTable(table *NSMapTable) uint {
-	result, callErr := tryNSCountMapTable(table)
+func NSCountMapTable(table NSMapTable) uint {
+	result, callErr := TryNSCountMapTable(table)
 	if callErr != nil {
 		panic(callErr)
 	}
 	return result
 }
 
-var _nSCreateHashTable func(callBacks NSHashTableCallBacks, capacity uint) *NSHashTable
+var _nSCreateHashTable func(callBacks NSHashTableCallBacks, capacity uint) NSHashTable
 var _nSCreateHashTableErr error
 
-func tryNSCreateHashTable(callBacks NSHashTableCallBacks, capacity uint) (*NSHashTable, error) {
+// TryNSCreateHashTable is like [NSCreateHashTable] but returns an error
+// instead of panicking if NSCreateHashTable is unavailable at run time.
+func TryNSCreateHashTable(callBacks NSHashTableCallBacks, capacity uint) (NSHashTable, error) {
 	if _nSCreateHashTable == nil {
-		return nil, symbolCallError("NSCreateHashTable", "10.0", _nSCreateHashTableErr)
+		return NSHashTable{}, symbolCallError("NSCreateHashTable", "10.0", _nSCreateHashTableErr)
 	}
 	return _nSCreateHashTable(callBacks, capacity), nil
 }
 
 // NSCreateHashTable creates and returns a new hash table.
 //
+// It panics if NSCreateHashTable is unavailable at run time;
+// use [TryNSCreateHashTable] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Foundation/NSCreateHashTable(_:_:)
-func NSCreateHashTable(callBacks NSHashTableCallBacks, capacity uint) *NSHashTable {
-	result, callErr := tryNSCreateHashTable(callBacks, capacity)
+func NSCreateHashTable(callBacks NSHashTableCallBacks, capacity uint) NSHashTable {
+	result, callErr := TryNSCreateHashTable(callBacks, capacity)
 	if callErr != nil {
 		panic(callErr)
 	}
 	return result
 }
 
-var _nSCreateHashTableWithZone func(callBacks NSHashTableCallBacks, capacity uint, zone *NSZone) *NSHashTable
+var _nSCreateHashTableWithZone func(callBacks NSHashTableCallBacks, capacity uint, zone *NSZone) NSHashTable
 var _nSCreateHashTableWithZoneErr error
 
-func tryNSCreateHashTableWithZone(callBacks NSHashTableCallBacks, capacity uint, zone *NSZone) (*NSHashTable, error) {
+// TryNSCreateHashTableWithZone is like [NSCreateHashTableWithZone] but returns an error
+// instead of panicking if NSCreateHashTableWithZone is unavailable at run time.
+func TryNSCreateHashTableWithZone(callBacks NSHashTableCallBacks, capacity uint, zone *NSZone) (NSHashTable, error) {
 	if _nSCreateHashTableWithZone == nil {
-		return nil, symbolCallError("NSCreateHashTableWithZone", "10.0", _nSCreateHashTableWithZoneErr)
+		return NSHashTable{}, symbolCallError("NSCreateHashTableWithZone", "10.0", _nSCreateHashTableWithZoneErr)
 	}
 	return _nSCreateHashTableWithZone(callBacks, capacity, zone), nil
 }
 
 // NSCreateHashTableWithZone creates a new hash table in a given zone.
 //
+// It panics if NSCreateHashTableWithZone is unavailable at run time;
+// use [TryNSCreateHashTableWithZone] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Foundation/NSCreateHashTableWithZone(_:_:_:)
-func NSCreateHashTableWithZone(callBacks NSHashTableCallBacks, capacity uint, zone *NSZone) *NSHashTable {
-	result, callErr := tryNSCreateHashTableWithZone(callBacks, capacity, zone)
+func NSCreateHashTableWithZone(callBacks NSHashTableCallBacks, capacity uint, zone *NSZone) NSHashTable {
+	result, callErr := TryNSCreateHashTableWithZone(callBacks, capacity, zone)
 	if callErr != nil {
 		panic(callErr)
 	}
 	return result
 }
 
-var _nSCreateMapTable func(keyCallBacks NSMapTableKeyCallBacks, valueCallBacks NSMapTableValueCallBacks, capacity uint) *NSMapTable
+var _nSCreateMapTable func(keyCallBacks NSMapTableKeyCallBacks, valueCallBacks NSMapTableValueCallBacks, capacity uint) NSMapTable
 var _nSCreateMapTableErr error
 
-func tryNSCreateMapTable(keyCallBacks NSMapTableKeyCallBacks, valueCallBacks NSMapTableValueCallBacks, capacity uint) (*NSMapTable, error) {
+// TryNSCreateMapTable is like [NSCreateMapTable] but returns an error
+// instead of panicking if NSCreateMapTable is unavailable at run time.
+func TryNSCreateMapTable(keyCallBacks NSMapTableKeyCallBacks, valueCallBacks NSMapTableValueCallBacks, capacity uint) (NSMapTable, error) {
 	if _nSCreateMapTable == nil {
-		return nil, symbolCallError("NSCreateMapTable", "10.0", _nSCreateMapTableErr)
+		return NSMapTable{}, symbolCallError("NSCreateMapTable", "10.0", _nSCreateMapTableErr)
 	}
 	return _nSCreateMapTable(keyCallBacks, valueCallBacks, capacity), nil
 }
 
 // NSCreateMapTable creates a new map table in the default zone.
 //
+// It panics if NSCreateMapTable is unavailable at run time;
+// use [TryNSCreateMapTable] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Foundation/NSCreateMapTable(_:_:_:)
-func NSCreateMapTable(keyCallBacks NSMapTableKeyCallBacks, valueCallBacks NSMapTableValueCallBacks, capacity uint) *NSMapTable {
-	result, callErr := tryNSCreateMapTable(keyCallBacks, valueCallBacks, capacity)
+func NSCreateMapTable(keyCallBacks NSMapTableKeyCallBacks, valueCallBacks NSMapTableValueCallBacks, capacity uint) NSMapTable {
+	result, callErr := TryNSCreateMapTable(keyCallBacks, valueCallBacks, capacity)
 	if callErr != nil {
 		panic(callErr)
 	}
 	return result
 }
 
-var _nSCreateMapTableWithZone func(keyCallBacks NSMapTableKeyCallBacks, valueCallBacks NSMapTableValueCallBacks, capacity uint, zone *NSZone) *NSMapTable
+var _nSCreateMapTableWithZone func(keyCallBacks NSMapTableKeyCallBacks, valueCallBacks NSMapTableValueCallBacks, capacity uint, zone *NSZone) NSMapTable
 var _nSCreateMapTableWithZoneErr error
 
-func tryNSCreateMapTableWithZone(keyCallBacks NSMapTableKeyCallBacks, valueCallBacks NSMapTableValueCallBacks, capacity uint, zone *NSZone) (*NSMapTable, error) {
+// TryNSCreateMapTableWithZone is like [NSCreateMapTableWithZone] but returns an error
+// instead of panicking if NSCreateMapTableWithZone is unavailable at run time.
+func TryNSCreateMapTableWithZone(keyCallBacks NSMapTableKeyCallBacks, valueCallBacks NSMapTableValueCallBacks, capacity uint, zone *NSZone) (NSMapTable, error) {
 	if _nSCreateMapTableWithZone == nil {
-		return nil, symbolCallError("NSCreateMapTableWithZone", "10.0", _nSCreateMapTableWithZoneErr)
+		return NSMapTable{}, symbolCallError("NSCreateMapTableWithZone", "10.0", _nSCreateMapTableWithZoneErr)
 	}
 	return _nSCreateMapTableWithZone(keyCallBacks, valueCallBacks, capacity, zone), nil
 }
 
 // NSCreateMapTableWithZone creates a new map table in the specified zone.
 //
+// It panics if NSCreateMapTableWithZone is unavailable at run time;
+// use [TryNSCreateMapTableWithZone] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Foundation/NSCreateMapTableWithZone(_:_:_:_:)
-func NSCreateMapTableWithZone(keyCallBacks NSMapTableKeyCallBacks, valueCallBacks NSMapTableValueCallBacks, capacity uint, zone *NSZone) *NSMapTable {
-	result, callErr := tryNSCreateMapTableWithZone(keyCallBacks, valueCallBacks, capacity, zone)
+func NSCreateMapTableWithZone(keyCallBacks NSMapTableKeyCallBacks, valueCallBacks NSMapTableValueCallBacks, capacity uint, zone *NSZone) NSMapTable {
+	result, callErr := TryNSCreateMapTableWithZone(keyCallBacks, valueCallBacks, capacity, zone)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -514,7 +660,9 @@ func NSCreateMapTableWithZone(keyCallBacks NSMapTableKeyCallBacks, valueCallBack
 var _nSCreateZone func(startSize uint, granularity uint, canFree bool) *NSZone
 var _nSCreateZoneErr error
 
-func tryNSCreateZone(startSize uint, granularity uint, canFree bool) (*NSZone, error) {
+// TryNSCreateZone is like [NSCreateZone] but returns an error
+// instead of panicking if NSCreateZone is unavailable at run time.
+func TryNSCreateZone(startSize uint, granularity uint, canFree bool) (*NSZone, error) {
 	if _nSCreateZone == nil {
 		return nil, symbolCallError("NSCreateZone", "10.0", _nSCreateZoneErr)
 	}
@@ -523,11 +671,12 @@ func tryNSCreateZone(startSize uint, granularity uint, canFree bool) (*NSZone, e
 
 // NSCreateZone creates a new zone.
 //
-// Deprecated: Zones are ignored on iOS and 64-bit runtime in macOS. You should not use zones in current development.
+// It panics if NSCreateZone is unavailable at run time;
+// use [TryNSCreateZone] to get an error instead.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSCreateZone
 func NSCreateZone(startSize uint, granularity uint, canFree bool) *NSZone {
-	result, callErr := tryNSCreateZone(startSize, granularity, canFree)
+	result, callErr := TryNSCreateZone(startSize, granularity, canFree)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -537,7 +686,9 @@ func NSCreateZone(startSize uint, granularity uint, canFree bool) *NSZone {
 var _nSDeallocateMemoryPages func(ptr unsafe.Pointer, bytes uint)
 var _nSDeallocateMemoryPagesErr error
 
-func tryNSDeallocateMemoryPages(ptr unsafe.Pointer, bytes uint) error {
+// TryNSDeallocateMemoryPages is like [NSDeallocateMemoryPages] but returns an error
+// instead of panicking if NSDeallocateMemoryPages is unavailable at run time.
+func TryNSDeallocateMemoryPages(ptr unsafe.Pointer, bytes uint) error {
 	if _nSDeallocateMemoryPages == nil {
 		return symbolCallError("NSDeallocateMemoryPages", "10.0", _nSDeallocateMemoryPagesErr)
 	}
@@ -547,9 +698,12 @@ func tryNSDeallocateMemoryPages(ptr unsafe.Pointer, bytes uint) error {
 
 // NSDeallocateMemoryPages deallocates the specified block of memory.
 //
+// It panics if NSDeallocateMemoryPages is unavailable at run time;
+// use [TryNSDeallocateMemoryPages] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Foundation/NSDeallocateMemoryPages(_:_:)
 func NSDeallocateMemoryPages(ptr unsafe.Pointer, bytes uint) {
-	if callErr := tryNSDeallocateMemoryPages(ptr, bytes); callErr != nil {
+	if callErr := TryNSDeallocateMemoryPages(ptr, bytes); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -557,7 +711,9 @@ func NSDeallocateMemoryPages(ptr unsafe.Pointer, bytes uint) {
 var _nSDeallocateObject func(object objectivec.Object)
 var _nSDeallocateObjectErr error
 
-func tryNSDeallocateObject(object objectivec.Object) error {
+// TryNSDeallocateObject is like [NSDeallocateObject] but returns an error
+// instead of panicking if NSDeallocateObject is unavailable at run time.
+func TryNSDeallocateObject(object objectivec.Object) error {
 	if _nSDeallocateObject == nil {
 		return symbolCallError("NSDeallocateObject", "10.0", _nSDeallocateObjectErr)
 	}
@@ -567,9 +723,12 @@ func tryNSDeallocateObject(object objectivec.Object) error {
 
 // NSDeallocateObject destroys an existing object.
 //
+// It panics if NSDeallocateObject is unavailable at run time;
+// use [TryNSDeallocateObject] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Foundation/NSDeallocateObject
 func NSDeallocateObject(object objectivec.Object) {
-	if callErr := tryNSDeallocateObject(object); callErr != nil {
+	if callErr := TryNSDeallocateObject(object); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -577,7 +736,9 @@ func NSDeallocateObject(object objectivec.Object) {
 var _nSDecimalAdd func(result *NSDecimal, leftOperand *NSDecimal, rightOperand *NSDecimal, roundingMode NSRoundingMode) NSCalculationError
 var _nSDecimalAddErr error
 
-func tryNSDecimalAdd(result *NSDecimal, leftOperand *NSDecimal, rightOperand *NSDecimal, roundingMode NSRoundingMode) (NSCalculationError, error) {
+// TryNSDecimalAdd is like [NSDecimalAdd] but returns an error
+// instead of panicking if NSDecimalAdd is unavailable at run time.
+func TryNSDecimalAdd(result *NSDecimal, leftOperand *NSDecimal, rightOperand *NSDecimal, roundingMode NSRoundingMode) (NSCalculationError, error) {
 	if _nSDecimalAdd == nil {
 		return *new(NSCalculationError), symbolCallError("NSDecimalAdd", "10.0", _nSDecimalAddErr)
 	}
@@ -586,9 +747,12 @@ func tryNSDecimalAdd(result *NSDecimal, leftOperand *NSDecimal, rightOperand *NS
 
 // NSDecimalAdd adds two decimal values.
 //
+// It panics if NSDecimalAdd is unavailable at run time;
+// use [TryNSDecimalAdd] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Foundation/NSDecimalAdd(_:_:_:_:)
 func NSDecimalAdd(result *NSDecimal, leftOperand *NSDecimal, rightOperand *NSDecimal, roundingMode NSRoundingMode) NSCalculationError {
-	result0, callErr := tryNSDecimalAdd(result, leftOperand, rightOperand, roundingMode)
+	result0, callErr := TryNSDecimalAdd(result, leftOperand, rightOperand, roundingMode)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -598,7 +762,9 @@ func NSDecimalAdd(result *NSDecimal, leftOperand *NSDecimal, rightOperand *NSDec
 var _nSDecimalCompact func(number *NSDecimal)
 var _nSDecimalCompactErr error
 
-func tryNSDecimalCompact(number *NSDecimal) error {
+// TryNSDecimalCompact is like [NSDecimalCompact] but returns an error
+// instead of panicking if NSDecimalCompact is unavailable at run time.
+func TryNSDecimalCompact(number *NSDecimal) error {
 	if _nSDecimalCompact == nil {
 		return symbolCallError("NSDecimalCompact", "10.0", _nSDecimalCompactErr)
 	}
@@ -608,9 +774,12 @@ func tryNSDecimalCompact(number *NSDecimal) error {
 
 // NSDecimalCompact compacts the decimal structure for efficiency.
 //
+// It panics if NSDecimalCompact is unavailable at run time;
+// use [TryNSDecimalCompact] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Foundation/NSDecimalCompact(_:)
 func NSDecimalCompact(number *NSDecimal) {
-	if callErr := tryNSDecimalCompact(number); callErr != nil {
+	if callErr := TryNSDecimalCompact(number); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -618,7 +787,9 @@ func NSDecimalCompact(number *NSDecimal) {
 var _nSDecimalCompare func(leftOperand *NSDecimal, rightOperand *NSDecimal) NSComparisonResult
 var _nSDecimalCompareErr error
 
-func tryNSDecimalCompare(leftOperand *NSDecimal, rightOperand *NSDecimal) (NSComparisonResult, error) {
+// TryNSDecimalCompare is like [NSDecimalCompare] but returns an error
+// instead of panicking if NSDecimalCompare is unavailable at run time.
+func TryNSDecimalCompare(leftOperand *NSDecimal, rightOperand *NSDecimal) (NSComparisonResult, error) {
 	if _nSDecimalCompare == nil {
 		return *new(NSComparisonResult), symbolCallError("NSDecimalCompare", "10.0", _nSDecimalCompareErr)
 	}
@@ -627,9 +798,12 @@ func tryNSDecimalCompare(leftOperand *NSDecimal, rightOperand *NSDecimal) (NSCom
 
 // NSDecimalCompare compares two decimal values.
 //
+// It panics if NSDecimalCompare is unavailable at run time;
+// use [TryNSDecimalCompare] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Foundation/NSDecimalCompare(_:_:)
 func NSDecimalCompare(leftOperand *NSDecimal, rightOperand *NSDecimal) NSComparisonResult {
-	result, callErr := tryNSDecimalCompare(leftOperand, rightOperand)
+	result, callErr := TryNSDecimalCompare(leftOperand, rightOperand)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -639,7 +813,9 @@ func NSDecimalCompare(leftOperand *NSDecimal, rightOperand *NSDecimal) NSCompari
 var _nSDecimalCopy func(destination *NSDecimal, source *NSDecimal)
 var _nSDecimalCopyErr error
 
-func tryNSDecimalCopy(destination *NSDecimal, source *NSDecimal) error {
+// TryNSDecimalCopy is like [NSDecimalCopy] but returns an error
+// instead of panicking if NSDecimalCopy is unavailable at run time.
+func TryNSDecimalCopy(destination *NSDecimal, source *NSDecimal) error {
 	if _nSDecimalCopy == nil {
 		return symbolCallError("NSDecimalCopy", "10.0", _nSDecimalCopyErr)
 	}
@@ -649,9 +825,12 @@ func tryNSDecimalCopy(destination *NSDecimal, source *NSDecimal) error {
 
 // NSDecimalCopy copies the value of a decimal number.
 //
+// It panics if NSDecimalCopy is unavailable at run time;
+// use [TryNSDecimalCopy] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Foundation/NSDecimalCopy(_:_:)
 func NSDecimalCopy(destination *NSDecimal, source *NSDecimal) {
-	if callErr := tryNSDecimalCopy(destination, source); callErr != nil {
+	if callErr := TryNSDecimalCopy(destination, source); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -659,7 +838,9 @@ func NSDecimalCopy(destination *NSDecimal, source *NSDecimal) {
 var _nSDecimalDivide func(result *NSDecimal, leftOperand *NSDecimal, rightOperand *NSDecimal, roundingMode NSRoundingMode) NSCalculationError
 var _nSDecimalDivideErr error
 
-func tryNSDecimalDivide(result *NSDecimal, leftOperand *NSDecimal, rightOperand *NSDecimal, roundingMode NSRoundingMode) (NSCalculationError, error) {
+// TryNSDecimalDivide is like [NSDecimalDivide] but returns an error
+// instead of panicking if NSDecimalDivide is unavailable at run time.
+func TryNSDecimalDivide(result *NSDecimal, leftOperand *NSDecimal, rightOperand *NSDecimal, roundingMode NSRoundingMode) (NSCalculationError, error) {
 	if _nSDecimalDivide == nil {
 		return *new(NSCalculationError), symbolCallError("NSDecimalDivide", "10.0", _nSDecimalDivideErr)
 	}
@@ -668,9 +849,12 @@ func tryNSDecimalDivide(result *NSDecimal, leftOperand *NSDecimal, rightOperand 
 
 // NSDecimalDivide divides one decimal value by another.
 //
+// It panics if NSDecimalDivide is unavailable at run time;
+// use [TryNSDecimalDivide] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Foundation/NSDecimalDivide(_:_:_:_:)
 func NSDecimalDivide(result *NSDecimal, leftOperand *NSDecimal, rightOperand *NSDecimal, roundingMode NSRoundingMode) NSCalculationError {
-	result0, callErr := tryNSDecimalDivide(result, leftOperand, rightOperand, roundingMode)
+	result0, callErr := TryNSDecimalDivide(result, leftOperand, rightOperand, roundingMode)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -680,7 +864,9 @@ func NSDecimalDivide(result *NSDecimal, leftOperand *NSDecimal, rightOperand *NS
 var _nSDecimalMultiply func(result *NSDecimal, leftOperand *NSDecimal, rightOperand *NSDecimal, roundingMode NSRoundingMode) NSCalculationError
 var _nSDecimalMultiplyErr error
 
-func tryNSDecimalMultiply(result *NSDecimal, leftOperand *NSDecimal, rightOperand *NSDecimal, roundingMode NSRoundingMode) (NSCalculationError, error) {
+// TryNSDecimalMultiply is like [NSDecimalMultiply] but returns an error
+// instead of panicking if NSDecimalMultiply is unavailable at run time.
+func TryNSDecimalMultiply(result *NSDecimal, leftOperand *NSDecimal, rightOperand *NSDecimal, roundingMode NSRoundingMode) (NSCalculationError, error) {
 	if _nSDecimalMultiply == nil {
 		return *new(NSCalculationError), symbolCallError("NSDecimalMultiply", "10.0", _nSDecimalMultiplyErr)
 	}
@@ -689,9 +875,12 @@ func tryNSDecimalMultiply(result *NSDecimal, leftOperand *NSDecimal, rightOperan
 
 // NSDecimalMultiply multiplies two decimal numbers together.
 //
+// It panics if NSDecimalMultiply is unavailable at run time;
+// use [TryNSDecimalMultiply] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Foundation/NSDecimalMultiply(_:_:_:_:)
 func NSDecimalMultiply(result *NSDecimal, leftOperand *NSDecimal, rightOperand *NSDecimal, roundingMode NSRoundingMode) NSCalculationError {
-	result0, callErr := tryNSDecimalMultiply(result, leftOperand, rightOperand, roundingMode)
+	result0, callErr := TryNSDecimalMultiply(result, leftOperand, rightOperand, roundingMode)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -701,7 +890,9 @@ func NSDecimalMultiply(result *NSDecimal, leftOperand *NSDecimal, rightOperand *
 var _nSDecimalMultiplyByPowerOf10 func(result *NSDecimal, number *NSDecimal, power int16, roundingMode NSRoundingMode) NSCalculationError
 var _nSDecimalMultiplyByPowerOf10Err error
 
-func tryNSDecimalMultiplyByPowerOf10(result *NSDecimal, number *NSDecimal, power int16, roundingMode NSRoundingMode) (NSCalculationError, error) {
+// TryNSDecimalMultiplyByPowerOf10 is like [NSDecimalMultiplyByPowerOf10] but returns an error
+// instead of panicking if NSDecimalMultiplyByPowerOf10 is unavailable at run time.
+func TryNSDecimalMultiplyByPowerOf10(result *NSDecimal, number *NSDecimal, power int16, roundingMode NSRoundingMode) (NSCalculationError, error) {
 	if _nSDecimalMultiplyByPowerOf10 == nil {
 		return *new(NSCalculationError), symbolCallError("NSDecimalMultiplyByPowerOf10", "10.0", _nSDecimalMultiplyByPowerOf10Err)
 	}
@@ -710,9 +901,12 @@ func tryNSDecimalMultiplyByPowerOf10(result *NSDecimal, number *NSDecimal, power
 
 // NSDecimalMultiplyByPowerOf10 multiplies a decimal by the specified power of 10.
 //
+// It panics if NSDecimalMultiplyByPowerOf10 is unavailable at run time;
+// use [TryNSDecimalMultiplyByPowerOf10] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Foundation/NSDecimalMultiplyByPowerOf10(_:_:_:_:)
 func NSDecimalMultiplyByPowerOf10(result *NSDecimal, number *NSDecimal, power int16, roundingMode NSRoundingMode) NSCalculationError {
-	result0, callErr := tryNSDecimalMultiplyByPowerOf10(result, number, power, roundingMode)
+	result0, callErr := TryNSDecimalMultiplyByPowerOf10(result, number, power, roundingMode)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -722,7 +916,9 @@ func NSDecimalMultiplyByPowerOf10(result *NSDecimal, number *NSDecimal, power in
 var _nSDecimalNormalize func(number1 *NSDecimal, number2 *NSDecimal, roundingMode NSRoundingMode) NSCalculationError
 var _nSDecimalNormalizeErr error
 
-func tryNSDecimalNormalize(number1 *NSDecimal, number2 *NSDecimal, roundingMode NSRoundingMode) (NSCalculationError, error) {
+// TryNSDecimalNormalize is like [NSDecimalNormalize] but returns an error
+// instead of panicking if NSDecimalNormalize is unavailable at run time.
+func TryNSDecimalNormalize(number1 *NSDecimal, number2 *NSDecimal, roundingMode NSRoundingMode) (NSCalculationError, error) {
 	if _nSDecimalNormalize == nil {
 		return *new(NSCalculationError), symbolCallError("NSDecimalNormalize", "10.0", _nSDecimalNormalizeErr)
 	}
@@ -731,9 +927,12 @@ func tryNSDecimalNormalize(number1 *NSDecimal, number2 *NSDecimal, roundingMode 
 
 // NSDecimalNormalize normalizes the internal format of two decimal numbers to simplify later operations.
 //
+// It panics if NSDecimalNormalize is unavailable at run time;
+// use [TryNSDecimalNormalize] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Foundation/NSDecimalNormalize(_:_:_:)
 func NSDecimalNormalize(number1 *NSDecimal, number2 *NSDecimal, roundingMode NSRoundingMode) NSCalculationError {
-	result, callErr := tryNSDecimalNormalize(number1, number2, roundingMode)
+	result, callErr := TryNSDecimalNormalize(number1, number2, roundingMode)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -743,7 +942,9 @@ func NSDecimalNormalize(number1 *NSDecimal, number2 *NSDecimal, roundingMode NSR
 var _nSDecimalPower func(result *NSDecimal, number *NSDecimal, power uint, roundingMode NSRoundingMode) NSCalculationError
 var _nSDecimalPowerErr error
 
-func tryNSDecimalPower(result *NSDecimal, number *NSDecimal, power uint, roundingMode NSRoundingMode) (NSCalculationError, error) {
+// TryNSDecimalPower is like [NSDecimalPower] but returns an error
+// instead of panicking if NSDecimalPower is unavailable at run time.
+func TryNSDecimalPower(result *NSDecimal, number *NSDecimal, power uint, roundingMode NSRoundingMode) (NSCalculationError, error) {
 	if _nSDecimalPower == nil {
 		return *new(NSCalculationError), symbolCallError("NSDecimalPower", "10.0", _nSDecimalPowerErr)
 	}
@@ -752,9 +953,12 @@ func tryNSDecimalPower(result *NSDecimal, number *NSDecimal, power uint, roundin
 
 // NSDecimalPower raises the decimal value to the specified power.
 //
+// It panics if NSDecimalPower is unavailable at run time;
+// use [TryNSDecimalPower] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Foundation/NSDecimalPower(_:_:_:_:)
 func NSDecimalPower(result *NSDecimal, number *NSDecimal, power uint, roundingMode NSRoundingMode) NSCalculationError {
-	result0, callErr := tryNSDecimalPower(result, number, power, roundingMode)
+	result0, callErr := TryNSDecimalPower(result, number, power, roundingMode)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -764,7 +968,9 @@ func NSDecimalPower(result *NSDecimal, number *NSDecimal, power uint, roundingMo
 var _nSDecimalRound func(result *NSDecimal, number *NSDecimal, scale int, roundingMode NSRoundingMode)
 var _nSDecimalRoundErr error
 
-func tryNSDecimalRound(result *NSDecimal, number *NSDecimal, scale int, roundingMode NSRoundingMode) error {
+// TryNSDecimalRound is like [NSDecimalRound] but returns an error
+// instead of panicking if NSDecimalRound is unavailable at run time.
+func TryNSDecimalRound(result *NSDecimal, number *NSDecimal, scale int, roundingMode NSRoundingMode) error {
 	if _nSDecimalRound == nil {
 		return symbolCallError("NSDecimalRound", "10.0", _nSDecimalRoundErr)
 	}
@@ -774,9 +980,12 @@ func tryNSDecimalRound(result *NSDecimal, number *NSDecimal, scale int, rounding
 
 // NSDecimalRound rounds off the decimal value.
 //
+// It panics if NSDecimalRound is unavailable at run time;
+// use [TryNSDecimalRound] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Foundation/NSDecimalRound(_:_:_:_:)
 func NSDecimalRound(result *NSDecimal, number *NSDecimal, scale int, roundingMode NSRoundingMode) {
-	if callErr := tryNSDecimalRound(result, number, scale, roundingMode); callErr != nil {
+	if callErr := TryNSDecimalRound(result, number, scale, roundingMode); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -784,7 +993,9 @@ func NSDecimalRound(result *NSDecimal, number *NSDecimal, scale int, roundingMod
 var _nSDecimalString func(dcm *NSDecimal, locale objectivec.Object) NSString
 var _nSDecimalStringErr error
 
-func tryNSDecimalString(dcm *NSDecimal, locale objectivec.Object) (NSString, error) {
+// TryNSDecimalString is like [NSDecimalString] but returns an error
+// instead of panicking if NSDecimalString is unavailable at run time.
+func TryNSDecimalString(dcm *NSDecimal, locale objectivec.Object) (NSString, error) {
 	if _nSDecimalString == nil {
 		return NSString{}, symbolCallError("NSDecimalString", "10.0", _nSDecimalStringErr)
 	}
@@ -793,9 +1004,12 @@ func tryNSDecimalString(dcm *NSDecimal, locale objectivec.Object) (NSString, err
 
 // NSDecimalString returns a string representation of the decimal value appropriate for the specified locale.
 //
+// It panics if NSDecimalString is unavailable at run time;
+// use [TryNSDecimalString] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Foundation/NSDecimalString(_:_:)
 func NSDecimalString(dcm *NSDecimal, locale objectivec.Object) NSString {
-	result, callErr := tryNSDecimalString(dcm, locale)
+	result, callErr := TryNSDecimalString(dcm, locale)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -805,7 +1019,9 @@ func NSDecimalString(dcm *NSDecimal, locale objectivec.Object) NSString {
 var _nSDecimalSubtract func(result *NSDecimal, leftOperand *NSDecimal, rightOperand *NSDecimal, roundingMode NSRoundingMode) NSCalculationError
 var _nSDecimalSubtractErr error
 
-func tryNSDecimalSubtract(result *NSDecimal, leftOperand *NSDecimal, rightOperand *NSDecimal, roundingMode NSRoundingMode) (NSCalculationError, error) {
+// TryNSDecimalSubtract is like [NSDecimalSubtract] but returns an error
+// instead of panicking if NSDecimalSubtract is unavailable at run time.
+func TryNSDecimalSubtract(result *NSDecimal, leftOperand *NSDecimal, rightOperand *NSDecimal, roundingMode NSRoundingMode) (NSCalculationError, error) {
 	if _nSDecimalSubtract == nil {
 		return *new(NSCalculationError), symbolCallError("NSDecimalSubtract", "10.0", _nSDecimalSubtractErr)
 	}
@@ -814,9 +1030,12 @@ func tryNSDecimalSubtract(result *NSDecimal, leftOperand *NSDecimal, rightOperan
 
 // NSDecimalSubtract subtracts one decimal value from another.
 //
+// It panics if NSDecimalSubtract is unavailable at run time;
+// use [TryNSDecimalSubtract] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Foundation/NSDecimalSubtract(_:_:_:_:)
 func NSDecimalSubtract(result *NSDecimal, leftOperand *NSDecimal, rightOperand *NSDecimal, roundingMode NSRoundingMode) NSCalculationError {
-	result0, callErr := tryNSDecimalSubtract(result, leftOperand, rightOperand, roundingMode)
+	result0, callErr := TryNSDecimalSubtract(result, leftOperand, rightOperand, roundingMode)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -826,7 +1045,9 @@ func NSDecimalSubtract(result *NSDecimal, leftOperand *NSDecimal, rightOperand *
 var _nSDecrementExtraRefCountWasZero func(object objectivec.Object) bool
 var _nSDecrementExtraRefCountWasZeroErr error
 
-func tryNSDecrementExtraRefCountWasZero(object objectivec.Object) (bool, error) {
+// TryNSDecrementExtraRefCountWasZero is like [NSDecrementExtraRefCountWasZero] but returns an error
+// instead of panicking if NSDecrementExtraRefCountWasZero is unavailable at run time.
+func TryNSDecrementExtraRefCountWasZero(object objectivec.Object) (bool, error) {
 	if _nSDecrementExtraRefCountWasZero == nil {
 		return false, symbolCallError("NSDecrementExtraRefCountWasZero", "10.0", _nSDecrementExtraRefCountWasZeroErr)
 	}
@@ -835,9 +1056,12 @@ func tryNSDecrementExtraRefCountWasZero(object objectivec.Object) (bool, error) 
 
 // NSDecrementExtraRefCountWasZero decrements the specified object’s reference count.
 //
+// It panics if NSDecrementExtraRefCountWasZero is unavailable at run time;
+// use [TryNSDecrementExtraRefCountWasZero] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Foundation/NSDecrementExtraRefCountWasZero
 func NSDecrementExtraRefCountWasZero(object objectivec.Object) bool {
-	result, callErr := tryNSDecrementExtraRefCountWasZero(object)
+	result, callErr := TryNSDecrementExtraRefCountWasZero(object)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -847,7 +1071,9 @@ func NSDecrementExtraRefCountWasZero(object objectivec.Object) bool {
 var _nSDefaultMallocZone func() *NSZone
 var _nSDefaultMallocZoneErr error
 
-func tryNSDefaultMallocZone() (*NSZone, error) {
+// TryNSDefaultMallocZone is like [NSDefaultMallocZone] but returns an error
+// instead of panicking if NSDefaultMallocZone is unavailable at run time.
+func TryNSDefaultMallocZone() (*NSZone, error) {
 	if _nSDefaultMallocZone == nil {
 		return nil, symbolCallError("NSDefaultMallocZone", "10.0", _nSDefaultMallocZoneErr)
 	}
@@ -856,11 +1082,12 @@ func tryNSDefaultMallocZone() (*NSZone, error) {
 
 // NSDefaultMallocZone returns the default zone.
 //
-// Deprecated: Zones are ignored on iOS and 64-bit runtime in macOS. You should not use zones in current development.
+// It panics if NSDefaultMallocZone is unavailable at run time;
+// use [TryNSDefaultMallocZone] to get an error instead.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSDefaultMallocZone
 func NSDefaultMallocZone() *NSZone {
-	result, callErr := tryNSDefaultMallocZone()
+	result, callErr := TryNSDefaultMallocZone()
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -884,7 +1111,9 @@ func NSEdgeInsetsEqual(aInsets NSEdgeInsets, bInsets NSEdgeInsets) bool {
 var _nSEndHashTableEnumeration func(enumerator *NSHashEnumerator)
 var _nSEndHashTableEnumerationErr error
 
-func tryNSEndHashTableEnumeration(enumerator *NSHashEnumerator) error {
+// TryNSEndHashTableEnumeration is like [NSEndHashTableEnumeration] but returns an error
+// instead of panicking if NSEndHashTableEnumeration is unavailable at run time.
+func TryNSEndHashTableEnumeration(enumerator *NSHashEnumerator) error {
 	if _nSEndHashTableEnumeration == nil {
 		return symbolCallError("NSEndHashTableEnumeration", "10.0", _nSEndHashTableEnumerationErr)
 	}
@@ -894,9 +1123,12 @@ func tryNSEndHashTableEnumeration(enumerator *NSHashEnumerator) error {
 
 // NSEndHashTableEnumeration used when finished with an enumerator.
 //
+// It panics if NSEndHashTableEnumeration is unavailable at run time;
+// use [TryNSEndHashTableEnumeration] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Foundation/NSEndHashTableEnumeration(_:)
 func NSEndHashTableEnumeration(enumerator *NSHashEnumerator) {
-	if callErr := tryNSEndHashTableEnumeration(enumerator); callErr != nil {
+	if callErr := TryNSEndHashTableEnumeration(enumerator); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -904,7 +1136,9 @@ func NSEndHashTableEnumeration(enumerator *NSHashEnumerator) {
 var _nSEndMapTableEnumeration func(enumerator *NSMapEnumerator)
 var _nSEndMapTableEnumerationErr error
 
-func tryNSEndMapTableEnumeration(enumerator *NSMapEnumerator) error {
+// TryNSEndMapTableEnumeration is like [NSEndMapTableEnumeration] but returns an error
+// instead of panicking if NSEndMapTableEnumeration is unavailable at run time.
+func TryNSEndMapTableEnumeration(enumerator *NSMapEnumerator) error {
 	if _nSEndMapTableEnumeration == nil {
 		return symbolCallError("NSEndMapTableEnumeration", "10.0", _nSEndMapTableEnumerationErr)
 	}
@@ -914,17 +1148,22 @@ func tryNSEndMapTableEnumeration(enumerator *NSMapEnumerator) error {
 
 // NSEndMapTableEnumeration used when finished with an enumerator.
 //
+// It panics if NSEndMapTableEnumeration is unavailable at run time;
+// use [TryNSEndMapTableEnumeration] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Foundation/NSEndMapTableEnumeration(_:)
 func NSEndMapTableEnumeration(enumerator *NSMapEnumerator) {
-	if callErr := tryNSEndMapTableEnumeration(enumerator); callErr != nil {
+	if callErr := TryNSEndMapTableEnumeration(enumerator); callErr != nil {
 		panic(callErr)
 	}
 }
 
-var _nSEnumerateHashTable func(table *NSHashTable) NSHashEnumerator
+var _nSEnumerateHashTable func(table NSHashTable) NSHashEnumerator
 var _nSEnumerateHashTableErr error
 
-func tryNSEnumerateHashTable(table *NSHashTable) (NSHashEnumerator, error) {
+// TryNSEnumerateHashTable is like [NSEnumerateHashTable] but returns an error
+// instead of panicking if NSEnumerateHashTable is unavailable at run time.
+func TryNSEnumerateHashTable(table NSHashTable) (NSHashEnumerator, error) {
 	if _nSEnumerateHashTable == nil {
 		return NSHashEnumerator{}, symbolCallError("NSEnumerateHashTable", "10.0", _nSEnumerateHashTableErr)
 	}
@@ -933,19 +1172,24 @@ func tryNSEnumerateHashTable(table *NSHashTable) (NSHashEnumerator, error) {
 
 // NSEnumerateHashTable creates an enumerator for the specified hash table.
 //
+// It panics if NSEnumerateHashTable is unavailable at run time;
+// use [TryNSEnumerateHashTable] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Foundation/NSEnumerateHashTable(_:)
-func NSEnumerateHashTable(table *NSHashTable) NSHashEnumerator {
-	result, callErr := tryNSEnumerateHashTable(table)
+func NSEnumerateHashTable(table NSHashTable) NSHashEnumerator {
+	result, callErr := TryNSEnumerateHashTable(table)
 	if callErr != nil {
 		panic(callErr)
 	}
 	return result
 }
 
-var _nSEnumerateMapTable func(table *NSMapTable) NSMapEnumerator
+var _nSEnumerateMapTable func(table NSMapTable) NSMapEnumerator
 var _nSEnumerateMapTableErr error
 
-func tryNSEnumerateMapTable(table *NSMapTable) (NSMapEnumerator, error) {
+// TryNSEnumerateMapTable is like [NSEnumerateMapTable] but returns an error
+// instead of panicking if NSEnumerateMapTable is unavailable at run time.
+func TryNSEnumerateMapTable(table NSMapTable) (NSMapEnumerator, error) {
 	if _nSEnumerateMapTable == nil {
 		return NSMapEnumerator{}, symbolCallError("NSEnumerateMapTable", "10.0", _nSEnumerateMapTableErr)
 	}
@@ -954,9 +1198,12 @@ func tryNSEnumerateMapTable(table *NSMapTable) (NSMapEnumerator, error) {
 
 // NSEnumerateMapTable creates an enumerator for the specified map table.
 //
+// It panics if NSEnumerateMapTable is unavailable at run time;
+// use [TryNSEnumerateMapTable] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Foundation/NSEnumerateMapTable(_:)
-func NSEnumerateMapTable(table *NSMapTable) NSMapEnumerator {
-	result, callErr := tryNSEnumerateMapTable(table)
+func NSEnumerateMapTable(table NSMapTable) NSMapEnumerator {
+	result, callErr := TryNSEnumerateMapTable(table)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -987,7 +1234,9 @@ func NSEqualSizes(aSize corefoundation.CGSize, bSize corefoundation.CGSize) bool
 var _nSExtraRefCount func(object objectivec.Object) uint
 var _nSExtraRefCountErr error
 
-func tryNSExtraRefCount(object objectivec.Object) (uint, error) {
+// TryNSExtraRefCount is like [NSExtraRefCount] but returns an error
+// instead of panicking if NSExtraRefCount is unavailable at run time.
+func TryNSExtraRefCount(object objectivec.Object) (uint, error) {
 	if _nSExtraRefCount == nil {
 		return 0, symbolCallError("NSExtraRefCount", "10.0", _nSExtraRefCountErr)
 	}
@@ -996,9 +1245,12 @@ func tryNSExtraRefCount(object objectivec.Object) (uint, error) {
 
 // NSExtraRefCount returns the specified object’s reference count.
 //
+// It panics if NSExtraRefCount is unavailable at run time;
+// use [TryNSExtraRefCount] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Foundation/NSExtraRefCount
 func NSExtraRefCount(object objectivec.Object) uint {
-	result, callErr := tryNSExtraRefCount(object)
+	result, callErr := TryNSExtraRefCount(object)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1008,7 +1260,9 @@ func NSExtraRefCount(object objectivec.Object) uint {
 var _nSFileTypeForHFSTypeCode func(hfsFileTypeCode uint32) NSString
 var _nSFileTypeForHFSTypeCodeErr error
 
-func tryNSFileTypeForHFSTypeCode(hfsFileTypeCode uint32) (NSString, error) {
+// TryNSFileTypeForHFSTypeCode is like [NSFileTypeForHFSTypeCode] but returns an error
+// instead of panicking if NSFileTypeForHFSTypeCode is unavailable at run time.
+func TryNSFileTypeForHFSTypeCode(hfsFileTypeCode uint32) (NSString, error) {
 	if _nSFileTypeForHFSTypeCode == nil {
 		return NSString{}, symbolCallError("NSFileTypeForHFSTypeCode", "10.0", _nSFileTypeForHFSTypeCodeErr)
 	}
@@ -1017,9 +1271,12 @@ func tryNSFileTypeForHFSTypeCode(hfsFileTypeCode uint32) (NSString, error) {
 
 // NSFileTypeForHFSTypeCode returns a string encoding a file type code.
 //
+// It panics if NSFileTypeForHFSTypeCode is unavailable at run time;
+// use [TryNSFileTypeForHFSTypeCode] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Foundation/NSFileTypeForHFSTypeCode(_:)
 func NSFileTypeForHFSTypeCode(hfsFileTypeCode uint32) NSString {
-	result, callErr := tryNSFileTypeForHFSTypeCode(hfsFileTypeCode)
+	result, callErr := TryNSFileTypeForHFSTypeCode(hfsFileTypeCode)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1029,7 +1286,9 @@ func NSFileTypeForHFSTypeCode(hfsFileTypeCode uint32) NSString {
 var _nSFrameAddress func(frame uint) unsafe.Pointer
 var _nSFrameAddressErr error
 
-func tryNSFrameAddress(frame uint) (unsafe.Pointer, error) {
+// TryNSFrameAddress is like [NSFrameAddress] but returns an error
+// instead of panicking if NSFrameAddress is unavailable at run time.
+func TryNSFrameAddress(frame uint) (unsafe.Pointer, error) {
 	if _nSFrameAddress == nil {
 		return nil, symbolCallError("NSFrameAddress", "10.0", _nSFrameAddressErr)
 	}
@@ -1038,19 +1297,24 @@ func tryNSFrameAddress(frame uint) (unsafe.Pointer, error) {
 
 // NSFrameAddress returns the value of the frame pointer of the specified frame.
 //
+// It panics if NSFrameAddress is unavailable at run time;
+// use [TryNSFrameAddress] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Foundation/NSFrameAddress
 func NSFrameAddress(frame uint) unsafe.Pointer {
-	result, callErr := tryNSFrameAddress(frame)
+	result, callErr := TryNSFrameAddress(frame)
 	if callErr != nil {
 		panic(callErr)
 	}
 	return result
 }
 
-var _nSFreeHashTable func(table *NSHashTable)
+var _nSFreeHashTable func(table NSHashTable)
 var _nSFreeHashTableErr error
 
-func tryNSFreeHashTable(table *NSHashTable) error {
+// TryNSFreeHashTable is like [NSFreeHashTable] but returns an error
+// instead of panicking if NSFreeHashTable is unavailable at run time.
+func TryNSFreeHashTable(table NSHashTable) error {
 	if _nSFreeHashTable == nil {
 		return symbolCallError("NSFreeHashTable", "10.0", _nSFreeHashTableErr)
 	}
@@ -1060,17 +1324,22 @@ func tryNSFreeHashTable(table *NSHashTable) error {
 
 // NSFreeHashTable deletes the specified hash table.
 //
+// It panics if NSFreeHashTable is unavailable at run time;
+// use [TryNSFreeHashTable] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Foundation/NSFreeHashTable(_:)
-func NSFreeHashTable(table *NSHashTable) {
-	if callErr := tryNSFreeHashTable(table); callErr != nil {
+func NSFreeHashTable(table NSHashTable) {
+	if callErr := TryNSFreeHashTable(table); callErr != nil {
 		panic(callErr)
 	}
 }
 
-var _nSFreeMapTable func(table *NSMapTable)
+var _nSFreeMapTable func(table NSMapTable)
 var _nSFreeMapTableErr error
 
-func tryNSFreeMapTable(table *NSMapTable) error {
+// TryNSFreeMapTable is like [NSFreeMapTable] but returns an error
+// instead of panicking if NSFreeMapTable is unavailable at run time.
+func TryNSFreeMapTable(table NSMapTable) error {
 	if _nSFreeMapTable == nil {
 		return symbolCallError("NSFreeMapTable", "10.0", _nSFreeMapTableErr)
 	}
@@ -1080,9 +1349,12 @@ func tryNSFreeMapTable(table *NSMapTable) error {
 
 // NSFreeMapTable deletes the specified map table.
 //
+// It panics if NSFreeMapTable is unavailable at run time;
+// use [TryNSFreeMapTable] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Foundation/NSFreeMapTable(_:)
-func NSFreeMapTable(table *NSMapTable) {
-	if callErr := tryNSFreeMapTable(table); callErr != nil {
+func NSFreeMapTable(table NSMapTable) {
+	if callErr := TryNSFreeMapTable(table); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -1090,7 +1362,9 @@ func NSFreeMapTable(table *NSMapTable) {
 var _nSFullUserName func() NSString
 var _nSFullUserNameErr error
 
-func tryNSFullUserName() (NSString, error) {
+// TryNSFullUserName is like [NSFullUserName] but returns an error
+// instead of panicking if NSFullUserName is unavailable at run time.
+func TryNSFullUserName() (NSString, error) {
 	if _nSFullUserName == nil {
 		return NSString{}, symbolCallError("NSFullUserName", "10.0", _nSFullUserNameErr)
 	}
@@ -1099,9 +1373,12 @@ func tryNSFullUserName() (NSString, error) {
 
 // NSFullUserName returns a string containing the full name of the current user.
 //
+// It panics if NSFullUserName is unavailable at run time;
+// use [TryNSFullUserName] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Foundation/NSFullUserName()
 func NSFullUserName() NSString {
-	result, callErr := tryNSFullUserName()
+	result, callErr := TryNSFullUserName()
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1111,7 +1388,9 @@ func NSFullUserName() NSString {
 var _nSGetSizeAndAlignment func(typePtr string, sizep *uint, alignp *uint) *byte
 var _nSGetSizeAndAlignmentErr error
 
-func tryNSGetSizeAndAlignment(typePtr string, sizep *uint, alignp *uint) (*byte, error) {
+// TryNSGetSizeAndAlignment is like [NSGetSizeAndAlignment] but returns an error
+// instead of panicking if NSGetSizeAndAlignment is unavailable at run time.
+func TryNSGetSizeAndAlignment(typePtr string, sizep *uint, alignp *uint) (*byte, error) {
 	if _nSGetSizeAndAlignment == nil {
 		return nil, symbolCallError("NSGetSizeAndAlignment", "10.0", _nSGetSizeAndAlignmentErr)
 	}
@@ -1120,9 +1399,12 @@ func tryNSGetSizeAndAlignment(typePtr string, sizep *uint, alignp *uint) (*byte,
 
 // NSGetSizeAndAlignment obtains the actual size and the aligned size of an encoded type.
 //
+// It panics if NSGetSizeAndAlignment is unavailable at run time;
+// use [TryNSGetSizeAndAlignment] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Foundation/NSGetSizeAndAlignment(_:_:_:)
 func NSGetSizeAndAlignment(typePtr string, sizep *uint, alignp *uint) *byte {
-	result, callErr := tryNSGetSizeAndAlignment(typePtr, sizep, alignp)
+	result, callErr := TryNSGetSizeAndAlignment(typePtr, sizep, alignp)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1132,7 +1414,9 @@ func NSGetSizeAndAlignment(typePtr string, sizep *uint, alignp *uint) *byte {
 var _nSGetUncaughtExceptionHandler func() unsafe.Pointer
 var _nSGetUncaughtExceptionHandlerErr error
 
-func tryNSGetUncaughtExceptionHandler() (unsafe.Pointer, error) {
+// TryNSGetUncaughtExceptionHandler is like [NSGetUncaughtExceptionHandler] but returns an error
+// instead of panicking if NSGetUncaughtExceptionHandler is unavailable at run time.
+func TryNSGetUncaughtExceptionHandler() (unsafe.Pointer, error) {
 	if _nSGetUncaughtExceptionHandler == nil {
 		return nil, symbolCallError("NSGetUncaughtExceptionHandler", "10.0", _nSGetUncaughtExceptionHandlerErr)
 	}
@@ -1141,9 +1425,12 @@ func tryNSGetUncaughtExceptionHandler() (unsafe.Pointer, error) {
 
 // NSGetUncaughtExceptionHandler returns the top-level error handler.
 //
+// It panics if NSGetUncaughtExceptionHandler is unavailable at run time;
+// use [TryNSGetUncaughtExceptionHandler] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Foundation/NSGetUncaughtExceptionHandler()
 func NSGetUncaughtExceptionHandler() unsafe.Pointer {
-	result, callErr := tryNSGetUncaughtExceptionHandler()
+	result, callErr := TryNSGetUncaughtExceptionHandler()
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1153,7 +1440,9 @@ func NSGetUncaughtExceptionHandler() unsafe.Pointer {
 var _nSHFSTypeCodeFromFileType func(fileTypeString NSString) uint32
 var _nSHFSTypeCodeFromFileTypeErr error
 
-func tryNSHFSTypeCodeFromFileType(fileTypeString NSString) (uint32, error) {
+// TryNSHFSTypeCodeFromFileType is like [NSHFSTypeCodeFromFileType] but returns an error
+// instead of panicking if NSHFSTypeCodeFromFileType is unavailable at run time.
+func TryNSHFSTypeCodeFromFileType(fileTypeString NSString) (uint32, error) {
 	if _nSHFSTypeCodeFromFileType == nil {
 		return 0, symbolCallError("NSHFSTypeCodeFromFileType", "10.0", _nSHFSTypeCodeFromFileTypeErr)
 	}
@@ -1162,9 +1451,12 @@ func tryNSHFSTypeCodeFromFileType(fileTypeString NSString) (uint32, error) {
 
 // NSHFSTypeCodeFromFileType returns a file type code.
 //
+// It panics if NSHFSTypeCodeFromFileType is unavailable at run time;
+// use [TryNSHFSTypeCodeFromFileType] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Foundation/NSHFSTypeCodeFromFileType(_:)
 func NSHFSTypeCodeFromFileType(fileTypeString NSString) uint32 {
-	result, callErr := tryNSHFSTypeCodeFromFileType(fileTypeString)
+	result, callErr := TryNSHFSTypeCodeFromFileType(fileTypeString)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1174,7 +1466,9 @@ func NSHFSTypeCodeFromFileType(fileTypeString NSString) uint32 {
 var _nSHFSTypeOfFile func(fullFilePath NSString) NSString
 var _nSHFSTypeOfFileErr error
 
-func tryNSHFSTypeOfFile(fullFilePath NSString) (NSString, error) {
+// TryNSHFSTypeOfFile is like [NSHFSTypeOfFile] but returns an error
+// instead of panicking if NSHFSTypeOfFile is unavailable at run time.
+func TryNSHFSTypeOfFile(fullFilePath NSString) (NSString, error) {
 	if _nSHFSTypeOfFile == nil {
 		return NSString{}, symbolCallError("NSHFSTypeOfFile", "10.0", _nSHFSTypeOfFileErr)
 	}
@@ -1183,19 +1477,24 @@ func tryNSHFSTypeOfFile(fullFilePath NSString) (NSString, error) {
 
 // NSHFSTypeOfFile returns a string encoding a file type.
 //
+// It panics if NSHFSTypeOfFile is unavailable at run time;
+// use [TryNSHFSTypeOfFile] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Foundation/NSHFSTypeOfFile(_:)
 func NSHFSTypeOfFile(fullFilePath NSString) NSString {
-	result, callErr := tryNSHFSTypeOfFile(fullFilePath)
+	result, callErr := TryNSHFSTypeOfFile(fullFilePath)
 	if callErr != nil {
 		panic(callErr)
 	}
 	return result
 }
 
-var _nSHashGet func(table *NSHashTable, pointer unsafe.Pointer) unsafe.Pointer
+var _nSHashGet func(table NSHashTable, pointer unsafe.Pointer) unsafe.Pointer
 var _nSHashGetErr error
 
-func tryNSHashGet(table *NSHashTable, pointer unsafe.Pointer) (unsafe.Pointer, error) {
+// TryNSHashGet is like [NSHashGet] but returns an error
+// instead of panicking if NSHashGet is unavailable at run time.
+func TryNSHashGet(table NSHashTable, pointer unsafe.Pointer) (unsafe.Pointer, error) {
 	if _nSHashGet == nil {
 		return nil, symbolCallError("NSHashGet", "10.0", _nSHashGetErr)
 	}
@@ -1204,19 +1503,24 @@ func tryNSHashGet(table *NSHashTable, pointer unsafe.Pointer) (unsafe.Pointer, e
 
 // NSHashGet returns an element of the hash table.
 //
+// It panics if NSHashGet is unavailable at run time;
+// use [TryNSHashGet] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Foundation/NSHashGet(_:_:)
-func NSHashGet(table *NSHashTable, pointer unsafe.Pointer) unsafe.Pointer {
-	result, callErr := tryNSHashGet(table, pointer)
+func NSHashGet(table NSHashTable, pointer unsafe.Pointer) unsafe.Pointer {
+	result, callErr := TryNSHashGet(table, pointer)
 	if callErr != nil {
 		panic(callErr)
 	}
 	return result
 }
 
-var _nSHashInsert func(table *NSHashTable, pointer unsafe.Pointer)
+var _nSHashInsert func(table NSHashTable, pointer unsafe.Pointer)
 var _nSHashInsertErr error
 
-func tryNSHashInsert(table *NSHashTable, pointer unsafe.Pointer) error {
+// TryNSHashInsert is like [NSHashInsert] but returns an error
+// instead of panicking if NSHashInsert is unavailable at run time.
+func TryNSHashInsert(table NSHashTable, pointer unsafe.Pointer) error {
 	if _nSHashInsert == nil {
 		return symbolCallError("NSHashInsert", "10.0", _nSHashInsertErr)
 	}
@@ -1226,17 +1530,22 @@ func tryNSHashInsert(table *NSHashTable, pointer unsafe.Pointer) error {
 
 // NSHashInsert adds an element to the specified hash table.
 //
+// It panics if NSHashInsert is unavailable at run time;
+// use [TryNSHashInsert] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Foundation/NSHashInsert(_:_:)
-func NSHashInsert(table *NSHashTable, pointer unsafe.Pointer) {
-	if callErr := tryNSHashInsert(table, pointer); callErr != nil {
+func NSHashInsert(table NSHashTable, pointer unsafe.Pointer) {
+	if callErr := TryNSHashInsert(table, pointer); callErr != nil {
 		panic(callErr)
 	}
 }
 
-var _nSHashInsertIfAbsent func(table *NSHashTable, pointer unsafe.Pointer) unsafe.Pointer
+var _nSHashInsertIfAbsent func(table NSHashTable, pointer unsafe.Pointer) unsafe.Pointer
 var _nSHashInsertIfAbsentErr error
 
-func tryNSHashInsertIfAbsent(table *NSHashTable, pointer unsafe.Pointer) (unsafe.Pointer, error) {
+// TryNSHashInsertIfAbsent is like [NSHashInsertIfAbsent] but returns an error
+// instead of panicking if NSHashInsertIfAbsent is unavailable at run time.
+func TryNSHashInsertIfAbsent(table NSHashTable, pointer unsafe.Pointer) (unsafe.Pointer, error) {
 	if _nSHashInsertIfAbsent == nil {
 		return nil, symbolCallError("NSHashInsertIfAbsent", "10.0", _nSHashInsertIfAbsentErr)
 	}
@@ -1245,19 +1554,24 @@ func tryNSHashInsertIfAbsent(table *NSHashTable, pointer unsafe.Pointer) (unsafe
 
 // NSHashInsertIfAbsent adds an element to the specified hash table only if the table does not already contain the element.
 //
+// It panics if NSHashInsertIfAbsent is unavailable at run time;
+// use [TryNSHashInsertIfAbsent] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Foundation/NSHashInsertIfAbsent(_:_:)
-func NSHashInsertIfAbsent(table *NSHashTable, pointer unsafe.Pointer) unsafe.Pointer {
-	result, callErr := tryNSHashInsertIfAbsent(table, pointer)
+func NSHashInsertIfAbsent(table NSHashTable, pointer unsafe.Pointer) unsafe.Pointer {
+	result, callErr := TryNSHashInsertIfAbsent(table, pointer)
 	if callErr != nil {
 		panic(callErr)
 	}
 	return result
 }
 
-var _nSHashInsertKnownAbsent func(table *NSHashTable, pointer unsafe.Pointer)
+var _nSHashInsertKnownAbsent func(table NSHashTable, pointer unsafe.Pointer)
 var _nSHashInsertKnownAbsentErr error
 
-func tryNSHashInsertKnownAbsent(table *NSHashTable, pointer unsafe.Pointer) error {
+// TryNSHashInsertKnownAbsent is like [NSHashInsertKnownAbsent] but returns an error
+// instead of panicking if NSHashInsertKnownAbsent is unavailable at run time.
+func TryNSHashInsertKnownAbsent(table NSHashTable, pointer unsafe.Pointer) error {
 	if _nSHashInsertKnownAbsent == nil {
 		return symbolCallError("NSHashInsertKnownAbsent", "10.0", _nSHashInsertKnownAbsentErr)
 	}
@@ -1267,17 +1581,22 @@ func tryNSHashInsertKnownAbsent(table *NSHashTable, pointer unsafe.Pointer) erro
 
 // NSHashInsertKnownAbsent adds an element to the specified hash table.
 //
+// It panics if NSHashInsertKnownAbsent is unavailable at run time;
+// use [TryNSHashInsertKnownAbsent] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Foundation/NSHashInsertKnownAbsent(_:_:)
-func NSHashInsertKnownAbsent(table *NSHashTable, pointer unsafe.Pointer) {
-	if callErr := tryNSHashInsertKnownAbsent(table, pointer); callErr != nil {
+func NSHashInsertKnownAbsent(table NSHashTable, pointer unsafe.Pointer) {
+	if callErr := TryNSHashInsertKnownAbsent(table, pointer); callErr != nil {
 		panic(callErr)
 	}
 }
 
-var _nSHashRemove func(table *NSHashTable, pointer unsafe.Pointer)
+var _nSHashRemove func(table NSHashTable, pointer unsafe.Pointer)
 var _nSHashRemoveErr error
 
-func tryNSHashRemove(table *NSHashTable, pointer unsafe.Pointer) error {
+// TryNSHashRemove is like [NSHashRemove] but returns an error
+// instead of panicking if NSHashRemove is unavailable at run time.
+func TryNSHashRemove(table NSHashTable, pointer unsafe.Pointer) error {
 	if _nSHashRemove == nil {
 		return symbolCallError("NSHashRemove", "10.0", _nSHashRemoveErr)
 	}
@@ -1287,9 +1606,12 @@ func tryNSHashRemove(table *NSHashTable, pointer unsafe.Pointer) error {
 
 // NSHashRemove removes an element from the specified hash table.
 //
+// It panics if NSHashRemove is unavailable at run time;
+// use [TryNSHashRemove] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Foundation/NSHashRemove(_:_:)
-func NSHashRemove(table *NSHashTable, pointer unsafe.Pointer) {
-	if callErr := tryNSHashRemove(table, pointer); callErr != nil {
+func NSHashRemove(table NSHashTable, pointer unsafe.Pointer) {
+	if callErr := TryNSHashRemove(table, pointer); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -1297,7 +1619,9 @@ func NSHashRemove(table *NSHashTable, pointer unsafe.Pointer) {
 var _nSHomeDirectory func() NSString
 var _nSHomeDirectoryErr error
 
-func tryNSHomeDirectory() (NSString, error) {
+// TryNSHomeDirectory is like [NSHomeDirectory] but returns an error
+// instead of panicking if NSHomeDirectory is unavailable at run time.
+func TryNSHomeDirectory() (NSString, error) {
 	if _nSHomeDirectory == nil {
 		return NSString{}, symbolCallError("NSHomeDirectory", "10.0", _nSHomeDirectoryErr)
 	}
@@ -1306,9 +1630,12 @@ func tryNSHomeDirectory() (NSString, error) {
 
 // NSHomeDirectory returns the path to either the user’s or application’s home directory, depending on the platform.
 //
+// It panics if NSHomeDirectory is unavailable at run time;
+// use [TryNSHomeDirectory] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Foundation/NSHomeDirectory()
 func NSHomeDirectory() NSString {
-	result, callErr := tryNSHomeDirectory()
+	result, callErr := TryNSHomeDirectory()
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1318,7 +1645,9 @@ func NSHomeDirectory() NSString {
 var _nSHomeDirectoryForUser func(userName NSString) NSString
 var _nSHomeDirectoryForUserErr error
 
-func tryNSHomeDirectoryForUser(userName NSString) (NSString, error) {
+// TryNSHomeDirectoryForUser is like [NSHomeDirectoryForUser] but returns an error
+// instead of panicking if NSHomeDirectoryForUser is unavailable at run time.
+func TryNSHomeDirectoryForUser(userName NSString) (NSString, error) {
 	if _nSHomeDirectoryForUser == nil {
 		return NSString{}, symbolCallError("NSHomeDirectoryForUser", "10.0", _nSHomeDirectoryForUserErr)
 	}
@@ -1327,9 +1656,12 @@ func tryNSHomeDirectoryForUser(userName NSString) (NSString, error) {
 
 // NSHomeDirectoryForUser returns the path to a given user’s home directory.
 //
+// It panics if NSHomeDirectoryForUser is unavailable at run time;
+// use [TryNSHomeDirectoryForUser] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Foundation/NSHomeDirectoryForUser(_:)
 func NSHomeDirectoryForUser(userName NSString) NSString {
-	result, callErr := tryNSHomeDirectoryForUser(userName)
+	result, callErr := TryNSHomeDirectoryForUser(userName)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1339,7 +1671,9 @@ func NSHomeDirectoryForUser(userName NSString) NSString {
 var _nSIncrementExtraRefCount func(object objectivec.Object)
 var _nSIncrementExtraRefCountErr error
 
-func tryNSIncrementExtraRefCount(object objectivec.Object) error {
+// TryNSIncrementExtraRefCount is like [NSIncrementExtraRefCount] but returns an error
+// instead of panicking if NSIncrementExtraRefCount is unavailable at run time.
+func TryNSIncrementExtraRefCount(object objectivec.Object) error {
 	if _nSIncrementExtraRefCount == nil {
 		return symbolCallError("NSIncrementExtraRefCount", "10.0", _nSIncrementExtraRefCountErr)
 	}
@@ -1349,9 +1683,12 @@ func tryNSIncrementExtraRefCount(object objectivec.Object) error {
 
 // NSIncrementExtraRefCount increments the specified object’s reference count.
 //
+// It panics if NSIncrementExtraRefCount is unavailable at run time;
+// use [TryNSIncrementExtraRefCount] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Foundation/NSIncrementExtraRefCount
 func NSIncrementExtraRefCount(object objectivec.Object) {
-	if callErr := tryNSIncrementExtraRefCount(object); callErr != nil {
+	if callErr := TryNSIncrementExtraRefCount(object); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -1408,7 +1745,9 @@ func NSIsEmptyRect(aRect corefoundation.CGRect) bool {
 var _nSIsFreedObject func(anObject objectivec.Object) bool
 var _nSIsFreedObjectErr error
 
-func tryNSIsFreedObject(anObject objectivec.Object) (bool, error) {
+// TryNSIsFreedObject is like [NSIsFreedObject] but returns an error
+// instead of panicking if NSIsFreedObject is unavailable at run time.
+func TryNSIsFreedObject(anObject objectivec.Object) (bool, error) {
 	if _nSIsFreedObject == nil {
 		return false, symbolCallError("NSIsFreedObject", "10.0", _nSIsFreedObjectErr)
 	}
@@ -1417,9 +1756,12 @@ func tryNSIsFreedObject(anObject objectivec.Object) (bool, error) {
 
 // NSIsFreedObject returns a Boolean indicating whether the specified object has been freed.
 //
+// It panics if NSIsFreedObject is unavailable at run time;
+// use [TryNSIsFreedObject] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Foundation/NSIsFreedObject
 func NSIsFreedObject(anObject objectivec.Object) bool {
-	result, callErr := tryNSIsFreedObject(anObject)
+	result, callErr := TryNSIsFreedObject(anObject)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1429,7 +1771,9 @@ func NSIsFreedObject(anObject objectivec.Object) bool {
 var _nSLog func(format NSString)
 var _nSLogErr error
 
-func tryNSLog(format NSString) error {
+// TryNSLog is like [NSLog] but returns an error
+// instead of panicking if NSLog is unavailable at run time.
+func TryNSLog(format NSString) error {
 	if _nSLog == nil {
 		return symbolCallError("NSLog", "10.0", _nSLogErr)
 	}
@@ -1439,9 +1783,12 @@ func tryNSLog(format NSString) error {
 
 // NSLog logs an error message to the Apple System Log facility.
 //
+// It panics if NSLog is unavailable at run time;
+// use [TryNSLog] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Foundation/NSLog
 func NSLog(format NSString) {
-	if callErr := tryNSLog(format); callErr != nil {
+	if callErr := TryNSLog(format); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -1449,7 +1796,9 @@ func NSLog(format NSString) {
 var _nSLogPageSize func() uint
 var _nSLogPageSizeErr error
 
-func tryNSLogPageSize() (uint, error) {
+// TryNSLogPageSize is like [NSLogPageSize] but returns an error
+// instead of panicking if NSLogPageSize is unavailable at run time.
+func TryNSLogPageSize() (uint, error) {
 	if _nSLogPageSize == nil {
 		return 0, symbolCallError("NSLogPageSize", "10.0", _nSLogPageSizeErr)
 	}
@@ -1458,9 +1807,12 @@ func tryNSLogPageSize() (uint, error) {
 
 // NSLogPageSize returns the binary log of the page size.
 //
+// It panics if NSLogPageSize is unavailable at run time;
+// use [TryNSLogPageSize] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Foundation/NSLogPageSize()
 func NSLogPageSize() uint {
-	result, callErr := tryNSLogPageSize()
+	result, callErr := TryNSLogPageSize()
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1470,7 +1822,9 @@ func NSLogPageSize() uint {
 var _nSLogv func(format NSString, args kernel.Va_list)
 var _nSLogvErr error
 
-func tryNSLogv(format NSString, args kernel.Va_list) error {
+// TryNSLogv is like [NSLogv] but returns an error
+// instead of panicking if NSLogv is unavailable at run time.
+func TryNSLogv(format NSString, args kernel.Va_list) error {
 	if _nSLogv == nil {
 		return symbolCallError("NSLogv", "10.0", _nSLogvErr)
 	}
@@ -1480,17 +1834,22 @@ func tryNSLogv(format NSString, args kernel.Va_list) error {
 
 // NSLogv logs an error message to the Apple System Log facility.
 //
+// It panics if NSLogv is unavailable at run time;
+// use [TryNSLogv] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Foundation/NSLogv(_:_:)
 func NSLogv(format NSString, args kernel.Va_list) {
-	if callErr := tryNSLogv(format, args); callErr != nil {
+	if callErr := TryNSLogv(format, args); callErr != nil {
 		panic(callErr)
 	}
 }
 
-var _nSMapGet func(table *NSMapTable, key unsafe.Pointer) unsafe.Pointer
+var _nSMapGet func(table NSMapTable, key unsafe.Pointer) unsafe.Pointer
 var _nSMapGetErr error
 
-func tryNSMapGet(table *NSMapTable, key unsafe.Pointer) (unsafe.Pointer, error) {
+// TryNSMapGet is like [NSMapGet] but returns an error
+// instead of panicking if NSMapGet is unavailable at run time.
+func TryNSMapGet(table NSMapTable, key unsafe.Pointer) (unsafe.Pointer, error) {
 	if _nSMapGet == nil {
 		return nil, symbolCallError("NSMapGet", "10.0", _nSMapGetErr)
 	}
@@ -1499,19 +1858,24 @@ func tryNSMapGet(table *NSMapTable, key unsafe.Pointer) (unsafe.Pointer, error) 
 
 // NSMapGet returns a map table value for the specified key.
 //
+// It panics if NSMapGet is unavailable at run time;
+// use [TryNSMapGet] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Foundation/NSMapGet(_:_:)
-func NSMapGet(table *NSMapTable, key unsafe.Pointer) unsafe.Pointer {
-	result, callErr := tryNSMapGet(table, key)
+func NSMapGet(table NSMapTable, key unsafe.Pointer) unsafe.Pointer {
+	result, callErr := TryNSMapGet(table, key)
 	if callErr != nil {
 		panic(callErr)
 	}
 	return result
 }
 
-var _nSMapInsert func(table *NSMapTable, key unsafe.Pointer, value unsafe.Pointer)
+var _nSMapInsert func(table NSMapTable, key unsafe.Pointer, value unsafe.Pointer)
 var _nSMapInsertErr error
 
-func tryNSMapInsert(table *NSMapTable, key unsafe.Pointer, value unsafe.Pointer) error {
+// TryNSMapInsert is like [NSMapInsert] but returns an error
+// instead of panicking if NSMapInsert is unavailable at run time.
+func TryNSMapInsert(table NSMapTable, key unsafe.Pointer, value unsafe.Pointer) error {
 	if _nSMapInsert == nil {
 		return symbolCallError("NSMapInsert", "10.0", _nSMapInsertErr)
 	}
@@ -1521,17 +1885,22 @@ func tryNSMapInsert(table *NSMapTable, key unsafe.Pointer, value unsafe.Pointer)
 
 // NSMapInsert inserts a key-value pair into the specified table.
 //
+// It panics if NSMapInsert is unavailable at run time;
+// use [TryNSMapInsert] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Foundation/NSMapInsert(_:_:_:)
-func NSMapInsert(table *NSMapTable, key unsafe.Pointer, value unsafe.Pointer) {
-	if callErr := tryNSMapInsert(table, key, value); callErr != nil {
+func NSMapInsert(table NSMapTable, key unsafe.Pointer, value unsafe.Pointer) {
+	if callErr := TryNSMapInsert(table, key, value); callErr != nil {
 		panic(callErr)
 	}
 }
 
-var _nSMapInsertIfAbsent func(table *NSMapTable, key unsafe.Pointer, value unsafe.Pointer) unsafe.Pointer
+var _nSMapInsertIfAbsent func(table NSMapTable, key unsafe.Pointer, value unsafe.Pointer) unsafe.Pointer
 var _nSMapInsertIfAbsentErr error
 
-func tryNSMapInsertIfAbsent(table *NSMapTable, key unsafe.Pointer, value unsafe.Pointer) (unsafe.Pointer, error) {
+// TryNSMapInsertIfAbsent is like [NSMapInsertIfAbsent] but returns an error
+// instead of panicking if NSMapInsertIfAbsent is unavailable at run time.
+func TryNSMapInsertIfAbsent(table NSMapTable, key unsafe.Pointer, value unsafe.Pointer) (unsafe.Pointer, error) {
 	if _nSMapInsertIfAbsent == nil {
 		return nil, symbolCallError("NSMapInsertIfAbsent", "10.0", _nSMapInsertIfAbsentErr)
 	}
@@ -1540,19 +1909,24 @@ func tryNSMapInsertIfAbsent(table *NSMapTable, key unsafe.Pointer, value unsafe.
 
 // NSMapInsertIfAbsent inserts a key-value pair into the specified table.
 //
+// It panics if NSMapInsertIfAbsent is unavailable at run time;
+// use [TryNSMapInsertIfAbsent] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Foundation/NSMapInsertIfAbsent(_:_:_:)
-func NSMapInsertIfAbsent(table *NSMapTable, key unsafe.Pointer, value unsafe.Pointer) unsafe.Pointer {
-	result, callErr := tryNSMapInsertIfAbsent(table, key, value)
+func NSMapInsertIfAbsent(table NSMapTable, key unsafe.Pointer, value unsafe.Pointer) unsafe.Pointer {
+	result, callErr := TryNSMapInsertIfAbsent(table, key, value)
 	if callErr != nil {
 		panic(callErr)
 	}
 	return result
 }
 
-var _nSMapInsertKnownAbsent func(table *NSMapTable, key unsafe.Pointer, value unsafe.Pointer)
+var _nSMapInsertKnownAbsent func(table NSMapTable, key unsafe.Pointer, value unsafe.Pointer)
 var _nSMapInsertKnownAbsentErr error
 
-func tryNSMapInsertKnownAbsent(table *NSMapTable, key unsafe.Pointer, value unsafe.Pointer) error {
+// TryNSMapInsertKnownAbsent is like [NSMapInsertKnownAbsent] but returns an error
+// instead of panicking if NSMapInsertKnownAbsent is unavailable at run time.
+func TryNSMapInsertKnownAbsent(table NSMapTable, key unsafe.Pointer, value unsafe.Pointer) error {
 	if _nSMapInsertKnownAbsent == nil {
 		return symbolCallError("NSMapInsertKnownAbsent", "10.0", _nSMapInsertKnownAbsentErr)
 	}
@@ -1562,17 +1936,22 @@ func tryNSMapInsertKnownAbsent(table *NSMapTable, key unsafe.Pointer, value unsa
 
 // NSMapInsertKnownAbsent inserts a key-value pair into the specified table if the pair had not been previously added.
 //
+// It panics if NSMapInsertKnownAbsent is unavailable at run time;
+// use [TryNSMapInsertKnownAbsent] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Foundation/NSMapInsertKnownAbsent(_:_:_:)
-func NSMapInsertKnownAbsent(table *NSMapTable, key unsafe.Pointer, value unsafe.Pointer) {
-	if callErr := tryNSMapInsertKnownAbsent(table, key, value); callErr != nil {
+func NSMapInsertKnownAbsent(table NSMapTable, key unsafe.Pointer, value unsafe.Pointer) {
+	if callErr := TryNSMapInsertKnownAbsent(table, key, value); callErr != nil {
 		panic(callErr)
 	}
 }
 
-var _nSMapMember func(table *NSMapTable, key unsafe.Pointer, originalKey unsafe.Pointer, value unsafe.Pointer) bool
+var _nSMapMember func(table NSMapTable, key unsafe.Pointer, originalKey unsafe.Pointer, value unsafe.Pointer) bool
 var _nSMapMemberErr error
 
-func tryNSMapMember(table *NSMapTable, key unsafe.Pointer, originalKey unsafe.Pointer, value unsafe.Pointer) (bool, error) {
+// TryNSMapMember is like [NSMapMember] but returns an error
+// instead of panicking if NSMapMember is unavailable at run time.
+func TryNSMapMember(table NSMapTable, key unsafe.Pointer, originalKey unsafe.Pointer, value unsafe.Pointer) (bool, error) {
 	if _nSMapMember == nil {
 		return false, symbolCallError("NSMapMember", "10.0", _nSMapMemberErr)
 	}
@@ -1581,19 +1960,24 @@ func tryNSMapMember(table *NSMapTable, key unsafe.Pointer, originalKey unsafe.Po
 
 // NSMapMember indicates whether a given table contains a given key.
 //
+// It panics if NSMapMember is unavailable at run time;
+// use [TryNSMapMember] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Foundation/NSMapMember(_:_:_:_:)
-func NSMapMember(table *NSMapTable, key unsafe.Pointer, originalKey unsafe.Pointer, value unsafe.Pointer) bool {
-	result, callErr := tryNSMapMember(table, key, originalKey, value)
+func NSMapMember(table NSMapTable, key unsafe.Pointer, originalKey unsafe.Pointer, value unsafe.Pointer) bool {
+	result, callErr := TryNSMapMember(table, key, originalKey, value)
 	if callErr != nil {
 		panic(callErr)
 	}
 	return result
 }
 
-var _nSMapRemove func(table *NSMapTable, key unsafe.Pointer)
+var _nSMapRemove func(table NSMapTable, key unsafe.Pointer)
 var _nSMapRemoveErr error
 
-func tryNSMapRemove(table *NSMapTable, key unsafe.Pointer) error {
+// TryNSMapRemove is like [NSMapRemove] but returns an error
+// instead of panicking if NSMapRemove is unavailable at run time.
+func TryNSMapRemove(table NSMapTable, key unsafe.Pointer) error {
 	if _nSMapRemove == nil {
 		return symbolCallError("NSMapRemove", "10.0", _nSMapRemoveErr)
 	}
@@ -1603,9 +1987,12 @@ func tryNSMapRemove(table *NSMapTable, key unsafe.Pointer) error {
 
 // NSMapRemove removes a key and corresponding value from the specified table.
 //
+// It panics if NSMapRemove is unavailable at run time;
+// use [TryNSMapRemove] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Foundation/NSMapRemove(_:_:)
-func NSMapRemove(table *NSMapTable, key unsafe.Pointer) {
-	if callErr := tryNSMapRemove(table, key); callErr != nil {
+func NSMapRemove(table NSMapTable, key unsafe.Pointer) {
+	if callErr := TryNSMapRemove(table, key); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -1620,7 +2007,9 @@ func NSMouseInRect(aPoint corefoundation.CGPoint, aRect corefoundation.CGRect, f
 var _nSNextHashEnumeratorItem func(enumerator *NSHashEnumerator) unsafe.Pointer
 var _nSNextHashEnumeratorItemErr error
 
-func tryNSNextHashEnumeratorItem(enumerator *NSHashEnumerator) (unsafe.Pointer, error) {
+// TryNSNextHashEnumeratorItem is like [NSNextHashEnumeratorItem] but returns an error
+// instead of panicking if NSNextHashEnumeratorItem is unavailable at run time.
+func TryNSNextHashEnumeratorItem(enumerator *NSHashEnumerator) (unsafe.Pointer, error) {
 	if _nSNextHashEnumeratorItem == nil {
 		return nil, symbolCallError("NSNextHashEnumeratorItem", "10.0", _nSNextHashEnumeratorItemErr)
 	}
@@ -1629,9 +2018,12 @@ func tryNSNextHashEnumeratorItem(enumerator *NSHashEnumerator) (unsafe.Pointer, 
 
 // NSNextHashEnumeratorItem returns the next hash-table element in the enumeration.
 //
+// It panics if NSNextHashEnumeratorItem is unavailable at run time;
+// use [TryNSNextHashEnumeratorItem] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Foundation/NSNextHashEnumeratorItem(_:)
 func NSNextHashEnumeratorItem(enumerator *NSHashEnumerator) unsafe.Pointer {
-	result, callErr := tryNSNextHashEnumeratorItem(enumerator)
+	result, callErr := TryNSNextHashEnumeratorItem(enumerator)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1641,7 +2033,9 @@ func NSNextHashEnumeratorItem(enumerator *NSHashEnumerator) unsafe.Pointer {
 var _nSNextMapEnumeratorPair func(enumerator *NSMapEnumerator, key unsafe.Pointer, value unsafe.Pointer) bool
 var _nSNextMapEnumeratorPairErr error
 
-func tryNSNextMapEnumeratorPair(enumerator *NSMapEnumerator, key unsafe.Pointer, value unsafe.Pointer) (bool, error) {
+// TryNSNextMapEnumeratorPair is like [NSNextMapEnumeratorPair] but returns an error
+// instead of panicking if NSNextMapEnumeratorPair is unavailable at run time.
+func TryNSNextMapEnumeratorPair(enumerator *NSMapEnumerator, key unsafe.Pointer, value unsafe.Pointer) (bool, error) {
 	if _nSNextMapEnumeratorPair == nil {
 		return false, symbolCallError("NSNextMapEnumeratorPair", "10.0", _nSNextMapEnumeratorPairErr)
 	}
@@ -1650,9 +2044,12 @@ func tryNSNextMapEnumeratorPair(enumerator *NSMapEnumerator, key unsafe.Pointer,
 
 // NSNextMapEnumeratorPair returns a Boolean value that indicates whether the next map-table pair in the enumeration are set.
 //
+// It panics if NSNextMapEnumeratorPair is unavailable at run time;
+// use [TryNSNextMapEnumeratorPair] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Foundation/NSNextMapEnumeratorPair(_:_:_:)
 func NSNextMapEnumeratorPair(enumerator *NSMapEnumerator, key unsafe.Pointer, value unsafe.Pointer) bool {
-	result, callErr := tryNSNextMapEnumeratorPair(enumerator, key, value)
+	result, callErr := TryNSNextMapEnumeratorPair(enumerator, key, value)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1669,7 +2066,9 @@ func NSOffsetRect(aRect corefoundation.CGRect, dX float64, dY float64) corefound
 var _nSOpenStepRootDirectory func() NSString
 var _nSOpenStepRootDirectoryErr error
 
-func tryNSOpenStepRootDirectory() (NSString, error) {
+// TryNSOpenStepRootDirectory is like [NSOpenStepRootDirectory] but returns an error
+// instead of panicking if NSOpenStepRootDirectory is unavailable at run time.
+func TryNSOpenStepRootDirectory() (NSString, error) {
 	if _nSOpenStepRootDirectory == nil {
 		return NSString{}, symbolCallError("NSOpenStepRootDirectory", "10.0", _nSOpenStepRootDirectoryErr)
 	}
@@ -1678,9 +2077,12 @@ func tryNSOpenStepRootDirectory() (NSString, error) {
 
 // NSOpenStepRootDirectory returns the root directory of the user’s system.
 //
+// It panics if NSOpenStepRootDirectory is unavailable at run time;
+// use [TryNSOpenStepRootDirectory] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Foundation/NSOpenStepRootDirectory()
 func NSOpenStepRootDirectory() NSString {
-	result, callErr := tryNSOpenStepRootDirectory()
+	result, callErr := TryNSOpenStepRootDirectory()
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1690,7 +2092,9 @@ func NSOpenStepRootDirectory() NSString {
 var _nSPageSize func() uint
 var _nSPageSizeErr error
 
-func tryNSPageSize() (uint, error) {
+// TryNSPageSize is like [NSPageSize] but returns an error
+// instead of panicking if NSPageSize is unavailable at run time.
+func TryNSPageSize() (uint, error) {
 	if _nSPageSize == nil {
 		return 0, symbolCallError("NSPageSize", "10.0", _nSPageSizeErr)
 	}
@@ -1699,9 +2103,12 @@ func tryNSPageSize() (uint, error) {
 
 // NSPageSize returns the number of bytes in a page.
 //
+// It panics if NSPageSize is unavailable at run time;
+// use [TryNSPageSize] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Foundation/NSPageSize()
 func NSPageSize() uint {
-	result, callErr := tryNSPageSize()
+	result, callErr := TryNSPageSize()
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1711,7 +2118,9 @@ func NSPageSize() uint {
 var _nSPointFromString func(aString NSString) corefoundation.CGPoint
 var _nSPointFromStringErr error
 
-func tryNSPointFromString(aString NSString) (corefoundation.CGPoint, error) {
+// TryNSPointFromString is like [NSPointFromString] but returns an error
+// instead of panicking if NSPointFromString is unavailable at run time.
+func TryNSPointFromString(aString NSString) (corefoundation.CGPoint, error) {
 	if _nSPointFromString == nil {
 		return corefoundation.CGPoint{}, symbolCallError("NSPointFromString", "10.0", _nSPointFromStringErr)
 	}
@@ -1720,9 +2129,12 @@ func tryNSPointFromString(aString NSString) (corefoundation.CGPoint, error) {
 
 // NSPointFromString returns a point from a text-based representation.
 //
+// It panics if NSPointFromString is unavailable at run time;
+// use [TryNSPointFromString] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Foundation/NSPointFromString(_:)
 func NSPointFromString(aString NSString) corefoundation.CGPoint {
-	result, callErr := tryNSPointFromString(aString)
+	result, callErr := TryNSPointFromString(aString)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1739,7 +2151,9 @@ func NSPointInRect(aPoint corefoundation.CGPoint, aRect corefoundation.CGRect) b
 var _nSProtocolFromString func(namestr NSString) *objectivec.Protocol
 var _nSProtocolFromStringErr error
 
-func tryNSProtocolFromString(namestr NSString) (*objectivec.Protocol, error) {
+// TryNSProtocolFromString is like [NSProtocolFromString] but returns an error
+// instead of panicking if NSProtocolFromString is unavailable at run time.
+func TryNSProtocolFromString(namestr NSString) (*objectivec.Protocol, error) {
 	if _nSProtocolFromString == nil {
 		return nil, symbolCallError("NSProtocolFromString", "10.5", _nSProtocolFromStringErr)
 	}
@@ -1748,9 +2162,12 @@ func tryNSProtocolFromString(namestr NSString) (*objectivec.Protocol, error) {
 
 // NSProtocolFromString returns a the protocol with a given name.
 //
+// It panics if NSProtocolFromString is unavailable at run time;
+// use [TryNSProtocolFromString] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Foundation/NSProtocolFromString(_:)
 func NSProtocolFromString(namestr NSString) *objectivec.Protocol {
-	result, callErr := tryNSProtocolFromString(namestr)
+	result, callErr := TryNSProtocolFromString(namestr)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1760,7 +2177,9 @@ func NSProtocolFromString(namestr NSString) *objectivec.Protocol {
 var _nSRangeFromString func(aString NSString) NSRange
 var _nSRangeFromStringErr error
 
-func tryNSRangeFromString(aString NSString) (NSRange, error) {
+// TryNSRangeFromString is like [NSRangeFromString] but returns an error
+// instead of panicking if NSRangeFromString is unavailable at run time.
+func TryNSRangeFromString(aString NSString) (NSRange, error) {
 	if _nSRangeFromString == nil {
 		return NSRange{}, symbolCallError("NSRangeFromString", "10.0", _nSRangeFromStringErr)
 	}
@@ -1769,9 +2188,12 @@ func tryNSRangeFromString(aString NSString) (NSRange, error) {
 
 // NSRangeFromString returns a range from a textual representation.
 //
+// It panics if NSRangeFromString is unavailable at run time;
+// use [TryNSRangeFromString] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Foundation/NSRangeFromString(_:)
 func NSRangeFromString(aString NSString) NSRange {
-	result, callErr := tryNSRangeFromString(aString)
+	result, callErr := TryNSRangeFromString(aString)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1781,7 +2203,9 @@ func NSRangeFromString(aString NSString) NSRange {
 var _nSReallocateCollectable func(ptr unsafe.Pointer, size uint, options uint) unsafe.Pointer
 var _nSReallocateCollectableErr error
 
-func tryNSReallocateCollectable(ptr unsafe.Pointer, size uint, options uint) (unsafe.Pointer, error) {
+// TryNSReallocateCollectable is like [NSReallocateCollectable] but returns an error
+// instead of panicking if NSReallocateCollectable is unavailable at run time.
+func TryNSReallocateCollectable(ptr unsafe.Pointer, size uint, options uint) (unsafe.Pointer, error) {
 	if _nSReallocateCollectable == nil {
 		return nil, symbolCallError("NSReallocateCollectable", "10.0", _nSReallocateCollectableErr)
 	}
@@ -1790,11 +2214,12 @@ func tryNSReallocateCollectable(ptr unsafe.Pointer, size uint, options uint) (un
 
 // NSReallocateCollectable reallocates collectable memory.
 //
-// Deprecated: Garbage collection is deprecated in OS X v10.8; instead,you should use AutomaticReference Counting—see [Transitioning to ARC Release Notes](<https://developer.apple.com/library/archive/releasenotes/ObjectiveC/RN-TransitioningToARC/Introduction/Introduction.html#//apple_ref/doc/uid/TP40011226>).
+// It panics if NSReallocateCollectable is unavailable at run time;
+// use [TryNSReallocateCollectable] to get an error instead.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSReallocateCollectable
 func NSReallocateCollectable(ptr unsafe.Pointer, size uint, options uint) unsafe.Pointer {
-	result, callErr := tryNSReallocateCollectable(ptr, size, options)
+	result, callErr := TryNSReallocateCollectable(ptr, size, options)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1804,7 +2229,9 @@ func NSReallocateCollectable(ptr unsafe.Pointer, size uint, options uint) unsafe
 var _nSRecordAllocationEvent func(eventType int32, object objectivec.Object)
 var _nSRecordAllocationEventErr error
 
-func tryNSRecordAllocationEvent(eventType int32, object objectivec.Object) error {
+// TryNSRecordAllocationEvent is like [NSRecordAllocationEvent] but returns an error
+// instead of panicking if NSRecordAllocationEvent is unavailable at run time.
+func TryNSRecordAllocationEvent(eventType int32, object objectivec.Object) error {
 	if _nSRecordAllocationEvent == nil {
 		return symbolCallError("NSRecordAllocationEvent", "10.0", _nSRecordAllocationEventErr)
 	}
@@ -1814,9 +2241,12 @@ func tryNSRecordAllocationEvent(eventType int32, object objectivec.Object) error
 
 // NSRecordAllocationEvent notes an object or zone allocation event and various other statistics, such as the time and current thread.
 //
+// It panics if NSRecordAllocationEvent is unavailable at run time;
+// use [TryNSRecordAllocationEvent] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Foundation/NSRecordAllocationEvent
 func NSRecordAllocationEvent(eventType int32, object objectivec.Object) {
-	if callErr := tryNSRecordAllocationEvent(eventType, object); callErr != nil {
+	if callErr := TryNSRecordAllocationEvent(eventType, object); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -1824,7 +2254,9 @@ func NSRecordAllocationEvent(eventType int32, object objectivec.Object) {
 var _nSRectFromString func(aString NSString) corefoundation.CGRect
 var _nSRectFromStringErr error
 
-func tryNSRectFromString(aString NSString) (corefoundation.CGRect, error) {
+// TryNSRectFromString is like [NSRectFromString] but returns an error
+// instead of panicking if NSRectFromString is unavailable at run time.
+func TryNSRectFromString(aString NSString) (corefoundation.CGRect, error) {
 	if _nSRectFromString == nil {
 		return corefoundation.CGRect{}, symbolCallError("NSRectFromString", "10.0", _nSRectFromStringErr)
 	}
@@ -1833,9 +2265,12 @@ func tryNSRectFromString(aString NSString) (corefoundation.CGRect, error) {
 
 // NSRectFromString returns a rectangle from a text-based representation.
 //
+// It panics if NSRectFromString is unavailable at run time;
+// use [TryNSRectFromString] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Foundation/NSRectFromString(_:)
 func NSRectFromString(aString NSString) corefoundation.CGRect {
-	result, callErr := tryNSRectFromString(aString)
+	result, callErr := TryNSRectFromString(aString)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1845,7 +2280,9 @@ func NSRectFromString(aString NSString) corefoundation.CGRect {
 var _nSRecycleZone func(zone *NSZone)
 var _nSRecycleZoneErr error
 
-func tryNSRecycleZone(zone *NSZone) error {
+// TryNSRecycleZone is like [NSRecycleZone] but returns an error
+// instead of panicking if NSRecycleZone is unavailable at run time.
+func TryNSRecycleZone(zone *NSZone) error {
 	if _nSRecycleZone == nil {
 		return symbolCallError("NSRecycleZone", "10.0", _nSRecycleZoneErr)
 	}
@@ -1855,19 +2292,22 @@ func tryNSRecycleZone(zone *NSZone) error {
 
 // NSRecycleZone frees memory in a zone.
 //
-// Deprecated: Zones are ignored on iOS and 64-bit runtime in macOS. You should not use zones in current development.
+// It panics if NSRecycleZone is unavailable at run time;
+// use [TryNSRecycleZone] to get an error instead.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSRecycleZone
 func NSRecycleZone(zone *NSZone) {
-	if callErr := tryNSRecycleZone(zone); callErr != nil {
+	if callErr := TryNSRecycleZone(zone); callErr != nil {
 		panic(callErr)
 	}
 }
 
-var _nSResetHashTable func(table *NSHashTable)
+var _nSResetHashTable func(table NSHashTable)
 var _nSResetHashTableErr error
 
-func tryNSResetHashTable(table *NSHashTable) error {
+// TryNSResetHashTable is like [NSResetHashTable] but returns an error
+// instead of panicking if NSResetHashTable is unavailable at run time.
+func TryNSResetHashTable(table NSHashTable) error {
 	if _nSResetHashTable == nil {
 		return symbolCallError("NSResetHashTable", "10.0", _nSResetHashTableErr)
 	}
@@ -1877,17 +2317,22 @@ func tryNSResetHashTable(table *NSHashTable) error {
 
 // NSResetHashTable deletes the elements of the specified hash table.
 //
+// It panics if NSResetHashTable is unavailable at run time;
+// use [TryNSResetHashTable] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Foundation/NSResetHashTable(_:)
-func NSResetHashTable(table *NSHashTable) {
-	if callErr := tryNSResetHashTable(table); callErr != nil {
+func NSResetHashTable(table NSHashTable) {
+	if callErr := TryNSResetHashTable(table); callErr != nil {
 		panic(callErr)
 	}
 }
 
-var _nSResetMapTable func(table *NSMapTable)
+var _nSResetMapTable func(table NSMapTable)
 var _nSResetMapTableErr error
 
-func tryNSResetMapTable(table *NSMapTable) error {
+// TryNSResetMapTable is like [NSResetMapTable] but returns an error
+// instead of panicking if NSResetMapTable is unavailable at run time.
+func TryNSResetMapTable(table NSMapTable) error {
 	if _nSResetMapTable == nil {
 		return symbolCallError("NSResetMapTable", "10.0", _nSResetMapTableErr)
 	}
@@ -1897,9 +2342,12 @@ func tryNSResetMapTable(table *NSMapTable) error {
 
 // NSResetMapTable deletes the elements of the specified map table.
 //
+// It panics if NSResetMapTable is unavailable at run time;
+// use [TryNSResetMapTable] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Foundation/NSResetMapTable(_:)
-func NSResetMapTable(table *NSMapTable) {
-	if callErr := tryNSResetMapTable(table); callErr != nil {
+func NSResetMapTable(table NSMapTable) {
+	if callErr := TryNSResetMapTable(table); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -1907,7 +2355,9 @@ func NSResetMapTable(table *NSMapTable) {
 var _nSReturnAddress func(frame uint) unsafe.Pointer
 var _nSReturnAddressErr error
 
-func tryNSReturnAddress(frame uint) (unsafe.Pointer, error) {
+// TryNSReturnAddress is like [NSReturnAddress] but returns an error
+// instead of panicking if NSReturnAddress is unavailable at run time.
+func TryNSReturnAddress(frame uint) (unsafe.Pointer, error) {
 	if _nSReturnAddress == nil {
 		return nil, symbolCallError("NSReturnAddress", "10.0", _nSReturnAddressErr)
 	}
@@ -1916,9 +2366,12 @@ func tryNSReturnAddress(frame uint) (unsafe.Pointer, error) {
 
 // NSReturnAddress returns the value of the return address of the specified frame.
 //
+// It panics if NSReturnAddress is unavailable at run time;
+// use [TryNSReturnAddress] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Foundation/NSReturnAddress
 func NSReturnAddress(frame uint) unsafe.Pointer {
-	result, callErr := tryNSReturnAddress(frame)
+	result, callErr := TryNSReturnAddress(frame)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1928,7 +2381,9 @@ func NSReturnAddress(frame uint) unsafe.Pointer {
 var _nSRoundDownToMultipleOfPageSize func(bytes uint) uint
 var _nSRoundDownToMultipleOfPageSizeErr error
 
-func tryNSRoundDownToMultipleOfPageSize(bytes uint) (uint, error) {
+// TryNSRoundDownToMultipleOfPageSize is like [NSRoundDownToMultipleOfPageSize] but returns an error
+// instead of panicking if NSRoundDownToMultipleOfPageSize is unavailable at run time.
+func TryNSRoundDownToMultipleOfPageSize(bytes uint) (uint, error) {
 	if _nSRoundDownToMultipleOfPageSize == nil {
 		return 0, symbolCallError("NSRoundDownToMultipleOfPageSize", "10.0", _nSRoundDownToMultipleOfPageSizeErr)
 	}
@@ -1937,9 +2392,12 @@ func tryNSRoundDownToMultipleOfPageSize(bytes uint) (uint, error) {
 
 // NSRoundDownToMultipleOfPageSize returns the specified number of bytes rounded down to a multiple of the page size.
 //
+// It panics if NSRoundDownToMultipleOfPageSize is unavailable at run time;
+// use [TryNSRoundDownToMultipleOfPageSize] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Foundation/NSRoundDownToMultipleOfPageSize(_:)
 func NSRoundDownToMultipleOfPageSize(bytes uint) uint {
-	result, callErr := tryNSRoundDownToMultipleOfPageSize(bytes)
+	result, callErr := TryNSRoundDownToMultipleOfPageSize(bytes)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1949,7 +2407,9 @@ func NSRoundDownToMultipleOfPageSize(bytes uint) uint {
 var _nSRoundUpToMultipleOfPageSize func(bytes uint) uint
 var _nSRoundUpToMultipleOfPageSizeErr error
 
-func tryNSRoundUpToMultipleOfPageSize(bytes uint) (uint, error) {
+// TryNSRoundUpToMultipleOfPageSize is like [NSRoundUpToMultipleOfPageSize] but returns an error
+// instead of panicking if NSRoundUpToMultipleOfPageSize is unavailable at run time.
+func TryNSRoundUpToMultipleOfPageSize(bytes uint) (uint, error) {
 	if _nSRoundUpToMultipleOfPageSize == nil {
 		return 0, symbolCallError("NSRoundUpToMultipleOfPageSize", "10.0", _nSRoundUpToMultipleOfPageSizeErr)
 	}
@@ -1958,9 +2418,12 @@ func tryNSRoundUpToMultipleOfPageSize(bytes uint) (uint, error) {
 
 // NSRoundUpToMultipleOfPageSize returns the specified number of bytes rounded up to a multiple of the page size.
 //
+// It panics if NSRoundUpToMultipleOfPageSize is unavailable at run time;
+// use [TryNSRoundUpToMultipleOfPageSize] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Foundation/NSRoundUpToMultipleOfPageSize(_:)
 func NSRoundUpToMultipleOfPageSize(bytes uint) uint {
-	result, callErr := tryNSRoundUpToMultipleOfPageSize(bytes)
+	result, callErr := TryNSRoundUpToMultipleOfPageSize(bytes)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1970,7 +2433,9 @@ func NSRoundUpToMultipleOfPageSize(bytes uint) uint {
 var _nSSearchPathForDirectoriesInDomains func(directory NSSearchPathDirectory, domainMask NSSearchPathDomainMask, expandTilde bool) []NSString
 var _nSSearchPathForDirectoriesInDomainsErr error
 
-func tryNSSearchPathForDirectoriesInDomains(directory NSSearchPathDirectory, domainMask NSSearchPathDomainMask, expandTilde bool) ([]NSString, error) {
+// TryNSSearchPathForDirectoriesInDomains is like [NSSearchPathForDirectoriesInDomains] but returns an error
+// instead of panicking if NSSearchPathForDirectoriesInDomains is unavailable at run time.
+func TryNSSearchPathForDirectoriesInDomains(directory NSSearchPathDirectory, domainMask NSSearchPathDomainMask, expandTilde bool) ([]NSString, error) {
 	if _nSSearchPathForDirectoriesInDomains == nil {
 		return nil, symbolCallError("NSSearchPathForDirectoriesInDomains", "10.0", _nSSearchPathForDirectoriesInDomainsErr)
 	}
@@ -1979,9 +2444,12 @@ func tryNSSearchPathForDirectoriesInDomains(directory NSSearchPathDirectory, dom
 
 // NSSearchPathForDirectoriesInDomains creates a list of directory search paths.
 //
+// It panics if NSSearchPathForDirectoriesInDomains is unavailable at run time;
+// use [TryNSSearchPathForDirectoriesInDomains] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Foundation/NSSearchPathForDirectoriesInDomains(_:_:_:)
 func NSSearchPathForDirectoriesInDomains(directory NSSearchPathDirectory, domainMask NSSearchPathDomainMask, expandTilde bool) []NSString {
-	result, callErr := tryNSSearchPathForDirectoriesInDomains(directory, domainMask, expandTilde)
+	result, callErr := TryNSSearchPathForDirectoriesInDomains(directory, domainMask, expandTilde)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1991,7 +2459,9 @@ func NSSearchPathForDirectoriesInDomains(directory NSSearchPathDirectory, domain
 var _nSSelectorFromString func(aSelectorName NSString) objc.SEL
 var _nSSelectorFromStringErr error
 
-func tryNSSelectorFromString(aSelectorName NSString) (objc.SEL, error) {
+// TryNSSelectorFromString is like [NSSelectorFromString] but returns an error
+// instead of panicking if NSSelectorFromString is unavailable at run time.
+func TryNSSelectorFromString(aSelectorName NSString) (objc.SEL, error) {
 	if _nSSelectorFromString == nil {
 		return 0, symbolCallError("NSSelectorFromString", "10.0", _nSSelectorFromStringErr)
 	}
@@ -2000,9 +2470,12 @@ func tryNSSelectorFromString(aSelectorName NSString) (objc.SEL, error) {
 
 // NSSelectorFromString returns the selector with a given name.
 //
+// It panics if NSSelectorFromString is unavailable at run time;
+// use [TryNSSelectorFromString] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Foundation/NSSelectorFromString(_:)
 func NSSelectorFromString(aSelectorName NSString) objc.SEL {
-	result, callErr := tryNSSelectorFromString(aSelectorName)
+	result, callErr := TryNSSelectorFromString(aSelectorName)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -2012,7 +2485,9 @@ func NSSelectorFromString(aSelectorName NSString) objc.SEL {
 var _nSSetUncaughtExceptionHandler func(arg0 func(*NSException))
 var _nSSetUncaughtExceptionHandlerErr error
 
-func tryNSSetUncaughtExceptionHandler(arg0 func(*NSException)) error {
+// TryNSSetUncaughtExceptionHandler is like [NSSetUncaughtExceptionHandler] but returns an error
+// instead of panicking if NSSetUncaughtExceptionHandler is unavailable at run time.
+func TryNSSetUncaughtExceptionHandler(arg0 func(*NSException)) error {
 	if _nSSetUncaughtExceptionHandler == nil {
 		return symbolCallError("NSSetUncaughtExceptionHandler", "10.0", _nSSetUncaughtExceptionHandlerErr)
 	}
@@ -2022,9 +2497,12 @@ func tryNSSetUncaughtExceptionHandler(arg0 func(*NSException)) error {
 
 // NSSetUncaughtExceptionHandler changes the top-level error handler.
 //
+// It panics if NSSetUncaughtExceptionHandler is unavailable at run time;
+// use [TryNSSetUncaughtExceptionHandler] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Foundation/NSSetUncaughtExceptionHandler(_:)
 func NSSetUncaughtExceptionHandler(arg0 func(*NSException)) {
-	if callErr := tryNSSetUncaughtExceptionHandler(arg0); callErr != nil {
+	if callErr := TryNSSetUncaughtExceptionHandler(arg0); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -2032,7 +2510,9 @@ func NSSetUncaughtExceptionHandler(arg0 func(*NSException)) {
 var _nSSetZoneName func(zone *NSZone, name NSString)
 var _nSSetZoneNameErr error
 
-func tryNSSetZoneName(zone *NSZone, name NSString) error {
+// TryNSSetZoneName is like [NSSetZoneName] but returns an error
+// instead of panicking if NSSetZoneName is unavailable at run time.
+func TryNSSetZoneName(zone *NSZone, name NSString) error {
 	if _nSSetZoneName == nil {
 		return symbolCallError("NSSetZoneName", "10.0", _nSSetZoneNameErr)
 	}
@@ -2042,11 +2522,12 @@ func tryNSSetZoneName(zone *NSZone, name NSString) error {
 
 // NSSetZoneName sets the name of the specified zone.
 //
-// Deprecated: Zones are ignored on iOS and 64-bit runtime in macOS. You should not use zones in current development.
+// It panics if NSSetZoneName is unavailable at run time;
+// use [TryNSSetZoneName] to get an error instead.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSSetZoneName
 func NSSetZoneName(zone *NSZone, name NSString) {
-	if callErr := tryNSSetZoneName(zone, name); callErr != nil {
+	if callErr := TryNSSetZoneName(zone, name); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -2054,7 +2535,9 @@ func NSSetZoneName(zone *NSZone, name NSString) {
 var _nSShouldRetainWithZone func(anObject objectivec.Object, requestedZone *NSZone) bool
 var _nSShouldRetainWithZoneErr error
 
-func tryNSShouldRetainWithZone(anObject objectivec.Object, requestedZone *NSZone) (bool, error) {
+// TryNSShouldRetainWithZone is like [NSShouldRetainWithZone] but returns an error
+// instead of panicking if NSShouldRetainWithZone is unavailable at run time.
+func TryNSShouldRetainWithZone(anObject objectivec.Object, requestedZone *NSZone) (bool, error) {
 	if _nSShouldRetainWithZone == nil {
 		return false, symbolCallError("NSShouldRetainWithZone", "10.0", _nSShouldRetainWithZoneErr)
 	}
@@ -2063,9 +2546,12 @@ func tryNSShouldRetainWithZone(anObject objectivec.Object, requestedZone *NSZone
 
 // NSShouldRetainWithZone indicates whether an object should be retained.
 //
+// It panics if NSShouldRetainWithZone is unavailable at run time;
+// use [TryNSShouldRetainWithZone] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Foundation/NSShouldRetainWithZone
 func NSShouldRetainWithZone(anObject objectivec.Object, requestedZone *NSZone) bool {
-	result, callErr := tryNSShouldRetainWithZone(anObject, requestedZone)
+	result, callErr := TryNSShouldRetainWithZone(anObject, requestedZone)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -2075,7 +2561,9 @@ func NSShouldRetainWithZone(anObject objectivec.Object, requestedZone *NSZone) b
 var _nSSizeFromString func(aString NSString) corefoundation.CGSize
 var _nSSizeFromStringErr error
 
-func tryNSSizeFromString(aString NSString) (corefoundation.CGSize, error) {
+// TryNSSizeFromString is like [NSSizeFromString] but returns an error
+// instead of panicking if NSSizeFromString is unavailable at run time.
+func TryNSSizeFromString(aString NSString) (corefoundation.CGSize, error) {
 	if _nSSizeFromString == nil {
 		return corefoundation.CGSize{}, symbolCallError("NSSizeFromString", "10.0", _nSSizeFromStringErr)
 	}
@@ -2084,9 +2572,12 @@ func tryNSSizeFromString(aString NSString) (corefoundation.CGSize, error) {
 
 // NSSizeFromString returns an [NSSize] from a text-based representation.
 //
+// It panics if NSSizeFromString is unavailable at run time;
+// use [TryNSSizeFromString] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Foundation/NSSizeFromString(_:)
 func NSSizeFromString(aString NSString) corefoundation.CGSize {
-	result, callErr := tryNSSizeFromString(aString)
+	result, callErr := TryNSSizeFromString(aString)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -2096,7 +2587,9 @@ func NSSizeFromString(aString NSString) corefoundation.CGSize {
 var _nSStringFromClass func(aClass objc.Class) NSString
 var _nSStringFromClassErr error
 
-func tryNSStringFromClass(aClass objc.Class) (NSString, error) {
+// TryNSStringFromClass is like [NSStringFromClass] but returns an error
+// instead of panicking if NSStringFromClass is unavailable at run time.
+func TryNSStringFromClass(aClass objc.Class) (NSString, error) {
 	if _nSStringFromClass == nil {
 		return NSString{}, symbolCallError("NSStringFromClass", "10.0", _nSStringFromClassErr)
 	}
@@ -2105,19 +2598,24 @@ func tryNSStringFromClass(aClass objc.Class) (NSString, error) {
 
 // NSStringFromClass returns the name of a class as a string.
 //
+// It panics if NSStringFromClass is unavailable at run time;
+// use [TryNSStringFromClass] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Foundation/NSStringFromClass(_:)
 func NSStringFromClass(aClass objc.Class) NSString {
-	result, callErr := tryNSStringFromClass(aClass)
+	result, callErr := TryNSStringFromClass(aClass)
 	if callErr != nil {
 		panic(callErr)
 	}
 	return result
 }
 
-var _nSStringFromHashTable func(table *NSHashTable) NSString
+var _nSStringFromHashTable func(table NSHashTable) NSString
 var _nSStringFromHashTableErr error
 
-func tryNSStringFromHashTable(table *NSHashTable) (NSString, error) {
+// TryNSStringFromHashTable is like [NSStringFromHashTable] but returns an error
+// instead of panicking if NSStringFromHashTable is unavailable at run time.
+func TryNSStringFromHashTable(table NSHashTable) (NSString, error) {
 	if _nSStringFromHashTable == nil {
 		return NSString{}, symbolCallError("NSStringFromHashTable", "10.0", _nSStringFromHashTableErr)
 	}
@@ -2126,19 +2624,24 @@ func tryNSStringFromHashTable(table *NSHashTable) (NSString, error) {
 
 // NSStringFromHashTable returns a string describing the hash table’s contents.
 //
+// It panics if NSStringFromHashTable is unavailable at run time;
+// use [TryNSStringFromHashTable] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Foundation/NSStringFromHashTable(_:)
-func NSStringFromHashTable(table *NSHashTable) NSString {
-	result, callErr := tryNSStringFromHashTable(table)
+func NSStringFromHashTable(table NSHashTable) NSString {
+	result, callErr := TryNSStringFromHashTable(table)
 	if callErr != nil {
 		panic(callErr)
 	}
 	return result
 }
 
-var _nSStringFromMapTable func(table *NSMapTable) NSString
+var _nSStringFromMapTable func(table NSMapTable) NSString
 var _nSStringFromMapTableErr error
 
-func tryNSStringFromMapTable(table *NSMapTable) (NSString, error) {
+// TryNSStringFromMapTable is like [NSStringFromMapTable] but returns an error
+// instead of panicking if NSStringFromMapTable is unavailable at run time.
+func TryNSStringFromMapTable(table NSMapTable) (NSString, error) {
 	if _nSStringFromMapTable == nil {
 		return NSString{}, symbolCallError("NSStringFromMapTable", "10.0", _nSStringFromMapTableErr)
 	}
@@ -2147,9 +2650,12 @@ func tryNSStringFromMapTable(table *NSMapTable) (NSString, error) {
 
 // NSStringFromMapTable returns a string describing the map table’s contents.
 //
+// It panics if NSStringFromMapTable is unavailable at run time;
+// use [TryNSStringFromMapTable] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Foundation/NSStringFromMapTable(_:)
-func NSStringFromMapTable(table *NSMapTable) NSString {
-	result, callErr := tryNSStringFromMapTable(table)
+func NSStringFromMapTable(table NSMapTable) NSString {
+	result, callErr := TryNSStringFromMapTable(table)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -2159,7 +2665,9 @@ func NSStringFromMapTable(table *NSMapTable) NSString {
 var _nSStringFromPoint func(aPoint corefoundation.CGPoint) NSString
 var _nSStringFromPointErr error
 
-func tryNSStringFromPoint(aPoint corefoundation.CGPoint) (NSString, error) {
+// TryNSStringFromPoint is like [NSStringFromPoint] but returns an error
+// instead of panicking if NSStringFromPoint is unavailable at run time.
+func TryNSStringFromPoint(aPoint corefoundation.CGPoint) (NSString, error) {
 	if _nSStringFromPoint == nil {
 		return NSString{}, symbolCallError("NSStringFromPoint", "10.0", _nSStringFromPointErr)
 	}
@@ -2168,9 +2676,12 @@ func tryNSStringFromPoint(aPoint corefoundation.CGPoint) (NSString, error) {
 
 // NSStringFromPoint returns a string representation of a point.
 //
+// It panics if NSStringFromPoint is unavailable at run time;
+// use [TryNSStringFromPoint] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Foundation/NSStringFromPoint(_:)
 func NSStringFromPoint(aPoint corefoundation.CGPoint) NSString {
-	result, callErr := tryNSStringFromPoint(aPoint)
+	result, callErr := TryNSStringFromPoint(aPoint)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -2180,7 +2691,9 @@ func NSStringFromPoint(aPoint corefoundation.CGPoint) NSString {
 var _nSStringFromProtocol func(proto *objectivec.Protocol) NSString
 var _nSStringFromProtocolErr error
 
-func tryNSStringFromProtocol(proto *objectivec.Protocol) (NSString, error) {
+// TryNSStringFromProtocol is like [NSStringFromProtocol] but returns an error
+// instead of panicking if NSStringFromProtocol is unavailable at run time.
+func TryNSStringFromProtocol(proto *objectivec.Protocol) (NSString, error) {
 	if _nSStringFromProtocol == nil {
 		return NSString{}, symbolCallError("NSStringFromProtocol", "10.5", _nSStringFromProtocolErr)
 	}
@@ -2189,9 +2702,12 @@ func tryNSStringFromProtocol(proto *objectivec.Protocol) (NSString, error) {
 
 // NSStringFromProtocol returns the name of a protocol as a string.
 //
+// It panics if NSStringFromProtocol is unavailable at run time;
+// use [TryNSStringFromProtocol] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Foundation/NSStringFromProtocol(_:)
 func NSStringFromProtocol(proto *objectivec.Protocol) NSString {
-	result, callErr := tryNSStringFromProtocol(proto)
+	result, callErr := TryNSStringFromProtocol(proto)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -2201,7 +2717,9 @@ func NSStringFromProtocol(proto *objectivec.Protocol) NSString {
 var _nSStringFromRange func(range_ NSRange) NSString
 var _nSStringFromRangeErr error
 
-func tryNSStringFromRange(range_ NSRange) (NSString, error) {
+// TryNSStringFromRange is like [NSStringFromRange] but returns an error
+// instead of panicking if NSStringFromRange is unavailable at run time.
+func TryNSStringFromRange(range_ NSRange) (NSString, error) {
 	if _nSStringFromRange == nil {
 		return NSString{}, symbolCallError("NSStringFromRange", "10.0", _nSStringFromRangeErr)
 	}
@@ -2210,9 +2728,12 @@ func tryNSStringFromRange(range_ NSRange) (NSString, error) {
 
 // NSStringFromRange returns a string representation of a range.
 //
+// It panics if NSStringFromRange is unavailable at run time;
+// use [TryNSStringFromRange] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Foundation/NSStringFromRange(_:)
 func NSStringFromRange(range_ NSRange) NSString {
-	result, callErr := tryNSStringFromRange(range_)
+	result, callErr := TryNSStringFromRange(range_)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -2222,7 +2743,9 @@ func NSStringFromRange(range_ NSRange) NSString {
 var _nSStringFromRect func(aRect corefoundation.CGRect) NSString
 var _nSStringFromRectErr error
 
-func tryNSStringFromRect(aRect corefoundation.CGRect) (NSString, error) {
+// TryNSStringFromRect is like [NSStringFromRect] but returns an error
+// instead of panicking if NSStringFromRect is unavailable at run time.
+func TryNSStringFromRect(aRect corefoundation.CGRect) (NSString, error) {
 	if _nSStringFromRect == nil {
 		return NSString{}, symbolCallError("NSStringFromRect", "10.0", _nSStringFromRectErr)
 	}
@@ -2231,9 +2754,12 @@ func tryNSStringFromRect(aRect corefoundation.CGRect) (NSString, error) {
 
 // NSStringFromRect returns a string representation of a rectangle.
 //
+// It panics if NSStringFromRect is unavailable at run time;
+// use [TryNSStringFromRect] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Foundation/NSStringFromRect(_:)
 func NSStringFromRect(aRect corefoundation.CGRect) NSString {
-	result, callErr := tryNSStringFromRect(aRect)
+	result, callErr := TryNSStringFromRect(aRect)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -2243,7 +2769,9 @@ func NSStringFromRect(aRect corefoundation.CGRect) NSString {
 var _nSStringFromSelector func(aSelector objc.SEL) NSString
 var _nSStringFromSelectorErr error
 
-func tryNSStringFromSelector(aSelector objc.SEL) (NSString, error) {
+// TryNSStringFromSelector is like [NSStringFromSelector] but returns an error
+// instead of panicking if NSStringFromSelector is unavailable at run time.
+func TryNSStringFromSelector(aSelector objc.SEL) (NSString, error) {
 	if _nSStringFromSelector == nil {
 		return NSString{}, symbolCallError("NSStringFromSelector", "10.0", _nSStringFromSelectorErr)
 	}
@@ -2252,9 +2780,12 @@ func tryNSStringFromSelector(aSelector objc.SEL) (NSString, error) {
 
 // NSStringFromSelector returns a string representation of a given selector.
 //
+// It panics if NSStringFromSelector is unavailable at run time;
+// use [TryNSStringFromSelector] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Foundation/NSStringFromSelector(_:)
 func NSStringFromSelector(aSelector objc.SEL) NSString {
-	result, callErr := tryNSStringFromSelector(aSelector)
+	result, callErr := TryNSStringFromSelector(aSelector)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -2264,7 +2795,9 @@ func NSStringFromSelector(aSelector objc.SEL) NSString {
 var _nSStringFromSize func(aSize corefoundation.CGSize) NSString
 var _nSStringFromSizeErr error
 
-func tryNSStringFromSize(aSize corefoundation.CGSize) (NSString, error) {
+// TryNSStringFromSize is like [NSStringFromSize] but returns an error
+// instead of panicking if NSStringFromSize is unavailable at run time.
+func TryNSStringFromSize(aSize corefoundation.CGSize) (NSString, error) {
 	if _nSStringFromSize == nil {
 		return NSString{}, symbolCallError("NSStringFromSize", "10.0", _nSStringFromSizeErr)
 	}
@@ -2273,9 +2806,12 @@ func tryNSStringFromSize(aSize corefoundation.CGSize) (NSString, error) {
 
 // NSStringFromSize returns a string representation of a size.
 //
+// It panics if NSStringFromSize is unavailable at run time;
+// use [TryNSStringFromSize] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Foundation/NSStringFromSize(_:)
 func NSStringFromSize(aSize corefoundation.CGSize) NSString {
-	result, callErr := tryNSStringFromSize(aSize)
+	result, callErr := TryNSStringFromSize(aSize)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -2285,7 +2821,9 @@ func NSStringFromSize(aSize corefoundation.CGSize) NSString {
 var _nSTemporaryDirectory func() NSString
 var _nSTemporaryDirectoryErr error
 
-func tryNSTemporaryDirectory() (NSString, error) {
+// TryNSTemporaryDirectory is like [NSTemporaryDirectory] but returns an error
+// instead of panicking if NSTemporaryDirectory is unavailable at run time.
+func TryNSTemporaryDirectory() (NSString, error) {
 	if _nSTemporaryDirectory == nil {
 		return NSString{}, symbolCallError("NSTemporaryDirectory", "10.0", _nSTemporaryDirectoryErr)
 	}
@@ -2294,9 +2832,12 @@ func tryNSTemporaryDirectory() (NSString, error) {
 
 // NSTemporaryDirectory returns the path of the temporary directory for the current user.
 //
+// It panics if NSTemporaryDirectory is unavailable at run time;
+// use [TryNSTemporaryDirectory] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Foundation/NSTemporaryDirectory()
 func NSTemporaryDirectory() NSString {
-	result, callErr := tryNSTemporaryDirectory()
+	result, callErr := TryNSTemporaryDirectory()
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -2320,7 +2861,9 @@ func NSUnionRect(aRect corefoundation.CGRect, bRect corefoundation.CGRect) coref
 var _nSUserName func() NSString
 var _nSUserNameErr error
 
-func tryNSUserName() (NSString, error) {
+// TryNSUserName is like [NSUserName] but returns an error
+// instead of panicking if NSUserName is unavailable at run time.
+func TryNSUserName() (NSString, error) {
 	if _nSUserName == nil {
 		return NSString{}, symbolCallError("NSUserName", "10.0", _nSUserNameErr)
 	}
@@ -2329,9 +2872,12 @@ func tryNSUserName() (NSString, error) {
 
 // NSUserName returns the logon name of the current user.
 //
+// It panics if NSUserName is unavailable at run time;
+// use [TryNSUserName] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Foundation/NSUserName()
 func NSUserName() NSString {
-	result, callErr := tryNSUserName()
+	result, callErr := TryNSUserName()
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -2341,7 +2887,9 @@ func NSUserName() NSString {
 var _nSZoneCalloc func(zone *NSZone, numElems uint, byteSize uint) unsafe.Pointer
 var _nSZoneCallocErr error
 
-func tryNSZoneCalloc(zone *NSZone, numElems uint, byteSize uint) (unsafe.Pointer, error) {
+// TryNSZoneCalloc is like [NSZoneCalloc] but returns an error
+// instead of panicking if NSZoneCalloc is unavailable at run time.
+func TryNSZoneCalloc(zone *NSZone, numElems uint, byteSize uint) (unsafe.Pointer, error) {
 	if _nSZoneCalloc == nil {
 		return nil, symbolCallError("NSZoneCalloc", "10.0", _nSZoneCallocErr)
 	}
@@ -2350,11 +2898,12 @@ func tryNSZoneCalloc(zone *NSZone, numElems uint, byteSize uint) (unsafe.Pointer
 
 // NSZoneCalloc allocates memory in a zone.
 //
-// Deprecated: Zones are ignored on iOS and 64-bit runtime in macOS. You should not use zones in current development.
+// It panics if NSZoneCalloc is unavailable at run time;
+// use [TryNSZoneCalloc] to get an error instead.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSZoneCalloc
 func NSZoneCalloc(zone *NSZone, numElems uint, byteSize uint) unsafe.Pointer {
-	result, callErr := tryNSZoneCalloc(zone, numElems, byteSize)
+	result, callErr := TryNSZoneCalloc(zone, numElems, byteSize)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -2364,7 +2913,9 @@ func NSZoneCalloc(zone *NSZone, numElems uint, byteSize uint) unsafe.Pointer {
 var _nSZoneFree func(zone *NSZone, ptr unsafe.Pointer)
 var _nSZoneFreeErr error
 
-func tryNSZoneFree(zone *NSZone, ptr unsafe.Pointer) error {
+// TryNSZoneFree is like [NSZoneFree] but returns an error
+// instead of panicking if NSZoneFree is unavailable at run time.
+func TryNSZoneFree(zone *NSZone, ptr unsafe.Pointer) error {
 	if _nSZoneFree == nil {
 		return symbolCallError("NSZoneFree", "10.0", _nSZoneFreeErr)
 	}
@@ -2374,11 +2925,12 @@ func tryNSZoneFree(zone *NSZone, ptr unsafe.Pointer) error {
 
 // NSZoneFree deallocates a block of memory in the specified zone.
 //
-// Deprecated: Zones are ignored on iOS and 64-bit runtime in macOS. You should not use zones in current development.
+// It panics if NSZoneFree is unavailable at run time;
+// use [TryNSZoneFree] to get an error instead.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSZoneFree
 func NSZoneFree(zone *NSZone, ptr unsafe.Pointer) {
-	if callErr := tryNSZoneFree(zone, ptr); callErr != nil {
+	if callErr := TryNSZoneFree(zone, ptr); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -2386,7 +2938,9 @@ func NSZoneFree(zone *NSZone, ptr unsafe.Pointer) {
 var _nSZoneFromPointer func(ptr unsafe.Pointer) *NSZone
 var _nSZoneFromPointerErr error
 
-func tryNSZoneFromPointer(ptr unsafe.Pointer) (*NSZone, error) {
+// TryNSZoneFromPointer is like [NSZoneFromPointer] but returns an error
+// instead of panicking if NSZoneFromPointer is unavailable at run time.
+func TryNSZoneFromPointer(ptr unsafe.Pointer) (*NSZone, error) {
 	if _nSZoneFromPointer == nil {
 		return nil, symbolCallError("NSZoneFromPointer", "10.0", _nSZoneFromPointerErr)
 	}
@@ -2395,11 +2949,12 @@ func tryNSZoneFromPointer(ptr unsafe.Pointer) (*NSZone, error) {
 
 // NSZoneFromPointer gets the zone for a given block of memory.
 //
-// Deprecated: Zones are ignored on iOS and 64-bit runtime in macOS. You should not use zones in current development.
+// It panics if NSZoneFromPointer is unavailable at run time;
+// use [TryNSZoneFromPointer] to get an error instead.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSZoneFromPointer
 func NSZoneFromPointer(ptr unsafe.Pointer) *NSZone {
-	result, callErr := tryNSZoneFromPointer(ptr)
+	result, callErr := TryNSZoneFromPointer(ptr)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -2409,7 +2964,9 @@ func NSZoneFromPointer(ptr unsafe.Pointer) *NSZone {
 var _nSZoneMalloc func(zone *NSZone, size uint) unsafe.Pointer
 var _nSZoneMallocErr error
 
-func tryNSZoneMalloc(zone *NSZone, size uint) (unsafe.Pointer, error) {
+// TryNSZoneMalloc is like [NSZoneMalloc] but returns an error
+// instead of panicking if NSZoneMalloc is unavailable at run time.
+func TryNSZoneMalloc(zone *NSZone, size uint) (unsafe.Pointer, error) {
 	if _nSZoneMalloc == nil {
 		return nil, symbolCallError("NSZoneMalloc", "10.0", _nSZoneMallocErr)
 	}
@@ -2418,11 +2975,12 @@ func tryNSZoneMalloc(zone *NSZone, size uint) (unsafe.Pointer, error) {
 
 // NSZoneMalloc allocates memory in a zone.
 //
-// Deprecated: Zones are ignored on iOS and 64-bit runtime in macOS. You should not use zones in current development.
+// It panics if NSZoneMalloc is unavailable at run time;
+// use [TryNSZoneMalloc] to get an error instead.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSZoneMalloc
 func NSZoneMalloc(zone *NSZone, size uint) unsafe.Pointer {
-	result, callErr := tryNSZoneMalloc(zone, size)
+	result, callErr := TryNSZoneMalloc(zone, size)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -2432,7 +2990,9 @@ func NSZoneMalloc(zone *NSZone, size uint) unsafe.Pointer {
 var _nSZoneName func(zone *NSZone) NSString
 var _nSZoneNameErr error
 
-func tryNSZoneName(zone *NSZone) (NSString, error) {
+// TryNSZoneName is like [NSZoneName] but returns an error
+// instead of panicking if NSZoneName is unavailable at run time.
+func TryNSZoneName(zone *NSZone) (NSString, error) {
 	if _nSZoneName == nil {
 		return NSString{}, symbolCallError("NSZoneName", "10.0", _nSZoneNameErr)
 	}
@@ -2441,11 +3001,12 @@ func tryNSZoneName(zone *NSZone) (NSString, error) {
 
 // NSZoneName returns the name of the specified zone.
 //
-// Deprecated: Zones are ignored on iOS and 64-bit runtime in macOS. You should not use zones in current development.
+// It panics if NSZoneName is unavailable at run time;
+// use [TryNSZoneName] to get an error instead.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSZoneName
 func NSZoneName(zone *NSZone) NSString {
-	result, callErr := tryNSZoneName(zone)
+	result, callErr := TryNSZoneName(zone)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -2455,7 +3016,9 @@ func NSZoneName(zone *NSZone) NSString {
 var _nSZoneRealloc func(zone *NSZone, ptr unsafe.Pointer, size uint) unsafe.Pointer
 var _nSZoneReallocErr error
 
-func tryNSZoneRealloc(zone *NSZone, ptr unsafe.Pointer, size uint) (unsafe.Pointer, error) {
+// TryNSZoneRealloc is like [NSZoneRealloc] but returns an error
+// instead of panicking if NSZoneRealloc is unavailable at run time.
+func TryNSZoneRealloc(zone *NSZone, ptr unsafe.Pointer, size uint) (unsafe.Pointer, error) {
 	if _nSZoneRealloc == nil {
 		return nil, symbolCallError("NSZoneRealloc", "10.0", _nSZoneReallocErr)
 	}
@@ -2464,21 +3027,24 @@ func tryNSZoneRealloc(zone *NSZone, ptr unsafe.Pointer, size uint) (unsafe.Point
 
 // NSZoneRealloc allocates memory in a zone.
 //
-// Deprecated: Zones are ignored on iOS and 64-bit runtime in macOS. You should not use zones in current development.
+// It panics if NSZoneRealloc is unavailable at run time;
+// use [TryNSZoneRealloc] to get an error instead.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSZoneRealloc
 func NSZoneRealloc(zone *NSZone, ptr unsafe.Pointer, size uint) unsafe.Pointer {
-	result, callErr := tryNSZoneRealloc(zone, ptr, size)
+	result, callErr := TryNSZoneRealloc(zone, ptr, size)
 	if callErr != nil {
 		panic(callErr)
 	}
 	return result
 }
 
-var _nXReadNSObjectFromCoder func(decoder *NSCoder) objectivec.Object
+var _nXReadNSObjectFromCoder func(decoder NSCoder) objectivec.Object
 var _nXReadNSObjectFromCoderErr error
 
-func tryNXReadNSObjectFromCoder(decoder *NSCoder) (objectivec.Object, error) {
+// TryNXReadNSObjectFromCoder is like [NXReadNSObjectFromCoder] but returns an error
+// instead of panicking if NXReadNSObjectFromCoder is unavailable at run time.
+func TryNXReadNSObjectFromCoder(decoder NSCoder) (objectivec.Object, error) {
 	if _nXReadNSObjectFromCoder == nil {
 		return objectivec.Object{}, symbolCallError("NXReadNSObjectFromCoder", "10.0", _nXReadNSObjectFromCoderErr)
 	}
@@ -2487,11 +3053,14 @@ func tryNXReadNSObjectFromCoder(decoder *NSCoder) (objectivec.Object, error) {
 
 // NXReadNSObjectFromCoder returns the next object from the coder.
 //
+// It panics if NXReadNSObjectFromCoder is unavailable at run time;
+// use [TryNXReadNSObjectFromCoder] to get an error instead.
+//
 // Deprecated: Deprecated since macOS 10.5.
 //
 // See: https://developer.apple.com/documentation/Foundation/NXReadNSObjectFromCoder
-func NXReadNSObjectFromCoder(decoder *NSCoder) objectivec.Object {
-	result, callErr := tryNXReadNSObjectFromCoder(decoder)
+func NXReadNSObjectFromCoder(decoder NSCoder) objectivec.Object {
+	result, callErr := TryNXReadNSObjectFromCoder(decoder)
 	if callErr != nil {
 		panic(callErr)
 	}

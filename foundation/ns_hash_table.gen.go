@@ -252,11 +252,25 @@ func NewNSHashTable() NSHashTable {
 	return rv
 }
 
+// Deprecated: Use [NewNSHashTable] instead.
+//
+//go:fix inline
+func NewHashTable() NSHashTable {
+	return NewNSHashTable()
+}
+
 // See: https://developer.apple.com/documentation/Foundation/NSHashTable/init(coder:)
-func NewHashTableWithCoder(coder INSCoder) NSHashTable {
+func NewNSHashTableWithCoder(coder INSCoder) NSHashTable {
 	instance := getNSHashTableClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSHashTableFromID(rv)
+}
+
+// Deprecated: Use [NewNSHashTableWithCoder] instead.
+//
+//go:fix inline
+func NewHashTableWithCoder(coder INSCoder) NSHashTable {
+	return NewNSHashTableWithCoder(coder)
 }
 
 // Returns a hash table initialized with the given attributes.
@@ -272,10 +286,17 @@ func NewHashTableWithCoder(coder INSCoder) NSHashTable {
 // capacity of `capacity`.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSHashTable/init(options:capacity:)
-func NewHashTableWithOptionsCapacity(options NSPointerFunctionsOptions, initialCapacity uint) NSHashTable {
+func NewNSHashTableWithOptionsCapacity(options NSPointerFunctionsOptions, initialCapacity uint) NSHashTable {
 	instance := getNSHashTableClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithOptions:capacity:"), options, initialCapacity)
 	return NSHashTableFromID(rv)
+}
+
+// Deprecated: Use [NewNSHashTableWithOptionsCapacity] instead.
+//
+//go:fix inline
+func NewHashTableWithOptionsCapacity(options NSPointerFunctionsOptions, initialCapacity uint) NSHashTable {
+	return NewNSHashTableWithOptionsCapacity(options, initialCapacity)
 }
 
 // Returns a hash table initialized with the given functions and capacity.
@@ -294,10 +315,17 @@ func NewHashTableWithOptionsCapacity(options NSPointerFunctionsOptions, initialC
 // simply establishes the object’s initial capacity.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSHashTable/init(pointerFunctions:capacity:)
-func NewHashTableWithPointerFunctionsCapacity(functions INSPointerFunctions, initialCapacity uint) NSHashTable {
+func NewNSHashTableWithPointerFunctionsCapacity(functions INSPointerFunctions, initialCapacity uint) NSHashTable {
 	instance := getNSHashTableClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithPointerFunctions:capacity:"), functions, initialCapacity)
 	return NSHashTableFromID(rv)
+}
+
+// Deprecated: Use [NewNSHashTableWithPointerFunctionsCapacity] instead.
+//
+//go:fix inline
+func NewHashTableWithPointerFunctionsCapacity(functions INSPointerFunctions, initialCapacity uint) NSHashTable {
+	return NewNSHashTableWithPointerFunctionsCapacity(functions, initialCapacity)
 }
 
 // Returns a hash table initialized with the given attributes.

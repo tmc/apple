@@ -131,11 +131,25 @@ func NewNSRangeSpecifier() NSRangeSpecifier {
 	return rv
 }
 
+// Deprecated: Use [NewNSRangeSpecifier] instead.
+//
+//go:fix inline
+func NewRangeSpecifier() NSRangeSpecifier {
+	return NewNSRangeSpecifier()
+}
+
 // See: https://developer.apple.com/documentation/Foundation/NSRangeSpecifier/init(coder:)
-func NewRangeSpecifierWithCoder(inCoder INSCoder) NSRangeSpecifier {
+func NewNSRangeSpecifierWithCoder(inCoder INSCoder) NSRangeSpecifier {
 	instance := getNSRangeSpecifierClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), inCoder)
 	return NSRangeSpecifierFromID(rv)
+}
+
+// Deprecated: Use [NewNSRangeSpecifierWithCoder] instead.
+//
+//go:fix inline
+func NewRangeSpecifierWithCoder(inCoder INSCoder) NSRangeSpecifier {
+	return NewNSRangeSpecifierWithCoder(inCoder)
 }
 
 // Returns an [NSScriptObjectSpecifier] object initialized with the given
@@ -155,10 +169,17 @@ func NewRangeSpecifierWithCoder(inCoder INSCoder) NSRangeSpecifier {
 // This is the designated initializer for [NSScriptObjectSpecifier].
 //
 // See: https://developer.apple.com/documentation/Foundation/NSScriptObjectSpecifier/init(containerClassDescription:containerSpecifier:key:)
-func NewRangeSpecifierWithContainerClassDescriptionContainerSpecifierKey(classDesc INSScriptClassDescription, container INSScriptObjectSpecifier, property string) NSRangeSpecifier {
+func NewNSRangeSpecifierWithContainerClassDescriptionContainerSpecifierKey(classDesc INSScriptClassDescription, container INSScriptObjectSpecifier, property string) NSRangeSpecifier {
 	instance := getNSRangeSpecifierClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithContainerClassDescription:containerSpecifier:key:"), classDesc, container, objc.String(property))
 	return NSRangeSpecifierFromID(rv)
+}
+
+// Deprecated: Use [NewNSRangeSpecifierWithContainerClassDescriptionContainerSpecifierKey] instead.
+//
+//go:fix inline
+func NewRangeSpecifierWithContainerClassDescriptionContainerSpecifierKey(classDesc INSScriptClassDescription, container INSScriptObjectSpecifier, property string) NSRangeSpecifier {
+	return NewNSRangeSpecifierWithContainerClassDescriptionContainerSpecifierKey(classDesc, container, property)
 }
 
 // Returns a range specifier initialized with the given properties.
@@ -186,10 +207,17 @@ func NewRangeSpecifierWithContainerClassDescriptionContainerSpecifierKey(classDe
 // range of elements in the container.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSRangeSpecifier/init(containerClassDescription:containerSpecifier:key:start:end:)
-func NewRangeSpecifierWithContainerClassDescriptionContainerSpecifierKeyStartSpecifierEndSpecifier(classDesc INSScriptClassDescription, container INSScriptObjectSpecifier, property string, startSpec INSScriptObjectSpecifier, endSpec INSScriptObjectSpecifier) NSRangeSpecifier {
+func NewNSRangeSpecifierWithContainerClassDescriptionContainerSpecifierKeyStartSpecifierEndSpecifier(classDesc INSScriptClassDescription, container INSScriptObjectSpecifier, property string, startSpec INSScriptObjectSpecifier, endSpec INSScriptObjectSpecifier) NSRangeSpecifier {
 	instance := getNSRangeSpecifierClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithContainerClassDescription:containerSpecifier:key:startSpecifier:endSpecifier:"), classDesc, container, objc.String(property), startSpec, endSpec)
 	return NSRangeSpecifierFromID(rv)
+}
+
+// Deprecated: Use [NewNSRangeSpecifierWithContainerClassDescriptionContainerSpecifierKeyStartSpecifierEndSpecifier] instead.
+//
+//go:fix inline
+func NewRangeSpecifierWithContainerClassDescriptionContainerSpecifierKeyStartSpecifierEndSpecifier(classDesc INSScriptClassDescription, container INSScriptObjectSpecifier, property string, startSpec INSScriptObjectSpecifier, endSpec INSScriptObjectSpecifier) NSRangeSpecifier {
+	return NewNSRangeSpecifierWithContainerClassDescriptionContainerSpecifierKeyStartSpecifierEndSpecifier(classDesc, container, property, startSpec, endSpec)
 }
 
 // Returns an [NSScriptObjectSpecifier] object initialized with a given
@@ -205,10 +233,17 @@ func NewRangeSpecifierWithContainerClassDescriptionContainerSpecifierKeyStartSpe
 // The class description of the container is set automatically.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSScriptObjectSpecifier/init(containerSpecifier:key:)
-func NewRangeSpecifierWithContainerSpecifierKey(container INSScriptObjectSpecifier, property string) NSRangeSpecifier {
+func NewNSRangeSpecifierWithContainerSpecifierKey(container INSScriptObjectSpecifier, property string) NSRangeSpecifier {
 	instance := getNSRangeSpecifierClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithContainerSpecifier:key:"), container, objc.String(property))
 	return NSRangeSpecifierFromID(rv)
+}
+
+// Deprecated: Use [NewNSRangeSpecifierWithContainerSpecifierKey] instead.
+//
+//go:fix inline
+func NewRangeSpecifierWithContainerSpecifierKey(container INSScriptObjectSpecifier, property string) NSRangeSpecifier {
+	return NewNSRangeSpecifierWithContainerSpecifierKey(container, property)
 }
 
 // Returns a range specifier initialized with the given properties.

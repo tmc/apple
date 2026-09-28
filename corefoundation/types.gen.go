@@ -58,7 +58,7 @@ type CFBagCallBacks struct {
 // [Full Topic]: https://developer.apple.com/documentation/CoreFoundation/CFBinaryHeapCallBacks
 type CFBinaryHeapCallBacks struct {
 	Version         CFIndex                                                                 // The version number of the structure type being passed in as a parameter to the [CFBinaryHeap] creation functions. This structure is version `0`.
-	Retain          func(CFAllocatorRef, unsafe.Pointer) CFTypeRef                          // Callback function used to retain a value being added to a binary heap.
+	Retain          func(CFAllocatorRef, unsafe.Pointer) unsafe.Pointer                     // Callback function used to retain a value being added to a binary heap.
 	Release         func(CFAllocatorRef, unsafe.Pointer)                                    // Callback function used to release a value before it is removed from a binary heap.
 	CopyDescription func(unsafe.Pointer) CFStringRef                                        // Callback function used to get a description of a value in a binary heap.
 	Compare         func(unsafe.Pointer, unsafe.Pointer, unsafe.Pointer) CFComparisonResult // The callback used to compare values in the binary heap in some operations. This field cannot be [NULL].
@@ -72,7 +72,7 @@ type CFBinaryHeapCallBacks struct {
 type CFBinaryHeapCompareContext struct {
 	Version         CFIndex
 	Info            unsafe.Pointer
-	Retain          func(unsafe.Pointer) CFTypeRef
+	Retain          func(unsafe.Pointer) unsafe.Pointer
 	Release         func(unsafe.Pointer)
 	CopyDescription func(unsafe.Pointer) CFStringRef
 }
@@ -111,9 +111,9 @@ type CFDictionaryValueCallBacks struct {
 type CFFileDescriptorContext struct {
 	Version         CFIndex // The version number of this structure. If not one of the defined version numbers for this opaque type, the behavior is undefined. The current version of this structure is 0.
 	Info            unsafe.Pointer
-	Retain          func(unsafe.Pointer) LPVOID      // The retain callback used by the CFFileDescriptor.
-	Release         func(unsafe.Pointer)             // The release callback used by the CFFileDescriptor.
-	CopyDescription func(unsafe.Pointer) CFStringRef // The callback used to create a descriptive string representation of the CFFileDescriptor.
+	Retain          func(unsafe.Pointer) unsafe.Pointer // The retain callback used by the CFFileDescriptor.
+	Release         func(unsafe.Pointer)                // The release callback used by the CFFileDescriptor.
+	CopyDescription func(unsafe.Pointer) CFStringRef    // The callback used to create a descriptive string representation of the CFFileDescriptor.
 
 }
 
@@ -148,11 +148,11 @@ type CFGregorianUnits struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/CoreFoundation/CFMachPortContext
 type CFMachPortContext struct {
-	Version         CFIndex                          // Version number of the structure. Must be `0`.
-	Info            unsafe.Pointer                   // An arbitrary pointer to program-defined data, which can be associated with the CFMachPort object at creation time. This pointer is passed to all the callbacks defined in the context.
-	Retain          func(unsafe.Pointer) CFTypeRef   // A retain callback for your program-defined `info` pointer. Can be [NULL].
-	Release         func(unsafe.Pointer)             // A release callback for your program-defined `info` pointer. Can be [NULL].
-	CopyDescription func(unsafe.Pointer) CFStringRef // A copy description callback for your program-defined `info` pointer. Can be [NULL].
+	Version         CFIndex                             // Version number of the structure. Must be `0`.
+	Info            unsafe.Pointer                      // An arbitrary pointer to program-defined data, which can be associated with the CFMachPort object at creation time. This pointer is passed to all the callbacks defined in the context.
+	Retain          func(unsafe.Pointer) unsafe.Pointer // A retain callback for your program-defined `info` pointer. Can be [NULL].
+	Release         func(unsafe.Pointer)                // A release callback for your program-defined `info` pointer. Can be [NULL].
+	CopyDescription func(unsafe.Pointer) CFStringRef    // A copy description callback for your program-defined `info` pointer. Can be [NULL].
 
 }
 
@@ -161,11 +161,11 @@ type CFMachPortContext struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/CoreFoundation/CFMessagePortContext
 type CFMessagePortContext struct {
-	Version         CFIndex                          // Version number of the structure. Must be `0`.
-	Info            unsafe.Pointer                   // An arbitrary pointer to program-defined data, which can be associated with the message port at creation time. This pointer is passed to all the callbacks defined in the context.
-	Retain          func(unsafe.Pointer) CFTypeRef   // A retain callback for your program-defined `info` pointer. Can be [NULL].
-	Release         func(unsafe.Pointer)             // A release callback for your program-defined `info` pointer. Can be [NULL].
-	CopyDescription func(unsafe.Pointer) CFStringRef // A copy description callback for your program-defined `info` pointer. Can be [NULL].
+	Version         CFIndex                             // Version number of the structure. Must be `0`.
+	Info            unsafe.Pointer                      // An arbitrary pointer to program-defined data, which can be associated with the message port at creation time. This pointer is passed to all the callbacks defined in the context.
+	Retain          func(unsafe.Pointer) unsafe.Pointer // A retain callback for your program-defined `info` pointer. Can be [NULL].
+	Release         func(unsafe.Pointer)                // A release callback for your program-defined `info` pointer. Can be [NULL].
+	CopyDescription func(unsafe.Pointer) CFStringRef    // A copy description callback for your program-defined `info` pointer. Can be [NULL].
 
 }
 
@@ -184,11 +184,11 @@ type CFRange struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/CoreFoundation/CFRunLoopObserverContext
 type CFRunLoopObserverContext struct {
-	Version         CFIndex                          // Version number of the structure. Must be `0`.
-	Info            unsafe.Pointer                   // An arbitrary pointer to program-defined data, which can be associated with the run loop observer at creation time. This pointer is passed to all the callbacks defined in the context.
-	Retain          func(unsafe.Pointer) CFTypeRef   // A retain callback for your program-defined `info` pointer. Can be [NULL].
-	Release         func(unsafe.Pointer)             // A release callback for your program-defined `info` pointer. Can be [NULL].
-	CopyDescription func(unsafe.Pointer) CFStringRef // A copy description callback for your program-defined `info` pointer. Can be [NULL].
+	Version         CFIndex                             // Version number of the structure. Must be `0`.
+	Info            unsafe.Pointer                      // An arbitrary pointer to program-defined data, which can be associated with the run loop observer at creation time. This pointer is passed to all the callbacks defined in the context.
+	Retain          func(unsafe.Pointer) unsafe.Pointer // A retain callback for your program-defined `info` pointer. Can be [NULL].
+	Release         func(unsafe.Pointer)                // A release callback for your program-defined `info` pointer. Can be [NULL].
+	CopyDescription func(unsafe.Pointer) CFStringRef    // A copy description callback for your program-defined `info` pointer. Can be [NULL].
 
 }
 
@@ -199,7 +199,7 @@ type CFRunLoopObserverContext struct {
 type CFRunLoopSourceContext struct {
 	Version         CFIndex                                         // Version number of the structure. Must be 0.
 	Info            unsafe.Pointer                                  // An arbitrary pointer to program-defined data, which can be associated with the CFRunLoopSource at creation time. This pointer is passed to all the callbacks defined in the context.
-	Retain          func(unsafe.Pointer) CFTypeRef                  // A retain callback for your program-defined `info` pointer. Can be [NULL].
+	Retain          func(unsafe.Pointer) unsafe.Pointer             // A retain callback for your program-defined `info` pointer. Can be [NULL].
 	Release         func(unsafe.Pointer)                            // A release callback for your program-defined `info` pointer. Can be [NULL].
 	CopyDescription func(unsafe.Pointer) CFStringRef                // A copy description callback for your program-defined `info` pointer. Can be [NULL].
 	Equal           func(unsafe.Pointer, unsafe.Pointer) uint8      // An equality test callback for your program-defined `info` pointer. Can be [NULL].
@@ -215,15 +215,15 @@ type CFRunLoopSourceContext struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/CoreFoundation/CFRunLoopSourceContext1
 type CFRunLoopSourceContext1 struct {
-	Version         CFIndex                                                          // Version number of the structure. Must be 1.
-	Info            unsafe.Pointer                                                   // An arbitrary pointer to program-defined data, which can be associated with the run loop source at creation time. This pointer is passed to all the callbacks defined in the context.
-	Retain          func(unsafe.Pointer) CFTypeRef                                   // A retain callback for your program-defined `info` pointer. Can be [NULL].
-	Release         func(unsafe.Pointer)                                             // A release callback for your program-defined `info` pointer. Can be [NULL].
-	CopyDescription func(unsafe.Pointer) CFStringRef                                 // A copy description callback for your program-defined `info` pointer. Can be [NULL].
-	Equal           func(unsafe.Pointer, unsafe.Pointer) uint8                       // An equality test callback for your program-defined `info` pointer. Can be [NULL].
-	Hash            func(unsafe.Pointer) uint                                        // A hash calculation callback for your program-defined `info` pointer. Can be [NULL].
-	GetPort         func(unsafe.Pointer) uint32                                      // A callback to retrieve the native Mach port represented by the source. This callback is called when the source is either added to or removed from a run loop mode.
-	Perform         func(unsafe.Pointer, int, CFAllocatorRef, unsafe.Pointer) LPVOID // A perform callback for the run loop source. This callback is called when the source has fired.
+	Version         CFIndex                                                                  // Version number of the structure. Must be 1.
+	Info            unsafe.Pointer                                                           // An arbitrary pointer to program-defined data, which can be associated with the run loop source at creation time. This pointer is passed to all the callbacks defined in the context.
+	Retain          func(unsafe.Pointer) unsafe.Pointer                                      // A retain callback for your program-defined `info` pointer. Can be [NULL].
+	Release         func(unsafe.Pointer)                                                     // A release callback for your program-defined `info` pointer. Can be [NULL].
+	CopyDescription func(unsafe.Pointer) CFStringRef                                         // A copy description callback for your program-defined `info` pointer. Can be [NULL].
+	Equal           func(unsafe.Pointer, unsafe.Pointer) uint8                               // An equality test callback for your program-defined `info` pointer. Can be [NULL].
+	Hash            func(unsafe.Pointer) uint                                                // A hash calculation callback for your program-defined `info` pointer. Can be [NULL].
+	GetPort         func(unsafe.Pointer) uint32                                              // A callback to retrieve the native Mach port represented by the source. This callback is called when the source is either added to or removed from a run loop mode.
+	Perform         func(unsafe.Pointer, int, CFAllocatorRef, unsafe.Pointer) unsafe.Pointer // A perform callback for the run loop source. This callback is called when the source has fired.
 
 }
 
@@ -232,11 +232,11 @@ type CFRunLoopSourceContext1 struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/CoreFoundation/CFRunLoopTimerContext
 type CFRunLoopTimerContext struct {
-	Version         CFIndex                          // Version number of the structure. Must be 0.
-	Info            unsafe.Pointer                   // An arbitrary pointer to program-defined data, which can be associated with the run loop timer at creation time. This pointer is passed to all the callbacks defined in the context.
-	Retain          func(unsafe.Pointer) CFTypeRef   // A retain callback for your program-defined `info` pointer. Can be [NULL].
-	Release         func(unsafe.Pointer)             // A release callback for your program-defined `info` pointer. Can be [NULL].
-	CopyDescription func(unsafe.Pointer) CFStringRef // A copy description callback for your program-defined `info` pointer. Can be [NULL].
+	Version         CFIndex                             // Version number of the structure. Must be 0.
+	Info            unsafe.Pointer                      // An arbitrary pointer to program-defined data, which can be associated with the run loop timer at creation time. This pointer is passed to all the callbacks defined in the context.
+	Retain          func(unsafe.Pointer) unsafe.Pointer // A retain callback for your program-defined `info` pointer. Can be [NULL].
+	Release         func(unsafe.Pointer)                // A release callback for your program-defined `info` pointer. Can be [NULL].
+	CopyDescription func(unsafe.Pointer) CFStringRef    // A copy description callback for your program-defined `info` pointer. Can be [NULL].
 
 }
 
@@ -259,11 +259,11 @@ type CFSetCallBacks struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/CoreFoundation/CFSocketContext
 type CFSocketContext struct {
-	Version         CFIndex                          // Version number of the structure. Must be `0`.
-	Info            unsafe.Pointer                   // An arbitrary pointer to program-defined data, which can be associated with the CFSocket object at creation time. This pointer is passed to all the callbacks defined in the context.
-	Retain          func(unsafe.Pointer) CFTypeRef   // A retain callback for your program-defined `info` pointer. Can be [NULL].
-	Release         func(unsafe.Pointer)             // A release callback for your program-defined `info` pointer. Can be [NULL].
-	CopyDescription func(unsafe.Pointer) CFStringRef // A copy description callback for your program-defined `info` pointer. Can be [NULL].
+	Version         CFIndex                             // Version number of the structure. Must be `0`.
+	Info            unsafe.Pointer                      // An arbitrary pointer to program-defined data, which can be associated with the CFSocket object at creation time. This pointer is passed to all the callbacks defined in the context.
+	Retain          func(unsafe.Pointer) unsafe.Pointer // A retain callback for your program-defined `info` pointer. Can be [NULL].
+	Release         func(unsafe.Pointer)                // A release callback for your program-defined `info` pointer. Can be [NULL].
+	CopyDescription func(unsafe.Pointer) CFStringRef    // A copy description callback for your program-defined `info` pointer. Can be [NULL].
 
 }
 
@@ -284,11 +284,11 @@ type CFSocketSignature struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/CoreFoundation/CFStreamClientContext
 type CFStreamClientContext struct {
-	Version         CFIndex                          // Version number of the structure. Must be `0`.
-	Info            unsafe.Pointer                   // An arbitrary pointer to program-defined data, which can be associated with the client. This pointer is passed to the callbacks defined in the context and to the client callback function [CFReadStreamClientCallBack](<https://developer.apple.com/documentation/CoreFoundation/CFReadStreamClientCallBack>).
-	Retain          func(unsafe.Pointer) LPVOID      // A retain callback for your program-defined `info` pointer. Can be [NULL].
-	Release         func(unsafe.Pointer)             // A release callback for your program-defined `info` pointer. Can be [NULL].
-	CopyDescription func(unsafe.Pointer) CFStringRef // A copy description callback for your program-defined `info` pointer. Can be [NULL].
+	Version         CFIndex                             // Version number of the structure. Must be `0`.
+	Info            unsafe.Pointer                      // An arbitrary pointer to program-defined data, which can be associated with the client. This pointer is passed to the callbacks defined in the context and to the client callback function [CFReadStreamClientCallBack](<https://developer.apple.com/documentation/CoreFoundation/CFReadStreamClientCallBack>).
+	Retain          func(unsafe.Pointer) unsafe.Pointer // A retain callback for your program-defined `info` pointer. Can be [NULL].
+	Release         func(unsafe.Pointer)                // A release callback for your program-defined `info` pointer. Can be [NULL].
+	CopyDescription func(unsafe.Pointer) CFStringRef    // A copy description callback for your program-defined `info` pointer. Can be [NULL].
 
 }
 

@@ -85,6 +85,12 @@ var (
 	KCGColorSpaceDisplayP3_HLG string
 	// See: https://developer.apple.com/documentation/CoreGraphics/CGColorSpace/displayP3_PQ
 	KCGColorSpaceDisplayP3_PQ string
+	// KCGColorSpaceDisplayP3_PQ_EOTF is the Display P3 color space, using the PQ transfer function.
+	//
+	// Deprecated: Deprecated since macOS 10.15.4. No longer supported
+	//
+	// See: https://developer.apple.com/documentation/CoreGraphics/CGColorSpace/displayP3_PQ_EOTF
+	KCGColorSpaceDisplayP3_PQ_EOTF string
 	// See: https://developer.apple.com/documentation/CoreGraphics/CGColorSpace/extendedDisplayP3
 	KCGColorSpaceExtendedDisplayP3 string
 	// KCGColorSpaceExtendedGray is the extended gray color space.
@@ -119,6 +125,10 @@ var (
 	//
 	// See: https://developer.apple.com/documentation/CoreGraphics/CGColorSpace/genericCMYK
 	KCGColorSpaceGenericCMYK string
+	// KCGColorSpaceGenericGray is the name of the generic gray color space.
+	//
+	// See: https://developer.apple.com/documentation/CoreGraphics/kCGColorSpaceGenericGray
+	KCGColorSpaceGenericGray string
 	// KCGColorSpaceGenericGrayGamma2_2 is the generic gray color space that has an exponential transfer function with a power of 2.2.
 	//
 	// See: https://developer.apple.com/documentation/CoreGraphics/CGColorSpace/genericGrayGamma2_2
@@ -127,6 +137,10 @@ var (
 	//
 	// See: https://developer.apple.com/documentation/CoreGraphics/CGColorSpace/genericLab
 	KCGColorSpaceGenericLab string
+	// KCGColorSpaceGenericRGB is the name of the generic RGB color space.
+	//
+	// See: https://developer.apple.com/documentation/CoreGraphics/kCGColorSpaceGenericRGB
+	KCGColorSpaceGenericRGB string
 	// KCGColorSpaceGenericRGBLinear is the generic RGB color space with a linear transfer function.
 	//
 	// See: https://developer.apple.com/documentation/CoreGraphics/CGColorSpace/genericRGBLinear
@@ -139,6 +153,23 @@ var (
 	//
 	// See: https://developer.apple.com/documentation/CoreGraphics/CGColorSpace/itur_2020
 	KCGColorSpaceITUR_2020 string
+	// KCGColorSpaceITUR_2020_HLG is the recommendation of the International Telecommunication Union (ITU) Radiocommunication sector for the BT.2020 color space, with the HLG transfer function.
+	//
+	// Deprecated: Deprecated since macOS 11.0. No longer supported
+	//
+	// See: https://developer.apple.com/documentation/CoreGraphics/CGColorSpace/itur_2020_HLG
+	KCGColorSpaceITUR_2020_HLG string
+	//
+	// Deprecated: Deprecated since macOS 11.0. No longer supported
+	//
+	// See: https://developer.apple.com/documentation/CoreGraphics/CGColorSpace/itur_2020_PQ
+	KCGColorSpaceITUR_2020_PQ string
+	// KCGColorSpaceITUR_2020_PQ_EOTF is the recommendation of the International Telecommunication Union (ITU) Radiocommunication sector for the BT.2020 color space, with the PQ transfer function.
+	//
+	// Deprecated: Deprecated since macOS 10.15.4. No longer supported
+	//
+	// See: https://developer.apple.com/documentation/CoreGraphics/CGColorSpace/itur_2020_PQ_EOTF
+	KCGColorSpaceITUR_2020_PQ_EOTF string
 	// See: https://developer.apple.com/documentation/CoreGraphics/CGColorSpace/itur_2020_sRGBGamma
 	KCGColorSpaceITUR_2020_sRGBGamma string
 	// See: https://developer.apple.com/documentation/CoreGraphics/CGColorSpace/itur_2100_HLG
@@ -183,6 +214,54 @@ var (
 	KCGContentAverageLightLevelNits string
 	// See: https://developer.apple.com/documentation/CoreGraphics/kCGDisplayShowDuplicateLowResolutionModes
 	KCGDisplayShowDuplicateLowResolutionModes string
+	// KCGDisplayStreamColorSpace is this key specifies the color space of the output buffer. If this key is not included in the dictionary, the output buffer uses the same color space as the display. The value associated with this key must be a [CGColorSpace] for the desired color space.
+	//
+	// Deprecated: Please use ScreenCaptureKit instead.
+	//
+	// See: https://developer.apple.com/documentation/CoreGraphics/CGDisplayStream/colorSpace
+	KCGDisplayStreamColorSpace string
+	// KCGDisplayStreamDestinationRect is this key specifies that the display stream outputs the frame data into a subset of the output [IOSurface] object.
+	//
+	// Deprecated: Please use ScreenCaptureKit instead.
+	//
+	// See: https://developer.apple.com/documentation/CoreGraphics/CGDisplayStream/destinationRect
+	KCGDisplayStreamDestinationRect string
+	// KCGDisplayStreamMinimumFrameTime is this key specifies the desired minimum time between frame updates, allowing you to throttle the rate at which updates are received. If this key is not included in the dictionary, the default value is `0`, meaning that updates are not throttled. The value must be specified as a [CFNumber].
+	//
+	// Deprecated: Please use ScreenCaptureKit instead.
+	//
+	// See: https://developer.apple.com/documentation/CoreGraphics/CGDisplayStream/minimumFrameTime
+	KCGDisplayStreamMinimumFrameTime string
+	// KCGDisplayStreamPreserveAspectRatio is this key specifies whether the display stream preserves the aspect ratio of the source pixel data. If this key is not included in the dictionary, then the aspect ratio is preserved. If the aspect ratio is preserved, then the display stream adds black bars to the output data. If the aspect ratio is not preserved, then the pixel data is stretched to fit the output buffer’s dimensions. The value associated with the key must be a [CFBoolean].
+	//
+	// Deprecated: Please use ScreenCaptureKit instead.
+	//
+	// See: https://developer.apple.com/documentation/CoreGraphics/CGDisplayStream/preserveAspectRatio
+	KCGDisplayStreamPreserveAspectRatio string
+	// KCGDisplayStreamQueueDepth is this key specifies the number of frames to keep in the queue. If this key is not included in the dictionary, the default value is `3` frames. Specifying more frames uses more memory, but may allow you to process frame data without stalling the display stream. The value associated with this key should be specified as a [CFNumber], and should not exceed `8` frames.
+	//
+	// Deprecated: Please use ScreenCaptureKit instead.
+	//
+	// See: https://developer.apple.com/documentation/CoreGraphics/CGDisplayStream/queueDepth
+	KCGDisplayStreamQueueDepth string
+	// KCGDisplayStreamShowCursor is this key specifies whether the cursor should appear in the stream. If this key is not included in the dictionary, the cursor is visible. The value must be specified as a [CFBoolean].
+	//
+	// Deprecated: Please use ScreenCaptureKit instead.
+	//
+	// See: https://developer.apple.com/documentation/CoreGraphics/CGDisplayStream/showCursor
+	KCGDisplayStreamShowCursor string
+	// KCGDisplayStreamSourceRect is this key specifies that the display stream only samples a subset of the display’s framebuffer.
+	//
+	// Deprecated: Please use ScreenCaptureKit instead.
+	//
+	// See: https://developer.apple.com/documentation/CoreGraphics/CGDisplayStream/sourceRect
+	KCGDisplayStreamSourceRect string
+	// KCGDisplayStreamYCbCrMatrix is this key should only be included if you the display stream is creating output frames in either the 420v or 420f formats. It is used to specify the YCbCr matrix applied to the output surface.
+	//
+	// Deprecated: Please use ScreenCaptureKit instead.
+	//
+	// See: https://developer.apple.com/documentation/CoreGraphics/CGDisplayStream/yCbCrMatrix
+	KCGDisplayStreamYCbCrMatrix string
 	// KCGDisplayStreamYCbCrMatrix_ITU_R_601_4 is specifies the YCbCr to RGB conversion matrix for standard digital television (ITU R 601) images.
 	//
 	// See: https://developer.apple.com/documentation/CoreGraphics/CGDisplayStream/yCbCrMatrix_ITU_R_601_4
@@ -505,6 +584,16 @@ func init() {
 		}
 	}
 
+	if ptr, err := purego.Dlsym(frameworkHandle, "kCGColorSpaceDisplayP3_PQ_EOTF"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				KCGColorSpaceDisplayP3_PQ_EOTF = objc.GoString(cstr)
+			}
+		}
+	}
+
 	if ptr, err := purego.Dlsym(frameworkHandle, "kCGColorSpaceExtendedDisplayP3"); err == nil && ptr != 0 {
 		nsStringID := objc.IDValueAt(ptr)
 		if nsStringID != 0 {
@@ -605,6 +694,16 @@ func init() {
 		}
 	}
 
+	if ptr, err := purego.Dlsym(frameworkHandle, "kCGColorSpaceGenericGray"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				KCGColorSpaceGenericGray = objc.GoString(cstr)
+			}
+		}
+	}
+
 	if ptr, err := purego.Dlsym(frameworkHandle, "kCGColorSpaceGenericGrayGamma2_2"); err == nil && ptr != 0 {
 		nsStringID := objc.IDValueAt(ptr)
 		if nsStringID != 0 {
@@ -621,6 +720,16 @@ func init() {
 			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
 			if cstr != nil {
 				KCGColorSpaceGenericLab = objc.GoString(cstr)
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "kCGColorSpaceGenericRGB"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				KCGColorSpaceGenericRGB = objc.GoString(cstr)
 			}
 		}
 	}
@@ -651,6 +760,36 @@ func init() {
 			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
 			if cstr != nil {
 				KCGColorSpaceITUR_2020 = objc.GoString(cstr)
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "kCGColorSpaceITUR_2020_HLG"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				KCGColorSpaceITUR_2020_HLG = objc.GoString(cstr)
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "kCGColorSpaceITUR_2020_PQ"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				KCGColorSpaceITUR_2020_PQ = objc.GoString(cstr)
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "kCGColorSpaceITUR_2020_PQ_EOTF"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				KCGColorSpaceITUR_2020_PQ_EOTF = objc.GoString(cstr)
 			}
 		}
 	}
@@ -811,6 +950,86 @@ func init() {
 			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
 			if cstr != nil {
 				KCGDisplayShowDuplicateLowResolutionModes = objc.GoString(cstr)
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "kCGDisplayStreamColorSpace"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				KCGDisplayStreamColorSpace = objc.GoString(cstr)
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "kCGDisplayStreamDestinationRect"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				KCGDisplayStreamDestinationRect = objc.GoString(cstr)
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "kCGDisplayStreamMinimumFrameTime"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				KCGDisplayStreamMinimumFrameTime = objc.GoString(cstr)
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "kCGDisplayStreamPreserveAspectRatio"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				KCGDisplayStreamPreserveAspectRatio = objc.GoString(cstr)
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "kCGDisplayStreamQueueDepth"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				KCGDisplayStreamQueueDepth = objc.GoString(cstr)
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "kCGDisplayStreamShowCursor"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				KCGDisplayStreamShowCursor = objc.GoString(cstr)
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "kCGDisplayStreamSourceRect"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				KCGDisplayStreamSourceRect = objc.GoString(cstr)
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "kCGDisplayStreamYCbCrMatrix"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				KCGDisplayStreamYCbCrMatrix = objc.GoString(cstr)
 			}
 		}
 	}

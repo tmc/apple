@@ -1068,55 +1068,55 @@ func (e KAllTypeFeatures) String() string {
 	}
 }
 
-type KAllTypographicFeaturesType int32
+type KAllTypographicFeaturesTypeConstants int32
 
 const (
-	KAllTypographicFeaturesTypeValue KAllTypographicFeaturesType = 0
-	KAlternateKanaType               KAllTypographicFeaturesType = 34
-	KAnnotationType                  KAllTypographicFeaturesType = 24
-	KCJKRomanSpacingType             KAllTypographicFeaturesType = 103
-	KCJKSymbolAlternativesType       KAllTypographicFeaturesType = 29
-	KCJKVerticalRomanPlacementType   KAllTypographicFeaturesType = 31
-	KCaseSensitiveLayoutType         KAllTypographicFeaturesType = 33
-	KCharacterAlternativesType       KAllTypographicFeaturesType = 17
-	KCharacterShapeType              KAllTypographicFeaturesType = 20
-	KContextualAlternatesType        KAllTypographicFeaturesType = 36
-	KCursiveConnectionType           KAllTypographicFeaturesType = 2
-	KDesignComplexityType            KAllTypographicFeaturesType = 18
-	KDiacriticsType                  KAllTypographicFeaturesType = 9
-	KFractionsType                   KAllTypographicFeaturesType = 11
-	KIdeographicAlternativesType     KAllTypographicFeaturesType = 30
-	KIdeographicSpacingType          KAllTypographicFeaturesType = 26
-	KItalicCJKRomanType              KAllTypographicFeaturesType = 32
-	KKanaSpacingType                 KAllTypographicFeaturesType = 25
-	KLanguageTagType                 KAllTypographicFeaturesType = 39
-	KLastFeatureType                 KAllTypographicFeaturesType = -1
-	KLetterCaseType                  KAllTypographicFeaturesType = 3
-	KLigaturesType                   KAllTypographicFeaturesType = 1
-	KLinguisticRearrangementType     KAllTypographicFeaturesType = 5
-	KLowerCaseType                   KAllTypographicFeaturesType = 37
-	KMathematicalExtrasType          KAllTypographicFeaturesType = 15
-	KNumberCaseType                  KAllTypographicFeaturesType = 21
-	KNumberSpacingType               KAllTypographicFeaturesType = 6
-	KOrnamentSetsType                KAllTypographicFeaturesType = 16
-	KOverlappingCharactersType       KAllTypographicFeaturesType = 13
-	KRubyKanaType                    KAllTypographicFeaturesType = 28
-	KSmartSwashType                  KAllTypographicFeaturesType = 8
-	KStyleOptionsType                KAllTypographicFeaturesType = 19
-	KStylisticAlternativesType       KAllTypographicFeaturesType = 35
-	KTextSpacingType                 KAllTypographicFeaturesType = 22
-	KTransliterationType             KAllTypographicFeaturesType = 23
-	KTypographicExtrasType           KAllTypographicFeaturesType = 14
-	KUnicodeDecompositionType        KAllTypographicFeaturesType = 27
-	KUpperCaseType                   KAllTypographicFeaturesType = 38
-	KVerticalPositionType            KAllTypographicFeaturesType = 10
-	KVerticalSubstitutionType        KAllTypographicFeaturesType = 4
+	KAllTypographicFeaturesType    KAllTypographicFeaturesTypeConstants = 0
+	KAlternateKanaType             KAllTypographicFeaturesTypeConstants = 34
+	KAnnotationType                KAllTypographicFeaturesTypeConstants = 24
+	KCJKRomanSpacingType           KAllTypographicFeaturesTypeConstants = 103
+	KCJKSymbolAlternativesType     KAllTypographicFeaturesTypeConstants = 29
+	KCJKVerticalRomanPlacementType KAllTypographicFeaturesTypeConstants = 31
+	KCaseSensitiveLayoutType       KAllTypographicFeaturesTypeConstants = 33
+	KCharacterAlternativesType     KAllTypographicFeaturesTypeConstants = 17
+	KCharacterShapeType            KAllTypographicFeaturesTypeConstants = 20
+	KContextualAlternatesType      KAllTypographicFeaturesTypeConstants = 36
+	KCursiveConnectionType         KAllTypographicFeaturesTypeConstants = 2
+	KDesignComplexityType          KAllTypographicFeaturesTypeConstants = 18
+	KDiacriticsType                KAllTypographicFeaturesTypeConstants = 9
+	KFractionsType                 KAllTypographicFeaturesTypeConstants = 11
+	KIdeographicAlternativesType   KAllTypographicFeaturesTypeConstants = 30
+	KIdeographicSpacingType        KAllTypographicFeaturesTypeConstants = 26
+	KItalicCJKRomanType            KAllTypographicFeaturesTypeConstants = 32
+	KKanaSpacingType               KAllTypographicFeaturesTypeConstants = 25
+	KLanguageTagType               KAllTypographicFeaturesTypeConstants = 39
+	KLastFeatureType               KAllTypographicFeaturesTypeConstants = -1
+	KLetterCaseType                KAllTypographicFeaturesTypeConstants = 3
+	KLigaturesType                 KAllTypographicFeaturesTypeConstants = 1
+	KLinguisticRearrangementType   KAllTypographicFeaturesTypeConstants = 5
+	KLowerCaseType                 KAllTypographicFeaturesTypeConstants = 37
+	KMathematicalExtrasType        KAllTypographicFeaturesTypeConstants = 15
+	KNumberCaseType                KAllTypographicFeaturesTypeConstants = 21
+	KNumberSpacingType             KAllTypographicFeaturesTypeConstants = 6
+	KOrnamentSetsType              KAllTypographicFeaturesTypeConstants = 16
+	KOverlappingCharactersType     KAllTypographicFeaturesTypeConstants = 13
+	KRubyKanaType                  KAllTypographicFeaturesTypeConstants = 28
+	KSmartSwashType                KAllTypographicFeaturesTypeConstants = 8
+	KStyleOptionsType              KAllTypographicFeaturesTypeConstants = 19
+	KStylisticAlternativesType     KAllTypographicFeaturesTypeConstants = 35
+	KTextSpacingType               KAllTypographicFeaturesTypeConstants = 22
+	KTransliterationType           KAllTypographicFeaturesTypeConstants = 23
+	KTypographicExtrasType         KAllTypographicFeaturesTypeConstants = 14
+	KUnicodeDecompositionType      KAllTypographicFeaturesTypeConstants = 27
+	KUpperCaseType                 KAllTypographicFeaturesTypeConstants = 38
+	KVerticalPositionType          KAllTypographicFeaturesTypeConstants = 10
+	KVerticalSubstitutionType      KAllTypographicFeaturesTypeConstants = 4
 )
 
-func (e KAllTypographicFeaturesType) String() string {
+func (e KAllTypographicFeaturesTypeConstants) String() string {
 	switch e {
-	case KAllTypographicFeaturesTypeValue:
-		return "KAllTypographicFeaturesTypeValue"
+	case KAllTypographicFeaturesType:
+		return "KAllTypographicFeaturesType"
 	case KAlternateKanaType:
 		return "KAlternateKanaType"
 	case KAnnotationType:
@@ -1196,7 +1196,7 @@ func (e KAllTypographicFeaturesType) String() string {
 	case KVerticalSubstitutionType:
 		return "KVerticalSubstitutionType"
 	default:
-		return fmt.Sprintf("KAllTypographicFeaturesType(%d)", e)
+		return fmt.Sprintf("KAllTypographicFeaturesTypeConstants(%d)", e)
 	}
 }
 
@@ -1224,22 +1224,22 @@ func (e KAlternate) String() string {
 	}
 }
 
-type KBSLNRomanBaseline uint32
+type KBSLNRomanBaselineConstants uint32
 
 const (
-	KBSLNHangingBaseline           KBSLNRomanBaseline = 3
-	KBSLNIdeographicCenterBaseline KBSLNRomanBaseline = 1
-	KBSLNIdeographicHighBaseline   KBSLNRomanBaseline = 5
-	KBSLNIdeographicLowBaseline    KBSLNRomanBaseline = 2
-	KBSLNLastBaseline              KBSLNRomanBaseline = 31
-	KBSLNMathBaseline              KBSLNRomanBaseline = 4
-	KBSLNNoBaseline                KBSLNRomanBaseline = 255
-	KBSLNNoBaselineOverride        KBSLNRomanBaseline = 255
-	KBSLNNumBaselineClasses        KBSLNRomanBaseline = 32
-	KBSLNRomanBaselineValue        KBSLNRomanBaseline = 0
+	KBSLNHangingBaseline           KBSLNRomanBaselineConstants = 3
+	KBSLNIdeographicCenterBaseline KBSLNRomanBaselineConstants = 1
+	KBSLNIdeographicHighBaseline   KBSLNRomanBaselineConstants = 5
+	KBSLNIdeographicLowBaseline    KBSLNRomanBaselineConstants = 2
+	KBSLNLastBaseline              KBSLNRomanBaselineConstants = 31
+	KBSLNMathBaseline              KBSLNRomanBaselineConstants = 4
+	KBSLNNoBaseline                KBSLNRomanBaselineConstants = 255
+	KBSLNNoBaselineOverride        KBSLNRomanBaselineConstants = 255
+	KBSLNNumBaselineClasses        KBSLNRomanBaselineConstants = 32
+	KBSLNRomanBaseline             KBSLNRomanBaselineConstants = 0
 )
 
-func (e KBSLNRomanBaseline) String() string {
+func (e KBSLNRomanBaselineConstants) String() string {
 	switch e {
 	case KBSLNHangingBaseline:
 		return "KBSLNHangingBaseline"
@@ -1257,25 +1257,25 @@ func (e KBSLNRomanBaseline) String() string {
 		return "KBSLNNoBaseline"
 	case KBSLNNumBaselineClasses:
 		return "KBSLNNumBaselineClasses"
-	case KBSLNRomanBaselineValue:
-		return "KBSLNRomanBaselineValue"
+	case KBSLNRomanBaseline:
+		return "KBSLNRomanBaseline"
 	default:
-		return fmt.Sprintf("KBSLNRomanBaseline(%d)", e)
+		return fmt.Sprintf("KBSLNRomanBaselineConstants(%d)", e)
 	}
 }
 
-type KBSLNTag uint32
+type KBSLNTagConstants uint32
 
 const (
-	KBSLNControlPointFormatNoMap   KBSLNTag = 2
-	KBSLNControlPointFormatWithMap KBSLNTag = 3
-	KBSLNCurrentVersion            KBSLNTag = 0x10000
-	KBSLNDistanceFormatNoMap       KBSLNTag = 0
-	KBSLNDistanceFormatWithMap     KBSLNTag = 1
-	KBSLNTagValue                  KBSLNTag = 0x62736c6e
+	KBSLNControlPointFormatNoMap   KBSLNTagConstants = 2
+	KBSLNControlPointFormatWithMap KBSLNTagConstants = 3
+	KBSLNCurrentVersion            KBSLNTagConstants = 0x10000
+	KBSLNDistanceFormatNoMap       KBSLNTagConstants = 0
+	KBSLNDistanceFormatWithMap     KBSLNTagConstants = 1
+	KBSLNTag                       KBSLNTagConstants = 0x62736c6e
 )
 
-func (e KBSLNTag) String() string {
+func (e KBSLNTagConstants) String() string {
 	switch e {
 	case KBSLNControlPointFormatNoMap:
 		return "KBSLNControlPointFormatNoMap"
@@ -1287,10 +1287,10 @@ func (e KBSLNTag) String() string {
 		return "KBSLNDistanceFormatNoMap"
 	case KBSLNDistanceFormatWithMap:
 		return "KBSLNDistanceFormatWithMap"
-	case KBSLNTagValue:
-		return "KBSLNTagValue"
+	case KBSLNTag:
+		return "KBSLNTag"
 	default:
-		return fmt.Sprintf("KBSLNTag(%d)", e)
+		return fmt.Sprintf("KBSLNTagConstants(%d)", e)
 	}
 }
 
@@ -1676,23 +1676,23 @@ func (e KCTWritingDirection) String() string {
 	}
 }
 
-type KCanonicalCompositionOnSelector uint32
+type KCanonicalCompositionOnSelectorConstants uint32
 
 const (
-	KCanonicalCompositionOffSelector     KCanonicalCompositionOnSelector = 1
-	KCanonicalCompositionOnSelectorValue KCanonicalCompositionOnSelector = 0
-	KCompatibilityCompositionOffSelector KCanonicalCompositionOnSelector = 3
-	KCompatibilityCompositionOnSelector  KCanonicalCompositionOnSelector = 2
-	KTranscodingCompositionOffSelector   KCanonicalCompositionOnSelector = 5
-	KTranscodingCompositionOnSelector    KCanonicalCompositionOnSelector = 4
+	KCanonicalCompositionOffSelector     KCanonicalCompositionOnSelectorConstants = 1
+	KCanonicalCompositionOnSelector      KCanonicalCompositionOnSelectorConstants = 0
+	KCompatibilityCompositionOffSelector KCanonicalCompositionOnSelectorConstants = 3
+	KCompatibilityCompositionOnSelector  KCanonicalCompositionOnSelectorConstants = 2
+	KTranscodingCompositionOffSelector   KCanonicalCompositionOnSelectorConstants = 5
+	KTranscodingCompositionOnSelector    KCanonicalCompositionOnSelectorConstants = 4
 )
 
-func (e KCanonicalCompositionOnSelector) String() string {
+func (e KCanonicalCompositionOnSelectorConstants) String() string {
 	switch e {
 	case KCanonicalCompositionOffSelector:
 		return "KCanonicalCompositionOffSelector"
-	case KCanonicalCompositionOnSelectorValue:
-		return "KCanonicalCompositionOnSelectorValue"
+	case KCanonicalCompositionOnSelector:
+		return "KCanonicalCompositionOnSelector"
 	case KCompatibilityCompositionOffSelector:
 		return "KCompatibilityCompositionOffSelector"
 	case KCompatibilityCompositionOnSelector:
@@ -1702,7 +1702,7 @@ func (e KCanonicalCompositionOnSelector) String() string {
 	case KTranscodingCompositionOnSelector:
 		return "KTranscodingCompositionOnSelector"
 	default:
-		return fmt.Sprintf("KCanonicalCompositionOnSelector(%d)", e)
+		return fmt.Sprintf("KCanonicalCompositionOnSelectorConstants(%d)", e)
 	}
 }
 
@@ -1730,23 +1730,23 @@ func (e KCaseSensitive) String() string {
 	}
 }
 
-type KContextualAlternatesOnSelector uint32
+type KContextualAlternatesOnSelectorConstants uint32
 
 const (
-	KContextualAlternatesOffSelector      KContextualAlternatesOnSelector = 1
-	KContextualAlternatesOnSelectorValue  KContextualAlternatesOnSelector = 0
-	KContextualSwashAlternatesOffSelector KContextualAlternatesOnSelector = 5
-	KContextualSwashAlternatesOnSelector  KContextualAlternatesOnSelector = 4
-	KSwashAlternatesOffSelector           KContextualAlternatesOnSelector = 3
-	KSwashAlternatesOnSelector            KContextualAlternatesOnSelector = 2
+	KContextualAlternatesOffSelector      KContextualAlternatesOnSelectorConstants = 1
+	KContextualAlternatesOnSelector       KContextualAlternatesOnSelectorConstants = 0
+	KContextualSwashAlternatesOffSelector KContextualAlternatesOnSelectorConstants = 5
+	KContextualSwashAlternatesOnSelector  KContextualAlternatesOnSelectorConstants = 4
+	KSwashAlternatesOffSelector           KContextualAlternatesOnSelectorConstants = 3
+	KSwashAlternatesOnSelector            KContextualAlternatesOnSelectorConstants = 2
 )
 
-func (e KContextualAlternatesOnSelector) String() string {
+func (e KContextualAlternatesOnSelectorConstants) String() string {
 	switch e {
 	case KContextualAlternatesOffSelector:
 		return "KContextualAlternatesOffSelector"
-	case KContextualAlternatesOnSelectorValue:
-		return "KContextualAlternatesOnSelectorValue"
+	case KContextualAlternatesOnSelector:
+		return "KContextualAlternatesOnSelector"
 	case KContextualSwashAlternatesOffSelector:
 		return "KContextualSwashAlternatesOffSelector"
 	case KContextualSwashAlternatesOnSelector:
@@ -1756,49 +1756,49 @@ func (e KContextualAlternatesOnSelector) String() string {
 	case KSwashAlternatesOnSelector:
 		return "KSwashAlternatesOnSelector"
 	default:
-		return fmt.Sprintf("KContextualAlternatesOnSelector(%d)", e)
+		return fmt.Sprintf("KContextualAlternatesOnSelectorConstants(%d)", e)
 	}
 }
 
-type KDefaultLowerCaseSelector uint32
+type KDefaultLowerCaseSelectorConstants uint32
 
 const (
-	KDefaultLowerCaseSelectorValue KDefaultLowerCaseSelector = 0
-	KLowerCasePetiteCapsSelector   KDefaultLowerCaseSelector = 2
-	KLowerCaseSmallCapsSelector    KDefaultLowerCaseSelector = 1
+	KDefaultLowerCaseSelector    KDefaultLowerCaseSelectorConstants = 0
+	KLowerCasePetiteCapsSelector KDefaultLowerCaseSelectorConstants = 2
+	KLowerCaseSmallCapsSelector  KDefaultLowerCaseSelectorConstants = 1
 )
 
-func (e KDefaultLowerCaseSelector) String() string {
+func (e KDefaultLowerCaseSelectorConstants) String() string {
 	switch e {
-	case KDefaultLowerCaseSelectorValue:
-		return "KDefaultLowerCaseSelectorValue"
+	case KDefaultLowerCaseSelector:
+		return "KDefaultLowerCaseSelector"
 	case KLowerCasePetiteCapsSelector:
 		return "KLowerCasePetiteCapsSelector"
 	case KLowerCaseSmallCapsSelector:
 		return "KLowerCaseSmallCapsSelector"
 	default:
-		return fmt.Sprintf("KDefaultLowerCaseSelector(%d)", e)
+		return fmt.Sprintf("KDefaultLowerCaseSelectorConstants(%d)", e)
 	}
 }
 
-type KDefaultUpperCaseSelector uint32
+type KDefaultUpperCaseSelectorConstants uint32
 
 const (
-	KDefaultUpperCaseSelectorValue KDefaultUpperCaseSelector = 0
-	KUpperCasePetiteCapsSelector   KDefaultUpperCaseSelector = 2
-	KUpperCaseSmallCapsSelector    KDefaultUpperCaseSelector = 1
+	KDefaultUpperCaseSelector    KDefaultUpperCaseSelectorConstants = 0
+	KUpperCasePetiteCapsSelector KDefaultUpperCaseSelectorConstants = 2
+	KUpperCaseSmallCapsSelector  KDefaultUpperCaseSelectorConstants = 1
 )
 
-func (e KDefaultUpperCaseSelector) String() string {
+func (e KDefaultUpperCaseSelectorConstants) String() string {
 	switch e {
-	case KDefaultUpperCaseSelectorValue:
-		return "KDefaultUpperCaseSelectorValue"
+	case KDefaultUpperCaseSelector:
+		return "KDefaultUpperCaseSelector"
 	case KUpperCasePetiteCapsSelector:
 		return "KUpperCasePetiteCapsSelector"
 	case KUpperCaseSmallCapsSelector:
 		return "KUpperCaseSmallCapsSelector"
 	default:
-		return fmt.Sprintf("KDefaultUpperCaseSelector(%d)", e)
+		return fmt.Sprintf("KDefaultUpperCaseSelectorConstants(%d)", e)
 	}
 }
 
@@ -1829,36 +1829,36 @@ func (e KDesign) String() string {
 	}
 }
 
-type KFontCopyrightName uint32
+type KFontCopyrightNameConstants uint32
 
 const (
-	KFontCopyrightNameValue     KFontCopyrightName = 0
-	KFontDescriptionName        KFontCopyrightName = 10
-	KFontDesignerName           KFontCopyrightName = 9
-	KFontDesignerURLName        KFontCopyrightName = 12
-	KFontFamilyName             KFontCopyrightName = 1
-	KFontFullName               KFontCopyrightName = 4
-	KFontLastReservedName       KFontCopyrightName = 255
-	KFontLicenseDescriptionName KFontCopyrightName = 13
-	KFontLicenseInfoURLName     KFontCopyrightName = 14
-	KFontMacCompatibleFullName  KFontCopyrightName = 18
-	KFontManufacturerName       KFontCopyrightName = 8
-	KFontPostScriptCIDName      KFontCopyrightName = 20
-	KFontPostscriptName         KFontCopyrightName = 6
-	KFontPreferredFamilyName    KFontCopyrightName = 16
-	KFontPreferredSubfamilyName KFontCopyrightName = 17
-	KFontSampleTextName         KFontCopyrightName = 19
-	KFontStyleName              KFontCopyrightName = 2
-	KFontTrademarkName          KFontCopyrightName = 7
-	KFontUniqueName             KFontCopyrightName = 3
-	KFontVendorURLName          KFontCopyrightName = 11
-	KFontVersionName            KFontCopyrightName = 5
+	KFontCopyrightName          KFontCopyrightNameConstants = 0
+	KFontDescriptionName        KFontCopyrightNameConstants = 10
+	KFontDesignerName           KFontCopyrightNameConstants = 9
+	KFontDesignerURLName        KFontCopyrightNameConstants = 12
+	KFontFamilyName             KFontCopyrightNameConstants = 1
+	KFontFullName               KFontCopyrightNameConstants = 4
+	KFontLastReservedName       KFontCopyrightNameConstants = 255
+	KFontLicenseDescriptionName KFontCopyrightNameConstants = 13
+	KFontLicenseInfoURLName     KFontCopyrightNameConstants = 14
+	KFontMacCompatibleFullName  KFontCopyrightNameConstants = 18
+	KFontManufacturerName       KFontCopyrightNameConstants = 8
+	KFontPostScriptCIDName      KFontCopyrightNameConstants = 20
+	KFontPostscriptName         KFontCopyrightNameConstants = 6
+	KFontPreferredFamilyName    KFontCopyrightNameConstants = 16
+	KFontPreferredSubfamilyName KFontCopyrightNameConstants = 17
+	KFontSampleTextName         KFontCopyrightNameConstants = 19
+	KFontStyleName              KFontCopyrightNameConstants = 2
+	KFontTrademarkName          KFontCopyrightNameConstants = 7
+	KFontUniqueName             KFontCopyrightNameConstants = 3
+	KFontVendorURLName          KFontCopyrightNameConstants = 11
+	KFontVersionName            KFontCopyrightNameConstants = 5
 )
 
-func (e KFontCopyrightName) String() string {
+func (e KFontCopyrightNameConstants) String() string {
 	switch e {
-	case KFontCopyrightNameValue:
-		return "KFontCopyrightNameValue"
+	case KFontCopyrightName:
+		return "KFontCopyrightName"
 	case KFontDescriptionName:
 		return "KFontDescriptionName"
 	case KFontDesignerName:
@@ -1900,148 +1900,148 @@ func (e KFontCopyrightName) String() string {
 	case KFontVersionName:
 		return "KFontVersionName"
 	default:
-		return fmt.Sprintf("KFontCopyrightName(%d)", e)
+		return fmt.Sprintf("KFontCopyrightNameConstants(%d)", e)
 	}
 }
 
-type KFontCustom8BitScript uint32
+type KFontCustom8BitScriptConstants uint32
 
 const (
-	KFontCustom16BitScript     KFontCustom8BitScript = 2
-	KFontCustom816BitScript    KFontCustom8BitScript = 1
-	KFontCustom8BitScriptValue KFontCustom8BitScript = 0
+	KFontCustom16BitScript  KFontCustom8BitScriptConstants = 2
+	KFontCustom816BitScript KFontCustom8BitScriptConstants = 1
+	KFontCustom8BitScript   KFontCustom8BitScriptConstants = 0
 )
 
-func (e KFontCustom8BitScript) String() string {
+func (e KFontCustom8BitScriptConstants) String() string {
 	switch e {
 	case KFontCustom16BitScript:
 		return "KFontCustom16BitScript"
 	case KFontCustom816BitScript:
 		return "KFontCustom816BitScript"
-	case KFontCustom8BitScriptValue:
-		return "KFontCustom8BitScriptValue"
+	case KFontCustom8BitScript:
+		return "KFontCustom8BitScript"
 	default:
-		return fmt.Sprintf("KFontCustom8BitScript(%d)", e)
+		return fmt.Sprintf("KFontCustom8BitScriptConstants(%d)", e)
 	}
 }
 
-type KFontEnglishLanguage uint32
+type KFontEnglishLanguageConstants uint32
 
 const (
-	KFontAlbanianLanguage     KFontEnglishLanguage = 36
-	KFontAmharicLanguage      KFontEnglishLanguage = 85
-	KFontArabicLanguage       KFontEnglishLanguage = 12
-	KFontArmenianLanguage     KFontEnglishLanguage = 51
-	KFontAssameseLanguage     KFontEnglishLanguage = 68
-	KFontAymaraLanguage       KFontEnglishLanguage = 134
-	KFontAzerbaijanArLanguage KFontEnglishLanguage = 50
-	KFontAzerbaijaniLanguage  KFontEnglishLanguage = 49
-	KFontBasqueLanguage       KFontEnglishLanguage = 129
-	KFontBengaliLanguage      KFontEnglishLanguage = 67
-	KFontBulgarianLanguage    KFontEnglishLanguage = 44
-	KFontBurmeseLanguage      KFontEnglishLanguage = 77
-	KFontByelorussianLanguage KFontEnglishLanguage = 46
-	KFontCatalanLanguage      KFontEnglishLanguage = 130
-	KFontChewaLanguage        KFontEnglishLanguage = 92
-	KFontCroatianLanguage     KFontEnglishLanguage = 18
-	KFontCzechLanguage        KFontEnglishLanguage = 38
-	KFontDanishLanguage       KFontEnglishLanguage = 7
-	KFontDutchLanguage        KFontEnglishLanguage = 4
-	KFontDzongkhaLanguage     KFontEnglishLanguage = 137
-	KFontEnglishLanguageValue KFontEnglishLanguage = 0
-	KFontEsperantoLanguage    KFontEnglishLanguage = 94
-	KFontEstonianLanguage     KFontEnglishLanguage = 27
-	KFontFaeroeseLanguage     KFontEnglishLanguage = 30
-	KFontFarsiLanguage        KFontEnglishLanguage = 31
-	KFontFinnishLanguage      KFontEnglishLanguage = 13
-	KFontFlemishLanguage      KFontEnglishLanguage = 34
-	KFontFrenchLanguage       KFontEnglishLanguage = 1
-	KFontGallaLanguage        KFontEnglishLanguage = 87
-	KFontGeorgianLanguage     KFontEnglishLanguage = 52
-	KFontGermanLanguage       KFontEnglishLanguage = 2
-	KFontGreekLanguage        KFontEnglishLanguage = 14
-	KFontGuaraniLanguage      KFontEnglishLanguage = 133
-	KFontGujaratiLanguage     KFontEnglishLanguage = 69
-	KFontHebrewLanguage       KFontEnglishLanguage = 10
-	KFontHindiLanguage        KFontEnglishLanguage = 21
-	KFontHungarianLanguage    KFontEnglishLanguage = 26
-	KFontIcelandicLanguage    KFontEnglishLanguage = 15
-	KFontIndonesianLanguage   KFontEnglishLanguage = 81
-	KFontIrishLanguage        KFontEnglishLanguage = 35
-	KFontItalianLanguage      KFontEnglishLanguage = 3
-	KFontJapaneseLanguage     KFontEnglishLanguage = 11
-	KFontJavaneseRomLanguage  KFontEnglishLanguage = 138
-	KFontKannadaLanguage      KFontEnglishLanguage = 73
-	KFontKashmiriLanguage     KFontEnglishLanguage = 61
-	KFontKazakhLanguage       KFontEnglishLanguage = 48
-	KFontKhmerLanguage        KFontEnglishLanguage = 78
-	KFontKirghizLanguage      KFontEnglishLanguage = 54
-	KFontKoreanLanguage       KFontEnglishLanguage = 23
-	KFontKurdishLanguage      KFontEnglishLanguage = 60
-	KFontLaoLanguage          KFontEnglishLanguage = 79
-	KFontLappishLanguage      KFontEnglishLanguage = 29
-	KFontLatinLanguage        KFontEnglishLanguage = 131
-	KFontLatvianLanguage      KFontEnglishLanguage = 28
-	KFontLettishLanguage      KFontEnglishLanguage = 28
-	KFontLithuanianLanguage   KFontEnglishLanguage = 24
-	KFontMacedonianLanguage   KFontEnglishLanguage = 43
-	KFontMalagasyLanguage     KFontEnglishLanguage = 93
-	KFontMalayArabicLanguage  KFontEnglishLanguage = 84
-	KFontMalayRomanLanguage   KFontEnglishLanguage = 83
-	KFontMalayalamLanguage    KFontEnglishLanguage = 72
-	KFontMalteseLanguage      KFontEnglishLanguage = 16
-	KFontMarathiLanguage      KFontEnglishLanguage = 66
-	KFontMoldavianLanguage    KFontEnglishLanguage = 53
-	KFontMongolianCyrLanguage KFontEnglishLanguage = 58
-	KFontMongolianLanguage    KFontEnglishLanguage = 57
-	KFontNepaliLanguage       KFontEnglishLanguage = 64
-	KFontNorwegianLanguage    KFontEnglishLanguage = 9
-	KFontOriyaLanguage        KFontEnglishLanguage = 71
-	KFontOromoLanguage        KFontEnglishLanguage = 87
-	KFontPashtoLanguage       KFontEnglishLanguage = 59
-	KFontPersianLanguage      KFontEnglishLanguage = 31
-	KFontPolishLanguage       KFontEnglishLanguage = 25
-	KFontPortugueseLanguage   KFontEnglishLanguage = 8
-	KFontPunjabiLanguage      KFontEnglishLanguage = 70
-	KFontQuechuaLanguage      KFontEnglishLanguage = 132
-	KFontRomanianLanguage     KFontEnglishLanguage = 37
-	KFontRuandaLanguage       KFontEnglishLanguage = 90
-	KFontRundiLanguage        KFontEnglishLanguage = 91
-	KFontRussianLanguage      KFontEnglishLanguage = 32
-	KFontSaamiskLanguage      KFontEnglishLanguage = 29
-	KFontSanskritLanguage     KFontEnglishLanguage = 65
-	KFontSerbianLanguage      KFontEnglishLanguage = 42
-	KFontSimpChineseLanguage  KFontEnglishLanguage = 33
-	KFontSindhiLanguage       KFontEnglishLanguage = 62
-	KFontSinhaleseLanguage    KFontEnglishLanguage = 76
-	KFontSlovakLanguage       KFontEnglishLanguage = 39
-	KFontSlovenianLanguage    KFontEnglishLanguage = 40
-	KFontSomaliLanguage       KFontEnglishLanguage = 88
-	KFontSpanishLanguage      KFontEnglishLanguage = 6
-	KFontSundaneseRomLanguage KFontEnglishLanguage = 139
-	KFontSwahiliLanguage      KFontEnglishLanguage = 89
-	KFontSwedishLanguage      KFontEnglishLanguage = 5
-	KFontTagalogLanguage      KFontEnglishLanguage = 82
-	KFontTajikiLanguage       KFontEnglishLanguage = 55
-	KFontTamilLanguage        KFontEnglishLanguage = 74
-	KFontTatarLanguage        KFontEnglishLanguage = 135
-	KFontTeluguLanguage       KFontEnglishLanguage = 75
-	KFontThaiLanguage         KFontEnglishLanguage = 22
-	KFontTibetanLanguage      KFontEnglishLanguage = 63
-	KFontTigrinyaLanguage     KFontEnglishLanguage = 86
-	KFontTradChineseLanguage  KFontEnglishLanguage = 19
-	KFontTurkishLanguage      KFontEnglishLanguage = 17
-	KFontTurkmenLanguage      KFontEnglishLanguage = 56
-	KFontUighurLanguage       KFontEnglishLanguage = 136
-	KFontUkrainianLanguage    KFontEnglishLanguage = 45
-	KFontUrduLanguage         KFontEnglishLanguage = 20
-	KFontUzbekLanguage        KFontEnglishLanguage = 47
-	KFontVietnameseLanguage   KFontEnglishLanguage = 80
-	KFontWelshLanguage        KFontEnglishLanguage = 128
-	KFontYiddishLanguage      KFontEnglishLanguage = 41
+	KFontAlbanianLanguage     KFontEnglishLanguageConstants = 36
+	KFontAmharicLanguage      KFontEnglishLanguageConstants = 85
+	KFontArabicLanguage       KFontEnglishLanguageConstants = 12
+	KFontArmenianLanguage     KFontEnglishLanguageConstants = 51
+	KFontAssameseLanguage     KFontEnglishLanguageConstants = 68
+	KFontAymaraLanguage       KFontEnglishLanguageConstants = 134
+	KFontAzerbaijanArLanguage KFontEnglishLanguageConstants = 50
+	KFontAzerbaijaniLanguage  KFontEnglishLanguageConstants = 49
+	KFontBasqueLanguage       KFontEnglishLanguageConstants = 129
+	KFontBengaliLanguage      KFontEnglishLanguageConstants = 67
+	KFontBulgarianLanguage    KFontEnglishLanguageConstants = 44
+	KFontBurmeseLanguage      KFontEnglishLanguageConstants = 77
+	KFontByelorussianLanguage KFontEnglishLanguageConstants = 46
+	KFontCatalanLanguage      KFontEnglishLanguageConstants = 130
+	KFontChewaLanguage        KFontEnglishLanguageConstants = 92
+	KFontCroatianLanguage     KFontEnglishLanguageConstants = 18
+	KFontCzechLanguage        KFontEnglishLanguageConstants = 38
+	KFontDanishLanguage       KFontEnglishLanguageConstants = 7
+	KFontDutchLanguage        KFontEnglishLanguageConstants = 4
+	KFontDzongkhaLanguage     KFontEnglishLanguageConstants = 137
+	KFontEnglishLanguage      KFontEnglishLanguageConstants = 0
+	KFontEsperantoLanguage    KFontEnglishLanguageConstants = 94
+	KFontEstonianLanguage     KFontEnglishLanguageConstants = 27
+	KFontFaeroeseLanguage     KFontEnglishLanguageConstants = 30
+	KFontFarsiLanguage        KFontEnglishLanguageConstants = 31
+	KFontFinnishLanguage      KFontEnglishLanguageConstants = 13
+	KFontFlemishLanguage      KFontEnglishLanguageConstants = 34
+	KFontFrenchLanguage       KFontEnglishLanguageConstants = 1
+	KFontGallaLanguage        KFontEnglishLanguageConstants = 87
+	KFontGeorgianLanguage     KFontEnglishLanguageConstants = 52
+	KFontGermanLanguage       KFontEnglishLanguageConstants = 2
+	KFontGreekLanguage        KFontEnglishLanguageConstants = 14
+	KFontGuaraniLanguage      KFontEnglishLanguageConstants = 133
+	KFontGujaratiLanguage     KFontEnglishLanguageConstants = 69
+	KFontHebrewLanguage       KFontEnglishLanguageConstants = 10
+	KFontHindiLanguage        KFontEnglishLanguageConstants = 21
+	KFontHungarianLanguage    KFontEnglishLanguageConstants = 26
+	KFontIcelandicLanguage    KFontEnglishLanguageConstants = 15
+	KFontIndonesianLanguage   KFontEnglishLanguageConstants = 81
+	KFontIrishLanguage        KFontEnglishLanguageConstants = 35
+	KFontItalianLanguage      KFontEnglishLanguageConstants = 3
+	KFontJapaneseLanguage     KFontEnglishLanguageConstants = 11
+	KFontJavaneseRomLanguage  KFontEnglishLanguageConstants = 138
+	KFontKannadaLanguage      KFontEnglishLanguageConstants = 73
+	KFontKashmiriLanguage     KFontEnglishLanguageConstants = 61
+	KFontKazakhLanguage       KFontEnglishLanguageConstants = 48
+	KFontKhmerLanguage        KFontEnglishLanguageConstants = 78
+	KFontKirghizLanguage      KFontEnglishLanguageConstants = 54
+	KFontKoreanLanguage       KFontEnglishLanguageConstants = 23
+	KFontKurdishLanguage      KFontEnglishLanguageConstants = 60
+	KFontLaoLanguage          KFontEnglishLanguageConstants = 79
+	KFontLappishLanguage      KFontEnglishLanguageConstants = 29
+	KFontLatinLanguage        KFontEnglishLanguageConstants = 131
+	KFontLatvianLanguage      KFontEnglishLanguageConstants = 28
+	KFontLettishLanguage      KFontEnglishLanguageConstants = 28
+	KFontLithuanianLanguage   KFontEnglishLanguageConstants = 24
+	KFontMacedonianLanguage   KFontEnglishLanguageConstants = 43
+	KFontMalagasyLanguage     KFontEnglishLanguageConstants = 93
+	KFontMalayArabicLanguage  KFontEnglishLanguageConstants = 84
+	KFontMalayRomanLanguage   KFontEnglishLanguageConstants = 83
+	KFontMalayalamLanguage    KFontEnglishLanguageConstants = 72
+	KFontMalteseLanguage      KFontEnglishLanguageConstants = 16
+	KFontMarathiLanguage      KFontEnglishLanguageConstants = 66
+	KFontMoldavianLanguage    KFontEnglishLanguageConstants = 53
+	KFontMongolianCyrLanguage KFontEnglishLanguageConstants = 58
+	KFontMongolianLanguage    KFontEnglishLanguageConstants = 57
+	KFontNepaliLanguage       KFontEnglishLanguageConstants = 64
+	KFontNorwegianLanguage    KFontEnglishLanguageConstants = 9
+	KFontOriyaLanguage        KFontEnglishLanguageConstants = 71
+	KFontOromoLanguage        KFontEnglishLanguageConstants = 87
+	KFontPashtoLanguage       KFontEnglishLanguageConstants = 59
+	KFontPersianLanguage      KFontEnglishLanguageConstants = 31
+	KFontPolishLanguage       KFontEnglishLanguageConstants = 25
+	KFontPortugueseLanguage   KFontEnglishLanguageConstants = 8
+	KFontPunjabiLanguage      KFontEnglishLanguageConstants = 70
+	KFontQuechuaLanguage      KFontEnglishLanguageConstants = 132
+	KFontRomanianLanguage     KFontEnglishLanguageConstants = 37
+	KFontRuandaLanguage       KFontEnglishLanguageConstants = 90
+	KFontRundiLanguage        KFontEnglishLanguageConstants = 91
+	KFontRussianLanguage      KFontEnglishLanguageConstants = 32
+	KFontSaamiskLanguage      KFontEnglishLanguageConstants = 29
+	KFontSanskritLanguage     KFontEnglishLanguageConstants = 65
+	KFontSerbianLanguage      KFontEnglishLanguageConstants = 42
+	KFontSimpChineseLanguage  KFontEnglishLanguageConstants = 33
+	KFontSindhiLanguage       KFontEnglishLanguageConstants = 62
+	KFontSinhaleseLanguage    KFontEnglishLanguageConstants = 76
+	KFontSlovakLanguage       KFontEnglishLanguageConstants = 39
+	KFontSlovenianLanguage    KFontEnglishLanguageConstants = 40
+	KFontSomaliLanguage       KFontEnglishLanguageConstants = 88
+	KFontSpanishLanguage      KFontEnglishLanguageConstants = 6
+	KFontSundaneseRomLanguage KFontEnglishLanguageConstants = 139
+	KFontSwahiliLanguage      KFontEnglishLanguageConstants = 89
+	KFontSwedishLanguage      KFontEnglishLanguageConstants = 5
+	KFontTagalogLanguage      KFontEnglishLanguageConstants = 82
+	KFontTajikiLanguage       KFontEnglishLanguageConstants = 55
+	KFontTamilLanguage        KFontEnglishLanguageConstants = 74
+	KFontTatarLanguage        KFontEnglishLanguageConstants = 135
+	KFontTeluguLanguage       KFontEnglishLanguageConstants = 75
+	KFontThaiLanguage         KFontEnglishLanguageConstants = 22
+	KFontTibetanLanguage      KFontEnglishLanguageConstants = 63
+	KFontTigrinyaLanguage     KFontEnglishLanguageConstants = 86
+	KFontTradChineseLanguage  KFontEnglishLanguageConstants = 19
+	KFontTurkishLanguage      KFontEnglishLanguageConstants = 17
+	KFontTurkmenLanguage      KFontEnglishLanguageConstants = 56
+	KFontUighurLanguage       KFontEnglishLanguageConstants = 136
+	KFontUkrainianLanguage    KFontEnglishLanguageConstants = 45
+	KFontUrduLanguage         KFontEnglishLanguageConstants = 20
+	KFontUzbekLanguage        KFontEnglishLanguageConstants = 47
+	KFontVietnameseLanguage   KFontEnglishLanguageConstants = 80
+	KFontWelshLanguage        KFontEnglishLanguageConstants = 128
+	KFontYiddishLanguage      KFontEnglishLanguageConstants = 41
 )
 
-func (e KFontEnglishLanguage) String() string {
+func (e KFontEnglishLanguageConstants) String() string {
 	switch e {
 	case KFontAlbanianLanguage:
 		return "KFontAlbanianLanguage"
@@ -2083,8 +2083,8 @@ func (e KFontEnglishLanguage) String() string {
 		return "KFontDutchLanguage"
 	case KFontDzongkhaLanguage:
 		return "KFontDzongkhaLanguage"
-	case KFontEnglishLanguageValue:
-		return "KFontEnglishLanguageValue"
+	case KFontEnglishLanguage:
+		return "KFontEnglishLanguage"
 	case KFontEsperantoLanguage:
 		return "KFontEsperantoLanguage"
 	case KFontEstonianLanguage:
@@ -2258,7 +2258,7 @@ func (e KFontEnglishLanguage) String() string {
 	case KFontYiddishLanguage:
 		return "KFontYiddishLanguage"
 	default:
-		return fmt.Sprintf("KFontEnglishLanguage(%d)", e)
+		return fmt.Sprintf("KFontEnglishLanguageConstants(%d)", e)
 	}
 }
 
@@ -2302,51 +2302,51 @@ func (e KFontNo) String() string {
 
 const KFontNoNameCode uint32 = 4294967295
 
-type KFontRomanScript uint32
+type KFontRomanScriptConstants uint32
 
 const (
-	KFontAmharicScript            KFontRomanScript = 28
-	KFontArabicScript             KFontRomanScript = 4
-	KFontArmenianScript           KFontRomanScript = 24
-	KFontBengaliScript            KFontRomanScript = 13
-	KFontBurmeseScript            KFontRomanScript = 19
-	KFontChineseScript            KFontRomanScript = 2
-	KFontCyrillicScript           KFontRomanScript = 7
-	KFontDevanagariScript         KFontRomanScript = 9
-	KFontEastEuropeanRomanScript  KFontRomanScript = 29
-	KFontEthiopicScript           KFontRomanScript = 28
-	KFontExtendedArabicScript     KFontRomanScript = 31
-	KFontGeezScript               KFontRomanScript = 28
-	KFontGeorgianScript           KFontRomanScript = 23
-	KFontGreekScript              KFontRomanScript = 6
-	KFontGujaratiScript           KFontRomanScript = 11
-	KFontGurmukhiScript           KFontRomanScript = 10
-	KFontHebrewScript             KFontRomanScript = 5
-	KFontJapaneseScript           KFontRomanScript = 1
-	KFontKannadaScript            KFontRomanScript = 16
-	KFontKhmerScript              KFontRomanScript = 20
-	KFontKoreanScript             KFontRomanScript = 3
-	KFontLaotianScript            KFontRomanScript = 22
-	KFontMalayalamScript          KFontRomanScript = 17
-	KFontMongolianScript          KFontRomanScript = 27
-	KFontOriyaScript              KFontRomanScript = 12
-	KFontRSymbolScript            KFontRomanScript = 8
-	KFontRomanScriptValue         KFontRomanScript = 0
-	KFontRussian                  KFontRomanScript = 7
-	KFontSimpleChineseScript      KFontRomanScript = 25
-	KFontSindhiScript             KFontRomanScript = 31
-	KFontSinhaleseScript          KFontRomanScript = 18
-	KFontSlavicScript             KFontRomanScript = 29
-	KFontTamilScript              KFontRomanScript = 14
-	KFontTeluguScript             KFontRomanScript = 15
-	KFontThaiScript               KFontRomanScript = 21
-	KFontTibetanScript            KFontRomanScript = 26
-	KFontTraditionalChineseScript KFontRomanScript = 2
-	KFontUninterpretedScript      KFontRomanScript = 32
-	KFontVietnameseScript         KFontRomanScript = 30
+	KFontAmharicScript            KFontRomanScriptConstants = 28
+	KFontArabicScript             KFontRomanScriptConstants = 4
+	KFontArmenianScript           KFontRomanScriptConstants = 24
+	KFontBengaliScript            KFontRomanScriptConstants = 13
+	KFontBurmeseScript            KFontRomanScriptConstants = 19
+	KFontChineseScript            KFontRomanScriptConstants = 2
+	KFontCyrillicScript           KFontRomanScriptConstants = 7
+	KFontDevanagariScript         KFontRomanScriptConstants = 9
+	KFontEastEuropeanRomanScript  KFontRomanScriptConstants = 29
+	KFontEthiopicScript           KFontRomanScriptConstants = 28
+	KFontExtendedArabicScript     KFontRomanScriptConstants = 31
+	KFontGeezScript               KFontRomanScriptConstants = 28
+	KFontGeorgianScript           KFontRomanScriptConstants = 23
+	KFontGreekScript              KFontRomanScriptConstants = 6
+	KFontGujaratiScript           KFontRomanScriptConstants = 11
+	KFontGurmukhiScript           KFontRomanScriptConstants = 10
+	KFontHebrewScript             KFontRomanScriptConstants = 5
+	KFontJapaneseScript           KFontRomanScriptConstants = 1
+	KFontKannadaScript            KFontRomanScriptConstants = 16
+	KFontKhmerScript              KFontRomanScriptConstants = 20
+	KFontKoreanScript             KFontRomanScriptConstants = 3
+	KFontLaotianScript            KFontRomanScriptConstants = 22
+	KFontMalayalamScript          KFontRomanScriptConstants = 17
+	KFontMongolianScript          KFontRomanScriptConstants = 27
+	KFontOriyaScript              KFontRomanScriptConstants = 12
+	KFontRSymbolScript            KFontRomanScriptConstants = 8
+	KFontRomanScript              KFontRomanScriptConstants = 0
+	KFontRussian                  KFontRomanScriptConstants = 7
+	KFontSimpleChineseScript      KFontRomanScriptConstants = 25
+	KFontSindhiScript             KFontRomanScriptConstants = 31
+	KFontSinhaleseScript          KFontRomanScriptConstants = 18
+	KFontSlavicScript             KFontRomanScriptConstants = 29
+	KFontTamilScript              KFontRomanScriptConstants = 14
+	KFontTeluguScript             KFontRomanScriptConstants = 15
+	KFontThaiScript               KFontRomanScriptConstants = 21
+	KFontTibetanScript            KFontRomanScriptConstants = 26
+	KFontTraditionalChineseScript KFontRomanScriptConstants = 2
+	KFontUninterpretedScript      KFontRomanScriptConstants = 32
+	KFontVietnameseScript         KFontRomanScriptConstants = 30
 )
 
-func (e KFontRomanScript) String() string {
+func (e KFontRomanScriptConstants) String() string {
 	switch e {
 	case KFontAmharicScript:
 		return "KFontAmharicScript"
@@ -2396,8 +2396,8 @@ func (e KFontRomanScript) String() string {
 		return "KFontOriyaScript"
 	case KFontRSymbolScript:
 		return "KFontRSymbolScript"
-	case KFontRomanScriptValue:
-		return "KFontRomanScriptValue"
+	case KFontRomanScript:
+		return "KFontRomanScript"
 	case KFontSimpleChineseScript:
 		return "KFontSimpleChineseScript"
 	case KFontSinhaleseScript:
@@ -2415,28 +2415,28 @@ func (e KFontRomanScript) String() string {
 	case KFontVietnameseScript:
 		return "KFontVietnameseScript"
 	default:
-		return fmt.Sprintf("KFontRomanScript(%d)", e)
+		return fmt.Sprintf("KFontRomanScriptConstants(%d)", e)
 	}
 }
 
-type KFontUnicodeDefaultSemantics uint32
+type KFontUnicodeDefaultSemanticsConstants uint32
 
 const (
-	KFontISO10646_1993Semantics                KFontUnicodeDefaultSemantics = 2
-	KFontUnicodeDefaultSemanticsValue          KFontUnicodeDefaultSemantics = 0
-	KFontUnicodeV1_1Semantics                  KFontUnicodeDefaultSemantics = 1
-	KFontUnicodeV2_0BMPOnlySemantics           KFontUnicodeDefaultSemantics = 3
-	KFontUnicodeV2_0FullCoverageSemantics      KFontUnicodeDefaultSemantics = 4
-	KFontUnicodeV4_0VariationSequenceSemantics KFontUnicodeDefaultSemantics = 5
-	KFontUnicode_FullRepertoire                KFontUnicodeDefaultSemantics = 6
+	KFontISO10646_1993Semantics                KFontUnicodeDefaultSemanticsConstants = 2
+	KFontUnicodeDefaultSemantics               KFontUnicodeDefaultSemanticsConstants = 0
+	KFontUnicodeV1_1Semantics                  KFontUnicodeDefaultSemanticsConstants = 1
+	KFontUnicodeV2_0BMPOnlySemantics           KFontUnicodeDefaultSemanticsConstants = 3
+	KFontUnicodeV2_0FullCoverageSemantics      KFontUnicodeDefaultSemanticsConstants = 4
+	KFontUnicodeV4_0VariationSequenceSemantics KFontUnicodeDefaultSemanticsConstants = 5
+	KFontUnicode_FullRepertoire                KFontUnicodeDefaultSemanticsConstants = 6
 )
 
-func (e KFontUnicodeDefaultSemantics) String() string {
+func (e KFontUnicodeDefaultSemanticsConstants) String() string {
 	switch e {
 	case KFontISO10646_1993Semantics:
 		return "KFontISO10646_1993Semantics"
-	case KFontUnicodeDefaultSemanticsValue:
-		return "KFontUnicodeDefaultSemanticsValue"
+	case KFontUnicodeDefaultSemantics:
+		return "KFontUnicodeDefaultSemantics"
 	case KFontUnicodeV1_1Semantics:
 		return "KFontUnicodeV1_1Semantics"
 	case KFontUnicodeV2_0BMPOnlySemantics:
@@ -2448,21 +2448,21 @@ func (e KFontUnicodeDefaultSemantics) String() string {
 	case KFontUnicode_FullRepertoire:
 		return "KFontUnicode_FullRepertoire"
 	default:
-		return fmt.Sprintf("KFontUnicodeDefaultSemantics(%d)", e)
+		return fmt.Sprintf("KFontUnicodeDefaultSemanticsConstants(%d)", e)
 	}
 }
 
-type KFontUnicodePlatform uint32
+type KFontUnicodePlatformConstants uint32
 
 const (
-	KFontCustomPlatform       KFontUnicodePlatform = 4
-	KFontMacintoshPlatform    KFontUnicodePlatform = 1
-	KFontMicrosoftPlatform    KFontUnicodePlatform = 3
-	KFontReservedPlatform     KFontUnicodePlatform = 2
-	KFontUnicodePlatformValue KFontUnicodePlatform = 0
+	KFontCustomPlatform    KFontUnicodePlatformConstants = 4
+	KFontMacintoshPlatform KFontUnicodePlatformConstants = 1
+	KFontMicrosoftPlatform KFontUnicodePlatformConstants = 3
+	KFontReservedPlatform  KFontUnicodePlatformConstants = 2
+	KFontUnicodePlatform   KFontUnicodePlatformConstants = 0
 )
 
-func (e KFontUnicodePlatform) String() string {
+func (e KFontUnicodePlatformConstants) String() string {
 	switch e {
 	case KFontCustomPlatform:
 		return "KFontCustomPlatform"
@@ -2472,94 +2472,94 @@ func (e KFontUnicodePlatform) String() string {
 		return "KFontMicrosoftPlatform"
 	case KFontReservedPlatform:
 		return "KFontReservedPlatform"
-	case KFontUnicodePlatformValue:
-		return "KFontUnicodePlatformValue"
+	case KFontUnicodePlatform:
+		return "KFontUnicodePlatform"
 	default:
-		return fmt.Sprintf("KFontUnicodePlatform(%d)", e)
+		return fmt.Sprintf("KFontUnicodePlatformConstants(%d)", e)
 	}
 }
 
-type KFullWidthIdeographsSelector uint32
+type KFullWidthIdeographsSelectorConstants uint32
 
 const (
-	KFullWidthIdeographsSelectorValue KFullWidthIdeographsSelector = 0
-	KHalfWidthIdeographsSelector      KFullWidthIdeographsSelector = 2
-	KProportionalIdeographsSelector   KFullWidthIdeographsSelector = 1
+	KFullWidthIdeographsSelector    KFullWidthIdeographsSelectorConstants = 0
+	KHalfWidthIdeographsSelector    KFullWidthIdeographsSelectorConstants = 2
+	KProportionalIdeographsSelector KFullWidthIdeographsSelectorConstants = 1
 )
 
-func (e KFullWidthIdeographsSelector) String() string {
+func (e KFullWidthIdeographsSelectorConstants) String() string {
 	switch e {
-	case KFullWidthIdeographsSelectorValue:
-		return "KFullWidthIdeographsSelectorValue"
+	case KFullWidthIdeographsSelector:
+		return "KFullWidthIdeographsSelector"
 	case KHalfWidthIdeographsSelector:
 		return "KHalfWidthIdeographsSelector"
 	case KProportionalIdeographsSelector:
 		return "KProportionalIdeographsSelector"
 	default:
-		return fmt.Sprintf("KFullWidthIdeographsSelector(%d)", e)
+		return fmt.Sprintf("KFullWidthIdeographsSelectorConstants(%d)", e)
 	}
 }
 
-type KFullWidthKanaSelector uint32
+type KFullWidthKanaSelectorConstants uint32
 
 const (
-	KFullWidthKanaSelectorValue KFullWidthKanaSelector = 0
-	KProportionalKanaSelector   KFullWidthKanaSelector = 1
+	KFullWidthKanaSelector    KFullWidthKanaSelectorConstants = 0
+	KProportionalKanaSelector KFullWidthKanaSelectorConstants = 1
 )
 
-func (e KFullWidthKanaSelector) String() string {
+func (e KFullWidthKanaSelectorConstants) String() string {
 	switch e {
-	case KFullWidthKanaSelectorValue:
-		return "KFullWidthKanaSelectorValue"
+	case KFullWidthKanaSelector:
+		return "KFullWidthKanaSelector"
 	case KProportionalKanaSelector:
 		return "KProportionalKanaSelector"
 	default:
-		return fmt.Sprintf("KFullWidthKanaSelector(%d)", e)
+		return fmt.Sprintf("KFullWidthKanaSelectorConstants(%d)", e)
 	}
 }
 
-type KHalfWidthCJKRomanSelector uint32
+type KHalfWidthCJKRomanSelectorConstants uint32
 
 const (
-	KDefaultCJKRomanSelector        KHalfWidthCJKRomanSelector = 2
-	KFullWidthCJKRomanSelector      KHalfWidthCJKRomanSelector = 3
-	KHalfWidthCJKRomanSelectorValue KHalfWidthCJKRomanSelector = 0
-	KProportionalCJKRomanSelector   KHalfWidthCJKRomanSelector = 1
+	KDefaultCJKRomanSelector      KHalfWidthCJKRomanSelectorConstants = 2
+	KFullWidthCJKRomanSelector    KHalfWidthCJKRomanSelectorConstants = 3
+	KHalfWidthCJKRomanSelector    KHalfWidthCJKRomanSelectorConstants = 0
+	KProportionalCJKRomanSelector KHalfWidthCJKRomanSelectorConstants = 1
 )
 
-func (e KHalfWidthCJKRomanSelector) String() string {
+func (e KHalfWidthCJKRomanSelectorConstants) String() string {
 	switch e {
 	case KDefaultCJKRomanSelector:
 		return "KDefaultCJKRomanSelector"
 	case KFullWidthCJKRomanSelector:
 		return "KFullWidthCJKRomanSelector"
-	case KHalfWidthCJKRomanSelectorValue:
-		return "KHalfWidthCJKRomanSelectorValue"
+	case KHalfWidthCJKRomanSelector:
+		return "KHalfWidthCJKRomanSelector"
 	case KProportionalCJKRomanSelector:
 		return "KProportionalCJKRomanSelector"
 	default:
-		return fmt.Sprintf("KHalfWidthCJKRomanSelector(%d)", e)
+		return fmt.Sprintf("KHalfWidthCJKRomanSelectorConstants(%d)", e)
 	}
 }
 
-type KHyphenToMinusOnSelector uint32
+type KHyphenToMinusOnSelectorConstants uint32
 
 const (
-	KAsteriskToMultiplyOffSelector  KHyphenToMinusOnSelector = 3
-	KAsteriskToMultiplyOnSelector   KHyphenToMinusOnSelector = 2
-	KExponentsOffSelector           KHyphenToMinusOnSelector = 9
-	KExponentsOnSelector            KHyphenToMinusOnSelector = 8
-	KHyphenToMinusOffSelector       KHyphenToMinusOnSelector = 1
-	KHyphenToMinusOnSelectorValue   KHyphenToMinusOnSelector = 0
-	KInequalityLigaturesOffSelector KHyphenToMinusOnSelector = 7
-	KInequalityLigaturesOnSelector  KHyphenToMinusOnSelector = 6
-	KMathematicalGreekOffSelector   KHyphenToMinusOnSelector = 11
-	KMathematicalGreekOnSelector    KHyphenToMinusOnSelector = 10
-	KSlashToDivideOffSelector       KHyphenToMinusOnSelector = 5
-	KSlashToDivideOnSelector        KHyphenToMinusOnSelector = 4
+	KAsteriskToMultiplyOffSelector  KHyphenToMinusOnSelectorConstants = 3
+	KAsteriskToMultiplyOnSelector   KHyphenToMinusOnSelectorConstants = 2
+	KExponentsOffSelector           KHyphenToMinusOnSelectorConstants = 9
+	KExponentsOnSelector            KHyphenToMinusOnSelectorConstants = 8
+	KHyphenToMinusOffSelector       KHyphenToMinusOnSelectorConstants = 1
+	KHyphenToMinusOnSelector        KHyphenToMinusOnSelectorConstants = 0
+	KInequalityLigaturesOffSelector KHyphenToMinusOnSelectorConstants = 7
+	KInequalityLigaturesOnSelector  KHyphenToMinusOnSelectorConstants = 6
+	KMathematicalGreekOffSelector   KHyphenToMinusOnSelectorConstants = 11
+	KMathematicalGreekOnSelector    KHyphenToMinusOnSelectorConstants = 10
+	KSlashToDivideOffSelector       KHyphenToMinusOnSelectorConstants = 5
+	KSlashToDivideOnSelector        KHyphenToMinusOnSelectorConstants = 4
 )
 
-func (e KHyphenToMinusOnSelector) String() string {
+func (e KHyphenToMinusOnSelectorConstants) String() string {
 	switch e {
 	case KAsteriskToMultiplyOffSelector:
 		return "KAsteriskToMultiplyOffSelector"
@@ -2571,8 +2571,8 @@ func (e KHyphenToMinusOnSelector) String() string {
 		return "KExponentsOnSelector"
 	case KHyphenToMinusOffSelector:
 		return "KHyphenToMinusOffSelector"
-	case KHyphenToMinusOnSelectorValue:
-		return "KHyphenToMinusOnSelectorValue"
+	case KHyphenToMinusOnSelector:
+		return "KHyphenToMinusOnSelector"
 	case KInequalityLigaturesOffSelector:
 		return "KInequalityLigaturesOffSelector"
 	case KInequalityLigaturesOnSelector:
@@ -2586,28 +2586,28 @@ func (e KHyphenToMinusOnSelector) String() string {
 	case KSlashToDivideOnSelector:
 		return "KSlashToDivideOnSelector"
 	default:
-		return fmt.Sprintf("KHyphenToMinusOnSelector(%d)", e)
+		return fmt.Sprintf("KHyphenToMinusOnSelectorConstants(%d)", e)
 	}
 }
 
-type KHyphensToEmDashOnSelector uint32
+type KHyphensToEmDashOnSelectorConstants uint32
 
 const (
-	KFormInterrobangOffSelector     KHyphensToEmDashOnSelector = 7
-	KFormInterrobangOnSelector      KHyphensToEmDashOnSelector = 6
-	KHyphenToEnDashOffSelector      KHyphensToEmDashOnSelector = 3
-	KHyphenToEnDashOnSelector       KHyphensToEmDashOnSelector = 2
-	KHyphensToEmDashOffSelector     KHyphensToEmDashOnSelector = 1
-	KHyphensToEmDashOnSelectorValue KHyphensToEmDashOnSelector = 0
-	KPeriodsToEllipsisOffSelector   KHyphensToEmDashOnSelector = 11
-	KPeriodsToEllipsisOnSelector    KHyphensToEmDashOnSelector = 10
-	KSlashedZeroOffSelector         KHyphensToEmDashOnSelector = 5
-	KSlashedZeroOnSelector          KHyphensToEmDashOnSelector = 4
-	KSmartQuotesOffSelector         KHyphensToEmDashOnSelector = 9
-	KSmartQuotesOnSelector          KHyphensToEmDashOnSelector = 8
+	KFormInterrobangOffSelector   KHyphensToEmDashOnSelectorConstants = 7
+	KFormInterrobangOnSelector    KHyphensToEmDashOnSelectorConstants = 6
+	KHyphenToEnDashOffSelector    KHyphensToEmDashOnSelectorConstants = 3
+	KHyphenToEnDashOnSelector     KHyphensToEmDashOnSelectorConstants = 2
+	KHyphensToEmDashOffSelector   KHyphensToEmDashOnSelectorConstants = 1
+	KHyphensToEmDashOnSelector    KHyphensToEmDashOnSelectorConstants = 0
+	KPeriodsToEllipsisOffSelector KHyphensToEmDashOnSelectorConstants = 11
+	KPeriodsToEllipsisOnSelector  KHyphensToEmDashOnSelectorConstants = 10
+	KSlashedZeroOffSelector       KHyphensToEmDashOnSelectorConstants = 5
+	KSlashedZeroOnSelector        KHyphensToEmDashOnSelectorConstants = 4
+	KSmartQuotesOffSelector       KHyphensToEmDashOnSelectorConstants = 9
+	KSmartQuotesOnSelector        KHyphensToEmDashOnSelectorConstants = 8
 )
 
-func (e KHyphensToEmDashOnSelector) String() string {
+func (e KHyphensToEmDashOnSelectorConstants) String() string {
 	switch e {
 	case KFormInterrobangOffSelector:
 		return "KFormInterrobangOffSelector"
@@ -2619,8 +2619,8 @@ func (e KHyphensToEmDashOnSelector) String() string {
 		return "KHyphenToEnDashOnSelector"
 	case KHyphensToEmDashOffSelector:
 		return "KHyphensToEmDashOffSelector"
-	case KHyphensToEmDashOnSelectorValue:
-		return "KHyphensToEmDashOnSelectorValue"
+	case KHyphensToEmDashOnSelector:
+		return "KHyphensToEmDashOnSelector"
 	case KPeriodsToEllipsisOffSelector:
 		return "KPeriodsToEllipsisOffSelector"
 	case KPeriodsToEllipsisOnSelector:
@@ -2634,7 +2634,7 @@ func (e KHyphensToEmDashOnSelector) String() string {
 	case KSmartQuotesOnSelector:
 		return "KSmartQuotesOnSelector"
 	default:
-		return fmt.Sprintf("KHyphensToEmDashOnSelector(%d)", e)
+		return fmt.Sprintf("KHyphensToEmDashOnSelectorConstants(%d)", e)
 	}
 }
 
@@ -2678,20 +2678,20 @@ func (e KJUS) String() string {
 	}
 }
 
-type KJUSTKashidaPriority uint32
+type KJUSTKashidaPriorityConstants uint32
 
 const (
-	KJUSTKashidaPriorityValue KJUSTKashidaPriority = 0
-	KJUSTLetterPriority       KJUSTKashidaPriority = 2
-	KJUSTNullPriority         KJUSTKashidaPriority = 3
-	KJUSTPriorityCount        KJUSTKashidaPriority = 4
-	KJUSTSpacePriority        KJUSTKashidaPriority = 1
+	KJUSTKashidaPriority KJUSTKashidaPriorityConstants = 0
+	KJUSTLetterPriority  KJUSTKashidaPriorityConstants = 2
+	KJUSTNullPriority    KJUSTKashidaPriorityConstants = 3
+	KJUSTPriorityCount   KJUSTKashidaPriorityConstants = 4
+	KJUSTSpacePriority   KJUSTKashidaPriorityConstants = 1
 )
 
-func (e KJUSTKashidaPriority) String() string {
+func (e KJUSTKashidaPriorityConstants) String() string {
 	switch e {
-	case KJUSTKashidaPriorityValue:
-		return "KJUSTKashidaPriorityValue"
+	case KJUSTKashidaPriority:
+		return "KJUSTKashidaPriority"
 	case KJUSTLetterPriority:
 		return "KJUSTLetterPriority"
 	case KJUSTNullPriority:
@@ -2701,26 +2701,26 @@ func (e KJUSTKashidaPriority) String() string {
 	case KJUSTSpacePriority:
 		return "KJUSTSpacePriority"
 	default:
-		return fmt.Sprintf("KJUSTKashidaPriority(%d)", e)
+		return fmt.Sprintf("KJUSTKashidaPriorityConstants(%d)", e)
 	}
 }
 
-type KJUSTOverridePriority uint32
+type KJUSTOverridePriorityConstants uint32
 
 const (
-	KJUSTOverrideLimits        KJUSTOverridePriority = 0x4000
-	KJUSTOverridePriorityValue KJUSTOverridePriority = 0x8000
-	KJUSTOverrideUnlimited     KJUSTOverridePriority = 0x2000
-	KJUSTPriorityMask          KJUSTOverridePriority = 0x3
-	KJUSTUnlimited             KJUSTOverridePriority = 0x1000
+	KJUSTOverrideLimits    KJUSTOverridePriorityConstants = 0x4000
+	KJUSTOverridePriority  KJUSTOverridePriorityConstants = 0x8000
+	KJUSTOverrideUnlimited KJUSTOverridePriorityConstants = 0x2000
+	KJUSTPriorityMask      KJUSTOverridePriorityConstants = 0x3
+	KJUSTUnlimited         KJUSTOverridePriorityConstants = 0x1000
 )
 
-func (e KJUSTOverridePriority) String() string {
+func (e KJUSTOverridePriorityConstants) String() string {
 	switch e {
 	case KJUSTOverrideLimits:
 		return "KJUSTOverrideLimits"
-	case KJUSTOverridePriorityValue:
-		return "KJUSTOverridePriorityValue"
+	case KJUSTOverridePriority:
+		return "KJUSTOverridePriority"
 	case KJUSTOverrideUnlimited:
 		return "KJUSTOverrideUnlimited"
 	case KJUSTPriorityMask:
@@ -2728,75 +2728,75 @@ func (e KJUSTOverridePriority) String() string {
 	case KJUSTUnlimited:
 		return "KJUSTUnlimited"
 	default:
-		return fmt.Sprintf("KJUSTOverridePriority(%d)", e)
+		return fmt.Sprintf("KJUSTOverridePriorityConstants(%d)", e)
 	}
 }
 
-type KKERNLineStart uint32
+type KKERNLineStartConstants uint32
 
 const (
-	KKERNCrossStreamResetNote KKERNLineStart = 2
-	KKERNLineEndKerning       KKERNLineStart = 0x2
-	KKERNLineStartValue       KKERNLineStart = 0x1
-	KKERNNoCrossKerning       KKERNLineStart = 0x4
-	KKERNNoStakeNote          KKERNLineStart = 1
-	KKERNNotApplied           KKERNLineStart = 0x1
-	KKERNNotesRequested       KKERNLineStart = 0x8
+	KKERNCrossStreamResetNote KKERNLineStartConstants = 2
+	KKERNLineEndKerning       KKERNLineStartConstants = 0x2
+	KKERNLineStart            KKERNLineStartConstants = 0x1
+	KKERNNoCrossKerning       KKERNLineStartConstants = 0x4
+	KKERNNoStakeNote          KKERNLineStartConstants = 1
+	KKERNNotApplied           KKERNLineStartConstants = 0x1
+	KKERNNotesRequested       KKERNLineStartConstants = 0x8
 )
 
-func (e KKERNLineStart) String() string {
+func (e KKERNLineStartConstants) String() string {
 	switch e {
 	case KKERNCrossStreamResetNote:
 		return "KKERNCrossStreamResetNote"
-	case KKERNLineStartValue:
-		return "KKERNLineStartValue"
+	case KKERNLineStart:
+		return "KKERNLineStart"
 	case KKERNNoCrossKerning:
 		return "KKERNNoCrossKerning"
 	case KKERNNotesRequested:
 		return "KKERNNotesRequested"
 	default:
-		return fmt.Sprintf("KKERNLineStart(%d)", e)
+		return fmt.Sprintf("KKERNLineStartConstants(%d)", e)
 	}
 }
 
-type KKERNOrderedList uint32
+type KKERNOrderedListConstants uint32
 
 const (
-	KKERNIndexArray       KKERNOrderedList = 3
-	KKERNOrderedListValue KKERNOrderedList = 0
-	KKERNSimpleArray      KKERNOrderedList = 2
-	KKERNStateTable       KKERNOrderedList = 1
+	KKERNIndexArray  KKERNOrderedListConstants = 3
+	KKERNOrderedList KKERNOrderedListConstants = 0
+	KKERNSimpleArray KKERNOrderedListConstants = 2
+	KKERNStateTable  KKERNOrderedListConstants = 1
 )
 
-func (e KKERNOrderedList) String() string {
+func (e KKERNOrderedListConstants) String() string {
 	switch e {
 	case KKERNIndexArray:
 		return "KKERNIndexArray"
-	case KKERNOrderedListValue:
-		return "KKERNOrderedListValue"
+	case KKERNOrderedList:
+		return "KKERNOrderedList"
 	case KKERNSimpleArray:
 		return "KKERNSimpleArray"
 	case KKERNStateTable:
 		return "KKERNStateTable"
 	default:
-		return fmt.Sprintf("KKERNOrderedList(%d)", e)
+		return fmt.Sprintf("KKERNOrderedListConstants(%d)", e)
 	}
 }
 
-type KKERNTag uint32
+type KKERNTagConstants uint32
 
 const (
-	KKERNCrossStream      KKERNTag = 0x4000
-	KKERNCurrentVersion   KKERNTag = 0x10000
-	KKERNFormatMask       KKERNTag = 0xff
-	KKERNResetCrossStream KKERNTag = 0x8000
-	KKERNTagValue         KKERNTag = 0x6b65726e
-	KKERNUnusedBits       KKERNTag = 0x1f00
-	KKERNVariation        KKERNTag = 0x2000
-	KKERNVertical         KKERNTag = 0x8000
+	KKERNCrossStream      KKERNTagConstants = 0x4000
+	KKERNCurrentVersion   KKERNTagConstants = 0x10000
+	KKERNFormatMask       KKERNTagConstants = 0xff
+	KKERNResetCrossStream KKERNTagConstants = 0x8000
+	KKERNTag              KKERNTagConstants = 0x6b65726e
+	KKERNUnusedBits       KKERNTagConstants = 0x1f00
+	KKERNVariation        KKERNTagConstants = 0x2000
+	KKERNVertical         KKERNTagConstants = 0x8000
 )
 
-func (e KKERNTag) String() string {
+func (e KKERNTagConstants) String() string {
 	switch e {
 	case KKERNCrossStream:
 		return "KKERNCrossStream"
@@ -2806,29 +2806,29 @@ func (e KKERNTag) String() string {
 		return "KKERNFormatMask"
 	case KKERNResetCrossStream:
 		return "KKERNResetCrossStream"
-	case KKERNTagValue:
-		return "KKERNTagValue"
+	case KKERNTag:
+		return "KKERNTag"
 	case KKERNUnusedBits:
 		return "KKERNUnusedBits"
 	case KKERNVariation:
 		return "KKERNVariation"
 	default:
-		return fmt.Sprintf("KKERNTag(%d)", e)
+		return fmt.Sprintf("KKERNTagConstants(%d)", e)
 	}
 }
 
-type KKERXActionTypeMask uint32
+type KKERXActionTypeMaskConstants uint32
 
 const (
-	KKERXActionOffsetMask        KKERXActionTypeMask = 0xffffff
-	KKERXActionTypeAnchorPoints  KKERXActionTypeMask = 1073741824
-	KKERXActionTypeControlPoints KKERXActionTypeMask = 0
-	KKERXActionTypeCoordinates   KKERXActionTypeMask = 2147483648
-	KKERXActionTypeMaskValue     KKERXActionTypeMask = 3221225472
-	KKERXUnusedFlags             KKERXActionTypeMask = 0x3f000000
+	KKERXActionOffsetMask        KKERXActionTypeMaskConstants = 0xffffff
+	KKERXActionTypeAnchorPoints  KKERXActionTypeMaskConstants = 1073741824
+	KKERXActionTypeControlPoints KKERXActionTypeMaskConstants = 0
+	KKERXActionTypeCoordinates   KKERXActionTypeMaskConstants = 2147483648
+	KKERXActionTypeMask          KKERXActionTypeMaskConstants = 3221225472
+	KKERXUnusedFlags             KKERXActionTypeMaskConstants = 0x3f000000
 )
 
-func (e KKERXActionTypeMask) String() string {
+func (e KKERXActionTypeMaskConstants) String() string {
 	switch e {
 	case KKERXActionOffsetMask:
 		return "KKERXActionOffsetMask"
@@ -2838,84 +2838,84 @@ func (e KKERXActionTypeMask) String() string {
 		return "KKERXActionTypeControlPoints"
 	case KKERXActionTypeCoordinates:
 		return "KKERXActionTypeCoordinates"
-	case KKERXActionTypeMaskValue:
-		return "KKERXActionTypeMaskValue"
+	case KKERXActionTypeMask:
+		return "KKERXActionTypeMask"
 	case KKERXUnusedFlags:
 		return "KKERXUnusedFlags"
 	default:
-		return fmt.Sprintf("KKERXActionTypeMask(%d)", e)
+		return fmt.Sprintf("KKERXActionTypeMaskConstants(%d)", e)
 	}
 }
 
-type KKERXLineStart uint32
+type KKERXLineStartConstants uint32
 
 const (
-	KKERXCrossStreamResetNote KKERXLineStart = 2
-	KKERXLineEndKerning       KKERXLineStart = 0x2
-	KKERXLineStartValue       KKERXLineStart = 0x1
-	KKERXNoCrossKerning       KKERXLineStart = 0x4
-	KKERXNoStakeNote          KKERXLineStart = 1
-	KKERXNotApplied           KKERXLineStart = 0x1
-	KKERXNotesRequested       KKERXLineStart = 0x8
+	KKERXCrossStreamResetNote KKERXLineStartConstants = 2
+	KKERXLineEndKerning       KKERXLineStartConstants = 0x2
+	KKERXLineStart            KKERXLineStartConstants = 0x1
+	KKERXNoCrossKerning       KKERXLineStartConstants = 0x4
+	KKERXNoStakeNote          KKERXLineStartConstants = 1
+	KKERXNotApplied           KKERXLineStartConstants = 0x1
+	KKERXNotesRequested       KKERXLineStartConstants = 0x8
 )
 
-func (e KKERXLineStart) String() string {
+func (e KKERXLineStartConstants) String() string {
 	switch e {
 	case KKERXCrossStreamResetNote:
 		return "KKERXCrossStreamResetNote"
-	case KKERXLineStartValue:
-		return "KKERXLineStartValue"
+	case KKERXLineStart:
+		return "KKERXLineStart"
 	case KKERXNoCrossKerning:
 		return "KKERXNoCrossKerning"
 	case KKERXNotesRequested:
 		return "KKERXNotesRequested"
 	default:
-		return fmt.Sprintf("KKERXLineStart(%d)", e)
+		return fmt.Sprintf("KKERXLineStartConstants(%d)", e)
 	}
 }
 
-type KKERXOrderedList uint32
+type KKERXOrderedListConstants uint32
 
 const (
-	KKERXControlPoint     KKERXOrderedList = 4
-	KKERXIndexArray       KKERXOrderedList = 6
-	KKERXOrderedListValue KKERXOrderedList = 0
-	KKERXSimpleArray      KKERXOrderedList = 2
-	KKERXStateTable       KKERXOrderedList = 1
+	KKERXControlPoint KKERXOrderedListConstants = 4
+	KKERXIndexArray   KKERXOrderedListConstants = 6
+	KKERXOrderedList  KKERXOrderedListConstants = 0
+	KKERXSimpleArray  KKERXOrderedListConstants = 2
+	KKERXStateTable   KKERXOrderedListConstants = 1
 )
 
-func (e KKERXOrderedList) String() string {
+func (e KKERXOrderedListConstants) String() string {
 	switch e {
 	case KKERXControlPoint:
 		return "KKERXControlPoint"
 	case KKERXIndexArray:
 		return "KKERXIndexArray"
-	case KKERXOrderedListValue:
-		return "KKERXOrderedListValue"
+	case KKERXOrderedList:
+		return "KKERXOrderedList"
 	case KKERXSimpleArray:
 		return "KKERXSimpleArray"
 	case KKERXStateTable:
 		return "KKERXStateTable"
 	default:
-		return fmt.Sprintf("KKERXOrderedList(%d)", e)
+		return fmt.Sprintf("KKERXOrderedListConstants(%d)", e)
 	}
 }
 
-type KKERXTag int32
+type KKERXTagConstants int32
 
 const (
-	KKERXCrossStream      KKERXTag = 0x40000000
-	KKERXCurrentVersion   KKERXTag = 0x20000
-	KKERXDescending       KKERXTag = 0x10000000
-	KKERXFormatMask       KKERXTag = 0xff
-	KKERXResetCrossStream KKERXTag = 0x8000
-	KKERXTagValue         KKERXTag = 0x6b657278
-	KKERXUnusedBits       KKERXTag = 0xfffff00
-	KKERXVariation        KKERXTag = 0x20000000
-	KKERXVertical         KKERXTag = -2147483648
+	KKERXCrossStream      KKERXTagConstants = 0x40000000
+	KKERXCurrentVersion   KKERXTagConstants = 0x20000
+	KKERXDescending       KKERXTagConstants = 0x10000000
+	KKERXFormatMask       KKERXTagConstants = 0xff
+	KKERXResetCrossStream KKERXTagConstants = 0x8000
+	KKERXTag              KKERXTagConstants = 0x6b657278
+	KKERXUnusedBits       KKERXTagConstants = 0xfffff00
+	KKERXVariation        KKERXTagConstants = 0x20000000
+	KKERXVertical         KKERXTagConstants = -2147483648
 )
 
-func (e KKERXTag) String() string {
+func (e KKERXTagConstants) String() string {
 	switch e {
 	case KKERXCrossStream:
 		return "KKERXCrossStream"
@@ -2927,8 +2927,8 @@ func (e KKERXTag) String() string {
 		return "KKERXFormatMask"
 	case KKERXResetCrossStream:
 		return "KKERXResetCrossStream"
-	case KKERXTagValue:
-		return "KKERXTagValue"
+	case KKERXTag:
+		return "KKERXTag"
 	case KKERXUnusedBits:
 		return "KKERXUnusedBits"
 	case KKERXVariation:
@@ -2936,7 +2936,7 @@ func (e KKERXTag) String() string {
 	case KKERXVertical:
 		return "KKERXVertical"
 	default:
-		return fmt.Sprintf("KKERXTag(%d)", e)
+		return fmt.Sprintf("KKERXTagConstants(%d)", e)
 	}
 }
 
@@ -2986,21 +2986,21 @@ func (e KLinguisticRearrangement) String() string {
 	}
 }
 
-type KLowerCaseNumbersSelector uint32
+type KLowerCaseNumbersSelectorConstants uint32
 
 const (
-	KLowerCaseNumbersSelectorValue KLowerCaseNumbersSelector = 0
-	KUpperCaseNumbersSelector      KLowerCaseNumbersSelector = 1
+	KLowerCaseNumbersSelector KLowerCaseNumbersSelectorConstants = 0
+	KUpperCaseNumbersSelector KLowerCaseNumbersSelectorConstants = 1
 )
 
-func (e KLowerCaseNumbersSelector) String() string {
+func (e KLowerCaseNumbersSelectorConstants) String() string {
 	switch e {
-	case KLowerCaseNumbersSelectorValue:
-		return "KLowerCaseNumbersSelectorValue"
+	case KLowerCaseNumbersSelector:
+		return "KLowerCaseNumbersSelector"
 	case KUpperCaseNumbersSelector:
 		return "KUpperCaseNumbersSelector"
 	default:
-		return fmt.Sprintf("KLowerCaseNumbersSelector(%d)", e)
+		return fmt.Sprintf("KLowerCaseNumbersSelectorConstants(%d)", e)
 	}
 }
 
@@ -3163,19 +3163,19 @@ func (e KMORX) String() string {
 	}
 }
 
-type KMonospacedNumbersSelector uint32
+type KMonospacedNumbersSelectorConstants uint32
 
 const (
-	KMonospacedNumbersSelectorValue KMonospacedNumbersSelector = 0
-	KProportionalNumbersSelector    KMonospacedNumbersSelector = 1
-	KQuarterWidthNumbersSelector    KMonospacedNumbersSelector = 3
-	KThirdWidthNumbersSelector      KMonospacedNumbersSelector = 2
+	KMonospacedNumbersSelector   KMonospacedNumbersSelectorConstants = 0
+	KProportionalNumbersSelector KMonospacedNumbersSelectorConstants = 1
+	KQuarterWidthNumbersSelector KMonospacedNumbersSelectorConstants = 3
+	KThirdWidthNumbersSelector   KMonospacedNumbersSelectorConstants = 2
 )
 
-func (e KMonospacedNumbersSelector) String() string {
+func (e KMonospacedNumbersSelectorConstants) String() string {
 	switch e {
-	case KMonospacedNumbersSelectorValue:
-		return "KMonospacedNumbersSelectorValue"
+	case KMonospacedNumbersSelector:
+		return "KMonospacedNumbersSelector"
 	case KProportionalNumbersSelector:
 		return "KProportionalNumbersSelector"
 	case KQuarterWidthNumbersSelector:
@@ -3183,29 +3183,29 @@ func (e KMonospacedNumbersSelector) String() string {
 	case KThirdWidthNumbersSelector:
 		return "KThirdWidthNumbersSelector"
 	default:
-		return fmt.Sprintf("KMonospacedNumbersSelector(%d)", e)
+		return fmt.Sprintf("KMonospacedNumbersSelectorConstants(%d)", e)
 	}
 }
 
 const KNoAlternatesSelector uint32 = 0
 
-type KNoAnnotationSelector uint32
+type KNoAnnotationSelectorConstants uint32
 
 const (
-	KBoxAnnotationSelector                KNoAnnotationSelector = 1
-	KCircleAnnotationSelector             KNoAnnotationSelector = 3
-	KDiamondAnnotationSelector            KNoAnnotationSelector = 8
-	KInvertedBoxAnnotationSelector        KNoAnnotationSelector = 9
-	KInvertedCircleAnnotationSelector     KNoAnnotationSelector = 4
-	KInvertedRoundedBoxAnnotationSelector KNoAnnotationSelector = 10
-	KNoAnnotationSelectorValue            KNoAnnotationSelector = 0
-	KParenthesisAnnotationSelector        KNoAnnotationSelector = 5
-	KPeriodAnnotationSelector             KNoAnnotationSelector = 6
-	KRomanNumeralAnnotationSelector       KNoAnnotationSelector = 7
-	KRoundedBoxAnnotationSelector         KNoAnnotationSelector = 2
+	KBoxAnnotationSelector                KNoAnnotationSelectorConstants = 1
+	KCircleAnnotationSelector             KNoAnnotationSelectorConstants = 3
+	KDiamondAnnotationSelector            KNoAnnotationSelectorConstants = 8
+	KInvertedBoxAnnotationSelector        KNoAnnotationSelectorConstants = 9
+	KInvertedCircleAnnotationSelector     KNoAnnotationSelectorConstants = 4
+	KInvertedRoundedBoxAnnotationSelector KNoAnnotationSelectorConstants = 10
+	KNoAnnotationSelector                 KNoAnnotationSelectorConstants = 0
+	KParenthesisAnnotationSelector        KNoAnnotationSelectorConstants = 5
+	KPeriodAnnotationSelector             KNoAnnotationSelectorConstants = 6
+	KRomanNumeralAnnotationSelector       KNoAnnotationSelectorConstants = 7
+	KRoundedBoxAnnotationSelector         KNoAnnotationSelectorConstants = 2
 )
 
-func (e KNoAnnotationSelector) String() string {
+func (e KNoAnnotationSelectorConstants) String() string {
 	switch e {
 	case KBoxAnnotationSelector:
 		return "KBoxAnnotationSelector"
@@ -3219,8 +3219,8 @@ func (e KNoAnnotationSelector) String() string {
 		return "KInvertedCircleAnnotationSelector"
 	case KInvertedRoundedBoxAnnotationSelector:
 		return "KInvertedRoundedBoxAnnotationSelector"
-	case KNoAnnotationSelectorValue:
-		return "KNoAnnotationSelectorValue"
+	case KNoAnnotationSelector:
+		return "KNoAnnotationSelector"
 	case KParenthesisAnnotationSelector:
 		return "KParenthesisAnnotationSelector"
 	case KPeriodAnnotationSelector:
@@ -3230,20 +3230,20 @@ func (e KNoAnnotationSelector) String() string {
 	case KRoundedBoxAnnotationSelector:
 		return "KRoundedBoxAnnotationSelector"
 	default:
-		return fmt.Sprintf("KNoAnnotationSelector(%d)", e)
+		return fmt.Sprintf("KNoAnnotationSelectorConstants(%d)", e)
 	}
 }
 
-type KNoCJKItalicRomanSelector uint32
+type KNoCJKItalicRomanSelectorConstants uint32
 
 const (
-	KCJKItalicRomanOffSelector     KNoCJKItalicRomanSelector = 3
-	KCJKItalicRomanOnSelector      KNoCJKItalicRomanSelector = 2
-	KCJKItalicRomanSelector        KNoCJKItalicRomanSelector = 1
-	KNoCJKItalicRomanSelectorValue KNoCJKItalicRomanSelector = 0
+	KCJKItalicRomanOffSelector KNoCJKItalicRomanSelectorConstants = 3
+	KCJKItalicRomanOnSelector  KNoCJKItalicRomanSelectorConstants = 2
+	KCJKItalicRomanSelector    KNoCJKItalicRomanSelectorConstants = 1
+	KNoCJKItalicRomanSelector  KNoCJKItalicRomanSelectorConstants = 0
 )
 
-func (e KNoCJKItalicRomanSelector) String() string {
+func (e KNoCJKItalicRomanSelectorConstants) String() string {
 	switch e {
 	case KCJKItalicRomanOffSelector:
 		return "KCJKItalicRomanOffSelector"
@@ -3251,25 +3251,25 @@ func (e KNoCJKItalicRomanSelector) String() string {
 		return "KCJKItalicRomanOnSelector"
 	case KCJKItalicRomanSelector:
 		return "KCJKItalicRomanSelector"
-	case KNoCJKItalicRomanSelectorValue:
-		return "KNoCJKItalicRomanSelectorValue"
+	case KNoCJKItalicRomanSelector:
+		return "KNoCJKItalicRomanSelector"
 	default:
-		return fmt.Sprintf("KNoCJKItalicRomanSelector(%d)", e)
+		return fmt.Sprintf("KNoCJKItalicRomanSelectorConstants(%d)", e)
 	}
 }
 
-type KNoCJKSymbolAlternativesSelector uint32
+type KNoCJKSymbolAlternativesSelectorConstants uint32
 
 const (
-	KCJKSymbolAltFiveSelector             KNoCJKSymbolAlternativesSelector = 5
-	KCJKSymbolAltFourSelector             KNoCJKSymbolAlternativesSelector = 4
-	KCJKSymbolAltOneSelector              KNoCJKSymbolAlternativesSelector = 1
-	KCJKSymbolAltThreeSelector            KNoCJKSymbolAlternativesSelector = 3
-	KCJKSymbolAltTwoSelector              KNoCJKSymbolAlternativesSelector = 2
-	KNoCJKSymbolAlternativesSelectorValue KNoCJKSymbolAlternativesSelector = 0
+	KCJKSymbolAltFiveSelector        KNoCJKSymbolAlternativesSelectorConstants = 5
+	KCJKSymbolAltFourSelector        KNoCJKSymbolAlternativesSelectorConstants = 4
+	KCJKSymbolAltOneSelector         KNoCJKSymbolAlternativesSelectorConstants = 1
+	KCJKSymbolAltThreeSelector       KNoCJKSymbolAlternativesSelectorConstants = 3
+	KCJKSymbolAltTwoSelector         KNoCJKSymbolAlternativesSelectorConstants = 2
+	KNoCJKSymbolAlternativesSelector KNoCJKSymbolAlternativesSelectorConstants = 0
 )
 
-func (e KNoCJKSymbolAlternativesSelector) String() string {
+func (e KNoCJKSymbolAlternativesSelectorConstants) String() string {
 	switch e {
 	case KCJKSymbolAltFiveSelector:
 		return "KCJKSymbolAltFiveSelector"
@@ -3281,46 +3281,46 @@ func (e KNoCJKSymbolAlternativesSelector) String() string {
 		return "KCJKSymbolAltThreeSelector"
 	case KCJKSymbolAltTwoSelector:
 		return "KCJKSymbolAltTwoSelector"
-	case KNoCJKSymbolAlternativesSelectorValue:
-		return "KNoCJKSymbolAlternativesSelectorValue"
+	case KNoCJKSymbolAlternativesSelector:
+		return "KNoCJKSymbolAlternativesSelector"
 	default:
-		return fmt.Sprintf("KNoCJKSymbolAlternativesSelector(%d)", e)
+		return fmt.Sprintf("KNoCJKSymbolAlternativesSelectorConstants(%d)", e)
 	}
 }
 
-type KNoFractionsSelector uint32
+type KNoFractionsSelectorConstants uint32
 
 const (
-	KDiagonalFractionsSelector KNoFractionsSelector = 2
-	KNoFractionsSelectorValue  KNoFractionsSelector = 0
-	KVerticalFractionsSelector KNoFractionsSelector = 1
+	KDiagonalFractionsSelector KNoFractionsSelectorConstants = 2
+	KNoFractionsSelector       KNoFractionsSelectorConstants = 0
+	KVerticalFractionsSelector KNoFractionsSelectorConstants = 1
 )
 
-func (e KNoFractionsSelector) String() string {
+func (e KNoFractionsSelectorConstants) String() string {
 	switch e {
 	case KDiagonalFractionsSelector:
 		return "KDiagonalFractionsSelector"
-	case KNoFractionsSelectorValue:
-		return "KNoFractionsSelectorValue"
+	case KNoFractionsSelector:
+		return "KNoFractionsSelector"
 	case KVerticalFractionsSelector:
 		return "KVerticalFractionsSelector"
 	default:
-		return fmt.Sprintf("KNoFractionsSelector(%d)", e)
+		return fmt.Sprintf("KNoFractionsSelectorConstants(%d)", e)
 	}
 }
 
-type KNoIdeographicAlternativesSelector uint32
+type KNoIdeographicAlternativesSelectorConstants uint32
 
 const (
-	KIdeographicAltFiveSelector             KNoIdeographicAlternativesSelector = 5
-	KIdeographicAltFourSelector             KNoIdeographicAlternativesSelector = 4
-	KIdeographicAltOneSelector              KNoIdeographicAlternativesSelector = 1
-	KIdeographicAltThreeSelector            KNoIdeographicAlternativesSelector = 3
-	KIdeographicAltTwoSelector              KNoIdeographicAlternativesSelector = 2
-	KNoIdeographicAlternativesSelectorValue KNoIdeographicAlternativesSelector = 0
+	KIdeographicAltFiveSelector        KNoIdeographicAlternativesSelectorConstants = 5
+	KIdeographicAltFourSelector        KNoIdeographicAlternativesSelectorConstants = 4
+	KIdeographicAltOneSelector         KNoIdeographicAlternativesSelectorConstants = 1
+	KIdeographicAltThreeSelector       KNoIdeographicAlternativesSelectorConstants = 3
+	KIdeographicAltTwoSelector         KNoIdeographicAlternativesSelectorConstants = 2
+	KNoIdeographicAlternativesSelector KNoIdeographicAlternativesSelectorConstants = 0
 )
 
-func (e KNoIdeographicAlternativesSelector) String() string {
+func (e KNoIdeographicAlternativesSelectorConstants) String() string {
 	switch e {
 	case KIdeographicAltFiveSelector:
 		return "KIdeographicAltFiveSelector"
@@ -3332,26 +3332,26 @@ func (e KNoIdeographicAlternativesSelector) String() string {
 		return "KIdeographicAltThreeSelector"
 	case KIdeographicAltTwoSelector:
 		return "KIdeographicAltTwoSelector"
-	case KNoIdeographicAlternativesSelectorValue:
-		return "KNoIdeographicAlternativesSelectorValue"
+	case KNoIdeographicAlternativesSelector:
+		return "KNoIdeographicAlternativesSelector"
 	default:
-		return fmt.Sprintf("KNoIdeographicAlternativesSelector(%d)", e)
+		return fmt.Sprintf("KNoIdeographicAlternativesSelectorConstants(%d)", e)
 	}
 }
 
-type KNoOrnamentsSelector uint32
+type KNoOrnamentsSelectorConstants uint32
 
 const (
-	KDecorativeBordersSelector    KNoOrnamentsSelector = 4
-	KDingbatsSelector             KNoOrnamentsSelector = 1
-	KFleuronsSelector             KNoOrnamentsSelector = 3
-	KInternationalSymbolsSelector KNoOrnamentsSelector = 5
-	KMathSymbolsSelector          KNoOrnamentsSelector = 6
-	KNoOrnamentsSelectorValue     KNoOrnamentsSelector = 0
-	KPiCharactersSelector         KNoOrnamentsSelector = 2
+	KDecorativeBordersSelector    KNoOrnamentsSelectorConstants = 4
+	KDingbatsSelector             KNoOrnamentsSelectorConstants = 1
+	KFleuronsSelector             KNoOrnamentsSelectorConstants = 3
+	KInternationalSymbolsSelector KNoOrnamentsSelectorConstants = 5
+	KMathSymbolsSelector          KNoOrnamentsSelectorConstants = 6
+	KNoOrnamentsSelector          KNoOrnamentsSelectorConstants = 0
+	KPiCharactersSelector         KNoOrnamentsSelectorConstants = 2
 )
 
-func (e KNoOrnamentsSelector) String() string {
+func (e KNoOrnamentsSelectorConstants) String() string {
 	switch e {
 	case KDecorativeBordersSelector:
 		return "KDecorativeBordersSelector"
@@ -3363,28 +3363,28 @@ func (e KNoOrnamentsSelector) String() string {
 		return "KInternationalSymbolsSelector"
 	case KMathSymbolsSelector:
 		return "KMathSymbolsSelector"
-	case KNoOrnamentsSelectorValue:
-		return "KNoOrnamentsSelectorValue"
+	case KNoOrnamentsSelector:
+		return "KNoOrnamentsSelector"
 	case KPiCharactersSelector:
 		return "KPiCharactersSelector"
 	default:
-		return fmt.Sprintf("KNoOrnamentsSelector(%d)", e)
+		return fmt.Sprintf("KNoOrnamentsSelectorConstants(%d)", e)
 	}
 }
 
-type KNoRubyKanaSelector uint32
+type KNoRubyKanaSelectorConstants uint32
 
 const (
-	KNoRubyKanaSelectorValue KNoRubyKanaSelector = 0
-	KRubyKanaOffSelector     KNoRubyKanaSelector = 3
-	KRubyKanaOnSelector      KNoRubyKanaSelector = 2
-	KRubyKanaSelector        KNoRubyKanaSelector = 1
+	KNoRubyKanaSelector  KNoRubyKanaSelectorConstants = 0
+	KRubyKanaOffSelector KNoRubyKanaSelectorConstants = 3
+	KRubyKanaOnSelector  KNoRubyKanaSelectorConstants = 2
+	KRubyKanaSelector    KNoRubyKanaSelectorConstants = 1
 )
 
-func (e KNoRubyKanaSelector) String() string {
+func (e KNoRubyKanaSelectorConstants) String() string {
 	switch e {
-	case KNoRubyKanaSelectorValue:
-		return "KNoRubyKanaSelectorValue"
+	case KNoRubyKanaSelector:
+		return "KNoRubyKanaSelector"
 	case KRubyKanaOffSelector:
 		return "KRubyKanaOffSelector"
 	case KRubyKanaOnSelector:
@@ -3392,22 +3392,22 @@ func (e KNoRubyKanaSelector) String() string {
 	case KRubyKanaSelector:
 		return "KRubyKanaSelector"
 	default:
-		return fmt.Sprintf("KNoRubyKanaSelector(%d)", e)
+		return fmt.Sprintf("KNoRubyKanaSelectorConstants(%d)", e)
 	}
 }
 
-type KNoStyleOptionsSelector uint32
+type KNoStyleOptionsSelectorConstants uint32
 
 const (
-	KDisplayTextSelector         KNoStyleOptionsSelector = 1
-	KEngravedTextSelector        KNoStyleOptionsSelector = 2
-	KIlluminatedCapsSelector     KNoStyleOptionsSelector = 3
-	KNoStyleOptionsSelectorValue KNoStyleOptionsSelector = 0
-	KTallCapsSelector            KNoStyleOptionsSelector = 5
-	KTitlingCapsSelector         KNoStyleOptionsSelector = 4
+	KDisplayTextSelector     KNoStyleOptionsSelectorConstants = 1
+	KEngravedTextSelector    KNoStyleOptionsSelectorConstants = 2
+	KIlluminatedCapsSelector KNoStyleOptionsSelectorConstants = 3
+	KNoStyleOptionsSelector  KNoStyleOptionsSelectorConstants = 0
+	KTallCapsSelector        KNoStyleOptionsSelectorConstants = 5
+	KTitlingCapsSelector     KNoStyleOptionsSelectorConstants = 4
 )
 
-func (e KNoStyleOptionsSelector) String() string {
+func (e KNoStyleOptionsSelectorConstants) String() string {
 	switch e {
 	case KDisplayTextSelector:
 		return "KDisplayTextSelector"
@@ -3415,67 +3415,67 @@ func (e KNoStyleOptionsSelector) String() string {
 		return "KEngravedTextSelector"
 	case KIlluminatedCapsSelector:
 		return "KIlluminatedCapsSelector"
-	case KNoStyleOptionsSelectorValue:
-		return "KNoStyleOptionsSelectorValue"
+	case KNoStyleOptionsSelector:
+		return "KNoStyleOptionsSelector"
 	case KTallCapsSelector:
 		return "KTallCapsSelector"
 	case KTitlingCapsSelector:
 		return "KTitlingCapsSelector"
 	default:
-		return fmt.Sprintf("KNoStyleOptionsSelector(%d)", e)
+		return fmt.Sprintf("KNoStyleOptionsSelectorConstants(%d)", e)
 	}
 }
 
-type KNoStylisticAlternatesSelector uint32
+type KNoStylisticAlternatesSelectorConstants uint32
 
 const (
-	KNoStylisticAlternatesSelectorValue KNoStylisticAlternatesSelector = 0
-	KStylisticAltEightOffSelector       KNoStylisticAlternatesSelector = 17
-	KStylisticAltEightOnSelector        KNoStylisticAlternatesSelector = 16
-	KStylisticAltEighteenOffSelector    KNoStylisticAlternatesSelector = 37
-	KStylisticAltEighteenOnSelector     KNoStylisticAlternatesSelector = 36
-	KStylisticAltElevenOffSelector      KNoStylisticAlternatesSelector = 23
-	KStylisticAltElevenOnSelector       KNoStylisticAlternatesSelector = 22
-	KStylisticAltFifteenOffSelector     KNoStylisticAlternatesSelector = 31
-	KStylisticAltFifteenOnSelector      KNoStylisticAlternatesSelector = 30
-	KStylisticAltFiveOffSelector        KNoStylisticAlternatesSelector = 11
-	KStylisticAltFiveOnSelector         KNoStylisticAlternatesSelector = 10
-	KStylisticAltFourOffSelector        KNoStylisticAlternatesSelector = 9
-	KStylisticAltFourOnSelector         KNoStylisticAlternatesSelector = 8
-	KStylisticAltFourteenOffSelector    KNoStylisticAlternatesSelector = 29
-	KStylisticAltFourteenOnSelector     KNoStylisticAlternatesSelector = 28
-	KStylisticAltNineOffSelector        KNoStylisticAlternatesSelector = 19
-	KStylisticAltNineOnSelector         KNoStylisticAlternatesSelector = 18
-	KStylisticAltNineteenOffSelector    KNoStylisticAlternatesSelector = 39
-	KStylisticAltNineteenOnSelector     KNoStylisticAlternatesSelector = 38
-	KStylisticAltOneOffSelector         KNoStylisticAlternatesSelector = 3
-	KStylisticAltOneOnSelector          KNoStylisticAlternatesSelector = 2
-	KStylisticAltSevenOffSelector       KNoStylisticAlternatesSelector = 15
-	KStylisticAltSevenOnSelector        KNoStylisticAlternatesSelector = 14
-	KStylisticAltSeventeenOffSelector   KNoStylisticAlternatesSelector = 35
-	KStylisticAltSeventeenOnSelector    KNoStylisticAlternatesSelector = 34
-	KStylisticAltSixOffSelector         KNoStylisticAlternatesSelector = 13
-	KStylisticAltSixOnSelector          KNoStylisticAlternatesSelector = 12
-	KStylisticAltSixteenOffSelector     KNoStylisticAlternatesSelector = 33
-	KStylisticAltSixteenOnSelector      KNoStylisticAlternatesSelector = 32
-	KStylisticAltTenOffSelector         KNoStylisticAlternatesSelector = 21
-	KStylisticAltTenOnSelector          KNoStylisticAlternatesSelector = 20
-	KStylisticAltThirteenOffSelector    KNoStylisticAlternatesSelector = 27
-	KStylisticAltThirteenOnSelector     KNoStylisticAlternatesSelector = 26
-	KStylisticAltThreeOffSelector       KNoStylisticAlternatesSelector = 7
-	KStylisticAltThreeOnSelector        KNoStylisticAlternatesSelector = 6
-	KStylisticAltTwelveOffSelector      KNoStylisticAlternatesSelector = 25
-	KStylisticAltTwelveOnSelector       KNoStylisticAlternatesSelector = 24
-	KStylisticAltTwentyOffSelector      KNoStylisticAlternatesSelector = 41
-	KStylisticAltTwentyOnSelector       KNoStylisticAlternatesSelector = 40
-	KStylisticAltTwoOffSelector         KNoStylisticAlternatesSelector = 5
-	KStylisticAltTwoOnSelector          KNoStylisticAlternatesSelector = 4
+	KNoStylisticAlternatesSelector    KNoStylisticAlternatesSelectorConstants = 0
+	KStylisticAltEightOffSelector     KNoStylisticAlternatesSelectorConstants = 17
+	KStylisticAltEightOnSelector      KNoStylisticAlternatesSelectorConstants = 16
+	KStylisticAltEighteenOffSelector  KNoStylisticAlternatesSelectorConstants = 37
+	KStylisticAltEighteenOnSelector   KNoStylisticAlternatesSelectorConstants = 36
+	KStylisticAltElevenOffSelector    KNoStylisticAlternatesSelectorConstants = 23
+	KStylisticAltElevenOnSelector     KNoStylisticAlternatesSelectorConstants = 22
+	KStylisticAltFifteenOffSelector   KNoStylisticAlternatesSelectorConstants = 31
+	KStylisticAltFifteenOnSelector    KNoStylisticAlternatesSelectorConstants = 30
+	KStylisticAltFiveOffSelector      KNoStylisticAlternatesSelectorConstants = 11
+	KStylisticAltFiveOnSelector       KNoStylisticAlternatesSelectorConstants = 10
+	KStylisticAltFourOffSelector      KNoStylisticAlternatesSelectorConstants = 9
+	KStylisticAltFourOnSelector       KNoStylisticAlternatesSelectorConstants = 8
+	KStylisticAltFourteenOffSelector  KNoStylisticAlternatesSelectorConstants = 29
+	KStylisticAltFourteenOnSelector   KNoStylisticAlternatesSelectorConstants = 28
+	KStylisticAltNineOffSelector      KNoStylisticAlternatesSelectorConstants = 19
+	KStylisticAltNineOnSelector       KNoStylisticAlternatesSelectorConstants = 18
+	KStylisticAltNineteenOffSelector  KNoStylisticAlternatesSelectorConstants = 39
+	KStylisticAltNineteenOnSelector   KNoStylisticAlternatesSelectorConstants = 38
+	KStylisticAltOneOffSelector       KNoStylisticAlternatesSelectorConstants = 3
+	KStylisticAltOneOnSelector        KNoStylisticAlternatesSelectorConstants = 2
+	KStylisticAltSevenOffSelector     KNoStylisticAlternatesSelectorConstants = 15
+	KStylisticAltSevenOnSelector      KNoStylisticAlternatesSelectorConstants = 14
+	KStylisticAltSeventeenOffSelector KNoStylisticAlternatesSelectorConstants = 35
+	KStylisticAltSeventeenOnSelector  KNoStylisticAlternatesSelectorConstants = 34
+	KStylisticAltSixOffSelector       KNoStylisticAlternatesSelectorConstants = 13
+	KStylisticAltSixOnSelector        KNoStylisticAlternatesSelectorConstants = 12
+	KStylisticAltSixteenOffSelector   KNoStylisticAlternatesSelectorConstants = 33
+	KStylisticAltSixteenOnSelector    KNoStylisticAlternatesSelectorConstants = 32
+	KStylisticAltTenOffSelector       KNoStylisticAlternatesSelectorConstants = 21
+	KStylisticAltTenOnSelector        KNoStylisticAlternatesSelectorConstants = 20
+	KStylisticAltThirteenOffSelector  KNoStylisticAlternatesSelectorConstants = 27
+	KStylisticAltThirteenOnSelector   KNoStylisticAlternatesSelectorConstants = 26
+	KStylisticAltThreeOffSelector     KNoStylisticAlternatesSelectorConstants = 7
+	KStylisticAltThreeOnSelector      KNoStylisticAlternatesSelectorConstants = 6
+	KStylisticAltTwelveOffSelector    KNoStylisticAlternatesSelectorConstants = 25
+	KStylisticAltTwelveOnSelector     KNoStylisticAlternatesSelectorConstants = 24
+	KStylisticAltTwentyOffSelector    KNoStylisticAlternatesSelectorConstants = 41
+	KStylisticAltTwentyOnSelector     KNoStylisticAlternatesSelectorConstants = 40
+	KStylisticAltTwoOffSelector       KNoStylisticAlternatesSelectorConstants = 5
+	KStylisticAltTwoOnSelector        KNoStylisticAlternatesSelectorConstants = 4
 )
 
-func (e KNoStylisticAlternatesSelector) String() string {
+func (e KNoStylisticAlternatesSelectorConstants) String() string {
 	switch e {
-	case KNoStylisticAlternatesSelectorValue:
-		return "KNoStylisticAlternatesSelectorValue"
+	case KNoStylisticAlternatesSelector:
+		return "KNoStylisticAlternatesSelector"
 	case KStylisticAltEightOffSelector:
 		return "KStylisticAltEightOffSelector"
 	case KStylisticAltEightOnSelector:
@@ -3557,26 +3557,26 @@ func (e KNoStylisticAlternatesSelector) String() string {
 	case KStylisticAltTwoOnSelector:
 		return "KStylisticAltTwoOnSelector"
 	default:
-		return fmt.Sprintf("KNoStylisticAlternatesSelector(%d)", e)
+		return fmt.Sprintf("KNoStylisticAlternatesSelectorConstants(%d)", e)
 	}
 }
 
-type KNoTransliterationSelector uint32
+type KNoTransliterationSelectorConstants uint32
 
 const (
-	KHanjaToHangulAltOneSelector    KNoTransliterationSelector = 7
-	KHanjaToHangulAltThreeSelector  KNoTransliterationSelector = 9
-	KHanjaToHangulAltTwoSelector    KNoTransliterationSelector = 8
-	KHanjaToHangulSelector          KNoTransliterationSelector = 1
-	KHiraganaToKatakanaSelector     KNoTransliterationSelector = 2
-	KKanaToRomanizationSelector     KNoTransliterationSelector = 4
-	KKatakanaToHiraganaSelector     KNoTransliterationSelector = 3
-	KNoTransliterationSelectorValue KNoTransliterationSelector = 0
-	KRomanizationToHiraganaSelector KNoTransliterationSelector = 5
-	KRomanizationToKatakanaSelector KNoTransliterationSelector = 6
+	KHanjaToHangulAltOneSelector    KNoTransliterationSelectorConstants = 7
+	KHanjaToHangulAltThreeSelector  KNoTransliterationSelectorConstants = 9
+	KHanjaToHangulAltTwoSelector    KNoTransliterationSelectorConstants = 8
+	KHanjaToHangulSelector          KNoTransliterationSelectorConstants = 1
+	KHiraganaToKatakanaSelector     KNoTransliterationSelectorConstants = 2
+	KKanaToRomanizationSelector     KNoTransliterationSelectorConstants = 4
+	KKatakanaToHiraganaSelector     KNoTransliterationSelectorConstants = 3
+	KNoTransliterationSelector      KNoTransliterationSelectorConstants = 0
+	KRomanizationToHiraganaSelector KNoTransliterationSelectorConstants = 5
+	KRomanizationToKatakanaSelector KNoTransliterationSelectorConstants = 6
 )
 
-func (e KNoTransliterationSelector) String() string {
+func (e KNoTransliterationSelectorConstants) String() string {
 	switch e {
 	case KHanjaToHangulAltOneSelector:
 		return "KHanjaToHangulAltOneSelector"
@@ -3592,33 +3592,33 @@ func (e KNoTransliterationSelector) String() string {
 		return "KKanaToRomanizationSelector"
 	case KKatakanaToHiraganaSelector:
 		return "KKatakanaToHiraganaSelector"
-	case KNoTransliterationSelectorValue:
-		return "KNoTransliterationSelectorValue"
+	case KNoTransliterationSelector:
+		return "KNoTransliterationSelector"
 	case KRomanizationToHiraganaSelector:
 		return "KRomanizationToHiraganaSelector"
 	case KRomanizationToKatakanaSelector:
 		return "KRomanizationToKatakanaSelector"
 	default:
-		return fmt.Sprintf("KNoTransliterationSelector(%d)", e)
+		return fmt.Sprintf("KNoTransliterationSelectorConstants(%d)", e)
 	}
 }
 
-type KNormalPositionSelector uint32
+type KNormalPositionSelectorConstants uint32
 
 const (
-	KInferiorsSelector           KNormalPositionSelector = 2
-	KNormalPositionSelectorValue KNormalPositionSelector = 0
-	KOrdinalsSelector            KNormalPositionSelector = 3
-	KScientificInferiorsSelector KNormalPositionSelector = 4
-	KSuperiorsSelector           KNormalPositionSelector = 1
+	KInferiorsSelector           KNormalPositionSelectorConstants = 2
+	KNormalPositionSelector      KNormalPositionSelectorConstants = 0
+	KOrdinalsSelector            KNormalPositionSelectorConstants = 3
+	KScientificInferiorsSelector KNormalPositionSelectorConstants = 4
+	KSuperiorsSelector           KNormalPositionSelectorConstants = 1
 )
 
-func (e KNormalPositionSelector) String() string {
+func (e KNormalPositionSelectorConstants) String() string {
 	switch e {
 	case KInferiorsSelector:
 		return "KInferiorsSelector"
-	case KNormalPositionSelectorValue:
-		return "KNormalPositionSelectorValue"
+	case KNormalPositionSelector:
+		return "KNormalPositionSelector"
 	case KOrdinalsSelector:
 		return "KOrdinalsSelector"
 	case KScientificInferiorsSelector:
@@ -3626,7 +3626,7 @@ func (e KNormalPositionSelector) String() string {
 	case KSuperiorsSelector:
 		return "KSuperiorsSelector"
 	default:
-		return fmt.Sprintf("KNormalPositionSelector(%d)", e)
+		return fmt.Sprintf("KNormalPositionSelectorConstants(%d)", e)
 	}
 }
 
@@ -3654,33 +3654,33 @@ func (e KOPBD) String() string {
 	}
 }
 
-type KPROPLDirectionClass uint32
+type KPROPLDirectionClassConstants uint32
 
 const (
-	KPROPALDirectionClass     KPROPLDirectionClass = 2
-	KPROPANDirectionClass     KPROPLDirectionClass = 6
-	KPROPBNDirectionClass     KPROPLDirectionClass = 19
-	KPROPCSDirectionClass     KPROPLDirectionClass = 7
-	KPROPENDirectionClass     KPROPLDirectionClass = 3
-	KPROPESDirectionClass     KPROPLDirectionClass = 4
-	KPROPETDirectionClass     KPROPLDirectionClass = 5
-	KPROPLDirectionClassValue KPROPLDirectionClass = 0
-	KPROPLREDirectionClass    KPROPLDirectionClass = 13
-	KPROPLRODirectionClass    KPROPLDirectionClass = 14
-	KPROPNSMDirectionClass    KPROPLDirectionClass = 18
-	KPROPNumDirectionClasses  KPROPLDirectionClass = 20
-	KPROPONDirectionClass     KPROPLDirectionClass = 11
-	KPROPPDFDirectionClass    KPROPLDirectionClass = 17
-	KPROPPSDirectionClass     KPROPLDirectionClass = 8
-	KPROPRDirectionClass      KPROPLDirectionClass = 1
-	KPROPRLEDirectionClass    KPROPLDirectionClass = 15
-	KPROPRLODirectionClass    KPROPLDirectionClass = 16
-	KPROPSDirectionClass      KPROPLDirectionClass = 9
-	KPROPSENDirectionClass    KPROPLDirectionClass = 12
-	KPROPWSDirectionClass     KPROPLDirectionClass = 10
+	KPROPALDirectionClass    KPROPLDirectionClassConstants = 2
+	KPROPANDirectionClass    KPROPLDirectionClassConstants = 6
+	KPROPBNDirectionClass    KPROPLDirectionClassConstants = 19
+	KPROPCSDirectionClass    KPROPLDirectionClassConstants = 7
+	KPROPENDirectionClass    KPROPLDirectionClassConstants = 3
+	KPROPESDirectionClass    KPROPLDirectionClassConstants = 4
+	KPROPETDirectionClass    KPROPLDirectionClassConstants = 5
+	KPROPLDirectionClass     KPROPLDirectionClassConstants = 0
+	KPROPLREDirectionClass   KPROPLDirectionClassConstants = 13
+	KPROPLRODirectionClass   KPROPLDirectionClassConstants = 14
+	KPROPNSMDirectionClass   KPROPLDirectionClassConstants = 18
+	KPROPNumDirectionClasses KPROPLDirectionClassConstants = 20
+	KPROPONDirectionClass    KPROPLDirectionClassConstants = 11
+	KPROPPDFDirectionClass   KPROPLDirectionClassConstants = 17
+	KPROPPSDirectionClass    KPROPLDirectionClassConstants = 8
+	KPROPRDirectionClass     KPROPLDirectionClassConstants = 1
+	KPROPRLEDirectionClass   KPROPLDirectionClassConstants = 15
+	KPROPRLODirectionClass   KPROPLDirectionClassConstants = 16
+	KPROPSDirectionClass     KPROPLDirectionClassConstants = 9
+	KPROPSENDirectionClass   KPROPLDirectionClassConstants = 12
+	KPROPWSDirectionClass    KPROPLDirectionClassConstants = 10
 )
 
-func (e KPROPLDirectionClass) String() string {
+func (e KPROPLDirectionClassConstants) String() string {
 	switch e {
 	case KPROPALDirectionClass:
 		return "KPROPALDirectionClass"
@@ -3696,8 +3696,8 @@ func (e KPROPLDirectionClass) String() string {
 		return "KPROPESDirectionClass"
 	case KPROPETDirectionClass:
 		return "KPROPETDirectionClass"
-	case KPROPLDirectionClassValue:
-		return "KPROPLDirectionClassValue"
+	case KPROPLDirectionClass:
+		return "KPROPLDirectionClass"
 	case KPROPLREDirectionClass:
 		return "KPROPLREDirectionClass"
 	case KPROPLRODirectionClass:
@@ -3725,28 +3725,28 @@ func (e KPROPLDirectionClass) String() string {
 	case KPROPWSDirectionClass:
 		return "KPROPWSDirectionClass"
 	default:
-		return fmt.Sprintf("KPROPLDirectionClass(%d)", e)
+		return fmt.Sprintf("KPROPLDirectionClassConstants(%d)", e)
 	}
 }
 
-type KPROPTag uint32
+type KPROPTagConstants uint32
 
 const (
-	KPROPCanHangLTMask    KPROPTag = 0x4000
-	KPROPCanHangRBMask    KPROPTag = 0x2000
-	KPROPCurrentVersion   KPROPTag = 0x30000
-	KPROPDirectionMask    KPROPTag = 0x1f
-	KPROPIsFloaterMask    KPROPTag = 0x8000
-	KPROPPairOffsetMask   KPROPTag = 0xf00
-	KPROPPairOffsetShift  KPROPTag = 8
-	KPROPPairOffsetSign   KPROPTag = 7
-	KPROPRightConnectMask KPROPTag = 0x80
-	KPROPTagValue         KPROPTag = 0x70726f70
-	KPROPUseRLPairMask    KPROPTag = 0x1000
-	KPROPZeroReserved     KPROPTag = 0x60
+	KPROPCanHangLTMask    KPROPTagConstants = 0x4000
+	KPROPCanHangRBMask    KPROPTagConstants = 0x2000
+	KPROPCurrentVersion   KPROPTagConstants = 0x30000
+	KPROPDirectionMask    KPROPTagConstants = 0x1f
+	KPROPIsFloaterMask    KPROPTagConstants = 0x8000
+	KPROPPairOffsetMask   KPROPTagConstants = 0xf00
+	KPROPPairOffsetShift  KPROPTagConstants = 8
+	KPROPPairOffsetSign   KPROPTagConstants = 7
+	KPROPRightConnectMask KPROPTagConstants = 0x80
+	KPROPTag              KPROPTagConstants = 0x70726f70
+	KPROPUseRLPairMask    KPROPTagConstants = 0x1000
+	KPROPZeroReserved     KPROPTagConstants = 0x60
 )
 
-func (e KPROPTag) String() string {
+func (e KPROPTagConstants) String() string {
 	switch e {
 	case KPROPCanHangLTMask:
 		return "KPROPCanHangLTMask"
@@ -3766,14 +3766,14 @@ func (e KPROPTag) String() string {
 		return "KPROPPairOffsetSign"
 	case KPROPRightConnectMask:
 		return "KPROPRightConnectMask"
-	case KPROPTagValue:
-		return "KPROPTagValue"
+	case KPROPTag:
+		return "KPROPTag"
 	case KPROPUseRLPairMask:
 		return "KPROPUseRLPairMask"
 	case KPROPZeroReserved:
 		return "KPROPZeroReserved"
 	default:
-		return fmt.Sprintf("KPROPTag(%d)", e)
+		return fmt.Sprintf("KPROPTagConstants(%d)", e)
 	}
 }
 
@@ -3795,19 +3795,19 @@ func (e KPreventOverlap) String() string {
 	}
 }
 
-type KProportionalTextSelector uint32
+type KProportionalTextSelectorConstants uint32
 
 const (
-	KAltHalfWidthTextSelector      KProportionalTextSelector = 6
-	KAltProportionalTextSelector   KProportionalTextSelector = 5
-	KHalfWidthTextSelector         KProportionalTextSelector = 2
-	KMonospacedTextSelector        KProportionalTextSelector = 1
-	KProportionalTextSelectorValue KProportionalTextSelector = 0
-	KQuarterWidthTextSelector      KProportionalTextSelector = 4
-	KThirdWidthTextSelector        KProportionalTextSelector = 3
+	KAltHalfWidthTextSelector    KProportionalTextSelectorConstants = 6
+	KAltProportionalTextSelector KProportionalTextSelectorConstants = 5
+	KHalfWidthTextSelector       KProportionalTextSelectorConstants = 2
+	KMonospacedTextSelector      KProportionalTextSelectorConstants = 1
+	KProportionalTextSelector    KProportionalTextSelectorConstants = 0
+	KQuarterWidthTextSelector    KProportionalTextSelectorConstants = 4
+	KThirdWidthTextSelector      KProportionalTextSelectorConstants = 3
 )
 
-func (e KProportionalTextSelector) String() string {
+func (e KProportionalTextSelectorConstants) String() string {
 	switch e {
 	case KAltHalfWidthTextSelector:
 		return "KAltHalfWidthTextSelector"
@@ -3817,45 +3817,45 @@ func (e KProportionalTextSelector) String() string {
 		return "KHalfWidthTextSelector"
 	case KMonospacedTextSelector:
 		return "KMonospacedTextSelector"
-	case KProportionalTextSelectorValue:
-		return "KProportionalTextSelectorValue"
+	case KProportionalTextSelector:
+		return "KProportionalTextSelector"
 	case KQuarterWidthTextSelector:
 		return "KQuarterWidthTextSelector"
 	case KThirdWidthTextSelector:
 		return "KThirdWidthTextSelector"
 	default:
-		return fmt.Sprintf("KProportionalTextSelector(%d)", e)
+		return fmt.Sprintf("KProportionalTextSelectorConstants(%d)", e)
 	}
 }
 
-type KRequiredLigaturesOnSelector uint32
+type KRequiredLigaturesOnSelectorConstants uint32
 
 const (
-	KAbbrevSquaredLigaturesOffSelector KRequiredLigaturesOnSelector = 15
-	KAbbrevSquaredLigaturesOnSelector  KRequiredLigaturesOnSelector = 14
-	KCommonLigaturesOffSelector        KRequiredLigaturesOnSelector = 3
-	KCommonLigaturesOnSelector         KRequiredLigaturesOnSelector = 2
-	KContextualLigaturesOffSelector    KRequiredLigaturesOnSelector = 19
-	KContextualLigaturesOnSelector     KRequiredLigaturesOnSelector = 18
-	KDiphthongLigaturesOffSelector     KRequiredLigaturesOnSelector = 11
-	KDiphthongLigaturesOnSelector      KRequiredLigaturesOnSelector = 10
-	KHistoricalLigaturesOffSelector    KRequiredLigaturesOnSelector = 21
-	KHistoricalLigaturesOnSelector     KRequiredLigaturesOnSelector = 20
-	KLogosOffSelector                  KRequiredLigaturesOnSelector = 7
-	KLogosOnSelector                   KRequiredLigaturesOnSelector = 6
-	KRareLigaturesOffSelector          KRequiredLigaturesOnSelector = 5
-	KRareLigaturesOnSelector           KRequiredLigaturesOnSelector = 4
-	KRebusPicturesOffSelector          KRequiredLigaturesOnSelector = 9
-	KRebusPicturesOnSelector           KRequiredLigaturesOnSelector = 8
-	KRequiredLigaturesOffSelector      KRequiredLigaturesOnSelector = 1
-	KRequiredLigaturesOnSelectorValue  KRequiredLigaturesOnSelector = 0
-	KSquaredLigaturesOffSelector       KRequiredLigaturesOnSelector = 13
-	KSquaredLigaturesOnSelector        KRequiredLigaturesOnSelector = 12
-	KSymbolLigaturesOffSelector        KRequiredLigaturesOnSelector = 17
-	KSymbolLigaturesOnSelector         KRequiredLigaturesOnSelector = 16
+	KAbbrevSquaredLigaturesOffSelector KRequiredLigaturesOnSelectorConstants = 15
+	KAbbrevSquaredLigaturesOnSelector  KRequiredLigaturesOnSelectorConstants = 14
+	KCommonLigaturesOffSelector        KRequiredLigaturesOnSelectorConstants = 3
+	KCommonLigaturesOnSelector         KRequiredLigaturesOnSelectorConstants = 2
+	KContextualLigaturesOffSelector    KRequiredLigaturesOnSelectorConstants = 19
+	KContextualLigaturesOnSelector     KRequiredLigaturesOnSelectorConstants = 18
+	KDiphthongLigaturesOffSelector     KRequiredLigaturesOnSelectorConstants = 11
+	KDiphthongLigaturesOnSelector      KRequiredLigaturesOnSelectorConstants = 10
+	KHistoricalLigaturesOffSelector    KRequiredLigaturesOnSelectorConstants = 21
+	KHistoricalLigaturesOnSelector     KRequiredLigaturesOnSelectorConstants = 20
+	KLogosOffSelector                  KRequiredLigaturesOnSelectorConstants = 7
+	KLogosOnSelector                   KRequiredLigaturesOnSelectorConstants = 6
+	KRareLigaturesOffSelector          KRequiredLigaturesOnSelectorConstants = 5
+	KRareLigaturesOnSelector           KRequiredLigaturesOnSelectorConstants = 4
+	KRebusPicturesOffSelector          KRequiredLigaturesOnSelectorConstants = 9
+	KRebusPicturesOnSelector           KRequiredLigaturesOnSelectorConstants = 8
+	KRequiredLigaturesOffSelector      KRequiredLigaturesOnSelectorConstants = 1
+	KRequiredLigaturesOnSelector       KRequiredLigaturesOnSelectorConstants = 0
+	KSquaredLigaturesOffSelector       KRequiredLigaturesOnSelectorConstants = 13
+	KSquaredLigaturesOnSelector        KRequiredLigaturesOnSelectorConstants = 12
+	KSymbolLigaturesOffSelector        KRequiredLigaturesOnSelectorConstants = 17
+	KSymbolLigaturesOnSelector         KRequiredLigaturesOnSelectorConstants = 16
 )
 
-func (e KRequiredLigaturesOnSelector) String() string {
+func (e KRequiredLigaturesOnSelectorConstants) String() string {
 	switch e {
 	case KAbbrevSquaredLigaturesOffSelector:
 		return "KAbbrevSquaredLigaturesOffSelector"
@@ -3891,8 +3891,8 @@ func (e KRequiredLigaturesOnSelector) String() string {
 		return "KRebusPicturesOnSelector"
 	case KRequiredLigaturesOffSelector:
 		return "KRequiredLigaturesOffSelector"
-	case KRequiredLigaturesOnSelectorValue:
-		return "KRequiredLigaturesOnSelectorValue"
+	case KRequiredLigaturesOnSelector:
+		return "KRequiredLigaturesOnSelector"
 	case KSquaredLigaturesOffSelector:
 		return "KSquaredLigaturesOffSelector"
 	case KSquaredLigaturesOnSelector:
@@ -3902,7 +3902,7 @@ func (e KRequiredLigaturesOnSelector) String() string {
 	case KSymbolLigaturesOnSelector:
 		return "KSymbolLigaturesOnSelector"
 	default:
-		return fmt.Sprintf("KRequiredLigaturesOnSelector(%d)", e)
+		return fmt.Sprintf("KRequiredLigaturesOnSelectorConstants(%d)", e)
 	}
 }
 
@@ -3979,24 +3979,24 @@ const KSTKCrossStreamReset uint32 = 0x2000
 
 const KSTXHasLigAction uint32 = 0x2000
 
-type KShowDiacriticsSelector uint32
+type KShowDiacriticsSelectorConstants uint32
 
 const (
-	KDecomposeDiacriticsSelector KShowDiacriticsSelector = 2
-	KHideDiacriticsSelector      KShowDiacriticsSelector = 1
-	KShowDiacriticsSelectorValue KShowDiacriticsSelector = 0
+	KDecomposeDiacriticsSelector KShowDiacriticsSelectorConstants = 2
+	KHideDiacriticsSelector      KShowDiacriticsSelectorConstants = 1
+	KShowDiacriticsSelector      KShowDiacriticsSelectorConstants = 0
 )
 
-func (e KShowDiacriticsSelector) String() string {
+func (e KShowDiacriticsSelectorConstants) String() string {
 	switch e {
 	case KDecomposeDiacriticsSelector:
 		return "KDecomposeDiacriticsSelector"
 	case KHideDiacriticsSelector:
 		return "KHideDiacriticsSelector"
-	case KShowDiacriticsSelectorValue:
-		return "KShowDiacriticsSelectorValue"
+	case KShowDiacriticsSelector:
+		return "KShowDiacriticsSelector"
 	default:
-		return fmt.Sprintf("KShowDiacriticsSelector(%d)", e)
+		return fmt.Sprintf("KShowDiacriticsSelectorConstants(%d)", e)
 	}
 }
 
@@ -4039,27 +4039,27 @@ func (e KTRAK) String() string {
 	}
 }
 
-type KTraditionalCharactersSelector uint32
+type KTraditionalCharactersSelectorConstants uint32
 
 const (
-	KExpertCharactersSelector           KTraditionalCharactersSelector = 10
-	KHojoCharactersSelector             KTraditionalCharactersSelector = 12
-	KJIS1978CharactersSelector          KTraditionalCharactersSelector = 2
-	KJIS1983CharactersSelector          KTraditionalCharactersSelector = 3
-	KJIS1990CharactersSelector          KTraditionalCharactersSelector = 4
-	KJIS2004CharactersSelector          KTraditionalCharactersSelector = 11
-	KNLCCharactersSelector              KTraditionalCharactersSelector = 13
-	KSimplifiedCharactersSelector       KTraditionalCharactersSelector = 1
-	KTraditionalAltFiveSelector         KTraditionalCharactersSelector = 9
-	KTraditionalAltFourSelector         KTraditionalCharactersSelector = 8
-	KTraditionalAltOneSelector          KTraditionalCharactersSelector = 5
-	KTraditionalAltThreeSelector        KTraditionalCharactersSelector = 7
-	KTraditionalAltTwoSelector          KTraditionalCharactersSelector = 6
-	KTraditionalCharactersSelectorValue KTraditionalCharactersSelector = 0
-	KTraditionalNamesCharactersSelector KTraditionalCharactersSelector = 14
+	KExpertCharactersSelector           KTraditionalCharactersSelectorConstants = 10
+	KHojoCharactersSelector             KTraditionalCharactersSelectorConstants = 12
+	KJIS1978CharactersSelector          KTraditionalCharactersSelectorConstants = 2
+	KJIS1983CharactersSelector          KTraditionalCharactersSelectorConstants = 3
+	KJIS1990CharactersSelector          KTraditionalCharactersSelectorConstants = 4
+	KJIS2004CharactersSelector          KTraditionalCharactersSelectorConstants = 11
+	KNLCCharactersSelector              KTraditionalCharactersSelectorConstants = 13
+	KSimplifiedCharactersSelector       KTraditionalCharactersSelectorConstants = 1
+	KTraditionalAltFiveSelector         KTraditionalCharactersSelectorConstants = 9
+	KTraditionalAltFourSelector         KTraditionalCharactersSelectorConstants = 8
+	KTraditionalAltOneSelector          KTraditionalCharactersSelectorConstants = 5
+	KTraditionalAltThreeSelector        KTraditionalCharactersSelectorConstants = 7
+	KTraditionalAltTwoSelector          KTraditionalCharactersSelectorConstants = 6
+	KTraditionalCharactersSelector      KTraditionalCharactersSelectorConstants = 0
+	KTraditionalNamesCharactersSelector KTraditionalCharactersSelectorConstants = 14
 )
 
-func (e KTraditionalCharactersSelector) String() string {
+func (e KTraditionalCharactersSelectorConstants) String() string {
 	switch e {
 	case KExpertCharactersSelector:
 		return "KExpertCharactersSelector"
@@ -4087,48 +4087,48 @@ func (e KTraditionalCharactersSelector) String() string {
 		return "KTraditionalAltThreeSelector"
 	case KTraditionalAltTwoSelector:
 		return "KTraditionalAltTwoSelector"
-	case KTraditionalCharactersSelectorValue:
-		return "KTraditionalCharactersSelectorValue"
+	case KTraditionalCharactersSelector:
+		return "KTraditionalCharactersSelector"
 	case KTraditionalNamesCharactersSelector:
 		return "KTraditionalNamesCharactersSelector"
 	default:
-		return fmt.Sprintf("KTraditionalCharactersSelector(%d)", e)
+		return fmt.Sprintf("KTraditionalCharactersSelectorConstants(%d)", e)
 	}
 }
 
-type KUnconnectedSelector uint32
+type KUnconnectedSelectorConstants uint32
 
 const (
-	KCursiveSelector            KUnconnectedSelector = 2
-	KPartiallyConnectedSelector KUnconnectedSelector = 1
-	KUnconnectedSelectorValue   KUnconnectedSelector = 0
+	KCursiveSelector            KUnconnectedSelectorConstants = 2
+	KPartiallyConnectedSelector KUnconnectedSelectorConstants = 1
+	KUnconnectedSelector        KUnconnectedSelectorConstants = 0
 )
 
-func (e KUnconnectedSelector) String() string {
+func (e KUnconnectedSelectorConstants) String() string {
 	switch e {
 	case KCursiveSelector:
 		return "KCursiveSelector"
 	case KPartiallyConnectedSelector:
 		return "KPartiallyConnectedSelector"
-	case KUnconnectedSelectorValue:
-		return "KUnconnectedSelectorValue"
+	case KUnconnectedSelector:
+		return "KUnconnectedSelector"
 	default:
-		return fmt.Sprintf("KUnconnectedSelector(%d)", e)
+		return fmt.Sprintf("KUnconnectedSelectorConstants(%d)", e)
 	}
 }
 
-type KUpperAndLowerCaseSelector uint32
+type KUpperAndLowerCaseSelectorConstants uint32
 
 const (
-	KAllCapsSelector                 KUpperAndLowerCaseSelector = 1
-	KAllLowerCaseSelector            KUpperAndLowerCaseSelector = 2
-	KInitialCapsAndSmallCapsSelector KUpperAndLowerCaseSelector = 5
-	KInitialCapsSelector             KUpperAndLowerCaseSelector = 4
-	KSmallCapsSelector               KUpperAndLowerCaseSelector = 3
-	KUpperAndLowerCaseSelectorValue  KUpperAndLowerCaseSelector = 0
+	KAllCapsSelector                 KUpperAndLowerCaseSelectorConstants = 1
+	KAllLowerCaseSelector            KUpperAndLowerCaseSelectorConstants = 2
+	KInitialCapsAndSmallCapsSelector KUpperAndLowerCaseSelectorConstants = 5
+	KInitialCapsSelector             KUpperAndLowerCaseSelectorConstants = 4
+	KSmallCapsSelector               KUpperAndLowerCaseSelectorConstants = 3
+	KUpperAndLowerCaseSelector       KUpperAndLowerCaseSelectorConstants = 0
 )
 
-func (e KUpperAndLowerCaseSelector) String() string {
+func (e KUpperAndLowerCaseSelectorConstants) String() string {
 	switch e {
 	case KAllCapsSelector:
 		return "KAllCapsSelector"
@@ -4140,29 +4140,29 @@ func (e KUpperAndLowerCaseSelector) String() string {
 		return "KInitialCapsSelector"
 	case KSmallCapsSelector:
 		return "KSmallCapsSelector"
-	case KUpperAndLowerCaseSelectorValue:
-		return "KUpperAndLowerCaseSelectorValue"
+	case KUpperAndLowerCaseSelector:
+		return "KUpperAndLowerCaseSelector"
 	default:
-		return fmt.Sprintf("KUpperAndLowerCaseSelector(%d)", e)
+		return fmt.Sprintf("KUpperAndLowerCaseSelectorConstants(%d)", e)
 	}
 }
 
-type KWordInitialSwashesOnSelector uint32
+type KWordInitialSwashesOnSelectorConstants uint32
 
 const (
-	KLineFinalSwashesOffSelector       KWordInitialSwashesOnSelector = 7
-	KLineFinalSwashesOnSelector        KWordInitialSwashesOnSelector = 6
-	KLineInitialSwashesOffSelector     KWordInitialSwashesOnSelector = 5
-	KLineInitialSwashesOnSelector      KWordInitialSwashesOnSelector = 4
-	KNonFinalSwashesOffSelector        KWordInitialSwashesOnSelector = 9
-	KNonFinalSwashesOnSelector         KWordInitialSwashesOnSelector = 8
-	KWordFinalSwashesOffSelector       KWordInitialSwashesOnSelector = 3
-	KWordFinalSwashesOnSelector        KWordInitialSwashesOnSelector = 2
-	KWordInitialSwashesOffSelector     KWordInitialSwashesOnSelector = 1
-	KWordInitialSwashesOnSelectorValue KWordInitialSwashesOnSelector = 0
+	KLineFinalSwashesOffSelector   KWordInitialSwashesOnSelectorConstants = 7
+	KLineFinalSwashesOnSelector    KWordInitialSwashesOnSelectorConstants = 6
+	KLineInitialSwashesOffSelector KWordInitialSwashesOnSelectorConstants = 5
+	KLineInitialSwashesOnSelector  KWordInitialSwashesOnSelectorConstants = 4
+	KNonFinalSwashesOffSelector    KWordInitialSwashesOnSelectorConstants = 9
+	KNonFinalSwashesOnSelector     KWordInitialSwashesOnSelectorConstants = 8
+	KWordFinalSwashesOffSelector   KWordInitialSwashesOnSelectorConstants = 3
+	KWordFinalSwashesOnSelector    KWordInitialSwashesOnSelectorConstants = 2
+	KWordInitialSwashesOffSelector KWordInitialSwashesOnSelectorConstants = 1
+	KWordInitialSwashesOnSelector  KWordInitialSwashesOnSelectorConstants = 0
 )
 
-func (e KWordInitialSwashesOnSelector) String() string {
+func (e KWordInitialSwashesOnSelectorConstants) String() string {
 	switch e {
 	case KLineFinalSwashesOffSelector:
 		return "KLineFinalSwashesOffSelector"
@@ -4182,10 +4182,10 @@ func (e KWordInitialSwashesOnSelector) String() string {
 		return "KWordFinalSwashesOnSelector"
 	case KWordInitialSwashesOffSelector:
 		return "KWordInitialSwashesOffSelector"
-	case KWordInitialSwashesOnSelectorValue:
-		return "KWordInitialSwashesOnSelectorValue"
+	case KWordInitialSwashesOnSelector:
+		return "KWordInitialSwashesOnSelector"
 	default:
-		return fmt.Sprintf("KWordInitialSwashesOnSelector(%d)", e)
+		return fmt.Sprintf("KWordInitialSwashesOnSelectorConstants(%d)", e)
 	}
 }
 

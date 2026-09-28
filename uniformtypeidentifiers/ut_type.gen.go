@@ -167,14 +167,28 @@ func NewUTType() UTType {
 	return rv
 }
 
+// Deprecated: Use [NewUTType] instead.
+//
+//go:fix inline
+func NewType() UTType {
+	return NewUTType()
+}
+
 // Creates a type your app owns based on an identifier.
 //
 // identifier: The identifier of your type.
 //
 // See: https://developer.apple.com/documentation/UniformTypeIdentifiers/UTTypeReference/init(exportedAs:)
-func NewTypeExportedTypeWithIdentifier(identifier string) UTType {
+func NewUTTypeExportedTypeWithIdentifier(identifier string) UTType {
 	rv := objc.Send[objc.ID](objc.ID(getUTTypeClass().class), objc.Sel("exportedTypeWithIdentifier:"), objc.String(identifier))
 	return UTTypeFromID(rv)
+}
+
+// Deprecated: Use [NewUTTypeExportedTypeWithIdentifier] instead.
+//
+//go:fix inline
+func NewTypeExportedTypeWithIdentifier(identifier string) UTType {
+	return NewUTTypeExportedTypeWithIdentifier(identifier)
 }
 
 // Creates a type your app owns based on an identifier and a supertype that it
@@ -185,9 +199,16 @@ func NewTypeExportedTypeWithIdentifier(identifier string) UTType {
 // parentType: A type to extend for your own type.
 //
 // See: https://developer.apple.com/documentation/UniformTypeIdentifiers/UTTypeReference/init(exportedAs:conformingTo:)
-func NewTypeExportedTypeWithIdentifierConformingToType(identifier string, parentType IUTType) UTType {
+func NewUTTypeExportedTypeWithIdentifierConformingToType(identifier string, parentType IUTType) UTType {
 	rv := objc.Send[objc.ID](objc.ID(getUTTypeClass().class), objc.Sel("exportedTypeWithIdentifier:conformingToType:"), objc.String(identifier), parentType)
 	return UTTypeFromID(rv)
+}
+
+// Deprecated: Use [NewUTTypeExportedTypeWithIdentifierConformingToType] instead.
+//
+//go:fix inline
+func NewTypeExportedTypeWithIdentifierConformingToType(identifier string, parentType IUTType) UTType {
+	return NewUTTypeExportedTypeWithIdentifierConformingToType(identifier, parentType)
 }
 
 // Creates a type your app uses, but doesn’t own, based on an identifier.
@@ -195,9 +216,16 @@ func NewTypeExportedTypeWithIdentifierConformingToType(identifier string, parent
 // identifier: The identifier of your type.
 //
 // See: https://developer.apple.com/documentation/UniformTypeIdentifiers/UTTypeReference/init(importedAs:)
-func NewTypeImportedTypeWithIdentifier(identifier string) UTType {
+func NewUTTypeImportedTypeWithIdentifier(identifier string) UTType {
 	rv := objc.Send[objc.ID](objc.ID(getUTTypeClass().class), objc.Sel("importedTypeWithIdentifier:"), objc.String(identifier))
 	return UTTypeFromID(rv)
+}
+
+// Deprecated: Use [NewUTTypeImportedTypeWithIdentifier] instead.
+//
+//go:fix inline
+func NewTypeImportedTypeWithIdentifier(identifier string) UTType {
+	return NewUTTypeImportedTypeWithIdentifier(identifier)
 }
 
 // Creates a type your app uses, but doesn’t own, based on an identifier and
@@ -208,9 +236,16 @@ func NewTypeImportedTypeWithIdentifier(identifier string) UTType {
 // parentType: A type to extend with this type.
 //
 // See: https://developer.apple.com/documentation/UniformTypeIdentifiers/UTTypeReference/init(importedAs:conformingTo:)
-func NewTypeImportedTypeWithIdentifierConformingToType(identifier string, parentType IUTType) UTType {
+func NewUTTypeImportedTypeWithIdentifierConformingToType(identifier string, parentType IUTType) UTType {
 	rv := objc.Send[objc.ID](objc.ID(getUTTypeClass().class), objc.Sel("importedTypeWithIdentifier:conformingToType:"), objc.String(identifier), parentType)
 	return UTTypeFromID(rv)
+}
+
+// Deprecated: Use [NewUTTypeImportedTypeWithIdentifierConformingToType] instead.
+//
+//go:fix inline
+func NewTypeImportedTypeWithIdentifierConformingToType(identifier string, parentType IUTType) UTType {
+	return NewUTTypeImportedTypeWithIdentifierConformingToType(identifier, parentType)
 }
 
 // Creates a type that represents the specified filename extension.
@@ -227,9 +262,16 @@ func NewTypeImportedTypeWithIdentifierConformingToType(identifier string, parent
 //
 // [isDeclared]: https://developer.apple.com/documentation/UniformTypeIdentifiers/UTType-swift.struct/isDeclared
 // [isPublic]: https://developer.apple.com/documentation/UniformTypeIdentifiers/UTType-swift.struct/isPublic
-func NewTypeWithFilenameExtension(filenameExtension string) UTType {
+func NewUTTypeWithFilenameExtension(filenameExtension string) UTType {
 	rv := objc.Send[objc.ID](objc.ID(getUTTypeClass().class), objc.Sel("typeWithFilenameExtension:"), objc.String(filenameExtension))
 	return UTTypeFromID(rv)
+}
+
+// Deprecated: Use [NewUTTypeWithFilenameExtension] instead.
+//
+//go:fix inline
+func NewTypeWithFilenameExtension(filenameExtension string) UTType {
+	return NewUTTypeWithFilenameExtension(filenameExtension)
 }
 
 // Creates a type that represents the specified filename extension and
@@ -251,9 +293,16 @@ func NewTypeWithFilenameExtension(filenameExtension string) UTType {
 // [package]: https://developer.apple.com/documentation/UniformTypeIdentifiers/UTType-swift.struct/package
 // [isDeclared]: https://developer.apple.com/documentation/UniformTypeIdentifiers/UTType-swift.struct/isDeclared
 // [isPublic]: https://developer.apple.com/documentation/UniformTypeIdentifiers/UTType-swift.struct/isPublic
-func NewTypeWithFilenameExtensionConformingToType(filenameExtension string, supertype IUTType) UTType {
+func NewUTTypeWithFilenameExtensionConformingToType(filenameExtension string, supertype IUTType) UTType {
 	rv := objc.Send[objc.ID](objc.ID(getUTTypeClass().class), objc.Sel("typeWithFilenameExtension:conformingToType:"), objc.String(filenameExtension), supertype)
 	return UTTypeFromID(rv)
+}
+
+// Deprecated: Use [NewUTTypeWithFilenameExtensionConformingToType] instead.
+//
+//go:fix inline
+func NewTypeWithFilenameExtensionConformingToType(filenameExtension string, supertype IUTType) UTType {
+	return NewUTTypeWithFilenameExtensionConformingToType(filenameExtension, supertype)
 }
 
 // Creates a type based on an identifier.
@@ -266,9 +315,16 @@ func NewTypeWithFilenameExtensionConformingToType(filenameExtension string, supe
 // identifier.
 //
 // See: https://developer.apple.com/documentation/UniformTypeIdentifiers/UTTypeReference/init(_:)
-func NewTypeWithIdentifier(identifier string) UTType {
+func NewUTTypeWithIdentifier(identifier string) UTType {
 	rv := objc.Send[objc.ID](objc.ID(getUTTypeClass().class), objc.Sel("typeWithIdentifier:"), objc.String(identifier))
 	return UTTypeFromID(rv)
+}
+
+// Deprecated: Use [NewUTTypeWithIdentifier] instead.
+//
+//go:fix inline
+func NewTypeWithIdentifier(identifier string) UTType {
+	return NewUTTypeWithIdentifier(identifier)
 }
 
 // Creates a type based on a MIME type.
@@ -280,9 +336,16 @@ func NewTypeWithIdentifier(identifier string) UTType {
 // This initializer returns `nil` if the system doesn’t know the MIME type.
 //
 // See: https://developer.apple.com/documentation/UniformTypeIdentifiers/UTTypeReference/init(mimeType:)
-func NewTypeWithMIMEType(mimeType string) UTType {
+func NewUTTypeWithMIMEType(mimeType string) UTType {
 	rv := objc.Send[objc.ID](objc.ID(getUTTypeClass().class), objc.Sel("typeWithMIMEType:"), objc.String(mimeType))
 	return UTTypeFromID(rv)
+}
+
+// Deprecated: Use [NewUTTypeWithMIMEType] instead.
+//
+//go:fix inline
+func NewTypeWithMIMEType(mimeType string) UTType {
+	return NewUTTypeWithMIMEType(mimeType)
 }
 
 // Creates a type based on a MIME type and a supertype that it conforms to.
@@ -300,9 +363,16 @@ func NewTypeWithMIMEType(mimeType string) UTType {
 //
 // [UTTypeData]: https://developer.apple.com/documentation/UniformTypeIdentifiers/UTTypeData
 // [UTType]: https://developer.apple.com/documentation/UniformTypeIdentifiers/UTType-swift.struct
-func NewTypeWithMIMETypeConformingToType(mimeType string, supertype IUTType) UTType {
+func NewUTTypeWithMIMETypeConformingToType(mimeType string, supertype IUTType) UTType {
 	rv := objc.Send[objc.ID](objc.ID(getUTTypeClass().class), objc.Sel("typeWithMIMEType:conformingToType:"), objc.String(mimeType), supertype)
 	return UTTypeFromID(rv)
+}
+
+// Deprecated: Use [NewUTTypeWithMIMETypeConformingToType] instead.
+//
+//go:fix inline
+func NewTypeWithMIMETypeConformingToType(mimeType string, supertype IUTType) UTType {
+	return NewUTTypeWithMIMETypeConformingToType(mimeType, supertype)
 }
 
 // Creates a type that represents the specified tag and tag class and which
@@ -326,9 +396,16 @@ func NewTypeWithMIMETypeConformingToType(mimeType string, supertype IUTType) UTT
 // [data]: https://developer.apple.com/documentation/UniformTypeIdentifiers/UTType-swift.struct/data
 // [isDeclared]: https://developer.apple.com/documentation/UniformTypeIdentifiers/UTType-swift.struct/isDeclared
 // [isPublic]: https://developer.apple.com/documentation/UniformTypeIdentifiers/UTType-swift.struct/isPublic
-func NewTypeWithTagTagClassConformingToType(tag string, tagClass string, supertype IUTType) UTType {
+func NewUTTypeWithTagTagClassConformingToType(tag string, tagClass string, supertype IUTType) UTType {
 	rv := objc.Send[objc.ID](objc.ID(getUTTypeClass().class), objc.Sel("typeWithTag:tagClass:conformingToType:"), objc.String(tag), objc.String(tagClass), supertype)
 	return UTTypeFromID(rv)
+}
+
+// Deprecated: Use [NewUTTypeWithTagTagClassConformingToType] instead.
+//
+//go:fix inline
+func NewTypeWithTagTagClassConformingToType(tag string, tagClass string, supertype IUTType) UTType {
+	return NewUTTypeWithTagTagClassConformingToType(tag, tagClass, supertype)
 }
 
 // Returns a Boolean value that indicates whether a type conforms to the type.

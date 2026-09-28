@@ -214,25 +214,25 @@ func (e IOSurfaceSubsampling) String() string {
 	}
 }
 
-type KIOSurfaceDefaultCache uint32
+type KIOSurfaceDefaultCacheConstants uint32
 
 const (
-	KIOSurfaceCopybackCache      KIOSurfaceDefaultCache = 3
-	KIOSurfaceCopybackInnerCache KIOSurfaceDefaultCache = 5
-	KIOSurfaceDefaultCacheValue  KIOSurfaceDefaultCache = 0
-	KIOSurfaceInhibitCache       KIOSurfaceDefaultCache = 1
-	KIOSurfaceWriteCombineCache  KIOSurfaceDefaultCache = 4
-	KIOSurfaceWriteThruCache     KIOSurfaceDefaultCache = 2
+	KIOSurfaceCopybackCache      KIOSurfaceDefaultCacheConstants = 3
+	KIOSurfaceCopybackInnerCache KIOSurfaceDefaultCacheConstants = 5
+	KIOSurfaceDefaultCache       KIOSurfaceDefaultCacheConstants = 0
+	KIOSurfaceInhibitCache       KIOSurfaceDefaultCacheConstants = 1
+	KIOSurfaceWriteCombineCache  KIOSurfaceDefaultCacheConstants = 4
+	KIOSurfaceWriteThruCache     KIOSurfaceDefaultCacheConstants = 2
 )
 
-func (e KIOSurfaceDefaultCache) String() string {
+func (e KIOSurfaceDefaultCacheConstants) String() string {
 	switch e {
 	case KIOSurfaceCopybackCache:
 		return "KIOSurfaceCopybackCache"
 	case KIOSurfaceCopybackInnerCache:
 		return "KIOSurfaceCopybackInnerCache"
-	case KIOSurfaceDefaultCacheValue:
-		return "KIOSurfaceDefaultCacheValue"
+	case KIOSurfaceDefaultCache:
+		return "KIOSurfaceDefaultCache"
 	case KIOSurfaceInhibitCache:
 		return "KIOSurfaceInhibitCache"
 	case KIOSurfaceWriteCombineCache:
@@ -240,7 +240,7 @@ func (e KIOSurfaceDefaultCache) String() string {
 	case KIOSurfaceWriteThruCache:
 		return "KIOSurfaceWriteThruCache"
 	default:
-		return fmt.Sprintf("KIOSurfaceDefaultCache(%d)", e)
+		return fmt.Sprintf("KIOSurfaceDefaultCacheConstants(%d)", e)
 	}
 }
 

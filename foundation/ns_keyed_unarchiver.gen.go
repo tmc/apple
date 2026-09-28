@@ -82,9 +82,14 @@ func (nc NSKeyedUnarchiverClass) Alloc() NSKeyedUnarchiver {
 //
 //   - [NSKeyedUnarchiver.InitForReadingFromDataError]: Initializes an archiver to decode data from the specified location.
 //
+// # Unarchiving Data
+//
+//   - [NSKeyedUnarchiver.SetRequiresSecureCoding]: Indicates whether the receiver requires all unarchived classes to conform to [NSSecureCoding](<https://developer.apple.com/documentation/Foundation/NSSecureCoding>).
+//
 // # Decoding Data
 //
 //   - [NSKeyedUnarchiver.FinishDecoding]: Tells the receiver that you are finished decoding objects.
+//   - [NSKeyedUnarchiver.SetDecodingFailurePolicy]: The action to take when this unarchiver fails to decode an entry.
 //
 // # Managing the Delegate
 //
@@ -115,9 +120,14 @@ func NSKeyedUnarchiverFromID(id objc.ID) NSKeyedUnarchiver {
 //
 //   - [INSKeyedUnarchiver.InitForReadingFromDataError]: Initializes an archiver to decode data from the specified location.
 //
+// # Unarchiving Data
+//
+//   - [INSKeyedUnarchiver.SetRequiresSecureCoding]: Indicates whether the receiver requires all unarchived classes to conform to [NSSecureCoding](<https://developer.apple.com/documentation/Foundation/NSSecureCoding>).
+//
 // # Decoding Data
 //
 //   - [INSKeyedUnarchiver.FinishDecoding]: Tells the receiver that you are finished decoding objects.
+//   - [INSKeyedUnarchiver.SetDecodingFailurePolicy]: The action to take when this unarchiver fails to decode an entry.
 //
 // # Managing the Delegate
 //
@@ -133,10 +143,17 @@ type INSKeyedUnarchiver interface {
 	// Initializes an archiver to decode data from the specified location.
 	InitForReadingFromDataError(data INSData) (NSKeyedUnarchiver, error)
 
+	// Topic: Unarchiving Data
+
+	// Indicates whether the receiver requires all unarchived classes to conform to [NSSecureCoding](<https://developer.apple.com/documentation/Foundation/NSSecureCoding>).
+	SetRequiresSecureCoding(value bool)
+
 	// Topic: Decoding Data
 
 	// Tells the receiver that you are finished decoding objects.
 	FinishDecoding()
+	// The action to take when this unarchiver fails to decode an entry.
+	SetDecodingFailurePolicy(value NSDecodingFailurePolicy)
 
 	// Topic: Managing the Delegate
 
@@ -164,6 +181,13 @@ func NewNSKeyedUnarchiver() NSKeyedUnarchiver {
 	return rv
 }
 
+// Deprecated: Use [NewNSKeyedUnarchiver] instead.
+//
+//go:fix inline
+func NewKeyedUnarchiver() NSKeyedUnarchiver {
+	return NewNSKeyedUnarchiver()
+}
+
 // Initializes an archiver to decode data from the specified location.
 //
 // data: An archive previously encoded by [NSKeyedArchiver].
@@ -179,7 +203,7 @@ func NewNSKeyedUnarchiver() NSKeyedUnarchiver {
 // This method throws an error if `data` isn’t a valid keyed archive.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSKeyedUnarchiver/init(forReadingFrom:)
-func NewKeyedUnarchiverForReadingFromDataError(data INSData) (NSKeyedUnarchiver, error) {
+func NewNSKeyedUnarchiverForReadingFromDataError(data INSData) (NSKeyedUnarchiver, error) {
 	var errorPtr objc.ID
 	instance := getNSKeyedUnarchiverClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initForReadingFromData:error:"), data, unsafe.Pointer(&errorPtr))
@@ -191,6 +215,42 @@ func NewKeyedUnarchiverForReadingFromDataError(data INSData) (NSKeyedUnarchiver,
 		return NSKeyedUnarchiver{}, objc.ErrInitFailed
 	}
 	return NSKeyedUnarchiverFromID(rv), nil
+}
+
+// Deprecated: Use [NewNSKeyedUnarchiverForReadingFromDataError] instead.
+//
+//go:fix inline
+func NewKeyedUnarchiverForReadingFromDataError(data INSData) (NSKeyedUnarchiver, error) {
+	return NewNSKeyedUnarchiverForReadingFromDataError(data)
+}
+
+// Initializes an archiver to decode data from the specified location.
+//
+// data: An archive previously encoded by [NSKeyedArchiver].
+//
+// # Return Value
+//
+// An [NSKeyedUnarchiver] object initialized for for decoding `data`.
+//
+// # Discussion
+//
+// When you finish decoding data, you should invoke
+// [NSKeyedUnarchiver.FinishDecoding].
+//
+// This method throws an exception if `data` is not a valid archive.
+//
+// See: https://developer.apple.com/documentation/Foundation/NSKeyedUnarchiver/init(forReadingWith:)
+func NewNSKeyedUnarchiverForReadingWithData(data INSData) NSKeyedUnarchiver {
+	instance := getNSKeyedUnarchiverClass().Alloc()
+	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initForReadingWithData:"), data)
+	return NSKeyedUnarchiverFromID(rv)
+}
+
+// Deprecated: Use [NewNSKeyedUnarchiverForReadingWithData] instead.
+//
+//go:fix inline
+func NewKeyedUnarchiverForReadingWithData(data INSData) NSKeyedUnarchiver {
+	return NewNSKeyedUnarchiverForReadingWithData(data)
 }
 
 // Initializes an archiver to decode data from the specified location.
@@ -273,7 +333,7 @@ func (_NSKeyedUnarchiverClass NSKeyedUnarchiverClass) UnarchivedObjectOfClassesF
 // translation is found first in an instance’s separate translation map.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSKeyedUnarchiver/setClass(_:forClassName:)-swift.type.method
-func (_NSKeyedUnarchiverClass NSKeyedUnarchiverClass) SetClassForClassName(cls objectivec.Class, codedName string) {
+func (_NSKeyedUnarchiverClass NSKeyedUnarchiverClass) SetClassForClassName(cls objc.Class, codedName string) {
 	objc.Send[objc.ID](objc.ID(_NSKeyedUnarchiverClass.class), objc.Sel("setClass:forClassName:"), cls, objc.String(codedName))
 }
 
@@ -289,9 +349,9 @@ func (_NSKeyedUnarchiverClass NSKeyedUnarchiverClass) SetClassForClassName(cls o
 // not have a translation mapping for `codedName`.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSKeyedUnarchiver/class(forClassName:)-swift.type.method
-func (_NSKeyedUnarchiverClass NSKeyedUnarchiverClass) ClassForClassNameWithCodedName(codedName string) objectivec.Class {
-	rv := objc.Send[objectivec.Class](objc.ID(_NSKeyedUnarchiverClass.class), objc.Sel("classForClassName:"), objc.String(codedName))
-	return objectivec.Class(rv)
+func (_NSKeyedUnarchiverClass NSKeyedUnarchiverClass) ClassForClassNameWithCodedName(codedName string) objc.Class {
+	rv := objc.Send[objc.Class](objc.ID(_NSKeyedUnarchiverClass.class), objc.Sel("classForClassName:"), objc.String(codedName))
+	return rv
 }
 
 // Decodes the \c NSArray root object from \c data which should be an \c
@@ -308,7 +368,7 @@ func (_NSKeyedUnarchiverClass NSKeyedUnarchiverClass) ClassForClassNameWithCoded
 // sets the \c error out parameter.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSKeyedUnarchiver/unarchivedArrayOfObjectsOfClass:fromData:error:
-func (_NSKeyedUnarchiverClass NSKeyedUnarchiverClass) UnarchivedArrayOfObjectsOfClassFromDataError(cls objectivec.Class, data INSData) (INSArray, error) {
+func (_NSKeyedUnarchiverClass NSKeyedUnarchiverClass) UnarchivedArrayOfObjectsOfClassFromDataError(cls objc.Class, data INSData) (INSArray, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](objc.ID(_NSKeyedUnarchiverClass.class), objc.Sel("unarchivedArrayOfObjectsOfClass:fromData:error:"), cls, data, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
@@ -359,7 +419,7 @@ func (_NSKeyedUnarchiverClass NSKeyedUnarchiverClass) UnarchivedArrayOfObjectsOf
 // sets the \c error out parameter.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSKeyedUnarchiver/unarchivedDictionaryWithKeysOfClass:objectsOfClass:fromData:error:
-func (_NSKeyedUnarchiverClass NSKeyedUnarchiverClass) UnarchivedDictionaryWithKeysOfClassObjectsOfClassFromDataError(keyCls objectivec.Class, valueCls objectivec.Class, data INSData) (INSDictionary, error) {
+func (_NSKeyedUnarchiverClass NSKeyedUnarchiverClass) UnarchivedDictionaryWithKeysOfClassObjectsOfClassFromDataError(keyCls objc.Class, valueCls objc.Class, data INSData) (INSDictionary, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](objc.ID(_NSKeyedUnarchiverClass.class), objc.Sel("unarchivedDictionaryWithKeysOfClass:objectsOfClass:fromData:error:"), keyCls, valueCls, data, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
@@ -415,7 +475,7 @@ func (_NSKeyedUnarchiverClass NSKeyedUnarchiverClass) UnarchivedDictionaryWithKe
 // This method produces an error if `data` does not contain valid keyed data.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSKeyedUnarchiver/unarchivedObjectOfClass:fromData:error:
-func (_NSKeyedUnarchiverClass NSKeyedUnarchiverClass) UnarchivedObjectOfClassFromDataError(cls objectivec.Class, data INSData) (objectivec.IObject, error) {
+func (_NSKeyedUnarchiverClass NSKeyedUnarchiverClass) UnarchivedObjectOfClassFromDataError(cls objc.Class, data INSData) (objectivec.IObject, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](objc.ID(_NSKeyedUnarchiverClass.class), objc.Sel("unarchivedObjectOfClass:fromData:error:"), cls, data, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
@@ -424,6 +484,20 @@ func (_NSKeyedUnarchiverClass NSKeyedUnarchiverClass) UnarchivedObjectOfClassFro
 	}
 	return objectivec.Object{ID: rv}, nil
 
+}
+
+// SetRequiresSecureCoding sets the requiresSecureCoding property. The superclass provides its getter.
+//
+// See: https://developer.apple.com/documentation/Foundation/NSKeyedUnarchiver/requiresSecureCoding
+func (k NSKeyedUnarchiver) SetRequiresSecureCoding(value bool) {
+	objc.Send[struct{}](k.ID, objc.Sel("setRequiresSecureCoding:"), value)
+}
+
+// SetDecodingFailurePolicy sets the decodingFailurePolicy property. The superclass provides its getter.
+//
+// See: https://developer.apple.com/documentation/Foundation/NSKeyedUnarchiver/decodingFailurePolicy
+func (k NSKeyedUnarchiver) SetDecodingFailurePolicy(value NSDecodingFailurePolicy) {
+	objc.Send[struct{}](k.ID, objc.Sel("setDecodingFailurePolicy:"), value)
 }
 
 // The receiver’s delegate.

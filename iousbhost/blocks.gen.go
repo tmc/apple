@@ -16,7 +16,7 @@ func NewIOUSBHostCompletionHandlerBlock(handler IOUSBHostCompletionHandler) (obj
 	if handler == nil {
 		return 0, func() {}
 	}
-	block := objc.NewBlock(func(b objc.Block, primitive int32, extra0 uint32) {
+	block := objc.NewBlock(func(b objc.Block, primitive int32, extra0 uint64) {
 		handler(primitive, extra0)
 	})
 	return objc.ID(block), func() { block.Release() }
@@ -80,6 +80,27 @@ func NewIOUSBHostIsochronousTransactionCompletionHandlerBlock(handler IOUSBHostI
 	return objc.ID(block), func() { block.Release() }
 }
 
+// Int32IOUSBHostIsochronousFrameHandler handles An IOUSBHostIsochronousCompletionHandler that runs when the request completes, or times out if the call returns successfully.
+//
+// Used by:
+//   - [IOUSBHostPipe.EnqueueIORequestWithDataFrameListFrameListCountFirstFrameNumberErrorCompletionHandler]
+type Int32IOUSBHostIsochronousFrameHandler = func(int32, *IOUSBHostIsochronousFrame)
+
+// NewInt32IOUSBHostIsochronousFrameBlock wraps a Go [Int32IOUSBHostIsochronousFrameHandler] as an Objective-C block.
+// The caller must defer the returned cleanup function.
+//
+// Used by:
+//   - [IOUSBHostPipe.EnqueueIORequestWithDataFrameListFrameListCountFirstFrameNumberErrorCompletionHandler]
+func NewInt32IOUSBHostIsochronousFrameBlock(handler Int32IOUSBHostIsochronousFrameHandler) (objc.ID, func()) {
+	if handler == nil {
+		return 0, func() {}
+	}
+	block := objc.NewBlock(func(b objc.Block, primitive int32, extra0 *IOUSBHostIsochronousFrame) {
+		handler(primitive, extra0)
+	})
+	return objc.ID(block), func() { block.Release() }
+}
+
 // Int32IOUSBHostIsochronousTransactionHandler handles completion with primitive and object results.
 //
 // Used by:
@@ -101,24 +122,24 @@ func NewInt32IOUSBHostIsochronousTransactionBlock(handler Int32IOUSBHostIsochron
 	return objc.ID(block), func() { block.Release() }
 }
 
-// Int32Uint32Handler handles An IOUSBHostCompletionHandler that runs when the request completes, or times out after the call returns successfully.
+// Int32Uint64Handler handles An IOUSBHostCompletionHandler that runs when the request completes, or times out after the call returns successfully.
 //
 // Used by:
 //   - [IOUSBHostPipe.EnqueueIORequestWithDataCompletionTimeoutErrorCompletionHandler]
 //   - [IOUSBHostStream.EnqueueIORequestWithDataErrorCompletionHandler]
-type Int32Uint32Handler = func(int32, uint32)
+type Int32Uint64Handler = func(int32, uint64)
 
-// NewInt32Uint32Block wraps a Go [Int32Uint32Handler] as an Objective-C block.
+// NewInt32Uint64Block wraps a Go [Int32Uint64Handler] as an Objective-C block.
 // The caller must defer the returned cleanup function.
 //
 // Used by:
 //   - [IOUSBHostPipe.EnqueueIORequestWithDataCompletionTimeoutErrorCompletionHandler]
 //   - [IOUSBHostStream.EnqueueIORequestWithDataErrorCompletionHandler]
-func NewInt32Uint32Block(handler Int32Uint32Handler) (objc.ID, func()) {
+func NewInt32Uint64Block(handler Int32Uint64Handler) (objc.ID, func()) {
 	if handler == nil {
 		return 0, func() {}
 	}
-	block := objc.NewBlock(func(b objc.Block, primitive int32, extra0 uint32) {
+	block := objc.NewBlock(func(b objc.Block, primitive int32, extra0 uint64) {
 		handler(primitive, extra0)
 	})
 	return objc.ID(block), func() { block.Release() }

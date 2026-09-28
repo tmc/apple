@@ -363,6 +363,13 @@ func NewNSAppleEventDescriptor() NSAppleEventDescriptor {
 	return rv
 }
 
+// Deprecated: Use [NewNSAppleEventDescriptor] instead.
+//
+//go:fix inline
+func NewAppleEventDescriptor() NSAppleEventDescriptor {
+	return NewNSAppleEventDescriptor()
+}
+
 // Initializes a newly allocated instance as an empty list descriptor.
 //
 // # Return Value
@@ -376,10 +383,17 @@ func NewNSAppleEventDescriptor() NSAppleEventDescriptor {
 // one-based.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSAppleEventDescriptor/init(listDescriptor:)
-func NewAppleEventDescriptorListDescriptor() NSAppleEventDescriptor {
+func NewNSAppleEventDescriptorListDescriptor() NSAppleEventDescriptor {
 	instance := getNSAppleEventDescriptorClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initListDescriptor"))
 	return NSAppleEventDescriptorFromID(rv)
+}
+
+// Deprecated: Use [NewNSAppleEventDescriptorListDescriptor] instead.
+//
+//go:fix inline
+func NewAppleEventDescriptorListDescriptor() NSAppleEventDescriptor {
+	return NewNSAppleEventDescriptorListDescriptor()
 }
 
 // Initializes a newly allocated instance as a descriptor that is an Apple
@@ -399,10 +413,17 @@ func NewAppleEventDescriptorListDescriptor() NSAppleEventDescriptor {
 // [NSAppleEventDescriptor.SetParamDescriptorForKeyword].
 //
 // See: https://developer.apple.com/documentation/Foundation/NSAppleEventDescriptor/init(recordDescriptor:)
-func NewAppleEventDescriptorRecordDescriptor() NSAppleEventDescriptor {
+func NewNSAppleEventDescriptorRecordDescriptor() NSAppleEventDescriptor {
 	instance := getNSAppleEventDescriptorClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initRecordDescriptor"))
 	return NSAppleEventDescriptorFromID(rv)
+}
+
+// Deprecated: Use [NewNSAppleEventDescriptorRecordDescriptor] instead.
+//
+//go:fix inline
+func NewAppleEventDescriptorRecordDescriptor() NSAppleEventDescriptor {
+	return NewNSAppleEventDescriptorRecordDescriptor()
 }
 
 // Initializes a newly allocated instance as a descriptor for the specified
@@ -422,16 +443,30 @@ func NewAppleEventDescriptorRecordDescriptor() NSAppleEventDescriptor {
 // designated initializer for this class.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSAppleEventDescriptor/init(aeDescNoCopy:)
-func NewAppleEventDescriptorWithAEDescNoCopy(aeDesc objectivec.IObject) NSAppleEventDescriptor {
+func NewNSAppleEventDescriptorWithAEDescNoCopy(aeDesc objectivec.IObject) NSAppleEventDescriptor {
 	instance := getNSAppleEventDescriptorClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithAEDescNoCopy:"), aeDesc)
 	return NSAppleEventDescriptorFromID(rv)
 }
 
+// Deprecated: Use [NewNSAppleEventDescriptorWithAEDescNoCopy] instead.
+//
+//go:fix inline
+func NewAppleEventDescriptorWithAEDescNoCopy(aeDesc objectivec.IObject) NSAppleEventDescriptor {
+	return NewNSAppleEventDescriptorWithAEDescNoCopy(aeDesc)
+}
+
 // See: https://developer.apple.com/documentation/Foundation/NSAppleEventDescriptor/init(applicationURL:)
-func NewAppleEventDescriptorWithApplicationURL(applicationURL INSURL) NSAppleEventDescriptor {
+func NewNSAppleEventDescriptorWithApplicationURL(applicationURL INSURL) NSAppleEventDescriptor {
 	rv := objc.Send[objc.ID](objc.ID(getNSAppleEventDescriptorClass().class), objc.Sel("descriptorWithApplicationURL:"), applicationURL)
 	return NSAppleEventDescriptorFromID(rv)
+}
+
+// Deprecated: Use [NewNSAppleEventDescriptorWithApplicationURL] instead.
+//
+//go:fix inline
+func NewAppleEventDescriptorWithApplicationURL(applicationURL INSURL) NSAppleEventDescriptor {
+	return NewNSAppleEventDescriptorWithApplicationURL(applicationURL)
 }
 
 // Creates a descriptor initialized with type `typeBoolean` that stores the
@@ -444,28 +479,56 @@ func NewAppleEventDescriptorWithApplicationURL(applicationURL INSURL) NSAppleEve
 // A descriptor with the specified Boolean value, or `nil` if an error occurs.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSAppleEventDescriptor/init(boolean:)
-func NewAppleEventDescriptorWithBoolean(boolean bool) NSAppleEventDescriptor {
+func NewNSAppleEventDescriptorWithBoolean(boolean bool) NSAppleEventDescriptor {
 	rv := objc.Send[objc.ID](objc.ID(getNSAppleEventDescriptorClass().class), objc.Sel("descriptorWithBoolean:"), boolean)
 	return NSAppleEventDescriptorFromID(rv)
 }
 
+// Deprecated: Use [NewNSAppleEventDescriptorWithBoolean] instead.
+//
+//go:fix inline
+func NewAppleEventDescriptorWithBoolean(boolean bool) NSAppleEventDescriptor {
+	return NewNSAppleEventDescriptorWithBoolean(boolean)
+}
+
 // See: https://developer.apple.com/documentation/Foundation/NSAppleEventDescriptor/init(bundleIdentifier:)
-func NewAppleEventDescriptorWithBundleIdentifier(bundleIdentifier string) NSAppleEventDescriptor {
+func NewNSAppleEventDescriptorWithBundleIdentifier(bundleIdentifier string) NSAppleEventDescriptor {
 	rv := objc.Send[objc.ID](objc.ID(getNSAppleEventDescriptorClass().class), objc.Sel("descriptorWithBundleIdentifier:"), objc.String(bundleIdentifier))
 	return NSAppleEventDescriptorFromID(rv)
 }
 
+// Deprecated: Use [NewNSAppleEventDescriptorWithBundleIdentifier] instead.
+//
+//go:fix inline
+func NewAppleEventDescriptorWithBundleIdentifier(bundleIdentifier string) NSAppleEventDescriptor {
+	return NewNSAppleEventDescriptorWithBundleIdentifier(bundleIdentifier)
+}
+
 // See: https://developer.apple.com/documentation/Foundation/NSAppleEventDescriptor/init(coder:)
-func NewAppleEventDescriptorWithCoder(coder INSCoder) NSAppleEventDescriptor {
+func NewNSAppleEventDescriptorWithCoder(coder INSCoder) NSAppleEventDescriptor {
 	instance := getNSAppleEventDescriptorClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSAppleEventDescriptorFromID(rv)
 }
 
+// Deprecated: Use [NewNSAppleEventDescriptorWithCoder] instead.
+//
+//go:fix inline
+func NewAppleEventDescriptorWithCoder(coder INSCoder) NSAppleEventDescriptor {
+	return NewNSAppleEventDescriptorWithCoder(coder)
+}
+
 // See: https://developer.apple.com/documentation/Foundation/NSAppleEventDescriptor/init(date:)
-func NewAppleEventDescriptorWithDate(date INSDate) NSAppleEventDescriptor {
+func NewNSAppleEventDescriptorWithDate(date INSDate) NSAppleEventDescriptor {
 	rv := objc.Send[objc.ID](objc.ID(getNSAppleEventDescriptorClass().class), objc.Sel("descriptorWithDate:"), date)
 	return NSAppleEventDescriptorFromID(rv)
+}
+
+// Deprecated: Use [NewNSAppleEventDescriptorWithDate] instead.
+//
+//go:fix inline
+func NewAppleEventDescriptorWithDate(date INSDate) NSAppleEventDescriptor {
+	return NewNSAppleEventDescriptorWithDate(date)
 }
 
 // Initializes a newly allocated instance as a descriptor with the specified
@@ -484,10 +547,17 @@ func NewAppleEventDescriptorWithDate(date INSDate) NSAppleEventDescriptor {
 // Returns `nil` if an error occurs.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSAppleEventDescriptor/init(descriptorType:bytes:length:)
-func NewAppleEventDescriptorWithDescriptorTypeBytesLength(descriptorType uint32, bytes unsafe.Pointer, byteCount uint) NSAppleEventDescriptor {
+func NewNSAppleEventDescriptorWithDescriptorTypeBytesLength(descriptorType uint32, bytes unsafe.Pointer, byteCount uint) NSAppleEventDescriptor {
 	instance := getNSAppleEventDescriptorClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDescriptorType:bytes:length:"), descriptorType, bytes, byteCount)
 	return NSAppleEventDescriptorFromID(rv)
+}
+
+// Deprecated: Use [NewNSAppleEventDescriptorWithDescriptorTypeBytesLength] instead.
+//
+//go:fix inline
+func NewAppleEventDescriptorWithDescriptorTypeBytesLength(descriptorType uint32, bytes unsafe.Pointer, byteCount uint) NSAppleEventDescriptor {
+	return NewNSAppleEventDescriptorWithDescriptorTypeBytesLength(descriptorType, bytes, byteCount)
 }
 
 // Initializes a newly allocated instance as a descriptor with the specified
@@ -503,16 +573,30 @@ func NewAppleEventDescriptorWithDescriptorTypeBytesLength(descriptorType uint32,
 // Returns `nil` if an error occurs.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSAppleEventDescriptor/init(descriptorType:data:)
-func NewAppleEventDescriptorWithDescriptorTypeData(descriptorType uint32, data INSData) NSAppleEventDescriptor {
+func NewNSAppleEventDescriptorWithDescriptorTypeData(descriptorType uint32, data INSData) NSAppleEventDescriptor {
 	instance := getNSAppleEventDescriptorClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDescriptorType:data:"), descriptorType, data)
 	return NSAppleEventDescriptorFromID(rv)
 }
 
+// Deprecated: Use [NewNSAppleEventDescriptorWithDescriptorTypeData] instead.
+//
+//go:fix inline
+func NewAppleEventDescriptorWithDescriptorTypeData(descriptorType uint32, data INSData) NSAppleEventDescriptor {
+	return NewNSAppleEventDescriptorWithDescriptorTypeData(descriptorType, data)
+}
+
 // See: https://developer.apple.com/documentation/Foundation/NSAppleEventDescriptor/init(double:)
-func NewAppleEventDescriptorWithDouble(doubleValue float64) NSAppleEventDescriptor {
+func NewNSAppleEventDescriptorWithDouble(doubleValue float64) NSAppleEventDescriptor {
 	rv := objc.Send[objc.ID](objc.ID(getNSAppleEventDescriptorClass().class), objc.Sel("descriptorWithDouble:"), doubleValue)
 	return NSAppleEventDescriptorFromID(rv)
+}
+
+// Deprecated: Use [NewNSAppleEventDescriptorWithDouble] instead.
+//
+//go:fix inline
+func NewAppleEventDescriptorWithDouble(doubleValue float64) NSAppleEventDescriptor {
+	return NewNSAppleEventDescriptorWithDouble(doubleValue)
 }
 
 // Creates a descriptor initialized with type `typeEnumerated` that stores the
@@ -527,9 +611,16 @@ func NewAppleEventDescriptorWithDouble(doubleValue float64) NSAppleEventDescript
 // error occurs.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSAppleEventDescriptor/init(enumCode:)
-func NewAppleEventDescriptorWithEnumCode(enumerator uint32) NSAppleEventDescriptor {
+func NewNSAppleEventDescriptorWithEnumCode(enumerator uint32) NSAppleEventDescriptor {
 	rv := objc.Send[objc.ID](objc.ID(getNSAppleEventDescriptorClass().class), objc.Sel("descriptorWithEnumCode:"), enumerator)
 	return NSAppleEventDescriptorFromID(rv)
+}
+
+// Deprecated: Use [NewNSAppleEventDescriptorWithEnumCode] instead.
+//
+//go:fix inline
+func NewAppleEventDescriptorWithEnumCode(enumerator uint32) NSAppleEventDescriptor {
+	return NewNSAppleEventDescriptorWithEnumCode(enumerator)
 }
 
 // Initializes a newly allocated instance as a descriptor for an Apple event,
@@ -562,16 +653,30 @@ func NewAppleEventDescriptorWithEnumCode(enumerator uint32) NSAppleEventDescript
 // `nil` if an error occurs.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSAppleEventDescriptor/init(eventClass:eventID:targetDescriptor:returnID:transactionID:)
-func NewAppleEventDescriptorWithEventClassEventIDTargetDescriptorReturnIDTransactionID(eventClass uint32, eventID uint32, targetDescriptor INSAppleEventDescriptor, returnID int16, transactionID int32) NSAppleEventDescriptor {
+func NewNSAppleEventDescriptorWithEventClassEventIDTargetDescriptorReturnIDTransactionID(eventClass uint32, eventID uint32, targetDescriptor INSAppleEventDescriptor, returnID int16, transactionID int32) NSAppleEventDescriptor {
 	instance := getNSAppleEventDescriptorClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithEventClass:eventID:targetDescriptor:returnID:transactionID:"), eventClass, eventID, targetDescriptor, returnID, transactionID)
 	return NSAppleEventDescriptorFromID(rv)
 }
 
+// Deprecated: Use [NewNSAppleEventDescriptorWithEventClassEventIDTargetDescriptorReturnIDTransactionID] instead.
+//
+//go:fix inline
+func NewAppleEventDescriptorWithEventClassEventIDTargetDescriptorReturnIDTransactionID(eventClass uint32, eventID uint32, targetDescriptor INSAppleEventDescriptor, returnID int16, transactionID int32) NSAppleEventDescriptor {
+	return NewNSAppleEventDescriptorWithEventClassEventIDTargetDescriptorReturnIDTransactionID(eventClass, eventID, targetDescriptor, returnID, transactionID)
+}
+
 // See: https://developer.apple.com/documentation/Foundation/NSAppleEventDescriptor/init(fileURL:)
-func NewAppleEventDescriptorWithFileURL(fileURL INSURL) NSAppleEventDescriptor {
+func NewNSAppleEventDescriptorWithFileURL(fileURL INSURL) NSAppleEventDescriptor {
 	rv := objc.Send[objc.ID](objc.ID(getNSAppleEventDescriptorClass().class), objc.Sel("descriptorWithFileURL:"), fileURL)
 	return NSAppleEventDescriptorFromID(rv)
+}
+
+// Deprecated: Use [NewNSAppleEventDescriptorWithFileURL] instead.
+//
+//go:fix inline
+func NewAppleEventDescriptorWithFileURL(fileURL INSURL) NSAppleEventDescriptor {
+	return NewNSAppleEventDescriptorWithFileURL(fileURL)
 }
 
 // Creates a descriptor initialized with Apple event type `typeSInt32` that
@@ -585,15 +690,29 @@ func NewAppleEventDescriptorWithFileURL(fileURL INSURL) NSAppleEventDescriptor {
 // occurs.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSAppleEventDescriptor/init(int32:)
-func NewAppleEventDescriptorWithInt32(signedInt int32) NSAppleEventDescriptor {
+func NewNSAppleEventDescriptorWithInt32(signedInt int32) NSAppleEventDescriptor {
 	rv := objc.Send[objc.ID](objc.ID(getNSAppleEventDescriptorClass().class), objc.Sel("descriptorWithInt32:"), signedInt)
 	return NSAppleEventDescriptorFromID(rv)
 }
 
+// Deprecated: Use [NewNSAppleEventDescriptorWithInt32] instead.
+//
+//go:fix inline
+func NewAppleEventDescriptorWithInt32(signedInt int32) NSAppleEventDescriptor {
+	return NewNSAppleEventDescriptorWithInt32(signedInt)
+}
+
 // See: https://developer.apple.com/documentation/Foundation/NSAppleEventDescriptor/init(processIdentifier:)
-func NewAppleEventDescriptorWithProcessIdentifier(processIdentifier int32) NSAppleEventDescriptor {
+func NewNSAppleEventDescriptorWithProcessIdentifier(processIdentifier int32) NSAppleEventDescriptor {
 	rv := objc.Send[objc.ID](objc.ID(getNSAppleEventDescriptorClass().class), objc.Sel("descriptorWithProcessIdentifier:"), processIdentifier)
 	return NSAppleEventDescriptorFromID(rv)
+}
+
+// Deprecated: Use [NewNSAppleEventDescriptorWithProcessIdentifier] instead.
+//
+//go:fix inline
+func NewAppleEventDescriptorWithProcessIdentifier(processIdentifier int32) NSAppleEventDescriptor {
+	return NewNSAppleEventDescriptorWithProcessIdentifier(processIdentifier)
 }
 
 // Creates a descriptor initialized with type `typeUnicodeText` that stores
@@ -607,9 +726,16 @@ func NewAppleEventDescriptorWithProcessIdentifier(processIdentifier int32) NSApp
 // an error occurs.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSAppleEventDescriptor/init(string:)
-func NewAppleEventDescriptorWithString(string_ string) NSAppleEventDescriptor {
+func NewNSAppleEventDescriptorWithString(string_ string) NSAppleEventDescriptor {
 	rv := objc.Send[objc.ID](objc.ID(getNSAppleEventDescriptorClass().class), objc.Sel("descriptorWithString:"), objc.String(string_))
 	return NSAppleEventDescriptorFromID(rv)
+}
+
+// Deprecated: Use [NewNSAppleEventDescriptorWithString] instead.
+//
+//go:fix inline
+func NewAppleEventDescriptorWithString(string_ string) NSAppleEventDescriptor {
+	return NewNSAppleEventDescriptorWithString(string_)
 }
 
 // Creates a descriptor initialized with type `typeType` that stores the
@@ -622,9 +748,16 @@ func NewAppleEventDescriptorWithString(string_ string) NSAppleEventDescriptor {
 // A descriptor with the specified type, or `nil` if an error occurs.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSAppleEventDescriptor/init(typeCode:)
-func NewAppleEventDescriptorWithTypeCode(typeCode uint32) NSAppleEventDescriptor {
+func NewNSAppleEventDescriptorWithTypeCode(typeCode uint32) NSAppleEventDescriptor {
 	rv := objc.Send[objc.ID](objc.ID(getNSAppleEventDescriptorClass().class), objc.Sel("descriptorWithTypeCode:"), typeCode)
 	return NSAppleEventDescriptorFromID(rv)
+}
+
+// Deprecated: Use [NewNSAppleEventDescriptorWithTypeCode] instead.
+//
+//go:fix inline
+func NewAppleEventDescriptorWithTypeCode(typeCode uint32) NSAppleEventDescriptor {
+	return NewNSAppleEventDescriptorWithTypeCode(typeCode)
 }
 
 // Initializes a newly allocated instance as an empty list descriptor.

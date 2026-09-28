@@ -485,9 +485,12 @@ type NSURLSessionStreamDelegateConfig struct {
 
 // NewNSURLSessionStreamDelegate creates an Objective-C object implementing the [NSURLSessionStreamDelegate] protocol.
 //
-// Each call registers a unique Objective-C class containing only the methods
-// set in config. This means [NSObject.RespondsToSelector] works correctly
-// for optional delegate methods — only non-nil callbacks are registered.
+// The object implements only the methods set in config, so
+// [NSObject.RespondsToSelector] reports optional delegate methods
+// accurately. Objects with the same set of methods share one Objective-C
+// class, registered on first use, so creating many of them costs no
+// class or callback registration. The caller owns the returned object;
+// config is dropped when it deallocates.
 //
 // The returned [NSURLSessionStreamDelegateObject] satisfies the [NSURLSessionStreamDelegate] interface
 // and can be passed directly to SetDelegate and similar methods.
@@ -496,122 +499,122 @@ type NSURLSessionStreamDelegateConfig struct {
 //
 // [Apple Documentation]: https://developer.apple.com/documentation/foundation/nsurlsessionstreamdelegate
 func NewNSURLSessionStreamDelegate(config NSURLSessionStreamDelegateConfig) NSURLSessionStreamDelegateObject {
-	n := delegateClassCounter.Add(1)
-	className := fmt.Sprintf("GoNSURLSessionStreamDelegate_%d", n)
-
-	var methods []objc.MethodDef
-
-	if config.URLSessionBetterRouteDiscoveredForStreamTask != nil {
-		fn := config.URLSessionBetterRouteDiscoveredForStreamTask
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("URLSession:betterRouteDiscoveredForStreamTask:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, sessionID objc.ID, streamTaskID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("NSURLSessionStreamDelegate", "URLSession:betterRouteDiscoveredForStreamTask:")
-					}
-				}()
-				session := NSURLSessionFromID(sessionID)
-				streamTask := NSURLSessionStreamTaskFromID(streamTaskID)
-				fn(session, streamTask)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.URLSessionStreamTaskDidBecomeInputStreamOutputStream != nil {
-		fn := config.URLSessionStreamTaskDidBecomeInputStreamOutputStream
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("URLSession:streamTask:didBecomeInputStream:outputStream:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, sessionID objc.ID, streamTaskID objc.ID, inputStreamID objc.ID, outputStreamID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("NSURLSessionStreamDelegate", "URLSession:streamTask:didBecomeInputStream:outputStream:")
-					}
-				}()
-				session := NSURLSessionFromID(sessionID)
-				streamTask := NSURLSessionStreamTaskFromID(streamTaskID)
-				inputStream := NSInputStreamFromID(inputStreamID)
-				outputStream := NSOutputStreamFromID(outputStreamID)
-				fn(session, streamTask, inputStream, outputStream)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.URLSessionReadClosedForStreamTask != nil {
-		fn := config.URLSessionReadClosedForStreamTask
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("URLSession:readClosedForStreamTask:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, sessionID objc.ID, streamTaskID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("NSURLSessionStreamDelegate", "URLSession:readClosedForStreamTask:")
-					}
-				}()
-				session := NSURLSessionFromID(sessionID)
-				streamTask := NSURLSessionStreamTaskFromID(streamTaskID)
-				fn(session, streamTask)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.URLSessionWriteClosedForStreamTask != nil {
-		fn := config.URLSessionWriteClosedForStreamTask
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("URLSession:writeClosedForStreamTask:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, sessionID objc.ID, streamTaskID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("NSURLSessionStreamDelegate", "URLSession:writeClosedForStreamTask:")
-					}
-				}()
-				session := NSURLSessionFromID(sessionID)
-				streamTask := NSURLSessionStreamTaskFromID(streamTaskID)
-				fn(session, streamTask)
-				_delegateDone = true
-			},
-		})
-	}
-
-	nsObjectClass := objc.GetClass("NSObject")
-	proto := objc.GetProtocol("NSURLSessionStreamDelegate")
-
-	var protocols []*objc.Protocol
-	if proto != nil {
-		protocols = append(protocols, proto)
-	}
-
-	cls, err := objc.RegisterClass(className, nsObjectClass, protocols, nil, methods)
+	instance, err := delegateClassNSURLSessionStreamDelegate.New(&config, []bool{
+		config.URLSessionBetterRouteDiscoveredForStreamTask != nil,
+		config.URLSessionStreamTaskDidBecomeInputStreamOutputStream != nil,
+		config.URLSessionReadClosedForStreamTask != nil,
+		config.URLSessionWriteClosedForStreamTask != nil,
+	})
 	if err != nil {
-		panic(fmt.Sprintf("NewNSURLSessionStreamDelegate: RegisterClass %s: %v", className, err))
+		panic(fmt.Sprintf("NewNSURLSessionStreamDelegate: %v", err))
 	}
-
-	instance := objc.ID(cls).Send(objc.RegisterName("alloc")).Send(objc.RegisterName("init"))
 	return NSURLSessionStreamDelegateObjectFromID(instance)
 }
+
+// delegateClassNSURLSessionStreamDelegate holds the Objective-C classes behind
+// [NewNSURLSessionStreamDelegate]. Its methods are shared by every object and find the
+// object's [NSURLSessionStreamDelegateConfig] with [objc.DelegateConfig].
+var delegateClassNSURLSessionStreamDelegate = objc.NewDelegateClass("NSURLSessionStreamDelegate",
+	objc.DelegateMethod{
+		Selector: "URLSession:betterRouteDiscoveredForStreamTask:",
+		Fn: func(self objc.ID, _cmd objc.SEL, sessionID objc.ID, streamTaskID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*NSURLSessionStreamDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.URLSessionBetterRouteDiscoveredForStreamTask == nil {
+				return
+			}
+			fn := _delegateConfig.URLSessionBetterRouteDiscoveredForStreamTask
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("NSURLSessionStreamDelegate", "URLSession:betterRouteDiscoveredForStreamTask:")
+				}
+			}()
+			session := NSURLSessionFromID(sessionID)
+			streamTask := NSURLSessionStreamTaskFromID(streamTaskID)
+			fn(session, streamTask)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "URLSession:streamTask:didBecomeInputStream:outputStream:",
+		Fn: func(self objc.ID, _cmd objc.SEL, sessionID objc.ID, streamTaskID objc.ID, inputStreamID objc.ID, outputStreamID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*NSURLSessionStreamDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.URLSessionStreamTaskDidBecomeInputStreamOutputStream == nil {
+				return
+			}
+			fn := _delegateConfig.URLSessionStreamTaskDidBecomeInputStreamOutputStream
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("NSURLSessionStreamDelegate", "URLSession:streamTask:didBecomeInputStream:outputStream:")
+				}
+			}()
+			session := NSURLSessionFromID(sessionID)
+			streamTask := NSURLSessionStreamTaskFromID(streamTaskID)
+			inputStream := NSInputStreamFromID(inputStreamID)
+			outputStream := NSOutputStreamFromID(outputStreamID)
+			fn(session, streamTask, inputStream, outputStream)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "URLSession:readClosedForStreamTask:",
+		Fn: func(self objc.ID, _cmd objc.SEL, sessionID objc.ID, streamTaskID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*NSURLSessionStreamDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.URLSessionReadClosedForStreamTask == nil {
+				return
+			}
+			fn := _delegateConfig.URLSessionReadClosedForStreamTask
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("NSURLSessionStreamDelegate", "URLSession:readClosedForStreamTask:")
+				}
+			}()
+			session := NSURLSessionFromID(sessionID)
+			streamTask := NSURLSessionStreamTaskFromID(streamTaskID)
+			fn(session, streamTask)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "URLSession:writeClosedForStreamTask:",
+		Fn: func(self objc.ID, _cmd objc.SEL, sessionID objc.ID, streamTaskID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*NSURLSessionStreamDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.URLSessionWriteClosedForStreamTask == nil {
+				return
+			}
+			fn := _delegateConfig.URLSessionWriteClosedForStreamTask
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("NSURLSessionStreamDelegate", "URLSession:writeClosedForStreamTask:")
+				}
+			}()
+			session := NSURLSessionFromID(sessionID)
+			streamTask := NSURLSessionStreamTaskFromID(streamTaskID)
+			fn(session, streamTask)
+			_delegateDone = true
+		},
+	},
+)

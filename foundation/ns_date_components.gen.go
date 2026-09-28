@@ -337,11 +337,25 @@ func NewNSDateComponents() NSDateComponents {
 	return rv
 }
 
+// Deprecated: Use [NewNSDateComponents] instead.
+//
+//go:fix inline
+func NewDateComponents() NSDateComponents {
+	return NewNSDateComponents()
+}
+
 // See: https://developer.apple.com/documentation/Foundation/NSDateComponents/init(coder:)
-func NewDateComponentsWithCoder(coder INSCoder) NSDateComponents {
+func NewNSDateComponentsWithCoder(coder INSCoder) NSDateComponents {
 	instance := getNSDateComponentsClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSDateComponentsFromID(rv)
+}
+
+// Deprecated: Use [NewNSDateComponentsWithCoder] instead.
+//
+//go:fix inline
+func NewDateComponentsWithCoder(coder INSCoder) NSDateComponents {
+	return NewNSDateComponentsWithCoder(coder)
 }
 
 // Returns a Boolean value that indicates whether the current combination of

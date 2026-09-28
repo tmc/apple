@@ -85,6 +85,13 @@ func NewNSLocalizedNumberFormatRule() NSLocalizedNumberFormatRule {
 	return rv
 }
 
+// Deprecated: Use [NewNSLocalizedNumberFormatRule] instead.
+//
+//go:fix inline
+func NewLocalizedNumberFormatRule() NSLocalizedNumberFormatRule {
+	return NewNSLocalizedNumberFormatRule()
+}
+
 // See: https://developer.apple.com/documentation/Foundation/NSCoding/init(coder:)
 func (l NSLocalizedNumberFormatRule) InitWithCoder(coder INSCoder) NSLocalizedNumberFormatRule {
 	rv := objc.Send[NSLocalizedNumberFormatRule](l.ID, objc.Sel("initWithCoder:"), coder)

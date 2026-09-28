@@ -7283,177 +7283,177 @@ func (e ErrSSL) String() string {
 	}
 }
 
-type ErrSecCSUnimplemented int32
+type ErrSecCSUnimplementedConstants int32
 
 const (
 	// ErrSecCSAmbiguousBundleFormat: The bundle could be an app or a framework.
-	ErrSecCSAmbiguousBundleFormat ErrSecCSUnimplemented = -67011
+	ErrSecCSAmbiguousBundleFormat ErrSecCSUnimplementedConstants = -67011
 	// ErrSecCSBadBundleFormat: The bundle format is unrecognized, invalid, or unsuitable.
-	ErrSecCSBadBundleFormat ErrSecCSUnimplemented = -67028
+	ErrSecCSBadBundleFormat ErrSecCSUnimplementedConstants = -67028
 	// ErrSecCSBadCallbackValue: The monitor callback returned invalid value.
-	ErrSecCSBadCallbackValue ErrSecCSUnimplemented = -67020
+	ErrSecCSBadCallbackValue ErrSecCSUnimplementedConstants = -67020
 	// ErrSecCSBadDictionaryFormat: A required information property list (Info.plist) file or resource is malformed.
-	ErrSecCSBadDictionaryFormat ErrSecCSUnimplemented = -67058
+	ErrSecCSBadDictionaryFormat ErrSecCSUnimplementedConstants = -67058
 	// ErrSecCSBadDiskImageFormat: The disk image format unrecognized, invalid, or unsuitable.
-	ErrSecCSBadDiskImageFormat ErrSecCSUnimplemented = -67001
+	ErrSecCSBadDiskImageFormat ErrSecCSUnimplementedConstants = -67001
 	// ErrSecCSBadFrameworkVersion: The embedded framework contains a modified or invalid version.
-	ErrSecCSBadFrameworkVersion ErrSecCSUnimplemented = -67009
+	ErrSecCSBadFrameworkVersion ErrSecCSUnimplementedConstants = -67009
 	// ErrSecCSBadLVArch: The library validation flag cannot be used with an i386 binary.
-	ErrSecCSBadLVArch ErrSecCSUnimplemented = -67017
+	ErrSecCSBadLVArch ErrSecCSUnimplementedConstants = -67017
 	// ErrSecCSBadMainExecutable: The main executable failed strict validation.
-	ErrSecCSBadMainExecutable ErrSecCSUnimplemented = -67010
+	ErrSecCSBadMainExecutable ErrSecCSUnimplementedConstants = -67010
 	// ErrSecCSBadNestedCode: The nested code is modified or invalid.
-	ErrSecCSBadNestedCode ErrSecCSUnimplemented = -67021
+	ErrSecCSBadNestedCode ErrSecCSUnimplementedConstants = -67021
 	// ErrSecCSBadObjectFormat: The object file format invalid or unsuitable.
-	ErrSecCSBadObjectFormat ErrSecCSUnimplemented = -67049
+	ErrSecCSBadObjectFormat ErrSecCSUnimplementedConstants = -67049
 	// ErrSecCSBadResource: A sealed resource is missing or invalid.
-	ErrSecCSBadResource ErrSecCSUnimplemented = -67054
+	ErrSecCSBadResource ErrSecCSUnimplementedConstants = -67054
 	// ErrSecCSBadTeamIdentifier: A Team Identifier is wrong or inappropriate.
-	ErrSecCSBadTeamIdentifier     ErrSecCSUnimplemented = -66997
-	ErrSecCSCMSConstructionFailed ErrSecCSUnimplemented = -66991
+	ErrSecCSBadTeamIdentifier     ErrSecCSUnimplementedConstants = -66997
+	ErrSecCSCMSConstructionFailed ErrSecCSUnimplementedConstants = -66991
 	// ErrSecCSCMSTooLarge: The signature is too large to embed.
-	ErrSecCSCMSTooLarge ErrSecCSUnimplemented = -67036
+	ErrSecCSCMSTooLarge ErrSecCSUnimplementedConstants = -67036
 	// ErrSecCSCancelled: The operation was terminated by explicit cancellation.
-	ErrSecCSCancelled ErrSecCSUnimplemented = -67006
+	ErrSecCSCancelled ErrSecCSUnimplementedConstants = -67006
 	// ErrSecCSDBAccess: Cannot access signature database.
-	ErrSecCSDBAccess ErrSecCSUnimplemented = -67032
+	ErrSecCSDBAccess ErrSecCSUnimplementedConstants = -67032
 	// ErrSecCSDBDenied: Access to signature database denied.
-	ErrSecCSDBDenied ErrSecCSUnimplemented = -67033
+	ErrSecCSDBDenied ErrSecCSUnimplementedConstants = -67033
 	// ErrSecCSDSStoreSymlink: A `.DS_Store` file can’t be a symlink.
-	ErrSecCSDSStoreSymlink ErrSecCSUnimplemented = -67012
+	ErrSecCSDSStoreSymlink ErrSecCSUnimplementedConstants = -67012
 	// ErrSecCSDbCorrupt: A system database or file is corrupt.
-	ErrSecCSDbCorrupt ErrSecCSUnimplemented = -67024
+	ErrSecCSDbCorrupt ErrSecCSUnimplementedConstants = -67024
 	// ErrSecCSFileHardQuarantined: File open or execution not allowed.
-	ErrSecCSFileHardQuarantined ErrSecCSUnimplemented = -67026
+	ErrSecCSFileHardQuarantined ErrSecCSUnimplementedConstants = -67026
 	// ErrSecCSGuestInvalid: The identity of guest code has been invalidated.
-	ErrSecCSGuestInvalid ErrSecCSUnimplemented = -67063
+	ErrSecCSGuestInvalid ErrSecCSUnimplementedConstants = -67063
 	// ErrSecCSHelperFailed: The codesign_allocate helper tool can’t be found or used.
-	ErrSecCSHelperFailed ErrSecCSUnimplemented = -67019
+	ErrSecCSHelperFailed ErrSecCSUnimplementedConstants = -67019
 	// ErrSecCSHostProtocolContradiction: Host protocol violation: contradictory hosting modes.
-	ErrSecCSHostProtocolContradiction ErrSecCSUnimplemented = -67043
+	ErrSecCSHostProtocolContradiction ErrSecCSUnimplementedConstants = -67043
 	// ErrSecCSHostProtocolDedicationError: Host protocol violation: operation not allowed with or for a dedicated guest.
-	ErrSecCSHostProtocolDedicationError ErrSecCSUnimplemented = -67042
+	ErrSecCSHostProtocolDedicationError ErrSecCSUnimplementedConstants = -67042
 	// ErrSecCSHostProtocolInvalidAttribute: Code signing host returned invalid or inconsistent attributes for guest code.
-	ErrSecCSHostProtocolInvalidAttribute ErrSecCSUnimplemented = -67031
+	ErrSecCSHostProtocolInvalidAttribute ErrSecCSUnimplementedConstants = -67031
 	// ErrSecCSHostProtocolInvalidHash: Host protocol violation: invalid hash of guest code.
-	ErrSecCSHostProtocolInvalidHash ErrSecCSUnimplemented = -67035
+	ErrSecCSHostProtocolInvalidHash ErrSecCSUnimplementedConstants = -67035
 	// ErrSecCSHostProtocolNotProxy: Host protocol violation: proxy hosting not engaged.
-	ErrSecCSHostProtocolNotProxy ErrSecCSUnimplemented = -67041
+	ErrSecCSHostProtocolNotProxy ErrSecCSUnimplementedConstants = -67041
 	// ErrSecCSHostProtocolRelativePath: Host protocol violation: absolute guest path required.
-	ErrSecCSHostProtocolRelativePath ErrSecCSUnimplemented = -67044
+	ErrSecCSHostProtocolRelativePath ErrSecCSUnimplementedConstants = -67044
 	// ErrSecCSHostProtocolStateError: Host protocol violation: invalid guest state change request.
-	ErrSecCSHostProtocolStateError ErrSecCSUnimplemented = -67040
+	ErrSecCSHostProtocolStateError ErrSecCSUnimplementedConstants = -67040
 	// ErrSecCSHostProtocolUnrelated: Host protocol violation: the specified code is not a guest of the specified code signing host.
-	ErrSecCSHostProtocolUnrelated ErrSecCSUnimplemented = -67039
+	ErrSecCSHostProtocolUnrelated ErrSecCSUnimplementedConstants = -67039
 	// ErrSecCSHostReject: Code rejected its host.
-	ErrSecCSHostReject ErrSecCSUnimplemented = -67047
+	ErrSecCSHostReject ErrSecCSUnimplementedConstants = -67047
 	// ErrSecCSInfoPlistFailed: The Info.plist file or the signature has been modified.
-	ErrSecCSInfoPlistFailed ErrSecCSUnimplemented = -67030
+	ErrSecCSInfoPlistFailed ErrSecCSUnimplementedConstants = -67030
 	// ErrSecCSInternalError: Internal error in Code Signing Services subsystem.
-	ErrSecCSInternalError ErrSecCSUnimplemented = -67048
+	ErrSecCSInternalError ErrSecCSUnimplementedConstants = -67048
 	// ErrSecCSInvalidAssociatedFileData: Resource fork, Finder information, or similar detritus not allowed.
-	ErrSecCSInvalidAssociatedFileData ErrSecCSUnimplemented = -66999
+	ErrSecCSInvalidAssociatedFileData ErrSecCSUnimplementedConstants = -66999
 	// ErrSecCSInvalidAttributeValues: An attribute value associated with a key is out of range or is the wrong type.
-	ErrSecCSInvalidAttributeValues ErrSecCSUnimplemented = -67066
+	ErrSecCSInvalidAttributeValues ErrSecCSUnimplementedConstants = -67066
 	// ErrSecCSInvalidEntitlements: Encountered an invalid entitlement plist.
-	ErrSecCSInvalidEntitlements ErrSecCSUnimplemented = -66994
+	ErrSecCSInvalidEntitlements ErrSecCSUnimplementedConstants = -66994
 	// ErrSecCSInvalidFlags: Invalid or inappropriate API flags specified.
-	ErrSecCSInvalidFlags ErrSecCSUnimplemented = -67070
+	ErrSecCSInvalidFlags ErrSecCSUnimplementedConstants = -67070
 	// ErrSecCSInvalidObjectRef: Invalid API object reference.
-	ErrSecCSInvalidObjectRef ErrSecCSUnimplemented = -67071
+	ErrSecCSInvalidObjectRef ErrSecCSUnimplementedConstants = -67071
 	// ErrSecCSInvalidPlatform: Invalid platform identifier or platform mismatch.
-	ErrSecCSInvalidPlatform ErrSecCSUnimplemented = -67005
+	ErrSecCSInvalidPlatform ErrSecCSUnimplementedConstants = -67005
 	// ErrSecCSInvalidRuntimeVersion: An invalid runtime version was explicity set.
-	ErrSecCSInvalidRuntimeVersion ErrSecCSUnimplemented = -66993
+	ErrSecCSInvalidRuntimeVersion ErrSecCSUnimplementedConstants = -66993
 	// ErrSecCSInvalidSymlink: Invalid destination for symbolic link in bundle.
-	ErrSecCSInvalidSymlink ErrSecCSUnimplemented = -67003
+	ErrSecCSInvalidSymlink ErrSecCSUnimplementedConstants = -67003
 	// ErrSecCSInvalidTeamIdentifier: A Team Identifier string is invalid.
-	ErrSecCSInvalidTeamIdentifier ErrSecCSUnimplemented = -66998
+	ErrSecCSInvalidTeamIdentifier ErrSecCSUnimplementedConstants = -66998
 	// ErrSecCSMultipleGuests: Code signing host has more than one block of guest code with this attribute value.
-	ErrSecCSMultipleGuests ErrSecCSUnimplemented = -67064
+	ErrSecCSMultipleGuests ErrSecCSUnimplementedConstants = -67064
 	// ErrSecCSNoMainExecutable: The code has no main executable file.
-	ErrSecCSNoMainExecutable ErrSecCSUnimplemented = -67029
+	ErrSecCSNoMainExecutable ErrSecCSUnimplementedConstants = -67029
 	// ErrSecCSNoMatches: No matches were found for a search or update operation.
-	ErrSecCSNoMatches ErrSecCSUnimplemented = -67027
+	ErrSecCSNoMatches ErrSecCSUnimplementedConstants = -67027
 	// ErrSecCSNoSuchCode: Code signing host has no guest code with the requested attributes.
-	ErrSecCSNoSuchCode ErrSecCSUnimplemented = -67065
+	ErrSecCSNoSuchCode ErrSecCSUnimplementedConstants = -67065
 	// ErrSecCSNotAHost: This code is not a code signing host.
-	ErrSecCSNotAHost ErrSecCSUnimplemented = -67046
+	ErrSecCSNotAHost ErrSecCSUnimplementedConstants = -67046
 	// ErrSecCSNotAppLike: The code is valid but does not seem to be an app.
-	ErrSecCSNotAppLike ErrSecCSUnimplemented = -67002
+	ErrSecCSNotAppLike ErrSecCSUnimplementedConstants = -67002
 	// ErrSecCSNotSupported: Operation not supported for this type of code.
-	ErrSecCSNotSupported ErrSecCSUnimplemented = -67037
+	ErrSecCSNotSupported ErrSecCSUnimplementedConstants = -67037
 	// ErrSecCSObjectRequired: A required pointer argument was null.
-	ErrSecCSObjectRequired ErrSecCSUnimplemented = -67069
+	ErrSecCSObjectRequired ErrSecCSUnimplementedConstants = -67069
 	// ErrSecCSOutdated: The presented data is out of date.
-	ErrSecCSOutdated ErrSecCSUnimplemented = -67025
+	ErrSecCSOutdated ErrSecCSUnimplementedConstants = -67025
 	// ErrSecCSRegularFile: The main executable or Info.plist must be a regular file (and not, for example, a symbolic link).
-	ErrSecCSRegularFile        ErrSecCSUnimplemented = -67015
-	ErrSecCSRemoteSignerFailed ErrSecCSUnimplemented = -66990
+	ErrSecCSRegularFile        ErrSecCSUnimplementedConstants = -67015
+	ErrSecCSRemoteSignerFailed ErrSecCSUnimplementedConstants = -66990
 	// ErrSecCSReqFailed: The code failed to satisfy one of the code requirements.
-	ErrSecCSReqFailed ErrSecCSUnimplemented = -67050
+	ErrSecCSReqFailed ErrSecCSUnimplementedConstants = -67050
 	// ErrSecCSReqInvalid: Invalid or corrupted code requirements.
-	ErrSecCSReqInvalid ErrSecCSUnimplemented = -67052
+	ErrSecCSReqInvalid ErrSecCSUnimplementedConstants = -67052
 	// ErrSecCSReqUnsupported: Unsupported type or version of code requirements.
-	ErrSecCSReqUnsupported ErrSecCSUnimplemented = -67051
+	ErrSecCSReqUnsupported ErrSecCSUnimplementedConstants = -67051
 	// ErrSecCSResourceDirectoryFailed: A directory or its signature has been modified and is therefore invalid.
-	ErrSecCSResourceDirectoryFailed ErrSecCSUnimplemented = -67023
+	ErrSecCSResourceDirectoryFailed ErrSecCSUnimplementedConstants = -67023
 	// ErrSecCSResourceNotSupported: Found an unsupported resource.
-	ErrSecCSResourceNotSupported ErrSecCSUnimplemented = -67016
+	ErrSecCSResourceNotSupported ErrSecCSUnimplementedConstants = -67016
 	// ErrSecCSResourceRulesInvalid: Invalid resource selection rule or rules.
-	ErrSecCSResourceRulesInvalid ErrSecCSUnimplemented = -67053
+	ErrSecCSResourceRulesInvalid ErrSecCSUnimplementedConstants = -67053
 	// ErrSecCSResourcesInvalid: The sealed resource directory is invalid.
-	ErrSecCSResourcesInvalid ErrSecCSUnimplemented = -67055
+	ErrSecCSResourcesInvalid ErrSecCSUnimplementedConstants = -67055
 	// ErrSecCSResourcesNotFound: Cannot find sealed resources in code.
-	ErrSecCSResourcesNotFound ErrSecCSUnimplemented = -67056
+	ErrSecCSResourcesNotFound ErrSecCSUnimplementedConstants = -67056
 	// ErrSecCSResourcesNotSealed: Resources are not sealed by the signature.
-	ErrSecCSResourcesNotSealed ErrSecCSUnimplemented = -67057
+	ErrSecCSResourcesNotSealed ErrSecCSUnimplementedConstants = -67057
 	// ErrSecCSRevokedNotarization: Notarization indicates this code has been revoked.
-	ErrSecCSRevokedNotarization ErrSecCSUnimplemented = -66992
+	ErrSecCSRevokedNotarization ErrSecCSUnimplementedConstants = -66992
 	// ErrSecCSSigDBAccess: Can’t access signature database.
-	ErrSecCSSigDBAccess ErrSecCSUnimplemented = -67032
+	ErrSecCSSigDBAccess ErrSecCSUnimplementedConstants = -67032
 	// ErrSecCSSigDBDenied: Access to signature database denied.
-	ErrSecCSSigDBDenied ErrSecCSUnimplemented = -67033
+	ErrSecCSSigDBDenied ErrSecCSUnimplementedConstants = -67033
 	// ErrSecCSSignatureFailed: Code or signature modified.
-	ErrSecCSSignatureFailed ErrSecCSUnimplemented = -67061
+	ErrSecCSSignatureFailed ErrSecCSUnimplementedConstants = -67061
 	// ErrSecCSSignatureInvalid: Invalid format for signature.
-	ErrSecCSSignatureInvalid ErrSecCSUnimplemented = -67045
+	ErrSecCSSignatureInvalid ErrSecCSUnimplementedConstants = -67045
 	// ErrSecCSSignatureNotVerifiable: Signature cannot be read.
-	ErrSecCSSignatureNotVerifiable ErrSecCSUnimplemented = -67060
+	ErrSecCSSignatureNotVerifiable ErrSecCSUnimplementedConstants = -67060
 	// ErrSecCSSignatureUnsupported: Unsupported type or version of signature.
-	ErrSecCSSignatureUnsupported ErrSecCSUnimplemented = -67059
+	ErrSecCSSignatureUnsupported ErrSecCSUnimplementedConstants = -67059
 	// ErrSecCSSignatureUntrusted: The signature is valid but signer isn’t trusted.
-	ErrSecCSSignatureUntrusted ErrSecCSUnimplemented = -66996
+	ErrSecCSSignatureUntrusted ErrSecCSUnimplementedConstants = -66996
 	// ErrSecCSStaticCodeChanged: The code on disk has been modified after the code started running.
-	ErrSecCSStaticCodeChanged ErrSecCSUnimplemented = -67034
+	ErrSecCSStaticCodeChanged ErrSecCSUnimplementedConstants = -67034
 	// ErrSecCSStaticCodeNotFound: Cannot find code object on disk.
-	ErrSecCSStaticCodeNotFound ErrSecCSUnimplemented = -67068
+	ErrSecCSStaticCodeNotFound ErrSecCSUnimplementedConstants = -67068
 	// ErrSecCSTooBig: The code is too big for current signing format.
-	ErrSecCSTooBig ErrSecCSUnimplemented = -67004
-	// ErrSecCSUnimplementedValue: Unimplemented code signing feature.
-	ErrSecCSUnimplementedValue ErrSecCSUnimplemented = -67072
+	ErrSecCSTooBig ErrSecCSUnimplementedConstants = -67004
+	// ErrSecCSUnimplemented: Unimplemented code signing feature.
+	ErrSecCSUnimplemented ErrSecCSUnimplementedConstants = -67072
 	// ErrSecCSUnsealedAppRoot: Unsealed contents present in the bundle root.
-	ErrSecCSUnsealedAppRoot ErrSecCSUnimplemented = -67014
+	ErrSecCSUnsealedAppRoot ErrSecCSUnimplementedConstants = -67014
 	// ErrSecCSUnsealedFrameworkRoot: Unsealed contents present in the root directory of an embedded framework.
-	ErrSecCSUnsealedFrameworkRoot ErrSecCSUnimplemented = -67008
+	ErrSecCSUnsealedFrameworkRoot ErrSecCSUnimplementedConstants = -67008
 	// ErrSecCSUnsigned: Code object is not signed.
-	ErrSecCSUnsigned ErrSecCSUnimplemented = -67062
+	ErrSecCSUnsigned ErrSecCSUnimplementedConstants = -67062
 	// ErrSecCSUnsignedNestedCode: Nested code is unsigned.
-	ErrSecCSUnsignedNestedCode ErrSecCSUnimplemented = -67022
+	ErrSecCSUnsignedNestedCode ErrSecCSUnimplementedConstants = -67022
 	// ErrSecCSUnsupportedDigestAlgorithm: The signature digest algorithm(s) specified are not supported.
-	ErrSecCSUnsupportedDigestAlgorithm ErrSecCSUnimplemented = -67000
+	ErrSecCSUnsupportedDigestAlgorithm ErrSecCSUnimplementedConstants = -67000
 	// ErrSecCSUnsupportedGuestAttributes: Cannot locate guest code using this attribute set.
-	ErrSecCSUnsupportedGuestAttributes ErrSecCSUnimplemented = -67067
-	ErrSecCSVetoed                     ErrSecCSUnimplemented = -67018
+	ErrSecCSUnsupportedGuestAttributes ErrSecCSUnimplementedConstants = -67067
+	ErrSecCSVetoed                     ErrSecCSUnimplementedConstants = -67018
 	// ErrSecCSWeakResourceEnvelope: The resource envelope is obsolete (version 1 signature).
-	ErrSecCSWeakResourceEnvelope ErrSecCSUnimplemented = -67007
+	ErrSecCSWeakResourceEnvelope ErrSecCSUnimplementedConstants = -67007
 	// ErrSecCSWeakResourceRules: The resource envelope is obsolete (custom omit rules).
-	ErrSecCSWeakResourceRules ErrSecCSUnimplemented = -67013
+	ErrSecCSWeakResourceRules ErrSecCSUnimplementedConstants = -67013
 	// ErrSecMultipleExecSegments: The image contains multiple executable segments.
-	ErrSecMultipleExecSegments ErrSecCSUnimplemented = -66995
+	ErrSecMultipleExecSegments ErrSecCSUnimplementedConstants = -66995
 )
 
-func (e ErrSecCSUnimplemented) String() string {
+func (e ErrSecCSUnimplementedConstants) String() string {
 	switch e {
 	case ErrSecCSAmbiguousBundleFormat:
 		return "ErrSecCSAmbiguousBundleFormat"
@@ -7597,8 +7597,8 @@ func (e ErrSecCSUnimplemented) String() string {
 		return "ErrSecCSStaticCodeNotFound"
 	case ErrSecCSTooBig:
 		return "ErrSecCSTooBig"
-	case ErrSecCSUnimplementedValue:
-		return "ErrSecCSUnimplementedValue"
+	case ErrSecCSUnimplemented:
+		return "ErrSecCSUnimplemented"
 	case ErrSecCSUnsealedAppRoot:
 		return "ErrSecCSUnsealedAppRoot"
 	case ErrSecCSUnsealedFrameworkRoot:
@@ -7620,778 +7620,778 @@ func (e ErrSecCSUnimplemented) String() string {
 	case ErrSecMultipleExecSegments:
 		return "ErrSecMultipleExecSegments"
 	default:
-		return fmt.Sprintf("ErrSecCSUnimplemented(%d)", e)
+		return fmt.Sprintf("ErrSecCSUnimplementedConstants(%d)", e)
 	}
 }
 
-type ErrSecSuccess int32
+type ErrSecSuccessConstants int32
 
 const (
 	// ErrSecACLAddFailed: An ACL add operation failed.
-	ErrSecACLAddFailed ErrSecSuccess = -67698
+	ErrSecACLAddFailed ErrSecSuccessConstants = -67698
 	// ErrSecACLChangeFailed: An ACL change operation failed.
-	ErrSecACLChangeFailed ErrSecSuccess = -67699
+	ErrSecACLChangeFailed ErrSecSuccessConstants = -67699
 	// ErrSecACLDeleteFailed: An ACL delete operation failed.
-	ErrSecACLDeleteFailed ErrSecSuccess = -67696
+	ErrSecACLDeleteFailed ErrSecSuccessConstants = -67696
 	// ErrSecACLNotSimple: The access control list is not in standard simple form.
-	ErrSecACLNotSimple ErrSecSuccess = -25240
+	ErrSecACLNotSimple ErrSecSuccessConstants = -25240
 	// ErrSecACLReplaceFailed: An ACL replace operation failed.
-	ErrSecACLReplaceFailed ErrSecSuccess = -67697
+	ErrSecACLReplaceFailed ErrSecSuccessConstants = -67697
 	// ErrSecAddinLoadFailed: The add-in load operation failed.
-	ErrSecAddinLoadFailed ErrSecSuccess = -67711
+	ErrSecAddinLoadFailed ErrSecSuccessConstants = -67711
 	// ErrSecAddinUnloadFailed: The add-in unload operation failed.
-	ErrSecAddinUnloadFailed ErrSecSuccess = -67714
+	ErrSecAddinUnloadFailed ErrSecSuccessConstants = -67714
 	// ErrSecAlgorithmMismatch: An algorithm mismatch occurred.
-	ErrSecAlgorithmMismatch ErrSecSuccess = -67730
+	ErrSecAlgorithmMismatch ErrSecSuccessConstants = -67730
 	// ErrSecAllocate: Failed to allocate memory.
-	ErrSecAllocate ErrSecSuccess = -108
+	ErrSecAllocate ErrSecSuccessConstants = -108
 	// ErrSecAlreadyLoggedIn: The user is already logged in.
-	ErrSecAlreadyLoggedIn ErrSecSuccess = -67814
+	ErrSecAlreadyLoggedIn ErrSecSuccessConstants = -67814
 	// ErrSecAppleAddAppACLSubject: Adding an application ACL subject failed.
-	ErrSecAppleAddAppACLSubject ErrSecSuccess = -67589
+	ErrSecAppleAddAppACLSubject ErrSecSuccessConstants = -67589
 	// ErrSecAppleInvalidKeyEndDate: The specified key has an invalid end date.
-	ErrSecAppleInvalidKeyEndDate ErrSecSuccess = -67593
+	ErrSecAppleInvalidKeyEndDate ErrSecSuccessConstants = -67593
 	// ErrSecAppleInvalidKeyStartDate: The specified key has an invalid start date.
-	ErrSecAppleInvalidKeyStartDate ErrSecSuccess = -67592
+	ErrSecAppleInvalidKeyStartDate ErrSecSuccessConstants = -67592
 	// ErrSecApplePublicKeyIncomplete: The public key is incomplete.
-	ErrSecApplePublicKeyIncomplete ErrSecSuccess = -67590
+	ErrSecApplePublicKeyIncomplete ErrSecSuccessConstants = -67590
 	// ErrSecAppleSSLv2Rollback: A SSLv2 rollback error has occurred.
-	ErrSecAppleSSLv2Rollback ErrSecSuccess = -67595
+	ErrSecAppleSSLv2Rollback ErrSecSuccessConstants = -67595
 	// ErrSecAppleSignatureMismatch: A signature mismatch has occurred.
-	ErrSecAppleSignatureMismatch ErrSecSuccess = -67591
+	ErrSecAppleSignatureMismatch ErrSecSuccessConstants = -67591
 	// ErrSecAttachHandleBusy: The CSP handle was busy.
-	ErrSecAttachHandleBusy ErrSecSuccess = -67728
+	ErrSecAttachHandleBusy ErrSecSuccessConstants = -67728
 	// ErrSecAttributeNotInContext: An attribute was not in the context.
-	ErrSecAttributeNotInContext ErrSecSuccess = -67720
+	ErrSecAttributeNotInContext ErrSecSuccessConstants = -67720
 	// ErrSecAuthFailed: Authorization and/or authentication failed.
-	ErrSecAuthFailed ErrSecSuccess = -25293
+	ErrSecAuthFailed ErrSecSuccessConstants = -25293
 	// ErrSecBadReq: Bad parameter or invalid state for operation.
-	ErrSecBadReq ErrSecSuccess = -909
+	ErrSecBadReq ErrSecSuccessConstants = -909
 	// ErrSecBlockSizeMismatch: A block size mismatch occurred.
-	ErrSecBlockSizeMismatch ErrSecSuccess = -67810
+	ErrSecBlockSizeMismatch ErrSecSuccessConstants = -67810
 	// ErrSecBufferTooSmall: The buffer is too small.
-	ErrSecBufferTooSmall ErrSecSuccess = -25301
+	ErrSecBufferTooSmall ErrSecSuccessConstants = -25301
 	// ErrSecCRLAlreadySigned: The certificate revocation list is already signed.
-	ErrSecCRLAlreadySigned ErrSecSuccess = -67684
+	ErrSecCRLAlreadySigned ErrSecSuccessConstants = -67684
 	// ErrSecCRLBadURI: The certificate revocation list has a bad uniform resource identifier.
-	ErrSecCRLBadURI ErrSecSuccess = -67617
+	ErrSecCRLBadURI ErrSecSuccessConstants = -67617
 	// ErrSecCRLExpired: The certificate revocation list has expired.
-	ErrSecCRLExpired ErrSecSuccess = -67613
+	ErrSecCRLExpired ErrSecSuccessConstants = -67613
 	// ErrSecCRLNotFound: The certificate revocation list was not found.
-	ErrSecCRLNotFound ErrSecSuccess = -67615
+	ErrSecCRLNotFound ErrSecSuccessConstants = -67615
 	// ErrSecCRLNotTrusted: The certificate revocation list is not trusted.
-	ErrSecCRLNotTrusted ErrSecSuccess = -67620
+	ErrSecCRLNotTrusted ErrSecSuccessConstants = -67620
 	// ErrSecCRLNotValidYet: The certificate revocation list is not yet valid.
-	ErrSecCRLNotValidYet ErrSecSuccess = -67614
+	ErrSecCRLNotValidYet ErrSecSuccessConstants = -67614
 	// ErrSecCRLPolicyFailed: The certificate revocation list policy failed.
-	ErrSecCRLPolicyFailed ErrSecSuccess = -67621
+	ErrSecCRLPolicyFailed ErrSecSuccessConstants = -67621
 	// ErrSecCRLServerDown: The certificate revocation list server is down.
-	ErrSecCRLServerDown ErrSecSuccess = -67616
+	ErrSecCRLServerDown ErrSecSuccessConstants = -67616
 	// ErrSecCallbackFailed: A callback failed.
-	ErrSecCallbackFailed ErrSecSuccess = -67695
+	ErrSecCallbackFailed ErrSecSuccessConstants = -67695
 	// ErrSecCertificateCannotOperate: The certificate cannot operate.
-	ErrSecCertificateCannotOperate      ErrSecSuccess = -67817
-	ErrSecCertificateDuplicateExtension ErrSecSuccess = -67903
+	ErrSecCertificateCannotOperate      ErrSecSuccessConstants = -67817
+	ErrSecCertificateDuplicateExtension ErrSecSuccessConstants = -67903
 	// ErrSecCertificateExpired: An expired certificate was detected.
-	ErrSecCertificateExpired ErrSecSuccess = -67818
-	ErrSecCertificateIsCA    ErrSecSuccess = -67902
+	ErrSecCertificateExpired ErrSecSuccessConstants = -67818
+	ErrSecCertificateIsCA    ErrSecSuccessConstants = -67902
 	// ErrSecCertificateNameNotAllowed: The requested name isn’t allowed for this certificate.
-	ErrSecCertificateNameNotAllowed ErrSecSuccess = -67900
+	ErrSecCertificateNameNotAllowed ErrSecSuccessConstants = -67900
 	// ErrSecCertificateNotValidYet: The certificate is not yet valid.
-	ErrSecCertificateNotValidYet ErrSecSuccess = -67819
+	ErrSecCertificateNotValidYet ErrSecSuccessConstants = -67819
 	// ErrSecCertificatePolicyNotAllowed: The requested policy isn’t allowed for this certificate.
-	ErrSecCertificatePolicyNotAllowed ErrSecSuccess = -67899
+	ErrSecCertificatePolicyNotAllowed ErrSecSuccessConstants = -67899
 	// ErrSecCertificateRevoked: The certificate was revoked.
-	ErrSecCertificateRevoked ErrSecSuccess = -67820
+	ErrSecCertificateRevoked ErrSecSuccessConstants = -67820
 	// ErrSecCertificateSuspended: The certificate was suspended.
-	ErrSecCertificateSuspended ErrSecSuccess = -67821
+	ErrSecCertificateSuspended ErrSecSuccessConstants = -67821
 	// ErrSecCertificateValidityPeriodTooLong: The validity period in the certificate exceeds the maximum allowed period.
-	ErrSecCertificateValidityPeriodTooLong ErrSecSuccess = -67901
+	ErrSecCertificateValidityPeriodTooLong ErrSecSuccessConstants = -67901
 	// ErrSecCodeSigningBadCertChainLength: Code signing encountered an incorrect certificate chain length.
-	ErrSecCodeSigningBadCertChainLength ErrSecSuccess = -67647
+	ErrSecCodeSigningBadCertChainLength ErrSecSuccessConstants = -67647
 	// ErrSecCodeSigningBadPathLengthConstraint: Code signing encountered an incorrect path length constraint.
-	ErrSecCodeSigningBadPathLengthConstraint ErrSecSuccess = -67649
+	ErrSecCodeSigningBadPathLengthConstraint ErrSecSuccessConstants = -67649
 	// ErrSecCodeSigningDevelopment: Code signing indicated use of a development-only certificate.
-	ErrSecCodeSigningDevelopment ErrSecSuccess = -67651
+	ErrSecCodeSigningDevelopment ErrSecSuccessConstants = -67651
 	// ErrSecCodeSigningNoBasicConstraints: Code signing found no basic constraints.
-	ErrSecCodeSigningNoBasicConstraints ErrSecSuccess = -67648
+	ErrSecCodeSigningNoBasicConstraints ErrSecSuccessConstants = -67648
 	// ErrSecCodeSigningNoExtendedKeyUsage: Code signing found no extended key usage.
-	ErrSecCodeSigningNoExtendedKeyUsage ErrSecSuccess = -67650
+	ErrSecCodeSigningNoExtendedKeyUsage ErrSecSuccessConstants = -67650
 	// ErrSecConversionError: A conversion error has occurred.
-	ErrSecConversionError ErrSecSuccess = -67594
+	ErrSecConversionError ErrSecSuccessConstants = -67594
 	// ErrSecCoreFoundationUnknown: An unknown Core Foundation error occurred.
-	ErrSecCoreFoundationUnknown ErrSecSuccess = -4960
+	ErrSecCoreFoundationUnknown ErrSecSuccessConstants = -4960
 	// ErrSecCreateChainFailed: The attempt to create a certificate chain failed.
-	ErrSecCreateChainFailed ErrSecSuccess = -25318
+	ErrSecCreateChainFailed ErrSecSuccessConstants = -25318
 	// ErrSecDataNotAvailable: The data is not available.
-	ErrSecDataNotAvailable ErrSecSuccess = -25316
+	ErrSecDataNotAvailable ErrSecSuccessConstants = -25316
 	// ErrSecDataNotModifiable: The data is not modifiable.
-	ErrSecDataNotModifiable ErrSecSuccess = -25317
+	ErrSecDataNotModifiable ErrSecSuccessConstants = -25317
 	// ErrSecDataTooLarge: The data is too large for the particular data type.
-	ErrSecDataTooLarge ErrSecSuccess = -25302
+	ErrSecDataTooLarge ErrSecSuccessConstants = -25302
 	// ErrSecDatabaseLocked: The database is locked.
-	ErrSecDatabaseLocked ErrSecSuccess = -67869
+	ErrSecDatabaseLocked ErrSecSuccessConstants = -67869
 	// ErrSecDatastoreIsOpen: The data store is open.
-	ErrSecDatastoreIsOpen ErrSecSuccess = -67870
+	ErrSecDatastoreIsOpen ErrSecSuccessConstants = -67870
 	// ErrSecDecode: Unable to decode the provided data.
-	ErrSecDecode ErrSecSuccess = -26275
+	ErrSecDecode ErrSecSuccessConstants = -26275
 	// ErrSecDeviceError: A device error was encountered.
-	ErrSecDeviceError ErrSecSuccess = -67727
+	ErrSecDeviceError ErrSecSuccessConstants = -67727
 	// ErrSecDeviceFailed: A device failure has occurred.
-	ErrSecDeviceFailed ErrSecSuccess = -67588
+	ErrSecDeviceFailed ErrSecSuccessConstants = -67588
 	// ErrSecDeviceReset: A device reset has occurred.
-	ErrSecDeviceReset ErrSecSuccess = -67587
+	ErrSecDeviceReset ErrSecSuccessConstants = -67587
 	// ErrSecDeviceVerifyFailed: A device verification failure has occurred.
-	ErrSecDeviceVerifyFailed ErrSecSuccess = -67812
+	ErrSecDeviceVerifyFailed ErrSecSuccessConstants = -67812
 	// ErrSecDiskFull: The disk is full.
-	ErrSecDiskFull ErrSecSuccess = -34
+	ErrSecDiskFull ErrSecSuccessConstants = -34
 	// ErrSecDuplicateCallback: More than one callback of the same name exists.
-	ErrSecDuplicateCallback ErrSecSuccess = -25297
+	ErrSecDuplicateCallback ErrSecSuccessConstants = -25297
 	// ErrSecDuplicateItem: The item already exists.
-	ErrSecDuplicateItem ErrSecSuccess = -25299
+	ErrSecDuplicateItem ErrSecSuccessConstants = -25299
 	// ErrSecDuplicateKeychain: A keychain with the same name already exists.
-	ErrSecDuplicateKeychain ErrSecSuccess = -25296
+	ErrSecDuplicateKeychain ErrSecSuccessConstants = -25296
 	// ErrSecEMMLoadFailed: The elective module manager load failed.
-	ErrSecEMMLoadFailed ErrSecSuccess = -67709
+	ErrSecEMMLoadFailed ErrSecSuccessConstants = -67709
 	// ErrSecEMMUnloadFailed: The elective module manager unload has failed.
-	ErrSecEMMUnloadFailed ErrSecSuccess = -67710
+	ErrSecEMMUnloadFailed ErrSecSuccessConstants = -67710
 	// ErrSecEndOfData: An end-of-data was detected.
-	ErrSecEndOfData ErrSecSuccess = -67634
+	ErrSecEndOfData ErrSecSuccessConstants = -67634
 	// ErrSecEventNotificationCallbackNotFound: An event notification callback was not found.
-	ErrSecEventNotificationCallbackNotFound ErrSecSuccess = -67723
+	ErrSecEventNotificationCallbackNotFound ErrSecSuccessConstants = -67723
 	// ErrSecExtendedKeyUsageNotCritical: The extended key usage extension was not marked critical.
-	ErrSecExtendedKeyUsageNotCritical ErrSecSuccess = -67881
+	ErrSecExtendedKeyUsageNotCritical ErrSecSuccessConstants = -67881
 	// ErrSecFieldSpecifiedMultiple: Too many fields were specified.
-	ErrSecFieldSpecifiedMultiple ErrSecSuccess = -67866
+	ErrSecFieldSpecifiedMultiple ErrSecSuccessConstants = -67866
 	// ErrSecFileTooBig: The file is too big.
-	ErrSecFileTooBig ErrSecSuccess = -67597
+	ErrSecFileTooBig ErrSecSuccessConstants = -67597
 	// ErrSecFunctionFailed: A function has failed.
-	ErrSecFunctionFailed ErrSecSuccess = -67677
+	ErrSecFunctionFailed ErrSecSuccessConstants = -67677
 	// ErrSecFunctionIntegrityFail: A function address is not within the verified module.
-	ErrSecFunctionIntegrityFail ErrSecSuccess = -67670
+	ErrSecFunctionIntegrityFail ErrSecSuccessConstants = -67670
 	// ErrSecHostNameMismatch: A host name mismatch has occurred.
-	ErrSecHostNameMismatch ErrSecSuccess = -67602
+	ErrSecHostNameMismatch ErrSecSuccessConstants = -67602
 	// ErrSecIDPFailure: The issuing distribution point is not valid.
-	ErrSecIDPFailure ErrSecSuccess = -67622
+	ErrSecIDPFailure ErrSecSuccessConstants = -67622
 	// ErrSecIO: I/O error.
-	ErrSecIO ErrSecSuccess = -36
+	ErrSecIO ErrSecSuccessConstants = -36
 	// ErrSecInDarkWake: The user interface cannot be displayed because the system is in a dark wake state.
-	ErrSecInDarkWake ErrSecSuccess = -25320
+	ErrSecInDarkWake ErrSecSuccessConstants = -25320
 	// ErrSecIncompatibleDatabaseBlob: The specified database has an incompatible blob.
-	ErrSecIncompatibleDatabaseBlob ErrSecSuccess = -67600
+	ErrSecIncompatibleDatabaseBlob ErrSecSuccessConstants = -67600
 	// ErrSecIncompatibleFieldFormat: The field format is incompatible.
-	ErrSecIncompatibleFieldFormat ErrSecSuccess = -67867
+	ErrSecIncompatibleFieldFormat ErrSecSuccessConstants = -67867
 	// ErrSecIncompatibleKeyBlob: The specified database has an incompatible key blob.
-	ErrSecIncompatibleKeyBlob ErrSecSuccess = -67601
+	ErrSecIncompatibleKeyBlob ErrSecSuccessConstants = -67601
 	// ErrSecIncompatibleVersion: The version is incompatible.
-	ErrSecIncompatibleVersion ErrSecSuccess = -67704
+	ErrSecIncompatibleVersion ErrSecSuccessConstants = -67704
 	// ErrSecIncompleteCertRevocationCheck: An incomplete certificate revocation check occurred.
-	ErrSecIncompleteCertRevocationCheck ErrSecSuccess = -67635
+	ErrSecIncompleteCertRevocationCheck ErrSecSuccessConstants = -67635
 	// ErrSecInputLengthError: An input length error occurred.
-	ErrSecInputLengthError ErrSecSuccess = -67724
+	ErrSecInputLengthError ErrSecSuccessConstants = -67724
 	// ErrSecInsufficientClientID: The client ID is incorrect.
-	ErrSecInsufficientClientID ErrSecSuccess = -67586
+	ErrSecInsufficientClientID ErrSecSuccessConstants = -67586
 	// ErrSecInsufficientCredentials: Insufficient credentials were detected.
-	ErrSecInsufficientCredentials ErrSecSuccess = -67822
+	ErrSecInsufficientCredentials ErrSecSuccessConstants = -67822
 	// ErrSecInteractionNotAllowed: Interaction with the Security Server is not allowed.
-	ErrSecInteractionNotAllowed ErrSecSuccess = -25308
+	ErrSecInteractionNotAllowed ErrSecSuccessConstants = -25308
 	// ErrSecInteractionRequired: User interaction is required.
-	ErrSecInteractionRequired ErrSecSuccess = -25315
+	ErrSecInteractionRequired ErrSecSuccessConstants = -25315
 	// ErrSecInternalComponent: An internal component experienced an error.
-	ErrSecInternalComponent ErrSecSuccess = -2070
+	ErrSecInternalComponent ErrSecSuccessConstants = -2070
 	// ErrSecInternalError: An internal error occurred.
-	ErrSecInternalError ErrSecSuccess = -67671
+	ErrSecInternalError ErrSecSuccessConstants = -67671
 	// ErrSecInvalidACL: An invalid access control list was detected.
-	ErrSecInvalidACL ErrSecSuccess = -67702
+	ErrSecInvalidACL ErrSecSuccessConstants = -67702
 	// ErrSecInvalidAccessCredentials: Invalid access credentials were detected.
-	ErrSecInvalidAccessCredentials ErrSecSuccess = -67700
+	ErrSecInvalidAccessCredentials ErrSecSuccessConstants = -67700
 	// ErrSecInvalidAccessRequest: The access request is invalid.
-	ErrSecInvalidAccessRequest ErrSecSuccess = -67876
+	ErrSecInvalidAccessRequest ErrSecSuccessConstants = -67876
 	// ErrSecInvalidAction: The action is invalid.
-	ErrSecInvalidAction ErrSecSuccess = -67823
+	ErrSecInvalidAction ErrSecSuccessConstants = -67823
 	// ErrSecInvalidAddinFunctionTable: An invalid add-in function table was detected.
-	ErrSecInvalidAddinFunctionTable ErrSecSuccess = -67716
+	ErrSecInvalidAddinFunctionTable ErrSecSuccessConstants = -67716
 	// ErrSecInvalidAlgorithm: An invalid algorithm was detected.
-	ErrSecInvalidAlgorithm ErrSecSuccess = -67747
+	ErrSecInvalidAlgorithm ErrSecSuccessConstants = -67747
 	// ErrSecInvalidAlgorithmParms: An algorithm parameters attribute is not valid.
-	ErrSecInvalidAlgorithmParms ErrSecSuccess = -67770
+	ErrSecInvalidAlgorithmParms ErrSecSuccessConstants = -67770
 	// ErrSecInvalidAttributeAccessCredentials: An access credentials attribute is not valid.
-	ErrSecInvalidAttributeAccessCredentials ErrSecSuccess = -67796
+	ErrSecInvalidAttributeAccessCredentials ErrSecSuccessConstants = -67796
 	// ErrSecInvalidAttributeBase: A base attribute is not valid.
-	ErrSecInvalidAttributeBase ErrSecSuccess = -67788
+	ErrSecInvalidAttributeBase ErrSecSuccessConstants = -67788
 	// ErrSecInvalidAttributeBlockSize: A block size attribute is not valid.
-	ErrSecInvalidAttributeBlockSize ErrSecSuccess = -67764
+	ErrSecInvalidAttributeBlockSize ErrSecSuccessConstants = -67764
 	// ErrSecInvalidAttributeDLDBHandle: A database handle attribute is not valid.
-	ErrSecInvalidAttributeDLDBHandle ErrSecSuccess = -67794
+	ErrSecInvalidAttributeDLDBHandle ErrSecSuccessConstants = -67794
 	// ErrSecInvalidAttributeEffectiveBits: An effective bits attribute is not valid.
-	ErrSecInvalidAttributeEffectiveBits ErrSecSuccess = -67778
+	ErrSecInvalidAttributeEffectiveBits ErrSecSuccessConstants = -67778
 	// ErrSecInvalidAttributeEndDate: An end date attribute is not valid.
-	ErrSecInvalidAttributeEndDate ErrSecSuccess = -67782
+	ErrSecInvalidAttributeEndDate ErrSecSuccessConstants = -67782
 	// ErrSecInvalidAttributeInitVector: An init vector attribute is not valid.
-	ErrSecInvalidAttributeInitVector ErrSecSuccess = -67750
+	ErrSecInvalidAttributeInitVector ErrSecSuccessConstants = -67750
 	// ErrSecInvalidAttributeIterationCount: An iteration count attribute is not valid.
-	ErrSecInvalidAttributeIterationCount ErrSecSuccess = -67792
+	ErrSecInvalidAttributeIterationCount ErrSecSuccessConstants = -67792
 	// ErrSecInvalidAttributeKey: A key attribute is not valid.
-	ErrSecInvalidAttributeKey ErrSecSuccess = -67748
+	ErrSecInvalidAttributeKey ErrSecSuccessConstants = -67748
 	// ErrSecInvalidAttributeKeyLength: A key length attribute is not valid.
-	ErrSecInvalidAttributeKeyLength ErrSecSuccess = -67762
+	ErrSecInvalidAttributeKeyLength ErrSecSuccessConstants = -67762
 	// ErrSecInvalidAttributeKeyType: A key type attribute is not valid.
-	ErrSecInvalidAttributeKeyType ErrSecSuccess = -67774
+	ErrSecInvalidAttributeKeyType ErrSecSuccessConstants = -67774
 	// ErrSecInvalidAttributeLabel: A label attribute is not valid.
-	ErrSecInvalidAttributeLabel ErrSecSuccess = -67772
+	ErrSecInvalidAttributeLabel ErrSecSuccessConstants = -67772
 	// ErrSecInvalidAttributeMode: A mode attribute is not valid.
-	ErrSecInvalidAttributeMode ErrSecSuccess = -67776
+	ErrSecInvalidAttributeMode ErrSecSuccessConstants = -67776
 	// ErrSecInvalidAttributeOutputSize: An output size attribute is not valid.
-	ErrSecInvalidAttributeOutputSize ErrSecSuccess = -67766
+	ErrSecInvalidAttributeOutputSize ErrSecSuccessConstants = -67766
 	// ErrSecInvalidAttributePadding: A padding attribute is not valid.
-	ErrSecInvalidAttributePadding ErrSecSuccess = -67754
+	ErrSecInvalidAttributePadding ErrSecSuccessConstants = -67754
 	// ErrSecInvalidAttributePassphrase: A passphrase attribute is not valid.
-	ErrSecInvalidAttributePassphrase ErrSecSuccess = -67760
+	ErrSecInvalidAttributePassphrase ErrSecSuccessConstants = -67760
 	// ErrSecInvalidAttributePrime: A prime attribute is not valid.
-	ErrSecInvalidAttributePrime ErrSecSuccess = -67786
+	ErrSecInvalidAttributePrime ErrSecSuccessConstants = -67786
 	// ErrSecInvalidAttributePrivateKeyFormat: A private key format attribute is not valid.
-	ErrSecInvalidAttributePrivateKeyFormat ErrSecSuccess = -67800
+	ErrSecInvalidAttributePrivateKeyFormat ErrSecSuccessConstants = -67800
 	// ErrSecInvalidAttributePublicKeyFormat: A public key format attribute is not valid.
-	ErrSecInvalidAttributePublicKeyFormat ErrSecSuccess = -67798
+	ErrSecInvalidAttributePublicKeyFormat ErrSecSuccessConstants = -67798
 	// ErrSecInvalidAttributeRandom: A random number attribute is not valid.
-	ErrSecInvalidAttributeRandom ErrSecSuccess = -67756
+	ErrSecInvalidAttributeRandom ErrSecSuccessConstants = -67756
 	// ErrSecInvalidAttributeRounds: The number of rounds attribute is not valid.
-	ErrSecInvalidAttributeRounds ErrSecSuccess = -67768
+	ErrSecInvalidAttributeRounds ErrSecSuccessConstants = -67768
 	// ErrSecInvalidAttributeSalt: A salt attribute is not valid.
-	ErrSecInvalidAttributeSalt ErrSecSuccess = -67752
+	ErrSecInvalidAttributeSalt ErrSecSuccessConstants = -67752
 	// ErrSecInvalidAttributeSeed: A seed attribute is not valid.
-	ErrSecInvalidAttributeSeed ErrSecSuccess = -67758
+	ErrSecInvalidAttributeSeed ErrSecSuccessConstants = -67758
 	// ErrSecInvalidAttributeStartDate: A start date attribute is not valid.
-	ErrSecInvalidAttributeStartDate ErrSecSuccess = -67780
+	ErrSecInvalidAttributeStartDate ErrSecSuccessConstants = -67780
 	// ErrSecInvalidAttributeSubprime: A subprime attribute is not valid.
-	ErrSecInvalidAttributeSubprime ErrSecSuccess = -67790
+	ErrSecInvalidAttributeSubprime ErrSecSuccessConstants = -67790
 	// ErrSecInvalidAttributeSymmetricKeyFormat: A symmetric key format attribute is not valid.
-	ErrSecInvalidAttributeSymmetricKeyFormat ErrSecSuccess = -67802
+	ErrSecInvalidAttributeSymmetricKeyFormat ErrSecSuccessConstants = -67802
 	// ErrSecInvalidAttributeVersion: A version attribute is not valid.
-	ErrSecInvalidAttributeVersion ErrSecSuccess = -67784
+	ErrSecInvalidAttributeVersion ErrSecSuccessConstants = -67784
 	// ErrSecInvalidAttributeWrappedKeyFormat: A wrapped key format attribute is not valid.
-	ErrSecInvalidAttributeWrappedKeyFormat ErrSecSuccess = -67804
+	ErrSecInvalidAttributeWrappedKeyFormat ErrSecSuccessConstants = -67804
 	// ErrSecInvalidAuthority: The authority is not valid.
-	ErrSecInvalidAuthority ErrSecSuccess = -67824
+	ErrSecInvalidAuthority ErrSecSuccessConstants = -67824
 	// ErrSecInvalidAuthorityKeyID: The authority key ID is not valid.
-	ErrSecInvalidAuthorityKeyID ErrSecSuccess = -67606
+	ErrSecInvalidAuthorityKeyID ErrSecSuccessConstants = -67606
 	// ErrSecInvalidBaseACLs: The base access control lists are not valid.
-	ErrSecInvalidBaseACLs ErrSecSuccess = -67851
+	ErrSecInvalidBaseACLs ErrSecSuccessConstants = -67851
 	// ErrSecInvalidBundleInfo: The bundle information is not valid.
-	ErrSecInvalidBundleInfo ErrSecSuccess = -67857
+	ErrSecInvalidBundleInfo ErrSecSuccessConstants = -67857
 	// ErrSecInvalidCRL: The certificate revocation list is not valid.
-	ErrSecInvalidCRL          ErrSecSuccess = -67830
-	ErrSecInvalidCRLAuthority ErrSecSuccess = -67827
+	ErrSecInvalidCRL          ErrSecSuccessConstants = -67830
+	ErrSecInvalidCRLAuthority ErrSecSuccessConstants = -67827
 	// ErrSecInvalidCRLEncoding: The certificate revocation list encoding is not valid.
-	ErrSecInvalidCRLEncoding ErrSecSuccess = -67828
+	ErrSecInvalidCRLEncoding ErrSecSuccessConstants = -67828
 	// ErrSecInvalidCRLGroup: An invalid certificate revocation list group was detected.
-	ErrSecInvalidCRLGroup ErrSecSuccess = -67816
+	ErrSecInvalidCRLGroup ErrSecSuccessConstants = -67816
 	// ErrSecInvalidCRLIndex: The certificate revocation list index is not valid.
-	ErrSecInvalidCRLIndex ErrSecSuccess = -67858
+	ErrSecInvalidCRLIndex ErrSecSuccessConstants = -67858
 	// ErrSecInvalidCRLType: The certificate revocation list type is not valid.
-	ErrSecInvalidCRLType ErrSecSuccess = -67829
+	ErrSecInvalidCRLType ErrSecSuccessConstants = -67829
 	// ErrSecInvalidCallback: The callback is not valid.
-	ErrSecInvalidCallback ErrSecSuccess = -25298
+	ErrSecInvalidCallback ErrSecSuccessConstants = -25298
 	// ErrSecInvalidCertAuthority: The certificate authority is not valid.
-	ErrSecInvalidCertAuthority ErrSecSuccess = -67826
+	ErrSecInvalidCertAuthority ErrSecSuccessConstants = -67826
 	// ErrSecInvalidCertificateGroup: An invalid certificate group was detected.
-	ErrSecInvalidCertificateGroup ErrSecSuccess = -67691
+	ErrSecInvalidCertificateGroup ErrSecSuccessConstants = -67691
 	// ErrSecInvalidCertificateRef: An invalid certificate reference was detected.
-	ErrSecInvalidCertificateRef ErrSecSuccess = -67690
+	ErrSecInvalidCertificateRef ErrSecSuccessConstants = -67690
 	// ErrSecInvalidContext: An invalid context was detected.
-	ErrSecInvalidContext ErrSecSuccess = -67746
+	ErrSecInvalidContext ErrSecSuccessConstants = -67746
 	// ErrSecInvalidDBList: An invalid DB list was detected.
-	ErrSecInvalidDBList ErrSecSuccess = -67681
+	ErrSecInvalidDBList ErrSecSuccessConstants = -67681
 	// ErrSecInvalidDBLocation: The database location is not valid.
-	ErrSecInvalidDBLocation ErrSecSuccess = -67875
+	ErrSecInvalidDBLocation ErrSecSuccessConstants = -67875
 	// ErrSecInvalidData: Invalid data was detected.
-	ErrSecInvalidData ErrSecSuccess = -67673
+	ErrSecInvalidData ErrSecSuccessConstants = -67673
 	// ErrSecInvalidDatabaseBlob: The specified database has an invalid blob.
-	ErrSecInvalidDatabaseBlob ErrSecSuccess = -67598
+	ErrSecInvalidDatabaseBlob ErrSecSuccessConstants = -67598
 	// ErrSecInvalidDigestAlgorithm: An invalid digest algorithm was detected.
-	ErrSecInvalidDigestAlgorithm ErrSecSuccess = -67815
+	ErrSecInvalidDigestAlgorithm ErrSecSuccessConstants = -67815
 	// ErrSecInvalidEncoding: The encoding is not valid.
-	ErrSecInvalidEncoding ErrSecSuccess = -67853
+	ErrSecInvalidEncoding ErrSecSuccessConstants = -67853
 	// ErrSecInvalidExtendedKeyUsage: The extended key usage is not valid.
-	ErrSecInvalidExtendedKeyUsage ErrSecSuccess = -67609
+	ErrSecInvalidExtendedKeyUsage ErrSecSuccessConstants = -67609
 	// ErrSecInvalidFormType: The form type is not valid.
-	ErrSecInvalidFormType ErrSecSuccess = -67831
+	ErrSecInvalidFormType ErrSecSuccessConstants = -67831
 	// ErrSecInvalidGUID: An invalid GUID was detected.
-	ErrSecInvalidGUID ErrSecSuccess = -67679
+	ErrSecInvalidGUID ErrSecSuccessConstants = -67679
 	// ErrSecInvalidHandle: An invalid handle was encountered.
-	ErrSecInvalidHandle ErrSecSuccess = -67680
+	ErrSecInvalidHandle ErrSecSuccessConstants = -67680
 	// ErrSecInvalidHandleUsage: The common security services manager handle does not match with the service type.
-	ErrSecInvalidHandleUsage ErrSecSuccess = -67668
+	ErrSecInvalidHandleUsage ErrSecSuccessConstants = -67668
 	// ErrSecInvalidID: The ID is not valid.
-	ErrSecInvalidID ErrSecSuccess = -67832
+	ErrSecInvalidID ErrSecSuccessConstants = -67832
 	// ErrSecInvalidIDLinkage: The ID linkage is not valid.
-	ErrSecInvalidIDLinkage ErrSecSuccess = -67610
+	ErrSecInvalidIDLinkage ErrSecSuccessConstants = -67610
 	// ErrSecInvalidIdentifier: The identifier is not valid.
-	ErrSecInvalidIdentifier ErrSecSuccess = -67833
+	ErrSecInvalidIdentifier ErrSecSuccessConstants = -67833
 	// ErrSecInvalidIndex: The index is not valid.
-	ErrSecInvalidIndex ErrSecSuccess = -67834
+	ErrSecInvalidIndex ErrSecSuccessConstants = -67834
 	// ErrSecInvalidIndexInfo: The index information is not valid.
-	ErrSecInvalidIndexInfo ErrSecSuccess = -67877
+	ErrSecInvalidIndexInfo ErrSecSuccessConstants = -67877
 	// ErrSecInvalidInputVector: The input vector is not valid.
-	ErrSecInvalidInputVector ErrSecSuccess = -67744
+	ErrSecInvalidInputVector ErrSecSuccessConstants = -67744
 	// ErrSecInvalidItemRef: The item reference is invalid.
-	ErrSecInvalidItemRef ErrSecSuccess = -25304
+	ErrSecInvalidItemRef ErrSecSuccessConstants = -25304
 	// ErrSecInvalidKeyAttributeMask: The key attribute mask is not valid.
-	ErrSecInvalidKeyAttributeMask ErrSecSuccess = -67738
+	ErrSecInvalidKeyAttributeMask ErrSecSuccessConstants = -67738
 	// ErrSecInvalidKeyBlob: The specified database has an invalid key blob.
-	ErrSecInvalidKeyBlob ErrSecSuccess = -67599
+	ErrSecInvalidKeyBlob ErrSecSuccessConstants = -67599
 	// ErrSecInvalidKeyFormat: The key format is not valid.
-	ErrSecInvalidKeyFormat ErrSecSuccess = -67742
+	ErrSecInvalidKeyFormat ErrSecSuccessConstants = -67742
 	// ErrSecInvalidKeyHierarchy: An invalid key hierarchy was detected.
-	ErrSecInvalidKeyHierarchy ErrSecSuccess = -67713
+	ErrSecInvalidKeyHierarchy ErrSecSuccessConstants = -67713
 	// ErrSecInvalidKeyLabel: The key label is not valid.
-	ErrSecInvalidKeyLabel ErrSecSuccess = -67740
+	ErrSecInvalidKeyLabel ErrSecSuccessConstants = -67740
 	// ErrSecInvalidKeyRef: An invalid key was encountered.
-	ErrSecInvalidKeyRef ErrSecSuccess = -67712
+	ErrSecInvalidKeyRef ErrSecSuccessConstants = -67712
 	// ErrSecInvalidKeyUsageForPolicy: The key usage is not valid for the specified policy.
-	ErrSecInvalidKeyUsageForPolicy ErrSecSuccess = -67608
+	ErrSecInvalidKeyUsageForPolicy ErrSecSuccessConstants = -67608
 	// ErrSecInvalidKeyUsageMask: The key usage mask is not valid.
-	ErrSecInvalidKeyUsageMask ErrSecSuccess = -67736
+	ErrSecInvalidKeyUsageMask ErrSecSuccessConstants = -67736
 	// ErrSecInvalidKeychain: The keychain is not valid.
-	ErrSecInvalidKeychain ErrSecSuccess = -25295
+	ErrSecInvalidKeychain ErrSecSuccessConstants = -25295
 	// ErrSecInvalidLoginName: An invalid login name was detected.
-	ErrSecInvalidLoginName ErrSecSuccess = -67813
+	ErrSecInvalidLoginName ErrSecSuccessConstants = -67813
 	// ErrSecInvalidModifyMode: The modify mode is not valid.
-	ErrSecInvalidModifyMode ErrSecSuccess = -67879
+	ErrSecInvalidModifyMode ErrSecSuccessConstants = -67879
 	// ErrSecInvalidName: An invalid name was detected.
-	ErrSecInvalidName ErrSecSuccess = -67689
+	ErrSecInvalidName ErrSecSuccessConstants = -67689
 	// ErrSecInvalidNetworkAddress: An invalid network address was detected.
-	ErrSecInvalidNetworkAddress ErrSecSuccess = -67683
+	ErrSecInvalidNetworkAddress ErrSecSuccessConstants = -67683
 	// ErrSecInvalidNewOwner: The new owner is not valid.
-	ErrSecInvalidNewOwner ErrSecSuccess = -67878
+	ErrSecInvalidNewOwner ErrSecSuccessConstants = -67878
 	// ErrSecInvalidNumberOfFields: An invalid number of fields were detected.
-	ErrSecInvalidNumberOfFields ErrSecSuccess = -67685
+	ErrSecInvalidNumberOfFields ErrSecSuccessConstants = -67685
 	// ErrSecInvalidOutputVector: The output vector is not valid.
-	ErrSecInvalidOutputVector ErrSecSuccess = -67745
+	ErrSecInvalidOutputVector ErrSecSuccessConstants = -67745
 	// ErrSecInvalidOwnerEdit: An invalid attempt to change the owner of an item.
-	ErrSecInvalidOwnerEdit ErrSecSuccess = -25244
+	ErrSecInvalidOwnerEdit ErrSecSuccessConstants = -25244
 	// ErrSecInvalidPVC: An invalid pointer validation checking policy was detected.
-	ErrSecInvalidPVC ErrSecSuccess = -67708
+	ErrSecInvalidPVC ErrSecSuccessConstants = -67708
 	// ErrSecInvalidParsingModule: The parsing module is not valid.
-	ErrSecInvalidParsingModule ErrSecSuccess = -67868
+	ErrSecInvalidParsingModule ErrSecSuccessConstants = -67868
 	// ErrSecInvalidPassthroughID: An invalid passthrough ID was detected.
-	ErrSecInvalidPassthroughID ErrSecSuccess = -67682
+	ErrSecInvalidPassthroughID ErrSecSuccessConstants = -67682
 	// ErrSecInvalidPasswordRef: The password reference is invalid.
-	ErrSecInvalidPasswordRef ErrSecSuccess = -25261
+	ErrSecInvalidPasswordRef ErrSecSuccessConstants = -25261
 	// ErrSecInvalidPointer: An invalid pointer was detected.
-	ErrSecInvalidPointer ErrSecSuccess = -67675
+	ErrSecInvalidPointer ErrSecSuccessConstants = -67675
 	// ErrSecInvalidPolicyIdentifiers: The policy identifiers are not valid.
-	ErrSecInvalidPolicyIdentifiers ErrSecSuccess = -67835
+	ErrSecInvalidPolicyIdentifiers ErrSecSuccessConstants = -67835
 	// ErrSecInvalidPrefsDomain: The preference domain specified is invalid.
-	ErrSecInvalidPrefsDomain ErrSecSuccess = -25319
+	ErrSecInvalidPrefsDomain ErrSecSuccessConstants = -25319
 	// ErrSecInvalidQuery: The specified query is not valid.
-	ErrSecInvalidQuery ErrSecSuccess = -67693
+	ErrSecInvalidQuery ErrSecSuccessConstants = -67693
 	// ErrSecInvalidReason: The trust policy reason is not valid.
-	ErrSecInvalidReason ErrSecSuccess = -67837
+	ErrSecInvalidReason ErrSecSuccessConstants = -67837
 	// ErrSecInvalidRecord: An invalid record was detected.
-	ErrSecInvalidRecord ErrSecSuccess = -67701
+	ErrSecInvalidRecord ErrSecSuccessConstants = -67701
 	// ErrSecInvalidRequestInputs: The request inputs are not valid.
-	ErrSecInvalidRequestInputs ErrSecSuccess = -67838
+	ErrSecInvalidRequestInputs ErrSecSuccessConstants = -67838
 	// ErrSecInvalidRequestor: The requestor is not valid.
-	ErrSecInvalidRequestor ErrSecSuccess = -67855
+	ErrSecInvalidRequestor ErrSecSuccessConstants = -67855
 	// ErrSecInvalidResponseVector: The response vector is not valid.
-	ErrSecInvalidResponseVector ErrSecSuccess = -67839
+	ErrSecInvalidResponseVector ErrSecSuccessConstants = -67839
 	// ErrSecInvalidRoot: The root or anchor certificate is not valid.
-	ErrSecInvalidRoot ErrSecSuccess = -67612
+	ErrSecInvalidRoot ErrSecSuccessConstants = -67612
 	// ErrSecInvalidSampleValue: An invalid sample value was detected.
-	ErrSecInvalidSampleValue ErrSecSuccess = -67703
+	ErrSecInvalidSampleValue ErrSecSuccessConstants = -67703
 	// ErrSecInvalidScope: An invalid scope was detected.
-	ErrSecInvalidScope ErrSecSuccess = -67706
+	ErrSecInvalidScope ErrSecSuccessConstants = -67706
 	// ErrSecInvalidSearchRef: The search reference is invalid.
-	ErrSecInvalidSearchRef ErrSecSuccess = -25305
+	ErrSecInvalidSearchRef ErrSecSuccessConstants = -25305
 	// ErrSecInvalidServiceMask: An invalid service mask was detected.
-	ErrSecInvalidServiceMask ErrSecSuccess = -67717
+	ErrSecInvalidServiceMask ErrSecSuccessConstants = -67717
 	// ErrSecInvalidSignature: An invalid signature was detected.
-	ErrSecInvalidSignature ErrSecSuccess = -67688
+	ErrSecInvalidSignature ErrSecSuccessConstants = -67688
 	// ErrSecInvalidStopOnPolicy: The stop-on policy is not valid.
-	ErrSecInvalidStopOnPolicy ErrSecSuccess = -67840
+	ErrSecInvalidStopOnPolicy ErrSecSuccessConstants = -67840
 	// ErrSecInvalidSubServiceID: An invalid sub-service ID was detected.
-	ErrSecInvalidSubServiceID ErrSecSuccess = -67719
+	ErrSecInvalidSubServiceID ErrSecSuccessConstants = -67719
 	// ErrSecInvalidSubjectKeyID: The subject key ID is not valid.
-	ErrSecInvalidSubjectKeyID ErrSecSuccess = -67607
+	ErrSecInvalidSubjectKeyID ErrSecSuccessConstants = -67607
 	// ErrSecInvalidSubjectName: An invalid certificate subject name was detected.
-	ErrSecInvalidSubjectName ErrSecSuccess = -67655
+	ErrSecInvalidSubjectName ErrSecSuccessConstants = -67655
 	// ErrSecInvalidTimeString: The time specified is not valid.
-	ErrSecInvalidTimeString ErrSecSuccess = -67836
+	ErrSecInvalidTimeString ErrSecSuccessConstants = -67836
 	// ErrSecInvalidTrustSetting: The trust setting is invalid.
-	ErrSecInvalidTrustSetting ErrSecSuccess = -25242
+	ErrSecInvalidTrustSetting ErrSecSuccessConstants = -25242
 	// ErrSecInvalidTrustSettings: The trust settings record is corrupted.
-	ErrSecInvalidTrustSettings ErrSecSuccess = -25262
+	ErrSecInvalidTrustSettings ErrSecSuccessConstants = -25262
 	// ErrSecInvalidTuple: The tuple is not valid.
-	ErrSecInvalidTuple ErrSecSuccess = -67841
+	ErrSecInvalidTuple ErrSecSuccessConstants = -67841
 	// ErrSecInvalidTupleCredentials: The tuple credentials are not valid.
-	ErrSecInvalidTupleCredentials ErrSecSuccess = -67852
+	ErrSecInvalidTupleCredentials ErrSecSuccessConstants = -67852
 	// ErrSecInvalidTupleGroup: The tuple group is not valid.
-	ErrSecInvalidTupleGroup ErrSecSuccess = -67850
+	ErrSecInvalidTupleGroup ErrSecSuccessConstants = -67850
 	// ErrSecInvalidValidityPeriod: The validity period is not valid.
-	ErrSecInvalidValidityPeriod ErrSecSuccess = -67854
+	ErrSecInvalidValidityPeriod ErrSecSuccessConstants = -67854
 	// ErrSecInvalidValue: An invalid value was detected.
-	ErrSecInvalidValue ErrSecSuccess = -67694
+	ErrSecInvalidValue ErrSecSuccessConstants = -67694
 	// ErrSecItemNotFound: The item cannot be found.
-	ErrSecItemNotFound ErrSecSuccess = -25300
+	ErrSecItemNotFound ErrSecSuccessConstants = -25300
 	// ErrSecKeyBlobTypeIncorrect: The key blob type is incorrect.
-	ErrSecKeyBlobTypeIncorrect ErrSecSuccess = -67732
+	ErrSecKeyBlobTypeIncorrect ErrSecSuccessConstants = -67732
 	// ErrSecKeyHeaderInconsistent: The key header is inconsistent.
-	ErrSecKeyHeaderInconsistent ErrSecSuccess = -67733
+	ErrSecKeyHeaderInconsistent ErrSecSuccessConstants = -67733
 	// ErrSecKeyIsSensitive: The key must be wrapped to be exported.
-	ErrSecKeyIsSensitive ErrSecSuccess = -25258
+	ErrSecKeyIsSensitive ErrSecSuccessConstants = -25258
 	// ErrSecKeySizeNotAllowed: The key size is not allowed.
-	ErrSecKeySizeNotAllowed ErrSecSuccess = -25311
+	ErrSecKeySizeNotAllowed ErrSecSuccessConstants = -25311
 	// ErrSecKeyUsageIncorrect: The key usage is incorrect.
-	ErrSecKeyUsageIncorrect ErrSecSuccess = -67731
+	ErrSecKeyUsageIncorrect ErrSecSuccessConstants = -67731
 	// ErrSecLibraryReferenceNotFound: A library reference was not found.
-	ErrSecLibraryReferenceNotFound ErrSecSuccess = -67715
+	ErrSecLibraryReferenceNotFound ErrSecSuccessConstants = -67715
 	// ErrSecMDSError: A module directory service error occurred.
-	ErrSecMDSError ErrSecSuccess = -67674
+	ErrSecMDSError ErrSecSuccessConstants = -67674
 	// ErrSecMemoryError: A memory error occurred.
-	ErrSecMemoryError ErrSecSuccess = -67672
+	ErrSecMemoryError ErrSecSuccessConstants = -67672
 	// ErrSecMissingAlgorithmParms: An algorithm parameters attribute is missing.
-	ErrSecMissingAlgorithmParms ErrSecSuccess = -67771
+	ErrSecMissingAlgorithmParms ErrSecSuccessConstants = -67771
 	// ErrSecMissingAttributeAccessCredentials: An access credentials attribute is missing.
-	ErrSecMissingAttributeAccessCredentials ErrSecSuccess = -67797
+	ErrSecMissingAttributeAccessCredentials ErrSecSuccessConstants = -67797
 	// ErrSecMissingAttributeBase: A base attribute is missing.
-	ErrSecMissingAttributeBase ErrSecSuccess = -67789
+	ErrSecMissingAttributeBase ErrSecSuccessConstants = -67789
 	// ErrSecMissingAttributeBlockSize: A block size attribute is missing.
-	ErrSecMissingAttributeBlockSize ErrSecSuccess = -67765
+	ErrSecMissingAttributeBlockSize ErrSecSuccessConstants = -67765
 	// ErrSecMissingAttributeDLDBHandle: A database handle attribute is missing.
-	ErrSecMissingAttributeDLDBHandle ErrSecSuccess = -67795
+	ErrSecMissingAttributeDLDBHandle ErrSecSuccessConstants = -67795
 	// ErrSecMissingAttributeEffectiveBits: An effective bits attribute is missing.
-	ErrSecMissingAttributeEffectiveBits ErrSecSuccess = -67779
+	ErrSecMissingAttributeEffectiveBits ErrSecSuccessConstants = -67779
 	// ErrSecMissingAttributeEndDate: An end date attribute is missing.
-	ErrSecMissingAttributeEndDate ErrSecSuccess = -67783
+	ErrSecMissingAttributeEndDate ErrSecSuccessConstants = -67783
 	// ErrSecMissingAttributeInitVector: An init vector attribute is missing.
-	ErrSecMissingAttributeInitVector ErrSecSuccess = -67751
+	ErrSecMissingAttributeInitVector ErrSecSuccessConstants = -67751
 	// ErrSecMissingAttributeIterationCount: An iteration count attribute is missing.
-	ErrSecMissingAttributeIterationCount ErrSecSuccess = -67793
+	ErrSecMissingAttributeIterationCount ErrSecSuccessConstants = -67793
 	// ErrSecMissingAttributeKey: A key attribute is missing.
-	ErrSecMissingAttributeKey ErrSecSuccess = -67749
+	ErrSecMissingAttributeKey ErrSecSuccessConstants = -67749
 	// ErrSecMissingAttributeKeyLength: A key length attribute is missing.
-	ErrSecMissingAttributeKeyLength ErrSecSuccess = -67763
+	ErrSecMissingAttributeKeyLength ErrSecSuccessConstants = -67763
 	// ErrSecMissingAttributeKeyType: A key type attribute is missing.
-	ErrSecMissingAttributeKeyType ErrSecSuccess = -67775
+	ErrSecMissingAttributeKeyType ErrSecSuccessConstants = -67775
 	// ErrSecMissingAttributeLabel: A label attribute is missing.
-	ErrSecMissingAttributeLabel ErrSecSuccess = -67773
+	ErrSecMissingAttributeLabel ErrSecSuccessConstants = -67773
 	// ErrSecMissingAttributeMode: A mode attribute is missing.
-	ErrSecMissingAttributeMode ErrSecSuccess = -67777
+	ErrSecMissingAttributeMode ErrSecSuccessConstants = -67777
 	// ErrSecMissingAttributeOutputSize: An output size attribute is missing.
-	ErrSecMissingAttributeOutputSize ErrSecSuccess = -67767
+	ErrSecMissingAttributeOutputSize ErrSecSuccessConstants = -67767
 	// ErrSecMissingAttributePadding: A padding attribute is missing.
-	ErrSecMissingAttributePadding ErrSecSuccess = -67755
+	ErrSecMissingAttributePadding ErrSecSuccessConstants = -67755
 	// ErrSecMissingAttributePassphrase: A passphrase attribute is missing.
-	ErrSecMissingAttributePassphrase ErrSecSuccess = -67761
+	ErrSecMissingAttributePassphrase ErrSecSuccessConstants = -67761
 	// ErrSecMissingAttributePrime: A prime attribute is missing.
-	ErrSecMissingAttributePrime ErrSecSuccess = -67787
+	ErrSecMissingAttributePrime ErrSecSuccessConstants = -67787
 	// ErrSecMissingAttributePrivateKeyFormat: A private key format attribute is missing.
-	ErrSecMissingAttributePrivateKeyFormat ErrSecSuccess = -67801
+	ErrSecMissingAttributePrivateKeyFormat ErrSecSuccessConstants = -67801
 	// ErrSecMissingAttributePublicKeyFormat: A public key format attribute is missing.
-	ErrSecMissingAttributePublicKeyFormat ErrSecSuccess = -67799
+	ErrSecMissingAttributePublicKeyFormat ErrSecSuccessConstants = -67799
 	// ErrSecMissingAttributeRandom: A random number attribute is missing.
-	ErrSecMissingAttributeRandom ErrSecSuccess = -67757
+	ErrSecMissingAttributeRandom ErrSecSuccessConstants = -67757
 	// ErrSecMissingAttributeRounds: The number of rounds attribute is missing.
-	ErrSecMissingAttributeRounds ErrSecSuccess = -67769
+	ErrSecMissingAttributeRounds ErrSecSuccessConstants = -67769
 	// ErrSecMissingAttributeSalt: A salt attribute is missing.
-	ErrSecMissingAttributeSalt ErrSecSuccess = -67753
+	ErrSecMissingAttributeSalt ErrSecSuccessConstants = -67753
 	// ErrSecMissingAttributeSeed: A seed attribute is missing.
-	ErrSecMissingAttributeSeed ErrSecSuccess = -67759
+	ErrSecMissingAttributeSeed ErrSecSuccessConstants = -67759
 	// ErrSecMissingAttributeStartDate: A start date attribute is missing.
-	ErrSecMissingAttributeStartDate ErrSecSuccess = -67781
+	ErrSecMissingAttributeStartDate ErrSecSuccessConstants = -67781
 	// ErrSecMissingAttributeSubprime: A subprime attribute is missing.
-	ErrSecMissingAttributeSubprime ErrSecSuccess = -67791
+	ErrSecMissingAttributeSubprime ErrSecSuccessConstants = -67791
 	// ErrSecMissingAttributeSymmetricKeyFormat: A symmetric key format attribute is missing.
-	ErrSecMissingAttributeSymmetricKeyFormat ErrSecSuccess = -67803
+	ErrSecMissingAttributeSymmetricKeyFormat ErrSecSuccessConstants = -67803
 	// ErrSecMissingAttributeVersion: A version attribute is missing.
-	ErrSecMissingAttributeVersion ErrSecSuccess = -67785
+	ErrSecMissingAttributeVersion ErrSecSuccessConstants = -67785
 	// ErrSecMissingAttributeWrappedKeyFormat: A wrapped key format attribute is missing.
-	ErrSecMissingAttributeWrappedKeyFormat ErrSecSuccess = -67805
+	ErrSecMissingAttributeWrappedKeyFormat ErrSecSuccessConstants = -67805
 	// ErrSecMissingEntitlement: A required entitlement is missing.
-	ErrSecMissingEntitlement            ErrSecSuccess = -34018
-	ErrSecMissingQualifiedCertStatement ErrSecSuccess = -67904
+	ErrSecMissingEntitlement            ErrSecSuccessConstants = -34018
+	ErrSecMissingQualifiedCertStatement ErrSecSuccessConstants = -67904
 	// ErrSecMissingRequiredExtension: A required certificate extension is missing.
-	ErrSecMissingRequiredExtension ErrSecSuccess = -67880
+	ErrSecMissingRequiredExtension ErrSecSuccessConstants = -67880
 	// ErrSecMissingValue: A missing value was detected.
-	ErrSecMissingValue ErrSecSuccess = -67871
+	ErrSecMissingValue ErrSecSuccessConstants = -67871
 	// ErrSecMobileMeCSRVerifyFailure: A MobileMe certificate signing request verification failure occurred.
-	ErrSecMobileMeCSRVerifyFailure ErrSecSuccess = -67665
+	ErrSecMobileMeCSRVerifyFailure ErrSecSuccessConstants = -67665
 	// ErrSecMobileMeFailedConsistencyCheck: MobileMe found a failed consistency check.
-	ErrSecMobileMeFailedConsistencyCheck ErrSecSuccess = -67666
+	ErrSecMobileMeFailedConsistencyCheck ErrSecSuccessConstants = -67666
 	// ErrSecMobileMeNoRequestPending: MobileMe has no request pending.
-	ErrSecMobileMeNoRequestPending ErrSecSuccess = -67664
+	ErrSecMobileMeNoRequestPending ErrSecSuccessConstants = -67664
 	// ErrSecMobileMeRequestAlreadyPending: A MobileMe request is already pending.
-	ErrSecMobileMeRequestAlreadyPending ErrSecSuccess = -67663
+	ErrSecMobileMeRequestAlreadyPending ErrSecSuccessConstants = -67663
 	// ErrSecMobileMeRequestQueued: The MobileMe request will be sent during the next connection.
-	ErrSecMobileMeRequestQueued ErrSecSuccess = -67657
+	ErrSecMobileMeRequestQueued ErrSecSuccessConstants = -67657
 	// ErrSecMobileMeRequestRedirected: The MobileMe request was redirected.
-	ErrSecMobileMeRequestRedirected ErrSecSuccess = -67658
+	ErrSecMobileMeRequestRedirected ErrSecSuccessConstants = -67658
 	// ErrSecMobileMeServerAlreadyExists: The MobileMe server reported that the item already exists.
-	ErrSecMobileMeServerAlreadyExists ErrSecSuccess = -67661
+	ErrSecMobileMeServerAlreadyExists ErrSecSuccessConstants = -67661
 	// ErrSecMobileMeServerError: A MobileMe server error occurred.
-	ErrSecMobileMeServerError ErrSecSuccess = -67659
+	ErrSecMobileMeServerError ErrSecSuccessConstants = -67659
 	// ErrSecMobileMeServerNotAvailable: The MobileMe server is not available.
-	ErrSecMobileMeServerNotAvailable ErrSecSuccess = -67660
+	ErrSecMobileMeServerNotAvailable ErrSecSuccessConstants = -67660
 	// ErrSecMobileMeServerServiceErr: A MobileMe service error occurred.
-	ErrSecMobileMeServerServiceErr ErrSecSuccess = -67662
+	ErrSecMobileMeServerServiceErr ErrSecSuccessConstants = -67662
 	// ErrSecModuleManagerInitializeFailed: A module failed to initialize.
-	ErrSecModuleManagerInitializeFailed ErrSecSuccess = -67721
+	ErrSecModuleManagerInitializeFailed ErrSecSuccessConstants = -67721
 	// ErrSecModuleManagerNotFound: A module was not found.
-	ErrSecModuleManagerNotFound ErrSecSuccess = -67722
+	ErrSecModuleManagerNotFound ErrSecSuccessConstants = -67722
 	// ErrSecModuleManifestVerifyFailed: A module manifest verification failure occurred.
-	ErrSecModuleManifestVerifyFailed ErrSecSuccess = -67678
+	ErrSecModuleManifestVerifyFailed ErrSecSuccessConstants = -67678
 	// ErrSecModuleNotLoaded: A module was not loaded.
-	ErrSecModuleNotLoaded ErrSecSuccess = -67718
+	ErrSecModuleNotLoaded ErrSecSuccessConstants = -67718
 	// ErrSecMultiplePrivKeys: An attempt was made to import multiple private keys.
-	ErrSecMultiplePrivKeys ErrSecSuccess = -25259
+	ErrSecMultiplePrivKeys ErrSecSuccessConstants = -25259
 	// ErrSecMultipleValuesUnsupported: Multiple values are not supported.
-	ErrSecMultipleValuesUnsupported ErrSecSuccess = -67842
+	ErrSecMultipleValuesUnsupported ErrSecSuccessConstants = -67842
 	// ErrSecNetworkFailure: A network failure occurred.
-	ErrSecNetworkFailure ErrSecSuccess = -67636
+	ErrSecNetworkFailure ErrSecSuccessConstants = -67636
 	// ErrSecNoAccessForItem: The specified item has no access control.
-	ErrSecNoAccessForItem ErrSecSuccess = -25243
+	ErrSecNoAccessForItem ErrSecSuccessConstants = -25243
 	// ErrSecNoBasicConstraints: No basic constraints were found.
-	ErrSecNoBasicConstraints ErrSecSuccess = -67604
+	ErrSecNoBasicConstraints ErrSecSuccessConstants = -67604
 	// ErrSecNoBasicConstraintsCA: No basic CA constraints were found.
-	ErrSecNoBasicConstraintsCA ErrSecSuccess = -67605
+	ErrSecNoBasicConstraintsCA ErrSecSuccessConstants = -67605
 	// ErrSecNoCertificateModule: There is no certificate module available.
-	ErrSecNoCertificateModule ErrSecSuccess = -25313
+	ErrSecNoCertificateModule ErrSecSuccessConstants = -25313
 	// ErrSecNoDefaultAuthority: No default authority was detected.
-	ErrSecNoDefaultAuthority ErrSecSuccess = -67844
+	ErrSecNoDefaultAuthority ErrSecSuccessConstants = -67844
 	// ErrSecNoDefaultKeychain: A default keychain does not exist.
-	ErrSecNoDefaultKeychain ErrSecSuccess = -25307
+	ErrSecNoDefaultKeychain ErrSecSuccessConstants = -25307
 	// ErrSecNoFieldValues: No field values were detected.
-	ErrSecNoFieldValues ErrSecSuccess = -67859
+	ErrSecNoFieldValues ErrSecSuccessConstants = -67859
 	// ErrSecNoPolicyModule: There is no policy module available.
-	ErrSecNoPolicyModule ErrSecSuccess = -25314
+	ErrSecNoPolicyModule ErrSecSuccessConstants = -25314
 	// ErrSecNoStorageModule: There is no storage module available.
-	ErrSecNoStorageModule ErrSecSuccess = -25312
+	ErrSecNoStorageModule ErrSecSuccessConstants = -25312
 	// ErrSecNoSuchAttr: The attribute does not exist.
-	ErrSecNoSuchAttr ErrSecSuccess = -25303
+	ErrSecNoSuchAttr ErrSecSuccessConstants = -25303
 	// ErrSecNoSuchClass: The keychain item class does not exist.
-	ErrSecNoSuchClass ErrSecSuccess = -25306
+	ErrSecNoSuchClass ErrSecSuccessConstants = -25306
 	// ErrSecNoSuchKeychain: The keychain does not exist.
-	ErrSecNoSuchKeychain ErrSecSuccess = -25294
+	ErrSecNoSuchKeychain ErrSecSuccessConstants = -25294
 	// ErrSecNoTrustSettings: No trust settings were found.
-	ErrSecNoTrustSettings ErrSecSuccess = -25263
+	ErrSecNoTrustSettings ErrSecSuccessConstants = -25263
 	// ErrSecNotAvailable: No trust results are available.
-	ErrSecNotAvailable ErrSecSuccess = -25291
+	ErrSecNotAvailable ErrSecSuccessConstants = -25291
 	// ErrSecNotInitialized: A function was called without initializing the common security services manager.
-	ErrSecNotInitialized ErrSecSuccess = -67667
+	ErrSecNotInitialized ErrSecSuccessConstants = -67667
 	// ErrSecNotLoggedIn: You are not logged in.
-	ErrSecNotLoggedIn ErrSecSuccess = -67729
+	ErrSecNotLoggedIn ErrSecSuccessConstants = -67729
 	// ErrSecNotSigner: The certificate is not signed by its proposed parent.
-	ErrSecNotSigner ErrSecSuccess = -26267
+	ErrSecNotSigner ErrSecSuccessConstants = -26267
 	// ErrSecNotTrusted: The trust policy is not trusted.
-	ErrSecNotTrusted ErrSecSuccess = -67843
+	ErrSecNotTrusted ErrSecSuccessConstants = -67843
 	// ErrSecOCSPBadRequest: The online certificate status protocol (OCSP) request is incorrect or cannot be parsed.
-	ErrSecOCSPBadRequest ErrSecSuccess = -67631
+	ErrSecOCSPBadRequest ErrSecSuccessConstants = -67631
 	// ErrSecOCSPBadResponse: The online certificate status protocol (OCSP) response is incorrect or cannot be parsed.
-	ErrSecOCSPBadResponse ErrSecSuccess = -67630
+	ErrSecOCSPBadResponse ErrSecSuccessConstants = -67630
 	// ErrSecOCSPNoSigner: The online certificate status protocol (OCSP) response has no signer.
-	ErrSecOCSPNoSigner ErrSecSuccess = -67640
+	ErrSecOCSPNoSigner ErrSecSuccessConstants = -67640
 	// ErrSecOCSPNotTrustedToAnchor: The online certificate status protocol (OCSP) response is not trusted to a root or anchor certificate.
-	ErrSecOCSPNotTrustedToAnchor ErrSecSuccess = -67637
+	ErrSecOCSPNotTrustedToAnchor ErrSecSuccessConstants = -67637
 	// ErrSecOCSPResponderInternalError: The online certificate status protocol (OCSP) responder detected an internal error.
-	ErrSecOCSPResponderInternalError ErrSecSuccess = -67642
+	ErrSecOCSPResponderInternalError ErrSecSuccessConstants = -67642
 	// ErrSecOCSPResponderMalformedReq: The online certificate status protocol (OCSP) responder detected a malformed request.
-	ErrSecOCSPResponderMalformedReq ErrSecSuccess = -67641
+	ErrSecOCSPResponderMalformedReq ErrSecSuccessConstants = -67641
 	// ErrSecOCSPResponderSignatureRequired: The online certificate status protocol (OCSP) responder requires a signature.
-	ErrSecOCSPResponderSignatureRequired ErrSecSuccess = -67644
+	ErrSecOCSPResponderSignatureRequired ErrSecSuccessConstants = -67644
 	// ErrSecOCSPResponderTryLater: The online certificate status protocol (OCSP) responder is busy, try again later.
-	ErrSecOCSPResponderTryLater ErrSecSuccess = -67643
+	ErrSecOCSPResponderTryLater ErrSecSuccessConstants = -67643
 	// ErrSecOCSPResponderUnauthorized: The online certificate status protocol (OCSP) responder rejects the request as unauthorized.
-	ErrSecOCSPResponderUnauthorized ErrSecSuccess = -67645
+	ErrSecOCSPResponderUnauthorized ErrSecSuccessConstants = -67645
 	// ErrSecOCSPResponseNonceMismatch: The online certificate status protocol (OCSP) response nonce does not match the request.
-	ErrSecOCSPResponseNonceMismatch ErrSecSuccess = -67646
+	ErrSecOCSPResponseNonceMismatch ErrSecSuccessConstants = -67646
 	// ErrSecOCSPSignatureError: The online certificate status protocol (OCSP) response has an invalid signature.
-	ErrSecOCSPSignatureError ErrSecSuccess = -67639
+	ErrSecOCSPSignatureError ErrSecSuccessConstants = -67639
 	// ErrSecOCSPStatusUnrecognized: The online certificate status protocol (OCSP) server does not recognize this certificate.
-	ErrSecOCSPStatusUnrecognized ErrSecSuccess = -67633
+	ErrSecOCSPStatusUnrecognized ErrSecSuccessConstants = -67633
 	// ErrSecOCSPUnavailable: The online certificate status protocol (OCSP) service is unavailable.
-	ErrSecOCSPUnavailable ErrSecSuccess = -67632
+	ErrSecOCSPUnavailable ErrSecSuccessConstants = -67632
 	// ErrSecOpWr: The file is already open with write permission.
-	ErrSecOpWr ErrSecSuccess = -49
+	ErrSecOpWr ErrSecSuccessConstants = -49
 	// ErrSecOutputLengthError: An output length error was detected.
-	ErrSecOutputLengthError ErrSecSuccess = -67725
+	ErrSecOutputLengthError ErrSecSuccessConstants = -67725
 	// ErrSecPVCAlreadyConfigured: The PVC is already configured.
-	ErrSecPVCAlreadyConfigured ErrSecSuccess = -67707
+	ErrSecPVCAlreadyConfigured ErrSecSuccessConstants = -67707
 	// ErrSecPVCReferentNotFound: A reference to the calling module was not found in the list of authorized callers.
-	ErrSecPVCReferentNotFound ErrSecSuccess = -67669
+	ErrSecPVCReferentNotFound ErrSecSuccessConstants = -67669
 	// ErrSecParam: One or more parameters passed to the function are not valid.
-	ErrSecParam ErrSecSuccess = -50
+	ErrSecParam ErrSecSuccessConstants = -50
 	// ErrSecPassphraseRequired: A password is required for import or export.
-	ErrSecPassphraseRequired ErrSecSuccess = -25260
+	ErrSecPassphraseRequired ErrSecSuccessConstants = -25260
 	// ErrSecPathLengthConstraintExceeded: The path length constraint was exceeded.
-	ErrSecPathLengthConstraintExceeded ErrSecSuccess = -67611
+	ErrSecPathLengthConstraintExceeded ErrSecSuccessConstants = -67611
 	// ErrSecPkcs12VerifyFailure: MAC verification failed during PKCS12 Import.
-	ErrSecPkcs12VerifyFailure ErrSecSuccess = -25264
+	ErrSecPkcs12VerifyFailure ErrSecSuccessConstants = -25264
 	// ErrSecPolicyNotFound: The specified policy cannot be found.
-	ErrSecPolicyNotFound ErrSecSuccess = -25241
+	ErrSecPolicyNotFound ErrSecSuccessConstants = -25241
 	// ErrSecPrivilegeNotGranted: The privilege is not granted.
-	ErrSecPrivilegeNotGranted ErrSecSuccess = -67705
+	ErrSecPrivilegeNotGranted ErrSecSuccessConstants = -67705
 	// ErrSecPrivilegeNotSupported: The privilege is not supported.
-	ErrSecPrivilegeNotSupported ErrSecSuccess = -67726
+	ErrSecPrivilegeNotSupported ErrSecSuccessConstants = -67726
 	// ErrSecPublicKeyInconsistent: The public key is inconsistent.
-	ErrSecPublicKeyInconsistent ErrSecSuccess = -67811
+	ErrSecPublicKeyInconsistent ErrSecSuccessConstants = -67811
 	// ErrSecQuerySizeUnknown: The query size is unknown.
-	ErrSecQuerySizeUnknown ErrSecSuccess = -67809
+	ErrSecQuerySizeUnknown ErrSecSuccessConstants = -67809
 	// ErrSecQuotaExceeded: The quota was exceeded.
-	ErrSecQuotaExceeded ErrSecSuccess = -67596
+	ErrSecQuotaExceeded ErrSecSuccessConstants = -67596
 	// ErrSecReadOnly: Read-only error.
-	ErrSecReadOnly ErrSecSuccess = -25292
+	ErrSecReadOnly ErrSecSuccessConstants = -25292
 	// ErrSecReadOnlyAttr: The attribute is read-only.
-	ErrSecReadOnlyAttr ErrSecSuccess = -25309
+	ErrSecReadOnlyAttr ErrSecSuccessConstants = -25309
 	// ErrSecRecordModified: The record is modified.
-	ErrSecRecordModified ErrSecSuccess = -67638
+	ErrSecRecordModified ErrSecSuccessConstants = -67638
 	// ErrSecRejectedForm: The trust policy has a rejected form.
-	ErrSecRejectedForm ErrSecSuccess = -67845
+	ErrSecRejectedForm ErrSecSuccessConstants = -67845
 	// ErrSecRequestDescriptor: The request descriptor is not valid.
-	ErrSecRequestDescriptor ErrSecSuccess = -67856
+	ErrSecRequestDescriptor ErrSecSuccessConstants = -67856
 	// ErrSecRequestLost: The request is lost.
-	ErrSecRequestLost ErrSecSuccess = -67846
+	ErrSecRequestLost ErrSecSuccessConstants = -67846
 	// ErrSecRequestRejected: The request is rejected.
-	ErrSecRequestRejected ErrSecSuccess = -67847
+	ErrSecRequestRejected ErrSecSuccessConstants = -67847
 	// ErrSecResourceSignBadCertChainLength: Resource signing detects an incorrect certificate chain length.
-	ErrSecResourceSignBadCertChainLength ErrSecSuccess = -67652
+	ErrSecResourceSignBadCertChainLength ErrSecSuccessConstants = -67652
 	// ErrSecResourceSignBadExtKeyUsage: Resource signing detects an error in the extended key usage.
-	ErrSecResourceSignBadExtKeyUsage ErrSecSuccess = -67653
-	ErrSecRestrictedAPI              ErrSecSuccess = -34020
+	ErrSecResourceSignBadExtKeyUsage ErrSecSuccessConstants = -67653
+	ErrSecRestrictedAPI              ErrSecSuccessConstants = -34020
 	// ErrSecSMIMEBadExtendedKeyUsage: The appropriate extended key usage for SMIME is not found.
-	ErrSecSMIMEBadExtendedKeyUsage ErrSecSuccess = -67624
+	ErrSecSMIMEBadExtendedKeyUsage ErrSecSuccessConstants = -67624
 	// ErrSecSMIMEBadKeyUsage: The key usage is not compatible with SMIME.
-	ErrSecSMIMEBadKeyUsage ErrSecSuccess = -67625
+	ErrSecSMIMEBadKeyUsage ErrSecSuccessConstants = -67625
 	// ErrSecSMIMEEmailAddressesNotFound: An email address mismatch was detected.
-	ErrSecSMIMEEmailAddressesNotFound ErrSecSuccess = -67623
+	ErrSecSMIMEEmailAddressesNotFound ErrSecSuccessConstants = -67623
 	// ErrSecSMIMEKeyUsageNotCritical: The key usage extension is not marked as critical.
-	ErrSecSMIMEKeyUsageNotCritical ErrSecSuccess = -67626
+	ErrSecSMIMEKeyUsageNotCritical ErrSecSuccessConstants = -67626
 	// ErrSecSMIMENoEmailAddress: No email address is found in the certificate.
-	ErrSecSMIMENoEmailAddress ErrSecSuccess = -67627
+	ErrSecSMIMENoEmailAddress ErrSecSuccessConstants = -67627
 	// ErrSecSMIMESubjAltNameNotCritical: The subject alternative name extension is not marked as critical.
-	ErrSecSMIMESubjAltNameNotCritical ErrSecSuccess = -67628
+	ErrSecSMIMESubjAltNameNotCritical ErrSecSuccessConstants = -67628
 	// ErrSecSSLBadExtendedKeyUsage: The appropriate extended key usage for SSL is not found.
-	ErrSecSSLBadExtendedKeyUsage ErrSecSuccess = -67629
+	ErrSecSSLBadExtendedKeyUsage ErrSecSuccessConstants = -67629
 	// ErrSecSelfCheckFailed: Self-check failed.
-	ErrSecSelfCheckFailed ErrSecSuccess = -67676
+	ErrSecSelfCheckFailed ErrSecSuccessConstants = -67676
 	// ErrSecServiceNotAvailable: Self-check failed.
-	ErrSecServiceNotAvailable ErrSecSuccess = -67585
+	ErrSecServiceNotAvailable ErrSecSuccessConstants = -67585
 	// ErrSecSigningTimeMissing: A signing time is missing.
-	ErrSecSigningTimeMissing ErrSecSuccess = -67894
+	ErrSecSigningTimeMissing ErrSecSuccessConstants = -67894
 	// ErrSecStagedOperationInProgress: A staged operation is in progress.
-	ErrSecStagedOperationInProgress ErrSecSuccess = -67806
+	ErrSecStagedOperationInProgress ErrSecSuccessConstants = -67806
 	// ErrSecStagedOperationNotStarted: A staged operation was not started.
-	ErrSecStagedOperationNotStarted ErrSecSuccess = -67807
-	// ErrSecSuccessValue: No error.
-	ErrSecSuccessValue ErrSecSuccess = 0
+	ErrSecStagedOperationNotStarted ErrSecSuccessConstants = -67807
+	// ErrSecSuccess: No error.
+	ErrSecSuccess ErrSecSuccessConstants = 0
 	// ErrSecTagNotFound: The specified tag is not found.
-	ErrSecTagNotFound ErrSecSuccess = -67692
+	ErrSecTagNotFound ErrSecSuccessConstants = -67692
 	// ErrSecTimestampAddInfoNotAvailable: The additional information requested is not available.
-	ErrSecTimestampAddInfoNotAvailable ErrSecSuccess = -67892
+	ErrSecTimestampAddInfoNotAvailable ErrSecSuccessConstants = -67892
 	// ErrSecTimestampBadAlg: Found an unrecognized or unsupported algorithm identifier (AI) in timestamp.
-	ErrSecTimestampBadAlg ErrSecSuccess = -67886
+	ErrSecTimestampBadAlg ErrSecSuccessConstants = -67886
 	// ErrSecTimestampBadDataFormat: The timestamp data submitted has the wrong format.
-	ErrSecTimestampBadDataFormat ErrSecSuccess = -67888
+	ErrSecTimestampBadDataFormat ErrSecSuccessConstants = -67888
 	// ErrSecTimestampBadRequest: The timestamp transaction is not permitted or supported.
-	ErrSecTimestampBadRequest ErrSecSuccess = -67887
+	ErrSecTimestampBadRequest ErrSecSuccessConstants = -67887
 	// ErrSecTimestampInvalid: The timestamp is not valid.
-	ErrSecTimestampInvalid ErrSecSuccess = -67883
+	ErrSecTimestampInvalid ErrSecSuccessConstants = -67883
 	// ErrSecTimestampMissing: A timestamp is expected but is not found.
-	ErrSecTimestampMissing ErrSecSuccess = -67882
+	ErrSecTimestampMissing ErrSecSuccessConstants = -67882
 	// ErrSecTimestampNotTrusted: The timestamp is not trusted.
-	ErrSecTimestampNotTrusted ErrSecSuccess = -67884
+	ErrSecTimestampNotTrusted ErrSecSuccessConstants = -67884
 	// ErrSecTimestampRejection: A timestamp transaction is rejected.
-	ErrSecTimestampRejection ErrSecSuccess = -67895
+	ErrSecTimestampRejection ErrSecSuccessConstants = -67895
 	// ErrSecTimestampRevocationNotification: A timestamp authority revocation notification is issued.
-	ErrSecTimestampRevocationNotification ErrSecSuccess = -67898
+	ErrSecTimestampRevocationNotification ErrSecSuccessConstants = -67898
 	// ErrSecTimestampRevocationWarning: A timestamp authority revocation warning is issued.
-	ErrSecTimestampRevocationWarning   ErrSecSuccess = -67897
-	ErrSecTimestampServiceNotAvailable ErrSecSuccess = -67885
+	ErrSecTimestampRevocationWarning   ErrSecSuccessConstants = -67897
+	ErrSecTimestampServiceNotAvailable ErrSecSuccessConstants = -67885
 	// ErrSecTimestampSystemFailure: The timestamp request cannot be handled due to a system failure.
-	ErrSecTimestampSystemFailure ErrSecSuccess = -67893
+	ErrSecTimestampSystemFailure ErrSecSuccessConstants = -67893
 	// ErrSecTimestampTimeNotAvailable: The time source for the timestamp authority is not available.
-	ErrSecTimestampTimeNotAvailable ErrSecSuccess = -67889
+	ErrSecTimestampTimeNotAvailable ErrSecSuccessConstants = -67889
 	// ErrSecTimestampUnacceptedExtension: The requested extension is not supported by the timestamp authority.
-	ErrSecTimestampUnacceptedExtension ErrSecSuccess = -67891
+	ErrSecTimestampUnacceptedExtension ErrSecSuccessConstants = -67891
 	// ErrSecTimestampUnacceptedPolicy: The requested policy is not supported by the timestamp authority.
-	ErrSecTimestampUnacceptedPolicy ErrSecSuccess = -67890
+	ErrSecTimestampUnacceptedPolicy ErrSecSuccessConstants = -67890
 	// ErrSecTimestampWaiting: A timestamp transaction is waiting.
-	ErrSecTimestampWaiting ErrSecSuccess = -67896
+	ErrSecTimestampWaiting ErrSecSuccessConstants = -67896
 	// ErrSecTrustNotAvailable: No trust results are available.
-	ErrSecTrustNotAvailable ErrSecSuccess = -25245
+	ErrSecTrustNotAvailable ErrSecSuccessConstants = -25245
 	// ErrSecTrustSettingDeny: The trust setting for this policy is set to Deny.
-	ErrSecTrustSettingDeny ErrSecSuccess = -67654
+	ErrSecTrustSettingDeny ErrSecSuccessConstants = -67654
 	// ErrSecUnimplemented: A function or operation is not implemented.
-	ErrSecUnimplemented ErrSecSuccess = -4
+	ErrSecUnimplemented ErrSecSuccessConstants = -4
 	// ErrSecUnknownCRLExtension: An unknown certificate revocation list extension was detected.
-	ErrSecUnknownCRLExtension ErrSecSuccess = -67619
+	ErrSecUnknownCRLExtension ErrSecSuccessConstants = -67619
 	// ErrSecUnknownCertExtension: An unknown certificate extension was detected.
-	ErrSecUnknownCertExtension ErrSecSuccess = -67618
+	ErrSecUnknownCertExtension ErrSecSuccessConstants = -67618
 	// ErrSecUnknownCriticalExtensionFlag: There is an unknown critical extension flag.
-	ErrSecUnknownCriticalExtensionFlag ErrSecSuccess = -67603
+	ErrSecUnknownCriticalExtensionFlag ErrSecSuccessConstants = -67603
 	// ErrSecUnknownFormat: The item you are trying to import has an unknown format.
-	ErrSecUnknownFormat ErrSecSuccess = -25257
+	ErrSecUnknownFormat ErrSecSuccessConstants = -25257
 	// ErrSecUnknownQualifiedCertStatement: An unknown qualified certificate statement was detected.
-	ErrSecUnknownQualifiedCertStatement ErrSecSuccess = -67656
+	ErrSecUnknownQualifiedCertStatement ErrSecSuccessConstants = -67656
 	// ErrSecUnknownTag: An unknown tag was detected.
-	ErrSecUnknownTag ErrSecSuccess = -67687
+	ErrSecUnknownTag ErrSecSuccessConstants = -67687
 	// ErrSecUnsupportedAddressType: The address type is not supported.
-	ErrSecUnsupportedAddressType ErrSecSuccess = -67848
+	ErrSecUnsupportedAddressType ErrSecSuccessConstants = -67848
 	// ErrSecUnsupportedFieldFormat: The field format is not supported.
-	ErrSecUnsupportedFieldFormat ErrSecSuccess = -67860
+	ErrSecUnsupportedFieldFormat ErrSecSuccessConstants = -67860
 	// ErrSecUnsupportedFormat: The specified import or export format is not supported.
-	ErrSecUnsupportedFormat ErrSecSuccess = -25256
+	ErrSecUnsupportedFormat ErrSecSuccessConstants = -25256
 	// ErrSecUnsupportedIndexInfo: The index information is not supported.
-	ErrSecUnsupportedIndexInfo ErrSecSuccess = -67861
+	ErrSecUnsupportedIndexInfo ErrSecSuccessConstants = -67861
 	// ErrSecUnsupportedKeyAttributeMask: The key attribute mask is not supported.
-	ErrSecUnsupportedKeyAttributeMask ErrSecSuccess = -67739
+	ErrSecUnsupportedKeyAttributeMask ErrSecSuccessConstants = -67739
 	// ErrSecUnsupportedKeyFormat: The key header format is not supported.
-	ErrSecUnsupportedKeyFormat ErrSecSuccess = -67734
+	ErrSecUnsupportedKeyFormat ErrSecSuccessConstants = -67734
 	// ErrSecUnsupportedKeyLabel: The key label is not supported.
-	ErrSecUnsupportedKeyLabel ErrSecSuccess = -67741
+	ErrSecUnsupportedKeyLabel ErrSecSuccessConstants = -67741
 	// ErrSecUnsupportedKeySize: The key size is not supported.
-	ErrSecUnsupportedKeySize ErrSecSuccess = -67735
+	ErrSecUnsupportedKeySize ErrSecSuccessConstants = -67735
 	// ErrSecUnsupportedKeyUsageMask: The key usage mask is not supported.
-	ErrSecUnsupportedKeyUsageMask ErrSecSuccess = -67737
+	ErrSecUnsupportedKeyUsageMask ErrSecSuccessConstants = -67737
 	// ErrSecUnsupportedLocality: The locality is not supported.
-	ErrSecUnsupportedLocality ErrSecSuccess = -67862
+	ErrSecUnsupportedLocality ErrSecSuccessConstants = -67862
 	// ErrSecUnsupportedNumAttributes: The number of attributes is not supported.
-	ErrSecUnsupportedNumAttributes ErrSecSuccess = -67863
+	ErrSecUnsupportedNumAttributes ErrSecSuccessConstants = -67863
 	// ErrSecUnsupportedNumIndexes: The number of indexes is not supported.
-	ErrSecUnsupportedNumIndexes ErrSecSuccess = -67864
+	ErrSecUnsupportedNumIndexes ErrSecSuccessConstants = -67864
 	// ErrSecUnsupportedNumRecordTypes: The number of record types is not supported.
-	ErrSecUnsupportedNumRecordTypes ErrSecSuccess = -67865
+	ErrSecUnsupportedNumRecordTypes ErrSecSuccessConstants = -67865
 	// ErrSecUnsupportedNumSelectionPreds: The number of selection predicates is not supported.
-	ErrSecUnsupportedNumSelectionPreds ErrSecSuccess = -67873
+	ErrSecUnsupportedNumSelectionPreds ErrSecSuccessConstants = -67873
 	// ErrSecUnsupportedOperator: The operator is not supported.
-	ErrSecUnsupportedOperator ErrSecSuccess = -67874
+	ErrSecUnsupportedOperator ErrSecSuccessConstants = -67874
 	// ErrSecUnsupportedQueryLimits: The query limits are not supported.
-	ErrSecUnsupportedQueryLimits ErrSecSuccess = -67872
+	ErrSecUnsupportedQueryLimits ErrSecSuccessConstants = -67872
 	// ErrSecUnsupportedService: The service is not supported.
-	ErrSecUnsupportedService ErrSecSuccess = -67849
+	ErrSecUnsupportedService ErrSecSuccessConstants = -67849
 	// ErrSecUnsupportedVectorOfBuffers: The vector of buffers is not supported.
-	ErrSecUnsupportedVectorOfBuffers ErrSecSuccess = -67743
+	ErrSecUnsupportedVectorOfBuffers ErrSecSuccessConstants = -67743
 	// ErrSecUserCanceled: User canceled the operation.
-	ErrSecUserCanceled ErrSecSuccess = -128
+	ErrSecUserCanceled ErrSecSuccessConstants = -128
 	// ErrSecVerificationFailure: A verification failure occurred.
-	ErrSecVerificationFailure ErrSecSuccess = -67686
+	ErrSecVerificationFailure ErrSecSuccessConstants = -67686
 	// ErrSecVerifyActionFailed: A verify action failed.
-	ErrSecVerifyActionFailed ErrSecSuccess = -67825
+	ErrSecVerifyActionFailed ErrSecSuccessConstants = -67825
 	// ErrSecVerifyFailed: A cryptographic verification failure occurred.
-	ErrSecVerifyFailed ErrSecSuccess = -67808
+	ErrSecVerifyFailed ErrSecSuccessConstants = -67808
 	// ErrSecWrPerm: Write permissions error.
-	ErrSecWrPerm ErrSecSuccess = -61
+	ErrSecWrPerm ErrSecSuccessConstants = -61
 	// ErrSecWrongSecVersion: The version is incorrect.
-	ErrSecWrongSecVersion ErrSecSuccess = -25310
+	ErrSecWrongSecVersion ErrSecSuccessConstants = -25310
 	// Deprecated.
-	ErrSecDskFull ErrSecSuccess = -34
+	ErrSecDskFull ErrSecSuccessConstants = -34
 	// Deprecated: use ErrSecInvalidCRLAuthority.
-	ErrSecInvaldCRLAuthority ErrSecSuccess = -67827
+	ErrSecInvaldCRLAuthority ErrSecSuccessConstants = -67827
 	// Deprecated: use ErrSecInvalidTupleCredentials.
-	ErrSecInvalidTupleCredendtials ErrSecSuccess = -67852
+	ErrSecInvalidTupleCredendtials ErrSecSuccessConstants = -67852
 )
 
-func (e ErrSecSuccess) String() string {
+func (e ErrSecSuccessConstants) String() string {
 	switch e {
 	case ErrSecACLAddFailed:
 		return "ErrSecACLAddFailed"
@@ -9053,8 +9053,8 @@ func (e ErrSecSuccess) String() string {
 		return "ErrSecStagedOperationInProgress"
 	case ErrSecStagedOperationNotStarted:
 		return "ErrSecStagedOperationNotStarted"
-	case ErrSecSuccessValue:
-		return "ErrSecSuccessValue"
+	case ErrSecSuccess:
+		return "ErrSecSuccess"
 	case ErrSecTagNotFound:
 		return "ErrSecTagNotFound"
 	case ErrSecTimestampAddInfoNotAvailable:
@@ -9156,7 +9156,7 @@ func (e ErrSecSuccess) String() string {
 	case ErrSecWrongSecVersion:
 		return "ErrSecWrongSecVersion"
 	default:
-		return fmt.Sprintf("ErrSecSuccess(%d)", e)
+		return fmt.Sprintf("ErrSecSuccessConstants(%d)", e)
 	}
 }
 
@@ -9264,41 +9264,41 @@ func (e KAuthorizationPluginInterface) String() string {
 	}
 }
 
-type KSecCSCheckAllArchitectures uint32
+type KSecCSCheckAllArchitecturesConstants uint32
 
 const (
-	KSecCSAllowNetworkAccess KSecCSCheckAllArchitectures = 65536
+	KSecCSAllowNetworkAccess KSecCSCheckAllArchitecturesConstants = 65536
 	// KSecCSBasicValidateOnly: Do not validate either the main executable or the bundle resources, if any.
-	KSecCSBasicValidateOnly KSecCSCheckAllArchitectures = 6
-	// KSecCSCheckAllArchitecturesValue: For multi-architecture (universal) Mach-O programs, validate all architectures included.
-	KSecCSCheckAllArchitecturesValue   KSecCSCheckAllArchitectures = 1
-	KSecCSCheckGatekeeperArchitectures KSecCSCheckAllArchitectures = 65
+	KSecCSBasicValidateOnly KSecCSCheckAllArchitecturesConstants = 6
+	// KSecCSCheckAllArchitectures: For multi-architecture (universal) Mach-O programs, validate all architectures included.
+	KSecCSCheckAllArchitectures        KSecCSCheckAllArchitecturesConstants = 1
+	KSecCSCheckGatekeeperArchitectures KSecCSCheckAllArchitecturesConstants = 65
 	// KSecCSCheckNestedCode: For code in bundle form, locate and recursively check embedded code.
-	KSecCSCheckNestedCode KSecCSCheckAllArchitectures = 8
+	KSecCSCheckNestedCode KSecCSCheckAllArchitecturesConstants = 8
 	// KSecCSDoNotValidateExecutable: Do not validate the contents of the main executable.
-	KSecCSDoNotValidateExecutable KSecCSCheckAllArchitectures = 2
+	KSecCSDoNotValidateExecutable KSecCSCheckAllArchitecturesConstants = 2
 	// KSecCSDoNotValidateResources: Do not validate the presence and contents of all bundle resources (if any).
-	KSecCSDoNotValidateResources   KSecCSCheckAllArchitectures = 4
-	KSecCSFastExecutableValidation KSecCSCheckAllArchitectures = 131072
-	KSecCSFullReport               KSecCSCheckAllArchitectures = 32
-	KSecCSRestrictSidebandData     KSecCSCheckAllArchitectures = 512
-	KSecCSRestrictSymlinks         KSecCSCheckAllArchitectures = 128
-	KSecCSRestrictToAppLike        KSecCSCheckAllArchitectures = 256
-	KSecCSSingleThreaded           KSecCSCheckAllArchitectures = 4096
+	KSecCSDoNotValidateResources   KSecCSCheckAllArchitecturesConstants = 4
+	KSecCSFastExecutableValidation KSecCSCheckAllArchitecturesConstants = 131072
+	KSecCSFullReport               KSecCSCheckAllArchitecturesConstants = 32
+	KSecCSRestrictSidebandData     KSecCSCheckAllArchitecturesConstants = 512
+	KSecCSRestrictSymlinks         KSecCSCheckAllArchitecturesConstants = 128
+	KSecCSRestrictToAppLike        KSecCSCheckAllArchitecturesConstants = 256
+	KSecCSSingleThreaded           KSecCSCheckAllArchitecturesConstants = 4096
 	// KSecCSStrictValidate: Perform additional checks to ensure the validity of code in bundle form.
-	KSecCSStrictValidate         KSecCSCheckAllArchitectures = 16
-	KSecCSUseSoftwareSigningCert KSecCSCheckAllArchitectures = 1024
-	KSecCSValidatePEH            KSecCSCheckAllArchitectures = 2048
+	KSecCSStrictValidate         KSecCSCheckAllArchitecturesConstants = 16
+	KSecCSUseSoftwareSigningCert KSecCSCheckAllArchitecturesConstants = 1024
+	KSecCSValidatePEH            KSecCSCheckAllArchitecturesConstants = 2048
 )
 
-func (e KSecCSCheckAllArchitectures) String() string {
+func (e KSecCSCheckAllArchitecturesConstants) String() string {
 	switch e {
 	case KSecCSAllowNetworkAccess:
 		return "KSecCSAllowNetworkAccess"
 	case KSecCSBasicValidateOnly:
 		return "KSecCSBasicValidateOnly"
-	case KSecCSCheckAllArchitecturesValue:
-		return "KSecCSCheckAllArchitecturesValue"
+	case KSecCSCheckAllArchitectures:
+		return "KSecCSCheckAllArchitectures"
 	case KSecCSCheckGatekeeperArchitectures:
 		return "KSecCSCheckGatekeeperArchitectures"
 	case KSecCSCheckNestedCode:
@@ -9326,49 +9326,49 @@ func (e KSecCSCheckAllArchitectures) String() string {
 	case KSecCSValidatePEH:
 		return "KSecCSValidatePEH"
 	default:
-		return fmt.Sprintf("KSecCSCheckAllArchitectures(%d)", e)
+		return fmt.Sprintf("KSecCSCheckAllArchitecturesConstants(%d)", e)
 	}
 }
 
-type KSecCSDedicatedHost uint32
+type KSecCSDedicatedHostConstants uint32
 
 const (
-	// KSecCSDedicatedHostValue: Declares dedicated hosting for the given host.
-	KSecCSDedicatedHostValue KSecCSDedicatedHost = 1
+	// KSecCSDedicatedHost: Declares dedicated hosting for the given host.
+	KSecCSDedicatedHost KSecCSDedicatedHostConstants = 1
 	// KSecCSGenerateGuestHash: Ask the host to generate the unique binary identifier (kSecCodeInfoUnique) from the copy on disk at the path given.
-	KSecCSGenerateGuestHash KSecCSDedicatedHost = 2
+	KSecCSGenerateGuestHash KSecCSDedicatedHostConstants = 2
 )
 
-func (e KSecCSDedicatedHost) String() string {
+func (e KSecCSDedicatedHostConstants) String() string {
 	switch e {
-	case KSecCSDedicatedHostValue:
-		return "KSecCSDedicatedHostValue"
+	case KSecCSDedicatedHost:
+		return "KSecCSDedicatedHost"
 	case KSecCSGenerateGuestHash:
 		return "KSecCSGenerateGuestHash"
 	default:
-		return fmt.Sprintf("KSecCSDedicatedHost(%d)", e)
+		return fmt.Sprintf("KSecCSDedicatedHostConstants(%d)", e)
 	}
 }
 
-type KSecCSInternalInformation uint32
+type KSecCSInternalInformationConstants uint32
 
 const (
-	KSecCSCalculateCMSDigest KSecCSInternalInformation = 64
+	KSecCSCalculateCMSDigest KSecCSInternalInformationConstants = 64
 	// KSecCSContentInformation: More information about the file system contents making up the signed code on disk.
-	KSecCSContentInformation KSecCSInternalInformation = 16
+	KSecCSContentInformation KSecCSInternalInformationConstants = 16
 	// KSecCSDynamicInformation: Dynamic validity information about running code.
-	KSecCSDynamicInformation KSecCSInternalInformation = 8
-	// KSecCSInternalInformationValue: Internal code signing information.
-	KSecCSInternalInformationValue KSecCSInternalInformation = 1
+	KSecCSDynamicInformation KSecCSInternalInformationConstants = 8
+	// KSecCSInternalInformation: Internal code signing information.
+	KSecCSInternalInformation KSecCSInternalInformationConstants = 1
 	// KSecCSRequirementInformation: Code requirements—including the designated requirement—embedded in the code.
-	KSecCSRequirementInformation KSecCSInternalInformation = 4
+	KSecCSRequirementInformation KSecCSInternalInformationConstants = 4
 	// KSecCSSigningInformation: Cryptographic signing information.
-	KSecCSSigningInformation KSecCSInternalInformation = 2
+	KSecCSSigningInformation KSecCSInternalInformationConstants = 2
 	// KSecCSSkipResourceDirectory: Suppress validating the resource directory.
-	KSecCSSkipResourceDirectory KSecCSInternalInformation = 32
+	KSecCSSkipResourceDirectory KSecCSInternalInformationConstants = 32
 )
 
-func (e KSecCSInternalInformation) String() string {
+func (e KSecCSInternalInformationConstants) String() string {
 	switch e {
 	case KSecCSCalculateCMSDigest:
 		return "KSecCSCalculateCMSDigest"
@@ -9376,8 +9376,8 @@ func (e KSecCSInternalInformation) String() string {
 		return "KSecCSContentInformation"
 	case KSecCSDynamicInformation:
 		return "KSecCSDynamicInformation"
-	case KSecCSInternalInformationValue:
-		return "KSecCSInternalInformationValue"
+	case KSecCSInternalInformation:
+		return "KSecCSInternalInformation"
 	case KSecCSRequirementInformation:
 		return "KSecCSRequirementInformation"
 	case KSecCSSigningInformation:
@@ -9385,7 +9385,7 @@ func (e KSecCSInternalInformation) String() string {
 	case KSecCSSkipResourceDirectory:
 		return "KSecCSSkipResourceDirectory"
 	default:
-		return fmt.Sprintf("KSecCSInternalInformation(%d)", e)
+		return fmt.Sprintf("KSecCSInternalInformationConstants(%d)", e)
 	}
 }
 
@@ -9405,66 +9405,66 @@ func (e KSecCSUseAll) String() string {
 	}
 }
 
-type KSecKeyKeyClass int32
+type KSecKeyKeyClassConstants int32
 
 const (
 	// KSecKeyAlias: Type blob; currently unused.
-	KSecKeyAlias KSecKeyKeyClass = 2
+	KSecKeyAlias KSecKeyKeyClassConstants = 2
 	// KSecKeyAlwaysSensitive: Type uint32; value is nonzero.
-	KSecKeyAlwaysSensitive KSecKeyKeyClass = 15
+	KSecKeyAlwaysSensitive KSecKeyKeyClassConstants = 15
 	// KSecKeyApplicationTag: Type blob; currently unused.
-	KSecKeyApplicationTag KSecKeyKeyClass = 7
+	KSecKeyApplicationTag KSecKeyKeyClassConstants = 7
 	// KSecKeyDecrypt: Type uint32; value is nonzero.
-	KSecKeyDecrypt KSecKeyKeyClass = 19
+	KSecKeyDecrypt KSecKeyKeyClassConstants = 19
 	// KSecKeyEffectiveKeySize: Type uint32; value is the effective number of bits in this key.
-	KSecKeyEffectiveKeySize KSecKeyKeyClass = 11
+	KSecKeyEffectiveKeySize KSecKeyKeyClassConstants = 11
 	// KSecKeyEncrypt: Type uint32; value is nonzero.
-	KSecKeyEncrypt KSecKeyKeyClass = 18
+	KSecKeyEncrypt KSecKeyKeyClassConstants = 18
 	// KSecKeyEndDate: Type `CSSM_DATE`.
-	KSecKeyEndDate KSecKeyKeyClass = 13
+	KSecKeyEndDate KSecKeyKeyClassConstants = 13
 	// KSecKeyExtractable: Type uint32; value is nonzero.
-	KSecKeyExtractable KSecKeyKeyClass = 16
-	// KSecKeyKeyClassValue: Type uint32 (`CSSM_KEYCLASS`); value is one of `CSSM_KEYCLASS_PUBLIC_KEY`, `CSSM_KEYCLASS_PRIVATE_KEY` or `CSSM_KEYCLASS_SESSION_KEY`.
-	KSecKeyKeyClassValue KSecKeyKeyClass = 0
+	KSecKeyExtractable KSecKeyKeyClassConstants = 16
+	// KSecKeyKeyClass: Type uint32 (`CSSM_KEYCLASS`); value is one of `CSSM_KEYCLASS_PUBLIC_KEY`, `CSSM_KEYCLASS_PRIVATE_KEY` or `CSSM_KEYCLASS_SESSION_KEY`.
+	KSecKeyKeyClass KSecKeyKeyClassConstants = 0
 	// KSecKeyKeyCreator: Type data.
-	KSecKeyKeyCreator KSecKeyKeyClass = 8
+	KSecKeyKeyCreator KSecKeyKeyClassConstants = 8
 	// KSecKeyKeySizeInBits: Type uint32; value is the number of bits in this key.
-	KSecKeyKeySizeInBits KSecKeyKeyClass = 10
+	KSecKeyKeySizeInBits KSecKeyKeyClassConstants = 10
 	// KSecKeyKeyType: Type uint32; value is a CSSM algorithm (`CSSM_ALGORITHMS`) representing the algorithm associated with this key.
-	KSecKeyKeyType KSecKeyKeyClass = 9
+	KSecKeyKeyType KSecKeyKeyClassConstants = 9
 	// KSecKeyLabel: # Discussion
-	KSecKeyLabel KSecKeyKeyClass = 6
+	KSecKeyLabel KSecKeyKeyClassConstants = 6
 	// KSecKeyModifiable: Type uint32; value is nonzero.
-	KSecKeyModifiable KSecKeyKeyClass = 5
+	KSecKeyModifiable KSecKeyKeyClassConstants = 5
 	// KSecKeyNeverExtractable: Type uint32; value is nonzero.
-	KSecKeyNeverExtractable KSecKeyKeyClass = 17
+	KSecKeyNeverExtractable KSecKeyKeyClassConstants = 17
 	// KSecKeyPermanent: Type uint32; value is nonzero.
-	KSecKeyPermanent KSecKeyKeyClass = 3
+	KSecKeyPermanent KSecKeyKeyClassConstants = 3
 	// KSecKeyPrintName: Type blob; human readable name of the key.
-	KSecKeyPrintName KSecKeyKeyClass = 1
+	KSecKeyPrintName KSecKeyKeyClassConstants = 1
 	// KSecKeyPrivate: Type uint32; value is nonzero.
-	KSecKeyPrivate KSecKeyKeyClass = 4
+	KSecKeyPrivate KSecKeyKeyClassConstants = 4
 	// KSecKeySensitive: Type uint32; value is nonzero.
-	KSecKeySensitive KSecKeyKeyClass = 14
+	KSecKeySensitive KSecKeyKeyClassConstants = 14
 	// KSecKeySign: Type uint32, value is nonzero.
-	KSecKeySign KSecKeyKeyClass = 21
+	KSecKeySign KSecKeyKeyClassConstants = 21
 	// KSecKeySignRecover: Type uint32.
-	KSecKeySignRecover KSecKeyKeyClass = 23
+	KSecKeySignRecover KSecKeyKeyClassConstants = 23
 	// KSecKeyUnwrap: Type uint32; value is nonzero.
-	KSecKeyUnwrap KSecKeyKeyClass = 26
+	KSecKeyUnwrap KSecKeyKeyClassConstants = 26
 	// KSecKeyVerify: Type uint32, value is nonzero.
-	KSecKeyVerify KSecKeyKeyClass = 22
+	KSecKeyVerify KSecKeyKeyClassConstants = 22
 	// KSecKeyVerifyRecover: Type uint32.
-	KSecKeyVerifyRecover KSecKeyKeyClass = 24
+	KSecKeyVerifyRecover KSecKeyKeyClassConstants = 24
 	// KSecKeyWrap: Type uint32; value is nonzero.
-	KSecKeyWrap KSecKeyKeyClass = 25
+	KSecKeyWrap KSecKeyKeyClassConstants = 25
 	// Deprecated.
-	KSecKeyDerive KSecKeyKeyClass = 20
+	KSecKeyDerive KSecKeyKeyClassConstants = 20
 	// Deprecated.
-	KSecKeyStartDate KSecKeyKeyClass = 12
+	KSecKeyStartDate KSecKeyKeyClassConstants = 12
 )
 
-func (e KSecKeyKeyClass) String() string {
+func (e KSecKeyKeyClassConstants) String() string {
 	switch e {
 	case KSecKeyAlias:
 		return "KSecKeyAlias"
@@ -9482,8 +9482,8 @@ func (e KSecKeyKeyClass) String() string {
 		return "KSecKeyEndDate"
 	case KSecKeyExtractable:
 		return "KSecKeyExtractable"
-	case KSecKeyKeyClassValue:
-		return "KSecKeyKeyClassValue"
+	case KSecKeyKeyClass:
+		return "KSecKeyKeyClass"
 	case KSecKeyKeyCreator:
 		return "KSecKeyKeyCreator"
 	case KSecKeyKeySizeInBits:
@@ -9521,23 +9521,7 @@ func (e KSecKeyKeyClass) String() string {
 	case KSecKeyStartDate:
 		return "KSecKeyStartDate"
 	default:
-		return fmt.Sprintf("KSecKeyKeyClass(%d)", e)
-	}
-}
-
-type KSecNo uint32
-
-const (
-	// KSecNoGuest: Not a valid [SecGuestRef] object.
-	KSecNoGuest KSecNo = 0
-)
-
-func (e KSecNo) String() string {
-	switch e {
-	case KSecNoGuest:
-		return "KSecNoGuest"
-	default:
-		return fmt.Sprintf("KSecNo(%d)", e)
+		return fmt.Sprintf("KSecKeyKeyClassConstants(%d)", e)
 	}
 }
 
@@ -9577,26 +9561,26 @@ func (e KSecRevocation) String() string {
 	}
 }
 
-type KSecSubjectItemAttr uint32
+type KSecSubjectItemAttrConstants uint32
 
 const (
 	// KSecCertEncodingItemAttr: Certificate encoding.
-	KSecCertEncodingItemAttr KSecSubjectItemAttr = 'c'<<24 | 'e'<<16 | 'n'<<8 | 'c' // 'cenc'
+	KSecCertEncodingItemAttr KSecSubjectItemAttrConstants = 'c'<<24 | 'e'<<16 | 'n'<<8 | 'c' // 'cenc'
 	// KSecCertTypeItemAttr: Certificate type.
-	KSecCertTypeItemAttr KSecSubjectItemAttr = 'c'<<24 | 't'<<16 | 'y'<<8 | 'p' // 'ctyp'
+	KSecCertTypeItemAttr KSecSubjectItemAttrConstants = 'c'<<24 | 't'<<16 | 'y'<<8 | 'p' // 'ctyp'
 	// KSecIssuerItemAttr: DER-encoded issuer distinguished name.
-	KSecIssuerItemAttr KSecSubjectItemAttr = 'i'<<24 | 's'<<16 | 's'<<8 | 'u' // 'issu'
+	KSecIssuerItemAttr KSecSubjectItemAttrConstants = 'i'<<24 | 's'<<16 | 's'<<8 | 'u' // 'issu'
 	// KSecPublicKeyHashItemAttr: Public key hash.
-	KSecPublicKeyHashItemAttr KSecSubjectItemAttr = 'h'<<24 | 'p'<<16 | 'k'<<8 | 'y' // 'hpky'
+	KSecPublicKeyHashItemAttr KSecSubjectItemAttrConstants = 'h'<<24 | 'p'<<16 | 'k'<<8 | 'y' // 'hpky'
 	// KSecSerialNumberItemAttr: DER-encoded certificate serial number (without the tag and length).
-	KSecSerialNumberItemAttr KSecSubjectItemAttr = 's'<<24 | 'n'<<16 | 'b'<<8 | 'r' // 'snbr'
-	// KSecSubjectItemAttrValue: DER-encoded subject distinguished name.
-	KSecSubjectItemAttrValue KSecSubjectItemAttr = 's'<<24 | 'u'<<16 | 'b'<<8 | 'j' // 'subj'
+	KSecSerialNumberItemAttr KSecSubjectItemAttrConstants = 's'<<24 | 'n'<<16 | 'b'<<8 | 'r' // 'snbr'
+	// KSecSubjectItemAttr: DER-encoded subject distinguished name.
+	KSecSubjectItemAttr KSecSubjectItemAttrConstants = 's'<<24 | 'u'<<16 | 'b'<<8 | 'j' // 'subj'
 	// KSecSubjectKeyIdentifierItemAttr: Subject key identifier.
-	KSecSubjectKeyIdentifierItemAttr KSecSubjectItemAttr = 's'<<24 | 'k'<<16 | 'i'<<8 | 'd' // 'skid'
+	KSecSubjectKeyIdentifierItemAttr KSecSubjectItemAttrConstants = 's'<<24 | 'k'<<16 | 'i'<<8 | 'd' // 'skid'
 )
 
-func (e KSecSubjectItemAttr) String() string {
+func (e KSecSubjectItemAttrConstants) String() string {
 	switch e {
 	case KSecCertEncodingItemAttr:
 		return "KSecCertEncodingItemAttr"
@@ -9608,12 +9592,12 @@ func (e KSecSubjectItemAttr) String() string {
 		return "KSecPublicKeyHashItemAttr"
 	case KSecSerialNumberItemAttr:
 		return "KSecSerialNumberItemAttr"
-	case KSecSubjectItemAttrValue:
-		return "KSecSubjectItemAttrValue"
+	case KSecSubjectItemAttr:
+		return "KSecSubjectItemAttr"
 	case KSecSubjectKeyIdentifierItemAttr:
 		return "KSecSubjectKeyIdentifierItemAttr"
 	default:
-		return fmt.Sprintf("KSecSubjectItemAttr(%d)", e)
+		return fmt.Sprintf("KSecSubjectItemAttrConstants(%d)", e)
 	}
 }
 
@@ -9709,44 +9693,44 @@ func (e KSecTransform) String() string {
 	}
 }
 
-type KSecUnlockStateStatus uint32
+type KSecUnlockStateStatusConstants uint32
 
 const (
 	// KSecReadPermStatus: Indicates the keychain is readable.
-	KSecReadPermStatus KSecUnlockStateStatus = 2
-	// KSecUnlockStateStatusValue: Indicates the keychain is unlocked.
-	KSecUnlockStateStatusValue KSecUnlockStateStatus = 1
+	KSecReadPermStatus KSecUnlockStateStatusConstants = 2
+	// KSecUnlockStateStatus: Indicates the keychain is unlocked.
+	KSecUnlockStateStatus KSecUnlockStateStatusConstants = 1
 	// KSecWritePermStatus: Indicates the keychain is writable.
-	KSecWritePermStatus KSecUnlockStateStatus = 4
+	KSecWritePermStatus KSecUnlockStateStatusConstants = 4
 )
 
-func (e KSecUnlockStateStatus) String() string {
+func (e KSecUnlockStateStatusConstants) String() string {
 	switch e {
 	case KSecReadPermStatus:
 		return "KSecReadPermStatus"
-	case KSecUnlockStateStatusValue:
-		return "KSecUnlockStateStatusValue"
+	case KSecUnlockStateStatus:
+		return "KSecUnlockStateStatus"
 	case KSecWritePermStatus:
 		return "KSecWritePermStatus"
 	default:
-		return fmt.Sprintf("KSecUnlockStateStatus(%d)", e)
+		return fmt.Sprintf("KSecUnlockStateStatusConstants(%d)", e)
 	}
 }
 
-type KSecUseOnlyUID uint32
+type KSecUseOnlyUIDConstants uint32
 
 const (
 	// KSecHonorRoot: The access control list should treat the root user as a typical user for ownership purposes.
-	KSecHonorRoot KSecUseOnlyUID = 0x100
+	KSecHonorRoot KSecUseOnlyUIDConstants = 0x100
 	// KSecMatchBits: The access control list should be owned by users whose ID matches the specified user ID or who are members of a group whose ID matches the specified group ID parameter.
-	KSecMatchBits KSecUseOnlyUID = 3
+	KSecMatchBits KSecUseOnlyUIDConstants = 3
 	// KSecUseOnlyGID: The access control list should be owned by users that are members of a group matching the specified group ID parameter.
-	KSecUseOnlyGID KSecUseOnlyUID = 2
-	// KSecUseOnlyUIDValue: The access control list should be owned by the user matching the specified user ID parameter.
-	KSecUseOnlyUIDValue KSecUseOnlyUID = 1
+	KSecUseOnlyGID KSecUseOnlyUIDConstants = 2
+	// KSecUseOnlyUID: The access control list should be owned by the user matching the specified user ID parameter.
+	KSecUseOnlyUID KSecUseOnlyUIDConstants = 1
 )
 
-func (e KSecUseOnlyUID) String() string {
+func (e KSecUseOnlyUIDConstants) String() string {
 	switch e {
 	case KSecHonorRoot:
 		return "KSecHonorRoot"
@@ -9754,30 +9738,10 @@ func (e KSecUseOnlyUID) String() string {
 		return "KSecMatchBits"
 	case KSecUseOnlyGID:
 		return "KSecUseOnlyGID"
-	case KSecUseOnlyUIDValue:
-		return "KSecUseOnlyUIDValue"
+	case KSecUseOnlyUID:
+		return "KSecUseOnlyUID"
 	default:
-		return fmt.Sprintf("KSecUseOnlyUID(%d)", e)
-	}
-}
-
-type NoSecuritySession uint32
-
-const (
-	// CallerSecuritySession: A value that is a placeholder for the caller’s session.
-	CallerSecuritySession NoSecuritySession = 4294967295
-	// NoSecuritySessionValue: Not a valid session.
-	NoSecuritySessionValue NoSecuritySession = 0
-)
-
-func (e NoSecuritySession) String() string {
-	switch e {
-	case CallerSecuritySession:
-		return "CallerSecuritySession"
-	case NoSecuritySessionValue:
-		return "NoSecuritySessionValue"
-	default:
-		return fmt.Sprintf("NoSecuritySession(%d)", e)
+		return fmt.Sprintf("KSecUseOnlyUIDConstants(%d)", e)
 	}
 }
 
@@ -9805,6 +9769,191 @@ func (e SSLAuthenticate) String() string {
 		return fmt.Sprintf("SSLAuthenticate(%d)", e)
 	}
 }
+
+const (
+	// SSL_DHE_DSS_EXPORT_WITH_DES40_CBC_SHA: Session key size conforms to pre-1998 US export restrictions.
+	SSL_DHE_DSS_EXPORT_WITH_DES40_CBC_SHA SSLCipherSuite = 0x11
+	SSL_DHE_DSS_WITH_3DES_EDE_CBC_SHA     SSLCipherSuite = 0x13
+	SSL_DHE_DSS_WITH_DES_CBC_SHA          SSLCipherSuite = 0x12
+	// SSL_DHE_RSA_EXPORT_WITH_DES40_CBC_SHA: Session key size conforms to pre-1998 US export restrictions.
+	SSL_DHE_RSA_EXPORT_WITH_DES40_CBC_SHA SSLCipherSuite = 0x14
+	SSL_DHE_RSA_WITH_3DES_EDE_CBC_SHA     SSLCipherSuite = 0x16
+	SSL_DHE_RSA_WITH_DES_CBC_SHA          SSLCipherSuite = 0x15
+	SSL_DH_DSS_EXPORT_WITH_DES40_CBC_SHA  SSLCipherSuite = 0xb
+	SSL_DH_DSS_WITH_3DES_EDE_CBC_SHA      SSLCipherSuite = 0xd
+	SSL_DH_DSS_WITH_DES_CBC_SHA           SSLCipherSuite = 0xc
+	// SSL_DH_RSA_EXPORT_WITH_DES40_CBC_SHA: Session key size conforms to pre-1998 US export restrictions.
+	SSL_DH_RSA_EXPORT_WITH_DES40_CBC_SHA SSLCipherSuite = 0xe
+	SSL_DH_RSA_WITH_3DES_EDE_CBC_SHA     SSLCipherSuite = 0x10
+	SSL_DH_RSA_WITH_DES_CBC_SHA          SSLCipherSuite = 0xf
+	// SSL_DH_anon_EXPORT_WITH_DES40_CBC_SHA: Session key size conforms to pre-1998 US export restrictions.
+	SSL_DH_anon_EXPORT_WITH_DES40_CBC_SHA SSLCipherSuite = 0x19
+	// SSL_DH_anon_EXPORT_WITH_RC4_40_MD5: Session key size conforms to pre-1998 US export restrictions.
+	SSL_DH_anon_EXPORT_WITH_RC4_40_MD5     SSLCipherSuite = 0x17
+	SSL_DH_anon_WITH_3DES_EDE_CBC_SHA      SSLCipherSuite = 0x1b
+	SSL_DH_anon_WITH_DES_CBC_SHA           SSLCipherSuite = 0x1a
+	SSL_DH_anon_WITH_RC4_128_MD5           SSLCipherSuite = 0x18
+	SSL_FORTEZZA_DMS_WITH_FORTEZZA_CBC_SHA SSLCipherSuite = 0x1d
+	SSL_FORTEZZA_DMS_WITH_NULL_SHA         SSLCipherSuite = 0x1c
+	SSL_NO_SUCH_CIPHERSUITE                SSLCipherSuite = 0xffff
+	SSL_NULL_WITH_NULL_NULL                SSLCipherSuite = 0
+	// SSL_RSA_EXPORT_WITH_DES40_CBC_SHA: Session key size conforms to pre-1998 US export restrictions.
+	SSL_RSA_EXPORT_WITH_DES40_CBC_SHA SSLCipherSuite = 0x8
+	// SSL_RSA_EXPORT_WITH_RC2_CBC_40_MD5: Session key size conforms to pre-1998 US export restrictions.
+	SSL_RSA_EXPORT_WITH_RC2_CBC_40_MD5 SSLCipherSuite = 0x6
+	// SSL_RSA_EXPORT_WITH_RC4_40_MD5: Session key size conforms to pre-1998 US export restrictions.
+	SSL_RSA_EXPORT_WITH_RC4_40_MD5 SSLCipherSuite = 0x3
+	// SSL_RSA_WITH_3DES_EDE_CBC_MD5: This value can be specified for SSL 2 but not SSL 3.
+	SSL_RSA_WITH_3DES_EDE_CBC_MD5 SSLCipherSuite = 0xff83
+	SSL_RSA_WITH_3DES_EDE_CBC_SHA SSLCipherSuite = 0xa
+	// SSL_RSA_WITH_DES_CBC_MD5: This value can be specified for SSL 2 but not SSL 3.
+	SSL_RSA_WITH_DES_CBC_MD5 SSLCipherSuite = 0xff82
+	SSL_RSA_WITH_DES_CBC_SHA SSLCipherSuite = 0x9
+	// SSL_RSA_WITH_IDEA_CBC_MD5: This value can be specified for SSL 2 but not SSL 3.
+	SSL_RSA_WITH_IDEA_CBC_MD5 SSLCipherSuite = 0xff81
+	SSL_RSA_WITH_IDEA_CBC_SHA SSLCipherSuite = 0x7
+	SSL_RSA_WITH_NULL_MD5     SSLCipherSuite = 0x1
+	SSL_RSA_WITH_NULL_SHA     SSLCipherSuite = 0x2
+	// SSL_RSA_WITH_RC2_CBC_MD5: This value can be specified for SSL 2 but not SSL 3.
+	SSL_RSA_WITH_RC2_CBC_MD5                      SSLCipherSuite = 0xff80
+	SSL_RSA_WITH_RC4_128_MD5                      SSLCipherSuite = 0x4
+	SSL_RSA_WITH_RC4_128_SHA                      SSLCipherSuite = 0x5
+	TLS_AES_128_CCM_8_SHA256                      SSLCipherSuite = 0x1305
+	TLS_AES_128_CCM_SHA256                        SSLCipherSuite = 0x1304
+	TLS_AES_128_GCM_SHA256                        SSLCipherSuite = 0x1301
+	TLS_AES_256_GCM_SHA384                        SSLCipherSuite = 0x1302
+	TLS_CHACHA20_POLY1305_SHA256                  SSLCipherSuite = 0x1303
+	TLS_DHE_DSS_WITH_3DES_EDE_CBC_SHA             SSLCipherSuite = 0x13
+	TLS_DHE_DSS_WITH_AES_128_CBC_SHA              SSLCipherSuite = 0x32
+	TLS_DHE_DSS_WITH_AES_128_CBC_SHA256           SSLCipherSuite = 0x40
+	TLS_DHE_DSS_WITH_AES_128_GCM_SHA256           SSLCipherSuite = 0xa2
+	TLS_DHE_DSS_WITH_AES_256_CBC_SHA              SSLCipherSuite = 0x38
+	TLS_DHE_DSS_WITH_AES_256_CBC_SHA256           SSLCipherSuite = 0x6a
+	TLS_DHE_DSS_WITH_AES_256_GCM_SHA384           SSLCipherSuite = 0xa3
+	TLS_DHE_PSK_WITH_3DES_EDE_CBC_SHA             SSLCipherSuite = 0x8f
+	TLS_DHE_PSK_WITH_AES_128_CBC_SHA              SSLCipherSuite = 0x90
+	TLS_DHE_PSK_WITH_AES_128_CBC_SHA256           SSLCipherSuite = 0xb2
+	TLS_DHE_PSK_WITH_AES_128_GCM_SHA256           SSLCipherSuite = 0xaa
+	TLS_DHE_PSK_WITH_AES_256_CBC_SHA              SSLCipherSuite = 0x91
+	TLS_DHE_PSK_WITH_AES_256_CBC_SHA384           SSLCipherSuite = 0xb3
+	TLS_DHE_PSK_WITH_AES_256_GCM_SHA384           SSLCipherSuite = 0xab
+	TLS_DHE_PSK_WITH_NULL_SHA                     SSLCipherSuite = 0x2d
+	TLS_DHE_PSK_WITH_NULL_SHA256                  SSLCipherSuite = 0xb4
+	TLS_DHE_PSK_WITH_NULL_SHA384                  SSLCipherSuite = 0xb5
+	TLS_DHE_PSK_WITH_RC4_128_SHA                  SSLCipherSuite = 0x8e
+	TLS_DHE_RSA_WITH_3DES_EDE_CBC_SHA             SSLCipherSuite = 0x16
+	TLS_DHE_RSA_WITH_AES_128_CBC_SHA              SSLCipherSuite = 0x33
+	TLS_DHE_RSA_WITH_AES_128_CBC_SHA256           SSLCipherSuite = 0x67
+	TLS_DHE_RSA_WITH_AES_128_GCM_SHA256           SSLCipherSuite = 0x9e
+	TLS_DHE_RSA_WITH_AES_256_CBC_SHA              SSLCipherSuite = 0x39
+	TLS_DHE_RSA_WITH_AES_256_CBC_SHA256           SSLCipherSuite = 0x6b
+	TLS_DHE_RSA_WITH_AES_256_GCM_SHA384           SSLCipherSuite = 0x9f
+	TLS_DH_DSS_WITH_3DES_EDE_CBC_SHA              SSLCipherSuite = 0xd
+	TLS_DH_DSS_WITH_AES_128_CBC_SHA               SSLCipherSuite = 0x30
+	TLS_DH_DSS_WITH_AES_128_CBC_SHA256            SSLCipherSuite = 0x3e
+	TLS_DH_DSS_WITH_AES_128_GCM_SHA256            SSLCipherSuite = 0xa4
+	TLS_DH_DSS_WITH_AES_256_CBC_SHA               SSLCipherSuite = 0x36
+	TLS_DH_DSS_WITH_AES_256_CBC_SHA256            SSLCipherSuite = 0x68
+	TLS_DH_DSS_WITH_AES_256_GCM_SHA384            SSLCipherSuite = 0xa5
+	TLS_DH_RSA_WITH_3DES_EDE_CBC_SHA              SSLCipherSuite = 0x10
+	TLS_DH_RSA_WITH_AES_128_CBC_SHA               SSLCipherSuite = 0x31
+	TLS_DH_RSA_WITH_AES_128_CBC_SHA256            SSLCipherSuite = 0x3f
+	TLS_DH_RSA_WITH_AES_128_GCM_SHA256            SSLCipherSuite = 0xa0
+	TLS_DH_RSA_WITH_AES_256_CBC_SHA               SSLCipherSuite = 0x37
+	TLS_DH_RSA_WITH_AES_256_CBC_SHA256            SSLCipherSuite = 0x69
+	TLS_DH_RSA_WITH_AES_256_GCM_SHA384            SSLCipherSuite = 0xa1
+	TLS_DH_anon_WITH_3DES_EDE_CBC_SHA             SSLCipherSuite = 0x1b
+	TLS_DH_anon_WITH_AES_128_CBC_SHA              SSLCipherSuite = 0x34
+	TLS_DH_anon_WITH_AES_128_CBC_SHA256           SSLCipherSuite = 0x6c
+	TLS_DH_anon_WITH_AES_128_GCM_SHA256           SSLCipherSuite = 0xa6
+	TLS_DH_anon_WITH_AES_256_CBC_SHA              SSLCipherSuite = 0x3a
+	TLS_DH_anon_WITH_AES_256_CBC_SHA256           SSLCipherSuite = 0x6d
+	TLS_DH_anon_WITH_AES_256_GCM_SHA384           SSLCipherSuite = 0xa7
+	TLS_DH_anon_WITH_RC4_128_MD5                  SSLCipherSuite = 0x18
+	TLS_ECDHE_ECDSA_WITH_3DES_EDE_CBC_SHA         SSLCipherSuite = 0xc008
+	TLS_ECDHE_ECDSA_WITH_AES_128_CBC_SHA          SSLCipherSuite = 0xc009
+	TLS_ECDHE_ECDSA_WITH_AES_128_CBC_SHA256       SSLCipherSuite = 0xc023
+	TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256       SSLCipherSuite = 0xc02b
+	TLS_ECDHE_ECDSA_WITH_AES_256_CBC_SHA          SSLCipherSuite = 0xc00a
+	TLS_ECDHE_ECDSA_WITH_AES_256_CBC_SHA384       SSLCipherSuite = 0xc024
+	TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384       SSLCipherSuite = 0xc02c
+	TLS_ECDHE_ECDSA_WITH_CHACHA20_POLY1305_SHA256 SSLCipherSuite = 0xcca9
+	TLS_ECDHE_ECDSA_WITH_NULL_SHA                 SSLCipherSuite = 0xc006
+	TLS_ECDHE_ECDSA_WITH_RC4_128_SHA              SSLCipherSuite = 0xc007
+	TLS_ECDHE_PSK_WITH_AES_128_CBC_SHA            SSLCipherSuite = 0xc035
+	TLS_ECDHE_PSK_WITH_AES_256_CBC_SHA            SSLCipherSuite = 0xc036
+	TLS_ECDHE_PSK_WITH_CHACHA20_POLY1305_SHA256   SSLCipherSuite = 0xccac
+	TLS_ECDHE_RSA_WITH_3DES_EDE_CBC_SHA           SSLCipherSuite = 0xc012
+	TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA            SSLCipherSuite = 0xc013
+	TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA256         SSLCipherSuite = 0xc027
+	TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256         SSLCipherSuite = 0xc02f
+	TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA            SSLCipherSuite = 0xc014
+	TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA384         SSLCipherSuite = 0xc028
+	TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384         SSLCipherSuite = 0xc030
+	TLS_ECDHE_RSA_WITH_CHACHA20_POLY1305_SHA256   SSLCipherSuite = 0xcca8
+	TLS_ECDHE_RSA_WITH_NULL_SHA                   SSLCipherSuite = 0xc010
+	TLS_ECDHE_RSA_WITH_RC4_128_SHA                SSLCipherSuite = 0xc011
+	TLS_ECDH_ECDSA_WITH_3DES_EDE_CBC_SHA          SSLCipherSuite = 0xc003
+	TLS_ECDH_ECDSA_WITH_AES_128_CBC_SHA           SSLCipherSuite = 0xc004
+	TLS_ECDH_ECDSA_WITH_AES_128_CBC_SHA256        SSLCipherSuite = 0xc025
+	TLS_ECDH_ECDSA_WITH_AES_128_GCM_SHA256        SSLCipherSuite = 0xc02d
+	TLS_ECDH_ECDSA_WITH_AES_256_CBC_SHA           SSLCipherSuite = 0xc005
+	TLS_ECDH_ECDSA_WITH_AES_256_CBC_SHA384        SSLCipherSuite = 0xc026
+	TLS_ECDH_ECDSA_WITH_AES_256_GCM_SHA384        SSLCipherSuite = 0xc02e
+	TLS_ECDH_ECDSA_WITH_NULL_SHA                  SSLCipherSuite = 0xc001
+	TLS_ECDH_ECDSA_WITH_RC4_128_SHA               SSLCipherSuite = 0xc002
+	TLS_ECDH_RSA_WITH_3DES_EDE_CBC_SHA            SSLCipherSuite = 0xc00d
+	TLS_ECDH_RSA_WITH_AES_128_CBC_SHA             SSLCipherSuite = 0xc00e
+	TLS_ECDH_RSA_WITH_AES_128_CBC_SHA256          SSLCipherSuite = 0xc029
+	TLS_ECDH_RSA_WITH_AES_128_GCM_SHA256          SSLCipherSuite = 0xc031
+	TLS_ECDH_RSA_WITH_AES_256_CBC_SHA             SSLCipherSuite = 0xc00f
+	TLS_ECDH_RSA_WITH_AES_256_CBC_SHA384          SSLCipherSuite = 0xc02a
+	TLS_ECDH_RSA_WITH_AES_256_GCM_SHA384          SSLCipherSuite = 0xc032
+	TLS_ECDH_RSA_WITH_NULL_SHA                    SSLCipherSuite = 0xc00b
+	TLS_ECDH_RSA_WITH_RC4_128_SHA                 SSLCipherSuite = 0xc00c
+	TLS_ECDH_anon_WITH_3DES_EDE_CBC_SHA           SSLCipherSuite = 0xc017
+	TLS_ECDH_anon_WITH_AES_128_CBC_SHA            SSLCipherSuite = 0xc018
+	TLS_ECDH_anon_WITH_AES_256_CBC_SHA            SSLCipherSuite = 0xc019
+	TLS_ECDH_anon_WITH_NULL_SHA                   SSLCipherSuite = 0xc015
+	TLS_ECDH_anon_WITH_RC4_128_SHA                SSLCipherSuite = 0xc016
+	TLS_EMPTY_RENEGOTIATION_INFO_SCSV             SSLCipherSuite = 0xff
+	TLS_NULL_WITH_NULL_NULL                       SSLCipherSuite = 0
+	TLS_PSK_WITH_3DES_EDE_CBC_SHA                 SSLCipherSuite = 0x8b
+	TLS_PSK_WITH_AES_128_CBC_SHA                  SSLCipherSuite = 0x8c
+	TLS_PSK_WITH_AES_128_CBC_SHA256               SSLCipherSuite = 0xae
+	TLS_PSK_WITH_AES_128_GCM_SHA256               SSLCipherSuite = 0xa8
+	TLS_PSK_WITH_AES_256_CBC_SHA                  SSLCipherSuite = 0x8d
+	TLS_PSK_WITH_AES_256_CBC_SHA384               SSLCipherSuite = 0xaf
+	TLS_PSK_WITH_AES_256_GCM_SHA384               SSLCipherSuite = 0xa9
+	TLS_PSK_WITH_CHACHA20_POLY1305_SHA256         SSLCipherSuite = 0xccab
+	TLS_PSK_WITH_NULL_SHA                         SSLCipherSuite = 0x2c
+	TLS_PSK_WITH_NULL_SHA256                      SSLCipherSuite = 0xb0
+	TLS_PSK_WITH_NULL_SHA384                      SSLCipherSuite = 0xb1
+	TLS_PSK_WITH_RC4_128_SHA                      SSLCipherSuite = 0x8a
+	TLS_RSA_PSK_WITH_3DES_EDE_CBC_SHA             SSLCipherSuite = 0x93
+	TLS_RSA_PSK_WITH_AES_128_CBC_SHA              SSLCipherSuite = 0x94
+	TLS_RSA_PSK_WITH_AES_128_CBC_SHA256           SSLCipherSuite = 0xb6
+	TLS_RSA_PSK_WITH_AES_128_GCM_SHA256           SSLCipherSuite = 0xac
+	TLS_RSA_PSK_WITH_AES_256_CBC_SHA              SSLCipherSuite = 0x95
+	TLS_RSA_PSK_WITH_AES_256_CBC_SHA384           SSLCipherSuite = 0xb7
+	TLS_RSA_PSK_WITH_AES_256_GCM_SHA384           SSLCipherSuite = 0xad
+	TLS_RSA_PSK_WITH_NULL_SHA                     SSLCipherSuite = 0x2e
+	TLS_RSA_PSK_WITH_NULL_SHA256                  SSLCipherSuite = 0xb8
+	TLS_RSA_PSK_WITH_NULL_SHA384                  SSLCipherSuite = 0xb9
+	TLS_RSA_PSK_WITH_RC4_128_SHA                  SSLCipherSuite = 0x92
+	TLS_RSA_WITH_3DES_EDE_CBC_SHA                 SSLCipherSuite = 0xa
+	TLS_RSA_WITH_AES_128_CBC_SHA                  SSLCipherSuite = 0x2f
+	TLS_RSA_WITH_AES_128_CBC_SHA256               SSLCipherSuite = 0x3c
+	TLS_RSA_WITH_AES_128_GCM_SHA256               SSLCipherSuite = 0x9c
+	TLS_RSA_WITH_AES_256_CBC_SHA                  SSLCipherSuite = 0x35
+	TLS_RSA_WITH_AES_256_CBC_SHA256               SSLCipherSuite = 0x3d
+	TLS_RSA_WITH_AES_256_GCM_SHA384               SSLCipherSuite = 0x9d
+	TLS_RSA_WITH_NULL_MD5                         SSLCipherSuite = 0x1
+	TLS_RSA_WITH_NULL_SHA                         SSLCipherSuite = 0x2
+	TLS_RSA_WITH_NULL_SHA256                      SSLCipherSuite = 0x3b
+	TLS_RSA_WITH_RC4_128_MD5                      SSLCipherSuite = 0x4
+	TLS_RSA_WITH_RC4_128_SHA                      SSLCipherSuite = 0x5
+)
 
 // See: https://developer.apple.com/documentation/Security/SSLCiphersuiteGroup
 type SSLCiphersuiteGroup int32
@@ -9884,516 +10033,6 @@ func (e SSLConnectionType) String() string {
 		return "KSSLStreamType"
 	default:
 		return fmt.Sprintf("SSLConnectionType(%d)", e)
-	}
-}
-
-type SSLNullWithNullNull uint16
-
-const (
-	// SSL_DHE_DSS_EXPORT_WITH_DES40_CBC_SHA: Session key size conforms to pre-1998 US export restrictions.
-	SSL_DHE_DSS_EXPORT_WITH_DES40_CBC_SHA SSLNullWithNullNull = 0x11
-	SSL_DHE_DSS_WITH_3DES_EDE_CBC_SHA     SSLNullWithNullNull = 0x13
-	SSL_DHE_DSS_WITH_DES_CBC_SHA          SSLNullWithNullNull = 0x12
-	// SSL_DHE_RSA_EXPORT_WITH_DES40_CBC_SHA: Session key size conforms to pre-1998 US export restrictions.
-	SSL_DHE_RSA_EXPORT_WITH_DES40_CBC_SHA SSLNullWithNullNull = 0x14
-	SSL_DHE_RSA_WITH_3DES_EDE_CBC_SHA     SSLNullWithNullNull = 0x16
-	SSL_DHE_RSA_WITH_DES_CBC_SHA          SSLNullWithNullNull = 0x15
-	SSL_DH_DSS_EXPORT_WITH_DES40_CBC_SHA  SSLNullWithNullNull = 0xb
-	SSL_DH_DSS_WITH_3DES_EDE_CBC_SHA      SSLNullWithNullNull = 0xd
-	SSL_DH_DSS_WITH_DES_CBC_SHA           SSLNullWithNullNull = 0xc
-	// SSL_DH_RSA_EXPORT_WITH_DES40_CBC_SHA: Session key size conforms to pre-1998 US export restrictions.
-	SSL_DH_RSA_EXPORT_WITH_DES40_CBC_SHA SSLNullWithNullNull = 0xe
-	SSL_DH_RSA_WITH_3DES_EDE_CBC_SHA     SSLNullWithNullNull = 0x10
-	SSL_DH_RSA_WITH_DES_CBC_SHA          SSLNullWithNullNull = 0xf
-	// SSL_DH_anon_EXPORT_WITH_DES40_CBC_SHA: Session key size conforms to pre-1998 US export restrictions.
-	SSL_DH_anon_EXPORT_WITH_DES40_CBC_SHA SSLNullWithNullNull = 0x19
-	// SSL_DH_anon_EXPORT_WITH_RC4_40_MD5: Session key size conforms to pre-1998 US export restrictions.
-	SSL_DH_anon_EXPORT_WITH_RC4_40_MD5     SSLNullWithNullNull = 0x17
-	SSL_DH_anon_WITH_3DES_EDE_CBC_SHA      SSLNullWithNullNull = 0x1b
-	SSL_DH_anon_WITH_DES_CBC_SHA           SSLNullWithNullNull = 0x1a
-	SSL_DH_anon_WITH_RC4_128_MD5           SSLNullWithNullNull = 0x18
-	SSL_FORTEZZA_DMS_WITH_FORTEZZA_CBC_SHA SSLNullWithNullNull = 0x1d
-	SSL_FORTEZZA_DMS_WITH_NULL_SHA         SSLNullWithNullNull = 0x1c
-	SSL_NO_SUCH_CIPHERSUITE                SSLNullWithNullNull = 0xffff
-	SSL_NULL_WITH_NULL_NULL                SSLNullWithNullNull = 0
-	// SSL_RSA_EXPORT_WITH_DES40_CBC_SHA: Session key size conforms to pre-1998 US export restrictions.
-	SSL_RSA_EXPORT_WITH_DES40_CBC_SHA SSLNullWithNullNull = 0x8
-	// SSL_RSA_EXPORT_WITH_RC2_CBC_40_MD5: Session key size conforms to pre-1998 US export restrictions.
-	SSL_RSA_EXPORT_WITH_RC2_CBC_40_MD5 SSLNullWithNullNull = 0x6
-	// SSL_RSA_EXPORT_WITH_RC4_40_MD5: Session key size conforms to pre-1998 US export restrictions.
-	SSL_RSA_EXPORT_WITH_RC4_40_MD5 SSLNullWithNullNull = 0x3
-	// SSL_RSA_WITH_3DES_EDE_CBC_MD5: This value can be specified for SSL 2 but not SSL 3.
-	SSL_RSA_WITH_3DES_EDE_CBC_MD5 SSLNullWithNullNull = 0xff83
-	SSL_RSA_WITH_3DES_EDE_CBC_SHA SSLNullWithNullNull = 0xa
-	// SSL_RSA_WITH_DES_CBC_MD5: This value can be specified for SSL 2 but not SSL 3.
-	SSL_RSA_WITH_DES_CBC_MD5 SSLNullWithNullNull = 0xff82
-	SSL_RSA_WITH_DES_CBC_SHA SSLNullWithNullNull = 0x9
-	// SSL_RSA_WITH_IDEA_CBC_MD5: This value can be specified for SSL 2 but not SSL 3.
-	SSL_RSA_WITH_IDEA_CBC_MD5 SSLNullWithNullNull = 0xff81
-	SSL_RSA_WITH_IDEA_CBC_SHA SSLNullWithNullNull = 0x7
-	SSL_RSA_WITH_NULL_MD5     SSLNullWithNullNull = 0x1
-	SSL_RSA_WITH_NULL_SHA     SSLNullWithNullNull = 0x2
-	// SSL_RSA_WITH_RC2_CBC_MD5: This value can be specified for SSL 2 but not SSL 3.
-	SSL_RSA_WITH_RC2_CBC_MD5                      SSLNullWithNullNull = 0xff80
-	SSL_RSA_WITH_RC4_128_MD5                      SSLNullWithNullNull = 0x4
-	SSL_RSA_WITH_RC4_128_SHA                      SSLNullWithNullNull = 0x5
-	TLS_AES_128_CCM_8_SHA256                      SSLNullWithNullNull = 0x1305
-	TLS_AES_128_CCM_SHA256                        SSLNullWithNullNull = 0x1304
-	TLS_AES_128_GCM_SHA256                        SSLNullWithNullNull = 0x1301
-	TLS_AES_256_GCM_SHA384                        SSLNullWithNullNull = 0x1302
-	TLS_CHACHA20_POLY1305_SHA256                  SSLNullWithNullNull = 0x1303
-	TLS_DHE_DSS_WITH_3DES_EDE_CBC_SHA             SSLNullWithNullNull = 0x13
-	TLS_DHE_DSS_WITH_AES_128_CBC_SHA              SSLNullWithNullNull = 0x32
-	TLS_DHE_DSS_WITH_AES_128_CBC_SHA256           SSLNullWithNullNull = 0x40
-	TLS_DHE_DSS_WITH_AES_128_GCM_SHA256           SSLNullWithNullNull = 0xa2
-	TLS_DHE_DSS_WITH_AES_256_CBC_SHA              SSLNullWithNullNull = 0x38
-	TLS_DHE_DSS_WITH_AES_256_CBC_SHA256           SSLNullWithNullNull = 0x6a
-	TLS_DHE_DSS_WITH_AES_256_GCM_SHA384           SSLNullWithNullNull = 0xa3
-	TLS_DHE_PSK_WITH_3DES_EDE_CBC_SHA             SSLNullWithNullNull = 0x8f
-	TLS_DHE_PSK_WITH_AES_128_CBC_SHA              SSLNullWithNullNull = 0x90
-	TLS_DHE_PSK_WITH_AES_128_CBC_SHA256           SSLNullWithNullNull = 0xb2
-	TLS_DHE_PSK_WITH_AES_128_GCM_SHA256           SSLNullWithNullNull = 0xaa
-	TLS_DHE_PSK_WITH_AES_256_CBC_SHA              SSLNullWithNullNull = 0x91
-	TLS_DHE_PSK_WITH_AES_256_CBC_SHA384           SSLNullWithNullNull = 0xb3
-	TLS_DHE_PSK_WITH_AES_256_GCM_SHA384           SSLNullWithNullNull = 0xab
-	TLS_DHE_PSK_WITH_NULL_SHA                     SSLNullWithNullNull = 0x2d
-	TLS_DHE_PSK_WITH_NULL_SHA256                  SSLNullWithNullNull = 0xb4
-	TLS_DHE_PSK_WITH_NULL_SHA384                  SSLNullWithNullNull = 0xb5
-	TLS_DHE_PSK_WITH_RC4_128_SHA                  SSLNullWithNullNull = 0x8e
-	TLS_DHE_RSA_WITH_3DES_EDE_CBC_SHA             SSLNullWithNullNull = 0x16
-	TLS_DHE_RSA_WITH_AES_128_CBC_SHA              SSLNullWithNullNull = 0x33
-	TLS_DHE_RSA_WITH_AES_128_CBC_SHA256           SSLNullWithNullNull = 0x67
-	TLS_DHE_RSA_WITH_AES_128_GCM_SHA256           SSLNullWithNullNull = 0x9e
-	TLS_DHE_RSA_WITH_AES_256_CBC_SHA              SSLNullWithNullNull = 0x39
-	TLS_DHE_RSA_WITH_AES_256_CBC_SHA256           SSLNullWithNullNull = 0x6b
-	TLS_DHE_RSA_WITH_AES_256_GCM_SHA384           SSLNullWithNullNull = 0x9f
-	TLS_DH_DSS_WITH_3DES_EDE_CBC_SHA              SSLNullWithNullNull = 0xd
-	TLS_DH_DSS_WITH_AES_128_CBC_SHA               SSLNullWithNullNull = 0x30
-	TLS_DH_DSS_WITH_AES_128_CBC_SHA256            SSLNullWithNullNull = 0x3e
-	TLS_DH_DSS_WITH_AES_128_GCM_SHA256            SSLNullWithNullNull = 0xa4
-	TLS_DH_DSS_WITH_AES_256_CBC_SHA               SSLNullWithNullNull = 0x36
-	TLS_DH_DSS_WITH_AES_256_CBC_SHA256            SSLNullWithNullNull = 0x68
-	TLS_DH_DSS_WITH_AES_256_GCM_SHA384            SSLNullWithNullNull = 0xa5
-	TLS_DH_RSA_WITH_3DES_EDE_CBC_SHA              SSLNullWithNullNull = 0x10
-	TLS_DH_RSA_WITH_AES_128_CBC_SHA               SSLNullWithNullNull = 0x31
-	TLS_DH_RSA_WITH_AES_128_CBC_SHA256            SSLNullWithNullNull = 0x3f
-	TLS_DH_RSA_WITH_AES_128_GCM_SHA256            SSLNullWithNullNull = 0xa0
-	TLS_DH_RSA_WITH_AES_256_CBC_SHA               SSLNullWithNullNull = 0x37
-	TLS_DH_RSA_WITH_AES_256_CBC_SHA256            SSLNullWithNullNull = 0x69
-	TLS_DH_RSA_WITH_AES_256_GCM_SHA384            SSLNullWithNullNull = 0xa1
-	TLS_DH_anon_WITH_3DES_EDE_CBC_SHA             SSLNullWithNullNull = 0x1b
-	TLS_DH_anon_WITH_AES_128_CBC_SHA              SSLNullWithNullNull = 0x34
-	TLS_DH_anon_WITH_AES_128_CBC_SHA256           SSLNullWithNullNull = 0x6c
-	TLS_DH_anon_WITH_AES_128_GCM_SHA256           SSLNullWithNullNull = 0xa6
-	TLS_DH_anon_WITH_AES_256_CBC_SHA              SSLNullWithNullNull = 0x3a
-	TLS_DH_anon_WITH_AES_256_CBC_SHA256           SSLNullWithNullNull = 0x6d
-	TLS_DH_anon_WITH_AES_256_GCM_SHA384           SSLNullWithNullNull = 0xa7
-	TLS_DH_anon_WITH_RC4_128_MD5                  SSLNullWithNullNull = 0x18
-	TLS_ECDHE_ECDSA_WITH_3DES_EDE_CBC_SHA         SSLNullWithNullNull = 0xc008
-	TLS_ECDHE_ECDSA_WITH_AES_128_CBC_SHA          SSLNullWithNullNull = 0xc009
-	TLS_ECDHE_ECDSA_WITH_AES_128_CBC_SHA256       SSLNullWithNullNull = 0xc023
-	TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256       SSLNullWithNullNull = 0xc02b
-	TLS_ECDHE_ECDSA_WITH_AES_256_CBC_SHA          SSLNullWithNullNull = 0xc00a
-	TLS_ECDHE_ECDSA_WITH_AES_256_CBC_SHA384       SSLNullWithNullNull = 0xc024
-	TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384       SSLNullWithNullNull = 0xc02c
-	TLS_ECDHE_ECDSA_WITH_CHACHA20_POLY1305_SHA256 SSLNullWithNullNull = 0xcca9
-	TLS_ECDHE_ECDSA_WITH_NULL_SHA                 SSLNullWithNullNull = 0xc006
-	TLS_ECDHE_ECDSA_WITH_RC4_128_SHA              SSLNullWithNullNull = 0xc007
-	TLS_ECDHE_PSK_WITH_AES_128_CBC_SHA            SSLNullWithNullNull = 0xc035
-	TLS_ECDHE_PSK_WITH_AES_256_CBC_SHA            SSLNullWithNullNull = 0xc036
-	TLS_ECDHE_PSK_WITH_CHACHA20_POLY1305_SHA256   SSLNullWithNullNull = 0xccac
-	TLS_ECDHE_RSA_WITH_3DES_EDE_CBC_SHA           SSLNullWithNullNull = 0xc012
-	TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA            SSLNullWithNullNull = 0xc013
-	TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA256         SSLNullWithNullNull = 0xc027
-	TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256         SSLNullWithNullNull = 0xc02f
-	TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA            SSLNullWithNullNull = 0xc014
-	TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA384         SSLNullWithNullNull = 0xc028
-	TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384         SSLNullWithNullNull = 0xc030
-	TLS_ECDHE_RSA_WITH_CHACHA20_POLY1305_SHA256   SSLNullWithNullNull = 0xcca8
-	TLS_ECDHE_RSA_WITH_NULL_SHA                   SSLNullWithNullNull = 0xc010
-	TLS_ECDHE_RSA_WITH_RC4_128_SHA                SSLNullWithNullNull = 0xc011
-	TLS_ECDH_ECDSA_WITH_3DES_EDE_CBC_SHA          SSLNullWithNullNull = 0xc003
-	TLS_ECDH_ECDSA_WITH_AES_128_CBC_SHA           SSLNullWithNullNull = 0xc004
-	TLS_ECDH_ECDSA_WITH_AES_128_CBC_SHA256        SSLNullWithNullNull = 0xc025
-	TLS_ECDH_ECDSA_WITH_AES_128_GCM_SHA256        SSLNullWithNullNull = 0xc02d
-	TLS_ECDH_ECDSA_WITH_AES_256_CBC_SHA           SSLNullWithNullNull = 0xc005
-	TLS_ECDH_ECDSA_WITH_AES_256_CBC_SHA384        SSLNullWithNullNull = 0xc026
-	TLS_ECDH_ECDSA_WITH_AES_256_GCM_SHA384        SSLNullWithNullNull = 0xc02e
-	TLS_ECDH_ECDSA_WITH_NULL_SHA                  SSLNullWithNullNull = 0xc001
-	TLS_ECDH_ECDSA_WITH_RC4_128_SHA               SSLNullWithNullNull = 0xc002
-	TLS_ECDH_RSA_WITH_3DES_EDE_CBC_SHA            SSLNullWithNullNull = 0xc00d
-	TLS_ECDH_RSA_WITH_AES_128_CBC_SHA             SSLNullWithNullNull = 0xc00e
-	TLS_ECDH_RSA_WITH_AES_128_CBC_SHA256          SSLNullWithNullNull = 0xc029
-	TLS_ECDH_RSA_WITH_AES_128_GCM_SHA256          SSLNullWithNullNull = 0xc031
-	TLS_ECDH_RSA_WITH_AES_256_CBC_SHA             SSLNullWithNullNull = 0xc00f
-	TLS_ECDH_RSA_WITH_AES_256_CBC_SHA384          SSLNullWithNullNull = 0xc02a
-	TLS_ECDH_RSA_WITH_AES_256_GCM_SHA384          SSLNullWithNullNull = 0xc032
-	TLS_ECDH_RSA_WITH_NULL_SHA                    SSLNullWithNullNull = 0xc00b
-	TLS_ECDH_RSA_WITH_RC4_128_SHA                 SSLNullWithNullNull = 0xc00c
-	TLS_ECDH_anon_WITH_3DES_EDE_CBC_SHA           SSLNullWithNullNull = 0xc017
-	TLS_ECDH_anon_WITH_AES_128_CBC_SHA            SSLNullWithNullNull = 0xc018
-	TLS_ECDH_anon_WITH_AES_256_CBC_SHA            SSLNullWithNullNull = 0xc019
-	TLS_ECDH_anon_WITH_NULL_SHA                   SSLNullWithNullNull = 0xc015
-	TLS_ECDH_anon_WITH_RC4_128_SHA                SSLNullWithNullNull = 0xc016
-	TLS_EMPTY_RENEGOTIATION_INFO_SCSV             SSLNullWithNullNull = 0xff
-	TLS_NULL_WITH_NULL_NULL                       SSLNullWithNullNull = 0
-	TLS_PSK_WITH_3DES_EDE_CBC_SHA                 SSLNullWithNullNull = 0x8b
-	TLS_PSK_WITH_AES_128_CBC_SHA                  SSLNullWithNullNull = 0x8c
-	TLS_PSK_WITH_AES_128_CBC_SHA256               SSLNullWithNullNull = 0xae
-	TLS_PSK_WITH_AES_128_GCM_SHA256               SSLNullWithNullNull = 0xa8
-	TLS_PSK_WITH_AES_256_CBC_SHA                  SSLNullWithNullNull = 0x8d
-	TLS_PSK_WITH_AES_256_CBC_SHA384               SSLNullWithNullNull = 0xaf
-	TLS_PSK_WITH_AES_256_GCM_SHA384               SSLNullWithNullNull = 0xa9
-	TLS_PSK_WITH_CHACHA20_POLY1305_SHA256         SSLNullWithNullNull = 0xccab
-	TLS_PSK_WITH_NULL_SHA                         SSLNullWithNullNull = 0x2c
-	TLS_PSK_WITH_NULL_SHA256                      SSLNullWithNullNull = 0xb0
-	TLS_PSK_WITH_NULL_SHA384                      SSLNullWithNullNull = 0xb1
-	TLS_PSK_WITH_RC4_128_SHA                      SSLNullWithNullNull = 0x8a
-	TLS_RSA_PSK_WITH_3DES_EDE_CBC_SHA             SSLNullWithNullNull = 0x93
-	TLS_RSA_PSK_WITH_AES_128_CBC_SHA              SSLNullWithNullNull = 0x94
-	TLS_RSA_PSK_WITH_AES_128_CBC_SHA256           SSLNullWithNullNull = 0xb6
-	TLS_RSA_PSK_WITH_AES_128_GCM_SHA256           SSLNullWithNullNull = 0xac
-	TLS_RSA_PSK_WITH_AES_256_CBC_SHA              SSLNullWithNullNull = 0x95
-	TLS_RSA_PSK_WITH_AES_256_CBC_SHA384           SSLNullWithNullNull = 0xb7
-	TLS_RSA_PSK_WITH_AES_256_GCM_SHA384           SSLNullWithNullNull = 0xad
-	TLS_RSA_PSK_WITH_NULL_SHA                     SSLNullWithNullNull = 0x2e
-	TLS_RSA_PSK_WITH_NULL_SHA256                  SSLNullWithNullNull = 0xb8
-	TLS_RSA_PSK_WITH_NULL_SHA384                  SSLNullWithNullNull = 0xb9
-	TLS_RSA_PSK_WITH_RC4_128_SHA                  SSLNullWithNullNull = 0x92
-	TLS_RSA_WITH_3DES_EDE_CBC_SHA                 SSLNullWithNullNull = 0xa
-	TLS_RSA_WITH_AES_128_CBC_SHA                  SSLNullWithNullNull = 0x2f
-	TLS_RSA_WITH_AES_128_CBC_SHA256               SSLNullWithNullNull = 0x3c
-	TLS_RSA_WITH_AES_128_GCM_SHA256               SSLNullWithNullNull = 0x9c
-	TLS_RSA_WITH_AES_256_CBC_SHA                  SSLNullWithNullNull = 0x35
-	TLS_RSA_WITH_AES_256_CBC_SHA256               SSLNullWithNullNull = 0x3d
-	TLS_RSA_WITH_AES_256_GCM_SHA384               SSLNullWithNullNull = 0x9d
-	TLS_RSA_WITH_NULL_MD5                         SSLNullWithNullNull = 0x1
-	TLS_RSA_WITH_NULL_SHA                         SSLNullWithNullNull = 0x2
-	TLS_RSA_WITH_NULL_SHA256                      SSLNullWithNullNull = 0x3b
-	TLS_RSA_WITH_RC4_128_MD5                      SSLNullWithNullNull = 0x4
-	TLS_RSA_WITH_RC4_128_SHA                      SSLNullWithNullNull = 0x5
-)
-
-func (e SSLNullWithNullNull) String() string {
-	switch e {
-	case SSL_DHE_DSS_EXPORT_WITH_DES40_CBC_SHA:
-		return "SSL_DHE_DSS_EXPORT_WITH_DES40_CBC_SHA"
-	case SSL_DHE_DSS_WITH_3DES_EDE_CBC_SHA:
-		return "SSL_DHE_DSS_WITH_3DES_EDE_CBC_SHA"
-	case SSL_DHE_DSS_WITH_DES_CBC_SHA:
-		return "SSL_DHE_DSS_WITH_DES_CBC_SHA"
-	case SSL_DHE_RSA_EXPORT_WITH_DES40_CBC_SHA:
-		return "SSL_DHE_RSA_EXPORT_WITH_DES40_CBC_SHA"
-	case SSL_DHE_RSA_WITH_3DES_EDE_CBC_SHA:
-		return "SSL_DHE_RSA_WITH_3DES_EDE_CBC_SHA"
-	case SSL_DHE_RSA_WITH_DES_CBC_SHA:
-		return "SSL_DHE_RSA_WITH_DES_CBC_SHA"
-	case SSL_DH_DSS_EXPORT_WITH_DES40_CBC_SHA:
-		return "SSL_DH_DSS_EXPORT_WITH_DES40_CBC_SHA"
-	case SSL_DH_DSS_WITH_3DES_EDE_CBC_SHA:
-		return "SSL_DH_DSS_WITH_3DES_EDE_CBC_SHA"
-	case SSL_DH_DSS_WITH_DES_CBC_SHA:
-		return "SSL_DH_DSS_WITH_DES_CBC_SHA"
-	case SSL_DH_RSA_EXPORT_WITH_DES40_CBC_SHA:
-		return "SSL_DH_RSA_EXPORT_WITH_DES40_CBC_SHA"
-	case SSL_DH_RSA_WITH_3DES_EDE_CBC_SHA:
-		return "SSL_DH_RSA_WITH_3DES_EDE_CBC_SHA"
-	case SSL_DH_RSA_WITH_DES_CBC_SHA:
-		return "SSL_DH_RSA_WITH_DES_CBC_SHA"
-	case SSL_DH_anon_EXPORT_WITH_DES40_CBC_SHA:
-		return "SSL_DH_anon_EXPORT_WITH_DES40_CBC_SHA"
-	case SSL_DH_anon_EXPORT_WITH_RC4_40_MD5:
-		return "SSL_DH_anon_EXPORT_WITH_RC4_40_MD5"
-	case SSL_DH_anon_WITH_3DES_EDE_CBC_SHA:
-		return "SSL_DH_anon_WITH_3DES_EDE_CBC_SHA"
-	case SSL_DH_anon_WITH_DES_CBC_SHA:
-		return "SSL_DH_anon_WITH_DES_CBC_SHA"
-	case SSL_DH_anon_WITH_RC4_128_MD5:
-		return "SSL_DH_anon_WITH_RC4_128_MD5"
-	case SSL_FORTEZZA_DMS_WITH_FORTEZZA_CBC_SHA:
-		return "SSL_FORTEZZA_DMS_WITH_FORTEZZA_CBC_SHA"
-	case SSL_FORTEZZA_DMS_WITH_NULL_SHA:
-		return "SSL_FORTEZZA_DMS_WITH_NULL_SHA"
-	case SSL_NO_SUCH_CIPHERSUITE:
-		return "SSL_NO_SUCH_CIPHERSUITE"
-	case SSL_NULL_WITH_NULL_NULL:
-		return "SSL_NULL_WITH_NULL_NULL"
-	case SSL_RSA_EXPORT_WITH_DES40_CBC_SHA:
-		return "SSL_RSA_EXPORT_WITH_DES40_CBC_SHA"
-	case SSL_RSA_EXPORT_WITH_RC2_CBC_40_MD5:
-		return "SSL_RSA_EXPORT_WITH_RC2_CBC_40_MD5"
-	case SSL_RSA_EXPORT_WITH_RC4_40_MD5:
-		return "SSL_RSA_EXPORT_WITH_RC4_40_MD5"
-	case SSL_RSA_WITH_3DES_EDE_CBC_MD5:
-		return "SSL_RSA_WITH_3DES_EDE_CBC_MD5"
-	case SSL_RSA_WITH_3DES_EDE_CBC_SHA:
-		return "SSL_RSA_WITH_3DES_EDE_CBC_SHA"
-	case SSL_RSA_WITH_DES_CBC_MD5:
-		return "SSL_RSA_WITH_DES_CBC_MD5"
-	case SSL_RSA_WITH_DES_CBC_SHA:
-		return "SSL_RSA_WITH_DES_CBC_SHA"
-	case SSL_RSA_WITH_IDEA_CBC_MD5:
-		return "SSL_RSA_WITH_IDEA_CBC_MD5"
-	case SSL_RSA_WITH_IDEA_CBC_SHA:
-		return "SSL_RSA_WITH_IDEA_CBC_SHA"
-	case SSL_RSA_WITH_NULL_MD5:
-		return "SSL_RSA_WITH_NULL_MD5"
-	case SSL_RSA_WITH_NULL_SHA:
-		return "SSL_RSA_WITH_NULL_SHA"
-	case SSL_RSA_WITH_RC2_CBC_MD5:
-		return "SSL_RSA_WITH_RC2_CBC_MD5"
-	case SSL_RSA_WITH_RC4_128_MD5:
-		return "SSL_RSA_WITH_RC4_128_MD5"
-	case SSL_RSA_WITH_RC4_128_SHA:
-		return "SSL_RSA_WITH_RC4_128_SHA"
-	case TLS_AES_128_CCM_8_SHA256:
-		return "TLS_AES_128_CCM_8_SHA256"
-	case TLS_AES_128_CCM_SHA256:
-		return "TLS_AES_128_CCM_SHA256"
-	case TLS_AES_128_GCM_SHA256:
-		return "TLS_AES_128_GCM_SHA256"
-	case TLS_AES_256_GCM_SHA384:
-		return "TLS_AES_256_GCM_SHA384"
-	case TLS_CHACHA20_POLY1305_SHA256:
-		return "TLS_CHACHA20_POLY1305_SHA256"
-	case TLS_DHE_DSS_WITH_AES_128_CBC_SHA:
-		return "TLS_DHE_DSS_WITH_AES_128_CBC_SHA"
-	case TLS_DHE_DSS_WITH_AES_128_CBC_SHA256:
-		return "TLS_DHE_DSS_WITH_AES_128_CBC_SHA256"
-	case TLS_DHE_DSS_WITH_AES_128_GCM_SHA256:
-		return "TLS_DHE_DSS_WITH_AES_128_GCM_SHA256"
-	case TLS_DHE_DSS_WITH_AES_256_CBC_SHA:
-		return "TLS_DHE_DSS_WITH_AES_256_CBC_SHA"
-	case TLS_DHE_DSS_WITH_AES_256_CBC_SHA256:
-		return "TLS_DHE_DSS_WITH_AES_256_CBC_SHA256"
-	case TLS_DHE_DSS_WITH_AES_256_GCM_SHA384:
-		return "TLS_DHE_DSS_WITH_AES_256_GCM_SHA384"
-	case TLS_DHE_PSK_WITH_3DES_EDE_CBC_SHA:
-		return "TLS_DHE_PSK_WITH_3DES_EDE_CBC_SHA"
-	case TLS_DHE_PSK_WITH_AES_128_CBC_SHA:
-		return "TLS_DHE_PSK_WITH_AES_128_CBC_SHA"
-	case TLS_DHE_PSK_WITH_AES_128_CBC_SHA256:
-		return "TLS_DHE_PSK_WITH_AES_128_CBC_SHA256"
-	case TLS_DHE_PSK_WITH_AES_128_GCM_SHA256:
-		return "TLS_DHE_PSK_WITH_AES_128_GCM_SHA256"
-	case TLS_DHE_PSK_WITH_AES_256_CBC_SHA:
-		return "TLS_DHE_PSK_WITH_AES_256_CBC_SHA"
-	case TLS_DHE_PSK_WITH_AES_256_CBC_SHA384:
-		return "TLS_DHE_PSK_WITH_AES_256_CBC_SHA384"
-	case TLS_DHE_PSK_WITH_AES_256_GCM_SHA384:
-		return "TLS_DHE_PSK_WITH_AES_256_GCM_SHA384"
-	case TLS_DHE_PSK_WITH_NULL_SHA:
-		return "TLS_DHE_PSK_WITH_NULL_SHA"
-	case TLS_DHE_PSK_WITH_NULL_SHA256:
-		return "TLS_DHE_PSK_WITH_NULL_SHA256"
-	case TLS_DHE_PSK_WITH_NULL_SHA384:
-		return "TLS_DHE_PSK_WITH_NULL_SHA384"
-	case TLS_DHE_PSK_WITH_RC4_128_SHA:
-		return "TLS_DHE_PSK_WITH_RC4_128_SHA"
-	case TLS_DHE_RSA_WITH_AES_128_CBC_SHA:
-		return "TLS_DHE_RSA_WITH_AES_128_CBC_SHA"
-	case TLS_DHE_RSA_WITH_AES_128_CBC_SHA256:
-		return "TLS_DHE_RSA_WITH_AES_128_CBC_SHA256"
-	case TLS_DHE_RSA_WITH_AES_128_GCM_SHA256:
-		return "TLS_DHE_RSA_WITH_AES_128_GCM_SHA256"
-	case TLS_DHE_RSA_WITH_AES_256_CBC_SHA:
-		return "TLS_DHE_RSA_WITH_AES_256_CBC_SHA"
-	case TLS_DHE_RSA_WITH_AES_256_CBC_SHA256:
-		return "TLS_DHE_RSA_WITH_AES_256_CBC_SHA256"
-	case TLS_DHE_RSA_WITH_AES_256_GCM_SHA384:
-		return "TLS_DHE_RSA_WITH_AES_256_GCM_SHA384"
-	case TLS_DH_DSS_WITH_AES_128_CBC_SHA:
-		return "TLS_DH_DSS_WITH_AES_128_CBC_SHA"
-	case TLS_DH_DSS_WITH_AES_128_CBC_SHA256:
-		return "TLS_DH_DSS_WITH_AES_128_CBC_SHA256"
-	case TLS_DH_DSS_WITH_AES_128_GCM_SHA256:
-		return "TLS_DH_DSS_WITH_AES_128_GCM_SHA256"
-	case TLS_DH_DSS_WITH_AES_256_CBC_SHA:
-		return "TLS_DH_DSS_WITH_AES_256_CBC_SHA"
-	case TLS_DH_DSS_WITH_AES_256_CBC_SHA256:
-		return "TLS_DH_DSS_WITH_AES_256_CBC_SHA256"
-	case TLS_DH_DSS_WITH_AES_256_GCM_SHA384:
-		return "TLS_DH_DSS_WITH_AES_256_GCM_SHA384"
-	case TLS_DH_RSA_WITH_AES_128_CBC_SHA:
-		return "TLS_DH_RSA_WITH_AES_128_CBC_SHA"
-	case TLS_DH_RSA_WITH_AES_128_CBC_SHA256:
-		return "TLS_DH_RSA_WITH_AES_128_CBC_SHA256"
-	case TLS_DH_RSA_WITH_AES_128_GCM_SHA256:
-		return "TLS_DH_RSA_WITH_AES_128_GCM_SHA256"
-	case TLS_DH_RSA_WITH_AES_256_CBC_SHA:
-		return "TLS_DH_RSA_WITH_AES_256_CBC_SHA"
-	case TLS_DH_RSA_WITH_AES_256_CBC_SHA256:
-		return "TLS_DH_RSA_WITH_AES_256_CBC_SHA256"
-	case TLS_DH_RSA_WITH_AES_256_GCM_SHA384:
-		return "TLS_DH_RSA_WITH_AES_256_GCM_SHA384"
-	case TLS_DH_anon_WITH_AES_128_CBC_SHA:
-		return "TLS_DH_anon_WITH_AES_128_CBC_SHA"
-	case TLS_DH_anon_WITH_AES_128_CBC_SHA256:
-		return "TLS_DH_anon_WITH_AES_128_CBC_SHA256"
-	case TLS_DH_anon_WITH_AES_128_GCM_SHA256:
-		return "TLS_DH_anon_WITH_AES_128_GCM_SHA256"
-	case TLS_DH_anon_WITH_AES_256_CBC_SHA:
-		return "TLS_DH_anon_WITH_AES_256_CBC_SHA"
-	case TLS_DH_anon_WITH_AES_256_CBC_SHA256:
-		return "TLS_DH_anon_WITH_AES_256_CBC_SHA256"
-	case TLS_DH_anon_WITH_AES_256_GCM_SHA384:
-		return "TLS_DH_anon_WITH_AES_256_GCM_SHA384"
-	case TLS_ECDHE_ECDSA_WITH_3DES_EDE_CBC_SHA:
-		return "TLS_ECDHE_ECDSA_WITH_3DES_EDE_CBC_SHA"
-	case TLS_ECDHE_ECDSA_WITH_AES_128_CBC_SHA:
-		return "TLS_ECDHE_ECDSA_WITH_AES_128_CBC_SHA"
-	case TLS_ECDHE_ECDSA_WITH_AES_128_CBC_SHA256:
-		return "TLS_ECDHE_ECDSA_WITH_AES_128_CBC_SHA256"
-	case TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256:
-		return "TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256"
-	case TLS_ECDHE_ECDSA_WITH_AES_256_CBC_SHA:
-		return "TLS_ECDHE_ECDSA_WITH_AES_256_CBC_SHA"
-	case TLS_ECDHE_ECDSA_WITH_AES_256_CBC_SHA384:
-		return "TLS_ECDHE_ECDSA_WITH_AES_256_CBC_SHA384"
-	case TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384:
-		return "TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384"
-	case TLS_ECDHE_ECDSA_WITH_CHACHA20_POLY1305_SHA256:
-		return "TLS_ECDHE_ECDSA_WITH_CHACHA20_POLY1305_SHA256"
-	case TLS_ECDHE_ECDSA_WITH_NULL_SHA:
-		return "TLS_ECDHE_ECDSA_WITH_NULL_SHA"
-	case TLS_ECDHE_ECDSA_WITH_RC4_128_SHA:
-		return "TLS_ECDHE_ECDSA_WITH_RC4_128_SHA"
-	case TLS_ECDHE_PSK_WITH_AES_128_CBC_SHA:
-		return "TLS_ECDHE_PSK_WITH_AES_128_CBC_SHA"
-	case TLS_ECDHE_PSK_WITH_AES_256_CBC_SHA:
-		return "TLS_ECDHE_PSK_WITH_AES_256_CBC_SHA"
-	case TLS_ECDHE_PSK_WITH_CHACHA20_POLY1305_SHA256:
-		return "TLS_ECDHE_PSK_WITH_CHACHA20_POLY1305_SHA256"
-	case TLS_ECDHE_RSA_WITH_3DES_EDE_CBC_SHA:
-		return "TLS_ECDHE_RSA_WITH_3DES_EDE_CBC_SHA"
-	case TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA:
-		return "TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA"
-	case TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA256:
-		return "TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA256"
-	case TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256:
-		return "TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256"
-	case TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA:
-		return "TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA"
-	case TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA384:
-		return "TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA384"
-	case TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384:
-		return "TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384"
-	case TLS_ECDHE_RSA_WITH_CHACHA20_POLY1305_SHA256:
-		return "TLS_ECDHE_RSA_WITH_CHACHA20_POLY1305_SHA256"
-	case TLS_ECDHE_RSA_WITH_NULL_SHA:
-		return "TLS_ECDHE_RSA_WITH_NULL_SHA"
-	case TLS_ECDHE_RSA_WITH_RC4_128_SHA:
-		return "TLS_ECDHE_RSA_WITH_RC4_128_SHA"
-	case TLS_ECDH_ECDSA_WITH_3DES_EDE_CBC_SHA:
-		return "TLS_ECDH_ECDSA_WITH_3DES_EDE_CBC_SHA"
-	case TLS_ECDH_ECDSA_WITH_AES_128_CBC_SHA:
-		return "TLS_ECDH_ECDSA_WITH_AES_128_CBC_SHA"
-	case TLS_ECDH_ECDSA_WITH_AES_128_CBC_SHA256:
-		return "TLS_ECDH_ECDSA_WITH_AES_128_CBC_SHA256"
-	case TLS_ECDH_ECDSA_WITH_AES_128_GCM_SHA256:
-		return "TLS_ECDH_ECDSA_WITH_AES_128_GCM_SHA256"
-	case TLS_ECDH_ECDSA_WITH_AES_256_CBC_SHA:
-		return "TLS_ECDH_ECDSA_WITH_AES_256_CBC_SHA"
-	case TLS_ECDH_ECDSA_WITH_AES_256_CBC_SHA384:
-		return "TLS_ECDH_ECDSA_WITH_AES_256_CBC_SHA384"
-	case TLS_ECDH_ECDSA_WITH_AES_256_GCM_SHA384:
-		return "TLS_ECDH_ECDSA_WITH_AES_256_GCM_SHA384"
-	case TLS_ECDH_ECDSA_WITH_NULL_SHA:
-		return "TLS_ECDH_ECDSA_WITH_NULL_SHA"
-	case TLS_ECDH_ECDSA_WITH_RC4_128_SHA:
-		return "TLS_ECDH_ECDSA_WITH_RC4_128_SHA"
-	case TLS_ECDH_RSA_WITH_3DES_EDE_CBC_SHA:
-		return "TLS_ECDH_RSA_WITH_3DES_EDE_CBC_SHA"
-	case TLS_ECDH_RSA_WITH_AES_128_CBC_SHA:
-		return "TLS_ECDH_RSA_WITH_AES_128_CBC_SHA"
-	case TLS_ECDH_RSA_WITH_AES_128_CBC_SHA256:
-		return "TLS_ECDH_RSA_WITH_AES_128_CBC_SHA256"
-	case TLS_ECDH_RSA_WITH_AES_128_GCM_SHA256:
-		return "TLS_ECDH_RSA_WITH_AES_128_GCM_SHA256"
-	case TLS_ECDH_RSA_WITH_AES_256_CBC_SHA:
-		return "TLS_ECDH_RSA_WITH_AES_256_CBC_SHA"
-	case TLS_ECDH_RSA_WITH_AES_256_CBC_SHA384:
-		return "TLS_ECDH_RSA_WITH_AES_256_CBC_SHA384"
-	case TLS_ECDH_RSA_WITH_AES_256_GCM_SHA384:
-		return "TLS_ECDH_RSA_WITH_AES_256_GCM_SHA384"
-	case TLS_ECDH_RSA_WITH_NULL_SHA:
-		return "TLS_ECDH_RSA_WITH_NULL_SHA"
-	case TLS_ECDH_RSA_WITH_RC4_128_SHA:
-		return "TLS_ECDH_RSA_WITH_RC4_128_SHA"
-	case TLS_ECDH_anon_WITH_3DES_EDE_CBC_SHA:
-		return "TLS_ECDH_anon_WITH_3DES_EDE_CBC_SHA"
-	case TLS_ECDH_anon_WITH_AES_128_CBC_SHA:
-		return "TLS_ECDH_anon_WITH_AES_128_CBC_SHA"
-	case TLS_ECDH_anon_WITH_AES_256_CBC_SHA:
-		return "TLS_ECDH_anon_WITH_AES_256_CBC_SHA"
-	case TLS_ECDH_anon_WITH_NULL_SHA:
-		return "TLS_ECDH_anon_WITH_NULL_SHA"
-	case TLS_ECDH_anon_WITH_RC4_128_SHA:
-		return "TLS_ECDH_anon_WITH_RC4_128_SHA"
-	case TLS_EMPTY_RENEGOTIATION_INFO_SCSV:
-		return "TLS_EMPTY_RENEGOTIATION_INFO_SCSV"
-	case TLS_PSK_WITH_3DES_EDE_CBC_SHA:
-		return "TLS_PSK_WITH_3DES_EDE_CBC_SHA"
-	case TLS_PSK_WITH_AES_128_CBC_SHA:
-		return "TLS_PSK_WITH_AES_128_CBC_SHA"
-	case TLS_PSK_WITH_AES_128_CBC_SHA256:
-		return "TLS_PSK_WITH_AES_128_CBC_SHA256"
-	case TLS_PSK_WITH_AES_128_GCM_SHA256:
-		return "TLS_PSK_WITH_AES_128_GCM_SHA256"
-	case TLS_PSK_WITH_AES_256_CBC_SHA:
-		return "TLS_PSK_WITH_AES_256_CBC_SHA"
-	case TLS_PSK_WITH_AES_256_CBC_SHA384:
-		return "TLS_PSK_WITH_AES_256_CBC_SHA384"
-	case TLS_PSK_WITH_AES_256_GCM_SHA384:
-		return "TLS_PSK_WITH_AES_256_GCM_SHA384"
-	case TLS_PSK_WITH_CHACHA20_POLY1305_SHA256:
-		return "TLS_PSK_WITH_CHACHA20_POLY1305_SHA256"
-	case TLS_PSK_WITH_NULL_SHA:
-		return "TLS_PSK_WITH_NULL_SHA"
-	case TLS_PSK_WITH_NULL_SHA256:
-		return "TLS_PSK_WITH_NULL_SHA256"
-	case TLS_PSK_WITH_NULL_SHA384:
-		return "TLS_PSK_WITH_NULL_SHA384"
-	case TLS_PSK_WITH_RC4_128_SHA:
-		return "TLS_PSK_WITH_RC4_128_SHA"
-	case TLS_RSA_PSK_WITH_3DES_EDE_CBC_SHA:
-		return "TLS_RSA_PSK_WITH_3DES_EDE_CBC_SHA"
-	case TLS_RSA_PSK_WITH_AES_128_CBC_SHA:
-		return "TLS_RSA_PSK_WITH_AES_128_CBC_SHA"
-	case TLS_RSA_PSK_WITH_AES_128_CBC_SHA256:
-		return "TLS_RSA_PSK_WITH_AES_128_CBC_SHA256"
-	case TLS_RSA_PSK_WITH_AES_128_GCM_SHA256:
-		return "TLS_RSA_PSK_WITH_AES_128_GCM_SHA256"
-	case TLS_RSA_PSK_WITH_AES_256_CBC_SHA:
-		return "TLS_RSA_PSK_WITH_AES_256_CBC_SHA"
-	case TLS_RSA_PSK_WITH_AES_256_CBC_SHA384:
-		return "TLS_RSA_PSK_WITH_AES_256_CBC_SHA384"
-	case TLS_RSA_PSK_WITH_AES_256_GCM_SHA384:
-		return "TLS_RSA_PSK_WITH_AES_256_GCM_SHA384"
-	case TLS_RSA_PSK_WITH_NULL_SHA:
-		return "TLS_RSA_PSK_WITH_NULL_SHA"
-	case TLS_RSA_PSK_WITH_NULL_SHA256:
-		return "TLS_RSA_PSK_WITH_NULL_SHA256"
-	case TLS_RSA_PSK_WITH_NULL_SHA384:
-		return "TLS_RSA_PSK_WITH_NULL_SHA384"
-	case TLS_RSA_PSK_WITH_RC4_128_SHA:
-		return "TLS_RSA_PSK_WITH_RC4_128_SHA"
-	case TLS_RSA_WITH_AES_128_CBC_SHA:
-		return "TLS_RSA_WITH_AES_128_CBC_SHA"
-	case TLS_RSA_WITH_AES_128_CBC_SHA256:
-		return "TLS_RSA_WITH_AES_128_CBC_SHA256"
-	case TLS_RSA_WITH_AES_128_GCM_SHA256:
-		return "TLS_RSA_WITH_AES_128_GCM_SHA256"
-	case TLS_RSA_WITH_AES_256_CBC_SHA:
-		return "TLS_RSA_WITH_AES_256_CBC_SHA"
-	case TLS_RSA_WITH_AES_256_CBC_SHA256:
-		return "TLS_RSA_WITH_AES_256_CBC_SHA256"
-	case TLS_RSA_WITH_AES_256_GCM_SHA384:
-		return "TLS_RSA_WITH_AES_256_GCM_SHA384"
-	case TLS_RSA_WITH_NULL_SHA256:
-		return "TLS_RSA_WITH_NULL_SHA256"
-	default:
-		return fmt.Sprintf("SSLNullWithNullNull(%d)", e)
 	}
 }
 
@@ -10834,6 +10473,7 @@ func (e SecCodeStatus) String() string {
 	}
 }
 
+// Deprecated: Deprecated since macOS 12.0. No longer supported
 // See: https://developer.apple.com/documentation/Security/SecCredentialType
 type SecCredentialType uint32
 
@@ -10968,6 +10608,11 @@ func (e SecExternalItemType) String() string {
 		return fmt.Sprintf("SecExternalItemType(%d)", e)
 	}
 }
+
+const (
+	// KSecNoGuest: Not a valid [SecGuestRef] object.
+	KSecNoGuest SecGuestRef = 0
+)
 
 // See: https://developer.apple.com/documentation/Security/SecItemAttr
 type SecItemAttr uint32
@@ -11205,6 +10850,7 @@ func (e SecKeyOperationType) String() string {
 	}
 }
 
+// Deprecated: Deprecated since macOS 12.0. No longer supported
 // See: https://developer.apple.com/documentation/Security/SecKeySizes
 type SecKeySizes uint32
 
@@ -11461,6 +11107,7 @@ func (e SecKeychainPromptSelector) String() string {
 	}
 }
 
+// Deprecated: Deprecated since macOS 12.0. Replaced with SecKeyAlgorithm
 // See: https://developer.apple.com/documentation/Security/SecPadding
 type SecPadding uint32
 
@@ -11739,6 +11386,7 @@ func (e SecRequirementType) String() string {
 	}
 }
 
+// Deprecated: Deprecated since macOS 13.0. SecTransform is no longer supported
 // See: https://developer.apple.com/documentation/Security/SecTransformMetaAttributeType
 type SecTransformMetaAttributeType int
 
@@ -11980,6 +11628,13 @@ func (e SecTrustSettingsResult) String() string {
 		return fmt.Sprintf("SecTrustSettingsResult(%d)", e)
 	}
 }
+
+const (
+	// CallerSecuritySession: A value that is a placeholder for the caller’s session.
+	CallerSecuritySession SecuritySessionId = 4294967295
+	// NoSecuritySession: Not a valid session.
+	NoSecuritySession SecuritySessionId = 0
+)
 
 // See: https://developer.apple.com/documentation/Security/SessionAttributeBits
 type SessionAttributeBits uint32

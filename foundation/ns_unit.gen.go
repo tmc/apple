@@ -139,10 +139,17 @@ func NewUnit() Unit {
 }
 
 // See: https://developer.apple.com/documentation/Foundation/NSCoding/init(coder:)
-func NewUnitWithCoder(coder INSCoder) Unit {
+func NewNSUnitWithCoder(coder INSCoder) Unit {
 	instance := getUnitClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return UnitFromID(rv)
+}
+
+// Deprecated: Use [NewNSUnitWithCoder] instead.
+//
+//go:fix inline
+func NewUnitWithCoder(coder INSCoder) Unit {
+	return NewNSUnitWithCoder(coder)
 }
 
 // Initializes a new unit with the specified symbol.
@@ -154,10 +161,17 @@ func NewUnitWithCoder(coder INSCoder) Unit {
 // A new unit with the specified symbol.
 //
 // See: https://developer.apple.com/documentation/Foundation/Unit/init(symbol:)
-func NewUnitWithSymbol(symbol string) Unit {
+func NewNSUnitWithSymbol(symbol string) Unit {
 	instance := getUnitClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithSymbol:"), objc.String(symbol))
 	return UnitFromID(rv)
+}
+
+// Deprecated: Use [NewNSUnitWithSymbol] instead.
+//
+//go:fix inline
+func NewUnitWithSymbol(symbol string) Unit {
+	return NewNSUnitWithSymbol(symbol)
 }
 
 // Initializes a new unit with the specified symbol.

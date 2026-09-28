@@ -147,6 +147,13 @@ func NewIOUSBHostCIPortStateMachine() IOUSBHostCIPortStateMachine {
 	return rv
 }
 
+// Deprecated: Use [NewIOUSBHostCIPortStateMachine] instead.
+//
+//go:fix inline
+func NewUSBHostCIPortStateMachine() IOUSBHostCIPortStateMachine {
+	return NewIOUSBHostCIPortStateMachine()
+}
+
 // See: https://developer.apple.com/documentation/IOUSBHost/IOUSBHostCIPortStateMachine/inspectCommand(_:)
 func (u IOUSBHostCIPortStateMachine) InspectCommandError(command *IOUSBHostCIMessage) (bool, error) {
 	var errorPtr objc.ID

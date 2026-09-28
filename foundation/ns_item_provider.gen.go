@@ -258,7 +258,7 @@ type INSItemProvider interface {
 	// Topic: Querying the provider’s contents
 
 	// Returns a Boolean value indicating whether an item provider can load objects of a specified class.
-	CanLoadObjectOfClass(aClass objectivec.Class) bool
+	CanLoadObjectOfClass(aClass objc.Class) bool
 	// Returns a Boolean value indicating whether an item provider contains a data representation conforming to a specified universal type identifier file options parameter with a value of zero.
 	HasItemConformingToTypeIdentifier(typeIdentifier string) bool
 	// Returns a Boolean value indicating whether an item provider contains a data representation conforming to a specified universal type identifier and to specified open-in-place behavior.
@@ -279,7 +279,7 @@ type INSItemProvider interface {
 	// Asynchronously opens a file in place, if possible, returning a progress object.
 	LoadInPlaceFileRepresentationForTypeIdentifierCompletionHandler(typeIdentifier string, completionHandler URLBoolErrorHandler) INSProgress
 	// Asynchronously loads an object of a specified class to an item provider, returning a progress object.
-	LoadObjectOfClassCompletionHandler(aClass objectivec.Class, completionHandler NSItemProviderReadingErrorHandler) INSProgress
+	LoadObjectOfClassCompletionHandler(aClass objc.Class, completionHandler NSItemProviderReadingErrorHandler) INSProgress
 
 	// Topic: Loading a preview image
 
@@ -322,7 +322,7 @@ type INSItemProvider interface {
 	// Adds representations of a specified object to an item provider, based on the object’s implementation of the item provider writing protocol, and adhering to a visibility specification.
 	RegisterObjectVisibility(object NSItemProviderWriting, visibility NSItemProviderRepresentationVisibility)
 	// Lazily adds representations of a specified object class to an item provider, based on the object’s implementation of the item provider writing protocol, and adhering to a visibility specification.
-	RegisterObjectOfClassVisibilityLoadHandler(aClass objectivec.Class, visibility NSItemProviderRepresentationVisibility, loadHandler ErrorHandler)
+	RegisterObjectOfClassVisibilityLoadHandler(aClass objc.Class, visibility NSItemProviderRepresentationVisibility, loadHandler ErrorHandler)
 
 	// Topic: Getting the provider’s frame
 
@@ -366,6 +366,13 @@ func NewNSItemProvider() NSItemProvider {
 	return rv
 }
 
+// Deprecated: Use [NewNSItemProvider] instead.
+//
+//go:fix inline
+func NewItemProvider() NSItemProvider {
+	return NewNSItemProvider()
+}
+
 // Provides data-backed content from an existing file.
 //
 // fileURL: The URL of the file to use for the item provider’s data. The item
@@ -384,10 +391,17 @@ func NewNSItemProvider() NSItemProvider {
 // `public.Data()` universal type identifier for the file.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSItemProvider/init(contentsOf:)
-func NewItemProviderWithContentsOfURL(fileURL INSURL) NSItemProvider {
+func NewNSItemProviderWithContentsOfURL(fileURL INSURL) NSItemProvider {
 	instance := getNSItemProviderClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithContentsOfURL:"), fileURL)
 	return NSItemProviderFromID(rv)
+}
+
+// Deprecated: Use [NewNSItemProviderWithContentsOfURL] instead.
+//
+//go:fix inline
+func NewItemProviderWithContentsOfURL(fileURL INSURL) NSItemProvider {
+	return NewNSItemProviderWithContentsOfURL(fileURL)
 }
 
 // Provides data-backed content from an existing file with the specified
@@ -416,10 +430,17 @@ func NewItemProviderWithContentsOfURL(fileURL INSURL) NSItemProvider {
 // See: https://developer.apple.com/documentation/Foundation/NSItemProvider/initWithContentsOfURL:contentType:openInPlace:coordinated:visibility:
 //
 // [NSItemProviderRepresentationVisibility]: https://developer.apple.com/documentation/Foundation/NSItemProviderRepresentationVisibility
-func NewItemProviderWithContentsOfURLContentTypeOpenInPlaceCoordinatedVisibility(fileURL INSURL, contentType objectivec.IObject, openInPlace bool, coordinated bool, visibility NSItemProviderRepresentationVisibility) NSItemProvider {
+func NewNSItemProviderWithContentsOfURLContentTypeOpenInPlaceCoordinatedVisibility(fileURL INSURL, contentType objectivec.IObject, openInPlace bool, coordinated bool, visibility NSItemProviderRepresentationVisibility) NSItemProvider {
 	instance := getNSItemProviderClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithContentsOfURL:contentType:openInPlace:coordinated:visibility:"), fileURL, contentType, openInPlace, coordinated, visibility)
 	return NSItemProviderFromID(rv)
+}
+
+// Deprecated: Use [NewNSItemProviderWithContentsOfURLContentTypeOpenInPlaceCoordinatedVisibility] instead.
+//
+//go:fix inline
+func NewItemProviderWithContentsOfURLContentTypeOpenInPlaceCoordinatedVisibility(fileURL INSURL, contentType objectivec.IObject, openInPlace bool, coordinated bool, visibility NSItemProviderRepresentationVisibility) NSItemProvider {
+	return NewNSItemProviderWithContentsOfURLContentTypeOpenInPlaceCoordinatedVisibility(fileURL, contentType, openInPlace, coordinated, visibility)
 }
 
 // Creates an item provider with an object, according to the item provider
@@ -442,10 +463,17 @@ func NewItemProviderWithContentsOfURLContentTypeOpenInPlaceCoordinatedVisibility
 // requests for that same type return the specified `item`.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSItemProvider/init(item:typeIdentifier:)
-func NewItemProviderWithItemTypeIdentifier(item NSSecureCoding, typeIdentifier string) NSItemProvider {
+func NewNSItemProviderWithItemTypeIdentifier(item NSSecureCoding, typeIdentifier string) NSItemProvider {
 	instance := getNSItemProviderClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithItem:typeIdentifier:"), item, objc.String(typeIdentifier))
 	return NSItemProviderFromID(rv)
+}
+
+// Deprecated: Use [NewNSItemProviderWithItemTypeIdentifier] instead.
+//
+//go:fix inline
+func NewItemProviderWithItemTypeIdentifier(item NSSecureCoding, typeIdentifier string) NSItemProvider {
+	return NewNSItemProviderWithItemTypeIdentifier(item, typeIdentifier)
 }
 
 // Creates a new item provider, employing a specified object’s type
@@ -455,10 +483,17 @@ func NewItemProviderWithItemTypeIdentifier(item NSSecureCoding, typeIdentifier s
 // object: An object containing the data you want to provide.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSItemProvider/init(object:)
-func NewItemProviderWithObject(object NSItemProviderWriting) NSItemProvider {
+func NewNSItemProviderWithObject(object NSItemProviderWriting) NSItemProvider {
 	instance := getNSItemProviderClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithObject:"), object)
 	return NSItemProviderFromID(rv)
+}
+
+// Deprecated: Use [NewNSItemProviderWithObject] instead.
+//
+//go:fix inline
+func NewItemProviderWithObject(object NSItemProviderWriting) NSItemProvider {
+	return NewNSItemProviderWithObject(object)
 }
 
 // Provides data-backed content from an existing file.
@@ -531,7 +566,7 @@ func (i NSItemProvider) InitWithObject(object NSItemProviderWriting) NSItemProvi
 // `true` if the item provider can load objects of the class.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSItemProvider/canLoadObject(ofClass:)-3eig9
-func (i NSItemProvider) CanLoadObjectOfClass(aClass objectivec.Class) bool {
+func (i NSItemProvider) CanLoadObjectOfClass(aClass objc.Class) bool {
 	rv := objc.Send[bool](i.ID, objc.Sel("canLoadObjectOfClass:"), aClass)
 	return rv
 }
@@ -682,7 +717,7 @@ func (i NSItemProvider) LoadInPlaceFileRepresentationForTypeIdentifierCompletion
 // returning a progress object.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSItemProvider/loadObject(ofClass:completionHandler:)-8ak5d
-func (i NSItemProvider) LoadObjectOfClassCompletionHandler(aClass objectivec.Class, completionHandler NSItemProviderReadingErrorHandler) INSProgress {
+func (i NSItemProvider) LoadObjectOfClassCompletionHandler(aClass objc.Class, completionHandler NSItemProviderReadingErrorHandler) INSProgress {
 	_block1, _ := NewNSItemProviderReadingErrorBlock(completionHandler)
 	rv := objc.Send[objc.ID](i.ID, objc.Sel("loadObjectOfClass:completionHandler:"), aClass, _block1)
 	return NSProgressFromID(rv)
@@ -892,7 +927,7 @@ func (i NSItemProvider) RegisterObjectVisibility(object NSItemProviderWriting, v
 // writing protocol, and adhering to a visibility specification.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSItemProvider/registerObject(ofClass:visibility:loadHandler:)-9sndn
-func (i NSItemProvider) RegisterObjectOfClassVisibilityLoadHandler(aClass objectivec.Class, visibility NSItemProviderRepresentationVisibility, loadHandler ErrorHandler) {
+func (i NSItemProvider) RegisterObjectOfClassVisibilityLoadHandler(aClass objc.Class, visibility NSItemProviderRepresentationVisibility, loadHandler ErrorHandler) {
 	_block2, _ := NewErrorBlock(loadHandler)
 	objc.Send[objc.ID](i.ID, objc.Sel("registerObjectOfClass:visibility:loadHandler:"), aClass, visibility, _block2)
 }
@@ -1239,7 +1274,7 @@ func (i NSItemProvider) LoadFileRepresentationForTypeIdentifier(ctx context.Cont
 
 // LoadObjectOfClass is a synchronous wrapper around [NSItemProvider.LoadObjectOfClassCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
-func (i NSItemProvider) LoadObjectOfClass(ctx context.Context, aClass objectivec.Class) (NSItemProviderReading, error) {
+func (i NSItemProvider) LoadObjectOfClass(ctx context.Context, aClass objc.Class) (NSItemProviderReading, error) {
 	type result struct {
 		val NSItemProviderReading
 		err error

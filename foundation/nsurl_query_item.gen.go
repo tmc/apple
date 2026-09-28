@@ -131,11 +131,25 @@ func NewNSURLQueryItem() NSURLQueryItem {
 	return rv
 }
 
+// Deprecated: Use [NewNSURLQueryItem] instead.
+//
+//go:fix inline
+func NewURLQueryItem() NSURLQueryItem {
+	return NewNSURLQueryItem()
+}
+
 // See: https://developer.apple.com/documentation/Foundation/NSURLQueryItem/init(coder:)
-func NewURLQueryItemWithCoder(coder INSCoder) NSURLQueryItem {
+func NewNSURLQueryItemWithCoder(coder INSCoder) NSURLQueryItem {
 	instance := getNSURLQueryItemClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSURLQueryItemFromID(rv)
+}
+
+// Deprecated: Use [NewNSURLQueryItemWithCoder] instead.
+//
+//go:fix inline
+func NewURLQueryItemWithCoder(coder INSCoder) NSURLQueryItem {
+	return NewNSURLQueryItemWithCoder(coder)
 }
 
 // Initializes a newly allocated query item with the specified name and value.
@@ -159,10 +173,17 @@ func NewURLQueryItemWithCoder(coder INSCoder) NSURLQueryItem {
 // percent-encode these strings.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSURLQueryItem/init(name:value:)
-func NewURLQueryItemWithNameValue(name string, value string) NSURLQueryItem {
+func NewNSURLQueryItemWithNameValue(name string, value string) NSURLQueryItem {
 	instance := getNSURLQueryItemClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithName:value:"), objc.String(name), objc.String(value))
 	return NSURLQueryItemFromID(rv)
+}
+
+// Deprecated: Use [NewNSURLQueryItemWithNameValue] instead.
+//
+//go:fix inline
+func NewURLQueryItemWithNameValue(name string, value string) NSURLQueryItem {
+	return NewNSURLQueryItemWithNameValue(name, value)
 }
 
 // Initializes a newly allocated query item with the specified name and value.

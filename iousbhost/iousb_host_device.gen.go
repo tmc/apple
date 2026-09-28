@@ -126,6 +126,13 @@ func NewIOUSBHostDevice() IOUSBHostDevice {
 	return rv
 }
 
+// Deprecated: Use [NewIOUSBHostDevice] instead.
+//
+//go:fix inline
+func NewUSBHostDevice() IOUSBHostDevice {
+	return NewIOUSBHostDevice()
+}
+
 // Terminates the device and attempts to re-enumerate it.
 //
 // # Discussion

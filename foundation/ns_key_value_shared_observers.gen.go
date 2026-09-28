@@ -89,7 +89,7 @@ type INSKeyValueSharedObservers interface {
 	// Topic: Initializers
 
 	// A new collection of observables for an observable object of the given class
-	InitWithObservableClass(observableClass objectivec.Class) NSKeyValueSharedObservers
+	InitWithObservableClass(observableClass objc.Class) NSKeyValueSharedObservers
 
 	// Topic: Instance Methods
 
@@ -118,19 +118,33 @@ func NewNSKeyValueSharedObservers() NSKeyValueSharedObservers {
 	return rv
 }
 
-// A new collection of observables for an observable object of the given class
+// Deprecated: Use [NewNSKeyValueSharedObservers] instead.
 //
-// See: https://developer.apple.com/documentation/Foundation/NSKeyValueSharedObservers/init(observableClass:)
-func NewKeyValueSharedObserversWithObservableClass(observableClass objectivec.Class) NSKeyValueSharedObservers {
-	instance := getNSKeyValueSharedObserversClass().Alloc()
-	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithObservableClass:"), observableClass)
-	return NSKeyValueSharedObserversFromID(rv)
+//go:fix inline
+func NewKeyValueSharedObservers() NSKeyValueSharedObservers {
+	return NewNSKeyValueSharedObservers()
 }
 
 // A new collection of observables for an observable object of the given class
 //
 // See: https://developer.apple.com/documentation/Foundation/NSKeyValueSharedObservers/init(observableClass:)
-func (k NSKeyValueSharedObservers) InitWithObservableClass(observableClass objectivec.Class) NSKeyValueSharedObservers {
+func NewNSKeyValueSharedObserversWithObservableClass(observableClass objc.Class) NSKeyValueSharedObservers {
+	instance := getNSKeyValueSharedObserversClass().Alloc()
+	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithObservableClass:"), observableClass)
+	return NSKeyValueSharedObserversFromID(rv)
+}
+
+// Deprecated: Use [NewNSKeyValueSharedObserversWithObservableClass] instead.
+//
+//go:fix inline
+func NewKeyValueSharedObserversWithObservableClass(observableClass objc.Class) NSKeyValueSharedObservers {
+	return NewNSKeyValueSharedObserversWithObservableClass(observableClass)
+}
+
+// A new collection of observables for an observable object of the given class
+//
+// See: https://developer.apple.com/documentation/Foundation/NSKeyValueSharedObservers/init(observableClass:)
+func (k NSKeyValueSharedObservers) InitWithObservableClass(observableClass objc.Class) NSKeyValueSharedObservers {
 	rv := objc.Send[NSKeyValueSharedObservers](k.ID, objc.Sel("initWithObservableClass:"), observableClass)
 	return rv
 }

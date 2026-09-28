@@ -79,10 +79,60 @@ func registerSymbol(dst *uintptr, errDst *error, handle uintptr, name, introduce
 	*errDst = nil
 }
 
+// SymbolAddress returns the address of name in DiskArbitration, whether or not
+// this package generated a binding for it.
+//
+// What is generated is bounded by what is documented, and for a private
+// framework that is whatever a manifest happened to enumerate. The dylib
+// usually exports far more. Without this, a symbol nobody wrote down is
+// unreachable from a package that has already loaded the image holding it, and
+// the generated surface becomes a ceiling instead of a floor.
+//
+// The lookup is scoped to this framework's handle, not RTLD_DEFAULT, so a
+// symbol some other loaded image exports is not reported as this one's.
+func SymbolAddress(name string) (uintptr, error) {
+	if frameworkHandle == 0 {
+		return 0, fmt.Errorf("DiskArbitration: symbol %s unavailable because the framework could not be loaded", name)
+	}
+	sym, err := purego.Dlsym(frameworkHandle, name)
+	if err != nil || sym == 0 {
+		return 0, missingSymbolError(name, "", err)
+	}
+	return sym, nil
+}
+
+// BindFunc binds the DiskArbitration symbol name into fptr, which must be a
+// pointer to a func variable.
+//
+// The caller supplies the signature, and nothing checks it. A dylib records no
+// argument count or types for a C symbol, so a wrong signature here is not a
+// type error: it is the wrong number of machine words moved on a live stack,
+// and the failure surfaces somewhere else entirely. Prefer a generated binding,
+// whose signature carries recorded evidence, and reach for this only for a
+// symbol that has none.
+// purego.RegisterFunc panics on a signature it cannot lower; that is recovered
+// and returned, because an escape hatch that takes down the process on a
+// mistyped experiment is not one anybody can experiment with.
+func BindFunc(fptr any, name string) (err error) {
+	sym, err := SymbolAddress(name)
+	if err != nil {
+		return err
+	}
+	defer func() {
+		if r := recover(); r != nil {
+			err = fmt.Errorf("DiskArbitration: bind symbol %s: %v", name, r)
+		}
+	}()
+	purego.RegisterFunc(fptr, sym)
+	return nil
+}
+
 var _dAApprovalSessionCreate func(allocator corefoundation.CFAllocatorRef) DAApprovalSessionRef
 var _dAApprovalSessionCreateErr error
 
-func tryDAApprovalSessionCreate(allocator corefoundation.CFAllocatorRef) (DAApprovalSessionRef, error) {
+// TryDAApprovalSessionCreate is like [DAApprovalSessionCreate] but returns an error
+// instead of panicking if DAApprovalSessionCreate is unavailable at run time.
+func TryDAApprovalSessionCreate(allocator corefoundation.CFAllocatorRef) (DAApprovalSessionRef, error) {
 	if _dAApprovalSessionCreate == nil {
 		return *new(DAApprovalSessionRef), symbolCallError("DAApprovalSessionCreate", "10.4", _dAApprovalSessionCreateErr)
 	}
@@ -91,9 +141,12 @@ func tryDAApprovalSessionCreate(allocator corefoundation.CFAllocatorRef) (DAAppr
 
 // DAApprovalSessionCreate.
 //
+// It panics if DAApprovalSessionCreate is unavailable at run time;
+// use [TryDAApprovalSessionCreate] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/DiskArbitration/DAApprovalSessionCreate
 func DAApprovalSessionCreate(allocator corefoundation.CFAllocatorRef) DAApprovalSessionRef {
-	result, callErr := tryDAApprovalSessionCreate(allocator)
+	result, callErr := TryDAApprovalSessionCreate(allocator)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -103,7 +156,9 @@ func DAApprovalSessionCreate(allocator corefoundation.CFAllocatorRef) DAApproval
 var _dAApprovalSessionGetTypeID func() uint
 var _dAApprovalSessionGetTypeIDErr error
 
-func tryDAApprovalSessionGetTypeID() (uint, error) {
+// TryDAApprovalSessionGetTypeID is like [DAApprovalSessionGetTypeID] but returns an error
+// instead of panicking if DAApprovalSessionGetTypeID is unavailable at run time.
+func TryDAApprovalSessionGetTypeID() (uint, error) {
 	if _dAApprovalSessionGetTypeID == nil {
 		return 0, symbolCallError("DAApprovalSessionGetTypeID", "10.4", _dAApprovalSessionGetTypeIDErr)
 	}
@@ -112,9 +167,12 @@ func tryDAApprovalSessionGetTypeID() (uint, error) {
 
 // DAApprovalSessionGetTypeID.
 //
+// It panics if DAApprovalSessionGetTypeID is unavailable at run time;
+// use [TryDAApprovalSessionGetTypeID] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/DiskArbitration/DAApprovalSessionGetTypeID
 func DAApprovalSessionGetTypeID() uint {
-	result, callErr := tryDAApprovalSessionGetTypeID()
+	result, callErr := TryDAApprovalSessionGetTypeID()
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -124,7 +182,9 @@ func DAApprovalSessionGetTypeID() uint {
 var _dAApprovalSessionScheduleWithRunLoop func(session DAApprovalSessionRef, runLoop corefoundation.CFRunLoopRef, runLoopMode corefoundation.CFStringRef)
 var _dAApprovalSessionScheduleWithRunLoopErr error
 
-func tryDAApprovalSessionScheduleWithRunLoop(session DAApprovalSessionRef, runLoop corefoundation.CFRunLoopRef, runLoopMode corefoundation.CFStringRef) error {
+// TryDAApprovalSessionScheduleWithRunLoop is like [DAApprovalSessionScheduleWithRunLoop] but returns an error
+// instead of panicking if DAApprovalSessionScheduleWithRunLoop is unavailable at run time.
+func TryDAApprovalSessionScheduleWithRunLoop(session DAApprovalSessionRef, runLoop corefoundation.CFRunLoopRef, runLoopMode corefoundation.CFStringRef) error {
 	if _dAApprovalSessionScheduleWithRunLoop == nil {
 		return symbolCallError("DAApprovalSessionScheduleWithRunLoop", "10.4", _dAApprovalSessionScheduleWithRunLoopErr)
 	}
@@ -134,9 +194,12 @@ func tryDAApprovalSessionScheduleWithRunLoop(session DAApprovalSessionRef, runLo
 
 // DAApprovalSessionScheduleWithRunLoop.
 //
+// It panics if DAApprovalSessionScheduleWithRunLoop is unavailable at run time;
+// use [TryDAApprovalSessionScheduleWithRunLoop] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/DiskArbitration/DAApprovalSessionScheduleWithRunLoop
 func DAApprovalSessionScheduleWithRunLoop(session DAApprovalSessionRef, runLoop corefoundation.CFRunLoopRef, runLoopMode corefoundation.CFStringRef) {
-	if callErr := tryDAApprovalSessionScheduleWithRunLoop(session, runLoop, runLoopMode); callErr != nil {
+	if callErr := TryDAApprovalSessionScheduleWithRunLoop(session, runLoop, runLoopMode); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -144,7 +207,9 @@ func DAApprovalSessionScheduleWithRunLoop(session DAApprovalSessionRef, runLoop 
 var _dAApprovalSessionUnscheduleFromRunLoop func(session DAApprovalSessionRef, runLoop corefoundation.CFRunLoopRef, runLoopMode corefoundation.CFStringRef)
 var _dAApprovalSessionUnscheduleFromRunLoopErr error
 
-func tryDAApprovalSessionUnscheduleFromRunLoop(session DAApprovalSessionRef, runLoop corefoundation.CFRunLoopRef, runLoopMode corefoundation.CFStringRef) error {
+// TryDAApprovalSessionUnscheduleFromRunLoop is like [DAApprovalSessionUnscheduleFromRunLoop] but returns an error
+// instead of panicking if DAApprovalSessionUnscheduleFromRunLoop is unavailable at run time.
+func TryDAApprovalSessionUnscheduleFromRunLoop(session DAApprovalSessionRef, runLoop corefoundation.CFRunLoopRef, runLoopMode corefoundation.CFStringRef) error {
 	if _dAApprovalSessionUnscheduleFromRunLoop == nil {
 		return symbolCallError("DAApprovalSessionUnscheduleFromRunLoop", "10.4", _dAApprovalSessionUnscheduleFromRunLoopErr)
 	}
@@ -154,9 +219,12 @@ func tryDAApprovalSessionUnscheduleFromRunLoop(session DAApprovalSessionRef, run
 
 // DAApprovalSessionUnscheduleFromRunLoop.
 //
+// It panics if DAApprovalSessionUnscheduleFromRunLoop is unavailable at run time;
+// use [TryDAApprovalSessionUnscheduleFromRunLoop] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/DiskArbitration/DAApprovalSessionUnscheduleFromRunLoop
 func DAApprovalSessionUnscheduleFromRunLoop(session DAApprovalSessionRef, runLoop corefoundation.CFRunLoopRef, runLoopMode corefoundation.CFStringRef) {
-	if callErr := tryDAApprovalSessionUnscheduleFromRunLoop(session, runLoop, runLoopMode); callErr != nil {
+	if callErr := TryDAApprovalSessionUnscheduleFromRunLoop(session, runLoop, runLoopMode); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -164,7 +232,9 @@ func DAApprovalSessionUnscheduleFromRunLoop(session DAApprovalSessionRef, runLoo
 var _dADiskClaim func(disk DADiskRef, options DADiskClaimOptions, release DADiskClaimReleaseCallback, releaseContext unsafe.Pointer, callback DADiskClaimCallback, callbackContext unsafe.Pointer)
 var _dADiskClaimErr error
 
-func tryDADiskClaim(disk DADiskRef, options DADiskClaimOptions, release DADiskClaimReleaseCallback, releaseContext unsafe.Pointer, callback DADiskClaimCallback, callbackContext unsafe.Pointer) error {
+// TryDADiskClaim is like [DADiskClaim] but returns an error
+// instead of panicking if DADiskClaim is unavailable at run time.
+func TryDADiskClaim(disk DADiskRef, options DADiskClaimOptions, release DADiskClaimReleaseCallback, releaseContext unsafe.Pointer, callback DADiskClaimCallback, callbackContext unsafe.Pointer) error {
 	if _dADiskClaim == nil {
 		return symbolCallError("DADiskClaim", "10.4", _dADiskClaimErr)
 	}
@@ -174,9 +244,12 @@ func tryDADiskClaim(disk DADiskRef, options DADiskClaimOptions, release DADiskCl
 
 // DADiskClaim claims the specified disk object for exclusive use.
 //
+// It panics if DADiskClaim is unavailable at run time;
+// use [TryDADiskClaim] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/DiskArbitration/DADiskClaim(_:_:_:_:_:_:)
 func DADiskClaim(disk DADiskRef, options DADiskClaimOptions, release DADiskClaimReleaseCallback, releaseContext unsafe.Pointer, callback DADiskClaimCallback, callbackContext unsafe.Pointer) {
-	if callErr := tryDADiskClaim(disk, options, release, releaseContext, callback, callbackContext); callErr != nil {
+	if callErr := TryDADiskClaim(disk, options, release, releaseContext, callback, callbackContext); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -184,7 +257,9 @@ func DADiskClaim(disk DADiskRef, options DADiskClaimOptions, release DADiskClaim
 var _dADiskCopyDescription func(disk DADiskRef) corefoundation.CFDictionaryRef
 var _dADiskCopyDescriptionErr error
 
-func tryDADiskCopyDescription(disk DADiskRef) (corefoundation.CFDictionaryRef, error) {
+// TryDADiskCopyDescription is like [DADiskCopyDescription] but returns an error
+// instead of panicking if DADiskCopyDescription is unavailable at run time.
+func TryDADiskCopyDescription(disk DADiskRef) (corefoundation.CFDictionaryRef, error) {
 	if _dADiskCopyDescription == nil {
 		return *new(corefoundation.CFDictionaryRef), symbolCallError("DADiskCopyDescription", "10.4", _dADiskCopyDescriptionErr)
 	}
@@ -193,9 +268,12 @@ func tryDADiskCopyDescription(disk DADiskRef) (corefoundation.CFDictionaryRef, e
 
 // DADiskCopyDescription obtains the Disk Arbitration description of the specified disk.
 //
+// It panics if DADiskCopyDescription is unavailable at run time;
+// use [TryDADiskCopyDescription] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/DiskArbitration/DADiskCopyDescription(_:)
 func DADiskCopyDescription(disk DADiskRef) corefoundation.CFDictionaryRef {
-	result, callErr := tryDADiskCopyDescription(disk)
+	result, callErr := TryDADiskCopyDescription(disk)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -205,7 +283,9 @@ func DADiskCopyDescription(disk DADiskRef) corefoundation.CFDictionaryRef {
 var _dADiskCopyIOMedia func(disk DADiskRef) uint32
 var _dADiskCopyIOMediaErr error
 
-func tryDADiskCopyIOMedia(disk DADiskRef) (uint32, error) {
+// TryDADiskCopyIOMedia is like [DADiskCopyIOMedia] but returns an error
+// instead of panicking if DADiskCopyIOMedia is unavailable at run time.
+func TryDADiskCopyIOMedia(disk DADiskRef) (uint32, error) {
 	if _dADiskCopyIOMedia == nil {
 		return 0, symbolCallError("DADiskCopyIOMedia", "10.4", _dADiskCopyIOMediaErr)
 	}
@@ -214,9 +294,12 @@ func tryDADiskCopyIOMedia(disk DADiskRef) (uint32, error) {
 
 // DADiskCopyIOMedia obtains the I/O Kit media object for the specified disk.
 //
+// It panics if DADiskCopyIOMedia is unavailable at run time;
+// use [TryDADiskCopyIOMedia] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/DiskArbitration/DADiskCopyIOMedia(_:)
 func DADiskCopyIOMedia(disk DADiskRef) uint32 {
-	result, callErr := tryDADiskCopyIOMedia(disk)
+	result, callErr := TryDADiskCopyIOMedia(disk)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -226,7 +309,9 @@ func DADiskCopyIOMedia(disk DADiskRef) uint32 {
 var _dADiskCopyWholeDisk func(disk DADiskRef) DADiskRef
 var _dADiskCopyWholeDiskErr error
 
-func tryDADiskCopyWholeDisk(disk DADiskRef) (DADiskRef, error) {
+// TryDADiskCopyWholeDisk is like [DADiskCopyWholeDisk] but returns an error
+// instead of panicking if DADiskCopyWholeDisk is unavailable at run time.
+func TryDADiskCopyWholeDisk(disk DADiskRef) (DADiskRef, error) {
 	if _dADiskCopyWholeDisk == nil {
 		return *new(DADiskRef), symbolCallError("DADiskCopyWholeDisk", "10.4", _dADiskCopyWholeDiskErr)
 	}
@@ -235,9 +320,12 @@ func tryDADiskCopyWholeDisk(disk DADiskRef) (DADiskRef, error) {
 
 // DADiskCopyWholeDisk obtain the associated whole disk object for the specified disk.
 //
+// It panics if DADiskCopyWholeDisk is unavailable at run time;
+// use [TryDADiskCopyWholeDisk] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/DiskArbitration/DADiskCopyWholeDisk(_:)
 func DADiskCopyWholeDisk(disk DADiskRef) DADiskRef {
-	result, callErr := tryDADiskCopyWholeDisk(disk)
+	result, callErr := TryDADiskCopyWholeDisk(disk)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -247,7 +335,9 @@ func DADiskCopyWholeDisk(disk DADiskRef) DADiskRef {
 var _dADiskCreateFromBSDName func(allocator corefoundation.CFAllocatorRef, session DASessionRef, name string) DADiskRef
 var _dADiskCreateFromBSDNameErr error
 
-func tryDADiskCreateFromBSDName(allocator corefoundation.CFAllocatorRef, session DASessionRef, name string) (DADiskRef, error) {
+// TryDADiskCreateFromBSDName is like [DADiskCreateFromBSDName] but returns an error
+// instead of panicking if DADiskCreateFromBSDName is unavailable at run time.
+func TryDADiskCreateFromBSDName(allocator corefoundation.CFAllocatorRef, session DASessionRef, name string) (DADiskRef, error) {
 	if _dADiskCreateFromBSDName == nil {
 		return *new(DADiskRef), symbolCallError("DADiskCreateFromBSDName", "10.4", _dADiskCreateFromBSDNameErr)
 	}
@@ -256,9 +346,12 @@ func tryDADiskCreateFromBSDName(allocator corefoundation.CFAllocatorRef, session
 
 // DADiskCreateFromBSDName creates a new disk object.
 //
+// It panics if DADiskCreateFromBSDName is unavailable at run time;
+// use [TryDADiskCreateFromBSDName] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/DiskArbitration/DADiskCreateFromBSDName(_:_:_:)
 func DADiskCreateFromBSDName(allocator corefoundation.CFAllocatorRef, session DASessionRef, name string) DADiskRef {
-	result, callErr := tryDADiskCreateFromBSDName(allocator, session, name)
+	result, callErr := TryDADiskCreateFromBSDName(allocator, session, name)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -268,7 +361,9 @@ func DADiskCreateFromBSDName(allocator corefoundation.CFAllocatorRef, session DA
 var _dADiskCreateFromIOMedia func(allocator corefoundation.CFAllocatorRef, session DASessionRef, media uint32) DADiskRef
 var _dADiskCreateFromIOMediaErr error
 
-func tryDADiskCreateFromIOMedia(allocator corefoundation.CFAllocatorRef, session DASessionRef, media uint32) (DADiskRef, error) {
+// TryDADiskCreateFromIOMedia is like [DADiskCreateFromIOMedia] but returns an error
+// instead of panicking if DADiskCreateFromIOMedia is unavailable at run time.
+func TryDADiskCreateFromIOMedia(allocator corefoundation.CFAllocatorRef, session DASessionRef, media uint32) (DADiskRef, error) {
 	if _dADiskCreateFromIOMedia == nil {
 		return *new(DADiskRef), symbolCallError("DADiskCreateFromIOMedia", "10.4", _dADiskCreateFromIOMediaErr)
 	}
@@ -277,9 +372,12 @@ func tryDADiskCreateFromIOMedia(allocator corefoundation.CFAllocatorRef, session
 
 // DADiskCreateFromIOMedia creates a new disk object.
 //
+// It panics if DADiskCreateFromIOMedia is unavailable at run time;
+// use [TryDADiskCreateFromIOMedia] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/DiskArbitration/DADiskCreateFromIOMedia(_:_:_:)
 func DADiskCreateFromIOMedia(allocator corefoundation.CFAllocatorRef, session DASessionRef, media uint32) DADiskRef {
-	result, callErr := tryDADiskCreateFromIOMedia(allocator, session, media)
+	result, callErr := TryDADiskCreateFromIOMedia(allocator, session, media)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -289,7 +387,9 @@ func DADiskCreateFromIOMedia(allocator corefoundation.CFAllocatorRef, session DA
 var _dADiskCreateFromVolumePath func(allocator corefoundation.CFAllocatorRef, session DASessionRef, path corefoundation.CFURLRef) DADiskRef
 var _dADiskCreateFromVolumePathErr error
 
-func tryDADiskCreateFromVolumePath(allocator corefoundation.CFAllocatorRef, session DASessionRef, path corefoundation.CFURLRef) (DADiskRef, error) {
+// TryDADiskCreateFromVolumePath is like [DADiskCreateFromVolumePath] but returns an error
+// instead of panicking if DADiskCreateFromVolumePath is unavailable at run time.
+func TryDADiskCreateFromVolumePath(allocator corefoundation.CFAllocatorRef, session DASessionRef, path corefoundation.CFURLRef) (DADiskRef, error) {
 	if _dADiskCreateFromVolumePath == nil {
 		return *new(DADiskRef), symbolCallError("DADiskCreateFromVolumePath", "10.7", _dADiskCreateFromVolumePathErr)
 	}
@@ -298,9 +398,12 @@ func tryDADiskCreateFromVolumePath(allocator corefoundation.CFAllocatorRef, sess
 
 // DADiskCreateFromVolumePath creates a new disk object.
 //
+// It panics if DADiskCreateFromVolumePath is unavailable at run time;
+// use [TryDADiskCreateFromVolumePath] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/DiskArbitration/DADiskCreateFromVolumePath(_:_:_:)
 func DADiskCreateFromVolumePath(allocator corefoundation.CFAllocatorRef, session DASessionRef, path corefoundation.CFURLRef) DADiskRef {
-	result, callErr := tryDADiskCreateFromVolumePath(allocator, session, path)
+	result, callErr := TryDADiskCreateFromVolumePath(allocator, session, path)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -310,7 +413,9 @@ func DADiskCreateFromVolumePath(allocator corefoundation.CFAllocatorRef, session
 var _dADiskEject func(disk DADiskRef, options DADiskEjectOptions, callback DADiskEjectCallback, context unsafe.Pointer)
 var _dADiskEjectErr error
 
-func tryDADiskEject(disk DADiskRef, options DADiskEjectOptions, callback DADiskEjectCallback, context unsafe.Pointer) error {
+// TryDADiskEject is like [DADiskEject] but returns an error
+// instead of panicking if DADiskEject is unavailable at run time.
+func TryDADiskEject(disk DADiskRef, options DADiskEjectOptions, callback DADiskEjectCallback, context unsafe.Pointer) error {
 	if _dADiskEject == nil {
 		return symbolCallError("DADiskEject", "10.4", _dADiskEjectErr)
 	}
@@ -320,9 +425,12 @@ func tryDADiskEject(disk DADiskRef, options DADiskEjectOptions, callback DADiskE
 
 // DADiskEject ejects the specified disk object.
 //
+// It panics if DADiskEject is unavailable at run time;
+// use [TryDADiskEject] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/DiskArbitration/DADiskEject(_:_:_:_:)
 func DADiskEject(disk DADiskRef, options DADiskEjectOptions, callback DADiskEjectCallback, context unsafe.Pointer) {
-	if callErr := tryDADiskEject(disk, options, callback, context); callErr != nil {
+	if callErr := TryDADiskEject(disk, options, callback, context); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -330,7 +438,9 @@ func DADiskEject(disk DADiskRef, options DADiskEjectOptions, callback DADiskEjec
 var _dADiskGetBSDName func(disk DADiskRef) *byte
 var _dADiskGetBSDNameErr error
 
-func tryDADiskGetBSDName(disk DADiskRef) (*byte, error) {
+// TryDADiskGetBSDName is like [DADiskGetBSDName] but returns an error
+// instead of panicking if DADiskGetBSDName is unavailable at run time.
+func TryDADiskGetBSDName(disk DADiskRef) (*byte, error) {
 	if _dADiskGetBSDName == nil {
 		return nil, symbolCallError("DADiskGetBSDName", "10.4", _dADiskGetBSDNameErr)
 	}
@@ -339,9 +449,12 @@ func tryDADiskGetBSDName(disk DADiskRef) (*byte, error) {
 
 // DADiskGetBSDName obtains the BSD device name for the specified disk.
 //
+// It panics if DADiskGetBSDName is unavailable at run time;
+// use [TryDADiskGetBSDName] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/DiskArbitration/DADiskGetBSDName(_:)
 func DADiskGetBSDName(disk DADiskRef) *byte {
-	result, callErr := tryDADiskGetBSDName(disk)
+	result, callErr := TryDADiskGetBSDName(disk)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -351,7 +464,9 @@ func DADiskGetBSDName(disk DADiskRef) *byte {
 var _dADiskGetOptions func(disk DADiskRef) DADiskOptions
 var _dADiskGetOptionsErr error
 
-func tryDADiskGetOptions(disk DADiskRef) (DADiskOptions, error) {
+// TryDADiskGetOptions is like [DADiskGetOptions] but returns an error
+// instead of panicking if DADiskGetOptions is unavailable at run time.
+func TryDADiskGetOptions(disk DADiskRef) (DADiskOptions, error) {
 	if _dADiskGetOptions == nil {
 		return *new(DADiskOptions), symbolCallError("DADiskGetOptions", "10.4", _dADiskGetOptionsErr)
 	}
@@ -360,9 +475,12 @@ func tryDADiskGetOptions(disk DADiskRef) (DADiskOptions, error) {
 
 // DADiskGetOptions obtains the options for the specified disk.
 //
+// It panics if DADiskGetOptions is unavailable at run time;
+// use [TryDADiskGetOptions] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/DiskArbitration/DADiskGetOptions(_:)
 func DADiskGetOptions(disk DADiskRef) DADiskOptions {
-	result, callErr := tryDADiskGetOptions(disk)
+	result, callErr := TryDADiskGetOptions(disk)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -372,7 +490,9 @@ func DADiskGetOptions(disk DADiskRef) DADiskOptions {
 var _dADiskGetTypeID func() uint
 var _dADiskGetTypeIDErr error
 
-func tryDADiskGetTypeID() (uint, error) {
+// TryDADiskGetTypeID is like [DADiskGetTypeID] but returns an error
+// instead of panicking if DADiskGetTypeID is unavailable at run time.
+func TryDADiskGetTypeID() (uint, error) {
 	if _dADiskGetTypeID == nil {
 		return 0, symbolCallError("DADiskGetTypeID", "10.4", _dADiskGetTypeIDErr)
 	}
@@ -381,9 +501,12 @@ func tryDADiskGetTypeID() (uint, error) {
 
 // DADiskGetTypeID returns the type identifier of all DADisk instances.
 //
+// It panics if DADiskGetTypeID is unavailable at run time;
+// use [TryDADiskGetTypeID] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/DiskArbitration/DADiskGetTypeID()
 func DADiskGetTypeID() uint {
-	result, callErr := tryDADiskGetTypeID()
+	result, callErr := TryDADiskGetTypeID()
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -393,7 +516,9 @@ func DADiskGetTypeID() uint {
 var _dADiskIsClaimed func(disk DADiskRef) bool
 var _dADiskIsClaimedErr error
 
-func tryDADiskIsClaimed(disk DADiskRef) (bool, error) {
+// TryDADiskIsClaimed is like [DADiskIsClaimed] but returns an error
+// instead of panicking if DADiskIsClaimed is unavailable at run time.
+func TryDADiskIsClaimed(disk DADiskRef) (bool, error) {
 	if _dADiskIsClaimed == nil {
 		return false, symbolCallError("DADiskIsClaimed", "10.4", _dADiskIsClaimedErr)
 	}
@@ -402,9 +527,12 @@ func tryDADiskIsClaimed(disk DADiskRef) (bool, error) {
 
 // DADiskIsClaimed reports whether or not the disk is claimed.
 //
+// It panics if DADiskIsClaimed is unavailable at run time;
+// use [TryDADiskIsClaimed] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/DiskArbitration/DADiskIsClaimed(_:)
 func DADiskIsClaimed(disk DADiskRef) bool {
-	result, callErr := tryDADiskIsClaimed(disk)
+	result, callErr := TryDADiskIsClaimed(disk)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -414,7 +542,9 @@ func DADiskIsClaimed(disk DADiskRef) bool {
 var _dADiskMount func(disk DADiskRef, path corefoundation.CFURLRef, options DADiskMountOptions, callback DADiskMountCallback, context unsafe.Pointer)
 var _dADiskMountErr error
 
-func tryDADiskMount(disk DADiskRef, path corefoundation.CFURLRef, options DADiskMountOptions, callback DADiskMountCallback, context unsafe.Pointer) error {
+// TryDADiskMount is like [DADiskMount] but returns an error
+// instead of panicking if DADiskMount is unavailable at run time.
+func TryDADiskMount(disk DADiskRef, path corefoundation.CFURLRef, options DADiskMountOptions, callback DADiskMountCallback, context unsafe.Pointer) error {
 	if _dADiskMount == nil {
 		return symbolCallError("DADiskMount", "10.4", _dADiskMountErr)
 	}
@@ -424,9 +554,12 @@ func tryDADiskMount(disk DADiskRef, path corefoundation.CFURLRef, options DADisk
 
 // DADiskMount mounts the volume at the specified disk object.
 //
+// It panics if DADiskMount is unavailable at run time;
+// use [TryDADiskMount] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/DiskArbitration/DADiskMount(_:_:_:_:_:)
 func DADiskMount(disk DADiskRef, path corefoundation.CFURLRef, options DADiskMountOptions, callback DADiskMountCallback, context unsafe.Pointer) {
-	if callErr := tryDADiskMount(disk, path, options, callback, context); callErr != nil {
+	if callErr := TryDADiskMount(disk, path, options, callback, context); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -434,7 +567,9 @@ func DADiskMount(disk DADiskRef, path corefoundation.CFURLRef, options DADiskMou
 var _dADiskMountWithArguments func(disk DADiskRef, path corefoundation.CFURLRef, options DADiskMountOptions, callback DADiskMountCallback, context unsafe.Pointer, arguments *corefoundation.CFStringRef)
 var _dADiskMountWithArgumentsErr error
 
-func tryDADiskMountWithArguments(disk DADiskRef, path corefoundation.CFURLRef, options DADiskMountOptions, callback DADiskMountCallback, context unsafe.Pointer, arguments *corefoundation.CFStringRef) error {
+// TryDADiskMountWithArguments is like [DADiskMountWithArguments] but returns an error
+// instead of panicking if DADiskMountWithArguments is unavailable at run time.
+func TryDADiskMountWithArguments(disk DADiskRef, path corefoundation.CFURLRef, options DADiskMountOptions, callback DADiskMountCallback, context unsafe.Pointer, arguments *corefoundation.CFStringRef) error {
 	if _dADiskMountWithArguments == nil {
 		return symbolCallError("DADiskMountWithArguments", "10.4", _dADiskMountWithArgumentsErr)
 	}
@@ -444,9 +579,12 @@ func tryDADiskMountWithArguments(disk DADiskRef, path corefoundation.CFURLRef, o
 
 // DADiskMountWithArguments mounts the volume at the specified disk object, with the specified mount options.
 //
+// It panics if DADiskMountWithArguments is unavailable at run time;
+// use [TryDADiskMountWithArguments] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/DiskArbitration/DADiskMountWithArguments(_:_:_:_:_:_:)
 func DADiskMountWithArguments(disk DADiskRef, path corefoundation.CFURLRef, options DADiskMountOptions, callback DADiskMountCallback, context unsafe.Pointer, arguments *corefoundation.CFStringRef) {
-	if callErr := tryDADiskMountWithArguments(disk, path, options, callback, context, arguments); callErr != nil {
+	if callErr := TryDADiskMountWithArguments(disk, path, options, callback, context, arguments); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -454,7 +592,9 @@ func DADiskMountWithArguments(disk DADiskRef, path corefoundation.CFURLRef, opti
 var _dADiskRename func(disk DADiskRef, name corefoundation.CFStringRef, options DADiskRenameOptions, callback DADiskRenameCallback, context unsafe.Pointer)
 var _dADiskRenameErr error
 
-func tryDADiskRename(disk DADiskRef, name corefoundation.CFStringRef, options DADiskRenameOptions, callback DADiskRenameCallback, context unsafe.Pointer) error {
+// TryDADiskRename is like [DADiskRename] but returns an error
+// instead of panicking if DADiskRename is unavailable at run time.
+func TryDADiskRename(disk DADiskRef, name corefoundation.CFStringRef, options DADiskRenameOptions, callback DADiskRenameCallback, context unsafe.Pointer) error {
 	if _dADiskRename == nil {
 		return symbolCallError("DADiskRename", "10.4", _dADiskRenameErr)
 	}
@@ -464,9 +604,12 @@ func tryDADiskRename(disk DADiskRef, name corefoundation.CFStringRef, options DA
 
 // DADiskRename renames the volume at the specified disk object.
 //
+// It panics if DADiskRename is unavailable at run time;
+// use [TryDADiskRename] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/DiskArbitration/DADiskRename(_:_:_:_:_:)
 func DADiskRename(disk DADiskRef, name corefoundation.CFStringRef, options DADiskRenameOptions, callback DADiskRenameCallback, context unsafe.Pointer) {
-	if callErr := tryDADiskRename(disk, name, options, callback, context); callErr != nil {
+	if callErr := TryDADiskRename(disk, name, options, callback, context); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -474,7 +617,9 @@ func DADiskRename(disk DADiskRef, name corefoundation.CFStringRef, options DADis
 var _dADiskSetOptions func(disk DADiskRef, options DADiskOptions, value bool) DAReturn
 var _dADiskSetOptionsErr error
 
-func tryDADiskSetOptions(disk DADiskRef, options DADiskOptions, value bool) (DAReturn, error) {
+// TryDADiskSetOptions is like [DADiskSetOptions] but returns an error
+// instead of panicking if DADiskSetOptions is unavailable at run time.
+func TryDADiskSetOptions(disk DADiskRef, options DADiskOptions, value bool) (DAReturn, error) {
 	if _dADiskSetOptions == nil {
 		return *new(DAReturn), symbolCallError("DADiskSetOptions", "10.4", _dADiskSetOptionsErr)
 	}
@@ -483,9 +628,12 @@ func tryDADiskSetOptions(disk DADiskRef, options DADiskOptions, value bool) (DAR
 
 // DADiskSetOptions sets the options for the specified disk.
 //
+// It panics if DADiskSetOptions is unavailable at run time;
+// use [TryDADiskSetOptions] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/DiskArbitration/DADiskSetOptions(_:_:_:)
 func DADiskSetOptions(disk DADiskRef, options DADiskOptions, value bool) DAReturn {
-	result, callErr := tryDADiskSetOptions(disk, options, value)
+	result, callErr := TryDADiskSetOptions(disk, options, value)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -495,7 +643,9 @@ func DADiskSetOptions(disk DADiskRef, options DADiskOptions, value bool) DARetur
 var _dADiskUnclaim func(disk DADiskRef)
 var _dADiskUnclaimErr error
 
-func tryDADiskUnclaim(disk DADiskRef) error {
+// TryDADiskUnclaim is like [DADiskUnclaim] but returns an error
+// instead of panicking if DADiskUnclaim is unavailable at run time.
+func TryDADiskUnclaim(disk DADiskRef) error {
 	if _dADiskUnclaim == nil {
 		return symbolCallError("DADiskUnclaim", "10.4", _dADiskUnclaimErr)
 	}
@@ -505,9 +655,12 @@ func tryDADiskUnclaim(disk DADiskRef) error {
 
 // DADiskUnclaim unclaims the specified disk object.
 //
+// It panics if DADiskUnclaim is unavailable at run time;
+// use [TryDADiskUnclaim] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/DiskArbitration/DADiskUnclaim(_:)
 func DADiskUnclaim(disk DADiskRef) {
-	if callErr := tryDADiskUnclaim(disk); callErr != nil {
+	if callErr := TryDADiskUnclaim(disk); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -515,7 +668,9 @@ func DADiskUnclaim(disk DADiskRef) {
 var _dADiskUnmount func(disk DADiskRef, options DADiskUnmountOptions, callback DADiskUnmountCallback, context unsafe.Pointer)
 var _dADiskUnmountErr error
 
-func tryDADiskUnmount(disk DADiskRef, options DADiskUnmountOptions, callback DADiskUnmountCallback, context unsafe.Pointer) error {
+// TryDADiskUnmount is like [DADiskUnmount] but returns an error
+// instead of panicking if DADiskUnmount is unavailable at run time.
+func TryDADiskUnmount(disk DADiskRef, options DADiskUnmountOptions, callback DADiskUnmountCallback, context unsafe.Pointer) error {
 	if _dADiskUnmount == nil {
 		return symbolCallError("DADiskUnmount", "10.4", _dADiskUnmountErr)
 	}
@@ -525,9 +680,12 @@ func tryDADiskUnmount(disk DADiskRef, options DADiskUnmountOptions, callback DAD
 
 // DADiskUnmount unmounts the volume at the specified disk object.
 //
+// It panics if DADiskUnmount is unavailable at run time;
+// use [TryDADiskUnmount] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/DiskArbitration/DADiskUnmount(_:_:_:_:)
 func DADiskUnmount(disk DADiskRef, options DADiskUnmountOptions, callback DADiskUnmountCallback, context unsafe.Pointer) {
-	if callErr := tryDADiskUnmount(disk, options, callback, context); callErr != nil {
+	if callErr := TryDADiskUnmount(disk, options, callback, context); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -535,7 +693,9 @@ func DADiskUnmount(disk DADiskRef, options DADiskUnmountOptions, callback DADisk
 var _dADissenterCreate func(allocator corefoundation.CFAllocatorRef, status DAReturn, string_ corefoundation.CFStringRef) DADissenterRef
 var _dADissenterCreateErr error
 
-func tryDADissenterCreate(allocator corefoundation.CFAllocatorRef, status DAReturn, string_ corefoundation.CFStringRef) (DADissenterRef, error) {
+// TryDADissenterCreate is like [DADissenterCreate] but returns an error
+// instead of panicking if DADissenterCreate is unavailable at run time.
+func TryDADissenterCreate(allocator corefoundation.CFAllocatorRef, status DAReturn, string_ corefoundation.CFStringRef) (DADissenterRef, error) {
 	if _dADissenterCreate == nil {
 		return *new(DADissenterRef), symbolCallError("DADissenterCreate", "10.4", _dADissenterCreateErr)
 	}
@@ -544,9 +704,12 @@ func tryDADissenterCreate(allocator corefoundation.CFAllocatorRef, status DARetu
 
 // DADissenterCreate creates a new dissenter object.
 //
+// It panics if DADissenterCreate is unavailable at run time;
+// use [TryDADissenterCreate] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/DiskArbitration/DADissenterCreate(_:_:_:)
 func DADissenterCreate(allocator corefoundation.CFAllocatorRef, status DAReturn, string_ corefoundation.CFStringRef) DADissenterRef {
-	result, callErr := tryDADissenterCreate(allocator, status, string_)
+	result, callErr := TryDADissenterCreate(allocator, status, string_)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -556,7 +719,9 @@ func DADissenterCreate(allocator corefoundation.CFAllocatorRef, status DAReturn,
 var _dADissenterGetStatus func(dissenter DADissenterRef) DAReturn
 var _dADissenterGetStatusErr error
 
-func tryDADissenterGetStatus(dissenter DADissenterRef) (DAReturn, error) {
+// TryDADissenterGetStatus is like [DADissenterGetStatus] but returns an error
+// instead of panicking if DADissenterGetStatus is unavailable at run time.
+func TryDADissenterGetStatus(dissenter DADissenterRef) (DAReturn, error) {
 	if _dADissenterGetStatus == nil {
 		return *new(DAReturn), symbolCallError("DADissenterGetStatus", "10.4", _dADissenterGetStatusErr)
 	}
@@ -565,9 +730,12 @@ func tryDADissenterGetStatus(dissenter DADissenterRef) (DAReturn, error) {
 
 // DADissenterGetStatus obtains the return code.
 //
+// It panics if DADissenterGetStatus is unavailable at run time;
+// use [TryDADissenterGetStatus] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/DiskArbitration/DADissenterGetStatus(_:)
 func DADissenterGetStatus(dissenter DADissenterRef) DAReturn {
-	result, callErr := tryDADissenterGetStatus(dissenter)
+	result, callErr := TryDADissenterGetStatus(dissenter)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -577,7 +745,9 @@ func DADissenterGetStatus(dissenter DADissenterRef) DAReturn {
 var _dADissenterGetStatusString func(dissenter DADissenterRef) corefoundation.CFStringRef
 var _dADissenterGetStatusStringErr error
 
-func tryDADissenterGetStatusString(dissenter DADissenterRef) (corefoundation.CFStringRef, error) {
+// TryDADissenterGetStatusString is like [DADissenterGetStatusString] but returns an error
+// instead of panicking if DADissenterGetStatusString is unavailable at run time.
+func TryDADissenterGetStatusString(dissenter DADissenterRef) (corefoundation.CFStringRef, error) {
 	if _dADissenterGetStatusString == nil {
 		return *new(corefoundation.CFStringRef), symbolCallError("DADissenterGetStatusString", "10.4", _dADissenterGetStatusStringErr)
 	}
@@ -586,9 +756,12 @@ func tryDADissenterGetStatusString(dissenter DADissenterRef) (corefoundation.CFS
 
 // DADissenterGetStatusString obtains the return code string.
 //
+// It panics if DADissenterGetStatusString is unavailable at run time;
+// use [TryDADissenterGetStatusString] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/DiskArbitration/DADissenterGetStatusString(_:)
 func DADissenterGetStatusString(dissenter DADissenterRef) corefoundation.CFStringRef {
-	result, callErr := tryDADissenterGetStatusString(dissenter)
+	result, callErr := TryDADissenterGetStatusString(dissenter)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -598,7 +771,9 @@ func DADissenterGetStatusString(dissenter DADissenterRef) corefoundation.CFStrin
 var _dARegisterDiskAppearedCallback func(session DASessionRef, match corefoundation.CFDictionaryRef, callback DADiskAppearedCallback, context unsafe.Pointer)
 var _dARegisterDiskAppearedCallbackErr error
 
-func tryDARegisterDiskAppearedCallback(session DASessionRef, match corefoundation.CFDictionaryRef, callback DADiskAppearedCallback, context unsafe.Pointer) error {
+// TryDARegisterDiskAppearedCallback is like [DARegisterDiskAppearedCallback] but returns an error
+// instead of panicking if DARegisterDiskAppearedCallback is unavailable at run time.
+func TryDARegisterDiskAppearedCallback(session DASessionRef, match corefoundation.CFDictionaryRef, callback DADiskAppearedCallback, context unsafe.Pointer) error {
 	if _dARegisterDiskAppearedCallback == nil {
 		return symbolCallError("DARegisterDiskAppearedCallback", "10.4", _dARegisterDiskAppearedCallbackErr)
 	}
@@ -608,9 +783,12 @@ func tryDARegisterDiskAppearedCallback(session DASessionRef, match corefoundatio
 
 // DARegisterDiskAppearedCallback registers a callback function to be called whenever a disk has appeared.
 //
+// It panics if DARegisterDiskAppearedCallback is unavailable at run time;
+// use [TryDARegisterDiskAppearedCallback] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/DiskArbitration/DARegisterDiskAppearedCallback(_:_:_:_:)
 func DARegisterDiskAppearedCallback(session DASessionRef, match corefoundation.CFDictionaryRef, callback DADiskAppearedCallback, context unsafe.Pointer) {
-	if callErr := tryDARegisterDiskAppearedCallback(session, match, callback, context); callErr != nil {
+	if callErr := TryDARegisterDiskAppearedCallback(session, match, callback, context); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -618,7 +796,9 @@ func DARegisterDiskAppearedCallback(session DASessionRef, match corefoundation.C
 var _dARegisterDiskDescriptionChangedCallback func(session DASessionRef, match corefoundation.CFDictionaryRef, watch corefoundation.CFArrayRef, callback DADiskDescriptionChangedCallback, context unsafe.Pointer)
 var _dARegisterDiskDescriptionChangedCallbackErr error
 
-func tryDARegisterDiskDescriptionChangedCallback(session DASessionRef, match corefoundation.CFDictionaryRef, watch corefoundation.CFArrayRef, callback DADiskDescriptionChangedCallback, context unsafe.Pointer) error {
+// TryDARegisterDiskDescriptionChangedCallback is like [DARegisterDiskDescriptionChangedCallback] but returns an error
+// instead of panicking if DARegisterDiskDescriptionChangedCallback is unavailable at run time.
+func TryDARegisterDiskDescriptionChangedCallback(session DASessionRef, match corefoundation.CFDictionaryRef, watch corefoundation.CFArrayRef, callback DADiskDescriptionChangedCallback, context unsafe.Pointer) error {
 	if _dARegisterDiskDescriptionChangedCallback == nil {
 		return symbolCallError("DARegisterDiskDescriptionChangedCallback", "10.4", _dARegisterDiskDescriptionChangedCallbackErr)
 	}
@@ -628,9 +808,12 @@ func tryDARegisterDiskDescriptionChangedCallback(session DASessionRef, match cor
 
 // DARegisterDiskDescriptionChangedCallback registers a callback function to be called whenever a disk description has changed.
 //
+// It panics if DARegisterDiskDescriptionChangedCallback is unavailable at run time;
+// use [TryDARegisterDiskDescriptionChangedCallback] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/DiskArbitration/DARegisterDiskDescriptionChangedCallback(_:_:_:_:_:)
 func DARegisterDiskDescriptionChangedCallback(session DASessionRef, match corefoundation.CFDictionaryRef, watch corefoundation.CFArrayRef, callback DADiskDescriptionChangedCallback, context unsafe.Pointer) {
-	if callErr := tryDARegisterDiskDescriptionChangedCallback(session, match, watch, callback, context); callErr != nil {
+	if callErr := TryDARegisterDiskDescriptionChangedCallback(session, match, watch, callback, context); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -638,7 +821,9 @@ func DARegisterDiskDescriptionChangedCallback(session DASessionRef, match corefo
 var _dARegisterDiskDisappearedCallback func(session DASessionRef, match corefoundation.CFDictionaryRef, callback DADiskDisappearedCallback, context unsafe.Pointer)
 var _dARegisterDiskDisappearedCallbackErr error
 
-func tryDARegisterDiskDisappearedCallback(session DASessionRef, match corefoundation.CFDictionaryRef, callback DADiskDisappearedCallback, context unsafe.Pointer) error {
+// TryDARegisterDiskDisappearedCallback is like [DARegisterDiskDisappearedCallback] but returns an error
+// instead of panicking if DARegisterDiskDisappearedCallback is unavailable at run time.
+func TryDARegisterDiskDisappearedCallback(session DASessionRef, match corefoundation.CFDictionaryRef, callback DADiskDisappearedCallback, context unsafe.Pointer) error {
 	if _dARegisterDiskDisappearedCallback == nil {
 		return symbolCallError("DARegisterDiskDisappearedCallback", "10.4", _dARegisterDiskDisappearedCallbackErr)
 	}
@@ -648,9 +833,12 @@ func tryDARegisterDiskDisappearedCallback(session DASessionRef, match corefounda
 
 // DARegisterDiskDisappearedCallback registers a callback function to be called whenever a disk has disappeared.
 //
+// It panics if DARegisterDiskDisappearedCallback is unavailable at run time;
+// use [TryDARegisterDiskDisappearedCallback] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/DiskArbitration/DARegisterDiskDisappearedCallback(_:_:_:_:)
 func DARegisterDiskDisappearedCallback(session DASessionRef, match corefoundation.CFDictionaryRef, callback DADiskDisappearedCallback, context unsafe.Pointer) {
-	if callErr := tryDARegisterDiskDisappearedCallback(session, match, callback, context); callErr != nil {
+	if callErr := TryDARegisterDiskDisappearedCallback(session, match, callback, context); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -658,7 +846,9 @@ func DARegisterDiskDisappearedCallback(session DASessionRef, match corefoundatio
 var _dARegisterDiskEjectApprovalCallback func(session DASessionRef, match corefoundation.CFDictionaryRef, callback DADiskEjectApprovalCallback, context unsafe.Pointer)
 var _dARegisterDiskEjectApprovalCallbackErr error
 
-func tryDARegisterDiskEjectApprovalCallback(session DASessionRef, match corefoundation.CFDictionaryRef, callback DADiskEjectApprovalCallback, context unsafe.Pointer) error {
+// TryDARegisterDiskEjectApprovalCallback is like [DARegisterDiskEjectApprovalCallback] but returns an error
+// instead of panicking if DARegisterDiskEjectApprovalCallback is unavailable at run time.
+func TryDARegisterDiskEjectApprovalCallback(session DASessionRef, match corefoundation.CFDictionaryRef, callback DADiskEjectApprovalCallback, context unsafe.Pointer) error {
 	if _dARegisterDiskEjectApprovalCallback == nil {
 		return symbolCallError("DARegisterDiskEjectApprovalCallback", "10.4", _dARegisterDiskEjectApprovalCallbackErr)
 	}
@@ -668,9 +858,12 @@ func tryDARegisterDiskEjectApprovalCallback(session DASessionRef, match corefoun
 
 // DARegisterDiskEjectApprovalCallback registers a callback function to be called whenever a volume is to be ejected.
 //
+// It panics if DARegisterDiskEjectApprovalCallback is unavailable at run time;
+// use [TryDARegisterDiskEjectApprovalCallback] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/DiskArbitration/DARegisterDiskEjectApprovalCallback(_:_:_:_:)
 func DARegisterDiskEjectApprovalCallback(session DASessionRef, match corefoundation.CFDictionaryRef, callback DADiskEjectApprovalCallback, context unsafe.Pointer) {
-	if callErr := tryDARegisterDiskEjectApprovalCallback(session, match, callback, context); callErr != nil {
+	if callErr := TryDARegisterDiskEjectApprovalCallback(session, match, callback, context); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -678,7 +871,9 @@ func DARegisterDiskEjectApprovalCallback(session DASessionRef, match corefoundat
 var _dARegisterDiskMountApprovalCallback func(session DASessionRef, match corefoundation.CFDictionaryRef, callback DADiskMountApprovalCallback, context unsafe.Pointer)
 var _dARegisterDiskMountApprovalCallbackErr error
 
-func tryDARegisterDiskMountApprovalCallback(session DASessionRef, match corefoundation.CFDictionaryRef, callback DADiskMountApprovalCallback, context unsafe.Pointer) error {
+// TryDARegisterDiskMountApprovalCallback is like [DARegisterDiskMountApprovalCallback] but returns an error
+// instead of panicking if DARegisterDiskMountApprovalCallback is unavailable at run time.
+func TryDARegisterDiskMountApprovalCallback(session DASessionRef, match corefoundation.CFDictionaryRef, callback DADiskMountApprovalCallback, context unsafe.Pointer) error {
 	if _dARegisterDiskMountApprovalCallback == nil {
 		return symbolCallError("DARegisterDiskMountApprovalCallback", "10.4", _dARegisterDiskMountApprovalCallbackErr)
 	}
@@ -688,9 +883,12 @@ func tryDARegisterDiskMountApprovalCallback(session DASessionRef, match corefoun
 
 // DARegisterDiskMountApprovalCallback registers a callback function to be called whenever a volume is to be mounted.
 //
+// It panics if DARegisterDiskMountApprovalCallback is unavailable at run time;
+// use [TryDARegisterDiskMountApprovalCallback] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/DiskArbitration/DARegisterDiskMountApprovalCallback(_:_:_:_:)
 func DARegisterDiskMountApprovalCallback(session DASessionRef, match corefoundation.CFDictionaryRef, callback DADiskMountApprovalCallback, context unsafe.Pointer) {
-	if callErr := tryDARegisterDiskMountApprovalCallback(session, match, callback, context); callErr != nil {
+	if callErr := TryDARegisterDiskMountApprovalCallback(session, match, callback, context); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -698,7 +896,9 @@ func DARegisterDiskMountApprovalCallback(session DASessionRef, match corefoundat
 var _dARegisterDiskPeekCallback func(session DASessionRef, match corefoundation.CFDictionaryRef, order int, callback DADiskPeekCallback, context unsafe.Pointer)
 var _dARegisterDiskPeekCallbackErr error
 
-func tryDARegisterDiskPeekCallback(session DASessionRef, match corefoundation.CFDictionaryRef, order int, callback DADiskPeekCallback, context unsafe.Pointer) error {
+// TryDARegisterDiskPeekCallback is like [DARegisterDiskPeekCallback] but returns an error
+// instead of panicking if DARegisterDiskPeekCallback is unavailable at run time.
+func TryDARegisterDiskPeekCallback(session DASessionRef, match corefoundation.CFDictionaryRef, order int, callback DADiskPeekCallback, context unsafe.Pointer) error {
 	if _dARegisterDiskPeekCallback == nil {
 		return symbolCallError("DARegisterDiskPeekCallback", "10.4", _dARegisterDiskPeekCallbackErr)
 	}
@@ -708,9 +908,12 @@ func tryDARegisterDiskPeekCallback(session DASessionRef, match corefoundation.CF
 
 // DARegisterDiskPeekCallback registers a callback function to be called whenever a disk has been probed.
 //
+// It panics if DARegisterDiskPeekCallback is unavailable at run time;
+// use [TryDARegisterDiskPeekCallback] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/DiskArbitration/DARegisterDiskPeekCallback(_:_:_:_:_:)
 func DARegisterDiskPeekCallback(session DASessionRef, match corefoundation.CFDictionaryRef, order int, callback DADiskPeekCallback, context unsafe.Pointer) {
-	if callErr := tryDARegisterDiskPeekCallback(session, match, order, callback, context); callErr != nil {
+	if callErr := TryDARegisterDiskPeekCallback(session, match, order, callback, context); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -718,7 +921,9 @@ func DARegisterDiskPeekCallback(session DASessionRef, match corefoundation.CFDic
 var _dARegisterDiskUnmountApprovalCallback func(session DASessionRef, match corefoundation.CFDictionaryRef, callback DADiskUnmountApprovalCallback, context unsafe.Pointer)
 var _dARegisterDiskUnmountApprovalCallbackErr error
 
-func tryDARegisterDiskUnmountApprovalCallback(session DASessionRef, match corefoundation.CFDictionaryRef, callback DADiskUnmountApprovalCallback, context unsafe.Pointer) error {
+// TryDARegisterDiskUnmountApprovalCallback is like [DARegisterDiskUnmountApprovalCallback] but returns an error
+// instead of panicking if DARegisterDiskUnmountApprovalCallback is unavailable at run time.
+func TryDARegisterDiskUnmountApprovalCallback(session DASessionRef, match corefoundation.CFDictionaryRef, callback DADiskUnmountApprovalCallback, context unsafe.Pointer) error {
 	if _dARegisterDiskUnmountApprovalCallback == nil {
 		return symbolCallError("DARegisterDiskUnmountApprovalCallback", "10.4", _dARegisterDiskUnmountApprovalCallbackErr)
 	}
@@ -728,9 +933,12 @@ func tryDARegisterDiskUnmountApprovalCallback(session DASessionRef, match corefo
 
 // DARegisterDiskUnmountApprovalCallback registers a callback function to be called whenever a volume is to be unmounted.
 //
+// It panics if DARegisterDiskUnmountApprovalCallback is unavailable at run time;
+// use [TryDARegisterDiskUnmountApprovalCallback] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/DiskArbitration/DARegisterDiskUnmountApprovalCallback(_:_:_:_:)
 func DARegisterDiskUnmountApprovalCallback(session DASessionRef, match corefoundation.CFDictionaryRef, callback DADiskUnmountApprovalCallback, context unsafe.Pointer) {
-	if callErr := tryDARegisterDiskUnmountApprovalCallback(session, match, callback, context); callErr != nil {
+	if callErr := TryDARegisterDiskUnmountApprovalCallback(session, match, callback, context); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -738,7 +946,9 @@ func DARegisterDiskUnmountApprovalCallback(session DASessionRef, match corefound
 var _dASessionCreate func(allocator corefoundation.CFAllocatorRef) DASessionRef
 var _dASessionCreateErr error
 
-func tryDASessionCreate(allocator corefoundation.CFAllocatorRef) (DASessionRef, error) {
+// TryDASessionCreate is like [DASessionCreate] but returns an error
+// instead of panicking if DASessionCreate is unavailable at run time.
+func TryDASessionCreate(allocator corefoundation.CFAllocatorRef) (DASessionRef, error) {
 	if _dASessionCreate == nil {
 		return *new(DASessionRef), symbolCallError("DASessionCreate", "10.4", _dASessionCreateErr)
 	}
@@ -747,9 +957,12 @@ func tryDASessionCreate(allocator corefoundation.CFAllocatorRef) (DASessionRef, 
 
 // DASessionCreate creates a new session.
 //
+// It panics if DASessionCreate is unavailable at run time;
+// use [TryDASessionCreate] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/DiskArbitration/DASessionCreate(_:)
 func DASessionCreate(allocator corefoundation.CFAllocatorRef) DASessionRef {
-	result, callErr := tryDASessionCreate(allocator)
+	result, callErr := TryDASessionCreate(allocator)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -759,7 +972,9 @@ func DASessionCreate(allocator corefoundation.CFAllocatorRef) DASessionRef {
 var _dASessionGetTypeID func() uint
 var _dASessionGetTypeIDErr error
 
-func tryDASessionGetTypeID() (uint, error) {
+// TryDASessionGetTypeID is like [DASessionGetTypeID] but returns an error
+// instead of panicking if DASessionGetTypeID is unavailable at run time.
+func TryDASessionGetTypeID() (uint, error) {
 	if _dASessionGetTypeID == nil {
 		return 0, symbolCallError("DASessionGetTypeID", "10.4", _dASessionGetTypeIDErr)
 	}
@@ -768,9 +983,12 @@ func tryDASessionGetTypeID() (uint, error) {
 
 // DASessionGetTypeID returns the type identifier of all DASession instances.
 //
+// It panics if DASessionGetTypeID is unavailable at run time;
+// use [TryDASessionGetTypeID] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/DiskArbitration/DASessionGetTypeID()
 func DASessionGetTypeID() uint {
-	result, callErr := tryDASessionGetTypeID()
+	result, callErr := TryDASessionGetTypeID()
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -780,7 +998,9 @@ func DASessionGetTypeID() uint {
 var _dASessionScheduleWithRunLoop func(session DASessionRef, runLoop corefoundation.CFRunLoopRef, runLoopMode corefoundation.CFStringRef)
 var _dASessionScheduleWithRunLoopErr error
 
-func tryDASessionScheduleWithRunLoop(session DASessionRef, runLoop corefoundation.CFRunLoopRef, runLoopMode corefoundation.CFStringRef) error {
+// TryDASessionScheduleWithRunLoop is like [DASessionScheduleWithRunLoop] but returns an error
+// instead of panicking if DASessionScheduleWithRunLoop is unavailable at run time.
+func TryDASessionScheduleWithRunLoop(session DASessionRef, runLoop corefoundation.CFRunLoopRef, runLoopMode corefoundation.CFStringRef) error {
 	if _dASessionScheduleWithRunLoop == nil {
 		return symbolCallError("DASessionScheduleWithRunLoop", "10.4", _dASessionScheduleWithRunLoopErr)
 	}
@@ -790,9 +1010,12 @@ func tryDASessionScheduleWithRunLoop(session DASessionRef, runLoop corefoundatio
 
 // DASessionScheduleWithRunLoop schedules the session on a run loop.
 //
+// It panics if DASessionScheduleWithRunLoop is unavailable at run time;
+// use [TryDASessionScheduleWithRunLoop] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/DiskArbitration/DASessionScheduleWithRunLoop(_:_:_:)
 func DASessionScheduleWithRunLoop(session DASessionRef, runLoop corefoundation.CFRunLoopRef, runLoopMode corefoundation.CFStringRef) {
-	if callErr := tryDASessionScheduleWithRunLoop(session, runLoop, runLoopMode); callErr != nil {
+	if callErr := TryDASessionScheduleWithRunLoop(session, runLoop, runLoopMode); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -800,7 +1023,9 @@ func DASessionScheduleWithRunLoop(session DASessionRef, runLoop corefoundation.C
 var _dASessionSetDispatchQueue func(session DASessionRef, queue uintptr)
 var _dASessionSetDispatchQueueErr error
 
-func tryDASessionSetDispatchQueue(session DASessionRef, queue dispatch.Queue) error {
+// TryDASessionSetDispatchQueue is like [DASessionSetDispatchQueue] but returns an error
+// instead of panicking if DASessionSetDispatchQueue is unavailable at run time.
+func TryDASessionSetDispatchQueue(session DASessionRef, queue dispatch.Queue) error {
 	if _dASessionSetDispatchQueue == nil {
 		return symbolCallError("DASessionSetDispatchQueue", "10.7", _dASessionSetDispatchQueueErr)
 	}
@@ -810,9 +1035,12 @@ func tryDASessionSetDispatchQueue(session DASessionRef, queue dispatch.Queue) er
 
 // DASessionSetDispatchQueue schedules the session on a dispatch queue.
 //
+// It panics if DASessionSetDispatchQueue is unavailable at run time;
+// use [TryDASessionSetDispatchQueue] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/DiskArbitration/DASessionSetDispatchQueue(_:_:)
 func DASessionSetDispatchQueue(session DASessionRef, queue dispatch.Queue) {
-	if callErr := tryDASessionSetDispatchQueue(session, queue); callErr != nil {
+	if callErr := TryDASessionSetDispatchQueue(session, queue); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -820,7 +1048,9 @@ func DASessionSetDispatchQueue(session DASessionRef, queue dispatch.Queue) {
 var _dASessionUnscheduleFromRunLoop func(session DASessionRef, runLoop corefoundation.CFRunLoopRef, runLoopMode corefoundation.CFStringRef)
 var _dASessionUnscheduleFromRunLoopErr error
 
-func tryDASessionUnscheduleFromRunLoop(session DASessionRef, runLoop corefoundation.CFRunLoopRef, runLoopMode corefoundation.CFStringRef) error {
+// TryDASessionUnscheduleFromRunLoop is like [DASessionUnscheduleFromRunLoop] but returns an error
+// instead of panicking if DASessionUnscheduleFromRunLoop is unavailable at run time.
+func TryDASessionUnscheduleFromRunLoop(session DASessionRef, runLoop corefoundation.CFRunLoopRef, runLoopMode corefoundation.CFStringRef) error {
 	if _dASessionUnscheduleFromRunLoop == nil {
 		return symbolCallError("DASessionUnscheduleFromRunLoop", "10.4", _dASessionUnscheduleFromRunLoopErr)
 	}
@@ -830,9 +1060,12 @@ func tryDASessionUnscheduleFromRunLoop(session DASessionRef, runLoop corefoundat
 
 // DASessionUnscheduleFromRunLoop unschedules the session from a run loop.
 //
+// It panics if DASessionUnscheduleFromRunLoop is unavailable at run time;
+// use [TryDASessionUnscheduleFromRunLoop] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/DiskArbitration/DASessionUnscheduleFromRunLoop(_:_:_:)
 func DASessionUnscheduleFromRunLoop(session DASessionRef, runLoop corefoundation.CFRunLoopRef, runLoopMode corefoundation.CFStringRef) {
-	if callErr := tryDASessionUnscheduleFromRunLoop(session, runLoop, runLoopMode); callErr != nil {
+	if callErr := TryDASessionUnscheduleFromRunLoop(session, runLoop, runLoopMode); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -840,7 +1073,9 @@ func DASessionUnscheduleFromRunLoop(session DASessionRef, runLoop corefoundation
 var _dAUnregisterApprovalCallback func(session DASessionRef, callback unsafe.Pointer, context unsafe.Pointer)
 var _dAUnregisterApprovalCallbackErr error
 
-func tryDAUnregisterApprovalCallback(session DASessionRef, callback unsafe.Pointer, context unsafe.Pointer) error {
+// TryDAUnregisterApprovalCallback is like [DAUnregisterApprovalCallback] but returns an error
+// instead of panicking if DAUnregisterApprovalCallback is unavailable at run time.
+func TryDAUnregisterApprovalCallback(session DASessionRef, callback unsafe.Pointer, context unsafe.Pointer) error {
 	if _dAUnregisterApprovalCallback == nil {
 		return symbolCallError("DAUnregisterApprovalCallback", "10.4", _dAUnregisterApprovalCallbackErr)
 	}
@@ -850,9 +1085,12 @@ func tryDAUnregisterApprovalCallback(session DASessionRef, callback unsafe.Point
 
 // DAUnregisterApprovalCallback unregisters a registered callback function.
 //
+// It panics if DAUnregisterApprovalCallback is unavailable at run time;
+// use [TryDAUnregisterApprovalCallback] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/DiskArbitration/DAUnregisterApprovalCallback
 func DAUnregisterApprovalCallback(session DASessionRef, callback unsafe.Pointer, context unsafe.Pointer) {
-	if callErr := tryDAUnregisterApprovalCallback(session, callback, context); callErr != nil {
+	if callErr := TryDAUnregisterApprovalCallback(session, callback, context); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -860,7 +1098,9 @@ func DAUnregisterApprovalCallback(session DASessionRef, callback unsafe.Pointer,
 var _dAUnregisterCallback func(session DASessionRef, callback unsafe.Pointer, context unsafe.Pointer)
 var _dAUnregisterCallbackErr error
 
-func tryDAUnregisterCallback(session DASessionRef, callback unsafe.Pointer, context unsafe.Pointer) error {
+// TryDAUnregisterCallback is like [DAUnregisterCallback] but returns an error
+// instead of panicking if DAUnregisterCallback is unavailable at run time.
+func TryDAUnregisterCallback(session DASessionRef, callback unsafe.Pointer, context unsafe.Pointer) error {
 	if _dAUnregisterCallback == nil {
 		return symbolCallError("DAUnregisterCallback", "10.4", _dAUnregisterCallbackErr)
 	}
@@ -870,9 +1110,12 @@ func tryDAUnregisterCallback(session DASessionRef, callback unsafe.Pointer, cont
 
 // DAUnregisterCallback unregisters a registered callback function.
 //
+// It panics if DAUnregisterCallback is unavailable at run time;
+// use [TryDAUnregisterCallback] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/DiskArbitration/DAUnregisterCallback(_:_:_:)
 func DAUnregisterCallback(session DASessionRef, callback unsafe.Pointer, context unsafe.Pointer) {
-	if callErr := tryDAUnregisterCallback(session, callback, context); callErr != nil {
+	if callErr := TryDAUnregisterCallback(session, callback, context); callErr != nil {
 		panic(callErr)
 	}
 }

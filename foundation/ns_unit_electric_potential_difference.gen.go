@@ -113,10 +113,17 @@ func NewUnitElectricPotentialDifference() UnitElectricPotentialDifference {
 }
 
 // See: https://developer.apple.com/documentation/Foundation/NSCoding/init(coder:)
-func NewUnitElectricPotentialDifferenceWithCoder(coder INSCoder) UnitElectricPotentialDifference {
+func NewNSUnitElectricPotentialDifferenceWithCoder(coder INSCoder) UnitElectricPotentialDifference {
 	instance := getUnitElectricPotentialDifferenceClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return UnitElectricPotentialDifferenceFromID(rv)
+}
+
+// Deprecated: Use [NewNSUnitElectricPotentialDifferenceWithCoder] instead.
+//
+//go:fix inline
+func NewUnitElectricPotentialDifferenceWithCoder(coder INSCoder) UnitElectricPotentialDifference {
+	return NewNSUnitElectricPotentialDifferenceWithCoder(coder)
 }
 
 // Initializes a new unit with the specified symbol.
@@ -128,10 +135,17 @@ func NewUnitElectricPotentialDifferenceWithCoder(coder INSCoder) UnitElectricPot
 // A new unit with the specified symbol.
 //
 // See: https://developer.apple.com/documentation/Foundation/Unit/init(symbol:)
-func NewUnitElectricPotentialDifferenceWithSymbol(symbol string) UnitElectricPotentialDifference {
+func NewNSUnitElectricPotentialDifferenceWithSymbol(symbol string) UnitElectricPotentialDifference {
 	instance := getUnitElectricPotentialDifferenceClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithSymbol:"), objc.String(symbol))
 	return UnitElectricPotentialDifferenceFromID(rv)
+}
+
+// Deprecated: Use [NewNSUnitElectricPotentialDifferenceWithSymbol] instead.
+//
+//go:fix inline
+func NewUnitElectricPotentialDifferenceWithSymbol(symbol string) UnitElectricPotentialDifference {
+	return NewNSUnitElectricPotentialDifferenceWithSymbol(symbol)
 }
 
 // Initializes a dimensional unit with the symbol and unit converter you
@@ -151,10 +165,17 @@ func NewUnitElectricPotentialDifferenceWithSymbol(symbol string) UnitElectricPot
 // This is the designated initializer.
 //
 // See: https://developer.apple.com/documentation/Foundation/Dimension/init(symbol:converter:)
-func NewUnitElectricPotentialDifferenceWithSymbolConverter(symbol string, converter INSUnitConverter) UnitElectricPotentialDifference {
+func NewNSUnitElectricPotentialDifferenceWithSymbolConverter(symbol string, converter INSUnitConverter) UnitElectricPotentialDifference {
 	instance := getUnitElectricPotentialDifferenceClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithSymbol:converter:"), objc.String(symbol), converter)
 	return UnitElectricPotentialDifferenceFromID(rv)
+}
+
+// Deprecated: Use [NewNSUnitElectricPotentialDifferenceWithSymbolConverter] instead.
+//
+//go:fix inline
+func NewUnitElectricPotentialDifferenceWithSymbolConverter(symbol string, converter INSUnitConverter) UnitElectricPotentialDifference {
+	return NewNSUnitElectricPotentialDifferenceWithSymbolConverter(symbol, converter)
 }
 
 // The megavolts unit of electric potential difference.

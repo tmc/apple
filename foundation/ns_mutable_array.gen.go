@@ -272,7 +272,7 @@ type INSMutableArray interface {
 	// Sorts the receiver in ascending order using the specified options and the comparison method specified by a given [Comparator](<https://developer.apple.com/documentation/Foundation/Comparator>) block.
 	SortWithOptionsUsingComparator(opts NSSortOptions, cmptr NSComparisonResultIObjectHandler)
 	// Sorts the receiver in ascending order as defined by the comparison function `compare`.
-	SortUsingFunctionContext(compare func(objectivec.IObject, objectivec.IObject, unsafe.Pointer) int, context unsafe.Pointer)
+	SortUsingFunctionContext(compare func(objc.ID, objc.ID, unsafe.Pointer) int, context unsafe.Pointer)
 	// Sorts the receiver in ascending order, as determined by the comparison method specified by a given selector.
 	SortUsingSelector(comparator objc.SEL)
 
@@ -300,6 +300,13 @@ func NewNSMutableArray() NSMutableArray {
 	return rv
 }
 
+// Deprecated: Use [NewNSMutableArray] instead.
+//
+//go:fix inline
+func NewMutableArray() NSMutableArray {
+	return NewNSMutableArray()
+}
+
 // Initializes a newly allocated array by placing in it the objects contained
 // in a given array.
 //
@@ -316,10 +323,17 @@ func NewNSMutableArray() NSMutableArray {
 // modified.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSArray/init(array:)-o72h
-func NewMutableArrayWithArray(array []objectivec.IObject) NSMutableArray {
+func NewNSMutableArrayWithArray(array []objectivec.IObject) NSMutableArray {
 	instance := getNSMutableArrayClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithArray:"), objectivec.IObjectSliceToNSArray(array))
 	return NSMutableArrayFromID(rv)
+}
+
+// Deprecated: Use [NewNSMutableArrayWithArray] instead.
+//
+//go:fix inline
+func NewMutableArrayWithArray(array []objectivec.IObject) NSMutableArray {
+	return NewNSMutableArrayWithArray(array)
 }
 
 // Initializes a newly allocated array using `anArray` as the source of data
@@ -356,10 +370,17 @@ func NewMutableArrayWithArray(array []objectivec.IObject) NSMutableArray {
 // See: https://developer.apple.com/documentation/Foundation/NSArray/init(array:copyItems:)
 //
 // [copyWithZone:]: https://developer.apple.com/documentation/ObjectiveC/NSObject-swift.class/copyWithZone:
-func NewMutableArrayWithArrayCopyItems(array []objectivec.IObject, flag bool) NSMutableArray {
+func NewNSMutableArrayWithArrayCopyItems(array []objectivec.IObject, flag bool) NSMutableArray {
 	instance := getNSMutableArrayClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithArray:copyItems:"), objectivec.IObjectSliceToNSArray(array), flag)
 	return NSMutableArrayFromID(rv)
+}
+
+// Deprecated: Use [NewNSMutableArrayWithArrayCopyItems] instead.
+//
+//go:fix inline
+func NewMutableArrayWithArrayCopyItems(array []objectivec.IObject, flag bool) NSMutableArray {
+	return NewNSMutableArrayWithArrayCopyItems(array, flag)
 }
 
 // Returns an array, initialized with enough memory to initially hold a given
@@ -380,24 +401,38 @@ func NewMutableArrayWithArrayCopyItems(array []objectivec.IObject, flag bool) NS
 // This method is a designated initializer.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSMutableArray/init(capacity:)
-func NewMutableArrayWithCapacity(numItems uint) NSMutableArray {
+func NewNSMutableArrayWithCapacity(numItems uint) NSMutableArray {
 	instance := getNSMutableArrayClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCapacity:"), numItems)
 	return NSMutableArrayFromID(rv)
 }
 
+// Deprecated: Use [NewNSMutableArrayWithCapacity] instead.
+//
+//go:fix inline
+func NewMutableArrayWithCapacity(numItems uint) NSMutableArray {
+	return NewNSMutableArrayWithCapacity(numItems)
+}
+
 // See: https://developer.apple.com/documentation/Foundation/NSMutableArray/init(coder:)
-func NewMutableArrayWithCoder(coder INSCoder) NSMutableArray {
+func NewNSMutableArrayWithCoder(coder INSCoder) NSMutableArray {
 	instance := getNSMutableArrayClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSMutableArrayFromID(rv)
+}
+
+// Deprecated: Use [NewNSMutableArrayWithCoder] instead.
+//
+//go:fix inline
+func NewMutableArrayWithCoder(coder INSCoder) NSMutableArray {
+	return NewNSMutableArrayWithCoder(coder)
 }
 
 // Creates and returns a mutable array containing the contents specified by a
 // given URL.
 //
 // url: The location of the file containing a string representation of a mutable
-// array produced by the [NSArray.WriteToURLAtomically] method.
+// array produced by the [write(to:atomically:)] method.
 //
 // # Return Value
 //
@@ -413,9 +448,18 @@ func NewMutableArrayWithCoder(coder INSCoder) NSMutableArray {
 // are immutable even if the array is mutable.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSMutableArray/init(contentsOfURL:)
-func NewMutableArrayWithContentsOfURL(url INSURL) NSMutableArray {
+//
+// [write(to:atomically:)]: https://developer.apple.com/documentation/Foundation/NSArray/write(to:atomically:)
+func NewNSMutableArrayWithContentsOfURL(url INSURL) NSMutableArray {
 	rv := objc.Send[objc.ID](objc.ID(getNSMutableArrayClass().class), objc.Sel("arrayWithContentsOfURL:"), url)
 	return NSMutableArrayFromID(rv)
+}
+
+// Deprecated: Use [NewNSMutableArrayWithContentsOfURL] instead.
+//
+//go:fix inline
+func NewMutableArrayWithContentsOfURL(url INSURL) NSMutableArray {
+	return NewNSMutableArrayWithContentsOfURL(url)
 }
 
 // Creates and returns an array containing a given object.
@@ -432,9 +476,16 @@ func NewMutableArrayWithContentsOfURL(url INSURL) NSMutableArray {
 // create an array containing a given object:
 //
 // See: https://developer.apple.com/documentation/Foundation/NSArray/init(object:)
-func NewMutableArrayWithObject(anObject objectivec.IObject) NSMutableArray {
+func NewNSMutableArrayWithObject(anObject objectivec.IObject) NSMutableArray {
 	rv := objc.Send[objc.ID](objc.ID(getNSMutableArrayClass().class), objc.Sel("arrayWithObject:"), anObject)
 	return NSMutableArrayFromID(rv)
+}
+
+// Deprecated: Use [NewNSMutableArrayWithObject] instead.
+//
+//go:fix inline
+func NewMutableArrayWithObject(anObject objectivec.IObject) NSMutableArray {
+	return NewNSMutableArrayWithObject(anObject)
 }
 
 // Initializes a newly allocated array by placing in it the objects in the
@@ -458,10 +509,17 @@ func NewMutableArrayWithObject(anObject objectivec.IObject) NSMutableArray {
 // This method is a designated initializer.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSArray/initWithObjects:
-func NewMutableArrayWithObjects(firstObj objectivec.IObject) NSMutableArray {
+func NewNSMutableArrayWithObjects(firstObj objectivec.IObject) NSMutableArray {
 	instance := getNSMutableArrayClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithObjects:"), firstObj)
 	return NSMutableArrayFromID(rv)
+}
+
+// Deprecated: Use [NewNSMutableArrayWithObjects] instead.
+//
+//go:fix inline
+func NewMutableArrayWithObjects(firstObj objectivec.IObject) NSMutableArray {
+	return NewNSMutableArrayWithObjects(firstObj)
 }
 
 // Returns an array, initialized with enough memory to initially hold a given
@@ -896,7 +954,7 @@ func (m NSMutableArray) SortWithOptionsUsingComparator(opts NSSortOptions, cmptr
 // such as whether character sorting is case sensitive or case insensitive.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSMutableArray/sort(_:context:)
-func (m NSMutableArray) SortUsingFunctionContext(compare func(objectivec.IObject, objectivec.IObject, unsafe.Pointer) int, context unsafe.Pointer) {
+func (m NSMutableArray) SortUsingFunctionContext(compare func(objc.ID, objc.ID, unsafe.Pointer) int, context unsafe.Pointer) {
 	objc.Send[objc.ID](m.ID, objc.Sel("sortUsingFunction:context:"), compare, context)
 }
 
@@ -968,4 +1026,33 @@ func (m NSMutableArray) SetObjectAtIndexedSubscript(obj objectivec.IObject, idx 
 func (_NSMutableArrayClass NSMutableArrayClass) ArrayWithCapacity(numItems uint) NSMutableArray {
 	rv := objc.Send[objc.ID](objc.ID(_NSMutableArrayClass.class), objc.Sel("arrayWithCapacity:"), numItems)
 	return NSMutableArrayFromID(rv)
+}
+
+// Creates and returns a mutable array containing the contents of the file
+// specified by the given path.
+//
+// path: The path to a file containing a string representation of a mutable array
+// produced by the [write(toFile:atomically:)] method.
+//
+// # Return Value
+//
+// A mutable array containing the contents of the file specified `aPath`.
+// Returns `nil` if the file can’t be opened or if the contents of the file
+// can’t be parsed into a mutable array.
+//
+// # Discussion
+//
+// The mutable array representation in the file identified by `aPath` must
+// contain only property list objects ([NSString], [NSData], [NSDate],
+// [NSNumber], [NSArray], or [NSDictionary] objects). For more details, see
+// [Property List Programming Guide]. The objects contained by this array are
+// immutable even if the array is mutable.
+//
+// See: https://developer.apple.com/documentation/Foundation/NSMutableArray/arrayWithContentsOfFile:
+//
+// [write(toFile:atomically:)]: https://developer.apple.com/documentation/Foundation/NSArray/write(toFile:atomically:)
+// [Property List Programming Guide]: https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/PropertyLists/Introduction/Introduction.html#//apple_ref/doc/uid/10000048i
+func (_NSMutableArrayClass NSMutableArrayClass) ArrayWithContentsOfFile(path string) INSArray {
+	rv := objc.Send[objc.ID](objc.ID(_NSMutableArrayClass.class), objc.Sel("arrayWithContentsOfFile:"), objc.String(path))
+	return NSArrayFromID(rv)
 }

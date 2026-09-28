@@ -189,6 +189,13 @@ func NewNSExtensionContext() NSExtensionContext {
 	return rv
 }
 
+// Deprecated: Use [NewNSExtensionContext] instead.
+//
+//go:fix inline
+func NewExtensionContext() NSExtensionContext {
+	return NewNSExtensionContext()
+}
+
 // Tells the host app to complete the app extension request with an array of
 // result items.
 //

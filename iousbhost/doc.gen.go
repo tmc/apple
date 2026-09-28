@@ -80,7 +80,6 @@ import (
 // shared cache as bundles.
 var frameworkPaths = []string{
 	"/System/Library/Frameworks/IOUSBHost.framework/IOUSBHost",
-	"/usr/lib/libIOUSBHost.dylib",
 }
 
 // frameworkHandle is the handle to the loaded framework.

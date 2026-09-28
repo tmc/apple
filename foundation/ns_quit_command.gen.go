@@ -111,11 +111,25 @@ func NewNSQuitCommand() NSQuitCommand {
 	return rv
 }
 
+// Deprecated: Use [NewNSQuitCommand] instead.
+//
+//go:fix inline
+func NewQuitCommand() NSQuitCommand {
+	return NewNSQuitCommand()
+}
+
 // See: https://developer.apple.com/documentation/Foundation/NSScriptCommand/init(coder:)
-func NewQuitCommandWithCoder(inCoder INSCoder) NSQuitCommand {
+func NewNSQuitCommandWithCoder(inCoder INSCoder) NSQuitCommand {
 	instance := getNSQuitCommandClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), inCoder)
 	return NSQuitCommandFromID(rv)
+}
+
+// Deprecated: Use [NewNSQuitCommandWithCoder] instead.
+//
+//go:fix inline
+func NewQuitCommandWithCoder(inCoder INSCoder) NSQuitCommand {
+	return NewNSQuitCommandWithCoder(inCoder)
 }
 
 // Returns an a script command object initialized from the passed command
@@ -133,10 +147,17 @@ func NewQuitCommandWithCoder(inCoder INSCoder) NSQuitCommand {
 // arguments (if any) after invoking this method.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSScriptCommand/init(commandDescription:)
-func NewQuitCommandWithCommandDescription(commandDef INSScriptCommandDescription) NSQuitCommand {
+func NewNSQuitCommandWithCommandDescription(commandDef INSScriptCommandDescription) NSQuitCommand {
 	instance := getNSQuitCommandClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCommandDescription:"), commandDef)
 	return NSQuitCommandFromID(rv)
+}
+
+// Deprecated: Use [NewNSQuitCommandWithCommandDescription] instead.
+//
+//go:fix inline
+func NewQuitCommandWithCommandDescription(commandDef INSScriptCommandDescription) NSQuitCommand {
+	return NewNSQuitCommandWithCommandDescription(commandDef)
 }
 
 // Returns a constant indicating how to deal with closing any modified

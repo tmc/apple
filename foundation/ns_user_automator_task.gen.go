@@ -126,6 +126,13 @@ func NewNSUserAutomatorTask() NSUserAutomatorTask {
 	return rv
 }
 
+// Deprecated: Use [NewNSUserAutomatorTask] instead.
+//
+//go:fix inline
+func NewUserAutomatorTask() NSUserAutomatorTask {
+	return NewNSUserAutomatorTask()
+}
+
 // Return a user script task instance given a URL for a script file.
 //
 // url: The script URL.
@@ -144,7 +151,7 @@ func NewNSUserAutomatorTask() NSUserAutomatorTask {
 // If invoked from a subclass, the result will be that class or `nil`.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSUserScriptTask/init(url:)
-func NewUserAutomatorTaskWithURLError(url INSURL) (NSUserAutomatorTask, error) {
+func NewNSUserAutomatorTaskWithURLError(url INSURL) (NSUserAutomatorTask, error) {
 	var errorPtr objc.ID
 	instance := getNSUserAutomatorTaskClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithURL:error:"), url, unsafe.Pointer(&errorPtr))
@@ -156,6 +163,13 @@ func NewUserAutomatorTaskWithURLError(url INSURL) (NSUserAutomatorTask, error) {
 		return NSUserAutomatorTask{}, objc.ErrInitFailed
 	}
 	return NSUserAutomatorTaskFromID(rv), nil
+}
+
+// Deprecated: Use [NewNSUserAutomatorTaskWithURLError] instead.
+//
+//go:fix inline
+func NewUserAutomatorTaskWithURLError(url INSURL) (NSUserAutomatorTask, error) {
+	return NewNSUserAutomatorTaskWithURLError(url)
 }
 
 // Execute the Automator workflow by providing it as securely coded input.

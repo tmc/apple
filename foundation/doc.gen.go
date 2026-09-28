@@ -74,12 +74,12 @@
 //   - [NSCoder] - An abstract class that serves as the basis for objects that enable archiving and distribution of other objects.
 //   - [NSURL] - An object that represents the location of a resource, such as an item on a remote server or the path to a local file.
 //   - [NSAttributedString] - A string of text that manages data, layout, and stylistic information for ranges of characters to support rendering.
-//   - [NSArray] - A static ordered collection of objects.
 //   - [NSNumber] - An object wrapper for primitive scalar numeric values.
+//   - [NSArray] - A static ordered collection of objects.
 //   - [NSDecimalNumber] - An object for representing and performing arithmetic on base-10 numbers.
 //   - [NSNumberFormatter] - A formatter that converts between numeric values and their textual representations.
 //   - [NSOrderedSet] - A static, ordered collection of unique objects.
-//   - [NSFileManager] - A convenient interface to the contents of the file system, and the primary means of interacting with it.
+//   - [NSBundle] - A representation of the code and resources stored in a bundle directory on disk.
 //
 // [App Extension Support]: https://developer.apple.com/documentation/foundation/app-extension-support
 // [Archives and Serialization]: https://developer.apple.com/documentation/foundation/archives-and-serialization
@@ -114,7 +114,6 @@ import (
 // shared cache as bundles.
 var frameworkPaths = []string{
 	"/System/Library/Frameworks/Foundation.framework/Foundation",
-	"/usr/lib/libFoundation.dylib",
 }
 
 // frameworkHandle is the handle to the loaded framework.

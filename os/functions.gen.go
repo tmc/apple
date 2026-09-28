@@ -79,10 +79,60 @@ func registerSymbol(dst *uintptr, errDst *error, handle uintptr, name, introduce
 	*errDst = nil
 }
 
+// SymbolAddress returns the address of name in os, whether or not
+// this package generated a binding for it.
+//
+// What is generated is bounded by what is documented, and for a private
+// framework that is whatever a manifest happened to enumerate. The dylib
+// usually exports far more. Without this, a symbol nobody wrote down is
+// unreachable from a package that has already loaded the image holding it, and
+// the generated surface becomes a ceiling instead of a floor.
+//
+// The lookup is scoped to this framework's handle, not RTLD_DEFAULT, so a
+// symbol some other loaded image exports is not reported as this one's.
+func SymbolAddress(name string) (uintptr, error) {
+	if frameworkHandle == 0 {
+		return 0, fmt.Errorf("os: symbol %s unavailable because the framework could not be loaded", name)
+	}
+	sym, err := purego.Dlsym(frameworkHandle, name)
+	if err != nil || sym == 0 {
+		return 0, missingSymbolError(name, "", err)
+	}
+	return sym, nil
+}
+
+// BindFunc binds the os symbol name into fptr, which must be a
+// pointer to a func variable.
+//
+// The caller supplies the signature, and nothing checks it. A dylib records no
+// argument count or types for a C symbol, so a wrong signature here is not a
+// type error: it is the wrong number of machine words moved on a live stack,
+// and the failure surfaces somewhere else entirely. Prefer a generated binding,
+// whose signature carries recorded evidence, and reach for this only for a
+// symbol that has none.
+// purego.RegisterFunc panics on a signature it cannot lower; that is recovered
+// and returned, because an escape hatch that takes down the process on a
+// mistyped experiment is not one anybody can experiment with.
+func BindFunc(fptr any, name string) (err error) {
+	sym, err := SymbolAddress(name)
+	if err != nil {
+		return err
+	}
+	defer func() {
+		if r := recover(); r != nil {
+			err = fmt.Errorf("os: bind symbol %s: %v", name, r)
+		}
+	}()
+	purego.RegisterFunc(fptr, sym)
+	return nil
+}
+
 var _oSActivityApply func(activity OSActivity, block unsafe.Pointer)
 var _oSActivityApplyErr error
 
-func tryOSActivityApply(activity OSActivity, block OSBlock) error {
+// TryOSActivityApply is like [OSActivityApply] but returns an error
+// instead of panicking if os_activity_apply is unavailable at run time.
+func TryOSActivityApply(activity OSActivity, block OSBlock) error {
 	if _oSActivityApply == nil {
 		return symbolCallError("os_activity_apply", "10.12", _oSActivityApplyErr)
 	}
@@ -95,9 +145,12 @@ func tryOSActivityApply(activity OSActivity, block OSBlock) error {
 
 // OSActivityApply execute a block using a given activity object.
 //
+// It panics if os_activity_apply is unavailable at run time;
+// use [TryOSActivityApply] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/os/os_activity_apply
 func OSActivityApply(activity OSActivity, block OSBlock) {
-	if callErr := tryOSActivityApply(activity, block); callErr != nil {
+	if callErr := TryOSActivityApply(activity, block); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -105,7 +158,9 @@ func OSActivityApply(activity OSActivity, block OSBlock) {
 var _oSActivityApplyF func(activity OSActivity, context unsafe.Pointer, function OSFunction)
 var _oSActivityApplyFErr error
 
-func tryOSActivityApplyF(activity OSActivity, context unsafe.Pointer, function OSFunction) error {
+// TryOSActivityApplyF is like [OSActivityApplyF] but returns an error
+// instead of panicking if os_activity_apply_f is unavailable at run time.
+func TryOSActivityApplyF(activity OSActivity, context unsafe.Pointer, function OSFunction) error {
 	if _oSActivityApplyF == nil {
 		return symbolCallError("os_activity_apply_f", "10.12", _oSActivityApplyFErr)
 	}
@@ -115,17 +170,77 @@ func tryOSActivityApplyF(activity OSActivity, context unsafe.Pointer, function O
 
 // OSActivityApplyF execute a function using a given activity object.
 //
+// It panics if os_activity_apply_f is unavailable at run time;
+// use [TryOSActivityApplyF] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/os/os_activity_apply_f
 func OSActivityApplyF(activity OSActivity, context unsafe.Pointer, function OSFunction) {
-	if callErr := tryOSActivityApplyF(activity, context, function); callErr != nil {
+	if callErr := TryOSActivityApplyF(activity, context, function); callErr != nil {
 		panic(callErr)
 	}
+}
+
+var _oSActivityEnd func(activity OSActivity)
+var _oSActivityEndErr error
+
+// TryOSActivityEnd is like [OSActivityEnd] but returns an error
+// instead of panicking if os_activity_end is unavailable at run time.
+func TryOSActivityEnd(activity OSActivity) error {
+	if _oSActivityEnd == nil {
+		return symbolCallError("os_activity_end", "10.10", _oSActivityEndErr)
+	}
+	_oSActivityEnd(activity)
+	return nil
+}
+
+// OSActivityEnd ends the specified activity on the current thread.
+//
+// It panics if os_activity_end is unavailable at run time;
+// use [TryOSActivityEnd] to get an error instead.
+//
+// Deprecated: Deprecated since macOS 10.12. Use [os_activity_create](<https://developer.apple.com/documentation/os/os_activity_create>) and [os_activity_apply](<https://developer.apple.com/documentation/os/os_activity_apply>) instead.
+//
+// See: https://developer.apple.com/documentation/os/os_activity_end
+func OSActivityEnd(activity OSActivity) {
+	if callErr := TryOSActivityEnd(activity); callErr != nil {
+		panic(callErr)
+	}
+}
+
+var _oSActivityGetActive func(entries *OSActivityID, count *uint32) uint32
+var _oSActivityGetActiveErr error
+
+// TryOSActivityGetActive is like [OSActivityGetActive] but returns an error
+// instead of panicking if os_activity_get_active is unavailable at run time.
+func TryOSActivityGetActive(entries *OSActivityID, count *uint32) (uint32, error) {
+	if _oSActivityGetActive == nil {
+		return 0, symbolCallError("os_activity_get_active", "10.10", _oSActivityGetActiveErr)
+	}
+	return _oSActivityGetActive(entries, count), nil
+}
+
+// OSActivityGetActive returns the stack of nested activities associated with the current thread.
+//
+// It panics if os_activity_get_active is unavailable at run time;
+// use [TryOSActivityGetActive] to get an error instead.
+//
+// Deprecated: Deprecated since macOS 10.12. This function is no longer supported, and there is no replacement.
+//
+// See: https://developer.apple.com/documentation/os/os_activity_get_active
+func OSActivityGetActive(entries *OSActivityID, count *uint32) uint32 {
+	result, callErr := TryOSActivityGetActive(entries, count)
+	if callErr != nil {
+		panic(callErr)
+	}
+	return result
 }
 
 var _oSActivityGetIdentifier func(activity OSActivity, parent_id *OSActivityID) OSActivityID
 var _oSActivityGetIdentifierErr error
 
-func tryOSActivityGetIdentifier(activity OSActivity, parent_id *OSActivityID) (OSActivityID, error) {
+// TryOSActivityGetIdentifier is like [OSActivityGetIdentifier] but returns an error
+// instead of panicking if os_activity_get_identifier is unavailable at run time.
+func TryOSActivityGetIdentifier(activity OSActivity, parent_id *OSActivityID) (OSActivityID, error) {
 	if _oSActivityGetIdentifier == nil {
 		return *new(OSActivityID), symbolCallError("os_activity_get_identifier", "10.12", _oSActivityGetIdentifierErr)
 	}
@@ -134,9 +249,12 @@ func tryOSActivityGetIdentifier(activity OSActivity, parent_id *OSActivityID) (O
 
 // OSActivityGetIdentifier retrieves the identifier for a given activity object.
 //
+// It panics if os_activity_get_identifier is unavailable at run time;
+// use [TryOSActivityGetIdentifier] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/os/os_activity_get_identifier
 func OSActivityGetIdentifier(activity OSActivity, parent_id *OSActivityID) OSActivityID {
-	result, callErr := tryOSActivityGetIdentifier(activity, parent_id)
+	result, callErr := TryOSActivityGetIdentifier(activity, parent_id)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -146,7 +264,9 @@ func OSActivityGetIdentifier(activity OSActivity, parent_id *OSActivityID) OSAct
 var _oSActivityScopeEnter func(activity OSActivity, state OSActivityScopeState)
 var _oSActivityScopeEnterErr error
 
-func tryOSActivityScopeEnter(activity OSActivity, state OSActivityScopeState) error {
+// TryOSActivityScopeEnter is like [OSActivityScopeEnter] but returns an error
+// instead of panicking if os_activity_scope_enter is unavailable at run time.
+func TryOSActivityScopeEnter(activity OSActivity, state OSActivityScopeState) error {
 	if _oSActivityScopeEnter == nil {
 		return symbolCallError("os_activity_scope_enter", "10.12", _oSActivityScopeEnterErr)
 	}
@@ -156,9 +276,12 @@ func tryOSActivityScopeEnter(activity OSActivity, state OSActivityScopeState) er
 
 // OSActivityScopeEnter switches the current activity, saving the existing execution context.
 //
+// It panics if os_activity_scope_enter is unavailable at run time;
+// use [TryOSActivityScopeEnter] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/os/os_activity_scope_enter
 func OSActivityScopeEnter(activity OSActivity, state OSActivityScopeState) {
-	if callErr := tryOSActivityScopeEnter(activity, state); callErr != nil {
+	if callErr := TryOSActivityScopeEnter(activity, state); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -166,7 +289,9 @@ func OSActivityScopeEnter(activity OSActivity, state OSActivityScopeState) {
 var _oSActivityScopeLeave func(state OSActivityScopeState)
 var _oSActivityScopeLeaveErr error
 
-func tryOSActivityScopeLeave(state OSActivityScopeState) error {
+// TryOSActivityScopeLeave is like [OSActivityScopeLeave] but returns an error
+// instead of panicking if os_activity_scope_leave is unavailable at run time.
+func TryOSActivityScopeLeave(state OSActivityScopeState) error {
 	if _oSActivityScopeLeave == nil {
 		return symbolCallError("os_activity_scope_leave", "10.12", _oSActivityScopeLeaveErr)
 	}
@@ -176,9 +301,12 @@ func tryOSActivityScopeLeave(state OSActivityScopeState) error {
 
 // OSActivityScopeLeave restores the current activity to a previously saved state.
 //
+// It panics if os_activity_scope_leave is unavailable at run time;
+// use [TryOSActivityScopeLeave] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/os/os_activity_scope_leave
 func OSActivityScopeLeave(state OSActivityScopeState) {
-	if callErr := tryOSActivityScopeLeave(state); callErr != nil {
+	if callErr := TryOSActivityScopeLeave(state); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -186,7 +314,9 @@ func OSActivityScopeLeave(state OSActivityScopeState) {
 var _oSLogCreate func(subsystem string, category string) kernel.Os_log_t
 var _oSLogCreateErr error
 
-func tryOSLogCreate(subsystem string, category string) (kernel.Os_log_t, error) {
+// TryOSLogCreate is like [OSLogCreate] but returns an error
+// instead of panicking if os_log_create is unavailable at run time.
+func TryOSLogCreate(subsystem string, category string) (kernel.Os_log_t, error) {
 	if _oSLogCreate == nil {
 		return *new(kernel.Os_log_t), symbolCallError("os_log_create", "10.12", _oSLogCreateErr)
 	}
@@ -195,9 +325,68 @@ func tryOSLogCreate(subsystem string, category string) (kernel.Os_log_t, error) 
 
 // OSLogCreate creates a custom log object.
 //
+// It panics if os_log_create is unavailable at run time;
+// use [TryOSLogCreate] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/os/os_log_create
 func OSLogCreate(subsystem string, category string) kernel.Os_log_t {
-	result, callErr := tryOSLogCreate(subsystem, category)
+	result, callErr := TryOSLogCreate(subsystem, category)
+	if callErr != nil {
+		panic(callErr)
+	}
+	return result
+}
+
+var _oSLogIsDebugEnabled func(log kernel.Os_log_t) bool
+var _oSLogIsDebugEnabledErr error
+
+// TryOSLogIsDebugEnabled is like [OSLogIsDebugEnabled] but returns an error
+// instead of panicking if os_log_is_debug_enabled is unavailable at run time.
+func TryOSLogIsDebugEnabled(log kernel.Os_log_t) (bool, error) {
+	if _oSLogIsDebugEnabled == nil {
+		return false, symbolCallError("os_log_is_debug_enabled", "10.11", _oSLogIsDebugEnabledErr)
+	}
+	return _oSLogIsDebugEnabled(log), nil
+}
+
+// OSLogIsDebugEnabled.
+//
+// It panics if os_log_is_debug_enabled is unavailable at run time;
+// use [TryOSLogIsDebugEnabled] to get an error instead.
+//
+// Deprecated: Deprecated since macOS 10.12. Use [os_log_debug_enabled](<https://developer.apple.com/documentation/os/os_log_debug_enabled>) instead.
+//
+// See: https://developer.apple.com/documentation/os/os_log_is_debug_enabled
+func OSLogIsDebugEnabled(log kernel.Os_log_t) bool {
+	result, callErr := TryOSLogIsDebugEnabled(log)
+	if callErr != nil {
+		panic(callErr)
+	}
+	return result
+}
+
+var _oSLogIsEnabled func(log kernel.Os_log_t) bool
+var _oSLogIsEnabledErr error
+
+// TryOSLogIsEnabled is like [OSLogIsEnabled] but returns an error
+// instead of panicking if os_log_is_enabled is unavailable at run time.
+func TryOSLogIsEnabled(log kernel.Os_log_t) (bool, error) {
+	if _oSLogIsEnabled == nil {
+		return false, symbolCallError("os_log_is_enabled", "10.11", _oSLogIsEnabledErr)
+	}
+	return _oSLogIsEnabled(log), nil
+}
+
+// OSLogIsEnabled.
+//
+// It panics if os_log_is_enabled is unavailable at run time;
+// use [TryOSLogIsEnabled] to get an error instead.
+//
+// Deprecated: Deprecated since macOS 10.12. This function always returns [true](<https://developer.apple.com/documentation/Swift/true>). Use [isEnabled(type:)](<https://developer.apple.com/documentation/os/OSLog/isEnabled(type:)>) instead.
+//
+// See: https://developer.apple.com/documentation/os/os_log_is_enabled
+func OSLogIsEnabled(log kernel.Os_log_t) bool {
+	result, callErr := TryOSLogIsEnabled(log)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -207,7 +396,9 @@ func OSLogCreate(subsystem string, category string) kernel.Os_log_t {
 var _oSLogTypeEnabled func(oslog kernel.Os_log_t, type_ OSLogType) bool
 var _oSLogTypeEnabledErr error
 
-func tryOSLogTypeEnabled(oslog kernel.Os_log_t, type_ OSLogType) (bool, error) {
+// TryOSLogTypeEnabled is like [OSLogTypeEnabled] but returns an error
+// instead of panicking if os_log_type_enabled is unavailable at run time.
+func TryOSLogTypeEnabled(oslog kernel.Os_log_t, type_ OSLogType) (bool, error) {
 	if _oSLogTypeEnabled == nil {
 		return false, symbolCallError("os_log_type_enabled", "10.12", _oSLogTypeEnabledErr)
 	}
@@ -216,9 +407,12 @@ func tryOSLogTypeEnabled(oslog kernel.Os_log_t, type_ OSLogType) (bool, error) {
 
 // OSLogTypeEnabled returns a Boolean value that indicates whether the log can write messages with the specified log type.
 //
+// It panics if os_log_type_enabled is unavailable at run time;
+// use [TryOSLogTypeEnabled] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/os/OSLog/isEnabled(type:)
 func OSLogTypeEnabled(oslog kernel.Os_log_t, type_ OSLogType) bool {
-	result, callErr := tryOSLogTypeEnabled(oslog, type_)
+	result, callErr := TryOSLogTypeEnabled(oslog, type_)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -228,7 +422,9 @@ func OSLogTypeEnabled(oslog kernel.Os_log_t, type_ OSLogType) bool {
 var _oSRelease func(object unsafe.Pointer)
 var _oSReleaseErr error
 
-func tryOSRelease(object unsafe.Pointer) error {
+// TryOSRelease is like [OSRelease] but returns an error
+// instead of panicking if os_release is unavailable at run time.
+func TryOSRelease(object unsafe.Pointer) error {
 	if _oSRelease == nil {
 		return symbolCallError("os_release", "10.10", _oSReleaseErr)
 	}
@@ -238,9 +434,12 @@ func tryOSRelease(object unsafe.Pointer) error {
 
 // OSRelease.
 //
+// It panics if os_release is unavailable at run time;
+// use [TryOSRelease] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/os/os_release-c.func
 func OSRelease(object unsafe.Pointer) {
-	if callErr := tryOSRelease(object); callErr != nil {
+	if callErr := TryOSRelease(object); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -248,7 +447,9 @@ func OSRelease(object unsafe.Pointer) {
 var _oSRetain func(object unsafe.Pointer) unsafe.Pointer
 var _oSRetainErr error
 
-func tryOSRetain(object unsafe.Pointer) (unsafe.Pointer, error) {
+// TryOSRetain is like [OSRetain] but returns an error
+// instead of panicking if os_retain is unavailable at run time.
+func TryOSRetain(object unsafe.Pointer) (unsafe.Pointer, error) {
 	if _oSRetain == nil {
 		return nil, symbolCallError("os_retain", "10.10", _oSRetainErr)
 	}
@@ -257,9 +458,12 @@ func tryOSRetain(object unsafe.Pointer) (unsafe.Pointer, error) {
 
 // OSRetain.
 //
+// It panics if os_retain is unavailable at run time;
+// use [TryOSRetain] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/os/os_retain-c.func
 func OSRetain(object unsafe.Pointer) unsafe.Pointer {
-	result, callErr := tryOSRetain(object)
+	result, callErr := TryOSRetain(object)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -269,7 +473,9 @@ func OSRetain(object unsafe.Pointer) unsafe.Pointer {
 var _oSSecurityConfigGet func() OSSecurityConfig
 var _oSSecurityConfigGetErr error
 
-func tryOSSecurityConfigGet() (OSSecurityConfig, error) {
+// TryOSSecurityConfigGet is like [OSSecurityConfigGet] but returns an error
+// instead of panicking if os_security_config_get is unavailable at run time.
+func TryOSSecurityConfigGet() (OSSecurityConfig, error) {
 	if _oSSecurityConfigGet == nil {
 		return *new(OSSecurityConfig), symbolCallError("os_security_config_get", "26.0", _oSSecurityConfigGetErr)
 	}
@@ -278,9 +484,12 @@ func tryOSSecurityConfigGet() (OSSecurityConfig, error) {
 
 // OSSecurityConfigGet.
 //
+// It panics if os_security_config_get is unavailable at run time;
+// use [TryOSSecurityConfigGet] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/os/os_security_config_get
 func OSSecurityConfigGet() OSSecurityConfig {
-	result, callErr := tryOSSecurityConfigGet()
+	result, callErr := TryOSSecurityConfigGet()
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -290,7 +499,9 @@ func OSSecurityConfigGet() OSSecurityConfig {
 var _oSSecurityConfigGetForProc func(pid int32, config *OSSecurityConfig) int32
 var _oSSecurityConfigGetForProcErr error
 
-func tryOSSecurityConfigGetForProc(pid int32, config *OSSecurityConfig) (int32, error) {
+// TryOSSecurityConfigGetForProc is like [OSSecurityConfigGetForProc] but returns an error
+// instead of panicking if os_security_config_get_for_proc is unavailable at run time.
+func TryOSSecurityConfigGetForProc(pid int32, config *OSSecurityConfig) (int32, error) {
 	if _oSSecurityConfigGetForProc == nil {
 		return 0, symbolCallError("os_security_config_get_for_proc", "26.0", _oSSecurityConfigGetForProcErr)
 	}
@@ -299,9 +510,12 @@ func tryOSSecurityConfigGetForProc(pid int32, config *OSSecurityConfig) (int32, 
 
 // OSSecurityConfigGetForProc.
 //
+// It panics if os_security_config_get_for_proc is unavailable at run time;
+// use [TryOSSecurityConfigGetForProc] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/os/os_security_config_get_for_proc
 func OSSecurityConfigGetForProc(pid int32, config *OSSecurityConfig) int32 {
-	result, callErr := tryOSSecurityConfigGetForProc(pid, config)
+	result, callErr := TryOSSecurityConfigGetForProc(pid, config)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -311,7 +525,9 @@ func OSSecurityConfigGetForProc(pid int32, config *OSSecurityConfig) int32 {
 var _oSSecurityConfigGetForTask func(task uint32, config *OSSecurityConfig) int32
 var _oSSecurityConfigGetForTaskErr error
 
-func tryOSSecurityConfigGetForTask(task uint32, config *OSSecurityConfig) (int32, error) {
+// TryOSSecurityConfigGetForTask is like [OSSecurityConfigGetForTask] but returns an error
+// instead of panicking if os_security_config_get_for_task is unavailable at run time.
+func TryOSSecurityConfigGetForTask(task uint32, config *OSSecurityConfig) (int32, error) {
 	if _oSSecurityConfigGetForTask == nil {
 		return 0, symbolCallError("os_security_config_get_for_task", "26.0", _oSSecurityConfigGetForTaskErr)
 	}
@@ -320,9 +536,12 @@ func tryOSSecurityConfigGetForTask(task uint32, config *OSSecurityConfig) (int32
 
 // OSSecurityConfigGetForTask.
 //
+// It panics if os_security_config_get_for_task is unavailable at run time;
+// use [TryOSSecurityConfigGetForTask] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/os/os_security_config_get_for_task
 func OSSecurityConfigGetForTask(task uint32, config *OSSecurityConfig) int32 {
-	result, callErr := tryOSSecurityConfigGetForTask(task, config)
+	result, callErr := TryOSSecurityConfigGetForTask(task, config)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -332,7 +551,9 @@ func OSSecurityConfigGetForTask(task uint32, config *OSSecurityConfig) int32 {
 var _oSSignpostEnabled func(log kernel.Os_log_t) bool
 var _oSSignpostEnabledErr error
 
-func tryOSSignpostEnabled(log kernel.Os_log_t) (bool, error) {
+// TryOSSignpostEnabled is like [OSSignpostEnabled] but returns an error
+// instead of panicking if os_signpost_enabled is unavailable at run time.
+func TryOSSignpostEnabled(log kernel.Os_log_t) (bool, error) {
 	if _oSSignpostEnabled == nil {
 		return false, symbolCallError("os_signpost_enabled", "10.14", _oSSignpostEnabledErr)
 	}
@@ -341,9 +562,12 @@ func tryOSSignpostEnabled(log kernel.Os_log_t) (bool, error) {
 
 // OSSignpostEnabled returns a Boolean value that indicates whether signposts are in an enabled state for the specified log.
 //
+// It panics if os_signpost_enabled is unavailable at run time;
+// use [TryOSSignpostEnabled] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/os/os_signpost_enabled
 func OSSignpostEnabled(log kernel.Os_log_t) bool {
-	result, callErr := tryOSSignpostEnabled(log)
+	result, callErr := TryOSSignpostEnabled(log)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -353,7 +577,9 @@ func OSSignpostEnabled(log kernel.Os_log_t) bool {
 var _oSSignpostIDGenerate func(log kernel.Os_log_t) OSSignpostID
 var _oSSignpostIDGenerateErr error
 
-func tryOSSignpostIDGenerate(log kernel.Os_log_t) (OSSignpostID, error) {
+// TryOSSignpostIDGenerate is like [OSSignpostIDGenerate] but returns an error
+// instead of panicking if os_signpost_id_generate is unavailable at run time.
+func TryOSSignpostIDGenerate(log kernel.Os_log_t) (OSSignpostID, error) {
 	if _oSSignpostIDGenerate == nil {
 		return *new(OSSignpostID), symbolCallError("os_signpost_id_generate", "10.14", _oSSignpostIDGenerateErr)
 	}
@@ -362,9 +588,12 @@ func tryOSSignpostIDGenerate(log kernel.Os_log_t) (OSSignpostID, error) {
 
 // OSSignpostIDGenerate creates a signpost identifier that’s unique among signposts logged to a specified log.
 //
+// It panics if os_signpost_id_generate is unavailable at run time;
+// use [TryOSSignpostIDGenerate] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/os/os_signpost_id_generate
 func OSSignpostIDGenerate(log kernel.Os_log_t) OSSignpostID {
-	result, callErr := tryOSSignpostIDGenerate(log)
+	result, callErr := TryOSSignpostIDGenerate(log)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -374,7 +603,9 @@ func OSSignpostIDGenerate(log kernel.Os_log_t) OSSignpostID {
 var _oSSignpostIDMakeWithPointer func(log kernel.Os_log_t, ptr unsafe.Pointer) OSSignpostID
 var _oSSignpostIDMakeWithPointerErr error
 
-func tryOSSignpostIDMakeWithPointer(log kernel.Os_log_t, ptr unsafe.Pointer) (OSSignpostID, error) {
+// TryOSSignpostIDMakeWithPointer is like [OSSignpostIDMakeWithPointer] but returns an error
+// instead of panicking if os_signpost_id_make_with_pointer is unavailable at run time.
+func TryOSSignpostIDMakeWithPointer(log kernel.Os_log_t, ptr unsafe.Pointer) (OSSignpostID, error) {
 	if _oSSignpostIDMakeWithPointer == nil {
 		return *new(OSSignpostID), symbolCallError("os_signpost_id_make_with_pointer", "10.14", _oSSignpostIDMakeWithPointerErr)
 	}
@@ -383,9 +614,12 @@ func tryOSSignpostIDMakeWithPointer(log kernel.Os_log_t, ptr unsafe.Pointer) (OS
 
 // OSSignpostIDMakeWithPointer creates a signpost identifier that’s unique among signposts logging to the specified log, using a pointer value to generate the unique value.
 //
+// It panics if os_signpost_id_make_with_pointer is unavailable at run time;
+// use [TryOSSignpostIDMakeWithPointer] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/os/os_signpost_id_make_with_pointer
 func OSSignpostIDMakeWithPointer(log kernel.Os_log_t, ptr unsafe.Pointer) OSSignpostID {
-	result, callErr := tryOSSignpostIDMakeWithPointer(log, ptr)
+	result, callErr := TryOSSignpostIDMakeWithPointer(log, ptr)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -395,7 +629,9 @@ func OSSignpostIDMakeWithPointer(log kernel.Os_log_t, ptr unsafe.Pointer) OSSign
 var _oSSyncWaitOnAddress func(addr unsafe.Pointer, value uint64, size uintptr, flags OSSyncWaitOnAddressFlags) int32
 var _oSSyncWaitOnAddressErr error
 
-func tryOSSyncWaitOnAddress(addr unsafe.Pointer, value uint64, size uintptr, flags OSSyncWaitOnAddressFlags) (int32, error) {
+// TryOSSyncWaitOnAddress is like [OSSyncWaitOnAddress] but returns an error
+// instead of panicking if os_sync_wait_on_address is unavailable at run time.
+func TryOSSyncWaitOnAddress(addr unsafe.Pointer, value uint64, size uintptr, flags OSSyncWaitOnAddressFlags) (int32, error) {
 	if _oSSyncWaitOnAddress == nil {
 		return 0, symbolCallError("os_sync_wait_on_address", "14.4", _oSSyncWaitOnAddressErr)
 	}
@@ -404,9 +640,12 @@ func tryOSSyncWaitOnAddress(addr unsafe.Pointer, value uint64, size uintptr, fla
 
 // OSSyncWaitOnAddress an atomic compare-and-wait operation, used to implement higher-level synchronization primitives.
 //
+// It panics if os_sync_wait_on_address is unavailable at run time;
+// use [TryOSSyncWaitOnAddress] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/os/os_sync_wait_on_address
 func OSSyncWaitOnAddress(addr unsafe.Pointer, value uint64, size uintptr, flags OSSyncWaitOnAddressFlags) int32 {
-	result, callErr := tryOSSyncWaitOnAddress(addr, value, size, flags)
+	result, callErr := TryOSSyncWaitOnAddress(addr, value, size, flags)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -416,7 +655,9 @@ func OSSyncWaitOnAddress(addr unsafe.Pointer, value uint64, size uintptr, flags 
 var _oSSyncWaitOnAddressWithDeadline func(addr unsafe.Pointer, value uint64, size uintptr, flags OSSyncWaitOnAddressFlags, clockid OSClockid, deadline uint64) int32
 var _oSSyncWaitOnAddressWithDeadlineErr error
 
-func tryOSSyncWaitOnAddressWithDeadline(addr unsafe.Pointer, value uint64, size uintptr, flags OSSyncWaitOnAddressFlags, clockid OSClockid, deadline uint64) (int32, error) {
+// TryOSSyncWaitOnAddressWithDeadline is like [OSSyncWaitOnAddressWithDeadline] but returns an error
+// instead of panicking if os_sync_wait_on_address_with_deadline is unavailable at run time.
+func TryOSSyncWaitOnAddressWithDeadline(addr unsafe.Pointer, value uint64, size uintptr, flags OSSyncWaitOnAddressFlags, clockid OSClockid, deadline uint64) (int32, error) {
 	if _oSSyncWaitOnAddressWithDeadline == nil {
 		return 0, symbolCallError("os_sync_wait_on_address_with_deadline", "14.4", _oSSyncWaitOnAddressWithDeadlineErr)
 	}
@@ -425,9 +666,12 @@ func tryOSSyncWaitOnAddressWithDeadline(addr unsafe.Pointer, value uint64, size 
 
 // OSSyncWaitOnAddressWithDeadline an atomic compare-and-wait operation with a deadline, used to implement higher-level synchronization primitives.
 //
+// It panics if os_sync_wait_on_address_with_deadline is unavailable at run time;
+// use [TryOSSyncWaitOnAddressWithDeadline] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/os/os_sync_wait_on_address_with_deadline
 func OSSyncWaitOnAddressWithDeadline(addr unsafe.Pointer, value uint64, size uintptr, flags OSSyncWaitOnAddressFlags, clockid OSClockid, deadline uint64) int32 {
-	result, callErr := tryOSSyncWaitOnAddressWithDeadline(addr, value, size, flags, clockid, deadline)
+	result, callErr := TryOSSyncWaitOnAddressWithDeadline(addr, value, size, flags, clockid, deadline)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -437,7 +681,9 @@ func OSSyncWaitOnAddressWithDeadline(addr unsafe.Pointer, value uint64, size uin
 var _oSSyncWaitOnAddressWithTimeout func(addr unsafe.Pointer, value uint64, size uintptr, flags OSSyncWaitOnAddressFlags, clockid OSClockid, timeout_ns uint64) int32
 var _oSSyncWaitOnAddressWithTimeoutErr error
 
-func tryOSSyncWaitOnAddressWithTimeout(addr unsafe.Pointer, value uint64, size uintptr, flags OSSyncWaitOnAddressFlags, clockid OSClockid, timeout_ns uint64) (int32, error) {
+// TryOSSyncWaitOnAddressWithTimeout is like [OSSyncWaitOnAddressWithTimeout] but returns an error
+// instead of panicking if os_sync_wait_on_address_with_timeout is unavailable at run time.
+func TryOSSyncWaitOnAddressWithTimeout(addr unsafe.Pointer, value uint64, size uintptr, flags OSSyncWaitOnAddressFlags, clockid OSClockid, timeout_ns uint64) (int32, error) {
 	if _oSSyncWaitOnAddressWithTimeout == nil {
 		return 0, symbolCallError("os_sync_wait_on_address_with_timeout", "14.4", _oSSyncWaitOnAddressWithTimeoutErr)
 	}
@@ -446,9 +692,12 @@ func tryOSSyncWaitOnAddressWithTimeout(addr unsafe.Pointer, value uint64, size u
 
 // OSSyncWaitOnAddressWithTimeout an atomic compare-and-wait operation with a timeout, used to implement higher-level synchronization primitives.
 //
+// It panics if os_sync_wait_on_address_with_timeout is unavailable at run time;
+// use [TryOSSyncWaitOnAddressWithTimeout] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/os/os_sync_wait_on_address_with_timeout
 func OSSyncWaitOnAddressWithTimeout(addr unsafe.Pointer, value uint64, size uintptr, flags OSSyncWaitOnAddressFlags, clockid OSClockid, timeout_ns uint64) int32 {
-	result, callErr := tryOSSyncWaitOnAddressWithTimeout(addr, value, size, flags, clockid, timeout_ns)
+	result, callErr := TryOSSyncWaitOnAddressWithTimeout(addr, value, size, flags, clockid, timeout_ns)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -458,7 +707,9 @@ func OSSyncWaitOnAddressWithTimeout(addr unsafe.Pointer, value uint64, size uint
 var _oSSyncWakeByAddressAll func(addr unsafe.Pointer, size uintptr, flags OSSyncWakeByAddressFlags) int32
 var _oSSyncWakeByAddressAllErr error
 
-func tryOSSyncWakeByAddressAll(addr unsafe.Pointer, size uintptr, flags OSSyncWakeByAddressFlags) (int32, error) {
+// TryOSSyncWakeByAddressAll is like [OSSyncWakeByAddressAll] but returns an error
+// instead of panicking if os_sync_wake_by_address_all is unavailable at run time.
+func TryOSSyncWakeByAddressAll(addr unsafe.Pointer, size uintptr, flags OSSyncWakeByAddressFlags) (int32, error) {
 	if _oSSyncWakeByAddressAll == nil {
 		return 0, symbolCallError("os_sync_wake_by_address_all", "14.4", _oSSyncWakeByAddressAllErr)
 	}
@@ -467,9 +718,12 @@ func tryOSSyncWakeByAddressAll(addr unsafe.Pointer, size uintptr, flags OSSyncWa
 
 // OSSyncWakeByAddressAll an atomic operation that wakes all threads blocked on a futex wait, used to implement higher-level synchronization primitives.
 //
+// It panics if os_sync_wake_by_address_all is unavailable at run time;
+// use [TryOSSyncWakeByAddressAll] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/os/os_sync_wake_by_address_all
 func OSSyncWakeByAddressAll(addr unsafe.Pointer, size uintptr, flags OSSyncWakeByAddressFlags) int32 {
-	result, callErr := tryOSSyncWakeByAddressAll(addr, size, flags)
+	result, callErr := TryOSSyncWakeByAddressAll(addr, size, flags)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -479,7 +733,9 @@ func OSSyncWakeByAddressAll(addr unsafe.Pointer, size uintptr, flags OSSyncWakeB
 var _oSSyncWakeByAddressAny func(addr unsafe.Pointer, size uintptr, flags OSSyncWakeByAddressFlags) int32
 var _oSSyncWakeByAddressAnyErr error
 
-func tryOSSyncWakeByAddressAny(addr unsafe.Pointer, size uintptr, flags OSSyncWakeByAddressFlags) (int32, error) {
+// TryOSSyncWakeByAddressAny is like [OSSyncWakeByAddressAny] but returns an error
+// instead of panicking if os_sync_wake_by_address_any is unavailable at run time.
+func TryOSSyncWakeByAddressAny(addr unsafe.Pointer, size uintptr, flags OSSyncWakeByAddressFlags) (int32, error) {
 	if _oSSyncWakeByAddressAny == nil {
 		return 0, symbolCallError("os_sync_wake_by_address_any", "14.4", _oSSyncWakeByAddressAnyErr)
 	}
@@ -488,9 +744,68 @@ func tryOSSyncWakeByAddressAny(addr unsafe.Pointer, size uintptr, flags OSSyncWa
 
 // OSSyncWakeByAddressAny an atomic operation that wakes one thread blocked on a futex wait, used to implement higher-level synchronization primitives.
 //
+// It panics if os_sync_wake_by_address_any is unavailable at run time;
+// use [TryOSSyncWakeByAddressAny] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/os/os_sync_wake_by_address_any
 func OSSyncWakeByAddressAny(addr unsafe.Pointer, size uintptr, flags OSSyncWakeByAddressFlags) int32 {
-	result, callErr := tryOSSyncWakeByAddressAny(addr, size, flags)
+	result, callErr := TryOSSyncWakeByAddressAny(addr, size, flags)
+	if callErr != nil {
+		panic(callErr)
+	}
+	return result
+}
+
+var _oSTraceDebugEnabled func() bool
+var _oSTraceDebugEnabledErr error
+
+// TryOSTraceDebugEnabled is like [OSTraceDebugEnabled] but returns an error
+// instead of panicking if os_trace_debug_enabled is unavailable at run time.
+func TryOSTraceDebugEnabled() (bool, error) {
+	if _oSTraceDebugEnabled == nil {
+		return false, symbolCallError("os_trace_debug_enabled", "10.10", _oSTraceDebugEnabledErr)
+	}
+	return _oSTraceDebugEnabled(), nil
+}
+
+// OSTraceDebugEnabled returns whether debug level trace information is enabled.
+//
+// It panics if os_trace_debug_enabled is unavailable at run time;
+// use [TryOSTraceDebugEnabled] to get an error instead.
+//
+// Deprecated: Deprecated since macOS 10.13. Use [os_log_debug_enabled](<https://developer.apple.com/documentation/os/os_log_debug_enabled>) instead.
+//
+// See: https://developer.apple.com/documentation/os/os_trace_debug_enabled()
+func OSTraceDebugEnabled() bool {
+	result, callErr := TryOSTraceDebugEnabled()
+	if callErr != nil {
+		panic(callErr)
+	}
+	return result
+}
+
+var _oSTraceInfoEnabled func() bool
+var _oSTraceInfoEnabledErr error
+
+// TryOSTraceInfoEnabled is like [OSTraceInfoEnabled] but returns an error
+// instead of panicking if os_trace_info_enabled is unavailable at run time.
+func TryOSTraceInfoEnabled() (bool, error) {
+	if _oSTraceInfoEnabled == nil {
+		return false, symbolCallError("os_trace_info_enabled", "10.12", _oSTraceInfoEnabledErr)
+	}
+	return _oSTraceInfoEnabled(), nil
+}
+
+// OSTraceInfoEnabled returns whether info level trace information is enabled.
+//
+// It panics if os_trace_info_enabled is unavailable at run time;
+// use [TryOSTraceInfoEnabled] to get an error instead.
+//
+// Deprecated: Deprecated since macOS 10.13. Use [os_log_info_enabled](<https://developer.apple.com/documentation/os/os_log_info_enabled>) instead.
+//
+// See: https://developer.apple.com/documentation/os/os_trace_info_enabled()
+func OSTraceInfoEnabled() bool {
+	result, callErr := TryOSTraceInfoEnabled()
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -500,7 +815,9 @@ func OSSyncWakeByAddressAny(addr unsafe.Pointer, size uintptr, flags OSSyncWakeB
 var _oSUnfairLockAssertNotOwner func(lock *[4]byte)
 var _oSUnfairLockAssertNotOwnerErr error
 
-func tryOSUnfairLockAssertNotOwner(lock *[4]byte) error {
+// TryOSUnfairLockAssertNotOwner is like [OSUnfairLockAssertNotOwner] but returns an error
+// instead of panicking if os_unfair_lock_assert_not_owner is unavailable at run time.
+func TryOSUnfairLockAssertNotOwner(lock *[4]byte) error {
 	if _oSUnfairLockAssertNotOwner == nil {
 		return symbolCallError("os_unfair_lock_assert_not_owner", "10.12", _oSUnfairLockAssertNotOwnerErr)
 	}
@@ -510,9 +827,12 @@ func tryOSUnfairLockAssertNotOwner(lock *[4]byte) error {
 
 // OSUnfairLockAssertNotOwner triggers an assertion if the calling thread owns the specified unfair lock.
 //
+// It panics if os_unfair_lock_assert_not_owner is unavailable at run time;
+// use [TryOSUnfairLockAssertNotOwner] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/os/os_unfair_lock_assert_not_owner
 func OSUnfairLockAssertNotOwner(lock *[4]byte) {
-	if callErr := tryOSUnfairLockAssertNotOwner(lock); callErr != nil {
+	if callErr := TryOSUnfairLockAssertNotOwner(lock); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -520,7 +840,9 @@ func OSUnfairLockAssertNotOwner(lock *[4]byte) {
 var _oSUnfairLockAssertOwner func(lock *[4]byte)
 var _oSUnfairLockAssertOwnerErr error
 
-func tryOSUnfairLockAssertOwner(lock *[4]byte) error {
+// TryOSUnfairLockAssertOwner is like [OSUnfairLockAssertOwner] but returns an error
+// instead of panicking if os_unfair_lock_assert_owner is unavailable at run time.
+func TryOSUnfairLockAssertOwner(lock *[4]byte) error {
 	if _oSUnfairLockAssertOwner == nil {
 		return symbolCallError("os_unfair_lock_assert_owner", "10.12", _oSUnfairLockAssertOwnerErr)
 	}
@@ -530,9 +852,12 @@ func tryOSUnfairLockAssertOwner(lock *[4]byte) error {
 
 // OSUnfairLockAssertOwner triggers an assertion if the calling thread doesn’t own the specified unfair lock.
 //
+// It panics if os_unfair_lock_assert_owner is unavailable at run time;
+// use [TryOSUnfairLockAssertOwner] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/os/os_unfair_lock_assert_owner
 func OSUnfairLockAssertOwner(lock *[4]byte) {
-	if callErr := tryOSUnfairLockAssertOwner(lock); callErr != nil {
+	if callErr := TryOSUnfairLockAssertOwner(lock); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -540,7 +865,9 @@ func OSUnfairLockAssertOwner(lock *[4]byte) {
 var _oSUnfairLockLock func(lock unsafe.Pointer)
 var _oSUnfairLockLockErr error
 
-func tryOSUnfairLockLock(lock unsafe.Pointer) error {
+// TryOSUnfairLockLock is like [OSUnfairLockLock] but returns an error
+// instead of panicking if os_unfair_lock_lock is unavailable at run time.
+func TryOSUnfairLockLock(lock unsafe.Pointer) error {
 	if _oSUnfairLockLock == nil {
 		return symbolCallError("os_unfair_lock_lock", "10.12", _oSUnfairLockLockErr)
 	}
@@ -550,9 +877,12 @@ func tryOSUnfairLockLock(lock unsafe.Pointer) error {
 
 // OSUnfairLockLock a low-level lock that allows waiters to block efficiently on contention.
 //
+// It panics if os_unfair_lock_lock is unavailable at run time;
+// use [TryOSUnfairLockLock] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/os/os_unfair_lock_lock
 func OSUnfairLockLock(lock unsafe.Pointer) {
-	if callErr := tryOSUnfairLockLock(lock); callErr != nil {
+	if callErr := TryOSUnfairLockLock(lock); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -560,7 +890,9 @@ func OSUnfairLockLock(lock unsafe.Pointer) {
 var _oSUnfairLockLockWithFlags func(lock unsafe.Pointer, flags OSUnfairLockFlags)
 var _oSUnfairLockLockWithFlagsErr error
 
-func tryOSUnfairLockLockWithFlags(lock unsafe.Pointer, flags OSUnfairLockFlags) error {
+// TryOSUnfairLockLockWithFlags is like [OSUnfairLockLockWithFlags] but returns an error
+// instead of panicking if os_unfair_lock_lock_with_flags is unavailable at run time.
+func TryOSUnfairLockLockWithFlags(lock unsafe.Pointer, flags OSUnfairLockFlags) error {
 	if _oSUnfairLockLockWithFlags == nil {
 		return symbolCallError("os_unfair_lock_lock_with_flags", "15.0", _oSUnfairLockLockWithFlagsErr)
 	}
@@ -570,9 +902,12 @@ func tryOSUnfairLockLockWithFlags(lock unsafe.Pointer, flags OSUnfairLockFlags) 
 
 // OSUnfairLockLockWithFlags.
 //
+// It panics if os_unfair_lock_lock_with_flags is unavailable at run time;
+// use [TryOSUnfairLockLockWithFlags] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/os/os_unfair_lock_lock_with_flags
 func OSUnfairLockLockWithFlags(lock unsafe.Pointer, flags OSUnfairLockFlags) {
-	if callErr := tryOSUnfairLockLockWithFlags(lock, flags); callErr != nil {
+	if callErr := TryOSUnfairLockLockWithFlags(lock, flags); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -580,7 +915,9 @@ func OSUnfairLockLockWithFlags(lock unsafe.Pointer, flags OSUnfairLockFlags) {
 var _oSUnfairLockTrylock func(lock unsafe.Pointer) bool
 var _oSUnfairLockTrylockErr error
 
-func tryOSUnfairLockTrylock(lock unsafe.Pointer) (bool, error) {
+// TryOSUnfairLockTrylock is like [OSUnfairLockTrylock] but returns an error
+// instead of panicking if os_unfair_lock_trylock is unavailable at run time.
+func TryOSUnfairLockTrylock(lock unsafe.Pointer) (bool, error) {
 	if _oSUnfairLockTrylock == nil {
 		return false, symbolCallError("os_unfair_lock_trylock", "10.12", _oSUnfairLockTrylockErr)
 	}
@@ -589,9 +926,12 @@ func tryOSUnfairLockTrylock(lock unsafe.Pointer) (bool, error) {
 
 // OSUnfairLockTrylock locks an unfair lock if it is not already locked.
 //
+// It panics if os_unfair_lock_trylock is unavailable at run time;
+// use [TryOSUnfairLockTrylock] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/os/os_unfair_lock_trylock
 func OSUnfairLockTrylock(lock unsafe.Pointer) bool {
-	result, callErr := tryOSUnfairLockTrylock(lock)
+	result, callErr := TryOSUnfairLockTrylock(lock)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -601,7 +941,9 @@ func OSUnfairLockTrylock(lock unsafe.Pointer) bool {
 var _oSUnfairLockUnlock func(lock unsafe.Pointer)
 var _oSUnfairLockUnlockErr error
 
-func tryOSUnfairLockUnlock(lock unsafe.Pointer) error {
+// TryOSUnfairLockUnlock is like [OSUnfairLockUnlock] but returns an error
+// instead of panicking if os_unfair_lock_unlock is unavailable at run time.
+func TryOSUnfairLockUnlock(lock unsafe.Pointer) error {
 	if _oSUnfairLockUnlock == nil {
 		return symbolCallError("os_unfair_lock_unlock", "10.12", _oSUnfairLockUnlockErr)
 	}
@@ -611,9 +953,12 @@ func tryOSUnfairLockUnlock(lock unsafe.Pointer) error {
 
 // OSUnfairLockUnlock unlocks an unfair lock.
 //
+// It panics if os_unfair_lock_unlock is unavailable at run time;
+// use [TryOSUnfairLockUnlock] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/os/os_unfair_lock_unlock
 func OSUnfairLockUnlock(lock unsafe.Pointer) {
-	if callErr := tryOSUnfairLockUnlock(lock); callErr != nil {
+	if callErr := TryOSUnfairLockUnlock(lock); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -621,7 +966,9 @@ func OSUnfairLockUnlock(lock unsafe.Pointer) {
 var _oSWorkgroupCancel func(wg OSWorkgroup)
 var _oSWorkgroupCancelErr error
 
-func tryOSWorkgroupCancel(wg OSWorkgroup) error {
+// TryOSWorkgroupCancel is like [OSWorkgroupCancel] but returns an error
+// instead of panicking if os_workgroup_cancel is unavailable at run time.
+func TryOSWorkgroupCancel(wg OSWorkgroup) error {
 	if _oSWorkgroupCancel == nil {
 		return symbolCallError("os_workgroup_cancel", "11.0", _oSWorkgroupCancelErr)
 	}
@@ -631,9 +978,12 @@ func tryOSWorkgroupCancel(wg OSWorkgroup) error {
 
 // OSWorkgroupCancel cancels and invalidates the specified workgroup.
 //
+// It panics if os_workgroup_cancel is unavailable at run time;
+// use [TryOSWorkgroupCancel] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/os/os_workgroup_cancel
 func OSWorkgroupCancel(wg OSWorkgroup) {
-	if callErr := tryOSWorkgroupCancel(wg); callErr != nil {
+	if callErr := TryOSWorkgroupCancel(wg); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -641,7 +991,9 @@ func OSWorkgroupCancel(wg OSWorkgroup) {
 var _oSWorkgroupCopyPort func(wg OSWorkgroup, mach_port_out *uint32) int32
 var _oSWorkgroupCopyPortErr error
 
-func tryOSWorkgroupCopyPort(wg OSWorkgroup, mach_port_out *uint32) (int32, error) {
+// TryOSWorkgroupCopyPort is like [OSWorkgroupCopyPort] but returns an error
+// instead of panicking if os_workgroup_copy_port is unavailable at run time.
+func TryOSWorkgroupCopyPort(wg OSWorkgroup, mach_port_out *uint32) (int32, error) {
 	if _oSWorkgroupCopyPort == nil {
 		return 0, symbolCallError("os_workgroup_copy_port", "11.0", _oSWorkgroupCopyPortErr)
 	}
@@ -650,9 +1002,12 @@ func tryOSWorkgroupCopyPort(wg OSWorkgroup, mach_port_out *uint32) (int32, error
 
 // OSWorkgroupCopyPort returns the Mach port associated with the workgroup.
 //
+// It panics if os_workgroup_copy_port is unavailable at run time;
+// use [TryOSWorkgroupCopyPort] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/os/os_workgroup_copy_port
 func OSWorkgroupCopyPort(wg OSWorkgroup, mach_port_out *uint32) int32 {
-	result, callErr := tryOSWorkgroupCopyPort(wg, mach_port_out)
+	result, callErr := TryOSWorkgroupCopyPort(wg, mach_port_out)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -662,7 +1017,9 @@ func OSWorkgroupCopyPort(wg OSWorkgroup, mach_port_out *uint32) int32 {
 var _oSWorkgroupCreateWithPort func(name string, mach_port uint32) OSWorkgroup
 var _oSWorkgroupCreateWithPortErr error
 
-func tryOSWorkgroupCreateWithPort(name string, mach_port uint32) (OSWorkgroup, error) {
+// TryOSWorkgroupCreateWithPort is like [OSWorkgroupCreateWithPort] but returns an error
+// instead of panicking if os_workgroup_create_with_port is unavailable at run time.
+func TryOSWorkgroupCreateWithPort(name string, mach_port uint32) (OSWorkgroup, error) {
 	if _oSWorkgroupCreateWithPort == nil {
 		return *new(OSWorkgroup), symbolCallError("os_workgroup_create_with_port", "11.0", _oSWorkgroupCreateWithPortErr)
 	}
@@ -671,9 +1028,12 @@ func tryOSWorkgroupCreateWithPort(name string, mach_port uint32) (OSWorkgroup, e
 
 // OSWorkgroupCreateWithPort creates a new workgroup that is bound to the workgroup with the specified Mach port.
 //
+// It panics if os_workgroup_create_with_port is unavailable at run time;
+// use [TryOSWorkgroupCreateWithPort] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/os/os_workgroup_create_with_port
 func OSWorkgroupCreateWithPort(name string, mach_port uint32) OSWorkgroup {
-	result, callErr := tryOSWorkgroupCreateWithPort(name, mach_port)
+	result, callErr := TryOSWorkgroupCreateWithPort(name, mach_port)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -683,7 +1043,9 @@ func OSWorkgroupCreateWithPort(name string, mach_port uint32) OSWorkgroup {
 var _oSWorkgroupCreateWithWorkgroup func(name string, wg OSWorkgroup) OSWorkgroup
 var _oSWorkgroupCreateWithWorkgroupErr error
 
-func tryOSWorkgroupCreateWithWorkgroup(name string, wg OSWorkgroup) (OSWorkgroup, error) {
+// TryOSWorkgroupCreateWithWorkgroup is like [OSWorkgroupCreateWithWorkgroup] but returns an error
+// instead of panicking if os_workgroup_create_with_workgroup is unavailable at run time.
+func TryOSWorkgroupCreateWithWorkgroup(name string, wg OSWorkgroup) (OSWorkgroup, error) {
 	if _oSWorkgroupCreateWithWorkgroup == nil {
 		return *new(OSWorkgroup), symbolCallError("os_workgroup_create_with_workgroup", "11.0", _oSWorkgroupCreateWithWorkgroupErr)
 	}
@@ -692,9 +1054,12 @@ func tryOSWorkgroupCreateWithWorkgroup(name string, wg OSWorkgroup) (OSWorkgroup
 
 // OSWorkgroupCreateWithWorkgroup create a new workgroup that is bound to the specified workgroup.
 //
+// It panics if os_workgroup_create_with_workgroup is unavailable at run time;
+// use [TryOSWorkgroupCreateWithWorkgroup] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/os/os_workgroup_create_with_workgroup
 func OSWorkgroupCreateWithWorkgroup(name string, wg OSWorkgroup) OSWorkgroup {
-	result, callErr := tryOSWorkgroupCreateWithWorkgroup(name, wg)
+	result, callErr := TryOSWorkgroupCreateWithWorkgroup(name, wg)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -704,7 +1069,9 @@ func OSWorkgroupCreateWithWorkgroup(name string, wg OSWorkgroup) OSWorkgroup {
 var _oSWorkgroupGetWorkingArena func(wg OSWorkgroup, index_out *OSWorkgroupIndex) unsafe.Pointer
 var _oSWorkgroupGetWorkingArenaErr error
 
-func tryOSWorkgroupGetWorkingArena(wg OSWorkgroup, index_out *OSWorkgroupIndex) (unsafe.Pointer, error) {
+// TryOSWorkgroupGetWorkingArena is like [OSWorkgroupGetWorkingArena] but returns an error
+// instead of panicking if os_workgroup_get_working_arena is unavailable at run time.
+func TryOSWorkgroupGetWorkingArena(wg OSWorkgroup, index_out *OSWorkgroupIndex) (unsafe.Pointer, error) {
 	if _oSWorkgroupGetWorkingArena == nil {
 		return nil, symbolCallError("os_workgroup_get_working_arena", "11.0", _oSWorkgroupGetWorkingArenaErr)
 	}
@@ -713,9 +1080,12 @@ func tryOSWorkgroupGetWorkingArena(wg OSWorkgroup, index_out *OSWorkgroupIndex) 
 
 // OSWorkgroupGetWorkingArena retrieves the workgroup’s shared data, and the thread-specific index into that data.
 //
+// It panics if os_workgroup_get_working_arena is unavailable at run time;
+// use [TryOSWorkgroupGetWorkingArena] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/os/os_workgroup_get_working_arena
 func OSWorkgroupGetWorkingArena(wg OSWorkgroup, index_out *OSWorkgroupIndex) unsafe.Pointer {
-	result, callErr := tryOSWorkgroupGetWorkingArena(wg, index_out)
+	result, callErr := TryOSWorkgroupGetWorkingArena(wg, index_out)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -725,7 +1095,9 @@ func OSWorkgroupGetWorkingArena(wg OSWorkgroup, index_out *OSWorkgroupIndex) uns
 var _oSWorkgroupIntervalFinish func(wg OSWorkgroupInterval, data OSWorkgroupIntervalData) int32
 var _oSWorkgroupIntervalFinishErr error
 
-func tryOSWorkgroupIntervalFinish(wg OSWorkgroupInterval, data OSWorkgroupIntervalData) (int32, error) {
+// TryOSWorkgroupIntervalFinish is like [OSWorkgroupIntervalFinish] but returns an error
+// instead of panicking if os_workgroup_interval_finish is unavailable at run time.
+func TryOSWorkgroupIntervalFinish(wg OSWorkgroupInterval, data OSWorkgroupIntervalData) (int32, error) {
 	if _oSWorkgroupIntervalFinish == nil {
 		return 0, symbolCallError("os_workgroup_interval_finish", "11.0", _oSWorkgroupIntervalFinishErr)
 	}
@@ -734,9 +1106,12 @@ func tryOSWorkgroupIntervalFinish(wg OSWorkgroupInterval, data OSWorkgroupInterv
 
 // OSWorkgroupIntervalFinish stops the current interval-based execution of the workgroup’s threads.
 //
+// It panics if os_workgroup_interval_finish is unavailable at run time;
+// use [TryOSWorkgroupIntervalFinish] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/os/os_workgroup_interval_finish
 func OSWorkgroupIntervalFinish(wg OSWorkgroupInterval, data OSWorkgroupIntervalData) int32 {
-	result, callErr := tryOSWorkgroupIntervalFinish(wg, data)
+	result, callErr := TryOSWorkgroupIntervalFinish(wg, data)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -746,7 +1121,9 @@ func OSWorkgroupIntervalFinish(wg OSWorkgroupInterval, data OSWorkgroupIntervalD
 var _oSWorkgroupIntervalStart func(wg OSWorkgroupInterval, start uint64, deadline uint64, data OSWorkgroupIntervalData) int32
 var _oSWorkgroupIntervalStartErr error
 
-func tryOSWorkgroupIntervalStart(wg OSWorkgroupInterval, start uint64, deadline uint64, data OSWorkgroupIntervalData) (int32, error) {
+// TryOSWorkgroupIntervalStart is like [OSWorkgroupIntervalStart] but returns an error
+// instead of panicking if os_workgroup_interval_start is unavailable at run time.
+func TryOSWorkgroupIntervalStart(wg OSWorkgroupInterval, start uint64, deadline uint64, data OSWorkgroupIntervalData) (int32, error) {
 	if _oSWorkgroupIntervalStart == nil {
 		return 0, symbolCallError("os_workgroup_interval_start", "11.0", _oSWorkgroupIntervalStartErr)
 	}
@@ -755,9 +1132,12 @@ func tryOSWorkgroupIntervalStart(wg OSWorkgroupInterval, start uint64, deadline 
 
 // OSWorkgroupIntervalStart starts the regular execution of the workgroup’s threads at the specified time.
 //
+// It panics if os_workgroup_interval_start is unavailable at run time;
+// use [TryOSWorkgroupIntervalStart] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/os/os_workgroup_interval_start
 func OSWorkgroupIntervalStart(wg OSWorkgroupInterval, start uint64, deadline uint64, data OSWorkgroupIntervalData) int32 {
-	result, callErr := tryOSWorkgroupIntervalStart(wg, start, deadline, data)
+	result, callErr := TryOSWorkgroupIntervalStart(wg, start, deadline, data)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -767,7 +1147,9 @@ func OSWorkgroupIntervalStart(wg OSWorkgroupInterval, start uint64, deadline uin
 var _oSWorkgroupIntervalUpdate func(wg OSWorkgroupInterval, deadline uint64, data OSWorkgroupIntervalData) int32
 var _oSWorkgroupIntervalUpdateErr error
 
-func tryOSWorkgroupIntervalUpdate(wg OSWorkgroupInterval, deadline uint64, data OSWorkgroupIntervalData) (int32, error) {
+// TryOSWorkgroupIntervalUpdate is like [OSWorkgroupIntervalUpdate] but returns an error
+// instead of panicking if os_workgroup_interval_update is unavailable at run time.
+func TryOSWorkgroupIntervalUpdate(wg OSWorkgroupInterval, deadline uint64, data OSWorkgroupIntervalData) (int32, error) {
 	if _oSWorkgroupIntervalUpdate == nil {
 		return 0, symbolCallError("os_workgroup_interval_update", "11.0", _oSWorkgroupIntervalUpdateErr)
 	}
@@ -776,9 +1158,12 @@ func tryOSWorkgroupIntervalUpdate(wg OSWorkgroupInterval, deadline uint64, data 
 
 // OSWorkgroupIntervalUpdate schedules a new deadline for workgroup threads that run at regular intervals.
 //
+// It panics if os_workgroup_interval_update is unavailable at run time;
+// use [TryOSWorkgroupIntervalUpdate] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/os/os_workgroup_interval_update
 func OSWorkgroupIntervalUpdate(wg OSWorkgroupInterval, deadline uint64, data OSWorkgroupIntervalData) int32 {
-	result, callErr := tryOSWorkgroupIntervalUpdate(wg, deadline, data)
+	result, callErr := TryOSWorkgroupIntervalUpdate(wg, deadline, data)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -788,7 +1173,9 @@ func OSWorkgroupIntervalUpdate(wg OSWorkgroupInterval, deadline uint64, data OSW
 var _oSWorkgroupJoin func(wg OSWorkgroup, token_out OSWorkgroupJoinToken) int32
 var _oSWorkgroupJoinErr error
 
-func tryOSWorkgroupJoin(wg OSWorkgroup, token_out OSWorkgroupJoinToken) (int32, error) {
+// TryOSWorkgroupJoin is like [OSWorkgroupJoin] but returns an error
+// instead of panicking if os_workgroup_join is unavailable at run time.
+func TryOSWorkgroupJoin(wg OSWorkgroup, token_out OSWorkgroupJoinToken) (int32, error) {
 	if _oSWorkgroupJoin == nil {
 		return 0, symbolCallError("os_workgroup_join", "11.0", _oSWorkgroupJoinErr)
 	}
@@ -797,9 +1184,12 @@ func tryOSWorkgroupJoin(wg OSWorkgroup, token_out OSWorkgroupJoinToken) (int32, 
 
 // OSWorkgroupJoin adds the current thread to the specified workgroup.
 //
+// It panics if os_workgroup_join is unavailable at run time;
+// use [TryOSWorkgroupJoin] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/os/os_workgroup_join
 func OSWorkgroupJoin(wg OSWorkgroup, token_out OSWorkgroupJoinToken) int32 {
-	result, callErr := tryOSWorkgroupJoin(wg, token_out)
+	result, callErr := TryOSWorkgroupJoin(wg, token_out)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -809,7 +1199,9 @@ func OSWorkgroupJoin(wg OSWorkgroup, token_out OSWorkgroupJoinToken) int32 {
 var _oSWorkgroupLeave func(wg OSWorkgroup, token OSWorkgroupJoinToken)
 var _oSWorkgroupLeaveErr error
 
-func tryOSWorkgroupLeave(wg OSWorkgroup, token OSWorkgroupJoinToken) error {
+// TryOSWorkgroupLeave is like [OSWorkgroupLeave] but returns an error
+// instead of panicking if os_workgroup_leave is unavailable at run time.
+func TryOSWorkgroupLeave(wg OSWorkgroup, token OSWorkgroupJoinToken) error {
 	if _oSWorkgroupLeave == nil {
 		return symbolCallError("os_workgroup_leave", "11.0", _oSWorkgroupLeaveErr)
 	}
@@ -819,9 +1211,12 @@ func tryOSWorkgroupLeave(wg OSWorkgroup, token OSWorkgroupJoinToken) error {
 
 // OSWorkgroupLeave removes the current thread from the workgroup it previously joined.
 //
+// It panics if os_workgroup_leave is unavailable at run time;
+// use [TryOSWorkgroupLeave] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/os/os_workgroup_leave
 func OSWorkgroupLeave(wg OSWorkgroup, token OSWorkgroupJoinToken) {
-	if callErr := tryOSWorkgroupLeave(wg, token); callErr != nil {
+	if callErr := TryOSWorkgroupLeave(wg, token); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -829,7 +1224,9 @@ func OSWorkgroupLeave(wg OSWorkgroup, token OSWorkgroupJoinToken) {
 var _oSWorkgroupMaxParallelThreads func(wg OSWorkgroup, attr OSWorkgroupMptAttr) int32
 var _oSWorkgroupMaxParallelThreadsErr error
 
-func tryOSWorkgroupMaxParallelThreads(wg OSWorkgroup, attr OSWorkgroupMptAttr) (int32, error) {
+// TryOSWorkgroupMaxParallelThreads is like [OSWorkgroupMaxParallelThreads] but returns an error
+// instead of panicking if os_workgroup_max_parallel_threads is unavailable at run time.
+func TryOSWorkgroupMaxParallelThreads(wg OSWorkgroup, attr OSWorkgroupMptAttr) (int32, error) {
 	if _oSWorkgroupMaxParallelThreads == nil {
 		return 0, symbolCallError("os_workgroup_max_parallel_threads", "11.0", _oSWorkgroupMaxParallelThreadsErr)
 	}
@@ -838,9 +1235,12 @@ func tryOSWorkgroupMaxParallelThreads(wg OSWorkgroup, attr OSWorkgroupMptAttr) (
 
 // OSWorkgroupMaxParallelThreads returns the maximum number of threads that the system recommends you add to the specified workgroup.
 //
+// It panics if os_workgroup_max_parallel_threads is unavailable at run time;
+// use [TryOSWorkgroupMaxParallelThreads] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/os/os_workgroup_max_parallel_threads
 func OSWorkgroupMaxParallelThreads(wg OSWorkgroup, attr OSWorkgroupMptAttr) int32 {
-	result, callErr := tryOSWorkgroupMaxParallelThreads(wg, attr)
+	result, callErr := TryOSWorkgroupMaxParallelThreads(wg, attr)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -850,7 +1250,9 @@ func OSWorkgroupMaxParallelThreads(wg OSWorkgroup, attr OSWorkgroupMptAttr) int3
 var _oSWorkgroupParallelCreate func(name string, attr OSWorkgroupAttr) OSWorkgroupParallel
 var _oSWorkgroupParallelCreateErr error
 
-func tryOSWorkgroupParallelCreate(name string, attr OSWorkgroupAttr) (OSWorkgroupParallel, error) {
+// TryOSWorkgroupParallelCreate is like [OSWorkgroupParallelCreate] but returns an error
+// instead of panicking if os_workgroup_parallel_create is unavailable at run time.
+func TryOSWorkgroupParallelCreate(name string, attr OSWorkgroupAttr) (OSWorkgroupParallel, error) {
 	if _oSWorkgroupParallelCreate == nil {
 		return *new(OSWorkgroupParallel), symbolCallError("os_workgroup_parallel_create", "11.0", _oSWorkgroupParallelCreateErr)
 	}
@@ -859,9 +1261,12 @@ func tryOSWorkgroupParallelCreate(name string, attr OSWorkgroupAttr) (OSWorkgrou
 
 // OSWorkgroupParallelCreate creates a new workgroup that manges threads working on a single task in parallel.
 //
+// It panics if os_workgroup_parallel_create is unavailable at run time;
+// use [TryOSWorkgroupParallelCreate] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/os/os_workgroup_parallel_create
 func OSWorkgroupParallelCreate(name string, attr OSWorkgroupAttr) OSWorkgroupParallel {
-	result, callErr := tryOSWorkgroupParallelCreate(name, attr)
+	result, callErr := TryOSWorkgroupParallelCreate(name, attr)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -871,7 +1276,9 @@ func OSWorkgroupParallelCreate(name string, attr OSWorkgroupAttr) OSWorkgroupPar
 var _oSWorkgroupSetWorkingArena func(wg OSWorkgroup, arena unsafe.Pointer, max_workers uint32, destructor OSWorkgroupWorkingArenaDestructor) int32
 var _oSWorkgroupSetWorkingArenaErr error
 
-func tryOSWorkgroupSetWorkingArena(wg OSWorkgroup, arena unsafe.Pointer, max_workers uint32, destructor OSWorkgroupWorkingArenaDestructor) (int32, error) {
+// TryOSWorkgroupSetWorkingArena is like [OSWorkgroupSetWorkingArena] but returns an error
+// instead of panicking if os_workgroup_set_working_arena is unavailable at run time.
+func TryOSWorkgroupSetWorkingArena(wg OSWorkgroup, arena unsafe.Pointer, max_workers uint32, destructor OSWorkgroupWorkingArenaDestructor) (int32, error) {
 	if _oSWorkgroupSetWorkingArena == nil {
 		return 0, symbolCallError("os_workgroup_set_working_arena", "11.0", _oSWorkgroupSetWorkingArenaErr)
 	}
@@ -880,9 +1287,12 @@ func tryOSWorkgroupSetWorkingArena(wg OSWorkgroup, arena unsafe.Pointer, max_wor
 
 // OSWorkgroupSetWorkingArena distributes a block of managed memory to the threads of a workgroup.
 //
+// It panics if os_workgroup_set_working_arena is unavailable at run time;
+// use [TryOSWorkgroupSetWorkingArena] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/os/os_workgroup_set_working_arena
 func OSWorkgroupSetWorkingArena(wg OSWorkgroup, arena unsafe.Pointer, max_workers uint32, destructor OSWorkgroupWorkingArenaDestructor) int32 {
-	result, callErr := tryOSWorkgroupSetWorkingArena(wg, arena, max_workers, destructor)
+	result, callErr := TryOSWorkgroupSetWorkingArena(wg, arena, max_workers, destructor)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -892,7 +1302,9 @@ func OSWorkgroupSetWorkingArena(wg OSWorkgroup, arena unsafe.Pointer, max_worker
 var _oSWorkgroupTestcancel func(wg OSWorkgroup) bool
 var _oSWorkgroupTestcancelErr error
 
-func tryOSWorkgroupTestcancel(wg OSWorkgroup) (bool, error) {
+// TryOSWorkgroupTestcancel is like [OSWorkgroupTestcancel] but returns an error
+// instead of panicking if os_workgroup_testcancel is unavailable at run time.
+func TryOSWorkgroupTestcancel(wg OSWorkgroup) (bool, error) {
 	if _oSWorkgroupTestcancel == nil {
 		return false, symbolCallError("os_workgroup_testcancel", "11.0", _oSWorkgroupTestcancelErr)
 	}
@@ -901,9 +1313,12 @@ func tryOSWorkgroupTestcancel(wg OSWorkgroup) (bool, error) {
 
 // OSWorkgroupTestcancel returns a Boolean value that indicates whether the workgroup is canceled.
 //
+// It panics if os_workgroup_testcancel is unavailable at run time;
+// use [TryOSWorkgroupTestcancel] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/os/os_workgroup_testcancel
 func OSWorkgroupTestcancel(wg OSWorkgroup) bool {
-	result, callErr := tryOSWorkgroupTestcancel(wg)
+	result, callErr := TryOSWorkgroupTestcancel(wg)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -916,10 +1331,14 @@ func init() {
 	}
 	registerFunc(&_oSActivityApply, &_oSActivityApplyErr, frameworkHandle, "os_activity_apply", "10.12")
 	registerFunc(&_oSActivityApplyF, &_oSActivityApplyFErr, frameworkHandle, "os_activity_apply_f", "10.12")
+	registerFunc(&_oSActivityEnd, &_oSActivityEndErr, frameworkHandle, "os_activity_end", "10.10")
+	registerFunc(&_oSActivityGetActive, &_oSActivityGetActiveErr, frameworkHandle, "os_activity_get_active", "10.10")
 	registerFunc(&_oSActivityGetIdentifier, &_oSActivityGetIdentifierErr, frameworkHandle, "os_activity_get_identifier", "10.12")
 	registerFunc(&_oSActivityScopeEnter, &_oSActivityScopeEnterErr, frameworkHandle, "os_activity_scope_enter", "10.12")
 	registerFunc(&_oSActivityScopeLeave, &_oSActivityScopeLeaveErr, frameworkHandle, "os_activity_scope_leave", "10.12")
 	registerFunc(&_oSLogCreate, &_oSLogCreateErr, frameworkHandle, "os_log_create", "10.12")
+	registerFunc(&_oSLogIsDebugEnabled, &_oSLogIsDebugEnabledErr, frameworkHandle, "os_log_is_debug_enabled", "10.11")
+	registerFunc(&_oSLogIsEnabled, &_oSLogIsEnabledErr, frameworkHandle, "os_log_is_enabled", "10.11")
 	registerFunc(&_oSLogTypeEnabled, &_oSLogTypeEnabledErr, frameworkHandle, "os_log_type_enabled", "10.12")
 	registerFunc(&_oSRelease, &_oSReleaseErr, frameworkHandle, "os_release", "10.10")
 	registerFunc(&_oSRetain, &_oSRetainErr, frameworkHandle, "os_retain", "10.10")
@@ -934,6 +1353,8 @@ func init() {
 	registerFunc(&_oSSyncWaitOnAddressWithTimeout, &_oSSyncWaitOnAddressWithTimeoutErr, frameworkHandle, "os_sync_wait_on_address_with_timeout", "14.4")
 	registerFunc(&_oSSyncWakeByAddressAll, &_oSSyncWakeByAddressAllErr, frameworkHandle, "os_sync_wake_by_address_all", "14.4")
 	registerFunc(&_oSSyncWakeByAddressAny, &_oSSyncWakeByAddressAnyErr, frameworkHandle, "os_sync_wake_by_address_any", "14.4")
+	registerFunc(&_oSTraceDebugEnabled, &_oSTraceDebugEnabledErr, frameworkHandle, "os_trace_debug_enabled", "10.10")
+	registerFunc(&_oSTraceInfoEnabled, &_oSTraceInfoEnabledErr, frameworkHandle, "os_trace_info_enabled", "10.12")
 	registerFunc(&_oSUnfairLockAssertNotOwner, &_oSUnfairLockAssertNotOwnerErr, frameworkHandle, "os_unfair_lock_assert_not_owner", "10.12")
 	registerFunc(&_oSUnfairLockAssertOwner, &_oSUnfairLockAssertOwnerErr, frameworkHandle, "os_unfair_lock_assert_owner", "10.12")
 	registerFunc(&_oSUnfairLockLock, &_oSUnfairLockLockErr, frameworkHandle, "os_unfair_lock_lock", "10.12")

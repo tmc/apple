@@ -246,12 +246,31 @@ type BslnFormat3Part struct {
 	MappingData SFNTLookupTable
 }
 
-// BslnFormatUnion
-type BslnFormatUnion struct {
-	Fmt0Part BslnFormat0Part
-	Fmt1Part BslnFormat1Part
-	Fmt2Part BslnFormat2Part
-	Fmt3Part BslnFormat3Part
+// BslnFormatUnion is a C union type.
+type BslnFormatUnion [42]uint16
+
+// Fmt0Part returns the union interpreted as *BslnFormat0Part.
+// The returned pointer aliases the receiver's memory.
+func (u *BslnFormatUnion) Fmt0Part() *BslnFormat0Part {
+	return (*BslnFormat0Part)(unsafe.Pointer(u))
+}
+
+// Fmt1Part returns the union interpreted as *BslnFormat1Part.
+// The returned pointer aliases the receiver's memory.
+func (u *BslnFormatUnion) Fmt1Part() *BslnFormat1Part {
+	return (*BslnFormat1Part)(unsafe.Pointer(u))
+}
+
+// Fmt2Part returns the union interpreted as *BslnFormat2Part.
+// The returned pointer aliases the receiver's memory.
+func (u *BslnFormatUnion) Fmt2Part() *BslnFormat2Part {
+	return (*BslnFormat2Part)(unsafe.Pointer(u))
+}
+
+// Fmt3Part returns the union interpreted as *BslnFormat3Part.
+// The returned pointer aliases the receiver's memory.
+func (u *BslnFormatUnion) Fmt3Part() *BslnFormat3Part {
+	return (*BslnFormat3Part)(unsafe.Pointer(u))
 }
 
 // BslnTable
@@ -876,12 +895,31 @@ func (s *JustWidthDeltaGroup) SetEntries(v [1]JustWidthDeltaEntry) {
 	*(*[1]JustWidthDeltaEntry)(unsafe.Pointer(&s.storage[4])) = v
 }
 
-// KernFormatSpecificHeader
-type KernFormatSpecificHeader struct {
-	OrderedList KernOrderedListHeader
-	StateTable  KernStateHeader
-	SimpleArray KernSimpleArrayHeader
-	IndexArray  KernIndexArrayHeader
+// KernFormatSpecificHeader is a C union type.
+type KernFormatSpecificHeader [6]uint16
+
+// OrderedList returns the union interpreted as *KernOrderedListHeader.
+// The returned pointer aliases the receiver's memory.
+func (u *KernFormatSpecificHeader) OrderedList() *KernOrderedListHeader {
+	return (*KernOrderedListHeader)(unsafe.Pointer(u))
+}
+
+// StateTable returns the union interpreted as *KernStateHeader.
+// The returned pointer aliases the receiver's memory.
+func (u *KernFormatSpecificHeader) StateTable() *KernStateHeader {
+	return (*KernStateHeader)(unsafe.Pointer(u))
+}
+
+// SimpleArray returns the union interpreted as *KernSimpleArrayHeader.
+// The returned pointer aliases the receiver's memory.
+func (u *KernFormatSpecificHeader) SimpleArray() *KernSimpleArrayHeader {
+	return (*KernSimpleArrayHeader)(unsafe.Pointer(u))
+}
+
+// IndexArray returns the union interpreted as *KernIndexArrayHeader.
+// The returned pointer aliases the receiver's memory.
+func (u *KernFormatSpecificHeader) IndexArray() *KernIndexArrayHeader {
+	return (*KernIndexArrayHeader)(unsafe.Pointer(u))
 }
 
 // KernIndexArrayHeader
@@ -1191,71 +1229,37 @@ type KerxCoordinateAction struct {
 	CurrY uint16
 }
 
-// KerxFormatSpecificHeader
-type KerxFormatSpecificHeader struct {
-	// storage holds the record exactly as the C compiler lays it out. Its
-	// members are reached through the accessors below, which slice it at
-	// their measured offsets.
-	//
-	// The members cannot be ordinary Go fields: Go would place at least one
-	// of them somewhere other than where C measured it, and every member
-	// after that one would move with it.
+// KerxFormatSpecificHeader is a C union type.
+type KerxFormatSpecificHeader [12]uint16
 
-	// A storage array alone has alignment 1. This zero-length array carries
-	// the alignment C measured without contributing any size, so an
-	// embedding record places this one where C does.
-	_       [0]uint16
-	storage [24]byte
+// OrderedList returns the union interpreted as *KerxOrderedListHeader.
+// The returned pointer aliases the receiver's memory.
+func (u *KerxFormatSpecificHeader) OrderedList() *KerxOrderedListHeader {
+	return (*KerxOrderedListHeader)(unsafe.Pointer(u))
 }
 
-// OrderedList returns the OrderedList field from the record's packed storage.
-func (s *KerxFormatSpecificHeader) OrderedList() KerxOrderedListHeader {
-	return *(*KerxOrderedListHeader)(unsafe.Pointer(&s.storage[0]))
+// StateTable returns the union interpreted as *KerxStateHeader.
+// The returned pointer aliases the receiver's memory.
+func (u *KerxFormatSpecificHeader) StateTable() *KerxStateHeader {
+	return (*KerxStateHeader)(unsafe.Pointer(u))
 }
 
-// SetOrderedList updates the OrderedList field in the record's packed storage.
-func (s *KerxFormatSpecificHeader) SetOrderedList(v KerxOrderedListHeader) {
-	*(*KerxOrderedListHeader)(unsafe.Pointer(&s.storage[0])) = v
+// SimpleArray returns the union interpreted as *KerxSimpleArrayHeader.
+// The returned pointer aliases the receiver's memory.
+func (u *KerxFormatSpecificHeader) SimpleArray() *KerxSimpleArrayHeader {
+	return (*KerxSimpleArrayHeader)(unsafe.Pointer(u))
 }
 
-// StateTable returns the StateTable field from the record's packed storage.
-func (s *KerxFormatSpecificHeader) StateTable() KerxStateHeader {
-	return *(*KerxStateHeader)(unsafe.Pointer(&s.storage[0]))
+// IndexArray returns the union interpreted as *KerxIndexArrayHeader.
+// The returned pointer aliases the receiver's memory.
+func (u *KerxFormatSpecificHeader) IndexArray() *KerxIndexArrayHeader {
+	return (*KerxIndexArrayHeader)(unsafe.Pointer(u))
 }
 
-// SetStateTable updates the StateTable field in the record's packed storage.
-func (s *KerxFormatSpecificHeader) SetStateTable(v KerxStateHeader) {
-	*(*KerxStateHeader)(unsafe.Pointer(&s.storage[0])) = v
-}
-
-// SimpleArray returns the SimpleArray field from the record's packed storage.
-func (s *KerxFormatSpecificHeader) SimpleArray() KerxSimpleArrayHeader {
-	return *(*KerxSimpleArrayHeader)(unsafe.Pointer(&s.storage[0]))
-}
-
-// SetSimpleArray updates the SimpleArray field in the record's packed storage.
-func (s *KerxFormatSpecificHeader) SetSimpleArray(v KerxSimpleArrayHeader) {
-	*(*KerxSimpleArrayHeader)(unsafe.Pointer(&s.storage[0])) = v
-}
-
-// IndexArray returns the IndexArray field from the record's packed storage.
-func (s *KerxFormatSpecificHeader) IndexArray() KerxIndexArrayHeader {
-	return *(*KerxIndexArrayHeader)(unsafe.Pointer(&s.storage[0]))
-}
-
-// SetIndexArray updates the IndexArray field in the record's packed storage.
-func (s *KerxFormatSpecificHeader) SetIndexArray(v KerxIndexArrayHeader) {
-	*(*KerxIndexArrayHeader)(unsafe.Pointer(&s.storage[0])) = v
-}
-
-// ControlPoint returns the ControlPoint field from the record's packed storage.
-func (s *KerxFormatSpecificHeader) ControlPoint() KerxControlPointHeader {
-	return *(*KerxControlPointHeader)(unsafe.Pointer(&s.storage[0]))
-}
-
-// SetControlPoint updates the ControlPoint field in the record's packed storage.
-func (s *KerxFormatSpecificHeader) SetControlPoint(v KerxControlPointHeader) {
-	*(*KerxControlPointHeader)(unsafe.Pointer(&s.storage[0])) = v
+// ControlPoint returns the union interpreted as *KerxControlPointHeader.
+// The returned pointer aliases the receiver's memory.
+func (u *KerxFormatSpecificHeader) ControlPoint() *KerxControlPointHeader {
+	return (*KerxControlPointHeader)(unsafe.Pointer(u))
 }
 
 // KerxIndexArrayHeader
@@ -1970,13 +1974,37 @@ type MortRearrangementSubtable struct {
 	Header STHeader
 }
 
-// MortSpecificSubtable
-type MortSpecificSubtable struct {
-	Rearrangement MortRearrangementSubtable
-	Contextual    MortContextualSubtable
-	Ligature      MortLigatureSubtable
-	Swash         MortSwashSubtable
-	Insertion     MortInsertionSubtable
+// MortSpecificSubtable is a C union type.
+type MortSpecificSubtable [9]uint16
+
+// Rearrangement returns the union interpreted as *MortRearrangementSubtable.
+// The returned pointer aliases the receiver's memory.
+func (u *MortSpecificSubtable) Rearrangement() *MortRearrangementSubtable {
+	return (*MortRearrangementSubtable)(unsafe.Pointer(u))
+}
+
+// Contextual returns the union interpreted as *MortContextualSubtable.
+// The returned pointer aliases the receiver's memory.
+func (u *MortSpecificSubtable) Contextual() *MortContextualSubtable {
+	return (*MortContextualSubtable)(unsafe.Pointer(u))
+}
+
+// Ligature returns the union interpreted as *MortLigatureSubtable.
+// The returned pointer aliases the receiver's memory.
+func (u *MortSpecificSubtable) Ligature() *MortLigatureSubtable {
+	return (*MortLigatureSubtable)(unsafe.Pointer(u))
+}
+
+// Swash returns the union interpreted as *MortSwashSubtable.
+// The returned pointer aliases the receiver's memory.
+func (u *MortSpecificSubtable) Swash() *MortSwashSubtable {
+	return (*MortSwashSubtable)(unsafe.Pointer(u))
+}
+
+// Insertion returns the union interpreted as *MortInsertionSubtable.
+// The returned pointer aliases the receiver's memory.
+func (u *MortSpecificSubtable) Insertion() *MortInsertionSubtable {
+	return (*MortInsertionSubtable)(unsafe.Pointer(u))
 }
 
 // MortSubtable
@@ -2337,71 +2365,37 @@ func (s *MorxRearrangementSubtable) SetHeader(v STXHeader) {
 	*(*STXHeader)(unsafe.Pointer(&s.storage[0])) = v
 }
 
-// MorxSpecificSubtable
-type MorxSpecificSubtable struct {
-	// storage holds the record exactly as the C compiler lays it out. Its
-	// members are reached through the accessors below, which slice it at
-	// their measured offsets.
-	//
-	// The members cannot be ordinary Go fields: Go would place at least one
-	// of them somewhere other than where C measured it, and every member
-	// after that one would move with it.
+// MorxSpecificSubtable is a C union type.
+type MorxSpecificSubtable [14]uint16
 
-	// A storage array alone has alignment 1. This zero-length array carries
-	// the alignment C measured without contributing any size, so an
-	// embedding record places this one where C does.
-	_       [0]uint16
-	storage [28]byte
+// Rearrangement returns the union interpreted as *MorxRearrangementSubtable.
+// The returned pointer aliases the receiver's memory.
+func (u *MorxSpecificSubtable) Rearrangement() *MorxRearrangementSubtable {
+	return (*MorxRearrangementSubtable)(unsafe.Pointer(u))
 }
 
-// Rearrangement returns the Rearrangement field from the record's packed storage.
-func (s *MorxSpecificSubtable) Rearrangement() MorxRearrangementSubtable {
-	return *(*MorxRearrangementSubtable)(unsafe.Pointer(&s.storage[0]))
+// Contextual returns the union interpreted as *MorxContextualSubtable.
+// The returned pointer aliases the receiver's memory.
+func (u *MorxSpecificSubtable) Contextual() *MorxContextualSubtable {
+	return (*MorxContextualSubtable)(unsafe.Pointer(u))
 }
 
-// SetRearrangement updates the Rearrangement field in the record's packed storage.
-func (s *MorxSpecificSubtable) SetRearrangement(v MorxRearrangementSubtable) {
-	*(*MorxRearrangementSubtable)(unsafe.Pointer(&s.storage[0])) = v
+// Ligature returns the union interpreted as *MorxLigatureSubtable.
+// The returned pointer aliases the receiver's memory.
+func (u *MorxSpecificSubtable) Ligature() *MorxLigatureSubtable {
+	return (*MorxLigatureSubtable)(unsafe.Pointer(u))
 }
 
-// Contextual returns the Contextual field from the record's packed storage.
-func (s *MorxSpecificSubtable) Contextual() MorxContextualSubtable {
-	return *(*MorxContextualSubtable)(unsafe.Pointer(&s.storage[0]))
+// Swash returns the union interpreted as *MortSwashSubtable.
+// The returned pointer aliases the receiver's memory.
+func (u *MorxSpecificSubtable) Swash() *MortSwashSubtable {
+	return (*MortSwashSubtable)(unsafe.Pointer(u))
 }
 
-// SetContextual updates the Contextual field in the record's packed storage.
-func (s *MorxSpecificSubtable) SetContextual(v MorxContextualSubtable) {
-	*(*MorxContextualSubtable)(unsafe.Pointer(&s.storage[0])) = v
-}
-
-// Ligature returns the Ligature field from the record's packed storage.
-func (s *MorxSpecificSubtable) Ligature() MorxLigatureSubtable {
-	return *(*MorxLigatureSubtable)(unsafe.Pointer(&s.storage[0]))
-}
-
-// SetLigature updates the Ligature field in the record's packed storage.
-func (s *MorxSpecificSubtable) SetLigature(v MorxLigatureSubtable) {
-	*(*MorxLigatureSubtable)(unsafe.Pointer(&s.storage[0])) = v
-}
-
-// Swash returns the Swash field from the record's packed storage.
-func (s *MorxSpecificSubtable) Swash() MortSwashSubtable {
-	return *(*MortSwashSubtable)(unsafe.Pointer(&s.storage[0]))
-}
-
-// SetSwash updates the Swash field in the record's packed storage.
-func (s *MorxSpecificSubtable) SetSwash(v MortSwashSubtable) {
-	*(*MortSwashSubtable)(unsafe.Pointer(&s.storage[0])) = v
-}
-
-// Insertion returns the Insertion field from the record's packed storage.
-func (s *MorxSpecificSubtable) Insertion() MorxInsertionSubtable {
-	return *(*MorxInsertionSubtable)(unsafe.Pointer(&s.storage[0]))
-}
-
-// SetInsertion updates the Insertion field in the record's packed storage.
-func (s *MorxSpecificSubtable) SetInsertion(v MorxInsertionSubtable) {
-	*(*MorxInsertionSubtable)(unsafe.Pointer(&s.storage[0])) = v
+// Insertion returns the union interpreted as *MorxInsertionSubtable.
+// The returned pointer aliases the receiver's memory.
+func (u *MorxSpecificSubtable) Insertion() *MorxInsertionSubtable {
+	return (*MorxInsertionSubtable)(unsafe.Pointer(u))
 }
 
 // MorxSubtable
@@ -2764,13 +2758,37 @@ type SFNTLookupBinarySearchHeader struct {
 	RangeShift    uint16
 }
 
-// SFNTLookupFormatSpecificHeader
-type SFNTLookupFormatSpecificHeader struct {
-	TheArray     SFNTLookupArrayHeader
-	Segment      SFNTLookupSegmentHeader
-	Single       SFNTLookupSingleHeader
-	TrimmedArray SFNTLookupTrimmedArrayHeader
-	Vector       SFNTLookupVectorHeader
+// SFNTLookupFormatSpecificHeader is a C union type.
+type SFNTLookupFormatSpecificHeader [8]uint16
+
+// TheArray returns the union interpreted as *SFNTLookupArrayHeader.
+// The returned pointer aliases the receiver's memory.
+func (u *SFNTLookupFormatSpecificHeader) TheArray() *SFNTLookupArrayHeader {
+	return (*SFNTLookupArrayHeader)(unsafe.Pointer(u))
+}
+
+// Segment returns the union interpreted as *SFNTLookupSegmentHeader.
+// The returned pointer aliases the receiver's memory.
+func (u *SFNTLookupFormatSpecificHeader) Segment() *SFNTLookupSegmentHeader {
+	return (*SFNTLookupSegmentHeader)(unsafe.Pointer(u))
+}
+
+// Single returns the union interpreted as *SFNTLookupSingleHeader.
+// The returned pointer aliases the receiver's memory.
+func (u *SFNTLookupFormatSpecificHeader) Single() *SFNTLookupSingleHeader {
+	return (*SFNTLookupSingleHeader)(unsafe.Pointer(u))
+}
+
+// TrimmedArray returns the union interpreted as *SFNTLookupTrimmedArrayHeader.
+// The returned pointer aliases the receiver's memory.
+func (u *SFNTLookupFormatSpecificHeader) TrimmedArray() *SFNTLookupTrimmedArrayHeader {
+	return (*SFNTLookupTrimmedArrayHeader)(unsafe.Pointer(u))
+}
+
+// Vector returns the union interpreted as *SFNTLookupVectorHeader.
+// The returned pointer aliases the receiver's memory.
+func (u *SFNTLookupFormatSpecificHeader) Vector() *SFNTLookupVectorHeader {
+	return (*SFNTLookupVectorHeader)(unsafe.Pointer(u))
 }
 
 // SFNTLookupSegment

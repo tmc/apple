@@ -112,6 +112,7 @@ func (xc XMLElementClass) Alloc() XMLElement {
 //   - [XMLElement.InsertChildrenAtIndex]: Inserts an array of child nodes at a specified location in the receiver’s list of children.
 //   - [XMLElement.RemoveChildAtIndex]: Removes the child node of the receiver identified by a given index.
 //   - [XMLElement.ReplaceChildAtIndexWithNode]: Replaces a child node at a specified location with another child node.
+//   - [XMLElement.SetChildren]: Sets all child nodes of the receiver at once, replacing any existing children.
 //   - [XMLElement.NormalizeAdjacentTextNodesPreservingCDATA]: Coalesces adjacent text nodes of the receiver that you have explicitly added, optionally including CDATA sections.
 //
 // # Handling Attributes
@@ -175,6 +176,7 @@ func NSXMLElementFromID(id objc.ID) XMLElement { return XMLElementFromID(id) }
 //   - [IXMLElement.InsertChildrenAtIndex]: Inserts an array of child nodes at a specified location in the receiver’s list of children.
 //   - [IXMLElement.RemoveChildAtIndex]: Removes the child node of the receiver identified by a given index.
 //   - [IXMLElement.ReplaceChildAtIndexWithNode]: Replaces a child node at a specified location with another child node.
+//   - [IXMLElement.SetChildren]: Sets all child nodes of the receiver at once, replacing any existing children.
 //   - [IXMLElement.NormalizeAdjacentTextNodesPreservingCDATA]: Coalesces adjacent text nodes of the receiver that you have explicitly added, optionally including CDATA sections.
 //
 // # Handling Attributes
@@ -231,6 +233,8 @@ type IXMLElement interface {
 	RemoveChildAtIndex(index uint)
 	// Replaces a child node at a specified location with another child node.
 	ReplaceChildAtIndexWithNode(index uint, node INSXMLNode)
+	// Sets all child nodes of the receiver at once, replacing any existing children.
+	SetChildren(children []NSXMLNode)
 	// Coalesces adjacent text nodes of the receiver that you have explicitly added, optionally including CDATA sections.
 	NormalizeAdjacentTextNodesPreservingCDATA(preserve bool)
 
@@ -311,17 +315,31 @@ func NewXMLElement() XMLElement {
 // See: https://developer.apple.com/documentation/Foundation/XMLNode/init(kind:)
 //
 // [XMLNode.Kind]: https://developer.apple.com/documentation/Foundation/XMLNode/Kind-swift.enum
-func NewXMLElementWithKind(kind NSXMLNodeKind) XMLElement {
+func NewNSXMLElementWithKind(kind NSXMLNodeKind) XMLElement {
 	instance := getXMLElementClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithKind:"), kind)
 	return XMLElementFromID(rv)
 }
 
+// Deprecated: Use [NewNSXMLElementWithKind] instead.
+//
+//go:fix inline
+func NewXMLElementWithKind(kind NSXMLNodeKind) XMLElement {
+	return NewNSXMLElementWithKind(kind)
+}
+
 // See: https://developer.apple.com/documentation/Foundation/XMLElement/init(kind:options:)
-func NewXMLElementWithKindOptions(kind NSXMLNodeKind, options NSXMLNodeOptions) XMLElement {
+func NewNSXMLElementWithKindOptions(kind NSXMLNodeKind, options NSXMLNodeOptions) XMLElement {
 	instance := getXMLElementClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithKind:options:"), kind, options)
 	return XMLElementFromID(rv)
+}
+
+// Deprecated: Use [NewNSXMLElementWithKindOptions] instead.
+//
+//go:fix inline
+func NewXMLElementWithKindOptions(kind NSXMLNodeKind, options NSXMLNodeOptions) XMLElement {
+	return NewNSXMLElementWithKindOptions(kind, options)
 }
 
 // Returns an [NSXMLElement] object initialized with the specified name.
@@ -339,10 +357,17 @@ func NewXMLElementWithKindOptions(kind NSXMLNodeKind, options NSXMLNodeOptions) 
 // [NSXMLElement.InitWithNameURI] with the URI parameter set to `nil`.
 //
 // See: https://developer.apple.com/documentation/Foundation/XMLElement/init(name:)
-func NewXMLElementWithName(name string) XMLElement {
+func NewNSXMLElementWithName(name string) XMLElement {
 	instance := getXMLElementClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithName:"), objc.String(name))
 	return XMLElementFromID(rv)
+}
+
+// Deprecated: Use [NewNSXMLElementWithName] instead.
+//
+//go:fix inline
+func NewXMLElementWithName(name string) XMLElement {
+	return NewNSXMLElementWithName(name)
 }
 
 // Returns an [NSXMLElement] object initialized with a specified name and a
@@ -362,10 +387,17 @@ func NewXMLElementWithName(name string) XMLElement {
 // The string representation of this object is ```string```.
 //
 // See: https://developer.apple.com/documentation/Foundation/XMLElement/init(name:stringValue:)
-func NewXMLElementWithNameStringValue(name string, string_ string) XMLElement {
+func NewNSXMLElementWithNameStringValue(name string, string_ string) XMLElement {
 	instance := getXMLElementClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithName:stringValue:"), objc.String(name), objc.String(string_))
 	return XMLElementFromID(rv)
+}
+
+// Deprecated: Use [NewNSXMLElementWithNameStringValue] instead.
+//
+//go:fix inline
+func NewXMLElementWithNameStringValue(name string, string_ string) XMLElement {
+	return NewNSXMLElementWithNameStringValue(name, string_)
 }
 
 // Returns an [NSXMLElement] object initialized with the specified name and
@@ -387,10 +419,17 @@ func NewXMLElementWithNameStringValue(name string, string_ string) XMLElement {
 // primary initializer for the [NSXMLElement] class.
 //
 // See: https://developer.apple.com/documentation/Foundation/XMLElement/init(name:uri:)
-func NewXMLElementWithNameURI(name string, URI string) XMLElement {
+func NewNSXMLElementWithNameURI(name string, URI string) XMLElement {
 	instance := getXMLElementClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithName:URI:"), objc.String(name), objc.String(URI))
 	return XMLElementFromID(rv)
+}
+
+// Deprecated: Use [NewNSXMLElementWithNameURI] instead.
+//
+//go:fix inline
+func NewXMLElementWithNameURI(name string, URI string) XMLElement {
+	return NewNSXMLElementWithNameURI(name, URI)
 }
 
 // Returns an [NSXMLElement] object created from a specified string containing
@@ -406,7 +445,7 @@ func NewXMLElementWithNameURI(name string, URI string) XMLElement {
 // # Discussion
 //
 // See: https://developer.apple.com/documentation/Foundation/XMLElement/init(xmlString:)
-func NewXMLElementWithXMLStringError(string_ string) (XMLElement, error) {
+func NewNSXMLElementWithXMLStringError(string_ string) (XMLElement, error) {
 	var errorPtr objc.ID
 	instance := getXMLElementClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithXMLString:error:"), objc.String(string_), unsafe.Pointer(&errorPtr))
@@ -418,6 +457,13 @@ func NewXMLElementWithXMLStringError(string_ string) (XMLElement, error) {
 		return XMLElement{}, objc.ErrInitFailed
 	}
 	return XMLElementFromID(rv), nil
+}
+
+// Deprecated: Use [NewNSXMLElementWithXMLStringError] instead.
+//
+//go:fix inline
+func NewXMLElementWithXMLStringError(string_ string) (XMLElement, error) {
+	return NewNSXMLElementWithXMLStringError(string_)
 }
 
 // Returns an [NSXMLElement] object initialized with the specified name.
@@ -630,6 +676,27 @@ func (x XMLElement) RemoveChildAtIndex(index uint) {
 // See: https://developer.apple.com/documentation/Foundation/XMLElement/replaceChild(at:with:)
 func (x XMLElement) ReplaceChildAtIndexWithNode(index uint, node INSXMLNode) {
 	objc.Send[objc.ID](x.ID, objc.Sel("replaceChildAtIndex:withNode:"), index, node)
+}
+
+// Sets all child nodes of the receiver at once, replacing any existing
+// children.
+//
+// children: An array of [NSXMLElement] objects or [NSXMLNode] objects of kinds
+// [XMLNode.Kind.element], [XMLNode.Kind.processingInstruction],
+// [XMLNode.Kind.text], or [XMLNode.Kind.comment].
+//
+// # Discussion
+//
+// Send this message with `children` as `nil` to remove all child nodes.
+//
+// See: https://developer.apple.com/documentation/Foundation/XMLElement/setChildren(_:)
+//
+// [XMLNode.Kind.comment]: https://developer.apple.com/documentation/Foundation/XMLNode/Kind-swift.enum/comment
+// [XMLNode.Kind.element]: https://developer.apple.com/documentation/Foundation/XMLNode/Kind-swift.enum/element
+// [XMLNode.Kind.processingInstruction]: https://developer.apple.com/documentation/Foundation/XMLNode/Kind-swift.enum/processingInstruction
+// [XMLNode.Kind.text]: https://developer.apple.com/documentation/Foundation/XMLNode/Kind-swift.enum/text
+func (x XMLElement) SetChildren(children []NSXMLNode) {
+	objc.Send[objc.ID](x.ID, objc.Sel("setChildren:"), objectivec.IObjectSliceToNSArray(children))
 }
 
 // Coalesces adjacent text nodes of the receiver that you have explicitly

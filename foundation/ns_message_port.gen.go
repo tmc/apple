@@ -100,8 +100,15 @@ func NewMessagePort() MessagePort {
 }
 
 // See: https://developer.apple.com/documentation/Foundation/NSCoding/init(coder:)
-func NewMessagePortWithCoder(coder INSCoder) MessagePort {
+func NewNSMessagePortWithCoder(coder INSCoder) MessagePort {
 	instance := getMessagePortClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return MessagePortFromID(rv)
+}
+
+// Deprecated: Use [NewNSMessagePortWithCoder] instead.
+//
+//go:fix inline
+func NewMessagePortWithCoder(coder INSCoder) MessagePort {
+	return NewNSMessagePortWithCoder(coder)
 }

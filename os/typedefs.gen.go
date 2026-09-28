@@ -34,6 +34,11 @@ func OSActivityFromID(id objc.ID) OSActivity {
 // See: https://developer.apple.com/documentation/os/os_block_t
 type OSBlock = func()
 
+// Deprecated: Deprecated since macOS 10.12. Breadcrumbs are deprecated, with no direct replacement. Use logging instead.
+//
+// See: https://developer.apple.com/documentation/os/os_breadcrumb_t
+type OSBreadcrumb = uint32
+
 // OSFunction is a pointer to a function.
 //
 // See: https://developer.apple.com/documentation/os/os_function_t
@@ -43,6 +48,16 @@ type OSFunction = func(unsafe.Pointer)
 //
 // See: https://developer.apple.com/documentation/os/os_signpost_id_t
 type OSSignpostID = uint64
+
+// OSTracePayloadObject is a pointer to a trace payload object.
+//
+// See: https://developer.apple.com/documentation/os/os_trace_payload_object_t
+type OSTracePayloadObject = unsafe.Pointer
+
+// OSTracePayload is a pointer to a trace payload.
+//
+// See: https://developer.apple.com/documentation/os/os_trace_payload_t
+type OSTracePayload = func(objectivec.Object)
 
 // OSUnfairLock is a structure that contains the data for an unfair lock.
 //
@@ -100,7 +115,7 @@ type OSWorkgroupParallel = unsafe.Pointer
 // OSWorkgroup is an opaque object representing a default workgroup in the current process.
 //
 // See: https://developer.apple.com/documentation/os/os_workgroup_t
-type OSWorkgroup = *OSOSWorkgroup
+type OSWorkgroup = OSOSWorkgroup
 
 // OSWorkgroupWorkingArenaDestructor is a function that deallocates a workgroup’s currently assigned shared memory.
 //
@@ -122,6 +137,9 @@ type Os_activity_t = OSActivity
 // Os_block_t is a C-name alias for OSBlock.
 type Os_block_t = OSBlock
 
+// Os_breadcrumb_t is a C-name alias for OSBreadcrumb.
+type Os_breadcrumb_t = OSBreadcrumb
+
 // Os_clockid_t is a C-name alias for OSClockid.
 type Os_clockid_t = OSClockid
 
@@ -139,6 +157,12 @@ type Os_sync_wait_on_address_flags_t = OSSyncWaitOnAddressFlags
 
 // Os_sync_wake_by_address_flags_t is a C-name alias for OSSyncWakeByAddressFlags.
 type Os_sync_wake_by_address_flags_t = OSSyncWakeByAddressFlags
+
+// Os_trace_payload_object_t is a C-name alias for OSTracePayloadObject.
+type Os_trace_payload_object_t = OSTracePayloadObject
+
+// Os_trace_payload_t is a C-name alias for OSTracePayload.
+type Os_trace_payload_t = OSTracePayload
 
 // Os_unfair_lock is a C-name alias for OSUnfairLock.
 type Os_unfair_lock = OSUnfairLock

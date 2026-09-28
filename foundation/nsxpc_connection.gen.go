@@ -234,16 +234,30 @@ func NewNSXPCConnection() NSXPCConnection {
 	return rv
 }
 
+// Deprecated: Use [NewNSXPCConnection] instead.
+//
+//go:fix inline
+func NewXPCConnection() NSXPCConnection {
+	return NewNSXPCConnection()
+}
+
 // Initializes an [NSXPCConnection] object to connect to an [NSXPCListener]
 // object in another process, identified by an [NSXPCListenerEndpoint] object.
 //
 // endpoint: The desired listener endpoint for the service.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSXPCConnection/init(listenerEndpoint:)
-func NewXPCConnectionWithListenerEndpoint(endpoint INSXPCListenerEndpoint) NSXPCConnection {
+func NewNSXPCConnectionWithListenerEndpoint(endpoint INSXPCListenerEndpoint) NSXPCConnection {
 	instance := getNSXPCConnectionClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithListenerEndpoint:"), endpoint)
 	return NSXPCConnectionFromID(rv)
+}
+
+// Deprecated: Use [NewNSXPCConnectionWithListenerEndpoint] instead.
+//
+//go:fix inline
+func NewXPCConnectionWithListenerEndpoint(endpoint INSXPCListenerEndpoint) NSXPCConnection {
+	return NewNSXPCConnectionWithListenerEndpoint(endpoint)
 }
 
 // Initializes an [NSXPCConnection] object to connect to a LaunchAgent or
@@ -262,10 +276,17 @@ func NewXPCConnectionWithListenerEndpoint(endpoint INSXPCListenerEndpoint) NSXPC
 // [NSXPCConnection] option.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSXPCConnection/init(machServiceName:options:)
-func NewXPCConnectionWithMachServiceNameOptions(name string, options NSXPCConnectionOptions) NSXPCConnection {
+func NewNSXPCConnectionWithMachServiceNameOptions(name string, options NSXPCConnectionOptions) NSXPCConnection {
 	instance := getNSXPCConnectionClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithMachServiceName:options:"), objc.String(name), options)
 	return NSXPCConnectionFromID(rv)
+}
+
+// Deprecated: Use [NewNSXPCConnectionWithMachServiceNameOptions] instead.
+//
+//go:fix inline
+func NewXPCConnectionWithMachServiceNameOptions(name string, options NSXPCConnectionOptions) NSXPCConnection {
+	return NewNSXPCConnectionWithMachServiceNameOptions(name, options)
 }
 
 // Initializes an [NSXPCConnection] object to connect to an [NSXPCListener]
@@ -277,10 +298,17 @@ func NewXPCConnectionWithMachServiceNameOptions(name string, options NSXPCConnec
 // bundle. The service should use [NSXPCListener] to wait for new connections.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSXPCConnection/init(serviceName:)
-func NewXPCConnectionWithServiceName(serviceName string) NSXPCConnection {
+func NewNSXPCConnectionWithServiceName(serviceName string) NSXPCConnection {
 	instance := getNSXPCConnectionClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithServiceName:"), objc.String(serviceName))
 	return NSXPCConnectionFromID(rv)
+}
+
+// Deprecated: Use [NewNSXPCConnectionWithServiceName] instead.
+//
+//go:fix inline
+func NewXPCConnectionWithServiceName(serviceName string) NSXPCConnection {
+	return NewNSXPCConnectionWithServiceName(serviceName)
 }
 
 // Initializes an [NSXPCConnection] object to connect to an [NSXPCListener]

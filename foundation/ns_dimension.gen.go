@@ -211,10 +211,17 @@ func NewDimension() Dimension {
 }
 
 // See: https://developer.apple.com/documentation/Foundation/NSCoding/init(coder:)
-func NewDimensionWithCoder(coder INSCoder) Dimension {
+func NewNSDimensionWithCoder(coder INSCoder) Dimension {
 	instance := getDimensionClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return DimensionFromID(rv)
+}
+
+// Deprecated: Use [NewNSDimensionWithCoder] instead.
+//
+//go:fix inline
+func NewDimensionWithCoder(coder INSCoder) Dimension {
+	return NewNSDimensionWithCoder(coder)
 }
 
 // Initializes a new unit with the specified symbol.
@@ -226,10 +233,17 @@ func NewDimensionWithCoder(coder INSCoder) Dimension {
 // A new unit with the specified symbol.
 //
 // See: https://developer.apple.com/documentation/Foundation/Unit/init(symbol:)
-func NewDimensionWithSymbol(symbol string) Dimension {
+func NewNSDimensionWithSymbol(symbol string) Dimension {
 	instance := getDimensionClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithSymbol:"), objc.String(symbol))
 	return DimensionFromID(rv)
+}
+
+// Deprecated: Use [NewNSDimensionWithSymbol] instead.
+//
+//go:fix inline
+func NewDimensionWithSymbol(symbol string) Dimension {
+	return NewNSDimensionWithSymbol(symbol)
 }
 
 // Initializes a dimensional unit with the symbol and unit converter you
@@ -249,10 +263,17 @@ func NewDimensionWithSymbol(symbol string) Dimension {
 // This is the designated initializer.
 //
 // See: https://developer.apple.com/documentation/Foundation/Dimension/init(symbol:converter:)
-func NewDimensionWithSymbolConverter(symbol string, converter INSUnitConverter) Dimension {
+func NewNSDimensionWithSymbolConverter(symbol string, converter INSUnitConverter) Dimension {
 	instance := getDimensionClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithSymbol:converter:"), objc.String(symbol), converter)
 	return DimensionFromID(rv)
+}
+
+// Deprecated: Use [NewNSDimensionWithSymbolConverter] instead.
+//
+//go:fix inline
+func NewDimensionWithSymbolConverter(symbol string, converter INSUnitConverter) Dimension {
+	return NewNSDimensionWithSymbolConverter(symbol, converter)
 }
 
 // Initializes a dimensional unit with the symbol and unit converter you

@@ -146,10 +146,17 @@ func NewURLResponse() URLResponse {
 }
 
 // See: https://developer.apple.com/documentation/Foundation/NSCoding/init(coder:)
-func NewURLResponseWithCoder(coder INSCoder) URLResponse {
+func NewNSURLResponseWithCoder(coder INSCoder) URLResponse {
 	instance := getURLResponseClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return URLResponseFromID(rv)
+}
+
+// Deprecated: Use [NewNSURLResponseWithCoder] instead.
+//
+//go:fix inline
+func NewURLResponseWithCoder(coder INSCoder) URLResponse {
+	return NewNSURLResponseWithCoder(coder)
 }
 
 // Creates an initialized [NSURLResponse] object with the URL, MIME type,
@@ -173,10 +180,17 @@ func NewURLResponseWithCoder(coder INSCoder) URLResponse {
 // This is the designated initializer for [NSURLResponse].
 //
 // See: https://developer.apple.com/documentation/Foundation/URLResponse/init(url:mimeType:expectedContentLength:textEncodingName:)
-func NewURLResponseWithURLMIMETypeExpectedContentLengthTextEncodingName(URL INSURL, MIMEType string, length int, name string) URLResponse {
+func NewNSURLResponseWithURLMIMETypeExpectedContentLengthTextEncodingName(URL INSURL, MIMEType string, length int, name string) URLResponse {
 	instance := getURLResponseClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithURL:MIMEType:expectedContentLength:textEncodingName:"), URL, objc.String(MIMEType), length, objc.String(name))
 	return URLResponseFromID(rv)
+}
+
+// Deprecated: Use [NewNSURLResponseWithURLMIMETypeExpectedContentLengthTextEncodingName] instead.
+//
+//go:fix inline
+func NewURLResponseWithURLMIMETypeExpectedContentLengthTextEncodingName(URL INSURL, MIMEType string, length int, name string) URLResponse {
+	return NewNSURLResponseWithURLMIMETypeExpectedContentLengthTextEncodingName(URL, MIMEType, length, name)
 }
 
 // Creates an initialized [NSURLResponse] object with the URL, MIME type,

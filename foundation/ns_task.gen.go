@@ -291,6 +291,13 @@ func NewNSTask() NSTask {
 	return rv
 }
 
+// Deprecated: Use [NewNSTask] instead.
+//
+//go:fix inline
+func NewTask() NSTask {
+	return NewNSTask()
+}
+
 // Runs the process with the current environment.
 //
 // See: https://developer.apple.com/documentation/Foundation/Process/run()

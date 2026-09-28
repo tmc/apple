@@ -128,7 +128,7 @@ func producer(freq float64, harmonics int, promote bool, wg appleos.OSWorkgroup,
 		if err != nil {
 			log.Fatalf("promote: %v", err)
 		}
-		if wg != nil {
+		if wg.ID != 0 {
 			var token appleos.OSWorkgroupJoinTokenOpaqueS
 			if rc := appleos.OSWorkgroupJoin(wg, appleos.OSWorkgroupJoinToken(unsafe.Pointer(&token))); rc != 0 {
 				log.Printf("workgroup join failed (%d); continuing promoted but unjoined", rc)
@@ -161,7 +161,7 @@ func producer(freq float64, harmonics int, promote bool, wg appleos.OSWorkgroup,
 }
 
 // defaultOutputWorkgroup returns the default output device's IO thread
-// workgroup, or nil if the property is unavailable.
+// workgroup, or the zero OSWorkgroup if the property is unavailable.
 func defaultOutputWorkgroup() appleos.OSWorkgroup {
 	var device uint32
 	size := uint32(unsafe.Sizeof(device))
@@ -171,13 +171,13 @@ func defaultOutputWorkgroup() appleos.OSWorkgroup {
 		MElement:  uint32(coreaudio.KAudioObjectPropertyElementMain),
 	}
 	if rc := coreaudio.AudioObjectGetPropertyData(uint32(coreaudio.KAudioObjectSystemObject), &addr, 0, nil, &size, unsafe.Pointer(&device)); rc != 0 {
-		return nil
+		return appleos.OSWorkgroup{}
 	}
 	var wg appleos.OSWorkgroup
 	size = uint32(unsafe.Sizeof(wg))
 	addr.MSelector = uint32(coreaudio.KAudioDevicePropertyIOThreadOSWorkgroup)
 	if rc := coreaudio.AudioObjectGetPropertyData(device, &addr, 0, nil, &size, unsafe.Pointer(&wg)); rc != 0 {
-		return nil
+		return appleos.OSWorkgroup{}
 	}
 	return wg
 }
@@ -240,7 +240,7 @@ func main() {
 
 	var wg appleos.OSWorkgroup
 	if !*noPromote {
-		if wg = defaultOutputWorkgroup(); wg == nil {
+		if wg = defaultOutputWorkgroup(); wg.ID == 0 {
 			log.Printf("device workgroup unavailable; promoting without joining")
 		}
 	}

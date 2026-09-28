@@ -501,10 +501,66 @@ func NewDateFormatter() DateFormatter {
 }
 
 // See: https://developer.apple.com/documentation/Foundation/NSCoding/init(coder:)
-func NewDateFormatterWithCoder(coder INSCoder) DateFormatter {
+func NewNSDateFormatterWithCoder(coder INSCoder) DateFormatter {
 	instance := getDateFormatterClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return DateFormatterFromID(rv)
+}
+
+// Deprecated: Use [NewNSDateFormatterWithCoder] instead.
+//
+//go:fix inline
+func NewDateFormatterWithCoder(coder INSCoder) DateFormatter {
+	return NewNSDateFormatterWithCoder(coder)
+}
+
+// Initializes and returns an [NSDateFormatter] instance that uses the OS X
+// 10.0 formatting behavior and the given date format string in its
+// conversions.
+//
+// format: The format for the receiver. See [Data Formatting Guide] for a list of
+// conversion specifiers permitted in date format strings.
+//
+// flag: A flag that specifies whether the receiver should process dates entered as
+// expressions in the vernacular (for example, “tomorrow”)—true means
+// that it should.
+//
+// # Return Value
+//
+// An initialized [NSDateFormatter] instance that uses `format` in its
+// conversions and that uses the OS X 10.0 formatting behavior.
+//
+// # Discussion
+//
+// [NSDateFormatter] attempts natural-language processing only after it fails
+// to interpret an entered string according to `format`. Natural-language
+// processing supports only a limited set of colloquial phrases, primarily in
+// English. It may give unexpected results, and its use is strongly
+// discouraged.
+//
+// The following example creates a date formatter with the format string (for
+// example) “Mar 15 1994” and then associates the formatter with the cells
+// of a form (`contactsForm`):
+//
+// # Special Considerations
+//
+// You cannot use this method to initialize a formatter with the OS X 10.4
+// formatting behavior, you must use `init`.
+//
+// See: https://developer.apple.com/documentation/Foundation/NSDateFormatter/initWithDateFormat:allowNaturalLanguage:
+//
+// [Data Formatting Guide]: https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/DataFormatting/DataFormatting.html#//apple_ref/doc/uid/10000029i
+func NewNSDateFormatterWithDateFormatAllowNaturalLanguage(format string, flag bool) DateFormatter {
+	instance := getDateFormatterClass().Alloc()
+	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDateFormat:allowNaturalLanguage:"), objc.String(format), flag)
+	return DateFormatterFromID(rv)
+}
+
+// Deprecated: Use [NewNSDateFormatterWithDateFormatAllowNaturalLanguage] instead.
+//
+//go:fix inline
+func NewDateFormatterWithDateFormatAllowNaturalLanguage(format string, flag bool) DateFormatter {
+	return NewNSDateFormatterWithDateFormatAllowNaturalLanguage(format, flag)
 }
 
 // Returns a date representation of a specified string that the system
@@ -1108,7 +1164,6 @@ func (d DateFormatter) SetLongEraSymbols(value []string) {
 //
 // [Calendar]: https://developer.apple.com/documentation/Foundation/Calendar
 // [Date]: https://developer.apple.com/documentation/Foundation/Date
-// [NSCalendarDate]: https://developer.apple.com/documentation/Foundation/NSCalendarDate
 func (d DateFormatter) GeneratesCalendarDates() bool {
 	rv := objc.Send[bool](d.ID, objc.Sel("generatesCalendarDates"))
 	return rv

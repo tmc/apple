@@ -107,10 +107,17 @@ func NewUnitAngle() UnitAngle {
 }
 
 // See: https://developer.apple.com/documentation/Foundation/NSCoding/init(coder:)
-func NewUnitAngleWithCoder(coder INSCoder) UnitAngle {
+func NewNSUnitAngleWithCoder(coder INSCoder) UnitAngle {
 	instance := getUnitAngleClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return UnitAngleFromID(rv)
+}
+
+// Deprecated: Use [NewNSUnitAngleWithCoder] instead.
+//
+//go:fix inline
+func NewUnitAngleWithCoder(coder INSCoder) UnitAngle {
+	return NewNSUnitAngleWithCoder(coder)
 }
 
 // Initializes a new unit with the specified symbol.
@@ -122,10 +129,17 @@ func NewUnitAngleWithCoder(coder INSCoder) UnitAngle {
 // A new unit with the specified symbol.
 //
 // See: https://developer.apple.com/documentation/Foundation/Unit/init(symbol:)
-func NewUnitAngleWithSymbol(symbol string) UnitAngle {
+func NewNSUnitAngleWithSymbol(symbol string) UnitAngle {
 	instance := getUnitAngleClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithSymbol:"), objc.String(symbol))
 	return UnitAngleFromID(rv)
+}
+
+// Deprecated: Use [NewNSUnitAngleWithSymbol] instead.
+//
+//go:fix inline
+func NewUnitAngleWithSymbol(symbol string) UnitAngle {
+	return NewNSUnitAngleWithSymbol(symbol)
 }
 
 // Initializes a dimensional unit with the symbol and unit converter you
@@ -145,10 +159,17 @@ func NewUnitAngleWithSymbol(symbol string) UnitAngle {
 // This is the designated initializer.
 //
 // See: https://developer.apple.com/documentation/Foundation/Dimension/init(symbol:converter:)
-func NewUnitAngleWithSymbolConverter(symbol string, converter INSUnitConverter) UnitAngle {
+func NewNSUnitAngleWithSymbolConverter(symbol string, converter INSUnitConverter) UnitAngle {
 	instance := getUnitAngleClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithSymbol:converter:"), objc.String(symbol), converter)
 	return UnitAngleFromID(rv)
+}
+
+// Deprecated: Use [NewNSUnitAngleWithSymbolConverter] instead.
+//
+//go:fix inline
+func NewUnitAngleWithSymbolConverter(symbol string, converter INSUnitConverter) UnitAngle {
+	return NewNSUnitAngleWithSymbolConverter(symbol, converter)
 }
 
 // The degrees unit of angle.

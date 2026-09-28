@@ -148,6 +148,13 @@ func NewIOUSBHostControllerInterface() IOUSBHostControllerInterface {
 	return rv
 }
 
+// Deprecated: Use [NewIOUSBHostControllerInterface] instead.
+//
+//go:fix inline
+func NewUSBHostControllerInterface() IOUSBHostControllerInterface {
+	return NewIOUSBHostControllerInterface()
+}
+
 // See: https://developer.apple.com/documentation/IOUSBHost/IOUSBHostControllerInterface/capabilities(forPort:)
 func (u IOUSBHostControllerInterface) CapabilitiesForPort(port uint) *IOUSBHostCIMessage {
 	rv := objc.Send[unsafe.Pointer](u.ID, objc.Sel("capabilitiesForPort:"), port)

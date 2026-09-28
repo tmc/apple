@@ -223,11 +223,25 @@ func NewNSError() NSError {
 	return rv
 }
 
+// Deprecated: Use [NewNSError] instead.
+//
+//go:fix inline
+func NewError() NSError {
+	return NewNSError()
+}
+
 // See: https://developer.apple.com/documentation/Foundation/NSError/init(coder:)
-func NewErrorWithCoder(coder INSCoder) NSError {
+func NewNSErrorWithCoder(coder INSCoder) NSError {
 	instance := getNSErrorClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSErrorFromID(rv)
+}
+
+// Deprecated: Use [NewNSErrorWithCoder] instead.
+//
+//go:fix inline
+func NewErrorWithCoder(coder INSCoder) NSError {
+	return NewNSErrorWithCoder(coder)
 }
 
 // Returns an [NSError] object initialized for a given domain and code with a
@@ -251,10 +265,17 @@ func NewErrorWithCoder(coder INSCoder) NSError {
 // This is the designated initializer for [NSError].
 //
 // See: https://developer.apple.com/documentation/Foundation/NSError/init(domain:code:userInfo:)
-func NewErrorWithDomainCodeUserInfo(domain NSErrorDomain, code int, dict INSDictionary) NSError {
+func NewNSErrorWithDomainCodeUserInfo(domain NSErrorDomain, code int, dict INSDictionary) NSError {
 	instance := getNSErrorClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDomain:code:userInfo:"), objc.String(string(domain)), code, dict)
 	return NSErrorFromID(rv)
+}
+
+// Deprecated: Use [NewNSErrorWithDomainCodeUserInfo] instead.
+//
+//go:fix inline
+func NewErrorWithDomainCodeUserInfo(domain NSErrorDomain, code int, dict INSDictionary) NSError {
+	return NewNSErrorWithDomainCodeUserInfo(domain, code, dict)
 }
 
 // Returns an [NSError] object initialized for a given domain and code with a
@@ -372,8 +393,8 @@ func (_NSErrorClass NSErrorClass) FileProviderErrorForCollisionWithItem(existing
 }
 
 // See: https://developer.apple.com/documentation/Foundation/NSError/fileProviderErrorForNonExistentItem(withIdentifier:)
-func (_NSErrorClass NSErrorClass) FileProviderErrorForNonExistentItemWithIdentifier(itemIdentifier INSString) NSError {
-	rv := objc.Send[objc.ID](objc.ID(_NSErrorClass.class), objc.Sel("fileProviderErrorForNonExistentItemWithIdentifier:"), itemIdentifier)
+func (_NSErrorClass NSErrorClass) FileProviderErrorForNonExistentItemWithIdentifier(itemIdentifier string) NSError {
+	rv := objc.Send[objc.ID](objc.ID(_NSErrorClass.class), objc.Sel("fileProviderErrorForNonExistentItemWithIdentifier:"), objc.String(itemIdentifier))
 	return NSErrorFromID(rv)
 }
 

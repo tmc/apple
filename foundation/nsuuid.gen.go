@@ -127,12 +127,12 @@ type INSUUID interface {
 	// Initializes a new UUID with the formatted string.
 	InitWithUUIDString(string_ string) NSUUID
 	// Initializes a new UUID with the given bytes.
-	InitWithUUIDBytes(bytes [16]byte) NSUUID
+	InitWithUUIDBytes(bytes *[16]byte) NSUUID
 
 	// Topic: Get UUID Values
 
 	// Returns the UUID as bytes.
-	GetUUIDBytes(uuid [16]byte)
+	GetUUIDBytes(uuid *[16]byte)
 	// The UUID as a string.
 	UUIDString() string
 
@@ -164,11 +164,25 @@ func NewNSUUID() NSUUID {
 	return rv
 }
 
+// Deprecated: Use [NewNSUUID] instead.
+//
+//go:fix inline
+func NewUUID() NSUUID {
+	return NewNSUUID()
+}
+
 // See: https://developer.apple.com/documentation/Foundation/NSUUID/init(coder:)
-func NewUUIDWithCoder(coder INSCoder) NSUUID {
+func NewNSUUIDWithCoder(coder INSCoder) NSUUID {
 	instance := getNSUUIDClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSUUIDFromID(rv)
+}
+
+// Deprecated: Use [NewNSUUIDWithCoder] instead.
+//
+//go:fix inline
+func NewUUIDWithCoder(coder INSCoder) NSUUID {
+	return NewNSUUIDWithCoder(coder)
 }
 
 // Initializes a new UUID with the given bytes.
@@ -180,10 +194,17 @@ func NewUUIDWithCoder(coder INSCoder) NSUUID {
 // A new UUID object.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSUUID/init(uuidBytes:)
-func NewUUIDWithUUIDBytes(bytes [16]byte) NSUUID {
+func NewNSUUIDWithUUIDBytes(bytes *[16]byte) NSUUID {
 	instance := getNSUUIDClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithUUIDBytes:"), bytes)
 	return NSUUIDFromID(rv)
+}
+
+// Deprecated: Use [NewNSUUIDWithUUIDBytes] instead.
+//
+//go:fix inline
+func NewUUIDWithUUIDBytes(bytes *[16]byte) NSUUID {
+	return NewNSUUIDWithUUIDBytes(bytes)
 }
 
 // Initializes a new UUID with the formatted string.
@@ -197,10 +218,17 @@ func NewUUIDWithUUIDBytes(bytes [16]byte) NSUUID {
 // A new UUID object. Returns `nil` for invalid strings.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSUUID/init(uuidString:)
-func NewUUIDWithUUIDString(string_ string) NSUUID {
+func NewNSUUIDWithUUIDString(string_ string) NSUUID {
 	instance := getNSUUIDClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithUUIDString:"), objc.String(string_))
 	return NSUUIDFromID(rv)
+}
+
+// Deprecated: Use [NewNSUUIDWithUUIDString] instead.
+//
+//go:fix inline
+func NewUUIDWithUUIDString(string_ string) NSUUID {
+	return NewNSUUIDWithUUIDString(string_)
 }
 
 // Initializes a new UUID with the formatted string.
@@ -228,7 +256,7 @@ func (u NSUUID) InitWithUUIDString(string_ string) NSUUID {
 // A new UUID object.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSUUID/init(uuidBytes:)
-func (u NSUUID) InitWithUUIDBytes(bytes [16]byte) NSUUID {
+func (u NSUUID) InitWithUUIDBytes(bytes *[16]byte) NSUUID {
 	rv := objc.Send[NSUUID](u.ID, objc.Sel("initWithUUIDBytes:"), bytes)
 	return rv
 }
@@ -238,7 +266,7 @@ func (u NSUUID) InitWithUUIDBytes(bytes [16]byte) NSUUID {
 // uuid: The value of uuid represented as raw bytes.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSUUID/getBytes(_:)
-func (u NSUUID) GetUUIDBytes(uuid [16]byte) {
+func (u NSUUID) GetUUIDBytes(uuid *[16]byte) {
 	objc.Send[objc.ID](u.ID, objc.Sel("getUUIDBytes:"), uuid)
 }
 

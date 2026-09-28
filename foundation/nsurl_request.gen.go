@@ -312,11 +312,25 @@ func NewNSURLRequest() NSURLRequest {
 	return rv
 }
 
+// Deprecated: Use [NewNSURLRequest] instead.
+//
+//go:fix inline
+func NewURLRequest() NSURLRequest {
+	return NewNSURLRequest()
+}
+
 // See: https://developer.apple.com/documentation/Foundation/NSCoding/init(coder:)
-func NewURLRequestWithCoder(coder INSCoder) NSURLRequest {
+func NewNSURLRequestWithCoder(coder INSCoder) NSURLRequest {
 	instance := getNSURLRequestClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSURLRequestFromID(rv)
+}
+
+// Deprecated: Use [NewNSURLRequestWithCoder] instead.
+//
+//go:fix inline
+func NewURLRequestWithCoder(coder INSCoder) NSURLRequest {
+	return NewNSURLRequestWithCoder(coder)
 }
 
 // Creates a URL request for a specified URL.
@@ -334,10 +348,17 @@ func NewURLRequestWithCoder(coder INSCoder) NSURLRequest {
 // (60 seconds).
 //
 // See: https://developer.apple.com/documentation/Foundation/NSURLRequest/init(url:)
-func NewURLRequestWithURL(URL INSURL) NSURLRequest {
+func NewNSURLRequestWithURL(URL INSURL) NSURLRequest {
 	instance := getNSURLRequestClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithURL:"), URL)
 	return NSURLRequestFromID(rv)
+}
+
+// Deprecated: Use [NewNSURLRequestWithURL] instead.
+//
+//go:fix inline
+func NewURLRequestWithURL(URL INSURL) NSURLRequest {
+	return NewNSURLRequestWithURL(URL)
 }
 
 // Creates a URL request with the specified URL, cache policy, and timeout
@@ -358,10 +379,17 @@ func NewURLRequestWithURL(URL INSURL) NSURLRequest {
 // This is the designated initializer for [NSURLRequest].
 //
 // See: https://developer.apple.com/documentation/Foundation/NSURLRequest/init(url:cachePolicy:timeoutInterval:)
-func NewURLRequestWithURLCachePolicyTimeoutInterval(URL INSURL, cachePolicy NSURLRequestCachePolicy, timeoutInterval float64) NSURLRequest {
+func NewNSURLRequestWithURLCachePolicyTimeoutInterval(URL INSURL, cachePolicy NSURLRequestCachePolicy, timeoutInterval float64) NSURLRequest {
 	instance := getNSURLRequestClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithURL:cachePolicy:timeoutInterval:"), URL, cachePolicy, timeoutInterval)
 	return NSURLRequestFromID(rv)
+}
+
+// Deprecated: Use [NewNSURLRequestWithURLCachePolicyTimeoutInterval] instead.
+//
+//go:fix inline
+func NewURLRequestWithURLCachePolicyTimeoutInterval(URL INSURL, cachePolicy NSURLRequestCachePolicy, timeoutInterval float64) NSURLRequest {
+	return NewNSURLRequestWithURLCachePolicyTimeoutInterval(URL, cachePolicy, timeoutInterval)
 }
 
 // Creates a URL request for a specified URL.

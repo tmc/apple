@@ -350,10 +350,17 @@ func NewXMLNode() XMLNode {
 // See: https://developer.apple.com/documentation/Foundation/XMLNode/init(kind:)
 //
 // [XMLNode.Kind]: https://developer.apple.com/documentation/Foundation/XMLNode/Kind-swift.enum
-func NewXMLNodeWithKind(kind NSXMLNodeKind) XMLNode {
+func NewNSXMLNodeWithKind(kind NSXMLNodeKind) XMLNode {
 	instance := getXMLNodeClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithKind:"), kind)
 	return XMLNodeFromID(rv)
+}
+
+// Deprecated: Use [NewNSXMLNodeWithKind] instead.
+//
+//go:fix inline
+func NewXMLNodeWithKind(kind NSXMLNodeKind) XMLNode {
+	return NewNSXMLNodeWithKind(kind)
 }
 
 // Returns an [NSXMLNode] instance initialized with the constant indicating
@@ -385,10 +392,17 @@ func NewXMLNodeWithKind(kind NSXMLNodeKind) XMLNode {
 // See: https://developer.apple.com/documentation/Foundation/XMLNode/init(kind:options:)
 //
 // [XMLNode.Kind]: https://developer.apple.com/documentation/Foundation/XMLNode/Kind-swift.enum
-func NewXMLNodeWithKindOptions(kind NSXMLNodeKind, options NSXMLNodeOptions) XMLNode {
+func NewNSXMLNodeWithKindOptions(kind NSXMLNodeKind, options NSXMLNodeOptions) XMLNode {
 	instance := getXMLNodeClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithKind:options:"), kind, options)
 	return XMLNodeFromID(rv)
+}
+
+// Deprecated: Use [NewNSXMLNodeWithKindOptions] instead.
+//
+//go:fix inline
+func NewXMLNodeWithKindOptions(kind NSXMLNodeKind, options NSXMLNodeOptions) XMLNode {
+	return NewNSXMLNodeWithKindOptions(kind, options)
 }
 
 // Returns an [NSXMLNode] instance initialized with the constant indicating
@@ -1108,8 +1122,6 @@ func (x XMLNode) SetObjectValue(value objectivec.IObject) {
 // registered for that object type.
 //
 // See: https://developer.apple.com/documentation/Foundation/XMLNode/stringValue
-//
-// [NSCalendarDate]: https://developer.apple.com/documentation/Foundation/NSCalendarDate
 func (x XMLNode) StringValue() string {
 	rv := objc.Send[objc.ID](x.ID, objc.Sel("stringValue"))
 	return NSStringFromID(rv).String()

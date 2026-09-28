@@ -183,11 +183,25 @@ func NewNSOrthography() NSOrthography {
 	return rv
 }
 
+// Deprecated: Use [NewNSOrthography] instead.
+//
+//go:fix inline
+func NewOrthography() NSOrthography {
+	return NewNSOrthography()
+}
+
 // See: https://developer.apple.com/documentation/Foundation/NSOrthography/init(coder:)
-func NewOrthographyWithCoder(coder INSCoder) NSOrthography {
+func NewNSOrthographyWithCoder(coder INSCoder) NSOrthography {
 	instance := getNSOrthographyClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSOrthographyFromID(rv)
+}
+
+// Deprecated: Use [NewNSOrthographyWithCoder] instead.
+//
+//go:fix inline
+func NewOrthographyWithCoder(coder INSCoder) NSOrthography {
+	return NewNSOrthographyWithCoder(coder)
 }
 
 // Creates an orthography object with the specified dominant script and
@@ -211,10 +225,17 @@ func NewOrthographyWithCoder(coder INSCoder) NSOrthography {
 // one or more languages.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSOrthography/init(dominantScript:languageMap:)
-func NewOrthographyWithDominantScriptLanguageMap(script string, map_ INSDictionary) NSOrthography {
+func NewNSOrthographyWithDominantScriptLanguageMap(script string, map_ INSDictionary) NSOrthography {
 	instance := getNSOrthographyClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDominantScript:languageMap:"), objc.String(script), map_)
 	return NSOrthographyFromID(rv)
+}
+
+// Deprecated: Use [NewNSOrthographyWithDominantScriptLanguageMap] instead.
+//
+//go:fix inline
+func NewOrthographyWithDominantScriptLanguageMap(script string, map_ INSDictionary) NSOrthography {
+	return NewNSOrthographyWithDominantScriptLanguageMap(script, map_)
 }
 
 // Creates an orthography object with the specified dominant script and

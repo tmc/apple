@@ -120,6 +120,13 @@ func NewIOUSBHostCIControllerStateMachine() IOUSBHostCIControllerStateMachine {
 	return rv
 }
 
+// Deprecated: Use [NewIOUSBHostCIControllerStateMachine] instead.
+//
+//go:fix inline
+func NewUSBHostCIControllerStateMachine() IOUSBHostCIControllerStateMachine {
+	return NewIOUSBHostCIControllerStateMachine()
+}
+
 // See: https://developer.apple.com/documentation/IOUSBHost/IOUSBHostCIControllerStateMachine/enqueueUpdatedFrame(_:timestamp:)
 func (u IOUSBHostCIControllerStateMachine) EnqueueUpdatedFrameTimestampError(frame uint64, timestamp uint64) (bool, error) {
 	var errorPtr objc.ID

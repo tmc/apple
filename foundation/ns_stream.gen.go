@@ -4,6 +4,7 @@ package foundation
 
 import (
 	"sync"
+	"unsafe"
 
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
@@ -351,8 +352,8 @@ func (s Stream) RemoveFromRunLoopForMode(aRunLoop INSRunLoop, mode NSRunLoopMode
 // See: https://developer.apple.com/documentation/Foundation/Stream/getBoundStreams(withBufferSize:inputStream:outputStream:)
 //
 // [CFStreamCreateBoundPair(_:_:_:_:)]: https://developer.apple.com/documentation/CoreFoundation/CFStreamCreateBoundPair(_:_:_:_:)
-func (_StreamClass StreamClass) GetBoundStreamsWithBufferSizeInputStreamOutputStream(bufferSize uint, inputStream INSInputStream, outputStream INSOutputStream) {
-	objc.Send[objc.ID](objc.ID(_StreamClass.class), objc.Sel("getBoundStreamsWithBufferSize:inputStream:outputStream:"), bufferSize, inputStream, outputStream)
+func (_StreamClass StreamClass) GetBoundStreamsWithBufferSizeInputStreamOutputStream(bufferSize uint, inputStream *NSInputStream, outputStream *NSOutputStream) {
+	objc.Send[objc.ID](objc.ID(_StreamClass.class), objc.Sel("getBoundStreamsWithBufferSize:inputStream:outputStream:"), bufferSize, unsafe.Pointer(inputStream), unsafe.Pointer(outputStream))
 }
 
 // Sets the receiver’s delegate.

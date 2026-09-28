@@ -177,6 +177,13 @@ func NewNSMorphology() NSMorphology {
 	return rv
 }
 
+// Deprecated: Use [NewNSMorphology] instead.
+//
+//go:fix inline
+func NewMorphology() NSMorphology {
+	return NewNSMorphology()
+}
+
 // See: https://developer.apple.com/documentation/Foundation/NSCoding/init(coder:)
 func (m NSMorphology) InitWithCoder(coder INSCoder) NSMorphology {
 	rv := objc.Send[NSMorphology](m.ID, objc.Sel("initWithCoder:"), coder)

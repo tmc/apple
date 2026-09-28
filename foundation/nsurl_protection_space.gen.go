@@ -168,10 +168,17 @@ func NewURLProtectionSpace() URLProtectionSpace {
 }
 
 // See: https://developer.apple.com/documentation/Foundation/NSCoding/init(coder:)
-func NewURLProtectionSpaceWithCoder(coder INSCoder) URLProtectionSpace {
+func NewNSURLProtectionSpaceWithCoder(coder INSCoder) URLProtectionSpace {
 	instance := getURLProtectionSpaceClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return URLProtectionSpaceFromID(rv)
+}
+
+// Deprecated: Use [NewNSURLProtectionSpaceWithCoder] instead.
+//
+//go:fix inline
+func NewURLProtectionSpaceWithCoder(coder INSCoder) URLProtectionSpace {
+	return NewNSURLProtectionSpaceWithCoder(coder)
 }
 
 // Creates a protection space object from the given host, port, protocol,
@@ -204,10 +211,17 @@ func NewURLProtectionSpaceWithCoder(coder INSCoder) URLProtectionSpace {
 //
 // [NSURLAuthenticationMethodDefault]: https://developer.apple.com/documentation/Foundation/NSURLAuthenticationMethodDefault
 // [NSURLProtectionSpace authentication method constants]: https://developer.apple.com/documentation/Foundation/nsurlprotectionspace-authentication-method-constants
-func NewURLProtectionSpaceWithHostPortProtocolRealmAuthenticationMethod(host string, port int, protocol_ string, realm string, authenticationMethod string) URLProtectionSpace {
+func NewNSURLProtectionSpaceWithHostPortProtocolRealmAuthenticationMethod(host string, port int, protocol_ string, realm string, authenticationMethod string) URLProtectionSpace {
 	instance := getURLProtectionSpaceClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithHost:port:protocol:realm:authenticationMethod:"), objc.String(host), port, objc.String(protocol_), objc.String(realm), objc.String(authenticationMethod))
 	return URLProtectionSpaceFromID(rv)
+}
+
+// Deprecated: Use [NewNSURLProtectionSpaceWithHostPortProtocolRealmAuthenticationMethod] instead.
+//
+//go:fix inline
+func NewURLProtectionSpaceWithHostPortProtocolRealmAuthenticationMethod(host string, port int, protocol_ string, realm string, authenticationMethod string) URLProtectionSpace {
+	return NewNSURLProtectionSpaceWithHostPortProtocolRealmAuthenticationMethod(host, port, protocol_, realm, authenticationMethod)
 }
 
 // Creates a protection space object representing a proxy server.
@@ -239,10 +253,17 @@ func NewURLProtectionSpaceWithHostPortProtocolRealmAuthenticationMethod(host str
 // [NSURLProtectionSpace proxy types]: https://developer.apple.com/documentation/Foundation/nsurlprotectionspace-proxy-types
 // [NSURLAuthenticationMethodDefault]: https://developer.apple.com/documentation/Foundation/NSURLAuthenticationMethodDefault
 // [NSURLProtectionSpace authentication method constants]: https://developer.apple.com/documentation/Foundation/nsurlprotectionspace-authentication-method-constants
-func NewURLProtectionSpaceWithProxyHostPortTypeRealmAuthenticationMethod(host string, port int, type_ string, realm string, authenticationMethod string) URLProtectionSpace {
+func NewNSURLProtectionSpaceWithProxyHostPortTypeRealmAuthenticationMethod(host string, port int, type_ string, realm string, authenticationMethod string) URLProtectionSpace {
 	instance := getURLProtectionSpaceClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithProxyHost:port:type:realm:authenticationMethod:"), objc.String(host), port, objc.String(type_), objc.String(realm), objc.String(authenticationMethod))
 	return URLProtectionSpaceFromID(rv)
+}
+
+// Deprecated: Use [NewNSURLProtectionSpaceWithProxyHostPortTypeRealmAuthenticationMethod] instead.
+//
+//go:fix inline
+func NewURLProtectionSpaceWithProxyHostPortTypeRealmAuthenticationMethod(host string, port int, type_ string, realm string, authenticationMethod string) URLProtectionSpace {
+	return NewNSURLProtectionSpaceWithProxyHostPortTypeRealmAuthenticationMethod(host, port, type_, realm, authenticationMethod)
 }
 
 // Creates a protection space object from the given host, port, protocol,

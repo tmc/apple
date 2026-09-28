@@ -84,6 +84,10 @@ func (nc NSMutableDataClass) Alloc() NSMutableData {
 //
 //   - [NSMutableData.MutableBytes]: A pointer to the data contained by the mutable data object.
 //
+// # Counting Bytes
+//
+//   - [NSMutableData.SetLength]: The number of bytes contained in the mutable data object.
+//
 // # Adding Bytes
 //
 //   - [NSMutableData.AppendBytesLength]: Appends to the receiver a given number of bytes from a given buffer.
@@ -132,6 +136,10 @@ func NSMutableDataFromID(id objc.ID) NSMutableData {
 //
 //   - [INSMutableData.MutableBytes]: A pointer to the data contained by the mutable data object.
 //
+// # Counting Bytes
+//
+//   - [INSMutableData.SetLength]: The number of bytes contained in the mutable data object.
+//
 // # Adding Bytes
 //
 //   - [INSMutableData.AppendBytesLength]: Appends to the receiver a given number of bytes from a given buffer.
@@ -165,6 +173,11 @@ type INSMutableData interface {
 
 	// A pointer to the data contained by the mutable data object.
 	MutableBytes() unsafe.Pointer
+
+	// Topic: Counting Bytes
+
+	// The number of bytes contained in the mutable data object.
+	SetLength(value uint)
 
 	// Topic: Adding Bytes
 
@@ -213,6 +226,13 @@ func NewNSMutableData() NSMutableData {
 	return rv
 }
 
+// Deprecated: Use [NewNSMutableData] instead.
+//
+//go:fix inline
+func NewMutableData() NSMutableData {
+	return NewNSMutableData()
+}
+
 // Initializes a data object with the given Base64 encoded data.
 //
 // base64Data: A Base64, UTF-8 encoded data object.
@@ -235,10 +255,17 @@ func NewNSMutableData() NSMutableData {
 // See: https://developer.apple.com/documentation/Foundation/NSData/init(base64EncodedData:options:)
 //
 // [NSData.Base64DecodingOptions]: https://developer.apple.com/documentation/Foundation/NSData/Base64DecodingOptions
-func NewMutableDataWithBase64EncodedDataOptions(base64Data INSData, options NSDataBase64DecodingOptions) NSMutableData {
+func NewNSMutableDataWithBase64EncodedDataOptions(base64Data INSData, options NSDataBase64DecodingOptions) NSMutableData {
 	instance := getNSMutableDataClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithBase64EncodedData:options:"), base64Data, options)
 	return NSMutableDataFromID(rv)
+}
+
+// Deprecated: Use [NewNSMutableDataWithBase64EncodedDataOptions] instead.
+//
+//go:fix inline
+func NewMutableDataWithBase64EncodedDataOptions(base64Data INSData, options NSDataBase64DecodingOptions) NSMutableData {
+	return NewNSMutableDataWithBase64EncodedDataOptions(base64Data, options)
 }
 
 // Initializes a data object with the given Base64 encoded string.
@@ -263,10 +290,17 @@ func NewMutableDataWithBase64EncodedDataOptions(base64Data INSData, options NSDa
 // See: https://developer.apple.com/documentation/Foundation/NSData/init(base64EncodedString:options:)
 //
 // [NSData.Base64DecodingOptions]: https://developer.apple.com/documentation/Foundation/NSData/Base64DecodingOptions
-func NewMutableDataWithBase64EncodedStringOptions(base64String string, options NSDataBase64DecodingOptions) NSMutableData {
+func NewNSMutableDataWithBase64EncodedStringOptions(base64String string, options NSDataBase64DecodingOptions) NSMutableData {
 	instance := getNSMutableDataClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithBase64EncodedString:options:"), objc.String(base64String), options)
 	return NSMutableDataFromID(rv)
+}
+
+// Deprecated: Use [NewNSMutableDataWithBase64EncodedStringOptions] instead.
+//
+//go:fix inline
+func NewMutableDataWithBase64EncodedStringOptions(base64String string, options NSDataBase64DecodingOptions) NSMutableData {
+	return NewNSMutableDataWithBase64EncodedStringOptions(base64String, options)
 }
 
 // Initializes a data object initialized with the given Base64 encoded string.
@@ -287,10 +321,17 @@ func NewMutableDataWithBase64EncodedStringOptions(base64String string, options N
 // unknown characters.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSData/init(base64Encoding:)
-func NewMutableDataWithBase64Encoding(base64String string) NSMutableData {
+func NewNSMutableDataWithBase64Encoding(base64String string) NSMutableData {
 	instance := getNSMutableDataClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithBase64Encoding:"), objc.String(base64String))
 	return NSMutableDataFromID(rv)
+}
+
+// Deprecated: Use [NewNSMutableDataWithBase64Encoding] instead.
+//
+//go:fix inline
+func NewMutableDataWithBase64Encoding(base64String string) NSMutableData {
+	return NewNSMutableDataWithBase64Encoding(base64String)
 }
 
 // Initializes a data object filled with a given number of bytes copied from a
@@ -303,10 +344,17 @@ func NewMutableDataWithBase64Encoding(base64String string) NSMutableData {
 // original receiver.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSData/init(bytes:length:)
-func NewMutableDataWithBytesLength(bytes []byte) NSMutableData {
+func NewNSMutableDataWithBytesLength(bytes []byte) NSMutableData {
 	instance := getNSMutableDataClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithBytes:length:"), objc.BytesPointer(bytes), uint(len(bytes)))
 	return NSMutableDataFromID(rv)
+}
+
+// Deprecated: Use [NewNSMutableDataWithBytesLength] instead.
+//
+//go:fix inline
+func NewMutableDataWithBytesLength(bytes []byte) NSMutableData {
+	return NewNSMutableDataWithBytesLength(bytes)
 }
 
 // Initializes a data object filled with a given number of bytes of data from
@@ -331,10 +379,17 @@ func NewMutableDataWithBytesLength(bytes []byte) NSMutableData {
 // with `malloc`.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSData/init(bytesNoCopy:length:)
-func NewMutableDataWithBytesNoCopyLength(bytes unsafe.Pointer, length uint) NSMutableData {
+func NewNSMutableDataWithBytesNoCopyLength(bytes unsafe.Pointer, length uint) NSMutableData {
 	instance := getNSMutableDataClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithBytesNoCopy:length:"), bytes, length)
 	return NSMutableDataFromID(rv)
+}
+
+// Deprecated: Use [NewNSMutableDataWithBytesNoCopyLength] instead.
+//
+//go:fix inline
+func NewMutableDataWithBytesNoCopyLength(bytes unsafe.Pointer, length uint) NSMutableData {
+	return NewNSMutableDataWithBytesNoCopyLength(bytes, length)
 }
 
 // Initializes a newly allocated data object by adding the given number of
@@ -350,10 +405,17 @@ func NewMutableDataWithBytesNoCopyLength(bytes unsafe.Pointer, length uint) NSMu
 // frees it on deallocation.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSData/init(bytesNoCopy:length:freeWhenDone:)
-func NewMutableDataWithBytesNoCopyLengthFreeWhenDone(bytes unsafe.Pointer, length uint, b bool) NSMutableData {
+func NewNSMutableDataWithBytesNoCopyLengthFreeWhenDone(bytes unsafe.Pointer, length uint, b bool) NSMutableData {
 	instance := getNSMutableDataClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithBytesNoCopy:length:freeWhenDone:"), bytes, length, b)
 	return NSMutableDataFromID(rv)
+}
+
+// Deprecated: Use [NewNSMutableDataWithBytesNoCopyLengthFreeWhenDone] instead.
+//
+//go:fix inline
+func NewMutableDataWithBytesNoCopyLengthFreeWhenDone(bytes unsafe.Pointer, length uint, b bool) NSMutableData {
+	return NewNSMutableDataWithBytesNoCopyLengthFreeWhenDone(bytes, length, b)
 }
 
 // Returns an initialized mutable data object capable of holding the specified
@@ -380,17 +442,31 @@ func NewMutableDataWithBytesNoCopyLengthFreeWhenDone(bytes unsafe.Pointer, lengt
 // nearest full page.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSMutableData/init(capacity:)
-func NewMutableDataWithCapacity(capacity uint) NSMutableData {
+func NewNSMutableDataWithCapacity(capacity uint) NSMutableData {
 	instance := getNSMutableDataClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCapacity:"), capacity)
 	return NSMutableDataFromID(rv)
 }
 
+// Deprecated: Use [NewNSMutableDataWithCapacity] instead.
+//
+//go:fix inline
+func NewMutableDataWithCapacity(capacity uint) NSMutableData {
+	return NewNSMutableDataWithCapacity(capacity)
+}
+
 // See: https://developer.apple.com/documentation/Foundation/NSData/init(coder:)
-func NewMutableDataWithCoder(coder INSCoder) NSMutableData {
+func NewNSMutableDataWithCoder(coder INSCoder) NSMutableData {
 	instance := getNSMutableDataClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSMutableDataFromID(rv)
+}
+
+// Deprecated: Use [NewNSMutableDataWithCoder] instead.
+//
+//go:fix inline
+func NewMutableDataWithCoder(coder INSCoder) NSMutableData {
+	return NewNSMutableDataWithCoder(coder)
 }
 
 // Initializes a data object with the content of the file at a given path.
@@ -408,10 +484,17 @@ func NewMutableDataWithCoder(coder INSCoder) NSMutableData {
 // [NSPurgeableData.InitWithContentsOfFileOptionsError] with no options.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSData/init(contentsOfFile:)
-func NewMutableDataWithContentsOfFile(path string) NSMutableData {
+func NewNSMutableDataWithContentsOfFile(path string) NSMutableData {
 	instance := getNSMutableDataClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithContentsOfFile:"), objc.String(path))
 	return NSMutableDataFromID(rv)
+}
+
+// Deprecated: Use [NewNSMutableDataWithContentsOfFile] instead.
+//
+//go:fix inline
+func NewMutableDataWithContentsOfFile(path string) NSMutableData {
+	return NewNSMutableDataWithContentsOfFile(path)
 }
 
 // Initializes a data object with the content of the file at a given path.
@@ -431,7 +514,7 @@ func NewMutableDataWithContentsOfFile(path string) NSMutableData {
 // See: https://developer.apple.com/documentation/Foundation/NSData/init(contentsOfFile:options:)
 //
 // [NSData.ReadingOptions]: https://developer.apple.com/documentation/Foundation/NSData/ReadingOptions
-func NewMutableDataWithContentsOfFileOptionsError(path string, readOptionsMask NSDataReadingOptions) (NSMutableData, error) {
+func NewNSMutableDataWithContentsOfFileOptionsError(path string, readOptionsMask NSDataReadingOptions) (NSMutableData, error) {
 	var errorPtr objc.ID
 	instance := getNSMutableDataClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithContentsOfFile:options:error:"), objc.String(path), readOptionsMask, unsafe.Pointer(&errorPtr))
@@ -445,15 +528,53 @@ func NewMutableDataWithContentsOfFileOptionsError(path string, readOptionsMask N
 	return NSMutableDataFromID(rv), nil
 }
 
+// Deprecated: Use [NewNSMutableDataWithContentsOfFileOptionsError] instead.
+//
+//go:fix inline
+func NewMutableDataWithContentsOfFileOptionsError(path string, readOptionsMask NSDataReadingOptions) (NSMutableData, error) {
+	return NewNSMutableDataWithContentsOfFileOptionsError(path, readOptionsMask)
+}
+
+// Initializes a data object with the contents of the mapped file specified by
+// a given path.
+//
+// path: The absolute path of the file from which to read data.
+//
+// # Return Value
+//
+// A data object initialized by reading into it the mapped file specified by
+// `path`.
+//
+// See: https://developer.apple.com/documentation/Foundation/NSData/init(contentsOfMappedFile:)
+func NewNSMutableDataWithContentsOfMappedFile(path string) NSMutableData {
+	instance := getNSMutableDataClass().Alloc()
+	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithContentsOfMappedFile:"), objc.String(path))
+	return NSMutableDataFromID(rv)
+}
+
+// Deprecated: Use [NewNSMutableDataWithContentsOfMappedFile] instead.
+//
+//go:fix inline
+func NewMutableDataWithContentsOfMappedFile(path string) NSMutableData {
+	return NewNSMutableDataWithContentsOfMappedFile(path)
+}
+
 // See: https://developer.apple.com/documentation/Foundation/NSData/init(contentsOf:)
-func NewMutableDataWithContentsOfURL(url INSURL) NSMutableData {
+func NewNSMutableDataWithContentsOfURL(url INSURL) NSMutableData {
 	instance := getNSMutableDataClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithContentsOfURL:"), url)
 	return NSMutableDataFromID(rv)
 }
 
+// Deprecated: Use [NewNSMutableDataWithContentsOfURL] instead.
+//
+//go:fix inline
+func NewMutableDataWithContentsOfURL(url INSURL) NSMutableData {
+	return NewNSMutableDataWithContentsOfURL(url)
+}
+
 // See: https://developer.apple.com/documentation/Foundation/NSData/init(contentsOf:options:)
-func NewMutableDataWithContentsOfURLOptionsError(url INSURL, readOptionsMask NSDataReadingOptions) (NSMutableData, error) {
+func NewNSMutableDataWithContentsOfURLOptionsError(url INSURL, readOptionsMask NSDataReadingOptions) (NSMutableData, error) {
 	var errorPtr objc.ID
 	instance := getNSMutableDataClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithContentsOfURL:options:error:"), url, readOptionsMask, unsafe.Pointer(&errorPtr))
@@ -467,6 +588,13 @@ func NewMutableDataWithContentsOfURLOptionsError(url INSURL, readOptionsMask NSD
 	return NSMutableDataFromID(rv), nil
 }
 
+// Deprecated: Use [NewNSMutableDataWithContentsOfURLOptionsError] instead.
+//
+//go:fix inline
+func NewMutableDataWithContentsOfURLOptionsError(url INSURL, readOptionsMask NSDataReadingOptions) (NSMutableData, error) {
+	return NewNSMutableDataWithContentsOfURLOptionsError(url, readOptionsMask)
+}
+
 // Initializes a data object with the contents of another data object.
 //
 // data: A data object.
@@ -476,10 +604,17 @@ func NewMutableDataWithContentsOfURLOptionsError(url INSURL, readOptionsMask NSD
 // A data object initialized with the contents `data`.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSData/init(data:)
-func NewMutableDataWithData(data INSData) NSMutableData {
+func NewNSMutableDataWithData(data INSData) NSMutableData {
 	instance := getNSMutableDataClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithData:"), data)
 	return NSMutableDataFromID(rv)
+}
+
+// Deprecated: Use [NewNSMutableDataWithData] instead.
+//
+//go:fix inline
+func NewMutableDataWithData(data INSData) NSMutableData {
+	return NewNSMutableDataWithData(data)
 }
 
 // Initializes and returns a mutable data object containing a given number of
@@ -493,10 +628,17 @@ func NewMutableDataWithData(data INSData) NSMutableData {
 // returned object has the same memory alignment guarantees as `malloc(_:)`.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSMutableData/init(length:)
-func NewMutableDataWithLength(length uint) NSMutableData {
+func NewNSMutableDataWithLength(length uint) NSMutableData {
 	instance := getNSMutableDataClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithLength:"), length)
 	return NSMutableDataFromID(rv)
+}
+
+// Deprecated: Use [NewNSMutableDataWithLength] instead.
+//
+//go:fix inline
+func NewMutableDataWithLength(length uint) NSMutableData {
+	return NewNSMutableDataWithLength(length)
 }
 
 // Returns an initialized mutable data object capable of holding the specified
@@ -795,4 +937,11 @@ func (_NSMutableDataClass NSMutableDataClass) DataWithLength(length uint) NSMuta
 func (m NSMutableData) MutableBytes() unsafe.Pointer {
 	rv := objc.Send[unsafe.Pointer](m.ID, objc.Sel("mutableBytes"))
 	return rv
+}
+
+// SetLength sets the length property. The superclass provides its getter.
+//
+// See: https://developer.apple.com/documentation/Foundation/NSMutableData/length
+func (m NSMutableData) SetLength(value uint) {
+	objc.Send[struct{}](m.ID, objc.Sel("setLength:"), value)
 }

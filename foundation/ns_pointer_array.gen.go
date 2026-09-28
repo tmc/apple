@@ -192,11 +192,25 @@ func NewNSPointerArray() NSPointerArray {
 	return rv
 }
 
+// Deprecated: Use [NewNSPointerArray] instead.
+//
+//go:fix inline
+func NewPointerArray() NSPointerArray {
+	return NewNSPointerArray()
+}
+
 // See: https://developer.apple.com/documentation/Foundation/NSPointerArray/init(coder:)
-func NewPointerArrayWithCoder(coder INSCoder) NSPointerArray {
+func NewNSPointerArrayWithCoder(coder INSCoder) NSPointerArray {
 	instance := getNSPointerArrayClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSPointerArrayFromID(rv)
+}
+
+// Deprecated: Use [NewNSPointerArrayWithCoder] instead.
+//
+//go:fix inline
+func NewPointerArrayWithCoder(coder INSCoder) NSPointerArray {
+	return NewNSPointerArrayWithCoder(coder)
 }
 
 // Initializes the receiver to use the given options.
@@ -208,10 +222,17 @@ func NewPointerArrayWithCoder(coder INSCoder) NSPointerArray {
 // The receiver, initialized to use the given options.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSPointerArray/init(options:)
-func NewPointerArrayWithOptions(options NSPointerFunctionsOptions) NSPointerArray {
+func NewNSPointerArrayWithOptions(options NSPointerFunctionsOptions) NSPointerArray {
 	instance := getNSPointerArrayClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithOptions:"), options)
 	return NSPointerArrayFromID(rv)
+}
+
+// Deprecated: Use [NewNSPointerArrayWithOptions] instead.
+//
+//go:fix inline
+func NewPointerArrayWithOptions(options NSPointerFunctionsOptions) NSPointerArray {
+	return NewNSPointerArrayWithOptions(options)
 }
 
 // Initializes the receiver to use the given functions.
@@ -223,10 +244,17 @@ func NewPointerArrayWithOptions(options NSPointerFunctionsOptions) NSPointerArra
 // The receiver, initialized to use the given functions.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSPointerArray/init(pointerFunctions:)
-func NewPointerArrayWithPointerFunctions(functions INSPointerFunctions) NSPointerArray {
+func NewNSPointerArrayWithPointerFunctions(functions INSPointerFunctions) NSPointerArray {
 	instance := getNSPointerArrayClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithPointerFunctions:"), functions)
 	return NSPointerArrayFromID(rv)
+}
+
+// Deprecated: Use [NewNSPointerArrayWithPointerFunctions] instead.
+//
+//go:fix inline
+func NewPointerArrayWithPointerFunctions(functions INSPointerFunctions) NSPointerArray {
+	return NewNSPointerArrayWithPointerFunctions(functions)
 }
 
 // Initializes the receiver to use the given options.

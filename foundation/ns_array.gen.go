@@ -445,9 +445,9 @@ type INSArray interface {
 	// Analyzes the array and returns a “hint” that speeds the sorting of the array when the hint is supplied to [sortedArray(_:context:hint:)](<https://developer.apple.com/documentation/Foundation/NSArray/sortedArray(_:context:hint:)>).
 	SortedArrayHint() INSData
 	// Returns a new array that lists the receiving array’s elements in ascending order as defined by the comparison function `comparator`.
-	SortedArrayUsingFunctionContext(comparator func(objectivec.IObject, objectivec.IObject, unsafe.Pointer) int, context unsafe.Pointer) []objectivec.IObject
+	SortedArrayUsingFunctionContext(comparator func(objc.ID, objc.ID, unsafe.Pointer) int, context unsafe.Pointer) []objectivec.IObject
 	// Returns a new array that lists the receiving array’s elements in ascending order as defined by the comparison function `comparator`.
-	SortedArrayUsingFunctionContextHint(comparator func(objectivec.IObject, objectivec.IObject, unsafe.Pointer) int, context unsafe.Pointer, hint INSData) []objectivec.IObject
+	SortedArrayUsingFunctionContextHint(comparator func(objc.ID, objc.ID, unsafe.Pointer) int, context unsafe.Pointer, hint INSData) []objectivec.IObject
 	// Returns a copy of the receiving array sorted as specified by a given array of sort descriptors.
 	SortedArrayUsingDescriptors(sortDescriptors []NSSortDescriptor) []objectivec.IObject
 	// Returns an array that lists the receiving array’s elements in ascending order, as determined by the comparison method specified by a given selector.
@@ -541,6 +541,13 @@ func NewNSArray() NSArray {
 	return rv
 }
 
+// Deprecated: Use [NewNSArray] instead.
+//
+//go:fix inline
+func NewArray() NSArray {
+	return NewNSArray()
+}
+
 // Initializes a newly allocated array by placing in it the objects contained
 // in a given array.
 //
@@ -557,10 +564,17 @@ func NewNSArray() NSArray {
 // modified.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSArray/init(array:)-o72h
-func NewArrayWithArray(array []objectivec.IObject) NSArray {
+func NewNSArrayWithArray(array []objectivec.IObject) NSArray {
 	instance := getNSArrayClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithArray:"), objectivec.IObjectSliceToNSArray(array))
 	return NSArrayFromID(rv)
+}
+
+// Deprecated: Use [NewNSArrayWithArray] instead.
+//
+//go:fix inline
+func NewArrayWithArray(array []objectivec.IObject) NSArray {
+	return NewNSArrayWithArray(array)
 }
 
 // Initializes a newly allocated array using `anArray` as the source of data
@@ -597,10 +611,17 @@ func NewArrayWithArray(array []objectivec.IObject) NSArray {
 // See: https://developer.apple.com/documentation/Foundation/NSArray/init(array:copyItems:)
 //
 // [copyWithZone:]: https://developer.apple.com/documentation/ObjectiveC/NSObject-swift.class/copyWithZone:
-func NewArrayWithArrayCopyItems(array []objectivec.IObject, flag bool) NSArray {
+func NewNSArrayWithArrayCopyItems(array []objectivec.IObject, flag bool) NSArray {
 	instance := getNSArrayClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithArray:copyItems:"), objectivec.IObjectSliceToNSArray(array), flag)
 	return NSArrayFromID(rv)
+}
+
+// Deprecated: Use [NewNSArrayWithArrayCopyItems] instead.
+//
+//go:fix inline
+func NewArrayWithArrayCopyItems(array []objectivec.IObject, flag bool) NSArray {
+	return NewNSArrayWithArrayCopyItems(array, flag)
 }
 
 // # Return Value
@@ -608,10 +629,17 @@ func NewArrayWithArrayCopyItems(array []objectivec.IObject, flag bool) NSArray {
 // # Discussion
 //
 // See: https://developer.apple.com/documentation/Foundation/NSArray/init(coder:)
-func NewArrayWithCoder(coder INSCoder) NSArray {
+func NewNSArrayWithCoder(coder INSCoder) NSArray {
 	instance := getNSArrayClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSArrayFromID(rv)
+}
+
+// Deprecated: Use [NewNSArrayWithCoder] instead.
+//
+//go:fix inline
+func NewArrayWithCoder(coder INSCoder) NSArray {
+	return NewNSArrayWithCoder(coder)
 }
 
 // Creates and returns an array containing a given object.
@@ -628,9 +656,16 @@ func NewArrayWithCoder(coder INSCoder) NSArray {
 // create an array containing a given object:
 //
 // See: https://developer.apple.com/documentation/Foundation/NSArray/init(object:)
-func NewArrayWithObject(anObject objectivec.IObject) NSArray {
+func NewNSArrayWithObject(anObject objectivec.IObject) NSArray {
 	rv := objc.Send[objc.ID](objc.ID(getNSArrayClass().class), objc.Sel("arrayWithObject:"), anObject)
 	return NSArrayFromID(rv)
+}
+
+// Deprecated: Use [NewNSArrayWithObject] instead.
+//
+//go:fix inline
+func NewArrayWithObject(anObject objectivec.IObject) NSArray {
+	return NewNSArrayWithObject(anObject)
 }
 
 // Initializes a newly allocated array by placing in it the objects in the
@@ -654,10 +689,17 @@ func NewArrayWithObject(anObject objectivec.IObject) NSArray {
 // This method is a designated initializer.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSArray/initWithObjects:
-func NewArrayWithObjects(firstObj objectivec.IObject) NSArray {
+func NewNSArrayWithObjects(firstObj objectivec.IObject) NSArray {
 	instance := getNSArrayClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithObjects:"), firstObj)
 	return NSArrayFromID(rv)
+}
+
+// Deprecated: Use [NewNSArrayWithObjects] instead.
+//
+//go:fix inline
+func NewArrayWithObjects(firstObj objectivec.IObject) NSArray {
+	return NewNSArrayWithObjects(firstObj)
 }
 
 // Initializes a newly allocated array by placing in it the objects contained
@@ -1546,7 +1588,7 @@ func (a NSArray) SubarrayWithRange(range_ NSRange) []objectivec.IObject {
 // A sorted version of `anArray` is created in this way:
 //
 // See: https://developer.apple.com/documentation/Foundation/NSArray/sortedArray(_:context:)
-func (a NSArray) SortedArrayUsingFunctionContext(comparator func(objectivec.IObject, objectivec.IObject, unsafe.Pointer) int, context unsafe.Pointer) []objectivec.IObject {
+func (a NSArray) SortedArrayUsingFunctionContext(comparator func(objc.ID, objc.ID, unsafe.Pointer) int, context unsafe.Pointer) []objectivec.IObject {
 	rv := objc.Send[[]objc.ID](a.ID, objc.Sel("sortedArrayUsingFunction:context:"), comparator, context)
 	return objc.ConvertSlice(rv, func(id objc.ID) objectivec.IObject {
 		return objectivec.Object{ID: id}
@@ -1594,7 +1636,7 @@ func (a NSArray) SortedArrayUsingFunctionContext(comparator func(objectivec.IObj
 // perform a cheap merge sort with {C} that yields {A, B, C, E, F}.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSArray/sortedArray(_:context:hint:)
-func (a NSArray) SortedArrayUsingFunctionContextHint(comparator func(objectivec.IObject, objectivec.IObject, unsafe.Pointer) int, context unsafe.Pointer, hint INSData) []objectivec.IObject {
+func (a NSArray) SortedArrayUsingFunctionContextHint(comparator func(objc.ID, objc.ID, unsafe.Pointer) int, context unsafe.Pointer, hint INSData) []objectivec.IObject {
 	rv := objc.Send[[]objc.ID](a.ID, objc.Sel("sortedArrayUsingFunction:context:hint:"), comparator, context, hint)
 	return objc.ConvertSlice(rv, func(id objc.ID) objectivec.IObject {
 		return objectivec.Object{ID: id}

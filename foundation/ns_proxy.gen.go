@@ -90,7 +90,6 @@ func (nc NSProxyClass) Alloc() NSProxy {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSProxy
 //
-// [NSDistantObject]: https://developer.apple.com/documentation/Foundation/NSDistantObject
 // [NSObjectProtocol]: https://developer.apple.com/documentation/ObjectiveC/NSObjectProtocol
 type NSProxy struct {
 	objectivec.Object
@@ -174,6 +173,13 @@ func NewNSProxy() NSProxy {
 	class := getNSProxyClass()
 	rv := objc.Send[NSProxy](objc.ID(class.class), objc.Sel("new"))
 	return rv
+}
+
+// Deprecated: Use [NewNSProxy] instead.
+//
+//go:fix inline
+func NewProxy() NSProxy {
+	return NewNSProxy()
 }
 
 // Deallocates the memory occupied by the receiver.

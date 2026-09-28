@@ -213,17 +213,31 @@ func NewURLAuthenticationChallenge() URLAuthenticationChallenge {
 // challenges.
 //
 // See: https://developer.apple.com/documentation/Foundation/URLAuthenticationChallenge/init(authenticationChallenge:sender:)
-func NewURLAuthenticationChallengeWithAuthenticationChallengeSender(challenge INSURLAuthenticationChallenge, sender NSURLAuthenticationChallengeSender) URLAuthenticationChallenge {
+func NewNSURLAuthenticationChallengeWithAuthenticationChallengeSender(challenge INSURLAuthenticationChallenge, sender NSURLAuthenticationChallengeSender) URLAuthenticationChallenge {
 	instance := getURLAuthenticationChallengeClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithAuthenticationChallenge:sender:"), challenge, sender)
 	return URLAuthenticationChallengeFromID(rv)
 }
 
+// Deprecated: Use [NewNSURLAuthenticationChallengeWithAuthenticationChallengeSender] instead.
+//
+//go:fix inline
+func NewURLAuthenticationChallengeWithAuthenticationChallengeSender(challenge INSURLAuthenticationChallenge, sender NSURLAuthenticationChallengeSender) URLAuthenticationChallenge {
+	return NewNSURLAuthenticationChallengeWithAuthenticationChallengeSender(challenge, sender)
+}
+
 // See: https://developer.apple.com/documentation/Foundation/NSCoding/init(coder:)
-func NewURLAuthenticationChallengeWithCoder(coder INSCoder) URLAuthenticationChallenge {
+func NewNSURLAuthenticationChallengeWithCoder(coder INSCoder) URLAuthenticationChallenge {
 	instance := getURLAuthenticationChallengeClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return URLAuthenticationChallengeFromID(rv)
+}
+
+// Deprecated: Use [NewNSURLAuthenticationChallengeWithCoder] instead.
+//
+//go:fix inline
+func NewURLAuthenticationChallengeWithCoder(coder INSCoder) URLAuthenticationChallenge {
+	return NewNSURLAuthenticationChallengeWithCoder(coder)
 }
 
 // Initializes an authentication challenge from parameters you provide.
@@ -263,10 +277,17 @@ func NewURLAuthenticationChallengeWithCoder(coder INSCoder) URLAuthenticationCha
 // [NSURLProtocol] subclasses.
 //
 // See: https://developer.apple.com/documentation/Foundation/URLAuthenticationChallenge/init(protectionSpace:proposedCredential:previousFailureCount:failureResponse:error:sender:)
-func NewURLAuthenticationChallengeWithProtectionSpaceProposedCredentialPreviousFailureCountFailureResponseErrorSender(space INSURLProtectionSpace, credential INSURLCredential, previousFailureCount int, response INSURLResponse, error_ INSError, sender NSURLAuthenticationChallengeSender) URLAuthenticationChallenge {
+func NewNSURLAuthenticationChallengeWithProtectionSpaceProposedCredentialPreviousFailureCountFailureResponseErrorSender(space INSURLProtectionSpace, credential INSURLCredential, previousFailureCount int, response INSURLResponse, error_ INSError, sender NSURLAuthenticationChallengeSender) URLAuthenticationChallenge {
 	instance := getURLAuthenticationChallengeClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithProtectionSpace:proposedCredential:previousFailureCount:failureResponse:error:sender:"), space, credential, previousFailureCount, response, error_, sender)
 	return URLAuthenticationChallengeFromID(rv)
+}
+
+// Deprecated: Use [NewNSURLAuthenticationChallengeWithProtectionSpaceProposedCredentialPreviousFailureCountFailureResponseErrorSender] instead.
+//
+//go:fix inline
+func NewURLAuthenticationChallengeWithProtectionSpaceProposedCredentialPreviousFailureCountFailureResponseErrorSender(space INSURLProtectionSpace, credential INSURLCredential, previousFailureCount int, response INSURLResponse, error_ INSError, sender NSURLAuthenticationChallengeSender) URLAuthenticationChallenge {
+	return NewNSURLAuthenticationChallengeWithProtectionSpaceProposedCredentialPreviousFailureCountFailureResponseErrorSender(space, credential, previousFailureCount, response, error_, sender)
 }
 
 // Creates an authentication challenge from an existing challenge instance.

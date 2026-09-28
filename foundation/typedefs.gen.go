@@ -6,7 +6,7 @@ import (
 	"unsafe"
 
 	"github.com/tmc/apple/corefoundation"
-	"github.com/tmc/apple/kernel"
+	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
 
@@ -313,7 +313,7 @@ type NSURLUbiquitousSharedItemPermissions = string
 type NSURLUbiquitousSharedItemRole = string
 
 // See: https://developer.apple.com/documentation/Foundation/NSUncaughtExceptionHandler
-type NSUncaughtExceptionHandler = *kernel.ID
+type NSUncaughtExceptionHandler = *objc.ID
 
 // NSUndoManagerUserInfoKey is an extensible namespace for undo and redo user info keys.
 //

@@ -157,10 +157,17 @@ func NewMeasurementFormatter() MeasurementFormatter {
 }
 
 // See: https://developer.apple.com/documentation/Foundation/NSCoding/init(coder:)
-func NewMeasurementFormatterWithCoder(coder INSCoder) MeasurementFormatter {
+func NewNSMeasurementFormatterWithCoder(coder INSCoder) MeasurementFormatter {
 	instance := getMeasurementFormatterClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return MeasurementFormatterFromID(rv)
+}
+
+// Deprecated: Use [NewNSMeasurementFormatterWithCoder] instead.
+//
+//go:fix inline
+func NewMeasurementFormatterWithCoder(coder INSCoder) MeasurementFormatter {
+	return NewNSMeasurementFormatterWithCoder(coder)
 }
 
 // Creates and returns a localized string representation of the provided

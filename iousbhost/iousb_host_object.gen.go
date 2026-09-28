@@ -170,6 +170,13 @@ func NewIOUSBHostObject() IOUSBHostObject {
 	return rv
 }
 
+// Deprecated: Use [NewIOUSBHostObject] instead.
+//
+//go:fix inline
+func NewUSBHostObject() IOUSBHostObject {
+	return NewIOUSBHostObject()
+}
+
 // Removes underlying allocations and connections from the USB host object.
 //
 // # Discussion

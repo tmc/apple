@@ -244,6 +244,13 @@ func NewNSMutableOrderedSet() NSMutableOrderedSet {
 	return rv
 }
 
+// Deprecated: Use [NewNSMutableOrderedSet] instead.
+//
+//go:fix inline
+func NewMutableOrderedSet() NSMutableOrderedSet {
+	return NewNSMutableOrderedSet()
+}
+
 // Initializes a newly allocated set with the objects that are contained in a
 // given array.
 //
@@ -258,10 +265,17 @@ func NewNSMutableOrderedSet() NSMutableOrderedSet {
 // set might be different than the original receiver.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSOrderedSet/init(array:)
-func NewMutableOrderedSetWithArray(array []objectivec.IObject) NSMutableOrderedSet {
+func NewNSMutableOrderedSetWithArray(array []objectivec.IObject) NSMutableOrderedSet {
 	instance := getNSMutableOrderedSetClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithArray:"), objectivec.IObjectSliceToNSArray(array))
 	return NSMutableOrderedSetFromID(rv)
+}
+
+// Deprecated: Use [NewNSMutableOrderedSetWithArray] instead.
+//
+//go:fix inline
+func NewMutableOrderedSetWithArray(array []objectivec.IObject) NSMutableOrderedSet {
+	return NewNSMutableOrderedSetWithArray(array)
 }
 
 // Initializes a newly allocated set with the objects that are contained in a
@@ -280,10 +294,17 @@ func NewMutableOrderedSetWithArray(array []objectivec.IObject) NSMutableOrderedS
 // contained in the array.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSOrderedSet/init(array:copyItems:)
-func NewMutableOrderedSetWithArrayCopyItems(set []objectivec.IObject, flag bool) NSMutableOrderedSet {
+func NewNSMutableOrderedSetWithArrayCopyItems(set []objectivec.IObject, flag bool) NSMutableOrderedSet {
 	instance := getNSMutableOrderedSetClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithArray:copyItems:"), objectivec.IObjectSliceToNSArray(set), flag)
 	return NSMutableOrderedSetFromID(rv)
+}
+
+// Deprecated: Use [NewNSMutableOrderedSetWithArrayCopyItems] instead.
+//
+//go:fix inline
+func NewMutableOrderedSetWithArrayCopyItems(set []objectivec.IObject, flag bool) NSMutableOrderedSet {
+	return NewNSMutableOrderedSetWithArrayCopyItems(set, flag)
 }
 
 // Initializes a newly allocated set with the objects that are contained in
@@ -304,10 +325,17 @@ func NewMutableOrderedSetWithArrayCopyItems(set []objectivec.IObject, flag bool)
 // contained in specified range of the array.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSOrderedSet/init(array:range:copyItems:)
-func NewMutableOrderedSetWithArrayRangeCopyItems(set []objectivec.IObject, range_ NSRange, flag bool) NSMutableOrderedSet {
+func NewNSMutableOrderedSetWithArrayRangeCopyItems(set []objectivec.IObject, range_ NSRange, flag bool) NSMutableOrderedSet {
 	instance := getNSMutableOrderedSetClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithArray:range:copyItems:"), objectivec.IObjectSliceToNSArray(set), range_, flag)
 	return NSMutableOrderedSetFromID(rv)
+}
+
+// Deprecated: Use [NewNSMutableOrderedSetWithArrayRangeCopyItems] instead.
+//
+//go:fix inline
+func NewMutableOrderedSetWithArrayRangeCopyItems(set []objectivec.IObject, range_ NSRange, flag bool) NSMutableOrderedSet {
+	return NewNSMutableOrderedSetWithArrayRangeCopyItems(set, range_, flag)
 }
 
 // Returns an initialized mutable ordered set with a given initial capacity.
@@ -327,17 +355,31 @@ func NewMutableOrderedSetWithArrayRangeCopyItems(set []objectivec.IObject, range
 // This method is a designated initializer of [NSMutableOrderedSet].
 //
 // See: https://developer.apple.com/documentation/Foundation/NSMutableOrderedSet/init(capacity:)
-func NewMutableOrderedSetWithCapacity(numItems uint) NSMutableOrderedSet {
+func NewNSMutableOrderedSetWithCapacity(numItems uint) NSMutableOrderedSet {
 	instance := getNSMutableOrderedSetClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCapacity:"), numItems)
 	return NSMutableOrderedSetFromID(rv)
 }
 
+// Deprecated: Use [NewNSMutableOrderedSetWithCapacity] instead.
+//
+//go:fix inline
+func NewMutableOrderedSetWithCapacity(numItems uint) NSMutableOrderedSet {
+	return NewNSMutableOrderedSetWithCapacity(numItems)
+}
+
 // See: https://developer.apple.com/documentation/Foundation/NSMutableOrderedSet/init(coder:)
-func NewMutableOrderedSetWithCoder(coder INSCoder) NSMutableOrderedSet {
+func NewNSMutableOrderedSetWithCoder(coder INSCoder) NSMutableOrderedSet {
 	instance := getNSMutableOrderedSetClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSMutableOrderedSetFromID(rv)
+}
+
+// Deprecated: Use [NewNSMutableOrderedSetWithCoder] instead.
+//
+//go:fix inline
+func NewMutableOrderedSetWithCoder(coder INSCoder) NSMutableOrderedSet {
+	return NewNSMutableOrderedSetWithCoder(coder)
 }
 
 // Initializes a new ordered set with the object.
@@ -349,10 +391,17 @@ func NewMutableOrderedSetWithCoder(coder INSCoder) NSMutableOrderedSet {
 // A new ordered set that contains a single member, `object`.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSOrderedSet/init(object:)
-func NewMutableOrderedSetWithObject(object objectivec.IObject) NSMutableOrderedSet {
+func NewNSMutableOrderedSetWithObject(object objectivec.IObject) NSMutableOrderedSet {
 	instance := getNSMutableOrderedSetClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithObject:"), object)
 	return NSMutableOrderedSetFromID(rv)
+}
+
+// Deprecated: Use [NewNSMutableOrderedSetWithObject] instead.
+//
+//go:fix inline
+func NewMutableOrderedSetWithObject(object objectivec.IObject) NSMutableOrderedSet {
+	return NewNSMutableOrderedSetWithObject(object)
 }
 
 // Initializes a newly allocated set with members taken from the specified
@@ -372,10 +421,17 @@ func NewMutableOrderedSetWithObject(object objectivec.IObject) NSMutableOrderedS
 // of trailing variadic arguments, ending with `nil`,
 //
 // See: https://developer.apple.com/documentation/Foundation/NSOrderedSet/initWithObjects:
-func NewMutableOrderedSetWithObjects(firstObj objectivec.IObject) NSMutableOrderedSet {
+func NewNSMutableOrderedSetWithObjects(firstObj objectivec.IObject) NSMutableOrderedSet {
 	instance := getNSMutableOrderedSetClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithObjects:"), firstObj)
 	return NSMutableOrderedSetFromID(rv)
+}
+
+// Deprecated: Use [NewNSMutableOrderedSetWithObjects] instead.
+//
+//go:fix inline
+func NewMutableOrderedSetWithObjects(firstObj objectivec.IObject) NSMutableOrderedSet {
+	return NewNSMutableOrderedSetWithObjects(firstObj)
 }
 
 // Initializes a new ordered set with the contents of a set.
@@ -387,10 +443,17 @@ func NewMutableOrderedSetWithObjects(firstObj objectivec.IObject) NSMutableOrder
 // An initialized ordered set containing references to the objects in the set.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSOrderedSet/init(orderedSet:)
-func NewMutableOrderedSetWithOrderedSet(set INSOrderedSet) NSMutableOrderedSet {
+func NewNSMutableOrderedSetWithOrderedSet(set INSOrderedSet) NSMutableOrderedSet {
 	instance := getNSMutableOrderedSetClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithOrderedSet:"), set)
 	return NSMutableOrderedSetFromID(rv)
+}
+
+// Deprecated: Use [NewNSMutableOrderedSetWithOrderedSet] instead.
+//
+//go:fix inline
+func NewMutableOrderedSetWithOrderedSet(set INSOrderedSet) NSMutableOrderedSet {
+	return NewNSMutableOrderedSetWithOrderedSet(set)
 }
 
 // Initializes a new ordered set with the contents of a set, optionally
@@ -405,10 +468,17 @@ func NewMutableOrderedSetWithOrderedSet(set INSOrderedSet) NSMutableOrderedSet {
 // An initialized ordered set containing the objects in the set.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSOrderedSet/init(orderedSet:copyItems:)
-func NewMutableOrderedSetWithOrderedSetCopyItems(set INSOrderedSet, flag bool) NSMutableOrderedSet {
+func NewNSMutableOrderedSetWithOrderedSetCopyItems(set INSOrderedSet, flag bool) NSMutableOrderedSet {
 	instance := getNSMutableOrderedSetClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithOrderedSet:copyItems:"), set, flag)
 	return NSMutableOrderedSetFromID(rv)
+}
+
+// Deprecated: Use [NewNSMutableOrderedSetWithOrderedSetCopyItems] instead.
+//
+//go:fix inline
+func NewMutableOrderedSetWithOrderedSetCopyItems(set INSOrderedSet, flag bool) NSMutableOrderedSet {
+	return NewNSMutableOrderedSetWithOrderedSetCopyItems(set, flag)
 }
 
 // Initializes a new ordered set with the contents of an ordered set,
@@ -425,10 +495,17 @@ func NewMutableOrderedSetWithOrderedSetCopyItems(set INSOrderedSet, flag bool) N
 // An initialized ordered set containing the objects in the ordered set.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSOrderedSet/init(orderedSet:range:copyItems:)
-func NewMutableOrderedSetWithOrderedSetRangeCopyItems(set INSOrderedSet, range_ NSRange, flag bool) NSMutableOrderedSet {
+func NewNSMutableOrderedSetWithOrderedSetRangeCopyItems(set INSOrderedSet, range_ NSRange, flag bool) NSMutableOrderedSet {
 	instance := getNSMutableOrderedSetClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithOrderedSet:range:copyItems:"), set, range_, flag)
 	return NSMutableOrderedSetFromID(rv)
+}
+
+// Deprecated: Use [NewNSMutableOrderedSetWithOrderedSetRangeCopyItems] instead.
+//
+//go:fix inline
+func NewMutableOrderedSetWithOrderedSetRangeCopyItems(set INSOrderedSet, range_ NSRange, flag bool) NSMutableOrderedSet {
+	return NewNSMutableOrderedSetWithOrderedSetRangeCopyItems(set, range_, flag)
 }
 
 // Initializes a new ordered set with the contents of a set.
@@ -440,10 +517,17 @@ func NewMutableOrderedSetWithOrderedSetRangeCopyItems(set INSOrderedSet, range_ 
 // An initialized ordered set containing the objects in the set.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSOrderedSet/init(set:)
-func NewMutableOrderedSetWithSet(set INSSet) NSMutableOrderedSet {
+func NewNSMutableOrderedSetWithSet(set INSSet) NSMutableOrderedSet {
 	instance := getNSMutableOrderedSetClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithSet:"), set)
 	return NSMutableOrderedSetFromID(rv)
+}
+
+// Deprecated: Use [NewNSMutableOrderedSetWithSet] instead.
+//
+//go:fix inline
+func NewMutableOrderedSetWithSet(set INSSet) NSMutableOrderedSet {
+	return NewNSMutableOrderedSetWithSet(set)
 }
 
 // Initializes a new ordered set with the contents of a set, optionally
@@ -458,10 +542,17 @@ func NewMutableOrderedSetWithSet(set INSSet) NSMutableOrderedSet {
 // An initialized ordered set containing the objects in the set.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSOrderedSet/init(set:copyItems:)
-func NewMutableOrderedSetWithSetCopyItems(set INSSet, flag bool) NSMutableOrderedSet {
+func NewNSMutableOrderedSetWithSetCopyItems(set INSSet, flag bool) NSMutableOrderedSet {
 	instance := getNSMutableOrderedSetClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithSet:copyItems:"), set, flag)
 	return NSMutableOrderedSetFromID(rv)
+}
+
+// Deprecated: Use [NewNSMutableOrderedSetWithSetCopyItems] instead.
+//
+//go:fix inline
+func NewMutableOrderedSetWithSetCopyItems(set INSSet, flag bool) NSMutableOrderedSet {
+	return NewNSMutableOrderedSetWithSetCopyItems(set, flag)
 }
 
 // Returns an initialized mutable ordered set with a given initial capacity.

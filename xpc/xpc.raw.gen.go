@@ -46,6 +46,374 @@ func raw_launch_activate_socket(name string, fds **int32, cnt *uintptr) int32 {
 	return rawfn_launch_activate_socket(name, fds, cnt)
 }
 
+var rawfn_launch_data_alloc func(type_ unsafe.Pointer) unsafe.Pointer
+
+func raw_launch_data_alloc(type_ unsafe.Pointer) unsafe.Pointer {
+	if rawfn_launch_data_alloc == nil {
+		var zero unsafe.Pointer
+		return zero
+	}
+	return rawfn_launch_data_alloc(type_)
+}
+
+var rawfn_launch_data_array_get_count func(larray unsafe.Pointer) uintptr
+
+func raw_launch_data_array_get_count(larray unsafe.Pointer) uintptr {
+	if rawfn_launch_data_array_get_count == nil {
+		var zero uintptr
+		return zero
+	}
+	return rawfn_launch_data_array_get_count(larray)
+}
+
+var rawfn_launch_data_array_get_index func(larray unsafe.Pointer, idx uintptr) unsafe.Pointer
+
+func raw_launch_data_array_get_index(larray unsafe.Pointer, idx uintptr) unsafe.Pointer {
+	if rawfn_launch_data_array_get_index == nil {
+		var zero unsafe.Pointer
+		return zero
+	}
+	return rawfn_launch_data_array_get_index(larray, idx)
+}
+
+var rawfn_launch_data_array_set_index func(larray unsafe.Pointer, lval unsafe.Pointer, idx uintptr) bool
+
+func raw_launch_data_array_set_index(larray unsafe.Pointer, lval unsafe.Pointer, idx uintptr) bool {
+	if rawfn_launch_data_array_set_index == nil {
+		var zero bool
+		return zero
+	}
+	return rawfn_launch_data_array_set_index(larray, lval, idx)
+}
+
+var rawfn_launch_data_copy func(ld unsafe.Pointer) unsafe.Pointer
+
+func raw_launch_data_copy(ld unsafe.Pointer) unsafe.Pointer {
+	if rawfn_launch_data_copy == nil {
+		var zero unsafe.Pointer
+		return zero
+	}
+	return rawfn_launch_data_copy(ld)
+}
+
+var rawfn_launch_data_dict_get_count func(ldict unsafe.Pointer) uintptr
+
+func raw_launch_data_dict_get_count(ldict unsafe.Pointer) uintptr {
+	if rawfn_launch_data_dict_get_count == nil {
+		var zero uintptr
+		return zero
+	}
+	return rawfn_launch_data_dict_get_count(ldict)
+}
+
+var rawfn_launch_data_dict_insert func(ldict unsafe.Pointer, lval unsafe.Pointer, key string) bool
+
+func raw_launch_data_dict_insert(ldict unsafe.Pointer, lval unsafe.Pointer, key string) bool {
+	if rawfn_launch_data_dict_insert == nil {
+		var zero bool
+		return zero
+	}
+	return rawfn_launch_data_dict_insert(ldict, lval, key)
+}
+
+var rawfn_launch_data_dict_iterate func(ldict unsafe.Pointer, iterator unsafe.Pointer, ctx unsafe.Pointer)
+
+func raw_launch_data_dict_iterate(ldict unsafe.Pointer, iterator unsafe.Pointer, ctx unsafe.Pointer) {
+	if rawfn_launch_data_dict_iterate == nil {
+		return
+	}
+	rawfn_launch_data_dict_iterate(ldict, iterator, ctx)
+}
+
+var rawfn_launch_data_dict_lookup func(ldict unsafe.Pointer, key string) unsafe.Pointer
+
+func raw_launch_data_dict_lookup(ldict unsafe.Pointer, key string) unsafe.Pointer {
+	if rawfn_launch_data_dict_lookup == nil {
+		var zero unsafe.Pointer
+		return zero
+	}
+	return rawfn_launch_data_dict_lookup(ldict, key)
+}
+
+var rawfn_launch_data_dict_remove func(ldict unsafe.Pointer, key string) bool
+
+func raw_launch_data_dict_remove(ldict unsafe.Pointer, key string) bool {
+	if rawfn_launch_data_dict_remove == nil {
+		var zero bool
+		return zero
+	}
+	return rawfn_launch_data_dict_remove(ldict, key)
+}
+
+var rawfn_launch_data_free func(ld unsafe.Pointer)
+
+func raw_launch_data_free(ld unsafe.Pointer) {
+	if rawfn_launch_data_free == nil {
+		return
+	}
+	rawfn_launch_data_free(ld)
+}
+
+var rawfn_launch_data_get_bool func(ld unsafe.Pointer) bool
+
+func raw_launch_data_get_bool(ld unsafe.Pointer) bool {
+	if rawfn_launch_data_get_bool == nil {
+		var zero bool
+		return zero
+	}
+	return rawfn_launch_data_get_bool(ld)
+}
+
+var rawfn_launch_data_get_errno func(ld unsafe.Pointer) int32
+
+func raw_launch_data_get_errno(ld unsafe.Pointer) int32 {
+	if rawfn_launch_data_get_errno == nil {
+		var zero int32
+		return zero
+	}
+	return rawfn_launch_data_get_errno(ld)
+}
+
+var rawfn_launch_data_get_fd func(ld unsafe.Pointer) int32
+
+func raw_launch_data_get_fd(ld unsafe.Pointer) int32 {
+	if rawfn_launch_data_get_fd == nil {
+		var zero int32
+		return zero
+	}
+	return rawfn_launch_data_get_fd(ld)
+}
+
+var rawfn_launch_data_get_integer func(ld unsafe.Pointer) int64
+
+func raw_launch_data_get_integer(ld unsafe.Pointer) int64 {
+	if rawfn_launch_data_get_integer == nil {
+		var zero int64
+		return zero
+	}
+	return rawfn_launch_data_get_integer(ld)
+}
+
+var rawfn_launch_data_get_machport func(ld unsafe.Pointer) uint32
+
+func raw_launch_data_get_machport(ld unsafe.Pointer) uint32 {
+	if rawfn_launch_data_get_machport == nil {
+		var zero uint32
+		return zero
+	}
+	return rawfn_launch_data_get_machport(ld)
+}
+
+var rawfn_launch_data_get_opaque func(ld unsafe.Pointer) unsafe.Pointer
+
+func raw_launch_data_get_opaque(ld unsafe.Pointer) unsafe.Pointer {
+	if rawfn_launch_data_get_opaque == nil {
+		var zero unsafe.Pointer
+		return zero
+	}
+	return rawfn_launch_data_get_opaque(ld)
+}
+
+var rawfn_launch_data_get_opaque_size func(ld unsafe.Pointer) uintptr
+
+func raw_launch_data_get_opaque_size(ld unsafe.Pointer) uintptr {
+	if rawfn_launch_data_get_opaque_size == nil {
+		var zero uintptr
+		return zero
+	}
+	return rawfn_launch_data_get_opaque_size(ld)
+}
+
+var rawfn_launch_data_get_real func(ld unsafe.Pointer) float64
+
+func raw_launch_data_get_real(ld unsafe.Pointer) float64 {
+	if rawfn_launch_data_get_real == nil {
+		var zero float64
+		return zero
+	}
+	return rawfn_launch_data_get_real(ld)
+}
+
+var rawfn_launch_data_get_string func(ld unsafe.Pointer) *byte
+
+func raw_launch_data_get_string(ld unsafe.Pointer) *byte {
+	if rawfn_launch_data_get_string == nil {
+		var zero *byte
+		return zero
+	}
+	return rawfn_launch_data_get_string(ld)
+}
+
+var rawfn_launch_data_get_type func(ld unsafe.Pointer) unsafe.Pointer
+
+func raw_launch_data_get_type(ld unsafe.Pointer) unsafe.Pointer {
+	if rawfn_launch_data_get_type == nil {
+		var zero unsafe.Pointer
+		return zero
+	}
+	return rawfn_launch_data_get_type(ld)
+}
+
+var rawfn_launch_data_new_bool func(val bool) unsafe.Pointer
+
+func raw_launch_data_new_bool(val bool) unsafe.Pointer {
+	if rawfn_launch_data_new_bool == nil {
+		var zero unsafe.Pointer
+		return zero
+	}
+	return rawfn_launch_data_new_bool(val)
+}
+
+var rawfn_launch_data_new_fd func(fd int32) unsafe.Pointer
+
+func raw_launch_data_new_fd(fd int32) unsafe.Pointer {
+	if rawfn_launch_data_new_fd == nil {
+		var zero unsafe.Pointer
+		return zero
+	}
+	return rawfn_launch_data_new_fd(fd)
+}
+
+var rawfn_launch_data_new_integer func(val int64) unsafe.Pointer
+
+func raw_launch_data_new_integer(val int64) unsafe.Pointer {
+	if rawfn_launch_data_new_integer == nil {
+		var zero unsafe.Pointer
+		return zero
+	}
+	return rawfn_launch_data_new_integer(val)
+}
+
+var rawfn_launch_data_new_machport func(val uint32) unsafe.Pointer
+
+func raw_launch_data_new_machport(val uint32) unsafe.Pointer {
+	if rawfn_launch_data_new_machport == nil {
+		var zero unsafe.Pointer
+		return zero
+	}
+	return rawfn_launch_data_new_machport(val)
+}
+
+var rawfn_launch_data_new_opaque func(bytes unsafe.Pointer, sz uintptr) unsafe.Pointer
+
+func raw_launch_data_new_opaque(bytes unsafe.Pointer, sz uintptr) unsafe.Pointer {
+	if rawfn_launch_data_new_opaque == nil {
+		var zero unsafe.Pointer
+		return zero
+	}
+	return rawfn_launch_data_new_opaque(bytes, sz)
+}
+
+var rawfn_launch_data_new_real func(val float64) unsafe.Pointer
+
+func raw_launch_data_new_real(val float64) unsafe.Pointer {
+	if rawfn_launch_data_new_real == nil {
+		var zero unsafe.Pointer
+		return zero
+	}
+	return rawfn_launch_data_new_real(val)
+}
+
+var rawfn_launch_data_new_string func(val string) unsafe.Pointer
+
+func raw_launch_data_new_string(val string) unsafe.Pointer {
+	if rawfn_launch_data_new_string == nil {
+		var zero unsafe.Pointer
+		return zero
+	}
+	return rawfn_launch_data_new_string(val)
+}
+
+var rawfn_launch_data_set_bool func(ld unsafe.Pointer, val bool) bool
+
+func raw_launch_data_set_bool(ld unsafe.Pointer, val bool) bool {
+	if rawfn_launch_data_set_bool == nil {
+		var zero bool
+		return zero
+	}
+	return rawfn_launch_data_set_bool(ld, val)
+}
+
+var rawfn_launch_data_set_fd func(ld unsafe.Pointer, fd int32) bool
+
+func raw_launch_data_set_fd(ld unsafe.Pointer, fd int32) bool {
+	if rawfn_launch_data_set_fd == nil {
+		var zero bool
+		return zero
+	}
+	return rawfn_launch_data_set_fd(ld, fd)
+}
+
+var rawfn_launch_data_set_integer func(ld unsafe.Pointer, val int64) bool
+
+func raw_launch_data_set_integer(ld unsafe.Pointer, val int64) bool {
+	if rawfn_launch_data_set_integer == nil {
+		var zero bool
+		return zero
+	}
+	return rawfn_launch_data_set_integer(ld, val)
+}
+
+var rawfn_launch_data_set_machport func(ld unsafe.Pointer, mp uint32) bool
+
+func raw_launch_data_set_machport(ld unsafe.Pointer, mp uint32) bool {
+	if rawfn_launch_data_set_machport == nil {
+		var zero bool
+		return zero
+	}
+	return rawfn_launch_data_set_machport(ld, mp)
+}
+
+var rawfn_launch_data_set_opaque func(ld unsafe.Pointer, bytes unsafe.Pointer, sz uintptr) bool
+
+func raw_launch_data_set_opaque(ld unsafe.Pointer, bytes unsafe.Pointer, sz uintptr) bool {
+	if rawfn_launch_data_set_opaque == nil {
+		var zero bool
+		return zero
+	}
+	return rawfn_launch_data_set_opaque(ld, bytes, sz)
+}
+
+var rawfn_launch_data_set_real func(ld unsafe.Pointer, val float64) bool
+
+func raw_launch_data_set_real(ld unsafe.Pointer, val float64) bool {
+	if rawfn_launch_data_set_real == nil {
+		var zero bool
+		return zero
+	}
+	return rawfn_launch_data_set_real(ld, val)
+}
+
+var rawfn_launch_data_set_string func(ld unsafe.Pointer, val string) bool
+
+func raw_launch_data_set_string(ld unsafe.Pointer, val string) bool {
+	if rawfn_launch_data_set_string == nil {
+		var zero bool
+		return zero
+	}
+	return rawfn_launch_data_set_string(ld, val)
+}
+
+var rawfn_launch_get_fd func() int32
+
+func raw_launch_get_fd() int32 {
+	if rawfn_launch_get_fd == nil {
+		var zero int32
+		return zero
+	}
+	return rawfn_launch_get_fd()
+}
+
+var rawfn_launch_msg func(request unsafe.Pointer) unsafe.Pointer
+
+func raw_launch_msg(request unsafe.Pointer) unsafe.Pointer {
+	if rawfn_launch_msg == nil {
+		var zero unsafe.Pointer
+		return zero
+	}
+	return rawfn_launch_msg(request)
+}
+
 var rawfn_xpc_activity_copy_criteria func(activity unsafe.Pointer) unsafe.Pointer
 
 func raw_xpc_activity_copy_criteria(activity unsafe.Pointer) unsafe.Pointer {
@@ -809,9 +1177,9 @@ func raw_xpc_dictionary_copy_mach_send(xdict unsafe.Pointer, key string) uint32 
 	return rawfn_xpc_dictionary_copy_mach_send(xdict, key)
 }
 
-var rawfn_xpc_dictionary_create func(keys string, values *unsafe.Pointer, count uintptr) unsafe.Pointer
+var rawfn_xpc_dictionary_create func(keys **byte, values *unsafe.Pointer, count uintptr) unsafe.Pointer
 
-func raw_xpc_dictionary_create(keys string, values *unsafe.Pointer, count uintptr) unsafe.Pointer {
+func raw_xpc_dictionary_create(keys **byte, values *unsafe.Pointer, count uintptr) unsafe.Pointer {
 	if rawfn_xpc_dictionary_create == nil {
 		var zero unsafe.Pointer
 		return zero
@@ -1658,6 +2026,43 @@ func init() {
 		return
 	}
 	registerRawFunc(&rawfn_launch_activate_socket, frameworkHandle, "launch_activate_socket")
+	registerRawFunc(&rawfn_launch_data_alloc, frameworkHandle, "launch_data_alloc")
+	registerRawFunc(&rawfn_launch_data_array_get_count, frameworkHandle, "launch_data_array_get_count")
+	registerRawFunc(&rawfn_launch_data_array_get_index, frameworkHandle, "launch_data_array_get_index")
+	registerRawFunc(&rawfn_launch_data_array_set_index, frameworkHandle, "launch_data_array_set_index")
+	registerRawFunc(&rawfn_launch_data_copy, frameworkHandle, "launch_data_copy")
+	registerRawFunc(&rawfn_launch_data_dict_get_count, frameworkHandle, "launch_data_dict_get_count")
+	registerRawFunc(&rawfn_launch_data_dict_insert, frameworkHandle, "launch_data_dict_insert")
+	registerRawFunc(&rawfn_launch_data_dict_iterate, frameworkHandle, "launch_data_dict_iterate")
+	registerRawFunc(&rawfn_launch_data_dict_lookup, frameworkHandle, "launch_data_dict_lookup")
+	registerRawFunc(&rawfn_launch_data_dict_remove, frameworkHandle, "launch_data_dict_remove")
+	registerRawFunc(&rawfn_launch_data_free, frameworkHandle, "launch_data_free")
+	registerRawFunc(&rawfn_launch_data_get_bool, frameworkHandle, "launch_data_get_bool")
+	registerRawFunc(&rawfn_launch_data_get_errno, frameworkHandle, "launch_data_get_errno")
+	registerRawFunc(&rawfn_launch_data_get_fd, frameworkHandle, "launch_data_get_fd")
+	registerRawFunc(&rawfn_launch_data_get_integer, frameworkHandle, "launch_data_get_integer")
+	registerRawFunc(&rawfn_launch_data_get_machport, frameworkHandle, "launch_data_get_machport")
+	registerRawFunc(&rawfn_launch_data_get_opaque, frameworkHandle, "launch_data_get_opaque")
+	registerRawFunc(&rawfn_launch_data_get_opaque_size, frameworkHandle, "launch_data_get_opaque_size")
+	registerRawFunc(&rawfn_launch_data_get_real, frameworkHandle, "launch_data_get_real")
+	registerRawFunc(&rawfn_launch_data_get_string, frameworkHandle, "launch_data_get_string")
+	registerRawFunc(&rawfn_launch_data_get_type, frameworkHandle, "launch_data_get_type")
+	registerRawFunc(&rawfn_launch_data_new_bool, frameworkHandle, "launch_data_new_bool")
+	registerRawFunc(&rawfn_launch_data_new_fd, frameworkHandle, "launch_data_new_fd")
+	registerRawFunc(&rawfn_launch_data_new_integer, frameworkHandle, "launch_data_new_integer")
+	registerRawFunc(&rawfn_launch_data_new_machport, frameworkHandle, "launch_data_new_machport")
+	registerRawFunc(&rawfn_launch_data_new_opaque, frameworkHandle, "launch_data_new_opaque")
+	registerRawFunc(&rawfn_launch_data_new_real, frameworkHandle, "launch_data_new_real")
+	registerRawFunc(&rawfn_launch_data_new_string, frameworkHandle, "launch_data_new_string")
+	registerRawFunc(&rawfn_launch_data_set_bool, frameworkHandle, "launch_data_set_bool")
+	registerRawFunc(&rawfn_launch_data_set_fd, frameworkHandle, "launch_data_set_fd")
+	registerRawFunc(&rawfn_launch_data_set_integer, frameworkHandle, "launch_data_set_integer")
+	registerRawFunc(&rawfn_launch_data_set_machport, frameworkHandle, "launch_data_set_machport")
+	registerRawFunc(&rawfn_launch_data_set_opaque, frameworkHandle, "launch_data_set_opaque")
+	registerRawFunc(&rawfn_launch_data_set_real, frameworkHandle, "launch_data_set_real")
+	registerRawFunc(&rawfn_launch_data_set_string, frameworkHandle, "launch_data_set_string")
+	registerRawFunc(&rawfn_launch_get_fd, frameworkHandle, "launch_get_fd")
+	registerRawFunc(&rawfn_launch_msg, frameworkHandle, "launch_msg")
 	registerRawFunc(&rawfn_xpc_activity_copy_criteria, frameworkHandle, "xpc_activity_copy_criteria")
 	registerRawFunc(&rawfn_xpc_activity_get_state, frameworkHandle, "xpc_activity_get_state")
 	registerRawFunc(&rawfn_xpc_activity_register, frameworkHandle, "xpc_activity_register")

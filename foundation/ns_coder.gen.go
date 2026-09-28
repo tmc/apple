@@ -175,9 +175,6 @@ func (nc NSCoderClass) Alloc() NSCoder {
 // See: https://developer.apple.com/documentation/Foundation/NSCoder
 //
 // [Archives and Serializations Programming Guide]: https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/Archiving/Archiving.html#//apple_ref/doc/uid/10000047i
-// [NSArchiver]: https://developer.apple.com/documentation/Foundation/NSArchiver
-// [NSPortCoder]: https://developer.apple.com/documentation/Foundation/NSPortCoder
-// [NSUnarchiver]: https://developer.apple.com/documentation/Foundation/NSUnarchiver
 // [Subclassing NSCoder]: https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/Archiving/Articles/subclassing.html#//apple_ref/doc/uid/20000951
 type NSCoder struct {
 	objectivec.Object
@@ -456,15 +453,15 @@ type INSCoder interface {
 	DecodeBytesWithMinimumLength(length uint) unsafe.Pointer
 
 	// Decodes the \c NSArray object for the given  \c key, which should be an \c NSArray, containing the given non-collection class (no nested arrays or arrays of dictionaries, etc) from the coder.
-	DecodeArrayOfObjectsOfClassForKey(cls objectivec.Class, key string) INSArray
+	DecodeArrayOfObjectsOfClassForKey(cls objc.Class, key string) INSArray
 	// Decodes the \c NSArray object for the given \c key, which should be an \c NSArray, containing the given non-collection classes (no nested arrays or arrays of dictionaries, etc) from the coder.
 	DecodeArrayOfObjectsOfClassesForKey(classes INSSet, key string) INSArray
 	// Decodes the \c NSDictionary object for the given \c key, which should be an \c NSDictionary<keyCls,objectCls> , with keys of type given in \c keyCls and objects of the given non-collection class \c objectCls (no nested dictionaries or other dictionaries contained in the dictionary, etc) from the coder.
-	DecodeDictionaryWithKeysOfClassObjectsOfClassForKey(keyCls objectivec.Class, objectCls objectivec.Class, key string) INSDictionary
+	DecodeDictionaryWithKeysOfClassObjectsOfClassForKey(keyCls objc.Class, objectCls objc.Class, key string) INSDictionary
 	// Decodes the \c NSDictionary object for the given \c key, which should be an \c NSDictionary, with keys of the types given in \c keyClasses and objects of the given non-collection classes in \c objectClasses (no nested dictionaries or other dictionaries contained in the dictionary, etc) from the given coder.
 	DecodeDictionaryWithKeysOfClassesObjectsOfClassesForKey(keyClasses INSSet, objectClasses INSSet, key string) INSDictionary
 	// Decodes an object for the key, restricted to the specified class.
-	DecodeObjectOfClassForKey(aClass objectivec.Class, key string) objectivec.IObject
+	DecodeObjectOfClassForKey(aClass objc.Class, key string) objectivec.IObject
 	// Decodes an object for the key, restricted to the specified classes.
 	DecodeObjectOfClassesForKey(classes INSSet, key string) objectivec.IObject
 	// Decodes a previously-encoded object, populating an error if decoding fails.
@@ -472,7 +469,7 @@ type INSCoder interface {
 	// Decodes the previously-encoded object associated by a key, populating an error if decoding fails.
 	DecodeTopLevelObjectForKeyError(key string) (objectivec.IObject, error)
 	// Decode an object as an expected type, failing if the archived type does not match.
-	DecodeTopLevelObjectOfClassForKeyError(aClass objectivec.Class, key string) (objectivec.IObject, error)
+	DecodeTopLevelObjectOfClassForKeyError(aClass objc.Class, key string) (objectivec.IObject, error)
 	// Decode an object as one of several expected types, failing if the archived type does not match.
 	DecodeTopLevelObjectOfClassesForKeyError(classes INSSet, key string) (objectivec.IObject, error)
 	// Decodes a series of potentially different Objective-C types.
@@ -502,6 +499,13 @@ func NewNSCoder() NSCoder {
 	class := getNSCoderClass()
 	rv := objc.Send[NSCoder](objc.ID(class.class), objc.Sel("new"))
 	return rv
+}
+
+// Deprecated: Use [NewNSCoder] instead.
+//
+//go:fix inline
+func NewCoder() NSCoder {
+	return NewNSCoder()
 }
 
 // Returns a Boolean value that indicates whether an encoded value is
@@ -863,7 +867,7 @@ func (c NSCoder) EncodeSizeForKey(size NSSize, key string) {
 // # Discussion
 //
 // Subclasses must override this method, and match it with a subsequent
-// [NSCoder.DecodeValueOfObjCTypeAt] message.
+// [decodeValue(ofObjCType:at:)] message.
 //
 // When calling this method, `valueType` must contain exactly one type code.
 //
@@ -878,6 +882,7 @@ func (c NSCoder) EncodeSizeForKey(size NSSize, key string) {
 // See: https://developer.apple.com/documentation/Foundation/NSCoder/encodeValue(ofObjCType:at:)
 //
 // [Type Encodings]: https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/ObjCRuntimeGuide/Articles/ocrtTypeEncodings.html#//apple_ref/doc/uid/TP40008048-CH100
+// [decodeValue(ofObjCType:at:)]: https://developer.apple.com/documentation/Foundation/NSCoder/decodeValue(ofObjCType:at:)
 func (c NSCoder) EncodeValueOfObjCTypeAt(type_ string, addr unsafe.Pointer) {
 	objc.Send[objc.ID](c.ID, objc.Sel("encodeValueOfObjCType:at:"), unsafe.Pointer(unsafe.StringData(type_+"\x00")), addr)
 }
@@ -931,8 +936,8 @@ func (c NSCoder) EncodeCMTimeMappingForKey(timeMapping unsafe.Pointer, key strin
 //
 // The items are decoded into the buffer beginning at `address`, which must be
 // large enough to contain them all. `itemType` must contain exactly one type
-// code. [NSCoder]’s implementation invokes
-// [NSCoder.DecodeValueOfObjCTypeAt] to decode the entire array of items.
+// code. [NSCoder]’s implementation invokes [decodeValue(ofObjCType:at:)] to
+// decode the entire array of items.
 //
 // This method matches an [NSCoder.EncodeArrayOfObjCTypeCountAt] message used
 // during encoding.
@@ -950,6 +955,7 @@ func (c NSCoder) EncodeCMTimeMappingForKey(timeMapping unsafe.Pointer, key strin
 //
 // [CFRelease]: https://developer.apple.com/documentation/CoreFoundation/CFRelease
 // [Type Encodings]: https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/ObjCRuntimeGuide/Articles/ocrtTypeEncodings.html#//apple_ref/doc/uid/TP40008048-CH100
+// [decodeValue(ofObjCType:at:)]: https://developer.apple.com/documentation/Foundation/NSCoder/decodeValue(ofObjCType:at:)
 func (c NSCoder) DecodeArrayOfObjCTypeCountAt(itemType []string, count uint, array unsafe.Pointer) {
 	objc.Send[objc.ID](c.ID, objc.Sel("decodeArrayOfObjCType:count:at:"), objc.CArray(itemType), count, array)
 }
@@ -986,7 +992,7 @@ func (c NSCoder) DecodeBytesForKeyReturnedLength(key string, lengthp *uint) unsa
 //
 // # Discussion
 //
-// [NSCoder]‘s implementation invokes [NSCoder.DecodeValueOfObjCTypeAt] to
+// [NSCoder]‘s implementation invokes [decodeValue(ofObjCType:at:)] to
 // decode the data as a series of bytes, which this method then places into a
 // buffer and returns. The buffer’s length is returned by reference in
 // `numBytes`. If you need the bytes beyond the scope of the current
@@ -996,6 +1002,8 @@ func (c NSCoder) DecodeBytesForKeyReturnedLength(key string, lengthp *uint) unsa
 // encoding.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSCoder/decodeBytes(withReturnedLength:)
+//
+// [decodeValue(ofObjCType:at:)]: https://developer.apple.com/documentation/Foundation/NSCoder/decodeValue(ofObjCType:at:)
 func (c NSCoder) DecodeBytesWithReturnedLength(lengthp *uint) unsafe.Pointer {
 	rv := objc.Send[unsafe.Pointer](c.ID, objc.Sel("decodeBytesWithReturnedLength:"), unsafe.Pointer(lengthp))
 	return rv
@@ -1121,7 +1129,7 @@ func (c NSCoder) DecodeInt64ForKey(key string) int64 {
 //
 // # Discussion
 //
-// [NSCoder]’s implementation invokes [NSCoder.DecodeValueOfObjCTypeAt] to
+// [NSCoder]’s implementation invokes [decodeValue(ofObjCType:at:)] to
 // decode the object data.
 //
 // Subclasses may need to override this method if they override any of the
@@ -1130,6 +1138,8 @@ func (c NSCoder) DecodeInt64ForKey(key string) int64 {
 // this method needs to check whether the object had actually been encoded.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSCoder/decodeObject()
+//
+// [decodeValue(ofObjCType:at:)]: https://developer.apple.com/documentation/Foundation/NSCoder/decodeValue(ofObjCType:at:)
 func (c NSCoder) DecodeObject() objectivec.IObject {
 	rv := objc.Send[objc.ID](c.ID, objc.Sel("decodeObject"))
 	return objectivec.Object{ID: rv}
@@ -1385,7 +1395,7 @@ func (c NSCoder) DecodeBytesWithMinimumLength(length uint) unsafe.Pointer {
 // cannot be decoded, and sets the \c error on the decoder.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSCoder/decodeArrayOfObjectsOfClass:forKey:
-func (c NSCoder) DecodeArrayOfObjectsOfClassForKey(cls objectivec.Class, key string) INSArray {
+func (c NSCoder) DecodeArrayOfObjectsOfClassForKey(cls objc.Class, key string) INSArray {
 	rv := objc.Send[objc.ID](c.ID, objc.Sel("decodeArrayOfObjectsOfClass:forKey:"), cls, objc.String(key))
 	return NSArrayFromID(rv)
 }
@@ -1422,7 +1432,7 @@ func (c NSCoder) DecodeArrayOfObjectsOfClassesForKey(classes INSSet, key string)
 // cannot be decoded, and sets the \c error on the decoder.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSCoder/decodeDictionaryWithKeysOfClass:objectsOfClass:forKey:
-func (c NSCoder) DecodeDictionaryWithKeysOfClassObjectsOfClassForKey(keyCls objectivec.Class, objectCls objectivec.Class, key string) INSDictionary {
+func (c NSCoder) DecodeDictionaryWithKeysOfClassObjectsOfClassForKey(keyCls objc.Class, objectCls objc.Class, key string) INSDictionary {
 	rv := objc.Send[objc.ID](c.ID, objc.Sel("decodeDictionaryWithKeysOfClass:objectsOfClass:forKey:"), keyCls, objectCls, objc.String(key))
 	return NSDictionaryFromID(rv)
 }
@@ -1470,7 +1480,7 @@ func (c NSCoder) DecodeDictionaryWithKeysOfClassesObjectsOfClassesForKey(keyClas
 // See: https://developer.apple.com/documentation/Foundation/NSCoder/decodeObjectOfClass:forKey:
 //
 // [isKind(of:)]: https://developer.apple.com/documentation/ObjectiveC/NSObjectProtocol/isKind(of:)
-func (c NSCoder) DecodeObjectOfClassForKey(aClass objectivec.Class, key string) objectivec.IObject {
+func (c NSCoder) DecodeObjectOfClassForKey(aClass objc.Class, key string) objectivec.IObject {
 	rv := objc.Send[objc.ID](c.ID, objc.Sel("decodeObjectOfClass:forKey:"), aClass, objc.String(key))
 	return objectivec.Object{ID: rv}
 }
@@ -1568,7 +1578,7 @@ func (c NSCoder) DecodeTopLevelObjectForKeyError(key string) (objectivec.IObject
 // and does not check the decoded object.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSCoder/decodeTopLevelObjectOfClass:forKey:error:
-func (c NSCoder) DecodeTopLevelObjectOfClassForKeyError(aClass objectivec.Class, key string) (objectivec.IObject, error) {
+func (c NSCoder) DecodeTopLevelObjectOfClassForKeyError(aClass objc.Class, key string) (objectivec.IObject, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](c.ID, objc.Sel("decodeTopLevelObjectOfClass:forKey:error:"), aClass, objc.String(key), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
@@ -1628,10 +1638,9 @@ func (c NSCoder) DecodeTopLevelObjectOfClassesForKeyError(classes INSSet, key st
 // This method matches an [NSCoder.EncodeValuesOfObjCTypes] message used
 // during encoding.
 //
-// [NSCoder]’s implementation invokes [NSCoder.DecodeValueOfObjCTypeAt] to
+// [NSCoder]’s implementation invokes [decodeValue(ofObjCType:at:)] to
 // decode individual types. Subclasses that implement the
-// [NSCoder.DecodeValueOfObjCTypeAt] method do not need to override this
-// method.
+// [decodeValue(ofObjCType:at:)] method do not need to override this method.
 //
 // For information on creating Objective-C type codes suitable for
 // `valueTypes`, see [Type Encodings].
@@ -1644,6 +1653,7 @@ func (c NSCoder) DecodeTopLevelObjectOfClassesForKeyError(classes INSSet, key st
 // See: https://developer.apple.com/documentation/Foundation/NSCoder/decodeValuesOfObjCTypes:
 //
 // [Type Encodings]: https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/ObjCRuntimeGuide/Articles/ocrtTypeEncodings.html#//apple_ref/doc/uid/TP40008048-CH100
+// [decodeValue(ofObjCType:at:)]: https://developer.apple.com/documentation/Foundation/NSCoder/decodeValue(ofObjCType:at:)
 func (c NSCoder) DecodeValuesOfObjCTypes(types string) {
 	objc.Send[objc.ID](c.ID, objc.Sel("decodeValuesOfObjCTypes:"), unsafe.Pointer(unsafe.StringData(types+"\x00")))
 }

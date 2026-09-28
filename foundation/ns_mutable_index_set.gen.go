@@ -163,11 +163,25 @@ func NewNSMutableIndexSet() NSMutableIndexSet {
 	return rv
 }
 
+// Deprecated: Use [NewNSMutableIndexSet] instead.
+//
+//go:fix inline
+func NewMutableIndexSet() NSMutableIndexSet {
+	return NewNSMutableIndexSet()
+}
+
 // See: https://developer.apple.com/documentation/Foundation/NSIndexSet/init(coder:)
-func NewMutableIndexSetWithCoder(coder INSCoder) NSMutableIndexSet {
+func NewNSMutableIndexSetWithCoder(coder INSCoder) NSMutableIndexSet {
 	instance := getNSMutableIndexSetClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSMutableIndexSetFromID(rv)
+}
+
+// Deprecated: Use [NewNSMutableIndexSetWithCoder] instead.
+//
+//go:fix inline
+func NewMutableIndexSetWithCoder(coder INSCoder) NSMutableIndexSet {
+	return NewNSMutableIndexSetWithCoder(coder)
 }
 
 // Initializes an allocated [NSIndexSet] object with an index.
@@ -179,10 +193,17 @@ func NewMutableIndexSetWithCoder(coder INSCoder) NSMutableIndexSet {
 // Initialized [NSIndexSet] object with `index`.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSIndexSet/init(index:)
-func NewMutableIndexSetWithIndex(value uint) NSMutableIndexSet {
+func NewNSMutableIndexSetWithIndex(value uint) NSMutableIndexSet {
 	instance := getNSMutableIndexSetClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithIndex:"), value)
 	return NSMutableIndexSetFromID(rv)
+}
+
+// Deprecated: Use [NewNSMutableIndexSetWithIndex] instead.
+//
+//go:fix inline
+func NewMutableIndexSetWithIndex(value uint) NSMutableIndexSet {
+	return NewNSMutableIndexSetWithIndex(value)
 }
 
 // Initializes an allocated [NSIndexSet] object with an index set.
@@ -198,10 +219,17 @@ func NewMutableIndexSetWithIndex(value uint) NSMutableIndexSet {
 // This method is a designated initializer for [NSIndexSet].
 //
 // See: https://developer.apple.com/documentation/Foundation/NSIndexSet/init(indexSet:)
-func NewMutableIndexSetWithIndexSet(indexSet INSIndexSet) NSMutableIndexSet {
+func NewNSMutableIndexSetWithIndexSet(indexSet INSIndexSet) NSMutableIndexSet {
 	instance := getNSMutableIndexSetClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithIndexSet:"), indexSet)
 	return NSMutableIndexSetFromID(rv)
+}
+
+// Deprecated: Use [NewNSMutableIndexSetWithIndexSet] instead.
+//
+//go:fix inline
+func NewMutableIndexSetWithIndexSet(indexSet INSIndexSet) NSMutableIndexSet {
+	return NewNSMutableIndexSetWithIndexSet(indexSet)
 }
 
 // Initializes an allocated [NSIndexSet] object with an index range.
@@ -227,10 +255,17 @@ func NewMutableIndexSetWithIndexSet(indexSet INSIndexSet) NSMutableIndexSet {
 // See: https://developer.apple.com/documentation/Foundation/NSIndexSet/init(indexesIn:)
 //
 // [rangeException]: https://developer.apple.com/documentation/Foundation/NSExceptionName/rangeException
-func NewMutableIndexSetWithIndexesInRange(range_ NSRange) NSMutableIndexSet {
+func NewNSMutableIndexSetWithIndexesInRange(range_ NSRange) NSMutableIndexSet {
 	instance := getNSMutableIndexSetClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithIndexesInRange:"), range_)
 	return NSMutableIndexSetFromID(rv)
+}
+
+// Deprecated: Use [NewNSMutableIndexSetWithIndexesInRange] instead.
+//
+//go:fix inline
+func NewMutableIndexSetWithIndexesInRange(range_ NSRange) NSMutableIndexSet {
+	return NewNSMutableIndexSetWithIndexesInRange(range_)
 }
 
 // Adds an index to the receiver.

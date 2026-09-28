@@ -115,6 +115,13 @@ func NewIOUSBHostIOSource() IOUSBHostIOSource {
 	return rv
 }
 
+// Deprecated: Use [NewIOUSBHostIOSource] instead.
+//
+//go:fix inline
+func NewUSBHostIOSource() IOUSBHostIOSource {
+	return NewIOUSBHostIOSource()
+}
+
 // The device’s bus address.
 //
 // See: https://developer.apple.com/documentation/IOUSBHost/IOUSBHostIOSource/deviceAddress

@@ -109,10 +109,17 @@ func NewUnitElectricCurrent() UnitElectricCurrent {
 }
 
 // See: https://developer.apple.com/documentation/Foundation/NSCoding/init(coder:)
-func NewUnitElectricCurrentWithCoder(coder INSCoder) UnitElectricCurrent {
+func NewNSUnitElectricCurrentWithCoder(coder INSCoder) UnitElectricCurrent {
 	instance := getUnitElectricCurrentClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return UnitElectricCurrentFromID(rv)
+}
+
+// Deprecated: Use [NewNSUnitElectricCurrentWithCoder] instead.
+//
+//go:fix inline
+func NewUnitElectricCurrentWithCoder(coder INSCoder) UnitElectricCurrent {
+	return NewNSUnitElectricCurrentWithCoder(coder)
 }
 
 // Initializes a new unit with the specified symbol.
@@ -124,10 +131,17 @@ func NewUnitElectricCurrentWithCoder(coder INSCoder) UnitElectricCurrent {
 // A new unit with the specified symbol.
 //
 // See: https://developer.apple.com/documentation/Foundation/Unit/init(symbol:)
-func NewUnitElectricCurrentWithSymbol(symbol string) UnitElectricCurrent {
+func NewNSUnitElectricCurrentWithSymbol(symbol string) UnitElectricCurrent {
 	instance := getUnitElectricCurrentClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithSymbol:"), objc.String(symbol))
 	return UnitElectricCurrentFromID(rv)
+}
+
+// Deprecated: Use [NewNSUnitElectricCurrentWithSymbol] instead.
+//
+//go:fix inline
+func NewUnitElectricCurrentWithSymbol(symbol string) UnitElectricCurrent {
+	return NewNSUnitElectricCurrentWithSymbol(symbol)
 }
 
 // Initializes a dimensional unit with the symbol and unit converter you
@@ -147,10 +161,17 @@ func NewUnitElectricCurrentWithSymbol(symbol string) UnitElectricCurrent {
 // This is the designated initializer.
 //
 // See: https://developer.apple.com/documentation/Foundation/Dimension/init(symbol:converter:)
-func NewUnitElectricCurrentWithSymbolConverter(symbol string, converter INSUnitConverter) UnitElectricCurrent {
+func NewNSUnitElectricCurrentWithSymbolConverter(symbol string, converter INSUnitConverter) UnitElectricCurrent {
 	instance := getUnitElectricCurrentClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithSymbol:converter:"), objc.String(symbol), converter)
 	return UnitElectricCurrentFromID(rv)
+}
+
+// Deprecated: Use [NewNSUnitElectricCurrentWithSymbolConverter] instead.
+//
+//go:fix inline
+func NewUnitElectricCurrentWithSymbolConverter(symbol string, converter INSUnitConverter) UnitElectricCurrent {
+	return NewNSUnitElectricCurrentWithSymbolConverter(symbol, converter)
 }
 
 // The megaamperes unit of electric current.

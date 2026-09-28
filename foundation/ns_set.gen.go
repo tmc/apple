@@ -331,6 +331,13 @@ func NewNSSet() NSSet {
 	return rv
 }
 
+// Deprecated: Use [NewNSSet] instead.
+//
+//go:fix inline
+func NewSet() NSSet {
+	return NewNSSet()
+}
+
 // Initializes a newly allocated set with the objects that are contained in a
 // given array.
 //
@@ -346,29 +353,57 @@ func NewNSSet() NSSet {
 // See: https://developer.apple.com/documentation/Foundation/NSSet/init(array:)
 //
 // [retain]: https://developer.apple.com/documentation/ObjectiveC/NSObject-c.protocol/retain
-func NewSetWithArray(array []objectivec.IObject) NSSet {
+func NewNSSetWithArray(array []objectivec.IObject) NSSet {
 	instance := getNSSetClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithArray:"), objectivec.IObjectSliceToNSArray(array))
 	return NSSetFromID(rv)
 }
 
+// Deprecated: Use [NewNSSetWithArray] instead.
+//
+//go:fix inline
+func NewSetWithArray(array []objectivec.IObject) NSSet {
+	return NewNSSetWithArray(array)
+}
+
 // See: https://developer.apple.com/documentation/Foundation/NSSet/init(coder:)
-func NewSetWithCoder(coder INSCoder) NSSet {
+func NewNSSetWithCoder(coder INSCoder) NSSet {
 	instance := getNSSetClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSSetFromID(rv)
 }
 
+// Deprecated: Use [NewNSSetWithCoder] instead.
+//
+//go:fix inline
+func NewSetWithCoder(coder INSCoder) NSSet {
+	return NewNSSetWithCoder(coder)
+}
+
 // See: https://developer.apple.com/documentation/Foundation/NSSet/init(collectionViewIndexPath:)
-func NewSetWithCollectionViewIndexPath(indexPath objectivec.IObject) NSSet {
+func NewNSSetWithCollectionViewIndexPath(indexPath objectivec.IObject) NSSet {
 	rv := objc.Send[objc.ID](objc.ID(getNSSetClass().class), objc.Sel("setWithCollectionViewIndexPath:"), indexPath)
 	return NSSetFromID(rv)
 }
 
+// Deprecated: Use [NewNSSetWithCollectionViewIndexPath] instead.
+//
+//go:fix inline
+func NewSetWithCollectionViewIndexPath(indexPath objectivec.IObject) NSSet {
+	return NewNSSetWithCollectionViewIndexPath(indexPath)
+}
+
 // See: https://developer.apple.com/documentation/Foundation/NSSet/init(collectionViewIndexPaths:)
-func NewSetWithCollectionViewIndexPaths(indexPaths []objectivec.IObject) NSSet {
-	rv := objc.Send[objc.ID](objc.ID(getNSSetClass().class), objc.Sel("setWithCollectionViewIndexPaths:"), objectivec.IObjectSliceToNSArray(indexPaths))
+func NewNSSetWithCollectionViewIndexPaths(indexPaths []objc.ID) NSSet {
+	rv := objc.Send[objc.ID](objc.ID(getNSSetClass().class), objc.Sel("setWithCollectionViewIndexPaths:"), objectivec.IDSliceToNSArray(indexPaths))
 	return NSSetFromID(rv)
+}
+
+// Deprecated: Use [NewNSSetWithCollectionViewIndexPaths] instead.
+//
+//go:fix inline
+func NewSetWithCollectionViewIndexPaths(indexPaths []objc.ID) NSSet {
+	return NewNSSetWithCollectionViewIndexPaths(indexPaths)
 }
 
 // Creates and returns a set that contains a single given object.
@@ -383,9 +418,16 @@ func NewSetWithCollectionViewIndexPaths(indexPaths []objectivec.IObject) NSSet {
 // See: https://developer.apple.com/documentation/Foundation/NSSet/init(object:)
 //
 // [retain]: https://developer.apple.com/documentation/ObjectiveC/NSObject-c.protocol/retain
-func NewSetWithObject(object objectivec.IObject) NSSet {
+func NewNSSetWithObject(object objectivec.IObject) NSSet {
 	rv := objc.Send[objc.ID](objc.ID(getNSSetClass().class), objc.Sel("setWithObject:"), object)
 	return NSSetFromID(rv)
+}
+
+// Deprecated: Use [NewNSSetWithObject] instead.
+//
+//go:fix inline
+func NewSetWithObject(object objectivec.IObject) NSSet {
+	return NewNSSetWithObject(object)
 }
 
 // Initializes a newly allocated set with members taken from the specified
@@ -409,10 +451,17 @@ func NewSetWithObject(object objectivec.IObject) NSSet {
 // See: https://developer.apple.com/documentation/Foundation/NSSet/initWithObjects:
 //
 // [retain]: https://developer.apple.com/documentation/ObjectiveC/NSObject-c.protocol/retain
-func NewSetWithObjects(firstObj objectivec.IObject) NSSet {
+func NewNSSetWithObjects(firstObj objectivec.IObject) NSSet {
 	instance := getNSSetClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithObjects:"), firstObj)
 	return NSSetFromID(rv)
+}
+
+// Deprecated: Use [NewNSSetWithObjects] instead.
+//
+//go:fix inline
+func NewSetWithObjects(firstObj objectivec.IObject) NSSet {
+	return NewNSSetWithObjects(firstObj)
 }
 
 // Initializes a newly allocated set and adds to it objects from another given
@@ -427,10 +476,17 @@ func NewSetWithObjects(firstObj objectivec.IObject) NSSet {
 // set might be different than the original receiver.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSSet/init(set:)-1xovx
-func NewSetWithSet(set INSSet) NSSet {
+func NewNSSetWithSet(set INSSet) NSSet {
 	instance := getNSSetClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithSet:"), set)
 	return NSSetFromID(rv)
+}
+
+// Deprecated: Use [NewNSSetWithSet] instead.
+//
+//go:fix inline
+func NewSetWithSet(set INSSet) NSSet {
+	return NewNSSetWithSet(set)
 }
 
 // Initializes a newly allocated set and adds to it members of another given
@@ -466,10 +522,17 @@ func NewSetWithSet(set INSSet) NSSet {
 // See: https://developer.apple.com/documentation/Foundation/NSSet/init(set:copyItems:)
 //
 // [copyWithZone:]: https://developer.apple.com/documentation/ObjectiveC/NSObject-swift.class/copyWithZone:
-func NewSetWithSetCopyItems(set INSSet, flag bool) NSSet {
+func NewNSSetWithSetCopyItems(set INSSet, flag bool) NSSet {
 	instance := getNSSetClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithSet:copyItems:"), set, flag)
 	return NSSetFromID(rv)
+}
+
+// Deprecated: Use [NewNSSetWithSetCopyItems] instead.
+//
+//go:fix inline
+func NewSetWithSetCopyItems(set INSSet, flag bool) NSSet {
+	return NewNSSetWithSetCopyItems(set, flag)
 }
 
 // Returns a new set formed by adding a given object to the receiving set.

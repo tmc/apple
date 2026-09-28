@@ -449,9 +449,16 @@ func NewURLSession() URLSession {
 // `nil` delegate and queue.
 //
 // See: https://developer.apple.com/documentation/Foundation/URLSession/init(configuration:)
-func NewURLSessionWithConfiguration(configuration INSURLSessionConfiguration) URLSession {
+func NewNSURLSessionWithConfiguration(configuration INSURLSessionConfiguration) URLSession {
 	rv := objc.Send[objc.ID](objc.ID(getURLSessionClass().class), objc.Sel("sessionWithConfiguration:"), configuration)
 	return URLSessionFromID(rv)
+}
+
+// Deprecated: Use [NewNSURLSessionWithConfiguration] instead.
+//
+//go:fix inline
+func NewURLSessionWithConfiguration(configuration INSURLSessionConfiguration) URLSession {
+	return NewNSURLSessionWithConfiguration(configuration)
 }
 
 // Creates a session with the specified session configuration, delegate, and
@@ -478,9 +485,16 @@ func NewURLSessionWithConfiguration(configuration INSURLSessionConfiguration) UR
 // handler calls.
 //
 // See: https://developer.apple.com/documentation/Foundation/URLSession/init(configuration:delegate:delegateQueue:)
-func NewURLSessionWithConfigurationDelegateDelegateQueue(configuration INSURLSessionConfiguration, delegate NSURLSessionDelegate, queue INSOperationQueue) URLSession {
+func NewNSURLSessionWithConfigurationDelegateDelegateQueue(configuration INSURLSessionConfiguration, delegate NSURLSessionDelegate, queue INSOperationQueue) URLSession {
 	rv := objc.Send[objc.ID](objc.ID(getURLSessionClass().class), objc.Sel("sessionWithConfiguration:delegate:delegateQueue:"), configuration, delegate, queue)
 	return URLSessionFromID(rv)
+}
+
+// Deprecated: Use [NewNSURLSessionWithConfigurationDelegateDelegateQueue] instead.
+//
+//go:fix inline
+func NewURLSessionWithConfigurationDelegateDelegateQueue(configuration INSURLSessionConfiguration, delegate NSURLSessionDelegate, queue INSOperationQueue) URLSession {
+	return NewNSURLSessionWithConfigurationDelegateDelegateQueue(configuration, delegate, queue)
 }
 
 // Creates a task that retrieves the contents of the specified URL.

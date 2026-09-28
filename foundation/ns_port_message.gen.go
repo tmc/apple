@@ -213,10 +213,17 @@ func NewPortMessage() PortMessage {
 // This is the designated initializer for [NSPortMessage].
 //
 // See: https://developer.apple.com/documentation/Foundation/PortMessage/init(send:receive:components:)
-func NewPortMessageWithSendPortReceivePortComponents(sendPort INSPort, replyPort INSPort, components INSArray) PortMessage {
+func NewNSPortMessageWithSendPortReceivePortComponents(sendPort INSPort, replyPort INSPort, components INSArray) PortMessage {
 	instance := getPortMessageClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithSendPort:receivePort:components:"), sendPort, replyPort, components)
 	return PortMessageFromID(rv)
+}
+
+// Deprecated: Use [NewNSPortMessageWithSendPortReceivePortComponents] instead.
+//
+//go:fix inline
+func NewPortMessageWithSendPortReceivePortComponents(sendPort INSPort, replyPort INSPort, components INSArray) PortMessage {
+	return NewNSPortMessageWithSendPortReceivePortComponents(sendPort, replyPort, components)
 }
 
 // Initializes a newly allocated [NSPortMessage] object to send given data on

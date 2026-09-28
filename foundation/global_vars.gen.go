@@ -51,6 +51,24 @@ const (
 	MapTableWeakMemory NSPointerFunctionsOptions = 5
 )
 
+// Deprecated NSPointerFunctionsOptions values.
+const (
+
+	// HashTableZeroingWeakMemory is this option has been deprecated. Instead use the [NSHashTableWeakMemory] option. Equal to [NSPointerFunctionsZeroingWeakMemory].
+	//
+	// Deprecated: Deprecated since macOS 10.8.
+	//
+	// See: https://developer.apple.com/documentation/Foundation/NSHashTableZeroingWeakMemory
+	HashTableZeroingWeakMemory NSPointerFunctionsOptions = 1
+
+	// MapTableZeroingWeakMemory is equivalent to [NSPointerFunctionsZeroingWeakMemory].
+	//
+	// Deprecated: Deprecated since macOS 10.8.
+	//
+	// See: https://developer.apple.com/documentation/Foundation/NSMapTableZeroingWeakMemory
+	MapTableZeroingWeakMemory NSPointerFunctionsOptions = 1
+)
+
 // int values.
 const (
 
@@ -75,231 +93,12 @@ const (
 )
 
 var (
-	// AlternateDescriptionAttributeName is an alternate description for a URL or image.
+	// AMPMDesignation is key for the value that specifies how the morning and afternoon designations are printed, affecting strings that use the `%p` format specifier.
 	//
-	// See: https://developer.apple.com/documentation/Foundation/NSAttributedString/Key/alternateDescription
-	AlternateDescriptionAttributeName NSAttributedStringKey
-	// ImageURLAttributeName is the URL for an image in Markdown text.
+	// Deprecated: Deprecated since macOS 10.5. See [DateFormatter](<https://developer.apple.com/documentation/Foundation/DateFormatter>) and [Data Formatting Guide](<https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/DataFormatting/DataFormatting.html#//apple_ref/doc/uid/10000029i>).
 	//
-	// See: https://developer.apple.com/documentation/Foundation/NSAttributedString/Key/imageURL
-	ImageURLAttributeName NSAttributedStringKey
-	// See: https://developer.apple.com/documentation/Foundation/NSAttributedString/Key/agreeWithArgument
-	InflectionAgreementArgumentAttributeName NSAttributedStringKey
-	// See: https://developer.apple.com/documentation/Foundation/NSAttributedString/Key/agreeWithConcept
-	InflectionAgreementConceptAttributeName NSAttributedStringKey
-	// InflectionAlternativeAttributeName is the alternative translation for a string when no suitable inflection exists.
-	//
-	// See: https://developer.apple.com/documentation/Foundation/NSAttributedString/Key/inflectionAlternative
-	InflectionAlternativeAttributeName NSAttributedStringKey
-	// See: https://developer.apple.com/documentation/Foundation/NSAttributedString/Key/referentConcept
-	InflectionReferentConceptAttributeName NSAttributedStringKey
-	// InflectionRuleAttributeName is an attribute that tells the system how to apply grammar rules and other modifiers to the range of text.
-	//
-	// See: https://developer.apple.com/documentation/Foundation/NSAttributedString/Key/inflectionRule
-	InflectionRuleAttributeName NSAttributedStringKey
-	// InlinePresentationIntentAttributeName is an attribute that provides details for an inline Markdown element.
-	//
-	// See: https://developer.apple.com/documentation/Foundation/NSAttributedString/Key/inlinePresentationIntent
-	InlinePresentationIntentAttributeName NSAttributedStringKey
-	// LanguageIdentifierAttributeName is the language identifier associated with the range of text.
-	//
-	// See: https://developer.apple.com/documentation/Foundation/NSAttributedString/Key/languageIdentifier
-	LanguageIdentifierAttributeName NSAttributedStringKey
-	// ListItemDelimiterAttributeName is the delimiter used when declaring the current list item.
-	//
-	// See: https://developer.apple.com/documentation/Foundation/NSAttributedString/Key/listItemDelimiter
-	ListItemDelimiterAttributeName NSAttributedStringKey
-	// See: https://developer.apple.com/documentation/Foundation/NSAttributedString/Key/localizedNumberFormat
-	LocalizedNumberFormatAttributeName NSAttributedStringKey
-	// MarkdownSourcePositionAttributeName is the position in a Markdown source string corresponding to some attributed text.
-	//
-	// See: https://developer.apple.com/documentation/Foundation/NSAttributedString/Key/markdownSourcePosition
-	MarkdownSourcePositionAttributeName NSAttributedStringKey
-	// MorphologyAttributeName is an attribute that contains grammatical properties to apply to the text.
-	//
-	// See: https://developer.apple.com/documentation/Foundation/NSAttributedString/Key/morphology
-	MorphologyAttributeName NSAttributedStringKey
-	// PresentationIntentAttributeName is an attribute that provides details for a block-level Markdown element.
-	//
-	// See: https://developer.apple.com/documentation/Foundation/NSAttributedString/Key/presentationIntentAttributeName
-	PresentationIntentAttributeName NSAttributedStringKey
-	// ReplacementIndexAttributeName is the replacement position associated with a format string specifier.
-	//
-	// See: https://developer.apple.com/documentation/Foundation/NSAttributedString/Key/replacementIndex
-	ReplacementIndexAttributeName NSAttributedStringKey
-)
-
-var (
-	// AppleEventManagerWillProcessFirstEventNotification is posted by [NSAppleEventManager] before it first dispatches an Apple event. Your application can use this notification to avoid registering any Apple event handlers until the first time at which they may be needed.
-	//
-	// See: https://developer.apple.com/documentation/Foundation/NSNotification/Name-swift.struct/NSAppleEventManagerWillProcessFirstEvent
-	AppleEventManagerWillProcessFirstEventNotification NSNotificationName
-	// BundleDidLoadNotification is a notification that lets observers know when classes are dynamically loaded.
-	//
-	// See: https://developer.apple.com/documentation/Foundation/Bundle/didLoadNotification
-	BundleDidLoadNotification NSNotificationName
-	// See: https://developer.apple.com/documentation/foundation/nsnotification/name-swift.struct/nsbundleresourcerequestlowdiskspace
-	NSBundleResourceRequestLowDiskSpaceNotification NSNotificationName
-	// CalendarDayChangedNotification is a notification that is posted whenever the calendar day of the system changes, as determined by the system calendar, locale, and time zone.
-	//
-	// See: https://developer.apple.com/documentation/Foundation/NSNotification/Name-swift.struct/NSCalendarDayChanged
-	CalendarDayChangedNotification NSNotificationName
-	// ClassDescriptionNeededForClassNotification is posted by [init(for:)] when a class description cannot be found for a class.
-	//
-	// See: https://developer.apple.com/documentation/Foundation/NSNotification/Name-swift.struct/NSClassDescriptionNeededForClass
-	ClassDescriptionNeededForClassNotification NSNotificationName
-	// CurrentLocaleDidChangeNotification is a notification that indicates that the user’s locale changed.
-	//
-	// See: https://developer.apple.com/documentation/Foundation/NSLocale/currentLocaleDidChangeNotification
-	CurrentLocaleDidChangeNotification NSNotificationName
-	// DidBecomeSingleThreadedNotification is not implemented.
-	//
-	// Deprecated: Deprecated since macOS 26.0. Programs no longer transition to single-threaded mode from threaded environments
-	//
-	// See: https://developer.apple.com/documentation/Foundation/NSNotification/Name-swift.struct/NSDidBecomeSingleThreaded
-	DidBecomeSingleThreadedNotification NSNotificationName
-	// See: https://developer.apple.com/documentation/foundation/nsnotification/name-swift.struct/nsextensionhostdidbecomeactive
-	NSExtensionHostDidBecomeActiveNotification NSNotificationName
-	// See: https://developer.apple.com/documentation/foundation/nsnotification/name-swift.struct/nsextensionhostdidenterbackground
-	NSExtensionHostDidEnterBackgroundNotification NSNotificationName
-	// See: https://developer.apple.com/documentation/foundation/nsnotification/name-swift.struct/nsextensionhostwillenterforeground
-	NSExtensionHostWillEnterForegroundNotification NSNotificationName
-	// See: https://developer.apple.com/documentation/foundation/nsnotification/name-swift.struct/nsextensionhostwillresignactive
-	NSExtensionHostWillResignActiveNotification NSNotificationName
-	// FileHandleConnectionAcceptedNotification is posted when a file handle object establishes a socket connection between two processes, creates a file handle object for one end of the connection, and makes this object available to observers.
-	//
-	// See: https://developer.apple.com/documentation/Foundation/NSNotification/Name-swift.struct/NSFileHandleConnectionAccepted
-	FileHandleConnectionAcceptedNotification NSNotificationName
-	// FileHandleDataAvailableNotification is posted when the file handle determines that data is currently available for reading in a file or at a communications channel.
-	//
-	// See: https://developer.apple.com/documentation/Foundation/NSNotification/Name-swift.struct/NSFileHandleDataAvailable
-	FileHandleDataAvailableNotification NSNotificationName
-	// FileHandleReadCompletionNotification is posted when the file handle reads the data currently available in a file or at a communications channel.
-	//
-	// See: https://developer.apple.com/documentation/Foundation/FileHandle/readCompletionNotification
-	FileHandleReadCompletionNotification NSNotificationName
-	// FileHandleReadToEndOfFileCompletionNotification is posted when the file handle reads all data in the file or, in a communications channel, until the other process signals the end of data.
-	//
-	// See: https://developer.apple.com/documentation/Foundation/NSNotification/Name-swift.struct/NSFileHandleReadToEndOfFileCompletion
-	FileHandleReadToEndOfFileCompletionNotification NSNotificationName
-	// HTTPCookieManagerCookiesChangedNotification is a notification posted when the cookies stored in the cookie storage have changed.
-	//
-	// See: https://developer.apple.com/documentation/Foundation/NSNotification/Name-swift.struct/NSHTTPCookieManagerCookiesChanged
-	HTTPCookieManagerCookiesChangedNotification NSNotificationName
-	// MetadataQueryDidFinishGatheringNotification is posted when the receiver has finished with the initial result-gathering phase of the query.
-	//
-	// See: https://developer.apple.com/documentation/Foundation/NSNotification/Name-swift.struct/NSMetadataQueryDidFinishGathering
-	MetadataQueryDidFinishGatheringNotification NSNotificationName
-	// MetadataQueryDidStartGatheringNotification is posted when the receiver begins with the initial result-gathering phase of the query.
-	//
-	// See: https://developer.apple.com/documentation/Foundation/NSNotification/Name-swift.struct/NSMetadataQueryDidStartGathering
-	MetadataQueryDidStartGatheringNotification NSNotificationName
-	// MetadataQueryDidUpdateNotification is posted when the receiver’s results have changed during the live-update phase of the query.
-	//
-	// See: https://developer.apple.com/documentation/Foundation/NSNotification/Name-swift.struct/NSMetadataQueryDidUpdate
-	MetadataQueryDidUpdateNotification NSNotificationName
-	// MetadataQueryGatheringProgressNotification is posted as the receiver is collecting results during the initial result-gathering phase of the query.
-	//
-	// See: https://developer.apple.com/documentation/Foundation/NSNotification/Name-swift.struct/NSMetadataQueryGatheringProgress
-	MetadataQueryGatheringProgressNotification NSNotificationName
-	// PortDidBecomeInvalidNotification is posted from the [invalidate()] method, which is invoked when the [NSPort] is deallocated or when it notices that its communication channel has been damaged. The notification object is the [NSPort] object that has become invalid. This notification does not contain a `userInfo` dictionary.
-	//
-	// See: https://developer.apple.com/documentation/Foundation/Port/didBecomeInvalidNotification
-	PortDidBecomeInvalidNotification NSNotificationName
-	// ProcessInfoPowerStateDidChangeNotification is posts when the power state of a device changes.
-	//
-	// See: https://developer.apple.com/documentation/Foundation/NSNotification/Name-swift.struct/NSProcessInfoPowerStateDidChange
-	ProcessInfoPowerStateDidChangeNotification NSNotificationName
-	// ProcessInfoThermalStateDidChangeNotification is posts when the thermal state of the system changes.
-	//
-	// See: https://developer.apple.com/documentation/Foundation/ProcessInfo/thermalStateDidChangeNotification
-	ProcessInfoThermalStateDidChangeNotification NSNotificationName
-	// SystemClockDidChangeNotification is a notification posted whenever the system clock is changed.
-	//
-	// See: https://developer.apple.com/documentation/Foundation/NSNotification/Name-swift.struct/NSSystemClockDidChange
-	SystemClockDidChangeNotification NSNotificationName
-	// SystemTimeZoneDidChangeNotification is a notification posted when the time zone changes.
-	//
-	// See: https://developer.apple.com/documentation/Foundation/NSNotification/Name-swift.struct/NSSystemTimeZoneDidChange
-	SystemTimeZoneDidChangeNotification NSNotificationName
-	// TaskDidTerminateNotification is posted when the task has stopped execution.
-	//
-	// See: https://developer.apple.com/documentation/Foundation/Process/didTerminateNotification
-	TaskDidTerminateNotification NSNotificationName
-	// ThreadWillExitNotification is an [NSThread] object posts this notification when it receives the [exit()] message, before the thread exits. Observer methods invoked to receive this notification execute in the exiting thread, before it exits.
-	//
-	// Deprecated: Deprecated since macOS 26.0. This notification does not protect against data races
-	//
-	// See: https://developer.apple.com/documentation/Foundation/NSNotification/Name-swift.struct/NSThreadWillExit
-	ThreadWillExitNotification NSNotificationName
-	// UbiquitousKeyValueStoreDidChangeExternallyNotification is posted when the value of one or more keys changes due to incoming data from iCloud.
-	//
-	// See: https://developer.apple.com/documentation/Foundation/NSUbiquitousKeyValueStore/didChangeExternallyNotification
-	UbiquitousKeyValueStoreDidChangeExternallyNotification NSNotificationName
-	// UbiquityIdentityDidChangeNotification is sent after the iCloud (“ubiquity”) identity has changed.
-	//
-	// See: https://developer.apple.com/documentation/Foundation/NSNotification/Name-swift.struct/NSUbiquityIdentityDidChange
-	UbiquityIdentityDidChangeNotification NSNotificationName
-	// UndoManagerCheckpointNotification is posted whenever an undo manager opens or closes an undo group (except when it opens a top-level group) and when checking the redo stack.
-	//
-	// See: https://developer.apple.com/documentation/Foundation/NSNotification/Name-swift.struct/NSUndoManagerCheckpoint
-	UndoManagerCheckpointNotification NSNotificationName
-	// UndoManagerDidCloseUndoGroupNotification is posted after an undo manager closes an undo group.
-	//
-	// See: https://developer.apple.com/documentation/Foundation/NSNotification/Name-swift.struct/NSUndoManagerDidCloseUndoGroup
-	UndoManagerDidCloseUndoGroupNotification NSNotificationName
-	// UndoManagerDidOpenUndoGroupNotification is posted whenever an undo manager opens an undo group.
-	//
-	// See: https://developer.apple.com/documentation/Foundation/NSNotification/Name-swift.struct/NSUndoManagerDidOpenUndoGroup
-	UndoManagerDidOpenUndoGroupNotification NSNotificationName
-	// UndoManagerDidRedoChangeNotification is posted just after an undo manager performs a redo operation.
-	//
-	// See: https://developer.apple.com/documentation/Foundation/NSNotification/Name-swift.struct/NSUndoManagerDidRedoChange
-	UndoManagerDidRedoChangeNotification NSNotificationName
-	// UndoManagerDidUndoChangeNotification is posted just after an undo manager performs an undo operation.
-	//
-	// See: https://developer.apple.com/documentation/Foundation/NSNotification/Name-swift.struct/NSUndoManagerDidUndoChange
-	UndoManagerDidUndoChangeNotification NSNotificationName
-	// UndoManagerWillCloseUndoGroupNotification is posted before an undo manager closes an undo group.
-	//
-	// See: https://developer.apple.com/documentation/Foundation/NSNotification/Name-swift.struct/NSUndoManagerWillCloseUndoGroup
-	UndoManagerWillCloseUndoGroupNotification NSNotificationName
-	// UndoManagerWillRedoChangeNotification is posted just before an undo manager performs a redo operation.
-	//
-	// See: https://developer.apple.com/documentation/Foundation/NSNotification/Name-swift.struct/NSUndoManagerWillRedoChange
-	UndoManagerWillRedoChangeNotification NSNotificationName
-	// UndoManagerWillUndoChangeNotification is posted just before an undo manager performs an undo operation.
-	//
-	// See: https://developer.apple.com/documentation/Foundation/NSNotification/Name-swift.struct/NSUndoManagerWillUndoChange
-	UndoManagerWillUndoChangeNotification NSNotificationName
-	// UserDefaultsDidChangeNotification is posted when the current process changes the value of a setting.
-	//
-	// See: https://developer.apple.com/documentation/Foundation/UserDefaults/didChangeNotification
-	UserDefaultsDidChangeNotification NSNotificationName
-	// WillBecomeMultiThreadedNotification is posted when the first thread is detached from the current thread. The [NSThread] class posts this notification at most once—the first time a thread is detached using [detachNewThreadSelector(_:toTarget:with:)] or the [start()] method. Subsequent invocations of those methods do not post this notification. Observers of this notification have their notification method invoked in the main thread, not the new thread. The observer notification methods always execute before the new thread begins executing.
-	//
-	// Deprecated: Deprecated since macOS 26.0. This notification does not protect against data races
-	//
-	// See: https://developer.apple.com/documentation/Foundation/NSNotification/Name-swift.struct/NSWillBecomeMultiThreaded
-	WillBecomeMultiThreadedNotification NSNotificationName
-)
-
-var (
-	// AppleEventTimeOutDefault is specifies that an event-processing operation should continue until a timeout occurs based on a value determined by the Apple Event Manager (about 1 minute). Not currently used by applications.
-	//
-	// See: https://developer.apple.com/documentation/Foundation/NSAppleEventTimeOutDefault
-	AppleEventTimeOutDefault float64
-	// AppleEventTimeOutNone is specifies that the application is willing to wait indefinitely for the current operation to complete. Not currently used by applications.
-	//
-	// See: https://developer.apple.com/documentation/Foundation/NSAppleEventTimeOutNone
-	AppleEventTimeOutNone float64
-	// FoundationVersionNumber is the version of the Foundation framework in the current environment.
-	//
-	// See: https://developer.apple.com/documentation/Foundation/NSFoundationVersionNumber
-	FoundationVersionNumber float64
-)
-
-var (
+	// See: https://developer.apple.com/documentation/Foundation/NSAMPMDesignation
+	AMPMDesignation string
 	// AppleScriptErrorAppName is an [NSString] that specifies the name of the application that generated the error.
 	//
 	// See: https://developer.apple.com/documentation/Foundation/NSAppleScript/errorAppName
@@ -328,6 +127,72 @@ var (
 	//
 	// See: https://developer.apple.com/documentation/Foundation/NSAssertionHandlerKey
 	AssertionHandlerKey string
+	// BuddhistCalendar is identifier for the Buddhist calendar.
+	//
+	// Deprecated: Deprecated since macOS 10.10. Use [buddhist](<https://developer.apple.com/documentation/Foundation/NSCalendar/Identifier/buddhist>) instead.
+	//
+	// See: https://developer.apple.com/documentation/Foundation/NSBuddhistCalendar
+	BuddhistCalendar string
+	// ChineseCalendar is identifier for the Chinese calendar.
+	//
+	// Deprecated: Deprecated since macOS 10.10. Use [chinese](<https://developer.apple.com/documentation/Foundation/NSCalendar/Identifier/chinese>) instead.
+	//
+	// See: https://developer.apple.com/documentation/Foundation/NSChineseCalendar
+	ChineseCalendar string
+	// ConnectionDidDieNotification is posted when an [NSConnection] object is deallocated or when it’s notified that its [NSPort] object has become invalid. The notification object is the [NSConnection] object. This notification does not contain a `userInfo` dictionary.
+	//
+	// Deprecated: Deprecated since macOS 10.13.
+	//
+	// See: https://developer.apple.com/documentation/Foundation/NSConnectionDidDieNotification
+	ConnectionDidDieNotification string
+	// ConnectionDidInitializeNotification is posted when an [NSConnection] object is initialized using [initWithReceivePort:sendPort:] (the designated initializer for [NSConnection]). The notification object is the [NSConnection] object. This notification does not contain a `userInfo` dictionary.
+	//
+	// Deprecated: Deprecated since macOS 10.13.
+	//
+	// See: https://developer.apple.com/documentation/Foundation/NSConnectionDidInitializeNotification
+	ConnectionDidInitializeNotification string
+	// ConnectionReplyMode is the mode to indicate an [NSConnection] object waiting for replies.
+	//
+	// Deprecated: Deprecated since macOS 10.13.
+	//
+	// See: https://developer.apple.com/documentation/Foundation/NSConnectionReplyMode
+	ConnectionReplyMode string
+	// CurrencySymbol is a string that specifies the symbol used to denote currency in this language.
+	//
+	// Deprecated: Deprecated since macOS 10.5. These constants are deprecated in OS X v10.5. Where there are replacements, you can typically find them in [NumberFormatter](<https://developer.apple.com/documentation/Foundation/NumberFormatter>) or [NSLocale](<https://developer.apple.com/documentation/Foundation/NSLocale>)—for example, [currencySymbol](<https://developer.apple.com/documentation/Foundation/NumberFormatter/currencySymbol>), [currencyDecimalSeparator](<https://developer.apple.com/documentation/Foundation/NumberFormatter/currencyDecimalSeparator>), and [thousandSeparator](<https://developer.apple.com/documentation/Foundation/NumberFormatter/thousandSeparator>)—otherwise you should use the patterns described in [Data Formatting Guide](<https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/DataFormatting/DataFormatting.html#//apple_ref/doc/uid/10000029i>).
+	//
+	// See: https://developer.apple.com/documentation/Foundation/NSCurrencySymbol
+	CurrencySymbol string
+	// DateFormatString is key for the format string that specifies how dates are printed using the date format specifiers.
+	//
+	// Deprecated: Deprecated since macOS 10.5. Use the appropriate API from [DateFormatter](<https://developer.apple.com/documentation/Foundation/DateFormatter>) instead—see [Data Formatting Guide](<https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/DataFormatting/DataFormatting.html#//apple_ref/doc/uid/10000029i>).
+	//
+	// See: https://developer.apple.com/documentation/Foundation/NSDateFormatString
+	DateFormatString string
+	// DateTimeOrdering is key for the string that specifies how to use ambiguous numbers in date strings.
+	//
+	// Deprecated: Deprecated since macOS 10.5.
+	//
+	// See: https://developer.apple.com/documentation/Foundation/NSDateTimeOrdering
+	DateTimeOrdering string
+	// DecimalDigits is strings that identify the decimal digits in addition to or instead of the ASCII digits.
+	//
+	// Deprecated: Deprecated since macOS 10.5.
+	//
+	// See: https://developer.apple.com/documentation/Foundation/NSDecimalDigits
+	DecimalDigits string
+	// DecimalSeparator is a string that specifies the decimal separator.
+	//
+	// Deprecated: Deprecated since macOS 10.5. Use [decimalSeparator](<https://developer.apple.com/documentation/Foundation/NumberFormatter/decimalSeparator>) or [currencyDecimalSeparator](<https://developer.apple.com/documentation/Foundation/NumberFormatter/currencyDecimalSeparator>) ([NSNumberFormatter]) or retrieve the [NSLocaleDecimalSeparator] from the current locale instead.
+	//
+	// See: https://developer.apple.com/documentation/Foundation/NSDecimalSeparator
+	DecimalSeparator string
+	// EarlierTimeDesignations is key for an array of strings that denote a time in the past.
+	//
+	// Deprecated: Deprecated since macOS 10.5. There is no direct replacement. If you need to localize words such as “prior,” you should use a strings file as you would for any other localizable text—see Localizing String Resources.
+	//
+	// See: https://developer.apple.com/documentation/Foundation/NSEarlierTimeDesignations
+	EarlierTimeDesignations string
 	// ExtensionItemAttachmentsKey is an optional array of media data associated with the extension item.
 	//
 	// See: https://developer.apple.com/documentation/Foundation/NSExtensionItemAttachmentsKey
@@ -348,6 +213,42 @@ var (
 	//
 	// See: https://developer.apple.com/documentation/Foundation/NSExtensionJavaScriptPreprocessingResultsKey
 	ExtensionJavaScriptPreprocessingResultsKey string
+	// FTPPropertyActiveTransferModeKey is key for retrieving whether in active transfer mode, returned as a boolean wrapped in an [NSNumber] object.
+	//
+	// Deprecated: Deprecated since macOS 10.4. Apple discourages the use of this symbol.
+	//
+	// See: https://developer.apple.com/documentation/Foundation/NSFTPPropertyActiveTransferModeKey
+	FTPPropertyActiveTransferModeKey string
+	// FTPPropertyFTPProxy is [NSDictionary] containing proxy information to use in place of proxy identified in `SystemConfiguration.Framework()`.
+	//
+	// Deprecated: Deprecated since macOS 10.4. Apple discourages the use of this symbol.
+	//
+	// See: https://developer.apple.com/documentation/Foundation/NSFTPPropertyFTPProxy
+	FTPPropertyFTPProxy string
+	// FTPPropertyFileOffsetKey is key for retrieving the file offset, returned as an [NSNumber] object. The default value for this key is zero.
+	//
+	// Deprecated: Deprecated since macOS 10.4. Apple discourages the use of this symbol.
+	//
+	// See: https://developer.apple.com/documentation/Foundation/NSFTPPropertyFileOffsetKey
+	FTPPropertyFileOffsetKey string
+	// FTPPropertyUserLoginKey is key for the user login, returned as an [NSString] object.
+	//
+	// Deprecated: Deprecated since macOS 10.4. Apple discourages the use of this symbol.
+	//
+	// See: https://developer.apple.com/documentation/Foundation/NSFTPPropertyUserLoginKey
+	FTPPropertyUserLoginKey string
+	// FTPPropertyUserPasswordKey is key for the user password, returned as an [NSString] object.
+	//
+	// Deprecated: Deprecated since macOS 10.4. Apple discourages the use of this symbol.
+	//
+	// See: https://developer.apple.com/documentation/Foundation/NSFTPPropertyUserPasswordKey
+	FTPPropertyUserPasswordKey string
+	// FailedAuthenticationException is raised by [NSConnection] on receipt of a remote message the delegate doesn’t authenticate.
+	//
+	// Deprecated: Deprecated since macOS 10.13.
+	//
+	// See: https://developer.apple.com/documentation/Foundation/NSFailedAuthenticationException
+	FailedAuthenticationException string
 	// FileHandleNotificationDataItem is a key in the userinfo dictionary in a [readCompletionNotification] and [NSFileHandleReadToEndOfFileCompletion].
 	//
 	// See: https://developer.apple.com/documentation/Foundation/NSFileHandleNotificationDataItem
@@ -376,6 +277,90 @@ var (
 	//
 	// See: https://developer.apple.com/documentation/Foundation/NSGrammarUserDescription
 	GrammarUserDescription string
+	// GregorianCalendar is identifier for the Gregorian calendar.
+	//
+	// Deprecated: Deprecated since macOS 10.10. Use [gregorian](<https://developer.apple.com/documentation/Foundation/NSCalendar/Identifier/gregorian>) instead.
+	//
+	// See: https://developer.apple.com/documentation/Foundation/NSGregorianCalendar
+	GregorianCalendar string
+	// HTTPPropertyErrorPageDataKey is key for retrieving an error page as an [NSData] object.
+	//
+	// Deprecated: Deprecated since macOS 10.4. Apple discourages the use of this symbol.
+	//
+	// See: https://developer.apple.com/documentation/Foundation/NSHTTPPropertyErrorPageDataKey
+	HTTPPropertyErrorPageDataKey string
+	// HTTPPropertyHTTPProxy is key for retrieving the [NSDictionary] object containing proxy information to use in place of proxy identified in `SystemConfiguration.Framework()`.
+	//
+	// Deprecated: Deprecated since macOS 10.4. Apple discourages the use of this symbol.
+	//
+	// See: https://developer.apple.com/documentation/Foundation/NSHTTPPropertyHTTPProxy
+	HTTPPropertyHTTPProxy string
+	// HTTPPropertyRedirectionHeadersKey is key for retrieving the redirection headers as an [NSDictionary] object with each header value keyed to the header name.
+	//
+	// Deprecated: Deprecated since macOS 10.4. Apple discourages the use of this symbol.
+	//
+	// See: https://developer.apple.com/documentation/Foundation/NSHTTPPropertyRedirectionHeadersKey
+	HTTPPropertyRedirectionHeadersKey string
+	// HTTPPropertyServerHTTPVersionKey is key for retrieving the HTTP version as an [NSString] object containing the initial server status line up to the first space.
+	//
+	// Deprecated: Deprecated since macOS 10.4. Apple discourages the use of this symbol.
+	//
+	// See: https://developer.apple.com/documentation/Foundation/NSHTTPPropertyServerHTTPVersionKey
+	HTTPPropertyServerHTTPVersionKey string
+	// HTTPPropertyStatusCodeKey is key for the status code, returned as an integer wrapped in an [NSNumber] object.
+	//
+	// Deprecated: Deprecated since macOS 10.4. Apple discourages the use of this symbol.
+	//
+	// See: https://developer.apple.com/documentation/Foundation/NSHTTPPropertyStatusCodeKey
+	HTTPPropertyStatusCodeKey string
+	// HTTPPropertyStatusReasonKey is key for the remainder of the HTTP status line following the status code, returned as an [NSString] object.
+	//
+	// Deprecated: Deprecated since macOS 10.4. Apple discourages the use of this symbol.
+	//
+	// See: https://developer.apple.com/documentation/Foundation/NSHTTPPropertyStatusReasonKey
+	HTTPPropertyStatusReasonKey string
+	// HebrewCalendar is identifier for the Hebrew calendar.
+	//
+	// Deprecated: Deprecated since macOS 10.10. Use [hebrew](<https://developer.apple.com/documentation/Foundation/NSCalendar/Identifier/hebrew>) instead.
+	//
+	// See: https://developer.apple.com/documentation/Foundation/NSHebrewCalendar
+	HebrewCalendar string
+	// HourNameDesignations is key for strings that identify the time of day.
+	//
+	// Deprecated: Deprecated since macOS 10.5.
+	//
+	// See: https://developer.apple.com/documentation/Foundation/NSHourNameDesignations
+	HourNameDesignations string
+	// ISO8601Calendar is identifier for the ISO8601 calendar.
+	//
+	// Deprecated: Deprecated since macOS 10.10. Use [ISO8601](<https://developer.apple.com/documentation/Foundation/NSCalendar/Identifier/ISO8601>) instead.
+	//
+	// See: https://developer.apple.com/documentation/Foundation/NSISO8601Calendar
+	ISO8601Calendar string
+	// IndianCalendar is identifier for the Indian calendar.
+	//
+	// Deprecated: Deprecated since macOS 10.10. Use [indian](<https://developer.apple.com/documentation/Foundation/NSCalendar/Identifier/indian>) instead.
+	//
+	// See: https://developer.apple.com/documentation/Foundation/NSIndianCalendar
+	IndianCalendar string
+	// InternationalCurrencyString is a string containing a three-letter abbreviation for currency, following the ISO 4217 standard.
+	//
+	// Deprecated: Deprecated since macOS 10.5. Retrieve the [NSLocaleCurrencySymbol] from the current locale instead.
+	//
+	// See: https://developer.apple.com/documentation/Foundation/NSInternationalCurrencyString
+	InternationalCurrencyString string
+	// IslamicCalendar is identifier for the Islamic calendar.
+	//
+	// Deprecated: Deprecated since macOS 10.10. Use [islamic](<https://developer.apple.com/documentation/Foundation/NSCalendar/Identifier/islamic>) instead.
+	//
+	// See: https://developer.apple.com/documentation/Foundation/NSIslamicCalendar
+	IslamicCalendar string
+	// IslamicCivilCalendar is identifier for the Islamic civil calendar.
+	//
+	// Deprecated: Deprecated since macOS 10.10. Use [islamicCivil](<https://developer.apple.com/documentation/Foundation/NSCalendar/Identifier/islamicCivil>) instead.
+	//
+	// See: https://developer.apple.com/documentation/Foundation/NSIslamicCivilCalendar
+	IslamicCivilCalendar string
 	// ItemProviderErrorDomain is the error domain associated with the item provider.
 	//
 	// See: https://developer.apple.com/documentation/Foundation/NSItemProvider/errorDomain
@@ -384,10 +369,22 @@ var (
 	//
 	// See: https://developer.apple.com/documentation/Foundation/NSItemProviderPreferredImageSizeKey
 	ItemProviderPreferredImageSizeKey string
+	// JapaneseCalendar is identifier for the Japanese calendar.
+	//
+	// Deprecated: Deprecated since macOS 10.10. Use [japanese](<https://developer.apple.com/documentation/Foundation/NSCalendar/Identifier/japanese>) instead.
+	//
+	// See: https://developer.apple.com/documentation/Foundation/NSJapaneseCalendar
+	JapaneseCalendar string
 	// KeyedArchiveRootObjectKey is archives created using the class method [archivedData(withRootObject:)] use this key for the root object in the hierarchy of encoded objects. The [NSKeyedUnarchiver] class method [unarchiveObject(with:)] looks for this root key as well.
 	//
 	// See: https://developer.apple.com/documentation/Foundation/NSKeyedArchiveRootObjectKey
 	KeyedArchiveRootObjectKey string
+	// LaterTimeDesignations is key for an array of strings that denote a time in the future.
+	//
+	// Deprecated: Deprecated since macOS 10.5. There is no direct replacement. If you need to localize words such as “next,” you should use a strings file as you would for any other localizable text—see Localizing String Resources.
+	//
+	// See: https://developer.apple.com/documentation/Foundation/NSLaterTimeDesignations
+	LaterTimeDesignations string
 	// LoadedClasses is a constant used as a key for the `userInfo` dictionary of a [didLoadNotification] notification that corresponds to an array of names of each class that was loaded.
 	//
 	// See: https://developer.apple.com/documentation/Foundation/NSLoadedClasses
@@ -798,12 +795,42 @@ var (
 	MetadataUbiquitousSharedItemRoleOwner string
 	// See: https://developer.apple.com/documentation/Foundation/NSMetadataUbiquitousSharedItemRoleParticipant
 	MetadataUbiquitousSharedItemRoleParticipant string
+	// MonthNameArray is key for the value that specifies the names for the months, affecting strings that use the `%B` format specifier.
+	//
+	// Deprecated: Deprecated since macOS 10.5. Use [monthSymbols](<https://developer.apple.com/documentation/Foundation/DateFormatter/monthSymbols>) or—if you are going to display these in the user interface by themselves—[standaloneMonthSymbols](<https://developer.apple.com/documentation/Foundation/DateFormatter/standaloneMonthSymbols>) ([NSDateFormatter]) instead.
+	//
+	// See: https://developer.apple.com/documentation/Foundation/NSMonthNameArray
+	MonthNameArray string
+	// NegativeCurrencyFormatString is a format string that specifies how negative numbers are printed when representing a currency value.
+	//
+	// Deprecated: Deprecated since macOS 10.5. Use the appropriate API from [NumberFormatter](<https://developer.apple.com/documentation/Foundation/NumberFormatter>) instead—see [Data Formatting Guide](<https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/DataFormatting/DataFormatting.html#//apple_ref/doc/uid/10000029i>).
+	//
+	// See: https://developer.apple.com/documentation/Foundation/NSNegativeCurrencyFormatString
+	NegativeCurrencyFormatString string
 	// NetServicesErrorCode is this key identifies the error that occurred during the most recent operation.
 	//
 	// See: https://developer.apple.com/documentation/Foundation/NetService/errorCode-swift.type.property
 	NetServicesErrorCode string
+	// NextDayDesignations is key for an array of strings that denote the day after today.
+	//
+	// Deprecated: Deprecated since macOS 10.5. There is no direct replacement. If you need to localize words such as “tomorrow,” you should use a strings file as you would for any other localizable text—see Localizing String Resources.
+	//
+	// See: https://developer.apple.com/documentation/Foundation/NSNextDayDesignations
+	NextDayDesignations string
+	// NextNextDayDesignations is key for an array of strings that denote the day after tomorrow.
+	//
+	// Deprecated: Deprecated since macOS 10.5. There is no direct replacement. If you need to localize words such as “nextday,” you should use a strings file as you would for any other localizable text—see Localizing String Resources.
+	//
+	// See: https://developer.apple.com/documentation/Foundation/NSNextNextDayDesignations
+	NextNextDayDesignations string
 	// See: https://developer.apple.com/documentation/Foundation/NSOperationNotSupportedForKeyException
 	OperationNotSupportedForKeyException string
+	// PersianCalendar is identifier for the Persian calendar.
+	//
+	// Deprecated: Deprecated since macOS 10.10. Use [persian](<https://developer.apple.com/documentation/Foundation/NSCalendar/Identifier/persian>) instead.
+	//
+	// See: https://developer.apple.com/documentation/Foundation/NSPersianCalendar
+	PersianCalendar string
 	// See: https://developer.apple.com/documentation/Foundation/NSPersonNameComponentDelimiter
 	PersonNameComponentDelimiter string
 	// See: https://developer.apple.com/documentation/Foundation/NSPersonNameComponentFamilyName
@@ -820,10 +847,76 @@ var (
 	PersonNameComponentPrefix string
 	// See: https://developer.apple.com/documentation/Foundation/NSPersonNameComponentSuffix
 	PersonNameComponentSuffix string
+	// PositiveCurrencyFormatString is a format string that specifies how positive numbers are printed when representing a currency value.
+	//
+	// Deprecated: Deprecated since macOS 10.5. Use the appropriate API from [NumberFormatter](<https://developer.apple.com/documentation/Foundation/NumberFormatter>) instead—see [Data Formatting Guide](<https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/DataFormatting/DataFormatting.html#//apple_ref/doc/uid/10000029i>).
+	//
+	// See: https://developer.apple.com/documentation/Foundation/NSPositiveCurrencyFormatString
+	PositiveCurrencyFormatString string
+	// PriorDayDesignations is key for an array of strings that denote the day before today.
+	//
+	// Deprecated: Deprecated since macOS 10.5. There is no direct replacement. If you need to localize words such as “yesterday,” you should use a strings file as you would for any other localizable text—see Localizing String Resources.
+	//
+	// See: https://developer.apple.com/documentation/Foundation/NSPriorDayDesignations
+	PriorDayDesignations string
 	// RegistrationDomain is the identifier for the domain that contains your app’s registered default values.
 	//
 	// See: https://developer.apple.com/documentation/Foundation/UserDefaults/registrationDomain
 	RegistrationDomain string
+	// RepublicOfChinaCalendar is identifier for the Republic of China calendar.
+	//
+	// Deprecated: Deprecated since macOS 10.10. Use [republicOfChina](<https://developer.apple.com/documentation/Foundation/NSCalendar/Identifier/republicOfChina>) instead.
+	//
+	// See: https://developer.apple.com/documentation/Foundation/NSRepublicOfChinaCalendar
+	RepublicOfChinaCalendar string
+	// ShortDateFormatString is key for a format string that specifies how dates are abbreviated.
+	//
+	// Deprecated: Deprecated since macOS 10.5. Use the appropriate API from [DateFormatter](<https://developer.apple.com/documentation/Foundation/DateFormatter>) instead—see [Data Formatting Guide](<https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/DataFormatting/DataFormatting.html#//apple_ref/doc/uid/10000029i>).
+	//
+	// See: https://developer.apple.com/documentation/Foundation/NSShortDateFormatString
+	ShortDateFormatString string
+	// ShortMonthNameArray is key for an array of strings that specify the abbreviations for the months, affecting strings that use the `%b` format specifier.
+	//
+	// Deprecated: Deprecated since macOS 10.5. Use [shortMonthSymbols](<https://developer.apple.com/documentation/Foundation/DateFormatter/shortMonthSymbols>)or—if you are going to display these in the user interface by themselves—[shortStandaloneMonthSymbols](<https://developer.apple.com/documentation/Foundation/DateFormatter/shortStandaloneMonthSymbols>) ([NSDateFormatter]) instead.
+	//
+	// See: https://developer.apple.com/documentation/Foundation/NSShortMonthNameArray
+	ShortMonthNameArray string
+	// ShortTimeDateFormatString is key for a format string that specifies how times and dates are abbreviated.
+	//
+	// Deprecated: Deprecated since macOS 10.5. Use the appropriate API from[DateFormatter](<https://developer.apple.com/documentation/Foundation/DateFormatter>) instead—see [Data Formatting Guide](<https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/DataFormatting/DataFormatting.html#//apple_ref/doc/uid/10000029i>).
+	//
+	// See: https://developer.apple.com/documentation/Foundation/NSShortTimeDateFormatString
+	ShortTimeDateFormatString string
+	// ShortWeekDayNameArray is key for an array of strings that specify the abbreviations for the days of the week, affecting strings that use the %a format specifier.
+	//
+	// Deprecated: Deprecated since macOS 10.5. Use [shortWeekdaySymbols](<https://developer.apple.com/documentation/Foundation/DateFormatter/shortWeekdaySymbols>) or—if you are going to display these in the user interface by themselves—[shortStandaloneWeekdaySymbols](<https://developer.apple.com/documentation/Foundation/DateFormatter/shortStandaloneWeekdaySymbols>) ([NSDateFormatter]) instead.
+	//
+	// See: https://developer.apple.com/documentation/Foundation/NSShortWeekDayNameArray
+	ShortWeekDayNameArray string
+	// ThisDayDesignations is key for an array of strings that specify what this day is called.
+	//
+	// Deprecated: Deprecated since macOS 10.5. There is no direct replacement. If you need to localize words such as “today,” you should use a strings file as you would for any other localizable text—see Localizing String Resources.
+	//
+	// See: https://developer.apple.com/documentation/Foundation/NSThisDayDesignations
+	ThisDayDesignations string
+	// ThousandsSeparator is a string that specifies the separator character for the thousands place of a decimal number.
+	//
+	// Deprecated: Deprecated since macOS 10.5. Retrieve the [NSLocaleGroupingSeparator] from the current locale instead.
+	//
+	// See: https://developer.apple.com/documentation/Foundation/NSThousandsSeparator
+	ThousandsSeparator string
+	// TimeDateFormatString is key for the value that specifies how dates with times are printed, affecting strings that use the format specifiers `%c`, `%X`, or `%x`.
+	//
+	// Deprecated: Deprecated since macOS 10.5. Use the appropriate API from [DateFormatter](<https://developer.apple.com/documentation/Foundation/DateFormatter>) instead—see [Data Formatting Guide](<https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/DataFormatting/DataFormatting.html#//apple_ref/doc/uid/10000029i>).
+	//
+	// See: https://developer.apple.com/documentation/Foundation/NSTimeDateFormatString
+	TimeDateFormatString string
+	// TimeFormatString is key for a format string that specifies how dates with times are printed.
+	//
+	// Deprecated: Deprecated since macOS 10.5. Use the appropriate API from [DateFormatter](<https://developer.apple.com/documentation/Foundation/DateFormatter>) instead—see [Data Formatting Guide](<https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/DataFormatting/DataFormatting.html#//apple_ref/doc/uid/10000029i>).
+	//
+	// See: https://developer.apple.com/documentation/Foundation/NSTimeFormatString
+	TimeFormatString string
 	// URLAuthenticationMethodClientCertificate is use client certificate authentication for this protection space.
 	//
 	// See: https://developer.apple.com/documentation/Foundation/NSURLAuthenticationMethodClientCertificate
@@ -938,6 +1031,251 @@ var (
 	//
 	// See: https://developer.apple.com/documentation/Foundation/NSUserActivityTypeBrowsingWeb
 	UserActivityTypeBrowsingWeb string
+	// UserNotificationDefaultSoundName is the default notification sound.
+	//
+	// Deprecated: Deprecated since macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API
+	//
+	// See: https://developer.apple.com/documentation/Foundation/NSUserNotificationDefaultSoundName
+	UserNotificationDefaultSoundName string
+	// WeekDayNameArray is key for an array of strings that specify the names for the days of the week, affecting strings that use the `%A` format specifier.
+	//
+	// Deprecated: Deprecated since macOS 10.5. Use [weekdaySymbols](<https://developer.apple.com/documentation/Foundation/DateFormatter/weekdaySymbols>) or—if you are going to display these in the user interface by themselves—[standaloneWeekdaySymbols](<https://developer.apple.com/documentation/Foundation/DateFormatter/standaloneWeekdaySymbols>) ([NSDateFormatter]) instead.
+	//
+	// See: https://developer.apple.com/documentation/Foundation/NSWeekDayNameArray
+	WeekDayNameArray string
+	// YearMonthWeekDesignations is key for an array of strings that specify the words for year, month, and week in the current locale.
+	//
+	// Deprecated: Deprecated since macOS 10.5. There is no direct replacement. If you need to localize words such as “year,” you should use a strings file as you would for any other localizable text—see Localizing String Resources.
+	//
+	// See: https://developer.apple.com/documentation/Foundation/NSYearMonthWeekDesignations
+	YearMonthWeekDesignations string
+)
+
+var (
+	// AlternateDescriptionAttributeName is an alternate description for a URL or image.
+	//
+	// See: https://developer.apple.com/documentation/Foundation/NSAttributedString/Key/alternateDescription
+	AlternateDescriptionAttributeName NSAttributedStringKey
+	// ImageURLAttributeName is the URL for an image in Markdown text.
+	//
+	// See: https://developer.apple.com/documentation/Foundation/NSAttributedString/Key/imageURL
+	ImageURLAttributeName NSAttributedStringKey
+	// See: https://developer.apple.com/documentation/Foundation/NSAttributedString/Key/agreeWithArgument
+	InflectionAgreementArgumentAttributeName NSAttributedStringKey
+	// See: https://developer.apple.com/documentation/Foundation/NSAttributedString/Key/agreeWithConcept
+	InflectionAgreementConceptAttributeName NSAttributedStringKey
+	// InflectionAlternativeAttributeName is the alternative translation for a string when no suitable inflection exists.
+	//
+	// See: https://developer.apple.com/documentation/Foundation/NSAttributedString/Key/inflectionAlternative
+	InflectionAlternativeAttributeName NSAttributedStringKey
+	// See: https://developer.apple.com/documentation/Foundation/NSAttributedString/Key/referentConcept
+	InflectionReferentConceptAttributeName NSAttributedStringKey
+	// InflectionRuleAttributeName is an attribute that tells the system how to apply grammar rules and other modifiers to the range of text.
+	//
+	// See: https://developer.apple.com/documentation/Foundation/NSAttributedString/Key/inflectionRule
+	InflectionRuleAttributeName NSAttributedStringKey
+	// InlinePresentationIntentAttributeName is an attribute that provides details for an inline Markdown element.
+	//
+	// See: https://developer.apple.com/documentation/Foundation/NSAttributedString/Key/inlinePresentationIntent
+	InlinePresentationIntentAttributeName NSAttributedStringKey
+	// LanguageIdentifierAttributeName is the language identifier associated with the range of text.
+	//
+	// See: https://developer.apple.com/documentation/Foundation/NSAttributedString/Key/languageIdentifier
+	LanguageIdentifierAttributeName NSAttributedStringKey
+	// ListItemDelimiterAttributeName is the delimiter used when declaring the current list item.
+	//
+	// See: https://developer.apple.com/documentation/Foundation/NSAttributedString/Key/listItemDelimiter
+	ListItemDelimiterAttributeName NSAttributedStringKey
+	// See: https://developer.apple.com/documentation/Foundation/NSAttributedString/Key/localizedNumberFormat
+	LocalizedNumberFormatAttributeName NSAttributedStringKey
+	// MarkdownSourcePositionAttributeName is the position in a Markdown source string corresponding to some attributed text.
+	//
+	// See: https://developer.apple.com/documentation/Foundation/NSAttributedString/Key/markdownSourcePosition
+	MarkdownSourcePositionAttributeName NSAttributedStringKey
+	// MorphologyAttributeName is an attribute that contains grammatical properties to apply to the text.
+	//
+	// See: https://developer.apple.com/documentation/Foundation/NSAttributedString/Key/morphology
+	MorphologyAttributeName NSAttributedStringKey
+	// PresentationIntentAttributeName is an attribute that provides details for a block-level Markdown element.
+	//
+	// See: https://developer.apple.com/documentation/Foundation/NSAttributedString/Key/presentationIntentAttributeName
+	PresentationIntentAttributeName NSAttributedStringKey
+	// ReplacementIndexAttributeName is the replacement position associated with a format string specifier.
+	//
+	// See: https://developer.apple.com/documentation/Foundation/NSAttributedString/Key/replacementIndex
+	ReplacementIndexAttributeName NSAttributedStringKey
+)
+
+var (
+	// AppleEventManagerWillProcessFirstEventNotification is posted by [NSAppleEventManager] before it first dispatches an Apple event. Your application can use this notification to avoid registering any Apple event handlers until the first time at which they may be needed.
+	//
+	// See: https://developer.apple.com/documentation/Foundation/NSNotification/Name-swift.struct/NSAppleEventManagerWillProcessFirstEvent
+	AppleEventManagerWillProcessFirstEventNotification NSNotificationName
+	// BundleDidLoadNotification is a notification that lets observers know when classes are dynamically loaded.
+	//
+	// See: https://developer.apple.com/documentation/Foundation/Bundle/didLoadNotification
+	BundleDidLoadNotification NSNotificationName
+	// CalendarDayChangedNotification is a notification that is posted whenever the calendar day of the system changes, as determined by the system calendar, locale, and time zone.
+	//
+	// See: https://developer.apple.com/documentation/Foundation/NSNotification/Name-swift.struct/NSCalendarDayChanged
+	CalendarDayChangedNotification NSNotificationName
+	// ClassDescriptionNeededForClassNotification is posted by [init(for:)] when a class description cannot be found for a class.
+	//
+	// See: https://developer.apple.com/documentation/Foundation/NSNotification/Name-swift.struct/NSClassDescriptionNeededForClass
+	ClassDescriptionNeededForClassNotification NSNotificationName
+	// CurrentLocaleDidChangeNotification is a notification that indicates that the user’s locale changed.
+	//
+	// See: https://developer.apple.com/documentation/Foundation/NSLocale/currentLocaleDidChangeNotification
+	CurrentLocaleDidChangeNotification NSNotificationName
+	// DidBecomeSingleThreadedNotification is not implemented.
+	//
+	// Deprecated: Deprecated since macOS 26.0. Programs no longer transition to single-threaded mode from threaded environments
+	//
+	// See: https://developer.apple.com/documentation/Foundation/NSNotification/Name-swift.struct/NSDidBecomeSingleThreaded
+	DidBecomeSingleThreadedNotification NSNotificationName
+	// FileHandleConnectionAcceptedNotification is posted when a file handle object establishes a socket connection between two processes, creates a file handle object for one end of the connection, and makes this object available to observers.
+	//
+	// See: https://developer.apple.com/documentation/Foundation/NSNotification/Name-swift.struct/NSFileHandleConnectionAccepted
+	FileHandleConnectionAcceptedNotification NSNotificationName
+	// FileHandleDataAvailableNotification is posted when the file handle determines that data is currently available for reading in a file or at a communications channel.
+	//
+	// See: https://developer.apple.com/documentation/Foundation/NSNotification/Name-swift.struct/NSFileHandleDataAvailable
+	FileHandleDataAvailableNotification NSNotificationName
+	// FileHandleReadCompletionNotification is posted when the file handle reads the data currently available in a file or at a communications channel.
+	//
+	// See: https://developer.apple.com/documentation/Foundation/FileHandle/readCompletionNotification
+	FileHandleReadCompletionNotification NSNotificationName
+	// FileHandleReadToEndOfFileCompletionNotification is posted when the file handle reads all data in the file or, in a communications channel, until the other process signals the end of data.
+	//
+	// See: https://developer.apple.com/documentation/Foundation/NSNotification/Name-swift.struct/NSFileHandleReadToEndOfFileCompletion
+	FileHandleReadToEndOfFileCompletionNotification NSNotificationName
+	// HTTPCookieManagerAcceptPolicyChangedNotification is a notification posted when the acceptance policy of the cookie storage has changed.
+	//
+	// Deprecated: Deprecated since macOS 10.11. Notification is never posted
+	//
+	// See: https://developer.apple.com/documentation/Foundation/NSNotification/Name-swift.struct/NSHTTPCookieManagerAcceptPolicyChanged
+	HTTPCookieManagerAcceptPolicyChangedNotification NSNotificationName
+	// HTTPCookieManagerCookiesChangedNotification is a notification posted when the cookies stored in the cookie storage have changed.
+	//
+	// See: https://developer.apple.com/documentation/Foundation/NSNotification/Name-swift.struct/NSHTTPCookieManagerCookiesChanged
+	HTTPCookieManagerCookiesChangedNotification NSNotificationName
+	// MetadataQueryDidFinishGatheringNotification is posted when the receiver has finished with the initial result-gathering phase of the query.
+	//
+	// See: https://developer.apple.com/documentation/Foundation/NSNotification/Name-swift.struct/NSMetadataQueryDidFinishGathering
+	MetadataQueryDidFinishGatheringNotification NSNotificationName
+	// MetadataQueryDidStartGatheringNotification is posted when the receiver begins with the initial result-gathering phase of the query.
+	//
+	// See: https://developer.apple.com/documentation/Foundation/NSNotification/Name-swift.struct/NSMetadataQueryDidStartGathering
+	MetadataQueryDidStartGatheringNotification NSNotificationName
+	// MetadataQueryDidUpdateNotification is posted when the receiver’s results have changed during the live-update phase of the query.
+	//
+	// See: https://developer.apple.com/documentation/Foundation/NSNotification/Name-swift.struct/NSMetadataQueryDidUpdate
+	MetadataQueryDidUpdateNotification NSNotificationName
+	// MetadataQueryGatheringProgressNotification is posted as the receiver is collecting results during the initial result-gathering phase of the query.
+	//
+	// See: https://developer.apple.com/documentation/Foundation/NSNotification/Name-swift.struct/NSMetadataQueryGatheringProgress
+	MetadataQueryGatheringProgressNotification NSNotificationName
+	// PortDidBecomeInvalidNotification is posted from the [invalidate()] method, which is invoked when the [NSPort] is deallocated or when it notices that its communication channel has been damaged. The notification object is the [NSPort] object that has become invalid. This notification does not contain a `userInfo` dictionary.
+	//
+	// See: https://developer.apple.com/documentation/Foundation/Port/didBecomeInvalidNotification
+	PortDidBecomeInvalidNotification NSNotificationName
+	// ProcessInfoPowerStateDidChangeNotification is posts when the power state of a device changes.
+	//
+	// See: https://developer.apple.com/documentation/Foundation/NSNotification/Name-swift.struct/NSProcessInfoPowerStateDidChange
+	ProcessInfoPowerStateDidChangeNotification NSNotificationName
+	// ProcessInfoThermalStateDidChangeNotification is posts when the thermal state of the system changes.
+	//
+	// See: https://developer.apple.com/documentation/Foundation/ProcessInfo/thermalStateDidChangeNotification
+	ProcessInfoThermalStateDidChangeNotification NSNotificationName
+	// SystemClockDidChangeNotification is a notification posted whenever the system clock is changed.
+	//
+	// See: https://developer.apple.com/documentation/Foundation/NSNotification/Name-swift.struct/NSSystemClockDidChange
+	SystemClockDidChangeNotification NSNotificationName
+	// SystemTimeZoneDidChangeNotification is a notification posted when the time zone changes.
+	//
+	// See: https://developer.apple.com/documentation/Foundation/NSNotification/Name-swift.struct/NSSystemTimeZoneDidChange
+	SystemTimeZoneDidChangeNotification NSNotificationName
+	// TaskDidTerminateNotification is posted when the task has stopped execution.
+	//
+	// See: https://developer.apple.com/documentation/Foundation/Process/didTerminateNotification
+	TaskDidTerminateNotification NSNotificationName
+	// ThreadWillExitNotification is an [NSThread] object posts this notification when it receives the [exit()] message, before the thread exits. Observer methods invoked to receive this notification execute in the exiting thread, before it exits.
+	//
+	// Deprecated: Deprecated since macOS 26.0. This notification does not protect against data races
+	//
+	// See: https://developer.apple.com/documentation/Foundation/NSNotification/Name-swift.struct/NSThreadWillExit
+	ThreadWillExitNotification NSNotificationName
+	// URLCredentialStorageChangedNotification is a notification posted when the set of stored credentials changes.
+	//
+	// Deprecated: Deprecated since macOS 10.14. Notification is never posted
+	//
+	// See: https://developer.apple.com/documentation/Foundation/NSNotification/Name-swift.struct/NSURLCredentialStorageChanged
+	URLCredentialStorageChangedNotification NSNotificationName
+	// UbiquitousKeyValueStoreDidChangeExternallyNotification is posted when the value of one or more keys changes due to incoming data from iCloud.
+	//
+	// See: https://developer.apple.com/documentation/Foundation/NSUbiquitousKeyValueStore/didChangeExternallyNotification
+	UbiquitousKeyValueStoreDidChangeExternallyNotification NSNotificationName
+	// UbiquityIdentityDidChangeNotification is sent after the iCloud (“ubiquity”) identity has changed.
+	//
+	// See: https://developer.apple.com/documentation/Foundation/NSNotification/Name-swift.struct/NSUbiquityIdentityDidChange
+	UbiquityIdentityDidChangeNotification NSNotificationName
+	// UndoManagerCheckpointNotification is posted whenever an undo manager opens or closes an undo group (except when it opens a top-level group) and when checking the redo stack.
+	//
+	// See: https://developer.apple.com/documentation/Foundation/NSNotification/Name-swift.struct/NSUndoManagerCheckpoint
+	UndoManagerCheckpointNotification NSNotificationName
+	// UndoManagerDidCloseUndoGroupNotification is posted after an undo manager closes an undo group.
+	//
+	// See: https://developer.apple.com/documentation/Foundation/NSNotification/Name-swift.struct/NSUndoManagerDidCloseUndoGroup
+	UndoManagerDidCloseUndoGroupNotification NSNotificationName
+	// UndoManagerDidOpenUndoGroupNotification is posted whenever an undo manager opens an undo group.
+	//
+	// See: https://developer.apple.com/documentation/Foundation/NSNotification/Name-swift.struct/NSUndoManagerDidOpenUndoGroup
+	UndoManagerDidOpenUndoGroupNotification NSNotificationName
+	// UndoManagerDidRedoChangeNotification is posted just after an undo manager performs a redo operation.
+	//
+	// See: https://developer.apple.com/documentation/Foundation/NSNotification/Name-swift.struct/NSUndoManagerDidRedoChange
+	UndoManagerDidRedoChangeNotification NSNotificationName
+	// UndoManagerDidUndoChangeNotification is posted just after an undo manager performs an undo operation.
+	//
+	// See: https://developer.apple.com/documentation/Foundation/NSNotification/Name-swift.struct/NSUndoManagerDidUndoChange
+	UndoManagerDidUndoChangeNotification NSNotificationName
+	// UndoManagerWillCloseUndoGroupNotification is posted before an undo manager closes an undo group.
+	//
+	// See: https://developer.apple.com/documentation/Foundation/NSNotification/Name-swift.struct/NSUndoManagerWillCloseUndoGroup
+	UndoManagerWillCloseUndoGroupNotification NSNotificationName
+	// UndoManagerWillRedoChangeNotification is posted just before an undo manager performs a redo operation.
+	//
+	// See: https://developer.apple.com/documentation/Foundation/NSNotification/Name-swift.struct/NSUndoManagerWillRedoChange
+	UndoManagerWillRedoChangeNotification NSNotificationName
+	// UndoManagerWillUndoChangeNotification is posted just before an undo manager performs an undo operation.
+	//
+	// See: https://developer.apple.com/documentation/Foundation/NSNotification/Name-swift.struct/NSUndoManagerWillUndoChange
+	UndoManagerWillUndoChangeNotification NSNotificationName
+	// UserDefaultsDidChangeNotification is posted when the current process changes the value of a setting.
+	//
+	// See: https://developer.apple.com/documentation/Foundation/UserDefaults/didChangeNotification
+	UserDefaultsDidChangeNotification NSNotificationName
+	// WillBecomeMultiThreadedNotification is posted when the first thread is detached from the current thread. The [NSThread] class posts this notification at most once—the first time a thread is detached using [detachNewThreadSelector(_:toTarget:with:)] or the [start()] method. Subsequent invocations of those methods do not post this notification. Observers of this notification have their notification method invoked in the main thread, not the new thread. The observer notification methods always execute before the new thread begins executing.
+	//
+	// Deprecated: Deprecated since macOS 26.0. This notification does not protect against data races
+	//
+	// See: https://developer.apple.com/documentation/Foundation/NSNotification/Name-swift.struct/NSWillBecomeMultiThreaded
+	WillBecomeMultiThreadedNotification NSNotificationName
+)
+
+var (
+	// AppleEventTimeOutDefault is specifies that an event-processing operation should continue until a timeout occurs based on a value determined by the Apple Event Manager (about 1 minute). Not currently used by applications.
+	//
+	// See: https://developer.apple.com/documentation/Foundation/NSAppleEventTimeOutDefault
+	AppleEventTimeOutDefault float64
+	// AppleEventTimeOutNone is specifies that the application is willing to wait indefinitely for the current operation to complete. Not currently used by applications.
+	//
+	// See: https://developer.apple.com/documentation/Foundation/NSAppleEventTimeOutNone
+	AppleEventTimeOutNone float64
+	// FoundationVersionNumber is the version of the Foundation framework in the current environment.
+	//
+	// See: https://developer.apple.com/documentation/Foundation/NSFoundationVersionNumber
+	FoundationVersionNumber float64
 )
 
 var (
@@ -1456,6 +1794,12 @@ var (
 )
 
 var (
+	// IntHashCallBacks is for sets of pointer-sized quantities or smaller (for example, `int`, `long`, or `unichar`).
+	//
+	// Deprecated: Deprecated since macOS 10.5. Use [NSIntegerHashCallBacks] instead.
+	//
+	// See: https://developer.apple.com/documentation/Foundation/NSIntHashCallBacks
+	IntHashCallBacks NSHashTableCallBacks
 	// IntegerHashCallBacks is for sets of [NSInteger]-sized quantities or smaller (for example, `int`, `long`, or `unichar`).
 	//
 	// See: https://developer.apple.com/documentation/Foundation/NSIntegerHashCallBacks
@@ -1545,6 +1889,12 @@ var (
 	//
 	// See: https://developer.apple.com/documentation/Foundation/NSValueTransformerName/isNotNilTransformerName
 	IsNotNilTransformerName NSValueTransformerName
+	// KeyedUnarchiveFromDataTransformerName is the name of the value transformer that attempts to unarchive data stored inside a keyed archive in an object you provide.
+	//
+	// Deprecated: Deprecated since macOS 10.14. Use [secureUnarchiveFromDataTransformerName](<https://developer.apple.com/documentation/Foundation/NSValueTransformerName/secureUnarchiveFromDataTransformerName>) instead.
+	//
+	// See: https://developer.apple.com/documentation/Foundation/NSValueTransformerName/keyedUnarchiveFromDataTransformerName
+	KeyedUnarchiveFromDataTransformerName NSValueTransformerName
 	// NegateBooleanTransformerName is this value transformer negates a boolean value, transforming true to false and false to true.
 	//
 	// See: https://developer.apple.com/documentation/Foundation/NSValueTransformerName/negateBooleanTransformerName
@@ -1553,6 +1903,12 @@ var (
 	//
 	// See: https://developer.apple.com/documentation/Foundation/NSValueTransformerName/secureUnarchiveFromDataTransformerName
 	SecureUnarchiveFromDataTransformerName NSValueTransformerName
+	// UnarchiveFromDataTransformerName is the name of the value transformer that attempts to unarchive data from an object you provide.
+	//
+	// Deprecated: Deprecated since macOS 10.14. Use [secureUnarchiveFromDataTransformerName](<https://developer.apple.com/documentation/Foundation/NSValueTransformerName/secureUnarchiveFromDataTransformerName>) instead.
+	//
+	// See: https://developer.apple.com/documentation/Foundation/NSValueTransformerName/unarchiveFromDataTransformerName
+	UnarchiveFromDataTransformerName NSValueTransformerName
 )
 
 var (
@@ -1748,6 +2104,10 @@ var (
 	//
 	// See: https://developer.apple.com/documentation/Foundation/StreamNetworkServiceTypeValue/video
 	StreamNetworkServiceTypeVideo NSStreamNetworkServiceTypeValue
+	// StreamNetworkServiceTypeVoIP is specifies that the stream is providing VoIP service.
+	//
+	// See: https://developer.apple.com/documentation/Foundation/StreamNetworkServiceTypeValue/voIP
+	StreamNetworkServiceTypeVoIP NSStreamNetworkServiceTypeValue
 	// StreamNetworkServiceTypeVoice is specifies that the stream is providing voice service.
 	//
 	// See: https://developer.apple.com/documentation/Foundation/StreamNetworkServiceTypeValue/voice
@@ -1854,6 +2214,15 @@ var (
 	//
 	// See: https://developer.apple.com/documentation/Foundation/NSTextCheckingKey/zip
 	TextCheckingZIPKey NSTextCheckingKey
+)
+
+var (
+	// Thumbnail1024x1024SizeKey is a 1024 x 1024 pixel thumbnail as a [UIImage] on iOS or an [NSImage] in macOS.
+	//
+	// Deprecated: Deprecated since macOS 12.0. Use the QuickLookThumbnailing framework and extension point instead
+	//
+	// See: https://developer.apple.com/documentation/Foundation/URLThumbnailDictionaryItem/NSThumbnail1024x1024SizeKey
+	Thumbnail1024x1024SizeKey NSURLThumbnailDictionaryItem
 )
 
 var (
@@ -2069,6 +2438,18 @@ var (
 	//
 	// See: https://developer.apple.com/documentation/Foundation/URLResourceKey/tagNamesKey
 	URLTagNamesKey NSURLResourceKey
+	// URLThumbnailDictionaryKey is a dictionary of NSImage/UIImage objects keyed by size (read-write). See [URLThumbnailDictionaryItem] for a list of possible keys.
+	//
+	// Deprecated: Deprecated since macOS 12.0. Use the QuickLookThumbnailing framework and extension point instead
+	//
+	// See: https://developer.apple.com/documentation/Foundation/URLResourceKey/thumbnailDictionaryKey
+	URLThumbnailDictionaryKey NSURLResourceKey
+	// URLThumbnailKey is all thumbnails as a single NSImage (read-write).
+	//
+	// Deprecated: Deprecated since macOS 12.0. Use the QuickLookThumbnailing framework and extension point instead
+	//
+	// See: https://developer.apple.com/documentation/Foundation/URLResourceKey/thumbnailKey
+	URLThumbnailKey NSURLResourceKey
 	// URLTotalFileAllocatedSizeKey is the key for the total allocated size of the file, in bytes.
 	//
 	// See: https://developer.apple.com/documentation/Foundation/URLResourceKey/totalFileAllocatedSizeKey
@@ -2352,8 +2733,6 @@ var (
 	//
 	// See: https://developer.apple.com/documentation/Foundation/URLFileProtection/completeUntilFirstUserAuthentication
 	URLFileProtectionCompleteUntilFirstUserAuthentication NSURLFileProtectionType
-	// See: https://developer.apple.com/documentation/foundation/urlfileprotection/completewhenuserinactive
-	NSURLFileProtectionCompleteWhenUserInactive NSURLFileProtectionType
 	// URLFileProtectionNone is an option that indicates the file has no special protections associated with it.
 	//
 	// See: https://developer.apple.com/documentation/Foundation/URLFileProtection/none
@@ -2390,14 +2769,19 @@ var ()
 
 var ()
 
-var (
-	// See: https://developer.apple.com/documentation/foundation/userdefaults/sizelimitexceedednotification
-	NSUserDefaultsSizeLimitExceededNotification NSNotification
-)
-
 func init() {
 	if frameworkHandle == 0 {
 		return
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "NSAMPMDesignation"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				AMPMDesignation = objc.GoString(cstr)
+			}
+		}
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "NSAlternateDescriptionAttributeName"); err == nil && ptr != 0 {
@@ -2508,22 +2892,22 @@ func init() {
 		}
 	}
 
+	if ptr, err := purego.Dlsym(frameworkHandle, "NSBuddhistCalendar"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				BuddhistCalendar = objc.GoString(cstr)
+			}
+		}
+	}
+
 	if ptr, err := purego.Dlsym(frameworkHandle, "NSBundleDidLoadNotification"); err == nil && ptr != 0 {
 		nsStringID := objc.IDValueAt(ptr)
 		if nsStringID != 0 {
 			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
 			if cstr != nil {
 				BundleDidLoadNotification = NSNotificationName(objc.GoString(cstr))
-			}
-		}
-	}
-
-	if ptr, err := purego.Dlsym(frameworkHandle, "NSBundleResourceRequestLowDiskSpaceNotification"); err == nil && ptr != 0 {
-		nsStringID := objc.IDValueAt(ptr)
-		if nsStringID != 0 {
-			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
-			if cstr != nil {
-				NSBundleResourceRequestLowDiskSpaceNotification = NSNotificationName(objc.GoString(cstr))
 			}
 		}
 	}
@@ -2818,6 +3202,16 @@ func init() {
 		}
 	}
 
+	if ptr, err := purego.Dlsym(frameworkHandle, "NSChineseCalendar"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				ChineseCalendar = objc.GoString(cstr)
+			}
+		}
+	}
+
 	if ptr, err := purego.Dlsym(frameworkHandle, "NSClassDescriptionNeededForClassNotification"); err == nil && ptr != 0 {
 		nsStringID := objc.IDValueAt(ptr)
 		if nsStringID != 0 {
@@ -2838,6 +3232,36 @@ func init() {
 		}
 	}
 
+	if ptr, err := purego.Dlsym(frameworkHandle, "NSConnectionDidDieNotification"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				ConnectionDidDieNotification = objc.GoString(cstr)
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "NSConnectionDidInitializeNotification"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				ConnectionDidInitializeNotification = objc.GoString(cstr)
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "NSConnectionReplyMode"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				ConnectionReplyMode = objc.GoString(cstr)
+			}
+		}
+	}
+
 	if ptr, err := purego.Dlsym(frameworkHandle, "NSCountKeyValueOperator"); err == nil && ptr != 0 {
 		nsStringID := objc.IDValueAt(ptr)
 		if nsStringID != 0 {
@@ -2848,12 +3272,42 @@ func init() {
 		}
 	}
 
+	if ptr, err := purego.Dlsym(frameworkHandle, "NSCurrencySymbol"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				CurrencySymbol = objc.GoString(cstr)
+			}
+		}
+	}
+
 	if ptr, err := purego.Dlsym(frameworkHandle, "NSCurrentLocaleDidChangeNotification"); err == nil && ptr != 0 {
 		nsStringID := objc.IDValueAt(ptr)
 		if nsStringID != 0 {
 			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
 			if cstr != nil {
 				CurrentLocaleDidChangeNotification = NSNotificationName(objc.GoString(cstr))
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "NSDateFormatString"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				DateFormatString = objc.GoString(cstr)
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "NSDateTimeOrdering"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				DateTimeOrdering = objc.GoString(cstr)
 			}
 		}
 	}
@@ -2874,6 +3328,16 @@ func init() {
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "NSDebugEnabled"); err == nil && ptr != 0 {
 		DebugEnabled = objc.ValueAt[bool](ptr)
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "NSDecimalDigits"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				DecimalDigits = objc.GoString(cstr)
+			}
+		}
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "NSDecimalNumberDivideByZeroException"); err == nil && ptr != 0 {
@@ -2912,6 +3376,16 @@ func init() {
 			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
 			if cstr != nil {
 				DecimalNumberUnderflowException = NSExceptionName(objc.GoString(cstr))
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "NSDecimalSeparator"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				DecimalSeparator = objc.GoString(cstr)
 			}
 		}
 	}
@@ -2976,48 +3450,18 @@ func init() {
 		}
 	}
 
+	if ptr, err := purego.Dlsym(frameworkHandle, "NSEarlierTimeDesignations"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				EarlierTimeDesignations = objc.GoString(cstr)
+			}
+		}
+	}
+
 	if ptr, err := purego.Dlsym(frameworkHandle, "NSEdgeInsetsZero"); err == nil && ptr != 0 {
 		EdgeInsetsZero = objc.ValueAt[NSEdgeInsets](ptr)
-	}
-
-	if ptr, err := purego.Dlsym(frameworkHandle, "NSExtensionHostDidBecomeActiveNotification"); err == nil && ptr != 0 {
-		nsStringID := objc.IDValueAt(ptr)
-		if nsStringID != 0 {
-			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
-			if cstr != nil {
-				NSExtensionHostDidBecomeActiveNotification = NSNotificationName(objc.GoString(cstr))
-			}
-		}
-	}
-
-	if ptr, err := purego.Dlsym(frameworkHandle, "NSExtensionHostDidEnterBackgroundNotification"); err == nil && ptr != 0 {
-		nsStringID := objc.IDValueAt(ptr)
-		if nsStringID != 0 {
-			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
-			if cstr != nil {
-				NSExtensionHostDidEnterBackgroundNotification = NSNotificationName(objc.GoString(cstr))
-			}
-		}
-	}
-
-	if ptr, err := purego.Dlsym(frameworkHandle, "NSExtensionHostWillEnterForegroundNotification"); err == nil && ptr != 0 {
-		nsStringID := objc.IDValueAt(ptr)
-		if nsStringID != 0 {
-			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
-			if cstr != nil {
-				NSExtensionHostWillEnterForegroundNotification = NSNotificationName(objc.GoString(cstr))
-			}
-		}
-	}
-
-	if ptr, err := purego.Dlsym(frameworkHandle, "NSExtensionHostWillResignActiveNotification"); err == nil && ptr != 0 {
-		nsStringID := objc.IDValueAt(ptr)
-		if nsStringID != 0 {
-			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
-			if cstr != nil {
-				NSExtensionHostWillResignActiveNotification = NSNotificationName(objc.GoString(cstr))
-			}
-		}
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "NSExtensionItemAttachmentsKey"); err == nil && ptr != 0 {
@@ -3066,6 +3510,66 @@ func init() {
 			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
 			if cstr != nil {
 				ExtensionJavaScriptPreprocessingResultsKey = objc.GoString(cstr)
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "NSFTPPropertyActiveTransferModeKey"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				FTPPropertyActiveTransferModeKey = objc.GoString(cstr)
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "NSFTPPropertyFTPProxy"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				FTPPropertyFTPProxy = objc.GoString(cstr)
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "NSFTPPropertyFileOffsetKey"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				FTPPropertyFileOffsetKey = objc.GoString(cstr)
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "NSFTPPropertyUserLoginKey"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				FTPPropertyUserLoginKey = objc.GoString(cstr)
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "NSFTPPropertyUserPasswordKey"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				FTPPropertyUserPasswordKey = objc.GoString(cstr)
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "NSFailedAuthenticationException"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				FailedAuthenticationException = objc.GoString(cstr)
 			}
 		}
 	}
@@ -3564,6 +4068,16 @@ func init() {
 		}
 	}
 
+	if ptr, err := purego.Dlsym(frameworkHandle, "NSGregorianCalendar"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				GregorianCalendar = objc.GoString(cstr)
+			}
+		}
+	}
+
 	if ptr, err := purego.Dlsym(frameworkHandle, "NSHTTPCookieComment"); err == nil && ptr != 0 {
 		nsStringID := objc.IDValueAt(ptr)
 		if nsStringID != 0 {
@@ -3610,6 +4124,16 @@ func init() {
 			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
 			if cstr != nil {
 				HTTPCookieExpires = NSHTTPCookiePropertyKey(objc.GoString(cstr))
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "NSHTTPCookieManagerAcceptPolicyChangedNotification"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				HTTPCookieManagerAcceptPolicyChangedNotification = NSNotificationName(objc.GoString(cstr))
 			}
 		}
 	}
@@ -3744,12 +4268,102 @@ func init() {
 		}
 	}
 
+	if ptr, err := purego.Dlsym(frameworkHandle, "NSHTTPPropertyErrorPageDataKey"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				HTTPPropertyErrorPageDataKey = objc.GoString(cstr)
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "NSHTTPPropertyHTTPProxy"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				HTTPPropertyHTTPProxy = objc.GoString(cstr)
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "NSHTTPPropertyRedirectionHeadersKey"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				HTTPPropertyRedirectionHeadersKey = objc.GoString(cstr)
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "NSHTTPPropertyServerHTTPVersionKey"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				HTTPPropertyServerHTTPVersionKey = objc.GoString(cstr)
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "NSHTTPPropertyStatusCodeKey"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				HTTPPropertyStatusCodeKey = objc.GoString(cstr)
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "NSHTTPPropertyStatusReasonKey"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				HTTPPropertyStatusReasonKey = objc.GoString(cstr)
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "NSHebrewCalendar"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				HebrewCalendar = objc.GoString(cstr)
+			}
+		}
+	}
+
 	if ptr, err := purego.Dlsym(frameworkHandle, "NSHelpAnchorErrorKey"); err == nil && ptr != 0 {
 		nsStringID := objc.IDValueAt(ptr)
 		if nsStringID != 0 {
 			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
 			if cstr != nil {
 				HelpAnchorErrorKey = NSErrorUserInfoKey(objc.GoString(cstr))
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "NSHourNameDesignations"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				HourNameDesignations = objc.GoString(cstr)
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "NSISO8601Calendar"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				ISO8601Calendar = objc.GoString(cstr)
 			}
 		}
 	}
@@ -3770,6 +4384,16 @@ func init() {
 			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
 			if cstr != nil {
 				InconsistentArchiveException = NSExceptionName(objc.GoString(cstr))
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "NSIndianCalendar"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				IndianCalendar = objc.GoString(cstr)
 			}
 		}
 	}
@@ -3844,6 +4468,10 @@ func init() {
 		}
 	}
 
+	if ptr, err := purego.Dlsym(frameworkHandle, "NSIntHashCallBacks"); err == nil && ptr != 0 {
+		IntHashCallBacks = objc.ValueAt[NSHashTableCallBacks](ptr)
+	}
+
 	if ptr, err := purego.Dlsym(frameworkHandle, "NSIntegerHashCallBacks"); err == nil && ptr != 0 {
 		IntegerHashCallBacks = objc.ValueAt[NSHashTableCallBacks](ptr)
 	}
@@ -3862,6 +4490,16 @@ func init() {
 			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
 			if cstr != nil {
 				InternalInconsistencyException = NSExceptionName(objc.GoString(cstr))
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "NSInternationalCurrencyString"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				InternationalCurrencyString = objc.GoString(cstr)
 			}
 		}
 	}
@@ -3956,6 +4594,26 @@ func init() {
 		}
 	}
 
+	if ptr, err := purego.Dlsym(frameworkHandle, "NSIslamicCalendar"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				IslamicCalendar = objc.GoString(cstr)
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "NSIslamicCivilCalendar"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				IslamicCivilCalendar = objc.GoString(cstr)
+			}
+		}
+	}
+
 	if ptr, err := purego.Dlsym(frameworkHandle, "NSItemProviderErrorDomain"); err == nil && ptr != 0 {
 		nsStringID := objc.IDValueAt(ptr)
 		if nsStringID != 0 {
@@ -3972,6 +4630,16 @@ func init() {
 			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
 			if cstr != nil {
 				ItemProviderPreferredImageSizeKey = objc.GoString(cstr)
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "NSJapaneseCalendar"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				JapaneseCalendar = objc.GoString(cstr)
 			}
 		}
 	}
@@ -4040,12 +4708,32 @@ func init() {
 		}
 	}
 
+	if ptr, err := purego.Dlsym(frameworkHandle, "NSKeyedUnarchiveFromDataTransformerName"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				KeyedUnarchiveFromDataTransformerName = NSValueTransformerName(objc.GoString(cstr))
+			}
+		}
+	}
+
 	if ptr, err := purego.Dlsym(frameworkHandle, "NSLanguageIdentifierAttributeName"); err == nil && ptr != 0 {
 		nsStringID := objc.IDValueAt(ptr)
 		if nsStringID != 0 {
 			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
 			if cstr != nil {
 				LanguageIdentifierAttributeName = NSAttributedStringKey(objc.GoString(cstr))
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "NSLaterTimeDesignations"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				LaterTimeDesignations = objc.GoString(cstr)
 			}
 		}
 	}
@@ -6720,6 +7408,16 @@ func init() {
 		}
 	}
 
+	if ptr, err := purego.Dlsym(frameworkHandle, "NSMonthNameArray"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				MonthNameArray = objc.GoString(cstr)
+			}
+		}
+	}
+
 	if ptr, err := purego.Dlsym(frameworkHandle, "NSMorphologyAttributeName"); err == nil && ptr != 0 {
 		nsStringID := objc.IDValueAt(ptr)
 		if nsStringID != 0 {
@@ -6750,6 +7448,16 @@ func init() {
 		}
 	}
 
+	if ptr, err := purego.Dlsym(frameworkHandle, "NSNegativeCurrencyFormatString"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				NegativeCurrencyFormatString = objc.GoString(cstr)
+			}
+		}
+	}
+
 	if ptr, err := purego.Dlsym(frameworkHandle, "NSNetServicesErrorCode"); err == nil && ptr != 0 {
 		nsStringID := objc.IDValueAt(ptr)
 		if nsStringID != 0 {
@@ -6766,6 +7474,26 @@ func init() {
 			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
 			if cstr != nil {
 				NetServicesErrorDomain = NSErrorDomain(objc.GoString(cstr))
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "NSNextDayDesignations"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				NextDayDesignations = objc.GoString(cstr)
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "NSNextNextDayDesignations"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				NextNextDayDesignations = objc.GoString(cstr)
 			}
 		}
 	}
@@ -6896,6 +7624,16 @@ func init() {
 		}
 	}
 
+	if ptr, err := purego.Dlsym(frameworkHandle, "NSPersianCalendar"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				PersianCalendar = objc.GoString(cstr)
+			}
+		}
+	}
+
 	if ptr, err := purego.Dlsym(frameworkHandle, "NSPersonNameComponentDelimiter"); err == nil && ptr != 0 {
 		nsStringID := objc.IDValueAt(ptr)
 		if nsStringID != 0 {
@@ -7020,12 +7758,32 @@ func init() {
 		}
 	}
 
+	if ptr, err := purego.Dlsym(frameworkHandle, "NSPositiveCurrencyFormatString"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				PositiveCurrencyFormatString = objc.GoString(cstr)
+			}
+		}
+	}
+
 	if ptr, err := purego.Dlsym(frameworkHandle, "NSPresentationIntentAttributeName"); err == nil && ptr != 0 {
 		nsStringID := objc.IDValueAt(ptr)
 		if nsStringID != 0 {
 			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
 			if cstr != nil {
 				PresentationIntentAttributeName = NSAttributedStringKey(objc.GoString(cstr))
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "NSPriorDayDesignations"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				PriorDayDesignations = objc.GoString(cstr)
 			}
 		}
 	}
@@ -7250,6 +8008,16 @@ func init() {
 		}
 	}
 
+	if ptr, err := purego.Dlsym(frameworkHandle, "NSRepublicOfChinaCalendar"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				RepublicOfChinaCalendar = objc.GoString(cstr)
+			}
+		}
+	}
+
 	if ptr, err := purego.Dlsym(frameworkHandle, "NSRunLoopCommonModes"); err == nil && ptr != 0 {
 		nsStringID := objc.IDValueAt(ptr)
 		if nsStringID != 0 {
@@ -7266,6 +8034,46 @@ func init() {
 			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
 			if cstr != nil {
 				SecureUnarchiveFromDataTransformerName = NSValueTransformerName(objc.GoString(cstr))
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "NSShortDateFormatString"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				ShortDateFormatString = objc.GoString(cstr)
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "NSShortMonthNameArray"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				ShortMonthNameArray = objc.GoString(cstr)
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "NSShortTimeDateFormatString"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				ShortTimeDateFormatString = objc.GoString(cstr)
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "NSShortWeekDayNameArray"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				ShortWeekDayNameArray = objc.GoString(cstr)
 			}
 		}
 	}
@@ -7326,6 +8134,16 @@ func init() {
 			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
 			if cstr != nil {
 				StreamNetworkServiceTypeVideo = NSStreamNetworkServiceTypeValue(objc.GoString(cstr))
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "NSStreamNetworkServiceTypeVoIP"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				StreamNetworkServiceTypeVoIP = NSStreamNetworkServiceTypeValue(objc.GoString(cstr))
 			}
 		}
 	}
@@ -7890,12 +8708,62 @@ func init() {
 		}
 	}
 
+	if ptr, err := purego.Dlsym(frameworkHandle, "NSThisDayDesignations"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				ThisDayDesignations = objc.GoString(cstr)
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "NSThousandsSeparator"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				ThousandsSeparator = objc.GoString(cstr)
+			}
+		}
+	}
+
 	if ptr, err := purego.Dlsym(frameworkHandle, "NSThreadWillExitNotification"); err == nil && ptr != 0 {
 		nsStringID := objc.IDValueAt(ptr)
 		if nsStringID != 0 {
 			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
 			if cstr != nil {
 				ThreadWillExitNotification = NSNotificationName(objc.GoString(cstr))
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "NSThumbnail1024x1024SizeKey"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				Thumbnail1024x1024SizeKey = NSURLThumbnailDictionaryItem(objc.GoString(cstr))
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "NSTimeDateFormatString"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				TimeDateFormatString = objc.GoString(cstr)
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "NSTimeFormatString"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				TimeFormatString = objc.GoString(cstr)
 			}
 		}
 	}
@@ -8056,6 +8924,16 @@ func init() {
 			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
 			if cstr != nil {
 				URLCreationDateKey = NSURLResourceKey(objc.GoString(cstr))
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "NSURLCredentialStorageChangedNotification"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				URLCredentialStorageChangedNotification = NSNotificationName(objc.GoString(cstr))
 			}
 		}
 	}
@@ -8236,16 +9114,6 @@ func init() {
 			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
 			if cstr != nil {
 				URLFileProtectionCompleteUntilFirstUserAuthentication = NSURLFileProtectionType(objc.GoString(cstr))
-			}
-		}
-	}
-
-	if ptr, err := purego.Dlsym(frameworkHandle, "NSURLFileProtectionCompleteWhenUserInactive"); err == nil && ptr != 0 {
-		nsStringID := objc.IDValueAt(ptr)
-		if nsStringID != 0 {
-			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
-			if cstr != nil {
-				NSURLFileProtectionCompleteWhenUserInactive = NSURLFileProtectionType(objc.GoString(cstr))
 			}
 		}
 	}
@@ -8852,6 +9720,26 @@ func init() {
 			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
 			if cstr != nil {
 				URLTagNamesKey = NSURLResourceKey(objc.GoString(cstr))
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "NSURLThumbnailDictionaryKey"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				URLThumbnailDictionaryKey = NSURLResourceKey(objc.GoString(cstr))
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "NSURLThumbnailKey"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				URLThumbnailKey = NSURLResourceKey(objc.GoString(cstr))
 			}
 		}
 	}
@@ -9666,6 +10554,16 @@ func init() {
 		}
 	}
 
+	if ptr, err := purego.Dlsym(frameworkHandle, "NSUnarchiveFromDataTransformerName"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				UnarchiveFromDataTransformerName = NSValueTransformerName(objc.GoString(cstr))
+			}
+		}
+	}
+
 	if ptr, err := purego.Dlsym(frameworkHandle, "NSUndefinedKeyException"); err == nil && ptr != 0 {
 		nsStringID := objc.IDValueAt(ptr)
 		if nsStringID != 0 {
@@ -9826,8 +10724,24 @@ func init() {
 		}
 	}
 
-	if ptr, err := purego.Dlsym(frameworkHandle, "NSUserDefaultsSizeLimitExceededNotification"); err == nil && ptr != 0 {
-		NSUserDefaultsSizeLimitExceededNotification = objc.ValueAt[NSNotification](ptr)
+	if ptr, err := purego.Dlsym(frameworkHandle, "NSUserNotificationDefaultSoundName"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				UserNotificationDefaultSoundName = objc.GoString(cstr)
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "NSWeekDayNameArray"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				WeekDayNameArray = objc.GoString(cstr)
+			}
+		}
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "NSWillBecomeMultiThreadedNotification"); err == nil && ptr != 0 {
@@ -9846,6 +10760,16 @@ func init() {
 			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
 			if cstr != nil {
 				XMLParserErrorDomain = NSErrorDomain(objc.GoString(cstr))
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "NSYearMonthWeekDesignations"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				YearMonthWeekDesignations = objc.GoString(cstr)
 			}
 		}
 	}

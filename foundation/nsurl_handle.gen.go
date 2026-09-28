@@ -96,3 +96,35 @@ func NewNSURLHandle() NSURLHandle {
 	rv := objc.Send[NSURLHandle](objc.ID(class.class), objc.Sel("new"))
 	return rv
 }
+
+// Deprecated: Use [NewNSURLHandle] instead.
+//
+//go:fix inline
+func NewURLHandle() NSURLHandle {
+	return NewNSURLHandle()
+}
+
+// Initializes a newly created URL handle with the specified URL.
+//
+// anURL: The URL for the new handle.
+//
+// willCache: true if the URL handle should cache its data and respond to requests from
+// equivalent URLs for the cached data, false otherwise.
+//
+// # Discussion
+//
+// Subclasses of [NSURLHandle] must override this method.
+//
+// See: https://developer.apple.com/documentation/Foundation/NSURLHandle/initWithURL:cached:
+func NewNSURLHandleWithURLCached(anURL INSURL, willCache bool) NSURLHandle {
+	instance := getNSURLHandleClass().Alloc()
+	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithURL:cached:"), anURL, willCache)
+	return NSURLHandleFromID(rv)
+}
+
+// Deprecated: Use [NewNSURLHandleWithURLCached] instead.
+//
+//go:fix inline
+func NewURLHandleWithURLCached(anURL INSURL, willCache bool) NSURLHandle {
+	return NewNSURLHandleWithURLCached(anURL, willCache)
+}

@@ -82,3 +82,10 @@ func NewOSOSWorkgroup() OSOSWorkgroup {
 	rv := objc.Send[OSOSWorkgroup](objc.ID(class.class), objc.Sel("new"))
 	return rv
 }
+
+// Deprecated: Use [NewOSOSWorkgroup] instead.
+//
+//go:fix inline
+func NewOS_os_workgroup() OSOSWorkgroup {
+	return NewOSOSWorkgroup()
+}

@@ -38,7 +38,6 @@ import (
 // shared cache as bundles.
 var frameworkPaths = []string{
 	"/System/Library/Frameworks/IOSurface.framework/IOSurface",
-	"/usr/lib/libIOSurface.dylib",
 }
 
 // frameworkHandle is the handle to the loaded framework.

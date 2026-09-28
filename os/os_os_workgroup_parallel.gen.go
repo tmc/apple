@@ -86,4 +86,11 @@ func NewOSOSWorkgroupParallel() OSOSWorkgroupParallel {
 	return rv
 }
 
+// Deprecated: Use [NewOSOSWorkgroupParallel] instead.
+//
+//go:fix inline
+func NewOS_os_workgroup_parallel() OSOSWorkgroupParallel {
+	return NewOSOSWorkgroupParallel()
+}
+
 // Protocol methods for OS_os_workgroup_parallel

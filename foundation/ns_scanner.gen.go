@@ -79,6 +79,8 @@ func (sc ScannerClass) Alloc() Scanner {
 //
 // # Configuring a Scanner
 //
+//   - [Scanner.ScanLocation]: The character position at which the receiver will begin its next scanning operation.
+//   - [Scanner.SetScanLocation]
 //   - [Scanner.CaseSensitive]: Flag that indicates whether the receiver distinguishes case in the characters it scans.
 //   - [Scanner.SetCaseSensitive]
 //   - [Scanner.CharactersToBeSkipped]: Character set containing the characters the scanner ignores when looking for a scannable element.
@@ -133,6 +135,8 @@ func NSScannerFromID(id objc.ID) Scanner { return ScannerFromID(id) }
 //
 // # Configuring a Scanner
 //
+//   - [IScanner.ScanLocation]: The character position at which the receiver will begin its next scanning operation.
+//   - [IScanner.SetScanLocation]
 //   - [IScanner.CaseSensitive]: Flag that indicates whether the receiver distinguishes case in the characters it scans.
 //   - [IScanner.SetCaseSensitive]
 //   - [IScanner.CharactersToBeSkipped]: Character set containing the characters the scanner ignores when looking for a scannable element.
@@ -169,6 +173,9 @@ type IScanner interface {
 
 	// Topic: Configuring a Scanner
 
+	// The character position at which the receiver will begin its next scanning operation.
+	ScanLocation() uint
+	SetScanLocation(value uint)
 	// Flag that indicates whether the receiver distinguishes case in the characters it scans.
 	CaseSensitive() bool
 	SetCaseSensitive(value bool)
@@ -229,10 +236,17 @@ func NewScanner() Scanner {
 // returned object might be different than the original receiver.
 //
 // See: https://developer.apple.com/documentation/Foundation/Scanner/init(string:)
-func NewScannerWithString(string_ string) Scanner {
+func NewNSScannerWithString(string_ string) Scanner {
 	instance := getScannerClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithString:"), objc.String(string_))
 	return ScannerFromID(rv)
+}
+
+// Deprecated: Use [NewNSScannerWithString] instead.
+//
+//go:fix inline
+func NewScannerWithString(string_ string) Scanner {
+	return NewNSScannerWithString(string_)
 }
 
 // Returns an [NSScanner] object initialized to scan a given string.
@@ -465,6 +479,33 @@ func (_ScannerClass ScannerClass) ScannerWithString(string_ string) Scanner {
 func (s Scanner) String() string {
 	rv := objc.Send[objc.ID](s.ID, objc.Sel("string"))
 	return NSStringFromID(rv).String()
+}
+
+// The character position at which the receiver will begin its next scanning
+// operation.
+//
+// # Discussion
+//
+// Raises an [NSRangeException] if `index` is beyond the end of the string
+// being scanned.
+//
+// This property is useful for backing up to rescan after an error.
+//
+// Rather than setting the scan location directly to skip known sequences of
+// characters, use [scanString(_:into:)] or [scanCharacters(from:into:)],
+// which allow you to verify that the expected substring (or set of
+// characters) is in fact present.
+//
+// See: https://developer.apple.com/documentation/Foundation/Scanner/scanLocation
+//
+// [scanCharacters(from:into:)]: https://developer.apple.com/documentation/Foundation/Scanner/scanCharacters(from:into:)
+// [scanString(_:into:)]: https://developer.apple.com/documentation/Foundation/Scanner/scanString(_:into:)
+func (s Scanner) ScanLocation() uint {
+	rv := objc.Send[uint](s.ID, objc.Sel("scanLocation"))
+	return rv
+}
+func (s Scanner) SetScanLocation(value uint) {
+	objc.Send[struct{}](s.ID, objc.Sel("setScanLocation:"), value)
 }
 
 // Flag that indicates whether the receiver distinguishes case in the

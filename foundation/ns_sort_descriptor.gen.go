@@ -145,7 +145,7 @@ type INSSortDescriptor interface {
 	// The key that specifies the property to compare during sorting.
 	Key() string
 	// The selector for comparing objects.
-	Selector() objectivec.SEL
+	Selector() objc.SEL
 	// The comparator for the sort descriptor.
 	Comparator() NSComparisonResultIObjectHandler
 
@@ -181,15 +181,29 @@ func NewNSSortDescriptor() NSSortDescriptor {
 	return rv
 }
 
+// Deprecated: Use [NewNSSortDescriptor] instead.
+//
+//go:fix inline
+func NewSortDescriptor() NSSortDescriptor {
+	return NewNSSortDescriptor()
+}
+
 // Creates a sort descriptor by decoding from the coder you specify.
 //
 // coder: The coder to read data from.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSSortDescriptor/init(coder:)
-func NewSortDescriptorWithCoder(coder INSCoder) NSSortDescriptor {
+func NewNSSortDescriptorWithCoder(coder INSCoder) NSSortDescriptor {
 	instance := getNSSortDescriptorClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSSortDescriptorFromID(rv)
+}
+
+// Deprecated: Use [NewNSSortDescriptorWithCoder] instead.
+//
+//go:fix inline
+func NewSortDescriptorWithCoder(coder INSCoder) NSSortDescriptor {
+	return NewNSSortDescriptorWithCoder(coder)
 }
 
 // Creates a sort descriptor with a specified string key path and sort order.
@@ -210,10 +224,17 @@ func NewSortDescriptorWithCoder(coder INSCoder) NSSortDescriptor {
 //
 // [Key-Value Coding Programming Guide]: https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/KeyValueCoding/index.html#//apple_ref/doc/uid/10000107i
 // [compare]: https://developer.apple.com/library/archive/documentation/GraphicsImaging/Reference/CIKernelLangRef/ci_gslang_ext.html#//apple_ref/doc/uid/TP40004397-CH206-BCIECEBI
-func NewSortDescriptorWithKeyAscending(key string, ascending bool) NSSortDescriptor {
+func NewNSSortDescriptorWithKeyAscending(key string, ascending bool) NSSortDescriptor {
 	instance := getNSSortDescriptorClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithKey:ascending:"), objc.String(key), ascending)
 	return NSSortDescriptorFromID(rv)
+}
+
+// Deprecated: Use [NewNSSortDescriptorWithKeyAscending] instead.
+//
+//go:fix inline
+func NewSortDescriptorWithKeyAscending(key string, ascending bool) NSSortDescriptor {
+	return NewNSSortDescriptorWithKeyAscending(key, ascending)
 }
 
 // Creates a sort descriptor with a specified string key path and ordering,
@@ -236,11 +257,18 @@ func NewSortDescriptorWithKeyAscending(key string, ascending bool) NSSortDescrip
 // See: https://developer.apple.com/documentation/Foundation/NSSortDescriptor/init(key:ascending:comparator:)
 //
 // [Key-Value Coding Programming Guide]: https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/KeyValueCoding/index.html#//apple_ref/doc/uid/10000107i
-func NewSortDescriptorWithKeyAscendingComparator(key string, ascending bool, cmptr NSComparisonResultIObjectHandler) NSSortDescriptor {
+func NewNSSortDescriptorWithKeyAscendingComparator(key string, ascending bool, cmptr NSComparisonResultIObjectHandler) NSSortDescriptor {
 	_block2, _ := NewNSComparisonResultIObjectBlock(cmptr)
 	instance := getNSSortDescriptorClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithKey:ascending:comparator:"), objc.String(key), ascending, _block2)
 	return NSSortDescriptorFromID(rv)
+}
+
+// Deprecated: Use [NewNSSortDescriptorWithKeyAscendingComparator] instead.
+//
+//go:fix inline
+func NewSortDescriptorWithKeyAscendingComparator(key string, ascending bool, cmptr NSComparisonResultIObjectHandler) NSSortDescriptor {
+	return NewNSSortDescriptorWithKeyAscendingComparator(key, ascending, cmptr)
 }
 
 // Creates a sort descriptor with a specified string key path, ordering, and
@@ -268,10 +296,17 @@ func NewSortDescriptorWithKeyAscendingComparator(key string, ascending bool, cmp
 //
 // [Key-Value Coding Programming Guide]: https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/KeyValueCoding/index.html#//apple_ref/doc/uid/10000107i
 // [ComparisonResult]: https://developer.apple.com/documentation/Foundation/ComparisonResult
-func NewSortDescriptorWithKeyAscendingSelector(key string, ascending bool, selector objc.SEL) NSSortDescriptor {
+func NewNSSortDescriptorWithKeyAscendingSelector(key string, ascending bool, selector objc.SEL) NSSortDescriptor {
 	instance := getNSSortDescriptorClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithKey:ascending:selector:"), objc.String(key), ascending, selector)
 	return NSSortDescriptorFromID(rv)
+}
+
+// Deprecated: Use [NewNSSortDescriptorWithKeyAscendingSelector] instead.
+//
+//go:fix inline
+func NewSortDescriptorWithKeyAscendingSelector(key string, ascending bool, selector objc.SEL) NSSortDescriptor {
+	return NewNSSortDescriptorWithKeyAscendingSelector(key, ascending, selector)
 }
 
 // Creates a sort descriptor with a specified string key path and sort order.
@@ -522,9 +557,9 @@ func (s NSSortDescriptor) Key() string {
 // The selector for comparing objects.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSSortDescriptor/selector
-func (s NSSortDescriptor) Selector() objectivec.SEL {
+func (s NSSortDescriptor) Selector() objc.SEL {
 	rv := objc.Send[objc.SEL](s.ID, objc.Sel("selector"))
-	return objectivec.SEL(rv)
+	return rv
 }
 
 // The comparator for the sort descriptor.

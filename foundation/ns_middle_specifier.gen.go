@@ -90,11 +90,25 @@ func NewNSMiddleSpecifier() NSMiddleSpecifier {
 	return rv
 }
 
+// Deprecated: Use [NewNSMiddleSpecifier] instead.
+//
+//go:fix inline
+func NewMiddleSpecifier() NSMiddleSpecifier {
+	return NewNSMiddleSpecifier()
+}
+
 // See: https://developer.apple.com/documentation/Foundation/NSScriptObjectSpecifier/init(coder:)
-func NewMiddleSpecifierWithCoder(inCoder INSCoder) NSMiddleSpecifier {
+func NewNSMiddleSpecifierWithCoder(inCoder INSCoder) NSMiddleSpecifier {
 	instance := getNSMiddleSpecifierClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), inCoder)
 	return NSMiddleSpecifierFromID(rv)
+}
+
+// Deprecated: Use [NewNSMiddleSpecifierWithCoder] instead.
+//
+//go:fix inline
+func NewMiddleSpecifierWithCoder(inCoder INSCoder) NSMiddleSpecifier {
+	return NewNSMiddleSpecifierWithCoder(inCoder)
 }
 
 // Returns an [NSScriptObjectSpecifier] object initialized with the given
@@ -114,10 +128,17 @@ func NewMiddleSpecifierWithCoder(inCoder INSCoder) NSMiddleSpecifier {
 // This is the designated initializer for [NSScriptObjectSpecifier].
 //
 // See: https://developer.apple.com/documentation/Foundation/NSScriptObjectSpecifier/init(containerClassDescription:containerSpecifier:key:)
-func NewMiddleSpecifierWithContainerClassDescriptionContainerSpecifierKey(classDesc INSScriptClassDescription, container INSScriptObjectSpecifier, property string) NSMiddleSpecifier {
+func NewNSMiddleSpecifierWithContainerClassDescriptionContainerSpecifierKey(classDesc INSScriptClassDescription, container INSScriptObjectSpecifier, property string) NSMiddleSpecifier {
 	instance := getNSMiddleSpecifierClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithContainerClassDescription:containerSpecifier:key:"), classDesc, container, objc.String(property))
 	return NSMiddleSpecifierFromID(rv)
+}
+
+// Deprecated: Use [NewNSMiddleSpecifierWithContainerClassDescriptionContainerSpecifierKey] instead.
+//
+//go:fix inline
+func NewMiddleSpecifierWithContainerClassDescriptionContainerSpecifierKey(classDesc INSScriptClassDescription, container INSScriptObjectSpecifier, property string) NSMiddleSpecifier {
+	return NewNSMiddleSpecifierWithContainerClassDescriptionContainerSpecifierKey(classDesc, container, property)
 }
 
 // Returns an [NSScriptObjectSpecifier] object initialized with a given
@@ -133,8 +154,15 @@ func NewMiddleSpecifierWithContainerClassDescriptionContainerSpecifierKey(classD
 // The class description of the container is set automatically.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSScriptObjectSpecifier/init(containerSpecifier:key:)
-func NewMiddleSpecifierWithContainerSpecifierKey(container INSScriptObjectSpecifier, property string) NSMiddleSpecifier {
+func NewNSMiddleSpecifierWithContainerSpecifierKey(container INSScriptObjectSpecifier, property string) NSMiddleSpecifier {
 	instance := getNSMiddleSpecifierClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithContainerSpecifier:key:"), container, objc.String(property))
 	return NSMiddleSpecifierFromID(rv)
+}
+
+// Deprecated: Use [NewNSMiddleSpecifierWithContainerSpecifierKey] instead.
+//
+//go:fix inline
+func NewMiddleSpecifierWithContainerSpecifierKey(container INSScriptObjectSpecifier, property string) NSMiddleSpecifier {
+	return NewNSMiddleSpecifierWithContainerSpecifierKey(container, property)
 }

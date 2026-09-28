@@ -71,16 +71,15 @@ func (nc NetServiceClass) Alloc() NetService {
 // To publish a service, initialize your [NSNetService] object with the
 // service name, domain, type, and port information. All of this information
 // must be valid for the socket created by your application. Once initialized,
-// call the [NSNetService.Publish] method to broadcast your service
-// information to the network.
+// call the [publish()] method to broadcast your service information to the
+// network.
 //
 // When connecting to a service, use the [NSNetServiceBrowser] class to locate
 // the service on the network and obtain the corresponding [NSNetService]
-// object. Once you have the object, call the
-// [NSNetService.ResolveWithTimeout] method to verify that the service is
-// available and ready for your application. If it is, the
-// [NSNetService.Addresses] property provides the socket information you can
-// use to connect to the service.
+// object. Once you have the object, call the [resolve(withTimeout:)] method
+// to verify that the service is available and ready for your application. If
+// it is, the [NSNetService.Addresses] property provides the socket
+// information you can use to connect to the service.
 //
 // The methods of [NSNetService] operate asynchronously so your application is
 // not impacted by the speed of the network. All information about a service
@@ -108,6 +107,9 @@ func (nc NetServiceClass) Alloc() NetService {
 //   - [NetService.HostName]: A string containing the DNS hostname for this service.
 //
 // See: https://developer.apple.com/documentation/Foundation/NetService
+//
+// [publish()]: https://developer.apple.com/documentation/Foundation/NetService/publish()
+// [resolve(withTimeout:)]: https://developer.apple.com/documentation/Foundation/NetService/resolve(withTimeout:)
 type NetService struct {
 	objectivec.Object
 }
@@ -235,20 +237,30 @@ func NewNetService() NetService {
 //
 // If you know the values for `domain`, `type`, and `name` of the service you
 // wish to connect to, you can create an [NSNetService] object using this
-// initializer and call [NSNetService.ResolveWithTimeout] on the result.
+// initializer and call [resolve(withTimeout:)] on the result.
 //
 // You cannot use this initializer to publish a service. This initializer
 // passes an invalid port number to the designated initializer, which prevents
-// the service from being registered. Calling [NSNetService.Publish] on an
-// [NSNetService] object initialized with this method generates a call to your
-// delegate’s [NetServiceDidNotPublish] method with an
-// [NSNetServicesBadArgumentError] error.
+// the service from being registered. Calling [publish()] on an [NSNetService]
+// object initialized with this method generates a call to your delegate’s
+// [NetServiceDidNotPublish] method with an [NSNetServicesBadArgumentError]
+// error.
 //
 // See: https://developer.apple.com/documentation/Foundation/NetService/init(domain:type:name:)
-func NewNetServiceWithDomainTypeName(domain string, type_ string, name string) NetService {
+//
+// [publish()]: https://developer.apple.com/documentation/Foundation/NetService/publish()
+// [resolve(withTimeout:)]: https://developer.apple.com/documentation/Foundation/NetService/resolve(withTimeout:)
+func NewNSNetServiceWithDomainTypeName(domain string, type_ string, name string) NetService {
 	instance := getNetServiceClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDomain:type:name:"), objc.String(domain), objc.String(type_), objc.String(name))
 	return NetServiceFromID(rv)
+}
+
+// Deprecated: Use [NewNSNetServiceWithDomainTypeName] instead.
+//
+//go:fix inline
+func NewNetServiceWithDomainTypeName(domain string, type_ string, name string) NetService {
+	return NewNSNetServiceWithDomainTypeName(domain, type_, name)
 }
 
 // Initializes the receiver for publishing a network service of type `type` at
@@ -306,10 +318,17 @@ func NewNetServiceWithDomainTypeName(domain string, type_ string, name string) N
 // This method is the designated initializer.
 //
 // See: https://developer.apple.com/documentation/Foundation/NetService/init(domain:type:name:port:)
-func NewNetServiceWithDomainTypeNamePort(domain string, type_ string, name string, port int32) NetService {
+func NewNSNetServiceWithDomainTypeNamePort(domain string, type_ string, name string, port int32) NetService {
 	instance := getNetServiceClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDomain:type:name:port:"), objc.String(domain), objc.String(type_), objc.String(name), port)
 	return NetServiceFromID(rv)
+}
+
+// Deprecated: Use [NewNSNetServiceWithDomainTypeNamePort] instead.
+//
+//go:fix inline
+func NewNetServiceWithDomainTypeNamePort(domain string, type_ string, name string, port int32) NetService {
+	return NewNSNetServiceWithDomainTypeNamePort(domain, type_, name, port)
 }
 
 // A read-only array containing [NSData] objects, each of which contains a
@@ -359,11 +378,16 @@ func (n NetService) Domain() string {
 //
 // # Discussion
 //
-// This property must be set before calling [NSNetService.Publish] or
-// [NSNetService.PublishWithOptions], [NSNetService.ResolveWithTimeout]`, or
-// [NSNetService.StartMonitoring] in order to take effect.
+// This property must be set before calling [publish()] or
+// [publish(options:)], [resolve(withTimeout:)]`, or [startMonitoring()] in
+// order to take effect.
 //
 // See: https://developer.apple.com/documentation/Foundation/NetService/includesPeerToPeer
+//
+// [publish()]: https://developer.apple.com/documentation/Foundation/NetService/publish()
+// [publish(options:)]: https://developer.apple.com/documentation/Foundation/NetService/publish(options:)
+// [resolve(withTimeout:)]: https://developer.apple.com/documentation/Foundation/NetService/resolve(withTimeout:)
+// [startMonitoring()]: https://developer.apple.com/documentation/Foundation/NetService/startMonitoring()
 func (n NetService) IncludesPeerToPeer() bool {
 	rv := objc.Send[bool](n.ID, objc.Sel("includesPeerToPeer"))
 	return rv

@@ -2085,6 +2085,7 @@ func (e CGTextDrawingMode) String() string {
 	}
 }
 
+// Deprecated: Deprecated.
 // See: https://developer.apple.com/documentation/CoreGraphics/CGTextEncoding
 type CGTextEncoding int32
 

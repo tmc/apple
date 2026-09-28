@@ -128,11 +128,25 @@ func NewNSMachPort() NSMachPort {
 	return rv
 }
 
+// Deprecated: Use [NewNSMachPort] instead.
+//
+//go:fix inline
+func NewMachPort() NSMachPort {
+	return NewNSMachPort()
+}
+
 // See: https://developer.apple.com/documentation/Foundation/NSCoding/init(coder:)
-func NewMachPortWithCoder(coder INSCoder) NSMachPort {
+func NewNSMachPortWithCoder(coder INSCoder) NSMachPort {
 	instance := getNSMachPortClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSMachPortFromID(rv)
+}
+
+// Deprecated: Use [NewNSMachPortWithCoder] instead.
+//
+//go:fix inline
+func NewMachPortWithCoder(coder INSCoder) NSMachPort {
+	return NewNSMachPortWithCoder(coder)
 }
 
 // Initializes a newly allocated [NSMachPort] object with a given Mach port.
@@ -155,10 +169,17 @@ func NewMachPortWithCoder(coder INSCoder) NSMachPort {
 // This method is the designated initializer for the [NSMachPort] class.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSMachPort/init(machPort:)
-func NewMachPortWithMachPort(machPort uint32) NSMachPort {
+func NewNSMachPortWithMachPort(machPort uint32) NSMachPort {
 	instance := getNSMachPortClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithMachPort:"), machPort)
 	return NSMachPortFromID(rv)
+}
+
+// Deprecated: Use [NewNSMachPortWithMachPort] instead.
+//
+//go:fix inline
+func NewMachPortWithMachPort(machPort uint32) NSMachPort {
+	return NewNSMachPortWithMachPort(machPort)
 }
 
 // Initializes a newly allocated [NSMachPort] object with a given Mach port
@@ -184,10 +205,17 @@ func NewMachPortWithMachPort(machPort uint32) NSMachPort {
 // deallocates the receiver, then retains and returns the existing port.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSMachPort/init(machPort:options:)
-func NewMachPortWithMachPortOptions(machPort uint32, f NSMachPortOptions) NSMachPort {
+func NewNSMachPortWithMachPortOptions(machPort uint32, f NSMachPortOptions) NSMachPort {
 	instance := getNSMachPortClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithMachPort:options:"), machPort, f)
 	return NSMachPortFromID(rv)
+}
+
+// Deprecated: Use [NewNSMachPortWithMachPortOptions] instead.
+//
+//go:fix inline
+func NewMachPortWithMachPortOptions(machPort uint32, f NSMachPortOptions) NSMachPort {
+	return NewNSMachPortWithMachPortOptions(machPort, f)
 }
 
 // Initializes a newly allocated [NSMachPort] object with a given Mach port.

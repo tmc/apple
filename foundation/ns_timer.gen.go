@@ -319,10 +319,17 @@ func NewTimer() Timer {
 // timer to the run loop.)
 //
 // See: https://developer.apple.com/documentation/Foundation/Timer/init(fireAt:interval:target:selector:userInfo:repeats:)
-func NewTimerWithFireDateIntervalTargetSelectorUserInfoRepeats(date INSDate, ti float64, t objectivec.IObject, s objc.SEL, ui objectivec.IObject, rep bool) Timer {
+func NewNSTimerWithFireDateIntervalTargetSelectorUserInfoRepeats(date INSDate, ti float64, t objectivec.IObject, s objc.SEL, ui objectivec.IObject, rep bool) Timer {
 	instance := getTimerClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithFireDate:interval:target:selector:userInfo:repeats:"), date, ti, t, s, ui, rep)
 	return TimerFromID(rv)
+}
+
+// Deprecated: Use [NewNSTimerWithFireDateIntervalTargetSelectorUserInfoRepeats] instead.
+//
+//go:fix inline
+func NewTimerWithFireDateIntervalTargetSelectorUserInfoRepeats(date INSDate, ti float64, t objectivec.IObject, s objc.SEL, ui objectivec.IObject, rep bool) Timer {
+	return NewNSTimerWithFireDateIntervalTargetSelectorUserInfoRepeats(date, ti, t, s, ui, rep)
 }
 
 // Initializes a timer object with the specified invocation object.
@@ -349,9 +356,16 @@ func NewTimerWithFireDateIntervalTargetSelectorUserInfoRepeats(date INSDate, ti 
 // the timer to the run loop.)
 //
 // See: https://developer.apple.com/documentation/Foundation/Timer/init(timeInterval:invocation:repeats:)
-func NewTimerWithTimeIntervalInvocationRepeats(ti float64, invocation INSInvocation, yesOrNo bool) Timer {
+func NewNSTimerWithTimeIntervalInvocationRepeats(ti float64, invocation INSInvocation, yesOrNo bool) Timer {
 	rv := objc.Send[objc.ID](objc.ID(getTimerClass().class), objc.Sel("timerWithTimeInterval:invocation:repeats:"), ti, invocation, yesOrNo)
 	return TimerFromID(rv)
+}
+
+// Deprecated: Use [NewNSTimerWithTimeIntervalInvocationRepeats] instead.
+//
+//go:fix inline
+func NewTimerWithTimeIntervalInvocationRepeats(ti float64, invocation INSInvocation, yesOrNo bool) Timer {
+	return NewNSTimerWithTimeIntervalInvocationRepeats(ti, invocation, yesOrNo)
 }
 
 // Initializes a timer object with the specified object and selector.
@@ -390,9 +404,16 @@ func NewTimerWithTimeIntervalInvocationRepeats(ti float64, invocation INSInvocat
 // need to subsequently re-add the timer to the run loop.)
 //
 // See: https://developer.apple.com/documentation/Foundation/Timer/init(timeInterval:target:selector:userInfo:repeats:)
-func NewTimerWithTimeIntervalTargetSelectorUserInfoRepeats(ti float64, aTarget objectivec.IObject, aSelector objc.SEL, userInfo objectivec.IObject, yesOrNo bool) Timer {
+func NewNSTimerWithTimeIntervalTargetSelectorUserInfoRepeats(ti float64, aTarget objectivec.IObject, aSelector objc.SEL, userInfo objectivec.IObject, yesOrNo bool) Timer {
 	rv := objc.Send[objc.ID](objc.ID(getTimerClass().class), objc.Sel("timerWithTimeInterval:target:selector:userInfo:repeats:"), ti, aTarget, aSelector, userInfo, yesOrNo)
 	return TimerFromID(rv)
+}
+
+// Deprecated: Use [NewNSTimerWithTimeIntervalTargetSelectorUserInfoRepeats] instead.
+//
+//go:fix inline
+func NewTimerWithTimeIntervalTargetSelectorUserInfoRepeats(ti float64, aTarget objectivec.IObject, aSelector objc.SEL, userInfo objectivec.IObject, yesOrNo bool) Timer {
+	return NewNSTimerWithTimeIntervalTargetSelectorUserInfoRepeats(ti, aTarget, aSelector, userInfo, yesOrNo)
 }
 
 // Initializes a timer for the specified date and time interval with the

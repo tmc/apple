@@ -141,10 +141,17 @@ func NewISO8601DateFormatter() ISO8601DateFormatter {
 }
 
 // See: https://developer.apple.com/documentation/Foundation/NSCoding/init(coder:)
-func NewISO8601DateFormatterWithCoder(coder INSCoder) ISO8601DateFormatter {
+func NewNSISO8601DateFormatterWithCoder(coder INSCoder) ISO8601DateFormatter {
 	instance := getISO8601DateFormatterClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return ISO8601DateFormatterFromID(rv)
+}
+
+// Deprecated: Use [NewNSISO8601DateFormatterWithCoder] instead.
+//
+//go:fix inline
+func NewISO8601DateFormatterWithCoder(coder INSCoder) ISO8601DateFormatter {
+	return NewNSISO8601DateFormatterWithCoder(coder)
 }
 
 // Creates and returns an ISO 8601 formatted string representation of the

@@ -213,11 +213,25 @@ func NewNSMapTable() NSMapTable {
 	return rv
 }
 
+// Deprecated: Use [NewNSMapTable] instead.
+//
+//go:fix inline
+func NewMapTable() NSMapTable {
+	return NewNSMapTable()
+}
+
 // See: https://developer.apple.com/documentation/Foundation/NSMapTable/init(coder:)
-func NewMapTableWithCoder(coder INSCoder) NSMapTable {
+func NewNSMapTableWithCoder(coder INSCoder) NSMapTable {
 	instance := getNSMapTableClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSMapTableFromID(rv)
+}
+
+// Deprecated: Use [NewNSMapTableWithCoder] instead.
+//
+//go:fix inline
+func NewMapTableWithCoder(coder INSCoder) NSMapTable {
+	return NewNSMapTableWithCoder(coder)
 }
 
 // Returns a map table, initialized with the given options.
@@ -240,10 +254,17 @@ func NewMapTableWithCoder(coder INSCoder) NSMapTable {
 // `values` must contain entries at all the indexes specified in `keys`.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSMapTable/init(keyOptions:valueOptions:capacity:)
-func NewMapTableWithKeyOptionsValueOptionsCapacity(keyOptions NSPointerFunctionsOptions, valueOptions NSPointerFunctionsOptions, initialCapacity uint) NSMapTable {
+func NewNSMapTableWithKeyOptionsValueOptionsCapacity(keyOptions NSPointerFunctionsOptions, valueOptions NSPointerFunctionsOptions, initialCapacity uint) NSMapTable {
 	instance := getNSMapTableClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithKeyOptions:valueOptions:capacity:"), keyOptions, valueOptions, initialCapacity)
 	return NSMapTableFromID(rv)
+}
+
+// Deprecated: Use [NewNSMapTableWithKeyOptionsValueOptionsCapacity] instead.
+//
+//go:fix inline
+func NewMapTableWithKeyOptionsValueOptionsCapacity(keyOptions NSPointerFunctionsOptions, valueOptions NSPointerFunctionsOptions, initialCapacity uint) NSMapTable {
+	return NewNSMapTableWithKeyOptionsValueOptionsCapacity(keyOptions, valueOptions, initialCapacity)
 }
 
 // Returns a map table, initialized with the given functions.
@@ -260,10 +281,17 @@ func NewMapTableWithKeyOptionsValueOptionsCapacity(keyOptions NSPointerFunctions
 // A map table, initialized with the given functions.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSMapTable/init(keyPointerFunctions:valuePointerFunctions:capacity:)
-func NewMapTableWithKeyPointerFunctionsValuePointerFunctionsCapacity(keyFunctions INSPointerFunctions, valueFunctions INSPointerFunctions, initialCapacity uint) NSMapTable {
+func NewNSMapTableWithKeyPointerFunctionsValuePointerFunctionsCapacity(keyFunctions INSPointerFunctions, valueFunctions INSPointerFunctions, initialCapacity uint) NSMapTable {
 	instance := getNSMapTableClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithKeyPointerFunctions:valuePointerFunctions:capacity:"), keyFunctions, valueFunctions, initialCapacity)
 	return NSMapTableFromID(rv)
+}
+
+// Deprecated: Use [NewNSMapTableWithKeyPointerFunctionsValuePointerFunctionsCapacity] instead.
+//
+//go:fix inline
+func NewMapTableWithKeyPointerFunctionsValuePointerFunctionsCapacity(keyFunctions INSPointerFunctions, valueFunctions INSPointerFunctions, initialCapacity uint) NSMapTable {
+	return NewNSMapTableWithKeyPointerFunctionsValuePointerFunctionsCapacity(keyFunctions, valueFunctions, initialCapacity)
 }
 
 // Returns a map table, initialized with the given options.

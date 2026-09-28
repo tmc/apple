@@ -170,13 +170,27 @@ func NewNSNotification() NSNotification {
 	return rv
 }
 
+// Deprecated: Use [NewNSNotification] instead.
+//
+//go:fix inline
+func NewNotification() NSNotification {
+	return NewNSNotification()
+}
+
 // Initializes a notification with the data from an unarchiver.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSNotification/init(coder:)
-func NewNotificationWithCoder(coder INSCoder) NSNotification {
+func NewNSNotificationWithCoder(coder INSCoder) NSNotification {
 	instance := getNSNotificationClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSNotificationFromID(rv)
+}
+
+// Deprecated: Use [NewNSNotificationWithCoder] instead.
+//
+//go:fix inline
+func NewNotificationWithCoder(coder INSCoder) NSNotification {
+	return NewNSNotificationWithCoder(coder)
 }
 
 // Returns a new notification object with a specified name and object.
@@ -186,9 +200,16 @@ func NewNotificationWithCoder(coder INSCoder) NSNotification {
 // anObject: The object for the new notification.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSNotification/init(name:object:)
-func NewNotificationWithNameObject(aName NSNotificationName, anObject objectivec.IObject) NSNotification {
+func NewNSNotificationWithNameObject(aName NSNotificationName, anObject objectivec.IObject) NSNotification {
 	rv := objc.Send[objc.ID](objc.ID(getNSNotificationClass().class), objc.Sel("notificationWithName:object:"), objc.String(string(aName)), anObject)
 	return NSNotificationFromID(rv)
+}
+
+// Deprecated: Use [NewNSNotificationWithNameObject] instead.
+//
+//go:fix inline
+func NewNotificationWithNameObject(aName NSNotificationName, anObject objectivec.IObject) NSNotification {
+	return NewNSNotificationWithNameObject(aName, anObject)
 }
 
 // Initializes a notification with a specified name, object, and user
@@ -201,10 +222,17 @@ func NewNotificationWithNameObject(aName NSNotificationName, anObject objectivec
 // userInfo: The user information dictionary for the new notification. May be `nil`.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSNotification/init(name:object:userInfo:)
-func NewNotificationWithNameObjectUserInfo(name NSNotificationName, object objectivec.IObject, userInfo INSDictionary) NSNotification {
+func NewNSNotificationWithNameObjectUserInfo(name NSNotificationName, object objectivec.IObject, userInfo INSDictionary) NSNotification {
 	instance := getNSNotificationClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithName:object:userInfo:"), objc.String(string(name)), object, userInfo)
 	return NSNotificationFromID(rv)
+}
+
+// Deprecated: Use [NewNSNotificationWithNameObjectUserInfo] instead.
+//
+//go:fix inline
+func NewNotificationWithNameObjectUserInfo(name NSNotificationName, object objectivec.IObject, userInfo INSDictionary) NSNotification {
+	return NewNSNotificationWithNameObjectUserInfo(name, object, userInfo)
 }
 
 // Initializes a notification with the data from an unarchiver.

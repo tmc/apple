@@ -221,11 +221,25 @@ func NewNSScriptCommandDescription() NSScriptCommandDescription {
 	return rv
 }
 
+// Deprecated: Use [NewNSScriptCommandDescription] instead.
+//
+//go:fix inline
+func NewScriptCommandDescription() NSScriptCommandDescription {
+	return NewNSScriptCommandDescription()
+}
+
 // See: https://developer.apple.com/documentation/Foundation/NSScriptCommandDescription/init(coder:)
-func NewScriptCommandDescriptionWithCoder(inCoder INSCoder) NSScriptCommandDescription {
+func NewNSScriptCommandDescriptionWithCoder(inCoder INSCoder) NSScriptCommandDescription {
 	instance := getNSScriptCommandDescriptionClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), inCoder)
 	return NSScriptCommandDescriptionFromID(rv)
+}
+
+// Deprecated: Use [NewNSScriptCommandDescriptionWithCoder] instead.
+//
+//go:fix inline
+func NewScriptCommandDescriptionWithCoder(inCoder INSCoder) NSScriptCommandDescription {
+	return NewNSScriptCommandDescriptionWithCoder(inCoder)
 }
 
 // Initializes and returns a newly allocated instance of
@@ -253,10 +267,17 @@ func NewScriptCommandDescriptionWithCoder(inCoder INSCoder) NSScriptCommandDescr
 // registry.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSScriptCommandDescription/init(suiteName:commandName:dictionary:)
-func NewScriptCommandDescriptionWithSuiteNameCommandNameDictionary(suiteName string, commandName string, commandDeclaration INSDictionary) NSScriptCommandDescription {
+func NewNSScriptCommandDescriptionWithSuiteNameCommandNameDictionary(suiteName string, commandName string, commandDeclaration INSDictionary) NSScriptCommandDescription {
 	instance := getNSScriptCommandDescriptionClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithSuiteName:commandName:dictionary:"), objc.String(suiteName), objc.String(commandName), commandDeclaration)
 	return NSScriptCommandDescriptionFromID(rv)
+}
+
+// Deprecated: Use [NewNSScriptCommandDescriptionWithSuiteNameCommandNameDictionary] instead.
+//
+//go:fix inline
+func NewScriptCommandDescriptionWithSuiteNameCommandNameDictionary(suiteName string, commandName string, commandDeclaration INSDictionary) NSScriptCommandDescription {
+	return NewNSScriptCommandDescriptionWithSuiteNameCommandNameDictionary(suiteName, commandName, commandDeclaration)
 }
 
 // Initializes and returns a newly allocated instance of

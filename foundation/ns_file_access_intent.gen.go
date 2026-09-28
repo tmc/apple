@@ -104,6 +104,13 @@ func NewNSFileAccessIntent() NSFileAccessIntent {
 	return rv
 }
 
+// Deprecated: Use [NewNSFileAccessIntent] instead.
+//
+//go:fix inline
+func NewFileAccessIntent() NSFileAccessIntent {
+	return NewNSFileAccessIntent()
+}
+
 // Returns a file access intent object for reading the given URL with the
 // provided options.
 //

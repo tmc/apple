@@ -256,6 +256,13 @@ func NewNSFileCoordinator() NSFileCoordinator {
 	return rv
 }
 
+// Deprecated: Use [NewNSFileCoordinator] instead.
+//
+//go:fix inline
+func NewFileCoordinator() NSFileCoordinator {
+	return NewNSFileCoordinator()
+}
+
 // Initializes and returns a file coordinator object using the specified file
 // presenter.
 //
@@ -308,10 +315,17 @@ func NewNSFileCoordinator() NSFileCoordinator {
 // See: https://developer.apple.com/documentation/Foundation/NSFileCoordinator/init(filePresenter:)
 //
 // [NSDocument]: https://developer.apple.com/documentation/AppKit/NSDocument
-func NewFileCoordinatorWithFilePresenter(filePresenterOrNil NSFilePresenter) NSFileCoordinator {
+func NewNSFileCoordinatorWithFilePresenter(filePresenterOrNil NSFilePresenter) NSFileCoordinator {
 	instance := getNSFileCoordinatorClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithFilePresenter:"), filePresenterOrNil)
 	return NSFileCoordinatorFromID(rv)
+}
+
+// Deprecated: Use [NewNSFileCoordinatorWithFilePresenter] instead.
+//
+//go:fix inline
+func NewFileCoordinatorWithFilePresenter(filePresenterOrNil NSFilePresenter) NSFileCoordinator {
+	return NewNSFileCoordinatorWithFilePresenter(filePresenterOrNil)
 }
 
 // Initializes and returns a file coordinator object using the specified file

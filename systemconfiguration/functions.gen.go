@@ -80,10 +80,60 @@ func registerSymbol(dst *uintptr, errDst *error, handle uintptr, name, introduce
 	*errDst = nil
 }
 
+// SymbolAddress returns the address of name in SystemConfiguration, whether or not
+// this package generated a binding for it.
+//
+// What is generated is bounded by what is documented, and for a private
+// framework that is whatever a manifest happened to enumerate. The dylib
+// usually exports far more. Without this, a symbol nobody wrote down is
+// unreachable from a package that has already loaded the image holding it, and
+// the generated surface becomes a ceiling instead of a floor.
+//
+// The lookup is scoped to this framework's handle, not RTLD_DEFAULT, so a
+// symbol some other loaded image exports is not reported as this one's.
+func SymbolAddress(name string) (uintptr, error) {
+	if frameworkHandle == 0 {
+		return 0, fmt.Errorf("SystemConfiguration: symbol %s unavailable because the framework could not be loaded", name)
+	}
+	sym, err := purego.Dlsym(frameworkHandle, name)
+	if err != nil || sym == 0 {
+		return 0, missingSymbolError(name, "", err)
+	}
+	return sym, nil
+}
+
+// BindFunc binds the SystemConfiguration symbol name into fptr, which must be a
+// pointer to a func variable.
+//
+// The caller supplies the signature, and nothing checks it. A dylib records no
+// argument count or types for a C symbol, so a wrong signature here is not a
+// type error: it is the wrong number of machine words moved on a live stack,
+// and the failure surfaces somewhere else entirely. Prefer a generated binding,
+// whose signature carries recorded evidence, and reach for this only for a
+// symbol that has none.
+// purego.RegisterFunc panics on a signature it cannot lower; that is recovered
+// and returned, because an escape hatch that takes down the process on a
+// mistyped experiment is not one anybody can experiment with.
+func BindFunc(fptr any, name string) (err error) {
+	sym, err := SymbolAddress(name)
+	if err != nil {
+		return err
+	}
+	defer func() {
+		if r := recover(); r != nil {
+			err = fmt.Errorf("SystemConfiguration: bind symbol %s: %v", name, r)
+		}
+	}()
+	purego.RegisterFunc(fptr, sym)
+	return nil
+}
+
 var _cNCopySupportedInterfaces func() corefoundation.CFArrayRef
 var _cNCopySupportedInterfacesErr error
 
-func tryCNCopySupportedInterfaces() (corefoundation.CFArrayRef, error) {
+// TryCNCopySupportedInterfaces is like [CNCopySupportedInterfaces] but returns an error
+// instead of panicking if CNCopySupportedInterfaces is unavailable at run time.
+func TryCNCopySupportedInterfaces() (corefoundation.CFArrayRef, error) {
 	if _cNCopySupportedInterfaces == nil {
 		return *new(corefoundation.CFArrayRef), symbolCallError("CNCopySupportedInterfaces", "10.8", _cNCopySupportedInterfacesErr)
 	}
@@ -92,9 +142,12 @@ func tryCNCopySupportedInterfaces() (corefoundation.CFArrayRef, error) {
 
 // CNCopySupportedInterfaces returns the names of all network interfaces Captive Network Support is monitoring.
 //
+// It panics if CNCopySupportedInterfaces is unavailable at run time;
+// use [TryCNCopySupportedInterfaces] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/SystemConfiguration/CNCopySupportedInterfaces
 func CNCopySupportedInterfaces() corefoundation.CFArrayRef {
-	result, callErr := tryCNCopySupportedInterfaces()
+	result, callErr := TryCNCopySupportedInterfaces()
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -104,7 +157,9 @@ func CNCopySupportedInterfaces() corefoundation.CFArrayRef {
 var _cNMarkPortalOffline func(interfaceName corefoundation.CFStringRef) bool
 var _cNMarkPortalOfflineErr error
 
-func tryCNMarkPortalOffline(interfaceName corefoundation.CFStringRef) (bool, error) {
+// TryCNMarkPortalOffline is like [CNMarkPortalOffline] but returns an error
+// instead of panicking if CNMarkPortalOffline is unavailable at run time.
+func TryCNMarkPortalOffline(interfaceName corefoundation.CFStringRef) (bool, error) {
 	if _cNMarkPortalOffline == nil {
 		return false, symbolCallError("CNMarkPortalOffline", "10.8", _cNMarkPortalOfflineErr)
 	}
@@ -113,11 +168,12 @@ func tryCNMarkPortalOffline(interfaceName corefoundation.CFStringRef) (bool, err
 
 // CNMarkPortalOffline informs Captive Network Support that the device is not authenticated on a captive network.
 //
-// Deprecated: Deprecated.
+// It panics if CNMarkPortalOffline is unavailable at run time;
+// use [TryCNMarkPortalOffline] to get an error instead.
 //
 // See: https://developer.apple.com/documentation/SystemConfiguration/CNMarkPortalOffline
 func CNMarkPortalOffline(interfaceName corefoundation.CFStringRef) bool {
-	result, callErr := tryCNMarkPortalOffline(interfaceName)
+	result, callErr := TryCNMarkPortalOffline(interfaceName)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -127,7 +183,9 @@ func CNMarkPortalOffline(interfaceName corefoundation.CFStringRef) bool {
 var _cNMarkPortalOnline func(interfaceName corefoundation.CFStringRef) bool
 var _cNMarkPortalOnlineErr error
 
-func tryCNMarkPortalOnline(interfaceName corefoundation.CFStringRef) (bool, error) {
+// TryCNMarkPortalOnline is like [CNMarkPortalOnline] but returns an error
+// instead of panicking if CNMarkPortalOnline is unavailable at run time.
+func TryCNMarkPortalOnline(interfaceName corefoundation.CFStringRef) (bool, error) {
 	if _cNMarkPortalOnline == nil {
 		return false, symbolCallError("CNMarkPortalOnline", "10.8", _cNMarkPortalOnlineErr)
 	}
@@ -136,11 +194,12 @@ func tryCNMarkPortalOnline(interfaceName corefoundation.CFStringRef) (bool, erro
 
 // CNMarkPortalOnline informs Captive Network Support that the application has successfully authenticated the device to a captive network.
 //
-// Deprecated: Deprecated.
+// It panics if CNMarkPortalOnline is unavailable at run time;
+// use [TryCNMarkPortalOnline] to get an error instead.
 //
 // See: https://developer.apple.com/documentation/SystemConfiguration/CNMarkPortalOnline
 func CNMarkPortalOnline(interfaceName corefoundation.CFStringRef) bool {
-	result, callErr := tryCNMarkPortalOnline(interfaceName)
+	result, callErr := TryCNMarkPortalOnline(interfaceName)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -150,7 +209,9 @@ func CNMarkPortalOnline(interfaceName corefoundation.CFStringRef) bool {
 var _cNSetSupportedSSIDs func(ssidArray corefoundation.CFArrayRef) bool
 var _cNSetSupportedSSIDsErr error
 
-func tryCNSetSupportedSSIDs(ssidArray corefoundation.CFArrayRef) (bool, error) {
+// TryCNSetSupportedSSIDs is like [CNSetSupportedSSIDs] but returns an error
+// instead of panicking if CNSetSupportedSSIDs is unavailable at run time.
+func TryCNSetSupportedSSIDs(ssidArray corefoundation.CFArrayRef) (bool, error) {
 	if _cNSetSupportedSSIDs == nil {
 		return false, symbolCallError("CNSetSupportedSSIDs", "10.8", _cNSetSupportedSSIDsErr)
 	}
@@ -159,11 +220,12 @@ func tryCNSetSupportedSSIDs(ssidArray corefoundation.CFArrayRef) (bool, error) {
 
 // CNSetSupportedSSIDs specifies an updated list of captive network SSIDs that the application performs authentication on.
 //
-// Deprecated: Deprecated.
+// It panics if CNSetSupportedSSIDs is unavailable at run time;
+// use [TryCNSetSupportedSSIDs] to get an error instead.
 //
 // See: https://developer.apple.com/documentation/SystemConfiguration/CNSetSupportedSSIDs
 func CNSetSupportedSSIDs(ssidArray corefoundation.CFArrayRef) bool {
-	result, callErr := tryCNSetSupportedSSIDs(ssidArray)
+	result, callErr := TryCNSetSupportedSSIDs(ssidArray)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -173,7 +235,9 @@ func CNSetSupportedSSIDs(ssidArray corefoundation.CFArrayRef) bool {
 var _dHCPClientPreferencesCopyApplicationOptions func(applicationID corefoundation.CFStringRef, count *int) *uint8
 var _dHCPClientPreferencesCopyApplicationOptionsErr error
 
-func tryDHCPClientPreferencesCopyApplicationOptions(applicationID corefoundation.CFStringRef, count *int) (*uint8, error) {
+// TryDHCPClientPreferencesCopyApplicationOptions is like [DHCPClientPreferencesCopyApplicationOptions] but returns an error
+// instead of panicking if DHCPClientPreferencesCopyApplicationOptions is unavailable at run time.
+func TryDHCPClientPreferencesCopyApplicationOptions(applicationID corefoundation.CFStringRef, count *int) (*uint8, error) {
 	if _dHCPClientPreferencesCopyApplicationOptions == nil {
 		return nil, symbolCallError("DHCPClientPreferencesCopyApplicationOptions", "10.1", _dHCPClientPreferencesCopyApplicationOptionsErr)
 	}
@@ -182,9 +246,12 @@ func tryDHCPClientPreferencesCopyApplicationOptions(applicationID corefoundation
 
 // DHCPClientPreferencesCopyApplicationOptions returns the list of options for the specified application ID.
 //
+// It panics if DHCPClientPreferencesCopyApplicationOptions is unavailable at run time;
+// use [TryDHCPClientPreferencesCopyApplicationOptions] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/SystemConfiguration/DHCPClientPreferencesCopyApplicationOptions
 func DHCPClientPreferencesCopyApplicationOptions(applicationID corefoundation.CFStringRef, count *int) *uint8 {
-	result, callErr := tryDHCPClientPreferencesCopyApplicationOptions(applicationID, count)
+	result, callErr := TryDHCPClientPreferencesCopyApplicationOptions(applicationID, count)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -194,7 +261,9 @@ func DHCPClientPreferencesCopyApplicationOptions(applicationID corefoundation.CF
 var _dHCPClientPreferencesSetApplicationOptions func(applicationID corefoundation.CFStringRef, options *byte, count int) bool
 var _dHCPClientPreferencesSetApplicationOptionsErr error
 
-func tryDHCPClientPreferencesSetApplicationOptions(applicationID corefoundation.CFStringRef, options []byte, count int) (bool, error) {
+// TryDHCPClientPreferencesSetApplicationOptions is like [DHCPClientPreferencesSetApplicationOptions] but returns an error
+// instead of panicking if DHCPClientPreferencesSetApplicationOptions is unavailable at run time.
+func TryDHCPClientPreferencesSetApplicationOptions(applicationID corefoundation.CFStringRef, options []byte, count int) (bool, error) {
 	if _dHCPClientPreferencesSetApplicationOptions == nil {
 		return false, symbolCallError("DHCPClientPreferencesSetApplicationOptions", "10.1", _dHCPClientPreferencesSetApplicationOptionsErr)
 	}
@@ -203,9 +272,12 @@ func tryDHCPClientPreferencesSetApplicationOptions(applicationID corefoundation.
 
 // DHCPClientPreferencesSetApplicationOptions updates the DHCP client preferences to include the specified list of options for the specified application ID.
 //
+// It panics if DHCPClientPreferencesSetApplicationOptions is unavailable at run time;
+// use [TryDHCPClientPreferencesSetApplicationOptions] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/SystemConfiguration/DHCPClientPreferencesSetApplicationOptions
 func DHCPClientPreferencesSetApplicationOptions(applicationID corefoundation.CFStringRef, options []byte, count int) bool {
-	result, callErr := tryDHCPClientPreferencesSetApplicationOptions(applicationID, options, count)
+	result, callErr := TryDHCPClientPreferencesSetApplicationOptions(applicationID, options, count)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -215,7 +287,9 @@ func DHCPClientPreferencesSetApplicationOptions(applicationID corefoundation.CFS
 var _dHCPInfoGetLeaseExpirationTime func(info corefoundation.CFDictionaryRef) corefoundation.CFDateRef
 var _dHCPInfoGetLeaseExpirationTimeErr error
 
-func tryDHCPInfoGetLeaseExpirationTime(info corefoundation.CFDictionaryRef) (corefoundation.CFDateRef, error) {
+// TryDHCPInfoGetLeaseExpirationTime is like [DHCPInfoGetLeaseExpirationTime] but returns an error
+// instead of panicking if DHCPInfoGetLeaseExpirationTime is unavailable at run time.
+func TryDHCPInfoGetLeaseExpirationTime(info corefoundation.CFDictionaryRef) (corefoundation.CFDateRef, error) {
 	if _dHCPInfoGetLeaseExpirationTime == nil {
 		return *new(corefoundation.CFDateRef), symbolCallError("DHCPInfoGetLeaseExpirationTime", "10.8", _dHCPInfoGetLeaseExpirationTimeErr)
 	}
@@ -224,9 +298,12 @@ func tryDHCPInfoGetLeaseExpirationTime(info corefoundation.CFDictionaryRef) (cor
 
 // DHCPInfoGetLeaseExpirationTime returns the lease expiration time data.
 //
+// It panics if DHCPInfoGetLeaseExpirationTime is unavailable at run time;
+// use [TryDHCPInfoGetLeaseExpirationTime] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/SystemConfiguration/DHCPInfoGetLeaseExpirationTime
 func DHCPInfoGetLeaseExpirationTime(info corefoundation.CFDictionaryRef) corefoundation.CFDateRef {
-	result, callErr := tryDHCPInfoGetLeaseExpirationTime(info)
+	result, callErr := TryDHCPInfoGetLeaseExpirationTime(info)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -236,7 +313,9 @@ func DHCPInfoGetLeaseExpirationTime(info corefoundation.CFDictionaryRef) corefou
 var _dHCPInfoGetLeaseStartTime func(info corefoundation.CFDictionaryRef) corefoundation.CFDateRef
 var _dHCPInfoGetLeaseStartTimeErr error
 
-func tryDHCPInfoGetLeaseStartTime(info corefoundation.CFDictionaryRef) (corefoundation.CFDateRef, error) {
+// TryDHCPInfoGetLeaseStartTime is like [DHCPInfoGetLeaseStartTime] but returns an error
+// instead of panicking if DHCPInfoGetLeaseStartTime is unavailable at run time.
+func TryDHCPInfoGetLeaseStartTime(info corefoundation.CFDictionaryRef) (corefoundation.CFDateRef, error) {
 	if _dHCPInfoGetLeaseStartTime == nil {
 		return *new(corefoundation.CFDateRef), symbolCallError("DHCPInfoGetLeaseStartTime", "10.1", _dHCPInfoGetLeaseStartTimeErr)
 	}
@@ -245,9 +324,12 @@ func tryDHCPInfoGetLeaseStartTime(info corefoundation.CFDictionaryRef) (corefoun
 
 // DHCPInfoGetLeaseStartTime returns the lease start time data.
 //
+// It panics if DHCPInfoGetLeaseStartTime is unavailable at run time;
+// use [TryDHCPInfoGetLeaseStartTime] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/SystemConfiguration/DHCPInfoGetLeaseStartTime
 func DHCPInfoGetLeaseStartTime(info corefoundation.CFDictionaryRef) corefoundation.CFDateRef {
-	result, callErr := tryDHCPInfoGetLeaseStartTime(info)
+	result, callErr := TryDHCPInfoGetLeaseStartTime(info)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -257,7 +339,9 @@ func DHCPInfoGetLeaseStartTime(info corefoundation.CFDictionaryRef) corefoundati
 var _dHCPInfoGetOptionData func(info corefoundation.CFDictionaryRef, code uint8) corefoundation.CFDataRef
 var _dHCPInfoGetOptionDataErr error
 
-func tryDHCPInfoGetOptionData(info corefoundation.CFDictionaryRef, code uint8) (corefoundation.CFDataRef, error) {
+// TryDHCPInfoGetOptionData is like [DHCPInfoGetOptionData] but returns an error
+// instead of panicking if DHCPInfoGetOptionData is unavailable at run time.
+func TryDHCPInfoGetOptionData(info corefoundation.CFDictionaryRef, code uint8) (corefoundation.CFDataRef, error) {
 	if _dHCPInfoGetOptionData == nil {
 		return *new(corefoundation.CFDataRef), symbolCallError("DHCPInfoGetOptionData", "10.1", _dHCPInfoGetOptionDataErr)
 	}
@@ -266,9 +350,12 @@ func tryDHCPInfoGetOptionData(info corefoundation.CFDictionaryRef, code uint8) (
 
 // DHCPInfoGetOptionData returns DHCP option data, if present.
 //
+// It panics if DHCPInfoGetOptionData is unavailable at run time;
+// use [TryDHCPInfoGetOptionData] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/SystemConfiguration/DHCPInfoGetOptionData
 func DHCPInfoGetOptionData(info corefoundation.CFDictionaryRef, code uint8) corefoundation.CFDataRef {
-	result, callErr := tryDHCPInfoGetOptionData(info, code)
+	result, callErr := TryDHCPInfoGetOptionData(info, code)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -278,7 +365,9 @@ func DHCPInfoGetOptionData(info corefoundation.CFDictionaryRef, code uint8) core
 var _sCBondInterfaceCopyAll func(prefs SCPreferencesRef) corefoundation.CFArrayRef
 var _sCBondInterfaceCopyAllErr error
 
-func trySCBondInterfaceCopyAll(prefs SCPreferencesRef) (corefoundation.CFArrayRef, error) {
+// TrySCBondInterfaceCopyAll is like [SCBondInterfaceCopyAll] but returns an error
+// instead of panicking if SCBondInterfaceCopyAll is unavailable at run time.
+func TrySCBondInterfaceCopyAll(prefs SCPreferencesRef) (corefoundation.CFArrayRef, error) {
 	if _sCBondInterfaceCopyAll == nil {
 		return *new(corefoundation.CFArrayRef), symbolCallError("SCBondInterfaceCopyAll", "10.5", _sCBondInterfaceCopyAllErr)
 	}
@@ -287,9 +376,12 @@ func trySCBondInterfaceCopyAll(prefs SCPreferencesRef) (corefoundation.CFArrayRe
 
 // SCBondInterfaceCopyAll returns all Ethernet bond interfaces on the system.
 //
+// It panics if SCBondInterfaceCopyAll is unavailable at run time;
+// use [TrySCBondInterfaceCopyAll] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/SystemConfiguration/SCBondInterfaceCopyAll(_:)
 func SCBondInterfaceCopyAll(prefs SCPreferencesRef) corefoundation.CFArrayRef {
-	result, callErr := trySCBondInterfaceCopyAll(prefs)
+	result, callErr := TrySCBondInterfaceCopyAll(prefs)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -299,7 +391,9 @@ func SCBondInterfaceCopyAll(prefs SCPreferencesRef) corefoundation.CFArrayRef {
 var _sCBondInterfaceCopyAvailableMemberInterfaces func(prefs SCPreferencesRef) corefoundation.CFArrayRef
 var _sCBondInterfaceCopyAvailableMemberInterfacesErr error
 
-func trySCBondInterfaceCopyAvailableMemberInterfaces(prefs SCPreferencesRef) (corefoundation.CFArrayRef, error) {
+// TrySCBondInterfaceCopyAvailableMemberInterfaces is like [SCBondInterfaceCopyAvailableMemberInterfaces] but returns an error
+// instead of panicking if SCBondInterfaceCopyAvailableMemberInterfaces is unavailable at run time.
+func TrySCBondInterfaceCopyAvailableMemberInterfaces(prefs SCPreferencesRef) (corefoundation.CFArrayRef, error) {
 	if _sCBondInterfaceCopyAvailableMemberInterfaces == nil {
 		return *new(corefoundation.CFArrayRef), symbolCallError("SCBondInterfaceCopyAvailableMemberInterfaces", "10.5", _sCBondInterfaceCopyAvailableMemberInterfacesErr)
 	}
@@ -308,9 +402,12 @@ func trySCBondInterfaceCopyAvailableMemberInterfaces(prefs SCPreferencesRef) (co
 
 // SCBondInterfaceCopyAvailableMemberInterfaces returns all network capable devices on the system that can be added to an Ethernet bond interface.
 //
+// It panics if SCBondInterfaceCopyAvailableMemberInterfaces is unavailable at run time;
+// use [TrySCBondInterfaceCopyAvailableMemberInterfaces] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/SystemConfiguration/SCBondInterfaceCopyAvailableMemberInterfaces(_:)
 func SCBondInterfaceCopyAvailableMemberInterfaces(prefs SCPreferencesRef) corefoundation.CFArrayRef {
-	result, callErr := trySCBondInterfaceCopyAvailableMemberInterfaces(prefs)
+	result, callErr := TrySCBondInterfaceCopyAvailableMemberInterfaces(prefs)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -320,7 +417,9 @@ func SCBondInterfaceCopyAvailableMemberInterfaces(prefs SCPreferencesRef) corefo
 var _sCBondInterfaceCopyStatus func(bond SCBondInterfaceRef) SCBondStatusRef
 var _sCBondInterfaceCopyStatusErr error
 
-func trySCBondInterfaceCopyStatus(bond SCBondInterfaceRef) (SCBondStatusRef, error) {
+// TrySCBondInterfaceCopyStatus is like [SCBondInterfaceCopyStatus] but returns an error
+// instead of panicking if SCBondInterfaceCopyStatus is unavailable at run time.
+func TrySCBondInterfaceCopyStatus(bond SCBondInterfaceRef) (SCBondStatusRef, error) {
 	if _sCBondInterfaceCopyStatus == nil {
 		return *new(SCBondStatusRef), symbolCallError("SCBondInterfaceCopyStatus", "10.5", _sCBondInterfaceCopyStatusErr)
 	}
@@ -329,9 +428,12 @@ func trySCBondInterfaceCopyStatus(bond SCBondInterfaceRef) (SCBondStatusRef, err
 
 // SCBondInterfaceCopyStatus returns the status of the specified Ethernet bond interface.
 //
+// It panics if SCBondInterfaceCopyStatus is unavailable at run time;
+// use [TrySCBondInterfaceCopyStatus] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/SystemConfiguration/SCBondInterfaceCopyStatus(_:)
 func SCBondInterfaceCopyStatus(bond SCBondInterfaceRef) SCBondStatusRef {
-	result, callErr := trySCBondInterfaceCopyStatus(bond)
+	result, callErr := TrySCBondInterfaceCopyStatus(bond)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -341,7 +443,9 @@ func SCBondInterfaceCopyStatus(bond SCBondInterfaceRef) SCBondStatusRef {
 var _sCBondInterfaceCreate func(prefs SCPreferencesRef) SCBondInterfaceRef
 var _sCBondInterfaceCreateErr error
 
-func trySCBondInterfaceCreate(prefs SCPreferencesRef) (SCBondInterfaceRef, error) {
+// TrySCBondInterfaceCreate is like [SCBondInterfaceCreate] but returns an error
+// instead of panicking if SCBondInterfaceCreate is unavailable at run time.
+func TrySCBondInterfaceCreate(prefs SCPreferencesRef) (SCBondInterfaceRef, error) {
 	if _sCBondInterfaceCreate == nil {
 		return *new(SCBondInterfaceRef), symbolCallError("SCBondInterfaceCreate", "10.5", _sCBondInterfaceCreateErr)
 	}
@@ -350,9 +454,12 @@ func trySCBondInterfaceCreate(prefs SCPreferencesRef) (SCBondInterfaceRef, error
 
 // SCBondInterfaceCreate creates a new Ethernet bond interface.
 //
+// It panics if SCBondInterfaceCreate is unavailable at run time;
+// use [TrySCBondInterfaceCreate] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/SystemConfiguration/SCBondInterfaceCreate(_:)
 func SCBondInterfaceCreate(prefs SCPreferencesRef) SCBondInterfaceRef {
-	result, callErr := trySCBondInterfaceCreate(prefs)
+	result, callErr := TrySCBondInterfaceCreate(prefs)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -362,7 +469,9 @@ func SCBondInterfaceCreate(prefs SCPreferencesRef) SCBondInterfaceRef {
 var _sCBondInterfaceGetMemberInterfaces func(bond SCBondInterfaceRef) corefoundation.CFArrayRef
 var _sCBondInterfaceGetMemberInterfacesErr error
 
-func trySCBondInterfaceGetMemberInterfaces(bond SCBondInterfaceRef) (corefoundation.CFArrayRef, error) {
+// TrySCBondInterfaceGetMemberInterfaces is like [SCBondInterfaceGetMemberInterfaces] but returns an error
+// instead of panicking if SCBondInterfaceGetMemberInterfaces is unavailable at run time.
+func TrySCBondInterfaceGetMemberInterfaces(bond SCBondInterfaceRef) (corefoundation.CFArrayRef, error) {
 	if _sCBondInterfaceGetMemberInterfaces == nil {
 		return *new(corefoundation.CFArrayRef), symbolCallError("SCBondInterfaceGetMemberInterfaces", "10.5", _sCBondInterfaceGetMemberInterfacesErr)
 	}
@@ -371,9 +480,12 @@ func trySCBondInterfaceGetMemberInterfaces(bond SCBondInterfaceRef) (corefoundat
 
 // SCBondInterfaceGetMemberInterfaces returns the member interfaces for the specified Ethernet bond interface.
 //
+// It panics if SCBondInterfaceGetMemberInterfaces is unavailable at run time;
+// use [TrySCBondInterfaceGetMemberInterfaces] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/SystemConfiguration/SCBondInterfaceGetMemberInterfaces(_:)
 func SCBondInterfaceGetMemberInterfaces(bond SCBondInterfaceRef) corefoundation.CFArrayRef {
-	result, callErr := trySCBondInterfaceGetMemberInterfaces(bond)
+	result, callErr := TrySCBondInterfaceGetMemberInterfaces(bond)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -383,7 +495,9 @@ func SCBondInterfaceGetMemberInterfaces(bond SCBondInterfaceRef) corefoundation.
 var _sCBondInterfaceGetOptions func(bond SCBondInterfaceRef) corefoundation.CFDictionaryRef
 var _sCBondInterfaceGetOptionsErr error
 
-func trySCBondInterfaceGetOptions(bond SCBondInterfaceRef) (corefoundation.CFDictionaryRef, error) {
+// TrySCBondInterfaceGetOptions is like [SCBondInterfaceGetOptions] but returns an error
+// instead of panicking if SCBondInterfaceGetOptions is unavailable at run time.
+func TrySCBondInterfaceGetOptions(bond SCBondInterfaceRef) (corefoundation.CFDictionaryRef, error) {
 	if _sCBondInterfaceGetOptions == nil {
 		return *new(corefoundation.CFDictionaryRef), symbolCallError("SCBondInterfaceGetOptions", "10.5", _sCBondInterfaceGetOptionsErr)
 	}
@@ -392,9 +506,12 @@ func trySCBondInterfaceGetOptions(bond SCBondInterfaceRef) (corefoundation.CFDic
 
 // SCBondInterfaceGetOptions returns the configuration settings associated with the specified Ethernet bond interface.
 //
+// It panics if SCBondInterfaceGetOptions is unavailable at run time;
+// use [TrySCBondInterfaceGetOptions] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/SystemConfiguration/SCBondInterfaceGetOptions(_:)
 func SCBondInterfaceGetOptions(bond SCBondInterfaceRef) corefoundation.CFDictionaryRef {
-	result, callErr := trySCBondInterfaceGetOptions(bond)
+	result, callErr := TrySCBondInterfaceGetOptions(bond)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -404,7 +521,9 @@ func SCBondInterfaceGetOptions(bond SCBondInterfaceRef) corefoundation.CFDiction
 var _sCBondInterfaceRemove func(bond SCBondInterfaceRef) bool
 var _sCBondInterfaceRemoveErr error
 
-func trySCBondInterfaceRemove(bond SCBondInterfaceRef) (bool, error) {
+// TrySCBondInterfaceRemove is like [SCBondInterfaceRemove] but returns an error
+// instead of panicking if SCBondInterfaceRemove is unavailable at run time.
+func TrySCBondInterfaceRemove(bond SCBondInterfaceRef) (bool, error) {
 	if _sCBondInterfaceRemove == nil {
 		return false, symbolCallError("SCBondInterfaceRemove", "10.5", _sCBondInterfaceRemoveErr)
 	}
@@ -413,9 +532,12 @@ func trySCBondInterfaceRemove(bond SCBondInterfaceRef) (bool, error) {
 
 // SCBondInterfaceRemove removes the Ethernet bond interface from the configuration.
 //
+// It panics if SCBondInterfaceRemove is unavailable at run time;
+// use [TrySCBondInterfaceRemove] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/SystemConfiguration/SCBondInterfaceRemove(_:)
 func SCBondInterfaceRemove(bond SCBondInterfaceRef) bool {
-	result, callErr := trySCBondInterfaceRemove(bond)
+	result, callErr := TrySCBondInterfaceRemove(bond)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -425,7 +547,9 @@ func SCBondInterfaceRemove(bond SCBondInterfaceRef) bool {
 var _sCBondInterfaceSetLocalizedDisplayName func(bond SCBondInterfaceRef, newName corefoundation.CFStringRef) bool
 var _sCBondInterfaceSetLocalizedDisplayNameErr error
 
-func trySCBondInterfaceSetLocalizedDisplayName(bond SCBondInterfaceRef, newName corefoundation.CFStringRef) (bool, error) {
+// TrySCBondInterfaceSetLocalizedDisplayName is like [SCBondInterfaceSetLocalizedDisplayName] but returns an error
+// instead of panicking if SCBondInterfaceSetLocalizedDisplayName is unavailable at run time.
+func TrySCBondInterfaceSetLocalizedDisplayName(bond SCBondInterfaceRef, newName corefoundation.CFStringRef) (bool, error) {
 	if _sCBondInterfaceSetLocalizedDisplayName == nil {
 		return false, symbolCallError("SCBondInterfaceSetLocalizedDisplayName", "10.5", _sCBondInterfaceSetLocalizedDisplayNameErr)
 	}
@@ -434,9 +558,12 @@ func trySCBondInterfaceSetLocalizedDisplayName(bond SCBondInterfaceRef, newName 
 
 // SCBondInterfaceSetLocalizedDisplayName sets the localized display name for the specified Ethernet bond interface.
 //
+// It panics if SCBondInterfaceSetLocalizedDisplayName is unavailable at run time;
+// use [TrySCBondInterfaceSetLocalizedDisplayName] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/SystemConfiguration/SCBondInterfaceSetLocalizedDisplayName(_:_:)
 func SCBondInterfaceSetLocalizedDisplayName(bond SCBondInterfaceRef, newName corefoundation.CFStringRef) bool {
-	result, callErr := trySCBondInterfaceSetLocalizedDisplayName(bond, newName)
+	result, callErr := TrySCBondInterfaceSetLocalizedDisplayName(bond, newName)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -446,7 +573,9 @@ func SCBondInterfaceSetLocalizedDisplayName(bond SCBondInterfaceRef, newName cor
 var _sCBondInterfaceSetMemberInterfaces func(bond SCBondInterfaceRef, members corefoundation.CFArrayRef) bool
 var _sCBondInterfaceSetMemberInterfacesErr error
 
-func trySCBondInterfaceSetMemberInterfaces(bond SCBondInterfaceRef, members corefoundation.CFArrayRef) (bool, error) {
+// TrySCBondInterfaceSetMemberInterfaces is like [SCBondInterfaceSetMemberInterfaces] but returns an error
+// instead of panicking if SCBondInterfaceSetMemberInterfaces is unavailable at run time.
+func TrySCBondInterfaceSetMemberInterfaces(bond SCBondInterfaceRef, members corefoundation.CFArrayRef) (bool, error) {
 	if _sCBondInterfaceSetMemberInterfaces == nil {
 		return false, symbolCallError("SCBondInterfaceSetMemberInterfaces", "10.5", _sCBondInterfaceSetMemberInterfacesErr)
 	}
@@ -455,9 +584,12 @@ func trySCBondInterfaceSetMemberInterfaces(bond SCBondInterfaceRef, members core
 
 // SCBondInterfaceSetMemberInterfaces sets the member interfaces for the specified Ethernet bond interface.
 //
+// It panics if SCBondInterfaceSetMemberInterfaces is unavailable at run time;
+// use [TrySCBondInterfaceSetMemberInterfaces] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/SystemConfiguration/SCBondInterfaceSetMemberInterfaces(_:_:)
 func SCBondInterfaceSetMemberInterfaces(bond SCBondInterfaceRef, members corefoundation.CFArrayRef) bool {
-	result, callErr := trySCBondInterfaceSetMemberInterfaces(bond, members)
+	result, callErr := TrySCBondInterfaceSetMemberInterfaces(bond, members)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -467,7 +599,9 @@ func SCBondInterfaceSetMemberInterfaces(bond SCBondInterfaceRef, members corefou
 var _sCBondInterfaceSetOptions func(bond SCBondInterfaceRef, newOptions corefoundation.CFDictionaryRef) bool
 var _sCBondInterfaceSetOptionsErr error
 
-func trySCBondInterfaceSetOptions(bond SCBondInterfaceRef, newOptions corefoundation.CFDictionaryRef) (bool, error) {
+// TrySCBondInterfaceSetOptions is like [SCBondInterfaceSetOptions] but returns an error
+// instead of panicking if SCBondInterfaceSetOptions is unavailable at run time.
+func TrySCBondInterfaceSetOptions(bond SCBondInterfaceRef, newOptions corefoundation.CFDictionaryRef) (bool, error) {
 	if _sCBondInterfaceSetOptions == nil {
 		return false, symbolCallError("SCBondInterfaceSetOptions", "10.5", _sCBondInterfaceSetOptionsErr)
 	}
@@ -476,9 +610,12 @@ func trySCBondInterfaceSetOptions(bond SCBondInterfaceRef, newOptions corefounda
 
 // SCBondInterfaceSetOptions sets the configuration settings for the specified Ethernet bond interface.
 //
+// It panics if SCBondInterfaceSetOptions is unavailable at run time;
+// use [TrySCBondInterfaceSetOptions] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/SystemConfiguration/SCBondInterfaceSetOptions(_:_:)
 func SCBondInterfaceSetOptions(bond SCBondInterfaceRef, newOptions corefoundation.CFDictionaryRef) bool {
-	result, callErr := trySCBondInterfaceSetOptions(bond, newOptions)
+	result, callErr := TrySCBondInterfaceSetOptions(bond, newOptions)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -488,7 +625,9 @@ func SCBondInterfaceSetOptions(bond SCBondInterfaceRef, newOptions corefoundatio
 var _sCBondStatusGetInterfaceStatus func(bondStatus SCBondStatusRef, interface_ SCNetworkInterfaceRef) corefoundation.CFDictionaryRef
 var _sCBondStatusGetInterfaceStatusErr error
 
-func trySCBondStatusGetInterfaceStatus(bondStatus SCBondStatusRef, interface_ SCNetworkInterfaceRef) (corefoundation.CFDictionaryRef, error) {
+// TrySCBondStatusGetInterfaceStatus is like [SCBondStatusGetInterfaceStatus] but returns an error
+// instead of panicking if SCBondStatusGetInterfaceStatus is unavailable at run time.
+func TrySCBondStatusGetInterfaceStatus(bondStatus SCBondStatusRef, interface_ SCNetworkInterfaceRef) (corefoundation.CFDictionaryRef, error) {
 	if _sCBondStatusGetInterfaceStatus == nil {
 		return *new(corefoundation.CFDictionaryRef), symbolCallError("SCBondStatusGetInterfaceStatus", "10.5", _sCBondStatusGetInterfaceStatusErr)
 	}
@@ -497,9 +636,12 @@ func trySCBondStatusGetInterfaceStatus(bondStatus SCBondStatusRef, interface_ SC
 
 // SCBondStatusGetInterfaceStatus returns the status of the specified member interface of an Ethernet bond or the status of the bond as a whole.
 //
+// It panics if SCBondStatusGetInterfaceStatus is unavailable at run time;
+// use [TrySCBondStatusGetInterfaceStatus] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/SystemConfiguration/SCBondStatusGetInterfaceStatus(_:_:)
 func SCBondStatusGetInterfaceStatus(bondStatus SCBondStatusRef, interface_ SCNetworkInterfaceRef) corefoundation.CFDictionaryRef {
-	result, callErr := trySCBondStatusGetInterfaceStatus(bondStatus, interface_)
+	result, callErr := TrySCBondStatusGetInterfaceStatus(bondStatus, interface_)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -509,7 +651,9 @@ func SCBondStatusGetInterfaceStatus(bondStatus SCBondStatusRef, interface_ SCNet
 var _sCBondStatusGetMemberInterfaces func(bondStatus SCBondStatusRef) corefoundation.CFArrayRef
 var _sCBondStatusGetMemberInterfacesErr error
 
-func trySCBondStatusGetMemberInterfaces(bondStatus SCBondStatusRef) (corefoundation.CFArrayRef, error) {
+// TrySCBondStatusGetMemberInterfaces is like [SCBondStatusGetMemberInterfaces] but returns an error
+// instead of panicking if SCBondStatusGetMemberInterfaces is unavailable at run time.
+func TrySCBondStatusGetMemberInterfaces(bondStatus SCBondStatusRef) (corefoundation.CFArrayRef, error) {
 	if _sCBondStatusGetMemberInterfaces == nil {
 		return *new(corefoundation.CFArrayRef), symbolCallError("SCBondStatusGetMemberInterfaces", "10.5", _sCBondStatusGetMemberInterfacesErr)
 	}
@@ -518,9 +662,12 @@ func trySCBondStatusGetMemberInterfaces(bondStatus SCBondStatusRef) (corefoundat
 
 // SCBondStatusGetMemberInterfaces returns the member interfaces that are represented with the Ethernet bond interface.
 //
+// It panics if SCBondStatusGetMemberInterfaces is unavailable at run time;
+// use [TrySCBondStatusGetMemberInterfaces] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/SystemConfiguration/SCBondStatusGetMemberInterfaces(_:)
 func SCBondStatusGetMemberInterfaces(bondStatus SCBondStatusRef) corefoundation.CFArrayRef {
-	result, callErr := trySCBondStatusGetMemberInterfaces(bondStatus)
+	result, callErr := TrySCBondStatusGetMemberInterfaces(bondStatus)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -530,7 +677,9 @@ func SCBondStatusGetMemberInterfaces(bondStatus SCBondStatusRef) corefoundation.
 var _sCBondStatusGetTypeID func() uint
 var _sCBondStatusGetTypeIDErr error
 
-func trySCBondStatusGetTypeID() (uint, error) {
+// TrySCBondStatusGetTypeID is like [SCBondStatusGetTypeID] but returns an error
+// instead of panicking if SCBondStatusGetTypeID is unavailable at run time.
+func TrySCBondStatusGetTypeID() (uint, error) {
 	if _sCBondStatusGetTypeID == nil {
 		return 0, symbolCallError("SCBondStatusGetTypeID", "10.5", _sCBondStatusGetTypeIDErr)
 	}
@@ -539,9 +688,12 @@ func trySCBondStatusGetTypeID() (uint, error) {
 
 // SCBondStatusGetTypeID returns the type identifier of all [SCBondStatusRef] instances.
 //
+// It panics if SCBondStatusGetTypeID is unavailable at run time;
+// use [TrySCBondStatusGetTypeID] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/SystemConfiguration/SCBondStatusGetTypeID()
 func SCBondStatusGetTypeID() uint {
-	result, callErr := trySCBondStatusGetTypeID()
+	result, callErr := TrySCBondStatusGetTypeID()
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -551,7 +703,9 @@ func SCBondStatusGetTypeID() uint {
 var _sCCopyLastError func() corefoundation.CFErrorRef
 var _sCCopyLastErrorErr error
 
-func trySCCopyLastError() (corefoundation.CFErrorRef, error) {
+// TrySCCopyLastError is like [SCCopyLastError] but returns an error
+// instead of panicking if SCCopyLastError is unavailable at run time.
+func TrySCCopyLastError() (corefoundation.CFErrorRef, error) {
 	if _sCCopyLastError == nil {
 		return *new(corefoundation.CFErrorRef), symbolCallError("SCCopyLastError", "10.5", _sCCopyLastErrorErr)
 	}
@@ -560,9 +714,12 @@ func trySCCopyLastError() (corefoundation.CFErrorRef, error) {
 
 // SCCopyLastError returns an error or status code associated with the most recent function call.
 //
+// It panics if SCCopyLastError is unavailable at run time;
+// use [TrySCCopyLastError] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/SystemConfiguration/SCCopyLastError()
 func SCCopyLastError() corefoundation.CFErrorRef {
-	result, callErr := trySCCopyLastError()
+	result, callErr := TrySCCopyLastError()
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -572,7 +729,9 @@ func SCCopyLastError() corefoundation.CFErrorRef {
 var _sCDynamicStoreAddTemporaryValue func(store SCDynamicStoreRef, key corefoundation.CFStringRef, value corefoundation.CFPropertyListRef) bool
 var _sCDynamicStoreAddTemporaryValueErr error
 
-func trySCDynamicStoreAddTemporaryValue(store SCDynamicStoreRef, key corefoundation.CFStringRef, value corefoundation.CFPropertyListRef) (bool, error) {
+// TrySCDynamicStoreAddTemporaryValue is like [SCDynamicStoreAddTemporaryValue] but returns an error
+// instead of panicking if SCDynamicStoreAddTemporaryValue is unavailable at run time.
+func TrySCDynamicStoreAddTemporaryValue(store SCDynamicStoreRef, key corefoundation.CFStringRef, value corefoundation.CFPropertyListRef) (bool, error) {
 	if _sCDynamicStoreAddTemporaryValue == nil {
 		return false, symbolCallError("SCDynamicStoreAddTemporaryValue", "10.1", _sCDynamicStoreAddTemporaryValueErr)
 	}
@@ -581,9 +740,12 @@ func trySCDynamicStoreAddTemporaryValue(store SCDynamicStoreRef, key corefoundat
 
 // SCDynamicStoreAddTemporaryValue temporarily adds the specified key-value pair to the dynamic store, if no such key already exists.
 //
+// It panics if SCDynamicStoreAddTemporaryValue is unavailable at run time;
+// use [TrySCDynamicStoreAddTemporaryValue] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/SystemConfiguration/SCDynamicStoreAddTemporaryValue(_:_:_:)
 func SCDynamicStoreAddTemporaryValue(store SCDynamicStoreRef, key corefoundation.CFStringRef, value corefoundation.CFPropertyListRef) bool {
-	result, callErr := trySCDynamicStoreAddTemporaryValue(store, key, value)
+	result, callErr := TrySCDynamicStoreAddTemporaryValue(store, key, value)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -593,7 +755,9 @@ func SCDynamicStoreAddTemporaryValue(store SCDynamicStoreRef, key corefoundation
 var _sCDynamicStoreAddValue func(store SCDynamicStoreRef, key corefoundation.CFStringRef, value corefoundation.CFPropertyListRef) bool
 var _sCDynamicStoreAddValueErr error
 
-func trySCDynamicStoreAddValue(store SCDynamicStoreRef, key corefoundation.CFStringRef, value corefoundation.CFPropertyListRef) (bool, error) {
+// TrySCDynamicStoreAddValue is like [SCDynamicStoreAddValue] but returns an error
+// instead of panicking if SCDynamicStoreAddValue is unavailable at run time.
+func TrySCDynamicStoreAddValue(store SCDynamicStoreRef, key corefoundation.CFStringRef, value corefoundation.CFPropertyListRef) (bool, error) {
 	if _sCDynamicStoreAddValue == nil {
 		return false, symbolCallError("SCDynamicStoreAddValue", "10.1", _sCDynamicStoreAddValueErr)
 	}
@@ -602,9 +766,12 @@ func trySCDynamicStoreAddValue(store SCDynamicStoreRef, key corefoundation.CFStr
 
 // SCDynamicStoreAddValue adds the specified key-value pair to the dynamic store, if no such key already exists.
 //
+// It panics if SCDynamicStoreAddValue is unavailable at run time;
+// use [TrySCDynamicStoreAddValue] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/SystemConfiguration/SCDynamicStoreAddValue(_:_:_:)
 func SCDynamicStoreAddValue(store SCDynamicStoreRef, key corefoundation.CFStringRef, value corefoundation.CFPropertyListRef) bool {
-	result, callErr := trySCDynamicStoreAddValue(store, key, value)
+	result, callErr := TrySCDynamicStoreAddValue(store, key, value)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -614,7 +781,9 @@ func SCDynamicStoreAddValue(store SCDynamicStoreRef, key corefoundation.CFString
 var _sCDynamicStoreCopyComputerName func(store SCDynamicStoreRef, nameEncoding *uint32) corefoundation.CFStringRef
 var _sCDynamicStoreCopyComputerNameErr error
 
-func trySCDynamicStoreCopyComputerName(store SCDynamicStoreRef, nameEncoding *uint32) (corefoundation.CFStringRef, error) {
+// TrySCDynamicStoreCopyComputerName is like [SCDynamicStoreCopyComputerName] but returns an error
+// instead of panicking if SCDynamicStoreCopyComputerName is unavailable at run time.
+func TrySCDynamicStoreCopyComputerName(store SCDynamicStoreRef, nameEncoding *uint32) (corefoundation.CFStringRef, error) {
 	if _sCDynamicStoreCopyComputerName == nil {
 		return *new(corefoundation.CFStringRef), symbolCallError("SCDynamicStoreCopyComputerName", "10.1", _sCDynamicStoreCopyComputerNameErr)
 	}
@@ -623,9 +792,12 @@ func trySCDynamicStoreCopyComputerName(store SCDynamicStoreRef, nameEncoding *ui
 
 // SCDynamicStoreCopyComputerName returns the current computer name.
 //
+// It panics if SCDynamicStoreCopyComputerName is unavailable at run time;
+// use [TrySCDynamicStoreCopyComputerName] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/SystemConfiguration/SCDynamicStoreCopyComputerName(_:_:)
 func SCDynamicStoreCopyComputerName(store SCDynamicStoreRef, nameEncoding *uint32) corefoundation.CFStringRef {
-	result, callErr := trySCDynamicStoreCopyComputerName(store, nameEncoding)
+	result, callErr := TrySCDynamicStoreCopyComputerName(store, nameEncoding)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -635,7 +807,9 @@ func SCDynamicStoreCopyComputerName(store SCDynamicStoreRef, nameEncoding *uint3
 var _sCDynamicStoreCopyConsoleUser func(store SCDynamicStoreRef, uid *uint32, gid *uint32) corefoundation.CFStringRef
 var _sCDynamicStoreCopyConsoleUserErr error
 
-func trySCDynamicStoreCopyConsoleUser(store SCDynamicStoreRef, uid *uint32, gid *uint32) (corefoundation.CFStringRef, error) {
+// TrySCDynamicStoreCopyConsoleUser is like [SCDynamicStoreCopyConsoleUser] but returns an error
+// instead of panicking if SCDynamicStoreCopyConsoleUser is unavailable at run time.
+func TrySCDynamicStoreCopyConsoleUser(store SCDynamicStoreRef, uid *uint32, gid *uint32) (corefoundation.CFStringRef, error) {
 	if _sCDynamicStoreCopyConsoleUser == nil {
 		return *new(corefoundation.CFStringRef), symbolCallError("SCDynamicStoreCopyConsoleUser", "10.1", _sCDynamicStoreCopyConsoleUserErr)
 	}
@@ -644,9 +818,12 @@ func trySCDynamicStoreCopyConsoleUser(store SCDynamicStoreRef, uid *uint32, gid 
 
 // SCDynamicStoreCopyConsoleUser returns information about the user currently logged into the system.
 //
+// It panics if SCDynamicStoreCopyConsoleUser is unavailable at run time;
+// use [TrySCDynamicStoreCopyConsoleUser] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/SystemConfiguration/SCDynamicStoreCopyConsoleUser(_:_:_:)
 func SCDynamicStoreCopyConsoleUser(store SCDynamicStoreRef, uid *uint32, gid *uint32) corefoundation.CFStringRef {
-	result, callErr := trySCDynamicStoreCopyConsoleUser(store, uid, gid)
+	result, callErr := TrySCDynamicStoreCopyConsoleUser(store, uid, gid)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -656,7 +833,9 @@ func SCDynamicStoreCopyConsoleUser(store SCDynamicStoreRef, uid *uint32, gid *ui
 var _sCDynamicStoreCopyDHCPInfo func(store SCDynamicStoreRef, serviceID corefoundation.CFStringRef) corefoundation.CFDictionaryRef
 var _sCDynamicStoreCopyDHCPInfoErr error
 
-func trySCDynamicStoreCopyDHCPInfo(store SCDynamicStoreRef, serviceID corefoundation.CFStringRef) (corefoundation.CFDictionaryRef, error) {
+// TrySCDynamicStoreCopyDHCPInfo is like [SCDynamicStoreCopyDHCPInfo] but returns an error
+// instead of panicking if SCDynamicStoreCopyDHCPInfo is unavailable at run time.
+func TrySCDynamicStoreCopyDHCPInfo(store SCDynamicStoreRef, serviceID corefoundation.CFStringRef) (corefoundation.CFDictionaryRef, error) {
 	if _sCDynamicStoreCopyDHCPInfo == nil {
 		return *new(corefoundation.CFDictionaryRef), symbolCallError("SCDynamicStoreCopyDHCPInfo", "10.1", _sCDynamicStoreCopyDHCPInfoErr)
 	}
@@ -665,9 +844,12 @@ func trySCDynamicStoreCopyDHCPInfo(store SCDynamicStoreRef, serviceID corefounda
 
 // SCDynamicStoreCopyDHCPInfo returns the DHCP information for the specified service.
 //
+// It panics if SCDynamicStoreCopyDHCPInfo is unavailable at run time;
+// use [TrySCDynamicStoreCopyDHCPInfo] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/SystemConfiguration/SCDynamicStoreCopyDHCPInfo
 func SCDynamicStoreCopyDHCPInfo(store SCDynamicStoreRef, serviceID corefoundation.CFStringRef) corefoundation.CFDictionaryRef {
-	result, callErr := trySCDynamicStoreCopyDHCPInfo(store, serviceID)
+	result, callErr := TrySCDynamicStoreCopyDHCPInfo(store, serviceID)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -677,7 +859,9 @@ func SCDynamicStoreCopyDHCPInfo(store SCDynamicStoreRef, serviceID corefoundatio
 var _sCDynamicStoreCopyKeyList func(store SCDynamicStoreRef, pattern corefoundation.CFStringRef) corefoundation.CFArrayRef
 var _sCDynamicStoreCopyKeyListErr error
 
-func trySCDynamicStoreCopyKeyList(store SCDynamicStoreRef, pattern corefoundation.CFStringRef) (corefoundation.CFArrayRef, error) {
+// TrySCDynamicStoreCopyKeyList is like [SCDynamicStoreCopyKeyList] but returns an error
+// instead of panicking if SCDynamicStoreCopyKeyList is unavailable at run time.
+func TrySCDynamicStoreCopyKeyList(store SCDynamicStoreRef, pattern corefoundation.CFStringRef) (corefoundation.CFArrayRef, error) {
 	if _sCDynamicStoreCopyKeyList == nil {
 		return *new(corefoundation.CFArrayRef), symbolCallError("SCDynamicStoreCopyKeyList", "10.1", _sCDynamicStoreCopyKeyListErr)
 	}
@@ -686,9 +870,12 @@ func trySCDynamicStoreCopyKeyList(store SCDynamicStoreRef, pattern corefoundatio
 
 // SCDynamicStoreCopyKeyList returns the keys that represent the current dynamic store entries that match the specified pattern.
 //
+// It panics if SCDynamicStoreCopyKeyList is unavailable at run time;
+// use [TrySCDynamicStoreCopyKeyList] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/SystemConfiguration/SCDynamicStoreCopyKeyList(_:_:)
 func SCDynamicStoreCopyKeyList(store SCDynamicStoreRef, pattern corefoundation.CFStringRef) corefoundation.CFArrayRef {
-	result, callErr := trySCDynamicStoreCopyKeyList(store, pattern)
+	result, callErr := TrySCDynamicStoreCopyKeyList(store, pattern)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -698,7 +885,9 @@ func SCDynamicStoreCopyKeyList(store SCDynamicStoreRef, pattern corefoundation.C
 var _sCDynamicStoreCopyLocalHostName func(store SCDynamicStoreRef) corefoundation.CFStringRef
 var _sCDynamicStoreCopyLocalHostNameErr error
 
-func trySCDynamicStoreCopyLocalHostName(store SCDynamicStoreRef) (corefoundation.CFStringRef, error) {
+// TrySCDynamicStoreCopyLocalHostName is like [SCDynamicStoreCopyLocalHostName] but returns an error
+// instead of panicking if SCDynamicStoreCopyLocalHostName is unavailable at run time.
+func TrySCDynamicStoreCopyLocalHostName(store SCDynamicStoreRef) (corefoundation.CFStringRef, error) {
 	if _sCDynamicStoreCopyLocalHostName == nil {
 		return *new(corefoundation.CFStringRef), symbolCallError("SCDynamicStoreCopyLocalHostName", "10.1", _sCDynamicStoreCopyLocalHostNameErr)
 	}
@@ -707,9 +896,12 @@ func trySCDynamicStoreCopyLocalHostName(store SCDynamicStoreRef) (corefoundation
 
 // SCDynamicStoreCopyLocalHostName returns the current local host name.
 //
+// It panics if SCDynamicStoreCopyLocalHostName is unavailable at run time;
+// use [TrySCDynamicStoreCopyLocalHostName] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/SystemConfiguration/SCDynamicStoreCopyLocalHostName(_:)
 func SCDynamicStoreCopyLocalHostName(store SCDynamicStoreRef) corefoundation.CFStringRef {
-	result, callErr := trySCDynamicStoreCopyLocalHostName(store)
+	result, callErr := TrySCDynamicStoreCopyLocalHostName(store)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -719,7 +911,9 @@ func SCDynamicStoreCopyLocalHostName(store SCDynamicStoreRef) corefoundation.CFS
 var _sCDynamicStoreCopyLocation func(store SCDynamicStoreRef) corefoundation.CFStringRef
 var _sCDynamicStoreCopyLocationErr error
 
-func trySCDynamicStoreCopyLocation(store SCDynamicStoreRef) (corefoundation.CFStringRef, error) {
+// TrySCDynamicStoreCopyLocation is like [SCDynamicStoreCopyLocation] but returns an error
+// instead of panicking if SCDynamicStoreCopyLocation is unavailable at run time.
+func TrySCDynamicStoreCopyLocation(store SCDynamicStoreRef) (corefoundation.CFStringRef, error) {
 	if _sCDynamicStoreCopyLocation == nil {
 		return *new(corefoundation.CFStringRef), symbolCallError("SCDynamicStoreCopyLocation", "10.1", _sCDynamicStoreCopyLocationErr)
 	}
@@ -728,9 +922,12 @@ func trySCDynamicStoreCopyLocation(store SCDynamicStoreRef) (corefoundation.CFSt
 
 // SCDynamicStoreCopyLocation returns the current location identifier.
 //
+// It panics if SCDynamicStoreCopyLocation is unavailable at run time;
+// use [TrySCDynamicStoreCopyLocation] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/SystemConfiguration/SCDynamicStoreCopyLocation(_:)
 func SCDynamicStoreCopyLocation(store SCDynamicStoreRef) corefoundation.CFStringRef {
-	result, callErr := trySCDynamicStoreCopyLocation(store)
+	result, callErr := TrySCDynamicStoreCopyLocation(store)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -740,7 +937,9 @@ func SCDynamicStoreCopyLocation(store SCDynamicStoreRef) corefoundation.CFString
 var _sCDynamicStoreCopyMultiple func(store SCDynamicStoreRef, keys corefoundation.CFArrayRef, patterns corefoundation.CFArrayRef) corefoundation.CFDictionaryRef
 var _sCDynamicStoreCopyMultipleErr error
 
-func trySCDynamicStoreCopyMultiple(store SCDynamicStoreRef, keys corefoundation.CFArrayRef, patterns corefoundation.CFArrayRef) (corefoundation.CFDictionaryRef, error) {
+// TrySCDynamicStoreCopyMultiple is like [SCDynamicStoreCopyMultiple] but returns an error
+// instead of panicking if SCDynamicStoreCopyMultiple is unavailable at run time.
+func TrySCDynamicStoreCopyMultiple(store SCDynamicStoreRef, keys corefoundation.CFArrayRef, patterns corefoundation.CFArrayRef) (corefoundation.CFDictionaryRef, error) {
 	if _sCDynamicStoreCopyMultiple == nil {
 		return *new(corefoundation.CFDictionaryRef), symbolCallError("SCDynamicStoreCopyMultiple", "10.1", _sCDynamicStoreCopyMultipleErr)
 	}
@@ -749,9 +948,12 @@ func trySCDynamicStoreCopyMultiple(store SCDynamicStoreRef, keys corefoundation.
 
 // SCDynamicStoreCopyMultiple returns the key-value pairs that match the specified keys and key patterns.
 //
+// It panics if SCDynamicStoreCopyMultiple is unavailable at run time;
+// use [TrySCDynamicStoreCopyMultiple] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/SystemConfiguration/SCDynamicStoreCopyMultiple(_:_:_:)
 func SCDynamicStoreCopyMultiple(store SCDynamicStoreRef, keys corefoundation.CFArrayRef, patterns corefoundation.CFArrayRef) corefoundation.CFDictionaryRef {
-	result, callErr := trySCDynamicStoreCopyMultiple(store, keys, patterns)
+	result, callErr := TrySCDynamicStoreCopyMultiple(store, keys, patterns)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -761,7 +963,9 @@ func SCDynamicStoreCopyMultiple(store SCDynamicStoreRef, keys corefoundation.CFA
 var _sCDynamicStoreCopyNotifiedKeys func(store SCDynamicStoreRef) corefoundation.CFArrayRef
 var _sCDynamicStoreCopyNotifiedKeysErr error
 
-func trySCDynamicStoreCopyNotifiedKeys(store SCDynamicStoreRef) (corefoundation.CFArrayRef, error) {
+// TrySCDynamicStoreCopyNotifiedKeys is like [SCDynamicStoreCopyNotifiedKeys] but returns an error
+// instead of panicking if SCDynamicStoreCopyNotifiedKeys is unavailable at run time.
+func TrySCDynamicStoreCopyNotifiedKeys(store SCDynamicStoreRef) (corefoundation.CFArrayRef, error) {
 	if _sCDynamicStoreCopyNotifiedKeys == nil {
 		return *new(corefoundation.CFArrayRef), symbolCallError("SCDynamicStoreCopyNotifiedKeys", "10.1", _sCDynamicStoreCopyNotifiedKeysErr)
 	}
@@ -770,9 +974,12 @@ func trySCDynamicStoreCopyNotifiedKeys(store SCDynamicStoreRef) (corefoundation.
 
 // SCDynamicStoreCopyNotifiedKeys returns the keys that have changed since the last call to this function.
 //
+// It panics if SCDynamicStoreCopyNotifiedKeys is unavailable at run time;
+// use [TrySCDynamicStoreCopyNotifiedKeys] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/SystemConfiguration/SCDynamicStoreCopyNotifiedKeys(_:)
 func SCDynamicStoreCopyNotifiedKeys(store SCDynamicStoreRef) corefoundation.CFArrayRef {
-	result, callErr := trySCDynamicStoreCopyNotifiedKeys(store)
+	result, callErr := TrySCDynamicStoreCopyNotifiedKeys(store)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -782,7 +989,9 @@ func SCDynamicStoreCopyNotifiedKeys(store SCDynamicStoreRef) corefoundation.CFAr
 var _sCDynamicStoreCopyProxies func(store SCDynamicStoreRef) corefoundation.CFDictionaryRef
 var _sCDynamicStoreCopyProxiesErr error
 
-func trySCDynamicStoreCopyProxies(store SCDynamicStoreRef) (corefoundation.CFDictionaryRef, error) {
+// TrySCDynamicStoreCopyProxies is like [SCDynamicStoreCopyProxies] but returns an error
+// instead of panicking if SCDynamicStoreCopyProxies is unavailable at run time.
+func TrySCDynamicStoreCopyProxies(store SCDynamicStoreRef) (corefoundation.CFDictionaryRef, error) {
 	if _sCDynamicStoreCopyProxies == nil {
 		return *new(corefoundation.CFDictionaryRef), symbolCallError("SCDynamicStoreCopyProxies", "10.1", _sCDynamicStoreCopyProxiesErr)
 	}
@@ -791,9 +1000,12 @@ func trySCDynamicStoreCopyProxies(store SCDynamicStoreRef) (corefoundation.CFDic
 
 // SCDynamicStoreCopyProxies returns the key-value pairs that represent the current internet proxy settings.
 //
+// It panics if SCDynamicStoreCopyProxies is unavailable at run time;
+// use [TrySCDynamicStoreCopyProxies] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/SystemConfiguration/SCDynamicStoreCopyProxies(_:)
 func SCDynamicStoreCopyProxies(store SCDynamicStoreRef) corefoundation.CFDictionaryRef {
-	result, callErr := trySCDynamicStoreCopyProxies(store)
+	result, callErr := TrySCDynamicStoreCopyProxies(store)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -803,7 +1015,9 @@ func SCDynamicStoreCopyProxies(store SCDynamicStoreRef) corefoundation.CFDiction
 var _sCDynamicStoreCopyValue func(store SCDynamicStoreRef, key corefoundation.CFStringRef) corefoundation.CFPropertyListRef
 var _sCDynamicStoreCopyValueErr error
 
-func trySCDynamicStoreCopyValue(store SCDynamicStoreRef, key corefoundation.CFStringRef) (corefoundation.CFPropertyListRef, error) {
+// TrySCDynamicStoreCopyValue is like [SCDynamicStoreCopyValue] but returns an error
+// instead of panicking if SCDynamicStoreCopyValue is unavailable at run time.
+func TrySCDynamicStoreCopyValue(store SCDynamicStoreRef, key corefoundation.CFStringRef) (corefoundation.CFPropertyListRef, error) {
 	if _sCDynamicStoreCopyValue == nil {
 		return *new(corefoundation.CFPropertyListRef), symbolCallError("SCDynamicStoreCopyValue", "10.1", _sCDynamicStoreCopyValueErr)
 	}
@@ -812,9 +1026,12 @@ func trySCDynamicStoreCopyValue(store SCDynamicStoreRef, key corefoundation.CFSt
 
 // SCDynamicStoreCopyValue returns the value associated with the specified key.
 //
+// It panics if SCDynamicStoreCopyValue is unavailable at run time;
+// use [TrySCDynamicStoreCopyValue] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/SystemConfiguration/SCDynamicStoreCopyValue(_:_:)
 func SCDynamicStoreCopyValue(store SCDynamicStoreRef, key corefoundation.CFStringRef) corefoundation.CFPropertyListRef {
-	result, callErr := trySCDynamicStoreCopyValue(store, key)
+	result, callErr := TrySCDynamicStoreCopyValue(store, key)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -824,7 +1041,9 @@ func SCDynamicStoreCopyValue(store SCDynamicStoreRef, key corefoundation.CFStrin
 var _sCDynamicStoreCreate func(allocator corefoundation.CFAllocatorRef, name corefoundation.CFStringRef, callout SCDynamicStoreCallBack, context *SCDynamicStoreContext) SCDynamicStoreRef
 var _sCDynamicStoreCreateErr error
 
-func trySCDynamicStoreCreate(allocator corefoundation.CFAllocatorRef, name corefoundation.CFStringRef, callout SCDynamicStoreCallBack, context *SCDynamicStoreContext) (SCDynamicStoreRef, error) {
+// TrySCDynamicStoreCreate is like [SCDynamicStoreCreate] but returns an error
+// instead of panicking if SCDynamicStoreCreate is unavailable at run time.
+func TrySCDynamicStoreCreate(allocator corefoundation.CFAllocatorRef, name corefoundation.CFStringRef, callout SCDynamicStoreCallBack, context *SCDynamicStoreContext) (SCDynamicStoreRef, error) {
 	if _sCDynamicStoreCreate == nil {
 		return *new(SCDynamicStoreRef), symbolCallError("SCDynamicStoreCreate", "10.1", _sCDynamicStoreCreateErr)
 	}
@@ -833,9 +1052,12 @@ func trySCDynamicStoreCreate(allocator corefoundation.CFAllocatorRef, name coref
 
 // SCDynamicStoreCreate creates a new session used to interact with the dynamic store maintained by the System Configuration server.
 //
+// It panics if SCDynamicStoreCreate is unavailable at run time;
+// use [TrySCDynamicStoreCreate] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/SystemConfiguration/SCDynamicStoreCreate(_:_:_:_:)
 func SCDynamicStoreCreate(allocator corefoundation.CFAllocatorRef, name corefoundation.CFStringRef, callout SCDynamicStoreCallBack, context *SCDynamicStoreContext) SCDynamicStoreRef {
-	result, callErr := trySCDynamicStoreCreate(allocator, name, callout, context)
+	result, callErr := TrySCDynamicStoreCreate(allocator, name, callout, context)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -845,7 +1067,9 @@ func SCDynamicStoreCreate(allocator corefoundation.CFAllocatorRef, name corefoun
 var _sCDynamicStoreCreateRunLoopSource func(allocator corefoundation.CFAllocatorRef, store SCDynamicStoreRef, order int) corefoundation.CFRunLoopSourceRef
 var _sCDynamicStoreCreateRunLoopSourceErr error
 
-func trySCDynamicStoreCreateRunLoopSource(allocator corefoundation.CFAllocatorRef, store SCDynamicStoreRef, order int) (corefoundation.CFRunLoopSourceRef, error) {
+// TrySCDynamicStoreCreateRunLoopSource is like [SCDynamicStoreCreateRunLoopSource] but returns an error
+// instead of panicking if SCDynamicStoreCreateRunLoopSource is unavailable at run time.
+func TrySCDynamicStoreCreateRunLoopSource(allocator corefoundation.CFAllocatorRef, store SCDynamicStoreRef, order int) (corefoundation.CFRunLoopSourceRef, error) {
 	if _sCDynamicStoreCreateRunLoopSource == nil {
 		return *new(corefoundation.CFRunLoopSourceRef), symbolCallError("SCDynamicStoreCreateRunLoopSource", "10.1", _sCDynamicStoreCreateRunLoopSourceErr)
 	}
@@ -854,9 +1078,12 @@ func trySCDynamicStoreCreateRunLoopSource(allocator corefoundation.CFAllocatorRe
 
 // SCDynamicStoreCreateRunLoopSource creates a run loop source object that can be added to the application’s run loop.
 //
+// It panics if SCDynamicStoreCreateRunLoopSource is unavailable at run time;
+// use [TrySCDynamicStoreCreateRunLoopSource] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/SystemConfiguration/SCDynamicStoreCreateRunLoopSource(_:_:_:)
 func SCDynamicStoreCreateRunLoopSource(allocator corefoundation.CFAllocatorRef, store SCDynamicStoreRef, order int) corefoundation.CFRunLoopSourceRef {
-	result, callErr := trySCDynamicStoreCreateRunLoopSource(allocator, store, order)
+	result, callErr := TrySCDynamicStoreCreateRunLoopSource(allocator, store, order)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -866,7 +1093,9 @@ func SCDynamicStoreCreateRunLoopSource(allocator corefoundation.CFAllocatorRef, 
 var _sCDynamicStoreCreateWithOptions func(allocator corefoundation.CFAllocatorRef, name corefoundation.CFStringRef, storeOptions corefoundation.CFDictionaryRef, callout SCDynamicStoreCallBack, context *SCDynamicStoreContext) SCDynamicStoreRef
 var _sCDynamicStoreCreateWithOptionsErr error
 
-func trySCDynamicStoreCreateWithOptions(allocator corefoundation.CFAllocatorRef, name corefoundation.CFStringRef, storeOptions corefoundation.CFDictionaryRef, callout SCDynamicStoreCallBack, context *SCDynamicStoreContext) (SCDynamicStoreRef, error) {
+// TrySCDynamicStoreCreateWithOptions is like [SCDynamicStoreCreateWithOptions] but returns an error
+// instead of panicking if SCDynamicStoreCreateWithOptions is unavailable at run time.
+func TrySCDynamicStoreCreateWithOptions(allocator corefoundation.CFAllocatorRef, name corefoundation.CFStringRef, storeOptions corefoundation.CFDictionaryRef, callout SCDynamicStoreCallBack, context *SCDynamicStoreContext) (SCDynamicStoreRef, error) {
 	if _sCDynamicStoreCreateWithOptions == nil {
 		return *new(SCDynamicStoreRef), symbolCallError("SCDynamicStoreCreateWithOptions", "10.4", _sCDynamicStoreCreateWithOptionsErr)
 	}
@@ -875,9 +1104,12 @@ func trySCDynamicStoreCreateWithOptions(allocator corefoundation.CFAllocatorRef,
 
 // SCDynamicStoreCreateWithOptions creates a new session used to interact with the dynamic store maintained by the System Configuration server.
 //
+// It panics if SCDynamicStoreCreateWithOptions is unavailable at run time;
+// use [TrySCDynamicStoreCreateWithOptions] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/SystemConfiguration/SCDynamicStoreCreateWithOptions(_:_:_:_:_:)
 func SCDynamicStoreCreateWithOptions(allocator corefoundation.CFAllocatorRef, name corefoundation.CFStringRef, storeOptions corefoundation.CFDictionaryRef, callout SCDynamicStoreCallBack, context *SCDynamicStoreContext) SCDynamicStoreRef {
-	result, callErr := trySCDynamicStoreCreateWithOptions(allocator, name, storeOptions, callout, context)
+	result, callErr := TrySCDynamicStoreCreateWithOptions(allocator, name, storeOptions, callout, context)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -887,7 +1119,9 @@ func SCDynamicStoreCreateWithOptions(allocator corefoundation.CFAllocatorRef, na
 var _sCDynamicStoreGetTypeID func() uint
 var _sCDynamicStoreGetTypeIDErr error
 
-func trySCDynamicStoreGetTypeID() (uint, error) {
+// TrySCDynamicStoreGetTypeID is like [SCDynamicStoreGetTypeID] but returns an error
+// instead of panicking if SCDynamicStoreGetTypeID is unavailable at run time.
+func TrySCDynamicStoreGetTypeID() (uint, error) {
 	if _sCDynamicStoreGetTypeID == nil {
 		return 0, symbolCallError("SCDynamicStoreGetTypeID", "10.1", _sCDynamicStoreGetTypeIDErr)
 	}
@@ -896,9 +1130,12 @@ func trySCDynamicStoreGetTypeID() (uint, error) {
 
 // SCDynamicStoreGetTypeID returns the type identifier of all [SCDynamicStore] instances.
 //
+// It panics if SCDynamicStoreGetTypeID is unavailable at run time;
+// use [TrySCDynamicStoreGetTypeID] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/SystemConfiguration/SCDynamicStoreGetTypeID()
 func SCDynamicStoreGetTypeID() uint {
-	result, callErr := trySCDynamicStoreGetTypeID()
+	result, callErr := TrySCDynamicStoreGetTypeID()
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -908,7 +1145,9 @@ func SCDynamicStoreGetTypeID() uint {
 var _sCDynamicStoreKeyCreate func(allocator corefoundation.CFAllocatorRef, fmt corefoundation.CFStringRef) corefoundation.CFStringRef
 var _sCDynamicStoreKeyCreateErr error
 
-func trySCDynamicStoreKeyCreate(allocator corefoundation.CFAllocatorRef, fmt corefoundation.CFStringRef) (corefoundation.CFStringRef, error) {
+// TrySCDynamicStoreKeyCreate is like [SCDynamicStoreKeyCreate] but returns an error
+// instead of panicking if SCDynamicStoreKeyCreate is unavailable at run time.
+func TrySCDynamicStoreKeyCreate(allocator corefoundation.CFAllocatorRef, fmt corefoundation.CFStringRef) (corefoundation.CFStringRef, error) {
 	if _sCDynamicStoreKeyCreate == nil {
 		return *new(corefoundation.CFStringRef), symbolCallError("SCDynamicStoreKeyCreate", "10.1", _sCDynamicStoreKeyCreateErr)
 	}
@@ -917,9 +1156,12 @@ func trySCDynamicStoreKeyCreate(allocator corefoundation.CFAllocatorRef, fmt cor
 
 // SCDynamicStoreKeyCreate creates a dynamic store key using the specified format.
 //
+// It panics if SCDynamicStoreKeyCreate is unavailable at run time;
+// use [TrySCDynamicStoreKeyCreate] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/SystemConfiguration/SCDynamicStoreKeyCreate
 func SCDynamicStoreKeyCreate(allocator corefoundation.CFAllocatorRef, fmt corefoundation.CFStringRef) corefoundation.CFStringRef {
-	result, callErr := trySCDynamicStoreKeyCreate(allocator, fmt)
+	result, callErr := TrySCDynamicStoreKeyCreate(allocator, fmt)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -929,7 +1171,9 @@ func SCDynamicStoreKeyCreate(allocator corefoundation.CFAllocatorRef, fmt corefo
 var _sCDynamicStoreKeyCreateComputerName func(allocator corefoundation.CFAllocatorRef) corefoundation.CFStringRef
 var _sCDynamicStoreKeyCreateComputerNameErr error
 
-func trySCDynamicStoreKeyCreateComputerName(allocator corefoundation.CFAllocatorRef) (corefoundation.CFStringRef, error) {
+// TrySCDynamicStoreKeyCreateComputerName is like [SCDynamicStoreKeyCreateComputerName] but returns an error
+// instead of panicking if SCDynamicStoreKeyCreateComputerName is unavailable at run time.
+func TrySCDynamicStoreKeyCreateComputerName(allocator corefoundation.CFAllocatorRef) (corefoundation.CFStringRef, error) {
 	if _sCDynamicStoreKeyCreateComputerName == nil {
 		return *new(corefoundation.CFStringRef), symbolCallError("SCDynamicStoreKeyCreateComputerName", "10.1", _sCDynamicStoreKeyCreateComputerNameErr)
 	}
@@ -938,9 +1182,12 @@ func trySCDynamicStoreKeyCreateComputerName(allocator corefoundation.CFAllocator
 
 // SCDynamicStoreKeyCreateComputerName creates a key that can be used to receive notifications when the current computer name changes.
 //
+// It panics if SCDynamicStoreKeyCreateComputerName is unavailable at run time;
+// use [TrySCDynamicStoreKeyCreateComputerName] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/SystemConfiguration/SCDynamicStoreKeyCreateComputerName(_:)
 func SCDynamicStoreKeyCreateComputerName(allocator corefoundation.CFAllocatorRef) corefoundation.CFStringRef {
-	result, callErr := trySCDynamicStoreKeyCreateComputerName(allocator)
+	result, callErr := TrySCDynamicStoreKeyCreateComputerName(allocator)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -950,7 +1197,9 @@ func SCDynamicStoreKeyCreateComputerName(allocator corefoundation.CFAllocatorRef
 var _sCDynamicStoreKeyCreateConsoleUser func(allocator corefoundation.CFAllocatorRef) corefoundation.CFStringRef
 var _sCDynamicStoreKeyCreateConsoleUserErr error
 
-func trySCDynamicStoreKeyCreateConsoleUser(allocator corefoundation.CFAllocatorRef) (corefoundation.CFStringRef, error) {
+// TrySCDynamicStoreKeyCreateConsoleUser is like [SCDynamicStoreKeyCreateConsoleUser] but returns an error
+// instead of panicking if SCDynamicStoreKeyCreateConsoleUser is unavailable at run time.
+func TrySCDynamicStoreKeyCreateConsoleUser(allocator corefoundation.CFAllocatorRef) (corefoundation.CFStringRef, error) {
 	if _sCDynamicStoreKeyCreateConsoleUser == nil {
 		return *new(corefoundation.CFStringRef), symbolCallError("SCDynamicStoreKeyCreateConsoleUser", "10.1", _sCDynamicStoreKeyCreateConsoleUserErr)
 	}
@@ -959,9 +1208,12 @@ func trySCDynamicStoreKeyCreateConsoleUser(allocator corefoundation.CFAllocatorR
 
 // SCDynamicStoreKeyCreateConsoleUser creates a key that can be used to receive notifications when the current console user changes.
 //
+// It panics if SCDynamicStoreKeyCreateConsoleUser is unavailable at run time;
+// use [TrySCDynamicStoreKeyCreateConsoleUser] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/SystemConfiguration/SCDynamicStoreKeyCreateConsoleUser(_:)
 func SCDynamicStoreKeyCreateConsoleUser(allocator corefoundation.CFAllocatorRef) corefoundation.CFStringRef {
-	result, callErr := trySCDynamicStoreKeyCreateConsoleUser(allocator)
+	result, callErr := TrySCDynamicStoreKeyCreateConsoleUser(allocator)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -971,7 +1223,9 @@ func SCDynamicStoreKeyCreateConsoleUser(allocator corefoundation.CFAllocatorRef)
 var _sCDynamicStoreKeyCreateHostNames func(allocator corefoundation.CFAllocatorRef) corefoundation.CFStringRef
 var _sCDynamicStoreKeyCreateHostNamesErr error
 
-func trySCDynamicStoreKeyCreateHostNames(allocator corefoundation.CFAllocatorRef) (corefoundation.CFStringRef, error) {
+// TrySCDynamicStoreKeyCreateHostNames is like [SCDynamicStoreKeyCreateHostNames] but returns an error
+// instead of panicking if SCDynamicStoreKeyCreateHostNames is unavailable at run time.
+func TrySCDynamicStoreKeyCreateHostNames(allocator corefoundation.CFAllocatorRef) (corefoundation.CFStringRef, error) {
 	if _sCDynamicStoreKeyCreateHostNames == nil {
 		return *new(corefoundation.CFStringRef), symbolCallError("SCDynamicStoreKeyCreateHostNames", "10.2", _sCDynamicStoreKeyCreateHostNamesErr)
 	}
@@ -980,9 +1234,12 @@ func trySCDynamicStoreKeyCreateHostNames(allocator corefoundation.CFAllocatorRef
 
 // SCDynamicStoreKeyCreateHostNames creates a key that can be used to receive notifications when the [HostNames] entity changes.
 //
+// It panics if SCDynamicStoreKeyCreateHostNames is unavailable at run time;
+// use [TrySCDynamicStoreKeyCreateHostNames] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/SystemConfiguration/SCDynamicStoreKeyCreateHostNames(_:)
 func SCDynamicStoreKeyCreateHostNames(allocator corefoundation.CFAllocatorRef) corefoundation.CFStringRef {
-	result, callErr := trySCDynamicStoreKeyCreateHostNames(allocator)
+	result, callErr := TrySCDynamicStoreKeyCreateHostNames(allocator)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -992,7 +1249,9 @@ func SCDynamicStoreKeyCreateHostNames(allocator corefoundation.CFAllocatorRef) c
 var _sCDynamicStoreKeyCreateLocation func(allocator corefoundation.CFAllocatorRef) corefoundation.CFStringRef
 var _sCDynamicStoreKeyCreateLocationErr error
 
-func trySCDynamicStoreKeyCreateLocation(allocator corefoundation.CFAllocatorRef) (corefoundation.CFStringRef, error) {
+// TrySCDynamicStoreKeyCreateLocation is like [SCDynamicStoreKeyCreateLocation] but returns an error
+// instead of panicking if SCDynamicStoreKeyCreateLocation is unavailable at run time.
+func TrySCDynamicStoreKeyCreateLocation(allocator corefoundation.CFAllocatorRef) (corefoundation.CFStringRef, error) {
 	if _sCDynamicStoreKeyCreateLocation == nil {
 		return *new(corefoundation.CFStringRef), symbolCallError("SCDynamicStoreKeyCreateLocation", "10.2", _sCDynamicStoreKeyCreateLocationErr)
 	}
@@ -1001,9 +1260,12 @@ func trySCDynamicStoreKeyCreateLocation(allocator corefoundation.CFAllocatorRef)
 
 // SCDynamicStoreKeyCreateLocation creates a key that can be used to receive notifications when the location identifier changes.
 //
+// It panics if SCDynamicStoreKeyCreateLocation is unavailable at run time;
+// use [TrySCDynamicStoreKeyCreateLocation] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/SystemConfiguration/SCDynamicStoreKeyCreateLocation(_:)
 func SCDynamicStoreKeyCreateLocation(allocator corefoundation.CFAllocatorRef) corefoundation.CFStringRef {
-	result, callErr := trySCDynamicStoreKeyCreateLocation(allocator)
+	result, callErr := TrySCDynamicStoreKeyCreateLocation(allocator)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1013,7 +1275,9 @@ func SCDynamicStoreKeyCreateLocation(allocator corefoundation.CFAllocatorRef) co
 var _sCDynamicStoreKeyCreateNetworkGlobalEntity func(allocator corefoundation.CFAllocatorRef, domain corefoundation.CFStringRef, entity corefoundation.CFStringRef) corefoundation.CFStringRef
 var _sCDynamicStoreKeyCreateNetworkGlobalEntityErr error
 
-func trySCDynamicStoreKeyCreateNetworkGlobalEntity(allocator corefoundation.CFAllocatorRef, domain corefoundation.CFStringRef, entity corefoundation.CFStringRef) (corefoundation.CFStringRef, error) {
+// TrySCDynamicStoreKeyCreateNetworkGlobalEntity is like [SCDynamicStoreKeyCreateNetworkGlobalEntity] but returns an error
+// instead of panicking if SCDynamicStoreKeyCreateNetworkGlobalEntity is unavailable at run time.
+func TrySCDynamicStoreKeyCreateNetworkGlobalEntity(allocator corefoundation.CFAllocatorRef, domain corefoundation.CFStringRef, entity corefoundation.CFStringRef) (corefoundation.CFStringRef, error) {
 	if _sCDynamicStoreKeyCreateNetworkGlobalEntity == nil {
 		return *new(corefoundation.CFStringRef), symbolCallError("SCDynamicStoreKeyCreateNetworkGlobalEntity", "10.1", _sCDynamicStoreKeyCreateNetworkGlobalEntityErr)
 	}
@@ -1022,9 +1286,12 @@ func trySCDynamicStoreKeyCreateNetworkGlobalEntity(allocator corefoundation.CFAl
 
 // SCDynamicStoreKeyCreateNetworkGlobalEntity creates a dynamic store key that can be used to access a specific global (as opposed to a per-service or per-interface) network configuration entity.
 //
+// It panics if SCDynamicStoreKeyCreateNetworkGlobalEntity is unavailable at run time;
+// use [TrySCDynamicStoreKeyCreateNetworkGlobalEntity] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/SystemConfiguration/SCDynamicStoreKeyCreateNetworkGlobalEntity(_:_:_:)
 func SCDynamicStoreKeyCreateNetworkGlobalEntity(allocator corefoundation.CFAllocatorRef, domain corefoundation.CFStringRef, entity corefoundation.CFStringRef) corefoundation.CFStringRef {
-	result, callErr := trySCDynamicStoreKeyCreateNetworkGlobalEntity(allocator, domain, entity)
+	result, callErr := TrySCDynamicStoreKeyCreateNetworkGlobalEntity(allocator, domain, entity)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1034,7 +1301,9 @@ func SCDynamicStoreKeyCreateNetworkGlobalEntity(allocator corefoundation.CFAlloc
 var _sCDynamicStoreKeyCreateNetworkInterface func(allocator corefoundation.CFAllocatorRef, domain corefoundation.CFStringRef) corefoundation.CFStringRef
 var _sCDynamicStoreKeyCreateNetworkInterfaceErr error
 
-func trySCDynamicStoreKeyCreateNetworkInterface(allocator corefoundation.CFAllocatorRef, domain corefoundation.CFStringRef) (corefoundation.CFStringRef, error) {
+// TrySCDynamicStoreKeyCreateNetworkInterface is like [SCDynamicStoreKeyCreateNetworkInterface] but returns an error
+// instead of panicking if SCDynamicStoreKeyCreateNetworkInterface is unavailable at run time.
+func TrySCDynamicStoreKeyCreateNetworkInterface(allocator corefoundation.CFAllocatorRef, domain corefoundation.CFStringRef) (corefoundation.CFStringRef, error) {
 	if _sCDynamicStoreKeyCreateNetworkInterface == nil {
 		return *new(corefoundation.CFStringRef), symbolCallError("SCDynamicStoreKeyCreateNetworkInterface", "10.1", _sCDynamicStoreKeyCreateNetworkInterfaceErr)
 	}
@@ -1043,9 +1312,12 @@ func trySCDynamicStoreKeyCreateNetworkInterface(allocator corefoundation.CFAlloc
 
 // SCDynamicStoreKeyCreateNetworkInterface creates a dynamic store key that can be used to access the network interface configuration information in the dynamic store.
 //
+// It panics if SCDynamicStoreKeyCreateNetworkInterface is unavailable at run time;
+// use [TrySCDynamicStoreKeyCreateNetworkInterface] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/SystemConfiguration/SCDynamicStoreKeyCreateNetworkInterface(_:_:)
 func SCDynamicStoreKeyCreateNetworkInterface(allocator corefoundation.CFAllocatorRef, domain corefoundation.CFStringRef) corefoundation.CFStringRef {
-	result, callErr := trySCDynamicStoreKeyCreateNetworkInterface(allocator, domain)
+	result, callErr := TrySCDynamicStoreKeyCreateNetworkInterface(allocator, domain)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1055,7 +1327,9 @@ func SCDynamicStoreKeyCreateNetworkInterface(allocator corefoundation.CFAllocato
 var _sCDynamicStoreKeyCreateNetworkInterfaceEntity func(allocator corefoundation.CFAllocatorRef, domain corefoundation.CFStringRef, ifname corefoundation.CFStringRef, entity corefoundation.CFStringRef) corefoundation.CFStringRef
 var _sCDynamicStoreKeyCreateNetworkInterfaceEntityErr error
 
-func trySCDynamicStoreKeyCreateNetworkInterfaceEntity(allocator corefoundation.CFAllocatorRef, domain corefoundation.CFStringRef, ifname corefoundation.CFStringRef, entity corefoundation.CFStringRef) (corefoundation.CFStringRef, error) {
+// TrySCDynamicStoreKeyCreateNetworkInterfaceEntity is like [SCDynamicStoreKeyCreateNetworkInterfaceEntity] but returns an error
+// instead of panicking if SCDynamicStoreKeyCreateNetworkInterfaceEntity is unavailable at run time.
+func TrySCDynamicStoreKeyCreateNetworkInterfaceEntity(allocator corefoundation.CFAllocatorRef, domain corefoundation.CFStringRef, ifname corefoundation.CFStringRef, entity corefoundation.CFStringRef) (corefoundation.CFStringRef, error) {
 	if _sCDynamicStoreKeyCreateNetworkInterfaceEntity == nil {
 		return *new(corefoundation.CFStringRef), symbolCallError("SCDynamicStoreKeyCreateNetworkInterfaceEntity", "10.1", _sCDynamicStoreKeyCreateNetworkInterfaceEntityErr)
 	}
@@ -1064,9 +1338,12 @@ func trySCDynamicStoreKeyCreateNetworkInterfaceEntity(allocator corefoundation.C
 
 // SCDynamicStoreKeyCreateNetworkInterfaceEntity creates a dynamic store key that can be used to access the per-interface network configuration information in the dynamic store.
 //
+// It panics if SCDynamicStoreKeyCreateNetworkInterfaceEntity is unavailable at run time;
+// use [TrySCDynamicStoreKeyCreateNetworkInterfaceEntity] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/SystemConfiguration/SCDynamicStoreKeyCreateNetworkInterfaceEntity(_:_:_:_:)
 func SCDynamicStoreKeyCreateNetworkInterfaceEntity(allocator corefoundation.CFAllocatorRef, domain corefoundation.CFStringRef, ifname corefoundation.CFStringRef, entity corefoundation.CFStringRef) corefoundation.CFStringRef {
-	result, callErr := trySCDynamicStoreKeyCreateNetworkInterfaceEntity(allocator, domain, ifname, entity)
+	result, callErr := TrySCDynamicStoreKeyCreateNetworkInterfaceEntity(allocator, domain, ifname, entity)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1076,7 +1353,9 @@ func SCDynamicStoreKeyCreateNetworkInterfaceEntity(allocator corefoundation.CFAl
 var _sCDynamicStoreKeyCreateNetworkServiceEntity func(allocator corefoundation.CFAllocatorRef, domain corefoundation.CFStringRef, serviceID corefoundation.CFStringRef, entity corefoundation.CFStringRef) corefoundation.CFStringRef
 var _sCDynamicStoreKeyCreateNetworkServiceEntityErr error
 
-func trySCDynamicStoreKeyCreateNetworkServiceEntity(allocator corefoundation.CFAllocatorRef, domain corefoundation.CFStringRef, serviceID corefoundation.CFStringRef, entity corefoundation.CFStringRef) (corefoundation.CFStringRef, error) {
+// TrySCDynamicStoreKeyCreateNetworkServiceEntity is like [SCDynamicStoreKeyCreateNetworkServiceEntity] but returns an error
+// instead of panicking if SCDynamicStoreKeyCreateNetworkServiceEntity is unavailable at run time.
+func TrySCDynamicStoreKeyCreateNetworkServiceEntity(allocator corefoundation.CFAllocatorRef, domain corefoundation.CFStringRef, serviceID corefoundation.CFStringRef, entity corefoundation.CFStringRef) (corefoundation.CFStringRef, error) {
 	if _sCDynamicStoreKeyCreateNetworkServiceEntity == nil {
 		return *new(corefoundation.CFStringRef), symbolCallError("SCDynamicStoreKeyCreateNetworkServiceEntity", "10.1", _sCDynamicStoreKeyCreateNetworkServiceEntityErr)
 	}
@@ -1085,9 +1364,12 @@ func trySCDynamicStoreKeyCreateNetworkServiceEntity(allocator corefoundation.CFA
 
 // SCDynamicStoreKeyCreateNetworkServiceEntity creates a dynamic store key that can be used to access the per-service network configuration information.
 //
+// It panics if SCDynamicStoreKeyCreateNetworkServiceEntity is unavailable at run time;
+// use [TrySCDynamicStoreKeyCreateNetworkServiceEntity] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/SystemConfiguration/SCDynamicStoreKeyCreateNetworkServiceEntity(_:_:_:_:)
 func SCDynamicStoreKeyCreateNetworkServiceEntity(allocator corefoundation.CFAllocatorRef, domain corefoundation.CFStringRef, serviceID corefoundation.CFStringRef, entity corefoundation.CFStringRef) corefoundation.CFStringRef {
-	result, callErr := trySCDynamicStoreKeyCreateNetworkServiceEntity(allocator, domain, serviceID, entity)
+	result, callErr := TrySCDynamicStoreKeyCreateNetworkServiceEntity(allocator, domain, serviceID, entity)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1097,7 +1379,9 @@ func SCDynamicStoreKeyCreateNetworkServiceEntity(allocator corefoundation.CFAllo
 var _sCDynamicStoreKeyCreateProxies func(allocator corefoundation.CFAllocatorRef) corefoundation.CFStringRef
 var _sCDynamicStoreKeyCreateProxiesErr error
 
-func trySCDynamicStoreKeyCreateProxies(allocator corefoundation.CFAllocatorRef) (corefoundation.CFStringRef, error) {
+// TrySCDynamicStoreKeyCreateProxies is like [SCDynamicStoreKeyCreateProxies] but returns an error
+// instead of panicking if SCDynamicStoreKeyCreateProxies is unavailable at run time.
+func TrySCDynamicStoreKeyCreateProxies(allocator corefoundation.CFAllocatorRef) (corefoundation.CFStringRef, error) {
 	if _sCDynamicStoreKeyCreateProxies == nil {
 		return *new(corefoundation.CFStringRef), symbolCallError("SCDynamicStoreKeyCreateProxies", "10.1", _sCDynamicStoreKeyCreateProxiesErr)
 	}
@@ -1106,9 +1390,12 @@ func trySCDynamicStoreKeyCreateProxies(allocator corefoundation.CFAllocatorRef) 
 
 // SCDynamicStoreKeyCreateProxies creates a key that can be used to receive notifications when the current network proxy settings are changed.
 //
+// It panics if SCDynamicStoreKeyCreateProxies is unavailable at run time;
+// use [TrySCDynamicStoreKeyCreateProxies] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/SystemConfiguration/SCDynamicStoreKeyCreateProxies(_:)
 func SCDynamicStoreKeyCreateProxies(allocator corefoundation.CFAllocatorRef) corefoundation.CFStringRef {
-	result, callErr := trySCDynamicStoreKeyCreateProxies(allocator)
+	result, callErr := TrySCDynamicStoreKeyCreateProxies(allocator)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1118,7 +1405,9 @@ func SCDynamicStoreKeyCreateProxies(allocator corefoundation.CFAllocatorRef) cor
 var _sCDynamicStoreNotifyValue func(store SCDynamicStoreRef, key corefoundation.CFStringRef) bool
 var _sCDynamicStoreNotifyValueErr error
 
-func trySCDynamicStoreNotifyValue(store SCDynamicStoreRef, key corefoundation.CFStringRef) (bool, error) {
+// TrySCDynamicStoreNotifyValue is like [SCDynamicStoreNotifyValue] but returns an error
+// instead of panicking if SCDynamicStoreNotifyValue is unavailable at run time.
+func TrySCDynamicStoreNotifyValue(store SCDynamicStoreRef, key corefoundation.CFStringRef) (bool, error) {
 	if _sCDynamicStoreNotifyValue == nil {
 		return false, symbolCallError("SCDynamicStoreNotifyValue", "10.1", _sCDynamicStoreNotifyValueErr)
 	}
@@ -1127,9 +1416,12 @@ func trySCDynamicStoreNotifyValue(store SCDynamicStoreRef, key corefoundation.CF
 
 // SCDynamicStoreNotifyValue causes a notification to be delivered for the specified key in the dynamic store.
 //
+// It panics if SCDynamicStoreNotifyValue is unavailable at run time;
+// use [TrySCDynamicStoreNotifyValue] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/SystemConfiguration/SCDynamicStoreNotifyValue(_:_:)
 func SCDynamicStoreNotifyValue(store SCDynamicStoreRef, key corefoundation.CFStringRef) bool {
-	result, callErr := trySCDynamicStoreNotifyValue(store, key)
+	result, callErr := TrySCDynamicStoreNotifyValue(store, key)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1139,7 +1431,9 @@ func SCDynamicStoreNotifyValue(store SCDynamicStoreRef, key corefoundation.CFStr
 var _sCDynamicStoreRemoveValue func(store SCDynamicStoreRef, key corefoundation.CFStringRef) bool
 var _sCDynamicStoreRemoveValueErr error
 
-func trySCDynamicStoreRemoveValue(store SCDynamicStoreRef, key corefoundation.CFStringRef) (bool, error) {
+// TrySCDynamicStoreRemoveValue is like [SCDynamicStoreRemoveValue] but returns an error
+// instead of panicking if SCDynamicStoreRemoveValue is unavailable at run time.
+func TrySCDynamicStoreRemoveValue(store SCDynamicStoreRef, key corefoundation.CFStringRef) (bool, error) {
 	if _sCDynamicStoreRemoveValue == nil {
 		return false, symbolCallError("SCDynamicStoreRemoveValue", "10.1", _sCDynamicStoreRemoveValueErr)
 	}
@@ -1148,9 +1442,12 @@ func trySCDynamicStoreRemoveValue(store SCDynamicStoreRef, key corefoundation.CF
 
 // SCDynamicStoreRemoveValue removes the value of the specified key from the dynamic store.
 //
+// It panics if SCDynamicStoreRemoveValue is unavailable at run time;
+// use [TrySCDynamicStoreRemoveValue] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/SystemConfiguration/SCDynamicStoreRemoveValue(_:_:)
 func SCDynamicStoreRemoveValue(store SCDynamicStoreRef, key corefoundation.CFStringRef) bool {
-	result, callErr := trySCDynamicStoreRemoveValue(store, key)
+	result, callErr := TrySCDynamicStoreRemoveValue(store, key)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1160,7 +1457,9 @@ func SCDynamicStoreRemoveValue(store SCDynamicStoreRef, key corefoundation.CFStr
 var _sCDynamicStoreSetDispatchQueue func(store SCDynamicStoreRef, queue uintptr) bool
 var _sCDynamicStoreSetDispatchQueueErr error
 
-func trySCDynamicStoreSetDispatchQueue(store SCDynamicStoreRef, queue dispatch.Queue) (bool, error) {
+// TrySCDynamicStoreSetDispatchQueue is like [SCDynamicStoreSetDispatchQueue] but returns an error
+// instead of panicking if SCDynamicStoreSetDispatchQueue is unavailable at run time.
+func TrySCDynamicStoreSetDispatchQueue(store SCDynamicStoreRef, queue dispatch.Queue) (bool, error) {
 	if _sCDynamicStoreSetDispatchQueue == nil {
 		return false, symbolCallError("SCDynamicStoreSetDispatchQueue", "10.6", _sCDynamicStoreSetDispatchQueueErr)
 	}
@@ -1169,9 +1468,12 @@ func trySCDynamicStoreSetDispatchQueue(store SCDynamicStoreRef, queue dispatch.Q
 
 // SCDynamicStoreSetDispatchQueue initiates notifications for the notification keys, using the specified dispatch queue for the callback.
 //
+// It panics if SCDynamicStoreSetDispatchQueue is unavailable at run time;
+// use [TrySCDynamicStoreSetDispatchQueue] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/SystemConfiguration/SCDynamicStoreSetDispatchQueue(_:_:)
 func SCDynamicStoreSetDispatchQueue(store SCDynamicStoreRef, queue dispatch.Queue) bool {
-	result, callErr := trySCDynamicStoreSetDispatchQueue(store, queue)
+	result, callErr := TrySCDynamicStoreSetDispatchQueue(store, queue)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1181,7 +1483,9 @@ func SCDynamicStoreSetDispatchQueue(store SCDynamicStoreRef, queue dispatch.Queu
 var _sCDynamicStoreSetMultiple func(store SCDynamicStoreRef, keysToSet corefoundation.CFDictionaryRef, keysToRemove corefoundation.CFArrayRef, keysToNotify corefoundation.CFArrayRef) bool
 var _sCDynamicStoreSetMultipleErr error
 
-func trySCDynamicStoreSetMultiple(store SCDynamicStoreRef, keysToSet corefoundation.CFDictionaryRef, keysToRemove corefoundation.CFArrayRef, keysToNotify corefoundation.CFArrayRef) (bool, error) {
+// TrySCDynamicStoreSetMultiple is like [SCDynamicStoreSetMultiple] but returns an error
+// instead of panicking if SCDynamicStoreSetMultiple is unavailable at run time.
+func TrySCDynamicStoreSetMultiple(store SCDynamicStoreRef, keysToSet corefoundation.CFDictionaryRef, keysToRemove corefoundation.CFArrayRef, keysToNotify corefoundation.CFArrayRef) (bool, error) {
 	if _sCDynamicStoreSetMultiple == nil {
 		return false, symbolCallError("SCDynamicStoreSetMultiple", "10.1", _sCDynamicStoreSetMultipleErr)
 	}
@@ -1190,9 +1494,12 @@ func trySCDynamicStoreSetMultiple(store SCDynamicStoreRef, keysToSet corefoundat
 
 // SCDynamicStoreSetMultiple updates multiple values in the dynamic store.
 //
+// It panics if SCDynamicStoreSetMultiple is unavailable at run time;
+// use [TrySCDynamicStoreSetMultiple] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/SystemConfiguration/SCDynamicStoreSetMultiple(_:_:_:_:)
 func SCDynamicStoreSetMultiple(store SCDynamicStoreRef, keysToSet corefoundation.CFDictionaryRef, keysToRemove corefoundation.CFArrayRef, keysToNotify corefoundation.CFArrayRef) bool {
-	result, callErr := trySCDynamicStoreSetMultiple(store, keysToSet, keysToRemove, keysToNotify)
+	result, callErr := TrySCDynamicStoreSetMultiple(store, keysToSet, keysToRemove, keysToNotify)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1202,7 +1509,9 @@ func SCDynamicStoreSetMultiple(store SCDynamicStoreRef, keysToSet corefoundation
 var _sCDynamicStoreSetNotificationKeys func(store SCDynamicStoreRef, keys corefoundation.CFArrayRef, patterns corefoundation.CFArrayRef) bool
 var _sCDynamicStoreSetNotificationKeysErr error
 
-func trySCDynamicStoreSetNotificationKeys(store SCDynamicStoreRef, keys corefoundation.CFArrayRef, patterns corefoundation.CFArrayRef) (bool, error) {
+// TrySCDynamicStoreSetNotificationKeys is like [SCDynamicStoreSetNotificationKeys] but returns an error
+// instead of panicking if SCDynamicStoreSetNotificationKeys is unavailable at run time.
+func TrySCDynamicStoreSetNotificationKeys(store SCDynamicStoreRef, keys corefoundation.CFArrayRef, patterns corefoundation.CFArrayRef) (bool, error) {
 	if _sCDynamicStoreSetNotificationKeys == nil {
 		return false, symbolCallError("SCDynamicStoreSetNotificationKeys", "10.1", _sCDynamicStoreSetNotificationKeysErr)
 	}
@@ -1211,9 +1520,12 @@ func trySCDynamicStoreSetNotificationKeys(store SCDynamicStoreRef, keys corefoun
 
 // SCDynamicStoreSetNotificationKeys specifies a set of keys and key patterns that should be monitored for changes.
 //
+// It panics if SCDynamicStoreSetNotificationKeys is unavailable at run time;
+// use [TrySCDynamicStoreSetNotificationKeys] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/SystemConfiguration/SCDynamicStoreSetNotificationKeys(_:_:_:)
 func SCDynamicStoreSetNotificationKeys(store SCDynamicStoreRef, keys corefoundation.CFArrayRef, patterns corefoundation.CFArrayRef) bool {
-	result, callErr := trySCDynamicStoreSetNotificationKeys(store, keys, patterns)
+	result, callErr := TrySCDynamicStoreSetNotificationKeys(store, keys, patterns)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1223,7 +1535,9 @@ func SCDynamicStoreSetNotificationKeys(store SCDynamicStoreRef, keys corefoundat
 var _sCDynamicStoreSetValue func(store SCDynamicStoreRef, key corefoundation.CFStringRef, value corefoundation.CFPropertyListRef) bool
 var _sCDynamicStoreSetValueErr error
 
-func trySCDynamicStoreSetValue(store SCDynamicStoreRef, key corefoundation.CFStringRef, value corefoundation.CFPropertyListRef) (bool, error) {
+// TrySCDynamicStoreSetValue is like [SCDynamicStoreSetValue] but returns an error
+// instead of panicking if SCDynamicStoreSetValue is unavailable at run time.
+func TrySCDynamicStoreSetValue(store SCDynamicStoreRef, key corefoundation.CFStringRef, value corefoundation.CFPropertyListRef) (bool, error) {
 	if _sCDynamicStoreSetValue == nil {
 		return false, symbolCallError("SCDynamicStoreSetValue", "10.1", _sCDynamicStoreSetValueErr)
 	}
@@ -1232,9 +1546,12 @@ func trySCDynamicStoreSetValue(store SCDynamicStoreRef, key corefoundation.CFStr
 
 // SCDynamicStoreSetValue adds or replaces a value in the dynamic store for the specified key.
 //
+// It panics if SCDynamicStoreSetValue is unavailable at run time;
+// use [TrySCDynamicStoreSetValue] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/SystemConfiguration/SCDynamicStoreSetValue(_:_:_:)
 func SCDynamicStoreSetValue(store SCDynamicStoreRef, key corefoundation.CFStringRef, value corefoundation.CFPropertyListRef) bool {
-	result, callErr := trySCDynamicStoreSetValue(store, key, value)
+	result, callErr := TrySCDynamicStoreSetValue(store, key, value)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1244,7 +1561,9 @@ func SCDynamicStoreSetValue(store SCDynamicStoreRef, key corefoundation.CFString
 var _sCError func() int32
 var _sCErrorErr error
 
-func trySCError() (int32, error) {
+// TrySCError is like [SCError] but returns an error
+// instead of panicking if SCError is unavailable at run time.
+func TrySCError() (int32, error) {
 	if _sCError == nil {
 		return 0, symbolCallError("SCError", "10.1", _sCErrorErr)
 	}
@@ -1253,9 +1572,12 @@ func trySCError() (int32, error) {
 
 // SCError returns an error or status code associated with the most recent function call.
 //
+// It panics if SCError is unavailable at run time;
+// use [TrySCError] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/SystemConfiguration/SCError()
 func SCError() int32 {
-	result, callErr := trySCError()
+	result, callErr := TrySCError()
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1265,7 +1587,9 @@ func SCError() int32 {
 var _sCErrorString func(status int32) *byte
 var _sCErrorStringErr error
 
-func trySCErrorString(status int32) (*byte, error) {
+// TrySCErrorString is like [SCErrorString] but returns an error
+// instead of panicking if SCErrorString is unavailable at run time.
+func TrySCErrorString(status int32) (*byte, error) {
 	if _sCErrorString == nil {
 		return nil, symbolCallError("SCErrorString", "10.1", _sCErrorStringErr)
 	}
@@ -1274,9 +1598,68 @@ func trySCErrorString(status int32) (*byte, error) {
 
 // SCErrorString returns a string describing the specified status code or error code.
 //
+// It panics if SCErrorString is unavailable at run time;
+// use [TrySCErrorString] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/SystemConfiguration/SCErrorString(_:)
 func SCErrorString(status int32) *byte {
-	result, callErr := trySCErrorString(status)
+	result, callErr := TrySCErrorString(status)
+	if callErr != nil {
+		panic(callErr)
+	}
+	return result
+}
+
+var _sCNetworkCheckReachabilityByAddress func(address unsafe.Pointer, addrlen uint32, flags *SCNetworkConnectionFlags) bool
+var _sCNetworkCheckReachabilityByAddressErr error
+
+// TrySCNetworkCheckReachabilityByAddress is like [SCNetworkCheckReachabilityByAddress] but returns an error
+// instead of panicking if SCNetworkCheckReachabilityByAddress is unavailable at run time.
+func TrySCNetworkCheckReachabilityByAddress(address unsafe.Pointer, addrlen uint32, flags *SCNetworkConnectionFlags) (bool, error) {
+	if _sCNetworkCheckReachabilityByAddress == nil {
+		return false, symbolCallError("SCNetworkCheckReachabilityByAddress", "10.1", _sCNetworkCheckReachabilityByAddressErr)
+	}
+	return _sCNetworkCheckReachabilityByAddress(address, addrlen, flags), nil
+}
+
+// SCNetworkCheckReachabilityByAddress determines whether the specified network address is reachable using the current network configuration.
+//
+// It panics if SCNetworkCheckReachabilityByAddress is unavailable at run time;
+// use [TrySCNetworkCheckReachabilityByAddress] to get an error instead.
+//
+// Deprecated: Deprecated since macOS 10.6. See the discussion for a coding alternative.
+//
+// See: https://developer.apple.com/documentation/SystemConfiguration/SCNetworkCheckReachabilityByAddress
+func SCNetworkCheckReachabilityByAddress(address unsafe.Pointer, addrlen uint32, flags *SCNetworkConnectionFlags) bool {
+	result, callErr := TrySCNetworkCheckReachabilityByAddress(address, addrlen, flags)
+	if callErr != nil {
+		panic(callErr)
+	}
+	return result
+}
+
+var _sCNetworkCheckReachabilityByName func(nodename string, flags *SCNetworkConnectionFlags) bool
+var _sCNetworkCheckReachabilityByNameErr error
+
+// TrySCNetworkCheckReachabilityByName is like [SCNetworkCheckReachabilityByName] but returns an error
+// instead of panicking if SCNetworkCheckReachabilityByName is unavailable at run time.
+func TrySCNetworkCheckReachabilityByName(nodename string, flags *SCNetworkConnectionFlags) (bool, error) {
+	if _sCNetworkCheckReachabilityByName == nil {
+		return false, symbolCallError("SCNetworkCheckReachabilityByName", "10.1", _sCNetworkCheckReachabilityByNameErr)
+	}
+	return _sCNetworkCheckReachabilityByName(nodename, flags), nil
+}
+
+// SCNetworkCheckReachabilityByName determines whether the specified network host or node name is reachable using the current network configuration.
+//
+// It panics if SCNetworkCheckReachabilityByName is unavailable at run time;
+// use [TrySCNetworkCheckReachabilityByName] to get an error instead.
+//
+// Deprecated: Deprecated since macOS 10.6. See the discussion for a coding alternative.
+//
+// See: https://developer.apple.com/documentation/SystemConfiguration/SCNetworkCheckReachabilityByName
+func SCNetworkCheckReachabilityByName(nodename string, flags *SCNetworkConnectionFlags) bool {
+	result, callErr := TrySCNetworkCheckReachabilityByName(nodename, flags)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1286,7 +1669,9 @@ func SCErrorString(status int32) *byte {
 var _sCNetworkConnectionCopyExtendedStatus func(connection SCNetworkConnectionRef) corefoundation.CFDictionaryRef
 var _sCNetworkConnectionCopyExtendedStatusErr error
 
-func trySCNetworkConnectionCopyExtendedStatus(connection SCNetworkConnectionRef) (corefoundation.CFDictionaryRef, error) {
+// TrySCNetworkConnectionCopyExtendedStatus is like [SCNetworkConnectionCopyExtendedStatus] but returns an error
+// instead of panicking if SCNetworkConnectionCopyExtendedStatus is unavailable at run time.
+func TrySCNetworkConnectionCopyExtendedStatus(connection SCNetworkConnectionRef) (corefoundation.CFDictionaryRef, error) {
 	if _sCNetworkConnectionCopyExtendedStatus == nil {
 		return *new(corefoundation.CFDictionaryRef), symbolCallError("SCNetworkConnectionCopyExtendedStatus", "10.3", _sCNetworkConnectionCopyExtendedStatusErr)
 	}
@@ -1295,9 +1680,12 @@ func trySCNetworkConnectionCopyExtendedStatus(connection SCNetworkConnectionRef)
 
 // SCNetworkConnectionCopyExtendedStatus returns the extended status of the connection.
 //
+// It panics if SCNetworkConnectionCopyExtendedStatus is unavailable at run time;
+// use [TrySCNetworkConnectionCopyExtendedStatus] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/SystemConfiguration/SCNetworkConnectionCopyExtendedStatus(_:)
 func SCNetworkConnectionCopyExtendedStatus(connection SCNetworkConnectionRef) corefoundation.CFDictionaryRef {
-	result, callErr := trySCNetworkConnectionCopyExtendedStatus(connection)
+	result, callErr := TrySCNetworkConnectionCopyExtendedStatus(connection)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1307,7 +1695,9 @@ func SCNetworkConnectionCopyExtendedStatus(connection SCNetworkConnectionRef) co
 var _sCNetworkConnectionCopyServiceID func(connection SCNetworkConnectionRef) corefoundation.CFStringRef
 var _sCNetworkConnectionCopyServiceIDErr error
 
-func trySCNetworkConnectionCopyServiceID(connection SCNetworkConnectionRef) (corefoundation.CFStringRef, error) {
+// TrySCNetworkConnectionCopyServiceID is like [SCNetworkConnectionCopyServiceID] but returns an error
+// instead of panicking if SCNetworkConnectionCopyServiceID is unavailable at run time.
+func TrySCNetworkConnectionCopyServiceID(connection SCNetworkConnectionRef) (corefoundation.CFStringRef, error) {
 	if _sCNetworkConnectionCopyServiceID == nil {
 		return *new(corefoundation.CFStringRef), symbolCallError("SCNetworkConnectionCopyServiceID", "10.3", _sCNetworkConnectionCopyServiceIDErr)
 	}
@@ -1316,9 +1706,12 @@ func trySCNetworkConnectionCopyServiceID(connection SCNetworkConnectionRef) (cor
 
 // SCNetworkConnectionCopyServiceID returns the service ID associated with the specified network connection.
 //
+// It panics if SCNetworkConnectionCopyServiceID is unavailable at run time;
+// use [TrySCNetworkConnectionCopyServiceID] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/SystemConfiguration/SCNetworkConnectionCopyServiceID(_:)
 func SCNetworkConnectionCopyServiceID(connection SCNetworkConnectionRef) corefoundation.CFStringRef {
-	result, callErr := trySCNetworkConnectionCopyServiceID(connection)
+	result, callErr := TrySCNetworkConnectionCopyServiceID(connection)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1328,7 +1721,9 @@ func SCNetworkConnectionCopyServiceID(connection SCNetworkConnectionRef) corefou
 var _sCNetworkConnectionCopyStatistics func(connection SCNetworkConnectionRef) corefoundation.CFDictionaryRef
 var _sCNetworkConnectionCopyStatisticsErr error
 
-func trySCNetworkConnectionCopyStatistics(connection SCNetworkConnectionRef) (corefoundation.CFDictionaryRef, error) {
+// TrySCNetworkConnectionCopyStatistics is like [SCNetworkConnectionCopyStatistics] but returns an error
+// instead of panicking if SCNetworkConnectionCopyStatistics is unavailable at run time.
+func TrySCNetworkConnectionCopyStatistics(connection SCNetworkConnectionRef) (corefoundation.CFDictionaryRef, error) {
 	if _sCNetworkConnectionCopyStatistics == nil {
 		return *new(corefoundation.CFDictionaryRef), symbolCallError("SCNetworkConnectionCopyStatistics", "10.3", _sCNetworkConnectionCopyStatisticsErr)
 	}
@@ -1337,9 +1732,12 @@ func trySCNetworkConnectionCopyStatistics(connection SCNetworkConnectionRef) (co
 
 // SCNetworkConnectionCopyStatistics returns the statistics of the specified connection.
 //
+// It panics if SCNetworkConnectionCopyStatistics is unavailable at run time;
+// use [TrySCNetworkConnectionCopyStatistics] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/SystemConfiguration/SCNetworkConnectionCopyStatistics(_:)
 func SCNetworkConnectionCopyStatistics(connection SCNetworkConnectionRef) corefoundation.CFDictionaryRef {
-	result, callErr := trySCNetworkConnectionCopyStatistics(connection)
+	result, callErr := TrySCNetworkConnectionCopyStatistics(connection)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1349,7 +1747,9 @@ func SCNetworkConnectionCopyStatistics(connection SCNetworkConnectionRef) corefo
 var _sCNetworkConnectionCopyUserOptions func(connection SCNetworkConnectionRef) corefoundation.CFDictionaryRef
 var _sCNetworkConnectionCopyUserOptionsErr error
 
-func trySCNetworkConnectionCopyUserOptions(connection SCNetworkConnectionRef) (corefoundation.CFDictionaryRef, error) {
+// TrySCNetworkConnectionCopyUserOptions is like [SCNetworkConnectionCopyUserOptions] but returns an error
+// instead of panicking if SCNetworkConnectionCopyUserOptions is unavailable at run time.
+func TrySCNetworkConnectionCopyUserOptions(connection SCNetworkConnectionRef) (corefoundation.CFDictionaryRef, error) {
 	if _sCNetworkConnectionCopyUserOptions == nil {
 		return *new(corefoundation.CFDictionaryRef), symbolCallError("SCNetworkConnectionCopyUserOptions", "10.3", _sCNetworkConnectionCopyUserOptionsErr)
 	}
@@ -1358,9 +1758,12 @@ func trySCNetworkConnectionCopyUserOptions(connection SCNetworkConnectionRef) (c
 
 // SCNetworkConnectionCopyUserOptions gets the user options used to start the specified connection.
 //
+// It panics if SCNetworkConnectionCopyUserOptions is unavailable at run time;
+// use [TrySCNetworkConnectionCopyUserOptions] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/SystemConfiguration/SCNetworkConnectionCopyUserOptions(_:)
 func SCNetworkConnectionCopyUserOptions(connection SCNetworkConnectionRef) corefoundation.CFDictionaryRef {
-	result, callErr := trySCNetworkConnectionCopyUserOptions(connection)
+	result, callErr := TrySCNetworkConnectionCopyUserOptions(connection)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1370,7 +1773,9 @@ func SCNetworkConnectionCopyUserOptions(connection SCNetworkConnectionRef) coref
 var _sCNetworkConnectionCopyUserPreferences func(selectionOptions corefoundation.CFDictionaryRef, serviceID *corefoundation.CFStringRef, userOptions *corefoundation.CFDictionaryRef) bool
 var _sCNetworkConnectionCopyUserPreferencesErr error
 
-func trySCNetworkConnectionCopyUserPreferences(selectionOptions corefoundation.CFDictionaryRef, serviceID *corefoundation.CFStringRef, userOptions *corefoundation.CFDictionaryRef) (bool, error) {
+// TrySCNetworkConnectionCopyUserPreferences is like [SCNetworkConnectionCopyUserPreferences] but returns an error
+// instead of panicking if SCNetworkConnectionCopyUserPreferences is unavailable at run time.
+func TrySCNetworkConnectionCopyUserPreferences(selectionOptions corefoundation.CFDictionaryRef, serviceID *corefoundation.CFStringRef, userOptions *corefoundation.CFDictionaryRef) (bool, error) {
 	if _sCNetworkConnectionCopyUserPreferences == nil {
 		return false, symbolCallError("SCNetworkConnectionCopyUserPreferences", "10.3", _sCNetworkConnectionCopyUserPreferencesErr)
 	}
@@ -1379,9 +1784,12 @@ func trySCNetworkConnectionCopyUserPreferences(selectionOptions corefoundation.C
 
 // SCNetworkConnectionCopyUserPreferences provides the default service ID and a dictionary of user options for the specified connection.
 //
+// It panics if SCNetworkConnectionCopyUserPreferences is unavailable at run time;
+// use [TrySCNetworkConnectionCopyUserPreferences] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/SystemConfiguration/SCNetworkConnectionCopyUserPreferences(_:_:_:)
 func SCNetworkConnectionCopyUserPreferences(selectionOptions corefoundation.CFDictionaryRef, serviceID *corefoundation.CFStringRef, userOptions *corefoundation.CFDictionaryRef) bool {
-	result, callErr := trySCNetworkConnectionCopyUserPreferences(selectionOptions, serviceID, userOptions)
+	result, callErr := TrySCNetworkConnectionCopyUserPreferences(selectionOptions, serviceID, userOptions)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1391,7 +1799,9 @@ func SCNetworkConnectionCopyUserPreferences(selectionOptions corefoundation.CFDi
 var _sCNetworkConnectionCreateWithServiceID func(allocator corefoundation.CFAllocatorRef, serviceID corefoundation.CFStringRef, callout SCNetworkConnectionCallBack, context *SCNetworkConnectionContext) SCNetworkConnectionRef
 var _sCNetworkConnectionCreateWithServiceIDErr error
 
-func trySCNetworkConnectionCreateWithServiceID(allocator corefoundation.CFAllocatorRef, serviceID corefoundation.CFStringRef, callout SCNetworkConnectionCallBack, context *SCNetworkConnectionContext) (SCNetworkConnectionRef, error) {
+// TrySCNetworkConnectionCreateWithServiceID is like [SCNetworkConnectionCreateWithServiceID] but returns an error
+// instead of panicking if SCNetworkConnectionCreateWithServiceID is unavailable at run time.
+func TrySCNetworkConnectionCreateWithServiceID(allocator corefoundation.CFAllocatorRef, serviceID corefoundation.CFStringRef, callout SCNetworkConnectionCallBack, context *SCNetworkConnectionContext) (SCNetworkConnectionRef, error) {
 	if _sCNetworkConnectionCreateWithServiceID == nil {
 		return *new(SCNetworkConnectionRef), symbolCallError("SCNetworkConnectionCreateWithServiceID", "10.3", _sCNetworkConnectionCreateWithServiceIDErr)
 	}
@@ -1400,9 +1810,12 @@ func trySCNetworkConnectionCreateWithServiceID(allocator corefoundation.CFAlloca
 
 // SCNetworkConnectionCreateWithServiceID creates a new connection reference to use for getting the status or for connecting or disconnecting the associated service.
 //
+// It panics if SCNetworkConnectionCreateWithServiceID is unavailable at run time;
+// use [TrySCNetworkConnectionCreateWithServiceID] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/SystemConfiguration/SCNetworkConnectionCreateWithServiceID(_:_:_:_:)
 func SCNetworkConnectionCreateWithServiceID(allocator corefoundation.CFAllocatorRef, serviceID corefoundation.CFStringRef, callout SCNetworkConnectionCallBack, context *SCNetworkConnectionContext) SCNetworkConnectionRef {
-	result, callErr := trySCNetworkConnectionCreateWithServiceID(allocator, serviceID, callout, context)
+	result, callErr := TrySCNetworkConnectionCreateWithServiceID(allocator, serviceID, callout, context)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1412,7 +1825,9 @@ func SCNetworkConnectionCreateWithServiceID(allocator corefoundation.CFAllocator
 var _sCNetworkConnectionGetStatus func(connection SCNetworkConnectionRef) SCNetworkConnectionStatus
 var _sCNetworkConnectionGetStatusErr error
 
-func trySCNetworkConnectionGetStatus(connection SCNetworkConnectionRef) (SCNetworkConnectionStatus, error) {
+// TrySCNetworkConnectionGetStatus is like [SCNetworkConnectionGetStatus] but returns an error
+// instead of panicking if SCNetworkConnectionGetStatus is unavailable at run time.
+func TrySCNetworkConnectionGetStatus(connection SCNetworkConnectionRef) (SCNetworkConnectionStatus, error) {
 	if _sCNetworkConnectionGetStatus == nil {
 		return *new(SCNetworkConnectionStatus), symbolCallError("SCNetworkConnectionGetStatus", "10.3", _sCNetworkConnectionGetStatusErr)
 	}
@@ -1421,9 +1836,12 @@ func trySCNetworkConnectionGetStatus(connection SCNetworkConnectionRef) (SCNetwo
 
 // SCNetworkConnectionGetStatus returns the status of the specified network connection.
 //
+// It panics if SCNetworkConnectionGetStatus is unavailable at run time;
+// use [TrySCNetworkConnectionGetStatus] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/SystemConfiguration/SCNetworkConnectionGetStatus(_:)
 func SCNetworkConnectionGetStatus(connection SCNetworkConnectionRef) SCNetworkConnectionStatus {
-	result, callErr := trySCNetworkConnectionGetStatus(connection)
+	result, callErr := TrySCNetworkConnectionGetStatus(connection)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1433,7 +1851,9 @@ func SCNetworkConnectionGetStatus(connection SCNetworkConnectionRef) SCNetworkCo
 var _sCNetworkConnectionGetTypeID func() uint
 var _sCNetworkConnectionGetTypeIDErr error
 
-func trySCNetworkConnectionGetTypeID() (uint, error) {
+// TrySCNetworkConnectionGetTypeID is like [SCNetworkConnectionGetTypeID] but returns an error
+// instead of panicking if SCNetworkConnectionGetTypeID is unavailable at run time.
+func TrySCNetworkConnectionGetTypeID() (uint, error) {
 	if _sCNetworkConnectionGetTypeID == nil {
 		return 0, symbolCallError("SCNetworkConnectionGetTypeID", "10.3", _sCNetworkConnectionGetTypeIDErr)
 	}
@@ -1442,9 +1862,12 @@ func trySCNetworkConnectionGetTypeID() (uint, error) {
 
 // SCNetworkConnectionGetTypeID returns the type identifier of all [SCNetworkConnection] instances.
 //
+// It panics if SCNetworkConnectionGetTypeID is unavailable at run time;
+// use [TrySCNetworkConnectionGetTypeID] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/SystemConfiguration/SCNetworkConnectionGetTypeID()
 func SCNetworkConnectionGetTypeID() uint {
-	result, callErr := trySCNetworkConnectionGetTypeID()
+	result, callErr := TrySCNetworkConnectionGetTypeID()
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1454,7 +1877,9 @@ func SCNetworkConnectionGetTypeID() uint {
 var _sCNetworkConnectionScheduleWithRunLoop func(connection SCNetworkConnectionRef, runLoop corefoundation.CFRunLoopRef, runLoopMode corefoundation.CFStringRef) bool
 var _sCNetworkConnectionScheduleWithRunLoopErr error
 
-func trySCNetworkConnectionScheduleWithRunLoop(connection SCNetworkConnectionRef, runLoop corefoundation.CFRunLoopRef, runLoopMode corefoundation.CFStringRef) (bool, error) {
+// TrySCNetworkConnectionScheduleWithRunLoop is like [SCNetworkConnectionScheduleWithRunLoop] but returns an error
+// instead of panicking if SCNetworkConnectionScheduleWithRunLoop is unavailable at run time.
+func TrySCNetworkConnectionScheduleWithRunLoop(connection SCNetworkConnectionRef, runLoop corefoundation.CFRunLoopRef, runLoopMode corefoundation.CFStringRef) (bool, error) {
 	if _sCNetworkConnectionScheduleWithRunLoop == nil {
 		return false, symbolCallError("SCNetworkConnectionScheduleWithRunLoop", "10.3", _sCNetworkConnectionScheduleWithRunLoopErr)
 	}
@@ -1463,9 +1888,12 @@ func trySCNetworkConnectionScheduleWithRunLoop(connection SCNetworkConnectionRef
 
 // SCNetworkConnectionScheduleWithRunLoop schedules the specified connection with the specified run loop.
 //
+// It panics if SCNetworkConnectionScheduleWithRunLoop is unavailable at run time;
+// use [TrySCNetworkConnectionScheduleWithRunLoop] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/SystemConfiguration/SCNetworkConnectionScheduleWithRunLoop(_:_:_:)
 func SCNetworkConnectionScheduleWithRunLoop(connection SCNetworkConnectionRef, runLoop corefoundation.CFRunLoopRef, runLoopMode corefoundation.CFStringRef) bool {
-	result, callErr := trySCNetworkConnectionScheduleWithRunLoop(connection, runLoop, runLoopMode)
+	result, callErr := TrySCNetworkConnectionScheduleWithRunLoop(connection, runLoop, runLoopMode)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1475,7 +1903,9 @@ func SCNetworkConnectionScheduleWithRunLoop(connection SCNetworkConnectionRef, r
 var _sCNetworkConnectionSetDispatchQueue func(connection SCNetworkConnectionRef, queue uintptr) bool
 var _sCNetworkConnectionSetDispatchQueueErr error
 
-func trySCNetworkConnectionSetDispatchQueue(connection SCNetworkConnectionRef, queue dispatch.Queue) (bool, error) {
+// TrySCNetworkConnectionSetDispatchQueue is like [SCNetworkConnectionSetDispatchQueue] but returns an error
+// instead of panicking if SCNetworkConnectionSetDispatchQueue is unavailable at run time.
+func TrySCNetworkConnectionSetDispatchQueue(connection SCNetworkConnectionRef, queue dispatch.Queue) (bool, error) {
 	if _sCNetworkConnectionSetDispatchQueue == nil {
 		return false, symbolCallError("SCNetworkConnectionSetDispatchQueue", "10.6", _sCNetworkConnectionSetDispatchQueueErr)
 	}
@@ -1484,9 +1914,12 @@ func trySCNetworkConnectionSetDispatchQueue(connection SCNetworkConnectionRef, q
 
 // SCNetworkConnectionSetDispatchQueue specifies a dispatch queue to use for the connection’s callback function and enables notifications.
 //
+// It panics if SCNetworkConnectionSetDispatchQueue is unavailable at run time;
+// use [TrySCNetworkConnectionSetDispatchQueue] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/SystemConfiguration/SCNetworkConnectionSetDispatchQueue(_:_:)
 func SCNetworkConnectionSetDispatchQueue(connection SCNetworkConnectionRef, queue dispatch.Queue) bool {
-	result, callErr := trySCNetworkConnectionSetDispatchQueue(connection, queue)
+	result, callErr := TrySCNetworkConnectionSetDispatchQueue(connection, queue)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1496,7 +1929,9 @@ func SCNetworkConnectionSetDispatchQueue(connection SCNetworkConnectionRef, queu
 var _sCNetworkConnectionStart func(connection SCNetworkConnectionRef, userOptions corefoundation.CFDictionaryRef, linger bool) bool
 var _sCNetworkConnectionStartErr error
 
-func trySCNetworkConnectionStart(connection SCNetworkConnectionRef, userOptions corefoundation.CFDictionaryRef, linger bool) (bool, error) {
+// TrySCNetworkConnectionStart is like [SCNetworkConnectionStart] but returns an error
+// instead of panicking if SCNetworkConnectionStart is unavailable at run time.
+func TrySCNetworkConnectionStart(connection SCNetworkConnectionRef, userOptions corefoundation.CFDictionaryRef, linger bool) (bool, error) {
 	if _sCNetworkConnectionStart == nil {
 		return false, symbolCallError("SCNetworkConnectionStart", "10.3", _sCNetworkConnectionStartErr)
 	}
@@ -1505,9 +1940,12 @@ func trySCNetworkConnectionStart(connection SCNetworkConnectionRef, userOptions 
 
 // SCNetworkConnectionStart starts the connection process for the specified network connection.
 //
+// It panics if SCNetworkConnectionStart is unavailable at run time;
+// use [TrySCNetworkConnectionStart] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/SystemConfiguration/SCNetworkConnectionStart(_:_:_:)
 func SCNetworkConnectionStart(connection SCNetworkConnectionRef, userOptions corefoundation.CFDictionaryRef, linger bool) bool {
-	result, callErr := trySCNetworkConnectionStart(connection, userOptions, linger)
+	result, callErr := TrySCNetworkConnectionStart(connection, userOptions, linger)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1517,7 +1955,9 @@ func SCNetworkConnectionStart(connection SCNetworkConnectionRef, userOptions cor
 var _sCNetworkConnectionStop func(connection SCNetworkConnectionRef, forceDisconnect bool) bool
 var _sCNetworkConnectionStopErr error
 
-func trySCNetworkConnectionStop(connection SCNetworkConnectionRef, forceDisconnect bool) (bool, error) {
+// TrySCNetworkConnectionStop is like [SCNetworkConnectionStop] but returns an error
+// instead of panicking if SCNetworkConnectionStop is unavailable at run time.
+func TrySCNetworkConnectionStop(connection SCNetworkConnectionRef, forceDisconnect bool) (bool, error) {
 	if _sCNetworkConnectionStop == nil {
 		return false, symbolCallError("SCNetworkConnectionStop", "10.3", _sCNetworkConnectionStopErr)
 	}
@@ -1526,9 +1966,12 @@ func trySCNetworkConnectionStop(connection SCNetworkConnectionRef, forceDisconne
 
 // SCNetworkConnectionStop stops the connection process for the specified network connection.
 //
+// It panics if SCNetworkConnectionStop is unavailable at run time;
+// use [TrySCNetworkConnectionStop] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/SystemConfiguration/SCNetworkConnectionStop(_:_:)
 func SCNetworkConnectionStop(connection SCNetworkConnectionRef, forceDisconnect bool) bool {
-	result, callErr := trySCNetworkConnectionStop(connection, forceDisconnect)
+	result, callErr := TrySCNetworkConnectionStop(connection, forceDisconnect)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1538,7 +1981,9 @@ func SCNetworkConnectionStop(connection SCNetworkConnectionRef, forceDisconnect 
 var _sCNetworkConnectionUnscheduleFromRunLoop func(connection SCNetworkConnectionRef, runLoop corefoundation.CFRunLoopRef, runLoopMode corefoundation.CFStringRef) bool
 var _sCNetworkConnectionUnscheduleFromRunLoopErr error
 
-func trySCNetworkConnectionUnscheduleFromRunLoop(connection SCNetworkConnectionRef, runLoop corefoundation.CFRunLoopRef, runLoopMode corefoundation.CFStringRef) (bool, error) {
+// TrySCNetworkConnectionUnscheduleFromRunLoop is like [SCNetworkConnectionUnscheduleFromRunLoop] but returns an error
+// instead of panicking if SCNetworkConnectionUnscheduleFromRunLoop is unavailable at run time.
+func TrySCNetworkConnectionUnscheduleFromRunLoop(connection SCNetworkConnectionRef, runLoop corefoundation.CFRunLoopRef, runLoopMode corefoundation.CFStringRef) (bool, error) {
 	if _sCNetworkConnectionUnscheduleFromRunLoop == nil {
 		return false, symbolCallError("SCNetworkConnectionUnscheduleFromRunLoop", "10.3", _sCNetworkConnectionUnscheduleFromRunLoopErr)
 	}
@@ -1547,9 +1992,12 @@ func trySCNetworkConnectionUnscheduleFromRunLoop(connection SCNetworkConnectionR
 
 // SCNetworkConnectionUnscheduleFromRunLoop unschedules the specified connection from the specified run loop.
 //
+// It panics if SCNetworkConnectionUnscheduleFromRunLoop is unavailable at run time;
+// use [TrySCNetworkConnectionUnscheduleFromRunLoop] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/SystemConfiguration/SCNetworkConnectionUnscheduleFromRunLoop(_:_:_:)
 func SCNetworkConnectionUnscheduleFromRunLoop(connection SCNetworkConnectionRef, runLoop corefoundation.CFRunLoopRef, runLoopMode corefoundation.CFStringRef) bool {
-	result, callErr := trySCNetworkConnectionUnscheduleFromRunLoop(connection, runLoop, runLoopMode)
+	result, callErr := TrySCNetworkConnectionUnscheduleFromRunLoop(connection, runLoop, runLoopMode)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1559,7 +2007,9 @@ func SCNetworkConnectionUnscheduleFromRunLoop(connection SCNetworkConnectionRef,
 var _sCNetworkInterfaceCopyAll func() corefoundation.CFArrayRef
 var _sCNetworkInterfaceCopyAllErr error
 
-func trySCNetworkInterfaceCopyAll() (corefoundation.CFArrayRef, error) {
+// TrySCNetworkInterfaceCopyAll is like [SCNetworkInterfaceCopyAll] but returns an error
+// instead of panicking if SCNetworkInterfaceCopyAll is unavailable at run time.
+func TrySCNetworkInterfaceCopyAll() (corefoundation.CFArrayRef, error) {
 	if _sCNetworkInterfaceCopyAll == nil {
 		return *new(corefoundation.CFArrayRef), symbolCallError("SCNetworkInterfaceCopyAll", "10.4", _sCNetworkInterfaceCopyAllErr)
 	}
@@ -1568,9 +2018,12 @@ func trySCNetworkInterfaceCopyAll() (corefoundation.CFArrayRef, error) {
 
 // SCNetworkInterfaceCopyAll returns all network-capable interfaces on the system.
 //
+// It panics if SCNetworkInterfaceCopyAll is unavailable at run time;
+// use [TrySCNetworkInterfaceCopyAll] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/SystemConfiguration/SCNetworkInterfaceCopyAll()
 func SCNetworkInterfaceCopyAll() corefoundation.CFArrayRef {
-	result, callErr := trySCNetworkInterfaceCopyAll()
+	result, callErr := TrySCNetworkInterfaceCopyAll()
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1580,7 +2033,9 @@ func SCNetworkInterfaceCopyAll() corefoundation.CFArrayRef {
 var _sCNetworkInterfaceCopyMTU func(interface_ SCNetworkInterfaceRef, mtu_cur *int32, mtu_min *int32, mtu_max *int32) bool
 var _sCNetworkInterfaceCopyMTUErr error
 
-func trySCNetworkInterfaceCopyMTU(interface_ SCNetworkInterfaceRef, mtu_cur *int32, mtu_min *int32, mtu_max *int32) (bool, error) {
+// TrySCNetworkInterfaceCopyMTU is like [SCNetworkInterfaceCopyMTU] but returns an error
+// instead of panicking if SCNetworkInterfaceCopyMTU is unavailable at run time.
+func TrySCNetworkInterfaceCopyMTU(interface_ SCNetworkInterfaceRef, mtu_cur *int32, mtu_min *int32, mtu_max *int32) (bool, error) {
 	if _sCNetworkInterfaceCopyMTU == nil {
 		return false, symbolCallError("SCNetworkInterfaceCopyMTU", "10.5", _sCNetworkInterfaceCopyMTUErr)
 	}
@@ -1589,9 +2044,12 @@ func trySCNetworkInterfaceCopyMTU(interface_ SCNetworkInterfaceRef, mtu_cur *int
 
 // SCNetworkInterfaceCopyMTU returns the current MTU setting and the range of allowable values for the specified network interface.
 //
+// It panics if SCNetworkInterfaceCopyMTU is unavailable at run time;
+// use [TrySCNetworkInterfaceCopyMTU] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/SystemConfiguration/SCNetworkInterfaceCopyMTU(_:_:_:_:)
 func SCNetworkInterfaceCopyMTU(interface_ SCNetworkInterfaceRef, mtu_cur *int32, mtu_min *int32, mtu_max *int32) bool {
-	result, callErr := trySCNetworkInterfaceCopyMTU(interface_, mtu_cur, mtu_min, mtu_max)
+	result, callErr := TrySCNetworkInterfaceCopyMTU(interface_, mtu_cur, mtu_min, mtu_max)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1601,7 +2059,9 @@ func SCNetworkInterfaceCopyMTU(interface_ SCNetworkInterfaceRef, mtu_cur *int32,
 var _sCNetworkInterfaceCopyMediaOptions func(interface_ SCNetworkInterfaceRef, current *corefoundation.CFDictionaryRef, active *corefoundation.CFDictionaryRef, available *corefoundation.CFArrayRef, filter bool) bool
 var _sCNetworkInterfaceCopyMediaOptionsErr error
 
-func trySCNetworkInterfaceCopyMediaOptions(interface_ SCNetworkInterfaceRef, current *corefoundation.CFDictionaryRef, active *corefoundation.CFDictionaryRef, available *corefoundation.CFArrayRef, filter bool) (bool, error) {
+// TrySCNetworkInterfaceCopyMediaOptions is like [SCNetworkInterfaceCopyMediaOptions] but returns an error
+// instead of panicking if SCNetworkInterfaceCopyMediaOptions is unavailable at run time.
+func TrySCNetworkInterfaceCopyMediaOptions(interface_ SCNetworkInterfaceRef, current *corefoundation.CFDictionaryRef, active *corefoundation.CFDictionaryRef, available *corefoundation.CFArrayRef, filter bool) (bool, error) {
 	if _sCNetworkInterfaceCopyMediaOptions == nil {
 		return false, symbolCallError("SCNetworkInterfaceCopyMediaOptions", "10.5", _sCNetworkInterfaceCopyMediaOptionsErr)
 	}
@@ -1610,9 +2070,12 @@ func trySCNetworkInterfaceCopyMediaOptions(interface_ SCNetworkInterfaceRef, cur
 
 // SCNetworkInterfaceCopyMediaOptions returns information media options for the specified network interface.
 //
+// It panics if SCNetworkInterfaceCopyMediaOptions is unavailable at run time;
+// use [TrySCNetworkInterfaceCopyMediaOptions] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/SystemConfiguration/SCNetworkInterfaceCopyMediaOptions(_:_:_:_:_:)
 func SCNetworkInterfaceCopyMediaOptions(interface_ SCNetworkInterfaceRef, current *corefoundation.CFDictionaryRef, active *corefoundation.CFDictionaryRef, available *corefoundation.CFArrayRef, filter bool) bool {
-	result, callErr := trySCNetworkInterfaceCopyMediaOptions(interface_, current, active, available, filter)
+	result, callErr := TrySCNetworkInterfaceCopyMediaOptions(interface_, current, active, available, filter)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1622,7 +2085,9 @@ func SCNetworkInterfaceCopyMediaOptions(interface_ SCNetworkInterfaceRef, curren
 var _sCNetworkInterfaceCopyMediaSubTypeOptions func(available corefoundation.CFArrayRef, subType corefoundation.CFStringRef) corefoundation.CFArrayRef
 var _sCNetworkInterfaceCopyMediaSubTypeOptionsErr error
 
-func trySCNetworkInterfaceCopyMediaSubTypeOptions(available corefoundation.CFArrayRef, subType corefoundation.CFStringRef) (corefoundation.CFArrayRef, error) {
+// TrySCNetworkInterfaceCopyMediaSubTypeOptions is like [SCNetworkInterfaceCopyMediaSubTypeOptions] but returns an error
+// instead of panicking if SCNetworkInterfaceCopyMediaSubTypeOptions is unavailable at run time.
+func TrySCNetworkInterfaceCopyMediaSubTypeOptions(available corefoundation.CFArrayRef, subType corefoundation.CFStringRef) (corefoundation.CFArrayRef, error) {
 	if _sCNetworkInterfaceCopyMediaSubTypeOptions == nil {
 		return *new(corefoundation.CFArrayRef), symbolCallError("SCNetworkInterfaceCopyMediaSubTypeOptions", "10.5", _sCNetworkInterfaceCopyMediaSubTypeOptionsErr)
 	}
@@ -1631,9 +2096,12 @@ func trySCNetworkInterfaceCopyMediaSubTypeOptions(available corefoundation.CFArr
 
 // SCNetworkInterfaceCopyMediaSubTypeOptions returns a list of available media options for the specified interface configuration options and subtype.
 //
+// It panics if SCNetworkInterfaceCopyMediaSubTypeOptions is unavailable at run time;
+// use [TrySCNetworkInterfaceCopyMediaSubTypeOptions] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/SystemConfiguration/SCNetworkInterfaceCopyMediaSubTypeOptions(_:_:)
 func SCNetworkInterfaceCopyMediaSubTypeOptions(available corefoundation.CFArrayRef, subType corefoundation.CFStringRef) corefoundation.CFArrayRef {
-	result, callErr := trySCNetworkInterfaceCopyMediaSubTypeOptions(available, subType)
+	result, callErr := TrySCNetworkInterfaceCopyMediaSubTypeOptions(available, subType)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1643,7 +2111,9 @@ func SCNetworkInterfaceCopyMediaSubTypeOptions(available corefoundation.CFArrayR
 var _sCNetworkInterfaceCopyMediaSubTypes func(available corefoundation.CFArrayRef) corefoundation.CFArrayRef
 var _sCNetworkInterfaceCopyMediaSubTypesErr error
 
-func trySCNetworkInterfaceCopyMediaSubTypes(available corefoundation.CFArrayRef) (corefoundation.CFArrayRef, error) {
+// TrySCNetworkInterfaceCopyMediaSubTypes is like [SCNetworkInterfaceCopyMediaSubTypes] but returns an error
+// instead of panicking if SCNetworkInterfaceCopyMediaSubTypes is unavailable at run time.
+func TrySCNetworkInterfaceCopyMediaSubTypes(available corefoundation.CFArrayRef) (corefoundation.CFArrayRef, error) {
 	if _sCNetworkInterfaceCopyMediaSubTypes == nil {
 		return *new(corefoundation.CFArrayRef), symbolCallError("SCNetworkInterfaceCopyMediaSubTypes", "10.5", _sCNetworkInterfaceCopyMediaSubTypesErr)
 	}
@@ -1652,9 +2122,12 @@ func trySCNetworkInterfaceCopyMediaSubTypes(available corefoundation.CFArrayRef)
 
 // SCNetworkInterfaceCopyMediaSubTypes returns a list of available media subtypes for the specified interface configuration options.
 //
+// It panics if SCNetworkInterfaceCopyMediaSubTypes is unavailable at run time;
+// use [TrySCNetworkInterfaceCopyMediaSubTypes] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/SystemConfiguration/SCNetworkInterfaceCopyMediaSubTypes(_:)
 func SCNetworkInterfaceCopyMediaSubTypes(available corefoundation.CFArrayRef) corefoundation.CFArrayRef {
-	result, callErr := trySCNetworkInterfaceCopyMediaSubTypes(available)
+	result, callErr := TrySCNetworkInterfaceCopyMediaSubTypes(available)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1664,7 +2137,9 @@ func SCNetworkInterfaceCopyMediaSubTypes(available corefoundation.CFArrayRef) co
 var _sCNetworkInterfaceCreateWithInterface func(interface_ SCNetworkInterfaceRef, interfaceType corefoundation.CFStringRef) SCNetworkInterfaceRef
 var _sCNetworkInterfaceCreateWithInterfaceErr error
 
-func trySCNetworkInterfaceCreateWithInterface(interface_ SCNetworkInterfaceRef, interfaceType corefoundation.CFStringRef) (SCNetworkInterfaceRef, error) {
+// TrySCNetworkInterfaceCreateWithInterface is like [SCNetworkInterfaceCreateWithInterface] but returns an error
+// instead of panicking if SCNetworkInterfaceCreateWithInterface is unavailable at run time.
+func TrySCNetworkInterfaceCreateWithInterface(interface_ SCNetworkInterfaceRef, interfaceType corefoundation.CFStringRef) (SCNetworkInterfaceRef, error) {
 	if _sCNetworkInterfaceCreateWithInterface == nil {
 		return *new(SCNetworkInterfaceRef), symbolCallError("SCNetworkInterfaceCreateWithInterface", "10.4", _sCNetworkInterfaceCreateWithInterfaceErr)
 	}
@@ -1673,9 +2148,12 @@ func trySCNetworkInterfaceCreateWithInterface(interface_ SCNetworkInterfaceRef, 
 
 // SCNetworkInterfaceCreateWithInterface creates a new network interface layered on top of the specified interface.
 //
+// It panics if SCNetworkInterfaceCreateWithInterface is unavailable at run time;
+// use [TrySCNetworkInterfaceCreateWithInterface] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/SystemConfiguration/SCNetworkInterfaceCreateWithInterface(_:_:)
 func SCNetworkInterfaceCreateWithInterface(interface_ SCNetworkInterfaceRef, interfaceType corefoundation.CFStringRef) SCNetworkInterfaceRef {
-	result, callErr := trySCNetworkInterfaceCreateWithInterface(interface_, interfaceType)
+	result, callErr := TrySCNetworkInterfaceCreateWithInterface(interface_, interfaceType)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1685,7 +2163,9 @@ func SCNetworkInterfaceCreateWithInterface(interface_ SCNetworkInterfaceRef, int
 var _sCNetworkInterfaceForceConfigurationRefresh func(interface_ SCNetworkInterfaceRef) bool
 var _sCNetworkInterfaceForceConfigurationRefreshErr error
 
-func trySCNetworkInterfaceForceConfigurationRefresh(interface_ SCNetworkInterfaceRef) (bool, error) {
+// TrySCNetworkInterfaceForceConfigurationRefresh is like [SCNetworkInterfaceForceConfigurationRefresh] but returns an error
+// instead of panicking if SCNetworkInterfaceForceConfigurationRefresh is unavailable at run time.
+func TrySCNetworkInterfaceForceConfigurationRefresh(interface_ SCNetworkInterfaceRef) (bool, error) {
 	if _sCNetworkInterfaceForceConfigurationRefresh == nil {
 		return false, symbolCallError("SCNetworkInterfaceForceConfigurationRefresh", "10.5", _sCNetworkInterfaceForceConfigurationRefreshErr)
 	}
@@ -1694,9 +2174,12 @@ func trySCNetworkInterfaceForceConfigurationRefresh(interface_ SCNetworkInterfac
 
 // SCNetworkInterfaceForceConfigurationRefresh sends a notification to interested network configuration agents to immediately retry their configuration.
 //
+// It panics if SCNetworkInterfaceForceConfigurationRefresh is unavailable at run time;
+// use [TrySCNetworkInterfaceForceConfigurationRefresh] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/SystemConfiguration/SCNetworkInterfaceForceConfigurationRefresh(_:)
 func SCNetworkInterfaceForceConfigurationRefresh(interface_ SCNetworkInterfaceRef) bool {
-	result, callErr := trySCNetworkInterfaceForceConfigurationRefresh(interface_)
+	result, callErr := TrySCNetworkInterfaceForceConfigurationRefresh(interface_)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1706,7 +2189,9 @@ func SCNetworkInterfaceForceConfigurationRefresh(interface_ SCNetworkInterfaceRe
 var _sCNetworkInterfaceGetBSDName func(interface_ SCNetworkInterfaceRef) corefoundation.CFStringRef
 var _sCNetworkInterfaceGetBSDNameErr error
 
-func trySCNetworkInterfaceGetBSDName(interface_ SCNetworkInterfaceRef) (corefoundation.CFStringRef, error) {
+// TrySCNetworkInterfaceGetBSDName is like [SCNetworkInterfaceGetBSDName] but returns an error
+// instead of panicking if SCNetworkInterfaceGetBSDName is unavailable at run time.
+func TrySCNetworkInterfaceGetBSDName(interface_ SCNetworkInterfaceRef) (corefoundation.CFStringRef, error) {
 	if _sCNetworkInterfaceGetBSDName == nil {
 		return *new(corefoundation.CFStringRef), symbolCallError("SCNetworkInterfaceGetBSDName", "10.4", _sCNetworkInterfaceGetBSDNameErr)
 	}
@@ -1715,9 +2200,12 @@ func trySCNetworkInterfaceGetBSDName(interface_ SCNetworkInterfaceRef) (corefoun
 
 // SCNetworkInterfaceGetBSDName returns the BSD interface or device name for the specified interface.
 //
+// It panics if SCNetworkInterfaceGetBSDName is unavailable at run time;
+// use [TrySCNetworkInterfaceGetBSDName] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/SystemConfiguration/SCNetworkInterfaceGetBSDName(_:)
 func SCNetworkInterfaceGetBSDName(interface_ SCNetworkInterfaceRef) corefoundation.CFStringRef {
-	result, callErr := trySCNetworkInterfaceGetBSDName(interface_)
+	result, callErr := TrySCNetworkInterfaceGetBSDName(interface_)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1727,7 +2215,9 @@ func SCNetworkInterfaceGetBSDName(interface_ SCNetworkInterfaceRef) corefoundati
 var _sCNetworkInterfaceGetConfiguration func(interface_ SCNetworkInterfaceRef) corefoundation.CFDictionaryRef
 var _sCNetworkInterfaceGetConfigurationErr error
 
-func trySCNetworkInterfaceGetConfiguration(interface_ SCNetworkInterfaceRef) (corefoundation.CFDictionaryRef, error) {
+// TrySCNetworkInterfaceGetConfiguration is like [SCNetworkInterfaceGetConfiguration] but returns an error
+// instead of panicking if SCNetworkInterfaceGetConfiguration is unavailable at run time.
+func TrySCNetworkInterfaceGetConfiguration(interface_ SCNetworkInterfaceRef) (corefoundation.CFDictionaryRef, error) {
 	if _sCNetworkInterfaceGetConfiguration == nil {
 		return *new(corefoundation.CFDictionaryRef), symbolCallError("SCNetworkInterfaceGetConfiguration", "10.4", _sCNetworkInterfaceGetConfigurationErr)
 	}
@@ -1736,9 +2226,12 @@ func trySCNetworkInterfaceGetConfiguration(interface_ SCNetworkInterfaceRef) (co
 
 // SCNetworkInterfaceGetConfiguration returns the configuration settings associated with the specified interface.
 //
+// It panics if SCNetworkInterfaceGetConfiguration is unavailable at run time;
+// use [TrySCNetworkInterfaceGetConfiguration] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/SystemConfiguration/SCNetworkInterfaceGetConfiguration(_:)
 func SCNetworkInterfaceGetConfiguration(interface_ SCNetworkInterfaceRef) corefoundation.CFDictionaryRef {
-	result, callErr := trySCNetworkInterfaceGetConfiguration(interface_)
+	result, callErr := TrySCNetworkInterfaceGetConfiguration(interface_)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1748,7 +2241,9 @@ func SCNetworkInterfaceGetConfiguration(interface_ SCNetworkInterfaceRef) corefo
 var _sCNetworkInterfaceGetExtendedConfiguration func(interface_ SCNetworkInterfaceRef, extendedType corefoundation.CFStringRef) corefoundation.CFDictionaryRef
 var _sCNetworkInterfaceGetExtendedConfigurationErr error
 
-func trySCNetworkInterfaceGetExtendedConfiguration(interface_ SCNetworkInterfaceRef, extendedType corefoundation.CFStringRef) (corefoundation.CFDictionaryRef, error) {
+// TrySCNetworkInterfaceGetExtendedConfiguration is like [SCNetworkInterfaceGetExtendedConfiguration] but returns an error
+// instead of panicking if SCNetworkInterfaceGetExtendedConfiguration is unavailable at run time.
+func TrySCNetworkInterfaceGetExtendedConfiguration(interface_ SCNetworkInterfaceRef, extendedType corefoundation.CFStringRef) (corefoundation.CFDictionaryRef, error) {
 	if _sCNetworkInterfaceGetExtendedConfiguration == nil {
 		return *new(corefoundation.CFDictionaryRef), symbolCallError("SCNetworkInterfaceGetExtendedConfiguration", "10.5", _sCNetworkInterfaceGetExtendedConfigurationErr)
 	}
@@ -1757,9 +2252,12 @@ func trySCNetworkInterfaceGetExtendedConfiguration(interface_ SCNetworkInterface
 
 // SCNetworkInterfaceGetExtendedConfiguration returns the extended configuration settings associated with the specified interface.
 //
+// It panics if SCNetworkInterfaceGetExtendedConfiguration is unavailable at run time;
+// use [TrySCNetworkInterfaceGetExtendedConfiguration] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/SystemConfiguration/SCNetworkInterfaceGetExtendedConfiguration(_:_:)
 func SCNetworkInterfaceGetExtendedConfiguration(interface_ SCNetworkInterfaceRef, extendedType corefoundation.CFStringRef) corefoundation.CFDictionaryRef {
-	result, callErr := trySCNetworkInterfaceGetExtendedConfiguration(interface_, extendedType)
+	result, callErr := TrySCNetworkInterfaceGetExtendedConfiguration(interface_, extendedType)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1769,7 +2267,9 @@ func SCNetworkInterfaceGetExtendedConfiguration(interface_ SCNetworkInterfaceRef
 var _sCNetworkInterfaceGetHardwareAddressString func(interface_ SCNetworkInterfaceRef) corefoundation.CFStringRef
 var _sCNetworkInterfaceGetHardwareAddressStringErr error
 
-func trySCNetworkInterfaceGetHardwareAddressString(interface_ SCNetworkInterfaceRef) (corefoundation.CFStringRef, error) {
+// TrySCNetworkInterfaceGetHardwareAddressString is like [SCNetworkInterfaceGetHardwareAddressString] but returns an error
+// instead of panicking if SCNetworkInterfaceGetHardwareAddressString is unavailable at run time.
+func TrySCNetworkInterfaceGetHardwareAddressString(interface_ SCNetworkInterfaceRef) (corefoundation.CFStringRef, error) {
 	if _sCNetworkInterfaceGetHardwareAddressString == nil {
 		return *new(corefoundation.CFStringRef), symbolCallError("SCNetworkInterfaceGetHardwareAddressString", "10.4", _sCNetworkInterfaceGetHardwareAddressStringErr)
 	}
@@ -1778,9 +2278,12 @@ func trySCNetworkInterfaceGetHardwareAddressString(interface_ SCNetworkInterface
 
 // SCNetworkInterfaceGetHardwareAddressString returns a displayable link layer address for the specified interface.
 //
+// It panics if SCNetworkInterfaceGetHardwareAddressString is unavailable at run time;
+// use [TrySCNetworkInterfaceGetHardwareAddressString] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/SystemConfiguration/SCNetworkInterfaceGetHardwareAddressString(_:)
 func SCNetworkInterfaceGetHardwareAddressString(interface_ SCNetworkInterfaceRef) corefoundation.CFStringRef {
-	result, callErr := trySCNetworkInterfaceGetHardwareAddressString(interface_)
+	result, callErr := TrySCNetworkInterfaceGetHardwareAddressString(interface_)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1790,7 +2293,9 @@ func SCNetworkInterfaceGetHardwareAddressString(interface_ SCNetworkInterfaceRef
 var _sCNetworkInterfaceGetInterface func(interface_ SCNetworkInterfaceRef) SCNetworkInterfaceRef
 var _sCNetworkInterfaceGetInterfaceErr error
 
-func trySCNetworkInterfaceGetInterface(interface_ SCNetworkInterfaceRef) (SCNetworkInterfaceRef, error) {
+// TrySCNetworkInterfaceGetInterface is like [SCNetworkInterfaceGetInterface] but returns an error
+// instead of panicking if SCNetworkInterfaceGetInterface is unavailable at run time.
+func TrySCNetworkInterfaceGetInterface(interface_ SCNetworkInterfaceRef) (SCNetworkInterfaceRef, error) {
 	if _sCNetworkInterfaceGetInterface == nil {
 		return *new(SCNetworkInterfaceRef), symbolCallError("SCNetworkInterfaceGetInterface", "10.4", _sCNetworkInterfaceGetInterfaceErr)
 	}
@@ -1799,9 +2304,12 @@ func trySCNetworkInterfaceGetInterface(interface_ SCNetworkInterfaceRef) (SCNetw
 
 // SCNetworkInterfaceGetInterface returns the underlying interface, for layered network interfaces.
 //
+// It panics if SCNetworkInterfaceGetInterface is unavailable at run time;
+// use [TrySCNetworkInterfaceGetInterface] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/SystemConfiguration/SCNetworkInterfaceGetInterface(_:)
 func SCNetworkInterfaceGetInterface(interface_ SCNetworkInterfaceRef) SCNetworkInterfaceRef {
-	result, callErr := trySCNetworkInterfaceGetInterface(interface_)
+	result, callErr := TrySCNetworkInterfaceGetInterface(interface_)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1811,7 +2319,9 @@ func SCNetworkInterfaceGetInterface(interface_ SCNetworkInterfaceRef) SCNetworkI
 var _sCNetworkInterfaceGetInterfaceType func(interface_ SCNetworkInterfaceRef) corefoundation.CFStringRef
 var _sCNetworkInterfaceGetInterfaceTypeErr error
 
-func trySCNetworkInterfaceGetInterfaceType(interface_ SCNetworkInterfaceRef) (corefoundation.CFStringRef, error) {
+// TrySCNetworkInterfaceGetInterfaceType is like [SCNetworkInterfaceGetInterfaceType] but returns an error
+// instead of panicking if SCNetworkInterfaceGetInterfaceType is unavailable at run time.
+func TrySCNetworkInterfaceGetInterfaceType(interface_ SCNetworkInterfaceRef) (corefoundation.CFStringRef, error) {
 	if _sCNetworkInterfaceGetInterfaceType == nil {
 		return *new(corefoundation.CFStringRef), symbolCallError("SCNetworkInterfaceGetInterfaceType", "10.4", _sCNetworkInterfaceGetInterfaceTypeErr)
 	}
@@ -1820,9 +2330,12 @@ func trySCNetworkInterfaceGetInterfaceType(interface_ SCNetworkInterfaceRef) (co
 
 // SCNetworkInterfaceGetInterfaceType returns the network interface type of the specified interface.
 //
+// It panics if SCNetworkInterfaceGetInterfaceType is unavailable at run time;
+// use [TrySCNetworkInterfaceGetInterfaceType] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/SystemConfiguration/SCNetworkInterfaceGetInterfaceType(_:)
 func SCNetworkInterfaceGetInterfaceType(interface_ SCNetworkInterfaceRef) corefoundation.CFStringRef {
-	result, callErr := trySCNetworkInterfaceGetInterfaceType(interface_)
+	result, callErr := TrySCNetworkInterfaceGetInterfaceType(interface_)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1832,7 +2345,9 @@ func SCNetworkInterfaceGetInterfaceType(interface_ SCNetworkInterfaceRef) corefo
 var _sCNetworkInterfaceGetLocalizedDisplayName func(interface_ SCNetworkInterfaceRef) corefoundation.CFStringRef
 var _sCNetworkInterfaceGetLocalizedDisplayNameErr error
 
-func trySCNetworkInterfaceGetLocalizedDisplayName(interface_ SCNetworkInterfaceRef) (corefoundation.CFStringRef, error) {
+// TrySCNetworkInterfaceGetLocalizedDisplayName is like [SCNetworkInterfaceGetLocalizedDisplayName] but returns an error
+// instead of panicking if SCNetworkInterfaceGetLocalizedDisplayName is unavailable at run time.
+func TrySCNetworkInterfaceGetLocalizedDisplayName(interface_ SCNetworkInterfaceRef) (corefoundation.CFStringRef, error) {
 	if _sCNetworkInterfaceGetLocalizedDisplayName == nil {
 		return *new(corefoundation.CFStringRef), symbolCallError("SCNetworkInterfaceGetLocalizedDisplayName", "10.4", _sCNetworkInterfaceGetLocalizedDisplayNameErr)
 	}
@@ -1841,9 +2356,12 @@ func trySCNetworkInterfaceGetLocalizedDisplayName(interface_ SCNetworkInterfaceR
 
 // SCNetworkInterfaceGetLocalizedDisplayName returns the localized display name, such as “Ethernet” or “FireWire”, for the specified interface.
 //
+// It panics if SCNetworkInterfaceGetLocalizedDisplayName is unavailable at run time;
+// use [TrySCNetworkInterfaceGetLocalizedDisplayName] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/SystemConfiguration/SCNetworkInterfaceGetLocalizedDisplayName(_:)
 func SCNetworkInterfaceGetLocalizedDisplayName(interface_ SCNetworkInterfaceRef) corefoundation.CFStringRef {
-	result, callErr := trySCNetworkInterfaceGetLocalizedDisplayName(interface_)
+	result, callErr := TrySCNetworkInterfaceGetLocalizedDisplayName(interface_)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1853,7 +2371,9 @@ func SCNetworkInterfaceGetLocalizedDisplayName(interface_ SCNetworkInterfaceRef)
 var _sCNetworkInterfaceGetSupportedInterfaceTypes func(interface_ SCNetworkInterfaceRef) corefoundation.CFArrayRef
 var _sCNetworkInterfaceGetSupportedInterfaceTypesErr error
 
-func trySCNetworkInterfaceGetSupportedInterfaceTypes(interface_ SCNetworkInterfaceRef) (corefoundation.CFArrayRef, error) {
+// TrySCNetworkInterfaceGetSupportedInterfaceTypes is like [SCNetworkInterfaceGetSupportedInterfaceTypes] but returns an error
+// instead of panicking if SCNetworkInterfaceGetSupportedInterfaceTypes is unavailable at run time.
+func TrySCNetworkInterfaceGetSupportedInterfaceTypes(interface_ SCNetworkInterfaceRef) (corefoundation.CFArrayRef, error) {
 	if _sCNetworkInterfaceGetSupportedInterfaceTypes == nil {
 		return *new(corefoundation.CFArrayRef), symbolCallError("SCNetworkInterfaceGetSupportedInterfaceTypes", "10.4", _sCNetworkInterfaceGetSupportedInterfaceTypesErr)
 	}
@@ -1862,9 +2382,12 @@ func trySCNetworkInterfaceGetSupportedInterfaceTypes(interface_ SCNetworkInterfa
 
 // SCNetworkInterfaceGetSupportedInterfaceTypes identifies all of the network interface types, such as PPP, that can be layered on top of the specified interface.
 //
+// It panics if SCNetworkInterfaceGetSupportedInterfaceTypes is unavailable at run time;
+// use [TrySCNetworkInterfaceGetSupportedInterfaceTypes] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/SystemConfiguration/SCNetworkInterfaceGetSupportedInterfaceTypes(_:)
 func SCNetworkInterfaceGetSupportedInterfaceTypes(interface_ SCNetworkInterfaceRef) corefoundation.CFArrayRef {
-	result, callErr := trySCNetworkInterfaceGetSupportedInterfaceTypes(interface_)
+	result, callErr := TrySCNetworkInterfaceGetSupportedInterfaceTypes(interface_)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1874,7 +2397,9 @@ func SCNetworkInterfaceGetSupportedInterfaceTypes(interface_ SCNetworkInterfaceR
 var _sCNetworkInterfaceGetSupportedProtocolTypes func(interface_ SCNetworkInterfaceRef) corefoundation.CFArrayRef
 var _sCNetworkInterfaceGetSupportedProtocolTypesErr error
 
-func trySCNetworkInterfaceGetSupportedProtocolTypes(interface_ SCNetworkInterfaceRef) (corefoundation.CFArrayRef, error) {
+// TrySCNetworkInterfaceGetSupportedProtocolTypes is like [SCNetworkInterfaceGetSupportedProtocolTypes] but returns an error
+// instead of panicking if SCNetworkInterfaceGetSupportedProtocolTypes is unavailable at run time.
+func TrySCNetworkInterfaceGetSupportedProtocolTypes(interface_ SCNetworkInterfaceRef) (corefoundation.CFArrayRef, error) {
 	if _sCNetworkInterfaceGetSupportedProtocolTypes == nil {
 		return *new(corefoundation.CFArrayRef), symbolCallError("SCNetworkInterfaceGetSupportedProtocolTypes", "10.4", _sCNetworkInterfaceGetSupportedProtocolTypesErr)
 	}
@@ -1883,9 +2408,12 @@ func trySCNetworkInterfaceGetSupportedProtocolTypes(interface_ SCNetworkInterfac
 
 // SCNetworkInterfaceGetSupportedProtocolTypes identifies all of the network protocol types, such as IPv4 and IPv6, that can be layered on top of the specified interface.
 //
+// It panics if SCNetworkInterfaceGetSupportedProtocolTypes is unavailable at run time;
+// use [TrySCNetworkInterfaceGetSupportedProtocolTypes] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/SystemConfiguration/SCNetworkInterfaceGetSupportedProtocolTypes(_:)
 func SCNetworkInterfaceGetSupportedProtocolTypes(interface_ SCNetworkInterfaceRef) corefoundation.CFArrayRef {
-	result, callErr := trySCNetworkInterfaceGetSupportedProtocolTypes(interface_)
+	result, callErr := TrySCNetworkInterfaceGetSupportedProtocolTypes(interface_)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1895,7 +2423,9 @@ func SCNetworkInterfaceGetSupportedProtocolTypes(interface_ SCNetworkInterfaceRe
 var _sCNetworkInterfaceGetTypeID func() uint
 var _sCNetworkInterfaceGetTypeIDErr error
 
-func trySCNetworkInterfaceGetTypeID() (uint, error) {
+// TrySCNetworkInterfaceGetTypeID is like [SCNetworkInterfaceGetTypeID] but returns an error
+// instead of panicking if SCNetworkInterfaceGetTypeID is unavailable at run time.
+func TrySCNetworkInterfaceGetTypeID() (uint, error) {
 	if _sCNetworkInterfaceGetTypeID == nil {
 		return 0, symbolCallError("SCNetworkInterfaceGetTypeID", "10.4", _sCNetworkInterfaceGetTypeIDErr)
 	}
@@ -1904,9 +2434,40 @@ func trySCNetworkInterfaceGetTypeID() (uint, error) {
 
 // SCNetworkInterfaceGetTypeID returns the type identifier of all [SCNetworkInterface] instances.
 //
+// It panics if SCNetworkInterfaceGetTypeID is unavailable at run time;
+// use [TrySCNetworkInterfaceGetTypeID] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/SystemConfiguration/SCNetworkInterfaceGetTypeID()
 func SCNetworkInterfaceGetTypeID() uint {
-	result, callErr := trySCNetworkInterfaceGetTypeID()
+	result, callErr := TrySCNetworkInterfaceGetTypeID()
+	if callErr != nil {
+		panic(callErr)
+	}
+	return result
+}
+
+var _sCNetworkInterfaceRefreshConfiguration func(ifName corefoundation.CFStringRef) bool
+var _sCNetworkInterfaceRefreshConfigurationErr error
+
+// TrySCNetworkInterfaceRefreshConfiguration is like [SCNetworkInterfaceRefreshConfiguration] but returns an error
+// instead of panicking if SCNetworkInterfaceRefreshConfiguration is unavailable at run time.
+func TrySCNetworkInterfaceRefreshConfiguration(ifName corefoundation.CFStringRef) (bool, error) {
+	if _sCNetworkInterfaceRefreshConfiguration == nil {
+		return false, symbolCallError("SCNetworkInterfaceRefreshConfiguration", "10.1", _sCNetworkInterfaceRefreshConfigurationErr)
+	}
+	return _sCNetworkInterfaceRefreshConfiguration(ifName), nil
+}
+
+// SCNetworkInterfaceRefreshConfiguration sends a notification to interested configuration agents to have them immediately retry their configuration over a particular network interface.
+//
+// It panics if SCNetworkInterfaceRefreshConfiguration is unavailable at run time;
+// use [TrySCNetworkInterfaceRefreshConfiguration] to get an error instead.
+//
+// Deprecated: Deprecated since macOS 10.5. Use the [SCNetworkInterfaceForceConfigurationRefresh(_:)](<https://developer.apple.com/documentation/SystemConfiguration/SCNetworkInterfaceForceConfigurationRefresh(_:)>) function instead.
+//
+// See: https://developer.apple.com/documentation/SystemConfiguration/SCNetworkInterfaceRefreshConfiguration
+func SCNetworkInterfaceRefreshConfiguration(ifName corefoundation.CFStringRef) bool {
+	result, callErr := TrySCNetworkInterfaceRefreshConfiguration(ifName)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1916,7 +2477,9 @@ func SCNetworkInterfaceGetTypeID() uint {
 var _sCNetworkInterfaceSetConfiguration func(interface_ SCNetworkInterfaceRef, config corefoundation.CFDictionaryRef) bool
 var _sCNetworkInterfaceSetConfigurationErr error
 
-func trySCNetworkInterfaceSetConfiguration(interface_ SCNetworkInterfaceRef, config corefoundation.CFDictionaryRef) (bool, error) {
+// TrySCNetworkInterfaceSetConfiguration is like [SCNetworkInterfaceSetConfiguration] but returns an error
+// instead of panicking if SCNetworkInterfaceSetConfiguration is unavailable at run time.
+func TrySCNetworkInterfaceSetConfiguration(interface_ SCNetworkInterfaceRef, config corefoundation.CFDictionaryRef) (bool, error) {
 	if _sCNetworkInterfaceSetConfiguration == nil {
 		return false, symbolCallError("SCNetworkInterfaceSetConfiguration", "10.4", _sCNetworkInterfaceSetConfigurationErr)
 	}
@@ -1925,9 +2488,12 @@ func trySCNetworkInterfaceSetConfiguration(interface_ SCNetworkInterfaceRef, con
 
 // SCNetworkInterfaceSetConfiguration stores the configuration settings for the specified interface.
 //
+// It panics if SCNetworkInterfaceSetConfiguration is unavailable at run time;
+// use [TrySCNetworkInterfaceSetConfiguration] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/SystemConfiguration/SCNetworkInterfaceSetConfiguration(_:_:)
 func SCNetworkInterfaceSetConfiguration(interface_ SCNetworkInterfaceRef, config corefoundation.CFDictionaryRef) bool {
-	result, callErr := trySCNetworkInterfaceSetConfiguration(interface_, config)
+	result, callErr := TrySCNetworkInterfaceSetConfiguration(interface_, config)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1937,7 +2503,9 @@ func SCNetworkInterfaceSetConfiguration(interface_ SCNetworkInterfaceRef, config
 var _sCNetworkInterfaceSetExtendedConfiguration func(interface_ SCNetworkInterfaceRef, extendedType corefoundation.CFStringRef, config corefoundation.CFDictionaryRef) bool
 var _sCNetworkInterfaceSetExtendedConfigurationErr error
 
-func trySCNetworkInterfaceSetExtendedConfiguration(interface_ SCNetworkInterfaceRef, extendedType corefoundation.CFStringRef, config corefoundation.CFDictionaryRef) (bool, error) {
+// TrySCNetworkInterfaceSetExtendedConfiguration is like [SCNetworkInterfaceSetExtendedConfiguration] but returns an error
+// instead of panicking if SCNetworkInterfaceSetExtendedConfiguration is unavailable at run time.
+func TrySCNetworkInterfaceSetExtendedConfiguration(interface_ SCNetworkInterfaceRef, extendedType corefoundation.CFStringRef, config corefoundation.CFDictionaryRef) (bool, error) {
 	if _sCNetworkInterfaceSetExtendedConfiguration == nil {
 		return false, symbolCallError("SCNetworkInterfaceSetExtendedConfiguration", "10.5", _sCNetworkInterfaceSetExtendedConfigurationErr)
 	}
@@ -1946,9 +2514,12 @@ func trySCNetworkInterfaceSetExtendedConfiguration(interface_ SCNetworkInterface
 
 // SCNetworkInterfaceSetExtendedConfiguration stores the extended configuration settings for the specified interface.
 //
+// It panics if SCNetworkInterfaceSetExtendedConfiguration is unavailable at run time;
+// use [TrySCNetworkInterfaceSetExtendedConfiguration] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/SystemConfiguration/SCNetworkInterfaceSetExtendedConfiguration(_:_:_:)
 func SCNetworkInterfaceSetExtendedConfiguration(interface_ SCNetworkInterfaceRef, extendedType corefoundation.CFStringRef, config corefoundation.CFDictionaryRef) bool {
-	result, callErr := trySCNetworkInterfaceSetExtendedConfiguration(interface_, extendedType, config)
+	result, callErr := TrySCNetworkInterfaceSetExtendedConfiguration(interface_, extendedType, config)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1958,7 +2529,9 @@ func SCNetworkInterfaceSetExtendedConfiguration(interface_ SCNetworkInterfaceRef
 var _sCNetworkInterfaceSetMTU func(interface_ SCNetworkInterfaceRef, mtu int32) bool
 var _sCNetworkInterfaceSetMTUErr error
 
-func trySCNetworkInterfaceSetMTU(interface_ SCNetworkInterfaceRef, mtu int32) (bool, error) {
+// TrySCNetworkInterfaceSetMTU is like [SCNetworkInterfaceSetMTU] but returns an error
+// instead of panicking if SCNetworkInterfaceSetMTU is unavailable at run time.
+func TrySCNetworkInterfaceSetMTU(interface_ SCNetworkInterfaceRef, mtu int32) (bool, error) {
 	if _sCNetworkInterfaceSetMTU == nil {
 		return false, symbolCallError("SCNetworkInterfaceSetMTU", "10.5", _sCNetworkInterfaceSetMTUErr)
 	}
@@ -1967,9 +2540,12 @@ func trySCNetworkInterfaceSetMTU(interface_ SCNetworkInterfaceRef, mtu int32) (b
 
 // SCNetworkInterfaceSetMTU sets the requested MTU setting for the specified network interface.
 //
+// It panics if SCNetworkInterfaceSetMTU is unavailable at run time;
+// use [TrySCNetworkInterfaceSetMTU] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/SystemConfiguration/SCNetworkInterfaceSetMTU(_:_:)
 func SCNetworkInterfaceSetMTU(interface_ SCNetworkInterfaceRef, mtu int32) bool {
-	result, callErr := trySCNetworkInterfaceSetMTU(interface_, mtu)
+	result, callErr := TrySCNetworkInterfaceSetMTU(interface_, mtu)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1979,7 +2555,9 @@ func SCNetworkInterfaceSetMTU(interface_ SCNetworkInterfaceRef, mtu int32) bool 
 var _sCNetworkInterfaceSetMediaOptions func(interface_ SCNetworkInterfaceRef, subtype corefoundation.CFStringRef, options corefoundation.CFArrayRef) bool
 var _sCNetworkInterfaceSetMediaOptionsErr error
 
-func trySCNetworkInterfaceSetMediaOptions(interface_ SCNetworkInterfaceRef, subtype corefoundation.CFStringRef, options corefoundation.CFArrayRef) (bool, error) {
+// TrySCNetworkInterfaceSetMediaOptions is like [SCNetworkInterfaceSetMediaOptions] but returns an error
+// instead of panicking if SCNetworkInterfaceSetMediaOptions is unavailable at run time.
+func TrySCNetworkInterfaceSetMediaOptions(interface_ SCNetworkInterfaceRef, subtype corefoundation.CFStringRef, options corefoundation.CFArrayRef) (bool, error) {
 	if _sCNetworkInterfaceSetMediaOptions == nil {
 		return false, symbolCallError("SCNetworkInterfaceSetMediaOptions", "10.5", _sCNetworkInterfaceSetMediaOptionsErr)
 	}
@@ -1988,9 +2566,12 @@ func trySCNetworkInterfaceSetMediaOptions(interface_ SCNetworkInterfaceRef, subt
 
 // SCNetworkInterfaceSetMediaOptions sets the requested media subtype and options for the specified network interface.
 //
+// It panics if SCNetworkInterfaceSetMediaOptions is unavailable at run time;
+// use [TrySCNetworkInterfaceSetMediaOptions] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/SystemConfiguration/SCNetworkInterfaceSetMediaOptions(_:_:_:)
 func SCNetworkInterfaceSetMediaOptions(interface_ SCNetworkInterfaceRef, subtype corefoundation.CFStringRef, options corefoundation.CFArrayRef) bool {
-	result, callErr := trySCNetworkInterfaceSetMediaOptions(interface_, subtype, options)
+	result, callErr := TrySCNetworkInterfaceSetMediaOptions(interface_, subtype, options)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -2000,7 +2581,9 @@ func SCNetworkInterfaceSetMediaOptions(interface_ SCNetworkInterfaceRef, subtype
 var _sCNetworkProtocolGetConfiguration func(protocol_ SCNetworkProtocolRef) corefoundation.CFDictionaryRef
 var _sCNetworkProtocolGetConfigurationErr error
 
-func trySCNetworkProtocolGetConfiguration(protocol_ SCNetworkProtocolRef) (corefoundation.CFDictionaryRef, error) {
+// TrySCNetworkProtocolGetConfiguration is like [SCNetworkProtocolGetConfiguration] but returns an error
+// instead of panicking if SCNetworkProtocolGetConfiguration is unavailable at run time.
+func TrySCNetworkProtocolGetConfiguration(protocol_ SCNetworkProtocolRef) (corefoundation.CFDictionaryRef, error) {
 	if _sCNetworkProtocolGetConfiguration == nil {
 		return *new(corefoundation.CFDictionaryRef), symbolCallError("SCNetworkProtocolGetConfiguration", "10.4", _sCNetworkProtocolGetConfigurationErr)
 	}
@@ -2009,9 +2592,12 @@ func trySCNetworkProtocolGetConfiguration(protocol_ SCNetworkProtocolRef) (coref
 
 // SCNetworkProtocolGetConfiguration returns the configuration settings associated with the specified protocol.
 //
+// It panics if SCNetworkProtocolGetConfiguration is unavailable at run time;
+// use [TrySCNetworkProtocolGetConfiguration] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/SystemConfiguration/SCNetworkProtocolGetConfiguration(_:)
 func SCNetworkProtocolGetConfiguration(protocol_ SCNetworkProtocolRef) corefoundation.CFDictionaryRef {
-	result, callErr := trySCNetworkProtocolGetConfiguration(protocol_)
+	result, callErr := TrySCNetworkProtocolGetConfiguration(protocol_)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -2021,7 +2607,9 @@ func SCNetworkProtocolGetConfiguration(protocol_ SCNetworkProtocolRef) corefound
 var _sCNetworkProtocolGetEnabled func(protocol_ SCNetworkProtocolRef) bool
 var _sCNetworkProtocolGetEnabledErr error
 
-func trySCNetworkProtocolGetEnabled(protocol_ SCNetworkProtocolRef) (bool, error) {
+// TrySCNetworkProtocolGetEnabled is like [SCNetworkProtocolGetEnabled] but returns an error
+// instead of panicking if SCNetworkProtocolGetEnabled is unavailable at run time.
+func TrySCNetworkProtocolGetEnabled(protocol_ SCNetworkProtocolRef) (bool, error) {
 	if _sCNetworkProtocolGetEnabled == nil {
 		return false, symbolCallError("SCNetworkProtocolGetEnabled", "10.4", _sCNetworkProtocolGetEnabledErr)
 	}
@@ -2030,9 +2618,12 @@ func trySCNetworkProtocolGetEnabled(protocol_ SCNetworkProtocolRef) (bool, error
 
 // SCNetworkProtocolGetEnabled returns a Boolean value indicating whether the specified protocol is enabled.
 //
+// It panics if SCNetworkProtocolGetEnabled is unavailable at run time;
+// use [TrySCNetworkProtocolGetEnabled] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/SystemConfiguration/SCNetworkProtocolGetEnabled(_:)
 func SCNetworkProtocolGetEnabled(protocol_ SCNetworkProtocolRef) bool {
-	result, callErr := trySCNetworkProtocolGetEnabled(protocol_)
+	result, callErr := TrySCNetworkProtocolGetEnabled(protocol_)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -2042,7 +2633,9 @@ func SCNetworkProtocolGetEnabled(protocol_ SCNetworkProtocolRef) bool {
 var _sCNetworkProtocolGetProtocolType func(protocol_ SCNetworkProtocolRef) corefoundation.CFStringRef
 var _sCNetworkProtocolGetProtocolTypeErr error
 
-func trySCNetworkProtocolGetProtocolType(protocol_ SCNetworkProtocolRef) (corefoundation.CFStringRef, error) {
+// TrySCNetworkProtocolGetProtocolType is like [SCNetworkProtocolGetProtocolType] but returns an error
+// instead of panicking if SCNetworkProtocolGetProtocolType is unavailable at run time.
+func TrySCNetworkProtocolGetProtocolType(protocol_ SCNetworkProtocolRef) (corefoundation.CFStringRef, error) {
 	if _sCNetworkProtocolGetProtocolType == nil {
 		return *new(corefoundation.CFStringRef), symbolCallError("SCNetworkProtocolGetProtocolType", "10.4", _sCNetworkProtocolGetProtocolTypeErr)
 	}
@@ -2051,9 +2644,12 @@ func trySCNetworkProtocolGetProtocolType(protocol_ SCNetworkProtocolRef) (corefo
 
 // SCNetworkProtocolGetProtocolType returns the type of the specified network protocol.
 //
+// It panics if SCNetworkProtocolGetProtocolType is unavailable at run time;
+// use [TrySCNetworkProtocolGetProtocolType] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/SystemConfiguration/SCNetworkProtocolGetProtocolType(_:)
 func SCNetworkProtocolGetProtocolType(protocol_ SCNetworkProtocolRef) corefoundation.CFStringRef {
-	result, callErr := trySCNetworkProtocolGetProtocolType(protocol_)
+	result, callErr := TrySCNetworkProtocolGetProtocolType(protocol_)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -2063,7 +2659,9 @@ func SCNetworkProtocolGetProtocolType(protocol_ SCNetworkProtocolRef) corefounda
 var _sCNetworkProtocolGetTypeID func() uint
 var _sCNetworkProtocolGetTypeIDErr error
 
-func trySCNetworkProtocolGetTypeID() (uint, error) {
+// TrySCNetworkProtocolGetTypeID is like [SCNetworkProtocolGetTypeID] but returns an error
+// instead of panicking if SCNetworkProtocolGetTypeID is unavailable at run time.
+func TrySCNetworkProtocolGetTypeID() (uint, error) {
 	if _sCNetworkProtocolGetTypeID == nil {
 		return 0, symbolCallError("SCNetworkProtocolGetTypeID", "10.4", _sCNetworkProtocolGetTypeIDErr)
 	}
@@ -2072,9 +2670,12 @@ func trySCNetworkProtocolGetTypeID() (uint, error) {
 
 // SCNetworkProtocolGetTypeID returns the type identifier of all [SCNetworkProtocol] instances.
 //
+// It panics if SCNetworkProtocolGetTypeID is unavailable at run time;
+// use [TrySCNetworkProtocolGetTypeID] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/SystemConfiguration/SCNetworkProtocolGetTypeID()
 func SCNetworkProtocolGetTypeID() uint {
-	result, callErr := trySCNetworkProtocolGetTypeID()
+	result, callErr := TrySCNetworkProtocolGetTypeID()
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -2084,7 +2685,9 @@ func SCNetworkProtocolGetTypeID() uint {
 var _sCNetworkProtocolSetConfiguration func(protocol_ SCNetworkProtocolRef, config corefoundation.CFDictionaryRef) bool
 var _sCNetworkProtocolSetConfigurationErr error
 
-func trySCNetworkProtocolSetConfiguration(protocol_ SCNetworkProtocolRef, config corefoundation.CFDictionaryRef) (bool, error) {
+// TrySCNetworkProtocolSetConfiguration is like [SCNetworkProtocolSetConfiguration] but returns an error
+// instead of panicking if SCNetworkProtocolSetConfiguration is unavailable at run time.
+func TrySCNetworkProtocolSetConfiguration(protocol_ SCNetworkProtocolRef, config corefoundation.CFDictionaryRef) (bool, error) {
 	if _sCNetworkProtocolSetConfiguration == nil {
 		return false, symbolCallError("SCNetworkProtocolSetConfiguration", "10.4", _sCNetworkProtocolSetConfigurationErr)
 	}
@@ -2093,9 +2696,12 @@ func trySCNetworkProtocolSetConfiguration(protocol_ SCNetworkProtocolRef, config
 
 // SCNetworkProtocolSetConfiguration stores the configuration settings for the specified network protocol.
 //
+// It panics if SCNetworkProtocolSetConfiguration is unavailable at run time;
+// use [TrySCNetworkProtocolSetConfiguration] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/SystemConfiguration/SCNetworkProtocolSetConfiguration(_:_:)
 func SCNetworkProtocolSetConfiguration(protocol_ SCNetworkProtocolRef, config corefoundation.CFDictionaryRef) bool {
-	result, callErr := trySCNetworkProtocolSetConfiguration(protocol_, config)
+	result, callErr := TrySCNetworkProtocolSetConfiguration(protocol_, config)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -2105,7 +2711,9 @@ func SCNetworkProtocolSetConfiguration(protocol_ SCNetworkProtocolRef, config co
 var _sCNetworkProtocolSetEnabled func(protocol_ SCNetworkProtocolRef, enabled bool) bool
 var _sCNetworkProtocolSetEnabledErr error
 
-func trySCNetworkProtocolSetEnabled(protocol_ SCNetworkProtocolRef, enabled bool) (bool, error) {
+// TrySCNetworkProtocolSetEnabled is like [SCNetworkProtocolSetEnabled] but returns an error
+// instead of panicking if SCNetworkProtocolSetEnabled is unavailable at run time.
+func TrySCNetworkProtocolSetEnabled(protocol_ SCNetworkProtocolRef, enabled bool) (bool, error) {
 	if _sCNetworkProtocolSetEnabled == nil {
 		return false, symbolCallError("SCNetworkProtocolSetEnabled", "10.4", _sCNetworkProtocolSetEnabledErr)
 	}
@@ -2114,9 +2722,12 @@ func trySCNetworkProtocolSetEnabled(protocol_ SCNetworkProtocolRef, enabled bool
 
 // SCNetworkProtocolSetEnabled enables or disables the specified protocol.
 //
+// It panics if SCNetworkProtocolSetEnabled is unavailable at run time;
+// use [TrySCNetworkProtocolSetEnabled] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/SystemConfiguration/SCNetworkProtocolSetEnabled(_:_:)
 func SCNetworkProtocolSetEnabled(protocol_ SCNetworkProtocolRef, enabled bool) bool {
-	result, callErr := trySCNetworkProtocolSetEnabled(protocol_, enabled)
+	result, callErr := TrySCNetworkProtocolSetEnabled(protocol_, enabled)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -2126,7 +2737,9 @@ func SCNetworkProtocolSetEnabled(protocol_ SCNetworkProtocolRef, enabled bool) b
 var _sCNetworkReachabilityCreateWithAddress func(allocator corefoundation.CFAllocatorRef, address unsafe.Pointer) SCNetworkReachabilityRef
 var _sCNetworkReachabilityCreateWithAddressErr error
 
-func trySCNetworkReachabilityCreateWithAddress(allocator corefoundation.CFAllocatorRef, address unsafe.Pointer) (SCNetworkReachabilityRef, error) {
+// TrySCNetworkReachabilityCreateWithAddress is like [SCNetworkReachabilityCreateWithAddress] but returns an error
+// instead of panicking if SCNetworkReachabilityCreateWithAddress is unavailable at run time.
+func TrySCNetworkReachabilityCreateWithAddress(allocator corefoundation.CFAllocatorRef, address unsafe.Pointer) (SCNetworkReachabilityRef, error) {
 	if _sCNetworkReachabilityCreateWithAddress == nil {
 		return *new(SCNetworkReachabilityRef), symbolCallError("SCNetworkReachabilityCreateWithAddress", "10.3", _sCNetworkReachabilityCreateWithAddressErr)
 	}
@@ -2135,11 +2748,14 @@ func trySCNetworkReachabilityCreateWithAddress(allocator corefoundation.CFAlloca
 
 // SCNetworkReachabilityCreateWithAddress creates a reachability reference to the specified network address.
 //
+// It panics if SCNetworkReachabilityCreateWithAddress is unavailable at run time;
+// use [TrySCNetworkReachabilityCreateWithAddress] to get an error instead.
+//
 // Deprecated: Deprecated since macOS 14.4.
 //
 // See: https://developer.apple.com/documentation/SystemConfiguration/SCNetworkReachabilityCreateWithAddress(_:_:)
 func SCNetworkReachabilityCreateWithAddress(allocator corefoundation.CFAllocatorRef, address unsafe.Pointer) SCNetworkReachabilityRef {
-	result, callErr := trySCNetworkReachabilityCreateWithAddress(allocator, address)
+	result, callErr := TrySCNetworkReachabilityCreateWithAddress(allocator, address)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -2149,7 +2765,9 @@ func SCNetworkReachabilityCreateWithAddress(allocator corefoundation.CFAllocator
 var _sCNetworkReachabilityCreateWithAddressPair func(allocator corefoundation.CFAllocatorRef, localAddress unsafe.Pointer, remoteAddress unsafe.Pointer) SCNetworkReachabilityRef
 var _sCNetworkReachabilityCreateWithAddressPairErr error
 
-func trySCNetworkReachabilityCreateWithAddressPair(allocator corefoundation.CFAllocatorRef, localAddress unsafe.Pointer, remoteAddress unsafe.Pointer) (SCNetworkReachabilityRef, error) {
+// TrySCNetworkReachabilityCreateWithAddressPair is like [SCNetworkReachabilityCreateWithAddressPair] but returns an error
+// instead of panicking if SCNetworkReachabilityCreateWithAddressPair is unavailable at run time.
+func TrySCNetworkReachabilityCreateWithAddressPair(allocator corefoundation.CFAllocatorRef, localAddress unsafe.Pointer, remoteAddress unsafe.Pointer) (SCNetworkReachabilityRef, error) {
 	if _sCNetworkReachabilityCreateWithAddressPair == nil {
 		return *new(SCNetworkReachabilityRef), symbolCallError("SCNetworkReachabilityCreateWithAddressPair", "10.3", _sCNetworkReachabilityCreateWithAddressPairErr)
 	}
@@ -2158,11 +2776,14 @@ func trySCNetworkReachabilityCreateWithAddressPair(allocator corefoundation.CFAl
 
 // SCNetworkReachabilityCreateWithAddressPair creates a reachability reference to the specified network address.
 //
+// It panics if SCNetworkReachabilityCreateWithAddressPair is unavailable at run time;
+// use [TrySCNetworkReachabilityCreateWithAddressPair] to get an error instead.
+//
 // Deprecated: Deprecated since macOS 14.4.
 //
 // See: https://developer.apple.com/documentation/SystemConfiguration/SCNetworkReachabilityCreateWithAddressPair(_:_:_:)
 func SCNetworkReachabilityCreateWithAddressPair(allocator corefoundation.CFAllocatorRef, localAddress unsafe.Pointer, remoteAddress unsafe.Pointer) SCNetworkReachabilityRef {
-	result, callErr := trySCNetworkReachabilityCreateWithAddressPair(allocator, localAddress, remoteAddress)
+	result, callErr := TrySCNetworkReachabilityCreateWithAddressPair(allocator, localAddress, remoteAddress)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -2172,7 +2793,9 @@ func SCNetworkReachabilityCreateWithAddressPair(allocator corefoundation.CFAlloc
 var _sCNetworkReachabilityCreateWithName func(allocator corefoundation.CFAllocatorRef, nodename string) SCNetworkReachabilityRef
 var _sCNetworkReachabilityCreateWithNameErr error
 
-func trySCNetworkReachabilityCreateWithName(allocator corefoundation.CFAllocatorRef, nodename string) (SCNetworkReachabilityRef, error) {
+// TrySCNetworkReachabilityCreateWithName is like [SCNetworkReachabilityCreateWithName] but returns an error
+// instead of panicking if SCNetworkReachabilityCreateWithName is unavailable at run time.
+func TrySCNetworkReachabilityCreateWithName(allocator corefoundation.CFAllocatorRef, nodename string) (SCNetworkReachabilityRef, error) {
 	if _sCNetworkReachabilityCreateWithName == nil {
 		return *new(SCNetworkReachabilityRef), symbolCallError("SCNetworkReachabilityCreateWithName", "10.3", _sCNetworkReachabilityCreateWithNameErr)
 	}
@@ -2181,11 +2804,14 @@ func trySCNetworkReachabilityCreateWithName(allocator corefoundation.CFAllocator
 
 // SCNetworkReachabilityCreateWithName creates a reachability reference to the specified network host or node name.
 //
+// It panics if SCNetworkReachabilityCreateWithName is unavailable at run time;
+// use [TrySCNetworkReachabilityCreateWithName] to get an error instead.
+//
 // Deprecated: Deprecated since macOS 14.4.
 //
 // See: https://developer.apple.com/documentation/SystemConfiguration/SCNetworkReachabilityCreateWithName(_:_:)
 func SCNetworkReachabilityCreateWithName(allocator corefoundation.CFAllocatorRef, nodename string) SCNetworkReachabilityRef {
-	result, callErr := trySCNetworkReachabilityCreateWithName(allocator, nodename)
+	result, callErr := TrySCNetworkReachabilityCreateWithName(allocator, nodename)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -2195,7 +2821,9 @@ func SCNetworkReachabilityCreateWithName(allocator corefoundation.CFAllocatorRef
 var _sCNetworkReachabilityGetFlags func(target SCNetworkReachabilityRef, flags *SCNetworkReachabilityFlags) bool
 var _sCNetworkReachabilityGetFlagsErr error
 
-func trySCNetworkReachabilityGetFlags(target SCNetworkReachabilityRef, flags *SCNetworkReachabilityFlags) (bool, error) {
+// TrySCNetworkReachabilityGetFlags is like [SCNetworkReachabilityGetFlags] but returns an error
+// instead of panicking if SCNetworkReachabilityGetFlags is unavailable at run time.
+func TrySCNetworkReachabilityGetFlags(target SCNetworkReachabilityRef, flags *SCNetworkReachabilityFlags) (bool, error) {
 	if _sCNetworkReachabilityGetFlags == nil {
 		return false, symbolCallError("SCNetworkReachabilityGetFlags", "10.3", _sCNetworkReachabilityGetFlagsErr)
 	}
@@ -2204,11 +2832,14 @@ func trySCNetworkReachabilityGetFlags(target SCNetworkReachabilityRef, flags *SC
 
 // SCNetworkReachabilityGetFlags determines if the specified network target is reachable using the current network configuration.
 //
+// It panics if SCNetworkReachabilityGetFlags is unavailable at run time;
+// use [TrySCNetworkReachabilityGetFlags] to get an error instead.
+//
 // Deprecated: Deprecated since macOS 14.4.
 //
 // See: https://developer.apple.com/documentation/SystemConfiguration/SCNetworkReachabilityGetFlags(_:_:)
 func SCNetworkReachabilityGetFlags(target SCNetworkReachabilityRef, flags *SCNetworkReachabilityFlags) bool {
-	result, callErr := trySCNetworkReachabilityGetFlags(target, flags)
+	result, callErr := TrySCNetworkReachabilityGetFlags(target, flags)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -2218,7 +2849,9 @@ func SCNetworkReachabilityGetFlags(target SCNetworkReachabilityRef, flags *SCNet
 var _sCNetworkReachabilityGetTypeID func() uint
 var _sCNetworkReachabilityGetTypeIDErr error
 
-func trySCNetworkReachabilityGetTypeID() (uint, error) {
+// TrySCNetworkReachabilityGetTypeID is like [SCNetworkReachabilityGetTypeID] but returns an error
+// instead of panicking if SCNetworkReachabilityGetTypeID is unavailable at run time.
+func TrySCNetworkReachabilityGetTypeID() (uint, error) {
 	if _sCNetworkReachabilityGetTypeID == nil {
 		return 0, symbolCallError("SCNetworkReachabilityGetTypeID", "10.3", _sCNetworkReachabilityGetTypeIDErr)
 	}
@@ -2227,11 +2860,14 @@ func trySCNetworkReachabilityGetTypeID() (uint, error) {
 
 // SCNetworkReachabilityGetTypeID returns the type identifier of all [SCNetworkReachability] instances.
 //
+// It panics if SCNetworkReachabilityGetTypeID is unavailable at run time;
+// use [TrySCNetworkReachabilityGetTypeID] to get an error instead.
+//
 // Deprecated: Deprecated since macOS 14.4.
 //
 // See: https://developer.apple.com/documentation/SystemConfiguration/SCNetworkReachabilityGetTypeID()
 func SCNetworkReachabilityGetTypeID() uint {
-	result, callErr := trySCNetworkReachabilityGetTypeID()
+	result, callErr := TrySCNetworkReachabilityGetTypeID()
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -2241,7 +2877,9 @@ func SCNetworkReachabilityGetTypeID() uint {
 var _sCNetworkReachabilityScheduleWithRunLoop func(target SCNetworkReachabilityRef, runLoop corefoundation.CFRunLoopRef, runLoopMode corefoundation.CFStringRef) bool
 var _sCNetworkReachabilityScheduleWithRunLoopErr error
 
-func trySCNetworkReachabilityScheduleWithRunLoop(target SCNetworkReachabilityRef, runLoop corefoundation.CFRunLoopRef, runLoopMode corefoundation.CFStringRef) (bool, error) {
+// TrySCNetworkReachabilityScheduleWithRunLoop is like [SCNetworkReachabilityScheduleWithRunLoop] but returns an error
+// instead of panicking if SCNetworkReachabilityScheduleWithRunLoop is unavailable at run time.
+func TrySCNetworkReachabilityScheduleWithRunLoop(target SCNetworkReachabilityRef, runLoop corefoundation.CFRunLoopRef, runLoopMode corefoundation.CFStringRef) (bool, error) {
 	if _sCNetworkReachabilityScheduleWithRunLoop == nil {
 		return false, symbolCallError("SCNetworkReachabilityScheduleWithRunLoop", "10.3", _sCNetworkReachabilityScheduleWithRunLoopErr)
 	}
@@ -2250,11 +2888,14 @@ func trySCNetworkReachabilityScheduleWithRunLoop(target SCNetworkReachabilityRef
 
 // SCNetworkReachabilityScheduleWithRunLoop schedules the specified network target with the specified run loop and mode.
 //
+// It panics if SCNetworkReachabilityScheduleWithRunLoop is unavailable at run time;
+// use [TrySCNetworkReachabilityScheduleWithRunLoop] to get an error instead.
+//
 // Deprecated: Deprecated since macOS 14.4.
 //
 // See: https://developer.apple.com/documentation/SystemConfiguration/SCNetworkReachabilityScheduleWithRunLoop(_:_:_:)
 func SCNetworkReachabilityScheduleWithRunLoop(target SCNetworkReachabilityRef, runLoop corefoundation.CFRunLoopRef, runLoopMode corefoundation.CFStringRef) bool {
-	result, callErr := trySCNetworkReachabilityScheduleWithRunLoop(target, runLoop, runLoopMode)
+	result, callErr := TrySCNetworkReachabilityScheduleWithRunLoop(target, runLoop, runLoopMode)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -2264,7 +2905,9 @@ func SCNetworkReachabilityScheduleWithRunLoop(target SCNetworkReachabilityRef, r
 var _sCNetworkReachabilitySetCallback func(target SCNetworkReachabilityRef, callout SCNetworkReachabilityCallBack, context *SCNetworkReachabilityContext) bool
 var _sCNetworkReachabilitySetCallbackErr error
 
-func trySCNetworkReachabilitySetCallback(target SCNetworkReachabilityRef, callout SCNetworkReachabilityCallBack, context *SCNetworkReachabilityContext) (bool, error) {
+// TrySCNetworkReachabilitySetCallback is like [SCNetworkReachabilitySetCallback] but returns an error
+// instead of panicking if SCNetworkReachabilitySetCallback is unavailable at run time.
+func TrySCNetworkReachabilitySetCallback(target SCNetworkReachabilityRef, callout SCNetworkReachabilityCallBack, context *SCNetworkReachabilityContext) (bool, error) {
 	if _sCNetworkReachabilitySetCallback == nil {
 		return false, symbolCallError("SCNetworkReachabilitySetCallback", "10.3", _sCNetworkReachabilitySetCallbackErr)
 	}
@@ -2273,11 +2916,14 @@ func trySCNetworkReachabilitySetCallback(target SCNetworkReachabilityRef, callou
 
 // SCNetworkReachabilitySetCallback assigns a client to the specified target, which receives callbacks when the reachability of the target changes.
 //
+// It panics if SCNetworkReachabilitySetCallback is unavailable at run time;
+// use [TrySCNetworkReachabilitySetCallback] to get an error instead.
+//
 // Deprecated: Deprecated since macOS 14.4.
 //
 // See: https://developer.apple.com/documentation/SystemConfiguration/SCNetworkReachabilitySetCallback(_:_:_:)
 func SCNetworkReachabilitySetCallback(target SCNetworkReachabilityRef, callout SCNetworkReachabilityCallBack, context *SCNetworkReachabilityContext) bool {
-	result, callErr := trySCNetworkReachabilitySetCallback(target, callout, context)
+	result, callErr := TrySCNetworkReachabilitySetCallback(target, callout, context)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -2287,7 +2933,9 @@ func SCNetworkReachabilitySetCallback(target SCNetworkReachabilityRef, callout S
 var _sCNetworkReachabilitySetDispatchQueue func(target SCNetworkReachabilityRef, queue uintptr) bool
 var _sCNetworkReachabilitySetDispatchQueueErr error
 
-func trySCNetworkReachabilitySetDispatchQueue(target SCNetworkReachabilityRef, queue dispatch.Queue) (bool, error) {
+// TrySCNetworkReachabilitySetDispatchQueue is like [SCNetworkReachabilitySetDispatchQueue] but returns an error
+// instead of panicking if SCNetworkReachabilitySetDispatchQueue is unavailable at run time.
+func TrySCNetworkReachabilitySetDispatchQueue(target SCNetworkReachabilityRef, queue dispatch.Queue) (bool, error) {
 	if _sCNetworkReachabilitySetDispatchQueue == nil {
 		return false, symbolCallError("SCNetworkReachabilitySetDispatchQueue", "10.6", _sCNetworkReachabilitySetDispatchQueueErr)
 	}
@@ -2296,11 +2944,14 @@ func trySCNetworkReachabilitySetDispatchQueue(target SCNetworkReachabilityRef, q
 
 // SCNetworkReachabilitySetDispatchQueue schedules callbacks for the specified target on the specified dispatch queue.
 //
+// It panics if SCNetworkReachabilitySetDispatchQueue is unavailable at run time;
+// use [TrySCNetworkReachabilitySetDispatchQueue] to get an error instead.
+//
 // Deprecated: Deprecated since macOS 14.4.
 //
 // See: https://developer.apple.com/documentation/SystemConfiguration/SCNetworkReachabilitySetDispatchQueue(_:_:)
 func SCNetworkReachabilitySetDispatchQueue(target SCNetworkReachabilityRef, queue dispatch.Queue) bool {
-	result, callErr := trySCNetworkReachabilitySetDispatchQueue(target, queue)
+	result, callErr := TrySCNetworkReachabilitySetDispatchQueue(target, queue)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -2310,7 +2961,9 @@ func SCNetworkReachabilitySetDispatchQueue(target SCNetworkReachabilityRef, queu
 var _sCNetworkReachabilityUnscheduleFromRunLoop func(target SCNetworkReachabilityRef, runLoop corefoundation.CFRunLoopRef, runLoopMode corefoundation.CFStringRef) bool
 var _sCNetworkReachabilityUnscheduleFromRunLoopErr error
 
-func trySCNetworkReachabilityUnscheduleFromRunLoop(target SCNetworkReachabilityRef, runLoop corefoundation.CFRunLoopRef, runLoopMode corefoundation.CFStringRef) (bool, error) {
+// TrySCNetworkReachabilityUnscheduleFromRunLoop is like [SCNetworkReachabilityUnscheduleFromRunLoop] but returns an error
+// instead of panicking if SCNetworkReachabilityUnscheduleFromRunLoop is unavailable at run time.
+func TrySCNetworkReachabilityUnscheduleFromRunLoop(target SCNetworkReachabilityRef, runLoop corefoundation.CFRunLoopRef, runLoopMode corefoundation.CFStringRef) (bool, error) {
 	if _sCNetworkReachabilityUnscheduleFromRunLoop == nil {
 		return false, symbolCallError("SCNetworkReachabilityUnscheduleFromRunLoop", "10.3", _sCNetworkReachabilityUnscheduleFromRunLoopErr)
 	}
@@ -2319,11 +2972,14 @@ func trySCNetworkReachabilityUnscheduleFromRunLoop(target SCNetworkReachabilityR
 
 // SCNetworkReachabilityUnscheduleFromRunLoop unschedules the specified target from the specified run loop and mode.
 //
+// It panics if SCNetworkReachabilityUnscheduleFromRunLoop is unavailable at run time;
+// use [TrySCNetworkReachabilityUnscheduleFromRunLoop] to get an error instead.
+//
 // Deprecated: Deprecated since macOS 14.4.
 //
 // See: https://developer.apple.com/documentation/SystemConfiguration/SCNetworkReachabilityUnscheduleFromRunLoop(_:_:_:)
 func SCNetworkReachabilityUnscheduleFromRunLoop(target SCNetworkReachabilityRef, runLoop corefoundation.CFRunLoopRef, runLoopMode corefoundation.CFStringRef) bool {
-	result, callErr := trySCNetworkReachabilityUnscheduleFromRunLoop(target, runLoop, runLoopMode)
+	result, callErr := TrySCNetworkReachabilityUnscheduleFromRunLoop(target, runLoop, runLoopMode)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -2333,7 +2989,9 @@ func SCNetworkReachabilityUnscheduleFromRunLoop(target SCNetworkReachabilityRef,
 var _sCNetworkServiceAddProtocolType func(service SCNetworkServiceRef, protocolType corefoundation.CFStringRef) bool
 var _sCNetworkServiceAddProtocolTypeErr error
 
-func trySCNetworkServiceAddProtocolType(service SCNetworkServiceRef, protocolType corefoundation.CFStringRef) (bool, error) {
+// TrySCNetworkServiceAddProtocolType is like [SCNetworkServiceAddProtocolType] but returns an error
+// instead of panicking if SCNetworkServiceAddProtocolType is unavailable at run time.
+func TrySCNetworkServiceAddProtocolType(service SCNetworkServiceRef, protocolType corefoundation.CFStringRef) (bool, error) {
 	if _sCNetworkServiceAddProtocolType == nil {
 		return false, symbolCallError("SCNetworkServiceAddProtocolType", "10.4", _sCNetworkServiceAddProtocolTypeErr)
 	}
@@ -2342,9 +3000,12 @@ func trySCNetworkServiceAddProtocolType(service SCNetworkServiceRef, protocolTyp
 
 // SCNetworkServiceAddProtocolType adds the network protocol of the specified type to the specified service.
 //
+// It panics if SCNetworkServiceAddProtocolType is unavailable at run time;
+// use [TrySCNetworkServiceAddProtocolType] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/SystemConfiguration/SCNetworkServiceAddProtocolType(_:_:)
 func SCNetworkServiceAddProtocolType(service SCNetworkServiceRef, protocolType corefoundation.CFStringRef) bool {
-	result, callErr := trySCNetworkServiceAddProtocolType(service, protocolType)
+	result, callErr := TrySCNetworkServiceAddProtocolType(service, protocolType)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -2354,7 +3015,9 @@ func SCNetworkServiceAddProtocolType(service SCNetworkServiceRef, protocolType c
 var _sCNetworkServiceCopy func(prefs SCPreferencesRef, serviceID corefoundation.CFStringRef) SCNetworkServiceRef
 var _sCNetworkServiceCopyErr error
 
-func trySCNetworkServiceCopy(prefs SCPreferencesRef, serviceID corefoundation.CFStringRef) (SCNetworkServiceRef, error) {
+// TrySCNetworkServiceCopy is like [SCNetworkServiceCopy] but returns an error
+// instead of panicking if SCNetworkServiceCopy is unavailable at run time.
+func TrySCNetworkServiceCopy(prefs SCPreferencesRef, serviceID corefoundation.CFStringRef) (SCNetworkServiceRef, error) {
 	if _sCNetworkServiceCopy == nil {
 		return *new(SCNetworkServiceRef), symbolCallError("SCNetworkServiceCopy", "10.4", _sCNetworkServiceCopyErr)
 	}
@@ -2363,9 +3026,12 @@ func trySCNetworkServiceCopy(prefs SCPreferencesRef, serviceID corefoundation.CF
 
 // SCNetworkServiceCopy returns the network service with the specified identifier.
 //
+// It panics if SCNetworkServiceCopy is unavailable at run time;
+// use [TrySCNetworkServiceCopy] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/SystemConfiguration/SCNetworkServiceCopy(_:_:)
 func SCNetworkServiceCopy(prefs SCPreferencesRef, serviceID corefoundation.CFStringRef) SCNetworkServiceRef {
-	result, callErr := trySCNetworkServiceCopy(prefs, serviceID)
+	result, callErr := TrySCNetworkServiceCopy(prefs, serviceID)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -2375,7 +3041,9 @@ func SCNetworkServiceCopy(prefs SCPreferencesRef, serviceID corefoundation.CFStr
 var _sCNetworkServiceCopyAll func(prefs SCPreferencesRef) corefoundation.CFArrayRef
 var _sCNetworkServiceCopyAllErr error
 
-func trySCNetworkServiceCopyAll(prefs SCPreferencesRef) (corefoundation.CFArrayRef, error) {
+// TrySCNetworkServiceCopyAll is like [SCNetworkServiceCopyAll] but returns an error
+// instead of panicking if SCNetworkServiceCopyAll is unavailable at run time.
+func TrySCNetworkServiceCopyAll(prefs SCPreferencesRef) (corefoundation.CFArrayRef, error) {
 	if _sCNetworkServiceCopyAll == nil {
 		return *new(corefoundation.CFArrayRef), symbolCallError("SCNetworkServiceCopyAll", "10.4", _sCNetworkServiceCopyAllErr)
 	}
@@ -2384,9 +3052,12 @@ func trySCNetworkServiceCopyAll(prefs SCPreferencesRef) (corefoundation.CFArrayR
 
 // SCNetworkServiceCopyAll returns all available network services for the specified preferences.
 //
+// It panics if SCNetworkServiceCopyAll is unavailable at run time;
+// use [TrySCNetworkServiceCopyAll] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/SystemConfiguration/SCNetworkServiceCopyAll(_:)
 func SCNetworkServiceCopyAll(prefs SCPreferencesRef) corefoundation.CFArrayRef {
-	result, callErr := trySCNetworkServiceCopyAll(prefs)
+	result, callErr := TrySCNetworkServiceCopyAll(prefs)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -2396,7 +3067,9 @@ func SCNetworkServiceCopyAll(prefs SCPreferencesRef) corefoundation.CFArrayRef {
 var _sCNetworkServiceCopyProtocol func(service SCNetworkServiceRef, protocolType corefoundation.CFStringRef) SCNetworkProtocolRef
 var _sCNetworkServiceCopyProtocolErr error
 
-func trySCNetworkServiceCopyProtocol(service SCNetworkServiceRef, protocolType corefoundation.CFStringRef) (SCNetworkProtocolRef, error) {
+// TrySCNetworkServiceCopyProtocol is like [SCNetworkServiceCopyProtocol] but returns an error
+// instead of panicking if SCNetworkServiceCopyProtocol is unavailable at run time.
+func TrySCNetworkServiceCopyProtocol(service SCNetworkServiceRef, protocolType corefoundation.CFStringRef) (SCNetworkProtocolRef, error) {
 	if _sCNetworkServiceCopyProtocol == nil {
 		return *new(SCNetworkProtocolRef), symbolCallError("SCNetworkServiceCopyProtocol", "10.4", _sCNetworkServiceCopyProtocolErr)
 	}
@@ -2405,9 +3078,12 @@ func trySCNetworkServiceCopyProtocol(service SCNetworkServiceRef, protocolType c
 
 // SCNetworkServiceCopyProtocol returns the network protocol of the specified type for the specified service.
 //
+// It panics if SCNetworkServiceCopyProtocol is unavailable at run time;
+// use [TrySCNetworkServiceCopyProtocol] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/SystemConfiguration/SCNetworkServiceCopyProtocol(_:_:)
 func SCNetworkServiceCopyProtocol(service SCNetworkServiceRef, protocolType corefoundation.CFStringRef) SCNetworkProtocolRef {
-	result, callErr := trySCNetworkServiceCopyProtocol(service, protocolType)
+	result, callErr := TrySCNetworkServiceCopyProtocol(service, protocolType)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -2417,7 +3093,9 @@ func SCNetworkServiceCopyProtocol(service SCNetworkServiceRef, protocolType core
 var _sCNetworkServiceCopyProtocols func(service SCNetworkServiceRef) corefoundation.CFArrayRef
 var _sCNetworkServiceCopyProtocolsErr error
 
-func trySCNetworkServiceCopyProtocols(service SCNetworkServiceRef) (corefoundation.CFArrayRef, error) {
+// TrySCNetworkServiceCopyProtocols is like [SCNetworkServiceCopyProtocols] but returns an error
+// instead of panicking if SCNetworkServiceCopyProtocols is unavailable at run time.
+func TrySCNetworkServiceCopyProtocols(service SCNetworkServiceRef) (corefoundation.CFArrayRef, error) {
 	if _sCNetworkServiceCopyProtocols == nil {
 		return *new(corefoundation.CFArrayRef), symbolCallError("SCNetworkServiceCopyProtocols", "10.4", _sCNetworkServiceCopyProtocolsErr)
 	}
@@ -2426,9 +3104,12 @@ func trySCNetworkServiceCopyProtocols(service SCNetworkServiceRef) (corefoundati
 
 // SCNetworkServiceCopyProtocols returns all network protocols associated with the specified service.
 //
+// It panics if SCNetworkServiceCopyProtocols is unavailable at run time;
+// use [TrySCNetworkServiceCopyProtocols] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/SystemConfiguration/SCNetworkServiceCopyProtocols(_:)
 func SCNetworkServiceCopyProtocols(service SCNetworkServiceRef) corefoundation.CFArrayRef {
-	result, callErr := trySCNetworkServiceCopyProtocols(service)
+	result, callErr := TrySCNetworkServiceCopyProtocols(service)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -2438,7 +3119,9 @@ func SCNetworkServiceCopyProtocols(service SCNetworkServiceRef) corefoundation.C
 var _sCNetworkServiceCreate func(prefs SCPreferencesRef, interface_ SCNetworkInterfaceRef) SCNetworkServiceRef
 var _sCNetworkServiceCreateErr error
 
-func trySCNetworkServiceCreate(prefs SCPreferencesRef, interface_ SCNetworkInterfaceRef) (SCNetworkServiceRef, error) {
+// TrySCNetworkServiceCreate is like [SCNetworkServiceCreate] but returns an error
+// instead of panicking if SCNetworkServiceCreate is unavailable at run time.
+func TrySCNetworkServiceCreate(prefs SCPreferencesRef, interface_ SCNetworkInterfaceRef) (SCNetworkServiceRef, error) {
 	if _sCNetworkServiceCreate == nil {
 		return *new(SCNetworkServiceRef), symbolCallError("SCNetworkServiceCreate", "10.4", _sCNetworkServiceCreateErr)
 	}
@@ -2447,9 +3130,12 @@ func trySCNetworkServiceCreate(prefs SCPreferencesRef, interface_ SCNetworkInter
 
 // SCNetworkServiceCreate creates a new network service for the specified interface in the configuration.
 //
+// It panics if SCNetworkServiceCreate is unavailable at run time;
+// use [TrySCNetworkServiceCreate] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/SystemConfiguration/SCNetworkServiceCreate(_:_:)
 func SCNetworkServiceCreate(prefs SCPreferencesRef, interface_ SCNetworkInterfaceRef) SCNetworkServiceRef {
-	result, callErr := trySCNetworkServiceCreate(prefs, interface_)
+	result, callErr := TrySCNetworkServiceCreate(prefs, interface_)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -2459,7 +3145,9 @@ func SCNetworkServiceCreate(prefs SCPreferencesRef, interface_ SCNetworkInterfac
 var _sCNetworkServiceEstablishDefaultConfiguration func(service SCNetworkServiceRef) bool
 var _sCNetworkServiceEstablishDefaultConfigurationErr error
 
-func trySCNetworkServiceEstablishDefaultConfiguration(service SCNetworkServiceRef) (bool, error) {
+// TrySCNetworkServiceEstablishDefaultConfiguration is like [SCNetworkServiceEstablishDefaultConfiguration] but returns an error
+// instead of panicking if SCNetworkServiceEstablishDefaultConfiguration is unavailable at run time.
+func TrySCNetworkServiceEstablishDefaultConfiguration(service SCNetworkServiceRef) (bool, error) {
 	if _sCNetworkServiceEstablishDefaultConfiguration == nil {
 		return false, symbolCallError("SCNetworkServiceEstablishDefaultConfiguration", "10.5", _sCNetworkServiceEstablishDefaultConfigurationErr)
 	}
@@ -2468,9 +3156,12 @@ func trySCNetworkServiceEstablishDefaultConfiguration(service SCNetworkServiceRe
 
 // SCNetworkServiceEstablishDefaultConfiguration establishes the default configuration for the specified network service.
 //
+// It panics if SCNetworkServiceEstablishDefaultConfiguration is unavailable at run time;
+// use [TrySCNetworkServiceEstablishDefaultConfiguration] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/SystemConfiguration/SCNetworkServiceEstablishDefaultConfiguration(_:)
 func SCNetworkServiceEstablishDefaultConfiguration(service SCNetworkServiceRef) bool {
-	result, callErr := trySCNetworkServiceEstablishDefaultConfiguration(service)
+	result, callErr := TrySCNetworkServiceEstablishDefaultConfiguration(service)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -2480,7 +3171,9 @@ func SCNetworkServiceEstablishDefaultConfiguration(service SCNetworkServiceRef) 
 var _sCNetworkServiceGetEnabled func(service SCNetworkServiceRef) bool
 var _sCNetworkServiceGetEnabledErr error
 
-func trySCNetworkServiceGetEnabled(service SCNetworkServiceRef) (bool, error) {
+// TrySCNetworkServiceGetEnabled is like [SCNetworkServiceGetEnabled] but returns an error
+// instead of panicking if SCNetworkServiceGetEnabled is unavailable at run time.
+func TrySCNetworkServiceGetEnabled(service SCNetworkServiceRef) (bool, error) {
 	if _sCNetworkServiceGetEnabled == nil {
 		return false, symbolCallError("SCNetworkServiceGetEnabled", "10.4", _sCNetworkServiceGetEnabledErr)
 	}
@@ -2489,9 +3182,12 @@ func trySCNetworkServiceGetEnabled(service SCNetworkServiceRef) (bool, error) {
 
 // SCNetworkServiceGetEnabled returns a Boolean value indicating whether the specified service is enabled.
 //
+// It panics if SCNetworkServiceGetEnabled is unavailable at run time;
+// use [TrySCNetworkServiceGetEnabled] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/SystemConfiguration/SCNetworkServiceGetEnabled(_:)
 func SCNetworkServiceGetEnabled(service SCNetworkServiceRef) bool {
-	result, callErr := trySCNetworkServiceGetEnabled(service)
+	result, callErr := TrySCNetworkServiceGetEnabled(service)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -2501,7 +3197,9 @@ func SCNetworkServiceGetEnabled(service SCNetworkServiceRef) bool {
 var _sCNetworkServiceGetInterface func(service SCNetworkServiceRef) SCNetworkInterfaceRef
 var _sCNetworkServiceGetInterfaceErr error
 
-func trySCNetworkServiceGetInterface(service SCNetworkServiceRef) (SCNetworkInterfaceRef, error) {
+// TrySCNetworkServiceGetInterface is like [SCNetworkServiceGetInterface] but returns an error
+// instead of panicking if SCNetworkServiceGetInterface is unavailable at run time.
+func TrySCNetworkServiceGetInterface(service SCNetworkServiceRef) (SCNetworkInterfaceRef, error) {
 	if _sCNetworkServiceGetInterface == nil {
 		return *new(SCNetworkInterfaceRef), symbolCallError("SCNetworkServiceGetInterface", "10.4", _sCNetworkServiceGetInterfaceErr)
 	}
@@ -2510,9 +3208,12 @@ func trySCNetworkServiceGetInterface(service SCNetworkServiceRef) (SCNetworkInte
 
 // SCNetworkServiceGetInterface returns the network interface associated with the specified service.
 //
+// It panics if SCNetworkServiceGetInterface is unavailable at run time;
+// use [TrySCNetworkServiceGetInterface] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/SystemConfiguration/SCNetworkServiceGetInterface(_:)
 func SCNetworkServiceGetInterface(service SCNetworkServiceRef) SCNetworkInterfaceRef {
-	result, callErr := trySCNetworkServiceGetInterface(service)
+	result, callErr := TrySCNetworkServiceGetInterface(service)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -2522,7 +3223,9 @@ func SCNetworkServiceGetInterface(service SCNetworkServiceRef) SCNetworkInterfac
 var _sCNetworkServiceGetName func(service SCNetworkServiceRef) corefoundation.CFStringRef
 var _sCNetworkServiceGetNameErr error
 
-func trySCNetworkServiceGetName(service SCNetworkServiceRef) (corefoundation.CFStringRef, error) {
+// TrySCNetworkServiceGetName is like [SCNetworkServiceGetName] but returns an error
+// instead of panicking if SCNetworkServiceGetName is unavailable at run time.
+func TrySCNetworkServiceGetName(service SCNetworkServiceRef) (corefoundation.CFStringRef, error) {
 	if _sCNetworkServiceGetName == nil {
 		return *new(corefoundation.CFStringRef), symbolCallError("SCNetworkServiceGetName", "10.4", _sCNetworkServiceGetNameErr)
 	}
@@ -2531,9 +3234,12 @@ func trySCNetworkServiceGetName(service SCNetworkServiceRef) (corefoundation.CFS
 
 // SCNetworkServiceGetName returns the user-specified name associated with the specified service.
 //
+// It panics if SCNetworkServiceGetName is unavailable at run time;
+// use [TrySCNetworkServiceGetName] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/SystemConfiguration/SCNetworkServiceGetName(_:)
 func SCNetworkServiceGetName(service SCNetworkServiceRef) corefoundation.CFStringRef {
-	result, callErr := trySCNetworkServiceGetName(service)
+	result, callErr := TrySCNetworkServiceGetName(service)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -2543,7 +3249,9 @@ func SCNetworkServiceGetName(service SCNetworkServiceRef) corefoundation.CFStrin
 var _sCNetworkServiceGetServiceID func(service SCNetworkServiceRef) corefoundation.CFStringRef
 var _sCNetworkServiceGetServiceIDErr error
 
-func trySCNetworkServiceGetServiceID(service SCNetworkServiceRef) (corefoundation.CFStringRef, error) {
+// TrySCNetworkServiceGetServiceID is like [SCNetworkServiceGetServiceID] but returns an error
+// instead of panicking if SCNetworkServiceGetServiceID is unavailable at run time.
+func TrySCNetworkServiceGetServiceID(service SCNetworkServiceRef) (corefoundation.CFStringRef, error) {
 	if _sCNetworkServiceGetServiceID == nil {
 		return *new(corefoundation.CFStringRef), symbolCallError("SCNetworkServiceGetServiceID", "10.4", _sCNetworkServiceGetServiceIDErr)
 	}
@@ -2552,9 +3260,12 @@ func trySCNetworkServiceGetServiceID(service SCNetworkServiceRef) (corefoundatio
 
 // SCNetworkServiceGetServiceID returns the identifier for the specified service.
 //
+// It panics if SCNetworkServiceGetServiceID is unavailable at run time;
+// use [TrySCNetworkServiceGetServiceID] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/SystemConfiguration/SCNetworkServiceGetServiceID(_:)
 func SCNetworkServiceGetServiceID(service SCNetworkServiceRef) corefoundation.CFStringRef {
-	result, callErr := trySCNetworkServiceGetServiceID(service)
+	result, callErr := TrySCNetworkServiceGetServiceID(service)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -2564,7 +3275,9 @@ func SCNetworkServiceGetServiceID(service SCNetworkServiceRef) corefoundation.CF
 var _sCNetworkServiceGetTypeID func() uint
 var _sCNetworkServiceGetTypeIDErr error
 
-func trySCNetworkServiceGetTypeID() (uint, error) {
+// TrySCNetworkServiceGetTypeID is like [SCNetworkServiceGetTypeID] but returns an error
+// instead of panicking if SCNetworkServiceGetTypeID is unavailable at run time.
+func TrySCNetworkServiceGetTypeID() (uint, error) {
 	if _sCNetworkServiceGetTypeID == nil {
 		return 0, symbolCallError("SCNetworkServiceGetTypeID", "10.4", _sCNetworkServiceGetTypeIDErr)
 	}
@@ -2573,9 +3286,12 @@ func trySCNetworkServiceGetTypeID() (uint, error) {
 
 // SCNetworkServiceGetTypeID returns the type identifier of all [SCNetworkService] instances.
 //
+// It panics if SCNetworkServiceGetTypeID is unavailable at run time;
+// use [TrySCNetworkServiceGetTypeID] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/SystemConfiguration/SCNetworkServiceGetTypeID()
 func SCNetworkServiceGetTypeID() uint {
-	result, callErr := trySCNetworkServiceGetTypeID()
+	result, callErr := TrySCNetworkServiceGetTypeID()
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -2585,7 +3301,9 @@ func SCNetworkServiceGetTypeID() uint {
 var _sCNetworkServiceRemove func(service SCNetworkServiceRef) bool
 var _sCNetworkServiceRemoveErr error
 
-func trySCNetworkServiceRemove(service SCNetworkServiceRef) (bool, error) {
+// TrySCNetworkServiceRemove is like [SCNetworkServiceRemove] but returns an error
+// instead of panicking if SCNetworkServiceRemove is unavailable at run time.
+func TrySCNetworkServiceRemove(service SCNetworkServiceRef) (bool, error) {
 	if _sCNetworkServiceRemove == nil {
 		return false, symbolCallError("SCNetworkServiceRemove", "10.4", _sCNetworkServiceRemoveErr)
 	}
@@ -2594,9 +3312,12 @@ func trySCNetworkServiceRemove(service SCNetworkServiceRef) (bool, error) {
 
 // SCNetworkServiceRemove removes the specified network service from the configuration.
 //
+// It panics if SCNetworkServiceRemove is unavailable at run time;
+// use [TrySCNetworkServiceRemove] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/SystemConfiguration/SCNetworkServiceRemove(_:)
 func SCNetworkServiceRemove(service SCNetworkServiceRef) bool {
-	result, callErr := trySCNetworkServiceRemove(service)
+	result, callErr := TrySCNetworkServiceRemove(service)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -2606,7 +3327,9 @@ func SCNetworkServiceRemove(service SCNetworkServiceRef) bool {
 var _sCNetworkServiceRemoveProtocolType func(service SCNetworkServiceRef, protocolType corefoundation.CFStringRef) bool
 var _sCNetworkServiceRemoveProtocolTypeErr error
 
-func trySCNetworkServiceRemoveProtocolType(service SCNetworkServiceRef, protocolType corefoundation.CFStringRef) (bool, error) {
+// TrySCNetworkServiceRemoveProtocolType is like [SCNetworkServiceRemoveProtocolType] but returns an error
+// instead of panicking if SCNetworkServiceRemoveProtocolType is unavailable at run time.
+func TrySCNetworkServiceRemoveProtocolType(service SCNetworkServiceRef, protocolType corefoundation.CFStringRef) (bool, error) {
 	if _sCNetworkServiceRemoveProtocolType == nil {
 		return false, symbolCallError("SCNetworkServiceRemoveProtocolType", "10.4", _sCNetworkServiceRemoveProtocolTypeErr)
 	}
@@ -2615,9 +3338,12 @@ func trySCNetworkServiceRemoveProtocolType(service SCNetworkServiceRef, protocol
 
 // SCNetworkServiceRemoveProtocolType removes the network protocol of the specified type from the specified service.
 //
+// It panics if SCNetworkServiceRemoveProtocolType is unavailable at run time;
+// use [TrySCNetworkServiceRemoveProtocolType] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/SystemConfiguration/SCNetworkServiceRemoveProtocolType(_:_:)
 func SCNetworkServiceRemoveProtocolType(service SCNetworkServiceRef, protocolType corefoundation.CFStringRef) bool {
-	result, callErr := trySCNetworkServiceRemoveProtocolType(service, protocolType)
+	result, callErr := TrySCNetworkServiceRemoveProtocolType(service, protocolType)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -2627,7 +3353,9 @@ func SCNetworkServiceRemoveProtocolType(service SCNetworkServiceRef, protocolTyp
 var _sCNetworkServiceSetEnabled func(service SCNetworkServiceRef, enabled bool) bool
 var _sCNetworkServiceSetEnabledErr error
 
-func trySCNetworkServiceSetEnabled(service SCNetworkServiceRef, enabled bool) (bool, error) {
+// TrySCNetworkServiceSetEnabled is like [SCNetworkServiceSetEnabled] but returns an error
+// instead of panicking if SCNetworkServiceSetEnabled is unavailable at run time.
+func TrySCNetworkServiceSetEnabled(service SCNetworkServiceRef, enabled bool) (bool, error) {
 	if _sCNetworkServiceSetEnabled == nil {
 		return false, symbolCallError("SCNetworkServiceSetEnabled", "10.4", _sCNetworkServiceSetEnabledErr)
 	}
@@ -2636,9 +3364,12 @@ func trySCNetworkServiceSetEnabled(service SCNetworkServiceRef, enabled bool) (b
 
 // SCNetworkServiceSetEnabled enables or disables the specified service.
 //
+// It panics if SCNetworkServiceSetEnabled is unavailable at run time;
+// use [TrySCNetworkServiceSetEnabled] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/SystemConfiguration/SCNetworkServiceSetEnabled(_:_:)
 func SCNetworkServiceSetEnabled(service SCNetworkServiceRef, enabled bool) bool {
-	result, callErr := trySCNetworkServiceSetEnabled(service, enabled)
+	result, callErr := TrySCNetworkServiceSetEnabled(service, enabled)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -2648,7 +3379,9 @@ func SCNetworkServiceSetEnabled(service SCNetworkServiceRef, enabled bool) bool 
 var _sCNetworkServiceSetName func(service SCNetworkServiceRef, name corefoundation.CFStringRef) bool
 var _sCNetworkServiceSetNameErr error
 
-func trySCNetworkServiceSetName(service SCNetworkServiceRef, name corefoundation.CFStringRef) (bool, error) {
+// TrySCNetworkServiceSetName is like [SCNetworkServiceSetName] but returns an error
+// instead of panicking if SCNetworkServiceSetName is unavailable at run time.
+func TrySCNetworkServiceSetName(service SCNetworkServiceRef, name corefoundation.CFStringRef) (bool, error) {
 	if _sCNetworkServiceSetName == nil {
 		return false, symbolCallError("SCNetworkServiceSetName", "10.4", _sCNetworkServiceSetNameErr)
 	}
@@ -2657,9 +3390,12 @@ func trySCNetworkServiceSetName(service SCNetworkServiceRef, name corefoundation
 
 // SCNetworkServiceSetName stores the user-specified name for the specified service.
 //
+// It panics if SCNetworkServiceSetName is unavailable at run time;
+// use [TrySCNetworkServiceSetName] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/SystemConfiguration/SCNetworkServiceSetName(_:_:)
 func SCNetworkServiceSetName(service SCNetworkServiceRef, name corefoundation.CFStringRef) bool {
-	result, callErr := trySCNetworkServiceSetName(service, name)
+	result, callErr := TrySCNetworkServiceSetName(service, name)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -2669,7 +3405,9 @@ func SCNetworkServiceSetName(service SCNetworkServiceRef, name corefoundation.CF
 var _sCNetworkSetAddService func(set SCNetworkSetRef, service SCNetworkServiceRef) bool
 var _sCNetworkSetAddServiceErr error
 
-func trySCNetworkSetAddService(set SCNetworkSetRef, service SCNetworkServiceRef) (bool, error) {
+// TrySCNetworkSetAddService is like [SCNetworkSetAddService] but returns an error
+// instead of panicking if SCNetworkSetAddService is unavailable at run time.
+func TrySCNetworkSetAddService(set SCNetworkSetRef, service SCNetworkServiceRef) (bool, error) {
 	if _sCNetworkSetAddService == nil {
 		return false, symbolCallError("SCNetworkSetAddService", "10.4", _sCNetworkSetAddServiceErr)
 	}
@@ -2678,9 +3416,12 @@ func trySCNetworkSetAddService(set SCNetworkSetRef, service SCNetworkServiceRef)
 
 // SCNetworkSetAddService adds the specified network service to the specified set.
 //
+// It panics if SCNetworkSetAddService is unavailable at run time;
+// use [TrySCNetworkSetAddService] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/SystemConfiguration/SCNetworkSetAddService(_:_:)
 func SCNetworkSetAddService(set SCNetworkSetRef, service SCNetworkServiceRef) bool {
-	result, callErr := trySCNetworkSetAddService(set, service)
+	result, callErr := TrySCNetworkSetAddService(set, service)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -2690,7 +3431,9 @@ func SCNetworkSetAddService(set SCNetworkSetRef, service SCNetworkServiceRef) bo
 var _sCNetworkSetContainsInterface func(set SCNetworkSetRef, interface_ SCNetworkInterfaceRef) bool
 var _sCNetworkSetContainsInterfaceErr error
 
-func trySCNetworkSetContainsInterface(set SCNetworkSetRef, interface_ SCNetworkInterfaceRef) (bool, error) {
+// TrySCNetworkSetContainsInterface is like [SCNetworkSetContainsInterface] but returns an error
+// instead of panicking if SCNetworkSetContainsInterface is unavailable at run time.
+func TrySCNetworkSetContainsInterface(set SCNetworkSetRef, interface_ SCNetworkInterfaceRef) (bool, error) {
 	if _sCNetworkSetContainsInterface == nil {
 		return false, symbolCallError("SCNetworkSetContainsInterface", "10.5", _sCNetworkSetContainsInterfaceErr)
 	}
@@ -2699,9 +3442,12 @@ func trySCNetworkSetContainsInterface(set SCNetworkSetRef, interface_ SCNetworkI
 
 // SCNetworkSetContainsInterface returns a Boolean value indicating whether the specified interface is represented by at least one network service in the specified set.
 //
+// It panics if SCNetworkSetContainsInterface is unavailable at run time;
+// use [TrySCNetworkSetContainsInterface] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/SystemConfiguration/SCNetworkSetContainsInterface(_:_:)
 func SCNetworkSetContainsInterface(set SCNetworkSetRef, interface_ SCNetworkInterfaceRef) bool {
-	result, callErr := trySCNetworkSetContainsInterface(set, interface_)
+	result, callErr := TrySCNetworkSetContainsInterface(set, interface_)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -2711,7 +3457,9 @@ func SCNetworkSetContainsInterface(set SCNetworkSetRef, interface_ SCNetworkInte
 var _sCNetworkSetCopy func(prefs SCPreferencesRef, setID corefoundation.CFStringRef) SCNetworkSetRef
 var _sCNetworkSetCopyErr error
 
-func trySCNetworkSetCopy(prefs SCPreferencesRef, setID corefoundation.CFStringRef) (SCNetworkSetRef, error) {
+// TrySCNetworkSetCopy is like [SCNetworkSetCopy] but returns an error
+// instead of panicking if SCNetworkSetCopy is unavailable at run time.
+func TrySCNetworkSetCopy(prefs SCPreferencesRef, setID corefoundation.CFStringRef) (SCNetworkSetRef, error) {
 	if _sCNetworkSetCopy == nil {
 		return *new(SCNetworkSetRef), symbolCallError("SCNetworkSetCopy", "10.4", _sCNetworkSetCopyErr)
 	}
@@ -2720,9 +3468,12 @@ func trySCNetworkSetCopy(prefs SCPreferencesRef, setID corefoundation.CFStringRe
 
 // SCNetworkSetCopy returns the set with the specified identifier.
 //
+// It panics if SCNetworkSetCopy is unavailable at run time;
+// use [TrySCNetworkSetCopy] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/SystemConfiguration/SCNetworkSetCopy(_:_:)
 func SCNetworkSetCopy(prefs SCPreferencesRef, setID corefoundation.CFStringRef) SCNetworkSetRef {
-	result, callErr := trySCNetworkSetCopy(prefs, setID)
+	result, callErr := TrySCNetworkSetCopy(prefs, setID)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -2732,7 +3483,9 @@ func SCNetworkSetCopy(prefs SCPreferencesRef, setID corefoundation.CFStringRef) 
 var _sCNetworkSetCopyAll func(prefs SCPreferencesRef) corefoundation.CFArrayRef
 var _sCNetworkSetCopyAllErr error
 
-func trySCNetworkSetCopyAll(prefs SCPreferencesRef) (corefoundation.CFArrayRef, error) {
+// TrySCNetworkSetCopyAll is like [SCNetworkSetCopyAll] but returns an error
+// instead of panicking if SCNetworkSetCopyAll is unavailable at run time.
+func TrySCNetworkSetCopyAll(prefs SCPreferencesRef) (corefoundation.CFArrayRef, error) {
 	if _sCNetworkSetCopyAll == nil {
 		return *new(corefoundation.CFArrayRef), symbolCallError("SCNetworkSetCopyAll", "10.4", _sCNetworkSetCopyAllErr)
 	}
@@ -2741,9 +3494,12 @@ func trySCNetworkSetCopyAll(prefs SCPreferencesRef) (corefoundation.CFArrayRef, 
 
 // SCNetworkSetCopyAll returns all available sets for the specified preferences session.
 //
+// It panics if SCNetworkSetCopyAll is unavailable at run time;
+// use [TrySCNetworkSetCopyAll] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/SystemConfiguration/SCNetworkSetCopyAll(_:)
 func SCNetworkSetCopyAll(prefs SCPreferencesRef) corefoundation.CFArrayRef {
-	result, callErr := trySCNetworkSetCopyAll(prefs)
+	result, callErr := TrySCNetworkSetCopyAll(prefs)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -2753,7 +3509,9 @@ func SCNetworkSetCopyAll(prefs SCPreferencesRef) corefoundation.CFArrayRef {
 var _sCNetworkSetCopyCurrent func(prefs SCPreferencesRef) SCNetworkSetRef
 var _sCNetworkSetCopyCurrentErr error
 
-func trySCNetworkSetCopyCurrent(prefs SCPreferencesRef) (SCNetworkSetRef, error) {
+// TrySCNetworkSetCopyCurrent is like [SCNetworkSetCopyCurrent] but returns an error
+// instead of panicking if SCNetworkSetCopyCurrent is unavailable at run time.
+func TrySCNetworkSetCopyCurrent(prefs SCPreferencesRef) (SCNetworkSetRef, error) {
 	if _sCNetworkSetCopyCurrent == nil {
 		return *new(SCNetworkSetRef), symbolCallError("SCNetworkSetCopyCurrent", "10.4", _sCNetworkSetCopyCurrentErr)
 	}
@@ -2762,9 +3520,12 @@ func trySCNetworkSetCopyCurrent(prefs SCPreferencesRef) (SCNetworkSetRef, error)
 
 // SCNetworkSetCopyCurrent returns the current set.
 //
+// It panics if SCNetworkSetCopyCurrent is unavailable at run time;
+// use [TrySCNetworkSetCopyCurrent] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/SystemConfiguration/SCNetworkSetCopyCurrent(_:)
 func SCNetworkSetCopyCurrent(prefs SCPreferencesRef) SCNetworkSetRef {
-	result, callErr := trySCNetworkSetCopyCurrent(prefs)
+	result, callErr := TrySCNetworkSetCopyCurrent(prefs)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -2774,7 +3535,9 @@ func SCNetworkSetCopyCurrent(prefs SCPreferencesRef) SCNetworkSetRef {
 var _sCNetworkSetCopyServices func(set SCNetworkSetRef) corefoundation.CFArrayRef
 var _sCNetworkSetCopyServicesErr error
 
-func trySCNetworkSetCopyServices(set SCNetworkSetRef) (corefoundation.CFArrayRef, error) {
+// TrySCNetworkSetCopyServices is like [SCNetworkSetCopyServices] but returns an error
+// instead of panicking if SCNetworkSetCopyServices is unavailable at run time.
+func TrySCNetworkSetCopyServices(set SCNetworkSetRef) (corefoundation.CFArrayRef, error) {
 	if _sCNetworkSetCopyServices == nil {
 		return *new(corefoundation.CFArrayRef), symbolCallError("SCNetworkSetCopyServices", "10.4", _sCNetworkSetCopyServicesErr)
 	}
@@ -2783,9 +3546,12 @@ func trySCNetworkSetCopyServices(set SCNetworkSetRef) (corefoundation.CFArrayRef
 
 // SCNetworkSetCopyServices returns all network services associated with the specified set.
 //
+// It panics if SCNetworkSetCopyServices is unavailable at run time;
+// use [TrySCNetworkSetCopyServices] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/SystemConfiguration/SCNetworkSetCopyServices(_:)
 func SCNetworkSetCopyServices(set SCNetworkSetRef) corefoundation.CFArrayRef {
-	result, callErr := trySCNetworkSetCopyServices(set)
+	result, callErr := TrySCNetworkSetCopyServices(set)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -2795,7 +3561,9 @@ func SCNetworkSetCopyServices(set SCNetworkSetRef) corefoundation.CFArrayRef {
 var _sCNetworkSetCreate func(prefs SCPreferencesRef) SCNetworkSetRef
 var _sCNetworkSetCreateErr error
 
-func trySCNetworkSetCreate(prefs SCPreferencesRef) (SCNetworkSetRef, error) {
+// TrySCNetworkSetCreate is like [SCNetworkSetCreate] but returns an error
+// instead of panicking if SCNetworkSetCreate is unavailable at run time.
+func TrySCNetworkSetCreate(prefs SCPreferencesRef) (SCNetworkSetRef, error) {
 	if _sCNetworkSetCreate == nil {
 		return *new(SCNetworkSetRef), symbolCallError("SCNetworkSetCreate", "10.4", _sCNetworkSetCreateErr)
 	}
@@ -2804,9 +3572,12 @@ func trySCNetworkSetCreate(prefs SCPreferencesRef) (SCNetworkSetRef, error) {
 
 // SCNetworkSetCreate creates a new set in the configuration.
 //
+// It panics if SCNetworkSetCreate is unavailable at run time;
+// use [TrySCNetworkSetCreate] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/SystemConfiguration/SCNetworkSetCreate(_:)
 func SCNetworkSetCreate(prefs SCPreferencesRef) SCNetworkSetRef {
-	result, callErr := trySCNetworkSetCreate(prefs)
+	result, callErr := TrySCNetworkSetCreate(prefs)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -2816,7 +3587,9 @@ func SCNetworkSetCreate(prefs SCPreferencesRef) SCNetworkSetRef {
 var _sCNetworkSetGetName func(set SCNetworkSetRef) corefoundation.CFStringRef
 var _sCNetworkSetGetNameErr error
 
-func trySCNetworkSetGetName(set SCNetworkSetRef) (corefoundation.CFStringRef, error) {
+// TrySCNetworkSetGetName is like [SCNetworkSetGetName] but returns an error
+// instead of panicking if SCNetworkSetGetName is unavailable at run time.
+func TrySCNetworkSetGetName(set SCNetworkSetRef) (corefoundation.CFStringRef, error) {
 	if _sCNetworkSetGetName == nil {
 		return *new(corefoundation.CFStringRef), symbolCallError("SCNetworkSetGetName", "10.4", _sCNetworkSetGetNameErr)
 	}
@@ -2825,9 +3598,12 @@ func trySCNetworkSetGetName(set SCNetworkSetRef) (corefoundation.CFStringRef, er
 
 // SCNetworkSetGetName returns the user-specified name associated with the specified set.
 //
+// It panics if SCNetworkSetGetName is unavailable at run time;
+// use [TrySCNetworkSetGetName] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/SystemConfiguration/SCNetworkSetGetName(_:)
 func SCNetworkSetGetName(set SCNetworkSetRef) corefoundation.CFStringRef {
-	result, callErr := trySCNetworkSetGetName(set)
+	result, callErr := TrySCNetworkSetGetName(set)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -2837,7 +3613,9 @@ func SCNetworkSetGetName(set SCNetworkSetRef) corefoundation.CFStringRef {
 var _sCNetworkSetGetServiceOrder func(set SCNetworkSetRef) corefoundation.CFArrayRef
 var _sCNetworkSetGetServiceOrderErr error
 
-func trySCNetworkSetGetServiceOrder(set SCNetworkSetRef) (corefoundation.CFArrayRef, error) {
+// TrySCNetworkSetGetServiceOrder is like [SCNetworkSetGetServiceOrder] but returns an error
+// instead of panicking if SCNetworkSetGetServiceOrder is unavailable at run time.
+func TrySCNetworkSetGetServiceOrder(set SCNetworkSetRef) (corefoundation.CFArrayRef, error) {
 	if _sCNetworkSetGetServiceOrder == nil {
 		return *new(corefoundation.CFArrayRef), symbolCallError("SCNetworkSetGetServiceOrder", "10.4", _sCNetworkSetGetServiceOrderErr)
 	}
@@ -2846,9 +3624,12 @@ func trySCNetworkSetGetServiceOrder(set SCNetworkSetRef) (corefoundation.CFArray
 
 // SCNetworkSetGetServiceOrder returns the user-specified ordering of network services within the specified set.
 //
+// It panics if SCNetworkSetGetServiceOrder is unavailable at run time;
+// use [TrySCNetworkSetGetServiceOrder] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/SystemConfiguration/SCNetworkSetGetServiceOrder(_:)
 func SCNetworkSetGetServiceOrder(set SCNetworkSetRef) corefoundation.CFArrayRef {
-	result, callErr := trySCNetworkSetGetServiceOrder(set)
+	result, callErr := TrySCNetworkSetGetServiceOrder(set)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -2858,7 +3639,9 @@ func SCNetworkSetGetServiceOrder(set SCNetworkSetRef) corefoundation.CFArrayRef 
 var _sCNetworkSetGetSetID func(set SCNetworkSetRef) corefoundation.CFStringRef
 var _sCNetworkSetGetSetIDErr error
 
-func trySCNetworkSetGetSetID(set SCNetworkSetRef) (corefoundation.CFStringRef, error) {
+// TrySCNetworkSetGetSetID is like [SCNetworkSetGetSetID] but returns an error
+// instead of panicking if SCNetworkSetGetSetID is unavailable at run time.
+func TrySCNetworkSetGetSetID(set SCNetworkSetRef) (corefoundation.CFStringRef, error) {
 	if _sCNetworkSetGetSetID == nil {
 		return *new(corefoundation.CFStringRef), symbolCallError("SCNetworkSetGetSetID", "10.4", _sCNetworkSetGetSetIDErr)
 	}
@@ -2867,9 +3650,12 @@ func trySCNetworkSetGetSetID(set SCNetworkSetRef) (corefoundation.CFStringRef, e
 
 // SCNetworkSetGetSetID returns the identifier for the specified set.
 //
+// It panics if SCNetworkSetGetSetID is unavailable at run time;
+// use [TrySCNetworkSetGetSetID] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/SystemConfiguration/SCNetworkSetGetSetID(_:)
 func SCNetworkSetGetSetID(set SCNetworkSetRef) corefoundation.CFStringRef {
-	result, callErr := trySCNetworkSetGetSetID(set)
+	result, callErr := TrySCNetworkSetGetSetID(set)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -2879,7 +3665,9 @@ func SCNetworkSetGetSetID(set SCNetworkSetRef) corefoundation.CFStringRef {
 var _sCNetworkSetGetTypeID func() uint
 var _sCNetworkSetGetTypeIDErr error
 
-func trySCNetworkSetGetTypeID() (uint, error) {
+// TrySCNetworkSetGetTypeID is like [SCNetworkSetGetTypeID] but returns an error
+// instead of panicking if SCNetworkSetGetTypeID is unavailable at run time.
+func TrySCNetworkSetGetTypeID() (uint, error) {
 	if _sCNetworkSetGetTypeID == nil {
 		return 0, symbolCallError("SCNetworkSetGetTypeID", "10.4", _sCNetworkSetGetTypeIDErr)
 	}
@@ -2888,9 +3676,12 @@ func trySCNetworkSetGetTypeID() (uint, error) {
 
 // SCNetworkSetGetTypeID returns the type identifier of all [SCNetworkSet] instances.
 //
+// It panics if SCNetworkSetGetTypeID is unavailable at run time;
+// use [TrySCNetworkSetGetTypeID] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/SystemConfiguration/SCNetworkSetGetTypeID()
 func SCNetworkSetGetTypeID() uint {
-	result, callErr := trySCNetworkSetGetTypeID()
+	result, callErr := TrySCNetworkSetGetTypeID()
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -2900,7 +3691,9 @@ func SCNetworkSetGetTypeID() uint {
 var _sCNetworkSetRemove func(set SCNetworkSetRef) bool
 var _sCNetworkSetRemoveErr error
 
-func trySCNetworkSetRemove(set SCNetworkSetRef) (bool, error) {
+// TrySCNetworkSetRemove is like [SCNetworkSetRemove] but returns an error
+// instead of panicking if SCNetworkSetRemove is unavailable at run time.
+func TrySCNetworkSetRemove(set SCNetworkSetRef) (bool, error) {
 	if _sCNetworkSetRemove == nil {
 		return false, symbolCallError("SCNetworkSetRemove", "10.4", _sCNetworkSetRemoveErr)
 	}
@@ -2909,9 +3702,12 @@ func trySCNetworkSetRemove(set SCNetworkSetRef) (bool, error) {
 
 // SCNetworkSetRemove removes the specified set from the configuration.
 //
+// It panics if SCNetworkSetRemove is unavailable at run time;
+// use [TrySCNetworkSetRemove] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/SystemConfiguration/SCNetworkSetRemove(_:)
 func SCNetworkSetRemove(set SCNetworkSetRef) bool {
-	result, callErr := trySCNetworkSetRemove(set)
+	result, callErr := TrySCNetworkSetRemove(set)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -2921,7 +3717,9 @@ func SCNetworkSetRemove(set SCNetworkSetRef) bool {
 var _sCNetworkSetRemoveService func(set SCNetworkSetRef, service SCNetworkServiceRef) bool
 var _sCNetworkSetRemoveServiceErr error
 
-func trySCNetworkSetRemoveService(set SCNetworkSetRef, service SCNetworkServiceRef) (bool, error) {
+// TrySCNetworkSetRemoveService is like [SCNetworkSetRemoveService] but returns an error
+// instead of panicking if SCNetworkSetRemoveService is unavailable at run time.
+func TrySCNetworkSetRemoveService(set SCNetworkSetRef, service SCNetworkServiceRef) (bool, error) {
 	if _sCNetworkSetRemoveService == nil {
 		return false, symbolCallError("SCNetworkSetRemoveService", "10.4", _sCNetworkSetRemoveServiceErr)
 	}
@@ -2930,9 +3728,12 @@ func trySCNetworkSetRemoveService(set SCNetworkSetRef, service SCNetworkServiceR
 
 // SCNetworkSetRemoveService removes the specified network service from the specified set.
 //
+// It panics if SCNetworkSetRemoveService is unavailable at run time;
+// use [TrySCNetworkSetRemoveService] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/SystemConfiguration/SCNetworkSetRemoveService(_:_:)
 func SCNetworkSetRemoveService(set SCNetworkSetRef, service SCNetworkServiceRef) bool {
-	result, callErr := trySCNetworkSetRemoveService(set, service)
+	result, callErr := TrySCNetworkSetRemoveService(set, service)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -2942,7 +3743,9 @@ func SCNetworkSetRemoveService(set SCNetworkSetRef, service SCNetworkServiceRef)
 var _sCNetworkSetSetCurrent func(set SCNetworkSetRef) bool
 var _sCNetworkSetSetCurrentErr error
 
-func trySCNetworkSetSetCurrent(set SCNetworkSetRef) (bool, error) {
+// TrySCNetworkSetSetCurrent is like [SCNetworkSetSetCurrent] but returns an error
+// instead of panicking if SCNetworkSetSetCurrent is unavailable at run time.
+func TrySCNetworkSetSetCurrent(set SCNetworkSetRef) (bool, error) {
 	if _sCNetworkSetSetCurrent == nil {
 		return false, symbolCallError("SCNetworkSetSetCurrent", "10.4", _sCNetworkSetSetCurrentErr)
 	}
@@ -2951,9 +3754,12 @@ func trySCNetworkSetSetCurrent(set SCNetworkSetRef) (bool, error) {
 
 // SCNetworkSetSetCurrent specifies the set that should be the current set.
 //
+// It panics if SCNetworkSetSetCurrent is unavailable at run time;
+// use [TrySCNetworkSetSetCurrent] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/SystemConfiguration/SCNetworkSetSetCurrent(_:)
 func SCNetworkSetSetCurrent(set SCNetworkSetRef) bool {
-	result, callErr := trySCNetworkSetSetCurrent(set)
+	result, callErr := TrySCNetworkSetSetCurrent(set)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -2963,7 +3769,9 @@ func SCNetworkSetSetCurrent(set SCNetworkSetRef) bool {
 var _sCNetworkSetSetName func(set SCNetworkSetRef, name corefoundation.CFStringRef) bool
 var _sCNetworkSetSetNameErr error
 
-func trySCNetworkSetSetName(set SCNetworkSetRef, name corefoundation.CFStringRef) (bool, error) {
+// TrySCNetworkSetSetName is like [SCNetworkSetSetName] but returns an error
+// instead of panicking if SCNetworkSetSetName is unavailable at run time.
+func TrySCNetworkSetSetName(set SCNetworkSetRef, name corefoundation.CFStringRef) (bool, error) {
 	if _sCNetworkSetSetName == nil {
 		return false, symbolCallError("SCNetworkSetSetName", "10.4", _sCNetworkSetSetNameErr)
 	}
@@ -2972,9 +3780,12 @@ func trySCNetworkSetSetName(set SCNetworkSetRef, name corefoundation.CFStringRef
 
 // SCNetworkSetSetName stores the user-specified name for the specified set.
 //
+// It panics if SCNetworkSetSetName is unavailable at run time;
+// use [TrySCNetworkSetSetName] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/SystemConfiguration/SCNetworkSetSetName(_:_:)
 func SCNetworkSetSetName(set SCNetworkSetRef, name corefoundation.CFStringRef) bool {
-	result, callErr := trySCNetworkSetSetName(set, name)
+	result, callErr := TrySCNetworkSetSetName(set, name)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -2984,7 +3795,9 @@ func SCNetworkSetSetName(set SCNetworkSetRef, name corefoundation.CFStringRef) b
 var _sCNetworkSetSetServiceOrder func(set SCNetworkSetRef, newOrder corefoundation.CFArrayRef) bool
 var _sCNetworkSetSetServiceOrderErr error
 
-func trySCNetworkSetSetServiceOrder(set SCNetworkSetRef, newOrder corefoundation.CFArrayRef) (bool, error) {
+// TrySCNetworkSetSetServiceOrder is like [SCNetworkSetSetServiceOrder] but returns an error
+// instead of panicking if SCNetworkSetSetServiceOrder is unavailable at run time.
+func TrySCNetworkSetSetServiceOrder(set SCNetworkSetRef, newOrder corefoundation.CFArrayRef) (bool, error) {
 	if _sCNetworkSetSetServiceOrder == nil {
 		return false, symbolCallError("SCNetworkSetSetServiceOrder", "10.4", _sCNetworkSetSetServiceOrderErr)
 	}
@@ -2993,9 +3806,12 @@ func trySCNetworkSetSetServiceOrder(set SCNetworkSetRef, newOrder corefoundation
 
 // SCNetworkSetSetServiceOrder stores the user-specified ordering of network services for the specified set.
 //
+// It panics if SCNetworkSetSetServiceOrder is unavailable at run time;
+// use [TrySCNetworkSetSetServiceOrder] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/SystemConfiguration/SCNetworkSetSetServiceOrder(_:_:)
 func SCNetworkSetSetServiceOrder(set SCNetworkSetRef, newOrder corefoundation.CFArrayRef) bool {
-	result, callErr := trySCNetworkSetSetServiceOrder(set, newOrder)
+	result, callErr := TrySCNetworkSetSetServiceOrder(set, newOrder)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -3005,7 +3821,9 @@ func SCNetworkSetSetServiceOrder(set SCNetworkSetRef, newOrder corefoundation.CF
 var _sCPreferencesAddValue func(prefs SCPreferencesRef, key corefoundation.CFStringRef, value corefoundation.CFPropertyListRef) bool
 var _sCPreferencesAddValueErr error
 
-func trySCPreferencesAddValue(prefs SCPreferencesRef, key corefoundation.CFStringRef, value corefoundation.CFPropertyListRef) (bool, error) {
+// TrySCPreferencesAddValue is like [SCPreferencesAddValue] but returns an error
+// instead of panicking if SCPreferencesAddValue is unavailable at run time.
+func TrySCPreferencesAddValue(prefs SCPreferencesRef, key corefoundation.CFStringRef, value corefoundation.CFPropertyListRef) (bool, error) {
 	if _sCPreferencesAddValue == nil {
 		return false, symbolCallError("SCPreferencesAddValue", "10.1", _sCPreferencesAddValueErr)
 	}
@@ -3014,9 +3832,12 @@ func trySCPreferencesAddValue(prefs SCPreferencesRef, key corefoundation.CFStrin
 
 // SCPreferencesAddValue associates the specified value with the specified preference key.
 //
+// It panics if SCPreferencesAddValue is unavailable at run time;
+// use [TrySCPreferencesAddValue] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/SystemConfiguration/SCPreferencesAddValue(_:_:_:)
 func SCPreferencesAddValue(prefs SCPreferencesRef, key corefoundation.CFStringRef, value corefoundation.CFPropertyListRef) bool {
-	result, callErr := trySCPreferencesAddValue(prefs, key, value)
+	result, callErr := TrySCPreferencesAddValue(prefs, key, value)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -3026,7 +3847,9 @@ func SCPreferencesAddValue(prefs SCPreferencesRef, key corefoundation.CFStringRe
 var _sCPreferencesApplyChanges func(prefs SCPreferencesRef) bool
 var _sCPreferencesApplyChangesErr error
 
-func trySCPreferencesApplyChanges(prefs SCPreferencesRef) (bool, error) {
+// TrySCPreferencesApplyChanges is like [SCPreferencesApplyChanges] but returns an error
+// instead of panicking if SCPreferencesApplyChanges is unavailable at run time.
+func TrySCPreferencesApplyChanges(prefs SCPreferencesRef) (bool, error) {
 	if _sCPreferencesApplyChanges == nil {
 		return false, symbolCallError("SCPreferencesApplyChanges", "10.1", _sCPreferencesApplyChangesErr)
 	}
@@ -3035,9 +3858,12 @@ func trySCPreferencesApplyChanges(prefs SCPreferencesRef) (bool, error) {
 
 // SCPreferencesApplyChanges requests that the currently stored configuration preferences be applied to the active configuration.
 //
+// It panics if SCPreferencesApplyChanges is unavailable at run time;
+// use [TrySCPreferencesApplyChanges] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/SystemConfiguration/SCPreferencesApplyChanges(_:)
 func SCPreferencesApplyChanges(prefs SCPreferencesRef) bool {
-	result, callErr := trySCPreferencesApplyChanges(prefs)
+	result, callErr := TrySCPreferencesApplyChanges(prefs)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -3047,7 +3873,9 @@ func SCPreferencesApplyChanges(prefs SCPreferencesRef) bool {
 var _sCPreferencesCommitChanges func(prefs SCPreferencesRef) bool
 var _sCPreferencesCommitChangesErr error
 
-func trySCPreferencesCommitChanges(prefs SCPreferencesRef) (bool, error) {
+// TrySCPreferencesCommitChanges is like [SCPreferencesCommitChanges] but returns an error
+// instead of panicking if SCPreferencesCommitChanges is unavailable at run time.
+func TrySCPreferencesCommitChanges(prefs SCPreferencesRef) (bool, error) {
 	if _sCPreferencesCommitChanges == nil {
 		return false, symbolCallError("SCPreferencesCommitChanges", "10.1", _sCPreferencesCommitChangesErr)
 	}
@@ -3056,9 +3884,12 @@ func trySCPreferencesCommitChanges(prefs SCPreferencesRef) (bool, error) {
 
 // SCPreferencesCommitChanges commits changes made to the configuration preferences to persistent storage.
 //
+// It panics if SCPreferencesCommitChanges is unavailable at run time;
+// use [TrySCPreferencesCommitChanges] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/SystemConfiguration/SCPreferencesCommitChanges(_:)
 func SCPreferencesCommitChanges(prefs SCPreferencesRef) bool {
-	result, callErr := trySCPreferencesCommitChanges(prefs)
+	result, callErr := TrySCPreferencesCommitChanges(prefs)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -3068,7 +3899,9 @@ func SCPreferencesCommitChanges(prefs SCPreferencesRef) bool {
 var _sCPreferencesCopyKeyList func(prefs SCPreferencesRef) corefoundation.CFArrayRef
 var _sCPreferencesCopyKeyListErr error
 
-func trySCPreferencesCopyKeyList(prefs SCPreferencesRef) (corefoundation.CFArrayRef, error) {
+// TrySCPreferencesCopyKeyList is like [SCPreferencesCopyKeyList] but returns an error
+// instead of panicking if SCPreferencesCopyKeyList is unavailable at run time.
+func TrySCPreferencesCopyKeyList(prefs SCPreferencesRef) (corefoundation.CFArrayRef, error) {
 	if _sCPreferencesCopyKeyList == nil {
 		return *new(corefoundation.CFArrayRef), symbolCallError("SCPreferencesCopyKeyList", "10.1", _sCPreferencesCopyKeyListErr)
 	}
@@ -3077,9 +3910,12 @@ func trySCPreferencesCopyKeyList(prefs SCPreferencesRef) (corefoundation.CFArray
 
 // SCPreferencesCopyKeyList returns the currently defined preference keys.
 //
+// It panics if SCPreferencesCopyKeyList is unavailable at run time;
+// use [TrySCPreferencesCopyKeyList] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/SystemConfiguration/SCPreferencesCopyKeyList(_:)
 func SCPreferencesCopyKeyList(prefs SCPreferencesRef) corefoundation.CFArrayRef {
-	result, callErr := trySCPreferencesCopyKeyList(prefs)
+	result, callErr := TrySCPreferencesCopyKeyList(prefs)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -3089,7 +3925,9 @@ func SCPreferencesCopyKeyList(prefs SCPreferencesRef) corefoundation.CFArrayRef 
 var _sCPreferencesCreate func(allocator corefoundation.CFAllocatorRef, name corefoundation.CFStringRef, prefsID corefoundation.CFStringRef) SCPreferencesRef
 var _sCPreferencesCreateErr error
 
-func trySCPreferencesCreate(allocator corefoundation.CFAllocatorRef, name corefoundation.CFStringRef, prefsID corefoundation.CFStringRef) (SCPreferencesRef, error) {
+// TrySCPreferencesCreate is like [SCPreferencesCreate] but returns an error
+// instead of panicking if SCPreferencesCreate is unavailable at run time.
+func TrySCPreferencesCreate(allocator corefoundation.CFAllocatorRef, name corefoundation.CFStringRef, prefsID corefoundation.CFStringRef) (SCPreferencesRef, error) {
 	if _sCPreferencesCreate == nil {
 		return *new(SCPreferencesRef), symbolCallError("SCPreferencesCreate", "10.1", _sCPreferencesCreateErr)
 	}
@@ -3098,9 +3936,12 @@ func trySCPreferencesCreate(allocator corefoundation.CFAllocatorRef, name corefo
 
 // SCPreferencesCreate initiates access to the per-system set of configuration preferences.
 //
+// It panics if SCPreferencesCreate is unavailable at run time;
+// use [TrySCPreferencesCreate] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/SystemConfiguration/SCPreferencesCreate(_:_:_:)
 func SCPreferencesCreate(allocator corefoundation.CFAllocatorRef, name corefoundation.CFStringRef, prefsID corefoundation.CFStringRef) SCPreferencesRef {
-	result, callErr := trySCPreferencesCreate(allocator, name, prefsID)
+	result, callErr := TrySCPreferencesCreate(allocator, name, prefsID)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -3110,7 +3951,9 @@ func SCPreferencesCreate(allocator corefoundation.CFAllocatorRef, name corefound
 var _sCPreferencesCreateWithAuthorization func(allocator corefoundation.CFAllocatorRef, name corefoundation.CFStringRef, prefsID corefoundation.CFStringRef, authorization security.AuthorizationRef) SCPreferencesRef
 var _sCPreferencesCreateWithAuthorizationErr error
 
-func trySCPreferencesCreateWithAuthorization(allocator corefoundation.CFAllocatorRef, name corefoundation.CFStringRef, prefsID corefoundation.CFStringRef, authorization security.AuthorizationRef) (SCPreferencesRef, error) {
+// TrySCPreferencesCreateWithAuthorization is like [SCPreferencesCreateWithAuthorization] but returns an error
+// instead of panicking if SCPreferencesCreateWithAuthorization is unavailable at run time.
+func TrySCPreferencesCreateWithAuthorization(allocator corefoundation.CFAllocatorRef, name corefoundation.CFStringRef, prefsID corefoundation.CFStringRef, authorization security.AuthorizationRef) (SCPreferencesRef, error) {
 	if _sCPreferencesCreateWithAuthorization == nil {
 		return *new(SCPreferencesRef), symbolCallError("SCPreferencesCreateWithAuthorization", "10.5", _sCPreferencesCreateWithAuthorizationErr)
 	}
@@ -3119,9 +3962,12 @@ func trySCPreferencesCreateWithAuthorization(allocator corefoundation.CFAllocato
 
 // SCPreferencesCreateWithAuthorization initiates access to the per-system set of configuration preferences with the specified authorization.
 //
+// It panics if SCPreferencesCreateWithAuthorization is unavailable at run time;
+// use [TrySCPreferencesCreateWithAuthorization] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/SystemConfiguration/SCPreferencesCreateWithAuthorization(_:_:_:_:)
 func SCPreferencesCreateWithAuthorization(allocator corefoundation.CFAllocatorRef, name corefoundation.CFStringRef, prefsID corefoundation.CFStringRef, authorization security.AuthorizationRef) SCPreferencesRef {
-	result, callErr := trySCPreferencesCreateWithAuthorization(allocator, name, prefsID, authorization)
+	result, callErr := TrySCPreferencesCreateWithAuthorization(allocator, name, prefsID, authorization)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -3131,7 +3977,9 @@ func SCPreferencesCreateWithAuthorization(allocator corefoundation.CFAllocatorRe
 var _sCPreferencesGetSignature func(prefs SCPreferencesRef) corefoundation.CFDataRef
 var _sCPreferencesGetSignatureErr error
 
-func trySCPreferencesGetSignature(prefs SCPreferencesRef) (corefoundation.CFDataRef, error) {
+// TrySCPreferencesGetSignature is like [SCPreferencesGetSignature] but returns an error
+// instead of panicking if SCPreferencesGetSignature is unavailable at run time.
+func TrySCPreferencesGetSignature(prefs SCPreferencesRef) (corefoundation.CFDataRef, error) {
 	if _sCPreferencesGetSignature == nil {
 		return *new(corefoundation.CFDataRef), symbolCallError("SCPreferencesGetSignature", "10.1", _sCPreferencesGetSignatureErr)
 	}
@@ -3140,9 +3988,12 @@ func trySCPreferencesGetSignature(prefs SCPreferencesRef) (corefoundation.CFData
 
 // SCPreferencesGetSignature returns a value that can be used to determine if the saved configuration preferences have changed.
 //
+// It panics if SCPreferencesGetSignature is unavailable at run time;
+// use [TrySCPreferencesGetSignature] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/SystemConfiguration/SCPreferencesGetSignature(_:)
 func SCPreferencesGetSignature(prefs SCPreferencesRef) corefoundation.CFDataRef {
-	result, callErr := trySCPreferencesGetSignature(prefs)
+	result, callErr := TrySCPreferencesGetSignature(prefs)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -3152,7 +4003,9 @@ func SCPreferencesGetSignature(prefs SCPreferencesRef) corefoundation.CFDataRef 
 var _sCPreferencesGetTypeID func() uint
 var _sCPreferencesGetTypeIDErr error
 
-func trySCPreferencesGetTypeID() (uint, error) {
+// TrySCPreferencesGetTypeID is like [SCPreferencesGetTypeID] but returns an error
+// instead of panicking if SCPreferencesGetTypeID is unavailable at run time.
+func TrySCPreferencesGetTypeID() (uint, error) {
 	if _sCPreferencesGetTypeID == nil {
 		return 0, symbolCallError("SCPreferencesGetTypeID", "10.1", _sCPreferencesGetTypeIDErr)
 	}
@@ -3161,9 +4014,12 @@ func trySCPreferencesGetTypeID() (uint, error) {
 
 // SCPreferencesGetTypeID returns the type identifier of all [SCPreferences] instances.
 //
+// It panics if SCPreferencesGetTypeID is unavailable at run time;
+// use [TrySCPreferencesGetTypeID] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/SystemConfiguration/SCPreferencesGetTypeID()
 func SCPreferencesGetTypeID() uint {
-	result, callErr := trySCPreferencesGetTypeID()
+	result, callErr := TrySCPreferencesGetTypeID()
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -3173,7 +4029,9 @@ func SCPreferencesGetTypeID() uint {
 var _sCPreferencesGetValue func(prefs SCPreferencesRef, key corefoundation.CFStringRef) corefoundation.CFPropertyListRef
 var _sCPreferencesGetValueErr error
 
-func trySCPreferencesGetValue(prefs SCPreferencesRef, key corefoundation.CFStringRef) (corefoundation.CFPropertyListRef, error) {
+// TrySCPreferencesGetValue is like [SCPreferencesGetValue] but returns an error
+// instead of panicking if SCPreferencesGetValue is unavailable at run time.
+func TrySCPreferencesGetValue(prefs SCPreferencesRef, key corefoundation.CFStringRef) (corefoundation.CFPropertyListRef, error) {
 	if _sCPreferencesGetValue == nil {
 		return *new(corefoundation.CFPropertyListRef), symbolCallError("SCPreferencesGetValue", "10.1", _sCPreferencesGetValueErr)
 	}
@@ -3182,9 +4040,12 @@ func trySCPreferencesGetValue(prefs SCPreferencesRef, key corefoundation.CFStrin
 
 // SCPreferencesGetValue retrieves the value associated with the specified preference key.
 //
+// It panics if SCPreferencesGetValue is unavailable at run time;
+// use [TrySCPreferencesGetValue] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/SystemConfiguration/SCPreferencesGetValue(_:_:)
 func SCPreferencesGetValue(prefs SCPreferencesRef, key corefoundation.CFStringRef) corefoundation.CFPropertyListRef {
-	result, callErr := trySCPreferencesGetValue(prefs, key)
+	result, callErr := TrySCPreferencesGetValue(prefs, key)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -3194,7 +4055,9 @@ func SCPreferencesGetValue(prefs SCPreferencesRef, key corefoundation.CFStringRe
 var _sCPreferencesLock func(prefs SCPreferencesRef, wait bool) bool
 var _sCPreferencesLockErr error
 
-func trySCPreferencesLock(prefs SCPreferencesRef, wait bool) (bool, error) {
+// TrySCPreferencesLock is like [SCPreferencesLock] but returns an error
+// instead of panicking if SCPreferencesLock is unavailable at run time.
+func TrySCPreferencesLock(prefs SCPreferencesRef, wait bool) (bool, error) {
 	if _sCPreferencesLock == nil {
 		return false, symbolCallError("SCPreferencesLock", "10.1", _sCPreferencesLockErr)
 	}
@@ -3203,9 +4066,12 @@ func trySCPreferencesLock(prefs SCPreferencesRef, wait bool) (bool, error) {
 
 // SCPreferencesLock locks access to the configuration preferences.
 //
+// It panics if SCPreferencesLock is unavailable at run time;
+// use [TrySCPreferencesLock] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/SystemConfiguration/SCPreferencesLock(_:_:)
 func SCPreferencesLock(prefs SCPreferencesRef, wait bool) bool {
-	result, callErr := trySCPreferencesLock(prefs, wait)
+	result, callErr := TrySCPreferencesLock(prefs, wait)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -3215,7 +4081,9 @@ func SCPreferencesLock(prefs SCPreferencesRef, wait bool) bool {
 var _sCPreferencesPathCreateUniqueChild func(prefs SCPreferencesRef, prefix corefoundation.CFStringRef) corefoundation.CFStringRef
 var _sCPreferencesPathCreateUniqueChildErr error
 
-func trySCPreferencesPathCreateUniqueChild(prefs SCPreferencesRef, prefix corefoundation.CFStringRef) (corefoundation.CFStringRef, error) {
+// TrySCPreferencesPathCreateUniqueChild is like [SCPreferencesPathCreateUniqueChild] but returns an error
+// instead of panicking if SCPreferencesPathCreateUniqueChild is unavailable at run time.
+func TrySCPreferencesPathCreateUniqueChild(prefs SCPreferencesRef, prefix corefoundation.CFStringRef) (corefoundation.CFStringRef, error) {
 	if _sCPreferencesPathCreateUniqueChild == nil {
 		return *new(corefoundation.CFStringRef), symbolCallError("SCPreferencesPathCreateUniqueChild", "10.1", _sCPreferencesPathCreateUniqueChildErr)
 	}
@@ -3224,9 +4092,12 @@ func trySCPreferencesPathCreateUniqueChild(prefs SCPreferencesRef, prefix corefo
 
 // SCPreferencesPathCreateUniqueChild creates a new path component rooted at the specified path in the dictionary hierarchy.
 //
+// It panics if SCPreferencesPathCreateUniqueChild is unavailable at run time;
+// use [TrySCPreferencesPathCreateUniqueChild] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/SystemConfiguration/SCPreferencesPathCreateUniqueChild(_:_:)
 func SCPreferencesPathCreateUniqueChild(prefs SCPreferencesRef, prefix corefoundation.CFStringRef) corefoundation.CFStringRef {
-	result, callErr := trySCPreferencesPathCreateUniqueChild(prefs, prefix)
+	result, callErr := TrySCPreferencesPathCreateUniqueChild(prefs, prefix)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -3236,7 +4107,9 @@ func SCPreferencesPathCreateUniqueChild(prefs SCPreferencesRef, prefix corefound
 var _sCPreferencesPathGetLink func(prefs SCPreferencesRef, path corefoundation.CFStringRef) corefoundation.CFStringRef
 var _sCPreferencesPathGetLinkErr error
 
-func trySCPreferencesPathGetLink(prefs SCPreferencesRef, path corefoundation.CFStringRef) (corefoundation.CFStringRef, error) {
+// TrySCPreferencesPathGetLink is like [SCPreferencesPathGetLink] but returns an error
+// instead of panicking if SCPreferencesPathGetLink is unavailable at run time.
+func TrySCPreferencesPathGetLink(prefs SCPreferencesRef, path corefoundation.CFStringRef) (corefoundation.CFStringRef, error) {
 	if _sCPreferencesPathGetLink == nil {
 		return *new(corefoundation.CFStringRef), symbolCallError("SCPreferencesPathGetLink", "10.1", _sCPreferencesPathGetLinkErr)
 	}
@@ -3245,9 +4118,12 @@ func trySCPreferencesPathGetLink(prefs SCPreferencesRef, path corefoundation.CFS
 
 // SCPreferencesPathGetLink returns the link associated with the specified path.
 //
+// It panics if SCPreferencesPathGetLink is unavailable at run time;
+// use [TrySCPreferencesPathGetLink] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/SystemConfiguration/SCPreferencesPathGetLink(_:_:)
 func SCPreferencesPathGetLink(prefs SCPreferencesRef, path corefoundation.CFStringRef) corefoundation.CFStringRef {
-	result, callErr := trySCPreferencesPathGetLink(prefs, path)
+	result, callErr := TrySCPreferencesPathGetLink(prefs, path)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -3257,7 +4133,9 @@ func SCPreferencesPathGetLink(prefs SCPreferencesRef, path corefoundation.CFStri
 var _sCPreferencesPathGetValue func(prefs SCPreferencesRef, path corefoundation.CFStringRef) corefoundation.CFDictionaryRef
 var _sCPreferencesPathGetValueErr error
 
-func trySCPreferencesPathGetValue(prefs SCPreferencesRef, path corefoundation.CFStringRef) (corefoundation.CFDictionaryRef, error) {
+// TrySCPreferencesPathGetValue is like [SCPreferencesPathGetValue] but returns an error
+// instead of panicking if SCPreferencesPathGetValue is unavailable at run time.
+func TrySCPreferencesPathGetValue(prefs SCPreferencesRef, path corefoundation.CFStringRef) (corefoundation.CFDictionaryRef, error) {
 	if _sCPreferencesPathGetValue == nil {
 		return *new(corefoundation.CFDictionaryRef), symbolCallError("SCPreferencesPathGetValue", "10.1", _sCPreferencesPathGetValueErr)
 	}
@@ -3266,9 +4144,12 @@ func trySCPreferencesPathGetValue(prefs SCPreferencesRef, path corefoundation.CF
 
 // SCPreferencesPathGetValue returns the dictionary associated with the specified path.
 //
+// It panics if SCPreferencesPathGetValue is unavailable at run time;
+// use [TrySCPreferencesPathGetValue] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/SystemConfiguration/SCPreferencesPathGetValue(_:_:)
 func SCPreferencesPathGetValue(prefs SCPreferencesRef, path corefoundation.CFStringRef) corefoundation.CFDictionaryRef {
-	result, callErr := trySCPreferencesPathGetValue(prefs, path)
+	result, callErr := TrySCPreferencesPathGetValue(prefs, path)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -3278,7 +4159,9 @@ func SCPreferencesPathGetValue(prefs SCPreferencesRef, path corefoundation.CFStr
 var _sCPreferencesPathRemoveValue func(prefs SCPreferencesRef, path corefoundation.CFStringRef) bool
 var _sCPreferencesPathRemoveValueErr error
 
-func trySCPreferencesPathRemoveValue(prefs SCPreferencesRef, path corefoundation.CFStringRef) (bool, error) {
+// TrySCPreferencesPathRemoveValue is like [SCPreferencesPathRemoveValue] but returns an error
+// instead of panicking if SCPreferencesPathRemoveValue is unavailable at run time.
+func TrySCPreferencesPathRemoveValue(prefs SCPreferencesRef, path corefoundation.CFStringRef) (bool, error) {
 	if _sCPreferencesPathRemoveValue == nil {
 		return false, symbolCallError("SCPreferencesPathRemoveValue", "10.1", _sCPreferencesPathRemoveValueErr)
 	}
@@ -3287,9 +4170,12 @@ func trySCPreferencesPathRemoveValue(prefs SCPreferencesRef, path corefoundation
 
 // SCPreferencesPathRemoveValue removes the data associated with the specified path.
 //
+// It panics if SCPreferencesPathRemoveValue is unavailable at run time;
+// use [TrySCPreferencesPathRemoveValue] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/SystemConfiguration/SCPreferencesPathRemoveValue(_:_:)
 func SCPreferencesPathRemoveValue(prefs SCPreferencesRef, path corefoundation.CFStringRef) bool {
-	result, callErr := trySCPreferencesPathRemoveValue(prefs, path)
+	result, callErr := TrySCPreferencesPathRemoveValue(prefs, path)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -3299,7 +4185,9 @@ func SCPreferencesPathRemoveValue(prefs SCPreferencesRef, path corefoundation.CF
 var _sCPreferencesPathSetLink func(prefs SCPreferencesRef, path corefoundation.CFStringRef, link corefoundation.CFStringRef) bool
 var _sCPreferencesPathSetLinkErr error
 
-func trySCPreferencesPathSetLink(prefs SCPreferencesRef, path corefoundation.CFStringRef, link corefoundation.CFStringRef) (bool, error) {
+// TrySCPreferencesPathSetLink is like [SCPreferencesPathSetLink] but returns an error
+// instead of panicking if SCPreferencesPathSetLink is unavailable at run time.
+func TrySCPreferencesPathSetLink(prefs SCPreferencesRef, path corefoundation.CFStringRef, link corefoundation.CFStringRef) (bool, error) {
 	if _sCPreferencesPathSetLink == nil {
 		return false, symbolCallError("SCPreferencesPathSetLink", "10.1", _sCPreferencesPathSetLinkErr)
 	}
@@ -3308,9 +4196,12 @@ func trySCPreferencesPathSetLink(prefs SCPreferencesRef, path corefoundation.CFS
 
 // SCPreferencesPathSetLink associates a link to a second dictionary at the specified path.
 //
+// It panics if SCPreferencesPathSetLink is unavailable at run time;
+// use [TrySCPreferencesPathSetLink] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/SystemConfiguration/SCPreferencesPathSetLink(_:_:_:)
 func SCPreferencesPathSetLink(prefs SCPreferencesRef, path corefoundation.CFStringRef, link corefoundation.CFStringRef) bool {
-	result, callErr := trySCPreferencesPathSetLink(prefs, path, link)
+	result, callErr := TrySCPreferencesPathSetLink(prefs, path, link)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -3320,7 +4211,9 @@ func SCPreferencesPathSetLink(prefs SCPreferencesRef, path corefoundation.CFStri
 var _sCPreferencesPathSetValue func(prefs SCPreferencesRef, path corefoundation.CFStringRef, value corefoundation.CFDictionaryRef) bool
 var _sCPreferencesPathSetValueErr error
 
-func trySCPreferencesPathSetValue(prefs SCPreferencesRef, path corefoundation.CFStringRef, value corefoundation.CFDictionaryRef) (bool, error) {
+// TrySCPreferencesPathSetValue is like [SCPreferencesPathSetValue] but returns an error
+// instead of panicking if SCPreferencesPathSetValue is unavailable at run time.
+func TrySCPreferencesPathSetValue(prefs SCPreferencesRef, path corefoundation.CFStringRef, value corefoundation.CFDictionaryRef) (bool, error) {
 	if _sCPreferencesPathSetValue == nil {
 		return false, symbolCallError("SCPreferencesPathSetValue", "10.1", _sCPreferencesPathSetValueErr)
 	}
@@ -3329,9 +4222,12 @@ func trySCPreferencesPathSetValue(prefs SCPreferencesRef, path corefoundation.CF
 
 // SCPreferencesPathSetValue associates the specified dictionary with the specified path.
 //
+// It panics if SCPreferencesPathSetValue is unavailable at run time;
+// use [TrySCPreferencesPathSetValue] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/SystemConfiguration/SCPreferencesPathSetValue(_:_:_:)
 func SCPreferencesPathSetValue(prefs SCPreferencesRef, path corefoundation.CFStringRef, value corefoundation.CFDictionaryRef) bool {
-	result, callErr := trySCPreferencesPathSetValue(prefs, path, value)
+	result, callErr := TrySCPreferencesPathSetValue(prefs, path, value)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -3341,7 +4237,9 @@ func SCPreferencesPathSetValue(prefs SCPreferencesRef, path corefoundation.CFStr
 var _sCPreferencesRemoveValue func(prefs SCPreferencesRef, key corefoundation.CFStringRef) bool
 var _sCPreferencesRemoveValueErr error
 
-func trySCPreferencesRemoveValue(prefs SCPreferencesRef, key corefoundation.CFStringRef) (bool, error) {
+// TrySCPreferencesRemoveValue is like [SCPreferencesRemoveValue] but returns an error
+// instead of panicking if SCPreferencesRemoveValue is unavailable at run time.
+func TrySCPreferencesRemoveValue(prefs SCPreferencesRef, key corefoundation.CFStringRef) (bool, error) {
 	if _sCPreferencesRemoveValue == nil {
 		return false, symbolCallError("SCPreferencesRemoveValue", "10.1", _sCPreferencesRemoveValueErr)
 	}
@@ -3350,9 +4248,12 @@ func trySCPreferencesRemoveValue(prefs SCPreferencesRef, key corefoundation.CFSt
 
 // SCPreferencesRemoveValue removes the data associated with the specified preference key.
 //
+// It panics if SCPreferencesRemoveValue is unavailable at run time;
+// use [TrySCPreferencesRemoveValue] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/SystemConfiguration/SCPreferencesRemoveValue(_:_:)
 func SCPreferencesRemoveValue(prefs SCPreferencesRef, key corefoundation.CFStringRef) bool {
-	result, callErr := trySCPreferencesRemoveValue(prefs, key)
+	result, callErr := TrySCPreferencesRemoveValue(prefs, key)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -3362,7 +4263,9 @@ func SCPreferencesRemoveValue(prefs SCPreferencesRef, key corefoundation.CFStrin
 var _sCPreferencesScheduleWithRunLoop func(prefs SCPreferencesRef, runLoop corefoundation.CFRunLoopRef, runLoopMode corefoundation.CFStringRef) bool
 var _sCPreferencesScheduleWithRunLoopErr error
 
-func trySCPreferencesScheduleWithRunLoop(prefs SCPreferencesRef, runLoop corefoundation.CFRunLoopRef, runLoopMode corefoundation.CFStringRef) (bool, error) {
+// TrySCPreferencesScheduleWithRunLoop is like [SCPreferencesScheduleWithRunLoop] but returns an error
+// instead of panicking if SCPreferencesScheduleWithRunLoop is unavailable at run time.
+func TrySCPreferencesScheduleWithRunLoop(prefs SCPreferencesRef, runLoop corefoundation.CFRunLoopRef, runLoopMode corefoundation.CFStringRef) (bool, error) {
 	if _sCPreferencesScheduleWithRunLoop == nil {
 		return false, symbolCallError("SCPreferencesScheduleWithRunLoop", "10.4", _sCPreferencesScheduleWithRunLoopErr)
 	}
@@ -3371,9 +4274,12 @@ func trySCPreferencesScheduleWithRunLoop(prefs SCPreferencesRef, runLoop corefou
 
 // SCPreferencesScheduleWithRunLoop schedules commit and apply notifications for the specified preferences session using the specified run loop and mode.
 //
+// It panics if SCPreferencesScheduleWithRunLoop is unavailable at run time;
+// use [TrySCPreferencesScheduleWithRunLoop] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/SystemConfiguration/SCPreferencesScheduleWithRunLoop(_:_:_:)
 func SCPreferencesScheduleWithRunLoop(prefs SCPreferencesRef, runLoop corefoundation.CFRunLoopRef, runLoopMode corefoundation.CFStringRef) bool {
-	result, callErr := trySCPreferencesScheduleWithRunLoop(prefs, runLoop, runLoopMode)
+	result, callErr := TrySCPreferencesScheduleWithRunLoop(prefs, runLoop, runLoopMode)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -3383,7 +4289,9 @@ func SCPreferencesScheduleWithRunLoop(prefs SCPreferencesRef, runLoop corefounda
 var _sCPreferencesSetCallback func(prefs SCPreferencesRef, callout SCPreferencesCallBack, context *SCPreferencesContext) bool
 var _sCPreferencesSetCallbackErr error
 
-func trySCPreferencesSetCallback(prefs SCPreferencesRef, callout SCPreferencesCallBack, context *SCPreferencesContext) (bool, error) {
+// TrySCPreferencesSetCallback is like [SCPreferencesSetCallback] but returns an error
+// instead of panicking if SCPreferencesSetCallback is unavailable at run time.
+func TrySCPreferencesSetCallback(prefs SCPreferencesRef, callout SCPreferencesCallBack, context *SCPreferencesContext) (bool, error) {
 	if _sCPreferencesSetCallback == nil {
 		return false, symbolCallError("SCPreferencesSetCallback", "10.4", _sCPreferencesSetCallbackErr)
 	}
@@ -3392,9 +4300,12 @@ func trySCPreferencesSetCallback(prefs SCPreferencesRef, callout SCPreferencesCa
 
 // SCPreferencesSetCallback assigns the specified callback to the specified preferences session.
 //
+// It panics if SCPreferencesSetCallback is unavailable at run time;
+// use [TrySCPreferencesSetCallback] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/SystemConfiguration/SCPreferencesSetCallback(_:_:_:)
 func SCPreferencesSetCallback(prefs SCPreferencesRef, callout SCPreferencesCallBack, context *SCPreferencesContext) bool {
-	result, callErr := trySCPreferencesSetCallback(prefs, callout, context)
+	result, callErr := TrySCPreferencesSetCallback(prefs, callout, context)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -3404,7 +4315,9 @@ func SCPreferencesSetCallback(prefs SCPreferencesRef, callout SCPreferencesCallB
 var _sCPreferencesSetComputerName func(prefs SCPreferencesRef, name corefoundation.CFStringRef, nameEncoding uint32) bool
 var _sCPreferencesSetComputerNameErr error
 
-func trySCPreferencesSetComputerName(prefs SCPreferencesRef, name corefoundation.CFStringRef, nameEncoding uint32) (bool, error) {
+// TrySCPreferencesSetComputerName is like [SCPreferencesSetComputerName] but returns an error
+// instead of panicking if SCPreferencesSetComputerName is unavailable at run time.
+func TrySCPreferencesSetComputerName(prefs SCPreferencesRef, name corefoundation.CFStringRef, nameEncoding uint32) (bool, error) {
 	if _sCPreferencesSetComputerName == nil {
 		return false, symbolCallError("SCPreferencesSetComputerName", "10.1", _sCPreferencesSetComputerNameErr)
 	}
@@ -3413,9 +4326,12 @@ func trySCPreferencesSetComputerName(prefs SCPreferencesRef, name corefoundation
 
 // SCPreferencesSetComputerName sets the computer name preference to the specified name.
 //
+// It panics if SCPreferencesSetComputerName is unavailable at run time;
+// use [TrySCPreferencesSetComputerName] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/SystemConfiguration/SCPreferencesSetComputerName(_:_:_:)
 func SCPreferencesSetComputerName(prefs SCPreferencesRef, name corefoundation.CFStringRef, nameEncoding uint32) bool {
-	result, callErr := trySCPreferencesSetComputerName(prefs, name, nameEncoding)
+	result, callErr := TrySCPreferencesSetComputerName(prefs, name, nameEncoding)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -3425,7 +4341,9 @@ func SCPreferencesSetComputerName(prefs SCPreferencesRef, name corefoundation.CF
 var _sCPreferencesSetDispatchQueue func(prefs SCPreferencesRef, queue uintptr) bool
 var _sCPreferencesSetDispatchQueueErr error
 
-func trySCPreferencesSetDispatchQueue(prefs SCPreferencesRef, queue dispatch.Queue) (bool, error) {
+// TrySCPreferencesSetDispatchQueue is like [SCPreferencesSetDispatchQueue] but returns an error
+// instead of panicking if SCPreferencesSetDispatchQueue is unavailable at run time.
+func TrySCPreferencesSetDispatchQueue(prefs SCPreferencesRef, queue dispatch.Queue) (bool, error) {
 	if _sCPreferencesSetDispatchQueue == nil {
 		return false, symbolCallError("SCPreferencesSetDispatchQueue", "10.6", _sCPreferencesSetDispatchQueueErr)
 	}
@@ -3434,9 +4352,12 @@ func trySCPreferencesSetDispatchQueue(prefs SCPreferencesRef, queue dispatch.Que
 
 // SCPreferencesSetDispatchQueue schedules commit and apply notifications for the specified preferences session using the specified dispatch queue.
 //
+// It panics if SCPreferencesSetDispatchQueue is unavailable at run time;
+// use [TrySCPreferencesSetDispatchQueue] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/SystemConfiguration/SCPreferencesSetDispatchQueue(_:_:)
 func SCPreferencesSetDispatchQueue(prefs SCPreferencesRef, queue dispatch.Queue) bool {
-	result, callErr := trySCPreferencesSetDispatchQueue(prefs, queue)
+	result, callErr := TrySCPreferencesSetDispatchQueue(prefs, queue)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -3446,7 +4367,9 @@ func SCPreferencesSetDispatchQueue(prefs SCPreferencesRef, queue dispatch.Queue)
 var _sCPreferencesSetLocalHostName func(prefs SCPreferencesRef, name corefoundation.CFStringRef) bool
 var _sCPreferencesSetLocalHostNameErr error
 
-func trySCPreferencesSetLocalHostName(prefs SCPreferencesRef, name corefoundation.CFStringRef) (bool, error) {
+// TrySCPreferencesSetLocalHostName is like [SCPreferencesSetLocalHostName] but returns an error
+// instead of panicking if SCPreferencesSetLocalHostName is unavailable at run time.
+func TrySCPreferencesSetLocalHostName(prefs SCPreferencesRef, name corefoundation.CFStringRef) (bool, error) {
 	if _sCPreferencesSetLocalHostName == nil {
 		return false, symbolCallError("SCPreferencesSetLocalHostName", "10.2", _sCPreferencesSetLocalHostNameErr)
 	}
@@ -3455,9 +4378,12 @@ func trySCPreferencesSetLocalHostName(prefs SCPreferencesRef, name corefoundatio
 
 // SCPreferencesSetLocalHostName sets the local host name to the specified name.
 //
+// It panics if SCPreferencesSetLocalHostName is unavailable at run time;
+// use [TrySCPreferencesSetLocalHostName] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/SystemConfiguration/SCPreferencesSetLocalHostName(_:_:)
 func SCPreferencesSetLocalHostName(prefs SCPreferencesRef, name corefoundation.CFStringRef) bool {
-	result, callErr := trySCPreferencesSetLocalHostName(prefs, name)
+	result, callErr := TrySCPreferencesSetLocalHostName(prefs, name)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -3467,7 +4393,9 @@ func SCPreferencesSetLocalHostName(prefs SCPreferencesRef, name corefoundation.C
 var _sCPreferencesSetValue func(prefs SCPreferencesRef, key corefoundation.CFStringRef, value corefoundation.CFPropertyListRef) bool
 var _sCPreferencesSetValueErr error
 
-func trySCPreferencesSetValue(prefs SCPreferencesRef, key corefoundation.CFStringRef, value corefoundation.CFPropertyListRef) (bool, error) {
+// TrySCPreferencesSetValue is like [SCPreferencesSetValue] but returns an error
+// instead of panicking if SCPreferencesSetValue is unavailable at run time.
+func TrySCPreferencesSetValue(prefs SCPreferencesRef, key corefoundation.CFStringRef, value corefoundation.CFPropertyListRef) (bool, error) {
 	if _sCPreferencesSetValue == nil {
 		return false, symbolCallError("SCPreferencesSetValue", "10.1", _sCPreferencesSetValueErr)
 	}
@@ -3476,9 +4404,12 @@ func trySCPreferencesSetValue(prefs SCPreferencesRef, key corefoundation.CFStrin
 
 // SCPreferencesSetValue updates the data associated with the specified preference key with the specified value.
 //
+// It panics if SCPreferencesSetValue is unavailable at run time;
+// use [TrySCPreferencesSetValue] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/SystemConfiguration/SCPreferencesSetValue(_:_:_:)
 func SCPreferencesSetValue(prefs SCPreferencesRef, key corefoundation.CFStringRef, value corefoundation.CFPropertyListRef) bool {
-	result, callErr := trySCPreferencesSetValue(prefs, key, value)
+	result, callErr := TrySCPreferencesSetValue(prefs, key, value)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -3488,7 +4419,9 @@ func SCPreferencesSetValue(prefs SCPreferencesRef, key corefoundation.CFStringRe
 var _sCPreferencesSynchronize func(prefs SCPreferencesRef)
 var _sCPreferencesSynchronizeErr error
 
-func trySCPreferencesSynchronize(prefs SCPreferencesRef) error {
+// TrySCPreferencesSynchronize is like [SCPreferencesSynchronize] but returns an error
+// instead of panicking if SCPreferencesSynchronize is unavailable at run time.
+func TrySCPreferencesSynchronize(prefs SCPreferencesRef) error {
 	if _sCPreferencesSynchronize == nil {
 		return symbolCallError("SCPreferencesSynchronize", "10.4", _sCPreferencesSynchronizeErr)
 	}
@@ -3498,9 +4431,12 @@ func trySCPreferencesSynchronize(prefs SCPreferencesRef) error {
 
 // SCPreferencesSynchronize synchronizes accessed preferences with committed changes.
 //
+// It panics if SCPreferencesSynchronize is unavailable at run time;
+// use [TrySCPreferencesSynchronize] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/SystemConfiguration/SCPreferencesSynchronize(_:)
 func SCPreferencesSynchronize(prefs SCPreferencesRef) {
-	if callErr := trySCPreferencesSynchronize(prefs); callErr != nil {
+	if callErr := TrySCPreferencesSynchronize(prefs); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -3508,7 +4444,9 @@ func SCPreferencesSynchronize(prefs SCPreferencesRef) {
 var _sCPreferencesUnlock func(prefs SCPreferencesRef) bool
 var _sCPreferencesUnlockErr error
 
-func trySCPreferencesUnlock(prefs SCPreferencesRef) (bool, error) {
+// TrySCPreferencesUnlock is like [SCPreferencesUnlock] but returns an error
+// instead of panicking if SCPreferencesUnlock is unavailable at run time.
+func TrySCPreferencesUnlock(prefs SCPreferencesRef) (bool, error) {
 	if _sCPreferencesUnlock == nil {
 		return false, symbolCallError("SCPreferencesUnlock", "10.1", _sCPreferencesUnlockErr)
 	}
@@ -3517,9 +4455,12 @@ func trySCPreferencesUnlock(prefs SCPreferencesRef) (bool, error) {
 
 // SCPreferencesUnlock releases exclusive access to the configuration preferences.
 //
+// It panics if SCPreferencesUnlock is unavailable at run time;
+// use [TrySCPreferencesUnlock] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/SystemConfiguration/SCPreferencesUnlock(_:)
 func SCPreferencesUnlock(prefs SCPreferencesRef) bool {
-	result, callErr := trySCPreferencesUnlock(prefs)
+	result, callErr := TrySCPreferencesUnlock(prefs)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -3529,7 +4470,9 @@ func SCPreferencesUnlock(prefs SCPreferencesRef) bool {
 var _sCPreferencesUnscheduleFromRunLoop func(prefs SCPreferencesRef, runLoop corefoundation.CFRunLoopRef, runLoopMode corefoundation.CFStringRef) bool
 var _sCPreferencesUnscheduleFromRunLoopErr error
 
-func trySCPreferencesUnscheduleFromRunLoop(prefs SCPreferencesRef, runLoop corefoundation.CFRunLoopRef, runLoopMode corefoundation.CFStringRef) (bool, error) {
+// TrySCPreferencesUnscheduleFromRunLoop is like [SCPreferencesUnscheduleFromRunLoop] but returns an error
+// instead of panicking if SCPreferencesUnscheduleFromRunLoop is unavailable at run time.
+func TrySCPreferencesUnscheduleFromRunLoop(prefs SCPreferencesRef, runLoop corefoundation.CFRunLoopRef, runLoopMode corefoundation.CFStringRef) (bool, error) {
 	if _sCPreferencesUnscheduleFromRunLoop == nil {
 		return false, symbolCallError("SCPreferencesUnscheduleFromRunLoop", "10.4", _sCPreferencesUnscheduleFromRunLoopErr)
 	}
@@ -3538,9 +4481,12 @@ func trySCPreferencesUnscheduleFromRunLoop(prefs SCPreferencesRef, runLoop coref
 
 // SCPreferencesUnscheduleFromRunLoop unschedules commit and apply notifications for the specified preferences session from the specified run loop and mode.
 //
+// It panics if SCPreferencesUnscheduleFromRunLoop is unavailable at run time;
+// use [TrySCPreferencesUnscheduleFromRunLoop] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/SystemConfiguration/SCPreferencesUnscheduleFromRunLoop(_:_:_:)
 func SCPreferencesUnscheduleFromRunLoop(prefs SCPreferencesRef, runLoop corefoundation.CFRunLoopRef, runLoopMode corefoundation.CFStringRef) bool {
-	result, callErr := trySCPreferencesUnscheduleFromRunLoop(prefs, runLoop, runLoopMode)
+	result, callErr := TrySCPreferencesUnscheduleFromRunLoop(prefs, runLoop, runLoopMode)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -3550,7 +4496,9 @@ func SCPreferencesUnscheduleFromRunLoop(prefs SCPreferencesRef, runLoop corefoun
 var _sCVLANInterfaceCopyAll func(prefs SCPreferencesRef) corefoundation.CFArrayRef
 var _sCVLANInterfaceCopyAllErr error
 
-func trySCVLANInterfaceCopyAll(prefs SCPreferencesRef) (corefoundation.CFArrayRef, error) {
+// TrySCVLANInterfaceCopyAll is like [SCVLANInterfaceCopyAll] but returns an error
+// instead of panicking if SCVLANInterfaceCopyAll is unavailable at run time.
+func TrySCVLANInterfaceCopyAll(prefs SCPreferencesRef) (corefoundation.CFArrayRef, error) {
 	if _sCVLANInterfaceCopyAll == nil {
 		return *new(corefoundation.CFArrayRef), symbolCallError("SCVLANInterfaceCopyAll", "10.5", _sCVLANInterfaceCopyAllErr)
 	}
@@ -3559,9 +4507,12 @@ func trySCVLANInterfaceCopyAll(prefs SCPreferencesRef) (corefoundation.CFArrayRe
 
 // SCVLANInterfaceCopyAll returns all virtual LAN (VLAN) interfaces on the system.
 //
+// It panics if SCVLANInterfaceCopyAll is unavailable at run time;
+// use [TrySCVLANInterfaceCopyAll] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/SystemConfiguration/SCVLANInterfaceCopyAll(_:)
 func SCVLANInterfaceCopyAll(prefs SCPreferencesRef) corefoundation.CFArrayRef {
-	result, callErr := trySCVLANInterfaceCopyAll(prefs)
+	result, callErr := TrySCVLANInterfaceCopyAll(prefs)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -3571,7 +4522,9 @@ func SCVLANInterfaceCopyAll(prefs SCPreferencesRef) corefoundation.CFArrayRef {
 var _sCVLANInterfaceCopyAvailablePhysicalInterfaces func() corefoundation.CFArrayRef
 var _sCVLANInterfaceCopyAvailablePhysicalInterfacesErr error
 
-func trySCVLANInterfaceCopyAvailablePhysicalInterfaces() (corefoundation.CFArrayRef, error) {
+// TrySCVLANInterfaceCopyAvailablePhysicalInterfaces is like [SCVLANInterfaceCopyAvailablePhysicalInterfaces] but returns an error
+// instead of panicking if SCVLANInterfaceCopyAvailablePhysicalInterfaces is unavailable at run time.
+func TrySCVLANInterfaceCopyAvailablePhysicalInterfaces() (corefoundation.CFArrayRef, error) {
 	if _sCVLANInterfaceCopyAvailablePhysicalInterfaces == nil {
 		return *new(corefoundation.CFArrayRef), symbolCallError("SCVLANInterfaceCopyAvailablePhysicalInterfaces", "10.5", _sCVLANInterfaceCopyAvailablePhysicalInterfacesErr)
 	}
@@ -3580,9 +4533,12 @@ func trySCVLANInterfaceCopyAvailablePhysicalInterfaces() (corefoundation.CFArray
 
 // SCVLANInterfaceCopyAvailablePhysicalInterfaces returns the network capable devices on the system that can be associated with a virtual LAN (VLAN) interface.
 //
+// It panics if SCVLANInterfaceCopyAvailablePhysicalInterfaces is unavailable at run time;
+// use [TrySCVLANInterfaceCopyAvailablePhysicalInterfaces] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/SystemConfiguration/SCVLANInterfaceCopyAvailablePhysicalInterfaces()
 func SCVLANInterfaceCopyAvailablePhysicalInterfaces() corefoundation.CFArrayRef {
-	result, callErr := trySCVLANInterfaceCopyAvailablePhysicalInterfaces()
+	result, callErr := TrySCVLANInterfaceCopyAvailablePhysicalInterfaces()
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -3592,7 +4548,9 @@ func SCVLANInterfaceCopyAvailablePhysicalInterfaces() corefoundation.CFArrayRef 
 var _sCVLANInterfaceCreate func(prefs SCPreferencesRef, physical SCNetworkInterfaceRef, tag corefoundation.CFNumberRef) SCVLANInterfaceRef
 var _sCVLANInterfaceCreateErr error
 
-func trySCVLANInterfaceCreate(prefs SCPreferencesRef, physical SCNetworkInterfaceRef, tag corefoundation.CFNumberRef) (SCVLANInterfaceRef, error) {
+// TrySCVLANInterfaceCreate is like [SCVLANInterfaceCreate] but returns an error
+// instead of panicking if SCVLANInterfaceCreate is unavailable at run time.
+func TrySCVLANInterfaceCreate(prefs SCPreferencesRef, physical SCNetworkInterfaceRef, tag corefoundation.CFNumberRef) (SCVLANInterfaceRef, error) {
 	if _sCVLANInterfaceCreate == nil {
 		return *new(SCVLANInterfaceRef), symbolCallError("SCVLANInterfaceCreate", "10.5", _sCVLANInterfaceCreateErr)
 	}
@@ -3601,9 +4559,12 @@ func trySCVLANInterfaceCreate(prefs SCPreferencesRef, physical SCNetworkInterfac
 
 // SCVLANInterfaceCreate creates a new virtual LAN (VLAN) interface.
 //
+// It panics if SCVLANInterfaceCreate is unavailable at run time;
+// use [TrySCVLANInterfaceCreate] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/SystemConfiguration/SCVLANInterfaceCreate(_:_:_:)
 func SCVLANInterfaceCreate(prefs SCPreferencesRef, physical SCNetworkInterfaceRef, tag corefoundation.CFNumberRef) SCVLANInterfaceRef {
-	result, callErr := trySCVLANInterfaceCreate(prefs, physical, tag)
+	result, callErr := TrySCVLANInterfaceCreate(prefs, physical, tag)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -3613,7 +4574,9 @@ func SCVLANInterfaceCreate(prefs SCPreferencesRef, physical SCNetworkInterfaceRe
 var _sCVLANInterfaceGetOptions func(vlan SCVLANInterfaceRef) corefoundation.CFDictionaryRef
 var _sCVLANInterfaceGetOptionsErr error
 
-func trySCVLANInterfaceGetOptions(vlan SCVLANInterfaceRef) (corefoundation.CFDictionaryRef, error) {
+// TrySCVLANInterfaceGetOptions is like [SCVLANInterfaceGetOptions] but returns an error
+// instead of panicking if SCVLANInterfaceGetOptions is unavailable at run time.
+func TrySCVLANInterfaceGetOptions(vlan SCVLANInterfaceRef) (corefoundation.CFDictionaryRef, error) {
 	if _sCVLANInterfaceGetOptions == nil {
 		return *new(corefoundation.CFDictionaryRef), symbolCallError("SCVLANInterfaceGetOptions", "10.5", _sCVLANInterfaceGetOptionsErr)
 	}
@@ -3622,9 +4585,12 @@ func trySCVLANInterfaceGetOptions(vlan SCVLANInterfaceRef) (corefoundation.CFDic
 
 // SCVLANInterfaceGetOptions returns the configuration settings associated with the virtual LAN (VLAN) interface.
 //
+// It panics if SCVLANInterfaceGetOptions is unavailable at run time;
+// use [TrySCVLANInterfaceGetOptions] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/SystemConfiguration/SCVLANInterfaceGetOptions(_:)
 func SCVLANInterfaceGetOptions(vlan SCVLANInterfaceRef) corefoundation.CFDictionaryRef {
-	result, callErr := trySCVLANInterfaceGetOptions(vlan)
+	result, callErr := TrySCVLANInterfaceGetOptions(vlan)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -3634,7 +4600,9 @@ func SCVLANInterfaceGetOptions(vlan SCVLANInterfaceRef) corefoundation.CFDiction
 var _sCVLANInterfaceGetPhysicalInterface func(vlan SCVLANInterfaceRef) SCNetworkInterfaceRef
 var _sCVLANInterfaceGetPhysicalInterfaceErr error
 
-func trySCVLANInterfaceGetPhysicalInterface(vlan SCVLANInterfaceRef) (SCNetworkInterfaceRef, error) {
+// TrySCVLANInterfaceGetPhysicalInterface is like [SCVLANInterfaceGetPhysicalInterface] but returns an error
+// instead of panicking if SCVLANInterfaceGetPhysicalInterface is unavailable at run time.
+func TrySCVLANInterfaceGetPhysicalInterface(vlan SCVLANInterfaceRef) (SCNetworkInterfaceRef, error) {
 	if _sCVLANInterfaceGetPhysicalInterface == nil {
 		return *new(SCNetworkInterfaceRef), symbolCallError("SCVLANInterfaceGetPhysicalInterface", "10.5", _sCVLANInterfaceGetPhysicalInterfaceErr)
 	}
@@ -3643,9 +4611,12 @@ func trySCVLANInterfaceGetPhysicalInterface(vlan SCVLANInterfaceRef) (SCNetworkI
 
 // SCVLANInterfaceGetPhysicalInterface returns the physical interface for the specified virtual LAN (VLAN) interface.
 //
+// It panics if SCVLANInterfaceGetPhysicalInterface is unavailable at run time;
+// use [TrySCVLANInterfaceGetPhysicalInterface] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/SystemConfiguration/SCVLANInterfaceGetPhysicalInterface(_:)
 func SCVLANInterfaceGetPhysicalInterface(vlan SCVLANInterfaceRef) SCNetworkInterfaceRef {
-	result, callErr := trySCVLANInterfaceGetPhysicalInterface(vlan)
+	result, callErr := TrySCVLANInterfaceGetPhysicalInterface(vlan)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -3655,7 +4626,9 @@ func SCVLANInterfaceGetPhysicalInterface(vlan SCVLANInterfaceRef) SCNetworkInter
 var _sCVLANInterfaceGetTag func(vlan SCVLANInterfaceRef) corefoundation.CFNumberRef
 var _sCVLANInterfaceGetTagErr error
 
-func trySCVLANInterfaceGetTag(vlan SCVLANInterfaceRef) (corefoundation.CFNumberRef, error) {
+// TrySCVLANInterfaceGetTag is like [SCVLANInterfaceGetTag] but returns an error
+// instead of panicking if SCVLANInterfaceGetTag is unavailable at run time.
+func TrySCVLANInterfaceGetTag(vlan SCVLANInterfaceRef) (corefoundation.CFNumberRef, error) {
 	if _sCVLANInterfaceGetTag == nil {
 		return *new(corefoundation.CFNumberRef), symbolCallError("SCVLANInterfaceGetTag", "10.5", _sCVLANInterfaceGetTagErr)
 	}
@@ -3664,9 +4637,12 @@ func trySCVLANInterfaceGetTag(vlan SCVLANInterfaceRef) (corefoundation.CFNumberR
 
 // SCVLANInterfaceGetTag returns the tag for the specified virtual LAN (VLAN) interface.
 //
+// It panics if SCVLANInterfaceGetTag is unavailable at run time;
+// use [TrySCVLANInterfaceGetTag] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/SystemConfiguration/SCVLANInterfaceGetTag(_:)
 func SCVLANInterfaceGetTag(vlan SCVLANInterfaceRef) corefoundation.CFNumberRef {
-	result, callErr := trySCVLANInterfaceGetTag(vlan)
+	result, callErr := TrySCVLANInterfaceGetTag(vlan)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -3676,7 +4652,9 @@ func SCVLANInterfaceGetTag(vlan SCVLANInterfaceRef) corefoundation.CFNumberRef {
 var _sCVLANInterfaceRemove func(vlan SCVLANInterfaceRef) bool
 var _sCVLANInterfaceRemoveErr error
 
-func trySCVLANInterfaceRemove(vlan SCVLANInterfaceRef) (bool, error) {
+// TrySCVLANInterfaceRemove is like [SCVLANInterfaceRemove] but returns an error
+// instead of panicking if SCVLANInterfaceRemove is unavailable at run time.
+func TrySCVLANInterfaceRemove(vlan SCVLANInterfaceRef) (bool, error) {
 	if _sCVLANInterfaceRemove == nil {
 		return false, symbolCallError("SCVLANInterfaceRemove", "10.5", _sCVLANInterfaceRemoveErr)
 	}
@@ -3685,9 +4663,12 @@ func trySCVLANInterfaceRemove(vlan SCVLANInterfaceRef) (bool, error) {
 
 // SCVLANInterfaceRemove removes the virtual LAN (VLAN) interface from the configuration.
 //
+// It panics if SCVLANInterfaceRemove is unavailable at run time;
+// use [TrySCVLANInterfaceRemove] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/SystemConfiguration/SCVLANInterfaceRemove(_:)
 func SCVLANInterfaceRemove(vlan SCVLANInterfaceRef) bool {
-	result, callErr := trySCVLANInterfaceRemove(vlan)
+	result, callErr := TrySCVLANInterfaceRemove(vlan)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -3697,7 +4678,9 @@ func SCVLANInterfaceRemove(vlan SCVLANInterfaceRef) bool {
 var _sCVLANInterfaceSetLocalizedDisplayName func(vlan SCVLANInterfaceRef, newName corefoundation.CFStringRef) bool
 var _sCVLANInterfaceSetLocalizedDisplayNameErr error
 
-func trySCVLANInterfaceSetLocalizedDisplayName(vlan SCVLANInterfaceRef, newName corefoundation.CFStringRef) (bool, error) {
+// TrySCVLANInterfaceSetLocalizedDisplayName is like [SCVLANInterfaceSetLocalizedDisplayName] but returns an error
+// instead of panicking if SCVLANInterfaceSetLocalizedDisplayName is unavailable at run time.
+func TrySCVLANInterfaceSetLocalizedDisplayName(vlan SCVLANInterfaceRef, newName corefoundation.CFStringRef) (bool, error) {
 	if _sCVLANInterfaceSetLocalizedDisplayName == nil {
 		return false, symbolCallError("SCVLANInterfaceSetLocalizedDisplayName", "10.5", _sCVLANInterfaceSetLocalizedDisplayNameErr)
 	}
@@ -3706,9 +4689,12 @@ func trySCVLANInterfaceSetLocalizedDisplayName(vlan SCVLANInterfaceRef, newName 
 
 // SCVLANInterfaceSetLocalizedDisplayName sets the localized display name for the specified virtual LAN (VLAN) interface.
 //
+// It panics if SCVLANInterfaceSetLocalizedDisplayName is unavailable at run time;
+// use [TrySCVLANInterfaceSetLocalizedDisplayName] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/SystemConfiguration/SCVLANInterfaceSetLocalizedDisplayName(_:_:)
 func SCVLANInterfaceSetLocalizedDisplayName(vlan SCVLANInterfaceRef, newName corefoundation.CFStringRef) bool {
-	result, callErr := trySCVLANInterfaceSetLocalizedDisplayName(vlan, newName)
+	result, callErr := TrySCVLANInterfaceSetLocalizedDisplayName(vlan, newName)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -3718,7 +4704,9 @@ func SCVLANInterfaceSetLocalizedDisplayName(vlan SCVLANInterfaceRef, newName cor
 var _sCVLANInterfaceSetOptions func(vlan SCVLANInterfaceRef, newOptions corefoundation.CFDictionaryRef) bool
 var _sCVLANInterfaceSetOptionsErr error
 
-func trySCVLANInterfaceSetOptions(vlan SCVLANInterfaceRef, newOptions corefoundation.CFDictionaryRef) (bool, error) {
+// TrySCVLANInterfaceSetOptions is like [SCVLANInterfaceSetOptions] but returns an error
+// instead of panicking if SCVLANInterfaceSetOptions is unavailable at run time.
+func TrySCVLANInterfaceSetOptions(vlan SCVLANInterfaceRef, newOptions corefoundation.CFDictionaryRef) (bool, error) {
 	if _sCVLANInterfaceSetOptions == nil {
 		return false, symbolCallError("SCVLANInterfaceSetOptions", "10.5", _sCVLANInterfaceSetOptionsErr)
 	}
@@ -3727,9 +4715,12 @@ func trySCVLANInterfaceSetOptions(vlan SCVLANInterfaceRef, newOptions corefounda
 
 // SCVLANInterfaceSetOptions sets the specified configuration settings for the specified virtual LAN (VLAN) interface.
 //
+// It panics if SCVLANInterfaceSetOptions is unavailable at run time;
+// use [TrySCVLANInterfaceSetOptions] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/SystemConfiguration/SCVLANInterfaceSetOptions(_:_:)
 func SCVLANInterfaceSetOptions(vlan SCVLANInterfaceRef, newOptions corefoundation.CFDictionaryRef) bool {
-	result, callErr := trySCVLANInterfaceSetOptions(vlan, newOptions)
+	result, callErr := TrySCVLANInterfaceSetOptions(vlan, newOptions)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -3739,7 +4730,9 @@ func SCVLANInterfaceSetOptions(vlan SCVLANInterfaceRef, newOptions corefoundatio
 var _sCVLANInterfaceSetPhysicalInterfaceAndTag func(vlan SCVLANInterfaceRef, physical SCNetworkInterfaceRef, tag corefoundation.CFNumberRef) bool
 var _sCVLANInterfaceSetPhysicalInterfaceAndTagErr error
 
-func trySCVLANInterfaceSetPhysicalInterfaceAndTag(vlan SCVLANInterfaceRef, physical SCNetworkInterfaceRef, tag corefoundation.CFNumberRef) (bool, error) {
+// TrySCVLANInterfaceSetPhysicalInterfaceAndTag is like [SCVLANInterfaceSetPhysicalInterfaceAndTag] but returns an error
+// instead of panicking if SCVLANInterfaceSetPhysicalInterfaceAndTag is unavailable at run time.
+func TrySCVLANInterfaceSetPhysicalInterfaceAndTag(vlan SCVLANInterfaceRef, physical SCNetworkInterfaceRef, tag corefoundation.CFNumberRef) (bool, error) {
 	if _sCVLANInterfaceSetPhysicalInterfaceAndTag == nil {
 		return false, symbolCallError("SCVLANInterfaceSetPhysicalInterfaceAndTag", "10.5", _sCVLANInterfaceSetPhysicalInterfaceAndTagErr)
 	}
@@ -3748,9 +4741,12 @@ func trySCVLANInterfaceSetPhysicalInterfaceAndTag(vlan SCVLANInterfaceRef, physi
 
 // SCVLANInterfaceSetPhysicalInterfaceAndTag updates the specified virtual LAN (VLAN) interface with the specified information.
 //
+// It panics if SCVLANInterfaceSetPhysicalInterfaceAndTag is unavailable at run time;
+// use [TrySCVLANInterfaceSetPhysicalInterfaceAndTag] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/SystemConfiguration/SCVLANInterfaceSetPhysicalInterfaceAndTag(_:_:_:)
 func SCVLANInterfaceSetPhysicalInterfaceAndTag(vlan SCVLANInterfaceRef, physical SCNetworkInterfaceRef, tag corefoundation.CFNumberRef) bool {
-	result, callErr := trySCVLANInterfaceSetPhysicalInterfaceAndTag(vlan, physical, tag)
+	result, callErr := TrySCVLANInterfaceSetPhysicalInterfaceAndTag(vlan, physical, tag)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -3818,6 +4814,8 @@ func init() {
 	registerFunc(&_sCDynamicStoreSetValue, &_sCDynamicStoreSetValueErr, frameworkHandle, "SCDynamicStoreSetValue", "10.1")
 	registerFunc(&_sCError, &_sCErrorErr, frameworkHandle, "SCError", "10.1")
 	registerFunc(&_sCErrorString, &_sCErrorStringErr, frameworkHandle, "SCErrorString", "10.1")
+	registerFunc(&_sCNetworkCheckReachabilityByAddress, &_sCNetworkCheckReachabilityByAddressErr, frameworkHandle, "SCNetworkCheckReachabilityByAddress", "10.1")
+	registerFunc(&_sCNetworkCheckReachabilityByName, &_sCNetworkCheckReachabilityByNameErr, frameworkHandle, "SCNetworkCheckReachabilityByName", "10.1")
 	registerFunc(&_sCNetworkConnectionCopyExtendedStatus, &_sCNetworkConnectionCopyExtendedStatusErr, frameworkHandle, "SCNetworkConnectionCopyExtendedStatus", "10.3")
 	registerFunc(&_sCNetworkConnectionCopyServiceID, &_sCNetworkConnectionCopyServiceIDErr, frameworkHandle, "SCNetworkConnectionCopyServiceID", "10.3")
 	registerFunc(&_sCNetworkConnectionCopyStatistics, &_sCNetworkConnectionCopyStatisticsErr, frameworkHandle, "SCNetworkConnectionCopyStatistics", "10.3")
@@ -3848,6 +4846,7 @@ func init() {
 	registerFunc(&_sCNetworkInterfaceGetSupportedInterfaceTypes, &_sCNetworkInterfaceGetSupportedInterfaceTypesErr, frameworkHandle, "SCNetworkInterfaceGetSupportedInterfaceTypes", "10.4")
 	registerFunc(&_sCNetworkInterfaceGetSupportedProtocolTypes, &_sCNetworkInterfaceGetSupportedProtocolTypesErr, frameworkHandle, "SCNetworkInterfaceGetSupportedProtocolTypes", "10.4")
 	registerFunc(&_sCNetworkInterfaceGetTypeID, &_sCNetworkInterfaceGetTypeIDErr, frameworkHandle, "SCNetworkInterfaceGetTypeID", "10.4")
+	registerFunc(&_sCNetworkInterfaceRefreshConfiguration, &_sCNetworkInterfaceRefreshConfigurationErr, frameworkHandle, "SCNetworkInterfaceRefreshConfiguration", "10.1")
 	registerFunc(&_sCNetworkInterfaceSetConfiguration, &_sCNetworkInterfaceSetConfigurationErr, frameworkHandle, "SCNetworkInterfaceSetConfiguration", "10.4")
 	registerFunc(&_sCNetworkInterfaceSetExtendedConfiguration, &_sCNetworkInterfaceSetExtendedConfigurationErr, frameworkHandle, "SCNetworkInterfaceSetExtendedConfiguration", "10.5")
 	registerFunc(&_sCNetworkInterfaceSetMTU, &_sCNetworkInterfaceSetMTUErr, frameworkHandle, "SCNetworkInterfaceSetMTU", "10.5")

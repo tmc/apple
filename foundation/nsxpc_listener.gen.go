@@ -177,6 +177,13 @@ func NewNSXPCListener() NSXPCListener {
 	return rv
 }
 
+// Deprecated: Use [NewNSXPCListener] instead.
+//
+//go:fix inline
+func NewXPCListener() NSXPCListener {
+	return NewNSXPCListener()
+}
+
 // Initializes a listener in a LaunchAgent or LaunchDaemon which has a name
 // advertised in a `launchd.Plist()` file.
 //
@@ -188,10 +195,17 @@ func NewNSXPCListener() NSXPCListener {
 // `/Library/LaunchDaemons`.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSXPCListener/init(machServiceName:)
-func NewXPCListenerWithMachServiceName(name string) NSXPCListener {
+func NewNSXPCListenerWithMachServiceName(name string) NSXPCListener {
 	instance := getNSXPCListenerClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithMachServiceName:"), objc.String(name))
 	return NSXPCListenerFromID(rv)
+}
+
+// Deprecated: Use [NewNSXPCListenerWithMachServiceName] instead.
+//
+//go:fix inline
+func NewXPCListenerWithMachServiceName(name string) NSXPCListener {
+	return NewNSXPCListenerWithMachServiceName(name)
 }
 
 // Initializes a listener in a LaunchAgent or LaunchDaemon which has a name

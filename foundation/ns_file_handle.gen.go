@@ -301,16 +301,26 @@ func NewFileHandle() FileHandle {
 //
 // The system sets the file pointer to the beginning of the file. You can’t
 // write data to the returned file handle object. Use the
-// [NSFileHandle.ReadDataToEndOfFile] or [NSFileHandle.ReadDataOfLength]
-// methods to read data from it.
+// [readDataToEndOfFile()] or [readData(ofLength:)] methods to read data from
+// it.
 //
 // When using this method to create a file handle object, the file handle owns
 // its associated file descriptor and is responsible for closing it.
 //
 // See: https://developer.apple.com/documentation/Foundation/FileHandle/init(forReadingAtPath:)
-func NewFileHandleForReadingAtPath(path string) FileHandle {
+//
+// [readData(ofLength:)]: https://developer.apple.com/documentation/Foundation/FileHandle/readData(ofLength:)
+// [readDataToEndOfFile()]: https://developer.apple.com/documentation/Foundation/FileHandle/readDataToEndOfFile()
+func NewNSFileHandleForReadingAtPath(path string) FileHandle {
 	rv := objc.Send[objc.ID](objc.ID(getFileHandleClass().class), objc.Sel("fileHandleForReadingAtPath:"), objc.String(path))
 	return FileHandleFromID(rv)
+}
+
+// Deprecated: Use [NewNSFileHandleForReadingAtPath] instead.
+//
+//go:fix inline
+func NewFileHandleForReadingAtPath(path string) FileHandle {
+	return NewNSFileHandleForReadingAtPath(path)
 }
 
 // Returns a file handle initialized for reading the file, device, or named
@@ -325,15 +335,17 @@ func NewFileHandleForReadingAtPath(path string) FileHandle {
 // # Discussion
 //
 // The file pointer is set to the beginning of the file. You cannot write data
-// to the returned file handle object. Use the
-// [NSFileHandle.ReadDataToEndOfFile] or [NSFileHandle.ReadDataOfLength]
-// methods to read data from it.
+// to the returned file handle object. Use the [readDataToEndOfFile()] or
+// [readData(ofLength:)] methods to read data from it.
 //
 // When using this method to create a file handle object, the file handle owns
 // its associated file descriptor and is responsible for closing it.
 //
 // See: https://developer.apple.com/documentation/Foundation/FileHandle/init(forReadingFromURL:)
-func NewFileHandleForReadingFromURLError(url INSURL) (FileHandle, error) {
+//
+// [readData(ofLength:)]: https://developer.apple.com/documentation/Foundation/FileHandle/readData(ofLength:)
+// [readDataToEndOfFile()]: https://developer.apple.com/documentation/Foundation/FileHandle/readDataToEndOfFile()
+func NewNSFileHandleForReadingFromURLError(url INSURL) (FileHandle, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](objc.ID(getFileHandleClass().class), objc.Sel("fileHandleForReadingFromURL:error:"), url, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
@@ -344,6 +356,13 @@ func NewFileHandleForReadingFromURLError(url INSURL) (FileHandle, error) {
 		return FileHandle{}, objc.ErrInitFailed
 	}
 	return FileHandleFromID(rv), nil
+}
+
+// Deprecated: Use [NewNSFileHandleForReadingFromURLError] instead.
+//
+//go:fix inline
+func NewFileHandleForReadingFromURLError(url INSURL) (FileHandle, error) {
+	return NewNSFileHandleForReadingFromURLError(url)
 }
 
 // Returns a file handle initialized for reading and writing to the file,
@@ -358,15 +377,24 @@ func NewFileHandleForReadingFromURLError(url INSURL) (FileHandle, error) {
 // # Discussion
 //
 // The file pointer is set to the beginning of the file. The returned object
-// responds to both `read...` messages and [NSFileHandle.WriteData].
+// responds to both `read...` messages and [write(_:)].
 //
 // When using this method to create a file handle object, the file handle owns
 // its associated file descriptor and is responsible for closing it.
 //
 // See: https://developer.apple.com/documentation/Foundation/FileHandle/init(forUpdatingAtPath:)
-func NewFileHandleForUpdatingAtPath(path string) FileHandle {
+//
+// [write(_:)]: https://developer.apple.com/documentation/Foundation/FileHandle/write(_:)
+func NewNSFileHandleForUpdatingAtPath(path string) FileHandle {
 	rv := objc.Send[objc.ID](objc.ID(getFileHandleClass().class), objc.Sel("fileHandleForUpdatingAtPath:"), objc.String(path))
 	return FileHandleFromID(rv)
+}
+
+// Deprecated: Use [NewNSFileHandleForUpdatingAtPath] instead.
+//
+//go:fix inline
+func NewFileHandleForUpdatingAtPath(path string) FileHandle {
+	return NewNSFileHandleForUpdatingAtPath(path)
 }
 
 // Returns a file handle initialized for reading and writing to the file,
@@ -381,14 +409,15 @@ func NewFileHandleForUpdatingAtPath(path string) FileHandle {
 // # Discussion
 //
 // The file pointer is set to the beginning of the file. The returned object
-// responds to both `NSFileHandle“read...` messages and
-// [NSFileHandle.WriteData].
+// responds to both `NSFileHandle“read...` messages and [write(_:)].
 //
 // When using this method to create a file handle object, the file handle owns
 // its associated file descriptor and is responsible for closing it.
 //
 // See: https://developer.apple.com/documentation/Foundation/FileHandle/init(forUpdatingURL:)
-func NewFileHandleForUpdatingURLError(url INSURL) (FileHandle, error) {
+//
+// [write(_:)]: https://developer.apple.com/documentation/Foundation/FileHandle/write(_:)
+func NewNSFileHandleForUpdatingURLError(url INSURL) (FileHandle, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](objc.ID(getFileHandleClass().class), objc.Sel("fileHandleForUpdatingURL:error:"), url, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
@@ -399,6 +428,13 @@ func NewFileHandleForUpdatingURLError(url INSURL) (FileHandle, error) {
 		return FileHandle{}, objc.ErrInitFailed
 	}
 	return FileHandleFromID(rv), nil
+}
+
+// Deprecated: Use [NewNSFileHandleForUpdatingURLError] instead.
+//
+//go:fix inline
+func NewFileHandleForUpdatingURLError(url INSURL) (FileHandle, error) {
+	return NewNSFileHandleForUpdatingURLError(url)
 }
 
 // Returns a file handle initialized for writing to the file, device, or named
@@ -413,16 +449,25 @@ func NewFileHandleForUpdatingURLError(url INSURL) (FileHandle, error) {
 // # Discussion
 //
 // The file pointer is set to the beginning of the file. You cannot read data
-// from the returned file handle object. Use the [NSFileHandle.WriteData]
-// method to write data to the file handle.
+// from the returned file handle object. Use the [write(_:)] method to write
+// data to the file handle.
 //
 // When using this method to create a file handle object, the file handle owns
 // its associated file descriptor and is responsible for closing it.
 //
 // See: https://developer.apple.com/documentation/Foundation/FileHandle/init(forWritingAtPath:)
-func NewFileHandleForWritingAtPath(path string) FileHandle {
+//
+// [write(_:)]: https://developer.apple.com/documentation/Foundation/FileHandle/write(_:)
+func NewNSFileHandleForWritingAtPath(path string) FileHandle {
 	rv := objc.Send[objc.ID](objc.ID(getFileHandleClass().class), objc.Sel("fileHandleForWritingAtPath:"), objc.String(path))
 	return FileHandleFromID(rv)
+}
+
+// Deprecated: Use [NewNSFileHandleForWritingAtPath] instead.
+//
+//go:fix inline
+func NewFileHandleForWritingAtPath(path string) FileHandle {
+	return NewNSFileHandleForWritingAtPath(path)
 }
 
 // Returns a file handle initialized for writing to the file, device, or named
@@ -437,13 +482,15 @@ func NewFileHandleForWritingAtPath(path string) FileHandle {
 // # Discussion
 //
 // The file pointer is set to the beginning of the file. The returned object
-// responds only to [NSFileHandle.WriteData].
+// responds only to [write(_:)].
 //
 // When using this method to create a file handle object, the file handle owns
 // its associated file descriptor and is responsible for closing it.
 //
 // See: https://developer.apple.com/documentation/Foundation/FileHandle/init(forWritingToURL:)
-func NewFileHandleForWritingToURLError(url INSURL) (FileHandle, error) {
+//
+// [write(_:)]: https://developer.apple.com/documentation/Foundation/FileHandle/write(_:)
+func NewNSFileHandleForWritingToURLError(url INSURL) (FileHandle, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](objc.ID(getFileHandleClass().class), objc.Sel("fileHandleForWritingToURL:error:"), url, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
@@ -456,13 +503,27 @@ func NewFileHandleForWritingToURLError(url INSURL) (FileHandle, error) {
 	return FileHandleFromID(rv), nil
 }
 
+// Deprecated: Use [NewNSFileHandleForWritingToURLError] instead.
+//
+//go:fix inline
+func NewFileHandleForWritingToURLError(url INSURL) (FileHandle, error) {
+	return NewNSFileHandleForWritingToURLError(url)
+}
+
 // Returns a file handle initialized from data in an unarchiver.
 //
 // See: https://developer.apple.com/documentation/Foundation/FileHandle/init(coder:)
-func NewFileHandleWithCoder(coder INSCoder) FileHandle {
+func NewNSFileHandleWithCoder(coder INSCoder) FileHandle {
 	instance := getFileHandleClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return FileHandleFromID(rv)
+}
+
+// Deprecated: Use [NewNSFileHandleWithCoder] instead.
+//
+//go:fix inline
+func NewFileHandleWithCoder(coder INSCoder) FileHandle {
+	return NewNSFileHandleWithCoder(coder)
 }
 
 // Creates and returns a file handle object associated with the specified file
@@ -487,10 +548,17 @@ func NewFileHandleWithCoder(coder INSCoder) FileHandle {
 // call as `fileDescriptor`.
 //
 // See: https://developer.apple.com/documentation/Foundation/FileHandle/init(fileDescriptor:)
-func NewFileHandleWithFileDescriptor(fd int32) FileHandle {
+func NewNSFileHandleWithFileDescriptor(fd int32) FileHandle {
 	instance := getFileHandleClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithFileDescriptor:"), fd)
 	return FileHandleFromID(rv)
+}
+
+// Deprecated: Use [NewNSFileHandleWithFileDescriptor] instead.
+//
+//go:fix inline
+func NewFileHandleWithFileDescriptor(fd int32) FileHandle {
+	return NewNSFileHandleWithFileDescriptor(fd)
 }
 
 // Creates and returns a file handle object associated with the specified file
@@ -515,10 +583,17 @@ func NewFileHandleWithFileDescriptor(fd int32) FileHandle {
 // for you automatically, pass true for the `flag` parameter.
 //
 // See: https://developer.apple.com/documentation/Foundation/FileHandle/init(fileDescriptor:closeOnDealloc:)
-func NewFileHandleWithFileDescriptorCloseOnDealloc(fd int32, closeopt bool) FileHandle {
+func NewNSFileHandleWithFileDescriptorCloseOnDealloc(fd int32, closeopt bool) FileHandle {
 	instance := getFileHandleClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithFileDescriptor:closeOnDealloc:"), fd, closeopt)
 	return FileHandleFromID(rv)
+}
+
+// Deprecated: Use [NewNSFileHandleWithFileDescriptorCloseOnDealloc] instead.
+//
+//go:fix inline
+func NewFileHandleWithFileDescriptorCloseOnDealloc(fd int32, closeopt bool) FileHandle {
+	return NewNSFileHandleWithFileDescriptorCloseOnDealloc(fd, closeopt)
 }
 
 // Creates and returns a file handle object associated with the specified file
@@ -944,10 +1019,11 @@ func (f FileHandle) GetOffsetError() (uint64, error) {
 //
 // # Discussion
 //
-// This method invokes [NSFileHandle.ReadDataOfLength] as part of its
-// implementation.
+// This method invokes [readData(ofLength:)] as part of its implementation.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSFileHandle/readDataToEndOfFileAndReturnError:
+//
+// [readData(ofLength:)]: https://developer.apple.com/documentation/Foundation/FileHandle/readData(ofLength:)
 func (f FileHandle) ReadDataToEndOfFileAndReturnError() (INSData, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](f.ID, objc.Sel("readDataToEndOfFileAndReturnError:"), unsafe.Pointer(&errorPtr))
@@ -1073,12 +1149,13 @@ func (f FileHandle) WriteDataError(data INSData) (bool, error) {
 //
 // You can use this method to retrieve the file descriptor while it is open.
 // If the file handle object owns the file descriptor, you must not close it
-// yourself. However, you can use the [NSFileHandle.CloseFile] method to close
-// the file descriptor programmatically. If you do call the
-// [NSFileHandle.CloseFile] method, subsequent calls to this method raise an
-// exception.
+// yourself. However, you can use the [closeFile()] method to close the file
+// descriptor programmatically. If you do call the [closeFile()] method,
+// subsequent calls to this method raise an exception.
 //
 // See: https://developer.apple.com/documentation/Foundation/FileHandle/fileDescriptor
+//
+// [closeFile()]: https://developer.apple.com/documentation/Foundation/FileHandle/closeFile()
 func (f FileHandle) FileDescriptor() int32 {
 	rv := objc.Send[int32](f.ID, objc.Sel("fileDescriptor"))
 	return rv

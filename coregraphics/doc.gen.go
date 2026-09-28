@@ -110,8 +110,7 @@ import (
 // dylib fallback, which covers C-API frameworks that are not in the dyld
 // shared cache as bundles.
 var frameworkPaths = []string{
-	"/System/Library/Frameworks/CoreGraphics.framework/CoreGraphics",
-	"/usr/lib/libCoreGraphics.dylib",
+	"/System/Library/Frameworks/ApplicationServices.framework/Frameworks/CoreGraphics.framework/CoreGraphics",
 }
 
 // frameworkHandle is the handle to the loaded framework.

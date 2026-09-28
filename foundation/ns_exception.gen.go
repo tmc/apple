@@ -158,11 +158,25 @@ func NewNSException() NSException {
 	return rv
 }
 
+// Deprecated: Use [NewNSException] instead.
+//
+//go:fix inline
+func NewException() NSException {
+	return NewNSException()
+}
+
 // See: https://developer.apple.com/documentation/Foundation/NSException/init(coder:)
-func NewExceptionWithCoder(coder INSCoder) NSException {
+func NewNSExceptionWithCoder(coder INSCoder) NSException {
 	instance := getNSExceptionClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSExceptionFromID(rv)
+}
+
+// Deprecated: Use [NewNSExceptionWithCoder] instead.
+//
+//go:fix inline
+func NewExceptionWithCoder(coder INSCoder) NSException {
+	return NewNSExceptionWithCoder(coder)
 }
 
 // Initializes and returns a newly allocated exception object.
@@ -183,10 +197,17 @@ func NewExceptionWithCoder(coder INSCoder) NSException {
 // This is the designated initializer.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSException/init(name:reason:userInfo:)
-func NewExceptionWithNameReasonUserInfo(aName NSExceptionName, aReason string, aUserInfo INSDictionary) NSException {
+func NewNSExceptionWithNameReasonUserInfo(aName NSExceptionName, aReason string, aUserInfo INSDictionary) NSException {
 	instance := getNSExceptionClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithName:reason:userInfo:"), objc.String(string(aName)), objc.String(aReason), aUserInfo)
 	return NSExceptionFromID(rv)
+}
+
+// Deprecated: Use [NewNSExceptionWithNameReasonUserInfo] instead.
+//
+//go:fix inline
+func NewExceptionWithNameReasonUserInfo(aName NSExceptionName, aReason string, aUserInfo INSDictionary) NSException {
+	return NewNSExceptionWithNameReasonUserInfo(aName, aReason, aUserInfo)
 }
 
 // Initializes and returns a newly allocated exception object.

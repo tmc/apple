@@ -115,6 +115,13 @@ func NewNSUserAppleScriptTask() NSUserAppleScriptTask {
 	return rv
 }
 
+// Deprecated: Use [NewNSUserAppleScriptTask] instead.
+//
+//go:fix inline
+func NewUserAppleScriptTask() NSUserAppleScriptTask {
+	return NewNSUserAppleScriptTask()
+}
+
 // Return a user script task instance given a URL for a script file.
 //
 // url: The script URL.
@@ -133,7 +140,7 @@ func NewNSUserAppleScriptTask() NSUserAppleScriptTask {
 // If invoked from a subclass, the result will be that class or `nil`.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSUserScriptTask/init(url:)
-func NewUserAppleScriptTaskWithURLError(url INSURL) (NSUserAppleScriptTask, error) {
+func NewNSUserAppleScriptTaskWithURLError(url INSURL) (NSUserAppleScriptTask, error) {
 	var errorPtr objc.ID
 	instance := getNSUserAppleScriptTaskClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithURL:error:"), url, unsafe.Pointer(&errorPtr))
@@ -145,6 +152,13 @@ func NewUserAppleScriptTaskWithURLError(url INSURL) (NSUserAppleScriptTask, erro
 		return NSUserAppleScriptTask{}, objc.ErrInitFailed
 	}
 	return NSUserAppleScriptTaskFromID(rv), nil
+}
+
+// Deprecated: Use [NewNSUserAppleScriptTaskWithURLError] instead.
+//
+//go:fix inline
+func NewUserAppleScriptTaskWithURLError(url INSURL) (NSUserAppleScriptTask, error) {
+	return NewNSUserAppleScriptTaskWithURLError(url)
 }
 
 // Execute the AppleScript script by sending it the specified Apple event.

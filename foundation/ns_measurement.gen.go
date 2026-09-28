@@ -173,11 +173,25 @@ func NewNSMeasurement() NSMeasurement {
 	return rv
 }
 
+// Deprecated: Use [NewNSMeasurement] instead.
+//
+//go:fix inline
+func NewMeasurement() NSMeasurement {
+	return NewNSMeasurement()
+}
+
 // See: https://developer.apple.com/documentation/Foundation/NSMeasurement/init(coder:)
-func NewMeasurementWithCoder(coder INSCoder) NSMeasurement {
+func NewNSMeasurementWithCoder(coder INSCoder) NSMeasurement {
 	instance := getNSMeasurementClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSMeasurementFromID(rv)
+}
+
+// Deprecated: Use [NewNSMeasurementWithCoder] instead.
+//
+//go:fix inline
+func NewMeasurementWithCoder(coder INSCoder) NSMeasurement {
+	return NewNSMeasurementWithCoder(coder)
 }
 
 // Initializes a new measurement with a specified double-precision
@@ -193,10 +207,17 @@ func NewMeasurementWithCoder(coder INSCoder) NSMeasurement {
 // floating-point value and unit.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSMeasurement/init(doubleValue:unit:)
-func NewMeasurementWithDoubleValueUnit(doubleValue float64, unit unsafe.Pointer) NSMeasurement {
+func NewNSMeasurementWithDoubleValueUnit(doubleValue float64, unit unsafe.Pointer) NSMeasurement {
 	instance := getNSMeasurementClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDoubleValue:unit:"), doubleValue, unit)
 	return NSMeasurementFromID(rv)
+}
+
+// Deprecated: Use [NewNSMeasurementWithDoubleValueUnit] instead.
+//
+//go:fix inline
+func NewMeasurementWithDoubleValueUnit(doubleValue float64, unit unsafe.Pointer) NSMeasurement {
+	return NewNSMeasurementWithDoubleValueUnit(doubleValue, unit)
 }
 
 // Initializes a new measurement with a specified double-precision

@@ -273,6 +273,13 @@ func NewNSUbiquitousKeyValueStore() NSUbiquitousKeyValueStore {
 	return rv
 }
 
+// Deprecated: Use [NewNSUbiquitousKeyValueStore] instead.
+//
+//go:fix inline
+func NewUbiquitousKeyValueStore() NSUbiquitousKeyValueStore {
+	return NewNSUbiquitousKeyValueStore()
+}
+
 // Returns the Boolean value associated with the specified key.
 //
 // aKey: The key to retrieve from the iCloud key-value store.

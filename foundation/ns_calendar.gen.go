@@ -4,6 +4,7 @@ package foundation
 
 import (
 	"sync"
+	"unsafe"
 
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
@@ -435,9 +436,9 @@ type INSCalendar interface {
 	// Returns the range of absolute time values that a smaller calendar unit (such as a day) can take on in a larger calendar unit (such as a month) that includes a specified absolute time.
 	RangeOfUnitInUnitForDate(smaller NSCalendarUnit, larger NSCalendarUnit, date INSDate) NSRange
 	// Returns by reference the starting time and duration of a given calendar unit that contains a given date.
-	RangeOfUnitStartDateIntervalForDate(unit NSCalendarUnit, datep INSDate, tip float64, date INSDate) bool
+	RangeOfUnitStartDateIntervalForDate(unit NSCalendarUnit, datep *NSDate, tip float64, date INSDate) bool
 	// Returns whether a given date falls within a weekend period, and if so, returns by reference the start date and time interval of the weekend range.
-	RangeOfWeekendStartDateIntervalContainingDate(datep INSDate, tip float64, date INSDate) bool
+	RangeOfWeekendStartDateIntervalContainingDate(datep *NSDate, tip float64, date INSDate) bool
 
 	// Topic: Scanning Dates
 
@@ -469,7 +470,7 @@ type INSCalendar interface {
 	// Returns a new date created with the given components base on a week-of-year value.
 	DateWithEraYearForWeekOfYearWeekOfYearWeekdayHourMinuteSecondNanosecond(eraValue int, yearValue int, weekValue int, weekdayValue int, hourValue int, minuteValue int, secondValue int, nanosecondValue int) INSDate
 	// Returns by reference the starting date and time interval range of the next weekend period after a given date.
-	NextWeekendStartDateIntervalOptionsAfterDate(datep INSDate, tip float64, options NSCalendarOptions, date INSDate) bool
+	NextWeekendStartDateIntervalOptionsAfterDate(datep *NSDate, tip float64, options NSCalendarOptions, date INSDate) bool
 
 	// Topic: Comparing Dates
 
@@ -567,6 +568,13 @@ func NewNSCalendar() NSCalendar {
 	return rv
 }
 
+// Deprecated: Use [NewNSCalendar] instead.
+//
+//go:fix inline
+func NewCalendar() NSCalendar {
+	return NewNSCalendar()
+}
+
 // Initializes a calendar according to a given identifier.
 //
 // ident: The identifier for the new calendar. For valid identifiers, see `Calendar
@@ -579,17 +587,31 @@ func NewNSCalendar() NSCalendar {
 // supported by the current version of the operating system).
 //
 // See: https://developer.apple.com/documentation/Foundation/NSCalendar/init(calendarIdentifier:)
-func NewCalendarWithCalendarIdentifier(ident NSCalendarIdentifier) NSCalendar {
+func NewNSCalendarWithCalendarIdentifier(ident NSCalendarIdentifier) NSCalendar {
 	instance := getNSCalendarClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCalendarIdentifier:"), objc.String(string(ident)))
 	return NSCalendarFromID(rv)
 }
 
+// Deprecated: Use [NewNSCalendarWithCalendarIdentifier] instead.
+//
+//go:fix inline
+func NewCalendarWithCalendarIdentifier(ident NSCalendarIdentifier) NSCalendar {
+	return NewNSCalendarWithCalendarIdentifier(ident)
+}
+
 // See: https://developer.apple.com/documentation/Foundation/NSCalendar/init(coder:)
-func NewCalendarWithCoder(coder INSCoder) NSCalendar {
+func NewNSCalendarWithCoder(coder INSCoder) NSCalendar {
 	instance := getNSCalendarClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSCalendarFromID(rv)
+}
+
+// Deprecated: Use [NewNSCalendarWithCoder] instead.
+//
+//go:fix inline
+func NewCalendarWithCoder(coder INSCoder) NSCalendar {
+	return NewNSCalendarWithCoder(coder)
 }
 
 // Creates a new calendar specified by a given identifier.
@@ -608,9 +630,16 @@ func NewCalendarWithCoder(coder INSCoder) NSCalendar {
 // The returned calendar defaults to the current locale and default time zone.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSCalendar/init(identifier:)
-func NewCalendarWithIdentifier(calendarIdentifierConstant NSCalendarIdentifier) NSCalendar {
+func NewNSCalendarWithIdentifier(calendarIdentifierConstant NSCalendarIdentifier) NSCalendar {
 	rv := objc.Send[objc.ID](objc.ID(getNSCalendarClass().class), objc.Sel("calendarWithIdentifier:"), objc.String(string(calendarIdentifierConstant)))
 	return NSCalendarFromID(rv)
+}
+
+// Deprecated: Use [NewNSCalendarWithIdentifier] instead.
+//
+//go:fix inline
+func NewCalendarWithIdentifier(calendarIdentifierConstant NSCalendarIdentifier) NSCalendar {
+	return NewNSCalendarWithIdentifier(calendarIdentifierConstant)
 }
 
 // Initializes a calendar according to a given identifier.
@@ -1014,8 +1043,8 @@ func (c NSCalendar) RangeOfUnitInUnitForDate(smaller NSCalendarUnit, larger NSCa
 // See: https://developer.apple.com/documentation/Foundation/NSCalendar/range(of:start:interval:for:)
 //
 // [NSCalendar.Unit]: https://developer.apple.com/documentation/Foundation/NSCalendar/Unit
-func (c NSCalendar) RangeOfUnitStartDateIntervalForDate(unit NSCalendarUnit, datep INSDate, tip float64, date INSDate) bool {
-	rv := objc.Send[bool](c.ID, objc.Sel("rangeOfUnit:startDate:interval:forDate:"), unit, datep, tip, date)
+func (c NSCalendar) RangeOfUnitStartDateIntervalForDate(unit NSCalendarUnit, datep *NSDate, tip float64, date INSDate) bool {
+	rv := objc.Send[bool](c.ID, objc.Sel("rangeOfUnit:startDate:interval:forDate:"), unit, unsafe.Pointer(datep), tip, date)
 	return rv
 }
 
@@ -1039,8 +1068,8 @@ func (c NSCalendar) RangeOfUnitStartDateIntervalForDate(unit NSCalendarUnit, dat
 // some calendars and locales.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSCalendar/range(ofWeekendStart:interval:containing:)
-func (c NSCalendar) RangeOfWeekendStartDateIntervalContainingDate(datep INSDate, tip float64, date INSDate) bool {
-	rv := objc.Send[bool](c.ID, objc.Sel("rangeOfWeekendStartDate:interval:containingDate:"), datep, tip, date)
+func (c NSCalendar) RangeOfWeekendStartDateIntervalContainingDate(datep *NSDate, tip float64, date INSDate) bool {
+	rv := objc.Send[bool](c.ID, objc.Sel("rangeOfWeekendStartDate:interval:containingDate:"), unsafe.Pointer(datep), tip, date)
 	return rv
 }
 
@@ -1535,8 +1564,8 @@ func (c NSCalendar) DateWithEraYearForWeekOfYearWeekOfYearWeekdayHourMinuteSecon
 // some calendars and locales.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSCalendar/nextWeekendStart(_:interval:options:after:)
-func (c NSCalendar) NextWeekendStartDateIntervalOptionsAfterDate(datep INSDate, tip float64, options NSCalendarOptions, date INSDate) bool {
-	rv := objc.Send[bool](c.ID, objc.Sel("nextWeekendStartDate:interval:options:afterDate:"), datep, tip, options, date)
+func (c NSCalendar) NextWeekendStartDateIntervalOptionsAfterDate(datep *NSDate, tip float64, options NSCalendarOptions, date INSDate) bool {
+	rv := objc.Send[bool](c.ID, objc.Sel("nextWeekendStartDate:interval:options:afterDate:"), unsafe.Pointer(datep), tip, options, date)
 	return rv
 }
 

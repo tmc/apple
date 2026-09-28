@@ -1799,6 +1799,40 @@ func NewURLRequestBlock(handler URLRequestHandler) (objc.ID, func()) {
 	return objc.ID(block), func() { block.Release() }
 }
 
+// URLResponseDataErrorHandler handles The handler block to execute.
+// The error can be type-asserted to *foundation.NSError for Domain, Code, and UserInfo.
+//
+// Used by:
+//   - [NSURLConnection.SendAsynchronousRequestQueueCompletionHandler]
+type URLResponseDataErrorHandler = func(*NSURLResponse, *NSData, error)
+
+// NewURLResponseDataErrorBlock wraps a Go [URLResponseDataErrorHandler] as an Objective-C block.
+// The caller must defer the returned cleanup function.
+//
+// Used by:
+//   - [NSURLConnection.SendAsynchronousRequestQueueCompletionHandler]
+func NewURLResponseDataErrorBlock(handler URLResponseDataErrorHandler) (objc.ID, func()) {
+	if handler == nil {
+		return 0, func() {}
+	}
+	block := objc.NewBlock(func(b objc.Block, resultID objc.ID, extra0ID objc.ID, errID objc.ID) {
+		var result *NSURLResponse
+		if resultID != 0 {
+			objc.Send[objc.ID](resultID, objc.Sel("retain"))
+			v := NSURLResponseFromID(resultID)
+			result = &v
+		}
+		var extra0 *NSData
+		if extra0ID != 0 {
+			objc.Send[objc.ID](extra0ID, objc.Sel("retain"))
+			v := NSDataFromID(extra0ID)
+			extra0 = &v
+		}
+		handler(result, extra0, SafeErrorFrom(errID))
+	})
+	return objc.ID(block), func() { block.Release() }
+}
+
 // URLSessionResponseDispositionHandler handles A completion handler that your code calls to continue a transfer, passing a URLSession.ResponseDisposition constant to indicate whether the transfer should continue as a data task or should become a download task.
 //
 // Used by:
@@ -1943,6 +1977,33 @@ func NewUintBoolBlock(handler UintBoolHandler) (objc.ID, func()) {
 		return 0, func() {}
 	}
 	block := objc.NewBlock(func(b objc.Block, primitive uint, extra0 *bool) {
+		handler(primitive, extra0)
+	})
+	return objc.ID(block), func() { block.Release() }
+}
+
+// UnicharUintHandler handles completion with primitive and object results.
+//
+// Used by:
+//   - [NSConstantString.InitWithCharactersNoCopyLengthDeallocator]
+//   - [NSMutableString.InitWithCharactersNoCopyLengthDeallocator]
+//   - [NSSimpleCString.InitWithCharactersNoCopyLengthDeallocator]
+//   - [NSString.InitWithCharactersNoCopyLengthDeallocator]
+type UnicharUintHandler = func(Unichar, uint)
+
+// NewUnicharUintBlock wraps a Go [UnicharUintHandler] as an Objective-C block.
+// The caller must defer the returned cleanup function.
+//
+// Used by:
+//   - [NSConstantString.InitWithCharactersNoCopyLengthDeallocator]
+//   - [NSMutableString.InitWithCharactersNoCopyLengthDeallocator]
+//   - [NSSimpleCString.InitWithCharactersNoCopyLengthDeallocator]
+//   - [NSString.InitWithCharactersNoCopyLengthDeallocator]
+func NewUnicharUintBlock(handler UnicharUintHandler) (objc.ID, func()) {
+	if handler == nil {
+		return 0, func() {}
+	}
+	block := objc.NewBlock(func(b objc.Block, primitive Unichar, extra0 uint) {
 		handler(primitive, extra0)
 	})
 	return objc.ID(block), func() { block.Release() }
@@ -2096,12 +2157,3 @@ func NewXPCConnectionErrorBlock(handler XPCConnectionErrorHandler) (objc.ID, fun
 	})
 	return objc.ID(block), func() { block.Release() }
 }
-
-// unsignedshortUintHandler is the signature for a completion handler block.
-//
-// Used by:
-//   - [NSConstantString.InitWithCharactersNoCopyLengthDeallocator]
-//   - [NSMutableString.InitWithCharactersNoCopyLengthDeallocator]
-//   - [NSSimpleCString.InitWithCharactersNoCopyLengthDeallocator]
-//   - [NSString.InitWithCharactersNoCopyLengthDeallocator]
-type unsignedshortUintHandler = func(uint16, uint)

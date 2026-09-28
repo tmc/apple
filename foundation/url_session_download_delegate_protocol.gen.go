@@ -487,9 +487,12 @@ type NSURLSessionDownloadDelegateConfig struct {
 
 // NewNSURLSessionDownloadDelegate creates an Objective-C object implementing the [NSURLSessionDownloadDelegate] protocol.
 //
-// Each call registers a unique Objective-C class containing only the methods
-// set in config. This means [NSObject.RespondsToSelector] works correctly
-// for optional delegate methods — only non-nil callbacks are registered.
+// The object implements only the methods set in config, so
+// [NSObject.RespondsToSelector] reports optional delegate methods
+// accurately. Objects with the same set of methods share one Objective-C
+// class, registered on first use, so creating many of them costs no
+// class or callback registration. The caller owns the returned object;
+// config is dropped when it deallocates.
 //
 // The returned [NSURLSessionDownloadDelegateObject] satisfies the [NSURLSessionDownloadDelegate] interface
 // and can be passed directly to SetDelegate and similar methods.
@@ -498,97 +501,95 @@ type NSURLSessionDownloadDelegateConfig struct {
 //
 // [Apple Documentation]: https://developer.apple.com/documentation/foundation/nsurlsessiondownloaddelegate
 func NewNSURLSessionDownloadDelegate(config NSURLSessionDownloadDelegateConfig) NSURLSessionDownloadDelegateObject {
-	n := delegateClassCounter.Add(1)
-	className := fmt.Sprintf("GoNSURLSessionDownloadDelegate_%d", n)
-
-	var methods []objc.MethodDef
-
-	if config.URLSessionDownloadTaskDidFinishDownloadingToURL != nil {
-		fn := config.URLSessionDownloadTaskDidFinishDownloadingToURL
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("URLSession:downloadTask:didFinishDownloadingToURL:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, sessionID objc.ID, downloadTaskID objc.ID, locationID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("NSURLSessionDownloadDelegate", "URLSession:downloadTask:didFinishDownloadingToURL:")
-					}
-				}()
-				session := NSURLSessionFromID(sessionID)
-				downloadTask := NSURLSessionDownloadTaskFromID(downloadTaskID)
-				location := objectivec.ObjectFromID(locationID)
-				fn(session, downloadTask, location)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.URLSessionDownloadTaskDidResumeAtOffsetExpectedTotalBytes != nil {
-		fn := config.URLSessionDownloadTaskDidResumeAtOffsetExpectedTotalBytes
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("URLSession:downloadTask:didResumeAtOffset:expectedTotalBytes:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, sessionID objc.ID, downloadTaskID objc.ID, fileOffset int64, expectedTotalBytes int64) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("NSURLSessionDownloadDelegate", "URLSession:downloadTask:didResumeAtOffset:expectedTotalBytes:")
-					}
-				}()
-				session := NSURLSessionFromID(sessionID)
-				downloadTask := NSURLSessionDownloadTaskFromID(downloadTaskID)
-				fn(session, downloadTask, fileOffset, expectedTotalBytes)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.URLSessionDownloadTaskDidWriteDataTotalBytesWrittenTotalBytesExpectedToWrite != nil {
-		fn := config.URLSessionDownloadTaskDidWriteDataTotalBytesWrittenTotalBytesExpectedToWrite
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("URLSession:downloadTask:didWriteData:totalBytesWritten:totalBytesExpectedToWrite:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, sessionID objc.ID, downloadTaskID objc.ID, bytesWritten int64, totalBytesWritten int64, totalBytesExpectedToWrite int64) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("NSURLSessionDownloadDelegate", "URLSession:downloadTask:didWriteData:totalBytesWritten:totalBytesExpectedToWrite:")
-					}
-				}()
-				session := NSURLSessionFromID(sessionID)
-				downloadTask := NSURLSessionDownloadTaskFromID(downloadTaskID)
-				fn(session, downloadTask, bytesWritten, totalBytesWritten, totalBytesExpectedToWrite)
-				_delegateDone = true
-			},
-		})
-	}
-
-	nsObjectClass := objc.GetClass("NSObject")
-	proto := objc.GetProtocol("NSURLSessionDownloadDelegate")
-
-	var protocols []*objc.Protocol
-	if proto != nil {
-		protocols = append(protocols, proto)
-	}
-
-	cls, err := objc.RegisterClass(className, nsObjectClass, protocols, nil, methods)
+	instance, err := delegateClassNSURLSessionDownloadDelegate.New(&config, []bool{
+		config.URLSessionDownloadTaskDidFinishDownloadingToURL != nil,
+		config.URLSessionDownloadTaskDidResumeAtOffsetExpectedTotalBytes != nil,
+		config.URLSessionDownloadTaskDidWriteDataTotalBytesWrittenTotalBytesExpectedToWrite != nil,
+	})
 	if err != nil {
-		panic(fmt.Sprintf("NewNSURLSessionDownloadDelegate: RegisterClass %s: %v", className, err))
+		panic(fmt.Sprintf("NewNSURLSessionDownloadDelegate: %v", err))
 	}
-
-	instance := objc.ID(cls).Send(objc.RegisterName("alloc")).Send(objc.RegisterName("init"))
 	return NSURLSessionDownloadDelegateObjectFromID(instance)
 }
+
+// delegateClassNSURLSessionDownloadDelegate holds the Objective-C classes behind
+// [NewNSURLSessionDownloadDelegate]. Its methods are shared by every object and find the
+// object's [NSURLSessionDownloadDelegateConfig] with [objc.DelegateConfig].
+var delegateClassNSURLSessionDownloadDelegate = objc.NewDelegateClass("NSURLSessionDownloadDelegate",
+	objc.DelegateMethod{
+		Selector: "URLSession:downloadTask:didFinishDownloadingToURL:",
+		Fn: func(self objc.ID, _cmd objc.SEL, sessionID objc.ID, downloadTaskID objc.ID, locationID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*NSURLSessionDownloadDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.URLSessionDownloadTaskDidFinishDownloadingToURL == nil {
+				return
+			}
+			fn := _delegateConfig.URLSessionDownloadTaskDidFinishDownloadingToURL
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("NSURLSessionDownloadDelegate", "URLSession:downloadTask:didFinishDownloadingToURL:")
+				}
+			}()
+			session := NSURLSessionFromID(sessionID)
+			downloadTask := NSURLSessionDownloadTaskFromID(downloadTaskID)
+			location := objectivec.ObjectFromID(locationID)
+			fn(session, downloadTask, location)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "URLSession:downloadTask:didResumeAtOffset:expectedTotalBytes:",
+		Fn: func(self objc.ID, _cmd objc.SEL, sessionID objc.ID, downloadTaskID objc.ID, fileOffset int64, expectedTotalBytes int64) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*NSURLSessionDownloadDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.URLSessionDownloadTaskDidResumeAtOffsetExpectedTotalBytes == nil {
+				return
+			}
+			fn := _delegateConfig.URLSessionDownloadTaskDidResumeAtOffsetExpectedTotalBytes
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("NSURLSessionDownloadDelegate", "URLSession:downloadTask:didResumeAtOffset:expectedTotalBytes:")
+				}
+			}()
+			session := NSURLSessionFromID(sessionID)
+			downloadTask := NSURLSessionDownloadTaskFromID(downloadTaskID)
+			fn(session, downloadTask, fileOffset, expectedTotalBytes)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "URLSession:downloadTask:didWriteData:totalBytesWritten:totalBytesExpectedToWrite:",
+		Fn: func(self objc.ID, _cmd objc.SEL, sessionID objc.ID, downloadTaskID objc.ID, bytesWritten int64, totalBytesWritten int64, totalBytesExpectedToWrite int64) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*NSURLSessionDownloadDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.URLSessionDownloadTaskDidWriteDataTotalBytesWrittenTotalBytesExpectedToWrite == nil {
+				return
+			}
+			fn := _delegateConfig.URLSessionDownloadTaskDidWriteDataTotalBytesWrittenTotalBytesExpectedToWrite
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("NSURLSessionDownloadDelegate", "URLSession:downloadTask:didWriteData:totalBytesWritten:totalBytesExpectedToWrite:")
+				}
+			}()
+			session := NSURLSessionFromID(sessionID)
+			downloadTask := NSURLSessionDownloadTaskFromID(downloadTaskID)
+			fn(session, downloadTask, bytesWritten, totalBytesWritten, totalBytesExpectedToWrite)
+			_delegateDone = true
+		},
+	},
+)

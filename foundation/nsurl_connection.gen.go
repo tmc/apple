@@ -205,19 +205,110 @@ func NewNSURLConnection() NSURLConnection {
 	return rv
 }
 
+// Deprecated: Use [NewNSURLConnection] instead.
+//
+//go:fix inline
+func NewURLConnection() NSURLConnection {
+	return NewNSURLConnection()
+}
+
+// Returns an initialized URL connection and begins to load the data for the
+// URL request.
+//
+// request: The URL request to load. The `request` object is deep-copied as part of the
+// initialization process. Changes made to `request` after this method returns
+// do not affect the request that is used for the loading process.
+//
+// delegate: The delegate object for the connection. The connection calls methods on
+// this delegate as the load progresses. Delegate methods are called on the
+// same thread that called this method. By default, for the connection to work
+// correctly, the calling thread’s run loop must be operating in the default
+// run loop mode. See [NSURLConnection.ScheduleInRunLoopForMode] to change the
+// run loop and mode.
+//
+// # Return Value
+//
+// The URL connection for the URL request. Returns `nil` if a connection
+// can’t be initialized.
+//
+// # Discussion
+//
+// This is equivalent to calling
+// [NSURLConnection.InitWithRequestDelegateStartImmediately] and passing true
+// for `startImmediately`.
+//
+// # Special Considerations
+//
+// During the download the connection maintains a strong reference to the
+// `delegate`. It releases that strong reference when the connection finishes
+// loading, fails, or is canceled.
+//
+// See: https://developer.apple.com/documentation/Foundation/NSURLConnection/init(request:delegate:)
+func NewNSURLConnectionWithRequestDelegate(request INSURLRequest, delegate objectivec.IObject) NSURLConnection {
+	instance := getNSURLConnectionClass().Alloc()
+	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithRequest:delegate:"), request, delegate)
+	return NSURLConnectionFromID(rv)
+}
+
+// Deprecated: Use [NewNSURLConnectionWithRequestDelegate] instead.
+//
+//go:fix inline
+func NewURLConnectionWithRequestDelegate(request INSURLRequest, delegate objectivec.IObject) NSURLConnection {
+	return NewNSURLConnectionWithRequestDelegate(request, delegate)
+}
+
+// Returns an initialized URL connection and begins to load the data for the
+// URL request, if specified.
+//
+// request: The URL request to load. The `request` object is deep-copied as part of the
+// initialization process. Changes made to `request` after this method returns
+// do not affect the request that is used for the loading process.
+//
+// delegate: The delegate object for the connection. The connection calls methods on
+// this delegate as the load progresses.
+//
+// startImmediately: true if the connection should begin loading data immediately, otherwise
+// false. If you pass false, the connection is not scheduled with a run loop.
+// You can then schedule the connection in the run loop and mode of your
+// choice by calling [NSURLConnection.ScheduleInRunLoopForMode].
+//
+// # Return Value
+//
+// The URL connection for the URL request. Returns `nil` if a connection
+// can’t be initialized.
+//
+// # Discussion
+//
+// During the download the connection maintains a strong reference to the
+// `delegate`. It releases that strong reference when the connection finishes
+// loading, fails, or is canceled.
+//
+// See: https://developer.apple.com/documentation/Foundation/NSURLConnection/init(request:delegate:startImmediately:)
+func NewNSURLConnectionWithRequestDelegateStartImmediately(request INSURLRequest, delegate objectivec.IObject, startImmediately bool) NSURLConnection {
+	instance := getNSURLConnectionClass().Alloc()
+	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithRequest:delegate:startImmediately:"), request, delegate, startImmediately)
+	return NSURLConnectionFromID(rv)
+}
+
+// Deprecated: Use [NewNSURLConnectionWithRequestDelegateStartImmediately] instead.
+//
+//go:fix inline
+func NewURLConnectionWithRequestDelegateStartImmediately(request INSURLRequest, delegate objectivec.IObject, startImmediately bool) NSURLConnection {
+	return NewNSURLConnectionWithRequestDelegateStartImmediately(request, delegate, startImmediately)
+}
+
 // Causes the connection to begin loading data, if it has not already.
 //
 // # Discussion
 //
 // Calling this method is necessary only if you create a connection with the
-// [init(request:delegate:startImmediately:)] method and provide false for the
-// `startImmediately` parameter. If you don’t schedule the connection in a
-// run loop or an operation queue before calling this method, the connection
-// is scheduled in the current run loop in the default mode.
+// [NSURLConnection.InitWithRequestDelegateStartImmediately] method and
+// provide false for the `startImmediately` parameter. If you don’t schedule
+// the connection in a run loop or an operation queue before calling this
+// method, the connection is scheduled in the current run loop in the default
+// mode.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSURLConnection/start()
-//
-// [init(request:delegate:startImmediately:)]: https://developer.apple.com/documentation/Foundation/NSURLConnection/init(request:delegate:startImmediately:)
 func (u NSURLConnection) Start() {
 	objc.Send[objc.ID](u.ID, objc.Sel("start"))
 }
@@ -246,9 +337,9 @@ func (u NSURLConnection) Cancel() {
 //
 // By default, a connection is scheduled on the current thread in the default
 // mode when it is created. If you create a connection with the
-// [init(request:delegate:startImmediately:)] method and provide false for the
-// `startImmediately` parameter, you can schedule the connection on a
-// different run loop or mode before starting it with the
+// [NSURLConnection.InitWithRequestDelegateStartImmediately] method and
+// provide false for the `startImmediately` parameter, you can schedule the
+// connection on a different run loop or mode before starting it with the
 // [NSURLConnection.Start] method. You can schedule a connection on multiple
 // run loops and modes, or on the same run loop in multiple modes.
 //
@@ -258,8 +349,6 @@ func (u NSURLConnection) Cancel() {
 // the [NSURLConnection.SetDelegateQueue] method.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSURLConnection/schedule(in:forMode:)
-//
-// [init(request:delegate:startImmediately:)]: https://developer.apple.com/documentation/Foundation/NSURLConnection/init(request:delegate:startImmediately:)
 func (u NSURLConnection) ScheduleInRunLoopForMode(aRunLoop INSRunLoop, mode NSRunLoopMode) {
 	objc.Send[objc.ID](u.ID, objc.Sel("scheduleInRunLoop:forMode:"), aRunLoop, objc.String(string(mode)))
 }
@@ -273,9 +362,10 @@ func (u NSURLConnection) ScheduleInRunLoopForMode(aRunLoop INSRunLoop, mode NSRu
 //
 // By default, a connection is scheduled on the current thread in the default
 // mode when it is created. If you create a connection with the
-// [init(request:delegate:startImmediately:)] method and provide false for the
-// `startImmediately` parameter, you can instead schedule the connection on an
-// operation queue before starting it with the [NSURLConnection.Start] method.
+// [NSURLConnection.InitWithRequestDelegateStartImmediately] method and
+// provide false for the `startImmediately` parameter, you can instead
+// schedule the connection on an operation queue before starting it with the
+// [NSURLConnection.Start] method.
 //
 // You cannot reschedule a connection after it has started.
 //
@@ -283,8 +373,6 @@ func (u NSURLConnection) ScheduleInRunLoopForMode(aRunLoop INSRunLoop, mode NSRu
 // the [NSURLConnection.ScheduleInRunLoopForMode] method.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSURLConnection/setDelegateQueue(_:)
-//
-// [init(request:delegate:startImmediately:)]: https://developer.apple.com/documentation/Foundation/NSURLConnection/init(request:delegate:startImmediately:)
 func (u NSURLConnection) SetDelegateQueue(queue INSOperationQueue) {
 	objc.Send[objc.ID](u.ID, objc.Sel("setDelegateQueue:"), queue)
 }
@@ -300,20 +388,18 @@ func (u NSURLConnection) SetDelegateQueue(queue INSOperationQueue) {
 //
 // By default, a connection is scheduled on the current thread in the default
 // mode when it is created. If you create a connection with the
-// [init(request:delegate:startImmediately:)] method and provide false for the
-// `startImmediately` parameter, you can instead schedule connection on a
-// different run loop or mode before starting it with the
-// [NSURLConnection.Start] method. You can schedule a connection on multiple
-// run loops and modes, or on the same run loop in multiple modes. Use this
-// method to unschedule the connection from an undesired run loop and mode
-// before starting the connection.
+// [NSURLConnection.InitWithRequestDelegateStartImmediately] method and
+// provide false for the `startImmediately` parameter, you can instead
+// schedule connection on a different run loop or mode before starting it with
+// the [NSURLConnection.Start] method. You can schedule a connection on
+// multiple run loops and modes, or on the same run loop in multiple modes.
+// Use this method to unschedule the connection from an undesired run loop and
+// mode before starting the connection.
 //
 // You cannot reschedule a connection after it has started. It is not
 // necessary to unschedule a connection after it has finished.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSURLConnection/unschedule(from:forMode:)
-//
-// [init(request:delegate:startImmediately:)]: https://developer.apple.com/documentation/Foundation/NSURLConnection/init(request:delegate:startImmediately:)
 func (u NSURLConnection) UnscheduleFromRunLoopForMode(aRunLoop INSRunLoop, mode NSRunLoopMode) {
 	objc.Send[objc.ID](u.ID, objc.Sel("unscheduleFromRunLoop:forMode:"), aRunLoop, objc.String(string(mode)))
 }

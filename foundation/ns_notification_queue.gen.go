@@ -153,10 +153,17 @@ func NewNotificationQueue() NotificationQueue {
 // This is the designated initializer for the [NSNotificationQueue] class.
 //
 // See: https://developer.apple.com/documentation/Foundation/NotificationQueue/init(notificationCenter:)
-func NewNotificationQueueWithNotificationCenter(notificationCenter INSNotificationCenter) NotificationQueue {
+func NewNSNotificationQueueWithNotificationCenter(notificationCenter INSNotificationCenter) NotificationQueue {
 	instance := getNotificationQueueClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithNotificationCenter:"), notificationCenter)
 	return NotificationQueueFromID(rv)
+}
+
+// Deprecated: Use [NewNSNotificationQueueWithNotificationCenter] instead.
+//
+//go:fix inline
+func NewNotificationQueueWithNotificationCenter(notificationCenter INSNotificationCenter) NotificationQueue {
+	return NewNSNotificationQueueWithNotificationCenter(notificationCenter)
 }
 
 // Initializes and returns a notification queue for the specified notification

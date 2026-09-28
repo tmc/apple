@@ -292,11 +292,25 @@ func NewNSIndexSet() NSIndexSet {
 	return rv
 }
 
+// Deprecated: Use [NewNSIndexSet] instead.
+//
+//go:fix inline
+func NewIndexSet() NSIndexSet {
+	return NewNSIndexSet()
+}
+
 // See: https://developer.apple.com/documentation/Foundation/NSIndexSet/init(coder:)
-func NewIndexSetWithCoder(coder INSCoder) NSIndexSet {
+func NewNSIndexSetWithCoder(coder INSCoder) NSIndexSet {
 	instance := getNSIndexSetClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSIndexSetFromID(rv)
+}
+
+// Deprecated: Use [NewNSIndexSetWithCoder] instead.
+//
+//go:fix inline
+func NewIndexSetWithCoder(coder INSCoder) NSIndexSet {
+	return NewNSIndexSetWithCoder(coder)
 }
 
 // Initializes an allocated [NSIndexSet] object with an index.
@@ -308,10 +322,17 @@ func NewIndexSetWithCoder(coder INSCoder) NSIndexSet {
 // Initialized [NSIndexSet] object with `index`.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSIndexSet/init(index:)
-func NewIndexSetWithIndex(value uint) NSIndexSet {
+func NewNSIndexSetWithIndex(value uint) NSIndexSet {
 	instance := getNSIndexSetClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithIndex:"), value)
 	return NSIndexSetFromID(rv)
+}
+
+// Deprecated: Use [NewNSIndexSetWithIndex] instead.
+//
+//go:fix inline
+func NewIndexSetWithIndex(value uint) NSIndexSet {
+	return NewNSIndexSetWithIndex(value)
 }
 
 // Initializes an allocated [NSIndexSet] object with an index set.
@@ -327,10 +348,17 @@ func NewIndexSetWithIndex(value uint) NSIndexSet {
 // This method is a designated initializer for [NSIndexSet].
 //
 // See: https://developer.apple.com/documentation/Foundation/NSIndexSet/init(indexSet:)
-func NewIndexSetWithIndexSet(indexSet INSIndexSet) NSIndexSet {
+func NewNSIndexSetWithIndexSet(indexSet INSIndexSet) NSIndexSet {
 	instance := getNSIndexSetClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithIndexSet:"), indexSet)
 	return NSIndexSetFromID(rv)
+}
+
+// Deprecated: Use [NewNSIndexSetWithIndexSet] instead.
+//
+//go:fix inline
+func NewIndexSetWithIndexSet(indexSet INSIndexSet) NSIndexSet {
+	return NewNSIndexSetWithIndexSet(indexSet)
 }
 
 // Initializes an allocated [NSIndexSet] object with an index range.
@@ -356,10 +384,17 @@ func NewIndexSetWithIndexSet(indexSet INSIndexSet) NSIndexSet {
 // See: https://developer.apple.com/documentation/Foundation/NSIndexSet/init(indexesIn:)
 //
 // [rangeException]: https://developer.apple.com/documentation/Foundation/NSExceptionName/rangeException
-func NewIndexSetWithIndexesInRange(range_ NSRange) NSIndexSet {
+func NewNSIndexSetWithIndexesInRange(range_ NSRange) NSIndexSet {
 	instance := getNSIndexSetClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithIndexesInRange:"), range_)
 	return NSIndexSetFromID(rv)
+}
+
+// Deprecated: Use [NewNSIndexSetWithIndexesInRange] instead.
+//
+//go:fix inline
+func NewIndexSetWithIndexesInRange(range_ NSRange) NSIndexSet {
+	return NewNSIndexSetWithIndexesInRange(range_)
 }
 
 // Initializes an allocated [NSIndexSet] object with an index.

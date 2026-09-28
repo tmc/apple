@@ -86,11 +86,25 @@ func NewNSRandomSpecifier() NSRandomSpecifier {
 	return rv
 }
 
+// Deprecated: Use [NewNSRandomSpecifier] instead.
+//
+//go:fix inline
+func NewRandomSpecifier() NSRandomSpecifier {
+	return NewNSRandomSpecifier()
+}
+
 // See: https://developer.apple.com/documentation/Foundation/NSScriptObjectSpecifier/init(coder:)
-func NewRandomSpecifierWithCoder(inCoder INSCoder) NSRandomSpecifier {
+func NewNSRandomSpecifierWithCoder(inCoder INSCoder) NSRandomSpecifier {
 	instance := getNSRandomSpecifierClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), inCoder)
 	return NSRandomSpecifierFromID(rv)
+}
+
+// Deprecated: Use [NewNSRandomSpecifierWithCoder] instead.
+//
+//go:fix inline
+func NewRandomSpecifierWithCoder(inCoder INSCoder) NSRandomSpecifier {
+	return NewNSRandomSpecifierWithCoder(inCoder)
 }
 
 // Returns an [NSScriptObjectSpecifier] object initialized with the given
@@ -110,10 +124,17 @@ func NewRandomSpecifierWithCoder(inCoder INSCoder) NSRandomSpecifier {
 // This is the designated initializer for [NSScriptObjectSpecifier].
 //
 // See: https://developer.apple.com/documentation/Foundation/NSScriptObjectSpecifier/init(containerClassDescription:containerSpecifier:key:)
-func NewRandomSpecifierWithContainerClassDescriptionContainerSpecifierKey(classDesc INSScriptClassDescription, container INSScriptObjectSpecifier, property string) NSRandomSpecifier {
+func NewNSRandomSpecifierWithContainerClassDescriptionContainerSpecifierKey(classDesc INSScriptClassDescription, container INSScriptObjectSpecifier, property string) NSRandomSpecifier {
 	instance := getNSRandomSpecifierClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithContainerClassDescription:containerSpecifier:key:"), classDesc, container, objc.String(property))
 	return NSRandomSpecifierFromID(rv)
+}
+
+// Deprecated: Use [NewNSRandomSpecifierWithContainerClassDescriptionContainerSpecifierKey] instead.
+//
+//go:fix inline
+func NewRandomSpecifierWithContainerClassDescriptionContainerSpecifierKey(classDesc INSScriptClassDescription, container INSScriptObjectSpecifier, property string) NSRandomSpecifier {
+	return NewNSRandomSpecifierWithContainerClassDescriptionContainerSpecifierKey(classDesc, container, property)
 }
 
 // Returns an [NSScriptObjectSpecifier] object initialized with a given
@@ -129,8 +150,15 @@ func NewRandomSpecifierWithContainerClassDescriptionContainerSpecifierKey(classD
 // The class description of the container is set automatically.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSScriptObjectSpecifier/init(containerSpecifier:key:)
-func NewRandomSpecifierWithContainerSpecifierKey(container INSScriptObjectSpecifier, property string) NSRandomSpecifier {
+func NewNSRandomSpecifierWithContainerSpecifierKey(container INSScriptObjectSpecifier, property string) NSRandomSpecifier {
 	instance := getNSRandomSpecifierClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithContainerSpecifier:key:"), container, objc.String(property))
 	return NSRandomSpecifierFromID(rv)
+}
+
+// Deprecated: Use [NewNSRandomSpecifierWithContainerSpecifierKey] instead.
+//
+//go:fix inline
+func NewRandomSpecifierWithContainerSpecifierKey(container INSScriptObjectSpecifier, property string) NSRandomSpecifier {
+	return NewNSRandomSpecifierWithContainerSpecifierKey(container, property)
 }

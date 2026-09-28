@@ -213,6 +213,7 @@ func (nc NSURLClass) Alloc() NSURL {
 //   - [NSURL.Fragment]: The fragment identifier, conforming to RFC 1808. (read-only)
 //   - [NSURL.Host]: The host, conforming to RFC 1808. (read-only)
 //   - [NSURL.LastPathComponent]: The last path component. (read-only)
+//   - [NSURL.ParameterString]: The parameter string conforming to RFC 1808. (read-only)
 //   - [NSURL.Password]: The password conforming to RFC 1808. (read-only)
 //   - [NSURL.Path]: The path, conforming to RFC 1808. (read-only)
 //   - [NSURL.PathComponents]: An array containing the  path components. (read-only)
@@ -341,6 +342,7 @@ func NSURLFromID(id objc.ID) NSURL {
 //   - [INSURL.Fragment]: The fragment identifier, conforming to RFC 1808. (read-only)
 //   - [INSURL.Host]: The host, conforming to RFC 1808. (read-only)
 //   - [INSURL.LastPathComponent]: The last path component. (read-only)
+//   - [INSURL.ParameterString]: The parameter string conforming to RFC 1808. (read-only)
 //   - [INSURL.Password]: The password conforming to RFC 1808. (read-only)
 //   - [INSURL.Path]: The path, conforming to RFC 1808. (read-only)
 //   - [INSURL.PathComponents]: An array containing the  path components. (read-only)
@@ -450,6 +452,8 @@ type INSURL interface {
 	Host() string
 	// The last path component. (read-only)
 	LastPathComponent() string
+	// The parameter string conforming to RFC 1808. (read-only)
+	ParameterString() string
 	// The password conforming to RFC 1808. (read-only)
 	Password() string
 	// The path, conforming to RFC 1808. (read-only)
@@ -572,11 +576,25 @@ func NewNSURL() NSURL {
 	return rv
 }
 
+// Deprecated: Use [NewNSURL] instead.
+//
+//go:fix inline
+func NewURL() NSURL {
+	return NewNSURL()
+}
+
 // See: https://developer.apple.com/documentation/Foundation/NSURL/init(absoluteURLWithDataRepresentation:relativeTo:)
-func NewURLAbsoluteURLWithDataRepresentationRelativeToURL(data INSData, baseURL INSURL) NSURL {
+func NewNSURLAbsoluteURLWithDataRepresentationRelativeToURL(data INSData, baseURL INSURL) NSURL {
 	instance := getNSURLClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initAbsoluteURLWithDataRepresentation:relativeToURL:"), data, baseURL)
 	return NSURLFromID(rv)
+}
+
+// Deprecated: Use [NewNSURLAbsoluteURLWithDataRepresentationRelativeToURL] instead.
+//
+//go:fix inline
+func NewURLAbsoluteURLWithDataRepresentationRelativeToURL(data INSData, baseURL INSURL) NSURL {
+	return NewNSURLAbsoluteURLWithDataRepresentationRelativeToURL(data, baseURL)
 }
 
 // Returns a new URL made by resolving the alias file at `url`.
@@ -606,7 +624,7 @@ func NewURLAbsoluteURLWithDataRepresentationRelativeToURL(data INSData, baseURL 
 // optional error argument is populated.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSURL/init(resolvingAliasFileAt:options:)
-func NewURLByResolvingAliasFileAtURLOptionsError(url INSURL, options NSURLBookmarkResolutionOptions) (NSURL, error) {
+func NewNSURLByResolvingAliasFileAtURLOptionsError(url INSURL, options NSURLBookmarkResolutionOptions) (NSURL, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](objc.ID(getNSURLClass().class), objc.Sel("URLByResolvingAliasFileAtURL:options:error:"), url, options, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
@@ -617,6 +635,13 @@ func NewURLByResolvingAliasFileAtURLOptionsError(url INSURL, options NSURLBookma
 		return NSURL{}, objc.ErrInitFailed
 	}
 	return NSURLFromID(rv), nil
+}
+
+// Deprecated: Use [NewNSURLByResolvingAliasFileAtURLOptionsError] instead.
+//
+//go:fix inline
+func NewURLByResolvingAliasFileAtURLOptionsError(url INSURL, options NSURLBookmarkResolutionOptions) (NSURL, error) {
+	return NewNSURLByResolvingAliasFileAtURLOptionsError(url, options)
 }
 
 // Initializes a newly created NSURL that points to a location specified by
@@ -637,7 +662,7 @@ func NewURLByResolvingAliasFileAtURLOptionsError(url INSURL, options NSURLBookma
 // # Discussion
 //
 // See: https://developer.apple.com/documentation/Foundation/NSURL/init(resolvingBookmarkData:options:relativeTo:bookmarkDataIsStale:)
-func NewURLByResolvingBookmarkDataOptionsRelativeToURLBookmarkDataIsStaleError(bookmarkData INSData, options NSURLBookmarkResolutionOptions, relativeURL INSURL, isStale *bool) (NSURL, error) {
+func NewNSURLByResolvingBookmarkDataOptionsRelativeToURLBookmarkDataIsStaleError(bookmarkData INSData, options NSURLBookmarkResolutionOptions, relativeURL INSURL, isStale *bool) (NSURL, error) {
 	var errorPtr objc.ID
 	instance := getNSURLClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initByResolvingBookmarkData:options:relativeToURL:bookmarkDataIsStale:error:"), bookmarkData, options, relativeURL, isStale, unsafe.Pointer(&errorPtr))
@@ -649,6 +674,13 @@ func NewURLByResolvingBookmarkDataOptionsRelativeToURLBookmarkDataIsStaleError(b
 		return NSURL{}, objc.ErrInitFailed
 	}
 	return NSURLFromID(rv), nil
+}
+
+// Deprecated: Use [NewNSURLByResolvingBookmarkDataOptionsRelativeToURLBookmarkDataIsStaleError] instead.
+//
+//go:fix inline
+func NewURLByResolvingBookmarkDataOptionsRelativeToURLBookmarkDataIsStaleError(bookmarkData INSData, options NSURLBookmarkResolutionOptions, relativeURL INSURL, isStale *bool) (NSURL, error) {
+	return NewNSURLByResolvingBookmarkDataOptionsRelativeToURLBookmarkDataIsStaleError(bookmarkData, options, relativeURL, isStale)
 }
 
 // Initializes a URL object with a C string representing a local file system
@@ -673,10 +705,17 @@ func NewURLByResolvingBookmarkDataOptionsRelativeToURLBookmarkDataIsStaleError(b
 // Fonts.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSURL/init(fileURLWithFileSystemRepresentation:isDirectory:relativeTo:)
-func NewURLFileURLWithFileSystemRepresentationIsDirectoryRelativeToURL(path string, isDir bool, baseURL INSURL) NSURL {
+func NewNSURLFileURLWithFileSystemRepresentationIsDirectoryRelativeToURL(path string, isDir bool, baseURL INSURL) NSURL {
 	instance := getNSURLClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initFileURLWithFileSystemRepresentation:isDirectory:relativeToURL:"), unsafe.Pointer(unsafe.StringData(path+"\x00")), isDir, baseURL)
 	return NSURLFromID(rv)
+}
+
+// Deprecated: Use [NewNSURLFileURLWithFileSystemRepresentationIsDirectoryRelativeToURL] instead.
+//
+//go:fix inline
+func NewURLFileURLWithFileSystemRepresentationIsDirectoryRelativeToURL(path string, isDir bool, baseURL INSURL) NSURL {
+	return NewNSURLFileURLWithFileSystemRepresentationIsDirectoryRelativeToURL(path, isDir, baseURL)
 }
 
 // Initializes a newly created NSURL referencing the local file or directory
@@ -694,8 +733,9 @@ func NewURLFileURLWithFileSystemRepresentationIsDirectoryRelativeToURL(path stri
 //
 // # Discussion
 //
-// Invoking this method is equivalent to invoking [init(scheme:host:path:)]
-// with scheme [NSURLFileScheme], a `nil` host, and `path`.
+// Invoking this method is equivalent to invoking
+// [NSURL.InitWithSchemeHostPath] with scheme [NSURLFileScheme], a `nil` host,
+// and `path`.
 //
 // This method assumes that `path` is a directory if it ends with a slash. If
 // `path` does not end with a slash, the method examines the file system to
@@ -711,11 +751,17 @@ func NewURLFileURLWithFileSystemRepresentationIsDirectoryRelativeToURL(path stri
 // See: https://developer.apple.com/documentation/Foundation/NSURL/init(fileURLWithPath:)
 //
 // [NSURLFileScheme]: https://developer.apple.com/documentation/Foundation/NSURLFileScheme
-// [init(scheme:host:path:)]: https://developer.apple.com/documentation/Foundation/NSURL/init(scheme:host:path:)
-func NewURLFileURLWithPath(path string) NSURL {
+func NewNSURLFileURLWithPath(path string) NSURL {
 	instance := getNSURLClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initFileURLWithPath:"), objc.String(path))
 	return NSURLFromID(rv)
+}
+
+// Deprecated: Use [NewNSURLFileURLWithPath] instead.
+//
+//go:fix inline
+func NewURLFileURLWithPath(path string) NSURL {
+	return NewNSURLFileURLWithPath(path)
 }
 
 // Initializes a newly created NSURL referencing the local file or directory
@@ -737,31 +783,52 @@ func NewURLFileURLWithPath(path string) NSURL {
 //
 // # Discussion
 //
-// Invoking this method is equivalent to invoking [init(scheme:host:path:)]
-// with scheme [NSURLFileScheme], a `nil` host, and `path`.
+// Invoking this method is equivalent to invoking
+// [NSURL.InitWithSchemeHostPath] with scheme [NSURLFileScheme], a `nil` host,
+// and `path`.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSURL/init(fileURLWithPath:isDirectory:)
 //
 // [NSURLFileScheme]: https://developer.apple.com/documentation/Foundation/NSURLFileScheme
-// [init(scheme:host:path:)]: https://developer.apple.com/documentation/Foundation/NSURL/init(scheme:host:path:)
-func NewURLFileURLWithPathIsDirectory(path string, isDir bool) NSURL {
+func NewNSURLFileURLWithPathIsDirectory(path string, isDir bool) NSURL {
 	instance := getNSURLClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initFileURLWithPath:isDirectory:"), objc.String(path), isDir)
 	return NSURLFromID(rv)
 }
 
+// Deprecated: Use [NewNSURLFileURLWithPathIsDirectory] instead.
+//
+//go:fix inline
+func NewURLFileURLWithPathIsDirectory(path string, isDir bool) NSURL {
+	return NewNSURLFileURLWithPathIsDirectory(path, isDir)
+}
+
 // See: https://developer.apple.com/documentation/Foundation/NSURL/init(fileURLWithPath:isDirectory:relativeTo:)
-func NewURLFileURLWithPathIsDirectoryRelativeToURL(path string, isDir bool, baseURL INSURL) NSURL {
+func NewNSURLFileURLWithPathIsDirectoryRelativeToURL(path string, isDir bool, baseURL INSURL) NSURL {
 	instance := getNSURLClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initFileURLWithPath:isDirectory:relativeToURL:"), objc.String(path), isDir, baseURL)
 	return NSURLFromID(rv)
 }
 
+// Deprecated: Use [NewNSURLFileURLWithPathIsDirectoryRelativeToURL] instead.
+//
+//go:fix inline
+func NewURLFileURLWithPathIsDirectoryRelativeToURL(path string, isDir bool, baseURL INSURL) NSURL {
+	return NewNSURLFileURLWithPathIsDirectoryRelativeToURL(path, isDir, baseURL)
+}
+
 // See: https://developer.apple.com/documentation/Foundation/NSURL/init(fileURLWithPath:relativeTo:)
-func NewURLFileURLWithPathRelativeToURL(path string, baseURL INSURL) NSURL {
+func NewNSURLFileURLWithPathRelativeToURL(path string, baseURL INSURL) NSURL {
 	instance := getNSURLClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initFileURLWithPath:relativeToURL:"), objc.String(path), baseURL)
 	return NSURLFromID(rv)
+}
+
+// Deprecated: Use [NewNSURLFileURLWithPathRelativeToURL] instead.
+//
+//go:fix inline
+func NewURLFileURLWithPathRelativeToURL(path string, baseURL INSURL) NSURL {
+	return NewNSURLFileURLWithPathRelativeToURL(path, baseURL)
 }
 
 // Reads an NSURL object off of the specified pasteboard.
@@ -774,30 +841,93 @@ func NewURLFileURLWithPathRelativeToURL(path string, baseURL INSURL) NSURL {
 // [NSURLPboardType] data.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSURL/init(fromPasteboard:)
-func NewURLFromPasteboard(pasteBoard objectivec.IObject) NSURL {
+func NewNSURLFromPasteboard(pasteBoard objectivec.IObject) NSURL {
 	rv := objc.Send[objc.ID](objc.ID(getNSURLClass().class), objc.Sel("URLFromPasteboard:"), pasteBoard)
 	return NSURLFromID(rv)
 }
 
+// Deprecated: Use [NewNSURLFromPasteboard] instead.
+//
+//go:fix inline
+func NewURLFromPasteboard(pasteBoard objectivec.IObject) NSURL {
+	return NewNSURLFromPasteboard(pasteBoard)
+}
+
 // See: https://developer.apple.com/documentation/Foundation/NSURL/init(coder:)
-func NewURLWithCoder(coder INSCoder) NSURL {
+func NewNSURLWithCoder(coder INSCoder) NSURL {
 	instance := getNSURLClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSURLFromID(rv)
 }
 
+// Deprecated: Use [NewNSURLWithCoder] instead.
+//
+//go:fix inline
+func NewURLWithCoder(coder INSCoder) NSURL {
+	return NewNSURLWithCoder(coder)
+}
+
 // See: https://developer.apple.com/documentation/Foundation/NSURL/init(dataRepresentation:relativeTo:)
-func NewURLWithDataRepresentationRelativeToURL(data INSData, baseURL INSURL) NSURL {
+func NewNSURLWithDataRepresentationRelativeToURL(data INSData, baseURL INSURL) NSURL {
 	instance := getNSURLClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDataRepresentation:relativeToURL:"), data, baseURL)
 	return NSURLFromID(rv)
 }
 
+// Deprecated: Use [NewNSURLWithDataRepresentationRelativeToURL] instead.
+//
+//go:fix inline
+func NewURLWithDataRepresentationRelativeToURL(data INSData, baseURL INSURL) NSURL {
+	return NewNSURLWithDataRepresentationRelativeToURL(data, baseURL)
+}
+
 // See: https://developer.apple.com/documentation/Foundation/NSURL/init(pasteboardPropertyList:ofType:)
-func NewURLWithPasteboardPropertyListOfType(propertyList objectivec.IObject, type_ INSString) NSURL {
+func NewNSURLWithPasteboardPropertyListOfType(propertyList objectivec.IObject, type_ INSString) NSURL {
 	instance := getNSURLClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithPasteboardPropertyList:ofType:"), propertyList, type_)
 	return NSURLFromID(rv)
+}
+
+// Deprecated: Use [NewNSURLWithPasteboardPropertyListOfType] instead.
+//
+//go:fix inline
+func NewURLWithPasteboardPropertyListOfType(propertyList objectivec.IObject, type_ INSString) NSURL {
+	return NewNSURLWithPasteboardPropertyListOfType(propertyList, type_)
+}
+
+// Initializes a newly created NSURL with a specified scheme, host, and path.
+//
+// scheme: The scheme for the NSURL object. For example, in the URL
+// `http://www.example.com/index.html`, the scheme is `http`.
+//
+// host: The host for the NSURL object (for example,
+// `www.ExampleXCUIElementTypeCom()`). May be the empty string.
+//
+// path: The path for the NSURL object (for example, `/index.html`). If the path
+// begins with a tilde, you must first expand it by calling
+// [NSString.StringByExpandingTildeInPath].
+//
+// # Return Value
+//
+// The newly initialized NSURL object.
+//
+// # Discussion
+//
+// This method automatically uses percent encoding to escape the `path` and
+// `host` parameters.
+//
+// See: https://developer.apple.com/documentation/Foundation/NSURL/init(scheme:host:path:)
+func NewNSURLWithSchemeHostPath(scheme string, host string, path string) NSURL {
+	instance := getNSURLClass().Alloc()
+	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithScheme:host:path:"), objc.String(scheme), objc.String(host), objc.String(path))
+	return NSURLFromID(rv)
+}
+
+// Deprecated: Use [NewNSURLWithSchemeHostPath] instead.
+//
+//go:fix inline
+func NewURLWithSchemeHostPath(scheme string, host string, path string) NSURL {
+	return NewNSURLWithSchemeHostPath(scheme, host, path)
 }
 
 // Initializes an NSURL object with a provided URL string.
@@ -825,10 +955,17 @@ func NewURLWithPasteboardPropertyListOfType(propertyList objectivec.IObject, typ
 // are interpreted using UTF-8 encoding.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSURL/init(string:)
-func NewURLWithString(URLString string) NSURL {
+func NewNSURLWithString(URLString string) NSURL {
 	instance := getNSURLClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithString:"), objc.String(URLString))
 	return NSURLFromID(rv)
+}
+
+// Deprecated: Use [NewNSURLWithString] instead.
+//
+//go:fix inline
+func NewURLWithString(URLString string) NSURL {
+	return NewNSURLWithString(URLString)
 }
 
 // Creates an instance from the provided string, optionally IDNA- and
@@ -846,10 +983,17 @@ func NewURLWithString(URLString string) NSURL {
 // encoding, the initializer returns `nil`.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSURL/init(string:encodingInvalidCharacters:)
-func NewURLWithStringEncodingInvalidCharacters(URLString string, encodingInvalidCharacters bool) NSURL {
+func NewNSURLWithStringEncodingInvalidCharacters(URLString string, encodingInvalidCharacters bool) NSURL {
 	instance := getNSURLClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithString:encodingInvalidCharacters:"), objc.String(URLString), encodingInvalidCharacters)
 	return NSURLFromID(rv)
+}
+
+// Deprecated: Use [NewNSURLWithStringEncodingInvalidCharacters] instead.
+//
+//go:fix inline
+func NewURLWithStringEncodingInvalidCharacters(URLString string, encodingInvalidCharacters bool) NSURL {
+	return NewNSURLWithStringEncodingInvalidCharacters(URLString, encodingInvalidCharacters)
 }
 
 // Initializes an NSURL object with a base URL and a relative string.
@@ -888,10 +1032,17 @@ func NewURLWithStringEncodingInvalidCharacters(URLString string, encodingInvalid
 // NSURL.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSURL/init(string:relativeTo:)
-func NewURLWithStringRelativeToURL(URLString string, baseURL INSURL) NSURL {
+func NewNSURLWithStringRelativeToURL(URLString string, baseURL INSURL) NSURL {
 	instance := getNSURLClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithString:relativeToURL:"), objc.String(URLString), baseURL)
 	return NSURLFromID(rv)
+}
+
+// Deprecated: Use [NewNSURLWithStringRelativeToURL] instead.
+//
+//go:fix inline
+func NewURLWithStringRelativeToURL(URLString string, baseURL INSURL) NSURL {
+	return NewNSURLWithStringRelativeToURL(URLString, baseURL)
 }
 
 // Initializes an NSURL object with a provided URL string.
@@ -1004,13 +1155,13 @@ func (u NSURL) InitWithStringRelativeToURL(URLString string, baseURL INSURL) NSU
 //
 // # Discussion
 //
-// Invoking this method is equivalent to invoking [init(scheme:host:path:)]
-// with scheme [NSURLFileScheme], a `nil` host, and `path`.
+// Invoking this method is equivalent to invoking
+// [NSURL.InitWithSchemeHostPath] with scheme [NSURLFileScheme], a `nil` host,
+// and `path`.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSURL/init(fileURLWithPath:isDirectory:)
 //
 // [NSURLFileScheme]: https://developer.apple.com/documentation/Foundation/NSURLFileScheme
-// [init(scheme:host:path:)]: https://developer.apple.com/documentation/Foundation/NSURL/init(scheme:host:path:)
 func (u NSURL) InitFileURLWithPathIsDirectory(path string, isDir bool) NSURL {
 	rv := objc.Send[NSURL](u.ID, objc.Sel("initFileURLWithPath:isDirectory:"), objc.String(path), isDir)
 	return rv
@@ -1043,8 +1194,9 @@ func (u NSURL) InitFileURLWithPathIsDirectoryRelativeToURL(path string, isDir bo
 //
 // # Discussion
 //
-// Invoking this method is equivalent to invoking [init(scheme:host:path:)]
-// with scheme [NSURLFileScheme], a `nil` host, and `path`.
+// Invoking this method is equivalent to invoking
+// [NSURL.InitWithSchemeHostPath] with scheme [NSURLFileScheme], a `nil` host,
+// and `path`.
 //
 // This method assumes that `path` is a directory if it ends with a slash. If
 // `path` does not end with a slash, the method examines the file system to
@@ -1060,7 +1212,6 @@ func (u NSURL) InitFileURLWithPathIsDirectoryRelativeToURL(path string, isDir bo
 // See: https://developer.apple.com/documentation/Foundation/NSURL/init(fileURLWithPath:)
 //
 // [NSURLFileScheme]: https://developer.apple.com/documentation/Foundation/NSURLFileScheme
-// [init(scheme:host:path:)]: https://developer.apple.com/documentation/Foundation/NSURL/init(scheme:host:path:)
 func (u NSURL) InitFileURLWithPath(path string) NSURL {
 	rv := objc.Send[NSURL](u.ID, objc.Sel("initFileURLWithPath:"), objc.String(path))
 	return rv
@@ -2417,6 +2568,24 @@ func (u NSURL) LastPathComponent() string {
 	return NSStringFromID(rv).String()
 }
 
+// The parameter string conforming to RFC 1808. (read-only)
+//
+// # Discussion
+//
+// This property contains the parameter string. Any percent-encoded characters
+// are not unescaped. If the receiver does not conform to RFC 1808, this
+// property contains `nil`. For example, in the URL
+// `file:///path/to/file;foo`, the parameter string is `foo`.
+//
+// This property should not be confused with the [NSURL.Query] property, which
+// also often contains a string of parameters.
+//
+// See: https://developer.apple.com/documentation/Foundation/NSURL/parameterString
+func (u NSURL) ParameterString() string {
+	rv := objc.Send[objc.ID](u.ID, objc.Sel("parameterString"))
+	return NSStringFromID(rv).String()
+}
+
 // The password conforming to RFC 1808. (read-only)
 //
 // # Discussion
@@ -2450,13 +2619,13 @@ func (u NSURL) Password() string {
 // provides the current path for the referenced resource, which may be `nil`
 // if the resource no longer exists.
 //
-// If the [parameterString] property contains a non-`nil` value, the path may
-// be incomplete. If the receiver contains an unencoded semicolon, the path
-// property ends at the character before the semicolon. The remainder of the
-// URL is provided in the [parameterString] property.
+// If the [NSURL.ParameterString] property contains a non-`nil` value, the
+// path may be incomplete. If the receiver contains an unencoded semicolon,
+// the path property ends at the character before the semicolon. The remainder
+// of the URL is provided in the [NSURL.ParameterString] property.
 //
-// To obtain the complete path, if [parameterString] contains a non-`nil`
-// value, append a semicolon, followed by the parameter string.
+// To obtain the complete path, if [NSURL.ParameterString] contains a
+// non-`nil` value, append a semicolon, followed by the parameter string.
 //
 // Per RFC 3986, the leading slash after the authority (host name and port)
 // portion is treated as part of the path. For example, in the URL
@@ -2464,7 +2633,6 @@ func (u NSURL) Password() string {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSURL/path
 //
-// [parameterString]: https://developer.apple.com/documentation/Foundation/NSURL/parameterString
 // [replacingPercentEscapes(using:)]: https://developer.apple.com/documentation/Foundation/NSString/replacingPercentEscapes(using:)
 func (u NSURL) Path() string {
 	rv := objc.Send[objc.ID](u.ID, objc.Sel("path"))

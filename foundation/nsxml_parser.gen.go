@@ -242,10 +242,17 @@ func NewXMLParser() XMLParser {
 // An initialized [NSXMLParser] object or `nil` if an error occurs.
 //
 // See: https://developer.apple.com/documentation/Foundation/XMLParser/init(contentsOf:)
-func NewXMLParserWithContentsOfURL(url INSURL) XMLParser {
+func NewNSXMLParserWithContentsOfURL(url INSURL) XMLParser {
 	instance := getXMLParserClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithContentsOfURL:"), url)
 	return XMLParserFromID(rv)
+}
+
+// Deprecated: Use [NewNSXMLParserWithContentsOfURL] instead.
+//
+//go:fix inline
+func NewXMLParserWithContentsOfURL(url INSURL) XMLParser {
+	return NewNSXMLParserWithContentsOfURL(url)
 }
 
 // Initializes a parser with the XML contents encapsulated in a given data
@@ -262,10 +269,17 @@ func NewXMLParserWithContentsOfURL(url INSURL) XMLParser {
 // This method is the designated initializer.
 //
 // See: https://developer.apple.com/documentation/Foundation/XMLParser/init(data:)
-func NewXMLParserWithData(data INSData) XMLParser {
+func NewNSXMLParserWithData(data INSData) XMLParser {
 	instance := getXMLParserClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithData:"), data)
 	return XMLParserFromID(rv)
+}
+
+// Deprecated: Use [NewNSXMLParserWithData] instead.
+//
+//go:fix inline
+func NewXMLParserWithData(data INSData) XMLParser {
+	return NewNSXMLParserWithData(data)
 }
 
 // Initializes a parser with the XML contents from the specified stream and
@@ -280,10 +294,17 @@ func NewXMLParserWithData(data INSData) XMLParser {
 // An initialized [NSXMLParser] object or `nil` if an error occurs.
 //
 // See: https://developer.apple.com/documentation/Foundation/XMLParser/init(stream:)
-func NewXMLParserWithStream(stream INSInputStream) XMLParser {
+func NewNSXMLParserWithStream(stream INSInputStream) XMLParser {
 	instance := getXMLParserClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithStream:"), stream)
 	return XMLParserFromID(rv)
+}
+
+// Deprecated: Use [NewNSXMLParserWithStream] instead.
+//
+//go:fix inline
+func NewXMLParserWithStream(stream INSInputStream) XMLParser {
+	return NewNSXMLParserWithStream(stream)
 }
 
 // Initializes a parser with the XML content referenced by the given URL.

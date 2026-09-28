@@ -76,10 +76,60 @@ func registerSymbol(dst *uintptr, errDst *error, handle uintptr, name, introduce
 	*errDst = nil
 }
 
+// SymbolAddress returns the address of name in IOUSBHost, whether or not
+// this package generated a binding for it.
+//
+// What is generated is bounded by what is documented, and for a private
+// framework that is whatever a manifest happened to enumerate. The dylib
+// usually exports far more. Without this, a symbol nobody wrote down is
+// unreachable from a package that has already loaded the image holding it, and
+// the generated surface becomes a ceiling instead of a floor.
+//
+// The lookup is scoped to this framework's handle, not RTLD_DEFAULT, so a
+// symbol some other loaded image exports is not reported as this one's.
+func SymbolAddress(name string) (uintptr, error) {
+	if frameworkHandle == 0 {
+		return 0, fmt.Errorf("IOUSBHost: symbol %s unavailable because the framework could not be loaded", name)
+	}
+	sym, err := purego.Dlsym(frameworkHandle, name)
+	if err != nil || sym == 0 {
+		return 0, missingSymbolError(name, "", err)
+	}
+	return sym, nil
+}
+
+// BindFunc binds the IOUSBHost symbol name into fptr, which must be a
+// pointer to a func variable.
+//
+// The caller supplies the signature, and nothing checks it. A dylib records no
+// argument count or types for a C symbol, so a wrong signature here is not a
+// type error: it is the wrong number of machine words moved on a live stack,
+// and the failure surfaces somewhere else entirely. Prefer a generated binding,
+// whose signature carries recorded evidence, and reach for this only for a
+// symbol that has none.
+// purego.RegisterFunc panics on a signature it cannot lower; that is recovered
+// and returned, because an escape hatch that takes down the process on a
+// mistyped experiment is not one anybody can experiment with.
+func BindFunc(fptr any, name string) (err error) {
+	sym, err := SymbolAddress(name)
+	if err != nil {
+		return err
+	}
+	defer func() {
+		if r := recover(); r != nil {
+			err = fmt.Errorf("IOUSBHost: bind symbol %s: %v", name, r)
+		}
+	}()
+	purego.RegisterFunc(fptr, sym)
+	return nil
+}
+
 var _iOUSBGetBillboardDescriptor func(bosDescriptor uintptr) uintptr
 var _iOUSBGetBillboardDescriptorErr error
 
-func tryIOUSBGetBillboardDescriptor(bosDescriptor uintptr) (uintptr, error) {
+// TryIOUSBGetBillboardDescriptor is like [IOUSBGetBillboardDescriptor] but returns an error
+// instead of panicking if IOUSBGetBillboardDescriptor is unavailable at run time.
+func TryIOUSBGetBillboardDescriptor(bosDescriptor uintptr) (uintptr, error) {
 	if _iOUSBGetBillboardDescriptor == nil {
 		return 0, symbolCallError("IOUSBGetBillboardDescriptor", "10.15", _iOUSBGetBillboardDescriptorErr)
 	}
@@ -88,9 +138,12 @@ func tryIOUSBGetBillboardDescriptor(bosDescriptor uintptr) (uintptr, error) {
 
 // IOUSBGetBillboardDescriptor obtains the first billboard capability descriptor in a BOS descriptor.
 //
+// It panics if IOUSBGetBillboardDescriptor is unavailable at run time;
+// use [TryIOUSBGetBillboardDescriptor] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/IOUSBHost/IOUSBGetBillboardDescriptor(_:)
 func IOUSBGetBillboardDescriptor(bosDescriptor uintptr) uintptr {
-	result, callErr := tryIOUSBGetBillboardDescriptor(bosDescriptor)
+	result, callErr := TryIOUSBGetBillboardDescriptor(bosDescriptor)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -100,7 +153,9 @@ func IOUSBGetBillboardDescriptor(bosDescriptor uintptr) uintptr {
 var _iOUSBGetConfigurationMaxPowerMilliAmps func(usbDeviceSpeed uint32, descriptor uintptr) uint32
 var _iOUSBGetConfigurationMaxPowerMilliAmpsErr error
 
-func tryIOUSBGetConfigurationMaxPowerMilliAmps(usbDeviceSpeed uint32, descriptor uintptr) (uint32, error) {
+// TryIOUSBGetConfigurationMaxPowerMilliAmps is like [IOUSBGetConfigurationMaxPowerMilliAmps] but returns an error
+// instead of panicking if IOUSBGetConfigurationMaxPowerMilliAmps is unavailable at run time.
+func TryIOUSBGetConfigurationMaxPowerMilliAmps(usbDeviceSpeed uint32, descriptor uintptr) (uint32, error) {
 	if _iOUSBGetConfigurationMaxPowerMilliAmps == nil {
 		return 0, symbolCallError("IOUSBGetConfigurationMaxPowerMilliAmps", "10.15", _iOUSBGetConfigurationMaxPowerMilliAmpsErr)
 	}
@@ -109,9 +164,12 @@ func tryIOUSBGetConfigurationMaxPowerMilliAmps(usbDeviceSpeed uint32, descriptor
 
 // IOUSBGetConfigurationMaxPowerMilliAmps obtains the maximum bus current that a configuration descriptor requires.
 //
+// It panics if IOUSBGetConfigurationMaxPowerMilliAmps is unavailable at run time;
+// use [TryIOUSBGetConfigurationMaxPowerMilliAmps] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/IOUSBHost/IOUSBGetConfigurationMaxPowerMilliAmps(_:_:)
 func IOUSBGetConfigurationMaxPowerMilliAmps(usbDeviceSpeed uint32, descriptor uintptr) uint32 {
-	result, callErr := tryIOUSBGetConfigurationMaxPowerMilliAmps(usbDeviceSpeed, descriptor)
+	result, callErr := TryIOUSBGetConfigurationMaxPowerMilliAmps(usbDeviceSpeed, descriptor)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -121,7 +179,9 @@ func IOUSBGetConfigurationMaxPowerMilliAmps(usbDeviceSpeed uint32, descriptor ui
 var _iOUSBGetContainerIDDescriptor func(bosDescriptor uintptr) string
 var _iOUSBGetContainerIDDescriptorErr error
 
-func tryIOUSBGetContainerIDDescriptor(bosDescriptor uintptr) (string, error) {
+// TryIOUSBGetContainerIDDescriptor is like [IOUSBGetContainerIDDescriptor] but returns an error
+// instead of panicking if IOUSBGetContainerIDDescriptor is unavailable at run time.
+func TryIOUSBGetContainerIDDescriptor(bosDescriptor uintptr) (string, error) {
 	if _iOUSBGetContainerIDDescriptor == nil {
 		return "", symbolCallError("IOUSBGetContainerIDDescriptor", "10.15", _iOUSBGetContainerIDDescriptorErr)
 	}
@@ -130,9 +190,12 @@ func tryIOUSBGetContainerIDDescriptor(bosDescriptor uintptr) (string, error) {
 
 // IOUSBGetContainerIDDescriptor obtains the first container ID capability descriptor in a BOS descriptor.
 //
+// It panics if IOUSBGetContainerIDDescriptor is unavailable at run time;
+// use [TryIOUSBGetContainerIDDescriptor] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/IOUSBHost/IOUSBGetContainerIDDescriptor(_:)
 func IOUSBGetContainerIDDescriptor(bosDescriptor uintptr) string {
-	result, callErr := tryIOUSBGetContainerIDDescriptor(bosDescriptor)
+	result, callErr := TryIOUSBGetContainerIDDescriptor(bosDescriptor)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -142,7 +205,9 @@ func IOUSBGetContainerIDDescriptor(bosDescriptor uintptr) string {
 var _iOUSBGetEndpointAddress func(descriptor uintptr) uint8
 var _iOUSBGetEndpointAddressErr error
 
-func tryIOUSBGetEndpointAddress(descriptor uintptr) (uint8, error) {
+// TryIOUSBGetEndpointAddress is like [IOUSBGetEndpointAddress] but returns an error
+// instead of panicking if IOUSBGetEndpointAddress is unavailable at run time.
+func TryIOUSBGetEndpointAddress(descriptor uintptr) (uint8, error) {
 	if _iOUSBGetEndpointAddress == nil {
 		return 0, symbolCallError("IOUSBGetEndpointAddress", "10.15", _iOUSBGetEndpointAddressErr)
 	}
@@ -151,9 +216,12 @@ func tryIOUSBGetEndpointAddress(descriptor uintptr) (uint8, error) {
 
 // IOUSBGetEndpointAddress obtains the direction and number of an endpoint from an endpoint descriptor.
 //
+// It panics if IOUSBGetEndpointAddress is unavailable at run time;
+// use [TryIOUSBGetEndpointAddress] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/IOUSBHost/IOUSBGetEndpointAddress(_:)
 func IOUSBGetEndpointAddress(descriptor uintptr) uint8 {
-	result, callErr := tryIOUSBGetEndpointAddress(descriptor)
+	result, callErr := TryIOUSBGetEndpointAddress(descriptor)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -163,7 +231,9 @@ func IOUSBGetEndpointAddress(descriptor uintptr) uint8 {
 var _iOUSBGetEndpointBurstSize func(usbDeviceSpeed uint32, descriptor uintptr, companionDescriptor uintptr, sspCompanionDescriptor uintptr) uint32
 var _iOUSBGetEndpointBurstSizeErr error
 
-func tryIOUSBGetEndpointBurstSize(usbDeviceSpeed uint32, descriptor uintptr, companionDescriptor uintptr, sspCompanionDescriptor uintptr) (uint32, error) {
+// TryIOUSBGetEndpointBurstSize is like [IOUSBGetEndpointBurstSize] but returns an error
+// instead of panicking if IOUSBGetEndpointBurstSize is unavailable at run time.
+func TryIOUSBGetEndpointBurstSize(usbDeviceSpeed uint32, descriptor uintptr, companionDescriptor uintptr, sspCompanionDescriptor uintptr) (uint32, error) {
 	if _iOUSBGetEndpointBurstSize == nil {
 		return 0, symbolCallError("IOUSBGetEndpointBurstSize", "10.15", _iOUSBGetEndpointBurstSizeErr)
 	}
@@ -172,9 +242,12 @@ func tryIOUSBGetEndpointBurstSize(usbDeviceSpeed uint32, descriptor uintptr, com
 
 // IOUSBGetEndpointBurstSize.
 //
+// It panics if IOUSBGetEndpointBurstSize is unavailable at run time;
+// use [TryIOUSBGetEndpointBurstSize] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/IOUSBHost/IOUSBGetEndpointBurstSize(_:_:_:_:)
 func IOUSBGetEndpointBurstSize(usbDeviceSpeed uint32, descriptor uintptr, companionDescriptor uintptr, sspCompanionDescriptor uintptr) uint32 {
-	result, callErr := tryIOUSBGetEndpointBurstSize(usbDeviceSpeed, descriptor, companionDescriptor, sspCompanionDescriptor)
+	result, callErr := TryIOUSBGetEndpointBurstSize(usbDeviceSpeed, descriptor, companionDescriptor, sspCompanionDescriptor)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -184,7 +257,9 @@ func IOUSBGetEndpointBurstSize(usbDeviceSpeed uint32, descriptor uintptr, compan
 var _iOUSBGetEndpointDirection func(descriptor uintptr) uint8
 var _iOUSBGetEndpointDirectionErr error
 
-func tryIOUSBGetEndpointDirection(descriptor uintptr) (uint8, error) {
+// TryIOUSBGetEndpointDirection is like [IOUSBGetEndpointDirection] but returns an error
+// instead of panicking if IOUSBGetEndpointDirection is unavailable at run time.
+func TryIOUSBGetEndpointDirection(descriptor uintptr) (uint8, error) {
 	if _iOUSBGetEndpointDirection == nil {
 		return 0, symbolCallError("IOUSBGetEndpointDirection", "10.15", _iOUSBGetEndpointDirectionErr)
 	}
@@ -193,9 +268,12 @@ func tryIOUSBGetEndpointDirection(descriptor uintptr) (uint8, error) {
 
 // IOUSBGetEndpointDirection obtains the direction of an endpoint from an endpoint descriptor.
 //
+// It panics if IOUSBGetEndpointDirection is unavailable at run time;
+// use [TryIOUSBGetEndpointDirection] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/IOUSBHost/IOUSBGetEndpointDirection(_:)
 func IOUSBGetEndpointDirection(descriptor uintptr) uint8 {
-	result, callErr := tryIOUSBGetEndpointDirection(descriptor)
+	result, callErr := TryIOUSBGetEndpointDirection(descriptor)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -205,7 +283,9 @@ func IOUSBGetEndpointDirection(descriptor uintptr) uint8 {
 var _iOUSBGetEndpointIntervalEncodedMicroframes func(usbDeviceSpeed uint32, descriptor uintptr) uint32
 var _iOUSBGetEndpointIntervalEncodedMicroframesErr error
 
-func tryIOUSBGetEndpointIntervalEncodedMicroframes(usbDeviceSpeed uint32, descriptor uintptr) (uint32, error) {
+// TryIOUSBGetEndpointIntervalEncodedMicroframes is like [IOUSBGetEndpointIntervalEncodedMicroframes] but returns an error
+// instead of panicking if IOUSBGetEndpointIntervalEncodedMicroframes is unavailable at run time.
+func TryIOUSBGetEndpointIntervalEncodedMicroframes(usbDeviceSpeed uint32, descriptor uintptr) (uint32, error) {
 	if _iOUSBGetEndpointIntervalEncodedMicroframes == nil {
 		return 0, symbolCallError("IOUSBGetEndpointIntervalEncodedMicroframes", "10.15", _iOUSBGetEndpointIntervalEncodedMicroframesErr)
 	}
@@ -214,9 +294,12 @@ func tryIOUSBGetEndpointIntervalEncodedMicroframes(usbDeviceSpeed uint32, descri
 
 // IOUSBGetEndpointIntervalEncodedMicroframes obtains the interval of an endpoint descriptor.
 //
+// It panics if IOUSBGetEndpointIntervalEncodedMicroframes is unavailable at run time;
+// use [TryIOUSBGetEndpointIntervalEncodedMicroframes] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/IOUSBHost/IOUSBGetEndpointIntervalEncodedMicroframes(_:_:)
 func IOUSBGetEndpointIntervalEncodedMicroframes(usbDeviceSpeed uint32, descriptor uintptr) uint32 {
-	result, callErr := tryIOUSBGetEndpointIntervalEncodedMicroframes(usbDeviceSpeed, descriptor)
+	result, callErr := TryIOUSBGetEndpointIntervalEncodedMicroframes(usbDeviceSpeed, descriptor)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -226,7 +309,9 @@ func IOUSBGetEndpointIntervalEncodedMicroframes(usbDeviceSpeed uint32, descripto
 var _iOUSBGetEndpointIntervalFrames func(usbDeviceSpeed uint32, descriptor uintptr) uint32
 var _iOUSBGetEndpointIntervalFramesErr error
 
-func tryIOUSBGetEndpointIntervalFrames(usbDeviceSpeed uint32, descriptor uintptr) (uint32, error) {
+// TryIOUSBGetEndpointIntervalFrames is like [IOUSBGetEndpointIntervalFrames] but returns an error
+// instead of panicking if IOUSBGetEndpointIntervalFrames is unavailable at run time.
+func TryIOUSBGetEndpointIntervalFrames(usbDeviceSpeed uint32, descriptor uintptr) (uint32, error) {
 	if _iOUSBGetEndpointIntervalFrames == nil {
 		return 0, symbolCallError("IOUSBGetEndpointIntervalFrames", "10.15", _iOUSBGetEndpointIntervalFramesErr)
 	}
@@ -235,9 +320,12 @@ func tryIOUSBGetEndpointIntervalFrames(usbDeviceSpeed uint32, descriptor uintptr
 
 // IOUSBGetEndpointIntervalFrames obtains the interval of an endpoint descriptor.
 //
+// It panics if IOUSBGetEndpointIntervalFrames is unavailable at run time;
+// use [TryIOUSBGetEndpointIntervalFrames] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/IOUSBHost/IOUSBGetEndpointIntervalFrames(_:_:)
 func IOUSBGetEndpointIntervalFrames(usbDeviceSpeed uint32, descriptor uintptr) uint32 {
-	result, callErr := tryIOUSBGetEndpointIntervalFrames(usbDeviceSpeed, descriptor)
+	result, callErr := TryIOUSBGetEndpointIntervalFrames(usbDeviceSpeed, descriptor)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -247,7 +335,9 @@ func IOUSBGetEndpointIntervalFrames(usbDeviceSpeed uint32, descriptor uintptr) u
 var _iOUSBGetEndpointIntervalMicroframes func(usbDeviceSpeed uint32, descriptor uintptr) uint32
 var _iOUSBGetEndpointIntervalMicroframesErr error
 
-func tryIOUSBGetEndpointIntervalMicroframes(usbDeviceSpeed uint32, descriptor uintptr) (uint32, error) {
+// TryIOUSBGetEndpointIntervalMicroframes is like [IOUSBGetEndpointIntervalMicroframes] but returns an error
+// instead of panicking if IOUSBGetEndpointIntervalMicroframes is unavailable at run time.
+func TryIOUSBGetEndpointIntervalMicroframes(usbDeviceSpeed uint32, descriptor uintptr) (uint32, error) {
 	if _iOUSBGetEndpointIntervalMicroframes == nil {
 		return 0, symbolCallError("IOUSBGetEndpointIntervalMicroframes", "10.15", _iOUSBGetEndpointIntervalMicroframesErr)
 	}
@@ -256,9 +346,12 @@ func tryIOUSBGetEndpointIntervalMicroframes(usbDeviceSpeed uint32, descriptor ui
 
 // IOUSBGetEndpointIntervalMicroframes obtains the interval of an endpoint descriptor.
 //
+// It panics if IOUSBGetEndpointIntervalMicroframes is unavailable at run time;
+// use [TryIOUSBGetEndpointIntervalMicroframes] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/IOUSBHost/IOUSBGetEndpointIntervalMicroframes(_:_:)
 func IOUSBGetEndpointIntervalMicroframes(usbDeviceSpeed uint32, descriptor uintptr) uint32 {
-	result, callErr := tryIOUSBGetEndpointIntervalMicroframes(usbDeviceSpeed, descriptor)
+	result, callErr := TryIOUSBGetEndpointIntervalMicroframes(usbDeviceSpeed, descriptor)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -268,7 +361,9 @@ func IOUSBGetEndpointIntervalMicroframes(usbDeviceSpeed uint32, descriptor uintp
 var _iOUSBGetEndpointMaxPacketSize func(usbDeviceSpeed uint32, descriptor uintptr) uint16
 var _iOUSBGetEndpointMaxPacketSizeErr error
 
-func tryIOUSBGetEndpointMaxPacketSize(usbDeviceSpeed uint32, descriptor uintptr) (uint16, error) {
+// TryIOUSBGetEndpointMaxPacketSize is like [IOUSBGetEndpointMaxPacketSize] but returns an error
+// instead of panicking if IOUSBGetEndpointMaxPacketSize is unavailable at run time.
+func TryIOUSBGetEndpointMaxPacketSize(usbDeviceSpeed uint32, descriptor uintptr) (uint16, error) {
 	if _iOUSBGetEndpointMaxPacketSize == nil {
 		return 0, symbolCallError("IOUSBGetEndpointMaxPacketSize", "10.15", _iOUSBGetEndpointMaxPacketSizeErr)
 	}
@@ -277,9 +372,12 @@ func tryIOUSBGetEndpointMaxPacketSize(usbDeviceSpeed uint32, descriptor uintptr)
 
 // IOUSBGetEndpointMaxPacketSize obtains the maximum packet size from an endpoint descriptor.
 //
+// It panics if IOUSBGetEndpointMaxPacketSize is unavailable at run time;
+// use [TryIOUSBGetEndpointMaxPacketSize] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/IOUSBHost/IOUSBGetEndpointMaxPacketSize(_:_:)
 func IOUSBGetEndpointMaxPacketSize(usbDeviceSpeed uint32, descriptor uintptr) uint16 {
-	result, callErr := tryIOUSBGetEndpointMaxPacketSize(usbDeviceSpeed, descriptor)
+	result, callErr := TryIOUSBGetEndpointMaxPacketSize(usbDeviceSpeed, descriptor)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -289,7 +387,9 @@ func IOUSBGetEndpointMaxPacketSize(usbDeviceSpeed uint32, descriptor uintptr) ui
 var _iOUSBGetEndpointMaxStreams func(usbDeviceSpeed uint32, descriptor uintptr, companionDescriptor uintptr) uint32
 var _iOUSBGetEndpointMaxStreamsErr error
 
-func tryIOUSBGetEndpointMaxStreams(usbDeviceSpeed uint32, descriptor uintptr, companionDescriptor uintptr) (uint32, error) {
+// TryIOUSBGetEndpointMaxStreams is like [IOUSBGetEndpointMaxStreams] but returns an error
+// instead of panicking if IOUSBGetEndpointMaxStreams is unavailable at run time.
+func TryIOUSBGetEndpointMaxStreams(usbDeviceSpeed uint32, descriptor uintptr, companionDescriptor uintptr) (uint32, error) {
 	if _iOUSBGetEndpointMaxStreams == nil {
 		return 0, symbolCallError("IOUSBGetEndpointMaxStreams", "10.15", _iOUSBGetEndpointMaxStreamsErr)
 	}
@@ -298,9 +398,12 @@ func tryIOUSBGetEndpointMaxStreams(usbDeviceSpeed uint32, descriptor uintptr, co
 
 // IOUSBGetEndpointMaxStreams obtains the number of supported streams.
 //
+// It panics if IOUSBGetEndpointMaxStreams is unavailable at run time;
+// use [TryIOUSBGetEndpointMaxStreams] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/IOUSBHost/IOUSBGetEndpointMaxStreams(_:_:_:)
 func IOUSBGetEndpointMaxStreams(usbDeviceSpeed uint32, descriptor uintptr, companionDescriptor uintptr) uint32 {
-	result, callErr := tryIOUSBGetEndpointMaxStreams(usbDeviceSpeed, descriptor, companionDescriptor)
+	result, callErr := TryIOUSBGetEndpointMaxStreams(usbDeviceSpeed, descriptor, companionDescriptor)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -310,7 +413,9 @@ func IOUSBGetEndpointMaxStreams(usbDeviceSpeed uint32, descriptor uintptr, compa
 var _iOUSBGetEndpointMaxStreamsEncoded func(usbDeviceSpeed uint32, descriptor uintptr, companionDescriptor uintptr) uint32
 var _iOUSBGetEndpointMaxStreamsEncodedErr error
 
-func tryIOUSBGetEndpointMaxStreamsEncoded(usbDeviceSpeed uint32, descriptor uintptr, companionDescriptor uintptr) (uint32, error) {
+// TryIOUSBGetEndpointMaxStreamsEncoded is like [IOUSBGetEndpointMaxStreamsEncoded] but returns an error
+// instead of panicking if IOUSBGetEndpointMaxStreamsEncoded is unavailable at run time.
+func TryIOUSBGetEndpointMaxStreamsEncoded(usbDeviceSpeed uint32, descriptor uintptr, companionDescriptor uintptr) (uint32, error) {
 	if _iOUSBGetEndpointMaxStreamsEncoded == nil {
 		return 0, symbolCallError("IOUSBGetEndpointMaxStreamsEncoded", "10.15", _iOUSBGetEndpointMaxStreamsEncodedErr)
 	}
@@ -319,9 +424,12 @@ func tryIOUSBGetEndpointMaxStreamsEncoded(usbDeviceSpeed uint32, descriptor uint
 
 // IOUSBGetEndpointMaxStreamsEncoded obtains the number of streams that an endpoint supports.
 //
+// It panics if IOUSBGetEndpointMaxStreamsEncoded is unavailable at run time;
+// use [TryIOUSBGetEndpointMaxStreamsEncoded] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/IOUSBHost/IOUSBGetEndpointMaxStreamsEncoded(_:_:_:)
 func IOUSBGetEndpointMaxStreamsEncoded(usbDeviceSpeed uint32, descriptor uintptr, companionDescriptor uintptr) uint32 {
-	result, callErr := tryIOUSBGetEndpointMaxStreamsEncoded(usbDeviceSpeed, descriptor, companionDescriptor)
+	result, callErr := TryIOUSBGetEndpointMaxStreamsEncoded(usbDeviceSpeed, descriptor, companionDescriptor)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -331,7 +439,9 @@ func IOUSBGetEndpointMaxStreamsEncoded(usbDeviceSpeed uint32, descriptor uintptr
 var _iOUSBGetEndpointMult func(usbDeviceSpeed uint32, descriptor uintptr, companionDescriptor uintptr, sspCompanionDescriptor uintptr) uint8
 var _iOUSBGetEndpointMultErr error
 
-func tryIOUSBGetEndpointMult(usbDeviceSpeed uint32, descriptor uintptr, companionDescriptor uintptr, sspCompanionDescriptor uintptr) (uint8, error) {
+// TryIOUSBGetEndpointMult is like [IOUSBGetEndpointMult] but returns an error
+// instead of panicking if IOUSBGetEndpointMult is unavailable at run time.
+func TryIOUSBGetEndpointMult(usbDeviceSpeed uint32, descriptor uintptr, companionDescriptor uintptr, sspCompanionDescriptor uintptr) (uint8, error) {
 	if _iOUSBGetEndpointMult == nil {
 		return 0, symbolCallError("IOUSBGetEndpointMult", "10.15", _iOUSBGetEndpointMultErr)
 	}
@@ -340,9 +450,12 @@ func tryIOUSBGetEndpointMult(usbDeviceSpeed uint32, descriptor uintptr, companio
 
 // IOUSBGetEndpointMult.
 //
+// It panics if IOUSBGetEndpointMult is unavailable at run time;
+// use [TryIOUSBGetEndpointMult] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/IOUSBHost/IOUSBGetEndpointMult(_:_:_:_:)
 func IOUSBGetEndpointMult(usbDeviceSpeed uint32, descriptor uintptr, companionDescriptor uintptr, sspCompanionDescriptor uintptr) uint8 {
-	result, callErr := tryIOUSBGetEndpointMult(usbDeviceSpeed, descriptor, companionDescriptor, sspCompanionDescriptor)
+	result, callErr := TryIOUSBGetEndpointMult(usbDeviceSpeed, descriptor, companionDescriptor, sspCompanionDescriptor)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -352,7 +465,9 @@ func IOUSBGetEndpointMult(usbDeviceSpeed uint32, descriptor uintptr, companionDe
 var _iOUSBGetEndpointNumber func(descriptor uintptr) uint8
 var _iOUSBGetEndpointNumberErr error
 
-func tryIOUSBGetEndpointNumber(descriptor uintptr) (uint8, error) {
+// TryIOUSBGetEndpointNumber is like [IOUSBGetEndpointNumber] but returns an error
+// instead of panicking if IOUSBGetEndpointNumber is unavailable at run time.
+func TryIOUSBGetEndpointNumber(descriptor uintptr) (uint8, error) {
 	if _iOUSBGetEndpointNumber == nil {
 		return 0, symbolCallError("IOUSBGetEndpointNumber", "10.15", _iOUSBGetEndpointNumberErr)
 	}
@@ -361,9 +476,12 @@ func tryIOUSBGetEndpointNumber(descriptor uintptr) (uint8, error) {
 
 // IOUSBGetEndpointNumber obtains the number of an endpoint from an endpoint descriptor.
 //
+// It panics if IOUSBGetEndpointNumber is unavailable at run time;
+// use [TryIOUSBGetEndpointNumber] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/IOUSBHost/IOUSBGetEndpointNumber(_:)
 func IOUSBGetEndpointNumber(descriptor uintptr) uint8 {
-	result, callErr := tryIOUSBGetEndpointNumber(descriptor)
+	result, callErr := TryIOUSBGetEndpointNumber(descriptor)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -373,7 +491,9 @@ func IOUSBGetEndpointNumber(descriptor uintptr) uint8 {
 var _iOUSBGetEndpointSynchronizationType func(descriptor uintptr) uint8
 var _iOUSBGetEndpointSynchronizationTypeErr error
 
-func tryIOUSBGetEndpointSynchronizationType(descriptor uintptr) (uint8, error) {
+// TryIOUSBGetEndpointSynchronizationType is like [IOUSBGetEndpointSynchronizationType] but returns an error
+// instead of panicking if IOUSBGetEndpointSynchronizationType is unavailable at run time.
+func TryIOUSBGetEndpointSynchronizationType(descriptor uintptr) (uint8, error) {
 	if _iOUSBGetEndpointSynchronizationType == nil {
 		return 0, symbolCallError("IOUSBGetEndpointSynchronizationType", "10.15", _iOUSBGetEndpointSynchronizationTypeErr)
 	}
@@ -382,9 +502,12 @@ func tryIOUSBGetEndpointSynchronizationType(descriptor uintptr) (uint8, error) {
 
 // IOUSBGetEndpointSynchronizationType.
 //
+// It panics if IOUSBGetEndpointSynchronizationType is unavailable at run time;
+// use [TryIOUSBGetEndpointSynchronizationType] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/IOUSBHost/IOUSBGetEndpointSynchronizationType(_:)
 func IOUSBGetEndpointSynchronizationType(descriptor uintptr) uint8 {
-	result, callErr := tryIOUSBGetEndpointSynchronizationType(descriptor)
+	result, callErr := TryIOUSBGetEndpointSynchronizationType(descriptor)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -394,7 +517,9 @@ func IOUSBGetEndpointSynchronizationType(descriptor uintptr) uint8 {
 var _iOUSBGetEndpointType func(descriptor uintptr) uint8
 var _iOUSBGetEndpointTypeErr error
 
-func tryIOUSBGetEndpointType(descriptor uintptr) (uint8, error) {
+// TryIOUSBGetEndpointType is like [IOUSBGetEndpointType] but returns an error
+// instead of panicking if IOUSBGetEndpointType is unavailable at run time.
+func TryIOUSBGetEndpointType(descriptor uintptr) (uint8, error) {
 	if _iOUSBGetEndpointType == nil {
 		return 0, symbolCallError("IOUSBGetEndpointType", "10.15", _iOUSBGetEndpointTypeErr)
 	}
@@ -403,9 +528,12 @@ func tryIOUSBGetEndpointType(descriptor uintptr) (uint8, error) {
 
 // IOUSBGetEndpointType obtains the type of an endpoint from an endpoint descriptor.
 //
+// It panics if IOUSBGetEndpointType is unavailable at run time;
+// use [TryIOUSBGetEndpointType] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/IOUSBHost/IOUSBGetEndpointType(_:)
 func IOUSBGetEndpointType(descriptor uintptr) uint8 {
-	result, callErr := tryIOUSBGetEndpointType(descriptor)
+	result, callErr := TryIOUSBGetEndpointType(descriptor)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -415,7 +543,9 @@ func IOUSBGetEndpointType(descriptor uintptr) uint8 {
 var _iOUSBGetEndpointUsageType func(descriptor uintptr) uint8
 var _iOUSBGetEndpointUsageTypeErr error
 
-func tryIOUSBGetEndpointUsageType(descriptor uintptr) (uint8, error) {
+// TryIOUSBGetEndpointUsageType is like [IOUSBGetEndpointUsageType] but returns an error
+// instead of panicking if IOUSBGetEndpointUsageType is unavailable at run time.
+func TryIOUSBGetEndpointUsageType(descriptor uintptr) (uint8, error) {
 	if _iOUSBGetEndpointUsageType == nil {
 		return 0, symbolCallError("IOUSBGetEndpointUsageType", "10.15", _iOUSBGetEndpointUsageTypeErr)
 	}
@@ -424,9 +554,12 @@ func tryIOUSBGetEndpointUsageType(descriptor uintptr) (uint8, error) {
 
 // IOUSBGetEndpointUsageType.
 //
+// It panics if IOUSBGetEndpointUsageType is unavailable at run time;
+// use [TryIOUSBGetEndpointUsageType] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/IOUSBHost/IOUSBGetEndpointUsageType(_:)
 func IOUSBGetEndpointUsageType(descriptor uintptr) uint8 {
-	result, callErr := tryIOUSBGetEndpointUsageType(descriptor)
+	result, callErr := TryIOUSBGetEndpointUsageType(descriptor)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -436,7 +569,9 @@ func IOUSBGetEndpointUsageType(descriptor uintptr) uint8 {
 var _iOUSBGetNextAssociatedDescriptor func(configurationDescriptor uintptr, parentDescriptor uintptr, currentDescriptor uintptr) uintptr
 var _iOUSBGetNextAssociatedDescriptorErr error
 
-func tryIOUSBGetNextAssociatedDescriptor(configurationDescriptor uintptr, parentDescriptor uintptr, currentDescriptor uintptr) (uintptr, error) {
+// TryIOUSBGetNextAssociatedDescriptor is like [IOUSBGetNextAssociatedDescriptor] but returns an error
+// instead of panicking if IOUSBGetNextAssociatedDescriptor is unavailable at run time.
+func TryIOUSBGetNextAssociatedDescriptor(configurationDescriptor uintptr, parentDescriptor uintptr, currentDescriptor uintptr) (uintptr, error) {
 	if _iOUSBGetNextAssociatedDescriptor == nil {
 		return 0, symbolCallError("IOUSBGetNextAssociatedDescriptor", "10.15", _iOUSBGetNextAssociatedDescriptorErr)
 	}
@@ -445,9 +580,12 @@ func tryIOUSBGetNextAssociatedDescriptor(configurationDescriptor uintptr, parent
 
 // IOUSBGetNextAssociatedDescriptor obtains the next associated descriptor in a configuration descriptor.
 //
+// It panics if IOUSBGetNextAssociatedDescriptor is unavailable at run time;
+// use [TryIOUSBGetNextAssociatedDescriptor] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/IOUSBHost/IOUSBGetNextAssociatedDescriptor(_:_:_:)
 func IOUSBGetNextAssociatedDescriptor(configurationDescriptor uintptr, parentDescriptor uintptr, currentDescriptor uintptr) uintptr {
-	result, callErr := tryIOUSBGetNextAssociatedDescriptor(configurationDescriptor, parentDescriptor, currentDescriptor)
+	result, callErr := TryIOUSBGetNextAssociatedDescriptor(configurationDescriptor, parentDescriptor, currentDescriptor)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -457,7 +595,9 @@ func IOUSBGetNextAssociatedDescriptor(configurationDescriptor uintptr, parentDes
 var _iOUSBGetNextAssociatedDescriptorWithType func(configurationDescriptor uintptr, parentDescriptor uintptr, currentDescriptor uintptr, type_ uint8) uintptr
 var _iOUSBGetNextAssociatedDescriptorWithTypeErr error
 
-func tryIOUSBGetNextAssociatedDescriptorWithType(configurationDescriptor uintptr, parentDescriptor uintptr, currentDescriptor uintptr, type_ uint8) (uintptr, error) {
+// TryIOUSBGetNextAssociatedDescriptorWithType is like [IOUSBGetNextAssociatedDescriptorWithType] but returns an error
+// instead of panicking if IOUSBGetNextAssociatedDescriptorWithType is unavailable at run time.
+func TryIOUSBGetNextAssociatedDescriptorWithType(configurationDescriptor uintptr, parentDescriptor uintptr, currentDescriptor uintptr, type_ uint8) (uintptr, error) {
 	if _iOUSBGetNextAssociatedDescriptorWithType == nil {
 		return 0, symbolCallError("IOUSBGetNextAssociatedDescriptorWithType", "10.15", _iOUSBGetNextAssociatedDescriptorWithTypeErr)
 	}
@@ -466,9 +606,12 @@ func tryIOUSBGetNextAssociatedDescriptorWithType(configurationDescriptor uintptr
 
 // IOUSBGetNextAssociatedDescriptorWithType obtains the next associated descriptor in a configuration descriptor and matches the type.
 //
+// It panics if IOUSBGetNextAssociatedDescriptorWithType is unavailable at run time;
+// use [TryIOUSBGetNextAssociatedDescriptorWithType] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/IOUSBHost/IOUSBGetNextAssociatedDescriptorWithType(_:_:_:_:)
 func IOUSBGetNextAssociatedDescriptorWithType(configurationDescriptor uintptr, parentDescriptor uintptr, currentDescriptor uintptr, type_ uint8) uintptr {
-	result, callErr := tryIOUSBGetNextAssociatedDescriptorWithType(configurationDescriptor, parentDescriptor, currentDescriptor, type_)
+	result, callErr := TryIOUSBGetNextAssociatedDescriptorWithType(configurationDescriptor, parentDescriptor, currentDescriptor, type_)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -478,7 +621,9 @@ func IOUSBGetNextAssociatedDescriptorWithType(configurationDescriptor uintptr, p
 var _iOUSBGetNextCapabilityDescriptor func(bosDescriptor uintptr, currentDescriptor uintptr) uintptr
 var _iOUSBGetNextCapabilityDescriptorErr error
 
-func tryIOUSBGetNextCapabilityDescriptor(bosDescriptor uintptr, currentDescriptor uintptr) (uintptr, error) {
+// TryIOUSBGetNextCapabilityDescriptor is like [IOUSBGetNextCapabilityDescriptor] but returns an error
+// instead of panicking if IOUSBGetNextCapabilityDescriptor is unavailable at run time.
+func TryIOUSBGetNextCapabilityDescriptor(bosDescriptor uintptr, currentDescriptor uintptr) (uintptr, error) {
 	if _iOUSBGetNextCapabilityDescriptor == nil {
 		return 0, symbolCallError("IOUSBGetNextCapabilityDescriptor", "10.15", _iOUSBGetNextCapabilityDescriptorErr)
 	}
@@ -487,9 +632,12 @@ func tryIOUSBGetNextCapabilityDescriptor(bosDescriptor uintptr, currentDescripto
 
 // IOUSBGetNextCapabilityDescriptor obtains the next device capability descriptor in a BOS descriptor.
 //
+// It panics if IOUSBGetNextCapabilityDescriptor is unavailable at run time;
+// use [TryIOUSBGetNextCapabilityDescriptor] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/IOUSBHost/IOUSBGetNextCapabilityDescriptor(_:_:)
 func IOUSBGetNextCapabilityDescriptor(bosDescriptor uintptr, currentDescriptor uintptr) uintptr {
-	result, callErr := tryIOUSBGetNextCapabilityDescriptor(bosDescriptor, currentDescriptor)
+	result, callErr := TryIOUSBGetNextCapabilityDescriptor(bosDescriptor, currentDescriptor)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -499,7 +647,9 @@ func IOUSBGetNextCapabilityDescriptor(bosDescriptor uintptr, currentDescriptor u
 var _iOUSBGetNextCapabilityDescriptorWithType func(bosDescriptor uintptr, currentDescriptor uintptr, type_ uint8) uintptr
 var _iOUSBGetNextCapabilityDescriptorWithTypeErr error
 
-func tryIOUSBGetNextCapabilityDescriptorWithType(bosDescriptor uintptr, currentDescriptor uintptr, type_ uint8) (uintptr, error) {
+// TryIOUSBGetNextCapabilityDescriptorWithType is like [IOUSBGetNextCapabilityDescriptorWithType] but returns an error
+// instead of panicking if IOUSBGetNextCapabilityDescriptorWithType is unavailable at run time.
+func TryIOUSBGetNextCapabilityDescriptorWithType(bosDescriptor uintptr, currentDescriptor uintptr, type_ uint8) (uintptr, error) {
 	if _iOUSBGetNextCapabilityDescriptorWithType == nil {
 		return 0, symbolCallError("IOUSBGetNextCapabilityDescriptorWithType", "10.15", _iOUSBGetNextCapabilityDescriptorWithTypeErr)
 	}
@@ -508,9 +658,12 @@ func tryIOUSBGetNextCapabilityDescriptorWithType(bosDescriptor uintptr, currentD
 
 // IOUSBGetNextCapabilityDescriptorWithType obtains the next descriptor matching a specific type within a BOS descriptor.
 //
+// It panics if IOUSBGetNextCapabilityDescriptorWithType is unavailable at run time;
+// use [TryIOUSBGetNextCapabilityDescriptorWithType] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/IOUSBHost/IOUSBGetNextCapabilityDescriptorWithType(_:_:_:)
 func IOUSBGetNextCapabilityDescriptorWithType(bosDescriptor uintptr, currentDescriptor uintptr, type_ uint8) uintptr {
-	result, callErr := tryIOUSBGetNextCapabilityDescriptorWithType(bosDescriptor, currentDescriptor, type_)
+	result, callErr := TryIOUSBGetNextCapabilityDescriptorWithType(bosDescriptor, currentDescriptor, type_)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -520,7 +673,9 @@ func IOUSBGetNextCapabilityDescriptorWithType(bosDescriptor uintptr, currentDesc
 var _iOUSBGetNextDescriptor func(configurationDescriptor uintptr, currentDescriptor uintptr) uintptr
 var _iOUSBGetNextDescriptorErr error
 
-func tryIOUSBGetNextDescriptor(configurationDescriptor uintptr, currentDescriptor uintptr) (uintptr, error) {
+// TryIOUSBGetNextDescriptor is like [IOUSBGetNextDescriptor] but returns an error
+// instead of panicking if IOUSBGetNextDescriptor is unavailable at run time.
+func TryIOUSBGetNextDescriptor(configurationDescriptor uintptr, currentDescriptor uintptr) (uintptr, error) {
 	if _iOUSBGetNextDescriptor == nil {
 		return 0, symbolCallError("IOUSBGetNextDescriptor", "10.15", _iOUSBGetNextDescriptorErr)
 	}
@@ -529,9 +684,12 @@ func tryIOUSBGetNextDescriptor(configurationDescriptor uintptr, currentDescripto
 
 // IOUSBGetNextDescriptor obtains the next descriptor in a configuration descriptor.
 //
+// It panics if IOUSBGetNextDescriptor is unavailable at run time;
+// use [TryIOUSBGetNextDescriptor] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/IOUSBHost/IOUSBGetNextDescriptor(_:_:)
 func IOUSBGetNextDescriptor(configurationDescriptor uintptr, currentDescriptor uintptr) uintptr {
-	result, callErr := tryIOUSBGetNextDescriptor(configurationDescriptor, currentDescriptor)
+	result, callErr := TryIOUSBGetNextDescriptor(configurationDescriptor, currentDescriptor)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -541,7 +699,9 @@ func IOUSBGetNextDescriptor(configurationDescriptor uintptr, currentDescriptor u
 var _iOUSBGetNextDescriptorWithType func(configurationDescriptor uintptr, currentDescriptor uintptr, type_ uint8) uintptr
 var _iOUSBGetNextDescriptorWithTypeErr error
 
-func tryIOUSBGetNextDescriptorWithType(configurationDescriptor uintptr, currentDescriptor uintptr, type_ uint8) (uintptr, error) {
+// TryIOUSBGetNextDescriptorWithType is like [IOUSBGetNextDescriptorWithType] but returns an error
+// instead of panicking if IOUSBGetNextDescriptorWithType is unavailable at run time.
+func TryIOUSBGetNextDescriptorWithType(configurationDescriptor uintptr, currentDescriptor uintptr, type_ uint8) (uintptr, error) {
 	if _iOUSBGetNextDescriptorWithType == nil {
 		return 0, symbolCallError("IOUSBGetNextDescriptorWithType", "10.15", _iOUSBGetNextDescriptorWithTypeErr)
 	}
@@ -550,9 +710,12 @@ func tryIOUSBGetNextDescriptorWithType(configurationDescriptor uintptr, currentD
 
 // IOUSBGetNextDescriptorWithType obtains the next descriptor in a configuration descriptor that matches the type.
 //
+// It panics if IOUSBGetNextDescriptorWithType is unavailable at run time;
+// use [TryIOUSBGetNextDescriptorWithType] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/IOUSBHost/IOUSBGetNextDescriptorWithType(_:_:_:)
 func IOUSBGetNextDescriptorWithType(configurationDescriptor uintptr, currentDescriptor uintptr, type_ uint8) uintptr {
-	result, callErr := tryIOUSBGetNextDescriptorWithType(configurationDescriptor, currentDescriptor, type_)
+	result, callErr := TryIOUSBGetNextDescriptorWithType(configurationDescriptor, currentDescriptor, type_)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -562,7 +725,9 @@ func IOUSBGetNextDescriptorWithType(configurationDescriptor uintptr, currentDesc
 var _iOUSBGetNextEndpointDescriptor func(configurationDescriptor uintptr, interfaceDescriptor uintptr, currentDescriptor uintptr) uintptr
 var _iOUSBGetNextEndpointDescriptorErr error
 
-func tryIOUSBGetNextEndpointDescriptor(configurationDescriptor uintptr, interfaceDescriptor uintptr, currentDescriptor uintptr) (uintptr, error) {
+// TryIOUSBGetNextEndpointDescriptor is like [IOUSBGetNextEndpointDescriptor] but returns an error
+// instead of panicking if IOUSBGetNextEndpointDescriptor is unavailable at run time.
+func TryIOUSBGetNextEndpointDescriptor(configurationDescriptor uintptr, interfaceDescriptor uintptr, currentDescriptor uintptr) (uintptr, error) {
 	if _iOUSBGetNextEndpointDescriptor == nil {
 		return 0, symbolCallError("IOUSBGetNextEndpointDescriptor", "10.15", _iOUSBGetNextEndpointDescriptorErr)
 	}
@@ -571,9 +736,12 @@ func tryIOUSBGetNextEndpointDescriptor(configurationDescriptor uintptr, interfac
 
 // IOUSBGetNextEndpointDescriptor obtains the next endpoint descriptor for an interface descriptor.
 //
+// It panics if IOUSBGetNextEndpointDescriptor is unavailable at run time;
+// use [TryIOUSBGetNextEndpointDescriptor] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/IOUSBHost/IOUSBGetNextEndpointDescriptor(_:_:_:)
 func IOUSBGetNextEndpointDescriptor(configurationDescriptor uintptr, interfaceDescriptor uintptr, currentDescriptor uintptr) uintptr {
-	result, callErr := tryIOUSBGetNextEndpointDescriptor(configurationDescriptor, interfaceDescriptor, currentDescriptor)
+	result, callErr := TryIOUSBGetNextEndpointDescriptor(configurationDescriptor, interfaceDescriptor, currentDescriptor)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -583,7 +751,9 @@ func IOUSBGetNextEndpointDescriptor(configurationDescriptor uintptr, interfaceDe
 var _iOUSBGetNextInterfaceAssociationDescriptor func(configurationDescriptor uintptr, currentDescriptor uintptr) uintptr
 var _iOUSBGetNextInterfaceAssociationDescriptorErr error
 
-func tryIOUSBGetNextInterfaceAssociationDescriptor(configurationDescriptor uintptr, currentDescriptor uintptr) (uintptr, error) {
+// TryIOUSBGetNextInterfaceAssociationDescriptor is like [IOUSBGetNextInterfaceAssociationDescriptor] but returns an error
+// instead of panicking if IOUSBGetNextInterfaceAssociationDescriptor is unavailable at run time.
+func TryIOUSBGetNextInterfaceAssociationDescriptor(configurationDescriptor uintptr, currentDescriptor uintptr) (uintptr, error) {
 	if _iOUSBGetNextInterfaceAssociationDescriptor == nil {
 		return 0, symbolCallError("IOUSBGetNextInterfaceAssociationDescriptor", "10.15", _iOUSBGetNextInterfaceAssociationDescriptorErr)
 	}
@@ -592,9 +762,12 @@ func tryIOUSBGetNextInterfaceAssociationDescriptor(configurationDescriptor uintp
 
 // IOUSBGetNextInterfaceAssociationDescriptor obtains the next interface association descriptor in a configuration descriptor.
 //
+// It panics if IOUSBGetNextInterfaceAssociationDescriptor is unavailable at run time;
+// use [TryIOUSBGetNextInterfaceAssociationDescriptor] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/IOUSBHost/IOUSBGetNextInterfaceAssociationDescriptor(_:_:)
 func IOUSBGetNextInterfaceAssociationDescriptor(configurationDescriptor uintptr, currentDescriptor uintptr) uintptr {
-	result, callErr := tryIOUSBGetNextInterfaceAssociationDescriptor(configurationDescriptor, currentDescriptor)
+	result, callErr := TryIOUSBGetNextInterfaceAssociationDescriptor(configurationDescriptor, currentDescriptor)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -604,7 +777,9 @@ func IOUSBGetNextInterfaceAssociationDescriptor(configurationDescriptor uintptr,
 var _iOUSBGetNextInterfaceDescriptor func(configurationDescriptor uintptr, currentDescriptor uintptr) uintptr
 var _iOUSBGetNextInterfaceDescriptorErr error
 
-func tryIOUSBGetNextInterfaceDescriptor(configurationDescriptor uintptr, currentDescriptor uintptr) (uintptr, error) {
+// TryIOUSBGetNextInterfaceDescriptor is like [IOUSBGetNextInterfaceDescriptor] but returns an error
+// instead of panicking if IOUSBGetNextInterfaceDescriptor is unavailable at run time.
+func TryIOUSBGetNextInterfaceDescriptor(configurationDescriptor uintptr, currentDescriptor uintptr) (uintptr, error) {
 	if _iOUSBGetNextInterfaceDescriptor == nil {
 		return 0, symbolCallError("IOUSBGetNextInterfaceDescriptor", "10.15", _iOUSBGetNextInterfaceDescriptorErr)
 	}
@@ -613,9 +788,12 @@ func tryIOUSBGetNextInterfaceDescriptor(configurationDescriptor uintptr, current
 
 // IOUSBGetNextInterfaceDescriptor obtains the next interface descriptor in a configuration descriptor.
 //
+// It panics if IOUSBGetNextInterfaceDescriptor is unavailable at run time;
+// use [TryIOUSBGetNextInterfaceDescriptor] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/IOUSBHost/IOUSBGetNextInterfaceDescriptor(_:_:)
 func IOUSBGetNextInterfaceDescriptor(configurationDescriptor uintptr, currentDescriptor uintptr) uintptr {
-	result, callErr := tryIOUSBGetNextInterfaceDescriptor(configurationDescriptor, currentDescriptor)
+	result, callErr := TryIOUSBGetNextInterfaceDescriptor(configurationDescriptor, currentDescriptor)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -625,7 +803,9 @@ func IOUSBGetNextInterfaceDescriptor(configurationDescriptor uintptr, currentDes
 var _iOUSBGetPlatformCapabilityDescriptor func(bosDescriptor uintptr) uintptr
 var _iOUSBGetPlatformCapabilityDescriptorErr error
 
-func tryIOUSBGetPlatformCapabilityDescriptor(bosDescriptor uintptr) (uintptr, error) {
+// TryIOUSBGetPlatformCapabilityDescriptor is like [IOUSBGetPlatformCapabilityDescriptor] but returns an error
+// instead of panicking if IOUSBGetPlatformCapabilityDescriptor is unavailable at run time.
+func TryIOUSBGetPlatformCapabilityDescriptor(bosDescriptor uintptr) (uintptr, error) {
 	if _iOUSBGetPlatformCapabilityDescriptor == nil {
 		return 0, symbolCallError("IOUSBGetPlatformCapabilityDescriptor", "10.15", _iOUSBGetPlatformCapabilityDescriptorErr)
 	}
@@ -634,9 +814,12 @@ func tryIOUSBGetPlatformCapabilityDescriptor(bosDescriptor uintptr) (uintptr, er
 
 // IOUSBGetPlatformCapabilityDescriptor.
 //
+// It panics if IOUSBGetPlatformCapabilityDescriptor is unavailable at run time;
+// use [TryIOUSBGetPlatformCapabilityDescriptor] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/IOUSBHost/IOUSBGetPlatformCapabilityDescriptor(_:)
 func IOUSBGetPlatformCapabilityDescriptor(bosDescriptor uintptr) uintptr {
-	result, callErr := tryIOUSBGetPlatformCapabilityDescriptor(bosDescriptor)
+	result, callErr := TryIOUSBGetPlatformCapabilityDescriptor(bosDescriptor)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -646,7 +829,9 @@ func IOUSBGetPlatformCapabilityDescriptor(bosDescriptor uintptr) uintptr {
 var _iOUSBGetPlatformCapabilityDescriptorWithUUID func(bosDescriptor uintptr, uuid *[16]byte) uintptr
 var _iOUSBGetPlatformCapabilityDescriptorWithUUIDErr error
 
-func tryIOUSBGetPlatformCapabilityDescriptorWithUUID(bosDescriptor uintptr, uuid [16]byte) (uintptr, error) {
+// TryIOUSBGetPlatformCapabilityDescriptorWithUUID is like [IOUSBGetPlatformCapabilityDescriptorWithUUID] but returns an error
+// instead of panicking if IOUSBGetPlatformCapabilityDescriptorWithUUID is unavailable at run time.
+func TryIOUSBGetPlatformCapabilityDescriptorWithUUID(bosDescriptor uintptr, uuid [16]byte) (uintptr, error) {
 	if _iOUSBGetPlatformCapabilityDescriptorWithUUID == nil {
 		return 0, symbolCallError("IOUSBGetPlatformCapabilityDescriptorWithUUID", "10.15", _iOUSBGetPlatformCapabilityDescriptorWithUUIDErr)
 	}
@@ -655,9 +840,12 @@ func tryIOUSBGetPlatformCapabilityDescriptorWithUUID(bosDescriptor uintptr, uuid
 
 // IOUSBGetPlatformCapabilityDescriptorWithUUID.
 //
+// It panics if IOUSBGetPlatformCapabilityDescriptorWithUUID is unavailable at run time;
+// use [TryIOUSBGetPlatformCapabilityDescriptorWithUUID] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/IOUSBHost/IOUSBGetPlatformCapabilityDescriptorWithUUID(_:_:)
 func IOUSBGetPlatformCapabilityDescriptorWithUUID(bosDescriptor uintptr, uuid [16]byte) uintptr {
-	result, callErr := tryIOUSBGetPlatformCapabilityDescriptorWithUUID(bosDescriptor, uuid)
+	result, callErr := TryIOUSBGetPlatformCapabilityDescriptorWithUUID(bosDescriptor, uuid)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -667,7 +855,9 @@ func IOUSBGetPlatformCapabilityDescriptorWithUUID(bosDescriptor uintptr, uuid [1
 var _iOUSBGetSuperSpeedDeviceCapabilityDescriptor func(bosDescriptor uintptr) uintptr
 var _iOUSBGetSuperSpeedDeviceCapabilityDescriptorErr error
 
-func tryIOUSBGetSuperSpeedDeviceCapabilityDescriptor(bosDescriptor uintptr) (uintptr, error) {
+// TryIOUSBGetSuperSpeedDeviceCapabilityDescriptor is like [IOUSBGetSuperSpeedDeviceCapabilityDescriptor] but returns an error
+// instead of panicking if IOUSBGetSuperSpeedDeviceCapabilityDescriptor is unavailable at run time.
+func TryIOUSBGetSuperSpeedDeviceCapabilityDescriptor(bosDescriptor uintptr) (uintptr, error) {
 	if _iOUSBGetSuperSpeedDeviceCapabilityDescriptor == nil {
 		return 0, symbolCallError("IOUSBGetSuperSpeedDeviceCapabilityDescriptor", "10.15", _iOUSBGetSuperSpeedDeviceCapabilityDescriptorErr)
 	}
@@ -676,9 +866,12 @@ func tryIOUSBGetSuperSpeedDeviceCapabilityDescriptor(bosDescriptor uintptr) (uin
 
 // IOUSBGetSuperSpeedDeviceCapabilityDescriptor obtains the first SuperSpeed capability descriptor in a BOS descriptor.
 //
+// It panics if IOUSBGetSuperSpeedDeviceCapabilityDescriptor is unavailable at run time;
+// use [TryIOUSBGetSuperSpeedDeviceCapabilityDescriptor] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/IOUSBHost/IOUSBGetSuperSpeedDeviceCapabilityDescriptor(_:)
 func IOUSBGetSuperSpeedDeviceCapabilityDescriptor(bosDescriptor uintptr) uintptr {
-	result, callErr := tryIOUSBGetSuperSpeedDeviceCapabilityDescriptor(bosDescriptor)
+	result, callErr := TryIOUSBGetSuperSpeedDeviceCapabilityDescriptor(bosDescriptor)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -688,7 +881,9 @@ func IOUSBGetSuperSpeedDeviceCapabilityDescriptor(bosDescriptor uintptr) uintptr
 var _iOUSBGetSuperSpeedPlusDeviceCapabilityDescriptor func(bosDescriptor uintptr) uintptr
 var _iOUSBGetSuperSpeedPlusDeviceCapabilityDescriptorErr error
 
-func tryIOUSBGetSuperSpeedPlusDeviceCapabilityDescriptor(bosDescriptor uintptr) (uintptr, error) {
+// TryIOUSBGetSuperSpeedPlusDeviceCapabilityDescriptor is like [IOUSBGetSuperSpeedPlusDeviceCapabilityDescriptor] but returns an error
+// instead of panicking if IOUSBGetSuperSpeedPlusDeviceCapabilityDescriptor is unavailable at run time.
+func TryIOUSBGetSuperSpeedPlusDeviceCapabilityDescriptor(bosDescriptor uintptr) (uintptr, error) {
 	if _iOUSBGetSuperSpeedPlusDeviceCapabilityDescriptor == nil {
 		return 0, symbolCallError("IOUSBGetSuperSpeedPlusDeviceCapabilityDescriptor", "10.15", _iOUSBGetSuperSpeedPlusDeviceCapabilityDescriptorErr)
 	}
@@ -697,9 +892,12 @@ func tryIOUSBGetSuperSpeedPlusDeviceCapabilityDescriptor(bosDescriptor uintptr) 
 
 // IOUSBGetSuperSpeedPlusDeviceCapabilityDescriptor.
 //
+// It panics if IOUSBGetSuperSpeedPlusDeviceCapabilityDescriptor is unavailable at run time;
+// use [TryIOUSBGetSuperSpeedPlusDeviceCapabilityDescriptor] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/IOUSBHost/IOUSBGetSuperSpeedPlusDeviceCapabilityDescriptor(_:)
 func IOUSBGetSuperSpeedPlusDeviceCapabilityDescriptor(bosDescriptor uintptr) uintptr {
-	result, callErr := tryIOUSBGetSuperSpeedPlusDeviceCapabilityDescriptor(bosDescriptor)
+	result, callErr := TryIOUSBGetSuperSpeedPlusDeviceCapabilityDescriptor(bosDescriptor)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -709,7 +907,9 @@ func IOUSBGetSuperSpeedPlusDeviceCapabilityDescriptor(bosDescriptor uintptr) uin
 var _iOUSBGetUSB20ExtensionDeviceCapabilityDescriptor func(bosDescriptor uintptr) uintptr
 var _iOUSBGetUSB20ExtensionDeviceCapabilityDescriptorErr error
 
-func tryIOUSBGetUSB20ExtensionDeviceCapabilityDescriptor(bosDescriptor uintptr) (uintptr, error) {
+// TryIOUSBGetUSB20ExtensionDeviceCapabilityDescriptor is like [IOUSBGetUSB20ExtensionDeviceCapabilityDescriptor] but returns an error
+// instead of panicking if IOUSBGetUSB20ExtensionDeviceCapabilityDescriptor is unavailable at run time.
+func TryIOUSBGetUSB20ExtensionDeviceCapabilityDescriptor(bosDescriptor uintptr) (uintptr, error) {
 	if _iOUSBGetUSB20ExtensionDeviceCapabilityDescriptor == nil {
 		return 0, symbolCallError("IOUSBGetUSB20ExtensionDeviceCapabilityDescriptor", "10.15", _iOUSBGetUSB20ExtensionDeviceCapabilityDescriptorErr)
 	}
@@ -718,9 +918,12 @@ func tryIOUSBGetUSB20ExtensionDeviceCapabilityDescriptor(bosDescriptor uintptr) 
 
 // IOUSBGetUSB20ExtensionDeviceCapabilityDescriptor obtains the first USB 2.0 extension capability descriptor in a BOS descriptor.
 //
+// It panics if IOUSBGetUSB20ExtensionDeviceCapabilityDescriptor is unavailable at run time;
+// use [TryIOUSBGetUSB20ExtensionDeviceCapabilityDescriptor] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/IOUSBHost/IOUSBGetUSB20ExtensionDeviceCapabilityDescriptor(_:)
 func IOUSBGetUSB20ExtensionDeviceCapabilityDescriptor(bosDescriptor uintptr) uintptr {
-	result, callErr := tryIOUSBGetUSB20ExtensionDeviceCapabilityDescriptor(bosDescriptor)
+	result, callErr := TryIOUSBGetUSB20ExtensionDeviceCapabilityDescriptor(bosDescriptor)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -730,7 +933,9 @@ func IOUSBGetUSB20ExtensionDeviceCapabilityDescriptor(bosDescriptor uintptr) uin
 var _iOUSBHostCIControllerStateToString func(controllerState IOUSBHostCIControllerState) *byte
 var _iOUSBHostCIControllerStateToStringErr error
 
-func tryIOUSBHostCIControllerStateToString(controllerState IOUSBHostCIControllerState) (*byte, error) {
+// TryIOUSBHostCIControllerStateToString is like [IOUSBHostCIControllerStateToString] but returns an error
+// instead of panicking if IOUSBHostCIControllerStateToString is unavailable at run time.
+func TryIOUSBHostCIControllerStateToString(controllerState IOUSBHostCIControllerState) (*byte, error) {
 	if _iOUSBHostCIControllerStateToString == nil {
 		return nil, symbolCallError("IOUSBHostCIControllerStateToString", "10.15", _iOUSBHostCIControllerStateToStringErr)
 	}
@@ -739,9 +944,12 @@ func tryIOUSBHostCIControllerStateToString(controllerState IOUSBHostCIController
 
 // IOUSBHostCIControllerStateToString.
 //
+// It panics if IOUSBHostCIControllerStateToString is unavailable at run time;
+// use [TryIOUSBHostCIControllerStateToString] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/IOUSBHost/IOUSBHostCIControllerStateToString(_:)
 func IOUSBHostCIControllerStateToString(controllerState IOUSBHostCIControllerState) *byte {
-	result, callErr := tryIOUSBHostCIControllerStateToString(controllerState)
+	result, callErr := TryIOUSBHostCIControllerStateToString(controllerState)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -751,7 +959,9 @@ func IOUSBHostCIControllerStateToString(controllerState IOUSBHostCIControllerSta
 var _iOUSBHostCIDeviceSpeedToString func(speed IOUSBHostCIDeviceSpeed) *byte
 var _iOUSBHostCIDeviceSpeedToStringErr error
 
-func tryIOUSBHostCIDeviceSpeedToString(speed IOUSBHostCIDeviceSpeed) (*byte, error) {
+// TryIOUSBHostCIDeviceSpeedToString is like [IOUSBHostCIDeviceSpeedToString] but returns an error
+// instead of panicking if IOUSBHostCIDeviceSpeedToString is unavailable at run time.
+func TryIOUSBHostCIDeviceSpeedToString(speed IOUSBHostCIDeviceSpeed) (*byte, error) {
 	if _iOUSBHostCIDeviceSpeedToString == nil {
 		return nil, symbolCallError("IOUSBHostCIDeviceSpeedToString", "10.15", _iOUSBHostCIDeviceSpeedToStringErr)
 	}
@@ -760,9 +970,12 @@ func tryIOUSBHostCIDeviceSpeedToString(speed IOUSBHostCIDeviceSpeed) (*byte, err
 
 // IOUSBHostCIDeviceSpeedToString.
 //
+// It panics if IOUSBHostCIDeviceSpeedToString is unavailable at run time;
+// use [TryIOUSBHostCIDeviceSpeedToString] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/IOUSBHost/IOUSBHostCIDeviceSpeedToString(_:)
 func IOUSBHostCIDeviceSpeedToString(speed IOUSBHostCIDeviceSpeed) *byte {
-	result, callErr := tryIOUSBHostCIDeviceSpeedToString(speed)
+	result, callErr := TryIOUSBHostCIDeviceSpeedToString(speed)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -772,7 +985,9 @@ func IOUSBHostCIDeviceSpeedToString(speed IOUSBHostCIDeviceSpeed) *byte {
 var _iOUSBHostCIDeviceStateToString func(deviceState IOUSBHostCIDeviceState) *byte
 var _iOUSBHostCIDeviceStateToStringErr error
 
-func tryIOUSBHostCIDeviceStateToString(deviceState IOUSBHostCIDeviceState) (*byte, error) {
+// TryIOUSBHostCIDeviceStateToString is like [IOUSBHostCIDeviceStateToString] but returns an error
+// instead of panicking if IOUSBHostCIDeviceStateToString is unavailable at run time.
+func TryIOUSBHostCIDeviceStateToString(deviceState IOUSBHostCIDeviceState) (*byte, error) {
 	if _iOUSBHostCIDeviceStateToString == nil {
 		return nil, symbolCallError("IOUSBHostCIDeviceStateToString", "10.15", _iOUSBHostCIDeviceStateToStringErr)
 	}
@@ -781,9 +996,12 @@ func tryIOUSBHostCIDeviceStateToString(deviceState IOUSBHostCIDeviceState) (*byt
 
 // IOUSBHostCIDeviceStateToString.
 //
+// It panics if IOUSBHostCIDeviceStateToString is unavailable at run time;
+// use [TryIOUSBHostCIDeviceStateToString] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/IOUSBHost/IOUSBHostCIDeviceStateToString(_:)
 func IOUSBHostCIDeviceStateToString(deviceState IOUSBHostCIDeviceState) *byte {
-	result, callErr := tryIOUSBHostCIDeviceStateToString(deviceState)
+	result, callErr := TryIOUSBHostCIDeviceStateToString(deviceState)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -793,7 +1011,9 @@ func IOUSBHostCIDeviceStateToString(deviceState IOUSBHostCIDeviceState) *byte {
 var _iOUSBHostCIEndpointStateToString func(endpointState IOUSBHostCIEndpointState) *byte
 var _iOUSBHostCIEndpointStateToStringErr error
 
-func tryIOUSBHostCIEndpointStateToString(endpointState IOUSBHostCIEndpointState) (*byte, error) {
+// TryIOUSBHostCIEndpointStateToString is like [IOUSBHostCIEndpointStateToString] but returns an error
+// instead of panicking if IOUSBHostCIEndpointStateToString is unavailable at run time.
+func TryIOUSBHostCIEndpointStateToString(endpointState IOUSBHostCIEndpointState) (*byte, error) {
 	if _iOUSBHostCIEndpointStateToString == nil {
 		return nil, symbolCallError("IOUSBHostCIEndpointStateToString", "10.15", _iOUSBHostCIEndpointStateToStringErr)
 	}
@@ -802,9 +1022,12 @@ func tryIOUSBHostCIEndpointStateToString(endpointState IOUSBHostCIEndpointState)
 
 // IOUSBHostCIEndpointStateToString.
 //
+// It panics if IOUSBHostCIEndpointStateToString is unavailable at run time;
+// use [TryIOUSBHostCIEndpointStateToString] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/IOUSBHost/IOUSBHostCIEndpointStateToString(_:)
 func IOUSBHostCIEndpointStateToString(endpointState IOUSBHostCIEndpointState) *byte {
-	result, callErr := tryIOUSBHostCIEndpointStateToString(endpointState)
+	result, callErr := TryIOUSBHostCIEndpointStateToString(endpointState)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -814,7 +1037,9 @@ func IOUSBHostCIEndpointStateToString(endpointState IOUSBHostCIEndpointState) *b
 var _iOUSBHostCIExceptionTypeToString func(exceptionType IOUSBHostCIExceptionType) *byte
 var _iOUSBHostCIExceptionTypeToStringErr error
 
-func tryIOUSBHostCIExceptionTypeToString(exceptionType IOUSBHostCIExceptionType) (*byte, error) {
+// TryIOUSBHostCIExceptionTypeToString is like [IOUSBHostCIExceptionTypeToString] but returns an error
+// instead of panicking if IOUSBHostCIExceptionTypeToString is unavailable at run time.
+func TryIOUSBHostCIExceptionTypeToString(exceptionType IOUSBHostCIExceptionType) (*byte, error) {
 	if _iOUSBHostCIExceptionTypeToString == nil {
 		return nil, symbolCallError("IOUSBHostCIExceptionTypeToString", "10.15", _iOUSBHostCIExceptionTypeToStringErr)
 	}
@@ -823,9 +1048,12 @@ func tryIOUSBHostCIExceptionTypeToString(exceptionType IOUSBHostCIExceptionType)
 
 // IOUSBHostCIExceptionTypeToString.
 //
+// It panics if IOUSBHostCIExceptionTypeToString is unavailable at run time;
+// use [TryIOUSBHostCIExceptionTypeToString] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/IOUSBHost/IOUSBHostCIExceptionTypeToString(_:)
 func IOUSBHostCIExceptionTypeToString(exceptionType IOUSBHostCIExceptionType) *byte {
-	result, callErr := tryIOUSBHostCIExceptionTypeToString(exceptionType)
+	result, callErr := TryIOUSBHostCIExceptionTypeToString(exceptionType)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -835,7 +1063,9 @@ func IOUSBHostCIExceptionTypeToString(exceptionType IOUSBHostCIExceptionType) *b
 var _iOUSBHostCILinkStateEnabled func(linkState IOUSBHostCILinkState) bool
 var _iOUSBHostCILinkStateEnabledErr error
 
-func tryIOUSBHostCILinkStateEnabled(linkState IOUSBHostCILinkState) (bool, error) {
+// TryIOUSBHostCILinkStateEnabled is like [IOUSBHostCILinkStateEnabled] but returns an error
+// instead of panicking if IOUSBHostCILinkStateEnabled is unavailable at run time.
+func TryIOUSBHostCILinkStateEnabled(linkState IOUSBHostCILinkState) (bool, error) {
 	if _iOUSBHostCILinkStateEnabled == nil {
 		return false, symbolCallError("IOUSBHostCILinkStateEnabled", "10.15", _iOUSBHostCILinkStateEnabledErr)
 	}
@@ -844,9 +1074,12 @@ func tryIOUSBHostCILinkStateEnabled(linkState IOUSBHostCILinkState) (bool, error
 
 // IOUSBHostCILinkStateEnabled.
 //
+// It panics if IOUSBHostCILinkStateEnabled is unavailable at run time;
+// use [TryIOUSBHostCILinkStateEnabled] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/IOUSBHost/IOUSBHostCILinkStateEnabled(_:)
 func IOUSBHostCILinkStateEnabled(linkState IOUSBHostCILinkState) bool {
-	result, callErr := tryIOUSBHostCILinkStateEnabled(linkState)
+	result, callErr := TryIOUSBHostCILinkStateEnabled(linkState)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -856,7 +1089,9 @@ func IOUSBHostCILinkStateEnabled(linkState IOUSBHostCILinkState) bool {
 var _iOUSBHostCILinkStateToString func(linkState IOUSBHostCILinkState) *byte
 var _iOUSBHostCILinkStateToStringErr error
 
-func tryIOUSBHostCILinkStateToString(linkState IOUSBHostCILinkState) (*byte, error) {
+// TryIOUSBHostCILinkStateToString is like [IOUSBHostCILinkStateToString] but returns an error
+// instead of panicking if IOUSBHostCILinkStateToString is unavailable at run time.
+func TryIOUSBHostCILinkStateToString(linkState IOUSBHostCILinkState) (*byte, error) {
 	if _iOUSBHostCILinkStateToString == nil {
 		return nil, symbolCallError("IOUSBHostCILinkStateToString", "10.15", _iOUSBHostCILinkStateToStringErr)
 	}
@@ -865,9 +1100,12 @@ func tryIOUSBHostCILinkStateToString(linkState IOUSBHostCILinkState) (*byte, err
 
 // IOUSBHostCILinkStateToString.
 //
+// It panics if IOUSBHostCILinkStateToString is unavailable at run time;
+// use [TryIOUSBHostCILinkStateToString] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/IOUSBHost/IOUSBHostCILinkStateToString(_:)
 func IOUSBHostCILinkStateToString(linkState IOUSBHostCILinkState) *byte {
-	result, callErr := tryIOUSBHostCILinkStateToString(linkState)
+	result, callErr := TryIOUSBHostCILinkStateToString(linkState)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -877,7 +1115,9 @@ func IOUSBHostCILinkStateToString(linkState IOUSBHostCILinkState) *byte {
 var _iOUSBHostCIMessageStatusFromIOReturn func(status int32) IOUSBHostCIMessageStatus
 var _iOUSBHostCIMessageStatusFromIOReturnErr error
 
-func tryIOUSBHostCIMessageStatusFromIOReturn(status int32) (IOUSBHostCIMessageStatus, error) {
+// TryIOUSBHostCIMessageStatusFromIOReturn is like [IOUSBHostCIMessageStatusFromIOReturn] but returns an error
+// instead of panicking if IOUSBHostCIMessageStatusFromIOReturn is unavailable at run time.
+func TryIOUSBHostCIMessageStatusFromIOReturn(status int32) (IOUSBHostCIMessageStatus, error) {
 	if _iOUSBHostCIMessageStatusFromIOReturn == nil {
 		return *new(IOUSBHostCIMessageStatus), symbolCallError("IOUSBHostCIMessageStatusFromIOReturn", "10.15", _iOUSBHostCIMessageStatusFromIOReturnErr)
 	}
@@ -886,9 +1126,12 @@ func tryIOUSBHostCIMessageStatusFromIOReturn(status int32) (IOUSBHostCIMessageSt
 
 // IOUSBHostCIMessageStatusFromIOReturn.
 //
+// It panics if IOUSBHostCIMessageStatusFromIOReturn is unavailable at run time;
+// use [TryIOUSBHostCIMessageStatusFromIOReturn] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/IOUSBHost/IOUSBHostCIMessageStatusFromIOReturn(_:)
 func IOUSBHostCIMessageStatusFromIOReturn(status int32) IOUSBHostCIMessageStatus {
-	result, callErr := tryIOUSBHostCIMessageStatusFromIOReturn(status)
+	result, callErr := TryIOUSBHostCIMessageStatusFromIOReturn(status)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -898,7 +1141,9 @@ func IOUSBHostCIMessageStatusFromIOReturn(status int32) IOUSBHostCIMessageStatus
 var _iOUSBHostCIMessageStatusToIOReturn func(status IOUSBHostCIMessageStatus) int32
 var _iOUSBHostCIMessageStatusToIOReturnErr error
 
-func tryIOUSBHostCIMessageStatusToIOReturn(status IOUSBHostCIMessageStatus) (int32, error) {
+// TryIOUSBHostCIMessageStatusToIOReturn is like [IOUSBHostCIMessageStatusToIOReturn] but returns an error
+// instead of panicking if IOUSBHostCIMessageStatusToIOReturn is unavailable at run time.
+func TryIOUSBHostCIMessageStatusToIOReturn(status IOUSBHostCIMessageStatus) (int32, error) {
 	if _iOUSBHostCIMessageStatusToIOReturn == nil {
 		return 0, symbolCallError("IOUSBHostCIMessageStatusToIOReturn", "10.15", _iOUSBHostCIMessageStatusToIOReturnErr)
 	}
@@ -907,9 +1152,12 @@ func tryIOUSBHostCIMessageStatusToIOReturn(status IOUSBHostCIMessageStatus) (int
 
 // IOUSBHostCIMessageStatusToIOReturn.
 //
+// It panics if IOUSBHostCIMessageStatusToIOReturn is unavailable at run time;
+// use [TryIOUSBHostCIMessageStatusToIOReturn] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/IOUSBHost/IOUSBHostCIMessageStatusToIOReturn(_:)
 func IOUSBHostCIMessageStatusToIOReturn(status IOUSBHostCIMessageStatus) int32 {
-	result, callErr := tryIOUSBHostCIMessageStatusToIOReturn(status)
+	result, callErr := TryIOUSBHostCIMessageStatusToIOReturn(status)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -919,7 +1167,9 @@ func IOUSBHostCIMessageStatusToIOReturn(status IOUSBHostCIMessageStatus) int32 {
 var _iOUSBHostCIMessageStatusToString func(status IOUSBHostCIMessageStatus) *byte
 var _iOUSBHostCIMessageStatusToStringErr error
 
-func tryIOUSBHostCIMessageStatusToString(status IOUSBHostCIMessageStatus) (*byte, error) {
+// TryIOUSBHostCIMessageStatusToString is like [IOUSBHostCIMessageStatusToString] but returns an error
+// instead of panicking if IOUSBHostCIMessageStatusToString is unavailable at run time.
+func TryIOUSBHostCIMessageStatusToString(status IOUSBHostCIMessageStatus) (*byte, error) {
 	if _iOUSBHostCIMessageStatusToString == nil {
 		return nil, symbolCallError("IOUSBHostCIMessageStatusToString", "10.15", _iOUSBHostCIMessageStatusToStringErr)
 	}
@@ -928,9 +1178,12 @@ func tryIOUSBHostCIMessageStatusToString(status IOUSBHostCIMessageStatus) (*byte
 
 // IOUSBHostCIMessageStatusToString.
 //
+// It panics if IOUSBHostCIMessageStatusToString is unavailable at run time;
+// use [TryIOUSBHostCIMessageStatusToString] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/IOUSBHost/IOUSBHostCIMessageStatusToString(_:)
 func IOUSBHostCIMessageStatusToString(status IOUSBHostCIMessageStatus) *byte {
-	result, callErr := tryIOUSBHostCIMessageStatusToString(status)
+	result, callErr := TryIOUSBHostCIMessageStatusToString(status)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -940,7 +1193,9 @@ func IOUSBHostCIMessageStatusToString(status IOUSBHostCIMessageStatus) *byte {
 var _iOUSBHostCIMessageTypeToString func(type_ IOUSBHostCIMessageType) *byte
 var _iOUSBHostCIMessageTypeToStringErr error
 
-func tryIOUSBHostCIMessageTypeToString(type_ IOUSBHostCIMessageType) (*byte, error) {
+// TryIOUSBHostCIMessageTypeToString is like [IOUSBHostCIMessageTypeToString] but returns an error
+// instead of panicking if IOUSBHostCIMessageTypeToString is unavailable at run time.
+func TryIOUSBHostCIMessageTypeToString(type_ IOUSBHostCIMessageType) (*byte, error) {
 	if _iOUSBHostCIMessageTypeToString == nil {
 		return nil, symbolCallError("IOUSBHostCIMessageTypeToString", "10.15", _iOUSBHostCIMessageTypeToStringErr)
 	}
@@ -949,9 +1204,12 @@ func tryIOUSBHostCIMessageTypeToString(type_ IOUSBHostCIMessageType) (*byte, err
 
 // IOUSBHostCIMessageTypeToString.
 //
+// It panics if IOUSBHostCIMessageTypeToString is unavailable at run time;
+// use [TryIOUSBHostCIMessageTypeToString] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/IOUSBHost/IOUSBHostCIMessageTypeToString(_:)
 func IOUSBHostCIMessageTypeToString(type_ IOUSBHostCIMessageType) *byte {
-	result, callErr := tryIOUSBHostCIMessageTypeToString(type_)
+	result, callErr := TryIOUSBHostCIMessageTypeToString(type_)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -961,7 +1219,9 @@ func IOUSBHostCIMessageTypeToString(type_ IOUSBHostCIMessageType) *byte {
 var _iOUSBHostCIPortStateToString func(portState IOUSBHostCIPortState) *byte
 var _iOUSBHostCIPortStateToStringErr error
 
-func tryIOUSBHostCIPortStateToString(portState IOUSBHostCIPortState) (*byte, error) {
+// TryIOUSBHostCIPortStateToString is like [IOUSBHostCIPortStateToString] but returns an error
+// instead of panicking if IOUSBHostCIPortStateToString is unavailable at run time.
+func TryIOUSBHostCIPortStateToString(portState IOUSBHostCIPortState) (*byte, error) {
 	if _iOUSBHostCIPortStateToString == nil {
 		return nil, symbolCallError("IOUSBHostCIPortStateToString", "10.15", _iOUSBHostCIPortStateToStringErr)
 	}
@@ -970,9 +1230,12 @@ func tryIOUSBHostCIPortStateToString(portState IOUSBHostCIPortState) (*byte, err
 
 // IOUSBHostCIPortStateToString.
 //
+// It panics if IOUSBHostCIPortStateToString is unavailable at run time;
+// use [TryIOUSBHostCIPortStateToString] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/IOUSBHost/IOUSBHostCIPortStateToString(_:)
 func IOUSBHostCIPortStateToString(portState IOUSBHostCIPortState) *byte {
-	result, callErr := tryIOUSBHostCIPortStateToString(portState)
+	result, callErr := TryIOUSBHostCIPortStateToString(portState)
 	if callErr != nil {
 		panic(callErr)
 	}

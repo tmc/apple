@@ -116,11 +116,25 @@ func NewNSDeleteCommand() NSDeleteCommand {
 	return rv
 }
 
+// Deprecated: Use [NewNSDeleteCommand] instead.
+//
+//go:fix inline
+func NewDeleteCommand() NSDeleteCommand {
+	return NewNSDeleteCommand()
+}
+
 // See: https://developer.apple.com/documentation/Foundation/NSScriptCommand/init(coder:)
-func NewDeleteCommandWithCoder(inCoder INSCoder) NSDeleteCommand {
+func NewNSDeleteCommandWithCoder(inCoder INSCoder) NSDeleteCommand {
 	instance := getNSDeleteCommandClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), inCoder)
 	return NSDeleteCommandFromID(rv)
+}
+
+// Deprecated: Use [NewNSDeleteCommandWithCoder] instead.
+//
+//go:fix inline
+func NewDeleteCommandWithCoder(inCoder INSCoder) NSDeleteCommand {
+	return NewNSDeleteCommandWithCoder(inCoder)
 }
 
 // Returns an a script command object initialized from the passed command
@@ -138,10 +152,17 @@ func NewDeleteCommandWithCoder(inCoder INSCoder) NSDeleteCommand {
 // arguments (if any) after invoking this method.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSScriptCommand/init(commandDescription:)
-func NewDeleteCommandWithCommandDescription(commandDef INSScriptCommandDescription) NSDeleteCommand {
+func NewNSDeleteCommandWithCommandDescription(commandDef INSScriptCommandDescription) NSDeleteCommand {
 	instance := getNSDeleteCommandClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCommandDescription:"), commandDef)
 	return NSDeleteCommandFromID(rv)
+}
+
+// Deprecated: Use [NewNSDeleteCommandWithCommandDescription] instead.
+//
+//go:fix inline
+func NewDeleteCommandWithCommandDescription(commandDef INSScriptCommandDescription) NSDeleteCommand {
+	return NewNSDeleteCommandWithCommandDescription(commandDef)
 }
 
 // Returns a specifier for the object or objects to be deleted.

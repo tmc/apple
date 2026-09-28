@@ -169,46 +169,88 @@ func NewNSMutableCharacterSet() NSMutableCharacterSet {
 	return rv
 }
 
+// Deprecated: Use [NewNSMutableCharacterSet] instead.
+//
+//go:fix inline
+func NewMutableCharacterSet() NSMutableCharacterSet {
+	return NewNSMutableCharacterSet()
+}
+
 // Returns a character set containing characters determined by a given bitmap
 // representation.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSMutableCharacterSet/init(bitmapRepresentation:)
-func NewMutableCharacterSetWithBitmapRepresentation(data INSData) NSMutableCharacterSet {
+func NewNSMutableCharacterSetWithBitmapRepresentation(data INSData) NSMutableCharacterSet {
 	rv := objc.Send[objc.ID](objc.ID(getNSMutableCharacterSetClass().class), objc.Sel("characterSetWithBitmapRepresentation:"), data)
 	return NSMutableCharacterSetFromID(rv)
+}
+
+// Deprecated: Use [NewNSMutableCharacterSetWithBitmapRepresentation] instead.
+//
+//go:fix inline
+func NewMutableCharacterSetWithBitmapRepresentation(data INSData) NSMutableCharacterSet {
+	return NewNSMutableCharacterSetWithBitmapRepresentation(data)
 }
 
 // Returns a character set containing the characters in a given string.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSMutableCharacterSet/init(charactersIn:)
-func NewMutableCharacterSetWithCharactersInString(aString string) NSMutableCharacterSet {
+func NewNSMutableCharacterSetWithCharactersInString(aString string) NSMutableCharacterSet {
 	rv := objc.Send[objc.ID](objc.ID(getNSMutableCharacterSetClass().class), objc.Sel("characterSetWithCharactersInString:"), objc.String(aString))
 	return NSMutableCharacterSetFromID(rv)
 }
 
+// Deprecated: Use [NewNSMutableCharacterSetWithCharactersInString] instead.
+//
+//go:fix inline
+func NewMutableCharacterSetWithCharactersInString(aString string) NSMutableCharacterSet {
+	return NewNSMutableCharacterSetWithCharactersInString(aString)
+}
+
 // See: https://developer.apple.com/documentation/Foundation/NSCharacterSet/init(coder:)
-func NewMutableCharacterSetWithCoder(coder INSCoder) NSMutableCharacterSet {
+func NewNSMutableCharacterSetWithCoder(coder INSCoder) NSMutableCharacterSet {
 	instance := getNSMutableCharacterSetClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSMutableCharacterSetFromID(rv)
+}
+
+// Deprecated: Use [NewNSMutableCharacterSetWithCoder] instead.
+//
+//go:fix inline
+func NewMutableCharacterSetWithCoder(coder INSCoder) NSMutableCharacterSet {
+	return NewNSMutableCharacterSetWithCoder(coder)
 }
 
 // Returns a character set read from the bitmap representation stored in the
 // file a given path.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSMutableCharacterSet/init(contentsOfFile:)
-func NewMutableCharacterSetWithContentsOfFile(fName string) NSMutableCharacterSet {
+func NewNSMutableCharacterSetWithContentsOfFile(fName string) NSMutableCharacterSet {
 	rv := objc.Send[objc.ID](objc.ID(getNSMutableCharacterSetClass().class), objc.Sel("characterSetWithContentsOfFile:"), objc.String(fName))
 	return NSMutableCharacterSetFromID(rv)
+}
+
+// Deprecated: Use [NewNSMutableCharacterSetWithContentsOfFile] instead.
+//
+//go:fix inline
+func NewMutableCharacterSetWithContentsOfFile(fName string) NSMutableCharacterSet {
+	return NewNSMutableCharacterSetWithContentsOfFile(fName)
 }
 
 // Returns a character set containing characters with Unicode values in a
 // given range.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSMutableCharacterSet/init(range:)
-func NewMutableCharacterSetWithRange(aRange NSRange) NSMutableCharacterSet {
+func NewNSMutableCharacterSetWithRange(aRange NSRange) NSMutableCharacterSet {
 	rv := objc.Send[objc.ID](objc.ID(getNSMutableCharacterSetClass().class), objc.Sel("characterSetWithRange:"), aRange)
 	return NSMutableCharacterSetFromID(rv)
+}
+
+// Deprecated: Use [NewNSMutableCharacterSetWithRange] instead.
+//
+//go:fix inline
+func NewMutableCharacterSetWithRange(aRange NSRange) NSMutableCharacterSet {
+	return NewNSMutableCharacterSetWithRange(aRange)
 }
 
 // Adds to the receiver the characters whose Unicode values are in a given

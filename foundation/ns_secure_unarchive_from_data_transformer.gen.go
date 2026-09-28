@@ -6,7 +6,6 @@ import (
 	"sync"
 
 	"github.com/tmc/apple/objc"
-	"github.com/tmc/apple/objectivec"
 )
 
 // The class instance for the [NSSecureUnarchiveFromDataTransformer] class.
@@ -115,6 +114,13 @@ func NewNSSecureUnarchiveFromDataTransformer() NSSecureUnarchiveFromDataTransfor
 	return rv
 }
 
+// Deprecated: Use [NewNSSecureUnarchiveFromDataTransformer] instead.
+//
+//go:fix inline
+func NewSecureUnarchiveFromDataTransformer() NSSecureUnarchiveFromDataTransformer {
+	return NewNSSecureUnarchiveFromDataTransformer()
+}
+
 // A list of allowed classes the top-level object in an archive must conform
 // to, for encoding and decoding.
 //
@@ -130,9 +136,9 @@ func NewNSSecureUnarchiveFromDataTransformer() NSSecureUnarchiveFromDataTransfor
 // set of allowed transformation classes.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSSecureUnarchiveFromDataTransformer/allowedTopLevelClasses
-func (_NSSecureUnarchiveFromDataTransformerClass NSSecureUnarchiveFromDataTransformerClass) AllowedTopLevelClasses() []objectivec.Class {
+func (_NSSecureUnarchiveFromDataTransformerClass NSSecureUnarchiveFromDataTransformerClass) AllowedTopLevelClasses() []objc.Class {
 	rv := objc.Send[[]objc.ID](objc.ID(_NSSecureUnarchiveFromDataTransformerClass.class), objc.Sel("allowedTopLevelClasses"))
-	return objc.ConvertSlice(rv, func(id objc.ID) objectivec.Class {
-		return objectivec.Class(id)
+	return objc.ConvertSlice(rv, func(id objc.ID) objc.Class {
+		return objc.Class(id)
 	})
 }

@@ -48,8 +48,8 @@
 //   - [Certificate, Key, and Trust Services]: Establish trust using certificates and cryptographic keys.
 //   - [Cryptographic Message Syntax Services]: Cryptographically sign and encrypt S/MIME messages. ([CMSSignedAttributes], [CMSCertificateChainMode], [CMSSignerStatus])
 //   - [Randomization Services]: Generate cryptographically secure random numbers. ([SecRandomRef])
-//   - [Security Transforms]: Perform cryptographic functions like encoding, encryption, signing, and signature verification. ([SecTransformInstanceBlock], [SecTransformImplementationRef], [SecTransformMetaAttributeType], [SecTransformDataBlock], [SecMessageBlock])
-//   - [ASN.1]: Encode and decode Distinguished Encoding Rules (DER) and Basic Encoding Rules (BER) data streams. ([SecAsn1Item], [SecAsn1Template_struct], [SecAsn1Template_struct], [SecAsn1AlgId], [SecAsn1PubKeyInfo])
+//   - [Security Transforms]: Perform cryptographic functions like encoding, encryption, signing, and signature verification. ([SecTransformInstanceBlock], [SecTransformImplementationRef], [SecTransformMetaAttributeType], [SecTransformActionBlock], [SecTransformAttributeActionBlock])
+//   - [ASN.1]: Encode and decode Distinguished Encoding Rules (DER) and Basic Encoding Rules (BER) data streams. ([SecAsn1Item], [SecAsn1Template_struct], [SecAsn1Template_struct], [SecAsn1TemplateChooser], [SecAsn1TemplateChooserPtr])
 //
 // # Result codes
 //
@@ -130,7 +130,6 @@ import (
 // shared cache as bundles.
 var frameworkPaths = []string{
 	"/System/Library/Frameworks/Security.framework/Security",
-	"/usr/lib/libSecurity.dylib",
 }
 
 // frameworkHandle is the handle to the loaded framework.

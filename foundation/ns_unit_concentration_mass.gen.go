@@ -108,10 +108,17 @@ func NewUnitConcentrationMass() UnitConcentrationMass {
 }
 
 // See: https://developer.apple.com/documentation/Foundation/NSCoding/init(coder:)
-func NewUnitConcentrationMassWithCoder(coder INSCoder) UnitConcentrationMass {
+func NewNSUnitConcentrationMassWithCoder(coder INSCoder) UnitConcentrationMass {
 	instance := getUnitConcentrationMassClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return UnitConcentrationMassFromID(rv)
+}
+
+// Deprecated: Use [NewNSUnitConcentrationMassWithCoder] instead.
+//
+//go:fix inline
+func NewUnitConcentrationMassWithCoder(coder INSCoder) UnitConcentrationMass {
+	return NewNSUnitConcentrationMassWithCoder(coder)
 }
 
 // Initializes a new unit with the specified symbol.
@@ -123,10 +130,17 @@ func NewUnitConcentrationMassWithCoder(coder INSCoder) UnitConcentrationMass {
 // A new unit with the specified symbol.
 //
 // See: https://developer.apple.com/documentation/Foundation/Unit/init(symbol:)
-func NewUnitConcentrationMassWithSymbol(symbol string) UnitConcentrationMass {
+func NewNSUnitConcentrationMassWithSymbol(symbol string) UnitConcentrationMass {
 	instance := getUnitConcentrationMassClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithSymbol:"), objc.String(symbol))
 	return UnitConcentrationMassFromID(rv)
+}
+
+// Deprecated: Use [NewNSUnitConcentrationMassWithSymbol] instead.
+//
+//go:fix inline
+func NewUnitConcentrationMassWithSymbol(symbol string) UnitConcentrationMass {
+	return NewNSUnitConcentrationMassWithSymbol(symbol)
 }
 
 // Initializes a dimensional unit with the symbol and unit converter you
@@ -146,10 +160,17 @@ func NewUnitConcentrationMassWithSymbol(symbol string) UnitConcentrationMass {
 // This is the designated initializer.
 //
 // See: https://developer.apple.com/documentation/Foundation/Dimension/init(symbol:converter:)
-func NewUnitConcentrationMassWithSymbolConverter(symbol string, converter INSUnitConverter) UnitConcentrationMass {
+func NewNSUnitConcentrationMassWithSymbolConverter(symbol string, converter INSUnitConverter) UnitConcentrationMass {
 	instance := getUnitConcentrationMassClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithSymbol:converter:"), objc.String(symbol), converter)
 	return UnitConcentrationMassFromID(rv)
+}
+
+// Deprecated: Use [NewNSUnitConcentrationMassWithSymbolConverter] instead.
+//
+//go:fix inline
+func NewUnitConcentrationMassWithSymbolConverter(symbol string, converter INSUnitConverter) UnitConcentrationMass {
+	return NewNSUnitConcentrationMassWithSymbolConverter(symbol, converter)
 }
 
 // Returns the millimoles per liter unit with the specified number of grams

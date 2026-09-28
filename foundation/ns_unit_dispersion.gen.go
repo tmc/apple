@@ -105,10 +105,17 @@ func NewUnitDispersion() UnitDispersion {
 }
 
 // See: https://developer.apple.com/documentation/Foundation/NSCoding/init(coder:)
-func NewUnitDispersionWithCoder(coder INSCoder) UnitDispersion {
+func NewNSUnitDispersionWithCoder(coder INSCoder) UnitDispersion {
 	instance := getUnitDispersionClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return UnitDispersionFromID(rv)
+}
+
+// Deprecated: Use [NewNSUnitDispersionWithCoder] instead.
+//
+//go:fix inline
+func NewUnitDispersionWithCoder(coder INSCoder) UnitDispersion {
+	return NewNSUnitDispersionWithCoder(coder)
 }
 
 // Initializes a new unit with the specified symbol.
@@ -120,10 +127,17 @@ func NewUnitDispersionWithCoder(coder INSCoder) UnitDispersion {
 // A new unit with the specified symbol.
 //
 // See: https://developer.apple.com/documentation/Foundation/Unit/init(symbol:)
-func NewUnitDispersionWithSymbol(symbol string) UnitDispersion {
+func NewNSUnitDispersionWithSymbol(symbol string) UnitDispersion {
 	instance := getUnitDispersionClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithSymbol:"), objc.String(symbol))
 	return UnitDispersionFromID(rv)
+}
+
+// Deprecated: Use [NewNSUnitDispersionWithSymbol] instead.
+//
+//go:fix inline
+func NewUnitDispersionWithSymbol(symbol string) UnitDispersion {
+	return NewNSUnitDispersionWithSymbol(symbol)
 }
 
 // Initializes a dimensional unit with the symbol and unit converter you
@@ -143,10 +157,17 @@ func NewUnitDispersionWithSymbol(symbol string) UnitDispersion {
 // This is the designated initializer.
 //
 // See: https://developer.apple.com/documentation/Foundation/Dimension/init(symbol:converter:)
-func NewUnitDispersionWithSymbolConverter(symbol string, converter INSUnitConverter) UnitDispersion {
+func NewNSUnitDispersionWithSymbolConverter(symbol string, converter INSUnitConverter) UnitDispersion {
 	instance := getUnitDispersionClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithSymbol:converter:"), objc.String(symbol), converter)
 	return UnitDispersionFromID(rv)
+}
+
+// Deprecated: Use [NewNSUnitDispersionWithSymbolConverter] instead.
+//
+//go:fix inline
+func NewUnitDispersionWithSymbolConverter(symbol string, converter INSUnitConverter) UnitDispersion {
+	return NewNSUnitDispersionWithSymbolConverter(symbol, converter)
 }
 
 // The parts per million unit.

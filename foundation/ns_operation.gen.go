@@ -357,6 +357,8 @@ func (oc OperationClass) Alloc() Operation {
 //
 //   - [Operation.QualityOfService]: The relative amount of importance for granting system resources to the operation.
 //   - [Operation.SetQualityOfService]
+//   - [Operation.ThreadPriority]: The thread priority to use when executing the operation
+//   - [Operation.SetThreadPriority]
 //   - [Operation.QueuePriority]: The execution priority of the operation in an operation queue.
 //   - [Operation.SetQueuePriority]
 //
@@ -422,6 +424,8 @@ func NSOperationFromID(id objc.ID) Operation { return OperationFromID(id) }
 //
 //   - [IOperation.QualityOfService]: The relative amount of importance for granting system resources to the operation.
 //   - [IOperation.SetQualityOfService]
+//   - [IOperation.ThreadPriority]: The thread priority to use when executing the operation
+//   - [IOperation.SetThreadPriority]
 //   - [IOperation.QueuePriority]: The execution priority of the operation in an operation queue.
 //   - [IOperation.SetQueuePriority]
 //
@@ -480,6 +484,9 @@ type IOperation interface {
 	// The relative amount of importance for granting system resources to the operation.
 	QualityOfService() NSQualityOfService
 	SetQualityOfService(value NSQualityOfService)
+	// The thread priority to use when executing the operation
+	ThreadPriority() float64
+	SetThreadPriority(value float64)
 	// The execution priority of the operation in an operation queue.
 	QueuePriority() NSOperationQueuePriority
 	SetQueuePriority(value NSOperationQueuePriority)
@@ -927,6 +934,17 @@ func (o Operation) QualityOfService() NSQualityOfService {
 }
 func (o Operation) SetQualityOfService(value NSQualityOfService) {
 	objc.Send[struct{}](o.ID, objc.Sel("setQualityOfService:"), value)
+}
+
+// The thread priority to use when executing the operation
+//
+// See: https://developer.apple.com/documentation/Foundation/Operation/threadPriority
+func (o Operation) ThreadPriority() float64 {
+	rv := objc.Send[float64](o.ID, objc.Sel("threadPriority"))
+	return rv
+}
+func (o Operation) SetThreadPriority(value float64) {
+	objc.Send[struct{}](o.ID, objc.Sel("setThreadPriority:"), value)
 }
 
 // The execution priority of the operation in an operation queue.

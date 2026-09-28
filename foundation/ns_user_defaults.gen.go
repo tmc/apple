@@ -473,10 +473,17 @@ func NewUserDefaults() UserDefaults {
 // [globalDomain]: https://developer.apple.com/documentation/Foundation/UserDefaults/globalDomain
 // [App Sandbox]: https://developer.apple.com/documentation/Security/app-sandbox
 // [Preferences Utilities]: https://developer.apple.com/documentation/CoreFoundation/preferences-utilities
-func NewUserDefaultsWithSuiteName(suitename string) UserDefaults {
+func NewNSUserDefaultsWithSuiteName(suitename string) UserDefaults {
 	instance := getUserDefaultsClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithSuiteName:"), objc.String(suitename))
 	return UserDefaultsFromID(rv)
+}
+
+// Deprecated: Use [NewNSUserDefaultsWithSuiteName] instead.
+//
+//go:fix inline
+func NewUserDefaultsWithSuiteName(suitename string) UserDefaults {
+	return NewNSUserDefaultsWithSuiteName(suitename)
 }
 
 // Creates a user defaults object initialized with the defaults for the
@@ -508,10 +515,17 @@ func NewUserDefaultsWithSuiteName(suitename string) UserDefaults {
 // for the current user.
 //
 // See: https://developer.apple.com/documentation/Foundation/UserDefaults/init(user:)
-func NewUserDefaultsWithUser(username string) UserDefaults {
+func NewNSUserDefaultsWithUser(username string) UserDefaults {
 	instance := getUserDefaultsClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithUser:"), objc.String(username))
 	return UserDefaultsFromID(rv)
+}
+
+// Deprecated: Use [NewNSUserDefaultsWithUser] instead.
+//
+//go:fix inline
+func NewUserDefaultsWithUser(username string) UserDefaults {
+	return NewNSUserDefaultsWithUser(username)
 }
 
 // Creates a new defaults object and initializes it with the settings from the

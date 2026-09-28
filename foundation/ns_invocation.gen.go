@@ -155,8 +155,8 @@ type INSInvocation interface {
 	// Topic: Configuring an Invocation Object
 
 	// The receiver’s selector, or 0 if it hasn’t been set.
-	Selector() objectivec.SEL
-	SetSelector(value objectivec.SEL)
+	Selector() objc.SEL
+	SetSelector(value objc.SEL)
 	// The receiver’s target, or `nil` if the receiver has no target.
 	Target() objectivec.IObject
 	SetTarget(value objectivec.IObject)
@@ -207,6 +207,13 @@ func NewNSInvocation() NSInvocation {
 	class := getNSInvocationClass()
 	rv := objc.Send[NSInvocation](objc.ID(class.class), objc.Sel("new"))
 	return rv
+}
+
+// Deprecated: Use [NewNSInvocation] instead.
+//
+//go:fix inline
+func NewInvocation() NSInvocation {
+	return NewNSInvocation()
 }
 
 // Sets an argument of the receiver.
@@ -395,11 +402,11 @@ func (_NSInvocationClass NSInvocationClass) InvocationWithMethodSignature(sig IN
 // The receiver’s selector, or 0 if it hasn’t been set.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSInvocation/selector
-func (i NSInvocation) Selector() objectivec.SEL {
+func (i NSInvocation) Selector() objc.SEL {
 	rv := objc.Send[objc.SEL](i.ID, objc.Sel("selector"))
-	return objectivec.SEL(rv)
+	return rv
 }
-func (i NSInvocation) SetSelector(value objectivec.SEL) {
+func (i NSInvocation) SetSelector(value objc.SEL) {
 	objc.Send[struct{}](i.ID, objc.Sel("setSelector:"), value)
 }
 

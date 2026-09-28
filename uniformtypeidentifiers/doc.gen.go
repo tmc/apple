@@ -55,7 +55,6 @@ import (
 // shared cache as bundles.
 var frameworkPaths = []string{
 	"/System/Library/Frameworks/UniformTypeIdentifiers.framework/UniformTypeIdentifiers",
-	"/usr/lib/libUniformTypeIdentifiers.dylib",
 }
 
 // frameworkHandle is the handle to the loaded framework.

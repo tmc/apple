@@ -109,11 +109,25 @@ func NewNSCloseCommand() NSCloseCommand {
 	return rv
 }
 
+// Deprecated: Use [NewNSCloseCommand] instead.
+//
+//go:fix inline
+func NewCloseCommand() NSCloseCommand {
+	return NewNSCloseCommand()
+}
+
 // See: https://developer.apple.com/documentation/Foundation/NSScriptCommand/init(coder:)
-func NewCloseCommandWithCoder(inCoder INSCoder) NSCloseCommand {
+func NewNSCloseCommandWithCoder(inCoder INSCoder) NSCloseCommand {
 	instance := getNSCloseCommandClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), inCoder)
 	return NSCloseCommandFromID(rv)
+}
+
+// Deprecated: Use [NewNSCloseCommandWithCoder] instead.
+//
+//go:fix inline
+func NewCloseCommandWithCoder(inCoder INSCoder) NSCloseCommand {
+	return NewNSCloseCommandWithCoder(inCoder)
 }
 
 // Returns an a script command object initialized from the passed command
@@ -131,10 +145,17 @@ func NewCloseCommandWithCoder(inCoder INSCoder) NSCloseCommand {
 // arguments (if any) after invoking this method.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSScriptCommand/init(commandDescription:)
-func NewCloseCommandWithCommandDescription(commandDef INSScriptCommandDescription) NSCloseCommand {
+func NewNSCloseCommandWithCommandDescription(commandDef INSScriptCommandDescription) NSCloseCommand {
 	instance := getNSCloseCommandClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCommandDescription:"), commandDef)
 	return NSCloseCommandFromID(rv)
+}
+
+// Deprecated: Use [NewNSCloseCommandWithCommandDescription] instead.
+//
+//go:fix inline
+func NewCloseCommandWithCommandDescription(commandDef INSScriptCommandDescription) NSCloseCommand {
+	return NewNSCloseCommandWithCommandDescription(commandDef)
 }
 
 // Returns a constant indicating how to deal with closing any modified

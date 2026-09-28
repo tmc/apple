@@ -127,6 +127,13 @@ func NewNSCompoundPredicate() NSCompoundPredicate {
 	return rv
 }
 
+// Deprecated: Use [NewNSCompoundPredicate] instead.
+//
+//go:fix inline
+func NewCompoundPredicate() NSCompoundPredicate {
+	return NewNSCompoundPredicate()
+}
+
 // Returns a new predicate that you form using an AND operation on the
 // predicates in a specified array.
 //
@@ -148,9 +155,16 @@ func NewNSCompoundPredicate() NSCompoundPredicate {
 // is retained (for binary compatibility).
 //
 // See: https://developer.apple.com/documentation/Foundation/NSCompoundPredicate/init(andPredicateWithSubpredicates:)
-func NewCompoundPredicateAndPredicateWithSubpredicates(subpredicates []NSPredicate) NSCompoundPredicate {
+func NewNSCompoundPredicateAndPredicateWithSubpredicates(subpredicates []NSPredicate) NSCompoundPredicate {
 	rv := objc.Send[objc.ID](objc.ID(getNSCompoundPredicateClass().class), objc.Sel("andPredicateWithSubpredicates:"), objectivec.IObjectSliceToNSArray(subpredicates))
 	return NSCompoundPredicateFromID(rv)
+}
+
+// Deprecated: Use [NewNSCompoundPredicateAndPredicateWithSubpredicates] instead.
+//
+//go:fix inline
+func NewCompoundPredicateAndPredicateWithSubpredicates(subpredicates []NSPredicate) NSCompoundPredicate {
+	return NewNSCompoundPredicateAndPredicateWithSubpredicates(subpredicates)
 }
 
 // Returns a new predicate that you form using a NOT operation on a specified
@@ -169,9 +183,16 @@ func NewCompoundPredicateAndPredicateWithSubpredicates(subpredicates []NSPredica
 // is retained (for binary compatibility).
 //
 // See: https://developer.apple.com/documentation/Foundation/NSCompoundPredicate/init(notPredicateWithSubpredicate:)
-func NewCompoundPredicateNotPredicateWithSubpredicate(predicate INSPredicate) NSCompoundPredicate {
+func NewNSCompoundPredicateNotPredicateWithSubpredicate(predicate INSPredicate) NSCompoundPredicate {
 	rv := objc.Send[objc.ID](objc.ID(getNSCompoundPredicateClass().class), objc.Sel("notPredicateWithSubpredicate:"), predicate)
 	return NSCompoundPredicateFromID(rv)
+}
+
+// Deprecated: Use [NewNSCompoundPredicateNotPredicateWithSubpredicate] instead.
+//
+//go:fix inline
+func NewCompoundPredicateNotPredicateWithSubpredicate(predicate INSPredicate) NSCompoundPredicate {
+	return NewNSCompoundPredicateNotPredicateWithSubpredicate(predicate)
 }
 
 // Returns a new predicate that you form using an OR operation on the
@@ -195,9 +216,16 @@ func NewCompoundPredicateNotPredicateWithSubpredicate(predicate INSPredicate) NS
 // is retained (for binary compatibility).
 //
 // See: https://developer.apple.com/documentation/Foundation/NSCompoundPredicate/init(orPredicateWithSubpredicates:)
-func NewCompoundPredicateOrPredicateWithSubpredicates(subpredicates []NSPredicate) NSCompoundPredicate {
+func NewNSCompoundPredicateOrPredicateWithSubpredicates(subpredicates []NSPredicate) NSCompoundPredicate {
 	rv := objc.Send[objc.ID](objc.ID(getNSCompoundPredicateClass().class), objc.Sel("orPredicateWithSubpredicates:"), objectivec.IObjectSliceToNSArray(subpredicates))
 	return NSCompoundPredicateFromID(rv)
+}
+
+// Deprecated: Use [NewNSCompoundPredicateOrPredicateWithSubpredicates] instead.
+//
+//go:fix inline
+func NewCompoundPredicateOrPredicateWithSubpredicates(subpredicates []NSPredicate) NSCompoundPredicate {
+	return NewNSCompoundPredicateOrPredicateWithSubpredicates(subpredicates)
 }
 
 // Creates a predicate by decoding from the coder you specify.
@@ -205,10 +233,17 @@ func NewCompoundPredicateOrPredicateWithSubpredicates(subpredicates []NSPredicat
 // coder: The coder to read data from.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSCompoundPredicate/init(coder:)
-func NewCompoundPredicateWithCoder(coder INSCoder) NSCompoundPredicate {
+func NewNSCompoundPredicateWithCoder(coder INSCoder) NSCompoundPredicate {
 	instance := getNSCompoundPredicateClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSCompoundPredicateFromID(rv)
+}
+
+// Deprecated: Use [NewNSCompoundPredicateWithCoder] instead.
+//
+//go:fix inline
+func NewCompoundPredicateWithCoder(coder INSCoder) NSCompoundPredicate {
+	return NewNSCompoundPredicateWithCoder(coder)
 }
 
 // Returns the receiver that a specified type initializes using predicates
@@ -230,10 +265,17 @@ func NewCompoundPredicateWithCoder(coder INSCoder) NSCompoundPredicate {
 // is retained (for binary compatibility).
 //
 // See: https://developer.apple.com/documentation/Foundation/NSCompoundPredicate/init(type:subpredicates:)
-func NewCompoundPredicateWithTypeSubpredicates(type_ NSCompoundPredicateType, subpredicates []NSPredicate) NSCompoundPredicate {
+func NewNSCompoundPredicateWithTypeSubpredicates(type_ NSCompoundPredicateType, subpredicates []NSPredicate) NSCompoundPredicate {
 	instance := getNSCompoundPredicateClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithType:subpredicates:"), type_, objectivec.IObjectSliceToNSArray(subpredicates))
 	return NSCompoundPredicateFromID(rv)
+}
+
+// Deprecated: Use [NewNSCompoundPredicateWithTypeSubpredicates] instead.
+//
+//go:fix inline
+func NewCompoundPredicateWithTypeSubpredicates(type_ NSCompoundPredicateType, subpredicates []NSPredicate) NSCompoundPredicate {
+	return NewNSCompoundPredicateWithTypeSubpredicates(type_, subpredicates)
 }
 
 // Returns the receiver that a specified type initializes using predicates

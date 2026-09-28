@@ -195,6 +195,13 @@ func NewNSCharacterSet() NSCharacterSet {
 	return rv
 }
 
+// Deprecated: Use [NewNSCharacterSet] instead.
+//
+//go:fix inline
+func NewCharacterSet() NSCharacterSet {
+	return NewNSCharacterSet()
+}
+
 // Returns a character set containing characters determined by a given bitmap
 // representation.
 //
@@ -224,9 +231,16 @@ func NewNSCharacterSet() NSCharacterSet {
 // To remove that character:
 //
 // See: https://developer.apple.com/documentation/Foundation/NSCharacterSet/init(bitmapRepresentation:)
-func NewCharacterSetWithBitmapRepresentation(data INSData) NSCharacterSet {
+func NewNSCharacterSetWithBitmapRepresentation(data INSData) NSCharacterSet {
 	rv := objc.Send[objc.ID](objc.ID(getNSCharacterSetClass().class), objc.Sel("characterSetWithBitmapRepresentation:"), data)
 	return NSCharacterSetFromID(rv)
+}
+
+// Deprecated: Use [NewNSCharacterSetWithBitmapRepresentation] instead.
+//
+//go:fix inline
+func NewCharacterSetWithBitmapRepresentation(data INSData) NSCharacterSet {
+	return NewNSCharacterSetWithBitmapRepresentation(data)
 }
 
 // Returns a character set containing the characters in a given string.
@@ -239,16 +253,30 @@ func NewCharacterSetWithBitmapRepresentation(data INSData) NSCharacterSet {
 // character set if `aString` is empty.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSCharacterSet/init(charactersIn:)
-func NewCharacterSetWithCharactersInString(aString string) NSCharacterSet {
+func NewNSCharacterSetWithCharactersInString(aString string) NSCharacterSet {
 	rv := objc.Send[objc.ID](objc.ID(getNSCharacterSetClass().class), objc.Sel("characterSetWithCharactersInString:"), objc.String(aString))
 	return NSCharacterSetFromID(rv)
 }
 
+// Deprecated: Use [NewNSCharacterSetWithCharactersInString] instead.
+//
+//go:fix inline
+func NewCharacterSetWithCharactersInString(aString string) NSCharacterSet {
+	return NewNSCharacterSetWithCharactersInString(aString)
+}
+
 // See: https://developer.apple.com/documentation/Foundation/NSCharacterSet/init(coder:)
-func NewCharacterSetWithCoder(coder INSCoder) NSCharacterSet {
+func NewNSCharacterSetWithCoder(coder INSCoder) NSCharacterSet {
 	instance := getNSCharacterSetClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSCharacterSetFromID(rv)
+}
+
+// Deprecated: Use [NewNSCharacterSetWithCoder] instead.
+//
+//go:fix inline
+func NewCharacterSetWithCoder(coder INSCoder) NSCharacterSet {
+	return NewNSCharacterSetWithCoder(coder)
 }
 
 // Returns a character set read from the bitmap representation stored in the
@@ -274,9 +302,16 @@ func NewCharacterSetWithCoder(coder INSCoder) NSCharacterSet {
 // to [NSCharacterSetClass.CharacterSetWithBitmapRepresentation].
 //
 // See: https://developer.apple.com/documentation/Foundation/NSCharacterSet/init(contentsOfFile:)
-func NewCharacterSetWithContentsOfFile(fName string) NSCharacterSet {
+func NewNSCharacterSetWithContentsOfFile(fName string) NSCharacterSet {
 	rv := objc.Send[objc.ID](objc.ID(getNSCharacterSetClass().class), objc.Sel("characterSetWithContentsOfFile:"), objc.String(fName))
 	return NSCharacterSetFromID(rv)
+}
+
+// Deprecated: Use [NewNSCharacterSetWithContentsOfFile] instead.
+//
+//go:fix inline
+func NewCharacterSetWithContentsOfFile(fName string) NSCharacterSet {
+	return NewNSCharacterSetWithContentsOfFile(fName)
 }
 
 // Returns a character set containing characters with Unicode values in a
@@ -297,9 +332,16 @@ func NewCharacterSetWithContentsOfFile(fName string) NSCharacterSet {
 // English alphabetic characters:
 //
 // See: https://developer.apple.com/documentation/Foundation/NSCharacterSet/init(range:)
-func NewCharacterSetWithRange(aRange NSRange) NSCharacterSet {
+func NewNSCharacterSetWithRange(aRange NSRange) NSCharacterSet {
 	rv := objc.Send[objc.ID](objc.ID(getNSCharacterSetClass().class), objc.Sel("characterSetWithRange:"), aRange)
 	return NSCharacterSetFromID(rv)
+}
+
+// Deprecated: Use [NewNSCharacterSetWithRange] instead.
+//
+//go:fix inline
+func NewCharacterSetWithRange(aRange NSRange) NSCharacterSet {
+	return NewNSCharacterSetWithRange(aRange)
 }
 
 // See: https://developer.apple.com/documentation/Foundation/NSCharacterSet/init(coder:)

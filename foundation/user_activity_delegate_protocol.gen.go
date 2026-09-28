@@ -114,9 +114,12 @@ type NSUserActivityDelegateConfig struct {
 
 // NewNSUserActivityDelegate creates an Objective-C object implementing the [NSUserActivityDelegate] protocol.
 //
-// Each call registers a unique Objective-C class containing only the methods
-// set in config. This means [NSObject.RespondsToSelector] works correctly
-// for optional delegate methods — only non-nil callbacks are registered.
+// The object implements only the methods set in config, so
+// [NSObject.RespondsToSelector] reports optional delegate methods
+// accurately. Objects with the same set of methods share one Objective-C
+// class, registered on first use, so creating many of them costs no
+// class or callback registration. The caller owns the returned object;
+// config is dropped when it deallocates.
 //
 // The returned [NSUserActivityDelegateObject] satisfies the [NSUserActivityDelegate] interface
 // and can be passed directly to SetDelegate and similar methods.
@@ -125,95 +128,93 @@ type NSUserActivityDelegateConfig struct {
 //
 // [Apple Documentation]: https://developer.apple.com/documentation/foundation/nsuseractivitydelegate
 func NewNSUserActivityDelegate(config NSUserActivityDelegateConfig) NSUserActivityDelegateObject {
-	n := delegateClassCounter.Add(1)
-	className := fmt.Sprintf("GoNSUserActivityDelegate_%d", n)
-
-	var methods []objc.MethodDef
-
-	if config.UserActivityDidReceiveInputStreamOutputStream != nil {
-		fn := config.UserActivityDidReceiveInputStreamOutputStream
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("userActivity:didReceiveInputStream:outputStream:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, userActivityID objc.ID, inputStreamID objc.ID, outputStreamID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("NSUserActivityDelegate", "userActivity:didReceiveInputStream:outputStream:")
-					}
-				}()
-				userActivity := NSUserActivityFromID(userActivityID)
-				inputStream := NSInputStreamFromID(inputStreamID)
-				outputStream := NSOutputStreamFromID(outputStreamID)
-				fn(userActivity, inputStream, outputStream)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.UserActivityWasContinued != nil {
-		fn := config.UserActivityWasContinued
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("userActivityWasContinued:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, userActivityID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("NSUserActivityDelegate", "userActivityWasContinued:")
-					}
-				}()
-				userActivity := NSUserActivityFromID(userActivityID)
-				fn(userActivity)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.UserActivityWillSave != nil {
-		fn := config.UserActivityWillSave
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("userActivityWillSave:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, userActivityID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("NSUserActivityDelegate", "userActivityWillSave:")
-					}
-				}()
-				userActivity := NSUserActivityFromID(userActivityID)
-				fn(userActivity)
-				_delegateDone = true
-			},
-		})
-	}
-
-	nsObjectClass := objc.GetClass("NSObject")
-	proto := objc.GetProtocol("NSUserActivityDelegate")
-
-	var protocols []*objc.Protocol
-	if proto != nil {
-		protocols = append(protocols, proto)
-	}
-
-	cls, err := objc.RegisterClass(className, nsObjectClass, protocols, nil, methods)
+	instance, err := delegateClassNSUserActivityDelegate.New(&config, []bool{
+		config.UserActivityDidReceiveInputStreamOutputStream != nil,
+		config.UserActivityWasContinued != nil,
+		config.UserActivityWillSave != nil,
+	})
 	if err != nil {
-		panic(fmt.Sprintf("NewNSUserActivityDelegate: RegisterClass %s: %v", className, err))
+		panic(fmt.Sprintf("NewNSUserActivityDelegate: %v", err))
 	}
-
-	instance := objc.ID(cls).Send(objc.RegisterName("alloc")).Send(objc.RegisterName("init"))
 	return NSUserActivityDelegateObjectFromID(instance)
 }
+
+// delegateClassNSUserActivityDelegate holds the Objective-C classes behind
+// [NewNSUserActivityDelegate]. Its methods are shared by every object and find the
+// object's [NSUserActivityDelegateConfig] with [objc.DelegateConfig].
+var delegateClassNSUserActivityDelegate = objc.NewDelegateClass("NSUserActivityDelegate",
+	objc.DelegateMethod{
+		Selector: "userActivity:didReceiveInputStream:outputStream:",
+		Fn: func(self objc.ID, _cmd objc.SEL, userActivityID objc.ID, inputStreamID objc.ID, outputStreamID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*NSUserActivityDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.UserActivityDidReceiveInputStreamOutputStream == nil {
+				return
+			}
+			fn := _delegateConfig.UserActivityDidReceiveInputStreamOutputStream
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("NSUserActivityDelegate", "userActivity:didReceiveInputStream:outputStream:")
+				}
+			}()
+			userActivity := NSUserActivityFromID(userActivityID)
+			inputStream := NSInputStreamFromID(inputStreamID)
+			outputStream := NSOutputStreamFromID(outputStreamID)
+			fn(userActivity, inputStream, outputStream)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "userActivityWasContinued:",
+		Fn: func(self objc.ID, _cmd objc.SEL, userActivityID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*NSUserActivityDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.UserActivityWasContinued == nil {
+				return
+			}
+			fn := _delegateConfig.UserActivityWasContinued
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("NSUserActivityDelegate", "userActivityWasContinued:")
+				}
+			}()
+			userActivity := NSUserActivityFromID(userActivityID)
+			fn(userActivity)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "userActivityWillSave:",
+		Fn: func(self objc.ID, _cmd objc.SEL, userActivityID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*NSUserActivityDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.UserActivityWillSave == nil {
+				return
+			}
+			fn := _delegateConfig.UserActivityWillSave
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("NSUserActivityDelegate", "userActivityWillSave:")
+				}
+			}()
+			userActivity := NSUserActivityFromID(userActivityID)
+			fn(userActivity)
+			_delegateDone = true
+		},
+	},
+)

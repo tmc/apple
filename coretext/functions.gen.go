@@ -80,10 +80,60 @@ func registerSymbol(dst *uintptr, errDst *error, handle uintptr, name, introduce
 	*errDst = nil
 }
 
+// SymbolAddress returns the address of name in CoreText, whether or not
+// this package generated a binding for it.
+//
+// What is generated is bounded by what is documented, and for a private
+// framework that is whatever a manifest happened to enumerate. The dylib
+// usually exports far more. Without this, a symbol nobody wrote down is
+// unreachable from a package that has already loaded the image holding it, and
+// the generated surface becomes a ceiling instead of a floor.
+//
+// The lookup is scoped to this framework's handle, not RTLD_DEFAULT, so a
+// symbol some other loaded image exports is not reported as this one's.
+func SymbolAddress(name string) (uintptr, error) {
+	if frameworkHandle == 0 {
+		return 0, fmt.Errorf("CoreText: symbol %s unavailable because the framework could not be loaded", name)
+	}
+	sym, err := purego.Dlsym(frameworkHandle, name)
+	if err != nil || sym == 0 {
+		return 0, missingSymbolError(name, "", err)
+	}
+	return sym, nil
+}
+
+// BindFunc binds the CoreText symbol name into fptr, which must be a
+// pointer to a func variable.
+//
+// The caller supplies the signature, and nothing checks it. A dylib records no
+// argument count or types for a C symbol, so a wrong signature here is not a
+// type error: it is the wrong number of machine words moved on a live stack,
+// and the failure surfaces somewhere else entirely. Prefer a generated binding,
+// whose signature carries recorded evidence, and reach for this only for a
+// symbol that has none.
+// purego.RegisterFunc panics on a signature it cannot lower; that is recovered
+// and returned, because an escape hatch that takes down the process on a
+// mistyped experiment is not one anybody can experiment with.
+func BindFunc(fptr any, name string) (err error) {
+	sym, err := SymbolAddress(name)
+	if err != nil {
+		return err
+	}
+	defer func() {
+		if r := recover(); r != nil {
+			err = fmt.Errorf("CoreText: bind symbol %s: %v", name, r)
+		}
+	}()
+	purego.RegisterFunc(fptr, sym)
+	return nil
+}
+
 var _cTFontCollectionCopyExclusionDescriptors func(collection CTFontCollectionRef) corefoundation.CFArrayRef
 var _cTFontCollectionCopyExclusionDescriptorsErr error
 
-func tryCTFontCollectionCopyExclusionDescriptors(collection CTFontCollectionRef) (corefoundation.CFArrayRef, error) {
+// TryCTFontCollectionCopyExclusionDescriptors is like [CTFontCollectionCopyExclusionDescriptors] but returns an error
+// instead of panicking if CTFontCollectionCopyExclusionDescriptors is unavailable at run time.
+func TryCTFontCollectionCopyExclusionDescriptors(collection CTFontCollectionRef) (corefoundation.CFArrayRef, error) {
 	if _cTFontCollectionCopyExclusionDescriptors == nil {
 		return *new(corefoundation.CFArrayRef), symbolCallError("CTFontCollectionCopyExclusionDescriptors", "10.7", _cTFontCollectionCopyExclusionDescriptorsErr)
 	}
@@ -92,9 +142,12 @@ func tryCTFontCollectionCopyExclusionDescriptors(collection CTFontCollectionRef)
 
 // CTFontCollectionCopyExclusionDescriptors retrieves the array of descriptors to exclude from the match.
 //
+// It panics if CTFontCollectionCopyExclusionDescriptors is unavailable at run time;
+// use [TryCTFontCollectionCopyExclusionDescriptors] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/CoreText/CTFontCollectionCopyExclusionDescriptors(_:)
 func CTFontCollectionCopyExclusionDescriptors(collection CTFontCollectionRef) corefoundation.CFArrayRef {
-	result, callErr := tryCTFontCollectionCopyExclusionDescriptors(collection)
+	result, callErr := TryCTFontCollectionCopyExclusionDescriptors(collection)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -104,7 +157,9 @@ func CTFontCollectionCopyExclusionDescriptors(collection CTFontCollectionRef) co
 var _cTFontCollectionCopyFontAttribute func(collection CTFontCollectionRef, attributeName corefoundation.CFStringRef, options CTFontCollectionCopyOptions) corefoundation.CFArrayRef
 var _cTFontCollectionCopyFontAttributeErr error
 
-func tryCTFontCollectionCopyFontAttribute(collection CTFontCollectionRef, attributeName corefoundation.CFStringRef, options CTFontCollectionCopyOptions) (corefoundation.CFArrayRef, error) {
+// TryCTFontCollectionCopyFontAttribute is like [CTFontCollectionCopyFontAttribute] but returns an error
+// instead of panicking if CTFontCollectionCopyFontAttribute is unavailable at run time.
+func TryCTFontCollectionCopyFontAttribute(collection CTFontCollectionRef, attributeName corefoundation.CFStringRef, options CTFontCollectionCopyOptions) (corefoundation.CFArrayRef, error) {
 	if _cTFontCollectionCopyFontAttribute == nil {
 		return *new(corefoundation.CFArrayRef), symbolCallError("CTFontCollectionCopyFontAttribute", "10.7", _cTFontCollectionCopyFontAttributeErr)
 	}
@@ -113,9 +168,12 @@ func tryCTFontCollectionCopyFontAttribute(collection CTFontCollectionRef, attrib
 
 // CTFontCollectionCopyFontAttribute retrieves an array of font descriptor attribute values.
 //
+// It panics if CTFontCollectionCopyFontAttribute is unavailable at run time;
+// use [TryCTFontCollectionCopyFontAttribute] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/CoreText/CTFontCollectionCopyFontAttribute(_:_:_:)
 func CTFontCollectionCopyFontAttribute(collection CTFontCollectionRef, attributeName corefoundation.CFStringRef, options CTFontCollectionCopyOptions) corefoundation.CFArrayRef {
-	result, callErr := tryCTFontCollectionCopyFontAttribute(collection, attributeName, options)
+	result, callErr := TryCTFontCollectionCopyFontAttribute(collection, attributeName, options)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -125,7 +183,9 @@ func CTFontCollectionCopyFontAttribute(collection CTFontCollectionRef, attribute
 var _cTFontCollectionCopyFontAttributes func(collection CTFontCollectionRef, attributeNames corefoundation.CFSetRef, options CTFontCollectionCopyOptions) corefoundation.CFArrayRef
 var _cTFontCollectionCopyFontAttributesErr error
 
-func tryCTFontCollectionCopyFontAttributes(collection CTFontCollectionRef, attributeNames corefoundation.CFSetRef, options CTFontCollectionCopyOptions) (corefoundation.CFArrayRef, error) {
+// TryCTFontCollectionCopyFontAttributes is like [CTFontCollectionCopyFontAttributes] but returns an error
+// instead of panicking if CTFontCollectionCopyFontAttributes is unavailable at run time.
+func TryCTFontCollectionCopyFontAttributes(collection CTFontCollectionRef, attributeNames corefoundation.CFSetRef, options CTFontCollectionCopyOptions) (corefoundation.CFArrayRef, error) {
 	if _cTFontCollectionCopyFontAttributes == nil {
 		return *new(corefoundation.CFArrayRef), symbolCallError("CTFontCollectionCopyFontAttributes", "10.7", _cTFontCollectionCopyFontAttributesErr)
 	}
@@ -134,9 +194,12 @@ func tryCTFontCollectionCopyFontAttributes(collection CTFontCollectionRef, attri
 
 // CTFontCollectionCopyFontAttributes retrieves an array of dictionaries containing font descriptor attribute values.
 //
+// It panics if CTFontCollectionCopyFontAttributes is unavailable at run time;
+// use [TryCTFontCollectionCopyFontAttributes] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/CoreText/CTFontCollectionCopyFontAttributes(_:_:_:)
 func CTFontCollectionCopyFontAttributes(collection CTFontCollectionRef, attributeNames corefoundation.CFSetRef, options CTFontCollectionCopyOptions) corefoundation.CFArrayRef {
-	result, callErr := tryCTFontCollectionCopyFontAttributes(collection, attributeNames, options)
+	result, callErr := TryCTFontCollectionCopyFontAttributes(collection, attributeNames, options)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -146,7 +209,9 @@ func CTFontCollectionCopyFontAttributes(collection CTFontCollectionRef, attribut
 var _cTFontCollectionCopyQueryDescriptors func(collection CTFontCollectionRef) corefoundation.CFArrayRef
 var _cTFontCollectionCopyQueryDescriptorsErr error
 
-func tryCTFontCollectionCopyQueryDescriptors(collection CTFontCollectionRef) (corefoundation.CFArrayRef, error) {
+// TryCTFontCollectionCopyQueryDescriptors is like [CTFontCollectionCopyQueryDescriptors] but returns an error
+// instead of panicking if CTFontCollectionCopyQueryDescriptors is unavailable at run time.
+func TryCTFontCollectionCopyQueryDescriptors(collection CTFontCollectionRef) (corefoundation.CFArrayRef, error) {
 	if _cTFontCollectionCopyQueryDescriptors == nil {
 		return *new(corefoundation.CFArrayRef), symbolCallError("CTFontCollectionCopyQueryDescriptors", "10.7", _cTFontCollectionCopyQueryDescriptorsErr)
 	}
@@ -155,9 +220,12 @@ func tryCTFontCollectionCopyQueryDescriptors(collection CTFontCollectionRef) (co
 
 // CTFontCollectionCopyQueryDescriptors retrieves the array of descriptors for font matching.
 //
+// It panics if CTFontCollectionCopyQueryDescriptors is unavailable at run time;
+// use [TryCTFontCollectionCopyQueryDescriptors] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/CoreText/CTFontCollectionCopyQueryDescriptors(_:)
 func CTFontCollectionCopyQueryDescriptors(collection CTFontCollectionRef) corefoundation.CFArrayRef {
-	result, callErr := tryCTFontCollectionCopyQueryDescriptors(collection)
+	result, callErr := TryCTFontCollectionCopyQueryDescriptors(collection)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -167,7 +235,9 @@ func CTFontCollectionCopyQueryDescriptors(collection CTFontCollectionRef) corefo
 var _cTFontCollectionCreateCopyWithFontDescriptors func(original CTFontCollectionRef, queryDescriptors corefoundation.CFArrayRef, options corefoundation.CFDictionaryRef) CTFontCollectionRef
 var _cTFontCollectionCreateCopyWithFontDescriptorsErr error
 
-func tryCTFontCollectionCreateCopyWithFontDescriptors(original CTFontCollectionRef, queryDescriptors corefoundation.CFArrayRef, options corefoundation.CFDictionaryRef) (CTFontCollectionRef, error) {
+// TryCTFontCollectionCreateCopyWithFontDescriptors is like [CTFontCollectionCreateCopyWithFontDescriptors] but returns an error
+// instead of panicking if CTFontCollectionCreateCopyWithFontDescriptors is unavailable at run time.
+func TryCTFontCollectionCreateCopyWithFontDescriptors(original CTFontCollectionRef, queryDescriptors corefoundation.CFArrayRef, options corefoundation.CFDictionaryRef) (CTFontCollectionRef, error) {
 	if _cTFontCollectionCreateCopyWithFontDescriptors == nil {
 		return *new(CTFontCollectionRef), symbolCallError("CTFontCollectionCreateCopyWithFontDescriptors", "10.5", _cTFontCollectionCreateCopyWithFontDescriptorsErr)
 	}
@@ -176,9 +246,12 @@ func tryCTFontCollectionCreateCopyWithFontDescriptors(original CTFontCollectionR
 
 // CTFontCollectionCreateCopyWithFontDescriptors returns a copy of the original collection augmented with the given new font descriptors.
 //
+// It panics if CTFontCollectionCreateCopyWithFontDescriptors is unavailable at run time;
+// use [TryCTFontCollectionCreateCopyWithFontDescriptors] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/CoreText/CTFontCollectionCreateCopyWithFontDescriptors(_:_:_:)
 func CTFontCollectionCreateCopyWithFontDescriptors(original CTFontCollectionRef, queryDescriptors corefoundation.CFArrayRef, options corefoundation.CFDictionaryRef) CTFontCollectionRef {
-	result, callErr := tryCTFontCollectionCreateCopyWithFontDescriptors(original, queryDescriptors, options)
+	result, callErr := TryCTFontCollectionCreateCopyWithFontDescriptors(original, queryDescriptors, options)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -188,7 +261,9 @@ func CTFontCollectionCreateCopyWithFontDescriptors(original CTFontCollectionRef,
 var _cTFontCollectionCreateFromAvailableFonts func(options corefoundation.CFDictionaryRef) CTFontCollectionRef
 var _cTFontCollectionCreateFromAvailableFontsErr error
 
-func tryCTFontCollectionCreateFromAvailableFonts(options corefoundation.CFDictionaryRef) (CTFontCollectionRef, error) {
+// TryCTFontCollectionCreateFromAvailableFonts is like [CTFontCollectionCreateFromAvailableFonts] but returns an error
+// instead of panicking if CTFontCollectionCreateFromAvailableFonts is unavailable at run time.
+func TryCTFontCollectionCreateFromAvailableFonts(options corefoundation.CFDictionaryRef) (CTFontCollectionRef, error) {
 	if _cTFontCollectionCreateFromAvailableFonts == nil {
 		return *new(CTFontCollectionRef), symbolCallError("CTFontCollectionCreateFromAvailableFonts", "10.5", _cTFontCollectionCreateFromAvailableFontsErr)
 	}
@@ -197,9 +272,12 @@ func tryCTFontCollectionCreateFromAvailableFonts(options corefoundation.CFDictio
 
 // CTFontCollectionCreateFromAvailableFonts returns a new font collection containing all available fonts.
 //
+// It panics if CTFontCollectionCreateFromAvailableFonts is unavailable at run time;
+// use [TryCTFontCollectionCreateFromAvailableFonts] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/CoreText/CTFontCollectionCreateFromAvailableFonts(_:)
 func CTFontCollectionCreateFromAvailableFonts(options corefoundation.CFDictionaryRef) CTFontCollectionRef {
-	result, callErr := tryCTFontCollectionCreateFromAvailableFonts(options)
+	result, callErr := TryCTFontCollectionCreateFromAvailableFonts(options)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -209,7 +287,9 @@ func CTFontCollectionCreateFromAvailableFonts(options corefoundation.CFDictionar
 var _cTFontCollectionCreateMatchingFontDescriptors func(collection CTFontCollectionRef) corefoundation.CFArrayRef
 var _cTFontCollectionCreateMatchingFontDescriptorsErr error
 
-func tryCTFontCollectionCreateMatchingFontDescriptors(collection CTFontCollectionRef) (corefoundation.CFArrayRef, error) {
+// TryCTFontCollectionCreateMatchingFontDescriptors is like [CTFontCollectionCreateMatchingFontDescriptors] but returns an error
+// instead of panicking if CTFontCollectionCreateMatchingFontDescriptors is unavailable at run time.
+func TryCTFontCollectionCreateMatchingFontDescriptors(collection CTFontCollectionRef) (corefoundation.CFArrayRef, error) {
 	if _cTFontCollectionCreateMatchingFontDescriptors == nil {
 		return *new(corefoundation.CFArrayRef), symbolCallError("CTFontCollectionCreateMatchingFontDescriptors", "10.5", _cTFontCollectionCreateMatchingFontDescriptorsErr)
 	}
@@ -218,9 +298,12 @@ func tryCTFontCollectionCreateMatchingFontDescriptors(collection CTFontCollectio
 
 // CTFontCollectionCreateMatchingFontDescriptors returns an array of font descriptors matching the collection.
 //
+// It panics if CTFontCollectionCreateMatchingFontDescriptors is unavailable at run time;
+// use [TryCTFontCollectionCreateMatchingFontDescriptors] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/CoreText/CTFontCollectionCreateMatchingFontDescriptors(_:)
 func CTFontCollectionCreateMatchingFontDescriptors(collection CTFontCollectionRef) corefoundation.CFArrayRef {
-	result, callErr := tryCTFontCollectionCreateMatchingFontDescriptors(collection)
+	result, callErr := TryCTFontCollectionCreateMatchingFontDescriptors(collection)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -230,7 +313,9 @@ func CTFontCollectionCreateMatchingFontDescriptors(collection CTFontCollectionRe
 var _cTFontCollectionCreateMatchingFontDescriptorsForFamily func(collection CTFontCollectionRef, familyName corefoundation.CFStringRef, options corefoundation.CFDictionaryRef) corefoundation.CFArrayRef
 var _cTFontCollectionCreateMatchingFontDescriptorsForFamilyErr error
 
-func tryCTFontCollectionCreateMatchingFontDescriptorsForFamily(collection CTFontCollectionRef, familyName corefoundation.CFStringRef, options corefoundation.CFDictionaryRef) (corefoundation.CFArrayRef, error) {
+// TryCTFontCollectionCreateMatchingFontDescriptorsForFamily is like [CTFontCollectionCreateMatchingFontDescriptorsForFamily] but returns an error
+// instead of panicking if CTFontCollectionCreateMatchingFontDescriptorsForFamily is unavailable at run time.
+func TryCTFontCollectionCreateMatchingFontDescriptorsForFamily(collection CTFontCollectionRef, familyName corefoundation.CFStringRef, options corefoundation.CFDictionaryRef) (corefoundation.CFArrayRef, error) {
 	if _cTFontCollectionCreateMatchingFontDescriptorsForFamily == nil {
 		return *new(corefoundation.CFArrayRef), symbolCallError("CTFontCollectionCreateMatchingFontDescriptorsForFamily", "10.7", _cTFontCollectionCreateMatchingFontDescriptorsForFamilyErr)
 	}
@@ -239,9 +324,12 @@ func tryCTFontCollectionCreateMatchingFontDescriptorsForFamily(collection CTFont
 
 // CTFontCollectionCreateMatchingFontDescriptorsForFamily retrieves an array of font descriptors that match the specified family, one descriptor for each style in the collection.
 //
+// It panics if CTFontCollectionCreateMatchingFontDescriptorsForFamily is unavailable at run time;
+// use [TryCTFontCollectionCreateMatchingFontDescriptorsForFamily] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/CoreText/CTFontCollectionCreateMatchingFontDescriptorsForFamily(_:_:_:)
 func CTFontCollectionCreateMatchingFontDescriptorsForFamily(collection CTFontCollectionRef, familyName corefoundation.CFStringRef, options corefoundation.CFDictionaryRef) corefoundation.CFArrayRef {
-	result, callErr := tryCTFontCollectionCreateMatchingFontDescriptorsForFamily(collection, familyName, options)
+	result, callErr := TryCTFontCollectionCreateMatchingFontDescriptorsForFamily(collection, familyName, options)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -251,7 +339,9 @@ func CTFontCollectionCreateMatchingFontDescriptorsForFamily(collection CTFontCol
 var _cTFontCollectionCreateMatchingFontDescriptorsSortedWithCallback func(collection CTFontCollectionRef, sortCallback CTFontCollectionSortDescriptorsCallback, refCon uintptr) corefoundation.CFArrayRef
 var _cTFontCollectionCreateMatchingFontDescriptorsSortedWithCallbackErr error
 
-func tryCTFontCollectionCreateMatchingFontDescriptorsSortedWithCallback(collection CTFontCollectionRef, sortCallback CTFontCollectionSortDescriptorsCallback, refCon uintptr) (corefoundation.CFArrayRef, error) {
+// TryCTFontCollectionCreateMatchingFontDescriptorsSortedWithCallback is like [CTFontCollectionCreateMatchingFontDescriptorsSortedWithCallback] but returns an error
+// instead of panicking if CTFontCollectionCreateMatchingFontDescriptorsSortedWithCallback is unavailable at run time.
+func TryCTFontCollectionCreateMatchingFontDescriptorsSortedWithCallback(collection CTFontCollectionRef, sortCallback CTFontCollectionSortDescriptorsCallback, refCon uintptr) (corefoundation.CFArrayRef, error) {
 	if _cTFontCollectionCreateMatchingFontDescriptorsSortedWithCallback == nil {
 		return *new(corefoundation.CFArrayRef), symbolCallError("CTFontCollectionCreateMatchingFontDescriptorsSortedWithCallback", "10.5", _cTFontCollectionCreateMatchingFontDescriptorsSortedWithCallbackErr)
 	}
@@ -260,9 +350,12 @@ func tryCTFontCollectionCreateMatchingFontDescriptorsSortedWithCallback(collecti
 
 // CTFontCollectionCreateMatchingFontDescriptorsSortedWithCallback returns the array of matching font descriptors sorted with the callback function.
 //
+// It panics if CTFontCollectionCreateMatchingFontDescriptorsSortedWithCallback is unavailable at run time;
+// use [TryCTFontCollectionCreateMatchingFontDescriptorsSortedWithCallback] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/CoreText/CTFontCollectionCreateMatchingFontDescriptorsSortedWithCallback(_:_:_:)
 func CTFontCollectionCreateMatchingFontDescriptorsSortedWithCallback(collection CTFontCollectionRef, sortCallback CTFontCollectionSortDescriptorsCallback, refCon uintptr) corefoundation.CFArrayRef {
-	result, callErr := tryCTFontCollectionCreateMatchingFontDescriptorsSortedWithCallback(collection, sortCallback, refCon)
+	result, callErr := TryCTFontCollectionCreateMatchingFontDescriptorsSortedWithCallback(collection, sortCallback, refCon)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -272,7 +365,9 @@ func CTFontCollectionCreateMatchingFontDescriptorsSortedWithCallback(collection 
 var _cTFontCollectionCreateMatchingFontDescriptorsWithOptions func(collection CTFontCollectionRef, options corefoundation.CFDictionaryRef) corefoundation.CFArrayRef
 var _cTFontCollectionCreateMatchingFontDescriptorsWithOptionsErr error
 
-func tryCTFontCollectionCreateMatchingFontDescriptorsWithOptions(collection CTFontCollectionRef, options corefoundation.CFDictionaryRef) (corefoundation.CFArrayRef, error) {
+// TryCTFontCollectionCreateMatchingFontDescriptorsWithOptions is like [CTFontCollectionCreateMatchingFontDescriptorsWithOptions] but returns an error
+// instead of panicking if CTFontCollectionCreateMatchingFontDescriptorsWithOptions is unavailable at run time.
+func TryCTFontCollectionCreateMatchingFontDescriptorsWithOptions(collection CTFontCollectionRef, options corefoundation.CFDictionaryRef) (corefoundation.CFArrayRef, error) {
 	if _cTFontCollectionCreateMatchingFontDescriptorsWithOptions == nil {
 		return *new(corefoundation.CFArrayRef), symbolCallError("CTFontCollectionCreateMatchingFontDescriptorsWithOptions", "10.7", _cTFontCollectionCreateMatchingFontDescriptorsWithOptionsErr)
 	}
@@ -281,9 +376,12 @@ func tryCTFontCollectionCreateMatchingFontDescriptorsWithOptions(collection CTFo
 
 // CTFontCollectionCreateMatchingFontDescriptorsWithOptions creates an array of font descriptors that match the specified collection.
 //
+// It panics if CTFontCollectionCreateMatchingFontDescriptorsWithOptions is unavailable at run time;
+// use [TryCTFontCollectionCreateMatchingFontDescriptorsWithOptions] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/CoreText/CTFontCollectionCreateMatchingFontDescriptorsWithOptions(_:_:)
 func CTFontCollectionCreateMatchingFontDescriptorsWithOptions(collection CTFontCollectionRef, options corefoundation.CFDictionaryRef) corefoundation.CFArrayRef {
-	result, callErr := tryCTFontCollectionCreateMatchingFontDescriptorsWithOptions(collection, options)
+	result, callErr := TryCTFontCollectionCreateMatchingFontDescriptorsWithOptions(collection, options)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -293,7 +391,9 @@ func CTFontCollectionCreateMatchingFontDescriptorsWithOptions(collection CTFontC
 var _cTFontCollectionCreateMutableCopy func(original CTFontCollectionRef) CTMutableFontCollectionRef
 var _cTFontCollectionCreateMutableCopyErr error
 
-func tryCTFontCollectionCreateMutableCopy(original CTFontCollectionRef) (CTMutableFontCollectionRef, error) {
+// TryCTFontCollectionCreateMutableCopy is like [CTFontCollectionCreateMutableCopy] but returns an error
+// instead of panicking if CTFontCollectionCreateMutableCopy is unavailable at run time.
+func TryCTFontCollectionCreateMutableCopy(original CTFontCollectionRef) (CTMutableFontCollectionRef, error) {
 	if _cTFontCollectionCreateMutableCopy == nil {
 		return *new(CTMutableFontCollectionRef), symbolCallError("CTFontCollectionCreateMutableCopy", "10.7", _cTFontCollectionCreateMutableCopyErr)
 	}
@@ -302,9 +402,12 @@ func tryCTFontCollectionCreateMutableCopy(original CTFontCollectionRef) (CTMutab
 
 // CTFontCollectionCreateMutableCopy creates a mutable copy of the original collection.
 //
+// It panics if CTFontCollectionCreateMutableCopy is unavailable at run time;
+// use [TryCTFontCollectionCreateMutableCopy] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/CoreText/CTFontCollectionCreateMutableCopy(_:)
 func CTFontCollectionCreateMutableCopy(original CTFontCollectionRef) CTMutableFontCollectionRef {
-	result, callErr := tryCTFontCollectionCreateMutableCopy(original)
+	result, callErr := TryCTFontCollectionCreateMutableCopy(original)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -314,7 +417,9 @@ func CTFontCollectionCreateMutableCopy(original CTFontCollectionRef) CTMutableFo
 var _cTFontCollectionCreateWithFontDescriptors func(queryDescriptors corefoundation.CFArrayRef, options corefoundation.CFDictionaryRef) CTFontCollectionRef
 var _cTFontCollectionCreateWithFontDescriptorsErr error
 
-func tryCTFontCollectionCreateWithFontDescriptors(queryDescriptors corefoundation.CFArrayRef, options corefoundation.CFDictionaryRef) (CTFontCollectionRef, error) {
+// TryCTFontCollectionCreateWithFontDescriptors is like [CTFontCollectionCreateWithFontDescriptors] but returns an error
+// instead of panicking if CTFontCollectionCreateWithFontDescriptors is unavailable at run time.
+func TryCTFontCollectionCreateWithFontDescriptors(queryDescriptors corefoundation.CFArrayRef, options corefoundation.CFDictionaryRef) (CTFontCollectionRef, error) {
 	if _cTFontCollectionCreateWithFontDescriptors == nil {
 		return *new(CTFontCollectionRef), symbolCallError("CTFontCollectionCreateWithFontDescriptors", "10.5", _cTFontCollectionCreateWithFontDescriptorsErr)
 	}
@@ -323,9 +428,12 @@ func tryCTFontCollectionCreateWithFontDescriptors(queryDescriptors corefoundatio
 
 // CTFontCollectionCreateWithFontDescriptors returns a new font collection based on the given array of font descriptors.
 //
+// It panics if CTFontCollectionCreateWithFontDescriptors is unavailable at run time;
+// use [TryCTFontCollectionCreateWithFontDescriptors] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/CoreText/CTFontCollectionCreateWithFontDescriptors(_:_:)
 func CTFontCollectionCreateWithFontDescriptors(queryDescriptors corefoundation.CFArrayRef, options corefoundation.CFDictionaryRef) CTFontCollectionRef {
-	result, callErr := tryCTFontCollectionCreateWithFontDescriptors(queryDescriptors, options)
+	result, callErr := TryCTFontCollectionCreateWithFontDescriptors(queryDescriptors, options)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -335,7 +443,9 @@ func CTFontCollectionCreateWithFontDescriptors(queryDescriptors corefoundation.C
 var _cTFontCollectionGetTypeID func() uint
 var _cTFontCollectionGetTypeIDErr error
 
-func tryCTFontCollectionGetTypeID() (uint, error) {
+// TryCTFontCollectionGetTypeID is like [CTFontCollectionGetTypeID] but returns an error
+// instead of panicking if CTFontCollectionGetTypeID is unavailable at run time.
+func TryCTFontCollectionGetTypeID() (uint, error) {
 	if _cTFontCollectionGetTypeID == nil {
 		return 0, symbolCallError("CTFontCollectionGetTypeID", "10.5", _cTFontCollectionGetTypeIDErr)
 	}
@@ -344,9 +454,12 @@ func tryCTFontCollectionGetTypeID() (uint, error) {
 
 // CTFontCollectionGetTypeID returns the type identifier for Core Text font collection references.
 //
+// It panics if CTFontCollectionGetTypeID is unavailable at run time;
+// use [TryCTFontCollectionGetTypeID] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/CoreText/CTFontCollectionGetTypeID()
 func CTFontCollectionGetTypeID() uint {
-	result, callErr := tryCTFontCollectionGetTypeID()
+	result, callErr := TryCTFontCollectionGetTypeID()
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -356,7 +469,9 @@ func CTFontCollectionGetTypeID() uint {
 var _cTFontCollectionSetExclusionDescriptors func(collection CTMutableFontCollectionRef, descriptors corefoundation.CFArrayRef)
 var _cTFontCollectionSetExclusionDescriptorsErr error
 
-func tryCTFontCollectionSetExclusionDescriptors(collection CTMutableFontCollectionRef, descriptors corefoundation.CFArrayRef) error {
+// TryCTFontCollectionSetExclusionDescriptors is like [CTFontCollectionSetExclusionDescriptors] but returns an error
+// instead of panicking if CTFontCollectionSetExclusionDescriptors is unavailable at run time.
+func TryCTFontCollectionSetExclusionDescriptors(collection CTMutableFontCollectionRef, descriptors corefoundation.CFArrayRef) error {
 	if _cTFontCollectionSetExclusionDescriptors == nil {
 		return symbolCallError("CTFontCollectionSetExclusionDescriptors", "10.7", _cTFontCollectionSetExclusionDescriptorsErr)
 	}
@@ -366,9 +481,12 @@ func tryCTFontCollectionSetExclusionDescriptors(collection CTMutableFontCollecti
 
 // CTFontCollectionSetExclusionDescriptors replaces the array of descriptors to exclude from the match.
 //
+// It panics if CTFontCollectionSetExclusionDescriptors is unavailable at run time;
+// use [TryCTFontCollectionSetExclusionDescriptors] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/CoreText/CTFontCollectionSetExclusionDescriptors(_:_:)
 func CTFontCollectionSetExclusionDescriptors(collection CTMutableFontCollectionRef, descriptors corefoundation.CFArrayRef) {
-	if callErr := tryCTFontCollectionSetExclusionDescriptors(collection, descriptors); callErr != nil {
+	if callErr := TryCTFontCollectionSetExclusionDescriptors(collection, descriptors); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -376,7 +494,9 @@ func CTFontCollectionSetExclusionDescriptors(collection CTMutableFontCollectionR
 var _cTFontCollectionSetQueryDescriptors func(collection CTMutableFontCollectionRef, descriptors corefoundation.CFArrayRef)
 var _cTFontCollectionSetQueryDescriptorsErr error
 
-func tryCTFontCollectionSetQueryDescriptors(collection CTMutableFontCollectionRef, descriptors corefoundation.CFArrayRef) error {
+// TryCTFontCollectionSetQueryDescriptors is like [CTFontCollectionSetQueryDescriptors] but returns an error
+// instead of panicking if CTFontCollectionSetQueryDescriptors is unavailable at run time.
+func TryCTFontCollectionSetQueryDescriptors(collection CTMutableFontCollectionRef, descriptors corefoundation.CFArrayRef) error {
 	if _cTFontCollectionSetQueryDescriptors == nil {
 		return symbolCallError("CTFontCollectionSetQueryDescriptors", "10.7", _cTFontCollectionSetQueryDescriptorsErr)
 	}
@@ -386,9 +506,12 @@ func tryCTFontCollectionSetQueryDescriptors(collection CTMutableFontCollectionRe
 
 // CTFontCollectionSetQueryDescriptors replaces the array of descriptors for font matching.
 //
+// It panics if CTFontCollectionSetQueryDescriptors is unavailable at run time;
+// use [TryCTFontCollectionSetQueryDescriptors] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/CoreText/CTFontCollectionSetQueryDescriptors(_:_:)
 func CTFontCollectionSetQueryDescriptors(collection CTMutableFontCollectionRef, descriptors corefoundation.CFArrayRef) {
-	if callErr := tryCTFontCollectionSetQueryDescriptors(collection, descriptors); callErr != nil {
+	if callErr := TryCTFontCollectionSetQueryDescriptors(collection, descriptors); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -396,7 +519,9 @@ func CTFontCollectionSetQueryDescriptors(collection CTMutableFontCollectionRef, 
 var _cTFontCopyAttribute func(font CTFontRef, attribute corefoundation.CFStringRef) corefoundation.CFTypeRef
 var _cTFontCopyAttributeErr error
 
-func tryCTFontCopyAttribute(font CTFontRef, attribute corefoundation.CFStringRef) (corefoundation.CFTypeRef, error) {
+// TryCTFontCopyAttribute is like [CTFontCopyAttribute] but returns an error
+// instead of panicking if CTFontCopyAttribute is unavailable at run time.
+func TryCTFontCopyAttribute(font CTFontRef, attribute corefoundation.CFStringRef) (corefoundation.CFTypeRef, error) {
 	if _cTFontCopyAttribute == nil {
 		return *new(corefoundation.CFTypeRef), symbolCallError("CTFontCopyAttribute", "10.5", _cTFontCopyAttributeErr)
 	}
@@ -405,9 +530,12 @@ func tryCTFontCopyAttribute(font CTFontRef, attribute corefoundation.CFStringRef
 
 // CTFontCopyAttribute returns the value associated with an arbitrary attribute of the given font.
 //
+// It panics if CTFontCopyAttribute is unavailable at run time;
+// use [TryCTFontCopyAttribute] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/CoreText/CTFontCopyAttribute(_:_:)
 func CTFontCopyAttribute(font CTFontRef, attribute corefoundation.CFStringRef) corefoundation.CFTypeRef {
-	result, callErr := tryCTFontCopyAttribute(font, attribute)
+	result, callErr := TryCTFontCopyAttribute(font, attribute)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -417,7 +545,9 @@ func CTFontCopyAttribute(font CTFontRef, attribute corefoundation.CFStringRef) c
 var _cTFontCopyAvailableTables func(font CTFontRef, options CTFontTableOptions) corefoundation.CFArrayRef
 var _cTFontCopyAvailableTablesErr error
 
-func tryCTFontCopyAvailableTables(font CTFontRef, options CTFontTableOptions) (corefoundation.CFArrayRef, error) {
+// TryCTFontCopyAvailableTables is like [CTFontCopyAvailableTables] but returns an error
+// instead of panicking if CTFontCopyAvailableTables is unavailable at run time.
+func TryCTFontCopyAvailableTables(font CTFontRef, options CTFontTableOptions) (corefoundation.CFArrayRef, error) {
 	if _cTFontCopyAvailableTables == nil {
 		return *new(corefoundation.CFArrayRef), symbolCallError("CTFontCopyAvailableTables", "10.5", _cTFontCopyAvailableTablesErr)
 	}
@@ -426,9 +556,12 @@ func tryCTFontCopyAvailableTables(font CTFontRef, options CTFontTableOptions) (c
 
 // CTFontCopyAvailableTables returns an array of font table tags.
 //
+// It panics if CTFontCopyAvailableTables is unavailable at run time;
+// use [TryCTFontCopyAvailableTables] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/CoreText/CTFontCopyAvailableTables(_:_:)
 func CTFontCopyAvailableTables(font CTFontRef, options CTFontTableOptions) corefoundation.CFArrayRef {
-	result, callErr := tryCTFontCopyAvailableTables(font, options)
+	result, callErr := TryCTFontCopyAvailableTables(font, options)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -438,7 +571,9 @@ func CTFontCopyAvailableTables(font CTFontRef, options CTFontTableOptions) coref
 var _cTFontCopyCharacterSet func(font CTFontRef) corefoundation.CFCharacterSet
 var _cTFontCopyCharacterSetErr error
 
-func tryCTFontCopyCharacterSet(font CTFontRef) (corefoundation.CFCharacterSet, error) {
+// TryCTFontCopyCharacterSet is like [CTFontCopyCharacterSet] but returns an error
+// instead of panicking if CTFontCopyCharacterSet is unavailable at run time.
+func TryCTFontCopyCharacterSet(font CTFontRef) (corefoundation.CFCharacterSet, error) {
 	if _cTFontCopyCharacterSet == nil {
 		return *new(corefoundation.CFCharacterSet), symbolCallError("CTFontCopyCharacterSet", "10.5", _cTFontCopyCharacterSetErr)
 	}
@@ -447,9 +582,12 @@ func tryCTFontCopyCharacterSet(font CTFontRef) (corefoundation.CFCharacterSet, e
 
 // CTFontCopyCharacterSet returns the Unicode character set of the font.
 //
+// It panics if CTFontCopyCharacterSet is unavailable at run time;
+// use [TryCTFontCopyCharacterSet] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/CoreText/CTFontCopyCharacterSet(_:)
 func CTFontCopyCharacterSet(font CTFontRef) corefoundation.CFCharacterSet {
-	result, callErr := tryCTFontCopyCharacterSet(font)
+	result, callErr := TryCTFontCopyCharacterSet(font)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -459,7 +597,9 @@ func CTFontCopyCharacterSet(font CTFontRef) corefoundation.CFCharacterSet {
 var _cTFontCopyDefaultCascadeListForLanguages func(font CTFontRef, languagePrefList corefoundation.CFArrayRef) corefoundation.CFArrayRef
 var _cTFontCopyDefaultCascadeListForLanguagesErr error
 
-func tryCTFontCopyDefaultCascadeListForLanguages(font CTFontRef, languagePrefList corefoundation.CFArrayRef) (corefoundation.CFArrayRef, error) {
+// TryCTFontCopyDefaultCascadeListForLanguages is like [CTFontCopyDefaultCascadeListForLanguages] but returns an error
+// instead of panicking if CTFontCopyDefaultCascadeListForLanguages is unavailable at run time.
+func TryCTFontCopyDefaultCascadeListForLanguages(font CTFontRef, languagePrefList corefoundation.CFArrayRef) (corefoundation.CFArrayRef, error) {
 	if _cTFontCopyDefaultCascadeListForLanguages == nil {
 		return *new(corefoundation.CFArrayRef), symbolCallError("CTFontCopyDefaultCascadeListForLanguages", "10.8", _cTFontCopyDefaultCascadeListForLanguagesErr)
 	}
@@ -468,9 +608,12 @@ func tryCTFontCopyDefaultCascadeListForLanguages(font CTFontRef, languagePrefLis
 
 // CTFontCopyDefaultCascadeListForLanguages retrieves an ordered list of font substitution preferences.
 //
+// It panics if CTFontCopyDefaultCascadeListForLanguages is unavailable at run time;
+// use [TryCTFontCopyDefaultCascadeListForLanguages] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/CoreText/CTFontCopyDefaultCascadeListForLanguages(_:_:)
 func CTFontCopyDefaultCascadeListForLanguages(font CTFontRef, languagePrefList corefoundation.CFArrayRef) corefoundation.CFArrayRef {
-	result, callErr := tryCTFontCopyDefaultCascadeListForLanguages(font, languagePrefList)
+	result, callErr := TryCTFontCopyDefaultCascadeListForLanguages(font, languagePrefList)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -480,7 +623,9 @@ func CTFontCopyDefaultCascadeListForLanguages(font CTFontRef, languagePrefList c
 var _cTFontCopyDisplayName func(font CTFontRef) corefoundation.CFStringRef
 var _cTFontCopyDisplayNameErr error
 
-func tryCTFontCopyDisplayName(font CTFontRef) (corefoundation.CFStringRef, error) {
+// TryCTFontCopyDisplayName is like [CTFontCopyDisplayName] but returns an error
+// instead of panicking if CTFontCopyDisplayName is unavailable at run time.
+func TryCTFontCopyDisplayName(font CTFontRef) (corefoundation.CFStringRef, error) {
 	if _cTFontCopyDisplayName == nil {
 		return *new(corefoundation.CFStringRef), symbolCallError("CTFontCopyDisplayName", "10.5", _cTFontCopyDisplayNameErr)
 	}
@@ -489,9 +634,12 @@ func tryCTFontCopyDisplayName(font CTFontRef) (corefoundation.CFStringRef, error
 
 // CTFontCopyDisplayName returns the display name of the given font.
 //
+// It panics if CTFontCopyDisplayName is unavailable at run time;
+// use [TryCTFontCopyDisplayName] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/CoreText/CTFontCopyDisplayName(_:)
 func CTFontCopyDisplayName(font CTFontRef) corefoundation.CFStringRef {
-	result, callErr := tryCTFontCopyDisplayName(font)
+	result, callErr := TryCTFontCopyDisplayName(font)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -501,7 +649,9 @@ func CTFontCopyDisplayName(font CTFontRef) corefoundation.CFStringRef {
 var _cTFontCopyFamilyName func(font CTFontRef) corefoundation.CFStringRef
 var _cTFontCopyFamilyNameErr error
 
-func tryCTFontCopyFamilyName(font CTFontRef) (corefoundation.CFStringRef, error) {
+// TryCTFontCopyFamilyName is like [CTFontCopyFamilyName] but returns an error
+// instead of panicking if CTFontCopyFamilyName is unavailable at run time.
+func TryCTFontCopyFamilyName(font CTFontRef) (corefoundation.CFStringRef, error) {
 	if _cTFontCopyFamilyName == nil {
 		return *new(corefoundation.CFStringRef), symbolCallError("CTFontCopyFamilyName", "10.5", _cTFontCopyFamilyNameErr)
 	}
@@ -510,9 +660,12 @@ func tryCTFontCopyFamilyName(font CTFontRef) (corefoundation.CFStringRef, error)
 
 // CTFontCopyFamilyName returns the family name of the given font.
 //
+// It panics if CTFontCopyFamilyName is unavailable at run time;
+// use [TryCTFontCopyFamilyName] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/CoreText/CTFontCopyFamilyName(_:)
 func CTFontCopyFamilyName(font CTFontRef) corefoundation.CFStringRef {
-	result, callErr := tryCTFontCopyFamilyName(font)
+	result, callErr := TryCTFontCopyFamilyName(font)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -522,7 +675,9 @@ func CTFontCopyFamilyName(font CTFontRef) corefoundation.CFStringRef {
 var _cTFontCopyFeatureSettings func(font CTFontRef) corefoundation.CFArrayRef
 var _cTFontCopyFeatureSettingsErr error
 
-func tryCTFontCopyFeatureSettings(font CTFontRef) (corefoundation.CFArrayRef, error) {
+// TryCTFontCopyFeatureSettings is like [CTFontCopyFeatureSettings] but returns an error
+// instead of panicking if CTFontCopyFeatureSettings is unavailable at run time.
+func TryCTFontCopyFeatureSettings(font CTFontRef) (corefoundation.CFArrayRef, error) {
 	if _cTFontCopyFeatureSettings == nil {
 		return *new(corefoundation.CFArrayRef), symbolCallError("CTFontCopyFeatureSettings", "10.5", _cTFontCopyFeatureSettingsErr)
 	}
@@ -531,9 +686,12 @@ func tryCTFontCopyFeatureSettings(font CTFontRef) (corefoundation.CFArrayRef, er
 
 // CTFontCopyFeatureSettings returns an array of font feature-setting tuples.
 //
+// It panics if CTFontCopyFeatureSettings is unavailable at run time;
+// use [TryCTFontCopyFeatureSettings] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/CoreText/CTFontCopyFeatureSettings(_:)
 func CTFontCopyFeatureSettings(font CTFontRef) corefoundation.CFArrayRef {
-	result, callErr := tryCTFontCopyFeatureSettings(font)
+	result, callErr := TryCTFontCopyFeatureSettings(font)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -543,7 +701,9 @@ func CTFontCopyFeatureSettings(font CTFontRef) corefoundation.CFArrayRef {
 var _cTFontCopyFeatures func(font CTFontRef) corefoundation.CFArrayRef
 var _cTFontCopyFeaturesErr error
 
-func tryCTFontCopyFeatures(font CTFontRef) (corefoundation.CFArrayRef, error) {
+// TryCTFontCopyFeatures is like [CTFontCopyFeatures] but returns an error
+// instead of panicking if CTFontCopyFeatures is unavailable at run time.
+func TryCTFontCopyFeatures(font CTFontRef) (corefoundation.CFArrayRef, error) {
 	if _cTFontCopyFeatures == nil {
 		return *new(corefoundation.CFArrayRef), symbolCallError("CTFontCopyFeatures", "10.5", _cTFontCopyFeaturesErr)
 	}
@@ -552,9 +712,12 @@ func tryCTFontCopyFeatures(font CTFontRef) (corefoundation.CFArrayRef, error) {
 
 // CTFontCopyFeatures returns an array of font features.
 //
+// It panics if CTFontCopyFeatures is unavailable at run time;
+// use [TryCTFontCopyFeatures] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/CoreText/CTFontCopyFeatures(_:)
 func CTFontCopyFeatures(font CTFontRef) corefoundation.CFArrayRef {
-	result, callErr := tryCTFontCopyFeatures(font)
+	result, callErr := TryCTFontCopyFeatures(font)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -564,7 +727,9 @@ func CTFontCopyFeatures(font CTFontRef) corefoundation.CFArrayRef {
 var _cTFontCopyFontDescriptor func(font CTFontRef) CTFontDescriptorRef
 var _cTFontCopyFontDescriptorErr error
 
-func tryCTFontCopyFontDescriptor(font CTFontRef) (CTFontDescriptorRef, error) {
+// TryCTFontCopyFontDescriptor is like [CTFontCopyFontDescriptor] but returns an error
+// instead of panicking if CTFontCopyFontDescriptor is unavailable at run time.
+func TryCTFontCopyFontDescriptor(font CTFontRef) (CTFontDescriptorRef, error) {
 	if _cTFontCopyFontDescriptor == nil {
 		return *new(CTFontDescriptorRef), symbolCallError("CTFontCopyFontDescriptor", "10.5", _cTFontCopyFontDescriptorErr)
 	}
@@ -573,9 +738,12 @@ func tryCTFontCopyFontDescriptor(font CTFontRef) (CTFontDescriptorRef, error) {
 
 // CTFontCopyFontDescriptor returns the normalized font descriptor for the given font reference.
 //
+// It panics if CTFontCopyFontDescriptor is unavailable at run time;
+// use [TryCTFontCopyFontDescriptor] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/CoreText/CTFontCopyFontDescriptor(_:)
 func CTFontCopyFontDescriptor(font CTFontRef) CTFontDescriptorRef {
-	result, callErr := tryCTFontCopyFontDescriptor(font)
+	result, callErr := TryCTFontCopyFontDescriptor(font)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -585,7 +753,9 @@ func CTFontCopyFontDescriptor(font CTFontRef) CTFontDescriptorRef {
 var _cTFontCopyFullName func(font CTFontRef) corefoundation.CFStringRef
 var _cTFontCopyFullNameErr error
 
-func tryCTFontCopyFullName(font CTFontRef) (corefoundation.CFStringRef, error) {
+// TryCTFontCopyFullName is like [CTFontCopyFullName] but returns an error
+// instead of panicking if CTFontCopyFullName is unavailable at run time.
+func TryCTFontCopyFullName(font CTFontRef) (corefoundation.CFStringRef, error) {
 	if _cTFontCopyFullName == nil {
 		return *new(corefoundation.CFStringRef), symbolCallError("CTFontCopyFullName", "10.5", _cTFontCopyFullNameErr)
 	}
@@ -594,9 +764,12 @@ func tryCTFontCopyFullName(font CTFontRef) (corefoundation.CFStringRef, error) {
 
 // CTFontCopyFullName returns the full name of the given font.
 //
+// It panics if CTFontCopyFullName is unavailable at run time;
+// use [TryCTFontCopyFullName] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/CoreText/CTFontCopyFullName(_:)
 func CTFontCopyFullName(font CTFontRef) corefoundation.CFStringRef {
-	result, callErr := tryCTFontCopyFullName(font)
+	result, callErr := TryCTFontCopyFullName(font)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -606,7 +779,9 @@ func CTFontCopyFullName(font CTFontRef) corefoundation.CFStringRef {
 var _cTFontCopyGraphicsFont func(font CTFontRef, attributes *CTFontDescriptorRef) coregraphics.CGFont
 var _cTFontCopyGraphicsFontErr error
 
-func tryCTFontCopyGraphicsFont(font CTFontRef, attributes *CTFontDescriptorRef) (coregraphics.CGFont, error) {
+// TryCTFontCopyGraphicsFont is like [CTFontCopyGraphicsFont] but returns an error
+// instead of panicking if CTFontCopyGraphicsFont is unavailable at run time.
+func TryCTFontCopyGraphicsFont(font CTFontRef, attributes *CTFontDescriptorRef) (coregraphics.CGFont, error) {
 	if _cTFontCopyGraphicsFont == nil {
 		return *new(coregraphics.CGFont), symbolCallError("CTFontCopyGraphicsFont", "10.5", _cTFontCopyGraphicsFontErr)
 	}
@@ -615,9 +790,12 @@ func tryCTFontCopyGraphicsFont(font CTFontRef, attributes *CTFontDescriptorRef) 
 
 // CTFontCopyGraphicsFont returns a Core Graphics font reference and attributes.
 //
+// It panics if CTFontCopyGraphicsFont is unavailable at run time;
+// use [TryCTFontCopyGraphicsFont] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/CoreText/CTFontCopyGraphicsFont(_:_:)
 func CTFontCopyGraphicsFont(font CTFontRef, attributes *CTFontDescriptorRef) coregraphics.CGFont {
-	result, callErr := tryCTFontCopyGraphicsFont(font, attributes)
+	result, callErr := TryCTFontCopyGraphicsFont(font, attributes)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -627,7 +805,9 @@ func CTFontCopyGraphicsFont(font CTFontRef, attributes *CTFontDescriptorRef) cor
 var _cTFontCopyLocalizedName func(font CTFontRef, nameKey corefoundation.CFStringRef, actualLanguage *corefoundation.CFStringRef) corefoundation.CFStringRef
 var _cTFontCopyLocalizedNameErr error
 
-func tryCTFontCopyLocalizedName(font CTFontRef, nameKey corefoundation.CFStringRef, actualLanguage *corefoundation.CFStringRef) (corefoundation.CFStringRef, error) {
+// TryCTFontCopyLocalizedName is like [CTFontCopyLocalizedName] but returns an error
+// instead of panicking if CTFontCopyLocalizedName is unavailable at run time.
+func TryCTFontCopyLocalizedName(font CTFontRef, nameKey corefoundation.CFStringRef, actualLanguage *corefoundation.CFStringRef) (corefoundation.CFStringRef, error) {
 	if _cTFontCopyLocalizedName == nil {
 		return *new(corefoundation.CFStringRef), symbolCallError("CTFontCopyLocalizedName", "10.5", _cTFontCopyLocalizedNameErr)
 	}
@@ -636,9 +816,12 @@ func tryCTFontCopyLocalizedName(font CTFontRef, nameKey corefoundation.CFStringR
 
 // CTFontCopyLocalizedName returns a reference to a localized name for the given font.
 //
+// It panics if CTFontCopyLocalizedName is unavailable at run time;
+// use [TryCTFontCopyLocalizedName] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/CoreText/CTFontCopyLocalizedName(_:_:_:)
 func CTFontCopyLocalizedName(font CTFontRef, nameKey corefoundation.CFStringRef, actualLanguage *corefoundation.CFStringRef) corefoundation.CFStringRef {
-	result, callErr := tryCTFontCopyLocalizedName(font, nameKey, actualLanguage)
+	result, callErr := TryCTFontCopyLocalizedName(font, nameKey, actualLanguage)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -648,7 +831,9 @@ func CTFontCopyLocalizedName(font CTFontRef, nameKey corefoundation.CFStringRef,
 var _cTFontCopyName func(font CTFontRef, nameKey corefoundation.CFStringRef) corefoundation.CFStringRef
 var _cTFontCopyNameErr error
 
-func tryCTFontCopyName(font CTFontRef, nameKey corefoundation.CFStringRef) (corefoundation.CFStringRef, error) {
+// TryCTFontCopyName is like [CTFontCopyName] but returns an error
+// instead of panicking if CTFontCopyName is unavailable at run time.
+func TryCTFontCopyName(font CTFontRef, nameKey corefoundation.CFStringRef) (corefoundation.CFStringRef, error) {
 	if _cTFontCopyName == nil {
 		return *new(corefoundation.CFStringRef), symbolCallError("CTFontCopyName", "10.5", _cTFontCopyNameErr)
 	}
@@ -657,9 +842,12 @@ func tryCTFontCopyName(font CTFontRef, nameKey corefoundation.CFStringRef) (core
 
 // CTFontCopyName returns a reference to the requested name of the given font.
 //
+// It panics if CTFontCopyName is unavailable at run time;
+// use [TryCTFontCopyName] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/CoreText/CTFontCopyName(_:_:)
 func CTFontCopyName(font CTFontRef, nameKey corefoundation.CFStringRef) corefoundation.CFStringRef {
-	result, callErr := tryCTFontCopyName(font, nameKey)
+	result, callErr := TryCTFontCopyName(font, nameKey)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -669,7 +857,9 @@ func CTFontCopyName(font CTFontRef, nameKey corefoundation.CFStringRef) corefoun
 var _cTFontCopyNameForGlyph func(font CTFontRef, glyph uint16) corefoundation.CFStringRef
 var _cTFontCopyNameForGlyphErr error
 
-func tryCTFontCopyNameForGlyph(font CTFontRef, glyph uint16) (corefoundation.CFStringRef, error) {
+// TryCTFontCopyNameForGlyph is like [CTFontCopyNameForGlyph] but returns an error
+// instead of panicking if CTFontCopyNameForGlyph is unavailable at run time.
+func TryCTFontCopyNameForGlyph(font CTFontRef, glyph uint16) (corefoundation.CFStringRef, error) {
 	if _cTFontCopyNameForGlyph == nil {
 		return *new(corefoundation.CFStringRef), symbolCallError("CTFontCopyNameForGlyph", "10.8", _cTFontCopyNameForGlyphErr)
 	}
@@ -678,9 +868,12 @@ func tryCTFontCopyNameForGlyph(font CTFontRef, glyph uint16) (corefoundation.CFS
 
 // CTFontCopyNameForGlyph retrieves the name for the specified glyph.
 //
+// It panics if CTFontCopyNameForGlyph is unavailable at run time;
+// use [TryCTFontCopyNameForGlyph] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/CoreText/CTFontCopyNameForGlyph(_:_:)
 func CTFontCopyNameForGlyph(font CTFontRef, glyph uint16) corefoundation.CFStringRef {
-	result, callErr := tryCTFontCopyNameForGlyph(font, glyph)
+	result, callErr := TryCTFontCopyNameForGlyph(font, glyph)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -690,7 +883,9 @@ func CTFontCopyNameForGlyph(font CTFontRef, glyph uint16) corefoundation.CFStrin
 var _cTFontCopyPostScriptName func(font CTFontRef) corefoundation.CFStringRef
 var _cTFontCopyPostScriptNameErr error
 
-func tryCTFontCopyPostScriptName(font CTFontRef) (corefoundation.CFStringRef, error) {
+// TryCTFontCopyPostScriptName is like [CTFontCopyPostScriptName] but returns an error
+// instead of panicking if CTFontCopyPostScriptName is unavailable at run time.
+func TryCTFontCopyPostScriptName(font CTFontRef) (corefoundation.CFStringRef, error) {
 	if _cTFontCopyPostScriptName == nil {
 		return *new(corefoundation.CFStringRef), symbolCallError("CTFontCopyPostScriptName", "10.5", _cTFontCopyPostScriptNameErr)
 	}
@@ -699,9 +894,12 @@ func tryCTFontCopyPostScriptName(font CTFontRef) (corefoundation.CFStringRef, er
 
 // CTFontCopyPostScriptName returns the PostScript name of the given font.
 //
+// It panics if CTFontCopyPostScriptName is unavailable at run time;
+// use [TryCTFontCopyPostScriptName] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/CoreText/CTFontCopyPostScriptName(_:)
 func CTFontCopyPostScriptName(font CTFontRef) corefoundation.CFStringRef {
-	result, callErr := tryCTFontCopyPostScriptName(font)
+	result, callErr := TryCTFontCopyPostScriptName(font)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -711,7 +909,9 @@ func CTFontCopyPostScriptName(font CTFontRef) corefoundation.CFStringRef {
 var _cTFontCopySupportedLanguages func(font CTFontRef) corefoundation.CFArrayRef
 var _cTFontCopySupportedLanguagesErr error
 
-func tryCTFontCopySupportedLanguages(font CTFontRef) (corefoundation.CFArrayRef, error) {
+// TryCTFontCopySupportedLanguages is like [CTFontCopySupportedLanguages] but returns an error
+// instead of panicking if CTFontCopySupportedLanguages is unavailable at run time.
+func TryCTFontCopySupportedLanguages(font CTFontRef) (corefoundation.CFArrayRef, error) {
 	if _cTFontCopySupportedLanguages == nil {
 		return *new(corefoundation.CFArrayRef), symbolCallError("CTFontCopySupportedLanguages", "10.5", _cTFontCopySupportedLanguagesErr)
 	}
@@ -720,9 +920,12 @@ func tryCTFontCopySupportedLanguages(font CTFontRef) (corefoundation.CFArrayRef,
 
 // CTFontCopySupportedLanguages returns an array of languages supported by the font.
 //
+// It panics if CTFontCopySupportedLanguages is unavailable at run time;
+// use [TryCTFontCopySupportedLanguages] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/CoreText/CTFontCopySupportedLanguages(_:)
 func CTFontCopySupportedLanguages(font CTFontRef) corefoundation.CFArrayRef {
-	result, callErr := tryCTFontCopySupportedLanguages(font)
+	result, callErr := TryCTFontCopySupportedLanguages(font)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -732,7 +935,9 @@ func CTFontCopySupportedLanguages(font CTFontRef) corefoundation.CFArrayRef {
 var _cTFontCopyTable func(font CTFontRef, table CTFontTableTag, options CTFontTableOptions) corefoundation.CFDataRef
 var _cTFontCopyTableErr error
 
-func tryCTFontCopyTable(font CTFontRef, table CTFontTableTag, options CTFontTableOptions) (corefoundation.CFDataRef, error) {
+// TryCTFontCopyTable is like [CTFontCopyTable] but returns an error
+// instead of panicking if CTFontCopyTable is unavailable at run time.
+func TryCTFontCopyTable(font CTFontRef, table CTFontTableTag, options CTFontTableOptions) (corefoundation.CFDataRef, error) {
 	if _cTFontCopyTable == nil {
 		return *new(corefoundation.CFDataRef), symbolCallError("CTFontCopyTable", "10.5", _cTFontCopyTableErr)
 	}
@@ -741,9 +946,12 @@ func tryCTFontCopyTable(font CTFontRef, table CTFontTableTag, options CTFontTabl
 
 // CTFontCopyTable returns a reference to the font table data.
 //
+// It panics if CTFontCopyTable is unavailable at run time;
+// use [TryCTFontCopyTable] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/CoreText/CTFontCopyTable(_:_:_:)
 func CTFontCopyTable(font CTFontRef, table CTFontTableTag, options CTFontTableOptions) corefoundation.CFDataRef {
-	result, callErr := tryCTFontCopyTable(font, table, options)
+	result, callErr := TryCTFontCopyTable(font, table, options)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -753,7 +961,9 @@ func CTFontCopyTable(font CTFontRef, table CTFontTableTag, options CTFontTableOp
 var _cTFontCopyTraits func(font CTFontRef) corefoundation.CFDictionaryRef
 var _cTFontCopyTraitsErr error
 
-func tryCTFontCopyTraits(font CTFontRef) (corefoundation.CFDictionaryRef, error) {
+// TryCTFontCopyTraits is like [CTFontCopyTraits] but returns an error
+// instead of panicking if CTFontCopyTraits is unavailable at run time.
+func TryCTFontCopyTraits(font CTFontRef) (corefoundation.CFDictionaryRef, error) {
 	if _cTFontCopyTraits == nil {
 		return *new(corefoundation.CFDictionaryRef), symbolCallError("CTFontCopyTraits", "10.5", _cTFontCopyTraitsErr)
 	}
@@ -762,9 +972,12 @@ func tryCTFontCopyTraits(font CTFontRef) (corefoundation.CFDictionaryRef, error)
 
 // CTFontCopyTraits returns the traits dictionary of the given font.
 //
+// It panics if CTFontCopyTraits is unavailable at run time;
+// use [TryCTFontCopyTraits] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/CoreText/CTFontCopyTraits(_:)
 func CTFontCopyTraits(font CTFontRef) corefoundation.CFDictionaryRef {
-	result, callErr := tryCTFontCopyTraits(font)
+	result, callErr := TryCTFontCopyTraits(font)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -774,7 +987,9 @@ func CTFontCopyTraits(font CTFontRef) corefoundation.CFDictionaryRef {
 var _cTFontCopyVariation func(font CTFontRef) corefoundation.CFDictionaryRef
 var _cTFontCopyVariationErr error
 
-func tryCTFontCopyVariation(font CTFontRef) (corefoundation.CFDictionaryRef, error) {
+// TryCTFontCopyVariation is like [CTFontCopyVariation] but returns an error
+// instead of panicking if CTFontCopyVariation is unavailable at run time.
+func TryCTFontCopyVariation(font CTFontRef) (corefoundation.CFDictionaryRef, error) {
 	if _cTFontCopyVariation == nil {
 		return *new(corefoundation.CFDictionaryRef), symbolCallError("CTFontCopyVariation", "10.5", _cTFontCopyVariationErr)
 	}
@@ -783,9 +998,12 @@ func tryCTFontCopyVariation(font CTFontRef) (corefoundation.CFDictionaryRef, err
 
 // CTFontCopyVariation returns a variation dictionary from the font reference.
 //
+// It panics if CTFontCopyVariation is unavailable at run time;
+// use [TryCTFontCopyVariation] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/CoreText/CTFontCopyVariation(_:)
 func CTFontCopyVariation(font CTFontRef) corefoundation.CFDictionaryRef {
-	result, callErr := tryCTFontCopyVariation(font)
+	result, callErr := TryCTFontCopyVariation(font)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -795,7 +1013,9 @@ func CTFontCopyVariation(font CTFontRef) corefoundation.CFDictionaryRef {
 var _cTFontCopyVariationAxes func(font CTFontRef) corefoundation.CFArrayRef
 var _cTFontCopyVariationAxesErr error
 
-func tryCTFontCopyVariationAxes(font CTFontRef) (corefoundation.CFArrayRef, error) {
+// TryCTFontCopyVariationAxes is like [CTFontCopyVariationAxes] but returns an error
+// instead of panicking if CTFontCopyVariationAxes is unavailable at run time.
+func TryCTFontCopyVariationAxes(font CTFontRef) (corefoundation.CFArrayRef, error) {
 	if _cTFontCopyVariationAxes == nil {
 		return *new(corefoundation.CFArrayRef), symbolCallError("CTFontCopyVariationAxes", "10.5", _cTFontCopyVariationAxesErr)
 	}
@@ -804,9 +1024,12 @@ func tryCTFontCopyVariationAxes(font CTFontRef) (corefoundation.CFArrayRef, erro
 
 // CTFontCopyVariationAxes returns an array of variation axes.
 //
+// It panics if CTFontCopyVariationAxes is unavailable at run time;
+// use [TryCTFontCopyVariationAxes] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/CoreText/CTFontCopyVariationAxes(_:)
 func CTFontCopyVariationAxes(font CTFontRef) corefoundation.CFArrayRef {
-	result, callErr := tryCTFontCopyVariationAxes(font)
+	result, callErr := TryCTFontCopyVariationAxes(font)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -816,7 +1039,9 @@ func CTFontCopyVariationAxes(font CTFontRef) corefoundation.CFArrayRef {
 var _cTFontCreateCopyWithAttributes func(font CTFontRef, size float64, matrix *corefoundation.CGAffineTransform, attributes CTFontDescriptorRef) CTFontRef
 var _cTFontCreateCopyWithAttributesErr error
 
-func tryCTFontCreateCopyWithAttributes(font CTFontRef, size float64, matrix *corefoundation.CGAffineTransform, attributes CTFontDescriptorRef) (CTFontRef, error) {
+// TryCTFontCreateCopyWithAttributes is like [CTFontCreateCopyWithAttributes] but returns an error
+// instead of panicking if CTFontCreateCopyWithAttributes is unavailable at run time.
+func TryCTFontCreateCopyWithAttributes(font CTFontRef, size float64, matrix *corefoundation.CGAffineTransform, attributes CTFontDescriptorRef) (CTFontRef, error) {
 	if _cTFontCreateCopyWithAttributes == nil {
 		return *new(CTFontRef), symbolCallError("CTFontCreateCopyWithAttributes", "10.5", _cTFontCreateCopyWithAttributesErr)
 	}
@@ -825,9 +1050,12 @@ func tryCTFontCreateCopyWithAttributes(font CTFontRef, size float64, matrix *cor
 
 // CTFontCreateCopyWithAttributes returns a new font with additional attributes based on the original font.
 //
+// It panics if CTFontCreateCopyWithAttributes is unavailable at run time;
+// use [TryCTFontCreateCopyWithAttributes] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/CoreText/CTFontCreateCopyWithAttributes(_:_:_:_:)
 func CTFontCreateCopyWithAttributes(font CTFontRef, size float64, matrix *corefoundation.CGAffineTransform, attributes CTFontDescriptorRef) CTFontRef {
-	result, callErr := tryCTFontCreateCopyWithAttributes(font, size, matrix, attributes)
+	result, callErr := TryCTFontCreateCopyWithAttributes(font, size, matrix, attributes)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -837,7 +1065,9 @@ func CTFontCreateCopyWithAttributes(font CTFontRef, size float64, matrix *corefo
 var _cTFontCreateCopyWithFamily func(font CTFontRef, size float64, matrix *corefoundation.CGAffineTransform, family corefoundation.CFStringRef) CTFontRef
 var _cTFontCreateCopyWithFamilyErr error
 
-func tryCTFontCreateCopyWithFamily(font CTFontRef, size float64, matrix *corefoundation.CGAffineTransform, family corefoundation.CFStringRef) (CTFontRef, error) {
+// TryCTFontCreateCopyWithFamily is like [CTFontCreateCopyWithFamily] but returns an error
+// instead of panicking if CTFontCreateCopyWithFamily is unavailable at run time.
+func TryCTFontCreateCopyWithFamily(font CTFontRef, size float64, matrix *corefoundation.CGAffineTransform, family corefoundation.CFStringRef) (CTFontRef, error) {
 	if _cTFontCreateCopyWithFamily == nil {
 		return *new(CTFontRef), symbolCallError("CTFontCreateCopyWithFamily", "10.5", _cTFontCreateCopyWithFamilyErr)
 	}
@@ -846,9 +1076,12 @@ func tryCTFontCreateCopyWithFamily(font CTFontRef, size float64, matrix *corefou
 
 // CTFontCreateCopyWithFamily returns a new font in the specified family based on the traits of the original font.
 //
+// It panics if CTFontCreateCopyWithFamily is unavailable at run time;
+// use [TryCTFontCreateCopyWithFamily] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/CoreText/CTFontCreateCopyWithFamily(_:_:_:_:)
 func CTFontCreateCopyWithFamily(font CTFontRef, size float64, matrix *corefoundation.CGAffineTransform, family corefoundation.CFStringRef) CTFontRef {
-	result, callErr := tryCTFontCreateCopyWithFamily(font, size, matrix, family)
+	result, callErr := TryCTFontCreateCopyWithFamily(font, size, matrix, family)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -858,7 +1091,9 @@ func CTFontCreateCopyWithFamily(font CTFontRef, size float64, matrix *corefounda
 var _cTFontCreateCopyWithSymbolicTraits func(font CTFontRef, size float64, matrix *corefoundation.CGAffineTransform, symTraitValue CTFontSymbolicTraits, symTraitMask CTFontSymbolicTraits) CTFontRef
 var _cTFontCreateCopyWithSymbolicTraitsErr error
 
-func tryCTFontCreateCopyWithSymbolicTraits(font CTFontRef, size float64, matrix *corefoundation.CGAffineTransform, symTraitValue CTFontSymbolicTraits, symTraitMask CTFontSymbolicTraits) (CTFontRef, error) {
+// TryCTFontCreateCopyWithSymbolicTraits is like [CTFontCreateCopyWithSymbolicTraits] but returns an error
+// instead of panicking if CTFontCreateCopyWithSymbolicTraits is unavailable at run time.
+func TryCTFontCreateCopyWithSymbolicTraits(font CTFontRef, size float64, matrix *corefoundation.CGAffineTransform, symTraitValue CTFontSymbolicTraits, symTraitMask CTFontSymbolicTraits) (CTFontRef, error) {
 	if _cTFontCreateCopyWithSymbolicTraits == nil {
 		return *new(CTFontRef), symbolCallError("CTFontCreateCopyWithSymbolicTraits", "10.5", _cTFontCreateCopyWithSymbolicTraitsErr)
 	}
@@ -867,9 +1102,12 @@ func tryCTFontCreateCopyWithSymbolicTraits(font CTFontRef, size float64, matrix 
 
 // CTFontCreateCopyWithSymbolicTraits returns a new font in the same font family as the original with the specified symbolic traits.
 //
+// It panics if CTFontCreateCopyWithSymbolicTraits is unavailable at run time;
+// use [TryCTFontCreateCopyWithSymbolicTraits] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/CoreText/CTFontCreateCopyWithSymbolicTraits(_:_:_:_:_:)
 func CTFontCreateCopyWithSymbolicTraits(font CTFontRef, size float64, matrix *corefoundation.CGAffineTransform, symTraitValue CTFontSymbolicTraits, symTraitMask CTFontSymbolicTraits) CTFontRef {
-	result, callErr := tryCTFontCreateCopyWithSymbolicTraits(font, size, matrix, symTraitValue, symTraitMask)
+	result, callErr := TryCTFontCreateCopyWithSymbolicTraits(font, size, matrix, symTraitValue, symTraitMask)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -879,7 +1117,9 @@ func CTFontCreateCopyWithSymbolicTraits(font CTFontRef, size float64, matrix *co
 var _cTFontCreateForString func(currentFont CTFontRef, string_ corefoundation.CFStringRef, range_ corefoundation.CFRange) CTFontRef
 var _cTFontCreateForStringErr error
 
-func tryCTFontCreateForString(currentFont CTFontRef, string_ corefoundation.CFStringRef, range_ corefoundation.CFRange) (CTFontRef, error) {
+// TryCTFontCreateForString is like [CTFontCreateForString] but returns an error
+// instead of panicking if CTFontCreateForString is unavailable at run time.
+func TryCTFontCreateForString(currentFont CTFontRef, string_ corefoundation.CFStringRef, range_ corefoundation.CFRange) (CTFontRef, error) {
 	if _cTFontCreateForString == nil {
 		return *new(CTFontRef), symbolCallError("CTFontCreateForString", "10.5", _cTFontCreateForStringErr)
 	}
@@ -888,9 +1128,12 @@ func tryCTFontCreateForString(currentFont CTFontRef, string_ corefoundation.CFSt
 
 // CTFontCreateForString returns a font reference that most accurately maps the string range based on the current font.
 //
+// It panics if CTFontCreateForString is unavailable at run time;
+// use [TryCTFontCreateForString] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/CoreText/CTFontCreateForString(_:_:_:)
 func CTFontCreateForString(currentFont CTFontRef, string_ corefoundation.CFStringRef, range_ corefoundation.CFRange) CTFontRef {
-	result, callErr := tryCTFontCreateForString(currentFont, string_, range_)
+	result, callErr := TryCTFontCreateForString(currentFont, string_, range_)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -900,7 +1143,9 @@ func CTFontCreateForString(currentFont CTFontRef, string_ corefoundation.CFStrin
 var _cTFontCreateForStringWithLanguage func(currentFont CTFontRef, string_ corefoundation.CFStringRef, range_ corefoundation.CFRange, language corefoundation.CFStringRef) CTFontRef
 var _cTFontCreateForStringWithLanguageErr error
 
-func tryCTFontCreateForStringWithLanguage(currentFont CTFontRef, string_ corefoundation.CFStringRef, range_ corefoundation.CFRange, language corefoundation.CFStringRef) (CTFontRef, error) {
+// TryCTFontCreateForStringWithLanguage is like [CTFontCreateForStringWithLanguage] but returns an error
+// instead of panicking if CTFontCreateForStringWithLanguage is unavailable at run time.
+func TryCTFontCreateForStringWithLanguage(currentFont CTFontRef, string_ corefoundation.CFStringRef, range_ corefoundation.CFRange, language corefoundation.CFStringRef) (CTFontRef, error) {
 	if _cTFontCreateForStringWithLanguage == nil {
 		return *new(CTFontRef), symbolCallError("CTFontCreateForStringWithLanguage", "10.9", _cTFontCreateForStringWithLanguageErr)
 	}
@@ -909,9 +1154,12 @@ func tryCTFontCreateForStringWithLanguage(currentFont CTFontRef, string_ corefou
 
 // CTFontCreateForStringWithLanguage returns a font reference that most accurately maps the string range based on the current font and language.
 //
+// It panics if CTFontCreateForStringWithLanguage is unavailable at run time;
+// use [TryCTFontCreateForStringWithLanguage] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/CoreText/CTFontCreateForStringWithLanguage(_:_:_:_:)
 func CTFontCreateForStringWithLanguage(currentFont CTFontRef, string_ corefoundation.CFStringRef, range_ corefoundation.CFRange, language corefoundation.CFStringRef) CTFontRef {
-	result, callErr := tryCTFontCreateForStringWithLanguage(currentFont, string_, range_, language)
+	result, callErr := TryCTFontCreateForStringWithLanguage(currentFont, string_, range_, language)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -921,7 +1169,9 @@ func CTFontCreateForStringWithLanguage(currentFont CTFontRef, string_ corefounda
 var _cTFontCreatePathForGlyph func(font CTFontRef, glyph uint16, matrix *corefoundation.CGAffineTransform) coregraphics.CGPathRef
 var _cTFontCreatePathForGlyphErr error
 
-func tryCTFontCreatePathForGlyph(font CTFontRef, glyph uint16, matrix *corefoundation.CGAffineTransform) (coregraphics.CGPathRef, error) {
+// TryCTFontCreatePathForGlyph is like [CTFontCreatePathForGlyph] but returns an error
+// instead of panicking if CTFontCreatePathForGlyph is unavailable at run time.
+func TryCTFontCreatePathForGlyph(font CTFontRef, glyph uint16, matrix *corefoundation.CGAffineTransform) (coregraphics.CGPathRef, error) {
 	if _cTFontCreatePathForGlyph == nil {
 		return *new(coregraphics.CGPathRef), symbolCallError("CTFontCreatePathForGlyph", "10.5", _cTFontCreatePathForGlyphErr)
 	}
@@ -930,9 +1180,12 @@ func tryCTFontCreatePathForGlyph(font CTFontRef, glyph uint16, matrix *corefound
 
 // CTFontCreatePathForGlyph creates a path for the specified glyph.
 //
+// It panics if CTFontCreatePathForGlyph is unavailable at run time;
+// use [TryCTFontCreatePathForGlyph] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/CoreText/CTFontCreatePathForGlyph(_:_:_:)
 func CTFontCreatePathForGlyph(font CTFontRef, glyph uint16, matrix *corefoundation.CGAffineTransform) coregraphics.CGPathRef {
-	result, callErr := tryCTFontCreatePathForGlyph(font, glyph, matrix)
+	result, callErr := TryCTFontCreatePathForGlyph(font, glyph, matrix)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -942,7 +1195,9 @@ func CTFontCreatePathForGlyph(font CTFontRef, glyph uint16, matrix *corefoundati
 var _cTFontCreateUIFontForLanguage func(uiType CTFontUIFontType, size float64, language corefoundation.CFStringRef) CTFontRef
 var _cTFontCreateUIFontForLanguageErr error
 
-func tryCTFontCreateUIFontForLanguage(uiType CTFontUIFontType, size float64, language corefoundation.CFStringRef) (CTFontRef, error) {
+// TryCTFontCreateUIFontForLanguage is like [CTFontCreateUIFontForLanguage] but returns an error
+// instead of panicking if CTFontCreateUIFontForLanguage is unavailable at run time.
+func TryCTFontCreateUIFontForLanguage(uiType CTFontUIFontType, size float64, language corefoundation.CFStringRef) (CTFontRef, error) {
 	if _cTFontCreateUIFontForLanguage == nil {
 		return *new(CTFontRef), symbolCallError("CTFontCreateUIFontForLanguage", "10.5", _cTFontCreateUIFontForLanguageErr)
 	}
@@ -951,9 +1206,12 @@ func tryCTFontCreateUIFontForLanguage(uiType CTFontUIFontType, size float64, lan
 
 // CTFontCreateUIFontForLanguage returns the special user-interface font for the given language and user-interface type.
 //
+// It panics if CTFontCreateUIFontForLanguage is unavailable at run time;
+// use [TryCTFontCreateUIFontForLanguage] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/CoreText/CTFontCreateUIFontForLanguage(_:_:_:)
 func CTFontCreateUIFontForLanguage(uiType CTFontUIFontType, size float64, language corefoundation.CFStringRef) CTFontRef {
-	result, callErr := tryCTFontCreateUIFontForLanguage(uiType, size, language)
+	result, callErr := TryCTFontCreateUIFontForLanguage(uiType, size, language)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -963,7 +1221,9 @@ func CTFontCreateUIFontForLanguage(uiType CTFontUIFontType, size float64, langua
 var _cTFontCreateWithFontDescriptor func(descriptor CTFontDescriptorRef, size float64, matrix *corefoundation.CGAffineTransform) CTFontRef
 var _cTFontCreateWithFontDescriptorErr error
 
-func tryCTFontCreateWithFontDescriptor(descriptor CTFontDescriptorRef, size float64, matrix *corefoundation.CGAffineTransform) (CTFontRef, error) {
+// TryCTFontCreateWithFontDescriptor is like [CTFontCreateWithFontDescriptor] but returns an error
+// instead of panicking if CTFontCreateWithFontDescriptor is unavailable at run time.
+func TryCTFontCreateWithFontDescriptor(descriptor CTFontDescriptorRef, size float64, matrix *corefoundation.CGAffineTransform) (CTFontRef, error) {
 	if _cTFontCreateWithFontDescriptor == nil {
 		return *new(CTFontRef), symbolCallError("CTFontCreateWithFontDescriptor", "10.5", _cTFontCreateWithFontDescriptorErr)
 	}
@@ -972,9 +1232,12 @@ func tryCTFontCreateWithFontDescriptor(descriptor CTFontDescriptorRef, size floa
 
 // CTFontCreateWithFontDescriptor returns a new font reference that best matches the given font descriptor.
 //
+// It panics if CTFontCreateWithFontDescriptor is unavailable at run time;
+// use [TryCTFontCreateWithFontDescriptor] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/CoreText/CTFontCreateWithFontDescriptor(_:_:_:)
 func CTFontCreateWithFontDescriptor(descriptor CTFontDescriptorRef, size float64, matrix *corefoundation.CGAffineTransform) CTFontRef {
-	result, callErr := tryCTFontCreateWithFontDescriptor(descriptor, size, matrix)
+	result, callErr := TryCTFontCreateWithFontDescriptor(descriptor, size, matrix)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -984,7 +1247,9 @@ func CTFontCreateWithFontDescriptor(descriptor CTFontDescriptorRef, size float64
 var _cTFontCreateWithFontDescriptorAndOptions func(descriptor CTFontDescriptorRef, size float64, matrix *corefoundation.CGAffineTransform, options CTFontOptions) CTFontRef
 var _cTFontCreateWithFontDescriptorAndOptionsErr error
 
-func tryCTFontCreateWithFontDescriptorAndOptions(descriptor CTFontDescriptorRef, size float64, matrix *corefoundation.CGAffineTransform, options CTFontOptions) (CTFontRef, error) {
+// TryCTFontCreateWithFontDescriptorAndOptions is like [CTFontCreateWithFontDescriptorAndOptions] but returns an error
+// instead of panicking if CTFontCreateWithFontDescriptorAndOptions is unavailable at run time.
+func TryCTFontCreateWithFontDescriptorAndOptions(descriptor CTFontDescriptorRef, size float64, matrix *corefoundation.CGAffineTransform, options CTFontOptions) (CTFontRef, error) {
 	if _cTFontCreateWithFontDescriptorAndOptions == nil {
 		return *new(CTFontRef), symbolCallError("CTFontCreateWithFontDescriptorAndOptions", "10.6", _cTFontCreateWithFontDescriptorAndOptionsErr)
 	}
@@ -993,9 +1258,12 @@ func tryCTFontCreateWithFontDescriptorAndOptions(descriptor CTFontDescriptorRef,
 
 // CTFontCreateWithFontDescriptorAndOptions returns a new font reference that best matches the given font descriptor.
 //
+// It panics if CTFontCreateWithFontDescriptorAndOptions is unavailable at run time;
+// use [TryCTFontCreateWithFontDescriptorAndOptions] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/CoreText/CTFontCreateWithFontDescriptorAndOptions(_:_:_:_:)
 func CTFontCreateWithFontDescriptorAndOptions(descriptor CTFontDescriptorRef, size float64, matrix *corefoundation.CGAffineTransform, options CTFontOptions) CTFontRef {
-	result, callErr := tryCTFontCreateWithFontDescriptorAndOptions(descriptor, size, matrix, options)
+	result, callErr := TryCTFontCreateWithFontDescriptorAndOptions(descriptor, size, matrix, options)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1005,7 +1273,9 @@ func CTFontCreateWithFontDescriptorAndOptions(descriptor CTFontDescriptorRef, si
 var _cTFontCreateWithGraphicsFont func(graphicsFont coregraphics.CGFont, size float64, matrix *corefoundation.CGAffineTransform, attributes CTFontDescriptorRef) CTFontRef
 var _cTFontCreateWithGraphicsFontErr error
 
-func tryCTFontCreateWithGraphicsFont(graphicsFont coregraphics.CGFont, size float64, matrix *corefoundation.CGAffineTransform, attributes CTFontDescriptorRef) (CTFontRef, error) {
+// TryCTFontCreateWithGraphicsFont is like [CTFontCreateWithGraphicsFont] but returns an error
+// instead of panicking if CTFontCreateWithGraphicsFont is unavailable at run time.
+func TryCTFontCreateWithGraphicsFont(graphicsFont coregraphics.CGFont, size float64, matrix *corefoundation.CGAffineTransform, attributes CTFontDescriptorRef) (CTFontRef, error) {
 	if _cTFontCreateWithGraphicsFont == nil {
 		return *new(CTFontRef), symbolCallError("CTFontCreateWithGraphicsFont", "10.5", _cTFontCreateWithGraphicsFontErr)
 	}
@@ -1014,9 +1284,12 @@ func tryCTFontCreateWithGraphicsFont(graphicsFont coregraphics.CGFont, size floa
 
 // CTFontCreateWithGraphicsFont creates a new font reference from an existing Core Graphics font reference.
 //
+// It panics if CTFontCreateWithGraphicsFont is unavailable at run time;
+// use [TryCTFontCreateWithGraphicsFont] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/CoreText/CTFontCreateWithGraphicsFont(_:_:_:_:)
 func CTFontCreateWithGraphicsFont(graphicsFont coregraphics.CGFont, size float64, matrix *corefoundation.CGAffineTransform, attributes CTFontDescriptorRef) CTFontRef {
-	result, callErr := tryCTFontCreateWithGraphicsFont(graphicsFont, size, matrix, attributes)
+	result, callErr := TryCTFontCreateWithGraphicsFont(graphicsFont, size, matrix, attributes)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1026,7 +1299,9 @@ func CTFontCreateWithGraphicsFont(graphicsFont coregraphics.CGFont, size float64
 var _cTFontCreateWithName func(name corefoundation.CFStringRef, size float64, matrix *corefoundation.CGAffineTransform) CTFontRef
 var _cTFontCreateWithNameErr error
 
-func tryCTFontCreateWithName(name corefoundation.CFStringRef, size float64, matrix *corefoundation.CGAffineTransform) (CTFontRef, error) {
+// TryCTFontCreateWithName is like [CTFontCreateWithName] but returns an error
+// instead of panicking if CTFontCreateWithName is unavailable at run time.
+func TryCTFontCreateWithName(name corefoundation.CFStringRef, size float64, matrix *corefoundation.CGAffineTransform) (CTFontRef, error) {
 	if _cTFontCreateWithName == nil {
 		return *new(CTFontRef), symbolCallError("CTFontCreateWithName", "10.5", _cTFontCreateWithNameErr)
 	}
@@ -1035,9 +1310,12 @@ func tryCTFontCreateWithName(name corefoundation.CFStringRef, size float64, matr
 
 // CTFontCreateWithName returns a new font reference for the given name.
 //
+// It panics if CTFontCreateWithName is unavailable at run time;
+// use [TryCTFontCreateWithName] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/CoreText/CTFontCreateWithName(_:_:_:)
 func CTFontCreateWithName(name corefoundation.CFStringRef, size float64, matrix *corefoundation.CGAffineTransform) CTFontRef {
-	result, callErr := tryCTFontCreateWithName(name, size, matrix)
+	result, callErr := TryCTFontCreateWithName(name, size, matrix)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1047,7 +1325,9 @@ func CTFontCreateWithName(name corefoundation.CFStringRef, size float64, matrix 
 var _cTFontCreateWithNameAndOptions func(name corefoundation.CFStringRef, size float64, matrix *corefoundation.CGAffineTransform, options CTFontOptions) CTFontRef
 var _cTFontCreateWithNameAndOptionsErr error
 
-func tryCTFontCreateWithNameAndOptions(name corefoundation.CFStringRef, size float64, matrix *corefoundation.CGAffineTransform, options CTFontOptions) (CTFontRef, error) {
+// TryCTFontCreateWithNameAndOptions is like [CTFontCreateWithNameAndOptions] but returns an error
+// instead of panicking if CTFontCreateWithNameAndOptions is unavailable at run time.
+func TryCTFontCreateWithNameAndOptions(name corefoundation.CFStringRef, size float64, matrix *corefoundation.CGAffineTransform, options CTFontOptions) (CTFontRef, error) {
 	if _cTFontCreateWithNameAndOptions == nil {
 		return *new(CTFontRef), symbolCallError("CTFontCreateWithNameAndOptions", "10.6", _cTFontCreateWithNameAndOptionsErr)
 	}
@@ -1056,9 +1336,68 @@ func tryCTFontCreateWithNameAndOptions(name corefoundation.CFStringRef, size flo
 
 // CTFontCreateWithNameAndOptions returns a new font reference for the given name.
 //
+// It panics if CTFontCreateWithNameAndOptions is unavailable at run time;
+// use [TryCTFontCreateWithNameAndOptions] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/CoreText/CTFontCreateWithNameAndOptions(_:_:_:_:)
 func CTFontCreateWithNameAndOptions(name corefoundation.CFStringRef, size float64, matrix *corefoundation.CGAffineTransform, options CTFontOptions) CTFontRef {
-	result, callErr := tryCTFontCreateWithNameAndOptions(name, size, matrix, options)
+	result, callErr := TryCTFontCreateWithNameAndOptions(name, size, matrix, options)
+	if callErr != nil {
+		panic(callErr)
+	}
+	return result
+}
+
+var _cTFontCreateWithPlatformFont func(platformFont ATSFontRef, size float64, matrix *corefoundation.CGAffineTransform, attributes CTFontDescriptorRef) CTFontRef
+var _cTFontCreateWithPlatformFontErr error
+
+// TryCTFontCreateWithPlatformFont is like [CTFontCreateWithPlatformFont] but returns an error
+// instead of panicking if CTFontCreateWithPlatformFont is unavailable at run time.
+func TryCTFontCreateWithPlatformFont(platformFont ATSFontRef, size float64, matrix *corefoundation.CGAffineTransform, attributes CTFontDescriptorRef) (CTFontRef, error) {
+	if _cTFontCreateWithPlatformFont == nil {
+		return *new(CTFontRef), symbolCallError("CTFontCreateWithPlatformFont", "10.5", _cTFontCreateWithPlatformFontErr)
+	}
+	return _cTFontCreateWithPlatformFont(platformFont, size, matrix, attributes), nil
+}
+
+// CTFontCreateWithPlatformFont creates a new font reference from an ATS font reference.
+//
+// It panics if CTFontCreateWithPlatformFont is unavailable at run time;
+// use [TryCTFontCreateWithPlatformFont] to get an error instead.
+//
+// Deprecated: Deprecated since macOS 11.0. ATS is deprecated
+//
+// See: https://developer.apple.com/documentation/CoreText/CTFontCreateWithPlatformFont(_:_:_:_:)
+func CTFontCreateWithPlatformFont(platformFont ATSFontRef, size float64, matrix *corefoundation.CGAffineTransform, attributes CTFontDescriptorRef) CTFontRef {
+	result, callErr := TryCTFontCreateWithPlatformFont(platformFont, size, matrix, attributes)
+	if callErr != nil {
+		panic(callErr)
+	}
+	return result
+}
+
+var _cTFontCreateWithQuickdrawInstance func(name unsafe.Pointer, identifier int16, style uint8, size float64) CTFontRef
+var _cTFontCreateWithQuickdrawInstanceErr error
+
+// TryCTFontCreateWithQuickdrawInstance is like [CTFontCreateWithQuickdrawInstance] but returns an error
+// instead of panicking if CTFontCreateWithQuickdrawInstance is unavailable at run time.
+func TryCTFontCreateWithQuickdrawInstance(name unsafe.Pointer, identifier int16, style uint8, size float64) (CTFontRef, error) {
+	if _cTFontCreateWithQuickdrawInstance == nil {
+		return *new(CTFontRef), symbolCallError("CTFontCreateWithQuickdrawInstance", "10.5", _cTFontCreateWithQuickdrawInstanceErr)
+	}
+	return _cTFontCreateWithQuickdrawInstance(name, identifier, style, size), nil
+}
+
+// CTFontCreateWithQuickdrawInstance returns a font reference for the given QuickDraw instance.
+//
+// It panics if CTFontCreateWithQuickdrawInstance is unavailable at run time;
+// use [TryCTFontCreateWithQuickdrawInstance] to get an error instead.
+//
+// Deprecated: Deprecated since macOS 10.15. Quickdraw font references are deprecated
+//
+// See: https://developer.apple.com/documentation/CoreText/CTFontCreateWithQuickdrawInstance(_:_:_:_:)
+func CTFontCreateWithQuickdrawInstance(name unsafe.Pointer, identifier int16, style uint8, size float64) CTFontRef {
+	result, callErr := TryCTFontCreateWithQuickdrawInstance(name, identifier, style, size)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1068,7 +1407,9 @@ func CTFontCreateWithNameAndOptions(name corefoundation.CFStringRef, size float6
 var _cTFontDescriptorCopyAttribute func(descriptor CTFontDescriptorRef, attribute corefoundation.CFStringRef) corefoundation.CFTypeRef
 var _cTFontDescriptorCopyAttributeErr error
 
-func tryCTFontDescriptorCopyAttribute(descriptor CTFontDescriptorRef, attribute corefoundation.CFStringRef) (corefoundation.CFTypeRef, error) {
+// TryCTFontDescriptorCopyAttribute is like [CTFontDescriptorCopyAttribute] but returns an error
+// instead of panicking if CTFontDescriptorCopyAttribute is unavailable at run time.
+func TryCTFontDescriptorCopyAttribute(descriptor CTFontDescriptorRef, attribute corefoundation.CFStringRef) (corefoundation.CFTypeRef, error) {
 	if _cTFontDescriptorCopyAttribute == nil {
 		return *new(corefoundation.CFTypeRef), symbolCallError("CTFontDescriptorCopyAttribute", "10.5", _cTFontDescriptorCopyAttributeErr)
 	}
@@ -1077,9 +1418,12 @@ func tryCTFontDescriptorCopyAttribute(descriptor CTFontDescriptorRef, attribute 
 
 // CTFontDescriptorCopyAttribute returns the value associated with an arbitrary attribute.
 //
+// It panics if CTFontDescriptorCopyAttribute is unavailable at run time;
+// use [TryCTFontDescriptorCopyAttribute] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/CoreText/CTFontDescriptorCopyAttribute(_:_:)
 func CTFontDescriptorCopyAttribute(descriptor CTFontDescriptorRef, attribute corefoundation.CFStringRef) corefoundation.CFTypeRef {
-	result, callErr := tryCTFontDescriptorCopyAttribute(descriptor, attribute)
+	result, callErr := TryCTFontDescriptorCopyAttribute(descriptor, attribute)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1089,7 +1433,9 @@ func CTFontDescriptorCopyAttribute(descriptor CTFontDescriptorRef, attribute cor
 var _cTFontDescriptorCopyAttributes func(descriptor CTFontDescriptorRef) corefoundation.CFDictionaryRef
 var _cTFontDescriptorCopyAttributesErr error
 
-func tryCTFontDescriptorCopyAttributes(descriptor CTFontDescriptorRef) (corefoundation.CFDictionaryRef, error) {
+// TryCTFontDescriptorCopyAttributes is like [CTFontDescriptorCopyAttributes] but returns an error
+// instead of panicking if CTFontDescriptorCopyAttributes is unavailable at run time.
+func TryCTFontDescriptorCopyAttributes(descriptor CTFontDescriptorRef) (corefoundation.CFDictionaryRef, error) {
 	if _cTFontDescriptorCopyAttributes == nil {
 		return *new(corefoundation.CFDictionaryRef), symbolCallError("CTFontDescriptorCopyAttributes", "10.5", _cTFontDescriptorCopyAttributesErr)
 	}
@@ -1098,9 +1444,12 @@ func tryCTFontDescriptorCopyAttributes(descriptor CTFontDescriptorRef) (corefoun
 
 // CTFontDescriptorCopyAttributes returns the attributes dictionary of the font descriptor.
 //
+// It panics if CTFontDescriptorCopyAttributes is unavailable at run time;
+// use [TryCTFontDescriptorCopyAttributes] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/CoreText/CTFontDescriptorCopyAttributes(_:)
 func CTFontDescriptorCopyAttributes(descriptor CTFontDescriptorRef) corefoundation.CFDictionaryRef {
-	result, callErr := tryCTFontDescriptorCopyAttributes(descriptor)
+	result, callErr := TryCTFontDescriptorCopyAttributes(descriptor)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1110,7 +1459,9 @@ func CTFontDescriptorCopyAttributes(descriptor CTFontDescriptorRef) corefoundati
 var _cTFontDescriptorCopyLocalizedAttribute func(descriptor CTFontDescriptorRef, attribute corefoundation.CFStringRef, language *corefoundation.CFStringRef) corefoundation.CFTypeRef
 var _cTFontDescriptorCopyLocalizedAttributeErr error
 
-func tryCTFontDescriptorCopyLocalizedAttribute(descriptor CTFontDescriptorRef, attribute corefoundation.CFStringRef, language *corefoundation.CFStringRef) (corefoundation.CFTypeRef, error) {
+// TryCTFontDescriptorCopyLocalizedAttribute is like [CTFontDescriptorCopyLocalizedAttribute] but returns an error
+// instead of panicking if CTFontDescriptorCopyLocalizedAttribute is unavailable at run time.
+func TryCTFontDescriptorCopyLocalizedAttribute(descriptor CTFontDescriptorRef, attribute corefoundation.CFStringRef, language *corefoundation.CFStringRef) (corefoundation.CFTypeRef, error) {
 	if _cTFontDescriptorCopyLocalizedAttribute == nil {
 		return *new(corefoundation.CFTypeRef), symbolCallError("CTFontDescriptorCopyLocalizedAttribute", "10.5", _cTFontDescriptorCopyLocalizedAttributeErr)
 	}
@@ -1119,9 +1470,12 @@ func tryCTFontDescriptorCopyLocalizedAttribute(descriptor CTFontDescriptorRef, a
 
 // CTFontDescriptorCopyLocalizedAttribute returns a localized value for the requested attribute, if available.
 //
+// It panics if CTFontDescriptorCopyLocalizedAttribute is unavailable at run time;
+// use [TryCTFontDescriptorCopyLocalizedAttribute] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/CoreText/CTFontDescriptorCopyLocalizedAttribute(_:_:_:)
 func CTFontDescriptorCopyLocalizedAttribute(descriptor CTFontDescriptorRef, attribute corefoundation.CFStringRef, language *corefoundation.CFStringRef) corefoundation.CFTypeRef {
-	result, callErr := tryCTFontDescriptorCopyLocalizedAttribute(descriptor, attribute, language)
+	result, callErr := TryCTFontDescriptorCopyLocalizedAttribute(descriptor, attribute, language)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1131,7 +1485,9 @@ func CTFontDescriptorCopyLocalizedAttribute(descriptor CTFontDescriptorRef, attr
 var _cTFontDescriptorCreateCopyWithAttributes func(original CTFontDescriptorRef, attributes corefoundation.CFDictionaryRef) CTFontDescriptorRef
 var _cTFontDescriptorCreateCopyWithAttributesErr error
 
-func tryCTFontDescriptorCreateCopyWithAttributes(original CTFontDescriptorRef, attributes corefoundation.CFDictionaryRef) (CTFontDescriptorRef, error) {
+// TryCTFontDescriptorCreateCopyWithAttributes is like [CTFontDescriptorCreateCopyWithAttributes] but returns an error
+// instead of panicking if CTFontDescriptorCreateCopyWithAttributes is unavailable at run time.
+func TryCTFontDescriptorCreateCopyWithAttributes(original CTFontDescriptorRef, attributes corefoundation.CFDictionaryRef) (CTFontDescriptorRef, error) {
 	if _cTFontDescriptorCreateCopyWithAttributes == nil {
 		return *new(CTFontDescriptorRef), symbolCallError("CTFontDescriptorCreateCopyWithAttributes", "10.5", _cTFontDescriptorCreateCopyWithAttributesErr)
 	}
@@ -1140,9 +1496,12 @@ func tryCTFontDescriptorCreateCopyWithAttributes(original CTFontDescriptorRef, a
 
 // CTFontDescriptorCreateCopyWithAttributes creates a copy of the original font descriptor with new attributes.
 //
+// It panics if CTFontDescriptorCreateCopyWithAttributes is unavailable at run time;
+// use [TryCTFontDescriptorCreateCopyWithAttributes] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/CoreText/CTFontDescriptorCreateCopyWithAttributes(_:_:)
 func CTFontDescriptorCreateCopyWithAttributes(original CTFontDescriptorRef, attributes corefoundation.CFDictionaryRef) CTFontDescriptorRef {
-	result, callErr := tryCTFontDescriptorCreateCopyWithAttributes(original, attributes)
+	result, callErr := TryCTFontDescriptorCreateCopyWithAttributes(original, attributes)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1152,7 +1511,9 @@ func CTFontDescriptorCreateCopyWithAttributes(original CTFontDescriptorRef, attr
 var _cTFontDescriptorCreateCopyWithFamily func(original CTFontDescriptorRef, family corefoundation.CFStringRef) CTFontDescriptorRef
 var _cTFontDescriptorCreateCopyWithFamilyErr error
 
-func tryCTFontDescriptorCreateCopyWithFamily(original CTFontDescriptorRef, family corefoundation.CFStringRef) (CTFontDescriptorRef, error) {
+// TryCTFontDescriptorCreateCopyWithFamily is like [CTFontDescriptorCreateCopyWithFamily] but returns an error
+// instead of panicking if CTFontDescriptorCreateCopyWithFamily is unavailable at run time.
+func TryCTFontDescriptorCreateCopyWithFamily(original CTFontDescriptorRef, family corefoundation.CFStringRef) (CTFontDescriptorRef, error) {
 	if _cTFontDescriptorCreateCopyWithFamily == nil {
 		return *new(CTFontDescriptorRef), symbolCallError("CTFontDescriptorCreateCopyWithFamily", "10.9", _cTFontDescriptorCreateCopyWithFamilyErr)
 	}
@@ -1161,9 +1522,12 @@ func tryCTFontDescriptorCreateCopyWithFamily(original CTFontDescriptorRef, famil
 
 // CTFontDescriptorCreateCopyWithFamily creates a copy of the font descriptor in the specified family based on the traits of the original.
 //
+// It panics if CTFontDescriptorCreateCopyWithFamily is unavailable at run time;
+// use [TryCTFontDescriptorCreateCopyWithFamily] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/CoreText/CTFontDescriptorCreateCopyWithFamily(_:_:)
 func CTFontDescriptorCreateCopyWithFamily(original CTFontDescriptorRef, family corefoundation.CFStringRef) CTFontDescriptorRef {
-	result, callErr := tryCTFontDescriptorCreateCopyWithFamily(original, family)
+	result, callErr := TryCTFontDescriptorCreateCopyWithFamily(original, family)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1173,7 +1537,9 @@ func CTFontDescriptorCreateCopyWithFamily(original CTFontDescriptorRef, family c
 var _cTFontDescriptorCreateCopyWithFeature func(original CTFontDescriptorRef, featureTypeIdentifier corefoundation.CFNumberRef, featureSelectorIdentifier corefoundation.CFNumberRef) CTFontDescriptorRef
 var _cTFontDescriptorCreateCopyWithFeatureErr error
 
-func tryCTFontDescriptorCreateCopyWithFeature(original CTFontDescriptorRef, featureTypeIdentifier corefoundation.CFNumberRef, featureSelectorIdentifier corefoundation.CFNumberRef) (CTFontDescriptorRef, error) {
+// TryCTFontDescriptorCreateCopyWithFeature is like [CTFontDescriptorCreateCopyWithFeature] but returns an error
+// instead of panicking if CTFontDescriptorCreateCopyWithFeature is unavailable at run time.
+func TryCTFontDescriptorCreateCopyWithFeature(original CTFontDescriptorRef, featureTypeIdentifier corefoundation.CFNumberRef, featureSelectorIdentifier corefoundation.CFNumberRef) (CTFontDescriptorRef, error) {
 	if _cTFontDescriptorCreateCopyWithFeature == nil {
 		return *new(CTFontDescriptorRef), symbolCallError("CTFontDescriptorCreateCopyWithFeature", "10.5", _cTFontDescriptorCreateCopyWithFeatureErr)
 	}
@@ -1182,9 +1548,12 @@ func tryCTFontDescriptorCreateCopyWithFeature(original CTFontDescriptorRef, feat
 
 // CTFontDescriptorCreateCopyWithFeature copies a font descriptor with new feature settings.
 //
+// It panics if CTFontDescriptorCreateCopyWithFeature is unavailable at run time;
+// use [TryCTFontDescriptorCreateCopyWithFeature] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/CoreText/CTFontDescriptorCreateCopyWithFeature(_:_:_:)
 func CTFontDescriptorCreateCopyWithFeature(original CTFontDescriptorRef, featureTypeIdentifier corefoundation.CFNumberRef, featureSelectorIdentifier corefoundation.CFNumberRef) CTFontDescriptorRef {
-	result, callErr := tryCTFontDescriptorCreateCopyWithFeature(original, featureTypeIdentifier, featureSelectorIdentifier)
+	result, callErr := TryCTFontDescriptorCreateCopyWithFeature(original, featureTypeIdentifier, featureSelectorIdentifier)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1194,7 +1563,9 @@ func CTFontDescriptorCreateCopyWithFeature(original CTFontDescriptorRef, feature
 var _cTFontDescriptorCreateCopyWithSymbolicTraits func(original CTFontDescriptorRef, symTraitValue CTFontSymbolicTraits, symTraitMask CTFontSymbolicTraits) CTFontDescriptorRef
 var _cTFontDescriptorCreateCopyWithSymbolicTraitsErr error
 
-func tryCTFontDescriptorCreateCopyWithSymbolicTraits(original CTFontDescriptorRef, symTraitValue CTFontSymbolicTraits, symTraitMask CTFontSymbolicTraits) (CTFontDescriptorRef, error) {
+// TryCTFontDescriptorCreateCopyWithSymbolicTraits is like [CTFontDescriptorCreateCopyWithSymbolicTraits] but returns an error
+// instead of panicking if CTFontDescriptorCreateCopyWithSymbolicTraits is unavailable at run time.
+func TryCTFontDescriptorCreateCopyWithSymbolicTraits(original CTFontDescriptorRef, symTraitValue CTFontSymbolicTraits, symTraitMask CTFontSymbolicTraits) (CTFontDescriptorRef, error) {
 	if _cTFontDescriptorCreateCopyWithSymbolicTraits == nil {
 		return *new(CTFontDescriptorRef), symbolCallError("CTFontDescriptorCreateCopyWithSymbolicTraits", "10.9", _cTFontDescriptorCreateCopyWithSymbolicTraitsErr)
 	}
@@ -1203,9 +1574,12 @@ func tryCTFontDescriptorCreateCopyWithSymbolicTraits(original CTFontDescriptorRe
 
 // CTFontDescriptorCreateCopyWithSymbolicTraits creates a copy of the font descriptor with the specified symbolic traits as the original.
 //
+// It panics if CTFontDescriptorCreateCopyWithSymbolicTraits is unavailable at run time;
+// use [TryCTFontDescriptorCreateCopyWithSymbolicTraits] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/CoreText/CTFontDescriptorCreateCopyWithSymbolicTraits(_:_:_:)
 func CTFontDescriptorCreateCopyWithSymbolicTraits(original CTFontDescriptorRef, symTraitValue CTFontSymbolicTraits, symTraitMask CTFontSymbolicTraits) CTFontDescriptorRef {
-	result, callErr := tryCTFontDescriptorCreateCopyWithSymbolicTraits(original, symTraitValue, symTraitMask)
+	result, callErr := TryCTFontDescriptorCreateCopyWithSymbolicTraits(original, symTraitValue, symTraitMask)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1215,7 +1589,9 @@ func CTFontDescriptorCreateCopyWithSymbolicTraits(original CTFontDescriptorRef, 
 var _cTFontDescriptorCreateCopyWithVariation func(original CTFontDescriptorRef, variationIdentifier corefoundation.CFNumberRef, variationValue float64) CTFontDescriptorRef
 var _cTFontDescriptorCreateCopyWithVariationErr error
 
-func tryCTFontDescriptorCreateCopyWithVariation(original CTFontDescriptorRef, variationIdentifier corefoundation.CFNumberRef, variationValue float64) (CTFontDescriptorRef, error) {
+// TryCTFontDescriptorCreateCopyWithVariation is like [CTFontDescriptorCreateCopyWithVariation] but returns an error
+// instead of panicking if CTFontDescriptorCreateCopyWithVariation is unavailable at run time.
+func TryCTFontDescriptorCreateCopyWithVariation(original CTFontDescriptorRef, variationIdentifier corefoundation.CFNumberRef, variationValue float64) (CTFontDescriptorRef, error) {
 	if _cTFontDescriptorCreateCopyWithVariation == nil {
 		return *new(CTFontDescriptorRef), symbolCallError("CTFontDescriptorCreateCopyWithVariation", "10.5", _cTFontDescriptorCreateCopyWithVariationErr)
 	}
@@ -1224,9 +1600,12 @@ func tryCTFontDescriptorCreateCopyWithVariation(original CTFontDescriptorRef, va
 
 // CTFontDescriptorCreateCopyWithVariation creates a copy of the original font descriptor with a new variation instance.
 //
+// It panics if CTFontDescriptorCreateCopyWithVariation is unavailable at run time;
+// use [TryCTFontDescriptorCreateCopyWithVariation] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/CoreText/CTFontDescriptorCreateCopyWithVariation(_:_:_:)
 func CTFontDescriptorCreateCopyWithVariation(original CTFontDescriptorRef, variationIdentifier corefoundation.CFNumberRef, variationValue float64) CTFontDescriptorRef {
-	result, callErr := tryCTFontDescriptorCreateCopyWithVariation(original, variationIdentifier, variationValue)
+	result, callErr := TryCTFontDescriptorCreateCopyWithVariation(original, variationIdentifier, variationValue)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1236,7 +1615,9 @@ func CTFontDescriptorCreateCopyWithVariation(original CTFontDescriptorRef, varia
 var _cTFontDescriptorCreateMatchingFontDescriptor func(descriptor CTFontDescriptorRef, mandatoryAttributes corefoundation.CFSetRef) CTFontDescriptorRef
 var _cTFontDescriptorCreateMatchingFontDescriptorErr error
 
-func tryCTFontDescriptorCreateMatchingFontDescriptor(descriptor CTFontDescriptorRef, mandatoryAttributes corefoundation.CFSetRef) (CTFontDescriptorRef, error) {
+// TryCTFontDescriptorCreateMatchingFontDescriptor is like [CTFontDescriptorCreateMatchingFontDescriptor] but returns an error
+// instead of panicking if CTFontDescriptorCreateMatchingFontDescriptor is unavailable at run time.
+func TryCTFontDescriptorCreateMatchingFontDescriptor(descriptor CTFontDescriptorRef, mandatoryAttributes corefoundation.CFSetRef) (CTFontDescriptorRef, error) {
 	if _cTFontDescriptorCreateMatchingFontDescriptor == nil {
 		return *new(CTFontDescriptorRef), symbolCallError("CTFontDescriptorCreateMatchingFontDescriptor", "10.5", _cTFontDescriptorCreateMatchingFontDescriptorErr)
 	}
@@ -1245,9 +1626,12 @@ func tryCTFontDescriptorCreateMatchingFontDescriptor(descriptor CTFontDescriptor
 
 // CTFontDescriptorCreateMatchingFontDescriptor returns the single preferred matching font descriptor based on the original descriptor and system precedence.
 //
+// It panics if CTFontDescriptorCreateMatchingFontDescriptor is unavailable at run time;
+// use [TryCTFontDescriptorCreateMatchingFontDescriptor] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/CoreText/CTFontDescriptorCreateMatchingFontDescriptor(_:_:)
 func CTFontDescriptorCreateMatchingFontDescriptor(descriptor CTFontDescriptorRef, mandatoryAttributes corefoundation.CFSetRef) CTFontDescriptorRef {
-	result, callErr := tryCTFontDescriptorCreateMatchingFontDescriptor(descriptor, mandatoryAttributes)
+	result, callErr := TryCTFontDescriptorCreateMatchingFontDescriptor(descriptor, mandatoryAttributes)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1257,7 +1641,9 @@ func CTFontDescriptorCreateMatchingFontDescriptor(descriptor CTFontDescriptorRef
 var _cTFontDescriptorCreateMatchingFontDescriptors func(descriptor CTFontDescriptorRef, mandatoryAttributes corefoundation.CFSetRef) corefoundation.CFArrayRef
 var _cTFontDescriptorCreateMatchingFontDescriptorsErr error
 
-func tryCTFontDescriptorCreateMatchingFontDescriptors(descriptor CTFontDescriptorRef, mandatoryAttributes corefoundation.CFSetRef) (corefoundation.CFArrayRef, error) {
+// TryCTFontDescriptorCreateMatchingFontDescriptors is like [CTFontDescriptorCreateMatchingFontDescriptors] but returns an error
+// instead of panicking if CTFontDescriptorCreateMatchingFontDescriptors is unavailable at run time.
+func TryCTFontDescriptorCreateMatchingFontDescriptors(descriptor CTFontDescriptorRef, mandatoryAttributes corefoundation.CFSetRef) (corefoundation.CFArrayRef, error) {
 	if _cTFontDescriptorCreateMatchingFontDescriptors == nil {
 		return *new(corefoundation.CFArrayRef), symbolCallError("CTFontDescriptorCreateMatchingFontDescriptors", "10.5", _cTFontDescriptorCreateMatchingFontDescriptorsErr)
 	}
@@ -1266,9 +1652,12 @@ func tryCTFontDescriptorCreateMatchingFontDescriptors(descriptor CTFontDescripto
 
 // CTFontDescriptorCreateMatchingFontDescriptors returns an array of normalized font descriptors matching the provided descriptor.
 //
+// It panics if CTFontDescriptorCreateMatchingFontDescriptors is unavailable at run time;
+// use [TryCTFontDescriptorCreateMatchingFontDescriptors] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/CoreText/CTFontDescriptorCreateMatchingFontDescriptors(_:_:)
 func CTFontDescriptorCreateMatchingFontDescriptors(descriptor CTFontDescriptorRef, mandatoryAttributes corefoundation.CFSetRef) corefoundation.CFArrayRef {
-	result, callErr := tryCTFontDescriptorCreateMatchingFontDescriptors(descriptor, mandatoryAttributes)
+	result, callErr := TryCTFontDescriptorCreateMatchingFontDescriptors(descriptor, mandatoryAttributes)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1278,7 +1667,9 @@ func CTFontDescriptorCreateMatchingFontDescriptors(descriptor CTFontDescriptorRe
 var _cTFontDescriptorCreateWithAttributes func(attributes corefoundation.CFDictionaryRef) CTFontDescriptorRef
 var _cTFontDescriptorCreateWithAttributesErr error
 
-func tryCTFontDescriptorCreateWithAttributes(attributes corefoundation.CFDictionaryRef) (CTFontDescriptorRef, error) {
+// TryCTFontDescriptorCreateWithAttributes is like [CTFontDescriptorCreateWithAttributes] but returns an error
+// instead of panicking if CTFontDescriptorCreateWithAttributes is unavailable at run time.
+func TryCTFontDescriptorCreateWithAttributes(attributes corefoundation.CFDictionaryRef) (CTFontDescriptorRef, error) {
 	if _cTFontDescriptorCreateWithAttributes == nil {
 		return *new(CTFontDescriptorRef), symbolCallError("CTFontDescriptorCreateWithAttributes", "10.5", _cTFontDescriptorCreateWithAttributesErr)
 	}
@@ -1287,9 +1678,12 @@ func tryCTFontDescriptorCreateWithAttributes(attributes corefoundation.CFDiction
 
 // CTFontDescriptorCreateWithAttributes creates a new font descriptor reference from a dictionary of attributes.
 //
+// It panics if CTFontDescriptorCreateWithAttributes is unavailable at run time;
+// use [TryCTFontDescriptorCreateWithAttributes] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/CoreText/CTFontDescriptorCreateWithAttributes(_:)
 func CTFontDescriptorCreateWithAttributes(attributes corefoundation.CFDictionaryRef) CTFontDescriptorRef {
-	result, callErr := tryCTFontDescriptorCreateWithAttributes(attributes)
+	result, callErr := TryCTFontDescriptorCreateWithAttributes(attributes)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1299,7 +1693,9 @@ func CTFontDescriptorCreateWithAttributes(attributes corefoundation.CFDictionary
 var _cTFontDescriptorCreateWithNameAndSize func(name corefoundation.CFStringRef, size float64) CTFontDescriptorRef
 var _cTFontDescriptorCreateWithNameAndSizeErr error
 
-func tryCTFontDescriptorCreateWithNameAndSize(name corefoundation.CFStringRef, size float64) (CTFontDescriptorRef, error) {
+// TryCTFontDescriptorCreateWithNameAndSize is like [CTFontDescriptorCreateWithNameAndSize] but returns an error
+// instead of panicking if CTFontDescriptorCreateWithNameAndSize is unavailable at run time.
+func TryCTFontDescriptorCreateWithNameAndSize(name corefoundation.CFStringRef, size float64) (CTFontDescriptorRef, error) {
 	if _cTFontDescriptorCreateWithNameAndSize == nil {
 		return *new(CTFontDescriptorRef), symbolCallError("CTFontDescriptorCreateWithNameAndSize", "10.5", _cTFontDescriptorCreateWithNameAndSizeErr)
 	}
@@ -1308,9 +1704,12 @@ func tryCTFontDescriptorCreateWithNameAndSize(name corefoundation.CFStringRef, s
 
 // CTFontDescriptorCreateWithNameAndSize creates a new font descriptor with the provided PostScript name and size.
 //
+// It panics if CTFontDescriptorCreateWithNameAndSize is unavailable at run time;
+// use [TryCTFontDescriptorCreateWithNameAndSize] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/CoreText/CTFontDescriptorCreateWithNameAndSize(_:_:)
 func CTFontDescriptorCreateWithNameAndSize(name corefoundation.CFStringRef, size float64) CTFontDescriptorRef {
-	result, callErr := tryCTFontDescriptorCreateWithNameAndSize(name, size)
+	result, callErr := TryCTFontDescriptorCreateWithNameAndSize(name, size)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1320,7 +1719,9 @@ func CTFontDescriptorCreateWithNameAndSize(name corefoundation.CFStringRef, size
 var _cTFontDescriptorGetTypeID func() uint
 var _cTFontDescriptorGetTypeIDErr error
 
-func tryCTFontDescriptorGetTypeID() (uint, error) {
+// TryCTFontDescriptorGetTypeID is like [CTFontDescriptorGetTypeID] but returns an error
+// instead of panicking if CTFontDescriptorGetTypeID is unavailable at run time.
+func TryCTFontDescriptorGetTypeID() (uint, error) {
 	if _cTFontDescriptorGetTypeID == nil {
 		return 0, symbolCallError("CTFontDescriptorGetTypeID", "10.5", _cTFontDescriptorGetTypeIDErr)
 	}
@@ -1329,9 +1730,12 @@ func tryCTFontDescriptorGetTypeID() (uint, error) {
 
 // CTFontDescriptorGetTypeID returns the type identifier for Core Text font descriptor references.
 //
+// It panics if CTFontDescriptorGetTypeID is unavailable at run time;
+// use [TryCTFontDescriptorGetTypeID] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/CoreText/CTFontDescriptorGetTypeID()
 func CTFontDescriptorGetTypeID() uint {
-	result, callErr := tryCTFontDescriptorGetTypeID()
+	result, callErr := TryCTFontDescriptorGetTypeID()
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1341,7 +1745,9 @@ func CTFontDescriptorGetTypeID() uint {
 var _cTFontDescriptorMatchFontDescriptorsWithProgressHandler func(descriptors corefoundation.CFArrayRef, mandatoryAttributes corefoundation.CFSetRef, progressBlock unsafe.Pointer) bool
 var _cTFontDescriptorMatchFontDescriptorsWithProgressHandlerErr error
 
-func tryCTFontDescriptorMatchFontDescriptorsWithProgressHandler(descriptors corefoundation.CFArrayRef, mandatoryAttributes corefoundation.CFSetRef, progressBlock CTFontDescriptorProgressHandler) (bool, error) {
+// TryCTFontDescriptorMatchFontDescriptorsWithProgressHandler is like [CTFontDescriptorMatchFontDescriptorsWithProgressHandler] but returns an error
+// instead of panicking if CTFontDescriptorMatchFontDescriptorsWithProgressHandler is unavailable at run time.
+func TryCTFontDescriptorMatchFontDescriptorsWithProgressHandler(descriptors corefoundation.CFArrayRef, mandatoryAttributes corefoundation.CFSetRef, progressBlock CTFontDescriptorProgressHandler) (bool, error) {
 	if _cTFontDescriptorMatchFontDescriptorsWithProgressHandler == nil {
 		return false, symbolCallError("CTFontDescriptorMatchFontDescriptorsWithProgressHandler", "10.9", _cTFontDescriptorMatchFontDescriptorsWithProgressHandlerErr)
 	}
@@ -1355,9 +1761,12 @@ func tryCTFontDescriptorMatchFontDescriptorsWithProgressHandler(descriptors core
 
 // CTFontDescriptorMatchFontDescriptorsWithProgressHandler matches font descriptors and tracks progress with a progress handler.
 //
+// It panics if CTFontDescriptorMatchFontDescriptorsWithProgressHandler is unavailable at run time;
+// use [TryCTFontDescriptorMatchFontDescriptorsWithProgressHandler] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/CoreText/CTFontDescriptorMatchFontDescriptorsWithProgressHandler(_:_:_:)
 func CTFontDescriptorMatchFontDescriptorsWithProgressHandler(descriptors corefoundation.CFArrayRef, mandatoryAttributes corefoundation.CFSetRef, progressBlock CTFontDescriptorProgressHandler) bool {
-	result, callErr := tryCTFontDescriptorMatchFontDescriptorsWithProgressHandler(descriptors, mandatoryAttributes, progressBlock)
+	result, callErr := TryCTFontDescriptorMatchFontDescriptorsWithProgressHandler(descriptors, mandatoryAttributes, progressBlock)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1367,7 +1776,9 @@ func CTFontDescriptorMatchFontDescriptorsWithProgressHandler(descriptors corefou
 var _cTFontDrawGlyphs func(font CTFontRef, glyphs unsafe.Pointer, positions *corefoundation.CGPoint, count uintptr, context coregraphics.CGContextRef)
 var _cTFontDrawGlyphsErr error
 
-func tryCTFontDrawGlyphs(font CTFontRef, glyphs unsafe.Pointer, positions *corefoundation.CGPoint, count uintptr, context coregraphics.CGContextRef) error {
+// TryCTFontDrawGlyphs is like [CTFontDrawGlyphs] but returns an error
+// instead of panicking if CTFontDrawGlyphs is unavailable at run time.
+func TryCTFontDrawGlyphs(font CTFontRef, glyphs unsafe.Pointer, positions *corefoundation.CGPoint, count uintptr, context coregraphics.CGContextRef) error {
 	if _cTFontDrawGlyphs == nil {
 		return symbolCallError("CTFontDrawGlyphs", "10.7", _cTFontDrawGlyphsErr)
 	}
@@ -1377,9 +1788,12 @@ func tryCTFontDrawGlyphs(font CTFontRef, glyphs unsafe.Pointer, positions *coref
 
 // CTFontDrawGlyphs renders the given glyphs of a font at the specified positions in the supplied graphics context.
 //
+// It panics if CTFontDrawGlyphs is unavailable at run time;
+// use [TryCTFontDrawGlyphs] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/CoreText/CTFontDrawGlyphs(_:_:_:_:_:)
 func CTFontDrawGlyphs(font CTFontRef, glyphs unsafe.Pointer, positions *corefoundation.CGPoint, count uintptr, context coregraphics.CGContextRef) {
-	if callErr := tryCTFontDrawGlyphs(font, glyphs, positions, count, context); callErr != nil {
+	if callErr := TryCTFontDrawGlyphs(font, glyphs, positions, count, context); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -1387,7 +1801,9 @@ func CTFontDrawGlyphs(font CTFontRef, glyphs unsafe.Pointer, positions *corefoun
 var _cTFontDrawImageFromAdaptiveImageProviderAtPoint func(font CTFontRef, provider CTAdaptiveImageProvidingObject, point corefoundation.CGPoint, context coregraphics.CGContextRef)
 var _cTFontDrawImageFromAdaptiveImageProviderAtPointErr error
 
-func tryCTFontDrawImageFromAdaptiveImageProviderAtPoint(font CTFontRef, provider CTAdaptiveImageProvidingObject, point corefoundation.CGPoint, context coregraphics.CGContextRef) error {
+// TryCTFontDrawImageFromAdaptiveImageProviderAtPoint is like [CTFontDrawImageFromAdaptiveImageProviderAtPoint] but returns an error
+// instead of panicking if CTFontDrawImageFromAdaptiveImageProviderAtPoint is unavailable at run time.
+func TryCTFontDrawImageFromAdaptiveImageProviderAtPoint(font CTFontRef, provider CTAdaptiveImageProvidingObject, point corefoundation.CGPoint, context coregraphics.CGContextRef) error {
 	if _cTFontDrawImageFromAdaptiveImageProviderAtPoint == nil {
 		return symbolCallError("CTFontDrawImageFromAdaptiveImageProviderAtPoint", "15.0", _cTFontDrawImageFromAdaptiveImageProviderAtPointErr)
 	}
@@ -1397,9 +1813,12 @@ func tryCTFontDrawImageFromAdaptiveImageProviderAtPoint(font CTFontRef, provider
 
 // CTFontDrawImageFromAdaptiveImageProviderAtPoint.
 //
+// It panics if CTFontDrawImageFromAdaptiveImageProviderAtPoint is unavailable at run time;
+// use [TryCTFontDrawImageFromAdaptiveImageProviderAtPoint] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/CoreText/CTFontDrawImageFromAdaptiveImageProviderAtPoint(_:_:_:_:)
 func CTFontDrawImageFromAdaptiveImageProviderAtPoint(font CTFontRef, provider CTAdaptiveImageProvidingObject, point corefoundation.CGPoint, context coregraphics.CGContextRef) {
-	if callErr := tryCTFontDrawImageFromAdaptiveImageProviderAtPoint(font, provider, point, context); callErr != nil {
+	if callErr := TryCTFontDrawImageFromAdaptiveImageProviderAtPoint(font, provider, point, context); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -1407,7 +1826,9 @@ func CTFontDrawImageFromAdaptiveImageProviderAtPoint(font CTFontRef, provider CT
 var _cTFontGetAdvancesForGlyphs func(font CTFontRef, orientation CTFontOrientation, glyphs unsafe.Pointer, advances *corefoundation.CGSize, count int) float64
 var _cTFontGetAdvancesForGlyphsErr error
 
-func tryCTFontGetAdvancesForGlyphs(font CTFontRef, orientation CTFontOrientation, glyphs unsafe.Pointer, advances *corefoundation.CGSize, count int) (float64, error) {
+// TryCTFontGetAdvancesForGlyphs is like [CTFontGetAdvancesForGlyphs] but returns an error
+// instead of panicking if CTFontGetAdvancesForGlyphs is unavailable at run time.
+func TryCTFontGetAdvancesForGlyphs(font CTFontRef, orientation CTFontOrientation, glyphs unsafe.Pointer, advances *corefoundation.CGSize, count int) (float64, error) {
 	if _cTFontGetAdvancesForGlyphs == nil {
 		return 0.0, symbolCallError("CTFontGetAdvancesForGlyphs", "10.5", _cTFontGetAdvancesForGlyphsErr)
 	}
@@ -1416,9 +1837,12 @@ func tryCTFontGetAdvancesForGlyphs(font CTFontRef, orientation CTFontOrientation
 
 // CTFontGetAdvancesForGlyphs calculates the advances for an array of glyphs and returns the summed advance.
 //
+// It panics if CTFontGetAdvancesForGlyphs is unavailable at run time;
+// use [TryCTFontGetAdvancesForGlyphs] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/CoreText/CTFontGetAdvancesForGlyphs(_:_:_:_:_:)
 func CTFontGetAdvancesForGlyphs(font CTFontRef, orientation CTFontOrientation, glyphs unsafe.Pointer, advances *corefoundation.CGSize, count int) float64 {
-	result, callErr := tryCTFontGetAdvancesForGlyphs(font, orientation, glyphs, advances, count)
+	result, callErr := TryCTFontGetAdvancesForGlyphs(font, orientation, glyphs, advances, count)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1428,7 +1852,9 @@ func CTFontGetAdvancesForGlyphs(font CTFontRef, orientation CTFontOrientation, g
 var _cTFontGetAscent func(font CTFontRef) float64
 var _cTFontGetAscentErr error
 
-func tryCTFontGetAscent(font CTFontRef) (float64, error) {
+// TryCTFontGetAscent is like [CTFontGetAscent] but returns an error
+// instead of panicking if CTFontGetAscent is unavailable at run time.
+func TryCTFontGetAscent(font CTFontRef) (float64, error) {
 	if _cTFontGetAscent == nil {
 		return 0.0, symbolCallError("CTFontGetAscent", "10.5", _cTFontGetAscentErr)
 	}
@@ -1437,9 +1863,12 @@ func tryCTFontGetAscent(font CTFontRef) (float64, error) {
 
 // CTFontGetAscent returns the scaled font-ascent metric of the given font.
 //
+// It panics if CTFontGetAscent is unavailable at run time;
+// use [TryCTFontGetAscent] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/CoreText/CTFontGetAscent(_:)
 func CTFontGetAscent(font CTFontRef) float64 {
-	result, callErr := tryCTFontGetAscent(font)
+	result, callErr := TryCTFontGetAscent(font)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1449,7 +1878,9 @@ func CTFontGetAscent(font CTFontRef) float64 {
 var _cTFontGetBoundingBox func(font CTFontRef) corefoundation.CGRect
 var _cTFontGetBoundingBoxErr error
 
-func tryCTFontGetBoundingBox(font CTFontRef) (corefoundation.CGRect, error) {
+// TryCTFontGetBoundingBox is like [CTFontGetBoundingBox] but returns an error
+// instead of panicking if CTFontGetBoundingBox is unavailable at run time.
+func TryCTFontGetBoundingBox(font CTFontRef) (corefoundation.CGRect, error) {
 	if _cTFontGetBoundingBox == nil {
 		return corefoundation.CGRect{}, symbolCallError("CTFontGetBoundingBox", "10.5", _cTFontGetBoundingBoxErr)
 	}
@@ -1458,9 +1889,12 @@ func tryCTFontGetBoundingBox(font CTFontRef) (corefoundation.CGRect, error) {
 
 // CTFontGetBoundingBox returns the scaled bounding box of the given font.
 //
+// It panics if CTFontGetBoundingBox is unavailable at run time;
+// use [TryCTFontGetBoundingBox] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/CoreText/CTFontGetBoundingBox(_:)
 func CTFontGetBoundingBox(font CTFontRef) corefoundation.CGRect {
-	result, callErr := tryCTFontGetBoundingBox(font)
+	result, callErr := TryCTFontGetBoundingBox(font)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1470,7 +1904,9 @@ func CTFontGetBoundingBox(font CTFontRef) corefoundation.CGRect {
 var _cTFontGetBoundingRectsForGlyphs func(font CTFontRef, orientation CTFontOrientation, glyphs unsafe.Pointer, boundingRects *corefoundation.CGRect, count int) corefoundation.CGRect
 var _cTFontGetBoundingRectsForGlyphsErr error
 
-func tryCTFontGetBoundingRectsForGlyphs(font CTFontRef, orientation CTFontOrientation, glyphs unsafe.Pointer, boundingRects *corefoundation.CGRect, count int) (corefoundation.CGRect, error) {
+// TryCTFontGetBoundingRectsForGlyphs is like [CTFontGetBoundingRectsForGlyphs] but returns an error
+// instead of panicking if CTFontGetBoundingRectsForGlyphs is unavailable at run time.
+func TryCTFontGetBoundingRectsForGlyphs(font CTFontRef, orientation CTFontOrientation, glyphs unsafe.Pointer, boundingRects *corefoundation.CGRect, count int) (corefoundation.CGRect, error) {
 	if _cTFontGetBoundingRectsForGlyphs == nil {
 		return corefoundation.CGRect{}, symbolCallError("CTFontGetBoundingRectsForGlyphs", "10.5", _cTFontGetBoundingRectsForGlyphsErr)
 	}
@@ -1479,9 +1915,12 @@ func tryCTFontGetBoundingRectsForGlyphs(font CTFontRef, orientation CTFontOrient
 
 // CTFontGetBoundingRectsForGlyphs calculates the bounding rects for an array of glyphs and returns the overall bounding rectangle for the glyph run.
 //
+// It panics if CTFontGetBoundingRectsForGlyphs is unavailable at run time;
+// use [TryCTFontGetBoundingRectsForGlyphs] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/CoreText/CTFontGetBoundingRectsForGlyphs(_:_:_:_:_:)
 func CTFontGetBoundingRectsForGlyphs(font CTFontRef, orientation CTFontOrientation, glyphs unsafe.Pointer, boundingRects *corefoundation.CGRect, count int) corefoundation.CGRect {
-	result, callErr := tryCTFontGetBoundingRectsForGlyphs(font, orientation, glyphs, boundingRects, count)
+	result, callErr := TryCTFontGetBoundingRectsForGlyphs(font, orientation, glyphs, boundingRects, count)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1491,7 +1930,9 @@ func CTFontGetBoundingRectsForGlyphs(font CTFontRef, orientation CTFontOrientati
 var _cTFontGetCapHeight func(font CTFontRef) float64
 var _cTFontGetCapHeightErr error
 
-func tryCTFontGetCapHeight(font CTFontRef) (float64, error) {
+// TryCTFontGetCapHeight is like [CTFontGetCapHeight] but returns an error
+// instead of panicking if CTFontGetCapHeight is unavailable at run time.
+func TryCTFontGetCapHeight(font CTFontRef) (float64, error) {
 	if _cTFontGetCapHeight == nil {
 		return 0.0, symbolCallError("CTFontGetCapHeight", "10.5", _cTFontGetCapHeightErr)
 	}
@@ -1500,9 +1941,12 @@ func tryCTFontGetCapHeight(font CTFontRef) (float64, error) {
 
 // CTFontGetCapHeight returns the cap-height metric of the given font.
 //
+// It panics if CTFontGetCapHeight is unavailable at run time;
+// use [TryCTFontGetCapHeight] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/CoreText/CTFontGetCapHeight(_:)
 func CTFontGetCapHeight(font CTFontRef) float64 {
-	result, callErr := tryCTFontGetCapHeight(font)
+	result, callErr := TryCTFontGetCapHeight(font)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1512,7 +1956,9 @@ func CTFontGetCapHeight(font CTFontRef) float64 {
 var _cTFontGetDescent func(font CTFontRef) float64
 var _cTFontGetDescentErr error
 
-func tryCTFontGetDescent(font CTFontRef) (float64, error) {
+// TryCTFontGetDescent is like [CTFontGetDescent] but returns an error
+// instead of panicking if CTFontGetDescent is unavailable at run time.
+func TryCTFontGetDescent(font CTFontRef) (float64, error) {
 	if _cTFontGetDescent == nil {
 		return 0.0, symbolCallError("CTFontGetDescent", "10.5", _cTFontGetDescentErr)
 	}
@@ -1521,9 +1967,12 @@ func tryCTFontGetDescent(font CTFontRef) (float64, error) {
 
 // CTFontGetDescent returns the scaled font-descent metric of the given font.
 //
+// It panics if CTFontGetDescent is unavailable at run time;
+// use [TryCTFontGetDescent] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/CoreText/CTFontGetDescent(_:)
 func CTFontGetDescent(font CTFontRef) float64 {
-	result, callErr := tryCTFontGetDescent(font)
+	result, callErr := TryCTFontGetDescent(font)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1533,7 +1982,9 @@ func CTFontGetDescent(font CTFontRef) float64 {
 var _cTFontGetGlyphCount func(font CTFontRef) int
 var _cTFontGetGlyphCountErr error
 
-func tryCTFontGetGlyphCount(font CTFontRef) (int, error) {
+// TryCTFontGetGlyphCount is like [CTFontGetGlyphCount] but returns an error
+// instead of panicking if CTFontGetGlyphCount is unavailable at run time.
+func TryCTFontGetGlyphCount(font CTFontRef) (int, error) {
 	if _cTFontGetGlyphCount == nil {
 		return 0, symbolCallError("CTFontGetGlyphCount", "10.5", _cTFontGetGlyphCountErr)
 	}
@@ -1542,9 +1993,12 @@ func tryCTFontGetGlyphCount(font CTFontRef) (int, error) {
 
 // CTFontGetGlyphCount returns the number of glyphs of the given font.
 //
+// It panics if CTFontGetGlyphCount is unavailable at run time;
+// use [TryCTFontGetGlyphCount] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/CoreText/CTFontGetGlyphCount(_:)
 func CTFontGetGlyphCount(font CTFontRef) int {
-	result, callErr := tryCTFontGetGlyphCount(font)
+	result, callErr := TryCTFontGetGlyphCount(font)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1554,7 +2008,9 @@ func CTFontGetGlyphCount(font CTFontRef) int {
 var _cTFontGetGlyphWithName func(font CTFontRef, glyphName corefoundation.CFStringRef) uint16
 var _cTFontGetGlyphWithNameErr error
 
-func tryCTFontGetGlyphWithName(font CTFontRef, glyphName corefoundation.CFStringRef) (uint16, error) {
+// TryCTFontGetGlyphWithName is like [CTFontGetGlyphWithName] but returns an error
+// instead of panicking if CTFontGetGlyphWithName is unavailable at run time.
+func TryCTFontGetGlyphWithName(font CTFontRef, glyphName corefoundation.CFStringRef) (uint16, error) {
 	if _cTFontGetGlyphWithName == nil {
 		return 0, symbolCallError("CTFontGetGlyphWithName", "10.5", _cTFontGetGlyphWithNameErr)
 	}
@@ -1563,9 +2019,12 @@ func tryCTFontGetGlyphWithName(font CTFontRef, glyphName corefoundation.CFString
 
 // CTFontGetGlyphWithName returns the glyph for the specified name.
 //
+// It panics if CTFontGetGlyphWithName is unavailable at run time;
+// use [TryCTFontGetGlyphWithName] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/CoreText/CTFontGetGlyphWithName(_:_:)
 func CTFontGetGlyphWithName(font CTFontRef, glyphName corefoundation.CFStringRef) uint16 {
-	result, callErr := tryCTFontGetGlyphWithName(font, glyphName)
+	result, callErr := TryCTFontGetGlyphWithName(font, glyphName)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1575,7 +2034,9 @@ func CTFontGetGlyphWithName(font CTFontRef, glyphName corefoundation.CFStringRef
 var _cTFontGetGlyphsForCharacters func(font CTFontRef, characters *uint16, glyphs unsafe.Pointer, count int) bool
 var _cTFontGetGlyphsForCharactersErr error
 
-func tryCTFontGetGlyphsForCharacters(font CTFontRef, characters *uint16, glyphs unsafe.Pointer, count int) (bool, error) {
+// TryCTFontGetGlyphsForCharacters is like [CTFontGetGlyphsForCharacters] but returns an error
+// instead of panicking if CTFontGetGlyphsForCharacters is unavailable at run time.
+func TryCTFontGetGlyphsForCharacters(font CTFontRef, characters *uint16, glyphs unsafe.Pointer, count int) (bool, error) {
 	if _cTFontGetGlyphsForCharacters == nil {
 		return false, symbolCallError("CTFontGetGlyphsForCharacters", "10.5", _cTFontGetGlyphsForCharactersErr)
 	}
@@ -1584,9 +2045,12 @@ func tryCTFontGetGlyphsForCharacters(font CTFontRef, characters *uint16, glyphs 
 
 // CTFontGetGlyphsForCharacters performs basic character-to-glyph mapping.
 //
+// It panics if CTFontGetGlyphsForCharacters is unavailable at run time;
+// use [TryCTFontGetGlyphsForCharacters] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/CoreText/CTFontGetGlyphsForCharacters(_:_:_:_:)
 func CTFontGetGlyphsForCharacters(font CTFontRef, characters *uint16, glyphs unsafe.Pointer, count int) bool {
-	result, callErr := tryCTFontGetGlyphsForCharacters(font, characters, glyphs, count)
+	result, callErr := TryCTFontGetGlyphsForCharacters(font, characters, glyphs, count)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1596,7 +2060,9 @@ func CTFontGetGlyphsForCharacters(font CTFontRef, characters *uint16, glyphs uns
 var _cTFontGetLeading func(font CTFontRef) float64
 var _cTFontGetLeadingErr error
 
-func tryCTFontGetLeading(font CTFontRef) (float64, error) {
+// TryCTFontGetLeading is like [CTFontGetLeading] but returns an error
+// instead of panicking if CTFontGetLeading is unavailable at run time.
+func TryCTFontGetLeading(font CTFontRef) (float64, error) {
 	if _cTFontGetLeading == nil {
 		return 0.0, symbolCallError("CTFontGetLeading", "10.5", _cTFontGetLeadingErr)
 	}
@@ -1605,9 +2071,12 @@ func tryCTFontGetLeading(font CTFontRef) (float64, error) {
 
 // CTFontGetLeading returns the scaled font-leading metric of the given font.
 //
+// It panics if CTFontGetLeading is unavailable at run time;
+// use [TryCTFontGetLeading] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/CoreText/CTFontGetLeading(_:)
 func CTFontGetLeading(font CTFontRef) float64 {
-	result, callErr := tryCTFontGetLeading(font)
+	result, callErr := TryCTFontGetLeading(font)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1617,7 +2086,9 @@ func CTFontGetLeading(font CTFontRef) float64 {
 var _cTFontGetLigatureCaretPositions func(font CTFontRef, glyph uint16, positions *float64, maxPositions int) int
 var _cTFontGetLigatureCaretPositionsErr error
 
-func tryCTFontGetLigatureCaretPositions(font CTFontRef, glyph uint16, positions *float64, maxPositions int) (int, error) {
+// TryCTFontGetLigatureCaretPositions is like [CTFontGetLigatureCaretPositions] but returns an error
+// instead of panicking if CTFontGetLigatureCaretPositions is unavailable at run time.
+func TryCTFontGetLigatureCaretPositions(font CTFontRef, glyph uint16, positions *float64, maxPositions int) (int, error) {
 	if _cTFontGetLigatureCaretPositions == nil {
 		return 0, symbolCallError("CTFontGetLigatureCaretPositions", "10.5", _cTFontGetLigatureCaretPositionsErr)
 	}
@@ -1626,9 +2097,12 @@ func tryCTFontGetLigatureCaretPositions(font CTFontRef, glyph uint16, positions 
 
 // CTFontGetLigatureCaretPositions returns caret positions within a glyph.
 //
+// It panics if CTFontGetLigatureCaretPositions is unavailable at run time;
+// use [TryCTFontGetLigatureCaretPositions] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/CoreText/CTFontGetLigatureCaretPositions(_:_:_:_:)
 func CTFontGetLigatureCaretPositions(font CTFontRef, glyph uint16, positions *float64, maxPositions int) int {
-	result, callErr := tryCTFontGetLigatureCaretPositions(font, glyph, positions, maxPositions)
+	result, callErr := TryCTFontGetLigatureCaretPositions(font, glyph, positions, maxPositions)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1638,7 +2112,9 @@ func CTFontGetLigatureCaretPositions(font CTFontRef, glyph uint16, positions *fl
 var _cTFontGetMatrix func(font CTFontRef) corefoundation.CGAffineTransform
 var _cTFontGetMatrixErr error
 
-func tryCTFontGetMatrix(font CTFontRef) (corefoundation.CGAffineTransform, error) {
+// TryCTFontGetMatrix is like [CTFontGetMatrix] but returns an error
+// instead of panicking if CTFontGetMatrix is unavailable at run time.
+func TryCTFontGetMatrix(font CTFontRef) (corefoundation.CGAffineTransform, error) {
 	if _cTFontGetMatrix == nil {
 		return corefoundation.CGAffineTransform{}, symbolCallError("CTFontGetMatrix", "10.5", _cTFontGetMatrixErr)
 	}
@@ -1647,9 +2123,12 @@ func tryCTFontGetMatrix(font CTFontRef) (corefoundation.CGAffineTransform, error
 
 // CTFontGetMatrix returns the transformation matrix of the given font.
 //
+// It panics if CTFontGetMatrix is unavailable at run time;
+// use [TryCTFontGetMatrix] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/CoreText/CTFontGetMatrix(_:)
 func CTFontGetMatrix(font CTFontRef) corefoundation.CGAffineTransform {
-	result, callErr := tryCTFontGetMatrix(font)
+	result, callErr := TryCTFontGetMatrix(font)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1659,7 +2138,9 @@ func CTFontGetMatrix(font CTFontRef) corefoundation.CGAffineTransform {
 var _cTFontGetOpticalBoundsForGlyphs func(font CTFontRef, glyphs unsafe.Pointer, boundingRects *corefoundation.CGRect, count int, options uint) corefoundation.CGRect
 var _cTFontGetOpticalBoundsForGlyphsErr error
 
-func tryCTFontGetOpticalBoundsForGlyphs(font CTFontRef, glyphs unsafe.Pointer, boundingRects *corefoundation.CGRect, count int, options uint) (corefoundation.CGRect, error) {
+// TryCTFontGetOpticalBoundsForGlyphs is like [CTFontGetOpticalBoundsForGlyphs] but returns an error
+// instead of panicking if CTFontGetOpticalBoundsForGlyphs is unavailable at run time.
+func TryCTFontGetOpticalBoundsForGlyphs(font CTFontRef, glyphs unsafe.Pointer, boundingRects *corefoundation.CGRect, count int, options uint) (corefoundation.CGRect, error) {
 	if _cTFontGetOpticalBoundsForGlyphs == nil {
 		return corefoundation.CGRect{}, symbolCallError("CTFontGetOpticalBoundsForGlyphs", "10.8", _cTFontGetOpticalBoundsForGlyphsErr)
 	}
@@ -1668,9 +2149,40 @@ func tryCTFontGetOpticalBoundsForGlyphs(font CTFontRef, glyphs unsafe.Pointer, b
 
 // CTFontGetOpticalBoundsForGlyphs calculates the optical bounds for an array of glyphs and returns the overall optical bounds for the run.
 //
+// It panics if CTFontGetOpticalBoundsForGlyphs is unavailable at run time;
+// use [TryCTFontGetOpticalBoundsForGlyphs] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/CoreText/CTFontGetOpticalBoundsForGlyphs(_:_:_:_:_:)
 func CTFontGetOpticalBoundsForGlyphs(font CTFontRef, glyphs unsafe.Pointer, boundingRects *corefoundation.CGRect, count int, options uint) corefoundation.CGRect {
-	result, callErr := tryCTFontGetOpticalBoundsForGlyphs(font, glyphs, boundingRects, count, options)
+	result, callErr := TryCTFontGetOpticalBoundsForGlyphs(font, glyphs, boundingRects, count, options)
+	if callErr != nil {
+		panic(callErr)
+	}
+	return result
+}
+
+var _cTFontGetPlatformFont func(font CTFontRef, attributes *CTFontDescriptorRef) ATSFontRef
+var _cTFontGetPlatformFontErr error
+
+// TryCTFontGetPlatformFont is like [CTFontGetPlatformFont] but returns an error
+// instead of panicking if CTFontGetPlatformFont is unavailable at run time.
+func TryCTFontGetPlatformFont(font CTFontRef, attributes *CTFontDescriptorRef) (ATSFontRef, error) {
+	if _cTFontGetPlatformFont == nil {
+		return *new(ATSFontRef), symbolCallError("CTFontGetPlatformFont", "10.5", _cTFontGetPlatformFontErr)
+	}
+	return _cTFontGetPlatformFont(font, attributes), nil
+}
+
+// CTFontGetPlatformFont returns an ATS font reference and attributes.
+//
+// It panics if CTFontGetPlatformFont is unavailable at run time;
+// use [TryCTFontGetPlatformFont] to get an error instead.
+//
+// Deprecated: Deprecated since macOS 11.0. ATS is deprecated
+//
+// See: https://developer.apple.com/documentation/CoreText/CTFontGetPlatformFont(_:_:)
+func CTFontGetPlatformFont(font CTFontRef, attributes *CTFontDescriptorRef) ATSFontRef {
+	result, callErr := TryCTFontGetPlatformFont(font, attributes)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1680,7 +2192,9 @@ func CTFontGetOpticalBoundsForGlyphs(font CTFontRef, glyphs unsafe.Pointer, boun
 var _cTFontGetSize func(font CTFontRef) float64
 var _cTFontGetSizeErr error
 
-func tryCTFontGetSize(font CTFontRef) (float64, error) {
+// TryCTFontGetSize is like [CTFontGetSize] but returns an error
+// instead of panicking if CTFontGetSize is unavailable at run time.
+func TryCTFontGetSize(font CTFontRef) (float64, error) {
 	if _cTFontGetSize == nil {
 		return 0.0, symbolCallError("CTFontGetSize", "10.5", _cTFontGetSizeErr)
 	}
@@ -1689,9 +2203,12 @@ func tryCTFontGetSize(font CTFontRef) (float64, error) {
 
 // CTFontGetSize returns the point size of the given font.
 //
+// It panics if CTFontGetSize is unavailable at run time;
+// use [TryCTFontGetSize] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/CoreText/CTFontGetSize(_:)
 func CTFontGetSize(font CTFontRef) float64 {
-	result, callErr := tryCTFontGetSize(font)
+	result, callErr := TryCTFontGetSize(font)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1701,7 +2218,9 @@ func CTFontGetSize(font CTFontRef) float64 {
 var _cTFontGetSlantAngle func(font CTFontRef) float64
 var _cTFontGetSlantAngleErr error
 
-func tryCTFontGetSlantAngle(font CTFontRef) (float64, error) {
+// TryCTFontGetSlantAngle is like [CTFontGetSlantAngle] but returns an error
+// instead of panicking if CTFontGetSlantAngle is unavailable at run time.
+func TryCTFontGetSlantAngle(font CTFontRef) (float64, error) {
 	if _cTFontGetSlantAngle == nil {
 		return 0.0, symbolCallError("CTFontGetSlantAngle", "10.5", _cTFontGetSlantAngleErr)
 	}
@@ -1710,9 +2229,12 @@ func tryCTFontGetSlantAngle(font CTFontRef) (float64, error) {
 
 // CTFontGetSlantAngle returns the slant angle of the given font.
 //
+// It panics if CTFontGetSlantAngle is unavailable at run time;
+// use [TryCTFontGetSlantAngle] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/CoreText/CTFontGetSlantAngle(_:)
 func CTFontGetSlantAngle(font CTFontRef) float64 {
-	result, callErr := tryCTFontGetSlantAngle(font)
+	result, callErr := TryCTFontGetSlantAngle(font)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1722,7 +2244,9 @@ func CTFontGetSlantAngle(font CTFontRef) float64 {
 var _cTFontGetStringEncoding func(font CTFontRef) uint32
 var _cTFontGetStringEncodingErr error
 
-func tryCTFontGetStringEncoding(font CTFontRef) (uint32, error) {
+// TryCTFontGetStringEncoding is like [CTFontGetStringEncoding] but returns an error
+// instead of panicking if CTFontGetStringEncoding is unavailable at run time.
+func TryCTFontGetStringEncoding(font CTFontRef) (uint32, error) {
 	if _cTFontGetStringEncoding == nil {
 		return 0, symbolCallError("CTFontGetStringEncoding", "10.5", _cTFontGetStringEncodingErr)
 	}
@@ -1731,9 +2255,12 @@ func tryCTFontGetStringEncoding(font CTFontRef) (uint32, error) {
 
 // CTFontGetStringEncoding returns the best string encoding for legacy format support.
 //
+// It panics if CTFontGetStringEncoding is unavailable at run time;
+// use [TryCTFontGetStringEncoding] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/CoreText/CTFontGetStringEncoding(_:)
 func CTFontGetStringEncoding(font CTFontRef) uint32 {
-	result, callErr := tryCTFontGetStringEncoding(font)
+	result, callErr := TryCTFontGetStringEncoding(font)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1743,7 +2270,9 @@ func CTFontGetStringEncoding(font CTFontRef) uint32 {
 var _cTFontGetSymbolicTraits func(font CTFontRef) CTFontSymbolicTraits
 var _cTFontGetSymbolicTraitsErr error
 
-func tryCTFontGetSymbolicTraits(font CTFontRef) (CTFontSymbolicTraits, error) {
+// TryCTFontGetSymbolicTraits is like [CTFontGetSymbolicTraits] but returns an error
+// instead of panicking if CTFontGetSymbolicTraits is unavailable at run time.
+func TryCTFontGetSymbolicTraits(font CTFontRef) (CTFontSymbolicTraits, error) {
 	if _cTFontGetSymbolicTraits == nil {
 		return *new(CTFontSymbolicTraits), symbolCallError("CTFontGetSymbolicTraits", "10.5", _cTFontGetSymbolicTraitsErr)
 	}
@@ -1752,9 +2281,12 @@ func tryCTFontGetSymbolicTraits(font CTFontRef) (CTFontSymbolicTraits, error) {
 
 // CTFontGetSymbolicTraits returns the symbolic traits of the given font.
 //
+// It panics if CTFontGetSymbolicTraits is unavailable at run time;
+// use [TryCTFontGetSymbolicTraits] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/CoreText/CTFontGetSymbolicTraits(_:)
 func CTFontGetSymbolicTraits(font CTFontRef) CTFontSymbolicTraits {
-	result, callErr := tryCTFontGetSymbolicTraits(font)
+	result, callErr := TryCTFontGetSymbolicTraits(font)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1764,7 +2296,9 @@ func CTFontGetSymbolicTraits(font CTFontRef) CTFontSymbolicTraits {
 var _cTFontGetTypeID func() uint
 var _cTFontGetTypeIDErr error
 
-func tryCTFontGetTypeID() (uint, error) {
+// TryCTFontGetTypeID is like [CTFontGetTypeID] but returns an error
+// instead of panicking if CTFontGetTypeID is unavailable at run time.
+func TryCTFontGetTypeID() (uint, error) {
 	if _cTFontGetTypeID == nil {
 		return 0, symbolCallError("CTFontGetTypeID", "10.5", _cTFontGetTypeIDErr)
 	}
@@ -1773,9 +2307,12 @@ func tryCTFontGetTypeID() (uint, error) {
 
 // CTFontGetTypeID returns the type identifier for Core Text font references.
 //
+// It panics if CTFontGetTypeID is unavailable at run time;
+// use [TryCTFontGetTypeID] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/CoreText/CTFontGetTypeID()
 func CTFontGetTypeID() uint {
-	result, callErr := tryCTFontGetTypeID()
+	result, callErr := TryCTFontGetTypeID()
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1785,7 +2322,9 @@ func CTFontGetTypeID() uint {
 var _cTFontGetTypographicBoundsForAdaptiveImageProvider func(font CTFontRef, provider CTAdaptiveImageProvidingObject) corefoundation.CGRect
 var _cTFontGetTypographicBoundsForAdaptiveImageProviderErr error
 
-func tryCTFontGetTypographicBoundsForAdaptiveImageProvider(font CTFontRef, provider CTAdaptiveImageProvidingObject) (corefoundation.CGRect, error) {
+// TryCTFontGetTypographicBoundsForAdaptiveImageProvider is like [CTFontGetTypographicBoundsForAdaptiveImageProvider] but returns an error
+// instead of panicking if CTFontGetTypographicBoundsForAdaptiveImageProvider is unavailable at run time.
+func TryCTFontGetTypographicBoundsForAdaptiveImageProvider(font CTFontRef, provider CTAdaptiveImageProvidingObject) (corefoundation.CGRect, error) {
 	if _cTFontGetTypographicBoundsForAdaptiveImageProvider == nil {
 		return corefoundation.CGRect{}, symbolCallError("CTFontGetTypographicBoundsForAdaptiveImageProvider", "15.0", _cTFontGetTypographicBoundsForAdaptiveImageProviderErr)
 	}
@@ -1794,9 +2333,12 @@ func tryCTFontGetTypographicBoundsForAdaptiveImageProvider(font CTFontRef, provi
 
 // CTFontGetTypographicBoundsForAdaptiveImageProvider.
 //
+// It panics if CTFontGetTypographicBoundsForAdaptiveImageProvider is unavailable at run time;
+// use [TryCTFontGetTypographicBoundsForAdaptiveImageProvider] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/CoreText/CTFontGetTypographicBoundsForAdaptiveImageProvider(_:_:)
 func CTFontGetTypographicBoundsForAdaptiveImageProvider(font CTFontRef, provider CTAdaptiveImageProvidingObject) corefoundation.CGRect {
-	result, callErr := tryCTFontGetTypographicBoundsForAdaptiveImageProvider(font, provider)
+	result, callErr := TryCTFontGetTypographicBoundsForAdaptiveImageProvider(font, provider)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1806,7 +2348,9 @@ func CTFontGetTypographicBoundsForAdaptiveImageProvider(font CTFontRef, provider
 var _cTFontGetUIFontType func(font CTFontRef) CTFontUIFontType
 var _cTFontGetUIFontTypeErr error
 
-func tryCTFontGetUIFontType(font CTFontRef) (CTFontUIFontType, error) {
+// TryCTFontGetUIFontType is like [CTFontGetUIFontType] but returns an error
+// instead of panicking if CTFontGetUIFontType is unavailable at run time.
+func TryCTFontGetUIFontType(font CTFontRef) (CTFontUIFontType, error) {
 	if _cTFontGetUIFontType == nil {
 		return *new(CTFontUIFontType), symbolCallError("CTFontGetUIFontType", "10.15", _cTFontGetUIFontTypeErr)
 	}
@@ -1815,9 +2359,12 @@ func tryCTFontGetUIFontType(font CTFontRef) (CTFontUIFontType, error) {
 
 // CTFontGetUIFontType.
 //
+// It panics if CTFontGetUIFontType is unavailable at run time;
+// use [TryCTFontGetUIFontType] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/CoreText/CTFontGetUIFontType(_:)
 func CTFontGetUIFontType(font CTFontRef) CTFontUIFontType {
-	result, callErr := tryCTFontGetUIFontType(font)
+	result, callErr := TryCTFontGetUIFontType(font)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1827,7 +2374,9 @@ func CTFontGetUIFontType(font CTFontRef) CTFontUIFontType {
 var _cTFontGetUnderlinePosition func(font CTFontRef) float64
 var _cTFontGetUnderlinePositionErr error
 
-func tryCTFontGetUnderlinePosition(font CTFontRef) (float64, error) {
+// TryCTFontGetUnderlinePosition is like [CTFontGetUnderlinePosition] but returns an error
+// instead of panicking if CTFontGetUnderlinePosition is unavailable at run time.
+func TryCTFontGetUnderlinePosition(font CTFontRef) (float64, error) {
 	if _cTFontGetUnderlinePosition == nil {
 		return 0.0, symbolCallError("CTFontGetUnderlinePosition", "10.5", _cTFontGetUnderlinePositionErr)
 	}
@@ -1836,9 +2385,12 @@ func tryCTFontGetUnderlinePosition(font CTFontRef) (float64, error) {
 
 // CTFontGetUnderlinePosition returns the scaled underline position of the given font.
 //
+// It panics if CTFontGetUnderlinePosition is unavailable at run time;
+// use [TryCTFontGetUnderlinePosition] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/CoreText/CTFontGetUnderlinePosition(_:)
 func CTFontGetUnderlinePosition(font CTFontRef) float64 {
-	result, callErr := tryCTFontGetUnderlinePosition(font)
+	result, callErr := TryCTFontGetUnderlinePosition(font)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1848,7 +2400,9 @@ func CTFontGetUnderlinePosition(font CTFontRef) float64 {
 var _cTFontGetUnderlineThickness func(font CTFontRef) float64
 var _cTFontGetUnderlineThicknessErr error
 
-func tryCTFontGetUnderlineThickness(font CTFontRef) (float64, error) {
+// TryCTFontGetUnderlineThickness is like [CTFontGetUnderlineThickness] but returns an error
+// instead of panicking if CTFontGetUnderlineThickness is unavailable at run time.
+func TryCTFontGetUnderlineThickness(font CTFontRef) (float64, error) {
 	if _cTFontGetUnderlineThickness == nil {
 		return 0.0, symbolCallError("CTFontGetUnderlineThickness", "10.5", _cTFontGetUnderlineThicknessErr)
 	}
@@ -1857,9 +2411,12 @@ func tryCTFontGetUnderlineThickness(font CTFontRef) (float64, error) {
 
 // CTFontGetUnderlineThickness returns the scaled underline-thickness metric of the given font.
 //
+// It panics if CTFontGetUnderlineThickness is unavailable at run time;
+// use [TryCTFontGetUnderlineThickness] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/CoreText/CTFontGetUnderlineThickness(_:)
 func CTFontGetUnderlineThickness(font CTFontRef) float64 {
-	result, callErr := tryCTFontGetUnderlineThickness(font)
+	result, callErr := TryCTFontGetUnderlineThickness(font)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1869,7 +2426,9 @@ func CTFontGetUnderlineThickness(font CTFontRef) float64 {
 var _cTFontGetUnitsPerEm func(font CTFontRef) uint32
 var _cTFontGetUnitsPerEmErr error
 
-func tryCTFontGetUnitsPerEm(font CTFontRef) (uint32, error) {
+// TryCTFontGetUnitsPerEm is like [CTFontGetUnitsPerEm] but returns an error
+// instead of panicking if CTFontGetUnitsPerEm is unavailable at run time.
+func TryCTFontGetUnitsPerEm(font CTFontRef) (uint32, error) {
 	if _cTFontGetUnitsPerEm == nil {
 		return 0, symbolCallError("CTFontGetUnitsPerEm", "10.5", _cTFontGetUnitsPerEmErr)
 	}
@@ -1878,9 +2437,12 @@ func tryCTFontGetUnitsPerEm(font CTFontRef) (uint32, error) {
 
 // CTFontGetUnitsPerEm returns the units-per-em metric of the given font.
 //
+// It panics if CTFontGetUnitsPerEm is unavailable at run time;
+// use [TryCTFontGetUnitsPerEm] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/CoreText/CTFontGetUnitsPerEm(_:)
 func CTFontGetUnitsPerEm(font CTFontRef) uint32 {
-	result, callErr := tryCTFontGetUnitsPerEm(font)
+	result, callErr := TryCTFontGetUnitsPerEm(font)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1890,7 +2452,9 @@ func CTFontGetUnitsPerEm(font CTFontRef) uint32 {
 var _cTFontGetVerticalTranslationsForGlyphs func(font CTFontRef, glyphs unsafe.Pointer, translations *corefoundation.CGSize, count int)
 var _cTFontGetVerticalTranslationsForGlyphsErr error
 
-func tryCTFontGetVerticalTranslationsForGlyphs(font CTFontRef, glyphs unsafe.Pointer, translations *corefoundation.CGSize, count int) error {
+// TryCTFontGetVerticalTranslationsForGlyphs is like [CTFontGetVerticalTranslationsForGlyphs] but returns an error
+// instead of panicking if CTFontGetVerticalTranslationsForGlyphs is unavailable at run time.
+func TryCTFontGetVerticalTranslationsForGlyphs(font CTFontRef, glyphs unsafe.Pointer, translations *corefoundation.CGSize, count int) error {
 	if _cTFontGetVerticalTranslationsForGlyphs == nil {
 		return symbolCallError("CTFontGetVerticalTranslationsForGlyphs", "10.5", _cTFontGetVerticalTranslationsForGlyphsErr)
 	}
@@ -1900,9 +2464,12 @@ func tryCTFontGetVerticalTranslationsForGlyphs(font CTFontRef, glyphs unsafe.Poi
 
 // CTFontGetVerticalTranslationsForGlyphs calculates the offset from the default (horizontal) origin to the vertical origin for an array of glyphs.
 //
+// It panics if CTFontGetVerticalTranslationsForGlyphs is unavailable at run time;
+// use [TryCTFontGetVerticalTranslationsForGlyphs] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/CoreText/CTFontGetVerticalTranslationsForGlyphs(_:_:_:_:)
 func CTFontGetVerticalTranslationsForGlyphs(font CTFontRef, glyphs unsafe.Pointer, translations *corefoundation.CGSize, count int) {
-	if callErr := tryCTFontGetVerticalTranslationsForGlyphs(font, glyphs, translations, count); callErr != nil {
+	if callErr := TryCTFontGetVerticalTranslationsForGlyphs(font, glyphs, translations, count); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -1910,7 +2477,9 @@ func CTFontGetVerticalTranslationsForGlyphs(font CTFontRef, glyphs unsafe.Pointe
 var _cTFontGetXHeight func(font CTFontRef) float64
 var _cTFontGetXHeightErr error
 
-func tryCTFontGetXHeight(font CTFontRef) (float64, error) {
+// TryCTFontGetXHeight is like [CTFontGetXHeight] but returns an error
+// instead of panicking if CTFontGetXHeight is unavailable at run time.
+func TryCTFontGetXHeight(font CTFontRef) (float64, error) {
 	if _cTFontGetXHeight == nil {
 		return 0.0, symbolCallError("CTFontGetXHeight", "10.5", _cTFontGetXHeightErr)
 	}
@@ -1919,9 +2488,12 @@ func tryCTFontGetXHeight(font CTFontRef) (float64, error) {
 
 // CTFontGetXHeight returns the x-height metric of the given font.
 //
+// It panics if CTFontGetXHeight is unavailable at run time;
+// use [TryCTFontGetXHeight] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/CoreText/CTFontGetXHeight(_:)
 func CTFontGetXHeight(font CTFontRef) float64 {
-	result, callErr := tryCTFontGetXHeight(font)
+	result, callErr := TryCTFontGetXHeight(font)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1931,7 +2503,9 @@ func CTFontGetXHeight(font CTFontRef) float64 {
 var _cTFontHasTable func(font CTFontRef, tag CTFontTableTag) bool
 var _cTFontHasTableErr error
 
-func tryCTFontHasTable(font CTFontRef, tag CTFontTableTag) (bool, error) {
+// TryCTFontHasTable is like [CTFontHasTable] but returns an error
+// instead of panicking if CTFontHasTable is unavailable at run time.
+func TryCTFontHasTable(font CTFontRef, tag CTFontTableTag) (bool, error) {
 	if _cTFontHasTable == nil {
 		return false, symbolCallError("CTFontHasTable", "10.15", _cTFontHasTableErr)
 	}
@@ -1940,9 +2514,12 @@ func tryCTFontHasTable(font CTFontRef, tag CTFontTableTag) (bool, error) {
 
 // CTFontHasTable.
 //
+// It panics if CTFontHasTable is unavailable at run time;
+// use [TryCTFontHasTable] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/CoreText/CTFontHasTable(_:_:)
 func CTFontHasTable(font CTFontRef, tag CTFontTableTag) bool {
-	result, callErr := tryCTFontHasTable(font, tag)
+	result, callErr := TryCTFontHasTable(font, tag)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1952,7 +2529,9 @@ func CTFontHasTable(font CTFontRef, tag CTFontTableTag) bool {
 var _cTFontManagerCompareFontFamilyNames func(family1 unsafe.Pointer, family2 unsafe.Pointer, context unsafe.Pointer) corefoundation.CFComparisonResult
 var _cTFontManagerCompareFontFamilyNamesErr error
 
-func tryCTFontManagerCompareFontFamilyNames(family1 unsafe.Pointer, family2 unsafe.Pointer, context unsafe.Pointer) (corefoundation.CFComparisonResult, error) {
+// TryCTFontManagerCompareFontFamilyNames is like [CTFontManagerCompareFontFamilyNames] but returns an error
+// instead of panicking if CTFontManagerCompareFontFamilyNames is unavailable at run time.
+func TryCTFontManagerCompareFontFamilyNames(family1 unsafe.Pointer, family2 unsafe.Pointer, context unsafe.Pointer) (corefoundation.CFComparisonResult, error) {
 	if _cTFontManagerCompareFontFamilyNames == nil {
 		return *new(corefoundation.CFComparisonResult), symbolCallError("CTFontManagerCompareFontFamilyNames", "10.6", _cTFontManagerCompareFontFamilyNamesErr)
 	}
@@ -1961,9 +2540,12 @@ func tryCTFontManagerCompareFontFamilyNames(family1 unsafe.Pointer, family2 unsa
 
 // CTFontManagerCompareFontFamilyNames a comparator function to compare font family names and sort them according to Apple guidelines.
 //
+// It panics if CTFontManagerCompareFontFamilyNames is unavailable at run time;
+// use [TryCTFontManagerCompareFontFamilyNames] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/CoreText/CTFontManagerCompareFontFamilyNames(_:_:_:)
 func CTFontManagerCompareFontFamilyNames(family1 unsafe.Pointer, family2 unsafe.Pointer, context unsafe.Pointer) corefoundation.CFComparisonResult {
-	result, callErr := tryCTFontManagerCompareFontFamilyNames(family1, family2, context)
+	result, callErr := TryCTFontManagerCompareFontFamilyNames(family1, family2, context)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1973,7 +2555,9 @@ func CTFontManagerCompareFontFamilyNames(family1 unsafe.Pointer, family2 unsafe.
 var _cTFontManagerCopyAvailableFontFamilyNames func() corefoundation.CFArrayRef
 var _cTFontManagerCopyAvailableFontFamilyNamesErr error
 
-func tryCTFontManagerCopyAvailableFontFamilyNames() (corefoundation.CFArrayRef, error) {
+// TryCTFontManagerCopyAvailableFontFamilyNames is like [CTFontManagerCopyAvailableFontFamilyNames] but returns an error
+// instead of panicking if CTFontManagerCopyAvailableFontFamilyNames is unavailable at run time.
+func TryCTFontManagerCopyAvailableFontFamilyNames() (corefoundation.CFArrayRef, error) {
 	if _cTFontManagerCopyAvailableFontFamilyNames == nil {
 		return *new(corefoundation.CFArrayRef), symbolCallError("CTFontManagerCopyAvailableFontFamilyNames", "10.6", _cTFontManagerCopyAvailableFontFamilyNamesErr)
 	}
@@ -1982,9 +2566,12 @@ func tryCTFontManagerCopyAvailableFontFamilyNames() (corefoundation.CFArrayRef, 
 
 // CTFontManagerCopyAvailableFontFamilyNames returns an array of visible font family names sorted for user interface display.
 //
+// It panics if CTFontManagerCopyAvailableFontFamilyNames is unavailable at run time;
+// use [TryCTFontManagerCopyAvailableFontFamilyNames] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/CoreText/CTFontManagerCopyAvailableFontFamilyNames()
 func CTFontManagerCopyAvailableFontFamilyNames() corefoundation.CFArrayRef {
-	result, callErr := tryCTFontManagerCopyAvailableFontFamilyNames()
+	result, callErr := TryCTFontManagerCopyAvailableFontFamilyNames()
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1994,7 +2581,9 @@ func CTFontManagerCopyAvailableFontFamilyNames() corefoundation.CFArrayRef {
 var _cTFontManagerCopyAvailableFontURLs func() corefoundation.CFArrayRef
 var _cTFontManagerCopyAvailableFontURLsErr error
 
-func tryCTFontManagerCopyAvailableFontURLs() (corefoundation.CFArrayRef, error) {
+// TryCTFontManagerCopyAvailableFontURLs is like [CTFontManagerCopyAvailableFontURLs] but returns an error
+// instead of panicking if CTFontManagerCopyAvailableFontURLs is unavailable at run time.
+func TryCTFontManagerCopyAvailableFontURLs() (corefoundation.CFArrayRef, error) {
 	if _cTFontManagerCopyAvailableFontURLs == nil {
 		return *new(corefoundation.CFArrayRef), symbolCallError("CTFontManagerCopyAvailableFontURLs", "10.6", _cTFontManagerCopyAvailableFontURLsErr)
 	}
@@ -2003,9 +2592,12 @@ func tryCTFontManagerCopyAvailableFontURLs() (corefoundation.CFArrayRef, error) 
 
 // CTFontManagerCopyAvailableFontURLs returns an array of font URLs.
 //
+// It panics if CTFontManagerCopyAvailableFontURLs is unavailable at run time;
+// use [TryCTFontManagerCopyAvailableFontURLs] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/CoreText/CTFontManagerCopyAvailableFontURLs()
 func CTFontManagerCopyAvailableFontURLs() corefoundation.CFArrayRef {
-	result, callErr := tryCTFontManagerCopyAvailableFontURLs()
+	result, callErr := TryCTFontManagerCopyAvailableFontURLs()
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -2015,7 +2607,9 @@ func CTFontManagerCopyAvailableFontURLs() corefoundation.CFArrayRef {
 var _cTFontManagerCopyAvailablePostScriptNames func() corefoundation.CFArrayRef
 var _cTFontManagerCopyAvailablePostScriptNamesErr error
 
-func tryCTFontManagerCopyAvailablePostScriptNames() (corefoundation.CFArrayRef, error) {
+// TryCTFontManagerCopyAvailablePostScriptNames is like [CTFontManagerCopyAvailablePostScriptNames] but returns an error
+// instead of panicking if CTFontManagerCopyAvailablePostScriptNames is unavailable at run time.
+func TryCTFontManagerCopyAvailablePostScriptNames() (corefoundation.CFArrayRef, error) {
 	if _cTFontManagerCopyAvailablePostScriptNames == nil {
 		return *new(corefoundation.CFArrayRef), symbolCallError("CTFontManagerCopyAvailablePostScriptNames", "10.6", _cTFontManagerCopyAvailablePostScriptNamesErr)
 	}
@@ -2024,9 +2618,12 @@ func tryCTFontManagerCopyAvailablePostScriptNames() (corefoundation.CFArrayRef, 
 
 // CTFontManagerCopyAvailablePostScriptNames returns an array of unique PostScript font names for the fonts.
 //
+// It panics if CTFontManagerCopyAvailablePostScriptNames is unavailable at run time;
+// use [TryCTFontManagerCopyAvailablePostScriptNames] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/CoreText/CTFontManagerCopyAvailablePostScriptNames()
 func CTFontManagerCopyAvailablePostScriptNames() corefoundation.CFArrayRef {
-	result, callErr := tryCTFontManagerCopyAvailablePostScriptNames()
+	result, callErr := TryCTFontManagerCopyAvailablePostScriptNames()
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -2036,7 +2633,9 @@ func CTFontManagerCopyAvailablePostScriptNames() corefoundation.CFArrayRef {
 var _cTFontManagerCreateFontDescriptorFromData func(data corefoundation.CFDataRef) CTFontDescriptorRef
 var _cTFontManagerCreateFontDescriptorFromDataErr error
 
-func tryCTFontManagerCreateFontDescriptorFromData(data corefoundation.CFDataRef) (CTFontDescriptorRef, error) {
+// TryCTFontManagerCreateFontDescriptorFromData is like [CTFontManagerCreateFontDescriptorFromData] but returns an error
+// instead of panicking if CTFontManagerCreateFontDescriptorFromData is unavailable at run time.
+func TryCTFontManagerCreateFontDescriptorFromData(data corefoundation.CFDataRef) (CTFontDescriptorRef, error) {
 	if _cTFontManagerCreateFontDescriptorFromData == nil {
 		return *new(CTFontDescriptorRef), symbolCallError("CTFontManagerCreateFontDescriptorFromData", "10.7", _cTFontManagerCreateFontDescriptorFromDataErr)
 	}
@@ -2045,9 +2644,12 @@ func tryCTFontManagerCreateFontDescriptorFromData(data corefoundation.CFDataRef)
 
 // CTFontManagerCreateFontDescriptorFromData creates a font descriptor representing the font in the supplied data.
 //
+// It panics if CTFontManagerCreateFontDescriptorFromData is unavailable at run time;
+// use [TryCTFontManagerCreateFontDescriptorFromData] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/CoreText/CTFontManagerCreateFontDescriptorFromData(_:)
 func CTFontManagerCreateFontDescriptorFromData(data corefoundation.CFDataRef) CTFontDescriptorRef {
-	result, callErr := tryCTFontManagerCreateFontDescriptorFromData(data)
+	result, callErr := TryCTFontManagerCreateFontDescriptorFromData(data)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -2057,7 +2659,9 @@ func CTFontManagerCreateFontDescriptorFromData(data corefoundation.CFDataRef) CT
 var _cTFontManagerCreateFontDescriptorsFromData func(data corefoundation.CFDataRef) corefoundation.CFArrayRef
 var _cTFontManagerCreateFontDescriptorsFromDataErr error
 
-func tryCTFontManagerCreateFontDescriptorsFromData(data corefoundation.CFDataRef) (corefoundation.CFArrayRef, error) {
+// TryCTFontManagerCreateFontDescriptorsFromData is like [CTFontManagerCreateFontDescriptorsFromData] but returns an error
+// instead of panicking if CTFontManagerCreateFontDescriptorsFromData is unavailable at run time.
+func TryCTFontManagerCreateFontDescriptorsFromData(data corefoundation.CFDataRef) (corefoundation.CFArrayRef, error) {
 	if _cTFontManagerCreateFontDescriptorsFromData == nil {
 		return *new(corefoundation.CFArrayRef), symbolCallError("CTFontManagerCreateFontDescriptorsFromData", "10.13", _cTFontManagerCreateFontDescriptorsFromDataErr)
 	}
@@ -2066,9 +2670,12 @@ func tryCTFontManagerCreateFontDescriptorsFromData(data corefoundation.CFDataRef
 
 // CTFontManagerCreateFontDescriptorsFromData creates an array of font descriptors for the fonts in the supplied data.
 //
+// It panics if CTFontManagerCreateFontDescriptorsFromData is unavailable at run time;
+// use [TryCTFontManagerCreateFontDescriptorsFromData] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/CoreText/CTFontManagerCreateFontDescriptorsFromData(_:)
 func CTFontManagerCreateFontDescriptorsFromData(data corefoundation.CFDataRef) corefoundation.CFArrayRef {
-	result, callErr := tryCTFontManagerCreateFontDescriptorsFromData(data)
+	result, callErr := TryCTFontManagerCreateFontDescriptorsFromData(data)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -2078,7 +2685,9 @@ func CTFontManagerCreateFontDescriptorsFromData(data corefoundation.CFDataRef) c
 var _cTFontManagerCreateFontDescriptorsFromURL func(fileURL corefoundation.CFURLRef) corefoundation.CFArrayRef
 var _cTFontManagerCreateFontDescriptorsFromURLErr error
 
-func tryCTFontManagerCreateFontDescriptorsFromURL(fileURL corefoundation.CFURLRef) (corefoundation.CFArrayRef, error) {
+// TryCTFontManagerCreateFontDescriptorsFromURL is like [CTFontManagerCreateFontDescriptorsFromURL] but returns an error
+// instead of panicking if CTFontManagerCreateFontDescriptorsFromURL is unavailable at run time.
+func TryCTFontManagerCreateFontDescriptorsFromURL(fileURL corefoundation.CFURLRef) (corefoundation.CFArrayRef, error) {
 	if _cTFontManagerCreateFontDescriptorsFromURL == nil {
 		return *new(corefoundation.CFArrayRef), symbolCallError("CTFontManagerCreateFontDescriptorsFromURL", "10.6", _cTFontManagerCreateFontDescriptorsFromURLErr)
 	}
@@ -2087,9 +2696,40 @@ func tryCTFontManagerCreateFontDescriptorsFromURL(fileURL corefoundation.CFURLRe
 
 // CTFontManagerCreateFontDescriptorsFromURL returns an array of font descriptors representing each of the fonts in the specified URL.
 //
+// It panics if CTFontManagerCreateFontDescriptorsFromURL is unavailable at run time;
+// use [TryCTFontManagerCreateFontDescriptorsFromURL] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/CoreText/CTFontManagerCreateFontDescriptorsFromURL(_:)
 func CTFontManagerCreateFontDescriptorsFromURL(fileURL corefoundation.CFURLRef) corefoundation.CFArrayRef {
-	result, callErr := tryCTFontManagerCreateFontDescriptorsFromURL(fileURL)
+	result, callErr := TryCTFontManagerCreateFontDescriptorsFromURL(fileURL)
+	if callErr != nil {
+		panic(callErr)
+	}
+	return result
+}
+
+var _cTFontManagerCreateFontRequestRunLoopSource func(sourceOrder int, createMatchesCallback corefoundation.CFArrayRef) corefoundation.CFRunLoopSourceRef
+var _cTFontManagerCreateFontRequestRunLoopSourceErr error
+
+// TryCTFontManagerCreateFontRequestRunLoopSource is like [CTFontManagerCreateFontRequestRunLoopSource] but returns an error
+// instead of panicking if CTFontManagerCreateFontRequestRunLoopSource is unavailable at run time.
+func TryCTFontManagerCreateFontRequestRunLoopSource(sourceOrder int, createMatchesCallback corefoundation.CFArrayRef) (corefoundation.CFRunLoopSourceRef, error) {
+	if _cTFontManagerCreateFontRequestRunLoopSource == nil {
+		return *new(corefoundation.CFRunLoopSourceRef), symbolCallError("CTFontManagerCreateFontRequestRunLoopSource", "10.6", _cTFontManagerCreateFontRequestRunLoopSourceErr)
+	}
+	return _cTFontManagerCreateFontRequestRunLoopSource(sourceOrder, createMatchesCallback), nil
+}
+
+// CTFontManagerCreateFontRequestRunLoopSource creates a reference to a run loop source used to convey font requests from the Font Manager.
+//
+// It panics if CTFontManagerCreateFontRequestRunLoopSource is unavailable at run time;
+// use [TryCTFontManagerCreateFontRequestRunLoopSource] to get an error instead.
+//
+// Deprecated: Deprecated since macOS 11.0. This functionality will be removed in a future release
+//
+// See: https://developer.apple.com/documentation/CoreText/CTFontManagerCreateFontRequestRunLoopSource(_:_:)
+func CTFontManagerCreateFontRequestRunLoopSource(sourceOrder int, createMatchesCallback corefoundation.CFArrayRef) corefoundation.CFRunLoopSourceRef {
+	result, callErr := TryCTFontManagerCreateFontRequestRunLoopSource(sourceOrder, createMatchesCallback)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -2099,7 +2739,9 @@ func CTFontManagerCreateFontDescriptorsFromURL(fileURL corefoundation.CFURLRef) 
 var _cTFontManagerEnableFontDescriptors func(descriptors corefoundation.CFArrayRef, enable bool)
 var _cTFontManagerEnableFontDescriptorsErr error
 
-func tryCTFontManagerEnableFontDescriptors(descriptors corefoundation.CFArrayRef, enable bool) error {
+// TryCTFontManagerEnableFontDescriptors is like [CTFontManagerEnableFontDescriptors] but returns an error
+// instead of panicking if CTFontManagerEnableFontDescriptors is unavailable at run time.
+func TryCTFontManagerEnableFontDescriptors(descriptors corefoundation.CFArrayRef, enable bool) error {
 	if _cTFontManagerEnableFontDescriptors == nil {
 		return symbolCallError("CTFontManagerEnableFontDescriptors", "10.6", _cTFontManagerEnableFontDescriptorsErr)
 	}
@@ -2109,9 +2751,12 @@ func tryCTFontManagerEnableFontDescriptors(descriptors corefoundation.CFArrayRef
 
 // CTFontManagerEnableFontDescriptors enables or disables the matching font descriptors for font descriptor matching.
 //
+// It panics if CTFontManagerEnableFontDescriptors is unavailable at run time;
+// use [TryCTFontManagerEnableFontDescriptors] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/CoreText/CTFontManagerEnableFontDescriptors(_:_:)
 func CTFontManagerEnableFontDescriptors(descriptors corefoundation.CFArrayRef, enable bool) {
-	if callErr := tryCTFontManagerEnableFontDescriptors(descriptors, enable); callErr != nil {
+	if callErr := TryCTFontManagerEnableFontDescriptors(descriptors, enable); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -2119,7 +2764,9 @@ func CTFontManagerEnableFontDescriptors(descriptors corefoundation.CFArrayRef, e
 var _cTFontManagerGetAutoActivationSetting func(bundleIdentifier corefoundation.CFStringRef) CTFontManagerAutoActivationSetting
 var _cTFontManagerGetAutoActivationSettingErr error
 
-func tryCTFontManagerGetAutoActivationSetting(bundleIdentifier corefoundation.CFStringRef) (CTFontManagerAutoActivationSetting, error) {
+// TryCTFontManagerGetAutoActivationSetting is like [CTFontManagerGetAutoActivationSetting] but returns an error
+// instead of panicking if CTFontManagerGetAutoActivationSetting is unavailable at run time.
+func TryCTFontManagerGetAutoActivationSetting(bundleIdentifier corefoundation.CFStringRef) (CTFontManagerAutoActivationSetting, error) {
 	if _cTFontManagerGetAutoActivationSetting == nil {
 		return *new(CTFontManagerAutoActivationSetting), symbolCallError("CTFontManagerGetAutoActivationSetting", "10.6", _cTFontManagerGetAutoActivationSettingErr)
 	}
@@ -2128,9 +2775,12 @@ func tryCTFontManagerGetAutoActivationSetting(bundleIdentifier corefoundation.CF
 
 // CTFontManagerGetAutoActivationSetting gets the auto-activation setting for the specified bundle identifier.
 //
+// It panics if CTFontManagerGetAutoActivationSetting is unavailable at run time;
+// use [TryCTFontManagerGetAutoActivationSetting] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/CoreText/CTFontManagerGetAutoActivationSetting(_:)
 func CTFontManagerGetAutoActivationSetting(bundleIdentifier corefoundation.CFStringRef) CTFontManagerAutoActivationSetting {
-	result, callErr := tryCTFontManagerGetAutoActivationSetting(bundleIdentifier)
+	result, callErr := TryCTFontManagerGetAutoActivationSetting(bundleIdentifier)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -2140,7 +2790,9 @@ func CTFontManagerGetAutoActivationSetting(bundleIdentifier corefoundation.CFStr
 var _cTFontManagerGetScopeForURL func(fontURL corefoundation.CFURLRef) CTFontManagerScope
 var _cTFontManagerGetScopeForURLErr error
 
-func tryCTFontManagerGetScopeForURL(fontURL corefoundation.CFURLRef) (CTFontManagerScope, error) {
+// TryCTFontManagerGetScopeForURL is like [CTFontManagerGetScopeForURL] but returns an error
+// instead of panicking if CTFontManagerGetScopeForURL is unavailable at run time.
+func TryCTFontManagerGetScopeForURL(fontURL corefoundation.CFURLRef) (CTFontManagerScope, error) {
 	if _cTFontManagerGetScopeForURL == nil {
 		return *new(CTFontManagerScope), symbolCallError("CTFontManagerGetScopeForURL", "10.6", _cTFontManagerGetScopeForURLErr)
 	}
@@ -2149,9 +2801,12 @@ func tryCTFontManagerGetScopeForURL(fontURL corefoundation.CFURLRef) (CTFontMana
 
 // CTFontManagerGetScopeForURL returns the registration scope of the specified URL.
 //
+// It panics if CTFontManagerGetScopeForURL is unavailable at run time;
+// use [TryCTFontManagerGetScopeForURL] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/CoreText/CTFontManagerGetScopeForURL(_:)
 func CTFontManagerGetScopeForURL(fontURL corefoundation.CFURLRef) CTFontManagerScope {
-	result, callErr := tryCTFontManagerGetScopeForURL(fontURL)
+	result, callErr := TryCTFontManagerGetScopeForURL(fontURL)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -2161,7 +2816,9 @@ func CTFontManagerGetScopeForURL(fontURL corefoundation.CFURLRef) CTFontManagerS
 var _cTFontManagerIsSupportedFont func(fontURL corefoundation.CFURLRef) bool
 var _cTFontManagerIsSupportedFontErr error
 
-func tryCTFontManagerIsSupportedFont(fontURL corefoundation.CFURLRef) (bool, error) {
+// TryCTFontManagerIsSupportedFont is like [CTFontManagerIsSupportedFont] but returns an error
+// instead of panicking if CTFontManagerIsSupportedFont is unavailable at run time.
+func TryCTFontManagerIsSupportedFont(fontURL corefoundation.CFURLRef) (bool, error) {
 	if _cTFontManagerIsSupportedFont == nil {
 		return false, symbolCallError("CTFontManagerIsSupportedFont", "10.6", _cTFontManagerIsSupportedFontErr)
 	}
@@ -2170,9 +2827,12 @@ func tryCTFontManagerIsSupportedFont(fontURL corefoundation.CFURLRef) (bool, err
 
 // CTFontManagerIsSupportedFont determines whether a file is in a supported font format.
 //
+// It panics if CTFontManagerIsSupportedFont is unavailable at run time;
+// use [TryCTFontManagerIsSupportedFont] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/CoreText/CTFontManagerIsSupportedFont(_:)
 func CTFontManagerIsSupportedFont(fontURL corefoundation.CFURLRef) bool {
-	result, callErr := tryCTFontManagerIsSupportedFont(fontURL)
+	result, callErr := TryCTFontManagerIsSupportedFont(fontURL)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -2182,7 +2842,9 @@ func CTFontManagerIsSupportedFont(fontURL corefoundation.CFURLRef) bool {
 var _cTFontManagerRegisterFontDescriptors func(fontDescriptors corefoundation.CFArrayRef, scope CTFontManagerScope, enabled bool, registrationHandler bool)
 var _cTFontManagerRegisterFontDescriptorsErr error
 
-func tryCTFontManagerRegisterFontDescriptors(fontDescriptors corefoundation.CFArrayRef, scope CTFontManagerScope, enabled bool, registrationHandler bool) error {
+// TryCTFontManagerRegisterFontDescriptors is like [CTFontManagerRegisterFontDescriptors] but returns an error
+// instead of panicking if CTFontManagerRegisterFontDescriptors is unavailable at run time.
+func TryCTFontManagerRegisterFontDescriptors(fontDescriptors corefoundation.CFArrayRef, scope CTFontManagerScope, enabled bool, registrationHandler bool) error {
 	if _cTFontManagerRegisterFontDescriptors == nil {
 		return symbolCallError("CTFontManagerRegisterFontDescriptors", "10.15", _cTFontManagerRegisterFontDescriptorsErr)
 	}
@@ -2192,9 +2854,12 @@ func tryCTFontManagerRegisterFontDescriptors(fontDescriptors corefoundation.CFAr
 
 // CTFontManagerRegisterFontDescriptors registers font descriptors with the font manager.
 //
+// It panics if CTFontManagerRegisterFontDescriptors is unavailable at run time;
+// use [TryCTFontManagerRegisterFontDescriptors] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/CoreText/CTFontManagerRegisterFontDescriptors(_:_:_:_:)
 func CTFontManagerRegisterFontDescriptors(fontDescriptors corefoundation.CFArrayRef, scope CTFontManagerScope, enabled bool, registrationHandler bool) {
-	if callErr := tryCTFontManagerRegisterFontDescriptors(fontDescriptors, scope, enabled, registrationHandler); callErr != nil {
+	if callErr := TryCTFontManagerRegisterFontDescriptors(fontDescriptors, scope, enabled, registrationHandler); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -2202,7 +2867,9 @@ func CTFontManagerRegisterFontDescriptors(fontDescriptors corefoundation.CFArray
 var _cTFontManagerRegisterFontURLs func(fontURLs corefoundation.CFArrayRef, scope CTFontManagerScope, enabled bool, registrationHandler bool)
 var _cTFontManagerRegisterFontURLsErr error
 
-func tryCTFontManagerRegisterFontURLs(fontURLs corefoundation.CFArrayRef, scope CTFontManagerScope, enabled bool, registrationHandler bool) error {
+// TryCTFontManagerRegisterFontURLs is like [CTFontManagerRegisterFontURLs] but returns an error
+// instead of panicking if CTFontManagerRegisterFontURLs is unavailable at run time.
+func TryCTFontManagerRegisterFontURLs(fontURLs corefoundation.CFArrayRef, scope CTFontManagerScope, enabled bool, registrationHandler bool) error {
 	if _cTFontManagerRegisterFontURLs == nil {
 		return symbolCallError("CTFontManagerRegisterFontURLs", "10.15", _cTFontManagerRegisterFontURLsErr)
 	}
@@ -2212,9 +2879,12 @@ func tryCTFontManagerRegisterFontURLs(fontURLs corefoundation.CFArrayRef, scope 
 
 // CTFontManagerRegisterFontURLs registers fonts from the specified font URLs with the font manager.
 //
+// It panics if CTFontManagerRegisterFontURLs is unavailable at run time;
+// use [TryCTFontManagerRegisterFontURLs] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/CoreText/CTFontManagerRegisterFontURLs(_:_:_:_:)
 func CTFontManagerRegisterFontURLs(fontURLs corefoundation.CFArrayRef, scope CTFontManagerScope, enabled bool, registrationHandler bool) {
-	if callErr := tryCTFontManagerRegisterFontURLs(fontURLs, scope, enabled, registrationHandler); callErr != nil {
+	if callErr := TryCTFontManagerRegisterFontURLs(fontURLs, scope, enabled, registrationHandler); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -2222,7 +2892,9 @@ func CTFontManagerRegisterFontURLs(fontURLs corefoundation.CFArrayRef, scope CTF
 var _cTFontManagerRegisterFontsForURL func(fontURL corefoundation.CFURLRef, scope CTFontManagerScope, err *corefoundation.CFErrorRef) bool
 var _cTFontManagerRegisterFontsForURLErr error
 
-func tryCTFontManagerRegisterFontsForURL(fontURL corefoundation.CFURLRef, scope CTFontManagerScope, err *corefoundation.CFErrorRef) (bool, error) {
+// TryCTFontManagerRegisterFontsForURL is like [CTFontManagerRegisterFontsForURL] but returns an error
+// instead of panicking if CTFontManagerRegisterFontsForURL is unavailable at run time.
+func TryCTFontManagerRegisterFontsForURL(fontURL corefoundation.CFURLRef, scope CTFontManagerScope, err *corefoundation.CFErrorRef) (bool, error) {
 	if _cTFontManagerRegisterFontsForURL == nil {
 		return false, symbolCallError("CTFontManagerRegisterFontsForURL", "10.6", _cTFontManagerRegisterFontsForURLErr)
 	}
@@ -2231,9 +2903,12 @@ func tryCTFontManagerRegisterFontsForURL(fontURL corefoundation.CFURLRef, scope 
 
 // CTFontManagerRegisterFontsForURL registers fonts from the specified font URL with the Font Manager.
 //
+// It panics if CTFontManagerRegisterFontsForURL is unavailable at run time;
+// use [TryCTFontManagerRegisterFontsForURL] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/CoreText/CTFontManagerRegisterFontsForURL(_:_:_:)
 func CTFontManagerRegisterFontsForURL(fontURL corefoundation.CFURLRef, scope CTFontManagerScope, err *corefoundation.CFErrorRef) bool {
-	result, callErr := tryCTFontManagerRegisterFontsForURL(fontURL, scope, err)
+	result, callErr := TryCTFontManagerRegisterFontsForURL(fontURL, scope, err)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -2243,7 +2918,9 @@ func CTFontManagerRegisterFontsForURL(fontURL corefoundation.CFURLRef, scope CTF
 var _cTFontManagerRegisterFontsForURLs func(fontURLs corefoundation.CFArrayRef, scope CTFontManagerScope, errors *corefoundation.CFArrayRef) bool
 var _cTFontManagerRegisterFontsForURLsErr error
 
-func tryCTFontManagerRegisterFontsForURLs(fontURLs corefoundation.CFArrayRef, scope CTFontManagerScope, errors *corefoundation.CFArrayRef) (bool, error) {
+// TryCTFontManagerRegisterFontsForURLs is like [CTFontManagerRegisterFontsForURLs] but returns an error
+// instead of panicking if CTFontManagerRegisterFontsForURLs is unavailable at run time.
+func TryCTFontManagerRegisterFontsForURLs(fontURLs corefoundation.CFArrayRef, scope CTFontManagerScope, errors *corefoundation.CFArrayRef) (bool, error) {
 	if _cTFontManagerRegisterFontsForURLs == nil {
 		return false, symbolCallError("CTFontManagerRegisterFontsForURLs", "10.6", _cTFontManagerRegisterFontsForURLsErr)
 	}
@@ -2252,11 +2929,14 @@ func tryCTFontManagerRegisterFontsForURLs(fontURLs corefoundation.CFArrayRef, sc
 
 // CTFontManagerRegisterFontsForURLs registers fonts from the specified array of font URLs with the Font Manager.
 //
+// It panics if CTFontManagerRegisterFontsForURLs is unavailable at run time;
+// use [TryCTFontManagerRegisterFontsForURLs] to get an error instead.
+//
 // Deprecated: Deprecated since macOS 10.15.
 //
 // See: https://developer.apple.com/documentation/CoreText/CTFontManagerRegisterFontsForURLs(_:_:_:)
 func CTFontManagerRegisterFontsForURLs(fontURLs corefoundation.CFArrayRef, scope CTFontManagerScope, errors *corefoundation.CFArrayRef) bool {
-	result, callErr := tryCTFontManagerRegisterFontsForURLs(fontURLs, scope, errors)
+	result, callErr := TryCTFontManagerRegisterFontsForURLs(fontURLs, scope, errors)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -2266,7 +2946,9 @@ func CTFontManagerRegisterFontsForURLs(fontURLs corefoundation.CFArrayRef, scope
 var _cTFontManagerRegisterGraphicsFont func(font coregraphics.CGFont, err *corefoundation.CFErrorRef) bool
 var _cTFontManagerRegisterGraphicsFontErr error
 
-func tryCTFontManagerRegisterGraphicsFont(font coregraphics.CGFont, err *corefoundation.CFErrorRef) (bool, error) {
+// TryCTFontManagerRegisterGraphicsFont is like [CTFontManagerRegisterGraphicsFont] but returns an error
+// instead of panicking if CTFontManagerRegisterGraphicsFont is unavailable at run time.
+func TryCTFontManagerRegisterGraphicsFont(font coregraphics.CGFont, err *corefoundation.CFErrorRef) (bool, error) {
 	if _cTFontManagerRegisterGraphicsFont == nil {
 		return false, symbolCallError("CTFontManagerRegisterGraphicsFont", "10.8", _cTFontManagerRegisterGraphicsFontErr)
 	}
@@ -2275,11 +2957,14 @@ func tryCTFontManagerRegisterGraphicsFont(font coregraphics.CGFont, err *corefou
 
 // CTFontManagerRegisterGraphicsFont registers the specified graphics font with the font manager.
 //
+// It panics if CTFontManagerRegisterGraphicsFont is unavailable at run time;
+// use [TryCTFontManagerRegisterGraphicsFont] to get an error instead.
+//
 // Deprecated: Deprecated since macOS 15.0. Use CTFontManagerCreateFontDescriptorsFromData or CTFontManagerRegisterFontsForURL
 //
 // See: https://developer.apple.com/documentation/CoreText/CTFontManagerRegisterGraphicsFont(_:_:)
 func CTFontManagerRegisterGraphicsFont(font coregraphics.CGFont, err *corefoundation.CFErrorRef) bool {
-	result, callErr := tryCTFontManagerRegisterGraphicsFont(font, err)
+	result, callErr := TryCTFontManagerRegisterGraphicsFont(font, err)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -2289,7 +2974,9 @@ func CTFontManagerRegisterGraphicsFont(font coregraphics.CGFont, err *corefounda
 var _cTFontManagerSetAutoActivationSetting func(bundleIdentifier corefoundation.CFStringRef, setting CTFontManagerAutoActivationSetting)
 var _cTFontManagerSetAutoActivationSettingErr error
 
-func tryCTFontManagerSetAutoActivationSetting(bundleIdentifier corefoundation.CFStringRef, setting CTFontManagerAutoActivationSetting) error {
+// TryCTFontManagerSetAutoActivationSetting is like [CTFontManagerSetAutoActivationSetting] but returns an error
+// instead of panicking if CTFontManagerSetAutoActivationSetting is unavailable at run time.
+func TryCTFontManagerSetAutoActivationSetting(bundleIdentifier corefoundation.CFStringRef, setting CTFontManagerAutoActivationSetting) error {
 	if _cTFontManagerSetAutoActivationSetting == nil {
 		return symbolCallError("CTFontManagerSetAutoActivationSetting", "10.6", _cTFontManagerSetAutoActivationSettingErr)
 	}
@@ -2299,9 +2986,12 @@ func tryCTFontManagerSetAutoActivationSetting(bundleIdentifier corefoundation.CF
 
 // CTFontManagerSetAutoActivationSetting sets the auto-activation setting for the specified bundle identifier.
 //
+// It panics if CTFontManagerSetAutoActivationSetting is unavailable at run time;
+// use [TryCTFontManagerSetAutoActivationSetting] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/CoreText/CTFontManagerSetAutoActivationSetting(_:_:)
 func CTFontManagerSetAutoActivationSetting(bundleIdentifier corefoundation.CFStringRef, setting CTFontManagerAutoActivationSetting) {
-	if callErr := tryCTFontManagerSetAutoActivationSetting(bundleIdentifier, setting); callErr != nil {
+	if callErr := TryCTFontManagerSetAutoActivationSetting(bundleIdentifier, setting); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -2309,7 +2999,9 @@ func CTFontManagerSetAutoActivationSetting(bundleIdentifier corefoundation.CFStr
 var _cTFontManagerUnregisterFontDescriptors func(fontDescriptors corefoundation.CFArrayRef, scope CTFontManagerScope, registrationHandler bool)
 var _cTFontManagerUnregisterFontDescriptorsErr error
 
-func tryCTFontManagerUnregisterFontDescriptors(fontDescriptors corefoundation.CFArrayRef, scope CTFontManagerScope, registrationHandler bool) error {
+// TryCTFontManagerUnregisterFontDescriptors is like [CTFontManagerUnregisterFontDescriptors] but returns an error
+// instead of panicking if CTFontManagerUnregisterFontDescriptors is unavailable at run time.
+func TryCTFontManagerUnregisterFontDescriptors(fontDescriptors corefoundation.CFArrayRef, scope CTFontManagerScope, registrationHandler bool) error {
 	if _cTFontManagerUnregisterFontDescriptors == nil {
 		return symbolCallError("CTFontManagerUnregisterFontDescriptors", "10.15", _cTFontManagerUnregisterFontDescriptorsErr)
 	}
@@ -2319,9 +3011,12 @@ func tryCTFontManagerUnregisterFontDescriptors(fontDescriptors corefoundation.CF
 
 // CTFontManagerUnregisterFontDescriptors unregisters font descriptors with the font manager.
 //
+// It panics if CTFontManagerUnregisterFontDescriptors is unavailable at run time;
+// use [TryCTFontManagerUnregisterFontDescriptors] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/CoreText/CTFontManagerUnregisterFontDescriptors(_:_:_:)
 func CTFontManagerUnregisterFontDescriptors(fontDescriptors corefoundation.CFArrayRef, scope CTFontManagerScope, registrationHandler bool) {
-	if callErr := tryCTFontManagerUnregisterFontDescriptors(fontDescriptors, scope, registrationHandler); callErr != nil {
+	if callErr := TryCTFontManagerUnregisterFontDescriptors(fontDescriptors, scope, registrationHandler); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -2329,7 +3024,9 @@ func CTFontManagerUnregisterFontDescriptors(fontDescriptors corefoundation.CFArr
 var _cTFontManagerUnregisterFontURLs func(fontURLs corefoundation.CFArrayRef, scope CTFontManagerScope, registrationHandler bool)
 var _cTFontManagerUnregisterFontURLsErr error
 
-func tryCTFontManagerUnregisterFontURLs(fontURLs corefoundation.CFArrayRef, scope CTFontManagerScope, registrationHandler bool) error {
+// TryCTFontManagerUnregisterFontURLs is like [CTFontManagerUnregisterFontURLs] but returns an error
+// instead of panicking if CTFontManagerUnregisterFontURLs is unavailable at run time.
+func TryCTFontManagerUnregisterFontURLs(fontURLs corefoundation.CFArrayRef, scope CTFontManagerScope, registrationHandler bool) error {
 	if _cTFontManagerUnregisterFontURLs == nil {
 		return symbolCallError("CTFontManagerUnregisterFontURLs", "10.15", _cTFontManagerUnregisterFontURLsErr)
 	}
@@ -2339,9 +3036,12 @@ func tryCTFontManagerUnregisterFontURLs(fontURLs corefoundation.CFArrayRef, scop
 
 // CTFontManagerUnregisterFontURLs unregisters fonts from the specified font URLs with the font manager.
 //
+// It panics if CTFontManagerUnregisterFontURLs is unavailable at run time;
+// use [TryCTFontManagerUnregisterFontURLs] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/CoreText/CTFontManagerUnregisterFontURLs(_:_:_:)
 func CTFontManagerUnregisterFontURLs(fontURLs corefoundation.CFArrayRef, scope CTFontManagerScope, registrationHandler bool) {
-	if callErr := tryCTFontManagerUnregisterFontURLs(fontURLs, scope, registrationHandler); callErr != nil {
+	if callErr := TryCTFontManagerUnregisterFontURLs(fontURLs, scope, registrationHandler); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -2349,7 +3049,9 @@ func CTFontManagerUnregisterFontURLs(fontURLs corefoundation.CFArrayRef, scope C
 var _cTFontManagerUnregisterFontsForURL func(fontURL corefoundation.CFURLRef, scope CTFontManagerScope, err *corefoundation.CFErrorRef) bool
 var _cTFontManagerUnregisterFontsForURLErr error
 
-func tryCTFontManagerUnregisterFontsForURL(fontURL corefoundation.CFURLRef, scope CTFontManagerScope, err *corefoundation.CFErrorRef) (bool, error) {
+// TryCTFontManagerUnregisterFontsForURL is like [CTFontManagerUnregisterFontsForURL] but returns an error
+// instead of panicking if CTFontManagerUnregisterFontsForURL is unavailable at run time.
+func TryCTFontManagerUnregisterFontsForURL(fontURL corefoundation.CFURLRef, scope CTFontManagerScope, err *corefoundation.CFErrorRef) (bool, error) {
 	if _cTFontManagerUnregisterFontsForURL == nil {
 		return false, symbolCallError("CTFontManagerUnregisterFontsForURL", "10.6", _cTFontManagerUnregisterFontsForURLErr)
 	}
@@ -2358,9 +3060,12 @@ func tryCTFontManagerUnregisterFontsForURL(fontURL corefoundation.CFURLRef, scop
 
 // CTFontManagerUnregisterFontsForURL unregisters fonts from the specified font URL with the Font Manager.
 //
+// It panics if CTFontManagerUnregisterFontsForURL is unavailable at run time;
+// use [TryCTFontManagerUnregisterFontsForURL] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/CoreText/CTFontManagerUnregisterFontsForURL(_:_:_:)
 func CTFontManagerUnregisterFontsForURL(fontURL corefoundation.CFURLRef, scope CTFontManagerScope, err *corefoundation.CFErrorRef) bool {
-	result, callErr := tryCTFontManagerUnregisterFontsForURL(fontURL, scope, err)
+	result, callErr := TryCTFontManagerUnregisterFontsForURL(fontURL, scope, err)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -2370,7 +3075,9 @@ func CTFontManagerUnregisterFontsForURL(fontURL corefoundation.CFURLRef, scope C
 var _cTFontManagerUnregisterFontsForURLs func(fontURLs corefoundation.CFArrayRef, scope CTFontManagerScope, errors *corefoundation.CFArrayRef) bool
 var _cTFontManagerUnregisterFontsForURLsErr error
 
-func tryCTFontManagerUnregisterFontsForURLs(fontURLs corefoundation.CFArrayRef, scope CTFontManagerScope, errors *corefoundation.CFArrayRef) (bool, error) {
+// TryCTFontManagerUnregisterFontsForURLs is like [CTFontManagerUnregisterFontsForURLs] but returns an error
+// instead of panicking if CTFontManagerUnregisterFontsForURLs is unavailable at run time.
+func TryCTFontManagerUnregisterFontsForURLs(fontURLs corefoundation.CFArrayRef, scope CTFontManagerScope, errors *corefoundation.CFArrayRef) (bool, error) {
 	if _cTFontManagerUnregisterFontsForURLs == nil {
 		return false, symbolCallError("CTFontManagerUnregisterFontsForURLs", "10.6", _cTFontManagerUnregisterFontsForURLsErr)
 	}
@@ -2379,11 +3086,14 @@ func tryCTFontManagerUnregisterFontsForURLs(fontURLs corefoundation.CFArrayRef, 
 
 // CTFontManagerUnregisterFontsForURLs unregisters fonts from the specified array of font URLs with the Font Manager.
 //
+// It panics if CTFontManagerUnregisterFontsForURLs is unavailable at run time;
+// use [TryCTFontManagerUnregisterFontsForURLs] to get an error instead.
+//
 // Deprecated: Deprecated since macOS 10.15.
 //
 // See: https://developer.apple.com/documentation/CoreText/CTFontManagerUnregisterFontsForURLs(_:_:_:)
 func CTFontManagerUnregisterFontsForURLs(fontURLs corefoundation.CFArrayRef, scope CTFontManagerScope, errors *corefoundation.CFArrayRef) bool {
-	result, callErr := tryCTFontManagerUnregisterFontsForURLs(fontURLs, scope, errors)
+	result, callErr := TryCTFontManagerUnregisterFontsForURLs(fontURLs, scope, errors)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -2393,7 +3103,9 @@ func CTFontManagerUnregisterFontsForURLs(fontURLs corefoundation.CFArrayRef, sco
 var _cTFontManagerUnregisterGraphicsFont func(font coregraphics.CGFont, err *corefoundation.CFErrorRef) bool
 var _cTFontManagerUnregisterGraphicsFontErr error
 
-func tryCTFontManagerUnregisterGraphicsFont(font coregraphics.CGFont, err *corefoundation.CFErrorRef) (bool, error) {
+// TryCTFontManagerUnregisterGraphicsFont is like [CTFontManagerUnregisterGraphicsFont] but returns an error
+// instead of panicking if CTFontManagerUnregisterGraphicsFont is unavailable at run time.
+func TryCTFontManagerUnregisterGraphicsFont(font coregraphics.CGFont, err *corefoundation.CFErrorRef) (bool, error) {
 	if _cTFontManagerUnregisterGraphicsFont == nil {
 		return false, symbolCallError("CTFontManagerUnregisterGraphicsFont", "10.8", _cTFontManagerUnregisterGraphicsFontErr)
 	}
@@ -2402,11 +3114,14 @@ func tryCTFontManagerUnregisterGraphicsFont(font coregraphics.CGFont, err *coref
 
 // CTFontManagerUnregisterGraphicsFont unregisters the specified graphics font with the font manager.
 //
+// It panics if CTFontManagerUnregisterGraphicsFont is unavailable at run time;
+// use [TryCTFontManagerUnregisterGraphicsFont] to get an error instead.
+//
 // Deprecated: Deprecated since macOS 15.0. Use the API corresponding to the one used to register the font
 //
 // See: https://developer.apple.com/documentation/CoreText/CTFontManagerUnregisterGraphicsFont(_:_:)
 func CTFontManagerUnregisterGraphicsFont(font coregraphics.CGFont, err *corefoundation.CFErrorRef) bool {
-	result, callErr := tryCTFontManagerUnregisterGraphicsFont(font, err)
+	result, callErr := TryCTFontManagerUnregisterGraphicsFont(font, err)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -2416,7 +3131,9 @@ func CTFontManagerUnregisterGraphicsFont(font coregraphics.CGFont, err *corefoun
 var _cTFrameDraw func(frame CTFrameRef, context coregraphics.CGContextRef)
 var _cTFrameDrawErr error
 
-func tryCTFrameDraw(frame CTFrameRef, context coregraphics.CGContextRef) error {
+// TryCTFrameDraw is like [CTFrameDraw] but returns an error
+// instead of panicking if CTFrameDraw is unavailable at run time.
+func TryCTFrameDraw(frame CTFrameRef, context coregraphics.CGContextRef) error {
 	if _cTFrameDraw == nil {
 		return symbolCallError("CTFrameDraw", "10.5", _cTFrameDrawErr)
 	}
@@ -2426,9 +3143,12 @@ func tryCTFrameDraw(frame CTFrameRef, context coregraphics.CGContextRef) error {
 
 // CTFrameDraw draws an entire frame into a context.
 //
+// It panics if CTFrameDraw is unavailable at run time;
+// use [TryCTFrameDraw] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/CoreText/CTFrameDraw(_:_:)
 func CTFrameDraw(frame CTFrameRef, context coregraphics.CGContextRef) {
-	if callErr := tryCTFrameDraw(frame, context); callErr != nil {
+	if callErr := TryCTFrameDraw(frame, context); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -2436,7 +3156,9 @@ func CTFrameDraw(frame CTFrameRef, context coregraphics.CGContextRef) {
 var _cTFrameGetFrameAttributes func(frame CTFrameRef) corefoundation.CFDictionaryRef
 var _cTFrameGetFrameAttributesErr error
 
-func tryCTFrameGetFrameAttributes(frame CTFrameRef) (corefoundation.CFDictionaryRef, error) {
+// TryCTFrameGetFrameAttributes is like [CTFrameGetFrameAttributes] but returns an error
+// instead of panicking if CTFrameGetFrameAttributes is unavailable at run time.
+func TryCTFrameGetFrameAttributes(frame CTFrameRef) (corefoundation.CFDictionaryRef, error) {
 	if _cTFrameGetFrameAttributes == nil {
 		return *new(corefoundation.CFDictionaryRef), symbolCallError("CTFrameGetFrameAttributes", "10.5", _cTFrameGetFrameAttributesErr)
 	}
@@ -2445,9 +3167,12 @@ func tryCTFrameGetFrameAttributes(frame CTFrameRef) (corefoundation.CFDictionary
 
 // CTFrameGetFrameAttributes returns the frame attributes used to create the frame.
 //
+// It panics if CTFrameGetFrameAttributes is unavailable at run time;
+// use [TryCTFrameGetFrameAttributes] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/CoreText/CTFrameGetFrameAttributes(_:)
 func CTFrameGetFrameAttributes(frame CTFrameRef) corefoundation.CFDictionaryRef {
-	result, callErr := tryCTFrameGetFrameAttributes(frame)
+	result, callErr := TryCTFrameGetFrameAttributes(frame)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -2457,7 +3182,9 @@ func CTFrameGetFrameAttributes(frame CTFrameRef) corefoundation.CFDictionaryRef 
 var _cTFrameGetLineOrigins func(frame CTFrameRef, range_ corefoundation.CFRange, origins *corefoundation.CGPoint)
 var _cTFrameGetLineOriginsErr error
 
-func tryCTFrameGetLineOrigins(frame CTFrameRef, range_ corefoundation.CFRange, origins *corefoundation.CGPoint) error {
+// TryCTFrameGetLineOrigins is like [CTFrameGetLineOrigins] but returns an error
+// instead of panicking if CTFrameGetLineOrigins is unavailable at run time.
+func TryCTFrameGetLineOrigins(frame CTFrameRef, range_ corefoundation.CFRange, origins *corefoundation.CGPoint) error {
 	if _cTFrameGetLineOrigins == nil {
 		return symbolCallError("CTFrameGetLineOrigins", "10.5", _cTFrameGetLineOriginsErr)
 	}
@@ -2467,9 +3194,12 @@ func tryCTFrameGetLineOrigins(frame CTFrameRef, range_ corefoundation.CFRange, o
 
 // CTFrameGetLineOrigins copies a range of line origins for a frame.
 //
+// It panics if CTFrameGetLineOrigins is unavailable at run time;
+// use [TryCTFrameGetLineOrigins] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/CoreText/CTFrameGetLineOrigins(_:_:_:)
 func CTFrameGetLineOrigins(frame CTFrameRef, range_ corefoundation.CFRange, origins *corefoundation.CGPoint) {
-	if callErr := tryCTFrameGetLineOrigins(frame, range_, origins); callErr != nil {
+	if callErr := TryCTFrameGetLineOrigins(frame, range_, origins); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -2477,7 +3207,9 @@ func CTFrameGetLineOrigins(frame CTFrameRef, range_ corefoundation.CFRange, orig
 var _cTFrameGetLines func(frame CTFrameRef) corefoundation.CFArrayRef
 var _cTFrameGetLinesErr error
 
-func tryCTFrameGetLines(frame CTFrameRef) (corefoundation.CFArrayRef, error) {
+// TryCTFrameGetLines is like [CTFrameGetLines] but returns an error
+// instead of panicking if CTFrameGetLines is unavailable at run time.
+func TryCTFrameGetLines(frame CTFrameRef) (corefoundation.CFArrayRef, error) {
 	if _cTFrameGetLines == nil {
 		return *new(corefoundation.CFArrayRef), symbolCallError("CTFrameGetLines", "10.5", _cTFrameGetLinesErr)
 	}
@@ -2486,9 +3218,12 @@ func tryCTFrameGetLines(frame CTFrameRef) (corefoundation.CFArrayRef, error) {
 
 // CTFrameGetLines returns an array of lines stored in the frame.
 //
+// It panics if CTFrameGetLines is unavailable at run time;
+// use [TryCTFrameGetLines] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/CoreText/CTFrameGetLines(_:)
 func CTFrameGetLines(frame CTFrameRef) corefoundation.CFArrayRef {
-	result, callErr := tryCTFrameGetLines(frame)
+	result, callErr := TryCTFrameGetLines(frame)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -2498,7 +3233,9 @@ func CTFrameGetLines(frame CTFrameRef) corefoundation.CFArrayRef {
 var _cTFrameGetPath func(frame CTFrameRef) coregraphics.CGPathRef
 var _cTFrameGetPathErr error
 
-func tryCTFrameGetPath(frame CTFrameRef) (coregraphics.CGPathRef, error) {
+// TryCTFrameGetPath is like [CTFrameGetPath] but returns an error
+// instead of panicking if CTFrameGetPath is unavailable at run time.
+func TryCTFrameGetPath(frame CTFrameRef) (coregraphics.CGPathRef, error) {
 	if _cTFrameGetPath == nil {
 		return *new(coregraphics.CGPathRef), symbolCallError("CTFrameGetPath", "10.5", _cTFrameGetPathErr)
 	}
@@ -2507,9 +3244,12 @@ func tryCTFrameGetPath(frame CTFrameRef) (coregraphics.CGPathRef, error) {
 
 // CTFrameGetPath returns the path used to create the frame.
 //
+// It panics if CTFrameGetPath is unavailable at run time;
+// use [TryCTFrameGetPath] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/CoreText/CTFrameGetPath(_:)
 func CTFrameGetPath(frame CTFrameRef) coregraphics.CGPathRef {
-	result, callErr := tryCTFrameGetPath(frame)
+	result, callErr := TryCTFrameGetPath(frame)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -2519,7 +3259,9 @@ func CTFrameGetPath(frame CTFrameRef) coregraphics.CGPathRef {
 var _cTFrameGetStringRange func(frame CTFrameRef) corefoundation.CFRange
 var _cTFrameGetStringRangeErr error
 
-func tryCTFrameGetStringRange(frame CTFrameRef) (corefoundation.CFRange, error) {
+// TryCTFrameGetStringRange is like [CTFrameGetStringRange] but returns an error
+// instead of panicking if CTFrameGetStringRange is unavailable at run time.
+func TryCTFrameGetStringRange(frame CTFrameRef) (corefoundation.CFRange, error) {
 	if _cTFrameGetStringRange == nil {
 		return corefoundation.CFRange{}, symbolCallError("CTFrameGetStringRange", "10.5", _cTFrameGetStringRangeErr)
 	}
@@ -2528,9 +3270,12 @@ func tryCTFrameGetStringRange(frame CTFrameRef) (corefoundation.CFRange, error) 
 
 // CTFrameGetStringRange returns the range of characters originally requested to fill the frame.
 //
+// It panics if CTFrameGetStringRange is unavailable at run time;
+// use [TryCTFrameGetStringRange] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/CoreText/CTFrameGetStringRange(_:)
 func CTFrameGetStringRange(frame CTFrameRef) corefoundation.CFRange {
-	result, callErr := tryCTFrameGetStringRange(frame)
+	result, callErr := TryCTFrameGetStringRange(frame)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -2540,7 +3285,9 @@ func CTFrameGetStringRange(frame CTFrameRef) corefoundation.CFRange {
 var _cTFrameGetTypeID func() uint
 var _cTFrameGetTypeIDErr error
 
-func tryCTFrameGetTypeID() (uint, error) {
+// TryCTFrameGetTypeID is like [CTFrameGetTypeID] but returns an error
+// instead of panicking if CTFrameGetTypeID is unavailable at run time.
+func TryCTFrameGetTypeID() (uint, error) {
 	if _cTFrameGetTypeID == nil {
 		return 0, symbolCallError("CTFrameGetTypeID", "10.5", _cTFrameGetTypeIDErr)
 	}
@@ -2549,9 +3296,12 @@ func tryCTFrameGetTypeID() (uint, error) {
 
 // CTFrameGetTypeID returns the type identifier for the CTFrame opaque type.
 //
+// It panics if CTFrameGetTypeID is unavailable at run time;
+// use [TryCTFrameGetTypeID] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/CoreText/CTFrameGetTypeID()
 func CTFrameGetTypeID() uint {
-	result, callErr := tryCTFrameGetTypeID()
+	result, callErr := TryCTFrameGetTypeID()
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -2561,7 +3311,9 @@ func CTFrameGetTypeID() uint {
 var _cTFrameGetVisibleStringRange func(frame CTFrameRef) corefoundation.CFRange
 var _cTFrameGetVisibleStringRangeErr error
 
-func tryCTFrameGetVisibleStringRange(frame CTFrameRef) (corefoundation.CFRange, error) {
+// TryCTFrameGetVisibleStringRange is like [CTFrameGetVisibleStringRange] but returns an error
+// instead of panicking if CTFrameGetVisibleStringRange is unavailable at run time.
+func TryCTFrameGetVisibleStringRange(frame CTFrameRef) (corefoundation.CFRange, error) {
 	if _cTFrameGetVisibleStringRange == nil {
 		return corefoundation.CFRange{}, symbolCallError("CTFrameGetVisibleStringRange", "10.5", _cTFrameGetVisibleStringRangeErr)
 	}
@@ -2570,9 +3322,12 @@ func tryCTFrameGetVisibleStringRange(frame CTFrameRef) (corefoundation.CFRange, 
 
 // CTFrameGetVisibleStringRange returns the range of characters that actually fit in the frame.
 //
+// It panics if CTFrameGetVisibleStringRange is unavailable at run time;
+// use [TryCTFrameGetVisibleStringRange] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/CoreText/CTFrameGetVisibleStringRange(_:)
 func CTFrameGetVisibleStringRange(frame CTFrameRef) corefoundation.CFRange {
-	result, callErr := tryCTFrameGetVisibleStringRange(frame)
+	result, callErr := TryCTFrameGetVisibleStringRange(frame)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -2582,7 +3337,9 @@ func CTFrameGetVisibleStringRange(frame CTFrameRef) corefoundation.CFRange {
 var _cTFramesetterCreateFrame func(framesetter CTFramesetterRef, stringRange corefoundation.CFRange, path coregraphics.CGPathRef, frameAttributes corefoundation.CFDictionaryRef) CTFrameRef
 var _cTFramesetterCreateFrameErr error
 
-func tryCTFramesetterCreateFrame(framesetter CTFramesetterRef, stringRange corefoundation.CFRange, path coregraphics.CGPathRef, frameAttributes corefoundation.CFDictionaryRef) (CTFrameRef, error) {
+// TryCTFramesetterCreateFrame is like [CTFramesetterCreateFrame] but returns an error
+// instead of panicking if CTFramesetterCreateFrame is unavailable at run time.
+func TryCTFramesetterCreateFrame(framesetter CTFramesetterRef, stringRange corefoundation.CFRange, path coregraphics.CGPathRef, frameAttributes corefoundation.CFDictionaryRef) (CTFrameRef, error) {
 	if _cTFramesetterCreateFrame == nil {
 		return *new(CTFrameRef), symbolCallError("CTFramesetterCreateFrame", "10.5", _cTFramesetterCreateFrameErr)
 	}
@@ -2591,9 +3348,12 @@ func tryCTFramesetterCreateFrame(framesetter CTFramesetterRef, stringRange coref
 
 // CTFramesetterCreateFrame creates an immutable frame using a framesetter.
 //
+// It panics if CTFramesetterCreateFrame is unavailable at run time;
+// use [TryCTFramesetterCreateFrame] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/CoreText/CTFramesetterCreateFrame(_:_:_:_:)
 func CTFramesetterCreateFrame(framesetter CTFramesetterRef, stringRange corefoundation.CFRange, path coregraphics.CGPathRef, frameAttributes corefoundation.CFDictionaryRef) CTFrameRef {
-	result, callErr := tryCTFramesetterCreateFrame(framesetter, stringRange, path, frameAttributes)
+	result, callErr := TryCTFramesetterCreateFrame(framesetter, stringRange, path, frameAttributes)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -2603,7 +3363,9 @@ func CTFramesetterCreateFrame(framesetter CTFramesetterRef, stringRange corefoun
 var _cTFramesetterCreateWithAttributedString func(attrString corefoundation.CFAttributedStringRef) CTFramesetterRef
 var _cTFramesetterCreateWithAttributedStringErr error
 
-func tryCTFramesetterCreateWithAttributedString(attrString corefoundation.CFAttributedStringRef) (CTFramesetterRef, error) {
+// TryCTFramesetterCreateWithAttributedString is like [CTFramesetterCreateWithAttributedString] but returns an error
+// instead of panicking if CTFramesetterCreateWithAttributedString is unavailable at run time.
+func TryCTFramesetterCreateWithAttributedString(attrString corefoundation.CFAttributedStringRef) (CTFramesetterRef, error) {
 	if _cTFramesetterCreateWithAttributedString == nil {
 		return *new(CTFramesetterRef), symbolCallError("CTFramesetterCreateWithAttributedString", "10.5", _cTFramesetterCreateWithAttributedStringErr)
 	}
@@ -2612,9 +3374,12 @@ func tryCTFramesetterCreateWithAttributedString(attrString corefoundation.CFAttr
 
 // CTFramesetterCreateWithAttributedString creates an immutable framesetter object from an attributed string.
 //
+// It panics if CTFramesetterCreateWithAttributedString is unavailable at run time;
+// use [TryCTFramesetterCreateWithAttributedString] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/CoreText/CTFramesetterCreateWithAttributedString(_:)
 func CTFramesetterCreateWithAttributedString(attrString corefoundation.CFAttributedStringRef) CTFramesetterRef {
-	result, callErr := tryCTFramesetterCreateWithAttributedString(attrString)
+	result, callErr := TryCTFramesetterCreateWithAttributedString(attrString)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -2624,7 +3389,9 @@ func CTFramesetterCreateWithAttributedString(attrString corefoundation.CFAttribu
 var _cTFramesetterCreateWithTypesetter func(typesetter CTTypesetterRef) CTFramesetterRef
 var _cTFramesetterCreateWithTypesetterErr error
 
-func tryCTFramesetterCreateWithTypesetter(typesetter CTTypesetterRef) (CTFramesetterRef, error) {
+// TryCTFramesetterCreateWithTypesetter is like [CTFramesetterCreateWithTypesetter] but returns an error
+// instead of panicking if CTFramesetterCreateWithTypesetter is unavailable at run time.
+func TryCTFramesetterCreateWithTypesetter(typesetter CTTypesetterRef) (CTFramesetterRef, error) {
 	if _cTFramesetterCreateWithTypesetter == nil {
 		return *new(CTFramesetterRef), symbolCallError("CTFramesetterCreateWithTypesetter", "10.14", _cTFramesetterCreateWithTypesetterErr)
 	}
@@ -2633,9 +3400,12 @@ func tryCTFramesetterCreateWithTypesetter(typesetter CTTypesetterRef) (CTFramese
 
 // CTFramesetterCreateWithTypesetter creates a framesetter directly from a typesetter.
 //
+// It panics if CTFramesetterCreateWithTypesetter is unavailable at run time;
+// use [TryCTFramesetterCreateWithTypesetter] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/CoreText/CTFramesetterCreateWithTypesetter(_:)
 func CTFramesetterCreateWithTypesetter(typesetter CTTypesetterRef) CTFramesetterRef {
-	result, callErr := tryCTFramesetterCreateWithTypesetter(typesetter)
+	result, callErr := TryCTFramesetterCreateWithTypesetter(typesetter)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -2645,7 +3415,9 @@ func CTFramesetterCreateWithTypesetter(typesetter CTTypesetterRef) CTFramesetter
 var _cTFramesetterGetTypeID func() uint
 var _cTFramesetterGetTypeIDErr error
 
-func tryCTFramesetterGetTypeID() (uint, error) {
+// TryCTFramesetterGetTypeID is like [CTFramesetterGetTypeID] but returns an error
+// instead of panicking if CTFramesetterGetTypeID is unavailable at run time.
+func TryCTFramesetterGetTypeID() (uint, error) {
 	if _cTFramesetterGetTypeID == nil {
 		return 0, symbolCallError("CTFramesetterGetTypeID", "10.5", _cTFramesetterGetTypeIDErr)
 	}
@@ -2654,9 +3426,12 @@ func tryCTFramesetterGetTypeID() (uint, error) {
 
 // CTFramesetterGetTypeID returns the Core Foundation type identifier of the framesetter object.
 //
+// It panics if CTFramesetterGetTypeID is unavailable at run time;
+// use [TryCTFramesetterGetTypeID] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/CoreText/CTFramesetterGetTypeID()
 func CTFramesetterGetTypeID() uint {
-	result, callErr := tryCTFramesetterGetTypeID()
+	result, callErr := TryCTFramesetterGetTypeID()
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -2666,7 +3441,9 @@ func CTFramesetterGetTypeID() uint {
 var _cTFramesetterGetTypesetter func(framesetter CTFramesetterRef) CTTypesetterRef
 var _cTFramesetterGetTypesetterErr error
 
-func tryCTFramesetterGetTypesetter(framesetter CTFramesetterRef) (CTTypesetterRef, error) {
+// TryCTFramesetterGetTypesetter is like [CTFramesetterGetTypesetter] but returns an error
+// instead of panicking if CTFramesetterGetTypesetter is unavailable at run time.
+func TryCTFramesetterGetTypesetter(framesetter CTFramesetterRef) (CTTypesetterRef, error) {
 	if _cTFramesetterGetTypesetter == nil {
 		return *new(CTTypesetterRef), symbolCallError("CTFramesetterGetTypesetter", "10.5", _cTFramesetterGetTypesetterErr)
 	}
@@ -2675,9 +3452,12 @@ func tryCTFramesetterGetTypesetter(framesetter CTFramesetterRef) (CTTypesetterRe
 
 // CTFramesetterGetTypesetter returns the typesetter object being used by the framesetter.
 //
+// It panics if CTFramesetterGetTypesetter is unavailable at run time;
+// use [TryCTFramesetterGetTypesetter] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/CoreText/CTFramesetterGetTypesetter(_:)
 func CTFramesetterGetTypesetter(framesetter CTFramesetterRef) CTTypesetterRef {
-	result, callErr := tryCTFramesetterGetTypesetter(framesetter)
+	result, callErr := TryCTFramesetterGetTypesetter(framesetter)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -2687,7 +3467,9 @@ func CTFramesetterGetTypesetter(framesetter CTFramesetterRef) CTTypesetterRef {
 var _cTFramesetterSuggestFrameSizeWithConstraints func(framesetter CTFramesetterRef, stringRange corefoundation.CFRange, frameAttributes corefoundation.CFDictionaryRef, constraints corefoundation.CGSize, fitRange *corefoundation.CFRange) corefoundation.CGSize
 var _cTFramesetterSuggestFrameSizeWithConstraintsErr error
 
-func tryCTFramesetterSuggestFrameSizeWithConstraints(framesetter CTFramesetterRef, stringRange corefoundation.CFRange, frameAttributes corefoundation.CFDictionaryRef, constraints corefoundation.CGSize, fitRange *corefoundation.CFRange) (corefoundation.CGSize, error) {
+// TryCTFramesetterSuggestFrameSizeWithConstraints is like [CTFramesetterSuggestFrameSizeWithConstraints] but returns an error
+// instead of panicking if CTFramesetterSuggestFrameSizeWithConstraints is unavailable at run time.
+func TryCTFramesetterSuggestFrameSizeWithConstraints(framesetter CTFramesetterRef, stringRange corefoundation.CFRange, frameAttributes corefoundation.CFDictionaryRef, constraints corefoundation.CGSize, fitRange *corefoundation.CFRange) (corefoundation.CGSize, error) {
 	if _cTFramesetterSuggestFrameSizeWithConstraints == nil {
 		return corefoundation.CGSize{}, symbolCallError("CTFramesetterSuggestFrameSizeWithConstraints", "10.5", _cTFramesetterSuggestFrameSizeWithConstraintsErr)
 	}
@@ -2696,9 +3478,40 @@ func tryCTFramesetterSuggestFrameSizeWithConstraints(framesetter CTFramesetterRe
 
 // CTFramesetterSuggestFrameSizeWithConstraints determines the frame size needed for a string range.
 //
+// It panics if CTFramesetterSuggestFrameSizeWithConstraints is unavailable at run time;
+// use [TryCTFramesetterSuggestFrameSizeWithConstraints] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/CoreText/CTFramesetterSuggestFrameSizeWithConstraints(_:_:_:_:_:)
 func CTFramesetterSuggestFrameSizeWithConstraints(framesetter CTFramesetterRef, stringRange corefoundation.CFRange, frameAttributes corefoundation.CFDictionaryRef, constraints corefoundation.CGSize, fitRange *corefoundation.CFRange) corefoundation.CGSize {
-	result, callErr := tryCTFramesetterSuggestFrameSizeWithConstraints(framesetter, stringRange, frameAttributes, constraints, fitRange)
+	result, callErr := TryCTFramesetterSuggestFrameSizeWithConstraints(framesetter, stringRange, frameAttributes, constraints, fitRange)
+	if callErr != nil {
+		panic(callErr)
+	}
+	return result
+}
+
+var _cTGetCoreTextVersion func() uint32
+var _cTGetCoreTextVersionErr error
+
+// TryCTGetCoreTextVersion is like [CTGetCoreTextVersion] but returns an error
+// instead of panicking if CTGetCoreTextVersion is unavailable at run time.
+func TryCTGetCoreTextVersion() (uint32, error) {
+	if _cTGetCoreTextVersion == nil {
+		return 0, symbolCallError("CTGetCoreTextVersion", "10.5", _cTGetCoreTextVersionErr)
+	}
+	return _cTGetCoreTextVersion(), nil
+}
+
+// CTGetCoreTextVersion returns the version of the Core Text framework.
+//
+// It panics if CTGetCoreTextVersion is unavailable at run time;
+// use [TryCTGetCoreTextVersion] to get an error instead.
+//
+// Deprecated: Deprecated since macOS 11.0. Use -[NSProcessInfo operatingSystemVersion]
+//
+// See: https://developer.apple.com/documentation/CoreText/CTGetCoreTextVersion()
+func CTGetCoreTextVersion() uint32 {
+	result, callErr := TryCTGetCoreTextVersion()
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -2708,7 +3521,9 @@ func CTFramesetterSuggestFrameSizeWithConstraints(framesetter CTFramesetterRef, 
 var _cTGlyphInfoCreateWithCharacterIdentifier func(cid uint16, collection CTCharacterCollection, baseString corefoundation.CFStringRef) CTGlyphInfoRef
 var _cTGlyphInfoCreateWithCharacterIdentifierErr error
 
-func tryCTGlyphInfoCreateWithCharacterIdentifier(cid uint16, collection CTCharacterCollection, baseString corefoundation.CFStringRef) (CTGlyphInfoRef, error) {
+// TryCTGlyphInfoCreateWithCharacterIdentifier is like [CTGlyphInfoCreateWithCharacterIdentifier] but returns an error
+// instead of panicking if CTGlyphInfoCreateWithCharacterIdentifier is unavailable at run time.
+func TryCTGlyphInfoCreateWithCharacterIdentifier(cid uint16, collection CTCharacterCollection, baseString corefoundation.CFStringRef) (CTGlyphInfoRef, error) {
 	if _cTGlyphInfoCreateWithCharacterIdentifier == nil {
 		return *new(CTGlyphInfoRef), symbolCallError("CTGlyphInfoCreateWithCharacterIdentifier", "10.5", _cTGlyphInfoCreateWithCharacterIdentifierErr)
 	}
@@ -2717,9 +3532,12 @@ func tryCTGlyphInfoCreateWithCharacterIdentifier(cid uint16, collection CTCharac
 
 // CTGlyphInfoCreateWithCharacterIdentifier creates an immutable glyph info object with a character identifier.
 //
+// It panics if CTGlyphInfoCreateWithCharacterIdentifier is unavailable at run time;
+// use [TryCTGlyphInfoCreateWithCharacterIdentifier] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/CoreText/CTGlyphInfoCreateWithCharacterIdentifier(_:_:_:)
 func CTGlyphInfoCreateWithCharacterIdentifier(cid uint16, collection CTCharacterCollection, baseString corefoundation.CFStringRef) CTGlyphInfoRef {
-	result, callErr := tryCTGlyphInfoCreateWithCharacterIdentifier(cid, collection, baseString)
+	result, callErr := TryCTGlyphInfoCreateWithCharacterIdentifier(cid, collection, baseString)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -2729,7 +3547,9 @@ func CTGlyphInfoCreateWithCharacterIdentifier(cid uint16, collection CTCharacter
 var _cTGlyphInfoCreateWithGlyph func(glyph uint16, font CTFontRef, baseString corefoundation.CFStringRef) CTGlyphInfoRef
 var _cTGlyphInfoCreateWithGlyphErr error
 
-func tryCTGlyphInfoCreateWithGlyph(glyph uint16, font CTFontRef, baseString corefoundation.CFStringRef) (CTGlyphInfoRef, error) {
+// TryCTGlyphInfoCreateWithGlyph is like [CTGlyphInfoCreateWithGlyph] but returns an error
+// instead of panicking if CTGlyphInfoCreateWithGlyph is unavailable at run time.
+func TryCTGlyphInfoCreateWithGlyph(glyph uint16, font CTFontRef, baseString corefoundation.CFStringRef) (CTGlyphInfoRef, error) {
 	if _cTGlyphInfoCreateWithGlyph == nil {
 		return *new(CTGlyphInfoRef), symbolCallError("CTGlyphInfoCreateWithGlyph", "10.5", _cTGlyphInfoCreateWithGlyphErr)
 	}
@@ -2738,9 +3558,12 @@ func tryCTGlyphInfoCreateWithGlyph(glyph uint16, font CTFontRef, baseString core
 
 // CTGlyphInfoCreateWithGlyph creates an immutable glyph info object with a glyph index.
 //
+// It panics if CTGlyphInfoCreateWithGlyph is unavailable at run time;
+// use [TryCTGlyphInfoCreateWithGlyph] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/CoreText/CTGlyphInfoCreateWithGlyph(_:_:_:)
 func CTGlyphInfoCreateWithGlyph(glyph uint16, font CTFontRef, baseString corefoundation.CFStringRef) CTGlyphInfoRef {
-	result, callErr := tryCTGlyphInfoCreateWithGlyph(glyph, font, baseString)
+	result, callErr := TryCTGlyphInfoCreateWithGlyph(glyph, font, baseString)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -2750,7 +3573,9 @@ func CTGlyphInfoCreateWithGlyph(glyph uint16, font CTFontRef, baseString corefou
 var _cTGlyphInfoCreateWithGlyphName func(glyphName corefoundation.CFStringRef, font CTFontRef, baseString corefoundation.CFStringRef) CTGlyphInfoRef
 var _cTGlyphInfoCreateWithGlyphNameErr error
 
-func tryCTGlyphInfoCreateWithGlyphName(glyphName corefoundation.CFStringRef, font CTFontRef, baseString corefoundation.CFStringRef) (CTGlyphInfoRef, error) {
+// TryCTGlyphInfoCreateWithGlyphName is like [CTGlyphInfoCreateWithGlyphName] but returns an error
+// instead of panicking if CTGlyphInfoCreateWithGlyphName is unavailable at run time.
+func TryCTGlyphInfoCreateWithGlyphName(glyphName corefoundation.CFStringRef, font CTFontRef, baseString corefoundation.CFStringRef) (CTGlyphInfoRef, error) {
 	if _cTGlyphInfoCreateWithGlyphName == nil {
 		return *new(CTGlyphInfoRef), symbolCallError("CTGlyphInfoCreateWithGlyphName", "10.5", _cTGlyphInfoCreateWithGlyphNameErr)
 	}
@@ -2759,9 +3584,12 @@ func tryCTGlyphInfoCreateWithGlyphName(glyphName corefoundation.CFStringRef, fon
 
 // CTGlyphInfoCreateWithGlyphName creates an immutable glyph info object with a glyph name.
 //
+// It panics if CTGlyphInfoCreateWithGlyphName is unavailable at run time;
+// use [TryCTGlyphInfoCreateWithGlyphName] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/CoreText/CTGlyphInfoCreateWithGlyphName(_:_:_:)
 func CTGlyphInfoCreateWithGlyphName(glyphName corefoundation.CFStringRef, font CTFontRef, baseString corefoundation.CFStringRef) CTGlyphInfoRef {
-	result, callErr := tryCTGlyphInfoCreateWithGlyphName(glyphName, font, baseString)
+	result, callErr := TryCTGlyphInfoCreateWithGlyphName(glyphName, font, baseString)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -2771,7 +3599,9 @@ func CTGlyphInfoCreateWithGlyphName(glyphName corefoundation.CFStringRef, font C
 var _cTGlyphInfoGetCharacterCollection func(glyphInfo CTGlyphInfoRef) CTCharacterCollection
 var _cTGlyphInfoGetCharacterCollectionErr error
 
-func tryCTGlyphInfoGetCharacterCollection(glyphInfo CTGlyphInfoRef) (CTCharacterCollection, error) {
+// TryCTGlyphInfoGetCharacterCollection is like [CTGlyphInfoGetCharacterCollection] but returns an error
+// instead of panicking if CTGlyphInfoGetCharacterCollection is unavailable at run time.
+func TryCTGlyphInfoGetCharacterCollection(glyphInfo CTGlyphInfoRef) (CTCharacterCollection, error) {
 	if _cTGlyphInfoGetCharacterCollection == nil {
 		return *new(CTCharacterCollection), symbolCallError("CTGlyphInfoGetCharacterCollection", "10.5", _cTGlyphInfoGetCharacterCollectionErr)
 	}
@@ -2780,9 +3610,12 @@ func tryCTGlyphInfoGetCharacterCollection(glyphInfo CTGlyphInfoRef) (CTCharacter
 
 // CTGlyphInfoGetCharacterCollection gets the character collection for a glyph info object.
 //
+// It panics if CTGlyphInfoGetCharacterCollection is unavailable at run time;
+// use [TryCTGlyphInfoGetCharacterCollection] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/CoreText/CTGlyphInfoGetCharacterCollection(_:)
 func CTGlyphInfoGetCharacterCollection(glyphInfo CTGlyphInfoRef) CTCharacterCollection {
-	result, callErr := tryCTGlyphInfoGetCharacterCollection(glyphInfo)
+	result, callErr := TryCTGlyphInfoGetCharacterCollection(glyphInfo)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -2792,7 +3625,9 @@ func CTGlyphInfoGetCharacterCollection(glyphInfo CTGlyphInfoRef) CTCharacterColl
 var _cTGlyphInfoGetCharacterIdentifier func(glyphInfo CTGlyphInfoRef) uint16
 var _cTGlyphInfoGetCharacterIdentifierErr error
 
-func tryCTGlyphInfoGetCharacterIdentifier(glyphInfo CTGlyphInfoRef) (uint16, error) {
+// TryCTGlyphInfoGetCharacterIdentifier is like [CTGlyphInfoGetCharacterIdentifier] but returns an error
+// instead of panicking if CTGlyphInfoGetCharacterIdentifier is unavailable at run time.
+func TryCTGlyphInfoGetCharacterIdentifier(glyphInfo CTGlyphInfoRef) (uint16, error) {
 	if _cTGlyphInfoGetCharacterIdentifier == nil {
 		return 0, symbolCallError("CTGlyphInfoGetCharacterIdentifier", "10.5", _cTGlyphInfoGetCharacterIdentifierErr)
 	}
@@ -2801,9 +3636,12 @@ func tryCTGlyphInfoGetCharacterIdentifier(glyphInfo CTGlyphInfoRef) (uint16, err
 
 // CTGlyphInfoGetCharacterIdentifier gets the character identifier for a glyph info object.
 //
+// It panics if CTGlyphInfoGetCharacterIdentifier is unavailable at run time;
+// use [TryCTGlyphInfoGetCharacterIdentifier] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/CoreText/CTGlyphInfoGetCharacterIdentifier(_:)
 func CTGlyphInfoGetCharacterIdentifier(glyphInfo CTGlyphInfoRef) uint16 {
-	result, callErr := tryCTGlyphInfoGetCharacterIdentifier(glyphInfo)
+	result, callErr := TryCTGlyphInfoGetCharacterIdentifier(glyphInfo)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -2813,7 +3651,9 @@ func CTGlyphInfoGetCharacterIdentifier(glyphInfo CTGlyphInfoRef) uint16 {
 var _cTGlyphInfoGetGlyph func(glyphInfo CTGlyphInfoRef) uint16
 var _cTGlyphInfoGetGlyphErr error
 
-func tryCTGlyphInfoGetGlyph(glyphInfo CTGlyphInfoRef) (uint16, error) {
+// TryCTGlyphInfoGetGlyph is like [CTGlyphInfoGetGlyph] but returns an error
+// instead of panicking if CTGlyphInfoGetGlyph is unavailable at run time.
+func TryCTGlyphInfoGetGlyph(glyphInfo CTGlyphInfoRef) (uint16, error) {
 	if _cTGlyphInfoGetGlyph == nil {
 		return 0, symbolCallError("CTGlyphInfoGetGlyph", "10.15", _cTGlyphInfoGetGlyphErr)
 	}
@@ -2822,9 +3662,12 @@ func tryCTGlyphInfoGetGlyph(glyphInfo CTGlyphInfoRef) (uint16, error) {
 
 // CTGlyphInfoGetGlyph retrieves the glyph for a glyph info, if that object exists.
 //
+// It panics if CTGlyphInfoGetGlyph is unavailable at run time;
+// use [TryCTGlyphInfoGetGlyph] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/CoreText/CTGlyphInfoGetGlyph(_:)
 func CTGlyphInfoGetGlyph(glyphInfo CTGlyphInfoRef) uint16 {
-	result, callErr := tryCTGlyphInfoGetGlyph(glyphInfo)
+	result, callErr := TryCTGlyphInfoGetGlyph(glyphInfo)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -2834,7 +3677,9 @@ func CTGlyphInfoGetGlyph(glyphInfo CTGlyphInfoRef) uint16 {
 var _cTGlyphInfoGetGlyphName func(glyphInfo CTGlyphInfoRef) corefoundation.CFStringRef
 var _cTGlyphInfoGetGlyphNameErr error
 
-func tryCTGlyphInfoGetGlyphName(glyphInfo CTGlyphInfoRef) (corefoundation.CFStringRef, error) {
+// TryCTGlyphInfoGetGlyphName is like [CTGlyphInfoGetGlyphName] but returns an error
+// instead of panicking if CTGlyphInfoGetGlyphName is unavailable at run time.
+func TryCTGlyphInfoGetGlyphName(glyphInfo CTGlyphInfoRef) (corefoundation.CFStringRef, error) {
 	if _cTGlyphInfoGetGlyphName == nil {
 		return *new(corefoundation.CFStringRef), symbolCallError("CTGlyphInfoGetGlyphName", "10.5", _cTGlyphInfoGetGlyphNameErr)
 	}
@@ -2843,9 +3688,12 @@ func tryCTGlyphInfoGetGlyphName(glyphInfo CTGlyphInfoRef) (corefoundation.CFStri
 
 // CTGlyphInfoGetGlyphName retrieves the glyph name for a glyph info object, if that object exists.
 //
+// It panics if CTGlyphInfoGetGlyphName is unavailable at run time;
+// use [TryCTGlyphInfoGetGlyphName] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/CoreText/CTGlyphInfoGetGlyphName(_:)
 func CTGlyphInfoGetGlyphName(glyphInfo CTGlyphInfoRef) corefoundation.CFStringRef {
-	result, callErr := tryCTGlyphInfoGetGlyphName(glyphInfo)
+	result, callErr := TryCTGlyphInfoGetGlyphName(glyphInfo)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -2855,7 +3703,9 @@ func CTGlyphInfoGetGlyphName(glyphInfo CTGlyphInfoRef) corefoundation.CFStringRe
 var _cTGlyphInfoGetTypeID func() uint
 var _cTGlyphInfoGetTypeIDErr error
 
-func tryCTGlyphInfoGetTypeID() (uint, error) {
+// TryCTGlyphInfoGetTypeID is like [CTGlyphInfoGetTypeID] but returns an error
+// instead of panicking if CTGlyphInfoGetTypeID is unavailable at run time.
+func TryCTGlyphInfoGetTypeID() (uint, error) {
 	if _cTGlyphInfoGetTypeID == nil {
 		return 0, symbolCallError("CTGlyphInfoGetTypeID", "10.5", _cTGlyphInfoGetTypeIDErr)
 	}
@@ -2864,9 +3714,12 @@ func tryCTGlyphInfoGetTypeID() (uint, error) {
 
 // CTGlyphInfoGetTypeID returns the Core Foundation type identifier of the glyph info object
 //
+// It panics if CTGlyphInfoGetTypeID is unavailable at run time;
+// use [TryCTGlyphInfoGetTypeID] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/CoreText/CTGlyphInfoGetTypeID()
 func CTGlyphInfoGetTypeID() uint {
-	result, callErr := tryCTGlyphInfoGetTypeID()
+	result, callErr := TryCTGlyphInfoGetTypeID()
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -2876,7 +3729,9 @@ func CTGlyphInfoGetTypeID() uint {
 var _cTLineCreateJustifiedLine func(line CTLineRef, justificationFactor float64, justificationWidth float64) CTLineRef
 var _cTLineCreateJustifiedLineErr error
 
-func tryCTLineCreateJustifiedLine(line CTLineRef, justificationFactor float64, justificationWidth float64) (CTLineRef, error) {
+// TryCTLineCreateJustifiedLine is like [CTLineCreateJustifiedLine] but returns an error
+// instead of panicking if CTLineCreateJustifiedLine is unavailable at run time.
+func TryCTLineCreateJustifiedLine(line CTLineRef, justificationFactor float64, justificationWidth float64) (CTLineRef, error) {
 	if _cTLineCreateJustifiedLine == nil {
 		return *new(CTLineRef), symbolCallError("CTLineCreateJustifiedLine", "10.5", _cTLineCreateJustifiedLineErr)
 	}
@@ -2885,9 +3740,12 @@ func tryCTLineCreateJustifiedLine(line CTLineRef, justificationFactor float64, j
 
 // CTLineCreateJustifiedLine creates a justified line from an existing line.
 //
+// It panics if CTLineCreateJustifiedLine is unavailable at run time;
+// use [TryCTLineCreateJustifiedLine] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/CoreText/CTLineCreateJustifiedLine(_:_:_:)
 func CTLineCreateJustifiedLine(line CTLineRef, justificationFactor float64, justificationWidth float64) CTLineRef {
-	result, callErr := tryCTLineCreateJustifiedLine(line, justificationFactor, justificationWidth)
+	result, callErr := TryCTLineCreateJustifiedLine(line, justificationFactor, justificationWidth)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -2897,7 +3755,9 @@ func CTLineCreateJustifiedLine(line CTLineRef, justificationFactor float64, just
 var _cTLineCreateTruncatedLine func(line CTLineRef, width float64, truncationType CTLineTruncationType, truncationToken CTLineRef) CTLineRef
 var _cTLineCreateTruncatedLineErr error
 
-func tryCTLineCreateTruncatedLine(line CTLineRef, width float64, truncationType CTLineTruncationType, truncationToken CTLineRef) (CTLineRef, error) {
+// TryCTLineCreateTruncatedLine is like [CTLineCreateTruncatedLine] but returns an error
+// instead of panicking if CTLineCreateTruncatedLine is unavailable at run time.
+func TryCTLineCreateTruncatedLine(line CTLineRef, width float64, truncationType CTLineTruncationType, truncationToken CTLineRef) (CTLineRef, error) {
 	if _cTLineCreateTruncatedLine == nil {
 		return *new(CTLineRef), symbolCallError("CTLineCreateTruncatedLine", "10.5", _cTLineCreateTruncatedLineErr)
 	}
@@ -2906,9 +3766,12 @@ func tryCTLineCreateTruncatedLine(line CTLineRef, width float64, truncationType 
 
 // CTLineCreateTruncatedLine creates a truncated line from an existing line.
 //
+// It panics if CTLineCreateTruncatedLine is unavailable at run time;
+// use [TryCTLineCreateTruncatedLine] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/CoreText/CTLineCreateTruncatedLine(_:_:_:_:)
 func CTLineCreateTruncatedLine(line CTLineRef, width float64, truncationType CTLineTruncationType, truncationToken CTLineRef) CTLineRef {
-	result, callErr := tryCTLineCreateTruncatedLine(line, width, truncationType, truncationToken)
+	result, callErr := TryCTLineCreateTruncatedLine(line, width, truncationType, truncationToken)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -2918,7 +3781,9 @@ func CTLineCreateTruncatedLine(line CTLineRef, width float64, truncationType CTL
 var _cTLineCreateWithAttributedString func(attrString corefoundation.CFAttributedStringRef) CTLineRef
 var _cTLineCreateWithAttributedStringErr error
 
-func tryCTLineCreateWithAttributedString(attrString corefoundation.CFAttributedStringRef) (CTLineRef, error) {
+// TryCTLineCreateWithAttributedString is like [CTLineCreateWithAttributedString] but returns an error
+// instead of panicking if CTLineCreateWithAttributedString is unavailable at run time.
+func TryCTLineCreateWithAttributedString(attrString corefoundation.CFAttributedStringRef) (CTLineRef, error) {
 	if _cTLineCreateWithAttributedString == nil {
 		return *new(CTLineRef), symbolCallError("CTLineCreateWithAttributedString", "10.5", _cTLineCreateWithAttributedStringErr)
 	}
@@ -2927,9 +3792,12 @@ func tryCTLineCreateWithAttributedString(attrString corefoundation.CFAttributedS
 
 // CTLineCreateWithAttributedString creates a single immutable line object from an attributed string.
 //
+// It panics if CTLineCreateWithAttributedString is unavailable at run time;
+// use [TryCTLineCreateWithAttributedString] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/CoreText/CTLineCreateWithAttributedString(_:)
 func CTLineCreateWithAttributedString(attrString corefoundation.CFAttributedStringRef) CTLineRef {
-	result, callErr := tryCTLineCreateWithAttributedString(attrString)
+	result, callErr := TryCTLineCreateWithAttributedString(attrString)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -2939,7 +3807,9 @@ func CTLineCreateWithAttributedString(attrString corefoundation.CFAttributedStri
 var _cTLineDraw func(line CTLineRef, context coregraphics.CGContextRef)
 var _cTLineDrawErr error
 
-func tryCTLineDraw(line CTLineRef, context coregraphics.CGContextRef) error {
+// TryCTLineDraw is like [CTLineDraw] but returns an error
+// instead of panicking if CTLineDraw is unavailable at run time.
+func TryCTLineDraw(line CTLineRef, context coregraphics.CGContextRef) error {
 	if _cTLineDraw == nil {
 		return symbolCallError("CTLineDraw", "10.5", _cTLineDrawErr)
 	}
@@ -2949,9 +3819,12 @@ func tryCTLineDraw(line CTLineRef, context coregraphics.CGContextRef) error {
 
 // CTLineDraw draws a complete line.
 //
+// It panics if CTLineDraw is unavailable at run time;
+// use [TryCTLineDraw] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/CoreText/CTLineDraw(_:_:)
 func CTLineDraw(line CTLineRef, context coregraphics.CGContextRef) {
-	if callErr := tryCTLineDraw(line, context); callErr != nil {
+	if callErr := TryCTLineDraw(line, context); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -2959,7 +3832,9 @@ func CTLineDraw(line CTLineRef, context coregraphics.CGContextRef) {
 var _cTLineEnumerateCaretOffsets func(line CTLineRef)
 var _cTLineEnumerateCaretOffsetsErr error
 
-func tryCTLineEnumerateCaretOffsets(line CTLineRef) error {
+// TryCTLineEnumerateCaretOffsets is like [CTLineEnumerateCaretOffsets] but returns an error
+// instead of panicking if CTLineEnumerateCaretOffsets is unavailable at run time.
+func TryCTLineEnumerateCaretOffsets(line CTLineRef) error {
 	if _cTLineEnumerateCaretOffsets == nil {
 		return symbolCallError("CTLineEnumerateCaretOffsets", "10.11", _cTLineEnumerateCaretOffsetsErr)
 	}
@@ -2969,9 +3844,12 @@ func tryCTLineEnumerateCaretOffsets(line CTLineRef) error {
 
 // CTLineEnumerateCaretOffsets enumerates caret offsets for characters in a line.
 //
+// It panics if CTLineEnumerateCaretOffsets is unavailable at run time;
+// use [TryCTLineEnumerateCaretOffsets] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/CoreText/CTLineEnumerateCaretOffsets(_:_:)
 func CTLineEnumerateCaretOffsets(line CTLineRef) {
-	if callErr := tryCTLineEnumerateCaretOffsets(line); callErr != nil {
+	if callErr := TryCTLineEnumerateCaretOffsets(line); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -2979,7 +3857,9 @@ func CTLineEnumerateCaretOffsets(line CTLineRef) {
 var _cTLineGetBoundsWithOptions func(line CTLineRef, options CTLineBoundsOptions) corefoundation.CGRect
 var _cTLineGetBoundsWithOptionsErr error
 
-func tryCTLineGetBoundsWithOptions(line CTLineRef, options CTLineBoundsOptions) (corefoundation.CGRect, error) {
+// TryCTLineGetBoundsWithOptions is like [CTLineGetBoundsWithOptions] but returns an error
+// instead of panicking if CTLineGetBoundsWithOptions is unavailable at run time.
+func TryCTLineGetBoundsWithOptions(line CTLineRef, options CTLineBoundsOptions) (corefoundation.CGRect, error) {
 	if _cTLineGetBoundsWithOptions == nil {
 		return corefoundation.CGRect{}, symbolCallError("CTLineGetBoundsWithOptions", "10.8", _cTLineGetBoundsWithOptionsErr)
 	}
@@ -2988,9 +3868,12 @@ func tryCTLineGetBoundsWithOptions(line CTLineRef, options CTLineBoundsOptions) 
 
 // CTLineGetBoundsWithOptions calculates the bounds for a line.
 //
+// It panics if CTLineGetBoundsWithOptions is unavailable at run time;
+// use [TryCTLineGetBoundsWithOptions] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/CoreText/CTLineGetBoundsWithOptions(_:_:)
 func CTLineGetBoundsWithOptions(line CTLineRef, options CTLineBoundsOptions) corefoundation.CGRect {
-	result, callErr := tryCTLineGetBoundsWithOptions(line, options)
+	result, callErr := TryCTLineGetBoundsWithOptions(line, options)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -3000,7 +3883,9 @@ func CTLineGetBoundsWithOptions(line CTLineRef, options CTLineBoundsOptions) cor
 var _cTLineGetGlyphCount func(line CTLineRef) int
 var _cTLineGetGlyphCountErr error
 
-func tryCTLineGetGlyphCount(line CTLineRef) (int, error) {
+// TryCTLineGetGlyphCount is like [CTLineGetGlyphCount] but returns an error
+// instead of panicking if CTLineGetGlyphCount is unavailable at run time.
+func TryCTLineGetGlyphCount(line CTLineRef) (int, error) {
 	if _cTLineGetGlyphCount == nil {
 		return 0, symbolCallError("CTLineGetGlyphCount", "10.5", _cTLineGetGlyphCountErr)
 	}
@@ -3009,9 +3894,12 @@ func tryCTLineGetGlyphCount(line CTLineRef) (int, error) {
 
 // CTLineGetGlyphCount returns the total glyph count for the line object.
 //
+// It panics if CTLineGetGlyphCount is unavailable at run time;
+// use [TryCTLineGetGlyphCount] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/CoreText/CTLineGetGlyphCount(_:)
 func CTLineGetGlyphCount(line CTLineRef) int {
-	result, callErr := tryCTLineGetGlyphCount(line)
+	result, callErr := TryCTLineGetGlyphCount(line)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -3021,7 +3909,9 @@ func CTLineGetGlyphCount(line CTLineRef) int {
 var _cTLineGetGlyphRuns func(line CTLineRef) corefoundation.CFArrayRef
 var _cTLineGetGlyphRunsErr error
 
-func tryCTLineGetGlyphRuns(line CTLineRef) (corefoundation.CFArrayRef, error) {
+// TryCTLineGetGlyphRuns is like [CTLineGetGlyphRuns] but returns an error
+// instead of panicking if CTLineGetGlyphRuns is unavailable at run time.
+func TryCTLineGetGlyphRuns(line CTLineRef) (corefoundation.CFArrayRef, error) {
 	if _cTLineGetGlyphRuns == nil {
 		return *new(corefoundation.CFArrayRef), symbolCallError("CTLineGetGlyphRuns", "10.5", _cTLineGetGlyphRunsErr)
 	}
@@ -3030,9 +3920,12 @@ func tryCTLineGetGlyphRuns(line CTLineRef) (corefoundation.CFArrayRef, error) {
 
 // CTLineGetGlyphRuns returns the array of glyph runs that make up the line object.
 //
+// It panics if CTLineGetGlyphRuns is unavailable at run time;
+// use [TryCTLineGetGlyphRuns] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/CoreText/CTLineGetGlyphRuns(_:)
 func CTLineGetGlyphRuns(line CTLineRef) corefoundation.CFArrayRef {
-	result, callErr := tryCTLineGetGlyphRuns(line)
+	result, callErr := TryCTLineGetGlyphRuns(line)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -3042,7 +3935,9 @@ func CTLineGetGlyphRuns(line CTLineRef) corefoundation.CFArrayRef {
 var _cTLineGetImageBounds func(line CTLineRef, context coregraphics.CGContextRef) corefoundation.CGRect
 var _cTLineGetImageBoundsErr error
 
-func tryCTLineGetImageBounds(line CTLineRef, context coregraphics.CGContextRef) (corefoundation.CGRect, error) {
+// TryCTLineGetImageBounds is like [CTLineGetImageBounds] but returns an error
+// instead of panicking if CTLineGetImageBounds is unavailable at run time.
+func TryCTLineGetImageBounds(line CTLineRef, context coregraphics.CGContextRef) (corefoundation.CGRect, error) {
 	if _cTLineGetImageBounds == nil {
 		return corefoundation.CGRect{}, symbolCallError("CTLineGetImageBounds", "10.5", _cTLineGetImageBoundsErr)
 	}
@@ -3051,9 +3946,12 @@ func tryCTLineGetImageBounds(line CTLineRef, context coregraphics.CGContextRef) 
 
 // CTLineGetImageBounds calculates the image bounds for a line.
 //
+// It panics if CTLineGetImageBounds is unavailable at run time;
+// use [TryCTLineGetImageBounds] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/CoreText/CTLineGetImageBounds(_:_:)
 func CTLineGetImageBounds(line CTLineRef, context coregraphics.CGContextRef) corefoundation.CGRect {
-	result, callErr := tryCTLineGetImageBounds(line, context)
+	result, callErr := TryCTLineGetImageBounds(line, context)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -3063,7 +3961,9 @@ func CTLineGetImageBounds(line CTLineRef, context coregraphics.CGContextRef) cor
 var _cTLineGetOffsetForStringIndex func(line CTLineRef, charIndex int, secondaryOffset *float64) float64
 var _cTLineGetOffsetForStringIndexErr error
 
-func tryCTLineGetOffsetForStringIndex(line CTLineRef, charIndex int, secondaryOffset *float64) (float64, error) {
+// TryCTLineGetOffsetForStringIndex is like [CTLineGetOffsetForStringIndex] but returns an error
+// instead of panicking if CTLineGetOffsetForStringIndex is unavailable at run time.
+func TryCTLineGetOffsetForStringIndex(line CTLineRef, charIndex int, secondaryOffset *float64) (float64, error) {
 	if _cTLineGetOffsetForStringIndex == nil {
 		return 0.0, symbolCallError("CTLineGetOffsetForStringIndex", "10.5", _cTLineGetOffsetForStringIndexErr)
 	}
@@ -3072,9 +3972,12 @@ func tryCTLineGetOffsetForStringIndex(line CTLineRef, charIndex int, secondaryOf
 
 // CTLineGetOffsetForStringIndex determines the graphical offset or offsets for a string index.
 //
+// It panics if CTLineGetOffsetForStringIndex is unavailable at run time;
+// use [TryCTLineGetOffsetForStringIndex] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/CoreText/CTLineGetOffsetForStringIndex(_:_:_:)
 func CTLineGetOffsetForStringIndex(line CTLineRef, charIndex int, secondaryOffset *float64) float64 {
-	result, callErr := tryCTLineGetOffsetForStringIndex(line, charIndex, secondaryOffset)
+	result, callErr := TryCTLineGetOffsetForStringIndex(line, charIndex, secondaryOffset)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -3084,7 +3987,9 @@ func CTLineGetOffsetForStringIndex(line CTLineRef, charIndex int, secondaryOffse
 var _cTLineGetPenOffsetForFlush func(line CTLineRef, flushFactor float64, flushWidth float64) float64
 var _cTLineGetPenOffsetForFlushErr error
 
-func tryCTLineGetPenOffsetForFlush(line CTLineRef, flushFactor float64, flushWidth float64) (float64, error) {
+// TryCTLineGetPenOffsetForFlush is like [CTLineGetPenOffsetForFlush] but returns an error
+// instead of panicking if CTLineGetPenOffsetForFlush is unavailable at run time.
+func TryCTLineGetPenOffsetForFlush(line CTLineRef, flushFactor float64, flushWidth float64) (float64, error) {
 	if _cTLineGetPenOffsetForFlush == nil {
 		return 0.0, symbolCallError("CTLineGetPenOffsetForFlush", "10.5", _cTLineGetPenOffsetForFlushErr)
 	}
@@ -3093,9 +3998,12 @@ func tryCTLineGetPenOffsetForFlush(line CTLineRef, flushFactor float64, flushWid
 
 // CTLineGetPenOffsetForFlush gets the pen offset required to draw flush text.
 //
+// It panics if CTLineGetPenOffsetForFlush is unavailable at run time;
+// use [TryCTLineGetPenOffsetForFlush] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/CoreText/CTLineGetPenOffsetForFlush(_:_:_:)
 func CTLineGetPenOffsetForFlush(line CTLineRef, flushFactor float64, flushWidth float64) float64 {
-	result, callErr := tryCTLineGetPenOffsetForFlush(line, flushFactor, flushWidth)
+	result, callErr := TryCTLineGetPenOffsetForFlush(line, flushFactor, flushWidth)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -3105,7 +4013,9 @@ func CTLineGetPenOffsetForFlush(line CTLineRef, flushFactor float64, flushWidth 
 var _cTLineGetStringIndexForPosition func(line CTLineRef, position corefoundation.CGPoint) int
 var _cTLineGetStringIndexForPositionErr error
 
-func tryCTLineGetStringIndexForPosition(line CTLineRef, position corefoundation.CGPoint) (int, error) {
+// TryCTLineGetStringIndexForPosition is like [CTLineGetStringIndexForPosition] but returns an error
+// instead of panicking if CTLineGetStringIndexForPosition is unavailable at run time.
+func TryCTLineGetStringIndexForPosition(line CTLineRef, position corefoundation.CGPoint) (int, error) {
 	if _cTLineGetStringIndexForPosition == nil {
 		return 0, symbolCallError("CTLineGetStringIndexForPosition", "10.5", _cTLineGetStringIndexForPositionErr)
 	}
@@ -3114,9 +4024,12 @@ func tryCTLineGetStringIndexForPosition(line CTLineRef, position corefoundation.
 
 // CTLineGetStringIndexForPosition performs hit testing.
 //
+// It panics if CTLineGetStringIndexForPosition is unavailable at run time;
+// use [TryCTLineGetStringIndexForPosition] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/CoreText/CTLineGetStringIndexForPosition(_:_:)
 func CTLineGetStringIndexForPosition(line CTLineRef, position corefoundation.CGPoint) int {
-	result, callErr := tryCTLineGetStringIndexForPosition(line, position)
+	result, callErr := TryCTLineGetStringIndexForPosition(line, position)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -3126,7 +4039,9 @@ func CTLineGetStringIndexForPosition(line CTLineRef, position corefoundation.CGP
 var _cTLineGetStringRange func(line CTLineRef) corefoundation.CFRange
 var _cTLineGetStringRangeErr error
 
-func tryCTLineGetStringRange(line CTLineRef) (corefoundation.CFRange, error) {
+// TryCTLineGetStringRange is like [CTLineGetStringRange] but returns an error
+// instead of panicking if CTLineGetStringRange is unavailable at run time.
+func TryCTLineGetStringRange(line CTLineRef) (corefoundation.CFRange, error) {
 	if _cTLineGetStringRange == nil {
 		return corefoundation.CFRange{}, symbolCallError("CTLineGetStringRange", "10.5", _cTLineGetStringRangeErr)
 	}
@@ -3135,9 +4050,12 @@ func tryCTLineGetStringRange(line CTLineRef) (corefoundation.CFRange, error) {
 
 // CTLineGetStringRange gets the range of characters that originally spawned the glyphs in the line.
 //
+// It panics if CTLineGetStringRange is unavailable at run time;
+// use [TryCTLineGetStringRange] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/CoreText/CTLineGetStringRange(_:)
 func CTLineGetStringRange(line CTLineRef) corefoundation.CFRange {
-	result, callErr := tryCTLineGetStringRange(line)
+	result, callErr := TryCTLineGetStringRange(line)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -3147,7 +4065,9 @@ func CTLineGetStringRange(line CTLineRef) corefoundation.CFRange {
 var _cTLineGetTrailingWhitespaceWidth func(line CTLineRef) float64
 var _cTLineGetTrailingWhitespaceWidthErr error
 
-func tryCTLineGetTrailingWhitespaceWidth(line CTLineRef) (float64, error) {
+// TryCTLineGetTrailingWhitespaceWidth is like [CTLineGetTrailingWhitespaceWidth] but returns an error
+// instead of panicking if CTLineGetTrailingWhitespaceWidth is unavailable at run time.
+func TryCTLineGetTrailingWhitespaceWidth(line CTLineRef) (float64, error) {
 	if _cTLineGetTrailingWhitespaceWidth == nil {
 		return 0.0, symbolCallError("CTLineGetTrailingWhitespaceWidth", "10.5", _cTLineGetTrailingWhitespaceWidthErr)
 	}
@@ -3156,9 +4076,12 @@ func tryCTLineGetTrailingWhitespaceWidth(line CTLineRef) (float64, error) {
 
 // CTLineGetTrailingWhitespaceWidth returns the trailing whitespace width for a line.
 //
+// It panics if CTLineGetTrailingWhitespaceWidth is unavailable at run time;
+// use [TryCTLineGetTrailingWhitespaceWidth] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/CoreText/CTLineGetTrailingWhitespaceWidth(_:)
 func CTLineGetTrailingWhitespaceWidth(line CTLineRef) float64 {
-	result, callErr := tryCTLineGetTrailingWhitespaceWidth(line)
+	result, callErr := TryCTLineGetTrailingWhitespaceWidth(line)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -3168,7 +4091,9 @@ func CTLineGetTrailingWhitespaceWidth(line CTLineRef) float64 {
 var _cTLineGetTypeID func() uint
 var _cTLineGetTypeIDErr error
 
-func tryCTLineGetTypeID() (uint, error) {
+// TryCTLineGetTypeID is like [CTLineGetTypeID] but returns an error
+// instead of panicking if CTLineGetTypeID is unavailable at run time.
+func TryCTLineGetTypeID() (uint, error) {
 	if _cTLineGetTypeID == nil {
 		return 0, symbolCallError("CTLineGetTypeID", "10.5", _cTLineGetTypeIDErr)
 	}
@@ -3177,9 +4102,12 @@ func tryCTLineGetTypeID() (uint, error) {
 
 // CTLineGetTypeID returns the Core Foundation type identifier of the line object.
 //
+// It panics if CTLineGetTypeID is unavailable at run time;
+// use [TryCTLineGetTypeID] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/CoreText/CTLineGetTypeID()
 func CTLineGetTypeID() uint {
-	result, callErr := tryCTLineGetTypeID()
+	result, callErr := TryCTLineGetTypeID()
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -3189,7 +4117,9 @@ func CTLineGetTypeID() uint {
 var _cTLineGetTypographicBounds func(line CTLineRef, ascent *float64, descent *float64, leading *float64) float64
 var _cTLineGetTypographicBoundsErr error
 
-func tryCTLineGetTypographicBounds(line CTLineRef, ascent *float64, descent *float64, leading *float64) (float64, error) {
+// TryCTLineGetTypographicBounds is like [CTLineGetTypographicBounds] but returns an error
+// instead of panicking if CTLineGetTypographicBounds is unavailable at run time.
+func TryCTLineGetTypographicBounds(line CTLineRef, ascent *float64, descent *float64, leading *float64) (float64, error) {
 	if _cTLineGetTypographicBounds == nil {
 		return 0.0, symbolCallError("CTLineGetTypographicBounds", "10.5", _cTLineGetTypographicBoundsErr)
 	}
@@ -3198,9 +4128,12 @@ func tryCTLineGetTypographicBounds(line CTLineRef, ascent *float64, descent *flo
 
 // CTLineGetTypographicBounds calculates the typographic bounds of a line.
 //
+// It panics if CTLineGetTypographicBounds is unavailable at run time;
+// use [TryCTLineGetTypographicBounds] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/CoreText/CTLineGetTypographicBounds(_:_:_:_:)
 func CTLineGetTypographicBounds(line CTLineRef, ascent *float64, descent *float64, leading *float64) float64 {
-	result, callErr := tryCTLineGetTypographicBounds(line, ascent, descent, leading)
+	result, callErr := TryCTLineGetTypographicBounds(line, ascent, descent, leading)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -3210,7 +4143,9 @@ func CTLineGetTypographicBounds(line CTLineRef, ascent *float64, descent *float6
 var _cTParagraphStyleCreate func(settings *CTParagraphStyleSetting, settingCount uintptr) CTParagraphStyleRef
 var _cTParagraphStyleCreateErr error
 
-func tryCTParagraphStyleCreate(settings *CTParagraphStyleSetting, settingCount uintptr) (CTParagraphStyleRef, error) {
+// TryCTParagraphStyleCreate is like [CTParagraphStyleCreate] but returns an error
+// instead of panicking if CTParagraphStyleCreate is unavailable at run time.
+func TryCTParagraphStyleCreate(settings *CTParagraphStyleSetting, settingCount uintptr) (CTParagraphStyleRef, error) {
 	if _cTParagraphStyleCreate == nil {
 		return *new(CTParagraphStyleRef), symbolCallError("CTParagraphStyleCreate", "10.5", _cTParagraphStyleCreateErr)
 	}
@@ -3219,9 +4154,12 @@ func tryCTParagraphStyleCreate(settings *CTParagraphStyleSetting, settingCount u
 
 // CTParagraphStyleCreate creates an immutable paragraph style.
 //
+// It panics if CTParagraphStyleCreate is unavailable at run time;
+// use [TryCTParagraphStyleCreate] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/CoreText/CTParagraphStyleCreate(_:_:)
 func CTParagraphStyleCreate(settings *CTParagraphStyleSetting, settingCount uintptr) CTParagraphStyleRef {
-	result, callErr := tryCTParagraphStyleCreate(settings, settingCount)
+	result, callErr := TryCTParagraphStyleCreate(settings, settingCount)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -3231,7 +4169,9 @@ func CTParagraphStyleCreate(settings *CTParagraphStyleSetting, settingCount uint
 var _cTParagraphStyleCreateCopy func(paragraphStyle CTParagraphStyleRef) CTParagraphStyleRef
 var _cTParagraphStyleCreateCopyErr error
 
-func tryCTParagraphStyleCreateCopy(paragraphStyle CTParagraphStyleRef) (CTParagraphStyleRef, error) {
+// TryCTParagraphStyleCreateCopy is like [CTParagraphStyleCreateCopy] but returns an error
+// instead of panicking if CTParagraphStyleCreateCopy is unavailable at run time.
+func TryCTParagraphStyleCreateCopy(paragraphStyle CTParagraphStyleRef) (CTParagraphStyleRef, error) {
 	if _cTParagraphStyleCreateCopy == nil {
 		return *new(CTParagraphStyleRef), symbolCallError("CTParagraphStyleCreateCopy", "10.5", _cTParagraphStyleCreateCopyErr)
 	}
@@ -3240,9 +4180,12 @@ func tryCTParagraphStyleCreateCopy(paragraphStyle CTParagraphStyleRef) (CTParagr
 
 // CTParagraphStyleCreateCopy creates an immutable copy of a paragraph style.
 //
+// It panics if CTParagraphStyleCreateCopy is unavailable at run time;
+// use [TryCTParagraphStyleCreateCopy] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/CoreText/CTParagraphStyleCreateCopy(_:)
 func CTParagraphStyleCreateCopy(paragraphStyle CTParagraphStyleRef) CTParagraphStyleRef {
-	result, callErr := tryCTParagraphStyleCreateCopy(paragraphStyle)
+	result, callErr := TryCTParagraphStyleCreateCopy(paragraphStyle)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -3252,7 +4195,9 @@ func CTParagraphStyleCreateCopy(paragraphStyle CTParagraphStyleRef) CTParagraphS
 var _cTParagraphStyleGetTypeID func() uint
 var _cTParagraphStyleGetTypeIDErr error
 
-func tryCTParagraphStyleGetTypeID() (uint, error) {
+// TryCTParagraphStyleGetTypeID is like [CTParagraphStyleGetTypeID] but returns an error
+// instead of panicking if CTParagraphStyleGetTypeID is unavailable at run time.
+func TryCTParagraphStyleGetTypeID() (uint, error) {
 	if _cTParagraphStyleGetTypeID == nil {
 		return 0, symbolCallError("CTParagraphStyleGetTypeID", "10.5", _cTParagraphStyleGetTypeIDErr)
 	}
@@ -3261,9 +4206,12 @@ func tryCTParagraphStyleGetTypeID() (uint, error) {
 
 // CTParagraphStyleGetTypeID returns the Core Foundation type identifier of the paragraph style object.
 //
+// It panics if CTParagraphStyleGetTypeID is unavailable at run time;
+// use [TryCTParagraphStyleGetTypeID] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/CoreText/CTParagraphStyleGetTypeID()
 func CTParagraphStyleGetTypeID() uint {
-	result, callErr := tryCTParagraphStyleGetTypeID()
+	result, callErr := TryCTParagraphStyleGetTypeID()
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -3273,7 +4221,9 @@ func CTParagraphStyleGetTypeID() uint {
 var _cTParagraphStyleGetValueForSpecifier func(paragraphStyle CTParagraphStyleRef, spec CTParagraphStyleSpecifier, valueBufferSize uintptr, valueBuffer unsafe.Pointer) bool
 var _cTParagraphStyleGetValueForSpecifierErr error
 
-func tryCTParagraphStyleGetValueForSpecifier(paragraphStyle CTParagraphStyleRef, spec CTParagraphStyleSpecifier, valueBufferSize uintptr, valueBuffer unsafe.Pointer) (bool, error) {
+// TryCTParagraphStyleGetValueForSpecifier is like [CTParagraphStyleGetValueForSpecifier] but returns an error
+// instead of panicking if CTParagraphStyleGetValueForSpecifier is unavailable at run time.
+func TryCTParagraphStyleGetValueForSpecifier(paragraphStyle CTParagraphStyleRef, spec CTParagraphStyleSpecifier, valueBufferSize uintptr, valueBuffer unsafe.Pointer) (bool, error) {
 	if _cTParagraphStyleGetValueForSpecifier == nil {
 		return false, symbolCallError("CTParagraphStyleGetValueForSpecifier", "10.5", _cTParagraphStyleGetValueForSpecifierErr)
 	}
@@ -3282,9 +4232,12 @@ func tryCTParagraphStyleGetValueForSpecifier(paragraphStyle CTParagraphStyleRef,
 
 // CTParagraphStyleGetValueForSpecifier obtains the current value for a single setting specifier.
 //
+// It panics if CTParagraphStyleGetValueForSpecifier is unavailable at run time;
+// use [TryCTParagraphStyleGetValueForSpecifier] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/CoreText/CTParagraphStyleGetValueForSpecifier(_:_:_:_:)
 func CTParagraphStyleGetValueForSpecifier(paragraphStyle CTParagraphStyleRef, spec CTParagraphStyleSpecifier, valueBufferSize uintptr, valueBuffer unsafe.Pointer) bool {
-	result, callErr := tryCTParagraphStyleGetValueForSpecifier(paragraphStyle, spec, valueBufferSize, valueBuffer)
+	result, callErr := TryCTParagraphStyleGetValueForSpecifier(paragraphStyle, spec, valueBufferSize, valueBuffer)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -3294,7 +4247,9 @@ func CTParagraphStyleGetValueForSpecifier(paragraphStyle CTParagraphStyleRef, sp
 var _cTRubyAnnotationCreate func(alignment CTRubyAlignment, overhang CTRubyOverhang, sizeFactor float64, text corefoundation.CFStringRef) CTRubyAnnotationRef
 var _cTRubyAnnotationCreateErr error
 
-func tryCTRubyAnnotationCreate(alignment CTRubyAlignment, overhang CTRubyOverhang, sizeFactor float64, text corefoundation.CFStringRef) (CTRubyAnnotationRef, error) {
+// TryCTRubyAnnotationCreate is like [CTRubyAnnotationCreate] but returns an error
+// instead of panicking if CTRubyAnnotationCreate is unavailable at run time.
+func TryCTRubyAnnotationCreate(alignment CTRubyAlignment, overhang CTRubyOverhang, sizeFactor float64, text corefoundation.CFStringRef) (CTRubyAnnotationRef, error) {
 	if _cTRubyAnnotationCreate == nil {
 		return *new(CTRubyAnnotationRef), symbolCallError("CTRubyAnnotationCreate", "10.10", _cTRubyAnnotationCreateErr)
 	}
@@ -3303,9 +4258,12 @@ func tryCTRubyAnnotationCreate(alignment CTRubyAlignment, overhang CTRubyOverhan
 
 // CTRubyAnnotationCreate creates an immutable ruby annotation object.
 //
+// It panics if CTRubyAnnotationCreate is unavailable at run time;
+// use [TryCTRubyAnnotationCreate] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/CoreText/CTRubyAnnotationCreate(_:_:_:_:)
 func CTRubyAnnotationCreate(alignment CTRubyAlignment, overhang CTRubyOverhang, sizeFactor float64, text corefoundation.CFStringRef) CTRubyAnnotationRef {
-	result, callErr := tryCTRubyAnnotationCreate(alignment, overhang, sizeFactor, text)
+	result, callErr := TryCTRubyAnnotationCreate(alignment, overhang, sizeFactor, text)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -3315,7 +4273,9 @@ func CTRubyAnnotationCreate(alignment CTRubyAlignment, overhang CTRubyOverhang, 
 var _cTRubyAnnotationCreateCopy func(rubyAnnotation CTRubyAnnotationRef) CTRubyAnnotationRef
 var _cTRubyAnnotationCreateCopyErr error
 
-func tryCTRubyAnnotationCreateCopy(rubyAnnotation CTRubyAnnotationRef) (CTRubyAnnotationRef, error) {
+// TryCTRubyAnnotationCreateCopy is like [CTRubyAnnotationCreateCopy] but returns an error
+// instead of panicking if CTRubyAnnotationCreateCopy is unavailable at run time.
+func TryCTRubyAnnotationCreateCopy(rubyAnnotation CTRubyAnnotationRef) (CTRubyAnnotationRef, error) {
 	if _cTRubyAnnotationCreateCopy == nil {
 		return *new(CTRubyAnnotationRef), symbolCallError("CTRubyAnnotationCreateCopy", "10.10", _cTRubyAnnotationCreateCopyErr)
 	}
@@ -3324,9 +4284,12 @@ func tryCTRubyAnnotationCreateCopy(rubyAnnotation CTRubyAnnotationRef) (CTRubyAn
 
 // CTRubyAnnotationCreateCopy creates an immutable copy of a ruby annotation object.
 //
+// It panics if CTRubyAnnotationCreateCopy is unavailable at run time;
+// use [TryCTRubyAnnotationCreateCopy] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/CoreText/CTRubyAnnotationCreateCopy(_:)
 func CTRubyAnnotationCreateCopy(rubyAnnotation CTRubyAnnotationRef) CTRubyAnnotationRef {
-	result, callErr := tryCTRubyAnnotationCreateCopy(rubyAnnotation)
+	result, callErr := TryCTRubyAnnotationCreateCopy(rubyAnnotation)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -3336,7 +4299,9 @@ func CTRubyAnnotationCreateCopy(rubyAnnotation CTRubyAnnotationRef) CTRubyAnnota
 var _cTRubyAnnotationCreateWithAttributes func(alignment CTRubyAlignment, overhang CTRubyOverhang, position CTRubyPosition, string_ corefoundation.CFStringRef, attributes corefoundation.CFDictionaryRef) CTRubyAnnotationRef
 var _cTRubyAnnotationCreateWithAttributesErr error
 
-func tryCTRubyAnnotationCreateWithAttributes(alignment CTRubyAlignment, overhang CTRubyOverhang, position CTRubyPosition, string_ corefoundation.CFStringRef, attributes corefoundation.CFDictionaryRef) (CTRubyAnnotationRef, error) {
+// TryCTRubyAnnotationCreateWithAttributes is like [CTRubyAnnotationCreateWithAttributes] but returns an error
+// instead of panicking if CTRubyAnnotationCreateWithAttributes is unavailable at run time.
+func TryCTRubyAnnotationCreateWithAttributes(alignment CTRubyAlignment, overhang CTRubyOverhang, position CTRubyPosition, string_ corefoundation.CFStringRef, attributes corefoundation.CFDictionaryRef) (CTRubyAnnotationRef, error) {
 	if _cTRubyAnnotationCreateWithAttributes == nil {
 		return *new(CTRubyAnnotationRef), symbolCallError("CTRubyAnnotationCreateWithAttributes", "10.12", _cTRubyAnnotationCreateWithAttributesErr)
 	}
@@ -3345,9 +4310,12 @@ func tryCTRubyAnnotationCreateWithAttributes(alignment CTRubyAlignment, overhang
 
 // CTRubyAnnotationCreateWithAttributes creates an immutable ruby annotation object with the specified attributes.
 //
+// It panics if CTRubyAnnotationCreateWithAttributes is unavailable at run time;
+// use [TryCTRubyAnnotationCreateWithAttributes] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/CoreText/CTRubyAnnotationCreateWithAttributes(_:_:_:_:_:)
 func CTRubyAnnotationCreateWithAttributes(alignment CTRubyAlignment, overhang CTRubyOverhang, position CTRubyPosition, string_ corefoundation.CFStringRef, attributes corefoundation.CFDictionaryRef) CTRubyAnnotationRef {
-	result, callErr := tryCTRubyAnnotationCreateWithAttributes(alignment, overhang, position, string_, attributes)
+	result, callErr := TryCTRubyAnnotationCreateWithAttributes(alignment, overhang, position, string_, attributes)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -3357,7 +4325,9 @@ func CTRubyAnnotationCreateWithAttributes(alignment CTRubyAlignment, overhang CT
 var _cTRubyAnnotationGetAlignment func(rubyAnnotation CTRubyAnnotationRef) CTRubyAlignment
 var _cTRubyAnnotationGetAlignmentErr error
 
-func tryCTRubyAnnotationGetAlignment(rubyAnnotation CTRubyAnnotationRef) (CTRubyAlignment, error) {
+// TryCTRubyAnnotationGetAlignment is like [CTRubyAnnotationGetAlignment] but returns an error
+// instead of panicking if CTRubyAnnotationGetAlignment is unavailable at run time.
+func TryCTRubyAnnotationGetAlignment(rubyAnnotation CTRubyAnnotationRef) (CTRubyAlignment, error) {
 	if _cTRubyAnnotationGetAlignment == nil {
 		return *new(CTRubyAlignment), symbolCallError("CTRubyAnnotationGetAlignment", "10.10", _cTRubyAnnotationGetAlignmentErr)
 	}
@@ -3366,9 +4336,12 @@ func tryCTRubyAnnotationGetAlignment(rubyAnnotation CTRubyAnnotationRef) (CTRuby
 
 // CTRubyAnnotationGetAlignment retrieves the alignment value of a ruby annotation object.
 //
+// It panics if CTRubyAnnotationGetAlignment is unavailable at run time;
+// use [TryCTRubyAnnotationGetAlignment] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/CoreText/CTRubyAnnotationGetAlignment(_:)
 func CTRubyAnnotationGetAlignment(rubyAnnotation CTRubyAnnotationRef) CTRubyAlignment {
-	result, callErr := tryCTRubyAnnotationGetAlignment(rubyAnnotation)
+	result, callErr := TryCTRubyAnnotationGetAlignment(rubyAnnotation)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -3378,7 +4351,9 @@ func CTRubyAnnotationGetAlignment(rubyAnnotation CTRubyAnnotationRef) CTRubyAlig
 var _cTRubyAnnotationGetOverhang func(rubyAnnotation CTRubyAnnotationRef) CTRubyOverhang
 var _cTRubyAnnotationGetOverhangErr error
 
-func tryCTRubyAnnotationGetOverhang(rubyAnnotation CTRubyAnnotationRef) (CTRubyOverhang, error) {
+// TryCTRubyAnnotationGetOverhang is like [CTRubyAnnotationGetOverhang] but returns an error
+// instead of panicking if CTRubyAnnotationGetOverhang is unavailable at run time.
+func TryCTRubyAnnotationGetOverhang(rubyAnnotation CTRubyAnnotationRef) (CTRubyOverhang, error) {
 	if _cTRubyAnnotationGetOverhang == nil {
 		return *new(CTRubyOverhang), symbolCallError("CTRubyAnnotationGetOverhang", "10.10", _cTRubyAnnotationGetOverhangErr)
 	}
@@ -3387,9 +4362,12 @@ func tryCTRubyAnnotationGetOverhang(rubyAnnotation CTRubyAnnotationRef) (CTRubyO
 
 // CTRubyAnnotationGetOverhang retrieves the overhang value of a ruby annotation object.
 //
+// It panics if CTRubyAnnotationGetOverhang is unavailable at run time;
+// use [TryCTRubyAnnotationGetOverhang] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/CoreText/CTRubyAnnotationGetOverhang(_:)
 func CTRubyAnnotationGetOverhang(rubyAnnotation CTRubyAnnotationRef) CTRubyOverhang {
-	result, callErr := tryCTRubyAnnotationGetOverhang(rubyAnnotation)
+	result, callErr := TryCTRubyAnnotationGetOverhang(rubyAnnotation)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -3399,7 +4377,9 @@ func CTRubyAnnotationGetOverhang(rubyAnnotation CTRubyAnnotationRef) CTRubyOverh
 var _cTRubyAnnotationGetSizeFactor func(rubyAnnotation CTRubyAnnotationRef) float64
 var _cTRubyAnnotationGetSizeFactorErr error
 
-func tryCTRubyAnnotationGetSizeFactor(rubyAnnotation CTRubyAnnotationRef) (float64, error) {
+// TryCTRubyAnnotationGetSizeFactor is like [CTRubyAnnotationGetSizeFactor] but returns an error
+// instead of panicking if CTRubyAnnotationGetSizeFactor is unavailable at run time.
+func TryCTRubyAnnotationGetSizeFactor(rubyAnnotation CTRubyAnnotationRef) (float64, error) {
 	if _cTRubyAnnotationGetSizeFactor == nil {
 		return 0.0, symbolCallError("CTRubyAnnotationGetSizeFactor", "10.10", _cTRubyAnnotationGetSizeFactorErr)
 	}
@@ -3408,9 +4388,12 @@ func tryCTRubyAnnotationGetSizeFactor(rubyAnnotation CTRubyAnnotationRef) (float
 
 // CTRubyAnnotationGetSizeFactor retrieves the size factor of a ruby annotation object.
 //
+// It panics if CTRubyAnnotationGetSizeFactor is unavailable at run time;
+// use [TryCTRubyAnnotationGetSizeFactor] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/CoreText/CTRubyAnnotationGetSizeFactor(_:)
 func CTRubyAnnotationGetSizeFactor(rubyAnnotation CTRubyAnnotationRef) float64 {
-	result, callErr := tryCTRubyAnnotationGetSizeFactor(rubyAnnotation)
+	result, callErr := TryCTRubyAnnotationGetSizeFactor(rubyAnnotation)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -3420,7 +4403,9 @@ func CTRubyAnnotationGetSizeFactor(rubyAnnotation CTRubyAnnotationRef) float64 {
 var _cTRubyAnnotationGetTextForPosition func(rubyAnnotation CTRubyAnnotationRef, position CTRubyPosition) corefoundation.CFStringRef
 var _cTRubyAnnotationGetTextForPositionErr error
 
-func tryCTRubyAnnotationGetTextForPosition(rubyAnnotation CTRubyAnnotationRef, position CTRubyPosition) (corefoundation.CFStringRef, error) {
+// TryCTRubyAnnotationGetTextForPosition is like [CTRubyAnnotationGetTextForPosition] but returns an error
+// instead of panicking if CTRubyAnnotationGetTextForPosition is unavailable at run time.
+func TryCTRubyAnnotationGetTextForPosition(rubyAnnotation CTRubyAnnotationRef, position CTRubyPosition) (corefoundation.CFStringRef, error) {
 	if _cTRubyAnnotationGetTextForPosition == nil {
 		return *new(corefoundation.CFStringRef), symbolCallError("CTRubyAnnotationGetTextForPosition", "10.10", _cTRubyAnnotationGetTextForPositionErr)
 	}
@@ -3429,9 +4414,12 @@ func tryCTRubyAnnotationGetTextForPosition(rubyAnnotation CTRubyAnnotationRef, p
 
 // CTRubyAnnotationGetTextForPosition retrieves the ruby text for a particular position in a ruby annotation.
 //
+// It panics if CTRubyAnnotationGetTextForPosition is unavailable at run time;
+// use [TryCTRubyAnnotationGetTextForPosition] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/CoreText/CTRubyAnnotationGetTextForPosition(_:_:)
 func CTRubyAnnotationGetTextForPosition(rubyAnnotation CTRubyAnnotationRef, position CTRubyPosition) corefoundation.CFStringRef {
-	result, callErr := tryCTRubyAnnotationGetTextForPosition(rubyAnnotation, position)
+	result, callErr := TryCTRubyAnnotationGetTextForPosition(rubyAnnotation, position)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -3441,7 +4429,9 @@ func CTRubyAnnotationGetTextForPosition(rubyAnnotation CTRubyAnnotationRef, posi
 var _cTRubyAnnotationGetTypeID func() uint
 var _cTRubyAnnotationGetTypeIDErr error
 
-func tryCTRubyAnnotationGetTypeID() (uint, error) {
+// TryCTRubyAnnotationGetTypeID is like [CTRubyAnnotationGetTypeID] but returns an error
+// instead of panicking if CTRubyAnnotationGetTypeID is unavailable at run time.
+func TryCTRubyAnnotationGetTypeID() (uint, error) {
 	if _cTRubyAnnotationGetTypeID == nil {
 		return 0, symbolCallError("CTRubyAnnotationGetTypeID", "10.10", _cTRubyAnnotationGetTypeIDErr)
 	}
@@ -3450,9 +4440,12 @@ func tryCTRubyAnnotationGetTypeID() (uint, error) {
 
 // CTRubyAnnotationGetTypeID retrieves the type of the ruby annotation object.
 //
+// It panics if CTRubyAnnotationGetTypeID is unavailable at run time;
+// use [TryCTRubyAnnotationGetTypeID] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/CoreText/CTRubyAnnotationGetTypeID()
 func CTRubyAnnotationGetTypeID() uint {
-	result, callErr := tryCTRubyAnnotationGetTypeID()
+	result, callErr := TryCTRubyAnnotationGetTypeID()
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -3462,7 +4455,9 @@ func CTRubyAnnotationGetTypeID() uint {
 var _cTRunDelegateCreate func(callbacks *CTRunDelegateCallbacks, refCon uintptr) CTRunDelegateRef
 var _cTRunDelegateCreateErr error
 
-func tryCTRunDelegateCreate(callbacks *CTRunDelegateCallbacks, refCon uintptr) (CTRunDelegateRef, error) {
+// TryCTRunDelegateCreate is like [CTRunDelegateCreate] but returns an error
+// instead of panicking if CTRunDelegateCreate is unavailable at run time.
+func TryCTRunDelegateCreate(callbacks *CTRunDelegateCallbacks, refCon uintptr) (CTRunDelegateRef, error) {
 	if _cTRunDelegateCreate == nil {
 		return *new(CTRunDelegateRef), symbolCallError("CTRunDelegateCreate", "10.5", _cTRunDelegateCreateErr)
 	}
@@ -3471,9 +4466,12 @@ func tryCTRunDelegateCreate(callbacks *CTRunDelegateCallbacks, refCon uintptr) (
 
 // CTRunDelegateCreate creates an immutable instance of a run delegate.
 //
+// It panics if CTRunDelegateCreate is unavailable at run time;
+// use [TryCTRunDelegateCreate] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/CoreText/CTRunDelegateCreate(_:_:)
 func CTRunDelegateCreate(callbacks *CTRunDelegateCallbacks, refCon uintptr) CTRunDelegateRef {
-	result, callErr := tryCTRunDelegateCreate(callbacks, refCon)
+	result, callErr := TryCTRunDelegateCreate(callbacks, refCon)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -3483,7 +4481,9 @@ func CTRunDelegateCreate(callbacks *CTRunDelegateCallbacks, refCon uintptr) CTRu
 var _cTRunDelegateGetRefCon func(runDelegate CTRunDelegateRef) unsafe.Pointer
 var _cTRunDelegateGetRefConErr error
 
-func tryCTRunDelegateGetRefCon(runDelegate CTRunDelegateRef) (unsafe.Pointer, error) {
+// TryCTRunDelegateGetRefCon is like [CTRunDelegateGetRefCon] but returns an error
+// instead of panicking if CTRunDelegateGetRefCon is unavailable at run time.
+func TryCTRunDelegateGetRefCon(runDelegate CTRunDelegateRef) (unsafe.Pointer, error) {
 	if _cTRunDelegateGetRefCon == nil {
 		return nil, symbolCallError("CTRunDelegateGetRefCon", "10.5", _cTRunDelegateGetRefConErr)
 	}
@@ -3492,9 +4492,12 @@ func tryCTRunDelegateGetRefCon(runDelegate CTRunDelegateRef) (unsafe.Pointer, er
 
 // CTRunDelegateGetRefCon returns a run delegate’s “refCon” value.
 //
+// It panics if CTRunDelegateGetRefCon is unavailable at run time;
+// use [TryCTRunDelegateGetRefCon] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/CoreText/CTRunDelegateGetRefCon(_:)
 func CTRunDelegateGetRefCon(runDelegate CTRunDelegateRef) unsafe.Pointer {
-	result, callErr := tryCTRunDelegateGetRefCon(runDelegate)
+	result, callErr := TryCTRunDelegateGetRefCon(runDelegate)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -3504,7 +4507,9 @@ func CTRunDelegateGetRefCon(runDelegate CTRunDelegateRef) unsafe.Pointer {
 var _cTRunDelegateGetTypeID func() uint
 var _cTRunDelegateGetTypeIDErr error
 
-func tryCTRunDelegateGetTypeID() (uint, error) {
+// TryCTRunDelegateGetTypeID is like [CTRunDelegateGetTypeID] but returns an error
+// instead of panicking if CTRunDelegateGetTypeID is unavailable at run time.
+func TryCTRunDelegateGetTypeID() (uint, error) {
 	if _cTRunDelegateGetTypeID == nil {
 		return 0, symbolCallError("CTRunDelegateGetTypeID", "10.5", _cTRunDelegateGetTypeIDErr)
 	}
@@ -3513,9 +4518,12 @@ func tryCTRunDelegateGetTypeID() (uint, error) {
 
 // CTRunDelegateGetTypeID returns the type of CTRunDelegate objects.
 //
+// It panics if CTRunDelegateGetTypeID is unavailable at run time;
+// use [TryCTRunDelegateGetTypeID] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/CoreText/CTRunDelegateGetTypeID()
 func CTRunDelegateGetTypeID() uint {
-	result, callErr := tryCTRunDelegateGetTypeID()
+	result, callErr := TryCTRunDelegateGetTypeID()
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -3525,7 +4533,9 @@ func CTRunDelegateGetTypeID() uint {
 var _cTRunDraw func(run CTRunRef, context coregraphics.CGContextRef, range_ corefoundation.CFRange)
 var _cTRunDrawErr error
 
-func tryCTRunDraw(run CTRunRef, context coregraphics.CGContextRef, range_ corefoundation.CFRange) error {
+// TryCTRunDraw is like [CTRunDraw] but returns an error
+// instead of panicking if CTRunDraw is unavailable at run time.
+func TryCTRunDraw(run CTRunRef, context coregraphics.CGContextRef, range_ corefoundation.CFRange) error {
 	if _cTRunDraw == nil {
 		return symbolCallError("CTRunDraw", "10.5", _cTRunDrawErr)
 	}
@@ -3535,9 +4545,12 @@ func tryCTRunDraw(run CTRunRef, context coregraphics.CGContextRef, range_ corefo
 
 // CTRunDraw draws a complete run or part of one.
 //
+// It panics if CTRunDraw is unavailable at run time;
+// use [TryCTRunDraw] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/CoreText/CTRunDraw(_:_:_:)
 func CTRunDraw(run CTRunRef, context coregraphics.CGContextRef, range_ corefoundation.CFRange) {
-	if callErr := tryCTRunDraw(run, context, range_); callErr != nil {
+	if callErr := TryCTRunDraw(run, context, range_); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -3545,7 +4558,9 @@ func CTRunDraw(run CTRunRef, context coregraphics.CGContextRef, range_ corefound
 var _cTRunGetAdvances func(run CTRunRef, range_ corefoundation.CFRange, buffer *corefoundation.CGSize)
 var _cTRunGetAdvancesErr error
 
-func tryCTRunGetAdvances(run CTRunRef, range_ corefoundation.CFRange, buffer *corefoundation.CGSize) error {
+// TryCTRunGetAdvances is like [CTRunGetAdvances] but returns an error
+// instead of panicking if CTRunGetAdvances is unavailable at run time.
+func TryCTRunGetAdvances(run CTRunRef, range_ corefoundation.CFRange, buffer *corefoundation.CGSize) error {
 	if _cTRunGetAdvances == nil {
 		return symbolCallError("CTRunGetAdvances", "10.5", _cTRunGetAdvancesErr)
 	}
@@ -3555,9 +4570,12 @@ func tryCTRunGetAdvances(run CTRunRef, range_ corefoundation.CFRange, buffer *co
 
 // CTRunGetAdvances copies a range of glyph advances into a user-provided buffer.
 //
+// It panics if CTRunGetAdvances is unavailable at run time;
+// use [TryCTRunGetAdvances] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/CoreText/CTRunGetAdvances(_:_:_:)
 func CTRunGetAdvances(run CTRunRef, range_ corefoundation.CFRange, buffer *corefoundation.CGSize) {
-	if callErr := tryCTRunGetAdvances(run, range_, buffer); callErr != nil {
+	if callErr := TryCTRunGetAdvances(run, range_, buffer); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -3565,7 +4583,9 @@ func CTRunGetAdvances(run CTRunRef, range_ corefoundation.CFRange, buffer *coref
 var _cTRunGetAdvancesPtr func(run CTRunRef) *corefoundation.CGSize
 var _cTRunGetAdvancesPtrErr error
 
-func tryCTRunGetAdvancesPtr(run CTRunRef) (*corefoundation.CGSize, error) {
+// TryCTRunGetAdvancesPtr is like [CTRunGetAdvancesPtr] but returns an error
+// instead of panicking if CTRunGetAdvancesPtr is unavailable at run time.
+func TryCTRunGetAdvancesPtr(run CTRunRef) (*corefoundation.CGSize, error) {
 	if _cTRunGetAdvancesPtr == nil {
 		return nil, symbolCallError("CTRunGetAdvancesPtr", "10.5", _cTRunGetAdvancesPtrErr)
 	}
@@ -3574,9 +4594,12 @@ func tryCTRunGetAdvancesPtr(run CTRunRef) (*corefoundation.CGSize, error) {
 
 // CTRunGetAdvancesPtr returns a direct pointer for the glyph advance array stored in the run.
 //
+// It panics if CTRunGetAdvancesPtr is unavailable at run time;
+// use [TryCTRunGetAdvancesPtr] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/CoreText/CTRunGetAdvancesPtr(_:)
 func CTRunGetAdvancesPtr(run CTRunRef) *corefoundation.CGSize {
-	result, callErr := tryCTRunGetAdvancesPtr(run)
+	result, callErr := TryCTRunGetAdvancesPtr(run)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -3586,7 +4609,9 @@ func CTRunGetAdvancesPtr(run CTRunRef) *corefoundation.CGSize {
 var _cTRunGetAttributes func(run CTRunRef) corefoundation.CFDictionaryRef
 var _cTRunGetAttributesErr error
 
-func tryCTRunGetAttributes(run CTRunRef) (corefoundation.CFDictionaryRef, error) {
+// TryCTRunGetAttributes is like [CTRunGetAttributes] but returns an error
+// instead of panicking if CTRunGetAttributes is unavailable at run time.
+func TryCTRunGetAttributes(run CTRunRef) (corefoundation.CFDictionaryRef, error) {
 	if _cTRunGetAttributes == nil {
 		return *new(corefoundation.CFDictionaryRef), symbolCallError("CTRunGetAttributes", "10.5", _cTRunGetAttributesErr)
 	}
@@ -3595,9 +4620,12 @@ func tryCTRunGetAttributes(run CTRunRef) (corefoundation.CFDictionaryRef, error)
 
 // CTRunGetAttributes returns the attribute dictionary that was used to create the glyph run.
 //
+// It panics if CTRunGetAttributes is unavailable at run time;
+// use [TryCTRunGetAttributes] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/CoreText/CTRunGetAttributes(_:)
 func CTRunGetAttributes(run CTRunRef) corefoundation.CFDictionaryRef {
-	result, callErr := tryCTRunGetAttributes(run)
+	result, callErr := TryCTRunGetAttributes(run)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -3607,7 +4635,9 @@ func CTRunGetAttributes(run CTRunRef) corefoundation.CFDictionaryRef {
 var _cTRunGetBaseAdvancesAndOrigins func(runRef CTRunRef, range_ corefoundation.CFRange, advancesBuffer *corefoundation.CGSize, originsBuffer *corefoundation.CGPoint)
 var _cTRunGetBaseAdvancesAndOriginsErr error
 
-func tryCTRunGetBaseAdvancesAndOrigins(runRef CTRunRef, range_ corefoundation.CFRange, advancesBuffer *corefoundation.CGSize, originsBuffer *corefoundation.CGPoint) error {
+// TryCTRunGetBaseAdvancesAndOrigins is like [CTRunGetBaseAdvancesAndOrigins] but returns an error
+// instead of panicking if CTRunGetBaseAdvancesAndOrigins is unavailable at run time.
+func TryCTRunGetBaseAdvancesAndOrigins(runRef CTRunRef, range_ corefoundation.CFRange, advancesBuffer *corefoundation.CGSize, originsBuffer *corefoundation.CGPoint) error {
 	if _cTRunGetBaseAdvancesAndOrigins == nil {
 		return symbolCallError("CTRunGetBaseAdvancesAndOrigins", "10.11", _cTRunGetBaseAdvancesAndOriginsErr)
 	}
@@ -3617,9 +4647,12 @@ func tryCTRunGetBaseAdvancesAndOrigins(runRef CTRunRef, range_ corefoundation.CF
 
 // CTRunGetBaseAdvancesAndOrigins copies a range of base advances and origins into user-provided buffers.
 //
+// It panics if CTRunGetBaseAdvancesAndOrigins is unavailable at run time;
+// use [TryCTRunGetBaseAdvancesAndOrigins] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/CoreText/CTRunGetBaseAdvancesAndOrigins(_:_:_:_:)
 func CTRunGetBaseAdvancesAndOrigins(runRef CTRunRef, range_ corefoundation.CFRange, advancesBuffer *corefoundation.CGSize, originsBuffer *corefoundation.CGPoint) {
-	if callErr := tryCTRunGetBaseAdvancesAndOrigins(runRef, range_, advancesBuffer, originsBuffer); callErr != nil {
+	if callErr := TryCTRunGetBaseAdvancesAndOrigins(runRef, range_, advancesBuffer, originsBuffer); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -3627,7 +4660,9 @@ func CTRunGetBaseAdvancesAndOrigins(runRef CTRunRef, range_ corefoundation.CFRan
 var _cTRunGetGlyphCount func(run CTRunRef) int
 var _cTRunGetGlyphCountErr error
 
-func tryCTRunGetGlyphCount(run CTRunRef) (int, error) {
+// TryCTRunGetGlyphCount is like [CTRunGetGlyphCount] but returns an error
+// instead of panicking if CTRunGetGlyphCount is unavailable at run time.
+func TryCTRunGetGlyphCount(run CTRunRef) (int, error) {
 	if _cTRunGetGlyphCount == nil {
 		return 0, symbolCallError("CTRunGetGlyphCount", "10.5", _cTRunGetGlyphCountErr)
 	}
@@ -3636,9 +4671,12 @@ func tryCTRunGetGlyphCount(run CTRunRef) (int, error) {
 
 // CTRunGetGlyphCount gets the glyph count for the run.
 //
+// It panics if CTRunGetGlyphCount is unavailable at run time;
+// use [TryCTRunGetGlyphCount] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/CoreText/CTRunGetGlyphCount(_:)
 func CTRunGetGlyphCount(run CTRunRef) int {
-	result, callErr := tryCTRunGetGlyphCount(run)
+	result, callErr := TryCTRunGetGlyphCount(run)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -3648,7 +4686,9 @@ func CTRunGetGlyphCount(run CTRunRef) int {
 var _cTRunGetGlyphs func(run CTRunRef, range_ corefoundation.CFRange, buffer unsafe.Pointer)
 var _cTRunGetGlyphsErr error
 
-func tryCTRunGetGlyphs(run CTRunRef, range_ corefoundation.CFRange, buffer unsafe.Pointer) error {
+// TryCTRunGetGlyphs is like [CTRunGetGlyphs] but returns an error
+// instead of panicking if CTRunGetGlyphs is unavailable at run time.
+func TryCTRunGetGlyphs(run CTRunRef, range_ corefoundation.CFRange, buffer unsafe.Pointer) error {
 	if _cTRunGetGlyphs == nil {
 		return symbolCallError("CTRunGetGlyphs", "10.5", _cTRunGetGlyphsErr)
 	}
@@ -3658,9 +4698,12 @@ func tryCTRunGetGlyphs(run CTRunRef, range_ corefoundation.CFRange, buffer unsaf
 
 // CTRunGetGlyphs copies a range of glyphs into a user-provided buffer.
 //
+// It panics if CTRunGetGlyphs is unavailable at run time;
+// use [TryCTRunGetGlyphs] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/CoreText/CTRunGetGlyphs(_:_:_:)
 func CTRunGetGlyphs(run CTRunRef, range_ corefoundation.CFRange, buffer unsafe.Pointer) {
-	if callErr := tryCTRunGetGlyphs(run, range_, buffer); callErr != nil {
+	if callErr := TryCTRunGetGlyphs(run, range_, buffer); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -3668,7 +4711,9 @@ func CTRunGetGlyphs(run CTRunRef, range_ corefoundation.CFRange, buffer unsafe.P
 var _cTRunGetGlyphsPtr func(run CTRunRef) unsafe.Pointer
 var _cTRunGetGlyphsPtrErr error
 
-func tryCTRunGetGlyphsPtr(run CTRunRef) (unsafe.Pointer, error) {
+// TryCTRunGetGlyphsPtr is like [CTRunGetGlyphsPtr] but returns an error
+// instead of panicking if CTRunGetGlyphsPtr is unavailable at run time.
+func TryCTRunGetGlyphsPtr(run CTRunRef) (unsafe.Pointer, error) {
 	if _cTRunGetGlyphsPtr == nil {
 		return nil, symbolCallError("CTRunGetGlyphsPtr", "10.5", _cTRunGetGlyphsPtrErr)
 	}
@@ -3677,9 +4722,12 @@ func tryCTRunGetGlyphsPtr(run CTRunRef) (unsafe.Pointer, error) {
 
 // CTRunGetGlyphsPtr returns a direct pointer for the glyph array stored in the run.
 //
+// It panics if CTRunGetGlyphsPtr is unavailable at run time;
+// use [TryCTRunGetGlyphsPtr] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/CoreText/CTRunGetGlyphsPtr(_:)
 func CTRunGetGlyphsPtr(run CTRunRef) unsafe.Pointer {
-	result, callErr := tryCTRunGetGlyphsPtr(run)
+	result, callErr := TryCTRunGetGlyphsPtr(run)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -3689,7 +4737,9 @@ func CTRunGetGlyphsPtr(run CTRunRef) unsafe.Pointer {
 var _cTRunGetImageBounds func(run CTRunRef, context coregraphics.CGContextRef, range_ corefoundation.CFRange) corefoundation.CGRect
 var _cTRunGetImageBoundsErr error
 
-func tryCTRunGetImageBounds(run CTRunRef, context coregraphics.CGContextRef, range_ corefoundation.CFRange) (corefoundation.CGRect, error) {
+// TryCTRunGetImageBounds is like [CTRunGetImageBounds] but returns an error
+// instead of panicking if CTRunGetImageBounds is unavailable at run time.
+func TryCTRunGetImageBounds(run CTRunRef, context coregraphics.CGContextRef, range_ corefoundation.CFRange) (corefoundation.CGRect, error) {
 	if _cTRunGetImageBounds == nil {
 		return corefoundation.CGRect{}, symbolCallError("CTRunGetImageBounds", "10.5", _cTRunGetImageBoundsErr)
 	}
@@ -3698,9 +4748,12 @@ func tryCTRunGetImageBounds(run CTRunRef, context coregraphics.CGContextRef, ran
 
 // CTRunGetImageBounds calculates the image bounds for a glyph range.
 //
+// It panics if CTRunGetImageBounds is unavailable at run time;
+// use [TryCTRunGetImageBounds] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/CoreText/CTRunGetImageBounds(_:_:_:)
 func CTRunGetImageBounds(run CTRunRef, context coregraphics.CGContextRef, range_ corefoundation.CFRange) corefoundation.CGRect {
-	result, callErr := tryCTRunGetImageBounds(run, context, range_)
+	result, callErr := TryCTRunGetImageBounds(run, context, range_)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -3710,7 +4763,9 @@ func CTRunGetImageBounds(run CTRunRef, context coregraphics.CGContextRef, range_
 var _cTRunGetPositions func(run CTRunRef, range_ corefoundation.CFRange, buffer *corefoundation.CGPoint)
 var _cTRunGetPositionsErr error
 
-func tryCTRunGetPositions(run CTRunRef, range_ corefoundation.CFRange, buffer *corefoundation.CGPoint) error {
+// TryCTRunGetPositions is like [CTRunGetPositions] but returns an error
+// instead of panicking if CTRunGetPositions is unavailable at run time.
+func TryCTRunGetPositions(run CTRunRef, range_ corefoundation.CFRange, buffer *corefoundation.CGPoint) error {
 	if _cTRunGetPositions == nil {
 		return symbolCallError("CTRunGetPositions", "10.5", _cTRunGetPositionsErr)
 	}
@@ -3720,9 +4775,12 @@ func tryCTRunGetPositions(run CTRunRef, range_ corefoundation.CFRange, buffer *c
 
 // CTRunGetPositions copies a range of glyph positions into a user-provided buffer.
 //
+// It panics if CTRunGetPositions is unavailable at run time;
+// use [TryCTRunGetPositions] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/CoreText/CTRunGetPositions(_:_:_:)
 func CTRunGetPositions(run CTRunRef, range_ corefoundation.CFRange, buffer *corefoundation.CGPoint) {
-	if callErr := tryCTRunGetPositions(run, range_, buffer); callErr != nil {
+	if callErr := TryCTRunGetPositions(run, range_, buffer); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -3730,7 +4788,9 @@ func CTRunGetPositions(run CTRunRef, range_ corefoundation.CFRange, buffer *core
 var _cTRunGetPositionsPtr func(run CTRunRef) *corefoundation.CGPoint
 var _cTRunGetPositionsPtrErr error
 
-func tryCTRunGetPositionsPtr(run CTRunRef) (*corefoundation.CGPoint, error) {
+// TryCTRunGetPositionsPtr is like [CTRunGetPositionsPtr] but returns an error
+// instead of panicking if CTRunGetPositionsPtr is unavailable at run time.
+func TryCTRunGetPositionsPtr(run CTRunRef) (*corefoundation.CGPoint, error) {
 	if _cTRunGetPositionsPtr == nil {
 		return nil, symbolCallError("CTRunGetPositionsPtr", "10.5", _cTRunGetPositionsPtrErr)
 	}
@@ -3739,9 +4799,12 @@ func tryCTRunGetPositionsPtr(run CTRunRef) (*corefoundation.CGPoint, error) {
 
 // CTRunGetPositionsPtr returns a direct pointer for the glyph position array stored in the run.
 //
+// It panics if CTRunGetPositionsPtr is unavailable at run time;
+// use [TryCTRunGetPositionsPtr] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/CoreText/CTRunGetPositionsPtr(_:)
 func CTRunGetPositionsPtr(run CTRunRef) *corefoundation.CGPoint {
-	result, callErr := tryCTRunGetPositionsPtr(run)
+	result, callErr := TryCTRunGetPositionsPtr(run)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -3751,7 +4814,9 @@ func CTRunGetPositionsPtr(run CTRunRef) *corefoundation.CGPoint {
 var _cTRunGetStatus func(run CTRunRef) CTRunStatus
 var _cTRunGetStatusErr error
 
-func tryCTRunGetStatus(run CTRunRef) (CTRunStatus, error) {
+// TryCTRunGetStatus is like [CTRunGetStatus] but returns an error
+// instead of panicking if CTRunGetStatus is unavailable at run time.
+func TryCTRunGetStatus(run CTRunRef) (CTRunStatus, error) {
 	if _cTRunGetStatus == nil {
 		return *new(CTRunStatus), symbolCallError("CTRunGetStatus", "10.5", _cTRunGetStatusErr)
 	}
@@ -3760,9 +4825,12 @@ func tryCTRunGetStatus(run CTRunRef) (CTRunStatus, error) {
 
 // CTRunGetStatus returns the run’s status.
 //
+// It panics if CTRunGetStatus is unavailable at run time;
+// use [TryCTRunGetStatus] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/CoreText/CTRunGetStatus(_:)
 func CTRunGetStatus(run CTRunRef) CTRunStatus {
-	result, callErr := tryCTRunGetStatus(run)
+	result, callErr := TryCTRunGetStatus(run)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -3772,7 +4840,9 @@ func CTRunGetStatus(run CTRunRef) CTRunStatus {
 var _cTRunGetStringIndices func(run CTRunRef, range_ corefoundation.CFRange, buffer *int)
 var _cTRunGetStringIndicesErr error
 
-func tryCTRunGetStringIndices(run CTRunRef, range_ corefoundation.CFRange, buffer *int) error {
+// TryCTRunGetStringIndices is like [CTRunGetStringIndices] but returns an error
+// instead of panicking if CTRunGetStringIndices is unavailable at run time.
+func TryCTRunGetStringIndices(run CTRunRef, range_ corefoundation.CFRange, buffer *int) error {
 	if _cTRunGetStringIndices == nil {
 		return symbolCallError("CTRunGetStringIndices", "10.5", _cTRunGetStringIndicesErr)
 	}
@@ -3782,9 +4852,12 @@ func tryCTRunGetStringIndices(run CTRunRef, range_ corefoundation.CFRange, buffe
 
 // CTRunGetStringIndices copies a range of string indices into a user-provided buffer.
 //
+// It panics if CTRunGetStringIndices is unavailable at run time;
+// use [TryCTRunGetStringIndices] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/CoreText/CTRunGetStringIndices(_:_:_:)
 func CTRunGetStringIndices(run CTRunRef, range_ corefoundation.CFRange, buffer *int) {
-	if callErr := tryCTRunGetStringIndices(run, range_, buffer); callErr != nil {
+	if callErr := TryCTRunGetStringIndices(run, range_, buffer); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -3792,7 +4865,9 @@ func CTRunGetStringIndices(run CTRunRef, range_ corefoundation.CFRange, buffer *
 var _cTRunGetStringIndicesPtr func(run CTRunRef) *int
 var _cTRunGetStringIndicesPtrErr error
 
-func tryCTRunGetStringIndicesPtr(run CTRunRef) (*int, error) {
+// TryCTRunGetStringIndicesPtr is like [CTRunGetStringIndicesPtr] but returns an error
+// instead of panicking if CTRunGetStringIndicesPtr is unavailable at run time.
+func TryCTRunGetStringIndicesPtr(run CTRunRef) (*int, error) {
 	if _cTRunGetStringIndicesPtr == nil {
 		return nil, symbolCallError("CTRunGetStringIndicesPtr", "10.5", _cTRunGetStringIndicesPtrErr)
 	}
@@ -3801,9 +4876,12 @@ func tryCTRunGetStringIndicesPtr(run CTRunRef) (*int, error) {
 
 // CTRunGetStringIndicesPtr returns a direct pointer for the string indices stored in the run.
 //
+// It panics if CTRunGetStringIndicesPtr is unavailable at run time;
+// use [TryCTRunGetStringIndicesPtr] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/CoreText/CTRunGetStringIndicesPtr(_:)
 func CTRunGetStringIndicesPtr(run CTRunRef) *int {
-	result, callErr := tryCTRunGetStringIndicesPtr(run)
+	result, callErr := TryCTRunGetStringIndicesPtr(run)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -3813,7 +4891,9 @@ func CTRunGetStringIndicesPtr(run CTRunRef) *int {
 var _cTRunGetStringRange func(run CTRunRef) corefoundation.CFRange
 var _cTRunGetStringRangeErr error
 
-func tryCTRunGetStringRange(run CTRunRef) (corefoundation.CFRange, error) {
+// TryCTRunGetStringRange is like [CTRunGetStringRange] but returns an error
+// instead of panicking if CTRunGetStringRange is unavailable at run time.
+func TryCTRunGetStringRange(run CTRunRef) (corefoundation.CFRange, error) {
 	if _cTRunGetStringRange == nil {
 		return corefoundation.CFRange{}, symbolCallError("CTRunGetStringRange", "10.5", _cTRunGetStringRangeErr)
 	}
@@ -3822,9 +4902,12 @@ func tryCTRunGetStringRange(run CTRunRef) (corefoundation.CFRange, error) {
 
 // CTRunGetStringRange gets the range of characters that originally spawned the glyphs in the run.
 //
+// It panics if CTRunGetStringRange is unavailable at run time;
+// use [TryCTRunGetStringRange] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/CoreText/CTRunGetStringRange(_:)
 func CTRunGetStringRange(run CTRunRef) corefoundation.CFRange {
-	result, callErr := tryCTRunGetStringRange(run)
+	result, callErr := TryCTRunGetStringRange(run)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -3834,7 +4917,9 @@ func CTRunGetStringRange(run CTRunRef) corefoundation.CFRange {
 var _cTRunGetTextMatrix func(run CTRunRef) corefoundation.CGAffineTransform
 var _cTRunGetTextMatrixErr error
 
-func tryCTRunGetTextMatrix(run CTRunRef) (corefoundation.CGAffineTransform, error) {
+// TryCTRunGetTextMatrix is like [CTRunGetTextMatrix] but returns an error
+// instead of panicking if CTRunGetTextMatrix is unavailable at run time.
+func TryCTRunGetTextMatrix(run CTRunRef) (corefoundation.CGAffineTransform, error) {
 	if _cTRunGetTextMatrix == nil {
 		return corefoundation.CGAffineTransform{}, symbolCallError("CTRunGetTextMatrix", "10.5", _cTRunGetTextMatrixErr)
 	}
@@ -3843,9 +4928,12 @@ func tryCTRunGetTextMatrix(run CTRunRef) (corefoundation.CGAffineTransform, erro
 
 // CTRunGetTextMatrix returns the text matrix needed to draw this run.
 //
+// It panics if CTRunGetTextMatrix is unavailable at run time;
+// use [TryCTRunGetTextMatrix] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/CoreText/CTRunGetTextMatrix(_:)
 func CTRunGetTextMatrix(run CTRunRef) corefoundation.CGAffineTransform {
-	result, callErr := tryCTRunGetTextMatrix(run)
+	result, callErr := TryCTRunGetTextMatrix(run)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -3855,7 +4943,9 @@ func CTRunGetTextMatrix(run CTRunRef) corefoundation.CGAffineTransform {
 var _cTRunGetTypeID func() uint
 var _cTRunGetTypeIDErr error
 
-func tryCTRunGetTypeID() (uint, error) {
+// TryCTRunGetTypeID is like [CTRunGetTypeID] but returns an error
+// instead of panicking if CTRunGetTypeID is unavailable at run time.
+func TryCTRunGetTypeID() (uint, error) {
 	if _cTRunGetTypeID == nil {
 		return 0, symbolCallError("CTRunGetTypeID", "10.5", _cTRunGetTypeIDErr)
 	}
@@ -3864,9 +4954,12 @@ func tryCTRunGetTypeID() (uint, error) {
 
 // CTRunGetTypeID returns the Core Foundation type identifier of the run object.
 //
+// It panics if CTRunGetTypeID is unavailable at run time;
+// use [TryCTRunGetTypeID] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/CoreText/CTRunGetTypeID()
 func CTRunGetTypeID() uint {
-	result, callErr := tryCTRunGetTypeID()
+	result, callErr := TryCTRunGetTypeID()
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -3876,7 +4969,9 @@ func CTRunGetTypeID() uint {
 var _cTRunGetTypographicBounds func(run CTRunRef, range_ corefoundation.CFRange, ascent *float64, descent *float64, leading *float64) float64
 var _cTRunGetTypographicBoundsErr error
 
-func tryCTRunGetTypographicBounds(run CTRunRef, range_ corefoundation.CFRange, ascent *float64, descent *float64, leading *float64) (float64, error) {
+// TryCTRunGetTypographicBounds is like [CTRunGetTypographicBounds] but returns an error
+// instead of panicking if CTRunGetTypographicBounds is unavailable at run time.
+func TryCTRunGetTypographicBounds(run CTRunRef, range_ corefoundation.CFRange, ascent *float64, descent *float64, leading *float64) (float64, error) {
 	if _cTRunGetTypographicBounds == nil {
 		return 0.0, symbolCallError("CTRunGetTypographicBounds", "10.5", _cTRunGetTypographicBoundsErr)
 	}
@@ -3885,9 +4980,12 @@ func tryCTRunGetTypographicBounds(run CTRunRef, range_ corefoundation.CFRange, a
 
 // CTRunGetTypographicBounds gets the typographic bounds of the run.
 //
+// It panics if CTRunGetTypographicBounds is unavailable at run time;
+// use [TryCTRunGetTypographicBounds] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/CoreText/CTRunGetTypographicBounds(_:_:_:_:_:)
 func CTRunGetTypographicBounds(run CTRunRef, range_ corefoundation.CFRange, ascent *float64, descent *float64, leading *float64) float64 {
-	result, callErr := tryCTRunGetTypographicBounds(run, range_, ascent, descent, leading)
+	result, callErr := TryCTRunGetTypographicBounds(run, range_, ascent, descent, leading)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -3897,7 +4995,9 @@ func CTRunGetTypographicBounds(run CTRunRef, range_ corefoundation.CFRange, asce
 var _cTTextTabCreate func(alignment CTTextAlignment, location float64, options corefoundation.CFDictionaryRef) CTTextTabRef
 var _cTTextTabCreateErr error
 
-func tryCTTextTabCreate(alignment CTTextAlignment, location float64, options corefoundation.CFDictionaryRef) (CTTextTabRef, error) {
+// TryCTTextTabCreate is like [CTTextTabCreate] but returns an error
+// instead of panicking if CTTextTabCreate is unavailable at run time.
+func TryCTTextTabCreate(alignment CTTextAlignment, location float64, options corefoundation.CFDictionaryRef) (CTTextTabRef, error) {
 	if _cTTextTabCreate == nil {
 		return *new(CTTextTabRef), symbolCallError("CTTextTabCreate", "10.5", _cTTextTabCreateErr)
 	}
@@ -3906,9 +5006,12 @@ func tryCTTextTabCreate(alignment CTTextAlignment, location float64, options cor
 
 // CTTextTabCreate creates and initializes a new text tab object.
 //
+// It panics if CTTextTabCreate is unavailable at run time;
+// use [TryCTTextTabCreate] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/CoreText/CTTextTabCreate(_:_:_:)
 func CTTextTabCreate(alignment CTTextAlignment, location float64, options corefoundation.CFDictionaryRef) CTTextTabRef {
-	result, callErr := tryCTTextTabCreate(alignment, location, options)
+	result, callErr := TryCTTextTabCreate(alignment, location, options)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -3918,7 +5021,9 @@ func CTTextTabCreate(alignment CTTextAlignment, location float64, options corefo
 var _cTTextTabGetAlignment func(tab CTTextTabRef) CTTextAlignment
 var _cTTextTabGetAlignmentErr error
 
-func tryCTTextTabGetAlignment(tab CTTextTabRef) (CTTextAlignment, error) {
+// TryCTTextTabGetAlignment is like [CTTextTabGetAlignment] but returns an error
+// instead of panicking if CTTextTabGetAlignment is unavailable at run time.
+func TryCTTextTabGetAlignment(tab CTTextTabRef) (CTTextAlignment, error) {
 	if _cTTextTabGetAlignment == nil {
 		return *new(CTTextAlignment), symbolCallError("CTTextTabGetAlignment", "10.5", _cTTextTabGetAlignmentErr)
 	}
@@ -3927,9 +5032,12 @@ func tryCTTextTabGetAlignment(tab CTTextTabRef) (CTTextAlignment, error) {
 
 // CTTextTabGetAlignment returns the text alignment of the tab.
 //
+// It panics if CTTextTabGetAlignment is unavailable at run time;
+// use [TryCTTextTabGetAlignment] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/CoreText/CTTextTabGetAlignment(_:)
 func CTTextTabGetAlignment(tab CTTextTabRef) CTTextAlignment {
-	result, callErr := tryCTTextTabGetAlignment(tab)
+	result, callErr := TryCTTextTabGetAlignment(tab)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -3939,7 +5047,9 @@ func CTTextTabGetAlignment(tab CTTextTabRef) CTTextAlignment {
 var _cTTextTabGetLocation func(tab CTTextTabRef) float64
 var _cTTextTabGetLocationErr error
 
-func tryCTTextTabGetLocation(tab CTTextTabRef) (float64, error) {
+// TryCTTextTabGetLocation is like [CTTextTabGetLocation] but returns an error
+// instead of panicking if CTTextTabGetLocation is unavailable at run time.
+func TryCTTextTabGetLocation(tab CTTextTabRef) (float64, error) {
 	if _cTTextTabGetLocation == nil {
 		return 0.0, symbolCallError("CTTextTabGetLocation", "10.5", _cTTextTabGetLocationErr)
 	}
@@ -3948,9 +5058,12 @@ func tryCTTextTabGetLocation(tab CTTextTabRef) (float64, error) {
 
 // CTTextTabGetLocation returns the tab’s ruler location.
 //
+// It panics if CTTextTabGetLocation is unavailable at run time;
+// use [TryCTTextTabGetLocation] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/CoreText/CTTextTabGetLocation(_:)
 func CTTextTabGetLocation(tab CTTextTabRef) float64 {
-	result, callErr := tryCTTextTabGetLocation(tab)
+	result, callErr := TryCTTextTabGetLocation(tab)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -3960,7 +5073,9 @@ func CTTextTabGetLocation(tab CTTextTabRef) float64 {
 var _cTTextTabGetOptions func(tab CTTextTabRef) corefoundation.CFDictionaryRef
 var _cTTextTabGetOptionsErr error
 
-func tryCTTextTabGetOptions(tab CTTextTabRef) (corefoundation.CFDictionaryRef, error) {
+// TryCTTextTabGetOptions is like [CTTextTabGetOptions] but returns an error
+// instead of panicking if CTTextTabGetOptions is unavailable at run time.
+func TryCTTextTabGetOptions(tab CTTextTabRef) (corefoundation.CFDictionaryRef, error) {
 	if _cTTextTabGetOptions == nil {
 		return *new(corefoundation.CFDictionaryRef), symbolCallError("CTTextTabGetOptions", "10.5", _cTTextTabGetOptionsErr)
 	}
@@ -3969,9 +5084,12 @@ func tryCTTextTabGetOptions(tab CTTextTabRef) (corefoundation.CFDictionaryRef, e
 
 // CTTextTabGetOptions returns the dictionary of attributes associated with the tab.
 //
+// It panics if CTTextTabGetOptions is unavailable at run time;
+// use [TryCTTextTabGetOptions] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/CoreText/CTTextTabGetOptions(_:)
 func CTTextTabGetOptions(tab CTTextTabRef) corefoundation.CFDictionaryRef {
-	result, callErr := tryCTTextTabGetOptions(tab)
+	result, callErr := TryCTTextTabGetOptions(tab)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -3981,7 +5099,9 @@ func CTTextTabGetOptions(tab CTTextTabRef) corefoundation.CFDictionaryRef {
 var _cTTextTabGetTypeID func() uint
 var _cTTextTabGetTypeIDErr error
 
-func tryCTTextTabGetTypeID() (uint, error) {
+// TryCTTextTabGetTypeID is like [CTTextTabGetTypeID] but returns an error
+// instead of panicking if CTTextTabGetTypeID is unavailable at run time.
+func TryCTTextTabGetTypeID() (uint, error) {
 	if _cTTextTabGetTypeID == nil {
 		return 0, symbolCallError("CTTextTabGetTypeID", "10.5", _cTTextTabGetTypeIDErr)
 	}
@@ -3990,9 +5110,12 @@ func tryCTTextTabGetTypeID() (uint, error) {
 
 // CTTextTabGetTypeID returns the Core Foundation type identifier of the text tab object.
 //
+// It panics if CTTextTabGetTypeID is unavailable at run time;
+// use [TryCTTextTabGetTypeID] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/CoreText/CTTextTabGetTypeID()
 func CTTextTabGetTypeID() uint {
-	result, callErr := tryCTTextTabGetTypeID()
+	result, callErr := TryCTTextTabGetTypeID()
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -4002,7 +5125,9 @@ func CTTextTabGetTypeID() uint {
 var _cTTypesetterCreateLine func(typesetter CTTypesetterRef, stringRange corefoundation.CFRange) CTLineRef
 var _cTTypesetterCreateLineErr error
 
-func tryCTTypesetterCreateLine(typesetter CTTypesetterRef, stringRange corefoundation.CFRange) (CTLineRef, error) {
+// TryCTTypesetterCreateLine is like [CTTypesetterCreateLine] but returns an error
+// instead of panicking if CTTypesetterCreateLine is unavailable at run time.
+func TryCTTypesetterCreateLine(typesetter CTTypesetterRef, stringRange corefoundation.CFRange) (CTLineRef, error) {
 	if _cTTypesetterCreateLine == nil {
 		return *new(CTLineRef), symbolCallError("CTTypesetterCreateLine", "10.5", _cTTypesetterCreateLineErr)
 	}
@@ -4011,9 +5136,12 @@ func tryCTTypesetterCreateLine(typesetter CTTypesetterRef, stringRange corefound
 
 // CTTypesetterCreateLine creates an immutable line from the typesetter.
 //
+// It panics if CTTypesetterCreateLine is unavailable at run time;
+// use [TryCTTypesetterCreateLine] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/CoreText/CTTypesetterCreateLine(_:_:)
 func CTTypesetterCreateLine(typesetter CTTypesetterRef, stringRange corefoundation.CFRange) CTLineRef {
-	result, callErr := tryCTTypesetterCreateLine(typesetter, stringRange)
+	result, callErr := TryCTTypesetterCreateLine(typesetter, stringRange)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -4023,7 +5151,9 @@ func CTTypesetterCreateLine(typesetter CTTypesetterRef, stringRange corefoundati
 var _cTTypesetterCreateLineWithOffset func(typesetter CTTypesetterRef, stringRange corefoundation.CFRange, offset float64) CTLineRef
 var _cTTypesetterCreateLineWithOffsetErr error
 
-func tryCTTypesetterCreateLineWithOffset(typesetter CTTypesetterRef, stringRange corefoundation.CFRange, offset float64) (CTLineRef, error) {
+// TryCTTypesetterCreateLineWithOffset is like [CTTypesetterCreateLineWithOffset] but returns an error
+// instead of panicking if CTTypesetterCreateLineWithOffset is unavailable at run time.
+func TryCTTypesetterCreateLineWithOffset(typesetter CTTypesetterRef, stringRange corefoundation.CFRange, offset float64) (CTLineRef, error) {
 	if _cTTypesetterCreateLineWithOffset == nil {
 		return *new(CTLineRef), symbolCallError("CTTypesetterCreateLineWithOffset", "10.6", _cTTypesetterCreateLineWithOffsetErr)
 	}
@@ -4032,9 +5162,12 @@ func tryCTTypesetterCreateLineWithOffset(typesetter CTTypesetterRef, stringRange
 
 // CTTypesetterCreateLineWithOffset creates an immutable line from the typesetter at a specified line offset.
 //
+// It panics if CTTypesetterCreateLineWithOffset is unavailable at run time;
+// use [TryCTTypesetterCreateLineWithOffset] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/CoreText/CTTypesetterCreateLineWithOffset(_:_:_:)
 func CTTypesetterCreateLineWithOffset(typesetter CTTypesetterRef, stringRange corefoundation.CFRange, offset float64) CTLineRef {
-	result, callErr := tryCTTypesetterCreateLineWithOffset(typesetter, stringRange, offset)
+	result, callErr := TryCTTypesetterCreateLineWithOffset(typesetter, stringRange, offset)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -4044,7 +5177,9 @@ func CTTypesetterCreateLineWithOffset(typesetter CTTypesetterRef, stringRange co
 var _cTTypesetterCreateWithAttributedString func(string_ corefoundation.CFAttributedStringRef) CTTypesetterRef
 var _cTTypesetterCreateWithAttributedStringErr error
 
-func tryCTTypesetterCreateWithAttributedString(string_ corefoundation.CFAttributedStringRef) (CTTypesetterRef, error) {
+// TryCTTypesetterCreateWithAttributedString is like [CTTypesetterCreateWithAttributedString] but returns an error
+// instead of panicking if CTTypesetterCreateWithAttributedString is unavailable at run time.
+func TryCTTypesetterCreateWithAttributedString(string_ corefoundation.CFAttributedStringRef) (CTTypesetterRef, error) {
 	if _cTTypesetterCreateWithAttributedString == nil {
 		return *new(CTTypesetterRef), symbolCallError("CTTypesetterCreateWithAttributedString", "10.5", _cTTypesetterCreateWithAttributedStringErr)
 	}
@@ -4053,9 +5188,12 @@ func tryCTTypesetterCreateWithAttributedString(string_ corefoundation.CFAttribut
 
 // CTTypesetterCreateWithAttributedString creates an immutable typesetter object using an attributed string.
 //
+// It panics if CTTypesetterCreateWithAttributedString is unavailable at run time;
+// use [TryCTTypesetterCreateWithAttributedString] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/CoreText/CTTypesetterCreateWithAttributedString(_:)
 func CTTypesetterCreateWithAttributedString(string_ corefoundation.CFAttributedStringRef) CTTypesetterRef {
-	result, callErr := tryCTTypesetterCreateWithAttributedString(string_)
+	result, callErr := TryCTTypesetterCreateWithAttributedString(string_)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -4065,7 +5203,9 @@ func CTTypesetterCreateWithAttributedString(string_ corefoundation.CFAttributedS
 var _cTTypesetterCreateWithAttributedStringAndOptions func(string_ corefoundation.CFAttributedStringRef, options corefoundation.CFDictionaryRef) CTTypesetterRef
 var _cTTypesetterCreateWithAttributedStringAndOptionsErr error
 
-func tryCTTypesetterCreateWithAttributedStringAndOptions(string_ corefoundation.CFAttributedStringRef, options corefoundation.CFDictionaryRef) (CTTypesetterRef, error) {
+// TryCTTypesetterCreateWithAttributedStringAndOptions is like [CTTypesetterCreateWithAttributedStringAndOptions] but returns an error
+// instead of panicking if CTTypesetterCreateWithAttributedStringAndOptions is unavailable at run time.
+func TryCTTypesetterCreateWithAttributedStringAndOptions(string_ corefoundation.CFAttributedStringRef, options corefoundation.CFDictionaryRef) (CTTypesetterRef, error) {
 	if _cTTypesetterCreateWithAttributedStringAndOptions == nil {
 		return *new(CTTypesetterRef), symbolCallError("CTTypesetterCreateWithAttributedStringAndOptions", "10.5", _cTTypesetterCreateWithAttributedStringAndOptionsErr)
 	}
@@ -4074,9 +5214,12 @@ func tryCTTypesetterCreateWithAttributedStringAndOptions(string_ corefoundation.
 
 // CTTypesetterCreateWithAttributedStringAndOptions creates an immutable typesetter object using an attributed string and a dictionary of options.
 //
+// It panics if CTTypesetterCreateWithAttributedStringAndOptions is unavailable at run time;
+// use [TryCTTypesetterCreateWithAttributedStringAndOptions] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/CoreText/CTTypesetterCreateWithAttributedStringAndOptions(_:_:)
 func CTTypesetterCreateWithAttributedStringAndOptions(string_ corefoundation.CFAttributedStringRef, options corefoundation.CFDictionaryRef) CTTypesetterRef {
-	result, callErr := tryCTTypesetterCreateWithAttributedStringAndOptions(string_, options)
+	result, callErr := TryCTTypesetterCreateWithAttributedStringAndOptions(string_, options)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -4086,7 +5229,9 @@ func CTTypesetterCreateWithAttributedStringAndOptions(string_ corefoundation.CFA
 var _cTTypesetterGetTypeID func() uint
 var _cTTypesetterGetTypeIDErr error
 
-func tryCTTypesetterGetTypeID() (uint, error) {
+// TryCTTypesetterGetTypeID is like [CTTypesetterGetTypeID] but returns an error
+// instead of panicking if CTTypesetterGetTypeID is unavailable at run time.
+func TryCTTypesetterGetTypeID() (uint, error) {
 	if _cTTypesetterGetTypeID == nil {
 		return 0, symbolCallError("CTTypesetterGetTypeID", "10.5", _cTTypesetterGetTypeIDErr)
 	}
@@ -4095,9 +5240,12 @@ func tryCTTypesetterGetTypeID() (uint, error) {
 
 // CTTypesetterGetTypeID returns the Core Foundation type identifier of the typesetter object.
 //
+// It panics if CTTypesetterGetTypeID is unavailable at run time;
+// use [TryCTTypesetterGetTypeID] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/CoreText/CTTypesetterGetTypeID()
 func CTTypesetterGetTypeID() uint {
-	result, callErr := tryCTTypesetterGetTypeID()
+	result, callErr := TryCTTypesetterGetTypeID()
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -4107,7 +5255,9 @@ func CTTypesetterGetTypeID() uint {
 var _cTTypesetterSuggestClusterBreak func(typesetter CTTypesetterRef, startIndex int, width float64) int
 var _cTTypesetterSuggestClusterBreakErr error
 
-func tryCTTypesetterSuggestClusterBreak(typesetter CTTypesetterRef, startIndex int, width float64) (int, error) {
+// TryCTTypesetterSuggestClusterBreak is like [CTTypesetterSuggestClusterBreak] but returns an error
+// instead of panicking if CTTypesetterSuggestClusterBreak is unavailable at run time.
+func TryCTTypesetterSuggestClusterBreak(typesetter CTTypesetterRef, startIndex int, width float64) (int, error) {
 	if _cTTypesetterSuggestClusterBreak == nil {
 		return 0, symbolCallError("CTTypesetterSuggestClusterBreak", "10.5", _cTTypesetterSuggestClusterBreakErr)
 	}
@@ -4116,9 +5266,12 @@ func tryCTTypesetterSuggestClusterBreak(typesetter CTTypesetterRef, startIndex i
 
 // CTTypesetterSuggestClusterBreak suggests a cluster line breakpoint based on the width provided.
 //
+// It panics if CTTypesetterSuggestClusterBreak is unavailable at run time;
+// use [TryCTTypesetterSuggestClusterBreak] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/CoreText/CTTypesetterSuggestClusterBreak(_:_:_:)
 func CTTypesetterSuggestClusterBreak(typesetter CTTypesetterRef, startIndex int, width float64) int {
-	result, callErr := tryCTTypesetterSuggestClusterBreak(typesetter, startIndex, width)
+	result, callErr := TryCTTypesetterSuggestClusterBreak(typesetter, startIndex, width)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -4128,7 +5281,9 @@ func CTTypesetterSuggestClusterBreak(typesetter CTTypesetterRef, startIndex int,
 var _cTTypesetterSuggestClusterBreakWithOffset func(typesetter CTTypesetterRef, startIndex int, width float64, offset float64) int
 var _cTTypesetterSuggestClusterBreakWithOffsetErr error
 
-func tryCTTypesetterSuggestClusterBreakWithOffset(typesetter CTTypesetterRef, startIndex int, width float64, offset float64) (int, error) {
+// TryCTTypesetterSuggestClusterBreakWithOffset is like [CTTypesetterSuggestClusterBreakWithOffset] but returns an error
+// instead of panicking if CTTypesetterSuggestClusterBreakWithOffset is unavailable at run time.
+func TryCTTypesetterSuggestClusterBreakWithOffset(typesetter CTTypesetterRef, startIndex int, width float64, offset float64) (int, error) {
 	if _cTTypesetterSuggestClusterBreakWithOffset == nil {
 		return 0, symbolCallError("CTTypesetterSuggestClusterBreakWithOffset", "10.6", _cTTypesetterSuggestClusterBreakWithOffsetErr)
 	}
@@ -4137,9 +5292,12 @@ func tryCTTypesetterSuggestClusterBreakWithOffset(typesetter CTTypesetterRef, st
 
 // CTTypesetterSuggestClusterBreakWithOffset suggests a cluster line breakpoint based on the specified width and line offset.
 //
+// It panics if CTTypesetterSuggestClusterBreakWithOffset is unavailable at run time;
+// use [TryCTTypesetterSuggestClusterBreakWithOffset] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/CoreText/CTTypesetterSuggestClusterBreakWithOffset(_:_:_:_:)
 func CTTypesetterSuggestClusterBreakWithOffset(typesetter CTTypesetterRef, startIndex int, width float64, offset float64) int {
-	result, callErr := tryCTTypesetterSuggestClusterBreakWithOffset(typesetter, startIndex, width, offset)
+	result, callErr := TryCTTypesetterSuggestClusterBreakWithOffset(typesetter, startIndex, width, offset)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -4149,7 +5307,9 @@ func CTTypesetterSuggestClusterBreakWithOffset(typesetter CTTypesetterRef, start
 var _cTTypesetterSuggestLineBreak func(typesetter CTTypesetterRef, startIndex int, width float64) int
 var _cTTypesetterSuggestLineBreakErr error
 
-func tryCTTypesetterSuggestLineBreak(typesetter CTTypesetterRef, startIndex int, width float64) (int, error) {
+// TryCTTypesetterSuggestLineBreak is like [CTTypesetterSuggestLineBreak] but returns an error
+// instead of panicking if CTTypesetterSuggestLineBreak is unavailable at run time.
+func TryCTTypesetterSuggestLineBreak(typesetter CTTypesetterRef, startIndex int, width float64) (int, error) {
 	if _cTTypesetterSuggestLineBreak == nil {
 		return 0, symbolCallError("CTTypesetterSuggestLineBreak", "10.5", _cTTypesetterSuggestLineBreakErr)
 	}
@@ -4158,9 +5318,12 @@ func tryCTTypesetterSuggestLineBreak(typesetter CTTypesetterRef, startIndex int,
 
 // CTTypesetterSuggestLineBreak suggests a contextual line breakpoint based on the width provided.
 //
+// It panics if CTTypesetterSuggestLineBreak is unavailable at run time;
+// use [TryCTTypesetterSuggestLineBreak] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/CoreText/CTTypesetterSuggestLineBreak(_:_:_:)
 func CTTypesetterSuggestLineBreak(typesetter CTTypesetterRef, startIndex int, width float64) int {
-	result, callErr := tryCTTypesetterSuggestLineBreak(typesetter, startIndex, width)
+	result, callErr := TryCTTypesetterSuggestLineBreak(typesetter, startIndex, width)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -4170,7 +5333,9 @@ func CTTypesetterSuggestLineBreak(typesetter CTTypesetterRef, startIndex int, wi
 var _cTTypesetterSuggestLineBreakWithOffset func(typesetter CTTypesetterRef, startIndex int, width float64, offset float64) int
 var _cTTypesetterSuggestLineBreakWithOffsetErr error
 
-func tryCTTypesetterSuggestLineBreakWithOffset(typesetter CTTypesetterRef, startIndex int, width float64, offset float64) (int, error) {
+// TryCTTypesetterSuggestLineBreakWithOffset is like [CTTypesetterSuggestLineBreakWithOffset] but returns an error
+// instead of panicking if CTTypesetterSuggestLineBreakWithOffset is unavailable at run time.
+func TryCTTypesetterSuggestLineBreakWithOffset(typesetter CTTypesetterRef, startIndex int, width float64, offset float64) (int, error) {
 	if _cTTypesetterSuggestLineBreakWithOffset == nil {
 		return 0, symbolCallError("CTTypesetterSuggestLineBreakWithOffset", "10.6", _cTTypesetterSuggestLineBreakWithOffsetErr)
 	}
@@ -4179,9 +5344,12 @@ func tryCTTypesetterSuggestLineBreakWithOffset(typesetter CTTypesetterRef, start
 
 // CTTypesetterSuggestLineBreakWithOffset suggests a contextual line breakpoint based on the width provided and the specified offset.
 //
+// It panics if CTTypesetterSuggestLineBreakWithOffset is unavailable at run time;
+// use [TryCTTypesetterSuggestLineBreakWithOffset] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/CoreText/CTTypesetterSuggestLineBreakWithOffset(_:_:_:_:)
 func CTTypesetterSuggestLineBreakWithOffset(typesetter CTTypesetterRef, startIndex int, width float64, offset float64) int {
-	result, callErr := tryCTTypesetterSuggestLineBreakWithOffset(typesetter, startIndex, width, offset)
+	result, callErr := TryCTTypesetterSuggestLineBreakWithOffset(typesetter, startIndex, width, offset)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -4239,6 +5407,8 @@ func init() {
 	registerFunc(&_cTFontCreateWithGraphicsFont, &_cTFontCreateWithGraphicsFontErr, frameworkHandle, "CTFontCreateWithGraphicsFont", "10.5")
 	registerFunc(&_cTFontCreateWithName, &_cTFontCreateWithNameErr, frameworkHandle, "CTFontCreateWithName", "10.5")
 	registerFunc(&_cTFontCreateWithNameAndOptions, &_cTFontCreateWithNameAndOptionsErr, frameworkHandle, "CTFontCreateWithNameAndOptions", "10.6")
+	registerFunc(&_cTFontCreateWithPlatformFont, &_cTFontCreateWithPlatformFontErr, frameworkHandle, "CTFontCreateWithPlatformFont", "10.5")
+	registerFunc(&_cTFontCreateWithQuickdrawInstance, &_cTFontCreateWithQuickdrawInstanceErr, frameworkHandle, "CTFontCreateWithQuickdrawInstance", "10.5")
 	registerFunc(&_cTFontDescriptorCopyAttribute, &_cTFontDescriptorCopyAttributeErr, frameworkHandle, "CTFontDescriptorCopyAttribute", "10.5")
 	registerFunc(&_cTFontDescriptorCopyAttributes, &_cTFontDescriptorCopyAttributesErr, frameworkHandle, "CTFontDescriptorCopyAttributes", "10.5")
 	registerFunc(&_cTFontDescriptorCopyLocalizedAttribute, &_cTFontDescriptorCopyLocalizedAttributeErr, frameworkHandle, "CTFontDescriptorCopyLocalizedAttribute", "10.5")
@@ -4268,6 +5438,7 @@ func init() {
 	registerFunc(&_cTFontGetLigatureCaretPositions, &_cTFontGetLigatureCaretPositionsErr, frameworkHandle, "CTFontGetLigatureCaretPositions", "10.5")
 	registerFunc(&_cTFontGetMatrix, &_cTFontGetMatrixErr, frameworkHandle, "CTFontGetMatrix", "10.5")
 	registerFunc(&_cTFontGetOpticalBoundsForGlyphs, &_cTFontGetOpticalBoundsForGlyphsErr, frameworkHandle, "CTFontGetOpticalBoundsForGlyphs", "10.8")
+	registerFunc(&_cTFontGetPlatformFont, &_cTFontGetPlatformFontErr, frameworkHandle, "CTFontGetPlatformFont", "10.5")
 	registerFunc(&_cTFontGetSize, &_cTFontGetSizeErr, frameworkHandle, "CTFontGetSize", "10.5")
 	registerFunc(&_cTFontGetSlantAngle, &_cTFontGetSlantAngleErr, frameworkHandle, "CTFontGetSlantAngle", "10.5")
 	registerFunc(&_cTFontGetStringEncoding, &_cTFontGetStringEncodingErr, frameworkHandle, "CTFontGetStringEncoding", "10.5")
@@ -4288,6 +5459,7 @@ func init() {
 	registerFunc(&_cTFontManagerCreateFontDescriptorFromData, &_cTFontManagerCreateFontDescriptorFromDataErr, frameworkHandle, "CTFontManagerCreateFontDescriptorFromData", "10.7")
 	registerFunc(&_cTFontManagerCreateFontDescriptorsFromData, &_cTFontManagerCreateFontDescriptorsFromDataErr, frameworkHandle, "CTFontManagerCreateFontDescriptorsFromData", "10.13")
 	registerFunc(&_cTFontManagerCreateFontDescriptorsFromURL, &_cTFontManagerCreateFontDescriptorsFromURLErr, frameworkHandle, "CTFontManagerCreateFontDescriptorsFromURL", "10.6")
+	registerFunc(&_cTFontManagerCreateFontRequestRunLoopSource, &_cTFontManagerCreateFontRequestRunLoopSourceErr, frameworkHandle, "CTFontManagerCreateFontRequestRunLoopSource", "10.6")
 	registerFunc(&_cTFontManagerEnableFontDescriptors, &_cTFontManagerEnableFontDescriptorsErr, frameworkHandle, "CTFontManagerEnableFontDescriptors", "10.6")
 	registerFunc(&_cTFontManagerGetAutoActivationSetting, &_cTFontManagerGetAutoActivationSettingErr, frameworkHandle, "CTFontManagerGetAutoActivationSetting", "10.6")
 	registerFunc(&_cTFontManagerGetScopeForURL, &_cTFontManagerGetScopeForURLErr, frameworkHandle, "CTFontManagerGetScopeForURL", "10.6")
@@ -4317,6 +5489,7 @@ func init() {
 	registerFunc(&_cTFramesetterGetTypeID, &_cTFramesetterGetTypeIDErr, frameworkHandle, "CTFramesetterGetTypeID", "10.5")
 	registerFunc(&_cTFramesetterGetTypesetter, &_cTFramesetterGetTypesetterErr, frameworkHandle, "CTFramesetterGetTypesetter", "10.5")
 	registerFunc(&_cTFramesetterSuggestFrameSizeWithConstraints, &_cTFramesetterSuggestFrameSizeWithConstraintsErr, frameworkHandle, "CTFramesetterSuggestFrameSizeWithConstraints", "10.5")
+	registerFunc(&_cTGetCoreTextVersion, &_cTGetCoreTextVersionErr, frameworkHandle, "CTGetCoreTextVersion", "10.5")
 	registerFunc(&_cTGlyphInfoCreateWithCharacterIdentifier, &_cTGlyphInfoCreateWithCharacterIdentifierErr, frameworkHandle, "CTGlyphInfoCreateWithCharacterIdentifier", "10.5")
 	registerFunc(&_cTGlyphInfoCreateWithGlyph, &_cTGlyphInfoCreateWithGlyphErr, frameworkHandle, "CTGlyphInfoCreateWithGlyph", "10.5")
 	registerFunc(&_cTGlyphInfoCreateWithGlyphName, &_cTGlyphInfoCreateWithGlyphNameErr, frameworkHandle, "CTGlyphInfoCreateWithGlyphName", "10.5")

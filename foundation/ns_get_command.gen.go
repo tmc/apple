@@ -104,11 +104,25 @@ func NewNSGetCommand() NSGetCommand {
 	return rv
 }
 
+// Deprecated: Use [NewNSGetCommand] instead.
+//
+//go:fix inline
+func NewGetCommand() NSGetCommand {
+	return NewNSGetCommand()
+}
+
 // See: https://developer.apple.com/documentation/Foundation/NSScriptCommand/init(coder:)
-func NewGetCommandWithCoder(inCoder INSCoder) NSGetCommand {
+func NewNSGetCommandWithCoder(inCoder INSCoder) NSGetCommand {
 	instance := getNSGetCommandClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), inCoder)
 	return NSGetCommandFromID(rv)
+}
+
+// Deprecated: Use [NewNSGetCommandWithCoder] instead.
+//
+//go:fix inline
+func NewGetCommandWithCoder(inCoder INSCoder) NSGetCommand {
+	return NewNSGetCommandWithCoder(inCoder)
 }
 
 // Returns an a script command object initialized from the passed command
@@ -126,8 +140,15 @@ func NewGetCommandWithCoder(inCoder INSCoder) NSGetCommand {
 // arguments (if any) after invoking this method.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSScriptCommand/init(commandDescription:)
-func NewGetCommandWithCommandDescription(commandDef INSScriptCommandDescription) NSGetCommand {
+func NewNSGetCommandWithCommandDescription(commandDef INSScriptCommandDescription) NSGetCommand {
 	instance := getNSGetCommandClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCommandDescription:"), commandDef)
 	return NSGetCommandFromID(rv)
+}
+
+// Deprecated: Use [NewNSGetCommandWithCommandDescription] instead.
+//
+//go:fix inline
+func NewGetCommandWithCommandDescription(commandDef INSScriptCommandDescription) NSGetCommand {
+	return NewNSGetCommandWithCommandDescription(commandDef)
 }

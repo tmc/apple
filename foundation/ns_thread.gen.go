@@ -271,10 +271,17 @@ func NewThread() Thread {
 // the detached thread. They are released when the thread finally exits.
 //
 // See: https://developer.apple.com/documentation/Foundation/Thread/init(target:selector:object:)
-func NewThreadWithTargetSelectorObject(target objectivec.IObject, selector objc.SEL, argument objectivec.IObject) Thread {
+func NewNSThreadWithTargetSelectorObject(target objectivec.IObject, selector objc.SEL, argument objectivec.IObject) Thread {
 	instance := getThreadClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithTarget:selector:object:"), target, selector, argument)
 	return ThreadFromID(rv)
+}
+
+// Deprecated: Use [NewNSThreadWithTargetSelectorObject] instead.
+//
+//go:fix inline
+func NewThreadWithTargetSelectorObject(target objectivec.IObject, selector objc.SEL, argument objectivec.IObject) Thread {
+	return NewNSThreadWithTargetSelectorObject(target, selector, argument)
 }
 
 // Returns an [NSThread] object initialized with the given arguments.

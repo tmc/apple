@@ -108,7 +108,6 @@ func (pc PortClass) Alloc() Port {
 //
 // See: https://developer.apple.com/documentation/Foundation/Port
 //
-// [NSConnection]: https://developer.apple.com/documentation/Foundation/NSConnection
 // [allocWithZone:]: https://developer.apple.com/documentation/Foundation/nsport-allocwithzone
 type Port struct {
 	objectivec.Object
@@ -209,10 +208,17 @@ func NewPort() Port {
 }
 
 // See: https://developer.apple.com/documentation/Foundation/NSCoding/init(coder:)
-func NewPortWithCoder(coder INSCoder) Port {
+func NewNSPortWithCoder(coder INSCoder) Port {
 	instance := getPortClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return PortFromID(rv)
+}
+
+// Deprecated: Use [NewNSPortWithCoder] instead.
+//
+//go:fix inline
+func NewPortWithCoder(coder INSCoder) Port {
+	return NewNSPortWithCoder(coder)
 }
 
 // Marks the receiver as invalid and posts an [didBecomeInvalidNotification]

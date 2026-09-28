@@ -687,8 +687,8 @@ func QueueFromHandle(handle uintptr) Queue {
 }
 
 // Release releases the caller's queue reference. Calling it twice, including
-// through a copy, is invalid. Work already submitted to the queue still runs:
-// libdispatch keeps the queue alive until it has. The queue
+// through a copy, is invalid. Work already submitted to the
+// queue still runs: libdispatch keeps the queue alive until it has. The queue
 // must not be used after Release. A suspended or still-inactive queue must be
 // resumed or activated first; libdispatch traps when either is released.
 func (q Queue) Release() {

@@ -130,6 +130,13 @@ func NewNSInvocationOperation() NSInvocationOperation {
 	return rv
 }
 
+// Deprecated: Use [NewNSInvocationOperation] instead.
+//
+//go:fix inline
+func NewInvocationOperation() NSInvocationOperation {
+	return NewNSInvocationOperation()
+}
+
 // Returns an [NSInvocationOperation] object initialized with the specified
 // invocation object.
 //
@@ -147,10 +154,17 @@ func NewNSInvocationOperation() NSInvocationOperation {
 // invocation object to retain its arguments.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSInvocationOperation/initWithInvocation:
-func NewInvocationOperationWithInvocation(inv INSInvocation) NSInvocationOperation {
+func NewNSInvocationOperationWithInvocation(inv INSInvocation) NSInvocationOperation {
 	instance := getNSInvocationOperationClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithInvocation:"), inv)
 	return NSInvocationOperationFromID(rv)
+}
+
+// Deprecated: Use [NewNSInvocationOperationWithInvocation] instead.
+//
+//go:fix inline
+func NewInvocationOperationWithInvocation(inv INSInvocation) NSInvocationOperation {
+	return NewNSInvocationOperationWithInvocation(inv)
 }
 
 // Returns an [NSInvocationOperation] object initialized with the specified
@@ -179,10 +193,17 @@ func NewInvocationOperationWithInvocation(inv INSInvocation) NSInvocationOperati
 // retain its arguments.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSInvocationOperation/initWithTarget:selector:object:
-func NewInvocationOperationWithTargetSelectorObject(target objectivec.IObject, sel objc.SEL, arg objectivec.IObject) NSInvocationOperation {
+func NewNSInvocationOperationWithTargetSelectorObject(target objectivec.IObject, sel objc.SEL, arg objectivec.IObject) NSInvocationOperation {
 	instance := getNSInvocationOperationClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithTarget:selector:object:"), target, sel, arg)
 	return NSInvocationOperationFromID(rv)
+}
+
+// Deprecated: Use [NewNSInvocationOperationWithTargetSelectorObject] instead.
+//
+//go:fix inline
+func NewInvocationOperationWithTargetSelectorObject(target objectivec.IObject, sel objc.SEL, arg objectivec.IObject) NSInvocationOperation {
+	return NewNSInvocationOperationWithTargetSelectorObject(target, sel, arg)
 }
 
 // Returns an [NSInvocationOperation] object initialized with the specified

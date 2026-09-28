@@ -144,6 +144,13 @@ func NewNSSpellServer() NSSpellServer {
 	return rv
 }
 
+// Deprecated: Use [NewNSSpellServer] instead.
+//
+//go:fix inline
+func NewSpellServer() NSSpellServer {
+	return NewNSSpellServer()
+}
+
 // Notifies the receiver of a language your spelling checker can check.
 //
 // language: A string specifying the English name of a language on Apple’s list of

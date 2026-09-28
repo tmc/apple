@@ -114,10 +114,17 @@ func NewUnitEnergy() UnitEnergy {
 }
 
 // See: https://developer.apple.com/documentation/Foundation/NSCoding/init(coder:)
-func NewUnitEnergyWithCoder(coder INSCoder) UnitEnergy {
+func NewNSUnitEnergyWithCoder(coder INSCoder) UnitEnergy {
 	instance := getUnitEnergyClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return UnitEnergyFromID(rv)
+}
+
+// Deprecated: Use [NewNSUnitEnergyWithCoder] instead.
+//
+//go:fix inline
+func NewUnitEnergyWithCoder(coder INSCoder) UnitEnergy {
+	return NewNSUnitEnergyWithCoder(coder)
 }
 
 // Initializes a new unit with the specified symbol.
@@ -129,10 +136,17 @@ func NewUnitEnergyWithCoder(coder INSCoder) UnitEnergy {
 // A new unit with the specified symbol.
 //
 // See: https://developer.apple.com/documentation/Foundation/Unit/init(symbol:)
-func NewUnitEnergyWithSymbol(symbol string) UnitEnergy {
+func NewNSUnitEnergyWithSymbol(symbol string) UnitEnergy {
 	instance := getUnitEnergyClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithSymbol:"), objc.String(symbol))
 	return UnitEnergyFromID(rv)
+}
+
+// Deprecated: Use [NewNSUnitEnergyWithSymbol] instead.
+//
+//go:fix inline
+func NewUnitEnergyWithSymbol(symbol string) UnitEnergy {
+	return NewNSUnitEnergyWithSymbol(symbol)
 }
 
 // Initializes a dimensional unit with the symbol and unit converter you
@@ -152,10 +166,17 @@ func NewUnitEnergyWithSymbol(symbol string) UnitEnergy {
 // This is the designated initializer.
 //
 // See: https://developer.apple.com/documentation/Foundation/Dimension/init(symbol:converter:)
-func NewUnitEnergyWithSymbolConverter(symbol string, converter INSUnitConverter) UnitEnergy {
+func NewNSUnitEnergyWithSymbolConverter(symbol string, converter INSUnitConverter) UnitEnergy {
 	instance := getUnitEnergyClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithSymbol:converter:"), objc.String(symbol), converter)
 	return UnitEnergyFromID(rv)
+}
+
+// Deprecated: Use [NewNSUnitEnergyWithSymbolConverter] instead.
+//
+//go:fix inline
+func NewUnitEnergyWithSymbolConverter(symbol string, converter INSUnitConverter) UnitEnergy {
+	return NewNSUnitEnergyWithSymbolConverter(symbol, converter)
 }
 
 // The kilojoules unit of energy.

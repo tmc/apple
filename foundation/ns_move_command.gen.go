@@ -117,11 +117,25 @@ func NewNSMoveCommand() NSMoveCommand {
 	return rv
 }
 
+// Deprecated: Use [NewNSMoveCommand] instead.
+//
+//go:fix inline
+func NewMoveCommand() NSMoveCommand {
+	return NewNSMoveCommand()
+}
+
 // See: https://developer.apple.com/documentation/Foundation/NSScriptCommand/init(coder:)
-func NewMoveCommandWithCoder(inCoder INSCoder) NSMoveCommand {
+func NewNSMoveCommandWithCoder(inCoder INSCoder) NSMoveCommand {
 	instance := getNSMoveCommandClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), inCoder)
 	return NSMoveCommandFromID(rv)
+}
+
+// Deprecated: Use [NewNSMoveCommandWithCoder] instead.
+//
+//go:fix inline
+func NewMoveCommandWithCoder(inCoder INSCoder) NSMoveCommand {
+	return NewNSMoveCommandWithCoder(inCoder)
 }
 
 // Returns an a script command object initialized from the passed command
@@ -139,10 +153,17 @@ func NewMoveCommandWithCoder(inCoder INSCoder) NSMoveCommand {
 // arguments (if any) after invoking this method.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSScriptCommand/init(commandDescription:)
-func NewMoveCommandWithCommandDescription(commandDef INSScriptCommandDescription) NSMoveCommand {
+func NewNSMoveCommandWithCommandDescription(commandDef INSScriptCommandDescription) NSMoveCommand {
 	instance := getNSMoveCommandClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCommandDescription:"), commandDef)
 	return NSMoveCommandFromID(rv)
+}
+
+// Deprecated: Use [NewNSMoveCommandWithCommandDescription] instead.
+//
+//go:fix inline
+func NewMoveCommandWithCommandDescription(commandDef INSScriptCommandDescription) NSMoveCommand {
+	return NewNSMoveCommandWithCommandDescription(commandDef)
 }
 
 // Returns a specifier for the object or objects to be moved.

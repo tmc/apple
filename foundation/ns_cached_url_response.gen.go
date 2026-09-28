@@ -150,10 +150,17 @@ func NewCachedURLResponse() CachedURLResponse {
 }
 
 // See: https://developer.apple.com/documentation/Foundation/NSCoding/init(coder:)
-func NewCachedURLResponseWithCoder(coder INSCoder) CachedURLResponse {
+func NewNSCachedURLResponseWithCoder(coder INSCoder) CachedURLResponse {
 	instance := getCachedURLResponseClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return CachedURLResponseFromID(rv)
+}
+
+// Deprecated: Use [NewNSCachedURLResponseWithCoder] instead.
+//
+//go:fix inline
+func NewCachedURLResponseWithCoder(coder INSCoder) CachedURLResponse {
+	return NewNSCachedURLResponseWithCoder(coder)
 }
 
 // Creates a cached URL response instance.
@@ -172,10 +179,17 @@ func NewCachedURLResponseWithCoder(coder INSCoder) CachedURLResponse {
 // and the user info dictionary is set to `nil`.
 //
 // See: https://developer.apple.com/documentation/Foundation/CachedURLResponse/init(response:data:)
-func NewCachedURLResponseWithResponseData(response INSURLResponse, data INSData) CachedURLResponse {
+func NewNSCachedURLResponseWithResponseData(response INSURLResponse, data INSData) CachedURLResponse {
 	instance := getCachedURLResponseClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithResponse:data:"), response, data)
 	return CachedURLResponseFromID(rv)
+}
+
+// Deprecated: Use [NewNSCachedURLResponseWithResponseData] instead.
+//
+//go:fix inline
+func NewCachedURLResponseWithResponseData(response INSURLResponse, data INSData) CachedURLResponse {
+	return NewNSCachedURLResponseWithResponseData(response, data)
 }
 
 // Creates a cached URL response with a given server response, data, user-info
@@ -194,10 +208,17 @@ func NewCachedURLResponseWithResponseData(response INSURLResponse, data INSData)
 // A cached URL response object, containing the response and data.
 //
 // See: https://developer.apple.com/documentation/Foundation/CachedURLResponse/init(response:data:userInfo:storagePolicy:)
-func NewCachedURLResponseWithResponseDataUserInfoStoragePolicy(response INSURLResponse, data INSData, userInfo INSDictionary, storagePolicy NSURLCacheStoragePolicy) CachedURLResponse {
+func NewNSCachedURLResponseWithResponseDataUserInfoStoragePolicy(response INSURLResponse, data INSData, userInfo INSDictionary, storagePolicy NSURLCacheStoragePolicy) CachedURLResponse {
 	instance := getCachedURLResponseClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithResponse:data:userInfo:storagePolicy:"), response, data, userInfo, storagePolicy)
 	return CachedURLResponseFromID(rv)
+}
+
+// Deprecated: Use [NewNSCachedURLResponseWithResponseDataUserInfoStoragePolicy] instead.
+//
+//go:fix inline
+func NewCachedURLResponseWithResponseDataUserInfoStoragePolicy(response INSURLResponse, data INSData, userInfo INSDictionary, storagePolicy NSURLCacheStoragePolicy) CachedURLResponse {
+	return NewNSCachedURLResponseWithResponseDataUserInfoStoragePolicy(response, data, userInfo, storagePolicy)
 }
 
 // Creates a cached URL response instance.

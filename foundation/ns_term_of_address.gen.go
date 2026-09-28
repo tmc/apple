@@ -143,6 +143,13 @@ func NewNSTermOfAddress() NSTermOfAddress {
 	return rv
 }
 
+// Deprecated: Use [NewNSTermOfAddress] instead.
+//
+//go:fix inline
+func NewTermOfAddress() NSTermOfAddress {
+	return NewNSTermOfAddress()
+}
+
 // See: https://developer.apple.com/documentation/Foundation/NSCoding/init(coder:)
 func (t NSTermOfAddress) InitWithCoder(coder INSCoder) NSTermOfAddress {
 	rv := objc.Send[NSTermOfAddress](t.ID, objc.Sel("initWithCoder:"), coder)

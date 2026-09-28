@@ -137,11 +137,25 @@ func NewNSExtensionItem() NSExtensionItem {
 	return rv
 }
 
+// Deprecated: Use [NewNSExtensionItem] instead.
+//
+//go:fix inline
+func NewExtensionItem() NSExtensionItem {
+	return NewNSExtensionItem()
+}
+
 // See: https://developer.apple.com/documentation/Foundation/NSExtensionItem/init(coder:)
-func NewExtensionItemWithCoder(coder INSCoder) NSExtensionItem {
+func NewNSExtensionItemWithCoder(coder INSCoder) NSExtensionItem {
 	instance := getNSExtensionItemClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSExtensionItemFromID(rv)
+}
+
+// Deprecated: Use [NewNSExtensionItemWithCoder] instead.
+//
+//go:fix inline
+func NewExtensionItemWithCoder(coder INSCoder) NSExtensionItem {
+	return NewNSExtensionItemWithCoder(coder)
 }
 
 // Encodes the receiver using a given archiver.

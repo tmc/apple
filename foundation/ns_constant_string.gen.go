@@ -83,6 +83,13 @@ func NewNSConstantString() NSConstantString {
 	return rv
 }
 
+// Deprecated: Use [NewNSConstantString] instead.
+//
+//go:fix inline
+func NewConstantString() NSConstantString {
+	return NewNSConstantString()
+}
+
 // Returns an initialized [NSString] object containing a given number of bytes
 // from a given buffer of bytes interpreted in a given encoding.
 //
@@ -102,10 +109,17 @@ func NewNSConstantString() NSConstantString {
 // specified length a `nil` value is returned.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSString/init(bytes:length:encoding:)
-func NewConstantStringWithBytesLengthEncoding(bytes []byte, encoding NSStringEncoding) NSConstantString {
+func NewNSConstantStringWithBytesLengthEncoding(bytes []byte, encoding NSStringEncoding) NSConstantString {
 	instance := getNSConstantStringClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithBytes:length:encoding:"), objc.BytesPointer(bytes), uint(len(bytes)), encoding)
 	return NSConstantStringFromID(rv)
+}
+
+// Deprecated: Use [NewNSConstantStringWithBytesLengthEncoding] instead.
+//
+//go:fix inline
+func NewConstantStringWithBytesLengthEncoding(bytes []byte, encoding NSStringEncoding) NSConstantString {
+	return NewNSConstantStringWithBytesLengthEncoding(bytes, encoding)
 }
 
 // Returns an initialized [NSString] object that contains a given number of
@@ -136,10 +150,17 @@ func NewConstantStringWithBytesLengthEncoding(bytes []byte, encoding NSStringEnc
 // string with the buffer, without having the buffer deallocated.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSString/init(bytesNoCopy:length:encoding:freeWhenDone:)
-func NewConstantStringWithBytesNoCopyLengthEncodingFreeWhenDone(bytes unsafe.Pointer, len_ uint, encoding NSStringEncoding, freeBuffer bool) NSConstantString {
+func NewNSConstantStringWithBytesNoCopyLengthEncodingFreeWhenDone(bytes unsafe.Pointer, len_ uint, encoding NSStringEncoding, freeBuffer bool) NSConstantString {
 	instance := getNSConstantStringClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithBytesNoCopy:length:encoding:freeWhenDone:"), bytes, len_, encoding, freeBuffer)
 	return NSConstantStringFromID(rv)
+}
+
+// Deprecated: Use [NewNSConstantStringWithBytesNoCopyLengthEncodingFreeWhenDone] instead.
+//
+//go:fix inline
+func NewConstantStringWithBytesNoCopyLengthEncodingFreeWhenDone(bytes unsafe.Pointer, len_ uint, encoding NSStringEncoding, freeBuffer bool) NSConstantString {
+	return NewNSConstantStringWithBytesNoCopyLengthEncodingFreeWhenDone(bytes, len_, encoding, freeBuffer)
 }
 
 // Initializes the receiver, a newly allocated [NSString] object, by
@@ -157,17 +178,31 @@ func NewConstantStringWithBytesNoCopyLengthEncodingFreeWhenDone(bytes unsafe.Poi
 // [NSString.InitWithCStringNoCopyLengthFreeWhenDone].
 //
 // See: https://developer.apple.com/documentation/Foundation/NSString/init(CString:)-vkuo
-func NewConstantStringWithCString(bytes string) NSConstantString {
+func NewNSConstantStringWithCString(bytes string) NSConstantString {
 	instance := getNSConstantStringClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCString:"), unsafe.Pointer(unsafe.StringData(bytes+"\x00")))
 	return NSConstantStringFromID(rv)
 }
 
+// Deprecated: Use [NewNSConstantStringWithCString] instead.
+//
+//go:fix inline
+func NewConstantStringWithCString(bytes string) NSConstantString {
+	return NewNSConstantStringWithCString(bytes)
+}
+
 // See: https://developer.apple.com/documentation/Foundation/NSString/init(cString:encoding:)-20f9h
-func NewConstantStringWithCStringEncoding(nullTerminatedCString string, encoding NSStringEncoding) NSConstantString {
+func NewNSConstantStringWithCStringEncoding(nullTerminatedCString string, encoding NSStringEncoding) NSConstantString {
 	instance := getNSConstantStringClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCString:encoding:"), unsafe.Pointer(unsafe.StringData(nullTerminatedCString+"\x00")), encoding)
 	return NSConstantStringFromID(rv)
+}
+
+// Deprecated: Use [NewNSConstantStringWithCStringEncoding] instead.
+//
+//go:fix inline
+func NewConstantStringWithCStringEncoding(nullTerminatedCString string, encoding NSStringEncoding) NSConstantString {
+	return NewNSConstantStringWithCStringEncoding(nullTerminatedCString, encoding)
 }
 
 // Initializes the receiver, a newly allocated [NSString] object, by
@@ -182,10 +217,17 @@ func NewConstantStringWithCStringEncoding(nullTerminatedCString string, encoding
 // object, which might be different from the original receiver.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSString/init(CString:length:)-5ure3
-func NewConstantStringWithCStringLength(bytes *int8, length int) NSConstantString {
+func NewNSConstantStringWithCStringLength(bytes *int8, length int) NSConstantString {
 	instance := getNSConstantStringClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCString:length:"), bytes, length)
 	return NSConstantStringFromID(rv)
+}
+
+// Deprecated: Use [NewNSConstantStringWithCStringLength] instead.
+//
+//go:fix inline
+func NewConstantStringWithCStringLength(bytes *int8, length int) NSConstantString {
+	return NewNSConstantStringWithCStringLength(bytes, length)
 }
 
 // Initializes the receiver, a newly allocated [NSString] object, by
@@ -211,10 +253,17 @@ func NewConstantStringWithCStringLength(bytes *int8, length int) NSConstantStrin
 // immutable (`const char *`) C-string buffer.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSString/init(CStringNoCopy:length:freeWhenDone:)-86dm2
-func NewConstantStringWithCStringNoCopyLengthFreeWhenDone(bytes *int8, length int, freeBuffer bool) NSConstantString {
+func NewNSConstantStringWithCStringNoCopyLengthFreeWhenDone(bytes *int8, length int, freeBuffer bool) NSConstantString {
 	instance := getNSConstantStringClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCStringNoCopy:length:freeWhenDone:"), bytes, length, freeBuffer)
 	return NSConstantStringFromID(rv)
+}
+
+// Deprecated: Use [NewNSConstantStringWithCStringNoCopyLengthFreeWhenDone] instead.
+//
+//go:fix inline
+func NewConstantStringWithCStringNoCopyLengthFreeWhenDone(bytes *int8, length int, freeBuffer bool) NSConstantString {
+	return NewNSConstantStringWithCStringNoCopyLengthFreeWhenDone(bytes, length, freeBuffer)
 }
 
 // Returns an initialized [NSString] object that contains a given number of
@@ -231,10 +280,17 @@ func NewConstantStringWithCStringNoCopyLengthFreeWhenDone(bytes *int8, length in
 // receiver.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSString/init(characters:length:)
-func NewConstantStringWithCharactersLength(characters Unichar, length uint) NSConstantString {
+func NewNSConstantStringWithCharactersLength(characters Unichar, length uint) NSConstantString {
 	instance := getNSConstantStringClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCharacters:length:"), characters, length)
 	return NSConstantStringFromID(rv)
+}
+
+// Deprecated: Use [NewNSConstantStringWithCharactersLength] instead.
+//
+//go:fix inline
+func NewConstantStringWithCharactersLength(characters Unichar, length uint) NSConstantString {
+	return NewNSConstantStringWithCharactersLength(characters, length)
 }
 
 // Returns an initialized [NSString] object that contains a given number of
@@ -261,17 +317,31 @@ func NewConstantStringWithCharactersLength(characters Unichar, length uint) NSCo
 // string with the buffer, without having the buffer deallocated.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSString/init(charactersNoCopy:length:freeWhenDone:)
-func NewConstantStringWithCharactersNoCopyLengthFreeWhenDone(characters Unichar, length uint, freeBuffer bool) NSConstantString {
+func NewNSConstantStringWithCharactersNoCopyLengthFreeWhenDone(characters Unichar, length uint, freeBuffer bool) NSConstantString {
 	instance := getNSConstantStringClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCharactersNoCopy:length:freeWhenDone:"), characters, length, freeBuffer)
 	return NSConstantStringFromID(rv)
 }
 
+// Deprecated: Use [NewNSConstantStringWithCharactersNoCopyLengthFreeWhenDone] instead.
+//
+//go:fix inline
+func NewConstantStringWithCharactersNoCopyLengthFreeWhenDone(characters Unichar, length uint, freeBuffer bool) NSConstantString {
+	return NewNSConstantStringWithCharactersNoCopyLengthFreeWhenDone(characters, length, freeBuffer)
+}
+
 // See: https://developer.apple.com/documentation/Foundation/NSString/init(coder:)
-func NewConstantStringWithCoder(coder INSCoder) NSConstantString {
+func NewNSConstantStringWithCoder(coder INSCoder) NSConstantString {
 	instance := getNSConstantStringClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSConstantStringFromID(rv)
+}
+
+// Deprecated: Use [NewNSConstantStringWithCoder] instead.
+//
+//go:fix inline
+func NewConstantStringWithCoder(coder INSCoder) NSConstantString {
+	return NewNSConstantStringWithCoder(coder)
 }
 
 // Initializes the receiver, a newly allocated [NSString] object, by reading
@@ -287,10 +357,17 @@ func NewConstantStringWithCoder(coder INSCoder) NSConstantString {
 // receiver, or `nil` if the file can’t be opened.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSString/init(contentsOfFile:)
-func NewConstantStringWithContentsOfFile(path string) NSConstantString {
+func NewNSConstantStringWithContentsOfFile(path string) NSConstantString {
 	instance := getNSConstantStringClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithContentsOfFile:"), objc.String(path))
 	return NSConstantStringFromID(rv)
+}
+
+// Deprecated: Use [NewNSConstantStringWithContentsOfFile] instead.
+//
+//go:fix inline
+func NewConstantStringWithContentsOfFile(path string) NSConstantString {
+	return NewNSConstantStringWithContentsOfFile(path)
 }
 
 // Returns an [NSString] object initialized by reading data from the file at a
@@ -311,7 +388,7 @@ func NewConstantStringWithContentsOfFile(path string) NSConstantString {
 // # Discussion
 //
 // See: https://developer.apple.com/documentation/Foundation/NSString/init(contentsOfFile:encoding:)
-func NewConstantStringWithContentsOfFileEncodingError(path string, enc NSStringEncoding) (NSConstantString, error) {
+func NewNSConstantStringWithContentsOfFileEncodingError(path string, enc NSStringEncoding) (NSConstantString, error) {
 	var errorPtr objc.ID
 	instance := getNSConstantStringClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithContentsOfFile:encoding:error:"), objc.String(path), enc, unsafe.Pointer(&errorPtr))
@@ -323,6 +400,13 @@ func NewConstantStringWithContentsOfFileEncodingError(path string, enc NSStringE
 		return NSConstantString{}, objc.ErrInitFailed
 	}
 	return NSConstantStringFromID(rv), nil
+}
+
+// Deprecated: Use [NewNSConstantStringWithContentsOfFileEncodingError] instead.
+//
+//go:fix inline
+func NewConstantStringWithContentsOfFileEncodingError(path string, enc NSStringEncoding) (NSConstantString, error) {
+	return NewNSConstantStringWithContentsOfFileEncodingError(path, enc)
 }
 
 // Returns an [NSString] object initialized by reading data from the file at a
@@ -344,7 +428,7 @@ func NewConstantStringWithContentsOfFileEncodingError(path string, enc NSStringE
 // # Discussion
 //
 // See: https://developer.apple.com/documentation/Foundation/NSString/init(contentsOfFile:usedEncoding:)
-func NewConstantStringWithContentsOfFileUsedEncodingError(path string, enc *uint) (NSConstantString, error) {
+func NewNSConstantStringWithContentsOfFileUsedEncodingError(path string, enc *uint) (NSConstantString, error) {
 	var errorPtr objc.ID
 	instance := getNSConstantStringClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithContentsOfFile:usedEncoding:error:"), objc.String(path), unsafe.Pointer(enc), unsafe.Pointer(&errorPtr))
@@ -356,6 +440,13 @@ func NewConstantStringWithContentsOfFileUsedEncodingError(path string, enc *uint
 		return NSConstantString{}, objc.ErrInitFailed
 	}
 	return NSConstantStringFromID(rv), nil
+}
+
+// Deprecated: Use [NewNSConstantStringWithContentsOfFileUsedEncodingError] instead.
+//
+//go:fix inline
+func NewConstantStringWithContentsOfFileUsedEncodingError(path string, enc *uint) (NSConstantString, error) {
+	return NewNSConstantStringWithContentsOfFileUsedEncodingError(path, enc)
 }
 
 // Initializes the receiver, a newly allocated [NSString] object, by reading
@@ -371,14 +462,21 @@ func NewConstantStringWithContentsOfFileUsedEncodingError(path string, enc *uint
 // from the original receiver, or `nil` if the location can’t be opened.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSString/init(contentsOfURL:)
-func NewConstantStringWithContentsOfURL(url INSURL) NSConstantString {
+func NewNSConstantStringWithContentsOfURL(url INSURL) NSConstantString {
 	instance := getNSConstantStringClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithContentsOfURL:"), url)
 	return NSConstantStringFromID(rv)
 }
 
+// Deprecated: Use [NewNSConstantStringWithContentsOfURL] instead.
+//
+//go:fix inline
+func NewConstantStringWithContentsOfURL(url INSURL) NSConstantString {
+	return NewNSConstantStringWithContentsOfURL(url)
+}
+
 // See: https://developer.apple.com/documentation/Foundation/NSString/init(contentsOf:encoding:)
-func NewConstantStringWithContentsOfURLEncodingError(url INSURL, enc NSStringEncoding) (NSConstantString, error) {
+func NewNSConstantStringWithContentsOfURLEncodingError(url INSURL, enc NSStringEncoding) (NSConstantString, error) {
 	var errorPtr objc.ID
 	instance := getNSConstantStringClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithContentsOfURL:encoding:error:"), url, enc, unsafe.Pointer(&errorPtr))
@@ -392,8 +490,15 @@ func NewConstantStringWithContentsOfURLEncodingError(url INSURL, enc NSStringEnc
 	return NSConstantStringFromID(rv), nil
 }
 
+// Deprecated: Use [NewNSConstantStringWithContentsOfURLEncodingError] instead.
+//
+//go:fix inline
+func NewConstantStringWithContentsOfURLEncodingError(url INSURL, enc NSStringEncoding) (NSConstantString, error) {
+	return NewNSConstantStringWithContentsOfURLEncodingError(url, enc)
+}
+
 // See: https://developer.apple.com/documentation/Foundation/NSString/init(contentsOf:usedEncoding:)
-func NewConstantStringWithContentsOfURLUsedEncodingError(url INSURL, enc *uint) (NSConstantString, error) {
+func NewNSConstantStringWithContentsOfURLUsedEncodingError(url INSURL, enc *uint) (NSConstantString, error) {
 	var errorPtr objc.ID
 	instance := getNSConstantStringClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithContentsOfURL:usedEncoding:error:"), url, unsafe.Pointer(enc), unsafe.Pointer(&errorPtr))
@@ -405,6 +510,13 @@ func NewConstantStringWithContentsOfURLUsedEncodingError(url INSURL, enc *uint) 
 		return NSConstantString{}, objc.ErrInitFailed
 	}
 	return NSConstantStringFromID(rv), nil
+}
+
+// Deprecated: Use [NewNSConstantStringWithContentsOfURLUsedEncodingError] instead.
+//
+//go:fix inline
+func NewConstantStringWithContentsOfURLUsedEncodingError(url INSURL, enc *uint) (NSConstantString, error) {
+	return NewNSConstantStringWithContentsOfURLUsedEncodingError(url, enc)
 }
 
 // Returns an [NSString] object initialized by converting given data into
@@ -425,10 +537,17 @@ func NewConstantStringWithContentsOfURLUsedEncodingError(url INSURL, enc *uint) 
 // `encoding`).
 //
 // See: https://developer.apple.com/documentation/Foundation/NSString/init(data:encoding:)
-func NewConstantStringWithDataEncoding(data INSData, encoding NSStringEncoding) NSConstantString {
+func NewNSConstantStringWithDataEncoding(data INSData, encoding NSStringEncoding) NSConstantString {
 	instance := getNSConstantStringClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithData:encoding:"), data, encoding)
 	return NSConstantStringFromID(rv)
+}
+
+// Deprecated: Use [NewNSConstantStringWithDataEncoding] instead.
+//
+//go:fix inline
+func NewConstantStringWithDataEncoding(data INSData, encoding NSStringEncoding) NSConstantString {
+	return NewNSConstantStringWithDataEncoding(data, encoding)
 }
 
 // Returns an [NSString] object initialized by using a given format string as
@@ -458,10 +577,17 @@ func NewConstantStringWithDataEncoding(data INSData, encoding NSStringEncoding) 
 //
 // [Formatting String Objects]: https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/Strings/Articles/FormatStrings.html#//apple_ref/doc/uid/20000943
 // [String Format Specifiers]: https://developer.apple.com/library/archive/documentation/CoreFoundation/Conceptual/CFStrings/formatSpecifiers.html#//apple_ref/doc/uid/TP40004265
-func NewConstantStringWithFormat(format string) NSConstantString {
+func NewNSConstantStringWithFormat(format string) NSConstantString {
 	instance := getNSConstantStringClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithFormat:"), objc.String(format))
 	return NSConstantStringFromID(rv)
+}
+
+// Deprecated: Use [NewNSConstantStringWithFormat] instead.
+//
+//go:fix inline
+func NewConstantStringWithFormat(format string) NSConstantString {
+	return NewNSConstantStringWithFormat(format)
 }
 
 // Returns an [NSString] object initialized by using a given format string as
@@ -494,10 +620,17 @@ func NewConstantStringWithFormat(format string) NSConstantString {
 //
 // [Formatting String Objects]: https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/Strings/Articles/FormatStrings.html#//apple_ref/doc/uid/20000943
 // [String Format Specifiers]: https://developer.apple.com/library/archive/documentation/CoreFoundation/Conceptual/CFStrings/formatSpecifiers.html#//apple_ref/doc/uid/TP40004265
-func NewConstantStringWithFormatArguments(format string, argList kernel.VaList) NSConstantString {
+func NewNSConstantStringWithFormatArguments(format string, argList kernel.VaList) NSConstantString {
 	instance := getNSConstantStringClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithFormat:arguments:"), objc.String(format), argList)
 	return NSConstantStringFromID(rv)
+}
+
+// Deprecated: Use [NewNSConstantStringWithFormatArguments] instead.
+//
+//go:fix inline
+func NewConstantStringWithFormatArguments(format string, argList kernel.VaList) NSConstantString {
+	return NewNSConstantStringWithFormatArguments(format, argList)
 }
 
 // Returns an [NSString] object initialized by using a given format string as
@@ -527,10 +660,17 @@ func NewConstantStringWithFormatArguments(format string, argList kernel.VaList) 
 //
 // [Formatting String Objects]: https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/Strings/Articles/FormatStrings.html#//apple_ref/doc/uid/20000943
 // [String Format Specifiers]: https://developer.apple.com/library/archive/documentation/CoreFoundation/Conceptual/CFStrings/formatSpecifiers.html#//apple_ref/doc/uid/TP40004265
-func NewConstantStringWithFormatLocale(format string, locale objectivec.IObject) NSConstantString {
+func NewNSConstantStringWithFormatLocale(format string, locale objectivec.IObject) NSConstantString {
 	instance := getNSConstantStringClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithFormat:locale:"), objc.String(format), locale)
 	return NSConstantStringFromID(rv)
+}
+
+// Deprecated: Use [NewNSConstantStringWithFormatLocale] instead.
+//
+//go:fix inline
+func NewConstantStringWithFormatLocale(format string, locale objectivec.IObject) NSConstantString {
+	return NewNSConstantStringWithFormatLocale(format, locale)
 }
 
 // Returns an [NSString] object initialized by using a given format string as
@@ -572,10 +712,17 @@ func NewConstantStringWithFormatLocale(format string, locale objectivec.IObject)
 // [Formatting String Objects]: https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/Strings/Articles/FormatStrings.html#//apple_ref/doc/uid/20000943
 // [String Format Specifiers]: https://developer.apple.com/library/archive/documentation/CoreFoundation/Conceptual/CFStrings/formatSpecifiers.html#//apple_ref/doc/uid/TP40004265
 // [String Programming Guide]: https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/Strings/introStrings.html#//apple_ref/doc/uid/10000035i
-func NewConstantStringWithFormatLocaleArguments(format string, locale objectivec.IObject, argList kernel.VaList) NSConstantString {
+func NewNSConstantStringWithFormatLocaleArguments(format string, locale objectivec.IObject, argList kernel.VaList) NSConstantString {
 	instance := getNSConstantStringClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithFormat:locale:arguments:"), objc.String(format), locale, argList)
 	return NSConstantStringFromID(rv)
+}
+
+// Deprecated: Use [NewNSConstantStringWithFormatLocaleArguments] instead.
+//
+//go:fix inline
+func NewConstantStringWithFormatLocaleArguments(format string, locale objectivec.IObject, argList kernel.VaList) NSConstantString {
+	return NewNSConstantStringWithFormatLocaleArguments(format, locale, argList)
 }
 
 // Returns an [NSString] object initialized by copying the characters from
@@ -589,21 +736,35 @@ func NewConstantStringWithFormatLocaleArguments(format string, locale objectivec
 // The returned object may be different from the original receiver.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSString/init(string:)-210xa
-func NewConstantStringWithString(aString string) NSConstantString {
+func NewNSConstantStringWithString(aString string) NSConstantString {
 	instance := getNSConstantStringClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithString:"), objc.String(aString))
 	return NSConstantStringFromID(rv)
 }
 
+// Deprecated: Use [NewNSConstantStringWithString] instead.
+//
+//go:fix inline
+func NewConstantStringWithString(aString string) NSConstantString {
+	return NewNSConstantStringWithString(aString)
+}
+
 // See: https://developer.apple.com/documentation/Foundation/NSString/init(utf8String:)-vg2b
-func NewConstantStringWithUTF8String(nullTerminatedCString string) NSConstantString {
+func NewNSConstantStringWithUTF8String(nullTerminatedCString string) NSConstantString {
 	instance := getNSConstantStringClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithUTF8String:"), unsafe.Pointer(unsafe.StringData(nullTerminatedCString+"\x00")))
 	return NSConstantStringFromID(rv)
 }
 
+// Deprecated: Use [NewNSConstantStringWithUTF8String] instead.
+//
+//go:fix inline
+func NewConstantStringWithUTF8String(nullTerminatedCString string) NSConstantString {
+	return NewNSConstantStringWithUTF8String(nullTerminatedCString)
+}
+
 // See: https://developer.apple.com/documentation/Foundation/NSString/initWithValidatedFormat:validFormatSpecifiers:arguments:error:
-func NewConstantStringWithValidatedFormatValidFormatSpecifiersArgumentsError(format string, validFormatSpecifiers string, argList kernel.VaList) (NSConstantString, error) {
+func NewNSConstantStringWithValidatedFormatValidFormatSpecifiersArgumentsError(format string, validFormatSpecifiers string, argList kernel.VaList) (NSConstantString, error) {
 	var errorPtr objc.ID
 	instance := getNSConstantStringClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithValidatedFormat:validFormatSpecifiers:arguments:error:"), objc.String(format), objc.String(validFormatSpecifiers), argList, unsafe.Pointer(&errorPtr))
@@ -617,8 +778,15 @@ func NewConstantStringWithValidatedFormatValidFormatSpecifiersArgumentsError(for
 	return NSConstantStringFromID(rv), nil
 }
 
+// Deprecated: Use [NewNSConstantStringWithValidatedFormatValidFormatSpecifiersArgumentsError] instead.
+//
+//go:fix inline
+func NewConstantStringWithValidatedFormatValidFormatSpecifiersArgumentsError(format string, validFormatSpecifiers string, argList kernel.VaList) (NSConstantString, error) {
+	return NewNSConstantStringWithValidatedFormatValidFormatSpecifiersArgumentsError(format, validFormatSpecifiers, argList)
+}
+
 // See: https://developer.apple.com/documentation/Foundation/NSString/initWithValidatedFormat:validFormatSpecifiers:error:
-func NewConstantStringWithValidatedFormatValidFormatSpecifiersError(format string, validFormatSpecifiers string) (NSConstantString, error) {
+func NewNSConstantStringWithValidatedFormatValidFormatSpecifiersError(format string, validFormatSpecifiers string) (NSConstantString, error) {
 	var errorPtr objc.ID
 	instance := getNSConstantStringClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithValidatedFormat:validFormatSpecifiers:error:"), objc.String(format), objc.String(validFormatSpecifiers), unsafe.Pointer(&errorPtr))
@@ -632,8 +800,15 @@ func NewConstantStringWithValidatedFormatValidFormatSpecifiersError(format strin
 	return NSConstantStringFromID(rv), nil
 }
 
+// Deprecated: Use [NewNSConstantStringWithValidatedFormatValidFormatSpecifiersError] instead.
+//
+//go:fix inline
+func NewConstantStringWithValidatedFormatValidFormatSpecifiersError(format string, validFormatSpecifiers string) (NSConstantString, error) {
+	return NewNSConstantStringWithValidatedFormatValidFormatSpecifiersError(format, validFormatSpecifiers)
+}
+
 // See: https://developer.apple.com/documentation/Foundation/NSString/initWithValidatedFormat:validFormatSpecifiers:locale:arguments:error:
-func NewConstantStringWithValidatedFormatValidFormatSpecifiersLocaleArgumentsError(format string, validFormatSpecifiers string, locale objectivec.IObject, argList kernel.VaList) (NSConstantString, error) {
+func NewNSConstantStringWithValidatedFormatValidFormatSpecifiersLocaleArgumentsError(format string, validFormatSpecifiers string, locale objectivec.IObject, argList kernel.VaList) (NSConstantString, error) {
 	var errorPtr objc.ID
 	instance := getNSConstantStringClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithValidatedFormat:validFormatSpecifiers:locale:arguments:error:"), objc.String(format), objc.String(validFormatSpecifiers), locale, argList, unsafe.Pointer(&errorPtr))
@@ -647,8 +822,15 @@ func NewConstantStringWithValidatedFormatValidFormatSpecifiersLocaleArgumentsErr
 	return NSConstantStringFromID(rv), nil
 }
 
+// Deprecated: Use [NewNSConstantStringWithValidatedFormatValidFormatSpecifiersLocaleArgumentsError] instead.
+//
+//go:fix inline
+func NewConstantStringWithValidatedFormatValidFormatSpecifiersLocaleArgumentsError(format string, validFormatSpecifiers string, locale objectivec.IObject, argList kernel.VaList) (NSConstantString, error) {
+	return NewNSConstantStringWithValidatedFormatValidFormatSpecifiersLocaleArgumentsError(format, validFormatSpecifiers, locale, argList)
+}
+
 // See: https://developer.apple.com/documentation/Foundation/NSString/initWithValidatedFormat:validFormatSpecifiers:locale:error:
-func NewConstantStringWithValidatedFormatValidFormatSpecifiersLocaleError(format string, validFormatSpecifiers string, locale objectivec.IObject) (NSConstantString, error) {
+func NewNSConstantStringWithValidatedFormatValidFormatSpecifiersLocaleError(format string, validFormatSpecifiers string, locale objectivec.IObject) (NSConstantString, error) {
 	var errorPtr objc.ID
 	instance := getNSConstantStringClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithValidatedFormat:validFormatSpecifiers:locale:error:"), objc.String(format), objc.String(validFormatSpecifiers), locale, unsafe.Pointer(&errorPtr))
@@ -660,4 +842,11 @@ func NewConstantStringWithValidatedFormatValidFormatSpecifiersLocaleError(format
 		return NSConstantString{}, objc.ErrInitFailed
 	}
 	return NSConstantStringFromID(rv), nil
+}
+
+// Deprecated: Use [NewNSConstantStringWithValidatedFormatValidFormatSpecifiersLocaleError] instead.
+//
+//go:fix inline
+func NewConstantStringWithValidatedFormatValidFormatSpecifiersLocaleError(format string, validFormatSpecifiers string, locale objectivec.IObject) (NSConstantString, error) {
+	return NewNSConstantStringWithValidatedFormatValidFormatSpecifiersLocaleError(format, validFormatSpecifiers, locale)
 }

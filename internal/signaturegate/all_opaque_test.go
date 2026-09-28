@@ -134,7 +134,6 @@ var allOpaqueRecords = map[string]string{
 	// shipped in the SDK, so there is nothing to adjudicate against on this
 	// machine -- absence of the header is not evidence the rendering is right.
 	"security.CE_SemanticsInformation": "UNADJUDICATED: CSSM headers absent from 25F70",
-	"security.Cssm_tp_authority_id":    "UNADJUDICATED: CSSM headers absent from 25F70",
 }
 
 // allOpaqueRecordsInTree returns every generated record with at least two

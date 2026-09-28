@@ -140,6 +140,13 @@ func NewNSXPCInterface() NSXPCInterface {
 	return rv
 }
 
+// Deprecated: Use [NewNSXPCInterface] instead.
+//
+//go:fix inline
+func NewXPCInterface() NSXPCInterface {
+	return NewNSXPCInterface()
+}
+
 // Returns an NSXPCInterface instance for a given protocol.
 //
 // # Discussion
@@ -149,9 +156,16 @@ func NewNSXPCInterface() NSXPCInterface {
 // the other methods in this class.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSXPCInterface/init(with:)
-func NewXPCInterfaceWithProtocol(protocol_ *objectivec.Protocol) NSXPCInterface {
+func NewNSXPCInterfaceWithProtocol(protocol_ *objectivec.Protocol) NSXPCInterface {
 	rv := objc.Send[objc.ID](objc.ID(getNSXPCInterfaceClass().class), objc.Sel("interfaceWithProtocol:"), protocol_.ID)
 	return NSXPCInterfaceFromID(rv)
+}
+
+// Deprecated: Use [NewNSXPCInterfaceWithProtocol] instead.
+//
+//go:fix inline
+func NewXPCInterfaceWithProtocol(protocol_ *objectivec.Protocol) NSXPCInterface {
+	return NewNSXPCInterfaceWithProtocol(protocol_)
 }
 
 // Returns the current list of allowed classes that can appear within the

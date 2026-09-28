@@ -339,6 +339,13 @@ func NewNSData() NSData {
 	return rv
 }
 
+// Deprecated: Use [NewNSData] instead.
+//
+//go:fix inline
+func NewData() NSData {
+	return NewNSData()
+}
+
 // Initializes a data object with the given Base64 encoded data.
 //
 // base64Data: A Base64, UTF-8 encoded data object.
@@ -361,10 +368,17 @@ func NewNSData() NSData {
 // See: https://developer.apple.com/documentation/Foundation/NSData/init(base64EncodedData:options:)
 //
 // [NSData.Base64DecodingOptions]: https://developer.apple.com/documentation/Foundation/NSData/Base64DecodingOptions
-func NewDataWithBase64EncodedDataOptions(base64Data INSData, options NSDataBase64DecodingOptions) NSData {
+func NewNSDataWithBase64EncodedDataOptions(base64Data INSData, options NSDataBase64DecodingOptions) NSData {
 	instance := getNSDataClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithBase64EncodedData:options:"), base64Data, options)
 	return NSDataFromID(rv)
+}
+
+// Deprecated: Use [NewNSDataWithBase64EncodedDataOptions] instead.
+//
+//go:fix inline
+func NewDataWithBase64EncodedDataOptions(base64Data INSData, options NSDataBase64DecodingOptions) NSData {
+	return NewNSDataWithBase64EncodedDataOptions(base64Data, options)
 }
 
 // Initializes a data object with the given Base64 encoded string.
@@ -389,10 +403,17 @@ func NewDataWithBase64EncodedDataOptions(base64Data INSData, options NSDataBase6
 // See: https://developer.apple.com/documentation/Foundation/NSData/init(base64EncodedString:options:)
 //
 // [NSData.Base64DecodingOptions]: https://developer.apple.com/documentation/Foundation/NSData/Base64DecodingOptions
-func NewDataWithBase64EncodedStringOptions(base64String string, options NSDataBase64DecodingOptions) NSData {
+func NewNSDataWithBase64EncodedStringOptions(base64String string, options NSDataBase64DecodingOptions) NSData {
 	instance := getNSDataClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithBase64EncodedString:options:"), objc.String(base64String), options)
 	return NSDataFromID(rv)
+}
+
+// Deprecated: Use [NewNSDataWithBase64EncodedStringOptions] instead.
+//
+//go:fix inline
+func NewDataWithBase64EncodedStringOptions(base64String string, options NSDataBase64DecodingOptions) NSData {
+	return NewNSDataWithBase64EncodedStringOptions(base64String, options)
 }
 
 // Initializes a data object initialized with the given Base64 encoded string.
@@ -413,10 +434,17 @@ func NewDataWithBase64EncodedStringOptions(base64String string, options NSDataBa
 // unknown characters.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSData/init(base64Encoding:)
-func NewDataWithBase64Encoding(base64String string) NSData {
+func NewNSDataWithBase64Encoding(base64String string) NSData {
 	instance := getNSDataClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithBase64Encoding:"), objc.String(base64String))
 	return NSDataFromID(rv)
+}
+
+// Deprecated: Use [NewNSDataWithBase64Encoding] instead.
+//
+//go:fix inline
+func NewDataWithBase64Encoding(base64String string) NSData {
+	return NewNSDataWithBase64Encoding(base64String)
 }
 
 // Initializes a data object filled with a given number of bytes copied from a
@@ -429,10 +457,17 @@ func NewDataWithBase64Encoding(base64String string) NSData {
 // original receiver.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSData/init(bytes:length:)
-func NewDataWithBytesLength(bytes []byte) NSData {
+func NewNSDataWithBytesLength(bytes []byte) NSData {
 	instance := getNSDataClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithBytes:length:"), objc.BytesPointer(bytes), uint(len(bytes)))
 	return NSDataFromID(rv)
+}
+
+// Deprecated: Use [NewNSDataWithBytesLength] instead.
+//
+//go:fix inline
+func NewDataWithBytesLength(bytes []byte) NSData {
+	return NewNSDataWithBytesLength(bytes)
 }
 
 // Initializes a data object filled with a given number of bytes of data from
@@ -457,10 +492,17 @@ func NewDataWithBytesLength(bytes []byte) NSData {
 // with `malloc`.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSData/init(bytesNoCopy:length:)
-func NewDataWithBytesNoCopyLength(bytes unsafe.Pointer, length uint) NSData {
+func NewNSDataWithBytesNoCopyLength(bytes unsafe.Pointer, length uint) NSData {
 	instance := getNSDataClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithBytesNoCopy:length:"), bytes, length)
 	return NSDataFromID(rv)
+}
+
+// Deprecated: Use [NewNSDataWithBytesNoCopyLength] instead.
+//
+//go:fix inline
+func NewDataWithBytesNoCopyLength(bytes unsafe.Pointer, length uint) NSData {
+	return NewNSDataWithBytesNoCopyLength(bytes, length)
 }
 
 // Initializes a newly allocated data object by adding the given number of
@@ -476,17 +518,31 @@ func NewDataWithBytesNoCopyLength(bytes unsafe.Pointer, length uint) NSData {
 // frees it on deallocation.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSData/init(bytesNoCopy:length:freeWhenDone:)
-func NewDataWithBytesNoCopyLengthFreeWhenDone(bytes unsafe.Pointer, length uint, b bool) NSData {
+func NewNSDataWithBytesNoCopyLengthFreeWhenDone(bytes unsafe.Pointer, length uint, b bool) NSData {
 	instance := getNSDataClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithBytesNoCopy:length:freeWhenDone:"), bytes, length, b)
 	return NSDataFromID(rv)
 }
 
+// Deprecated: Use [NewNSDataWithBytesNoCopyLengthFreeWhenDone] instead.
+//
+//go:fix inline
+func NewDataWithBytesNoCopyLengthFreeWhenDone(bytes unsafe.Pointer, length uint, b bool) NSData {
+	return NewNSDataWithBytesNoCopyLengthFreeWhenDone(bytes, length, b)
+}
+
 // See: https://developer.apple.com/documentation/Foundation/NSData/init(coder:)
-func NewDataWithCoder(coder INSCoder) NSData {
+func NewNSDataWithCoder(coder INSCoder) NSData {
 	instance := getNSDataClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSDataFromID(rv)
+}
+
+// Deprecated: Use [NewNSDataWithCoder] instead.
+//
+//go:fix inline
+func NewDataWithCoder(coder INSCoder) NSData {
+	return NewNSDataWithCoder(coder)
 }
 
 // Initializes a data object with the content of the file at a given path.
@@ -504,10 +560,17 @@ func NewDataWithCoder(coder INSCoder) NSData {
 // [NSPurgeableData.InitWithContentsOfFileOptionsError] with no options.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSData/init(contentsOfFile:)
-func NewDataWithContentsOfFile(path string) NSData {
+func NewNSDataWithContentsOfFile(path string) NSData {
 	instance := getNSDataClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithContentsOfFile:"), objc.String(path))
 	return NSDataFromID(rv)
+}
+
+// Deprecated: Use [NewNSDataWithContentsOfFile] instead.
+//
+//go:fix inline
+func NewDataWithContentsOfFile(path string) NSData {
+	return NewNSDataWithContentsOfFile(path)
 }
 
 // Initializes a data object with the content of the file at a given path.
@@ -527,7 +590,7 @@ func NewDataWithContentsOfFile(path string) NSData {
 // See: https://developer.apple.com/documentation/Foundation/NSData/init(contentsOfFile:options:)
 //
 // [NSData.ReadingOptions]: https://developer.apple.com/documentation/Foundation/NSData/ReadingOptions
-func NewDataWithContentsOfFileOptionsError(path string, readOptionsMask NSDataReadingOptions) (NSData, error) {
+func NewNSDataWithContentsOfFileOptionsError(path string, readOptionsMask NSDataReadingOptions) (NSData, error) {
 	var errorPtr objc.ID
 	instance := getNSDataClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithContentsOfFile:options:error:"), objc.String(path), readOptionsMask, unsafe.Pointer(&errorPtr))
@@ -541,15 +604,53 @@ func NewDataWithContentsOfFileOptionsError(path string, readOptionsMask NSDataRe
 	return NSDataFromID(rv), nil
 }
 
+// Deprecated: Use [NewNSDataWithContentsOfFileOptionsError] instead.
+//
+//go:fix inline
+func NewDataWithContentsOfFileOptionsError(path string, readOptionsMask NSDataReadingOptions) (NSData, error) {
+	return NewNSDataWithContentsOfFileOptionsError(path, readOptionsMask)
+}
+
+// Initializes a data object with the contents of the mapped file specified by
+// a given path.
+//
+// path: The absolute path of the file from which to read data.
+//
+// # Return Value
+//
+// A data object initialized by reading into it the mapped file specified by
+// `path`.
+//
+// See: https://developer.apple.com/documentation/Foundation/NSData/init(contentsOfMappedFile:)
+func NewNSDataWithContentsOfMappedFile(path string) NSData {
+	instance := getNSDataClass().Alloc()
+	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithContentsOfMappedFile:"), objc.String(path))
+	return NSDataFromID(rv)
+}
+
+// Deprecated: Use [NewNSDataWithContentsOfMappedFile] instead.
+//
+//go:fix inline
+func NewDataWithContentsOfMappedFile(path string) NSData {
+	return NewNSDataWithContentsOfMappedFile(path)
+}
+
 // See: https://developer.apple.com/documentation/Foundation/NSData/init(contentsOf:)
-func NewDataWithContentsOfURL(url INSURL) NSData {
+func NewNSDataWithContentsOfURL(url INSURL) NSData {
 	instance := getNSDataClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithContentsOfURL:"), url)
 	return NSDataFromID(rv)
 }
 
+// Deprecated: Use [NewNSDataWithContentsOfURL] instead.
+//
+//go:fix inline
+func NewDataWithContentsOfURL(url INSURL) NSData {
+	return NewNSDataWithContentsOfURL(url)
+}
+
 // See: https://developer.apple.com/documentation/Foundation/NSData/init(contentsOf:options:)
-func NewDataWithContentsOfURLOptionsError(url INSURL, readOptionsMask NSDataReadingOptions) (NSData, error) {
+func NewNSDataWithContentsOfURLOptionsError(url INSURL, readOptionsMask NSDataReadingOptions) (NSData, error) {
 	var errorPtr objc.ID
 	instance := getNSDataClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithContentsOfURL:options:error:"), url, readOptionsMask, unsafe.Pointer(&errorPtr))
@@ -563,6 +664,13 @@ func NewDataWithContentsOfURLOptionsError(url INSURL, readOptionsMask NSDataRead
 	return NSDataFromID(rv), nil
 }
 
+// Deprecated: Use [NewNSDataWithContentsOfURLOptionsError] instead.
+//
+//go:fix inline
+func NewDataWithContentsOfURLOptionsError(url INSURL, readOptionsMask NSDataReadingOptions) (NSData, error) {
+	return NewNSDataWithContentsOfURLOptionsError(url, readOptionsMask)
+}
+
 // Initializes a data object with the contents of another data object.
 //
 // data: A data object.
@@ -572,10 +680,17 @@ func NewDataWithContentsOfURLOptionsError(url INSURL, readOptionsMask NSDataRead
 // A data object initialized with the contents `data`.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSData/init(data:)
-func NewDataWithData(data INSData) NSData {
+func NewNSDataWithData(data INSData) NSData {
 	instance := getNSDataClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithData:"), data)
 	return NSDataFromID(rv)
+}
+
+// Deprecated: Use [NewNSDataWithData] instead.
+//
+//go:fix inline
+func NewDataWithData(data INSData) NSData {
+	return NewNSDataWithData(data)
 }
 
 // Initializes a data object filled with a given number of bytes copied from a

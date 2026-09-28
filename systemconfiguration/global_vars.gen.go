@@ -168,6 +168,12 @@ var (
 	//
 	// See: https://developer.apple.com/documentation/SystemConfiguration/kSCEntNetPPPoE-swift.var
 	KSCEntNetPPPoE string
+	// KSCEntNetPPTP is the network entity key for the [PPTP] dictionary.
+	//
+	// Deprecated: Deprecated since macOS 10.12. No longer supported
+	//
+	// See: https://developer.apple.com/documentation/SystemConfiguration/kSCEntNetPPTP-swift.var
+	KSCEntNetPPTP string
 	// KSCEntNetProxies is the network entity key for the [Proxies] dictionary.
 	//
 	// See: https://developer.apple.com/documentation/SystemConfiguration/kSCEntNetProxies-swift.var
@@ -212,6 +218,12 @@ var (
 	//
 	// See: https://developer.apple.com/documentation/SystemConfiguration/kSCNetworkInterfaceTypeIPv4
 	KSCNetworkInterfaceTypeIPv4 string
+	// KSCNetworkInterfaceTypeIrDA is the IrDA interface.
+	//
+	// Deprecated: Deprecated since macOS 12.0. No longer supported
+	//
+	// See: https://developer.apple.com/documentation/SystemConfiguration/kSCNetworkInterfaceTypeIrDA
+	KSCNetworkInterfaceTypeIrDA string
 	// KSCNetworkInterfaceTypeL2TP is the L2TP interface.
 	//
 	// See: https://developer.apple.com/documentation/SystemConfiguration/kSCNetworkInterfaceTypeL2TP
@@ -224,6 +236,12 @@ var (
 	//
 	// See: https://developer.apple.com/documentation/SystemConfiguration/kSCNetworkInterfaceTypePPP
 	KSCNetworkInterfaceTypePPP string
+	// KSCNetworkInterfaceTypePPTP is the PPTP interface.
+	//
+	// Deprecated: Deprecated since macOS 10.12. No longer supported
+	//
+	// See: https://developer.apple.com/documentation/SystemConfiguration/kSCNetworkInterfaceTypePPTP
+	KSCNetworkInterfaceTypePPTP string
 	// KSCNetworkInterfaceTypeSerial is the serial interface.
 	//
 	// See: https://developer.apple.com/documentation/SystemConfiguration/kSCNetworkInterfaceTypeSerial
@@ -284,6 +302,48 @@ var (
 	//
 	// See: https://developer.apple.com/documentation/SystemConfiguration/kSCPropNet6to4Relay-swift.var
 	KSCPropNet6to4Relay string
+	// KSCPropNetAirPortAllowNetCreation is the AirPort key [AllowNetCreation], whose value is of type [CFNumber] and is equal to `0` or `1`.
+	//
+	// Deprecated: Deprecated since macOS 10.9.
+	//
+	// See: https://developer.apple.com/documentation/SystemConfiguration/kSCPropNetAirPortAllowNetCreation-c.var
+	KSCPropNetAirPortAllowNetCreation string
+	// KSCPropNetAirPortAuthPassword is the AirPort key [AuthPassword], whose value is of type [CFData].
+	//
+	// Deprecated: Deprecated since macOS 10.9.
+	//
+	// See: https://developer.apple.com/documentation/SystemConfiguration/kSCPropNetAirPortAuthPassword-c.var
+	KSCPropNetAirPortAuthPassword string
+	// KSCPropNetAirPortAuthPasswordEncryption is the AirPort key [AuthPasswordEncryption], whose value is of type [CFString].
+	//
+	// Deprecated: Deprecated since macOS 10.9.
+	//
+	// See: https://developer.apple.com/documentation/SystemConfiguration/kSCPropNetAirPortAuthPasswordEncryption-c.var
+	KSCPropNetAirPortAuthPasswordEncryption string
+	// KSCPropNetAirPortJoinMode is the AirPort key [JoinMode], whose value is of type [CFString].
+	//
+	// Deprecated: Deprecated since macOS 10.9.
+	//
+	// See: https://developer.apple.com/documentation/SystemConfiguration/kSCPropNetAirPortJoinMode-c.var
+	KSCPropNetAirPortJoinMode string
+	// KSCPropNetAirPortPowerEnabled is the AirPort key [PowerEnabled], whose value is of type [CFNumber] and is equal to `0` or `1`.
+	//
+	// Deprecated: Deprecated since macOS 10.9.
+	//
+	// See: https://developer.apple.com/documentation/SystemConfiguration/kSCPropNetAirPortPowerEnabled-c.var
+	KSCPropNetAirPortPowerEnabled string
+	// KSCPropNetAirPortPreferredNetwork is the AirPort key [PreferredNetwork], whose value is of type [CFString].
+	//
+	// Deprecated: Deprecated since macOS 10.9.
+	//
+	// See: https://developer.apple.com/documentation/SystemConfiguration/kSCPropNetAirPortPreferredNetwork-c.var
+	KSCPropNetAirPortPreferredNetwork string
+	// KSCPropNetAirPortSavePasswords is the AirPort key [SavePasswords], whose value is of type [CFNumber] and is equal to `0` or `1`.
+	//
+	// Deprecated: Deprecated since macOS 10.9.
+	//
+	// See: https://developer.apple.com/documentation/SystemConfiguration/kSCPropNetAirPortSavePasswords-c.var
+	KSCPropNetAirPortSavePasswords string
 	// KSCPropNetDNSDomainName is the DNS key [DomainName], whose value is of type [CFString].
 	//
 	// See: https://developer.apple.com/documentation/SystemConfiguration/kSCPropNetDNSDomainName-swift.var
@@ -452,6 +512,12 @@ var (
 	//
 	// See: https://developer.apple.com/documentation/SystemConfiguration/kSCPropNetInterfaceSubType-swift.var
 	KSCPropNetInterfaceSubType string
+	// KSCPropNetInterfaceSupportsModemOnHold is the Interface key [SupportsModemOnHold], whose value is of type [CFNumber] and is equal to `0` or `1`.
+	//
+	// Deprecated: Deprecated since macOS 10.13. No longer supported
+	//
+	// See: https://developer.apple.com/documentation/SystemConfiguration/kSCPropNetInterfaceSupportsModemOnHold-swift.var
+	KSCPropNetInterfaceSupportsModemOnHold string
 	// KSCPropNetInterfaceType is the Interface key [Type], whose value is of type [CFString].
 	//
 	// See: https://developer.apple.com/documentation/SystemConfiguration/kSCPropNetInterfaceType-swift.var
@@ -568,6 +634,12 @@ var (
 	//
 	// See: https://developer.apple.com/documentation/SystemConfiguration/kSCPropNetPPPACSPEnabled-swift.var
 	KSCPropNetPPPACSPEnabled string
+	// KSCPropNetPPPAuthEAPPlugins is the PPP key [AuthEAPPlugins], whose value is of type [CFArray], containing elements of type [CFString].
+	//
+	// Deprecated: Deprecated since macOS 10.15. No longer supported
+	//
+	// See: https://developer.apple.com/documentation/SystemConfiguration/kSCPropNetPPPAuthEAPPlugins-swift.var
+	KSCPropNetPPPAuthEAPPlugins string
 	// KSCPropNetPPPAuthName is the PPP key [AuthName], whose value is of type [CFString].
 	//
 	// See: https://developer.apple.com/documentation/SystemConfiguration/kSCPropNetPPPAuthName-swift.var
@@ -736,6 +808,12 @@ var (
 	//
 	// See: https://developer.apple.com/documentation/SystemConfiguration/kSCPropNetPPPOverridePrimary-swift.var
 	KSCPropNetPPPOverridePrimary string
+	// KSCPropNetPPPPlugins is the PPP key [Plugins], whose value is of type [CFArray], containing elements of type [CFString].
+	//
+	// Deprecated: Deprecated since macOS 10.15. No longer supported
+	//
+	// See: https://developer.apple.com/documentation/SystemConfiguration/kSCPropNetPPPPlugins-swift.var
+	KSCPropNetPPPPlugins string
 	// KSCPropNetPPPRetryConnectTime is the PPP key [RetryConnectTime], whose value is of type [CFNumber].
 	//
 	// See: https://developer.apple.com/documentation/SystemConfiguration/kSCPropNetPPPRetryConnectTime-swift.var
@@ -876,6 +954,12 @@ var (
 	//
 	// See: https://developer.apple.com/documentation/SystemConfiguration/kSCPropNetSMBNetBIOSNodeType-swift.var
 	KSCPropNetSMBNetBIOSNodeType string
+	// KSCPropNetSMBNetBIOSScope is the SMB key [NetBIOSScope], whose value is of type [CFString].
+	//
+	// Deprecated: Deprecated since macOS 10.7.
+	//
+	// See: https://developer.apple.com/documentation/SystemConfiguration/kSCPropNetSMBNetBIOSScope-c.var
+	KSCPropNetSMBNetBIOSScope string
 	// KSCPropNetSMBWINSAddresses is the SMB key [WINSAddresses], whose value is of type [CFArray], containing elements of type [CFString].
 	//
 	// See: https://developer.apple.com/documentation/SystemConfiguration/kSCPropNetSMBWINSAddresses-swift.var
@@ -900,6 +984,24 @@ var (
 	//
 	// See: https://developer.apple.com/documentation/SystemConfiguration/kSCPropUserDefinedName-swift.var
 	KSCPropUserDefinedName string
+	// KSCPropUsersConsoleUserGID is the deprecated key GID.
+	//
+	// Deprecated: Deprecated since macOS 10.4.
+	//
+	// See: https://developer.apple.com/documentation/SystemConfiguration/kSCPropUsersConsoleUserGID-c.var
+	KSCPropUsersConsoleUserGID string
+	// KSCPropUsersConsoleUserName is the deprecated key Name.
+	//
+	// Deprecated: Deprecated since macOS 10.4.
+	//
+	// See: https://developer.apple.com/documentation/SystemConfiguration/kSCPropUsersConsoleUserName-c.var
+	KSCPropUsersConsoleUserName string
+	// KSCPropUsersConsoleUserUID is the deprecated key UID.
+	//
+	// Deprecated: Deprecated since macOS 10.4.
+	//
+	// See: https://developer.apple.com/documentation/SystemConfiguration/kSCPropUsersConsoleUserUID-c.var
+	KSCPropUsersConsoleUserUID string
 	// KSCPropVersion is the generic key [Version], whose value is of type [CFString].
 	//
 	// See: https://developer.apple.com/documentation/SystemConfiguration/kSCPropVersion-swift.var
@@ -912,6 +1014,42 @@ var (
 	//
 	// See: https://developer.apple.com/documentation/SystemConfiguration/kSCResvLink-swift.var
 	KSCResvLink string
+	// KSCValNetAirPortAuthPasswordEncryptionKeychain is the deprecated value Keychain.
+	//
+	// Deprecated: Deprecated since macOS 10.9.
+	//
+	// See: https://developer.apple.com/documentation/SystemConfiguration/kSCValNetAirPortAuthPasswordEncryptionKeychain-c.var
+	KSCValNetAirPortAuthPasswordEncryptionKeychain string
+	// KSCValNetAirPortJoinModeAutomatic is the deprecated value Automatic.
+	//
+	// Deprecated: Deprecated since macOS 10.9.
+	//
+	// See: https://developer.apple.com/documentation/SystemConfiguration/kSCValNetAirPortJoinModeAutomatic-c.var
+	KSCValNetAirPortJoinModeAutomatic string
+	// KSCValNetAirPortJoinModePreferred is the deprecated value Preferred.
+	//
+	// Deprecated: Deprecated since macOS 10.9.
+	//
+	// See: https://developer.apple.com/documentation/SystemConfiguration/kSCValNetAirPortJoinModePreferred-c.var
+	KSCValNetAirPortJoinModePreferred string
+	// KSCValNetAirPortJoinModeRanked is the deprecated value Ranked.
+	//
+	// Deprecated: Deprecated since macOS 10.9.
+	//
+	// See: https://developer.apple.com/documentation/SystemConfiguration/kSCValNetAirPortJoinModeRanked-c.var
+	KSCValNetAirPortJoinModeRanked string
+	// KSCValNetAirPortJoinModeRecent is the deprecated value Recent.
+	//
+	// Deprecated: Deprecated since macOS 10.9.
+	//
+	// See: https://developer.apple.com/documentation/SystemConfiguration/kSCValNetAirPortJoinModeRecent-c.var
+	KSCValNetAirPortJoinModeRecent string
+	// KSCValNetAirPortJoinModeStrongest is the deprecated value Strongest.
+	//
+	// Deprecated: Deprecated since macOS 10.9.
+	//
+	// See: https://developer.apple.com/documentation/SystemConfiguration/kSCValNetAirPortJoinModeStrongest-c.var
+	KSCValNetAirPortJoinModeStrongest string
 	// KSCValNetIPSecAuthenticationMethodCertificate is the constant value Certificate.
 	//
 	// See: https://developer.apple.com/documentation/SystemConfiguration/kSCValNetIPSecAuthenticationMethodCertificate-swift.var
@@ -1000,6 +1138,12 @@ var (
 	//
 	// See: https://developer.apple.com/documentation/SystemConfiguration/kSCValNetInterfaceSubTypePPPoE-swift.var
 	KSCValNetInterfaceSubTypePPPoE string
+	// KSCValNetInterfaceSubTypePPTP is the constant value PPTP.
+	//
+	// Deprecated: Deprecated since macOS 10.12. No longer supported
+	//
+	// See: https://developer.apple.com/documentation/SystemConfiguration/kSCValNetInterfaceSubTypePPTP-swift.var
+	KSCValNetInterfaceSubTypePPTP string
 	// KSCValNetInterfaceType6to4 is the constant value 6to4.
 	//
 	// See: https://developer.apple.com/documentation/SystemConfiguration/kSCValNetInterfaceType6to4-swift.var
@@ -1510,6 +1654,16 @@ func init() {
 		}
 	}
 
+	if ptr, err := purego.Dlsym(frameworkHandle, "kSCEntNetPPTP"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				KSCEntNetPPTP = objc.GoString(cstr)
+			}
+		}
+	}
+
 	if ptr, err := purego.Dlsym(frameworkHandle, "kSCEntNetProxies"); err == nil && ptr != 0 {
 		nsStringID := objc.IDValueAt(ptr)
 		if nsStringID != 0 {
@@ -1624,6 +1778,16 @@ func init() {
 		}
 	}
 
+	if ptr, err := purego.Dlsym(frameworkHandle, "kSCNetworkInterfaceTypeIrDA"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				KSCNetworkInterfaceTypeIrDA = objc.GoString(cstr)
+			}
+		}
+	}
+
 	if ptr, err := purego.Dlsym(frameworkHandle, "kSCNetworkInterfaceTypeL2TP"); err == nil && ptr != 0 {
 		nsStringID := objc.IDValueAt(ptr)
 		if nsStringID != 0 {
@@ -1650,6 +1814,16 @@ func init() {
 			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
 			if cstr != nil {
 				KSCNetworkInterfaceTypePPP = objc.GoString(cstr)
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "kSCNetworkInterfaceTypePPTP"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				KSCNetworkInterfaceTypePPTP = objc.GoString(cstr)
 			}
 		}
 	}
@@ -1800,6 +1974,76 @@ func init() {
 			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
 			if cstr != nil {
 				KSCPropNet6to4Relay = objc.GoString(cstr)
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "kSCPropNetAirPortAllowNetCreation"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				KSCPropNetAirPortAllowNetCreation = objc.GoString(cstr)
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "kSCPropNetAirPortAuthPassword"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				KSCPropNetAirPortAuthPassword = objc.GoString(cstr)
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "kSCPropNetAirPortAuthPasswordEncryption"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				KSCPropNetAirPortAuthPasswordEncryption = objc.GoString(cstr)
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "kSCPropNetAirPortJoinMode"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				KSCPropNetAirPortJoinMode = objc.GoString(cstr)
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "kSCPropNetAirPortPowerEnabled"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				KSCPropNetAirPortPowerEnabled = objc.GoString(cstr)
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "kSCPropNetAirPortPreferredNetwork"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				KSCPropNetAirPortPreferredNetwork = objc.GoString(cstr)
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "kSCPropNetAirPortSavePasswords"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				KSCPropNetAirPortSavePasswords = objc.GoString(cstr)
 			}
 		}
 	}
@@ -2224,6 +2468,16 @@ func init() {
 		}
 	}
 
+	if ptr, err := purego.Dlsym(frameworkHandle, "kSCPropNetInterfaceSupportsModemOnHold"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				KSCPropNetInterfaceSupportsModemOnHold = objc.GoString(cstr)
+			}
+		}
+	}
+
 	if ptr, err := purego.Dlsym(frameworkHandle, "kSCPropNetInterfaceType"); err == nil && ptr != 0 {
 		nsStringID := objc.IDValueAt(ptr)
 		if nsStringID != 0 {
@@ -2510,6 +2764,16 @@ func init() {
 			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
 			if cstr != nil {
 				KSCPropNetPPPACSPEnabled = objc.GoString(cstr)
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "kSCPropNetPPPAuthEAPPlugins"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				KSCPropNetPPPAuthEAPPlugins = objc.GoString(cstr)
 			}
 		}
 	}
@@ -2934,6 +3198,16 @@ func init() {
 		}
 	}
 
+	if ptr, err := purego.Dlsym(frameworkHandle, "kSCPropNetPPPPlugins"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				KSCPropNetPPPPlugins = objc.GoString(cstr)
+			}
+		}
+	}
+
 	if ptr, err := purego.Dlsym(frameworkHandle, "kSCPropNetPPPRetryConnectTime"); err == nil && ptr != 0 {
 		nsStringID := objc.IDValueAt(ptr)
 		if nsStringID != 0 {
@@ -3314,6 +3588,16 @@ func init() {
 		}
 	}
 
+	if ptr, err := purego.Dlsym(frameworkHandle, "kSCPropNetSMBNetBIOSScope"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				KSCPropNetSMBNetBIOSScope = objc.GoString(cstr)
+			}
+		}
+	}
+
 	if ptr, err := purego.Dlsym(frameworkHandle, "kSCPropNetSMBWINSAddresses"); err == nil && ptr != 0 {
 		nsStringID := objc.IDValueAt(ptr)
 		if nsStringID != 0 {
@@ -3374,6 +3658,36 @@ func init() {
 		}
 	}
 
+	if ptr, err := purego.Dlsym(frameworkHandle, "kSCPropUsersConsoleUserGID"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				KSCPropUsersConsoleUserGID = objc.GoString(cstr)
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "kSCPropUsersConsoleUserName"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				KSCPropUsersConsoleUserName = objc.GoString(cstr)
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "kSCPropUsersConsoleUserUID"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				KSCPropUsersConsoleUserUID = objc.GoString(cstr)
+			}
+		}
+	}
+
 	if ptr, err := purego.Dlsym(frameworkHandle, "kSCPropVersion"); err == nil && ptr != 0 {
 		nsStringID := objc.IDValueAt(ptr)
 		if nsStringID != 0 {
@@ -3400,6 +3714,66 @@ func init() {
 			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
 			if cstr != nil {
 				KSCResvLink = objc.GoString(cstr)
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "kSCValNetAirPortAuthPasswordEncryptionKeychain"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				KSCValNetAirPortAuthPasswordEncryptionKeychain = objc.GoString(cstr)
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "kSCValNetAirPortJoinModeAutomatic"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				KSCValNetAirPortJoinModeAutomatic = objc.GoString(cstr)
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "kSCValNetAirPortJoinModePreferred"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				KSCValNetAirPortJoinModePreferred = objc.GoString(cstr)
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "kSCValNetAirPortJoinModeRanked"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				KSCValNetAirPortJoinModeRanked = objc.GoString(cstr)
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "kSCValNetAirPortJoinModeRecent"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				KSCValNetAirPortJoinModeRecent = objc.GoString(cstr)
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "kSCValNetAirPortJoinModeStrongest"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				KSCValNetAirPortJoinModeStrongest = objc.GoString(cstr)
 			}
 		}
 	}
@@ -3620,6 +3994,16 @@ func init() {
 			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
 			if cstr != nil {
 				KSCValNetInterfaceSubTypePPPoE = objc.GoString(cstr)
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "kSCValNetInterfaceSubTypePPTP"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				KSCValNetInterfaceSubTypePPTP = objc.GoString(cstr)
 			}
 		}
 	}

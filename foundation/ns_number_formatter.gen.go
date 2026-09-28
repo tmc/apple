@@ -753,10 +753,17 @@ func NewNumberFormatter() NumberFormatter {
 }
 
 // See: https://developer.apple.com/documentation/Foundation/NSCoding/init(coder:)
-func NewNumberFormatterWithCoder(coder INSCoder) NumberFormatter {
+func NewNSNumberFormatterWithCoder(coder INSCoder) NumberFormatter {
 	instance := getNumberFormatterClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NumberFormatterFromID(rv)
+}
+
+// Deprecated: Use [NewNSNumberFormatterWithCoder] instead.
+//
+//go:fix inline
+func NewNumberFormatterWithCoder(coder INSCoder) NumberFormatter {
+	return NewNSNumberFormatterWithCoder(coder)
 }
 
 // Returns an [NSNumber] object created by parsing a given string.

@@ -470,10 +470,17 @@ func NewProgress() Progress {
 // This is the designated initializer for the [NSProgress] class.
 //
 // See: https://developer.apple.com/documentation/Foundation/Progress/init(parent:userInfo:)
-func NewProgressWithParentUserInfo(parentProgressOrNil INSProgress, userInfoOrNil INSDictionary) Progress {
+func NewNSProgressWithParentUserInfo(parentProgressOrNil INSProgress, userInfoOrNil INSDictionary) Progress {
 	instance := getProgressClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithParent:userInfo:"), parentProgressOrNil, userInfoOrNil)
 	return ProgressFromID(rv)
+}
+
+// Deprecated: Use [NewNSProgressWithParentUserInfo] instead.
+//
+//go:fix inline
+func NewProgressWithParentUserInfo(parentProgressOrNil INSProgress, userInfoOrNil INSDictionary) Progress {
+	return NewNSProgressWithParentUserInfo(parentProgressOrNil, userInfoOrNil)
 }
 
 // Creates and returns a progress instance.
@@ -501,9 +508,16 @@ func NewProgressWithParentUserInfo(parentProgressOrNil INSProgress, userInfoOrNi
 // See: https://developer.apple.com/documentation/Foundation/Progress/init(totalUnitCount:)
 //
 // [dispatch_async]: https://developer.apple.com/documentation/Dispatch/dispatch_async
-func NewProgressWithTotalUnitCount(unitCount int64) Progress {
+func NewNSProgressWithTotalUnitCount(unitCount int64) Progress {
 	rv := objc.Send[objc.ID](objc.ID(getProgressClass().class), objc.Sel("progressWithTotalUnitCount:"), unitCount)
 	return ProgressFromID(rv)
+}
+
+// Deprecated: Use [NewNSProgressWithTotalUnitCount] instead.
+//
+//go:fix inline
+func NewProgressWithTotalUnitCount(unitCount int64) Progress {
+	return NewNSProgressWithTotalUnitCount(unitCount)
 }
 
 // Creates a progress instance for the specified progress object with a unit
@@ -536,9 +550,16 @@ func NewProgressWithTotalUnitCount(unitCount int64) Progress {
 // See: https://developer.apple.com/documentation/Foundation/Progress/init(totalUnitCount:parent:pendingUnitCount:)
 //
 // [dispatch_async]: https://developer.apple.com/documentation/Dispatch/dispatch_async
-func NewProgressWithTotalUnitCountParentPendingUnitCount(unitCount int64, parent INSProgress, portionOfParentTotalUnitCount int64) Progress {
+func NewNSProgressWithTotalUnitCountParentPendingUnitCount(unitCount int64, parent INSProgress, portionOfParentTotalUnitCount int64) Progress {
 	rv := objc.Send[objc.ID](objc.ID(getProgressClass().class), objc.Sel("progressWithTotalUnitCount:parent:pendingUnitCount:"), unitCount, parent, portionOfParentTotalUnitCount)
 	return ProgressFromID(rv)
+}
+
+// Deprecated: Use [NewNSProgressWithTotalUnitCountParentPendingUnitCount] instead.
+//
+//go:fix inline
+func NewProgressWithTotalUnitCountParentPendingUnitCount(unitCount int64, parent INSProgress, portionOfParentTotalUnitCount int64) Progress {
+	return NewNSProgressWithTotalUnitCountParentPendingUnitCount(unitCount, parent, portionOfParentTotalUnitCount)
 }
 
 // Creates a new progress instance.

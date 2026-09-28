@@ -33,7 +33,6 @@ import (
 // shared cache as bundles.
 var frameworkPaths = []string{
 	"/System/Library/Frameworks/SystemConfiguration.framework/SystemConfiguration",
-	"/usr/lib/libSystemConfiguration.dylib",
 }
 
 // frameworkHandle is the handle to the loaded framework.

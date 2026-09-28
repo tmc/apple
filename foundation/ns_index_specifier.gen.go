@@ -124,11 +124,25 @@ func NewNSIndexSpecifier() NSIndexSpecifier {
 	return rv
 }
 
+// Deprecated: Use [NewNSIndexSpecifier] instead.
+//
+//go:fix inline
+func NewIndexSpecifier() NSIndexSpecifier {
+	return NewNSIndexSpecifier()
+}
+
 // See: https://developer.apple.com/documentation/Foundation/NSScriptObjectSpecifier/init(coder:)
-func NewIndexSpecifierWithCoder(inCoder INSCoder) NSIndexSpecifier {
+func NewNSIndexSpecifierWithCoder(inCoder INSCoder) NSIndexSpecifier {
 	instance := getNSIndexSpecifierClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), inCoder)
 	return NSIndexSpecifierFromID(rv)
+}
+
+// Deprecated: Use [NewNSIndexSpecifierWithCoder] instead.
+//
+//go:fix inline
+func NewIndexSpecifierWithCoder(inCoder INSCoder) NSIndexSpecifier {
+	return NewNSIndexSpecifierWithCoder(inCoder)
 }
 
 // Returns an [NSScriptObjectSpecifier] object initialized with the given
@@ -148,10 +162,17 @@ func NewIndexSpecifierWithCoder(inCoder INSCoder) NSIndexSpecifier {
 // This is the designated initializer for [NSScriptObjectSpecifier].
 //
 // See: https://developer.apple.com/documentation/Foundation/NSScriptObjectSpecifier/init(containerClassDescription:containerSpecifier:key:)
-func NewIndexSpecifierWithContainerClassDescriptionContainerSpecifierKey(classDesc INSScriptClassDescription, container INSScriptObjectSpecifier, property string) NSIndexSpecifier {
+func NewNSIndexSpecifierWithContainerClassDescriptionContainerSpecifierKey(classDesc INSScriptClassDescription, container INSScriptObjectSpecifier, property string) NSIndexSpecifier {
 	instance := getNSIndexSpecifierClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithContainerClassDescription:containerSpecifier:key:"), classDesc, container, objc.String(property))
 	return NSIndexSpecifierFromID(rv)
+}
+
+// Deprecated: Use [NewNSIndexSpecifierWithContainerClassDescriptionContainerSpecifierKey] instead.
+//
+//go:fix inline
+func NewIndexSpecifierWithContainerClassDescriptionContainerSpecifierKey(classDesc INSScriptClassDescription, container INSScriptObjectSpecifier, property string) NSIndexSpecifier {
+	return NewNSIndexSpecifierWithContainerClassDescriptionContainerSpecifierKey(classDesc, container, property)
 }
 
 // Initializes an allocated [NSIndexSpecifier] object with a class
@@ -178,10 +199,17 @@ func NewIndexSpecifierWithContainerClassDescriptionContainerSpecifierKey(classDe
 // `objectIndex`.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSIndexSpecifier/init(containerClassDescription:containerSpecifier:key:index:)
-func NewIndexSpecifierWithContainerClassDescriptionContainerSpecifierKeyIndex(classDesc INSScriptClassDescription, container INSScriptObjectSpecifier, property string, index int) NSIndexSpecifier {
+func NewNSIndexSpecifierWithContainerClassDescriptionContainerSpecifierKeyIndex(classDesc INSScriptClassDescription, container INSScriptObjectSpecifier, property string, index int) NSIndexSpecifier {
 	instance := getNSIndexSpecifierClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithContainerClassDescription:containerSpecifier:key:index:"), classDesc, container, objc.String(property), index)
 	return NSIndexSpecifierFromID(rv)
+}
+
+// Deprecated: Use [NewNSIndexSpecifierWithContainerClassDescriptionContainerSpecifierKeyIndex] instead.
+//
+//go:fix inline
+func NewIndexSpecifierWithContainerClassDescriptionContainerSpecifierKeyIndex(classDesc INSScriptClassDescription, container INSScriptObjectSpecifier, property string, index int) NSIndexSpecifier {
+	return NewNSIndexSpecifierWithContainerClassDescriptionContainerSpecifierKeyIndex(classDesc, container, property, index)
 }
 
 // Returns an [NSScriptObjectSpecifier] object initialized with a given
@@ -197,10 +225,17 @@ func NewIndexSpecifierWithContainerClassDescriptionContainerSpecifierKeyIndex(cl
 // The class description of the container is set automatically.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSScriptObjectSpecifier/init(containerSpecifier:key:)
-func NewIndexSpecifierWithContainerSpecifierKey(container INSScriptObjectSpecifier, property string) NSIndexSpecifier {
+func NewNSIndexSpecifierWithContainerSpecifierKey(container INSScriptObjectSpecifier, property string) NSIndexSpecifier {
 	instance := getNSIndexSpecifierClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithContainerSpecifier:key:"), container, objc.String(property))
 	return NSIndexSpecifierFromID(rv)
+}
+
+// Deprecated: Use [NewNSIndexSpecifierWithContainerSpecifierKey] instead.
+//
+//go:fix inline
+func NewIndexSpecifierWithContainerSpecifierKey(container INSScriptObjectSpecifier, property string) NSIndexSpecifier {
+	return NewNSIndexSpecifierWithContainerSpecifierKey(container, property)
 }
 
 // Initializes an allocated [NSIndexSpecifier] object with a class

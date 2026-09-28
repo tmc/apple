@@ -223,6 +223,13 @@ func NewNSCache() NSCache {
 	return rv
 }
 
+// Deprecated: Use [NewNSCache] instead.
+//
+//go:fix inline
+func NewCache() NSCache {
+	return NewNSCache()
+}
+
 // Returns the value associated with a given key.
 //
 // key: An object identifying the value.

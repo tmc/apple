@@ -234,9 +234,9 @@ func (o NSURLConnectionDataDelegateObject) ConnectionWillCacheResponse(connectio
 // This method allows the delegate to make an informed decision about
 // connection authentication at once. If the delegate implements this method,
 // it has no need to implement
-// [connection(_:canAuthenticateAgainstProtectionSpace:)] or
-// [connection(_:didReceive:)]. In fact, those other methods are not invoked
-// (except on older operating systems, where applicable).
+// [ConnectionCanAuthenticateAgainstProtectionSpace] or
+// [ConnectionDidReceiveAuthenticationChallenge]. In fact, those other methods
+// are not invoked (except on older operating systems, where applicable).
 //
 // In this method,you must invoke one of the challenge-responder methods
 // ([NSURLAuthenticationChallengeSender] protocol):
@@ -256,11 +256,105 @@ func (o NSURLConnectionDataDelegateObject) ConnectionWillCacheResponse(connectio
 // it and then modify the copy.)
 //
 // See: https://developer.apple.com/documentation/Foundation/NSURLConnectionDelegate/connection(_:willSendRequestFor:)
-//
-// [connection(_:canAuthenticateAgainstProtectionSpace:)]: https://developer.apple.com/documentation/Foundation/NSURLConnectionDelegate/connection(_:canAuthenticateAgainstProtectionSpace:)
-// [connection(_:didReceive:)]: https://developer.apple.com/documentation/Foundation/NSURLConnectionDelegate/connection(_:didReceive:)
 func (o NSURLConnectionDataDelegateObject) ConnectionWillSendRequestForAuthenticationChallenge(connection INSURLConnection, challenge INSURLAuthenticationChallenge) {
 	objc.Send[struct{}](o.ID, objc.Sel("connection:willSendRequestForAuthenticationChallenge:"), connection, challenge)
+}
+
+// Sent to determine whether the delegate is able to respond to a protection
+// space’s form of authentication.
+//
+// connection: The connection sending the message.
+//
+// protectionSpace: The protection space that generates an authentication challenge.
+//
+// # Return Value
+//
+// true if the delegate if able to respond to a protection space’s form of
+// authentication, otherwise false.
+//
+// # Discussion
+//
+// This method is called before [ConnectionDidReceiveAuthenticationChallenge],
+// allowing the delegate to inspect a protection space before attempting to
+// authenticate against it. By returning true, the delegate indicates that it
+// can handle the form of authentication, which it does in the subsequent call
+// to [ConnectionDidReceiveAuthenticationChallenge]. If the delegate returns
+// false, the system attempts to use the user’s keychain to authenticate. If
+// your delegate does not implement this method and the protection space uses
+// client certificate authentication or server trust authentication, the
+// system behaves as if you returned false. The system behaves as if you
+// returned true for all other authentication methods.
+//
+// See: https://developer.apple.com/documentation/Foundation/NSURLConnectionDelegate/connection(_:canAuthenticateAgainstProtectionSpace:)
+func (o NSURLConnectionDataDelegateObject) ConnectionCanAuthenticateAgainstProtectionSpace(connection INSURLConnection, protectionSpace INSURLProtectionSpace) bool {
+	rv := objc.Send[bool](o.ID, objc.Sel("connection:canAuthenticateAgainstProtectionSpace:"), connection, protectionSpace)
+	return rv
+}
+
+// Sent when a connection cancels an authentication challenge.
+//
+// connection: The connection sending the message.
+//
+// challenge: The challenge that was canceled.
+//
+// See: https://developer.apple.com/documentation/Foundation/NSURLConnectionDelegate/connection(_:didCancel:)
+func (o NSURLConnectionDataDelegateObject) ConnectionDidCancelAuthenticationChallenge(connection INSURLConnection, challenge INSURLAuthenticationChallenge) {
+	objc.Send[struct{}](o.ID, objc.Sel("connection:didCancelAuthenticationChallenge:"), connection, challenge)
+}
+
+// Sent when a connection must authenticate a challenge in order to download
+// its request.
+//
+// connection: The connection sending the message.
+//
+// challenge: The challenge that `connection` must authenticate in order to download its
+// request.
+//
+// # Discussion
+//
+// This method gives the delegate the opportunity to determine the course of
+// action taken for the challenge: provide credentials, continue without
+// providing credentials, or cancel the authentication challenge and the
+// download.
+//
+// The delegate can determine the number of previous authentication challenges
+// by sending the message [NSURLAuthenticationChallenge.PreviousFailureCount]
+// to `challenge`.
+//
+// If the previous failure count is 0 and the value returned by
+// [NSURLAuthenticationChallenge.ProposedCredential] is `nil`, the delegate
+// can create a new NSURLCredential object, providing information specific to
+// the type of credential, and send a
+// [UseCredentialForAuthenticationChallenge] message to `[challenge sender]`,
+// passing the credential and `challenge` as parameters. If
+// [NSURLAuthenticationChallenge.ProposedCredential] is not `nil`, the value
+// is a credential from the URL or the shared credential storage that can be
+// provided to the user as feedback.
+//
+// The delegate may decide to abandon further attempts at authentication at
+// any time by sending `[challenge sender]` a
+// [ContinueWithoutCredentialForAuthenticationChallenge] or a
+// [CancelAuthenticationChallenge] message. The specific action is
+// implementation dependent.
+//
+// If the delegate implements this method, the download will suspend until
+// `[challenge sender]` is sent one of the following messages:
+// [UseCredentialForAuthenticationChallenge],
+// [ContinueWithoutCredentialForAuthenticationChallenge] or
+// [CancelAuthenticationChallenge].
+//
+// If the delegate does not implement this method the default implementation
+// is used. If a valid credential for the request is provided as part of the
+// URL, or is available from the NSURLCredentialStorage the `[challenge
+// sender]` is sent a [UseCredentialForAuthenticationChallenge] with the
+// credential. If the challenge has no credential or the credentials fail to
+// authorize access, then
+// [ContinueWithoutCredentialForAuthenticationChallenge] is sent to
+// `[challenge sender]` instead.
+//
+// See: https://developer.apple.com/documentation/Foundation/NSURLConnectionDelegate/connection(_:didReceive:)
+func (o NSURLConnectionDataDelegateObject) ConnectionDidReceiveAuthenticationChallenge(connection INSURLConnection, challenge INSURLAuthenticationChallenge) {
+	objc.Send[struct{}](o.ID, objc.Sel("connection:didReceiveAuthenticationChallenge:"), connection, challenge)
 }
 
 // Sent to determine whether the URL loader should use the credential storage
@@ -337,9 +431,12 @@ type NSURLConnectionDataDelegateConfig struct {
 
 // NewNSURLConnectionDataDelegate creates an Objective-C object implementing the [NSURLConnectionDataDelegate] protocol.
 //
-// Each call registers a unique Objective-C class containing only the methods
-// set in config. This means [NSObject.RespondsToSelector] works correctly
-// for optional delegate methods — only non-nil callbacks are registered.
+// The object implements only the methods set in config, so
+// [NSObject.RespondsToSelector] reports optional delegate methods
+// accurately. Objects with the same set of methods share one Objective-C
+// class, registered on first use, so creating many of them costs no
+// class or callback registration. The caller owns the returned object;
+// config is dropped when it deallocates.
 //
 // The returned [NSURLConnectionDataDelegateObject] satisfies the [NSURLConnectionDataDelegate] interface
 // and can be passed directly to SetDelegate and similar methods.
@@ -348,194 +445,200 @@ type NSURLConnectionDataDelegateConfig struct {
 //
 // [Apple Documentation]: https://developer.apple.com/documentation/foundation/nsurlconnectiondatadelegate
 func NewNSURLConnectionDataDelegate(config NSURLConnectionDataDelegateConfig) NSURLConnectionDataDelegateObject {
-	n := delegateClassCounter.Add(1)
-	className := fmt.Sprintf("GoNSURLConnectionDataDelegate_%d", n)
-
-	var methods []objc.MethodDef
-
-	if config.ConnectionDidReceiveResponse != nil {
-		fn := config.ConnectionDidReceiveResponse
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("connection:didReceiveResponse:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, connectionID objc.ID, responseID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("NSURLConnectionDataDelegate", "connection:didReceiveResponse:")
-					}
-				}()
-				connection := NSURLConnectionFromID(connectionID)
-				response := NSURLResponseFromID(responseID)
-				fn(connection, response)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.ConnectionDidReceiveData != nil {
-		fn := config.ConnectionDidReceiveData
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("connection:didReceiveData:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, connectionID objc.ID, dataID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("NSURLConnectionDataDelegate", "connection:didReceiveData:")
-					}
-				}()
-				connection := NSURLConnectionFromID(connectionID)
-				data := objectivec.ObjectFromID(dataID)
-				fn(connection, data)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.ConnectionDidSendBodyDataTotalBytesWrittenTotalBytesExpectedToWrite != nil {
-		fn := config.ConnectionDidSendBodyDataTotalBytesWrittenTotalBytesExpectedToWrite
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("connection:didSendBodyData:totalBytesWritten:totalBytesExpectedToWrite:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, connectionID objc.ID, bytesWritten int, totalBytesWritten int, totalBytesExpectedToWrite int) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("NSURLConnectionDataDelegate", "connection:didSendBodyData:totalBytesWritten:totalBytesExpectedToWrite:")
-					}
-				}()
-				connection := NSURLConnectionFromID(connectionID)
-				fn(connection, bytesWritten, totalBytesWritten, totalBytesExpectedToWrite)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.ConnectionDidFinishLoading != nil {
-		fn := config.ConnectionDidFinishLoading
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("connectionDidFinishLoading:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, connectionID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("NSURLConnectionDataDelegate", "connectionDidFinishLoading:")
-					}
-				}()
-				connection := NSURLConnectionFromID(connectionID)
-				fn(connection)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.ConnectionWillSendRequestRedirectResponse != nil {
-		fn := config.ConnectionWillSendRequestRedirectResponse
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("connection:willSendRequest:redirectResponse:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, connectionID objc.ID, requestID objc.ID, responseID objc.ID) objc.ID {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("NSURLConnectionDataDelegate", "connection:willSendRequest:redirectResponse:")
-					}
-				}()
-				connection := NSURLConnectionFromID(connectionID)
-				request := NSURLRequestFromID(requestID)
-				response := NSURLResponseFromID(responseID)
-				_delegateResult := fn(connection, request, response).GetID()
-				_delegateDone = true
-				return _delegateResult
-			},
-		})
-	}
-
-	if config.ConnectionNeedNewBodyStream != nil {
-		fn := config.ConnectionNeedNewBodyStream
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("connection:needNewBodyStream:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, connectionID objc.ID, requestID objc.ID) objc.ID {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("NSURLConnectionDataDelegate", "connection:needNewBodyStream:")
-					}
-				}()
-				connection := NSURLConnectionFromID(connectionID)
-				request := NSURLRequestFromID(requestID)
-				_delegateResult := fn(connection, request).GetID()
-				_delegateDone = true
-				return _delegateResult
-			},
-		})
-	}
-
-	if config.ConnectionWillCacheResponse != nil {
-		fn := config.ConnectionWillCacheResponse
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("connection:willCacheResponse:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, connectionID objc.ID, cachedResponseID objc.ID) objc.ID {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("NSURLConnectionDataDelegate", "connection:willCacheResponse:")
-					}
-				}()
-				connection := NSURLConnectionFromID(connectionID)
-				cachedResponse := NSCachedURLResponseFromID(cachedResponseID)
-				_delegateResult := fn(connection, cachedResponse).GetID()
-				_delegateDone = true
-				return _delegateResult
-			},
-		})
-	}
-
-	nsObjectClass := objc.GetClass("NSObject")
-	proto := objc.GetProtocol("NSURLConnectionDataDelegate")
-
-	var protocols []*objc.Protocol
-	if proto != nil {
-		protocols = append(protocols, proto)
-	}
-
-	cls, err := objc.RegisterClass(className, nsObjectClass, protocols, nil, methods)
+	instance, err := delegateClassNSURLConnectionDataDelegate.New(&config, []bool{
+		config.ConnectionDidReceiveResponse != nil,
+		config.ConnectionDidReceiveData != nil,
+		config.ConnectionDidSendBodyDataTotalBytesWrittenTotalBytesExpectedToWrite != nil,
+		config.ConnectionDidFinishLoading != nil,
+		config.ConnectionWillSendRequestRedirectResponse != nil,
+		config.ConnectionNeedNewBodyStream != nil,
+		config.ConnectionWillCacheResponse != nil,
+	})
 	if err != nil {
-		panic(fmt.Sprintf("NewNSURLConnectionDataDelegate: RegisterClass %s: %v", className, err))
+		panic(fmt.Sprintf("NewNSURLConnectionDataDelegate: %v", err))
 	}
-
-	instance := objc.ID(cls).Send(objc.RegisterName("alloc")).Send(objc.RegisterName("init"))
 	return NSURLConnectionDataDelegateObjectFromID(instance)
 }
+
+// delegateClassNSURLConnectionDataDelegate holds the Objective-C classes behind
+// [NewNSURLConnectionDataDelegate]. Its methods are shared by every object and find the
+// object's [NSURLConnectionDataDelegateConfig] with [objc.DelegateConfig].
+var delegateClassNSURLConnectionDataDelegate = objc.NewDelegateClass("NSURLConnectionDataDelegate",
+	objc.DelegateMethod{
+		Selector: "connection:didReceiveResponse:",
+		Fn: func(self objc.ID, _cmd objc.SEL, connectionID objc.ID, responseID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*NSURLConnectionDataDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.ConnectionDidReceiveResponse == nil {
+				return
+			}
+			fn := _delegateConfig.ConnectionDidReceiveResponse
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("NSURLConnectionDataDelegate", "connection:didReceiveResponse:")
+				}
+			}()
+			connection := NSURLConnectionFromID(connectionID)
+			response := NSURLResponseFromID(responseID)
+			fn(connection, response)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "connection:didReceiveData:",
+		Fn: func(self objc.ID, _cmd objc.SEL, connectionID objc.ID, dataID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*NSURLConnectionDataDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.ConnectionDidReceiveData == nil {
+				return
+			}
+			fn := _delegateConfig.ConnectionDidReceiveData
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("NSURLConnectionDataDelegate", "connection:didReceiveData:")
+				}
+			}()
+			connection := NSURLConnectionFromID(connectionID)
+			data := objectivec.ObjectFromID(dataID)
+			fn(connection, data)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "connection:didSendBodyData:totalBytesWritten:totalBytesExpectedToWrite:",
+		Fn: func(self objc.ID, _cmd objc.SEL, connectionID objc.ID, bytesWritten int, totalBytesWritten int, totalBytesExpectedToWrite int) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*NSURLConnectionDataDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.ConnectionDidSendBodyDataTotalBytesWrittenTotalBytesExpectedToWrite == nil {
+				return
+			}
+			fn := _delegateConfig.ConnectionDidSendBodyDataTotalBytesWrittenTotalBytesExpectedToWrite
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("NSURLConnectionDataDelegate", "connection:didSendBodyData:totalBytesWritten:totalBytesExpectedToWrite:")
+				}
+			}()
+			connection := NSURLConnectionFromID(connectionID)
+			fn(connection, bytesWritten, totalBytesWritten, totalBytesExpectedToWrite)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "connectionDidFinishLoading:",
+		Fn: func(self objc.ID, _cmd objc.SEL, connectionID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*NSURLConnectionDataDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.ConnectionDidFinishLoading == nil {
+				return
+			}
+			fn := _delegateConfig.ConnectionDidFinishLoading
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("NSURLConnectionDataDelegate", "connectionDidFinishLoading:")
+				}
+			}()
+			connection := NSURLConnectionFromID(connectionID)
+			fn(connection)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "connection:willSendRequest:redirectResponse:",
+		Fn: func(self objc.ID, _cmd objc.SEL, connectionID objc.ID, requestID objc.ID, responseID objc.ID) (_delegateResult objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*NSURLConnectionDataDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.ConnectionWillSendRequestRedirectResponse == nil {
+				return
+			}
+			fn := _delegateConfig.ConnectionWillSendRequestRedirectResponse
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("NSURLConnectionDataDelegate", "connection:willSendRequest:redirectResponse:")
+				}
+			}()
+			connection := NSURLConnectionFromID(connectionID)
+			request := NSURLRequestFromID(requestID)
+			response := NSURLResponseFromID(responseID)
+			_delegateResult = fn(connection, request, response).GetID()
+			_delegateDone = true
+			return _delegateResult
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "connection:needNewBodyStream:",
+		Fn: func(self objc.ID, _cmd objc.SEL, connectionID objc.ID, requestID objc.ID) (_delegateResult objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*NSURLConnectionDataDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.ConnectionNeedNewBodyStream == nil {
+				return
+			}
+			fn := _delegateConfig.ConnectionNeedNewBodyStream
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("NSURLConnectionDataDelegate", "connection:needNewBodyStream:")
+				}
+			}()
+			connection := NSURLConnectionFromID(connectionID)
+			request := NSURLRequestFromID(requestID)
+			_delegateResult = fn(connection, request).GetID()
+			_delegateDone = true
+			return _delegateResult
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "connection:willCacheResponse:",
+		Fn: func(self objc.ID, _cmd objc.SEL, connectionID objc.ID, cachedResponseID objc.ID) (_delegateResult objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*NSURLConnectionDataDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.ConnectionWillCacheResponse == nil {
+				return
+			}
+			fn := _delegateConfig.ConnectionWillCacheResponse
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("NSURLConnectionDataDelegate", "connection:willCacheResponse:")
+				}
+			}()
+			connection := NSURLConnectionFromID(connectionID)
+			cachedResponse := NSCachedURLResponseFromID(cachedResponseID)
+			_delegateResult = fn(connection, cachedResponse).GetID()
+			_delegateDone = true
+			return _delegateResult
+		},
+	},
+)

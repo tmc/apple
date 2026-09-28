@@ -148,6 +148,13 @@ func NewNSFileProviderService() NSFileProviderService {
 	return rv
 }
 
+// Deprecated: Use [NewNSFileProviderService] instead.
+//
+//go:fix inline
+func NewFileProviderService() NSFileProviderService {
+	return NewNSFileProviderService()
+}
+
 // Asynchronously returns the service’s connection object.
 //
 // completionHandler: A block that is called on an anonymous background queue. The system passes

@@ -126,6 +126,13 @@ func NewNSEnumerator() NSEnumerator {
 	return rv
 }
 
+// Deprecated: Use [NewNSEnumerator] instead.
+//
+//go:fix inline
+func NewEnumerator() NSEnumerator {
+	return NewNSEnumerator()
+}
+
 // Returns the next object from the collection being enumerated.
 //
 // # Return Value

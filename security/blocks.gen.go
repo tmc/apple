@@ -46,7 +46,7 @@ func NewSecMessageBlock(handler SecMessageBlock) (objc.ID, func()) {
 	if handler == nil {
 		return 0, func() {}
 	}
-	block := objc.NewBlock(func(b objc.Block, primitive unsafe.Pointer, extra0 corefoundation.CFErrorRef, extra1 uint32) {
+	block := objc.NewBlock(func(b objc.Block, primitive unsafe.Pointer, extra0 corefoundation.CFErrorRef, extra1 byte) {
 		handler(primitive, extra0, extra1)
 	})
 	return objc.ID(block), func() { block.Release() }

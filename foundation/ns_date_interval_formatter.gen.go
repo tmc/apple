@@ -191,10 +191,17 @@ func NewDateIntervalFormatter() DateIntervalFormatter {
 }
 
 // See: https://developer.apple.com/documentation/Foundation/NSCoding/init(coder:)
-func NewDateIntervalFormatterWithCoder(coder INSCoder) DateIntervalFormatter {
+func NewNSDateIntervalFormatterWithCoder(coder INSCoder) DateIntervalFormatter {
 	instance := getDateIntervalFormatterClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return DateIntervalFormatterFromID(rv)
+}
+
+// Deprecated: Use [NewNSDateIntervalFormatterWithCoder] instead.
+//
+//go:fix inline
+func NewDateIntervalFormatterWithCoder(coder INSCoder) DateIntervalFormatter {
+	return NewNSDateIntervalFormatterWithCoder(coder)
 }
 
 // Returns a formatted string based on the specified start and end dates.

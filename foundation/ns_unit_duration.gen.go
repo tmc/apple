@@ -106,10 +106,17 @@ func NewUnitDuration() UnitDuration {
 }
 
 // See: https://developer.apple.com/documentation/Foundation/NSCoding/init(coder:)
-func NewUnitDurationWithCoder(coder INSCoder) UnitDuration {
+func NewNSUnitDurationWithCoder(coder INSCoder) UnitDuration {
 	instance := getUnitDurationClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return UnitDurationFromID(rv)
+}
+
+// Deprecated: Use [NewNSUnitDurationWithCoder] instead.
+//
+//go:fix inline
+func NewUnitDurationWithCoder(coder INSCoder) UnitDuration {
+	return NewNSUnitDurationWithCoder(coder)
 }
 
 // Initializes a new unit with the specified symbol.
@@ -121,10 +128,17 @@ func NewUnitDurationWithCoder(coder INSCoder) UnitDuration {
 // A new unit with the specified symbol.
 //
 // See: https://developer.apple.com/documentation/Foundation/Unit/init(symbol:)
-func NewUnitDurationWithSymbol(symbol string) UnitDuration {
+func NewNSUnitDurationWithSymbol(symbol string) UnitDuration {
 	instance := getUnitDurationClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithSymbol:"), objc.String(symbol))
 	return UnitDurationFromID(rv)
+}
+
+// Deprecated: Use [NewNSUnitDurationWithSymbol] instead.
+//
+//go:fix inline
+func NewUnitDurationWithSymbol(symbol string) UnitDuration {
+	return NewNSUnitDurationWithSymbol(symbol)
 }
 
 // Initializes a dimensional unit with the symbol and unit converter you
@@ -144,10 +158,17 @@ func NewUnitDurationWithSymbol(symbol string) UnitDuration {
 // This is the designated initializer.
 //
 // See: https://developer.apple.com/documentation/Foundation/Dimension/init(symbol:converter:)
-func NewUnitDurationWithSymbolConverter(symbol string, converter INSUnitConverter) UnitDuration {
+func NewNSUnitDurationWithSymbolConverter(symbol string, converter INSUnitConverter) UnitDuration {
 	instance := getUnitDurationClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithSymbol:converter:"), objc.String(symbol), converter)
 	return UnitDurationFromID(rv)
+}
+
+// Deprecated: Use [NewNSUnitDurationWithSymbolConverter] instead.
+//
+//go:fix inline
+func NewUnitDurationWithSymbolConverter(symbol string, converter INSUnitConverter) UnitDuration {
+	return NewNSUnitDurationWithSymbolConverter(symbol, converter)
 }
 
 // The hour unit of duration.

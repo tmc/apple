@@ -6,7 +6,6 @@ import (
 	"sync"
 
 	"github.com/tmc/apple/objc"
-	"github.com/tmc/apple/objectivec"
 )
 
 // The class instance for the [NSScriptClassDescription] class.
@@ -226,7 +225,7 @@ type INSScriptClassDescription interface {
 	// Topic: Getting command information
 
 	// Returns the selector associated with the receiver for the specified command description.
-	SelectorForCommand(commandDescription INSScriptCommandDescription) objectivec.SEL
+	SelectorForCommand(commandDescription INSScriptCommandDescription) objc.SEL
 	// Returns a Boolean value indicating whether the receiver or any superclass supports the specified command.
 	SupportsCommand(commandDescription INSScriptCommandDescription) bool
 }
@@ -250,6 +249,13 @@ func NewNSScriptClassDescription() NSScriptClassDescription {
 	return rv
 }
 
+// Deprecated: Use [NewNSScriptClassDescription] instead.
+//
+//go:fix inline
+func NewScriptClassDescription() NSScriptClassDescription {
+	return NewNSScriptClassDescription()
+}
+
 // Returns the class description for the specified class or, if it is not
 // scriptable, for the first superclass that is.
 //
@@ -262,9 +268,16 @@ func NewNSScriptClassDescription() NSScriptClassDescription {
 // is. Returns `nil` if it doesn’t find a scriptable class.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSScriptClassDescription/init(for:)
-func NewScriptClassDescriptionForClass(aClass objectivec.Class) NSScriptClassDescription {
+func NewNSScriptClassDescriptionForClass(aClass objc.Class) NSScriptClassDescription {
 	rv := objc.Send[objc.ID](objc.ID(getNSScriptClassDescriptionClass().class), objc.Sel("classDescriptionForClass:"), aClass)
 	return NSScriptClassDescriptionFromID(rv)
+}
+
+// Deprecated: Use [NewNSScriptClassDescriptionForClass] instead.
+//
+//go:fix inline
+func NewScriptClassDescriptionForClass(aClass objc.Class) NSScriptClassDescription {
+	return NewNSScriptClassDescriptionForClass(aClass)
 }
 
 // Initializes and returns a newly allocated instance of
@@ -292,10 +305,17 @@ func NewScriptClassDescriptionForClass(aClass objectivec.Class) NSScriptClassDes
 // [NSScriptSuiteRegistry].
 //
 // See: https://developer.apple.com/documentation/Foundation/NSScriptClassDescription/init(suiteName:className:dictionary:)
-func NewScriptClassDescriptionWithSuiteNameClassNameDictionary(suiteName string, className string, classDeclaration INSDictionary) NSScriptClassDescription {
+func NewNSScriptClassDescriptionWithSuiteNameClassNameDictionary(suiteName string, className string, classDeclaration INSDictionary) NSScriptClassDescription {
 	instance := getNSScriptClassDescriptionClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithSuiteName:className:dictionary:"), objc.String(suiteName), objc.String(className), classDeclaration)
 	return NSScriptClassDescriptionFromID(rv)
+}
+
+// Deprecated: Use [NewNSScriptClassDescriptionWithSuiteNameClassNameDictionary] instead.
+//
+//go:fix inline
+func NewScriptClassDescriptionWithSuiteNameClassNameDictionary(suiteName string, className string, classDeclaration INSDictionary) NSScriptClassDescription {
+	return NewNSScriptClassDescriptionWithSuiteNameClassNameDictionary(suiteName, className, classDeclaration)
 }
 
 // Initializes and returns a newly allocated instance of
@@ -529,9 +549,9 @@ func (s NSScriptClassDescription) TypeForKey(key string) string {
 // superclass. Returns [NULL] if no matching selector is found.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSScriptClassDescription/selector(forCommand:)
-func (s NSScriptClassDescription) SelectorForCommand(commandDescription INSScriptCommandDescription) objectivec.SEL {
+func (s NSScriptClassDescription) SelectorForCommand(commandDescription INSScriptCommandDescription) objc.SEL {
 	rv := objc.Send[objc.SEL](s.ID, objc.Sel("selectorForCommand:"), commandDescription)
-	return objectivec.SEL(rv)
+	return rv
 }
 
 // Returns a Boolean value indicating whether the receiver or any superclass

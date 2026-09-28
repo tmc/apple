@@ -82,6 +82,54 @@ func registerSymbol(dst *uintptr, errDst *error, handle uintptr, name, introduce
 	*errDst = nil
 }
 
+// SymbolAddress returns the address of name in CoreGraphics, whether or not
+// this package generated a binding for it.
+//
+// What is generated is bounded by what is documented, and for a private
+// framework that is whatever a manifest happened to enumerate. The dylib
+// usually exports far more. Without this, a symbol nobody wrote down is
+// unreachable from a package that has already loaded the image holding it, and
+// the generated surface becomes a ceiling instead of a floor.
+//
+// The lookup is scoped to this framework's handle, not RTLD_DEFAULT, so a
+// symbol some other loaded image exports is not reported as this one's.
+func SymbolAddress(name string) (uintptr, error) {
+	if frameworkHandle == 0 {
+		return 0, fmt.Errorf("CoreGraphics: symbol %s unavailable because the framework could not be loaded", name)
+	}
+	sym, err := purego.Dlsym(frameworkHandle, name)
+	if err != nil || sym == 0 {
+		return 0, missingSymbolError(name, "", err)
+	}
+	return sym, nil
+}
+
+// BindFunc binds the CoreGraphics symbol name into fptr, which must be a
+// pointer to a func variable.
+//
+// The caller supplies the signature, and nothing checks it. A dylib records no
+// argument count or types for a C symbol, so a wrong signature here is not a
+// type error: it is the wrong number of machine words moved on a live stack,
+// and the failure surfaces somewhere else entirely. Prefer a generated binding,
+// whose signature carries recorded evidence, and reach for this only for a
+// symbol that has none.
+// purego.RegisterFunc panics on a signature it cannot lower; that is recovered
+// and returned, because an escape hatch that takes down the process on a
+// mistyped experiment is not one anybody can experiment with.
+func BindFunc(fptr any, name string) (err error) {
+	sym, err := SymbolAddress(name)
+	if err != nil {
+		return err
+	}
+	defer func() {
+		if r := recover(); r != nil {
+			err = fmt.Errorf("CoreGraphics: bind symbol %s: %v", name, r)
+		}
+	}()
+	purego.RegisterFunc(fptr, sym)
+	return nil
+}
+
 var _cGAcquireDisplayFadeReservation func(seconds CGDisplayReservationInterval, token *CGDisplayFadeReservationToken) CGError
 var _cGAcquireDisplayFadeReservationErr error
 
@@ -983,8 +1031,6 @@ func TryCGColorConversionInfoCreateForToneMapping(from CGColorSpaceRef, source_h
 // It panics if CGColorConversionInfoCreateForToneMapping is unavailable at run time;
 // use [TryCGColorConversionInfoCreateForToneMapping] to get an error instead.
 //
-// Deprecated: declared Swift name 'init(src:srcHeadroom:dst:dstHeadroom:toneMapping:options:)' was adjusted to 'init(src:srcHeadroom:dst:dstHeadroom:toneMapping:options:_:)' because it does not have the correct number of parameters (6 vs. 7); please report this to its maintainer
-//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGColorConversionInfo/init(src:srcHeadroom:dst:dstHeadroom:toneMapping:options:_:)
 func CGColorConversionInfoCreateForToneMapping(from CGColorSpaceRef, source_headroom float32, to CGColorSpaceRef, target_headroom float32, method CGToneMapping, options corefoundation.CFDictionaryRef, err *corefoundation.CFErrorRef) CGColorConversionInfoRef {
 	result, callErr := TryCGColorConversionInfoCreateForToneMapping(from, source_headroom, to, target_headroom, method, options, err)
@@ -1721,6 +1767,34 @@ func CGColorSpaceCopyICCData(space CGColorSpaceRef) corefoundation.CFDataRef {
 	return result
 }
 
+var _cGColorSpaceCopyICCProfile func(space CGColorSpaceRef) corefoundation.CFDataRef
+var _cGColorSpaceCopyICCProfileErr error
+
+// TryCGColorSpaceCopyICCProfile is like [CGColorSpaceCopyICCProfile] but returns an error
+// instead of panicking if CGColorSpaceCopyICCProfile is unavailable at run time.
+func TryCGColorSpaceCopyICCProfile(space CGColorSpaceRef) (corefoundation.CFDataRef, error) {
+	if _cGColorSpaceCopyICCProfile == nil {
+		return *new(corefoundation.CFDataRef), symbolCallError("CGColorSpaceCopyICCProfile", "10.5", _cGColorSpaceCopyICCProfileErr)
+	}
+	return _cGColorSpaceCopyICCProfile(space), nil
+}
+
+// CGColorSpaceCopyICCProfile returns a copy of the ICC profile of the provided color space.
+//
+// It panics if CGColorSpaceCopyICCProfile is unavailable at run time;
+// use [TryCGColorSpaceCopyICCProfile] to get an error instead.
+//
+// Deprecated: Deprecated since macOS 10.13. Use [copyICCData()](<https://developer.apple.com/documentation/CoreGraphics/CGColorSpace/copyICCData()>) instead.
+//
+// See: https://developer.apple.com/documentation/CoreGraphics/CGColorSpace/iccData
+func CGColorSpaceCopyICCProfile(space CGColorSpaceRef) corefoundation.CFDataRef {
+	result, callErr := TryCGColorSpaceCopyICCProfile(space)
+	if callErr != nil {
+		panic(callErr)
+	}
+	return result
+}
+
 var _cGColorSpaceCopyName func(space CGColorSpaceRef) corefoundation.CFStringRef
 var _cGColorSpaceCopyNameErr error
 
@@ -2163,6 +2237,34 @@ func CGColorSpaceCreateWithICCData(data corefoundation.CFTypeRef) CGColorSpaceRe
 	return result
 }
 
+var _cGColorSpaceCreateWithICCProfile func(data corefoundation.CFDataRef) CGColorSpaceRef
+var _cGColorSpaceCreateWithICCProfileErr error
+
+// TryCGColorSpaceCreateWithICCProfile is like [CGColorSpaceCreateWithICCProfile] but returns an error
+// instead of panicking if CGColorSpaceCreateWithICCProfile is unavailable at run time.
+func TryCGColorSpaceCreateWithICCProfile(data corefoundation.CFDataRef) (CGColorSpaceRef, error) {
+	if _cGColorSpaceCreateWithICCProfile == nil {
+		return *new(CGColorSpaceRef), symbolCallError("CGColorSpaceCreateWithICCProfile", "10.5", _cGColorSpaceCreateWithICCProfileErr)
+	}
+	return _cGColorSpaceCreateWithICCProfile(data), nil
+}
+
+// CGColorSpaceCreateWithICCProfile creates an ICC-based color space using the ICC profile contained in the specified data.
+//
+// It panics if CGColorSpaceCreateWithICCProfile is unavailable at run time;
+// use [TryCGColorSpaceCreateWithICCProfile] to get an error instead.
+//
+// Deprecated: Deprecated since macOS 10.13. Use [init(iccData:)](<https://developer.apple.com/documentation/CoreGraphics/CGColorSpace/init(iccData:)>) instead.
+//
+// See: https://developer.apple.com/documentation/CoreGraphics/CGColorSpace/init(iccProfileData:)
+func CGColorSpaceCreateWithICCProfile(data corefoundation.CFDataRef) CGColorSpaceRef {
+	result, callErr := TryCGColorSpaceCreateWithICCProfile(data)
+	if callErr != nil {
+		panic(callErr)
+	}
+	return result
+}
+
 var _cGColorSpaceCreateWithName func(name corefoundation.CFStringRef) CGColorSpaceRef
 var _cGColorSpaceCreateWithNameErr error
 
@@ -2183,6 +2285,34 @@ func TryCGColorSpaceCreateWithName(name corefoundation.CFStringRef) (CGColorSpac
 // See: https://developer.apple.com/documentation/CoreGraphics/CGColorSpace/init(name:)
 func CGColorSpaceCreateWithName(name corefoundation.CFStringRef) CGColorSpaceRef {
 	result, callErr := TryCGColorSpaceCreateWithName(name)
+	if callErr != nil {
+		panic(callErr)
+	}
+	return result
+}
+
+var _cGColorSpaceCreateWithPlatformColorSpace func(ref unsafe.Pointer) CGColorSpaceRef
+var _cGColorSpaceCreateWithPlatformColorSpaceErr error
+
+// TryCGColorSpaceCreateWithPlatformColorSpace is like [CGColorSpaceCreateWithPlatformColorSpace] but returns an error
+// instead of panicking if CGColorSpaceCreateWithPlatformColorSpace is unavailable at run time.
+func TryCGColorSpaceCreateWithPlatformColorSpace(ref unsafe.Pointer) (CGColorSpaceRef, error) {
+	if _cGColorSpaceCreateWithPlatformColorSpace == nil {
+		return *new(CGColorSpaceRef), symbolCallError("CGColorSpaceCreateWithPlatformColorSpace", "10.0", _cGColorSpaceCreateWithPlatformColorSpaceErr)
+	}
+	return _cGColorSpaceCreateWithPlatformColorSpace(ref), nil
+}
+
+// CGColorSpaceCreateWithPlatformColorSpace creates a platform-specific color space.
+//
+// It panics if CGColorSpaceCreateWithPlatformColorSpace is unavailable at run time;
+// use [TryCGColorSpaceCreateWithPlatformColorSpace] to get an error instead.
+//
+// Deprecated: Deprecated since macOS 12.0. No longer supported
+//
+// See: https://developer.apple.com/documentation/CoreGraphics/CGColorSpace/init(platformColorSpaceRef:)
+func CGColorSpaceCreateWithPlatformColorSpace(ref unsafe.Pointer) CGColorSpaceRef {
+	result, callErr := TryCGColorSpaceCreateWithPlatformColorSpace(ref)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -6980,6 +7110,34 @@ func CGDisplayMirrorsDisplay(display CGDirectDisplayID) CGDirectDisplayID {
 	return result
 }
 
+var _cGDisplayModeCopyPixelEncoding func(mode CGDisplayModeRef) corefoundation.CFStringRef
+var _cGDisplayModeCopyPixelEncodingErr error
+
+// TryCGDisplayModeCopyPixelEncoding is like [CGDisplayModeCopyPixelEncoding] but returns an error
+// instead of panicking if CGDisplayModeCopyPixelEncoding is unavailable at run time.
+func TryCGDisplayModeCopyPixelEncoding(mode CGDisplayModeRef) (corefoundation.CFStringRef, error) {
+	if _cGDisplayModeCopyPixelEncoding == nil {
+		return *new(corefoundation.CFStringRef), symbolCallError("CGDisplayModeCopyPixelEncoding", "10.6", _cGDisplayModeCopyPixelEncodingErr)
+	}
+	return _cGDisplayModeCopyPixelEncoding(mode), nil
+}
+
+// CGDisplayModeCopyPixelEncoding returns the pixel encoding of the specified display mode.
+//
+// It panics if CGDisplayModeCopyPixelEncoding is unavailable at run time;
+// use [TryCGDisplayModeCopyPixelEncoding] to get an error instead.
+//
+// Deprecated: Deprecated since macOS 10.11. No longer supported
+//
+// See: https://developer.apple.com/documentation/CoreGraphics/CGDisplayMode/pixelEncoding
+func CGDisplayModeCopyPixelEncoding(mode CGDisplayModeRef) corefoundation.CFStringRef {
+	result, callErr := TryCGDisplayModeCopyPixelEncoding(mode)
+	if callErr != nil {
+		panic(callErr)
+	}
+	return result
+}
+
 var _cGDisplayModeGetHeight func(mode CGDisplayModeRef) uintptr
 var _cGDisplayModeGetHeightErr error
 
@@ -9797,6 +9955,34 @@ func CGFontCreateWithFontName(name corefoundation.CFStringRef) CGFontRef {
 	return result
 }
 
+var _cGFontCreateWithPlatformFont func(platformFontReference unsafe.Pointer) CGFontRef
+var _cGFontCreateWithPlatformFontErr error
+
+// TryCGFontCreateWithPlatformFont is like [CGFontCreateWithPlatformFont] but returns an error
+// instead of panicking if CGFontCreateWithPlatformFont is unavailable at run time.
+func TryCGFontCreateWithPlatformFont(platformFontReference unsafe.Pointer) (CGFontRef, error) {
+	if _cGFontCreateWithPlatformFont == nil {
+		return *new(CGFontRef), symbolCallError("CGFontCreateWithPlatformFont", "10.0", _cGFontCreateWithPlatformFontErr)
+	}
+	return _cGFontCreateWithPlatformFont(platformFontReference), nil
+}
+
+// CGFontCreateWithPlatformFont creates a font object from an Apple Type Services (ATS) font.
+//
+// It panics if CGFontCreateWithPlatformFont is unavailable at run time;
+// use [TryCGFontCreateWithPlatformFont] to get an error instead.
+//
+// Deprecated: Deprecated since macOS 10.6. Use Core Text, documented in [Core Text](<https://developer.apple.com/documentation/CoreText>), instead.
+//
+// See: https://developer.apple.com/documentation/CoreGraphics/CGFontCreateWithPlatformFont
+func CGFontCreateWithPlatformFont(platformFontReference unsafe.Pointer) CGFontRef {
+	result, callErr := TryCGFontCreateWithPlatformFont(platformFontReference)
+	if callErr != nil {
+		panic(callErr)
+	}
+	return result
+}
+
 var _cGFontGetAscent func(font CGFontRef) int32
 var _cGFontGetAscentErr error
 
@@ -11932,7 +12118,7 @@ func TryCGPDFArrayApplyBlock(array CGPDFArrayRef, block CGPDFArrayApplierBlock, 
 	if _cGPDFArrayApplyBlock == nil {
 		return symbolCallError("CGPDFArrayApplyBlock", "10.14", _cGPDFArrayApplyBlockErr)
 	}
-	_block0Value := objc.NewBlock(func(_ objc.Block, blockArg0 uint32, blockArg1 *CGPDFObjectRef, blockArg2 unsafe.Pointer) bool {
+	_block0Value := objc.NewBlock(func(_ objc.Block, blockArg0 uint64, blockArg1 *CGPDFObjectRef, blockArg2 unsafe.Pointer) bool {
 		return block(blockArg0, blockArg1, blockArg2)
 	})
 	defer _block0Value.Release()
@@ -12083,12 +12269,12 @@ func CGPDFArrayGetInteger(array CGPDFArrayRef, index uintptr, value *CGPDFIntege
 	return result
 }
 
-var _cGPDFArrayGetName func(array CGPDFArrayRef, index uintptr, value string) bool
+var _cGPDFArrayGetName func(array CGPDFArrayRef, index uintptr, value **byte) bool
 var _cGPDFArrayGetNameErr error
 
 // TryCGPDFArrayGetName is like [CGPDFArrayGetName] but returns an error
 // instead of panicking if CGPDFArrayGetName is unavailable at run time.
-func TryCGPDFArrayGetName(array CGPDFArrayRef, index uintptr, value string) (bool, error) {
+func TryCGPDFArrayGetName(array CGPDFArrayRef, index uintptr, value **byte) (bool, error) {
 	if _cGPDFArrayGetName == nil {
 		return false, symbolCallError("CGPDFArrayGetName", "10.3", _cGPDFArrayGetNameErr)
 	}
@@ -12101,7 +12287,7 @@ func TryCGPDFArrayGetName(array CGPDFArrayRef, index uintptr, value string) (boo
 // use [TryCGPDFArrayGetName] to get an error instead.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGPDFArrayGetName(_:_:_:)
-func CGPDFArrayGetName(array CGPDFArrayRef, index uintptr, value string) bool {
+func CGPDFArrayGetName(array CGPDFArrayRef, index uintptr, value **byte) bool {
 	result, callErr := TryCGPDFArrayGetName(array, index, value)
 	if callErr != nil {
 		panic(callErr)
@@ -12956,12 +13142,12 @@ func CGPDFDictionaryGetInteger(dict CGPDFDictionaryRef, key string, value *CGPDF
 	return result
 }
 
-var _cGPDFDictionaryGetName func(dict CGPDFDictionaryRef, key string, value string) bool
+var _cGPDFDictionaryGetName func(dict CGPDFDictionaryRef, key string, value **byte) bool
 var _cGPDFDictionaryGetNameErr error
 
 // TryCGPDFDictionaryGetName is like [CGPDFDictionaryGetName] but returns an error
 // instead of panicking if CGPDFDictionaryGetName is unavailable at run time.
-func TryCGPDFDictionaryGetName(dict CGPDFDictionaryRef, key string, value string) (bool, error) {
+func TryCGPDFDictionaryGetName(dict CGPDFDictionaryRef, key string, value **byte) (bool, error) {
 	if _cGPDFDictionaryGetName == nil {
 		return false, symbolCallError("CGPDFDictionaryGetName", "10.3", _cGPDFDictionaryGetNameErr)
 	}
@@ -12974,7 +13160,7 @@ func TryCGPDFDictionaryGetName(dict CGPDFDictionaryRef, key string, value string
 // use [TryCGPDFDictionaryGetName] to get an error instead.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGPDFDictionaryGetName(_:_:_:)
-func CGPDFDictionaryGetName(dict CGPDFDictionaryRef, key string, value string) bool {
+func CGPDFDictionaryGetName(dict CGPDFDictionaryRef, key string, value **byte) bool {
 	result, callErr := TryCGPDFDictionaryGetName(dict, key, value)
 	if callErr != nil {
 		panic(callErr)
@@ -14263,12 +14449,12 @@ func CGPDFScannerPopInteger(scanner CGPDFScannerRef, value *CGPDFInteger) bool {
 	return result
 }
 
-var _cGPDFScannerPopName func(scanner CGPDFScannerRef, value string) bool
+var _cGPDFScannerPopName func(scanner CGPDFScannerRef, value **byte) bool
 var _cGPDFScannerPopNameErr error
 
 // TryCGPDFScannerPopName is like [CGPDFScannerPopName] but returns an error
 // instead of panicking if CGPDFScannerPopName is unavailable at run time.
-func TryCGPDFScannerPopName(scanner CGPDFScannerRef, value string) (bool, error) {
+func TryCGPDFScannerPopName(scanner CGPDFScannerRef, value **byte) (bool, error) {
 	if _cGPDFScannerPopName == nil {
 		return false, symbolCallError("CGPDFScannerPopName", "10.4", _cGPDFScannerPopNameErr)
 	}
@@ -14281,7 +14467,7 @@ func TryCGPDFScannerPopName(scanner CGPDFScannerRef, value string) (bool, error)
 // use [TryCGPDFScannerPopName] to get an error instead.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGPDFScannerPopName(_:_:)
-func CGPDFScannerPopName(scanner CGPDFScannerRef, value string) bool {
+func CGPDFScannerPopName(scanner CGPDFScannerRef, value **byte) bool {
 	result, callErr := TryCGPDFScannerPopName(scanner, value)
 	if callErr != nil {
 		panic(callErr)
@@ -16161,8 +16347,6 @@ func TryCGPointEqualToPoint(point1 corefoundation.CGPoint, point2 corefoundation
 // It panics if CGPointEqualToPoint is unavailable at run time;
 // use [TryCGPointEqualToPoint] to get an error instead.
 //
-// Deprecated: The [CGPoint](<https://developer.apple.com/documentation/CoreFoundation/CGPoint>) type adopts the [Equatable] protocol; use the `==` operator instead.
-//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGPointEqualToPoint(_:_:)
 func CGPointEqualToPoint(point1 corefoundation.CGPoint, point2 corefoundation.CGPoint) bool {
 	result, callErr := TryCGPointEqualToPoint(point1, point2)
@@ -16477,8 +16661,6 @@ func TryCGRectEqualToRect(rect1 corefoundation.CGRect, rect2 corefoundation.CGRe
 //
 // It panics if CGRectEqualToRect is unavailable at run time;
 // use [TryCGRectEqualToRect] to get an error instead.
-//
-// Deprecated: The [CGRect](<https://developer.apple.com/documentation/CoreFoundation/CGRect>) type adopts the [Equatable] protocol; use the `==` operator instead.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGRectEqualToRect(_:_:)
 func CGRectEqualToRect(rect1 corefoundation.CGRect, rect2 corefoundation.CGRect) bool {
@@ -17725,8 +17907,6 @@ func TryCGSizeEqualToSize(size1 corefoundation.CGSize, size2 corefoundation.CGSi
 // It panics if CGSizeEqualToSize is unavailable at run time;
 // use [TryCGSizeEqualToSize] to get an error instead.
 //
-// Deprecated: The [CGSize](<https://developer.apple.com/documentation/CoreFoundation/CGSize>) type adopts the [Equatable] protocol; use the `==` operator instead.
-//
 // See: https://developer.apple.com/documentation/CoreGraphics/CGSizeEqualToSize(_:_:)
 func CGSizeEqualToSize(size1 corefoundation.CGSize, size2 corefoundation.CGSize) bool {
 	result, callErr := TryCGSizeEqualToSize(size1, size2)
@@ -18041,6 +18221,7 @@ func init() {
 	registerFunc(&_cGColorRetain, &_cGColorRetainErr, frameworkHandle, "CGColorRetain", "10.3")
 	registerFunc(&_cGColorSpaceCopyBaseColorSpace, &_cGColorSpaceCopyBaseColorSpaceErr, frameworkHandle, "CGColorSpaceCopyBaseColorSpace", "15.0")
 	registerFunc(&_cGColorSpaceCopyICCData, &_cGColorSpaceCopyICCDataErr, frameworkHandle, "CGColorSpaceCopyICCData", "10.12")
+	registerFunc(&_cGColorSpaceCopyICCProfile, &_cGColorSpaceCopyICCProfileErr, frameworkHandle, "CGColorSpaceCopyICCProfile", "10.5")
 	registerFunc(&_cGColorSpaceCopyName, &_cGColorSpaceCopyNameErr, frameworkHandle, "CGColorSpaceCopyName", "10.6")
 	registerFunc(&_cGColorSpaceCopyPropertyList, &_cGColorSpaceCopyPropertyListErr, frameworkHandle, "CGColorSpaceCopyPropertyList", "10.12")
 	registerFunc(&_cGColorSpaceCreateCalibratedGray, &_cGColorSpaceCreateCalibratedGrayErr, frameworkHandle, "CGColorSpaceCreateCalibratedGray", "10.0")
@@ -18058,7 +18239,9 @@ func init() {
 	registerFunc(&_cGColorSpaceCreatePattern, &_cGColorSpaceCreatePatternErr, frameworkHandle, "CGColorSpaceCreatePattern", "10.0")
 	registerFunc(&_cGColorSpaceCreateWithColorSyncProfile, &_cGColorSpaceCreateWithColorSyncProfileErr, frameworkHandle, "CGColorSpaceCreateWithColorSyncProfile", "12.0")
 	registerFunc(&_cGColorSpaceCreateWithICCData, &_cGColorSpaceCreateWithICCDataErr, frameworkHandle, "CGColorSpaceCreateWithICCData", "10.12")
+	registerFunc(&_cGColorSpaceCreateWithICCProfile, &_cGColorSpaceCreateWithICCProfileErr, frameworkHandle, "CGColorSpaceCreateWithICCProfile", "10.5")
 	registerFunc(&_cGColorSpaceCreateWithName, &_cGColorSpaceCreateWithNameErr, frameworkHandle, "CGColorSpaceCreateWithName", "10.2")
+	registerFunc(&_cGColorSpaceCreateWithPlatformColorSpace, &_cGColorSpaceCreateWithPlatformColorSpaceErr, frameworkHandle, "CGColorSpaceCreateWithPlatformColorSpace", "10.0")
 	registerFunc(&_cGColorSpaceCreateWithPropertyList, &_cGColorSpaceCreateWithPropertyListErr, frameworkHandle, "CGColorSpaceCreateWithPropertyList", "10.12")
 	registerFunc(&_cGColorSpaceGetBaseColorSpace, &_cGColorSpaceGetBaseColorSpaceErr, frameworkHandle, "CGColorSpaceGetBaseColorSpace", "10.5")
 	registerFunc(&_cGColorSpaceGetColorTable, &_cGColorSpaceGetColorTableErr, frameworkHandle, "CGColorSpaceGetColorTable", "10.5")
@@ -18247,6 +18430,7 @@ func init() {
 	registerFunc(&_cGDisplayIsOnline, &_cGDisplayIsOnlineErr, frameworkHandle, "CGDisplayIsOnline", "10.2")
 	registerFunc(&_cGDisplayIsStereo, &_cGDisplayIsStereoErr, frameworkHandle, "CGDisplayIsStereo", "10.4")
 	registerFunc(&_cGDisplayMirrorsDisplay, &_cGDisplayMirrorsDisplayErr, frameworkHandle, "CGDisplayMirrorsDisplay", "10.2")
+	registerFunc(&_cGDisplayModeCopyPixelEncoding, &_cGDisplayModeCopyPixelEncodingErr, frameworkHandle, "CGDisplayModeCopyPixelEncoding", "10.6")
 	registerFunc(&_cGDisplayModeGetHeight, &_cGDisplayModeGetHeightErr, frameworkHandle, "CGDisplayModeGetHeight", "10.6")
 	registerFunc(&_cGDisplayModeGetIODisplayModeID, &_cGDisplayModeGetIODisplayModeIDErr, frameworkHandle, "CGDisplayModeGetIODisplayModeID", "10.6")
 	registerFunc(&_cGDisplayModeGetIOFlags, &_cGDisplayModeGetIOFlagsErr, frameworkHandle, "CGDisplayModeGetIOFlags", "10.6")
@@ -18355,6 +18539,7 @@ func init() {
 	registerFunc(&_cGFontCreatePostScriptSubset, &_cGFontCreatePostScriptSubsetErr, frameworkHandle, "CGFontCreatePostScriptSubset", "10.4")
 	registerFunc(&_cGFontCreateWithDataProvider, &_cGFontCreateWithDataProviderErr, frameworkHandle, "CGFontCreateWithDataProvider", "10.5")
 	registerFunc(&_cGFontCreateWithFontName, &_cGFontCreateWithFontNameErr, frameworkHandle, "CGFontCreateWithFontName", "10.5")
+	registerFunc(&_cGFontCreateWithPlatformFont, &_cGFontCreateWithPlatformFontErr, frameworkHandle, "CGFontCreateWithPlatformFont", "10.0")
 	registerFunc(&_cGFontGetAscent, &_cGFontGetAscentErr, frameworkHandle, "CGFontGetAscent", "10.5")
 	registerFunc(&_cGFontGetCapHeight, &_cGFontGetCapHeightErr, frameworkHandle, "CGFontGetCapHeight", "10.5")
 	registerFunc(&_cGFontGetDescent, &_cGFontGetDescentErr, frameworkHandle, "CGFontGetDescent", "10.5")

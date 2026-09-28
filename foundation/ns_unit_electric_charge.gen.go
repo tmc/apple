@@ -108,10 +108,17 @@ func NewUnitElectricCharge() UnitElectricCharge {
 }
 
 // See: https://developer.apple.com/documentation/Foundation/NSCoding/init(coder:)
-func NewUnitElectricChargeWithCoder(coder INSCoder) UnitElectricCharge {
+func NewNSUnitElectricChargeWithCoder(coder INSCoder) UnitElectricCharge {
 	instance := getUnitElectricChargeClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return UnitElectricChargeFromID(rv)
+}
+
+// Deprecated: Use [NewNSUnitElectricChargeWithCoder] instead.
+//
+//go:fix inline
+func NewUnitElectricChargeWithCoder(coder INSCoder) UnitElectricCharge {
+	return NewNSUnitElectricChargeWithCoder(coder)
 }
 
 // Initializes a new unit with the specified symbol.
@@ -123,10 +130,17 @@ func NewUnitElectricChargeWithCoder(coder INSCoder) UnitElectricCharge {
 // A new unit with the specified symbol.
 //
 // See: https://developer.apple.com/documentation/Foundation/Unit/init(symbol:)
-func NewUnitElectricChargeWithSymbol(symbol string) UnitElectricCharge {
+func NewNSUnitElectricChargeWithSymbol(symbol string) UnitElectricCharge {
 	instance := getUnitElectricChargeClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithSymbol:"), objc.String(symbol))
 	return UnitElectricChargeFromID(rv)
+}
+
+// Deprecated: Use [NewNSUnitElectricChargeWithSymbol] instead.
+//
+//go:fix inline
+func NewUnitElectricChargeWithSymbol(symbol string) UnitElectricCharge {
+	return NewNSUnitElectricChargeWithSymbol(symbol)
 }
 
 // Initializes a dimensional unit with the symbol and unit converter you
@@ -146,10 +160,17 @@ func NewUnitElectricChargeWithSymbol(symbol string) UnitElectricCharge {
 // This is the designated initializer.
 //
 // See: https://developer.apple.com/documentation/Foundation/Dimension/init(symbol:converter:)
-func NewUnitElectricChargeWithSymbolConverter(symbol string, converter INSUnitConverter) UnitElectricCharge {
+func NewNSUnitElectricChargeWithSymbolConverter(symbol string, converter INSUnitConverter) UnitElectricCharge {
 	instance := getUnitElectricChargeClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithSymbol:converter:"), objc.String(symbol), converter)
 	return UnitElectricChargeFromID(rv)
+}
+
+// Deprecated: Use [NewNSUnitElectricChargeWithSymbolConverter] instead.
+//
+//go:fix inline
+func NewUnitElectricChargeWithSymbolConverter(symbol string, converter INSUnitConverter) UnitElectricCharge {
+	return NewNSUnitElectricChargeWithSymbolConverter(symbol, converter)
 }
 
 // The coulombs unit of electric charge.

@@ -106,10 +106,17 @@ func NewUnitFrequency() UnitFrequency {
 }
 
 // See: https://developer.apple.com/documentation/Foundation/NSCoding/init(coder:)
-func NewUnitFrequencyWithCoder(coder INSCoder) UnitFrequency {
+func NewNSUnitFrequencyWithCoder(coder INSCoder) UnitFrequency {
 	instance := getUnitFrequencyClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return UnitFrequencyFromID(rv)
+}
+
+// Deprecated: Use [NewNSUnitFrequencyWithCoder] instead.
+//
+//go:fix inline
+func NewUnitFrequencyWithCoder(coder INSCoder) UnitFrequency {
+	return NewNSUnitFrequencyWithCoder(coder)
 }
 
 // Initializes a new unit with the specified symbol.
@@ -121,10 +128,17 @@ func NewUnitFrequencyWithCoder(coder INSCoder) UnitFrequency {
 // A new unit with the specified symbol.
 //
 // See: https://developer.apple.com/documentation/Foundation/Unit/init(symbol:)
-func NewUnitFrequencyWithSymbol(symbol string) UnitFrequency {
+func NewNSUnitFrequencyWithSymbol(symbol string) UnitFrequency {
 	instance := getUnitFrequencyClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithSymbol:"), objc.String(symbol))
 	return UnitFrequencyFromID(rv)
+}
+
+// Deprecated: Use [NewNSUnitFrequencyWithSymbol] instead.
+//
+//go:fix inline
+func NewUnitFrequencyWithSymbol(symbol string) UnitFrequency {
+	return NewNSUnitFrequencyWithSymbol(symbol)
 }
 
 // Initializes a dimensional unit with the symbol and unit converter you
@@ -144,10 +158,17 @@ func NewUnitFrequencyWithSymbol(symbol string) UnitFrequency {
 // This is the designated initializer.
 //
 // See: https://developer.apple.com/documentation/Foundation/Dimension/init(symbol:converter:)
-func NewUnitFrequencyWithSymbolConverter(symbol string, converter INSUnitConverter) UnitFrequency {
+func NewNSUnitFrequencyWithSymbolConverter(symbol string, converter INSUnitConverter) UnitFrequency {
 	instance := getUnitFrequencyClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithSymbol:converter:"), objc.String(symbol), converter)
 	return UnitFrequencyFromID(rv)
+}
+
+// Deprecated: Use [NewNSUnitFrequencyWithSymbolConverter] instead.
+//
+//go:fix inline
+func NewUnitFrequencyWithSymbolConverter(symbol string, converter INSUnitConverter) UnitFrequency {
+	return NewNSUnitFrequencyWithSymbolConverter(symbol, converter)
 }
 
 // The terahertz unit of frequency.

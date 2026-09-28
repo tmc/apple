@@ -7,7 +7,13 @@ import (
 	"github.com/tmc/apple/objc"
 )
 
-var ()
+var (
+	//
+	// Deprecated: Deprecated since macOS 10.14.
+	//
+	// See: https://developer.apple.com/documentation/IOSurface/IOSurfacePropertyKey/allocSizeKey
+	IOSurfacePropertyAllocSizeKey string
+)
 
 var (
 	// KIOSurfaceAllocSize is cFNumber of the total allocation size of the buffer including all planes.
@@ -44,6 +50,12 @@ var (
 	KIOSurfaceHeight string
 	// See: https://developer.apple.com/documentation/IOSurface/kIOSurfaceICCProfile
 	KIOSurfaceICCProfile string
+	// KIOSurfaceIsGlobal is cFBoolean If true, the IOSurface may be looked up by any task in the system by its ID.
+	//
+	// Deprecated: Deprecated since macOS 10.11. Global surfaces are insecure
+	//
+	// See: https://developer.apple.com/documentation/IOSurface/kIOSurfaceIsGlobal
+	KIOSurfaceIsGlobal string
 	// See: https://developer.apple.com/documentation/IOSurface/kIOSurfaceName
 	KIOSurfaceName string
 	// KIOSurfaceOffset is the starting offset into the buffer.
@@ -119,6 +131,16 @@ var (
 func init() {
 	if frameworkHandle == 0 {
 		return
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "IOSurfacePropertyAllocSizeKey"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				IOSurfacePropertyAllocSizeKey = string(objc.GoString(cstr))
+			}
+		}
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "IOSurfacePropertyKeyAllocSize"); err == nil && ptr != 0 {
@@ -437,6 +459,16 @@ func init() {
 			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
 			if cstr != nil {
 				KIOSurfaceICCProfile = objc.GoString(cstr)
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "kIOSurfaceIsGlobal"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				KIOSurfaceIsGlobal = objc.GoString(cstr)
 			}
 		}
 	}

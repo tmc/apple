@@ -139,11 +139,25 @@ func NewNSNameSpecifier() NSNameSpecifier {
 	return rv
 }
 
+// Deprecated: Use [NewNSNameSpecifier] instead.
+//
+//go:fix inline
+func NewNameSpecifier() NSNameSpecifier {
+	return NewNSNameSpecifier()
+}
+
 // See: https://developer.apple.com/documentation/Foundation/NSNameSpecifier/init(coder:)
-func NewNameSpecifierWithCoder(inCoder INSCoder) NSNameSpecifier {
+func NewNSNameSpecifierWithCoder(inCoder INSCoder) NSNameSpecifier {
 	instance := getNSNameSpecifierClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), inCoder)
 	return NSNameSpecifierFromID(rv)
+}
+
+// Deprecated: Use [NewNSNameSpecifierWithCoder] instead.
+//
+//go:fix inline
+func NewNameSpecifierWithCoder(inCoder INSCoder) NSNameSpecifier {
+	return NewNSNameSpecifierWithCoder(inCoder)
 }
 
 // Returns an [NSScriptObjectSpecifier] object initialized with the given
@@ -163,10 +177,17 @@ func NewNameSpecifierWithCoder(inCoder INSCoder) NSNameSpecifier {
 // This is the designated initializer for [NSScriptObjectSpecifier].
 //
 // See: https://developer.apple.com/documentation/Foundation/NSScriptObjectSpecifier/init(containerClassDescription:containerSpecifier:key:)
-func NewNameSpecifierWithContainerClassDescriptionContainerSpecifierKey(classDesc INSScriptClassDescription, container INSScriptObjectSpecifier, property string) NSNameSpecifier {
+func NewNSNameSpecifierWithContainerClassDescriptionContainerSpecifierKey(classDesc INSScriptClassDescription, container INSScriptObjectSpecifier, property string) NSNameSpecifier {
 	instance := getNSNameSpecifierClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithContainerClassDescription:containerSpecifier:key:"), classDesc, container, objc.String(property))
 	return NSNameSpecifierFromID(rv)
+}
+
+// Deprecated: Use [NewNSNameSpecifierWithContainerClassDescriptionContainerSpecifierKey] instead.
+//
+//go:fix inline
+func NewNameSpecifierWithContainerClassDescriptionContainerSpecifierKey(classDesc INSScriptClassDescription, container INSScriptObjectSpecifier, property string) NSNameSpecifier {
+	return NewNSNameSpecifierWithContainerClassDescriptionContainerSpecifierKey(classDesc, container, property)
 }
 
 // Invokes the super class’s
@@ -174,10 +195,17 @@ func NewNameSpecifierWithContainerClassDescriptionContainerSpecifierKey(classDes
 // method and then sets the name instance variable to `name`.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSNameSpecifier/init(containerClassDescription:containerSpecifier:key:name:)
-func NewNameSpecifierWithContainerClassDescriptionContainerSpecifierKeyName(classDesc INSScriptClassDescription, container INSScriptObjectSpecifier, property string, name string) NSNameSpecifier {
+func NewNSNameSpecifierWithContainerClassDescriptionContainerSpecifierKeyName(classDesc INSScriptClassDescription, container INSScriptObjectSpecifier, property string, name string) NSNameSpecifier {
 	instance := getNSNameSpecifierClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithContainerClassDescription:containerSpecifier:key:name:"), classDesc, container, objc.String(property), objc.String(name))
 	return NSNameSpecifierFromID(rv)
+}
+
+// Deprecated: Use [NewNSNameSpecifierWithContainerClassDescriptionContainerSpecifierKeyName] instead.
+//
+//go:fix inline
+func NewNameSpecifierWithContainerClassDescriptionContainerSpecifierKeyName(classDesc INSScriptClassDescription, container INSScriptObjectSpecifier, property string, name string) NSNameSpecifier {
+	return NewNSNameSpecifierWithContainerClassDescriptionContainerSpecifierKeyName(classDesc, container, property, name)
 }
 
 // Returns an [NSScriptObjectSpecifier] object initialized with a given
@@ -193,10 +221,17 @@ func NewNameSpecifierWithContainerClassDescriptionContainerSpecifierKeyName(clas
 // The class description of the container is set automatically.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSScriptObjectSpecifier/init(containerSpecifier:key:)
-func NewNameSpecifierWithContainerSpecifierKey(container INSScriptObjectSpecifier, property string) NSNameSpecifier {
+func NewNSNameSpecifierWithContainerSpecifierKey(container INSScriptObjectSpecifier, property string) NSNameSpecifier {
 	instance := getNSNameSpecifierClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithContainerSpecifier:key:"), container, objc.String(property))
 	return NSNameSpecifierFromID(rv)
+}
+
+// Deprecated: Use [NewNSNameSpecifierWithContainerSpecifierKey] instead.
+//
+//go:fix inline
+func NewNameSpecifierWithContainerSpecifierKey(container INSScriptObjectSpecifier, property string) NSNameSpecifier {
+	return NewNSNameSpecifierWithContainerSpecifierKey(container, property)
 }
 
 // Invokes the super class’s

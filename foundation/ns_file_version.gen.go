@@ -205,6 +205,13 @@ func NewNSFileVersion() NSFileVersion {
 	return rv
 }
 
+// Deprecated: Use [NewNSFileVersion] instead.
+//
+//go:fix inline
+func NewFileVersion() NSFileVersion {
+	return NewNSFileVersion()
+}
+
 // Replace the contents of the specified file with the contents of the current
 // version’s file.
 //

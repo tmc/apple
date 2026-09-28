@@ -194,10 +194,24 @@ func NewNSDecimalNumber() NSDecimalNumber {
 	return rv
 }
 
+// Deprecated: Use [NewNSDecimalNumber] instead.
+//
+//go:fix inline
+func NewDecimalNumber() NSDecimalNumber {
+	return NewNSDecimalNumber()
+}
+
 // See: https://developer.apple.com/documentation/Foundation/NSValue/init(GCPoint2:)
-func NewDecimalNumberValueWithGCPoint2(point unsafe.Pointer) NSDecimalNumber {
+func NewNSDecimalNumberValueWithGCPoint2(point unsafe.Pointer) NSDecimalNumber {
 	rv := objc.Send[objc.ID](objc.ID(getNSDecimalNumberClass().class), objc.Sel("valueWithGCPoint2:"), point)
 	return NSDecimalNumberFromID(rv)
+}
+
+// Deprecated: Use [NewNSDecimalNumberValueWithGCPoint2] instead.
+//
+//go:fix inline
+func NewDecimalNumberValueWithGCPoint2(point unsafe.Pointer) NSDecimalNumber {
+	return NewNSDecimalNumberValueWithGCPoint2(point)
 }
 
 // Initializes a value object to contain the specified value, interpreted with
@@ -224,17 +238,31 @@ func NewDecimalNumberValueWithGCPoint2(point unsafe.Pointer) NSDecimalNumber {
 // See: https://developer.apple.com/documentation/Foundation/NSValue/init(bytes:objCType:)
 //
 // [Number and Value Programming Topics]: https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/NumbersandValues/NumbersandValues.html#//apple_ref/doc/uid/10000038i
-func NewDecimalNumberWithBytesObjCType(value unsafe.Pointer, type_ string) NSDecimalNumber {
+func NewNSDecimalNumberWithBytesObjCType(value unsafe.Pointer, type_ string) NSDecimalNumber {
 	instance := getNSDecimalNumberClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithBytes:objCType:"), value, unsafe.Pointer(unsafe.StringData(type_+"\x00")))
 	return NSDecimalNumberFromID(rv)
 }
 
+// Deprecated: Use [NewNSDecimalNumberWithBytesObjCType] instead.
+//
+//go:fix inline
+func NewDecimalNumberWithBytesObjCType(value unsafe.Pointer, type_ string) NSDecimalNumber {
+	return NewNSDecimalNumberWithBytesObjCType(value, type_)
+}
+
 // See: https://developer.apple.com/documentation/Foundation/NSNumber/init(coder:)
-func NewDecimalNumberWithCoder(coder INSCoder) NSDecimalNumber {
+func NewNSDecimalNumberWithCoder(coder INSCoder) NSDecimalNumber {
 	instance := getNSDecimalNumberClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSDecimalNumberFromID(rv)
+}
+
+// Deprecated: Use [NewNSDecimalNumberWithCoder] instead.
+//
+//go:fix inline
+func NewDecimalNumberWithCoder(coder INSCoder) NSDecimalNumber {
+	return NewNSDecimalNumberWithCoder(coder)
 }
 
 // Initializes a decimal number to represent a given decimal.
@@ -250,10 +278,17 @@ func NewDecimalNumberWithCoder(coder INSCoder) NSDecimalNumber {
 // This method is the designated initializer for [NSDecimalNumber].
 //
 // See: https://developer.apple.com/documentation/Foundation/NSDecimalNumber/init(decimal:)
-func NewDecimalNumberWithDecimal(dcm NSDecimal) NSDecimalNumber {
+func NewNSDecimalNumberWithDecimal(dcm NSDecimal) NSDecimalNumber {
 	instance := getNSDecimalNumberClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDecimal:"), dcm)
 	return NSDecimalNumberFromID(rv)
+}
+
+// Deprecated: Use [NewNSDecimalNumberWithDecimal] instead.
+//
+//go:fix inline
+func NewDecimalNumberWithDecimal(dcm NSDecimal) NSDecimalNumber {
+	return NewNSDecimalNumberWithDecimal(dcm)
 }
 
 // Initializes a decimal number using the given mantissa, exponent, and sign.
@@ -278,10 +313,17 @@ func NewDecimalNumberWithDecimal(dcm NSDecimal) NSDecimalNumber {
 // mantissa, is false.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSDecimalNumber/init(mantissa:exponent:isNegative:)
-func NewDecimalNumberWithMantissaExponentIsNegative(mantissa uint64, exponent int16, flag bool) NSDecimalNumber {
+func NewNSDecimalNumberWithMantissaExponentIsNegative(mantissa uint64, exponent int16, flag bool) NSDecimalNumber {
 	instance := getNSDecimalNumberClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithMantissa:exponent:isNegative:"), mantissa, exponent, flag)
 	return NSDecimalNumberFromID(rv)
+}
+
+// Deprecated: Use [NewNSDecimalNumberWithMantissaExponentIsNegative] instead.
+//
+//go:fix inline
+func NewDecimalNumberWithMantissaExponentIsNegative(mantissa uint64, exponent int16, flag bool) NSDecimalNumber {
+	return NewNSDecimalNumberWithMantissaExponentIsNegative(mantissa, exponent, flag)
 }
 
 // Initializes a decimal number so that its value is equivalent to that in a
@@ -310,10 +352,17 @@ func NewDecimalNumberWithMantissaExponentIsNegative(mantissa uint64, exponent in
 // [NSLocaleClass.CurrentLocale].
 //
 // See: https://developer.apple.com/documentation/Foundation/NSDecimalNumber/init(string:)
-func NewDecimalNumberWithString(numberValue string) NSDecimalNumber {
+func NewNSDecimalNumberWithString(numberValue string) NSDecimalNumber {
 	instance := getNSDecimalNumberClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithString:"), objc.String(numberValue))
 	return NSDecimalNumberFromID(rv)
+}
+
+// Deprecated: Use [NewNSDecimalNumberWithString] instead.
+//
+//go:fix inline
+func NewDecimalNumberWithString(numberValue string) NSDecimalNumber {
+	return NewNSDecimalNumberWithString(numberValue)
 }
 
 // Initializes a decimal number so that its value is equivalent to that in a
@@ -348,10 +397,17 @@ func NewDecimalNumberWithString(numberValue string) NSDecimalNumber {
 // See: https://developer.apple.com/documentation/Foundation/NSDecimalNumber/init(string:locale:)
 //
 // [decimalSeparator]: https://developer.apple.com/documentation/Foundation/NSLocale/Key/decimalSeparator
-func NewDecimalNumberWithStringLocale(numberValue string, locale objectivec.IObject) NSDecimalNumber {
+func NewNSDecimalNumberWithStringLocale(numberValue string, locale objectivec.IObject) NSDecimalNumber {
 	instance := getNSDecimalNumberClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithString:locale:"), objc.String(numberValue), locale)
 	return NSDecimalNumberFromID(rv)
+}
+
+// Deprecated: Use [NewNSDecimalNumberWithStringLocale] instead.
+//
+//go:fix inline
+func NewDecimalNumberWithStringLocale(numberValue string, locale objectivec.IObject) NSDecimalNumber {
+	return NewNSDecimalNumberWithStringLocale(numberValue, locale)
 }
 
 // Initializes a decimal number to represent a given decimal.

@@ -101,11 +101,25 @@ func NewNSXPCListenerEndpoint() NSXPCListenerEndpoint {
 	return rv
 }
 
+// Deprecated: Use [NewNSXPCListenerEndpoint] instead.
+//
+//go:fix inline
+func NewXPCListenerEndpoint() NSXPCListenerEndpoint {
+	return NewNSXPCListenerEndpoint()
+}
+
 // See: https://developer.apple.com/documentation/Foundation/NSXPCListenerEndpoint/init(coder:)
-func NewXPCListenerEndpointWithCoder(coder INSCoder) NSXPCListenerEndpoint {
+func NewNSXPCListenerEndpointWithCoder(coder INSCoder) NSXPCListenerEndpoint {
 	instance := getNSXPCListenerEndpointClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSXPCListenerEndpointFromID(rv)
+}
+
+// Deprecated: Use [NewNSXPCListenerEndpointWithCoder] instead.
+//
+//go:fix inline
+func NewXPCListenerEndpointWithCoder(coder INSCoder) NSXPCListenerEndpoint {
+	return NewNSXPCListenerEndpointWithCoder(coder)
 }
 
 // Encodes the receiver using a given archiver.

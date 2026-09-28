@@ -240,6 +240,13 @@ func NewNSTimeZone() NSTimeZone {
 	return rv
 }
 
+// Deprecated: Use [NewNSTimeZone] instead.
+//
+//go:fix inline
+func NewTimeZone() NSTimeZone {
+	return NewNSTimeZone()
+}
+
 // Returns a time zone object offset from Greenwich Mean Time by a given
 // number of seconds.
 //
@@ -256,9 +263,16 @@ func NewNSTimeZone() NSTimeZone {
 // and the offset is constant no matter the date.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSTimeZone/init(forSecondsFromGMT:)
-func NewTimeZoneForSecondsFromGMT(seconds int) NSTimeZone {
+func NewNSTimeZoneForSecondsFromGMT(seconds int) NSTimeZone {
 	rv := objc.Send[objc.ID](objc.ID(getNSTimeZoneClass().class), objc.Sel("timeZoneForSecondsFromGMT:"), seconds)
 	return NSTimeZoneFromID(rv)
+}
+
+// Deprecated: Use [NewNSTimeZoneForSecondsFromGMT] instead.
+//
+//go:fix inline
+func NewTimeZoneForSecondsFromGMT(seconds int) NSTimeZone {
+	return NewNSTimeZoneForSecondsFromGMT(seconds)
 }
 
 // Returns the time zone object identified by a given abbreviation.
@@ -280,16 +294,30 @@ func NewTimeZoneForSecondsFromGMT(seconds int) NSTimeZone {
 // “EST” refers to Eastern Time in both the United States and Australia
 //
 // See: https://developer.apple.com/documentation/Foundation/NSTimeZone/init(abbreviation:)
-func NewTimeZoneWithAbbreviation(abbreviation string) NSTimeZone {
+func NewNSTimeZoneWithAbbreviation(abbreviation string) NSTimeZone {
 	rv := objc.Send[objc.ID](objc.ID(getNSTimeZoneClass().class), objc.Sel("timeZoneWithAbbreviation:"), objc.String(abbreviation))
 	return NSTimeZoneFromID(rv)
 }
 
+// Deprecated: Use [NewNSTimeZoneWithAbbreviation] instead.
+//
+//go:fix inline
+func NewTimeZoneWithAbbreviation(abbreviation string) NSTimeZone {
+	return NewNSTimeZoneWithAbbreviation(abbreviation)
+}
+
 // See: https://developer.apple.com/documentation/Foundation/NSTimeZone/init(coder:)
-func NewTimeZoneWithCoder(coder INSCoder) NSTimeZone {
+func NewNSTimeZoneWithCoder(coder INSCoder) NSTimeZone {
 	instance := getNSTimeZoneClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSTimeZoneFromID(rv)
+}
+
+// Deprecated: Use [NewNSTimeZoneWithCoder] instead.
+//
+//go:fix inline
+func NewTimeZoneWithCoder(coder INSCoder) NSTimeZone {
+	return NewNSTimeZoneWithCoder(coder)
 }
 
 // Returns a time zone initialized with a given identifier.
@@ -307,10 +335,17 @@ func NewTimeZoneWithCoder(coder INSCoder) NSTimeZone {
 // [NSTimeZone.InitWithNameData] with the appropriate data object.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSTimeZone/init(name:)
-func NewTimeZoneWithName(tzName string) NSTimeZone {
+func NewNSTimeZoneWithName(tzName string) NSTimeZone {
 	instance := getNSTimeZoneClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithName:"), objc.String(tzName))
 	return NSTimeZoneFromID(rv)
+}
+
+// Deprecated: Use [NewNSTimeZoneWithName] instead.
+//
+//go:fix inline
+func NewTimeZoneWithName(tzName string) NSTimeZone {
+	return NewNSTimeZoneWithName(tzName)
 }
 
 // Initializes a time zone with a given identifier and time zone data.
@@ -326,10 +361,17 @@ func NewTimeZoneWithName(tzName string) NSTimeZone {
 // changed to ignore the specified `data` parameter.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSTimeZone/init(name:data:)
-func NewTimeZoneWithNameData(tzName string, aData INSData) NSTimeZone {
+func NewNSTimeZoneWithNameData(tzName string, aData INSData) NSTimeZone {
 	instance := getNSTimeZoneClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithName:data:"), objc.String(tzName), aData)
 	return NSTimeZoneFromID(rv)
+}
+
+// Deprecated: Use [NewNSTimeZoneWithNameData] instead.
+//
+//go:fix inline
+func NewTimeZoneWithNameData(tzName string, aData INSData) NSTimeZone {
+	return NewNSTimeZoneWithNameData(tzName, aData)
 }
 
 // Returns a time zone initialized with a given identifier.

@@ -173,6 +173,13 @@ func NewNSConditionLock() NSConditionLock {
 	return rv
 }
 
+// Deprecated: Use [NewNSConditionLock] instead.
+//
+//go:fix inline
+func NewConditionLock() NSConditionLock {
+	return NewNSConditionLock()
+}
+
 // Initializes a newly allocated [NSConditionLock] object and sets its
 // condition.
 //
@@ -185,10 +192,17 @@ func NewNSConditionLock() NSConditionLock {
 // receiver.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSConditionLock/init(condition:)
-func NewConditionLockWithCondition(condition int) NSConditionLock {
+func NewNSConditionLockWithCondition(condition int) NSConditionLock {
 	instance := getNSConditionLockClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCondition:"), condition)
 	return NSConditionLockFromID(rv)
+}
+
+// Deprecated: Use [NewNSConditionLockWithCondition] instead.
+//
+//go:fix inline
+func NewConditionLockWithCondition(condition int) NSConditionLock {
+	return NewNSConditionLockWithCondition(condition)
 }
 
 // Initializes a newly allocated [NSConditionLock] object and sets its

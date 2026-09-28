@@ -442,9 +442,12 @@ type NSURLSessionWebSocketDelegateConfig struct {
 
 // NewNSURLSessionWebSocketDelegate creates an Objective-C object implementing the [NSURLSessionWebSocketDelegate] protocol.
 //
-// Each call registers a unique Objective-C class containing only the methods
-// set in config. This means [NSObject.RespondsToSelector] works correctly
-// for optional delegate methods — only non-nil callbacks are registered.
+// The object implements only the methods set in config, so
+// [NSObject.RespondsToSelector] reports optional delegate methods
+// accurately. Objects with the same set of methods share one Objective-C
+// class, registered on first use, so creating many of them costs no
+// class or callback registration. The caller owns the returned object;
+// config is dropped when it deallocates.
 //
 // The returned [NSURLSessionWebSocketDelegateObject] satisfies the [NSURLSessionWebSocketDelegate] interface
 // and can be passed directly to SetDelegate and similar methods.
@@ -453,49 +456,43 @@ type NSURLSessionWebSocketDelegateConfig struct {
 //
 // [Apple Documentation]: https://developer.apple.com/documentation/foundation/nsurlsessionwebsocketdelegate
 func NewNSURLSessionWebSocketDelegate(config NSURLSessionWebSocketDelegateConfig) NSURLSessionWebSocketDelegateObject {
-	n := delegateClassCounter.Add(1)
-	className := fmt.Sprintf("GoNSURLSessionWebSocketDelegate_%d", n)
-
-	var methods []objc.MethodDef
-
-	if config.URLSessionWebSocketTaskDidCloseWithCodeReason != nil {
-		fn := config.URLSessionWebSocketTaskDidCloseWithCodeReason
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("URLSession:webSocketTask:didCloseWithCode:reason:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, sessionID objc.ID, webSocketTaskID objc.ID, closeCode NSURLSessionWebSocketCloseCode, reasonID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("NSURLSessionWebSocketDelegate", "URLSession:webSocketTask:didCloseWithCode:reason:")
-					}
-				}()
-				session := NSURLSessionFromID(sessionID)
-				webSocketTask := NSURLSessionWebSocketTaskFromID(webSocketTaskID)
-				reason := objectivec.ObjectFromID(reasonID)
-				fn(session, webSocketTask, closeCode, reason)
-				_delegateDone = true
-			},
-		})
-	}
-
-	nsObjectClass := objc.GetClass("NSObject")
-	proto := objc.GetProtocol("NSURLSessionWebSocketDelegate")
-
-	var protocols []*objc.Protocol
-	if proto != nil {
-		protocols = append(protocols, proto)
-	}
-
-	cls, err := objc.RegisterClass(className, nsObjectClass, protocols, nil, methods)
+	instance, err := delegateClassNSURLSessionWebSocketDelegate.New(&config, []bool{
+		config.URLSessionWebSocketTaskDidCloseWithCodeReason != nil,
+	})
 	if err != nil {
-		panic(fmt.Sprintf("NewNSURLSessionWebSocketDelegate: RegisterClass %s: %v", className, err))
+		panic(fmt.Sprintf("NewNSURLSessionWebSocketDelegate: %v", err))
 	}
-
-	instance := objc.ID(cls).Send(objc.RegisterName("alloc")).Send(objc.RegisterName("init"))
 	return NSURLSessionWebSocketDelegateObjectFromID(instance)
 }
+
+// delegateClassNSURLSessionWebSocketDelegate holds the Objective-C classes behind
+// [NewNSURLSessionWebSocketDelegate]. Its methods are shared by every object and find the
+// object's [NSURLSessionWebSocketDelegateConfig] with [objc.DelegateConfig].
+var delegateClassNSURLSessionWebSocketDelegate = objc.NewDelegateClass("NSURLSessionWebSocketDelegate",
+	objc.DelegateMethod{
+		Selector: "URLSession:webSocketTask:didCloseWithCode:reason:",
+		Fn: func(self objc.ID, _cmd objc.SEL, sessionID objc.ID, webSocketTaskID objc.ID, closeCode NSURLSessionWebSocketCloseCode, reasonID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*NSURLSessionWebSocketDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.URLSessionWebSocketTaskDidCloseWithCodeReason == nil {
+				return
+			}
+			fn := _delegateConfig.URLSessionWebSocketTaskDidCloseWithCodeReason
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("NSURLSessionWebSocketDelegate", "URLSession:webSocketTask:didCloseWithCode:reason:")
+				}
+			}()
+			session := NSURLSessionFromID(sessionID)
+			webSocketTask := NSURLSessionWebSocketTaskFromID(webSocketTaskID)
+			reason := objectivec.ObjectFromID(reasonID)
+			fn(session, webSocketTask, closeCode, reason)
+			_delegateDone = true
+		},
+	},
+)

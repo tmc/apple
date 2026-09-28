@@ -114,18 +114,39 @@ func NewNSURLSessionWebSocketMessage() NSURLSessionWebSocketMessage {
 	return rv
 }
 
+// Deprecated: Use [NewNSURLSessionWebSocketMessage] instead.
+//
+//go:fix inline
+func NewURLSessionWebSocketMessage() NSURLSessionWebSocketMessage {
+	return NewNSURLSessionWebSocketMessage()
+}
+
 // See: https://developer.apple.com/documentation/Foundation/NSURLSessionWebSocketMessage/initWithData:
-func NewURLSessionWebSocketMessageWithData(data INSData) NSURLSessionWebSocketMessage {
+func NewNSURLSessionWebSocketMessageWithData(data INSData) NSURLSessionWebSocketMessage {
 	instance := getNSURLSessionWebSocketMessageClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithData:"), data)
 	return NSURLSessionWebSocketMessageFromID(rv)
 }
 
+// Deprecated: Use [NewNSURLSessionWebSocketMessageWithData] instead.
+//
+//go:fix inline
+func NewURLSessionWebSocketMessageWithData(data INSData) NSURLSessionWebSocketMessage {
+	return NewNSURLSessionWebSocketMessageWithData(data)
+}
+
 // See: https://developer.apple.com/documentation/Foundation/NSURLSessionWebSocketMessage/initWithString:
-func NewURLSessionWebSocketMessageWithString(string_ string) NSURLSessionWebSocketMessage {
+func NewNSURLSessionWebSocketMessageWithString(string_ string) NSURLSessionWebSocketMessage {
 	instance := getNSURLSessionWebSocketMessageClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithString:"), objc.String(string_))
 	return NSURLSessionWebSocketMessageFromID(rv)
+}
+
+// Deprecated: Use [NewNSURLSessionWebSocketMessageWithString] instead.
+//
+//go:fix inline
+func NewURLSessionWebSocketMessageWithString(string_ string) NSURLSessionWebSocketMessage {
+	return NewNSURLSessionWebSocketMessageWithString(string_)
 }
 
 // See: https://developer.apple.com/documentation/Foundation/NSURLSessionWebSocketMessage/initWithData:

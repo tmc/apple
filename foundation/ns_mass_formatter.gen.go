@@ -4,6 +4,7 @@ package foundation
 
 import (
 	"sync"
+	"unsafe"
 
 	"github.com/tmc/apple/objc"
 )
@@ -108,7 +109,7 @@ type IMassFormatter interface {
 	// Returns a properly formatted mass string for the given value and unit.
 	StringFromValueUnit(value float64, unit NSMassFormatterUnit) string
 	// Returns the unit string for the provided value.
-	UnitStringFromKilogramsUsedUnit(numberInKilograms float64, unitp NSMassFormatterUnit) string
+	UnitStringFromKilogramsUsedUnit(numberInKilograms float64, unitp *NSMassFormatterUnit) string
 	// Returns the unit string based on the provided value and unit.
 	UnitStringFromValueUnit(value float64, unit NSMassFormatterUnit) string
 	// The unit style used by this formatter.
@@ -136,10 +137,17 @@ func NewMassFormatter() MassFormatter {
 }
 
 // See: https://developer.apple.com/documentation/Foundation/NSCoding/init(coder:)
-func NewMassFormatterWithCoder(coder INSCoder) MassFormatter {
+func NewNSMassFormatterWithCoder(coder INSCoder) MassFormatter {
 	instance := getMassFormatterClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return MassFormatterFromID(rv)
+}
+
+// Deprecated: Use [NewNSMassFormatterWithCoder] instead.
+//
+//go:fix inline
+func NewMassFormatterWithCoder(coder INSCoder) MassFormatter {
+	return NewNSMassFormatterWithCoder(coder)
 }
 
 // Returns a mass string for the provided value.
@@ -199,8 +207,8 @@ func (m MassFormatter) StringFromValueUnit(value float64, unit NSMassFormatterUn
 // See: https://developer.apple.com/documentation/Foundation/MassFormatter/unitString(fromKilograms:usedUnit:)
 //
 // [MassFormatter.Unit]: https://developer.apple.com/documentation/Foundation/MassFormatter/Unit
-func (m MassFormatter) UnitStringFromKilogramsUsedUnit(numberInKilograms float64, unitp NSMassFormatterUnit) string {
-	rv := objc.Send[objc.ID](m.ID, objc.Sel("unitStringFromKilograms:usedUnit:"), numberInKilograms, unitp)
+func (m MassFormatter) UnitStringFromKilogramsUsedUnit(numberInKilograms float64, unitp *NSMassFormatterUnit) string {
+	rv := objc.Send[objc.ID](m.ID, objc.Sel("unitStringFromKilograms:usedUnit:"), numberInKilograms, unsafe.Pointer(unitp))
 	return NSStringFromID(rv).String()
 }
 

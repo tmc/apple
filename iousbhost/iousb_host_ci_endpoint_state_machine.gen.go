@@ -129,6 +129,13 @@ func NewIOUSBHostCIEndpointStateMachine() IOUSBHostCIEndpointStateMachine {
 	return rv
 }
 
+// Deprecated: Use [NewIOUSBHostCIEndpointStateMachine] instead.
+//
+//go:fix inline
+func NewUSBHostCIEndpointStateMachine() IOUSBHostCIEndpointStateMachine {
+	return NewIOUSBHostCIEndpointStateMachine()
+}
+
 // See: https://developer.apple.com/documentation/IOUSBHost/IOUSBHostCIEndpointStateMachine/enqueueTransferCompletion(for:status:transferLength:)
 func (u IOUSBHostCIEndpointStateMachine) EnqueueTransferCompletionForMessageStatusTransferLengthError(message *IOUSBHostCIMessage, status IOUSBHostCIMessageStatus, transferLength uint) (bool, error) {
 	var errorPtr objc.ID

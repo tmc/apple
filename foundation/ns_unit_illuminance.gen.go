@@ -104,10 +104,17 @@ func NewUnitIlluminance() UnitIlluminance {
 }
 
 // See: https://developer.apple.com/documentation/Foundation/NSCoding/init(coder:)
-func NewUnitIlluminanceWithCoder(coder INSCoder) UnitIlluminance {
+func NewNSUnitIlluminanceWithCoder(coder INSCoder) UnitIlluminance {
 	instance := getUnitIlluminanceClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return UnitIlluminanceFromID(rv)
+}
+
+// Deprecated: Use [NewNSUnitIlluminanceWithCoder] instead.
+//
+//go:fix inline
+func NewUnitIlluminanceWithCoder(coder INSCoder) UnitIlluminance {
+	return NewNSUnitIlluminanceWithCoder(coder)
 }
 
 // Initializes a new unit with the specified symbol.
@@ -119,10 +126,17 @@ func NewUnitIlluminanceWithCoder(coder INSCoder) UnitIlluminance {
 // A new unit with the specified symbol.
 //
 // See: https://developer.apple.com/documentation/Foundation/Unit/init(symbol:)
-func NewUnitIlluminanceWithSymbol(symbol string) UnitIlluminance {
+func NewNSUnitIlluminanceWithSymbol(symbol string) UnitIlluminance {
 	instance := getUnitIlluminanceClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithSymbol:"), objc.String(symbol))
 	return UnitIlluminanceFromID(rv)
+}
+
+// Deprecated: Use [NewNSUnitIlluminanceWithSymbol] instead.
+//
+//go:fix inline
+func NewUnitIlluminanceWithSymbol(symbol string) UnitIlluminance {
+	return NewNSUnitIlluminanceWithSymbol(symbol)
 }
 
 // Initializes a dimensional unit with the symbol and unit converter you
@@ -142,10 +156,17 @@ func NewUnitIlluminanceWithSymbol(symbol string) UnitIlluminance {
 // This is the designated initializer.
 //
 // See: https://developer.apple.com/documentation/Foundation/Dimension/init(symbol:converter:)
-func NewUnitIlluminanceWithSymbolConverter(symbol string, converter INSUnitConverter) UnitIlluminance {
+func NewNSUnitIlluminanceWithSymbolConverter(symbol string, converter INSUnitConverter) UnitIlluminance {
 	instance := getUnitIlluminanceClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithSymbol:converter:"), objc.String(symbol), converter)
 	return UnitIlluminanceFromID(rv)
+}
+
+// Deprecated: Use [NewNSUnitIlluminanceWithSymbolConverter] instead.
+//
+//go:fix inline
+func NewUnitIlluminanceWithSymbolConverter(symbol string, converter INSUnitConverter) UnitIlluminance {
+	return NewNSUnitIlluminanceWithSymbolConverter(symbol, converter)
 }
 
 // The lux unit of illuminance.

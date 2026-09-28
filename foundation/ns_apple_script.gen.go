@@ -178,6 +178,13 @@ func NewNSAppleScript() NSAppleScript {
 	return rv
 }
 
+// Deprecated: Use [NewNSAppleScript] instead.
+//
+//go:fix inline
+func NewAppleScript() NSAppleScript {
+	return NewNSAppleScript()
+}
+
 // Initializes a newly allocated script instance from the source identified by
 // the passed URL.
 //
@@ -195,10 +202,17 @@ func NewNSAppleScript() NSAppleScript {
 // This method is a designated initializer for [NSAppleScript].
 //
 // See: https://developer.apple.com/documentation/Foundation/NSAppleScript/init(contentsOf:error:)
-func NewAppleScriptWithContentsOfURLError(url INSURL, errorInfo *NSDictionary) NSAppleScript {
+func NewNSAppleScriptWithContentsOfURLError(url INSURL, errorInfo *NSDictionary) NSAppleScript {
 	instance := getNSAppleScriptClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithContentsOfURL:error:"), url, unsafe.Pointer(errorInfo))
 	return NSAppleScriptFromID(rv)
+}
+
+// Deprecated: Use [NewNSAppleScriptWithContentsOfURLError] instead.
+//
+//go:fix inline
+func NewAppleScriptWithContentsOfURLError(url INSURL, errorInfo *NSDictionary) NSAppleScript {
+	return NewNSAppleScriptWithContentsOfURLError(url, errorInfo)
 }
 
 // Initializes a newly allocated script instance from the passed source.
@@ -214,10 +228,17 @@ func NewAppleScriptWithContentsOfURLError(url INSURL, errorInfo *NSDictionary) N
 // This method is a designated initializer for [NSAppleScript].
 //
 // See: https://developer.apple.com/documentation/Foundation/NSAppleScript/init(source:)
-func NewAppleScriptWithSource(source string) NSAppleScript {
+func NewNSAppleScriptWithSource(source string) NSAppleScript {
 	instance := getNSAppleScriptClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithSource:"), objc.String(source))
 	return NSAppleScriptFromID(rv)
+}
+
+// Deprecated: Use [NewNSAppleScriptWithSource] instead.
+//
+//go:fix inline
+func NewAppleScriptWithSource(source string) NSAppleScript {
+	return NewNSAppleScriptWithSource(source)
 }
 
 // Initializes a newly allocated script instance from the source identified by

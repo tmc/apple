@@ -131,7 +131,7 @@ type IIOUSBHostPipe interface {
 	// Topic: Sending Bulk and Interrupt I/O
 
 	// Enqueues an input/output request on the pipe.
-	EnqueueIORequestWithDataCompletionTimeoutErrorCompletionHandler(data foundation.NSMutableData, completionTimeout foundation.NSTimeInterval, error_ foundation.NSError, completionHandler Int32Uint32Handler) bool
+	EnqueueIORequestWithDataCompletionTimeoutErrorCompletionHandler(data foundation.NSMutableData, completionTimeout foundation.NSTimeInterval, error_ foundation.NSError, completionHandler Int32Uint64Handler) bool
 	// Clears the halt condition of the pipe.
 	ClearStallWithError() (bool, error)
 
@@ -149,7 +149,7 @@ type IIOUSBHostPipe interface {
 	// Sets the desired idle suspend timeout for the interface.
 	SetIdleTimeoutError(idleTimeout foundation.NSTimeInterval) (bool, error)
 	// A property that retrieves the current idle suspend timeout.
-	IdleTimeout() foundation.NSTimeInterval
+	IdleTimeout() foundation.TimeInterval
 
 	// Topic: Managing Streams
 
@@ -185,6 +185,13 @@ func NewIOUSBHostPipe() IOUSBHostPipe {
 	return rv
 }
 
+// Deprecated: Use [NewIOUSBHostPipe] instead.
+//
+//go:fix inline
+func NewUSBHostPipe() IOUSBHostPipe {
+	return NewIOUSBHostPipe()
+}
+
 // Enqueues an input/output request on the pipe.
 //
 // data: An [NSMutableData] object defining the memory to use for the transfer. Use
@@ -208,8 +215,8 @@ func NewIOUSBHostPipe() IOUSBHostPipe {
 // [NSMutableData]: https://developer.apple.com/documentation/Foundation/NSMutableData
 // [IOUSBHostDefaultControlCompletionTimeout]: https://developer.apple.com/documentation/IOUSBHost/IOUSBHostDefaultControlCompletionTimeout
 // [TimeInterval]: https://developer.apple.com/documentation/Foundation/TimeInterval
-func (u IOUSBHostPipe) EnqueueIORequestWithDataCompletionTimeoutErrorCompletionHandler(data foundation.NSMutableData, completionTimeout foundation.NSTimeInterval, error_ foundation.NSError, completionHandler Int32Uint32Handler) bool {
-	_block3, _ := NewInt32Uint32Block(completionHandler)
+func (u IOUSBHostPipe) EnqueueIORequestWithDataCompletionTimeoutErrorCompletionHandler(data foundation.NSMutableData, completionTimeout foundation.NSTimeInterval, error_ foundation.NSError, completionHandler Int32Uint64Handler) bool {
+	_block3, _ := NewInt32Uint64Block(completionHandler)
 	rv := objc.Send[bool](u.ID, objc.Sel("enqueueIORequestWithData:completionTimeout:error:completionHandler:"), data, completionTimeout, error_, _block3)
 	return rv
 }
@@ -445,7 +452,7 @@ func (u IOUSBHostPipe) OriginalDescriptors() *IOUSBHostIOSourceDescriptors {
 // device.
 //
 // See: https://developer.apple.com/documentation/IOUSBHost/IOUSBHostPipe/idleTimeout
-func (u IOUSBHostPipe) IdleTimeout() foundation.NSTimeInterval {
+func (u IOUSBHostPipe) IdleTimeout() foundation.TimeInterval {
 	rv := objc.Send[foundation.NSTimeInterval](u.ID, objc.Sel("idleTimeout"))
-	return foundation.NSTimeInterval(rv)
+	return foundation.TimeInterval(rv)
 }

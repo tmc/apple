@@ -267,6 +267,13 @@ func NewNSMetadataQuery() NSMetadataQuery {
 	return rv
 }
 
+// Deprecated: Use [NewNSMetadataQuery] instead.
+//
+//go:fix inline
+func NewMetadataQuery() NSMetadataQuery {
+	return NewNSMetadataQuery()
+}
+
 // Attempts to start the query.
 //
 // # Return Value

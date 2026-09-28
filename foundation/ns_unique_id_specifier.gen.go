@@ -147,11 +147,25 @@ func NewNSUniqueIDSpecifier() NSUniqueIDSpecifier {
 	return rv
 }
 
+// Deprecated: Use [NewNSUniqueIDSpecifier] instead.
+//
+//go:fix inline
+func NewUniqueIDSpecifier() NSUniqueIDSpecifier {
+	return NewNSUniqueIDSpecifier()
+}
+
 // See: https://developer.apple.com/documentation/Foundation/NSUniqueIDSpecifier/init(coder:)
-func NewUniqueIDSpecifierWithCoder(inCoder INSCoder) NSUniqueIDSpecifier {
+func NewNSUniqueIDSpecifierWithCoder(inCoder INSCoder) NSUniqueIDSpecifier {
 	instance := getNSUniqueIDSpecifierClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), inCoder)
 	return NSUniqueIDSpecifierFromID(rv)
+}
+
+// Deprecated: Use [NewNSUniqueIDSpecifierWithCoder] instead.
+//
+//go:fix inline
+func NewUniqueIDSpecifierWithCoder(inCoder INSCoder) NSUniqueIDSpecifier {
+	return NewNSUniqueIDSpecifierWithCoder(inCoder)
 }
 
 // Returns an [NSScriptObjectSpecifier] object initialized with the given
@@ -171,10 +185,17 @@ func NewUniqueIDSpecifierWithCoder(inCoder INSCoder) NSUniqueIDSpecifier {
 // This is the designated initializer for [NSScriptObjectSpecifier].
 //
 // See: https://developer.apple.com/documentation/Foundation/NSScriptObjectSpecifier/init(containerClassDescription:containerSpecifier:key:)
-func NewUniqueIDSpecifierWithContainerClassDescriptionContainerSpecifierKey(classDesc INSScriptClassDescription, container INSScriptObjectSpecifier, property string) NSUniqueIDSpecifier {
+func NewNSUniqueIDSpecifierWithContainerClassDescriptionContainerSpecifierKey(classDesc INSScriptClassDescription, container INSScriptObjectSpecifier, property string) NSUniqueIDSpecifier {
 	instance := getNSUniqueIDSpecifierClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithContainerClassDescription:containerSpecifier:key:"), classDesc, container, objc.String(property))
 	return NSUniqueIDSpecifierFromID(rv)
+}
+
+// Deprecated: Use [NewNSUniqueIDSpecifierWithContainerClassDescriptionContainerSpecifierKey] instead.
+//
+//go:fix inline
+func NewUniqueIDSpecifierWithContainerClassDescriptionContainerSpecifierKey(classDesc INSScriptClassDescription, container INSScriptObjectSpecifier, property string) NSUniqueIDSpecifier {
+	return NewNSUniqueIDSpecifierWithContainerClassDescriptionContainerSpecifierKey(classDesc, container, property)
 }
 
 // Returns an [NSUniqueIDSpecifier] object, initialized with the given
@@ -203,10 +224,17 @@ func NewUniqueIDSpecifierWithContainerClassDescriptionContainerSpecifierKey(clas
 // method and sets the ID to `uniqueID`.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSUniqueIDSpecifier/init(containerClassDescription:containerSpecifier:key:uniqueID:)
-func NewUniqueIDSpecifierWithContainerClassDescriptionContainerSpecifierKeyUniqueID(classDesc INSScriptClassDescription, container INSScriptObjectSpecifier, property string, uniqueID objectivec.IObject) NSUniqueIDSpecifier {
+func NewNSUniqueIDSpecifierWithContainerClassDescriptionContainerSpecifierKeyUniqueID(classDesc INSScriptClassDescription, container INSScriptObjectSpecifier, property string, uniqueID objectivec.IObject) NSUniqueIDSpecifier {
 	instance := getNSUniqueIDSpecifierClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithContainerClassDescription:containerSpecifier:key:uniqueID:"), classDesc, container, objc.String(property), uniqueID)
 	return NSUniqueIDSpecifierFromID(rv)
+}
+
+// Deprecated: Use [NewNSUniqueIDSpecifierWithContainerClassDescriptionContainerSpecifierKeyUniqueID] instead.
+//
+//go:fix inline
+func NewUniqueIDSpecifierWithContainerClassDescriptionContainerSpecifierKeyUniqueID(classDesc INSScriptClassDescription, container INSScriptObjectSpecifier, property string, uniqueID objectivec.IObject) NSUniqueIDSpecifier {
+	return NewNSUniqueIDSpecifierWithContainerClassDescriptionContainerSpecifierKeyUniqueID(classDesc, container, property, uniqueID)
 }
 
 // Returns an [NSScriptObjectSpecifier] object initialized with a given
@@ -222,10 +250,17 @@ func NewUniqueIDSpecifierWithContainerClassDescriptionContainerSpecifierKeyUniqu
 // The class description of the container is set automatically.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSScriptObjectSpecifier/init(containerSpecifier:key:)
-func NewUniqueIDSpecifierWithContainerSpecifierKey(container INSScriptObjectSpecifier, property string) NSUniqueIDSpecifier {
+func NewNSUniqueIDSpecifierWithContainerSpecifierKey(container INSScriptObjectSpecifier, property string) NSUniqueIDSpecifier {
 	instance := getNSUniqueIDSpecifierClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithContainerSpecifier:key:"), container, objc.String(property))
 	return NSUniqueIDSpecifierFromID(rv)
+}
+
+// Deprecated: Use [NewNSUniqueIDSpecifierWithContainerSpecifierKey] instead.
+//
+//go:fix inline
+func NewUniqueIDSpecifierWithContainerSpecifierKey(container INSScriptObjectSpecifier, property string) NSUniqueIDSpecifier {
+	return NewNSUniqueIDSpecifierWithContainerSpecifierKey(container, property)
 }
 
 // Returns an [NSUniqueIDSpecifier] object, initialized with the given

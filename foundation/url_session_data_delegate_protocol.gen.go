@@ -585,9 +585,12 @@ type NSURLSessionDataDelegateConfig struct {
 
 // NewNSURLSessionDataDelegate creates an Objective-C object implementing the [NSURLSessionDataDelegate] protocol.
 //
-// Each call registers a unique Objective-C class containing only the methods
-// set in config. This means [NSObject.RespondsToSelector] works correctly
-// for optional delegate methods — only non-nil callbacks are registered.
+// The object implements only the methods set in config, so
+// [NSObject.RespondsToSelector] reports optional delegate methods
+// accurately. Objects with the same set of methods share one Objective-C
+// class, registered on first use, so creating many of them costs no
+// class or callback registration. The caller owns the returned object;
+// config is dropped when it deallocates.
 //
 // The returned [NSURLSessionDataDelegateObject] satisfies the [NSURLSessionDataDelegate] interface
 // and can be passed directly to SetDelegate and similar methods.
@@ -596,99 +599,97 @@ type NSURLSessionDataDelegateConfig struct {
 //
 // [Apple Documentation]: https://developer.apple.com/documentation/foundation/nsurlsessiondatadelegate
 func NewNSURLSessionDataDelegate(config NSURLSessionDataDelegateConfig) NSURLSessionDataDelegateObject {
-	n := delegateClassCounter.Add(1)
-	className := fmt.Sprintf("GoNSURLSessionDataDelegate_%d", n)
-
-	var methods []objc.MethodDef
-
-	if config.URLSessionDataTaskDidBecomeDownloadTask != nil {
-		fn := config.URLSessionDataTaskDidBecomeDownloadTask
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("URLSession:dataTask:didBecomeDownloadTask:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, sessionID objc.ID, dataTaskID objc.ID, downloadTaskID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("NSURLSessionDataDelegate", "URLSession:dataTask:didBecomeDownloadTask:")
-					}
-				}()
-				session := NSURLSessionFromID(sessionID)
-				dataTask := NSURLSessionDataTaskFromID(dataTaskID)
-				downloadTask := NSURLSessionDownloadTaskFromID(downloadTaskID)
-				fn(session, dataTask, downloadTask)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.URLSessionDataTaskDidBecomeStreamTask != nil {
-		fn := config.URLSessionDataTaskDidBecomeStreamTask
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("URLSession:dataTask:didBecomeStreamTask:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, sessionID objc.ID, dataTaskID objc.ID, streamTaskID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("NSURLSessionDataDelegate", "URLSession:dataTask:didBecomeStreamTask:")
-					}
-				}()
-				session := NSURLSessionFromID(sessionID)
-				dataTask := NSURLSessionDataTaskFromID(dataTaskID)
-				streamTask := NSURLSessionStreamTaskFromID(streamTaskID)
-				fn(session, dataTask, streamTask)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.URLSessionDataTaskDidReceiveData != nil {
-		fn := config.URLSessionDataTaskDidReceiveData
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("URLSession:dataTask:didReceiveData:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, sessionID objc.ID, dataTaskID objc.ID, dataID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("NSURLSessionDataDelegate", "URLSession:dataTask:didReceiveData:")
-					}
-				}()
-				session := NSURLSessionFromID(sessionID)
-				dataTask := NSURLSessionDataTaskFromID(dataTaskID)
-				data := objectivec.ObjectFromID(dataID)
-				fn(session, dataTask, data)
-				_delegateDone = true
-			},
-		})
-	}
-
-	nsObjectClass := objc.GetClass("NSObject")
-	proto := objc.GetProtocol("NSURLSessionDataDelegate")
-
-	var protocols []*objc.Protocol
-	if proto != nil {
-		protocols = append(protocols, proto)
-	}
-
-	cls, err := objc.RegisterClass(className, nsObjectClass, protocols, nil, methods)
+	instance, err := delegateClassNSURLSessionDataDelegate.New(&config, []bool{
+		config.URLSessionDataTaskDidBecomeDownloadTask != nil,
+		config.URLSessionDataTaskDidBecomeStreamTask != nil,
+		config.URLSessionDataTaskDidReceiveData != nil,
+	})
 	if err != nil {
-		panic(fmt.Sprintf("NewNSURLSessionDataDelegate: RegisterClass %s: %v", className, err))
+		panic(fmt.Sprintf("NewNSURLSessionDataDelegate: %v", err))
 	}
-
-	instance := objc.ID(cls).Send(objc.RegisterName("alloc")).Send(objc.RegisterName("init"))
 	return NSURLSessionDataDelegateObjectFromID(instance)
 }
+
+// delegateClassNSURLSessionDataDelegate holds the Objective-C classes behind
+// [NewNSURLSessionDataDelegate]. Its methods are shared by every object and find the
+// object's [NSURLSessionDataDelegateConfig] with [objc.DelegateConfig].
+var delegateClassNSURLSessionDataDelegate = objc.NewDelegateClass("NSURLSessionDataDelegate",
+	objc.DelegateMethod{
+		Selector: "URLSession:dataTask:didBecomeDownloadTask:",
+		Fn: func(self objc.ID, _cmd objc.SEL, sessionID objc.ID, dataTaskID objc.ID, downloadTaskID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*NSURLSessionDataDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.URLSessionDataTaskDidBecomeDownloadTask == nil {
+				return
+			}
+			fn := _delegateConfig.URLSessionDataTaskDidBecomeDownloadTask
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("NSURLSessionDataDelegate", "URLSession:dataTask:didBecomeDownloadTask:")
+				}
+			}()
+			session := NSURLSessionFromID(sessionID)
+			dataTask := NSURLSessionDataTaskFromID(dataTaskID)
+			downloadTask := NSURLSessionDownloadTaskFromID(downloadTaskID)
+			fn(session, dataTask, downloadTask)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "URLSession:dataTask:didBecomeStreamTask:",
+		Fn: func(self objc.ID, _cmd objc.SEL, sessionID objc.ID, dataTaskID objc.ID, streamTaskID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*NSURLSessionDataDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.URLSessionDataTaskDidBecomeStreamTask == nil {
+				return
+			}
+			fn := _delegateConfig.URLSessionDataTaskDidBecomeStreamTask
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("NSURLSessionDataDelegate", "URLSession:dataTask:didBecomeStreamTask:")
+				}
+			}()
+			session := NSURLSessionFromID(sessionID)
+			dataTask := NSURLSessionDataTaskFromID(dataTaskID)
+			streamTask := NSURLSessionStreamTaskFromID(streamTaskID)
+			fn(session, dataTask, streamTask)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "URLSession:dataTask:didReceiveData:",
+		Fn: func(self objc.ID, _cmd objc.SEL, sessionID objc.ID, dataTaskID objc.ID, dataID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*NSURLSessionDataDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.URLSessionDataTaskDidReceiveData == nil {
+				return
+			}
+			fn := _delegateConfig.URLSessionDataTaskDidReceiveData
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("NSURLSessionDataDelegate", "URLSession:dataTask:didReceiveData:")
+				}
+			}()
+			session := NSURLSessionFromID(sessionID)
+			dataTask := NSURLSessionDataTaskFromID(dataTaskID)
+			data := objectivec.ObjectFromID(dataID)
+			fn(session, dataTask, data)
+			_delegateDone = true
+		},
+	},
+)

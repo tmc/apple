@@ -14,7 +14,7 @@ type CFAbsoluteTime = float64
 // CFAllocatorAllocateCallBack is a prototype for a function callback that allocates memory of a requested size.
 //
 // See: https://developer.apple.com/documentation/CoreFoundation/CFAllocatorAllocateCallBack
-type CFAllocatorAllocateCallBack = func(allocSize int, hint uint, info unsafe.Pointer) LPVOID
+type CFAllocatorAllocateCallBack = func(allocSize int, hint uint, info unsafe.Pointer) unsafe.Pointer
 
 // CFAllocatorCopyDescriptionCallBack is a prototype for a function callback that provides a description of the specified data.
 //
@@ -34,7 +34,7 @@ type CFAllocatorPreferredSizeCallBack = func(size int, hint uint, info unsafe.Po
 // CFAllocatorReallocateCallBack is a prototype for a function callback that reallocates memory of a requested size for an existing block of memory.
 //
 // See: https://developer.apple.com/documentation/CoreFoundation/CFAllocatorReallocateCallBack
-type CFAllocatorReallocateCallBack = func(ptr unsafe.Pointer, newsize int, hint uint, info unsafe.Pointer) LPVOID
+type CFAllocatorReallocateCallBack = func(ptr unsafe.Pointer, newsize int, hint uint, info unsafe.Pointer) unsafe.Pointer
 
 // See: https://developer.apple.com/documentation/CoreFoundation/CFAllocator
 type CFAllocatorRef uintptr
@@ -47,7 +47,7 @@ type CFAllocatorReleaseCallBack = func(info unsafe.Pointer)
 // CFAllocatorRetainCallBack is a prototype for a function callback that retains the given data.
 //
 // See: https://developer.apple.com/documentation/CoreFoundation/CFAllocatorRetainCallBack
-type CFAllocatorRetainCallBack = func(info unsafe.Pointer) CFTypeRef
+type CFAllocatorRetainCallBack = func(info unsafe.Pointer) unsafe.Pointer
 
 // See: https://developer.apple.com/documentation/CoreFoundation/CFAllocatorTypeID
 type CFAllocatorTypeID = uint64
@@ -78,7 +78,7 @@ type CFArrayReleaseCallBack = func(allocator CFAllocatorRef, value unsafe.Pointe
 // CFArrayRetainCallBack is prototype of a callback function used to retain a value being added to an array.
 //
 // See: https://developer.apple.com/documentation/CoreFoundation/CFArrayRetainCallBack
-type CFArrayRetainCallBack = func(allocator CFAllocatorRef, value unsafe.Pointer) CFTypeRef
+type CFArrayRetainCallBack = func(allocator CFAllocatorRef, value unsafe.Pointer) unsafe.Pointer
 
 // See: https://developer.apple.com/documentation/CoreFoundation/CFAttributedString
 type CFAttributedStringRef uintptr
@@ -114,7 +114,7 @@ type CFBagReleaseCallBack = func(allocator CFAllocatorRef, value unsafe.Pointer)
 // CFBagRetainCallBack is prototype of a callback function used to retain a value being added to a bag.
 //
 // See: https://developer.apple.com/documentation/CoreFoundation/CFBagRetainCallBack
-type CFBagRetainCallBack = func(allocator CFAllocatorRef, value unsafe.Pointer) CFTypeRef
+type CFBagRetainCallBack = func(allocator CFAllocatorRef, value unsafe.Pointer) unsafe.Pointer
 
 // CFBinaryHeapApplierFunction is callback function used to apply a function to all members of a binary heap.
 //
@@ -200,7 +200,7 @@ type CFDictionaryReleaseCallBack = func(allocator CFAllocatorRef, value unsafe.P
 // CFDictionaryRetainCallBack is prototype of a callback function used to retain a value or key being added to a dictionary.
 //
 // See: https://developer.apple.com/documentation/CoreFoundation/CFDictionaryRetainCallBack
-type CFDictionaryRetainCallBack = func(allocator CFAllocatorRef, value unsafe.Pointer) CFTypeRef
+type CFDictionaryRetainCallBack = func(allocator CFAllocatorRef, value unsafe.Pointer) unsafe.Pointer
 
 // See: https://developer.apple.com/documentation/CoreFoundation/CFErrorDomain
 type CFErrorDomain = unsafe.Pointer
@@ -334,7 +334,7 @@ type CFPlugInDynamicRegisterFunction = func(plugIn CFBundleRef)
 // CFPlugInFactoryFunction is callback function that a plug-in author must implement to create a plug-in instance.
 //
 // See: https://developer.apple.com/documentation/CoreFoundation/CFPlugInFactoryFunction
-type CFPlugInFactoryFunction = func(allocator CFAllocatorRef, typeUUID CFUUIDRef) LPVOID
+type CFPlugInFactoryFunction = func(allocator CFAllocatorRef, typeUUID CFUUIDRef) unsafe.Pointer
 
 // CFPlugInInstanceDeallocateInstanceDataFunction is not recommended.
 //
@@ -424,7 +424,7 @@ type CFSetReleaseCallBack = func(allocator CFAllocatorRef, value unsafe.Pointer)
 // CFSetRetainCallBack is prototype of a callback function used to retain a value being added to a set.
 //
 // See: https://developer.apple.com/documentation/CoreFoundation/CFSetRetainCallBack
-type CFSetRetainCallBack = func(allocator CFAllocatorRef, value unsafe.Pointer) CFTypeRef
+type CFSetRetainCallBack = func(allocator CFAllocatorRef, value unsafe.Pointer) unsafe.Pointer
 
 // CFSocketCallBack is callback invoked when certain types of activity takes place on a CFSocket object.
 //
@@ -482,7 +482,7 @@ type CFTreeReleaseCallBack = func(info unsafe.Pointer)
 // CFTreeRetainCallBack is callback function used to retain a program-defined information pointer.
 //
 // See: https://developer.apple.com/documentation/CoreFoundation/CFTreeRetainCallBack
-type CFTreeRetainCallBack = func(info unsafe.Pointer) CFTypeRef
+type CFTreeRetainCallBack = func(info unsafe.Pointer) unsafe.Pointer
 
 // CFTypeID is a type for unique, constant integer values that identify particular Core Foundation opaque types.
 //
@@ -497,7 +497,7 @@ type CFTypeRef = unsafe.Pointer
 // CFURLBookmarkFileCreationOptions is type for bookmark file creation options.
 //
 // See: https://developer.apple.com/documentation/CoreFoundation/CFURLBookmarkFileCreationOptions
-type CFURLBookmarkFileCreationOptions = uint
+type CFURLBookmarkFileCreationOptions = CFOptionFlags
 
 // CFURLEnumeratorRef is a reference to a [CFURLEnumerator] object.
 //
@@ -539,7 +539,7 @@ type CFXMLParserCopyDescriptionCallBack = func(info unsafe.Pointer) CFStringRef
 // CFXMLParserCreateXMLStructureCallBack is callback function invoked when the parser encounters an XML open tag.
 //
 // See: https://developer.apple.com/documentation/CoreFoundation/CFXMLParserCreateXMLStructureCallBack
-type CFXMLParserCreateXMLStructureCallBack = func(parser CFXMLParserRef, nodeDesc uintptr, info unsafe.Pointer) LPVOID
+type CFXMLParserCreateXMLStructureCallBack = func(parser CFXMLParserRef, nodeDesc uintptr, info unsafe.Pointer) unsafe.Pointer
 
 // CFXMLParserEndXMLStructureCallBack is callback function invoked by the parser to notify your application that an XML structure (and all its children) have been completely parsed.
 //
@@ -567,7 +567,7 @@ type CFXMLParserResolveExternalEntityCallBack = func(parser CFXMLParserRef, extI
 // CFXMLParserRetainCallBack is callback function invoked by the parser when it needs another reference to the information pointer.
 //
 // See: https://developer.apple.com/documentation/CoreFoundation/CFXMLParserRetainCallBack
-type CFXMLParserRetainCallBack = func(info unsafe.Pointer) CFTypeRef
+type CFXMLParserRetainCallBack = func(info unsafe.Pointer) unsafe.Pointer
 
 // See: https://developer.apple.com/documentation/CoreFoundation/CFXMLTree
 type CFXMLTreeRef uintptr

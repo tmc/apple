@@ -301,6 +301,18 @@ var (
 	//
 	// See: https://developer.apple.com/documentation/CoreFoundation/kCFStreamSocketSecurityLevelNone
 	KCFStreamSocketSecurityLevelNone string
+	// KCFStreamSocketSecurityLevelSSLv2 is specifies that SSL version 2 be set as the security protocol for a socket stream.
+	//
+	// Deprecated: Deprecated since macOS 10.12.
+	//
+	// See: https://developer.apple.com/documentation/CoreFoundation/kCFStreamSocketSecurityLevelSSLv2
+	KCFStreamSocketSecurityLevelSSLv2 string
+	// KCFStreamSocketSecurityLevelSSLv3 is specifies that SSL version 3 be set as the security protocol for a socket stream pair.
+	//
+	// Deprecated: Deprecated since macOS 10.12.
+	//
+	// See: https://developer.apple.com/documentation/CoreFoundation/kCFStreamSocketSecurityLevelSSLv3
+	KCFStreamSocketSecurityLevelSSLv3 string
 	// KCFStreamSocketSecurityLevelTLSv1 is specifies that TLS version 1 be set as the security protocol for a socket stream.
 	//
 	// See: https://developer.apple.com/documentation/CoreFoundation/kCFStreamSocketSecurityLevelTLSv1
@@ -391,10 +403,22 @@ var (
 	//
 	// See: https://developer.apple.com/documentation/CoreFoundation/kCFURLCreationDateKey
 	KCFURLCreationDateKey string
+	// KCFURLCustomIconKey is key for the icon stored with the resource, returned as a [CGImageRef] object, or [NULL] if the resource has no custom icon.
+	//
+	// Deprecated: Deprecated since macOS 10.12. Use NSURLCustomIconKey
+	//
+	// See: https://developer.apple.com/documentation/CoreFoundation/kCFURLCustomIconKey
+	KCFURLCustomIconKey string
 	// See: https://developer.apple.com/documentation/CoreFoundation/kCFURLDirectoryEntryCountKey
 	KCFURLDirectoryEntryCountKey string
 	// See: https://developer.apple.com/documentation/CoreFoundation/kCFURLDocumentIdentifierKey
 	KCFURLDocumentIdentifierKey string
+	// KCFURLEffectiveIconKey is key for the resource’s typical icon, returned as a [CGImageRef] object.
+	//
+	// Deprecated: Deprecated since macOS 10.12. Use NSURLEffectiveIconKey
+	//
+	// See: https://developer.apple.com/documentation/CoreFoundation/kCFURLEffectiveIconKey
+	KCFURLEffectiveIconKey string
 	// KCFURLFileAllocatedSizeKey is key for the total size allocated on disk for the file, returned as an [CFNumber] object.
 	//
 	// See: https://developer.apple.com/documentation/CoreFoundation/kCFURLFileAllocatedSizeKey
@@ -525,6 +549,12 @@ var (
 	//
 	// See: https://developer.apple.com/documentation/CoreFoundation/kCFURLKeysOfUnsetValuesKey
 	KCFURLKeysOfUnsetValuesKey string
+	// KCFURLLabelColorKey is key for the resource’s label color, returned as a [CFColorRef] object, or [NULL] if the resource has no label color.
+	//
+	// Deprecated: Deprecated since macOS 10.12. Use NSURLLabelColorKey
+	//
+	// See: https://developer.apple.com/documentation/CoreFoundation/kCFURLLabelColorKey
+	KCFURLLabelColorKey string
 	// KCFURLLabelNumberKey is key for the resource’s label number, returned as a [CFNumber] object.
 	//
 	// See: https://developer.apple.com/documentation/CoreFoundation/kCFURLLabelNumberKey
@@ -2351,6 +2381,26 @@ func init() {
 		}
 	}
 
+	if ptr, err := purego.Dlsym(frameworkHandle, "kCFStreamSocketSecurityLevelSSLv2"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				KCFStreamSocketSecurityLevelSSLv2 = objc.GoString(cstr)
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "kCFStreamSocketSecurityLevelSSLv3"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				KCFStreamSocketSecurityLevelSSLv3 = objc.GoString(cstr)
+			}
+		}
+	}
+
 	if ptr, err := purego.Dlsym(frameworkHandle, "kCFStreamSocketSecurityLevelTLSv1"); err == nil && ptr != 0 {
 		nsStringID := objc.IDValueAt(ptr)
 		if nsStringID != 0 {
@@ -2627,6 +2677,16 @@ func init() {
 		}
 	}
 
+	if ptr, err := purego.Dlsym(frameworkHandle, "kCFURLCustomIconKey"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				KCFURLCustomIconKey = objc.GoString(cstr)
+			}
+		}
+	}
+
 	if ptr, err := purego.Dlsym(frameworkHandle, "kCFURLDirectoryEntryCountKey"); err == nil && ptr != 0 {
 		nsStringID := objc.IDValueAt(ptr)
 		if nsStringID != 0 {
@@ -2643,6 +2703,16 @@ func init() {
 			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
 			if cstr != nil {
 				KCFURLDocumentIdentifierKey = objc.GoString(cstr)
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "kCFURLEffectiveIconKey"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				KCFURLEffectiveIconKey = objc.GoString(cstr)
 			}
 		}
 	}
@@ -3003,6 +3073,16 @@ func init() {
 			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
 			if cstr != nil {
 				KCFURLKeysOfUnsetValuesKey = objc.GoString(cstr)
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "kCFURLLabelColorKey"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				KCFURLLabelColorKey = objc.GoString(cstr)
 			}
 		}
 	}

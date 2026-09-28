@@ -20,7 +20,7 @@ type Dispatch_block_t = func()
 // Dispatch_data_applier_t is a block to invoke for every contiguous memory region in a data object.
 //
 // See: https://developer.apple.com/documentation/Dispatch/dispatch_data_applier_t
-type Dispatch_data_applier_t = func(objectivec.Object, uint32, unsafe.Pointer, uint32) bool
+type Dispatch_data_applier_t = func(objectivec.Object, uint64, unsafe.Pointer, uint64) bool
 
 // Dispatch_data_t is an immutable object representing a contiguous or sparse region of memory.
 //

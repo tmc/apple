@@ -119,6 +119,16 @@ type CGDisplayBlendFraction = float32
 // See: https://developer.apple.com/documentation/CoreGraphics/CGDisplayConfigRef
 type CGDisplayConfigRef uintptr
 
+// CGDisplayCount is the number of displays in various lists.
+//
+// See: https://developer.apple.com/documentation/CoreGraphics/CGDisplayCount
+type CGDisplayCount = uint32
+
+// CGDisplayErr is a uniform type for result codes returned by functions in Quartz Display Services.
+//
+// See: https://developer.apple.com/documentation/CoreGraphics/CGDisplayErr
+type CGDisplayErr = CGError
+
 // CGDisplayFadeInterval is the duration in seconds of a fade operation or a fade hardware reservation.
 //
 // See: https://developer.apple.com/documentation/CoreGraphics/CGDisplayFadeInterval
@@ -275,7 +285,7 @@ type CGMutablePathRef uintptr
 type CGOpenGLDisplayMask = uint32
 
 // See: https://developer.apple.com/documentation/CoreGraphics/CGPDFArrayApplierBlock
-type CGPDFArrayApplierBlock = func(uint32, *CGPDFObjectRef, unsafe.Pointer) bool
+type CGPDFArrayApplierBlock = func(uint64, *CGPDFObjectRef, unsafe.Pointer) bool
 
 // CGPDFArrayRef is an opaque type that encapsulates a PDF array.
 //

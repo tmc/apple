@@ -154,7 +154,7 @@ type CE_CRLDistPointsSyntax struct {
 type CE_CRLDistributionPoint struct {
 	DistPointName  *CE_DistributionPointName
 	ReasonsPresent CSSM_BOOL
-	Reasons        uint8
+	Reasons        CE_CrlDistReasonFlags
 	CrlIssuer      *CE_GeneralNames
 }
 
@@ -179,10 +179,10 @@ func (u *CE_Data) AuthorityKeyID() *CE_AuthorityKeyID {
 	return (*CE_AuthorityKeyID)(unsafe.Pointer(u))
 }
 
-// SubjectKeyID returns the union interpreted as *CE_SubjectKeyID.
+// SubjectKeyID returns the union interpreted as *Cssm_data.
 // The returned pointer aliases the receiver's memory.
-func (u *CE_Data) SubjectKeyID() *CE_SubjectKeyID {
-	return (*CE_SubjectKeyID)(unsafe.Pointer(u))
+func (u *CE_Data) SubjectKeyID() *Cssm_data {
+	return (*Cssm_data)(unsafe.Pointer(u))
 }
 
 // KeyUsage returns the union interpreted as *CE_KeyUsage.
@@ -324,7 +324,7 @@ type CE_DistributionPointName struct {
 // [Full Topic]: https://developer.apple.com/documentation/Security/CE_ExtendedKeyUsage-c.struct
 type CE_ExtendedKeyUsage struct {
 	NumPurposes uint32
-	Purposes    unsafe.Pointer
+	Purposes    CSSM_OID_PTR
 }
 
 // CE_GeneralName
@@ -377,7 +377,7 @@ type CE_IssuingDistributionPoint struct {
 	OnlyCACertsPresent     CSSM_BOOL
 	OnlyCACerts            CSSM_BOOL
 	OnlySomeReasonsPresent CSSM_BOOL
-	OnlySomeReasons        uint8
+	OnlySomeReasons        CE_CrlDistReasonFlags
 	IndirectCrlPresent     CSSM_BOOL
 	IndirectCrl            CSSM_BOOL
 }
@@ -582,7 +582,7 @@ type CSSM_TP_APPLE_EVIDENCE_INFO struct {
 	StatusCodes    unsafe.Pointer
 	Index          uint32
 	DlDbHandle     [2]uint64
-	UniqueRecord   unsafe.Pointer
+	UniqueRecord   CSSM_DB_UNIQUE_RECORD_PTR
 	CrlReason      int32
 }
 
@@ -591,11 +591,11 @@ type CSSM_TP_APPLE_EVIDENCE_INFO struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/Security/CSSM_TUPLE
 type CSSM_TUPLE struct {
-	Issuer           [3]uint64
-	Subject          [3]uint64
+	Issuer           CSSM_LIST
+	Subject          CSSM_LIST
 	Delegate         CSSM_BOOL
-	AuthorizationTag [3]uint64
-	ValidityPeriod   [3]uint64
+	AuthorizationTag CSSM_LIST
+	ValidityPeriod   CSSM_LIST
 }
 
 // SecAsn1AlgId - A structure identifying an ASN.1 algorithm by its OID, and its corresponding parameters.
@@ -721,9 +721,9 @@ type SecKeychainSettings struct {
 // [Full Topic]: https://developer.apple.com/documentation/Security/cssm_access_credentials-c.struct
 type Cssm_access_credentials struct {
 	EntryTag  CSSM_STRING
-	BaseCerts [7]uint64
-	Samples   [2]uint64
-	Callback  unsafe.Pointer
+	BaseCerts CSSM_BASE_CERTS
+	Samples   CSSM_SAMPLEGROUP
+	Callback  CSSM_CHALLENGE_CALLBACK
 	CallerCtx unsafe.Pointer
 }
 
@@ -742,7 +742,7 @@ type Cssm_acl_edit struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/Security/cssm_acl_entry_info-c.struct
 type Cssm_acl_entry_info struct {
-	EntryPublicInfo [19]uint64
+	EntryPublicInfo CSSM_ACL_ENTRY_PROTOTYPE
 	EntryHandle     CSSM_ACL_HANDLE
 }
 
@@ -751,8 +751,8 @@ type Cssm_acl_entry_info struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/Security/cssm_acl_entry_input-c.struct
 type Cssm_acl_entry_input struct {
-	Prototype     [19]uint64
-	Callback      unsafe.Pointer
+	Prototype     CSSM_ACL_ENTRY_PROTOTYPE
+	Callback      CSSM_ACL_SUBJECT_CALLBACK
 	CallerContext unsafe.Pointer
 }
 
@@ -761,10 +761,10 @@ type Cssm_acl_entry_input struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/Security/cssm_acl_entry_prototype-c.struct
 type Cssm_acl_entry_prototype struct {
-	TypedSubject  [3]uint64
+	TypedSubject  CSSM_LIST
 	Delegate      CSSM_BOOL
-	Authorization [2]uint64
-	TimeRange     [4]uint64
+	Authorization CSSM_AUTHORIZATIONGROUP
+	TimeRange     CSSM_ACL_VALIDITY_PERIOD
 	EntryTag      CSSM_STRING
 }
 
@@ -782,7 +782,7 @@ type Cssm_acl_keychain_prompt_selector struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/Security/cssm_acl_owner_prototype-c.struct
 type Cssm_acl_owner_prototype struct {
-	TypedSubject [3]uint64
+	TypedSubject CSSM_LIST
 	Delegate     CSSM_BOOL
 }
 
@@ -859,7 +859,7 @@ type Cssm_authorizationgroup struct {
 type Cssm_base_certs struct {
 	TPHandle CSSM_TP_HANDLE
 	CLHandle CSSM_CL_HANDLE
-	Certs    [5]uint64
+	Certs    CSSM_CERTGROUP
 }
 
 // Cssm_cert_bundle
@@ -867,7 +867,7 @@ type Cssm_base_certs struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/Security/cssm_cert_bundle-c.struct
 type Cssm_cert_bundle struct {
-	BundleHeader [2]uint32
+	BundleHeader CSSM_CERT_BUNDLE_HEADER
 	Bundle       SecAsn1Item
 }
 
@@ -885,8 +885,8 @@ type Cssm_cert_bundle_header struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/Security/cssm_cert_pair-c.struct
 type Cssm_cert_pair struct {
-	EncodedCert [3]uint64
-	ParsedCert  [2]uint64
+	EncodedCert CSSM_ENCODED_CERT
+	ParsedCert  CSSM_PARSED_CERT
 }
 
 // Cssm_certgroup
@@ -900,10 +900,10 @@ type Cssm_certgroup struct {
 	GroupList       unsafe.Pointer
 	NumCerts        uint32
 	Reserved        unsafe.Pointer
-	PairCertList    unsafe.Pointer
-	CertList        unsafe.Pointer
-	EncodedCertList unsafe.Pointer
-	ParsedCertList  unsafe.Pointer
+	PairCertList    CSSM_CERT_PAIR_PTR
+	CertList        CSSM_DATA_PTR
+	EncodedCertList CSSM_ENCODED_CERT_PTR
+	ParsedCertList  CSSM_PARSED_CERT_PTR
 }
 
 // Cssm_context
@@ -914,7 +914,7 @@ type Cssm_context struct {
 	ContextType          CSSM_CONTEXT_TYPE
 	AlgorithmType        CSSM_ALGORITHMS
 	NumberOfAttributes   uint32
-	ContextAttributes    unsafe.Pointer
+	ContextAttributes    CSSM_CONTEXT_ATTRIBUTE_PTR
 	CSPHandle            CSSM_CSP_HANDLE
 	Privileged           CSSM_BOOL
 	EncryptionProhibited uint32
@@ -937,8 +937,8 @@ type Cssm_context_attribute struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/Security/cssm_crl_pair-c.struct
 type Cssm_crl_pair struct {
-	EncodedCrl [3]uint64
-	ParsedCrl  [2]uint64
+	EncodedCrl CSSM_ENCODED_CRL
+	ParsedCrl  CSSM_PARSED_CRL
 }
 
 // Cssm_crlgroup
@@ -951,10 +951,10 @@ type Cssm_crlgroup struct {
 	CrlType        CSSM_CRL_TYPE
 	GroupCrlList   unsafe.Pointer
 	NumberOfCrls   uint32
-	CrlList        unsafe.Pointer
-	EncodedCrlList unsafe.Pointer
-	PairCrlList    unsafe.Pointer
-	ParsedCrlList  unsafe.Pointer
+	CrlList        CSSM_DATA_PTR
+	EncodedCrlList CSSM_ENCODED_CRL_PTR
+	PairCrlList    CSSM_CRL_PAIR_PTR
+	ParsedCrlList  CSSM_PARSED_CRL_PTR
 }
 
 // Cssm_crypto_data
@@ -963,7 +963,7 @@ type Cssm_crlgroup struct {
 // [Full Topic]: https://developer.apple.com/documentation/Security/cssm_crypto_data-c.struct
 type Cssm_crypto_data struct {
 	Param     SecAsn1Item
-	Callback  unsafe.Pointer
+	Callback  CSSM_CALLBACK
 	CallerCtx unsafe.Pointer
 }
 
@@ -1008,9 +1008,9 @@ type Cssm_date struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/Security/cssm_db_attribute_data-c.struct
 type Cssm_db_attribute_data struct {
-	Info           [4]uint64
+	Info           CSSM_DB_ATTRIBUTE_INFO
 	NumberOfValues uint32
-	Value          unsafe.Pointer
+	Value          CSSM_DATA_PTR
 }
 
 // Cssm_db_attribute_info
@@ -1030,7 +1030,7 @@ type Cssm_db_attribute_info struct {
 type Cssm_db_index_info struct {
 	IndexType           CSSM_DB_INDEX_TYPE
 	IndexedDataLocation CSSM_DB_INDEXED_DATA_LOCATION
-	Info                [4]uint64
+	Info                CSSM_DB_ATTRIBUTE_INFO
 }
 
 // Cssm_db_parsing_module_info
@@ -1039,7 +1039,7 @@ type Cssm_db_index_info struct {
 // [Full Topic]: https://developer.apple.com/documentation/Security/cssm_db_parsing_module_info-c.struct
 type Cssm_db_parsing_module_info struct {
 	RecordType          CSSM_DB_RECORDTYPE
-	ModuleSubserviceUid [8]uint32
+	ModuleSubserviceUid CSSM_SUBSERVICE_UID
 }
 
 // Cssm_db_record_attribute_data
@@ -1050,7 +1050,7 @@ type Cssm_db_record_attribute_data struct {
 	DataRecordType      CSSM_DB_RECORDTYPE
 	SemanticInformation uint32
 	NumberOfAttributes  uint32
-	AttributeData       unsafe.Pointer
+	AttributeData       CSSM_DB_ATTRIBUTE_DATA_PTR
 }
 
 // Cssm_db_record_attribute_info
@@ -1060,7 +1060,7 @@ type Cssm_db_record_attribute_data struct {
 type Cssm_db_record_attribute_info struct {
 	DataRecordType     CSSM_DB_RECORDTYPE
 	NumberOfAttributes uint32
-	AttributeInfo      unsafe.Pointer
+	AttributeInfo      CSSM_DB_ATTRIBUTE_INFO_PTR
 }
 
 // Cssm_db_record_index_info
@@ -1070,7 +1070,7 @@ type Cssm_db_record_attribute_info struct {
 type Cssm_db_record_index_info struct {
 	DataRecordType  CSSM_DB_RECORDTYPE
 	NumberOfIndexes uint32
-	IndexInfo       unsafe.Pointer
+	IndexInfo       CSSM_DB_INDEX_INFO_PTR
 }
 
 // Cssm_db_schema_attribute_info
@@ -1100,7 +1100,7 @@ type Cssm_db_schema_index_info struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/Security/cssm_db_unique_record-c.struct
 type Cssm_db_unique_record struct {
-	RecordLocator    [5]uint64
+	RecordLocator    CSSM_DB_INDEX_INFO
 	RecordIdentifier SecAsn1Item
 }
 
@@ -1110,9 +1110,9 @@ type Cssm_db_unique_record struct {
 // [Full Topic]: https://developer.apple.com/documentation/Security/cssm_dbinfo-c.struct
 type Cssm_dbinfo struct {
 	NumberOfRecordTypes   uint32
-	DefaultParsingModules unsafe.Pointer
-	RecordAttributeNames  unsafe.Pointer
-	RecordIndexes         unsafe.Pointer
+	DefaultParsingModules CSSM_DB_PARSING_MODULE_INFO_PTR
+	RecordAttributeNames  CSSM_DB_RECORD_ATTRIBUTE_INFO_PTR
+	RecordIndexes         CSSM_DB_RECORD_INDEX_INFO_PTR
 	IsLocal               CSSM_BOOL
 	AccessPath            *byte
 	Reserved              unsafe.Pointer
@@ -1188,7 +1188,7 @@ type Cssm_field struct {
 // [Full Topic]: https://developer.apple.com/documentation/Security/cssm_fieldgroup-c.struct
 type Cssm_fieldgroup struct {
 	NumberOfFields int32
-	Fields         unsafe.Pointer
+	Fields         CSSM_FIELD_PTR
 }
 
 // Cssm_func_name_addr
@@ -1225,7 +1225,7 @@ type Cssm_kea_derive_params struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/Security/cssm_key-c.struct
 type Cssm_key struct {
-	KeyHeader [19]uint32
+	KeyHeader CSSM_KEYHEADER
 	KeyData   SecAsn1Item
 }
 
@@ -1244,7 +1244,7 @@ type Cssm_key_size struct {
 // [Full Topic]: https://developer.apple.com/documentation/Security/cssm_keyheader-c.struct
 type Cssm_keyheader struct {
 	HeaderVersion        CSSM_HEADERVERSION
-	CspId                [4]uint32
+	CspId                CSSM_GUID
 	BlobType             CSSM_KEYBLOB_TYPE
 	Format               CSSM_KEYBLOB_FORMAT
 	AlgorithmId          CSSM_ALGORITHMS
@@ -1252,8 +1252,8 @@ type Cssm_keyheader struct {
 	LogicalKeySizeInBits uint32
 	KeyAttr              CSSM_KEYATTR_FLAGS
 	KeyUsage             CSSM_KEYUSE
-	StartDate            [8]byte
-	EndDate              [8]byte
+	StartDate            CSSM_DATE
+	EndDate              CSSM_DATE
 	WrapAlgorithmId      CSSM_ALGORITHMS
 	WrapMode             CSSM_ENCRYPT_MODE
 	Reserved             uint32
@@ -1299,18 +1299,18 @@ type Cssm_kr_policy_list_item struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/Security/cssm_kr_profile-c.struct
 type Cssm_kr_profile struct {
-	UserName                 [2]uint64
-	UserCertificate          unsafe.Pointer
-	KRSCertChain             unsafe.Pointer
+	UserName                 CSSM_KR_NAME
+	UserCertificate          CSSM_CERTGROUP_PTR
+	KRSCertChain             CSSM_CERTGROUP_PTR
 	LE_KRANum                uint8
-	LE_KRACertChainList      unsafe.Pointer
+	LE_KRACertChainList      CSSM_CERTGROUP_PTR
 	ENT_KRANum               uint8
-	ENT_KRACertChainList     unsafe.Pointer
+	ENT_KRACertChainList     CSSM_CERTGROUP_PTR
 	INDIV_KRANum             uint8
-	INDIV_KRACertChainList   unsafe.Pointer
-	INDIV_AuthenticationInfo unsafe.Pointer
+	INDIV_KRACertChainList   CSSM_CERTGROUP_PTR
+	INDIV_AuthenticationInfo CSSM_DATA_PTR
 	KRSPFlags                uint32
-	KRSPExtensions           unsafe.Pointer
+	KRSPExtensions           CSSM_DATA_PTR
 }
 
 // Cssm_kr_wrappedproductinfo
@@ -1318,9 +1318,9 @@ type Cssm_kr_profile struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/Security/cssm_kr_wrappedproductinfo
 type Cssm_kr_wrappedproductinfo struct {
-	StandardVersion     [2]uint32
+	StandardVersion     CSSM_VERSION
 	StandardDescription CSSM_STRING
-	ProductVersion      [2]uint32
+	ProductVersion      CSSM_VERSION
 	ProductDescription  CSSM_STRING
 	ProductVendor       CSSM_STRING
 	ProductFlags        uint32
@@ -1333,7 +1333,7 @@ type Cssm_kr_wrappedproductinfo struct {
 type Cssm_krsubservice struct {
 	SubServiceId   uint32
 	Description    *byte
-	WrappedProduct [56]uint32
+	WrappedProduct CSSM_KR_WRAPPEDPRODUCT_INFO
 }
 
 // Cssm_list
@@ -1355,7 +1355,7 @@ type Cssm_list_element struct {
 	ElementType CSSM_LIST_ELEMENT_TYPE
 	NextElement *Cssm_list_element
 	WordID      CSSM_WORDID_TYPE
-	Sublist     [3]uint64
+	Sublist     CSSM_LIST
 	Word        SecAsn1Item
 }
 
@@ -1378,10 +1378,10 @@ type Cssm_manager_event_notification struct {
 type Cssm_manager_registration_info struct {
 	Initialize              func(uint32, uint32) int32
 	Terminate               func() int32
-	RegisterDispatchTable   func(uintptr) int32
+	RegisterDispatchTable   func(CSSM_STATE_FUNCS_PTR) int32
 	DeregisterDispatchTable func() int32
-	EventNotifyManager      func(uintptr) int32
-	RefreshFunctionTable    func(uintptr, uint32) int32
+	EventNotifyManager      func(CSSM_MANAGER_EVENT_NOTIFICATION_PTR) int32
+	RefreshFunctionTable    func(CSSM_FUNC_NAME_ADDR_PTR, uint32) int32
 }
 
 // Cssm_memory_funcs
@@ -1412,7 +1412,7 @@ type Cssm_module_funcs struct {
 // [Full Topic]: https://developer.apple.com/documentation/Security/cssm_name_list-swift.struct
 type Cssm_name_list struct {
 	NumStrings uint32
-	String     *byte
+	String     **byte
 }
 
 // Cssm_net_address
@@ -1483,8 +1483,8 @@ type Cssm_query struct {
 	RecordType             CSSM_DB_RECORDTYPE
 	Conjunctive            CSSM_DB_CONJUNCTIVE
 	NumSelectionPredicates uint32
-	SelectionPredicate     unsafe.Pointer
-	QueryLimits            [2]uint32
+	SelectionPredicate     CSSM_SELECTION_PREDICATE_PTR
+	QueryLimits            CSSM_QUERY_LIMITS
 	QueryFlags             CSSM_QUERY_FLAGS
 }
 
@@ -1520,8 +1520,8 @@ type Cssm_range struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/Security/cssm_resource_control_context-c.struct
 type Cssm_resource_control_context struct {
-	AccessCred      unsafe.Pointer
-	InitialAclEntry [21]uint64
+	AccessCred      CSSM_ACCESS_CREDENTIALS_PTR
+	InitialAclEntry CSSM_ACL_ENTRY_INPUT
 }
 
 // Cssm_sample
@@ -1529,7 +1529,7 @@ type Cssm_resource_control_context struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/Security/cssm_sample-c.struct
 type Cssm_sample struct {
-	TypedSample [3]uint64
+	TypedSample CSSM_LIST
 	Verifier    unsafe.Pointer
 }
 
@@ -1548,7 +1548,7 @@ type Cssm_samplegroup struct {
 // [Full Topic]: https://developer.apple.com/documentation/Security/cssm_selection_predicate-c.struct
 type Cssm_selection_predicate struct {
 	DbOperator CSSM_DB_OPERATOR
-	Attribute  [6]uint64
+	Attribute  CSSM_DB_ATTRIBUTE_DATA
 }
 
 // Cssm_spi_ac_funcs
@@ -1556,8 +1556,8 @@ type Cssm_selection_predicate struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/Security/cssm_spi_ac_funcs-c.struct
 type Cssm_spi_ac_funcs struct {
-	AuthCompute func(int, uintptr, uintptr, uint32, uintptr, uintptr, uintptr, uintptr) int32
-	PassThrough func(int, int, int, uint64, uintptr, uint32, unsafe.Pointer, unsafe.Pointer) int32
+	AuthCompute func(int, CSSM_TUPLEGROUP_PTR, CSSM_TUPLEGROUP_PTR, uint32, CSSM_LIST_PTR, CSSM_LIST_PTR, CSSM_LIST_PTR, CSSM_TUPLEGROUP_PTR) int32
+	PassThrough func(int, int, int, uint64, CSSM_DL_DB_LIST_PTR, uint32, unsafe.Pointer, unsafe.Pointer) int32
 }
 
 // Cssm_spi_cl_funcs
@@ -1565,10 +1565,10 @@ type Cssm_spi_ac_funcs struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/Security/cssm_spi_cl_funcs-c.struct
 type Cssm_spi_cl_funcs struct {
-	CertCreateTemplate           func(int, uint32, uintptr, uintptr) int32
+	CertCreateTemplate           func(int, uint32, CSSM_FIELD_PTR, uintptr) int32
 	CertGetAllTemplateFields     func(int, uintptr, *uint32, uintptr) int32
-	CertSign                     func(int, uint64, uintptr, uintptr, uint32, uintptr) int32
-	CertVerify                   func(int, uint64, uintptr, uintptr, uintptr, uint32) int32
+	CertSign                     func(int, uint64, uintptr, CSSM_FIELD_PTR, uint32, uintptr) int32
+	CertVerify                   func(int, uint64, uintptr, uintptr, CSSM_FIELD_PTR, uint32) int32
 	CertVerifyWithKey            func(int, uint64, uintptr) int32
 	CertGetFirstFieldValue       func(int, uintptr, uintptr, *int, *uint32, uintptr) int32
 	CertGetNextFieldValue        func(int, int, uintptr) int32
@@ -1581,15 +1581,15 @@ type Cssm_spi_cl_funcs struct {
 	CertGetFirstCachedFieldValue func(int, int, uintptr, *int, *uint32, uintptr) int32
 	CertGetNextCachedFieldValue  func(int, int, uintptr) int32
 	CertAbortCache               func(int, int) int32
-	CertGroupToSignedBundle      func(int, uint64, uintptr, uintptr, uintptr) int32
-	CertGroupFromVerifiedBundle  func(int, uint64, uintptr, uintptr, uintptr) int32
+	CertGroupToSignedBundle      func(int, uint64, CSSM_CERTGROUP_PTR, CSSM_CERT_BUNDLE_HEADER_PTR, uintptr) int32
+	CertGroupFromVerifiedBundle  func(int, uint64, CSSM_CERT_BUNDLE_PTR, uintptr, uintptr) int32
 	CertDescribeFormat           func(int, *uint32, uintptr) int32
-	CrlCreateTemplate            func(int, uint32, uintptr, uintptr) int32
-	CrlSetFields                 func(int, uint32, uintptr, uintptr, uintptr) int32
-	CrlAddCert                   func(int, uint64, uintptr, uint32, uintptr, uintptr, uintptr) int32
+	CrlCreateTemplate            func(int, uint32, CSSM_FIELD_PTR, uintptr) int32
+	CrlSetFields                 func(int, uint32, CSSM_FIELD_PTR, uintptr, uintptr) int32
+	CrlAddCert                   func(int, uint64, uintptr, uint32, CSSM_FIELD_PTR, uintptr, uintptr) int32
 	CrlRemoveCert                func(int, uintptr, uintptr, uintptr) int32
-	CrlSign                      func(int, uint64, uintptr, uintptr, uint32, uintptr) int32
-	CrlVerify                    func(int, uint64, uintptr, uintptr, uintptr, uint32) int32
+	CrlSign                      func(int, uint64, uintptr, CSSM_FIELD_PTR, uint32, uintptr) int32
+	CrlVerify                    func(int, uint64, uintptr, uintptr, CSSM_FIELD_PTR, uint32) int32
 	CrlVerifyWithKey             func(int, uint64, uintptr) int32
 	IsCertInCrl                  func(int, uintptr, uintptr, *int32) int32
 	CrlGetFirstFieldValue        func(int, uintptr, uintptr, *int, *uint32, uintptr) int32
@@ -1611,61 +1611,61 @@ type Cssm_spi_cl_funcs struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/Security/cssm_spi_csp_funcs-c.struct
 type Cssm_spi_csp_funcs struct {
-	ChangeKeyAcl                  func(int, uintptr, uintptr, uintptr) int32
-	ChangeKeyOwner                func(int, uintptr, uintptr, uintptr) int32
-	ChangeLoginAcl                func(int, uintptr, uintptr) int32
-	ChangeLoginOwner              func(int, uintptr, uintptr) int32
-	DecryptData                   func(int, uint64, uintptr, uintptr, uint32, uintptr, uint32, *uint, uintptr, uint64) int32
+	ChangeKeyAcl                  func(int, CSSM_ACCESS_CREDENTIALS_PTR, CSSM_ACL_EDIT_PTR, CSSM_KEY_PTR) int32
+	ChangeKeyOwner                func(int, CSSM_ACCESS_CREDENTIALS_PTR, CSSM_KEY_PTR, CSSM_ACL_OWNER_PROTOTYPE_PTR) int32
+	ChangeLoginAcl                func(int, CSSM_ACCESS_CREDENTIALS_PTR, CSSM_ACL_EDIT_PTR) int32
+	ChangeLoginOwner              func(int, CSSM_ACCESS_CREDENTIALS_PTR, CSSM_ACL_OWNER_PROTOTYPE_PTR) int32
+	DecryptData                   func(int, uint64, CSSM_CONTEXT_PTR, uintptr, uint32, uintptr, uint32, *uint, uintptr, uint64) int32
 	DecryptDataFinal              func(int, uint64, uintptr) int32
-	DecryptDataInit               func(int, uint64, uintptr, uint64) int32
+	DecryptDataInit               func(int, uint64, CSSM_CONTEXT_PTR, uint64) int32
 	DecryptDataUpdate             func(int, uint64, uintptr, uint32, uintptr, uint32, *uint) int32
-	DeriveKey                     func(int, uint64, uintptr, uintptr, uint32, uint32, uintptr, uintptr, uintptr) int32
-	DigestData                    func(int, uint64, uintptr, uintptr, uint32, uintptr) int32
+	DeriveKey                     func(int, uint64, CSSM_CONTEXT_PTR, uintptr, uint32, uint32, uintptr, CSSM_RESOURCE_CONTROL_CONTEXT_PTR, CSSM_KEY_PTR) int32
+	DigestData                    func(int, uint64, CSSM_CONTEXT_PTR, uintptr, uint32, uintptr) int32
 	DigestDataClone               func(int, uint64, uint64) int32
 	DigestDataFinal               func(int, uint64, uintptr) int32
-	DigestDataInit                func(int, uint64, uintptr) int32
+	DigestDataInit                func(int, uint64, CSSM_CONTEXT_PTR) int32
 	DigestDataUpdate              func(int, uint64, uintptr, uint32) int32
-	EncryptData                   func(int, uint64, uintptr, uintptr, uint32, uintptr, uint32, *uint, uintptr, uint64) int32
+	EncryptData                   func(int, uint64, CSSM_CONTEXT_PTR, uintptr, uint32, uintptr, uint32, *uint, uintptr, uint64) int32
 	EncryptDataFinal              func(int, uint64, uintptr) int32
-	EncryptDataInit               func(int, uint64, uintptr, uint64) int32
+	EncryptDataInit               func(int, uint64, CSSM_CONTEXT_PTR, uint64) int32
 	EncryptDataUpdate             func(int, uint64, uintptr, uint32, uintptr, uint32, *uint) int32
-	EventNotify                   func(int, uint32, uint64, uintptr) int32
-	FreeKey                       func(int, uintptr, uintptr, int32) int32
-	GenerateAlgorithmParams       func(int, uint64, uintptr, uint32, uintptr, *uint32, uintptr) int32
-	GenerateKey                   func(int, uint64, uintptr, uint32, uint32, uintptr, uintptr, uintptr, uint64) int32
-	GenerateKeyPair               func(int, uint64, uintptr, uint32, uint32, uintptr, uintptr, uint32, uint32, uintptr, uintptr, uintptr, uint64) int32
-	GenerateMac                   func(int, uint64, uintptr, uintptr, uint32, uintptr) int32
+	EventNotify                   func(int, uint32, uint64, CSSM_CONTEXT_PTR) int32
+	FreeKey                       func(int, CSSM_ACCESS_CREDENTIALS_PTR, CSSM_KEY_PTR, int32) int32
+	GenerateAlgorithmParams       func(int, uint64, CSSM_CONTEXT_PTR, uint32, uintptr, *uint32, uintptr) int32
+	GenerateKey                   func(int, uint64, CSSM_CONTEXT_PTR, uint32, uint32, uintptr, CSSM_RESOURCE_CONTROL_CONTEXT_PTR, CSSM_KEY_PTR, uint64) int32
+	GenerateKeyPair               func(int, uint64, CSSM_CONTEXT_PTR, uint32, uint32, uintptr, CSSM_KEY_PTR, uint32, uint32, uintptr, CSSM_RESOURCE_CONTROL_CONTEXT_PTR, CSSM_KEY_PTR, uint64) int32
+	GenerateMac                   func(int, uint64, CSSM_CONTEXT_PTR, uintptr, uint32, uintptr) int32
 	GenerateMacFinal              func(int, uint64, uintptr) int32
-	GenerateMacInit               func(int, uint64, uintptr) int32
+	GenerateMacInit               func(int, uint64, CSSM_CONTEXT_PTR) int32
 	GenerateMacUpdate             func(int, uint64, uintptr, uint32) int32
-	GenerateRandom                func(int, uint64, uintptr, uintptr) int32
-	GetKeyOwner                   func(int, uintptr, uintptr) int32
-	GetLoginOwner                 func(int, uintptr) int32
-	GetOperationalStatistics      func(int, uintptr) int32
+	GenerateRandom                func(int, uint64, CSSM_CONTEXT_PTR, uintptr) int32
+	GetKeyOwner                   func(int, CSSM_KEY_PTR, CSSM_ACL_OWNER_PROTOTYPE_PTR) int32
+	GetLoginOwner                 func(int, CSSM_ACL_OWNER_PROTOTYPE_PTR) int32
+	GetOperationalStatistics      func(int, CSSM_CSP_OPERATIONAL_STATISTICS_PTR) int32
 	GetTimeValue                  func(int, uint32, uintptr) int32
-	Login                         func(int, uintptr, uintptr, unsafe.Pointer) int32
+	Login                         func(int, CSSM_ACCESS_CREDENTIALS_PTR, uintptr, unsafe.Pointer) int32
 	Logout                        func(int) int32
-	ObtainPrivateKeyFromPublicKey func(int, uintptr, uintptr) int32
-	PassThrough                   func(int, uint64, uintptr, uint32, unsafe.Pointer, unsafe.Pointer) int32
-	QueryKeySizeInBits            func(int, uint64, uintptr, uintptr, uintptr) int32
-	QuerySize                     func(int, uint64, uintptr, int32, uint32, uintptr) int32
+	ObtainPrivateKeyFromPublicKey func(int, CSSM_KEY_PTR, CSSM_KEY_PTR) int32
+	PassThrough                   func(int, uint64, CSSM_CONTEXT_PTR, uint32, unsafe.Pointer, unsafe.Pointer) int32
+	QueryKeySizeInBits            func(int, uint64, CSSM_CONTEXT_PTR, CSSM_KEY_PTR, CSSM_KEY_SIZE_PTR) int32
+	QuerySize                     func(int, uint64, CSSM_CONTEXT_PTR, int32, uint32, CSSM_QUERY_SIZE_DATA_PTR) int32
 	RetrieveCounter               func(int, uintptr) int32
 	RetrieveUniqueId              func(int, uintptr) int32
-	SignData                      func(int, uint64, uintptr, uintptr, uint32, uint32, uintptr) int32
+	SignData                      func(int, uint64, CSSM_CONTEXT_PTR, uintptr, uint32, uint32, uintptr) int32
 	SignDataFinal                 func(int, uint64, uintptr) int32
-	SignDataInit                  func(int, uint64, uintptr) int32
+	SignDataInit                  func(int, uint64, CSSM_CONTEXT_PTR) int32
 	SignDataUpdate                func(int, uint64, uintptr, uint32) int32
-	UnwrapKey                     func(int, uint64, uintptr, uintptr, uintptr, uint32, uint32, uintptr, uintptr, uintptr, uintptr, uint64) int32
-	VerifyData                    func(int, uint64, uintptr, uintptr, uint32, uint32, uintptr) int32
+	UnwrapKey                     func(int, uint64, CSSM_CONTEXT_PTR, CSSM_KEY_PTR, CSSM_KEY_PTR, uint32, uint32, uintptr, CSSM_RESOURCE_CONTROL_CONTEXT_PTR, CSSM_KEY_PTR, uintptr, uint64) int32
+	VerifyData                    func(int, uint64, CSSM_CONTEXT_PTR, uintptr, uint32, uint32, uintptr) int32
 	VerifyDataFinal               func(int, uint64, uintptr) int32
-	VerifyDataInit                func(int, uint64, uintptr) int32
+	VerifyDataInit                func(int, uint64, CSSM_CONTEXT_PTR) int32
 	VerifyDataUpdate              func(int, uint64, uintptr, uint32) int32
 	VerifyDevice                  func(int, uintptr) int32
-	VerifyMac                     func(int, uint64, uintptr, uintptr, uint32, uintptr) int32
+	VerifyMac                     func(int, uint64, CSSM_CONTEXT_PTR, uintptr, uint32, uintptr) int32
 	VerifyMacFinal                func(int, uint64, uintptr) int32
-	VerifyMacInit                 func(int, uint64, uintptr) int32
+	VerifyMacInit                 func(int, uint64, CSSM_CONTEXT_PTR) int32
 	VerifyMacUpdate               func(int, uint64, uintptr, uint32) int32
-	WrapKey                       func(int, uint64, uintptr, uintptr, uintptr, uintptr, uintptr, uint64) int32
+	WrapKey                       func(int, uint64, CSSM_CONTEXT_PTR, CSSM_ACCESS_CREDENTIALS_PTR, CSSM_KEY_PTR, uintptr, CSSM_KEY_PTR, uint64) int32
 }
 
 // Cssm_spi_dl_funcs
@@ -1673,27 +1673,27 @@ type Cssm_spi_csp_funcs struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/Security/cssm_spi_dl_funcs-c.struct
 type Cssm_spi_dl_funcs struct {
-	Authenticate              func(Cssm_dl_db_handle, uint32, uintptr) int32
-	ChangeDbAcl               func(Cssm_dl_db_handle, uintptr, uintptr) int32
-	ChangeDbOwner             func(Cssm_dl_db_handle, uintptr, uintptr) int32
-	CreateRelation            func(Cssm_dl_db_handle, uint32, AuthorizationString, uint32, uintptr, uint32, uintptr) int32
+	Authenticate              func(Cssm_dl_db_handle, uint32, CSSM_ACCESS_CREDENTIALS_PTR) int32
+	ChangeDbAcl               func(Cssm_dl_db_handle, CSSM_ACCESS_CREDENTIALS_PTR, CSSM_ACL_EDIT_PTR) int32
+	ChangeDbOwner             func(Cssm_dl_db_handle, CSSM_ACCESS_CREDENTIALS_PTR, CSSM_ACL_OWNER_PROTOTYPE_PTR) int32
+	CreateRelation            func(Cssm_dl_db_handle, uint32, AuthorizationString, uint32, CSSM_DB_SCHEMA_ATTRIBUTE_INFO_PTR, uint32, CSSM_DB_SCHEMA_INDEX_INFO_PTR) int32
 	DataAbortQuery            func(Cssm_dl_db_handle, int) int32
-	DataDelete                func(Cssm_dl_db_handle, uintptr) int32
-	DataGetFirst              func(Cssm_dl_db_handle, uintptr, *int, uintptr, uintptr, uintptr) int32
-	DataGetFromUniqueRecordId func(Cssm_dl_db_handle, uintptr, uintptr, uintptr) int32
-	DataGetNext               func(Cssm_dl_db_handle, int, uintptr, uintptr, uintptr) int32
-	DataInsert                func(Cssm_dl_db_handle, uint32, uintptr, uintptr, uintptr) int32
-	DataModify                func(Cssm_dl_db_handle, uint32, uintptr, uintptr, uintptr, uint32) int32
+	DataDelete                func(Cssm_dl_db_handle, CSSM_DB_UNIQUE_RECORD_PTR) int32
+	DataGetFirst              func(Cssm_dl_db_handle, CSSM_QUERY_PTR, *int, CSSM_DB_RECORD_ATTRIBUTE_DATA_PTR, uintptr, uintptr) int32
+	DataGetFromUniqueRecordId func(Cssm_dl_db_handle, CSSM_DB_UNIQUE_RECORD_PTR, CSSM_DB_RECORD_ATTRIBUTE_DATA_PTR, uintptr) int32
+	DataGetNext               func(Cssm_dl_db_handle, int, CSSM_DB_RECORD_ATTRIBUTE_DATA_PTR, uintptr, uintptr) int32
+	DataInsert                func(Cssm_dl_db_handle, uint32, CSSM_DB_RECORD_ATTRIBUTE_DATA_PTR, uintptr, uintptr) int32
+	DataModify                func(Cssm_dl_db_handle, uint32, CSSM_DB_UNIQUE_RECORD_PTR, CSSM_DB_RECORD_ATTRIBUTE_DATA_PTR, uintptr, uint32) int32
 	DbClose                   func(Cssm_dl_db_handle) int32
-	DbCreate                  func(int, AuthorizationString, uintptr, uintptr, uint32, uintptr, unsafe.Pointer, *int) int32
-	DbDelete                  func(int, AuthorizationString, uintptr, uintptr) int32
-	DbOpen                    func(int, AuthorizationString, uintptr, uint32, uintptr, unsafe.Pointer, *int) int32
+	DbCreate                  func(int, AuthorizationString, CSSM_NET_ADDRESS_PTR, CSSM_DBINFO_PTR, uint32, CSSM_RESOURCE_CONTROL_CONTEXT_PTR, unsafe.Pointer, *int) int32
+	DbDelete                  func(int, AuthorizationString, CSSM_NET_ADDRESS_PTR, CSSM_ACCESS_CREDENTIALS_PTR) int32
+	DbOpen                    func(int, AuthorizationString, CSSM_NET_ADDRESS_PTR, uint32, CSSM_ACCESS_CREDENTIALS_PTR, unsafe.Pointer, *int) int32
 	DestroyRelation           func(Cssm_dl_db_handle, uint32) int32
-	FreeNameList              func(int, uintptr) int32
-	FreeUniqueRecord          func(Cssm_dl_db_handle, uintptr) int32
-	GetDbNameFromHandle       func(Cssm_dl_db_handle, *byte) int32
+	FreeNameList              func(int, CSSM_NAME_LIST_PTR) int32
+	FreeUniqueRecord          func(Cssm_dl_db_handle, CSSM_DB_UNIQUE_RECORD_PTR) int32
+	GetDbNameFromHandle       func(Cssm_dl_db_handle, **byte) int32
 	GetDbNames                func(int, uintptr) int32
-	GetDbOwner                func(Cssm_dl_db_handle, uintptr) int32
+	GetDbOwner                func(Cssm_dl_db_handle, CSSM_ACL_OWNER_PROTOTYPE_PTR) int32
 	PassThrough               func(Cssm_dl_db_handle, uint32, unsafe.Pointer, unsafe.Pointer) int32
 }
 
@@ -1702,15 +1702,15 @@ type Cssm_spi_dl_funcs struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/Security/cssm_spi_kr_funcs-c.struct
 type Cssm_spi_kr_funcs struct {
-	RegistrationRequest    func(uint32, uint64, uintptr, uintptr, uintptr, uint32, *int32, *int) int32
-	RegistrationRetrieve   func(uint32, int, *int32, uintptr) int32
-	GenerateRecoveryFields func(uint32, uint64, uintptr, uint64, uintptr, uintptr, uint32, uintptr) int32
-	ProcessRecoveryFields  func(uint32, uint64, uintptr, uint64, uintptr, uintptr, uint32, uintptr) int32
-	RecoveryRequest        func(uint32, uint64, uintptr, uintptr, uintptr, *int32, *int) int32
+	RegistrationRequest    func(uint32, uint64, CSSM_CONTEXT_PTR, uintptr, CSSM_ACCESS_CREDENTIALS_PTR, uint32, *int32, *int) int32
+	RegistrationRetrieve   func(uint32, int, *int32, CSSM_KR_PROFILE_PTR) int32
+	GenerateRecoveryFields func(uint32, uint64, CSSM_CONTEXT_PTR, uint64, CSSM_CONTEXT_PTR, uintptr, uint32, uintptr) int32
+	ProcessRecoveryFields  func(uint32, uint64, CSSM_CONTEXT_PTR, uint64, CSSM_CONTEXT_PTR, uintptr, uint32, uintptr) int32
+	RecoveryRequest        func(uint32, uint64, CSSM_CONTEXT_PTR, uintptr, CSSM_ACCESS_CREDENTIALS_PTR, *int32, *int) int32
 	RecoveryRetrieve       func(uint32, int, *int32, *int, *uint32) int32
-	GetRecoveredObject     func(uint32, int, uint32, int, uintptr, uint32, uintptr, uintptr) int32
+	GetRecoveredObject     func(uint32, int, uint32, int, CSSM_RESOURCE_CONTROL_CONTEXT_PTR, uint32, CSSM_KEY_PTR, uintptr) int32
 	RecoveryRequestAbort   func(uint32, int) int32
-	PassThrough            func(uint32, uint64, uintptr, uint64, uintptr, uint32, unsafe.Pointer, unsafe.Pointer) int32
+	PassThrough            func(uint32, uint64, CSSM_CONTEXT_PTR, uint64, CSSM_CONTEXT_PTR, uint32, unsafe.Pointer, unsafe.Pointer) int32
 }
 
 // Cssm_spi_tp_funcs
@@ -1718,29 +1718,29 @@ type Cssm_spi_kr_funcs struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/Security/cssm_spi_tp_funcs-c.struct
 type Cssm_spi_tp_funcs struct {
-	SubmitCredRequest         func(int, uintptr, uint32, uintptr, uintptr, *int32, uintptr) int32
-	RetrieveCredResult        func(int, uintptr, uintptr, *int32, *int32, uintptr) int32
-	ConfirmCredResult         func(int, uintptr, uintptr, uintptr, uintptr) int32
+	SubmitCredRequest         func(int, CSSM_TP_AUTHORITY_ID_PTR, uint32, CSSM_TP_REQUEST_SET_PTR, CSSM_TP_CALLERAUTH_CONTEXT_PTR, *int32, uintptr) int32
+	RetrieveCredResult        func(int, uintptr, CSSM_TP_CALLERAUTH_CONTEXT_PTR, *int32, *int32, uintptr) int32
+	ConfirmCredResult         func(int, uintptr, CSSM_TP_CALLERAUTH_CONTEXT_PTR, CSSM_TP_CONFIRM_RESPONSE_PTR, CSSM_TP_AUTHORITY_ID_PTR) int32
 	ReceiveConfirmation       func(int, uintptr, uintptr, *int32) int32
-	CertReclaimKey            func(int, uintptr, uint32, uint64, int, uintptr) int32
+	CertReclaimKey            func(int, CSSM_CERTGROUP_PTR, uint32, uint64, int, CSSM_RESOURCE_CONTROL_CONTEXT_PTR) int32
 	CertReclaimAbort          func(int, uint64) int32
-	FormRequest               func(int, uintptr, uint32, uintptr) int32
-	FormSubmit                func(int, uint32, uintptr, uintptr, uintptr, uintptr) int32
-	CertGroupVerify           func(int, int, int, uintptr, uintptr, uintptr) int32
-	CertCreateTemplate        func(int, int, uint32, uintptr, uintptr) int32
+	FormRequest               func(int, CSSM_TP_AUTHORITY_ID_PTR, uint32, uintptr) int32
+	FormSubmit                func(int, uint32, uintptr, CSSM_TP_AUTHORITY_ID_PTR, CSSM_TP_AUTHORITY_ID_PTR, CSSM_ACCESS_CREDENTIALS_PTR) int32
+	CertGroupVerify           func(int, int, int, CSSM_CERTGROUP_PTR, CSSM_TP_VERIFY_CONTEXT_PTR, CSSM_TP_VERIFY_CONTEXT_RESULT_PTR) int32
+	CertCreateTemplate        func(int, int, uint32, CSSM_FIELD_PTR, uintptr) int32
 	CertGetAllTemplateFields  func(int, int, uintptr, *uint32, uintptr) int32
-	CertSign                  func(int, int, uint64, uintptr, uintptr, uintptr, uintptr, uintptr) int32
-	CrlVerify                 func(int, int, int, uintptr, uintptr, uintptr, uintptr) int32
-	CrlCreateTemplate         func(int, int, uint32, uintptr, uintptr) int32
-	CertRevoke                func(int, int, int, uintptr, uintptr, uintptr, uintptr, uintptr, uint32, uintptr) int32
-	CertRemoveFromCrlTemplate func(int, int, int, uintptr, uintptr, uintptr, uintptr, uintptr, uintptr) int32
-	CrlSign                   func(int, int, uint64, uintptr, uintptr, uintptr, uintptr, uintptr) int32
-	ApplyCrlToDb              func(int, int, int, uintptr, uintptr, uintptr, uintptr) int32
-	CertGroupConstruct        func(int, int, int, uintptr, unsafe.Pointer, uintptr, uintptr) int32
-	CertGroupPrune            func(int, int, uintptr, uintptr, uintptr) int32
-	CertGroupToTupleGroup     func(int, int, uintptr, uintptr) int32
-	TupleGroupToCertGroup     func(int, int, uintptr, uintptr) int32
-	PassThrough               func(int, int, uint64, uintptr, uint32, unsafe.Pointer, unsafe.Pointer) int32
+	CertSign                  func(int, int, uint64, uintptr, CSSM_CERTGROUP_PTR, CSSM_TP_VERIFY_CONTEXT_PTR, CSSM_TP_VERIFY_CONTEXT_RESULT_PTR, uintptr) int32
+	CrlVerify                 func(int, int, int, CSSM_ENCODED_CRL_PTR, CSSM_CERTGROUP_PTR, CSSM_TP_VERIFY_CONTEXT_PTR, CSSM_TP_VERIFY_CONTEXT_RESULT_PTR) int32
+	CrlCreateTemplate         func(int, int, uint32, CSSM_FIELD_PTR, uintptr) int32
+	CertRevoke                func(int, int, int, uintptr, CSSM_CERTGROUP_PTR, CSSM_CERTGROUP_PTR, CSSM_TP_VERIFY_CONTEXT_PTR, CSSM_TP_VERIFY_CONTEXT_RESULT_PTR, uint32, uintptr) int32
+	CertRemoveFromCrlTemplate func(int, int, int, uintptr, CSSM_CERTGROUP_PTR, CSSM_CERTGROUP_PTR, CSSM_TP_VERIFY_CONTEXT_PTR, CSSM_TP_VERIFY_CONTEXT_RESULT_PTR, uintptr) int32
+	CrlSign                   func(int, int, uint64, CSSM_ENCODED_CRL_PTR, CSSM_CERTGROUP_PTR, CSSM_TP_VERIFY_CONTEXT_PTR, CSSM_TP_VERIFY_CONTEXT_RESULT_PTR, uintptr) int32
+	ApplyCrlToDb              func(int, int, int, CSSM_ENCODED_CRL_PTR, CSSM_CERTGROUP_PTR, CSSM_TP_VERIFY_CONTEXT_PTR, CSSM_TP_VERIFY_CONTEXT_RESULT_PTR) int32
+	CertGroupConstruct        func(int, int, int, CSSM_DL_DB_LIST_PTR, unsafe.Pointer, CSSM_CERTGROUP_PTR, uintptr) int32
+	CertGroupPrune            func(int, int, CSSM_DL_DB_LIST_PTR, CSSM_CERTGROUP_PTR, uintptr) int32
+	CertGroupToTupleGroup     func(int, int, CSSM_CERTGROUP_PTR, uintptr) int32
+	TupleGroupToCertGroup     func(int, int, CSSM_TUPLEGROUP_PTR, uintptr) int32
+	PassThrough               func(int, int, uint64, CSSM_DL_DB_LIST_PTR, uint32, unsafe.Pointer, unsafe.Pointer) int32
 }
 
 // Cssm_state_funcs
@@ -1748,12 +1748,12 @@ type Cssm_spi_tp_funcs struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/Security/cssm_state_funcs-c.struct
 type Cssm_state_funcs struct {
-	Cssm_GetAttachFunctions        func(int, uint32, unsafe.Pointer, uintptr, *int32) int32
+	Cssm_GetAttachFunctions        func(int, uint32, unsafe.Pointer, CSSM_GUID_PTR, *int32) int32
 	Cssm_ReleaseAttachFunctions    func(int) int32
-	Cssm_GetAppMemoryFunctions     func(int, uintptr) int32
+	Cssm_GetAppMemoryFunctions     func(int, CSSM_UPCALLS_PTR) int32
 	Cssm_IsFuncCallValid           func(int, CSSM_PROC_ADDR, CSSM_PROC_ADDR, uint64, *uint64, uint32, *int32) int32
-	Cssm_DeregisterManagerServices func(uintptr) int32
-	Cssm_DeliverModuleManagerEvent func(uintptr) int32
+	Cssm_DeregisterManagerServices func(CSSM_GUID_PTR) int32
+	Cssm_DeliverModuleManagerEvent func(CSSM_MANAGER_EVENT_NOTIFICATION_PTR) int32
 }
 
 // Cssm_subservice_uid
@@ -1761,8 +1761,8 @@ type Cssm_state_funcs struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/Security/cssm_subservice_uid-c.struct
 type Cssm_subservice_uid struct {
-	Guid           [4]uint32
-	Version        [2]uint32
+	Guid           CSSM_GUID
+	Version        CSSM_VERSION
 	SubserviceId   uint32
 	SubserviceType CSSM_SERVICE_TYPE
 }
@@ -1773,7 +1773,7 @@ type Cssm_subservice_uid struct {
 // [Full Topic]: https://developer.apple.com/documentation/Security/cssm_tp_authority_id-c.struct
 type Cssm_tp_authority_id struct {
 	AuthorityCert     unsafe.Pointer
-	AuthorityLocation unsafe.Pointer
+	AuthorityLocation CSSM_NET_ADDRESS_PTR
 }
 
 // Cssm_tp_callerauth_context
@@ -1781,14 +1781,14 @@ type Cssm_tp_authority_id struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/Security/cssm_tp_callerauth_context-c.struct
 type Cssm_tp_callerauth_context struct {
-	Policy                   [3]uint64
+	Policy                   CSSM_TP_POLICYINFO
 	VerifyTime               CSSM_TIMESTRING
 	VerificationAbortOn      CSSM_TP_STOP_ON
-	CallbackWithVerifiedCert unsafe.Pointer
+	CallbackWithVerifiedCert CSSM_TP_VERIFICATION_RESULTS_CALLBACK
 	NumberOfAnchorCerts      uint32
-	AnchorCerts              unsafe.Pointer
-	DBList                   unsafe.Pointer
-	CallerCredentials        unsafe.Pointer
+	AnchorCerts              CSSM_DATA_PTR
+	DBList                   CSSM_DL_DB_LIST_PTR
+	CallerCredentials        CSSM_ACCESS_CREDENTIALS_PTR
 }
 
 // Cssm_tp_certchange_input
@@ -1799,10 +1799,10 @@ type Cssm_tp_certchange_input struct {
 	Action            CSSM_TP_CERTCHANGE_ACTION
 	Reason            CSSM_TP_CERTCHANGE_REASON
 	CLHandle          CSSM_CL_HANDLE
-	Cert              unsafe.Pointer
-	ChangeInfo        unsafe.Pointer
+	Cert              CSSM_DATA_PTR
+	ChangeInfo        CSSM_FIELD_PTR
 	StartTime         CSSM_TIMESTRING
-	CallerCredentials unsafe.Pointer
+	CallerCredentials CSSM_ACCESS_CREDENTIALS_PTR
 }
 
 // Cssm_tp_certchange_output
@@ -1811,7 +1811,7 @@ type Cssm_tp_certchange_input struct {
 // [Full Topic]: https://developer.apple.com/documentation/Security/cssm_tp_certchange_output-c.struct
 type Cssm_tp_certchange_output struct {
 	ActionStatus CSSM_TP_CERTCHANGE_STATUS
-	RevokeInfo   [4]uint64
+	RevokeInfo   CSSM_FIELD
 }
 
 // Cssm_tp_certissue_input
@@ -1819,14 +1819,14 @@ type Cssm_tp_certchange_output struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/Security/cssm_tp_certissue_input-c.struct
 type Cssm_tp_certissue_input struct {
-	CSPSubserviceUid        [8]uint32
+	CSPSubserviceUid        CSSM_SUBSERVICE_UID
 	CLHandle                CSSM_CL_HANDLE
 	NumberOfTemplateFields  uint32
-	SubjectCertFields       unsafe.Pointer
+	SubjectCertFields       CSSM_FIELD_PTR
 	MoreServiceRequests     CSSM_TP_SERVICES
 	NumberOfServiceControls uint32
-	ServiceControls         unsafe.Pointer
-	UserCredentials         unsafe.Pointer
+	ServiceControls         CSSM_FIELD_PTR
+	UserCredentials         CSSM_ACCESS_CREDENTIALS_PTR
 }
 
 // Cssm_tp_certissue_output
@@ -1835,7 +1835,7 @@ type Cssm_tp_certissue_input struct {
 // [Full Topic]: https://developer.apple.com/documentation/Security/cssm_tp_certissue_output-c.struct
 type Cssm_tp_certissue_output struct {
 	IssueStatus              CSSM_TP_CERTISSUE_STATUS
-	CertGroup                unsafe.Pointer
+	CertGroup                CSSM_CERTGROUP_PTR
 	PerformedServiceRequests CSSM_TP_SERVICES
 }
 
@@ -1846,13 +1846,13 @@ type Cssm_tp_certissue_output struct {
 type Cssm_tp_certnotarize_input struct {
 	CLHandle                CSSM_CL_HANDLE
 	NumberOfFields          uint32
-	MoreFields              unsafe.Pointer
-	SignScope               unsafe.Pointer
+	MoreFields              CSSM_FIELD_PTR
+	SignScope               CSSM_FIELD_PTR
 	ScopeSize               uint32
 	MoreServiceRequests     CSSM_TP_SERVICES
 	NumberOfServiceControls uint32
-	ServiceControls         unsafe.Pointer
-	UserCredentials         unsafe.Pointer
+	ServiceControls         CSSM_FIELD_PTR
+	UserCredentials         CSSM_ACCESS_CREDENTIALS_PTR
 }
 
 // Cssm_tp_certnotarize_output
@@ -1861,7 +1861,7 @@ type Cssm_tp_certnotarize_input struct {
 // [Full Topic]: https://developer.apple.com/documentation/Security/cssm_tp_certnotarize_output-c.struct
 type Cssm_tp_certnotarize_output struct {
 	NotarizeStatus           CSSM_TP_CERTNOTARIZE_STATUS
-	NotarizedCertGroup       unsafe.Pointer
+	NotarizedCertGroup       CSSM_CERTGROUP_PTR
 	PerformedServiceRequests CSSM_TP_SERVICES
 }
 
@@ -1872,8 +1872,8 @@ type Cssm_tp_certnotarize_output struct {
 type Cssm_tp_certreclaim_input struct {
 	CLHandle                CSSM_CL_HANDLE
 	NumberOfSelectionFields uint32
-	SelectionFields         unsafe.Pointer
-	UserCredentials         unsafe.Pointer
+	SelectionFields         CSSM_FIELD_PTR
+	UserCredentials         CSSM_ACCESS_CREDENTIALS_PTR
 }
 
 // Cssm_tp_certreclaim_output
@@ -1882,7 +1882,7 @@ type Cssm_tp_certreclaim_input struct {
 // [Full Topic]: https://developer.apple.com/documentation/Security/cssm_tp_certreclaim_output-c.struct
 type Cssm_tp_certreclaim_output struct {
 	ReclaimStatus      CSSM_TP_CERTRECLAIM_STATUS
-	ReclaimedCertGroup unsafe.Pointer
+	ReclaimedCertGroup CSSM_CERTGROUP_PTR
 	KeyCacheHandle     CSSM_LONG_HANDLE
 }
 
@@ -1892,8 +1892,8 @@ type Cssm_tp_certreclaim_output struct {
 // [Full Topic]: https://developer.apple.com/documentation/Security/cssm_tp_certverify_input-c.struct
 type Cssm_tp_certverify_input struct {
 	CLHandle      CSSM_CL_HANDLE
-	Cert          unsafe.Pointer
-	VerifyContext unsafe.Pointer
+	Cert          CSSM_DATA_PTR
+	VerifyContext CSSM_TP_VERIFY_CONTEXT_PTR
 }
 
 // Cssm_tp_certverify_output
@@ -1903,7 +1903,7 @@ type Cssm_tp_certverify_input struct {
 type Cssm_tp_certverify_output struct {
 	VerifyStatus     CSSM_TP_CERTVERIFY_STATUS
 	NumberOfEvidence uint32
-	Evidence         unsafe.Pointer
+	Evidence         CSSM_EVIDENCE_PTR
 }
 
 // Cssm_tp_confirm_response
@@ -1923,8 +1923,8 @@ type Cssm_tp_crlissue_input struct {
 	CLHandle          CSSM_CL_HANDLE
 	CrlIdentifier     uint32
 	CrlThisTime       CSSM_TIMESTRING
-	PolicyIdentifier  unsafe.Pointer
-	CallerCredentials unsafe.Pointer
+	PolicyIdentifier  CSSM_FIELD_PTR
+	CallerCredentials CSSM_ACCESS_CREDENTIALS_PTR
 }
 
 // Cssm_tp_crlissue_output
@@ -1933,7 +1933,7 @@ type Cssm_tp_crlissue_input struct {
 // [Full Topic]: https://developer.apple.com/documentation/Security/cssm_tp_crlissue_output-c.struct
 type Cssm_tp_crlissue_output struct {
 	IssueStatus CSSM_TP_CRLISSUE_STATUS
-	Crl         unsafe.Pointer
+	Crl         CSSM_ENCODED_CRL_PTR
 	CrlNextTime CSSM_TIMESTRING
 }
 
@@ -1943,7 +1943,7 @@ type Cssm_tp_crlissue_output struct {
 // [Full Topic]: https://developer.apple.com/documentation/Security/cssm_tp_policyinfo-c.struct
 type Cssm_tp_policyinfo struct {
 	NumberOfPolicyIds uint32
-	PolicyIds         unsafe.Pointer
+	PolicyIds         CSSM_FIELD_PTR
 	PolicyControl     unsafe.Pointer
 }
 
@@ -1972,8 +1972,8 @@ type Cssm_tp_result_set struct {
 type Cssm_tp_verify_context struct {
 	Action     CSSM_TP_ACTION
 	ActionData SecAsn1Item
-	Crls       [4]uint64
-	Cred       unsafe.Pointer
+	Crls       CSSM_CRLGROUP
+	Cred       CSSM_TP_CALLERAUTH_CONTEXT_PTR
 }
 
 // Cssm_tp_verify_context_result
@@ -1982,7 +1982,7 @@ type Cssm_tp_verify_context struct {
 // [Full Topic]: https://developer.apple.com/documentation/Security/cssm_tp_verify_context_result-c.struct
 type Cssm_tp_verify_context_result struct {
 	NumberOfEvidences uint32
-	Evidence          unsafe.Pointer
+	Evidence          CSSM_EVIDENCE_PTR
 }
 
 // Cssm_tuplegroup
@@ -1991,7 +1991,7 @@ type Cssm_tp_verify_context_result struct {
 // [Full Topic]: https://developer.apple.com/documentation/Security/cssm_tuplegroup-c.struct
 type Cssm_tuplegroup struct {
 	NumberOfTuples uint32
-	Tuples         unsafe.Pointer
+	Tuples         CSSM_TUPLE_PTR
 }
 
 // Cssm_upcalls
@@ -1999,12 +1999,12 @@ type Cssm_tuplegroup struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/Security/cssm_upcalls-c.struct
 type Cssm_upcalls struct {
-	Malloc_func        unsafe.Pointer
-	Free_func          unsafe.Pointer
-	Realloc_func       unsafe.Pointer
-	Calloc_func        unsafe.Pointer
+	Malloc_func        CSSM_UPCALLS_MALLOC
+	Free_func          CSSM_UPCALLS_FREE
+	Realloc_func       CSSM_UPCALLS_REALLOC
+	Calloc_func        CSSM_UPCALLS_CALLOC
 	CcToHandle_func    func(uint64, *int) int32
-	GetModuleInfo_func func(int, uintptr, uintptr, *uint32, *uint32, *uint32, *uint32, uintptr, uintptr, uint32) int32
+	GetModuleInfo_func func(int, CSSM_GUID_PTR, CSSM_VERSION_PTR, *uint32, *uint32, *uint32, *uint32, CSSM_MEMORY_FUNCS_PTR, CSSM_FUNC_NAME_ADDR_PTR, uint32) int32
 }
 
 // Cssm_version
@@ -2043,7 +2043,7 @@ type Cssm_x509_extensionTagAndValue struct {
 // [Full Topic]: https://developer.apple.com/documentation/Security/cssm_x509_extensions-c.struct
 type Cssm_x509_extensions struct {
 	NumberOfExtensions uint32
-	Extensions         unsafe.Pointer
+	Extensions         CSSM_X509_EXTENSION_PTR
 }
 
 // Cssm_x509_name
@@ -2052,7 +2052,7 @@ type Cssm_x509_extensions struct {
 // [Full Topic]: https://developer.apple.com/documentation/Security/cssm_x509_name-c.struct
 type Cssm_x509_name struct {
 	NumberOfRDNs              uint32
-	RelativeDistinguishedName unsafe.Pointer
+	RelativeDistinguishedName CSSM_X509_RDN_PTR
 }
 
 // Cssm_x509_rdn
@@ -2061,7 +2061,7 @@ type Cssm_x509_name struct {
 // [Full Topic]: https://developer.apple.com/documentation/Security/cssm_x509_rdn-c.struct
 type Cssm_x509_rdn struct {
 	NumberOfPairs         uint32
-	AttributeTypeAndValue unsafe.Pointer
+	AttributeTypeAndValue CSSM_X509_TYPE_VALUE_PAIR_PTR
 }
 
 // Cssm_x509_revoked_cert_entry
@@ -2070,8 +2070,8 @@ type Cssm_x509_rdn struct {
 // [Full Topic]: https://developer.apple.com/documentation/Security/cssm_x509_revoked_cert_entry-c.struct
 type Cssm_x509_revoked_cert_entry struct {
 	CertificateSerialNumber SecAsn1Item
-	RevocationDate          [3]uint64
-	Extensions              [2]uint64
+	RevocationDate          CSSM_X509_TIME
+	Extensions              CSSM_X509_EXTENSIONS
 }
 
 // Cssm_x509_revoked_cert_list
@@ -2080,7 +2080,7 @@ type Cssm_x509_revoked_cert_entry struct {
 // [Full Topic]: https://developer.apple.com/documentation/Security/cssm_x509_revoked_cert_list-c.struct
 type Cssm_x509_revoked_cert_list struct {
 	NumberOfRevokedCertEntries uint32
-	RevokedCertEntry           unsafe.Pointer
+	RevokedCertEntry           CSSM_X509_REVOKED_CERT_ENTRY_PTR
 }
 
 // Cssm_x509_signature
@@ -2097,8 +2097,8 @@ type Cssm_x509_signature struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/Security/cssm_x509_signed_certificate-c.struct
 type Cssm_x509_signed_certificate struct {
-	Certificate [30]uint64
-	Signature   [6]uint64
+	Certificate CSSM_X509_TBS_CERTIFICATE
+	Signature   CSSM_X509_SIGNATURE
 }
 
 // Cssm_x509_signed_crl
@@ -2106,8 +2106,8 @@ type Cssm_x509_signed_certificate struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/Security/cssm_x509_signed_crl-c.struct
 type Cssm_x509_signed_crl struct {
-	TbsCertList [17]uint64
-	Signature   [6]uint64
+	TbsCertList CSSM_X509_TBS_CERTLIST
+	Signature   CSSM_X509_SIGNATURE
 }
 
 // Cssm_x509_tbs_certificate
@@ -2118,13 +2118,13 @@ type Cssm_x509_tbs_certificate struct {
 	Version                 SecAsn1Item
 	SerialNumber            SecAsn1Item
 	Signature               SecAsn1AlgId
-	Issuer                  [2]uint64
-	Validity                [6]uint64
-	Subject                 [2]uint64
+	Issuer                  CSSM_X509_NAME
+	Validity                CSSM_X509_VALIDITY
+	Subject                 CSSM_X509_NAME
 	SubjectPublicKeyInfo    SecAsn1PubKeyInfo
 	IssuerUniqueIdentifier  SecAsn1Item
 	SubjectUniqueIdentifier SecAsn1Item
-	Extensions              [2]uint64
+	Extensions              CSSM_X509_EXTENSIONS
 }
 
 // Cssm_x509_tbs_certlist
@@ -2134,11 +2134,11 @@ type Cssm_x509_tbs_certificate struct {
 type Cssm_x509_tbs_certlist struct {
 	Version             SecAsn1Item
 	Signature           SecAsn1AlgId
-	Issuer              [2]uint64
-	ThisUpdate          [3]uint64
-	NextUpdate          [3]uint64
-	RevokedCertificates unsafe.Pointer
-	Extensions          [2]uint64
+	Issuer              CSSM_X509_NAME
+	ThisUpdate          CSSM_X509_TIME
+	NextUpdate          CSSM_X509_TIME
+	RevokedCertificates CSSM_X509_REVOKED_CERT_LIST_PTR
+	Extensions          CSSM_X509_EXTENSIONS
 }
 
 // Cssm_x509_time
@@ -2175,7 +2175,7 @@ type Cssm_x509ext_basicConstraints struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/Security/cssm_x509ext_pair-c.struct
 type Cssm_x509ext_pair struct {
-	TagAndValue [3]uint64
+	TagAndValue CSSM_X509EXT_TAGandVALUE
 	ParsedValue unsafe.Pointer
 }
 
@@ -2185,7 +2185,7 @@ type Cssm_x509ext_pair struct {
 // [Full Topic]: https://developer.apple.com/documentation/Security/cssm_x509ext_policyInfo-c.struct
 type Cssm_x509ext_policyInfo struct {
 	PolicyIdentifier [2]uint64
-	PolicyQualifiers [2]uint64
+	PolicyQualifiers CSSM_X509EXT_POLICYQUALIFIERS
 }
 
 // Cssm_x509ext_policyQualifierInfo
@@ -2211,20 +2211,20 @@ type Cssm_x509ext_policyQualifiers struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/Security/mds_funcs-c.struct
 type Mds_funcs struct {
-	DbOpen                    func(int, AuthorizationString, uintptr, uint32, uintptr, unsafe.Pointer, *int) int32
+	DbOpen                    func(int, AuthorizationString, CSSM_NET_ADDRESS_PTR, uint32, CSSM_ACCESS_CREDENTIALS_PTR, unsafe.Pointer, *int) int32
 	DbClose                   func(Cssm_dl_db_handle) int32
 	GetDbNames                func(int, uintptr) int32
-	GetDbNameFromHandle       func(Cssm_dl_db_handle, *byte) int32
-	FreeNameList              func(int, uintptr) int32
-	DataInsert                func(Cssm_dl_db_handle, uint32, uintptr, uintptr, uintptr) int32
-	DataDelete                func(Cssm_dl_db_handle, uintptr) int32
-	DataModify                func(Cssm_dl_db_handle, uint32, uintptr, uintptr, uintptr, uint32) int32
-	DataGetFirst              func(Cssm_dl_db_handle, uintptr, *int, uintptr, uintptr, uintptr) int32
-	DataGetNext               func(Cssm_dl_db_handle, int, uintptr, uintptr, uintptr) int32
+	GetDbNameFromHandle       func(Cssm_dl_db_handle, **byte) int32
+	FreeNameList              func(int, CSSM_NAME_LIST_PTR) int32
+	DataInsert                func(Cssm_dl_db_handle, uint32, CSSM_DB_RECORD_ATTRIBUTE_DATA_PTR, uintptr, uintptr) int32
+	DataDelete                func(Cssm_dl_db_handle, CSSM_DB_UNIQUE_RECORD_PTR) int32
+	DataModify                func(Cssm_dl_db_handle, uint32, CSSM_DB_UNIQUE_RECORD_PTR, CSSM_DB_RECORD_ATTRIBUTE_DATA_PTR, uintptr, uint32) int32
+	DataGetFirst              func(Cssm_dl_db_handle, CSSM_QUERY_PTR, *int, CSSM_DB_RECORD_ATTRIBUTE_DATA_PTR, uintptr, uintptr) int32
+	DataGetNext               func(Cssm_dl_db_handle, int, CSSM_DB_RECORD_ATTRIBUTE_DATA_PTR, uintptr, uintptr) int32
 	DataAbortQuery            func(Cssm_dl_db_handle, int) int32
-	DataGetFromUniqueRecordId func(Cssm_dl_db_handle, uintptr, uintptr, uintptr) int32
-	FreeUniqueRecord          func(Cssm_dl_db_handle, uintptr) int32
-	CreateRelation            func(Cssm_dl_db_handle, uint32, AuthorizationString, uint32, uintptr, uint32, uintptr) int32
+	DataGetFromUniqueRecordId func(Cssm_dl_db_handle, CSSM_DB_UNIQUE_RECORD_PTR, CSSM_DB_RECORD_ATTRIBUTE_DATA_PTR, uintptr) int32
+	FreeUniqueRecord          func(Cssm_dl_db_handle, CSSM_DB_UNIQUE_RECORD_PTR) int32
+	CreateRelation            func(Cssm_dl_db_handle, uint32, AuthorizationString, uint32, CSSM_DB_SCHEMA_ATTRIBUTE_INFO_PTR, uint32, CSSM_DB_SCHEMA_INDEX_INFO_PTR) int32
 	DestroyRelation           func(Cssm_dl_db_handle, uint32) int32
 }
 
@@ -2233,6 +2233,6 @@ type Mds_funcs struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/Security/x509_validity
 type X509_validity struct {
-	NotBefore [3]uint64
-	NotAfter  [3]uint64
+	NotBefore CSSM_X509_TIME
+	NotAfter  CSSM_X509_TIME
 }

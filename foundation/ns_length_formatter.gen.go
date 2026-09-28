@@ -4,6 +4,7 @@ package foundation
 
 import (
 	"sync"
+	"unsafe"
 
 	"github.com/tmc/apple/objc"
 )
@@ -110,7 +111,7 @@ type ILengthFormatter interface {
 	// Returns a properly formatted length string for the given value and unit.
 	StringFromValueUnit(value float64, unit NSLengthFormatterUnit) string
 	// Returns the unit string for the provided value.
-	UnitStringFromMetersUsedUnit(numberInMeters float64, unitp NSLengthFormatterUnit) string
+	UnitStringFromMetersUsedUnit(numberInMeters float64, unitp *NSLengthFormatterUnit) string
 	// Returns the unit string based on the provided value and unit.
 	UnitStringFromValueUnit(value float64, unit NSLengthFormatterUnit) string
 	// The unit style used by this formatter.
@@ -138,10 +139,17 @@ func NewLengthFormatter() LengthFormatter {
 }
 
 // See: https://developer.apple.com/documentation/Foundation/NSCoding/init(coder:)
-func NewLengthFormatterWithCoder(coder INSCoder) LengthFormatter {
+func NewNSLengthFormatterWithCoder(coder INSCoder) LengthFormatter {
 	instance := getLengthFormatterClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return LengthFormatterFromID(rv)
+}
+
+// Deprecated: Use [NewNSLengthFormatterWithCoder] instead.
+//
+//go:fix inline
+func NewLengthFormatterWithCoder(coder INSCoder) LengthFormatter {
+	return NewNSLengthFormatterWithCoder(coder)
 }
 
 // Returns a length string for the provided value.
@@ -200,8 +208,8 @@ func (l LengthFormatter) StringFromValueUnit(value float64, unit NSLengthFormatt
 // See: https://developer.apple.com/documentation/Foundation/LengthFormatter/unitString(fromMeters:usedUnit:)
 //
 // [LengthFormatter.Unit]: https://developer.apple.com/documentation/Foundation/LengthFormatter/Unit
-func (l LengthFormatter) UnitStringFromMetersUsedUnit(numberInMeters float64, unitp NSLengthFormatterUnit) string {
-	rv := objc.Send[objc.ID](l.ID, objc.Sel("unitStringFromMeters:usedUnit:"), numberInMeters, unitp)
+func (l LengthFormatter) UnitStringFromMetersUsedUnit(numberInMeters float64, unitp *NSLengthFormatterUnit) string {
+	rv := objc.Send[objc.ID](l.ID, objc.Sel("unitStringFromMeters:usedUnit:"), numberInMeters, unsafe.Pointer(unitp))
 	return NSStringFromID(rv).String()
 }
 

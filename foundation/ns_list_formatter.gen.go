@@ -134,10 +134,17 @@ func NewListFormatter() ListFormatter {
 }
 
 // See: https://developer.apple.com/documentation/Foundation/NSCoding/init(coder:)
-func NewListFormatterWithCoder(coder INSCoder) ListFormatter {
+func NewNSListFormatterWithCoder(coder INSCoder) ListFormatter {
 	instance := getListFormatterClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return ListFormatterFromID(rv)
+}
+
+// Deprecated: Use [NewNSListFormatterWithCoder] instead.
+//
+//go:fix inline
+func NewListFormatterWithCoder(coder INSCoder) ListFormatter {
+	return NewNSListFormatterWithCoder(coder)
 }
 
 // Creates a formatted string for an array of items.

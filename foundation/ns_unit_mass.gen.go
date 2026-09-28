@@ -105,10 +105,17 @@ func NewUnitMass() UnitMass {
 }
 
 // See: https://developer.apple.com/documentation/Foundation/NSCoding/init(coder:)
-func NewUnitMassWithCoder(coder INSCoder) UnitMass {
+func NewNSUnitMassWithCoder(coder INSCoder) UnitMass {
 	instance := getUnitMassClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return UnitMassFromID(rv)
+}
+
+// Deprecated: Use [NewNSUnitMassWithCoder] instead.
+//
+//go:fix inline
+func NewUnitMassWithCoder(coder INSCoder) UnitMass {
+	return NewNSUnitMassWithCoder(coder)
 }
 
 // Initializes a new unit with the specified symbol.
@@ -120,10 +127,17 @@ func NewUnitMassWithCoder(coder INSCoder) UnitMass {
 // A new unit with the specified symbol.
 //
 // See: https://developer.apple.com/documentation/Foundation/Unit/init(symbol:)
-func NewUnitMassWithSymbol(symbol string) UnitMass {
+func NewNSUnitMassWithSymbol(symbol string) UnitMass {
 	instance := getUnitMassClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithSymbol:"), objc.String(symbol))
 	return UnitMassFromID(rv)
+}
+
+// Deprecated: Use [NewNSUnitMassWithSymbol] instead.
+//
+//go:fix inline
+func NewUnitMassWithSymbol(symbol string) UnitMass {
+	return NewNSUnitMassWithSymbol(symbol)
 }
 
 // Initializes a dimensional unit with the symbol and unit converter you
@@ -143,10 +157,17 @@ func NewUnitMassWithSymbol(symbol string) UnitMass {
 // This is the designated initializer.
 //
 // See: https://developer.apple.com/documentation/Foundation/Dimension/init(symbol:converter:)
-func NewUnitMassWithSymbolConverter(symbol string, converter INSUnitConverter) UnitMass {
+func NewNSUnitMassWithSymbolConverter(symbol string, converter INSUnitConverter) UnitMass {
 	instance := getUnitMassClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithSymbol:converter:"), objc.String(symbol), converter)
 	return UnitMassFromID(rv)
+}
+
+// Deprecated: Use [NewNSUnitMassWithSymbolConverter] instead.
+//
+//go:fix inline
+func NewUnitMassWithSymbolConverter(symbol string, converter INSUnitConverter) UnitMass {
+	return NewNSUnitMassWithSymbolConverter(symbol, converter)
 }
 
 // The kilograms unit of mass.

@@ -369,11 +369,25 @@ func NewNSPersonNameComponents() NSPersonNameComponents {
 	return rv
 }
 
+// Deprecated: Use [NewNSPersonNameComponents] instead.
+//
+//go:fix inline
+func NewPersonNameComponents() NSPersonNameComponents {
+	return NewNSPersonNameComponents()
+}
+
 // See: https://developer.apple.com/documentation/Foundation/NSPersonNameComponents/init(coder:)
-func NewPersonNameComponentsWithCoder(coder INSCoder) NSPersonNameComponents {
+func NewNSPersonNameComponentsWithCoder(coder INSCoder) NSPersonNameComponents {
 	instance := getNSPersonNameComponentsClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSPersonNameComponentsFromID(rv)
+}
+
+// Deprecated: Use [NewNSPersonNameComponentsWithCoder] instead.
+//
+//go:fix inline
+func NewPersonNameComponentsWithCoder(coder INSCoder) NSPersonNameComponents {
+	return NewNSPersonNameComponentsWithCoder(coder)
 }
 
 // Encodes the receiver using a given archiver.

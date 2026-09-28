@@ -155,7 +155,7 @@ type IInputStream interface {
 	// Reads up to a given number of bytes into a given buffer.
 	ReadMaxLength(buffer *uint8, len_ uint) int
 	// Returns by reference a pointer to a read buffer and, by reference, the number of bytes available, and returns a Boolean value that indicates whether the buffer is available.
-	GetBufferLength(buffer *uint8) (uint, bool)
+	GetBufferLength(buffer **uint8) (uint, bool)
 	// A Boolean value that indicates whether the receiver has bytes available to read.
 	HasBytesAvailable() bool
 }
@@ -193,10 +193,17 @@ func NewInputStream() InputStream {
 // The stream must be opened before it can be used.
 //
 // See: https://developer.apple.com/documentation/Foundation/InputStream/init(data:)
-func NewInputStreamWithData(data INSData) InputStream {
+func NewNSInputStreamWithData(data INSData) InputStream {
 	instance := getInputStreamClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithData:"), data)
 	return InputStreamFromID(rv)
+}
+
+// Deprecated: Use [NewNSInputStreamWithData] instead.
+//
+//go:fix inline
+func NewInputStreamWithData(data INSData) InputStream {
+	return NewNSInputStreamWithData(data)
 }
 
 // Initializes and returns an [NSInputStream] object that reads data from the
@@ -214,10 +221,17 @@ func NewInputStreamWithData(data INSData) InputStream {
 // The stream must be opened before it can be used.
 //
 // See: https://developer.apple.com/documentation/Foundation/InputStream/init(fileAtPath:)
-func NewInputStreamWithFileAtPath(path string) InputStream {
+func NewNSInputStreamWithFileAtPath(path string) InputStream {
 	instance := getInputStreamClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithFileAtPath:"), objc.String(path))
 	return InputStreamFromID(rv)
+}
+
+// Deprecated: Use [NewNSInputStreamWithFileAtPath] instead.
+//
+//go:fix inline
+func NewInputStreamWithFileAtPath(path string) InputStream {
+	return NewNSInputStreamWithFileAtPath(path)
 }
 
 // Initializes and returns an [NSInputStream] object that reads data from the
@@ -235,10 +249,17 @@ func NewInputStreamWithFileAtPath(path string) InputStream {
 // The stream must be opened before it can be used.
 //
 // See: https://developer.apple.com/documentation/Foundation/InputStream/init(url:)
-func NewInputStreamWithURL(url INSURL) InputStream {
+func NewNSInputStreamWithURL(url INSURL) InputStream {
 	instance := getInputStreamClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithURL:"), url)
 	return InputStreamFromID(rv)
+}
+
+// Deprecated: Use [NewNSInputStreamWithURL] instead.
+//
+//go:fix inline
+func NewInputStreamWithURL(url INSURL) InputStream {
+	return NewNSInputStreamWithURL(url)
 }
 
 // Initializes and returns an [NSInputStream] object for reading from a given
@@ -320,7 +341,7 @@ func (i InputStream) InitWithURL(url INSURL) InputStream {
 //
 // See: https://developer.apple.com/documentation/Foundation/InputStream/read(_:maxLength:)
 func (i InputStream) ReadMaxLength(buffer *uint8, len_ uint) int {
-	rv := objc.Send[int](i.ID, objc.Sel("read:maxLength:"), unsafe.Pointer(buffer), len_)
+	rv := objc.Send[int](i.ID, objc.Sel("read:maxLength:"), buffer, len_)
 	return rv
 }
 
@@ -343,7 +364,7 @@ func (i InputStream) ReadMaxLength(buffer *uint8, len_ uint) int {
 // appropriate for the stream type.
 //
 // See: https://developer.apple.com/documentation/Foundation/InputStream/getBuffer(_:length:)
-func (i InputStream) GetBufferLength(buffer *uint8) (uint, bool) {
+func (i InputStream) GetBufferLength(buffer **uint8) (uint, bool) {
 	var len_ uint
 	rv := objc.Send[bool](i.ID, objc.Sel("getBuffer:length:"), buffer, unsafe.Pointer(&len_))
 	return len_, rv

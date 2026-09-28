@@ -136,6 +136,13 @@ func NewNSOrderedCollectionChange() NSOrderedCollectionChange {
 	return rv
 }
 
+// Deprecated: Use [NewNSOrderedCollectionChange] instead.
+//
+//go:fix inline
+func NewOrderedCollectionChange() NSOrderedCollectionChange {
+	return NewNSOrderedCollectionChange()
+}
+
 // Creates a change object that represents inserting or removing an object
 // from an ordered collection at a specific index.
 //
@@ -146,10 +153,17 @@ func NewNSOrderedCollectionChange() NSOrderedCollectionChange {
 // index: The index location within an ordered collection where the change applies.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSOrderedCollectionChange/init(object:type:index:)
-func NewOrderedCollectionChangeWithObjectTypeIndex(anObject objectivec.IObject, type_ NSCollectionChangeType, index uint) NSOrderedCollectionChange {
+func NewNSOrderedCollectionChangeWithObjectTypeIndex(anObject objectivec.IObject, type_ NSCollectionChangeType, index uint) NSOrderedCollectionChange {
 	instance := getNSOrderedCollectionChangeClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithObject:type:index:"), anObject, type_, index)
 	return NSOrderedCollectionChangeFromID(rv)
+}
+
+// Deprecated: Use [NewNSOrderedCollectionChangeWithObjectTypeIndex] instead.
+//
+//go:fix inline
+func NewOrderedCollectionChangeWithObjectTypeIndex(anObject objectivec.IObject, type_ NSCollectionChangeType, index uint) NSOrderedCollectionChange {
+	return NewNSOrderedCollectionChangeWithObjectTypeIndex(anObject, type_, index)
 }
 
 // Creates a change object that represents inserting, removing, or moving an
@@ -183,10 +197,17 @@ func NewOrderedCollectionChangeWithObjectTypeIndex(anObject objectivec.IObject, 
 //
 // [NSFetchedResultsController]: https://developer.apple.com/documentation/CoreData/NSFetchedResultsController
 // [controller(_:didChangeContentWith:)]: https://developer.apple.com/documentation/CoreData/NSFetchedResultsControllerDelegate/controller(_:didChangeContentWith:)-5ullb
-func NewOrderedCollectionChangeWithObjectTypeIndexAssociatedIndex(anObject objectivec.IObject, type_ NSCollectionChangeType, index uint, associatedIndex uint) NSOrderedCollectionChange {
+func NewNSOrderedCollectionChangeWithObjectTypeIndexAssociatedIndex(anObject objectivec.IObject, type_ NSCollectionChangeType, index uint, associatedIndex uint) NSOrderedCollectionChange {
 	instance := getNSOrderedCollectionChangeClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithObject:type:index:associatedIndex:"), anObject, type_, index, associatedIndex)
 	return NSOrderedCollectionChangeFromID(rv)
+}
+
+// Deprecated: Use [NewNSOrderedCollectionChangeWithObjectTypeIndexAssociatedIndex] instead.
+//
+//go:fix inline
+func NewOrderedCollectionChangeWithObjectTypeIndexAssociatedIndex(anObject objectivec.IObject, type_ NSCollectionChangeType, index uint, associatedIndex uint) NSOrderedCollectionChange {
+	return NewNSOrderedCollectionChangeWithObjectTypeIndexAssociatedIndex(anObject, type_, index, associatedIndex)
 }
 
 // Creates a change object that represents inserting or removing an object

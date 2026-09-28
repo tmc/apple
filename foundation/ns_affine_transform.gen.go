@@ -217,11 +217,25 @@ func NewNSAffineTransform() NSAffineTransform {
 	return rv
 }
 
+// Deprecated: Use [NewNSAffineTransform] instead.
+//
+//go:fix inline
+func NewAffineTransform() NSAffineTransform {
+	return NewNSAffineTransform()
+}
+
 // See: https://developer.apple.com/documentation/Foundation/NSAffineTransform/init(coder:)
-func NewAffineTransformWithCoder(coder INSCoder) NSAffineTransform {
+func NewNSAffineTransformWithCoder(coder INSCoder) NSAffineTransform {
 	instance := getNSAffineTransformClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSAffineTransformFromID(rv)
+}
+
+// Deprecated: Use [NewNSAffineTransformWithCoder] instead.
+//
+//go:fix inline
+func NewAffineTransformWithCoder(coder INSCoder) NSAffineTransform {
+	return NewNSAffineTransformWithCoder(coder)
 }
 
 // Initializes the receiver’s matrix using another transform object.
@@ -233,10 +247,17 @@ func NewAffineTransformWithCoder(coder INSCoder) NSAffineTransform {
 // A new transform object initialized with the matrix values of `aTransform`.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSAffineTransform/init(transform:)
-func NewAffineTransformWithTransform(transform INSAffineTransform) NSAffineTransform {
+func NewNSAffineTransformWithTransform(transform INSAffineTransform) NSAffineTransform {
 	instance := getNSAffineTransformClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithTransform:"), transform)
 	return NSAffineTransformFromID(rv)
+}
+
+// Deprecated: Use [NewNSAffineTransformWithTransform] instead.
+//
+//go:fix inline
+func NewAffineTransformWithTransform(transform INSAffineTransform) NSAffineTransform {
+	return NewNSAffineTransformWithTransform(transform)
 }
 
 // Initializes the receiver’s matrix using another transform object.

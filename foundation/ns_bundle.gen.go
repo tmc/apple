@@ -409,7 +409,7 @@ type IBundle interface {
 	// Returns the location of the specified image resource file.
 	PathForImageResource(name INSString) string
 	// Returns an [NSImage] instance associated with the specified name, which can be backed by multiple files representing different resolution versions of the image.
-	ImageForResource(name INSString) objectivec.IObject
+	ImageForResource(name INSString) objc.ID
 
 	// Topic: Finding Sound Resources
 
@@ -486,9 +486,9 @@ type IBundle interface {
 	// Topic: Getting Classes from a Bundle
 
 	// Returns the [Class] object for the specified name.
-	ClassNamed(className string) objectivec.Class
+	ClassNamed(className string) objc.Class
 	// The bundle’s principal class.
-	PrincipalClass() objectivec.Class
+	PrincipalClass() objc.Class
 
 	// Topic: Loading Code from a Bundle
 
@@ -545,9 +545,16 @@ func NewBundle() Bundle {
 // the existing instance is returned.
 //
 // See: https://developer.apple.com/documentation/Foundation/Bundle/init(for:)
-func NewBundleForClass(aClass objectivec.Class) Bundle {
+func NewNSBundleForClass(aClass objc.Class) Bundle {
 	rv := objc.Send[objc.ID](objc.ID(getBundleClass().class), objc.Sel("bundleForClass:"), aClass)
 	return BundleFromID(rv)
+}
+
+// Deprecated: Use [NewNSBundleForClass] instead.
+//
+//go:fix inline
+func NewBundleForClass(aClass objc.Class) Bundle {
+	return NewNSBundleForClass(aClass)
 }
 
 // Returns the [NSBundle] instance that has the specified bundle identifier.
@@ -574,9 +581,16 @@ func NewBundleForClass(aClass objectivec.Class) Bundle {
 // traversal.
 //
 // See: https://developer.apple.com/documentation/Foundation/Bundle/init(identifier:)
-func NewBundleWithIdentifier(identifier string) Bundle {
+func NewNSBundleWithIdentifier(identifier string) Bundle {
 	rv := objc.Send[objc.ID](objc.ID(getBundleClass().class), objc.Sel("bundleWithIdentifier:"), objc.String(identifier))
 	return BundleFromID(rv)
+}
+
+// Deprecated: Use [NewNSBundleWithIdentifier] instead.
+//
+//go:fix inline
+func NewBundleWithIdentifier(identifier string) Bundle {
+	return NewNSBundleWithIdentifier(identifier)
 }
 
 // Returns an [NSBundle] object initialized to correspond to the specified
@@ -601,10 +615,17 @@ func NewBundleWithIdentifier(identifier string) Bundle {
 // to obtain a bundle identified by its directory path.
 //
 // See: https://developer.apple.com/documentation/Foundation/Bundle/init(path:)
-func NewBundleWithPath(path string) Bundle {
+func NewNSBundleWithPath(path string) Bundle {
 	instance := getBundleClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithPath:"), objc.String(path))
 	return BundleFromID(rv)
+}
+
+// Deprecated: Use [NewNSBundleWithPath] instead.
+//
+//go:fix inline
+func NewBundleWithPath(path string) Bundle {
+	return NewNSBundleWithPath(path)
 }
 
 // Returns an [NSBundle] object initialized to correspond to the specified
@@ -629,10 +650,17 @@ func NewBundleWithPath(path string) Bundle {
 // to obtain a bundle identified by its file URL.
 //
 // See: https://developer.apple.com/documentation/Foundation/Bundle/init(url:)
-func NewBundleWithURL(url INSURL) Bundle {
+func NewNSBundleWithURL(url INSURL) Bundle {
 	instance := getBundleClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithURL:"), url)
 	return BundleFromID(rv)
+}
+
+// Deprecated: Use [NewNSBundleWithURL] instead.
+//
+//go:fix inline
+func NewBundleWithURL(url INSURL) Bundle {
+	return NewNSBundleWithURL(url)
 }
 
 // Returns an [NSBundle] object initialized to correspond to the specified
@@ -1211,9 +1239,9 @@ func (b Bundle) PathForImageResource(name INSString) string {
 //
 // [init(named:)]: https://developer.apple.com/documentation/AppKit/NSImage/init(named:)
 // [setName(_:)]: https://developer.apple.com/documentation/AppKit/NSImage/setName(_:)
-func (b Bundle) ImageForResource(name INSString) objectivec.IObject {
+func (b Bundle) ImageForResource(name INSString) objc.ID {
 	rv := objc.Send[objc.ID](b.ID, objc.Sel("imageForResource:"), name)
-	return objectivec.Object{ID: rv}
+	return rv
 }
 
 // Returns the location of the specified sound resource file.
@@ -1403,9 +1431,9 @@ func (b Bundle) ObjectForInfoDictionaryKey(key string) objectivec.IObject {
 // See: https://developer.apple.com/documentation/Foundation/Bundle/classNamed(_:)
 //
 // [didLoadNotification]: https://developer.apple.com/documentation/Foundation/Bundle/didLoadNotification
-func (b Bundle) ClassNamed(className string) objectivec.Class {
-	rv := objc.Send[objectivec.Class](b.ID, objc.Sel("classNamed:"), objc.String(className))
-	return objectivec.Class(rv)
+func (b Bundle) ClassNamed(className string) objc.Class {
+	rv := objc.Send[objc.Class](b.ID, objc.Sel("classNamed:"), objc.String(className))
+	return rv
 }
 
 // Returns a Boolean value indicating whether the bundle’s executable code
@@ -2057,9 +2085,9 @@ func (b Bundle) LocalizedInfoDictionary() INSDictionary {
 // See: https://developer.apple.com/documentation/Foundation/Bundle/principalClass
 //
 // [didLoadNotification]: https://developer.apple.com/documentation/Foundation/Bundle/didLoadNotification
-func (b Bundle) PrincipalClass() objectivec.Class {
-	rv := objc.Send[objectivec.Class](b.ID, objc.Sel("principalClass"))
-	return objectivec.Class(rv)
+func (b Bundle) PrincipalClass() objc.Class {
+	rv := objc.Send[objc.Class](b.ID, objc.Sel("principalClass"))
+	return rv
 }
 
 // An array of numbers indicating the architecture types supported by the

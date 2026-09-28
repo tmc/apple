@@ -157,9 +157,16 @@ func NewValueTransformer() ValueTransformer {
 // and then automatically registered with `name`.
 //
 // See: https://developer.apple.com/documentation/Foundation/ValueTransformer/init(forName:)
-func NewValueTransformerForName(name NSValueTransformerName) ValueTransformer {
+func NewNSValueTransformerForName(name NSValueTransformerName) ValueTransformer {
 	rv := objc.Send[objc.ID](objc.ID(getValueTransformerClass().class), objc.Sel("valueTransformerForName:"), objc.String(string(name)))
 	return ValueTransformerFromID(rv)
+}
+
+// Deprecated: Use [NewNSValueTransformerForName] instead.
+//
+//go:fix inline
+func NewValueTransformerForName(name NSValueTransformerName) ValueTransformer {
+	return NewNSValueTransformerForName(name)
 }
 
 // Returns the result of transforming a given value.
@@ -267,7 +274,7 @@ func (_ValueTransformerClass ValueTransformerClass) AllowsReverseTransformation(
 // A subclass should override this method to return the appropriate class.
 //
 // See: https://developer.apple.com/documentation/Foundation/ValueTransformer/transformedValueClass()
-func (_ValueTransformerClass ValueTransformerClass) TransformedValueClass() objectivec.Class {
-	rv := objc.Send[objectivec.Class](objc.ID(_ValueTransformerClass.class), objc.Sel("transformedValueClass"))
-	return objectivec.Class(rv)
+func (_ValueTransformerClass ValueTransformerClass) TransformedValueClass() objc.Class {
+	rv := objc.Send[objc.Class](objc.ID(_ValueTransformerClass.class), objc.Sel("transformedValueClass"))
+	return rv
 }

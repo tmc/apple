@@ -123,6 +123,13 @@ func NewIOUSBHostCIDeviceStateMachine() IOUSBHostCIDeviceStateMachine {
 	return rv
 }
 
+// Deprecated: Use [NewIOUSBHostCIDeviceStateMachine] instead.
+//
+//go:fix inline
+func NewUSBHostCIDeviceStateMachine() IOUSBHostCIDeviceStateMachine {
+	return NewIOUSBHostCIDeviceStateMachine()
+}
+
 // See: https://developer.apple.com/documentation/IOUSBHost/IOUSBHostCIDeviceStateMachine/inspectCommand(_:)
 func (u IOUSBHostCIDeviceStateMachine) InspectCommandError(command *IOUSBHostCIMessage) (bool, error) {
 	var errorPtr objc.ID

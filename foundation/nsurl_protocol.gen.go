@@ -215,10 +215,17 @@ func NewURLProtocol() URLProtocol {
 // This is the designated initializer for [NSURLProtocol].
 //
 // See: https://developer.apple.com/documentation/Foundation/URLProtocol/init(request:cachedResponse:client:)
-func NewURLProtocolWithRequestCachedResponseClient(request INSURLRequest, cachedResponse INSCachedURLResponse, client NSURLProtocolClient) URLProtocol {
+func NewNSURLProtocolWithRequestCachedResponseClient(request INSURLRequest, cachedResponse INSCachedURLResponse, client NSURLProtocolClient) URLProtocol {
 	instance := getURLProtocolClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithRequest:cachedResponse:client:"), request, cachedResponse, client)
 	return URLProtocolFromID(rv)
+}
+
+// Deprecated: Use [NewNSURLProtocolWithRequestCachedResponseClient] instead.
+//
+//go:fix inline
+func NewURLProtocolWithRequestCachedResponseClient(request INSURLRequest, cachedResponse INSCachedURLResponse, client NSURLProtocolClient) URLProtocol {
+	return NewNSURLProtocolWithRequestCachedResponseClient(request, cachedResponse, client)
 }
 
 // Creates a URL protocol instance to handle the task.
@@ -246,10 +253,17 @@ func NewURLProtocolWithRequestCachedResponseClient(request INSURLRequest, cached
 // [NSURLProtocol.InitWithRequestCachedResponseClient].
 //
 // See: https://developer.apple.com/documentation/Foundation/URLProtocol/init(task:cachedResponse:client:)
-func NewURLProtocolWithTaskCachedResponseClient(task INSURLSessionTask, cachedResponse INSCachedURLResponse, client NSURLProtocolClient) URLProtocol {
+func NewNSURLProtocolWithTaskCachedResponseClient(task INSURLSessionTask, cachedResponse INSCachedURLResponse, client NSURLProtocolClient) URLProtocol {
 	instance := getURLProtocolClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithTask:cachedResponse:client:"), task, cachedResponse, client)
 	return URLProtocolFromID(rv)
+}
+
+// Deprecated: Use [NewNSURLProtocolWithTaskCachedResponseClient] instead.
+//
+//go:fix inline
+func NewURLProtocolWithTaskCachedResponseClient(task INSURLSessionTask, cachedResponse INSCachedURLResponse, client NSURLProtocolClient) URLProtocol {
+	return NewNSURLProtocolWithTaskCachedResponseClient(task, cachedResponse, client)
 }
 
 // Creates a URL protocol instance to handle the request.
@@ -368,7 +382,7 @@ func (u URLProtocol) StopLoading() {
 // [NSURLProtocolClass.CanonicalRequestForRequest].
 //
 // See: https://developer.apple.com/documentation/Foundation/URLProtocol/registerClass(_:)
-func (_URLProtocolClass URLProtocolClass) RegisterClass(protocolClass objectivec.Class) bool {
+func (_URLProtocolClass URLProtocolClass) RegisterClass(protocolClass objc.Class) bool {
 	rv := objc.Send[bool](objc.ID(_URLProtocolClass.class), objc.Sel("registerClass:"), protocolClass)
 	return rv
 }
@@ -383,7 +397,7 @@ func (_URLProtocolClass URLProtocolClass) RegisterClass(protocolClass objectivec
 // URL loading system.
 //
 // See: https://developer.apple.com/documentation/Foundation/URLProtocol/unregisterClass(_:)
-func (_URLProtocolClass URLProtocolClass) UnregisterClass(protocolClass objectivec.Class) {
+func (_URLProtocolClass URLProtocolClass) UnregisterClass(protocolClass objc.Class) {
 	objc.Send[objc.ID](objc.ID(_URLProtocolClass.class), objc.Sel("unregisterClass:"), protocolClass)
 }
 

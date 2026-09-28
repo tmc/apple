@@ -136,6 +136,7 @@ func (xc XMLDocumentClass) Alloc() XMLDocument {
 //   - [XMLDocument.InsertChildrenAtIndex]: Inserts an array of children at a specified position in the receiver’s array of children.
 //   - [XMLDocument.RemoveChildAtIndex]: Removes the child node of the receiver located at a specified position in its array of children.
 //   - [XMLDocument.ReplaceChildAtIndexWithNode]: Replaces the child node of the receiver located at a specified position in its array of children with another node.
+//   - [XMLDocument.SetChildren]: Sets the child nodes of the receiver.
 //
 // # Transforming a Document Using XSLT
 //
@@ -208,6 +209,7 @@ func NSXMLDocumentFromID(id objc.ID) XMLDocument { return XMLDocumentFromID(id) 
 //   - [IXMLDocument.InsertChildrenAtIndex]: Inserts an array of children at a specified position in the receiver’s array of children.
 //   - [IXMLDocument.RemoveChildAtIndex]: Removes the child node of the receiver located at a specified position in its array of children.
 //   - [IXMLDocument.ReplaceChildAtIndexWithNode]: Replaces the child node of the receiver located at a specified position in its array of children with another node.
+//   - [IXMLDocument.SetChildren]: Sets the child nodes of the receiver.
 //
 // # Transforming a Document Using XSLT
 //
@@ -279,6 +281,8 @@ type IXMLDocument interface {
 	RemoveChildAtIndex(index uint)
 	// Replaces the child node of the receiver located at a specified position in its array of children with another node.
 	ReplaceChildAtIndexWithNode(index uint, node INSXMLNode)
+	// Sets the child nodes of the receiver.
+	SetChildren(children []NSXMLNode)
 
 	// Topic: Transforming a Document Using XSLT
 
@@ -337,7 +341,7 @@ func NewXMLDocument() XMLDocument {
 // # Discussion
 //
 // See: https://developer.apple.com/documentation/Foundation/XMLDocument/init(contentsOf:options:)
-func NewXMLDocumentWithContentsOfURLOptionsError(url INSURL, mask NSXMLNodeOptions) (XMLDocument, error) {
+func NewNSXMLDocumentWithContentsOfURLOptionsError(url INSURL, mask NSXMLNodeOptions) (XMLDocument, error) {
 	var errorPtr objc.ID
 	instance := getXMLDocumentClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithContentsOfURL:options:error:"), url, mask, unsafe.Pointer(&errorPtr))
@@ -349,6 +353,13 @@ func NewXMLDocumentWithContentsOfURLOptionsError(url INSURL, mask NSXMLNodeOptio
 		return XMLDocument{}, objc.ErrInitFailed
 	}
 	return XMLDocumentFromID(rv), nil
+}
+
+// Deprecated: Use [NewNSXMLDocumentWithContentsOfURLOptionsError] instead.
+//
+//go:fix inline
+func NewXMLDocumentWithContentsOfURLOptionsError(url INSURL, mask NSXMLNodeOptions) (XMLDocument, error) {
+	return NewNSXMLDocumentWithContentsOfURLOptionsError(url, mask)
 }
 
 // Initializes and returns an [NSXMLDocument] object created from an [NSData]
@@ -374,7 +385,7 @@ func NewXMLDocumentWithContentsOfURLOptionsError(url INSURL, mask NSXMLNodeOptio
 // attempts to tidy the XML.
 //
 // See: https://developer.apple.com/documentation/Foundation/XMLDocument/init(data:options:)
-func NewXMLDocumentWithDataOptionsError(data INSData, mask NSXMLNodeOptions) (XMLDocument, error) {
+func NewNSXMLDocumentWithDataOptionsError(data INSData, mask NSXMLNodeOptions) (XMLDocument, error) {
 	var errorPtr objc.ID
 	instance := getXMLDocumentClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithData:options:error:"), data, mask, unsafe.Pointer(&errorPtr))
@@ -386,6 +397,13 @@ func NewXMLDocumentWithDataOptionsError(data INSData, mask NSXMLNodeOptions) (XM
 		return XMLDocument{}, objc.ErrInitFailed
 	}
 	return XMLDocumentFromID(rv), nil
+}
+
+// Deprecated: Use [NewNSXMLDocumentWithDataOptionsError] instead.
+//
+//go:fix inline
+func NewXMLDocumentWithDataOptionsError(data INSData, mask NSXMLNodeOptions) (XMLDocument, error) {
+	return NewNSXMLDocumentWithDataOptionsError(data, mask)
 }
 
 // Returns an [NSXMLNode] instance initialized with the constant indicating
@@ -413,10 +431,17 @@ func NewXMLDocumentWithDataOptionsError(data INSData, mask NSXMLNodeOptions) (XM
 // See: https://developer.apple.com/documentation/Foundation/XMLNode/init(kind:)
 //
 // [XMLNode.Kind]: https://developer.apple.com/documentation/Foundation/XMLNode/Kind-swift.enum
-func NewXMLDocumentWithKind(kind NSXMLNodeKind) XMLDocument {
+func NewNSXMLDocumentWithKind(kind NSXMLNodeKind) XMLDocument {
 	instance := getXMLDocumentClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithKind:"), kind)
 	return XMLDocumentFromID(rv)
+}
+
+// Deprecated: Use [NewNSXMLDocumentWithKind] instead.
+//
+//go:fix inline
+func NewXMLDocumentWithKind(kind NSXMLNodeKind) XMLDocument {
+	return NewNSXMLDocumentWithKind(kind)
 }
 
 // Returns an [NSXMLNode] instance initialized with the constant indicating
@@ -448,10 +473,17 @@ func NewXMLDocumentWithKind(kind NSXMLNodeKind) XMLDocument {
 // See: https://developer.apple.com/documentation/Foundation/XMLNode/init(kind:options:)
 //
 // [XMLNode.Kind]: https://developer.apple.com/documentation/Foundation/XMLNode/Kind-swift.enum
-func NewXMLDocumentWithKindOptions(kind NSXMLNodeKind, options NSXMLNodeOptions) XMLDocument {
+func NewNSXMLDocumentWithKindOptions(kind NSXMLNodeKind, options NSXMLNodeOptions) XMLDocument {
 	instance := getXMLDocumentClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithKind:options:"), kind, options)
 	return XMLDocumentFromID(rv)
+}
+
+// Deprecated: Use [NewNSXMLDocumentWithKindOptions] instead.
+//
+//go:fix inline
+func NewXMLDocumentWithKindOptions(kind NSXMLNodeKind, options NSXMLNodeOptions) XMLDocument {
+	return NewNSXMLDocumentWithKindOptions(kind, options)
 }
 
 // Returns an [NSXMLDocument] object initialized with a single child, the root
@@ -465,10 +497,17 @@ func NewXMLDocumentWithKindOptions(kind NSXMLNodeKind, options NSXMLNodeOptions)
 // any reason.
 //
 // See: https://developer.apple.com/documentation/Foundation/XMLDocument/init(rootElement:)
-func NewXMLDocumentWithRootElement(element INSXMLElement) XMLDocument {
+func NewNSXMLDocumentWithRootElement(element INSXMLElement) XMLDocument {
 	instance := getXMLDocumentClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithRootElement:"), element)
 	return XMLDocumentFromID(rv)
+}
+
+// Deprecated: Use [NewNSXMLDocumentWithRootElement] instead.
+//
+//go:fix inline
+func NewXMLDocumentWithRootElement(element INSXMLElement) XMLDocument {
+	return NewNSXMLDocumentWithRootElement(element)
 }
 
 // Initializes and returns an [NSXMLDocument] object created from a string
@@ -489,7 +528,7 @@ func NewXMLDocumentWithRootElement(element INSXMLElement) XMLDocument {
 // The encoding of the document is set to UTF-8.
 //
 // See: https://developer.apple.com/documentation/Foundation/XMLDocument/init(xmlString:options:)
-func NewXMLDocumentWithXMLStringOptionsError(string_ string, mask NSXMLNodeOptions) (XMLDocument, error) {
+func NewNSXMLDocumentWithXMLStringOptionsError(string_ string, mask NSXMLNodeOptions) (XMLDocument, error) {
 	var errorPtr objc.ID
 	instance := getXMLDocumentClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithXMLString:options:error:"), objc.String(string_), mask, unsafe.Pointer(&errorPtr))
@@ -501,6 +540,13 @@ func NewXMLDocumentWithXMLStringOptionsError(string_ string, mask NSXMLNodeOptio
 		return XMLDocument{}, objc.ErrInitFailed
 	}
 	return XMLDocumentFromID(rv), nil
+}
+
+// Deprecated: Use [NewNSXMLDocumentWithXMLStringOptionsError] instead.
+//
+//go:fix inline
+func NewXMLDocumentWithXMLStringOptionsError(string_ string, mask NSXMLNodeOptions) (XMLDocument, error) {
+	return NewNSXMLDocumentWithXMLStringOptionsError(string_, mask)
 }
 
 // Initializes and returns an NSXMLDocument object created from the XML or
@@ -713,6 +759,17 @@ func (x XMLDocument) ReplaceChildAtIndexWithNode(index uint, node INSXMLNode) {
 	objc.Send[objc.ID](x.ID, objc.Sel("replaceChildAtIndex:withNode:"), index, node)
 }
 
+// Sets the child nodes of the receiver.
+//
+// children: An array of [NSXMLNode] objects. Each of these objects must represent
+// comments, processing instructions, or the root element; otherwise, an
+// exception is raised. Pass in `nil` to remove all children.
+//
+// See: https://developer.apple.com/documentation/Foundation/XMLDocument/setChildren(_:)
+func (x XMLDocument) SetChildren(children []NSXMLNode) {
+	objc.Send[objc.ID](x.ID, objc.Sel("setChildren:"), objectivec.IObjectSliceToNSArray(children))
+}
+
 // Applies the XSLT pattern rules and templates (specified as a data object)
 // to the receiver and returns a document object containing transformed XML or
 // HTML markup.
@@ -880,9 +937,9 @@ func (x XMLDocument) ValidateAndReturnError() (bool, error) {
 // [NSXMLDTD], or [NSXMLDTDNode].
 //
 // See: https://developer.apple.com/documentation/Foundation/XMLDocument/replacementClass(for:)
-func (_XMLDocumentClass XMLDocumentClass) ReplacementClassForClass(cls objectivec.Class) objectivec.Class {
-	rv := objc.Send[objectivec.Class](objc.ID(_XMLDocumentClass.class), objc.Sel("replacementClassForClass:"), cls)
-	return objectivec.Class(rv)
+func (_XMLDocumentClass XMLDocumentClass) ReplacementClassForClass(cls objc.Class) objc.Class {
+	rv := objc.Send[objc.Class](objc.ID(_XMLDocumentClass.class), objc.Sel("replacementClassForClass:"), cls)
+	return rv
 }
 
 // Sets the character encoding of the receiver to `encoding`,

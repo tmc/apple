@@ -73,9 +73,12 @@ type NSXPCListenerDelegateConfig struct {
 
 // NewNSXPCListenerDelegate creates an Objective-C object implementing the [NSXPCListenerDelegate] protocol.
 //
-// Each call registers a unique Objective-C class containing only the methods
-// set in config. This means [NSObject.RespondsToSelector] works correctly
-// for optional delegate methods — only non-nil callbacks are registered.
+// The object implements only the methods set in config, so
+// [NSObject.RespondsToSelector] reports optional delegate methods
+// accurately. Objects with the same set of methods share one Objective-C
+// class, registered on first use, so creating many of them costs no
+// class or callback registration. The caller owns the returned object;
+// config is dropped when it deallocates.
 //
 // The returned [NSXPCListenerDelegateObject] satisfies the [NSXPCListenerDelegate] interface
 // and can be passed directly to SetDelegate and similar methods.
@@ -84,49 +87,43 @@ type NSXPCListenerDelegateConfig struct {
 //
 // [Apple Documentation]: https://developer.apple.com/documentation/foundation/nsxpclistenerdelegate
 func NewNSXPCListenerDelegate(config NSXPCListenerDelegateConfig) NSXPCListenerDelegateObject {
-	n := delegateClassCounter.Add(1)
-	className := fmt.Sprintf("GoNSXPCListenerDelegate_%d", n)
-
-	var methods []objc.MethodDef
-
-	if config.ListenerShouldAcceptNewConnection != nil {
-		fn := config.ListenerShouldAcceptNewConnection
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("listener:shouldAcceptNewConnection:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, listenerID objc.ID, newConnectionID objc.ID) bool {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("NSXPCListenerDelegate", "listener:shouldAcceptNewConnection:")
-					}
-				}()
-				listener := NSXPCListenerFromID(listenerID)
-				newConnection := NSXPCConnectionFromID(newConnectionID)
-				_delegateResult := fn(listener, newConnection)
-				_delegateDone = true
-				return _delegateResult
-			},
-		})
-	}
-
-	nsObjectClass := objc.GetClass("NSObject")
-	proto := objc.GetProtocol("NSXPCListenerDelegate")
-
-	var protocols []*objc.Protocol
-	if proto != nil {
-		protocols = append(protocols, proto)
-	}
-
-	cls, err := objc.RegisterClass(className, nsObjectClass, protocols, nil, methods)
+	instance, err := delegateClassNSXPCListenerDelegate.New(&config, []bool{
+		config.ListenerShouldAcceptNewConnection != nil,
+	})
 	if err != nil {
-		panic(fmt.Sprintf("NewNSXPCListenerDelegate: RegisterClass %s: %v", className, err))
+		panic(fmt.Sprintf("NewNSXPCListenerDelegate: %v", err))
 	}
-
-	instance := objc.ID(cls).Send(objc.RegisterName("alloc")).Send(objc.RegisterName("init"))
 	return NSXPCListenerDelegateObjectFromID(instance)
 }
+
+// delegateClassNSXPCListenerDelegate holds the Objective-C classes behind
+// [NewNSXPCListenerDelegate]. Its methods are shared by every object and find the
+// object's [NSXPCListenerDelegateConfig] with [objc.DelegateConfig].
+var delegateClassNSXPCListenerDelegate = objc.NewDelegateClass("NSXPCListenerDelegate",
+	objc.DelegateMethod{
+		Selector: "listener:shouldAcceptNewConnection:",
+		Fn: func(self objc.ID, _cmd objc.SEL, listenerID objc.ID, newConnectionID objc.ID) (_delegateResult bool) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*NSXPCListenerDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.ListenerShouldAcceptNewConnection == nil {
+				return
+			}
+			fn := _delegateConfig.ListenerShouldAcceptNewConnection
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("NSXPCListenerDelegate", "listener:shouldAcceptNewConnection:")
+				}
+			}()
+			listener := NSXPCListenerFromID(listenerID)
+			newConnection := NSXPCConnectionFromID(newConnectionID)
+			_delegateResult = fn(listener, newConnection)
+			_delegateDone = true
+			return _delegateResult
+		},
+	},
+)

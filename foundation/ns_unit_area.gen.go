@@ -106,10 +106,17 @@ func NewUnitArea() UnitArea {
 }
 
 // See: https://developer.apple.com/documentation/Foundation/NSCoding/init(coder:)
-func NewUnitAreaWithCoder(coder INSCoder) UnitArea {
+func NewNSUnitAreaWithCoder(coder INSCoder) UnitArea {
 	instance := getUnitAreaClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return UnitAreaFromID(rv)
+}
+
+// Deprecated: Use [NewNSUnitAreaWithCoder] instead.
+//
+//go:fix inline
+func NewUnitAreaWithCoder(coder INSCoder) UnitArea {
+	return NewNSUnitAreaWithCoder(coder)
 }
 
 // Initializes a new unit with the specified symbol.
@@ -121,10 +128,17 @@ func NewUnitAreaWithCoder(coder INSCoder) UnitArea {
 // A new unit with the specified symbol.
 //
 // See: https://developer.apple.com/documentation/Foundation/Unit/init(symbol:)
-func NewUnitAreaWithSymbol(symbol string) UnitArea {
+func NewNSUnitAreaWithSymbol(symbol string) UnitArea {
 	instance := getUnitAreaClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithSymbol:"), objc.String(symbol))
 	return UnitAreaFromID(rv)
+}
+
+// Deprecated: Use [NewNSUnitAreaWithSymbol] instead.
+//
+//go:fix inline
+func NewUnitAreaWithSymbol(symbol string) UnitArea {
+	return NewNSUnitAreaWithSymbol(symbol)
 }
 
 // Initializes a dimensional unit with the symbol and unit converter you
@@ -144,10 +158,17 @@ func NewUnitAreaWithSymbol(symbol string) UnitArea {
 // This is the designated initializer.
 //
 // See: https://developer.apple.com/documentation/Foundation/Dimension/init(symbol:converter:)
-func NewUnitAreaWithSymbolConverter(symbol string, converter INSUnitConverter) UnitArea {
+func NewNSUnitAreaWithSymbolConverter(symbol string, converter INSUnitConverter) UnitArea {
 	instance := getUnitAreaClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithSymbol:converter:"), objc.String(symbol), converter)
 	return UnitAreaFromID(rv)
+}
+
+// Deprecated: Use [NewNSUnitAreaWithSymbolConverter] instead.
+//
+//go:fix inline
+func NewUnitAreaWithSymbolConverter(symbol string, converter INSUnitConverter) UnitArea {
+	return NewNSUnitAreaWithSymbolConverter(symbol, converter)
 }
 
 // The square megameters unit of area.

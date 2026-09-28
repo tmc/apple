@@ -219,18 +219,39 @@ func NewIOSurface() IOSurface {
 	return rv
 }
 
+// Deprecated: Use [NewIOSurface] instead.
+//
+//go:fix inline
+func NewSurface() IOSurface {
+	return NewIOSurface()
+}
+
 // See: https://developer.apple.com/documentation/IOSurface/IOSurface/init(coder:)
-func NewSurfaceWithCoder(coder foundation.INSCoder) IOSurface {
+func NewIOSurfaceWithCoder(coder foundation.INSCoder) IOSurface {
 	instance := getIOSurfaceClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return IOSurfaceFromID(rv)
 }
 
+// Deprecated: Use [NewIOSurfaceWithCoder] instead.
+//
+//go:fix inline
+func NewSurfaceWithCoder(coder foundation.INSCoder) IOSurface {
+	return NewIOSurfaceWithCoder(coder)
+}
+
 // See: https://developer.apple.com/documentation/IOSurface/IOSurface/init(properties:)
-func NewSurfaceWithProperties(properties foundation.INSDictionary) IOSurface {
+func NewIOSurfaceWithProperties(properties foundation.INSDictionary) IOSurface {
 	instance := getIOSurfaceClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithProperties:"), properties)
 	return IOSurfaceFromID(rv)
+}
+
+// Deprecated: Use [NewIOSurfaceWithProperties] instead.
+//
+//go:fix inline
+func NewSurfaceWithProperties(properties foundation.INSDictionary) IOSurface {
+	return NewIOSurfaceWithProperties(properties)
 }
 
 // See: https://developer.apple.com/documentation/IOSurface/IOSurface/init(properties:)
@@ -299,7 +320,7 @@ func (s IOSurface) IncrementUseCount() {
 
 // See: https://developer.apple.com/documentation/IOSurface/IOSurface/lock(options:seed:)
 func (s IOSurface) LockWithOptionsSeed(options IOSurfaceLockOptions, seed *uint32) int32 {
-	rv := objc.Send[int32](s.ID, objc.Sel("lockWithOptions:seed:"), options, unsafe.Pointer(seed))
+	rv := objc.Send[int32](s.ID, objc.Sel("lockWithOptions:seed:"), options, seed)
 	return rv
 }
 
@@ -331,7 +352,7 @@ func (s IOSurface) SetPurgeableOldState(newState IOSurfacePurgeabilityState, old
 
 // See: https://developer.apple.com/documentation/IOSurface/IOSurface/unlock(options:seed:)
 func (s IOSurface) UnlockWithOptionsSeed(options IOSurfaceLockOptions, seed *uint32) int32 {
-	rv := objc.Send[int32](s.ID, objc.Sel("unlockWithOptions:seed:"), options, unsafe.Pointer(seed))
+	rv := objc.Send[int32](s.ID, objc.Sel("unlockWithOptions:seed:"), options, seed)
 	return rv
 }
 

@@ -110,10 +110,17 @@ func NewUnitSpeed() UnitSpeed {
 }
 
 // See: https://developer.apple.com/documentation/Foundation/NSCoding/init(coder:)
-func NewUnitSpeedWithCoder(coder INSCoder) UnitSpeed {
+func NewNSUnitSpeedWithCoder(coder INSCoder) UnitSpeed {
 	instance := getUnitSpeedClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return UnitSpeedFromID(rv)
+}
+
+// Deprecated: Use [NewNSUnitSpeedWithCoder] instead.
+//
+//go:fix inline
+func NewUnitSpeedWithCoder(coder INSCoder) UnitSpeed {
+	return NewNSUnitSpeedWithCoder(coder)
 }
 
 // Initializes a new unit with the specified symbol.
@@ -125,10 +132,17 @@ func NewUnitSpeedWithCoder(coder INSCoder) UnitSpeed {
 // A new unit with the specified symbol.
 //
 // See: https://developer.apple.com/documentation/Foundation/Unit/init(symbol:)
-func NewUnitSpeedWithSymbol(symbol string) UnitSpeed {
+func NewNSUnitSpeedWithSymbol(symbol string) UnitSpeed {
 	instance := getUnitSpeedClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithSymbol:"), objc.String(symbol))
 	return UnitSpeedFromID(rv)
+}
+
+// Deprecated: Use [NewNSUnitSpeedWithSymbol] instead.
+//
+//go:fix inline
+func NewUnitSpeedWithSymbol(symbol string) UnitSpeed {
+	return NewNSUnitSpeedWithSymbol(symbol)
 }
 
 // Initializes a dimensional unit with the symbol and unit converter you
@@ -148,10 +162,17 @@ func NewUnitSpeedWithSymbol(symbol string) UnitSpeed {
 // This is the designated initializer.
 //
 // See: https://developer.apple.com/documentation/Foundation/Dimension/init(symbol:converter:)
-func NewUnitSpeedWithSymbolConverter(symbol string, converter INSUnitConverter) UnitSpeed {
+func NewNSUnitSpeedWithSymbolConverter(symbol string, converter INSUnitConverter) UnitSpeed {
 	instance := getUnitSpeedClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithSymbol:converter:"), objc.String(symbol), converter)
 	return UnitSpeedFromID(rv)
+}
+
+// Deprecated: Use [NewNSUnitSpeedWithSymbolConverter] instead.
+//
+//go:fix inline
+func NewUnitSpeedWithSymbolConverter(symbol string, converter INSUnitConverter) UnitSpeed {
+	return NewNSUnitSpeedWithSymbolConverter(symbol, converter)
 }
 
 // The meter per second unit of speed.

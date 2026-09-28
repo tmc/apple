@@ -293,10 +293,17 @@ func NewPersonNameComponentsFormatter() PersonNameComponentsFormatter {
 }
 
 // See: https://developer.apple.com/documentation/Foundation/NSCoding/init(coder:)
-func NewPersonNameComponentsFormatterWithCoder(coder INSCoder) PersonNameComponentsFormatter {
+func NewNSPersonNameComponentsFormatterWithCoder(coder INSCoder) PersonNameComponentsFormatter {
 	instance := getPersonNameComponentsFormatterClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return PersonNameComponentsFormatterFromID(rv)
+}
+
+// Deprecated: Use [NewNSPersonNameComponentsFormatterWithCoder] instead.
+//
+//go:fix inline
+func NewPersonNameComponentsFormatterWithCoder(coder INSCoder) PersonNameComponentsFormatter {
+	return NewNSPersonNameComponentsFormatterWithCoder(coder)
 }
 
 // Returns a string formatted for a given [NSPersonNameComponents] object.

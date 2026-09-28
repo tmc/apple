@@ -405,12 +405,12 @@ type IFileManager interface {
 	// Removes the file or directory at the specified path.
 	RemoveItemAtPathError(path string) (bool, error)
 	// Moves an item to the trash.
-	TrashItemAtURLResultingItemURLError(url INSURL, outResultingURL INSURL) (bool, error)
+	TrashItemAtURLResultingItemURLError(url INSURL, outResultingURL *NSURL) (bool, error)
 
 	// Topic: Replacing items
 
 	// Replaces the contents of the item at the specified URL in a manner that ensures no data loss occurs.
-	ReplaceItemAtURLWithItemAtURLBackupItemNameOptionsResultingItemURLError(originalItemURL INSURL, newItemURL INSURL, backupItemName string, options NSFileManagerItemReplacementOptions, resultingURL INSURL) (bool, error)
+	ReplaceItemAtURLWithItemAtURLBackupItemNameOptionsResultingItemURLError(originalItemURL INSURL, newItemURL INSURL, backupItemName string, options NSFileManagerItemReplacementOptions, resultingURL *NSURL) (bool, error)
 
 	// Topic: Moving and copying items
 
@@ -438,7 +438,7 @@ type IFileManager interface {
 	// Removes the local copy of the specified item that’s stored in iCloud.
 	EvictUbiquitousItemAtURLError(url INSURL) (bool, error)
 	// Returns a URL that can be emailed to users to allow them to download a copy of a flat file item from iCloud.
-	URLForPublishingUbiquitousItemAtURLExpirationDateError(url INSURL, outDate INSDate) (INSURL, error)
+	URLForPublishingUbiquitousItemAtURLExpirationDateError(url INSURL, outDate *NSDate) (INSURL, error)
 
 	// Topic: Controlling file provider synchronization
 
@@ -502,9 +502,9 @@ type IFileManager interface {
 	// Topic: Getting the relationship between items
 
 	// Determines the type of relationship that exists between a directory and an item.
-	GetRelationshipOfDirectoryAtURLToItemAtURLError(outRelationship NSURLRelationship, directoryURL INSURL, otherURL INSURL) (bool, error)
+	GetRelationshipOfDirectoryAtURLToItemAtURLError(outRelationship *NSURLRelationship, directoryURL INSURL, otherURL INSURL) (bool, error)
 	// Determines the type of relationship that exists between a system directory and the specified item.
-	GetRelationshipOfDirectoryInDomainToItemAtURLError(outRelationship NSURLRelationship, directory NSSearchPathDirectory, domainMask NSSearchPathDomainMask, url INSURL) (bool, error)
+	GetRelationshipOfDirectoryInDomainToItemAtURLError(outRelationship *NSURLRelationship, directory NSSearchPathDirectory, domainMask NSSearchPathDomainMask, url INSURL) (bool, error)
 
 	// Topic: Converting file paths to strings
 
@@ -558,9 +558,16 @@ func NewFileManager() FileManager {
 // file system operations.
 //
 // See: https://developer.apple.com/documentation/Foundation/FileManager/init(authorization:)
-func NewFileManagerWithAuthorization(authorization objectivec.IObject) FileManager {
+func NewNSFileManagerWithAuthorization(authorization objectivec.IObject) FileManager {
 	rv := objc.Send[objc.ID](objc.ID(getFileManagerClass().class), objc.Sel("fileManagerWithAuthorization:"), authorization)
 	return FileManagerFromID(rv)
+}
+
+// Deprecated: Use [NewNSFileManagerWithAuthorization] instead.
+//
+//go:fix inline
+func NewFileManagerWithAuthorization(authorization objectivec.IObject) FileManager {
+	return NewNSFileManagerWithAuthorization(authorization)
 }
 
 // Returns the home directory for the specified user.
@@ -1224,9 +1231,9 @@ func (f FileManager) RemoveItemAtPathError(path string) (bool, error) {
 // `nil` for this parameter if you do not want the information.
 //
 // See: https://developer.apple.com/documentation/Foundation/FileManager/trashItem(at:resultingItemURL:)
-func (f FileManager) TrashItemAtURLResultingItemURLError(url INSURL, outResultingURL INSURL) (bool, error) {
+func (f FileManager) TrashItemAtURLResultingItemURLError(url INSURL, outResultingURL *NSURL) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](f.ID, objc.Sel("trashItemAtURL:resultingItemURL:error:"), url, outResultingURL, unsafe.Pointer(&errorPtr))
+	rv := objc.Send[bool](f.ID, objc.Sel("trashItemAtURL:resultingItemURL:error:"), url, unsafe.Pointer(outResultingURL), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, NSErrorFrom(errorPtr)
@@ -1298,9 +1305,9 @@ func (f FileManager) TrashItemAtURLResultingItemURLError(url INSURL, outResultin
 //
 // [FileManager.ItemReplacementOptions]: https://developer.apple.com/documentation/Foundation/FileManager/ItemReplacementOptions
 // [NSError Codes]: https://developer.apple.com/documentation/Foundation/1448136-nserror-codes
-func (f FileManager) ReplaceItemAtURLWithItemAtURLBackupItemNameOptionsResultingItemURLError(originalItemURL INSURL, newItemURL INSURL, backupItemName string, options NSFileManagerItemReplacementOptions, resultingURL INSURL) (bool, error) {
+func (f FileManager) ReplaceItemAtURLWithItemAtURLBackupItemNameOptionsResultingItemURLError(originalItemURL INSURL, newItemURL INSURL, backupItemName string, options NSFileManagerItemReplacementOptions, resultingURL *NSURL) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](f.ID, objc.Sel("replaceItemAtURL:withItemAtURL:backupItemName:options:resultingItemURL:error:"), originalItemURL, newItemURL, objc.String(backupItemName), options, resultingURL, unsafe.Pointer(&errorPtr))
+	rv := objc.Send[bool](f.ID, objc.Sel("replaceItemAtURL:withItemAtURL:backupItemName:options:resultingItemURL:error:"), originalItemURL, newItemURL, objc.String(backupItemName), options, unsafe.Pointer(resultingURL), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, NSErrorFrom(errorPtr)
@@ -1757,9 +1764,9 @@ func (f FileManager) EvictUbiquitousItemAtURLError(url INSURL) (bool, error) {
 // call this method until the upload has finished.
 //
 // See: https://developer.apple.com/documentation/Foundation/FileManager/url(forPublishingUbiquitousItemAt:expiration:)
-func (f FileManager) URLForPublishingUbiquitousItemAtURLExpirationDateError(url INSURL, outDate INSDate) (INSURL, error) {
+func (f FileManager) URLForPublishingUbiquitousItemAtURLExpirationDateError(url INSURL, outDate *NSDate) (INSURL, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](f.ID, objc.Sel("URLForPublishingUbiquitousItemAtURL:expirationDate:error:"), url, outDate, unsafe.Pointer(&errorPtr))
+	rv := objc.Send[objc.ID](f.ID, objc.Sel("URLForPublishingUbiquitousItemAtURL:expirationDate:error:"), url, unsafe.Pointer(outDate), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return NSURL{}, NSErrorFrom(errorPtr)
@@ -2526,9 +2533,9 @@ func (f FileManager) ContentsEqualAtPathAndPath(path1 string, path2 string) bool
 // See: https://developer.apple.com/documentation/Foundation/FileManager/getRelationship(_:ofDirectoryAt:toItemAt:)
 //
 // [FileManager.URLRelationship]: https://developer.apple.com/documentation/Foundation/FileManager/URLRelationship
-func (f FileManager) GetRelationshipOfDirectoryAtURLToItemAtURLError(outRelationship NSURLRelationship, directoryURL INSURL, otherURL INSURL) (bool, error) {
+func (f FileManager) GetRelationshipOfDirectoryAtURLToItemAtURLError(outRelationship *NSURLRelationship, directoryURL INSURL, otherURL INSURL) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](f.ID, objc.Sel("getRelationship:ofDirectoryAtURL:toItemAtURL:error:"), outRelationship, directoryURL, otherURL, unsafe.Pointer(&errorPtr))
+	rv := objc.Send[bool](f.ID, objc.Sel("getRelationship:ofDirectoryAtURL:toItemAtURL:error:"), unsafe.Pointer(outRelationship), directoryURL, otherURL, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, NSErrorFrom(errorPtr)
@@ -2571,9 +2578,9 @@ func (f FileManager) GetRelationshipOfDirectoryAtURLToItemAtURLError(outRelation
 //
 // [FileManager.URLRelationship]: https://developer.apple.com/documentation/Foundation/FileManager/URLRelationship
 // [FileManager.SearchPathDirectory]: https://developer.apple.com/documentation/Foundation/FileManager/SearchPathDirectory
-func (f FileManager) GetRelationshipOfDirectoryInDomainToItemAtURLError(outRelationship NSURLRelationship, directory NSSearchPathDirectory, domainMask NSSearchPathDomainMask, url INSURL) (bool, error) {
+func (f FileManager) GetRelationshipOfDirectoryInDomainToItemAtURLError(outRelationship *NSURLRelationship, directory NSSearchPathDirectory, domainMask NSSearchPathDomainMask, url INSURL) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](f.ID, objc.Sel("getRelationship:ofDirectory:inDomain:toItemAtURL:error:"), outRelationship, directory, domainMask, url, unsafe.Pointer(&errorPtr))
+	rv := objc.Send[bool](f.ID, objc.Sel("getRelationship:ofDirectory:inDomain:toItemAtURL:error:"), unsafe.Pointer(outRelationship), directory, domainMask, url, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, NSErrorFrom(errorPtr)

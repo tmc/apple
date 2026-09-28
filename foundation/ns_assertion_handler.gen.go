@@ -110,6 +110,13 @@ func NewNSAssertionHandler() NSAssertionHandler {
 	return rv
 }
 
+// Deprecated: Use [NewNSAssertionHandler] instead.
+//
+//go:fix inline
+func NewAssertionHandler() NSAssertionHandler {
+	return NewNSAssertionHandler()
+}
+
 // See: https://developer.apple.com/documentation/Foundation/NSAssertionHandler/handleFailureInFunction:file:lineNumber:description:
 func (a NSAssertionHandler) HandleFailureInFunctionFileLineNumberDescription(functionName string, fileName string, line int, format string) {
 	objc.Send[objc.ID](a.ID, objc.Sel("handleFailureInFunction:file:lineNumber:description:"), objc.String(functionName), objc.String(fileName), line, objc.String(format))

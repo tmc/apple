@@ -106,10 +106,17 @@ func NewUnitLength() UnitLength {
 }
 
 // See: https://developer.apple.com/documentation/Foundation/NSCoding/init(coder:)
-func NewUnitLengthWithCoder(coder INSCoder) UnitLength {
+func NewNSUnitLengthWithCoder(coder INSCoder) UnitLength {
 	instance := getUnitLengthClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return UnitLengthFromID(rv)
+}
+
+// Deprecated: Use [NewNSUnitLengthWithCoder] instead.
+//
+//go:fix inline
+func NewUnitLengthWithCoder(coder INSCoder) UnitLength {
+	return NewNSUnitLengthWithCoder(coder)
 }
 
 // Initializes a new unit with the specified symbol.
@@ -121,10 +128,17 @@ func NewUnitLengthWithCoder(coder INSCoder) UnitLength {
 // A new unit with the specified symbol.
 //
 // See: https://developer.apple.com/documentation/Foundation/Unit/init(symbol:)
-func NewUnitLengthWithSymbol(symbol string) UnitLength {
+func NewNSUnitLengthWithSymbol(symbol string) UnitLength {
 	instance := getUnitLengthClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithSymbol:"), objc.String(symbol))
 	return UnitLengthFromID(rv)
+}
+
+// Deprecated: Use [NewNSUnitLengthWithSymbol] instead.
+//
+//go:fix inline
+func NewUnitLengthWithSymbol(symbol string) UnitLength {
+	return NewNSUnitLengthWithSymbol(symbol)
 }
 
 // Initializes a dimensional unit with the symbol and unit converter you
@@ -144,10 +158,17 @@ func NewUnitLengthWithSymbol(symbol string) UnitLength {
 // This is the designated initializer.
 //
 // See: https://developer.apple.com/documentation/Foundation/Dimension/init(symbol:converter:)
-func NewUnitLengthWithSymbolConverter(symbol string, converter INSUnitConverter) UnitLength {
+func NewNSUnitLengthWithSymbolConverter(symbol string, converter INSUnitConverter) UnitLength {
 	instance := getUnitLengthClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithSymbol:converter:"), objc.String(symbol), converter)
 	return UnitLengthFromID(rv)
+}
+
+// Deprecated: Use [NewNSUnitLengthWithSymbolConverter] instead.
+//
+//go:fix inline
+func NewUnitLengthWithSymbolConverter(symbol string, converter INSUnitConverter) UnitLength {
+	return NewNSUnitLengthWithSymbolConverter(symbol, converter)
 }
 
 // The megameters unit of length.

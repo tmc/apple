@@ -156,10 +156,17 @@ func NewFormatter() Formatter {
 }
 
 // See: https://developer.apple.com/documentation/Foundation/NSCoding/init(coder:)
-func NewFormatterWithCoder(coder INSCoder) Formatter {
+func NewNSFormatterWithCoder(coder INSCoder) Formatter {
 	instance := getFormatterClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return FormatterFromID(rv)
+}
+
+// Deprecated: Use [NewNSFormatterWithCoder] instead.
+//
+//go:fix inline
+func NewFormatterWithCoder(coder INSCoder) Formatter {
+	return NewNSFormatterWithCoder(coder)
 }
 
 // The default implementation of this method raises an exception.

@@ -139,9 +139,12 @@ type NSURLSessionDelegateConfig struct {
 
 // NewNSURLSessionDelegate creates an Objective-C object implementing the [NSURLSessionDelegate] protocol.
 //
-// Each call registers a unique Objective-C class containing only the methods
-// set in config. This means [NSObject.RespondsToSelector] works correctly
-// for optional delegate methods — only non-nil callbacks are registered.
+// The object implements only the methods set in config, so
+// [NSObject.RespondsToSelector] reports optional delegate methods
+// accurately. Objects with the same set of methods share one Objective-C
+// class, registered on first use, so creating many of them costs no
+// class or callback registration. The caller owns the returned object;
+// config is dropped when it deallocates.
 //
 // The returned [NSURLSessionDelegateObject] satisfies the [NSURLSessionDelegate] interface
 // and can be passed directly to SetDelegate and similar methods.
@@ -150,71 +153,67 @@ type NSURLSessionDelegateConfig struct {
 //
 // [Apple Documentation]: https://developer.apple.com/documentation/foundation/nsurlsessiondelegate
 func NewNSURLSessionDelegate(config NSURLSessionDelegateConfig) NSURLSessionDelegateObject {
-	n := delegateClassCounter.Add(1)
-	className := fmt.Sprintf("GoNSURLSessionDelegate_%d", n)
-
-	var methods []objc.MethodDef
-
-	if config.URLSessionDidBecomeInvalidWithError != nil {
-		fn := config.URLSessionDidBecomeInvalidWithError
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("URLSession:didBecomeInvalidWithError:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, sessionID objc.ID, error_ID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("NSURLSessionDelegate", "URLSession:didBecomeInvalidWithError:")
-					}
-				}()
-				session := NSURLSessionFromID(sessionID)
-				error_ := objectivec.ObjectFromID(error_ID)
-				fn(session, error_)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.URLSessionDidFinishEventsForBackgroundURLSession != nil {
-		fn := config.URLSessionDidFinishEventsForBackgroundURLSession
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("URLSessionDidFinishEventsForBackgroundURLSession:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, sessionID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("NSURLSessionDelegate", "URLSessionDidFinishEventsForBackgroundURLSession:")
-					}
-				}()
-				session := NSURLSessionFromID(sessionID)
-				fn(session)
-				_delegateDone = true
-			},
-		})
-	}
-
-	nsObjectClass := objc.GetClass("NSObject")
-	proto := objc.GetProtocol("NSURLSessionDelegate")
-
-	var protocols []*objc.Protocol
-	if proto != nil {
-		protocols = append(protocols, proto)
-	}
-
-	cls, err := objc.RegisterClass(className, nsObjectClass, protocols, nil, methods)
+	instance, err := delegateClassNSURLSessionDelegate.New(&config, []bool{
+		config.URLSessionDidBecomeInvalidWithError != nil,
+		config.URLSessionDidFinishEventsForBackgroundURLSession != nil,
+	})
 	if err != nil {
-		panic(fmt.Sprintf("NewNSURLSessionDelegate: RegisterClass %s: %v", className, err))
+		panic(fmt.Sprintf("NewNSURLSessionDelegate: %v", err))
 	}
-
-	instance := objc.ID(cls).Send(objc.RegisterName("alloc")).Send(objc.RegisterName("init"))
 	return NSURLSessionDelegateObjectFromID(instance)
 }
+
+// delegateClassNSURLSessionDelegate holds the Objective-C classes behind
+// [NewNSURLSessionDelegate]. Its methods are shared by every object and find the
+// object's [NSURLSessionDelegateConfig] with [objc.DelegateConfig].
+var delegateClassNSURLSessionDelegate = objc.NewDelegateClass("NSURLSessionDelegate",
+	objc.DelegateMethod{
+		Selector: "URLSession:didBecomeInvalidWithError:",
+		Fn: func(self objc.ID, _cmd objc.SEL, sessionID objc.ID, error_ID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*NSURLSessionDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.URLSessionDidBecomeInvalidWithError == nil {
+				return
+			}
+			fn := _delegateConfig.URLSessionDidBecomeInvalidWithError
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("NSURLSessionDelegate", "URLSession:didBecomeInvalidWithError:")
+				}
+			}()
+			session := NSURLSessionFromID(sessionID)
+			error_ := objectivec.ObjectFromID(error_ID)
+			fn(session, error_)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "URLSessionDidFinishEventsForBackgroundURLSession:",
+		Fn: func(self objc.ID, _cmd objc.SEL, sessionID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*NSURLSessionDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.URLSessionDidFinishEventsForBackgroundURLSession == nil {
+				return
+			}
+			fn := _delegateConfig.URLSessionDidFinishEventsForBackgroundURLSession
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("NSURLSessionDelegate", "URLSessionDidFinishEventsForBackgroundURLSession:")
+				}
+			}()
+			session := NSURLSessionFromID(sessionID)
+			fn(session)
+			_delegateDone = true
+		},
+	},
+)

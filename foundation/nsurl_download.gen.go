@@ -158,6 +158,104 @@ func NewNSURLDownload() NSURLDownload {
 	return rv
 }
 
+// Deprecated: Use [NewNSURLDownload] instead.
+//
+//go:fix inline
+func NewURLDownload() NSURLDownload {
+	return NewNSURLDownload()
+}
+
+// Returns an initialized URL download for a URL request and begins to
+// download the data for the request.
+//
+// request: The URL request to download. The `request` object is deep-copied as part of
+// the initialization process. Changes made to `request` after this method
+// returns do not affect the request that is used for the loading process.
+//
+// delegate: The delegate for the download. This object will receive delegate messages
+// as the download progresses. Delegate messages will be sent on the thread
+// which calls this method. For the download to work correctly the calling
+// thread’s run loop must be operating in the default run loop mode.
+//
+// The [NSURLDownload] class maintains a strong reference to this delegate
+// object.
+//
+// # Return Value
+//
+// An initialized NSURLDownload object for `request`.
+//
+// See: https://developer.apple.com/documentation/Foundation/NSURLDownload/init(request:delegate:)
+func NewNSURLDownloadWithRequestDelegate(request INSURLRequest, delegate NSURLDownloadDelegate) NSURLDownload {
+	instance := getNSURLDownloadClass().Alloc()
+	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithRequest:delegate:"), request, delegate)
+	return NSURLDownloadFromID(rv)
+}
+
+// Deprecated: Use [NewNSURLDownloadWithRequestDelegate] instead.
+//
+//go:fix inline
+func NewURLDownloadWithRequestDelegate(request INSURLRequest, delegate NSURLDownloadDelegate) NSURLDownload {
+	return NewNSURLDownloadWithRequestDelegate(request, delegate)
+}
+
+// Returns an initialized NSURLDownload object that will resume downloading
+// the specified data to the specified file and begins the download.
+//
+// resumeData: Specifies the data to resume downloading.
+//
+// delegate: The delegate for the download. This object will receive delegate messages
+// as the download progresses. Delegate messages will be sent on the thread
+// which calls this method. For the download to work correctly the calling
+// thread’s run loop must be operating in the default run loop mode.
+//
+// The [NSURLDownload] class maintains a strong reference to this delegate
+// object.
+//
+// path: The location for the downloaded data.
+//
+// # Return Value
+//
+// An initialized NSURLDownload object.
+//
+// # Discussion
+//
+// If you want to support pausing and resuming downloads, your app must:
+//
+// - Call [NSURLDownload.DeletesFileUponFailure], passing false. If you want
+// to support resuming downloads in the event of a lost connection, you should
+// do this immediately after you initialize the download object. - If your app
+// needs to pause the transfer for any reason, call [NSURLDownload.Cancel].
+// Because your app previously called [NSURLDownload.DeletesFileUponFailure]
+// with false, the in-progress download is not deleted. - After your app
+// pauses the transfer or after a transfer error occurs, call
+// [NSURLDownload.ResumeData] to obtain the data needed to resume the transfer
+// later.
+//
+// - If the transfer failed because of a connectivity error, use the
+// [SCNetworkReachability] API to determine an appropriate time to try again.
+// For details, read [SCNetworkReachability].
+//
+// If your app explicitly paused the download, wait until it is appropriate to
+// continue the transfer (such as when the user clicks or taps a resume
+// button). 5. Call [NSURLDownload.InitWithResumeDataDelegatePath] and pass
+// the resume data blob that it previously obtained in step 3.
+//
+// See: https://developer.apple.com/documentation/Foundation/NSURLDownload/init(resumeData:delegate:path:)
+//
+// [SCNetworkReachability]: https://developer.apple.com/documentation/SystemConfiguration/SCNetworkReachability
+func NewNSURLDownloadWithResumeDataDelegatePath(resumeData INSData, delegate NSURLDownloadDelegate, path string) NSURLDownload {
+	instance := getNSURLDownloadClass().Alloc()
+	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithResumeData:delegate:path:"), resumeData, delegate, objc.String(path))
+	return NSURLDownloadFromID(rv)
+}
+
+// Deprecated: Use [NewNSURLDownloadWithResumeDataDelegatePath] instead.
+//
+//go:fix inline
+func NewURLDownloadWithResumeDataDelegatePath(resumeData INSData, delegate NSURLDownloadDelegate, path string) NSURLDownload {
+	return NewNSURLDownloadWithResumeDataDelegatePath(resumeData, delegate, path)
+}
+
 // Sets the destination path of the downloaded file.
 //
 // path: The path for the downloaded file.
@@ -240,18 +338,17 @@ func (_NSURLDownloadClass NSURLDownloadClass) CanResumeDownloadDecodedWithEncodi
 // The resume data for a download that is not yet complete. This data
 // represents the necessary state information that an [NSURLDownload] object
 // needs to resume a download. The resume data can later be used when
-// initializing a download with [init(resumeData:delegate:path:)]. Returns
-// `nil` if the download is not able to be resumed.
+// initializing a download with
+// [NSURLDownload.InitWithResumeDataDelegatePath]. Returns `nil` if the
+// download is not able to be resumed.
 //
 // # Discussion
 //
 // Resume data is returned only if both the protocol and the server support
 // resuming. For details on how to resume a connection, see the documentation
-// for [init(resumeData:delegate:path:)].
+// for [NSURLDownload.InitWithResumeDataDelegatePath].
 //
 // See: https://developer.apple.com/documentation/Foundation/NSURLDownload/resumeData
-//
-// [init(resumeData:delegate:path:)]: https://developer.apple.com/documentation/Foundation/NSURLDownload/init(resumeData:delegate:path:)
 func (u NSURLDownload) ResumeData() INSData {
 	rv := objc.Send[objc.ID](u.ID, objc.Sel("resumeData"))
 	return NSDataFromID(objc.ID(rv))

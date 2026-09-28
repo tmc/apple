@@ -38,6 +38,12 @@ var (
 	KCTBaselineReferenceFont string
 	// See: https://developer.apple.com/documentation/CoreText/kCTBaselineReferenceInfoAttributeName
 	KCTBaselineReferenceInfoAttributeName string
+	// KCTCharacterShapeAttributeName is controls glyph selection.
+	//
+	// Deprecated: Deprecated since macOS 10.11. Use feature type kCharacterShapeType with the appropriate selector
+	//
+	// See: https://developer.apple.com/documentation/CoreText/kCTCharacterShapeAttributeName
+	KCTCharacterShapeAttributeName string
 	// KCTFontAttributeName is the font of the text to which this attribute applies.
 	//
 	// See: https://developer.apple.com/documentation/CoreText/kCTFontAttributeName
@@ -519,6 +525,16 @@ func init() {
 			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
 			if cstr != nil {
 				KCTBaselineReferenceInfoAttributeName = objc.GoString(cstr)
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "kCTCharacterShapeAttributeName"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				KCTCharacterShapeAttributeName = objc.GoString(cstr)
 			}
 		}
 	}

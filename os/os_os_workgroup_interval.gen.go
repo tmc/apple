@@ -86,4 +86,11 @@ func NewOSOSWorkgroupInterval() OSOSWorkgroupInterval {
 	return rv
 }
 
+// Deprecated: Use [NewOSOSWorkgroupInterval] instead.
+//
+//go:fix inline
+func NewOS_os_workgroup_interval() OSOSWorkgroupInterval {
+	return NewOSOSWorkgroupInterval()
+}
+
 // Protocol methods for OS_os_workgroup_interval

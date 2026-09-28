@@ -83,3 +83,10 @@ func NewOSObject() OSObject {
 	rv := objc.Send[OSObject](objc.ID(class.class), objc.Sel("new"))
 	return rv
 }
+
+// Deprecated: Use [NewOSObject] instead.
+//
+//go:fix inline
+func NewOS_object() OSObject {
+	return NewOSObject()
+}

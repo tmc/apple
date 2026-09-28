@@ -107,10 +107,17 @@ func NewUnitTemperature() UnitTemperature {
 }
 
 // See: https://developer.apple.com/documentation/Foundation/NSCoding/init(coder:)
-func NewUnitTemperatureWithCoder(coder INSCoder) UnitTemperature {
+func NewNSUnitTemperatureWithCoder(coder INSCoder) UnitTemperature {
 	instance := getUnitTemperatureClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return UnitTemperatureFromID(rv)
+}
+
+// Deprecated: Use [NewNSUnitTemperatureWithCoder] instead.
+//
+//go:fix inline
+func NewUnitTemperatureWithCoder(coder INSCoder) UnitTemperature {
+	return NewNSUnitTemperatureWithCoder(coder)
 }
 
 // Initializes a new unit with the specified symbol.
@@ -122,10 +129,17 @@ func NewUnitTemperatureWithCoder(coder INSCoder) UnitTemperature {
 // A new unit with the specified symbol.
 //
 // See: https://developer.apple.com/documentation/Foundation/Unit/init(symbol:)
-func NewUnitTemperatureWithSymbol(symbol string) UnitTemperature {
+func NewNSUnitTemperatureWithSymbol(symbol string) UnitTemperature {
 	instance := getUnitTemperatureClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithSymbol:"), objc.String(symbol))
 	return UnitTemperatureFromID(rv)
+}
+
+// Deprecated: Use [NewNSUnitTemperatureWithSymbol] instead.
+//
+//go:fix inline
+func NewUnitTemperatureWithSymbol(symbol string) UnitTemperature {
+	return NewNSUnitTemperatureWithSymbol(symbol)
 }
 
 // Initializes a dimensional unit with the symbol and unit converter you
@@ -145,10 +159,17 @@ func NewUnitTemperatureWithSymbol(symbol string) UnitTemperature {
 // This is the designated initializer.
 //
 // See: https://developer.apple.com/documentation/Foundation/Dimension/init(symbol:converter:)
-func NewUnitTemperatureWithSymbolConverter(symbol string, converter INSUnitConverter) UnitTemperature {
+func NewNSUnitTemperatureWithSymbolConverter(symbol string, converter INSUnitConverter) UnitTemperature {
 	instance := getUnitTemperatureClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithSymbol:converter:"), objc.String(symbol), converter)
 	return UnitTemperatureFromID(rv)
+}
+
+// Deprecated: Use [NewNSUnitTemperatureWithSymbolConverter] instead.
+//
+//go:fix inline
+func NewUnitTemperatureWithSymbolConverter(symbol string, converter INSUnitConverter) UnitTemperature {
+	return NewNSUnitTemperatureWithSymbolConverter(symbol, converter)
 }
 
 // The kelvin unit of temperature.

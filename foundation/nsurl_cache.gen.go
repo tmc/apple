@@ -241,10 +241,17 @@ func NewURLCache() URLCache {
 // cases.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSURLCache/initWithMemoryCapacity:diskCapacity:directoryURL:
-func NewURLCacheWithMemoryCapacityDiskCapacityDirectoryURL(memoryCapacity uint, diskCapacity uint, directoryURL INSURL) URLCache {
+func NewNSURLCacheWithMemoryCapacityDiskCapacityDirectoryURL(memoryCapacity uint, diskCapacity uint, directoryURL INSURL) URLCache {
 	instance := getURLCacheClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithMemoryCapacity:diskCapacity:directoryURL:"), memoryCapacity, diskCapacity, directoryURL)
 	return URLCacheFromID(rv)
+}
+
+// Deprecated: Use [NewNSURLCacheWithMemoryCapacityDiskCapacityDirectoryURL] instead.
+//
+//go:fix inline
+func NewURLCacheWithMemoryCapacityDiskCapacityDirectoryURL(memoryCapacity uint, diskCapacity uint, directoryURL INSURL) URLCache {
+	return NewNSURLCacheWithMemoryCapacityDiskCapacityDirectoryURL(memoryCapacity, diskCapacity, directoryURL)
 }
 
 // Creates a URL cache object with the specified values.
@@ -270,10 +277,17 @@ func NewURLCacheWithMemoryCapacityDiskCapacityDirectoryURL(memoryCapacity uint, 
 // tens of megabytes should be acceptable in most cases.
 //
 // See: https://developer.apple.com/documentation/Foundation/URLCache/init(memoryCapacity:diskCapacity:diskPath:)
-func NewURLCacheWithMemoryCapacityDiskCapacityDiskPath(memoryCapacity uint, diskCapacity uint, path string) URLCache {
+func NewNSURLCacheWithMemoryCapacityDiskCapacityDiskPath(memoryCapacity uint, diskCapacity uint, path string) URLCache {
 	instance := getURLCacheClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithMemoryCapacity:diskCapacity:diskPath:"), memoryCapacity, diskCapacity, objc.String(path))
 	return URLCacheFromID(rv)
+}
+
+// Deprecated: Use [NewNSURLCacheWithMemoryCapacityDiskCapacityDiskPath] instead.
+//
+//go:fix inline
+func NewURLCacheWithMemoryCapacityDiskCapacityDiskPath(memoryCapacity uint, diskCapacity uint, path string) URLCache {
+	return NewNSURLCacheWithMemoryCapacityDiskCapacityDiskPath(memoryCapacity, diskCapacity, path)
 }
 
 // Returns the cached URL response in the cache for the specified URL request.
