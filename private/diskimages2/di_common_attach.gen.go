@@ -146,7 +146,7 @@ func (_DICommonAttachClass DICommonAttachClass) DI2_attachWithParamsBSDNameError
 	return rv, nil
 
 }
-func (_DICommonAttachClass DICommonAttachClass) FailWithDI1errorCodeError(code int) (bool, error) {
+func (_DICommonAttachClass DICommonAttachClass) FailWithDI1errorCodeError(code int32) (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](objc.ID(_DICommonAttachClass.class), objc.Sel("failWithDI1errorCode:error:"), code, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {

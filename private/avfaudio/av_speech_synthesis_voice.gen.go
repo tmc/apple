@@ -79,11 +79,9 @@ func (ac AVSpeechSynthesisVoiceClass) Alloc() AVSpeechSynthesisVoice {
 //   - [AVSpeechSynthesisVoice.Language]
 //   - [AVSpeechSynthesisVoice.SetLanguage]
 //   - [AVSpeechSynthesisVoice.Name]
-//   - [AVSpeechSynthesisVoice.SetName]
 //   - [AVSpeechSynthesisVoice.Quality]
 //   - [AVSpeechSynthesisVoice.SetQuality]
 //   - [AVSpeechSynthesisVoice.VoiceTraits]
-//   - [AVSpeechSynthesisVoice.SetVoiceTraits]
 type AVSpeechSynthesisVoice struct {
 	objectivec.Object
 }
@@ -133,11 +131,9 @@ var _ IAVSpeechSynthesisVoice = AVSpeechSynthesisVoice{}
 //   - [IAVSpeechSynthesisVoice.Language]
 //   - [IAVSpeechSynthesisVoice.SetLanguage]
 //   - [IAVSpeechSynthesisVoice.Name]
-//   - [IAVSpeechSynthesisVoice.SetName]
 //   - [IAVSpeechSynthesisVoice.Quality]
 //   - [IAVSpeechSynthesisVoice.SetQuality]
 //   - [IAVSpeechSynthesisVoice.VoiceTraits]
-//   - [IAVSpeechSynthesisVoice.SetVoiceTraits]
 type IAVSpeechSynthesisVoice interface {
 	objectivec.IObject
 
@@ -176,11 +172,9 @@ type IAVSpeechSynthesisVoice interface {
 	Language() string
 	SetLanguage(value string)
 	Name() string
-	SetName(value string)
 	Quality() int64
 	SetQuality(value int64)
 	VoiceTraits() uint64
-	SetVoiceTraits(value uint64)
 }
 
 // Init initializes the instance.
@@ -453,9 +447,6 @@ func (a AVSpeechSynthesisVoice) Name() string {
 	rv := objc.SendIfResponds[objc.ID](a.ID, objc.Sel("name"))
 	return foundation.NSStringFromID(rv).String()
 }
-func (a AVSpeechSynthesisVoice) SetName(value string) {
-	objc.SendIfResponds[struct{}](a.ID, objc.Sel("setName:"), objc.String(value))
-}
 func (a AVSpeechSynthesisVoice) NameWithoutQuality() string {
 	rv := objc.SendIfResponds[objc.ID](a.ID, objc.Sel("nameWithoutQuality"))
 	return foundation.NSStringFromID(rv).String()
@@ -485,9 +476,6 @@ func (a AVSpeechSynthesisVoice) SetSynthesisProviderVoice(value IAVSpeechSynthes
 func (a AVSpeechSynthesisVoice) VoiceTraits() uint64 {
 	rv := objc.SendIfResponds[uint64](a.ID, objc.Sel("voiceTraits"))
 	return rv
-}
-func (a AVSpeechSynthesisVoice) SetVoiceTraits(value uint64) {
-	objc.SendIfResponds[struct{}](a.ID, objc.Sel("setVoiceTraits:"), value)
 }
 
 // _speechVoicesIncludingSiriAndSuperCompactSync is a synchronous wrapper around [AVSpeechSynthesisVoice._speechVoicesIncludingSiriAndSuperCompactWithCompletionHandler].

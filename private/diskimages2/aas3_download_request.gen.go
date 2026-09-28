@@ -156,7 +156,7 @@ func NewAAS3DownloadRequest() AAS3DownloadRequest {
 
 func NewAAS3DownloadRequestWithSessionSizeAtOffsetDestinationBufferDestinationStreamCompletionSemaphore(session objectivec.IObject, size uint64, offset int64, buffer string, stream *AAAsyncByteStreamImpl, semaphore objectivec.IObject) AAS3DownloadRequest {
 	instance := getAAS3DownloadRequestClass().Alloc()
-	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithSession:size:atOffset:destinationBuffer:destinationStream:completionSemaphore:"), session, size, offset, unsafe.Pointer(unsafe.StringData(buffer+"\x00")), stream, semaphore)
+	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithSession:size:atOffset:destinationBuffer:destinationStream:completionSemaphore:"), session, size, offset, unsafe.Pointer(unsafe.StringData(buffer+"\x00")), unsafe.Pointer(stream), semaphore)
 	return AAS3DownloadRequestFromID(rv)
 }
 
@@ -165,7 +165,7 @@ func (a AAS3DownloadRequest) CreateAndResumeTask() int32 {
 	return rv
 }
 func (a AAS3DownloadRequest) InitWithSessionSizeAtOffsetDestinationBufferDestinationStreamCompletionSemaphore(session objectivec.IObject, size uint64, offset int64, buffer string, stream *AAAsyncByteStreamImpl, semaphore objectivec.IObject) AAS3DownloadRequest {
-	rv := objc.SendIfResponds[AAS3DownloadRequest](a.ID, objc.Sel("initWithSession:size:atOffset:destinationBuffer:destinationStream:completionSemaphore:"), session, size, offset, unsafe.Pointer(unsafe.StringData(buffer+"\x00")), stream, semaphore)
+	rv := objc.SendIfResponds[AAS3DownloadRequest](a.ID, objc.Sel("initWithSession:size:atOffset:destinationBuffer:destinationStream:completionSemaphore:"), session, size, offset, unsafe.Pointer(unsafe.StringData(buffer+"\x00")), unsafe.Pointer(stream), semaphore)
 	return rv
 }
 

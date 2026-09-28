@@ -3,6 +3,8 @@
 package avfaudio
 
 import (
+	"unsafe"
+
 	"github.com/tmc/apple/audiotoolbox"
 	"github.com/tmc/apple/coreaudiotypes"
 	"github.com/tmc/apple/objc"
@@ -68,7 +70,7 @@ func EndpointerObjectFromID(id objc.ID) EndpointerObject {
 }
 
 func (o EndpointerObject) ConfigureWithASBDAndFrameRate(asbd *coreaudiotypes.AudioStreamBasicDescription, rate uint32) bool {
-	rv := objc.SendIfResponds[bool](o.ID, objc.Sel("configureWithASBD:andFrameRate:"), asbd, rate)
+	rv := objc.SendIfResponds[bool](o.ID, objc.Sel("configureWithASBD:andFrameRate:"), unsafe.Pointer(asbd), rate)
 	return rv
 }
 func (o EndpointerObject) ConfigureWithSampleRateAndFrameRate(rate float64, rate2 uint32) bool {
@@ -84,7 +86,7 @@ func (o EndpointerObject) EndpointMode() int32 {
 	return rv
 }
 func (o EndpointerObject) GetStatus(status *audiotoolbox.AudioQueueBuffer) int32 {
-	rv := objc.SendIfResponds[int32](o.ID, objc.Sel("getStatus:"), status)
+	rv := objc.SendIfResponds[int32](o.ID, objc.Sel("getStatus:"), unsafe.Pointer(status))
 	return rv
 }
 func (o EndpointerObject) InterspeechWaitTime() float64 {

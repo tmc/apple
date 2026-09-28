@@ -27,7 +27,7 @@ func (b *CompletionHandlerBinding) Release() {
 	}
 	b.once.Do(func() {
 		if b.requestID != 0 {
-			objc.Send[struct{}](b.requestID, objc.Sel("setCompletionHandler:"), objc.ID(0))
+			objc.SendIfResponds[struct{}](b.requestID, objc.Sel("setCompletionHandler:"), objc.ID(0))
 			objectivec.Objc_setAssociatedObject(
 				objectivec.Object{ID: b.requestID},
 				unsafe.Pointer(&completionHandlerAssocKey),
@@ -62,7 +62,7 @@ func (a ANERequest) SetCompletionHandlerRetained(handler BoolHandler) *Completio
 		return nil
 	}
 	blockID, blockCleanup := NewBoolBlock(handler)
-	objc.Send[objc.ID](a.ID, objc.Sel("setCompletionHandler:"), blockID)
+	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("setCompletionHandler:"), blockID)
 	objectivec.Objc_setAssociatedObject(
 		objectivec.Object{ID: a.ID},
 		unsafe.Pointer(&completionHandlerAssocKey),
@@ -111,13 +111,4 @@ func (a ANEVirtualClient) DoEvaluateWithModelLegacyOptionsRequestQosCompletionEv
 		return ok, nil, err
 	}
 	return ok, blockCleanup, nil
-}
-
-// ModelWithMILTextWeightsOptionsPlistIsMILModel calls
-// modelWithMILText:weights:optionsPlist:isMILModel: when available.
-// It returns an object with a zero ID when the class does not respond to the
-// selector; macOS 26.6 does not have it.
-func (_ANEInMemoryModelDescriptorClass ANEInMemoryModelDescriptorClass) ModelWithMILTextWeightsOptionsPlistIsMILModel(mILText objectivec.IObject, weights objectivec.IObject, plist objectivec.IObject, isMILModel bool) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](objc.ID(_ANEInMemoryModelDescriptorClass.class), objc.Sel("modelWithMILText:weights:optionsPlist:isMILModel:"), mILText, weights, plist, isMILModel)
-	return objectivec.Object{ID: rv}
 }

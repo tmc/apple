@@ -280,7 +280,7 @@ func NewAppleImageFeatureExtractorWithNameInputDescriptionOutputDescriptionOrder
 //
 //go:fix inline
 func NewAppleImageFeatureExtractorWithParametersModelDescriptionFeatureExtractorTypeConfigurationError(parameters objectivec.IObject, description objectivec.IObject, type_ int, configuration objectivec.IObject) (MLAppleImageFeatureExtractor, error) {
-	return NewMLAppleImageFeatureExtractorWithParametersModelDescriptionFeatureExtractorTypeConfigurationError(parameters, description, type_, configuration)
+	return NewMLAppleImageFeatureExtractorWithParametersModelDescriptionFeatureExtractorTypeConfigurationError(parameters, description, int32(type_), configuration)
 }
 
 // NewAppleSoundAnalysisPreprocessingDescriptionOnlyWithSpecificationConfigurationError is the pre-v0.6.19 name of NewMLAppleSoundAnalysisPreprocessingDescriptionOnlyWithSpecificationConfigurationError.

@@ -483,7 +483,7 @@ func (t TTSWrappedAudioQueue) CanTearDownDSPGraphAU() bool {
 	return objc.RespondsToSelector(t.ID, objc.Sel("_tearDownDSPGraphAU"))
 }
 func (t TTSWrappedAudioQueue) BufferCallback(callback *audiotoolbox.AudioQueueBuffer) {
-	objc.SendIfResponds[objc.ID](t.ID, objc.Sel("bufferCallback:"), callback)
+	objc.SendIfResponds[objc.ID](t.ID, objc.Sel("bufferCallback:"), unsafe.Pointer(callback))
 }
 func (t TTSWrappedAudioQueue) ConvertBufferIfNecessary(necessary objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](t.ID, objc.Sel("convertBufferIfNecessary:"), necessary)

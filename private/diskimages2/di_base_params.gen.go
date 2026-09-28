@@ -154,7 +154,7 @@ type IDIBaseParams interface {
 	IsPstack() bool
 	MutableSymmetricKey() foundation.NSMutableData
 	OpenExistingImageWithError() (bool, error)
-	OpenExistingImageWithFlagsError(flags int) (bool, error)
+	OpenExistingImageWithFlagsError(flags int32) (bool, error)
 	OverrideBlockSize() foundation.NSNumber
 	PrepareImageWithXpcHandlerFileModeError(handler objectivec.IObject, mode int64) (bool, error)
 	ReadPassphraseFlags() uint64
@@ -230,7 +230,7 @@ func (d DIBaseParams) OpenExistingImageWithError() (bool, error) {
 	return rv, nil
 
 }
-func (d DIBaseParams) OpenExistingImageWithFlagsError(flags int) (bool, error) {
+func (d DIBaseParams) OpenExistingImageWithFlagsError(flags int32) (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("openExistingImageWithFlags:error:"), flags, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {

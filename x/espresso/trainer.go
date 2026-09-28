@@ -171,7 +171,7 @@ func (t *Trainer) MoveToGPU(gpu int) error {
 	}
 	t.mu.Unlock()
 
-	_, err := t.task.MoveToGPUError(gpu)
+	_, err := t.task.MoveToGPUError(int32(gpu))
 	if err != nil {
 		return fmt.Errorf("espresso trainer: %w", err)
 	}

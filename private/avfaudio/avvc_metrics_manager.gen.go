@@ -185,11 +185,11 @@ func (a AVVCMetricsManager) _disposeADAM() int32 {
 	return rv
 }
 func (a AVVCMetricsManager) AdamAnalyzeBufferNumFramesTimeStampShouldAnalyze(buffer coreaudiotypes.AudioBufferList, frames uint32, stamp *coreaudiotypes.AudioTimeStamp, analyze bool) int32 {
-	rv := objc.SendIfResponds[int32](a.ID, objc.Sel("adamAnalyzeBuffer:numFrames:timeStamp:shouldAnalyze:"), buffer, frames, stamp, analyze)
+	rv := objc.SendIfResponds[int32](a.ID, objc.Sel("adamAnalyzeBuffer:numFrames:timeStamp:shouldAnalyze:"), buffer, frames, unsafe.Pointer(stamp), analyze)
 	return rv
 }
 func (a AVVCMetricsManager) AudioIssueDetectorAnalyzeBufferNumFramesTimeStampShouldAnalyze(buffer coreaudiotypes.AudioBufferList, frames uint32, stamp *coreaudiotypes.AudioTimeStamp, analyze bool) int32 {
-	rv := objc.SendIfResponds[int32](a.ID, objc.Sel("audioIssueDetectorAnalyzeBuffer:numFrames:timeStamp:shouldAnalyze:"), buffer, frames, stamp, analyze)
+	rv := objc.SendIfResponds[int32](a.ID, objc.Sel("audioIssueDetectorAnalyzeBuffer:numFrames:timeStamp:shouldAnalyze:"), buffer, frames, unsafe.Pointer(stamp), analyze)
 	return rv
 }
 func (a AVVCMetricsManager) CheckAndUpdateReporterID(id int64) {

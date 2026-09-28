@@ -87,13 +87,13 @@ type IQuarantineFileHandler interface {
 	// Topic: Methods
 
 	ApplyMountPointsWithBSDNameError(bSDName objectivec.IObject) (bool, error)
-	CheckErrorWithQtnInitResultError(result int) (bool, error)
+	CheckErrorWithQtnInitResultError(result int32) (bool, error)
 	GetFileInfoWithError() (objectivec.IObject, error)
 	IsQuarantined() bool
 	QtFile() QtnFileRef
 	SetQtFile(value QtnFileRef)
 	InitWithBackendError(backend unsafe.Pointer) (QuarantineFileHandler, error)
-	InitWithFDError(fd int) (QuarantineFileHandler, error)
+	InitWithFDError(fd int32) (QuarantineFileHandler, error)
 	InitWithFlagError(flag uint32) (QuarantineFileHandler, error)
 }
 
@@ -130,7 +130,7 @@ func NewQuarantineFileHandlerWithBackendError(backend unsafe.Pointer) (Quarantin
 	return QuarantineFileHandlerFromID(rv), nil
 }
 
-func NewQuarantineFileHandlerWithFDError(fd int) (QuarantineFileHandler, error) {
+func NewQuarantineFileHandlerWithFDError(fd int32) (QuarantineFileHandler, error) {
 	var errorPtr objc.ID
 	instance := getQuarantineFileHandlerClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithFD:error:"), fd, unsafe.Pointer(&errorPtr))
@@ -171,7 +171,7 @@ func (q QuarantineFileHandler) ApplyMountPointsWithBSDNameError(bSDName objectiv
 	return rv, nil
 
 }
-func (q QuarantineFileHandler) CheckErrorWithQtnInitResultError(result int) (bool, error) {
+func (q QuarantineFileHandler) CheckErrorWithQtnInitResultError(result int32) (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](q.ID, objc.Sel("checkErrorWithQtnInitResult:error:"), result, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
@@ -204,7 +204,7 @@ func (q QuarantineFileHandler) InitWithBackendError(backend unsafe.Pointer) (Qua
 	return QuarantineFileHandlerFromID(rv), nil
 
 }
-func (q QuarantineFileHandler) InitWithFDError(fd int) (QuarantineFileHandler, error) {
+func (q QuarantineFileHandler) InitWithFDError(fd int32) (QuarantineFileHandler, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](q.ID, objc.Sel("initWithFD:error:"), fd, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {

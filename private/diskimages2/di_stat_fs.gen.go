@@ -90,7 +90,7 @@ type IDIStatFS interface {
 	MountedOnURL() foundation.NSURL
 	SupportsBarrier() bool
 	InitWithCoder(coder foundation.INSCoder) DIStatFS
-	InitWithFileDescriptorError(descriptor int) (DIStatFS, error)
+	InitWithFileDescriptorError(descriptor int32) (DIStatFS, error)
 }
 
 // Init initializes the instance.
@@ -118,7 +118,7 @@ func NewDIStatFSWithCoder(coder objectivec.IObject) DIStatFS {
 	return DIStatFSFromID(rv)
 }
 
-func NewDIStatFSWithFileDescriptorError(descriptor int) (DIStatFS, error) {
+func NewDIStatFSWithFileDescriptorError(descriptor int32) (DIStatFS, error) {
 	var errorPtr objc.ID
 	instance := getDIStatFSClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithFileDescriptor:error:"), descriptor, unsafe.Pointer(&errorPtr))
@@ -142,7 +142,7 @@ func (d DIStatFS) InitWithCoder(coder foundation.INSCoder) DIStatFS {
 	rv := objc.SendIfResponds[DIStatFS](d.ID, objc.Sel("initWithCoder:"), coder)
 	return rv
 }
-func (d DIStatFS) InitWithFileDescriptorError(descriptor int) (DIStatFS, error) {
+func (d DIStatFS) InitWithFileDescriptorError(descriptor int32) (DIStatFS, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("initWithFileDescriptor:error:"), descriptor, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {

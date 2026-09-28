@@ -186,7 +186,7 @@ func (a AAS3DownloadSession) CacheDocument(document objectivec.IObject) {
 	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("cacheDocument:"), document)
 }
 func (a AAS3DownloadSession) EnqueueRequestWithSizeAtOffsetDestinationBufferDestinationStreamCompletionSemaphore(size uint64, offset int64, buffer string, stream *AAAsyncByteStreamImpl, semaphore objectivec.IObject) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](a.ID, objc.Sel("enqueueRequestWithSize:atOffset:destinationBuffer:destinationStream:completionSemaphore:"), size, offset, unsafe.Pointer(unsafe.StringData(buffer+"\x00")), stream, semaphore)
+	rv := objc.SendIfResponds[objc.ID](a.ID, objc.Sel("enqueueRequestWithSize:atOffset:destinationBuffer:destinationStream:completionSemaphore:"), size, offset, unsafe.Pointer(unsafe.StringData(buffer+"\x00")), unsafe.Pointer(stream), semaphore)
 	return objectivec.Object{ID: rv}
 }
 func (a AAS3DownloadSession) InvalidateAndCancel() {
@@ -197,7 +197,7 @@ func (a AAS3DownloadSession) IsCancelled() int32 {
 	return rv
 }
 func (a AAS3DownloadSession) ReadToAsyncByteStreamSizeAtOffset(stream *AAAsyncByteStreamImpl, size uint64, offset int64) int32 {
-	rv := objc.SendIfResponds[int32](a.ID, objc.Sel("readToAsyncByteStream:size:atOffset:"), stream, size, offset)
+	rv := objc.SendIfResponds[int32](a.ID, objc.Sel("readToAsyncByteStream:size:atOffset:"), unsafe.Pointer(stream), size, offset)
 	return rv
 }
 func (a AAS3DownloadSession) ReadToBufferSizeAtOffset(buffer unsafe.Pointer, size uint64, offset int64) int64 {

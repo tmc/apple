@@ -311,7 +311,7 @@ func (_DiskImageParamsXPCClass DiskImageParamsXPCClass) NewWithBackendXPCError(x
 	return objectivec.Object{ID: rv}, nil
 
 }
-func (_DiskImageParamsXPCClass DiskImageParamsXPCClass) NewWithURLFileOpenFlagsError(url foundation.NSURL, flags int) (objectivec.IObject, error) {
+func (_DiskImageParamsXPCClass DiskImageParamsXPCClass) NewWithURLFileOpenFlagsError(url foundation.NSURL, flags int32) (objectivec.IObject, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_DiskImageParamsXPCClass.class), objc.Sel("newWithURL:fileOpenFlags:error:"), url, flags, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {

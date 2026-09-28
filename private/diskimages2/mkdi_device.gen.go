@@ -85,7 +85,7 @@ type IMKDIDevice interface {
 	PartitionDiskWithGPTTypeIDError(id uint64) (bool, error)
 	ResizeDataPartitionWithPartitionUUIDPartitionNumBlocksError(uuid objectivec.IObject, blocks uint64) (bool, error)
 	UpdatePartitionMapWithError() (bool, error)
-	InitWithBSDNameNumBlocksBlockSizeError(bSDName objectivec.IObject, blocks uint64, size int) (MKDIDevice, error)
+	InitWithBSDNameNumBlocksBlockSizeError(bSDName objectivec.IObject, blocks uint64, size int32) (MKDIDevice, error)
 }
 
 // Init initializes the instance.
@@ -107,7 +107,7 @@ func NewMKDIDevice() MKDIDevice {
 	return rv
 }
 
-func NewMKDIDeviceWithBSDNameNumBlocksBlockSizeError(bSDName objectivec.IObject, blocks uint64, size int) (MKDIDevice, error) {
+func NewMKDIDeviceWithBSDNameNumBlocksBlockSizeError(bSDName objectivec.IObject, blocks uint64, size int32) (MKDIDevice, error) {
 	var errorPtr objc.ID
 	instance := getMKDIDeviceClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithBSDName:numBlocks:blockSize:error:"), bSDName, blocks, size, unsafe.Pointer(&errorPtr))
@@ -160,7 +160,7 @@ func (m MKDIDevice) UpdatePartitionMapWithError() (bool, error) {
 	return rv, nil
 
 }
-func (m MKDIDevice) InitWithBSDNameNumBlocksBlockSizeError(bSDName objectivec.IObject, blocks uint64, size int) (MKDIDevice, error) {
+func (m MKDIDevice) InitWithBSDNameNumBlocksBlockSizeError(bSDName objectivec.IObject, blocks uint64, size int32) (MKDIDevice, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("initWithBSDName:numBlocks:blockSize:error:"), bSDName, blocks, size, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {

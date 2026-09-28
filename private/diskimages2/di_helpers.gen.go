@@ -82,7 +82,7 @@ func NewDIHelpers() DIHelpers {
 }
 
 func (_DIHelpersClass DIHelpersClass) CopyDevicePathWithStatfs(statfs *Statfs) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](objc.ID(_DIHelpersClass.class), objc.Sel("copyDevicePathWithStatfs:"), statfs)
+	rv := objc.SendIfResponds[objc.ID](objc.ID(_DIHelpersClass.class), objc.Sel("copyDevicePathWithStatfs:"), unsafe.Pointer(statfs))
 	return objectivec.Object{ID: rv}
 }
 func (_DIHelpersClass DIHelpersClass) ExecuteWithPathArgumentsError(path objectivec.IObject, arguments objectivec.IObject) (bool, error) {

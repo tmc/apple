@@ -4,6 +4,7 @@ package avfaudio
 
 import (
 	"sync"
+	"unsafe"
 
 	"github.com/tmc/apple/audiotoolbox"
 	"github.com/tmc/apple/coreaudiotypes"
@@ -141,7 +142,7 @@ func NewSpeexEndpointer() SpeexEndpointer {
 }
 
 func (s SpeexEndpointer) ConfigureWithASBDAndFrameRate(asbd *coreaudiotypes.AudioStreamBasicDescription, rate uint32) bool {
-	rv := objc.SendIfResponds[bool](s.ID, objc.Sel("configureWithASBD:andFrameRate:"), asbd, rate)
+	rv := objc.SendIfResponds[bool](s.ID, objc.Sel("configureWithASBD:andFrameRate:"), unsafe.Pointer(asbd), rate)
 	return rv
 }
 func (s SpeexEndpointer) ConfigureWithSampleRateAndFrameRate(rate float64, rate2 uint32) bool {
@@ -149,7 +150,7 @@ func (s SpeexEndpointer) ConfigureWithSampleRateAndFrameRate(rate float64, rate2
 	return rv
 }
 func (s SpeexEndpointer) GetStatus(status *audiotoolbox.AudioQueueBuffer) int32 {
-	rv := objc.SendIfResponds[int32](s.ID, objc.Sel("getStatus:"), status)
+	rv := objc.SendIfResponds[int32](s.ID, objc.Sel("getStatus:"), unsafe.Pointer(status))
 	return rv
 }
 func (s SpeexEndpointer) GetStatusCount(status []float32, count uint32) int32 {

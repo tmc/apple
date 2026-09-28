@@ -206,7 +206,7 @@ func (_MLCompilerClass MLCompilerClass) AddMLProgramToCompiledModelAtURLError(ur
 	return objectivec.Object{ID: rv}, nil
 
 }
-func (_MLCompilerClass MLCompilerClass) AddMLProgramToCompiledModelAtURLWithCompilationModeDryRunOarchiveForModelCompilationCompilerEventError(url foundation.NSURL, mode int, run bool, compilation unsafe.Pointer, event objectivec.IObject) (objectivec.IObject, error) {
+func (_MLCompilerClass MLCompilerClass) AddMLProgramToCompiledModelAtURLWithCompilationModeDryRunOarchiveForModelCompilationCompilerEventError(url foundation.NSURL, mode int32, run bool, compilation unsafe.Pointer, event objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_MLCompilerClass.class), objc.Sel("addMLProgramToCompiledModelAtURL:withCompilationMode:dryRun:oarchiveForModelCompilation:compilerEvent:error:"), url, mode, run, compilation, event, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {

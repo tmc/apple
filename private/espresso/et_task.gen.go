@@ -124,7 +124,7 @@ type IETTask interface {
 	FitNumberOfEpochsWithProgress(fit objectivec.IObject, epochs int32, progress VoidHandler) float32
 	Model() IETModelDef
 	SetModel(value IETModelDef)
-	MoveToGPUError(gpu int) (bool, error)
+	MoveToGPUError(gpu int32) (bool, error)
 	Optimizer() IETOptimizerDef
 	SetOptimizer(value IETOptimizerDef)
 	RunBatchesNumberOfBatchesOutputNamesBatchCallback(batches objectivec.IObject, batches2 uint32, names objectivec.IObject, callback VoidHandler) bool
@@ -204,7 +204,7 @@ func (e ETTask) FitNumberOfEpochsWithProgress(fit objectivec.IObject, epochs int
 	rv := objc.SendIfResponds[float32](e.ID, objc.Sel("fit:numberOfEpochs:withProgress:"), fit, epochs, _block2)
 	return rv
 }
-func (e ETTask) MoveToGPUError(gpu int) (bool, error) {
+func (e ETTask) MoveToGPUError(gpu int32) (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](e.ID, objc.Sel("moveToGPU:error:"), gpu, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {

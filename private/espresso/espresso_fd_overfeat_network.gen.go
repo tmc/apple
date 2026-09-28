@@ -242,7 +242,7 @@ func (e EspressoFDOverfeatNetwork) ProcessBlobNoRotationTexDoBGRA2RGBA(rotation 
 	objc.SendIfResponds[objc.ID](e.ID, objc.Sel("processBlobNoRotation:tex:doBGRA2RGBA:"), rotation, tex, bgra2rgba)
 }
 func (e EspressoFDOverfeatNetwork) ProcessVimageNoRotationTexDoBGRA2RGBA(rotation *appleneuralengine.VImageBuffer, tex objectivec.IObject, bgra2rgba bool) {
-	objc.SendIfResponds[objc.ID](e.ID, objc.Sel("processVimageNoRotation:tex:doBGRA2RGBA:"), rotation, tex, bgra2rgba)
+	objc.SendIfResponds[objc.ID](e.ID, objc.Sel("processVimageNoRotation:tex:doBGRA2RGBA:"), unsafe.Pointer(rotation), tex, bgra2rgba)
 }
 func (e EspressoFDOverfeatNetwork) Reset() {
 	objc.SendIfResponds[objc.ID](e.ID, objc.Sel("reset"))

@@ -63,8 +63,6 @@ func (ic IOGPUMetalVisibleFunctionTableClass) Alloc() IOGPUMetalVisibleFunctionT
 //   - [IOGPUMetalVisibleFunctionTable.SetValueWithRange]
 //   - [IOGPUMetalVisibleFunctionTable.SetVisibleFunctionTableAtBufferIndex]
 //   - [IOGPUMetalVisibleFunctionTable.SetVisibleFunctionTablesWithBufferRange]
-//   - [IOGPUMetalVisibleFunctionTable.ResourceIndex]
-//   - [IOGPUMetalVisibleFunctionTable.UniqueIdentifier]
 type IOGPUMetalVisibleFunctionTable struct {
 	IOGPUMetalBuffer
 }
@@ -96,8 +94,6 @@ var _ IIOGPUMetalVisibleFunctionTable = IOGPUMetalVisibleFunctionTable{}
 //   - [IIOGPUMetalVisibleFunctionTable.SetValueWithRange]
 //   - [IIOGPUMetalVisibleFunctionTable.SetVisibleFunctionTableAtBufferIndex]
 //   - [IIOGPUMetalVisibleFunctionTable.SetVisibleFunctionTablesWithBufferRange]
-//   - [IIOGPUMetalVisibleFunctionTable.ResourceIndex]
-//   - [IIOGPUMetalVisibleFunctionTable.UniqueIdentifier]
 type IIOGPUMetalVisibleFunctionTable interface {
 	IIOGPUMetalBuffer
 
@@ -118,8 +114,6 @@ type IIOGPUMetalVisibleFunctionTable interface {
 	SetValueWithRange(value uint64, range_ foundation.NSRange)
 	SetVisibleFunctionTableAtBufferIndex(table objectivec.IObject, index uint64)
 	SetVisibleFunctionTablesWithBufferRange(tables []objectivec.IObject, range_ foundation.NSRange)
-	ResourceIndex() uint64
-	UniqueIdentifier() uint64
 }
 
 // Init initializes the instance.
@@ -269,12 +263,4 @@ func (i IOGPUMetalVisibleFunctionTable) GpuHandle() uint64 {
 func (i IOGPUMetalVisibleFunctionTable) GpuResourceID() metal.MTLResourceID {
 	rv := objc.SendIfResponds[metal.MTLResourceID](i.ID, objc.Sel("gpuResourceID"))
 	return metal.MTLResourceID(rv)
-}
-func (i IOGPUMetalVisibleFunctionTable) ResourceIndex() uint64 {
-	rv := objc.SendIfResponds[uint64](i.ID, objc.Sel("resourceIndex"))
-	return rv
-}
-func (i IOGPUMetalVisibleFunctionTable) UniqueIdentifier() uint64 {
-	rv := objc.SendIfResponds[uint64](i.ID, objc.Sel("uniqueIdentifier"))
-	return rv
 }

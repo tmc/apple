@@ -160,7 +160,7 @@ func (b BackendXPC) InitWithCoder(coder foundation.INSCoder) BackendXPC {
 	return rv
 }
 
-func (_BackendXPCClass BackendXPCClass) NewFileBackendWithURLFileOpenFlagsError(url foundation.NSURL, flags int) (objectivec.IObject, error) {
+func (_BackendXPCClass BackendXPCClass) NewFileBackendWithURLFileOpenFlagsError(url foundation.NSURL, flags int32) (objectivec.IObject, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_BackendXPCClass.class), objc.Sel("newFileBackendWithURL:fileOpenFlags:error:"), url, flags, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
