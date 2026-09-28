@@ -116,11 +116,25 @@ func NewVNRecognizedText() VNRecognizedText {
 	return rv
 }
 
+// Deprecated: Use [NewVNRecognizedText] instead.
+//
+//go:fix inline
+func NewRecognizedText() VNRecognizedText {
+	return NewVNRecognizedText()
+}
+
 // See: https://developer.apple.com/documentation/Vision/VNRecognizedText/init(coder:)
-func NewRecognizedTextWithCoder(coder foundation.INSCoder) VNRecognizedText {
+func NewVNRecognizedTextWithCoder(coder foundation.INSCoder) VNRecognizedText {
 	instance := getVNRecognizedTextClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return VNRecognizedTextFromID(rv)
+}
+
+// Deprecated: Use [NewVNRecognizedTextWithCoder] instead.
+//
+//go:fix inline
+func NewRecognizedTextWithCoder(coder foundation.INSCoder) VNRecognizedText {
+	return NewVNRecognizedTextWithCoder(coder)
 }
 
 // Calculates the bounding box around the characters in the range of a string.

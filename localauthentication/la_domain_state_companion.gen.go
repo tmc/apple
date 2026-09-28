@@ -112,6 +112,13 @@ func NewLADomainStateCompanion() LADomainStateCompanion {
 	return rv
 }
 
+// Deprecated: Use [NewLADomainStateCompanion] instead.
+//
+//go:fix inline
+func NewDomainStateCompanion() LADomainStateCompanion {
+	return NewLADomainStateCompanion()
+}
+
 // Returns state hash data for the given companion type.
 //
 // companionType: The companion type for which state hash data should be returned.

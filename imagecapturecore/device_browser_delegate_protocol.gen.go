@@ -118,6 +118,13 @@ func (o ICDeviceBrowserDelegateObject) DeviceBrowserDeviceDidChangeName(browser 
 	objc.Send[struct{}](o.ID, objc.Sel("deviceBrowser:deviceDidChangeName:"), browser, device)
 }
 
+// Tells the delegate when the sharing state of a device changes.
+//
+// See: https://developer.apple.com/documentation/ImageCaptureCore/ICDeviceBrowserDelegate/deviceBrowser(_:deviceDidChangeSharingState:)
+func (o ICDeviceBrowserDelegateObject) DeviceBrowserDeviceDidChangeSharingState(browser IICDeviceBrowser, device IICDevice) {
+	objc.Send[struct{}](o.ID, objc.Sel("deviceBrowser:deviceDidChangeSharingState:"), browser, device)
+}
+
 // See: https://developer.apple.com/documentation/ImageCaptureCore/ICDeviceBrowserDelegate/deviceBrowserDidCancelSuspendOperations(_:)
 func (o ICDeviceBrowserDelegateObject) DeviceBrowserDidCancelSuspendOperations(browser IICDeviceBrowser) {
 	objc.Send[struct{}](o.ID, objc.Sel("deviceBrowserDidCancelSuspendOperations:"), browser)
@@ -155,6 +162,8 @@ type ICDeviceBrowserDelegateConfig struct {
 	// Responding to Device Changes
 	// DeviceBrowserDeviceDidChangeName — Tells the delegate when the name of a device changes.
 	DeviceBrowserDeviceDidChangeName func(browser ICDeviceBrowser, device ICDevice)
+	// DeviceBrowserDeviceDidChangeSharingState — Tells the delegate when the sharing state of a device changes.
+	DeviceBrowserDeviceDidChangeSharingState func(browser ICDeviceBrowser, device ICDevice)
 
 	// Other Methods
 	// DeviceBrowserDidAddDeviceMoreComing — Tells the delegate that a device has been added.
@@ -167,9 +176,12 @@ type ICDeviceBrowserDelegateConfig struct {
 
 // NewICDeviceBrowserDelegate creates an Objective-C object implementing the [ICDeviceBrowserDelegate] protocol.
 //
-// Each call registers a unique Objective-C class containing only the methods
-// set in config. This means [NSObject.RespondsToSelector] works correctly
-// for optional delegate methods — only non-nil callbacks are registered.
+// The object implements only the methods set in config, so
+// [NSObject.RespondsToSelector] reports optional delegate methods
+// accurately. Objects with the same set of methods share one Objective-C
+// class, registered on first use, so creating many of them costs no
+// class or callback registration. The caller owns the returned object;
+// config is dropped when it deallocates.
 //
 // The returned [ICDeviceBrowserDelegateObject] satisfies the [ICDeviceBrowserDelegate] interface
 // and can be passed directly to SetDelegate and similar methods.
@@ -178,143 +190,171 @@ type ICDeviceBrowserDelegateConfig struct {
 //
 // [Apple Documentation]: https://developer.apple.com/documentation/imagecapturecore/icdevicebrowserdelegate
 func NewICDeviceBrowserDelegate(config ICDeviceBrowserDelegateConfig) ICDeviceBrowserDelegateObject {
-	n := delegateClassCounter.Add(1)
-	className := fmt.Sprintf("GoICDeviceBrowserDelegate_%d", n)
-
-	var methods []objc.MethodDef
-
-	if config.DeviceBrowserDidAddDeviceMoreComing != nil {
-		fn := config.DeviceBrowserDidAddDeviceMoreComing
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("deviceBrowser:didAddDevice:moreComing:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, browserID objc.ID, deviceID objc.ID, moreComing bool) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("ICDeviceBrowserDelegate", "deviceBrowser:didAddDevice:moreComing:")
-					}
-				}()
-				browser := ICDeviceBrowserFromID(browserID)
-				device := ICDeviceFromID(deviceID)
-				fn(browser, device, moreComing)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.DeviceBrowserDidRemoveDeviceMoreGoing != nil {
-		fn := config.DeviceBrowserDidRemoveDeviceMoreGoing
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("deviceBrowser:didRemoveDevice:moreGoing:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, browserID objc.ID, deviceID objc.ID, moreGoing bool) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("ICDeviceBrowserDelegate", "deviceBrowser:didRemoveDevice:moreGoing:")
-					}
-				}()
-				browser := ICDeviceBrowserFromID(browserID)
-				device := ICDeviceFromID(deviceID)
-				fn(browser, device, moreGoing)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.DeviceBrowserDidEnumerateLocalDevices != nil {
-		fn := config.DeviceBrowserDidEnumerateLocalDevices
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("deviceBrowserDidEnumerateLocalDevices:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, browserID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("ICDeviceBrowserDelegate", "deviceBrowserDidEnumerateLocalDevices:")
-					}
-				}()
-				browser := ICDeviceBrowserFromID(browserID)
-				fn(browser)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.DeviceBrowserRequestsSelectDevice != nil {
-		fn := config.DeviceBrowserRequestsSelectDevice
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("deviceBrowser:requestsSelectDevice:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, browserID objc.ID, deviceID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("ICDeviceBrowserDelegate", "deviceBrowser:requestsSelectDevice:")
-					}
-				}()
-				browser := ICDeviceBrowserFromID(browserID)
-				device := ICDeviceFromID(deviceID)
-				fn(browser, device)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.DeviceBrowserDeviceDidChangeName != nil {
-		fn := config.DeviceBrowserDeviceDidChangeName
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("deviceBrowser:deviceDidChangeName:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, browserID objc.ID, deviceID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("ICDeviceBrowserDelegate", "deviceBrowser:deviceDidChangeName:")
-					}
-				}()
-				browser := ICDeviceBrowserFromID(browserID)
-				device := ICDeviceFromID(deviceID)
-				fn(browser, device)
-				_delegateDone = true
-			},
-		})
-	}
-
-	nsObjectClass := objc.GetClass("NSObject")
-	proto := objc.GetProtocol("ICDeviceBrowserDelegate")
-
-	var protocols []*objc.Protocol
-	if proto != nil {
-		protocols = append(protocols, proto)
-	}
-
-	cls, err := objc.RegisterClass(className, nsObjectClass, protocols, nil, methods)
+	instance, err := delegateClassICDeviceBrowserDelegate.New(&config, []bool{
+		config.DeviceBrowserDidAddDeviceMoreComing != nil,
+		config.DeviceBrowserDidRemoveDeviceMoreGoing != nil,
+		config.DeviceBrowserDidEnumerateLocalDevices != nil,
+		config.DeviceBrowserRequestsSelectDevice != nil,
+		config.DeviceBrowserDeviceDidChangeName != nil,
+		config.DeviceBrowserDeviceDidChangeSharingState != nil,
+	})
 	if err != nil {
-		panic(fmt.Sprintf("NewICDeviceBrowserDelegate: RegisterClass %s: %v", className, err))
+		panic(fmt.Sprintf("NewICDeviceBrowserDelegate: %v", err))
 	}
-
-	instance := objc.ID(cls).Send(objc.RegisterName("alloc")).Send(objc.RegisterName("init"))
 	return ICDeviceBrowserDelegateObjectFromID(instance)
 }
+
+// delegateClassICDeviceBrowserDelegate holds the Objective-C classes behind
+// [NewICDeviceBrowserDelegate]. Its methods are shared by every object and find the
+// object's [ICDeviceBrowserDelegateConfig] with [objc.DelegateConfig].
+var delegateClassICDeviceBrowserDelegate = objc.NewDelegateClass("ICDeviceBrowserDelegate",
+	objc.DelegateMethod{
+		Selector: "deviceBrowser:didAddDevice:moreComing:",
+		Fn: func(self objc.ID, _cmd objc.SEL, browserID objc.ID, deviceID objc.ID, moreComing bool) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*ICDeviceBrowserDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.DeviceBrowserDidAddDeviceMoreComing == nil {
+				return
+			}
+			fn := _delegateConfig.DeviceBrowserDidAddDeviceMoreComing
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("ICDeviceBrowserDelegate", "deviceBrowser:didAddDevice:moreComing:")
+				}
+			}()
+			browser := ICDeviceBrowserFromID(browserID)
+			device := ICDeviceFromID(deviceID)
+			fn(browser, device, moreComing)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "deviceBrowser:didRemoveDevice:moreGoing:",
+		Fn: func(self objc.ID, _cmd objc.SEL, browserID objc.ID, deviceID objc.ID, moreGoing bool) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*ICDeviceBrowserDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.DeviceBrowserDidRemoveDeviceMoreGoing == nil {
+				return
+			}
+			fn := _delegateConfig.DeviceBrowserDidRemoveDeviceMoreGoing
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("ICDeviceBrowserDelegate", "deviceBrowser:didRemoveDevice:moreGoing:")
+				}
+			}()
+			browser := ICDeviceBrowserFromID(browserID)
+			device := ICDeviceFromID(deviceID)
+			fn(browser, device, moreGoing)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "deviceBrowserDidEnumerateLocalDevices:",
+		Fn: func(self objc.ID, _cmd objc.SEL, browserID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*ICDeviceBrowserDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.DeviceBrowserDidEnumerateLocalDevices == nil {
+				return
+			}
+			fn := _delegateConfig.DeviceBrowserDidEnumerateLocalDevices
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("ICDeviceBrowserDelegate", "deviceBrowserDidEnumerateLocalDevices:")
+				}
+			}()
+			browser := ICDeviceBrowserFromID(browserID)
+			fn(browser)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "deviceBrowser:requestsSelectDevice:",
+		Fn: func(self objc.ID, _cmd objc.SEL, browserID objc.ID, deviceID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*ICDeviceBrowserDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.DeviceBrowserRequestsSelectDevice == nil {
+				return
+			}
+			fn := _delegateConfig.DeviceBrowserRequestsSelectDevice
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("ICDeviceBrowserDelegate", "deviceBrowser:requestsSelectDevice:")
+				}
+			}()
+			browser := ICDeviceBrowserFromID(browserID)
+			device := ICDeviceFromID(deviceID)
+			fn(browser, device)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "deviceBrowser:deviceDidChangeName:",
+		Fn: func(self objc.ID, _cmd objc.SEL, browserID objc.ID, deviceID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*ICDeviceBrowserDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.DeviceBrowserDeviceDidChangeName == nil {
+				return
+			}
+			fn := _delegateConfig.DeviceBrowserDeviceDidChangeName
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("ICDeviceBrowserDelegate", "deviceBrowser:deviceDidChangeName:")
+				}
+			}()
+			browser := ICDeviceBrowserFromID(browserID)
+			device := ICDeviceFromID(deviceID)
+			fn(browser, device)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "deviceBrowser:deviceDidChangeSharingState:",
+		Fn: func(self objc.ID, _cmd objc.SEL, browserID objc.ID, deviceID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*ICDeviceBrowserDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.DeviceBrowserDeviceDidChangeSharingState == nil {
+				return
+			}
+			fn := _delegateConfig.DeviceBrowserDeviceDidChangeSharingState
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("ICDeviceBrowserDelegate", "deviceBrowser:deviceDidChangeSharingState:")
+				}
+			}()
+			browser := ICDeviceBrowserFromID(browserID)
+			device := ICDeviceFromID(deviceID)
+			fn(browser, device)
+			_delegateDone = true
+		},
+	},
+)

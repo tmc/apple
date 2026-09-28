@@ -106,6 +106,13 @@ func NewVZVirtioConsoleDeviceConfiguration() VZVirtioConsoleDeviceConfiguration 
 	return rv
 }
 
+// Deprecated: Use [NewVZVirtioConsoleDeviceConfiguration] instead.
+//
+//go:fix inline
+func NewVirtioConsoleDeviceConfiguration() VZVirtioConsoleDeviceConfiguration {
+	return NewVZVirtioConsoleDeviceConfiguration()
+}
+
 // The list of Virtio port configurations.
 //
 // See: https://developer.apple.com/documentation/Virtualization/VZVirtioConsoleDeviceConfiguration/ports

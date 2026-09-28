@@ -173,6 +173,13 @@ func NewAVSampleBufferRenderSynchronizer() AVSampleBufferRenderSynchronizer {
 	return rv
 }
 
+// Deprecated: Use [NewAVSampleBufferRenderSynchronizer] instead.
+//
+//go:fix inline
+func NewSampleBufferRenderSynchronizer() AVSampleBufferRenderSynchronizer {
+	return NewAVSampleBufferRenderSynchronizer()
+}
+
 // Adds a renderer to the list of renderers under the synchronizer’s
 // control.
 //

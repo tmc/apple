@@ -129,6 +129,13 @@ func NewVZFileSerialPortAttachment() VZFileSerialPortAttachment {
 	return rv
 }
 
+// Deprecated: Use [NewVZFileSerialPortAttachment] instead.
+//
+//go:fix inline
+func NewFileSerialPortAttachment() VZFileSerialPortAttachment {
+	return NewVZFileSerialPortAttachment()
+}
+
 // Creates a file-based serial port attachment object.
 //
 // url: The URL of a file on the local file system. The specified file must be
@@ -144,7 +151,7 @@ func NewVZFileSerialPortAttachment() VZFileSerialPortAttachment {
 // failed.
 //
 // See: https://developer.apple.com/documentation/Virtualization/VZFileSerialPortAttachment/init(url:append:)
-func NewFileSerialPortAttachmentWithURLAppendError(url foundation.NSURL, shouldAppend bool) (VZFileSerialPortAttachment, error) {
+func NewVZFileSerialPortAttachmentWithURLAppendError(url foundation.NSURL, shouldAppend bool) (VZFileSerialPortAttachment, error) {
 	var errorPtr objc.ID
 	instance := getVZFileSerialPortAttachmentClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithURL:append:error:"), url, shouldAppend, unsafe.Pointer(&errorPtr))
@@ -156,6 +163,13 @@ func NewFileSerialPortAttachmentWithURLAppendError(url foundation.NSURL, shouldA
 		return VZFileSerialPortAttachment{}, objc.ErrInitFailed
 	}
 	return VZFileSerialPortAttachmentFromID(rv), nil
+}
+
+// Deprecated: Use [NewVZFileSerialPortAttachmentWithURLAppendError] instead.
+//
+//go:fix inline
+func NewFileSerialPortAttachmentWithURLAppendError(url foundation.NSURL, shouldAppend bool) (VZFileSerialPortAttachment, error) {
+	return NewVZFileSerialPortAttachmentWithURLAppendError(url, shouldAppend)
 }
 
 // Creates a file-based serial port attachment object.

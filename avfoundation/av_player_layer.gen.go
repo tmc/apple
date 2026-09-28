@@ -176,6 +176,13 @@ func NewAVPlayerLayer() AVPlayerLayer {
 	return rv
 }
 
+// Deprecated: Use [NewAVPlayerLayer] instead.
+//
+//go:fix inline
+func NewPlayerLayer() AVPlayerLayer {
+	return NewAVPlayerLayer()
+}
+
 // Creates a layer object to present the visual contents of a player’s
 // current item.
 //
@@ -190,9 +197,16 @@ func NewAVPlayerLayer() AVPlayerLayer {
 // You may create an arbitrary number of layers for the same player object.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVPlayerLayer/init(player:)
-func NewPlayerLayerWithPlayer(player IAVPlayer) AVPlayerLayer {
+func NewAVPlayerLayerWithPlayer(player IAVPlayer) AVPlayerLayer {
 	rv := objc.Send[objc.ID](objc.ID(getAVPlayerLayerClass().class), objc.Sel("playerLayerWithPlayer:"), player)
 	return AVPlayerLayerFromID(rv)
+}
+
+// Deprecated: Use [NewAVPlayerLayerWithPlayer] instead.
+//
+//go:fix inline
+func NewPlayerLayerWithPlayer(player IAVPlayer) AVPlayerLayer {
+	return NewAVPlayerLayerWithPlayer(player)
 }
 
 // Starts displaying a caption preview with the specified accessibility

@@ -99,6 +99,13 @@ func NewICScannerFeatureBoolean() ICScannerFeatureBoolean {
 	return rv
 }
 
+// Deprecated: Use [NewICScannerFeatureBoolean] instead.
+//
+//go:fix inline
+func NewScannerFeatureBoolean() ICScannerFeatureBoolean {
+	return NewICScannerFeatureBoolean()
+}
+
 // See: https://developer.apple.com/documentation/ImageCaptureCore/ICScannerFeatureBoolean/value
 func (s ICScannerFeatureBoolean) Value() bool {
 	rv := objc.Send[bool](s.ID, objc.Sel("value"))

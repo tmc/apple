@@ -92,3 +92,10 @@ func NewAVPlayerItemSampleBufferOutputConfiguration() AVPlayerItemSampleBufferOu
 	rv := objc.Send[AVPlayerItemSampleBufferOutputConfiguration](objc.ID(class.class), objc.Sel("new"))
 	return rv
 }
+
+// Deprecated: Use [NewAVPlayerItemSampleBufferOutputConfiguration] instead.
+//
+//go:fix inline
+func NewPlayerItemSampleBufferOutputConfiguration() AVPlayerItemSampleBufferOutputConfiguration {
+	return NewAVPlayerItemSampleBufferOutputConfiguration()
+}

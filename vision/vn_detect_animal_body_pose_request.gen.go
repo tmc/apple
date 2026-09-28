@@ -91,6 +91,13 @@ func NewVNDetectAnimalBodyPoseRequest() VNDetectAnimalBodyPoseRequest {
 	return rv
 }
 
+// Deprecated: Use [NewVNDetectAnimalBodyPoseRequest] instead.
+//
+//go:fix inline
+func NewDetectAnimalBodyPoseRequest() VNDetectAnimalBodyPoseRequest {
+	return NewVNDetectAnimalBodyPoseRequest()
+}
+
 // Creates a new Vision request with an optional completion handler.
 //
 // completionHandler: The block to invoke after the request finishes processing.
@@ -102,11 +109,18 @@ func NewVNDetectAnimalBodyPoseRequest() VNDetectAnimalBodyPoseRequest {
 // [VNImageRequestHandler.PerformRequestsError].
 //
 // See: https://developer.apple.com/documentation/Vision/VNRequest/init(completionHandler:)
-func NewDetectAnimalBodyPoseRequestWithCompletionHandler(completionHandler VNRequestErrorHandler) VNDetectAnimalBodyPoseRequest {
+func NewVNDetectAnimalBodyPoseRequestWithCompletionHandler(completionHandler VNRequestErrorHandler) VNDetectAnimalBodyPoseRequest {
 	_block0, _ := NewVNRequestErrorBlock(completionHandler)
 	instance := getVNDetectAnimalBodyPoseRequestClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCompletionHandler:"), _block0)
 	return VNDetectAnimalBodyPoseRequestFromID(rv)
+}
+
+// Deprecated: Use [NewVNDetectAnimalBodyPoseRequestWithCompletionHandler] instead.
+//
+//go:fix inline
+func NewDetectAnimalBodyPoseRequestWithCompletionHandler(completionHandler VNRequestErrorHandler) VNDetectAnimalBodyPoseRequest {
+	return NewVNDetectAnimalBodyPoseRequestWithCompletionHandler(completionHandler)
 }
 
 // Retrieves the joint names the request supports.

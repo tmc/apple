@@ -175,6 +175,13 @@ func (o ICCameraDeviceDelegateObject) CameraDeviceDidReceivePTPEvent(camera IICC
 	objc.Send[struct{}](o.ID, objc.Sel("cameraDevice:didReceivePTPEvent:"), camera, eventData)
 }
 
+// Tells the client when an object is added to the device.
+//
+// See: https://developer.apple.com/documentation/ImageCaptureCore/ICCameraDeviceDelegate/cameraDevice(_:didAdd:)-9pnzo
+func (o ICCameraDeviceDelegateObject) CameraDeviceDidAddItem(camera IICCameraDevice, item IICCameraItem) {
+	objc.Send[struct{}](o.ID, objc.Sel("cameraDevice:didAddItem:"), camera, item)
+}
+
 // Tells the client when the camera completes a delete operation.
 //
 // # Discussion
@@ -184,6 +191,13 @@ func (o ICCameraDeviceDelegateObject) CameraDeviceDidReceivePTPEvent(camera IICC
 // See: https://developer.apple.com/documentation/ImageCaptureCore/ICCameraDeviceDelegate/cameraDevice(_:didCompleteDeleteFilesWithError:)
 func (o ICCameraDeviceDelegateObject) CameraDeviceDidCompleteDeleteFilesWithError(camera IICCameraDevice, error_ foundation.NSError) {
 	objc.Send[struct{}](o.ID, objc.Sel("cameraDevice:didCompleteDeleteFilesWithError:"), camera, error_)
+}
+
+// Tells the client when an object is removed from the device.
+//
+// See: https://developer.apple.com/documentation/ImageCaptureCore/ICCameraDeviceDelegate/cameraDevice(_:didRemove:)-9rz34
+func (o ICCameraDeviceDelegateObject) CameraDeviceDidRemoveItem(camera IICCameraDevice, item IICCameraItem) {
+	objc.Send[struct{}](o.ID, objc.Sel("cameraDevice:didRemoveItem:"), camera, item)
 }
 
 // Tells the client when the camera is about to execute queued requests for
@@ -199,6 +213,26 @@ func (o ICCameraDeviceDelegateObject) CameraDeviceDidCompleteDeleteFilesWithErro
 func (o ICCameraDeviceDelegateObject) CameraDeviceShouldGetMetadataOfItem(cameraDevice IICCameraDevice, item IICCameraItem) bool {
 	rv := objc.Send[bool](o.ID, objc.Sel("cameraDevice:shouldGetMetadataOfItem:"), cameraDevice, item)
 	return rv
+}
+
+// Tells the client when the metadata requested for an item on a camera is
+// available.
+//
+// See: https://developer.apple.com/documentation/ImageCaptureCore/ICCameraDeviceDelegate/cameraDevice(_:didReceiveMetadataFor:)
+func (o ICCameraDeviceDelegateObject) CameraDeviceDidReceiveMetadataForItem(camera IICCameraDevice, item IICCameraItem) {
+	objc.Send[struct{}](o.ID, objc.Sel("cameraDevice:didReceiveMetadataForItem:"), camera, item)
+}
+
+// Tells the client when the requested thumbnail is available.
+//
+// # Discussion
+//
+// This method is deprecated. Use
+// [CameraDeviceDidReceiveThumbnailForItemError] instead.
+//
+// See: https://developer.apple.com/documentation/ImageCaptureCore/ICCameraDeviceDelegate/cameraDevice(_:didReceiveThumbnailFor:)
+func (o ICCameraDeviceDelegateObject) CameraDeviceDidReceiveThumbnailForItem(camera IICCameraDevice, item IICCameraItem) {
+	objc.Send[struct{}](o.ID, objc.Sel("cameraDevice:didReceiveThumbnailForItem:"), camera, item)
 }
 
 // Tells the client when the camera is about to execute queued requests for
@@ -317,6 +351,20 @@ func (o ICCameraDeviceDelegateObject) DeviceDidChangeName(device IICDevice) {
 	objc.Send[struct{}](o.ID, objc.Sel("deviceDidChangeName:"), device)
 }
 
+// Tells the delegate when the sharing state of a device changes.
+//
+// # Discussion
+//
+// Any Image Capture client application can choose to share the device over
+// the network using the sharing or webSharing facility in Image Capture.
+//
+// Execution of the delegate callback occurs on the main thread.
+//
+// See: https://developer.apple.com/documentation/ImageCaptureCore/ICDeviceDelegate/deviceDidChangeSharingState(_:)
+func (o ICCameraDeviceDelegateObject) DeviceDidChangeSharingState(device IICDevice) {
+	objc.Send[struct{}](o.ID, objc.Sel("deviceDidChangeSharingState:"), device)
+}
+
 // ICCameraDeviceDelegateConfig holds optional typed callbacks for [ICCameraDeviceDelegate] methods.
 // Set non-nil fields to register the corresponding Objective-C delegate method.
 // Methods with nil callbacks are not registered, so [NSObject.RespondsToSelector]
@@ -350,17 +398,28 @@ type ICCameraDeviceDelegateConfig struct {
 	DeviceDidBecomeReadyWithCompleteContentCatalog func(device ICCameraDevice)
 	// CameraDeviceDidReceiveMetadataForItemError — Tells the client when the metadata requested for an item on a camera is available.
 	CameraDeviceDidReceiveMetadataForItemError func(camera ICCameraDevice, metadata foundation.INSDictionary, item ICCameraItem, error_ foundation.NSError)
+	// CameraDeviceDidAddItem — Tells the client when an object is added to the device.
+	CameraDeviceDidAddItem func(camera ICCameraDevice, item ICCameraItem)
+	// CameraDeviceDidRemoveItem — Tells the client when an object is removed from the device.
+	CameraDeviceDidRemoveItem func(camera ICCameraDevice, item ICCameraItem)
 	// CameraDeviceShouldGetMetadataOfItem — Tells the client when the camera is about to execute queued requests for the metadata of a specific item.
 	CameraDeviceShouldGetMetadataOfItem func(cameraDevice ICCameraDevice, item ICCameraItem) bool
+	// CameraDeviceDidReceiveMetadataForItem — Tells the client when the metadata requested for an item on a camera is available.
+	CameraDeviceDidReceiveMetadataForItem func(camera ICCameraDevice, item ICCameraItem)
+	// CameraDeviceDidReceiveThumbnailForItem — Tells the client when the requested thumbnail is available.
+	CameraDeviceDidReceiveThumbnailForItem func(camera ICCameraDevice, item ICCameraItem)
 	// CameraDeviceShouldGetThumbnailOfItem — Tells the client when the camera is about to execute queued requests for the thumbnail of a specific item.
 	CameraDeviceShouldGetThumbnailOfItem func(cameraDevice ICCameraDevice, item ICCameraItem) bool
 }
 
 // NewICCameraDeviceDelegate creates an Objective-C object implementing the [ICCameraDeviceDelegate] protocol.
 //
-// Each call registers a unique Objective-C class containing only the methods
-// set in config. This means [NSObject.RespondsToSelector] works correctly
-// for optional delegate methods — only non-nil callbacks are registered.
+// The object implements only the methods set in config, so
+// [NSObject.RespondsToSelector] reports optional delegate methods
+// accurately. Objects with the same set of methods share one Objective-C
+// class, registered on first use, so creating many of them costs no
+// class or callback registration. The caller owns the returned object;
+// config is dropped when it deallocates.
 //
 // The returned [ICCameraDeviceDelegateObject] satisfies the [ICCameraDeviceDelegate] interface
 // and can be passed directly to SetDelegate and similar methods.
@@ -369,240 +428,354 @@ type ICCameraDeviceDelegateConfig struct {
 //
 // [Apple Documentation]: https://developer.apple.com/documentation/imagecapturecore/iccameradevicedelegate
 func NewICCameraDeviceDelegate(config ICCameraDeviceDelegateConfig) ICCameraDeviceDelegateObject {
-	n := delegateClassCounter.Add(1)
-	className := fmt.Sprintf("GoICCameraDeviceDelegate_%d", n)
-
-	var methods []objc.MethodDef
-
-	if config.DeviceDidBecomeReadyWithCompleteContentCatalog != nil {
-		fn := config.DeviceDidBecomeReadyWithCompleteContentCatalog
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("deviceDidBecomeReadyWithCompleteContentCatalog:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, deviceID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("ICCameraDeviceDelegate", "deviceDidBecomeReadyWithCompleteContentCatalog:")
-					}
-				}()
-				device := ICCameraDeviceFromID(deviceID)
-				fn(device)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.CameraDeviceDidReceiveMetadataForItemError != nil {
-		fn := config.CameraDeviceDidReceiveMetadataForItemError
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("cameraDevice:didReceiveMetadata:forItem:error:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, cameraID objc.ID, metadataID objc.ID, itemID objc.ID, error_ID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("ICCameraDeviceDelegate", "cameraDevice:didReceiveMetadata:forItem:error:")
-					}
-				}()
-				camera := ICCameraDeviceFromID(cameraID)
-				metadata := foundation.NSDictionaryFromID(metadataID)
-				item := ICCameraItemFromID(itemID)
-				error_ := foundation.NSErrorFromID(error_ID)
-				fn(camera, metadata, item, error_)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.CameraDeviceDidChangeCapability != nil {
-		fn := config.CameraDeviceDidChangeCapability
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("cameraDeviceDidChangeCapability:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, cameraID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("ICCameraDeviceDelegate", "cameraDeviceDidChangeCapability:")
-					}
-				}()
-				camera := ICCameraDeviceFromID(cameraID)
-				fn(camera)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.CameraDeviceDidEnableAccessRestriction != nil {
-		fn := config.CameraDeviceDidEnableAccessRestriction
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("cameraDeviceDidEnableAccessRestriction:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, deviceID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("ICCameraDeviceDelegate", "cameraDeviceDidEnableAccessRestriction:")
-					}
-				}()
-				device := ICDeviceFromID(deviceID)
-				fn(device)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.CameraDeviceDidRemoveAccessRestriction != nil {
-		fn := config.CameraDeviceDidRemoveAccessRestriction
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("cameraDeviceDidRemoveAccessRestriction:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, deviceID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("ICCameraDeviceDelegate", "cameraDeviceDidRemoveAccessRestriction:")
-					}
-				}()
-				device := ICDeviceFromID(deviceID)
-				fn(device)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.CameraDeviceDidReceivePTPEvent != nil {
-		fn := config.CameraDeviceDidReceivePTPEvent
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("cameraDevice:didReceivePTPEvent:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, cameraID objc.ID, eventDataID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("ICCameraDeviceDelegate", "cameraDevice:didReceivePTPEvent:")
-					}
-				}()
-				camera := ICCameraDeviceFromID(cameraID)
-				eventData := foundation.NSDataFromID(eventDataID)
-				fn(camera, eventData)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.CameraDeviceDidCompleteDeleteFilesWithError != nil {
-		fn := config.CameraDeviceDidCompleteDeleteFilesWithError
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("cameraDevice:didCompleteDeleteFilesWithError:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, cameraID objc.ID, error_ID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("ICCameraDeviceDelegate", "cameraDevice:didCompleteDeleteFilesWithError:")
-					}
-				}()
-				camera := ICCameraDeviceFromID(cameraID)
-				error_ := foundation.NSErrorFromID(error_ID)
-				fn(camera, error_)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.CameraDeviceShouldGetMetadataOfItem != nil {
-		fn := config.CameraDeviceShouldGetMetadataOfItem
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("cameraDevice:shouldGetMetadataOfItem:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, cameraDeviceID objc.ID, itemID objc.ID) bool {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("ICCameraDeviceDelegate", "cameraDevice:shouldGetMetadataOfItem:")
-					}
-				}()
-				cameraDevice := ICCameraDeviceFromID(cameraDeviceID)
-				item := ICCameraItemFromID(itemID)
-				_delegateResult := fn(cameraDevice, item)
-				_delegateDone = true
-				return _delegateResult
-			},
-		})
-	}
-
-	if config.CameraDeviceShouldGetThumbnailOfItem != nil {
-		fn := config.CameraDeviceShouldGetThumbnailOfItem
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("cameraDevice:shouldGetThumbnailOfItem:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, cameraDeviceID objc.ID, itemID objc.ID) bool {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("ICCameraDeviceDelegate", "cameraDevice:shouldGetThumbnailOfItem:")
-					}
-				}()
-				cameraDevice := ICCameraDeviceFromID(cameraDeviceID)
-				item := ICCameraItemFromID(itemID)
-				_delegateResult := fn(cameraDevice, item)
-				_delegateDone = true
-				return _delegateResult
-			},
-		})
-	}
-
-	nsObjectClass := objc.GetClass("NSObject")
-	proto := objc.GetProtocol("ICCameraDeviceDelegate")
-
-	var protocols []*objc.Protocol
-	if proto != nil {
-		protocols = append(protocols, proto)
-	}
-
-	cls, err := objc.RegisterClass(className, nsObjectClass, protocols, nil, methods)
+	instance, err := delegateClassICCameraDeviceDelegate.New(&config, []bool{
+		config.DeviceDidBecomeReadyWithCompleteContentCatalog != nil,
+		config.CameraDeviceDidReceiveMetadataForItemError != nil,
+		config.CameraDeviceDidChangeCapability != nil,
+		config.CameraDeviceDidEnableAccessRestriction != nil,
+		config.CameraDeviceDidRemoveAccessRestriction != nil,
+		config.CameraDeviceDidReceivePTPEvent != nil,
+		config.CameraDeviceDidAddItem != nil,
+		config.CameraDeviceDidCompleteDeleteFilesWithError != nil,
+		config.CameraDeviceDidRemoveItem != nil,
+		config.CameraDeviceShouldGetMetadataOfItem != nil,
+		config.CameraDeviceDidReceiveMetadataForItem != nil,
+		config.CameraDeviceDidReceiveThumbnailForItem != nil,
+		config.CameraDeviceShouldGetThumbnailOfItem != nil,
+	})
 	if err != nil {
-		panic(fmt.Sprintf("NewICCameraDeviceDelegate: RegisterClass %s: %v", className, err))
+		panic(fmt.Sprintf("NewICCameraDeviceDelegate: %v", err))
 	}
-
-	instance := objc.ID(cls).Send(objc.RegisterName("alloc")).Send(objc.RegisterName("init"))
 	return ICCameraDeviceDelegateObjectFromID(instance)
 }
+
+// delegateClassICCameraDeviceDelegate holds the Objective-C classes behind
+// [NewICCameraDeviceDelegate]. Its methods are shared by every object and find the
+// object's [ICCameraDeviceDelegateConfig] with [objc.DelegateConfig].
+var delegateClassICCameraDeviceDelegate = objc.NewDelegateClass("ICCameraDeviceDelegate",
+	objc.DelegateMethod{
+		Selector: "deviceDidBecomeReadyWithCompleteContentCatalog:",
+		Fn: func(self objc.ID, _cmd objc.SEL, deviceID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*ICCameraDeviceDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.DeviceDidBecomeReadyWithCompleteContentCatalog == nil {
+				return
+			}
+			fn := _delegateConfig.DeviceDidBecomeReadyWithCompleteContentCatalog
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("ICCameraDeviceDelegate", "deviceDidBecomeReadyWithCompleteContentCatalog:")
+				}
+			}()
+			device := ICCameraDeviceFromID(deviceID)
+			fn(device)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "cameraDevice:didReceiveMetadata:forItem:error:",
+		Fn: func(self objc.ID, _cmd objc.SEL, cameraID objc.ID, metadataID objc.ID, itemID objc.ID, error_ID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*ICCameraDeviceDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.CameraDeviceDidReceiveMetadataForItemError == nil {
+				return
+			}
+			fn := _delegateConfig.CameraDeviceDidReceiveMetadataForItemError
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("ICCameraDeviceDelegate", "cameraDevice:didReceiveMetadata:forItem:error:")
+				}
+			}()
+			camera := ICCameraDeviceFromID(cameraID)
+			metadata := foundation.NSDictionaryFromID(metadataID)
+			item := ICCameraItemFromID(itemID)
+			error_ := foundation.NSErrorFromID(error_ID)
+			fn(camera, metadata, item, error_)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "cameraDeviceDidChangeCapability:",
+		Fn: func(self objc.ID, _cmd objc.SEL, cameraID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*ICCameraDeviceDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.CameraDeviceDidChangeCapability == nil {
+				return
+			}
+			fn := _delegateConfig.CameraDeviceDidChangeCapability
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("ICCameraDeviceDelegate", "cameraDeviceDidChangeCapability:")
+				}
+			}()
+			camera := ICCameraDeviceFromID(cameraID)
+			fn(camera)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "cameraDeviceDidEnableAccessRestriction:",
+		Fn: func(self objc.ID, _cmd objc.SEL, deviceID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*ICCameraDeviceDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.CameraDeviceDidEnableAccessRestriction == nil {
+				return
+			}
+			fn := _delegateConfig.CameraDeviceDidEnableAccessRestriction
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("ICCameraDeviceDelegate", "cameraDeviceDidEnableAccessRestriction:")
+				}
+			}()
+			device := ICDeviceFromID(deviceID)
+			fn(device)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "cameraDeviceDidRemoveAccessRestriction:",
+		Fn: func(self objc.ID, _cmd objc.SEL, deviceID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*ICCameraDeviceDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.CameraDeviceDidRemoveAccessRestriction == nil {
+				return
+			}
+			fn := _delegateConfig.CameraDeviceDidRemoveAccessRestriction
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("ICCameraDeviceDelegate", "cameraDeviceDidRemoveAccessRestriction:")
+				}
+			}()
+			device := ICDeviceFromID(deviceID)
+			fn(device)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "cameraDevice:didReceivePTPEvent:",
+		Fn: func(self objc.ID, _cmd objc.SEL, cameraID objc.ID, eventDataID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*ICCameraDeviceDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.CameraDeviceDidReceivePTPEvent == nil {
+				return
+			}
+			fn := _delegateConfig.CameraDeviceDidReceivePTPEvent
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("ICCameraDeviceDelegate", "cameraDevice:didReceivePTPEvent:")
+				}
+			}()
+			camera := ICCameraDeviceFromID(cameraID)
+			eventData := foundation.NSDataFromID(eventDataID)
+			fn(camera, eventData)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "cameraDevice:didAddItem:",
+		Fn: func(self objc.ID, _cmd objc.SEL, cameraID objc.ID, itemID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*ICCameraDeviceDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.CameraDeviceDidAddItem == nil {
+				return
+			}
+			fn := _delegateConfig.CameraDeviceDidAddItem
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("ICCameraDeviceDelegate", "cameraDevice:didAddItem:")
+				}
+			}()
+			camera := ICCameraDeviceFromID(cameraID)
+			item := ICCameraItemFromID(itemID)
+			fn(camera, item)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "cameraDevice:didCompleteDeleteFilesWithError:",
+		Fn: func(self objc.ID, _cmd objc.SEL, cameraID objc.ID, error_ID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*ICCameraDeviceDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.CameraDeviceDidCompleteDeleteFilesWithError == nil {
+				return
+			}
+			fn := _delegateConfig.CameraDeviceDidCompleteDeleteFilesWithError
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("ICCameraDeviceDelegate", "cameraDevice:didCompleteDeleteFilesWithError:")
+				}
+			}()
+			camera := ICCameraDeviceFromID(cameraID)
+			error_ := foundation.NSErrorFromID(error_ID)
+			fn(camera, error_)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "cameraDevice:didRemoveItem:",
+		Fn: func(self objc.ID, _cmd objc.SEL, cameraID objc.ID, itemID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*ICCameraDeviceDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.CameraDeviceDidRemoveItem == nil {
+				return
+			}
+			fn := _delegateConfig.CameraDeviceDidRemoveItem
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("ICCameraDeviceDelegate", "cameraDevice:didRemoveItem:")
+				}
+			}()
+			camera := ICCameraDeviceFromID(cameraID)
+			item := ICCameraItemFromID(itemID)
+			fn(camera, item)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "cameraDevice:shouldGetMetadataOfItem:",
+		Fn: func(self objc.ID, _cmd objc.SEL, cameraDeviceID objc.ID, itemID objc.ID) (_delegateResult bool) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*ICCameraDeviceDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.CameraDeviceShouldGetMetadataOfItem == nil {
+				return
+			}
+			fn := _delegateConfig.CameraDeviceShouldGetMetadataOfItem
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("ICCameraDeviceDelegate", "cameraDevice:shouldGetMetadataOfItem:")
+				}
+			}()
+			cameraDevice := ICCameraDeviceFromID(cameraDeviceID)
+			item := ICCameraItemFromID(itemID)
+			_delegateResult = fn(cameraDevice, item)
+			_delegateDone = true
+			return _delegateResult
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "cameraDevice:didReceiveMetadataForItem:",
+		Fn: func(self objc.ID, _cmd objc.SEL, cameraID objc.ID, itemID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*ICCameraDeviceDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.CameraDeviceDidReceiveMetadataForItem == nil {
+				return
+			}
+			fn := _delegateConfig.CameraDeviceDidReceiveMetadataForItem
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("ICCameraDeviceDelegate", "cameraDevice:didReceiveMetadataForItem:")
+				}
+			}()
+			camera := ICCameraDeviceFromID(cameraID)
+			item := ICCameraItemFromID(itemID)
+			fn(camera, item)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "cameraDevice:didReceiveThumbnailForItem:",
+		Fn: func(self objc.ID, _cmd objc.SEL, cameraID objc.ID, itemID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*ICCameraDeviceDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.CameraDeviceDidReceiveThumbnailForItem == nil {
+				return
+			}
+			fn := _delegateConfig.CameraDeviceDidReceiveThumbnailForItem
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("ICCameraDeviceDelegate", "cameraDevice:didReceiveThumbnailForItem:")
+				}
+			}()
+			camera := ICCameraDeviceFromID(cameraID)
+			item := ICCameraItemFromID(itemID)
+			fn(camera, item)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "cameraDevice:shouldGetThumbnailOfItem:",
+		Fn: func(self objc.ID, _cmd objc.SEL, cameraDeviceID objc.ID, itemID objc.ID) (_delegateResult bool) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*ICCameraDeviceDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.CameraDeviceShouldGetThumbnailOfItem == nil {
+				return
+			}
+			fn := _delegateConfig.CameraDeviceShouldGetThumbnailOfItem
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("ICCameraDeviceDelegate", "cameraDevice:shouldGetThumbnailOfItem:")
+				}
+			}()
+			cameraDevice := ICCameraDeviceFromID(cameraDeviceID)
+			item := ICCameraItemFromID(itemID)
+			_delegateResult = fn(cameraDevice, item)
+			_delegateDone = true
+			return _delegateResult
+		},
+	},
+)

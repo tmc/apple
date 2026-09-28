@@ -207,6 +207,20 @@ func (o ICScannerDeviceDelegateObject) DeviceDidChangeName(device IICDevice) {
 	objc.Send[struct{}](o.ID, objc.Sel("deviceDidChangeName:"), device)
 }
 
+// Tells the delegate when the sharing state of a device changes.
+//
+// # Discussion
+//
+// Any Image Capture client application can choose to share the device over
+// the network using the sharing or webSharing facility in Image Capture.
+//
+// Execution of the delegate callback occurs on the main thread.
+//
+// See: https://developer.apple.com/documentation/ImageCaptureCore/ICDeviceDelegate/deviceDidChangeSharingState(_:)
+func (o ICScannerDeviceDelegateObject) DeviceDidChangeSharingState(device IICDevice) {
+	objc.Send[struct{}](o.ID, objc.Sel("deviceDidChangeSharingState:"), device)
+}
+
 // ICScannerDeviceDelegateConfig holds optional typed callbacks for [ICScannerDeviceDelegate] methods.
 // Set non-nil fields to register the corresponding Objective-C delegate method.
 // Methods with nil callbacks are not registered, so [NSObject.RespondsToSelector]
@@ -238,9 +252,12 @@ type ICScannerDeviceDelegateConfig struct {
 
 // NewICScannerDeviceDelegate creates an Objective-C object implementing the [ICScannerDeviceDelegate] protocol.
 //
-// Each call registers a unique Objective-C class containing only the methods
-// set in config. This means [NSObject.RespondsToSelector] works correctly
-// for optional delegate methods — only non-nil callbacks are registered.
+// The object implements only the methods set in config, so
+// [NSObject.RespondsToSelector] reports optional delegate methods
+// accurately. Objects with the same set of methods share one Objective-C
+// class, registered on first use, so creating many of them costs no
+// class or callback registration. The caller owns the returned object;
+// config is dropped when it deallocates.
 //
 // The returned [ICScannerDeviceDelegateObject] satisfies the [ICScannerDeviceDelegate] interface
 // and can be passed directly to SetDelegate and similar methods.
@@ -249,168 +266,172 @@ type ICScannerDeviceDelegateConfig struct {
 //
 // [Apple Documentation]: https://developer.apple.com/documentation/imagecapturecore/icscannerdevicedelegate
 func NewICScannerDeviceDelegate(config ICScannerDeviceDelegateConfig) ICScannerDeviceDelegateObject {
-	n := delegateClassCounter.Add(1)
-	className := fmt.Sprintf("GoICScannerDeviceDelegate_%d", n)
-
-	var methods []objc.MethodDef
-
-	if config.ScannerDeviceDidBecomeAvailable != nil {
-		fn := config.ScannerDeviceDidBecomeAvailable
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("scannerDeviceDidBecomeAvailable:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, scannerID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("ICScannerDeviceDelegate", "scannerDeviceDidBecomeAvailable:")
-					}
-				}()
-				scanner := ICScannerDeviceFromID(scannerID)
-				fn(scanner)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.ScannerDeviceDidSelectFunctionalUnitError != nil {
-		fn := config.ScannerDeviceDidSelectFunctionalUnitError
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("scannerDevice:didSelectFunctionalUnit:error:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, scannerID objc.ID, functionalUnitID objc.ID, error_ID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("ICScannerDeviceDelegate", "scannerDevice:didSelectFunctionalUnit:error:")
-					}
-				}()
-				scanner := ICScannerDeviceFromID(scannerID)
-				functionalUnit := ICScannerFunctionalUnitFromID(functionalUnitID)
-				error_ := foundation.NSErrorFromID(error_ID)
-				fn(scanner, functionalUnit, error_)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.ScannerDeviceDidCompleteOverviewScanWithError != nil {
-		fn := config.ScannerDeviceDidCompleteOverviewScanWithError
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("scannerDevice:didCompleteOverviewScanWithError:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, scannerID objc.ID, error_ID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("ICScannerDeviceDelegate", "scannerDevice:didCompleteOverviewScanWithError:")
-					}
-				}()
-				scanner := ICScannerDeviceFromID(scannerID)
-				error_ := foundation.NSErrorFromID(error_ID)
-				fn(scanner, error_)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.ScannerDeviceDidCompleteScanWithError != nil {
-		fn := config.ScannerDeviceDidCompleteScanWithError
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("scannerDevice:didCompleteScanWithError:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, scannerID objc.ID, error_ID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("ICScannerDeviceDelegate", "scannerDevice:didCompleteScanWithError:")
-					}
-				}()
-				scanner := ICScannerDeviceFromID(scannerID)
-				error_ := foundation.NSErrorFromID(error_ID)
-				fn(scanner, error_)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.ScannerDeviceDidScanToBandData != nil {
-		fn := config.ScannerDeviceDidScanToBandData
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("scannerDevice:didScanToBandData:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, scannerID objc.ID, dataID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("ICScannerDeviceDelegate", "scannerDevice:didScanToBandData:")
-					}
-				}()
-				scanner := ICScannerDeviceFromID(scannerID)
-				data := ICScannerBandDataFromID(dataID)
-				fn(scanner, data)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.ScannerDeviceDidScanToURL != nil {
-		fn := config.ScannerDeviceDidScanToURL
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("scannerDevice:didScanToURL:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, scannerID objc.ID, urlID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("ICScannerDeviceDelegate", "scannerDevice:didScanToURL:")
-					}
-				}()
-				scanner := ICScannerDeviceFromID(scannerID)
-				url := foundation.NSURLFromID(urlID)
-				fn(scanner, url)
-				_delegateDone = true
-			},
-		})
-	}
-
-	nsObjectClass := objc.GetClass("NSObject")
-	proto := objc.GetProtocol("ICScannerDeviceDelegate")
-
-	var protocols []*objc.Protocol
-	if proto != nil {
-		protocols = append(protocols, proto)
-	}
-
-	cls, err := objc.RegisterClass(className, nsObjectClass, protocols, nil, methods)
+	instance, err := delegateClassICScannerDeviceDelegate.New(&config, []bool{
+		config.ScannerDeviceDidBecomeAvailable != nil,
+		config.ScannerDeviceDidSelectFunctionalUnitError != nil,
+		config.ScannerDeviceDidCompleteOverviewScanWithError != nil,
+		config.ScannerDeviceDidCompleteScanWithError != nil,
+		config.ScannerDeviceDidScanToBandData != nil,
+		config.ScannerDeviceDidScanToURL != nil,
+	})
 	if err != nil {
-		panic(fmt.Sprintf("NewICScannerDeviceDelegate: RegisterClass %s: %v", className, err))
+		panic(fmt.Sprintf("NewICScannerDeviceDelegate: %v", err))
 	}
-
-	instance := objc.ID(cls).Send(objc.RegisterName("alloc")).Send(objc.RegisterName("init"))
 	return ICScannerDeviceDelegateObjectFromID(instance)
 }
+
+// delegateClassICScannerDeviceDelegate holds the Objective-C classes behind
+// [NewICScannerDeviceDelegate]. Its methods are shared by every object and find the
+// object's [ICScannerDeviceDelegateConfig] with [objc.DelegateConfig].
+var delegateClassICScannerDeviceDelegate = objc.NewDelegateClass("ICScannerDeviceDelegate",
+	objc.DelegateMethod{
+		Selector: "scannerDeviceDidBecomeAvailable:",
+		Fn: func(self objc.ID, _cmd objc.SEL, scannerID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*ICScannerDeviceDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.ScannerDeviceDidBecomeAvailable == nil {
+				return
+			}
+			fn := _delegateConfig.ScannerDeviceDidBecomeAvailable
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("ICScannerDeviceDelegate", "scannerDeviceDidBecomeAvailable:")
+				}
+			}()
+			scanner := ICScannerDeviceFromID(scannerID)
+			fn(scanner)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "scannerDevice:didSelectFunctionalUnit:error:",
+		Fn: func(self objc.ID, _cmd objc.SEL, scannerID objc.ID, functionalUnitID objc.ID, error_ID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*ICScannerDeviceDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.ScannerDeviceDidSelectFunctionalUnitError == nil {
+				return
+			}
+			fn := _delegateConfig.ScannerDeviceDidSelectFunctionalUnitError
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("ICScannerDeviceDelegate", "scannerDevice:didSelectFunctionalUnit:error:")
+				}
+			}()
+			scanner := ICScannerDeviceFromID(scannerID)
+			functionalUnit := ICScannerFunctionalUnitFromID(functionalUnitID)
+			error_ := foundation.NSErrorFromID(error_ID)
+			fn(scanner, functionalUnit, error_)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "scannerDevice:didCompleteOverviewScanWithError:",
+		Fn: func(self objc.ID, _cmd objc.SEL, scannerID objc.ID, error_ID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*ICScannerDeviceDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.ScannerDeviceDidCompleteOverviewScanWithError == nil {
+				return
+			}
+			fn := _delegateConfig.ScannerDeviceDidCompleteOverviewScanWithError
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("ICScannerDeviceDelegate", "scannerDevice:didCompleteOverviewScanWithError:")
+				}
+			}()
+			scanner := ICScannerDeviceFromID(scannerID)
+			error_ := foundation.NSErrorFromID(error_ID)
+			fn(scanner, error_)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "scannerDevice:didCompleteScanWithError:",
+		Fn: func(self objc.ID, _cmd objc.SEL, scannerID objc.ID, error_ID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*ICScannerDeviceDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.ScannerDeviceDidCompleteScanWithError == nil {
+				return
+			}
+			fn := _delegateConfig.ScannerDeviceDidCompleteScanWithError
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("ICScannerDeviceDelegate", "scannerDevice:didCompleteScanWithError:")
+				}
+			}()
+			scanner := ICScannerDeviceFromID(scannerID)
+			error_ := foundation.NSErrorFromID(error_ID)
+			fn(scanner, error_)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "scannerDevice:didScanToBandData:",
+		Fn: func(self objc.ID, _cmd objc.SEL, scannerID objc.ID, dataID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*ICScannerDeviceDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.ScannerDeviceDidScanToBandData == nil {
+				return
+			}
+			fn := _delegateConfig.ScannerDeviceDidScanToBandData
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("ICScannerDeviceDelegate", "scannerDevice:didScanToBandData:")
+				}
+			}()
+			scanner := ICScannerDeviceFromID(scannerID)
+			data := ICScannerBandDataFromID(dataID)
+			fn(scanner, data)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "scannerDevice:didScanToURL:",
+		Fn: func(self objc.ID, _cmd objc.SEL, scannerID objc.ID, urlID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*ICScannerDeviceDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.ScannerDeviceDidScanToURL == nil {
+				return
+			}
+			fn := _delegateConfig.ScannerDeviceDidScanToURL
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("ICScannerDeviceDelegate", "scannerDevice:didScanToURL:")
+				}
+			}()
+			scanner := ICScannerDeviceFromID(scannerID)
+			url := foundation.NSURLFromID(urlID)
+			fn(scanner, url)
+			_delegateDone = true
+		},
+	},
+)

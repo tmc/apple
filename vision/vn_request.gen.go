@@ -166,6 +166,13 @@ func NewVNRequest() VNRequest {
 	return rv
 }
 
+// Deprecated: Use [NewVNRequest] instead.
+//
+//go:fix inline
+func NewRequest() VNRequest {
+	return NewVNRequest()
+}
+
 // Creates a new Vision request with an optional completion handler.
 //
 // completionHandler: The block to invoke after the request finishes processing.
@@ -177,11 +184,18 @@ func NewVNRequest() VNRequest {
 // [VNImageRequestHandler.PerformRequestsError].
 //
 // See: https://developer.apple.com/documentation/Vision/VNRequest/init(completionHandler:)
-func NewRequestWithCompletionHandler(completionHandler VNRequestErrorHandler) VNRequest {
+func NewVNRequestWithCompletionHandler(completionHandler VNRequestErrorHandler) VNRequest {
 	_block0, _ := NewVNRequestErrorBlock(completionHandler)
 	instance := getVNRequestClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCompletionHandler:"), _block0)
 	return VNRequestFromID(rv)
+}
+
+// Deprecated: Use [NewVNRequestWithCompletionHandler] instead.
+//
+//go:fix inline
+func NewRequestWithCompletionHandler(completionHandler VNRequestErrorHandler) VNRequest {
+	return NewVNRequestWithCompletionHandler(completionHandler)
 }
 
 // Creates a new Vision request with an optional completion handler.

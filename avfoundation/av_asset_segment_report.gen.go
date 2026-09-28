@@ -107,6 +107,13 @@ func NewAVAssetSegmentReport() AVAssetSegmentReport {
 	return rv
 }
 
+// Deprecated: Use [NewAVAssetSegmentReport] instead.
+//
+//go:fix inline
+func NewAssetSegmentReport() AVAssetSegmentReport {
+	return NewAVAssetSegmentReport()
+}
+
 // The type of segment data.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVAssetSegmentReport/segmentType

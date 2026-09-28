@@ -99,6 +99,13 @@ func NewICScannerFeatureTemplate() ICScannerFeatureTemplate {
 	return rv
 }
 
+// Deprecated: Use [NewICScannerFeatureTemplate] instead.
+//
+//go:fix inline
+func NewScannerFeatureTemplate() ICScannerFeatureTemplate {
+	return NewICScannerFeatureTemplate()
+}
+
 // See: https://developer.apple.com/documentation/ImageCaptureCore/ICScannerFeatureTemplate/targets
 func (s ICScannerFeatureTemplate) Targets() []foundation.NSArray {
 	rv := objc.Send[[]objc.ID](s.ID, objc.Sel("targets"))

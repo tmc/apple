@@ -111,6 +111,13 @@ func NewAVDelegatingPlaybackCoordinatorSeekCommand() AVDelegatingPlaybackCoordin
 	return rv
 }
 
+// Deprecated: Use [NewAVDelegatingPlaybackCoordinatorSeekCommand] instead.
+//
+//go:fix inline
+func NewDelegatingPlaybackCoordinatorSeekCommand() AVDelegatingPlaybackCoordinatorSeekCommand {
+	return NewAVDelegatingPlaybackCoordinatorSeekCommand()
+}
+
 // A Boolean value that indicates whether the player starts buffering in
 // anticipation of a request to begin playback.
 //

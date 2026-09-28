@@ -117,6 +117,13 @@ func NewVZVirtioSocketListener() VZVirtioSocketListener {
 	return rv
 }
 
+// Deprecated: Use [NewVZVirtioSocketListener] instead.
+//
+//go:fix inline
+func NewVirtioSocketListener() VZVirtioSocketListener {
+	return NewVZVirtioSocketListener()
+}
+
 // The custom object you use to respond to port-based connection attempts.
 //
 // # Discussion

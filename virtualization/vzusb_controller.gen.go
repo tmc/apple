@@ -128,6 +128,13 @@ func NewVZUSBController() VZUSBController {
 	return rv
 }
 
+// Deprecated: Use [NewVZUSBController] instead.
+//
+//go:fix inline
+func NewUSBController() VZUSBController {
+	return NewVZUSBController()
+}
+
 // Attaches a USB device to the controller.
 //
 // device: The USB device to attach.

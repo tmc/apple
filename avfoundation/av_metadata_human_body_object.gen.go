@@ -88,3 +88,10 @@ func NewAVMetadataHumanBodyObject() AVMetadataHumanBodyObject {
 	rv := objc.Send[AVMetadataHumanBodyObject](objc.ID(class.class), objc.Sel("new"))
 	return rv
 }
+
+// Deprecated: Use [NewAVMetadataHumanBodyObject] instead.
+//
+//go:fix inline
+func NewMetadataHumanBodyObject() AVMetadataHumanBodyObject {
+	return NewAVMetadataHumanBodyObject()
+}

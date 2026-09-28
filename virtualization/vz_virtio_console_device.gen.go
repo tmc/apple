@@ -104,6 +104,13 @@ func NewVZVirtioConsoleDevice() VZVirtioConsoleDevice {
 	return rv
 }
 
+// Deprecated: Use [NewVZVirtioConsoleDevice] instead.
+//
+//go:fix inline
+func NewVirtioConsoleDevice() VZVirtioConsoleDevice {
+	return NewVZVirtioConsoleDevice()
+}
+
 // The array of console ports that a specific device uses.
 //
 // See: https://developer.apple.com/documentation/Virtualization/VZVirtioConsoleDevice/ports

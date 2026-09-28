@@ -126,6 +126,13 @@ func NewAVAssetWriterInputGroup() AVAssetWriterInputGroup {
 	return rv
 }
 
+// Deprecated: Use [NewAVAssetWriterInputGroup] instead.
+//
+//go:fix inline
+func NewAssetWriterInputGroup() AVAssetWriterInputGroup {
+	return NewAVAssetWriterInputGroup()
+}
+
 // Creates a group for the asset writer inputs.
 //
 // inputs: The inputs with tracks to arrange into a mutually exclusive group.
@@ -139,10 +146,17 @@ func NewAVAssetWriterInputGroup() AVAssetWriterInputGroup {
 // true, and the value of the other inputs in the group to false.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVAssetWriterInputGroup/init(inputs:defaultInput:)
-func NewAssetWriterInputGroupWithInputsDefaultInput(inputs []AVAssetWriterInput, defaultInput IAVAssetWriterInput) AVAssetWriterInputGroup {
+func NewAVAssetWriterInputGroupWithInputsDefaultInput(inputs []AVAssetWriterInput, defaultInput IAVAssetWriterInput) AVAssetWriterInputGroup {
 	instance := getAVAssetWriterInputGroupClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithInputs:defaultInput:"), objectivec.IObjectSliceToNSArray(inputs), defaultInput)
 	return AVAssetWriterInputGroupFromID(rv)
+}
+
+// Deprecated: Use [NewAVAssetWriterInputGroupWithInputsDefaultInput] instead.
+//
+//go:fix inline
+func NewAssetWriterInputGroupWithInputsDefaultInput(inputs []AVAssetWriterInput, defaultInput IAVAssetWriterInput) AVAssetWriterInputGroup {
+	return NewAVAssetWriterInputGroupWithInputsDefaultInput(inputs, defaultInput)
 }
 
 // Creates a group for the asset writer inputs.

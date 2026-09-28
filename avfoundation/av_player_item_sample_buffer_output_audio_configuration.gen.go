@@ -103,6 +103,13 @@ func NewAVPlayerItemSampleBufferOutputAudioConfiguration() AVPlayerItemSampleBuf
 	return rv
 }
 
+// Deprecated: Use [NewAVPlayerItemSampleBufferOutputAudioConfiguration] instead.
+//
+//go:fix inline
+func NewPlayerItemSampleBufferOutputAudioConfiguration() AVPlayerItemSampleBufferOutputAudioConfiguration {
+	return NewAVPlayerItemSampleBufferOutputAudioConfiguration()
+}
+
 // Indicates the audio format in which the client prefers to receive the
 // output sample buffers.
 //

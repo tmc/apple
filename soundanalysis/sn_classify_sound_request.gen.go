@@ -177,6 +177,13 @@ func NewSNClassifySoundRequest() SNClassifySoundRequest {
 	return rv
 }
 
+// Deprecated: Use [NewSNClassifySoundRequest] instead.
+//
+//go:fix inline
+func NewClassifySoundRequest() SNClassifySoundRequest {
+	return NewSNClassifySoundRequest()
+}
+
 // Creates a request that uses the framework’s built-in sound classification
 // model.
 //
@@ -185,7 +192,7 @@ func NewSNClassifySoundRequest() SNClassifySoundRequest {
 // See: https://developer.apple.com/documentation/SoundAnalysis/SNClassifySoundRequest/init(classifierIdentifier:)
 //
 // [version1]: https://developer.apple.com/documentation/SoundAnalysis/SNClassifierIdentifier/version1
-func NewClassifySoundRequestWithClassifierIdentifierError(classifierIdentifier SNClassifierIdentifier) (SNClassifySoundRequest, error) {
+func NewSNClassifySoundRequestWithClassifierIdentifierError(classifierIdentifier SNClassifierIdentifier) (SNClassifySoundRequest, error) {
 	var errorPtr objc.ID
 	instance := getSNClassifySoundRequestClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithClassifierIdentifier:error:"), objc.String(string(classifierIdentifier)), unsafe.Pointer(&errorPtr))
@@ -197,6 +204,13 @@ func NewClassifySoundRequestWithClassifierIdentifierError(classifierIdentifier S
 		return SNClassifySoundRequest{}, objc.ErrInitFailed
 	}
 	return SNClassifySoundRequestFromID(rv), nil
+}
+
+// Deprecated: Use [NewSNClassifySoundRequestWithClassifierIdentifierError] instead.
+//
+//go:fix inline
+func NewClassifySoundRequestWithClassifierIdentifierError(classifierIdentifier SNClassifierIdentifier) (SNClassifySoundRequest, error) {
+	return NewSNClassifySoundRequestWithClassifierIdentifierError(classifierIdentifier)
 }
 
 // Creates a request that uses a custom sound classification model.
@@ -213,7 +227,7 @@ func NewClassifySoundRequestWithClassifierIdentifierError(classifierIdentifier S
 // See: https://developer.apple.com/documentation/SoundAnalysis/SNClassifySoundRequest/init(mlModel:)
 //
 // [MLSoundClassifier]: https://developer.apple.com/documentation/CreateML/MLSoundClassifier
-func NewClassifySoundRequestWithMLModelError(mlModel *coreml.MLModel) (SNClassifySoundRequest, error) {
+func NewSNClassifySoundRequestWithMLModelError(mlModel *coreml.MLModel) (SNClassifySoundRequest, error) {
 	var errorPtr objc.ID
 	instance := getSNClassifySoundRequestClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithMLModel:error:"), mlModel.ID, unsafe.Pointer(&errorPtr))
@@ -225,6 +239,13 @@ func NewClassifySoundRequestWithMLModelError(mlModel *coreml.MLModel) (SNClassif
 		return SNClassifySoundRequest{}, objc.ErrInitFailed
 	}
 	return SNClassifySoundRequestFromID(rv), nil
+}
+
+// Deprecated: Use [NewSNClassifySoundRequestWithMLModelError] instead.
+//
+//go:fix inline
+func NewClassifySoundRequestWithMLModelError(mlModel *coreml.MLModel) (SNClassifySoundRequest, error) {
+	return NewSNClassifySoundRequestWithMLModelError(mlModel)
 }
 
 // Creates a request that uses a custom sound classification model.

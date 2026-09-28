@@ -116,6 +116,13 @@ func NewAVCaptureSystemZoomSlider() AVCaptureSystemZoomSlider {
 	return rv
 }
 
+// Deprecated: Use [NewAVCaptureSystemZoomSlider] instead.
+//
+//go:fix inline
+func NewCaptureSystemZoomSlider() AVCaptureSystemZoomSlider {
+	return NewAVCaptureSystemZoomSlider()
+}
+
 // Creates a slider to control the video zoom factor of a capture device.
 //
 // device: The capture device to control.
@@ -126,10 +133,17 @@ func NewAVCaptureSystemZoomSlider() AVCaptureSystemZoomSlider {
 // its [AVCaptureDevice.VideoZoomFactor] property value.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVCaptureSystemZoomSlider/init(device:)
-func NewCaptureSystemZoomSliderWithDevice(device IAVCaptureDevice) AVCaptureSystemZoomSlider {
+func NewAVCaptureSystemZoomSliderWithDevice(device IAVCaptureDevice) AVCaptureSystemZoomSlider {
 	instance := getAVCaptureSystemZoomSliderClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:"), device)
 	return AVCaptureSystemZoomSliderFromID(rv)
+}
+
+// Deprecated: Use [NewAVCaptureSystemZoomSliderWithDevice] instead.
+//
+//go:fix inline
+func NewCaptureSystemZoomSliderWithDevice(device IAVCaptureDevice) AVCaptureSystemZoomSlider {
+	return NewAVCaptureSystemZoomSliderWithDevice(device)
 }
 
 // Creates a slider to control the video zoom factor of a capture device.

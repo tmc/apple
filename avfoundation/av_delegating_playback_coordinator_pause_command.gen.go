@@ -101,6 +101,13 @@ func NewAVDelegatingPlaybackCoordinatorPauseCommand() AVDelegatingPlaybackCoordi
 	return rv
 }
 
+// Deprecated: Use [NewAVDelegatingPlaybackCoordinatorPauseCommand] instead.
+//
+//go:fix inline
+func NewDelegatingPlaybackCoordinatorPauseCommand() AVDelegatingPlaybackCoordinatorPauseCommand {
+	return NewAVDelegatingPlaybackCoordinatorPauseCommand()
+}
+
 // A Boolean value that indicates whether the player starts buffering in
 // preparation for a request to begin playback.
 //

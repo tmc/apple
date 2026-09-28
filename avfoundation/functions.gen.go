@@ -79,10 +79,60 @@ func registerSymbol(dst *uintptr, errDst *error, handle uintptr, name, introduce
 	*errDst = nil
 }
 
+// SymbolAddress returns the address of name in AVFoundation, whether or not
+// this package generated a binding for it.
+//
+// What is generated is bounded by what is documented, and for a private
+// framework that is whatever a manifest happened to enumerate. The dylib
+// usually exports far more. Without this, a symbol nobody wrote down is
+// unreachable from a package that has already loaded the image holding it, and
+// the generated surface becomes a ceiling instead of a floor.
+//
+// The lookup is scoped to this framework's handle, not RTLD_DEFAULT, so a
+// symbol some other loaded image exports is not reported as this one's.
+func SymbolAddress(name string) (uintptr, error) {
+	if frameworkHandle == 0 {
+		return 0, fmt.Errorf("AVFoundation: symbol %s unavailable because the framework could not be loaded", name)
+	}
+	sym, err := purego.Dlsym(frameworkHandle, name)
+	if err != nil || sym == 0 {
+		return 0, missingSymbolError(name, "", err)
+	}
+	return sym, nil
+}
+
+// BindFunc binds the AVFoundation symbol name into fptr, which must be a
+// pointer to a func variable.
+//
+// The caller supplies the signature, and nothing checks it. A dylib records no
+// argument count or types for a C symbol, so a wrong signature here is not a
+// type error: it is the wrong number of machine words moved on a live stack,
+// and the failure surfaces somewhere else entirely. Prefer a generated binding,
+// whose signature carries recorded evidence, and reach for this only for a
+// symbol that has none.
+// purego.RegisterFunc panics on a signature it cannot lower; that is recovered
+// and returned, because an escape hatch that takes down the process on a
+// mistyped experiment is not one anybody can experiment with.
+func BindFunc(fptr any, name string) (err error) {
+	sym, err := SymbolAddress(name)
+	if err != nil {
+		return err
+	}
+	defer func() {
+		if r := recover(); r != nil {
+			err = fmt.Errorf("AVFoundation: bind symbol %s: %v", name, r)
+		}
+	}()
+	purego.RegisterFunc(fptr, sym)
+	return nil
+}
+
 var _aVCaptionDimensionMake func(value float64, units AVCaptionUnitsType) AVCaptionDimension
 var _aVCaptionDimensionMakeErr error
 
-func tryAVCaptionDimensionMake(value float64, units AVCaptionUnitsType) (AVCaptionDimension, error) {
+// TryAVCaptionDimensionMake is like [AVCaptionDimensionMake] but returns an error
+// instead of panicking if AVCaptionDimensionMake is unavailable at run time.
+func TryAVCaptionDimensionMake(value float64, units AVCaptionUnitsType) (AVCaptionDimension, error) {
 	if _aVCaptionDimensionMake == nil {
 		return AVCaptionDimension{}, symbolCallError("AVCaptionDimensionMake", "12.0", _aVCaptionDimensionMakeErr)
 	}
@@ -91,9 +141,12 @@ func tryAVCaptionDimensionMake(value float64, units AVCaptionUnitsType) (AVCapti
 
 // AVCaptionDimensionMake creates a caption dimension with a value and unit type.
 //
+// It panics if AVCaptionDimensionMake is unavailable at run time;
+// use [TryAVCaptionDimensionMake] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/AVFoundation/AVCaptionDimensionMake
 func AVCaptionDimensionMake(value float64, units AVCaptionUnitsType) AVCaptionDimension {
-	result, callErr := tryAVCaptionDimensionMake(value, units)
+	result, callErr := TryAVCaptionDimensionMake(value, units)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -103,7 +156,9 @@ func AVCaptionDimensionMake(value float64, units AVCaptionUnitsType) AVCaptionDi
 var _aVCaptionPointMake func(x AVCaptionDimension, y AVCaptionDimension) AVCaptionPoint
 var _aVCaptionPointMakeErr error
 
-func tryAVCaptionPointMake(x AVCaptionDimension, y AVCaptionDimension) (AVCaptionPoint, error) {
+// TryAVCaptionPointMake is like [AVCaptionPointMake] but returns an error
+// instead of panicking if AVCaptionPointMake is unavailable at run time.
+func TryAVCaptionPointMake(x AVCaptionDimension, y AVCaptionDimension) (AVCaptionPoint, error) {
 	if _aVCaptionPointMake == nil {
 		return AVCaptionPoint{}, symbolCallError("AVCaptionPointMake", "12.0", _aVCaptionPointMakeErr)
 	}
@@ -112,9 +167,12 @@ func tryAVCaptionPointMake(x AVCaptionDimension, y AVCaptionDimension) (AVCaptio
 
 // AVCaptionPointMake creates a caption point with the specified x and y positions.
 //
+// It panics if AVCaptionPointMake is unavailable at run time;
+// use [TryAVCaptionPointMake] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/AVFoundation/AVCaptionPointMake
 func AVCaptionPointMake(x AVCaptionDimension, y AVCaptionDimension) AVCaptionPoint {
-	result, callErr := tryAVCaptionPointMake(x, y)
+	result, callErr := TryAVCaptionPointMake(x, y)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -124,7 +182,9 @@ func AVCaptionPointMake(x AVCaptionDimension, y AVCaptionDimension) AVCaptionPoi
 var _aVCaptionSizeMake func(width AVCaptionDimension, height AVCaptionDimension) AVCaptionSize
 var _aVCaptionSizeMakeErr error
 
-func tryAVCaptionSizeMake(width AVCaptionDimension, height AVCaptionDimension) (AVCaptionSize, error) {
+// TryAVCaptionSizeMake is like [AVCaptionSizeMake] but returns an error
+// instead of panicking if AVCaptionSizeMake is unavailable at run time.
+func TryAVCaptionSizeMake(width AVCaptionDimension, height AVCaptionDimension) (AVCaptionSize, error) {
 	if _aVCaptionSizeMake == nil {
 		return AVCaptionSize{}, symbolCallError("AVCaptionSizeMake", "12.0", _aVCaptionSizeMakeErr)
 	}
@@ -133,9 +193,12 @@ func tryAVCaptionSizeMake(width AVCaptionDimension, height AVCaptionDimension) (
 
 // AVCaptionSizeMake creates a caption size with the specified width and height.
 //
+// It panics if AVCaptionSizeMake is unavailable at run time;
+// use [TryAVCaptionSizeMake] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/AVFoundation/AVCaptionSizeMake
 func AVCaptionSizeMake(width AVCaptionDimension, height AVCaptionDimension) AVCaptionSize {
-	result, callErr := tryAVCaptionSizeMake(width, height)
+	result, callErr := TryAVCaptionSizeMake(width, height)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -145,7 +208,9 @@ func AVCaptionSizeMake(width AVCaptionDimension, height AVCaptionDimension) AVCa
 var _aVCaptureReactionSystemImageNameForType func(reactionType AVCaptureReactionType) *foundation.NSString
 var _aVCaptureReactionSystemImageNameForTypeErr error
 
-func tryAVCaptureReactionSystemImageNameForType(reactionType AVCaptureReactionType) (*foundation.NSString, error) {
+// TryAVCaptureReactionSystemImageNameForType is like [AVCaptureReactionSystemImageNameForType] but returns an error
+// instead of panicking if AVCaptureReactionSystemImageNameForType is unavailable at run time.
+func TryAVCaptureReactionSystemImageNameForType(reactionType AVCaptureReactionType) (*foundation.NSString, error) {
 	if _aVCaptureReactionSystemImageNameForType == nil {
 		return nil, symbolCallError("AVCaptureReactionSystemImageNameForType", "14.0", _aVCaptureReactionSystemImageNameForTypeErr)
 	}
@@ -154,9 +219,12 @@ func tryAVCaptureReactionSystemImageNameForType(reactionType AVCaptureReactionTy
 
 // AVCaptureReactionSystemImageNameForType returns the name of a system image that displays the recommended iconography for a specified reaction type.
 //
+// It panics if AVCaptureReactionSystemImageNameForType is unavailable at run time;
+// use [TryAVCaptureReactionSystemImageNameForType] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/AVFoundation/AVCaptureReactionType/systemImageName
 func AVCaptureReactionSystemImageNameForType(reactionType AVCaptureReactionType) *foundation.NSString {
-	result, callErr := tryAVCaptureReactionSystemImageNameForType(reactionType)
+	result, callErr := TryAVCaptureReactionSystemImageNameForType(reactionType)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -166,7 +234,9 @@ func AVCaptureReactionSystemImageNameForType(reactionType AVCaptureReactionType)
 var _aVCaptureTimecodeAdvancedByFrames func(timecode AVCaptureTimecode, framesToAdd int64) AVCaptureTimecode
 var _aVCaptureTimecodeAdvancedByFramesErr error
 
-func tryAVCaptureTimecodeAdvancedByFrames(timecode AVCaptureTimecode, framesToAdd int64) (AVCaptureTimecode, error) {
+// TryAVCaptureTimecodeAdvancedByFrames is like [AVCaptureTimecodeAdvancedByFrames] but returns an error
+// instead of panicking if AVCaptureTimecodeAdvancedByFrames is unavailable at run time.
+func TryAVCaptureTimecodeAdvancedByFrames(timecode AVCaptureTimecode, framesToAdd int64) (AVCaptureTimecode, error) {
 	if _aVCaptureTimecodeAdvancedByFrames == nil {
 		return AVCaptureTimecode{}, symbolCallError("AVCaptureTimecodeAdvancedByFrames", "26.0", _aVCaptureTimecodeAdvancedByFramesErr)
 	}
@@ -175,9 +245,12 @@ func tryAVCaptureTimecodeAdvancedByFrames(timecode AVCaptureTimecode, framesToAd
 
 // AVCaptureTimecodeAdvancedByFrames generates a new timecode by adding a specified number of frames to the given timecode, handling overflow for seconds, minutes, and hours.
 //
+// It panics if AVCaptureTimecodeAdvancedByFrames is unavailable at run time;
+// use [TryAVCaptureTimecodeAdvancedByFrames] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/AVFoundation/AVCaptureTimecode/advanced(_:by:)
 func AVCaptureTimecodeAdvancedByFrames(timecode AVCaptureTimecode, framesToAdd int64) AVCaptureTimecode {
-	result, callErr := tryAVCaptureTimecodeAdvancedByFrames(timecode, framesToAdd)
+	result, callErr := TryAVCaptureTimecodeAdvancedByFrames(timecode, framesToAdd)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -187,7 +260,9 @@ func AVCaptureTimecodeAdvancedByFrames(timecode AVCaptureTimecode, framesToAdd i
 var _aVCaptureTimecodeCreateMetadataSampleBufferAssociatedWithPresentationTimeStamp func(timecode AVCaptureTimecode, presentationTimeStamp coremedia.CMTime) uintptr
 var _aVCaptureTimecodeCreateMetadataSampleBufferAssociatedWithPresentationTimeStampErr error
 
-func tryAVCaptureTimecodeCreateMetadataSampleBufferAssociatedWithPresentationTimeStamp(timecode AVCaptureTimecode, presentationTimeStamp coremedia.CMTime) (uintptr, error) {
+// TryAVCaptureTimecodeCreateMetadataSampleBufferAssociatedWithPresentationTimeStamp is like [AVCaptureTimecodeCreateMetadataSampleBufferAssociatedWithPresentationTimeStamp] but returns an error
+// instead of panicking if AVCaptureTimecodeCreateMetadataSampleBufferAssociatedWithPresentationTimeStamp is unavailable at run time.
+func TryAVCaptureTimecodeCreateMetadataSampleBufferAssociatedWithPresentationTimeStamp(timecode AVCaptureTimecode, presentationTimeStamp coremedia.CMTime) (uintptr, error) {
 	if _aVCaptureTimecodeCreateMetadataSampleBufferAssociatedWithPresentationTimeStamp == nil {
 		return 0, symbolCallError("AVCaptureTimecodeCreateMetadataSampleBufferAssociatedWithPresentationTimeStamp", "26.0", _aVCaptureTimecodeCreateMetadataSampleBufferAssociatedWithPresentationTimeStampErr)
 	}
@@ -196,9 +271,12 @@ func tryAVCaptureTimecodeCreateMetadataSampleBufferAssociatedWithPresentationTim
 
 // AVCaptureTimecodeCreateMetadataSampleBufferAssociatedWithPresentationTimeStamp creates a sample buffer containing Timecode Media Description metadata for integration with a video track.
 //
+// It panics if AVCaptureTimecodeCreateMetadataSampleBufferAssociatedWithPresentationTimeStamp is unavailable at run time;
+// use [TryAVCaptureTimecodeCreateMetadataSampleBufferAssociatedWithPresentationTimeStamp] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/AVFoundation/AVCaptureTimecode/createMetadataSampleBuffer(from:associatedWithPresentationTimeStamp:)
 func AVCaptureTimecodeCreateMetadataSampleBufferAssociatedWithPresentationTimeStamp(timecode AVCaptureTimecode, presentationTimeStamp coremedia.CMTime) uintptr {
-	result, callErr := tryAVCaptureTimecodeCreateMetadataSampleBufferAssociatedWithPresentationTimeStamp(timecode, presentationTimeStamp)
+	result, callErr := TryAVCaptureTimecodeCreateMetadataSampleBufferAssociatedWithPresentationTimeStamp(timecode, presentationTimeStamp)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -208,7 +286,9 @@ func AVCaptureTimecodeCreateMetadataSampleBufferAssociatedWithPresentationTimeSt
 var _aVCaptureTimecodeCreateMetadataSampleBufferForDuration func(timecode AVCaptureTimecode, duration coremedia.CMTime) uintptr
 var _aVCaptureTimecodeCreateMetadataSampleBufferForDurationErr error
 
-func tryAVCaptureTimecodeCreateMetadataSampleBufferForDuration(timecode AVCaptureTimecode, duration coremedia.CMTime) (uintptr, error) {
+// TryAVCaptureTimecodeCreateMetadataSampleBufferForDuration is like [AVCaptureTimecodeCreateMetadataSampleBufferForDuration] but returns an error
+// instead of panicking if AVCaptureTimecodeCreateMetadataSampleBufferForDuration is unavailable at run time.
+func TryAVCaptureTimecodeCreateMetadataSampleBufferForDuration(timecode AVCaptureTimecode, duration coremedia.CMTime) (uintptr, error) {
 	if _aVCaptureTimecodeCreateMetadataSampleBufferForDuration == nil {
 		return 0, symbolCallError("AVCaptureTimecodeCreateMetadataSampleBufferForDuration", "26.0", _aVCaptureTimecodeCreateMetadataSampleBufferForDurationErr)
 	}
@@ -217,9 +297,12 @@ func tryAVCaptureTimecodeCreateMetadataSampleBufferForDuration(timecode AVCaptur
 
 // AVCaptureTimecodeCreateMetadataSampleBufferForDuration creates a sample buffer containing Timecode Media Description metadata for a specified duration.
 //
+// It panics if AVCaptureTimecodeCreateMetadataSampleBufferForDuration is unavailable at run time;
+// use [TryAVCaptureTimecodeCreateMetadataSampleBufferForDuration] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/AVFoundation/AVCaptureTimecode/createMetadataSampleBuffer(from:forDuration:)
 func AVCaptureTimecodeCreateMetadataSampleBufferForDuration(timecode AVCaptureTimecode, duration coremedia.CMTime) uintptr {
-	result, callErr := tryAVCaptureTimecodeCreateMetadataSampleBufferForDuration(timecode, duration)
+	result, callErr := TryAVCaptureTimecodeCreateMetadataSampleBufferForDuration(timecode, duration)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -229,7 +312,9 @@ func AVCaptureTimecodeCreateMetadataSampleBufferForDuration(timecode AVCaptureTi
 var _aVMakeRectWithAspectRatioInsideRect func(aspectRatio corefoundation.CGSize, boundingRect corefoundation.CGRect) corefoundation.CGRect
 var _aVMakeRectWithAspectRatioInsideRectErr error
 
-func tryAVMakeRectWithAspectRatioInsideRect(aspectRatio corefoundation.CGSize, boundingRect corefoundation.CGRect) (corefoundation.CGRect, error) {
+// TryAVMakeRectWithAspectRatioInsideRect is like [AVMakeRectWithAspectRatioInsideRect] but returns an error
+// instead of panicking if AVMakeRectWithAspectRatioInsideRect is unavailable at run time.
+func TryAVMakeRectWithAspectRatioInsideRect(aspectRatio corefoundation.CGSize, boundingRect corefoundation.CGRect) (corefoundation.CGRect, error) {
 	if _aVMakeRectWithAspectRatioInsideRect == nil {
 		return corefoundation.CGRect{}, symbolCallError("AVMakeRectWithAspectRatioInsideRect", "10.7", _aVMakeRectWithAspectRatioInsideRectErr)
 	}
@@ -238,9 +323,12 @@ func tryAVMakeRectWithAspectRatioInsideRect(aspectRatio corefoundation.CGSize, b
 
 // AVMakeRectWithAspectRatioInsideRect returns a scaled rectangle that maintains the specified aspect ratio within a bounding rectangle.
 //
+// It panics if AVMakeRectWithAspectRatioInsideRect is unavailable at run time;
+// use [TryAVMakeRectWithAspectRatioInsideRect] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/AVFoundation/AVMakeRect(aspectRatio:insideRect:)
 func AVMakeRectWithAspectRatioInsideRect(aspectRatio corefoundation.CGSize, boundingRect corefoundation.CGRect) corefoundation.CGRect {
-	result, callErr := tryAVMakeRectWithAspectRatioInsideRect(aspectRatio, boundingRect)
+	result, callErr := TryAVMakeRectWithAspectRatioInsideRect(aspectRatio, boundingRect)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -250,7 +338,9 @@ func AVMakeRectWithAspectRatioInsideRect(aspectRatio corefoundation.CGSize, boun
 var _aVSampleBufferAttachContentKey func(sbuf uintptr, contentKey AVContentKey, outError *foundation.NSError) bool
 var _aVSampleBufferAttachContentKeyErr error
 
-func tryAVSampleBufferAttachContentKey(sbuf uintptr, contentKey AVContentKey, outError *foundation.NSError) (bool, error) {
+// TryAVSampleBufferAttachContentKey is like [AVSampleBufferAttachContentKey] but returns an error
+// instead of panicking if AVSampleBufferAttachContentKey is unavailable at run time.
+func TryAVSampleBufferAttachContentKey(sbuf uintptr, contentKey AVContentKey, outError *foundation.NSError) (bool, error) {
 	if _aVSampleBufferAttachContentKey == nil {
 		return false, symbolCallError("AVSampleBufferAttachContentKey", "10.10", _aVSampleBufferAttachContentKeyErr)
 	}
@@ -259,11 +349,14 @@ func tryAVSampleBufferAttachContentKey(sbuf uintptr, contentKey AVContentKey, ou
 
 // AVSampleBufferAttachContentKey attaches a content key to a sample buffer for the purpose of content decryption.
 //
+// It panics if AVSampleBufferAttachContentKey is unavailable at run time;
+// use [TryAVSampleBufferAttachContentKey] to get an error instead.
+//
 // Deprecated: Deprecated since macOS 11.0.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVSampleBufferAttachContentKey(_:_:_:)
 func AVSampleBufferAttachContentKey(sbuf uintptr, contentKey AVContentKey, outError *foundation.NSError) bool {
-	result, callErr := tryAVSampleBufferAttachContentKey(sbuf, contentKey, outError)
+	result, callErr := TryAVSampleBufferAttachContentKey(sbuf, contentKey, outError)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -273,7 +366,9 @@ func AVSampleBufferAttachContentKey(sbuf uintptr, contentKey AVContentKey, outEr
 var _cMTagCollectionCreateWithVideoOutputPreset func(allocator corefoundation.CFAllocatorRef, preset CMTagCollectionVideoOutputPreset, newCollectionOut *coremedia.CMTagCollectionRef) int32
 var _cMTagCollectionCreateWithVideoOutputPresetErr error
 
-func tryCMTagCollectionCreateWithVideoOutputPreset(allocator corefoundation.CFAllocatorRef, preset CMTagCollectionVideoOutputPreset, newCollectionOut *coremedia.CMTagCollectionRef) (int32, error) {
+// TryCMTagCollectionCreateWithVideoOutputPreset is like [CMTagCollectionCreateWithVideoOutputPreset] but returns an error
+// instead of panicking if CMTagCollectionCreateWithVideoOutputPreset is unavailable at run time.
+func TryCMTagCollectionCreateWithVideoOutputPreset(allocator corefoundation.CFAllocatorRef, preset CMTagCollectionVideoOutputPreset, newCollectionOut *coremedia.CMTagCollectionRef) (int32, error) {
 	if _cMTagCollectionCreateWithVideoOutputPreset == nil {
 		return 0, symbolCallError("CMTagCollectionCreateWithVideoOutputPreset", "14.2", _cMTagCollectionCreateWithVideoOutputPresetErr)
 	}
@@ -282,9 +377,12 @@ func tryCMTagCollectionCreateWithVideoOutputPreset(allocator corefoundation.CFAl
 
 // CMTagCollectionCreateWithVideoOutputPreset creates a collection with the required tags to describe the specified video output requirements.
 //
+// It panics if CMTagCollectionCreateWithVideoOutputPreset is unavailable at run time;
+// use [TryCMTagCollectionCreateWithVideoOutputPreset] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/AVFoundation/CMTagCollectionCreateWithVideoOutputPreset
 func CMTagCollectionCreateWithVideoOutputPreset(allocator corefoundation.CFAllocatorRef, preset CMTagCollectionVideoOutputPreset, newCollectionOut *coremedia.CMTagCollectionRef) int32 {
-	result, callErr := tryCMTagCollectionCreateWithVideoOutputPreset(allocator, preset, newCollectionOut)
+	result, callErr := TryCMTagCollectionCreateWithVideoOutputPreset(allocator, preset, newCollectionOut)
 	if callErr != nil {
 		panic(callErr)
 	}

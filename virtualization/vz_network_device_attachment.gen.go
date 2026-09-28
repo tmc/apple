@@ -93,3 +93,10 @@ func NewVZNetworkDeviceAttachment() VZNetworkDeviceAttachment {
 	rv := objc.Send[VZNetworkDeviceAttachment](objc.ID(class.class), objc.Sel("new"))
 	return rv
 }
+
+// Deprecated: Use [NewVZNetworkDeviceAttachment] instead.
+//
+//go:fix inline
+func NewNetworkDeviceAttachment() VZNetworkDeviceAttachment {
+	return NewVZNetworkDeviceAttachment()
+}

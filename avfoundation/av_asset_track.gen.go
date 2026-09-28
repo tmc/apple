@@ -6,6 +6,7 @@ import (
 	"context"
 	"sync"
 
+	"github.com/tmc/apple/corefoundation"
 	"github.com/tmc/apple/coremedia"
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
@@ -130,7 +131,6 @@ func AVAssetTrackFromID(id objc.ID) AVAssetTrack {
 // See: https://developer.apple.com/documentation/AVFoundation/AVAssetTrack
 type IAVAssetTrack interface {
 	objectivec.IObject
-	AVAsynchronousKeyValueLoading
 
 	// Topic: Identifying an asset track
 
@@ -164,6 +164,55 @@ type IAVAssetTrack interface {
 	MakeSampleCursorAtFirstSampleInDecodeOrder() IAVSampleCursor
 	// Creates a sample cursor and positions it at the track’s last media sample in decode order.
 	MakeSampleCursorAtLastSampleInDecodeOrder() IAVSampleCursor
+
+	// An array of metadata formats available for the track.
+	AvailableMetadataFormats() []string
+	// An array of association types that the track uses to associate with other tracks.
+	AvailableTrackAssociationTypes() []string
+	// A Boolean value that indicates whether the track can provide instances of sample cursors to traverse its media samples and discover information.
+	CanProvideSampleCursors() bool
+	// An array of metadata items for all common metadata keys that have a value.
+	CommonMetadata() []AVMetadataItem
+	// A Boolean value that indicates whether the track is decodable in the current environment.
+	IsDecodable() bool
+	// A Boolean value that indicates whether the track’s container enables it.
+	IsEnabled() bool
+	// The estimated data rate, in bits per second, of the media that the track references.
+	EstimatedDataRate() float32
+	// The language tag of the track.
+	ExtendedLanguageTag() string
+	// The format descriptions of the media samples that a track references.
+	FormatDescriptions() foundation.INSArray
+	// A Boolean value that indicates whether the track has sample dependencies.
+	HasAudioSampleDependencies() bool
+	// The language code of the track.
+	LanguageCode() string
+	// An array of metadata items for all metadata identifiers that have a value.
+	Metadata() []AVMetadataItem
+	// The minimum duration of the track’s frames.
+	MinFrameDuration() coremedia.CMTime
+	// The natural dimensions of the media data that the track references.
+	NaturalSize() corefoundation.CGSize
+	// The natural time scale of the media that a track references.
+	NaturalTimeScale() coremedia.CMTimeScale
+	// The frame rate of the track, in frames per second.
+	NominalFrameRate() float32
+	// A Boolean value that indicates whether the track is playable in the current environment.
+	IsPlayable() bool
+	// The track’s transform preference to apply to its visual content during presentation or processing.
+	PreferredTransform() corefoundation.CGAffineTransform
+	// The track’s volume preference for playing its audible media.
+	PreferredVolume() float32
+	// A Boolean value that indicates whether samples in the track may have different presentation and decode timestamps.
+	RequiresFrameReordering() bool
+	// The time mappings from the track’s media samples to its timeline.
+	Segments() []AVAssetTrackSegment
+	// A Boolean value that indicates whether this track references sample data only within its container file.
+	IsSelfContained() bool
+	// The time range of the track within the overall timeline of the asset.
+	TimeRange() coremedia.CMTimeRange
+	// The total number of bytes of sample data the track requires.
+	TotalSampleDataLength() int64
 }
 
 // Init initializes the instance.
@@ -183,6 +232,13 @@ func NewAVAssetTrack() AVAssetTrack {
 	class := getAVAssetTrackClass()
 	rv := objc.Send[AVAssetTrack](objc.ID(class.class), objc.Sel("new"))
 	return rv
+}
+
+// Deprecated: Use [NewAVAssetTrack] instead.
+//
+//go:fix inline
+func NewAssetTrack() AVAssetTrack {
+	return NewAVAssetTrack()
 }
 
 // Loads metadata items that a track contains for the specified format.
@@ -253,19 +309,17 @@ func (a AVAssetTrack) LoadAssociatedTracksOfTypeCompletionHandler(trackAssociati
 // # Discussion
 //
 // If the track’s [AVAssetTrack.Asset] property value for
-// [providesPreciseDurationAndTiming] is true, the sample cursor is accurately
-// positioned at the track’slast media sample with a presentation timestamp
-// less than or equal to the desired timestamp, or, if there are no such
-// samples, the first sample in presentation order.
+// [AVAsset.ProvidesPreciseDurationAndTiming] is true, the sample cursor is
+// accurately positioned at the track’slast media sample with a presentation
+// timestamp less than or equal to the desired timestamp, or, if there are no
+// such samples, the first sample in presentation order.
 //
 // If the track’s [AVAssetTrack.Asset] property value for
-// [providesPreciseDurationAndTiming] is false, and it’s prohibitively
-// expensive to locate the precise sample at the desired timestamp, the sample
-// cursor may be approximately positioned.
+// [AVAsset.ProvidesPreciseDurationAndTiming] is false, and it’s
+// prohibitively expensive to locate the precise sample at the desired
+// timestamp, the sample cursor may be approximately positioned.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVAssetTrack/makeSampleCursor(presentationTimeStamp:)
-//
-// [providesPreciseDurationAndTiming]: https://developer.apple.com/documentation/AVFoundation/AVAsset/providesPreciseDurationAndTiming
 func (a AVAssetTrack) MakeSampleCursorWithPresentationTimeStamp(presentationTimeStamp coremedia.CMTime) IAVSampleCursor {
 	rv := objc.Send[objc.ID](a.ID, objc.Sel("makeSampleCursorWithPresentationTimeStamp:"), presentationTimeStamp)
 	return AVSampleCursorFromID(rv)
@@ -319,6 +373,316 @@ func (a AVAssetTrack) MediaType() AVMediaType {
 func (a AVAssetTrack) Asset() IAVAsset {
 	rv := objc.Send[objc.ID](a.ID, objc.Sel("asset"))
 	return AVAssetFromID(objc.ID(rv))
+}
+
+// An array of metadata formats available for the track.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVAssetTrack/availableMetadataFormats
+func (a AVAssetTrack) AvailableMetadataFormats() []string {
+	rv := objc.Send[[]objc.ID](a.ID, objc.Sel("availableMetadataFormats"))
+	return objc.ConvertSliceToStrings(rv)
+}
+
+// An array of association types that the track uses to associate with other
+// tracks.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVAssetTrack/availableTrackAssociationTypes
+func (a AVAssetTrack) AvailableTrackAssociationTypes() []string {
+	rv := objc.Send[[]objc.ID](a.ID, objc.Sel("availableTrackAssociationTypes"))
+	return objc.ConvertSliceToStrings(rv)
+}
+
+// A Boolean value that indicates whether the track can provide instances of
+// sample cursors to traverse its media samples and discover information.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVAssetTrack/canProvideSampleCursors
+func (a AVAssetTrack) CanProvideSampleCursors() bool {
+	rv := objc.Send[bool](a.ID, objc.Sel("canProvideSampleCursors"))
+	return rv
+}
+
+// An array of metadata items for all common metadata keys that have a value.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVAssetTrack/commonMetadata
+func (a AVAssetTrack) CommonMetadata() []AVMetadataItem {
+	rv := objc.Send[[]objc.ID](a.ID, objc.Sel("commonMetadata"))
+	return objc.ConvertSlice(rv, func(id objc.ID) AVMetadataItem {
+		return AVMetadataItemFromID(id)
+	})
+}
+
+// A Boolean value that indicates whether the track is decodable in the
+// current environment.
+//
+// # Discussion
+//
+// When this property is true, the system can decode the track, even if
+// decoding may be too slow for real-time playback.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVAssetTrack/isDecodable
+func (a AVAssetTrack) IsDecodable() bool {
+	rv := objc.Send[bool](a.ID, objc.Sel("isDecodable"))
+	return rv
+}
+
+// A Boolean value that indicates whether the track’s container enables it.
+//
+// # Discussion
+//
+// For file-based media, you can change its [AVPlayerItemTrack.Enabled]
+// presentation state using [AVPlayerItemTrack].
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVAssetTrack/isEnabled
+func (a AVAssetTrack) IsEnabled() bool {
+	rv := objc.Send[bool](a.ID, objc.Sel("isEnabled"))
+	return rv
+}
+
+// The estimated data rate, in bits per second, of the media that the track
+// references.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVAssetTrack/estimatedDataRate
+func (a AVAssetTrack) EstimatedDataRate() float32 {
+	rv := objc.Send[float32](a.ID, objc.Sel("estimatedDataRate"))
+	return rv
+}
+
+// The language tag of the track.
+//
+// # Discussion
+//
+// The value is a [BCP-47] language tag, or `nil` if the track doesn’t
+// specify a language tag.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVAssetTrack/extendedLanguageTag
+//
+// [BCP-47]: https://tools.ietf.org/html/bcp47
+func (a AVAssetTrack) ExtendedLanguageTag() string {
+	rv := objc.Send[objc.ID](a.ID, objc.Sel("extendedLanguageTag"))
+	return foundation.NSStringFromID(rv).String()
+}
+
+// The format descriptions of the media samples that a track references.
+//
+// # Discussion
+//
+// The array contains [CMFormatDescription] objects that indicate the format
+// of media samples the track references.
+//
+// Asset tracks typically present uniform media (for example, media that uses
+// the same encoding settings) and contain a single format description.
+// However, in some cases, an asset track may contain multiple format
+// descriptions. For example, an H.264-encoded video track may have some
+// segments that use the Main profile and others that use the High profile.
+// Also, an individual [AVCompositionTrack], which subclasses [AVAssetTrack],
+// may contain audio or video segments using different codecs.
+//
+// You can use [CMFormatDescription] to access low-level details about the
+// media the track references. For example, you can retrieve the details of
+// track’s media type and subtype as the code below shows:
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVAssetTrack/formatDescriptions
+//
+// [CMFormatDescription]: https://developer.apple.com/documentation/CoreMedia/CMFormatDescription
+func (a AVAssetTrack) FormatDescriptions() foundation.INSArray {
+	rv := objc.Send[objc.ID](a.ID, objc.Sel("formatDescriptions"))
+	return foundation.NSArrayFromID(objc.ID(rv))
+}
+
+// A Boolean value that indicates whether the track has sample dependencies.
+//
+// # Discussion
+//
+// The value is always false for nonaudible media.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVAssetTrack/hasAudioSampleDependencies
+func (a AVAssetTrack) HasAudioSampleDependencies() bool {
+	rv := objc.Send[bool](a.ID, objc.Sel("hasAudioSampleDependencies"))
+	return rv
+}
+
+// The language code of the track.
+//
+// # Discussion
+//
+// The value is an ISO 639-2/T language code, or `nil` if the track doesn’t
+// specify a language code.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVAssetTrack/languageCode
+func (a AVAssetTrack) LanguageCode() string {
+	rv := objc.Send[objc.ID](a.ID, objc.Sel("languageCode"))
+	return foundation.NSStringFromID(rv).String()
+}
+
+// An array of metadata items for all metadata identifiers that have a value.
+//
+// # Discussion
+//
+// You can filter the array of metadata items according to language using the
+// [AVMetadataItemClass.MetadataItemsFromArrayFilteredAndSortedAccordingToPreferredLanguages]
+// method. Filter the results by identifier using the
+// [AVMetadataItemClass.MetadataItemsFromArrayFilteredByIdentifier] method.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVAssetTrack/metadata
+func (a AVAssetTrack) Metadata() []AVMetadataItem {
+	rv := objc.Send[[]objc.ID](a.ID, objc.Sel("metadata"))
+	return objc.ConvertSlice(rv, func(id objc.ID) AVMetadataItem {
+		return AVMetadataItemFromID(id)
+	})
+}
+
+// The minimum duration of the track’s frames.
+//
+// # Discussion
+//
+// A track’s minimum frame duration is the reciprocal of its maximum frame
+// rate. For example, a video track with a maximum frame rate of 30 frames per
+// second has a minimum frame duration of 1/30, or 0.033 seconds.
+//
+// The value of this property is [invalid] if the track can’t calculate its
+// minimum frame duration, or if it’s unknown.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVAssetTrack/minFrameDuration
+//
+// [invalid]: https://developer.apple.com/documentation/CoreMedia/CMTime/invalid
+func (a AVAssetTrack) MinFrameDuration() coremedia.CMTime {
+	rv := objc.Send[coremedia.CMTime](a.ID, objc.Sel("minFrameDuration"))
+	return coremedia.CMTime(rv)
+}
+
+// The natural dimensions of the media data that the track references.
+//
+// # Discussion
+//
+// For visual tracks, like video or subtitle tracks, this property value is
+// the natural size of the media. For nonvisual tracks, like audio or chapter
+// tracks, the value is [zero].
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVAssetTrack/naturalSize
+//
+// [zero]: https://developer.apple.com/documentation/CoreFoundation/CGSize/zero
+func (a AVAssetTrack) NaturalSize() corefoundation.CGSize {
+	rv := objc.Send[corefoundation.CGSize](a.ID, objc.Sel("naturalSize"))
+	return corefoundation.CGSize(rv)
+}
+
+// The natural time scale of the media that a track references.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVAssetTrack/naturalTimeScale
+func (a AVAssetTrack) NaturalTimeScale() coremedia.CMTimeScale {
+	rv := objc.Send[coremedia.CMTimeScale](a.ID, objc.Sel("naturalTimeScale"))
+	return coremedia.CMTimeScale(rv)
+}
+
+// The frame rate of the track, in frames per second.
+//
+// # Discussion
+//
+// The nominal frame rate indicates the number of frames per second for tracks
+// that contain a full frame per media sample. For field-based (interlaced)
+// video tracks, the value of this property indicates the field rate, not the
+// frame rate.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVAssetTrack/nominalFrameRate
+func (a AVAssetTrack) NominalFrameRate() float32 {
+	rv := objc.Send[float32](a.ID, objc.Sel("nominalFrameRate"))
+	return rv
+}
+
+// A Boolean value that indicates whether the track is playable in the current
+// environment.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVAssetTrack/isPlayable
+func (a AVAssetTrack) IsPlayable() bool {
+	rv := objc.Send[bool](a.ID, objc.Sel("isPlayable"))
+	return rv
+}
+
+// The track’s transform preference to apply to its visual content during
+// presentation or processing.
+//
+// # Discussion
+//
+// The value of this property is typically, but not always,
+// [CGAffineTransformIdentity].
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVAssetTrack/preferredTransform
+//
+// [CGAffineTransformIdentity]: https://developer.apple.com/documentation/CoreGraphics/CGAffineTransformIdentity
+func (a AVAssetTrack) PreferredTransform() corefoundation.CGAffineTransform {
+	rv := objc.Send[corefoundation.CGAffineTransform](a.ID, objc.Sel("preferredTransform"))
+	return corefoundation.CGAffineTransform(rv)
+}
+
+// The track’s volume preference for playing its audible media.
+//
+// # Discussion
+//
+// The preferred volume for an audio track is typically, but not always,
+// `1.0`. For non-audible tracks, the value is `0.0`.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVAssetTrack/preferredVolume
+func (a AVAssetTrack) PreferredVolume() float32 {
+	rv := objc.Send[float32](a.ID, objc.Sel("preferredVolume"))
+	return rv
+}
+
+// A Boolean value that indicates whether samples in the track may have
+// different presentation and decode timestamps.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVAssetTrack/requiresFrameReordering
+func (a AVAssetTrack) RequiresFrameReordering() bool {
+	rv := objc.Send[bool](a.ID, objc.Sel("requiresFrameReordering"))
+	return rv
+}
+
+// The time mappings from the track’s media samples to its timeline.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVAssetTrack/segments
+func (a AVAssetTrack) Segments() []AVAssetTrackSegment {
+	rv := objc.Send[[]objc.ID](a.ID, objc.Sel("segments"))
+	return objc.ConvertSlice(rv, func(id objc.ID) AVAssetTrackSegment {
+		return AVAssetTrackSegmentFromID(id)
+	})
+}
+
+// A Boolean value that indicates whether this track references sample data
+// only within its container file.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVAssetTrack/isSelfContained
+func (a AVAssetTrack) IsSelfContained() bool {
+	rv := objc.Send[bool](a.ID, objc.Sel("isSelfContained"))
+	return rv
+}
+
+// The time range of the track within the overall timeline of the asset.
+//
+// # Discussion
+//
+// If the start of the time range is greater than [zero], the track doesn’t
+// initially have media data to present. This condition may occur when the
+// media delays an audio track to align the start of audio with a specific
+// video frame. You can test for this as the example below shows:
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVAssetTrack/timeRange
+//
+// [zero]: https://developer.apple.com/documentation/CoreMedia/CMTime/zero
+func (a AVAssetTrack) TimeRange() coremedia.CMTimeRange {
+	rv := objc.Send[coremedia.CMTimeRange](a.ID, objc.Sel("timeRange"))
+	return coremedia.CMTimeRange(rv)
+}
+
+// The total number of bytes of sample data the track requires.
+//
+// # Discussion
+//
+// The value may be `0` if the framework can’t determine the total sample
+// data length.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVAssetTrack/totalSampleDataLength
+func (a AVAssetTrack) TotalSampleDataLength() int64 {
+	rv := objc.Send[int64](a.ID, objc.Sel("totalSampleDataLength"))
+	return rv
 }
 
 // Protocol methods for AVAsynchronousKeyValueLoading

@@ -83,3 +83,10 @@ func NewAVFragmentedMovieTrack() AVFragmentedMovieTrack {
 	rv := objc.Send[AVFragmentedMovieTrack](objc.ID(class.class), objc.Sel("new"))
 	return rv
 }
+
+// Deprecated: Use [NewAVFragmentedMovieTrack] instead.
+//
+//go:fix inline
+func NewFragmentedMovieTrack() AVFragmentedMovieTrack {
+	return NewAVFragmentedMovieTrack()
+}

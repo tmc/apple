@@ -52,7 +52,7 @@ func (cc CKUserIdentityClass) Alloc() CKUserIdentity {
 // retrieves this information from the user’s iCloud account. A user must
 // give their consent to be discoverable before CloudKit can provide this data
 // to your app. For more information, see
-// [CKContainer.RequestApplicationPermissionCompletionHandler].
+// [requestApplicationPermission(_:completionHandler:)].
 //
 // You don’t create instances of this class. Instead, CloudKit provides them
 // in certain contexts. A share’s owner has a user identity, as does each of
@@ -86,6 +86,8 @@ func (cc CKUserIdentityClass) Alloc() CKUserIdentity {
 //   - [CKUserIdentity.InitWithCoder]
 //
 // See: https://developer.apple.com/documentation/CloudKit/CKUserIdentity
+//
+// [requestApplicationPermission(_:completionHandler:)]: https://developer.apple.com/documentation/CloudKit/CKContainer/requestApplicationPermission(_:completionHandler:)
 type CKUserIdentity struct {
 	objectivec.Object
 }

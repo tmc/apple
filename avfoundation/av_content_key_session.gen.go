@@ -206,6 +206,13 @@ func NewAVContentKeySession() AVContentKeySession {
 	return rv
 }
 
+// Deprecated: Use [NewAVContentKeySession] instead.
+//
+//go:fix inline
+func NewContentKeySession() AVContentKeySession {
+	return NewAVContentKeySession()
+}
+
 // Creates a content key session to manage a collection of content decryption
 // keys.
 //
@@ -225,9 +232,16 @@ func NewAVContentKeySession() AVContentKeySession {
 // See: https://developer.apple.com/documentation/AVFoundation/AVContentKeySession/init(keySystem:)
 //
 // [invalidArgumentException]: https://developer.apple.com/documentation/Foundation/NSExceptionName/invalidArgumentException
-func NewContentKeySessionWithKeySystem(keySystem AVContentKeySystem) AVContentKeySession {
+func NewAVContentKeySessionWithKeySystem(keySystem AVContentKeySystem) AVContentKeySession {
 	rv := objc.Send[objc.ID](objc.ID(getAVContentKeySessionClass().class), objc.Sel("contentKeySessionWithKeySystem:"), objc.String(string(keySystem)))
 	return AVContentKeySessionFromID(rv)
+}
+
+// Deprecated: Use [NewAVContentKeySessionWithKeySystem] instead.
+//
+//go:fix inline
+func NewContentKeySessionWithKeySystem(keySystem AVContentKeySystem) AVContentKeySession {
+	return NewAVContentKeySessionWithKeySystem(keySystem)
 }
 
 // Creates a content key session to manage a collection of content decryption
@@ -254,9 +268,16 @@ func NewContentKeySessionWithKeySystem(keySystem AVContentKeySystem) AVContentKe
 // See: https://developer.apple.com/documentation/AVFoundation/AVContentKeySession/init(keySystem:storageDirectoryAt:)
 //
 // [invalidArgumentException]: https://developer.apple.com/documentation/Foundation/NSExceptionName/invalidArgumentException
-func NewContentKeySessionWithKeySystemStorageDirectoryAtURL(keySystem AVContentKeySystem, storageURL foundation.NSURL) AVContentKeySession {
+func NewAVContentKeySessionWithKeySystemStorageDirectoryAtURL(keySystem AVContentKeySystem, storageURL foundation.NSURL) AVContentKeySession {
 	rv := objc.Send[objc.ID](objc.ID(getAVContentKeySessionClass().class), objc.Sel("contentKeySessionWithKeySystem:storageDirectoryAtURL:"), objc.String(string(keySystem)), storageURL)
 	return AVContentKeySessionFromID(rv)
+}
+
+// Deprecated: Use [NewAVContentKeySessionWithKeySystemStorageDirectoryAtURL] instead.
+//
+//go:fix inline
+func NewContentKeySessionWithKeySystemStorageDirectoryAtURL(keySystem AVContentKeySystem, storageURL foundation.NSURL) AVContentKeySession {
+	return NewAVContentKeySessionWithKeySystemStorageDirectoryAtURL(keySystem, storageURL)
 }
 
 // Sets the session’s delegate object and the dispatch queue on which to

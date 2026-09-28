@@ -127,6 +127,13 @@ func NewVNVideoProcessor() VNVideoProcessor {
 	return rv
 }
 
+// Deprecated: Use [NewVNVideoProcessor] instead.
+//
+//go:fix inline
+func NewVideoProcessor() VNVideoProcessor {
+	return NewVNVideoProcessor()
+}
+
 // Creates a video processor to perform Vision requests against the specified
 // video asset.
 //
@@ -134,10 +141,17 @@ func NewVNVideoProcessor() VNVideoProcessor {
 // by AVFoundation.
 //
 // See: https://developer.apple.com/documentation/Vision/VNVideoProcessor/init(url:)
-func NewVideoProcessorWithURL(videoURL foundation.NSURL) VNVideoProcessor {
+func NewVNVideoProcessorWithURL(videoURL foundation.NSURL) VNVideoProcessor {
 	instance := getVNVideoProcessorClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithURL:"), videoURL)
 	return VNVideoProcessorFromID(rv)
+}
+
+// Deprecated: Use [NewVNVideoProcessorWithURL] instead.
+//
+//go:fix inline
+func NewVideoProcessorWithURL(videoURL foundation.NSURL) VNVideoProcessor {
+	return NewVNVideoProcessorWithURL(videoURL)
 }
 
 // Creates a video processor to perform Vision requests against the specified

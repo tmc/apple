@@ -110,6 +110,13 @@ func NewSNClassification() SNClassification {
 	return rv
 }
 
+// Deprecated: Use [NewSNClassification] instead.
+//
+//go:fix inline
+func NewClassification() SNClassification {
+	return NewSNClassification()
+}
+
 // A prediction label that’s one of the classifications a sound
 // classifier’s underlying model defines.
 //

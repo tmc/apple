@@ -172,6 +172,13 @@ func NewVZVirtioFileSystemDeviceConfiguration() VZVirtioFileSystemDeviceConfigur
 	return rv
 }
 
+// Deprecated: Use [NewVZVirtioFileSystemDeviceConfiguration] instead.
+//
+//go:fix inline
+func NewVirtioFileSystemDeviceConfiguration() VZVirtioFileSystemDeviceConfiguration {
+	return NewVZVirtioFileSystemDeviceConfiguration()
+}
+
 // Creates a configuration for a VIRTIO file system device.
 //
 // tag: The label identifying this device in the guest.
@@ -183,10 +190,17 @@ func NewVZVirtioFileSystemDeviceConfiguration() VZVirtioFileSystemDeviceConfigur
 // [VZVirtioFileSystemDeviceConfigurationClass.ValidateTagError].
 //
 // See: https://developer.apple.com/documentation/Virtualization/VZVirtioFileSystemDeviceConfiguration/init(tag:)
-func NewVirtioFileSystemDeviceConfigurationWithTag(tag string) VZVirtioFileSystemDeviceConfiguration {
+func NewVZVirtioFileSystemDeviceConfigurationWithTag(tag string) VZVirtioFileSystemDeviceConfiguration {
 	instance := getVZVirtioFileSystemDeviceConfigurationClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithTag:"), objc.String(tag))
 	return VZVirtioFileSystemDeviceConfigurationFromID(rv)
+}
+
+// Deprecated: Use [NewVZVirtioFileSystemDeviceConfigurationWithTag] instead.
+//
+//go:fix inline
+func NewVirtioFileSystemDeviceConfigurationWithTag(tag string) VZVirtioFileSystemDeviceConfiguration {
+	return NewVZVirtioFileSystemDeviceConfigurationWithTag(tag)
 }
 
 // Creates a configuration for a VIRTIO file system device.

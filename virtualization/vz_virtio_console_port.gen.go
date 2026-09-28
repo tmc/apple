@@ -112,6 +112,13 @@ func NewVZVirtioConsolePort() VZVirtioConsolePort {
 	return rv
 }
 
+// Deprecated: Use [NewVZVirtioConsolePort] instead.
+//
+//go:fix inline
+func NewVirtioConsolePort() VZVirtioConsolePort {
+	return NewVZVirtioConsolePort()
+}
+
 // The name of the port.
 //
 // # Discussion

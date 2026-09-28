@@ -135,6 +135,13 @@ func NewAVCaptureAudioChannel() AVCaptureAudioChannel {
 	return rv
 }
 
+// Deprecated: Use [NewAVCaptureAudioChannel] instead.
+//
+//go:fix inline
+func NewCaptureAudioChannel() AVCaptureAudioChannel {
+	return NewAVCaptureAudioChannel()
+}
+
 // A Boolean value that indicates whether the channel is in an enabled state.
 //
 // # Discussion

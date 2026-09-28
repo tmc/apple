@@ -117,6 +117,13 @@ func NewSCShareableContent() SCShareableContent {
 	return rv
 }
 
+// Deprecated: Use [NewSCShareableContent] instead.
+//
+//go:fix inline
+func NewShareableContent() SCShareableContent {
+	return NewSCShareableContent()
+}
+
 // Retrieves the displays, apps, and windows that your app can capture.
 //
 // completionHandler: A callback the system invokes with the shareable content, or an error if a

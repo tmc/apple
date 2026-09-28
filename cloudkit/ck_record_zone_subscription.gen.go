@@ -159,6 +159,24 @@ func NewCKRecordZoneSubscriptionWithCoder(aDecoder foundation.INSCoder) CKRecord
 	return CKRecordZoneSubscriptionFromID(rv)
 }
 
+// Creates a subscription for all records in the specified record zone.
+//
+// zoneID: The ID of the record zone that contains the records you want to monitor.
+// This parameter must not be `nil`.
+//
+// # Discussion
+//
+// The subscription that this method returns is a zone-based subscription that
+// generates push notifications when CloudKit changes any of the specificed
+// record zone’s records.
+//
+// See: https://developer.apple.com/documentation/CloudKit/CKRecordZoneSubscription/init(zoneID:)
+func NewCKRecordZoneSubscriptionWithZoneID(zoneID ICKRecordZoneID) CKRecordZoneSubscription {
+	instance := getCKRecordZoneSubscriptionClass().Alloc()
+	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithZoneID:"), zoneID)
+	return CKRecordZoneSubscriptionFromID(rv)
+}
+
 func (c CKRecordZoneSubscription) InitWithZoneIDSubscriptionID(zoneID ICKRecordZoneID, subscriptionID CKSubscriptionID) CKRecordZoneSubscription {
 	rv := objc.Send[CKRecordZoneSubscription](c.ID, objc.Sel("initWithZoneID:subscriptionID:"), zoneID, objc.String(string(subscriptionID)))
 	return rv

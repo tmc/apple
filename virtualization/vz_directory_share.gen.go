@@ -92,3 +92,10 @@ func NewVZDirectoryShare() VZDirectoryShare {
 	rv := objc.Send[VZDirectoryShare](objc.ID(class.class), objc.Sel("new"))
 	return rv
 }
+
+// Deprecated: Use [NewVZDirectoryShare] instead.
+//
+//go:fix inline
+func NewDirectoryShare() VZDirectoryShare {
+	return NewVZDirectoryShare()
+}

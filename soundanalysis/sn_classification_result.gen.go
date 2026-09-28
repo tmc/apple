@@ -119,6 +119,13 @@ func NewSNClassificationResult() SNClassificationResult {
 	return rv
 }
 
+// Deprecated: Use [NewSNClassificationResult] instead.
+//
+//go:fix inline
+func NewClassificationResult() SNClassificationResult {
+	return NewSNClassificationResult()
+}
+
 // Returns the classification for an identifier.
 //
 // identifier: A sound classification label.

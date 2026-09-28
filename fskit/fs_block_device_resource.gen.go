@@ -180,11 +180,25 @@ func NewFSBlockDeviceResource() FSBlockDeviceResource {
 	return rv
 }
 
+// Deprecated: Use [NewFSBlockDeviceResource] instead.
+//
+//go:fix inline
+func NewBlockDeviceResource() FSBlockDeviceResource {
+	return NewFSBlockDeviceResource()
+}
+
 // See: https://developer.apple.com/documentation/FSKit/FSResource/init(coder:)
-func NewBlockDeviceResourceWithCoder(coder foundation.INSCoder) FSBlockDeviceResource {
+func NewFSBlockDeviceResourceWithCoder(coder foundation.INSCoder) FSBlockDeviceResource {
 	instance := getFSBlockDeviceResourceClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return FSBlockDeviceResourceFromID(rv)
+}
+
+// Deprecated: Use [NewFSBlockDeviceResourceWithCoder] instead.
+//
+//go:fix inline
+func NewBlockDeviceResourceWithCoder(coder foundation.INSCoder) FSBlockDeviceResource {
+	return NewFSBlockDeviceResourceWithCoder(coder)
 }
 
 // Synchronously flushes the resource’s buffer cache.

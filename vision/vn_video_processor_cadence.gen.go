@@ -84,3 +84,10 @@ func NewVNVideoProcessorCadence() VNVideoProcessorCadence {
 	rv := objc.Send[VNVideoProcessorCadence](objc.ID(class.class), objc.Sel("new"))
 	return rv
 }
+
+// Deprecated: Use [NewVNVideoProcessorCadence] instead.
+//
+//go:fix inline
+func NewVideoProcessorCadence() VNVideoProcessorCadence {
+	return NewVNVideoProcessorCadence()
+}

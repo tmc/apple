@@ -136,15 +136,29 @@ func NewAVQueuePlayer() AVQueuePlayer {
 	return rv
 }
 
+// Deprecated: Use [NewAVQueuePlayer] instead.
+//
+//go:fix inline
+func NewQueuePlayer() AVQueuePlayer {
+	return NewAVQueuePlayer()
+}
+
 // Creates an object that plays a queue of items.
 //
 // items: The array of player items with which to populate the queue.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVQueuePlayer/init(items:)
-func NewQueuePlayerWithItems(items []AVPlayerItem) AVQueuePlayer {
+func NewAVQueuePlayerWithItems(items []AVPlayerItem) AVQueuePlayer {
 	instance := getAVQueuePlayerClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithItems:"), objectivec.IObjectSliceToNSArray(items))
 	return AVQueuePlayerFromID(rv)
+}
+
+// Deprecated: Use [NewAVQueuePlayerWithItems] instead.
+//
+//go:fix inline
+func NewQueuePlayerWithItems(items []AVPlayerItem) AVQueuePlayer {
+	return NewAVQueuePlayerWithItems(items)
 }
 
 // Creates a new player to play the specified player item.
@@ -156,10 +170,17 @@ func NewQueuePlayerWithItems(items []AVPlayerItem) AVQueuePlayer {
 // A new player initialized to play `item`.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVPlayer/init(playerItem:)
-func NewQueuePlayerWithPlayerItem(item IAVPlayerItem) AVQueuePlayer {
+func NewAVQueuePlayerWithPlayerItem(item IAVPlayerItem) AVQueuePlayer {
 	instance := getAVQueuePlayerClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithPlayerItem:"), item)
 	return AVQueuePlayerFromID(rv)
+}
+
+// Deprecated: Use [NewAVQueuePlayerWithPlayerItem] instead.
+//
+//go:fix inline
+func NewQueuePlayerWithPlayerItem(item IAVPlayerItem) AVQueuePlayer {
+	return NewAVQueuePlayerWithPlayerItem(item)
 }
 
 // Creates a new player to play a single audiovisual resource referenced by a
@@ -178,10 +199,17 @@ func NewQueuePlayerWithPlayerItem(item IAVPlayerItem) AVQueuePlayer {
 // player item using [AVPlayer.CurrentItem].
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVPlayer/init(url:)
-func NewQueuePlayerWithURL(URL foundation.NSURL) AVQueuePlayer {
+func NewAVQueuePlayerWithURL(URL foundation.NSURL) AVQueuePlayer {
 	instance := getAVQueuePlayerClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithURL:"), URL)
 	return AVQueuePlayerFromID(rv)
+}
+
+// Deprecated: Use [NewAVQueuePlayerWithURL] instead.
+//
+//go:fix inline
+func NewQueuePlayerWithURL(URL foundation.NSURL) AVQueuePlayer {
+	return NewAVQueuePlayerWithURL(URL)
 }
 
 // Creates an object that plays a queue of items.

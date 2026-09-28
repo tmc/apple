@@ -128,15 +128,29 @@ func NewVZMacMachineIdentifier() VZMacMachineIdentifier {
 	return rv
 }
 
+// Deprecated: Use [NewVZMacMachineIdentifier] instead.
+//
+//go:fix inline
+func NewMacMachineIdentifier() VZMacMachineIdentifier {
+	return NewVZMacMachineIdentifier()
+}
+
 // Create a machine identifier described by the specified data representation.
 //
 // dataRepresentation: The opaque data representation of the machine identifier.
 //
 // See: https://developer.apple.com/documentation/Virtualization/VZMacMachineIdentifier/init(dataRepresentation:)
-func NewMacMachineIdentifierWithDataRepresentation(dataRepresentation foundation.NSData) VZMacMachineIdentifier {
+func NewVZMacMachineIdentifierWithDataRepresentation(dataRepresentation foundation.NSData) VZMacMachineIdentifier {
 	instance := getVZMacMachineIdentifierClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDataRepresentation:"), dataRepresentation)
 	return VZMacMachineIdentifierFromID(rv)
+}
+
+// Deprecated: Use [NewVZMacMachineIdentifierWithDataRepresentation] instead.
+//
+//go:fix inline
+func NewMacMachineIdentifierWithDataRepresentation(dataRepresentation foundation.NSData) VZMacMachineIdentifier {
+	return NewVZMacMachineIdentifierWithDataRepresentation(dataRepresentation)
 }
 
 // Create a machine identifier described by the specified data representation.

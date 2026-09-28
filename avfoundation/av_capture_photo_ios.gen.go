@@ -217,9 +217,9 @@ func (c AVCapturePhoto) PortraitEffectsMatte() IAVPortraitEffectsMatte {
 //
 // [AVCaptureBracketedStillImageSettings]: https://developer.apple.com/documentation/AVFoundation/AVCaptureBracketedStillImageSettings
 // [AVCapturePhotoBracketSettings]: https://developer.apple.com/documentation/AVFoundation/AVCapturePhotoBracketSettings
-func (c AVCapturePhoto) BracketSettings() objectivec.IObject {
+func (c AVCapturePhoto) BracketSettings() objc.ID {
 	rv := objc.Send[objc.ID](c.ID, objc.Sel("bracketSettings"))
-	return objectivec.Object{ID: rv}
+	return rv
 }
 
 // The 1-based index of this photo in a bracketed capture sequence.

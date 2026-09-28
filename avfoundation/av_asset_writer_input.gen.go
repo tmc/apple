@@ -54,7 +54,7 @@ func (ac AVAssetWriterInputClass) Alloc() AVAssetWriterInput {
 // Create an asset writer input to write a single track of media, and optional
 // track-level metadata, to the output file. To write multiple concurrent
 // tracks with ideal interleaving of media data, observe the value of the
-// [isReadyForMoreMediaData] property of each input.
+// [AVAssetWriterInput.ReadyForMoreMediaData] property of each input.
 //
 // You can use an asset writer input to create tracks in a QuickTime movie
 // file that aren’t self-contained, and instead reference sample data that
@@ -108,6 +108,9 @@ func (ac AVAssetWriterInputClass) Alloc() AVAssetWriterInput {
 //
 // # Appending media samples
 //
+//   - [AVAssetWriterInput.ExpectsMediaDataInRealTime]: A Boolean value that indicates whether the input tailors its processing for real-time sources.
+//   - [AVAssetWriterInput.SetExpectsMediaDataInRealTime]
+//   - [AVAssetWriterInput.IsReadyForMoreMediaData]: A Boolean value that indicates whether the input is ready to accept media data.
 //   - [AVAssetWriterInput.MarkAsFinished]: Marks the input as finished to indicate that you’re done appending samples to it.
 //
 // # Performing multiple-pass encoding
@@ -126,8 +129,6 @@ func (ac AVAssetWriterInputClass) Alloc() AVAssetWriterInput {
 //   - [AVAssetWriterInput.SourceFormatHint]: A hint about the format of the sample buffers to append to the input.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVAssetWriterInput
-//
-// [isReadyForMoreMediaData]: https://developer.apple.com/documentation/AVFoundation/AVAssetWriterInput/isReadyForMoreMediaData
 type AVAssetWriterInput struct {
 	objectivec.Object
 }
@@ -193,6 +194,9 @@ func AVAssetWriterInputFromID(id objc.ID) AVAssetWriterInput {
 //
 // # Appending media samples
 //
+//   - [IAVAssetWriterInput.ExpectsMediaDataInRealTime]: A Boolean value that indicates whether the input tailors its processing for real-time sources.
+//   - [IAVAssetWriterInput.SetExpectsMediaDataInRealTime]
+//   - [IAVAssetWriterInput.IsReadyForMoreMediaData]: A Boolean value that indicates whether the input is ready to accept media data.
 //   - [IAVAssetWriterInput.MarkAsFinished]: Marks the input as finished to indicate that you’re done appending samples to it.
 //
 // # Performing multiple-pass encoding
@@ -278,6 +282,11 @@ type IAVAssetWriterInput interface {
 
 	// Topic: Appending media samples
 
+	// A Boolean value that indicates whether the input tailors its processing for real-time sources.
+	ExpectsMediaDataInRealTime() bool
+	SetExpectsMediaDataInRealTime(value bool)
+	// A Boolean value that indicates whether the input is ready to accept media data.
+	IsReadyForMoreMediaData() bool
 	// Marks the input as finished to indicate that you’re done appending samples to it.
 	MarkAsFinished()
 
@@ -322,6 +331,13 @@ func NewAVAssetWriterInput() AVAssetWriterInput {
 	class := getAVAssetWriterInputClass()
 	rv := objc.Send[AVAssetWriterInput](objc.ID(class.class), objc.Sel("new"))
 	return rv
+}
+
+// Deprecated: Use [NewAVAssetWriterInput] instead.
+//
+//go:fix inline
+func NewAssetWriterInput() AVAssetWriterInput {
+	return NewAVAssetWriterInput()
 }
 
 // Creates an input to append sample buffers of the specified type to the
@@ -383,10 +399,17 @@ func NewAVAssetWriterInput() AVAssetWriterInput {
 // [kAudioFormatAppleLossless]: https://developer.apple.com/documentation/CoreAudioTypes/kAudioFormatAppleLossless
 // [kAudioFormatLinearPCM]: https://developer.apple.com/documentation/CoreAudioTypes/kAudioFormatLinearPCM
 // [mov]: https://developer.apple.com/documentation/AVFoundation/AVFileType/mov
-func NewAssetWriterInputWithMediaTypeOutputSettings(mediaType AVMediaType, outputSettings foundation.INSDictionary) AVAssetWriterInput {
+func NewAVAssetWriterInputWithMediaTypeOutputSettings(mediaType AVMediaType, outputSettings foundation.INSDictionary) AVAssetWriterInput {
 	instance := getAVAssetWriterInputClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithMediaType:outputSettings:"), objc.String(string(mediaType)), outputSettings)
 	return AVAssetWriterInputFromID(rv)
+}
+
+// Deprecated: Use [NewAVAssetWriterInputWithMediaTypeOutputSettings] instead.
+//
+//go:fix inline
+func NewAssetWriterInputWithMediaTypeOutputSettings(mediaType AVMediaType, outputSettings foundation.INSDictionary) AVAssetWriterInput {
+	return NewAVAssetWriterInputWithMediaTypeOutputSettings(mediaType, outputSettings)
 }
 
 // Creates an input that appends sample buffers of the specified type and
@@ -416,10 +439,17 @@ func NewAssetWriterInputWithMediaTypeOutputSettings(mediaType AVMediaType, outpu
 //
 // [AVFormatIDKey]: https://developer.apple.com/documentation/AVFAudio/AVFormatIDKey
 // [AVVideoCodecKey]: https://developer.apple.com/documentation/AVFoundation/AVVideoCodecKey
-func NewAssetWriterInputWithMediaTypeOutputSettingsSourceFormatHint(mediaType AVMediaType, outputSettings foundation.INSDictionary, sourceFormatHint coremedia.CMFormatDescriptionRef) AVAssetWriterInput {
+func NewAVAssetWriterInputWithMediaTypeOutputSettingsSourceFormatHint(mediaType AVMediaType, outputSettings foundation.INSDictionary, sourceFormatHint coremedia.CMFormatDescriptionRef) AVAssetWriterInput {
 	instance := getAVAssetWriterInputClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithMediaType:outputSettings:sourceFormatHint:"), objc.String(string(mediaType)), outputSettings, sourceFormatHint)
 	return AVAssetWriterInputFromID(rv)
+}
+
+// Deprecated: Use [NewAVAssetWriterInputWithMediaTypeOutputSettingsSourceFormatHint] instead.
+//
+//go:fix inline
+func NewAssetWriterInputWithMediaTypeOutputSettingsSourceFormatHint(mediaType AVMediaType, outputSettings foundation.INSDictionary, sourceFormatHint coremedia.CMFormatDescriptionRef) AVAssetWriterInput {
+	return NewAVAssetWriterInputWithMediaTypeOutputSettingsSourceFormatHint(mediaType, outputSettings, sourceFormatHint)
 }
 
 // Creates an input to append sample buffers of the specified type to the
@@ -566,10 +596,10 @@ func (a AVAssetWriterInput) AddTrackAssociationWithTrackOfInputType(input IAVAss
 //
 // # Discussion
 //
-// Apps that monitor an input’s [isReadyForMoreMediaData] value must call
-// this method when they finish appending to it. This is necessary to prevent
-// other inputs from stalling because they’re waiting on the input’s media
-// data to complete the ideal interleaving pattern.
+// Apps that monitor an input’s [AVAssetWriterInput.ReadyForMoreMediaData]
+// value must call this method when they finish appending to it. This is
+// necessary to prevent other inputs from stalling because they’re waiting
+// on the input’s media data to complete the ideal interleaving pattern.
 //
 // After calling this method from the serial queue passed to
 // [requestMediaDataWhenReady(on:using:)], the input issues no more
@@ -577,7 +607,6 @@ func (a AVAssetWriterInput) AddTrackAssociationWithTrackOfInputType(input IAVAss
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVAssetWriterInput/markAsFinished()
 //
-// [isReadyForMoreMediaData]: https://developer.apple.com/documentation/AVFoundation/AVAssetWriterInput/isReadyForMoreMediaData
 // [requestMediaDataWhenReady(on:using:)]: https://developer.apple.com/documentation/AVFoundation/AVAssetWriterInput/requestMediaDataWhenReady(on:using:)
 func (a AVAssetWriterInput) MarkAsFinished() {
 	objc.Send[objc.ID](a.ID, objc.Sel("markAsFinished"))
@@ -1023,6 +1052,73 @@ func (a AVAssetWriterInput) SetMediaDataLocation(value AVAssetWriterInputMediaDa
 	objc.Send[struct{}](a.ID, objc.Sel("setMediaDataLocation:"), objc.String(string(value)))
 }
 
+// A Boolean value that indicates whether the input tailors its processing for
+// real-time sources.
+//
+// # Discussion
+//
+// Set this value to true if your app appends media data to the input from a
+// real-time source, such as an [AVCaptureOutput]. Setting a true value
+// optimizes the input for real-time usage so it accurately calculates the
+// state of its [AVAssetWriterInput.ReadyForMoreMediaData] property value.
+//
+// You can’t set this value after writing starts.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVAssetWriterInput/expectsMediaDataInRealTime
+func (a AVAssetWriterInput) ExpectsMediaDataInRealTime() bool {
+	rv := objc.Send[bool](a.ID, objc.Sel("expectsMediaDataInRealTime"))
+	return rv
+}
+func (a AVAssetWriterInput) SetExpectsMediaDataInRealTime(value bool) {
+	objc.Send[struct{}](a.ID, objc.Sel("setExpectsMediaDataInRealTime:"), value)
+}
+
+// A Boolean value that indicates whether the input is ready to accept media
+// data.
+//
+// # Discussion
+//
+// An asset writer with multiple inputs writes media data in an interleaved
+// manner for efficient playback and storage. To maintain appropriate
+// interleaving, you can only append data to an input when the value of this
+// property is true.
+//
+// Apps that write media data from a non-real-time source, such as an instance
+// of [AVAssetReader], wait to generate or retrieve more media data while this
+// property value is false. To control of the supply of non-real-time media
+// data, use the [requestMediaDataWhenReady(on:using:)] method to specify a
+// callback for the input to invoke when it’s ready to append more data.
+//
+// Apps that write media data from a real-time source, such as an instance of
+// [AVCaptureOutput], set the input’s
+// [AVAssetWriterInput.ExpectsMediaDataInRealTime] property value to true so
+// that the input accurately determines its readiness for more data. When
+// [AVAssetWriterInput.ExpectsMediaDataInRealTime] is true, this property
+// value becomes false only when the input can’t process media samples at
+// the current data rate. If this property value becomes false for a real-time
+// source, your app may need to reduce the rate at which it appends samples,
+// or drop them altogether.
+//
+// If the [AVAssetWriterInput.CanPerformMultiplePasses] value of any of an
+// asset writer’s inputs is true, the value of this property may start as
+// false, and remain that way for extended periods.
+//
+// The value of this property often changes from false to true asynchronously,
+// as the asset writer processes and writes media samples to the output.
+// It’s possible for this property value to temporarily be false for all
+// inputs.
+//
+// This property is key-value observable. The system doesn’t notify
+// observers on a specific thread.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVAssetWriterInput/isReadyForMoreMediaData
+//
+// [requestMediaDataWhenReady(on:using:)]: https://developer.apple.com/documentation/AVFoundation/AVAssetWriterInput/requestMediaDataWhenReady(on:using:)
+func (a AVAssetWriterInput) IsReadyForMoreMediaData() bool {
+	rv := objc.Send[bool](a.ID, objc.Sel("isReadyForMoreMediaData"))
+	return rv
+}
+
 // A Boolean value that indicates whether the input may perform multiple
 // passes over appended media data.
 //
@@ -1102,12 +1198,12 @@ func (a AVAssetWriterInput) CurrentPassDescription() IAVAssetWriterInputPassDesc
 // which the input nominates segments to reappend.
 //
 // When the value of this property is true, the value of
-// [isReadyForMoreMediaData] for other inputs attached to the same asset
-// writer may be false more often and for longer periods of time. In
-// particular, the value of [isReadyForMoreMediaData] for inputs that don’t
-// perform multiple passes may start as false after calling the method asset
-// writer’s [startWriting()] method, and may not change to true until after
-// all multipass inputs complete their final pass.
+// [AVAssetWriterInput.ReadyForMoreMediaData] for other inputs attached to the
+// same asset writer may be false more often and for longer periods of time.
+// In particular, the value of [AVAssetWriterInput.ReadyForMoreMediaData] for
+// inputs that don’t perform multiple passes may start as false after
+// calling the method asset writer’s [startWriting()] method, and may not
+// change to true until after all multipass inputs complete their final pass.
 //
 // When the value of this property is true, the input may store data in one or
 // more temporary files before writing compressed samples to the output file.
@@ -1123,7 +1219,6 @@ func (a AVAssetWriterInput) CurrentPassDescription() IAVAssetWriterInputPassDesc
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVAssetWriterInput/performsMultiPassEncodingIfSupported
 //
-// [isReadyForMoreMediaData]: https://developer.apple.com/documentation/AVFoundation/AVAssetWriterInput/isReadyForMoreMediaData
 // [startWriting()]: https://developer.apple.com/documentation/AVFoundation/AVAssetWriter/startWriting()
 func (a AVAssetWriterInput) PerformsMultiPassEncodingIfSupported() bool {
 	rv := objc.Send[bool](a.ID, objc.Sel("performsMultiPassEncodingIfSupported"))

@@ -188,6 +188,13 @@ func NewNLContextualEmbedding() NLContextualEmbedding {
 	return rv
 }
 
+// Deprecated: Use [NewNLContextualEmbedding] instead.
+//
+//go:fix inline
+func NewContextualEmbedding() NLContextualEmbedding {
+	return NewNLContextualEmbedding()
+}
+
 // Creates a contextual embedding from a language.
 //
 // language: The language the framework uses to find the most recent embedding suitable
@@ -199,9 +206,16 @@ func NewNLContextualEmbedding() NLContextualEmbedding {
 // for the value you specify.
 //
 // See: https://developer.apple.com/documentation/NaturalLanguage/NLContextualEmbedding/init(language:)
-func NewContextualEmbeddingWithLanguage(language NLLanguage) NLContextualEmbedding {
+func NewNLContextualEmbeddingWithLanguage(language NLLanguage) NLContextualEmbedding {
 	rv := objc.Send[objc.ID](objc.ID(getNLContextualEmbeddingClass().class), objc.Sel("contextualEmbeddingWithLanguage:"), objc.String(string(language)))
 	return NLContextualEmbeddingFromID(rv)
+}
+
+// Deprecated: Use [NewNLContextualEmbeddingWithLanguage] instead.
+//
+//go:fix inline
+func NewContextualEmbeddingWithLanguage(language NLLanguage) NLContextualEmbedding {
+	return NewNLContextualEmbeddingWithLanguage(language)
 }
 
 // Creates a contextual embedding from a model identifier.
@@ -215,9 +229,16 @@ func NewContextualEmbeddingWithLanguage(language NLLanguage) NLContextualEmbeddi
 // model in your app.
 //
 // See: https://developer.apple.com/documentation/NaturalLanguage/NLContextualEmbedding/init(modelIdentifier:)
-func NewContextualEmbeddingWithModelIdentifier(modelIdentifier string) NLContextualEmbedding {
+func NewNLContextualEmbeddingWithModelIdentifier(modelIdentifier string) NLContextualEmbedding {
 	rv := objc.Send[objc.ID](objc.ID(getNLContextualEmbeddingClass().class), objc.Sel("contextualEmbeddingWithModelIdentifier:"), objc.String(modelIdentifier))
 	return NLContextualEmbeddingFromID(rv)
+}
+
+// Deprecated: Use [NewNLContextualEmbeddingWithModelIdentifier] instead.
+//
+//go:fix inline
+func NewContextualEmbeddingWithModelIdentifier(modelIdentifier string) NLContextualEmbedding {
+	return NewNLContextualEmbeddingWithModelIdentifier(modelIdentifier)
 }
 
 // Creates a contextual embedding from a script.
@@ -226,9 +247,16 @@ func NewContextualEmbeddingWithModelIdentifier(modelIdentifier string) NLContext
 // embedding for the value you specify; for example, Chinese or Latin.
 //
 // See: https://developer.apple.com/documentation/NaturalLanguage/NLContextualEmbedding/init(script:)
-func NewContextualEmbeddingWithScript(script NLScript) NLContextualEmbedding {
+func NewNLContextualEmbeddingWithScript(script NLScript) NLContextualEmbedding {
 	rv := objc.Send[objc.ID](objc.ID(getNLContextualEmbeddingClass().class), objc.Sel("contextualEmbeddingWithScript:"), objc.String(string(script)))
 	return NLContextualEmbeddingFromID(rv)
+}
+
+// Deprecated: Use [NewNLContextualEmbeddingWithScript] instead.
+//
+//go:fix inline
+func NewContextualEmbeddingWithScript(script NLScript) NLContextualEmbedding {
+	return NewNLContextualEmbeddingWithScript(script)
 }
 
 // Requests embedding model assets and downloads them if available.

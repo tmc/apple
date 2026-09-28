@@ -127,13 +127,27 @@ func NewLAPersistedRight() LAPersistedRight {
 	return rv
 }
 
+// Deprecated: Use [NewLAPersistedRight] instead.
+//
+//go:fix inline
+func NewPersistedRight() LAPersistedRight {
+	return NewLAPersistedRight()
+}
+
 // Creates a right with the authentication requirements you supply.
 //
 // See: https://developer.apple.com/documentation/LocalAuthentication/LARight/init(requirement:)
-func NewPersistedRightWithRequirement(requirement ILAAuthenticationRequirement) LAPersistedRight {
+func NewLAPersistedRightWithRequirement(requirement ILAAuthenticationRequirement) LAPersistedRight {
 	instance := getLAPersistedRightClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithRequirement:"), requirement)
 	return LAPersistedRightFromID(rv)
+}
+
+// Deprecated: Use [NewLAPersistedRightWithRequirement] instead.
+//
+//go:fix inline
+func NewPersistedRightWithRequirement(requirement ILAAuthenticationRequirement) LAPersistedRight {
+	return NewLAPersistedRightWithRequirement(requirement)
 }
 
 // The private key that’s persisted by the right.

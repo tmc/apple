@@ -106,6 +106,13 @@ func NewVZMacGraphicsDeviceConfiguration() VZMacGraphicsDeviceConfiguration {
 	return rv
 }
 
+// Deprecated: Use [NewVZMacGraphicsDeviceConfiguration] instead.
+//
+//go:fix inline
+func NewMacGraphicsDeviceConfiguration() VZMacGraphicsDeviceConfiguration {
+	return NewVZMacGraphicsDeviceConfiguration()
+}
+
 // The displays associated with this graphics device.
 //
 // See: https://developer.apple.com/documentation/Virtualization/VZMacGraphicsDeviceConfiguration/displays

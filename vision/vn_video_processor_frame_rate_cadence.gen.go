@@ -110,15 +110,29 @@ func NewVNVideoProcessorFrameRateCadence() VNVideoProcessorFrameRateCadence {
 	return rv
 }
 
+// Deprecated: Use [NewVNVideoProcessorFrameRateCadence] instead.
+//
+//go:fix inline
+func NewVideoProcessorFrameRateCadence() VNVideoProcessorFrameRateCadence {
+	return NewVNVideoProcessorFrameRateCadence()
+}
+
 // Creates a new frame-based cadence with a frame rate.
 //
 // frameRate: The frame rate at which to process video.
 //
 // See: https://developer.apple.com/documentation/Vision/VNVideoProcessor/FrameRateCadence/init(_:)
-func NewVideoProcessorFrameRateCadenceWithFrameRate(frameRate int) VNVideoProcessorFrameRateCadence {
+func NewVNVideoProcessorFrameRateCadenceWithFrameRate(frameRate int) VNVideoProcessorFrameRateCadence {
 	instance := getVNVideoProcessorFrameRateCadenceClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithFrameRate:"), frameRate)
 	return VNVideoProcessorFrameRateCadenceFromID(rv)
+}
+
+// Deprecated: Use [NewVNVideoProcessorFrameRateCadenceWithFrameRate] instead.
+//
+//go:fix inline
+func NewVideoProcessorFrameRateCadenceWithFrameRate(frameRate int) VNVideoProcessorFrameRateCadence {
+	return NewVNVideoProcessorFrameRateCadenceWithFrameRate(frameRate)
 }
 
 // Creates a new frame-based cadence with a frame rate.

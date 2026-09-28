@@ -135,6 +135,13 @@ func NewVZVirtioTraditionalMemoryBalloonDevice() VZVirtioTraditionalMemoryBalloo
 	return rv
 }
 
+// Deprecated: Use [NewVZVirtioTraditionalMemoryBalloonDevice] instead.
+//
+//go:fix inline
+func NewVirtioTraditionalMemoryBalloonDevice() VZVirtioTraditionalMemoryBalloonDevice {
+	return NewVZVirtioTraditionalMemoryBalloonDevice()
+}
+
 // The target amount of memory, in bytes, to make available to the virtual
 // machine.
 //

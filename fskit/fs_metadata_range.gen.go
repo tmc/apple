@@ -139,6 +139,13 @@ func NewFSMetadataRange() FSMetadataRange {
 	return rv
 }
 
+// Deprecated: Use [NewFSMetadataRange] instead.
+//
+//go:fix inline
+func NewMetadataRange() FSMetadataRange {
+	return NewFSMetadataRange()
+}
+
 // Initializes a metadata range with the given properties.
 //
 // startOffset: The start offset of the range in bytes. Ensure this value is a multiple of
@@ -150,10 +157,17 @@ func NewFSMetadataRange() FSMetadataRange {
 // segmentCount: The number of segments in the range.
 //
 // See: https://developer.apple.com/documentation/FSKit/FSMetadataRange/init(offset:segmentLength:segmentCount:)
-func NewMetadataRangeWithOffsetSegmentLengthSegmentCount(startOffset int64, segmentLength uint64, segmentCount uint64) FSMetadataRange {
+func NewFSMetadataRangeWithOffsetSegmentLengthSegmentCount(startOffset int64, segmentLength uint64, segmentCount uint64) FSMetadataRange {
 	instance := getFSMetadataRangeClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithOffset:segmentLength:segmentCount:"), startOffset, segmentLength, segmentCount)
 	return FSMetadataRangeFromID(rv)
+}
+
+// Deprecated: Use [NewFSMetadataRangeWithOffsetSegmentLengthSegmentCount] instead.
+//
+//go:fix inline
+func NewMetadataRangeWithOffsetSegmentLengthSegmentCount(startOffset int64, segmentLength uint64, segmentCount uint64) FSMetadataRange {
+	return NewFSMetadataRangeWithOffsetSegmentLengthSegmentCount(startOffset, segmentLength, segmentCount)
 }
 
 // Initializes a metadata range with the given properties.

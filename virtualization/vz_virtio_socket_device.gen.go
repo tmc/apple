@@ -133,6 +133,13 @@ func NewVZVirtioSocketDevice() VZVirtioSocketDevice {
 	return rv
 }
 
+// Deprecated: Use [NewVZVirtioSocketDevice] instead.
+//
+//go:fix inline
+func NewVirtioSocketDevice() VZVirtioSocketDevice {
+	return NewVZVirtioSocketDevice()
+}
+
 // Configures an object to monitor the specified port for new connections.
 //
 // listener: The [VZVirtioSocketListener] object to monitor the port. This object

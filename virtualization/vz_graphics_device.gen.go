@@ -115,6 +115,13 @@ func NewVZGraphicsDevice() VZGraphicsDevice {
 	return rv
 }
 
+// Deprecated: Use [NewVZGraphicsDevice] instead.
+//
+//go:fix inline
+func NewGraphicsDevice() VZGraphicsDevice {
+	return NewVZGraphicsDevice()
+}
+
 // The list of graphics displays configured for this graphics device.
 //
 // # Discussion

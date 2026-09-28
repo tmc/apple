@@ -100,3 +100,10 @@ type VNRequestCompletionHandler = func(VNRequest, foundation.NSError)
 //
 // See: https://developer.apple.com/documentation/Vision/VNRequestProgressHandler
 type VNRequestProgressHandler = func(request VNRequest, fractionCompleted float64, error_ foundation.NSError)
+
+// VNVideoProcessingOption is options to pass to the video processor when adding requests.
+//
+// Deprecated: Deprecated since macOS 11.0.
+//
+// See: https://developer.apple.com/documentation/Vision/VNVideoProcessingOption
+type VNVideoProcessingOption = string

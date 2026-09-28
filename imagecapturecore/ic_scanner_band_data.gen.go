@@ -134,6 +134,13 @@ func NewICScannerBandData() ICScannerBandData {
 	return rv
 }
 
+// Deprecated: Use [NewICScannerBandData] instead.
+//
+//go:fix inline
+func NewScannerBandData() ICScannerBandData {
+	return NewICScannerBandData()
+}
+
 // See: https://developer.apple.com/documentation/ImageCaptureCore/ICScannerBandData/bitsPerComponent
 func (s ICScannerBandData) BitsPerComponent() uint {
 	rv := objc.Send[uint](s.ID, objc.Sel("bitsPerComponent"))

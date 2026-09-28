@@ -90,3 +90,10 @@ func NewVZPointingDeviceConfiguration() VZPointingDeviceConfiguration {
 	rv := objc.Send[VZPointingDeviceConfiguration](objc.ID(class.class), objc.Sel("new"))
 	return rv
 }
+
+// Deprecated: Use [NewVZPointingDeviceConfiguration] instead.
+//
+//go:fix inline
+func NewPointingDeviceConfiguration() VZPointingDeviceConfiguration {
+	return NewVZPointingDeviceConfiguration()
+}

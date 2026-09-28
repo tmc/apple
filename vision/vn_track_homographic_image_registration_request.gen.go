@@ -95,17 +95,31 @@ func NewVNTrackHomographicImageRegistrationRequest() VNTrackHomographicImageRegi
 	return rv
 }
 
+// Deprecated: Use [NewVNTrackHomographicImageRegistrationRequest] instead.
+//
+//go:fix inline
+func NewTrackHomographicImageRegistrationRequest() VNTrackHomographicImageRegistrationRequest {
+	return NewVNTrackHomographicImageRegistrationRequest()
+}
+
 // Creates a new request that tracks the homographic transformation of two
 // images, with a system callback on completion.
 //
 // completionHandler: The callback the system invokes when it completes the request.
 //
 // See: https://developer.apple.com/documentation/Vision/VNTrackHomographicImageRegistrationRequest/init(completionHandler:)
-func NewTrackHomographicImageRegistrationRequestWithCompletionHandler(completionHandler VNRequestErrorHandler) VNTrackHomographicImageRegistrationRequest {
+func NewVNTrackHomographicImageRegistrationRequestWithCompletionHandler(completionHandler VNRequestErrorHandler) VNTrackHomographicImageRegistrationRequest {
 	_block0, _ := NewVNRequestErrorBlock(completionHandler)
 	instance := getVNTrackHomographicImageRegistrationRequestClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCompletionHandler:"), _block0)
 	return VNTrackHomographicImageRegistrationRequestFromID(rv)
+}
+
+// Deprecated: Use [NewVNTrackHomographicImageRegistrationRequestWithCompletionHandler] instead.
+//
+//go:fix inline
+func NewTrackHomographicImageRegistrationRequestWithCompletionHandler(completionHandler VNRequestErrorHandler) VNTrackHomographicImageRegistrationRequest {
+	return NewVNTrackHomographicImageRegistrationRequestWithCompletionHandler(completionHandler)
 }
 
 // Initializes a video-based request.
@@ -122,9 +136,16 @@ func NewTrackHomographicImageRegistrationRequestWithCompletionHandler(completion
 //
 // [CMTime]: https://developer.apple.com/documentation/CoreMedia/CMTime
 // [zero]: https://developer.apple.com/documentation/CoreMedia/CMTime/zero
-func NewTrackHomographicImageRegistrationRequestWithFrameAnalysisSpacingCompletionHandler(frameAnalysisSpacing coremedia.CMTime, completionHandler VNRequestErrorHandler) VNTrackHomographicImageRegistrationRequest {
+func NewVNTrackHomographicImageRegistrationRequestWithFrameAnalysisSpacingCompletionHandler(frameAnalysisSpacing coremedia.CMTime, completionHandler VNRequestErrorHandler) VNTrackHomographicImageRegistrationRequest {
 	_block1, _ := NewVNRequestErrorBlock(completionHandler)
 	instance := getVNTrackHomographicImageRegistrationRequestClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithFrameAnalysisSpacing:completionHandler:"), frameAnalysisSpacing, _block1)
 	return VNTrackHomographicImageRegistrationRequestFromID(rv)
+}
+
+// Deprecated: Use [NewVNTrackHomographicImageRegistrationRequestWithFrameAnalysisSpacingCompletionHandler] instead.
+//
+//go:fix inline
+func NewTrackHomographicImageRegistrationRequestWithFrameAnalysisSpacingCompletionHandler(frameAnalysisSpacing coremedia.CMTime, completionHandler VNRequestErrorHandler) VNTrackHomographicImageRegistrationRequest {
+	return NewVNTrackHomographicImageRegistrationRequestWithFrameAnalysisSpacingCompletionHandler(frameAnalysisSpacing, completionHandler)
 }

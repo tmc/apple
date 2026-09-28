@@ -78,10 +78,60 @@ func registerSymbol(dst *uintptr, errDst *error, handle uintptr, name, introduce
 	*errDst = nil
 }
 
+// SymbolAddress returns the address of name in ServiceManagement, whether or not
+// this package generated a binding for it.
+//
+// What is generated is bounded by what is documented, and for a private
+// framework that is whatever a manifest happened to enumerate. The dylib
+// usually exports far more. Without this, a symbol nobody wrote down is
+// unreachable from a package that has already loaded the image holding it, and
+// the generated surface becomes a ceiling instead of a floor.
+//
+// The lookup is scoped to this framework's handle, not RTLD_DEFAULT, so a
+// symbol some other loaded image exports is not reported as this one's.
+func SymbolAddress(name string) (uintptr, error) {
+	if frameworkHandle == 0 {
+		return 0, fmt.Errorf("ServiceManagement: symbol %s unavailable because the framework could not be loaded", name)
+	}
+	sym, err := purego.Dlsym(frameworkHandle, name)
+	if err != nil || sym == 0 {
+		return 0, missingSymbolError(name, "", err)
+	}
+	return sym, nil
+}
+
+// BindFunc binds the ServiceManagement symbol name into fptr, which must be a
+// pointer to a func variable.
+//
+// The caller supplies the signature, and nothing checks it. A dylib records no
+// argument count or types for a C symbol, so a wrong signature here is not a
+// type error: it is the wrong number of machine words moved on a live stack,
+// and the failure surfaces somewhere else entirely. Prefer a generated binding,
+// whose signature carries recorded evidence, and reach for this only for a
+// symbol that has none.
+// purego.RegisterFunc panics on a signature it cannot lower; that is recovered
+// and returned, because an escape hatch that takes down the process on a
+// mistyped experiment is not one anybody can experiment with.
+func BindFunc(fptr any, name string) (err error) {
+	sym, err := SymbolAddress(name)
+	if err != nil {
+		return err
+	}
+	defer func() {
+		if r := recover(); r != nil {
+			err = fmt.Errorf("ServiceManagement: bind symbol %s: %v", name, r)
+		}
+	}()
+	purego.RegisterFunc(fptr, sym)
+	return nil
+}
+
 var _sMCopyAllJobDictionaries func(domain corefoundation.CFStringRef) corefoundation.CFArrayRef
 var _sMCopyAllJobDictionariesErr error
 
-func trySMCopyAllJobDictionaries(domain corefoundation.CFStringRef) (corefoundation.CFArrayRef, error) {
+// TrySMCopyAllJobDictionaries is like [SMCopyAllJobDictionaries] but returns an error
+// instead of panicking if SMCopyAllJobDictionaries is unavailable at run time.
+func TrySMCopyAllJobDictionaries(domain corefoundation.CFStringRef) (corefoundation.CFArrayRef, error) {
 	if _sMCopyAllJobDictionaries == nil {
 		return *new(corefoundation.CFArrayRef), symbolCallError("SMCopyAllJobDictionaries", "10.6", _sMCopyAllJobDictionariesErr)
 	}
@@ -90,11 +140,42 @@ func trySMCopyAllJobDictionaries(domain corefoundation.CFStringRef) (corefoundat
 
 // SMCopyAllJobDictionaries copies the job description dictionaries for all jobs in the specified domain.
 //
+// It panics if SMCopyAllJobDictionaries is unavailable at run time;
+// use [TrySMCopyAllJobDictionaries] to get an error instead.
+//
 // Deprecated: Deprecated since macOS 10.10.
 //
 // See: https://developer.apple.com/documentation/ServiceManagement/SMCopyAllJobDictionaries(_:)
 func SMCopyAllJobDictionaries(domain corefoundation.CFStringRef) corefoundation.CFArrayRef {
-	result, callErr := trySMCopyAllJobDictionaries(domain)
+	result, callErr := TrySMCopyAllJobDictionaries(domain)
+	if callErr != nil {
+		panic(callErr)
+	}
+	return result
+}
+
+var _sMJobBless func(domain corefoundation.CFStringRef, executableLabel corefoundation.CFStringRef, auth security.AuthorizationRef, outError *corefoundation.CFErrorRef) bool
+var _sMJobBlessErr error
+
+// TrySMJobBless is like [SMJobBless] but returns an error
+// instead of panicking if SMJobBless is unavailable at run time.
+func TrySMJobBless(domain corefoundation.CFStringRef, executableLabel corefoundation.CFStringRef, auth security.AuthorizationRef, outError *corefoundation.CFErrorRef) (bool, error) {
+	if _sMJobBless == nil {
+		return false, symbolCallError("SMJobBless", "10.6", _sMJobBlessErr)
+	}
+	return _sMJobBless(domain, executableLabel, auth, outError), nil
+}
+
+// SMJobBless submits the executable for the given label as a job to `launchd`.
+//
+// It panics if SMJobBless is unavailable at run time;
+// use [TrySMJobBless] to get an error instead.
+//
+// Deprecated: Deprecated since macOS 13.0. Please use SMAppService instead
+//
+// See: https://developer.apple.com/documentation/ServiceManagement/SMJobBless(_:_:_:_:)
+func SMJobBless(domain corefoundation.CFStringRef, executableLabel corefoundation.CFStringRef, auth security.AuthorizationRef, outError *corefoundation.CFErrorRef) bool {
+	result, callErr := TrySMJobBless(domain, executableLabel, auth, outError)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -104,7 +185,9 @@ func SMCopyAllJobDictionaries(domain corefoundation.CFStringRef) corefoundation.
 var _sMJobCopyDictionary func(domain corefoundation.CFStringRef, jobLabel corefoundation.CFStringRef) corefoundation.CFDictionaryRef
 var _sMJobCopyDictionaryErr error
 
-func trySMJobCopyDictionary(domain corefoundation.CFStringRef, jobLabel corefoundation.CFStringRef) (corefoundation.CFDictionaryRef, error) {
+// TrySMJobCopyDictionary is like [SMJobCopyDictionary] but returns an error
+// instead of panicking if SMJobCopyDictionary is unavailable at run time.
+func TrySMJobCopyDictionary(domain corefoundation.CFStringRef, jobLabel corefoundation.CFStringRef) (corefoundation.CFDictionaryRef, error) {
 	if _sMJobCopyDictionary == nil {
 		return *new(corefoundation.CFDictionaryRef), symbolCallError("SMJobCopyDictionary", "10.6", _sMJobCopyDictionaryErr)
 	}
@@ -113,11 +196,14 @@ func trySMJobCopyDictionary(domain corefoundation.CFStringRef, jobLabel corefoun
 
 // SMJobCopyDictionary copies the job description dictionary for the specified job label.
 //
+// It panics if SMJobCopyDictionary is unavailable at run time;
+// use [TrySMJobCopyDictionary] to get an error instead.
+//
 // Deprecated: Deprecated since macOS 10.10.
 //
 // See: https://developer.apple.com/documentation/ServiceManagement/SMJobCopyDictionary(_:_:)
 func SMJobCopyDictionary(domain corefoundation.CFStringRef, jobLabel corefoundation.CFStringRef) corefoundation.CFDictionaryRef {
-	result, callErr := trySMJobCopyDictionary(domain, jobLabel)
+	result, callErr := TrySMJobCopyDictionary(domain, jobLabel)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -127,7 +213,9 @@ func SMJobCopyDictionary(domain corefoundation.CFStringRef, jobLabel corefoundat
 var _sMJobRemove func(domain corefoundation.CFStringRef, jobLabel corefoundation.CFStringRef, auth security.AuthorizationRef, wait bool, outError *corefoundation.CFErrorRef) bool
 var _sMJobRemoveErr error
 
-func trySMJobRemove(domain corefoundation.CFStringRef, jobLabel corefoundation.CFStringRef, auth security.AuthorizationRef, wait bool, outError *corefoundation.CFErrorRef) (bool, error) {
+// TrySMJobRemove is like [SMJobRemove] but returns an error
+// instead of panicking if SMJobRemove is unavailable at run time.
+func TrySMJobRemove(domain corefoundation.CFStringRef, jobLabel corefoundation.CFStringRef, auth security.AuthorizationRef, wait bool, outError *corefoundation.CFErrorRef) (bool, error) {
 	if _sMJobRemove == nil {
 		return false, symbolCallError("SMJobRemove", "10.6", _sMJobRemoveErr)
 	}
@@ -136,11 +224,14 @@ func trySMJobRemove(domain corefoundation.CFStringRef, jobLabel corefoundation.C
 
 // SMJobRemove removes the job with the specified label from the specified domain.
 //
+// It panics if SMJobRemove is unavailable at run time;
+// use [TrySMJobRemove] to get an error instead.
+//
 // Deprecated: Deprecated since macOS 10.10.
 //
 // See: https://developer.apple.com/documentation/ServiceManagement/SMJobRemove(_:_:_:_:_:)
 func SMJobRemove(domain corefoundation.CFStringRef, jobLabel corefoundation.CFStringRef, auth security.AuthorizationRef, wait bool, outError *corefoundation.CFErrorRef) bool {
-	result, callErr := trySMJobRemove(domain, jobLabel, auth, wait, outError)
+	result, callErr := TrySMJobRemove(domain, jobLabel, auth, wait, outError)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -150,7 +241,9 @@ func SMJobRemove(domain corefoundation.CFStringRef, jobLabel corefoundation.CFSt
 var _sMJobSubmit func(domain corefoundation.CFStringRef, job corefoundation.CFDictionaryRef, auth security.AuthorizationRef, outError *corefoundation.CFErrorRef) bool
 var _sMJobSubmitErr error
 
-func trySMJobSubmit(domain corefoundation.CFStringRef, job corefoundation.CFDictionaryRef, auth security.AuthorizationRef, outError *corefoundation.CFErrorRef) (bool, error) {
+// TrySMJobSubmit is like [SMJobSubmit] but returns an error
+// instead of panicking if SMJobSubmit is unavailable at run time.
+func TrySMJobSubmit(domain corefoundation.CFStringRef, job corefoundation.CFDictionaryRef, auth security.AuthorizationRef, outError *corefoundation.CFErrorRef) (bool, error) {
 	if _sMJobSubmit == nil {
 		return false, symbolCallError("SMJobSubmit", "10.6", _sMJobSubmitErr)
 	}
@@ -159,11 +252,42 @@ func trySMJobSubmit(domain corefoundation.CFStringRef, job corefoundation.CFDict
 
 // SMJobSubmit submits the specified job to the specified domain.
 //
+// It panics if SMJobSubmit is unavailable at run time;
+// use [TrySMJobSubmit] to get an error instead.
+//
 // Deprecated: Deprecated since macOS 10.10.
 //
 // See: https://developer.apple.com/documentation/ServiceManagement/SMJobSubmit(_:_:_:_:)
 func SMJobSubmit(domain corefoundation.CFStringRef, job corefoundation.CFDictionaryRef, auth security.AuthorizationRef, outError *corefoundation.CFErrorRef) bool {
-	result, callErr := trySMJobSubmit(domain, job, auth, outError)
+	result, callErr := TrySMJobSubmit(domain, job, auth, outError)
+	if callErr != nil {
+		panic(callErr)
+	}
+	return result
+}
+
+var _sMLoginItemSetEnabled func(identifier corefoundation.CFStringRef, enabled bool) bool
+var _sMLoginItemSetEnabledErr error
+
+// TrySMLoginItemSetEnabled is like [SMLoginItemSetEnabled] but returns an error
+// instead of panicking if SMLoginItemSetEnabled is unavailable at run time.
+func TrySMLoginItemSetEnabled(identifier corefoundation.CFStringRef, enabled bool) (bool, error) {
+	if _sMLoginItemSetEnabled == nil {
+		return false, symbolCallError("SMLoginItemSetEnabled", "10.6", _sMLoginItemSetEnabledErr)
+	}
+	return _sMLoginItemSetEnabled(identifier, enabled), nil
+}
+
+// SMLoginItemSetEnabled enables a helper executable in the main app-bundle directory.
+//
+// It panics if SMLoginItemSetEnabled is unavailable at run time;
+// use [TrySMLoginItemSetEnabled] to get an error instead.
+//
+// Deprecated: Deprecated since macOS 13.0. Please use SMAppService instead
+//
+// See: https://developer.apple.com/documentation/ServiceManagement/SMLoginItemSetEnabled(_:_:)
+func SMLoginItemSetEnabled(identifier corefoundation.CFStringRef, enabled bool) bool {
+	result, callErr := TrySMLoginItemSetEnabled(identifier, enabled)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -175,7 +299,9 @@ func init() {
 		return
 	}
 	registerFunc(&_sMCopyAllJobDictionaries, &_sMCopyAllJobDictionariesErr, frameworkHandle, "SMCopyAllJobDictionaries", "10.6")
+	registerFunc(&_sMJobBless, &_sMJobBlessErr, frameworkHandle, "SMJobBless", "10.6")
 	registerFunc(&_sMJobCopyDictionary, &_sMJobCopyDictionaryErr, frameworkHandle, "SMJobCopyDictionary", "10.6")
 	registerFunc(&_sMJobRemove, &_sMJobRemoveErr, frameworkHandle, "SMJobRemove", "10.6")
 	registerFunc(&_sMJobSubmit, &_sMJobSubmitErr, frameworkHandle, "SMJobSubmit", "10.6")
+	registerFunc(&_sMLoginItemSetEnabled, &_sMLoginItemSetEnabledErr, frameworkHandle, "SMLoginItemSetEnabled", "10.6")
 }

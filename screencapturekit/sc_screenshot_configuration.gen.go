@@ -191,6 +191,13 @@ func NewSCScreenshotConfiguration() SCScreenshotConfiguration {
 	return rv
 }
 
+// Deprecated: Use [NewSCScreenshotConfiguration] instead.
+//
+//go:fix inline
+func NewScreenshotConfiguration() SCScreenshotConfiguration {
+	return NewSCScreenshotConfiguration()
+}
+
 // A uniform type identifier that specifies the screenshot’s file format;
 // HEIC, JPEG, or PNG.
 //

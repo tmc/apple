@@ -127,6 +127,13 @@ func NewVZVirtioGraphicsScanoutConfiguration() VZVirtioGraphicsScanoutConfigurat
 	return rv
 }
 
+// Deprecated: Use [NewVZVirtioGraphicsScanoutConfiguration] instead.
+//
+//go:fix inline
+func NewVirtioGraphicsScanoutConfiguration() VZVirtioGraphicsScanoutConfiguration {
+	return NewVZVirtioGraphicsScanoutConfiguration()
+}
+
 // Creates a Virtio graphics device with the specified dimensions.
 //
 // widthInPixels: The graphics device width in pixels.
@@ -134,10 +141,17 @@ func NewVZVirtioGraphicsScanoutConfiguration() VZVirtioGraphicsScanoutConfigurat
 // heightInPixels: The graphics device height in pixels.
 //
 // See: https://developer.apple.com/documentation/Virtualization/VZVirtioGraphicsScanoutConfiguration/init(widthInPixels:heightInPixels:)
-func NewVirtioGraphicsScanoutConfigurationWithWidthInPixelsHeightInPixels(widthInPixels int, heightInPixels int) VZVirtioGraphicsScanoutConfiguration {
+func NewVZVirtioGraphicsScanoutConfigurationWithWidthInPixelsHeightInPixels(widthInPixels int, heightInPixels int) VZVirtioGraphicsScanoutConfiguration {
 	instance := getVZVirtioGraphicsScanoutConfigurationClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithWidthInPixels:heightInPixels:"), widthInPixels, heightInPixels)
 	return VZVirtioGraphicsScanoutConfigurationFromID(rv)
+}
+
+// Deprecated: Use [NewVZVirtioGraphicsScanoutConfigurationWithWidthInPixelsHeightInPixels] instead.
+//
+//go:fix inline
+func NewVirtioGraphicsScanoutConfigurationWithWidthInPixelsHeightInPixels(widthInPixels int, heightInPixels int) VZVirtioGraphicsScanoutConfiguration {
+	return NewVZVirtioGraphicsScanoutConfigurationWithWidthInPixelsHeightInPixels(widthInPixels, heightInPixels)
 }
 
 // Creates a Virtio graphics device with the specified dimensions.

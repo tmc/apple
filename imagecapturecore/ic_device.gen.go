@@ -99,6 +99,10 @@ func (ic ICDeviceClass) Alloc() ICDevice {
 //   - [ICDevice.SetAutolaunchApplicationPath]
 //   - [ICDevice.IsRemote]: A Boolean value indicating whether the device is published by the Image Capture device-sharing facility.
 //
+// # Deprecated Symbols
+//
+//   - [ICDevice.ModuleExecutableArchitecture]: The executable architecture of the device module servicing the requests.
+//
 // # Instance Properties
 //
 //   - [ICDevice.SystemSymbolName]
@@ -166,6 +170,10 @@ func ICDeviceFromID(id objc.ID) ICDevice {
 //   - [IICDevice.AutolaunchApplicationPath]: The file system path of an application to launch automatically when this device is added.
 //   - [IICDevice.SetAutolaunchApplicationPath]
 //   - [IICDevice.IsRemote]: A Boolean value indicating whether the device is published by the Image Capture device-sharing facility.
+//
+// # Deprecated Symbols
+//
+//   - [IICDevice.ModuleExecutableArchitecture]: The executable architecture of the device module servicing the requests.
 //
 // # Instance Properties
 //
@@ -249,6 +257,11 @@ type IICDevice interface {
 	// A Boolean value indicating whether the device is published by the Image Capture device-sharing facility.
 	IsRemote() bool
 
+	// Topic: Deprecated Symbols
+
+	// The executable architecture of the device module servicing the requests.
+	ModuleExecutableArchitecture() int32
+
 	// Topic: Instance Properties
 
 	SystemSymbolName() string
@@ -271,6 +284,13 @@ func NewICDevice() ICDevice {
 	class := getICDeviceClass()
 	rv := objc.Send[ICDevice](objc.ID(class.class), objc.Sel("new"))
 	return rv
+}
+
+// Deprecated: Use [NewICDevice] instead.
+//
+//go:fix inline
+func NewDevice() ICDevice {
+	return NewICDevice()
 }
 
 // Requests to open a session on the device.
@@ -579,6 +599,14 @@ func (d ICDevice) SetAutolaunchApplicationPath(value string) {
 // See: https://developer.apple.com/documentation/ImageCaptureCore/ICDevice/isRemote
 func (d ICDevice) IsRemote() bool {
 	rv := objc.Send[bool](d.ID, objc.Sel("isRemote"))
+	return rv
+}
+
+// The executable architecture of the device module servicing the requests.
+//
+// See: https://developer.apple.com/documentation/ImageCaptureCore/ICDevice/moduleExecutableArchitecture
+func (d ICDevice) ModuleExecutableArchitecture() int32 {
+	rv := objc.Send[int32](d.ID, objc.Sel("moduleExecutableArchitecture"))
 	return rv
 }
 

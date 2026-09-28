@@ -108,6 +108,13 @@ func NewFSDirectoryEntryPacker() FSDirectoryEntryPacker {
 	return rv
 }
 
+// Deprecated: Use [NewFSDirectoryEntryPacker] instead.
+//
+//go:fix inline
+func NewDirectoryEntryPacker() FSDirectoryEntryPacker {
+	return NewFSDirectoryEntryPacker()
+}
+
 // Provides a directory entry during enumeration.
 //
 // name: The item’s name.

@@ -113,6 +113,13 @@ func NewVZVirtioSoundDeviceConfiguration() VZVirtioSoundDeviceConfiguration {
 	return rv
 }
 
+// Deprecated: Use [NewVZVirtioSoundDeviceConfiguration] instead.
+//
+//go:fix inline
+func NewVirtioSoundDeviceConfiguration() VZVirtioSoundDeviceConfiguration {
+	return NewVZVirtioSoundDeviceConfiguration()
+}
+
 // List of audio streams exposed by this device.
 //
 // # Discussion

@@ -143,6 +143,13 @@ func NewSFSpeechAudioBufferRecognitionRequest() SFSpeechAudioBufferRecognitionRe
 	return rv
 }
 
+// Deprecated: Use [NewSFSpeechAudioBufferRecognitionRequest] instead.
+//
+//go:fix inline
+func NewSpeechAudioBufferRecognitionRequest() SFSpeechAudioBufferRecognitionRequest {
+	return NewSFSpeechAudioBufferRecognitionRequest()
+}
+
 // Appends audio in the PCM format to the end of the recognition request.
 //
 // audioPCMBuffer: An audio buffer that contains audio in the PCM format.

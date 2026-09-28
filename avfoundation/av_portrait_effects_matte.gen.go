@@ -173,6 +173,13 @@ func NewAVPortraitEffectsMatte() AVPortraitEffectsMatte {
 	return rv
 }
 
+// Deprecated: Use [NewAVPortraitEffectsMatte] instead.
+//
+//go:fix inline
+func NewPortraitEffectsMatte() AVPortraitEffectsMatte {
+	return NewAVPortraitEffectsMatte()
+}
+
 // Initializes a portrait effects matte instance from auxiliary image
 // information in an image file.
 //
@@ -193,7 +200,7 @@ func NewAVPortraitEffectsMatte() AVPortraitEffectsMatte {
 // [Image I/O]: https://developer.apple.com/documentation/ImageIO
 //
 // [CGImageSourceCopyAuxiliaryDataInfoAtIndex(_:_:_:)]: https://developer.apple.com/documentation/ImageIO/CGImageSourceCopyAuxiliaryDataInfoAtIndex(_:_:_:)
-func NewPortraitEffectsMatteFromDictionaryRepresentationError(imageSourceAuxDataInfoDictionary foundation.INSDictionary) (AVPortraitEffectsMatte, error) {
+func NewAVPortraitEffectsMatteFromDictionaryRepresentationError(imageSourceAuxDataInfoDictionary foundation.INSDictionary) (AVPortraitEffectsMatte, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](objc.ID(getAVPortraitEffectsMatteClass().class), objc.Sel("portraitEffectsMatteFromDictionaryRepresentation:error:"), imageSourceAuxDataInfoDictionary, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
@@ -204,6 +211,13 @@ func NewPortraitEffectsMatteFromDictionaryRepresentationError(imageSourceAuxData
 		return AVPortraitEffectsMatte{}, objc.ErrInitFailed
 	}
 	return AVPortraitEffectsMatteFromID(rv), nil
+}
+
+// Deprecated: Use [NewAVPortraitEffectsMatteFromDictionaryRepresentationError] instead.
+//
+//go:fix inline
+func NewPortraitEffectsMatteFromDictionaryRepresentationError(imageSourceAuxDataInfoDictionary foundation.INSDictionary) (AVPortraitEffectsMatte, error) {
+	return NewAVPortraitEffectsMatteFromDictionaryRepresentationError(imageSourceAuxDataInfoDictionary)
 }
 
 // Returns a derivative portrait effects matte after applying the specified

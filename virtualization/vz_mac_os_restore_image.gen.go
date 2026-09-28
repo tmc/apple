@@ -104,7 +104,7 @@ type IVZMacOSRestoreImage interface {
 	// This object represents the most fully featured configuration that’s supported by both the current host and by this restore image.
 	MostFeaturefulSupportedConfiguration() IVZMacOSConfigurationRequirements
 	// The operating system version this restore image contains.
-	OperatingSystemVersion() foundation.NSOperatingSystemVersion
+	OperatingSystemVersion() foundation.OperatingSystemVersion
 	// The URL of this restore image.
 	URL() foundation.NSURL
 }
@@ -126,6 +126,13 @@ func NewVZMacOSRestoreImage() VZMacOSRestoreImage {
 	class := getVZMacOSRestoreImageClass()
 	rv := objc.Send[VZMacOSRestoreImage](objc.ID(class.class), objc.Sel("new"))
 	return rv
+}
+
+// Deprecated: Use [NewVZMacOSRestoreImage] instead.
+//
+//go:fix inline
+func NewMacOSRestoreImage() VZMacOSRestoreImage {
+	return NewVZMacOSRestoreImage()
 }
 
 // Fetches the latest restore image supported by this host from the network.
@@ -194,9 +201,9 @@ func (m VZMacOSRestoreImage) MostFeaturefulSupportedConfiguration() IVZMacOSConf
 // The operating system version this restore image contains.
 //
 // See: https://developer.apple.com/documentation/Virtualization/VZMacOSRestoreImage/operatingSystemVersion
-func (m VZMacOSRestoreImage) OperatingSystemVersion() foundation.NSOperatingSystemVersion {
+func (m VZMacOSRestoreImage) OperatingSystemVersion() foundation.OperatingSystemVersion {
 	rv := objc.Send[foundation.NSOperatingSystemVersion](m.ID, objc.Sel("operatingSystemVersion"))
-	return foundation.NSOperatingSystemVersion(rv)
+	return foundation.OperatingSystemVersion(rv)
 }
 
 // The URL of this restore image.

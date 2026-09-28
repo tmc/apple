@@ -51,6 +51,8 @@ func (ac AVVideoOutputSpecificationClass) Alloc() AVVideoOutputSpecification {
 //
 //   - [AVVideoOutputSpecification.DefaultOutputSettings]
 //   - [AVVideoOutputSpecification.SetDefaultOutputSettings]
+//   - [AVVideoOutputSpecification.DefaultPixelBufferAttributes]
+//   - [AVVideoOutputSpecification.SetDefaultPixelBufferAttributes]
 //   - [AVVideoOutputSpecification.PreferredTagCollections]
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVVideoOutputSpecification
@@ -75,6 +77,8 @@ func AVVideoOutputSpecificationFromID(id objc.ID) AVVideoOutputSpecification {
 //
 //   - [IAVVideoOutputSpecification.DefaultOutputSettings]
 //   - [IAVVideoOutputSpecification.SetDefaultOutputSettings]
+//   - [IAVVideoOutputSpecification.DefaultPixelBufferAttributes]
+//   - [IAVVideoOutputSpecification.SetDefaultPixelBufferAttributes]
 //   - [IAVVideoOutputSpecification.PreferredTagCollections]
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVVideoOutputSpecification
@@ -85,6 +89,8 @@ type IAVVideoOutputSpecification interface {
 
 	DefaultOutputSettings() foundation.INSDictionary
 	SetDefaultOutputSettings(value foundation.INSDictionary)
+	DefaultPixelBufferAttributes() foundation.INSDictionary
+	SetDefaultPixelBufferAttributes(value foundation.INSDictionary)
 	PreferredTagCollections() foundation.INSArray
 
 	InitWithTagCollections(tagCollections foundation.INSArray) AVVideoOutputSpecification
@@ -110,11 +116,25 @@ func NewAVVideoOutputSpecification() AVVideoOutputSpecification {
 	return rv
 }
 
+// Deprecated: Use [NewAVVideoOutputSpecification] instead.
+//
+//go:fix inline
+func NewVideoOutputSpecification() AVVideoOutputSpecification {
+	return NewAVVideoOutputSpecification()
+}
+
 // See: https://developer.apple.com/documentation/AVFoundation/AVVideoOutputSpecification/initWithTagCollections:
-func NewVideoOutputSpecificationWithTagCollections(tagCollections foundation.INSArray) AVVideoOutputSpecification {
+func NewAVVideoOutputSpecificationWithTagCollections(tagCollections foundation.INSArray) AVVideoOutputSpecification {
 	instance := getAVVideoOutputSpecificationClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithTagCollections:"), tagCollections)
 	return AVVideoOutputSpecificationFromID(rv)
+}
+
+// Deprecated: Use [NewAVVideoOutputSpecificationWithTagCollections] instead.
+//
+//go:fix inline
+func NewVideoOutputSpecificationWithTagCollections(tagCollections foundation.INSArray) AVVideoOutputSpecification {
+	return NewAVVideoOutputSpecificationWithTagCollections(tagCollections)
 }
 
 // See: https://developer.apple.com/documentation/AVFoundation/AVVideoOutputSpecification/initWithTagCollections:
@@ -135,6 +155,15 @@ func (v AVVideoOutputSpecification) DefaultOutputSettings() foundation.INSDictio
 }
 func (v AVVideoOutputSpecification) SetDefaultOutputSettings(value foundation.INSDictionary) {
 	objc.Send[struct{}](v.ID, objc.Sel("setDefaultOutputSettings:"), value)
+}
+
+// See: https://developer.apple.com/documentation/AVFoundation/AVVideoOutputSpecification/defaultPixelBufferAttributes
+func (v AVVideoOutputSpecification) DefaultPixelBufferAttributes() foundation.INSDictionary {
+	rv := objc.Send[objc.ID](v.ID, objc.Sel("defaultPixelBufferAttributes"))
+	return foundation.NSDictionaryFromID(objc.ID(rv))
+}
+func (v AVVideoOutputSpecification) SetDefaultPixelBufferAttributes(value foundation.INSDictionary) {
+	objc.Send[struct{}](v.ID, objc.Sel("setDefaultPixelBufferAttributes:"), value)
 }
 
 // See: https://developer.apple.com/documentation/AVFoundation/AVVideoOutputSpecification/preferredTagCollections-2ikbd

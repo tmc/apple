@@ -138,6 +138,13 @@ func NewAVPlayerItemErrorLogEvent() AVPlayerItemErrorLogEvent {
 	return rv
 }
 
+// Deprecated: Use [NewAVPlayerItemErrorLogEvent] instead.
+//
+//go:fix inline
+func NewPlayerItemErrorLogEvent() AVPlayerItemErrorLogEvent {
+	return NewAVPlayerItemErrorLogEvent()
+}
+
 // The date and time when the error occurred.
 //
 // # Discussion

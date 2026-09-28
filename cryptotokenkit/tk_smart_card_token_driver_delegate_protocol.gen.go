@@ -128,9 +128,12 @@ type TKSmartCardTokenDriverDelegateConfig struct {
 
 // NewTKSmartCardTokenDriverDelegate creates an Objective-C object implementing the [TKSmartCardTokenDriverDelegate] protocol.
 //
-// Each call registers a unique Objective-C class containing only the methods
-// set in config. This means [NSObject.RespondsToSelector] works correctly
-// for optional delegate methods — only non-nil callbacks are registered.
+// The object implements only the methods set in config, so
+// [NSObject.RespondsToSelector] reports optional delegate methods
+// accurately. Objects with the same set of methods share one Objective-C
+// class, registered on first use, so creating many of them costs no
+// class or callback registration. The caller owns the returned object;
+// config is dropped when it deallocates.
 //
 // The returned [TKSmartCardTokenDriverDelegateObject] satisfies the [TKSmartCardTokenDriverDelegate] interface
 // and can be passed directly to SetDelegate and similar methods.
@@ -139,51 +142,45 @@ type TKSmartCardTokenDriverDelegateConfig struct {
 //
 // [Apple Documentation]: https://developer.apple.com/documentation/cryptotokenkit/tksmartcardtokendriverdelegate
 func NewTKSmartCardTokenDriverDelegate(config TKSmartCardTokenDriverDelegateConfig) TKSmartCardTokenDriverDelegateObject {
-	n := delegateClassCounter.Add(1)
-	className := fmt.Sprintf("GoTKSmartCardTokenDriverDelegate_%d", n)
-
-	var methods []objc.MethodDef
-
-	if config.TokenDriverCreateTokenForSmartCardAIDError != nil {
-		fn := config.TokenDriverCreateTokenForSmartCardAIDError
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("tokenDriver:createTokenForSmartCard:AID:error:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, driverID objc.ID, smartCardID objc.ID, AIDID objc.ID, error_ID objc.ID) objc.ID {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("TKSmartCardTokenDriverDelegate", "tokenDriver:createTokenForSmartCard:AID:error:")
-					}
-				}()
-				driver := TKSmartCardTokenDriverFromID(driverID)
-				smartCard := TKSmartCardFromID(smartCardID)
-				AID := foundation.NSDataFromID(AIDID)
-				error_ := foundation.NSErrorFromID(error_ID)
-				_delegateResult := fn(driver, smartCard, AID, error_).GetID()
-				_delegateDone = true
-				return _delegateResult
-			},
-		})
-	}
-
-	nsObjectClass := objc.GetClass("NSObject")
-	proto := objc.GetProtocol("TKSmartCardTokenDriverDelegate")
-
-	var protocols []*objc.Protocol
-	if proto != nil {
-		protocols = append(protocols, proto)
-	}
-
-	cls, err := objc.RegisterClass(className, nsObjectClass, protocols, nil, methods)
+	instance, err := delegateClassTKSmartCardTokenDriverDelegate.New(&config, []bool{
+		config.TokenDriverCreateTokenForSmartCardAIDError != nil,
+	})
 	if err != nil {
-		panic(fmt.Sprintf("NewTKSmartCardTokenDriverDelegate: RegisterClass %s: %v", className, err))
+		panic(fmt.Sprintf("NewTKSmartCardTokenDriverDelegate: %v", err))
 	}
-
-	instance := objc.ID(cls).Send(objc.RegisterName("alloc")).Send(objc.RegisterName("init"))
 	return TKSmartCardTokenDriverDelegateObjectFromID(instance)
 }
+
+// delegateClassTKSmartCardTokenDriverDelegate holds the Objective-C classes behind
+// [NewTKSmartCardTokenDriverDelegate]. Its methods are shared by every object and find the
+// object's [TKSmartCardTokenDriverDelegateConfig] with [objc.DelegateConfig].
+var delegateClassTKSmartCardTokenDriverDelegate = objc.NewDelegateClass("TKSmartCardTokenDriverDelegate",
+	objc.DelegateMethod{
+		Selector: "tokenDriver:createTokenForSmartCard:AID:error:",
+		Fn: func(self objc.ID, _cmd objc.SEL, driverID objc.ID, smartCardID objc.ID, AIDID objc.ID, error_ID objc.ID) (_delegateResult objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*TKSmartCardTokenDriverDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.TokenDriverCreateTokenForSmartCardAIDError == nil {
+				return
+			}
+			fn := _delegateConfig.TokenDriverCreateTokenForSmartCardAIDError
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("TKSmartCardTokenDriverDelegate", "tokenDriver:createTokenForSmartCard:AID:error:")
+				}
+			}()
+			driver := TKSmartCardTokenDriverFromID(driverID)
+			smartCard := TKSmartCardFromID(smartCardID)
+			AID := foundation.NSDataFromID(AIDID)
+			error_ := foundation.NSErrorFromID(error_ID)
+			_delegateResult = fn(driver, smartCard, AID, error_).GetID()
+			_delegateDone = true
+			return _delegateResult
+		},
+	},
+)

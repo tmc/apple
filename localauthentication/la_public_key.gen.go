@@ -126,6 +126,13 @@ func NewLAPublicKey() LAPublicKey {
 	return rv
 }
 
+// Deprecated: Use [NewLAPublicKey] instead.
+//
+//go:fix inline
+func NewPublicKey() LAPublicKey {
+	return NewLAPublicKey()
+}
+
 // Checks whether the algorithm you supply is valid for encrypting data with
 // the key.
 //

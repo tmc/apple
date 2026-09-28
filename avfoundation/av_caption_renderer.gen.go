@@ -144,6 +144,13 @@ func NewAVCaptionRenderer() AVCaptionRenderer {
 	return rv
 }
 
+// Deprecated: Use [NewAVCaptionRenderer] instead.
+//
+//go:fix inline
+func NewCaptionRenderer() AVCaptionRenderer {
+	return NewAVCaptionRenderer()
+}
+
 // Determine render time ranges within an enclosing time range to account for
 // visual changes among captions.
 //

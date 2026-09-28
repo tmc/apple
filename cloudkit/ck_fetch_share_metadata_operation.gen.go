@@ -65,12 +65,12 @@ func (cc CKFetchShareMetadataOperationClass) Alloc() CKFetchShareMetadataOperati
 // metadata includes the ID of the container that stores the share. The
 // operation executes its callbacks on a private serial queue.
 //
-// The operation calls [perShareMetadataBlock] once for each URL you provide,
-// and CloudKit returns the metadata, or an error if the fetch fails. CloudKit
-// also batches per-URL errors. If the operation completes with errors, it
-// returns a [partialFailure] error. The error stores individual errors in its
-// [userInfo] dictionary. Use the [CKPartialErrorsByItemIDKey] key to extract
-// them.
+// The operation calls [CKFetchShareMetadataOperation.PerShareMetadataBlock]
+// once for each URL you provide, and CloudKit returns the metadata, or an
+// error if the fetch fails. CloudKit also batches per-URL errors. If the
+// operation completes with errors, it returns a [partialFailure] error. The
+// error stores individual errors in its [userInfo] dictionary. Use the
+// [CKPartialErrorsByItemIDKey] key to extract them.
 //
 // When all of the following conditions are true, CloudKit returns a
 // [participantMayNeedVerification] error:
@@ -96,6 +96,13 @@ func (cc CKFetchShareMetadataOperationClass) Alloc() CKFetchShareMetadataOperati
 //   - [CKFetchShareMetadataOperation.ShouldFetchRootRecord]: A Boolean value that indicates whether to retrieve the root record.
 //   - [CKFetchShareMetadataOperation.SetShouldFetchRootRecord]
 //
+// # Processing the Operation’s Results
+//
+//   - [CKFetchShareMetadataOperation.PerShareMetadataBlock]: The closure to execute as the operation fetches individual shares.
+//   - [CKFetchShareMetadataOperation.SetPerShareMetadataBlock]
+//   - [CKFetchShareMetadataOperation.FetchShareMetadataCompletionBlock]: The closure to execute when the operation finishes.
+//   - [CKFetchShareMetadataOperation.SetFetchShareMetadataCompletionBlock]
+//
 // # Instance Properties
 //
 //   - [CKFetchShareMetadataOperation.RootRecordDesiredKeys]: The fields to return when fetching the root record.
@@ -107,7 +114,6 @@ func (cc CKFetchShareMetadataOperationClass) Alloc() CKFetchShareMetadataOperati
 // [open(_:options:completionHandler:)]: https://developer.apple.com/documentation/UIKit/UIApplication/open(_:options:completionHandler:)
 // [partialFailure]: https://developer.apple.com/documentation/CloudKit/CKError/partialFailure
 // [participantMayNeedVerification]: https://developer.apple.com/documentation/CloudKit/CKError/participantMayNeedVerification
-// [perShareMetadataBlock]: https://developer.apple.com/documentation/CloudKit/CKFetchShareMetadataOperation/perShareMetadataBlock
 // [userInfo]: https://developer.apple.com/documentation/Foundation/NSError/userInfo
 type CKFetchShareMetadataOperation struct {
 	CKOperation
@@ -136,6 +142,13 @@ func CKFetchShareMetadataOperationFromID(id objc.ID) CKFetchShareMetadataOperati
 //   - [ICKFetchShareMetadataOperation.ShouldFetchRootRecord]: A Boolean value that indicates whether to retrieve the root record.
 //   - [ICKFetchShareMetadataOperation.SetShouldFetchRootRecord]
 //
+// # Processing the Operation’s Results
+//
+//   - [ICKFetchShareMetadataOperation.PerShareMetadataBlock]: The closure to execute as the operation fetches individual shares.
+//   - [ICKFetchShareMetadataOperation.SetPerShareMetadataBlock]
+//   - [ICKFetchShareMetadataOperation.FetchShareMetadataCompletionBlock]: The closure to execute when the operation finishes.
+//   - [ICKFetchShareMetadataOperation.SetFetchShareMetadataCompletionBlock]
+//
 // # Instance Properties
 //
 //   - [ICKFetchShareMetadataOperation.RootRecordDesiredKeys]: The fields to return when fetching the root record.
@@ -158,6 +171,15 @@ type ICKFetchShareMetadataOperation interface {
 	// A Boolean value that indicates whether to retrieve the root record.
 	ShouldFetchRootRecord() bool
 	SetShouldFetchRootRecord(value bool)
+
+	// Topic: Processing the Operation’s Results
+
+	// The closure to execute as the operation fetches individual shares.
+	PerShareMetadataBlock() URLCKShareMetadataErrorHandler
+	SetPerShareMetadataBlock(value URLCKShareMetadataErrorHandler)
+	// The closure to execute when the operation finishes.
+	FetchShareMetadataCompletionBlock() ErrorHandler
+	SetFetchShareMetadataCompletionBlock(value ErrorHandler)
 
 	// Topic: Instance Properties
 
@@ -194,11 +216,10 @@ func NewCKFetchShareMetadataOperation() CKFetchShareMetadataOperation {
 // # Discussion
 //
 // After creating the operation, assign a handler to the
-// [fetchShareMetadataCompletionBlock] property to process the results.
+// [CKFetchShareMetadataOperation.FetchShareMetadataCompletionBlock] property
+// to process the results.
 //
 // See: https://developer.apple.com/documentation/CloudKit/CKFetchShareMetadataOperation/init(shareURLs:)
-//
-// [fetchShareMetadataCompletionBlock]: https://developer.apple.com/documentation/CloudKit/CKFetchShareMetadataOperation/fetchShareMetadataCompletionBlock
 func NewCKFetchShareMetadataOperationWithShareURLs(shareURLs []foundation.NSURL) CKFetchShareMetadataOperation {
 	instance := getCKFetchShareMetadataOperationClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithShareURLs:"), objectivec.IObjectSliceToNSArray(shareURLs))
@@ -214,11 +235,10 @@ func NewCKFetchShareMetadataOperationWithShareURLs(shareURLs []foundation.NSURL)
 // # Discussion
 //
 // After creating the operation, assign a handler to the
-// [fetchShareMetadataCompletionBlock] property to process the results.
+// [CKFetchShareMetadataOperation.FetchShareMetadataCompletionBlock] property
+// to process the results.
 //
 // See: https://developer.apple.com/documentation/CloudKit/CKFetchShareMetadataOperation/init(shareURLs:)
-//
-// [fetchShareMetadataCompletionBlock]: https://developer.apple.com/documentation/CloudKit/CKFetchShareMetadataOperation/fetchShareMetadataCompletionBlock
 func (c CKFetchShareMetadataOperation) InitWithShareURLs(shareURLs []foundation.NSURL) CKFetchShareMetadataOperation {
 	rv := objc.Send[CKFetchShareMetadataOperation](c.ID, objc.Sel("initWithShareURLs:"), objectivec.IObjectSliceToNSArray(shareURLs))
 	return rv
@@ -261,6 +281,74 @@ func (c CKFetchShareMetadataOperation) ShouldFetchRootRecord() bool {
 }
 func (c CKFetchShareMetadataOperation) SetShouldFetchRootRecord(value bool) {
 	objc.Send[struct{}](c.ID, objc.Sel("setShouldFetchRootRecord:"), value)
+}
+
+// The closure to execute as the operation fetches individual shares.
+//
+// # Discussion
+//
+// The closure returns no value and takes the following parameters:
+//
+// - The share’s URL. - The share metadata, or `nil` if CloudKit can’t
+// fetch the metadata. - If CloudKit can’t fetch the share metadata, this
+// parameter provides information about the failure; otherwise, it’s `nil`.
+//
+// The operation executes this closure once for each URL in the
+// [CKFetchShareMetadataOperation.ShareURLs] property. Each time the closure
+// executes, it executes serially with respect to the other closures of the
+// operation.
+//
+// If you intend to use this closure to process results, set it before you
+// execute the operation or submit the operation to a queue.
+//
+// See: https://developer.apple.com/documentation/CloudKit/CKFetchShareMetadataOperation/perShareMetadataBlock
+func (c CKFetchShareMetadataOperation) PerShareMetadataBlock() URLCKShareMetadataErrorHandler {
+	rv := objc.Send[objc.ID](c.ID, objc.Sel("perShareMetadataBlock"))
+	_ = rv
+	return nil
+}
+func (c CKFetchShareMetadataOperation) SetPerShareMetadataBlock(value URLCKShareMetadataErrorHandler) {
+	block, cleanup := NewURLCKShareMetadataErrorBlock(value)
+	defer cleanup()
+	objc.Send[struct{}](c.ID, objc.Sel("setPerShareMetadataBlock:"), block)
+}
+
+// The closure to execute when the operation finishes.
+//
+// # Discussion
+//
+// The closure returns no value and takes the following parameter:
+//
+// - An error that contains information about a problem, or `nil` if CloudKit
+// successfully fetches the metadatas.
+//
+// The operation executes this closure only once. The closure executes on a
+// background queue, so any tasks that require access to the main queue must
+// dispatch accordingly.
+//
+// The closure reports an error of type [CKError.Code.partialFailure] when it
+// can’t fetch some of the metadatas. The `userInfo` dictionary of the error
+// contains a [CKPartialErrorsByItemIDKey] key that has a dictionary as its
+// value. The keys of the dictionary identify the metadatas that CloudKit
+// can’t fetch, and the corresponding values are errors that contain
+// information about the failures.
+//
+// Set this property’s value before you execute the operation or submit it
+// to a queue.
+//
+// See: https://developer.apple.com/documentation/CloudKit/CKFetchShareMetadataOperation/fetchShareMetadataCompletionBlock
+//
+// [CKError.Code.partialFailure]: https://developer.apple.com/documentation/CloudKit/CKError/Code/partialFailure
+// [CKPartialErrorsByItemIDKey]: https://developer.apple.com/documentation/CloudKit/CKPartialErrorsByItemIDKey
+func (c CKFetchShareMetadataOperation) FetchShareMetadataCompletionBlock() ErrorHandler {
+	rv := objc.Send[objc.ID](c.ID, objc.Sel("fetchShareMetadataCompletionBlock"))
+	_ = rv
+	return nil
+}
+func (c CKFetchShareMetadataOperation) SetFetchShareMetadataCompletionBlock(value ErrorHandler) {
+	block, cleanup := NewErrorBlock(value)
+	defer cleanup()
+	objc.Send[struct{}](c.ID, objc.Sel("setFetchShareMetadataCompletionBlock:"), block)
 }
 
 // The fields to return when fetching the root record.

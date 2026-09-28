@@ -161,7 +161,7 @@ type IAVVideoComposition interface {
 	// The YCbCr matrix used for video composition.
 	ColorYCbCrMatrix() string
 	// A custom compositor class to use.
-	CustomVideoCompositorClass() objectivec.Class
+	CustomVideoCompositorClass() objc.Class
 	// The output buffers of the video composition can be specified with the outputBufferDescription. The value is an array of CMTagCollectionRef objects that describes the output buffers.
 	OutputBufferDescription() foundation.INSArray
 	// Indicates the spatial configurations that are available to associate with the output of the video composition.
@@ -209,6 +209,13 @@ func NewAVVideoComposition() AVVideoComposition {
 	return rv
 }
 
+// Deprecated: Use [NewAVVideoComposition] instead.
+//
+//go:fix inline
+func NewVideoComposition() AVVideoComposition {
+	return NewAVVideoComposition()
+}
+
 // Creates a video composition object configured to present the video tracks
 // of the specified asset.
 //
@@ -248,9 +255,16 @@ func NewAVVideoComposition() AVVideoComposition {
 // See: https://developer.apple.com/documentation/AVFoundation/AVVideoComposition/init(propertiesOf:)
 //
 // [nominalFrameRate]: https://developer.apple.com/documentation/AVFoundation/AVPartialAsyncProperty/nominalFrameRate
-func NewVideoCompositionWithPropertiesOfAsset(asset IAVAsset) AVVideoComposition {
+func NewAVVideoCompositionWithPropertiesOfAsset(asset IAVAsset) AVVideoComposition {
 	rv := objc.Send[objc.ID](objc.ID(getAVVideoCompositionClass().class), objc.Sel("videoCompositionWithPropertiesOfAsset:"), asset)
 	return AVVideoCompositionFromID(rv)
+}
+
+// Deprecated: Use [NewAVVideoCompositionWithPropertiesOfAsset] instead.
+//
+//go:fix inline
+func NewVideoCompositionWithPropertiesOfAsset(asset IAVAsset) AVVideoComposition {
+	return NewAVVideoCompositionWithPropertiesOfAsset(asset)
 }
 
 // Indicates whether the time ranges of the composition’s instructions
@@ -430,9 +444,9 @@ func (v AVVideoComposition) ColorYCbCrMatrix() string {
 // protocol.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVVideoComposition/customVideoCompositorClass
-func (v AVVideoComposition) CustomVideoCompositorClass() objectivec.Class {
-	rv := objc.Send[objectivec.Class](v.ID, objc.Sel("customVideoCompositorClass"))
-	return objectivec.Class(rv)
+func (v AVVideoComposition) CustomVideoCompositorClass() objc.Class {
+	rv := objc.Send[objc.Class](v.ID, objc.Sel("customVideoCompositorClass"))
+	return rv
 }
 
 // The output buffers of the video composition can be specified with the

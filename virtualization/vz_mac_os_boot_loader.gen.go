@@ -91,3 +91,10 @@ func NewVZMacOSBootLoader() VZMacOSBootLoader {
 	rv := objc.Send[VZMacOSBootLoader](objc.ID(class.class), objc.Sel("new"))
 	return rv
 }
+
+// Deprecated: Use [NewVZMacOSBootLoader] instead.
+//
+//go:fix inline
+func NewMacOSBootLoader() VZMacOSBootLoader {
+	return NewVZMacOSBootLoader()
+}

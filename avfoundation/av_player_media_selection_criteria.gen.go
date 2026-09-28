@@ -132,6 +132,13 @@ func NewAVPlayerMediaSelectionCriteria() AVPlayerMediaSelectionCriteria {
 	return rv
 }
 
+// Deprecated: Use [NewAVPlayerMediaSelectionCriteria] instead.
+//
+//go:fix inline
+func NewPlayerMediaSelectionCriteria() AVPlayerMediaSelectionCriteria {
+	return NewAVPlayerMediaSelectionCriteria()
+}
+
 // Creates media selection criteria with the preferred languages and media
 // characteristics.
 //
@@ -142,10 +149,17 @@ func NewAVPlayerMediaSelectionCriteria() AVPlayerMediaSelectionCriteria {
 // be `nil`.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVPlayerMediaSelectionCriteria/init(preferredLanguages:preferredMediaCharacteristics:)
-func NewPlayerMediaSelectionCriteriaWithPreferredLanguagesPreferredMediaCharacteristics(preferredLanguages []string, preferredMediaCharacteristics []string) AVPlayerMediaSelectionCriteria {
+func NewAVPlayerMediaSelectionCriteriaWithPreferredLanguagesPreferredMediaCharacteristics(preferredLanguages []string, preferredMediaCharacteristics []string) AVPlayerMediaSelectionCriteria {
 	instance := getAVPlayerMediaSelectionCriteriaClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithPreferredLanguages:preferredMediaCharacteristics:"), objectivec.StringSliceToNSArray(preferredLanguages), objectivec.StringSliceToNSArray(preferredMediaCharacteristics))
 	return AVPlayerMediaSelectionCriteriaFromID(rv)
+}
+
+// Deprecated: Use [NewAVPlayerMediaSelectionCriteriaWithPreferredLanguagesPreferredMediaCharacteristics] instead.
+//
+//go:fix inline
+func NewPlayerMediaSelectionCriteriaWithPreferredLanguagesPreferredMediaCharacteristics(preferredLanguages []string, preferredMediaCharacteristics []string) AVPlayerMediaSelectionCriteria {
+	return NewAVPlayerMediaSelectionCriteriaWithPreferredLanguagesPreferredMediaCharacteristics(preferredLanguages, preferredMediaCharacteristics)
 }
 
 // Creates media selection criteria with the principal media characteristics,
@@ -169,10 +183,17 @@ func NewPlayerMediaSelectionCriteriaWithPreferredLanguagesPreferredMediaCharacte
 // choosing whether to select nonforced subtitles for translation purposes.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVPlayerMediaSelectionCriteria/init(principalMediaCharacteristics:preferredLanguages:preferredMediaCharacteristics:)
-func NewPlayerMediaSelectionCriteriaWithPrincipalMediaCharacteristicsPreferredLanguagesPreferredMediaCharacteristics(principalMediaCharacteristics []string, preferredLanguages []string, preferredMediaCharacteristics []string) AVPlayerMediaSelectionCriteria {
+func NewAVPlayerMediaSelectionCriteriaWithPrincipalMediaCharacteristicsPreferredLanguagesPreferredMediaCharacteristics(principalMediaCharacteristics []string, preferredLanguages []string, preferredMediaCharacteristics []string) AVPlayerMediaSelectionCriteria {
 	instance := getAVPlayerMediaSelectionCriteriaClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithPrincipalMediaCharacteristics:preferredLanguages:preferredMediaCharacteristics:"), objectivec.StringSliceToNSArray(principalMediaCharacteristics), objectivec.StringSliceToNSArray(preferredLanguages), objectivec.StringSliceToNSArray(preferredMediaCharacteristics))
 	return AVPlayerMediaSelectionCriteriaFromID(rv)
+}
+
+// Deprecated: Use [NewAVPlayerMediaSelectionCriteriaWithPrincipalMediaCharacteristicsPreferredLanguagesPreferredMediaCharacteristics] instead.
+//
+//go:fix inline
+func NewPlayerMediaSelectionCriteriaWithPrincipalMediaCharacteristicsPreferredLanguagesPreferredMediaCharacteristics(principalMediaCharacteristics []string, preferredLanguages []string, preferredMediaCharacteristics []string) AVPlayerMediaSelectionCriteria {
+	return NewAVPlayerMediaSelectionCriteriaWithPrincipalMediaCharacteristicsPreferredLanguagesPreferredMediaCharacteristics(principalMediaCharacteristics, preferredLanguages, preferredMediaCharacteristics)
 }
 
 // Creates media selection criteria with the preferred languages and media

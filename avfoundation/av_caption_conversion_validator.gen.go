@@ -152,6 +152,13 @@ func NewAVCaptionConversionValidator() AVCaptionConversionValidator {
 	return rv
 }
 
+// Deprecated: Use [NewAVCaptionConversionValidator] instead.
+//
+//go:fix inline
+func NewCaptionConversionValidator() AVCaptionConversionValidator {
+	return NewAVCaptionConversionValidator()
+}
+
 // Creates an object that validates captions for a conversion operation.
 //
 // captions: The array of captions that the system validates.
@@ -161,10 +168,17 @@ func NewAVCaptionConversionValidator() AVCaptionConversionValidator {
 // conversionSettings: A dictionary that describes the conversion operation.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVCaptionConversionValidator/init(captions:timeRange:conversionSettings:)
-func NewCaptionConversionValidatorWithCaptionsTimeRangeConversionSettings(captions []AVCaption, timeRange coremedia.CMTimeRange, conversionSettings foundation.INSDictionary) AVCaptionConversionValidator {
+func NewAVCaptionConversionValidatorWithCaptionsTimeRangeConversionSettings(captions []AVCaption, timeRange coremedia.CMTimeRange, conversionSettings foundation.INSDictionary) AVCaptionConversionValidator {
 	instance := getAVCaptionConversionValidatorClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCaptions:timeRange:conversionSettings:"), objectivec.IObjectSliceToNSArray(captions), timeRange, conversionSettings)
 	return AVCaptionConversionValidatorFromID(rv)
+}
+
+// Deprecated: Use [NewAVCaptionConversionValidatorWithCaptionsTimeRangeConversionSettings] instead.
+//
+//go:fix inline
+func NewCaptionConversionValidatorWithCaptionsTimeRangeConversionSettings(captions []AVCaption, timeRange coremedia.CMTimeRange, conversionSettings foundation.INSDictionary) AVCaptionConversionValidator {
+	return NewAVCaptionConversionValidatorWithCaptionsTimeRangeConversionSettings(captions, timeRange, conversionSettings)
 }
 
 // Creates an object that validates captions for a conversion operation.

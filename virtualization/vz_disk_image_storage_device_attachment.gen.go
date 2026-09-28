@@ -204,6 +204,13 @@ func NewVZDiskImageStorageDeviceAttachment() VZDiskImageStorageDeviceAttachment 
 	return rv
 }
 
+// Deprecated: Use [NewVZDiskImageStorageDeviceAttachment] instead.
+//
+//go:fix inline
+func NewDiskImageStorageDeviceAttachment() VZDiskImageStorageDeviceAttachment {
+	return NewVZDiskImageStorageDeviceAttachment()
+}
+
 // Initialize the attachment from a local file URL.
 //
 // url: Local file URL to the disk image in RAW format.
@@ -222,7 +229,7 @@ func NewVZDiskImageStorageDeviceAttachment() VZDiskImageStorageDeviceAttachment 
 //
 // [VZDiskImageCachingMode]: https://developer.apple.com/documentation/Virtualization/VZDiskImageCachingMode
 // [VZDiskImageSynchronizationMode]: https://developer.apple.com/documentation/Virtualization/VZDiskImageSynchronizationMode
-func NewDiskImageStorageDeviceAttachmentWithURLReadOnlyCachingModeSynchronizationModeError(url foundation.NSURL, readOnly bool, cachingMode VZDiskImageCachingMode, synchronizationMode VZDiskImageSynchronizationMode) (VZDiskImageStorageDeviceAttachment, error) {
+func NewVZDiskImageStorageDeviceAttachmentWithURLReadOnlyCachingModeSynchronizationModeError(url foundation.NSURL, readOnly bool, cachingMode VZDiskImageCachingMode, synchronizationMode VZDiskImageSynchronizationMode) (VZDiskImageStorageDeviceAttachment, error) {
 	var errorPtr objc.ID
 	instance := getVZDiskImageStorageDeviceAttachmentClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithURL:readOnly:cachingMode:synchronizationMode:error:"), url, readOnly, cachingMode, synchronizationMode, unsafe.Pointer(&errorPtr))
@@ -234,6 +241,13 @@ func NewDiskImageStorageDeviceAttachmentWithURLReadOnlyCachingModeSynchronizatio
 		return VZDiskImageStorageDeviceAttachment{}, objc.ErrInitFailed
 	}
 	return VZDiskImageStorageDeviceAttachmentFromID(rv), nil
+}
+
+// Deprecated: Use [NewVZDiskImageStorageDeviceAttachmentWithURLReadOnlyCachingModeSynchronizationModeError] instead.
+//
+//go:fix inline
+func NewDiskImageStorageDeviceAttachmentWithURLReadOnlyCachingModeSynchronizationModeError(url foundation.NSURL, readOnly bool, cachingMode VZDiskImageCachingMode, synchronizationMode VZDiskImageSynchronizationMode) (VZDiskImageStorageDeviceAttachment, error) {
+	return NewVZDiskImageStorageDeviceAttachmentWithURLReadOnlyCachingModeSynchronizationModeError(url, readOnly, cachingMode, synchronizationMode)
 }
 
 // Creates the attachment object from the specified disk image.
@@ -251,7 +265,7 @@ func NewDiskImageStorageDeviceAttachmentWithURLReadOnlyCachingModeSynchronizatio
 // occurred
 //
 // See: https://developer.apple.com/documentation/Virtualization/VZDiskImageStorageDeviceAttachment/init(url:readOnly:)
-func NewDiskImageStorageDeviceAttachmentWithURLReadOnlyError(url foundation.NSURL, readOnly bool) (VZDiskImageStorageDeviceAttachment, error) {
+func NewVZDiskImageStorageDeviceAttachmentWithURLReadOnlyError(url foundation.NSURL, readOnly bool) (VZDiskImageStorageDeviceAttachment, error) {
 	var errorPtr objc.ID
 	instance := getVZDiskImageStorageDeviceAttachmentClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithURL:readOnly:error:"), url, readOnly, unsafe.Pointer(&errorPtr))
@@ -263,6 +277,13 @@ func NewDiskImageStorageDeviceAttachmentWithURLReadOnlyError(url foundation.NSUR
 		return VZDiskImageStorageDeviceAttachment{}, objc.ErrInitFailed
 	}
 	return VZDiskImageStorageDeviceAttachmentFromID(rv), nil
+}
+
+// Deprecated: Use [NewVZDiskImageStorageDeviceAttachmentWithURLReadOnlyError] instead.
+//
+//go:fix inline
+func NewDiskImageStorageDeviceAttachmentWithURLReadOnlyError(url foundation.NSURL, readOnly bool) (VZDiskImageStorageDeviceAttachment, error) {
+	return NewVZDiskImageStorageDeviceAttachmentWithURLReadOnlyError(url, readOnly)
 }
 
 // Creates the attachment object from the specified disk image.

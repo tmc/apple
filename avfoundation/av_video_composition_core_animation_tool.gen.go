@@ -104,6 +104,13 @@ func NewAVVideoCompositionCoreAnimationTool() AVVideoCompositionCoreAnimationToo
 	return rv
 }
 
+// Deprecated: Use [NewAVVideoCompositionCoreAnimationTool] instead.
+//
+//go:fix inline
+func NewVideoCompositionCoreAnimationTool() AVVideoCompositionCoreAnimationTool {
+	return NewAVVideoCompositionCoreAnimationTool()
+}
+
 // Adds a Core Animation layer to the video composition.
 //
 // layer: The Core Animation layer to add.
@@ -125,9 +132,47 @@ func NewAVVideoCompositionCoreAnimationTool() AVVideoCompositionCoreAnimationToo
 // rendered animation should be included.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVVideoCompositionCoreAnimationTool/init(additionalLayer:asTrackID:)
-func NewVideoCompositionCoreAnimationToolWithAdditionalLayerAsTrackID(layer quartzcore.CALayer, trackID coremedia.CMPersistentTrackID) AVVideoCompositionCoreAnimationTool {
+func NewAVVideoCompositionCoreAnimationToolWithAdditionalLayerAsTrackID(layer quartzcore.CALayer, trackID coremedia.CMPersistentTrackID) AVVideoCompositionCoreAnimationTool {
 	rv := objc.Send[objc.ID](objc.ID(getAVVideoCompositionCoreAnimationToolClass().class), objc.Sel("videoCompositionCoreAnimationToolWithAdditionalLayer:asTrackID:"), layer, trackID)
 	return AVVideoCompositionCoreAnimationToolFromID(rv)
+}
+
+// Deprecated: Use [NewAVVideoCompositionCoreAnimationToolWithAdditionalLayerAsTrackID] instead.
+//
+//go:fix inline
+func NewVideoCompositionCoreAnimationToolWithAdditionalLayerAsTrackID(layer quartzcore.CALayer, trackID coremedia.CMPersistentTrackID) AVVideoCompositionCoreAnimationTool {
+	return NewAVVideoCompositionCoreAnimationToolWithAdditionalLayerAsTrackID(layer, trackID)
+}
+
+// Composes the composited video frame with a Core Animation layer.
+//
+// videoLayer: A video layer.
+//
+// animationLayer: An animation layer.
+//
+// # Return Value
+//
+// A new animation tool for the composition.
+//
+// # Discussion
+//
+// Place composited video frames in `videoLayer` and render `animationLayer`
+// to produce the final frame.
+//
+// The `videoLayer` should be in the `animationLayer` sublayer tree. The
+// `animationLayer` should not come from, or be added to, another layer tree.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVVideoCompositionCoreAnimationTool/init(postProcessingAsVideoLayer:in:)
+func NewAVVideoCompositionCoreAnimationToolWithPostProcessingAsVideoLayerInLayer(videoLayer quartzcore.CALayer, animationLayer quartzcore.CALayer) AVVideoCompositionCoreAnimationTool {
+	rv := objc.Send[objc.ID](objc.ID(getAVVideoCompositionCoreAnimationToolClass().class), objc.Sel("videoCompositionCoreAnimationToolWithPostProcessingAsVideoLayer:inLayer:"), videoLayer, animationLayer)
+	return AVVideoCompositionCoreAnimationToolFromID(rv)
+}
+
+// Deprecated: Use [NewAVVideoCompositionCoreAnimationToolWithPostProcessingAsVideoLayerInLayer] instead.
+//
+//go:fix inline
+func NewVideoCompositionCoreAnimationToolWithPostProcessingAsVideoLayerInLayer(videoLayer quartzcore.CALayer, animationLayer quartzcore.CALayer) AVVideoCompositionCoreAnimationTool {
+	return NewAVVideoCompositionCoreAnimationToolWithPostProcessingAsVideoLayerInLayer(videoLayer, animationLayer)
 }
 
 // Composes the composited video frames with the Core Animation layer.
@@ -151,7 +196,14 @@ func NewVideoCompositionCoreAnimationToolWithAdditionalLayerAsTrackID(layer quar
 // tree.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVVideoCompositionCoreAnimationTool/init(postProcessingAsVideoLayers:in:)
-func NewVideoCompositionCoreAnimationToolWithPostProcessingAsVideoLayersInLayer(videoLayers []quartzcore.CALayer, animationLayer quartzcore.CALayer) AVVideoCompositionCoreAnimationTool {
+func NewAVVideoCompositionCoreAnimationToolWithPostProcessingAsVideoLayersInLayer(videoLayers []quartzcore.CALayer, animationLayer quartzcore.CALayer) AVVideoCompositionCoreAnimationTool {
 	rv := objc.Send[objc.ID](objc.ID(getAVVideoCompositionCoreAnimationToolClass().class), objc.Sel("videoCompositionCoreAnimationToolWithPostProcessingAsVideoLayers:inLayer:"), objectivec.IObjectSliceToNSArray(videoLayers), animationLayer)
 	return AVVideoCompositionCoreAnimationToolFromID(rv)
+}
+
+// Deprecated: Use [NewAVVideoCompositionCoreAnimationToolWithPostProcessingAsVideoLayersInLayer] instead.
+//
+//go:fix inline
+func NewVideoCompositionCoreAnimationToolWithPostProcessingAsVideoLayersInLayer(videoLayers []quartzcore.CALayer, animationLayer quartzcore.CALayer) AVVideoCompositionCoreAnimationTool {
+	return NewAVVideoCompositionCoreAnimationToolWithPostProcessingAsVideoLayersInLayer(videoLayers, animationLayer)
 }

@@ -107,6 +107,13 @@ func NewFSModuleIdentity() FSModuleIdentity {
 	return rv
 }
 
+// Deprecated: Use [NewFSModuleIdentity] instead.
+//
+//go:fix inline
+func NewModuleIdentity() FSModuleIdentity {
+	return NewFSModuleIdentity()
+}
+
 // The module’s bundle identifier.
 //
 // See: https://developer.apple.com/documentation/FSKit/FSModuleIdentity/bundleIdentifier
@@ -119,7 +126,7 @@ func (m FSModuleIdentity) BundleIdentifier() string {
 //
 // See: https://developer.apple.com/documentation/FSKit/FSModuleIdentity/url
 func (m FSModuleIdentity) Url() foundation.NSURL {
-	rv := objc.Send[objc.ID](m.ID, objc.Sel("URL"))
+	rv := objc.Send[objc.ID](m.ID, objc.Sel("url"))
 	return foundation.NSURLFromID(objc.ID(rv))
 }
 

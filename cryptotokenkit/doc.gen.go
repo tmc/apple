@@ -52,10 +52,10 @@
 //   - [TKSmartCardATR] - A parsed ATR (Answer To Reset) message from a Smart Card.
 //   - [TKSmartCardSlot] - A single smart card reader slot in the system.
 //   - [TKSmartCardSlotManager] - An interface to all available smart card reader slots.
+//   - [TKTokenWatcher] - An object that tracks the tokens available in the system.
 //   - [TKSmartCardUserInteraction] - The base class for encapsulating user interaction with a Smart Card reader.
 //   - [TKSmartCardUserInteractionForPINOperation] - A representation of user interaction for secure PIN operations on a Smart Card reader.
 //   - [TKTLVRecord] - The base class encapsulating a Tag-Length-Value record.
-//   - [TKToken] - A representation of a hardware-based cryptographic token.
 //
 // [Authenticating Users with a Cryptographic Token]: https://developer.apple.com/documentation/cryptotokenkit/authenticating-users-with-a-cryptographic-token
 // [Configuring Smart Card Authentication]: https://developer.apple.com/documentation/cryptotokenkit/configuring-smart-card-authentication
@@ -76,7 +76,6 @@ import (
 // shared cache as bundles.
 var frameworkPaths = []string{
 	"/System/Library/Frameworks/CryptoTokenKit.framework/CryptoTokenKit",
-	"/usr/lib/libCryptoTokenKit.dylib",
 }
 
 // frameworkHandle is the handle to the loaded framework.

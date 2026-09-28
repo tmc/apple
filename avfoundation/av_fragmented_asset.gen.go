@@ -50,7 +50,7 @@ func (ac AVFragmentedAssetClass) Alloc() AVFragmentedAsset {
 // By using an `mvex` box in their `moov` box, QuickTime movie files and
 // MPEG-4 files can indicate that they accommodate additional fragments. To
 // determine whether a fragmented asset can monitor the addition of fragments,
-// check the value of its [canContainFragments] property.
+// check the value of its [AVAsset.CanContainFragments] property.
 //
 // Associate a fragmented asset with an instance of [AVFragmentedAssetMinder]
 // to know when the system appends new fragments. When it has an associated
@@ -66,7 +66,6 @@ func (ac AVFragmentedAssetClass) Alloc() AVFragmentedAsset {
 // [AVAssetContainsFragmentsDidChangeNotification]: https://developer.apple.com/documentation/AVFoundation/AVAssetContainsFragmentsDidChangeNotification
 // [AVAssetDurationDidChangeNotification]: https://developer.apple.com/documentation/AVFoundation/AVAssetDurationDidChangeNotification
 // [AVAssetWasDefragmentedNotification]: https://developer.apple.com/documentation/AVFoundation/AVAssetWasDefragmentedNotification
-// [canContainFragments]: https://developer.apple.com/documentation/AVFoundation/AVAsset/canContainFragments
 type AVFragmentedAsset struct {
 	AVURLAsset
 }
@@ -111,14 +110,28 @@ func NewAVFragmentedAsset() AVFragmentedAsset {
 	return rv
 }
 
+// Deprecated: Use [NewAVFragmentedAsset] instead.
+//
+//go:fix inline
+func NewFragmentedAsset() AVFragmentedAsset {
+	return NewAVFragmentedAsset()
+}
+
 // Creates an asset that models the media at the specified URL.
 //
 // URL: A URL to a local, remote, or HTTP Live Streaming media resource.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVAsset/init(url:)
-func NewFragmentedAssetWithURL(URL foundation.NSURL) AVFragmentedAsset {
+func NewAVFragmentedAssetWithURL(URL foundation.NSURL) AVFragmentedAsset {
 	rv := objc.Send[objc.ID](objc.ID(getAVFragmentedAssetClass().class), objc.Sel("assetWithURL:"), URL)
 	return AVFragmentedAssetFromID(rv)
+}
+
+// Deprecated: Use [NewAVFragmentedAssetWithURL] instead.
+//
+//go:fix inline
+func NewFragmentedAssetWithURL(URL foundation.NSURL) AVFragmentedAsset {
+	return NewAVFragmentedAssetWithURL(URL)
 }
 
 // Creates an asset that models the media resource at the specified URL.
@@ -137,10 +150,17 @@ func NewFragmentedAssetWithURL(URL foundation.NSURL) AVFragmentedAsset {
 // See: https://developer.apple.com/documentation/AVFoundation/AVURLAsset/init(url:options:)
 //
 // [Initialization options]: https://developer.apple.com/documentation/AVFoundation/initialization-options
-func NewFragmentedAssetWithURLOptions(URL foundation.NSURL, options foundation.INSDictionary) AVFragmentedAsset {
+func NewAVFragmentedAssetWithURLOptions(URL foundation.NSURL, options foundation.INSDictionary) AVFragmentedAsset {
 	instance := getAVFragmentedAssetClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithURL:options:"), URL, options)
 	return AVFragmentedAssetFromID(rv)
+}
+
+// Deprecated: Use [NewAVFragmentedAssetWithURLOptions] instead.
+//
+//go:fix inline
+func NewFragmentedAssetWithURLOptions(URL foundation.NSURL, options foundation.INSDictionary) AVFragmentedAsset {
+	return NewAVFragmentedAssetWithURLOptions(URL, options)
 }
 
 // A Boolean value that indicates whether an asset that supports fragment

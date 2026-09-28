@@ -134,6 +134,13 @@ func NewVZVirtioBlockDeviceConfiguration() VZVirtioBlockDeviceConfiguration {
 	return rv
 }
 
+// Deprecated: Use [NewVZVirtioBlockDeviceConfiguration] instead.
+//
+//go:fix inline
+func NewVirtioBlockDeviceConfiguration() VZVirtioBlockDeviceConfiguration {
+	return NewVZVirtioBlockDeviceConfiguration()
+}
+
 // Creates a block device configuration object that uses the specified storage
 // medium.
 //
@@ -147,10 +154,17 @@ func NewVZVirtioBlockDeviceConfiguration() VZVirtioBlockDeviceConfiguration {
 // machine’s configuration.
 //
 // See: https://developer.apple.com/documentation/Virtualization/VZVirtioBlockDeviceConfiguration/init(attachment:)
-func NewVirtioBlockDeviceConfigurationWithAttachment(attachment IVZStorageDeviceAttachment) VZVirtioBlockDeviceConfiguration {
+func NewVZVirtioBlockDeviceConfigurationWithAttachment(attachment IVZStorageDeviceAttachment) VZVirtioBlockDeviceConfiguration {
 	instance := getVZVirtioBlockDeviceConfigurationClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithAttachment:"), attachment)
 	return VZVirtioBlockDeviceConfigurationFromID(rv)
+}
+
+// Deprecated: Use [NewVZVirtioBlockDeviceConfigurationWithAttachment] instead.
+//
+//go:fix inline
+func NewVirtioBlockDeviceConfigurationWithAttachment(attachment IVZStorageDeviceAttachment) VZVirtioBlockDeviceConfiguration {
+	return NewVZVirtioBlockDeviceConfigurationWithAttachment(attachment)
 }
 
 // Creates a block device configuration object that uses the specified storage

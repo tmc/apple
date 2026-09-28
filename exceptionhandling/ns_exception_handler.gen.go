@@ -179,6 +179,13 @@ func NewNSExceptionHandler() NSExceptionHandler {
 	return rv
 }
 
+// Deprecated: Use [NewNSExceptionHandler] instead.
+//
+//go:fix inline
+func NewExceptionHandler() NSExceptionHandler {
+	return NewNSExceptionHandler()
+}
+
 // Returns a bit mask representing the types of exceptions monitored by the
 // receiver and its handling and logging behavior.
 //

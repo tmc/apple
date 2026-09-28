@@ -102,6 +102,13 @@ func NewFSFileSystem() FSFileSystem {
 	return rv
 }
 
+// Deprecated: Use [NewFSFileSystem] instead.
+//
+//go:fix inline
+func NewFileSystem() FSFileSystem {
+	return NewFSFileSystem()
+}
+
 // The status of the file system container, indicating its readiness and
 // activity.
 //

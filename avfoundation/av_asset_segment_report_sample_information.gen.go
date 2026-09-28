@@ -111,6 +111,13 @@ func NewAVAssetSegmentReportSampleInformation() AVAssetSegmentReportSampleInform
 	return rv
 }
 
+// Deprecated: Use [NewAVAssetSegmentReportSampleInformation] instead.
+//
+//go:fix inline
+func NewAssetSegmentReportSampleInformation() AVAssetSegmentReportSampleInformation {
+	return NewAVAssetSegmentReportSampleInformation()
+}
+
 // The presentation timestamp (PTS) of a sample.
 //
 // # Discussion

@@ -116,6 +116,13 @@ func NewVNStatefulRequest() VNStatefulRequest {
 	return rv
 }
 
+// Deprecated: Use [NewVNStatefulRequest] instead.
+//
+//go:fix inline
+func NewStatefulRequest() VNStatefulRequest {
+	return NewVNStatefulRequest()
+}
+
 // Creates a new Vision request with an optional completion handler.
 //
 // completionHandler: The block to invoke after the request finishes processing.
@@ -127,11 +134,18 @@ func NewVNStatefulRequest() VNStatefulRequest {
 // [VNImageRequestHandler.PerformRequestsError].
 //
 // See: https://developer.apple.com/documentation/Vision/VNRequest/init(completionHandler:)
-func NewStatefulRequestWithCompletionHandler(completionHandler VNRequestErrorHandler) VNStatefulRequest {
+func NewVNStatefulRequestWithCompletionHandler(completionHandler VNRequestErrorHandler) VNStatefulRequest {
 	_block0, _ := NewVNRequestErrorBlock(completionHandler)
 	instance := getVNStatefulRequestClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCompletionHandler:"), _block0)
 	return VNStatefulRequestFromID(rv)
+}
+
+// Deprecated: Use [NewVNStatefulRequestWithCompletionHandler] instead.
+//
+//go:fix inline
+func NewStatefulRequestWithCompletionHandler(completionHandler VNRequestErrorHandler) VNStatefulRequest {
+	return NewVNStatefulRequestWithCompletionHandler(completionHandler)
 }
 
 // Initializes a video-based request.
@@ -148,11 +162,18 @@ func NewStatefulRequestWithCompletionHandler(completionHandler VNRequestErrorHan
 //
 // [CMTime]: https://developer.apple.com/documentation/CoreMedia/CMTime
 // [zero]: https://developer.apple.com/documentation/CoreMedia/CMTime/zero
-func NewStatefulRequestWithFrameAnalysisSpacingCompletionHandler(frameAnalysisSpacing coremedia.CMTime, completionHandler VNRequestErrorHandler) VNStatefulRequest {
+func NewVNStatefulRequestWithFrameAnalysisSpacingCompletionHandler(frameAnalysisSpacing coremedia.CMTime, completionHandler VNRequestErrorHandler) VNStatefulRequest {
 	_block1, _ := NewVNRequestErrorBlock(completionHandler)
 	instance := getVNStatefulRequestClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithFrameAnalysisSpacing:completionHandler:"), frameAnalysisSpacing, _block1)
 	return VNStatefulRequestFromID(rv)
+}
+
+// Deprecated: Use [NewVNStatefulRequestWithFrameAnalysisSpacingCompletionHandler] instead.
+//
+//go:fix inline
+func NewStatefulRequestWithFrameAnalysisSpacingCompletionHandler(frameAnalysisSpacing coremedia.CMTime, completionHandler VNRequestErrorHandler) VNStatefulRequest {
+	return NewVNStatefulRequestWithFrameAnalysisSpacingCompletionHandler(frameAnalysisSpacing, completionHandler)
 }
 
 // Initializes a video-based request.

@@ -139,6 +139,13 @@ func NewVNTrackingRequest() VNTrackingRequest {
 	return rv
 }
 
+// Deprecated: Use [NewVNTrackingRequest] instead.
+//
+//go:fix inline
+func NewTrackingRequest() VNTrackingRequest {
+	return NewVNTrackingRequest()
+}
+
 // Creates a new Vision request with an optional completion handler.
 //
 // completionHandler: The block to invoke after the request finishes processing.
@@ -150,11 +157,18 @@ func NewVNTrackingRequest() VNTrackingRequest {
 // [VNImageRequestHandler.PerformRequestsError].
 //
 // See: https://developer.apple.com/documentation/Vision/VNRequest/init(completionHandler:)
-func NewTrackingRequestWithCompletionHandler(completionHandler VNRequestErrorHandler) VNTrackingRequest {
+func NewVNTrackingRequestWithCompletionHandler(completionHandler VNRequestErrorHandler) VNTrackingRequest {
 	_block0, _ := NewVNRequestErrorBlock(completionHandler)
 	instance := getVNTrackingRequestClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCompletionHandler:"), _block0)
 	return VNTrackingRequestFromID(rv)
+}
+
+// Deprecated: Use [NewVNTrackingRequestWithCompletionHandler] instead.
+//
+//go:fix inline
+func NewTrackingRequestWithCompletionHandler(completionHandler VNRequestErrorHandler) VNTrackingRequest {
+	return NewVNTrackingRequestWithCompletionHandler(completionHandler)
 }
 
 // Returns the maximum number of simultaneous trackers for the request.

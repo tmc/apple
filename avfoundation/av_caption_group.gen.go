@@ -120,6 +120,13 @@ func NewAVCaptionGroup() AVCaptionGroup {
 	return rv
 }
 
+// Deprecated: Use [NewAVCaptionGroup] instead.
+//
+//go:fix inline
+func NewCaptionGroup() AVCaptionGroup {
+	return NewAVCaptionGroup()
+}
+
 // Creates a caption group with captions and a time range.
 //
 // captions: The captions of the caption group.
@@ -127,10 +134,17 @@ func NewAVCaptionGroup() AVCaptionGroup {
 // timeRange: The time range of the caption group.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVCaptionGroup/init(captions:timeRange:)
-func NewCaptionGroupWithCaptionsTimeRange(captions []AVCaption, timeRange coremedia.CMTimeRange) AVCaptionGroup {
+func NewAVCaptionGroupWithCaptionsTimeRange(captions []AVCaption, timeRange coremedia.CMTimeRange) AVCaptionGroup {
 	instance := getAVCaptionGroupClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCaptions:timeRange:"), objectivec.IObjectSliceToNSArray(captions), timeRange)
 	return AVCaptionGroupFromID(rv)
+}
+
+// Deprecated: Use [NewAVCaptionGroupWithCaptionsTimeRange] instead.
+//
+//go:fix inline
+func NewCaptionGroupWithCaptionsTimeRange(captions []AVCaption, timeRange coremedia.CMTimeRange) AVCaptionGroup {
+	return NewAVCaptionGroupWithCaptionsTimeRange(captions, timeRange)
 }
 
 // Creates a caption group with a time range.
@@ -138,10 +152,17 @@ func NewCaptionGroupWithCaptionsTimeRange(captions []AVCaption, timeRange coreme
 // timeRange: The time range of the caption group.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVCaptionGroup/init(timeRange:)
-func NewCaptionGroupWithTimeRange(timeRange coremedia.CMTimeRange) AVCaptionGroup {
+func NewAVCaptionGroupWithTimeRange(timeRange coremedia.CMTimeRange) AVCaptionGroup {
 	instance := getAVCaptionGroupClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithTimeRange:"), timeRange)
 	return AVCaptionGroupFromID(rv)
+}
+
+// Deprecated: Use [NewAVCaptionGroupWithTimeRange] instead.
+//
+//go:fix inline
+func NewCaptionGroupWithTimeRange(timeRange coremedia.CMTimeRange) AVCaptionGroup {
+	return NewAVCaptionGroupWithTimeRange(timeRange)
 }
 
 // Creates a caption group with a time range.

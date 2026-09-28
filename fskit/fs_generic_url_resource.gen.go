@@ -125,11 +125,25 @@ func NewFSGenericURLResource() FSGenericURLResource {
 	return rv
 }
 
+// Deprecated: Use [NewFSGenericURLResource] instead.
+//
+//go:fix inline
+func NewGenericURLResource() FSGenericURLResource {
+	return NewFSGenericURLResource()
+}
+
 // See: https://developer.apple.com/documentation/FSKit/FSResource/init(coder:)
-func NewGenericURLResourceWithCoder(coder foundation.INSCoder) FSGenericURLResource {
+func NewFSGenericURLResourceWithCoder(coder foundation.INSCoder) FSGenericURLResource {
 	instance := getFSGenericURLResourceClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return FSGenericURLResourceFromID(rv)
+}
+
+// Deprecated: Use [NewFSGenericURLResourceWithCoder] instead.
+//
+//go:fix inline
+func NewGenericURLResourceWithCoder(coder foundation.INSCoder) FSGenericURLResource {
+	return NewFSGenericURLResourceWithCoder(coder)
 }
 
 // Creates a generic URL resource with the given URL.
@@ -140,10 +154,17 @@ func NewGenericURLResourceWithCoder(coder foundation.INSCoder) FSGenericURLResou
 // can load.
 //
 // See: https://developer.apple.com/documentation/FSKit/FSGenericURLResource/init(url:)
-func NewGenericURLResourceWithURL(url foundation.NSURL) FSGenericURLResource {
+func NewFSGenericURLResourceWithURL(url foundation.NSURL) FSGenericURLResource {
 	instance := getFSGenericURLResourceClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithURL:"), url)
 	return FSGenericURLResourceFromID(rv)
+}
+
+// Deprecated: Use [NewFSGenericURLResourceWithURL] instead.
+//
+//go:fix inline
+func NewGenericURLResourceWithURL(url foundation.NSURL) FSGenericURLResource {
+	return NewFSGenericURLResourceWithURL(url)
 }
 
 // Creates a generic URL resource with the given URL.
@@ -163,6 +184,6 @@ func (g FSGenericURLResource) InitWithURL(url foundation.NSURL) FSGenericURLReso
 //
 // See: https://developer.apple.com/documentation/FSKit/FSGenericURLResource/url
 func (g FSGenericURLResource) Url() foundation.NSURL {
-	rv := objc.Send[objc.ID](g.ID, objc.Sel("URL"))
+	rv := objc.Send[objc.ID](g.ID, objc.Sel("url"))
 	return foundation.NSURLFromID(objc.ID(rv))
 }

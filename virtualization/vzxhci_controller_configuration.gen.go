@@ -90,3 +90,10 @@ func NewVZXHCIControllerConfiguration() VZXHCIControllerConfiguration {
 	rv := objc.Send[VZXHCIControllerConfiguration](objc.ID(class.class), objc.Sel("new"))
 	return rv
 }
+
+// Deprecated: Use [NewVZXHCIControllerConfiguration] instead.
+//
+//go:fix inline
+func NewXHCIControllerConfiguration() VZXHCIControllerConfiguration {
+	return NewVZXHCIControllerConfiguration()
+}

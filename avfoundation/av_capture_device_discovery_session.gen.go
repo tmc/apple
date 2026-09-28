@@ -105,6 +105,13 @@ func NewAVCaptureDeviceDiscoverySession() AVCaptureDeviceDiscoverySession {
 	return rv
 }
 
+// Deprecated: Use [NewAVCaptureDeviceDiscoverySession] instead.
+//
+//go:fix inline
+func NewCaptureDeviceDiscoverySession() AVCaptureDeviceDiscoverySession {
+	return NewAVCaptureDeviceDiscoverySession()
+}
+
 // Creates a discovery session that finds devices that match the specified
 // criteria.
 //
@@ -135,9 +142,16 @@ func NewAVCaptureDeviceDiscoverySession() AVCaptureDeviceDiscoverySession {
 // [builtInWideAngleCamera]: https://developer.apple.com/documentation/AVFoundation/AVCaptureDevice/DeviceType-swift.struct/builtInWideAngleCamera
 // [audio]: https://developer.apple.com/documentation/AVFoundation/AVMediaType/audio
 // [video]: https://developer.apple.com/documentation/AVFoundation/AVMediaType/video
-func NewCaptureDeviceDiscoverySessionWithDeviceTypesMediaTypePosition(deviceTypes []string, mediaType AVMediaType, position AVCaptureDevicePosition) AVCaptureDeviceDiscoverySession {
+func NewAVCaptureDeviceDiscoverySessionWithDeviceTypesMediaTypePosition(deviceTypes []string, mediaType AVMediaType, position AVCaptureDevicePosition) AVCaptureDeviceDiscoverySession {
 	rv := objc.Send[objc.ID](objc.ID(getAVCaptureDeviceDiscoverySessionClass().class), objc.Sel("discoverySessionWithDeviceTypes:mediaType:position:"), objectivec.StringSliceToNSArray(deviceTypes), objc.String(string(mediaType)), position)
 	return AVCaptureDeviceDiscoverySessionFromID(rv)
+}
+
+// Deprecated: Use [NewAVCaptureDeviceDiscoverySessionWithDeviceTypesMediaTypePosition] instead.
+//
+//go:fix inline
+func NewCaptureDeviceDiscoverySessionWithDeviceTypesMediaTypePosition(deviceTypes []string, mediaType AVMediaType, position AVCaptureDevicePosition) AVCaptureDeviceDiscoverySession {
+	return NewAVCaptureDeviceDiscoverySessionWithDeviceTypesMediaTypePosition(deviceTypes, mediaType, position)
 }
 
 // A list of devices that match the search criteria of the discovery session.

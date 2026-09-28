@@ -100,8 +100,8 @@ type IAVMetricPlayerItemPlaybackSummaryEvent interface {
 	PlaybackDuration() int
 	RecoverableErrorCount() int
 	StallCount() int
-	TimeSpentInInitialStartup() foundation.NSTimeInterval
-	TimeSpentRecoveringFromStall() foundation.NSTimeInterval
+	TimeSpentInInitialStartup() foundation.TimeInterval
+	TimeSpentRecoveringFromStall() foundation.TimeInterval
 	TimeWeightedAverageBitrate() int
 	TimeWeightedPeakBitrate() int
 	VariantSwitchCount() int
@@ -126,11 +126,25 @@ func NewAVMetricPlayerItemPlaybackSummaryEvent() AVMetricPlayerItemPlaybackSumma
 	return rv
 }
 
+// Deprecated: Use [NewAVMetricPlayerItemPlaybackSummaryEvent] instead.
+//
+//go:fix inline
+func NewMetricPlayerItemPlaybackSummaryEvent() AVMetricPlayerItemPlaybackSummaryEvent {
+	return NewAVMetricPlayerItemPlaybackSummaryEvent()
+}
+
 // See: https://developer.apple.com/documentation/AVFoundation/AVMetricEvent/init(coder:)
-func NewMetricPlayerItemPlaybackSummaryEventWithCoder(coder foundation.INSCoder) AVMetricPlayerItemPlaybackSummaryEvent {
+func NewAVMetricPlayerItemPlaybackSummaryEventWithCoder(coder foundation.INSCoder) AVMetricPlayerItemPlaybackSummaryEvent {
 	instance := getAVMetricPlayerItemPlaybackSummaryEventClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return AVMetricPlayerItemPlaybackSummaryEventFromID(rv)
+}
+
+// Deprecated: Use [NewAVMetricPlayerItemPlaybackSummaryEventWithCoder] instead.
+//
+//go:fix inline
+func NewMetricPlayerItemPlaybackSummaryEventWithCoder(coder foundation.INSCoder) AVMetricPlayerItemPlaybackSummaryEvent {
+	return NewAVMetricPlayerItemPlaybackSummaryEventWithCoder(coder)
 }
 
 // See: https://developer.apple.com/documentation/AVFoundation/AVMetricPlayerItemPlaybackSummaryEvent/errorEvent
@@ -164,15 +178,15 @@ func (m AVMetricPlayerItemPlaybackSummaryEvent) StallCount() int {
 }
 
 // See: https://developer.apple.com/documentation/AVFoundation/AVMetricPlayerItemPlaybackSummaryEvent/timeSpentInInitialStartup
-func (m AVMetricPlayerItemPlaybackSummaryEvent) TimeSpentInInitialStartup() foundation.NSTimeInterval {
+func (m AVMetricPlayerItemPlaybackSummaryEvent) TimeSpentInInitialStartup() foundation.TimeInterval {
 	rv := objc.Send[foundation.NSTimeInterval](m.ID, objc.Sel("timeSpentInInitialStartup"))
-	return foundation.NSTimeInterval(rv)
+	return foundation.TimeInterval(rv)
 }
 
 // See: https://developer.apple.com/documentation/AVFoundation/AVMetricPlayerItemPlaybackSummaryEvent/timeSpentRecoveringFromStall
-func (m AVMetricPlayerItemPlaybackSummaryEvent) TimeSpentRecoveringFromStall() foundation.NSTimeInterval {
+func (m AVMetricPlayerItemPlaybackSummaryEvent) TimeSpentRecoveringFromStall() foundation.TimeInterval {
 	rv := objc.Send[foundation.NSTimeInterval](m.ID, objc.Sel("timeSpentRecoveringFromStall"))
-	return foundation.NSTimeInterval(rv)
+	return foundation.TimeInterval(rv)
 }
 
 // See: https://developer.apple.com/documentation/AVFoundation/AVMetricPlayerItemPlaybackSummaryEvent/timeWeightedAverageBitrate

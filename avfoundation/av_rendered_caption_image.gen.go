@@ -6,6 +6,7 @@ import (
 	"sync"
 
 	"github.com/tmc/apple/corefoundation"
+	"github.com/tmc/apple/corevideo"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -47,6 +48,7 @@ func (ac AVRenderedCaptionImageClass) Alloc() AVRenderedCaptionImage {
 //
 // # Inspecting the image
 //
+//   - [AVRenderedCaptionImage.PixelBuffer]: An object that contains pixel data for the rendered caption.
 //   - [AVRenderedCaptionImage.Position]: A point that defines the position, in pixels, of the rendered caption image relative to the video frame.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVRenderedCaptionImage
@@ -68,6 +70,7 @@ func AVRenderedCaptionImageFromID(id objc.ID) AVRenderedCaptionImage {
 //
 // # Inspecting the image
 //
+//   - [IAVRenderedCaptionImage.PixelBuffer]: An object that contains pixel data for the rendered caption.
 //   - [IAVRenderedCaptionImage.Position]: A point that defines the position, in pixels, of the rendered caption image relative to the video frame.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVRenderedCaptionImage
@@ -76,6 +79,8 @@ type IAVRenderedCaptionImage interface {
 
 	// Topic: Inspecting the image
 
+	// An object that contains pixel data for the rendered caption.
+	PixelBuffer() corevideo.CVImageBufferRef
 	// A point that defines the position, in pixels, of the rendered caption image relative to the video frame.
 	Position() corefoundation.CGPoint
 }
@@ -97,6 +102,21 @@ func NewAVRenderedCaptionImage() AVRenderedCaptionImage {
 	class := getAVRenderedCaptionImageClass()
 	rv := objc.Send[AVRenderedCaptionImage](objc.ID(class.class), objc.Sel("new"))
 	return rv
+}
+
+// Deprecated: Use [NewAVRenderedCaptionImage] instead.
+//
+//go:fix inline
+func NewRenderedCaptionImage() AVRenderedCaptionImage {
+	return NewAVRenderedCaptionImage()
+}
+
+// An object that contains pixel data for the rendered caption.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVRenderedCaptionImage/pixelBuffer
+func (r AVRenderedCaptionImage) PixelBuffer() corevideo.CVImageBufferRef {
+	rv := objc.Send[corevideo.CVImageBufferRef](r.ID, objc.Sel("pixelBuffer"))
+	return corevideo.CVImageBufferRef(rv)
 }
 
 // A point that defines the position, in pixels, of the rendered caption image

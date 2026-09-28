@@ -153,6 +153,13 @@ func NewAVAudioMixInputParameters() AVAudioMixInputParameters {
 	return rv
 }
 
+// Deprecated: Use [NewAVAudioMixInputParameters] instead.
+//
+//go:fix inline
+func NewAudioMixInputParameters() AVAudioMixInputParameters {
+	return NewAVAudioMixInputParameters()
+}
+
 // Retrieves the volume ramp that includes the specified time.
 //
 // time: If a ramp with a time range that contains the specified time has been set,

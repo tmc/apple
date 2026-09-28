@@ -121,6 +121,13 @@ func NewVNCoreMLModel() VNCoreMLModel {
 	return rv
 }
 
+// Deprecated: Use [NewVNCoreMLModel] instead.
+//
+//go:fix inline
+func NewCoreMLModel() VNCoreMLModel {
+	return NewVNCoreMLModel()
+}
+
 // Creates a model container to use with a Core ML request.
 //
 // model: The model to create the model container from.
@@ -132,7 +139,7 @@ func NewVNCoreMLModel() VNCoreMLModel {
 // will yield an [VNErrorInvalidModel] error.
 //
 // See: https://developer.apple.com/documentation/Vision/VNCoreMLModel/init(for:)
-func NewCoreMLModelForMLModelError(model *coreml.MLModel) (VNCoreMLModel, error) {
+func NewVNCoreMLModelForMLModelError(model *coreml.MLModel) (VNCoreMLModel, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](objc.ID(getVNCoreMLModelClass().class), objc.Sel("modelForMLModel:error:"), model.ID, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
@@ -143,6 +150,13 @@ func NewCoreMLModelForMLModelError(model *coreml.MLModel) (VNCoreMLModel, error)
 		return VNCoreMLModel{}, objc.ErrInitFailed
 	}
 	return VNCoreMLModelFromID(rv), nil
+}
+
+// Deprecated: Use [NewVNCoreMLModelForMLModelError] instead.
+//
+//go:fix inline
+func NewCoreMLModelForMLModelError(model *coreml.MLModel) (VNCoreMLModel, error) {
+	return NewVNCoreMLModelForMLModelError(model)
 }
 
 // An optional object to support inputs outside Vision.

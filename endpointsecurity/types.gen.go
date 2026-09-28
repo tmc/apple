@@ -2039,226 +2039,226 @@ func (u *EsEvents) Write() *EsEventWrite {
 	return (*EsEventWrite)(unsafe.Pointer(u))
 }
 
-// Authentication returns the union interpreted as *EsEventAuthentication.
+// Authentication returns the union interpreted as **EsEventAuthentication.
 // The returned pointer aliases the receiver's memory.
-func (u *EsEvents) Authentication() *EsEventAuthentication {
-	return (*EsEventAuthentication)(unsafe.Pointer(u))
+func (u *EsEvents) Authentication() **EsEventAuthentication {
+	return (**EsEventAuthentication)(unsafe.Pointer(u))
 }
 
-// Xp_malware_detected returns the union interpreted as *EsEventXpMalwareDetected.
+// Xp_malware_detected returns the union interpreted as **EsEventXpMalwareDetected.
 // The returned pointer aliases the receiver's memory.
-func (u *EsEvents) Xp_malware_detected() *EsEventXpMalwareDetected {
-	return (*EsEventXpMalwareDetected)(unsafe.Pointer(u))
+func (u *EsEvents) Xp_malware_detected() **EsEventXpMalwareDetected {
+	return (**EsEventXpMalwareDetected)(unsafe.Pointer(u))
 }
 
-// Xp_malware_remediated returns the union interpreted as *EsEventXpMalwareRemediated.
+// Xp_malware_remediated returns the union interpreted as **EsEventXpMalwareRemediated.
 // The returned pointer aliases the receiver's memory.
-func (u *EsEvents) Xp_malware_remediated() *EsEventXpMalwareRemediated {
-	return (*EsEventXpMalwareRemediated)(unsafe.Pointer(u))
+func (u *EsEvents) Xp_malware_remediated() **EsEventXpMalwareRemediated {
+	return (**EsEventXpMalwareRemediated)(unsafe.Pointer(u))
 }
 
-// Lw_session_login returns the union interpreted as *EsEventLwSessionLogin.
+// Lw_session_login returns the union interpreted as **EsEventLwSessionLogin.
 // The returned pointer aliases the receiver's memory.
-func (u *EsEvents) Lw_session_login() *EsEventLwSessionLogin {
-	return (*EsEventLwSessionLogin)(unsafe.Pointer(u))
+func (u *EsEvents) Lw_session_login() **EsEventLwSessionLogin {
+	return (**EsEventLwSessionLogin)(unsafe.Pointer(u))
 }
 
-// Lw_session_logout returns the union interpreted as *EsEventLwSessionLogout.
+// Lw_session_logout returns the union interpreted as **EsEventLwSessionLogout.
 // The returned pointer aliases the receiver's memory.
-func (u *EsEvents) Lw_session_logout() *EsEventLwSessionLogout {
-	return (*EsEventLwSessionLogout)(unsafe.Pointer(u))
+func (u *EsEvents) Lw_session_logout() **EsEventLwSessionLogout {
+	return (**EsEventLwSessionLogout)(unsafe.Pointer(u))
 }
 
-// Lw_session_lock returns the union interpreted as *EsEventLwSessionLock.
+// Lw_session_lock returns the union interpreted as **EsEventLwSessionLock.
 // The returned pointer aliases the receiver's memory.
-func (u *EsEvents) Lw_session_lock() *EsEventLwSessionLock {
-	return (*EsEventLwSessionLock)(unsafe.Pointer(u))
+func (u *EsEvents) Lw_session_lock() **EsEventLwSessionLock {
+	return (**EsEventLwSessionLock)(unsafe.Pointer(u))
 }
 
-// Lw_session_unlock returns the union interpreted as *EsEventLwSessionUnlock.
+// Lw_session_unlock returns the union interpreted as **EsEventLwSessionUnlock.
 // The returned pointer aliases the receiver's memory.
-func (u *EsEvents) Lw_session_unlock() *EsEventLwSessionUnlock {
-	return (*EsEventLwSessionUnlock)(unsafe.Pointer(u))
+func (u *EsEvents) Lw_session_unlock() **EsEventLwSessionUnlock {
+	return (**EsEventLwSessionUnlock)(unsafe.Pointer(u))
 }
 
-// Screensharing_attach returns the union interpreted as *EsEventScreensharingAttach.
+// Screensharing_attach returns the union interpreted as **EsEventScreensharingAttach.
 // The returned pointer aliases the receiver's memory.
-func (u *EsEvents) Screensharing_attach() *EsEventScreensharingAttach {
-	return (*EsEventScreensharingAttach)(unsafe.Pointer(u))
+func (u *EsEvents) Screensharing_attach() **EsEventScreensharingAttach {
+	return (**EsEventScreensharingAttach)(unsafe.Pointer(u))
 }
 
-// Screensharing_detach returns the union interpreted as *EsEventScreensharingDetach.
+// Screensharing_detach returns the union interpreted as **EsEventScreensharingDetach.
 // The returned pointer aliases the receiver's memory.
-func (u *EsEvents) Screensharing_detach() *EsEventScreensharingDetach {
-	return (*EsEventScreensharingDetach)(unsafe.Pointer(u))
+func (u *EsEvents) Screensharing_detach() **EsEventScreensharingDetach {
+	return (**EsEventScreensharingDetach)(unsafe.Pointer(u))
 }
 
-// Openssh_login returns the union interpreted as *EsEventOpensshLogin.
+// Openssh_login returns the union interpreted as **EsEventOpensshLogin.
 // The returned pointer aliases the receiver's memory.
-func (u *EsEvents) Openssh_login() *EsEventOpensshLogin {
-	return (*EsEventOpensshLogin)(unsafe.Pointer(u))
+func (u *EsEvents) Openssh_login() **EsEventOpensshLogin {
+	return (**EsEventOpensshLogin)(unsafe.Pointer(u))
 }
 
-// Openssh_logout returns the union interpreted as *EsEventOpensshLogout.
+// Openssh_logout returns the union interpreted as **EsEventOpensshLogout.
 // The returned pointer aliases the receiver's memory.
-func (u *EsEvents) Openssh_logout() *EsEventOpensshLogout {
-	return (*EsEventOpensshLogout)(unsafe.Pointer(u))
+func (u *EsEvents) Openssh_logout() **EsEventOpensshLogout {
+	return (**EsEventOpensshLogout)(unsafe.Pointer(u))
 }
 
-// Login_login returns the union interpreted as *EsEventLoginLogin.
+// Login_login returns the union interpreted as **EsEventLoginLogin.
 // The returned pointer aliases the receiver's memory.
-func (u *EsEvents) Login_login() *EsEventLoginLogin {
-	return (*EsEventLoginLogin)(unsafe.Pointer(u))
+func (u *EsEvents) Login_login() **EsEventLoginLogin {
+	return (**EsEventLoginLogin)(unsafe.Pointer(u))
 }
 
-// Login_logout returns the union interpreted as *EsEventLoginLogout.
+// Login_logout returns the union interpreted as **EsEventLoginLogout.
 // The returned pointer aliases the receiver's memory.
-func (u *EsEvents) Login_logout() *EsEventLoginLogout {
-	return (*EsEventLoginLogout)(unsafe.Pointer(u))
+func (u *EsEvents) Login_logout() **EsEventLoginLogout {
+	return (**EsEventLoginLogout)(unsafe.Pointer(u))
 }
 
-// Btm_launch_item_add returns the union interpreted as *EsEventBtmLaunchItemAdd.
+// Btm_launch_item_add returns the union interpreted as **EsEventBtmLaunchItemAdd.
 // The returned pointer aliases the receiver's memory.
-func (u *EsEvents) Btm_launch_item_add() *EsEventBtmLaunchItemAdd {
-	return (*EsEventBtmLaunchItemAdd)(unsafe.Pointer(u))
+func (u *EsEvents) Btm_launch_item_add() **EsEventBtmLaunchItemAdd {
+	return (**EsEventBtmLaunchItemAdd)(unsafe.Pointer(u))
 }
 
-// Btm_launch_item_remove returns the union interpreted as *EsEventBtmLaunchItemRemove.
+// Btm_launch_item_remove returns the union interpreted as **EsEventBtmLaunchItemRemove.
 // The returned pointer aliases the receiver's memory.
-func (u *EsEvents) Btm_launch_item_remove() *EsEventBtmLaunchItemRemove {
-	return (*EsEventBtmLaunchItemRemove)(unsafe.Pointer(u))
+func (u *EsEvents) Btm_launch_item_remove() **EsEventBtmLaunchItemRemove {
+	return (**EsEventBtmLaunchItemRemove)(unsafe.Pointer(u))
 }
 
-// Profile_add returns the union interpreted as *EsEventProfileAdd.
+// Profile_add returns the union interpreted as **EsEventProfileAdd.
 // The returned pointer aliases the receiver's memory.
-func (u *EsEvents) Profile_add() *EsEventProfileAdd {
-	return (*EsEventProfileAdd)(unsafe.Pointer(u))
+func (u *EsEvents) Profile_add() **EsEventProfileAdd {
+	return (**EsEventProfileAdd)(unsafe.Pointer(u))
 }
 
-// Profile_remove returns the union interpreted as *EsEventProfileRemove.
+// Profile_remove returns the union interpreted as **EsEventProfileRemove.
 // The returned pointer aliases the receiver's memory.
-func (u *EsEvents) Profile_remove() *EsEventProfileRemove {
-	return (*EsEventProfileRemove)(unsafe.Pointer(u))
+func (u *EsEvents) Profile_remove() **EsEventProfileRemove {
+	return (**EsEventProfileRemove)(unsafe.Pointer(u))
 }
 
-// Su returns the union interpreted as *EsEventSu.
+// Su returns the union interpreted as **EsEventSu.
 // The returned pointer aliases the receiver's memory.
-func (u *EsEvents) Su() *EsEventSu {
-	return (*EsEventSu)(unsafe.Pointer(u))
+func (u *EsEvents) Su() **EsEventSu {
+	return (**EsEventSu)(unsafe.Pointer(u))
 }
 
-// Authorization_petition returns the union interpreted as *EsEventAuthorizationPetition.
+// Authorization_petition returns the union interpreted as **EsEventAuthorizationPetition.
 // The returned pointer aliases the receiver's memory.
-func (u *EsEvents) Authorization_petition() *EsEventAuthorizationPetition {
-	return (*EsEventAuthorizationPetition)(unsafe.Pointer(u))
+func (u *EsEvents) Authorization_petition() **EsEventAuthorizationPetition {
+	return (**EsEventAuthorizationPetition)(unsafe.Pointer(u))
 }
 
-// Authorization_judgement returns the union interpreted as *EsEventAuthorizationJudgement.
+// Authorization_judgement returns the union interpreted as **EsEventAuthorizationJudgement.
 // The returned pointer aliases the receiver's memory.
-func (u *EsEvents) Authorization_judgement() *EsEventAuthorizationJudgement {
-	return (*EsEventAuthorizationJudgement)(unsafe.Pointer(u))
+func (u *EsEvents) Authorization_judgement() **EsEventAuthorizationJudgement {
+	return (**EsEventAuthorizationJudgement)(unsafe.Pointer(u))
 }
 
-// Sudo returns the union interpreted as *EsEventSudo.
+// Sudo returns the union interpreted as **EsEventSudo.
 // The returned pointer aliases the receiver's memory.
-func (u *EsEvents) Sudo() *EsEventSudo {
-	return (*EsEventSudo)(unsafe.Pointer(u))
+func (u *EsEvents) Sudo() **EsEventSudo {
+	return (**EsEventSudo)(unsafe.Pointer(u))
 }
 
-// Od_group_add returns the union interpreted as *EsEventOdGroupAdd.
+// Od_group_add returns the union interpreted as **EsEventOdGroupAdd.
 // The returned pointer aliases the receiver's memory.
-func (u *EsEvents) Od_group_add() *EsEventOdGroupAdd {
-	return (*EsEventOdGroupAdd)(unsafe.Pointer(u))
+func (u *EsEvents) Od_group_add() **EsEventOdGroupAdd {
+	return (**EsEventOdGroupAdd)(unsafe.Pointer(u))
 }
 
-// Od_group_remove returns the union interpreted as *EsEventOdGroupRemove.
+// Od_group_remove returns the union interpreted as **EsEventOdGroupRemove.
 // The returned pointer aliases the receiver's memory.
-func (u *EsEvents) Od_group_remove() *EsEventOdGroupRemove {
-	return (*EsEventOdGroupRemove)(unsafe.Pointer(u))
+func (u *EsEvents) Od_group_remove() **EsEventOdGroupRemove {
+	return (**EsEventOdGroupRemove)(unsafe.Pointer(u))
 }
 
-// Od_group_set returns the union interpreted as *EsEventOdGroupSet.
+// Od_group_set returns the union interpreted as **EsEventOdGroupSet.
 // The returned pointer aliases the receiver's memory.
-func (u *EsEvents) Od_group_set() *EsEventOdGroupSet {
-	return (*EsEventOdGroupSet)(unsafe.Pointer(u))
+func (u *EsEvents) Od_group_set() **EsEventOdGroupSet {
+	return (**EsEventOdGroupSet)(unsafe.Pointer(u))
 }
 
-// Od_modify_password returns the union interpreted as *EsEventOdModifyPassword.
+// Od_modify_password returns the union interpreted as **EsEventOdModifyPassword.
 // The returned pointer aliases the receiver's memory.
-func (u *EsEvents) Od_modify_password() *EsEventOdModifyPassword {
-	return (*EsEventOdModifyPassword)(unsafe.Pointer(u))
+func (u *EsEvents) Od_modify_password() **EsEventOdModifyPassword {
+	return (**EsEventOdModifyPassword)(unsafe.Pointer(u))
 }
 
-// Od_disable_user returns the union interpreted as *EsEventOdDisableUser.
+// Od_disable_user returns the union interpreted as **EsEventOdDisableUser.
 // The returned pointer aliases the receiver's memory.
-func (u *EsEvents) Od_disable_user() *EsEventOdDisableUser {
-	return (*EsEventOdDisableUser)(unsafe.Pointer(u))
+func (u *EsEvents) Od_disable_user() **EsEventOdDisableUser {
+	return (**EsEventOdDisableUser)(unsafe.Pointer(u))
 }
 
-// Od_enable_user returns the union interpreted as *EsEventOdEnableUser.
+// Od_enable_user returns the union interpreted as **EsEventOdEnableUser.
 // The returned pointer aliases the receiver's memory.
-func (u *EsEvents) Od_enable_user() *EsEventOdEnableUser {
-	return (*EsEventOdEnableUser)(unsafe.Pointer(u))
+func (u *EsEvents) Od_enable_user() **EsEventOdEnableUser {
+	return (**EsEventOdEnableUser)(unsafe.Pointer(u))
 }
 
-// Od_attribute_value_add returns the union interpreted as *EsEventOdAttributeValueAdd.
+// Od_attribute_value_add returns the union interpreted as **EsEventOdAttributeValueAdd.
 // The returned pointer aliases the receiver's memory.
-func (u *EsEvents) Od_attribute_value_add() *EsEventOdAttributeValueAdd {
-	return (*EsEventOdAttributeValueAdd)(unsafe.Pointer(u))
+func (u *EsEvents) Od_attribute_value_add() **EsEventOdAttributeValueAdd {
+	return (**EsEventOdAttributeValueAdd)(unsafe.Pointer(u))
 }
 
-// Od_attribute_value_remove returns the union interpreted as *EsEventOdAttributeValueRemove.
+// Od_attribute_value_remove returns the union interpreted as **EsEventOdAttributeValueRemove.
 // The returned pointer aliases the receiver's memory.
-func (u *EsEvents) Od_attribute_value_remove() *EsEventOdAttributeValueRemove {
-	return (*EsEventOdAttributeValueRemove)(unsafe.Pointer(u))
+func (u *EsEvents) Od_attribute_value_remove() **EsEventOdAttributeValueRemove {
+	return (**EsEventOdAttributeValueRemove)(unsafe.Pointer(u))
 }
 
-// Od_attribute_set returns the union interpreted as *EsEventOdAttributeSet.
+// Od_attribute_set returns the union interpreted as **EsEventOdAttributeSet.
 // The returned pointer aliases the receiver's memory.
-func (u *EsEvents) Od_attribute_set() *EsEventOdAttributeSet {
-	return (*EsEventOdAttributeSet)(unsafe.Pointer(u))
+func (u *EsEvents) Od_attribute_set() **EsEventOdAttributeSet {
+	return (**EsEventOdAttributeSet)(unsafe.Pointer(u))
 }
 
-// Od_create_user returns the union interpreted as *EsEventOdCreateUser.
+// Od_create_user returns the union interpreted as **EsEventOdCreateUser.
 // The returned pointer aliases the receiver's memory.
-func (u *EsEvents) Od_create_user() *EsEventOdCreateUser {
-	return (*EsEventOdCreateUser)(unsafe.Pointer(u))
+func (u *EsEvents) Od_create_user() **EsEventOdCreateUser {
+	return (**EsEventOdCreateUser)(unsafe.Pointer(u))
 }
 
-// Od_create_group returns the union interpreted as *EsEventOdCreateGroup.
+// Od_create_group returns the union interpreted as **EsEventOdCreateGroup.
 // The returned pointer aliases the receiver's memory.
-func (u *EsEvents) Od_create_group() *EsEventOdCreateGroup {
-	return (*EsEventOdCreateGroup)(unsafe.Pointer(u))
+func (u *EsEvents) Od_create_group() **EsEventOdCreateGroup {
+	return (**EsEventOdCreateGroup)(unsafe.Pointer(u))
 }
 
-// Od_delete_user returns the union interpreted as *EsEventOdDeleteUser.
+// Od_delete_user returns the union interpreted as **EsEventOdDeleteUser.
 // The returned pointer aliases the receiver's memory.
-func (u *EsEvents) Od_delete_user() *EsEventOdDeleteUser {
-	return (*EsEventOdDeleteUser)(unsafe.Pointer(u))
+func (u *EsEvents) Od_delete_user() **EsEventOdDeleteUser {
+	return (**EsEventOdDeleteUser)(unsafe.Pointer(u))
 }
 
-// Od_delete_group returns the union interpreted as *EsEventOdDeleteGroup.
+// Od_delete_group returns the union interpreted as **EsEventOdDeleteGroup.
 // The returned pointer aliases the receiver's memory.
-func (u *EsEvents) Od_delete_group() *EsEventOdDeleteGroup {
-	return (*EsEventOdDeleteGroup)(unsafe.Pointer(u))
+func (u *EsEvents) Od_delete_group() **EsEventOdDeleteGroup {
+	return (**EsEventOdDeleteGroup)(unsafe.Pointer(u))
 }
 
-// Xpc_connect returns the union interpreted as *EsEventXPCConnect.
+// Xpc_connect returns the union interpreted as **EsEventXPCConnect.
 // The returned pointer aliases the receiver's memory.
-func (u *EsEvents) Xpc_connect() *EsEventXPCConnect {
-	return (*EsEventXPCConnect)(unsafe.Pointer(u))
+func (u *EsEvents) Xpc_connect() **EsEventXPCConnect {
+	return (**EsEventXPCConnect)(unsafe.Pointer(u))
 }
 
-// Gatekeeper_user_override returns the union interpreted as *EsEventGatekeeperUserOverride.
+// Gatekeeper_user_override returns the union interpreted as **EsEventGatekeeperUserOverride.
 // The returned pointer aliases the receiver's memory.
-func (u *EsEvents) Gatekeeper_user_override() *EsEventGatekeeperUserOverride {
-	return (*EsEventGatekeeperUserOverride)(unsafe.Pointer(u))
+func (u *EsEvents) Gatekeeper_user_override() **EsEventGatekeeperUserOverride {
+	return (**EsEventGatekeeperUserOverride)(unsafe.Pointer(u))
 }
 
-// Tcc_modify returns the union interpreted as *EsEventTccModify.
+// Tcc_modify returns the union interpreted as **EsEventTccModify.
 // The returned pointer aliases the receiver's memory.
-func (u *EsEvents) Tcc_modify() *EsEventTccModify {
-	return (*EsEventTccModify)(unsafe.Pointer(u))
+func (u *EsEvents) Tcc_modify() **EsEventTccModify {
+	return (**EsEventTccModify)(unsafe.Pointer(u))
 }
 
 // Es_events_t is a type alias for EsEvents for use in objc.Send[T] calls.

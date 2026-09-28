@@ -158,6 +158,13 @@ func NewNLGazetteer() NLGazetteer {
 	return rv
 }
 
+// Deprecated: Use [NewNLGazetteer] instead.
+//
+//go:fix inline
+func NewGazetteer() NLGazetteer {
+	return NewNLGazetteer()
+}
+
 // Creates a Natural Language gazetteer from a model created with the Create
 // ML framework.
 //
@@ -172,7 +179,7 @@ func NewNLGazetteer() NLGazetteer {
 // See: https://developer.apple.com/documentation/NaturalLanguage/NLGazetteer/init(contentsOf:)
 //
 // [MLGazetteer]: https://developer.apple.com/documentation/CreateML/MLGazetteer
-func NewGazetteerWithContentsOfURLError(url foundation.NSURL) (NLGazetteer, error) {
+func NewNLGazetteerWithContentsOfURLError(url foundation.NSURL) (NLGazetteer, error) {
 	var errorPtr objc.ID
 	instance := getNLGazetteerClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithContentsOfURL:error:"), url, unsafe.Pointer(&errorPtr))
@@ -186,12 +193,19 @@ func NewGazetteerWithContentsOfURLError(url foundation.NSURL) (NLGazetteer, erro
 	return NLGazetteerFromID(rv), nil
 }
 
+// Deprecated: Use [NewNLGazetteerWithContentsOfURLError] instead.
+//
+//go:fix inline
+func NewGazetteerWithContentsOfURLError(url foundation.NSURL) (NLGazetteer, error) {
+	return NewNLGazetteerWithContentsOfURLError(url)
+}
+
 // Creates a gazetteer from a data instance.
 //
 // data: A gazetteer contained in a data instance.
 //
 // See: https://developer.apple.com/documentation/NaturalLanguage/NLGazetteer/init(data:)
-func NewGazetteerWithDataError(data foundation.NSData) (NLGazetteer, error) {
+func NewNLGazetteerWithDataError(data foundation.NSData) (NLGazetteer, error) {
 	var errorPtr objc.ID
 	instance := getNLGazetteerClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithData:error:"), data, unsafe.Pointer(&errorPtr))
@@ -205,6 +219,13 @@ func NewGazetteerWithDataError(data foundation.NSData) (NLGazetteer, error) {
 	return NLGazetteerFromID(rv), nil
 }
 
+// Deprecated: Use [NewNLGazetteerWithDataError] instead.
+//
+//go:fix inline
+func NewGazetteerWithDataError(data foundation.NSData) (NLGazetteer, error) {
+	return NewNLGazetteerWithDataError(data)
+}
+
 // Creates a gazetteer from a set of labels for terms represented by a
 // dictionary.
 //
@@ -213,7 +234,7 @@ func NewGazetteerWithDataError(data foundation.NSData) (NLGazetteer, error) {
 // language: The language of the text in the dictionary.
 //
 // See: https://developer.apple.com/documentation/NaturalLanguage/NLGazetteer/init(dictionary:language:)
-func NewGazetteerWithDictionaryLanguageError(dictionary foundation.INSDictionary, language NLLanguage) (NLGazetteer, error) {
+func NewNLGazetteerWithDictionaryLanguageError(dictionary foundation.INSDictionary, language NLLanguage) (NLGazetteer, error) {
 	var errorPtr objc.ID
 	instance := getNLGazetteerClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDictionary:language:error:"), dictionary, objc.String(string(language)), unsafe.Pointer(&errorPtr))
@@ -225,6 +246,13 @@ func NewGazetteerWithDictionaryLanguageError(dictionary foundation.INSDictionary
 		return NLGazetteer{}, objc.ErrInitFailed
 	}
 	return NLGazetteerFromID(rv), nil
+}
+
+// Deprecated: Use [NewNLGazetteerWithDictionaryLanguageError] instead.
+//
+//go:fix inline
+func NewGazetteerWithDictionaryLanguageError(dictionary foundation.INSDictionary, language NLLanguage) (NLGazetteer, error) {
+	return NewNLGazetteerWithDictionaryLanguageError(dictionary, language)
 }
 
 // Creates a Natural Language gazetteer from a model created with the Create

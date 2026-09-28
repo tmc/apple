@@ -117,6 +117,13 @@ func NewVZLinuxRosettaUnixSocketCachingOptions() VZLinuxRosettaUnixSocketCaching
 	return rv
 }
 
+// Deprecated: Use [NewVZLinuxRosettaUnixSocketCachingOptions] instead.
+//
+//go:fix inline
+func NewLinuxRosettaUnixSocketCachingOptions() VZLinuxRosettaUnixSocketCachingOptions {
+	return NewVZLinuxRosettaUnixSocketCachingOptions()
+}
+
 // Creates a new Rosetta caching options object for a UNIX domain socket with
 // the path you specify.
 //
@@ -135,7 +142,7 @@ func NewVZLinuxRosettaUnixSocketCachingOptions() VZLinuxRosettaUnixSocketCaching
 // available.
 //
 // See: https://developer.apple.com/documentation/Virtualization/VZLinuxRosettaUnixSocketCachingOptions/initWithPath:error:
-func NewLinuxRosettaUnixSocketCachingOptionsWithPathError(path string) (VZLinuxRosettaUnixSocketCachingOptions, error) {
+func NewVZLinuxRosettaUnixSocketCachingOptionsWithPathError(path string) (VZLinuxRosettaUnixSocketCachingOptions, error) {
 	var errorPtr objc.ID
 	instance := getVZLinuxRosettaUnixSocketCachingOptionsClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithPath:error:"), objc.String(path), unsafe.Pointer(&errorPtr))
@@ -147,6 +154,13 @@ func NewLinuxRosettaUnixSocketCachingOptionsWithPathError(path string) (VZLinuxR
 		return VZLinuxRosettaUnixSocketCachingOptions{}, objc.ErrInitFailed
 	}
 	return VZLinuxRosettaUnixSocketCachingOptionsFromID(rv), nil
+}
+
+// Deprecated: Use [NewVZLinuxRosettaUnixSocketCachingOptionsWithPathError] instead.
+//
+//go:fix inline
+func NewLinuxRosettaUnixSocketCachingOptionsWithPathError(path string) (VZLinuxRosettaUnixSocketCachingOptions, error) {
+	return NewVZLinuxRosettaUnixSocketCachingOptionsWithPathError(path)
 }
 
 // Creates a new Rosetta caching options object for a UNIX domain socket with

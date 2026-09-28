@@ -128,6 +128,13 @@ func NewAVTextStyleRule() AVTextStyleRule {
 	return rv
 }
 
+// Deprecated: Use [NewAVTextStyleRule] instead.
+//
+//go:fix inline
+func NewTextStyleRule() AVTextStyleRule {
+	return NewAVTextStyleRule()
+}
+
 // Creates a text style rule object with the specified style attributes.
 //
 // textMarkupAttributes: A dictionary of style attributes. For a list of supported keys and values
@@ -144,10 +151,17 @@ func NewAVTextStyleRule() AVTextStyleRule {
 // the media item.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVTextStyleRule/init(textMarkupAttributes:)
-func NewTextStyleRuleWithTextMarkupAttributes(textMarkupAttributes foundation.INSDictionary) AVTextStyleRule {
+func NewAVTextStyleRuleWithTextMarkupAttributes(textMarkupAttributes foundation.INSDictionary) AVTextStyleRule {
 	instance := getAVTextStyleRuleClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithTextMarkupAttributes:"), textMarkupAttributes)
 	return AVTextStyleRuleFromID(rv)
+}
+
+// Deprecated: Use [NewAVTextStyleRuleWithTextMarkupAttributes] instead.
+//
+//go:fix inline
+func NewTextStyleRuleWithTextMarkupAttributes(textMarkupAttributes foundation.INSDictionary) AVTextStyleRule {
+	return NewAVTextStyleRuleWithTextMarkupAttributes(textMarkupAttributes)
 }
 
 // Creates a text style rule object with the specified style attributes and
@@ -169,10 +183,17 @@ func NewTextStyleRuleWithTextMarkupAttributes(textMarkupAttributes foundation.IN
 // range information.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVTextStyleRule/init(textMarkupAttributes:textSelector:)
-func NewTextStyleRuleWithTextMarkupAttributesTextSelector(textMarkupAttributes foundation.INSDictionary, textSelector string) AVTextStyleRule {
+func NewAVTextStyleRuleWithTextMarkupAttributesTextSelector(textMarkupAttributes foundation.INSDictionary, textSelector string) AVTextStyleRule {
 	instance := getAVTextStyleRuleClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithTextMarkupAttributes:textSelector:"), textMarkupAttributes, objc.String(textSelector))
 	return AVTextStyleRuleFromID(rv)
+}
+
+// Deprecated: Use [NewAVTextStyleRuleWithTextMarkupAttributesTextSelector] instead.
+//
+//go:fix inline
+func NewTextStyleRuleWithTextMarkupAttributesTextSelector(textMarkupAttributes foundation.INSDictionary, textSelector string) AVTextStyleRule {
+	return NewAVTextStyleRuleWithTextMarkupAttributesTextSelector(textMarkupAttributes, textSelector)
 }
 
 // Creates a text style rule object with the specified style attributes.

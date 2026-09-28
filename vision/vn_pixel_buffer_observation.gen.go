@@ -119,11 +119,25 @@ func NewVNPixelBufferObservation() VNPixelBufferObservation {
 	return rv
 }
 
+// Deprecated: Use [NewVNPixelBufferObservation] instead.
+//
+//go:fix inline
+func NewPixelBufferObservation() VNPixelBufferObservation {
+	return NewVNPixelBufferObservation()
+}
+
 // See: https://developer.apple.com/documentation/Vision/VNObservation/init(coder:)
-func NewPixelBufferObservationWithCoder(coder foundation.INSCoder) VNPixelBufferObservation {
+func NewVNPixelBufferObservationWithCoder(coder foundation.INSCoder) VNPixelBufferObservation {
 	instance := getVNPixelBufferObservationClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return VNPixelBufferObservationFromID(rv)
+}
+
+// Deprecated: Use [NewVNPixelBufferObservationWithCoder] instead.
+//
+//go:fix inline
+func NewPixelBufferObservationWithCoder(coder foundation.INSCoder) VNPixelBufferObservation {
+	return NewVNPixelBufferObservationWithCoder(coder)
 }
 
 // The image that results from a request with image output.

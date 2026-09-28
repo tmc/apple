@@ -100,6 +100,13 @@ func NewVNDetectHumanRectanglesRequest() VNDetectHumanRectanglesRequest {
 	return rv
 }
 
+// Deprecated: Use [NewVNDetectHumanRectanglesRequest] instead.
+//
+//go:fix inline
+func NewDetectHumanRectanglesRequest() VNDetectHumanRectanglesRequest {
+	return NewVNDetectHumanRectanglesRequest()
+}
+
 // Creates a new Vision request with an optional completion handler.
 //
 // completionHandler: The block to invoke after the request finishes processing.
@@ -111,11 +118,18 @@ func NewVNDetectHumanRectanglesRequest() VNDetectHumanRectanglesRequest {
 // [VNImageRequestHandler.PerformRequestsError].
 //
 // See: https://developer.apple.com/documentation/Vision/VNRequest/init(completionHandler:)
-func NewDetectHumanRectanglesRequestWithCompletionHandler(completionHandler VNRequestErrorHandler) VNDetectHumanRectanglesRequest {
+func NewVNDetectHumanRectanglesRequestWithCompletionHandler(completionHandler VNRequestErrorHandler) VNDetectHumanRectanglesRequest {
 	_block0, _ := NewVNRequestErrorBlock(completionHandler)
 	instance := getVNDetectHumanRectanglesRequestClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCompletionHandler:"), _block0)
 	return VNDetectHumanRectanglesRequestFromID(rv)
+}
+
+// Deprecated: Use [NewVNDetectHumanRectanglesRequestWithCompletionHandler] instead.
+//
+//go:fix inline
+func NewDetectHumanRectanglesRequestWithCompletionHandler(completionHandler VNRequestErrorHandler) VNDetectHumanRectanglesRequest {
+	return NewVNDetectHumanRectanglesRequestWithCompletionHandler(completionHandler)
 }
 
 // A Boolean value that indicates whether the request requires detecting a

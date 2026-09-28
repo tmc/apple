@@ -101,11 +101,25 @@ func NewVNRecognizedPoint() VNRecognizedPoint {
 	return rv
 }
 
+// Deprecated: Use [NewVNRecognizedPoint] instead.
+//
+//go:fix inline
+func NewRecognizedPoint() VNRecognizedPoint {
+	return NewVNRecognizedPoint()
+}
+
 // See: https://developer.apple.com/documentation/Vision/VNPoint/init(coder:)
-func NewRecognizedPointWithCoder(coder foundation.INSCoder) VNRecognizedPoint {
+func NewVNRecognizedPointWithCoder(coder foundation.INSCoder) VNRecognizedPoint {
 	instance := getVNRecognizedPointClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return VNRecognizedPointFromID(rv)
+}
+
+// Deprecated: Use [NewVNRecognizedPointWithCoder] instead.
+//
+//go:fix inline
+func NewRecognizedPointWithCoder(coder foundation.INSCoder) VNRecognizedPoint {
+	return NewVNRecognizedPointWithCoder(coder)
 }
 
 // Creates a point object from the specified Core Graphics point.
@@ -113,10 +127,17 @@ func NewRecognizedPointWithCoder(coder foundation.INSCoder) VNRecognizedPoint {
 // location: The Core Graphics point.
 //
 // See: https://developer.apple.com/documentation/Vision/VNPoint/init(location:)
-func NewRecognizedPointWithLocation(location corefoundation.CGPoint) VNRecognizedPoint {
+func NewVNRecognizedPointWithLocation(location corefoundation.CGPoint) VNRecognizedPoint {
 	instance := getVNRecognizedPointClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithLocation:"), location)
 	return VNRecognizedPointFromID(rv)
+}
+
+// Deprecated: Use [NewVNRecognizedPointWithLocation] instead.
+//
+//go:fix inline
+func NewRecognizedPointWithLocation(location corefoundation.CGPoint) VNRecognizedPoint {
+	return NewVNRecognizedPointWithLocation(location)
 }
 
 // Creates a point object with the specified coordinates.
@@ -126,10 +147,17 @@ func NewRecognizedPointWithLocation(location corefoundation.CGPoint) VNRecognize
 // y: The y-coordinate value.
 //
 // See: https://developer.apple.com/documentation/Vision/VNPoint/init(x:y:)
-func NewRecognizedPointWithXY(x float64, y float64) VNRecognizedPoint {
+func NewVNRecognizedPointWithXY(x float64, y float64) VNRecognizedPoint {
 	instance := getVNRecognizedPointClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithX:y:"), x, y)
 	return VNRecognizedPointFromID(rv)
+}
+
+// Deprecated: Use [NewVNRecognizedPointWithXY] instead.
+//
+//go:fix inline
+func NewRecognizedPointWithXY(x float64, y float64) VNRecognizedPoint {
+	return NewVNRecognizedPointWithXY(x, y)
 }
 
 // The point’s identifier label.

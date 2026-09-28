@@ -112,6 +112,13 @@ func NewNSFileProviderStringSearchRequest() NSFileProviderStringSearchRequest {
 	return rv
 }
 
+// Deprecated: Use [NewNSFileProviderStringSearchRequest] instead.
+//
+//go:fix inline
+func NewFileProviderStringSearchRequest() NSFileProviderStringSearchRequest {
+	return NewNSFileProviderStringSearchRequest()
+}
+
 // A plaintext string, representing the query a person entered into the system
 // search UI.
 //

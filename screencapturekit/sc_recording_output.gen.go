@@ -109,11 +109,25 @@ func NewSCRecordingOutput() SCRecordingOutput {
 	return rv
 }
 
+// Deprecated: Use [NewSCRecordingOutput] instead.
+//
+//go:fix inline
+func NewRecordingOutput() SCRecordingOutput {
+	return NewSCRecordingOutput()
+}
+
 // See: https://developer.apple.com/documentation/ScreenCaptureKit/SCRecordingOutput/init(configuration:delegate:)
-func NewRecordingOutputWithConfigurationDelegate(recordingOutputConfiguration ISCRecordingOutputConfiguration, delegate SCRecordingOutputDelegate) SCRecordingOutput {
+func NewSCRecordingOutputWithConfigurationDelegate(recordingOutputConfiguration ISCRecordingOutputConfiguration, delegate SCRecordingOutputDelegate) SCRecordingOutput {
 	instance := getSCRecordingOutputClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithConfiguration:delegate:"), recordingOutputConfiguration, delegate)
 	return SCRecordingOutputFromID(rv)
+}
+
+// Deprecated: Use [NewSCRecordingOutputWithConfigurationDelegate] instead.
+//
+//go:fix inline
+func NewRecordingOutputWithConfigurationDelegate(recordingOutputConfiguration ISCRecordingOutputConfiguration, delegate SCRecordingOutputDelegate) SCRecordingOutput {
+	return NewSCRecordingOutputWithConfigurationDelegate(recordingOutputConfiguration, delegate)
 }
 
 // See: https://developer.apple.com/documentation/ScreenCaptureKit/SCRecordingOutput/init(configuration:delegate:)

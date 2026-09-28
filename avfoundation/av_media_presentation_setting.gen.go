@@ -128,6 +128,13 @@ func NewAVMediaPresentationSetting() AVMediaPresentationSetting {
 	return rv
 }
 
+// Deprecated: Use [NewAVMediaPresentationSetting] instead.
+//
+//go:fix inline
+func NewMediaPresentationSetting() AVMediaPresentationSetting {
+	return NewAVMediaPresentationSetting()
+}
+
 // Returns the display name for the selectable setting that best matches the
 // specified locale identifier.
 //

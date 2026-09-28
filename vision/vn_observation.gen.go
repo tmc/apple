@@ -127,11 +127,25 @@ func NewVNObservation() VNObservation {
 	return rv
 }
 
+// Deprecated: Use [NewVNObservation] instead.
+//
+//go:fix inline
+func NewObservation() VNObservation {
+	return NewVNObservation()
+}
+
 // See: https://developer.apple.com/documentation/Vision/VNObservation/init(coder:)
-func NewObservationWithCoder(coder foundation.INSCoder) VNObservation {
+func NewVNObservationWithCoder(coder foundation.INSCoder) VNObservation {
 	instance := getVNObservationClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return VNObservationFromID(rv)
+}
+
+// Deprecated: Use [NewVNObservationWithCoder] instead.
+//
+//go:fix inline
+func NewObservationWithCoder(coder foundation.INSCoder) VNObservation {
+	return NewVNObservationWithCoder(coder)
 }
 
 // See: https://developer.apple.com/documentation/Vision/VNObservation/init(coder:)

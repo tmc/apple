@@ -153,11 +153,25 @@ func NewFSEntityIdentifier() FSEntityIdentifier {
 	return rv
 }
 
+// Deprecated: Use [NewFSEntityIdentifier] instead.
+//
+//go:fix inline
+func NewEntityIdentifier() FSEntityIdentifier {
+	return NewFSEntityIdentifier()
+}
+
 // See: https://developer.apple.com/documentation/FSKit/FSEntityIdentifier/init(coder:)
-func NewEntityIdentifierWithCoder(coder foundation.INSCoder) FSEntityIdentifier {
+func NewFSEntityIdentifierWithCoder(coder foundation.INSCoder) FSEntityIdentifier {
 	instance := getFSEntityIdentifierClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return FSEntityIdentifierFromID(rv)
+}
+
+// Deprecated: Use [NewFSEntityIdentifierWithCoder] instead.
+//
+//go:fix inline
+func NewEntityIdentifierWithCoder(coder foundation.INSCoder) FSEntityIdentifier {
+	return NewFSEntityIdentifierWithCoder(coder)
 }
 
 // Creates an entity identifier with the given UUID.
@@ -165,10 +179,17 @@ func NewEntityIdentifierWithCoder(coder foundation.INSCoder) FSEntityIdentifier 
 // uuid: The UUID to use for this identifier.
 //
 // See: https://developer.apple.com/documentation/FSKit/FSEntityIdentifier/init(uuid:)
-func NewEntityIdentifierWithUUID(uuid foundation.NSUUID) FSEntityIdentifier {
+func NewFSEntityIdentifierWithUUID(uuid foundation.NSUUID) FSEntityIdentifier {
 	instance := getFSEntityIdentifierClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithUUID:"), uuid)
 	return FSEntityIdentifierFromID(rv)
+}
+
+// Deprecated: Use [NewFSEntityIdentifierWithUUID] instead.
+//
+//go:fix inline
+func NewEntityIdentifierWithUUID(uuid foundation.NSUUID) FSEntityIdentifier {
+	return NewFSEntityIdentifierWithUUID(uuid)
 }
 
 // Creates an entity identifier with the given UUID and qualifier data.
@@ -178,10 +199,17 @@ func NewEntityIdentifierWithUUID(uuid foundation.NSUUID) FSEntityIdentifier {
 // qualifierData: The data to distinguish entities that otherwise share the same UUID.
 //
 // See: https://developer.apple.com/documentation/FSKit/FSEntityIdentifier/init(uuid:data:)
-func NewEntityIdentifierWithUUIDData(uuid foundation.NSUUID, qualifierData foundation.NSData) FSEntityIdentifier {
+func NewFSEntityIdentifierWithUUIDData(uuid foundation.NSUUID, qualifierData foundation.NSData) FSEntityIdentifier {
 	instance := getFSEntityIdentifierClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithUUID:data:"), uuid, qualifierData)
 	return FSEntityIdentifierFromID(rv)
+}
+
+// Deprecated: Use [NewFSEntityIdentifierWithUUIDData] instead.
+//
+//go:fix inline
+func NewEntityIdentifierWithUUIDData(uuid foundation.NSUUID, qualifierData foundation.NSData) FSEntityIdentifier {
+	return NewFSEntityIdentifierWithUUIDData(uuid, qualifierData)
 }
 
 // Creates an entity identifier with the given UUID and qualifier data as a
@@ -192,10 +220,17 @@ func NewEntityIdentifierWithUUIDData(uuid foundation.NSUUID, qualifierData found
 // qualifier: The data to distinguish entities that otherwise share the same UUID.
 //
 // See: https://developer.apple.com/documentation/FSKit/FSEntityIdentifier/init(uuid:qualifier:)
-func NewEntityIdentifierWithUUIDQualifier(uuid foundation.NSUUID, qualifier uint64) FSEntityIdentifier {
+func NewFSEntityIdentifierWithUUIDQualifier(uuid foundation.NSUUID, qualifier uint64) FSEntityIdentifier {
 	instance := getFSEntityIdentifierClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithUUID:qualifier:"), uuid, qualifier)
 	return FSEntityIdentifierFromID(rv)
+}
+
+// Deprecated: Use [NewFSEntityIdentifierWithUUIDQualifier] instead.
+//
+//go:fix inline
+func NewEntityIdentifierWithUUIDQualifier(uuid foundation.NSUUID, qualifier uint64) FSEntityIdentifier {
+	return NewFSEntityIdentifierWithUUIDQualifier(uuid, qualifier)
 }
 
 // Creates an entity identifier with the given UUID.

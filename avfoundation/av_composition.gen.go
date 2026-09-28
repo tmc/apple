@@ -5,10 +5,8 @@ package avfoundation
 import (
 	"sync"
 
-	"github.com/tmc/apple/corefoundation"
 	"github.com/tmc/apple/coremedia"
 	"github.com/tmc/apple/foundation"
-	"github.com/tmc/apple/kernel"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -59,30 +57,14 @@ func (ac AVCompositionClass) Alloc() AVComposition {
 //
 // # Accessing tracks
 //
-//   - [AVComposition.Tracks]: The tracks that a composition contains.
 //   - [AVComposition.TrackWithTrackID]: Returns a track that contains the specified identifier.
 //   - [AVComposition.TracksWithMediaType]: Returns tracks that contain media of a specified type.
 //   - [AVComposition.TracksWithMediaCharacteristic]: Returns tracks that contain media of a specified characteristic.
 //   - [AVComposition.UnusedTrackID]: Returns an identifier that no other tracks in the asset use.
 //
-// # Accessing track groups
-//
-//   - [AVComposition.TrackGroups]: The track groups an asset contains.
-//
-// # Accessing duration and timing
-//
-//   - [AVComposition.Duration]: A time value that indicates the asset’s duration.
-//   - [AVComposition.ProvidesPreciseDurationAndTiming]: A Boolean value that indicates whether the asset provides precise duration and timing.
-//   - [AVComposition.MinimumTimeOffsetFromLive]: A time value that indicates how closely playback follows the latest live stream content.
-//
 // # Accessing metadata
 //
-//   - [AVComposition.Metadata]: An array of metadata items for all metadata identifiers for which a value is available.
-//   - [AVComposition.CommonMetadata]: The metadata items an asset contains for common metadata identifiers that provide a value.
-//   - [AVComposition.AvailableMetadataFormats]: The metadata formats this asset contains.
 //   - [AVComposition.MetadataForFormat]: Returns an array of metadata items from the container with the specified format.
-//   - [AVComposition.CreationDate]: A metadata item that indicates the asset’s creation date.
-//   - [AVComposition.Lyrics]: The lyrics of the asset in a language suitable for the current locale.
 //
 // # Determining suitability
 //
@@ -92,38 +74,18 @@ func (ac AVCompositionClass) Alloc() AVComposition {
 //   - [AVComposition.IsComposable]: A Boolean value that indicates whether you can use the asset as a segment of a composition track.
 //   - [AVComposition.IsCompatibleWithAirPlayVideo]: A Boolean value that indicates whether the asset is compatible with AirPlay Video.
 //
-// # Inspecting preferences
-//
-//   - [AVComposition.PreferredRate]: The asset’s rate preference for playing its media.
-//   - [AVComposition.PreferredVolume]: The asset’s volume preference for playing its audible media.
-//   - [AVComposition.PreferredTransform]: The asset’s transform preference to apply to its visual content during presentation or processing.
-//   - [AVComposition.PreferredMediaSelection]: The default media selections for this asset’s media selection groups.
-//
 // # Accessing media selections
 //
-//   - [AVComposition.AllMediaSelections]: The array of available media selections for this asset.
-//   - [AVComposition.AvailableMediaCharacteristicsWithMediaSelectionOptions]: An array of media characteristics for which a media selection option is available.
 //   - [AVComposition.MediaSelectionGroupForMediaCharacteristic]: Returns a media selection group that contains one or more options with the specified media characteristic.
 //
 // # Accessing chapter metadata
 //
-//   - [AVComposition.AvailableChapterLocales]: The locales of the asset’s chapter metadata.
 //   - [AVComposition.ChapterMetadataGroupsBestMatchingPreferredLanguages]: Returns an array of chapters with a locale that best matches the list of preferred languages.
 //   - [AVComposition.ChapterMetadataGroupsWithTitleLocaleContainingItemsWithCommonKeys]: Returns an array of chapters that contain the specified title locale and common keys.
 //
 // # Accessing initialization options
 //
 //   - [AVComposition.URLAssetInitializationOptions]: The options you used to create a composition.
-//
-// # Determining content protections
-//
-//   - [AVComposition.HasProtectedContent]: A Boolean value that indicates whether the asset contains protected content.
-//
-// # Determining fragment support
-//
-//   - [AVComposition.CanContainFragments]: A Boolean value that indicates whether you can extend the asset by fragments.
-//   - [AVComposition.ContainsFragments]: A Boolean value that indicates whether at least one movie fragment extends the asset.
-//   - [AVComposition.OverallDurationHint]: The total duration of fragments that currently exist, or may exist in the future.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVComposition
 type AVComposition struct {
@@ -145,30 +107,14 @@ func AVCompositionFromID(id objc.ID) AVComposition {
 //
 // # Accessing tracks
 //
-//   - [IAVComposition.Tracks]: The tracks that a composition contains.
 //   - [IAVComposition.TrackWithTrackID]: Returns a track that contains the specified identifier.
 //   - [IAVComposition.TracksWithMediaType]: Returns tracks that contain media of a specified type.
 //   - [IAVComposition.TracksWithMediaCharacteristic]: Returns tracks that contain media of a specified characteristic.
 //   - [IAVComposition.UnusedTrackID]: Returns an identifier that no other tracks in the asset use.
 //
-// # Accessing track groups
-//
-//   - [IAVComposition.TrackGroups]: The track groups an asset contains.
-//
-// # Accessing duration and timing
-//
-//   - [IAVComposition.Duration]: A time value that indicates the asset’s duration.
-//   - [IAVComposition.ProvidesPreciseDurationAndTiming]: A Boolean value that indicates whether the asset provides precise duration and timing.
-//   - [IAVComposition.MinimumTimeOffsetFromLive]: A time value that indicates how closely playback follows the latest live stream content.
-//
 // # Accessing metadata
 //
-//   - [IAVComposition.Metadata]: An array of metadata items for all metadata identifiers for which a value is available.
-//   - [IAVComposition.CommonMetadata]: The metadata items an asset contains for common metadata identifiers that provide a value.
-//   - [IAVComposition.AvailableMetadataFormats]: The metadata formats this asset contains.
 //   - [IAVComposition.MetadataForFormat]: Returns an array of metadata items from the container with the specified format.
-//   - [IAVComposition.CreationDate]: A metadata item that indicates the asset’s creation date.
-//   - [IAVComposition.Lyrics]: The lyrics of the asset in a language suitable for the current locale.
 //
 // # Determining suitability
 //
@@ -178,22 +124,12 @@ func AVCompositionFromID(id objc.ID) AVComposition {
 //   - [IAVComposition.IsComposable]: A Boolean value that indicates whether you can use the asset as a segment of a composition track.
 //   - [IAVComposition.IsCompatibleWithAirPlayVideo]: A Boolean value that indicates whether the asset is compatible with AirPlay Video.
 //
-// # Inspecting preferences
-//
-//   - [IAVComposition.PreferredRate]: The asset’s rate preference for playing its media.
-//   - [IAVComposition.PreferredVolume]: The asset’s volume preference for playing its audible media.
-//   - [IAVComposition.PreferredTransform]: The asset’s transform preference to apply to its visual content during presentation or processing.
-//   - [IAVComposition.PreferredMediaSelection]: The default media selections for this asset’s media selection groups.
-//
 // # Accessing media selections
 //
-//   - [IAVComposition.AllMediaSelections]: The array of available media selections for this asset.
-//   - [IAVComposition.AvailableMediaCharacteristicsWithMediaSelectionOptions]: An array of media characteristics for which a media selection option is available.
 //   - [IAVComposition.MediaSelectionGroupForMediaCharacteristic]: Returns a media selection group that contains one or more options with the specified media characteristic.
 //
 // # Accessing chapter metadata
 //
-//   - [IAVComposition.AvailableChapterLocales]: The locales of the asset’s chapter metadata.
 //   - [IAVComposition.ChapterMetadataGroupsBestMatchingPreferredLanguages]: Returns an array of chapters with a locale that best matches the list of preferred languages.
 //   - [IAVComposition.ChapterMetadataGroupsWithTitleLocaleContainingItemsWithCommonKeys]: Returns an array of chapters that contain the specified title locale and common keys.
 //
@@ -201,24 +137,12 @@ func AVCompositionFromID(id objc.ID) AVComposition {
 //
 //   - [IAVComposition.URLAssetInitializationOptions]: The options you used to create a composition.
 //
-// # Determining content protections
-//
-//   - [IAVComposition.HasProtectedContent]: A Boolean value that indicates whether the asset contains protected content.
-//
-// # Determining fragment support
-//
-//   - [IAVComposition.CanContainFragments]: A Boolean value that indicates whether you can extend the asset by fragments.
-//   - [IAVComposition.ContainsFragments]: A Boolean value that indicates whether at least one movie fragment extends the asset.
-//   - [IAVComposition.OverallDurationHint]: The total duration of fragments that currently exist, or may exist in the future.
-//
 // See: https://developer.apple.com/documentation/AVFoundation/AVComposition
 type IAVComposition interface {
 	IAVAsset
 
 	// Topic: Accessing tracks
 
-	// The tracks that a composition contains.
-	Tracks() []AVCompositionTrack
 	// Returns a track that contains the specified identifier.
 	TrackWithTrackID(trackID coremedia.CMPersistentTrackID) IAVCompositionTrack
 	// Returns tracks that contain media of a specified type.
@@ -228,34 +152,10 @@ type IAVComposition interface {
 	// Returns an identifier that no other tracks in the asset use.
 	UnusedTrackID() coremedia.CMPersistentTrackID
 
-	// Topic: Accessing track groups
-
-	// The track groups an asset contains.
-	TrackGroups() []AVAssetTrackGroup
-
-	// Topic: Accessing duration and timing
-
-	// A time value that indicates the asset’s duration.
-	Duration() coremedia.CMTime
-	// A Boolean value that indicates whether the asset provides precise duration and timing.
-	ProvidesPreciseDurationAndTiming() bool
-	// A time value that indicates how closely playback follows the latest live stream content.
-	MinimumTimeOffsetFromLive() coremedia.CMTime
-
 	// Topic: Accessing metadata
 
-	// An array of metadata items for all metadata identifiers for which a value is available.
-	Metadata() []AVMetadataItem
-	// The metadata items an asset contains for common metadata identifiers that provide a value.
-	CommonMetadata() []AVMetadataItem
-	// The metadata formats this asset contains.
-	AvailableMetadataFormats() []AVMetadataFormat
 	// Returns an array of metadata items from the container with the specified format.
 	MetadataForFormat(format AVMetadataFormat) []AVMetadataItem
-	// A metadata item that indicates the asset’s creation date.
-	CreationDate() IAVMetadataItem
-	// The lyrics of the asset in a language suitable for the current locale.
-	Lyrics() string
 
 	// Topic: Determining suitability
 
@@ -270,30 +170,13 @@ type IAVComposition interface {
 	// A Boolean value that indicates whether the asset is compatible with AirPlay Video.
 	IsCompatibleWithAirPlayVideo() bool
 
-	// Topic: Inspecting preferences
-
-	// The asset’s rate preference for playing its media.
-	PreferredRate() kernel.Float
-	// The asset’s volume preference for playing its audible media.
-	PreferredVolume() kernel.Float
-	// The asset’s transform preference to apply to its visual content during presentation or processing.
-	PreferredTransform() corefoundation.CGAffineTransform
-	// The default media selections for this asset’s media selection groups.
-	PreferredMediaSelection() IAVMediaSelection
-
 	// Topic: Accessing media selections
 
-	// The array of available media selections for this asset.
-	AllMediaSelections() []AVMediaSelection
-	// An array of media characteristics for which a media selection option is available.
-	AvailableMediaCharacteristicsWithMediaSelectionOptions() []AVMediaCharacteristic
 	// Returns a media selection group that contains one or more options with the specified media characteristic.
 	MediaSelectionGroupForMediaCharacteristic(mediaCharacteristic AVMediaCharacteristic) IAVMediaSelectionGroup
 
 	// Topic: Accessing chapter metadata
 
-	// The locales of the asset’s chapter metadata.
-	AvailableChapterLocales() []foundation.NSLocale
 	// Returns an array of chapters with a locale that best matches the list of preferred languages.
 	ChapterMetadataGroupsBestMatchingPreferredLanguages(preferredLanguages []string) []AVTimedMetadataGroup
 	// Returns an array of chapters that contain the specified title locale and common keys.
@@ -303,20 +186,6 @@ type IAVComposition interface {
 
 	// The options you used to create a composition.
 	URLAssetInitializationOptions() foundation.INSDictionary
-
-	// Topic: Determining content protections
-
-	// A Boolean value that indicates whether the asset contains protected content.
-	HasProtectedContent() bool
-
-	// Topic: Determining fragment support
-
-	// A Boolean value that indicates whether you can extend the asset by fragments.
-	CanContainFragments() bool
-	// A Boolean value that indicates whether at least one movie fragment extends the asset.
-	ContainsFragments() bool
-	// The total duration of fragments that currently exist, or may exist in the future.
-	OverallDurationHint() coremedia.CMTime
 }
 
 // Init initializes the instance.
@@ -338,14 +207,28 @@ func NewAVComposition() AVComposition {
 	return rv
 }
 
+// Deprecated: Use [NewAVComposition] instead.
+//
+//go:fix inline
+func NewComposition() AVComposition {
+	return NewAVComposition()
+}
+
 // Creates an asset that models the media at the specified URL.
 //
 // URL: A URL to a local, remote, or HTTP Live Streaming media resource.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVAsset/init(url:)
-func NewCompositionAssetWithURL(URL foundation.NSURL) AVComposition {
+func NewAVCompositionAssetWithURL(URL foundation.NSURL) AVComposition {
 	rv := objc.Send[objc.ID](objc.ID(getAVCompositionClass().class), objc.Sel("assetWithURL:"), URL)
 	return AVCompositionFromID(rv)
+}
+
+// Deprecated: Use [NewAVCompositionAssetWithURL] instead.
+//
+//go:fix inline
+func NewCompositionAssetWithURL(URL foundation.NSURL) AVComposition {
+	return NewAVCompositionAssetWithURL(URL)
 }
 
 // Returns a track that contains the specified identifier.
@@ -446,11 +329,9 @@ func (c AVComposition) UnusedTrackID() coremedia.CMPersistentTrackID {
 // [AVMetadataItemClass.MetadataItemsFromArrayWithLocale].
 //
 // You can call this method without blocking the current thread after you’ve
-// asynchronously loaded the [availableMetadataFormats] property.
+// asynchronously loaded the [AVAsset.AvailableMetadataFormats] property.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVComposition/metadata(forFormat:)
-//
-// [availableMetadataFormats]: https://developer.apple.com/documentation/AVFoundation/AVAsset/availableMetadataFormats
 func (c AVComposition) MetadataForFormat(format AVMetadataFormat) []AVMetadataItem {
 	rv := objc.Send[[]objc.ID](c.ID, objc.Sel("metadataForFormat:"), objc.String(string(format)))
 	return objc.ConvertSlice(rv, func(id objc.ID) AVMetadataItem {
@@ -485,14 +366,13 @@ func (c AVComposition) MetadataForFormat(format AVMetadataFormat) []AVMetadataIt
 //
 // You can call this method without blocking the current thread after you’ve
 // asynchronously loaded the
-// [availableMediaCharacteristicsWithMediaSelectionOptions] property.
+// [AVAsset.AvailableMediaCharacteristicsWithMediaSelectionOptions] property.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVComposition/mediaSelectionGroup(forMediaCharacteristic:)
 //
 // [audible]: https://developer.apple.com/documentation/AVFoundation/AVMediaCharacteristic/audible
 // [legible]: https://developer.apple.com/documentation/AVFoundation/AVMediaCharacteristic/legible
 // [visual]: https://developer.apple.com/documentation/AVFoundation/AVMediaCharacteristic/visual
-// [availableMediaCharacteristicsWithMediaSelectionOptions]: https://developer.apple.com/documentation/AVFoundation/AVAsset/availableMediaCharacteristicsWithMediaSelectionOptions
 func (c AVComposition) MediaSelectionGroupForMediaCharacteristic(mediaCharacteristic AVMediaCharacteristic) IAVMediaSelectionGroup {
 	rv := objc.Send[objc.ID](c.ID, objc.Sel("mediaSelectionGroupForMediaCharacteristic:"), objc.String(string(mediaCharacteristic)))
 	return AVMediaSelectionGroupFromID(rv)
@@ -532,13 +412,12 @@ func (c AVComposition) MediaSelectionGroupForMediaCharacteristic(mediaCharacteri
 // [AVMetadataItemClass.MetadataItemsFromArrayWithLocale] method.
 //
 // This method is callable without blocking the current thread after you’ve
-// asynchronously loaded the [availableChapterLocales] property.
+// asynchronously loaded the [AVAsset.AvailableChapterLocales] property.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVComposition/chapterMetadataGroups(bestMatchingPreferredLanguages:)
 //
 // [NSLocale]: https://developer.apple.com/documentation/Foundation/NSLocale
 // [preferredLanguages]: https://developer.apple.com/documentation/Foundation/NSLocale/preferredLanguages
-// [availableChapterLocales]: https://developer.apple.com/documentation/AVFoundation/AVAsset/availableChapterLocales
 // [commonKeyArtwork]: https://developer.apple.com/documentation/AVFoundation/AVMetadataKey/commonKeyArtwork
 func (c AVComposition) ChapterMetadataGroupsBestMatchingPreferredLanguages(preferredLanguages []string) []AVTimedMetadataGroup {
 	rv := objc.Send[[]objc.ID](c.ID, objc.Sel("chapterMetadataGroupsBestMatchingPreferredLanguages:"), objectivec.StringSliceToNSArray(preferredLanguages))
@@ -582,163 +461,6 @@ func (c AVComposition) ChapterMetadataGroupsWithTitleLocaleContainingItemsWithCo
 	return objc.ConvertSlice(rv, func(id objc.ID) AVTimedMetadataGroup {
 		return AVTimedMetadataGroupFromID(id)
 	})
-}
-
-// The tracks that a composition contains.
-//
-// See: https://developer.apple.com/documentation/AVFoundation/AVComposition/tracks
-func (c AVComposition) Tracks() []AVCompositionTrack {
-	rv := objc.Send[[]objc.ID](c.ID, objc.Sel("tracks"))
-	return objc.ConvertSlice(rv, func(id objc.ID) AVCompositionTrack {
-		return AVCompositionTrackFromID(id)
-	})
-}
-
-// The track groups an asset contains.
-//
-// # Discussion
-//
-// This value is an empty array if the composition has no track groups.
-//
-// See: https://developer.apple.com/documentation/AVFoundation/AVComposition/trackGroups
-func (c AVComposition) TrackGroups() []AVAssetTrackGroup {
-	rv := objc.Send[[]objc.ID](c.ID, objc.Sel("trackGroups"))
-	return objc.ConvertSlice(rv, func(id objc.ID) AVAssetTrackGroup {
-		return AVAssetTrackGroupFromID(id)
-	})
-}
-
-// A time value that indicates the asset’s duration.
-//
-// # Discussion
-//
-// If you initialized the composition’s assets by passing the
-// [AVURLAssetPreferPreciseDurationAndTimingKey] initialization option, this
-// property value provides precise duration; otherwise, it provides a
-// best-available estimate. You can determine the value’s accuracy by
-// querying the asset’s [providesPreciseDurationAndTiming] property.
-//
-// See: https://developer.apple.com/documentation/AVFoundation/AVComposition/duration
-//
-// [AVURLAssetPreferPreciseDurationAndTimingKey]: https://developer.apple.com/documentation/AVFoundation/AVURLAssetPreferPreciseDurationAndTimingKey
-// [providesPreciseDurationAndTiming]: https://developer.apple.com/documentation/AVFoundation/AVAsset/providesPreciseDurationAndTiming
-func (c AVComposition) Duration() coremedia.CMTime {
-	rv := objc.Send[coremedia.CMTime](c.ID, objc.Sel("duration"))
-	return coremedia.CMTime(rv)
-}
-
-// A Boolean value that indicates whether the asset provides precise duration
-// and timing.
-//
-// # Discussion
-//
-// This property value is true if you initialized the asset with the
-// [AVURLAssetPreferPreciseDurationAndTimingKey] initialization option,
-// otherwise it’s false.
-//
-// See: https://developer.apple.com/documentation/AVFoundation/AVComposition/providesPreciseDurationAndTiming
-//
-// [AVURLAssetPreferPreciseDurationAndTimingKey]: https://developer.apple.com/documentation/AVFoundation/AVURLAssetPreferPreciseDurationAndTimingKey
-func (c AVComposition) ProvidesPreciseDurationAndTiming() bool {
-	rv := objc.Send[bool](c.ID, objc.Sel("providesPreciseDurationAndTiming"))
-	return rv
-}
-
-// A time value that indicates how closely playback follows the latest live
-// stream content.
-//
-// # Discussion
-//
-// This property value is only valid when working with live streaming content.
-// For non-live assets, this property value is [invalid].
-//
-// See: https://developer.apple.com/documentation/AVFoundation/AVComposition/minimumTimeOffsetFromLive
-//
-// [invalid]: https://developer.apple.com/documentation/CoreMedia/CMTime/invalid
-func (c AVComposition) MinimumTimeOffsetFromLive() coremedia.CMTime {
-	rv := objc.Send[coremedia.CMTime](c.ID, objc.Sel("minimumTimeOffsetFromLive"))
-	return coremedia.CMTime(rv)
-}
-
-// An array of metadata items for all metadata identifiers for which a value
-// is available.
-//
-// # Discussion
-//
-// You can filter the metadata items by language using the
-// [AVMetadataItemClass.MetadataItemsFromArrayFilteredAndSortedAccordingToPreferredLanguages]
-// method, or by identifier with the
-// [AVMetadataItemClass.MetadataItemsFromArrayFilteredByIdentifier] method.
-//
-// See: https://developer.apple.com/documentation/AVFoundation/AVComposition/metadata
-func (c AVComposition) Metadata() []AVMetadataItem {
-	rv := objc.Send[[]objc.ID](c.ID, objc.Sel("metadata"))
-	return objc.ConvertSlice(rv, func(id objc.ID) AVMetadataItem {
-		return AVMetadataItemFromID(id)
-	})
-}
-
-// The metadata items an asset contains for common metadata identifiers that
-// provide a value.
-//
-// # Discussion
-//
-// This property value is an array of metadata items, one for each metadata
-// key from the common key space for which the asset has an available value.
-// You can use the various class methods provided by [AVMetadataItem], such as
-// [AVMetadataItemClass.MetadataItemsFromArrayFilteredByIdentifier] or
-// [AVMetadataItemClass.MetadataItemsFromArrayWithLocale] to filter the array
-// to the specific items of interest.
-//
-// See: https://developer.apple.com/documentation/AVFoundation/AVComposition/commonMetadata
-func (c AVComposition) CommonMetadata() []AVMetadataItem {
-	rv := objc.Send[[]objc.ID](c.ID, objc.Sel("commonMetadata"))
-	return objc.ConvertSlice(rv, func(id objc.ID) AVMetadataItem {
-		return AVMetadataItemFromID(id)
-	})
-}
-
-// The metadata formats this asset contains.
-//
-// # Discussion
-//
-// Metadata formats may include ID3, iTunes metadata, and so on.
-//
-// See: https://developer.apple.com/documentation/AVFoundation/AVComposition/availableMetadataFormats
-func (c AVComposition) AvailableMetadataFormats() []AVMetadataFormat {
-	rv := objc.Send[[]objc.ID](c.ID, objc.Sel("availableMetadataFormats"))
-	return objc.ConvertSlice(rv, func(id objc.ID) AVMetadataFormat {
-		return AVMetadataFormat(foundation.NSStringFromID(id).String())
-	})
-}
-
-// A metadata item that indicates the asset’s creation date.
-//
-// # Discussion
-//
-// If the asset contains metadata that the framework can convert to an
-// [NSDate], you can retrieve it from the metadata item using its [dateValue]
-// property. Otherwise, you retrieve it as a string by using the metadata
-// item’s [stringValue] property.
-//
-// This property value is `nil` if no creation date metadata exists.
-//
-// See: https://developer.apple.com/documentation/AVFoundation/AVComposition/creationDate
-//
-// [NSDate]: https://developer.apple.com/documentation/Foundation/NSDate
-// [dateValue]: https://developer.apple.com/documentation/AVFoundation/AVMetadataItem/dateValue
-// [stringValue]: https://developer.apple.com/documentation/AVFoundation/AVMetadataItem/stringValue
-func (c AVComposition) CreationDate() IAVMetadataItem {
-	rv := objc.Send[objc.ID](c.ID, objc.Sel("creationDate"))
-	return AVMetadataItemFromID(objc.ID(rv))
-}
-
-// The lyrics of the asset in a language suitable for the current locale.
-//
-// See: https://developer.apple.com/documentation/AVFoundation/AVComposition/lyrics
-func (c AVComposition) Lyrics() string {
-	rv := objc.Send[objc.ID](c.ID, objc.Sel("lyrics"))
-	return foundation.NSStringFromID(rv).String()
 }
 
 // A Boolean value that indicates whether the asset has playable content.
@@ -810,157 +532,10 @@ func (c AVComposition) IsCompatibleWithAirPlayVideo() bool {
 	return rv
 }
 
-// The asset’s rate preference for playing its media.
-//
-// # Discussion
-//
-// This value is typically, but not always, 1.0.
-//
-// See: https://developer.apple.com/documentation/AVFoundation/AVComposition/preferredRate
-func (c AVComposition) PreferredRate() kernel.Float {
-	rv := objc.Send[kernel.Float](c.ID, objc.Sel("preferredRate"))
-	return kernel.Float(rv)
-}
-
-// The asset’s volume preference for playing its audible media.
-//
-// # Discussion
-//
-// This value is typically, but not always, 1.0.
-//
-// See: https://developer.apple.com/documentation/AVFoundation/AVComposition/preferredVolume
-func (c AVComposition) PreferredVolume() kernel.Float {
-	rv := objc.Send[kernel.Float](c.ID, objc.Sel("preferredVolume"))
-	return kernel.Float(rv)
-}
-
-// The asset’s transform preference to apply to its visual content during
-// presentation or processing.
-//
-// # Discussion
-//
-// The value is typically, but not always, the identity transform.
-//
-// See: https://developer.apple.com/documentation/AVFoundation/AVComposition/preferredTransform
-func (c AVComposition) PreferredTransform() corefoundation.CGAffineTransform {
-	rv := objc.Send[corefoundation.CGAffineTransform](c.ID, objc.Sel("preferredTransform"))
-	return corefoundation.CGAffineTransform(rv)
-}
-
-// The default media selections for this asset’s media selection groups.
-//
-// # Discussion
-//
-// Provides an instance of [AVMediaSelection] with the default selections for
-// each of the assets media selection groups.
-//
-// See: https://developer.apple.com/documentation/AVFoundation/AVComposition/preferredMediaSelection
-func (c AVComposition) PreferredMediaSelection() IAVMediaSelection {
-	rv := objc.Send[objc.ID](c.ID, objc.Sel("preferredMediaSelection"))
-	return AVMediaSelectionFromID(objc.ID(rv))
-}
-
-// The array of available media selections for this asset.
-//
-// See: https://developer.apple.com/documentation/AVFoundation/AVComposition/allMediaSelections
-func (c AVComposition) AllMediaSelections() []AVMediaSelection {
-	rv := objc.Send[[]objc.ID](c.ID, objc.Sel("allMediaSelections"))
-	return objc.ConvertSlice(rv, func(id objc.ID) AVMediaSelection {
-		return AVMediaSelectionFromID(id)
-	})
-}
-
-// An array of media characteristics for which a media selection option is
-// available.
-//
-// See: https://developer.apple.com/documentation/AVFoundation/AVComposition/availableMediaCharacteristicsWithMediaSelectionOptions
-func (c AVComposition) AvailableMediaCharacteristicsWithMediaSelectionOptions() []AVMediaCharacteristic {
-	rv := objc.Send[[]objc.ID](c.ID, objc.Sel("availableMediaCharacteristicsWithMediaSelectionOptions"))
-	return objc.ConvertSlice(rv, func(id objc.ID) AVMediaCharacteristic {
-		return AVMediaCharacteristic(foundation.NSStringFromID(id).String())
-	})
-}
-
-// The locales of the asset’s chapter metadata.
-//
-// See: https://developer.apple.com/documentation/AVFoundation/AVComposition/availableChapterLocales
-func (c AVComposition) AvailableChapterLocales() []foundation.NSLocale {
-	rv := objc.Send[[]objc.ID](c.ID, objc.Sel("availableChapterLocales"))
-	return objc.ConvertSlice(rv, func(id objc.ID) foundation.NSLocale {
-		return foundation.NSLocaleFromID(id)
-	})
-}
-
 // The options you used to create a composition.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVComposition/urlAssetInitializationOptions
 func (c AVComposition) URLAssetInitializationOptions() foundation.INSDictionary {
 	rv := objc.Send[objc.ID](c.ID, objc.Sel("URLAssetInitializationOptions"))
 	return foundation.NSDictionaryFromID(objc.ID(rv))
-}
-
-// A Boolean value that indicates whether the asset contains protected
-// content.
-//
-// # Discussion
-//
-// Assets that contain protected content may not be playable without
-// successful authorization, even if the value of its [isPlayable] property is
-// true.
-//
-// See: https://developer.apple.com/documentation/AVFoundation/AVComposition/hasProtectedContent
-//
-// [isPlayable]: https://developer.apple.com/documentation/AVFoundation/AVAsset/isPlayable
-func (c AVComposition) HasProtectedContent() bool {
-	rv := objc.Send[bool](c.ID, objc.Sel("hasProtectedContent"))
-	return rv
-}
-
-// A Boolean value that indicates whether you can extend the asset by
-// fragments.
-//
-// # Discussion
-//
-// For QuickTime movie files and MPEG-4 files, the value is true if an `mvex`
-// box is present in the `moov` box. For those types, the `mvex` box signals
-// the possible presence of later `moof` boxes.
-//
-// See: https://developer.apple.com/documentation/AVFoundation/AVComposition/canContainFragments
-func (c AVComposition) CanContainFragments() bool {
-	rv := objc.Send[bool](c.ID, objc.Sel("canContainFragments"))
-	return rv
-}
-
-// A Boolean value that indicates whether at least one movie fragment extends
-// the asset.
-//
-// # Discussion
-//
-// For QuickTime movie files and MPEG-4 files, the value is true if
-// [canContainFragments] is true and at least one `moof` box is present after
-// the `moov` box.
-//
-// See: https://developer.apple.com/documentation/AVFoundation/AVComposition/containsFragments
-//
-// [canContainFragments]: https://developer.apple.com/documentation/AVFoundation/AVAsset/canContainFragments
-func (c AVComposition) ContainsFragments() bool {
-	rv := objc.Send[bool](c.ID, objc.Sel("containsFragments"))
-	return rv
-}
-
-// The total duration of fragments that currently exist, or may exist in the
-// future.
-//
-// # Discussion
-//
-// For QuickTime movie files and MPEG-4 files, the asset retrieves this value
-// from the `mehd` box of the `mvex` box, if present. If no total fragment
-// duration hint is available, the value of this property is [invalid].
-//
-// See: https://developer.apple.com/documentation/AVFoundation/AVComposition/overallDurationHint
-//
-// [invalid]: https://developer.apple.com/documentation/CoreMedia/CMTime/invalid
-func (c AVComposition) OverallDurationHint() coremedia.CMTime {
-	rv := objc.Send[coremedia.CMTime](c.ID, objc.Sel("overallDurationHint"))
-	return coremedia.CMTime(rv)
 }

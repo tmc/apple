@@ -132,6 +132,13 @@ func NewAVSampleBufferGenerator() AVSampleBufferGenerator {
 	return rv
 }
 
+// Deprecated: Use [NewAVSampleBufferGenerator] instead.
+//
+//go:fix inline
+func NewSampleBufferGenerator() AVSampleBufferGenerator {
+	return NewAVSampleBufferGenerator()
+}
+
 // Creates a new sample buffer generator.
 //
 // asset: The asset.
@@ -143,10 +150,17 @@ func NewAVSampleBufferGenerator() AVSampleBufferGenerator {
 // An initialized [AVSampleBufferGenerator] instance.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVSampleBufferGenerator/init(asset:timebase:)
-func NewSampleBufferGeneratorWithAssetTimebase(asset IAVAsset, timebase coremedia.CMTimebaseRef) AVSampleBufferGenerator {
+func NewAVSampleBufferGeneratorWithAssetTimebase(asset IAVAsset, timebase coremedia.CMTimebaseRef) AVSampleBufferGenerator {
 	instance := getAVSampleBufferGeneratorClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithAsset:timebase:"), asset, timebase)
 	return AVSampleBufferGeneratorFromID(rv)
+}
+
+// Deprecated: Use [NewAVSampleBufferGeneratorWithAssetTimebase] instead.
+//
+//go:fix inline
+func NewSampleBufferGeneratorWithAssetTimebase(asset IAVAsset, timebase coremedia.CMTimebaseRef) AVSampleBufferGenerator {
+	return NewAVSampleBufferGeneratorWithAssetTimebase(asset, timebase)
 }
 
 // Creates a new sample buffer generator.

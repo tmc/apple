@@ -101,6 +101,13 @@ func NewVZSpiceAgentPortAttachment() VZSpiceAgentPortAttachment {
 	return rv
 }
 
+// Deprecated: Use [NewVZSpiceAgentPortAttachment] instead.
+//
+//go:fix inline
+func NewSpiceAgentPortAttachment() VZSpiceAgentPortAttachment {
+	return NewVZSpiceAgentPortAttachment()
+}
+
 // A Boolean value that indicates whether the framework needs to share the
 // clipboard between the host and the VM.
 //

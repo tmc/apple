@@ -113,6 +113,13 @@ func NewNSFileProviderRequest() NSFileProviderRequest {
 	return rv
 }
 
+// Deprecated: Use [NewNSFileProviderRequest] instead.
+//
+//go:fix inline
+func NewFileProviderRequest() NSFileProviderRequest {
+	return NewNSFileProviderRequest()
+}
+
 // The version of the domain for the request.
 //
 // # Discussion

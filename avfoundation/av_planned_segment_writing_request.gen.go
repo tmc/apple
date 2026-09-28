@@ -140,6 +140,13 @@ func NewAVPlannedSegmentWritingRequest() AVPlannedSegmentWritingRequest {
 	return rv
 }
 
+// Deprecated: Use [NewAVPlannedSegmentWritingRequest] instead.
+//
+//go:fix inline
+func NewPlannedSegmentWritingRequest() AVPlannedSegmentWritingRequest {
+	return NewAVPlannedSegmentWritingRequest()
+}
+
 // The PTS range for this segment.
 //
 // # Discussion

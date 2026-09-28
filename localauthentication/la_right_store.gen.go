@@ -155,6 +155,13 @@ func NewLARightStore() LARightStore {
 	return rv
 }
 
+// Deprecated: Use [NewLARightStore] instead.
+//
+//go:fix inline
+func NewRightStore() LARightStore {
+	return NewLARightStore()
+}
+
 // Fetches a previously stored right from the shared right store.
 //
 // identifier: The unique identifier of the right.

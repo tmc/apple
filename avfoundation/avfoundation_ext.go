@@ -2,15 +2,12 @@
 //
 // This file should be removed once the generator handles these cases:
 //
-//   - AddOutput, StartReading, AddInput, StartWriting, IsReadyForMoreMediaData,
+//   - AddOutput, StartReading, AddInput, StartWriting,
 //     AppendSampleBuffer, CopyNextSampleBuffer, TracksWithMediaType: deprecated
 //     at macOS 11.0 and filtered by --skip-deprecated=13.0 default.
-//   - SetTrackID: trackID is read-only in Apple docs but writable via ObjC header.
-//   - SetInputParameters: property setter not generated for AVMutableAudioMix.
 package avfoundation
 
 import (
-	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
 )
 
@@ -44,13 +41,6 @@ func (a AVAssetWriter) StartWriting() bool {
 	return objc.Send[bool](a.ID, objc.Sel("startWriting"))
 }
 
-// IsReadyForMoreMediaData reports whether the input can accept more media data.
-//
-// See: https://developer.apple.com/documentation/AVFoundation/AVAssetWriterInput/isReadyForMoreMediaData
-func (a AVAssetWriterInput) IsReadyForMoreMediaData() bool {
-	return objc.Send[bool](a.ID, objc.Sel("isReadyForMoreMediaData"))
-}
-
 // AppendSampleBuffer appends a sample buffer to the receiver.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVAssetWriterInput/append(_:)
@@ -74,18 +64,4 @@ func (a AVAsset) TracksWithMediaType(mediaType AVMediaType) []AVAssetTrack {
 	return objc.ConvertSlice(rv, func(id objc.ID) AVAssetTrack {
 		return AVAssetTrackFromID(id)
 	})
-}
-
-// SetTrackID sets the track ID for the input parameters.
-//
-// See: https://developer.apple.com/documentation/AVFoundation/AVMutableAudioMixInputParameters/trackID
-func (m AVMutableAudioMixInputParameters) SetTrackID(trackID int32) {
-	objc.Send[objc.ID](m.ID, objc.Sel("setTrackID:"), trackID)
-}
-
-// SetInputParameters sets the parameters for the audio mix's input tracks.
-//
-// See: https://developer.apple.com/documentation/AVFoundation/AVMutableAudioMix/inputParameters
-func (m AVMutableAudioMix) SetInputParameters(params foundation.INSArray) {
-	objc.Send[objc.ID](m.ID, objc.Sel("setInputParameters:"), params)
 }

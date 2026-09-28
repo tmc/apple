@@ -126,6 +126,13 @@ func NewAVFragmentedMovieMinder() AVFragmentedMovieMinder {
 	return rv
 }
 
+// Deprecated: Use [NewAVFragmentedMovieMinder] instead.
+//
+//go:fix inline
+func NewFragmentedMovieMinder() AVFragmentedMovieMinder {
+	return NewAVFragmentedMovieMinder()
+}
+
 // Creates a fragmented asset minder that monitors the specified asset at the
 // indicated minding interval.
 //
@@ -139,10 +146,17 @@ func NewAVFragmentedMovieMinder() AVFragmentedMovieMinder {
 // The new fragmented asset minder.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVFragmentedAssetMinder/init(asset:mindingInterval:)
-func NewFragmentedMovieMinderWithAssetMindingInterval(asset IAVAsset, mindingInterval foundation.NSTimeInterval) AVFragmentedMovieMinder {
+func NewAVFragmentedMovieMinderWithAssetMindingInterval(asset IAVAsset, mindingInterval foundation.NSTimeInterval) AVFragmentedMovieMinder {
 	instance := getAVFragmentedMovieMinderClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithAsset:mindingInterval:"), asset, mindingInterval)
 	return AVFragmentedMovieMinderFromID(rv)
+}
+
+// Deprecated: Use [NewAVFragmentedMovieMinderWithAssetMindingInterval] instead.
+//
+//go:fix inline
+func NewFragmentedMovieMinderWithAssetMindingInterval(asset IAVAsset, mindingInterval foundation.NSTimeInterval) AVFragmentedMovieMinder {
+	return NewAVFragmentedMovieMinderWithAssetMindingInterval(asset, mindingInterval)
 }
 
 // Creates a movie minder and adds a movie with a minding interval.
@@ -156,10 +170,17 @@ func NewFragmentedMovieMinderWithAssetMindingInterval(asset IAVAsset, mindingInt
 // A new [AVFragmentedMovieMinder] instance.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVFragmentedMovieMinder/init(movie:mindingInterval:)
-func NewFragmentedMovieMinderWithMovieMindingInterval(movie IAVFragmentedMovie, mindingInterval foundation.NSTimeInterval) AVFragmentedMovieMinder {
+func NewAVFragmentedMovieMinderWithMovieMindingInterval(movie IAVFragmentedMovie, mindingInterval foundation.NSTimeInterval) AVFragmentedMovieMinder {
 	instance := getAVFragmentedMovieMinderClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithMovie:mindingInterval:"), movie, mindingInterval)
 	return AVFragmentedMovieMinderFromID(rv)
+}
+
+// Deprecated: Use [NewAVFragmentedMovieMinderWithMovieMindingInterval] instead.
+//
+//go:fix inline
+func NewFragmentedMovieMinderWithMovieMindingInterval(movie IAVFragmentedMovie, mindingInterval foundation.NSTimeInterval) AVFragmentedMovieMinder {
+	return NewAVFragmentedMovieMinderWithMovieMindingInterval(movie, mindingInterval)
 }
 
 // Creates a movie minder and adds a movie with a minding interval.

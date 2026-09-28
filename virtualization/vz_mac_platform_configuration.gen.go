@@ -139,6 +139,13 @@ func NewVZMacPlatformConfiguration() VZMacPlatformConfiguration {
 	return rv
 }
 
+// Deprecated: Use [NewVZMacPlatformConfiguration] instead.
+//
+//go:fix inline
+func NewMacPlatformConfiguration() VZMacPlatformConfiguration {
+	return NewVZMacPlatformConfiguration()
+}
+
 // The Mac auxiliary storage.
 //
 // # Discussion

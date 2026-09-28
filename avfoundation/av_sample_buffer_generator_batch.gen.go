@@ -117,6 +117,13 @@ func NewAVSampleBufferGeneratorBatch() AVSampleBufferGeneratorBatch {
 	return rv
 }
 
+// Deprecated: Use [NewAVSampleBufferGeneratorBatch] instead.
+//
+//go:fix inline
+func NewSampleBufferGeneratorBatch() AVSampleBufferGeneratorBatch {
+	return NewAVSampleBufferGeneratorBatch()
+}
+
 // Loads sample data asynchronously for all sample buffers within a batch.
 //
 // completionHandler: A callback the system invokes once when all sample buffers in the batch are

@@ -102,6 +102,13 @@ func NewAVAssetVariantAudioAttributes() AVAssetVariantAudioAttributes {
 	return rv
 }
 
+// Deprecated: Use [NewAVAssetVariantAudioAttributes] instead.
+//
+//go:fix inline
+func NewAssetVariantAudioAttributes() AVAssetVariantAudioAttributes {
+	return NewAVAssetVariantAudioAttributes()
+}
+
 // Returns specific attributes for the media option.
 //
 // mediaSelectionOption: The media option for which to retrieve attributes.

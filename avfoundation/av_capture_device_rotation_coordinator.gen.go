@@ -146,6 +146,13 @@ func NewAVCaptureDeviceRotationCoordinator() AVCaptureDeviceRotationCoordinator 
 	return rv
 }
 
+// Deprecated: Use [NewAVCaptureDeviceRotationCoordinator] instead.
+//
+//go:fix inline
+func NewCaptureDeviceRotationCoordinator() AVCaptureDeviceRotationCoordinator {
+	return NewAVCaptureDeviceRotationCoordinator()
+}
+
 // Creates a coordinator that provides separate compensation angles for
 // content your app takes with a capture device, and for your app’s camera
 // preview.
@@ -161,10 +168,17 @@ func NewAVCaptureDeviceRotationCoordinator() AVCaptureDeviceRotationCoordinator 
 // property.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVCaptureDevice/RotationCoordinator/init(device:previewLayer:)
-func NewCaptureDeviceRotationCoordinatorWithDevicePreviewLayer(device IAVCaptureDevice, previewLayer quartzcore.CALayer) AVCaptureDeviceRotationCoordinator {
+func NewAVCaptureDeviceRotationCoordinatorWithDevicePreviewLayer(device IAVCaptureDevice, previewLayer quartzcore.CALayer) AVCaptureDeviceRotationCoordinator {
 	instance := getAVCaptureDeviceRotationCoordinatorClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:previewLayer:"), device, previewLayer)
 	return AVCaptureDeviceRotationCoordinatorFromID(rv)
+}
+
+// Deprecated: Use [NewAVCaptureDeviceRotationCoordinatorWithDevicePreviewLayer] instead.
+//
+//go:fix inline
+func NewCaptureDeviceRotationCoordinatorWithDevicePreviewLayer(device IAVCaptureDevice, previewLayer quartzcore.CALayer) AVCaptureDeviceRotationCoordinator {
+	return NewAVCaptureDeviceRotationCoordinatorWithDevicePreviewLayer(device, previewLayer)
 }
 
 // Creates a coordinator that provides separate compensation angles for

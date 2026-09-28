@@ -118,6 +118,13 @@ func NewVZMultipleDirectoryShare() VZMultipleDirectoryShare {
 	return rv
 }
 
+// Deprecated: Use [NewVZMultipleDirectoryShare] instead.
+//
+//go:fix inline
+func NewMultipleDirectoryShare() VZMultipleDirectoryShare {
+	return NewVZMultipleDirectoryShare()
+}
+
 // Creates the directory share with a set of directories on the host.
 //
 // directories: Directories on the host to expose to the guest VM by name.
@@ -128,10 +135,17 @@ func NewVZMultipleDirectoryShare() VZMultipleDirectoryShare {
 // be valid names or the system raises an exception and the app exits.
 //
 // See: https://developer.apple.com/documentation/Virtualization/VZMultipleDirectoryShare/init(directories:)
-func NewMultipleDirectoryShareWithDirectories(directories foundation.INSDictionary) VZMultipleDirectoryShare {
+func NewVZMultipleDirectoryShareWithDirectories(directories foundation.INSDictionary) VZMultipleDirectoryShare {
 	instance := getVZMultipleDirectoryShareClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDirectories:"), directories)
 	return VZMultipleDirectoryShareFromID(rv)
+}
+
+// Deprecated: Use [NewVZMultipleDirectoryShareWithDirectories] instead.
+//
+//go:fix inline
+func NewMultipleDirectoryShareWithDirectories(directories foundation.INSDictionary) VZMultipleDirectoryShare {
+	return NewVZMultipleDirectoryShareWithDirectories(directories)
 }
 
 // Creates the directory share with a set of directories on the host.

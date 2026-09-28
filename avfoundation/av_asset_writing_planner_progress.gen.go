@@ -110,6 +110,13 @@ func NewAVAssetWritingPlannerProgress() AVAssetWritingPlannerProgress {
 	return rv
 }
 
+// Deprecated: Use [NewAVAssetWritingPlannerProgress] instead.
+//
+//go:fix inline
+func NewAssetWritingPlannerProgress() AVAssetWritingPlannerProgress {
+	return NewAVAssetWritingPlannerProgress()
+}
+
 // Returns the progress for a specific track identified by its
 // assemblyTrackID.
 //

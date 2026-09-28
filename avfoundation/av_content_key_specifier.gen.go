@@ -120,6 +120,13 @@ func NewAVContentKeySpecifier() AVContentKeySpecifier {
 	return rv
 }
 
+// Deprecated: Use [NewAVContentKeySpecifier] instead.
+//
+//go:fix inline
+func NewContentKeySpecifier() AVContentKeySpecifier {
+	return NewAVContentKeySpecifier()
+}
+
 // Creates a content key specifier.
 //
 // keySystem: The key system to use to generate content keys.
@@ -130,10 +137,17 @@ func NewAVContentKeySpecifier() AVContentKeySpecifier {
 // no additional options.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVContentKeySpecifier/init(forKeySystem:identifier:options:)
-func NewContentKeySpecifierForKeySystemIdentifierOptions(keySystem AVContentKeySystem, contentKeyIdentifier objectivec.IObject, options foundation.INSDictionary) AVContentKeySpecifier {
+func NewAVContentKeySpecifierForKeySystemIdentifierOptions(keySystem AVContentKeySystem, contentKeyIdentifier objectivec.IObject, options foundation.INSDictionary) AVContentKeySpecifier {
 	instance := getAVContentKeySpecifierClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initForKeySystem:identifier:options:"), objc.String(string(keySystem)), contentKeyIdentifier, options)
 	return AVContentKeySpecifierFromID(rv)
+}
+
+// Deprecated: Use [NewAVContentKeySpecifierForKeySystemIdentifierOptions] instead.
+//
+//go:fix inline
+func NewContentKeySpecifierForKeySystemIdentifierOptions(keySystem AVContentKeySystem, contentKeyIdentifier objectivec.IObject, options foundation.INSDictionary) AVContentKeySpecifier {
+	return NewAVContentKeySpecifierForKeySystemIdentifierOptions(keySystem, contentKeyIdentifier, options)
 }
 
 // Creates a content key specifier.

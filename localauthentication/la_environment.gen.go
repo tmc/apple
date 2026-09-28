@@ -82,7 +82,7 @@ type ILAEnvironment interface {
 	// Topic: Instance Properties
 
 	// The environment state information.
-	State() objectivec.IObject
+	State() objc.ID
 
 	// Topic: Instance Methods
 
@@ -107,6 +107,13 @@ func NewLAEnvironment() LAEnvironment {
 	class := getLAEnvironmentClass()
 	rv := objc.Send[LAEnvironment](objc.ID(class.class), objc.Sel("new"))
 	return rv
+}
+
+// Deprecated: Use [NewLAEnvironment] instead.
+//
+//go:fix inline
+func NewEnvironment() LAEnvironment {
+	return NewLAEnvironment()
 }
 
 // # Discussion
@@ -135,9 +142,9 @@ func (e LAEnvironment) RemoveObserver(observer LAEnvironmentObserver) {
 // The environment state information.
 //
 // See: https://developer.apple.com/documentation/LocalAuthentication/LAEnvironment/state-swift.property
-func (e LAEnvironment) State() objectivec.IObject {
+func (e LAEnvironment) State() objc.ID {
 	rv := objc.Send[objc.ID](e.ID, objc.Sel("state"))
-	return objectivec.Object{ID: rv}
+	return rv
 }
 
 // Environment of the current user.

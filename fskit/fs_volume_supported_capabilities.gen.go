@@ -293,6 +293,13 @@ func NewFSVolumeSupportedCapabilities() FSVolumeSupportedCapabilities {
 	return rv
 }
 
+// Deprecated: Use [NewFSVolumeSupportedCapabilities] instead.
+//
+//go:fix inline
+func NewVolumeSupportedCapabilities() FSVolumeSupportedCapabilities {
+	return NewFSVolumeSupportedCapabilities()
+}
+
 func (v FSVolumeSupportedCapabilities) EncodeWithCoder(coder foundation.INSCoder) {
 	objc.Send[objc.ID](v.ID, objc.Sel("encodeWithCoder:"), coder)
 }

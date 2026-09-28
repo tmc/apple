@@ -137,6 +137,13 @@ func NewAVSpatialVideoConfiguration() AVSpatialVideoConfiguration {
 	return rv
 }
 
+// Deprecated: Use [NewAVSpatialVideoConfiguration] instead.
+//
+//go:fix inline
+func NewSpatialVideoConfiguration() AVSpatialVideoConfiguration {
+	return NewAVSpatialVideoConfiguration()
+}
+
 // Initializes an AVSpatialVideoConfiguration with a format description.
 //
 // formatDescription: Format description to use to initialize the AVSpatialVideoConfiguration.
@@ -150,10 +157,17 @@ func NewAVSpatialVideoConfiguration() AVSpatialVideoConfiguration {
 // The format description is not stored.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVSpatialVideoConfiguration-c.class/initWithFormatDescription:
-func NewSpatialVideoConfigurationWithFormatDescription(formatDescription coremedia.CMFormatDescriptionRef) AVSpatialVideoConfiguration {
+func NewAVSpatialVideoConfigurationWithFormatDescription(formatDescription coremedia.CMFormatDescriptionRef) AVSpatialVideoConfiguration {
 	instance := getAVSpatialVideoConfigurationClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithFormatDescription:"), formatDescription)
 	return AVSpatialVideoConfigurationFromID(rv)
+}
+
+// Deprecated: Use [NewAVSpatialVideoConfigurationWithFormatDescription] instead.
+//
+//go:fix inline
+func NewSpatialVideoConfigurationWithFormatDescription(formatDescription coremedia.CMFormatDescriptionRef) AVSpatialVideoConfiguration {
+	return NewAVSpatialVideoConfigurationWithFormatDescription(formatDescription)
 }
 
 // Initializes an AVSpatialVideoConfiguration with a format description.

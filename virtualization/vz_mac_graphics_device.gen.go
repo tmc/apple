@@ -91,3 +91,10 @@ func NewVZMacGraphicsDevice() VZMacGraphicsDevice {
 	rv := objc.Send[VZMacGraphicsDevice](objc.ID(class.class), objc.Sel("new"))
 	return rv
 }
+
+// Deprecated: Use [NewVZMacGraphicsDevice] instead.
+//
+//go:fix inline
+func NewMacGraphicsDevice() VZMacGraphicsDevice {
+	return NewVZMacGraphicsDevice()
+}

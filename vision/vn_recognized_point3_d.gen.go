@@ -98,11 +98,25 @@ func NewVNRecognizedPoint3D() VNRecognizedPoint3D {
 	return rv
 }
 
+// Deprecated: Use [NewVNRecognizedPoint3D] instead.
+//
+//go:fix inline
+func NewRecognizedPoint3D() VNRecognizedPoint3D {
+	return NewVNRecognizedPoint3D()
+}
+
 // See: https://developer.apple.com/documentation/Vision/VNPoint3D/init(coder:)
-func NewRecognizedPoint3DWithCoder(coder foundation.INSCoder) VNRecognizedPoint3D {
+func NewVNRecognizedPoint3DWithCoder(coder foundation.INSCoder) VNRecognizedPoint3D {
 	instance := getVNRecognizedPoint3DClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return VNRecognizedPoint3DFromID(rv)
+}
+
+// Deprecated: Use [NewVNRecognizedPoint3DWithCoder] instead.
+//
+//go:fix inline
+func NewRecognizedPoint3DWithCoder(coder foundation.INSCoder) VNRecognizedPoint3D {
+	return NewVNRecognizedPoint3DWithCoder(coder)
 }
 
 // Creates a point object with the position you specify.
@@ -110,10 +124,17 @@ func NewRecognizedPoint3DWithCoder(coder foundation.INSCoder) VNRecognizedPoint3
 // position: The three-dimensional position.
 //
 // See: https://developer.apple.com/documentation/Vision/VNPoint3D/init(position:)
-func NewRecognizedPoint3DWithPosition(position [4][4]float32) VNRecognizedPoint3D {
+func NewVNRecognizedPoint3DWithPosition(position [4][4]float32) VNRecognizedPoint3D {
 	instance := getVNRecognizedPoint3DClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithPosition:"), position)
 	return VNRecognizedPoint3DFromID(rv)
+}
+
+// Deprecated: Use [NewVNRecognizedPoint3DWithPosition] instead.
+//
+//go:fix inline
+func NewRecognizedPoint3DWithPosition(position [4][4]float32) VNRecognizedPoint3D {
+	return NewVNRecognizedPoint3DWithPosition(position)
 }
 
 // The identifier that provides context about what kind of point the request

@@ -127,6 +127,13 @@ func NewAVCustomMediaSelectionScheme() AVCustomMediaSelectionScheme {
 	return rv
 }
 
+// Deprecated: Use [NewAVCustomMediaSelectionScheme] instead.
+//
+//go:fix inline
+func NewCustomMediaSelectionScheme() AVCustomMediaSelectionScheme {
+	return NewAVCustomMediaSelectionScheme()
+}
+
 // Provides an array of media presentation settings that can be effective at
 // the same time as the specified language and settings for other selectors of
 // the receiver.

@@ -191,6 +191,13 @@ func NewSCStream() SCStream {
 	return rv
 }
 
+// Deprecated: Use [NewSCStream] instead.
+//
+//go:fix inline
+func NewStream() SCStream {
+	return NewSCStream()
+}
+
 // Creates a stream with a content filter and configuration.
 //
 // contentFilter: The content to capture.
@@ -200,10 +207,17 @@ func NewSCStream() SCStream {
 // delegate: An optional object that responds to stream events.
 //
 // See: https://developer.apple.com/documentation/ScreenCaptureKit/SCStream/init(filter:configuration:delegate:)
-func NewStreamWithFilterConfigurationDelegate(contentFilter ISCContentFilter, streamConfig ISCStreamConfiguration, delegate SCStreamDelegate) SCStream {
+func NewSCStreamWithFilterConfigurationDelegate(contentFilter ISCContentFilter, streamConfig ISCStreamConfiguration, delegate SCStreamDelegate) SCStream {
 	instance := getSCStreamClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithFilter:configuration:delegate:"), contentFilter, streamConfig, delegate)
 	return SCStreamFromID(rv)
+}
+
+// Deprecated: Use [NewSCStreamWithFilterConfigurationDelegate] instead.
+//
+//go:fix inline
+func NewStreamWithFilterConfigurationDelegate(contentFilter ISCContentFilter, streamConfig ISCStreamConfiguration, delegate SCStreamDelegate) SCStream {
+	return NewSCStreamWithFilterConfigurationDelegate(contentFilter, streamConfig, delegate)
 }
 
 // Creates a stream with a content filter and configuration.

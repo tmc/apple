@@ -145,6 +145,13 @@ func NewVNContour() VNContour {
 	return rv
 }
 
+// Deprecated: Use [NewVNContour] instead.
+//
+//go:fix inline
+func NewContour() VNContour {
+	return NewVNContour()
+}
+
 // Simplifies the contour to a polygon using a Ramer-Douglas-Peucker
 // algorithm.
 //

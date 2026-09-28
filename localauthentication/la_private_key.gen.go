@@ -143,6 +143,13 @@ func NewLAPrivateKey() LAPrivateKey {
 	return rv
 }
 
+// Deprecated: Use [NewLAPrivateKey] instead.
+//
+//go:fix inline
+func NewPrivateKey() LAPrivateKey {
+	return NewLAPrivateKey()
+}
+
 // Checks whether the algorithm you supply is valid for decrypting data with
 // the key.
 //

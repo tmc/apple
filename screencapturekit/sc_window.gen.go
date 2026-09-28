@@ -150,6 +150,13 @@ func NewSCWindow() SCWindow {
 	return rv
 }
 
+// Deprecated: Use [NewSCWindow] instead.
+//
+//go:fix inline
+func NewWindow() SCWindow {
+	return NewSCWindow()
+}
+
 // The Core Graphics window identifier.
 //
 // See: https://developer.apple.com/documentation/ScreenCaptureKit/SCWindow/windowID

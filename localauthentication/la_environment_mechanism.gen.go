@@ -102,6 +102,13 @@ func NewLAEnvironmentMechanism() LAEnvironmentMechanism {
 	return rv
 }
 
+// Deprecated: Use [NewLAEnvironmentMechanism] instead.
+//
+//go:fix inline
+func NewEnvironmentMechanism() LAEnvironmentMechanism {
+	return NewLAEnvironmentMechanism()
+}
+
 // Name of the SF Symbol representing this authentication mechanism.
 //
 // See: https://developer.apple.com/documentation/LocalAuthentication/LAEnvironment/Mechanism/iconSystemName

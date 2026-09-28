@@ -199,15 +199,29 @@ func NewAVCaptureVideoPreviewLayer() AVCaptureVideoPreviewLayer {
 	return rv
 }
 
+// Deprecated: Use [NewAVCaptureVideoPreviewLayer] instead.
+//
+//go:fix inline
+func NewCaptureVideoPreviewLayer() AVCaptureVideoPreviewLayer {
+	return NewAVCaptureVideoPreviewLayer()
+}
+
 // Creates a layer to preview the visual output of a capture session.
 //
 // session: A capture session to preview.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVCaptureVideoPreviewLayer/init(session:)
-func NewCaptureVideoPreviewLayerWithSession(session IAVCaptureSession) AVCaptureVideoPreviewLayer {
+func NewAVCaptureVideoPreviewLayerWithSession(session IAVCaptureSession) AVCaptureVideoPreviewLayer {
 	instance := getAVCaptureVideoPreviewLayerClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithSession:"), session)
 	return AVCaptureVideoPreviewLayerFromID(rv)
+}
+
+// Deprecated: Use [NewAVCaptureVideoPreviewLayerWithSession] instead.
+//
+//go:fix inline
+func NewCaptureVideoPreviewLayerWithSession(session IAVCaptureSession) AVCaptureVideoPreviewLayer {
+	return NewAVCaptureVideoPreviewLayerWithSession(session)
 }
 
 // Creates a layer to preview the visual output of a capture session, without
@@ -222,10 +236,17 @@ func NewCaptureVideoPreviewLayerWithSession(session IAVCaptureSession) AVCapture
 // [AVCaptureSession.AddConnection] method.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVCaptureVideoPreviewLayer/init(sessionWithNoConnection:)
-func NewCaptureVideoPreviewLayerWithSessionWithNoConnection(session IAVCaptureSession) AVCaptureVideoPreviewLayer {
+func NewAVCaptureVideoPreviewLayerWithSessionWithNoConnection(session IAVCaptureSession) AVCaptureVideoPreviewLayer {
 	instance := getAVCaptureVideoPreviewLayerClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithSessionWithNoConnection:"), session)
 	return AVCaptureVideoPreviewLayerFromID(rv)
+}
+
+// Deprecated: Use [NewAVCaptureVideoPreviewLayerWithSessionWithNoConnection] instead.
+//
+//go:fix inline
+func NewCaptureVideoPreviewLayerWithSessionWithNoConnection(session IAVCaptureSession) AVCaptureVideoPreviewLayer {
+	return NewAVCaptureVideoPreviewLayerWithSessionWithNoConnection(session)
 }
 
 // Creates a layer to preview the visual output of a capture session.

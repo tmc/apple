@@ -116,6 +116,13 @@ func NewAVAssetSegmentTrackReport() AVAssetSegmentTrackReport {
 	return rv
 }
 
+// Deprecated: Use [NewAVAssetSegmentTrackReport] instead.
+//
+//go:fix inline
+func NewAssetSegmentTrackReport() AVAssetSegmentTrackReport {
+	return NewAVAssetSegmentTrackReport()
+}
+
 // A persistent unique identifier for a track.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVAssetSegmentTrackReport/trackID

@@ -166,9 +166,12 @@ type SFSpeechRecognitionTaskDelegateConfig struct {
 
 // NewSFSpeechRecognitionTaskDelegate creates an Objective-C object implementing the [SFSpeechRecognitionTaskDelegate] protocol.
 //
-// Each call registers a unique Objective-C class containing only the methods
-// set in config. This means [NSObject.RespondsToSelector] works correctly
-// for optional delegate methods — only non-nil callbacks are registered.
+// The object implements only the methods set in config, so
+// [NSObject.RespondsToSelector] reports optional delegate methods
+// accurately. Objects with the same set of methods share one Objective-C
+// class, registered on first use, so creating many of them costs no
+// class or callback registration. The caller owns the returned object;
+// config is dropped when it deallocates.
 //
 // The returned [SFSpeechRecognitionTaskDelegateObject] satisfies the [SFSpeechRecognitionTaskDelegate] interface
 // and can be passed directly to SetDelegate and similar methods.
@@ -177,187 +180,193 @@ type SFSpeechRecognitionTaskDelegateConfig struct {
 //
 // [Apple Documentation]: https://developer.apple.com/documentation/speech/sfspeechrecognitiontaskdelegate
 func NewSFSpeechRecognitionTaskDelegate(config SFSpeechRecognitionTaskDelegateConfig) SFSpeechRecognitionTaskDelegateObject {
-	n := delegateClassCounter.Add(1)
-	className := fmt.Sprintf("GoSFSpeechRecognitionTaskDelegate_%d", n)
-
-	var methods []objc.MethodDef
-
-	if config.SpeechRecognitionDidDetectSpeech != nil {
-		fn := config.SpeechRecognitionDidDetectSpeech
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("speechRecognitionDidDetectSpeech:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, taskID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("SFSpeechRecognitionTaskDelegate", "speechRecognitionDidDetectSpeech:")
-					}
-				}()
-				task := SFSpeechRecognitionTaskFromID(taskID)
-				fn(task)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.SpeechRecognitionTaskFinishedReadingAudio != nil {
-		fn := config.SpeechRecognitionTaskFinishedReadingAudio
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("speechRecognitionTaskFinishedReadingAudio:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, taskID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("SFSpeechRecognitionTaskDelegate", "speechRecognitionTaskFinishedReadingAudio:")
-					}
-				}()
-				task := SFSpeechRecognitionTaskFromID(taskID)
-				fn(task)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.SpeechRecognitionTaskDidHypothesizeTranscription != nil {
-		fn := config.SpeechRecognitionTaskDidHypothesizeTranscription
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("speechRecognitionTask:didHypothesizeTranscription:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, taskID objc.ID, transcriptionID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("SFSpeechRecognitionTaskDelegate", "speechRecognitionTask:didHypothesizeTranscription:")
-					}
-				}()
-				task := SFSpeechRecognitionTaskFromID(taskID)
-				transcription := SFTranscriptionFromID(transcriptionID)
-				fn(task, transcription)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.SpeechRecognitionTaskDidFinishRecognition != nil {
-		fn := config.SpeechRecognitionTaskDidFinishRecognition
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("speechRecognitionTask:didFinishRecognition:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, taskID objc.ID, recognitionResultID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("SFSpeechRecognitionTaskDelegate", "speechRecognitionTask:didFinishRecognition:")
-					}
-				}()
-				task := SFSpeechRecognitionTaskFromID(taskID)
-				recognitionResult := SFSpeechRecognitionResultFromID(recognitionResultID)
-				fn(task, recognitionResult)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.SpeechRecognitionTaskDidFinishSuccessfully != nil {
-		fn := config.SpeechRecognitionTaskDidFinishSuccessfully
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("speechRecognitionTask:didFinishSuccessfully:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, taskID objc.ID, successfully bool) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("SFSpeechRecognitionTaskDelegate", "speechRecognitionTask:didFinishSuccessfully:")
-					}
-				}()
-				task := SFSpeechRecognitionTaskFromID(taskID)
-				fn(task, successfully)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.SpeechRecognitionTaskDidProcessAudioDuration != nil {
-		fn := config.SpeechRecognitionTaskDidProcessAudioDuration
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("speechRecognitionTask:didProcessAudioDuration:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, taskID objc.ID, duration foundation.NSTimeInterval) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("SFSpeechRecognitionTaskDelegate", "speechRecognitionTask:didProcessAudioDuration:")
-					}
-				}()
-				task := SFSpeechRecognitionTaskFromID(taskID)
-				fn(task, duration)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.SpeechRecognitionTaskWasCancelled != nil {
-		fn := config.SpeechRecognitionTaskWasCancelled
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("speechRecognitionTaskWasCancelled:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, taskID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("SFSpeechRecognitionTaskDelegate", "speechRecognitionTaskWasCancelled:")
-					}
-				}()
-				task := SFSpeechRecognitionTaskFromID(taskID)
-				fn(task)
-				_delegateDone = true
-			},
-		})
-	}
-
-	nsObjectClass := objc.GetClass("NSObject")
-	proto := objc.GetProtocol("SFSpeechRecognitionTaskDelegate")
-
-	var protocols []*objc.Protocol
-	if proto != nil {
-		protocols = append(protocols, proto)
-	}
-
-	cls, err := objc.RegisterClass(className, nsObjectClass, protocols, nil, methods)
+	instance, err := delegateClassSFSpeechRecognitionTaskDelegate.New(&config, []bool{
+		config.SpeechRecognitionDidDetectSpeech != nil,
+		config.SpeechRecognitionTaskFinishedReadingAudio != nil,
+		config.SpeechRecognitionTaskDidHypothesizeTranscription != nil,
+		config.SpeechRecognitionTaskDidFinishRecognition != nil,
+		config.SpeechRecognitionTaskDidFinishSuccessfully != nil,
+		config.SpeechRecognitionTaskDidProcessAudioDuration != nil,
+		config.SpeechRecognitionTaskWasCancelled != nil,
+	})
 	if err != nil {
-		panic(fmt.Sprintf("NewSFSpeechRecognitionTaskDelegate: RegisterClass %s: %v", className, err))
+		panic(fmt.Sprintf("NewSFSpeechRecognitionTaskDelegate: %v", err))
 	}
-
-	instance := objc.ID(cls).Send(objc.RegisterName("alloc")).Send(objc.RegisterName("init"))
 	return SFSpeechRecognitionTaskDelegateObjectFromID(instance)
 }
+
+// delegateClassSFSpeechRecognitionTaskDelegate holds the Objective-C classes behind
+// [NewSFSpeechRecognitionTaskDelegate]. Its methods are shared by every object and find the
+// object's [SFSpeechRecognitionTaskDelegateConfig] with [objc.DelegateConfig].
+var delegateClassSFSpeechRecognitionTaskDelegate = objc.NewDelegateClass("SFSpeechRecognitionTaskDelegate",
+	objc.DelegateMethod{
+		Selector: "speechRecognitionDidDetectSpeech:",
+		Fn: func(self objc.ID, _cmd objc.SEL, taskID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*SFSpeechRecognitionTaskDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.SpeechRecognitionDidDetectSpeech == nil {
+				return
+			}
+			fn := _delegateConfig.SpeechRecognitionDidDetectSpeech
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("SFSpeechRecognitionTaskDelegate", "speechRecognitionDidDetectSpeech:")
+				}
+			}()
+			task := SFSpeechRecognitionTaskFromID(taskID)
+			fn(task)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "speechRecognitionTaskFinishedReadingAudio:",
+		Fn: func(self objc.ID, _cmd objc.SEL, taskID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*SFSpeechRecognitionTaskDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.SpeechRecognitionTaskFinishedReadingAudio == nil {
+				return
+			}
+			fn := _delegateConfig.SpeechRecognitionTaskFinishedReadingAudio
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("SFSpeechRecognitionTaskDelegate", "speechRecognitionTaskFinishedReadingAudio:")
+				}
+			}()
+			task := SFSpeechRecognitionTaskFromID(taskID)
+			fn(task)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "speechRecognitionTask:didHypothesizeTranscription:",
+		Fn: func(self objc.ID, _cmd objc.SEL, taskID objc.ID, transcriptionID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*SFSpeechRecognitionTaskDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.SpeechRecognitionTaskDidHypothesizeTranscription == nil {
+				return
+			}
+			fn := _delegateConfig.SpeechRecognitionTaskDidHypothesizeTranscription
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("SFSpeechRecognitionTaskDelegate", "speechRecognitionTask:didHypothesizeTranscription:")
+				}
+			}()
+			task := SFSpeechRecognitionTaskFromID(taskID)
+			transcription := SFTranscriptionFromID(transcriptionID)
+			fn(task, transcription)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "speechRecognitionTask:didFinishRecognition:",
+		Fn: func(self objc.ID, _cmd objc.SEL, taskID objc.ID, recognitionResultID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*SFSpeechRecognitionTaskDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.SpeechRecognitionTaskDidFinishRecognition == nil {
+				return
+			}
+			fn := _delegateConfig.SpeechRecognitionTaskDidFinishRecognition
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("SFSpeechRecognitionTaskDelegate", "speechRecognitionTask:didFinishRecognition:")
+				}
+			}()
+			task := SFSpeechRecognitionTaskFromID(taskID)
+			recognitionResult := SFSpeechRecognitionResultFromID(recognitionResultID)
+			fn(task, recognitionResult)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "speechRecognitionTask:didFinishSuccessfully:",
+		Fn: func(self objc.ID, _cmd objc.SEL, taskID objc.ID, successfully bool) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*SFSpeechRecognitionTaskDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.SpeechRecognitionTaskDidFinishSuccessfully == nil {
+				return
+			}
+			fn := _delegateConfig.SpeechRecognitionTaskDidFinishSuccessfully
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("SFSpeechRecognitionTaskDelegate", "speechRecognitionTask:didFinishSuccessfully:")
+				}
+			}()
+			task := SFSpeechRecognitionTaskFromID(taskID)
+			fn(task, successfully)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "speechRecognitionTask:didProcessAudioDuration:",
+		Fn: func(self objc.ID, _cmd objc.SEL, taskID objc.ID, duration foundation.NSTimeInterval) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*SFSpeechRecognitionTaskDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.SpeechRecognitionTaskDidProcessAudioDuration == nil {
+				return
+			}
+			fn := _delegateConfig.SpeechRecognitionTaskDidProcessAudioDuration
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("SFSpeechRecognitionTaskDelegate", "speechRecognitionTask:didProcessAudioDuration:")
+				}
+			}()
+			task := SFSpeechRecognitionTaskFromID(taskID)
+			fn(task, duration)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "speechRecognitionTaskWasCancelled:",
+		Fn: func(self objc.ID, _cmd objc.SEL, taskID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*SFSpeechRecognitionTaskDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.SpeechRecognitionTaskWasCancelled == nil {
+				return
+			}
+			fn := _delegateConfig.SpeechRecognitionTaskWasCancelled
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("SFSpeechRecognitionTaskDelegate", "speechRecognitionTaskWasCancelled:")
+				}
+			}()
+			task := SFSpeechRecognitionTaskFromID(taskID)
+			fn(task)
+			_delegateDone = true
+		},
+	},
+)

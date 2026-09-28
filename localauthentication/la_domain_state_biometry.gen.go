@@ -99,6 +99,13 @@ func NewLADomainStateBiometry() LADomainStateBiometry {
 	return rv
 }
 
+// Deprecated: Use [NewLADomainStateBiometry] instead.
+//
+//go:fix inline
+func NewDomainStateBiometry() LADomainStateBiometry {
+	return NewLADomainStateBiometry()
+}
+
 // Indicates biometry type available on the device.
 //
 // See: https://developer.apple.com/documentation/LocalAuthentication/LADomainStateBiometry/biometryType

@@ -107,6 +107,13 @@ func NewAVMetadataItemValueRequest() AVMetadataItemValueRequest {
 	return rv
 }
 
+// Deprecated: Use [NewAVMetadataItemValueRequest] instead.
+//
+//go:fix inline
+func NewMetadataItemValueRequest() AVMetadataItemValueRequest {
+	return NewAVMetadataItemValueRequest()
+}
+
 // Returns the metadata item’s value.
 //
 // value: The value to return for the request.

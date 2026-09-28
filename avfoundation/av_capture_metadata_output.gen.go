@@ -150,6 +150,13 @@ func NewAVCaptureMetadataOutput() AVCaptureMetadataOutput {
 	return rv
 }
 
+// Deprecated: Use [NewAVCaptureMetadataOutput] instead.
+//
+//go:fix inline
+func NewCaptureMetadataOutput() AVCaptureMetadataOutput {
+	return NewAVCaptureMetadataOutput()
+}
+
 // Sets the delegate and dispatch queue to use handle callbacks.
 //
 // objectsDelegate: The delegate object to notify when new metadata objects become available.

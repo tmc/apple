@@ -57,8 +57,8 @@ func (cc CKQueryOperationClass) Alloc() CKQueryOperation {
 //
 // - Initialize a [CKQueryOperation] object with a [CKQuery] object that
 // contains the search criteria and sorting information for the records you
-// want. - Assign a handler to the [queryCompletionBlock] property so that you
-// can process the results and execute the operation.
+// want. - Assign a handler to the [CKQueryOperation.QueryCompletionBlock]
+// property so that you can process the results and execute the operation.
 //
 // If the search yields many records, the operation object may deliver a
 // portion of the total results to your blocks immediately, along with a
@@ -101,6 +101,13 @@ func (cc CKQueryOperationClass) Alloc() CKQueryOperation {
 //   - [CKQueryOperation.DesiredKeys]: The fields of the records to fetch.
 //   - [CKQueryOperation.SetDesiredKeys]
 //
+// # Processing the Query Results
+//
+//   - [CKQueryOperation.RecordFetchedBlock]: The closure to execute when a record becomes available.
+//   - [CKQueryOperation.SetRecordFetchedBlock]
+//   - [CKQueryOperation.QueryCompletionBlock]: The closure to execute after CloudKit retrieves all of the records.
+//   - [CKQueryOperation.SetQueryCompletionBlock]
+//
 // # Instance Properties
 //
 //   - [CKQueryOperation.RecordMatchedBlock]: The closure to execute when a record match is available.
@@ -110,7 +117,6 @@ func (cc CKQueryOperationClass) Alloc() CKQueryOperation {
 //
 // [completionBlock]: https://developer.apple.com/documentation/Foundation/Operation/completionBlock
 // [desiredKeys]: https://developer.apple.com/documentation/CloudKit/CKQueryOperation/desiredKeys-4a6vy
-// [queryCompletionBlock]: https://developer.apple.com/documentation/CloudKit/CKQueryOperation/queryCompletionBlock
 type CKQueryOperation struct {
 	CKDatabaseOperation
 }
@@ -144,6 +150,13 @@ func CKQueryOperationFromID(id objc.ID) CKQueryOperation {
 //   - [ICKQueryOperation.SetResultsLimit]
 //   - [ICKQueryOperation.DesiredKeys]: The fields of the records to fetch.
 //   - [ICKQueryOperation.SetDesiredKeys]
+//
+// # Processing the Query Results
+//
+//   - [ICKQueryOperation.RecordFetchedBlock]: The closure to execute when a record becomes available.
+//   - [ICKQueryOperation.SetRecordFetchedBlock]
+//   - [ICKQueryOperation.QueryCompletionBlock]: The closure to execute after CloudKit retrieves all of the records.
+//   - [ICKQueryOperation.SetQueryCompletionBlock]
 //
 // # Instance Properties
 //
@@ -179,6 +192,15 @@ type ICKQueryOperation interface {
 	DesiredKeys() []CKRecordFieldKey
 	SetDesiredKeys(value []CKRecordFieldKey)
 
+	// Topic: Processing the Query Results
+
+	// The closure to execute when a record becomes available.
+	RecordFetchedBlock() CKRecordHandler
+	SetRecordFetchedBlock(value CKRecordHandler)
+	// The closure to execute after CloudKit retrieves all of the records.
+	QueryCompletionBlock() CKQueryCursorErrorHandler
+	SetQueryCompletionBlock(value CKQueryCursorErrorHandler)
+
 	// Topic: Instance Properties
 
 	// The closure to execute when a record match is available.
@@ -209,7 +231,7 @@ func NewCKQueryOperation() CKQueryOperation {
 //
 // cursor: The cursor that identifies the previous search. CloudKit passes this value
 // to the completion handler of the previous search. For more information, see
-// the [queryCompletionBlock] property.
+// the [CKQueryOperation.QueryCompletionBlock] property.
 //
 // # Discussion
 //
@@ -222,8 +244,6 @@ func NewCKQueryOperation() CKQueryOperation {
 // determine where the next batch of results starts.
 //
 // See: https://developer.apple.com/documentation/CloudKit/CKQueryOperation/init(cursor:)
-//
-// [queryCompletionBlock]: https://developer.apple.com/documentation/CloudKit/CKQueryOperation/queryCompletionBlock
 func NewCKQueryOperationWithCursor(cursor ICKQueryCursor) CKQueryOperation {
 	instance := getCKQueryOperationClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCursor:"), cursor)
@@ -273,7 +293,7 @@ func (c CKQueryOperation) InitWithQuery(query ICKQuery) CKQueryOperation {
 //
 // cursor: The cursor that identifies the previous search. CloudKit passes this value
 // to the completion handler of the previous search. For more information, see
-// the [queryCompletionBlock] property.
+// the [CKQueryOperation.QueryCompletionBlock] property.
 //
 // # Discussion
 //
@@ -286,8 +306,6 @@ func (c CKQueryOperation) InitWithQuery(query ICKQuery) CKQueryOperation {
 // determine where the next batch of results starts.
 //
 // See: https://developer.apple.com/documentation/CloudKit/CKQueryOperation/init(cursor:)
-//
-// [queryCompletionBlock]: https://developer.apple.com/documentation/CloudKit/CKQueryOperation/queryCompletionBlock
 func (c CKQueryOperation) InitWithCursor(cursor ICKQueryCursor) CKQueryOperation {
 	rv := objc.Send[CKQueryOperation](c.ID, objc.Sel("initWithCursor:"), cursor)
 	return rv
@@ -324,14 +342,12 @@ func (c CKQueryOperation) SetQuery(value ICKQuery) {
 // [CKQueryOperation.InitWithCursor] method. When you use a cursor, the
 // operation ignores the contents of the [CKQueryOperation.Query] property.
 // This property’s value is an opaque value that CloudKit provides. For more
-// information, see the [queryCompletionBlock] property.
+// information, see the [CKQueryOperation.QueryCompletionBlock] property.
 //
 // If you intend to specify or change the value in this property, do so before
 // you execute the operation or submit it to a queue.
 //
 // See: https://developer.apple.com/documentation/CloudKit/CKQueryOperation/cursor-swift.property
-//
-// [queryCompletionBlock]: https://developer.apple.com/documentation/CloudKit/CKQueryOperation/queryCompletionBlock
 func (c CKQueryOperation) Cursor() ICKQueryCursor {
 	rv := objc.Send[objc.ID](c.ID, objc.Sel("cursor"))
 	return CKQueryCursorFromID(objc.ID(rv))
@@ -394,6 +410,71 @@ func (c CKQueryOperation) DesiredKeys() []CKRecordFieldKey {
 }
 func (c CKQueryOperation) SetDesiredKeys(value []CKRecordFieldKey) {
 	objc.Send[struct{}](c.ID, objc.Sel("setDesiredKeys:"), objectivec.StringSliceToNSArray(value))
+}
+
+// The closure to execute when a record becomes available.
+//
+// # Discussion
+//
+// The closure returns no value and takes the following parameter:
+//
+// - A single record that matches the search criteria.
+//
+// After identifying and sorting the records, the query operation executes
+// this closure once for each of the result’s records. The closure executes
+// serially with respect to all other closures of the operation, so you can
+// expect only one closure at a time to execute for this operation.
+//
+// Set the property’s value before you execute the operation or submit it to
+// a queue.
+//
+// See: https://developer.apple.com/documentation/CloudKit/CKQueryOperation/recordFetchedBlock
+func (c CKQueryOperation) RecordFetchedBlock() CKRecordHandler {
+	rv := objc.Send[objc.ID](c.ID, objc.Sel("recordFetchedBlock"))
+	_ = rv
+	return nil
+}
+func (c CKQueryOperation) SetRecordFetchedBlock(value CKRecordHandler) {
+	block, cleanup := NewCKRecordBlock(value)
+	defer cleanup()
+	objc.Send[struct{}](c.ID, objc.Sel("setRecordFetchedBlock:"), block)
+}
+
+// The closure to execute after CloudKit retrieves all of the records.
+//
+// # Discussion
+//
+// The closure returns no value and takes the following parameters:
+//
+// - A cursor that indicates there are more results to fetch, or `nil` if
+// there are no additional results. Use the cursor to create a new query
+// operation when you’re ready to retrieve the next batch of results. - An
+// error that contains information about a problem, or `nil` if CloudKit
+// retrieves the results successfully.
+//
+// This closure executes only once, and represents your final opportunity to
+// process the results. It executes after all of the individual record fetch
+// closures. The closure executes serially with respect to the other closures
+// of the operation.
+//
+// If the number of records that the operation intends to return exceeds
+// [CKQueryOperation.ResultsLimit], the operation provides a cursor that you
+// can use to retrieve the next batch of results. You must create a separate
+// operation using the cursor to fetch the next batch of results.
+//
+// Update the value of this property before you execute the operation or
+// submit it to a queue.
+//
+// See: https://developer.apple.com/documentation/CloudKit/CKQueryOperation/queryCompletionBlock
+func (c CKQueryOperation) QueryCompletionBlock() CKQueryCursorErrorHandler {
+	rv := objc.Send[objc.ID](c.ID, objc.Sel("queryCompletionBlock"))
+	_ = rv
+	return nil
+}
+func (c CKQueryOperation) SetQueryCompletionBlock(value CKQueryCursorErrorHandler) {
+	block, cleanup := NewCKQueryCursorErrorBlock(value)
+	defer cleanup()
+	objc.Send[struct{}](c.ID, objc.Sel("setQueryCompletionBlock:"), block)
 }
 
 // The closure to execute when a record match is available.

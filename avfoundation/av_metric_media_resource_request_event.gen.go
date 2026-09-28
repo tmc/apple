@@ -93,7 +93,7 @@ type IAVMetricMediaResourceRequestEvent interface {
 
 	// Topic: Inspecting the event
 
-	ByteRange() foundation.NSRange
+	ByteRange() foundation.Range
 	ErrorEvent() IAVMetricErrorEvent
 	NetworkTransactionMetrics() foundation.URLSessionTaskMetrics
 	RequestEndTime() foundation.NSDate
@@ -124,17 +124,31 @@ func NewAVMetricMediaResourceRequestEvent() AVMetricMediaResourceRequestEvent {
 	return rv
 }
 
+// Deprecated: Use [NewAVMetricMediaResourceRequestEvent] instead.
+//
+//go:fix inline
+func NewMetricMediaResourceRequestEvent() AVMetricMediaResourceRequestEvent {
+	return NewAVMetricMediaResourceRequestEvent()
+}
+
 // See: https://developer.apple.com/documentation/AVFoundation/AVMetricEvent/init(coder:)
-func NewMetricMediaResourceRequestEventWithCoder(coder foundation.INSCoder) AVMetricMediaResourceRequestEvent {
+func NewAVMetricMediaResourceRequestEventWithCoder(coder foundation.INSCoder) AVMetricMediaResourceRequestEvent {
 	instance := getAVMetricMediaResourceRequestEventClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return AVMetricMediaResourceRequestEventFromID(rv)
 }
 
+// Deprecated: Use [NewAVMetricMediaResourceRequestEventWithCoder] instead.
+//
+//go:fix inline
+func NewMetricMediaResourceRequestEventWithCoder(coder foundation.INSCoder) AVMetricMediaResourceRequestEvent {
+	return NewAVMetricMediaResourceRequestEventWithCoder(coder)
+}
+
 // See: https://developer.apple.com/documentation/AVFoundation/AVMetricMediaResourceRequestEvent/byteRange
-func (m AVMetricMediaResourceRequestEvent) ByteRange() foundation.NSRange {
+func (m AVMetricMediaResourceRequestEvent) ByteRange() foundation.Range {
 	rv := objc.Send[foundation.NSRange](m.ID, objc.Sel("byteRange"))
-	return foundation.NSRange(rv)
+	return foundation.Range(rv)
 }
 
 // See: https://developer.apple.com/documentation/AVFoundation/AVMetricMediaResourceRequestEvent/errorEvent
@@ -181,7 +195,7 @@ func (m AVMetricMediaResourceRequestEvent) ServerAddress() string {
 
 // See: https://developer.apple.com/documentation/AVFoundation/AVMetricMediaResourceRequestEvent/url
 func (m AVMetricMediaResourceRequestEvent) Url() foundation.NSURL {
-	rv := objc.Send[objc.ID](m.ID, objc.Sel("URL"))
+	rv := objc.Send[objc.ID](m.ID, objc.Sel("url"))
 	return foundation.NSURLFromID(objc.ID(rv))
 }
 

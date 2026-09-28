@@ -282,6 +282,51 @@ func NewCWInterface() CWInterface {
 	return rv
 }
 
+// Convenience method for getting an CWInterface object with the specified
+// name.
+//
+// name: An NSString representing the BSD name of a WLAN interface.
+//
+// # Return Value
+//
+// An CWInterface object configured to control the named CoreWLAN interface.
+//
+// # Discussion
+//
+// The interface name must be in the BSD name form (e.g. “en1”), and can
+// be passed in explicitly or derived from the call to +(NSString
+// *)supportedInterfaces. If name is nil, the method returns an CWInterface
+// object for the primary interface.
+//
+// See: https://developer.apple.com/documentation/CoreWLAN/CWInterface/init(interfaceName:)
+func NewCWInterfaceWithInterfaceName(name string) CWInterface {
+	instance := getCWInterfaceClass().Alloc()
+	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithInterfaceName:"), objc.String(name))
+	return CWInterfaceFromID(rv)
+}
+
+// An instance method for obtaining an CWInterface object.
+//
+// name: An NSString representing the BSD name of a WLAN interface.
+//
+// # Return Value
+//
+// An CWInterface object configured to control the named CoreWLAN interface.
+//
+// # Discussion
+//
+// The interface name must be in the BSD name form (e.g. “en1”), and can
+// be passed in explicitly or derived from the call to +(NSString
+// *)supportedInterfaces. If name is nil, the method returns an CWInterface
+// object for the primary interface. This method is the designated initializer
+// for the CWInterface class.
+//
+// See: https://developer.apple.com/documentation/CoreWLAN/CWInterface/init(name:)
+func NewCWInterfaceWithName(name string) CWInterface {
+	rv := objc.Send[objc.ID](objc.ID(getCWInterfaceClass().class), objc.Sel("interfaceWithName:"), objc.String(name))
+	return CWInterfaceFromID(rv)
+}
+
 // Sets the interface pairwise primary key (PMK).
 //
 // key: An NSData object containing the pairwise primary key (PMK).

@@ -375,6 +375,7 @@ func (e SCStreamOutputType) String() string {
 	}
 }
 
+// Deprecated: Deprecated since macOS 15.0. Use SCShareableContentStyle instead
 // See: https://developer.apple.com/documentation/ScreenCaptureKit/SCStreamType
 type SCStreamType int
 

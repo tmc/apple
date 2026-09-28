@@ -127,8 +127,8 @@ type IAVSampleBufferVideoRenderer interface {
 
 	// Topic: Setting presentation time expectations
 
-	PresentationTimeExpectation() objectivec.IObject
-	SetPresentationTimeExpectation(value objectivec.IObject)
+	PresentationTimeExpectation() objc.ID
+	SetPresentationTimeExpectation(value objc.ID)
 
 	// Topic: Inspecting the status
 
@@ -182,6 +182,13 @@ func NewAVSampleBufferVideoRenderer() AVSampleBufferVideoRenderer {
 	class := getAVSampleBufferVideoRendererClass()
 	rv := objc.Send[AVSampleBufferVideoRenderer](objc.ID(class.class), objc.Sel("new"))
 	return rv
+}
+
+// Deprecated: Use [NewAVSampleBufferVideoRenderer] instead.
+//
+//go:fix inline
+func NewSampleBufferVideoRenderer() AVSampleBufferVideoRenderer {
+	return NewAVSampleBufferVideoRenderer()
 }
 
 // Tells the video renderer to discard pending enqueued sample buffers.
@@ -352,11 +359,11 @@ func (s AVSampleBufferVideoRenderer) RequiresFlushToResumeDecoding() bool {
 }
 
 // See: https://developer.apple.com/documentation/avfoundation/avsamplebuffervideorenderer/presentationtimeexpectation-swift.property
-func (s AVSampleBufferVideoRenderer) PresentationTimeExpectation() objectivec.IObject {
+func (s AVSampleBufferVideoRenderer) PresentationTimeExpectation() objc.ID {
 	rv := objc.Send[objc.ID](s.ID, objc.Sel("presentationTimeExpectation"))
-	return objectivec.Object{ID: rv}
+	return rv
 }
-func (s AVSampleBufferVideoRenderer) SetPresentationTimeExpectation(value objectivec.IObject) {
+func (s AVSampleBufferVideoRenderer) SetPresentationTimeExpectation(value objc.ID) {
 	objc.Send[struct{}](s.ID, objc.Sel("setPresentationTimeExpectation:"), value)
 }
 

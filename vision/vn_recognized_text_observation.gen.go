@@ -105,6 +105,13 @@ func NewVNRecognizedTextObservation() VNRecognizedTextObservation {
 	return rv
 }
 
+// Deprecated: Use [NewVNRecognizedTextObservation] instead.
+//
+//go:fix inline
+func NewRecognizedTextObservation() VNRecognizedTextObservation {
+	return NewVNRecognizedTextObservation()
+}
+
 // Creates a rectangle observation from its corner points.
 //
 // requestRevision: The rectangle detector revision number. A higher revision indicates more
@@ -119,9 +126,16 @@ func NewVNRecognizedTextObservation() VNRecognizedTextObservation {
 // topRight: The upper-right corner point.
 //
 // See: https://developer.apple.com/documentation/Vision/VNRectangleObservation/init(requestRevision:topLeft:bottomLeft:bottomRight:topRight:)
-func NewRecognizedTextObservationRectangleObservationWithRequestRevisionTopLeftBottomLeftBottomRightTopRight(requestRevision uint, topLeft corefoundation.CGPoint, bottomLeft corefoundation.CGPoint, bottomRight corefoundation.CGPoint, topRight corefoundation.CGPoint) VNRecognizedTextObservation {
+func NewVNRecognizedTextObservationRectangleObservationWithRequestRevisionTopLeftBottomLeftBottomRightTopRight(requestRevision uint, topLeft corefoundation.CGPoint, bottomLeft corefoundation.CGPoint, bottomRight corefoundation.CGPoint, topRight corefoundation.CGPoint) VNRecognizedTextObservation {
 	rv := objc.Send[objc.ID](objc.ID(getVNRecognizedTextObservationClass().class), objc.Sel("rectangleObservationWithRequestRevision:topLeft:bottomLeft:bottomRight:topRight:"), requestRevision, topLeft, bottomLeft, bottomRight, topRight)
 	return VNRecognizedTextObservationFromID(rv)
+}
+
+// Deprecated: Use [NewVNRecognizedTextObservationRectangleObservationWithRequestRevisionTopLeftBottomLeftBottomRightTopRight] instead.
+//
+//go:fix inline
+func NewRecognizedTextObservationRectangleObservationWithRequestRevisionTopLeftBottomLeftBottomRightTopRight(requestRevision uint, topLeft corefoundation.CGPoint, bottomLeft corefoundation.CGPoint, bottomRight corefoundation.CGPoint, topRight corefoundation.CGPoint) VNRecognizedTextObservation {
+	return NewVNRecognizedTextObservationRectangleObservationWithRequestRevisionTopLeftBottomLeftBottomRightTopRight(requestRevision, topLeft, bottomLeft, bottomRight, topRight)
 }
 
 // Creates a rectangle observation from its corner points.
@@ -138,9 +152,16 @@ func NewRecognizedTextObservationRectangleObservationWithRequestRevisionTopLeftB
 // bottomLeft: The lower-left corner point.
 //
 // See: https://developer.apple.com/documentation/Vision/VNRectangleObservation/init(requestRevision:topLeft:topRight:bottomRight:bottomLeft:)
-func NewRecognizedTextObservationRectangleObservationWithRequestRevisionTopLeftTopRightBottomRightBottomLeft(requestRevision uint, topLeft corefoundation.CGPoint, topRight corefoundation.CGPoint, bottomRight corefoundation.CGPoint, bottomLeft corefoundation.CGPoint) VNRecognizedTextObservation {
+func NewVNRecognizedTextObservationRectangleObservationWithRequestRevisionTopLeftTopRightBottomRightBottomLeft(requestRevision uint, topLeft corefoundation.CGPoint, topRight corefoundation.CGPoint, bottomRight corefoundation.CGPoint, bottomLeft corefoundation.CGPoint) VNRecognizedTextObservation {
 	rv := objc.Send[objc.ID](objc.ID(getVNRecognizedTextObservationClass().class), objc.Sel("rectangleObservationWithRequestRevision:topLeft:topRight:bottomRight:bottomLeft:"), requestRevision, topLeft, topRight, bottomRight, bottomLeft)
 	return VNRecognizedTextObservationFromID(rv)
+}
+
+// Deprecated: Use [NewVNRecognizedTextObservationRectangleObservationWithRequestRevisionTopLeftTopRightBottomRightBottomLeft] instead.
+//
+//go:fix inline
+func NewRecognizedTextObservationRectangleObservationWithRequestRevisionTopLeftTopRightBottomRightBottomLeft(requestRevision uint, topLeft corefoundation.CGPoint, topRight corefoundation.CGPoint, bottomRight corefoundation.CGPoint, bottomLeft corefoundation.CGPoint) VNRecognizedTextObservation {
+	return NewVNRecognizedTextObservationRectangleObservationWithRequestRevisionTopLeftTopRightBottomRightBottomLeft(requestRevision, topLeft, topRight, bottomRight, bottomLeft)
 }
 
 // Creates an observation with a bounding box.
@@ -150,16 +171,30 @@ func NewRecognizedTextObservationRectangleObservationWithRequestRevisionTopLeftT
 // lower-left corner.
 //
 // See: https://developer.apple.com/documentation/Vision/VNDetectedObjectObservation/init(boundingBox:)
-func NewRecognizedTextObservationWithBoundingBox(boundingBox corefoundation.CGRect) VNRecognizedTextObservation {
+func NewVNRecognizedTextObservationWithBoundingBox(boundingBox corefoundation.CGRect) VNRecognizedTextObservation {
 	rv := objc.Send[objc.ID](objc.ID(getVNRecognizedTextObservationClass().class), objc.Sel("observationWithBoundingBox:"), boundingBox)
 	return VNRecognizedTextObservationFromID(rv)
 }
 
+// Deprecated: Use [NewVNRecognizedTextObservationWithBoundingBox] instead.
+//
+//go:fix inline
+func NewRecognizedTextObservationWithBoundingBox(boundingBox corefoundation.CGRect) VNRecognizedTextObservation {
+	return NewVNRecognizedTextObservationWithBoundingBox(boundingBox)
+}
+
 // See: https://developer.apple.com/documentation/Vision/VNObservation/init(coder:)
-func NewRecognizedTextObservationWithCoder(coder foundation.INSCoder) VNRecognizedTextObservation {
+func NewVNRecognizedTextObservationWithCoder(coder foundation.INSCoder) VNRecognizedTextObservation {
 	instance := getVNRecognizedTextObservationClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return VNRecognizedTextObservationFromID(rv)
+}
+
+// Deprecated: Use [NewVNRecognizedTextObservationWithCoder] instead.
+//
+//go:fix inline
+func NewRecognizedTextObservationWithCoder(coder foundation.INSCoder) VNRecognizedTextObservation {
+	return NewVNRecognizedTextObservationWithCoder(coder)
 }
 
 // Creates an observation with a revision number and bounding box.
@@ -171,9 +206,16 @@ func NewRecognizedTextObservationWithCoder(coder foundation.INSCoder) VNRecogniz
 // lower-left corner.
 //
 // See: https://developer.apple.com/documentation/Vision/VNDetectedObjectObservation/init(requestRevision:boundingBox:)
-func NewRecognizedTextObservationWithRequestRevisionBoundingBox(requestRevision uint, boundingBox corefoundation.CGRect) VNRecognizedTextObservation {
+func NewVNRecognizedTextObservationWithRequestRevisionBoundingBox(requestRevision uint, boundingBox corefoundation.CGRect) VNRecognizedTextObservation {
 	rv := objc.Send[objc.ID](objc.ID(getVNRecognizedTextObservationClass().class), objc.Sel("observationWithRequestRevision:boundingBox:"), requestRevision, boundingBox)
 	return VNRecognizedTextObservationFromID(rv)
+}
+
+// Deprecated: Use [NewVNRecognizedTextObservationWithRequestRevisionBoundingBox] instead.
+//
+//go:fix inline
+func NewRecognizedTextObservationWithRequestRevisionBoundingBox(requestRevision uint, boundingBox corefoundation.CGRect) VNRecognizedTextObservation {
+	return NewVNRecognizedTextObservationWithRequestRevisionBoundingBox(requestRevision, boundingBox)
 }
 
 // Requests the n top candidates for a recognized text string.

@@ -121,11 +121,25 @@ func NewFSPathURLResource() FSPathURLResource {
 	return rv
 }
 
+// Deprecated: Use [NewFSPathURLResource] instead.
+//
+//go:fix inline
+func NewPathURLResource() FSPathURLResource {
+	return NewFSPathURLResource()
+}
+
 // See: https://developer.apple.com/documentation/FSKit/FSResource/init(coder:)
-func NewPathURLResourceWithCoder(coder foundation.INSCoder) FSPathURLResource {
+func NewFSPathURLResourceWithCoder(coder foundation.INSCoder) FSPathURLResource {
 	instance := getFSPathURLResourceClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return FSPathURLResourceFromID(rv)
+}
+
+// Deprecated: Use [NewFSPathURLResourceWithCoder] instead.
+//
+//go:fix inline
+func NewPathURLResourceWithCoder(coder foundation.INSCoder) FSPathURLResource {
+	return NewFSPathURLResourceWithCoder(coder)
 }
 
 // Creates a path URL resource.
@@ -137,10 +151,17 @@ func NewPathURLResourceWithCoder(coder foundation.INSCoder) FSPathURLResource {
 // the contents of the URL.
 //
 // See: https://developer.apple.com/documentation/FSKit/FSPathURLResource/init(url:writable:)
-func NewPathURLResourceWithURLWritable(URL foundation.NSURL, writable bool) FSPathURLResource {
+func NewFSPathURLResourceWithURLWritable(URL foundation.NSURL, writable bool) FSPathURLResource {
 	instance := getFSPathURLResourceClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithURL:writable:"), URL, writable)
 	return FSPathURLResourceFromID(rv)
+}
+
+// Deprecated: Use [NewFSPathURLResourceWithURLWritable] instead.
+//
+//go:fix inline
+func NewPathURLResourceWithURLWritable(URL foundation.NSURL, writable bool) FSPathURLResource {
+	return NewFSPathURLResourceWithURLWritable(URL, writable)
 }
 
 // Creates a path URL resource.
@@ -161,7 +182,7 @@ func (p FSPathURLResource) InitWithURLWritable(URL foundation.NSURL, writable bo
 //
 // See: https://developer.apple.com/documentation/FSKit/FSPathURLResource/url
 func (p FSPathURLResource) Url() foundation.NSURL {
-	rv := objc.Send[objc.ID](p.ID, objc.Sel("URL"))
+	rv := objc.Send[objc.ID](p.ID, objc.Sel("url"))
 	return foundation.NSURLFromID(objc.ID(rv))
 }
 

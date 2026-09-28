@@ -85,3 +85,10 @@ func NewVZVirtioGraphicsScanout() VZVirtioGraphicsScanout {
 	rv := objc.Send[VZVirtioGraphicsScanout](objc.ID(class.class), objc.Sel("new"))
 	return rv
 }
+
+// Deprecated: Use [NewVZVirtioGraphicsScanout] instead.
+//
+//go:fix inline
+func NewVirtioGraphicsScanout() VZVirtioGraphicsScanout {
+	return NewVZVirtioGraphicsScanout()
+}

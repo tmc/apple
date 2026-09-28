@@ -84,3 +84,10 @@ func NewAVPlayerItemMediaDataCollector() AVPlayerItemMediaDataCollector {
 	rv := objc.Send[AVPlayerItemMediaDataCollector](objc.ID(class.class), objc.Sel("new"))
 	return rv
 }
+
+// Deprecated: Use [NewAVPlayerItemMediaDataCollector] instead.
+//
+//go:fix inline
+func NewPlayerItemMediaDataCollector() AVPlayerItemMediaDataCollector {
+	return NewAVPlayerItemMediaDataCollector()
+}

@@ -158,15 +158,16 @@ func (e CWEventType) String() string {
 	}
 }
 
+// Deprecated: Deprecated since macOS 11.0.
 // See: https://developer.apple.com/documentation/CoreWLAN/CWIBSSModeSecurity
 type CWIBSSModeSecurity int
 
 const (
-	// KCWIBSSModeSecurityNone: Open System authentication.
+	// Deprecated.
 	KCWIBSSModeSecurityNone CWIBSSModeSecurity = 0
-	// KCWIBSSModeSecurityWEP104: WPA Personal authentication.
+	// Deprecated.
 	KCWIBSSModeSecurityWEP104 CWIBSSModeSecurity = 2
-	// KCWIBSSModeSecurityWEP40: WEP security.
+	// Deprecated.
 	KCWIBSSModeSecurityWEP40 CWIBSSModeSecurity = 1
 )
 

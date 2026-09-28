@@ -167,6 +167,13 @@ func NewAVDelegatingPlaybackCoordinator() AVDelegatingPlaybackCoordinator {
 	return rv
 }
 
+// Deprecated: Use [NewAVDelegatingPlaybackCoordinator] instead.
+//
+//go:fix inline
+func NewDelegatingPlaybackCoordinator() AVDelegatingPlaybackCoordinator {
+	return NewAVDelegatingPlaybackCoordinator()
+}
+
 // Creates a playback coordinator for a custom playback object.
 //
 // playbackControlDelegate: The playback control delegate for the playback coordinator.
@@ -177,10 +184,17 @@ func NewAVDelegatingPlaybackCoordinator() AVDelegatingPlaybackCoordinator {
 // this class to coordinate playback of your customer player.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVDelegatingPlaybackCoordinator/init(playbackControlDelegate:)
-func NewDelegatingPlaybackCoordinatorWithPlaybackControlDelegate(playbackControlDelegate AVPlaybackCoordinatorPlaybackControlDelegate) AVDelegatingPlaybackCoordinator {
+func NewAVDelegatingPlaybackCoordinatorWithPlaybackControlDelegate(playbackControlDelegate AVPlaybackCoordinatorPlaybackControlDelegate) AVDelegatingPlaybackCoordinator {
 	instance := getAVDelegatingPlaybackCoordinatorClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithPlaybackControlDelegate:"), playbackControlDelegate)
 	return AVDelegatingPlaybackCoordinatorFromID(rv)
+}
+
+// Deprecated: Use [NewAVDelegatingPlaybackCoordinatorWithPlaybackControlDelegate] instead.
+//
+//go:fix inline
+func NewDelegatingPlaybackCoordinatorWithPlaybackControlDelegate(playbackControlDelegate AVPlaybackCoordinatorPlaybackControlDelegate) AVDelegatingPlaybackCoordinator {
+	return NewAVDelegatingPlaybackCoordinatorWithPlaybackControlDelegate(playbackControlDelegate)
 }
 
 // Creates a playback coordinator for a custom playback object.

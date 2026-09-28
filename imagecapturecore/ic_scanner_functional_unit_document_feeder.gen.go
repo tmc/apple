@@ -134,6 +134,13 @@ func NewICScannerFunctionalUnitDocumentFeeder() ICScannerFunctionalUnitDocumentF
 	return rv
 }
 
+// Deprecated: Use [NewICScannerFunctionalUnitDocumentFeeder] instead.
+//
+//go:fix inline
+func NewScannerFunctionalUnitDocumentFeeder() ICScannerFunctionalUnitDocumentFeeder {
+	return NewICScannerFunctionalUnitDocumentFeeder()
+}
+
 // See: https://developer.apple.com/documentation/ImageCaptureCore/ICScannerFunctionalUnitDocumentFeeder/documentLoaded
 func (s ICScannerFunctionalUnitDocumentFeeder) DocumentLoaded() bool {
 	rv := objc.Send[bool](s.ID, objc.Sel("documentLoaded"))

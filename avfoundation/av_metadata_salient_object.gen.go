@@ -88,3 +88,10 @@ func NewAVMetadataSalientObject() AVMetadataSalientObject {
 	rv := objc.Send[AVMetadataSalientObject](objc.ID(class.class), objc.Sel("new"))
 	return rv
 }
+
+// Deprecated: Use [NewAVMetadataSalientObject] instead.
+//
+//go:fix inline
+func NewMetadataSalientObject() AVMetadataSalientObject {
+	return NewAVMetadataSalientObject()
+}

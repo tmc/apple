@@ -109,6 +109,13 @@ func NewAVDelegatingPlaybackCoordinatorBufferingCommand() AVDelegatingPlaybackCo
 	return rv
 }
 
+// Deprecated: Use [NewAVDelegatingPlaybackCoordinatorBufferingCommand] instead.
+//
+//go:fix inline
+func NewDelegatingPlaybackCoordinatorBufferingCommand() AVDelegatingPlaybackCoordinatorBufferingCommand {
+	return NewAVDelegatingPlaybackCoordinatorBufferingCommand()
+}
+
 // The rate at which the coordinator expects the current item to play.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVDelegatingPlaybackCoordinatorBufferingCommand/anticipatedPlaybackRate

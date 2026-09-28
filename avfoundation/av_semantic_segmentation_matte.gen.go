@@ -146,6 +146,13 @@ func NewAVSemanticSegmentationMatte() AVSemanticSegmentationMatte {
 	return rv
 }
 
+// Deprecated: Use [NewAVSemanticSegmentationMatte] instead.
+//
+//go:fix inline
+func NewSemanticSegmentationMatte() AVSemanticSegmentationMatte {
+	return NewAVSemanticSegmentationMatte()
+}
+
 // Returns a new semantic segmentation matte instance from auxiliary image
 // information in an image file.
 //
@@ -163,7 +170,7 @@ func NewAVSemanticSegmentationMatte() AVSemanticSegmentationMatte {
 // See: https://developer.apple.com/documentation/AVFoundation/AVSemanticSegmentationMatte/init(fromImageSourceAuxiliaryDataType:dictionaryRepresentation:)
 //
 // [CGImageSourceCopyAuxiliaryDataInfoAtIndex(_:_:_:)]: https://developer.apple.com/documentation/ImageIO/CGImageSourceCopyAuxiliaryDataInfoAtIndex(_:_:_:)
-func NewSemanticSegmentationMatteFromImageSourceAuxiliaryDataTypeDictionaryRepresentationError(imageSourceAuxiliaryDataType corefoundation.CFStringRef, imageSourceAuxiliaryDataInfoDictionary foundation.INSDictionary) (AVSemanticSegmentationMatte, error) {
+func NewAVSemanticSegmentationMatteFromImageSourceAuxiliaryDataTypeDictionaryRepresentationError(imageSourceAuxiliaryDataType corefoundation.CFStringRef, imageSourceAuxiliaryDataInfoDictionary foundation.INSDictionary) (AVSemanticSegmentationMatte, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](objc.ID(getAVSemanticSegmentationMatteClass().class), objc.Sel("semanticSegmentationMatteFromImageSourceAuxiliaryDataType:dictionaryRepresentation:error:"), imageSourceAuxiliaryDataType, imageSourceAuxiliaryDataInfoDictionary, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
@@ -174,6 +181,13 @@ func NewSemanticSegmentationMatteFromImageSourceAuxiliaryDataTypeDictionaryRepre
 		return AVSemanticSegmentationMatte{}, objc.ErrInitFailed
 	}
 	return AVSemanticSegmentationMatteFromID(rv), nil
+}
+
+// Deprecated: Use [NewAVSemanticSegmentationMatteFromImageSourceAuxiliaryDataTypeDictionaryRepresentationError] instead.
+//
+//go:fix inline
+func NewSemanticSegmentationMatteFromImageSourceAuxiliaryDataTypeDictionaryRepresentationError(imageSourceAuxiliaryDataType corefoundation.CFStringRef, imageSourceAuxiliaryDataInfoDictionary foundation.INSDictionary) (AVSemanticSegmentationMatte, error) {
+	return NewAVSemanticSegmentationMatteFromImageSourceAuxiliaryDataTypeDictionaryRepresentationError(imageSourceAuxiliaryDataType, imageSourceAuxiliaryDataInfoDictionary)
 }
 
 // Returns a semantic segmentation matte instance that wraps the replacement

@@ -152,6 +152,13 @@ func NewVZLinuxBootLoader() VZLinuxBootLoader {
 	return rv
 }
 
+// Deprecated: Use [NewVZLinuxBootLoader] instead.
+//
+//go:fix inline
+func NewLinuxBootLoader() VZLinuxBootLoader {
+	return NewVZLinuxBootLoader()
+}
+
 // Creates a boot loader that launches the Linux kernel at the specified URL.
 //
 // kernelURL: The location of a Linux kernel on the local file system.
@@ -161,10 +168,17 @@ func NewVZLinuxBootLoader() VZLinuxBootLoader {
 // A boot loader object for the specified Linux kernel.
 //
 // See: https://developer.apple.com/documentation/Virtualization/VZLinuxBootLoader/init(kernelURL:)
-func NewLinuxBootLoaderWithKernelURL(kernelURL foundation.NSURL) VZLinuxBootLoader {
+func NewVZLinuxBootLoaderWithKernelURL(kernelURL foundation.NSURL) VZLinuxBootLoader {
 	instance := getVZLinuxBootLoaderClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithKernelURL:"), kernelURL)
 	return VZLinuxBootLoaderFromID(rv)
+}
+
+// Deprecated: Use [NewVZLinuxBootLoaderWithKernelURL] instead.
+//
+//go:fix inline
+func NewLinuxBootLoaderWithKernelURL(kernelURL foundation.NSURL) VZLinuxBootLoader {
+	return NewVZLinuxBootLoaderWithKernelURL(kernelURL)
 }
 
 // Creates a boot loader that launches the Linux kernel at the specified URL.

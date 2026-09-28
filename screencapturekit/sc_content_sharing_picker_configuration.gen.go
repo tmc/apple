@@ -123,6 +123,13 @@ func NewSCContentSharingPickerConfiguration() SCContentSharingPickerConfiguratio
 	return rv
 }
 
+// Deprecated: Use [NewSCContentSharingPickerConfiguration] instead.
+//
+//go:fix inline
+func NewContentSharingPickerConfiguration() SCContentSharingPickerConfiguration {
+	return NewSCContentSharingPickerConfiguration()
+}
+
 // The content-selection modes supported by the picker.
 //
 // # Discussion

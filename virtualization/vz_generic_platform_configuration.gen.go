@@ -107,6 +107,13 @@ func NewVZGenericPlatformConfiguration() VZGenericPlatformConfiguration {
 	return rv
 }
 
+// Deprecated: Use [NewVZGenericPlatformConfiguration] instead.
+//
+//go:fix inline
+func NewGenericPlatformConfiguration() VZGenericPlatformConfiguration {
+	return NewVZGenericPlatformConfiguration()
+}
+
 // A value that represents a unique identifier for the virtual machine.
 //
 // See: https://developer.apple.com/documentation/Virtualization/VZGenericPlatformConfiguration/machineIdentifier

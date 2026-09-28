@@ -144,6 +144,13 @@ func NewVZGraphicsDisplay() VZGraphicsDisplay {
 	return rv
 }
 
+// Deprecated: Use [NewVZGraphicsDisplay] instead.
+//
+//go:fix inline
+func NewGraphicsDisplay() VZGraphicsDisplay {
+	return NewVZGraphicsDisplay()
+}
+
 // Adds an observer to notify about display configuration changes.
 //
 // observer: The new observer the framework notifies about display configuration

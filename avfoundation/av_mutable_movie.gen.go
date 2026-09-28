@@ -87,6 +87,7 @@ func (ac AVMutableMovieClass) Alloc() AVMutableMovie {
 //   - [AVMutableMovie.SetTimescale]
 //   - [AVMutableMovie.InterleavingPeriod]: A time period indicating the duration for interleaving runs of samples for each track.
 //   - [AVMutableMovie.SetInterleavingPeriod]
+//   - [AVMutableMovie.SetDefaultMediaDataStorage]: The default storage container for media data that you add to a movie.
 //
 // # Accessing tracks
 //
@@ -94,10 +95,6 @@ func (ac AVMutableMovieClass) Alloc() AVMutableMovie {
 //   - [AVMutableMovie.TracksWithMediaType]: Retrieves tracks in the movie that present media of the specified type.
 //   - [AVMutableMovie.TracksWithMediaCharacteristic]: Retrieve tracks in the movie that present media of the specified characteristic.
 //   - [AVMutableMovie.UnusedTrackID]: Returns an identifier that no other tracks in the asset use.
-//
-// # Accessing track groups
-//
-//   - [AVMutableMovie.TrackGroups]: The track groups an asset contains.
 //
 // # Managing tracks
 //
@@ -113,21 +110,10 @@ func (ac AVMutableMovieClass) Alloc() AVMutableMovie {
 //   - [AVMutableMovie.ScaleTimeRangeToDuration]: Changes the duration of a time range in a movie.
 //   - [AVMutableMovie.RemoveTimeRange]: Removes the specified time range from a movie.
 //
-// # Accessing duration and timing
-//
-//   - [AVMutableMovie.Duration]: A time value that indicates the asset’s duration.
-//   - [AVMutableMovie.ProvidesPreciseDurationAndTiming]: A Boolean value that indicates whether the asset provides precise duration and timing.
-//   - [AVMutableMovie.MinimumTimeOffsetFromLive]: A time value that indicates how closely playback follows the latest live stream content.
-//
 // # Accessing metadata
 //
-//   - [AVMutableMovie.Metadata]: An array of metadata items for all metadata identifiers for which a value is available.
-//   - [AVMutableMovie.SetMetadata]
-//   - [AVMutableMovie.CommonMetadata]: The metadata items an asset contains for common metadata identifiers that provide a value.
-//   - [AVMutableMovie.AvailableMetadataFormats]: The metadata formats this asset contains.
+//   - [AVMutableMovie.SetMetadata]: An array of metadata items for all metadata identifiers for which a value is available.
 //   - [AVMutableMovie.MetadataForFormat]: Returns an array of metadata items from the container with the specified format.
-//   - [AVMutableMovie.CreationDate]: A metadata item that indicates the asset’s creation date.
-//   - [AVMutableMovie.Lyrics]: The lyrics of the asset in a language suitable for the current locale.
 //
 // # Determining suitability
 //
@@ -139,35 +125,18 @@ func (ac AVMutableMovieClass) Alloc() AVMutableMovie {
 //
 // # Inspecting preferences
 //
-//   - [AVMutableMovie.PreferredRate]: The asset’s rate preference for playing its media.
-//   - [AVMutableMovie.SetPreferredRate]
-//   - [AVMutableMovie.PreferredVolume]: The asset’s volume preference for playing its audible media.
-//   - [AVMutableMovie.SetPreferredVolume]
-//   - [AVMutableMovie.PreferredTransform]: The asset’s transform preference to apply to its visual content during presentation or processing.
-//   - [AVMutableMovie.SetPreferredTransform]
-//   - [AVMutableMovie.PreferredMediaSelection]: The default media selections for this asset’s media selection groups.
+//   - [AVMutableMovie.SetPreferredRate]: The asset’s rate preference for playing its media.
+//   - [AVMutableMovie.SetPreferredVolume]: The asset’s volume preference for playing its audible media.
+//   - [AVMutableMovie.SetPreferredTransform]: The asset’s transform preference to apply to its visual content during presentation or processing.
 //
 // # Accessing media selections
 //
-//   - [AVMutableMovie.AllMediaSelections]: The array of available media selections for this asset.
-//   - [AVMutableMovie.AvailableMediaCharacteristicsWithMediaSelectionOptions]: An array of media characteristics for which a media selection option is available.
 //   - [AVMutableMovie.MediaSelectionGroupForMediaCharacteristic]: Returns a media selection group that contains one or more options with the specified media characteristic.
 //
 // # Accessing chapter metadata
 //
-//   - [AVMutableMovie.AvailableChapterLocales]: The locales of the asset’s chapter metadata.
 //   - [AVMutableMovie.ChapterMetadataGroupsBestMatchingPreferredLanguages]: Returns an array of chapters with a locale that best matches the list of preferred languages.
 //   - [AVMutableMovie.ChapterMetadataGroupsWithTitleLocaleContainingItemsWithCommonKeys]: Returns an array of chapters that contain the specified title locale and common keys.
-//
-// # Determining content protections
-//
-//   - [AVMutableMovie.HasProtectedContent]: A Boolean value that indicates whether the asset contains protected content.
-//
-// # Determining fragment support
-//
-//   - [AVMutableMovie.CanContainFragments]: A Boolean value that indicates whether you can extend the asset by fragments.
-//   - [AVMutableMovie.ContainsFragments]: A Boolean value that indicates whether at least one movie fragment extends the asset.
-//   - [AVMutableMovie.OverallDurationHint]: The total duration of fragments that currently exist, or may exist in the future.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVMutableMovie
 //
@@ -203,6 +172,7 @@ func AVMutableMovieFromID(id objc.ID) AVMutableMovie {
 //   - [IAVMutableMovie.SetTimescale]
 //   - [IAVMutableMovie.InterleavingPeriod]: A time period indicating the duration for interleaving runs of samples for each track.
 //   - [IAVMutableMovie.SetInterleavingPeriod]
+//   - [IAVMutableMovie.SetDefaultMediaDataStorage]: The default storage container for media data that you add to a movie.
 //
 // # Accessing tracks
 //
@@ -210,10 +180,6 @@ func AVMutableMovieFromID(id objc.ID) AVMutableMovie {
 //   - [IAVMutableMovie.TracksWithMediaType]: Retrieves tracks in the movie that present media of the specified type.
 //   - [IAVMutableMovie.TracksWithMediaCharacteristic]: Retrieve tracks in the movie that present media of the specified characteristic.
 //   - [IAVMutableMovie.UnusedTrackID]: Returns an identifier that no other tracks in the asset use.
-//
-// # Accessing track groups
-//
-//   - [IAVMutableMovie.TrackGroups]: The track groups an asset contains.
 //
 // # Managing tracks
 //
@@ -229,21 +195,10 @@ func AVMutableMovieFromID(id objc.ID) AVMutableMovie {
 //   - [IAVMutableMovie.ScaleTimeRangeToDuration]: Changes the duration of a time range in a movie.
 //   - [IAVMutableMovie.RemoveTimeRange]: Removes the specified time range from a movie.
 //
-// # Accessing duration and timing
-//
-//   - [IAVMutableMovie.Duration]: A time value that indicates the asset’s duration.
-//   - [IAVMutableMovie.ProvidesPreciseDurationAndTiming]: A Boolean value that indicates whether the asset provides precise duration and timing.
-//   - [IAVMutableMovie.MinimumTimeOffsetFromLive]: A time value that indicates how closely playback follows the latest live stream content.
-//
 // # Accessing metadata
 //
-//   - [IAVMutableMovie.Metadata]: An array of metadata items for all metadata identifiers for which a value is available.
-//   - [IAVMutableMovie.SetMetadata]
-//   - [IAVMutableMovie.CommonMetadata]: The metadata items an asset contains for common metadata identifiers that provide a value.
-//   - [IAVMutableMovie.AvailableMetadataFormats]: The metadata formats this asset contains.
+//   - [IAVMutableMovie.SetMetadata]: An array of metadata items for all metadata identifiers for which a value is available.
 //   - [IAVMutableMovie.MetadataForFormat]: Returns an array of metadata items from the container with the specified format.
-//   - [IAVMutableMovie.CreationDate]: A metadata item that indicates the asset’s creation date.
-//   - [IAVMutableMovie.Lyrics]: The lyrics of the asset in a language suitable for the current locale.
 //
 // # Determining suitability
 //
@@ -255,35 +210,18 @@ func AVMutableMovieFromID(id objc.ID) AVMutableMovie {
 //
 // # Inspecting preferences
 //
-//   - [IAVMutableMovie.PreferredRate]: The asset’s rate preference for playing its media.
-//   - [IAVMutableMovie.SetPreferredRate]
-//   - [IAVMutableMovie.PreferredVolume]: The asset’s volume preference for playing its audible media.
-//   - [IAVMutableMovie.SetPreferredVolume]
-//   - [IAVMutableMovie.PreferredTransform]: The asset’s transform preference to apply to its visual content during presentation or processing.
-//   - [IAVMutableMovie.SetPreferredTransform]
-//   - [IAVMutableMovie.PreferredMediaSelection]: The default media selections for this asset’s media selection groups.
+//   - [IAVMutableMovie.SetPreferredRate]: The asset’s rate preference for playing its media.
+//   - [IAVMutableMovie.SetPreferredVolume]: The asset’s volume preference for playing its audible media.
+//   - [IAVMutableMovie.SetPreferredTransform]: The asset’s transform preference to apply to its visual content during presentation or processing.
 //
 // # Accessing media selections
 //
-//   - [IAVMutableMovie.AllMediaSelections]: The array of available media selections for this asset.
-//   - [IAVMutableMovie.AvailableMediaCharacteristicsWithMediaSelectionOptions]: An array of media characteristics for which a media selection option is available.
 //   - [IAVMutableMovie.MediaSelectionGroupForMediaCharacteristic]: Returns a media selection group that contains one or more options with the specified media characteristic.
 //
 // # Accessing chapter metadata
 //
-//   - [IAVMutableMovie.AvailableChapterLocales]: The locales of the asset’s chapter metadata.
 //   - [IAVMutableMovie.ChapterMetadataGroupsBestMatchingPreferredLanguages]: Returns an array of chapters with a locale that best matches the list of preferred languages.
 //   - [IAVMutableMovie.ChapterMetadataGroupsWithTitleLocaleContainingItemsWithCommonKeys]: Returns an array of chapters that contain the specified title locale and common keys.
-//
-// # Determining content protections
-//
-//   - [IAVMutableMovie.HasProtectedContent]: A Boolean value that indicates whether the asset contains protected content.
-//
-// # Determining fragment support
-//
-//   - [IAVMutableMovie.CanContainFragments]: A Boolean value that indicates whether you can extend the asset by fragments.
-//   - [IAVMutableMovie.ContainsFragments]: A Boolean value that indicates whether at least one movie fragment extends the asset.
-//   - [IAVMutableMovie.OverallDurationHint]: The total duration of fragments that currently exist, or may exist in the future.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVMutableMovie
 type IAVMutableMovie interface {
@@ -309,6 +247,8 @@ type IAVMutableMovie interface {
 	// A time period indicating the duration for interleaving runs of samples for each track.
 	InterleavingPeriod() coremedia.CMTime
 	SetInterleavingPeriod(value coremedia.CMTime)
+	// The default storage container for media data that you add to a movie.
+	SetDefaultMediaDataStorage(value IAVMediaDataStorage)
 
 	// Topic: Accessing tracks
 
@@ -320,11 +260,6 @@ type IAVMutableMovie interface {
 	TracksWithMediaCharacteristic(mediaCharacteristic AVMediaCharacteristic) []AVMutableMovieTrack
 	// Returns an identifier that no other tracks in the asset use.
 	UnusedTrackID() coremedia.CMPersistentTrackID
-
-	// Topic: Accessing track groups
-
-	// The track groups an asset contains.
-	TrackGroups() []AVAssetTrackGroup
 
 	// Topic: Managing tracks
 
@@ -348,30 +283,12 @@ type IAVMutableMovie interface {
 	// Removes the specified time range from a movie.
 	RemoveTimeRange(timeRange coremedia.CMTimeRange)
 
-	// Topic: Accessing duration and timing
-
-	// A time value that indicates the asset’s duration.
-	Duration() coremedia.CMTime
-	// A Boolean value that indicates whether the asset provides precise duration and timing.
-	ProvidesPreciseDurationAndTiming() bool
-	// A time value that indicates how closely playback follows the latest live stream content.
-	MinimumTimeOffsetFromLive() coremedia.CMTime
-
 	// Topic: Accessing metadata
 
 	// An array of metadata items for all metadata identifiers for which a value is available.
-	Metadata() []AVMetadataItem
 	SetMetadata(value []AVMetadataItem)
-	// The metadata items an asset contains for common metadata identifiers that provide a value.
-	CommonMetadata() []AVMetadataItem
-	// The metadata formats this asset contains.
-	AvailableMetadataFormats() []AVMetadataFormat
 	// Returns an array of metadata items from the container with the specified format.
 	MetadataForFormat(format AVMetadataFormat) []AVMetadataItem
-	// A metadata item that indicates the asset’s creation date.
-	CreationDate() IAVMetadataItem
-	// The lyrics of the asset in a language suitable for the current locale.
-	Lyrics() string
 
 	// Topic: Determining suitability
 
@@ -389,48 +306,23 @@ type IAVMutableMovie interface {
 	// Topic: Inspecting preferences
 
 	// The asset’s rate preference for playing its media.
-	PreferredRate() float32
 	SetPreferredRate(value float32)
 	// The asset’s volume preference for playing its audible media.
-	PreferredVolume() float32
 	SetPreferredVolume(value float32)
 	// The asset’s transform preference to apply to its visual content during presentation or processing.
-	PreferredTransform() corefoundation.CGAffineTransform
 	SetPreferredTransform(value corefoundation.CGAffineTransform)
-	// The default media selections for this asset’s media selection groups.
-	PreferredMediaSelection() IAVMediaSelection
 
 	// Topic: Accessing media selections
 
-	// The array of available media selections for this asset.
-	AllMediaSelections() []AVMediaSelection
-	// An array of media characteristics for which a media selection option is available.
-	AvailableMediaCharacteristicsWithMediaSelectionOptions() []AVMediaCharacteristic
 	// Returns a media selection group that contains one or more options with the specified media characteristic.
 	MediaSelectionGroupForMediaCharacteristic(mediaCharacteristic AVMediaCharacteristic) IAVMediaSelectionGroup
 
 	// Topic: Accessing chapter metadata
 
-	// The locales of the asset’s chapter metadata.
-	AvailableChapterLocales() []foundation.NSLocale
 	// Returns an array of chapters with a locale that best matches the list of preferred languages.
 	ChapterMetadataGroupsBestMatchingPreferredLanguages(preferredLanguages []string) []AVTimedMetadataGroup
 	// Returns an array of chapters that contain the specified title locale and common keys.
 	ChapterMetadataGroupsWithTitleLocaleContainingItemsWithCommonKeys(locale foundation.NSLocale, commonKeys []string) []AVTimedMetadataGroup
-
-	// Topic: Determining content protections
-
-	// A Boolean value that indicates whether the asset contains protected content.
-	HasProtectedContent() bool
-
-	// Topic: Determining fragment support
-
-	// A Boolean value that indicates whether you can extend the asset by fragments.
-	CanContainFragments() bool
-	// A Boolean value that indicates whether at least one movie fragment extends the asset.
-	ContainsFragments() bool
-	// The total duration of fragments that currently exist, or may exist in the future.
-	OverallDurationHint() coremedia.CMTime
 }
 
 // Init initializes the instance.
@@ -452,14 +344,28 @@ func NewAVMutableMovie() AVMutableMovie {
 	return rv
 }
 
+// Deprecated: Use [NewAVMutableMovie] instead.
+//
+//go:fix inline
+func NewMutableMovie() AVMutableMovie {
+	return NewAVMutableMovie()
+}
+
 // Creates an asset that models the media at the specified URL.
 //
 // URL: A URL to a local, remote, or HTTP Live Streaming media resource.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVAsset/init(url:)
-func NewMutableMovieAssetWithURL(URL foundation.NSURL) AVMutableMovie {
+func NewAVMutableMovieAssetWithURL(URL foundation.NSURL) AVMutableMovie {
 	rv := objc.Send[objc.ID](objc.ID(getAVMutableMovieClass().class), objc.Sel("assetWithURL:"), URL)
 	return AVMutableMovieFromID(rv)
+}
+
+// Deprecated: Use [NewAVMutableMovieAssetWithURL] instead.
+//
+//go:fix inline
+func NewMutableMovieAssetWithURL(URL foundation.NSURL) AVMutableMovie {
+	return NewAVMutableMovieAssetWithURL(URL)
 }
 
 // Creates a movie object from a movie file’s data.
@@ -474,10 +380,17 @@ func NewMutableMovieAssetWithURL(URL foundation.NSURL) AVMutableMovie {
 // files, which can include movies that the pasteboard contains.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVMovie/init(data:options:)
-func NewMutableMovieWithDataOptions(data foundation.NSData, options foundation.INSDictionary) AVMutableMovie {
+func NewAVMutableMovieWithDataOptions(data foundation.NSData, options foundation.INSDictionary) AVMutableMovie {
 	instance := getAVMutableMovieClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithData:options:"), data, options)
 	return AVMutableMovieFromID(rv)
+}
+
+// Deprecated: Use [NewAVMutableMovieWithDataOptions] instead.
+//
+//go:fix inline
+func NewMutableMovieWithDataOptions(data foundation.NSData, options foundation.INSDictionary) AVMutableMovie {
+	return NewAVMutableMovieWithDataOptions(data, options)
 }
 
 // Creates a mutable movie object from a movie stored in a data object.
@@ -503,7 +416,7 @@ func NewMutableMovieWithDataOptions(data foundation.NSData, options foundation.I
 // files, which can include movies on the pasteboard.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVMutableMovie/init(data:options:error:)
-func NewMutableMovieWithDataOptionsError(data foundation.NSData, options foundation.INSDictionary) (AVMutableMovie, error) {
+func NewAVMutableMovieWithDataOptionsError(data foundation.NSData, options foundation.INSDictionary) (AVMutableMovie, error) {
 	var errorPtr objc.ID
 	instance := getAVMutableMovieClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithData:options:error:"), data, options, unsafe.Pointer(&errorPtr))
@@ -515,6 +428,13 @@ func NewMutableMovieWithDataOptionsError(data foundation.NSData, options foundat
 		return AVMutableMovie{}, objc.ErrInitFailed
 	}
 	return AVMutableMovieFromID(rv), nil
+}
+
+// Deprecated: Use [NewAVMutableMovieWithDataOptionsError] instead.
+//
+//go:fix inline
+func NewMutableMovieWithDataOptionsError(data foundation.NSData, options foundation.INSDictionary) (AVMutableMovie, error) {
+	return NewAVMutableMovieWithDataOptionsError(data, options)
 }
 
 // Creates a mutable movie object without tracks.
@@ -537,7 +457,7 @@ func NewMutableMovieWithDataOptionsError(data foundation.NSData, options foundat
 // properties to indicate where the sample data should be written.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVMutableMovie/init(settingsFrom:options:)
-func NewMutableMovieWithSettingsFromMovieOptionsError(movie IAVMovie, options foundation.INSDictionary) (AVMutableMovie, error) {
+func NewAVMutableMovieWithSettingsFromMovieOptionsError(movie IAVMovie, options foundation.INSDictionary) (AVMutableMovie, error) {
 	var errorPtr objc.ID
 	instance := getAVMutableMovieClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithSettingsFromMovie:options:error:"), movie, options, unsafe.Pointer(&errorPtr))
@@ -549,6 +469,13 @@ func NewMutableMovieWithSettingsFromMovieOptionsError(movie IAVMovie, options fo
 		return AVMutableMovie{}, objc.ErrInitFailed
 	}
 	return AVMutableMovieFromID(rv), nil
+}
+
+// Deprecated: Use [NewAVMutableMovieWithSettingsFromMovieOptionsError] instead.
+//
+//go:fix inline
+func NewMutableMovieWithSettingsFromMovieOptionsError(movie IAVMovie, options foundation.INSDictionary) (AVMutableMovie, error) {
+	return NewAVMutableMovieWithSettingsFromMovieOptionsError(movie, options)
 }
 
 // Creates a movie object from a movie header stored in a QuickTime movie file
@@ -564,10 +491,17 @@ func NewMutableMovieWithSettingsFromMovieOptionsError(movie IAVMovie, options fo
 // and any associated [AVMovieTrack.MediaDataStorage] properties are `nil`.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVMovie/init(url:options:)
-func NewMutableMovieWithURLOptions(URL foundation.NSURL, options foundation.INSDictionary) AVMutableMovie {
+func NewAVMutableMovieWithURLOptions(URL foundation.NSURL, options foundation.INSDictionary) AVMutableMovie {
 	instance := getAVMutableMovieClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithURL:options:"), URL, options)
 	return AVMutableMovieFromID(rv)
+}
+
+// Deprecated: Use [NewAVMutableMovieWithURLOptions] instead.
+//
+//go:fix inline
+func NewMutableMovieWithURLOptions(URL foundation.NSURL, options foundation.INSDictionary) AVMutableMovie {
+	return NewAVMutableMovieWithURLOptions(URL, options)
 }
 
 // Creates a mutable movie object from a movie header stored in a QuickTime
@@ -591,7 +525,7 @@ func NewMutableMovieWithURLOptions(URL foundation.NSURL, options foundation.INSD
 // properties to indicate where the sample data should be written.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVMutableMovie/init(url:options:error:)
-func NewMutableMovieWithURLOptionsError(URL foundation.NSURL, options foundation.INSDictionary) (AVMutableMovie, error) {
+func NewAVMutableMovieWithURLOptionsError(URL foundation.NSURL, options foundation.INSDictionary) (AVMutableMovie, error) {
 	var errorPtr objc.ID
 	instance := getAVMutableMovieClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithURL:options:error:"), URL, options, unsafe.Pointer(&errorPtr))
@@ -603,6 +537,13 @@ func NewMutableMovieWithURLOptionsError(URL foundation.NSURL, options foundation
 		return AVMutableMovie{}, objc.ErrInitFailed
 	}
 	return AVMutableMovieFromID(rv), nil
+}
+
+// Deprecated: Use [NewAVMutableMovieWithURLOptionsError] instead.
+//
+//go:fix inline
+func NewMutableMovieWithURLOptionsError(URL foundation.NSURL, options foundation.INSDictionary) (AVMutableMovie, error) {
+	return NewAVMutableMovieWithURLOptionsError(URL, options)
 }
 
 // Creates a mutable movie object from a movie header stored in a QuickTime
@@ -949,11 +890,9 @@ func (m AVMutableMovie) RemoveTimeRange(timeRange coremedia.CMTimeRange) {
 // [AVMetadataItemClass.MetadataItemsFromArrayWithLocale].
 //
 // You can call this method without blocking the current thread after you’ve
-// asynchronously loaded the [availableMetadataFormats] property.
+// asynchronously loaded the [AVAsset.AvailableMetadataFormats] property.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVMutableMovie/metadata(forFormat:)
-//
-// [availableMetadataFormats]: https://developer.apple.com/documentation/AVFoundation/AVAsset/availableMetadataFormats
 func (m AVMutableMovie) MetadataForFormat(format AVMetadataFormat) []AVMetadataItem {
 	rv := objc.Send[[]objc.ID](m.ID, objc.Sel("metadataForFormat:"), objc.String(string(format)))
 	return objc.ConvertSlice(rv, func(id objc.ID) AVMetadataItem {
@@ -988,14 +927,13 @@ func (m AVMutableMovie) MetadataForFormat(format AVMetadataFormat) []AVMetadataI
 //
 // You can call this method without blocking the current thread after you’ve
 // asynchronously loaded the
-// [availableMediaCharacteristicsWithMediaSelectionOptions] property.
+// [AVAsset.AvailableMediaCharacteristicsWithMediaSelectionOptions] property.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVMutableMovie/mediaSelectionGroup(forMediaCharacteristic:)
 //
 // [audible]: https://developer.apple.com/documentation/AVFoundation/AVMediaCharacteristic/audible
 // [legible]: https://developer.apple.com/documentation/AVFoundation/AVMediaCharacteristic/legible
 // [visual]: https://developer.apple.com/documentation/AVFoundation/AVMediaCharacteristic/visual
-// [availableMediaCharacteristicsWithMediaSelectionOptions]: https://developer.apple.com/documentation/AVFoundation/AVAsset/availableMediaCharacteristicsWithMediaSelectionOptions
 func (m AVMutableMovie) MediaSelectionGroupForMediaCharacteristic(mediaCharacteristic AVMediaCharacteristic) IAVMediaSelectionGroup {
 	rv := objc.Send[objc.ID](m.ID, objc.Sel("mediaSelectionGroupForMediaCharacteristic:"), objc.String(string(mediaCharacteristic)))
 	return AVMediaSelectionGroupFromID(rv)
@@ -1035,13 +973,12 @@ func (m AVMutableMovie) MediaSelectionGroupForMediaCharacteristic(mediaCharacter
 // [AVMetadataItemClass.MetadataItemsFromArrayWithLocale] method.
 //
 // This method is callable without blocking the current thread after you’ve
-// asynchronously loaded the [availableChapterLocales] property.
+// asynchronously loaded the [AVAsset.AvailableChapterLocales] property.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVMutableMovie/chapterMetadataGroups(bestMatchingPreferredLanguages:)
 //
 // [NSLocale]: https://developer.apple.com/documentation/Foundation/NSLocale
 // [preferredLanguages]: https://developer.apple.com/documentation/Foundation/NSLocale/preferredLanguages
-// [availableChapterLocales]: https://developer.apple.com/documentation/AVFoundation/AVAsset/availableChapterLocales
 // [commonKeyArtwork]: https://developer.apple.com/documentation/AVFoundation/AVMetadataKey/commonKeyArtwork
 func (m AVMutableMovie) ChapterMetadataGroupsBestMatchingPreferredLanguages(preferredLanguages []string) []AVTimedMetadataGroup {
 	rv := objc.Send[[]objc.ID](m.ID, objc.Sel("chapterMetadataGroupsBestMatchingPreferredLanguages:"), objectivec.StringSliceToNSArray(preferredLanguages))
@@ -1241,154 +1178,18 @@ func (m AVMutableMovie) SetInterleavingPeriod(value coremedia.CMTime) {
 	objc.Send[struct{}](m.ID, objc.Sel("setInterleavingPeriod:"), value)
 }
 
-// The track groups an asset contains.
+// SetDefaultMediaDataStorage sets the defaultMediaDataStorage property. The superclass provides its getter.
 //
-// # Discussion
-//
-// This value is an empty array if the composition has no track groups.
-//
-// See: https://developer.apple.com/documentation/AVFoundation/AVMutableMovie/trackGroups
-func (m AVMutableMovie) TrackGroups() []AVAssetTrackGroup {
-	rv := objc.Send[[]objc.ID](m.ID, objc.Sel("trackGroups"))
-	return objc.ConvertSlice(rv, func(id objc.ID) AVAssetTrackGroup {
-		return AVAssetTrackGroupFromID(id)
-	})
+// See: https://developer.apple.com/documentation/AVFoundation/AVMutableMovie/defaultMediaDataStorage
+func (m AVMutableMovie) SetDefaultMediaDataStorage(value IAVMediaDataStorage) {
+	objc.Send[struct{}](m.ID, objc.Sel("setDefaultMediaDataStorage:"), value)
 }
 
-// A time value that indicates the asset’s duration.
-//
-// # Discussion
-//
-// If you initialized the composition’s assets by passing the
-// [AVURLAssetPreferPreciseDurationAndTimingKey] initialization option, this
-// property value provides precise duration; otherwise, it provides a
-// best-available estimate. You can determine the value’s accuracy by
-// querying the asset’s [providesPreciseDurationAndTiming] property.
-//
-// See: https://developer.apple.com/documentation/AVFoundation/AVMutableMovie/duration
-//
-// [AVURLAssetPreferPreciseDurationAndTimingKey]: https://developer.apple.com/documentation/AVFoundation/AVURLAssetPreferPreciseDurationAndTimingKey
-// [providesPreciseDurationAndTiming]: https://developer.apple.com/documentation/AVFoundation/AVAsset/providesPreciseDurationAndTiming
-func (m AVMutableMovie) Duration() coremedia.CMTime {
-	rv := objc.Send[coremedia.CMTime](m.ID, objc.Sel("duration"))
-	return coremedia.CMTime(rv)
-}
-
-// A Boolean value that indicates whether the asset provides precise duration
-// and timing.
-//
-// # Discussion
-//
-// This property value is true if you initialized the asset with the
-// [AVURLAssetPreferPreciseDurationAndTimingKey] initialization option,
-// otherwise it’s false.
-//
-// See: https://developer.apple.com/documentation/AVFoundation/AVMutableMovie/providesPreciseDurationAndTiming
-//
-// [AVURLAssetPreferPreciseDurationAndTimingKey]: https://developer.apple.com/documentation/AVFoundation/AVURLAssetPreferPreciseDurationAndTimingKey
-func (m AVMutableMovie) ProvidesPreciseDurationAndTiming() bool {
-	rv := objc.Send[bool](m.ID, objc.Sel("providesPreciseDurationAndTiming"))
-	return rv
-}
-
-// A time value that indicates how closely playback follows the latest live
-// stream content.
-//
-// # Discussion
-//
-// This property value is only valid when working with live streaming content.
-// For non-live assets, this property value is [invalid].
-//
-// See: https://developer.apple.com/documentation/AVFoundation/AVMutableMovie/minimumTimeOffsetFromLive
-//
-// [invalid]: https://developer.apple.com/documentation/CoreMedia/CMTime/invalid
-func (m AVMutableMovie) MinimumTimeOffsetFromLive() coremedia.CMTime {
-	rv := objc.Send[coremedia.CMTime](m.ID, objc.Sel("minimumTimeOffsetFromLive"))
-	return coremedia.CMTime(rv)
-}
-
-// An array of metadata items for all metadata identifiers for which a value
-// is available.
-//
-// # Discussion
-//
-// You can filter the metadata items by language using the
-// [AVMetadataItemClass.MetadataItemsFromArrayFilteredAndSortedAccordingToPreferredLanguages]
-// method, or by identifier with the
-// [AVMetadataItemClass.MetadataItemsFromArrayFilteredByIdentifier] method.
+// SetMetadata sets the metadata property. The superclass provides its getter.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVMutableMovie/metadata
-func (m AVMutableMovie) Metadata() []AVMetadataItem {
-	rv := objc.Send[[]objc.ID](m.ID, objc.Sel("metadata"))
-	return objc.ConvertSlice(rv, func(id objc.ID) AVMetadataItem {
-		return AVMetadataItemFromID(id)
-	})
-}
 func (m AVMutableMovie) SetMetadata(value []AVMetadataItem) {
 	objc.Send[struct{}](m.ID, objc.Sel("setMetadata:"), objectivec.IObjectSliceToNSArray(value))
-}
-
-// The metadata items an asset contains for common metadata identifiers that
-// provide a value.
-//
-// # Discussion
-//
-// This property value is an array of metadata items, one for each metadata
-// key from the common key space for which the asset has an available value.
-// You can use the various class methods provided by [AVMetadataItem], such as
-// [AVMetadataItemClass.MetadataItemsFromArrayFilteredByIdentifier] or
-// [AVMetadataItemClass.MetadataItemsFromArrayWithLocale] to filter the array
-// to the specific items of interest.
-//
-// See: https://developer.apple.com/documentation/AVFoundation/AVMutableMovie/commonMetadata
-func (m AVMutableMovie) CommonMetadata() []AVMetadataItem {
-	rv := objc.Send[[]objc.ID](m.ID, objc.Sel("commonMetadata"))
-	return objc.ConvertSlice(rv, func(id objc.ID) AVMetadataItem {
-		return AVMetadataItemFromID(id)
-	})
-}
-
-// The metadata formats this asset contains.
-//
-// # Discussion
-//
-// Metadata formats may include ID3, iTunes metadata, and so on.
-//
-// See: https://developer.apple.com/documentation/AVFoundation/AVMutableMovie/availableMetadataFormats
-func (m AVMutableMovie) AvailableMetadataFormats() []AVMetadataFormat {
-	rv := objc.Send[[]objc.ID](m.ID, objc.Sel("availableMetadataFormats"))
-	return objc.ConvertSlice(rv, func(id objc.ID) AVMetadataFormat {
-		return AVMetadataFormat(foundation.NSStringFromID(id).String())
-	})
-}
-
-// A metadata item that indicates the asset’s creation date.
-//
-// # Discussion
-//
-// If the asset contains metadata that the framework can convert to an
-// [NSDate], you can retrieve it from the metadata item using its [dateValue]
-// property. Otherwise, you retrieve it as a string by using the metadata
-// item’s [stringValue] property.
-//
-// This property value is `nil` if no creation date metadata exists.
-//
-// See: https://developer.apple.com/documentation/AVFoundation/AVMutableMovie/creationDate
-//
-// [NSDate]: https://developer.apple.com/documentation/Foundation/NSDate
-// [dateValue]: https://developer.apple.com/documentation/AVFoundation/AVMetadataItem/dateValue
-// [stringValue]: https://developer.apple.com/documentation/AVFoundation/AVMetadataItem/stringValue
-func (m AVMutableMovie) CreationDate() IAVMetadataItem {
-	rv := objc.Send[objc.ID](m.ID, objc.Sel("creationDate"))
-	return AVMetadataItemFromID(objc.ID(rv))
-}
-
-// The lyrics of the asset in a language suitable for the current locale.
-//
-// See: https://developer.apple.com/documentation/AVFoundation/AVMutableMovie/lyrics
-func (m AVMutableMovie) Lyrics() string {
-	rv := objc.Send[objc.ID](m.ID, objc.Sel("lyrics"))
-	return foundation.NSStringFromID(rv).String()
 }
 
 // A Boolean value that indicates whether the asset has playable content.
@@ -1460,158 +1261,23 @@ func (m AVMutableMovie) IsCompatibleWithAirPlayVideo() bool {
 	return rv
 }
 
-// The asset’s rate preference for playing its media.
-//
-// # Discussion
-//
-// This value is typically, but not always, 1.0.
+// SetPreferredRate sets the preferredRate property. The superclass provides its getter.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVMutableMovie/preferredRate
-func (m AVMutableMovie) PreferredRate() float32 {
-	rv := objc.Send[float32](m.ID, objc.Sel("preferredRate"))
-	return rv
-}
 func (m AVMutableMovie) SetPreferredRate(value float32) {
 	objc.Send[struct{}](m.ID, objc.Sel("setPreferredRate:"), value)
 }
 
-// The asset’s volume preference for playing its audible media.
-//
-// # Discussion
-//
-// This value is typically, but not always, 1.0.
+// SetPreferredVolume sets the preferredVolume property. The superclass provides its getter.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVMutableMovie/preferredVolume
-func (m AVMutableMovie) PreferredVolume() float32 {
-	rv := objc.Send[float32](m.ID, objc.Sel("preferredVolume"))
-	return rv
-}
 func (m AVMutableMovie) SetPreferredVolume(value float32) {
 	objc.Send[struct{}](m.ID, objc.Sel("setPreferredVolume:"), value)
 }
 
-// The asset’s transform preference to apply to its visual content during
-// presentation or processing.
-//
-// # Discussion
-//
-// The value is typically, but not always, the identity transform.
+// SetPreferredTransform sets the preferredTransform property. The superclass provides its getter.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVMutableMovie/preferredTransform
-func (m AVMutableMovie) PreferredTransform() corefoundation.CGAffineTransform {
-	rv := objc.Send[corefoundation.CGAffineTransform](m.ID, objc.Sel("preferredTransform"))
-	return corefoundation.CGAffineTransform(rv)
-}
 func (m AVMutableMovie) SetPreferredTransform(value corefoundation.CGAffineTransform) {
 	objc.Send[struct{}](m.ID, objc.Sel("setPreferredTransform:"), value)
-}
-
-// The default media selections for this asset’s media selection groups.
-//
-// # Discussion
-//
-// Provides an instance of [AVMediaSelection] with the default selections for
-// each of the assets media selection groups.
-//
-// See: https://developer.apple.com/documentation/AVFoundation/AVMutableMovie/preferredMediaSelection
-func (m AVMutableMovie) PreferredMediaSelection() IAVMediaSelection {
-	rv := objc.Send[objc.ID](m.ID, objc.Sel("preferredMediaSelection"))
-	return AVMediaSelectionFromID(objc.ID(rv))
-}
-
-// The array of available media selections for this asset.
-//
-// See: https://developer.apple.com/documentation/AVFoundation/AVMutableMovie/allMediaSelections
-func (m AVMutableMovie) AllMediaSelections() []AVMediaSelection {
-	rv := objc.Send[[]objc.ID](m.ID, objc.Sel("allMediaSelections"))
-	return objc.ConvertSlice(rv, func(id objc.ID) AVMediaSelection {
-		return AVMediaSelectionFromID(id)
-	})
-}
-
-// An array of media characteristics for which a media selection option is
-// available.
-//
-// See: https://developer.apple.com/documentation/AVFoundation/AVMutableMovie/availableMediaCharacteristicsWithMediaSelectionOptions
-func (m AVMutableMovie) AvailableMediaCharacteristicsWithMediaSelectionOptions() []AVMediaCharacteristic {
-	rv := objc.Send[[]objc.ID](m.ID, objc.Sel("availableMediaCharacteristicsWithMediaSelectionOptions"))
-	return objc.ConvertSlice(rv, func(id objc.ID) AVMediaCharacteristic {
-		return AVMediaCharacteristic(foundation.NSStringFromID(id).String())
-	})
-}
-
-// The locales of the asset’s chapter metadata.
-//
-// See: https://developer.apple.com/documentation/AVFoundation/AVMutableMovie/availableChapterLocales
-func (m AVMutableMovie) AvailableChapterLocales() []foundation.NSLocale {
-	rv := objc.Send[[]objc.ID](m.ID, objc.Sel("availableChapterLocales"))
-	return objc.ConvertSlice(rv, func(id objc.ID) foundation.NSLocale {
-		return foundation.NSLocaleFromID(id)
-	})
-}
-
-// A Boolean value that indicates whether the asset contains protected
-// content.
-//
-// # Discussion
-//
-// Assets that contain protected content may not be playable without
-// successful authorization, even if the value of its [isPlayable] property is
-// true.
-//
-// See: https://developer.apple.com/documentation/AVFoundation/AVMutableMovie/hasProtectedContent
-//
-// [isPlayable]: https://developer.apple.com/documentation/AVFoundation/AVAsset/isPlayable
-func (m AVMutableMovie) HasProtectedContent() bool {
-	rv := objc.Send[bool](m.ID, objc.Sel("hasProtectedContent"))
-	return rv
-}
-
-// A Boolean value that indicates whether you can extend the asset by
-// fragments.
-//
-// # Discussion
-//
-// For QuickTime movie files and MPEG-4 files, the value is true if an `mvex`
-// box is present in the `moov` box. For those types, the `mvex` box signals
-// the possible presence of later `moof` boxes.
-//
-// See: https://developer.apple.com/documentation/AVFoundation/AVMutableMovie/canContainFragments
-func (m AVMutableMovie) CanContainFragments() bool {
-	rv := objc.Send[bool](m.ID, objc.Sel("canContainFragments"))
-	return rv
-}
-
-// A Boolean value that indicates whether at least one movie fragment extends
-// the asset.
-//
-// # Discussion
-//
-// For QuickTime movie files and MPEG-4 files, the value is true if
-// [canContainFragments] is true and at least one `moof` box is present after
-// the `moov` box.
-//
-// See: https://developer.apple.com/documentation/AVFoundation/AVMutableMovie/containsFragments
-//
-// [canContainFragments]: https://developer.apple.com/documentation/AVFoundation/AVAsset/canContainFragments
-func (m AVMutableMovie) ContainsFragments() bool {
-	rv := objc.Send[bool](m.ID, objc.Sel("containsFragments"))
-	return rv
-}
-
-// The total duration of fragments that currently exist, or may exist in the
-// future.
-//
-// # Discussion
-//
-// For QuickTime movie files and MPEG-4 files, the asset retrieves this value
-// from the `mehd` box of the `mvex` box, if present. If no total fragment
-// duration hint is available, the value of this property is [invalid].
-//
-// See: https://developer.apple.com/documentation/AVFoundation/AVMutableMovie/overallDurationHint
-//
-// [invalid]: https://developer.apple.com/documentation/CoreMedia/CMTime/invalid
-func (m AVMutableMovie) OverallDurationHint() coremedia.CMTime {
-	rv := objc.Send[coremedia.CMTime](m.ID, objc.Sel("overallDurationHint"))
-	return coremedia.CMTime(rv)
 }

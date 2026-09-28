@@ -122,6 +122,13 @@ func NewFSItem() FSItem {
 	return rv
 }
 
+// Deprecated: Use [NewFSItem] instead.
+//
+//go:fix inline
+func NewItem() FSItem {
+	return NewFSItem()
+}
+
 // The attributes successfully used by the file system.
 //
 // See: https://developer.apple.com/documentation/fskit/fsitem/setattributesrequest/consumedattributes

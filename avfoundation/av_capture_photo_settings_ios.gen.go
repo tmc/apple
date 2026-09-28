@@ -193,8 +193,9 @@ func (c AVCapturePhotoSettings) RawFileType() AVFileType {
 // - The [AVCapturePhotoSettings.AutoStillImageStabilizationEnabled] setting
 // must be false. - Your delegate object must implement the
 // [CaptureOutputDidFinishProcessingRawPhotoSampleBufferPreviewPhotoSampleBufferResolvedSettingsBracketSettingsError]
-// method. - The [isHighResolutionPhotoEnabled] setting may be true or false,
-// but that setting applies only to the separate processed image.
+// method. - The [AVCapturePhotoSettings.HighResolutionPhotoEnabled] setting
+// may be true or false, but that setting applies only to the separate
+// processed image.
 //
 // (You request separate processed images with the
 // [AVCapturePhotoSettingsClass.PhotoSettingsWithRawPixelFormatTypeProcessedFormat]
@@ -209,8 +210,6 @@ func (c AVCapturePhotoSettings) RawFileType() AVFileType {
 // exception.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVCapturePhotoSettings/rawPhotoPixelFormatType
-//
-// [isHighResolutionPhotoEnabled]: https://developer.apple.com/documentation/AVFoundation/AVCapturePhotoSettings/isHighResolutionPhotoEnabled
 func (c AVCapturePhotoSettings) RawPhotoPixelFormatType() uint32 {
 	rv := objc.Send[uint32](c.ID, objc.Sel("rawPhotoPixelFormatType"))
 	return rv

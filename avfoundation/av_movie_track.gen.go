@@ -112,6 +112,13 @@ func NewAVMovieTrack() AVMovieTrack {
 	return rv
 }
 
+// Deprecated: Use [NewAVMovieTrack] instead.
+//
+//go:fix inline
+func NewMovieTrack() AVMovieTrack {
+	return NewAVMovieTrack()
+}
+
 // A value that identifies the track as a member of a particular alternate
 // group.
 //

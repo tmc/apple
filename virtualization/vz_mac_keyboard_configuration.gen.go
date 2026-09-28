@@ -89,3 +89,10 @@ func NewVZMacKeyboardConfiguration() VZMacKeyboardConfiguration {
 	rv := objc.Send[VZMacKeyboardConfiguration](objc.ID(class.class), objc.Sel("new"))
 	return rv
 }
+
+// Deprecated: Use [NewVZMacKeyboardConfiguration] instead.
+//
+//go:fix inline
+func NewMacKeyboardConfiguration() VZMacKeyboardConfiguration {
+	return NewVZMacKeyboardConfiguration()
+}

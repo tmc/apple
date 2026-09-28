@@ -6,6 +6,7 @@ import (
 	"context"
 	"sync"
 
+	"github.com/tmc/apple/corefoundation"
 	"github.com/tmc/apple/coremedia"
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
@@ -141,7 +142,6 @@ func AVAssetFromID(id objc.ID) AVAsset {
 // See: https://developer.apple.com/documentation/AVFoundation/AVAsset
 type IAVAsset interface {
 	objectivec.IObject
-	AVAsynchronousKeyValueLoading
 
 	// Topic: Loading tracks
 
@@ -179,6 +179,58 @@ type IAVAsset interface {
 	// The restrictions that an asset places on how it resolves references to external media.
 	ReferenceRestrictions() AVAssetReferenceRestrictions
 
+	// The array of available media selections for this asset.
+	AllMediaSelections() []AVMediaSelection
+	// The locales of the asset’s chapter metadata.
+	AvailableChapterLocales() []foundation.NSLocale
+	// An array of media characteristics for which a media selection option is available.
+	AvailableMediaCharacteristicsWithMediaSelectionOptions() []string
+	// The metadata formats this asset contains.
+	AvailableMetadataFormats() []string
+	// A Boolean value that indicates whether you can extend the asset by fragments.
+	CanContainFragments() bool
+	// The metadata items an asset contains for common metadata identifiers that provide a value.
+	CommonMetadata() []AVMetadataItem
+	// A Boolean value that indicates whether the asset is compatible with AirPlay Video.
+	IsCompatibleWithAirPlayVideo() bool
+	// A Boolean value that indicates whether you can use the asset as a segment of a composition track.
+	IsComposable() bool
+	// A Boolean value that indicates whether at least one movie fragment extends the asset.
+	ContainsFragments() bool
+	// A metadata item that indicates the asset’s creation date.
+	CreationDate() IAVMetadataItem
+	// A time value that indicates the asset’s duration.
+	Duration() coremedia.CMTime
+	// A Boolean value that indicates whether you can export this asset using an export session.
+	IsExportable() bool
+	// A Boolean value that indicates whether the asset contains protected content.
+	HasProtectedContent() bool
+	// The lyrics of the asset in a language suitable for the current locale.
+	Lyrics() string
+	// An array of metadata items for all metadata identifiers for which a value is available.
+	Metadata() []AVMetadataItem
+	// A time value that indicates how closely playback follows the latest live stream content.
+	MinimumTimeOffsetFromLive() coremedia.CMTime
+	// The total duration of fragments that currently exist, or may exist in the future.
+	OverallDurationHint() coremedia.CMTime
+	// A Boolean value that indicates whether the asset has playable content.
+	IsPlayable() bool
+	// The default media selections for this asset’s media selection groups.
+	PreferredMediaSelection() IAVMediaSelection
+	// The asset’s rate preference for playing its media.
+	PreferredRate() float32
+	// The asset’s transform preference to apply to its visual content during presentation or processing.
+	PreferredTransform() corefoundation.CGAffineTransform
+	// The asset’s volume preference for playing its audible media.
+	PreferredVolume() float32
+	// A Boolean value that indicates whether the asset provides precise duration and timing.
+	ProvidesPreciseDurationAndTiming() bool
+	// A Boolean value that indicates whether you can extract the asset’s media data using an asset reader.
+	IsReadable() bool
+	// The track groups an asset contains.
+	TrackGroups() []AVAssetTrackGroup
+	// The tracks an asset contains.
+	Tracks() []AVAssetTrack
 	// Loads chapter metadata that contains the specified title locale and common keys.
 	LoadChapterMetadataGroupsWithTitleLocaleContainingItemsWithCommonKeysCompletionHandler(locale foundation.NSLocale, commonKeys []string, completionHandler AVTimedMetadataGroupArrayErrorHandler)
 }
@@ -202,14 +254,28 @@ func NewAVAsset() AVAsset {
 	return rv
 }
 
+// Deprecated: Use [NewAVAsset] instead.
+//
+//go:fix inline
+func NewAsset() AVAsset {
+	return NewAVAsset()
+}
+
 // Creates an asset that models the media at the specified URL.
 //
 // URL: A URL to a local, remote, or HTTP Live Streaming media resource.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVAsset/init(url:)
-func NewAssetWithURL(URL foundation.NSURL) AVAsset {
+func NewAVAssetWithURL(URL foundation.NSURL) AVAsset {
 	rv := objc.Send[objc.ID](objc.ID(getAVAssetClass().class), objc.Sel("assetWithURL:"), URL)
 	return AVAssetFromID(rv)
+}
+
+// Deprecated: Use [NewAVAssetWithURL] instead.
+//
+//go:fix inline
+func NewAssetWithURL(URL foundation.NSURL) AVAsset {
+	return NewAVAssetWithURL(URL)
 }
 
 // Loads a track that contains the specified identifier.
@@ -420,6 +486,361 @@ func (a AVAsset) LoadChapterMetadataGroupsWithTitleLocaleContainingItemsWithComm
 func (a AVAsset) ReferenceRestrictions() AVAssetReferenceRestrictions {
 	rv := objc.Send[AVAssetReferenceRestrictions](a.ID, objc.Sel("referenceRestrictions"))
 	return AVAssetReferenceRestrictions(rv)
+}
+
+// The array of available media selections for this asset.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVAsset/allMediaSelections
+func (a AVAsset) AllMediaSelections() []AVMediaSelection {
+	rv := objc.Send[[]objc.ID](a.ID, objc.Sel("allMediaSelections"))
+	return objc.ConvertSlice(rv, func(id objc.ID) AVMediaSelection {
+		return AVMediaSelectionFromID(id)
+	})
+}
+
+// The locales of the asset’s chapter metadata.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVAsset/availableChapterLocales
+func (a AVAsset) AvailableChapterLocales() []foundation.NSLocale {
+	rv := objc.Send[[]objc.ID](a.ID, objc.Sel("availableChapterLocales"))
+	return objc.ConvertSlice(rv, func(id objc.ID) foundation.NSLocale {
+		return foundation.NSLocaleFromID(id)
+	})
+}
+
+// An array of media characteristics for which a media selection option is
+// available.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVAsset/availableMediaCharacteristicsWithMediaSelectionOptions
+func (a AVAsset) AvailableMediaCharacteristicsWithMediaSelectionOptions() []string {
+	rv := objc.Send[[]objc.ID](a.ID, objc.Sel("availableMediaCharacteristicsWithMediaSelectionOptions"))
+	return objc.ConvertSliceToStrings(rv)
+}
+
+// The metadata formats this asset contains.
+//
+// # Discussion
+//
+// Metadata formats may include ID3, iTunes metadata, and so on.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVAsset/availableMetadataFormats
+func (a AVAsset) AvailableMetadataFormats() []string {
+	rv := objc.Send[[]objc.ID](a.ID, objc.Sel("availableMetadataFormats"))
+	return objc.ConvertSliceToStrings(rv)
+}
+
+// A Boolean value that indicates whether you can extend the asset by
+// fragments.
+//
+// # Discussion
+//
+// For QuickTime movie files and MPEG-4 files, the value is true if an `mvex`
+// box is present in the `moov` box. For those types, the `mvex` box signals
+// the possible presence of later `moof` boxes.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVAsset/canContainFragments
+func (a AVAsset) CanContainFragments() bool {
+	rv := objc.Send[bool](a.ID, objc.Sel("canContainFragments"))
+	return rv
+}
+
+// The metadata items an asset contains for common metadata identifiers that
+// provide a value.
+//
+// # Discussion
+//
+// This property value is an array of metadata items, one for each metadata
+// key from the common key space for which the asset has an available value.
+// You can use the various class methods provided by [AVMetadataItem], such as
+// [AVMetadataItemClass.MetadataItemsFromArrayFilteredByIdentifier] or
+// [AVMetadataItemClass.MetadataItemsFromArrayWithLocale] to filter the array
+// to the specific items of interest.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVAsset/commonMetadata
+func (a AVAsset) CommonMetadata() []AVMetadataItem {
+	rv := objc.Send[[]objc.ID](a.ID, objc.Sel("commonMetadata"))
+	return objc.ConvertSlice(rv, func(id objc.ID) AVMetadataItem {
+		return AVMetadataItemFromID(id)
+	})
+}
+
+// A Boolean value that indicates whether the asset is compatible with AirPlay
+// Video.
+//
+// # Discussion
+//
+// This property value is true if you can play this asset’s content to an
+// external AirPlay device, like an Apple TV.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVAsset/isCompatibleWithAirPlayVideo
+func (a AVAsset) IsCompatibleWithAirPlayVideo() bool {
+	rv := objc.Send[bool](a.ID, objc.Sel("isCompatibleWithAirPlayVideo"))
+	return rv
+}
+
+// A Boolean value that indicates whether you can use the asset as a segment
+// of a composition track.
+//
+// # Discussion
+//
+// This property value is true you can use the asset as a segment within an
+// [AVCompositionTrack] object.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVAsset/isComposable
+func (a AVAsset) IsComposable() bool {
+	rv := objc.Send[bool](a.ID, objc.Sel("isComposable"))
+	return rv
+}
+
+// A Boolean value that indicates whether at least one movie fragment extends
+// the asset.
+//
+// # Discussion
+//
+// For QuickTime movie files and MPEG-4 files, the value is true if
+// [AVAsset.CanContainFragments] is true and at least one `moof` box is
+// present after the `moov` box.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVAsset/containsFragments
+func (a AVAsset) ContainsFragments() bool {
+	rv := objc.Send[bool](a.ID, objc.Sel("containsFragments"))
+	return rv
+}
+
+// A metadata item that indicates the asset’s creation date.
+//
+// # Discussion
+//
+// If the asset contains metadata that the framework can convert to an
+// [NSDate], you can retrieve it from the metadata item using its
+// [AVMetadataItem.DateValue] property. Otherwise, you retrieve it as a string
+// by using the metadata item’s [AVMetadataItem.StringValue] property.
+//
+// This property value is `nil` if no creation date metadata exists.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVAsset/creationDate
+//
+// [NSDate]: https://developer.apple.com/documentation/Foundation/NSDate
+func (a AVAsset) CreationDate() IAVMetadataItem {
+	rv := objc.Send[objc.ID](a.ID, objc.Sel("creationDate"))
+	return AVMetadataItemFromID(objc.ID(rv))
+}
+
+// A time value that indicates the asset’s duration.
+//
+// # Discussion
+//
+// If you initialized the asset by passing the
+// [AVURLAssetPreferPreciseDurationAndTimingKey] initialization option, this
+// property value provides the asset’s precise duration; otherwise, it
+// provides a best-available estimate. You can determine the value’s
+// accuracy by querying the asset’s
+// [AVAsset.ProvidesPreciseDurationAndTiming] property.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVAsset/duration
+//
+// [AVURLAssetPreferPreciseDurationAndTimingKey]: https://developer.apple.com/documentation/AVFoundation/AVURLAssetPreferPreciseDurationAndTimingKey
+func (a AVAsset) Duration() coremedia.CMTime {
+	rv := objc.Send[coremedia.CMTime](a.ID, objc.Sel("duration"))
+	return coremedia.CMTime(rv)
+}
+
+// A Boolean value that indicates whether you can export this asset using an
+// export session.
+//
+// # Discussion
+//
+// This property value is true if you can export the asset using
+// [AVAssetExportSession].
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVAsset/isExportable
+func (a AVAsset) IsExportable() bool {
+	rv := objc.Send[bool](a.ID, objc.Sel("isExportable"))
+	return rv
+}
+
+// A Boolean value that indicates whether the asset contains protected
+// content.
+//
+// # Discussion
+//
+// Assets that contain protected content may not be playable without
+// successful authorization, even if the value of its [AVAsset.Playable]
+// property is true.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVAsset/hasProtectedContent
+func (a AVAsset) HasProtectedContent() bool {
+	rv := objc.Send[bool](a.ID, objc.Sel("hasProtectedContent"))
+	return rv
+}
+
+// The lyrics of the asset in a language suitable for the current locale.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVAsset/lyrics
+func (a AVAsset) Lyrics() string {
+	rv := objc.Send[objc.ID](a.ID, objc.Sel("lyrics"))
+	return foundation.NSStringFromID(rv).String()
+}
+
+// An array of metadata items for all metadata identifiers for which a value
+// is available.
+//
+// # Discussion
+//
+// You can filter the metadata items by language using the
+// [AVMetadataItemClass.MetadataItemsFromArrayFilteredAndSortedAccordingToPreferredLanguages]
+// method, or by identifier with the
+// [AVMetadataItemClass.MetadataItemsFromArrayFilteredByIdentifier] method.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVAsset/metadata
+func (a AVAsset) Metadata() []AVMetadataItem {
+	rv := objc.Send[[]objc.ID](a.ID, objc.Sel("metadata"))
+	return objc.ConvertSlice(rv, func(id objc.ID) AVMetadataItem {
+		return AVMetadataItemFromID(id)
+	})
+}
+
+// A time value that indicates how closely playback follows the latest live
+// stream content.
+//
+// # Discussion
+//
+// This property value is only valid when working with live streaming content.
+// For non-live assets, this property value is [invalid].
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVAsset/minimumTimeOffsetFromLive
+//
+// [invalid]: https://developer.apple.com/documentation/CoreMedia/CMTime/invalid
+func (a AVAsset) MinimumTimeOffsetFromLive() coremedia.CMTime {
+	rv := objc.Send[coremedia.CMTime](a.ID, objc.Sel("minimumTimeOffsetFromLive"))
+	return coremedia.CMTime(rv)
+}
+
+// The total duration of fragments that currently exist, or may exist in the
+// future.
+//
+// # Discussion
+//
+// For QuickTime movie files and MPEG-4 files, the asset retrieves this value
+// from the `mehd` box of the `mvex` box, if present. If no total fragment
+// duration hint is available, the value of this property is [invalid].
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVAsset/overallDurationHint
+//
+// [invalid]: https://developer.apple.com/documentation/CoreMedia/CMTime/invalid
+func (a AVAsset) OverallDurationHint() coremedia.CMTime {
+	rv := objc.Send[coremedia.CMTime](a.ID, objc.Sel("overallDurationHint"))
+	return coremedia.CMTime(rv)
+}
+
+// A Boolean value that indicates whether the asset has playable content.
+//
+// # Discussion
+//
+// This property value is true if you can use the asset to create an
+// [AVPlayerItem].
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVAsset/isPlayable
+func (a AVAsset) IsPlayable() bool {
+	rv := objc.Send[bool](a.ID, objc.Sel("isPlayable"))
+	return rv
+}
+
+// The default media selections for this asset’s media selection groups.
+//
+// # Discussion
+//
+// Provides an instance of [AVMediaSelection] with the default selections for
+// each of the assets media selection groups.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVAsset/preferredMediaSelection
+func (a AVAsset) PreferredMediaSelection() IAVMediaSelection {
+	rv := objc.Send[objc.ID](a.ID, objc.Sel("preferredMediaSelection"))
+	return AVMediaSelectionFromID(objc.ID(rv))
+}
+
+// The asset’s rate preference for playing its media.
+//
+// # Discussion
+//
+// This value is typically, but not always, 1.0.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVAsset/preferredRate
+func (a AVAsset) PreferredRate() float32 {
+	rv := objc.Send[float32](a.ID, objc.Sel("preferredRate"))
+	return rv
+}
+
+// The asset’s transform preference to apply to its visual content during
+// presentation or processing.
+//
+// # Discussion
+//
+// The value is typically, but not always, the identity transform.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVAsset/preferredTransform
+func (a AVAsset) PreferredTransform() corefoundation.CGAffineTransform {
+	rv := objc.Send[corefoundation.CGAffineTransform](a.ID, objc.Sel("preferredTransform"))
+	return corefoundation.CGAffineTransform(rv)
+}
+
+// The asset’s volume preference for playing its audible media.
+//
+// # Discussion
+//
+// This value is typically, but not always, 1.0.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVAsset/preferredVolume
+func (a AVAsset) PreferredVolume() float32 {
+	rv := objc.Send[float32](a.ID, objc.Sel("preferredVolume"))
+	return rv
+}
+
+// A Boolean value that indicates whether the asset provides precise duration
+// and timing.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVAsset/providesPreciseDurationAndTiming
+func (a AVAsset) ProvidesPreciseDurationAndTiming() bool {
+	rv := objc.Send[bool](a.ID, objc.Sel("providesPreciseDurationAndTiming"))
+	return rv
+}
+
+// A Boolean value that indicates whether you can extract the asset’s media
+// data using an asset reader.
+//
+// # Discussion
+//
+// This property value is true if you can use [AVAssetReader] to extract the
+// asset’s media data.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVAsset/isReadable
+func (a AVAsset) IsReadable() bool {
+	rv := objc.Send[bool](a.ID, objc.Sel("isReadable"))
+	return rv
+}
+
+// The track groups an asset contains.
+//
+// # Discussion
+//
+// This value is an empty array if the asset has no track groups.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVAsset/trackGroups
+func (a AVAsset) TrackGroups() []AVAssetTrackGroup {
+	rv := objc.Send[[]objc.ID](a.ID, objc.Sel("trackGroups"))
+	return objc.ConvertSlice(rv, func(id objc.ID) AVAssetTrackGroup {
+		return AVAssetTrackGroupFromID(id)
+	})
+}
+
+// The tracks an asset contains.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVAsset/tracks
+func (a AVAsset) Tracks() []AVAssetTrack {
+	rv := objc.Send[[]objc.ID](a.ID, objc.Sel("tracks"))
+	return objc.ConvertSlice(rv, func(id objc.ID) AVAssetTrack {
+		return AVAssetTrackFromID(id)
+	})
 }
 
 // Protocol methods for AVAsynchronousKeyValueLoading

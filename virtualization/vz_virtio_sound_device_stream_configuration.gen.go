@@ -92,3 +92,10 @@ func NewVZVirtioSoundDeviceStreamConfiguration() VZVirtioSoundDeviceStreamConfig
 	rv := objc.Send[VZVirtioSoundDeviceStreamConfiguration](objc.ID(class.class), objc.Sel("new"))
 	return rv
 }
+
+// Deprecated: Use [NewVZVirtioSoundDeviceStreamConfiguration] instead.
+//
+//go:fix inline
+func NewVirtioSoundDeviceStreamConfiguration() VZVirtioSoundDeviceStreamConfiguration {
+	return NewVZVirtioSoundDeviceStreamConfiguration()
+}

@@ -133,6 +133,13 @@ func NewVZBridgedNetworkDeviceAttachment() VZBridgedNetworkDeviceAttachment {
 	return rv
 }
 
+// Deprecated: Use [NewVZBridgedNetworkDeviceAttachment] instead.
+//
+//go:fix inline
+func NewBridgedNetworkDeviceAttachment() VZBridgedNetworkDeviceAttachment {
+	return NewVZBridgedNetworkDeviceAttachment()
+}
+
 // Creates the attachment from a bridged network interface object.
 //
 // interface: An existing network interface of the host computer. Get a list of available
@@ -144,10 +151,17 @@ func NewVZBridgedNetworkDeviceAttachment() VZBridgedNetworkDeviceAttachment {
 // An attachment object for the specified network interface.
 //
 // See: https://developer.apple.com/documentation/Virtualization/VZBridgedNetworkDeviceAttachment/init(interface:)
-func NewBridgedNetworkDeviceAttachmentWithInterface(interface_ IVZBridgedNetworkInterface) VZBridgedNetworkDeviceAttachment {
+func NewVZBridgedNetworkDeviceAttachmentWithInterface(interface_ IVZBridgedNetworkInterface) VZBridgedNetworkDeviceAttachment {
 	instance := getVZBridgedNetworkDeviceAttachmentClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithInterface:"), interface_)
 	return VZBridgedNetworkDeviceAttachmentFromID(rv)
+}
+
+// Deprecated: Use [NewVZBridgedNetworkDeviceAttachmentWithInterface] instead.
+//
+//go:fix inline
+func NewBridgedNetworkDeviceAttachmentWithInterface(interface_ IVZBridgedNetworkInterface) VZBridgedNetworkDeviceAttachment {
+	return NewVZBridgedNetworkDeviceAttachmentWithInterface(interface_)
 }
 
 // Creates the attachment from a bridged network interface object.

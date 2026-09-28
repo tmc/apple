@@ -131,6 +131,13 @@ func NewSCDisplay() SCDisplay {
 	return rv
 }
 
+// Deprecated: Use [NewSCDisplay] instead.
+//
+//go:fix inline
+func NewDisplay() SCDisplay {
+	return NewSCDisplay()
+}
+
 // The Core Graphics display identifier.
 //
 // See: https://developer.apple.com/documentation/ScreenCaptureKit/SCDisplay/displayID

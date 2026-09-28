@@ -33,6 +33,11 @@ var (
 	//
 	// See: https://developer.apple.com/documentation/ImageCaptureCore/ICButtonTypeWeb
 	ICButtonTypeWeb string
+	//
+	// Deprecated: Deprecated since macOS 10.15. ICRunLoopMode has been deprecated and may break in future releases.
+	//
+	// See: https://developer.apple.com/documentation/ImageCaptureCore/ICRunLoopMode
+	ICRunLoopMode string
 	// ICScannerStatusRequestsOverviewScan is a nonlocalized notification string to indicate that the scanner is requesting an overview scan.
 	//
 	// See: https://developer.apple.com/documentation/ImageCaptureCore/ICScannerStatusRequestsOverviewScan
@@ -547,6 +552,16 @@ func init() {
 			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
 			if cstr != nil {
 				ICOverwrite = ICDownloadOption(objc.GoString(cstr))
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "ICRunLoopMode"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				ICRunLoopMode = objc.GoString(cstr)
 			}
 		}
 	}

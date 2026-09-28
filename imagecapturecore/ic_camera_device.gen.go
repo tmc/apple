@@ -231,7 +231,7 @@ type IICCameraDevice interface {
 	// Topic: Synchronizing the Clock
 
 	// The time offset, in seconds, between the camera’s clock and the computer’s clock.
-	TimeOffset() foundation.NSTimeInterval
+	TimeOffset() foundation.TimeInterval
 	// Synchronizes the camera’s clock with the computer’s clock.
 	RequestSyncClock()
 
@@ -275,6 +275,13 @@ func NewICCameraDevice() ICCameraDevice {
 	class := getICCameraDeviceClass()
 	rv := objc.Send[ICCameraDevice](objc.ID(class.class), objc.Sel("new"))
 	return rv
+}
+
+// Deprecated: Use [NewICCameraDevice] instead.
+//
+//go:fix inline
+func NewCameraDevice() ICCameraDevice {
+	return NewICCameraDevice()
 }
 
 // Returns an array of files of the selected type on the camera.
@@ -342,9 +349,11 @@ func (c ICCameraDevice) CancelDelete() {
 // # Discussion
 //
 // Before taking a picture, you must first enable tethering by calling
-// [ICCameraDevice.RequestEnableTethering].
+// [requestEnableTethering()].
 //
 // See: https://developer.apple.com/documentation/ImageCaptureCore/ICCameraDevice/requestTakePicture()
+//
+// [requestEnableTethering()]: https://developer.apple.com/documentation/ImageCaptureCore/ICCameraDevice/requestEnableTethering()
 func (c ICCameraDevice) RequestTakePicture() {
 	objc.Send[objc.ID](c.ID, objc.Sel("requestTakePicture"))
 }
@@ -441,11 +450,13 @@ func (c ICCameraDevice) IsLocked() bool {
 //
 // # Discussion
 //
-// Use [ICCameraDevice.RequestEnableTethering] and
-// [ICCameraDevice.RequestDisableTethering] to enable or disable tethered
-// capture.
+// Use [requestEnableTethering()] and [requestDisableTethering()] to enable or
+// disable tethered capture.
 //
 // See: https://developer.apple.com/documentation/ImageCaptureCore/ICCameraDevice/tetheredCaptureEnabled
+//
+// [requestDisableTethering()]: https://developer.apple.com/documentation/ImageCaptureCore/ICCameraDevice/requestDisableTethering()
+// [requestEnableTethering()]: https://developer.apple.com/documentation/ImageCaptureCore/ICCameraDevice/requestEnableTethering()
 func (c ICCameraDevice) TetheredCaptureEnabled() bool {
 	rv := objc.Send[bool](c.ID, objc.Sel("tetheredCaptureEnabled"))
 	return rv
@@ -505,9 +516,9 @@ func (c ICCameraDevice) BatteryLevel() uint {
 // See: https://developer.apple.com/documentation/ImageCaptureCore/ICCameraDevice/timeOffset
 //
 // [cameraDeviceCanSyncClock]: https://developer.apple.com/documentation/ImageCaptureCore/ICDeviceCapability/cameraDeviceCanSyncClock
-func (c ICCameraDevice) TimeOffset() foundation.NSTimeInterval {
+func (c ICCameraDevice) TimeOffset() foundation.TimeInterval {
 	rv := objc.Send[foundation.NSTimeInterval](c.ID, objc.Sel("timeOffset"))
-	return foundation.NSTimeInterval(rv)
+	return foundation.TimeInterval(rv)
 }
 
 // A Boolean value indicating whether the device is an Apple device,

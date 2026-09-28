@@ -144,6 +144,13 @@ func NewAVCameraCalibrationData() AVCameraCalibrationData {
 	return rv
 }
 
+// Deprecated: Use [NewAVCameraCalibrationData] instead.
+//
+//go:fix inline
+func NewCameraCalibrationData() AVCameraCalibrationData {
+	return NewAVCameraCalibrationData()
+}
+
 // A matrix that relates a camera’s internal properties to an ideal
 // pinhole-camera model.
 //

@@ -113,6 +113,13 @@ func NewAVCoordinatedPlaybackParticipant() AVCoordinatedPlaybackParticipant {
 	return rv
 }
 
+// Deprecated: Use [NewAVCoordinatedPlaybackParticipant] instead.
+//
+//go:fix inline
+func NewCoordinatedPlaybackParticipant() AVCoordinatedPlaybackParticipant {
+	return NewAVCoordinatedPlaybackParticipant()
+}
+
 // A unique identifier for the participant.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVCoordinatedPlaybackParticipant/identifier

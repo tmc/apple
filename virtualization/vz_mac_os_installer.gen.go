@@ -141,6 +141,13 @@ func NewVZMacOSInstaller() VZMacOSInstaller {
 	return rv
 }
 
+// Deprecated: Use [NewVZMacOSInstaller] instead.
+//
+//go:fix inline
+func NewMacOSInstaller() VZMacOSInstaller {
+	return NewVZMacOSInstaller()
+}
+
 // Creates a macOS installer object.
 //
 // virtualMachine: The virtual machine to install the operating system on.
@@ -148,10 +155,17 @@ func NewVZMacOSInstaller() VZMacOSInstaller {
 // restoreImageFileURL: A file URL that indicates the macOS restore image to install.
 //
 // See: https://developer.apple.com/documentation/Virtualization/VZMacOSInstaller/init(virtualMachine:restoringFromImageAt:)
-func NewMacOSInstallerWithVirtualMachineRestoreImageURL(virtualMachine IVZVirtualMachine, restoreImageFileURL foundation.NSURL) VZMacOSInstaller {
+func NewVZMacOSInstallerWithVirtualMachineRestoreImageURL(virtualMachine IVZVirtualMachine, restoreImageFileURL foundation.NSURL) VZMacOSInstaller {
 	instance := getVZMacOSInstallerClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithVirtualMachine:restoreImageURL:"), virtualMachine, restoreImageFileURL)
 	return VZMacOSInstallerFromID(rv)
+}
+
+// Deprecated: Use [NewVZMacOSInstallerWithVirtualMachineRestoreImageURL] instead.
+//
+//go:fix inline
+func NewMacOSInstallerWithVirtualMachineRestoreImageURL(virtualMachine IVZVirtualMachine, restoreImageFileURL foundation.NSURL) VZMacOSInstaller {
+	return NewVZMacOSInstallerWithVirtualMachineRestoreImageURL(virtualMachine, restoreImageFileURL)
 }
 
 // Creates a macOS installer object.

@@ -103,6 +103,13 @@ func NewLADomainState() LADomainState {
 	return rv
 }
 
+// Deprecated: Use [NewLADomainState] instead.
+//
+//go:fix inline
+func NewDomainState() LADomainState {
+	return NewLADomainState()
+}
+
 // Contains biometric domain state.
 //
 // See: https://developer.apple.com/documentation/LocalAuthentication/LADomainState/biometry

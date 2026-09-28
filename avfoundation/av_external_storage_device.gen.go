@@ -142,6 +142,13 @@ func NewAVExternalStorageDevice() AVExternalStorageDevice {
 	return rv
 }
 
+// Deprecated: Use [NewAVExternalStorageDevice] instead.
+//
+//go:fix inline
+func NewExternalStorageDevice() AVExternalStorageDevice {
+	return NewAVExternalStorageDevice()
+}
+
 // Generates an array of security scoped URLs that are compliant for digital
 // camera formats, where each element has a different path extension.
 //

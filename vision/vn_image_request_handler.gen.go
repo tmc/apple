@@ -180,6 +180,13 @@ func NewVNImageRequestHandler() VNImageRequestHandler {
 	return rv
 }
 
+// Deprecated: Use [NewVNImageRequestHandler] instead.
+//
+//go:fix inline
+func NewImageRequestHandler() VNImageRequestHandler {
+	return NewVNImageRequestHandler()
+}
+
 // Creates a handler to be used for performing requests on Core Graphics
 // images.
 //
@@ -192,10 +199,17 @@ func NewVNImageRequestHandler() VNImageRequestHandler {
 // See: https://developer.apple.com/documentation/Vision/VNImageRequestHandler/init(cgImage:options:)
 //
 // [CGImage]: https://developer.apple.com/documentation/CoreGraphics/CGImage
-func NewImageRequestHandlerWithCGImageOptions(image coregraphics.CGImageRef, options foundation.INSDictionary) VNImageRequestHandler {
+func NewVNImageRequestHandlerWithCGImageOptions(image coregraphics.CGImageRef, options foundation.INSDictionary) VNImageRequestHandler {
 	instance := getVNImageRequestHandlerClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCGImage:options:"), image, options)
 	return VNImageRequestHandlerFromID(rv)
+}
+
+// Deprecated: Use [NewVNImageRequestHandlerWithCGImageOptions] instead.
+//
+//go:fix inline
+func NewImageRequestHandlerWithCGImageOptions(image coregraphics.CGImageRef, options foundation.INSDictionary) VNImageRequestHandler {
+	return NewVNImageRequestHandlerWithCGImageOptions(image, options)
 }
 
 // Creates a handler to be used for performing requests on a Core Graphics
@@ -212,10 +226,17 @@ func NewImageRequestHandlerWithCGImageOptions(image coregraphics.CGImageRef, opt
 // See: https://developer.apple.com/documentation/Vision/VNImageRequestHandler/init(cgImage:orientation:options:)
 //
 // [CGImage]: https://developer.apple.com/documentation/CoreGraphics/CGImage
-func NewImageRequestHandlerWithCGImageOrientationOptions(image coregraphics.CGImageRef, orientation imageio.CGImagePropertyOrientation, options foundation.INSDictionary) VNImageRequestHandler {
+func NewVNImageRequestHandlerWithCGImageOrientationOptions(image coregraphics.CGImageRef, orientation imageio.CGImagePropertyOrientation, options foundation.INSDictionary) VNImageRequestHandler {
 	instance := getVNImageRequestHandlerClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCGImage:orientation:options:"), image, orientation, options)
 	return VNImageRequestHandlerFromID(rv)
+}
+
+// Deprecated: Use [NewVNImageRequestHandlerWithCGImageOrientationOptions] instead.
+//
+//go:fix inline
+func NewImageRequestHandlerWithCGImageOrientationOptions(image coregraphics.CGImageRef, orientation imageio.CGImagePropertyOrientation, options foundation.INSDictionary) VNImageRequestHandler {
+	return NewVNImageRequestHandlerWithCGImageOrientationOptions(image, orientation, options)
 }
 
 // Creates a handler to use for performing requests on Core Image image data.
@@ -230,10 +251,17 @@ func NewImageRequestHandlerWithCGImageOrientationOptions(image coregraphics.CGIm
 //
 // [CIImage]: https://developer.apple.com/documentation/CoreImage/CIImage
 // [properties]: https://developer.apple.com/documentation/Vision/VNImageOption/properties
-func NewImageRequestHandlerWithCIImageOptions(image *coreimage.CIImage, options foundation.INSDictionary) VNImageRequestHandler {
+func NewVNImageRequestHandlerWithCIImageOptions(image *coreimage.CIImage, options foundation.INSDictionary) VNImageRequestHandler {
 	instance := getVNImageRequestHandlerClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCIImage:options:"), image.ID, options)
 	return VNImageRequestHandlerFromID(rv)
+}
+
+// Deprecated: Use [NewVNImageRequestHandlerWithCIImageOptions] instead.
+//
+//go:fix inline
+func NewImageRequestHandlerWithCIImageOptions(image *coreimage.CIImage, options foundation.INSDictionary) VNImageRequestHandler {
+	return NewVNImageRequestHandlerWithCIImageOptions(image, options)
 }
 
 // Creates a handler to be used for performing requests on Core Image image
@@ -250,10 +278,17 @@ func NewImageRequestHandlerWithCIImageOptions(image *coreimage.CIImage, options 
 // See: https://developer.apple.com/documentation/Vision/VNImageRequestHandler/init(ciImage:orientation:options:)
 //
 // [CIImage]: https://developer.apple.com/documentation/CoreImage/CIImage
-func NewImageRequestHandlerWithCIImageOrientationOptions(image *coreimage.CIImage, orientation imageio.CGImagePropertyOrientation, options foundation.INSDictionary) VNImageRequestHandler {
+func NewVNImageRequestHandlerWithCIImageOrientationOptions(image *coreimage.CIImage, orientation imageio.CGImagePropertyOrientation, options foundation.INSDictionary) VNImageRequestHandler {
 	instance := getVNImageRequestHandlerClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCIImage:orientation:options:"), image.ID, orientation, options)
 	return VNImageRequestHandlerFromID(rv)
+}
+
+// Deprecated: Use [NewVNImageRequestHandlerWithCIImageOrientationOptions] instead.
+//
+//go:fix inline
+func NewImageRequestHandlerWithCIImageOrientationOptions(image *coreimage.CIImage, orientation imageio.CGImagePropertyOrientation, options foundation.INSDictionary) VNImageRequestHandler {
+	return NewVNImageRequestHandlerWithCIImageOrientationOptions(image, orientation, options)
 }
 
 // Creates a request handler that performs requests on an image in a sample
@@ -276,10 +311,17 @@ func NewImageRequestHandlerWithCIImageOrientationOptions(image *coreimage.CIImag
 // overwritten by the options you specify.
 //
 // See: https://developer.apple.com/documentation/Vision/VNImageRequestHandler/init(cmSampleBuffer:depthData:orientation:options:)
-func NewImageRequestHandlerWithCMSampleBufferDepthDataOrientationOptions(sampleBuffer coremedia.CMSampleBufferRef, depthData avfoundation.AVDepthData, orientation imageio.CGImagePropertyOrientation, options foundation.INSDictionary) VNImageRequestHandler {
+func NewVNImageRequestHandlerWithCMSampleBufferDepthDataOrientationOptions(sampleBuffer coremedia.CMSampleBufferRef, depthData avfoundation.AVDepthData, orientation imageio.CGImagePropertyOrientation, options foundation.INSDictionary) VNImageRequestHandler {
 	instance := getVNImageRequestHandlerClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCMSampleBuffer:depthData:orientation:options:"), sampleBuffer, depthData, orientation, options)
 	return VNImageRequestHandlerFromID(rv)
+}
+
+// Deprecated: Use [NewVNImageRequestHandlerWithCMSampleBufferDepthDataOrientationOptions] instead.
+//
+//go:fix inline
+func NewImageRequestHandlerWithCMSampleBufferDepthDataOrientationOptions(sampleBuffer coremedia.CMSampleBufferRef, depthData avfoundation.AVDepthData, orientation imageio.CGImagePropertyOrientation, options foundation.INSDictionary) VNImageRequestHandler {
+	return NewVNImageRequestHandlerWithCMSampleBufferDepthDataOrientationOptions(sampleBuffer, depthData, orientation, options)
 }
 
 // Creates a request handler that performs requests on an image contained
@@ -298,10 +340,17 @@ func NewImageRequestHandlerWithCMSampleBufferDepthDataOrientationOptions(sampleB
 // overwritten by the options you specify.
 //
 // See: https://developer.apple.com/documentation/Vision/VNImageRequestHandler/init(cmSampleBuffer:options:)
-func NewImageRequestHandlerWithCMSampleBufferOptions(sampleBuffer coremedia.CMSampleBufferRef, options foundation.INSDictionary) VNImageRequestHandler {
+func NewVNImageRequestHandlerWithCMSampleBufferOptions(sampleBuffer coremedia.CMSampleBufferRef, options foundation.INSDictionary) VNImageRequestHandler {
 	instance := getVNImageRequestHandlerClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCMSampleBuffer:options:"), sampleBuffer, options)
 	return VNImageRequestHandlerFromID(rv)
+}
+
+// Deprecated: Use [NewVNImageRequestHandlerWithCMSampleBufferOptions] instead.
+//
+//go:fix inline
+func NewImageRequestHandlerWithCMSampleBufferOptions(sampleBuffer coremedia.CMSampleBufferRef, options foundation.INSDictionary) VNImageRequestHandler {
+	return NewVNImageRequestHandlerWithCMSampleBufferOptions(sampleBuffer, options)
 }
 
 // Creates a request handler that performs requests on an image of a specified
@@ -322,17 +371,31 @@ func NewImageRequestHandlerWithCMSampleBufferOptions(sampleBuffer coremedia.CMSa
 // overwritten by the options you specify.
 //
 // See: https://developer.apple.com/documentation/Vision/VNImageRequestHandler/init(cmSampleBuffer:orientation:options:)
-func NewImageRequestHandlerWithCMSampleBufferOrientationOptions(sampleBuffer coremedia.CMSampleBufferRef, orientation imageio.CGImagePropertyOrientation, options foundation.INSDictionary) VNImageRequestHandler {
+func NewVNImageRequestHandlerWithCMSampleBufferOrientationOptions(sampleBuffer coremedia.CMSampleBufferRef, orientation imageio.CGImagePropertyOrientation, options foundation.INSDictionary) VNImageRequestHandler {
 	instance := getVNImageRequestHandlerClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCMSampleBuffer:orientation:options:"), sampleBuffer, orientation, options)
 	return VNImageRequestHandlerFromID(rv)
 }
 
+// Deprecated: Use [NewVNImageRequestHandlerWithCMSampleBufferOrientationOptions] instead.
+//
+//go:fix inline
+func NewImageRequestHandlerWithCMSampleBufferOrientationOptions(sampleBuffer coremedia.CMSampleBufferRef, orientation imageio.CGImagePropertyOrientation, options foundation.INSDictionary) VNImageRequestHandler {
+	return NewVNImageRequestHandlerWithCMSampleBufferOrientationOptions(sampleBuffer, orientation, options)
+}
+
 // See: https://developer.apple.com/documentation/Vision/VNImageRequestHandler/init(CVPixelBuffer:depthData:orientation:options:)-3u960
-func NewImageRequestHandlerWithCVPixelBufferDepthDataOrientationOptions(pixelBuffer corevideo.CVImageBufferRef, depthData avfoundation.AVDepthData, orientation imageio.CGImagePropertyOrientation, options foundation.INSDictionary) VNImageRequestHandler {
+func NewVNImageRequestHandlerWithCVPixelBufferDepthDataOrientationOptions(pixelBuffer corevideo.CVImageBufferRef, depthData avfoundation.AVDepthData, orientation imageio.CGImagePropertyOrientation, options foundation.INSDictionary) VNImageRequestHandler {
 	instance := getVNImageRequestHandlerClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCVPixelBuffer:depthData:orientation:options:"), pixelBuffer, depthData, orientation, options)
 	return VNImageRequestHandlerFromID(rv)
+}
+
+// Deprecated: Use [NewVNImageRequestHandlerWithCVPixelBufferDepthDataOrientationOptions] instead.
+//
+//go:fix inline
+func NewImageRequestHandlerWithCVPixelBufferDepthDataOrientationOptions(pixelBuffer corevideo.CVImageBufferRef, depthData avfoundation.AVDepthData, orientation imageio.CGImagePropertyOrientation, options foundation.INSDictionary) VNImageRequestHandler {
+	return NewVNImageRequestHandlerWithCVPixelBufferDepthDataOrientationOptions(pixelBuffer, depthData, orientation, options)
 }
 
 // Creates a handler for performing requests on a Core Video pixel buffer.
@@ -343,10 +406,17 @@ func NewImageRequestHandlerWithCVPixelBufferDepthDataOrientationOptions(pixelBuf
 // options: A dictionary that specifies auxiliary information about the image.
 //
 // See: https://developer.apple.com/documentation/Vision/VNImageRequestHandler/init(cvPixelBuffer:options:)
-func NewImageRequestHandlerWithCVPixelBufferOptions(pixelBuffer corevideo.CVImageBufferRef, options foundation.INSDictionary) VNImageRequestHandler {
+func NewVNImageRequestHandlerWithCVPixelBufferOptions(pixelBuffer corevideo.CVImageBufferRef, options foundation.INSDictionary) VNImageRequestHandler {
 	instance := getVNImageRequestHandlerClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCVPixelBuffer:options:"), pixelBuffer, options)
 	return VNImageRequestHandlerFromID(rv)
+}
+
+// Deprecated: Use [NewVNImageRequestHandlerWithCVPixelBufferOptions] instead.
+//
+//go:fix inline
+func NewImageRequestHandlerWithCVPixelBufferOptions(pixelBuffer corevideo.CVImageBufferRef, options foundation.INSDictionary) VNImageRequestHandler {
+	return NewVNImageRequestHandlerWithCVPixelBufferOptions(pixelBuffer, options)
 }
 
 // Creates a handler for performing requests on a Core Video pixel buffer of a
@@ -360,10 +430,17 @@ func NewImageRequestHandlerWithCVPixelBufferOptions(pixelBuffer corevideo.CVImag
 // options: A dictionary that specifies auxiliary information about the image.
 //
 // See: https://developer.apple.com/documentation/Vision/VNImageRequestHandler/init(cvPixelBuffer:orientation:options:)
-func NewImageRequestHandlerWithCVPixelBufferOrientationOptions(pixelBuffer corevideo.CVImageBufferRef, orientation imageio.CGImagePropertyOrientation, options foundation.INSDictionary) VNImageRequestHandler {
+func NewVNImageRequestHandlerWithCVPixelBufferOrientationOptions(pixelBuffer corevideo.CVImageBufferRef, orientation imageio.CGImagePropertyOrientation, options foundation.INSDictionary) VNImageRequestHandler {
 	instance := getVNImageRequestHandlerClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCVPixelBuffer:orientation:options:"), pixelBuffer, orientation, options)
 	return VNImageRequestHandlerFromID(rv)
+}
+
+// Deprecated: Use [NewVNImageRequestHandlerWithCVPixelBufferOrientationOptions] instead.
+//
+//go:fix inline
+func NewImageRequestHandlerWithCVPixelBufferOrientationOptions(pixelBuffer corevideo.CVImageBufferRef, orientation imageio.CGImagePropertyOrientation, options foundation.INSDictionary) VNImageRequestHandler {
+	return NewVNImageRequestHandlerWithCVPixelBufferOrientationOptions(pixelBuffer, orientation, options)
 }
 
 // Creates a handler to use for performing requests on an image in a data
@@ -382,10 +459,17 @@ func NewImageRequestHandlerWithCVPixelBufferOrientationOptions(pixelBuffer corev
 // website or the cloud.
 //
 // See: https://developer.apple.com/documentation/Vision/VNImageRequestHandler/init(data:options:)
-func NewImageRequestHandlerWithDataOptions(imageData foundation.NSData, options foundation.INSDictionary) VNImageRequestHandler {
+func NewVNImageRequestHandlerWithDataOptions(imageData foundation.NSData, options foundation.INSDictionary) VNImageRequestHandler {
 	instance := getVNImageRequestHandlerClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithData:options:"), imageData, options)
 	return VNImageRequestHandlerFromID(rv)
+}
+
+// Deprecated: Use [NewVNImageRequestHandlerWithDataOptions] instead.
+//
+//go:fix inline
+func NewImageRequestHandlerWithDataOptions(imageData foundation.NSData, options foundation.INSDictionary) VNImageRequestHandler {
+	return NewVNImageRequestHandlerWithDataOptions(imageData, options)
 }
 
 // Creates a handler to use for performing requests on an image of known
@@ -406,10 +490,17 @@ func NewImageRequestHandlerWithDataOptions(imageData foundation.NSData, options 
 // website or the cloud.
 //
 // See: https://developer.apple.com/documentation/Vision/VNImageRequestHandler/init(data:orientation:options:)
-func NewImageRequestHandlerWithDataOrientationOptions(imageData foundation.NSData, orientation imageio.CGImagePropertyOrientation, options foundation.INSDictionary) VNImageRequestHandler {
+func NewVNImageRequestHandlerWithDataOrientationOptions(imageData foundation.NSData, orientation imageio.CGImagePropertyOrientation, options foundation.INSDictionary) VNImageRequestHandler {
 	instance := getVNImageRequestHandlerClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithData:orientation:options:"), imageData, orientation, options)
 	return VNImageRequestHandlerFromID(rv)
+}
+
+// Deprecated: Use [NewVNImageRequestHandlerWithDataOrientationOptions] instead.
+//
+//go:fix inline
+func NewImageRequestHandlerWithDataOrientationOptions(imageData foundation.NSData, orientation imageio.CGImagePropertyOrientation, options foundation.INSDictionary) VNImageRequestHandler {
+	return NewVNImageRequestHandlerWithDataOrientationOptions(imageData, orientation, options)
 }
 
 // Creates a handler to be used for performing requests on an image at the
@@ -425,10 +516,17 @@ func NewImageRequestHandlerWithDataOrientationOptions(imageData foundation.NSDat
 // See: https://developer.apple.com/documentation/Vision/VNImageRequestHandler/init(url:options:)
 //
 // [Image I/O]: https://developer.apple.com/documentation/ImageIO
-func NewImageRequestHandlerWithURLOptions(imageURL foundation.NSURL, options foundation.INSDictionary) VNImageRequestHandler {
+func NewVNImageRequestHandlerWithURLOptions(imageURL foundation.NSURL, options foundation.INSDictionary) VNImageRequestHandler {
 	instance := getVNImageRequestHandlerClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithURL:options:"), imageURL, options)
 	return VNImageRequestHandlerFromID(rv)
+}
+
+// Deprecated: Use [NewVNImageRequestHandlerWithURLOptions] instead.
+//
+//go:fix inline
+func NewImageRequestHandlerWithURLOptions(imageURL foundation.NSURL, options foundation.INSDictionary) VNImageRequestHandler {
+	return NewVNImageRequestHandlerWithURLOptions(imageURL, options)
 }
 
 // Creates a handler to be used for performing requests on an image with known
@@ -446,10 +544,17 @@ func NewImageRequestHandlerWithURLOptions(imageURL foundation.NSURL, options fou
 // See: https://developer.apple.com/documentation/Vision/VNImageRequestHandler/init(url:orientation:options:)
 //
 // [Image I/O]: https://developer.apple.com/documentation/ImageIO
-func NewImageRequestHandlerWithURLOrientationOptions(imageURL foundation.NSURL, orientation imageio.CGImagePropertyOrientation, options foundation.INSDictionary) VNImageRequestHandler {
+func NewVNImageRequestHandlerWithURLOrientationOptions(imageURL foundation.NSURL, orientation imageio.CGImagePropertyOrientation, options foundation.INSDictionary) VNImageRequestHandler {
 	instance := getVNImageRequestHandlerClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithURL:orientation:options:"), imageURL, orientation, options)
 	return VNImageRequestHandlerFromID(rv)
+}
+
+// Deprecated: Use [NewVNImageRequestHandlerWithURLOrientationOptions] instead.
+//
+//go:fix inline
+func NewImageRequestHandlerWithURLOrientationOptions(imageURL foundation.NSURL, orientation imageio.CGImagePropertyOrientation, options foundation.INSDictionary) VNImageRequestHandler {
+	return NewVNImageRequestHandlerWithURLOrientationOptions(imageURL, orientation, options)
 }
 
 // Creates a handler to be used for performing requests on Core Graphics

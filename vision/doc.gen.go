@@ -48,7 +48,6 @@ import (
 // shared cache as bundles.
 var frameworkPaths = []string{
 	"/System/Library/Frameworks/Vision.framework/Vision",
-	"/usr/lib/libVision.dylib",
 }
 
 // frameworkHandle is the handle to the loaded framework.

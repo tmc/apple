@@ -92,3 +92,10 @@ func NewVZSocketDevice() VZSocketDevice {
 	rv := objc.Send[VZSocketDevice](objc.ID(class.class), objc.Sel("new"))
 	return rv
 }
+
+// Deprecated: Use [NewVZSocketDevice] instead.
+//
+//go:fix inline
+func NewSocketDevice() VZSocketDevice {
+	return NewVZSocketDevice()
+}

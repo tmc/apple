@@ -52,6 +52,13 @@ func (ac AVAssetReaderOutputClass) Alloc() AVAssetReaderOutput {
 // [AVAssetReaderVideoCompositionOutput], to an asset reader to perform
 // specific tasks.
 //
+// # Configuring reading
+//
+//   - [AVAssetReaderOutput.AlwaysCopiesSampleData]: A Boolean value that indicates whether the output vends copied sample data.
+//   - [AVAssetReaderOutput.SetAlwaysCopiesSampleData]
+//   - [AVAssetReaderOutput.SupportsRandomAccess]: A Boolean value that indicates whether the output supports reconfiguring the time ranges it reads.
+//   - [AVAssetReaderOutput.SetSupportsRandomAccess]
+//
 // # Inspecting the media type
 //
 //   - [AVAssetReaderOutput.MediaType]: The media type of samples that the output reads.
@@ -74,6 +81,13 @@ func AVAssetReaderOutputFromID(id objc.ID) AVAssetReaderOutput {
 
 // An interface definition for the [AVAssetReaderOutput] class.
 //
+// # Configuring reading
+//
+//   - [IAVAssetReaderOutput.AlwaysCopiesSampleData]: A Boolean value that indicates whether the output vends copied sample data.
+//   - [IAVAssetReaderOutput.SetAlwaysCopiesSampleData]
+//   - [IAVAssetReaderOutput.SupportsRandomAccess]: A Boolean value that indicates whether the output supports reconfiguring the time ranges it reads.
+//   - [IAVAssetReaderOutput.SetSupportsRandomAccess]
+//
 // # Inspecting the media type
 //
 //   - [IAVAssetReaderOutput.MediaType]: The media type of samples that the output reads.
@@ -81,6 +95,15 @@ func AVAssetReaderOutputFromID(id objc.ID) AVAssetReaderOutput {
 // See: https://developer.apple.com/documentation/AVFoundation/AVAssetReaderOutput
 type IAVAssetReaderOutput interface {
 	objectivec.IObject
+
+	// Topic: Configuring reading
+
+	// A Boolean value that indicates whether the output vends copied sample data.
+	AlwaysCopiesSampleData() bool
+	SetAlwaysCopiesSampleData(value bool)
+	// A Boolean value that indicates whether the output supports reconfiguring the time ranges it reads.
+	SupportsRandomAccess() bool
+	SetSupportsRandomAccess(value bool)
 
 	// Topic: Inspecting the media type
 
@@ -105,6 +128,66 @@ func NewAVAssetReaderOutput() AVAssetReaderOutput {
 	class := getAVAssetReaderOutputClass()
 	rv := objc.Send[AVAssetReaderOutput](objc.ID(class.class), objc.Sel("new"))
 	return rv
+}
+
+// Deprecated: Use [NewAVAssetReaderOutput] instead.
+//
+//go:fix inline
+func NewAssetReaderOutput() AVAssetReaderOutput {
+	return NewAVAssetReaderOutput()
+}
+
+// A Boolean value that indicates whether the output vends copied sample data.
+//
+// # Discussion
+//
+// The default value is true, which indicates that the output always provides
+// copies of sample data to your app. This is the appropriate property value
+// if you intend to modify the sample data it returns.
+//
+// You can disable the default behavior by setting the value to false, which
+// causes the output to vend buffers that may not be copies. Your app can
+// reference these buffers, but it can’t modify them because the result of
+// modifying a shared buffer isn’t defined. If you don’t need to modify
+// the sample data, disabling copying may lead to performance improvements.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVAssetReaderOutput/alwaysCopiesSampleData
+func (a AVAssetReaderOutput) AlwaysCopiesSampleData() bool {
+	rv := objc.Send[bool](a.ID, objc.Sel("alwaysCopiesSampleData"))
+	return rv
+}
+func (a AVAssetReaderOutput) SetAlwaysCopiesSampleData(value bool) {
+	objc.Send[struct{}](a.ID, objc.Sel("setAlwaysCopiesSampleData:"), value)
+}
+
+// A Boolean value that indicates whether the output supports reconfiguring
+// the time ranges it reads.
+//
+// # Discussion
+//
+// The default value is false, which means you can’t reconfigure the output
+// after reading begins. This setting may result in more efficient reading,
+// particularly when you’re using multiple asset reader outputs.
+//
+// A value of true indicates that you can reconfigure the output’s time
+// ranges after reading begins by calling the [reset(forReadingTimeRanges:)]
+// method. This setting also prevents the asset reader from progressing to a
+// completed state until you call the [markConfigurationAsFinal()] method.
+//
+// You can’t set this value after you call [startReading()] on the asset
+// reader.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVAssetReaderOutput/supportsRandomAccess
+//
+// [markConfigurationAsFinal()]: https://developer.apple.com/documentation/AVFoundation/AVAssetReaderOutput/markConfigurationAsFinal()
+// [reset(forReadingTimeRanges:)]: https://developer.apple.com/documentation/AVFoundation/AVAssetReaderOutput/reset(forReadingTimeRanges:)
+// [startReading()]: https://developer.apple.com/documentation/AVFoundation/AVAssetReader/startReading()
+func (a AVAssetReaderOutput) SupportsRandomAccess() bool {
+	rv := objc.Send[bool](a.ID, objc.Sel("supportsRandomAccess"))
+	return rv
+}
+func (a AVAssetReaderOutput) SetSupportsRandomAccess(value bool) {
+	objc.Send[struct{}](a.ID, objc.Sel("setSupportsRandomAccess:"), value)
 }
 
 // The media type of samples that the output reads.

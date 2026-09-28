@@ -54,6 +54,8 @@ func (vc VNDetectContoursRequestClass) Alloc() VNDetectContoursRequest {
 //   - [VNDetectContoursRequest.SetDetectsDarkOnLight]
 //   - [VNDetectContoursRequest.MaximumImageDimension]: The maximum image dimension to use for contour detection.
 //   - [VNDetectContoursRequest.SetMaximumImageDimension]
+//   - [VNDetectContoursRequest.DetectDarkOnLight]: A Boolean value that indicates whether the request detects a dark object on a light background.
+//   - [VNDetectContoursRequest.SetDetectDarkOnLight]
 //
 // See: https://developer.apple.com/documentation/Vision/VNDetectContoursRequest
 type VNDetectContoursRequest struct {
@@ -82,6 +84,8 @@ func VNDetectContoursRequestFromID(id objc.ID) VNDetectContoursRequest {
 //   - [IVNDetectContoursRequest.SetDetectsDarkOnLight]
 //   - [IVNDetectContoursRequest.MaximumImageDimension]: The maximum image dimension to use for contour detection.
 //   - [IVNDetectContoursRequest.SetMaximumImageDimension]
+//   - [IVNDetectContoursRequest.DetectDarkOnLight]: A Boolean value that indicates whether the request detects a dark object on a light background.
+//   - [IVNDetectContoursRequest.SetDetectDarkOnLight]
 //
 // See: https://developer.apple.com/documentation/Vision/VNDetectContoursRequest
 type IVNDetectContoursRequest interface {
@@ -101,6 +105,9 @@ type IVNDetectContoursRequest interface {
 	// The maximum image dimension to use for contour detection.
 	MaximumImageDimension() uint
 	SetMaximumImageDimension(value uint)
+	// A Boolean value that indicates whether the request detects a dark object on a light background.
+	DetectDarkOnLight() bool
+	SetDetectDarkOnLight(value bool)
 }
 
 // Init initializes the instance.
@@ -122,6 +129,13 @@ func NewVNDetectContoursRequest() VNDetectContoursRequest {
 	return rv
 }
 
+// Deprecated: Use [NewVNDetectContoursRequest] instead.
+//
+//go:fix inline
+func NewDetectContoursRequest() VNDetectContoursRequest {
+	return NewVNDetectContoursRequest()
+}
+
 // Creates a new Vision request with an optional completion handler.
 //
 // completionHandler: The block to invoke after the request finishes processing.
@@ -133,11 +147,18 @@ func NewVNDetectContoursRequest() VNDetectContoursRequest {
 // [VNImageRequestHandler.PerformRequestsError].
 //
 // See: https://developer.apple.com/documentation/Vision/VNRequest/init(completionHandler:)
-func NewDetectContoursRequestWithCompletionHandler(completionHandler VNRequestErrorHandler) VNDetectContoursRequest {
+func NewVNDetectContoursRequestWithCompletionHandler(completionHandler VNRequestErrorHandler) VNDetectContoursRequest {
 	_block0, _ := NewVNRequestErrorBlock(completionHandler)
 	instance := getVNDetectContoursRequestClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCompletionHandler:"), _block0)
 	return VNDetectContoursRequestFromID(rv)
+}
+
+// Deprecated: Use [NewVNDetectContoursRequestWithCompletionHandler] instead.
+//
+//go:fix inline
+func NewDetectContoursRequestWithCompletionHandler(completionHandler VNRequestErrorHandler) VNDetectContoursRequest {
+	return NewVNDetectContoursRequestWithCompletionHandler(completionHandler)
 }
 
 // The amount by which to adjust the image contrast.
@@ -216,4 +237,20 @@ func (d VNDetectContoursRequest) MaximumImageDimension() uint {
 }
 func (d VNDetectContoursRequest) SetMaximumImageDimension(value uint) {
 	objc.Send[struct{}](d.ID, objc.Sel("setMaximumImageDimension:"), value)
+}
+
+// A Boolean value that indicates whether the request detects a dark object on
+// a light background.
+//
+// # Discussion
+//
+// The default value is true.
+//
+// See: https://developer.apple.com/documentation/Vision/VNDetectContoursRequest/detectDarkOnLight
+func (d VNDetectContoursRequest) DetectDarkOnLight() bool {
+	rv := objc.Send[bool](d.ID, objc.Sel("detectDarkOnLight"))
+	return rv
+}
+func (d VNDetectContoursRequest) SetDetectDarkOnLight(value bool) {
+	objc.Send[struct{}](d.ID, objc.Sel("setDetectDarkOnLight:"), value)
 }

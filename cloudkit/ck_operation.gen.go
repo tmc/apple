@@ -5,7 +5,6 @@ package cloudkit
 import (
 	"sync"
 
-	"github.com/tmc/apple/corefoundation"
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
 )
@@ -115,14 +114,14 @@ func (cc CKOperationClass) Alloc() CKOperation {
 // [allLongLivedOperationIDs()]: https://developer.apple.com/documentation/CloudKit/CKContainer/allLongLivedOperationIDs()
 // [longLivedOperation(for:)]: https://developer.apple.com/documentation/CloudKit/CKContainer/longLivedOperation(for:)
 type CKOperation struct {
-	foundation.NSOperation
+	foundation.Operation
 }
 
 // CKOperationFromID constructs a [CKOperation] from an objc.ID.
 //
 // The abstract base class for all operations that execute in a database.
 func CKOperationFromID(id objc.ID) CKOperation {
-	return CKOperation{NSOperation: foundation.NSOperationFromID(id)}
+	return CKOperation{Operation: foundation.OperationFromID(id)}
 }
 
 // NOTE: CKOperation adopts protocols; skip strict compile-time interface assertion.
@@ -146,7 +145,7 @@ func CKOperationFromID(id objc.ID) CKOperation {
 //
 // See: https://developer.apple.com/documentation/CloudKit/CKOperation
 type ICKOperation interface {
-	foundation.INSOperation
+	foundation.IOperation
 
 	// Topic: Identifying the Operation
 
@@ -176,11 +175,11 @@ type ICKOperation interface {
 	IsLongLived() bool
 	SetLongLived(value bool)
 	// The timeout interval when waiting for additional data.
-	TimeoutIntervalForRequest() corefoundation.CFTimeInterval
-	SetTimeoutIntervalForRequest(value corefoundation.CFTimeInterval)
+	TimeoutIntervalForRequest() foundation.TimeInterval
+	SetTimeoutIntervalForRequest(value foundation.TimeInterval)
 	// The maximum amount of time that a resource request can use.
-	TimeoutIntervalForResource() corefoundation.CFTimeInterval
-	SetTimeoutIntervalForResource(value corefoundation.CFTimeInterval)
+	TimeoutIntervalForResource() foundation.TimeInterval
+	SetTimeoutIntervalForResource(value foundation.TimeInterval)
 }
 
 // Init initializes the instance.
@@ -297,21 +296,21 @@ func (c CKOperation) SetLongLived(value bool) {
 // The timeout interval when waiting for additional data.
 //
 // See: https://developer.apple.com/documentation/cloudkit/ckoperation/timeoutintervalforrequest
-func (c CKOperation) TimeoutIntervalForRequest() corefoundation.CFTimeInterval {
-	rv := objc.Send[corefoundation.CFTimeInterval](c.ID, objc.Sel("timeoutIntervalForRequest"))
-	return corefoundation.CFTimeInterval(rv)
+func (c CKOperation) TimeoutIntervalForRequest() foundation.TimeInterval {
+	rv := objc.Send[foundation.NSTimeInterval](c.ID, objc.Sel("timeoutIntervalForRequest"))
+	return foundation.TimeInterval(rv)
 }
-func (c CKOperation) SetTimeoutIntervalForRequest(value corefoundation.CFTimeInterval) {
+func (c CKOperation) SetTimeoutIntervalForRequest(value foundation.TimeInterval) {
 	objc.Send[struct{}](c.ID, objc.Sel("setTimeoutIntervalForRequest:"), value)
 }
 
 // The maximum amount of time that a resource request can use.
 //
 // See: https://developer.apple.com/documentation/cloudkit/ckoperation/timeoutintervalforresource
-func (c CKOperation) TimeoutIntervalForResource() corefoundation.CFTimeInterval {
-	rv := objc.Send[corefoundation.CFTimeInterval](c.ID, objc.Sel("timeoutIntervalForResource"))
-	return corefoundation.CFTimeInterval(rv)
+func (c CKOperation) TimeoutIntervalForResource() foundation.TimeInterval {
+	rv := objc.Send[foundation.NSTimeInterval](c.ID, objc.Sel("timeoutIntervalForResource"))
+	return foundation.TimeInterval(rv)
 }
-func (c CKOperation) SetTimeoutIntervalForResource(value corefoundation.CFTimeInterval) {
+func (c CKOperation) SetTimeoutIntervalForResource(value foundation.TimeInterval) {
 	objc.Send[struct{}](c.ID, objc.Sel("setTimeoutIntervalForResource:"), value)
 }

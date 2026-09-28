@@ -106,6 +106,13 @@ func NewVZUSBControllerConfiguration() VZUSBControllerConfiguration {
 	return rv
 }
 
+// Deprecated: Use [NewVZUSBControllerConfiguration] instead.
+//
+//go:fix inline
+func NewUSBControllerConfiguration() VZUSBControllerConfiguration {
+	return NewVZUSBControllerConfiguration()
+}
+
 // The list of USB devices.
 //
 // # Discussion

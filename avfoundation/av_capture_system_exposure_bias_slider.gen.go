@@ -116,6 +116,13 @@ func NewAVCaptureSystemExposureBiasSlider() AVCaptureSystemExposureBiasSlider {
 	return rv
 }
 
+// Deprecated: Use [NewAVCaptureSystemExposureBiasSlider] instead.
+//
+//go:fix inline
+func NewCaptureSystemExposureBiasSlider() AVCaptureSystemExposureBiasSlider {
+	return NewAVCaptureSystemExposureBiasSlider()
+}
+
 // Creates a slider to control the exposure bias of the specified capture
 // device.
 //
@@ -127,10 +134,17 @@ func NewAVCaptureSystemExposureBiasSlider() AVCaptureSystemExposureBiasSlider {
 // setting its [AVCaptureDevice.ExposureTargetBias] property value.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVCaptureSystemExposureBiasSlider/init(device:)
-func NewCaptureSystemExposureBiasSliderWithDevice(device IAVCaptureDevice) AVCaptureSystemExposureBiasSlider {
+func NewAVCaptureSystemExposureBiasSliderWithDevice(device IAVCaptureDevice) AVCaptureSystemExposureBiasSlider {
 	instance := getAVCaptureSystemExposureBiasSliderClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:"), device)
 	return AVCaptureSystemExposureBiasSliderFromID(rv)
+}
+
+// Deprecated: Use [NewAVCaptureSystemExposureBiasSliderWithDevice] instead.
+//
+//go:fix inline
+func NewCaptureSystemExposureBiasSliderWithDevice(device IAVCaptureDevice) AVCaptureSystemExposureBiasSlider {
+	return NewAVCaptureSystemExposureBiasSliderWithDevice(device)
 }
 
 // Creates a slider to control the exposure bias of the specified capture

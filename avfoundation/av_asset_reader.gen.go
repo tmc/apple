@@ -175,12 +175,19 @@ func NewAVAssetReader() AVAssetReader {
 	return rv
 }
 
+// Deprecated: Use [NewAVAssetReader] instead.
+//
+//go:fix inline
+func NewAssetReader() AVAssetReader {
+	return NewAVAssetReader()
+}
+
 // Creates an object to read media data from an asset.
 //
 // asset: The asset from which to read media data.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVAssetReader/init(asset:)
-func NewAssetReaderWithAssetError(asset IAVAsset) (AVAssetReader, error) {
+func NewAVAssetReaderWithAssetError(asset IAVAsset) (AVAssetReader, error) {
 	var errorPtr objc.ID
 	instance := getAVAssetReaderClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithAsset:error:"), asset, unsafe.Pointer(&errorPtr))
@@ -192,6 +199,13 @@ func NewAssetReaderWithAssetError(asset IAVAsset) (AVAssetReader, error) {
 		return AVAssetReader{}, objc.ErrInitFailed
 	}
 	return AVAssetReaderFromID(rv), nil
+}
+
+// Deprecated: Use [NewAVAssetReaderWithAssetError] instead.
+//
+//go:fix inline
+func NewAssetReaderWithAssetError(asset IAVAsset) (AVAssetReader, error) {
+	return NewAVAssetReaderWithAssetError(asset)
 }
 
 // Creates an object to read media data from an asset.

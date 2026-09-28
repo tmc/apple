@@ -113,6 +113,13 @@ func NewAVCaptureTimecodeSource() AVCaptureTimecodeSource {
 	return rv
 }
 
+// Deprecated: Use [NewAVCaptureTimecodeSource] instead.
+//
+//go:fix inline
+func NewCaptureTimecodeSource() AVCaptureTimecodeSource {
+	return NewAVCaptureTimecodeSource()
+}
+
 // The name of the timecode source.
 //
 // # Discussion

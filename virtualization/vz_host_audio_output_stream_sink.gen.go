@@ -92,3 +92,10 @@ func NewVZHostAudioOutputStreamSink() VZHostAudioOutputStreamSink {
 	rv := objc.Send[VZHostAudioOutputStreamSink](objc.ID(class.class), objc.Sel("new"))
 	return rv
 }
+
+// Deprecated: Use [NewVZHostAudioOutputStreamSink] instead.
+//
+//go:fix inline
+func NewHostAudioOutputStreamSink() VZHostAudioOutputStreamSink {
+	return NewVZHostAudioOutputStreamSink()
+}

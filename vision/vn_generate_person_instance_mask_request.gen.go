@@ -86,6 +86,13 @@ func NewVNGeneratePersonInstanceMaskRequest() VNGeneratePersonInstanceMaskReques
 	return rv
 }
 
+// Deprecated: Use [NewVNGeneratePersonInstanceMaskRequest] instead.
+//
+//go:fix inline
+func NewGeneratePersonInstanceMaskRequest() VNGeneratePersonInstanceMaskRequest {
+	return NewVNGeneratePersonInstanceMaskRequest()
+}
+
 // Creates a new Vision request with an optional completion handler.
 //
 // completionHandler: The block to invoke after the request finishes processing.
@@ -97,9 +104,16 @@ func NewVNGeneratePersonInstanceMaskRequest() VNGeneratePersonInstanceMaskReques
 // [VNImageRequestHandler.PerformRequestsError].
 //
 // See: https://developer.apple.com/documentation/Vision/VNRequest/init(completionHandler:)
-func NewGeneratePersonInstanceMaskRequestWithCompletionHandler(completionHandler VNRequestErrorHandler) VNGeneratePersonInstanceMaskRequest {
+func NewVNGeneratePersonInstanceMaskRequestWithCompletionHandler(completionHandler VNRequestErrorHandler) VNGeneratePersonInstanceMaskRequest {
 	_block0, _ := NewVNRequestErrorBlock(completionHandler)
 	instance := getVNGeneratePersonInstanceMaskRequestClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCompletionHandler:"), _block0)
 	return VNGeneratePersonInstanceMaskRequestFromID(rv)
+}
+
+// Deprecated: Use [NewVNGeneratePersonInstanceMaskRequestWithCompletionHandler] instead.
+//
+//go:fix inline
+func NewGeneratePersonInstanceMaskRequestWithCompletionHandler(completionHandler VNRequestErrorHandler) VNGeneratePersonInstanceMaskRequest {
+	return NewVNGeneratePersonInstanceMaskRequestWithCompletionHandler(completionHandler)
 }

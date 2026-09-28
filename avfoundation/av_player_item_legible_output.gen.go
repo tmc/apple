@@ -121,8 +121,8 @@ type IAVPlayerItemLegibleOutput interface {
 	// Sets the receiver’s delegate and a dispatch queue on which the delegate is called.
 	SetDelegateQueue(delegate AVPlayerItemLegibleOutputPushDelegate, delegateQueue dispatch.Queue)
 	// The time interval, in seconds, that a player item legible output object messages its delegate earlier than normal.
-	AdvanceIntervalForDelegateInvocation() foundation.NSTimeInterval
-	SetAdvanceIntervalForDelegateInvocation(value foundation.NSTimeInterval)
+	AdvanceIntervalForDelegateInvocation() foundation.TimeInterval
+	SetAdvanceIntervalForDelegateInvocation(value foundation.TimeInterval)
 	// The dispatch queue on which the delegate is called.
 	DelegateQueue() dispatch.Queue
 }
@@ -144,6 +144,13 @@ func NewAVPlayerItemLegibleOutput() AVPlayerItemLegibleOutput {
 	class := getAVPlayerItemLegibleOutputClass()
 	rv := objc.Send[AVPlayerItemLegibleOutput](objc.ID(class.class), objc.Sel("new"))
 	return rv
+}
+
+// Deprecated: Use [NewAVPlayerItemLegibleOutput] instead.
+//
+//go:fix inline
+func NewPlayerItemLegibleOutput() AVPlayerItemLegibleOutput {
+	return NewAVPlayerItemLegibleOutput()
 }
 
 // Creates an initialized legible-output object.
@@ -178,10 +185,17 @@ func NewAVPlayerItemLegibleOutput() AVPlayerItemLegibleOutput {
 // [NSNumber]: https://developer.apple.com/documentation/Foundation/NSNumber
 // [CMSampleBuffer]: https://developer.apple.com/documentation/CoreMedia/CMSampleBuffer
 // [NSAttributedString]: https://developer.apple.com/documentation/Foundation/NSAttributedString
-func NewPlayerItemLegibleOutputWithMediaSubtypesForNativeRepresentation(subtypes []foundation.NSNumber) AVPlayerItemLegibleOutput {
+func NewAVPlayerItemLegibleOutputWithMediaSubtypesForNativeRepresentation(subtypes []foundation.NSNumber) AVPlayerItemLegibleOutput {
 	instance := getAVPlayerItemLegibleOutputClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithMediaSubtypesForNativeRepresentation:"), objectivec.IObjectSliceToNSArray(subtypes))
 	return AVPlayerItemLegibleOutputFromID(rv)
+}
+
+// Deprecated: Use [NewAVPlayerItemLegibleOutputWithMediaSubtypesForNativeRepresentation] instead.
+//
+//go:fix inline
+func NewPlayerItemLegibleOutputWithMediaSubtypesForNativeRepresentation(subtypes []foundation.NSNumber) AVPlayerItemLegibleOutput {
+	return NewAVPlayerItemLegibleOutputWithMediaSubtypesForNativeRepresentation(subtypes)
 }
 
 // Creates an initialized legible-output object.
@@ -293,11 +307,11 @@ func (p AVPlayerItemLegibleOutput) Delegate() AVPlayerItemLegibleOutputPushDeleg
 // possible.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVPlayerItemLegibleOutput/advanceIntervalForDelegateInvocation
-func (p AVPlayerItemLegibleOutput) AdvanceIntervalForDelegateInvocation() foundation.NSTimeInterval {
+func (p AVPlayerItemLegibleOutput) AdvanceIntervalForDelegateInvocation() foundation.TimeInterval {
 	rv := objc.Send[foundation.NSTimeInterval](p.ID, objc.Sel("advanceIntervalForDelegateInvocation"))
-	return foundation.NSTimeInterval(rv)
+	return foundation.TimeInterval(rv)
 }
-func (p AVPlayerItemLegibleOutput) SetAdvanceIntervalForDelegateInvocation(value foundation.NSTimeInterval) {
+func (p AVPlayerItemLegibleOutput) SetAdvanceIntervalForDelegateInvocation(value foundation.TimeInterval) {
 	objc.Send[struct{}](p.ID, objc.Sel("setAdvanceIntervalForDelegateInvocation:"), value)
 }
 

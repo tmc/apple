@@ -105,6 +105,13 @@ func NewLAEnvironmentMechanismBiometry() LAEnvironmentMechanismBiometry {
 	return rv
 }
 
+// Deprecated: Use [NewLAEnvironmentMechanismBiometry] instead.
+//
+//go:fix inline
+func NewEnvironmentMechanismBiometry() LAEnvironmentMechanismBiometry {
+	return NewLAEnvironmentMechanismBiometry()
+}
+
 // # Discussion
 //
 // Type of biometry supported by the device.

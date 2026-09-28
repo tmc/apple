@@ -119,6 +119,13 @@ func NewVNDetectBarcodesRequest() VNDetectBarcodesRequest {
 	return rv
 }
 
+// Deprecated: Use [NewVNDetectBarcodesRequest] instead.
+//
+//go:fix inline
+func NewDetectBarcodesRequest() VNDetectBarcodesRequest {
+	return NewVNDetectBarcodesRequest()
+}
+
 // Creates a new Vision request with an optional completion handler.
 //
 // completionHandler: The block to invoke after the request finishes processing.
@@ -130,11 +137,18 @@ func NewVNDetectBarcodesRequest() VNDetectBarcodesRequest {
 // [VNImageRequestHandler.PerformRequestsError].
 //
 // See: https://developer.apple.com/documentation/Vision/VNRequest/init(completionHandler:)
-func NewDetectBarcodesRequestWithCompletionHandler(completionHandler VNRequestErrorHandler) VNDetectBarcodesRequest {
+func NewVNDetectBarcodesRequestWithCompletionHandler(completionHandler VNRequestErrorHandler) VNDetectBarcodesRequest {
 	_block0, _ := NewVNRequestErrorBlock(completionHandler)
 	instance := getVNDetectBarcodesRequestClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCompletionHandler:"), _block0)
 	return VNDetectBarcodesRequestFromID(rv)
+}
+
+// Deprecated: Use [NewVNDetectBarcodesRequestWithCompletionHandler] instead.
+//
+//go:fix inline
+func NewDetectBarcodesRequestWithCompletionHandler(completionHandler VNRequestErrorHandler) VNDetectBarcodesRequest {
+	return NewVNDetectBarcodesRequestWithCompletionHandler(completionHandler)
 }
 
 // Returns the barcode symbologies that the request supports.
@@ -181,4 +195,16 @@ func (d VNDetectBarcodesRequest) CoalesceCompositeSymbologies() bool {
 }
 func (d VNDetectBarcodesRequest) SetCoalesceCompositeSymbologies(value bool) {
 	objc.Send[struct{}](d.ID, objc.Sel("setCoalesceCompositeSymbologies:"), value)
+}
+
+// The array of barcode symbologies that the request supports.
+//
+// # Discussion
+//
+// Calling this method can be an expensive operation.
+//
+// See: https://developer.apple.com/documentation/Vision/VNDetectBarcodesRequest/supportedSymbologies
+func (_VNDetectBarcodesRequestClass VNDetectBarcodesRequestClass) SupportedSymbologies() []string {
+	rv := objc.Send[[]objc.ID](objc.ID(_VNDetectBarcodesRequestClass.class), objc.Sel("supportedSymbologies"))
+	return objc.ConvertSliceToStrings(rv)
 }

@@ -103,6 +103,13 @@ func NewAVAssetTrackSegment() AVAssetTrackSegment {
 	return rv
 }
 
+// Deprecated: Use [NewAVAssetTrackSegment] instead.
+//
+//go:fix inline
+func NewAssetTrackSegment() AVAssetTrackSegment {
+	return NewAVAssetTrackSegment()
+}
+
 // The time range of the track that this segment presents.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVAssetTrackSegment/timeMapping

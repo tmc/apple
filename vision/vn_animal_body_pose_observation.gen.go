@@ -113,11 +113,25 @@ func NewVNAnimalBodyPoseObservation() VNAnimalBodyPoseObservation {
 	return rv
 }
 
+// Deprecated: Use [NewVNAnimalBodyPoseObservation] instead.
+//
+//go:fix inline
+func NewAnimalBodyPoseObservation() VNAnimalBodyPoseObservation {
+	return NewVNAnimalBodyPoseObservation()
+}
+
 // See: https://developer.apple.com/documentation/Vision/VNObservation/init(coder:)
-func NewAnimalBodyPoseObservationWithCoder(coder foundation.INSCoder) VNAnimalBodyPoseObservation {
+func NewVNAnimalBodyPoseObservationWithCoder(coder foundation.INSCoder) VNAnimalBodyPoseObservation {
 	instance := getVNAnimalBodyPoseObservationClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return VNAnimalBodyPoseObservationFromID(rv)
+}
+
+// Deprecated: Use [NewVNAnimalBodyPoseObservationWithCoder] instead.
+//
+//go:fix inline
+func NewAnimalBodyPoseObservationWithCoder(coder foundation.INSCoder) VNAnimalBodyPoseObservation {
+	return NewVNAnimalBodyPoseObservationWithCoder(coder)
 }
 
 // Returns the point for a joint name the observation recognizes.

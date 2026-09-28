@@ -170,6 +170,13 @@ func NewFSFileName() FSFileName {
 	return rv
 }
 
+// Deprecated: Use [NewFSFileName] instead.
+//
+//go:fix inline
+func NewFileName() FSFileName {
+	return NewFSFileName()
+}
+
 // Initializes a file name by copying a character sequence from a byte array.
 //
 // # Discussion
@@ -179,10 +186,17 @@ func NewFSFileName() FSFileName {
 // `length`. - length: The size of the `bytes` array.
 //
 // See: https://developer.apple.com/documentation/FSKit/FSFileName/initWithBytes:length:
-func NewFileNameWithBytesLength(bytes string, length uint) FSFileName {
+func NewFSFileNameWithBytesLength(bytes string, length uint) FSFileName {
 	instance := getFSFileNameClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithBytes:length:"), unsafe.Pointer(unsafe.StringData(bytes+"\x00")), length)
 	return FSFileNameFromID(rv)
+}
+
+// Deprecated: Use [NewFSFileNameWithBytesLength] instead.
+//
+//go:fix inline
+func NewFileNameWithBytesLength(bytes string, length uint) FSFileName {
+	return NewFSFileNameWithBytesLength(bytes, length)
 }
 
 // Initializes a filename from a null-terminated character sequence.
@@ -192,17 +206,31 @@ func NewFileNameWithBytesLength(bytes string, length uint) FSFileName {
 // # Discussion
 //
 // See: https://developer.apple.com/documentation/FSKit/FSFileName/initWithCString:
-func NewFileNameWithCString(name string) FSFileName {
+func NewFSFileNameWithCString(name string) FSFileName {
 	instance := getFSFileNameClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCString:"), unsafe.Pointer(unsafe.StringData(name+"\x00")))
 	return FSFileNameFromID(rv)
 }
 
+// Deprecated: Use [NewFSFileNameWithCString] instead.
+//
+//go:fix inline
+func NewFileNameWithCString(name string) FSFileName {
+	return NewFSFileNameWithCString(name)
+}
+
 // See: https://developer.apple.com/documentation/FSKit/FSFileName/init(coder:)
-func NewFileNameWithCoder(coder foundation.INSCoder) FSFileName {
+func NewFSFileNameWithCoder(coder foundation.INSCoder) FSFileName {
 	instance := getFSFileNameClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return FSFileNameFromID(rv)
+}
+
+// Deprecated: Use [NewFSFileNameWithCoder] instead.
+//
+//go:fix inline
+func NewFileNameWithCoder(coder foundation.INSCoder) FSFileName {
+	return NewFSFileNameWithCoder(coder)
 }
 
 // Creates a filename by copying a character sequence data object.
@@ -217,10 +245,17 @@ func NewFileNameWithCoder(coder foundation.INSCoder) FSFileName {
 // pointed to by `bytes`.
 //
 // See: https://developer.apple.com/documentation/FSKit/FSFileName/init(data:)
-func NewFileNameWithData(name foundation.NSData) FSFileName {
+func NewFSFileNameWithData(name foundation.NSData) FSFileName {
 	instance := getFSFileNameClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithData:"), name)
 	return FSFileNameFromID(rv)
+}
+
+// Deprecated: Use [NewFSFileNameWithData] instead.
+//
+//go:fix inline
+func NewFileNameWithData(name foundation.NSData) FSFileName {
+	return NewFSFileNameWithData(name)
 }
 
 // Creates a filename by copying a character sequence from a string instance.
@@ -233,10 +268,17 @@ func NewFileNameWithData(name foundation.NSData) FSFileName {
 // `string`. If `string` contains a [NUL] character, the sequence terminates.
 //
 // See: https://developer.apple.com/documentation/FSKit/FSFileName/init(string:)
-func NewFileNameWithString(name string) FSFileName {
+func NewFSFileNameWithString(name string) FSFileName {
 	instance := getFSFileNameClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithString:"), objc.String(name))
 	return FSFileNameFromID(rv)
+}
+
+// Deprecated: Use [NewFSFileNameWithString] instead.
+//
+//go:fix inline
+func NewFileNameWithString(name string) FSFileName {
+	return NewFSFileNameWithString(name)
 }
 
 // Creates a filename by copying a character sequence data object.

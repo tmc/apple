@@ -4,11 +4,12 @@ package avfoundation
 
 import (
 	"sync"
-	"unsafe"
 
+	"github.com/tmc/apple/corefoundation"
 	"github.com/tmc/apple/coremedia"
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
+	"github.com/tmc/apple/objectivec"
 )
 
 // The class instance for the [AVMutableComposition] class.
@@ -64,6 +65,10 @@ func (ac AVMutableCompositionClass) Alloc() AVMutableComposition {
 //   - [AVMutableComposition.ScaleTimeRangeToDuration]: Changes the duration of all tracks in a given time range.
 //   - [AVMutableComposition.InsertEmptyTimeRange]: Adds or extends an empty time range within all tracks of the composition.
 //
+// # Configuring video size
+//
+//   - [AVMutableComposition.SetNaturalSize]: The encoded or authored size of the visual portion of the asset.
+//
 // See: https://developer.apple.com/documentation/AVFoundation/AVMutableComposition
 type AVMutableComposition struct {
 	AVComposition
@@ -93,6 +98,10 @@ func AVMutableCompositionFromID(id objc.ID) AVMutableComposition {
 //   - [IAVMutableComposition.ScaleTimeRangeToDuration]: Changes the duration of all tracks in a given time range.
 //   - [IAVMutableComposition.InsertEmptyTimeRange]: Adds or extends an empty time range within all tracks of the composition.
 //
+// # Configuring video size
+//
+//   - [IAVMutableComposition.SetNaturalSize]: The encoded or authored size of the visual portion of the asset.
+//
 // See: https://developer.apple.com/documentation/AVFoundation/AVMutableComposition
 type IAVMutableComposition interface {
 	IAVComposition
@@ -115,8 +124,13 @@ type IAVMutableComposition interface {
 	// Adds or extends an empty time range within all tracks of the composition.
 	InsertEmptyTimeRange(timeRange coremedia.CMTimeRange)
 
+	// Topic: Configuring video size
+
+	// The encoded or authored size of the visual portion of the asset.
+	SetNaturalSize(value corefoundation.CGSize)
+
 	// Adds a group of empty tracks associated with a cinematic asset to a mutable composition.
-	AddTracksForCinematicAssetInfoPreferredStartingTrackID(assetInfo unsafe.Pointer, preferredStartingTrackID coremedia.CMPersistentTrackID) unsafe.Pointer
+	AddTracksForCinematicAssetInfoPreferredStartingTrackID(assetInfo objectivec.IObject, preferredStartingTrackID coremedia.CMPersistentTrackID) objectivec.IObject
 }
 
 // Init initializes the instance.
@@ -138,14 +152,28 @@ func NewAVMutableComposition() AVMutableComposition {
 	return rv
 }
 
+// Deprecated: Use [NewAVMutableComposition] instead.
+//
+//go:fix inline
+func NewMutableComposition() AVMutableComposition {
+	return NewAVMutableComposition()
+}
+
 // Creates an asset that models the media at the specified URL.
 //
 // URL: A URL to a local, remote, or HTTP Live Streaming media resource.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVAsset/init(url:)
-func NewMutableCompositionAssetWithURL(URL foundation.NSURL) AVMutableComposition {
+func NewAVMutableCompositionAssetWithURL(URL foundation.NSURL) AVMutableComposition {
 	rv := objc.Send[objc.ID](objc.ID(getAVMutableCompositionClass().class), objc.Sel("assetWithURL:"), URL)
 	return AVMutableCompositionFromID(rv)
+}
+
+// Deprecated: Use [NewAVMutableCompositionAssetWithURL] instead.
+//
+//go:fix inline
+func NewMutableCompositionAssetWithURL(URL foundation.NSURL) AVMutableComposition {
+	return NewAVMutableCompositionAssetWithURL(URL)
 }
 
 // Creates a mutable composition that uses the specified initialization
@@ -154,9 +182,16 @@ func NewMutableCompositionAssetWithURL(URL foundation.NSURL) AVMutableCompositio
 // URLAssetInitializationOptions: The initialization options to use to create the composition.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVMutableComposition/init(urlAssetInitializationOptions:)
-func NewMutableCompositionWithURLAssetInitializationOptions(URLAssetInitializationOptions foundation.INSDictionary) AVMutableComposition {
+func NewAVMutableCompositionWithURLAssetInitializationOptions(URLAssetInitializationOptions foundation.INSDictionary) AVMutableComposition {
 	rv := objc.Send[objc.ID](objc.ID(getAVMutableCompositionClass().class), objc.Sel("compositionWithURLAssetInitializationOptions:"), URLAssetInitializationOptions)
 	return AVMutableCompositionFromID(rv)
+}
+
+// Deprecated: Use [NewAVMutableCompositionWithURLAssetInitializationOptions] instead.
+//
+//go:fix inline
+func NewMutableCompositionWithURLAssetInitializationOptions(URLAssetInitializationOptions foundation.INSDictionary) AVMutableComposition {
+	return NewAVMutableCompositionWithURLAssetInitializationOptions(URLAssetInitializationOptions)
 }
 
 // Returns a composition track into which you can insert any time range of the
@@ -287,9 +322,9 @@ func (m AVMutableComposition) InsertEmptyTimeRange(timeRange coremedia.CMTimeRan
 // range of cinematic asset you’d like in the composition.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVMutableComposition/addTracksForCinematicAssetInfo:preferredStartingTrackID:
-func (m AVMutableComposition) AddTracksForCinematicAssetInfoPreferredStartingTrackID(assetInfo unsafe.Pointer, preferredStartingTrackID coremedia.CMPersistentTrackID) unsafe.Pointer {
-	rv := objc.Send[unsafe.Pointer](m.ID, objc.Sel("addTracksForCinematicAssetInfo:preferredStartingTrackID:"), assetInfo, preferredStartingTrackID)
-	return rv
+func (m AVMutableComposition) AddTracksForCinematicAssetInfoPreferredStartingTrackID(assetInfo objectivec.IObject, preferredStartingTrackID coremedia.CMPersistentTrackID) objectivec.IObject {
+	rv := objc.Send[objc.ID](m.ID, objc.Sel("addTracksForCinematicAssetInfo:preferredStartingTrackID:"), assetInfo, preferredStartingTrackID)
+	return objectivec.Object{ID: rv}
 }
 
 // Returns a new mutable composition.
@@ -302,4 +337,11 @@ func (m AVMutableComposition) AddTracksForCinematicAssetInfoPreferredStartingTra
 func (_AVMutableCompositionClass AVMutableCompositionClass) Composition() AVMutableComposition {
 	rv := objc.Send[objc.ID](objc.ID(_AVMutableCompositionClass.class), objc.Sel("composition"))
 	return AVMutableCompositionFromID(rv)
+}
+
+// SetNaturalSize sets the naturalSize property. The superclass provides its getter.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVMutableComposition/naturalSize
+func (m AVMutableComposition) SetNaturalSize(value corefoundation.CGSize) {
+	objc.Send[struct{}](m.ID, objc.Sel("setNaturalSize:"), value)
 }

@@ -92,6 +92,13 @@ func NewVNDetectDocumentSegmentationRequest() VNDetectDocumentSegmentationReques
 	return rv
 }
 
+// Deprecated: Use [NewVNDetectDocumentSegmentationRequest] instead.
+//
+//go:fix inline
+func NewDetectDocumentSegmentationRequest() VNDetectDocumentSegmentationRequest {
+	return NewVNDetectDocumentSegmentationRequest()
+}
+
 // Creates a new Vision request with an optional completion handler.
 //
 // completionHandler: The block to invoke after the request finishes processing.
@@ -103,9 +110,16 @@ func NewVNDetectDocumentSegmentationRequest() VNDetectDocumentSegmentationReques
 // [VNImageRequestHandler.PerformRequestsError].
 //
 // See: https://developer.apple.com/documentation/Vision/VNRequest/init(completionHandler:)
-func NewDetectDocumentSegmentationRequestWithCompletionHandler(completionHandler VNRequestErrorHandler) VNDetectDocumentSegmentationRequest {
+func NewVNDetectDocumentSegmentationRequestWithCompletionHandler(completionHandler VNRequestErrorHandler) VNDetectDocumentSegmentationRequest {
 	_block0, _ := NewVNRequestErrorBlock(completionHandler)
 	instance := getVNDetectDocumentSegmentationRequestClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCompletionHandler:"), _block0)
 	return VNDetectDocumentSegmentationRequestFromID(rv)
+}
+
+// Deprecated: Use [NewVNDetectDocumentSegmentationRequestWithCompletionHandler] instead.
+//
+//go:fix inline
+func NewDetectDocumentSegmentationRequestWithCompletionHandler(completionHandler VNRequestErrorHandler) VNDetectDocumentSegmentationRequest {
+	return NewVNDetectDocumentSegmentationRequestWithCompletionHandler(completionHandler)
 }

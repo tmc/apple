@@ -127,6 +127,13 @@ func NewAVPlayerItemSegment() AVPlayerItemSegment {
 	return rv
 }
 
+// Deprecated: Use [NewAVPlayerItemSegment] instead.
+//
+//go:fix inline
+func NewPlayerItemSegment() AVPlayerItemSegment {
+	return NewAVPlayerItemSegment()
+}
+
 // The type content this segment represents.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVPlayerItemSegment/segmentType-swift.property

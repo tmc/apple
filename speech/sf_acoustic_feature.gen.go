@@ -81,7 +81,7 @@ type ISFAcousticFeature interface {
 	// Topic: Inspecting a feature
 
 	// The duration of the audio frame.
-	FrameDuration() foundation.NSTimeInterval
+	FrameDuration() foundation.TimeInterval
 	// An array of feature values, one value per audio frame, corresponding to a transcript segment of recorded audio.
 	AcousticFeatureValuePerFrame() []float64
 	SetAcousticFeatureValuePerFrame(value []float64)
@@ -108,6 +108,13 @@ func NewSFAcousticFeature() SFAcousticFeature {
 	return rv
 }
 
+// Deprecated: Use [NewSFAcousticFeature] instead.
+//
+//go:fix inline
+func NewAcousticFeature() SFAcousticFeature {
+	return NewSFAcousticFeature()
+}
+
 func (a SFAcousticFeature) EncodeWithCoder(coder foundation.INSCoder) {
 	objc.Send[objc.ID](a.ID, objc.Sel("encodeWithCoder:"), coder)
 }
@@ -115,9 +122,9 @@ func (a SFAcousticFeature) EncodeWithCoder(coder foundation.INSCoder) {
 // The duration of the audio frame.
 //
 // See: https://developer.apple.com/documentation/Speech/SFAcousticFeature/frameDuration
-func (a SFAcousticFeature) FrameDuration() foundation.NSTimeInterval {
+func (a SFAcousticFeature) FrameDuration() foundation.TimeInterval {
 	rv := objc.Send[foundation.NSTimeInterval](a.ID, objc.Sel("frameDuration"))
-	return foundation.NSTimeInterval(rv)
+	return foundation.TimeInterval(rv)
 }
 
 // An array of feature values, one value per audio frame, corresponding to a

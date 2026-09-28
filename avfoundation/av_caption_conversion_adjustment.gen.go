@@ -101,6 +101,13 @@ func NewAVCaptionConversionAdjustment() AVCaptionConversionAdjustment {
 	return rv
 }
 
+// Deprecated: Use [NewAVCaptionConversionAdjustment] instead.
+//
+//go:fix inline
+func NewCaptionConversionAdjustment() AVCaptionConversionAdjustment {
+	return NewAVCaptionConversionAdjustment()
+}
+
 // The type of caption conversion adjustment.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVCaptionConversionAdjustment/adjustmentType-swift.property

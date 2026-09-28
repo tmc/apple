@@ -84,3 +84,10 @@ func NewVZGraphicsDeviceConfiguration() VZGraphicsDeviceConfiguration {
 	rv := objc.Send[VZGraphicsDeviceConfiguration](objc.ID(class.class), objc.Sel("new"))
 	return rv
 }
+
+// Deprecated: Use [NewVZGraphicsDeviceConfiguration] instead.
+//
+//go:fix inline
+func NewGraphicsDeviceConfiguration() VZGraphicsDeviceConfiguration {
+	return NewVZGraphicsDeviceConfiguration()
+}

@@ -129,6 +129,13 @@ func NewAVMetadataFaceObject() AVMetadataFaceObject {
 	return rv
 }
 
+// Deprecated: Use [NewAVMetadataFaceObject] instead.
+//
+//go:fix inline
+func NewMetadataFaceObject() AVMetadataFaceObject {
+	return NewAVMetadataFaceObject()
+}
+
 // The unique ID for this face metadata object.
 //
 // # Discussion

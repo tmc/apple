@@ -140,6 +140,13 @@ func NewNSFileProviderDomainVersion() NSFileProviderDomainVersion {
 	return rv
 }
 
+// Deprecated: Use [NewNSFileProviderDomainVersion] instead.
+//
+//go:fix inline
+func NewFileProviderDomainVersion() NSFileProviderDomainVersion {
+	return NewNSFileProviderDomainVersion()
+}
+
 // Creates a new version that supersedes the current version.
 //
 // See: https://developer.apple.com/documentation/FileProvider/NSFileProviderDomainVersion/next()

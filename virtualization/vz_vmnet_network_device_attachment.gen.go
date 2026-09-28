@@ -111,6 +111,13 @@ func NewVZVmnetNetworkDeviceAttachment() VZVmnetNetworkDeviceAttachment {
 	return rv
 }
 
+// Deprecated: Use [NewVZVmnetNetworkDeviceAttachment] instead.
+//
+//go:fix inline
+func NewVmnetNetworkDeviceAttachment() VZVmnetNetworkDeviceAttachment {
+	return NewVZVmnetNetworkDeviceAttachment()
+}
+
 // Creates the attachment and configures it with the specified data.
 //
 // network: The logical network object
@@ -136,10 +143,17 @@ func NewVZVmnetNetworkDeviceAttachment() VZVmnetNetworkDeviceAttachment {
 // See: https://developer.apple.com/documentation/Virtualization/VZVmnetNetworkDeviceAttachment/init(network:)
 //
 // [vmnet]: https://developer.apple.com/documentation/vmnet
-func NewVmnetNetworkDeviceAttachmentWithNetwork(network vmnet.VmnetNetworkRef) VZVmnetNetworkDeviceAttachment {
+func NewVZVmnetNetworkDeviceAttachmentWithNetwork(network vmnet.VmnetNetworkRef) VZVmnetNetworkDeviceAttachment {
 	instance := getVZVmnetNetworkDeviceAttachmentClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithNetwork:"), network)
 	return VZVmnetNetworkDeviceAttachmentFromID(rv)
+}
+
+// Deprecated: Use [NewVZVmnetNetworkDeviceAttachmentWithNetwork] instead.
+//
+//go:fix inline
+func NewVmnetNetworkDeviceAttachmentWithNetwork(network vmnet.VmnetNetworkRef) VZVmnetNetworkDeviceAttachment {
+	return NewVZVmnetNetworkDeviceAttachmentWithNetwork(network)
 }
 
 // Creates the attachment and configures it with the specified data.

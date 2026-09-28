@@ -150,6 +150,13 @@ func NewSNAudioStreamAnalyzer() SNAudioStreamAnalyzer {
 	return rv
 }
 
+// Deprecated: Use [NewSNAudioStreamAnalyzer] instead.
+//
+//go:fix inline
+func NewAudioStreamAnalyzer() SNAudioStreamAnalyzer {
+	return NewSNAudioStreamAnalyzer()
+}
+
 // Creates a new audio stream analyzer.
 //
 // format: The audio format of an audio stream.
@@ -157,10 +164,17 @@ func NewSNAudioStreamAnalyzer() SNAudioStreamAnalyzer {
 // # Discussion
 //
 // See: https://developer.apple.com/documentation/SoundAnalysis/SNAudioStreamAnalyzer/init(format:)
-func NewAudioStreamAnalyzerWithFormat(format avfaudio.AVAudioFormat) SNAudioStreamAnalyzer {
+func NewSNAudioStreamAnalyzerWithFormat(format avfaudio.AVAudioFormat) SNAudioStreamAnalyzer {
 	instance := getSNAudioStreamAnalyzerClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithFormat:"), format)
 	return SNAudioStreamAnalyzerFromID(rv)
+}
+
+// Deprecated: Use [NewSNAudioStreamAnalyzerWithFormat] instead.
+//
+//go:fix inline
+func NewAudioStreamAnalyzerWithFormat(format avfaudio.AVAudioFormat) SNAudioStreamAnalyzer {
+	return NewSNAudioStreamAnalyzerWithFormat(format)
 }
 
 // Creates a new audio stream analyzer.

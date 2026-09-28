@@ -100,6 +100,13 @@ func NewVZMacOSVirtualMachineStartOptions() VZMacOSVirtualMachineStartOptions {
 	return rv
 }
 
+// Deprecated: Use [NewVZMacOSVirtualMachineStartOptions] instead.
+//
+//go:fix inline
+func NewMacOSVirtualMachineStartOptions() VZMacOSVirtualMachineStartOptions {
+	return NewVZMacOSVirtualMachineStartOptions()
+}
+
 // A Boolean value that indicates whether the macOS guest should start in
 // recovery mode.
 //

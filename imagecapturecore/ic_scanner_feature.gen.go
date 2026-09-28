@@ -115,6 +115,13 @@ func NewICScannerFeature() ICScannerFeature {
 	return rv
 }
 
+// Deprecated: Use [NewICScannerFeature] instead.
+//
+//go:fix inline
+func NewScannerFeature() ICScannerFeature {
+	return NewICScannerFeature()
+}
+
 // See: https://developer.apple.com/documentation/ImageCaptureCore/ICScannerFeature/humanReadableName
 func (s ICScannerFeature) HumanReadableName() string {
 	rv := objc.Send[objc.ID](s.ID, objc.Sel("humanReadableName"))

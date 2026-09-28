@@ -113,6 +113,13 @@ func NewICScannerFeatureEnumeration() ICScannerFeatureEnumeration {
 	return rv
 }
 
+// Deprecated: Use [NewICScannerFeatureEnumeration] instead.
+//
+//go:fix inline
+func NewScannerFeatureEnumeration() ICScannerFeatureEnumeration {
+	return NewICScannerFeatureEnumeration()
+}
+
 // See: https://developer.apple.com/documentation/ImageCaptureCore/ICScannerFeatureEnumeration/currentValue
 func (s ICScannerFeatureEnumeration) CurrentValue() objectivec.IObject {
 	rv := objc.Send[objc.ID](s.ID, objc.Sel("currentValue"))

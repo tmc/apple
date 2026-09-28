@@ -166,6 +166,13 @@ func NewVNRecognizeTextRequest() VNRecognizeTextRequest {
 	return rv
 }
 
+// Deprecated: Use [NewVNRecognizeTextRequest] instead.
+//
+//go:fix inline
+func NewRecognizeTextRequest() VNRecognizeTextRequest {
+	return NewVNRecognizeTextRequest()
+}
+
 // Creates a new Vision request with an optional completion handler.
 //
 // completionHandler: The block to invoke after the request finishes processing.
@@ -177,11 +184,18 @@ func NewVNRecognizeTextRequest() VNRecognizeTextRequest {
 // [VNImageRequestHandler.PerformRequestsError].
 //
 // See: https://developer.apple.com/documentation/Vision/VNRequest/init(completionHandler:)
-func NewRecognizeTextRequestWithCompletionHandler(completionHandler VNRequestErrorHandler) VNRecognizeTextRequest {
+func NewVNRecognizeTextRequestWithCompletionHandler(completionHandler VNRequestErrorHandler) VNRecognizeTextRequest {
 	_block0, _ := NewVNRequestErrorBlock(completionHandler)
 	instance := getVNRecognizeTextRequestClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCompletionHandler:"), _block0)
 	return VNRecognizeTextRequestFromID(rv)
+}
+
+// Deprecated: Use [NewVNRecognizeTextRequestWithCompletionHandler] instead.
+//
+//go:fix inline
+func NewRecognizeTextRequestWithCompletionHandler(completionHandler VNRequestErrorHandler) VNRecognizeTextRequest {
+	return NewVNRecognizeTextRequestWithCompletionHandler(completionHandler)
 }
 
 // Returns the identifiers of the languages that the request supports.

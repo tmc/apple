@@ -137,6 +137,13 @@ func NewAVCaptureAudioDataOutput() AVCaptureAudioDataOutput {
 	return rv
 }
 
+// Deprecated: Use [NewAVCaptureAudioDataOutput] instead.
+//
+//go:fix inline
+func NewCaptureAudioDataOutput() AVCaptureAudioDataOutput {
+	return NewAVCaptureAudioDataOutput()
+}
+
 // Specifies the recommended settings for use with an [AVAssetWriterInput].
 //
 // outputFileType: Specifies the UTI of the file type to be written. See `File Format UTIs`
@@ -170,7 +177,6 @@ func NewAVCaptureAudioDataOutput() AVCaptureAudioDataOutput {
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVCaptureAudioDataOutput/recommendedAudioSettingsForAssetWriter(writingTo:)
 //
-// [AVAssetWriterInputPixelBufferAdaptor]: https://developer.apple.com/documentation/AVFoundation/AVAssetWriterInputPixelBufferAdaptor
 // [Audio settings]: https://developer.apple.com/documentation/AVFoundation/audio-settings
 func (c AVCaptureAudioDataOutput) RecommendedAudioSettingsForAssetWriterWithOutputFileType(outputFileType AVFileType) foundation.INSDictionary {
 	rv := objc.Send[objc.ID](c.ID, objc.Sel("recommendedAudioSettingsForAssetWriterWithOutputFileType:"), objc.String(string(outputFileType)))

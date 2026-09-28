@@ -80,6 +80,10 @@ func (ac AVURLAssetClass) Alloc() AVURLAsset {
 //
 //   - [AVURLAsset.URL]: A URL to the asset’s media.
 //
+// # Accessing asset variants
+//
+//   - [AVURLAsset.Variants]: An array of variants that an asset contains.
+//
 // # Accessing the session identifier
 //
 //   - [AVURLAsset.HttpSessionIdentifier]: A session identifier that the asset sends in HTTP requests that it makes.
@@ -125,6 +129,10 @@ func AVURLAssetFromID(id objc.ID) AVURLAsset {
 //
 //   - [IAVURLAsset.URL]: A URL to the asset’s media.
 //
+// # Accessing asset variants
+//
+//   - [IAVURLAsset.Variants]: An array of variants that an asset contains.
+//
 // # Accessing the session identifier
 //
 //   - [IAVURLAsset.HttpSessionIdentifier]: A session identifier that the asset sends in HTTP requests that it makes.
@@ -163,6 +171,11 @@ type IAVURLAsset interface {
 	// A URL to the asset’s media.
 	URL() foundation.NSURL
 
+	// Topic: Accessing asset variants
+
+	// An array of variants that an asset contains.
+	Variants() []AVAssetVariant
+
 	// Topic: Accessing the session identifier
 
 	// A session identifier that the asset sends in HTTP requests that it makes.
@@ -196,14 +209,28 @@ func NewAVURLAsset() AVURLAsset {
 	return rv
 }
 
+// Deprecated: Use [NewAVURLAsset] instead.
+//
+//go:fix inline
+func NewURLAsset() AVURLAsset {
+	return NewAVURLAsset()
+}
+
 // Creates an asset that models the media at the specified URL.
 //
 // URL: A URL to a local, remote, or HTTP Live Streaming media resource.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVAsset/init(url:)
-func NewURLAssetWithURL(URL foundation.NSURL) AVURLAsset {
+func NewAVURLAssetWithURL(URL foundation.NSURL) AVURLAsset {
 	rv := objc.Send[objc.ID](objc.ID(getAVURLAssetClass().class), objc.Sel("assetWithURL:"), URL)
 	return AVURLAssetFromID(rv)
+}
+
+// Deprecated: Use [NewAVURLAssetWithURL] instead.
+//
+//go:fix inline
+func NewURLAssetWithURL(URL foundation.NSURL) AVURLAsset {
+	return NewAVURLAssetWithURL(URL)
 }
 
 // Creates an asset that models the media resource at the specified URL.
@@ -222,10 +249,17 @@ func NewURLAssetWithURL(URL foundation.NSURL) AVURLAsset {
 // See: https://developer.apple.com/documentation/AVFoundation/AVURLAsset/init(url:options:)
 //
 // [Initialization options]: https://developer.apple.com/documentation/AVFoundation/initialization-options
-func NewURLAssetWithURLOptions(URL foundation.NSURL, options foundation.INSDictionary) AVURLAsset {
+func NewAVURLAssetWithURLOptions(URL foundation.NSURL, options foundation.INSDictionary) AVURLAsset {
 	instance := getAVURLAssetClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithURL:options:"), URL, options)
 	return AVURLAssetFromID(rv)
+}
+
+// Deprecated: Use [NewAVURLAssetWithURLOptions] instead.
+//
+//go:fix inline
+func NewURLAssetWithURLOptions(URL foundation.NSURL, options foundation.INSDictionary) AVURLAsset {
+	return NewAVURLAssetWithURLOptions(URL, options)
 }
 
 // Creates an asset that models the media resource at the specified URL.
@@ -382,6 +416,16 @@ func (u AVURLAsset) AssetCache() IAVAssetCache {
 func (u AVURLAsset) URL() foundation.NSURL {
 	rv := objc.Send[objc.ID](u.ID, objc.Sel("URL"))
 	return foundation.NSURLFromID(objc.ID(rv))
+}
+
+// An array of variants that an asset contains.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVURLAsset/variants
+func (u AVURLAsset) Variants() []AVAssetVariant {
+	rv := objc.Send[[]objc.ID](u.ID, objc.Sel("variants"))
+	return objc.ConvertSlice(rv, func(id objc.ID) AVAssetVariant {
+		return AVAssetVariantFromID(id)
+	})
 }
 
 // A session identifier that the asset sends in HTTP requests that it makes.

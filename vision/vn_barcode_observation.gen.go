@@ -166,6 +166,13 @@ func NewVNBarcodeObservation() VNBarcodeObservation {
 	return rv
 }
 
+// Deprecated: Use [NewVNBarcodeObservation] instead.
+//
+//go:fix inline
+func NewBarcodeObservation() VNBarcodeObservation {
+	return NewVNBarcodeObservation()
+}
+
 // Creates a rectangle observation from its corner points.
 //
 // requestRevision: The rectangle detector revision number. A higher revision indicates more
@@ -180,9 +187,16 @@ func NewVNBarcodeObservation() VNBarcodeObservation {
 // topRight: The upper-right corner point.
 //
 // See: https://developer.apple.com/documentation/Vision/VNRectangleObservation/init(requestRevision:topLeft:bottomLeft:bottomRight:topRight:)
-func NewBarcodeObservationRectangleObservationWithRequestRevisionTopLeftBottomLeftBottomRightTopRight(requestRevision uint, topLeft corefoundation.CGPoint, bottomLeft corefoundation.CGPoint, bottomRight corefoundation.CGPoint, topRight corefoundation.CGPoint) VNBarcodeObservation {
+func NewVNBarcodeObservationRectangleObservationWithRequestRevisionTopLeftBottomLeftBottomRightTopRight(requestRevision uint, topLeft corefoundation.CGPoint, bottomLeft corefoundation.CGPoint, bottomRight corefoundation.CGPoint, topRight corefoundation.CGPoint) VNBarcodeObservation {
 	rv := objc.Send[objc.ID](objc.ID(getVNBarcodeObservationClass().class), objc.Sel("rectangleObservationWithRequestRevision:topLeft:bottomLeft:bottomRight:topRight:"), requestRevision, topLeft, bottomLeft, bottomRight, topRight)
 	return VNBarcodeObservationFromID(rv)
+}
+
+// Deprecated: Use [NewVNBarcodeObservationRectangleObservationWithRequestRevisionTopLeftBottomLeftBottomRightTopRight] instead.
+//
+//go:fix inline
+func NewBarcodeObservationRectangleObservationWithRequestRevisionTopLeftBottomLeftBottomRightTopRight(requestRevision uint, topLeft corefoundation.CGPoint, bottomLeft corefoundation.CGPoint, bottomRight corefoundation.CGPoint, topRight corefoundation.CGPoint) VNBarcodeObservation {
+	return NewVNBarcodeObservationRectangleObservationWithRequestRevisionTopLeftBottomLeftBottomRightTopRight(requestRevision, topLeft, bottomLeft, bottomRight, topRight)
 }
 
 // Creates a rectangle observation from its corner points.
@@ -199,9 +213,16 @@ func NewBarcodeObservationRectangleObservationWithRequestRevisionTopLeftBottomLe
 // bottomLeft: The lower-left corner point.
 //
 // See: https://developer.apple.com/documentation/Vision/VNRectangleObservation/init(requestRevision:topLeft:topRight:bottomRight:bottomLeft:)
-func NewBarcodeObservationRectangleObservationWithRequestRevisionTopLeftTopRightBottomRightBottomLeft(requestRevision uint, topLeft corefoundation.CGPoint, topRight corefoundation.CGPoint, bottomRight corefoundation.CGPoint, bottomLeft corefoundation.CGPoint) VNBarcodeObservation {
+func NewVNBarcodeObservationRectangleObservationWithRequestRevisionTopLeftTopRightBottomRightBottomLeft(requestRevision uint, topLeft corefoundation.CGPoint, topRight corefoundation.CGPoint, bottomRight corefoundation.CGPoint, bottomLeft corefoundation.CGPoint) VNBarcodeObservation {
 	rv := objc.Send[objc.ID](objc.ID(getVNBarcodeObservationClass().class), objc.Sel("rectangleObservationWithRequestRevision:topLeft:topRight:bottomRight:bottomLeft:"), requestRevision, topLeft, topRight, bottomRight, bottomLeft)
 	return VNBarcodeObservationFromID(rv)
+}
+
+// Deprecated: Use [NewVNBarcodeObservationRectangleObservationWithRequestRevisionTopLeftTopRightBottomRightBottomLeft] instead.
+//
+//go:fix inline
+func NewBarcodeObservationRectangleObservationWithRequestRevisionTopLeftTopRightBottomRightBottomLeft(requestRevision uint, topLeft corefoundation.CGPoint, topRight corefoundation.CGPoint, bottomRight corefoundation.CGPoint, bottomLeft corefoundation.CGPoint) VNBarcodeObservation {
+	return NewVNBarcodeObservationRectangleObservationWithRequestRevisionTopLeftTopRightBottomRightBottomLeft(requestRevision, topLeft, topRight, bottomRight, bottomLeft)
 }
 
 // Creates an observation with a bounding box.
@@ -211,16 +232,30 @@ func NewBarcodeObservationRectangleObservationWithRequestRevisionTopLeftTopRight
 // lower-left corner.
 //
 // See: https://developer.apple.com/documentation/Vision/VNDetectedObjectObservation/init(boundingBox:)
-func NewBarcodeObservationWithBoundingBox(boundingBox corefoundation.CGRect) VNBarcodeObservation {
+func NewVNBarcodeObservationWithBoundingBox(boundingBox corefoundation.CGRect) VNBarcodeObservation {
 	rv := objc.Send[objc.ID](objc.ID(getVNBarcodeObservationClass().class), objc.Sel("observationWithBoundingBox:"), boundingBox)
 	return VNBarcodeObservationFromID(rv)
 }
 
+// Deprecated: Use [NewVNBarcodeObservationWithBoundingBox] instead.
+//
+//go:fix inline
+func NewBarcodeObservationWithBoundingBox(boundingBox corefoundation.CGRect) VNBarcodeObservation {
+	return NewVNBarcodeObservationWithBoundingBox(boundingBox)
+}
+
 // See: https://developer.apple.com/documentation/Vision/VNObservation/init(coder:)
-func NewBarcodeObservationWithCoder(coder foundation.INSCoder) VNBarcodeObservation {
+func NewVNBarcodeObservationWithCoder(coder foundation.INSCoder) VNBarcodeObservation {
 	instance := getVNBarcodeObservationClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return VNBarcodeObservationFromID(rv)
+}
+
+// Deprecated: Use [NewVNBarcodeObservationWithCoder] instead.
+//
+//go:fix inline
+func NewBarcodeObservationWithCoder(coder foundation.INSCoder) VNBarcodeObservation {
+	return NewVNBarcodeObservationWithCoder(coder)
 }
 
 // Creates an observation with a revision number and bounding box.
@@ -232,9 +267,16 @@ func NewBarcodeObservationWithCoder(coder foundation.INSCoder) VNBarcodeObservat
 // lower-left corner.
 //
 // See: https://developer.apple.com/documentation/Vision/VNDetectedObjectObservation/init(requestRevision:boundingBox:)
-func NewBarcodeObservationWithRequestRevisionBoundingBox(requestRevision uint, boundingBox corefoundation.CGRect) VNBarcodeObservation {
+func NewVNBarcodeObservationWithRequestRevisionBoundingBox(requestRevision uint, boundingBox corefoundation.CGRect) VNBarcodeObservation {
 	rv := objc.Send[objc.ID](objc.ID(getVNBarcodeObservationClass().class), objc.Sel("observationWithRequestRevision:boundingBox:"), requestRevision, boundingBox)
 	return VNBarcodeObservationFromID(rv)
+}
+
+// Deprecated: Use [NewVNBarcodeObservationWithRequestRevisionBoundingBox] instead.
+//
+//go:fix inline
+func NewBarcodeObservationWithRequestRevisionBoundingBox(requestRevision uint, boundingBox corefoundation.CGRect) VNBarcodeObservation {
+	return NewVNBarcodeObservationWithRequestRevisionBoundingBox(requestRevision, boundingBox)
 }
 
 // A string value that represents the barcode payload.

@@ -101,6 +101,13 @@ func NewAVAssetWriterInputPassDescription() AVAssetWriterInputPassDescription {
 	return rv
 }
 
+// Deprecated: Use [NewAVAssetWriterInputPassDescription] instead.
+//
+//go:fix inline
+func NewAssetWriterInputPassDescription() AVAssetWriterInputPassDescription {
+	return NewAVAssetWriterInputPassDescription()
+}
+
 // An array of time ranges.
 //
 // # Discussion

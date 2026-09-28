@@ -89,6 +89,13 @@ func NewSCScreenshotManager() SCScreenshotManager {
 	return rv
 }
 
+// Deprecated: Use [NewSCScreenshotManager] instead.
+//
+//go:fix inline
+func NewScreenshotManager() SCScreenshotManager {
+	return NewSCScreenshotManager()
+}
+
 // Captures a single frame from a stream as an image, using a filter.
 //
 // contentFilter: The content filter used to select the stream.

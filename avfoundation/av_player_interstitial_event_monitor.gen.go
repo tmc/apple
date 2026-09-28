@@ -182,15 +182,29 @@ func NewAVPlayerInterstitialEventMonitor() AVPlayerInterstitialEventMonitor {
 	return rv
 }
 
+// Deprecated: Use [NewAVPlayerInterstitialEventMonitor] instead.
+//
+//go:fix inline
+func NewPlayerInterstitialEventMonitor() AVPlayerInterstitialEventMonitor {
+	return NewAVPlayerInterstitialEventMonitor()
+}
+
 // Creates an observer with a player item.
 //
 // primaryPlayer: An object that plays the primary content.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVPlayerInterstitialEventMonitor/init(primaryPlayer:)
-func NewPlayerInterstitialEventMonitorWithPrimaryPlayer(primaryPlayer IAVPlayer) AVPlayerInterstitialEventMonitor {
+func NewAVPlayerInterstitialEventMonitorWithPrimaryPlayer(primaryPlayer IAVPlayer) AVPlayerInterstitialEventMonitor {
 	instance := getAVPlayerInterstitialEventMonitorClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithPrimaryPlayer:"), primaryPlayer)
 	return AVPlayerInterstitialEventMonitorFromID(rv)
+}
+
+// Deprecated: Use [NewAVPlayerInterstitialEventMonitorWithPrimaryPlayer] instead.
+//
+//go:fix inline
+func NewPlayerInterstitialEventMonitorWithPrimaryPlayer(primaryPlayer IAVPlayer) AVPlayerInterstitialEventMonitor {
+	return NewAVPlayerInterstitialEventMonitorWithPrimaryPlayer(primaryPlayer)
 }
 
 // Creates an observer with a player item.

@@ -162,6 +162,13 @@ func NewAVAssetResourceLoadingContentInformationRequest() AVAssetResourceLoading
 	return rv
 }
 
+// Deprecated: Use [NewAVAssetResourceLoadingContentInformationRequest] instead.
+//
+//go:fix inline
+func NewAssetResourceLoadingContentInformationRequest() AVAssetResourceLoadingContentInformationRequest {
+	return NewAVAssetResourceLoadingContentInformationRequest()
+}
+
 // The types of data that are accepted as a valid response for the requested
 // resource.
 //

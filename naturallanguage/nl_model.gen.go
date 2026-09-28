@@ -143,6 +143,13 @@ func NewNLModel() NLModel {
 	return rv
 }
 
+// Deprecated: Use [NewNLModel] instead.
+//
+//go:fix inline
+func NewModel() NLModel {
+	return NewNLModel()
+}
+
 // Creates a new natural language model based on a compiled Core ML model at
 // the given URL.
 //
@@ -151,7 +158,7 @@ func NewNLModel() NLModel {
 // language model.
 //
 // See: https://developer.apple.com/documentation/NaturalLanguage/NLModel/init(contentsOf:)
-func NewModelWithContentsOfURLError(url foundation.NSURL) (NLModel, error) {
+func NewNLModelWithContentsOfURLError(url foundation.NSURL) (NLModel, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](objc.ID(getNLModelClass().class), objc.Sel("modelWithContentsOfURL:error:"), url, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
@@ -164,6 +171,13 @@ func NewModelWithContentsOfURLError(url foundation.NSURL) (NLModel, error) {
 	return NLModelFromID(rv), nil
 }
 
+// Deprecated: Use [NewNLModelWithContentsOfURLError] instead.
+//
+//go:fix inline
+func NewModelWithContentsOfURLError(url foundation.NSURL) (NLModel, error) {
+	return NewNLModelWithContentsOfURLError(url)
+}
+
 // Creates a new natural language model based on the given Core ML model
 // instance.
 //
@@ -171,7 +185,7 @@ func NewModelWithContentsOfURLError(url foundation.NSURL) (NLModel, error) {
 // model.
 //
 // See: https://developer.apple.com/documentation/NaturalLanguage/NLModel/init(mlModel:)
-func NewModelWithMLModelError(mlModel *coreml.MLModel) (NLModel, error) {
+func NewNLModelWithMLModelError(mlModel *coreml.MLModel) (NLModel, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](objc.ID(getNLModelClass().class), objc.Sel("modelWithMLModel:error:"), mlModel.ID, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
@@ -182,6 +196,13 @@ func NewModelWithMLModelError(mlModel *coreml.MLModel) (NLModel, error) {
 		return NLModel{}, objc.ErrInitFailed
 	}
 	return NLModelFromID(rv), nil
+}
+
+// Deprecated: Use [NewNLModelWithMLModelError] instead.
+//
+//go:fix inline
+func NewModelWithMLModelError(mlModel *coreml.MLModel) (NLModel, error) {
+	return NewNLModelWithMLModelError(mlModel)
 }
 
 // Predicts a label for the given input string.

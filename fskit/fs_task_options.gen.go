@@ -114,6 +114,13 @@ func NewFSTaskOptions() FSTaskOptions {
 	return rv
 }
 
+// Deprecated: Use [NewFSTaskOptions] instead.
+//
+//go:fix inline
+func NewTaskOptions() FSTaskOptions {
+	return NewFSTaskOptions()
+}
+
 // Retrieves a URL for a given option.
 //
 // option: The option for which to retrieve the URL. This value doesn’t include

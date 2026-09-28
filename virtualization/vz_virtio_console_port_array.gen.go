@@ -111,6 +111,13 @@ func NewVZVirtioConsolePortArray() VZVirtioConsolePortArray {
 	return rv
 }
 
+// Deprecated: Use [NewVZVirtioConsolePortArray] instead.
+//
+//go:fix inline
+func NewVirtioConsolePortArray() VZVirtioConsolePortArray {
+	return NewVZVirtioConsolePortArray()
+}
+
 // Returns the Virtio console port at the specified index.
 //
 // portIndex: The index of the port to return, if present.

@@ -95,9 +95,23 @@ func NewVNImageAlignmentObservation() VNImageAlignmentObservation {
 	return rv
 }
 
+// Deprecated: Use [NewVNImageAlignmentObservation] instead.
+//
+//go:fix inline
+func NewImageAlignmentObservation() VNImageAlignmentObservation {
+	return NewVNImageAlignmentObservation()
+}
+
 // See: https://developer.apple.com/documentation/Vision/VNObservation/init(coder:)
-func NewImageAlignmentObservationWithCoder(coder foundation.INSCoder) VNImageAlignmentObservation {
+func NewVNImageAlignmentObservationWithCoder(coder foundation.INSCoder) VNImageAlignmentObservation {
 	instance := getVNImageAlignmentObservationClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return VNImageAlignmentObservationFromID(rv)
+}
+
+// Deprecated: Use [NewVNImageAlignmentObservationWithCoder] instead.
+//
+//go:fix inline
+func NewImageAlignmentObservationWithCoder(coder foundation.INSCoder) VNImageAlignmentObservation {
+	return NewVNImageAlignmentObservationWithCoder(coder)
 }

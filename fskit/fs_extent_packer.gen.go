@@ -108,6 +108,13 @@ func NewFSExtentPacker() FSExtentPacker {
 	return rv
 }
 
+// Deprecated: Use [NewFSExtentPacker] instead.
+//
+//go:fix inline
+func NewExtentPacker() FSExtentPacker {
+	return NewFSExtentPacker()
+}
+
 // Packs a single extent to send to the kernel.
 //
 // resource: The resource on which to perform I/O.

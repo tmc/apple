@@ -72,7 +72,6 @@ import (
 // shared cache as bundles.
 var frameworkPaths = []string{
 	"/System/Library/Frameworks/SystemExtensions.framework/SystemExtensions",
-	"/usr/lib/libSystemExtensions.dylib",
 }
 
 // frameworkHandle is the handle to the loaded framework.

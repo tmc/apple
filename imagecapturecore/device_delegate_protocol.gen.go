@@ -152,6 +152,20 @@ func (o ICDeviceDelegateObject) DeviceDidChangeName(device IICDevice) {
 	objc.Send[struct{}](o.ID, objc.Sel("deviceDidChangeName:"), device)
 }
 
+// Tells the delegate when the sharing state of a device changes.
+//
+// # Discussion
+//
+// Any Image Capture client application can choose to share the device over
+// the network using the sharing or webSharing facility in Image Capture.
+//
+// Execution of the delegate callback occurs on the main thread.
+//
+// See: https://developer.apple.com/documentation/ImageCaptureCore/ICDeviceDelegate/deviceDidChangeSharingState(_:)
+func (o ICDeviceDelegateObject) DeviceDidChangeSharingState(device IICDevice) {
+	objc.Send[struct{}](o.ID, objc.Sel("deviceDidChangeSharingState:"), device)
+}
+
 // ICDeviceDelegateConfig holds optional typed callbacks for [ICDeviceDelegate] methods.
 // Set non-nil fields to register the corresponding Objective-C delegate method.
 // Methods with nil callbacks are not registered, so [NSObject.RespondsToSelector]
@@ -179,6 +193,8 @@ type ICDeviceDelegateConfig struct {
 	// Responding to Device Changes
 	// DeviceDidChangeName — Tells the delegate when the name of a device changes.
 	DeviceDidChangeName func(device ICDevice)
+	// DeviceDidChangeSharingState — Tells the delegate when the sharing state of a device changes.
+	DeviceDidChangeSharingState func(device ICDevice)
 
 	// Other Methods
 	// DidRemoveDevice — Tells the delegate that a device has been removed.
@@ -187,9 +203,12 @@ type ICDeviceDelegateConfig struct {
 
 // NewICDeviceDelegate creates an Objective-C object implementing the [ICDeviceDelegate] protocol.
 //
-// Each call registers a unique Objective-C class containing only the methods
-// set in config. This means [NSObject.RespondsToSelector] works correctly
-// for optional delegate methods — only non-nil callbacks are registered.
+// The object implements only the methods set in config, so
+// [NSObject.RespondsToSelector] reports optional delegate methods
+// accurately. Objects with the same set of methods share one Objective-C
+// class, registered on first use, so creating many of them costs no
+// class or callback registration. The caller owns the returned object;
+// config is dropped when it deallocates.
 //
 // The returned [ICDeviceDelegateObject] satisfies the [ICDeviceDelegate] interface
 // and can be passed directly to SetDelegate and similar methods.
@@ -198,213 +217,246 @@ type ICDeviceDelegateConfig struct {
 //
 // [Apple Documentation]: https://developer.apple.com/documentation/imagecapturecore/icdevicedelegate
 func NewICDeviceDelegate(config ICDeviceDelegateConfig) ICDeviceDelegateObject {
-	n := delegateClassCounter.Add(1)
-	className := fmt.Sprintf("GoICDeviceDelegate_%d", n)
-
-	var methods []objc.MethodDef
-
-	if config.DeviceDidOpenSessionWithError != nil {
-		fn := config.DeviceDidOpenSessionWithError
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("device:didOpenSessionWithError:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, deviceID objc.ID, error_ID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("ICDeviceDelegate", "device:didOpenSessionWithError:")
-					}
-				}()
-				device := ICDeviceFromID(deviceID)
-				error_ := foundation.NSErrorFromID(error_ID)
-				fn(device, error_)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.DeviceDidCloseSessionWithError != nil {
-		fn := config.DeviceDidCloseSessionWithError
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("device:didCloseSessionWithError:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, deviceID objc.ID, error_ID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("ICDeviceDelegate", "device:didCloseSessionWithError:")
-					}
-				}()
-				device := ICDeviceFromID(deviceID)
-				error_ := foundation.NSErrorFromID(error_ID)
-				fn(device, error_)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.DidRemoveDevice != nil {
-		fn := config.DidRemoveDevice
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("didRemoveDevice:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, deviceID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("ICDeviceDelegate", "didRemoveDevice:")
-					}
-				}()
-				device := ICDeviceFromID(deviceID)
-				fn(device)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.DeviceDidBecomeReady != nil {
-		fn := config.DeviceDidBecomeReady
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("deviceDidBecomeReady:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, deviceID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("ICDeviceDelegate", "deviceDidBecomeReady:")
-					}
-				}()
-				device := ICDeviceFromID(deviceID)
-				fn(device)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.DeviceDidReceiveStatusInformation != nil {
-		fn := config.DeviceDidReceiveStatusInformation
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("device:didReceiveStatusInformation:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, deviceID objc.ID, statusID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("ICDeviceDelegate", "device:didReceiveStatusInformation:")
-					}
-				}()
-				device := ICDeviceFromID(deviceID)
-				status := foundation.NSDictionaryFromID(statusID)
-				fn(device, status)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.DeviceDidEncounterError != nil {
-		fn := config.DeviceDidEncounterError
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("device:didEncounterError:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, deviceID objc.ID, error_ID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("ICDeviceDelegate", "device:didEncounterError:")
-					}
-				}()
-				device := ICDeviceFromID(deviceID)
-				error_ := foundation.NSErrorFromID(error_ID)
-				fn(device, error_)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.DeviceDidEjectWithError != nil {
-		fn := config.DeviceDidEjectWithError
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("device:didEjectWithError:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, deviceID objc.ID, error_ID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("ICDeviceDelegate", "device:didEjectWithError:")
-					}
-				}()
-				device := ICDeviceFromID(deviceID)
-				error_ := foundation.NSErrorFromID(error_ID)
-				fn(device, error_)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.DeviceDidChangeName != nil {
-		fn := config.DeviceDidChangeName
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("deviceDidChangeName:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, deviceID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("ICDeviceDelegate", "deviceDidChangeName:")
-					}
-				}()
-				device := ICDeviceFromID(deviceID)
-				fn(device)
-				_delegateDone = true
-			},
-		})
-	}
-
-	nsObjectClass := objc.GetClass("NSObject")
-	proto := objc.GetProtocol("ICDeviceDelegate")
-
-	var protocols []*objc.Protocol
-	if proto != nil {
-		protocols = append(protocols, proto)
-	}
-
-	cls, err := objc.RegisterClass(className, nsObjectClass, protocols, nil, methods)
+	instance, err := delegateClassICDeviceDelegate.New(&config, []bool{
+		config.DeviceDidOpenSessionWithError != nil,
+		config.DeviceDidCloseSessionWithError != nil,
+		config.DidRemoveDevice != nil,
+		config.DeviceDidBecomeReady != nil,
+		config.DeviceDidReceiveStatusInformation != nil,
+		config.DeviceDidEncounterError != nil,
+		config.DeviceDidEjectWithError != nil,
+		config.DeviceDidChangeName != nil,
+		config.DeviceDidChangeSharingState != nil,
+	})
 	if err != nil {
-		panic(fmt.Sprintf("NewICDeviceDelegate: RegisterClass %s: %v", className, err))
+		panic(fmt.Sprintf("NewICDeviceDelegate: %v", err))
 	}
-
-	instance := objc.ID(cls).Send(objc.RegisterName("alloc")).Send(objc.RegisterName("init"))
 	return ICDeviceDelegateObjectFromID(instance)
 }
+
+// delegateClassICDeviceDelegate holds the Objective-C classes behind
+// [NewICDeviceDelegate]. Its methods are shared by every object and find the
+// object's [ICDeviceDelegateConfig] with [objc.DelegateConfig].
+var delegateClassICDeviceDelegate = objc.NewDelegateClass("ICDeviceDelegate",
+	objc.DelegateMethod{
+		Selector: "device:didOpenSessionWithError:",
+		Fn: func(self objc.ID, _cmd objc.SEL, deviceID objc.ID, error_ID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*ICDeviceDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.DeviceDidOpenSessionWithError == nil {
+				return
+			}
+			fn := _delegateConfig.DeviceDidOpenSessionWithError
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("ICDeviceDelegate", "device:didOpenSessionWithError:")
+				}
+			}()
+			device := ICDeviceFromID(deviceID)
+			error_ := foundation.NSErrorFromID(error_ID)
+			fn(device, error_)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "device:didCloseSessionWithError:",
+		Fn: func(self objc.ID, _cmd objc.SEL, deviceID objc.ID, error_ID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*ICDeviceDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.DeviceDidCloseSessionWithError == nil {
+				return
+			}
+			fn := _delegateConfig.DeviceDidCloseSessionWithError
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("ICDeviceDelegate", "device:didCloseSessionWithError:")
+				}
+			}()
+			device := ICDeviceFromID(deviceID)
+			error_ := foundation.NSErrorFromID(error_ID)
+			fn(device, error_)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "didRemoveDevice:",
+		Fn: func(self objc.ID, _cmd objc.SEL, deviceID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*ICDeviceDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.DidRemoveDevice == nil {
+				return
+			}
+			fn := _delegateConfig.DidRemoveDevice
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("ICDeviceDelegate", "didRemoveDevice:")
+				}
+			}()
+			device := ICDeviceFromID(deviceID)
+			fn(device)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "deviceDidBecomeReady:",
+		Fn: func(self objc.ID, _cmd objc.SEL, deviceID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*ICDeviceDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.DeviceDidBecomeReady == nil {
+				return
+			}
+			fn := _delegateConfig.DeviceDidBecomeReady
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("ICDeviceDelegate", "deviceDidBecomeReady:")
+				}
+			}()
+			device := ICDeviceFromID(deviceID)
+			fn(device)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "device:didReceiveStatusInformation:",
+		Fn: func(self objc.ID, _cmd objc.SEL, deviceID objc.ID, statusID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*ICDeviceDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.DeviceDidReceiveStatusInformation == nil {
+				return
+			}
+			fn := _delegateConfig.DeviceDidReceiveStatusInformation
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("ICDeviceDelegate", "device:didReceiveStatusInformation:")
+				}
+			}()
+			device := ICDeviceFromID(deviceID)
+			status := foundation.NSDictionaryFromID(statusID)
+			fn(device, status)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "device:didEncounterError:",
+		Fn: func(self objc.ID, _cmd objc.SEL, deviceID objc.ID, error_ID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*ICDeviceDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.DeviceDidEncounterError == nil {
+				return
+			}
+			fn := _delegateConfig.DeviceDidEncounterError
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("ICDeviceDelegate", "device:didEncounterError:")
+				}
+			}()
+			device := ICDeviceFromID(deviceID)
+			error_ := foundation.NSErrorFromID(error_ID)
+			fn(device, error_)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "device:didEjectWithError:",
+		Fn: func(self objc.ID, _cmd objc.SEL, deviceID objc.ID, error_ID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*ICDeviceDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.DeviceDidEjectWithError == nil {
+				return
+			}
+			fn := _delegateConfig.DeviceDidEjectWithError
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("ICDeviceDelegate", "device:didEjectWithError:")
+				}
+			}()
+			device := ICDeviceFromID(deviceID)
+			error_ := foundation.NSErrorFromID(error_ID)
+			fn(device, error_)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "deviceDidChangeName:",
+		Fn: func(self objc.ID, _cmd objc.SEL, deviceID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*ICDeviceDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.DeviceDidChangeName == nil {
+				return
+			}
+			fn := _delegateConfig.DeviceDidChangeName
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("ICDeviceDelegate", "deviceDidChangeName:")
+				}
+			}()
+			device := ICDeviceFromID(deviceID)
+			fn(device)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "deviceDidChangeSharingState:",
+		Fn: func(self objc.ID, _cmd objc.SEL, deviceID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*ICDeviceDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.DeviceDidChangeSharingState == nil {
+				return
+			}
+			fn := _delegateConfig.DeviceDidChangeSharingState
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("ICDeviceDelegate", "deviceDidChangeSharingState:")
+				}
+			}()
+			device := ICDeviceFromID(deviceID)
+			fn(device)
+			_delegateDone = true
+		},
+	},
+)

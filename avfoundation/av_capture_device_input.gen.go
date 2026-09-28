@@ -245,12 +245,19 @@ func NewAVCaptureDeviceInput() AVCaptureDeviceInput {
 	return rv
 }
 
+// Deprecated: Use [NewAVCaptureDeviceInput] instead.
+//
+//go:fix inline
+func NewCaptureDeviceInput() AVCaptureDeviceInput {
+	return NewAVCaptureDeviceInput()
+}
+
 // Creates an input for the specified capture device.
 //
 // device: A device from which to capture media.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVCaptureDeviceInput/init(device:)
-func NewCaptureDeviceInputWithDeviceError(device IAVCaptureDevice) (AVCaptureDeviceInput, error) {
+func NewAVCaptureDeviceInputWithDeviceError(device IAVCaptureDevice) (AVCaptureDeviceInput, error) {
 	var errorPtr objc.ID
 	instance := getAVCaptureDeviceInputClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:error:"), device, unsafe.Pointer(&errorPtr))
@@ -262,6 +269,13 @@ func NewCaptureDeviceInputWithDeviceError(device IAVCaptureDevice) (AVCaptureDev
 		return AVCaptureDeviceInput{}, objc.ErrInitFailed
 	}
 	return AVCaptureDeviceInputFromID(rv), nil
+}
+
+// Deprecated: Use [NewAVCaptureDeviceInputWithDeviceError] instead.
+//
+//go:fix inline
+func NewCaptureDeviceInputWithDeviceError(device IAVCaptureDevice) (AVCaptureDeviceInput, error) {
+	return NewAVCaptureDeviceInputWithDeviceError(device)
 }
 
 // Creates an input for the specified capture device.

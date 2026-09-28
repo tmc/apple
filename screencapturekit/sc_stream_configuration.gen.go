@@ -378,10 +378,24 @@ func NewSCStreamConfiguration() SCStreamConfiguration {
 	return rv
 }
 
+// Deprecated: Use [NewSCStreamConfiguration] instead.
+//
+//go:fix inline
+func NewStreamConfiguration() SCStreamConfiguration {
+	return NewSCStreamConfiguration()
+}
+
 // See: https://developer.apple.com/documentation/ScreenCaptureKit/SCStreamConfiguration/init(preset:)
-func NewStreamConfigurationWithPreset(preset SCStreamConfigurationPreset) SCStreamConfiguration {
+func NewSCStreamConfigurationWithPreset(preset SCStreamConfigurationPreset) SCStreamConfiguration {
 	rv := objc.Send[objc.ID](objc.ID(getSCStreamConfigurationClass().class), objc.Sel("streamConfigurationWithPreset:"), preset)
 	return SCStreamConfigurationFromID(rv)
+}
+
+// Deprecated: Use [NewSCStreamConfigurationWithPreset] instead.
+//
+//go:fix inline
+func NewStreamConfigurationWithPreset(preset SCStreamConfigurationPreset) SCStreamConfiguration {
+	return NewSCStreamConfigurationWithPreset(preset)
 }
 
 // The width of the output.

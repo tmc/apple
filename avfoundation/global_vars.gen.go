@@ -18,6 +18,42 @@ var (
 	//
 	// See: https://developer.apple.com/documentation/AVFoundation/AVAssetContainsFragmentsDidChangeNotification
 	AVAssetContainsFragmentsDidChangeNotification string
+	// AVAssetDownloadTaskMediaSelectionKey is a key that indicates which media selection to download.
+	//
+	// Deprecated: Deprecated since macOS 11.0.
+	//
+	// See: https://developer.apple.com/documentation/AVFoundation/AVAssetDownloadTaskMediaSelectionKey
+	AVAssetDownloadTaskMediaSelectionKey string
+	// AVAssetDownloadTaskMediaSelectionPrefersMultichannelKey is a key that indicates whether the task downloads media selections with support for multichannel playback, when available.
+	//
+	// Deprecated: Deprecated since macOS 11.0.
+	//
+	// See: https://developer.apple.com/documentation/AVFoundation/AVAssetDownloadTaskMediaSelectionPrefersMultichannelKey
+	AVAssetDownloadTaskMediaSelectionPrefersMultichannelKey string
+	// AVAssetDownloadTaskMinimumRequiredMediaBitrateKey is a key that indicates the minimum bit rate of the variant to download.
+	//
+	// Deprecated: Deprecated since macOS 11.0.
+	//
+	// See: https://developer.apple.com/documentation/AVFoundation/AVAssetDownloadTaskMinimumRequiredMediaBitrateKey
+	AVAssetDownloadTaskMinimumRequiredMediaBitrateKey string
+	// AVAssetDownloadTaskMinimumRequiredPresentationSizeKey is a key that indicates the minimum presentation size of the variant to download.
+	//
+	// Deprecated: Deprecated since macOS 11.0.
+	//
+	// See: https://developer.apple.com/documentation/AVFoundation/AVAssetDownloadTaskMinimumRequiredPresentationSizeKey
+	AVAssetDownloadTaskMinimumRequiredPresentationSizeKey string
+	// AVAssetDownloadTaskPrefersHDRKey is a key that indicates whether the task downloads HDR instead of SDR video, when available.
+	//
+	// Deprecated: Deprecated since macOS 11.0.
+	//
+	// See: https://developer.apple.com/documentation/AVFoundation/AVAssetDownloadTaskPrefersHDRKey
+	AVAssetDownloadTaskPrefersHDRKey string
+	// AVAssetDownloadTaskPrefersLosslessAudioKey is a key that indicates whether the task downloads media selections in lossless audio format, when available.
+	//
+	// Deprecated: Deprecated since macOS 11.0.
+	//
+	// See: https://developer.apple.com/documentation/AVFoundation/AVAssetDownloadTaskPrefersLosslessAudioKey
+	AVAssetDownloadTaskPrefersLosslessAudioKey string
 	// AVAssetDurationDidChangeNotification is a notification the system posts when a fragmented asset minder observes a change to a fragmented asset’s duration.
 	//
 	// See: https://developer.apple.com/documentation/AVFoundation/AVAssetDurationDidChangeNotification
@@ -238,6 +274,11 @@ var (
 	AVFragmentedMovieTrackSegmentsDidChangeNotification string
 	// See: https://developer.apple.com/documentation/AVFoundation/AVFragmentedMovieTrackTimeRangeDidChangeNotification
 	AVFragmentedMovieTrackTimeRangeDidChangeNotification string
+	//
+	// Deprecated: Deprecated since macOS 10.11.
+	//
+	// See: https://developer.apple.com/documentation/AVFoundation/AVFragmentedMovieTrackTotalSampleDataLengthDidChangeNotification
+	AVFragmentedMovieTrackTotalSampleDataLengthDidChangeNotification string
 	// See: https://developer.apple.com/documentation/AVFoundation/AVFragmentedMovieWasDefragmentedNotification
 	AVFragmentedMovieWasDefragmentedNotification string
 	// AVMovieReferenceRestrictionsKey is a key that specifies restrictions for a movie to use when it resolves references to external media data.
@@ -444,6 +485,36 @@ var (
 	//
 	// See: https://developer.apple.com/documentation/AVFoundation/AVVideoCleanApertureWidthKey
 	AVVideoCleanApertureWidthKey string
+	// AVVideoCodecAppleProRes422 is a key to access the name of the Apple ProRes422 codec used to encode the video.
+	//
+	// Deprecated: Deprecated since macOS 10.13.
+	//
+	// See: https://developer.apple.com/documentation/AVFoundation/AVVideoCodecAppleProRes422
+	AVVideoCodecAppleProRes422 string
+	// AVVideoCodecAppleProRes4444 is a key to access the name of the Apple ProRes4444 codec used to encode the video.
+	//
+	// Deprecated: Deprecated since macOS 10.13.
+	//
+	// See: https://developer.apple.com/documentation/AVFoundation/AVVideoCodecAppleProRes4444
+	AVVideoCodecAppleProRes4444 string
+	// AVVideoCodecH264 is a key to access the name of the H.264 codec for compressing video.
+	//
+	// Deprecated: Deprecated since macOS 10.13.
+	//
+	// See: https://developer.apple.com/documentation/AVFoundation/AVVideoCodecH264
+	AVVideoCodecH264 string
+	// AVVideoCodecHEVC is a key to access the name of the HEVC codec used to encode the video.
+	//
+	// Deprecated: Deprecated since macOS 10.13.
+	//
+	// See: https://developer.apple.com/documentation/AVFoundation/AVVideoCodecHEVC
+	AVVideoCodecHEVC string
+	// AVVideoCodecJPEG is a key to access the name of the JPEG codec for compressing video.
+	//
+	// Deprecated: Deprecated since macOS 10.13.
+	//
+	// See: https://developer.apple.com/documentation/AVFoundation/AVVideoCodecJPEG
+	AVVideoCodecJPEG string
 	// AVVideoCodecKey is a key to access the name of the codec for compressing video.
 	//
 	// See: https://developer.apple.com/documentation/AVFoundation/AVVideoCodecKey
@@ -701,34 +772,6 @@ var (
 	//
 	// See: https://developer.apple.com/documentation/AVFoundation/AVCaptionSettingsKey/useDropFrameTimeCode
 	AVCaptionUseDropFrameTimeCodeKey AVCaptionSettingsKey
-)
-
-var (
-	// See: https://developer.apple.com/documentation/avfoundation/avcapturedevice/aspectratio/ratio16x9
-	AVCaptureAspectRatio16x9 objc.ID
-	// See: https://developer.apple.com/documentation/avfoundation/avcapturedevice/aspectratio/ratio1x1
-	AVCaptureAspectRatio1x1 objc.ID
-	// See: https://developer.apple.com/documentation/avfoundation/avcapturedevice/aspectratio/ratio3x4
-	AVCaptureAspectRatio3x4 objc.ID
-	// See: https://developer.apple.com/documentation/avfoundation/avcapturedevice/aspectratio/ratio4x3
-	AVCaptureAspectRatio4x3 objc.ID
-	// See: https://developer.apple.com/documentation/avfoundation/avcapturedevice/aspectratio/ratio9x16
-	AVCaptureAspectRatio9x16 objc.ID
-	// See: https://developer.apple.com/documentation/avfoundation/avcapturedevice/systempressurestate-swift.class/level-swift.struct/critical
-	AVCaptureSystemPressureLevelCritical objc.ID
-	// See: https://developer.apple.com/documentation/avfoundation/avcapturedevice/systempressurestate-swift.class/level-swift.struct/fair
-	AVCaptureSystemPressureLevelFair objc.ID
-	// See: https://developer.apple.com/documentation/avfoundation/avcapturedevice/systempressurestate-swift.class/level-swift.struct/nominal
-	AVCaptureSystemPressureLevelNominal objc.ID
-	// See: https://developer.apple.com/documentation/avfoundation/avcapturedevice/systempressurestate-swift.class/level-swift.struct/serious
-	AVCaptureSystemPressureLevelSerious objc.ID
-	// See: https://developer.apple.com/documentation/avfoundation/avcapturedevice/systempressurestate-swift.class/level-swift.struct/shutdown
-	AVCaptureSystemPressureLevelShutdown objc.ID
-)
-
-var (
-	// See: https://developer.apple.com/documentation/avfoundation/avcapturedevice/subjectareadidchangenotification
-	AVCaptureDeviceSubjectAreaDidChangeNotification foundation.NSNotification
 )
 
 var ()
@@ -1173,6 +1216,12 @@ var (
 	//
 	// See: https://developer.apple.com/documentation/AVFoundation/AVMetadataKey/id3MetadataKeyCommercialInformation
 	AVMetadataID3MetadataKeyCommercialInformation AVMetadataKey
+	// AVMetadataID3MetadataKeyCommerical is a key that represents the commerical frame.
+	//
+	// Deprecated: Deprecated since macOS 10.11. Use [id3MetadataKeyCommercial](<https://developer.apple.com/documentation/AVFoundation/AVMetadataKey/id3MetadataKeyCommercial>) instead.
+	//
+	// See: https://developer.apple.com/documentation/AVFoundation/AVMetadataKey/id3MetadataKeyCommerical
+	AVMetadataID3MetadataKeyCommerical AVMetadataKey
 	// AVMetadataID3MetadataKeyComposer is a key that represents the name of the composer.
 	//
 	// See: https://developer.apple.com/documentation/AVFoundation/AVMetadataKey/id3MetadataKeyComposer
@@ -2579,6 +2628,66 @@ func init() {
 		}
 	}
 
+	if ptr, err := purego.Dlsym(frameworkHandle, "AVAssetDownloadTaskMediaSelectionKey"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				AVAssetDownloadTaskMediaSelectionKey = objc.GoString(cstr)
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "AVAssetDownloadTaskMediaSelectionPrefersMultichannelKey"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				AVAssetDownloadTaskMediaSelectionPrefersMultichannelKey = objc.GoString(cstr)
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "AVAssetDownloadTaskMinimumRequiredMediaBitrateKey"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				AVAssetDownloadTaskMinimumRequiredMediaBitrateKey = objc.GoString(cstr)
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "AVAssetDownloadTaskMinimumRequiredPresentationSizeKey"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				AVAssetDownloadTaskMinimumRequiredPresentationSizeKey = objc.GoString(cstr)
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "AVAssetDownloadTaskPrefersHDRKey"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				AVAssetDownloadTaskPrefersHDRKey = objc.GoString(cstr)
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "AVAssetDownloadTaskPrefersLosslessAudioKey"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				AVAssetDownloadTaskPrefersLosslessAudioKey = objc.GoString(cstr)
+			}
+		}
+	}
+
 	if ptr, err := purego.Dlsym(frameworkHandle, "AVAssetDownloadedAssetEvictionPriorityDefault"); err == nil && ptr != 0 {
 		nsStringID := objc.IDValueAt(ptr)
 		if nsStringID != 0 {
@@ -3109,16 +3218,6 @@ func init() {
 		}
 	}
 
-	if ptr, err := purego.Dlsym(frameworkHandle, "AVAudioTimePitchAlgorithmLowQualityZeroLatency"); err == nil && ptr != 0 {
-		nsStringID := objc.IDValueAt(ptr)
-		if nsStringID != 0 {
-			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
-			if cstr != nil {
-				AVAudioTimePitchAlgorithms.LowQualityZeroLatency = AVAudioTimePitchAlgorithm(objc.GoString(cstr))
-			}
-		}
-	}
-
 	if ptr, err := purego.Dlsym(frameworkHandle, "AVAudioTimePitchAlgorithmSpectral"); err == nil && ptr != 0 {
 		nsStringID := objc.IDValueAt(ptr)
 		if nsStringID != 0 {
@@ -3209,116 +3308,12 @@ func init() {
 		}
 	}
 
-	if ptr, err := purego.Dlsym(frameworkHandle, "AVCaptureAspectRatio16x9"); err == nil && ptr != 0 {
-		AVCaptureAspectRatio16x9 = objc.ValueAt[objc.ID](ptr)
-	}
-
-	if ptr, err := purego.Dlsym(frameworkHandle, "AVCaptureAspectRatio1x1"); err == nil && ptr != 0 {
-		AVCaptureAspectRatio1x1 = objc.ValueAt[objc.ID](ptr)
-	}
-
-	if ptr, err := purego.Dlsym(frameworkHandle, "AVCaptureAspectRatio3x4"); err == nil && ptr != 0 {
-		AVCaptureAspectRatio3x4 = objc.ValueAt[objc.ID](ptr)
-	}
-
-	if ptr, err := purego.Dlsym(frameworkHandle, "AVCaptureAspectRatio4x3"); err == nil && ptr != 0 {
-		AVCaptureAspectRatio4x3 = objc.ValueAt[objc.ID](ptr)
-	}
-
-	if ptr, err := purego.Dlsym(frameworkHandle, "AVCaptureAspectRatio9x16"); err == nil && ptr != 0 {
-		AVCaptureAspectRatio9x16 = objc.ValueAt[objc.ID](ptr)
-	}
-
-	if ptr, err := purego.Dlsym(frameworkHandle, "AVCaptureDeviceSubjectAreaDidChangeNotification"); err == nil && ptr != 0 {
-		AVCaptureDeviceSubjectAreaDidChangeNotification = objc.ValueAt[foundation.NSNotification](ptr)
-	}
-
-	if ptr, err := purego.Dlsym(frameworkHandle, "AVCaptureDeviceTypeBuiltInDualCamera"); err == nil && ptr != 0 {
-		nsStringID := objc.IDValueAt(ptr)
-		if nsStringID != 0 {
-			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
-			if cstr != nil {
-				AVCaptureDeviceTypes.BuiltInDualCamera = AVCaptureDeviceType(objc.GoString(cstr))
-			}
-		}
-	}
-
-	if ptr, err := purego.Dlsym(frameworkHandle, "AVCaptureDeviceTypeBuiltInDualWideCamera"); err == nil && ptr != 0 {
-		nsStringID := objc.IDValueAt(ptr)
-		if nsStringID != 0 {
-			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
-			if cstr != nil {
-				AVCaptureDeviceTypes.BuiltInDualWideCamera = AVCaptureDeviceType(objc.GoString(cstr))
-			}
-		}
-	}
-
-	if ptr, err := purego.Dlsym(frameworkHandle, "AVCaptureDeviceTypeBuiltInDuoCamera"); err == nil && ptr != 0 {
-		nsStringID := objc.IDValueAt(ptr)
-		if nsStringID != 0 {
-			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
-			if cstr != nil {
-				AVCaptureDeviceTypes.BuiltInDuoCamera = AVCaptureDeviceType(objc.GoString(cstr))
-			}
-		}
-	}
-
-	if ptr, err := purego.Dlsym(frameworkHandle, "AVCaptureDeviceTypeBuiltInLiDARDepthCamera"); err == nil && ptr != 0 {
-		nsStringID := objc.IDValueAt(ptr)
-		if nsStringID != 0 {
-			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
-			if cstr != nil {
-				AVCaptureDeviceTypes.BuiltInLiDARDepthCamera = AVCaptureDeviceType(objc.GoString(cstr))
-			}
-		}
-	}
-
 	if ptr, err := purego.Dlsym(frameworkHandle, "AVCaptureDeviceTypeBuiltInMicrophone"); err == nil && ptr != 0 {
 		nsStringID := objc.IDValueAt(ptr)
 		if nsStringID != 0 {
 			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
 			if cstr != nil {
 				AVCaptureDeviceTypes.BuiltInMicrophone = AVCaptureDeviceType(objc.GoString(cstr))
-			}
-		}
-	}
-
-	if ptr, err := purego.Dlsym(frameworkHandle, "AVCaptureDeviceTypeBuiltInTelephotoCamera"); err == nil && ptr != 0 {
-		nsStringID := objc.IDValueAt(ptr)
-		if nsStringID != 0 {
-			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
-			if cstr != nil {
-				AVCaptureDeviceTypes.BuiltInTelephotoCamera = AVCaptureDeviceType(objc.GoString(cstr))
-			}
-		}
-	}
-
-	if ptr, err := purego.Dlsym(frameworkHandle, "AVCaptureDeviceTypeBuiltInTripleCamera"); err == nil && ptr != 0 {
-		nsStringID := objc.IDValueAt(ptr)
-		if nsStringID != 0 {
-			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
-			if cstr != nil {
-				AVCaptureDeviceTypes.BuiltInTripleCamera = AVCaptureDeviceType(objc.GoString(cstr))
-			}
-		}
-	}
-
-	if ptr, err := purego.Dlsym(frameworkHandle, "AVCaptureDeviceTypeBuiltInTrueDepthCamera"); err == nil && ptr != 0 {
-		nsStringID := objc.IDValueAt(ptr)
-		if nsStringID != 0 {
-			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
-			if cstr != nil {
-				AVCaptureDeviceTypes.BuiltInTrueDepthCamera = AVCaptureDeviceType(objc.GoString(cstr))
-			}
-		}
-	}
-
-	if ptr, err := purego.Dlsym(frameworkHandle, "AVCaptureDeviceTypeBuiltInUltraWideCamera"); err == nil && ptr != 0 {
-		nsStringID := objc.IDValueAt(ptr)
-		if nsStringID != 0 {
-			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
-			if cstr != nil {
-				AVCaptureDeviceTypes.BuiltInUltraWideCamera = AVCaptureDeviceType(objc.GoString(cstr))
 			}
 		}
 	}
@@ -3627,16 +3622,6 @@ func init() {
 		}
 	}
 
-	if ptr, err := purego.Dlsym(frameworkHandle, "AVCaptureSessionPresetInputPriority"); err == nil && ptr != 0 {
-		nsStringID := objc.IDValueAt(ptr)
-		if nsStringID != 0 {
-			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
-			if cstr != nil {
-				AVCaptureSessionPresets.InputPriority = AVCaptureSessionPreset(objc.GoString(cstr))
-			}
-		}
-	}
-
 	if ptr, err := purego.Dlsym(frameworkHandle, "AVCaptureSessionPresetLow"); err == nil && ptr != 0 {
 		nsStringID := objc.IDValueAt(ptr)
 		if nsStringID != 0 {
@@ -3705,26 +3690,6 @@ func init() {
 				AVCaptureSessionWasInterruptedNotification = foundation.NSNotificationName(objc.GoString(cstr))
 			}
 		}
-	}
-
-	if ptr, err := purego.Dlsym(frameworkHandle, "AVCaptureSystemPressureLevelCritical"); err == nil && ptr != 0 {
-		AVCaptureSystemPressureLevelCritical = objc.ValueAt[objc.ID](ptr)
-	}
-
-	if ptr, err := purego.Dlsym(frameworkHandle, "AVCaptureSystemPressureLevelFair"); err == nil && ptr != 0 {
-		AVCaptureSystemPressureLevelFair = objc.ValueAt[objc.ID](ptr)
-	}
-
-	if ptr, err := purego.Dlsym(frameworkHandle, "AVCaptureSystemPressureLevelNominal"); err == nil && ptr != 0 {
-		AVCaptureSystemPressureLevelNominal = objc.ValueAt[objc.ID](ptr)
-	}
-
-	if ptr, err := purego.Dlsym(frameworkHandle, "AVCaptureSystemPressureLevelSerious"); err == nil && ptr != 0 {
-		AVCaptureSystemPressureLevelSerious = objc.ValueAt[objc.ID](ptr)
-	}
-
-	if ptr, err := purego.Dlsym(frameworkHandle, "AVCaptureSystemPressureLevelShutdown"); err == nil && ptr != 0 {
-		AVCaptureSystemPressureLevelShutdown = objc.ValueAt[objc.ID](ptr)
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "AVContentKeyRequestProtocolVersionsKey"); err == nil && ptr != 0 {
@@ -4351,6 +4316,16 @@ func init() {
 		}
 	}
 
+	if ptr, err := purego.Dlsym(frameworkHandle, "AVFragmentedMovieTrackTotalSampleDataLengthDidChangeNotification"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				AVFragmentedMovieTrackTotalSampleDataLengthDidChangeNotification = objc.GoString(cstr)
+			}
+		}
+	}
+
 	if ptr, err := purego.Dlsym(frameworkHandle, "AVFragmentedMovieWasDefragmentedNotification"); err == nil && ptr != 0 {
 		nsStringID := objc.IDValueAt(ptr)
 		if nsStringID != 0 {
@@ -4697,16 +4672,6 @@ func init() {
 			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
 			if cstr != nil {
 				AVMediaTypes.Metadata = AVMediaType(objc.GoString(cstr))
-			}
-		}
-	}
-
-	if ptr, err := purego.Dlsym(frameworkHandle, "AVMediaTypeMetadataObject"); err == nil && ptr != 0 {
-		nsStringID := objc.IDValueAt(ptr)
-		if nsStringID != 0 {
-			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
-			if cstr != nil {
-				AVMediaTypes.MetadataObject = AVMediaType(objc.GoString(cstr))
 			}
 		}
 	}
@@ -5587,6 +5552,16 @@ func init() {
 			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
 			if cstr != nil {
 				AVMetadataID3MetadataKeyCommercialInformation = AVMetadataKey(objc.GoString(cstr))
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "AVMetadataID3MetadataKeyCommerical"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				AVMetadataID3MetadataKeyCommerical = AVMetadataKey(objc.GoString(cstr))
 			}
 		}
 	}
@@ -6717,6 +6692,16 @@ func init() {
 			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
 			if cstr != nil {
 				AVMetadataIdentifiers.ID3MetadataCommercialInformation = AVMetadataIdentifier(objc.GoString(cstr))
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "AVMetadataIdentifierID3MetadataCommerical"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				AVMetadataIdentifiers.ID3MetadataCommerical = AVMetadataIdentifier(objc.GoString(cstr))
 			}
 		}
 	}
@@ -12241,6 +12226,56 @@ func init() {
 		}
 	}
 
+	if ptr, err := purego.Dlsym(frameworkHandle, "AVVideoCodecAppleProRes422"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				AVVideoCodecAppleProRes422 = objc.GoString(cstr)
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "AVVideoCodecAppleProRes4444"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				AVVideoCodecAppleProRes4444 = objc.GoString(cstr)
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "AVVideoCodecH264"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				AVVideoCodecH264 = objc.GoString(cstr)
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "AVVideoCodecHEVC"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				AVVideoCodecHEVC = objc.GoString(cstr)
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "AVVideoCodecJPEG"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				AVVideoCodecJPEG = objc.GoString(cstr)
+			}
+		}
+	}
+
 	if ptr, err := purego.Dlsym(frameworkHandle, "AVVideoCodecKey"); err == nil && ptr != 0 {
 		nsStringID := objc.IDValueAt(ptr)
 		if nsStringID != 0 {
@@ -13005,8 +13040,6 @@ var AVAssetWriterInputMediaDataLocations struct {
 
 // AVAudioTimePitchAlgorithms provides typed accessors for [AVAudioTimePitchAlgorithm] constants.
 var AVAudioTimePitchAlgorithms struct {
-	// LowQualityZeroLatency: A low-quality and very low computationally intensive pitch algorithm.
-	LowQualityZeroLatency AVAudioTimePitchAlgorithm
 	// Spectral: A highest-quality time pitch algorithm that’s suitable for music.
 	Spectral AVAudioTimePitchAlgorithm
 	// TimeDomain: A modest quality time pitch algorithm that’s suitable for voice.
@@ -13017,24 +13050,8 @@ var AVAudioTimePitchAlgorithms struct {
 
 // AVCaptureDeviceTypes provides typed accessors for [AVCaptureDeviceType] constants.
 var AVCaptureDeviceTypes struct {
-	// BuiltInDualCamera: A built-in camera device type that consists of a wide-angle and telephoto camera.
-	BuiltInDualCamera AVCaptureDeviceType
-	// BuiltInDualWideCamera: A built-in camera device type that consists of two cameras of fixed focal length, one ultrawide angle and one wide angle.
-	BuiltInDualWideCamera AVCaptureDeviceType
-	// BuiltInDuoCamera: A built-in dual camera device type.
-	BuiltInDuoCamera AVCaptureDeviceType
-	// BuiltInLiDARDepthCamera: A device that consists of two cameras, one LiDAR and one YUV.
-	BuiltInLiDARDepthCamera AVCaptureDeviceType
 	// BuiltInMicrophone: A built-in microphone.
 	BuiltInMicrophone AVCaptureDeviceType
-	// BuiltInTelephotoCamera: A built-in camera device type with a longer focal length than a wide-angle camera.
-	BuiltInTelephotoCamera AVCaptureDeviceType
-	// BuiltInTripleCamera: A built-in camera device type that consists of three cameras of fixed focal length, one ultrawide angle, one wide angle, and one telephoto.
-	BuiltInTripleCamera AVCaptureDeviceType
-	// BuiltInTrueDepthCamera: A device that consists of two cameras, one Infrared and one YUV.
-	BuiltInTrueDepthCamera AVCaptureDeviceType
-	// BuiltInUltraWideCamera: A built-in camera device type with a shorter focal length than a wide-angle camera.
-	BuiltInUltraWideCamera AVCaptureDeviceType
 	// BuiltInWideAngleCamera: A built-in wide-angle camera device type.
 	BuiltInWideAngleCamera AVCaptureDeviceType
 	// ContinuityCamera: A Continuity Camera device type.
@@ -13073,8 +13090,6 @@ var AVCaptureReactionTypes struct {
 var AVCaptureSessionPresets struct {
 	// High: A preset suitable for capturing high-quality output.
 	High AVCaptureSessionPreset
-	// InputPriority: A preset that doesn’t specify audio and video output settings for a capture session.
-	InputPriority AVCaptureSessionPreset
 	// Low: A preset suitable for capturing low-quality output.
 	Low AVCaptureSessionPreset
 	// Medium: A preset suitable for capturing medium-quality output.
@@ -13264,8 +13279,6 @@ var AVMediaTypes struct {
 	Haptic AVMediaType
 	// Metadata: The media contains metadata.
 	Metadata AVMediaType
-	// MetadataObject: The media contains metadata objects.
-	MetadataObject AVMediaType
 	// Muxed: The media contains muxed media.
 	Muxed AVMediaType
 	// Subtitle: The media contains subtitles.
@@ -13316,6 +13329,8 @@ var AVMetadataIdentifiers struct {
 	ID3MetadataCommercial AVMetadataIdentifier
 	// ID3MetadataCommercialInformation: An identifier that represents the webpage containing purchasing information.
 	ID3MetadataCommercialInformation AVMetadataIdentifier
+	// ID3MetadataCommerical: An identifier that represents the commerical frame.
+	ID3MetadataCommerical AVMetadataIdentifier
 	// ID3MetadataComposer: An identifier that represents the name of the composer.
 	ID3MetadataComposer AVMetadataIdentifier
 	// ID3MetadataConductor: An identifier that represents the name of the conductor.

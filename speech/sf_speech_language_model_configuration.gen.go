@@ -143,33 +143,61 @@ func NewSFSpeechLanguageModelConfiguration() SFSpeechLanguageModelConfiguration 
 	return rv
 }
 
+// Deprecated: Use [NewSFSpeechLanguageModelConfiguration] instead.
+//
+//go:fix inline
+func NewSpeechLanguageModelConfiguration() SFSpeechLanguageModelConfiguration {
+	return NewSFSpeechLanguageModelConfiguration()
+}
+
 // Creates a configuration with the location of a language model file.
 //
 // See: https://developer.apple.com/documentation/Speech/SFSpeechLanguageModel/Configuration/init(languageModel:)
-func NewSpeechLanguageModelConfigurationWithLanguageModel(languageModel foundation.NSURL) SFSpeechLanguageModelConfiguration {
+func NewSFSpeechLanguageModelConfigurationWithLanguageModel(languageModel foundation.NSURL) SFSpeechLanguageModelConfiguration {
 	instance := getSFSpeechLanguageModelConfigurationClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithLanguageModel:"), languageModel)
 	return SFSpeechLanguageModelConfigurationFromID(rv)
+}
+
+// Deprecated: Use [NewSFSpeechLanguageModelConfigurationWithLanguageModel] instead.
+//
+//go:fix inline
+func NewSpeechLanguageModelConfigurationWithLanguageModel(languageModel foundation.NSURL) SFSpeechLanguageModelConfiguration {
+	return NewSFSpeechLanguageModelConfigurationWithLanguageModel(languageModel)
 }
 
 // Creates a configuration with the locations of language model and vocabulary
 // files.
 //
 // See: https://developer.apple.com/documentation/Speech/SFSpeechLanguageModel/Configuration/init(languageModel:vocabulary:)
-func NewSpeechLanguageModelConfigurationWithLanguageModelVocabulary(languageModel foundation.NSURL, vocabulary foundation.NSURL) SFSpeechLanguageModelConfiguration {
+func NewSFSpeechLanguageModelConfigurationWithLanguageModelVocabulary(languageModel foundation.NSURL, vocabulary foundation.NSURL) SFSpeechLanguageModelConfiguration {
 	instance := getSFSpeechLanguageModelConfigurationClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithLanguageModel:vocabulary:"), languageModel, vocabulary)
 	return SFSpeechLanguageModelConfigurationFromID(rv)
+}
+
+// Deprecated: Use [NewSFSpeechLanguageModelConfigurationWithLanguageModelVocabulary] instead.
+//
+//go:fix inline
+func NewSpeechLanguageModelConfigurationWithLanguageModelVocabulary(languageModel foundation.NSURL, vocabulary foundation.NSURL) SFSpeechLanguageModelConfiguration {
+	return NewSFSpeechLanguageModelConfigurationWithLanguageModelVocabulary(languageModel, vocabulary)
 }
 
 // Creates a configuration with the locations of language model and vocabulary
 // files, and custom weight.
 //
 // See: https://developer.apple.com/documentation/Speech/SFSpeechLanguageModel/Configuration/init(languageModel:vocabulary:weight:)
-func NewSpeechLanguageModelConfigurationWithLanguageModelVocabularyWeight(languageModel foundation.NSURL, vocabulary foundation.NSURL, weight foundation.NSNumber) SFSpeechLanguageModelConfiguration {
+func NewSFSpeechLanguageModelConfigurationWithLanguageModelVocabularyWeight(languageModel foundation.NSURL, vocabulary foundation.NSURL, weight foundation.NSNumber) SFSpeechLanguageModelConfiguration {
 	instance := getSFSpeechLanguageModelConfigurationClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithLanguageModel:vocabulary:weight:"), languageModel, vocabulary, weight)
 	return SFSpeechLanguageModelConfigurationFromID(rv)
+}
+
+// Deprecated: Use [NewSFSpeechLanguageModelConfigurationWithLanguageModelVocabularyWeight] instead.
+//
+//go:fix inline
+func NewSpeechLanguageModelConfigurationWithLanguageModelVocabularyWeight(languageModel foundation.NSURL, vocabulary foundation.NSURL, weight foundation.NSNumber) SFSpeechLanguageModelConfiguration {
+	return NewSFSpeechLanguageModelConfigurationWithLanguageModelVocabularyWeight(languageModel, vocabulary, weight)
 }
 
 // Creates a configuration with the location of a language model file.

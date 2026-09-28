@@ -154,6 +154,13 @@ func NewNLLanguageRecognizer() NLLanguageRecognizer {
 	return rv
 }
 
+// Deprecated: Use [NewNLLanguageRecognizer] instead.
+//
+//go:fix inline
+func NewLanguageRecognizer() NLLanguageRecognizer {
+	return NewNLLanguageRecognizer()
+}
+
 // Analyzes the piece of text to determine its dominant language.
 //
 // # Discussion

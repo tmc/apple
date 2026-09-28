@@ -10,7 +10,6 @@ import (
 	"github.com/tmc/apple/corefoundation"
 	"github.com/tmc/apple/coremedia"
 	"github.com/tmc/apple/foundation"
-	"github.com/tmc/apple/kernel"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -73,13 +72,14 @@ func (ac AVMutableMovieTrackClass) Alloc() AVMutableMovieTrack {
 //
 // # Changing format descriptions
 //
-//   - [AVMutableMovieTrack.FormatDescriptions]: The format descriptions of the media samples that a track references.
 //   - [AVMutableMovieTrack.ReplaceFormatDescriptionWithFormatDescription]: Replaces the track’s format description with a new format description.
 //
 // # Configuring track information
 //
 //   - [AVMutableMovieTrack.IsModified]: A Boolean value that indicates whether a track is in a modified state.
 //   - [AVMutableMovieTrack.SetModified]
+//   - [AVMutableMovieTrack.SetAlternateGroupID]: A number that identifies the track as a member of a particular alternate group.
+//   - [AVMutableMovieTrack.SetMediaDataStorage]: A storage container for the media data to be added to a track.
 //   - [AVMutableMovieTrack.SampleReferenceBaseURL]: The base URL for sample references.
 //   - [AVMutableMovieTrack.SetSampleReferenceBaseURL]
 //
@@ -87,35 +87,26 @@ func (ac AVMutableMovieTrackClass) Alloc() AVMutableMovieTrack {
 //
 //   - [AVMutableMovieTrack.IsPlayable]: A Boolean value that indicates whether the track is playable in the current environment.
 //   - [AVMutableMovieTrack.IsDecodable]: A Boolean value that indicates whether the track is decodable in the current environment.
-//   - [AVMutableMovieTrack.IsEnabled]: A Boolean value that indicates whether the track’s container enables it.
-//   - [AVMutableMovieTrack.SetEnabled]
+//   - [AVMutableMovieTrack.SetEnabled]: A Boolean value that indicates whether the track’s container enables it.
 //   - [AVMutableMovieTrack.IsSelfContained]: A Boolean value that indicates whether this track references sample data only within its container file.
 //   - [AVMutableMovieTrack.HasProtectedContent]: A Boolean value that indicates whether a track contains protected content.
-//   - [AVMutableMovieTrack.TotalSampleDataLength]: The total number of bytes of sample data the track requires.
 //   - [AVMutableMovieTrack.HasMediaCharacteristic]: Returns a Boolean value that indicates whether the track references media with the specified media characteristic.
 //
 // # Accessing temporal information
 //
-//   - [AVMutableMovieTrack.TimeRange]: The time range of the track within the overall timeline of the asset.
 //   - [AVMutableMovieTrack.Timescale]: The time scale for tracks that contain the `moov` atom.
 //   - [AVMutableMovieTrack.SetTimescale]
-//   - [AVMutableMovieTrack.NaturalTimeScale]: The natural time scale of the media that a track references.
-//   - [AVMutableMovieTrack.EstimatedDataRate]: The estimated data rate, in bits per second, of the media that the track references.
 //   - [AVMutableMovieTrack.SamplePresentationTimeForTrackTime]: Maps the specified track time through the appropriate time mapping and returns the resulting sample presentation time.
 //
 // # Accessing language support
 //
-//   - [AVMutableMovieTrack.LanguageCode]: The language code of the track.
-//   - [AVMutableMovieTrack.SetLanguageCode]
-//   - [AVMutableMovieTrack.ExtendedLanguageTag]: The language tag of the track.
-//   - [AVMutableMovieTrack.SetExtendedLanguageTag]
+//   - [AVMutableMovieTrack.SetLanguageCode]: The language code of the track.
+//   - [AVMutableMovieTrack.SetExtendedLanguageTag]: The language tag of the track.
 //
 // # Accessing visual characteristics
 //
-//   - [AVMutableMovieTrack.NaturalSize]: The dimensions used to display the visual media data for the track.
-//   - [AVMutableMovieTrack.SetNaturalSize]
-//   - [AVMutableMovieTrack.PreferredTransform]: The transform performed on the visual media data of the track for display purposes.
-//   - [AVMutableMovieTrack.SetPreferredTransform]
+//   - [AVMutableMovieTrack.SetNaturalSize]: The dimensions used to display the visual media data for the track.
+//   - [AVMutableMovieTrack.SetPreferredTransform]: The transform performed on the visual media data of the track for display purposes.
 //   - [AVMutableMovieTrack.Layer]: The layer level for the visual media of the track.
 //   - [AVMutableMovieTrack.SetLayer]
 //   - [AVMutableMovieTrack.CleanApertureDimensions]: The clean aperture dimension of the track.
@@ -127,39 +118,22 @@ func (ac AVMutableMovieTrackClass) Alloc() AVMutableMovieTrack {
 //
 // # Accessing audible characteristics
 //
-//   - [AVMutableMovieTrack.PreferredVolume]: The preferred volume for the audible medata data of the track.
-//   - [AVMutableMovieTrack.SetPreferredVolume]
-//   - [AVMutableMovieTrack.HasAudioSampleDependencies]: A Boolean value that indicates whether the track has sample dependencies.
-//
-// # Accessing frame-based characteristics
-//
-//   - [AVMutableMovieTrack.NominalFrameRate]: The frame rate of the track, in frames per second.
-//   - [AVMutableMovieTrack.MinFrameDuration]: The minimum duration of the track’s frames.
-//   - [AVMutableMovieTrack.RequiresFrameReordering]: A Boolean value that indicates whether samples in the track may have different presentation and decode timestamps.
+//   - [AVMutableMovieTrack.SetPreferredVolume]: The preferred volume for the audible medata data of the track.
 //
 // # Accessing metadata
 //
-//   - [AVMutableMovieTrack.Metadata]: An array of metadata stored by the track.
-//   - [AVMutableMovieTrack.SetMetadata]
-//   - [AVMutableMovieTrack.CommonMetadata]: An array of metadata items for all common metadata keys that have a value.
-//   - [AVMutableMovieTrack.AvailableMetadataFormats]: An array of metadata formats available for the track.
+//   - [AVMutableMovieTrack.SetMetadata]: An array of metadata stored by the track.
 //   - [AVMutableMovieTrack.MetadataForFormat]: Returns metadata items that a track contains for the specified format.
 //
 // # Accessing track segments
 //
-//   - [AVMutableMovieTrack.Segments]: The time mappings from the track’s media samples to its timeline.
 //   - [AVMutableMovieTrack.SegmentForTrackTime]: Returns a segment whose target time range contains, or is closest to, the specified track time.
 //
 // # Managing track associations
 //
-//   - [AVMutableMovieTrack.AvailableTrackAssociationTypes]: An array of association types that the track uses to associate with other tracks.
 //   - [AVMutableMovieTrack.AssociatedTracksOfType]: Returns an array of associated tracks that have the specified association type.
 //   - [AVMutableMovieTrack.AddTrackAssociationToTrackType]: Creates a specific type of track association between two tracks.
 //   - [AVMutableMovieTrack.RemoveTrackAssociationToTrackType]: Removes a specific type of track association between two tracks.
-//
-// # Determining sample cursor support
-//
-//   - [AVMutableMovieTrack.CanProvideSampleCursors]: A Boolean value that indicates whether the track can provide instances of sample cursors to traverse its media samples and discover information.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVMutableMovieTrack
 type AVMutableMovieTrack struct {
@@ -201,13 +175,14 @@ func AVMutableMovieTrackFromID(id objc.ID) AVMutableMovieTrack {
 //
 // # Changing format descriptions
 //
-//   - [IAVMutableMovieTrack.FormatDescriptions]: The format descriptions of the media samples that a track references.
 //   - [IAVMutableMovieTrack.ReplaceFormatDescriptionWithFormatDescription]: Replaces the track’s format description with a new format description.
 //
 // # Configuring track information
 //
 //   - [IAVMutableMovieTrack.IsModified]: A Boolean value that indicates whether a track is in a modified state.
 //   - [IAVMutableMovieTrack.SetModified]
+//   - [IAVMutableMovieTrack.SetAlternateGroupID]: A number that identifies the track as a member of a particular alternate group.
+//   - [IAVMutableMovieTrack.SetMediaDataStorage]: A storage container for the media data to be added to a track.
 //   - [IAVMutableMovieTrack.SampleReferenceBaseURL]: The base URL for sample references.
 //   - [IAVMutableMovieTrack.SetSampleReferenceBaseURL]
 //
@@ -215,35 +190,26 @@ func AVMutableMovieTrackFromID(id objc.ID) AVMutableMovieTrack {
 //
 //   - [IAVMutableMovieTrack.IsPlayable]: A Boolean value that indicates whether the track is playable in the current environment.
 //   - [IAVMutableMovieTrack.IsDecodable]: A Boolean value that indicates whether the track is decodable in the current environment.
-//   - [IAVMutableMovieTrack.IsEnabled]: A Boolean value that indicates whether the track’s container enables it.
-//   - [IAVMutableMovieTrack.SetEnabled]
+//   - [IAVMutableMovieTrack.SetEnabled]: A Boolean value that indicates whether the track’s container enables it.
 //   - [IAVMutableMovieTrack.IsSelfContained]: A Boolean value that indicates whether this track references sample data only within its container file.
 //   - [IAVMutableMovieTrack.HasProtectedContent]: A Boolean value that indicates whether a track contains protected content.
-//   - [IAVMutableMovieTrack.TotalSampleDataLength]: The total number of bytes of sample data the track requires.
 //   - [IAVMutableMovieTrack.HasMediaCharacteristic]: Returns a Boolean value that indicates whether the track references media with the specified media characteristic.
 //
 // # Accessing temporal information
 //
-//   - [IAVMutableMovieTrack.TimeRange]: The time range of the track within the overall timeline of the asset.
 //   - [IAVMutableMovieTrack.Timescale]: The time scale for tracks that contain the `moov` atom.
 //   - [IAVMutableMovieTrack.SetTimescale]
-//   - [IAVMutableMovieTrack.NaturalTimeScale]: The natural time scale of the media that a track references.
-//   - [IAVMutableMovieTrack.EstimatedDataRate]: The estimated data rate, in bits per second, of the media that the track references.
 //   - [IAVMutableMovieTrack.SamplePresentationTimeForTrackTime]: Maps the specified track time through the appropriate time mapping and returns the resulting sample presentation time.
 //
 // # Accessing language support
 //
-//   - [IAVMutableMovieTrack.LanguageCode]: The language code of the track.
-//   - [IAVMutableMovieTrack.SetLanguageCode]
-//   - [IAVMutableMovieTrack.ExtendedLanguageTag]: The language tag of the track.
-//   - [IAVMutableMovieTrack.SetExtendedLanguageTag]
+//   - [IAVMutableMovieTrack.SetLanguageCode]: The language code of the track.
+//   - [IAVMutableMovieTrack.SetExtendedLanguageTag]: The language tag of the track.
 //
 // # Accessing visual characteristics
 //
-//   - [IAVMutableMovieTrack.NaturalSize]: The dimensions used to display the visual media data for the track.
-//   - [IAVMutableMovieTrack.SetNaturalSize]
-//   - [IAVMutableMovieTrack.PreferredTransform]: The transform performed on the visual media data of the track for display purposes.
-//   - [IAVMutableMovieTrack.SetPreferredTransform]
+//   - [IAVMutableMovieTrack.SetNaturalSize]: The dimensions used to display the visual media data for the track.
+//   - [IAVMutableMovieTrack.SetPreferredTransform]: The transform performed on the visual media data of the track for display purposes.
 //   - [IAVMutableMovieTrack.Layer]: The layer level for the visual media of the track.
 //   - [IAVMutableMovieTrack.SetLayer]
 //   - [IAVMutableMovieTrack.CleanApertureDimensions]: The clean aperture dimension of the track.
@@ -255,39 +221,22 @@ func AVMutableMovieTrackFromID(id objc.ID) AVMutableMovieTrack {
 //
 // # Accessing audible characteristics
 //
-//   - [IAVMutableMovieTrack.PreferredVolume]: The preferred volume for the audible medata data of the track.
-//   - [IAVMutableMovieTrack.SetPreferredVolume]
-//   - [IAVMutableMovieTrack.HasAudioSampleDependencies]: A Boolean value that indicates whether the track has sample dependencies.
-//
-// # Accessing frame-based characteristics
-//
-//   - [IAVMutableMovieTrack.NominalFrameRate]: The frame rate of the track, in frames per second.
-//   - [IAVMutableMovieTrack.MinFrameDuration]: The minimum duration of the track’s frames.
-//   - [IAVMutableMovieTrack.RequiresFrameReordering]: A Boolean value that indicates whether samples in the track may have different presentation and decode timestamps.
+//   - [IAVMutableMovieTrack.SetPreferredVolume]: The preferred volume for the audible medata data of the track.
 //
 // # Accessing metadata
 //
-//   - [IAVMutableMovieTrack.Metadata]: An array of metadata stored by the track.
-//   - [IAVMutableMovieTrack.SetMetadata]
-//   - [IAVMutableMovieTrack.CommonMetadata]: An array of metadata items for all common metadata keys that have a value.
-//   - [IAVMutableMovieTrack.AvailableMetadataFormats]: An array of metadata formats available for the track.
+//   - [IAVMutableMovieTrack.SetMetadata]: An array of metadata stored by the track.
 //   - [IAVMutableMovieTrack.MetadataForFormat]: Returns metadata items that a track contains for the specified format.
 //
 // # Accessing track segments
 //
-//   - [IAVMutableMovieTrack.Segments]: The time mappings from the track’s media samples to its timeline.
 //   - [IAVMutableMovieTrack.SegmentForTrackTime]: Returns a segment whose target time range contains, or is closest to, the specified track time.
 //
 // # Managing track associations
 //
-//   - [IAVMutableMovieTrack.AvailableTrackAssociationTypes]: An array of association types that the track uses to associate with other tracks.
 //   - [IAVMutableMovieTrack.AssociatedTracksOfType]: Returns an array of associated tracks that have the specified association type.
 //   - [IAVMutableMovieTrack.AddTrackAssociationToTrackType]: Creates a specific type of track association between two tracks.
 //   - [IAVMutableMovieTrack.RemoveTrackAssociationToTrackType]: Removes a specific type of track association between two tracks.
-//
-// # Determining sample cursor support
-//
-//   - [IAVMutableMovieTrack.CanProvideSampleCursors]: A Boolean value that indicates whether the track can provide instances of sample cursors to traverse its media samples and discover information.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVMutableMovieTrack
 type IAVMutableMovieTrack interface {
@@ -323,8 +272,6 @@ type IAVMutableMovieTrack interface {
 
 	// Topic: Changing format descriptions
 
-	// The format descriptions of the media samples that a track references.
-	FormatDescriptions() []objectivec.IObject
 	// Replaces the track’s format description with a new format description.
 	ReplaceFormatDescriptionWithFormatDescription(formatDescription coremedia.CMFormatDescriptionRef, newFormatDescription coremedia.CMFormatDescriptionRef)
 
@@ -333,6 +280,10 @@ type IAVMutableMovieTrack interface {
 	// A Boolean value that indicates whether a track is in a modified state.
 	IsModified() bool
 	SetModified(value bool)
+	// A number that identifies the track as a member of a particular alternate group.
+	SetAlternateGroupID(value int)
+	// A storage container for the media data to be added to a track.
+	SetMediaDataStorage(value IAVMediaDataStorage)
 	// The base URL for sample references.
 	SampleReferenceBaseURL() foundation.NSURL
 	SetSampleReferenceBaseURL(value foundation.NSURL)
@@ -344,47 +295,34 @@ type IAVMutableMovieTrack interface {
 	// A Boolean value that indicates whether the track is decodable in the current environment.
 	IsDecodable() bool
 	// A Boolean value that indicates whether the track’s container enables it.
-	IsEnabled() bool
 	SetEnabled(value bool)
 	// A Boolean value that indicates whether this track references sample data only within its container file.
 	IsSelfContained() bool
 	// A Boolean value that indicates whether a track contains protected content.
 	HasProtectedContent() bool
-	// The total number of bytes of sample data the track requires.
-	TotalSampleDataLength() int64
 	// Returns a Boolean value that indicates whether the track references media with the specified media characteristic.
 	HasMediaCharacteristic(mediaCharacteristic AVMediaCharacteristic) bool
 
 	// Topic: Accessing temporal information
 
-	// The time range of the track within the overall timeline of the asset.
-	TimeRange() coremedia.CMTimeRange
 	// The time scale for tracks that contain the `moov` atom.
 	Timescale() coremedia.CMTimeScale
 	SetTimescale(value coremedia.CMTimeScale)
-	// The natural time scale of the media that a track references.
-	NaturalTimeScale() coremedia.CMTimeScale
-	// The estimated data rate, in bits per second, of the media that the track references.
-	EstimatedDataRate() kernel.Float
 	// Maps the specified track time through the appropriate time mapping and returns the resulting sample presentation time.
 	SamplePresentationTimeForTrackTime(trackTime coremedia.CMTime) coremedia.CMTime
 
 	// Topic: Accessing language support
 
 	// The language code of the track.
-	LanguageCode() string
 	SetLanguageCode(value string)
 	// The language tag of the track.
-	ExtendedLanguageTag() string
 	SetExtendedLanguageTag(value string)
 
 	// Topic: Accessing visual characteristics
 
 	// The dimensions used to display the visual media data for the track.
-	NaturalSize() corefoundation.CGSize
 	SetNaturalSize(value corefoundation.CGSize)
 	// The transform performed on the visual media data of the track for display purposes.
-	PreferredTransform() corefoundation.CGAffineTransform
 	SetPreferredTransform(value corefoundation.CGAffineTransform)
 	// The layer level for the visual media of the track.
 	Layer() int
@@ -402,54 +340,28 @@ type IAVMutableMovieTrack interface {
 	// Topic: Accessing audible characteristics
 
 	// The preferred volume for the audible medata data of the track.
-	PreferredVolume() float32
 	SetPreferredVolume(value float32)
-	// A Boolean value that indicates whether the track has sample dependencies.
-	HasAudioSampleDependencies() bool
-
-	// Topic: Accessing frame-based characteristics
-
-	// The frame rate of the track, in frames per second.
-	NominalFrameRate() kernel.Float
-	// The minimum duration of the track’s frames.
-	MinFrameDuration() coremedia.CMTime
-	// A Boolean value that indicates whether samples in the track may have different presentation and decode timestamps.
-	RequiresFrameReordering() bool
 
 	// Topic: Accessing metadata
 
 	// An array of metadata stored by the track.
-	Metadata() []AVMetadataItem
 	SetMetadata(value []AVMetadataItem)
-	// An array of metadata items for all common metadata keys that have a value.
-	CommonMetadata() []AVMetadataItem
-	// An array of metadata formats available for the track.
-	AvailableMetadataFormats() []AVMetadataFormat
 	// Returns metadata items that a track contains for the specified format.
 	MetadataForFormat(format AVMetadataFormat) []AVMetadataItem
 
 	// Topic: Accessing track segments
 
-	// The time mappings from the track’s media samples to its timeline.
-	Segments() []AVAssetTrackSegment
 	// Returns a segment whose target time range contains, or is closest to, the specified track time.
 	SegmentForTrackTime(trackTime coremedia.CMTime) IAVAssetTrackSegment
 
 	// Topic: Managing track associations
 
-	// An array of association types that the track uses to associate with other tracks.
-	AvailableTrackAssociationTypes() []objectivec.IObject
 	// Returns an array of associated tracks that have the specified association type.
 	AssociatedTracksOfType(trackAssociationType AVTrackAssociationType) []AVAssetTrack
 	// Creates a specific type of track association between two tracks.
 	AddTrackAssociationToTrackType(movieTrack IAVMovieTrack, trackAssociationType AVTrackAssociationType)
 	// Removes a specific type of track association between two tracks.
 	RemoveTrackAssociationToTrackType(movieTrack IAVMovieTrack, trackAssociationType AVTrackAssociationType)
-
-	// Topic: Determining sample cursor support
-
-	// A Boolean value that indicates whether the track can provide instances of sample cursors to traverse its media samples and discover information.
-	CanProvideSampleCursors() bool
 }
 
 // Init initializes the instance.
@@ -469,6 +381,13 @@ func NewAVMutableMovieTrack() AVMutableMovieTrack {
 	class := getAVMutableMovieTrackClass()
 	rv := objc.Send[AVMutableMovieTrack](objc.ID(class.class), objc.Sel("new"))
 	return rv
+}
+
+// Deprecated: Use [NewAVMutableMovieTrack] instead.
+//
+//go:fix inline
+func NewMutableMovieTrack() AVMutableMovieTrack {
+	return NewAVMutableMovieTrack()
 }
 
 // Inserts a portion of an asset track into the target movie.
@@ -674,11 +593,9 @@ func (m AVMutableMovieTrack) SegmentForTrackTime(trackTime coremedia.CMTime) IAV
 // [AVAssetTrack.LoadAssociatedTracksOfTypeCompletionHandler] instead.
 //
 // You can call this method without blocking the current thread after you’ve
-// loaded the [availableTrackAssociationTypes] property.
+// loaded the [AVAssetTrack.AvailableTrackAssociationTypes] property.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVMutableMovieTrack/associatedTracks(ofType:)
-//
-// [availableTrackAssociationTypes]: https://developer.apple.com/documentation/AVFoundation/AVAssetTrack/availableTrackAssociationTypes
 func (m AVMutableMovieTrack) AssociatedTracksOfType(trackAssociationType AVTrackAssociationType) []AVAssetTrack {
 	rv := objc.Send[[]objc.ID](m.ID, objc.Sel("associatedTracksOfType:"), objc.String(string(trackAssociationType)))
 	return objc.ConvertSlice(rv, func(id objc.ID) AVAssetTrack {
@@ -771,35 +688,6 @@ func (m AVMutableMovieTrack) SetPreferredMediaChunkSize(value int) {
 	objc.Send[struct{}](m.ID, objc.Sel("setPreferredMediaChunkSize:"), value)
 }
 
-// The format descriptions of the media samples that a track references.
-//
-// # Discussion
-//
-// The array contains [CMFormatDescription] objects that indicate the format
-// of media samples the track references.
-//
-// Asset tracks typically present uniform media (for example, media that uses
-// the same encoding settings) and contain a single format description.
-// However, in some cases, an asset track may contain multiple format
-// descriptions. For example, an H.264-encoded video track may have some
-// segments that use the Main profile and others that use the High profile.
-// Also, an individual [AVCompositionTrack], which subclasses [AVAssetTrack],
-// may contain audio or video segments using different codecs.
-//
-// You can use [CMFormatDescription] to access low-level details about the
-// media the track references. For example, you can retrieve the details of
-// track’s media type and subtype as the code below shows:
-//
-// See: https://developer.apple.com/documentation/AVFoundation/AVMutableMovieTrack/formatDescriptions
-//
-// [CMFormatDescription]: https://developer.apple.com/documentation/CoreMedia/CMFormatDescription
-func (m AVMutableMovieTrack) FormatDescriptions() []objectivec.IObject {
-	rv := objc.Send[[]objc.ID](m.ID, objc.Sel("formatDescriptions"))
-	return objc.ConvertSlice(rv, func(id objc.ID) objectivec.IObject {
-		return objectivec.Object{ID: id}
-	})
-}
-
 // A Boolean value that indicates whether a track is in a modified state.
 //
 // # Discussion
@@ -815,6 +703,20 @@ func (m AVMutableMovieTrack) IsModified() bool {
 }
 func (m AVMutableMovieTrack) SetModified(value bool) {
 	objc.Send[struct{}](m.ID, objc.Sel("setModified:"), value)
+}
+
+// SetAlternateGroupID sets the alternateGroupID property. The superclass provides its getter.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVMutableMovieTrack/alternateGroupID
+func (m AVMutableMovieTrack) SetAlternateGroupID(value int) {
+	objc.Send[struct{}](m.ID, objc.Sel("setAlternateGroupID:"), value)
+}
+
+// SetMediaDataStorage sets the mediaDataStorage property. The superclass provides its getter.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVMutableMovieTrack/mediaDataStorage
+func (m AVMutableMovieTrack) SetMediaDataStorage(value IAVMediaDataStorage) {
+	objc.Send[struct{}](m.ID, objc.Sel("setMediaDataStorage:"), value)
 }
 
 // The base URL for sample references.
@@ -867,18 +769,9 @@ func (m AVMutableMovieTrack) IsDecodable() bool {
 	return rv
 }
 
-// A Boolean value that indicates whether the track’s container enables it.
-//
-// # Discussion
-//
-// For file-based media, you can change its [AVPlayerItemTrack.Enabled]
-// presentation state using [AVPlayerItemTrack].
+// SetEnabled sets the enabled property. The superclass provides its getter.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVMutableMovieTrack/isEnabled
-func (m AVMutableMovieTrack) IsEnabled() bool {
-	rv := objc.Send[bool](m.ID, objc.Sel("isEnabled"))
-	return rv
-}
 func (m AVMutableMovieTrack) SetEnabled(value bool) {
 	objc.Send[struct{}](m.ID, objc.Sel("setEnabled:"), value)
 }
@@ -900,36 +793,6 @@ func (m AVMutableMovieTrack) HasProtectedContent() bool {
 	return rv
 }
 
-// The total number of bytes of sample data the track requires.
-//
-// # Discussion
-//
-// The value may be `0` if the framework can’t determine the total sample
-// data length.
-//
-// See: https://developer.apple.com/documentation/AVFoundation/AVMutableMovieTrack/totalSampleDataLength
-func (m AVMutableMovieTrack) TotalSampleDataLength() int64 {
-	rv := objc.Send[int64](m.ID, objc.Sel("totalSampleDataLength"))
-	return rv
-}
-
-// The time range of the track within the overall timeline of the asset.
-//
-// # Discussion
-//
-// If the start of the time range is greater than [zero], the track doesn’t
-// initially have media data to present. This condition may occur when the
-// media delays an audio track to align the start of audio with a specific
-// video frame. You can test for this as the example below shows:
-//
-// See: https://developer.apple.com/documentation/AVFoundation/AVMutableMovieTrack/timeRange
-//
-// [zero]: https://developer.apple.com/documentation/CoreMedia/CMTime/zero
-func (m AVMutableMovieTrack) TimeRange() coremedia.CMTimeRange {
-	rv := objc.Send[coremedia.CMTimeRange](m.ID, objc.Sel("timeRange"))
-	return coremedia.CMTimeRange(rv)
-}
-
 // The time scale for tracks that contain the `moov` atom.
 //
 // # Discussion
@@ -946,76 +809,30 @@ func (m AVMutableMovieTrack) SetTimescale(value coremedia.CMTimeScale) {
 	objc.Send[struct{}](m.ID, objc.Sel("setTimescale:"), value)
 }
 
-// The natural time scale of the media that a track references.
-//
-// See: https://developer.apple.com/documentation/AVFoundation/AVMutableMovieTrack/naturalTimeScale
-func (m AVMutableMovieTrack) NaturalTimeScale() coremedia.CMTimeScale {
-	rv := objc.Send[coremedia.CMTimeScale](m.ID, objc.Sel("naturalTimeScale"))
-	return coremedia.CMTimeScale(rv)
-}
-
-// The estimated data rate, in bits per second, of the media that the track
-// references.
-//
-// See: https://developer.apple.com/documentation/AVFoundation/AVMutableMovieTrack/estimatedDataRate
-func (m AVMutableMovieTrack) EstimatedDataRate() kernel.Float {
-	rv := objc.Send[kernel.Float](m.ID, objc.Sel("estimatedDataRate"))
-	return kernel.Float(rv)
-}
-
-// The language code of the track.
-//
-// # Discussion
-//
-// The value is an ISO 639-2/T language code, or `nil` if the track doesn’t
-// specify a language code.
+// SetLanguageCode sets the languageCode property. The superclass provides its getter.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVMutableMovieTrack/languageCode
-func (m AVMutableMovieTrack) LanguageCode() string {
-	rv := objc.Send[objc.ID](m.ID, objc.Sel("languageCode"))
-	return foundation.NSStringFromID(rv).String()
-}
 func (m AVMutableMovieTrack) SetLanguageCode(value string) {
 	objc.Send[struct{}](m.ID, objc.Sel("setLanguageCode:"), objc.String(value))
 }
 
-// The language tag of the track.
-//
-// # Discussion
-//
-// The value is a [BCP-47] language tag, or `nil` if the track doesn’t
-// specify a language tag.
+// SetExtendedLanguageTag sets the extendedLanguageTag property. The superclass provides its getter.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVMutableMovieTrack/extendedLanguageTag
-//
-// [BCP-47]: https://tools.ietf.org/html/bcp47
-func (m AVMutableMovieTrack) ExtendedLanguageTag() string {
-	rv := objc.Send[objc.ID](m.ID, objc.Sel("extendedLanguageTag"))
-	return foundation.NSStringFromID(rv).String()
-}
 func (m AVMutableMovieTrack) SetExtendedLanguageTag(value string) {
 	objc.Send[struct{}](m.ID, objc.Sel("setExtendedLanguageTag:"), objc.String(value))
 }
 
-// The dimensions used to display the visual media data for the track.
+// SetNaturalSize sets the naturalSize property. The superclass provides its getter.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVMutableMovieTrack/naturalSize
-func (m AVMutableMovieTrack) NaturalSize() corefoundation.CGSize {
-	rv := objc.Send[corefoundation.CGSize](m.ID, objc.Sel("naturalSize"))
-	return corefoundation.CGSize(rv)
-}
 func (m AVMutableMovieTrack) SetNaturalSize(value corefoundation.CGSize) {
 	objc.Send[struct{}](m.ID, objc.Sel("setNaturalSize:"), value)
 }
 
-// The transform performed on the visual media data of the track for display
-// purposes.
+// SetPreferredTransform sets the preferredTransform property. The superclass provides its getter.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVMutableMovieTrack/preferredTransform
-func (m AVMutableMovieTrack) PreferredTransform() corefoundation.CGAffineTransform {
-	rv := objc.Send[corefoundation.CGAffineTransform](m.ID, objc.Sel("preferredTransform"))
-	return corefoundation.CGAffineTransform(rv)
-}
 func (m AVMutableMovieTrack) SetPreferredTransform(value corefoundation.CGAffineTransform) {
 	objc.Send[struct{}](m.ID, objc.Sel("setPreferredTransform:"), value)
 }
@@ -1064,131 +881,16 @@ func (m AVMutableMovieTrack) SetEncodedPixelsDimensions(value corefoundation.CGS
 	objc.Send[struct{}](m.ID, objc.Sel("setEncodedPixelsDimensions:"), value)
 }
 
-// The preferred volume for the audible medata data of the track.
+// SetPreferredVolume sets the preferredVolume property. The superclass provides its getter.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVMutableMovieTrack/preferredVolume
-func (m AVMutableMovieTrack) PreferredVolume() float32 {
-	rv := objc.Send[float32](m.ID, objc.Sel("preferredVolume"))
-	return rv
-}
 func (m AVMutableMovieTrack) SetPreferredVolume(value float32) {
 	objc.Send[struct{}](m.ID, objc.Sel("setPreferredVolume:"), value)
 }
 
-// A Boolean value that indicates whether the track has sample dependencies.
-//
-// # Discussion
-//
-// The value is always false for nonaudible media.
-//
-// See: https://developer.apple.com/documentation/AVFoundation/AVMutableMovieTrack/hasAudioSampleDependencies
-func (m AVMutableMovieTrack) HasAudioSampleDependencies() bool {
-	rv := objc.Send[bool](m.ID, objc.Sel("hasAudioSampleDependencies"))
-	return rv
-}
-
-// The frame rate of the track, in frames per second.
-//
-// # Discussion
-//
-// The nominal frame rate indicates the number of frames per second for tracks
-// that contain a full frame per media sample. For field-based (interlaced)
-// video tracks, the value of this property indicates the field rate, not the
-// frame rate.
-//
-// See: https://developer.apple.com/documentation/AVFoundation/AVMutableMovieTrack/nominalFrameRate
-func (m AVMutableMovieTrack) NominalFrameRate() kernel.Float {
-	rv := objc.Send[kernel.Float](m.ID, objc.Sel("nominalFrameRate"))
-	return kernel.Float(rv)
-}
-
-// The minimum duration of the track’s frames.
-//
-// # Discussion
-//
-// A track’s minimum frame duration is the reciprocal of its maximum frame
-// rate. For example, a video track with a maximum frame rate of 30 frames per
-// second has a minimum frame duration of 1/30, or 0.033 seconds.
-//
-// The value of this property is [invalid] if the track can’t calculate its
-// minimum frame duration, or if it’s unknown.
-//
-// See: https://developer.apple.com/documentation/AVFoundation/AVMutableMovieTrack/minFrameDuration
-//
-// [invalid]: https://developer.apple.com/documentation/CoreMedia/CMTime/invalid
-func (m AVMutableMovieTrack) MinFrameDuration() coremedia.CMTime {
-	rv := objc.Send[coremedia.CMTime](m.ID, objc.Sel("minFrameDuration"))
-	return coremedia.CMTime(rv)
-}
-
-// A Boolean value that indicates whether samples in the track may have
-// different presentation and decode timestamps.
-//
-// See: https://developer.apple.com/documentation/AVFoundation/AVMutableMovieTrack/requiresFrameReordering
-func (m AVMutableMovieTrack) RequiresFrameReordering() bool {
-	rv := objc.Send[bool](m.ID, objc.Sel("requiresFrameReordering"))
-	return rv
-}
-
-// An array of metadata stored by the track.
+// SetMetadata sets the metadata property. The superclass provides its getter.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVMutableMovieTrack/metadata
-func (m AVMutableMovieTrack) Metadata() []AVMetadataItem {
-	rv := objc.Send[[]objc.ID](m.ID, objc.Sel("metadata"))
-	return objc.ConvertSlice(rv, func(id objc.ID) AVMetadataItem {
-		return AVMetadataItemFromID(id)
-	})
-}
 func (m AVMutableMovieTrack) SetMetadata(value []AVMetadataItem) {
 	objc.Send[struct{}](m.ID, objc.Sel("setMetadata:"), objectivec.IObjectSliceToNSArray(value))
-}
-
-// An array of metadata items for all common metadata keys that have a value.
-//
-// See: https://developer.apple.com/documentation/AVFoundation/AVMutableMovieTrack/commonMetadata
-func (m AVMutableMovieTrack) CommonMetadata() []AVMetadataItem {
-	rv := objc.Send[[]objc.ID](m.ID, objc.Sel("commonMetadata"))
-	return objc.ConvertSlice(rv, func(id objc.ID) AVMetadataItem {
-		return AVMetadataItemFromID(id)
-	})
-}
-
-// An array of metadata formats available for the track.
-//
-// See: https://developer.apple.com/documentation/AVFoundation/AVMutableMovieTrack/availableMetadataFormats
-func (m AVMutableMovieTrack) AvailableMetadataFormats() []AVMetadataFormat {
-	rv := objc.Send[[]objc.ID](m.ID, objc.Sel("availableMetadataFormats"))
-	return objc.ConvertSlice(rv, func(id objc.ID) AVMetadataFormat {
-		return AVMetadataFormat(foundation.NSStringFromID(id).String())
-	})
-}
-
-// The time mappings from the track’s media samples to its timeline.
-//
-// See: https://developer.apple.com/documentation/AVFoundation/AVMutableMovieTrack/segments
-func (m AVMutableMovieTrack) Segments() []AVAssetTrackSegment {
-	rv := objc.Send[[]objc.ID](m.ID, objc.Sel("segments"))
-	return objc.ConvertSlice(rv, func(id objc.ID) AVAssetTrackSegment {
-		return AVAssetTrackSegmentFromID(id)
-	})
-}
-
-// An array of association types that the track uses to associate with other
-// tracks.
-//
-// See: https://developer.apple.com/documentation/AVFoundation/AVMutableMovieTrack/availableTrackAssociationTypes
-func (m AVMutableMovieTrack) AvailableTrackAssociationTypes() []objectivec.IObject {
-	rv := objc.Send[[]objc.ID](m.ID, objc.Sel("availableTrackAssociationTypes"))
-	return objc.ConvertSlice(rv, func(id objc.ID) objectivec.IObject {
-		return objectivec.Object{ID: id}
-	})
-}
-
-// A Boolean value that indicates whether the track can provide instances of
-// sample cursors to traverse its media samples and discover information.
-//
-// See: https://developer.apple.com/documentation/AVFoundation/AVMutableMovieTrack/canProvideSampleCursors
-func (m AVMutableMovieTrack) CanProvideSampleCursors() bool {
-	rv := objc.Send[bool](m.ID, objc.Sel("canProvideSampleCursors"))
-	return rv
 }

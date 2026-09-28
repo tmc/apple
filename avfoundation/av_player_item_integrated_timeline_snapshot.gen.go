@@ -127,6 +127,13 @@ func NewAVPlayerItemIntegratedTimelineSnapshot() AVPlayerItemIntegratedTimelineS
 	return rv
 }
 
+// Deprecated: Use [NewAVPlayerItemIntegratedTimelineSnapshot] instead.
+//
+//go:fix inline
+func NewPlayerItemIntegratedTimelineSnapshot() AVPlayerItemIntegratedTimelineSnapshot {
+	return NewAVPlayerItemIntegratedTimelineSnapshot()
+}
+
 // See: https://developer.apple.com/documentation/AVFoundation/AVPlayerItemIntegratedTimelineSnapshot/mapTime:toSegment:atSegmentOffset:
 func (p AVPlayerItemIntegratedTimelineSnapshot) MapTimeToSegmentAtSegmentOffset(time coremedia.CMTime, timeSegmentOut *AVPlayerItemSegment, segmentOffsetOut *coremedia.CMTime) {
 	objc.Send[objc.ID](p.ID, objc.Sel("mapTime:toSegment:atSegmentOffset:"), time, unsafe.Pointer(timeSegmentOut), unsafe.Pointer(segmentOffsetOut))

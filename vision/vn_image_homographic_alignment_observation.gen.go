@@ -105,11 +105,25 @@ func NewVNImageHomographicAlignmentObservation() VNImageHomographicAlignmentObse
 	return rv
 }
 
+// Deprecated: Use [NewVNImageHomographicAlignmentObservation] instead.
+//
+//go:fix inline
+func NewImageHomographicAlignmentObservation() VNImageHomographicAlignmentObservation {
+	return NewVNImageHomographicAlignmentObservation()
+}
+
 // See: https://developer.apple.com/documentation/Vision/VNObservation/init(coder:)
-func NewImageHomographicAlignmentObservationWithCoder(coder foundation.INSCoder) VNImageHomographicAlignmentObservation {
+func NewVNImageHomographicAlignmentObservationWithCoder(coder foundation.INSCoder) VNImageHomographicAlignmentObservation {
 	instance := getVNImageHomographicAlignmentObservationClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return VNImageHomographicAlignmentObservationFromID(rv)
+}
+
+// Deprecated: Use [NewVNImageHomographicAlignmentObservationWithCoder] instead.
+//
+//go:fix inline
+func NewImageHomographicAlignmentObservationWithCoder(coder foundation.INSCoder) VNImageHomographicAlignmentObservation {
+	return NewVNImageHomographicAlignmentObservationWithCoder(coder)
 }
 
 // The warp transform matrix to morph the floating image into the reference

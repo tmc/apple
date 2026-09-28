@@ -59,14 +59,15 @@ func (ac AVMetadataItemClass) Alloc() AVMetadataItem {
 // format, such as QuickTime (QuickTime metadata and user data) or MP3 (ID3).
 // However, a single asset may contain metadata values across multiple key
 // spaces. To retrieve an asset’s complete collection of format-specific
-// metadata, you use its [metadata] property. - Common key space. There are
-// several common metadata values, such as a movie’s creation date or
-// description, that can exist across multiple key spaces. To help normalize
-// access to this common metadata, the framework provides a common key space
-// that gives access to a limited set of metadata values common to several key
-// spaces. This makes it easy to retrieve commonly used metadata without
-// concern for the specific format. To retrieve an asset’s collection of
-// common metadata, you use its [commonMetadata] property.
+// metadata, you use its [AVAsset.Metadata] property. - Common key space.
+// There are several common metadata values, such as a movie’s creation date
+// or description, that can exist across multiple key spaces. To help
+// normalize access to this common metadata, the framework provides a common
+// key space that gives access to a limited set of metadata values common to
+// several key spaces. This makes it easy to retrieve commonly used metadata
+// without concern for the specific format. To retrieve an asset’s
+// collection of common metadata, you use its [AVAsset.CommonMetadata]
+// property.
 //
 // Metadata items have keys that accord with the specification of the
 // container format from which they’re drawn. Full details of the metadata
@@ -108,11 +109,18 @@ func (ac AVMetadataItemClass) Alloc() AVMetadataItem {
 //   - [AVMetadataItem.Locale]: The locale of the metadata item.
 //   - [AVMetadataItem.ExtendedLanguageTag]: The IETF BCP 47 (RFC 4646) language identifier of the metadata item.
 //
+// # Accessing values
+//
+//   - [AVMetadataItem.Value]: The value of the metadata item.
+//   - [AVMetadataItem.ExtraAttributes]: A dictionary of additional attributes for a metadata item.
+//   - [AVMetadataItem.StringValue]: The value of the metadata item as a string.
+//   - [AVMetadataItem.NumberValue]: The value of the metadata item as a number.
+//   - [AVMetadataItem.DateValue]: The value of the metadata item as a date.
+//   - [AVMetadataItem.DataValue]: The value of the metadata item as a data value.
+//
 // See: https://developer.apple.com/documentation/AVFoundation/AVMetadataItem
 //
 // [AVFoundation]: https://developer.apple.com/documentation/AVFoundation
-// [commonMetadata]: https://developer.apple.com/documentation/AVFoundation/AVAsset/commonMetadata
-// [metadata]: https://developer.apple.com/documentation/AVFoundation/AVAsset/metadata
 type AVMetadataItem struct {
 	objectivec.Object
 }
@@ -154,10 +162,18 @@ func AVMetadataItemFromID(id objc.ID) AVMetadataItem {
 //   - [IAVMetadataItem.Locale]: The locale of the metadata item.
 //   - [IAVMetadataItem.ExtendedLanguageTag]: The IETF BCP 47 (RFC 4646) language identifier of the metadata item.
 //
+// # Accessing values
+//
+//   - [IAVMetadataItem.Value]: The value of the metadata item.
+//   - [IAVMetadataItem.ExtraAttributes]: A dictionary of additional attributes for a metadata item.
+//   - [IAVMetadataItem.StringValue]: The value of the metadata item as a string.
+//   - [IAVMetadataItem.NumberValue]: The value of the metadata item as a number.
+//   - [IAVMetadataItem.DateValue]: The value of the metadata item as a date.
+//   - [IAVMetadataItem.DataValue]: The value of the metadata item as a data value.
+//
 // See: https://developer.apple.com/documentation/AVFoundation/AVMetadataItem
 type IAVMetadataItem interface {
 	objectivec.IObject
-	AVAsynchronousKeyValueLoading
 
 	// Topic: Identifying metadata items
 
@@ -194,6 +210,21 @@ type IAVMetadataItem interface {
 	// The IETF BCP 47 (RFC 4646) language identifier of the metadata item.
 	ExtendedLanguageTag() string
 
+	// Topic: Accessing values
+
+	// The value of the metadata item.
+	Value() objectivec.IObject
+	// A dictionary of additional attributes for a metadata item.
+	ExtraAttributes() foundation.INSDictionary
+	// The value of the metadata item as a string.
+	StringValue() string
+	// The value of the metadata item as a number.
+	NumberValue() foundation.NSNumber
+	// The value of the metadata item as a date.
+	DateValue() foundation.NSDate
+	// The value of the metadata item as a data value.
+	DataValue() foundation.NSData
+
 	// Tells the object to load the values of any of the specified keys that aren’t already loaded.
 	LoadValuesAsynchronouslyForKeysCompletionHandler(keys []string, handler VoidHandler)
 	// Reports whether the value for a given key is immediately available without blocking.
@@ -217,6 +248,13 @@ func NewAVMetadataItem() AVMetadataItem {
 	class := getAVMetadataItemClass()
 	rv := objc.Send[AVMetadataItem](objc.ID(class.class), objc.Sel("new"))
 	return rv
+}
+
+// Deprecated: Use [NewAVMetadataItem] instead.
+//
+//go:fix inline
+func NewMetadataItem() AVMetadataItem {
+	return NewAVMetadataItem()
 }
 
 // Tells the object to load the values of any of the specified keys that
@@ -580,6 +618,79 @@ func (m AVMetadataItem) Locale() foundation.NSLocale {
 func (m AVMetadataItem) ExtendedLanguageTag() string {
 	rv := objc.Send[objc.ID](m.ID, objc.Sel("extendedLanguageTag"))
 	return foundation.NSStringFromID(rv).String()
+}
+
+// The value of the metadata item.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVMetadataItem/value
+func (m AVMetadataItem) Value() objectivec.IObject {
+	rv := objc.Send[objc.ID](m.ID, objc.Sel("value"))
+	return objectivec.Object{ID: rv}
+}
+
+// A dictionary of additional attributes for a metadata item.
+//
+// # Discussion
+//
+// Extra attributes, when they’re present, are specific to metadata
+// container formats and keys in their associated key-spaces. For example, a
+// metadata item can represent the “attached picture” frame defined by the
+// ID3 tag specification with keyspace [id3] and key
+// [id3MetadataKeyAttachedPicture], a value that carries the image data, and
+// extra attributes that include a description of the picture as carried in
+// the ‘APIC’ frame of the ID3 tag.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVMetadataItem/extraAttributes
+//
+// [id3MetadataKeyAttachedPicture]: https://developer.apple.com/documentation/AVFoundation/AVMetadataKey/id3MetadataKeyAttachedPicture
+// [id3]: https://developer.apple.com/documentation/AVFoundation/AVMetadataKeySpace/id3
+func (m AVMetadataItem) ExtraAttributes() foundation.INSDictionary {
+	rv := objc.Send[objc.ID](m.ID, objc.Sel("extraAttributes"))
+	return foundation.NSDictionaryFromID(objc.ID(rv))
+}
+
+// The value of the metadata item as a string.
+//
+// # Discussion
+//
+// This value is `nil` if the system can’t represent the value as a string.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVMetadataItem/stringValue
+func (m AVMetadataItem) StringValue() string {
+	rv := objc.Send[objc.ID](m.ID, objc.Sel("stringValue"))
+	return foundation.NSStringFromID(rv).String()
+}
+
+// The value of the metadata item as a number.
+//
+// # Discussion
+//
+// This value is `nil` if the system can’t represent the value as a number.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVMetadataItem/numberValue
+func (m AVMetadataItem) NumberValue() foundation.NSNumber {
+	rv := objc.Send[objc.ID](m.ID, objc.Sel("numberValue"))
+	return foundation.NSNumberFromID(objc.ID(rv))
+}
+
+// The value of the metadata item as a date.
+//
+// # Discussion
+//
+// This value is `nil` if the system can’t represent the value as a date.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVMetadataItem/dateValue
+func (m AVMetadataItem) DateValue() foundation.NSDate {
+	rv := objc.Send[objc.ID](m.ID, objc.Sel("dateValue"))
+	return foundation.NSDateFromID(objc.ID(rv))
+}
+
+// The value of the metadata item as a data value.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVMetadataItem/dataValue
+func (m AVMetadataItem) DataValue() foundation.NSData {
+	rv := objc.Send[objc.ID](m.ID, objc.Sel("dataValue"))
+	return foundation.NSDataFromID(objc.ID(rv))
 }
 
 // Protocol methods for AVAsynchronousKeyValueLoading

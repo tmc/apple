@@ -67,9 +67,12 @@ type ICCameraDeviceDownloadDelegateConfig struct {
 
 // NewICCameraDeviceDownloadDelegate creates an Objective-C object implementing the [ICCameraDeviceDownloadDelegate] protocol.
 //
-// Each call registers a unique Objective-C class containing only the methods
-// set in config. This means [NSObject.RespondsToSelector] works correctly
-// for optional delegate methods — only non-nil callbacks are registered.
+// The object implements only the methods set in config, so
+// [NSObject.RespondsToSelector] reports optional delegate methods
+// accurately. Objects with the same set of methods share one Objective-C
+// class, registered on first use, so creating many of them costs no
+// class or callback registration. The caller owns the returned object;
+// config is dropped when it deallocates.
 //
 // The returned [ICCameraDeviceDownloadDelegateObject] satisfies the [ICCameraDeviceDownloadDelegate] interface
 // and can be passed directly to SetDelegate and similar methods.
@@ -78,47 +81,41 @@ type ICCameraDeviceDownloadDelegateConfig struct {
 //
 // [Apple Documentation]: https://developer.apple.com/documentation/imagecapturecore/iccameradevicedownloaddelegate
 func NewICCameraDeviceDownloadDelegate(config ICCameraDeviceDownloadDelegateConfig) ICCameraDeviceDownloadDelegateObject {
-	n := delegateClassCounter.Add(1)
-	className := fmt.Sprintf("GoICCameraDeviceDownloadDelegate_%d", n)
-
-	var methods []objc.MethodDef
-
-	if config.DidReceiveDownloadProgressForFileDownloadedBytesMaxBytes != nil {
-		fn := config.DidReceiveDownloadProgressForFileDownloadedBytesMaxBytes
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("didReceiveDownloadProgressForFile:downloadedBytes:maxBytes:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, fileID objc.ID, downloadedBytes int64, maxBytes int64) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("ICCameraDeviceDownloadDelegate", "didReceiveDownloadProgressForFile:downloadedBytes:maxBytes:")
-					}
-				}()
-				file := ICCameraFileFromID(fileID)
-				fn(file, downloadedBytes, maxBytes)
-				_delegateDone = true
-			},
-		})
-	}
-
-	nsObjectClass := objc.GetClass("NSObject")
-	proto := objc.GetProtocol("ICCameraDeviceDownloadDelegate")
-
-	var protocols []*objc.Protocol
-	if proto != nil {
-		protocols = append(protocols, proto)
-	}
-
-	cls, err := objc.RegisterClass(className, nsObjectClass, protocols, nil, methods)
+	instance, err := delegateClassICCameraDeviceDownloadDelegate.New(&config, []bool{
+		config.DidReceiveDownloadProgressForFileDownloadedBytesMaxBytes != nil,
+	})
 	if err != nil {
-		panic(fmt.Sprintf("NewICCameraDeviceDownloadDelegate: RegisterClass %s: %v", className, err))
+		panic(fmt.Sprintf("NewICCameraDeviceDownloadDelegate: %v", err))
 	}
-
-	instance := objc.ID(cls).Send(objc.RegisterName("alloc")).Send(objc.RegisterName("init"))
 	return ICCameraDeviceDownloadDelegateObjectFromID(instance)
 }
+
+// delegateClassICCameraDeviceDownloadDelegate holds the Objective-C classes behind
+// [NewICCameraDeviceDownloadDelegate]. Its methods are shared by every object and find the
+// object's [ICCameraDeviceDownloadDelegateConfig] with [objc.DelegateConfig].
+var delegateClassICCameraDeviceDownloadDelegate = objc.NewDelegateClass("ICCameraDeviceDownloadDelegate",
+	objc.DelegateMethod{
+		Selector: "didReceiveDownloadProgressForFile:downloadedBytes:maxBytes:",
+		Fn: func(self objc.ID, _cmd objc.SEL, fileID objc.ID, downloadedBytes int64, maxBytes int64) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*ICCameraDeviceDownloadDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.DidReceiveDownloadProgressForFileDownloadedBytesMaxBytes == nil {
+				return
+			}
+			fn := _delegateConfig.DidReceiveDownloadProgressForFileDownloadedBytesMaxBytes
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("ICCameraDeviceDownloadDelegate", "didReceiveDownloadProgressForFile:downloadedBytes:maxBytes:")
+				}
+			}()
+			file := ICCameraFileFromID(fileID)
+			fn(file, downloadedBytes, maxBytes)
+			_delegateDone = true
+		},
+	},
+)

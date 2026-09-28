@@ -158,11 +158,25 @@ func NewFSResource() FSResource {
 	return rv
 }
 
+// Deprecated: Use [NewFSResource] instead.
+//
+//go:fix inline
+func NewResource() FSResource {
+	return NewFSResource()
+}
+
 // See: https://developer.apple.com/documentation/FSKit/FSResource/init(coder:)
-func NewResourceWithCoder(coder foundation.INSCoder) FSResource {
+func NewFSResourceWithCoder(coder foundation.INSCoder) FSResource {
 	instance := getFSResourceClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return FSResourceFromID(rv)
+}
+
+// Deprecated: Use [NewFSResourceWithCoder] instead.
+//
+//go:fix inline
+func NewResourceWithCoder(coder foundation.INSCoder) FSResource {
+	return NewFSResourceWithCoder(coder)
 }
 
 // Creates a proxy object of this resource.

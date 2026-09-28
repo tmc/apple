@@ -229,6 +229,11 @@ func (ac AVPlayerClass) Alloc() AVPlayer {
 //   - [AVPlayer.NetworkResourcePriority]: Indicates the priority of this player for network bandwidth resource distribution.
 //   - [AVPlayer.SetNetworkResourcePriority]
 //
+// # Displaying closed captions
+//
+//   - [AVPlayer.IsClosedCaptionDisplayEnabled]: A Boolean value that indicates whether the player uses closed captioning.
+//   - [AVPlayer.SetClosedCaptionDisplayEnabled]
+//
 // # Instance Properties
 //
 //   - [AVPlayer.AllowsCaptureOfClearKeyVideo]: Indicates whether the video output of ClearKey Encrypted Video can be captured
@@ -371,6 +376,11 @@ func AVPlayerFromID(id objc.ID) AVPlayer {
 //
 //   - [IAVPlayer.NetworkResourcePriority]: Indicates the priority of this player for network bandwidth resource distribution.
 //   - [IAVPlayer.SetNetworkResourcePriority]
+//
+// # Displaying closed captions
+//
+//   - [IAVPlayer.IsClosedCaptionDisplayEnabled]: A Boolean value that indicates whether the player uses closed captioning.
+//   - [IAVPlayer.SetClosedCaptionDisplayEnabled]
 //
 // # Instance Properties
 //
@@ -542,6 +552,12 @@ type IAVPlayer interface {
 	NetworkResourcePriority() AVPlayerNetworkResourcePriority
 	SetNetworkResourcePriority(value AVPlayerNetworkResourcePriority)
 
+	// Topic: Displaying closed captions
+
+	// A Boolean value that indicates whether the player uses closed captioning.
+	IsClosedCaptionDisplayEnabled() bool
+	SetClosedCaptionDisplayEnabled(value bool)
+
 	// Topic: Instance Properties
 
 	// Indicates whether the video output of ClearKey Encrypted Video can be captured
@@ -568,6 +584,13 @@ func NewAVPlayer() AVPlayer {
 	return rv
 }
 
+// Deprecated: Use [NewAVPlayer] instead.
+//
+//go:fix inline
+func NewPlayer() AVPlayer {
+	return NewAVPlayer()
+}
+
 // Creates a new player to play the specified player item.
 //
 // item: The player item to play.
@@ -577,10 +600,17 @@ func NewAVPlayer() AVPlayer {
 // A new player initialized to play `item`.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVPlayer/init(playerItem:)
-func NewPlayerWithPlayerItem(item IAVPlayerItem) AVPlayer {
+func NewAVPlayerWithPlayerItem(item IAVPlayerItem) AVPlayer {
 	instance := getAVPlayerClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithPlayerItem:"), item)
 	return AVPlayerFromID(rv)
+}
+
+// Deprecated: Use [NewAVPlayerWithPlayerItem] instead.
+//
+//go:fix inline
+func NewPlayerWithPlayerItem(item IAVPlayerItem) AVPlayer {
+	return NewAVPlayerWithPlayerItem(item)
 }
 
 // Creates a new player to play a single audiovisual resource referenced by a
@@ -599,10 +629,17 @@ func NewPlayerWithPlayerItem(item IAVPlayerItem) AVPlayer {
 // player item using [AVPlayer.CurrentItem].
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVPlayer/init(url:)
-func NewPlayerWithURL(URL foundation.NSURL) AVPlayer {
+func NewAVPlayerWithURL(URL foundation.NSURL) AVPlayer {
 	instance := getAVPlayerClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithURL:"), URL)
 	return AVPlayerFromID(rv)
+}
+
+// Deprecated: Use [NewAVPlayerWithURL] instead.
+//
+//go:fix inline
+func NewPlayerWithURL(URL foundation.NSURL) AVPlayer {
+	return NewAVPlayerWithURL(URL)
 }
 
 // Creates a new player to play a single audiovisual resource referenced by a
@@ -1562,6 +1599,26 @@ func (p AVPlayer) NetworkResourcePriority() AVPlayerNetworkResourcePriority {
 }
 func (p AVPlayer) SetNetworkResourcePriority(value AVPlayerNetworkResourcePriority) {
 	objc.Send[struct{}](p.ID, objc.Sel("setNetworkResourcePriority:"), value)
+}
+
+// A Boolean value that indicates whether the player uses closed captioning.
+//
+// # Discussion
+//
+// The player displays closed captions in the following cases:
+//
+// - Closed captions are present in the media and the value of
+// `closedCaptionDisplayEnabled` is true, or - A media selection option
+// representing a stream of closed captions is selected in the legible media
+// selection group.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVPlayer/isClosedCaptionDisplayEnabled
+func (p AVPlayer) IsClosedCaptionDisplayEnabled() bool {
+	rv := objc.Send[bool](p.ID, objc.Sel("isClosedCaptionDisplayEnabled"))
+	return rv
+}
+func (p AVPlayer) SetClosedCaptionDisplayEnabled(value bool) {
+	objc.Send[struct{}](p.ID, objc.Sel("setClosedCaptionDisplayEnabled:"), value)
 }
 
 // Indicates whether the video output of ClearKey Encrypted Video can be

@@ -135,6 +135,13 @@ func NewFSTask() FSTask {
 	return rv
 }
 
+// Deprecated: Use [NewFSTask] instead.
+//
+//go:fix inline
+func NewTask() FSTask {
+	return NewFSTask()
+}
+
 // Logs the given string to the initiating client.
 //
 // str: The string to log.

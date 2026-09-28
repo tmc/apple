@@ -116,6 +116,13 @@ func NewFSItemGetAttributesRequest() FSItemGetAttributesRequest {
 	return rv
 }
 
+// Deprecated: Use [NewFSItemGetAttributesRequest] instead.
+//
+//go:fix inline
+func NewItemGetAttributesRequest() FSItemGetAttributesRequest {
+	return NewFSItemGetAttributesRequest()
+}
+
 // A method that indicates whether the request wants given attribute.
 //
 // attribute: The [FSItem.Attribute] to check.

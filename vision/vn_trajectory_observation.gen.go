@@ -106,11 +106,25 @@ func NewVNTrajectoryObservation() VNTrajectoryObservation {
 	return rv
 }
 
+// Deprecated: Use [NewVNTrajectoryObservation] instead.
+//
+//go:fix inline
+func NewTrajectoryObservation() VNTrajectoryObservation {
+	return NewVNTrajectoryObservation()
+}
+
 // See: https://developer.apple.com/documentation/Vision/VNObservation/init(coder:)
-func NewTrajectoryObservationWithCoder(coder foundation.INSCoder) VNTrajectoryObservation {
+func NewVNTrajectoryObservationWithCoder(coder foundation.INSCoder) VNTrajectoryObservation {
 	instance := getVNTrajectoryObservationClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return VNTrajectoryObservationFromID(rv)
+}
+
+// Deprecated: Use [NewVNTrajectoryObservationWithCoder] instead.
+//
+//go:fix inline
+func NewTrajectoryObservationWithCoder(coder foundation.INSCoder) VNTrajectoryObservation {
+	return NewVNTrajectoryObservationWithCoder(coder)
 }
 
 // The centroid points of the detected contour along the trajectory.

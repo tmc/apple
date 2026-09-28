@@ -97,6 +97,13 @@ func NewLAEnvironmentMechanismCompanion() LAEnvironmentMechanismCompanion {
 	return rv
 }
 
+// Deprecated: Use [NewLAEnvironmentMechanismCompanion] instead.
+//
+//go:fix inline
+func NewEnvironmentMechanismCompanion() LAEnvironmentMechanismCompanion {
+	return NewLAEnvironmentMechanismCompanion()
+}
+
 // # Discussion
 //
 // Hash of the current companion pairing as returned by @c

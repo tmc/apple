@@ -264,6 +264,13 @@ func NewVZVirtualMachine() VZVirtualMachine {
 	return rv
 }
 
+// Deprecated: Use [NewVZVirtualMachine] instead.
+//
+//go:fix inline
+func NewVirtualMachine() VZVirtualMachine {
+	return NewVZVirtualMachine()
+}
+
 // Creates the VM and configures it with the specified data.
 //
 // configuration: The configuration of the VM. The configuration must be valid, and you can
@@ -282,10 +289,17 @@ func NewVZVirtualMachine() VZVirtualMachine {
 // callbacks and delegate methods on the main queue.
 //
 // See: https://developer.apple.com/documentation/Virtualization/VZVirtualMachine/init(configuration:)
-func NewVirtualMachineWithConfiguration(configuration IVZVirtualMachineConfiguration) VZVirtualMachine {
+func NewVZVirtualMachineWithConfiguration(configuration IVZVirtualMachineConfiguration) VZVirtualMachine {
 	instance := getVZVirtualMachineClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithConfiguration:"), configuration)
 	return VZVirtualMachineFromID(rv)
+}
+
+// Deprecated: Use [NewVZVirtualMachineWithConfiguration] instead.
+//
+//go:fix inline
+func NewVirtualMachineWithConfiguration(configuration IVZVirtualMachineConfiguration) VZVirtualMachine {
+	return NewVZVirtualMachineWithConfiguration(configuration)
 }
 
 // Creates and configures the VM with the specified data and dispatch queue.
@@ -305,10 +319,17 @@ func NewVirtualMachineWithConfiguration(configuration IVZVirtualMachineConfigura
 // An initialized VM object.
 //
 // See: https://developer.apple.com/documentation/Virtualization/VZVirtualMachine/init(configuration:queue:)
-func NewVirtualMachineWithConfigurationQueue(configuration IVZVirtualMachineConfiguration, queue dispatch.Queue) VZVirtualMachine {
+func NewVZVirtualMachineWithConfigurationQueue(configuration IVZVirtualMachineConfiguration, queue dispatch.Queue) VZVirtualMachine {
 	instance := getVZVirtualMachineClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithConfiguration:queue:"), configuration, uintptr(queue.Handle()))
 	return VZVirtualMachineFromID(rv)
+}
+
+// Deprecated: Use [NewVZVirtualMachineWithConfigurationQueue] instead.
+//
+//go:fix inline
+func NewVirtualMachineWithConfigurationQueue(configuration IVZVirtualMachineConfiguration, queue dispatch.Queue) VZVirtualMachine {
+	return NewVZVirtualMachineWithConfigurationQueue(configuration, queue)
 }
 
 // Creates the VM and configures it with the specified data.

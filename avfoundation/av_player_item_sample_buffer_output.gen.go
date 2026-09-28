@@ -127,15 +127,29 @@ func NewAVPlayerItemSampleBufferOutput() AVPlayerItemSampleBufferOutput {
 	return rv
 }
 
+// Deprecated: Use [NewAVPlayerItemSampleBufferOutput] instead.
+//
+//go:fix inline
+func NewPlayerItemSampleBufferOutput() AVPlayerItemSampleBufferOutput {
+	return NewAVPlayerItemSampleBufferOutput()
+}
+
 // Initializes an instance of [AVPlayerItemSampleBufferOutput].
 //
 // configuration: Specifies the kind and format of media data to be delivered.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVPlayerItemSampleBufferOutput/init(configuration:)
-func NewPlayerItemSampleBufferOutputWithConfiguration(configuration IAVPlayerItemSampleBufferOutputConfiguration) AVPlayerItemSampleBufferOutput {
+func NewAVPlayerItemSampleBufferOutputWithConfiguration(configuration IAVPlayerItemSampleBufferOutputConfiguration) AVPlayerItemSampleBufferOutput {
 	instance := getAVPlayerItemSampleBufferOutputClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithConfiguration:"), configuration)
 	return AVPlayerItemSampleBufferOutputFromID(rv)
+}
+
+// Deprecated: Use [NewAVPlayerItemSampleBufferOutputWithConfiguration] instead.
+//
+//go:fix inline
+func NewPlayerItemSampleBufferOutputWithConfiguration(configuration IAVPlayerItemSampleBufferOutputConfiguration) AVPlayerItemSampleBufferOutput {
+	return NewAVPlayerItemSampleBufferOutputWithConfiguration(configuration)
 }
 
 // Initializes an instance of [AVPlayerItemSampleBufferOutput].

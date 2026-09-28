@@ -113,11 +113,25 @@ func NewVNHorizonObservation() VNHorizonObservation {
 	return rv
 }
 
+// Deprecated: Use [NewVNHorizonObservation] instead.
+//
+//go:fix inline
+func NewHorizonObservation() VNHorizonObservation {
+	return NewVNHorizonObservation()
+}
+
 // See: https://developer.apple.com/documentation/Vision/VNObservation/init(coder:)
-func NewHorizonObservationWithCoder(coder foundation.INSCoder) VNHorizonObservation {
+func NewVNHorizonObservationWithCoder(coder foundation.INSCoder) VNHorizonObservation {
 	instance := getVNHorizonObservationClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return VNHorizonObservationFromID(rv)
+}
+
+// Deprecated: Use [NewVNHorizonObservationWithCoder] instead.
+//
+//go:fix inline
+func NewHorizonObservationWithCoder(coder foundation.INSCoder) VNHorizonObservation {
+	return NewVNHorizonObservationWithCoder(coder)
 }
 
 // Creates an affine transform for the specified image width and height.

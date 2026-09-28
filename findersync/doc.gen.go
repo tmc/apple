@@ -39,7 +39,6 @@ import (
 // shared cache as bundles.
 var frameworkPaths = []string{
 	"/System/Library/Frameworks/FinderSync.framework/FinderSync",
-	"/usr/lib/libFinderSync.dylib",
 }
 
 // frameworkHandle is the handle to the loaded framework.

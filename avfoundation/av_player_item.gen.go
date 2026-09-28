@@ -684,8 +684,8 @@ type IAVPlayerItem interface {
 	PreferredPeakBitRate() float64
 	SetPreferredPeakBitRate(value float64)
 	// The duration the player should buffer media from the network ahead of the playhead to guard against playback disruption.
-	PreferredForwardBufferDuration() foundation.NSTimeInterval
-	SetPreferredForwardBufferDuration(value foundation.NSTimeInterval)
+	PreferredForwardBufferDuration() foundation.TimeInterval
+	SetPreferredForwardBufferDuration(value foundation.TimeInterval)
 	// A Boolean value that indicates whether the player item can use network resources to keep the playback state up to date while paused.
 	CanUseNetworkResourcesForLiveStreamingWhilePaused() bool
 	SetCanUseNetworkResourcesForLiveStreamingWhilePaused(value bool)
@@ -716,6 +716,9 @@ type IAVPlayerItem interface {
 
 	// The identifier of the AVPlayerInterstitialEvent that created this item, or nil if the item was not created from an interstitial event.
 	InterstitialEventIdentifier() string
+
+	// An array of the most recently encountered timed metadata.
+	TimedMetadata() []AVMetadataItem
 }
 
 // Init initializes the instance.
@@ -737,6 +740,13 @@ func NewAVPlayerItem() AVPlayerItem {
 	return rv
 }
 
+// Deprecated: Use [NewAVPlayerItem] instead.
+//
+//go:fix inline
+func NewPlayerItem() AVPlayerItem {
+	return NewAVPlayerItem()
+}
+
 // Creates a player item for a specified asset.
 //
 // asset: The [AVAsset] to be played.
@@ -746,10 +756,17 @@ func NewAVPlayerItem() AVPlayerItem {
 // A new player item, initialized to play `asset`.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVPlayerItem/init(asset:)-87rjl
-func NewPlayerItemWithAsset(asset IAVAsset) AVPlayerItem {
+func NewAVPlayerItemWithAsset(asset IAVAsset) AVPlayerItem {
 	instance := getAVPlayerItemClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithAsset:"), asset)
 	return AVPlayerItemFromID(rv)
+}
+
+// Deprecated: Use [NewAVPlayerItemWithAsset] instead.
+//
+//go:fix inline
+func NewPlayerItemWithAsset(asset IAVAsset) AVPlayerItem {
+	return NewAVPlayerItemWithAsset(asset)
 }
 
 // Creates a player item with the specified asset and the asset keys to
@@ -769,17 +786,22 @@ func NewPlayerItemWithAsset(asset IAVAsset) AVPlayerItem {
 // be loaded by the underlying [AVAsset] before the player item achieves the
 // status [AVPlayerItemStatusReadyToPlay]; i.e. when the item is ready to
 // play, the value returned by invoking the [AVPlayerItem.Asset] property’s
-// [statusOfValue(forKey:error:)] method will be one of the terminal status
+// [StatusOfValueForKeyError] method will be one of the terminal status
 // values, either [AVKeyValueStatusLoaded], [AVKeyValueStatusFailed], or
 // [AVKeyValueStatusCancelled].
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVPlayerItem/init(asset:automaticallyLoadedAssetKeys:)-8x4
-//
-// [statusOfValue(forKey:error:)]: https://developer.apple.com/documentation/AVFoundation/AVAsynchronousKeyValueLoading/statusOfValue(forKey:error:)
-func NewPlayerItemWithAssetAutomaticallyLoadedAssetKeys(asset IAVAsset, automaticallyLoadedAssetKeys []string) AVPlayerItem {
+func NewAVPlayerItemWithAssetAutomaticallyLoadedAssetKeys(asset IAVAsset, automaticallyLoadedAssetKeys []string) AVPlayerItem {
 	instance := getAVPlayerItemClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithAsset:automaticallyLoadedAssetKeys:"), asset, objectivec.StringSliceToNSArray(automaticallyLoadedAssetKeys))
 	return AVPlayerItemFromID(rv)
+}
+
+// Deprecated: Use [NewAVPlayerItemWithAssetAutomaticallyLoadedAssetKeys] instead.
+//
+//go:fix inline
+func NewPlayerItemWithAssetAutomaticallyLoadedAssetKeys(asset IAVAsset, automaticallyLoadedAssetKeys []string) AVPlayerItem {
+	return NewAVPlayerItemWithAssetAutomaticallyLoadedAssetKeys(asset, automaticallyLoadedAssetKeys)
 }
 
 // Creates a player item with a specified URL.
@@ -804,10 +826,17 @@ func NewPlayerItemWithAssetAutomaticallyLoadedAssetKeys(asset IAVAsset, automati
 // querying the player item’s [AVPlayerItem.Error] property.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVPlayerItem/init(url:)
-func NewPlayerItemWithURL(URL foundation.NSURL) AVPlayerItem {
+func NewAVPlayerItemWithURL(URL foundation.NSURL) AVPlayerItem {
 	instance := getAVPlayerItemClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithURL:"), URL)
 	return AVPlayerItemFromID(rv)
+}
+
+// Deprecated: Use [NewAVPlayerItemWithURL] instead.
+//
+//go:fix inline
+func NewPlayerItemWithURL(URL foundation.NSURL) AVPlayerItem {
+	return NewAVPlayerItemWithURL(URL)
 }
 
 // Creates a player item with a specified URL.
@@ -868,13 +897,11 @@ func (p AVPlayerItem) InitWithAsset(asset IAVAsset) AVPlayerItem {
 // be loaded by the underlying [AVAsset] before the player item achieves the
 // status [AVPlayerItemStatusReadyToPlay]; i.e. when the item is ready to
 // play, the value returned by invoking the [AVPlayerItem.Asset] property’s
-// [statusOfValue(forKey:error:)] method will be one of the terminal status
+// [StatusOfValueForKeyError] method will be one of the terminal status
 // values, either [AVKeyValueStatusLoaded], [AVKeyValueStatusFailed], or
 // [AVKeyValueStatusCancelled].
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVPlayerItem/init(asset:automaticallyLoadedAssetKeys:)-8x4
-//
-// [statusOfValue(forKey:error:)]: https://developer.apple.com/documentation/AVFoundation/AVAsynchronousKeyValueLoading/statusOfValue(forKey:error:)
 func (p AVPlayerItem) InitWithAssetAutomaticallyLoadedAssetKeys(asset IAVAsset, automaticallyLoadedAssetKeys []string) AVPlayerItem {
 	rv := objc.Send[AVPlayerItem](p.ID, objc.Sel("initWithAsset:automaticallyLoadedAssetKeys:"), asset, objectivec.StringSliceToNSArray(automaticallyLoadedAssetKeys))
 	return rv
@@ -1387,13 +1414,11 @@ func (_AVPlayerItemClass AVPlayerItemClass) PlayerItemWithAsset(asset IAVAsset) 
 // be loaded by the underlying [AVAsset] before the player item achieves the
 // status [AVPlayerItemStatusReadyToPlay]; i.e. when the item is ready to
 // play, the value returned by invoking the [AVPlayerItem.Asset] property’s
-// [statusOfValue(forKey:error:)] method will be one of the terminal status
+// [StatusOfValueForKeyError] method will be one of the terminal status
 // values, either [AVKeyValueStatusLoaded], [AVKeyValueStatusFailed], or
 // [AVKeyValueStatusCancelled].
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVPlayerItem/playerItemWithAsset:automaticallyLoadedAssetKeys:
-//
-// [statusOfValue(forKey:error:)]: https://developer.apple.com/documentation/AVFoundation/AVAsynchronousKeyValueLoading/statusOfValue(forKey:error:)
 func (_AVPlayerItemClass AVPlayerItemClass) PlayerItemWithAssetAutomaticallyLoadedAssetKeys(asset IAVAsset, automaticallyLoadedAssetKeys []string) AVPlayerItem {
 	rv := objc.Send[objc.ID](objc.ID(_AVPlayerItemClass.class), objc.Sel("playerItemWithAsset:automaticallyLoadedAssetKeys:"), asset, objectivec.StringSliceToNSArray(automaticallyLoadedAssetKeys))
 	return AVPlayerItemFromID(rv)
@@ -2201,11 +2226,11 @@ func (p AVPlayerItem) SetPreferredPeakBitRate(value float64) {
 // will increase demand on system resources.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVPlayerItem/preferredForwardBufferDuration
-func (p AVPlayerItem) PreferredForwardBufferDuration() foundation.NSTimeInterval {
+func (p AVPlayerItem) PreferredForwardBufferDuration() foundation.TimeInterval {
 	rv := objc.Send[foundation.NSTimeInterval](p.ID, objc.Sel("preferredForwardBufferDuration"))
-	return foundation.NSTimeInterval(rv)
+	return foundation.TimeInterval(rv)
 }
-func (p AVPlayerItem) SetPreferredForwardBufferDuration(value foundation.NSTimeInterval) {
+func (p AVPlayerItem) SetPreferredForwardBufferDuration(value foundation.TimeInterval) {
 	objc.Send[struct{}](p.ID, objc.Sel("setPreferredForwardBufferDuration:"), value)
 }
 
@@ -2332,14 +2357,12 @@ func (p AVPlayerItem) Asset() IAVAsset {
 // The value of each key in `automaticallyLoadedAssetKeys` will automatically
 // be loaded by the [AVPlayerItem.Asset] prior to the player item reaching a
 // status of [AVPlayerItemStatusReadyToPlay]. When this status is reached, the
-// asset’s [statusOfValue(forKey:error:)] method returns
+// asset’s [StatusOfValueForKeyError] method returns
 // [AVKeyValueStatusLoaded] for the status of all keys in the array. If
 // loading of any of the asset’s key values fails, the player item’s
 // [AVPlayerItem.Status] will change to [AVPlayerItemStatusFailed].
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVPlayerItem/automaticallyLoadedAssetKeys
-//
-// [statusOfValue(forKey:error:)]: https://developer.apple.com/documentation/AVFoundation/AVAsynchronousKeyValueLoading/statusOfValue(forKey:error:)
 func (p AVPlayerItem) AutomaticallyLoadedAssetKeys() []string {
 	rv := objc.Send[[]objc.ID](p.ID, objc.Sel("automaticallyLoadedAssetKeys"))
 	return objc.ConvertSliceToStrings(rv)
@@ -2352,6 +2375,26 @@ func (p AVPlayerItem) AutomaticallyLoadedAssetKeys() []string {
 func (p AVPlayerItem) InterstitialEventIdentifier() string {
 	rv := objc.Send[objc.ID](p.ID, objc.Sel("interstitialEventIdentifier"))
 	return foundation.NSStringFromID(rv).String()
+}
+
+// An array of the most recently encountered timed metadata.
+//
+// # Return Value
+//
+// An array of [AVMetadataItem] or `nil` if no metadata was found.
+//
+// # Discussion
+//
+// Prior to the player item loading its media, this property value is `nil`.
+// You can key-value observe this property to monitor when metadata becomes
+// available.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVPlayerItem/timedMetadata
+func (p AVPlayerItem) TimedMetadata() []AVMetadataItem {
+	rv := objc.Send[[]objc.ID](p.ID, objc.Sel("timedMetadata"))
+	return objc.ConvertSlice(rv, func(id objc.ID) AVMetadataItem {
+		return AVMetadataItemFromID(id)
+	})
 }
 
 // Protocol methods for AVMetricEventStreamPublisher

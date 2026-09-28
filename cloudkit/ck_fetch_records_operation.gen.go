@@ -96,6 +96,10 @@ func (cc CKFetchRecordsOperationClass) Alloc() CKFetchRecordsOperation {
 //
 //   - [CKFetchRecordsOperation.PerRecordProgressBlock]: The closure to execute with progress information for individual records.
 //   - [CKFetchRecordsOperation.SetPerRecordProgressBlock]
+//   - [CKFetchRecordsOperation.PerRecordCompletionBlock]: The closure to execute when a record becomes available.
+//   - [CKFetchRecordsOperation.SetPerRecordCompletionBlock]
+//   - [CKFetchRecordsOperation.FetchRecordsCompletionBlock]: The closure to execute after CloudKit retrieves all of the records.
+//   - [CKFetchRecordsOperation.SetFetchRecordsCompletionBlock]
 //
 // See: https://developer.apple.com/documentation/CloudKit/CKFetchRecordsOperation
 //
@@ -131,6 +135,10 @@ func CKFetchRecordsOperationFromID(id objc.ID) CKFetchRecordsOperation {
 //
 //   - [ICKFetchRecordsOperation.PerRecordProgressBlock]: The closure to execute with progress information for individual records.
 //   - [ICKFetchRecordsOperation.SetPerRecordProgressBlock]
+//   - [ICKFetchRecordsOperation.PerRecordCompletionBlock]: The closure to execute when a record becomes available.
+//   - [ICKFetchRecordsOperation.SetPerRecordCompletionBlock]
+//   - [ICKFetchRecordsOperation.FetchRecordsCompletionBlock]: The closure to execute after CloudKit retrieves all of the records.
+//   - [ICKFetchRecordsOperation.SetFetchRecordsCompletionBlock]
 //
 // See: https://developer.apple.com/documentation/CloudKit/CKFetchRecordsOperation
 type ICKFetchRecordsOperation interface {
@@ -155,6 +163,12 @@ type ICKFetchRecordsOperation interface {
 	// The closure to execute with progress information for individual records.
 	PerRecordProgressBlock() CKRecordIDFloat64Handler
 	SetPerRecordProgressBlock(value CKRecordIDFloat64Handler)
+	// The closure to execute when a record becomes available.
+	PerRecordCompletionBlock() CKRecordCKRecordIDErrorHandler
+	SetPerRecordCompletionBlock(value CKRecordCKRecordIDErrorHandler)
+	// The closure to execute after CloudKit retrieves all of the records.
+	FetchRecordsCompletionBlock() objectivec.IObject
+	SetFetchRecordsCompletionBlock(value objc.ID)
 }
 
 // Init initializes the instance.
@@ -316,4 +330,77 @@ func (c CKFetchRecordsOperation) SetPerRecordProgressBlock(value CKRecordIDFloat
 	block, cleanup := NewCKRecordIDFloat64Block(value)
 	defer cleanup()
 	objc.Send[struct{}](c.ID, objc.Sel("setPerRecordProgressBlock:"), block)
+}
+
+// The closure to execute when a record becomes available.
+//
+// # Discussion
+//
+// This property is a closure that returns no value and has the following
+// parameters:
+//
+// - The record, or `nil` if CloudKit can’t retrieve the record. - The ID of
+// the record. - If CloudKit can’t retrieve the record, an error that
+// provides information about the failure; otherwise, `nil`.
+//
+// The fetch operation executes this closure once for each record ID in the
+// [CKFetchRecordsOperation.RecordIDs] property. Each time the closure
+// executes, it executes serially with respect to the other progress closures
+// of the operation.
+//
+// If you intend to use this closure to process results, set it before you
+// execute the operation or submit the operation to a queue.
+//
+// See: https://developer.apple.com/documentation/CloudKit/CKFetchRecordsOperation/perRecordCompletionBlock
+func (c CKFetchRecordsOperation) PerRecordCompletionBlock() CKRecordCKRecordIDErrorHandler {
+	rv := objc.Send[objc.ID](c.ID, objc.Sel("perRecordCompletionBlock"))
+	_ = rv
+	return nil
+}
+func (c CKFetchRecordsOperation) SetPerRecordCompletionBlock(value CKRecordCKRecordIDErrorHandler) {
+	block, cleanup := NewCKRecordCKRecordIDErrorBlock(value)
+	defer cleanup()
+	objc.Send[struct{}](c.ID, objc.Sel("setPerRecordCompletionBlock:"), block)
+}
+
+// The closure to execute after CloudKit retrieves all of the records.
+//
+// # Discussion
+//
+// This property is a closure that returns no value and has the following
+// parameters:
+//
+// - A dictionary that contains the records that CloudKit retrieves. Each key
+// in the dictionary is a [CKRecordID] object that corresponds to a record you
+// request. The value of each key is the actual [CKRecord] object that
+// CloudKit returns. - If CloudKit can’t retrieve any of the records, an
+// error that provides information about the failure; otherwise, `nil`.
+//
+// The fetch operation executes this closure only once, and it’s your final
+// opportunity to process the results. The closure executes after all of the
+// individual progress closures, but before the operation’s completion
+// closure. The closure executes serially with respect to the other progress
+// closures of the operation.
+//
+// The closure reports an error of type [CKError.Code.partialFailure] when it
+// retrieves only some of the records successfully. The [userInfo] dictionary
+// of the error contains a [CKPartialErrorsByItemIDKey] key that has a
+// dictionary as its value. The keys of the dictionary are the IDs of the
+// records that the operation can’t retrieve, and the corresponding values
+// are errors that contain information about the failures.
+//
+// If you intend to use this closure to process results, set it before you
+// execute the operation or submit the operation to a queue.
+//
+// See: https://developer.apple.com/documentation/CloudKit/CKFetchRecordsOperation/fetchRecordsCompletionBlock
+//
+// [CKError.Code.partialFailure]: https://developer.apple.com/documentation/CloudKit/CKError/Code/partialFailure
+// [CKPartialErrorsByItemIDKey]: https://developer.apple.com/documentation/CloudKit/CKPartialErrorsByItemIDKey
+// [userInfo]: https://developer.apple.com/documentation/Foundation/NSError/userInfo
+func (c CKFetchRecordsOperation) FetchRecordsCompletionBlock() objectivec.IObject {
+	rv := objc.Send[objc.ID](c.ID, objc.Sel("fetchRecordsCompletionBlock"))
+	return objectivec.Object{ID: rv}
+}
+func (c CKFetchRecordsOperation) SetFetchRecordsCompletionBlock(value objc.ID) {
+	objc.Send[struct{}](c.ID, objc.Sel("setFetchRecordsCompletionBlock:"), value)
 }

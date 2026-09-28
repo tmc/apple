@@ -148,6 +148,13 @@ func NewAVMediaSelectionGroup() AVMediaSelectionGroup {
 	return rv
 }
 
+// Deprecated: Use [NewAVMediaSelectionGroup] instead.
+//
+//go:fix inline
+func NewMediaSelectionGroup() AVMediaSelectionGroup {
+	return NewAVMediaSelectionGroup()
+}
+
 // Returns the media selection options that match the given property list.
 //
 // plist: A property list previously obtained from an option in the group using

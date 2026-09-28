@@ -94,6 +94,13 @@ func NewSFSpeechLanguageModel() SFSpeechLanguageModel {
 	return rv
 }
 
+// Deprecated: Use [NewSFSpeechLanguageModel] instead.
+//
+//go:fix inline
+func NewSpeechLanguageModel() SFSpeechLanguageModel {
+	return NewSFSpeechLanguageModel()
+}
+
 // Creates a language model from custom training data.
 //
 // asset: The URL of a file containing custom training data. Create this file with

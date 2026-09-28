@@ -133,6 +133,13 @@ func NewAVPlayerItemOutput() AVPlayerItemOutput {
 	return rv
 }
 
+// Deprecated: Use [NewAVPlayerItemOutput] instead.
+//
+//go:fix inline
+func NewPlayerItemOutput() AVPlayerItemOutput {
+	return NewAVPlayerItemOutput()
+}
+
 // Converts a host time, specified in seconds, to the item’s timebase.
 //
 // hostTimeInSeconds: A host time value, specified in seconds. For example, you might specify the

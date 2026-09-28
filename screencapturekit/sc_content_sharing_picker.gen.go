@@ -174,6 +174,13 @@ func NewSCContentSharingPicker() SCContentSharingPicker {
 	return rv
 }
 
+// Deprecated: Use [NewSCContentSharingPicker] instead.
+//
+//go:fix inline
+func NewContentSharingPicker() SCContentSharingPicker {
+	return NewSCContentSharingPicker()
+}
+
 // Adds an observer instance to notify of changes in the content-sharing
 // picker.
 //

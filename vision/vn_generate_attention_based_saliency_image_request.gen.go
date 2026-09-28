@@ -86,6 +86,13 @@ func NewVNGenerateAttentionBasedSaliencyImageRequest() VNGenerateAttentionBasedS
 	return rv
 }
 
+// Deprecated: Use [NewVNGenerateAttentionBasedSaliencyImageRequest] instead.
+//
+//go:fix inline
+func NewGenerateAttentionBasedSaliencyImageRequest() VNGenerateAttentionBasedSaliencyImageRequest {
+	return NewVNGenerateAttentionBasedSaliencyImageRequest()
+}
+
 // Creates a new Vision request with an optional completion handler.
 //
 // completionHandler: The block to invoke after the request finishes processing.
@@ -97,9 +104,16 @@ func NewVNGenerateAttentionBasedSaliencyImageRequest() VNGenerateAttentionBasedS
 // [VNImageRequestHandler.PerformRequestsError].
 //
 // See: https://developer.apple.com/documentation/Vision/VNRequest/init(completionHandler:)
-func NewGenerateAttentionBasedSaliencyImageRequestWithCompletionHandler(completionHandler VNRequestErrorHandler) VNGenerateAttentionBasedSaliencyImageRequest {
+func NewVNGenerateAttentionBasedSaliencyImageRequestWithCompletionHandler(completionHandler VNRequestErrorHandler) VNGenerateAttentionBasedSaliencyImageRequest {
 	_block0, _ := NewVNRequestErrorBlock(completionHandler)
 	instance := getVNGenerateAttentionBasedSaliencyImageRequestClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCompletionHandler:"), _block0)
 	return VNGenerateAttentionBasedSaliencyImageRequestFromID(rv)
+}
+
+// Deprecated: Use [NewVNGenerateAttentionBasedSaliencyImageRequestWithCompletionHandler] instead.
+//
+//go:fix inline
+func NewGenerateAttentionBasedSaliencyImageRequestWithCompletionHandler(completionHandler VNRequestErrorHandler) VNGenerateAttentionBasedSaliencyImageRequest {
+	return NewVNGenerateAttentionBasedSaliencyImageRequestWithCompletionHandler(completionHandler)
 }

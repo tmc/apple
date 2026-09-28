@@ -132,6 +132,13 @@ func NewAVTimedMetadataGroup() AVTimedMetadataGroup {
 	return rv
 }
 
+// Deprecated: Use [NewAVTimedMetadataGroup] instead.
+//
+//go:fix inline
+func NewTimedMetadataGroup() AVTimedMetadataGroup {
+	return NewAVTimedMetadataGroup()
+}
+
 // Creates a timed metadata group initialized with the given metadata items.
 //
 // items: An array of [AVMetadataItem] objects.
@@ -143,10 +150,41 @@ func NewAVTimedMetadataGroup() AVTimedMetadataGroup {
 // A metadata group initialized with `items`.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVTimedMetadataGroup/init(items:timeRange:)
-func NewTimedMetadataGroupWithItemsTimeRange(items []AVMetadataItem, timeRange coremedia.CMTimeRange) AVTimedMetadataGroup {
+func NewAVTimedMetadataGroupWithItemsTimeRange(items []AVMetadataItem, timeRange coremedia.CMTimeRange) AVTimedMetadataGroup {
 	instance := getAVTimedMetadataGroupClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithItems:timeRange:"), objectivec.IObjectSliceToNSArray(items), timeRange)
 	return AVTimedMetadataGroupFromID(rv)
+}
+
+// Deprecated: Use [NewAVTimedMetadataGroupWithItemsTimeRange] instead.
+//
+//go:fix inline
+func NewTimedMetadataGroupWithItemsTimeRange(items []AVMetadataItem, timeRange coremedia.CMTimeRange) AVTimedMetadataGroup {
+	return NewAVTimedMetadataGroupWithItemsTimeRange(items, timeRange)
+}
+
+// sampleBuffer: A CMSampleBuffer with media type kCMMediaType_Metadata.
+//
+// # Return Value
+//
+// An instance of AVTimedMetadataGroup.
+//
+// # Discussion
+//
+// Initializes an instance of AVTimedMetadataGroup with a sample buffer.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVTimedMetadataGroup/init(sampleBuffer:)-bjuo
+func NewAVTimedMetadataGroupWithSampleBuffer(sampleBuffer coremedia.CMSampleBufferRef) AVTimedMetadataGroup {
+	instance := getAVTimedMetadataGroupClass().Alloc()
+	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithSampleBuffer:"), sampleBuffer)
+	return AVTimedMetadataGroupFromID(rv)
+}
+
+// Deprecated: Use [NewAVTimedMetadataGroupWithSampleBuffer] instead.
+//
+//go:fix inline
+func NewTimedMetadataGroupWithSampleBuffer(sampleBuffer coremedia.CMSampleBufferRef) AVTimedMetadataGroup {
+	return NewAVTimedMetadataGroupWithSampleBuffer(sampleBuffer)
 }
 
 // Creates a timed metadata group initialized with the given metadata items.

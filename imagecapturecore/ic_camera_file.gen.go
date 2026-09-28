@@ -337,6 +337,13 @@ func NewICCameraFile() ICCameraFile {
 	return rv
 }
 
+// Deprecated: Use [NewICCameraFile] instead.
+//
+//go:fix inline
+func NewCameraFile() ICCameraFile {
+	return NewICCameraFile()
+}
+
 // Requests a thumbnail and executes the completion block in place of the
 // delegate.
 //

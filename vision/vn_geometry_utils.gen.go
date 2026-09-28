@@ -88,6 +88,13 @@ func NewVNGeometryUtils() VNGeometryUtils {
 	return rv
 }
 
+// Deprecated: Use [NewVNGeometryUtils] instead.
+//
+//go:fix inline
+func NewGeometryUtils() VNGeometryUtils {
+	return NewVNGeometryUtils()
+}
+
 // Calculates a bounding circle for the specified contour object.
 //
 // contour: A contour around which to calculate the bounding circle.

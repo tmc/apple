@@ -110,11 +110,25 @@ func NewNLModelConfiguration() NLModelConfiguration {
 	return rv
 }
 
+// Deprecated: Use [NewNLModelConfiguration] instead.
+//
+//go:fix inline
+func NewModelConfiguration() NLModelConfiguration {
+	return NewNLModelConfiguration()
+}
+
 // See: https://developer.apple.com/documentation/NaturalLanguage/NLModelConfiguration/init(coder:)
-func NewModelConfigurationWithCoder(coder foundation.INSCoder) NLModelConfiguration {
+func NewNLModelConfigurationWithCoder(coder foundation.INSCoder) NLModelConfiguration {
 	instance := getNLModelConfigurationClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NLModelConfigurationFromID(rv)
+}
+
+// Deprecated: Use [NewNLModelConfigurationWithCoder] instead.
+//
+//go:fix inline
+func NewModelConfigurationWithCoder(coder foundation.INSCoder) NLModelConfiguration {
+	return NewNLModelConfigurationWithCoder(coder)
 }
 
 // See: https://developer.apple.com/documentation/NaturalLanguage/NLModelConfiguration/init(coder:)

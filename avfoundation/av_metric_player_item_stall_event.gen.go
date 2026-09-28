@@ -85,9 +85,23 @@ func NewAVMetricPlayerItemStallEvent() AVMetricPlayerItemStallEvent {
 	return rv
 }
 
+// Deprecated: Use [NewAVMetricPlayerItemStallEvent] instead.
+//
+//go:fix inline
+func NewMetricPlayerItemStallEvent() AVMetricPlayerItemStallEvent {
+	return NewAVMetricPlayerItemStallEvent()
+}
+
 // See: https://developer.apple.com/documentation/AVFoundation/AVMetricEvent/init(coder:)
-func NewMetricPlayerItemStallEventWithCoder(coder foundation.INSCoder) AVMetricPlayerItemStallEvent {
+func NewAVMetricPlayerItemStallEventWithCoder(coder foundation.INSCoder) AVMetricPlayerItemStallEvent {
 	instance := getAVMetricPlayerItemStallEventClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return AVMetricPlayerItemStallEventFromID(rv)
+}
+
+// Deprecated: Use [NewAVMetricPlayerItemStallEventWithCoder] instead.
+//
+//go:fix inline
+func NewMetricPlayerItemStallEventWithCoder(coder foundation.INSCoder) AVMetricPlayerItemStallEvent {
+	return NewAVMetricPlayerItemStallEventWithCoder(coder)
 }

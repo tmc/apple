@@ -261,6 +261,13 @@ func NewFSItemAttributes() FSItemAttributes {
 	return rv
 }
 
+// Deprecated: Use [NewFSItemAttributes] instead.
+//
+//go:fix inline
+func NewItemAttributes() FSItemAttributes {
+	return NewFSItemAttributes()
+}
+
 // Returns a Boolean value that indicates whether the attribute is valid.
 //
 // # Discussion

@@ -112,6 +112,13 @@ func NewAVMediaDataStorage() AVMediaDataStorage {
 	return rv
 }
 
+// Deprecated: Use [NewAVMediaDataStorage] instead.
+//
+//go:fix inline
+func NewMediaDataStorage() AVMediaDataStorage {
+	return NewAVMediaDataStorage()
+}
+
 // Creates a media data storage object associated with a file URL.
 //
 // URL: The URL specifying where sample data added to a movie or track is written.
@@ -124,10 +131,17 @@ func NewAVMediaDataStorage() AVMediaDataStorage {
 // An [AVMediaDataStorage] object.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVMediaDataStorage/init(url:options:)
-func NewMediaDataStorageWithURLOptions(URL foundation.NSURL, options foundation.INSDictionary) AVMediaDataStorage {
+func NewAVMediaDataStorageWithURLOptions(URL foundation.NSURL, options foundation.INSDictionary) AVMediaDataStorage {
 	instance := getAVMediaDataStorageClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithURL:options:"), URL, options)
 	return AVMediaDataStorageFromID(rv)
+}
+
+// Deprecated: Use [NewAVMediaDataStorageWithURLOptions] instead.
+//
+//go:fix inline
+func NewMediaDataStorageWithURLOptions(URL foundation.NSURL, options foundation.INSDictionary) AVMediaDataStorage {
+	return NewAVMediaDataStorageWithURLOptions(URL, options)
 }
 
 // Creates a media data storage object associated with a file URL.

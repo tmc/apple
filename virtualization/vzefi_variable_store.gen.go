@@ -119,6 +119,13 @@ func NewVZEFIVariableStore() VZEFIVariableStore {
 	return rv
 }
 
+// Deprecated: Use [NewVZEFIVariableStore] instead.
+//
+//go:fix inline
+func NewEFIVariableStore() VZEFIVariableStore {
+	return NewVZEFIVariableStore()
+}
+
 // Creates a new EFI variable store at specified the URL on the filesystem,
 // initialization options, and error-return variable.
 //
@@ -130,7 +137,7 @@ func NewVZEFIVariableStore() VZEFIVariableStore {
 // See: https://developer.apple.com/documentation/Virtualization/VZEFIVariableStore/init(creatingVariableStoreAt:options:)
 //
 // [VZEFIVariableStore.InitializationOptions]: https://developer.apple.com/documentation/Virtualization/VZEFIVariableStore/InitializationOptions
-func NewEFIVariableStoreCreatingVariableStoreAtURLOptionsError(URL foundation.NSURL, options VZEFIVariableStoreInitializationOptions) (VZEFIVariableStore, error) {
+func NewVZEFIVariableStoreCreatingVariableStoreAtURLOptionsError(URL foundation.NSURL, options VZEFIVariableStoreInitializationOptions) (VZEFIVariableStore, error) {
 	var errorPtr objc.ID
 	instance := getVZEFIVariableStoreClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initCreatingVariableStoreAtURL:options:error:"), URL, options, unsafe.Pointer(&errorPtr))
@@ -144,15 +151,29 @@ func NewEFIVariableStoreCreatingVariableStoreAtURLOptionsError(URL foundation.NS
 	return VZEFIVariableStoreFromID(rv), nil
 }
 
+// Deprecated: Use [NewVZEFIVariableStoreCreatingVariableStoreAtURLOptionsError] instead.
+//
+//go:fix inline
+func NewEFIVariableStoreCreatingVariableStoreAtURLOptionsError(URL foundation.NSURL, options VZEFIVariableStoreInitializationOptions) (VZEFIVariableStore, error) {
+	return NewVZEFIVariableStoreCreatingVariableStoreAtURLOptionsError(URL, options)
+}
+
 // Initialize the variable store from the URL of an existing file.
 //
 // URL: The URL of the location on disk that contains the stored EFI information.
 //
 // See: https://developer.apple.com/documentation/Virtualization/VZEFIVariableStore/init(url:)
-func NewEFIVariableStoreWithURL(URL foundation.NSURL) VZEFIVariableStore {
+func NewVZEFIVariableStoreWithURL(URL foundation.NSURL) VZEFIVariableStore {
 	instance := getVZEFIVariableStoreClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithURL:"), URL)
 	return VZEFIVariableStoreFromID(rv)
+}
+
+// Deprecated: Use [NewVZEFIVariableStoreWithURL] instead.
+//
+//go:fix inline
+func NewEFIVariableStoreWithURL(URL foundation.NSURL) VZEFIVariableStore {
+	return NewVZEFIVariableStoreWithURL(URL)
 }
 
 // Creates a new EFI variable store at specified the URL on the filesystem,

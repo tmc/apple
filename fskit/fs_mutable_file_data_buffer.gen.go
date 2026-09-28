@@ -109,6 +109,13 @@ func NewFSMutableFileDataBuffer() FSMutableFileDataBuffer {
 	return rv
 }
 
+// Deprecated: Use [NewFSMutableFileDataBuffer] instead.
+//
+//go:fix inline
+func NewMutableFileDataBuffer() FSMutableFileDataBuffer {
+	return NewFSMutableFileDataBuffer()
+}
+
 // The byte data.
 //
 // See: https://developer.apple.com/documentation/FSKit/FSMutableFileDataBuffer/mutableBytes

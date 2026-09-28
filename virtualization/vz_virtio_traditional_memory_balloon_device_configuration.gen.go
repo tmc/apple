@@ -97,3 +97,10 @@ func NewVZVirtioTraditionalMemoryBalloonDeviceConfiguration() VZVirtioTraditiona
 	rv := objc.Send[VZVirtioTraditionalMemoryBalloonDeviceConfiguration](objc.ID(class.class), objc.Sel("new"))
 	return rv
 }
+
+// Deprecated: Use [NewVZVirtioTraditionalMemoryBalloonDeviceConfiguration] instead.
+//
+//go:fix inline
+func NewVirtioTraditionalMemoryBalloonDeviceConfiguration() VZVirtioTraditionalMemoryBalloonDeviceConfiguration {
+	return NewVZVirtioTraditionalMemoryBalloonDeviceConfiguration()
+}

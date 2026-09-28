@@ -104,6 +104,13 @@ func NewVZVirtioSoundDeviceOutputStreamConfiguration() VZVirtioSoundDeviceOutput
 	return rv
 }
 
+// Deprecated: Use [NewVZVirtioSoundDeviceOutputStreamConfiguration] instead.
+//
+//go:fix inline
+func NewVirtioSoundDeviceOutputStreamConfiguration() VZVirtioSoundDeviceOutputStreamConfiguration {
+	return NewVZVirtioSoundDeviceOutputStreamConfiguration()
+}
+
 // An audio stream sink that defines how the host handles audio data produced
 // by the guest.
 //

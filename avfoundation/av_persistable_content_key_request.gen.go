@@ -105,6 +105,13 @@ func NewAVPersistableContentKeyRequest() AVPersistableContentKeyRequest {
 	return rv
 }
 
+// Deprecated: Use [NewAVPersistableContentKeyRequest] instead.
+//
+//go:fix inline
+func NewPersistableContentKeyRequest() AVPersistableContentKeyRequest {
+	return NewAVPersistableContentKeyRequest()
+}
+
 // Creates a persistable content key from the content key context data.
 //
 // keyVendorResponse: The response returned from the key vendor.

@@ -96,6 +96,13 @@ func NewVNDetectHumanBodyPoseRequest() VNDetectHumanBodyPoseRequest {
 	return rv
 }
 
+// Deprecated: Use [NewVNDetectHumanBodyPoseRequest] instead.
+//
+//go:fix inline
+func NewDetectHumanBodyPoseRequest() VNDetectHumanBodyPoseRequest {
+	return NewVNDetectHumanBodyPoseRequest()
+}
+
 // Creates a new Vision request with an optional completion handler.
 //
 // completionHandler: The block to invoke after the request finishes processing.
@@ -107,11 +114,18 @@ func NewVNDetectHumanBodyPoseRequest() VNDetectHumanBodyPoseRequest {
 // [VNImageRequestHandler.PerformRequestsError].
 //
 // See: https://developer.apple.com/documentation/Vision/VNRequest/init(completionHandler:)
-func NewDetectHumanBodyPoseRequestWithCompletionHandler(completionHandler VNRequestErrorHandler) VNDetectHumanBodyPoseRequest {
+func NewVNDetectHumanBodyPoseRequestWithCompletionHandler(completionHandler VNRequestErrorHandler) VNDetectHumanBodyPoseRequest {
 	_block0, _ := NewVNRequestErrorBlock(completionHandler)
 	instance := getVNDetectHumanBodyPoseRequestClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCompletionHandler:"), _block0)
 	return VNDetectHumanBodyPoseRequestFromID(rv)
+}
+
+// Deprecated: Use [NewVNDetectHumanBodyPoseRequestWithCompletionHandler] instead.
+//
+//go:fix inline
+func NewDetectHumanBodyPoseRequestWithCompletionHandler(completionHandler VNRequestErrorHandler) VNDetectHumanBodyPoseRequest {
+	return NewVNDetectHumanBodyPoseRequestWithCompletionHandler(completionHandler)
 }
 
 // Retrieves the supported joint names.

@@ -113,15 +113,29 @@ func NewVZUSBMassStorageDevice() VZUSBMassStorageDevice {
 	return rv
 }
 
+// Deprecated: Use [NewVZUSBMassStorageDevice] instead.
+//
+//go:fix inline
+func NewUSBMassStorageDevice() VZUSBMassStorageDevice {
+	return NewVZUSBMassStorageDevice()
+}
+
 // Creates a USB mass storage device with the provided configuration.
 //
 // configuration: The USB mass storage configuration.
 //
 // See: https://developer.apple.com/documentation/Virtualization/VZUSBMassStorageDevice/init(configuration:)
-func NewUSBMassStorageDeviceWithConfiguration(configuration IVZUSBMassStorageDeviceConfiguration) VZUSBMassStorageDevice {
+func NewVZUSBMassStorageDeviceWithConfiguration(configuration IVZUSBMassStorageDeviceConfiguration) VZUSBMassStorageDevice {
 	instance := getVZUSBMassStorageDeviceClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithConfiguration:"), configuration)
 	return VZUSBMassStorageDeviceFromID(rv)
+}
+
+// Deprecated: Use [NewVZUSBMassStorageDeviceWithConfiguration] instead.
+//
+//go:fix inline
+func NewUSBMassStorageDeviceWithConfiguration(configuration IVZUSBMassStorageDeviceConfiguration) VZUSBMassStorageDevice {
+	return NewVZUSBMassStorageDeviceWithConfiguration(configuration)
 }
 
 // Creates a USB mass storage device with the provided configuration.

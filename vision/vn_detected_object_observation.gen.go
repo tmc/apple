@@ -119,6 +119,13 @@ func NewVNDetectedObjectObservation() VNDetectedObjectObservation {
 	return rv
 }
 
+// Deprecated: Use [NewVNDetectedObjectObservation] instead.
+//
+//go:fix inline
+func NewDetectedObjectObservation() VNDetectedObjectObservation {
+	return NewVNDetectedObjectObservation()
+}
+
 // Creates an observation with a bounding box.
 //
 // boundingBox: The observation’s bounding box, in coordinates normalized to the
@@ -126,16 +133,30 @@ func NewVNDetectedObjectObservation() VNDetectedObjectObservation {
 // lower-left corner.
 //
 // See: https://developer.apple.com/documentation/Vision/VNDetectedObjectObservation/init(boundingBox:)
-func NewDetectedObjectObservationWithBoundingBox(boundingBox corefoundation.CGRect) VNDetectedObjectObservation {
+func NewVNDetectedObjectObservationWithBoundingBox(boundingBox corefoundation.CGRect) VNDetectedObjectObservation {
 	rv := objc.Send[objc.ID](objc.ID(getVNDetectedObjectObservationClass().class), objc.Sel("observationWithBoundingBox:"), boundingBox)
 	return VNDetectedObjectObservationFromID(rv)
 }
 
+// Deprecated: Use [NewVNDetectedObjectObservationWithBoundingBox] instead.
+//
+//go:fix inline
+func NewDetectedObjectObservationWithBoundingBox(boundingBox corefoundation.CGRect) VNDetectedObjectObservation {
+	return NewVNDetectedObjectObservationWithBoundingBox(boundingBox)
+}
+
 // See: https://developer.apple.com/documentation/Vision/VNObservation/init(coder:)
-func NewDetectedObjectObservationWithCoder(coder foundation.INSCoder) VNDetectedObjectObservation {
+func NewVNDetectedObjectObservationWithCoder(coder foundation.INSCoder) VNDetectedObjectObservation {
 	instance := getVNDetectedObjectObservationClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return VNDetectedObjectObservationFromID(rv)
+}
+
+// Deprecated: Use [NewVNDetectedObjectObservationWithCoder] instead.
+//
+//go:fix inline
+func NewDetectedObjectObservationWithCoder(coder foundation.INSCoder) VNDetectedObjectObservation {
+	return NewVNDetectedObjectObservationWithCoder(coder)
 }
 
 // Creates an observation with a revision number and bounding box.
@@ -147,9 +168,16 @@ func NewDetectedObjectObservationWithCoder(coder foundation.INSCoder) VNDetected
 // lower-left corner.
 //
 // See: https://developer.apple.com/documentation/Vision/VNDetectedObjectObservation/init(requestRevision:boundingBox:)
-func NewDetectedObjectObservationWithRequestRevisionBoundingBox(requestRevision uint, boundingBox corefoundation.CGRect) VNDetectedObjectObservation {
+func NewVNDetectedObjectObservationWithRequestRevisionBoundingBox(requestRevision uint, boundingBox corefoundation.CGRect) VNDetectedObjectObservation {
 	rv := objc.Send[objc.ID](objc.ID(getVNDetectedObjectObservationClass().class), objc.Sel("observationWithRequestRevision:boundingBox:"), requestRevision, boundingBox)
 	return VNDetectedObjectObservationFromID(rv)
+}
+
+// Deprecated: Use [NewVNDetectedObjectObservationWithRequestRevisionBoundingBox] instead.
+//
+//go:fix inline
+func NewDetectedObjectObservationWithRequestRevisionBoundingBox(requestRevision uint, boundingBox corefoundation.CGRect) VNDetectedObjectObservation {
+	return NewVNDetectedObjectObservationWithRequestRevisionBoundingBox(requestRevision, boundingBox)
 }
 
 // The bounding box of the object that the request detects.

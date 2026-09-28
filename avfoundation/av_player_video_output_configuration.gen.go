@@ -114,6 +114,13 @@ func NewAVPlayerVideoOutputConfiguration() AVPlayerVideoOutputConfiguration {
 	return rv
 }
 
+// Deprecated: Use [NewAVPlayerVideoOutputConfiguration] instead.
+//
+//go:fix inline
+func NewPlayerVideoOutputConfiguration() AVPlayerVideoOutputConfiguration {
+	return NewAVPlayerVideoOutputConfiguration()
+}
+
 // The player item that’s the source of this configuration.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVPlayerVideoOutput/Configuration/sourcePlayerItem

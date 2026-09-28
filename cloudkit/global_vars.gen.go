@@ -28,6 +28,12 @@ var (
 	//
 	// See: https://developer.apple.com/documentation/CloudKit/CKErrorUserDidResetEncryptedDataKey
 	CKErrorUserDidResetEncryptedDataKey string
+	// CKOwnerDefaultName is a constant that provides the default owner’s name.
+	//
+	// Deprecated: Deprecated since macOS 10.12.
+	//
+	// See: https://developer.apple.com/documentation/CloudKit/CKOwnerDefaultName
+	CKOwnerDefaultName string
 	// CKPartialErrorsByItemIDKey is the key to retrieve partial errors.
 	//
 	// See: https://developer.apple.com/documentation/CloudKit/CKPartialErrorsByItemIDKey
@@ -157,6 +163,16 @@ func init() {
 			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
 			if cstr != nil {
 				CKErrorUserDidResetEncryptedDataKey = objc.GoString(cstr)
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "CKOwnerDefaultName"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				CKOwnerDefaultName = objc.GoString(cstr)
 			}
 		}
 	}

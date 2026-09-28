@@ -3,9 +3,11 @@
 package avfoundation
 
 import (
+	"context"
 	"sync"
 
 	"github.com/tmc/apple/coremedia"
+	"github.com/tmc/apple/dispatch"
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/quartzcore"
@@ -112,7 +114,6 @@ func AVSampleBufferDisplayLayerFromID(id objc.ID) AVSampleBufferDisplayLayer {
 // See: https://developer.apple.com/documentation/AVFoundation/AVSampleBufferDisplayLayer
 type IAVSampleBufferDisplayLayer interface {
 	quartzcore.ICALayer
-	AVQueuedSampleBufferRendering
 
 	// Topic: Accessing the video renderer
 
@@ -150,6 +151,14 @@ type IAVSampleBufferDisplayLayer interface {
 	RequiresFlushToResumeDecoding() bool
 	// The ability of the display layer to be used for enqueuing sample buffers.
 	Status() AVQueuedSampleBufferRenderingStatus
+	// Sends a sample buffer to the queue for rendering.
+	EnqueueSampleBuffer(sampleBuffer coremedia.CMSampleBufferRef)
+	// Tells the target to invoke a client-supplied block in order to gather sample buffers for playback.
+	RequestMediaDataWhenReadyOnQueueUsingBlock(queue dispatch.Queue, block VoidHandler)
+	// Cancels any current [requestMediaDataWhenReady(on:using:)](<https://developer.apple.com/documentation/AVFoundation/AVQueuedSampleBufferRendering/requestMediaDataWhenReady(on:using:)>) call.
+	StopRequestingMediaData()
+	// Discards all pending enqueued sample buffers.
+	Flush()
 }
 
 // Init initializes the instance.
@@ -169,6 +178,91 @@ func NewAVSampleBufferDisplayLayer() AVSampleBufferDisplayLayer {
 	class := getAVSampleBufferDisplayLayerClass()
 	rv := objc.Send[AVSampleBufferDisplayLayer](objc.ID(class.class), objc.Sel("new"))
 	return rv
+}
+
+// Deprecated: Use [NewAVSampleBufferDisplayLayer] instead.
+//
+//go:fix inline
+func NewSampleBufferDisplayLayer() AVSampleBufferDisplayLayer {
+	return NewAVSampleBufferDisplayLayer()
+}
+
+// Sends a sample buffer to the queue for rendering.
+//
+// sampleBuffer: The sample buffer to be enqueued.
+//
+// # Discussion
+//
+// For video data, the sample buffer is processed according to the attachments
+// it contains. If it has a true value for its
+// [kCMSampleAttachmentKey_DoNotDisplay] attachment, the frame is decoded but
+// not displayed. If it has a `true` value for its
+// [kCMSampleAttachmentKey_DisplayImmediately] attachment, the frame is
+// displayed as soon as possible, regardless of its presentation timestamp.
+// Otherwise, the frame is displayed according to its presentation timestamp,
+// relative to the timebase.
+//
+// To schedule the removal of previous images at a specific timestamp, enqueue
+// a marker sample buffer that doesn’t contain any samples, with the
+// [kCMSampleBufferAttachmentKey_EmptyMedia] attachment set to
+// [kCFBooleanTrue].
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVQueuedSampleBufferRendering/enqueue(_:)
+//
+// [kCFBooleanTrue]: https://developer.apple.com/documentation/CoreFoundation/kCFBooleanTrue
+// [kCMSampleAttachmentKey_DisplayImmediately]: https://developer.apple.com/documentation/CoreMedia/kCMSampleAttachmentKey_DisplayImmediately
+// [kCMSampleAttachmentKey_DoNotDisplay]: https://developer.apple.com/documentation/CoreMedia/kCMSampleAttachmentKey_DoNotDisplay
+// [kCMSampleBufferAttachmentKey_EmptyMedia]: https://developer.apple.com/documentation/CoreMedia/kCMSampleBufferAttachmentKey_EmptyMedia
+func (s AVSampleBufferDisplayLayer) EnqueueSampleBuffer(sampleBuffer coremedia.CMSampleBufferRef) {
+	objc.Send[objc.ID](s.ID, objc.Sel("enqueueSampleBuffer:"), sampleBuffer)
+}
+
+// Tells the target to invoke a client-supplied block in order to gather
+// sample buffers for playback.
+//
+// queue: The dispatch queue.
+//
+// block: A block that enqueues sample buffers until the receiver is no longer ready
+// or there is no more data to supply.
+//
+// # Discussion
+//
+// When this method is called multiple times, only the last call is
+// implemented. Pair each call to [RequestMediaDataWhenReadyOnQueueUsingBlock]
+// with a corresponding call to [StopRequestingMediaData]. Releasing the
+// [AVQueuedSampleBufferRendering] object without a call to
+// `stopRequestingMediaData` results in undefined behavior.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVQueuedSampleBufferRendering/requestMediaDataWhenReady(on:using:)
+func (s AVSampleBufferDisplayLayer) RequestMediaDataWhenReadyOnQueueUsingBlock(queue dispatch.Queue, block VoidHandler) {
+	_block1, _ := NewVoidBlock(block)
+	objc.Send[objc.ID](s.ID, objc.Sel("requestMediaDataWhenReadyOnQueue:usingBlock:"), uintptr(queue.Handle()), _block1)
+}
+
+// Cancels any current [RequestMediaDataWhenReadyOnQueueUsingBlock] call.
+//
+// # Discussion
+//
+// Always pair a call to [RequestMediaDataWhenReadyOnQueueUsingBlock] with
+// this method. You can call this method from inside or outside of the
+// requesting method’s block parameter.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVQueuedSampleBufferRendering/stopRequestingMediaData()
+func (s AVSampleBufferDisplayLayer) StopRequestingMediaData() {
+	objc.Send[objc.ID](s.ID, objc.Sel("stopRequestingMediaData"))
+}
+
+// Discards all pending enqueued sample buffers.
+//
+// # Discussion
+//
+// It is not possible to determine which sample buffers have been decoded for
+// video. The next frame passed to [EnqueueSampleBuffer] should be an IDR
+// frame (also known as a key frame or sync sample).
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVQueuedSampleBufferRendering/flush()
+func (s AVSampleBufferDisplayLayer) Flush() {
+	objc.Send[objc.ID](s.ID, objc.Sel("flush"))
 }
 
 // An object that enqueues video sample buffers for rendering.
@@ -330,7 +424,7 @@ func (s AVSampleBufferDisplayLayer) HasSufficientMediaDataForReliablePlaybackSta
 // To resume rendering sample buffers using the display layer after this
 // property’s value is true, apps must first reset the display layer’s
 // status to [AVQueuedSampleBufferRenderingStatusUnknown], which you do by
-// calling the layer’s [AVSampleBufferDisplayLayer.Flush] method.
+// calling the layer’s [flush()] method.
 //
 // This property isn’t key-value observable. Instead, observe changes to
 // this property value by observing notifications of type
@@ -339,6 +433,7 @@ func (s AVSampleBufferDisplayLayer) HasSufficientMediaDataForReliablePlaybackSta
 // See: https://developer.apple.com/documentation/AVFoundation/AVSampleBufferDisplayLayer/requiresFlushToResumeDecoding
 //
 // [AVSampleBufferDisplayLayerRequiresFlushToResumeDecodingDidChangeNotification]: https://developer.apple.com/documentation/AVFoundation/AVSampleBufferDisplayLayerRequiresFlushToResumeDecodingDidChangeNotification
+// [flush()]: https://developer.apple.com/documentation/AVFoundation/AVSampleBufferDisplayLayer/flush()
 func (s AVSampleBufferDisplayLayer) RequiresFlushToResumeDecoding() bool {
 	rv := objc.Send[bool](s.ID, objc.Sel("requiresFlushToResumeDecoding"))
 	return rv
@@ -387,3 +482,18 @@ func (s AVSampleBufferDisplayLayer) Timebase() coremedia.CMTimebaseRef {
 }
 
 // Protocol methods for AVQueuedSampleBufferRendering
+
+// RequestMediaDataWhenReadyOnQueueUsingBlockSync is a synchronous wrapper around [AVSampleBufferDisplayLayer.RequestMediaDataWhenReadyOnQueueUsingBlock].
+// It blocks until the completion handler fires or the context is cancelled.
+func (s AVSampleBufferDisplayLayer) RequestMediaDataWhenReadyOnQueueUsingBlockSync(ctx context.Context, queue dispatch.Queue) error {
+	done := make(chan struct{}, 1)
+	s.RequestMediaDataWhenReadyOnQueueUsingBlock(queue, func() {
+		done <- struct{}{}
+	})
+	select {
+	case <-done:
+		return nil
+	case <-ctx.Done():
+		return ctx.Err()
+	}
+}

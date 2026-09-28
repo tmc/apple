@@ -76,10 +76,6 @@ func (ac AVMovieClass) Alloc() AVMovie {
 //   - [AVMovie.URL]: A URL to a QuickTime or ISO base media file.
 //   - [AVMovie.Data]: A data object that contains the movie file’s data.
 //
-// # Accessing tracks
-//
-//   - [AVMovie.Tracks]: The tracks that a movie contains.
-//
 // # Accessing data storage
 //
 //   - [AVMovie.DefaultMediaDataStorage]: The default storage container for media data added to a movie.
@@ -123,10 +119,6 @@ func AVMovieFromID(id objc.ID) AVMovie {
 //   - [IAVMovie.URL]: A URL to a QuickTime or ISO base media file.
 //   - [IAVMovie.Data]: A data object that contains the movie file’s data.
 //
-// # Accessing tracks
-//
-//   - [IAVMovie.Tracks]: The tracks that a movie contains.
-//
 // # Accessing data storage
 //
 //   - [IAVMovie.DefaultMediaDataStorage]: The default storage container for media data added to a movie.
@@ -165,11 +157,6 @@ type IAVMovie interface {
 	// A data object that contains the movie file’s data.
 	Data() foundation.NSData
 
-	// Topic: Accessing tracks
-
-	// The tracks that a movie contains.
-	Tracks() []AVMovieTrack
-
 	// Topic: Accessing data storage
 
 	// The default storage container for media data added to a movie.
@@ -195,14 +182,28 @@ func NewAVMovie() AVMovie {
 	return rv
 }
 
+// Deprecated: Use [NewAVMovie] instead.
+//
+//go:fix inline
+func NewMovie() AVMovie {
+	return NewAVMovie()
+}
+
 // Creates an asset that models the media at the specified URL.
 //
 // URL: A URL to a local, remote, or HTTP Live Streaming media resource.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVAsset/init(url:)
-func NewMovieAssetWithURL(URL foundation.NSURL) AVMovie {
+func NewAVMovieAssetWithURL(URL foundation.NSURL) AVMovie {
 	rv := objc.Send[objc.ID](objc.ID(getAVMovieClass().class), objc.Sel("assetWithURL:"), URL)
 	return AVMovieFromID(rv)
+}
+
+// Deprecated: Use [NewAVMovieAssetWithURL] instead.
+//
+//go:fix inline
+func NewMovieAssetWithURL(URL foundation.NSURL) AVMovie {
+	return NewAVMovieAssetWithURL(URL)
 }
 
 // Creates a movie object from a movie file’s data.
@@ -217,10 +218,17 @@ func NewMovieAssetWithURL(URL foundation.NSURL) AVMovie {
 // files, which can include movies that the pasteboard contains.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVMovie/init(data:options:)
-func NewMovieWithDataOptions(data foundation.NSData, options foundation.INSDictionary) AVMovie {
+func NewAVMovieWithDataOptions(data foundation.NSData, options foundation.INSDictionary) AVMovie {
 	instance := getAVMovieClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithData:options:"), data, options)
 	return AVMovieFromID(rv)
+}
+
+// Deprecated: Use [NewAVMovieWithDataOptions] instead.
+//
+//go:fix inline
+func NewMovieWithDataOptions(data foundation.NSData, options foundation.INSDictionary) AVMovie {
+	return NewAVMovieWithDataOptions(data, options)
 }
 
 // Creates a movie object from a movie header stored in a QuickTime movie file
@@ -236,10 +244,17 @@ func NewMovieWithDataOptions(data foundation.NSData, options foundation.INSDicti
 // and any associated [AVMovieTrack.MediaDataStorage] properties are `nil`.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVMovie/init(url:options:)
-func NewMovieWithURLOptions(URL foundation.NSURL, options foundation.INSDictionary) AVMovie {
+func NewAVMovieWithURLOptions(URL foundation.NSURL, options foundation.INSDictionary) AVMovie {
 	instance := getAVMovieClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithURL:options:"), URL, options)
 	return AVMovieFromID(rv)
+}
+
+// Deprecated: Use [NewAVMovieWithURLOptions] instead.
+//
+//go:fix inline
+func NewMovieWithURLOptions(URL foundation.NSURL, options foundation.INSDictionary) AVMovie {
+	return NewAVMovieWithURLOptions(URL, options)
 }
 
 // Creates a movie object from a movie header stored in a QuickTime movie file
@@ -451,16 +466,6 @@ func (m AVMovie) URL() foundation.NSURL {
 func (m AVMovie) Data() foundation.NSData {
 	rv := objc.Send[objc.ID](m.ID, objc.Sel("data"))
 	return foundation.NSDataFromID(objc.ID(rv))
-}
-
-// The tracks that a movie contains.
-//
-// See: https://developer.apple.com/documentation/AVFoundation/AVMovie/tracks
-func (m AVMovie) Tracks() []AVMovieTrack {
-	rv := objc.Send[[]objc.ID](m.ID, objc.Sel("tracks"))
-	return objc.ConvertSlice(rv, func(id objc.ID) AVMovieTrack {
-		return AVMovieTrackFromID(id)
-	})
 }
 
 // The default storage container for media data added to a movie.

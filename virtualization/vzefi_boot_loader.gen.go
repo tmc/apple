@@ -102,6 +102,13 @@ func NewVZEFIBootLoader() VZEFIBootLoader {
 	return rv
 }
 
+// Deprecated: Use [NewVZEFIBootLoader] instead.
+//
+//go:fix inline
+func NewEFIBootLoader() VZEFIBootLoader {
+	return NewVZEFIBootLoader()
+}
+
 // The boot loader’s EFI variable store.
 //
 // See: https://developer.apple.com/documentation/Virtualization/VZEFIBootLoader/variableStore

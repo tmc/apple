@@ -147,11 +147,11 @@ type IAVCaptureTimecodeGenerator interface {
 	// Topic: Configuring the generator
 
 	// The maximum time interval allowed for source synchronization attempts before timing out.
-	SynchronizationTimeout() foundation.NSTimeInterval
-	SetSynchronizationTimeout(value foundation.NSTimeInterval)
+	SynchronizationTimeout() foundation.TimeInterval
+	SetSynchronizationTimeout(value foundation.TimeInterval)
 	// The time offset, in seconds, applied to the generated timecode.
-	TimecodeAlignmentOffset() foundation.NSTimeInterval
-	SetTimecodeAlignmentOffset(value foundation.NSTimeInterval)
+	TimecodeAlignmentOffset() foundation.TimeInterval
+	SetTimecodeAlignmentOffset(value foundation.TimeInterval)
 	// The frame duration that the generator will use to generate timecodes.
 	TimecodeFrameDuration() coremedia.CMTime
 	SetTimecodeFrameDuration(value coremedia.CMTime)
@@ -183,6 +183,13 @@ func NewAVCaptureTimecodeGenerator() AVCaptureTimecodeGenerator {
 	class := getAVCaptureTimecodeGeneratorClass()
 	rv := objc.Send[AVCaptureTimecodeGenerator](objc.ID(class.class), objc.Sel("new"))
 	return rv
+}
+
+// Deprecated: Use [NewAVCaptureTimecodeGenerator] instead.
+//
+//go:fix inline
+func NewCaptureTimecodeGenerator() AVCaptureTimecodeGenerator {
+	return NewAVCaptureTimecodeGenerator()
 }
 
 // Generates an initial timecode intended to be the first in a sequence.
@@ -290,11 +297,11 @@ func (c AVCaptureTimecodeGenerator) AvailableSources() []AVCaptureTimecodeSource
 // method fires, informing you of the event. The default value is 15 seconds.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVCaptureTimecodeGenerator/synchronizationTimeout
-func (c AVCaptureTimecodeGenerator) SynchronizationTimeout() foundation.NSTimeInterval {
+func (c AVCaptureTimecodeGenerator) SynchronizationTimeout() foundation.TimeInterval {
 	rv := objc.Send[foundation.NSTimeInterval](c.ID, objc.Sel("synchronizationTimeout"))
-	return foundation.NSTimeInterval(rv)
+	return foundation.TimeInterval(rv)
 }
-func (c AVCaptureTimecodeGenerator) SetSynchronizationTimeout(value foundation.NSTimeInterval) {
+func (c AVCaptureTimecodeGenerator) SetSynchronizationTimeout(value foundation.TimeInterval) {
 	objc.Send[struct{}](c.ID, objc.Sel("setSynchronizationTimeout:"), value)
 }
 
@@ -307,11 +314,11 @@ func (c AVCaptureTimecodeGenerator) SetSynchronizationTimeout(value foundation.N
 // is 0 seconds.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVCaptureTimecodeGenerator/timecodeAlignmentOffset
-func (c AVCaptureTimecodeGenerator) TimecodeAlignmentOffset() foundation.NSTimeInterval {
+func (c AVCaptureTimecodeGenerator) TimecodeAlignmentOffset() foundation.TimeInterval {
 	rv := objc.Send[foundation.NSTimeInterval](c.ID, objc.Sel("timecodeAlignmentOffset"))
-	return foundation.NSTimeInterval(rv)
+	return foundation.TimeInterval(rv)
 }
-func (c AVCaptureTimecodeGenerator) SetTimecodeAlignmentOffset(value foundation.NSTimeInterval) {
+func (c AVCaptureTimecodeGenerator) SetTimecodeAlignmentOffset(value foundation.TimeInterval) {
 	objc.Send[struct{}](c.ID, objc.Sel("setTimecodeAlignmentOffset:"), value)
 }
 

@@ -90,3 +90,10 @@ func NewVZMacTrackpadConfiguration() VZMacTrackpadConfiguration {
 	rv := objc.Send[VZMacTrackpadConfiguration](objc.ID(class.class), objc.Sel("new"))
 	return rv
 }
+
+// Deprecated: Use [NewVZMacTrackpadConfiguration] instead.
+//
+//go:fix inline
+func NewMacTrackpadConfiguration() VZMacTrackpadConfiguration {
+	return NewVZMacTrackpadConfiguration()
+}

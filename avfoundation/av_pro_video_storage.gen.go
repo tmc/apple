@@ -142,6 +142,13 @@ func NewAVProVideoStorage() AVProVideoStorage {
 	return rv
 }
 
+// Deprecated: Use [NewAVProVideoStorage] instead.
+//
+//go:fix inline
+func NewProVideoStorage() AVProVideoStorage {
+	return NewAVProVideoStorage()
+}
+
 // Performs a best-effort attempt to restore Pro Video Storage to the initial
 // capacity specified by the user in Settings app.
 //

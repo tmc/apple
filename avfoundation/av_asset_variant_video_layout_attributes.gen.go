@@ -103,6 +103,13 @@ func NewAVAssetVariantVideoLayoutAttributes() AVAssetVariantVideoLayoutAttribute
 	return rv
 }
 
+// Deprecated: Use [NewAVAssetVariantVideoLayoutAttributes] instead.
+//
+//go:fix inline
+func NewAssetVariantVideoLayoutAttributes() AVAssetVariantVideoLayoutAttributes {
+	return NewAVAssetVariantVideoLayoutAttributes()
+}
+
 // Attributes that describe the video’s stereo components.
 //
 // # Discussion

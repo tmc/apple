@@ -107,6 +107,8 @@ func (cc CKFetchDatabaseChangesOperationClass) Alloc() CKFetchDatabaseChangesOpe
 //   - [CKFetchDatabaseChangesOperation.SetRecordZoneWithIDWasPurgedBlock]
 //   - [CKFetchDatabaseChangesOperation.ChangeTokenUpdatedBlock]: The closure to execute when the change token updates.
 //   - [CKFetchDatabaseChangesOperation.SetChangeTokenUpdatedBlock]
+//   - [CKFetchDatabaseChangesOperation.FetchDatabaseChangesCompletionBlock]: The closure to execute when the operation finishes.
+//   - [CKFetchDatabaseChangesOperation.SetFetchDatabaseChangesCompletionBlock]
 //
 // See: https://developer.apple.com/documentation/CloudKit/CKFetchDatabaseChangesOperation
 //
@@ -152,6 +154,8 @@ func CKFetchDatabaseChangesOperationFromID(id objc.ID) CKFetchDatabaseChangesOpe
 //   - [ICKFetchDatabaseChangesOperation.SetRecordZoneWithIDWasPurgedBlock]
 //   - [ICKFetchDatabaseChangesOperation.ChangeTokenUpdatedBlock]: The closure to execute when the change token updates.
 //   - [ICKFetchDatabaseChangesOperation.SetChangeTokenUpdatedBlock]
+//   - [ICKFetchDatabaseChangesOperation.FetchDatabaseChangesCompletionBlock]: The closure to execute when the operation finishes.
+//   - [ICKFetchDatabaseChangesOperation.SetFetchDatabaseChangesCompletionBlock]
 //
 // See: https://developer.apple.com/documentation/CloudKit/CKFetchDatabaseChangesOperation
 type ICKFetchDatabaseChangesOperation interface {
@@ -191,6 +195,9 @@ type ICKFetchDatabaseChangesOperation interface {
 	// The closure to execute when the change token updates.
 	ChangeTokenUpdatedBlock() CKServerChangeTokenHandler
 	SetChangeTokenUpdatedBlock(value CKServerChangeTokenHandler)
+	// The closure to execute when the operation finishes.
+	FetchDatabaseChangesCompletionBlock() CKServerChangeTokenBoolErrorHandler
+	SetFetchDatabaseChangesCompletionBlock(value CKServerChangeTokenBoolErrorHandler)
 }
 
 // Init initializes the instance.
@@ -220,8 +227,8 @@ func NewCKFetchDatabaseChangesOperation() CKFetchDatabaseChangesOperation {
 // # Discussion
 //
 // After creating the operation, assign a handler to the
-// [fetchDatabaseChangesCompletionBlock] property so that you can process the
-// operation’s results.
+// [CKFetchDatabaseChangesOperation.FetchDatabaseChangesCompletionBlock]
+// property so that you can process the operation’s results.
 //
 // If this is your first fetch, or if you want to refetch all zones, pass
 // `nil` for the change token. If you provide a change token from a previous
@@ -231,8 +238,6 @@ func NewCKFetchDatabaseChangesOperation() CKFetchDatabaseChangesOperation {
 // [CKFetchRecordZoneChangesOperation].
 //
 // See: https://developer.apple.com/documentation/CloudKit/CKFetchDatabaseChangesOperation/init(previousServerChangeToken:)
-//
-// [fetchDatabaseChangesCompletionBlock]: https://developer.apple.com/documentation/CloudKit/CKFetchDatabaseChangesOperation/fetchDatabaseChangesCompletionBlock
 func NewCKFetchDatabaseChangesOperationWithPreviousServerChangeToken(previousServerChangeToken ICKServerChangeToken) CKFetchDatabaseChangesOperation {
 	instance := getCKFetchDatabaseChangesOperationClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithPreviousServerChangeToken:"), previousServerChangeToken)
@@ -247,8 +252,8 @@ func NewCKFetchDatabaseChangesOperationWithPreviousServerChangeToken(previousSer
 // # Discussion
 //
 // After creating the operation, assign a handler to the
-// [fetchDatabaseChangesCompletionBlock] property so that you can process the
-// operation’s results.
+// [CKFetchDatabaseChangesOperation.FetchDatabaseChangesCompletionBlock]
+// property so that you can process the operation’s results.
 //
 // If this is your first fetch, or if you want to refetch all zones, pass
 // `nil` for the change token. If you provide a change token from a previous
@@ -258,8 +263,6 @@ func NewCKFetchDatabaseChangesOperationWithPreviousServerChangeToken(previousSer
 // [CKFetchRecordZoneChangesOperation].
 //
 // See: https://developer.apple.com/documentation/CloudKit/CKFetchDatabaseChangesOperation/init(previousServerChangeToken:)
-//
-// [fetchDatabaseChangesCompletionBlock]: https://developer.apple.com/documentation/CloudKit/CKFetchDatabaseChangesOperation/fetchDatabaseChangesCompletionBlock
 func (c CKFetchDatabaseChangesOperation) InitWithPreviousServerChangeToken(previousServerChangeToken ICKServerChangeToken) CKFetchDatabaseChangesOperation {
 	rv := objc.Send[CKFetchDatabaseChangesOperation](c.ID, objc.Sel("initWithPreviousServerChangeToken:"), previousServerChangeToken)
 	return rv
@@ -290,14 +293,13 @@ func (c CKFetchDatabaseChangesOperation) SetFetchAllChanges(value bool) {
 //
 // # Discussion
 //
-// Assign the token you receive from the [fetchDatabaseChangesCompletionBlock]
-// to this property. Doing so yields only the changes that occur after your
-// most recent fetch operation. If you specify `nil` for this parameter, the
+// Assign the token you receive from the
+// [CKFetchDatabaseChangesOperation.FetchDatabaseChangesCompletionBlock] to
+// this property. Doing so yields only the changes that occur after your most
+// recent fetch operation. If you specify `nil` for this parameter, the
 // operation fetches all changes.
 //
 // See: https://developer.apple.com/documentation/CloudKit/CKFetchDatabaseChangesOperation/previousServerChangeToken
-//
-// [fetchDatabaseChangesCompletionBlock]: https://developer.apple.com/documentation/CloudKit/CKFetchDatabaseChangesOperation/fetchDatabaseChangesCompletionBlock
 func (c CKFetchDatabaseChangesOperation) PreviousServerChangeToken() ICKServerChangeToken {
 	rv := objc.Send[objc.ID](c.ID, objc.Sel("previousServerChangeToken"))
 	return CKServerChangeTokenFromID(objc.ID(rv))
@@ -426,4 +428,41 @@ func (c CKFetchDatabaseChangesOperation) SetChangeTokenUpdatedBlock(value CKServ
 	block, cleanup := NewCKServerChangeTokenBlock(value)
 	defer cleanup()
 	objc.Send[struct{}](c.ID, objc.Sel("setChangeTokenUpdatedBlock:"), block)
+}
+
+// The closure to execute when the operation finishes.
+//
+// # Discussion
+//
+// The closure returns no value and takes the following parameters:
+//
+// - The change token to store and use in subsequent instances of
+// [CKFetchDatabaseChangesOperation]. - A Boolen value that indicates whether
+// this is the final database change. If
+// [CKFetchDatabaseChangesOperation.FetchAllChanges] is false, it’s the
+// app’s responsibility to create additional instances of
+// [CKFetchDatabaseChangesOperation] to fetch further changes. - An error
+// object that contains information about a problem, or `nil` if CloudKit
+// successfully retrieves the database changes.
+//
+// Your app is responsible for saving the change token at the end of the
+// operation and providing it to future uses of
+// [CKFetchDatabaseChangesOperation]. If the server returns a
+// [CKError.Code.changeTokenExpired] error, the
+// [CKFetchDatabaseChangesOperation.PreviousServerChangeToken] value is stale
+// and your app needs to clear its local cache and refetch the database
+// changes, starting with a `nil` change token.
+//
+// See: https://developer.apple.com/documentation/CloudKit/CKFetchDatabaseChangesOperation/fetchDatabaseChangesCompletionBlock
+//
+// [CKError.Code.changeTokenExpired]: https://developer.apple.com/documentation/CloudKit/CKError/Code/changeTokenExpired
+func (c CKFetchDatabaseChangesOperation) FetchDatabaseChangesCompletionBlock() CKServerChangeTokenBoolErrorHandler {
+	rv := objc.Send[objc.ID](c.ID, objc.Sel("fetchDatabaseChangesCompletionBlock"))
+	_ = rv
+	return nil
+}
+func (c CKFetchDatabaseChangesOperation) SetFetchDatabaseChangesCompletionBlock(value CKServerChangeTokenBoolErrorHandler) {
+	block, cleanup := NewCKServerChangeTokenBoolErrorBlock(value)
+	defer cleanup()
+	objc.Send[struct{}](c.ID, objc.Sel("setFetchDatabaseChangesCompletionBlock:"), block)
 }

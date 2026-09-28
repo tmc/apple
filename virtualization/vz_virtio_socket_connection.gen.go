@@ -135,6 +135,13 @@ func NewVZVirtioSocketConnection() VZVirtioSocketConnection {
 	return rv
 }
 
+// Deprecated: Use [NewVZVirtioSocketConnection] instead.
+//
+//go:fix inline
+func NewVirtioSocketConnection() VZVirtioSocketConnection {
+	return NewVZVirtioSocketConnection()
+}
+
 // Close the file descriptor associated with the socket.
 //
 // See: https://developer.apple.com/documentation/Virtualization/VZVirtioSocketConnection/close()

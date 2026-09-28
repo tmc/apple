@@ -119,6 +119,13 @@ func NewFSContainerStatus() FSContainerStatus {
 	return rv
 }
 
+// Deprecated: Use [NewFSContainerStatus] instead.
+//
+//go:fix inline
+func NewContainerStatus() FSContainerStatus {
+	return NewFSContainerStatus()
+}
+
 // Returns a active container status instance with the provided error status.
 //
 // errorStatus: The error status, if any, for the new instance.

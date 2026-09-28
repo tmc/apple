@@ -156,7 +156,7 @@ type IVZNetworkBlockDeviceStorageDeviceAttachment interface {
 	// The mode in which the NBD client synchronizes data with the NBD server.
 	SynchronizationMode() VZDiskSynchronizationMode
 	// The timeout value in seconds for the connection between the client and server.
-	Timeout() foundation.NSTimeInterval
+	Timeout() foundation.TimeInterval
 	// The URL that refers to the NBD server to which the NBD client will connect.
 	URL() foundation.NSURL
 
@@ -186,13 +186,20 @@ func NewVZNetworkBlockDeviceStorageDeviceAttachment() VZNetworkBlockDeviceStorag
 	return rv
 }
 
+// Deprecated: Use [NewVZNetworkBlockDeviceStorageDeviceAttachment] instead.
+//
+//go:fix inline
+func NewNetworkBlockDeviceStorageDeviceAttachment() VZNetworkBlockDeviceStorageDeviceAttachment {
+	return NewVZNetworkBlockDeviceStorageDeviceAttachment()
+}
+
 // Creates a new network block device (NBD) storage attachment from an NDB
 // Uniform Resource Indicator (URI) represented as a URL that you provide.
 //
 // URL: The NBD’s URI represented as a URL.
 //
 // See: https://developer.apple.com/documentation/Virtualization/VZNetworkBlockDeviceStorageDeviceAttachment/init(url:)
-func NewNetworkBlockDeviceStorageDeviceAttachmentWithURLError(URL foundation.NSURL) (VZNetworkBlockDeviceStorageDeviceAttachment, error) {
+func NewVZNetworkBlockDeviceStorageDeviceAttachmentWithURLError(URL foundation.NSURL) (VZNetworkBlockDeviceStorageDeviceAttachment, error) {
 	var errorPtr objc.ID
 	instance := getVZNetworkBlockDeviceStorageDeviceAttachmentClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithURL:error:"), URL, unsafe.Pointer(&errorPtr))
@@ -204,6 +211,13 @@ func NewNetworkBlockDeviceStorageDeviceAttachmentWithURLError(URL foundation.NSU
 		return VZNetworkBlockDeviceStorageDeviceAttachment{}, objc.ErrInitFailed
 	}
 	return VZNetworkBlockDeviceStorageDeviceAttachmentFromID(rv), nil
+}
+
+// Deprecated: Use [NewVZNetworkBlockDeviceStorageDeviceAttachmentWithURLError] instead.
+//
+//go:fix inline
+func NewNetworkBlockDeviceStorageDeviceAttachmentWithURLError(URL foundation.NSURL) (VZNetworkBlockDeviceStorageDeviceAttachment, error) {
+	return NewVZNetworkBlockDeviceStorageDeviceAttachmentWithURLError(URL)
 }
 
 // Creates a new network block device storage attachment from an NBD Uniform
@@ -233,7 +247,7 @@ func NewNetworkBlockDeviceStorageDeviceAttachmentWithURLError(URL foundation.NSU
 // read-only.
 //
 // See: https://developer.apple.com/documentation/Virtualization/VZNetworkBlockDeviceStorageDeviceAttachment/init(url:timeout:isForcedReadOnly:synchronizationMode:)
-func NewNetworkBlockDeviceStorageDeviceAttachmentWithURLTimeoutForcedReadOnlySynchronizationModeError(URL foundation.NSURL, timeout foundation.NSTimeInterval, forcedReadOnly bool, synchronizationMode VZDiskSynchronizationMode) (VZNetworkBlockDeviceStorageDeviceAttachment, error) {
+func NewVZNetworkBlockDeviceStorageDeviceAttachmentWithURLTimeoutForcedReadOnlySynchronizationModeError(URL foundation.NSURL, timeout foundation.NSTimeInterval, forcedReadOnly bool, synchronizationMode VZDiskSynchronizationMode) (VZNetworkBlockDeviceStorageDeviceAttachment, error) {
 	var errorPtr objc.ID
 	instance := getVZNetworkBlockDeviceStorageDeviceAttachmentClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithURL:timeout:forcedReadOnly:synchronizationMode:error:"), URL, timeout, forcedReadOnly, synchronizationMode, unsafe.Pointer(&errorPtr))
@@ -245,6 +259,13 @@ func NewNetworkBlockDeviceStorageDeviceAttachmentWithURLTimeoutForcedReadOnlySyn
 		return VZNetworkBlockDeviceStorageDeviceAttachment{}, objc.ErrInitFailed
 	}
 	return VZNetworkBlockDeviceStorageDeviceAttachmentFromID(rv), nil
+}
+
+// Deprecated: Use [NewVZNetworkBlockDeviceStorageDeviceAttachmentWithURLTimeoutForcedReadOnlySynchronizationModeError] instead.
+//
+//go:fix inline
+func NewNetworkBlockDeviceStorageDeviceAttachmentWithURLTimeoutForcedReadOnlySynchronizationModeError(URL foundation.NSURL, timeout foundation.NSTimeInterval, forcedReadOnly bool, synchronizationMode VZDiskSynchronizationMode) (VZNetworkBlockDeviceStorageDeviceAttachment, error) {
+	return NewVZNetworkBlockDeviceStorageDeviceAttachmentWithURLTimeoutForcedReadOnlySynchronizationModeError(URL, timeout, forcedReadOnly, synchronizationMode)
 }
 
 // Creates a new network block device (NBD) storage attachment from an NDB
@@ -376,9 +397,9 @@ func (n VZNetworkBlockDeviceStorageDeviceAttachment) SynchronizationMode() VZDis
 // delegate method.
 //
 // See: https://developer.apple.com/documentation/Virtualization/VZNetworkBlockDeviceStorageDeviceAttachment/timeout
-func (n VZNetworkBlockDeviceStorageDeviceAttachment) Timeout() foundation.NSTimeInterval {
+func (n VZNetworkBlockDeviceStorageDeviceAttachment) Timeout() foundation.TimeInterval {
 	rv := objc.Send[foundation.NSTimeInterval](n.ID, objc.Sel("timeout"))
-	return foundation.NSTimeInterval(rv)
+	return foundation.TimeInterval(rv)
 }
 
 // The URL that refers to the NBD server to which the NBD client will connect.

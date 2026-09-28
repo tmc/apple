@@ -139,11 +139,25 @@ func NewFSProbeResult() FSProbeResult {
 	return rv
 }
 
+// Deprecated: Use [NewFSProbeResult] instead.
+//
+//go:fix inline
+func NewProbeResult() FSProbeResult {
+	return NewFSProbeResult()
+}
+
 // See: https://developer.apple.com/documentation/FSKit/FSProbeResult/init(coder:)
-func NewProbeResultWithCoder(coder foundation.INSCoder) FSProbeResult {
+func NewFSProbeResultWithCoder(coder foundation.INSCoder) FSProbeResult {
 	instance := getFSProbeResultClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return FSProbeResultFromID(rv)
+}
+
+// Deprecated: Use [NewFSProbeResultWithCoder] instead.
+//
+//go:fix inline
+func NewProbeResultWithCoder(coder foundation.INSCoder) FSProbeResult {
+	return NewFSProbeResultWithCoder(coder)
 }
 
 // See: https://developer.apple.com/documentation/FSKit/FSProbeResult/init(coder:)

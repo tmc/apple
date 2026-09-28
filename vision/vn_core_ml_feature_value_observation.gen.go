@@ -122,11 +122,25 @@ func NewVNCoreMLFeatureValueObservation() VNCoreMLFeatureValueObservation {
 	return rv
 }
 
+// Deprecated: Use [NewVNCoreMLFeatureValueObservation] instead.
+//
+//go:fix inline
+func NewCoreMLFeatureValueObservation() VNCoreMLFeatureValueObservation {
+	return NewVNCoreMLFeatureValueObservation()
+}
+
 // See: https://developer.apple.com/documentation/Vision/VNObservation/init(coder:)
-func NewCoreMLFeatureValueObservationWithCoder(coder foundation.INSCoder) VNCoreMLFeatureValueObservation {
+func NewVNCoreMLFeatureValueObservationWithCoder(coder foundation.INSCoder) VNCoreMLFeatureValueObservation {
 	instance := getVNCoreMLFeatureValueObservationClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return VNCoreMLFeatureValueObservationFromID(rv)
+}
+
+// Deprecated: Use [NewVNCoreMLFeatureValueObservationWithCoder] instead.
+//
+//go:fix inline
+func NewCoreMLFeatureValueObservationWithCoder(coder foundation.INSCoder) VNCoreMLFeatureValueObservation {
+	return NewVNCoreMLFeatureValueObservationWithCoder(coder)
 }
 
 // The feature result of a [VNCoreMLRequest] that outputs neither a

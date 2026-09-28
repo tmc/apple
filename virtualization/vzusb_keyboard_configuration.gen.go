@@ -87,3 +87,10 @@ func NewVZUSBKeyboardConfiguration() VZUSBKeyboardConfiguration {
 	rv := objc.Send[VZUSBKeyboardConfiguration](objc.ID(class.class), objc.Sel("new"))
 	return rv
 }
+
+// Deprecated: Use [NewVZUSBKeyboardConfiguration] instead.
+//
+//go:fix inline
+func NewUSBKeyboardConfiguration() VZUSBKeyboardConfiguration {
+	return NewVZUSBKeyboardConfiguration()
+}

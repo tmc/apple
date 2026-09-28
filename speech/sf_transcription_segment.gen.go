@@ -82,6 +82,10 @@ func (sc SFTranscriptionSegmentClass) Alloc() SFTranscriptionSegment {
 //   - [SFTranscriptionSegment.Timestamp]: The start time of the segment in the processed audio stream.
 //   - [SFTranscriptionSegment.Duration]: The number of seconds it took for the user to speak the utterance represented by the segment.
 //
+// # Deprecated
+//
+//   - [SFTranscriptionSegment.VoiceAnalytics]: An analysis of the transcription segment’s vocal properties.
+//
 // See: https://developer.apple.com/documentation/Speech/SFTranscriptionSegment
 type SFTranscriptionSegment struct {
 	objectivec.Object
@@ -115,6 +119,10 @@ func SFTranscriptionSegmentFromID(id objc.ID) SFTranscriptionSegment {
 //   - [ISFTranscriptionSegment.Timestamp]: The start time of the segment in the processed audio stream.
 //   - [ISFTranscriptionSegment.Duration]: The number of seconds it took for the user to speak the utterance represented by the segment.
 //
+// # Deprecated
+//
+//   - [ISFTranscriptionSegment.VoiceAnalytics]: An analysis of the transcription segment’s vocal properties.
+//
 // See: https://developer.apple.com/documentation/Speech/SFTranscriptionSegment
 type ISFTranscriptionSegment interface {
 	objectivec.IObject
@@ -124,7 +132,7 @@ type ISFTranscriptionSegment interface {
 	// The string representation of the utterance in the transcription segment.
 	Substring() string
 	// The range information for the transcription segment’s substring, relative to the overall transcription.
-	SubstringRange() foundation.NSRange
+	SubstringRange() foundation.Range
 	// An array of alternate interpretations of the utterance in the transcription segment.
 	AlternativeSubstrings() []string
 
@@ -136,9 +144,14 @@ type ISFTranscriptionSegment interface {
 	// Topic: Getting audio timing information
 
 	// The start time of the segment in the processed audio stream.
-	Timestamp() foundation.NSTimeInterval
+	Timestamp() foundation.TimeInterval
 	// The number of seconds it took for the user to speak the utterance represented by the segment.
-	Duration() foundation.NSTimeInterval
+	Duration() foundation.TimeInterval
+
+	// Topic: Deprecated
+
+	// An analysis of the transcription segment’s vocal properties.
+	VoiceAnalytics() ISFVoiceAnalytics
 
 	EncodeWithCoder(coder foundation.INSCoder)
 }
@@ -160,6 +173,13 @@ func NewSFTranscriptionSegment() SFTranscriptionSegment {
 	class := getSFTranscriptionSegmentClass()
 	rv := objc.Send[SFTranscriptionSegment](objc.ID(class.class), objc.Sel("new"))
 	return rv
+}
+
+// Deprecated: Use [NewSFTranscriptionSegment] instead.
+//
+//go:fix inline
+func NewTranscriptionSegment() SFTranscriptionSegment {
+	return NewSFTranscriptionSegment()
 }
 
 func (t SFTranscriptionSegment) EncodeWithCoder(coder foundation.INSCoder) {
@@ -184,9 +204,9 @@ func (t SFTranscriptionSegment) Substring() string {
 // containing this segment.
 //
 // See: https://developer.apple.com/documentation/Speech/SFTranscriptionSegment/substringRange
-func (t SFTranscriptionSegment) SubstringRange() foundation.NSRange {
+func (t SFTranscriptionSegment) SubstringRange() foundation.Range {
 	rv := objc.Send[foundation.NSRange](t.ID, objc.Sel("substringRange"))
-	return foundation.NSRange(rv)
+	return foundation.Range(rv)
 }
 
 // An array of alternate interpretations of the utterance in the transcription
@@ -227,9 +247,9 @@ func (t SFTranscriptionSegment) Confidence() float32 {
 // equal to `1.0`.
 //
 // See: https://developer.apple.com/documentation/Speech/SFTranscriptionSegment/timestamp
-func (t SFTranscriptionSegment) Timestamp() foundation.NSTimeInterval {
+func (t SFTranscriptionSegment) Timestamp() foundation.TimeInterval {
 	rv := objc.Send[foundation.NSTimeInterval](t.ID, objc.Sel("timestamp"))
-	return foundation.NSTimeInterval(rv)
+	return foundation.TimeInterval(rv)
 }
 
 // The number of seconds it took for the user to speak the utterance
@@ -244,7 +264,15 @@ func (t SFTranscriptionSegment) Timestamp() foundation.NSTimeInterval {
 // to say `“time”` in the transcription of `“What time is it?"`.
 //
 // See: https://developer.apple.com/documentation/Speech/SFTranscriptionSegment/duration
-func (t SFTranscriptionSegment) Duration() foundation.NSTimeInterval {
+func (t SFTranscriptionSegment) Duration() foundation.TimeInterval {
 	rv := objc.Send[foundation.NSTimeInterval](t.ID, objc.Sel("duration"))
-	return foundation.NSTimeInterval(rv)
+	return foundation.TimeInterval(rv)
+}
+
+// An analysis of the transcription segment’s vocal properties.
+//
+// See: https://developer.apple.com/documentation/Speech/SFTranscriptionSegment/voiceAnalytics
+func (t SFTranscriptionSegment) VoiceAnalytics() ISFVoiceAnalytics {
+	rv := objc.Send[objc.ID](t.ID, objc.Sel("voiceAnalytics"))
+	return SFVoiceAnalyticsFromID(objc.ID(rv))
 }

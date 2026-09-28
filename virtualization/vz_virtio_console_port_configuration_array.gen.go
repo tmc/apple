@@ -125,6 +125,13 @@ func NewVZVirtioConsolePortConfigurationArray() VZVirtioConsolePortConfiguration
 	return rv
 }
 
+// Deprecated: Use [NewVZVirtioConsolePortConfigurationArray] instead.
+//
+//go:fix inline
+func NewVirtioConsolePortConfigurationArray() VZVirtioConsolePortConfigurationArray {
+	return NewVZVirtioConsolePortConfigurationArray()
+}
+
 // Returns the Virtio console port configuration as the specified index.
 //
 // portIndex: The index of the configuration to retrieve.

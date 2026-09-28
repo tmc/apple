@@ -57,7 +57,6 @@ import (
 // shared cache as bundles.
 var frameworkPaths = []string{
 	"/System/Library/Frameworks/DeviceCheck.framework/DeviceCheck",
-	"/usr/lib/libDeviceCheck.dylib",
 }
 
 // frameworkHandle is the handle to the loaded framework.

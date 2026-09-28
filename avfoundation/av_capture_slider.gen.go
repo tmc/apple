@@ -164,6 +164,13 @@ func NewAVCaptureSlider() AVCaptureSlider {
 	return rv
 }
 
+// Deprecated: Use [NewAVCaptureSlider] instead.
+//
+//go:fix inline
+func NewCaptureSlider() AVCaptureSlider {
+	return NewAVCaptureSlider()
+}
+
 // Creates a continuous slider control that selects a value from a bounded
 // range.
 //
@@ -181,10 +188,17 @@ func NewAVCaptureSlider() AVCaptureSlider {
 // the specified range.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVCaptureSlider/initWithLocalizedTitle:symbolName:minValue:maxValue:
-func NewCaptureSliderWithLocalizedTitleSymbolNameMinValueMaxValue(localizedTitle string, symbolName string, minValue float32, maxValue float32) AVCaptureSlider {
+func NewAVCaptureSliderWithLocalizedTitleSymbolNameMinValueMaxValue(localizedTitle string, symbolName string, minValue float32, maxValue float32) AVCaptureSlider {
 	instance := getAVCaptureSliderClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithLocalizedTitle:symbolName:minValue:maxValue:"), objc.String(localizedTitle), objc.String(symbolName), minValue, maxValue)
 	return AVCaptureSliderFromID(rv)
+}
+
+// Deprecated: Use [NewAVCaptureSliderWithLocalizedTitleSymbolNameMinValueMaxValue] instead.
+//
+//go:fix inline
+func NewCaptureSliderWithLocalizedTitleSymbolNameMinValueMaxValue(localizedTitle string, symbolName string, minValue float32, maxValue float32) AVCaptureSlider {
+	return NewAVCaptureSliderWithLocalizedTitleSymbolNameMinValueMaxValue(localizedTitle, symbolName, minValue, maxValue)
 }
 
 // Creates a discrete slider control that selects a stepped value from a
@@ -209,10 +223,17 @@ func NewCaptureSliderWithLocalizedTitleSymbolNameMinValueMaxValue(localizedTitle
 // See: https://developer.apple.com/documentation/AVFoundation/AVCaptureSlider/initWithLocalizedTitle:symbolName:minValue:maxValue:step:
 //
 // [invalidArgumentException]: https://developer.apple.com/documentation/Foundation/NSExceptionName/invalidArgumentException
-func NewCaptureSliderWithLocalizedTitleSymbolNameMinValueMaxValueStep(localizedTitle string, symbolName string, minValue float32, maxValue float32, step float32) AVCaptureSlider {
+func NewAVCaptureSliderWithLocalizedTitleSymbolNameMinValueMaxValueStep(localizedTitle string, symbolName string, minValue float32, maxValue float32, step float32) AVCaptureSlider {
 	instance := getAVCaptureSliderClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithLocalizedTitle:symbolName:minValue:maxValue:step:"), objc.String(localizedTitle), objc.String(symbolName), minValue, maxValue, step)
 	return AVCaptureSliderFromID(rv)
+}
+
+// Deprecated: Use [NewAVCaptureSliderWithLocalizedTitleSymbolNameMinValueMaxValueStep] instead.
+//
+//go:fix inline
+func NewCaptureSliderWithLocalizedTitleSymbolNameMinValueMaxValueStep(localizedTitle string, symbolName string, minValue float32, maxValue float32, step float32) AVCaptureSlider {
+	return NewAVCaptureSliderWithLocalizedTitleSymbolNameMinValueMaxValueStep(localizedTitle, symbolName, minValue, maxValue, step)
 }
 
 // Creates a discrete slider control that selects a value from a list.
@@ -229,10 +250,17 @@ func NewCaptureSliderWithLocalizedTitleSymbolNameMinValueMaxValueStep(localizedT
 // of values.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVCaptureSlider/initWithLocalizedTitle:symbolName:values:
-func NewCaptureSliderWithLocalizedTitleSymbolNameValues(localizedTitle string, symbolName string, values []foundation.NSNumber) AVCaptureSlider {
+func NewAVCaptureSliderWithLocalizedTitleSymbolNameValues(localizedTitle string, symbolName string, values []foundation.NSNumber) AVCaptureSlider {
 	instance := getAVCaptureSliderClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithLocalizedTitle:symbolName:values:"), objc.String(localizedTitle), objc.String(symbolName), objectivec.IObjectSliceToNSArray(values))
 	return AVCaptureSliderFromID(rv)
+}
+
+// Deprecated: Use [NewAVCaptureSliderWithLocalizedTitleSymbolNameValues] instead.
+//
+//go:fix inline
+func NewCaptureSliderWithLocalizedTitleSymbolNameValues(localizedTitle string, symbolName string, values []foundation.NSNumber) AVCaptureSlider {
+	return NewAVCaptureSliderWithLocalizedTitleSymbolNameValues(localizedTitle, symbolName, values)
 }
 
 // Creates a continuous slider control that selects a value from a bounded

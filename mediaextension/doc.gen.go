@@ -100,7 +100,6 @@ import (
 // shared cache as bundles.
 var frameworkPaths = []string{
 	"/System/Library/Frameworks/MediaExtension.framework/MediaExtension",
-	"/usr/lib/libMediaExtension.dylib",
 }
 
 // frameworkHandle is the handle to the loaded framework.

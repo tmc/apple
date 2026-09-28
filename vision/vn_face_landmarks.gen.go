@@ -109,11 +109,25 @@ func NewVNFaceLandmarks() VNFaceLandmarks {
 	return rv
 }
 
+// Deprecated: Use [NewVNFaceLandmarks] instead.
+//
+//go:fix inline
+func NewFaceLandmarks() VNFaceLandmarks {
+	return NewVNFaceLandmarks()
+}
+
 // See: https://developer.apple.com/documentation/Vision/VNFaceLandmarks/init(coder:)
-func NewFaceLandmarksWithCoder(coder foundation.INSCoder) VNFaceLandmarks {
+func NewVNFaceLandmarksWithCoder(coder foundation.INSCoder) VNFaceLandmarks {
 	instance := getVNFaceLandmarksClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return VNFaceLandmarksFromID(rv)
+}
+
+// Deprecated: Use [NewVNFaceLandmarksWithCoder] instead.
+//
+//go:fix inline
+func NewFaceLandmarksWithCoder(coder foundation.INSCoder) VNFaceLandmarks {
+	return NewVNFaceLandmarksWithCoder(coder)
 }
 
 // See: https://developer.apple.com/documentation/Vision/VNFaceLandmarks/init(coder:)

@@ -146,6 +146,13 @@ func NewICDeviceBrowser() ICDeviceBrowser {
 	return rv
 }
 
+// Deprecated: Use [NewICDeviceBrowser] instead.
+//
+//go:fix inline
+func NewDeviceBrowser() ICDeviceBrowser {
+	return NewICDeviceBrowser()
+}
+
 // Tells the delegate to start looking for devices.
 //
 // # Discussion

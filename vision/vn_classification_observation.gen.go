@@ -134,11 +134,25 @@ func NewVNClassificationObservation() VNClassificationObservation {
 	return rv
 }
 
+// Deprecated: Use [NewVNClassificationObservation] instead.
+//
+//go:fix inline
+func NewClassificationObservation() VNClassificationObservation {
+	return NewVNClassificationObservation()
+}
+
 // See: https://developer.apple.com/documentation/Vision/VNObservation/init(coder:)
-func NewClassificationObservationWithCoder(coder foundation.INSCoder) VNClassificationObservation {
+func NewVNClassificationObservationWithCoder(coder foundation.INSCoder) VNClassificationObservation {
 	instance := getVNClassificationObservationClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return VNClassificationObservationFromID(rv)
+}
+
+// Deprecated: Use [NewVNClassificationObservationWithCoder] instead.
+//
+//go:fix inline
+func NewClassificationObservationWithCoder(coder foundation.INSCoder) VNClassificationObservation {
+	return NewVNClassificationObservationWithCoder(coder)
 }
 
 // Determines whether the observation for a specific recall has a minimum

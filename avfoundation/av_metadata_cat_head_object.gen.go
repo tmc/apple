@@ -88,3 +88,10 @@ func NewAVMetadataCatHeadObject() AVMetadataCatHeadObject {
 	rv := objc.Send[AVMetadataCatHeadObject](objc.ID(class.class), objc.Sel("new"))
 	return rv
 }
+
+// Deprecated: Use [NewAVMetadataCatHeadObject] instead.
+//
+//go:fix inline
+func NewMetadataCatHeadObject() AVMetadataCatHeadObject {
+	return NewAVMetadataCatHeadObject()
+}

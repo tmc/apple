@@ -176,9 +176,12 @@ type OSSystemExtensionRequestDelegateConfig struct {
 
 // NewOSSystemExtensionRequestDelegate creates an Objective-C object implementing the [OSSystemExtensionRequestDelegate] protocol.
 //
-// Each call registers a unique Objective-C class containing only the methods
-// set in config. This means [NSObject.RespondsToSelector] works correctly
-// for optional delegate methods — only non-nil callbacks are registered.
+// The object implements only the methods set in config, so
+// [NSObject.RespondsToSelector] reports optional delegate methods
+// accurately. Objects with the same set of methods share one Objective-C
+// class, registered on first use, so creating many of them costs no
+// class or callback registration. The caller owns the returned object;
+// config is dropped when it deallocates.
 //
 // The returned [OSSystemExtensionRequestDelegateObject] satisfies the [OSSystemExtensionRequestDelegate] interface
 // and can be passed directly to SetDelegate and similar methods.
@@ -187,120 +190,120 @@ type OSSystemExtensionRequestDelegateConfig struct {
 //
 // [Apple Documentation]: https://developer.apple.com/documentation/systemextensions/ossystemextensionrequestdelegate
 func NewOSSystemExtensionRequestDelegate(config OSSystemExtensionRequestDelegateConfig) OSSystemExtensionRequestDelegateObject {
-	n := delegateClassCounter.Add(1)
-	className := fmt.Sprintf("GoOSSystemExtensionRequestDelegate_%d", n)
-
-	var methods []objc.MethodDef
-
-	if config.RequestDidFinishWithResult != nil {
-		fn := config.RequestDidFinishWithResult
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("request:didFinishWithResult:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, requestID objc.ID, result OSSystemExtensionRequestResult) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("OSSystemExtensionRequestDelegate", "request:didFinishWithResult:")
-					}
-				}()
-				request := OSSystemExtensionRequestFromID(requestID)
-				fn(request, result)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.RequestDidFailWithError != nil {
-		fn := config.RequestDidFailWithError
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("request:didFailWithError:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, requestID objc.ID, error_ID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("OSSystemExtensionRequestDelegate", "request:didFailWithError:")
-					}
-				}()
-				request := OSSystemExtensionRequestFromID(requestID)
-				error_ := foundation.NSErrorFromID(error_ID)
-				fn(request, error_)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.RequestNeedsUserApproval != nil {
-		fn := config.RequestNeedsUserApproval
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("requestNeedsUserApproval:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, requestID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("OSSystemExtensionRequestDelegate", "requestNeedsUserApproval:")
-					}
-				}()
-				request := OSSystemExtensionRequestFromID(requestID)
-				fn(request)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.RequestActionForReplacingExtensionWithExtension != nil {
-		fn := config.RequestActionForReplacingExtensionWithExtension
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("request:actionForReplacingExtension:withExtension:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, requestID objc.ID, existingID objc.ID, extID objc.ID) OSSystemExtensionReplacementAction {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("OSSystemExtensionRequestDelegate", "request:actionForReplacingExtension:withExtension:")
-					}
-				}()
-				request := OSSystemExtensionRequestFromID(requestID)
-				existing := OSSystemExtensionPropertiesFromID(existingID)
-				ext := OSSystemExtensionPropertiesFromID(extID)
-				_delegateResult := fn(request, existing, ext)
-				_delegateDone = true
-				return _delegateResult
-			},
-		})
-	}
-
-	nsObjectClass := objc.GetClass("NSObject")
-	proto := objc.GetProtocol("OSSystemExtensionRequestDelegate")
-
-	var protocols []*objc.Protocol
-	if proto != nil {
-		protocols = append(protocols, proto)
-	}
-
-	cls, err := objc.RegisterClass(className, nsObjectClass, protocols, nil, methods)
+	instance, err := delegateClassOSSystemExtensionRequestDelegate.New(&config, []bool{
+		config.RequestDidFinishWithResult != nil,
+		config.RequestDidFailWithError != nil,
+		config.RequestNeedsUserApproval != nil,
+		config.RequestActionForReplacingExtensionWithExtension != nil,
+	})
 	if err != nil {
-		panic(fmt.Sprintf("NewOSSystemExtensionRequestDelegate: RegisterClass %s: %v", className, err))
+		panic(fmt.Sprintf("NewOSSystemExtensionRequestDelegate: %v", err))
 	}
-
-	instance := objc.ID(cls).Send(objc.RegisterName("alloc")).Send(objc.RegisterName("init"))
 	return OSSystemExtensionRequestDelegateObjectFromID(instance)
 }
+
+// delegateClassOSSystemExtensionRequestDelegate holds the Objective-C classes behind
+// [NewOSSystemExtensionRequestDelegate]. Its methods are shared by every object and find the
+// object's [OSSystemExtensionRequestDelegateConfig] with [objc.DelegateConfig].
+var delegateClassOSSystemExtensionRequestDelegate = objc.NewDelegateClass("OSSystemExtensionRequestDelegate",
+	objc.DelegateMethod{
+		Selector: "request:didFinishWithResult:",
+		Fn: func(self objc.ID, _cmd objc.SEL, requestID objc.ID, result OSSystemExtensionRequestResult) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*OSSystemExtensionRequestDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.RequestDidFinishWithResult == nil {
+				return
+			}
+			fn := _delegateConfig.RequestDidFinishWithResult
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("OSSystemExtensionRequestDelegate", "request:didFinishWithResult:")
+				}
+			}()
+			request := OSSystemExtensionRequestFromID(requestID)
+			fn(request, result)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "request:didFailWithError:",
+		Fn: func(self objc.ID, _cmd objc.SEL, requestID objc.ID, error_ID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*OSSystemExtensionRequestDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.RequestDidFailWithError == nil {
+				return
+			}
+			fn := _delegateConfig.RequestDidFailWithError
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("OSSystemExtensionRequestDelegate", "request:didFailWithError:")
+				}
+			}()
+			request := OSSystemExtensionRequestFromID(requestID)
+			error_ := foundation.NSErrorFromID(error_ID)
+			fn(request, error_)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "requestNeedsUserApproval:",
+		Fn: func(self objc.ID, _cmd objc.SEL, requestID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*OSSystemExtensionRequestDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.RequestNeedsUserApproval == nil {
+				return
+			}
+			fn := _delegateConfig.RequestNeedsUserApproval
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("OSSystemExtensionRequestDelegate", "requestNeedsUserApproval:")
+				}
+			}()
+			request := OSSystemExtensionRequestFromID(requestID)
+			fn(request)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "request:actionForReplacingExtension:withExtension:",
+		Fn: func(self objc.ID, _cmd objc.SEL, requestID objc.ID, existingID objc.ID, extID objc.ID) (_delegateResult OSSystemExtensionReplacementAction) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*OSSystemExtensionRequestDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.RequestActionForReplacingExtensionWithExtension == nil {
+				return
+			}
+			fn := _delegateConfig.RequestActionForReplacingExtensionWithExtension
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("OSSystemExtensionRequestDelegate", "request:actionForReplacingExtension:withExtension:")
+				}
+			}()
+			request := OSSystemExtensionRequestFromID(requestID)
+			existing := OSSystemExtensionPropertiesFromID(existingID)
+			ext := OSSystemExtensionPropertiesFromID(extID)
+			_delegateResult = fn(request, existing, ext)
+			_delegateDone = true
+			return _delegateResult
+		},
+	},
+)

@@ -127,6 +127,13 @@ func NewAVSynchronizedLayer() AVSynchronizedLayer {
 	return rv
 }
 
+// Deprecated: Use [NewAVSynchronizedLayer] instead.
+//
+//go:fix inline
+func NewSynchronizedLayer() AVSynchronizedLayer {
+	return NewAVSynchronizedLayer()
+}
+
 // Creates a new synchronized layer with timing synchronized with a given
 // player item.
 //
@@ -137,9 +144,16 @@ func NewAVSynchronizedLayer() AVSynchronizedLayer {
 // A new synchronized layer with timing synchronized with `playerItem`.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVSynchronizedLayer/init(playerItem:)
-func NewSynchronizedLayerWithPlayerItem(playerItem IAVPlayerItem) AVSynchronizedLayer {
+func NewAVSynchronizedLayerWithPlayerItem(playerItem IAVPlayerItem) AVSynchronizedLayer {
 	rv := objc.Send[objc.ID](objc.ID(getAVSynchronizedLayerClass().class), objc.Sel("synchronizedLayerWithPlayerItem:"), playerItem)
 	return AVSynchronizedLayerFromID(rv)
+}
+
+// Deprecated: Use [NewAVSynchronizedLayerWithPlayerItem] instead.
+//
+//go:fix inline
+func NewSynchronizedLayerWithPlayerItem(playerItem IAVPlayerItem) AVSynchronizedLayer {
+	return NewAVSynchronizedLayerWithPlayerItem(playerItem)
 }
 
 // The player item to which the timing of the layer is synchronized.

@@ -109,13 +109,27 @@ func NewAVPlayerVideoOutput() AVPlayerVideoOutput {
 	return rv
 }
 
+// Deprecated: Use [NewAVPlayerVideoOutput] instead.
+//
+//go:fix inline
+func NewPlayerVideoOutput() AVPlayerVideoOutput {
+	return NewAVPlayerVideoOutput()
+}
+
 // Creates a video output from a specification.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVPlayerVideoOutput/init(specification:)
-func NewPlayerVideoOutputWithSpecification(specification IAVVideoOutputSpecification) AVPlayerVideoOutput {
+func NewAVPlayerVideoOutputWithSpecification(specification IAVVideoOutputSpecification) AVPlayerVideoOutput {
 	instance := getAVPlayerVideoOutputClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithSpecification:"), specification)
 	return AVPlayerVideoOutputFromID(rv)
+}
+
+// Deprecated: Use [NewAVPlayerVideoOutputWithSpecification] instead.
+//
+//go:fix inline
+func NewPlayerVideoOutputWithSpecification(specification IAVVideoOutputSpecification) AVPlayerVideoOutput {
+	return NewAVPlayerVideoOutputWithSpecification(specification)
 }
 
 // Creates a video output from a specification.

@@ -85,6 +85,13 @@ func NewLAAuthenticationRequirement() LAAuthenticationRequirement {
 	return rv
 }
 
+// Deprecated: Use [NewLAAuthenticationRequirement] instead.
+//
+//go:fix inline
+func NewAuthenticationRequirement() LAAuthenticationRequirement {
+	return NewLAAuthenticationRequirement()
+}
+
 // Creates a requirement that requires biometric authentication or a fallback
 // requirement that you specify.
 //

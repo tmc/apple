@@ -54,19 +54,21 @@ func (ac AVAssetDownloadTaskClass) Alloc() AVAssetDownloadTask {
 // # Accessing task information
 //
 //   - [AVAssetDownloadTask.URLAsset]: The asset that this task downloads.
+//   - [AVAssetDownloadTask.LoadedTimeRanges]: The time ranges of the downloaded media that are ready for playback.
+//   - [AVAssetDownloadTask.Options]: The configuration options for the task.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVAssetDownloadTask
 //
 // [URLSessionTask]: https://developer.apple.com/documentation/Foundation/URLSessionTask
 type AVAssetDownloadTask struct {
-	foundation.NSURLSessionTask
+	foundation.URLSessionTask
 }
 
 // AVAssetDownloadTaskFromID constructs a [AVAssetDownloadTask] from an objc.ID.
 //
 // A session used to download HTTP Live Streaming assets.
 func AVAssetDownloadTaskFromID(id objc.ID) AVAssetDownloadTask {
-	return AVAssetDownloadTask{NSURLSessionTask: foundation.NSURLSessionTaskFromID(id)}
+	return AVAssetDownloadTask{URLSessionTask: foundation.URLSessionTaskFromID(id)}
 }
 
 // NOTE: AVAssetDownloadTask adopts protocols; skip strict compile-time interface assertion.
@@ -77,15 +79,21 @@ func AVAssetDownloadTaskFromID(id objc.ID) AVAssetDownloadTask {
 // # Accessing task information
 //
 //   - [IAVAssetDownloadTask.URLAsset]: The asset that this task downloads.
+//   - [IAVAssetDownloadTask.LoadedTimeRanges]: The time ranges of the downloaded media that are ready for playback.
+//   - [IAVAssetDownloadTask.Options]: The configuration options for the task.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVAssetDownloadTask
 type IAVAssetDownloadTask interface {
-	foundation.INSURLSessionTask
+	foundation.IURLSessionTask
 
 	// Topic: Accessing task information
 
 	// The asset that this task downloads.
 	URLAsset() IAVURLAsset
+	// The time ranges of the downloaded media that are ready for playback.
+	LoadedTimeRanges() []foundation.NSValue
+	// The configuration options for the task.
+	Options() foundation.INSDictionary
 }
 
 // Init initializes the instance.
@@ -107,10 +115,39 @@ func NewAVAssetDownloadTask() AVAssetDownloadTask {
 	return rv
 }
 
+// Deprecated: Use [NewAVAssetDownloadTask] instead.
+//
+//go:fix inline
+func NewAssetDownloadTask() AVAssetDownloadTask {
+	return NewAVAssetDownloadTask()
+}
+
 // The asset that this task downloads.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVAssetDownloadTask/urlAsset
 func (a AVAssetDownloadTask) URLAsset() IAVURLAsset {
 	rv := objc.Send[objc.ID](a.ID, objc.Sel("URLAsset"))
 	return AVURLAssetFromID(objc.ID(rv))
+}
+
+// The time ranges of the downloaded media that are ready for playback.
+//
+// # Discussion
+//
+// The time ranges that this property provides may be discontinuous.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVAssetDownloadTask/loadedTimeRanges
+func (a AVAssetDownloadTask) LoadedTimeRanges() []foundation.NSValue {
+	rv := objc.Send[[]objc.ID](a.ID, objc.Sel("loadedTimeRanges"))
+	return objc.ConvertSlice(rv, func(id objc.ID) foundation.NSValue {
+		return foundation.NSValueFromID(id)
+	})
+}
+
+// The configuration options for the task.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVAssetDownloadTask/options
+func (a AVAssetDownloadTask) Options() foundation.INSDictionary {
+	rv := objc.Send[objc.ID](a.ID, objc.Sel("options"))
+	return foundation.NSDictionaryFromID(objc.ID(rv))
 }

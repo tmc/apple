@@ -154,6 +154,13 @@ func NewAVSampleBufferRequest() AVSampleBufferRequest {
 	return rv
 }
 
+// Deprecated: Use [NewAVSampleBufferRequest] instead.
+//
+//go:fix inline
+func NewSampleBufferRequest() AVSampleBufferRequest {
+	return NewAVSampleBufferRequest()
+}
+
 // Creates a newly allocated sample buffer request with the specified sample
 // cursor.
 //
@@ -164,10 +171,17 @@ func NewAVSampleBufferRequest() AVSampleBufferRequest {
 // An initialized [AVSampleBufferRequest] instance.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVSampleBufferRequest/init(start:)
-func NewSampleBufferRequestWithStartCursor(startCursor IAVSampleCursor) AVSampleBufferRequest {
+func NewAVSampleBufferRequestWithStartCursor(startCursor IAVSampleCursor) AVSampleBufferRequest {
 	instance := getAVSampleBufferRequestClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithStartCursor:"), startCursor)
 	return AVSampleBufferRequestFromID(rv)
+}
+
+// Deprecated: Use [NewAVSampleBufferRequestWithStartCursor] instead.
+//
+//go:fix inline
+func NewSampleBufferRequestWithStartCursor(startCursor IAVSampleCursor) AVSampleBufferRequest {
+	return NewAVSampleBufferRequestWithStartCursor(startCursor)
 }
 
 // Creates a newly allocated sample buffer request with the specified sample

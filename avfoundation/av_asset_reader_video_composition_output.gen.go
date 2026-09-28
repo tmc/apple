@@ -138,6 +138,13 @@ func NewAVAssetReaderVideoCompositionOutput() AVAssetReaderVideoCompositionOutpu
 	return rv
 }
 
+// Deprecated: Use [NewAVAssetReaderVideoCompositionOutput] instead.
+//
+//go:fix inline
+func NewAssetReaderVideoCompositionOutput() AVAssetReaderVideoCompositionOutput {
+	return NewAVAssetReaderVideoCompositionOutput()
+}
+
 // Creates an object that reads composited video frames from the specified
 // video tracks.
 //
@@ -150,10 +157,17 @@ func NewAVAssetReaderVideoCompositionOutput() AVAssetReaderVideoCompositionOutpu
 // See: https://developer.apple.com/documentation/AVFoundation/AVAssetReaderVideoCompositionOutput/init(videoTracks:videoSettings:)
 //
 // [video]: https://developer.apple.com/documentation/AVFoundation/AVMediaType/video
-func NewAssetReaderVideoCompositionOutputWithVideoTracksVideoSettings(videoTracks []AVAssetTrack, videoSettings foundation.INSDictionary) AVAssetReaderVideoCompositionOutput {
+func NewAVAssetReaderVideoCompositionOutputWithVideoTracksVideoSettings(videoTracks []AVAssetTrack, videoSettings foundation.INSDictionary) AVAssetReaderVideoCompositionOutput {
 	instance := getAVAssetReaderVideoCompositionOutputClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithVideoTracks:videoSettings:"), objectivec.IObjectSliceToNSArray(videoTracks), videoSettings)
 	return AVAssetReaderVideoCompositionOutputFromID(rv)
+}
+
+// Deprecated: Use [NewAVAssetReaderVideoCompositionOutputWithVideoTracksVideoSettings] instead.
+//
+//go:fix inline
+func NewAssetReaderVideoCompositionOutputWithVideoTracksVideoSettings(videoTracks []AVAssetTrack, videoSettings foundation.INSDictionary) AVAssetReaderVideoCompositionOutput {
+	return NewAVAssetReaderVideoCompositionOutputWithVideoTracksVideoSettings(videoTracks, videoSettings)
 }
 
 // Creates an object that reads composited video frames from the specified

@@ -194,6 +194,13 @@ func NewAVAssetReaderTrackOutput() AVAssetReaderTrackOutput {
 	return rv
 }
 
+// Deprecated: Use [NewAVAssetReaderTrackOutput] instead.
+//
+//go:fix inline
+func NewAssetReaderTrackOutput() AVAssetReaderTrackOutput {
+	return NewAVAssetReaderTrackOutput()
+}
+
 // Creates an object that reads media data from an asset track.
 //
 // track: The track from which to read media samples.
@@ -210,10 +217,17 @@ func NewAVAssetReaderTrackOutput() AVAssetReaderTrackOutput {
 // [Audio settings]: https://developer.apple.com/documentation/AVFoundation/audio-settings
 // [CVPixelBuffer]: https://developer.apple.com/documentation/CoreVideo/CVPixelBuffer
 // [Video settings]: https://developer.apple.com/documentation/AVFoundation/video-settings
-func NewAssetReaderTrackOutputWithTrackOutputSettings(track IAVAssetTrack, outputSettings foundation.INSDictionary) AVAssetReaderTrackOutput {
+func NewAVAssetReaderTrackOutputWithTrackOutputSettings(track IAVAssetTrack, outputSettings foundation.INSDictionary) AVAssetReaderTrackOutput {
 	instance := getAVAssetReaderTrackOutputClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithTrack:outputSettings:"), track, outputSettings)
 	return AVAssetReaderTrackOutputFromID(rv)
+}
+
+// Deprecated: Use [NewAVAssetReaderTrackOutputWithTrackOutputSettings] instead.
+//
+//go:fix inline
+func NewAssetReaderTrackOutputWithTrackOutputSettings(track IAVAssetTrack, outputSettings foundation.INSDictionary) AVAssetReaderTrackOutput {
+	return NewAVAssetReaderTrackOutputWithTrackOutputSettings(track, outputSettings)
 }
 
 // Creates an object that reads media data from an asset track.

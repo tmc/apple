@@ -157,6 +157,13 @@ func NewVZMacAuxiliaryStorage() VZMacAuxiliaryStorage {
 	return rv
 }
 
+// Deprecated: Use [NewVZMacAuxiliaryStorage] instead.
+//
+//go:fix inline
+func NewMacAuxiliaryStorage() VZMacAuxiliaryStorage {
+	return NewVZMacAuxiliaryStorage()
+}
+
 // Creates an initialized Mac auxiliary storage instance that describes a
 // specific hardware model at a URL you specify.
 //
@@ -184,7 +191,7 @@ func NewVZMacAuxiliaryStorage() VZMacAuxiliaryStorage {
 // See: https://developer.apple.com/documentation/Virtualization/VZMacAuxiliaryStorage/init(creatingStorageAt:hardwareModel:options:)
 //
 // [VZMacAuxiliaryStorage.InitializationOptions]: https://developer.apple.com/documentation/Virtualization/VZMacAuxiliaryStorage/InitializationOptions
-func NewMacAuxiliaryStorageCreatingStorageAtURLHardwareModelOptionsError(URL foundation.NSURL, hardwareModel IVZMacHardwareModel, options VZMacAuxiliaryStorageInitializationOptions) (VZMacAuxiliaryStorage, error) {
+func NewVZMacAuxiliaryStorageCreatingStorageAtURLHardwareModelOptionsError(URL foundation.NSURL, hardwareModel IVZMacHardwareModel, options VZMacAuxiliaryStorageInitializationOptions) (VZMacAuxiliaryStorage, error) {
 	var errorPtr objc.ID
 	instance := getVZMacAuxiliaryStorageClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initCreatingStorageAtURL:hardwareModel:options:error:"), URL, hardwareModel, options, unsafe.Pointer(&errorPtr))
@@ -196,6 +203,13 @@ func NewMacAuxiliaryStorageCreatingStorageAtURLHardwareModelOptionsError(URL fou
 		return VZMacAuxiliaryStorage{}, objc.ErrInitFailed
 	}
 	return VZMacAuxiliaryStorageFromID(rv), nil
+}
+
+// Deprecated: Use [NewVZMacAuxiliaryStorageCreatingStorageAtURLHardwareModelOptionsError] instead.
+//
+//go:fix inline
+func NewMacAuxiliaryStorageCreatingStorageAtURLHardwareModelOptionsError(URL foundation.NSURL, hardwareModel IVZMacHardwareModel, options VZMacAuxiliaryStorageInitializationOptions) (VZMacAuxiliaryStorage, error) {
+	return NewVZMacAuxiliaryStorageCreatingStorageAtURLHardwareModelOptionsError(URL, hardwareModel, options)
 }
 
 // Initializes an auxiliary storage object with data from the location at the
@@ -210,10 +224,17 @@ func NewMacAuxiliaryStorageCreatingStorageAtURLHardwareModelOptionsError(URL fou
 // [VZMacAuxiliaryStorage.InitCreatingStorageAtURLHardwareModelOptionsError].
 //
 // See: https://developer.apple.com/documentation/Virtualization/VZMacAuxiliaryStorage/init(contentsOfURL:)
-func NewMacAuxiliaryStorageWithContentsOfURL(URL foundation.NSURL) VZMacAuxiliaryStorage {
+func NewVZMacAuxiliaryStorageWithContentsOfURL(URL foundation.NSURL) VZMacAuxiliaryStorage {
 	instance := getVZMacAuxiliaryStorageClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithContentsOfURL:"), URL)
 	return VZMacAuxiliaryStorageFromID(rv)
+}
+
+// Deprecated: Use [NewVZMacAuxiliaryStorageWithContentsOfURL] instead.
+//
+//go:fix inline
+func NewMacAuxiliaryStorageWithContentsOfURL(URL foundation.NSURL) VZMacAuxiliaryStorage {
+	return NewVZMacAuxiliaryStorageWithContentsOfURL(URL)
 }
 
 // Initializes an auxiliary storage object with data from the location at the
@@ -222,10 +243,17 @@ func NewMacAuxiliaryStorageWithContentsOfURL(URL foundation.NSURL) VZMacAuxiliar
 // URL: The URL of the auxiliary storage on the local file system.
 //
 // See: https://developer.apple.com/documentation/Virtualization/VZMacAuxiliaryStorage/init(url:)
-func NewMacAuxiliaryStorageWithURL(URL foundation.NSURL) VZMacAuxiliaryStorage {
+func NewVZMacAuxiliaryStorageWithURL(URL foundation.NSURL) VZMacAuxiliaryStorage {
 	instance := getVZMacAuxiliaryStorageClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithURL:"), URL)
 	return VZMacAuxiliaryStorageFromID(rv)
+}
+
+// Deprecated: Use [NewVZMacAuxiliaryStorageWithURL] instead.
+//
+//go:fix inline
+func NewMacAuxiliaryStorageWithURL(URL foundation.NSURL) VZMacAuxiliaryStorage {
+	return NewVZMacAuxiliaryStorageWithURL(URL)
 }
 
 // Initializes an auxiliary storage object with data from the location at the

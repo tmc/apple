@@ -138,6 +138,13 @@ func NewVZMacGraphicsDisplayConfiguration() VZMacGraphicsDisplayConfiguration {
 	return rv
 }
 
+// Deprecated: Use [NewVZMacGraphicsDisplayConfiguration] instead.
+//
+//go:fix inline
+func NewMacGraphicsDisplayConfiguration() VZMacGraphicsDisplayConfiguration {
+	return NewVZMacGraphicsDisplayConfiguration()
+}
+
 // Create a display configuration suitable for showing on the specified
 // screen.
 //
@@ -154,10 +161,17 @@ func NewVZMacGraphicsDisplayConfiguration() VZMacGraphicsDisplayConfiguration {
 // the specified screen.
 //
 // See: https://developer.apple.com/documentation/Virtualization/VZMacGraphicsDisplayConfiguration/init(for:sizeInPoints:)
-func NewMacGraphicsDisplayConfigurationForScreenSizeInPoints(screen appkit.NSScreen, sizeInPoints corefoundation.CGSize) VZMacGraphicsDisplayConfiguration {
+func NewVZMacGraphicsDisplayConfigurationForScreenSizeInPoints(screen appkit.NSScreen, sizeInPoints corefoundation.CGSize) VZMacGraphicsDisplayConfiguration {
 	instance := getVZMacGraphicsDisplayConfigurationClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initForScreen:sizeInPoints:"), screen, sizeInPoints)
 	return VZMacGraphicsDisplayConfigurationFromID(rv)
+}
+
+// Deprecated: Use [NewVZMacGraphicsDisplayConfigurationForScreenSizeInPoints] instead.
+//
+//go:fix inline
+func NewMacGraphicsDisplayConfigurationForScreenSizeInPoints(screen appkit.NSScreen, sizeInPoints corefoundation.CGSize) VZMacGraphicsDisplayConfiguration {
+	return NewVZMacGraphicsDisplayConfigurationForScreenSizeInPoints(screen, sizeInPoints)
 }
 
 // Create a display configuration with the specified pixel dimensions and
@@ -170,10 +184,17 @@ func NewMacGraphicsDisplayConfigurationForScreenSizeInPoints(screen appkit.NSScr
 // pixelsPerInch: The pixel density as a number of pixels per inch.
 //
 // See: https://developer.apple.com/documentation/Virtualization/VZMacGraphicsDisplayConfiguration/init(widthInPixels:heightInPixels:pixelsPerInch:)
-func NewMacGraphicsDisplayConfigurationWithWidthInPixelsHeightInPixelsPixelsPerInch(widthInPixels int, heightInPixels int, pixelsPerInch int) VZMacGraphicsDisplayConfiguration {
+func NewVZMacGraphicsDisplayConfigurationWithWidthInPixelsHeightInPixelsPixelsPerInch(widthInPixels int, heightInPixels int, pixelsPerInch int) VZMacGraphicsDisplayConfiguration {
 	instance := getVZMacGraphicsDisplayConfigurationClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithWidthInPixels:heightInPixels:pixelsPerInch:"), widthInPixels, heightInPixels, pixelsPerInch)
 	return VZMacGraphicsDisplayConfigurationFromID(rv)
+}
+
+// Deprecated: Use [NewVZMacGraphicsDisplayConfigurationWithWidthInPixelsHeightInPixelsPixelsPerInch] instead.
+//
+//go:fix inline
+func NewMacGraphicsDisplayConfigurationWithWidthInPixelsHeightInPixelsPixelsPerInch(widthInPixels int, heightInPixels int, pixelsPerInch int) VZMacGraphicsDisplayConfiguration {
+	return NewVZMacGraphicsDisplayConfigurationWithWidthInPixelsHeightInPixelsPixelsPerInch(widthInPixels, heightInPixels, pixelsPerInch)
 }
 
 // Create a display configuration suitable for showing on the specified

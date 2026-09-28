@@ -93,9 +93,12 @@ type VZNetworkBlockDeviceStorageDeviceAttachmentDelegateConfig struct {
 
 // NewVZNetworkBlockDeviceStorageDeviceAttachmentDelegate creates an Objective-C object implementing the [VZNetworkBlockDeviceStorageDeviceAttachmentDelegate] protocol.
 //
-// Each call registers a unique Objective-C class containing only the methods
-// set in config. This means [NSObject.RespondsToSelector] works correctly
-// for optional delegate methods — only non-nil callbacks are registered.
+// The object implements only the methods set in config, so
+// [NSObject.RespondsToSelector] reports optional delegate methods
+// accurately. Objects with the same set of methods share one Objective-C
+// class, registered on first use, so creating many of them costs no
+// class or callback registration. The caller owns the returned object;
+// config is dropped when it deallocates.
 //
 // The returned [VZNetworkBlockDeviceStorageDeviceAttachmentDelegateObject] satisfies the [VZNetworkBlockDeviceStorageDeviceAttachmentDelegate] interface
 // and can be passed directly to SetDelegate and similar methods.
@@ -104,71 +107,67 @@ type VZNetworkBlockDeviceStorageDeviceAttachmentDelegateConfig struct {
 //
 // [Apple Documentation]: https://developer.apple.com/documentation/virtualization/vznetworkblockdevicestoragedeviceattachmentdelegate
 func NewVZNetworkBlockDeviceStorageDeviceAttachmentDelegate(config VZNetworkBlockDeviceStorageDeviceAttachmentDelegateConfig) VZNetworkBlockDeviceStorageDeviceAttachmentDelegateObject {
-	n := delegateClassCounter.Add(1)
-	className := fmt.Sprintf("GoVZNetworkBlockDeviceStorageDeviceAttachmentDelegate_%d", n)
-
-	var methods []objc.MethodDef
-
-	if config.AttachmentDidEncounterError != nil {
-		fn := config.AttachmentDidEncounterError
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("attachment:didEncounterError:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, attachmentID objc.ID, error_ID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("VZNetworkBlockDeviceStorageDeviceAttachmentDelegate", "attachment:didEncounterError:")
-					}
-				}()
-				attachment := VZNetworkBlockDeviceStorageDeviceAttachmentFromID(attachmentID)
-				error_ := foundation.NSErrorFromID(error_ID)
-				fn(attachment, error_)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.AttachmentWasConnected != nil {
-		fn := config.AttachmentWasConnected
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("attachmentWasConnected:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, attachmentID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("VZNetworkBlockDeviceStorageDeviceAttachmentDelegate", "attachmentWasConnected:")
-					}
-				}()
-				attachment := VZNetworkBlockDeviceStorageDeviceAttachmentFromID(attachmentID)
-				fn(attachment)
-				_delegateDone = true
-			},
-		})
-	}
-
-	nsObjectClass := objc.GetClass("NSObject")
-	proto := objc.GetProtocol("VZNetworkBlockDeviceStorageDeviceAttachmentDelegate")
-
-	var protocols []*objc.Protocol
-	if proto != nil {
-		protocols = append(protocols, proto)
-	}
-
-	cls, err := objc.RegisterClass(className, nsObjectClass, protocols, nil, methods)
+	instance, err := delegateClassVZNetworkBlockDeviceStorageDeviceAttachmentDelegate.New(&config, []bool{
+		config.AttachmentDidEncounterError != nil,
+		config.AttachmentWasConnected != nil,
+	})
 	if err != nil {
-		panic(fmt.Sprintf("NewVZNetworkBlockDeviceStorageDeviceAttachmentDelegate: RegisterClass %s: %v", className, err))
+		panic(fmt.Sprintf("NewVZNetworkBlockDeviceStorageDeviceAttachmentDelegate: %v", err))
 	}
-
-	instance := objc.ID(cls).Send(objc.RegisterName("alloc")).Send(objc.RegisterName("init"))
 	return VZNetworkBlockDeviceStorageDeviceAttachmentDelegateObjectFromID(instance)
 }
+
+// delegateClassVZNetworkBlockDeviceStorageDeviceAttachmentDelegate holds the Objective-C classes behind
+// [NewVZNetworkBlockDeviceStorageDeviceAttachmentDelegate]. Its methods are shared by every object and find the
+// object's [VZNetworkBlockDeviceStorageDeviceAttachmentDelegateConfig] with [objc.DelegateConfig].
+var delegateClassVZNetworkBlockDeviceStorageDeviceAttachmentDelegate = objc.NewDelegateClass("VZNetworkBlockDeviceStorageDeviceAttachmentDelegate",
+	objc.DelegateMethod{
+		Selector: "attachment:didEncounterError:",
+		Fn: func(self objc.ID, _cmd objc.SEL, attachmentID objc.ID, error_ID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*VZNetworkBlockDeviceStorageDeviceAttachmentDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.AttachmentDidEncounterError == nil {
+				return
+			}
+			fn := _delegateConfig.AttachmentDidEncounterError
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("VZNetworkBlockDeviceStorageDeviceAttachmentDelegate", "attachment:didEncounterError:")
+				}
+			}()
+			attachment := VZNetworkBlockDeviceStorageDeviceAttachmentFromID(attachmentID)
+			error_ := foundation.NSErrorFromID(error_ID)
+			fn(attachment, error_)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "attachmentWasConnected:",
+		Fn: func(self objc.ID, _cmd objc.SEL, attachmentID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*VZNetworkBlockDeviceStorageDeviceAttachmentDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.AttachmentWasConnected == nil {
+				return
+			}
+			fn := _delegateConfig.AttachmentWasConnected
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("VZNetworkBlockDeviceStorageDeviceAttachmentDelegate", "attachmentWasConnected:")
+				}
+			}()
+			attachment := VZNetworkBlockDeviceStorageDeviceAttachmentFromID(attachmentID)
+			fn(attachment)
+			_delegateDone = true
+		},
+	},
+)

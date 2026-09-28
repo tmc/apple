@@ -123,6 +123,13 @@ func NewVZVirtualMachineView() VZVirtualMachineView {
 	return rv
 }
 
+// Deprecated: Use [NewVZVirtualMachineView] instead.
+//
+//go:fix inline
+func NewVirtualMachineView() VZVirtualMachineView {
+	return NewVZVirtualMachineView()
+}
+
 // A Boolean value that indicates whether the graphics display associated with
 // this view automatically reconfigures with respect to view changes.
 //

@@ -106,6 +106,13 @@ func NewVZStorageDeviceConfiguration() VZStorageDeviceConfiguration {
 	return rv
 }
 
+// Deprecated: Use [NewVZStorageDeviceConfiguration] instead.
+//
+//go:fix inline
+func NewStorageDeviceConfiguration() VZStorageDeviceConfiguration {
+	return NewVZStorageDeviceConfiguration()
+}
+
 // The attachment object that provides the underlying storage for the device.
 //
 // # Discussion

@@ -131,6 +131,13 @@ func NewAVAssetDownloadConfiguration() AVAssetDownloadConfiguration {
 	return rv
 }
 
+// Deprecated: Use [NewAVAssetDownloadConfiguration] instead.
+//
+//go:fix inline
+func NewAssetDownloadConfiguration() AVAssetDownloadConfiguration {
+	return NewAVAssetDownloadConfiguration()
+}
+
 // Creates a download configuration for a media asset.
 //
 // asset: The asset the task downloads.
@@ -140,9 +147,16 @@ func NewAVAssetDownloadConfiguration() AVAssetDownloadConfiguration {
 // the user’s preferred language.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVAssetDownloadConfiguration/init(asset:title:)
-func NewAssetDownloadConfigurationWithAssetTitle(asset IAVURLAsset, title string) AVAssetDownloadConfiguration {
+func NewAVAssetDownloadConfigurationWithAssetTitle(asset IAVURLAsset, title string) AVAssetDownloadConfiguration {
 	rv := objc.Send[objc.ID](objc.ID(getAVAssetDownloadConfigurationClass().class), objc.Sel("downloadConfigurationWithAsset:title:"), asset, objc.String(title))
 	return AVAssetDownloadConfigurationFromID(rv)
+}
+
+// Deprecated: Use [NewAVAssetDownloadConfigurationWithAssetTitle] instead.
+//
+//go:fix inline
+func NewAssetDownloadConfigurationWithAssetTitle(asset IAVURLAsset, title string) AVAssetDownloadConfiguration {
+	return NewAVAssetDownloadConfigurationWithAssetTitle(asset, title)
 }
 
 // Sets media selection on interstitials for this asset

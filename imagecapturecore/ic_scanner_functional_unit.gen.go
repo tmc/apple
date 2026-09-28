@@ -229,6 +229,13 @@ func NewICScannerFunctionalUnit() ICScannerFunctionalUnit {
 	return rv
 }
 
+// Deprecated: Use [NewICScannerFunctionalUnit] instead.
+//
+//go:fix inline
+func NewScannerFunctionalUnit() ICScannerFunctionalUnit {
+	return NewICScannerFunctionalUnit()
+}
+
 // See: https://developer.apple.com/documentation/ImageCaptureCore/ICScannerFunctionalUnit/acceptsThresholdForBlackAndWhiteScanning
 func (s ICScannerFunctionalUnit) AcceptsThresholdForBlackAndWhiteScanning() bool {
 	rv := objc.Send[bool](s.ID, objc.Sel("acceptsThresholdForBlackAndWhiteScanning"))

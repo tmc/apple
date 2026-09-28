@@ -90,3 +90,10 @@ func NewVZUSBScreenCoordinatePointingDeviceConfiguration() VZUSBScreenCoordinate
 	rv := objc.Send[VZUSBScreenCoordinatePointingDeviceConfiguration](objc.ID(class.class), objc.Sel("new"))
 	return rv
 }
+
+// Deprecated: Use [NewVZUSBScreenCoordinatePointingDeviceConfiguration] instead.
+//
+//go:fix inline
+func NewUSBScreenCoordinatePointingDeviceConfiguration() VZUSBScreenCoordinatePointingDeviceConfiguration {
+	return NewVZUSBScreenCoordinatePointingDeviceConfiguration()
+}

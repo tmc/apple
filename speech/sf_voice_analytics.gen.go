@@ -126,6 +126,13 @@ func NewSFVoiceAnalytics() SFVoiceAnalytics {
 	return rv
 }
 
+// Deprecated: Use [NewSFVoiceAnalytics] instead.
+//
+//go:fix inline
+func NewVoiceAnalytics() SFVoiceAnalytics {
+	return NewSFVoiceAnalytics()
+}
+
 func (v SFVoiceAnalytics) EncodeWithCoder(coder foundation.INSCoder) {
 	objc.Send[objc.ID](v.ID, objc.Sel("encodeWithCoder:"), coder)
 }

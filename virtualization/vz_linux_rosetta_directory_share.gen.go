@@ -138,6 +138,13 @@ func NewVZLinuxRosettaDirectoryShare() VZLinuxRosettaDirectoryShare {
 	return rv
 }
 
+// Deprecated: Use [NewVZLinuxRosettaDirectoryShare] instead.
+//
+//go:fix inline
+func NewLinuxRosettaDirectoryShare() VZLinuxRosettaDirectoryShare {
+	return NewVZLinuxRosettaDirectoryShare()
+}
+
 // Creates a new Rosetta directory share, or returns an error if Rosetta
 // isn’t installed.
 //
@@ -152,7 +159,7 @@ func NewVZLinuxRosettaDirectoryShare() VZLinuxRosettaDirectoryShare {
 // See: https://developer.apple.com/documentation/Virtualization/VZLinuxRosettaDirectoryShare/init()
 //
 // [Running Intel Binaries in Linux VMs with Rosetta]: https://developer.apple.com/documentation/Virtualization/running-intel-binaries-in-linux-vms-with-rosetta
-func NewLinuxRosettaDirectoryShareWithError() (VZLinuxRosettaDirectoryShare, error) {
+func NewVZLinuxRosettaDirectoryShareWithError() (VZLinuxRosettaDirectoryShare, error) {
 	var errorPtr objc.ID
 	instance := getVZLinuxRosettaDirectoryShareClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithError:"), unsafe.Pointer(&errorPtr))
@@ -164,6 +171,13 @@ func NewLinuxRosettaDirectoryShareWithError() (VZLinuxRosettaDirectoryShare, err
 		return VZLinuxRosettaDirectoryShare{}, objc.ErrInitFailed
 	}
 	return VZLinuxRosettaDirectoryShareFromID(rv), nil
+}
+
+// Deprecated: Use [NewVZLinuxRosettaDirectoryShareWithError] instead.
+//
+//go:fix inline
+func NewLinuxRosettaDirectoryShareWithError() (VZLinuxRosettaDirectoryShare, error) {
+	return NewVZLinuxRosettaDirectoryShareWithError()
 }
 
 // Creates a new Rosetta directory share, or returns an error if Rosetta

@@ -129,6 +129,13 @@ func NewAVAssetTrackPlan() AVAssetTrackPlan {
 	return rv
 }
 
+// Deprecated: Use [NewAVAssetTrackPlan] instead.
+//
+//go:fix inline
+func NewAssetTrackPlan() AVAssetTrackPlan {
+	return NewAVAssetTrackPlan()
+}
+
 // Returns an instance of AVAssetTrackPlan
 //
 // mediaType: Media type of the track
@@ -145,10 +152,17 @@ func NewAVAssetTrackPlan() AVAssetTrackPlan {
 // kCMPersistentTrackID_Invalid.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVAssetTrackPlan/init(mediaType:segmentConfigurations:assemblyTrackID:)
-func NewAssetTrackPlanWithMediaTypeSegmentConfigurationsAssemblyTrackID(mediaType AVMediaType, segmentConfigurations []AVPlannedSegmentConfiguration, trackID coremedia.CMPersistentTrackID) AVAssetTrackPlan {
+func NewAVAssetTrackPlanWithMediaTypeSegmentConfigurationsAssemblyTrackID(mediaType AVMediaType, segmentConfigurations []AVPlannedSegmentConfiguration, trackID coremedia.CMPersistentTrackID) AVAssetTrackPlan {
 	instance := getAVAssetTrackPlanClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithMediaType:segmentConfigurations:assemblyTrackID:"), objc.String(string(mediaType)), objectivec.IObjectSliceToNSArray(segmentConfigurations), trackID)
 	return AVAssetTrackPlanFromID(rv)
+}
+
+// Deprecated: Use [NewAVAssetTrackPlanWithMediaTypeSegmentConfigurationsAssemblyTrackID] instead.
+//
+//go:fix inline
+func NewAssetTrackPlanWithMediaTypeSegmentConfigurationsAssemblyTrackID(mediaType AVMediaType, segmentConfigurations []AVPlannedSegmentConfiguration, trackID coremedia.CMPersistentTrackID) AVAssetTrackPlan {
+	return NewAVAssetTrackPlanWithMediaTypeSegmentConfigurationsAssemblyTrackID(mediaType, segmentConfigurations, trackID)
 }
 
 // Returns an instance of AVAssetTrackPlan

@@ -88,14 +88,28 @@ func NewAVFragmentedMovie() AVFragmentedMovie {
 	return rv
 }
 
+// Deprecated: Use [NewAVFragmentedMovie] instead.
+//
+//go:fix inline
+func NewFragmentedMovie() AVFragmentedMovie {
+	return NewAVFragmentedMovie()
+}
+
 // Creates an asset that models the media at the specified URL.
 //
 // URL: A URL to a local, remote, or HTTP Live Streaming media resource.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVAsset/init(url:)
-func NewFragmentedMovieAssetWithURL(URL foundation.NSURL) AVFragmentedMovie {
+func NewAVFragmentedMovieAssetWithURL(URL foundation.NSURL) AVFragmentedMovie {
 	rv := objc.Send[objc.ID](objc.ID(getAVFragmentedMovieClass().class), objc.Sel("assetWithURL:"), URL)
 	return AVFragmentedMovieFromID(rv)
+}
+
+// Deprecated: Use [NewAVFragmentedMovieAssetWithURL] instead.
+//
+//go:fix inline
+func NewFragmentedMovieAssetWithURL(URL foundation.NSURL) AVFragmentedMovie {
+	return NewAVFragmentedMovieAssetWithURL(URL)
 }
 
 // Creates a movie object from a movie file’s data.
@@ -110,10 +124,17 @@ func NewFragmentedMovieAssetWithURL(URL foundation.NSURL) AVFragmentedMovie {
 // files, which can include movies that the pasteboard contains.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVMovie/init(data:options:)
-func NewFragmentedMovieWithDataOptions(data foundation.NSData, options foundation.INSDictionary) AVFragmentedMovie {
+func NewAVFragmentedMovieWithDataOptions(data foundation.NSData, options foundation.INSDictionary) AVFragmentedMovie {
 	instance := getAVFragmentedMovieClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithData:options:"), data, options)
 	return AVFragmentedMovieFromID(rv)
+}
+
+// Deprecated: Use [NewAVFragmentedMovieWithDataOptions] instead.
+//
+//go:fix inline
+func NewFragmentedMovieWithDataOptions(data foundation.NSData, options foundation.INSDictionary) AVFragmentedMovie {
+	return NewAVFragmentedMovieWithDataOptions(data, options)
 }
 
 // Creates a movie object from a movie header stored in a QuickTime movie file
@@ -129,10 +150,17 @@ func NewFragmentedMovieWithDataOptions(data foundation.NSData, options foundatio
 // and any associated [AVMovieTrack.MediaDataStorage] properties are `nil`.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVMovie/init(url:options:)
-func NewFragmentedMovieWithURLOptions(URL foundation.NSURL, options foundation.INSDictionary) AVFragmentedMovie {
+func NewAVFragmentedMovieWithURLOptions(URL foundation.NSURL, options foundation.INSDictionary) AVFragmentedMovie {
 	instance := getAVFragmentedMovieClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithURL:options:"), URL, options)
 	return AVFragmentedMovieFromID(rv)
+}
+
+// Deprecated: Use [NewAVFragmentedMovieWithURLOptions] instead.
+//
+//go:fix inline
+func NewFragmentedMovieWithURLOptions(URL foundation.NSURL, options foundation.INSDictionary) AVFragmentedMovie {
+	return NewAVFragmentedMovieWithURLOptions(URL, options)
 }
 
 // A Boolean value that indicates whether an asset that supports fragment

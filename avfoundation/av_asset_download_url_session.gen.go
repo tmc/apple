@@ -50,14 +50,14 @@ func (ac AVAssetDownloadURLSessionClass) Alloc() AVAssetDownloadURLSession {
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVAssetDownloadURLSession
 type AVAssetDownloadURLSession struct {
-	foundation.NSURLSession
+	foundation.URLSession
 }
 
 // AVAssetDownloadURLSessionFromID constructs a [AVAssetDownloadURLSession] from an objc.ID.
 //
 // A URL session that creates and executes asset download tasks.
 func AVAssetDownloadURLSessionFromID(id objc.ID) AVAssetDownloadURLSession {
-	return AVAssetDownloadURLSession{NSURLSession: foundation.NSURLSessionFromID(id)}
+	return AVAssetDownloadURLSession{URLSession: foundation.URLSessionFromID(id)}
 }
 
 // NOTE: AVAssetDownloadURLSession adopts protocols; skip strict compile-time interface assertion.
@@ -71,7 +71,7 @@ func AVAssetDownloadURLSessionFromID(id objc.ID) AVAssetDownloadURLSession {
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVAssetDownloadURLSession
 type IAVAssetDownloadURLSession interface {
-	foundation.INSURLSession
+	foundation.IURLSession
 
 	// Topic: Creating download tasks
 
@@ -98,6 +98,13 @@ func NewAVAssetDownloadURLSession() AVAssetDownloadURLSession {
 	return rv
 }
 
+// Deprecated: Use [NewAVAssetDownloadURLSession] instead.
+//
+//go:fix inline
+func NewAssetDownloadURLSession() AVAssetDownloadURLSession {
+	return NewAVAssetDownloadURLSession()
+}
+
 // Creates a URL session to download assets.
 //
 // configuration: The configuration for this download session. The configuration you provide
@@ -114,9 +121,16 @@ func NewAVAssetDownloadURLSession() AVAssetDownloadURLSession {
 // A new download session.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVAssetDownloadURLSession/init(configuration:assetDownloadDelegate:delegateQueue:)
-func NewAssetDownloadURLSessionWithConfigurationAssetDownloadDelegateDelegateQueue(configuration foundation.NSURLSessionConfiguration, delegate AVAssetDownloadDelegate, delegateQueue foundation.NSOperationQueue) AVAssetDownloadURLSession {
+func NewAVAssetDownloadURLSessionWithConfigurationAssetDownloadDelegateDelegateQueue(configuration foundation.NSURLSessionConfiguration, delegate AVAssetDownloadDelegate, delegateQueue foundation.NSOperationQueue) AVAssetDownloadURLSession {
 	rv := objc.Send[objc.ID](objc.ID(getAVAssetDownloadURLSessionClass().class), objc.Sel("sessionWithConfiguration:assetDownloadDelegate:delegateQueue:"), configuration, delegate, delegateQueue)
 	return AVAssetDownloadURLSessionFromID(rv)
+}
+
+// Deprecated: Use [NewAVAssetDownloadURLSessionWithConfigurationAssetDownloadDelegateDelegateQueue] instead.
+//
+//go:fix inline
+func NewAssetDownloadURLSessionWithConfigurationAssetDownloadDelegateDelegateQueue(configuration foundation.NSURLSessionConfiguration, delegate AVAssetDownloadDelegate, delegateQueue foundation.NSOperationQueue) AVAssetDownloadURLSession {
+	return NewAVAssetDownloadURLSessionWithConfigurationAssetDownloadDelegateDelegateQueue(configuration, delegate, delegateQueue)
 }
 
 // Creates a download task that uses the specified configuration.

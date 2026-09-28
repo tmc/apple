@@ -5,7 +5,6 @@
 package avfoundation
 
 import (
-	"github.com/tmc/apple/avfaudio"
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
@@ -99,10 +98,10 @@ func (p AVPlayerItem) SetTranslatesPlayerInterstitialEvents(value bool) {
 // See: https://developer.apple.com/documentation/AVFoundation/AVPlayerItem/interstitialTimeRanges
 //
 // [AVPlayerViewController]: https://developer.apple.com/documentation/AVKit/AVPlayerViewController
-func (p AVPlayerItem) InterstitialTimeRanges() []avfaudio.AVInterstitialTimeRange {
+func (p AVPlayerItem) InterstitialTimeRanges() []objectivec.IObject {
 	rv := objc.Send[[]objc.ID](p.ID, objc.Sel("interstitialTimeRanges"))
-	return objc.ConvertSlice(rv, func(id objc.ID) avfaudio.AVInterstitialTimeRange {
-		return avfaudio.AVInterstitialTimeRangeFromID(id)
+	return objc.ConvertSlice(rv, func(id objc.ID) objectivec.IObject {
+		return objectivec.Object{ID: id}
 	})
 }
 
@@ -144,13 +143,13 @@ func (p AVPlayerItem) SetNowPlayingInfo(value foundation.INSDictionary) {
 // See: https://developer.apple.com/documentation/AVFoundation/AVPlayerItem/navigationMarkerGroups
 //
 // [AVPlayerViewController]: https://developer.apple.com/documentation/AVKit/AVPlayerViewController
-func (p AVPlayerItem) NavigationMarkerGroups() []avfaudio.AVNavigationMarkersGroup {
+func (p AVPlayerItem) NavigationMarkerGroups() []objectivec.IObject {
 	rv := objc.Send[[]objc.ID](p.ID, objc.Sel("navigationMarkerGroups"))
-	return objc.ConvertSlice(rv, func(id objc.ID) avfaudio.AVNavigationMarkersGroup {
-		return avfaudio.AVNavigationMarkersGroupFromID(id)
+	return objc.ConvertSlice(rv, func(id objc.ID) objectivec.IObject {
+		return objectivec.Object{ID: id}
 	})
 }
-func (p AVPlayerItem) SetNavigationMarkerGroups(value []avfaudio.AVNavigationMarkersGroup) {
+func (p AVPlayerItem) SetNavigationMarkerGroups(value []objectivec.IObject) {
 	objc.Send[struct{}](p.ID, objc.Sel("setNavigationMarkerGroups:"), objectivec.IObjectSliceToNSArray(value))
 }
 

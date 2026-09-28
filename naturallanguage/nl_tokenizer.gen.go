@@ -119,9 +119,9 @@ type INLTokenizer interface {
 	// Enumerates over a given range of the string and calls the specified block for each token.
 	EnumerateTokensInRangeUsingBlock(range_ foundation.NSRange, block NSRangeNLTokenizerAttributesBoolHandler)
 	// Finds the range of the token at the given index.
-	TokenRangeAtIndex(characterIndex uint) foundation.NSRange
+	TokenRangeAtIndex(characterIndex uint) foundation.Range
 	// Finds the entire range of all tokens contained completely or partially within the specified range.
-	TokenRangeForRange(range_ foundation.NSRange) foundation.NSRange
+	TokenRangeForRange(range_ foundation.NSRange) foundation.Range
 	// Tokenizes the string within the provided range.
 	TokensForRange(range_ foundation.NSRange) []foundation.NSValue
 }
@@ -145,15 +145,29 @@ func NewNLTokenizer() NLTokenizer {
 	return rv
 }
 
+// Deprecated: Use [NewNLTokenizer] instead.
+//
+//go:fix inline
+func NewTokenizer() NLTokenizer {
+	return NewNLTokenizer()
+}
+
 // Creates a tokenizer with the specified unit.
 //
 // unit: The level of granularity that the tokenizer operates at.
 //
 // See: https://developer.apple.com/documentation/NaturalLanguage/NLTokenizer/init(unit:)
-func NewTokenizerWithUnit(unit NLTokenUnit) NLTokenizer {
+func NewNLTokenizerWithUnit(unit NLTokenUnit) NLTokenizer {
 	instance := getNLTokenizerClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithUnit:"), unit)
 	return NLTokenizerFromID(rv)
+}
+
+// Deprecated: Use [NewNLTokenizerWithUnit] instead.
+//
+//go:fix inline
+func NewTokenizerWithUnit(unit NLTokenUnit) NLTokenizer {
+	return NewNLTokenizerWithUnit(unit)
 }
 
 // Creates a tokenizer with the specified unit.
@@ -195,9 +209,9 @@ func (t NLTokenizer) EnumerateTokensInRangeUsingBlock(range_ foundation.NSRange,
 // The range of the token at the given location.
 //
 // See: https://developer.apple.com/documentation/NaturalLanguage/NLTokenizer/tokenRangeAtIndex:
-func (t NLTokenizer) TokenRangeAtIndex(characterIndex uint) foundation.NSRange {
+func (t NLTokenizer) TokenRangeAtIndex(characterIndex uint) foundation.Range {
 	rv := objc.Send[foundation.NSRange](t.ID, objc.Sel("tokenRangeAtIndex:"), characterIndex)
-	return foundation.NSRange(rv)
+	return foundation.Range(rv)
 }
 
 // Finds the entire range of all tokens contained completely or partially
@@ -214,9 +228,9 @@ func (t NLTokenizer) TokenRangeAtIndex(characterIndex uint) foundation.NSRange {
 // [NLTokenizer.TokenRangeAtIndex].
 //
 // See: https://developer.apple.com/documentation/NaturalLanguage/NLTokenizer/tokenRangeForRange:
-func (t NLTokenizer) TokenRangeForRange(range_ foundation.NSRange) foundation.NSRange {
+func (t NLTokenizer) TokenRangeForRange(range_ foundation.NSRange) foundation.Range {
 	rv := objc.Send[foundation.NSRange](t.ID, objc.Sel("tokenRangeForRange:"), range_)
-	return foundation.NSRange(rv)
+	return foundation.Range(rv)
 }
 
 // Tokenizes the string within the provided range.

@@ -94,7 +94,6 @@ import (
 // shared cache as bundles.
 var frameworkPaths = []string{
 	"/System/Library/Frameworks/ScreenCaptureKit.framework/ScreenCaptureKit",
-	"/usr/lib/libScreenCaptureKit.dylib",
 }
 
 // frameworkHandle is the handle to the loaded framework.

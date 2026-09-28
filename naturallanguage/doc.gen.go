@@ -79,7 +79,6 @@ import (
 // shared cache as bundles.
 var frameworkPaths = []string{
 	"/System/Library/Frameworks/NaturalLanguage.framework/NaturalLanguage",
-	"/usr/lib/libNaturalLanguage.dylib",
 }
 
 // frameworkHandle is the handle to the loaded framework.

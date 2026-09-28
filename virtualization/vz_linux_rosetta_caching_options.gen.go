@@ -95,3 +95,10 @@ func NewVZLinuxRosettaCachingOptions() VZLinuxRosettaCachingOptions {
 	rv := objc.Send[VZLinuxRosettaCachingOptions](objc.ID(class.class), objc.Sel("new"))
 	return rv
 }
+
+// Deprecated: Use [NewVZLinuxRosettaCachingOptions] instead.
+//
+//go:fix inline
+func NewLinuxRosettaCachingOptions() VZLinuxRosettaCachingOptions {
+	return NewVZLinuxRosettaCachingOptions()
+}

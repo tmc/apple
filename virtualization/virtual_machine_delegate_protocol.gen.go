@@ -105,9 +105,12 @@ type VZVirtualMachineDelegateConfig struct {
 
 // NewVZVirtualMachineDelegate creates an Objective-C object implementing the [VZVirtualMachineDelegate] protocol.
 //
-// Each call registers a unique Objective-C class containing only the methods
-// set in config. This means [NSObject.RespondsToSelector] works correctly
-// for optional delegate methods — only non-nil callbacks are registered.
+// The object implements only the methods set in config, so
+// [NSObject.RespondsToSelector] reports optional delegate methods
+// accurately. Objects with the same set of methods share one Objective-C
+// class, registered on first use, so creating many of them costs no
+// class or callback registration. The caller owns the returned object;
+// config is dropped when it deallocates.
 //
 // The returned [VZVirtualMachineDelegateObject] satisfies the [VZVirtualMachineDelegate] interface
 // and can be passed directly to SetDelegate and similar methods.
@@ -116,96 +119,94 @@ type VZVirtualMachineDelegateConfig struct {
 //
 // [Apple Documentation]: https://developer.apple.com/documentation/virtualization/vzvirtualmachinedelegate
 func NewVZVirtualMachineDelegate(config VZVirtualMachineDelegateConfig) VZVirtualMachineDelegateObject {
-	n := delegateClassCounter.Add(1)
-	className := fmt.Sprintf("GoVZVirtualMachineDelegate_%d", n)
-
-	var methods []objc.MethodDef
-
-	if config.GuestDidStopVirtualMachine != nil {
-		fn := config.GuestDidStopVirtualMachine
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("guestDidStopVirtualMachine:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, virtualMachineID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("VZVirtualMachineDelegate", "guestDidStopVirtualMachine:")
-					}
-				}()
-				virtualMachine := VZVirtualMachineFromID(virtualMachineID)
-				fn(virtualMachine)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.VirtualMachineDidStopWithError != nil {
-		fn := config.VirtualMachineDidStopWithError
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("virtualMachine:didStopWithError:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, virtualMachineID objc.ID, error_ID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("VZVirtualMachineDelegate", "virtualMachine:didStopWithError:")
-					}
-				}()
-				virtualMachine := VZVirtualMachineFromID(virtualMachineID)
-				error_ := foundation.NSErrorFromID(error_ID)
-				fn(virtualMachine, error_)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.VirtualMachineNetworkDeviceAttachmentWasDisconnectedWithError != nil {
-		fn := config.VirtualMachineNetworkDeviceAttachmentWasDisconnectedWithError
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("virtualMachine:networkDevice:attachmentWasDisconnectedWithError:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, virtualMachineID objc.ID, networkDeviceID objc.ID, error_ID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("VZVirtualMachineDelegate", "virtualMachine:networkDevice:attachmentWasDisconnectedWithError:")
-					}
-				}()
-				virtualMachine := VZVirtualMachineFromID(virtualMachineID)
-				networkDevice := VZNetworkDeviceFromID(networkDeviceID)
-				error_ := foundation.NSErrorFromID(error_ID)
-				fn(virtualMachine, networkDevice, error_)
-				_delegateDone = true
-			},
-		})
-	}
-
-	nsObjectClass := objc.GetClass("NSObject")
-	proto := objc.GetProtocol("VZVirtualMachineDelegate")
-
-	var protocols []*objc.Protocol
-	if proto != nil {
-		protocols = append(protocols, proto)
-	}
-
-	cls, err := objc.RegisterClass(className, nsObjectClass, protocols, nil, methods)
+	instance, err := delegateClassVZVirtualMachineDelegate.New(&config, []bool{
+		config.GuestDidStopVirtualMachine != nil,
+		config.VirtualMachineDidStopWithError != nil,
+		config.VirtualMachineNetworkDeviceAttachmentWasDisconnectedWithError != nil,
+	})
 	if err != nil {
-		panic(fmt.Sprintf("NewVZVirtualMachineDelegate: RegisterClass %s: %v", className, err))
+		panic(fmt.Sprintf("NewVZVirtualMachineDelegate: %v", err))
 	}
-
-	instance := objc.ID(cls).Send(objc.RegisterName("alloc")).Send(objc.RegisterName("init"))
 	return VZVirtualMachineDelegateObjectFromID(instance)
 }
+
+// delegateClassVZVirtualMachineDelegate holds the Objective-C classes behind
+// [NewVZVirtualMachineDelegate]. Its methods are shared by every object and find the
+// object's [VZVirtualMachineDelegateConfig] with [objc.DelegateConfig].
+var delegateClassVZVirtualMachineDelegate = objc.NewDelegateClass("VZVirtualMachineDelegate",
+	objc.DelegateMethod{
+		Selector: "guestDidStopVirtualMachine:",
+		Fn: func(self objc.ID, _cmd objc.SEL, virtualMachineID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*VZVirtualMachineDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.GuestDidStopVirtualMachine == nil {
+				return
+			}
+			fn := _delegateConfig.GuestDidStopVirtualMachine
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("VZVirtualMachineDelegate", "guestDidStopVirtualMachine:")
+				}
+			}()
+			virtualMachine := VZVirtualMachineFromID(virtualMachineID)
+			fn(virtualMachine)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "virtualMachine:didStopWithError:",
+		Fn: func(self objc.ID, _cmd objc.SEL, virtualMachineID objc.ID, error_ID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*VZVirtualMachineDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.VirtualMachineDidStopWithError == nil {
+				return
+			}
+			fn := _delegateConfig.VirtualMachineDidStopWithError
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("VZVirtualMachineDelegate", "virtualMachine:didStopWithError:")
+				}
+			}()
+			virtualMachine := VZVirtualMachineFromID(virtualMachineID)
+			error_ := foundation.NSErrorFromID(error_ID)
+			fn(virtualMachine, error_)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "virtualMachine:networkDevice:attachmentWasDisconnectedWithError:",
+		Fn: func(self objc.ID, _cmd objc.SEL, virtualMachineID objc.ID, networkDeviceID objc.ID, error_ID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*VZVirtualMachineDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.VirtualMachineNetworkDeviceAttachmentWasDisconnectedWithError == nil {
+				return
+			}
+			fn := _delegateConfig.VirtualMachineNetworkDeviceAttachmentWasDisconnectedWithError
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("VZVirtualMachineDelegate", "virtualMachine:networkDevice:attachmentWasDisconnectedWithError:")
+				}
+			}()
+			virtualMachine := VZVirtualMachineFromID(virtualMachineID)
+			networkDevice := VZNetworkDeviceFromID(networkDeviceID)
+			error_ := foundation.NSErrorFromID(error_ID)
+			fn(virtualMachine, networkDevice, error_)
+			_delegateDone = true
+		},
+	},
+)

@@ -103,6 +103,13 @@ func NewFSUnaryFileSystem() FSUnaryFileSystem {
 	return rv
 }
 
+// Deprecated: Use [NewFSUnaryFileSystem] instead.
+//
+//go:fix inline
+func NewUnaryFileSystem() FSUnaryFileSystem {
+	return NewFSUnaryFileSystem()
+}
+
 // The status of the file system container, indicating its readiness and
 // activity.
 //

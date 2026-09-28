@@ -152,16 +152,30 @@ func NewVZMacHardwareModel() VZMacHardwareModel {
 	return rv
 }
 
+// Deprecated: Use [NewVZMacHardwareModel] instead.
+//
+//go:fix inline
+func NewMacHardwareModel() VZMacHardwareModel {
+	return NewVZMacHardwareModel()
+}
+
 // Creates an instance of the hardware model described by the specified data
 // representation.
 //
 // dataRepresentation: The opaque data representation of the hardware model.
 //
 // See: https://developer.apple.com/documentation/Virtualization/VZMacHardwareModel/init(dataRepresentation:)
-func NewMacHardwareModelWithDataRepresentation(dataRepresentation foundation.NSData) VZMacHardwareModel {
+func NewVZMacHardwareModelWithDataRepresentation(dataRepresentation foundation.NSData) VZMacHardwareModel {
 	instance := getVZMacHardwareModelClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDataRepresentation:"), dataRepresentation)
 	return VZMacHardwareModelFromID(rv)
+}
+
+// Deprecated: Use [NewVZMacHardwareModelWithDataRepresentation] instead.
+//
+//go:fix inline
+func NewMacHardwareModelWithDataRepresentation(dataRepresentation foundation.NSData) VZMacHardwareModel {
+	return NewVZMacHardwareModelWithDataRepresentation(dataRepresentation)
 }
 
 // Creates an instance of the hardware model described by the specified data

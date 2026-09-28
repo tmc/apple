@@ -117,6 +117,13 @@ func NewFSItemSetAttributesRequest() FSItemSetAttributesRequest {
 	return rv
 }
 
+// Deprecated: Use [NewFSItemSetAttributesRequest] instead.
+//
+//go:fix inline
+func NewItemSetAttributesRequest() FSItemSetAttributesRequest {
+	return NewFSItemSetAttributesRequest()
+}
+
 // A method that indicates whether the file system used the given attribute.
 //
 // attribute: The [FSItem.Attribute] to check.

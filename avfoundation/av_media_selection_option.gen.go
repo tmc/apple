@@ -207,6 +207,13 @@ func NewAVMediaSelectionOption() AVMediaSelectionOption {
 	return rv
 }
 
+// Deprecated: Use [NewAVMediaSelectionOption] instead.
+//
+//go:fix inline
+func NewMediaSelectionOption() AVMediaSelectionOption {
+	return NewAVMediaSelectionOption()
+}
+
 // Returns a Boolean value that indicates whether the receiver has media with
 // the given media characteristic.
 //

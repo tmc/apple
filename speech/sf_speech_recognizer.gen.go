@@ -246,6 +246,13 @@ func NewSFSpeechRecognizer() SFSpeechRecognizer {
 	return rv
 }
 
+// Deprecated: Use [NewSFSpeechRecognizer] instead.
+//
+//go:fix inline
+func NewSpeechRecognizer() SFSpeechRecognizer {
+	return NewSFSpeechRecognizer()
+}
+
 // Creates a speech recognizer associated with the specified locale.
 //
 // locale: The locale object representing the language you want to use for speech
@@ -269,10 +276,17 @@ func NewSFSpeechRecognizer() SFSpeechRecognizer {
 // [SFSpeechRecognizer.Available] property.
 //
 // See: https://developer.apple.com/documentation/Speech/SFSpeechRecognizer/init(locale:)
-func NewSpeechRecognizerWithLocale(locale foundation.NSLocale) SFSpeechRecognizer {
+func NewSFSpeechRecognizerWithLocale(locale foundation.NSLocale) SFSpeechRecognizer {
 	instance := getSFSpeechRecognizerClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithLocale:"), locale)
 	return SFSpeechRecognizerFromID(rv)
+}
+
+// Deprecated: Use [NewSFSpeechRecognizerWithLocale] instead.
+//
+//go:fix inline
+func NewSpeechRecognizerWithLocale(locale foundation.NSLocale) SFSpeechRecognizer {
+	return NewSFSpeechRecognizerWithLocale(locale)
 }
 
 // Creates a speech recognizer associated with the specified locale.

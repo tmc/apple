@@ -114,6 +114,13 @@ func NewSCRunningApplication() SCRunningApplication {
 	return rv
 }
 
+// Deprecated: Use [NewSCRunningApplication] instead.
+//
+//go:fix inline
+func NewRunningApplication() SCRunningApplication {
+	return NewSCRunningApplication()
+}
+
 // The system process identifier of the app.
 //
 // See: https://developer.apple.com/documentation/ScreenCaptureKit/SCRunningApplication/processID

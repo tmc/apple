@@ -127,11 +127,25 @@ func NewVNInstanceMaskObservation() VNInstanceMaskObservation {
 	return rv
 }
 
+// Deprecated: Use [NewVNInstanceMaskObservation] instead.
+//
+//go:fix inline
+func NewInstanceMaskObservation() VNInstanceMaskObservation {
+	return NewVNInstanceMaskObservation()
+}
+
 // See: https://developer.apple.com/documentation/Vision/VNObservation/init(coder:)
-func NewInstanceMaskObservationWithCoder(coder foundation.INSCoder) VNInstanceMaskObservation {
+func NewVNInstanceMaskObservationWithCoder(coder foundation.INSCoder) VNInstanceMaskObservation {
 	instance := getVNInstanceMaskObservationClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return VNInstanceMaskObservationFromID(rv)
+}
+
+// Deprecated: Use [NewVNInstanceMaskObservationWithCoder] instead.
+//
+//go:fix inline
+func NewInstanceMaskObservationWithCoder(coder foundation.INSCoder) VNInstanceMaskObservation {
+	return NewVNInstanceMaskObservationWithCoder(coder)
 }
 
 // Creates a low-resolution mask from the instances you specify.

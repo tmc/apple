@@ -139,6 +139,13 @@ func NewVZDiskBlockDeviceStorageDeviceAttachment() VZDiskBlockDeviceStorageDevic
 	return rv
 }
 
+// Deprecated: Use [NewVZDiskBlockDeviceStorageDeviceAttachment] instead.
+//
+//go:fix inline
+func NewDiskBlockDeviceStorageDeviceAttachment() VZDiskBlockDeviceStorageDeviceAttachment {
+	return NewVZDiskBlockDeviceStorageDeviceAttachment()
+}
+
 // Creates a new block storage device attachment from a file handle and with
 // the specified access mode, synchronization mode, and error object that you
 // provide.
@@ -164,7 +171,7 @@ func NewVZDiskBlockDeviceStorageDeviceAttachment() VZDiskBlockDeviceStorageDevic
 //
 // [FileHandle]: https://developer.apple.com/documentation/Foundation/FileHandle
 // [VZDiskSynchronizationMode]: https://developer.apple.com/documentation/Virtualization/VZDiskSynchronizationMode
-func NewDiskBlockDeviceStorageDeviceAttachmentWithFileHandleReadOnlySynchronizationModeError(fileHandle foundation.NSFileHandle, readOnly bool, synchronizationMode VZDiskSynchronizationMode) (VZDiskBlockDeviceStorageDeviceAttachment, error) {
+func NewVZDiskBlockDeviceStorageDeviceAttachmentWithFileHandleReadOnlySynchronizationModeError(fileHandle foundation.NSFileHandle, readOnly bool, synchronizationMode VZDiskSynchronizationMode) (VZDiskBlockDeviceStorageDeviceAttachment, error) {
 	var errorPtr objc.ID
 	instance := getVZDiskBlockDeviceStorageDeviceAttachmentClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithFileHandle:readOnly:synchronizationMode:error:"), fileHandle, readOnly, synchronizationMode, unsafe.Pointer(&errorPtr))
@@ -176,6 +183,13 @@ func NewDiskBlockDeviceStorageDeviceAttachmentWithFileHandleReadOnlySynchronizat
 		return VZDiskBlockDeviceStorageDeviceAttachment{}, objc.ErrInitFailed
 	}
 	return VZDiskBlockDeviceStorageDeviceAttachmentFromID(rv), nil
+}
+
+// Deprecated: Use [NewVZDiskBlockDeviceStorageDeviceAttachmentWithFileHandleReadOnlySynchronizationModeError] instead.
+//
+//go:fix inline
+func NewDiskBlockDeviceStorageDeviceAttachmentWithFileHandleReadOnlySynchronizationModeError(fileHandle foundation.NSFileHandle, readOnly bool, synchronizationMode VZDiskSynchronizationMode) (VZDiskBlockDeviceStorageDeviceAttachment, error) {
+	return NewVZDiskBlockDeviceStorageDeviceAttachmentWithFileHandleReadOnlySynchronizationModeError(fileHandle, readOnly, synchronizationMode)
 }
 
 // Creates a new block storage device attachment from a file handle and with

@@ -109,6 +109,13 @@ func NewVZSerialPortConfiguration() VZSerialPortConfiguration {
 	return rv
 }
 
+// Deprecated: Use [NewVZSerialPortConfiguration] instead.
+//
+//go:fix inline
+func NewSerialPortConfiguration() VZSerialPortConfiguration {
+	return NewVZSerialPortConfiguration()
+}
+
 // The object that defines how the configuration of the virtual machine’s
 // serial port interfaces.
 //

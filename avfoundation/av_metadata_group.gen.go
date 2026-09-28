@@ -107,6 +107,13 @@ func NewAVMetadataGroup() AVMetadataGroup {
 	return rv
 }
 
+// Deprecated: Use [NewAVMetadataGroup] instead.
+//
+//go:fix inline
+func NewMetadataGroup() AVMetadataGroup {
+	return NewAVMetadataGroup()
+}
+
 // The array of metadata items associated with the metadata group.
 //
 // # Discussion

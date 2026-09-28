@@ -114,6 +114,13 @@ func NewAVContentKey() AVContentKey {
 	return rv
 }
 
+// Deprecated: Use [NewAVContentKey] instead.
+//
+//go:fix inline
+func NewContentKey() AVContentKey {
+	return NewAVContentKey()
+}
+
 // See: https://developer.apple.com/documentation/AVFoundation/AVContentKey/revoke()
 func (c AVContentKey) Revoke() {
 	objc.Send[objc.ID](c.ID, objc.Sel("revoke"))

@@ -97,6 +97,13 @@ func NewVZMacGraphicsDisplay() VZMacGraphicsDisplay {
 	return rv
 }
 
+// Deprecated: Use [NewVZMacGraphicsDisplay] instead.
+//
+//go:fix inline
+func NewMacGraphicsDisplay() VZMacGraphicsDisplay {
+	return NewVZMacGraphicsDisplay()
+}
+
 // Returns the pixel density of the display in pixels per inch.
 //
 // See: https://developer.apple.com/documentation/Virtualization/VZMacGraphicsDisplay/pixelsPerInch

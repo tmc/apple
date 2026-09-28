@@ -152,12 +152,19 @@ func NewSNAudioFileAnalyzer() SNAudioFileAnalyzer {
 	return rv
 }
 
+// Deprecated: Use [NewSNAudioFileAnalyzer] instead.
+//
+//go:fix inline
+func NewAudioFileAnalyzer() SNAudioFileAnalyzer {
+	return NewSNAudioFileAnalyzer()
+}
+
 // Creates a new audio file analyzer.
 //
 // url: A path to an audio file.
 //
 // See: https://developer.apple.com/documentation/SoundAnalysis/SNAudioFileAnalyzer/init(url:)
-func NewAudioFileAnalyzerWithURLError(url foundation.NSURL) (SNAudioFileAnalyzer, error) {
+func NewSNAudioFileAnalyzerWithURLError(url foundation.NSURL) (SNAudioFileAnalyzer, error) {
 	var errorPtr objc.ID
 	instance := getSNAudioFileAnalyzerClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithURL:error:"), url, unsafe.Pointer(&errorPtr))
@@ -169,6 +176,13 @@ func NewAudioFileAnalyzerWithURLError(url foundation.NSURL) (SNAudioFileAnalyzer
 		return SNAudioFileAnalyzer{}, objc.ErrInitFailed
 	}
 	return SNAudioFileAnalyzerFromID(rv), nil
+}
+
+// Deprecated: Use [NewSNAudioFileAnalyzerWithURLError] instead.
+//
+//go:fix inline
+func NewAudioFileAnalyzerWithURLError(url foundation.NSURL) (SNAudioFileAnalyzer, error) {
+	return NewSNAudioFileAnalyzerWithURLError(url)
 }
 
 // Creates a new audio file analyzer.

@@ -105,6 +105,7 @@ func (cc CKShareMetadataClass) Alloc() CKShareMetadata {
 //
 //   - [CKShareMetadata.HierarchicalRootRecordID]: The record ID of the shared hierarchy’s root record.
 //   - [CKShareMetadata.RootRecord]: The share’s root record.
+//   - [CKShareMetadata.RootRecordID]: The record ID of the share’s root record.
 //
 // # Accessing the Participant’s Capabilities
 //
@@ -146,6 +147,7 @@ func CKShareMetadataFromID(id objc.ID) CKShareMetadata {
 //
 //   - [ICKShareMetadata.HierarchicalRootRecordID]: The record ID of the shared hierarchy’s root record.
 //   - [ICKShareMetadata.RootRecord]: The share’s root record.
+//   - [ICKShareMetadata.RootRecordID]: The record ID of the share’s root record.
 //
 // # Accessing the Participant’s Capabilities
 //
@@ -173,6 +175,8 @@ type ICKShareMetadata interface {
 	HierarchicalRootRecordID() ICKRecordID
 	// The share’s root record.
 	RootRecord() ICKRecord
+	// The record ID of the share’s root record.
+	RootRecordID() ICKRecordID
 
 	// Topic: Accessing the Participant’s Capabilities
 
@@ -270,6 +274,21 @@ func (c CKShareMetadata) HierarchicalRootRecordID() ICKRecordID {
 func (c CKShareMetadata) RootRecord() ICKRecord {
 	rv := objc.Send[objc.ID](c.ID, objc.Sel("rootRecord"))
 	return CKRecordFromID(objc.ID(rv))
+}
+
+// The record ID of the share’s root record.
+//
+// # Discussion
+//
+// CloudKit populates this property only for metadata that belongs to a shared
+// record hierarchy. If the metadata is part of a shared record zone, the
+// property returns `nil`. This is because, unlike a shared record hierarchy,
+// a shared record zone doesn’t have a nominated root record.
+//
+// See: https://developer.apple.com/documentation/CloudKit/CKShare/Metadata/rootRecordID
+func (c CKShareMetadata) RootRecordID() ICKRecordID {
+	rv := objc.Send[objc.ID](c.ID, objc.Sel("rootRecordID"))
+	return CKRecordIDFromID(objc.ID(rv))
 }
 
 // The share’s participant role for the user who retrieves the metadata.

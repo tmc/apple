@@ -89,3 +89,10 @@ func NewVZAudioDeviceConfiguration() VZAudioDeviceConfiguration {
 	rv := objc.Send[VZAudioDeviceConfiguration](objc.ID(class.class), objc.Sel("new"))
 	return rv
 }
+
+// Deprecated: Use [NewVZAudioDeviceConfiguration] instead.
+//
+//go:fix inline
+func NewAudioDeviceConfiguration() VZAudioDeviceConfiguration {
+	return NewVZAudioDeviceConfiguration()
+}

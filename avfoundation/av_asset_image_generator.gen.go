@@ -203,15 +203,29 @@ func NewAVAssetImageGenerator() AVAssetImageGenerator {
 	return rv
 }
 
+// Deprecated: Use [NewAVAssetImageGenerator] instead.
+//
+//go:fix inline
+func NewAssetImageGenerator() AVAssetImageGenerator {
+	return NewAVAssetImageGenerator()
+}
+
 // Creates an object that generates images for times within a video asset.
 //
 // asset: A video asset from which to generate images.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVAssetImageGenerator/init(asset:)
-func NewAssetImageGeneratorWithAsset(asset IAVAsset) AVAssetImageGenerator {
+func NewAVAssetImageGeneratorWithAsset(asset IAVAsset) AVAssetImageGenerator {
 	instance := getAVAssetImageGeneratorClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithAsset:"), asset)
 	return AVAssetImageGeneratorFromID(rv)
+}
+
+// Deprecated: Use [NewAVAssetImageGeneratorWithAsset] instead.
+//
+//go:fix inline
+func NewAssetImageGeneratorWithAsset(asset IAVAsset) AVAssetImageGenerator {
+	return NewAVAssetImageGeneratorWithAsset(asset)
 }
 
 // Creates an object that generates images for times within a video asset.

@@ -105,6 +105,13 @@ func NewLASecret() LASecret {
 	return rv
 }
 
+// Deprecated: Use [NewLASecret] instead.
+//
+//go:fix inline
+func NewSecret() LASecret {
+	return NewLASecret()
+}
+
 // Retrieves data stored in a secret.
 //
 // handler: A completion handler that provides the data stored in a secret.

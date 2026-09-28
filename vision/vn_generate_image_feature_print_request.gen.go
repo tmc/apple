@@ -105,6 +105,13 @@ func NewVNGenerateImageFeaturePrintRequest() VNGenerateImageFeaturePrintRequest 
 	return rv
 }
 
+// Deprecated: Use [NewVNGenerateImageFeaturePrintRequest] instead.
+//
+//go:fix inline
+func NewGenerateImageFeaturePrintRequest() VNGenerateImageFeaturePrintRequest {
+	return NewVNGenerateImageFeaturePrintRequest()
+}
+
 // Creates a new Vision request with an optional completion handler.
 //
 // completionHandler: The block to invoke after the request finishes processing.
@@ -116,11 +123,18 @@ func NewVNGenerateImageFeaturePrintRequest() VNGenerateImageFeaturePrintRequest 
 // [VNImageRequestHandler.PerformRequestsError].
 //
 // See: https://developer.apple.com/documentation/Vision/VNRequest/init(completionHandler:)
-func NewGenerateImageFeaturePrintRequestWithCompletionHandler(completionHandler VNRequestErrorHandler) VNGenerateImageFeaturePrintRequest {
+func NewVNGenerateImageFeaturePrintRequestWithCompletionHandler(completionHandler VNRequestErrorHandler) VNGenerateImageFeaturePrintRequest {
 	_block0, _ := NewVNRequestErrorBlock(completionHandler)
 	instance := getVNGenerateImageFeaturePrintRequestClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCompletionHandler:"), _block0)
 	return VNGenerateImageFeaturePrintRequestFromID(rv)
+}
+
+// Deprecated: Use [NewVNGenerateImageFeaturePrintRequestWithCompletionHandler] instead.
+//
+//go:fix inline
+func NewGenerateImageFeaturePrintRequestWithCompletionHandler(completionHandler VNRequestErrorHandler) VNGenerateImageFeaturePrintRequest {
+	return NewVNGenerateImageFeaturePrintRequestWithCompletionHandler(completionHandler)
 }
 
 // An optional setting that tells the algorithm how to scale an input image

@@ -107,6 +107,13 @@ func NewSCShareableContentInfo() SCShareableContentInfo {
 	return rv
 }
 
+// Deprecated: Use [NewSCShareableContentInfo] instead.
+//
+//go:fix inline
+func NewShareableContentInfo() SCShareableContentInfo {
+	return NewSCShareableContentInfo()
+}
+
 // The size and location of content for the stream.
 //
 // See: https://developer.apple.com/documentation/ScreenCaptureKit/SCShareableContentInfo/contentRect

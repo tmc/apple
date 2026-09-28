@@ -284,6 +284,13 @@ func NewAVCaptureConnection() AVCaptureConnection {
 	return rv
 }
 
+// Deprecated: Use [NewAVCaptureConnection] instead.
+//
+//go:fix inline
+func NewCaptureConnection() AVCaptureConnection {
+	return NewAVCaptureConnection()
+}
+
 // Creates a capture connection that represents a connection between an input
 // port and a video preview layer.
 //
@@ -309,10 +316,17 @@ func NewAVCaptureConnection() AVCaptureConnection {
 // and [AVCaptureSession.AddOutputWithNoConnections] methods.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVCaptureConnection/init(inputPort:videoPreviewLayer:)
-func NewCaptureConnectionWithInputPortVideoPreviewLayer(port IAVCaptureInputPort, layer IAVCaptureVideoPreviewLayer) AVCaptureConnection {
+func NewAVCaptureConnectionWithInputPortVideoPreviewLayer(port IAVCaptureInputPort, layer IAVCaptureVideoPreviewLayer) AVCaptureConnection {
 	instance := getAVCaptureConnectionClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithInputPort:videoPreviewLayer:"), port, layer)
 	return AVCaptureConnectionFromID(rv)
+}
+
+// Deprecated: Use [NewAVCaptureConnectionWithInputPortVideoPreviewLayer] instead.
+//
+//go:fix inline
+func NewCaptureConnectionWithInputPortVideoPreviewLayer(port IAVCaptureInputPort, layer IAVCaptureVideoPreviewLayer) AVCaptureConnection {
+	return NewAVCaptureConnectionWithInputPortVideoPreviewLayer(port, layer)
 }
 
 // Creates a capture connection that represents a connection between multiple
@@ -340,10 +354,17 @@ func NewCaptureConnectionWithInputPortVideoPreviewLayer(port IAVCaptureInputPort
 // and [AVCaptureSession.AddOutputWithNoConnections] methods.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVCaptureConnection/init(inputPorts:output:)
-func NewCaptureConnectionWithInputPortsOutput(ports []AVCaptureInputPort, output IAVCaptureOutput) AVCaptureConnection {
+func NewAVCaptureConnectionWithInputPortsOutput(ports []AVCaptureInputPort, output IAVCaptureOutput) AVCaptureConnection {
 	instance := getAVCaptureConnectionClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithInputPorts:output:"), objectivec.IObjectSliceToNSArray(ports), output)
 	return AVCaptureConnectionFromID(rv)
+}
+
+// Deprecated: Use [NewAVCaptureConnectionWithInputPortsOutput] instead.
+//
+//go:fix inline
+func NewCaptureConnectionWithInputPortsOutput(ports []AVCaptureInputPort, output IAVCaptureOutput) AVCaptureConnection {
+	return NewAVCaptureConnectionWithInputPortsOutput(ports, output)
 }
 
 // Creates a capture connection that represents a connection between multiple
@@ -804,7 +825,6 @@ func (c AVCaptureConnection) IsVideoOrientationSupported() bool {
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVCaptureConnection/videoOrientation
 //
-// [AVCaptureStillImageOutput]: https://developer.apple.com/documentation/AVFoundation/AVCaptureStillImageOutput
 // [AVCaptureVideoOrientation]: https://developer.apple.com/documentation/AVFoundation/AVCaptureVideoOrientation
 func (c AVCaptureConnection) VideoOrientation() AVCaptureVideoOrientation {
 	rv := objc.Send[AVCaptureVideoOrientation](c.ID, objc.Sel("videoOrientation"))

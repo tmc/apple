@@ -46,6 +46,11 @@ func (ac AVMutableTimedMetadataGroupClass) Alloc() AVMutableTimedMetadataGroup {
 // A mutable collection of metadata items that are valid for use during a
 // specific time range.
 //
+// # Configuring the group
+//
+//   - [AVMutableTimedMetadataGroup.SetItems]: An array of metadata items in the timed metadata group.
+//   - [AVMutableTimedMetadataGroup.SetTimeRange]: The time range of the timed metadata.
+//
 // See: https://developer.apple.com/documentation/AVFoundation/AVMutableTimedMetadataGroup
 type AVMutableTimedMetadataGroup struct {
 	AVTimedMetadataGroup
@@ -64,9 +69,21 @@ func AVMutableTimedMetadataGroupFromID(id objc.ID) AVMutableTimedMetadataGroup {
 
 // An interface definition for the [AVMutableTimedMetadataGroup] class.
 //
+// # Configuring the group
+//
+//   - [IAVMutableTimedMetadataGroup.SetItems]: An array of metadata items in the timed metadata group.
+//   - [IAVMutableTimedMetadataGroup.SetTimeRange]: The time range of the timed metadata.
+//
 // See: https://developer.apple.com/documentation/AVFoundation/AVMutableTimedMetadataGroup
 type IAVMutableTimedMetadataGroup interface {
 	IAVTimedMetadataGroup
+
+	// Topic: Configuring the group
+
+	// An array of metadata items in the timed metadata group.
+	SetItems(value []AVMetadataItem)
+	// The time range of the timed metadata.
+	SetTimeRange(value coremedia.CMTimeRange)
 }
 
 // Init initializes the instance.
@@ -88,6 +105,13 @@ func NewAVMutableTimedMetadataGroup() AVMutableTimedMetadataGroup {
 	return rv
 }
 
+// Deprecated: Use [NewAVMutableTimedMetadataGroup] instead.
+//
+//go:fix inline
+func NewMutableTimedMetadataGroup() AVMutableTimedMetadataGroup {
+	return NewAVMutableTimedMetadataGroup()
+}
+
 // Creates a timed metadata group initialized with the given metadata items.
 //
 // items: An array of [AVMetadataItem] objects.
@@ -99,8 +123,53 @@ func NewAVMutableTimedMetadataGroup() AVMutableTimedMetadataGroup {
 // A metadata group initialized with `items`.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVTimedMetadataGroup/init(items:timeRange:)
-func NewMutableTimedMetadataGroupWithItemsTimeRange(items []AVMetadataItem, timeRange coremedia.CMTimeRange) AVMutableTimedMetadataGroup {
+func NewAVMutableTimedMetadataGroupWithItemsTimeRange(items []AVMetadataItem, timeRange coremedia.CMTimeRange) AVMutableTimedMetadataGroup {
 	instance := getAVMutableTimedMetadataGroupClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithItems:timeRange:"), objectivec.IObjectSliceToNSArray(items), timeRange)
 	return AVMutableTimedMetadataGroupFromID(rv)
+}
+
+// Deprecated: Use [NewAVMutableTimedMetadataGroupWithItemsTimeRange] instead.
+//
+//go:fix inline
+func NewMutableTimedMetadataGroupWithItemsTimeRange(items []AVMetadataItem, timeRange coremedia.CMTimeRange) AVMutableTimedMetadataGroup {
+	return NewAVMutableTimedMetadataGroupWithItemsTimeRange(items, timeRange)
+}
+
+// sampleBuffer: A CMSampleBuffer with media type kCMMediaType_Metadata.
+//
+// # Return Value
+//
+// An instance of AVTimedMetadataGroup.
+//
+// # Discussion
+//
+// Initializes an instance of AVTimedMetadataGroup with a sample buffer.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVTimedMetadataGroup/init(sampleBuffer:)-bjuo
+func NewAVMutableTimedMetadataGroupWithSampleBuffer(sampleBuffer coremedia.CMSampleBufferRef) AVMutableTimedMetadataGroup {
+	instance := getAVMutableTimedMetadataGroupClass().Alloc()
+	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithSampleBuffer:"), sampleBuffer)
+	return AVMutableTimedMetadataGroupFromID(rv)
+}
+
+// Deprecated: Use [NewAVMutableTimedMetadataGroupWithSampleBuffer] instead.
+//
+//go:fix inline
+func NewMutableTimedMetadataGroupWithSampleBuffer(sampleBuffer coremedia.CMSampleBufferRef) AVMutableTimedMetadataGroup {
+	return NewAVMutableTimedMetadataGroupWithSampleBuffer(sampleBuffer)
+}
+
+// SetItems sets the items property. The superclass provides its getter.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVMutableTimedMetadataGroup/items
+func (m AVMutableTimedMetadataGroup) SetItems(value []AVMetadataItem) {
+	objc.Send[struct{}](m.ID, objc.Sel("setItems:"), objectivec.IObjectSliceToNSArray(value))
+}
+
+// SetTimeRange sets the timeRange property. The superclass provides its getter.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVMutableTimedMetadataGroup/timeRange
+func (m AVMutableTimedMetadataGroup) SetTimeRange(value coremedia.CMTimeRange) {
+	objc.Send[struct{}](m.ID, objc.Sel("setTimeRange:"), value)
 }

@@ -97,6 +97,13 @@ func NewICCameraFolder() ICCameraFolder {
 	return rv
 }
 
+// Deprecated: Use [NewICCameraFolder] instead.
+//
+//go:fix inline
+func NewCameraFolder() ICCameraFolder {
+	return NewICCameraFolder()
+}
+
 // A list of items that this folder contains.
 //
 // See: https://developer.apple.com/documentation/ImageCaptureCore/ICCameraFolder/contents

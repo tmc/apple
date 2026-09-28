@@ -123,6 +123,7 @@ func NewAVAssetTrackSegmentErrorBlock(handler AVAssetTrackSegmentErrorHandler) (
 // Used by:
 //   - [AVMutableVideoComposition.VideoCompositionWithAssetApplyingCIFiltersWithHandlerCompletionHandler]
 //   - [AVMutableVideoComposition.VideoCompositionWithAssetApplyingCIFiltersWithHandler]
+//   - [AVVideoComposition.VideoCompositionWithAssetApplyingCIFiltersWithHandlerCompletionHandler]
 //   - [AVVideoComposition.VideoCompositionWithAssetApplyingCIFiltersWithHandler]
 type AVAsynchronousCIImageFilteringRequestHandler = func(*objectivec.Object)
 
@@ -132,6 +133,7 @@ type AVAsynchronousCIImageFilteringRequestHandler = func(*objectivec.Object)
 // Used by:
 //   - [AVMutableVideoComposition.VideoCompositionWithAssetApplyingCIFiltersWithHandlerCompletionHandler]
 //   - [AVMutableVideoComposition.VideoCompositionWithAssetApplyingCIFiltersWithHandler]
+//   - [AVVideoComposition.VideoCompositionWithAssetApplyingCIFiltersWithHandlerCompletionHandler]
 //   - [AVVideoComposition.VideoCompositionWithAssetApplyingCIFiltersWithHandler]
 func NewAVAsynchronousCIImageFilteringRequestBlock(handler AVAsynchronousCIImageFilteringRequestHandler) (objc.ID, func()) {
 	if handler == nil {
@@ -695,7 +697,7 @@ func NewAVMutableMovieTrackErrorBlock(handler AVMutableMovieTrackErrorHandler) (
 	return objc.ID(block), func() { block.Release() }
 }
 
-// AVMutableVideoCompositionErrorHandler handles A callback the system invokes with the created video composition, or an error if a failure occurs.
+// AVMutableVideoCompositionErrorHandler handles A block the system calls when it finishes creating the new video composition.
 // The error can be type-asserted to *foundation.NSError for Domain, Code, and UserInfo.
 //
 // Used by:
@@ -770,6 +772,7 @@ func NewAVTimedMetadataGroupArrayErrorBlock(handler AVTimedMetadataGroupArrayErr
 // The error can be type-asserted to *foundation.NSError for Domain, Code, and UserInfo.
 //
 // Used by:
+//   - [AVVideoComposition.VideoCompositionWithAssetApplyingCIFiltersWithHandlerCompletionHandler]
 //   - [AVVideoComposition.VideoCompositionWithPropertiesOfAssetCompletionHandler]
 type AVVideoCompositionErrorHandler = func(*AVVideoComposition, error)
 
@@ -777,6 +780,7 @@ type AVVideoCompositionErrorHandler = func(*AVVideoComposition, error)
 // The caller must defer the returned cleanup function.
 //
 // Used by:
+//   - [AVVideoComposition.VideoCompositionWithAssetApplyingCIFiltersWithHandlerCompletionHandler]
 //   - [AVVideoComposition.VideoCompositionWithPropertiesOfAssetCompletionHandler]
 func NewAVVideoCompositionErrorBlock(handler AVVideoCompositionErrorHandler) (objc.ID, func()) {
 	if handler == nil {
@@ -822,10 +826,14 @@ func NewAVVideoPerformanceMetricsBlock(handler AVVideoPerformanceMetricsHandler)
 }
 
 // BoolErrorHandler handles A completion block to be called on a serial dispatch queue after the photo output has finished preparing resources.
+//   - prepared: If sufficient resources could not be allocated, this parameter is [false](<https://developer.apple.com/documentation/Swift/false>), and the `error` parameter contains a non-`nil` error value.
+//   - error: The value is non-`nil` if an error is encountered.
+//
 // The error can be type-asserted to *foundation.NSError for Domain, Code, and UserInfo.
 //
 // Used by:
 //   - [AVCapturePhotoOutput.SetPreparedPhotoSettingsArrayCompletionHandler]
+//   - [AVCaptureStillImageOutput.PrepareToCaptureStillImageBracketFromConnectionWithSettingsArrayCompletionHandler]
 //   - [AVPlayerItem.RequestPlaybackRestrictionsAuthorization]
 //   - [AVSampleBufferGenerator.NotifyOfDataReadyForSampleBufferCompletionHandler]
 //   - [AVVideoComposition.DetermineValidityForAssetTimeRangeValidationDelegateCompletionHandler]
@@ -836,6 +844,7 @@ type BoolErrorHandler = func(bool, error)
 //
 // Used by:
 //   - [AVCapturePhotoOutput.SetPreparedPhotoSettingsArrayCompletionHandler]
+//   - [AVCaptureStillImageOutput.PrepareToCaptureStillImageBracketFromConnectionWithSettingsArrayCompletionHandler]
 //   - [AVPlayerItem.RequestPlaybackRestrictionsAuthorization]
 //   - [AVSampleBufferGenerator.NotifyOfDataReadyForSampleBufferCompletionHandler]
 //   - [AVVideoComposition.DetermineValidityForAssetTimeRangeValidationDelegateCompletionHandler]
@@ -922,6 +931,63 @@ func NewCMPersistentTrackIDErrorBlock(handler CMPersistentTrackIDErrorHandler) (
 		return 0, func() {}
 	}
 	block := objc.NewBlock(func(b objc.Block, primitiveVal coremedia.CMPersistentTrackID, errID objc.ID) {
+		handler(primitiveVal, foundation.SafeErrorFrom(errID))
+	})
+	return objc.ID(block), func() { block.Release() }
+}
+
+// CMSampleBufferRefAVCaptureBracketedStillImageSettingsErrorHandler handles A user provided block that will be called asynchronously as each still image in the bracket is captured.
+//   - sampleBuffer: If the capture request is successful,  contains a valid CMSampleBuffer.
+//   - stillImageSettings: Contains the [AVCaptureBracketedStillImageSettings](<https://developer.apple.com/documentation/AVFoundation/AVCaptureBracketedStillImageSettings>) object corresponding to this still image.
+//   - error: If the bracketed capture fails, `sampleBuffer` is [NULL] and error is non-`nil`.
+//
+// The error can be type-asserted to *foundation.NSError for Domain, Code, and UserInfo.
+//
+// Used by:
+//   - [AVCaptureStillImageOutput.CaptureStillImageBracketAsynchronouslyFromConnectionWithSettingsArrayCompletionHandler]
+type CMSampleBufferRefAVCaptureBracketedStillImageSettingsErrorHandler = func(coremedia.CMSampleBufferRef, *objectivec.Object, error)
+
+// NewCMSampleBufferRefAVCaptureBracketedStillImageSettingsErrorBlock wraps a Go [CMSampleBufferRefAVCaptureBracketedStillImageSettingsErrorHandler] as an Objective-C block.
+// The caller must defer the returned cleanup function.
+//
+// Used by:
+//   - [AVCaptureStillImageOutput.CaptureStillImageBracketAsynchronouslyFromConnectionWithSettingsArrayCompletionHandler]
+func NewCMSampleBufferRefAVCaptureBracketedStillImageSettingsErrorBlock(handler CMSampleBufferRefAVCaptureBracketedStillImageSettingsErrorHandler) (objc.ID, func()) {
+	if handler == nil {
+		return 0, func() {}
+	}
+	block := objc.NewBlock(func(b objc.Block, primitive coremedia.CMSampleBufferRef, extra0ID objc.ID, errID objc.ID) {
+		var extra0 *objectivec.Object
+		if extra0ID != 0 {
+			objc.Send[objc.ID](extra0ID, objc.Sel("retain"))
+			v := objectivec.ObjectFromID(extra0ID)
+			extra0 = &v
+		}
+		handler(primitive, extra0, foundation.SafeErrorFrom(errID))
+	})
+	return objc.ID(block), func() { block.Release() }
+}
+
+// CMSampleBufferRefErrorHandler handles A block to invoke after the image has been captured.
+//   - imageDataSampleBuffer: The data that was captured.
+//   - error: If the request could not be completed, an [NSError] object that describes the problem; otherwise `nil`.
+//
+// The error can be type-asserted to *foundation.NSError for Domain, Code, and UserInfo.
+//
+// Used by:
+//   - [AVCaptureStillImageOutput.CaptureStillImageAsynchronouslyFromConnectionCompletionHandler]
+type CMSampleBufferRefErrorHandler = func(coremedia.CMSampleBufferRef, error)
+
+// NewCMSampleBufferRefErrorBlock wraps a Go [CMSampleBufferRefErrorHandler] as an Objective-C block.
+// The caller must defer the returned cleanup function.
+//
+// Used by:
+//   - [AVCaptureStillImageOutput.CaptureStillImageAsynchronouslyFromConnectionCompletionHandler]
+func NewCMSampleBufferRefErrorBlock(handler CMSampleBufferRefErrorHandler) (objc.ID, func()) {
+	if handler == nil {
+		return 0, func() {}
+	}
+	block := objc.NewBlock(func(b objc.Block, primitiveVal coremedia.CMSampleBufferRef, errID objc.ID) {
 		handler(primitiveVal, foundation.SafeErrorFrom(errID))
 	})
 	return objc.ID(block), func() { block.Release() }
@@ -1131,12 +1197,29 @@ func NewStringIntBlock(handler StringIntHandler) (objc.ID, func()) {
 	return objc.ID(block), func() { block.Release() }
 }
 
-// VoidHandler handles A callback the system invokes when it finishes successfully, or in the event of writing failure.
+// VoidHandler handles The closure the system calls when the load request completes.
 //
 // Used by:
+//   - [AVAsset.LoadValuesAsynchronouslyForKeysCompletionHandler]
 //   - [AVAssetExportSession.ExportAsynchronouslyWithCompletionHandler]
+//   - [AVAssetTrack.LoadValuesAsynchronouslyForKeysCompletionHandler]
 //   - [AVAssetWriter.FinishWritingWithCompletionHandler]
+//   - [AVAssetWriterInput.RequestMediaDataWhenReadyOnQueueUsingBlock]
+//   - [AVAsynchronousKeyValueLoading.LoadValuesAsynchronouslyForKeysCompletionHandler]
+//   - [AVComposition.LoadValuesAsynchronouslyForKeysCompletionHandler]
+//   - [AVCompositionTrack.LoadValuesAsynchronouslyForKeysCompletionHandler]
+//   - [AVFragmentedAsset.LoadValuesAsynchronouslyForKeysCompletionHandler]
+//   - [AVFragmentedAssetTrack.LoadValuesAsynchronouslyForKeysCompletionHandler]
+//   - [AVFragmentedMovie.LoadValuesAsynchronouslyForKeysCompletionHandler]
+//   - [AVFragmentedMovieTrack.LoadValuesAsynchronouslyForKeysCompletionHandler]
 //   - [AVMetadataItem.LoadValuesAsynchronouslyForKeysCompletionHandler]
+//   - [AVMovie.LoadValuesAsynchronouslyForKeysCompletionHandler]
+//   - [AVMovieTrack.LoadValuesAsynchronouslyForKeysCompletionHandler]
+//   - [AVMutableComposition.LoadValuesAsynchronouslyForKeysCompletionHandler]
+//   - [AVMutableCompositionTrack.LoadValuesAsynchronouslyForKeysCompletionHandler]
+//   - [AVMutableMetadataItem.LoadValuesAsynchronouslyForKeysCompletionHandler]
+//   - [AVMutableMovie.LoadValuesAsynchronouslyForKeysCompletionHandler]
+//   - [AVMutableMovieTrack.LoadValuesAsynchronouslyForKeysCompletionHandler]
 //   - [AVPlaybackCoordinatorPlaybackControlDelegate.PlaybackCoordinatorDidIssueBufferingCommandCompletionHandler]
 //   - [AVPlaybackCoordinatorPlaybackControlDelegate.PlaybackCoordinatorDidIssuePauseCommandCompletionHandler]
 //   - [AVPlaybackCoordinatorPlaybackControlDelegate.PlaybackCoordinatorDidIssuePlayCommandCompletionHandler]
@@ -1149,15 +1232,33 @@ func NewStringIntBlock(handler StringIntHandler) (objc.ID, func()) {
 //   - [AVSampleBufferRenderSynchronizer.AddBoundaryTimeObserverForTimesQueueUsingBlock]
 //   - [AVSampleBufferVideoRenderer.FlushWithRemovalOfDisplayedImageCompletionHandler]
 //   - [AVSampleBufferVideoRenderer.RequestMediaDataWhenReadyOnQueueUsingBlock]
+//   - [AVURLAsset.LoadValuesAsynchronouslyForKeysCompletionHandler]
 type VoidHandler = func()
 
 // NewVoidBlock wraps a Go [VoidHandler] as an Objective-C block.
 // The caller must defer the returned cleanup function.
 //
 // Used by:
+//   - [AVAsset.LoadValuesAsynchronouslyForKeysCompletionHandler]
 //   - [AVAssetExportSession.ExportAsynchronouslyWithCompletionHandler]
+//   - [AVAssetTrack.LoadValuesAsynchronouslyForKeysCompletionHandler]
 //   - [AVAssetWriter.FinishWritingWithCompletionHandler]
+//   - [AVAssetWriterInput.RequestMediaDataWhenReadyOnQueueUsingBlock]
+//   - [AVAsynchronousKeyValueLoading.LoadValuesAsynchronouslyForKeysCompletionHandler]
+//   - [AVComposition.LoadValuesAsynchronouslyForKeysCompletionHandler]
+//   - [AVCompositionTrack.LoadValuesAsynchronouslyForKeysCompletionHandler]
+//   - [AVFragmentedAsset.LoadValuesAsynchronouslyForKeysCompletionHandler]
+//   - [AVFragmentedAssetTrack.LoadValuesAsynchronouslyForKeysCompletionHandler]
+//   - [AVFragmentedMovie.LoadValuesAsynchronouslyForKeysCompletionHandler]
+//   - [AVFragmentedMovieTrack.LoadValuesAsynchronouslyForKeysCompletionHandler]
 //   - [AVMetadataItem.LoadValuesAsynchronouslyForKeysCompletionHandler]
+//   - [AVMovie.LoadValuesAsynchronouslyForKeysCompletionHandler]
+//   - [AVMovieTrack.LoadValuesAsynchronouslyForKeysCompletionHandler]
+//   - [AVMutableComposition.LoadValuesAsynchronouslyForKeysCompletionHandler]
+//   - [AVMutableCompositionTrack.LoadValuesAsynchronouslyForKeysCompletionHandler]
+//   - [AVMutableMetadataItem.LoadValuesAsynchronouslyForKeysCompletionHandler]
+//   - [AVMutableMovie.LoadValuesAsynchronouslyForKeysCompletionHandler]
+//   - [AVMutableMovieTrack.LoadValuesAsynchronouslyForKeysCompletionHandler]
 //   - [AVPlaybackCoordinatorPlaybackControlDelegate.PlaybackCoordinatorDidIssueBufferingCommandCompletionHandler]
 //   - [AVPlaybackCoordinatorPlaybackControlDelegate.PlaybackCoordinatorDidIssuePauseCommandCompletionHandler]
 //   - [AVPlaybackCoordinatorPlaybackControlDelegate.PlaybackCoordinatorDidIssuePlayCommandCompletionHandler]
@@ -1170,6 +1271,7 @@ type VoidHandler = func()
 //   - [AVSampleBufferRenderSynchronizer.AddBoundaryTimeObserverForTimesQueueUsingBlock]
 //   - [AVSampleBufferVideoRenderer.FlushWithRemovalOfDisplayedImageCompletionHandler]
 //   - [AVSampleBufferVideoRenderer.RequestMediaDataWhenReadyOnQueueUsingBlock]
+//   - [AVURLAsset.LoadValuesAsynchronouslyForKeysCompletionHandler]
 func NewVoidBlock(handler VoidHandler) (objc.ID, func()) {
 	if handler == nil {
 		return 0, func() {}

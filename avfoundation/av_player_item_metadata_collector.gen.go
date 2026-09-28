@@ -140,6 +140,13 @@ func NewAVPlayerItemMetadataCollector() AVPlayerItemMetadataCollector {
 	return rv
 }
 
+// Deprecated: Use [NewAVPlayerItemMetadataCollector] instead.
+//
+//go:fix inline
+func NewPlayerItemMetadataCollector() AVPlayerItemMetadataCollector {
+	return NewAVPlayerItemMetadataCollector()
+}
+
 // Creates a metadata collector to access a stream’s metadata groups
 // matching the specified array of identifiers and classifying labels.
 //
@@ -181,10 +188,17 @@ func NewAVPlayerItemMetadataCollector() AVPlayerItemMetadataCollector {
 // so it could configure them to output its needed data as shown below:
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVPlayerItemMetadataCollector/init(identifiers:classifyingLabels:)
-func NewPlayerItemMetadataCollectorWithIdentifiersClassifyingLabels(identifiers []string, classifyingLabels []string) AVPlayerItemMetadataCollector {
+func NewAVPlayerItemMetadataCollectorWithIdentifiersClassifyingLabels(identifiers []string, classifyingLabels []string) AVPlayerItemMetadataCollector {
 	instance := getAVPlayerItemMetadataCollectorClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithIdentifiers:classifyingLabels:"), objectivec.StringSliceToNSArray(identifiers), objectivec.StringSliceToNSArray(classifyingLabels))
 	return AVPlayerItemMetadataCollectorFromID(rv)
+}
+
+// Deprecated: Use [NewAVPlayerItemMetadataCollectorWithIdentifiersClassifyingLabels] instead.
+//
+//go:fix inline
+func NewPlayerItemMetadataCollectorWithIdentifiersClassifyingLabels(identifiers []string, classifyingLabels []string) AVPlayerItemMetadataCollector {
+	return NewAVPlayerItemMetadataCollectorWithIdentifiersClassifyingLabels(identifiers, classifyingLabels)
 }
 
 // Creates a metadata collector to access a stream’s metadata groups

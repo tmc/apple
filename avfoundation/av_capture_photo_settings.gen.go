@@ -77,6 +77,8 @@ func (ac AVCapturePhotoSettingsClass) Alloc() AVCapturePhotoSettings {
 //   - [AVCapturePhotoSettings.SetMaxPhotoDimensions]
 //   - [AVCapturePhotoSettings.PhotoQualityPrioritization]: A setting that indicates how to prioritize photo quality against speed of photo delivery.
 //   - [AVCapturePhotoSettings.SetPhotoQualityPrioritization]
+//   - [AVCapturePhotoSettings.IsHighResolutionPhotoEnabled]: A Boolean value that specifies whether to capture still images at the highest resolution supported by the active device and format.
+//   - [AVCapturePhotoSettings.SetHighResolutionPhotoEnabled]
 //
 // # Suppressing the shutter sound
 //
@@ -122,6 +124,8 @@ func AVCapturePhotoSettingsFromID(id objc.ID) AVCapturePhotoSettings {
 //   - [IAVCapturePhotoSettings.SetMaxPhotoDimensions]
 //   - [IAVCapturePhotoSettings.PhotoQualityPrioritization]: A setting that indicates how to prioritize photo quality against speed of photo delivery.
 //   - [IAVCapturePhotoSettings.SetPhotoQualityPrioritization]
+//   - [IAVCapturePhotoSettings.IsHighResolutionPhotoEnabled]: A Boolean value that specifies whether to capture still images at the highest resolution supported by the active device and format.
+//   - [IAVCapturePhotoSettings.SetHighResolutionPhotoEnabled]
 //
 // # Suppressing the shutter sound
 //
@@ -159,6 +163,9 @@ type IAVCapturePhotoSettings interface {
 	// A setting that indicates how to prioritize photo quality against speed of photo delivery.
 	PhotoQualityPrioritization() AVCapturePhotoQualityPrioritization
 	SetPhotoQualityPrioritization(value AVCapturePhotoQualityPrioritization)
+	// A Boolean value that specifies whether to capture still images at the highest resolution supported by the active device and format.
+	IsHighResolutionPhotoEnabled() bool
+	SetHighResolutionPhotoEnabled(value bool)
 
 	// Topic: Suppressing the shutter sound
 
@@ -195,6 +202,13 @@ func NewAVCapturePhotoSettings() AVCapturePhotoSettings {
 	return rv
 }
 
+// Deprecated: Use [NewAVCapturePhotoSettings] instead.
+//
+//go:fix inline
+func NewCapturePhotoSettings() AVCapturePhotoSettings {
+	return NewAVCapturePhotoSettings()
+}
+
 // Creates a unique photo settings object, copying all settings values from
 // the specified photo settings object.
 //
@@ -219,9 +233,16 @@ func NewAVCapturePhotoSettings() AVCapturePhotoSettings {
 // other properties from the `photoSettings` parameter.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVCapturePhotoSettings/init(from:)
-func NewCapturePhotoSettingsFromPhotoSettings(photoSettings IAVCapturePhotoSettings) AVCapturePhotoSettings {
+func NewAVCapturePhotoSettingsFromPhotoSettings(photoSettings IAVCapturePhotoSettings) AVCapturePhotoSettings {
 	rv := objc.Send[objc.ID](objc.ID(getAVCapturePhotoSettingsClass().class), objc.Sel("photoSettingsFromPhotoSettings:"), photoSettings)
 	return AVCapturePhotoSettingsFromID(rv)
+}
+
+// Deprecated: Use [NewAVCapturePhotoSettingsFromPhotoSettings] instead.
+//
+//go:fix inline
+func NewCapturePhotoSettingsFromPhotoSettings(photoSettings IAVCapturePhotoSettings) AVCapturePhotoSettings {
+	return NewAVCapturePhotoSettingsFromPhotoSettings(photoSettings)
 }
 
 // Creates a photo settings object with the specified output format.
@@ -260,9 +281,16 @@ func NewCapturePhotoSettingsFromPhotoSettings(photoSettings IAVCapturePhotoSetti
 // [AVVideoCodecKey]: https://developer.apple.com/documentation/AVFoundation/AVVideoCodecKey
 // [AVVideoQualityKey]: https://developer.apple.com/documentation/AVFoundation/AVVideoQualityKey
 // [kCVPixelBufferPixelFormatTypeKey]: https://developer.apple.com/documentation/CoreVideo/kCVPixelBufferPixelFormatTypeKey
-func NewCapturePhotoSettingsWithFormat(format foundation.INSDictionary) AVCapturePhotoSettings {
+func NewAVCapturePhotoSettingsWithFormat(format foundation.INSDictionary) AVCapturePhotoSettings {
 	rv := objc.Send[objc.ID](objc.ID(getAVCapturePhotoSettingsClass().class), objc.Sel("photoSettingsWithFormat:"), format)
 	return AVCapturePhotoSettingsFromID(rv)
+}
+
+// Deprecated: Use [NewAVCapturePhotoSettingsWithFormat] instead.
+//
+//go:fix inline
+func NewCapturePhotoSettingsWithFormat(format foundation.INSDictionary) AVCapturePhotoSettings {
+	return NewAVCapturePhotoSettingsWithFormat(format)
 }
 
 // Creates a photo settings object for RAW-format-only capture with the
@@ -292,9 +320,16 @@ func NewCapturePhotoSettingsWithFormat(format foundation.INSDictionary) AVCaptur
 // an exception.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVCapturePhotoSettings/init(rawPixelFormatType:)
-func NewCapturePhotoSettingsWithRawPixelFormatType(rawPixelFormatType uint32) AVCapturePhotoSettings {
+func NewAVCapturePhotoSettingsWithRawPixelFormatType(rawPixelFormatType uint32) AVCapturePhotoSettings {
 	rv := objc.Send[objc.ID](objc.ID(getAVCapturePhotoSettingsClass().class), objc.Sel("photoSettingsWithRawPixelFormatType:"), rawPixelFormatType)
 	return AVCapturePhotoSettingsFromID(rv)
+}
+
+// Deprecated: Use [NewAVCapturePhotoSettingsWithRawPixelFormatType] instead.
+//
+//go:fix inline
+func NewCapturePhotoSettingsWithRawPixelFormatType(rawPixelFormatType uint32) AVCapturePhotoSettings {
+	return NewAVCapturePhotoSettingsWithRawPixelFormatType(rawPixelFormatType)
 }
 
 // Creates a photo settings object for capture in both RAW format and a
@@ -345,9 +380,16 @@ func NewCapturePhotoSettingsWithRawPixelFormatType(rawPixelFormatType uint32) AV
 // [AVVideoCodecKey]: https://developer.apple.com/documentation/AVFoundation/AVVideoCodecKey
 // [AVVideoQualityKey]: https://developer.apple.com/documentation/AVFoundation/AVVideoQualityKey
 // [kCVPixelBufferPixelFormatTypeKey]: https://developer.apple.com/documentation/CoreVideo/kCVPixelBufferPixelFormatTypeKey
-func NewCapturePhotoSettingsWithRawPixelFormatTypeProcessedFormat(rawPixelFormatType uint32, processedFormat foundation.INSDictionary) AVCapturePhotoSettings {
+func NewAVCapturePhotoSettingsWithRawPixelFormatTypeProcessedFormat(rawPixelFormatType uint32, processedFormat foundation.INSDictionary) AVCapturePhotoSettings {
 	rv := objc.Send[objc.ID](objc.ID(getAVCapturePhotoSettingsClass().class), objc.Sel("photoSettingsWithRawPixelFormatType:processedFormat:"), rawPixelFormatType, processedFormat)
 	return AVCapturePhotoSettingsFromID(rv)
+}
+
+// Deprecated: Use [NewAVCapturePhotoSettingsWithRawPixelFormatTypeProcessedFormat] instead.
+//
+//go:fix inline
+func NewCapturePhotoSettingsWithRawPixelFormatTypeProcessedFormat(rawPixelFormatType uint32, processedFormat foundation.INSDictionary) AVCapturePhotoSettings {
+	return NewAVCapturePhotoSettingsWithRawPixelFormatTypeProcessedFormat(rawPixelFormatType, processedFormat)
 }
 
 // Creates a photo settings object for capture in both RAW format and a
@@ -410,9 +452,16 @@ func NewCapturePhotoSettingsWithRawPixelFormatTypeProcessedFormat(rawPixelFormat
 // [AVVideoCodecKey]: https://developer.apple.com/documentation/AVFoundation/AVVideoCodecKey
 // [AVVideoQualityKey]: https://developer.apple.com/documentation/AVFoundation/AVVideoQualityKey
 // [kCVPixelBufferPixelFormatTypeKey]: https://developer.apple.com/documentation/CoreVideo/kCVPixelBufferPixelFormatTypeKey
-func NewCapturePhotoSettingsWithRawPixelFormatTypeRawFileTypeProcessedFormatProcessedFileType(rawPixelFormatType uint32, rawFileType AVFileType, processedFormat foundation.INSDictionary, processedFileType AVFileType) AVCapturePhotoSettings {
+func NewAVCapturePhotoSettingsWithRawPixelFormatTypeRawFileTypeProcessedFormatProcessedFileType(rawPixelFormatType uint32, rawFileType AVFileType, processedFormat foundation.INSDictionary, processedFileType AVFileType) AVCapturePhotoSettings {
 	rv := objc.Send[objc.ID](objc.ID(getAVCapturePhotoSettingsClass().class), objc.Sel("photoSettingsWithRawPixelFormatType:rawFileType:processedFormat:processedFileType:"), rawPixelFormatType, objc.String(string(rawFileType)), processedFormat, objc.String(string(processedFileType)))
 	return AVCapturePhotoSettingsFromID(rv)
+}
+
+// Deprecated: Use [NewAVCapturePhotoSettingsWithRawPixelFormatTypeRawFileTypeProcessedFormatProcessedFileType] instead.
+//
+//go:fix inline
+func NewCapturePhotoSettingsWithRawPixelFormatTypeRawFileTypeProcessedFormatProcessedFileType(rawPixelFormatType uint32, rawFileType AVFileType, processedFormat foundation.INSDictionary, processedFileType AVFileType) AVCapturePhotoSettings {
+	return NewAVCapturePhotoSettingsWithRawPixelFormatTypeRawFileTypeProcessedFormatProcessedFileType(rawPixelFormatType, rawFileType, processedFormat, processedFileType)
 }
 
 // Creates a photo settings object with default settings.
@@ -622,6 +671,40 @@ func (c AVCapturePhotoSettings) PhotoQualityPrioritization() AVCapturePhotoQuali
 }
 func (c AVCapturePhotoSettings) SetPhotoQualityPrioritization(value AVCapturePhotoQualityPrioritization) {
 	objc.Send[struct{}](c.ID, objc.Sel("setPhotoQualityPrioritization:"), value)
+}
+
+// A Boolean value that specifies whether to capture still images at the
+// highest resolution supported by the active device and format.
+//
+// # Discussion
+//
+// When this setting is false (the default), a photo capture output delivers
+// images with the dimensions specified by the
+// [AVCaptureDeviceFormat.FormatDescription] property of the source
+// [AVCaptureDevice] object’s active capture format. However, some devices
+// and capture formats allow for still image capture at resolutions higher
+// than their video capture (and streaming photo preview) resolution. To
+// capture the highest possible resolution for still photos (described by the
+// capture format’s
+// [AVCaptureDeviceFormat.HighResolutionStillImageDimensions] property),
+// change this setting to true.
+//
+// If any output connected to your capture session enables video stabilization
+// (see the [AVCaptureConnection]
+// [AVCaptureConnection.PreferredVideoStabilizationMode] property), captured
+// images may be around 10% smaller than the maximum still image dimensions.
+// (This size change is an effect of video stabilization, which works by
+// cropping and rotating to find the stable region in a moving image). Examine
+// the [AVCaptureResolvedPhotoSettings] object provided to your photo capture
+// delegate to find the actual dimensions of each captured photo.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVCapturePhotoSettings/isHighResolutionPhotoEnabled
+func (c AVCapturePhotoSettings) IsHighResolutionPhotoEnabled() bool {
+	rv := objc.Send[bool](c.ID, objc.Sel("isHighResolutionPhotoEnabled"))
+	return rv
+}
+func (c AVCapturePhotoSettings) SetHighResolutionPhotoEnabled(value bool) {
+	objc.Send[struct{}](c.ID, objc.Sel("setHighResolutionPhotoEnabled:"), value)
 }
 
 // A Boolean value that indicates whether to suppress the built-in shutter

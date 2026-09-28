@@ -174,6 +174,13 @@ func NewAVCaptureIndexPicker() AVCaptureIndexPicker {
 	return rv
 }
 
+// Deprecated: Use [NewAVCaptureIndexPicker] instead.
+//
+//go:fix inline
+func NewCaptureIndexPicker() AVCaptureIndexPicker {
+	return NewAVCaptureIndexPicker()
+}
+
 // Creates an object to select an index from a set of values.
 //
 // localizedTitle: A localized title that describes the control’s action.
@@ -188,10 +195,17 @@ func NewAVCaptureIndexPicker() AVCaptureIndexPicker {
 // containing a title for each picked value.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVCaptureIndexPicker/init(_:symbolName:localizedIndexTitles:)
-func NewCaptureIndexPickerWithLocalizedTitleSymbolNameLocalizedIndexTitles(localizedTitle string, symbolName string, localizedIndexTitles []string) AVCaptureIndexPicker {
+func NewAVCaptureIndexPickerWithLocalizedTitleSymbolNameLocalizedIndexTitles(localizedTitle string, symbolName string, localizedIndexTitles []string) AVCaptureIndexPicker {
 	instance := getAVCaptureIndexPickerClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithLocalizedTitle:symbolName:localizedIndexTitles:"), objc.String(localizedTitle), objc.String(symbolName), objectivec.StringSliceToNSArray(localizedIndexTitles))
 	return AVCaptureIndexPickerFromID(rv)
+}
+
+// Deprecated: Use [NewAVCaptureIndexPickerWithLocalizedTitleSymbolNameLocalizedIndexTitles] instead.
+//
+//go:fix inline
+func NewCaptureIndexPickerWithLocalizedTitleSymbolNameLocalizedIndexTitles(localizedTitle string, symbolName string, localizedIndexTitles []string) AVCaptureIndexPicker {
+	return NewAVCaptureIndexPickerWithLocalizedTitleSymbolNameLocalizedIndexTitles(localizedTitle, symbolName, localizedIndexTitles)
 }
 
 // Creates a control to pick a value from the specified number of indexes.
@@ -209,10 +223,17 @@ func NewCaptureIndexPickerWithLocalizedTitleSymbolNameLocalizedIndexTitles(local
 // require titles.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVCaptureIndexPicker/init(_:symbolName:numberOfIndexes:)
-func NewCaptureIndexPickerWithLocalizedTitleSymbolNameNumberOfIndexes(localizedTitle string, symbolName string, numberOfIndexes int) AVCaptureIndexPicker {
+func NewAVCaptureIndexPickerWithLocalizedTitleSymbolNameNumberOfIndexes(localizedTitle string, symbolName string, numberOfIndexes int) AVCaptureIndexPicker {
 	instance := getAVCaptureIndexPickerClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithLocalizedTitle:symbolName:numberOfIndexes:"), objc.String(localizedTitle), objc.String(symbolName), numberOfIndexes)
 	return AVCaptureIndexPickerFromID(rv)
+}
+
+// Deprecated: Use [NewAVCaptureIndexPickerWithLocalizedTitleSymbolNameNumberOfIndexes] instead.
+//
+//go:fix inline
+func NewCaptureIndexPickerWithLocalizedTitleSymbolNameNumberOfIndexes(localizedTitle string, symbolName string, numberOfIndexes int) AVCaptureIndexPicker {
+	return NewAVCaptureIndexPickerWithLocalizedTitleSymbolNameNumberOfIndexes(localizedTitle, symbolName, numberOfIndexes)
 }
 
 // Creates a control to pick a value from the specified number of indexes.

@@ -129,15 +129,29 @@ func NewAVCaptionRuby() AVCaptionRuby {
 	return rv
 }
 
+// Deprecated: Use [NewAVCaptionRuby] instead.
+//
+//go:fix inline
+func NewCaptionRuby() AVCaptionRuby {
+	return NewAVCaptionRuby()
+}
+
 // Creates ruby text.
 //
 // text: The ruby text.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVCaption/Ruby/init(text:)
-func NewCaptionRubyWithText(text string) AVCaptionRuby {
+func NewAVCaptionRubyWithText(text string) AVCaptionRuby {
 	instance := getAVCaptionRubyClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithText:"), objc.String(text))
 	return AVCaptionRubyFromID(rv)
+}
+
+// Deprecated: Use [NewAVCaptionRubyWithText] instead.
+//
+//go:fix inline
+func NewCaptionRubyWithText(text string) AVCaptionRuby {
+	return NewAVCaptionRubyWithText(text)
 }
 
 // Creates ruby text with position and alignment.
@@ -149,10 +163,17 @@ func NewCaptionRubyWithText(text string) AVCaptionRuby {
 // alignment: The ruby text alignment.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVCaption/Ruby/init(text:position:alignment:)
-func NewCaptionRubyWithTextPositionAlignment(text string, position AVCaptionRubyPosition, alignment AVCaptionRubyAlignment) AVCaptionRuby {
+func NewAVCaptionRubyWithTextPositionAlignment(text string, position AVCaptionRubyPosition, alignment AVCaptionRubyAlignment) AVCaptionRuby {
 	instance := getAVCaptionRubyClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithText:position:alignment:"), objc.String(text), position, alignment)
 	return AVCaptionRubyFromID(rv)
+}
+
+// Deprecated: Use [NewAVCaptionRubyWithTextPositionAlignment] instead.
+//
+//go:fix inline
+func NewCaptionRubyWithTextPositionAlignment(text string, position AVCaptionRubyPosition, alignment AVCaptionRubyAlignment) AVCaptionRuby {
+	return NewAVCaptionRubyWithTextPositionAlignment(text, position, alignment)
 }
 
 // Creates ruby text.

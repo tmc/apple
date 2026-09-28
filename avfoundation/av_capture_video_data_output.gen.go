@@ -191,6 +191,13 @@ func NewAVCaptureVideoDataOutput() AVCaptureVideoDataOutput {
 	return rv
 }
 
+// Deprecated: Use [NewAVCaptureVideoDataOutput] instead.
+//
+//go:fix inline
+func NewCaptureVideoDataOutput() AVCaptureVideoDataOutput {
+	return NewAVCaptureVideoDataOutput()
+}
+
 // Recommends movie-level metadata for a particular video codec type and
 // output file type, to be used with an asset writer input.
 //

@@ -139,6 +139,13 @@ func NewVNFaceObservation() VNFaceObservation {
 	return rv
 }
 
+// Deprecated: Use [NewVNFaceObservation] instead.
+//
+//go:fix inline
+func NewFaceObservation() VNFaceObservation {
+	return NewVNFaceObservation()
+}
+
 // Creates an observation with a bounding box.
 //
 // boundingBox: The observation’s bounding box, in coordinates normalized to the
@@ -146,16 +153,30 @@ func NewVNFaceObservation() VNFaceObservation {
 // lower-left corner.
 //
 // See: https://developer.apple.com/documentation/Vision/VNDetectedObjectObservation/init(boundingBox:)
-func NewFaceObservationWithBoundingBox(boundingBox corefoundation.CGRect) VNFaceObservation {
+func NewVNFaceObservationWithBoundingBox(boundingBox corefoundation.CGRect) VNFaceObservation {
 	rv := objc.Send[objc.ID](objc.ID(getVNFaceObservationClass().class), objc.Sel("observationWithBoundingBox:"), boundingBox)
 	return VNFaceObservationFromID(rv)
 }
 
+// Deprecated: Use [NewVNFaceObservationWithBoundingBox] instead.
+//
+//go:fix inline
+func NewFaceObservationWithBoundingBox(boundingBox corefoundation.CGRect) VNFaceObservation {
+	return NewVNFaceObservationWithBoundingBox(boundingBox)
+}
+
 // See: https://developer.apple.com/documentation/Vision/VNObservation/init(coder:)
-func NewFaceObservationWithCoder(coder foundation.INSCoder) VNFaceObservation {
+func NewVNFaceObservationWithCoder(coder foundation.INSCoder) VNFaceObservation {
 	instance := getVNFaceObservationClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return VNFaceObservationFromID(rv)
+}
+
+// Deprecated: Use [NewVNFaceObservationWithCoder] instead.
+//
+//go:fix inline
+func NewFaceObservationWithCoder(coder foundation.INSCoder) VNFaceObservation {
+	return NewVNFaceObservationWithCoder(coder)
 }
 
 // Creates an observation with a revision number and bounding box.
@@ -167,9 +188,39 @@ func NewFaceObservationWithCoder(coder foundation.INSCoder) VNFaceObservation {
 // lower-left corner.
 //
 // See: https://developer.apple.com/documentation/Vision/VNDetectedObjectObservation/init(requestRevision:boundingBox:)
-func NewFaceObservationWithRequestRevisionBoundingBox(requestRevision uint, boundingBox corefoundation.CGRect) VNFaceObservation {
+func NewVNFaceObservationWithRequestRevisionBoundingBox(requestRevision uint, boundingBox corefoundation.CGRect) VNFaceObservation {
 	rv := objc.Send[objc.ID](objc.ID(getVNFaceObservationClass().class), objc.Sel("observationWithRequestRevision:boundingBox:"), requestRevision, boundingBox)
 	return VNFaceObservationFromID(rv)
+}
+
+// Deprecated: Use [NewVNFaceObservationWithRequestRevisionBoundingBox] instead.
+//
+//go:fix inline
+func NewFaceObservationWithRequestRevisionBoundingBox(requestRevision uint, boundingBox corefoundation.CGRect) VNFaceObservation {
+	return NewVNFaceObservationWithRequestRevisionBoundingBox(requestRevision, boundingBox)
+}
+
+// Creates an observation that contains the roll and yaw of the face.
+//
+// requestRevision: The revision of the request.
+//
+// boundingBox: The bounding rectangle of the detected face landmark.
+//
+// roll: The rotational angle of the face landmark around the z-axis.
+//
+// yaw: The rotational angle of the face landmark around the y-axis.
+//
+// See: https://developer.apple.com/documentation/Vision/VNFaceObservation/init(requestRevision:boundingBox:roll:yaw:)
+func NewVNFaceObservationWithRequestRevisionBoundingBoxRollYaw(requestRevision uint, boundingBox corefoundation.CGRect, roll foundation.NSNumber, yaw foundation.NSNumber) VNFaceObservation {
+	rv := objc.Send[objc.ID](objc.ID(getVNFaceObservationClass().class), objc.Sel("faceObservationWithRequestRevision:boundingBox:roll:yaw:"), requestRevision, boundingBox, roll, yaw)
+	return VNFaceObservationFromID(rv)
+}
+
+// Deprecated: Use [NewVNFaceObservationWithRequestRevisionBoundingBoxRollYaw] instead.
+//
+//go:fix inline
+func NewFaceObservationWithRequestRevisionBoundingBoxRollYaw(requestRevision uint, boundingBox corefoundation.CGRect, roll foundation.NSNumber, yaw foundation.NSNumber) VNFaceObservation {
+	return NewVNFaceObservationWithRequestRevisionBoundingBoxRollYaw(requestRevision, boundingBox, roll, yaw)
 }
 
 // Creates an observation that contains the roll, yaw, and pitch of the face.
@@ -185,9 +236,16 @@ func NewFaceObservationWithRequestRevisionBoundingBox(requestRevision uint, boun
 // pitch: The rotational angle of the face landmark around the x-axis.
 //
 // See: https://developer.apple.com/documentation/Vision/VNFaceObservation/init(requestRevision:boundingBox:roll:yaw:pitch:)
-func NewFaceObservationWithRequestRevisionBoundingBoxRollYawPitch(requestRevision uint, boundingBox corefoundation.CGRect, roll foundation.NSNumber, yaw foundation.NSNumber, pitch foundation.NSNumber) VNFaceObservation {
+func NewVNFaceObservationWithRequestRevisionBoundingBoxRollYawPitch(requestRevision uint, boundingBox corefoundation.CGRect, roll foundation.NSNumber, yaw foundation.NSNumber, pitch foundation.NSNumber) VNFaceObservation {
 	rv := objc.Send[objc.ID](objc.ID(getVNFaceObservationClass().class), objc.Sel("faceObservationWithRequestRevision:boundingBox:roll:yaw:pitch:"), requestRevision, boundingBox, roll, yaw, pitch)
 	return VNFaceObservationFromID(rv)
+}
+
+// Deprecated: Use [NewVNFaceObservationWithRequestRevisionBoundingBoxRollYawPitch] instead.
+//
+//go:fix inline
+func NewFaceObservationWithRequestRevisionBoundingBoxRollYawPitch(requestRevision uint, boundingBox corefoundation.CGRect, roll foundation.NSNumber, yaw foundation.NSNumber, pitch foundation.NSNumber) VNFaceObservation {
+	return NewVNFaceObservationWithRequestRevisionBoundingBoxRollYawPitch(requestRevision, boundingBox, roll, yaw, pitch)
 }
 
 // The facial features of the detected face.

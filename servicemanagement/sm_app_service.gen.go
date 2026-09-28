@@ -60,7 +60,7 @@ func (sc SMAppServiceClass) Alloc() SMAppService {
 // - For [SMAppServices] initialized as [LoginItems], the
 // [SMAppService.RegisterAndReturnError] and
 // [SMAppService.UnregisterAndReturnError] APIs provide a replacement for
-// [SMLoginItemSetEnabled(_:_:)]. - For [SMAppServices] initialized as
+// [SMLoginItemSetEnabled]. - For [SMAppServices] initialized as
 // [LaunchAgents], the [SMAppService.RegisterAndReturnError] and
 // [SMAppService.UnregisterAndReturnError] methods provide a replacement for
 // installing property lists in `~/Library/LaunchAgents` or
@@ -80,8 +80,6 @@ func (sc SMAppServiceClass) Alloc() SMAppService {
 //   - [SMAppService.Status]: A property that describes registration or authorization state of the service.
 //
 // See: https://developer.apple.com/documentation/ServiceManagement/SMAppService
-//
-// [SMLoginItemSetEnabled(_:_:)]: https://developer.apple.com/documentation/ServiceManagement/SMLoginItemSetEnabled(_:_:)
 type SMAppService struct {
 	objectivec.Object
 }
@@ -145,6 +143,13 @@ func NewSMAppService() SMAppService {
 	class := getSMAppServiceClass()
 	rv := objc.Send[SMAppService](objc.ID(class.class), objc.Sel("new"))
 	return rv
+}
+
+// Deprecated: Use [NewSMAppService] instead.
+//
+//go:fix inline
+func NewAppService() SMAppService {
+	return NewSMAppService()
 }
 
 // Registers the service so it can begin launching subject to user approval.

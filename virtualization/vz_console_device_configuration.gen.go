@@ -89,3 +89,10 @@ func NewVZConsoleDeviceConfiguration() VZConsoleDeviceConfiguration {
 	rv := objc.Send[VZConsoleDeviceConfiguration](objc.ID(class.class), objc.Sel("new"))
 	return rv
 }
+
+// Deprecated: Use [NewVZConsoleDeviceConfiguration] instead.
+//
+//go:fix inline
+func NewConsoleDeviceConfiguration() VZConsoleDeviceConfiguration {
+	return NewVZConsoleDeviceConfiguration()
+}

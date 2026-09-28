@@ -112,6 +112,13 @@ func NewAVCaptureDeskViewApplication() AVCaptureDeskViewApplication {
 	return rv
 }
 
+// Deprecated: Use [NewAVCaptureDeskViewApplication] instead.
+//
+//go:fix inline
+func NewCaptureDeskViewApplication() AVCaptureDeskViewApplication {
+	return NewAVCaptureDeskViewApplication()
+}
+
 // Launches Desk View with no additional configuration and then performs a
 // completion handler if you specify it.
 //

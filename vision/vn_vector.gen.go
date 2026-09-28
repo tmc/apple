@@ -143,6 +143,13 @@ func NewVNVector() VNVector {
 	return rv
 }
 
+// Deprecated: Use [NewVNVector] instead.
+//
+//go:fix inline
+func NewVector() VNVector {
+	return NewVNVector()
+}
+
 // Creates a new vector by adding the specified vectors.
 //
 // v1: The first vector.
@@ -150,9 +157,16 @@ func NewVNVector() VNVector {
 // v2: The second vector.
 //
 // See: https://developer.apple.com/documentation/Vision/VNVector/init(byAdding:to:)
-func NewVectorByAddingVectorToVector(v1 IVNVector, v2 IVNVector) VNVector {
+func NewVNVectorByAddingVectorToVector(v1 IVNVector, v2 IVNVector) VNVector {
 	rv := objc.Send[objc.ID](objc.ID(getVNVectorClass().class), objc.Sel("vectorByAddingVector:toVector:"), v1, v2)
 	return VNVectorFromID(rv)
+}
+
+// Deprecated: Use [NewVNVectorByAddingVectorToVector] instead.
+//
+//go:fix inline
+func NewVectorByAddingVectorToVector(v1 IVNVector, v2 IVNVector) VNVector {
+	return NewVNVectorByAddingVectorToVector(v1, v2)
 }
 
 // Creates a new vector by multiplying the specified vector’s x-axis and
@@ -163,9 +177,16 @@ func NewVectorByAddingVectorToVector(v1 IVNVector, v2 IVNVector) VNVector {
 // scalar: The scalar value by which to multiply the x-axis and y-axis projections.
 //
 // See: https://developer.apple.com/documentation/Vision/VNVector/init(byMultiplying:byScalar:)
-func NewVectorByMultiplyingVectorByScalar(vector IVNVector, scalar float64) VNVector {
+func NewVNVectorByMultiplyingVectorByScalar(vector IVNVector, scalar float64) VNVector {
 	rv := objc.Send[objc.ID](objc.ID(getVNVectorClass().class), objc.Sel("vectorByMultiplyingVector:byScalar:"), vector, scalar)
 	return VNVectorFromID(rv)
+}
+
+// Deprecated: Use [NewVNVectorByMultiplyingVectorByScalar] instead.
+//
+//go:fix inline
+func NewVectorByMultiplyingVectorByScalar(vector IVNVector, scalar float64) VNVector {
+	return NewVNVectorByMultiplyingVectorByScalar(vector, scalar)
 }
 
 // Creates a new vector by subtracting the first vector from the second
@@ -176,16 +197,30 @@ func NewVectorByMultiplyingVectorByScalar(vector IVNVector, scalar float64) VNVe
 // v2: The second vector.
 //
 // See: https://developer.apple.com/documentation/Vision/VNVector/init(bySubtracting:from:)
-func NewVectorBySubtractingVectorFromVector(v1 IVNVector, v2 IVNVector) VNVector {
+func NewVNVectorBySubtractingVectorFromVector(v1 IVNVector, v2 IVNVector) VNVector {
 	rv := objc.Send[objc.ID](objc.ID(getVNVectorClass().class), objc.Sel("vectorBySubtractingVector:fromVector:"), v1, v2)
 	return VNVectorFromID(rv)
 }
 
+// Deprecated: Use [NewVNVectorBySubtractingVectorFromVector] instead.
+//
+//go:fix inline
+func NewVectorBySubtractingVectorFromVector(v1 IVNVector, v2 IVNVector) VNVector {
+	return NewVNVectorBySubtractingVectorFromVector(v1, v2)
+}
+
 // See: https://developer.apple.com/documentation/Vision/VNVector/init(coder:)
-func NewVectorWithCoder(coder foundation.INSCoder) VNVector {
+func NewVNVectorWithCoder(coder foundation.INSCoder) VNVector {
 	instance := getVNVectorClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return VNVectorFromID(rv)
+}
+
+// Deprecated: Use [NewVNVectorWithCoder] instead.
+//
+//go:fix inline
+func NewVectorWithCoder(coder foundation.INSCoder) VNVector {
+	return NewVNVectorWithCoder(coder)
 }
 
 // Creates a new vector in polar coordinate space.
@@ -195,10 +230,17 @@ func NewVectorWithCoder(coder foundation.INSCoder) VNVector {
 // theta: The angle that the vector forms with the positive direction of the x-axis.
 //
 // See: https://developer.apple.com/documentation/Vision/VNVector/init(r:theta:)
-func NewVectorWithRTheta(r float64, theta float64) VNVector {
+func NewVNVectorWithRTheta(r float64, theta float64) VNVector {
 	instance := getVNVectorClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithR:theta:"), r, theta)
 	return VNVectorFromID(rv)
+}
+
+// Deprecated: Use [NewVNVectorWithRTheta] instead.
+//
+//go:fix inline
+func NewVectorWithRTheta(r float64, theta float64) VNVector {
+	return NewVNVectorWithRTheta(r, theta)
 }
 
 // Creates a new vector in Cartesian coordinate space.
@@ -208,10 +250,17 @@ func NewVectorWithRTheta(r float64, theta float64) VNVector {
 // tail: The vector’s tail point.
 //
 // See: https://developer.apple.com/documentation/Vision/VNVector/init(vectorHead:tail:)
-func NewVectorWithVectorHeadTail(head IVNPoint, tail IVNPoint) VNVector {
+func NewVNVectorWithVectorHeadTail(head IVNPoint, tail IVNPoint) VNVector {
 	instance := getVNVectorClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithVectorHead:tail:"), head, tail)
 	return VNVectorFromID(rv)
+}
+
+// Deprecated: Use [NewVNVectorWithVectorHeadTail] instead.
+//
+//go:fix inline
+func NewVectorWithVectorHeadTail(head IVNPoint, tail IVNPoint) VNVector {
+	return NewVNVectorWithVectorHeadTail(head, tail)
 }
 
 // Creates a new vector in Cartesian coordinate space, based on its x-axis and
@@ -222,10 +271,17 @@ func NewVectorWithVectorHeadTail(head IVNPoint, tail IVNPoint) VNVector {
 // y: The y-component.
 //
 // See: https://developer.apple.com/documentation/Vision/VNVector/init(xComponent:yComponent:)
-func NewVectorWithXComponentYComponent(x float64, y float64) VNVector {
+func NewVNVectorWithXComponentYComponent(x float64, y float64) VNVector {
 	instance := getVNVectorClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithXComponent:yComponent:"), x, y)
 	return VNVectorFromID(rv)
+}
+
+// Deprecated: Use [NewVNVectorWithXComponentYComponent] instead.
+//
+//go:fix inline
+func NewVectorWithXComponentYComponent(x float64, y float64) VNVector {
+	return NewVNVectorWithXComponentYComponent(x, y)
 }
 
 // Creates a new vector in polar coordinate space.

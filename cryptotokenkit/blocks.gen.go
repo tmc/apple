@@ -86,11 +86,12 @@ func NewIntVoidBlock(handler IntVoidHandler) (objc.ID, func()) {
 	return objc.ID(block), func() { block.Release() }
 }
 
-// StringHandler handles A block to be called when the specified token is removed.
-//   - tokenID: The identifier of the removed token.
+// StringHandler handles A block to be called each time a token is added.
+//   - tokenID: The identifier of the added token.
 //
 // Used by:
 //   - [TKTokenWatcher.AddRemovalHandlerForTokenID]
+//   - [TKTokenWatcher.InitWithInsertionHandler]
 //   - [TKTokenWatcher.SetInsertionHandler]
 type StringHandler = func(*string)
 
@@ -99,6 +100,7 @@ type StringHandler = func(*string)
 //
 // Used by:
 //   - [TKTokenWatcher.AddRemovalHandlerForTokenID]
+//   - [TKTokenWatcher.InitWithInsertionHandler]
 //   - [TKTokenWatcher.SetInsertionHandler]
 func NewStringBlock(handler StringHandler) (objc.ID, func()) {
 	if handler == nil {

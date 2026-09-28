@@ -69,6 +69,8 @@ func (lc LAContextClass) Alloc() LAContext {
 //
 //   - [LAContext.EvaluatePolicyLocalizedReasonReply]: Evaluates the specified policy.
 //   - [LAContext.EvaluatedPolicyDomainState]: The current state of the evaluated policy domain.
+//   - [LAContext.MaxBiometryFailures]: The number of biometric authentication failures after which the context falls back to another mechanism.
+//   - [LAContext.SetMaxBiometryFailures]
 //
 // # Evaluating access controls
 //
@@ -129,6 +131,8 @@ func LAContextFromID(id objc.ID) LAContext {
 //
 //   - [ILAContext.EvaluatePolicyLocalizedReasonReply]: Evaluates the specified policy.
 //   - [ILAContext.EvaluatedPolicyDomainState]: The current state of the evaluated policy domain.
+//   - [ILAContext.MaxBiometryFailures]: The number of biometric authentication failures after which the context falls back to another mechanism.
+//   - [ILAContext.SetMaxBiometryFailures]
 //
 // # Evaluating access controls
 //
@@ -180,6 +184,9 @@ type ILAContext interface {
 	EvaluatePolicyLocalizedReasonReply(policy LAPolicy, localizedReason string, reply BoolErrorHandler)
 	// The current state of the evaluated policy domain.
 	EvaluatedPolicyDomainState() foundation.NSData
+	// The number of biometric authentication failures after which the context falls back to another mechanism.
+	MaxBiometryFailures() foundation.NSNumber
+	SetMaxBiometryFailures(value foundation.NSNumber)
 
 	// Topic: Evaluating access controls
 
@@ -204,8 +211,8 @@ type ILAContext interface {
 	// Topic: Reusing device unlock state
 
 	// The duration for which Touch ID authentication reuse is allowable.
-	TouchIDAuthenticationAllowableReuseDuration() foundation.NSTimeInterval
-	SetTouchIDAuthenticationAllowableReuseDuration(value foundation.NSTimeInterval)
+	TouchIDAuthenticationAllowableReuseDuration() foundation.TimeInterval
+	SetTouchIDAuthenticationAllowableReuseDuration(value foundation.TimeInterval)
 
 	// Topic: Managing credentials
 
@@ -242,6 +249,13 @@ func NewLAContext() LAContext {
 	class := getLAContextClass()
 	rv := objc.Send[LAContext](objc.ID(class.class), objc.Sel("new"))
 	return rv
+}
+
+// Deprecated: Use [NewLAContext] instead.
+//
+//go:fix inline
+func NewContext() LAContext {
+	return NewLAContext()
 }
 
 // Assesses whether authentication can proceed for a given policy.
@@ -473,6 +487,23 @@ func (c LAContext) EvaluatedPolicyDomainState() foundation.NSData {
 	return foundation.NSDataFromID(objc.ID(rv))
 }
 
+// The number of biometric authentication failures after which the context
+// falls back to another mechanism.
+//
+// # Discussion
+//
+// Biometry lockout happens after too many wrong attempts, regardless of how
+// you set this property.
+//
+// See: https://developer.apple.com/documentation/LocalAuthentication/LAContext/maxBiometryFailures
+func (c LAContext) MaxBiometryFailures() foundation.NSNumber {
+	rv := objc.Send[objc.ID](c.ID, objc.Sel("maxBiometryFailures"))
+	return foundation.NSNumberFromID(objc.ID(rv))
+}
+func (c LAContext) SetMaxBiometryFailures(value foundation.NSNumber) {
+	objc.Send[struct{}](c.ID, objc.Sel("setMaxBiometryFailures:"), value)
+}
+
 // A Boolean value indicating whether authentication can be interactive.
 //
 // See: https://developer.apple.com/documentation/LocalAuthentication/LAContext/interactionNotAllowed
@@ -585,11 +616,11 @@ func (c LAContext) SetLocalizedCancelTitle(value string) {
 // See: https://developer.apple.com/documentation/LocalAuthentication/LAContext/touchIDAuthenticationAllowableReuseDuration
 //
 // [LATouchIDAuthenticationMaximumAllowableReuseDuration]: https://developer.apple.com/documentation/LocalAuthentication/LATouchIDAuthenticationMaximumAllowableReuseDuration
-func (c LAContext) TouchIDAuthenticationAllowableReuseDuration() foundation.NSTimeInterval {
+func (c LAContext) TouchIDAuthenticationAllowableReuseDuration() foundation.TimeInterval {
 	rv := objc.Send[foundation.NSTimeInterval](c.ID, objc.Sel("touchIDAuthenticationAllowableReuseDuration"))
-	return foundation.NSTimeInterval(rv)
+	return foundation.TimeInterval(rv)
 }
-func (c LAContext) SetTouchIDAuthenticationAllowableReuseDuration(value foundation.NSTimeInterval) {
+func (c LAContext) SetTouchIDAuthenticationAllowableReuseDuration(value foundation.TimeInterval) {
 	objc.Send[struct{}](c.ID, objc.Sel("setTouchIDAuthenticationAllowableReuseDuration:"), value)
 }
 

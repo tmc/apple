@@ -85,6 +85,13 @@ func NewLABiometryFallbackRequirement() LABiometryFallbackRequirement {
 	return rv
 }
 
+// Deprecated: Use [NewLABiometryFallbackRequirement] instead.
+//
+//go:fix inline
+func NewBiometryFallbackRequirement() LABiometryFallbackRequirement {
+	return NewLABiometryFallbackRequirement()
+}
+
 // The default biometric fallback requirement.
 //
 // See: https://developer.apple.com/documentation/LocalAuthentication/LABiometryFallbackRequirement/default

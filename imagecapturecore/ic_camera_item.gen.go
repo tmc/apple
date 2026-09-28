@@ -75,12 +75,15 @@ func (ic ICCameraItemClass) Alloc() ICCameraItem {
 //
 //   - [ICCameraItem.RequestMetadata]: Requests metadata for the item.
 //   - [ICCameraItem.Metadata]: The item’s metadata.
+//   - [ICCameraItem.MetadataIfAvailable]: The item’s metadata if it is readily available.
 //   - [ICCameraItem.FlushMetadataCache]: Deletes the item’s cached metadata.
 //
 // # Requesting Thumbnails
 //
 //   - [ICCameraItem.RequestThumbnail]: Requests a thumbnail for the item.
 //   - [ICCameraItem.Thumbnail]: The item’s thumbnail.
+//   - [ICCameraItem.ThumbnailIfAvailable]: The item’s thumbnail if it is readily available.
+//   - [ICCameraItem.LargeThumbnailIfAvailable]: A large thumbnail for the item if one is readily available.
 //   - [ICCameraItem.FlushThumbnailCache]: Deletes the item’s cached thumbnail.
 //
 // # Accessing a Protected Item
@@ -132,12 +135,15 @@ func ICCameraItemFromID(id objc.ID) ICCameraItem {
 //
 //   - [IICCameraItem.RequestMetadata]: Requests metadata for the item.
 //   - [IICCameraItem.Metadata]: The item’s metadata.
+//   - [IICCameraItem.MetadataIfAvailable]: The item’s metadata if it is readily available.
 //   - [IICCameraItem.FlushMetadataCache]: Deletes the item’s cached metadata.
 //
 // # Requesting Thumbnails
 //
 //   - [IICCameraItem.RequestThumbnail]: Requests a thumbnail for the item.
 //   - [IICCameraItem.Thumbnail]: The item’s thumbnail.
+//   - [IICCameraItem.ThumbnailIfAvailable]: The item’s thumbnail if it is readily available.
+//   - [IICCameraItem.LargeThumbnailIfAvailable]: A large thumbnail for the item if one is readily available.
 //   - [IICCameraItem.FlushThumbnailCache]: Deletes the item’s cached thumbnail.
 //
 // # Accessing a Protected Item
@@ -189,6 +195,8 @@ type IICCameraItem interface {
 	RequestMetadata()
 	// The item’s metadata.
 	Metadata() foundation.INSDictionary
+	// The item’s metadata if it is readily available.
+	MetadataIfAvailable() foundation.INSDictionary
 	// Deletes the item’s cached metadata.
 	FlushMetadataCache()
 
@@ -198,6 +206,10 @@ type IICCameraItem interface {
 	RequestThumbnail()
 	// The item’s thumbnail.
 	Thumbnail() coregraphics.CGImageRef
+	// The item’s thumbnail if it is readily available.
+	ThumbnailIfAvailable() coregraphics.CGImageRef
+	// A large thumbnail for the item if one is readily available.
+	LargeThumbnailIfAvailable() coregraphics.CGImageRef
 	// Deletes the item’s cached thumbnail.
 	FlushThumbnailCache()
 
@@ -229,6 +241,13 @@ func NewICCameraItem() ICCameraItem {
 	class := getICCameraItemClass()
 	rv := objc.Send[ICCameraItem](objc.ID(class.class), objc.Sel("new"))
 	return rv
+}
+
+// Deprecated: Use [NewICCameraItem] instead.
+//
+//go:fix inline
+func NewCameraItem() ICCameraItem {
+	return NewICCameraItem()
 }
 
 // Requests metadata for the item.
@@ -412,6 +431,22 @@ func (c ICCameraItem) Metadata() foundation.INSDictionary {
 	return foundation.NSDictionaryFromID(objc.ID(rv))
 }
 
+// The item’s metadata if it is readily available.
+//
+// # Discussion
+//
+// If metadata is not readily available, accessing this property will send a
+// message to the device requesting metadata for the file. The delegate of the
+// device will be notified via method [CameraDeviceDidReceiveMetadataForItem],
+// if this method is implemented by the delegate. Execution of the delegate
+// callback will occur on the main thread.
+//
+// See: https://developer.apple.com/documentation/ImageCaptureCore/ICCameraItem/metadataIfAvailable
+func (c ICCameraItem) MetadataIfAvailable() foundation.INSDictionary {
+	rv := objc.Send[objc.ID](c.ID, objc.Sel("metadataIfAvailable"))
+	return foundation.NSDictionaryFromID(objc.ID(rv))
+}
+
 // The item’s thumbnail.
 //
 // # Discussion
@@ -422,6 +457,42 @@ func (c ICCameraItem) Metadata() foundation.INSDictionary {
 // See: https://developer.apple.com/documentation/ImageCaptureCore/ICCameraItem/thumbnail
 func (c ICCameraItem) Thumbnail() coregraphics.CGImageRef {
 	rv := objc.Send[coregraphics.CGImageRef](c.ID, objc.Sel("thumbnail"))
+	return coregraphics.CGImageRef(rv)
+}
+
+// The item’s thumbnail if it is readily available.
+//
+// # Discussion
+//
+// If a thumbnail is not readily available, accessing this property requests
+// it from the device.
+//
+// When the thumbnail is received, [CameraDeviceDidReceiveThumbnailForItem] is
+// called on the the device’s [ICDevice.Delegate].
+//
+// Execution of the delegate callback occurs on the main thread.
+//
+// See: https://developer.apple.com/documentation/ImageCaptureCore/ICCameraItem/thumbnailIfAvailable
+func (c ICCameraItem) ThumbnailIfAvailable() coregraphics.CGImageRef {
+	rv := objc.Send[coregraphics.CGImageRef](c.ID, objc.Sel("thumbnailIfAvailable"))
+	return coregraphics.CGImageRef(rv)
+}
+
+// A large thumbnail for the item if one is readily available.
+//
+// # Discussion
+//
+// If a large thumbnail is not readily available, accessing this property
+// requests it from the device.
+//
+// When the thumbnail is received, [CameraDeviceDidReceiveThumbnailForItem] is
+// called on the the device’s [ICDevice.Delegate].
+//
+// Execution of the delegate callback occurs on the main thread.
+//
+// See: https://developer.apple.com/documentation/ImageCaptureCore/ICCameraItem/largeThumbnailIfAvailable
+func (c ICCameraItem) LargeThumbnailIfAvailable() coregraphics.CGImageRef {
+	rv := objc.Send[coregraphics.CGImageRef](c.ID, objc.Sel("largeThumbnailIfAvailable"))
 	return coregraphics.CGImageRef(rv)
 }
 

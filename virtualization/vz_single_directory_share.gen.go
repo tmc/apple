@@ -115,6 +115,13 @@ func NewVZSingleDirectoryShare() VZSingleDirectoryShare {
 	return rv
 }
 
+// Deprecated: Use [NewVZSingleDirectoryShare] instead.
+//
+//go:fix inline
+func NewSingleDirectoryShare() VZSingleDirectoryShare {
+	return NewVZSingleDirectoryShare()
+}
+
 // Creates a directory share with a directory that you specify on the host.
 //
 // directory: The directory to share.
@@ -124,10 +131,17 @@ func NewVZSingleDirectoryShare() VZSingleDirectoryShare {
 // Use this method to share a directory on the host system with the guest VM.
 //
 // See: https://developer.apple.com/documentation/Virtualization/VZSingleDirectoryShare/init(directory:)
-func NewSingleDirectoryShareWithDirectory(directory IVZSharedDirectory) VZSingleDirectoryShare {
+func NewVZSingleDirectoryShareWithDirectory(directory IVZSharedDirectory) VZSingleDirectoryShare {
 	instance := getVZSingleDirectoryShareClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDirectory:"), directory)
 	return VZSingleDirectoryShareFromID(rv)
+}
+
+// Deprecated: Use [NewVZSingleDirectoryShareWithDirectory] instead.
+//
+//go:fix inline
+func NewSingleDirectoryShareWithDirectory(directory IVZSharedDirectory) VZSingleDirectoryShare {
+	return NewVZSingleDirectoryShareWithDirectory(directory)
 }
 
 // Creates a directory share with a directory that you specify on the host.

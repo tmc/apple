@@ -98,3 +98,10 @@ func NewVZDirectorySharingDevice() VZDirectorySharingDevice {
 	rv := objc.Send[VZDirectorySharingDevice](objc.ID(class.class), objc.Sel("new"))
 	return rv
 }
+
+// Deprecated: Use [NewVZDirectorySharingDevice] instead.
+//
+//go:fix inline
+func NewDirectorySharingDevice() VZDirectorySharingDevice {
+	return NewVZDirectorySharingDevice()
+}

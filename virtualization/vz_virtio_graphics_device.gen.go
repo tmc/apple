@@ -83,3 +83,10 @@ func NewVZVirtioGraphicsDevice() VZVirtioGraphicsDevice {
 	rv := objc.Send[VZVirtioGraphicsDevice](objc.ID(class.class), objc.Sel("new"))
 	return rv
 }
+
+// Deprecated: Use [NewVZVirtioGraphicsDevice] instead.
+//
+//go:fix inline
+func NewVirtioGraphicsDevice() VZVirtioGraphicsDevice {
+	return NewVZVirtioGraphicsDevice()
+}

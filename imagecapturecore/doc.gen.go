@@ -29,8 +29,8 @@
 //
 //   - [ICCameraFile] - An object that represents a file on a camera.
 //   - [ICScannerFunctionalUnit] - An abstract class that represents a scanner functional unit.
-//   - [ICCameraDevice] - An object that represents a camera.
 //   - [ICDevice] - An abstract object that represents a device.
+//   - [ICCameraDevice] - An object that represents a camera.
 //   - [ICCameraItem] - An abstract class that represents a camera item.
 //   - [ICDeviceBrowser] - An object for finding digital cameras and scanners.
 //   - [ICScannerBandData] - The options for each band of data that the scanner reads.
@@ -56,7 +56,6 @@ import (
 // shared cache as bundles.
 var frameworkPaths = []string{
 	"/System/Library/Frameworks/ImageCaptureCore.framework/ImageCaptureCore",
-	"/usr/lib/libImageCaptureCore.dylib",
 }
 
 // frameworkHandle is the handle to the loaded framework.

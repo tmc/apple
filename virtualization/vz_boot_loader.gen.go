@@ -96,3 +96,10 @@ func NewVZBootLoader() VZBootLoader {
 	rv := objc.Send[VZBootLoader](objc.ID(class.class), objc.Sel("new"))
 	return rv
 }
+
+// Deprecated: Use [NewVZBootLoader] instead.
+//
+//go:fix inline
+func NewBootLoader() VZBootLoader {
+	return NewVZBootLoader()
+}

@@ -110,6 +110,13 @@ func NewVNTrackRectangleRequest() VNTrackRectangleRequest {
 	return rv
 }
 
+// Deprecated: Use [NewVNTrackRectangleRequest] instead.
+//
+//go:fix inline
+func NewTrackRectangleRequest() VNTrackRectangleRequest {
+	return NewVNTrackRectangleRequest()
+}
+
 // Creates a new Vision request with an optional completion handler.
 //
 // completionHandler: The block to invoke after the request finishes processing.
@@ -121,11 +128,18 @@ func NewVNTrackRectangleRequest() VNTrackRectangleRequest {
 // [VNImageRequestHandler.PerformRequestsError].
 //
 // See: https://developer.apple.com/documentation/Vision/VNRequest/init(completionHandler:)
-func NewTrackRectangleRequestWithCompletionHandler(completionHandler VNRequestErrorHandler) VNTrackRectangleRequest {
+func NewVNTrackRectangleRequestWithCompletionHandler(completionHandler VNRequestErrorHandler) VNTrackRectangleRequest {
 	_block0, _ := NewVNRequestErrorBlock(completionHandler)
 	instance := getVNTrackRectangleRequestClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCompletionHandler:"), _block0)
 	return VNTrackRectangleRequestFromID(rv)
+}
+
+// Deprecated: Use [NewVNTrackRectangleRequestWithCompletionHandler] instead.
+//
+//go:fix inline
+func NewTrackRectangleRequestWithCompletionHandler(completionHandler VNRequestErrorHandler) VNTrackRectangleRequest {
+	return NewVNTrackRectangleRequestWithCompletionHandler(completionHandler)
 }
 
 // Creates a new rectangle tracking request with a rectangle observation.
@@ -133,10 +147,17 @@ func NewTrackRectangleRequestWithCompletionHandler(completionHandler VNRequestEr
 // observation: A rectangle observation with bounding box and corner location information.
 //
 // See: https://developer.apple.com/documentation/Vision/VNTrackRectangleRequest/init(rectangleObservation:)
-func NewTrackRectangleRequestWithRectangleObservation(observation IVNRectangleObservation) VNTrackRectangleRequest {
+func NewVNTrackRectangleRequestWithRectangleObservation(observation IVNRectangleObservation) VNTrackRectangleRequest {
 	instance := getVNTrackRectangleRequestClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithRectangleObservation:"), observation)
 	return VNTrackRectangleRequestFromID(rv)
+}
+
+// Deprecated: Use [NewVNTrackRectangleRequestWithRectangleObservation] instead.
+//
+//go:fix inline
+func NewTrackRectangleRequestWithRectangleObservation(observation IVNRectangleObservation) VNTrackRectangleRequest {
+	return NewVNTrackRectangleRequestWithRectangleObservation(observation)
 }
 
 // Creates a new rectangle tracking request with a rectangle observation.
@@ -146,11 +167,18 @@ func NewTrackRectangleRequestWithRectangleObservation(observation IVNRectangleOb
 // completionHandler: The block to invoke after performing the request.
 //
 // See: https://developer.apple.com/documentation/Vision/VNTrackRectangleRequest/init(rectangleObservation:completionHandler:)
-func NewTrackRectangleRequestWithRectangleObservationCompletionHandler(observation IVNRectangleObservation, completionHandler VNRequestErrorHandler) VNTrackRectangleRequest {
+func NewVNTrackRectangleRequestWithRectangleObservationCompletionHandler(observation IVNRectangleObservation, completionHandler VNRequestErrorHandler) VNTrackRectangleRequest {
 	_block1, _ := NewVNRequestErrorBlock(completionHandler)
 	instance := getVNTrackRectangleRequestClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithRectangleObservation:completionHandler:"), observation, _block1)
 	return VNTrackRectangleRequestFromID(rv)
+}
+
+// Deprecated: Use [NewVNTrackRectangleRequestWithRectangleObservationCompletionHandler] instead.
+//
+//go:fix inline
+func NewTrackRectangleRequestWithRectangleObservationCompletionHandler(observation IVNRectangleObservation, completionHandler VNRequestErrorHandler) VNTrackRectangleRequest {
+	return NewVNTrackRectangleRequestWithRectangleObservationCompletionHandler(observation, completionHandler)
 }
 
 // Creates a new rectangle tracking request with a rectangle observation.

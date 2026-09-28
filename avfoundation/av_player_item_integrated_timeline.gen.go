@@ -149,6 +149,13 @@ func NewAVPlayerItemIntegratedTimeline() AVPlayerItemIntegratedTimeline {
 	return rv
 }
 
+// Deprecated: Use [NewAVPlayerItemIntegratedTimeline] instead.
+//
+//go:fix inline
+func NewPlayerItemIntegratedTimeline() AVPlayerItemIntegratedTimeline {
+	return NewAVPlayerItemIntegratedTimeline()
+}
+
 // Seeks to a particular time in the integrated time domain.
 //
 // time: A time represented in the integrated time domain.

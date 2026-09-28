@@ -58,7 +58,7 @@ func (ac AVAssetReaderSampleReferenceOutputClass) Alloc() AVAssetReaderSampleRef
 // you configure to write files of type [mov].
 //
 // Because this output doesn’t return sample data, it ignores the value of
-// the [alwaysCopiesSampleData] property.
+// the [AVAssetReaderOutput.AlwaysCopiesSampleData] property.
 //
 // # Creating a sample reference output
 //
@@ -70,7 +70,6 @@ func (ac AVAssetReaderSampleReferenceOutputClass) Alloc() AVAssetReaderSampleRef
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVAssetReaderSampleReferenceOutput
 //
-// [alwaysCopiesSampleData]: https://developer.apple.com/documentation/AVFoundation/AVAssetReaderOutput/alwaysCopiesSampleData
 // [kCMSampleBufferAttachmentKey_SampleReferenceByteOffset]: https://developer.apple.com/documentation/CoreMedia/kCMSampleBufferAttachmentKey_SampleReferenceByteOffset
 // [kCMSampleBufferAttachmentKey_SampleReferenceURL]: https://developer.apple.com/documentation/CoreMedia/kCMSampleBufferAttachmentKey_SampleReferenceURL
 // [mov]: https://developer.apple.com/documentation/AVFoundation/AVFileType/mov
@@ -132,15 +131,29 @@ func NewAVAssetReaderSampleReferenceOutput() AVAssetReaderSampleReferenceOutput 
 	return rv
 }
 
+// Deprecated: Use [NewAVAssetReaderSampleReferenceOutput] instead.
+//
+//go:fix inline
+func NewAssetReaderSampleReferenceOutput() AVAssetReaderSampleReferenceOutput {
+	return NewAVAssetReaderSampleReferenceOutput()
+}
+
 // Creates an object that supplies sample references.
 //
 // track: The track for which to provide sample references.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVAssetReaderSampleReferenceOutput/init(track:)
-func NewAssetReaderSampleReferenceOutputWithTrack(track IAVAssetTrack) AVAssetReaderSampleReferenceOutput {
+func NewAVAssetReaderSampleReferenceOutputWithTrack(track IAVAssetTrack) AVAssetReaderSampleReferenceOutput {
 	instance := getAVAssetReaderSampleReferenceOutputClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithTrack:"), track)
 	return AVAssetReaderSampleReferenceOutputFromID(rv)
+}
+
+// Deprecated: Use [NewAVAssetReaderSampleReferenceOutputWithTrack] instead.
+//
+//go:fix inline
+func NewAssetReaderSampleReferenceOutputWithTrack(track IAVAssetTrack) AVAssetReaderSampleReferenceOutput {
+	return NewAVAssetReaderSampleReferenceOutputWithTrack(track)
 }
 
 // Creates an object that supplies sample references.

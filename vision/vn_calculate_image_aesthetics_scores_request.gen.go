@@ -84,6 +84,13 @@ func NewVNCalculateImageAestheticsScoresRequest() VNCalculateImageAestheticsScor
 	return rv
 }
 
+// Deprecated: Use [NewVNCalculateImageAestheticsScoresRequest] instead.
+//
+//go:fix inline
+func NewCalculateImageAestheticsScoresRequest() VNCalculateImageAestheticsScoresRequest {
+	return NewVNCalculateImageAestheticsScoresRequest()
+}
+
 // Creates a new Vision request with an optional completion handler.
 //
 // completionHandler: The block to invoke after the request finishes processing.
@@ -95,9 +102,16 @@ func NewVNCalculateImageAestheticsScoresRequest() VNCalculateImageAestheticsScor
 // [VNImageRequestHandler.PerformRequestsError].
 //
 // See: https://developer.apple.com/documentation/Vision/VNRequest/init(completionHandler:)
-func NewCalculateImageAestheticsScoresRequestWithCompletionHandler(completionHandler VNRequestErrorHandler) VNCalculateImageAestheticsScoresRequest {
+func NewVNCalculateImageAestheticsScoresRequestWithCompletionHandler(completionHandler VNRequestErrorHandler) VNCalculateImageAestheticsScoresRequest {
 	_block0, _ := NewVNRequestErrorBlock(completionHandler)
 	instance := getVNCalculateImageAestheticsScoresRequestClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCompletionHandler:"), _block0)
 	return VNCalculateImageAestheticsScoresRequestFromID(rv)
+}
+
+// Deprecated: Use [NewVNCalculateImageAestheticsScoresRequestWithCompletionHandler] instead.
+//
+//go:fix inline
+func NewCalculateImageAestheticsScoresRequestWithCompletionHandler(completionHandler VNRequestErrorHandler) VNCalculateImageAestheticsScoresRequest {
+	return NewVNCalculateImageAestheticsScoresRequestWithCompletionHandler(completionHandler)
 }

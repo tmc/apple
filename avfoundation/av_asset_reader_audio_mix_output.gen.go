@@ -147,6 +147,13 @@ func NewAVAssetReaderAudioMixOutput() AVAssetReaderAudioMixOutput {
 	return rv
 }
 
+// Deprecated: Use [NewAVAssetReaderAudioMixOutput] instead.
+//
+//go:fix inline
+func NewAssetReaderAudioMixOutput() AVAssetReaderAudioMixOutput {
+	return NewAVAssetReaderAudioMixOutput()
+}
+
 // Creates an object that reads mixed audio from the specified audio tracks.
 //
 // audioTracks: An array of track objects of type [audio] from which to source the sample
@@ -167,10 +174,17 @@ func NewAVAssetReaderAudioMixOutput() AVAssetReaderAudioMixOutput {
 // [AVSampleRateConverterAudioQualityKey]: https://developer.apple.com/documentation/AVFAudio/AVSampleRateConverterAudioQualityKey
 // [Linear PCM format settings]: https://developer.apple.com/documentation/AVFoundation/linear-pcm-format-settings
 // [formatDescription]: https://developer.apple.com/documentation/CoreMedia/CMSampleBuffer/formatDescription
-func NewAssetReaderAudioMixOutputWithAudioTracksAudioSettings(audioTracks []AVAssetTrack, audioSettings foundation.INSDictionary) AVAssetReaderAudioMixOutput {
+func NewAVAssetReaderAudioMixOutputWithAudioTracksAudioSettings(audioTracks []AVAssetTrack, audioSettings foundation.INSDictionary) AVAssetReaderAudioMixOutput {
 	instance := getAVAssetReaderAudioMixOutputClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithAudioTracks:audioSettings:"), objectivec.IObjectSliceToNSArray(audioTracks), audioSettings)
 	return AVAssetReaderAudioMixOutputFromID(rv)
+}
+
+// Deprecated: Use [NewAVAssetReaderAudioMixOutputWithAudioTracksAudioSettings] instead.
+//
+//go:fix inline
+func NewAssetReaderAudioMixOutputWithAudioTracksAudioSettings(audioTracks []AVAssetTrack, audioSettings foundation.INSDictionary) AVAssetReaderAudioMixOutput {
+	return NewAVAssetReaderAudioMixOutputWithAudioTracksAudioSettings(audioTracks, audioSettings)
 }
 
 // Creates an object that reads mixed audio from the specified audio tracks.

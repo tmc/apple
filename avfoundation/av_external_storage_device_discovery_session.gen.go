@@ -100,6 +100,13 @@ func NewAVExternalStorageDeviceDiscoverySession() AVExternalStorageDeviceDiscove
 	return rv
 }
 
+// Deprecated: Use [NewAVExternalStorageDeviceDiscoverySession] instead.
+//
+//go:fix inline
+func NewExternalStorageDeviceDiscoverySession() AVExternalStorageDeviceDiscoverySession {
+	return NewAVExternalStorageDeviceDiscoverySession()
+}
+
 // An array of external storage devices the session updates as individual
 // devices connect or disconnect from the system.
 //

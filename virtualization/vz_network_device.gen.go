@@ -129,6 +129,13 @@ func NewVZNetworkDevice() VZNetworkDevice {
 	return rv
 }
 
+// Deprecated: Use [NewVZNetworkDevice] instead.
+//
+//go:fix inline
+func NewNetworkDevice() VZNetworkDevice {
+	return NewVZNetworkDevice()
+}
+
 // The network attachment that’s connected to this network device.
 //
 // # Discussion

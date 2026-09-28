@@ -94,7 +94,6 @@ import (
 // shared cache as bundles.
 var frameworkPaths = []string{
 	"/System/Library/Frameworks/LocalAuthentication.framework/LocalAuthentication",
-	"/usr/lib/libLocalAuthentication.dylib",
 }
 
 // frameworkHandle is the handle to the loaded framework.

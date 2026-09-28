@@ -8,7 +8,6 @@ import (
 	"github.com/tmc/apple/coremedia"
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
-	"github.com/tmc/apple/objectivec"
 )
 
 // Smoothly ends a zoom transition in progress.
@@ -289,9 +288,9 @@ func (c AVCaptureDevice) SetSubjectAreaChangeMonitoringEnabled(value bool) {
 //
 // [enabledFramings]: https://developer.apple.com/documentation/AVFoundation/AVCaptureSmartFramingMonitor/enabledFramings
 // [startMonitoring()]: https://developer.apple.com/documentation/AVFoundation/AVCaptureSmartFramingMonitor/startMonitoring()
-func (c AVCaptureDevice) SmartFramingMonitor() objectivec.IObject {
+func (c AVCaptureDevice) SmartFramingMonitor() objc.ID {
 	rv := objc.Send[objc.ID](c.ID, objc.Sel("smartFramingMonitor"))
-	return objectivec.Object{ID: rv}
+	return rv
 }
 
 // A key-value observable property indicating the current aspect ratio for a
@@ -308,9 +307,9 @@ func (c AVCaptureDevice) SmartFramingMonitor() objectivec.IObject {
 // See: https://developer.apple.com/documentation/AVFoundation/AVCaptureDevice/dynamicAspectRatio
 //
 // [AVCaptureDevice.AspectRatio]: https://developer.apple.com/documentation/AVFoundation/AVCaptureDevice/AspectRatio
-func (c AVCaptureDevice) DynamicAspectRatio() objectivec.IObject {
+func (c AVCaptureDevice) DynamicAspectRatio() objc.ID {
 	rv := objc.Send[objc.ID](c.ID, objc.Sel("dynamicAspectRatio"))
-	return objectivec.Object{ID: rv}
+	return rv
 }
 
 // A key-value observable property describing the output dimensions of the
@@ -346,9 +345,9 @@ func (c AVCaptureDevice) DynamicDimensions() coremedia.CMVideoDimensions {
 // See: https://developer.apple.com/documentation/AVFoundation/AVCaptureDevice/systemPressureState-swift.property
 //
 // [shutdown]: https://developer.apple.com/documentation/AVFoundation/AVCaptureDevice/SystemPressureState-swift.class/Level-swift.struct/shutdown
-func (c AVCaptureDevice) SystemPressureState() objectivec.IObject {
+func (c AVCaptureDevice) SystemPressureState() objc.ID {
 	rv := objc.Send[objc.ID](c.ID, objc.Sel("systemPressureState"))
-	return objectivec.Object{ID: rv}
+	return rv
 }
 
 // The nominal 35mm equivalent focal length of the capture device’s lens.

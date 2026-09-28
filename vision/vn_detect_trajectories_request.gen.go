@@ -65,6 +65,10 @@ func (vc VNDetectTrajectoriesRequestClass) Alloc() VNDetectTrajectoriesRequest {
 //   - [VNDetectTrajectoriesRequest.SetObjectMinimumNormalizedRadius]
 //   - [VNDetectTrajectoriesRequest.ObjectMaximumNormalizedRadius]: The maximum radius of the bounding circle of the object to track.
 //   - [VNDetectTrajectoriesRequest.SetObjectMaximumNormalizedRadius]
+//   - [VNDetectTrajectoriesRequest.MinimumObjectSize]: The minimum radius of the tracked shape’s bounding circle.
+//   - [VNDetectTrajectoriesRequest.SetMinimumObjectSize]
+//   - [VNDetectTrajectoriesRequest.MaximumObjectSize]: The maximum radius of the tracked shape’s bounding circle.
+//   - [VNDetectTrajectoriesRequest.SetMaximumObjectSize]
 //
 // See: https://developer.apple.com/documentation/Vision/VNDetectTrajectoriesRequest
 type VNDetectTrajectoriesRequest struct {
@@ -97,6 +101,10 @@ func VNDetectTrajectoriesRequestFromID(id objc.ID) VNDetectTrajectoriesRequest {
 //   - [IVNDetectTrajectoriesRequest.SetObjectMinimumNormalizedRadius]
 //   - [IVNDetectTrajectoriesRequest.ObjectMaximumNormalizedRadius]: The maximum radius of the bounding circle of the object to track.
 //   - [IVNDetectTrajectoriesRequest.SetObjectMaximumNormalizedRadius]
+//   - [IVNDetectTrajectoriesRequest.MinimumObjectSize]: The minimum radius of the tracked shape’s bounding circle.
+//   - [IVNDetectTrajectoriesRequest.SetMinimumObjectSize]
+//   - [IVNDetectTrajectoriesRequest.MaximumObjectSize]: The maximum radius of the tracked shape’s bounding circle.
+//   - [IVNDetectTrajectoriesRequest.SetMaximumObjectSize]
 //
 // See: https://developer.apple.com/documentation/Vision/VNDetectTrajectoriesRequest
 type IVNDetectTrajectoriesRequest interface {
@@ -120,6 +128,12 @@ type IVNDetectTrajectoriesRequest interface {
 	// The maximum radius of the bounding circle of the object to track.
 	ObjectMaximumNormalizedRadius() float32
 	SetObjectMaximumNormalizedRadius(value float32)
+	// The minimum radius of the tracked shape’s bounding circle.
+	MinimumObjectSize() float32
+	SetMinimumObjectSize(value float32)
+	// The maximum radius of the tracked shape’s bounding circle.
+	MaximumObjectSize() float32
+	SetMaximumObjectSize(value float32)
 }
 
 // Init initializes the instance.
@@ -141,6 +155,13 @@ func NewVNDetectTrajectoriesRequest() VNDetectTrajectoriesRequest {
 	return rv
 }
 
+// Deprecated: Use [NewVNDetectTrajectoriesRequest] instead.
+//
+//go:fix inline
+func NewDetectTrajectoriesRequest() VNDetectTrajectoriesRequest {
+	return NewVNDetectTrajectoriesRequest()
+}
+
 // Creates a new Vision request with an optional completion handler.
 //
 // completionHandler: The block to invoke after the request finishes processing.
@@ -152,11 +173,18 @@ func NewVNDetectTrajectoriesRequest() VNDetectTrajectoriesRequest {
 // [VNImageRequestHandler.PerformRequestsError].
 //
 // See: https://developer.apple.com/documentation/Vision/VNRequest/init(completionHandler:)
-func NewDetectTrajectoriesRequestWithCompletionHandler(completionHandler VNRequestErrorHandler) VNDetectTrajectoriesRequest {
+func NewVNDetectTrajectoriesRequestWithCompletionHandler(completionHandler VNRequestErrorHandler) VNDetectTrajectoriesRequest {
 	_block0, _ := NewVNRequestErrorBlock(completionHandler)
 	instance := getVNDetectTrajectoriesRequestClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCompletionHandler:"), _block0)
 	return VNDetectTrajectoriesRequestFromID(rv)
+}
+
+// Deprecated: Use [NewVNDetectTrajectoriesRequestWithCompletionHandler] instead.
+//
+//go:fix inline
+func NewDetectTrajectoriesRequestWithCompletionHandler(completionHandler VNRequestErrorHandler) VNDetectTrajectoriesRequest {
+	return NewVNDetectTrajectoriesRequestWithCompletionHandler(completionHandler)
 }
 
 // Initializes a video-based request.
@@ -173,11 +201,18 @@ func NewDetectTrajectoriesRequestWithCompletionHandler(completionHandler VNReque
 //
 // [CMTime]: https://developer.apple.com/documentation/CoreMedia/CMTime
 // [zero]: https://developer.apple.com/documentation/CoreMedia/CMTime/zero
-func NewDetectTrajectoriesRequestWithFrameAnalysisSpacingCompletionHandler(frameAnalysisSpacing coremedia.CMTime, completionHandler VNRequestErrorHandler) VNDetectTrajectoriesRequest {
+func NewVNDetectTrajectoriesRequestWithFrameAnalysisSpacingCompletionHandler(frameAnalysisSpacing coremedia.CMTime, completionHandler VNRequestErrorHandler) VNDetectTrajectoriesRequest {
 	_block1, _ := NewVNRequestErrorBlock(completionHandler)
 	instance := getVNDetectTrajectoriesRequestClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithFrameAnalysisSpacing:completionHandler:"), frameAnalysisSpacing, _block1)
 	return VNDetectTrajectoriesRequestFromID(rv)
+}
+
+// Deprecated: Use [NewVNDetectTrajectoriesRequestWithFrameAnalysisSpacingCompletionHandler] instead.
+//
+//go:fix inline
+func NewDetectTrajectoriesRequestWithFrameAnalysisSpacingCompletionHandler(frameAnalysisSpacing coremedia.CMTime, completionHandler VNRequestErrorHandler) VNDetectTrajectoriesRequest {
+	return NewVNDetectTrajectoriesRequestWithFrameAnalysisSpacingCompletionHandler(frameAnalysisSpacing, completionHandler)
 }
 
 // Creates a new request to detect trajectories.
@@ -197,11 +232,18 @@ func NewDetectTrajectoriesRequestWithFrameAnalysisSpacingCompletionHandler(frame
 //
 // [CMTime]: https://developer.apple.com/documentation/CoreMedia/CMTime
 // [zero]: https://developer.apple.com/documentation/CoreMedia/CMTime/zero
-func NewDetectTrajectoriesRequestWithFrameAnalysisSpacingTrajectoryLengthCompletionHandler(frameAnalysisSpacing coremedia.CMTime, trajectoryLength int, completionHandler VNRequestErrorHandler) VNDetectTrajectoriesRequest {
+func NewVNDetectTrajectoriesRequestWithFrameAnalysisSpacingTrajectoryLengthCompletionHandler(frameAnalysisSpacing coremedia.CMTime, trajectoryLength int, completionHandler VNRequestErrorHandler) VNDetectTrajectoriesRequest {
 	_block2, _ := NewVNRequestErrorBlock(completionHandler)
 	instance := getVNDetectTrajectoriesRequestClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithFrameAnalysisSpacing:trajectoryLength:completionHandler:"), frameAnalysisSpacing, trajectoryLength, _block2)
 	return VNDetectTrajectoriesRequestFromID(rv)
+}
+
+// Deprecated: Use [NewVNDetectTrajectoriesRequestWithFrameAnalysisSpacingTrajectoryLengthCompletionHandler] instead.
+//
+//go:fix inline
+func NewDetectTrajectoriesRequestWithFrameAnalysisSpacingTrajectoryLengthCompletionHandler(frameAnalysisSpacing coremedia.CMTime, trajectoryLength int, completionHandler VNRequestErrorHandler) VNDetectTrajectoriesRequest {
+	return NewVNDetectTrajectoriesRequestWithFrameAnalysisSpacingTrajectoryLengthCompletionHandler(frameAnalysisSpacing, trajectoryLength, completionHandler)
 }
 
 // Creates a new request to detect trajectories.
@@ -281,6 +323,51 @@ func (d VNDetectTrajectoriesRequest) ObjectMaximumNormalizedRadius() float32 {
 }
 func (d VNDetectTrajectoriesRequest) SetObjectMaximumNormalizedRadius(value float32) {
 	objc.Send[struct{}](d.ID, objc.Sel("setObjectMaximumNormalizedRadius:"), value)
+}
+
+// The minimum radius of the tracked shape’s bounding circle.
+//
+// # Discussion
+//
+// Set the minimum size to filter out noise and small objects. The default
+// value is `0`, which means to apply no filtering.
+//
+// Changing this property value from frame to frame can produce erratic
+// trajectories because objects either disappear or are added to the tracking
+// based on this filtering.
+//
+// Specify the size in normalized (0.0 to 1.0) coordinates.
+//
+// See: https://developer.apple.com/documentation/Vision/VNDetectTrajectoriesRequest/minimumObjectSize
+func (d VNDetectTrajectoriesRequest) MinimumObjectSize() float32 {
+	rv := objc.Send[float32](d.ID, objc.Sel("minimumObjectSize"))
+	return rv
+}
+func (d VNDetectTrajectoriesRequest) SetMinimumObjectSize(value float32) {
+	objc.Send[struct{}](d.ID, objc.Sel("setMinimumObjectSize:"), value)
+}
+
+// The maximum radius of the tracked shape’s bounding circle.
+//
+// # Discussion
+//
+// Set the maximum size to filter out unwanted trajectories from larger
+// objects moving through the scene. The default value is 1.0, which means to
+// apply no filtering.
+//
+// Changing this property value from frame to frame can produce erratic
+// trajectories because objects either disappear or are added to the tracking
+// based on this filtering.
+//
+// Specify the size in normalized (0.0 to 1.0) coordinates.
+//
+// See: https://developer.apple.com/documentation/Vision/VNDetectTrajectoriesRequest/maximumObjectSize
+func (d VNDetectTrajectoriesRequest) MaximumObjectSize() float32 {
+	rv := objc.Send[float32](d.ID, objc.Sel("maximumObjectSize"))
+	return rv
+}
+func (d VNDetectTrajectoriesRequest) SetMaximumObjectSize(value float32) {
+	objc.Send[struct{}](d.ID, objc.Sel("setMaximumObjectSize:"), value)
 }
 
 // InitWithFrameAnalysisSpacingTrajectoryLength is a synchronous wrapper around [VNDetectTrajectoriesRequest.InitWithFrameAnalysisSpacingTrajectoryLengthCompletionHandler].

@@ -93,3 +93,10 @@ func NewVZSerialPortAttachment() VZSerialPortAttachment {
 	rv := objc.Send[VZSerialPortAttachment](objc.ID(class.class), objc.Sel("new"))
 	return rv
 }
+
+// Deprecated: Use [NewVZSerialPortAttachment] instead.
+//
+//go:fix inline
+func NewSerialPortAttachment() VZSerialPortAttachment {
+	return NewVZSerialPortAttachment()
+}

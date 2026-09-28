@@ -154,6 +154,13 @@ func NewVZFileHandleNetworkDeviceAttachment() VZFileHandleNetworkDeviceAttachmen
 	return rv
 }
 
+// Deprecated: Use [NewVZFileHandleNetworkDeviceAttachment] instead.
+//
+//go:fix inline
+func NewFileHandleNetworkDeviceAttachment() VZFileHandleNetworkDeviceAttachment {
+	return NewVZFileHandleNetworkDeviceAttachment()
+}
+
 // Creates the attachment from a file handle that contains a connected
 // datagram socket.
 //
@@ -164,10 +171,17 @@ func NewVZFileHandleNetworkDeviceAttachment() VZFileHandleNetworkDeviceAttachmen
 // An attachment object for the specified file handle.
 //
 // See: https://developer.apple.com/documentation/Virtualization/VZFileHandleNetworkDeviceAttachment/init(fileHandle:)
-func NewFileHandleNetworkDeviceAttachmentWithFileHandle(fileHandle foundation.NSFileHandle) VZFileHandleNetworkDeviceAttachment {
+func NewVZFileHandleNetworkDeviceAttachmentWithFileHandle(fileHandle foundation.NSFileHandle) VZFileHandleNetworkDeviceAttachment {
 	instance := getVZFileHandleNetworkDeviceAttachmentClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithFileHandle:"), fileHandle)
 	return VZFileHandleNetworkDeviceAttachmentFromID(rv)
+}
+
+// Deprecated: Use [NewVZFileHandleNetworkDeviceAttachmentWithFileHandle] instead.
+//
+//go:fix inline
+func NewFileHandleNetworkDeviceAttachmentWithFileHandle(fileHandle foundation.NSFileHandle) VZFileHandleNetworkDeviceAttachment {
+	return NewVZFileHandleNetworkDeviceAttachmentWithFileHandle(fileHandle)
 }
 
 // Creates the attachment from a file handle that contains a connected

@@ -106,6 +106,13 @@ func NewVNRecognizeAnimalsRequest() VNRecognizeAnimalsRequest {
 	return rv
 }
 
+// Deprecated: Use [NewVNRecognizeAnimalsRequest] instead.
+//
+//go:fix inline
+func NewRecognizeAnimalsRequest() VNRecognizeAnimalsRequest {
+	return NewVNRecognizeAnimalsRequest()
+}
+
 // Creates a new Vision request with an optional completion handler.
 //
 // completionHandler: The block to invoke after the request finishes processing.
@@ -117,11 +124,18 @@ func NewVNRecognizeAnimalsRequest() VNRecognizeAnimalsRequest {
 // [VNImageRequestHandler.PerformRequestsError].
 //
 // See: https://developer.apple.com/documentation/Vision/VNRequest/init(completionHandler:)
-func NewRecognizeAnimalsRequestWithCompletionHandler(completionHandler VNRequestErrorHandler) VNRecognizeAnimalsRequest {
+func NewVNRecognizeAnimalsRequestWithCompletionHandler(completionHandler VNRequestErrorHandler) VNRecognizeAnimalsRequest {
 	_block0, _ := NewVNRequestErrorBlock(completionHandler)
 	instance := getVNRecognizeAnimalsRequestClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCompletionHandler:"), _block0)
 	return VNRecognizeAnimalsRequestFromID(rv)
+}
+
+// Deprecated: Use [NewVNRecognizeAnimalsRequestWithCompletionHandler] instead.
+//
+//go:fix inline
+func NewRecognizeAnimalsRequestWithCompletionHandler(completionHandler VNRequestErrorHandler) VNRecognizeAnimalsRequest {
+	return NewVNRecognizeAnimalsRequestWithCompletionHandler(completionHandler)
 }
 
 // Returns the identifiers of the animals that the request detects.

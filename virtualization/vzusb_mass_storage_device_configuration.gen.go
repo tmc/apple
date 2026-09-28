@@ -101,15 +101,29 @@ func NewVZUSBMassStorageDeviceConfiguration() VZUSBMassStorageDeviceConfiguratio
 	return rv
 }
 
+// Deprecated: Use [NewVZUSBMassStorageDeviceConfiguration] instead.
+//
+//go:fix inline
+func NewUSBMassStorageDeviceConfiguration() VZUSBMassStorageDeviceConfiguration {
+	return NewVZUSBMassStorageDeviceConfiguration()
+}
+
 // Creates a new storage device configuration with the specified attachment.
 //
 // attachment: A [VZStorageDeviceAttachment] object.
 //
 // See: https://developer.apple.com/documentation/Virtualization/VZUSBMassStorageDeviceConfiguration/init(attachment:)
-func NewUSBMassStorageDeviceConfigurationWithAttachment(attachment IVZStorageDeviceAttachment) VZUSBMassStorageDeviceConfiguration {
+func NewVZUSBMassStorageDeviceConfigurationWithAttachment(attachment IVZStorageDeviceAttachment) VZUSBMassStorageDeviceConfiguration {
 	instance := getVZUSBMassStorageDeviceConfigurationClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithAttachment:"), attachment)
 	return VZUSBMassStorageDeviceConfigurationFromID(rv)
+}
+
+// Deprecated: Use [NewVZUSBMassStorageDeviceConfigurationWithAttachment] instead.
+//
+//go:fix inline
+func NewUSBMassStorageDeviceConfigurationWithAttachment(attachment IVZStorageDeviceAttachment) VZUSBMassStorageDeviceConfiguration {
+	return NewVZUSBMassStorageDeviceConfigurationWithAttachment(attachment)
 }
 
 // Creates a new storage device configuration with the specified attachment.

@@ -186,11 +186,25 @@ func NewAVCaptionRegion() AVCaptionRegion {
 	return rv
 }
 
+// Deprecated: Use [NewAVCaptionRegion] instead.
+//
+//go:fix inline
+func NewCaptionRegion() AVCaptionRegion {
+	return NewAVCaptionRegion()
+}
+
 // See: https://developer.apple.com/documentation/AVFoundation/AVCaptionRegion/init(coder:)
-func NewCaptionRegionWithCoder(coder foundation.INSCoder) AVCaptionRegion {
+func NewAVCaptionRegionWithCoder(coder foundation.INSCoder) AVCaptionRegion {
 	instance := getAVCaptionRegionClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return AVCaptionRegionFromID(rv)
+}
+
+// Deprecated: Use [NewAVCaptionRegionWithCoder] instead.
+//
+//go:fix inline
+func NewCaptionRegionWithCoder(coder foundation.INSCoder) AVCaptionRegion {
+	return NewAVCaptionRegionWithCoder(coder)
 }
 
 // Encodes the region using the specified encoder.

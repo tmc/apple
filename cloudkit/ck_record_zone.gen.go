@@ -362,7 +362,6 @@ func (c CKRecordZone) EncodeWithCoder(coder foundation.INSCoder) {
 //
 // See: https://developer.apple.com/documentation/CloudKit/CKRecordZone/default()
 //
-// [CKFetchRecordChangesOperation]: https://developer.apple.com/documentation/CloudKit/CKFetchRecordChangesOperation
 // [CKOwnerDefaultName]: https://developer.apple.com/documentation/CloudKit/CKOwnerDefaultName
 func (_CKRecordZoneClass CKRecordZoneClass) DefaultRecordZone() CKRecordZone {
 	rv := objc.Send[objc.ID](objc.ID(_CKRecordZoneClass.class), objc.Sel("defaultRecordZone"))

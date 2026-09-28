@@ -118,6 +118,13 @@ func NewAVDateRangeMetadataGroup() AVDateRangeMetadataGroup {
 	return rv
 }
 
+// Deprecated: Use [NewAVDateRangeMetadataGroup] instead.
+//
+//go:fix inline
+func NewDateRangeMetadataGroup() AVDateRangeMetadataGroup {
+	return NewAVDateRangeMetadataGroup()
+}
+
 // Initializes an instance of [AVDateRangeMetadataGroup] with a collection of
 // metadata items.
 //
@@ -139,10 +146,17 @@ func NewAVDateRangeMetadataGroup() AVDateRangeMetadataGroup {
 // applies.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVDateRangeMetadataGroup/init(items:start:end:)
-func NewDateRangeMetadataGroupWithItemsStartDateEndDate(items []AVMetadataItem, startDate foundation.NSDate, endDate foundation.NSDate) AVDateRangeMetadataGroup {
+func NewAVDateRangeMetadataGroupWithItemsStartDateEndDate(items []AVMetadataItem, startDate foundation.NSDate, endDate foundation.NSDate) AVDateRangeMetadataGroup {
 	instance := getAVDateRangeMetadataGroupClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithItems:startDate:endDate:"), objectivec.IObjectSliceToNSArray(items), startDate, endDate)
 	return AVDateRangeMetadataGroupFromID(rv)
+}
+
+// Deprecated: Use [NewAVDateRangeMetadataGroupWithItemsStartDateEndDate] instead.
+//
+//go:fix inline
+func NewDateRangeMetadataGroupWithItemsStartDateEndDate(items []AVMetadataItem, startDate foundation.NSDate, endDate foundation.NSDate) AVDateRangeMetadataGroup {
+	return NewAVDateRangeMetadataGroupWithItemsStartDateEndDate(items, startDate, endDate)
 }
 
 // Initializes an instance of [AVDateRangeMetadataGroup] with a collection of

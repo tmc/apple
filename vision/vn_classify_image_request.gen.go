@@ -107,6 +107,13 @@ func NewVNClassifyImageRequest() VNClassifyImageRequest {
 	return rv
 }
 
+// Deprecated: Use [NewVNClassifyImageRequest] instead.
+//
+//go:fix inline
+func NewClassifyImageRequest() VNClassifyImageRequest {
+	return NewVNClassifyImageRequest()
+}
+
 // Creates a new Vision request with an optional completion handler.
 //
 // completionHandler: The block to invoke after the request finishes processing.
@@ -118,11 +125,18 @@ func NewVNClassifyImageRequest() VNClassifyImageRequest {
 // [VNImageRequestHandler.PerformRequestsError].
 //
 // See: https://developer.apple.com/documentation/Vision/VNRequest/init(completionHandler:)
-func NewClassifyImageRequestWithCompletionHandler(completionHandler VNRequestErrorHandler) VNClassifyImageRequest {
+func NewVNClassifyImageRequestWithCompletionHandler(completionHandler VNRequestErrorHandler) VNClassifyImageRequest {
 	_block0, _ := NewVNRequestErrorBlock(completionHandler)
 	instance := getVNClassifyImageRequestClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCompletionHandler:"), _block0)
 	return VNClassifyImageRequestFromID(rv)
+}
+
+// Deprecated: Use [NewVNClassifyImageRequestWithCompletionHandler] instead.
+//
+//go:fix inline
+func NewClassifyImageRequestWithCompletionHandler(completionHandler VNRequestErrorHandler) VNClassifyImageRequest {
+	return NewVNClassifyImageRequestWithCompletionHandler(completionHandler)
 }
 
 // Returns the classification identifiers that the request supports in its

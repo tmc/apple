@@ -295,6 +295,13 @@ func NewVZVirtualMachineConfiguration() VZVirtualMachineConfiguration {
 	return rv
 }
 
+// Deprecated: Use [NewVZVirtualMachineConfiguration] instead.
+//
+//go:fix inline
+func NewVirtualMachineConfiguration() VZVirtualMachineConfiguration {
+	return NewVZVirtualMachineConfiguration()
+}
+
 // Validates the current configuration settings and reports any issues that
 // might prevent the successful initialization of the VM.
 //

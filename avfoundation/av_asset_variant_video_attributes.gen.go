@@ -113,6 +113,13 @@ func NewAVAssetVariantVideoAttributes() AVAssetVariantVideoAttributes {
 	return rv
 }
 
+// Deprecated: Use [NewAVAssetVariantVideoAttributes] instead.
+//
+//go:fix inline
+func NewAssetVariantVideoAttributes() AVAssetVariantVideoAttributes {
+	return NewAVAssetVariantVideoAttributes()
+}
+
 // The presentation size of the variant’s renditions.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVAssetVariant/VideoAttributes-swift.class/presentationSize

@@ -108,6 +108,13 @@ func NewAVAssetDownloadContentConfiguration() AVAssetDownloadContentConfiguratio
 	return rv
 }
 
+// Deprecated: Use [NewAVAssetDownloadContentConfiguration] instead.
+//
+//go:fix inline
+func NewAssetDownloadContentConfiguration() AVAssetDownloadContentConfiguration {
+	return NewAVAssetDownloadContentConfiguration()
+}
+
 // The variant qualifiers for this configuration.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVAssetDownloadContentConfiguration/variantQualifiers

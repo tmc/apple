@@ -90,3 +90,10 @@ func NewAVFragmentedAssetTrack() AVFragmentedAssetTrack {
 	rv := objc.Send[AVFragmentedAssetTrack](objc.ID(class.class), objc.Sel("new"))
 	return rv
 }
+
+// Deprecated: Use [NewAVFragmentedAssetTrack] instead.
+//
+//go:fix inline
+func NewFragmentedAssetTrack() AVFragmentedAssetTrack {
+	return NewAVFragmentedAssetTrack()
+}

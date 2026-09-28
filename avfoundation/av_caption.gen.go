@@ -182,11 +182,25 @@ func NewAVCaption() AVCaption {
 	return rv
 }
 
+// Deprecated: Use [NewAVCaption] instead.
+//
+//go:fix inline
+func NewCaption() AVCaption {
+	return NewAVCaption()
+}
+
 // See: https://developer.apple.com/documentation/AVFoundation/AVCaption/init(coder:)
-func NewCaptionWithCoder(coder foundation.INSCoder) AVCaption {
+func NewAVCaptionWithCoder(coder foundation.INSCoder) AVCaption {
 	instance := getAVCaptionClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return AVCaptionFromID(rv)
+}
+
+// Deprecated: Use [NewAVCaptionWithCoder] instead.
+//
+//go:fix inline
+func NewCaptionWithCoder(coder foundation.INSCoder) AVCaption {
+	return NewAVCaptionWithCoder(coder)
 }
 
 // Creates a caption that contains text and a time range.
@@ -196,10 +210,17 @@ func NewCaptionWithCoder(coder foundation.INSCoder) AVCaption {
 // timeRange: The range of time when the caption is active.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVCaption/init(_:timeRange:)
-func NewCaptionWithTextTimeRange(text string, timeRange coremedia.CMTimeRange) AVCaption {
+func NewAVCaptionWithTextTimeRange(text string, timeRange coremedia.CMTimeRange) AVCaption {
 	instance := getAVCaptionClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithText:timeRange:"), objc.String(text), timeRange)
 	return AVCaptionFromID(rv)
+}
+
+// Deprecated: Use [NewAVCaptionWithTextTimeRange] instead.
+//
+//go:fix inline
+func NewCaptionWithTextTimeRange(text string, timeRange coremedia.CMTimeRange) AVCaption {
+	return NewAVCaptionWithTextTimeRange(text, timeRange)
 }
 
 // Creates a caption that contains text and a time range.

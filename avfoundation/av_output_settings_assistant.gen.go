@@ -155,6 +155,13 @@ func NewAVOutputSettingsAssistant() AVOutputSettingsAssistant {
 	return rv
 }
 
+// Deprecated: Use [NewAVOutputSettingsAssistant] instead.
+//
+//go:fix inline
+func NewOutputSettingsAssistant() AVOutputSettingsAssistant {
+	return NewAVOutputSettingsAssistant()
+}
+
 // Creates an output setting assistant with a preset configuration.
 //
 // # Discussion
@@ -162,9 +169,16 @@ func NewAVOutputSettingsAssistant() AVOutputSettingsAssistant {
 // - presetIdentifier: A preset configuration for the object.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVOutputSettingsAssistant/init(preset:)
-func NewOutputSettingsAssistantWithPreset(presetIdentifier AVOutputSettingsPreset) AVOutputSettingsAssistant {
+func NewAVOutputSettingsAssistantWithPreset(presetIdentifier AVOutputSettingsPreset) AVOutputSettingsAssistant {
 	rv := objc.Send[objc.ID](objc.ID(getAVOutputSettingsAssistantClass().class), objc.Sel("outputSettingsAssistantWithPreset:"), objc.String(string(presetIdentifier)))
 	return AVOutputSettingsAssistantFromID(rv)
+}
+
+// Deprecated: Use [NewAVOutputSettingsAssistantWithPreset] instead.
+//
+//go:fix inline
+func NewOutputSettingsAssistantWithPreset(presetIdentifier AVOutputSettingsPreset) AVOutputSettingsAssistant {
+	return NewAVOutputSettingsAssistantWithPreset(presetIdentifier)
 }
 
 // Returns an array of preset values to use to initialize an output settings
@@ -269,14 +283,12 @@ func (o AVOutputSettingsAssistant) SetSourceVideoFormat(value coremedia.CMVideoF
 //
 // If the source of the video data is an instance of [AVAssetReaderOutput],
 // you can discover the minimum frame duration of your source asset using the
-// [AVAssetTrack] instance’s [minFrameDuration] property.
+// [AVAssetTrack] instance’s [AVAssetTrack.MinFrameDuration] property.
 //
 // The default value is `1/30`, which means the output settings assistant
 // assumes that the source video has a maximum frame rate of 30fps.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVOutputSettingsAssistant/sourceVideoMinFrameDuration
-//
-// [minFrameDuration]: https://developer.apple.com/documentation/AVFoundation/AVAssetTrack/minFrameDuration
 func (o AVOutputSettingsAssistant) SourceVideoMinFrameDuration() coremedia.CMTime {
 	rv := objc.Send[coremedia.CMTime](o.ID, objc.Sel("sourceVideoMinFrameDuration"))
 	return coremedia.CMTime(rv)

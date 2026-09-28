@@ -103,16 +103,30 @@ func NewVNDetectHumanBodyPose3DRequest() VNDetectHumanBodyPose3DRequest {
 	return rv
 }
 
+// Deprecated: Use [NewVNDetectHumanBodyPose3DRequest] instead.
+//
+//go:fix inline
+func NewDetectHumanBodyPose3DRequest() VNDetectHumanBodyPose3DRequest {
+	return NewVNDetectHumanBodyPose3DRequest()
+}
+
 // Creates a new 3D body pose request with a completion handler.
 //
 // completionHandler: The block to invoke after the request finishes processing.
 //
 // See: https://developer.apple.com/documentation/Vision/VNDetectHumanBodyPose3DRequest/init(completionHandler:)
-func NewDetectHumanBodyPose3DRequestWithCompletionHandler(completionHandler VNRequestErrorHandler) VNDetectHumanBodyPose3DRequest {
+func NewVNDetectHumanBodyPose3DRequestWithCompletionHandler(completionHandler VNRequestErrorHandler) VNDetectHumanBodyPose3DRequest {
 	_block0, _ := NewVNRequestErrorBlock(completionHandler)
 	instance := getVNDetectHumanBodyPose3DRequestClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCompletionHandler:"), _block0)
 	return VNDetectHumanBodyPose3DRequestFromID(rv)
+}
+
+// Deprecated: Use [NewVNDetectHumanBodyPose3DRequestWithCompletionHandler] instead.
+//
+//go:fix inline
+func NewDetectHumanBodyPose3DRequestWithCompletionHandler(completionHandler VNRequestErrorHandler) VNDetectHumanBodyPose3DRequest {
+	return NewVNDetectHumanBodyPose3DRequestWithCompletionHandler(completionHandler)
 }
 
 // Initializes a video-based request.
@@ -129,11 +143,18 @@ func NewDetectHumanBodyPose3DRequestWithCompletionHandler(completionHandler VNRe
 //
 // [CMTime]: https://developer.apple.com/documentation/CoreMedia/CMTime
 // [zero]: https://developer.apple.com/documentation/CoreMedia/CMTime/zero
-func NewDetectHumanBodyPose3DRequestWithFrameAnalysisSpacingCompletionHandler(frameAnalysisSpacing coremedia.CMTime, completionHandler VNRequestErrorHandler) VNDetectHumanBodyPose3DRequest {
+func NewVNDetectHumanBodyPose3DRequestWithFrameAnalysisSpacingCompletionHandler(frameAnalysisSpacing coremedia.CMTime, completionHandler VNRequestErrorHandler) VNDetectHumanBodyPose3DRequest {
 	_block1, _ := NewVNRequestErrorBlock(completionHandler)
 	instance := getVNDetectHumanBodyPose3DRequestClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithFrameAnalysisSpacing:completionHandler:"), frameAnalysisSpacing, _block1)
 	return VNDetectHumanBodyPose3DRequestFromID(rv)
+}
+
+// Deprecated: Use [NewVNDetectHumanBodyPose3DRequestWithFrameAnalysisSpacingCompletionHandler] instead.
+//
+//go:fix inline
+func NewDetectHumanBodyPose3DRequestWithFrameAnalysisSpacingCompletionHandler(frameAnalysisSpacing coremedia.CMTime, completionHandler VNRequestErrorHandler) VNDetectHumanBodyPose3DRequest {
+	return NewVNDetectHumanBodyPose3DRequestWithFrameAnalysisSpacingCompletionHandler(frameAnalysisSpacing, completionHandler)
 }
 
 // Returns the joint names the request supports.

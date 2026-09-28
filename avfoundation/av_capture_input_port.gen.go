@@ -134,6 +134,13 @@ func NewAVCaptureInputPort() AVCaptureInputPort {
 	return rv
 }
 
+// Deprecated: Use [NewAVCaptureInputPort] instead.
+//
+//go:fix inline
+func NewCaptureInputPort() AVCaptureInputPort {
+	return NewAVCaptureInputPort()
+}
+
 // A Boolean value that indicates whether the port is in an enabled state.
 //
 // # Discussion

@@ -114,6 +114,13 @@ func NewAVCaptionGrouper() AVCaptionGrouper {
 	return rv
 }
 
+// Deprecated: Use [NewAVCaptionGrouper] instead.
+//
+//go:fix inline
+func NewCaptionGrouper() AVCaptionGrouper {
+	return NewAVCaptionGrouper()
+}
+
 // Adds a caption to the pending group.
 //
 // input: The caption to add.

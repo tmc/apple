@@ -117,6 +117,13 @@ func NewSCScreenshotOutput() SCScreenshotOutput {
 	return rv
 }
 
+// Deprecated: Use [NewSCScreenshotOutput] instead.
+//
+//go:fix inline
+func NewScreenshotOutput() SCScreenshotOutput {
+	return NewSCScreenshotOutput()
+}
+
 // A URL property that specifies the location of the saved image.
 //
 // # Discussion

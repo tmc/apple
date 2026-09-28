@@ -281,6 +281,13 @@ func NewAVPlayerInterstitialEvent() AVPlayerInterstitialEvent {
 	return rv
 }
 
+// Deprecated: Use [NewAVPlayerInterstitialEvent] instead.
+//
+//go:fix inline
+func NewPlayerInterstitialEvent() AVPlayerInterstitialEvent {
+	return NewAVPlayerInterstitialEvent()
+}
+
 // Creates an interstitial event for the specified date.
 //
 // primaryItem: A player item that provides the primary playback content. It defines the
@@ -292,9 +299,16 @@ func NewAVPlayerInterstitialEvent() AVPlayerInterstitialEvent {
 // suspend playback of primary content, and play interstitial content instead.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVPlayerInterstitialEvent/init(primaryItem:date:)
-func NewPlayerInterstitialEventWithPrimaryItemDate(primaryItem IAVPlayerItem, date foundation.NSDate) AVPlayerInterstitialEvent {
+func NewAVPlayerInterstitialEventWithPrimaryItemDate(primaryItem IAVPlayerItem, date foundation.NSDate) AVPlayerInterstitialEvent {
 	rv := objc.Send[objc.ID](objc.ID(getAVPlayerInterstitialEventClass().class), objc.Sel("interstitialEventWithPrimaryItem:date:"), primaryItem, date)
 	return AVPlayerInterstitialEventFromID(rv)
+}
+
+// Deprecated: Use [NewAVPlayerInterstitialEventWithPrimaryItemDate] instead.
+//
+//go:fix inline
+func NewPlayerInterstitialEventWithPrimaryItemDate(primaryItem IAVPlayerItem, date foundation.NSDate) AVPlayerInterstitialEvent {
+	return NewAVPlayerInterstitialEventWithPrimaryItemDate(primaryItem, date)
 }
 
 // Creates an interstitial event for the specified time.
@@ -308,9 +322,16 @@ func NewPlayerInterstitialEventWithPrimaryItemDate(primaryItem IAVPlayerItem, da
 // suspend playback of primary content, and play interstitial content instead.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVPlayerInterstitialEvent/init(primaryItem:time:)
-func NewPlayerInterstitialEventWithPrimaryItemTime(primaryItem IAVPlayerItem, time coremedia.CMTime) AVPlayerInterstitialEvent {
+func NewAVPlayerInterstitialEventWithPrimaryItemTime(primaryItem IAVPlayerItem, time coremedia.CMTime) AVPlayerInterstitialEvent {
 	rv := objc.Send[objc.ID](objc.ID(getAVPlayerInterstitialEventClass().class), objc.Sel("interstitialEventWithPrimaryItem:time:"), primaryItem, time)
 	return AVPlayerInterstitialEventFromID(rv)
+}
+
+// Deprecated: Use [NewAVPlayerInterstitialEventWithPrimaryItemTime] instead.
+//
+//go:fix inline
+func NewPlayerInterstitialEventWithPrimaryItemTime(primaryItem IAVPlayerItem, time coremedia.CMTime) AVPlayerInterstitialEvent {
+	return NewAVPlayerInterstitialEventWithPrimaryItemTime(primaryItem, time)
 }
 
 // An identifier for the event.

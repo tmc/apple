@@ -128,11 +128,25 @@ func NewAVVideoCompositionLayerInstruction() AVVideoCompositionLayerInstruction 
 	return rv
 }
 
+// Deprecated: Use [NewAVVideoCompositionLayerInstruction] instead.
+//
+//go:fix inline
+func NewVideoCompositionLayerInstruction() AVVideoCompositionLayerInstruction {
+	return NewAVVideoCompositionLayerInstruction()
+}
+
 // See: https://developer.apple.com/documentation/AVFoundation/AVVideoCompositionLayerInstruction/init(coder:)
-func NewVideoCompositionLayerInstructionWithCoder(coder foundation.INSCoder) AVVideoCompositionLayerInstruction {
+func NewAVVideoCompositionLayerInstructionWithCoder(coder foundation.INSCoder) AVVideoCompositionLayerInstruction {
 	instance := getAVVideoCompositionLayerInstructionClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return AVVideoCompositionLayerInstructionFromID(rv)
+}
+
+// Deprecated: Use [NewAVVideoCompositionLayerInstructionWithCoder] instead.
+//
+//go:fix inline
+func NewVideoCompositionLayerInstructionWithCoder(coder foundation.INSCoder) AVVideoCompositionLayerInstruction {
+	return NewAVVideoCompositionLayerInstructionWithCoder(coder)
 }
 
 // Obtains the crop rectangle ramp that includes the specified time.

@@ -113,6 +113,13 @@ func NewAVRouteDetector() AVRouteDetector {
 	return rv
 }
 
+// Deprecated: Use [NewAVRouteDetector] instead.
+//
+//go:fix inline
+func NewRouteDetector() AVRouteDetector {
+	return NewAVRouteDetector()
+}
+
 // A Boolean value that indicates whether route detection is in an enabled
 // state.
 //

@@ -147,6 +147,13 @@ func NewAVPlayerItemVideoOutput() AVPlayerItemVideoOutput {
 	return rv
 }
 
+// Deprecated: Use [NewAVPlayerItemVideoOutput] instead.
+//
+//go:fix inline
+func NewPlayerItemVideoOutput() AVPlayerItemVideoOutput {
+	return NewAVPlayerItemVideoOutput()
+}
+
 // Creates a video output object initialized with the specified output
 // settings.
 //
@@ -163,10 +170,41 @@ func NewAVPlayerItemVideoOutput() AVPlayerItemVideoOutput {
 //
 // [CVPixelBuffer]: https://developer.apple.com/documentation/CoreVideo/cvpixelbuffer-q2e
 // [AVVideoAllowWideColorKey]: https://developer.apple.com/documentation/AVFoundation/AVVideoAllowWideColorKey
-func NewPlayerItemVideoOutputWithOutputSettings(outputSettings foundation.INSDictionary) AVPlayerItemVideoOutput {
+func NewAVPlayerItemVideoOutputWithOutputSettings(outputSettings foundation.INSDictionary) AVPlayerItemVideoOutput {
 	instance := getAVPlayerItemVideoOutputClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithOutputSettings:"), outputSettings)
 	return AVPlayerItemVideoOutputFromID(rv)
+}
+
+// Deprecated: Use [NewAVPlayerItemVideoOutputWithOutputSettings] instead.
+//
+//go:fix inline
+func NewPlayerItemVideoOutputWithOutputSettings(outputSettings foundation.INSDictionary) AVPlayerItemVideoOutput {
+	return NewAVPlayerItemVideoOutputWithOutputSettings(outputSettings)
+}
+
+// Creates a video output object using the specified pixel buffer attributes.
+//
+// pixelBufferAttributes: The pixel buffer attributes required for video output. For a list of pixel
+// buffer attributes you can include in this dictionary, see the
+// `CVPixelBuffer.H()` header file in the Core Video framework.
+//
+// # Return Value
+//
+// An initialized video output object.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVPlayerItemVideoOutput/init(pixelBufferAttributes:)-7n7v8
+func NewAVPlayerItemVideoOutputWithPixelBufferAttributes(pixelBufferAttributes foundation.INSDictionary) AVPlayerItemVideoOutput {
+	instance := getAVPlayerItemVideoOutputClass().Alloc()
+	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithPixelBufferAttributes:"), pixelBufferAttributes)
+	return AVPlayerItemVideoOutputFromID(rv)
+}
+
+// Deprecated: Use [NewAVPlayerItemVideoOutputWithPixelBufferAttributes] instead.
+//
+//go:fix inline
+func NewPlayerItemVideoOutputWithPixelBufferAttributes(pixelBufferAttributes foundation.INSDictionary) AVPlayerItemVideoOutput {
+	return NewAVPlayerItemVideoOutputWithPixelBufferAttributes(pixelBufferAttributes)
 }
 
 // Creates a video output object initialized with the specified output

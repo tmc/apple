@@ -160,6 +160,13 @@ func NewAVPlayerLooper() AVPlayerLooper {
 	return rv
 }
 
+// Deprecated: Use [NewAVPlayerLooper] instead.
+//
+//go:fix inline
+func NewPlayerLooper() AVPlayerLooper {
+	return NewAVPlayerLooper()
+}
+
 // Creates a player looper that continuously plays the full duration of a
 // player item.
 //
@@ -180,9 +187,16 @@ func NewAVPlayerLooper() AVPlayerLooper {
 // See: https://developer.apple.com/documentation/AVFoundation/AVPlayerLooper/init(player:templateItem:)
 //
 // [invalid]: https://developer.apple.com/documentation/CoreMedia/CMTimeRange/invalid
-func NewPlayerLooperWithPlayerTemplateItem(player IAVQueuePlayer, itemToLoop IAVPlayerItem) AVPlayerLooper {
+func NewAVPlayerLooperWithPlayerTemplateItem(player IAVQueuePlayer, itemToLoop IAVPlayerItem) AVPlayerLooper {
 	rv := objc.Send[objc.ID](objc.ID(getAVPlayerLooperClass().class), objc.Sel("playerLooperWithPlayer:templateItem:"), player, itemToLoop)
 	return AVPlayerLooperFromID(rv)
+}
+
+// Deprecated: Use [NewAVPlayerLooperWithPlayerTemplateItem] instead.
+//
+//go:fix inline
+func NewPlayerLooperWithPlayerTemplateItem(player IAVQueuePlayer, itemToLoop IAVPlayerItem) AVPlayerLooper {
+	return NewAVPlayerLooperWithPlayerTemplateItem(player, itemToLoop)
 }
 
 // Creates a player looper that continuously plays the specified time range of
@@ -230,10 +244,17 @@ func NewPlayerLooperWithPlayerTemplateItem(player IAVQueuePlayer, itemToLoop IAV
 // [CMTimeRange]: https://developer.apple.com/documentation/CoreMedia/CMTimeRange
 //
 // [invalid]: https://developer.apple.com/documentation/CoreMedia/CMTimeRange/invalid
-func NewPlayerLooperWithPlayerTemplateItemTimeRange(player IAVQueuePlayer, itemToLoop IAVPlayerItem, loopRange coremedia.CMTimeRange) AVPlayerLooper {
+func NewAVPlayerLooperWithPlayerTemplateItemTimeRange(player IAVQueuePlayer, itemToLoop IAVPlayerItem, loopRange coremedia.CMTimeRange) AVPlayerLooper {
 	instance := getAVPlayerLooperClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithPlayer:templateItem:timeRange:"), player, itemToLoop, loopRange)
 	return AVPlayerLooperFromID(rv)
+}
+
+// Deprecated: Use [NewAVPlayerLooperWithPlayerTemplateItemTimeRange] instead.
+//
+//go:fix inline
+func NewPlayerLooperWithPlayerTemplateItemTimeRange(player IAVQueuePlayer, itemToLoop IAVPlayerItem, loopRange coremedia.CMTimeRange) AVPlayerLooper {
+	return NewAVPlayerLooperWithPlayerTemplateItemTimeRange(player, itemToLoop, loopRange)
 }
 
 // Creates a player looper that continuously plays the full duration of a
@@ -261,10 +282,17 @@ func NewPlayerLooperWithPlayerTemplateItemTimeRange(player IAVQueuePlayer, itemT
 // See: https://developer.apple.com/documentation/AVFoundation/AVPlayerLooper/init(player:templateItem:timeRange:existingItemsOrdering:)
 //
 // [invalid]: https://developer.apple.com/documentation/CoreMedia/CMTimeRange/invalid
-func NewPlayerLooperWithPlayerTemplateItemTimeRangeExistingItemsOrdering(player IAVQueuePlayer, itemToLoop IAVPlayerItem, loopRange coremedia.CMTimeRange, itemOrdering AVPlayerLooperItemOrdering) AVPlayerLooper {
+func NewAVPlayerLooperWithPlayerTemplateItemTimeRangeExistingItemsOrdering(player IAVQueuePlayer, itemToLoop IAVPlayerItem, loopRange coremedia.CMTimeRange, itemOrdering AVPlayerLooperItemOrdering) AVPlayerLooper {
 	instance := getAVPlayerLooperClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithPlayer:templateItem:timeRange:existingItemsOrdering:"), player, itemToLoop, loopRange, itemOrdering)
 	return AVPlayerLooperFromID(rv)
+}
+
+// Deprecated: Use [NewAVPlayerLooperWithPlayerTemplateItemTimeRangeExistingItemsOrdering] instead.
+//
+//go:fix inline
+func NewPlayerLooperWithPlayerTemplateItemTimeRangeExistingItemsOrdering(player IAVQueuePlayer, itemToLoop IAVPlayerItem, loopRange coremedia.CMTimeRange, itemOrdering AVPlayerLooperItemOrdering) AVPlayerLooper {
+	return NewAVPlayerLooperWithPlayerTemplateItemTimeRangeExistingItemsOrdering(player, itemToLoop, loopRange, itemOrdering)
 }
 
 // Creates a player looper that continuously plays the full duration of a

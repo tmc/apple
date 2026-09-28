@@ -98,6 +98,13 @@ func NewNSFileProviderKnownFolderLocation() NSFileProviderKnownFolderLocation {
 	return rv
 }
 
+// Deprecated: Use [NewNSFileProviderKnownFolderLocation] instead.
+//
+//go:fix inline
+func NewFileProviderKnownFolderLocation() NSFileProviderKnownFolderLocation {
+	return NewNSFileProviderKnownFolderLocation()
+}
+
 // Initialize a location with the item identifier of a folder that already
 // exists on the server.
 //
@@ -108,10 +115,17 @@ func NewNSFileProviderKnownFolderLocation() NSFileProviderKnownFolderLocation {
 // folder.
 //
 // See: https://developer.apple.com/documentation/FileProvider/NSFileProviderKnownFolderLocations/Location/init(existingItemIdentifier:)
-func NewFileProviderKnownFolderLocationWithExistingItemIdentifier(existingItemIdentifier NSFileProviderItemIdentifier) NSFileProviderKnownFolderLocation {
+func NewNSFileProviderKnownFolderLocationWithExistingItemIdentifier(existingItemIdentifier NSFileProviderItemIdentifier) NSFileProviderKnownFolderLocation {
 	instance := getNSFileProviderKnownFolderLocationClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithExistingItemIdentifier:"), objc.String(string(existingItemIdentifier)))
 	return NSFileProviderKnownFolderLocationFromID(rv)
+}
+
+// Deprecated: Use [NewNSFileProviderKnownFolderLocationWithExistingItemIdentifier] instead.
+//
+//go:fix inline
+func NewFileProviderKnownFolderLocationWithExistingItemIdentifier(existingItemIdentifier NSFileProviderItemIdentifier) NSFileProviderKnownFolderLocation {
+	return NewNSFileProviderKnownFolderLocationWithExistingItemIdentifier(existingItemIdentifier)
 }
 
 // Initialize a location with the filename of the folder in a specified
@@ -124,10 +138,17 @@ func NewFileProviderKnownFolderLocationWithExistingItemIdentifier(existingItemId
 // item at this location if none exists yet.
 //
 // See: https://developer.apple.com/documentation/FileProvider/NSFileProviderKnownFolderLocations/Location/init(parentItemIdentifier:filename:)
-func NewFileProviderKnownFolderLocationWithParentItemIdentifierFilename(parentItemIdentifier NSFileProviderItemIdentifier, filename string) NSFileProviderKnownFolderLocation {
+func NewNSFileProviderKnownFolderLocationWithParentItemIdentifierFilename(parentItemIdentifier NSFileProviderItemIdentifier, filename string) NSFileProviderKnownFolderLocation {
 	instance := getNSFileProviderKnownFolderLocationClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithParentItemIdentifier:filename:"), objc.String(string(parentItemIdentifier)), objc.String(filename))
 	return NSFileProviderKnownFolderLocationFromID(rv)
+}
+
+// Deprecated: Use [NewNSFileProviderKnownFolderLocationWithParentItemIdentifierFilename] instead.
+//
+//go:fix inline
+func NewFileProviderKnownFolderLocationWithParentItemIdentifierFilename(parentItemIdentifier NSFileProviderItemIdentifier, filename string) NSFileProviderKnownFolderLocation {
+	return NewNSFileProviderKnownFolderLocationWithParentItemIdentifierFilename(parentItemIdentifier, filename)
 }
 
 // Initialize a location with the item identifier of a folder that already

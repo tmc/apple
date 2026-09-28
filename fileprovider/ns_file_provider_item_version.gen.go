@@ -122,6 +122,13 @@ func NewNSFileProviderItemVersion() NSFileProviderItemVersion {
 	return rv
 }
 
+// Deprecated: Use [NewNSFileProviderItemVersion] instead.
+//
+//go:fix inline
+func NewFileProviderItemVersion() NSFileProviderItemVersion {
+	return NewNSFileProviderItemVersion()
+}
+
 // Creates a new version object.
 //
 // contentVersion: An opaque version object for the item’s content.
@@ -129,10 +136,17 @@ func NewNSFileProviderItemVersion() NSFileProviderItemVersion {
 // metadataVersion: An opaque version object for the item’s metadata.
 //
 // See: https://developer.apple.com/documentation/FileProvider/NSFileProviderItemVersion/init(contentVersion:metadataVersion:)
-func NewFileProviderItemVersionWithContentVersionMetadataVersion(contentVersion foundation.NSData, metadataVersion foundation.NSData) NSFileProviderItemVersion {
+func NewNSFileProviderItemVersionWithContentVersionMetadataVersion(contentVersion foundation.NSData, metadataVersion foundation.NSData) NSFileProviderItemVersion {
 	instance := getNSFileProviderItemVersionClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithContentVersion:metadataVersion:"), contentVersion, metadataVersion)
 	return NSFileProviderItemVersionFromID(rv)
+}
+
+// Deprecated: Use [NewNSFileProviderItemVersionWithContentVersionMetadataVersion] instead.
+//
+//go:fix inline
+func NewFileProviderItemVersionWithContentVersionMetadataVersion(contentVersion foundation.NSData, metadataVersion foundation.NSData) NSFileProviderItemVersion {
+	return NewNSFileProviderItemVersionWithContentVersionMetadataVersion(contentVersion, metadataVersion)
 }
 
 // Creates a new version object.

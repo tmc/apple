@@ -97,11 +97,25 @@ func NewAVMetricPlayerItemSeekDidCompleteEvent() AVMetricPlayerItemSeekDidComple
 	return rv
 }
 
+// Deprecated: Use [NewAVMetricPlayerItemSeekDidCompleteEvent] instead.
+//
+//go:fix inline
+func NewMetricPlayerItemSeekDidCompleteEvent() AVMetricPlayerItemSeekDidCompleteEvent {
+	return NewAVMetricPlayerItemSeekDidCompleteEvent()
+}
+
 // See: https://developer.apple.com/documentation/AVFoundation/AVMetricEvent/init(coder:)
-func NewMetricPlayerItemSeekDidCompleteEventWithCoder(coder foundation.INSCoder) AVMetricPlayerItemSeekDidCompleteEvent {
+func NewAVMetricPlayerItemSeekDidCompleteEventWithCoder(coder foundation.INSCoder) AVMetricPlayerItemSeekDidCompleteEvent {
 	instance := getAVMetricPlayerItemSeekDidCompleteEventClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return AVMetricPlayerItemSeekDidCompleteEventFromID(rv)
+}
+
+// Deprecated: Use [NewAVMetricPlayerItemSeekDidCompleteEventWithCoder] instead.
+//
+//go:fix inline
+func NewMetricPlayerItemSeekDidCompleteEventWithCoder(coder foundation.INSCoder) AVMetricPlayerItemSeekDidCompleteEvent {
+	return NewAVMetricPlayerItemSeekDidCompleteEventWithCoder(coder)
 }
 
 // See: https://developer.apple.com/documentation/AVFoundation/AVMetricPlayerItemSeekDidCompleteEvent/didSeekInBuffer

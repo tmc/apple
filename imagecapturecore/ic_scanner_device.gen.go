@@ -190,6 +190,13 @@ func NewICScannerDevice() ICScannerDevice {
 	return rv
 }
 
+// Deprecated: Use [NewICScannerDevice] instead.
+//
+//go:fix inline
+func NewScannerDevice() ICScannerDevice {
+	return NewICScannerDevice()
+}
+
 // Requests to select a functional unit on the scanner.
 //
 // # Discussion

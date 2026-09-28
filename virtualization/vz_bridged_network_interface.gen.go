@@ -120,6 +120,13 @@ func NewVZBridgedNetworkInterface() VZBridgedNetworkInterface {
 	return rv
 }
 
+// Deprecated: Use [NewVZBridgedNetworkInterface] instead.
+//
+//go:fix inline
+func NewBridgedNetworkInterface() VZBridgedNetworkInterface {
+	return NewVZBridgedNetworkInterface()
+}
+
 // The unique BSD name of this network interface.
 //
 // # Discussion

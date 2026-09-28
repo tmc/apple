@@ -122,6 +122,13 @@ func NewSFSpeechURLRecognitionRequest() SFSpeechURLRecognitionRequest {
 	return rv
 }
 
+// Deprecated: Use [NewSFSpeechURLRecognitionRequest] instead.
+//
+//go:fix inline
+func NewSpeechURLRecognitionRequest() SFSpeechURLRecognitionRequest {
+	return NewSFSpeechURLRecognitionRequest()
+}
+
 // Creates a speech recognition request, initialized with the specified URL.
 //
 // # Discussion
@@ -132,10 +139,17 @@ func NewSFSpeechURLRecognitionRequest() SFSpeechURLRecognitionRequest {
 // method to start recognition.
 //
 // See: https://developer.apple.com/documentation/Speech/SFSpeechURLRecognitionRequest/init(url:)
-func NewSpeechURLRecognitionRequestWithURL(URL foundation.NSURL) SFSpeechURLRecognitionRequest {
+func NewSFSpeechURLRecognitionRequestWithURL(URL foundation.NSURL) SFSpeechURLRecognitionRequest {
 	instance := getSFSpeechURLRecognitionRequestClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithURL:"), URL)
 	return SFSpeechURLRecognitionRequestFromID(rv)
+}
+
+// Deprecated: Use [NewSFSpeechURLRecognitionRequestWithURL] instead.
+//
+//go:fix inline
+func NewSpeechURLRecognitionRequestWithURL(URL foundation.NSURL) SFSpeechURLRecognitionRequest {
+	return NewSFSpeechURLRecognitionRequestWithURL(URL)
 }
 
 // Creates a speech recognition request, initialized with the specified URL.

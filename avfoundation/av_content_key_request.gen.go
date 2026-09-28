@@ -195,6 +195,13 @@ func NewAVContentKeyRequest() AVContentKeyRequest {
 	return rv
 }
 
+// Deprecated: Use [NewAVContentKeyRequest] instead.
+//
+//go:fix inline
+func NewContentKeyRequest() AVContentKeyRequest {
+	return NewAVContentKeyRequest()
+}
+
 // Obtains encrypted key request data for a specific combination of app and
 // content.
 //

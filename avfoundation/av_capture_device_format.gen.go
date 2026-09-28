@@ -355,6 +355,13 @@ func NewAVCaptureDeviceFormat() AVCaptureDeviceFormat {
 	return rv
 }
 
+// Deprecated: Use [NewAVCaptureDeviceFormat] instead.
+//
+//go:fix inline
+func NewCaptureDeviceFormat() AVCaptureDeviceFormat {
+	return NewAVCaptureDeviceFormat()
+}
+
 // A Boolean value that indicates whether the format supports capturing
 // spatial video to a file.
 //

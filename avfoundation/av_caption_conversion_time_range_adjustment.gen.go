@@ -104,6 +104,13 @@ func NewAVCaptionConversionTimeRangeAdjustment() AVCaptionConversionTimeRangeAdj
 	return rv
 }
 
+// Deprecated: Use [NewAVCaptionConversionTimeRangeAdjustment] instead.
+//
+//go:fix inline
+func NewCaptionConversionTimeRangeAdjustment() AVCaptionConversionTimeRangeAdjustment {
+	return NewAVCaptionConversionTimeRangeAdjustment()
+}
+
 // The time value by which the system offsets the start times of captions to
 // correct a problem.
 //

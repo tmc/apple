@@ -5,6 +5,7 @@ package speech
 import (
 	"sync"
 
+	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -75,6 +76,11 @@ func (sc SFSpeechRecognitionRequestClass) Alloc() SFSpeechRecognitionRequest {
 //   - [SFSpeechRecognitionRequest.AddsPunctuation]: A Boolean value that indicates whether to add punctuation to speech recognition results.
 //   - [SFSpeechRecognitionRequest.SetAddsPunctuation]
 //
+// # Deprecated
+//
+//   - [SFSpeechRecognitionRequest.InteractionIdentifier]: An identifier string that you use to describe the type of interaction associated with the speech recognition request.
+//   - [SFSpeechRecognitionRequest.SetInteractionIdentifier]
+//
 // # Instance Properties
 //
 //   - [SFSpeechRecognitionRequest.CustomizedLanguageModel]
@@ -117,6 +123,11 @@ func SFSpeechRecognitionRequestFromID(id objc.ID) SFSpeechRecognitionRequest {
 //   - [ISFSpeechRecognitionRequest.AddsPunctuation]: A Boolean value that indicates whether to add punctuation to speech recognition results.
 //   - [ISFSpeechRecognitionRequest.SetAddsPunctuation]
 //
+// # Deprecated
+//
+//   - [ISFSpeechRecognitionRequest.InteractionIdentifier]: An identifier string that you use to describe the type of interaction associated with the speech recognition request.
+//   - [ISFSpeechRecognitionRequest.SetInteractionIdentifier]
+//
 // # Instance Properties
 //
 //   - [ISFSpeechRecognitionRequest.CustomizedLanguageModel]
@@ -150,6 +161,12 @@ type ISFSpeechRecognitionRequest interface {
 	AddsPunctuation() bool
 	SetAddsPunctuation(value bool)
 
+	// Topic: Deprecated
+
+	// An identifier string that you use to describe the type of interaction associated with the speech recognition request.
+	InteractionIdentifier() string
+	SetInteractionIdentifier(value string)
+
 	// Topic: Instance Properties
 
 	CustomizedLanguageModel() ISFSpeechLanguageModelConfiguration
@@ -173,6 +190,13 @@ func NewSFSpeechRecognitionRequest() SFSpeechRecognitionRequest {
 	class := getSFSpeechRecognitionRequestClass()
 	rv := objc.Send[SFSpeechRecognitionRequest](objc.ID(class.class), objc.Sel("new"))
 	return rv
+}
+
+// Deprecated: Use [NewSFSpeechRecognitionRequest] instead.
+//
+//go:fix inline
+func NewSpeechRecognitionRequest() SFSpeechRecognitionRequest {
+	return NewSFSpeechRecognitionRequest()
 }
 
 // A Boolean value that determines whether a request must keep its audio data
@@ -275,6 +299,27 @@ func (s SFSpeechRecognitionRequest) AddsPunctuation() bool {
 }
 func (s SFSpeechRecognitionRequest) SetAddsPunctuation(value bool) {
 	objc.Send[struct{}](s.ID, objc.Sel("setAddsPunctuation:"), value)
+}
+
+// An identifier string that you use to describe the type of interaction
+// associated with the speech recognition request.
+//
+// # Discussion
+//
+// If different parts of your app have different speech recognition needs, you
+// can use this property to identify the part of your app that is making each
+// request. For example, if one part of your app lets users speak phone
+// numbers and another part lets users speak street addresses, consistently
+// identifying the part of the app that makes a recognition request may help
+// improve the accuracy of the results.
+//
+// See: https://developer.apple.com/documentation/Speech/SFSpeechRecognitionRequest/interactionIdentifier
+func (s SFSpeechRecognitionRequest) InteractionIdentifier() string {
+	rv := objc.Send[objc.ID](s.ID, objc.Sel("interactionIdentifier"))
+	return foundation.NSStringFromID(rv).String()
+}
+func (s SFSpeechRecognitionRequest) SetInteractionIdentifier(value string) {
+	objc.Send[struct{}](s.ID, objc.Sel("setInteractionIdentifier:"), objc.String(value))
 }
 
 // See: https://developer.apple.com/documentation/Speech/SFSpeechRecognitionRequest/customizedLanguageModel

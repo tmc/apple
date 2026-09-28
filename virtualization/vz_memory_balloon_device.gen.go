@@ -96,3 +96,10 @@ func NewVZMemoryBalloonDevice() VZMemoryBalloonDevice {
 	rv := objc.Send[VZMemoryBalloonDevice](objc.ID(class.class), objc.Sel("new"))
 	return rv
 }
+
+// Deprecated: Use [NewVZMemoryBalloonDevice] instead.
+//
+//go:fix inline
+func NewMemoryBalloonDevice() VZMemoryBalloonDevice {
+	return NewVZMemoryBalloonDevice()
+}

@@ -111,15 +111,29 @@ func NewVNVideoProcessorTimeIntervalCadence() VNVideoProcessorTimeIntervalCadenc
 	return rv
 }
 
+// Deprecated: Use [NewVNVideoProcessorTimeIntervalCadence] instead.
+//
+//go:fix inline
+func NewVideoProcessorTimeIntervalCadence() VNVideoProcessorTimeIntervalCadence {
+	return NewVNVideoProcessorTimeIntervalCadence()
+}
+
 // Creates a new time-based cadence with a time interval.
 //
 // timeInterval: The time interval at which to process video.
 //
 // See: https://developer.apple.com/documentation/Vision/VNVideoProcessor/TimeIntervalCadence/init(_:)
-func NewVideoProcessorTimeIntervalCadenceWithTimeInterval(timeInterval corefoundation.CFTimeInterval) VNVideoProcessorTimeIntervalCadence {
+func NewVNVideoProcessorTimeIntervalCadenceWithTimeInterval(timeInterval corefoundation.CFTimeInterval) VNVideoProcessorTimeIntervalCadence {
 	instance := getVNVideoProcessorTimeIntervalCadenceClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithTimeInterval:"), timeInterval)
 	return VNVideoProcessorTimeIntervalCadenceFromID(rv)
+}
+
+// Deprecated: Use [NewVNVideoProcessorTimeIntervalCadenceWithTimeInterval] instead.
+//
+//go:fix inline
+func NewVideoProcessorTimeIntervalCadenceWithTimeInterval(timeInterval corefoundation.CFTimeInterval) VNVideoProcessorTimeIntervalCadence {
+	return NewVNVideoProcessorTimeIntervalCadenceWithTimeInterval(timeInterval)
 }
 
 // Creates a new time-based cadence with a time interval.

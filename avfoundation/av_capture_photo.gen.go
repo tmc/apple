@@ -179,6 +179,13 @@ func NewAVCapturePhoto() AVCapturePhoto {
 	return rv
 }
 
+// Deprecated: Use [NewAVCapturePhoto] instead.
+//
+//go:fix inline
+func NewCapturePhoto() AVCapturePhoto {
+	return NewAVCapturePhoto()
+}
+
 // Generates and returns a flat data representation of the photo and its
 // attachments.
 //
@@ -260,12 +267,11 @@ func (c AVCapturePhoto) PhotoCount() int {
 //
 // # Discussion
 //
-// This timestamp is always synchronized to the [masterClock] time of the
-// [AVCaptureSession] object to which the photo output is connected.
+// This timestamp is always synchronized to the [AVCaptureSession.MasterClock]
+// time of the [AVCaptureSession] object to which the photo output is
+// connected.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVCapturePhoto/timestamp
-//
-// [masterClock]: https://developer.apple.com/documentation/AVFoundation/AVCaptureSession/masterClock
 func (c AVCapturePhoto) Timestamp() coremedia.CMTime {
 	rv := objc.Send[coremedia.CMTime](c.ID, objc.Sel("timestamp"))
 	return coremedia.CMTime(rv)

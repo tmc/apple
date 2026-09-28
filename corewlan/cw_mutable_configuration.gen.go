@@ -50,6 +50,17 @@ func (cc CWMutableConfigurationClass) Alloc() CWMutableConfiguration {
 // list. To commit configuration changes, use
 // [CWInterface.CommitConfigurationAuthorizationError].
 //
+// # Configuring Preferred Networks
+//
+//   - [CWMutableConfiguration.SetNetworkProfiles]: The preferred networks list.
+//
+// # Configuring Settings
+//
+//   - [CWMutableConfiguration.SetRememberJoinedNetworks]: A Boolean value that determines whether to remember all joined Wi-Fi networks unless the user specifies otherwise when joining a particular Wi-Fi network.
+//   - [CWMutableConfiguration.SetRequireAdministratorForAssociation]: A Boolean value that determines whether to require an administrator password to change networks.
+//   - [CWMutableConfiguration.SetRequireAdministratorForPower]: A Boolean value that determines whether to require an administrator password to change the interface power state.
+//   - [CWMutableConfiguration.SetRequireAdministratorForIBSSMode]: A Boolean value that determines whether to require an administrator password to create a computer-to-computer network.
+//
 // See: https://developer.apple.com/documentation/CoreWLAN/CWMutableConfiguration
 type CWMutableConfiguration struct {
 	CWConfiguration
@@ -67,9 +78,36 @@ func CWMutableConfigurationFromID(id objc.ID) CWMutableConfiguration {
 
 // An interface definition for the [CWMutableConfiguration] class.
 //
+// # Configuring Preferred Networks
+//
+//   - [ICWMutableConfiguration.SetNetworkProfiles]: The preferred networks list.
+//
+// # Configuring Settings
+//
+//   - [ICWMutableConfiguration.SetRememberJoinedNetworks]: A Boolean value that determines whether to remember all joined Wi-Fi networks unless the user specifies otherwise when joining a particular Wi-Fi network.
+//   - [ICWMutableConfiguration.SetRequireAdministratorForAssociation]: A Boolean value that determines whether to require an administrator password to change networks.
+//   - [ICWMutableConfiguration.SetRequireAdministratorForPower]: A Boolean value that determines whether to require an administrator password to change the interface power state.
+//   - [ICWMutableConfiguration.SetRequireAdministratorForIBSSMode]: A Boolean value that determines whether to require an administrator password to create a computer-to-computer network.
+//
 // See: https://developer.apple.com/documentation/CoreWLAN/CWMutableConfiguration
 type ICWMutableConfiguration interface {
 	ICWConfiguration
+
+	// Topic: Configuring Preferred Networks
+
+	// The preferred networks list.
+	SetNetworkProfiles(value foundation.INSOrderedSet)
+
+	// Topic: Configuring Settings
+
+	// A Boolean value that determines whether to remember all joined Wi-Fi networks unless the user specifies otherwise when joining a particular Wi-Fi network.
+	SetRememberJoinedNetworks(value bool)
+	// A Boolean value that determines whether to require an administrator password to change networks.
+	SetRequireAdministratorForAssociation(value bool)
+	// A Boolean value that determines whether to require an administrator password to change the interface power state.
+	SetRequireAdministratorForPower(value bool)
+	// A Boolean value that determines whether to require an administrator password to create a computer-to-computer network.
+	SetRequireAdministratorForIBSSMode(value bool)
 }
 
 // Init initializes the instance.
@@ -113,4 +151,39 @@ func NewCWMutableConfigurationWithConfiguration(configuration ICWConfiguration) 
 	instance := getCWMutableConfigurationClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithConfiguration:"), configuration)
 	return CWMutableConfigurationFromID(rv)
+}
+
+// SetNetworkProfiles sets the networkProfiles property. The superclass provides its getter.
+//
+// See: https://developer.apple.com/documentation/CoreWLAN/CWMutableConfiguration/networkProfiles
+func (c CWMutableConfiguration) SetNetworkProfiles(value foundation.INSOrderedSet) {
+	objc.Send[struct{}](c.ID, objc.Sel("setNetworkProfiles:"), value)
+}
+
+// SetRememberJoinedNetworks sets the rememberJoinedNetworks property. The superclass provides its getter.
+//
+// See: https://developer.apple.com/documentation/CoreWLAN/CWMutableConfiguration/rememberJoinedNetworks
+func (c CWMutableConfiguration) SetRememberJoinedNetworks(value bool) {
+	objc.Send[struct{}](c.ID, objc.Sel("setRememberJoinedNetworks:"), value)
+}
+
+// SetRequireAdministratorForAssociation sets the requireAdministratorForAssociation property. The superclass provides its getter.
+//
+// See: https://developer.apple.com/documentation/CoreWLAN/CWMutableConfiguration/requireAdministratorForAssociation
+func (c CWMutableConfiguration) SetRequireAdministratorForAssociation(value bool) {
+	objc.Send[struct{}](c.ID, objc.Sel("setRequireAdministratorForAssociation:"), value)
+}
+
+// SetRequireAdministratorForPower sets the requireAdministratorForPower property. The superclass provides its getter.
+//
+// See: https://developer.apple.com/documentation/CoreWLAN/CWMutableConfiguration/requireAdministratorForPower
+func (c CWMutableConfiguration) SetRequireAdministratorForPower(value bool) {
+	objc.Send[struct{}](c.ID, objc.Sel("setRequireAdministratorForPower:"), value)
+}
+
+// SetRequireAdministratorForIBSSMode sets the requireAdministratorForIBSSMode property. The superclass provides its getter.
+//
+// See: https://developer.apple.com/documentation/CoreWLAN/CWMutableConfiguration/requireAdministratorForIBSSMode
+func (c CWMutableConfiguration) SetRequireAdministratorForIBSSMode(value bool) {
+	objc.Send[struct{}](c.ID, objc.Sel("setRequireAdministratorForIBSSMode:"), value)
 }

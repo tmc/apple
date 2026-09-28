@@ -95,17 +95,31 @@ func NewVNTrackTranslationalImageRegistrationRequest() VNTrackTranslationalImage
 	return rv
 }
 
+// Deprecated: Use [NewVNTrackTranslationalImageRegistrationRequest] instead.
+//
+//go:fix inline
+func NewTrackTranslationalImageRegistrationRequest() VNTrackTranslationalImageRegistrationRequest {
+	return NewVNTrackTranslationalImageRegistrationRequest()
+}
+
 // Creates a new request that tracks the translational registration of two
 // images, with a system callback on completion.
 //
 // completionHandler: The callback the system invokes when it completes the request.
 //
 // See: https://developer.apple.com/documentation/Vision/VNTrackTranslationalImageRegistrationRequest/init(completionHandler:)
-func NewTrackTranslationalImageRegistrationRequestWithCompletionHandler(completionHandler VNRequestErrorHandler) VNTrackTranslationalImageRegistrationRequest {
+func NewVNTrackTranslationalImageRegistrationRequestWithCompletionHandler(completionHandler VNRequestErrorHandler) VNTrackTranslationalImageRegistrationRequest {
 	_block0, _ := NewVNRequestErrorBlock(completionHandler)
 	instance := getVNTrackTranslationalImageRegistrationRequestClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCompletionHandler:"), _block0)
 	return VNTrackTranslationalImageRegistrationRequestFromID(rv)
+}
+
+// Deprecated: Use [NewVNTrackTranslationalImageRegistrationRequestWithCompletionHandler] instead.
+//
+//go:fix inline
+func NewTrackTranslationalImageRegistrationRequestWithCompletionHandler(completionHandler VNRequestErrorHandler) VNTrackTranslationalImageRegistrationRequest {
+	return NewVNTrackTranslationalImageRegistrationRequestWithCompletionHandler(completionHandler)
 }
 
 // Initializes a video-based request.
@@ -122,9 +136,16 @@ func NewTrackTranslationalImageRegistrationRequestWithCompletionHandler(completi
 //
 // [CMTime]: https://developer.apple.com/documentation/CoreMedia/CMTime
 // [zero]: https://developer.apple.com/documentation/CoreMedia/CMTime/zero
-func NewTrackTranslationalImageRegistrationRequestWithFrameAnalysisSpacingCompletionHandler(frameAnalysisSpacing coremedia.CMTime, completionHandler VNRequestErrorHandler) VNTrackTranslationalImageRegistrationRequest {
+func NewVNTrackTranslationalImageRegistrationRequestWithFrameAnalysisSpacingCompletionHandler(frameAnalysisSpacing coremedia.CMTime, completionHandler VNRequestErrorHandler) VNTrackTranslationalImageRegistrationRequest {
 	_block1, _ := NewVNRequestErrorBlock(completionHandler)
 	instance := getVNTrackTranslationalImageRegistrationRequestClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithFrameAnalysisSpacing:completionHandler:"), frameAnalysisSpacing, _block1)
 	return VNTrackTranslationalImageRegistrationRequestFromID(rv)
+}
+
+// Deprecated: Use [NewVNTrackTranslationalImageRegistrationRequestWithFrameAnalysisSpacingCompletionHandler] instead.
+//
+//go:fix inline
+func NewTrackTranslationalImageRegistrationRequestWithFrameAnalysisSpacingCompletionHandler(frameAnalysisSpacing coremedia.CMTime, completionHandler VNRequestErrorHandler) VNTrackTranslationalImageRegistrationRequest {
+	return NewVNTrackTranslationalImageRegistrationRequestWithFrameAnalysisSpacingCompletionHandler(frameAnalysisSpacing, completionHandler)
 }

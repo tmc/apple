@@ -133,6 +133,13 @@ func NewAVAssetVariant() AVAssetVariant {
 	return rv
 }
 
+// Deprecated: Use [NewAVAssetVariant] instead.
+//
+//go:fix inline
+func NewAssetVariant() AVAssetVariant {
+	return NewAVAssetVariant()
+}
+
 // The audio rendition attributes for the variant.
 //
 // # Discussion

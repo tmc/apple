@@ -108,11 +108,25 @@ func NewVNSaliencyImageObservation() VNSaliencyImageObservation {
 	return rv
 }
 
+// Deprecated: Use [NewVNSaliencyImageObservation] instead.
+//
+//go:fix inline
+func NewSaliencyImageObservation() VNSaliencyImageObservation {
+	return NewVNSaliencyImageObservation()
+}
+
 // See: https://developer.apple.com/documentation/Vision/VNObservation/init(coder:)
-func NewSaliencyImageObservationWithCoder(coder foundation.INSCoder) VNSaliencyImageObservation {
+func NewVNSaliencyImageObservationWithCoder(coder foundation.INSCoder) VNSaliencyImageObservation {
 	instance := getVNSaliencyImageObservationClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return VNSaliencyImageObservationFromID(rv)
+}
+
+// Deprecated: Use [NewVNSaliencyImageObservationWithCoder] instead.
+//
+//go:fix inline
+func NewSaliencyImageObservationWithCoder(coder foundation.INSCoder) VNSaliencyImageObservation {
+	return NewVNSaliencyImageObservationWithCoder(coder)
 }
 
 // A collection of objects describing the distinct areas of the saliency heat

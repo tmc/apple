@@ -218,21 +218,42 @@ func NewFSStatFSResult() FSStatFSResult {
 	return rv
 }
 
+// Deprecated: Use [NewFSStatFSResult] instead.
+//
+//go:fix inline
+func NewStatFSResult() FSStatFSResult {
+	return NewFSStatFSResult()
+}
+
 // See: https://developer.apple.com/documentation/FSKit/FSStatFSResult/init(coder:)
-func NewStatFSResultWithCoder(coder foundation.INSCoder) FSStatFSResult {
+func NewFSStatFSResultWithCoder(coder foundation.INSCoder) FSStatFSResult {
 	instance := getFSStatFSResultClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return FSStatFSResultFromID(rv)
+}
+
+// Deprecated: Use [NewFSStatFSResultWithCoder] instead.
+//
+//go:fix inline
+func NewStatFSResultWithCoder(coder foundation.INSCoder) FSStatFSResult {
+	return NewFSStatFSResultWithCoder(coder)
 }
 
 // Creates an statistics result instance, using the given file system type
 // name.
 //
 // See: https://developer.apple.com/documentation/FSKit/FSStatFSResult/init(fileSystemTypeName:)
-func NewStatFSResultWithFileSystemTypeName(fileSystemTypeName string) FSStatFSResult {
+func NewFSStatFSResultWithFileSystemTypeName(fileSystemTypeName string) FSStatFSResult {
 	instance := getFSStatFSResultClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithFileSystemTypeName:"), objc.String(fileSystemTypeName))
 	return FSStatFSResultFromID(rv)
+}
+
+// Deprecated: Use [NewFSStatFSResultWithFileSystemTypeName] instead.
+//
+//go:fix inline
+func NewStatFSResultWithFileSystemTypeName(fileSystemTypeName string) FSStatFSResult {
+	return NewFSStatFSResultWithFileSystemTypeName(fileSystemTypeName)
 }
 
 // See: https://developer.apple.com/documentation/FSKit/FSStatFSResult/init(coder:)

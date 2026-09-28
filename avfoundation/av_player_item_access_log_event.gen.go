@@ -80,6 +80,8 @@ func (ac AVPlayerItemAccessLogEventClass) Alloc() AVPlayerItemAccessLogEvent {
 // # Getting bit rate log events
 //
 //   - [AVPlayerItemAccessLogEvent.ObservedBitrateStandardDeviation]: The standard deviation of the observed segment download bit rates.
+//   - [AVPlayerItemAccessLogEvent.ObservedMaxBitrate]: The maximum observed segment download bit rate.
+//   - [AVPlayerItemAccessLogEvent.ObservedMinBitrate]: The minimum observed segment download bit rate.
 //   - [AVPlayerItemAccessLogEvent.SwitchBitrate]: The bandwidth value that causes a switch, up or down, in the item’s quality being played.
 //   - [AVPlayerItemAccessLogEvent.IndicatedBitrate]: The throughput, in bits per second, required to play the stream, as advertised by the server.
 //   - [AVPlayerItemAccessLogEvent.ObservedBitrate]: The empirical throughput, in bits per second, across all media downloaded.
@@ -132,6 +134,8 @@ func AVPlayerItemAccessLogEventFromID(id objc.ID) AVPlayerItemAccessLogEvent {
 // # Getting bit rate log events
 //
 //   - [IAVPlayerItemAccessLogEvent.ObservedBitrateStandardDeviation]: The standard deviation of the observed segment download bit rates.
+//   - [IAVPlayerItemAccessLogEvent.ObservedMaxBitrate]: The maximum observed segment download bit rate.
+//   - [IAVPlayerItemAccessLogEvent.ObservedMinBitrate]: The minimum observed segment download bit rate.
 //   - [IAVPlayerItemAccessLogEvent.SwitchBitrate]: The bandwidth value that causes a switch, up or down, in the item’s quality being played.
 //   - [IAVPlayerItemAccessLogEvent.IndicatedBitrate]: The throughput, in bits per second, required to play the stream, as advertised by the server.
 //   - [IAVPlayerItemAccessLogEvent.ObservedBitrate]: The empirical throughput, in bits per second, across all media downloaded.
@@ -154,7 +158,7 @@ type IAVPlayerItemAccessLogEvent interface {
 	// The number of network read requests over a WWAN.
 	MediaRequestsWWAN() int
 	// The accumulated duration, in seconds, of active network transfer of bytes.
-	TransferDuration() foundation.NSTimeInterval
+	TransferDuration() foundation.TimeInterval
 	// The accumulated number of bytes transferred by the item.
 	NumberOfBytesTransferred() int64
 	// The number of media read requests from the server to this client.
@@ -167,19 +171,19 @@ type IAVPlayerItemAccessLogEvent interface {
 	// A GUID that identifies the playback session.
 	PlaybackSessionID() string
 	// The offset, in seconds, in the playlist where the last uninterrupted period of playback began.
-	PlaybackStartOffset() foundation.NSTimeInterval
+	PlaybackStartOffset() foundation.TimeInterval
 	// The playback type.
 	PlaybackType() string
 	// The accumulated duration, in seconds, until the player item is ready to play.
-	StartupTime() foundation.NSTimeInterval
+	StartupTime() foundation.TimeInterval
 	// The accumulated duration, in seconds, of the media played.
-	DurationWatched() foundation.NSTimeInterval
+	DurationWatched() foundation.TimeInterval
 	// The total number of dropped video frames
 	NumberOfDroppedVideoFrames() int
 	// The total number of playback stalls encountered.
 	NumberOfStalls() int
 	// The accumulated duration, in seconds, of the media segments downloaded.
-	SegmentsDownloadedDuration() foundation.NSTimeInterval
+	SegmentsDownloadedDuration() foundation.TimeInterval
 	// The total number of times that downloading the segments took too long.
 	DownloadOverdue() int
 
@@ -187,6 +191,10 @@ type IAVPlayerItemAccessLogEvent interface {
 
 	// The standard deviation of the observed segment download bit rates.
 	ObservedBitrateStandardDeviation() float64
+	// The maximum observed segment download bit rate.
+	ObservedMaxBitrate() float64
+	// The minimum observed segment download bit rate.
+	ObservedMinBitrate() float64
 	// The bandwidth value that causes a switch, up or down, in the item’s quality being played.
 	SwitchBitrate() float64
 	// The throughput, in bits per second, required to play the stream, as advertised by the server.
@@ -218,6 +226,13 @@ func NewAVPlayerItemAccessLogEvent() AVPlayerItemAccessLogEvent {
 	class := getAVPlayerItemAccessLogEventClass()
 	rv := objc.Send[AVPlayerItemAccessLogEvent](objc.ID(class.class), objc.Sel("new"))
 	return rv
+}
+
+// Deprecated: Use [NewAVPlayerItemAccessLogEvent] instead.
+//
+//go:fix inline
+func NewPlayerItemAccessLogEvent() AVPlayerItemAccessLogEvent {
+	return NewAVPlayerItemAccessLogEvent()
 }
 
 // The URI of the playback item.
@@ -297,9 +312,9 @@ func (p AVPlayerItemAccessLogEvent) MediaRequestsWWAN() int {
 // This property is not compatible with key-value observing.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVPlayerItemAccessLogEvent/transferDuration
-func (p AVPlayerItemAccessLogEvent) TransferDuration() foundation.NSTimeInterval {
+func (p AVPlayerItemAccessLogEvent) TransferDuration() foundation.TimeInterval {
 	rv := objc.Send[foundation.NSTimeInterval](p.ID, objc.Sel("transferDuration"))
-	return foundation.NSTimeInterval(rv)
+	return foundation.TimeInterval(rv)
 }
 
 // The accumulated number of bytes transferred by the item.
@@ -384,9 +399,9 @@ func (p AVPlayerItemAccessLogEvent) PlaybackSessionID() string {
 // This property is not compatible with key-value observing.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVPlayerItemAccessLogEvent/playbackStartOffset
-func (p AVPlayerItemAccessLogEvent) PlaybackStartOffset() foundation.NSTimeInterval {
+func (p AVPlayerItemAccessLogEvent) PlaybackStartOffset() foundation.TimeInterval {
 	rv := objc.Send[foundation.NSTimeInterval](p.ID, objc.Sel("playbackStartOffset"))
-	return foundation.NSTimeInterval(rv)
+	return foundation.TimeInterval(rv)
 }
 
 // The playback type.
@@ -418,9 +433,9 @@ func (p AVPlayerItemAccessLogEvent) PlaybackType() string {
 // This property is not compatible with key-value observing.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVPlayerItemAccessLogEvent/startupTime
-func (p AVPlayerItemAccessLogEvent) StartupTime() foundation.NSTimeInterval {
+func (p AVPlayerItemAccessLogEvent) StartupTime() foundation.TimeInterval {
 	rv := objc.Send[foundation.NSTimeInterval](p.ID, objc.Sel("startupTime"))
-	return foundation.NSTimeInterval(rv)
+	return foundation.TimeInterval(rv)
 }
 
 // The accumulated duration, in seconds, of the media played.
@@ -434,9 +449,9 @@ func (p AVPlayerItemAccessLogEvent) StartupTime() foundation.NSTimeInterval {
 // This property is not compatible with key-value observing.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVPlayerItemAccessLogEvent/durationWatched
-func (p AVPlayerItemAccessLogEvent) DurationWatched() foundation.NSTimeInterval {
+func (p AVPlayerItemAccessLogEvent) DurationWatched() foundation.TimeInterval {
 	rv := objc.Send[foundation.NSTimeInterval](p.ID, objc.Sel("durationWatched"))
-	return foundation.NSTimeInterval(rv)
+	return foundation.TimeInterval(rv)
 }
 
 // The total number of dropped video frames
@@ -482,9 +497,9 @@ func (p AVPlayerItemAccessLogEvent) NumberOfStalls() int {
 // This property is not compatible with key-value observing.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVPlayerItemAccessLogEvent/segmentsDownloadedDuration
-func (p AVPlayerItemAccessLogEvent) SegmentsDownloadedDuration() foundation.NSTimeInterval {
+func (p AVPlayerItemAccessLogEvent) SegmentsDownloadedDuration() foundation.TimeInterval {
 	rv := objc.Send[foundation.NSTimeInterval](p.ID, objc.Sel("segmentsDownloadedDuration"))
-	return foundation.NSTimeInterval(rv)
+	return foundation.TimeInterval(rv)
 }
 
 // The total number of times that downloading the segments took too long.
@@ -516,6 +531,38 @@ func (p AVPlayerItemAccessLogEvent) DownloadOverdue() int {
 // See: https://developer.apple.com/documentation/AVFoundation/AVPlayerItemAccessLogEvent/observedBitrateStandardDeviation
 func (p AVPlayerItemAccessLogEvent) ObservedBitrateStandardDeviation() float64 {
 	rv := objc.Send[float64](p.ID, objc.Sel("observedBitrateStandardDeviation"))
+	return rv
+}
+
+// The maximum observed segment download bit rate.
+//
+// # Discussion
+//
+// The value of the property is negative if unknown.
+//
+// Corresponds to “c-observed-max-bitrate”.
+//
+// This property is not compatible with key-value observing.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVPlayerItemAccessLogEvent/observedMaxBitrate
+func (p AVPlayerItemAccessLogEvent) ObservedMaxBitrate() float64 {
+	rv := objc.Send[float64](p.ID, objc.Sel("observedMaxBitrate"))
+	return rv
+}
+
+// The minimum observed segment download bit rate.
+//
+// # Discussion
+//
+// The value of the property is negative if unknown.
+//
+// Corresponds to “c-observed-min-bitrate”.
+//
+// This property is not compatible with key-value observing.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVPlayerItemAccessLogEvent/observedMinBitrate
+func (p AVPlayerItemAccessLogEvent) ObservedMinBitrate() float64 {
+	rv := objc.Send[float64](p.ID, objc.Sel("observedMinBitrate"))
 	return rv
 }
 

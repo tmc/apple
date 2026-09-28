@@ -225,6 +225,13 @@ func NewAVDepthData() AVDepthData {
 	return rv
 }
 
+// Deprecated: Use [NewAVDepthData] instead.
+//
+//go:fix inline
+func NewDepthData() AVDepthData {
+	return NewAVDepthData()
+}
+
 // Creates a depth data object from depth information such as that found in an
 // image file.
 //
@@ -244,7 +251,7 @@ func NewAVDepthData() AVDepthData {
 // [CGImageSourceCopyAuxiliaryDataInfoAtIndex(_:_:_:)]: https://developer.apple.com/documentation/ImageIO/CGImageSourceCopyAuxiliaryDataInfoAtIndex(_:_:_:)
 //
 // [CGImageSourceCopyAuxiliaryDataInfoAtIndex(_:_:_:)]: https://developer.apple.com/documentation/ImageIO/CGImageSourceCopyAuxiliaryDataInfoAtIndex(_:_:_:)
-func NewDepthDataFromDictionaryRepresentationError(imageSourceAuxDataInfoDictionary foundation.INSDictionary) (AVDepthData, error) {
+func NewAVDepthDataFromDictionaryRepresentationError(imageSourceAuxDataInfoDictionary foundation.INSDictionary) (AVDepthData, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](objc.ID(getAVDepthDataClass().class), objc.Sel("depthDataFromDictionaryRepresentation:error:"), imageSourceAuxDataInfoDictionary, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
@@ -255,6 +262,13 @@ func NewDepthDataFromDictionaryRepresentationError(imageSourceAuxDataInfoDiction
 		return AVDepthData{}, objc.ErrInitFailed
 	}
 	return AVDepthDataFromID(rv), nil
+}
+
+// Deprecated: Use [NewAVDepthDataFromDictionaryRepresentationError] instead.
+//
+//go:fix inline
+func NewDepthDataFromDictionaryRepresentationError(imageSourceAuxDataInfoDictionary foundation.INSDictionary) (AVDepthData, error) {
+	return NewAVDepthDataFromDictionaryRepresentationError(imageSourceAuxDataInfoDictionary)
 }
 
 // Returns a dictionary representation of the depth data suitable for writing

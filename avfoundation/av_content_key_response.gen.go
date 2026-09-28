@@ -88,14 +88,28 @@ func NewAVContentKeyResponse() AVContentKeyResponse {
 	return rv
 }
 
+// Deprecated: Use [NewAVContentKeyResponse] instead.
+//
+//go:fix inline
+func NewContentKeyResponse() AVContentKeyResponse {
+	return NewAVContentKeyResponse()
+}
+
 // Creates a content key response with an authorization token.
 //
 // authorizationTokenData: A data value that contains the authorization token.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVContentKeyResponse/init(authorizationTokenData:)
-func NewContentKeyResponseWithAuthorizationTokenData(authorizationTokenData foundation.NSData) AVContentKeyResponse {
+func NewAVContentKeyResponseWithAuthorizationTokenData(authorizationTokenData foundation.NSData) AVContentKeyResponse {
 	rv := objc.Send[objc.ID](objc.ID(getAVContentKeyResponseClass().class), objc.Sel("contentKeyResponseWithAuthorizationTokenData:"), authorizationTokenData)
 	return AVContentKeyResponseFromID(rv)
+}
+
+// Deprecated: Use [NewAVContentKeyResponseWithAuthorizationTokenData] instead.
+//
+//go:fix inline
+func NewContentKeyResponseWithAuthorizationTokenData(authorizationTokenData foundation.NSData) AVContentKeyResponse {
+	return NewAVContentKeyResponseWithAuthorizationTokenData(authorizationTokenData)
 }
 
 // Creates a new key response object for key data and initialization vector
@@ -120,9 +134,16 @@ func NewContentKeyResponseWithAuthorizationTokenData(authorizationTokenData foun
 // See: https://developer.apple.com/documentation/AVFoundation/AVContentKeyResponse/init(clearKeyData:initializationVector:)
 //
 // [clearKey]: https://developer.apple.com/documentation/AVFoundation/AVContentKeySystem/clearKey
-func NewContentKeyResponseWithClearKeyDataInitializationVector(keyData foundation.NSData, initializationVector foundation.NSData) AVContentKeyResponse {
+func NewAVContentKeyResponseWithClearKeyDataInitializationVector(keyData foundation.NSData, initializationVector foundation.NSData) AVContentKeyResponse {
 	rv := objc.Send[objc.ID](objc.ID(getAVContentKeyResponseClass().class), objc.Sel("contentKeyResponseWithClearKeyData:initializationVector:"), keyData, initializationVector)
 	return AVContentKeyResponseFromID(rv)
+}
+
+// Deprecated: Use [NewAVContentKeyResponseWithClearKeyDataInitializationVector] instead.
+//
+//go:fix inline
+func NewContentKeyResponseWithClearKeyDataInitializationVector(keyData foundation.NSData, initializationVector foundation.NSData) AVContentKeyResponse {
+	return NewAVContentKeyResponseWithClearKeyDataInitializationVector(keyData, initializationVector)
 }
 
 // Creates a content key response with an encrypted key response data blob
@@ -144,7 +165,14 @@ func NewContentKeyResponseWithClearKeyDataInitializationVector(keyData foundatio
 // See: https://developer.apple.com/documentation/AVFoundation/AVContentKeyResponse/init(fairPlayStreamingKeyResponseData:)
 //
 // [fairPlayStreaming]: https://developer.apple.com/documentation/AVFoundation/AVContentKeySystem/fairPlayStreaming
-func NewContentKeyResponseWithFairPlayStreamingKeyResponseData(keyResponseData foundation.NSData) AVContentKeyResponse {
+func NewAVContentKeyResponseWithFairPlayStreamingKeyResponseData(keyResponseData foundation.NSData) AVContentKeyResponse {
 	rv := objc.Send[objc.ID](objc.ID(getAVContentKeyResponseClass().class), objc.Sel("contentKeyResponseWithFairPlayStreamingKeyResponseData:"), keyResponseData)
 	return AVContentKeyResponseFromID(rv)
+}
+
+// Deprecated: Use [NewAVContentKeyResponseWithFairPlayStreamingKeyResponseData] instead.
+//
+//go:fix inline
+func NewContentKeyResponseWithFairPlayStreamingKeyResponseData(keyResponseData foundation.NSData) AVContentKeyResponse {
+	return NewAVContentKeyResponseWithFairPlayStreamingKeyResponseData(keyResponseData)
 }

@@ -108,11 +108,25 @@ func NewFSContainerIdentifier() FSContainerIdentifier {
 	return rv
 }
 
+// Deprecated: Use [NewFSContainerIdentifier] instead.
+//
+//go:fix inline
+func NewContainerIdentifier() FSContainerIdentifier {
+	return NewFSContainerIdentifier()
+}
+
 // See: https://developer.apple.com/documentation/FSKit/FSEntityIdentifier/init(coder:)
-func NewContainerIdentifierWithCoder(coder foundation.INSCoder) FSContainerIdentifier {
+func NewFSContainerIdentifierWithCoder(coder foundation.INSCoder) FSContainerIdentifier {
 	instance := getFSContainerIdentifierClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return FSContainerIdentifierFromID(rv)
+}
+
+// Deprecated: Use [NewFSContainerIdentifierWithCoder] instead.
+//
+//go:fix inline
+func NewContainerIdentifierWithCoder(coder foundation.INSCoder) FSContainerIdentifier {
+	return NewFSContainerIdentifierWithCoder(coder)
 }
 
 // Creates an entity identifier with the given UUID.
@@ -120,10 +134,17 @@ func NewContainerIdentifierWithCoder(coder foundation.INSCoder) FSContainerIdent
 // uuid: The UUID to use for this identifier.
 //
 // See: https://developer.apple.com/documentation/FSKit/FSEntityIdentifier/init(uuid:)
-func NewContainerIdentifierWithUUID(uuid foundation.NSUUID) FSContainerIdentifier {
+func NewFSContainerIdentifierWithUUID(uuid foundation.NSUUID) FSContainerIdentifier {
 	instance := getFSContainerIdentifierClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithUUID:"), uuid)
 	return FSContainerIdentifierFromID(rv)
+}
+
+// Deprecated: Use [NewFSContainerIdentifierWithUUID] instead.
+//
+//go:fix inline
+func NewContainerIdentifierWithUUID(uuid foundation.NSUUID) FSContainerIdentifier {
+	return NewFSContainerIdentifierWithUUID(uuid)
 }
 
 // Creates an entity identifier with the given UUID and qualifier data.
@@ -133,10 +154,17 @@ func NewContainerIdentifierWithUUID(uuid foundation.NSUUID) FSContainerIdentifie
 // qualifierData: The data to distinguish entities that otherwise share the same UUID.
 //
 // See: https://developer.apple.com/documentation/FSKit/FSEntityIdentifier/init(uuid:data:)
-func NewContainerIdentifierWithUUIDData(uuid foundation.NSUUID, qualifierData foundation.NSData) FSContainerIdentifier {
+func NewFSContainerIdentifierWithUUIDData(uuid foundation.NSUUID, qualifierData foundation.NSData) FSContainerIdentifier {
 	instance := getFSContainerIdentifierClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithUUID:data:"), uuid, qualifierData)
 	return FSContainerIdentifierFromID(rv)
+}
+
+// Deprecated: Use [NewFSContainerIdentifierWithUUIDData] instead.
+//
+//go:fix inline
+func NewContainerIdentifierWithUUIDData(uuid foundation.NSUUID, qualifierData foundation.NSData) FSContainerIdentifier {
+	return NewFSContainerIdentifierWithUUIDData(uuid, qualifierData)
 }
 
 // Creates an entity identifier with the given UUID and qualifier data as a
@@ -147,10 +175,17 @@ func NewContainerIdentifierWithUUIDData(uuid foundation.NSUUID, qualifierData fo
 // qualifier: The data to distinguish entities that otherwise share the same UUID.
 //
 // See: https://developer.apple.com/documentation/FSKit/FSEntityIdentifier/init(uuid:qualifier:)
-func NewContainerIdentifierWithUUIDQualifier(uuid foundation.NSUUID, qualifier uint64) FSContainerIdentifier {
+func NewFSContainerIdentifierWithUUIDQualifier(uuid foundation.NSUUID, qualifier uint64) FSContainerIdentifier {
 	instance := getFSContainerIdentifierClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithUUID:qualifier:"), uuid, qualifier)
 	return FSContainerIdentifierFromID(rv)
+}
+
+// Deprecated: Use [NewFSContainerIdentifierWithUUIDQualifier] instead.
+//
+//go:fix inline
+func NewContainerIdentifierWithUUIDQualifier(uuid foundation.NSUUID, qualifier uint64) FSContainerIdentifier {
+	return NewFSContainerIdentifierWithUUIDQualifier(uuid, qualifier)
 }
 
 // The volume identifier associated with the container.

@@ -123,6 +123,13 @@ func NewAVPlannedVideoSegmentConfiguration() AVPlannedVideoSegmentConfiguration 
 	return rv
 }
 
+// Deprecated: Use [NewAVPlannedVideoSegmentConfiguration] instead.
+//
+//go:fix inline
+func NewPlannedVideoSegmentConfiguration() AVPlannedVideoSegmentConfiguration {
+	return NewAVPlannedVideoSegmentConfiguration()
+}
+
 // Creates an instance of AVPlannedSegmentConfiguration specifying the
 // duration of the planned segment.
 //
@@ -141,10 +148,17 @@ func NewAVPlannedVideoSegmentConfiguration() AVPlannedVideoSegmentConfiguration 
 // initializer throws NSInvalidArgumentException.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVPlannedSegmentConfiguration/init(duration:)
-func NewPlannedVideoSegmentConfigurationWithDuration(duration coremedia.CMTime) AVPlannedVideoSegmentConfiguration {
+func NewAVPlannedVideoSegmentConfigurationWithDuration(duration coremedia.CMTime) AVPlannedVideoSegmentConfiguration {
 	instance := getAVPlannedVideoSegmentConfigurationClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDuration:"), duration)
 	return AVPlannedVideoSegmentConfigurationFromID(rv)
+}
+
+// Deprecated: Use [NewAVPlannedVideoSegmentConfigurationWithDuration] instead.
+//
+//go:fix inline
+func NewPlannedVideoSegmentConfigurationWithDuration(duration coremedia.CMTime) AVPlannedVideoSegmentConfiguration {
+	return NewAVPlannedVideoSegmentConfigurationWithDuration(duration)
 }
 
 // Creates an instance of AVPlannedVideoSegmentConfiguration specifying the
@@ -167,10 +181,17 @@ func NewPlannedVideoSegmentConfigurationWithDuration(duration coremedia.CMTime) 
 // or duration is not numeric, or duration is less than or equal to 0.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVPlannedVideoSegmentConfiguration/init(numberOfFrames:duration:)
-func NewPlannedVideoSegmentConfigurationWithNumberOfFramesDuration(frameCount int, duration coremedia.CMTime) AVPlannedVideoSegmentConfiguration {
+func NewAVPlannedVideoSegmentConfigurationWithNumberOfFramesDuration(frameCount int, duration coremedia.CMTime) AVPlannedVideoSegmentConfiguration {
 	instance := getAVPlannedVideoSegmentConfigurationClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithNumberOfFrames:duration:"), frameCount, duration)
 	return AVPlannedVideoSegmentConfigurationFromID(rv)
+}
+
+// Deprecated: Use [NewAVPlannedVideoSegmentConfigurationWithNumberOfFramesDuration] instead.
+//
+//go:fix inline
+func NewPlannedVideoSegmentConfigurationWithNumberOfFramesDuration(frameCount int, duration coremedia.CMTime) AVPlannedVideoSegmentConfiguration {
+	return NewAVPlannedVideoSegmentConfigurationWithNumberOfFramesDuration(frameCount, duration)
 }
 
 // Creates an instance of AVPlannedVideoSegmentConfiguration specifying the

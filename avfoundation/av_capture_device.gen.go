@@ -497,6 +497,13 @@ func NewAVCaptureDevice() AVCaptureDevice {
 	return rv
 }
 
+// Deprecated: Use [NewAVCaptureDevice] instead.
+//
+//go:fix inline
+func NewCaptureDevice() AVCaptureDevice {
+	return NewAVCaptureDevice()
+}
+
 // Creates an object that represents a device with the specified identifier.
 //
 // deviceUniqueID: An identifier that uniquely identifies the device.
@@ -512,9 +519,16 @@ func NewAVCaptureDevice() AVCaptureDevice {
 // across device connections, app restarts, and reboots of the system itself.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVCaptureDevice/init(uniqueID:)
-func NewCaptureDeviceWithUniqueID(deviceUniqueID string) AVCaptureDevice {
+func NewAVCaptureDeviceWithUniqueID(deviceUniqueID string) AVCaptureDevice {
 	rv := objc.Send[objc.ID](objc.ID(getAVCaptureDeviceClass().class), objc.Sel("deviceWithUniqueID:"), objc.String(deviceUniqueID))
 	return AVCaptureDeviceFromID(rv)
+}
+
+// Deprecated: Use [NewAVCaptureDeviceWithUniqueID] instead.
+//
+//go:fix inline
+func NewCaptureDeviceWithUniqueID(deviceUniqueID string) AVCaptureDevice {
+	return NewAVCaptureDeviceWithUniqueID(deviceUniqueID)
 }
 
 // Returns a Boolean value that indicates whether the device captures media of

@@ -103,6 +103,13 @@ func NewVZVirtioGraphicsDeviceConfiguration() VZVirtioGraphicsDeviceConfiguratio
 	return rv
 }
 
+// Deprecated: Use [NewVZVirtioGraphicsDeviceConfiguration] instead.
+//
+//go:fix inline
+func NewVirtioGraphicsDeviceConfiguration() VZVirtioGraphicsDeviceConfiguration {
+	return NewVZVirtioGraphicsDeviceConfiguration()
+}
+
 // The array of output devices.
 //
 // See: https://developer.apple.com/documentation/Virtualization/VZVirtioGraphicsDeviceConfiguration/scanouts

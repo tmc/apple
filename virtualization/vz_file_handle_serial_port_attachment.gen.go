@@ -129,6 +129,13 @@ func NewVZFileHandleSerialPortAttachment() VZFileHandleSerialPortAttachment {
 	return rv
 }
 
+// Deprecated: Use [NewVZFileHandleSerialPortAttachment] instead.
+//
+//go:fix inline
+func NewFileHandleSerialPortAttachment() VZFileHandleSerialPortAttachment {
+	return NewVZFileHandleSerialPortAttachment()
+}
+
 // Creates a serial port attachment object from the specified file handles.
 //
 // fileHandleForReading: The file handle that the guest operating system uses to read data. Your
@@ -144,10 +151,17 @@ func NewVZFileHandleSerialPortAttachment() VZFileHandleSerialPortAttachment {
 // A serial port attachment object.
 //
 // See: https://developer.apple.com/documentation/Virtualization/VZFileHandleSerialPortAttachment/init(fileHandleForReading:fileHandleForWriting:)
-func NewFileHandleSerialPortAttachmentWithFileHandleForReadingFileHandleForWriting(fileHandleForReading foundation.NSFileHandle, fileHandleForWriting foundation.NSFileHandle) VZFileHandleSerialPortAttachment {
+func NewVZFileHandleSerialPortAttachmentWithFileHandleForReadingFileHandleForWriting(fileHandleForReading foundation.NSFileHandle, fileHandleForWriting foundation.NSFileHandle) VZFileHandleSerialPortAttachment {
 	instance := getVZFileHandleSerialPortAttachmentClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithFileHandleForReading:fileHandleForWriting:"), fileHandleForReading, fileHandleForWriting)
 	return VZFileHandleSerialPortAttachmentFromID(rv)
+}
+
+// Deprecated: Use [NewVZFileHandleSerialPortAttachmentWithFileHandleForReadingFileHandleForWriting] instead.
+//
+//go:fix inline
+func NewFileHandleSerialPortAttachmentWithFileHandleForReadingFileHandleForWriting(fileHandleForReading foundation.NSFileHandle, fileHandleForWriting foundation.NSFileHandle) VZFileHandleSerialPortAttachment {
+	return NewVZFileHandleSerialPortAttachmentWithFileHandleForReadingFileHandleForWriting(fileHandleForReading, fileHandleForWriting)
 }
 
 // Creates a serial port attachment object from the specified file handles.

@@ -109,6 +109,13 @@ func NewVZNVMExpressControllerDeviceConfiguration() VZNVMExpressControllerDevice
 	return rv
 }
 
+// Deprecated: Use [NewVZNVMExpressControllerDeviceConfiguration] instead.
+//
+//go:fix inline
+func NewNVMExpressControllerDeviceConfiguration() VZNVMExpressControllerDeviceConfiguration {
+	return NewVZNVMExpressControllerDeviceConfiguration()
+}
+
 // Creates a new NVM Express controller configuration with the storage device
 // attachment you provide.
 //
@@ -116,10 +123,17 @@ func NewVZNVMExpressControllerDeviceConfiguration() VZNVMExpressControllerDevice
 // operates on the host side.
 //
 // See: https://developer.apple.com/documentation/Virtualization/VZNVMExpressControllerDeviceConfiguration/init(attachment:)
-func NewNVMExpressControllerDeviceConfigurationWithAttachment(attachment IVZStorageDeviceAttachment) VZNVMExpressControllerDeviceConfiguration {
+func NewVZNVMExpressControllerDeviceConfigurationWithAttachment(attachment IVZStorageDeviceAttachment) VZNVMExpressControllerDeviceConfiguration {
 	instance := getVZNVMExpressControllerDeviceConfigurationClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithAttachment:"), attachment)
 	return VZNVMExpressControllerDeviceConfigurationFromID(rv)
+}
+
+// Deprecated: Use [NewVZNVMExpressControllerDeviceConfigurationWithAttachment] instead.
+//
+//go:fix inline
+func NewNVMExpressControllerDeviceConfigurationWithAttachment(attachment IVZStorageDeviceAttachment) VZNVMExpressControllerDeviceConfiguration {
+	return NewVZNVMExpressControllerDeviceConfigurationWithAttachment(attachment)
 }
 
 // Creates a new NVM Express controller configuration with the storage device

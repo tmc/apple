@@ -98,3 +98,10 @@ func NewVZVirtioNetworkDeviceConfiguration() VZVirtioNetworkDeviceConfiguration 
 	rv := objc.Send[VZVirtioNetworkDeviceConfiguration](objc.ID(class.class), objc.Sel("new"))
 	return rv
 }
+
+// Deprecated: Use [NewVZVirtioNetworkDeviceConfiguration] instead.
+//
+//go:fix inline
+func NewVirtioNetworkDeviceConfiguration() VZVirtioNetworkDeviceConfiguration {
+	return NewVZVirtioNetworkDeviceConfiguration()
+}

@@ -118,6 +118,13 @@ func NewAVPlannedSegmentConfiguration() AVPlannedSegmentConfiguration {
 	return rv
 }
 
+// Deprecated: Use [NewAVPlannedSegmentConfiguration] instead.
+//
+//go:fix inline
+func NewPlannedSegmentConfiguration() AVPlannedSegmentConfiguration {
+	return NewAVPlannedSegmentConfiguration()
+}
+
 // Creates an instance of AVPlannedSegmentConfiguration specifying the
 // duration of the planned segment.
 //
@@ -136,10 +143,17 @@ func NewAVPlannedSegmentConfiguration() AVPlannedSegmentConfiguration {
 // initializer throws NSInvalidArgumentException.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVPlannedSegmentConfiguration/init(duration:)
-func NewPlannedSegmentConfigurationWithDuration(duration coremedia.CMTime) AVPlannedSegmentConfiguration {
+func NewAVPlannedSegmentConfigurationWithDuration(duration coremedia.CMTime) AVPlannedSegmentConfiguration {
 	instance := getAVPlannedSegmentConfigurationClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDuration:"), duration)
 	return AVPlannedSegmentConfigurationFromID(rv)
+}
+
+// Deprecated: Use [NewAVPlannedSegmentConfigurationWithDuration] instead.
+//
+//go:fix inline
+func NewPlannedSegmentConfigurationWithDuration(duration coremedia.CMTime) AVPlannedSegmentConfiguration {
+	return NewAVPlannedSegmentConfigurationWithDuration(duration)
 }
 
 // Creates an instance of AVPlannedSegmentConfiguration specifying the

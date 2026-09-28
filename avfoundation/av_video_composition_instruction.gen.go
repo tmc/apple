@@ -115,11 +115,25 @@ func NewAVVideoCompositionInstruction() AVVideoCompositionInstruction {
 	return rv
 }
 
+// Deprecated: Use [NewAVVideoCompositionInstruction] instead.
+//
+//go:fix inline
+func NewVideoCompositionInstruction() AVVideoCompositionInstruction {
+	return NewAVVideoCompositionInstruction()
+}
+
 // See: https://developer.apple.com/documentation/AVFoundation/AVVideoCompositionInstruction-swift.class/init(coder:)
-func NewVideoCompositionInstructionWithCoder(coder foundation.INSCoder) AVVideoCompositionInstruction {
+func NewAVVideoCompositionInstructionWithCoder(coder foundation.INSCoder) AVVideoCompositionInstruction {
 	instance := getAVVideoCompositionInstructionClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return AVVideoCompositionInstructionFromID(rv)
+}
+
+// Deprecated: Use [NewAVVideoCompositionInstructionWithCoder] instead.
+//
+//go:fix inline
+func NewVideoCompositionInstructionWithCoder(coder foundation.INSCoder) AVVideoCompositionInstruction {
+	return NewAVVideoCompositionInstructionWithCoder(coder)
 }
 
 // A Boolean value that indicates whether the composition contains tweening.

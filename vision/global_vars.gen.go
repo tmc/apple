@@ -269,6 +269,20 @@ const (
 	// See: https://developer.apple.com/documentation/Vision/VNDetectBarcodesRequestRevision2
 	VNDetectBarcodesRequestRevision2 uint = 2
 
+	// VNDetectFaceLandmarksRequestRevision1 is a constant for specifying revision 1 of the face landmarks detection request.
+	//
+	// Deprecated: Deprecated since macOS 13.0.
+	//
+	// See: https://developer.apple.com/documentation/Vision/VNDetectFaceLandmarksRequestRevision1
+	VNDetectFaceLandmarksRequestRevision1 uint = 1
+
+	// VNDetectFaceRectanglesRequestRevision1 is a constant for specifying revision 1 of the face rectangles detection request.
+	//
+	// Deprecated: Deprecated since macOS 13.0.
+	//
+	// See: https://developer.apple.com/documentation/Vision/VNDetectFaceRectanglesRequestRevision1
+	VNDetectFaceRectanglesRequestRevision1 uint = 1
+
 	// VNRecognizeTextRequestRevision1 is a constant for specifying revision 1 of the text recognition request.
 	//
 	// Deprecated: Deprecated since macOS 15.0.
@@ -291,6 +305,170 @@ var ()
 var ()
 
 var ()
+
+var (
+	// VNBodyLandmarkKeyLeftAnkle is the left ankle.
+	//
+	// Deprecated: Deprecated since macOS 11.0.
+	//
+	// See: https://developer.apple.com/documentation/Vision/VNRecognizedPointKey/bodyLandmarkKeyLeftAnkle
+	VNBodyLandmarkKeyLeftAnkle VNRecognizedPointKey
+	// VNBodyLandmarkKeyLeftEar is the left ear.
+	//
+	// Deprecated: Deprecated since macOS 11.0.
+	//
+	// See: https://developer.apple.com/documentation/Vision/VNRecognizedPointKey/bodyLandmarkKeyLeftEar
+	VNBodyLandmarkKeyLeftEar VNRecognizedPointKey
+	// VNBodyLandmarkKeyLeftElbow is the left elbow.
+	//
+	// Deprecated: Deprecated since macOS 11.0.
+	//
+	// See: https://developer.apple.com/documentation/Vision/VNRecognizedPointKey/bodyLandmarkKeyLeftElbow
+	VNBodyLandmarkKeyLeftElbow VNRecognizedPointKey
+	// VNBodyLandmarkKeyLeftEye is the left eye.
+	//
+	// Deprecated: Deprecated since macOS 11.0.
+	//
+	// See: https://developer.apple.com/documentation/Vision/VNRecognizedPointKey/bodyLandmarkKeyLeftEye
+	VNBodyLandmarkKeyLeftEye VNRecognizedPointKey
+	// VNBodyLandmarkKeyLeftHip is the left hip.
+	//
+	// Deprecated: Deprecated since macOS 11.0.
+	//
+	// See: https://developer.apple.com/documentation/Vision/VNRecognizedPointKey/bodyLandmarkKeyLeftHip
+	VNBodyLandmarkKeyLeftHip VNRecognizedPointKey
+	// VNBodyLandmarkKeyLeftKnee is the left knee.
+	//
+	// Deprecated: Deprecated since macOS 11.0.
+	//
+	// See: https://developer.apple.com/documentation/Vision/VNRecognizedPointKey/bodyLandmarkKeyLeftKnee
+	VNBodyLandmarkKeyLeftKnee VNRecognizedPointKey
+	// VNBodyLandmarkKeyLeftShoulder is the left shoulder.
+	//
+	// Deprecated: Deprecated since macOS 11.0.
+	//
+	// See: https://developer.apple.com/documentation/Vision/VNRecognizedPointKey/bodyLandmarkKeyLeftShoulder
+	VNBodyLandmarkKeyLeftShoulder VNRecognizedPointKey
+	// VNBodyLandmarkKeyLeftWrist is the left wrist.
+	//
+	// Deprecated: Deprecated since macOS 11.0.
+	//
+	// See: https://developer.apple.com/documentation/Vision/VNRecognizedPointKey/bodyLandmarkKeyLeftWrist
+	VNBodyLandmarkKeyLeftWrist VNRecognizedPointKey
+	// VNBodyLandmarkKeyNeck is the center point of the neck.
+	//
+	// Deprecated: Deprecated since macOS 11.0.
+	//
+	// See: https://developer.apple.com/documentation/Vision/VNRecognizedPointKey/bodyLandmarkKeyNeck
+	VNBodyLandmarkKeyNeck VNRecognizedPointKey
+	// VNBodyLandmarkKeyNose is the nose.
+	//
+	// Deprecated: Deprecated since macOS 11.0.
+	//
+	// See: https://developer.apple.com/documentation/Vision/VNRecognizedPointKey/bodyLandmarkKeyNose
+	VNBodyLandmarkKeyNose VNRecognizedPointKey
+	// VNBodyLandmarkKeyRightAnkle is the right ankle.
+	//
+	// Deprecated: Deprecated since macOS 11.0.
+	//
+	// See: https://developer.apple.com/documentation/Vision/VNRecognizedPointKey/bodyLandmarkKeyRightAnkle
+	VNBodyLandmarkKeyRightAnkle VNRecognizedPointKey
+	// VNBodyLandmarkKeyRightEar is the right ear.
+	//
+	// Deprecated: Deprecated since macOS 11.0.
+	//
+	// See: https://developer.apple.com/documentation/Vision/VNRecognizedPointKey/bodyLandmarkKeyRightEar
+	VNBodyLandmarkKeyRightEar VNRecognizedPointKey
+	// VNBodyLandmarkKeyRightElbow is the right elbow.
+	//
+	// Deprecated: Deprecated since macOS 11.0.
+	//
+	// See: https://developer.apple.com/documentation/Vision/VNRecognizedPointKey/bodyLandmarkKeyRightElbow
+	VNBodyLandmarkKeyRightElbow VNRecognizedPointKey
+	// VNBodyLandmarkKeyRightEye is the right eye.
+	//
+	// Deprecated: Deprecated since macOS 11.0.
+	//
+	// See: https://developer.apple.com/documentation/Vision/VNRecognizedPointKey/bodyLandmarkKeyRightEye
+	VNBodyLandmarkKeyRightEye VNRecognizedPointKey
+	// VNBodyLandmarkKeyRightHip is the right hip.
+	//
+	// Deprecated: Deprecated since macOS 11.0.
+	//
+	// See: https://developer.apple.com/documentation/Vision/VNRecognizedPointKey/bodyLandmarkKeyRightHip
+	VNBodyLandmarkKeyRightHip VNRecognizedPointKey
+	// VNBodyLandmarkKeyRightKnee is the right knee.
+	//
+	// Deprecated: Deprecated since macOS 11.0.
+	//
+	// See: https://developer.apple.com/documentation/Vision/VNRecognizedPointKey/bodyLandmarkKeyRightKnee
+	VNBodyLandmarkKeyRightKnee VNRecognizedPointKey
+	// VNBodyLandmarkKeyRightShoulder is the right shoulder.
+	//
+	// Deprecated: Deprecated since macOS 11.0.
+	//
+	// See: https://developer.apple.com/documentation/Vision/VNRecognizedPointKey/bodyLandmarkKeyRightShoulder
+	VNBodyLandmarkKeyRightShoulder VNRecognizedPointKey
+	// VNBodyLandmarkKeyRightWrist is the right wrist.
+	//
+	// Deprecated: Deprecated since macOS 11.0.
+	//
+	// See: https://developer.apple.com/documentation/Vision/VNRecognizedPointKey/bodyLandmarkKeyRightWrist
+	VNBodyLandmarkKeyRightWrist VNRecognizedPointKey
+	// VNBodyLandmarkKeyRoot is the center point of the waist.
+	//
+	// Deprecated: Deprecated since macOS 11.0.
+	//
+	// See: https://developer.apple.com/documentation/Vision/VNRecognizedPointKey/bodyLandmarkKeyRoot
+	VNBodyLandmarkKeyRoot VNRecognizedPointKey
+)
+
+var (
+	// VNBodyLandmarkRegionKeyFace is a group key identifying the face, which includes the eyes, ears, and nose.
+	//
+	// Deprecated: Deprecated since macOS 11.0.
+	//
+	// See: https://developer.apple.com/documentation/Vision/VNRecognizedPointGroupKey/bodyLandmarkRegionKeyFace
+	VNBodyLandmarkRegionKeyFace VNRecognizedPointGroupKey
+	// VNBodyLandmarkRegionKeyLeftArm is a group key identifying the landmarks of the left arm.
+	//
+	// Deprecated: Deprecated since macOS 11.0.
+	//
+	// See: https://developer.apple.com/documentation/Vision/VNRecognizedPointGroupKey/bodyLandmarkRegionKeyLeftArm
+	VNBodyLandmarkRegionKeyLeftArm VNRecognizedPointGroupKey
+	// VNBodyLandmarkRegionKeyLeftLeg is a group key identifying the landmarks of the left leg.
+	//
+	// Deprecated: Deprecated since macOS 11.0.
+	//
+	// See: https://developer.apple.com/documentation/Vision/VNRecognizedPointGroupKey/bodyLandmarkRegionKeyLeftLeg
+	VNBodyLandmarkRegionKeyLeftLeg VNRecognizedPointGroupKey
+	// VNBodyLandmarkRegionKeyRightArm is a group key identifying the landmarks of the right arm.
+	//
+	// Deprecated: Deprecated since macOS 11.0.
+	//
+	// See: https://developer.apple.com/documentation/Vision/VNRecognizedPointGroupKey/bodyLandmarkRegionKeyRightArm
+	VNBodyLandmarkRegionKeyRightArm VNRecognizedPointGroupKey
+	// VNBodyLandmarkRegionKeyRightLeg is a group key identifying the landmarks of the right leg.
+	//
+	// Deprecated: Deprecated since macOS 11.0.
+	//
+	// See: https://developer.apple.com/documentation/Vision/VNRecognizedPointGroupKey/bodyLandmarkRegionKeyRightLeg
+	VNBodyLandmarkRegionKeyRightLeg VNRecognizedPointGroupKey
+	// VNBodyLandmarkRegionKeyTorso is a group key identifying the torso, which includes the neck, shoulders, hips, and root.
+	//
+	// Deprecated: Deprecated since macOS 11.0.
+	//
+	// See: https://developer.apple.com/documentation/Vision/VNRecognizedPointGroupKey/bodyLandmarkRegionKeyTorso
+	VNBodyLandmarkRegionKeyTorso VNRecognizedPointGroupKey
+	// VNRecognizedPoint3DGroupKeyAll is a group key identifying all three-dimensional landmarks.
+	//
+	// See: https://developer.apple.com/documentation/Vision/VNRecognizedPointGroupKey/point3DGroupKeyAll
+	VNRecognizedPoint3DGroupKeyAll VNRecognizedPointGroupKey
+	// VNRecognizedPointGroupKeyAll is a group key identifying all landmarks.
+	//
+	// See: https://developer.apple.com/documentation/Vision/VNRecognizedPointGroupKey/all
+	VNRecognizedPointGroupKeyAll VNRecognizedPointGroupKey
+)
 
 var ()
 
@@ -322,16 +500,7 @@ var (
 	VNNormalizedIdentityRect corefoundation.CGRect
 )
 
-var (
-	// VNRecognizedPoint3DGroupKeyAll is a group key identifying all three-dimensional landmarks.
-	//
-	// See: https://developer.apple.com/documentation/Vision/VNRecognizedPointGroupKey/point3DGroupKeyAll
-	VNRecognizedPoint3DGroupKeyAll VNRecognizedPointGroupKey
-	// VNRecognizedPointGroupKeyAll is a group key identifying all landmarks.
-	//
-	// See: https://developer.apple.com/documentation/Vision/VNRecognizedPointGroupKey/all
-	VNRecognizedPointGroupKeyAll VNRecognizedPointGroupKey
-)
+var ()
 
 var (
 	// VNVisionVersionNumber is the current version number of the Vision framework.
@@ -729,6 +898,256 @@ func init() {
 		}
 	}
 
+	if ptr, err := purego.Dlsym(frameworkHandle, "VNBodyLandmarkKeyLeftAnkle"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				VNBodyLandmarkKeyLeftAnkle = VNRecognizedPointKey(objc.GoString(cstr))
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "VNBodyLandmarkKeyLeftEar"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				VNBodyLandmarkKeyLeftEar = VNRecognizedPointKey(objc.GoString(cstr))
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "VNBodyLandmarkKeyLeftElbow"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				VNBodyLandmarkKeyLeftElbow = VNRecognizedPointKey(objc.GoString(cstr))
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "VNBodyLandmarkKeyLeftEye"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				VNBodyLandmarkKeyLeftEye = VNRecognizedPointKey(objc.GoString(cstr))
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "VNBodyLandmarkKeyLeftHip"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				VNBodyLandmarkKeyLeftHip = VNRecognizedPointKey(objc.GoString(cstr))
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "VNBodyLandmarkKeyLeftKnee"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				VNBodyLandmarkKeyLeftKnee = VNRecognizedPointKey(objc.GoString(cstr))
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "VNBodyLandmarkKeyLeftShoulder"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				VNBodyLandmarkKeyLeftShoulder = VNRecognizedPointKey(objc.GoString(cstr))
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "VNBodyLandmarkKeyLeftWrist"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				VNBodyLandmarkKeyLeftWrist = VNRecognizedPointKey(objc.GoString(cstr))
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "VNBodyLandmarkKeyNeck"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				VNBodyLandmarkKeyNeck = VNRecognizedPointKey(objc.GoString(cstr))
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "VNBodyLandmarkKeyNose"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				VNBodyLandmarkKeyNose = VNRecognizedPointKey(objc.GoString(cstr))
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "VNBodyLandmarkKeyRightAnkle"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				VNBodyLandmarkKeyRightAnkle = VNRecognizedPointKey(objc.GoString(cstr))
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "VNBodyLandmarkKeyRightEar"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				VNBodyLandmarkKeyRightEar = VNRecognizedPointKey(objc.GoString(cstr))
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "VNBodyLandmarkKeyRightElbow"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				VNBodyLandmarkKeyRightElbow = VNRecognizedPointKey(objc.GoString(cstr))
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "VNBodyLandmarkKeyRightEye"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				VNBodyLandmarkKeyRightEye = VNRecognizedPointKey(objc.GoString(cstr))
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "VNBodyLandmarkKeyRightHip"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				VNBodyLandmarkKeyRightHip = VNRecognizedPointKey(objc.GoString(cstr))
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "VNBodyLandmarkKeyRightKnee"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				VNBodyLandmarkKeyRightKnee = VNRecognizedPointKey(objc.GoString(cstr))
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "VNBodyLandmarkKeyRightShoulder"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				VNBodyLandmarkKeyRightShoulder = VNRecognizedPointKey(objc.GoString(cstr))
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "VNBodyLandmarkKeyRightWrist"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				VNBodyLandmarkKeyRightWrist = VNRecognizedPointKey(objc.GoString(cstr))
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "VNBodyLandmarkKeyRoot"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				VNBodyLandmarkKeyRoot = VNRecognizedPointKey(objc.GoString(cstr))
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "VNBodyLandmarkRegionKeyFace"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				VNBodyLandmarkRegionKeyFace = VNRecognizedPointGroupKey(objc.GoString(cstr))
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "VNBodyLandmarkRegionKeyLeftArm"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				VNBodyLandmarkRegionKeyLeftArm = VNRecognizedPointGroupKey(objc.GoString(cstr))
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "VNBodyLandmarkRegionKeyLeftLeg"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				VNBodyLandmarkRegionKeyLeftLeg = VNRecognizedPointGroupKey(objc.GoString(cstr))
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "VNBodyLandmarkRegionKeyRightArm"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				VNBodyLandmarkRegionKeyRightArm = VNRecognizedPointGroupKey(objc.GoString(cstr))
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "VNBodyLandmarkRegionKeyRightLeg"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				VNBodyLandmarkRegionKeyRightLeg = VNRecognizedPointGroupKey(objc.GoString(cstr))
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "VNBodyLandmarkRegionKeyTorso"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				VNBodyLandmarkRegionKeyTorso = VNRecognizedPointGroupKey(objc.GoString(cstr))
+			}
+		}
+	}
+
 	if ptr, err := purego.Dlsym(frameworkHandle, "VNComputeStageMain"); err == nil && ptr != 0 {
 		nsStringID := objc.IDValueAt(ptr)
 		if nsStringID != 0 {
@@ -1121,6 +1540,26 @@ func init() {
 		}
 	}
 
+	if ptr, err := purego.Dlsym(frameworkHandle, "VNVideoProcessingOptionFrameCadence"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				VNVideoProcessingOptions.FrameCadence = VNVideoProcessingOption(objc.GoString(cstr))
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "VNVideoProcessingOptionTimeInterval"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				VNVideoProcessingOptions.TimeInterval = VNVideoProcessingOption(objc.GoString(cstr))
+			}
+		}
+	}
+
 	if ptr, err := purego.Dlsym(frameworkHandle, "VNVisionVersionNumber"); err == nil && ptr != 0 {
 		VNVisionVersionNumber = objc.ValueAt[float64](ptr)
 	}
@@ -1451,4 +1890,12 @@ var VNImageOptions struct {
 	CameraIntrinsics VNImageOption
 	// Properties: The dictionary from the image source that contains the metadata for algorithms like horizon detection.
 	Properties VNImageOption
+}
+
+// VNVideoProcessingOptions provides typed accessors for [VNVideoProcessingOption] constants.
+var VNVideoProcessingOptions struct {
+	// FrameCadence: A value that indicates the video frame cadence at which to perform the video processing.
+	FrameCadence VNVideoProcessingOption
+	// TimeInterval: A value that indicates that the video processor should perform a request every n-seconds.
+	TimeInterval VNVideoProcessingOption
 }

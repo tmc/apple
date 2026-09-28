@@ -100,10 +100,10 @@ func (c AVCaptureDeviceFormat) IsMultiCamSupported() bool {
 // [AVCaptureMovieFileOutput] class due to bandwidth limitations.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVCaptureDevice/Format/unsupportedCaptureOutputClasses
-func (c AVCaptureDeviceFormat) UnsupportedCaptureOutputClasses() []objectivec.Class {
+func (c AVCaptureDeviceFormat) UnsupportedCaptureOutputClasses() []objc.Class {
 	rv := objc.Send[[]objc.ID](c.ID, objc.Sel("unsupportedCaptureOutputClasses"))
-	return objc.ConvertSlice(rv, func(id objc.ID) objectivec.Class {
-		return objectivec.Class(id)
+	return objc.ConvertSlice(rv, func(id objc.ID) objc.Class {
+		return objc.Class(id)
 	})
 }
 
@@ -296,8 +296,6 @@ func (c AVCaptureDeviceFormat) SupportedDepthDataFormats() []AVCaptureDeviceForm
 // `activeFormat.HighResolutionStillImageDimensions()` dimensions.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVCaptureDevice/Format/highResolutionStillImageDimensions
-//
-// [AVCaptureStillImageOutput]: https://developer.apple.com/documentation/AVFoundation/AVCaptureStillImageOutput
 func (c AVCaptureDeviceFormat) HighResolutionStillImageDimensions() coremedia.CMVideoDimensions {
 	rv := objc.Send[coremedia.CMVideoDimensions](c.ID, objc.Sel("highResolutionStillImageDimensions"))
 	return coremedia.CMVideoDimensions(rv)

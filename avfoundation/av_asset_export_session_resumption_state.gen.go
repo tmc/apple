@@ -91,7 +91,7 @@ type IAVAssetExportSessionResumptionState interface {
 	// A Boolean value that indicates whether or not a resuming export is continuing from a previous state.
 	IsResumingFromPreviousState() bool
 	// The reason that the export session couldn’t be configured as resumable.
-	ConfigurationFailureReason() objectivec.IObject
+	ConfigurationFailureReason() objc.ID
 }
 
 // Init initializes the instance.
@@ -113,6 +113,13 @@ func NewAVAssetExportSessionResumptionState() AVAssetExportSessionResumptionStat
 	return rv
 }
 
+// Deprecated: Use [NewAVAssetExportSessionResumptionState] instead.
+//
+//go:fix inline
+func NewAssetExportSessionResumptionState() AVAssetExportSessionResumptionState {
+	return NewAVAssetExportSessionResumptionState()
+}
+
 // A Boolean value that indicates whether the export session is configured as
 // resumable.
 //
@@ -120,10 +127,11 @@ func NewAVAssetExportSessionResumptionState() AVAssetExportSessionResumptionStat
 //
 // If `true`, the export session is configured as resumable. If `false`, the
 // export session will remain as non-resumable (default). You can still call
-// [AVAssetExportSession.ExportAsynchronouslyWithCompletionHandler] when this
-// property is `false`.
+// [exportAsynchronously(completionHandler:)] when this property is `false`.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVAssetExportSessionResumptionState/resumptionConfigured
+//
+// [exportAsynchronously(completionHandler:)]: https://developer.apple.com/documentation/AVFoundation/AVAssetExportSession/exportAsynchronously(completionHandler:)
 func (a AVAssetExportSessionResumptionState) IsResumptionConfigured() bool {
 	rv := objc.Send[bool](a.ID, objc.Sel("isResumptionConfigured"))
 	return rv
@@ -152,7 +160,7 @@ func (a AVAssetExportSessionResumptionState) IsResumingFromPreviousState() bool 
 // [AVAssetExportSessionResumptionState.ResumptionConfigured] is `false`.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVAssetExportSessionResumptionState/configurationFailureReason
-func (a AVAssetExportSessionResumptionState) ConfigurationFailureReason() objectivec.IObject {
+func (a AVAssetExportSessionResumptionState) ConfigurationFailureReason() objc.ID {
 	rv := objc.Send[objc.ID](a.ID, objc.Sel("configurationFailureReason"))
-	return objectivec.Object{ID: rv}
+	return rv
 }

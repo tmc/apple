@@ -130,11 +130,25 @@ func NewVNFeaturePrintObservation() VNFeaturePrintObservation {
 	return rv
 }
 
+// Deprecated: Use [NewVNFeaturePrintObservation] instead.
+//
+//go:fix inline
+func NewFeaturePrintObservation() VNFeaturePrintObservation {
+	return NewVNFeaturePrintObservation()
+}
+
 // See: https://developer.apple.com/documentation/Vision/VNObservation/init(coder:)
-func NewFeaturePrintObservationWithCoder(coder foundation.INSCoder) VNFeaturePrintObservation {
+func NewVNFeaturePrintObservationWithCoder(coder foundation.INSCoder) VNFeaturePrintObservation {
 	instance := getVNFeaturePrintObservationClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return VNFeaturePrintObservationFromID(rv)
+}
+
+// Deprecated: Use [NewVNFeaturePrintObservationWithCoder] instead.
+//
+//go:fix inline
+func NewFeaturePrintObservationWithCoder(coder foundation.INSCoder) VNFeaturePrintObservation {
+	return NewVNFeaturePrintObservationWithCoder(coder)
 }
 
 // Computes the distance between two feature print observations.

@@ -111,6 +111,13 @@ func NewVNRectangleObservation() VNRectangleObservation {
 	return rv
 }
 
+// Deprecated: Use [NewVNRectangleObservation] instead.
+//
+//go:fix inline
+func NewRectangleObservation() VNRectangleObservation {
+	return NewVNRectangleObservation()
+}
+
 // Creates an observation with a bounding box.
 //
 // boundingBox: The observation’s bounding box, in coordinates normalized to the
@@ -118,16 +125,30 @@ func NewVNRectangleObservation() VNRectangleObservation {
 // lower-left corner.
 //
 // See: https://developer.apple.com/documentation/Vision/VNDetectedObjectObservation/init(boundingBox:)
-func NewRectangleObservationWithBoundingBox(boundingBox corefoundation.CGRect) VNRectangleObservation {
+func NewVNRectangleObservationWithBoundingBox(boundingBox corefoundation.CGRect) VNRectangleObservation {
 	rv := objc.Send[objc.ID](objc.ID(getVNRectangleObservationClass().class), objc.Sel("observationWithBoundingBox:"), boundingBox)
 	return VNRectangleObservationFromID(rv)
 }
 
+// Deprecated: Use [NewVNRectangleObservationWithBoundingBox] instead.
+//
+//go:fix inline
+func NewRectangleObservationWithBoundingBox(boundingBox corefoundation.CGRect) VNRectangleObservation {
+	return NewVNRectangleObservationWithBoundingBox(boundingBox)
+}
+
 // See: https://developer.apple.com/documentation/Vision/VNObservation/init(coder:)
-func NewRectangleObservationWithCoder(coder foundation.INSCoder) VNRectangleObservation {
+func NewVNRectangleObservationWithCoder(coder foundation.INSCoder) VNRectangleObservation {
 	instance := getVNRectangleObservationClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return VNRectangleObservationFromID(rv)
+}
+
+// Deprecated: Use [NewVNRectangleObservationWithCoder] instead.
+//
+//go:fix inline
+func NewRectangleObservationWithCoder(coder foundation.INSCoder) VNRectangleObservation {
+	return NewVNRectangleObservationWithCoder(coder)
 }
 
 // Creates an observation with a revision number and bounding box.
@@ -139,9 +160,16 @@ func NewRectangleObservationWithCoder(coder foundation.INSCoder) VNRectangleObse
 // lower-left corner.
 //
 // See: https://developer.apple.com/documentation/Vision/VNDetectedObjectObservation/init(requestRevision:boundingBox:)
-func NewRectangleObservationWithRequestRevisionBoundingBox(requestRevision uint, boundingBox corefoundation.CGRect) VNRectangleObservation {
+func NewVNRectangleObservationWithRequestRevisionBoundingBox(requestRevision uint, boundingBox corefoundation.CGRect) VNRectangleObservation {
 	rv := objc.Send[objc.ID](objc.ID(getVNRectangleObservationClass().class), objc.Sel("observationWithRequestRevision:boundingBox:"), requestRevision, boundingBox)
 	return VNRectangleObservationFromID(rv)
+}
+
+// Deprecated: Use [NewVNRectangleObservationWithRequestRevisionBoundingBox] instead.
+//
+//go:fix inline
+func NewRectangleObservationWithRequestRevisionBoundingBox(requestRevision uint, boundingBox corefoundation.CGRect) VNRectangleObservation {
+	return NewVNRectangleObservationWithRequestRevisionBoundingBox(requestRevision, boundingBox)
 }
 
 // Creates a rectangle observation from its corner points.
@@ -158,9 +186,16 @@ func NewRectangleObservationWithRequestRevisionBoundingBox(requestRevision uint,
 // topRight: The upper-right corner point.
 //
 // See: https://developer.apple.com/documentation/Vision/VNRectangleObservation/init(requestRevision:topLeft:bottomLeft:bottomRight:topRight:)
-func NewRectangleObservationWithRequestRevisionTopLeftBottomLeftBottomRightTopRight(requestRevision uint, topLeft corefoundation.CGPoint, bottomLeft corefoundation.CGPoint, bottomRight corefoundation.CGPoint, topRight corefoundation.CGPoint) VNRectangleObservation {
+func NewVNRectangleObservationWithRequestRevisionTopLeftBottomLeftBottomRightTopRight(requestRevision uint, topLeft corefoundation.CGPoint, bottomLeft corefoundation.CGPoint, bottomRight corefoundation.CGPoint, topRight corefoundation.CGPoint) VNRectangleObservation {
 	rv := objc.Send[objc.ID](objc.ID(getVNRectangleObservationClass().class), objc.Sel("rectangleObservationWithRequestRevision:topLeft:bottomLeft:bottomRight:topRight:"), requestRevision, topLeft, bottomLeft, bottomRight, topRight)
 	return VNRectangleObservationFromID(rv)
+}
+
+// Deprecated: Use [NewVNRectangleObservationWithRequestRevisionTopLeftBottomLeftBottomRightTopRight] instead.
+//
+//go:fix inline
+func NewRectangleObservationWithRequestRevisionTopLeftBottomLeftBottomRightTopRight(requestRevision uint, topLeft corefoundation.CGPoint, bottomLeft corefoundation.CGPoint, bottomRight corefoundation.CGPoint, topRight corefoundation.CGPoint) VNRectangleObservation {
+	return NewVNRectangleObservationWithRequestRevisionTopLeftBottomLeftBottomRightTopRight(requestRevision, topLeft, bottomLeft, bottomRight, topRight)
 }
 
 // Creates a rectangle observation from its corner points.
@@ -177,9 +212,16 @@ func NewRectangleObservationWithRequestRevisionTopLeftBottomLeftBottomRightTopRi
 // bottomLeft: The lower-left corner point.
 //
 // See: https://developer.apple.com/documentation/Vision/VNRectangleObservation/init(requestRevision:topLeft:topRight:bottomRight:bottomLeft:)
-func NewRectangleObservationWithRequestRevisionTopLeftTopRightBottomRightBottomLeft(requestRevision uint, topLeft corefoundation.CGPoint, topRight corefoundation.CGPoint, bottomRight corefoundation.CGPoint, bottomLeft corefoundation.CGPoint) VNRectangleObservation {
+func NewVNRectangleObservationWithRequestRevisionTopLeftTopRightBottomRightBottomLeft(requestRevision uint, topLeft corefoundation.CGPoint, topRight corefoundation.CGPoint, bottomRight corefoundation.CGPoint, bottomLeft corefoundation.CGPoint) VNRectangleObservation {
 	rv := objc.Send[objc.ID](objc.ID(getVNRectangleObservationClass().class), objc.Sel("rectangleObservationWithRequestRevision:topLeft:topRight:bottomRight:bottomLeft:"), requestRevision, topLeft, topRight, bottomRight, bottomLeft)
 	return VNRectangleObservationFromID(rv)
+}
+
+// Deprecated: Use [NewVNRectangleObservationWithRequestRevisionTopLeftTopRightBottomRightBottomLeft] instead.
+//
+//go:fix inline
+func NewRectangleObservationWithRequestRevisionTopLeftTopRightBottomRightBottomLeft(requestRevision uint, topLeft corefoundation.CGPoint, topRight corefoundation.CGPoint, bottomRight corefoundation.CGPoint, bottomLeft corefoundation.CGPoint) VNRectangleObservation {
+	return NewVNRectangleObservationWithRequestRevisionTopLeftTopRightBottomRightBottomLeft(requestRevision, topLeft, topRight, bottomRight, bottomLeft)
 }
 
 // The coordinates of the lower-left corner of the observation bounding box.

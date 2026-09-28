@@ -108,6 +108,13 @@ func NewVZMacOSConfigurationRequirements() VZMacOSConfigurationRequirements {
 	return rv
 }
 
+// Deprecated: Use [NewVZMacOSConfigurationRequirements] instead.
+//
+//go:fix inline
+func NewMacOSConfigurationRequirements() VZMacOSConfigurationRequirements {
+	return NewVZMacOSConfigurationRequirements()
+}
+
 // The hardware model for this configuration.
 //
 // # Discussion

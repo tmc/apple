@@ -89,3 +89,10 @@ func NewVZStorageDevice() VZStorageDevice {
 	rv := objc.Send[VZStorageDevice](objc.ID(class.class), objc.Sel("new"))
 	return rv
 }
+
+// Deprecated: Use [NewVZStorageDevice] instead.
+//
+//go:fix inline
+func NewStorageDevice() VZStorageDevice {
+	return NewVZStorageDevice()
+}

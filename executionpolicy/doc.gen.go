@@ -33,7 +33,6 @@ import (
 // shared cache as bundles.
 var frameworkPaths = []string{
 	"/System/Library/Frameworks/ExecutionPolicy.framework/ExecutionPolicy",
-	"/usr/lib/libExecutionPolicy.dylib",
 }
 
 // frameworkHandle is the handle to the loaded framework.

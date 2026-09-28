@@ -65,6 +65,11 @@ func (cc CKFetchRecordZonesOperationClass) Alloc() CKFetchRecordZonesOperation {
 //   - [CKFetchRecordZonesOperation.RecordZoneIDs]: The IDs of the record zones to retrieve.
 //   - [CKFetchRecordZonesOperation.SetRecordZoneIDs]
 //
+// # Processing Zone Fetch Results
+//
+//   - [CKFetchRecordZonesOperation.FetchRecordZonesCompletionBlock]: The closure to execute after CloudKit retrieves all of the record zones.
+//   - [CKFetchRecordZonesOperation.SetFetchRecordZonesCompletionBlock]
+//
 // See: https://developer.apple.com/documentation/CloudKit/CKFetchRecordZonesOperation
 //
 // [completionBlock]: https://developer.apple.com/documentation/Foundation/Operation/completionBlock
@@ -93,6 +98,11 @@ func CKFetchRecordZonesOperationFromID(id objc.ID) CKFetchRecordZonesOperation {
 //   - [ICKFetchRecordZonesOperation.RecordZoneIDs]: The IDs of the record zones to retrieve.
 //   - [ICKFetchRecordZonesOperation.SetRecordZoneIDs]
 //
+// # Processing Zone Fetch Results
+//
+//   - [ICKFetchRecordZonesOperation.FetchRecordZonesCompletionBlock]: The closure to execute after CloudKit retrieves all of the record zones.
+//   - [ICKFetchRecordZonesOperation.SetFetchRecordZonesCompletionBlock]
+//
 // See: https://developer.apple.com/documentation/CloudKit/CKFetchRecordZonesOperation
 type ICKFetchRecordZonesOperation interface {
 	ICKDatabaseOperation
@@ -107,6 +117,12 @@ type ICKFetchRecordZonesOperation interface {
 	// The IDs of the record zones to retrieve.
 	RecordZoneIDs() []CKRecordZoneID
 	SetRecordZoneIDs(value []CKRecordZoneID)
+
+	// Topic: Processing Zone Fetch Results
+
+	// The closure to execute after CloudKit retrieves all of the record zones.
+	FetchRecordZonesCompletionBlock() objectivec.IObject
+	SetFetchRecordZonesCompletionBlock(value objc.ID)
 }
 
 // Init initializes the instance.
@@ -138,11 +154,10 @@ func NewCKFetchRecordZonesOperation() CKFetchRecordZonesOperation {
 // # Discussion
 //
 // After creating the operation, assign a value to the
-// [fetchRecordZonesCompletionBlock] property so you can process the results.
+// [CKFetchRecordZonesOperation.FetchRecordZonesCompletionBlock] property so
+// you can process the results.
 //
 // See: https://developer.apple.com/documentation/CloudKit/CKFetchRecordZonesOperation/init(recordZoneIDs:)
-//
-// [fetchRecordZonesCompletionBlock]: https://developer.apple.com/documentation/CloudKit/CKFetchRecordZonesOperation/fetchRecordZonesCompletionBlock
 func NewCKFetchRecordZonesOperationWithRecordZoneIDs(zoneIDs []CKRecordZoneID) CKFetchRecordZonesOperation {
 	instance := getCKFetchRecordZonesOperationClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithRecordZoneIDs:"), objectivec.IObjectSliceToNSArray(zoneIDs))
@@ -159,11 +174,10 @@ func NewCKFetchRecordZonesOperationWithRecordZoneIDs(zoneIDs []CKRecordZoneID) C
 // # Discussion
 //
 // After creating the operation, assign a value to the
-// [fetchRecordZonesCompletionBlock] property so you can process the results.
+// [CKFetchRecordZonesOperation.FetchRecordZonesCompletionBlock] property so
+// you can process the results.
 //
 // See: https://developer.apple.com/documentation/CloudKit/CKFetchRecordZonesOperation/init(recordZoneIDs:)
-//
-// [fetchRecordZonesCompletionBlock]: https://developer.apple.com/documentation/CloudKit/CKFetchRecordZonesOperation/fetchRecordZonesCompletionBlock
 func (c CKFetchRecordZonesOperation) InitWithRecordZoneIDs(zoneIDs []CKRecordZoneID) CKFetchRecordZonesOperation {
 	rv := objc.Send[CKFetchRecordZonesOperation](c.ID, objc.Sel("initWithRecordZoneIDs:"), objectivec.IObjectSliceToNSArray(zoneIDs))
 	return rv
@@ -173,12 +187,11 @@ func (c CKFetchRecordZonesOperation) InitWithRecordZoneIDs(zoneIDs []CKRecordZon
 //
 // # Discussion
 //
-// Assign a value to the [fetchRecordZonesCompletionBlock] property of the
-// operation that this method returns so that you can process the results.
+// Assign a value to the
+// [CKFetchRecordZonesOperation.FetchRecordZonesCompletionBlock] property of
+// the operation that this method returns so that you can process the results.
 //
 // See: https://developer.apple.com/documentation/CloudKit/CKFetchRecordZonesOperation/fetchAllRecordZonesOperation()
-//
-// [fetchRecordZonesCompletionBlock]: https://developer.apple.com/documentation/CloudKit/CKFetchRecordZonesOperation/fetchRecordZonesCompletionBlock
 func (_CKFetchRecordZonesOperationClass CKFetchRecordZonesOperationClass) FetchAllRecordZonesOperation() CKFetchRecordZonesOperation {
 	rv := objc.Send[objc.ID](objc.ID(_CKFetchRecordZonesOperationClass.class), objc.Sel("fetchAllRecordZonesOperation"))
 	return CKFetchRecordZonesOperationFromID(rv)
@@ -205,4 +218,45 @@ func (c CKFetchRecordZonesOperation) RecordZoneIDs() []CKRecordZoneID {
 }
 func (c CKFetchRecordZonesOperation) SetRecordZoneIDs(value []CKRecordZoneID) {
 	objc.Send[struct{}](c.ID, objc.Sel("setRecordZoneIDs:"), objectivec.IObjectSliceToNSArray(value))
+}
+
+// The closure to execute after CloudKit retrieves all of the record zones.
+//
+// # Discussion
+//
+// This property is a closure that returns no value and has the following
+// parameters:
+//
+// - A dictionary that maps the zone IDs you request to the results. The keys
+// in the dictionary are [CKRecordZoneID] objects, and the values are the
+// corresponding [CKRecordZone] objects that CloudKit returns. - If CloudKit
+// can’t retrieve any of the record zones, an error that provides
+// information about the failure; otherwise, `nil`.
+//
+// The operation executes the closure only once, and it’s your only chance
+// to process the results. The closure must be capable of executing on a
+// background thread, so any tasks that require access to the main thread must
+// redirect accordingly.
+//
+// The closure reports an error of type [CKError.Code.partialFailure] when it
+// retrieves only some of the record zones successfully. The [userInfo]
+// dictionary of the error contains a [CKPartialErrorsByItemIDKey] key that
+// has a dictionary as its value. The keys of the dictionary are the IDs of
+// the record zones that the operation can’t retrieve, and the corresponding
+// values are errors that contain information about the failures.
+//
+// If you intend to use this closure to process results, set it before you
+// execute the operation or submit the operation to a queue.
+//
+// See: https://developer.apple.com/documentation/CloudKit/CKFetchRecordZonesOperation/fetchRecordZonesCompletionBlock
+//
+// [CKError.Code.partialFailure]: https://developer.apple.com/documentation/CloudKit/CKError/Code/partialFailure
+// [CKPartialErrorsByItemIDKey]: https://developer.apple.com/documentation/CloudKit/CKPartialErrorsByItemIDKey
+// [userInfo]: https://developer.apple.com/documentation/Foundation/NSError/userInfo
+func (c CKFetchRecordZonesOperation) FetchRecordZonesCompletionBlock() objectivec.IObject {
+	rv := objc.Send[objc.ID](c.ID, objc.Sel("fetchRecordZonesCompletionBlock"))
+	return objectivec.Object{ID: rv}
+}
+func (c CKFetchRecordZonesOperation) SetFetchRecordZonesCompletionBlock(value objc.ID) {
+	objc.Send[struct{}](c.ID, objc.Sel("setFetchRecordZonesCompletionBlock:"), value)
 }

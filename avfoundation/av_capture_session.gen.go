@@ -132,6 +132,7 @@ func (ac AVCaptureSessionClass) Alloc() AVCaptureSession {
 // # Synchronizing output
 //
 //   - [AVCaptureSession.SynchronizationClock]: A clock to use for output synchronization.
+//   - [AVCaptureSession.MasterClock]: A clock object used for output synchronization.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVCaptureSession
 type AVCaptureSession struct {
@@ -219,6 +220,7 @@ func AVCaptureSessionFromID(id objc.ID) AVCaptureSession {
 // # Synchronizing output
 //
 //   - [IAVCaptureSession.SynchronizationClock]: A clock to use for output synchronization.
+//   - [IAVCaptureSession.MasterClock]: A clock object used for output synchronization.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVCaptureSession
 type IAVCaptureSession interface {
@@ -329,6 +331,8 @@ type IAVCaptureSession interface {
 
 	// A clock to use for output synchronization.
 	SynchronizationClock() coremedia.CMClockRef
+	// A clock object used for output synchronization.
+	MasterClock() coremedia.CMClockRef
 }
 
 // Init initializes the instance.
@@ -348,6 +352,13 @@ func NewAVCaptureSession() AVCaptureSession {
 	class := getAVCaptureSessionClass()
 	rv := objc.Send[AVCaptureSession](objc.ID(class.class), objc.Sel("new"))
 	return rv
+}
+
+// Deprecated: Use [NewAVCaptureSession] instead.
+//
+//go:fix inline
+func NewCaptureSession() AVCaptureSession {
+	return NewAVCaptureSession()
 }
 
 // Marks the beginning of changes to a running capture session’s
@@ -481,8 +492,6 @@ func (c AVCaptureSession) RemoveInput(input IAVCaptureInput) {
 // [AVCaptureStillImageOutput] to the same session.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVCaptureSession/canAddOutput(_:)
-//
-// [AVCaptureStillImageOutput]: https://developer.apple.com/documentation/AVFoundation/AVCaptureStillImageOutput
 func (c AVCaptureSession) CanAddOutput(output IAVCaptureOutput) bool {
 	rv := objc.Send[bool](c.ID, objc.Sel("canAddOutput:"), output)
 	return rv
@@ -1032,5 +1041,28 @@ func (c AVCaptureSession) IsRunning() bool {
 // See: https://developer.apple.com/documentation/AVFoundation/AVCaptureSession/synchronizationClock
 func (c AVCaptureSession) SynchronizationClock() coremedia.CMClockRef {
 	rv := objc.Send[coremedia.CMClockRef](c.ID, objc.Sel("synchronizationClock"))
+	return coremedia.CMClockRef(rv)
+}
+
+// A clock object used for output synchronization.
+//
+// # Discussion
+//
+// The returned [CMClock] object is read-only and provides a timebase for all
+// sample buffers in capture output. Use this clock in conjunction with the
+// clock from an [AVCaptureInputPort] object to synchronize capture output
+// with external data sources such as motion samples.
+//
+// For example, to synchronize output timestamps to the original timestamps
+// provided by an input device, you can do the following in your
+// [CaptureOutputDidOutputSampleBufferFromConnection] method:
+//
+// This property is key-value observable.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVCaptureSession/masterClock
+//
+// [CMClock]: https://developer.apple.com/documentation/CoreMedia/CMClock
+func (c AVCaptureSession) MasterClock() coremedia.CMClockRef {
+	rv := objc.Send[coremedia.CMClockRef](c.ID, objc.Sel("masterClock"))
 	return coremedia.CMClockRef(rv)
 }

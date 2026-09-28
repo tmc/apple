@@ -107,6 +107,13 @@ func NewICScannerFunctionalUnitFlatbed() ICScannerFunctionalUnitFlatbed {
 	return rv
 }
 
+// Deprecated: Use [NewICScannerFunctionalUnitFlatbed] instead.
+//
+//go:fix inline
+func NewScannerFunctionalUnitFlatbed() ICScannerFunctionalUnitFlatbed {
+	return NewICScannerFunctionalUnitFlatbed()
+}
+
 // See: https://developer.apple.com/documentation/ImageCaptureCore/ICScannerFunctionalUnitFlatbed/documentSize
 func (s ICScannerFunctionalUnitFlatbed) DocumentSize() corefoundation.CGSize {
 	rv := objc.Send[corefoundation.CGSize](s.ID, objc.Sel("documentSize"))

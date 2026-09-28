@@ -127,6 +127,13 @@ func NewVZVirtioFileSystemDevice() VZVirtioFileSystemDevice {
 	return rv
 }
 
+// Deprecated: Use [NewVZVirtioFileSystemDevice] instead.
+//
+//go:fix inline
+func NewVirtioFileSystemDevice() VZVirtioFileSystemDevice {
+	return NewVZVirtioFileSystemDevice()
+}
+
 // A value that defines the directory share the host exposes to the guest VM.
 //
 // See: https://developer.apple.com/documentation/Virtualization/VZVirtioFileSystemDevice/share

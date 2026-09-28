@@ -111,6 +111,13 @@ func NewFSClient() FSClient {
 	return rv
 }
 
+// Deprecated: Use [NewFSClient] instead.
+//
+//go:fix inline
+func NewClient() FSClient {
+	return NewFSClient()
+}
+
 // Asynchronously retrieves an list of installed file system modules.
 //
 // completionHandler: A block or closure that executes when FSKit finishes its fetch process. If

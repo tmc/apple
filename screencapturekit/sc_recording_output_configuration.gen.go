@@ -115,6 +115,13 @@ func NewSCRecordingOutputConfiguration() SCRecordingOutputConfiguration {
 	return rv
 }
 
+// Deprecated: Use [NewSCRecordingOutputConfiguration] instead.
+//
+//go:fix inline
+func NewRecordingOutputConfiguration() SCRecordingOutputConfiguration {
+	return NewSCRecordingOutputConfiguration()
+}
+
 // See: https://developer.apple.com/documentation/ScreenCaptureKit/SCRecordingOutputConfiguration/availableOutputFileTypes
 func (r SCRecordingOutputConfiguration) AvailableOutputFileTypes() []string {
 	rv := objc.Send[[]objc.ID](r.ID, objc.Sel("availableOutputFileTypes"))

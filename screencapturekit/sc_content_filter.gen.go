@@ -170,15 +170,29 @@ func NewSCContentFilter() SCContentFilter {
 	return rv
 }
 
+// Deprecated: Use [NewSCContentFilter] instead.
+//
+//go:fix inline
+func NewContentFilter() SCContentFilter {
+	return NewSCContentFilter()
+}
+
 // Creates a filter that captures only the specified window.
 //
 // window: A window to capture.
 //
 // See: https://developer.apple.com/documentation/ScreenCaptureKit/SCContentFilter/init(desktopIndependentWindow:)
-func NewContentFilterWithDesktopIndependentWindow(window ISCWindow) SCContentFilter {
+func NewSCContentFilterWithDesktopIndependentWindow(window ISCWindow) SCContentFilter {
 	instance := getSCContentFilterClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDesktopIndependentWindow:"), window)
 	return SCContentFilterFromID(rv)
+}
+
+// Deprecated: Use [NewSCContentFilterWithDesktopIndependentWindow] instead.
+//
+//go:fix inline
+func NewContentFilterWithDesktopIndependentWindow(window ISCWindow) SCContentFilter {
+	return NewSCContentFilterWithDesktopIndependentWindow(window)
 }
 
 // Creates a filter that captures a display, excluding windows of the
@@ -204,10 +218,17 @@ func NewContentFilterWithDesktopIndependentWindow(window ISCWindow) SCContentFil
 // an exception includes it in the output.
 //
 // See: https://developer.apple.com/documentation/ScreenCaptureKit/SCContentFilter/init(display:excludingApplications:exceptingWindows:)
-func NewContentFilterWithDisplayExcludingApplicationsExceptingWindows(display ISCDisplay, applications []SCRunningApplication, exceptingWindows []SCWindow) SCContentFilter {
+func NewSCContentFilterWithDisplayExcludingApplicationsExceptingWindows(display ISCDisplay, applications []SCRunningApplication, exceptingWindows []SCWindow) SCContentFilter {
 	instance := getSCContentFilterClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDisplay:excludingApplications:exceptingWindows:"), display, objectivec.IObjectSliceToNSArray(applications), objectivec.IObjectSliceToNSArray(exceptingWindows))
 	return SCContentFilterFromID(rv)
+}
+
+// Deprecated: Use [NewSCContentFilterWithDisplayExcludingApplicationsExceptingWindows] instead.
+//
+//go:fix inline
+func NewContentFilterWithDisplayExcludingApplicationsExceptingWindows(display ISCDisplay, applications []SCRunningApplication, exceptingWindows []SCWindow) SCContentFilter {
+	return NewSCContentFilterWithDisplayExcludingApplicationsExceptingWindows(display, applications, exceptingWindows)
 }
 
 // Creates a filter that captures the contents of a display, excluding the
@@ -218,10 +239,17 @@ func NewContentFilterWithDisplayExcludingApplicationsExceptingWindows(display IS
 // excluded: An array of windows to exclude from the output.
 //
 // See: https://developer.apple.com/documentation/ScreenCaptureKit/SCContentFilter/init(display:excludingWindows:)
-func NewContentFilterWithDisplayExcludingWindows(display ISCDisplay, excluded []SCWindow) SCContentFilter {
+func NewSCContentFilterWithDisplayExcludingWindows(display ISCDisplay, excluded []SCWindow) SCContentFilter {
 	instance := getSCContentFilterClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDisplay:excludingWindows:"), display, objectivec.IObjectSliceToNSArray(excluded))
 	return SCContentFilterFromID(rv)
+}
+
+// Deprecated: Use [NewSCContentFilterWithDisplayExcludingWindows] instead.
+//
+//go:fix inline
+func NewContentFilterWithDisplayExcludingWindows(display ISCDisplay, excluded []SCWindow) SCContentFilter {
+	return NewSCContentFilterWithDisplayExcludingWindows(display, excluded)
 }
 
 // Creates a filter that captures a display, including only windows of the
@@ -247,10 +275,17 @@ func NewContentFilterWithDisplayExcludingWindows(display ISCDisplay, excluded []
 // an exception includes it in the output.
 //
 // See: https://developer.apple.com/documentation/ScreenCaptureKit/SCContentFilter/init(display:including:exceptingWindows:)
-func NewContentFilterWithDisplayIncludingApplicationsExceptingWindows(display ISCDisplay, applications []SCRunningApplication, exceptingWindows []SCWindow) SCContentFilter {
+func NewSCContentFilterWithDisplayIncludingApplicationsExceptingWindows(display ISCDisplay, applications []SCRunningApplication, exceptingWindows []SCWindow) SCContentFilter {
 	instance := getSCContentFilterClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDisplay:includingApplications:exceptingWindows:"), display, objectivec.IObjectSliceToNSArray(applications), objectivec.IObjectSliceToNSArray(exceptingWindows))
 	return SCContentFilterFromID(rv)
+}
+
+// Deprecated: Use [NewSCContentFilterWithDisplayIncludingApplicationsExceptingWindows] instead.
+//
+//go:fix inline
+func NewContentFilterWithDisplayIncludingApplicationsExceptingWindows(display ISCDisplay, applications []SCRunningApplication, exceptingWindows []SCWindow) SCContentFilter {
+	return NewSCContentFilterWithDisplayIncludingApplicationsExceptingWindows(display, applications, exceptingWindows)
 }
 
 // Creates a filter that captures only specific windows from a display.
@@ -260,10 +295,17 @@ func NewContentFilterWithDisplayIncludingApplicationsExceptingWindows(display IS
 // includedWindows: An array of windows to include in the output.
 //
 // See: https://developer.apple.com/documentation/ScreenCaptureKit/SCContentFilter/init(display:including:)
-func NewContentFilterWithDisplayIncludingWindows(display ISCDisplay, includedWindows []SCWindow) SCContentFilter {
+func NewSCContentFilterWithDisplayIncludingWindows(display ISCDisplay, includedWindows []SCWindow) SCContentFilter {
 	instance := getSCContentFilterClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDisplay:includingWindows:"), display, objectivec.IObjectSliceToNSArray(includedWindows))
 	return SCContentFilterFromID(rv)
+}
+
+// Deprecated: Use [NewSCContentFilterWithDisplayIncludingWindows] instead.
+//
+//go:fix inline
+func NewContentFilterWithDisplayIncludingWindows(display ISCDisplay, includedWindows []SCWindow) SCContentFilter {
+	return NewSCContentFilterWithDisplayIncludingWindows(display, includedWindows)
 }
 
 // Creates a filter that captures only the specified window.

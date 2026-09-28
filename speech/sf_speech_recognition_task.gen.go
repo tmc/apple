@@ -149,6 +149,13 @@ func NewSFSpeechRecognitionTask() SFSpeechRecognitionTask {
 	return rv
 }
 
+// Deprecated: Use [NewSFSpeechRecognitionTask] instead.
+//
+//go:fix inline
+func NewSpeechRecognitionTask() SFSpeechRecognitionTask {
+	return NewSFSpeechRecognitionTask()
+}
+
 // Cancels the current speech recognition task.
 //
 // # Discussion

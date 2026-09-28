@@ -160,6 +160,13 @@ func NewAVAsynchronousVideoCompositionRequest() AVAsynchronousVideoCompositionRe
 	return rv
 }
 
+// Deprecated: Use [NewAVAsynchronousVideoCompositionRequest] instead.
+//
+//go:fix inline
+func NewAsynchronousVideoCompositionRequest() AVAsynchronousVideoCompositionRequest {
+	return NewAVAsynchronousVideoCompositionRequest()
+}
+
 // Returns a source timed metadata group for the track that contains the
 // specified identifier.
 //

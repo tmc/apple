@@ -116,6 +116,13 @@ func NewAVCaptureDeskViewApplicationLaunchConfiguration() AVCaptureDeskViewAppli
 	return rv
 }
 
+// Deprecated: Use [NewAVCaptureDeskViewApplicationLaunchConfiguration] instead.
+//
+//go:fix inline
+func NewCaptureDeskViewApplicationLaunchConfiguration() AVCaptureDeskViewApplicationLaunchConfiguration {
+	return NewAVCaptureDeskViewApplicationLaunchConfiguration()
+}
+
 // The frame for Desk View after it launches.
 //
 // # Discussion

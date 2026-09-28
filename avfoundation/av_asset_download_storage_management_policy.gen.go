@@ -105,6 +105,13 @@ func NewAVAssetDownloadStorageManagementPolicy() AVAssetDownloadStorageManagemen
 	return rv
 }
 
+// Deprecated: Use [NewAVAssetDownloadStorageManagementPolicy] instead.
+//
+//go:fix inline
+func NewAssetDownloadStorageManagementPolicy() AVAssetDownloadStorageManagementPolicy {
+	return NewAVAssetDownloadStorageManagementPolicy()
+}
+
 // The expiration date for an asset.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVAssetDownloadStorageManagementPolicy/expirationDate

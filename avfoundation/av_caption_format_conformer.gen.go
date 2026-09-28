@@ -120,16 +120,30 @@ func NewAVCaptionFormatConformer() AVCaptionFormatConformer {
 	return rv
 }
 
+// Deprecated: Use [NewAVCaptionFormatConformer] instead.
+//
+//go:fix inline
+func NewCaptionFormatConformer() AVCaptionFormatConformer {
+	return NewAVCaptionFormatConformer()
+}
+
 // Creates a new object with format conversion settings.
 //
 // conversionSettings: A dictionary that specifies the conversion settings that this instance
 // uses.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVCaptionFormatConformer/init(conversionSettings:)
-func NewCaptionFormatConformerWithConversionSettings(conversionSettings foundation.INSDictionary) AVCaptionFormatConformer {
+func NewAVCaptionFormatConformerWithConversionSettings(conversionSettings foundation.INSDictionary) AVCaptionFormatConformer {
 	instance := getAVCaptionFormatConformerClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithConversionSettings:"), conversionSettings)
 	return AVCaptionFormatConformerFromID(rv)
+}
+
+// Deprecated: Use [NewAVCaptionFormatConformerWithConversionSettings] instead.
+//
+//go:fix inline
+func NewCaptionFormatConformerWithConversionSettings(conversionSettings foundation.INSDictionary) AVCaptionFormatConformer {
+	return NewAVCaptionFormatConformerWithConversionSettings(conversionSettings)
 }
 
 // Creates a new object with format conversion settings.

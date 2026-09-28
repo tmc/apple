@@ -110,6 +110,13 @@ func NewAVAssetTrackGroup() AVAssetTrackGroup {
 	return rv
 }
 
+// Deprecated: Use [NewAVAssetTrackGroup] instead.
+//
+//go:fix inline
+func NewAssetTrackGroup() AVAssetTrackGroup {
+	return NewAVAssetTrackGroup()
+}
+
 // The IDs of the tracks in the group.
 //
 // # Discussion

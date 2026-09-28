@@ -153,13 +153,27 @@ func NewLARight() LARight {
 	return rv
 }
 
+// Deprecated: Use [NewLARight] instead.
+//
+//go:fix inline
+func NewRight() LARight {
+	return NewLARight()
+}
+
 // Creates a right with the authentication requirements you supply.
 //
 // See: https://developer.apple.com/documentation/LocalAuthentication/LARight/init(requirement:)
-func NewRightWithRequirement(requirement ILAAuthenticationRequirement) LARight {
+func NewLARightWithRequirement(requirement ILAAuthenticationRequirement) LARight {
 	instance := getLARightClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithRequirement:"), requirement)
 	return LARightFromID(rv)
+}
+
+// Deprecated: Use [NewLARightWithRequirement] instead.
+//
+//go:fix inline
+func NewRightWithRequirement(requirement ILAAuthenticationRequirement) LARight {
+	return NewLARightWithRequirement(requirement)
 }
 
 // Creates a right with the authentication requirements you supply.

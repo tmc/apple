@@ -46,6 +46,23 @@ func (ac AVMutableCaptionClass) Alloc() AVMutableCaption {
 
 // A mutable caption subclass that you use to create new captions.
 //
+// # Configuring text and timing
+//
+//   - [AVMutableCaption.SetText]: The caption text.
+//   - [AVMutableCaption.SetTimeRange]: The time range over which the system presents the caption.
+//
+// # Configuring the region
+//
+//   - [AVMutableCaption.SetRegion]: The region in which the caption exists.
+//
+// # Configuring alignment
+//
+//   - [AVMutableCaption.SetTextAlignment]: The alignment of the caption text.
+//
+// # Configuring animation
+//
+//   - [AVMutableCaption.SetAnimation]: Animations to apply to the caption text.
+//
 // See: https://developer.apple.com/documentation/AVFoundation/AVMutableCaption
 type AVMutableCaption struct {
 	AVCaption
@@ -63,9 +80,48 @@ func AVMutableCaptionFromID(id objc.ID) AVMutableCaption {
 
 // An interface definition for the [AVMutableCaption] class.
 //
+// # Configuring text and timing
+//
+//   - [IAVMutableCaption.SetText]: The caption text.
+//   - [IAVMutableCaption.SetTimeRange]: The time range over which the system presents the caption.
+//
+// # Configuring the region
+//
+//   - [IAVMutableCaption.SetRegion]: The region in which the caption exists.
+//
+// # Configuring alignment
+//
+//   - [IAVMutableCaption.SetTextAlignment]: The alignment of the caption text.
+//
+// # Configuring animation
+//
+//   - [IAVMutableCaption.SetAnimation]: Animations to apply to the caption text.
+//
 // See: https://developer.apple.com/documentation/AVFoundation/AVMutableCaption
 type IAVMutableCaption interface {
 	IAVCaption
+
+	// Topic: Configuring text and timing
+
+	// The caption text.
+	SetText(value string)
+	// The time range over which the system presents the caption.
+	SetTimeRange(value coremedia.CMTimeRange)
+
+	// Topic: Configuring the region
+
+	// The region in which the caption exists.
+	SetRegion(value IAVCaptionRegion)
+
+	// Topic: Configuring alignment
+
+	// The alignment of the caption text.
+	SetTextAlignment(value AVCaptionTextAlignment)
+
+	// Topic: Configuring animation
+
+	// Animations to apply to the caption text.
+	SetAnimation(value AVCaptionAnimation)
 
 	// Removes a background color from a range of text.
 	RemoveBackgroundColorInRange(range_ foundation.NSRange)
@@ -116,11 +172,25 @@ func NewAVMutableCaption() AVMutableCaption {
 	return rv
 }
 
+// Deprecated: Use [NewAVMutableCaption] instead.
+//
+//go:fix inline
+func NewMutableCaption() AVMutableCaption {
+	return NewAVMutableCaption()
+}
+
 // See: https://developer.apple.com/documentation/AVFoundation/AVCaption/init(coder:)
-func NewMutableCaptionWithCoder(coder foundation.INSCoder) AVMutableCaption {
+func NewAVMutableCaptionWithCoder(coder foundation.INSCoder) AVMutableCaption {
 	instance := getAVMutableCaptionClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return AVMutableCaptionFromID(rv)
+}
+
+// Deprecated: Use [NewAVMutableCaptionWithCoder] instead.
+//
+//go:fix inline
+func NewMutableCaptionWithCoder(coder foundation.INSCoder) AVMutableCaption {
+	return NewAVMutableCaptionWithCoder(coder)
 }
 
 // Creates a caption that contains text and a time range.
@@ -130,10 +200,17 @@ func NewMutableCaptionWithCoder(coder foundation.INSCoder) AVMutableCaption {
 // timeRange: The range of time when the caption is active.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVCaption/init(_:timeRange:)
-func NewMutableCaptionWithTextTimeRange(text string, timeRange coremedia.CMTimeRange) AVMutableCaption {
+func NewAVMutableCaptionWithTextTimeRange(text string, timeRange coremedia.CMTimeRange) AVMutableCaption {
 	instance := getAVMutableCaptionClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithText:timeRange:"), objc.String(text), timeRange)
 	return AVMutableCaptionFromID(rv)
+}
+
+// Deprecated: Use [NewAVMutableCaptionWithTextTimeRange] instead.
+//
+//go:fix inline
+func NewMutableCaptionWithTextTimeRange(text string, timeRange coremedia.CMTimeRange) AVMutableCaption {
+	return NewAVMutableCaptionWithTextTimeRange(text, timeRange)
 }
 
 // Removes a background color from a range of text.
@@ -274,4 +351,39 @@ func (m AVMutableCaption) SetTextColorInRange(color coregraphics.CGColorRef, ran
 // See: https://developer.apple.com/documentation/AVFoundation/AVMutableCaption/setTextCombine:inRange:
 func (m AVMutableCaption) SetTextCombineInRange(textCombine AVCaptionTextCombine, range_ foundation.NSRange) {
 	objc.Send[objc.ID](m.ID, objc.Sel("setTextCombine:inRange:"), textCombine, range_)
+}
+
+// SetText sets the text property. The superclass provides its getter.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVMutableCaption/text
+func (m AVMutableCaption) SetText(value string) {
+	objc.Send[struct{}](m.ID, objc.Sel("setText:"), objc.String(value))
+}
+
+// SetTimeRange sets the timeRange property. The superclass provides its getter.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVMutableCaption/timeRange
+func (m AVMutableCaption) SetTimeRange(value coremedia.CMTimeRange) {
+	objc.Send[struct{}](m.ID, objc.Sel("setTimeRange:"), value)
+}
+
+// SetRegion sets the region property. The superclass provides its getter.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVMutableCaption/region
+func (m AVMutableCaption) SetRegion(value IAVCaptionRegion) {
+	objc.Send[struct{}](m.ID, objc.Sel("setRegion:"), value)
+}
+
+// SetTextAlignment sets the textAlignment property. The superclass provides its getter.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVMutableCaption/textAlignment
+func (m AVMutableCaption) SetTextAlignment(value AVCaptionTextAlignment) {
+	objc.Send[struct{}](m.ID, objc.Sel("setTextAlignment:"), value)
+}
+
+// SetAnimation sets the animation property. The superclass provides its getter.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVMutableCaption/animation
+func (m AVMutableCaption) SetAnimation(value AVCaptionAnimation) {
+	objc.Send[struct{}](m.ID, objc.Sel("setAnimation:"), value)
 }

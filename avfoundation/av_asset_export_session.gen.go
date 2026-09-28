@@ -64,6 +64,10 @@ func (ac AVAssetExportSessionClass) Alloc() AVAssetExportSession {
 //
 // # Configuring output
 //
+//   - [AVAssetExportSession.OutputURL]: A URL where an asset export session writes its output.
+//   - [AVAssetExportSession.SetOutputURL]
+//   - [AVAssetExportSession.OutputFileType]: The file type of the output an asset export session writes.
+//   - [AVAssetExportSession.SetOutputFileType]
 //   - [AVAssetExportSession.SupportedFileTypes]: An array containing the types of files the session can write.
 //   - [AVAssetExportSession.AllowsParallelizedExport]: A Boolean value that indicates whether the session can parallelize its export operation.
 //   - [AVAssetExportSession.SetAllowsParallelizedExport]
@@ -106,6 +110,7 @@ func (ac AVAssetExportSessionClass) Alloc() AVAssetExportSession {
 // # Monitoring export progress
 //
 //   - [AVAssetExportSession.Status]: The status of the export session.
+//   - [AVAssetExportSession.Progress]: A value that indicates the progress of the export.
 //   - [AVAssetExportSession.Error]: An optional error object.
 //
 // # Estimating file length and duration
@@ -150,6 +155,10 @@ func AVAssetExportSessionFromID(id objc.ID) AVAssetExportSession {
 //
 // # Configuring output
 //
+//   - [IAVAssetExportSession.OutputURL]: A URL where an asset export session writes its output.
+//   - [IAVAssetExportSession.SetOutputURL]
+//   - [IAVAssetExportSession.OutputFileType]: The file type of the output an asset export session writes.
+//   - [IAVAssetExportSession.SetOutputFileType]
 //   - [IAVAssetExportSession.SupportedFileTypes]: An array containing the types of files the session can write.
 //   - [IAVAssetExportSession.AllowsParallelizedExport]: A Boolean value that indicates whether the session can parallelize its export operation.
 //   - [IAVAssetExportSession.SetAllowsParallelizedExport]
@@ -192,6 +201,7 @@ func AVAssetExportSessionFromID(id objc.ID) AVAssetExportSession {
 // # Monitoring export progress
 //
 //   - [IAVAssetExportSession.Status]: The status of the export session.
+//   - [IAVAssetExportSession.Progress]: A value that indicates the progress of the export.
 //   - [IAVAssetExportSession.Error]: An optional error object.
 //
 // # Estimating file length and duration
@@ -225,6 +235,12 @@ type IAVAssetExportSession interface {
 
 	// Topic: Configuring output
 
+	// A URL where an asset export session writes its output.
+	OutputURL() foundation.NSURL
+	SetOutputURL(value foundation.NSURL)
+	// The file type of the output an asset export session writes.
+	OutputFileType() AVFileType
+	SetOutputFileType(value AVFileType)
 	// An array containing the types of files the session can write.
 	SupportedFileTypes() []string
 	// A Boolean value that indicates whether the session can parallelize its export operation.
@@ -282,6 +298,8 @@ type IAVAssetExportSession interface {
 
 	// The status of the export session.
 	Status() AVAssetExportSessionStatus
+	// A value that indicates the progress of the export.
+	Progress() float32
 	// An optional error object.
 	Error() foundation.NSError
 
@@ -322,6 +340,13 @@ func NewAVAssetExportSession() AVAssetExportSession {
 	return rv
 }
 
+// Deprecated: Use [NewAVAssetExportSession] instead.
+//
+//go:fix inline
+func NewAssetExportSession() AVAssetExportSession {
+	return NewAVAssetExportSession()
+}
+
 // Creates an export session with a preset configuration.
 //
 // asset: The asset to export.
@@ -332,10 +357,17 @@ func NewAVAssetExportSession() AVAssetExportSession {
 // See: https://developer.apple.com/documentation/AVFoundation/AVAssetExportSession/init(asset:presetName:)
 //
 // [Export presets]: https://developer.apple.com/documentation/AVFoundation/export-presets
-func NewAssetExportSessionWithAssetPresetName(asset IAVAsset, presetName string) AVAssetExportSession {
+func NewAVAssetExportSessionWithAssetPresetName(asset IAVAsset, presetName string) AVAssetExportSession {
 	instance := getAVAssetExportSessionClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithAsset:presetName:"), asset, objc.String(presetName))
 	return AVAssetExportSessionFromID(rv)
+}
+
+// Deprecated: Use [NewAVAssetExportSessionWithAssetPresetName] instead.
+//
+//go:fix inline
+func NewAssetExportSessionWithAssetPresetName(asset IAVAsset, presetName string) AVAssetExportSession {
+	return NewAVAssetExportSessionWithAssetPresetName(asset, presetName)
 }
 
 // Creates an export session with a preset configuration.
@@ -452,6 +484,32 @@ func (_AVAssetExportSessionClass AVAssetExportSessionClass) ExportSessionWithAss
 func (a AVAssetExportSession) PresetName() string {
 	rv := objc.Send[objc.ID](a.ID, objc.Sel("presetName"))
 	return foundation.NSStringFromID(rv).String()
+}
+
+// A URL where an asset export session writes its output.
+//
+// # Discussion
+//
+// This property value is key-value observable.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVAssetExportSession/outputURL
+func (a AVAssetExportSession) OutputURL() foundation.NSURL {
+	rv := objc.Send[objc.ID](a.ID, objc.Sel("outputURL"))
+	return foundation.NSURLFromID(objc.ID(rv))
+}
+func (a AVAssetExportSession) SetOutputURL(value foundation.NSURL) {
+	objc.Send[struct{}](a.ID, objc.Sel("setOutputURL:"), value)
+}
+
+// The file type of the output an asset export session writes.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVAssetExportSession/outputFileType
+func (a AVAssetExportSession) OutputFileType() AVFileType {
+	rv := objc.Send[objc.ID](a.ID, objc.Sel("outputFileType"))
+	return AVFileType(foundation.NSStringFromID(rv).String())
+}
+func (a AVAssetExportSession) SetOutputFileType(value AVFileType) {
+	objc.Send[struct{}](a.ID, objc.Sel("setOutputFileType:"), objc.String(string(value)))
 }
 
 // An array containing the types of files the session can write.
@@ -680,6 +738,18 @@ func (a AVAssetExportSession) SetAudioTimePitchAlgorithm(value AVAudioTimePitchA
 func (a AVAssetExportSession) Status() AVAssetExportSessionStatus {
 	rv := objc.Send[AVAssetExportSessionStatus](a.ID, objc.Sel("status"))
 	return AVAssetExportSessionStatus(rv)
+}
+
+// A value that indicates the progress of the export.
+//
+// # Discussion
+//
+// The value of this property ranges from `0.0` to `1.0.`
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVAssetExportSession/progress
+func (a AVAssetExportSession) Progress() float32 {
+	rv := objc.Send[float32](a.ID, objc.Sel("progress"))
+	return rv
 }
 
 // An optional error object.

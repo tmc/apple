@@ -98,3 +98,10 @@ func NewAVAssetResourceRenewalRequest() AVAssetResourceRenewalRequest {
 	rv := objc.Send[AVAssetResourceRenewalRequest](objc.ID(class.class), objc.Sel("new"))
 	return rv
 }
+
+// Deprecated: Use [NewAVAssetResourceRenewalRequest] instead.
+//
+//go:fix inline
+func NewAssetResourceRenewalRequest() AVAssetResourceRenewalRequest {
+	return NewAVAssetResourceRenewalRequest()
+}

@@ -266,12 +266,26 @@ func NewNSFileProviderManager() NSFileProviderManager {
 	return rv
 }
 
+// Deprecated: Use [NewNSFileProviderManager] instead.
+//
+//go:fix inline
+func NewFileProviderManager() NSFileProviderManager {
+	return NewNSFileProviderManager()
+}
+
 // Returns a newly created file provider manager for the specified domain.
 //
 // See: https://developer.apple.com/documentation/FileProvider/NSFileProviderManager/init(for:)
-func NewFileProviderManagerForDomain(domain INSFileProviderDomain) NSFileProviderManager {
+func NewNSFileProviderManagerForDomain(domain INSFileProviderDomain) NSFileProviderManager {
 	rv := objc.Send[objc.ID](objc.ID(getNSFileProviderManagerClass().class), objc.Sel("managerForDomain:"), domain)
 	return NSFileProviderManagerFromID(rv)
+}
+
+// Deprecated: Use [NewNSFileProviderManagerForDomain] instead.
+//
+//go:fix inline
+func NewFileProviderManagerForDomain(domain INSFileProviderDomain) NSFileProviderManager {
+	return NewNSFileProviderManagerForDomain(domain)
 }
 
 // Returns the user-visible URL for an item.

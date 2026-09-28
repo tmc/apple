@@ -185,9 +185,12 @@ type TKTokenSessionDelegateConfig struct {
 
 // NewTKTokenSessionDelegate creates an Objective-C object implementing the [TKTokenSessionDelegate] protocol.
 //
-// Each call registers a unique Objective-C class containing only the methods
-// set in config. This means [NSObject.RespondsToSelector] works correctly
-// for optional delegate methods — only non-nil callbacks are registered.
+// The object implements only the methods set in config, so
+// [NSObject.RespondsToSelector] reports optional delegate methods
+// accurately. Objects with the same set of methods share one Objective-C
+// class, registered on first use, so creating many of them costs no
+// class or callback registration. The caller owns the returned object;
+// config is dropped when it deallocates.
 //
 // The returned [TKTokenSessionDelegateObject] satisfies the [TKTokenSessionDelegate] interface
 // and can be passed directly to SetDelegate and similar methods.
@@ -196,156 +199,158 @@ type TKTokenSessionDelegateConfig struct {
 //
 // [Apple Documentation]: https://developer.apple.com/documentation/cryptotokenkit/tktokensessiondelegate
 func NewTKTokenSessionDelegate(config TKTokenSessionDelegateConfig) TKTokenSessionDelegateObject {
-	n := delegateClassCounter.Add(1)
-	className := fmt.Sprintf("GoTKTokenSessionDelegate_%d", n)
-
-	var methods []objc.MethodDef
-
-	if config.TokenSessionSupportsOperationUsingKeyAlgorithm != nil {
-		fn := config.TokenSessionSupportsOperationUsingKeyAlgorithm
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("tokenSession:supportsOperation:usingKey:algorithm:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, sessionID objc.ID, operation TKTokenOperation, keyObjectID TKTokenObjectID, algorithmID objc.ID) bool {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("TKTokenSessionDelegate", "tokenSession:supportsOperation:usingKey:algorithm:")
-					}
-				}()
-				session := TKTokenSessionFromID(sessionID)
-				algorithm := TKTokenKeyAlgorithmFromID(algorithmID)
-				_delegateResult := fn(session, operation, keyObjectID, algorithm)
-				_delegateDone = true
-				return _delegateResult
-			},
-		})
-	}
-
-	if config.TokenSessionBeginAuthForOperationConstraintError != nil {
-		fn := config.TokenSessionBeginAuthForOperationConstraintError
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("tokenSession:beginAuthForOperation:constraint:error:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, sessionID objc.ID, operation TKTokenOperation, constraint TKTokenOperationConstraint, error_ID objc.ID) objc.ID {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("TKTokenSessionDelegate", "tokenSession:beginAuthForOperation:constraint:error:")
-					}
-				}()
-				session := TKTokenSessionFromID(sessionID)
-				error_ := foundation.NSErrorFromID(error_ID)
-				_delegateResult := fn(session, operation, constraint, error_).GetID()
-				_delegateDone = true
-				return _delegateResult
-			},
-		})
-	}
-
-	if config.TokenSessionSignDataUsingKeyAlgorithmError != nil {
-		fn := config.TokenSessionSignDataUsingKeyAlgorithmError
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("tokenSession:signData:usingKey:algorithm:error:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, sessionID objc.ID, dataToSignID objc.ID, keyObjectID TKTokenObjectID, algorithmID objc.ID, error_ID objc.ID) objc.ID {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("TKTokenSessionDelegate", "tokenSession:signData:usingKey:algorithm:error:")
-					}
-				}()
-				session := TKTokenSessionFromID(sessionID)
-				dataToSign := foundation.NSDataFromID(dataToSignID)
-				algorithm := TKTokenKeyAlgorithmFromID(algorithmID)
-				error_ := foundation.NSErrorFromID(error_ID)
-				_delegateResult := fn(session, dataToSign, keyObjectID, algorithm, error_).GetID()
-				_delegateDone = true
-				return _delegateResult
-			},
-		})
-	}
-
-	if config.TokenSessionDecryptDataUsingKeyAlgorithmError != nil {
-		fn := config.TokenSessionDecryptDataUsingKeyAlgorithmError
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("tokenSession:decryptData:usingKey:algorithm:error:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, sessionID objc.ID, ciphertextID objc.ID, keyObjectID TKTokenObjectID, algorithmID objc.ID, error_ID objc.ID) objc.ID {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("TKTokenSessionDelegate", "tokenSession:decryptData:usingKey:algorithm:error:")
-					}
-				}()
-				session := TKTokenSessionFromID(sessionID)
-				ciphertext := foundation.NSDataFromID(ciphertextID)
-				algorithm := TKTokenKeyAlgorithmFromID(algorithmID)
-				error_ := foundation.NSErrorFromID(error_ID)
-				_delegateResult := fn(session, ciphertext, keyObjectID, algorithm, error_).GetID()
-				_delegateDone = true
-				return _delegateResult
-			},
-		})
-	}
-
-	if config.TokenSessionPerformKeyExchangeWithPublicKeyUsingKeyAlgorithmParametersError != nil {
-		fn := config.TokenSessionPerformKeyExchangeWithPublicKeyUsingKeyAlgorithmParametersError
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("tokenSession:performKeyExchangeWithPublicKey:usingKey:algorithm:parameters:error:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, sessionID objc.ID, otherPartyPublicKeyDataID objc.ID, objectID TKTokenObjectID, algorithmID objc.ID, parametersID objc.ID, error_ID objc.ID) objc.ID {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("TKTokenSessionDelegate", "tokenSession:performKeyExchangeWithPublicKey:usingKey:algorithm:parameters:error:")
-					}
-				}()
-				session := TKTokenSessionFromID(sessionID)
-				otherPartyPublicKeyData := foundation.NSDataFromID(otherPartyPublicKeyDataID)
-				algorithm := TKTokenKeyAlgorithmFromID(algorithmID)
-				parameters := TKTokenKeyExchangeParametersFromID(parametersID)
-				error_ := foundation.NSErrorFromID(error_ID)
-				_delegateResult := fn(session, otherPartyPublicKeyData, objectID, algorithm, parameters, error_).GetID()
-				_delegateDone = true
-				return _delegateResult
-			},
-		})
-	}
-
-	nsObjectClass := objc.GetClass("NSObject")
-	proto := objc.GetProtocol("TKTokenSessionDelegate")
-
-	var protocols []*objc.Protocol
-	if proto != nil {
-		protocols = append(protocols, proto)
-	}
-
-	cls, err := objc.RegisterClass(className, nsObjectClass, protocols, nil, methods)
+	instance, err := delegateClassTKTokenSessionDelegate.New(&config, []bool{
+		config.TokenSessionSupportsOperationUsingKeyAlgorithm != nil,
+		config.TokenSessionBeginAuthForOperationConstraintError != nil,
+		config.TokenSessionSignDataUsingKeyAlgorithmError != nil,
+		config.TokenSessionDecryptDataUsingKeyAlgorithmError != nil,
+		config.TokenSessionPerformKeyExchangeWithPublicKeyUsingKeyAlgorithmParametersError != nil,
+	})
 	if err != nil {
-		panic(fmt.Sprintf("NewTKTokenSessionDelegate: RegisterClass %s: %v", className, err))
+		panic(fmt.Sprintf("NewTKTokenSessionDelegate: %v", err))
 	}
-
-	instance := objc.ID(cls).Send(objc.RegisterName("alloc")).Send(objc.RegisterName("init"))
 	return TKTokenSessionDelegateObjectFromID(instance)
 }
+
+// delegateClassTKTokenSessionDelegate holds the Objective-C classes behind
+// [NewTKTokenSessionDelegate]. Its methods are shared by every object and find the
+// object's [TKTokenSessionDelegateConfig] with [objc.DelegateConfig].
+var delegateClassTKTokenSessionDelegate = objc.NewDelegateClass("TKTokenSessionDelegate",
+	objc.DelegateMethod{
+		Selector: "tokenSession:supportsOperation:usingKey:algorithm:",
+		Fn: func(self objc.ID, _cmd objc.SEL, sessionID objc.ID, operation TKTokenOperation, keyObjectID TKTokenObjectID, algorithmID objc.ID) (_delegateResult bool) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*TKTokenSessionDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.TokenSessionSupportsOperationUsingKeyAlgorithm == nil {
+				return
+			}
+			fn := _delegateConfig.TokenSessionSupportsOperationUsingKeyAlgorithm
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("TKTokenSessionDelegate", "tokenSession:supportsOperation:usingKey:algorithm:")
+				}
+			}()
+			session := TKTokenSessionFromID(sessionID)
+			algorithm := TKTokenKeyAlgorithmFromID(algorithmID)
+			_delegateResult = fn(session, operation, keyObjectID, algorithm)
+			_delegateDone = true
+			return _delegateResult
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "tokenSession:beginAuthForOperation:constraint:error:",
+		Fn: func(self objc.ID, _cmd objc.SEL, sessionID objc.ID, operation TKTokenOperation, constraint TKTokenOperationConstraint, error_ID objc.ID) (_delegateResult objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*TKTokenSessionDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.TokenSessionBeginAuthForOperationConstraintError == nil {
+				return
+			}
+			fn := _delegateConfig.TokenSessionBeginAuthForOperationConstraintError
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("TKTokenSessionDelegate", "tokenSession:beginAuthForOperation:constraint:error:")
+				}
+			}()
+			session := TKTokenSessionFromID(sessionID)
+			error_ := foundation.NSErrorFromID(error_ID)
+			_delegateResult = fn(session, operation, constraint, error_).GetID()
+			_delegateDone = true
+			return _delegateResult
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "tokenSession:signData:usingKey:algorithm:error:",
+		Fn: func(self objc.ID, _cmd objc.SEL, sessionID objc.ID, dataToSignID objc.ID, keyObjectID TKTokenObjectID, algorithmID objc.ID, error_ID objc.ID) (_delegateResult objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*TKTokenSessionDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.TokenSessionSignDataUsingKeyAlgorithmError == nil {
+				return
+			}
+			fn := _delegateConfig.TokenSessionSignDataUsingKeyAlgorithmError
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("TKTokenSessionDelegate", "tokenSession:signData:usingKey:algorithm:error:")
+				}
+			}()
+			session := TKTokenSessionFromID(sessionID)
+			dataToSign := foundation.NSDataFromID(dataToSignID)
+			algorithm := TKTokenKeyAlgorithmFromID(algorithmID)
+			error_ := foundation.NSErrorFromID(error_ID)
+			_delegateResult = fn(session, dataToSign, keyObjectID, algorithm, error_).GetID()
+			_delegateDone = true
+			return _delegateResult
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "tokenSession:decryptData:usingKey:algorithm:error:",
+		Fn: func(self objc.ID, _cmd objc.SEL, sessionID objc.ID, ciphertextID objc.ID, keyObjectID TKTokenObjectID, algorithmID objc.ID, error_ID objc.ID) (_delegateResult objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*TKTokenSessionDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.TokenSessionDecryptDataUsingKeyAlgorithmError == nil {
+				return
+			}
+			fn := _delegateConfig.TokenSessionDecryptDataUsingKeyAlgorithmError
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("TKTokenSessionDelegate", "tokenSession:decryptData:usingKey:algorithm:error:")
+				}
+			}()
+			session := TKTokenSessionFromID(sessionID)
+			ciphertext := foundation.NSDataFromID(ciphertextID)
+			algorithm := TKTokenKeyAlgorithmFromID(algorithmID)
+			error_ := foundation.NSErrorFromID(error_ID)
+			_delegateResult = fn(session, ciphertext, keyObjectID, algorithm, error_).GetID()
+			_delegateDone = true
+			return _delegateResult
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "tokenSession:performKeyExchangeWithPublicKey:usingKey:algorithm:parameters:error:",
+		Fn: func(self objc.ID, _cmd objc.SEL, sessionID objc.ID, otherPartyPublicKeyDataID objc.ID, objectID TKTokenObjectID, algorithmID objc.ID, parametersID objc.ID, error_ID objc.ID) (_delegateResult objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*TKTokenSessionDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.TokenSessionPerformKeyExchangeWithPublicKeyUsingKeyAlgorithmParametersError == nil {
+				return
+			}
+			fn := _delegateConfig.TokenSessionPerformKeyExchangeWithPublicKeyUsingKeyAlgorithmParametersError
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("TKTokenSessionDelegate", "tokenSession:performKeyExchangeWithPublicKey:usingKey:algorithm:parameters:error:")
+				}
+			}()
+			session := TKTokenSessionFromID(sessionID)
+			otherPartyPublicKeyData := foundation.NSDataFromID(otherPartyPublicKeyDataID)
+			algorithm := TKTokenKeyAlgorithmFromID(algorithmID)
+			parameters := TKTokenKeyExchangeParametersFromID(parametersID)
+			error_ := foundation.NSErrorFromID(error_ID)
+			_delegateResult = fn(session, otherPartyPublicKeyData, objectID, algorithm, parameters, error_).GetID()
+			_delegateDone = true
+			return _delegateResult
+		},
+	},
+)

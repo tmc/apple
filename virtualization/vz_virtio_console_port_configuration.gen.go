@@ -118,6 +118,13 @@ func NewVZVirtioConsolePortConfiguration() VZVirtioConsolePortConfiguration {
 	return rv
 }
 
+// Deprecated: Use [NewVZVirtioConsolePortConfiguration] instead.
+//
+//go:fix inline
+func NewVirtioConsolePortConfiguration() VZVirtioConsolePortConfiguration {
+	return NewVZVirtioConsolePortConfiguration()
+}
+
 // A Boolean value that indicates whether this port is a console.
 //
 // # Discussion

@@ -112,8 +112,8 @@ type IAVMetricEventStream interface {
 	// Topic: Subscribing to events
 
 	SubscribeToAllMetricEvents()
-	SubscribeToMetricEvent(metricEventClass objectivec.Class)
-	SubscribeToMetricEvents(metricEventClasses []objectivec.Class)
+	SubscribeToMetricEvent(metricEventClass objc.Class)
+	SubscribeToMetricEvents(metricEventClasses []objc.Class)
 
 	// Topic: Setting a subscriber
 
@@ -139,6 +139,13 @@ func NewAVMetricEventStream() AVMetricEventStream {
 	return rv
 }
 
+// Deprecated: Use [NewAVMetricEventStream] instead.
+//
+//go:fix inline
+func NewMetricEventStream() AVMetricEventStream {
+	return NewAVMetricEventStream()
+}
+
 // See: https://developer.apple.com/documentation/AVFoundation/AVMetricEventStream/addPublisher:
 func (m AVMetricEventStream) AddPublisher(publisher AVMetricEventStreamPublisher) bool {
 	rv := objc.Send[bool](m.ID, objc.Sel("addPublisher:"), publisher)
@@ -151,12 +158,12 @@ func (m AVMetricEventStream) SubscribeToAllMetricEvents() {
 }
 
 // See: https://developer.apple.com/documentation/AVFoundation/AVMetricEventStream/subscribeToMetricEvent:
-func (m AVMetricEventStream) SubscribeToMetricEvent(metricEventClass objectivec.Class) {
+func (m AVMetricEventStream) SubscribeToMetricEvent(metricEventClass objc.Class) {
 	objc.Send[objc.ID](m.ID, objc.Sel("subscribeToMetricEvent:"), metricEventClass)
 }
 
 // See: https://developer.apple.com/documentation/AVFoundation/AVMetricEventStream/subscribeToMetricEvents:
-func (m AVMetricEventStream) SubscribeToMetricEvents(metricEventClasses []objectivec.Class) {
+func (m AVMetricEventStream) SubscribeToMetricEvents(metricEventClasses []objc.Class) {
 	objc.Send[objc.ID](m.ID, objc.Sel("subscribeToMetricEvents:"), objectivec.ClassSliceToNSArray(metricEventClasses))
 }
 

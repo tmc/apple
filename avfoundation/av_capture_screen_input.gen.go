@@ -75,6 +75,11 @@ func (ac AVCaptureScreenInputClass) Alloc() AVCaptureScreenInput {
 //   - [AVCaptureScreenInput.CapturesMouseClicks]: A Boolean value that specifies whether mouse clicks appear highlighted in the captured output.
 //   - [AVCaptureScreenInput.SetCapturesMouseClicks]
 //
+// # Deprecated
+//
+//   - [AVCaptureScreenInput.RemovesDuplicateFrames]: A Boolean value that specifies whether the capture input skips duplicate frames.
+//   - [AVCaptureScreenInput.SetRemovesDuplicateFrames]
+//
 // See: https://developer.apple.com/documentation/AVFoundation/AVCaptureScreenInput
 //
 // [CGDirectDisplayID]: https://developer.apple.com/documentation/CoreGraphics/CGDirectDisplayID
@@ -114,6 +119,11 @@ func AVCaptureScreenInputFromID(id objc.ID) AVCaptureScreenInput {
 //   - [IAVCaptureScreenInput.CapturesMouseClicks]: A Boolean value that specifies whether mouse clicks appear highlighted in the captured output.
 //   - [IAVCaptureScreenInput.SetCapturesMouseClicks]
 //
+// # Deprecated
+//
+//   - [IAVCaptureScreenInput.RemovesDuplicateFrames]: A Boolean value that specifies whether the capture input skips duplicate frames.
+//   - [IAVCaptureScreenInput.SetRemovesDuplicateFrames]
+//
 // See: https://developer.apple.com/documentation/AVFoundation/AVCaptureScreenInput
 type IAVCaptureScreenInput interface {
 	IAVCaptureInput
@@ -143,6 +153,12 @@ type IAVCaptureScreenInput interface {
 	// A Boolean value that specifies whether mouse clicks appear highlighted in the captured output.
 	CapturesMouseClicks() bool
 	SetCapturesMouseClicks(value bool)
+
+	// Topic: Deprecated
+
+	// A Boolean value that specifies whether the capture input skips duplicate frames.
+	RemovesDuplicateFrames() bool
+	SetRemovesDuplicateFrames(value bool)
 }
 
 // Init initializes the instance.
@@ -164,6 +180,13 @@ func NewAVCaptureScreenInput() AVCaptureScreenInput {
 	return rv
 }
 
+// Deprecated: Use [NewAVCaptureScreenInput] instead.
+//
+//go:fix inline
+func NewCaptureScreenInput() AVCaptureScreenInput {
+	return NewAVCaptureScreenInput()
+}
+
 // Initializes a capture screen input that provides media data from the
 // specified display.
 //
@@ -178,10 +201,17 @@ func NewAVCaptureScreenInput() AVCaptureScreenInput {
 // system, for example), returns `nil`.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVCaptureScreenInput/init(displayID:)
-func NewCaptureScreenInputWithDisplayID(displayID coregraphics.CGDirectDisplayID) AVCaptureScreenInput {
+func NewAVCaptureScreenInputWithDisplayID(displayID coregraphics.CGDirectDisplayID) AVCaptureScreenInput {
 	instance := getAVCaptureScreenInputClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDisplayID:"), displayID)
 	return AVCaptureScreenInputFromID(rv)
+}
+
+// Deprecated: Use [NewAVCaptureScreenInputWithDisplayID] instead.
+//
+//go:fix inline
+func NewCaptureScreenInputWithDisplayID(displayID coregraphics.CGDirectDisplayID) AVCaptureScreenInput {
+	return NewAVCaptureScreenInputWithDisplayID(displayID)
 }
 
 // Initializes a capture screen input that provides media data from the
@@ -303,4 +333,16 @@ func (c AVCaptureScreenInput) CapturesMouseClicks() bool {
 }
 func (c AVCaptureScreenInput) SetCapturesMouseClicks(value bool) {
 	objc.Send[struct{}](c.ID, objc.Sel("setCapturesMouseClicks:"), value)
+}
+
+// A Boolean value that specifies whether the capture input skips duplicate
+// frames.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVCaptureScreenInput/removesDuplicateFrames
+func (c AVCaptureScreenInput) RemovesDuplicateFrames() bool {
+	rv := objc.Send[bool](c.ID, objc.Sel("removesDuplicateFrames"))
+	return rv
+}
+func (c AVCaptureScreenInput) SetRemovesDuplicateFrames(value bool) {
+	objc.Send[struct{}](c.ID, objc.Sel("setRemovesDuplicateFrames:"), value)
 }

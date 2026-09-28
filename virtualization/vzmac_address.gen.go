@@ -162,6 +162,13 @@ func NewVZMACAddress() VZMACAddress {
 	return rv
 }
 
+// Deprecated: Use [NewVZMACAddress] instead.
+//
+//go:fix inline
+func NewMACAddress() VZMACAddress {
+	return NewVZMACAddress()
+}
+
 // Creates a MAC address from the specified 48-bit Ethernet address.
 //
 // ethernetAddress: A 48-bit Ethernet address.
@@ -171,10 +178,17 @@ func NewVZMACAddress() VZMACAddress {
 // A MAC address object with the specified Ethernet address.
 //
 // See: https://developer.apple.com/documentation/Virtualization/VZMACAddress/init(ethernetAddress:)
-func NewMACAddressWithEthernetAddress(ethernetAddress [6]byte) VZMACAddress {
+func NewVZMACAddressWithEthernetAddress(ethernetAddress [6]byte) VZMACAddress {
 	instance := getVZMACAddressClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithEthernetAddress:"), ethernetAddress)
 	return VZMACAddressFromID(rv)
+}
+
+// Deprecated: Use [NewVZMACAddressWithEthernetAddress] instead.
+//
+//go:fix inline
+func NewMACAddressWithEthernetAddress(ethernetAddress [6]byte) VZMACAddress {
+	return NewVZMACAddressWithEthernetAddress(ethernetAddress)
 }
 
 // Creates a MAC address object from a specially formatted string.
@@ -190,10 +204,17 @@ func NewMACAddressWithEthernetAddress(ethernetAddress [6]byte) VZMACAddress {
 // formatted incorrectly.
 //
 // See: https://developer.apple.com/documentation/Virtualization/VZMACAddress/init(string:)
-func NewMACAddressWithString(string_ string) VZMACAddress {
+func NewVZMACAddressWithString(string_ string) VZMACAddress {
 	instance := getVZMACAddressClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithString:"), objc.String(string_))
 	return VZMACAddressFromID(rv)
+}
+
+// Deprecated: Use [NewVZMACAddressWithString] instead.
+//
+//go:fix inline
+func NewMACAddressWithString(string_ string) VZMACAddress {
+	return NewVZMACAddressWithString(string_)
 }
 
 // Creates a MAC address object from a specially formatted string.

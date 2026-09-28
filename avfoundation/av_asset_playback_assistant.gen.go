@@ -99,14 +99,28 @@ func NewAVAssetPlaybackAssistant() AVAssetPlaybackAssistant {
 	return rv
 }
 
+// Deprecated: Use [NewAVAssetPlaybackAssistant] instead.
+//
+//go:fix inline
+func NewAssetPlaybackAssistant() AVAssetPlaybackAssistant {
+	return NewAVAssetPlaybackAssistant()
+}
+
 // Creates a playback assistant to inspect the specified asset.
 //
 // asset: An asset instance to inspect.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVAssetPlaybackAssistant/init(asset:)
-func NewAssetPlaybackAssistantWithAsset(asset IAVAsset) AVAssetPlaybackAssistant {
+func NewAVAssetPlaybackAssistantWithAsset(asset IAVAsset) AVAssetPlaybackAssistant {
 	rv := objc.Send[objc.ID](objc.ID(getAVAssetPlaybackAssistantClass().class), objc.Sel("assetPlaybackAssistantWithAsset:"), asset)
 	return AVAssetPlaybackAssistantFromID(rv)
+}
+
+// Deprecated: Use [NewAVAssetPlaybackAssistantWithAsset] instead.
+//
+//go:fix inline
+func NewAssetPlaybackAssistantWithAsset(asset IAVAsset) AVAssetPlaybackAssistant {
+	return NewAVAssetPlaybackAssistantWithAsset(asset)
 }
 
 // Loads playback configuration options for an asset.

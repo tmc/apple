@@ -88,3 +88,10 @@ func NewAVMetadataDogBodyObject() AVMetadataDogBodyObject {
 	rv := objc.Send[AVMetadataDogBodyObject](objc.ID(class.class), objc.Sel("new"))
 	return rv
 }
+
+// Deprecated: Use [NewAVMetadataDogBodyObject] instead.
+//
+//go:fix inline
+func NewMetadataDogBodyObject() AVMetadataDogBodyObject {
+	return NewAVMetadataDogBodyObject()
+}

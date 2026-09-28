@@ -99,6 +99,13 @@ func NewVNHumanObservation() VNHumanObservation {
 	return rv
 }
 
+// Deprecated: Use [NewVNHumanObservation] instead.
+//
+//go:fix inline
+func NewHumanObservation() VNHumanObservation {
+	return NewVNHumanObservation()
+}
+
 // Creates an observation with a bounding box.
 //
 // boundingBox: The observation’s bounding box, in coordinates normalized to the
@@ -106,16 +113,30 @@ func NewVNHumanObservation() VNHumanObservation {
 // lower-left corner.
 //
 // See: https://developer.apple.com/documentation/Vision/VNDetectedObjectObservation/init(boundingBox:)
-func NewHumanObservationWithBoundingBox(boundingBox corefoundation.CGRect) VNHumanObservation {
+func NewVNHumanObservationWithBoundingBox(boundingBox corefoundation.CGRect) VNHumanObservation {
 	rv := objc.Send[objc.ID](objc.ID(getVNHumanObservationClass().class), objc.Sel("observationWithBoundingBox:"), boundingBox)
 	return VNHumanObservationFromID(rv)
 }
 
+// Deprecated: Use [NewVNHumanObservationWithBoundingBox] instead.
+//
+//go:fix inline
+func NewHumanObservationWithBoundingBox(boundingBox corefoundation.CGRect) VNHumanObservation {
+	return NewVNHumanObservationWithBoundingBox(boundingBox)
+}
+
 // See: https://developer.apple.com/documentation/Vision/VNObservation/init(coder:)
-func NewHumanObservationWithCoder(coder foundation.INSCoder) VNHumanObservation {
+func NewVNHumanObservationWithCoder(coder foundation.INSCoder) VNHumanObservation {
 	instance := getVNHumanObservationClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return VNHumanObservationFromID(rv)
+}
+
+// Deprecated: Use [NewVNHumanObservationWithCoder] instead.
+//
+//go:fix inline
+func NewHumanObservationWithCoder(coder foundation.INSCoder) VNHumanObservation {
+	return NewVNHumanObservationWithCoder(coder)
 }
 
 // Creates an observation with a revision number and bounding box.
@@ -127,9 +148,16 @@ func NewHumanObservationWithCoder(coder foundation.INSCoder) VNHumanObservation 
 // lower-left corner.
 //
 // See: https://developer.apple.com/documentation/Vision/VNDetectedObjectObservation/init(requestRevision:boundingBox:)
-func NewHumanObservationWithRequestRevisionBoundingBox(requestRevision uint, boundingBox corefoundation.CGRect) VNHumanObservation {
+func NewVNHumanObservationWithRequestRevisionBoundingBox(requestRevision uint, boundingBox corefoundation.CGRect) VNHumanObservation {
 	rv := objc.Send[objc.ID](objc.ID(getVNHumanObservationClass().class), objc.Sel("observationWithRequestRevision:boundingBox:"), requestRevision, boundingBox)
 	return VNHumanObservationFromID(rv)
+}
+
+// Deprecated: Use [NewVNHumanObservationWithRequestRevisionBoundingBox] instead.
+//
+//go:fix inline
+func NewHumanObservationWithRequestRevisionBoundingBox(requestRevision uint, boundingBox corefoundation.CGRect) VNHumanObservation {
+	return NewVNHumanObservationWithRequestRevisionBoundingBox(requestRevision, boundingBox)
 }
 
 // A Boolean value that indicates whether the observation represents an

@@ -48,7 +48,6 @@ import (
 // shared cache as bundles.
 var frameworkPaths = []string{
 	"/System/Library/Frameworks/CoreWLAN.framework/CoreWLAN",
-	"/usr/lib/libCoreWLAN.dylib",
 }
 
 // frameworkHandle is the handle to the loaded framework.

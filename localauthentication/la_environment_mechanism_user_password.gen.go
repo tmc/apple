@@ -92,6 +92,13 @@ func NewLAEnvironmentMechanismUserPassword() LAEnvironmentMechanismUserPassword 
 	return rv
 }
 
+// Deprecated: Use [NewLAEnvironmentMechanismUserPassword] instead.
+//
+//go:fix inline
+func NewEnvironmentMechanismUserPassword() LAEnvironmentMechanismUserPassword {
+	return NewLAEnvironmentMechanismUserPassword()
+}
+
 // # Discussion
 //
 // Whether the local user password or passcode is set on this device.

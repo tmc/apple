@@ -106,6 +106,13 @@ func NewAVDelegatingPlaybackCoordinatorPlayCommand() AVDelegatingPlaybackCoordin
 	return rv
 }
 
+// Deprecated: Use [NewAVDelegatingPlaybackCoordinatorPlayCommand] instead.
+//
+//go:fix inline
+func NewDelegatingPlaybackCoordinatorPlayCommand() AVDelegatingPlaybackCoordinatorPlayCommand {
+	return NewAVDelegatingPlaybackCoordinatorPlayCommand()
+}
+
 // A rate to use when starting playback.
 //
 // # Discussion

@@ -109,6 +109,13 @@ func NewICScannerFunctionalUnitNegativeTransparency() ICScannerFunctionalUnitNeg
 	return rv
 }
 
+// Deprecated: Use [NewICScannerFunctionalUnitNegativeTransparency] instead.
+//
+//go:fix inline
+func NewScannerFunctionalUnitNegativeTransparency() ICScannerFunctionalUnitNegativeTransparency {
+	return NewICScannerFunctionalUnitNegativeTransparency()
+}
+
 // See: https://developer.apple.com/documentation/ImageCaptureCore/ICScannerFunctionalUnitNegativeTransparency/documentSize
 func (s ICScannerFunctionalUnitNegativeTransparency) DocumentSize() corefoundation.CGSize {
 	rv := objc.Send[corefoundation.CGSize](s.ID, objc.Sel("documentSize"))

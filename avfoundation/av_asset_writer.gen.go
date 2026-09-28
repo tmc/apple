@@ -343,6 +343,13 @@ func NewAVAssetWriter() AVAssetWriter {
 	return rv
 }
 
+// Deprecated: Use [NewAVAssetWriter] instead.
+//
+//go:fix inline
+func NewAssetWriter() AVAssetWriter {
+	return NewAVAssetWriter()
+}
+
 // Creates an object that outputs segment data in a specified container
 // format.
 //
@@ -355,10 +362,17 @@ func NewAVAssetWriter() AVAssetWriter {
 // create an asset writer object to write an MPEG-4 file as shown below:
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVAssetWriter/init(contentType:)
-func NewAssetWriterWithContentType(outputContentType uniformtypeidentifiers.UTType) AVAssetWriter {
+func NewAVAssetWriterWithContentType(outputContentType uniformtypeidentifiers.UTType) AVAssetWriter {
 	instance := getAVAssetWriterClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithContentType:"), outputContentType)
 	return AVAssetWriterFromID(rv)
+}
+
+// Deprecated: Use [NewAVAssetWriterWithContentType] instead.
+//
+//go:fix inline
+func NewAssetWriterWithContentType(outputContentType uniformtypeidentifiers.UTType) AVAssetWriter {
+	return NewAVAssetWriterWithContentType(outputContentType)
 }
 
 // Creates an object that writes media data to a container file at the output
@@ -373,7 +387,7 @@ func NewAssetWriterWithContentType(outputContentType uniformtypeidentifiers.UTTy
 // Writing fails if a file already exists at the output URL.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVAssetWriter/init(outputURL:fileType:)
-func NewAssetWriterWithURLFileTypeError(outputURL foundation.NSURL, outputFileType AVFileType) (AVAssetWriter, error) {
+func NewAVAssetWriterWithURLFileTypeError(outputURL foundation.NSURL, outputFileType AVFileType) (AVAssetWriter, error) {
 	var errorPtr objc.ID
 	instance := getAVAssetWriterClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithURL:fileType:error:"), outputURL, objc.String(string(outputFileType)), unsafe.Pointer(&errorPtr))
@@ -385,6 +399,13 @@ func NewAssetWriterWithURLFileTypeError(outputURL foundation.NSURL, outputFileTy
 		return AVAssetWriter{}, objc.ErrInitFailed
 	}
 	return AVAssetWriterFromID(rv), nil
+}
+
+// Deprecated: Use [NewAVAssetWriterWithURLFileTypeError] instead.
+//
+//go:fix inline
+func NewAssetWriterWithURLFileTypeError(outputURL foundation.NSURL, outputFileType AVFileType) (AVAssetWriter, error) {
+	return NewAVAssetWriterWithURLFileTypeError(outputURL, outputFileType)
 }
 
 // Creates an object that writes media data to a container file at the output
@@ -994,9 +1015,9 @@ func (a AVAssetWriter) OutputFileType() AVFileType {
 	return AVFileType(foundation.NSStringFromID(rv).String())
 }
 
-// FinishWritingSync is a synchronous wrapper around [AVAssetWriter.FinishWritingWithCompletionHandler].
+// FinishWriting is a synchronous wrapper around [AVAssetWriter.FinishWritingWithCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
-func (a AVAssetWriter) FinishWritingSync(ctx context.Context) error {
+func (a AVAssetWriter) FinishWriting(ctx context.Context) error {
 	done := make(chan struct{}, 1)
 	a.FinishWritingWithCompletionHandler(func() {
 		done <- struct{}{}

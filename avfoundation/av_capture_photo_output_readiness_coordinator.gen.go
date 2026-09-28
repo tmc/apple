@@ -160,16 +160,30 @@ func NewAVCapturePhotoOutputReadinessCoordinator() AVCapturePhotoOutputReadiness
 	return rv
 }
 
+// Deprecated: Use [NewAVCapturePhotoOutputReadinessCoordinator] instead.
+//
+//go:fix inline
+func NewCapturePhotoOutputReadinessCoordinator() AVCapturePhotoOutputReadinessCoordinator {
+	return NewAVCapturePhotoOutputReadinessCoordinator()
+}
+
 // Creates an object that helps coordinate user interface changes with a photo
 // output that runs on a background queue.
 //
 // photoOutput: The photo output to monitor.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVCapturePhotoOutputReadinessCoordinator/init(photoOutput:)
-func NewCapturePhotoOutputReadinessCoordinatorWithPhotoOutput(photoOutput IAVCapturePhotoOutput) AVCapturePhotoOutputReadinessCoordinator {
+func NewAVCapturePhotoOutputReadinessCoordinatorWithPhotoOutput(photoOutput IAVCapturePhotoOutput) AVCapturePhotoOutputReadinessCoordinator {
 	instance := getAVCapturePhotoOutputReadinessCoordinatorClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithPhotoOutput:"), photoOutput)
 	return AVCapturePhotoOutputReadinessCoordinatorFromID(rv)
+}
+
+// Deprecated: Use [NewAVCapturePhotoOutputReadinessCoordinatorWithPhotoOutput] instead.
+//
+//go:fix inline
+func NewCapturePhotoOutputReadinessCoordinatorWithPhotoOutput(photoOutput IAVCapturePhotoOutput) AVCapturePhotoOutputReadinessCoordinator {
+	return NewAVCapturePhotoOutputReadinessCoordinatorWithPhotoOutput(photoOutput)
 }
 
 // Creates an object that helps coordinate user interface changes with a photo

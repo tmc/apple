@@ -145,6 +145,13 @@ func NewAVAssetResourceLoadingDataRequest() AVAssetResourceLoadingDataRequest {
 	return rv
 }
 
+// Deprecated: Use [NewAVAssetResourceLoadingDataRequest] instead.
+//
+//go:fix inline
+func NewAssetResourceLoadingDataRequest() AVAssetResourceLoadingDataRequest {
+	return NewAVAssetResourceLoadingDataRequest()
+}
+
 // Provides data to the loading request.
 //
 // data: An instance of NSData containing some or all of the requested bytes.

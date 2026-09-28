@@ -107,6 +107,13 @@ func NewVZVirtioSoundDeviceInputStreamConfiguration() VZVirtioSoundDeviceInputSt
 	return rv
 }
 
+// Deprecated: Use [NewVZVirtioSoundDeviceInputStreamConfiguration] instead.
+//
+//go:fix inline
+func NewVirtioSoundDeviceInputStreamConfiguration() VZVirtioSoundDeviceInputStreamConfiguration {
+	return NewVZVirtioSoundDeviceInputStreamConfiguration()
+}
+
 // An audio stream source that defines how the host supplies audio data for
 // the guest.
 //

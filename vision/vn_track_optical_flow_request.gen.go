@@ -125,17 +125,31 @@ func NewVNTrackOpticalFlowRequest() VNTrackOpticalFlowRequest {
 	return rv
 }
 
+// Deprecated: Use [NewVNTrackOpticalFlowRequest] instead.
+//
+//go:fix inline
+func NewTrackOpticalFlowRequest() VNTrackOpticalFlowRequest {
+	return NewVNTrackOpticalFlowRequest()
+}
+
 // Creates a new request that tracks the optical from one image to another,
 // with a system callback on completion.
 //
 // completionHandler: The callback the system invokes when it completes the request.
 //
 // See: https://developer.apple.com/documentation/Vision/VNTrackOpticalFlowRequest/init(completionHandler:)
-func NewTrackOpticalFlowRequestWithCompletionHandler(completionHandler VNRequestErrorHandler) VNTrackOpticalFlowRequest {
+func NewVNTrackOpticalFlowRequestWithCompletionHandler(completionHandler VNRequestErrorHandler) VNTrackOpticalFlowRequest {
 	_block0, _ := NewVNRequestErrorBlock(completionHandler)
 	instance := getVNTrackOpticalFlowRequestClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCompletionHandler:"), _block0)
 	return VNTrackOpticalFlowRequestFromID(rv)
+}
+
+// Deprecated: Use [NewVNTrackOpticalFlowRequestWithCompletionHandler] instead.
+//
+//go:fix inline
+func NewTrackOpticalFlowRequestWithCompletionHandler(completionHandler VNRequestErrorHandler) VNTrackOpticalFlowRequest {
+	return NewVNTrackOpticalFlowRequestWithCompletionHandler(completionHandler)
 }
 
 // Initializes a video-based request.
@@ -152,11 +166,18 @@ func NewTrackOpticalFlowRequestWithCompletionHandler(completionHandler VNRequest
 //
 // [CMTime]: https://developer.apple.com/documentation/CoreMedia/CMTime
 // [zero]: https://developer.apple.com/documentation/CoreMedia/CMTime/zero
-func NewTrackOpticalFlowRequestWithFrameAnalysisSpacingCompletionHandler(frameAnalysisSpacing coremedia.CMTime, completionHandler VNRequestErrorHandler) VNTrackOpticalFlowRequest {
+func NewVNTrackOpticalFlowRequestWithFrameAnalysisSpacingCompletionHandler(frameAnalysisSpacing coremedia.CMTime, completionHandler VNRequestErrorHandler) VNTrackOpticalFlowRequest {
 	_block1, _ := NewVNRequestErrorBlock(completionHandler)
 	instance := getVNTrackOpticalFlowRequestClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithFrameAnalysisSpacing:completionHandler:"), frameAnalysisSpacing, _block1)
 	return VNTrackOpticalFlowRequestFromID(rv)
+}
+
+// Deprecated: Use [NewVNTrackOpticalFlowRequestWithFrameAnalysisSpacingCompletionHandler] instead.
+//
+//go:fix inline
+func NewTrackOpticalFlowRequestWithFrameAnalysisSpacingCompletionHandler(frameAnalysisSpacing coremedia.CMTime, completionHandler VNRequestErrorHandler) VNTrackOpticalFlowRequest {
+	return NewVNTrackOpticalFlowRequestWithFrameAnalysisSpacingCompletionHandler(frameAnalysisSpacing, completionHandler)
 }
 
 // The level of accuracy to compute the optical flow.

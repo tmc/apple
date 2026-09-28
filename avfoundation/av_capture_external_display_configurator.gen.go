@@ -148,6 +148,13 @@ func NewAVCaptureExternalDisplayConfigurator() AVCaptureExternalDisplayConfigura
 	return rv
 }
 
+// Deprecated: Use [NewAVCaptureExternalDisplayConfigurator] instead.
+//
+//go:fix inline
+func NewCaptureExternalDisplayConfigurator() AVCaptureExternalDisplayConfigurator {
+	return NewAVCaptureExternalDisplayConfigurator()
+}
+
 // An external display configurator instance that attempts to synchronize the
 // preview layer configuration with the device capture configuration.
 //
@@ -177,10 +184,17 @@ func NewAVCaptureExternalDisplayConfigurator() AVCaptureExternalDisplayConfigura
 // [AVCaptureExternalDisplayConfigurator.Active]).
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVCaptureExternalDisplayConfigurator/init(device:previewLayer:configuration:)
-func NewCaptureExternalDisplayConfiguratorWithDevicePreviewLayerConfiguration(device IAVCaptureDevice, previewLayer quartzcore.CALayer, configuration IAVCaptureExternalDisplayConfiguration) AVCaptureExternalDisplayConfigurator {
+func NewAVCaptureExternalDisplayConfiguratorWithDevicePreviewLayerConfiguration(device IAVCaptureDevice, previewLayer quartzcore.CALayer, configuration IAVCaptureExternalDisplayConfiguration) AVCaptureExternalDisplayConfigurator {
 	instance := getAVCaptureExternalDisplayConfiguratorClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:previewLayer:configuration:"), device, previewLayer, configuration)
 	return AVCaptureExternalDisplayConfiguratorFromID(rv)
+}
+
+// Deprecated: Use [NewAVCaptureExternalDisplayConfiguratorWithDevicePreviewLayerConfiguration] instead.
+//
+//go:fix inline
+func NewCaptureExternalDisplayConfiguratorWithDevicePreviewLayerConfiguration(device IAVCaptureDevice, previewLayer quartzcore.CALayer, configuration IAVCaptureExternalDisplayConfiguration) AVCaptureExternalDisplayConfigurator {
+	return NewAVCaptureExternalDisplayConfiguratorWithDevicePreviewLayerConfiguration(device, previewLayer, configuration)
 }
 
 // An external display configurator instance that attempts to synchronize the

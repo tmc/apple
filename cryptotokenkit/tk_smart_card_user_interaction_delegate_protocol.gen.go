@@ -129,9 +129,12 @@ type TKSmartCardUserInteractionDelegateConfig struct {
 
 // NewTKSmartCardUserInteractionDelegate creates an Objective-C object implementing the [TKSmartCardUserInteractionDelegate] protocol.
 //
-// Each call registers a unique Objective-C class containing only the methods
-// set in config. This means [NSObject.RespondsToSelector] works correctly
-// for optional delegate methods — only non-nil callbacks are registered.
+// The object implements only the methods set in config, so
+// [NSObject.RespondsToSelector] reports optional delegate methods
+// accurately. Objects with the same set of methods share one Objective-C
+// class, registered on first use, so creating many of them costs no
+// class or callback registration. The caller owns the returned object;
+// config is dropped when it deallocates.
 //
 // The returned [TKSmartCardUserInteractionDelegateObject] satisfies the [TKSmartCardUserInteractionDelegate] interface
 // and can be passed directly to SetDelegate and similar methods.
@@ -140,185 +143,191 @@ type TKSmartCardUserInteractionDelegateConfig struct {
 //
 // [Apple Documentation]: https://developer.apple.com/documentation/cryptotokenkit/tksmartcarduserinteractiondelegate
 func NewTKSmartCardUserInteractionDelegate(config TKSmartCardUserInteractionDelegateConfig) TKSmartCardUserInteractionDelegateObject {
-	n := delegateClassCounter.Add(1)
-	className := fmt.Sprintf("GoTKSmartCardUserInteractionDelegate_%d", n)
-
-	var methods []objc.MethodDef
-
-	if config.CharacterEnteredInUserInteraction != nil {
-		fn := config.CharacterEnteredInUserInteraction
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("characterEnteredInUserInteraction:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, interactionID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("TKSmartCardUserInteractionDelegate", "characterEnteredInUserInteraction:")
-					}
-				}()
-				interaction := TKSmartCardUserInteractionFromID(interactionID)
-				fn(interaction)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.CorrectionKeyPressedInUserInteraction != nil {
-		fn := config.CorrectionKeyPressedInUserInteraction
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("correctionKeyPressedInUserInteraction:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, interactionID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("TKSmartCardUserInteractionDelegate", "correctionKeyPressedInUserInteraction:")
-					}
-				}()
-				interaction := TKSmartCardUserInteractionFromID(interactionID)
-				fn(interaction)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.ValidationKeyPressedInUserInteraction != nil {
-		fn := config.ValidationKeyPressedInUserInteraction
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("validationKeyPressedInUserInteraction:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, interactionID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("TKSmartCardUserInteractionDelegate", "validationKeyPressedInUserInteraction:")
-					}
-				}()
-				interaction := TKSmartCardUserInteractionFromID(interactionID)
-				fn(interaction)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.InvalidCharacterEnteredInUserInteraction != nil {
-		fn := config.InvalidCharacterEnteredInUserInteraction
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("invalidCharacterEnteredInUserInteraction:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, interactionID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("TKSmartCardUserInteractionDelegate", "invalidCharacterEnteredInUserInteraction:")
-					}
-				}()
-				interaction := TKSmartCardUserInteractionFromID(interactionID)
-				fn(interaction)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.OldPINRequestedInUserInteraction != nil {
-		fn := config.OldPINRequestedInUserInteraction
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("oldPINRequestedInUserInteraction:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, interactionID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("TKSmartCardUserInteractionDelegate", "oldPINRequestedInUserInteraction:")
-					}
-				}()
-				interaction := TKSmartCardUserInteractionFromID(interactionID)
-				fn(interaction)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.NewPINRequestedInUserInteraction != nil {
-		fn := config.NewPINRequestedInUserInteraction
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("newPINRequestedInUserInteraction:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, interactionID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("TKSmartCardUserInteractionDelegate", "newPINRequestedInUserInteraction:")
-					}
-				}()
-				interaction := TKSmartCardUserInteractionFromID(interactionID)
-				fn(interaction)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.NewPINConfirmationRequestedInUserInteraction != nil {
-		fn := config.NewPINConfirmationRequestedInUserInteraction
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("newPINConfirmationRequestedInUserInteraction:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, interactionID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("TKSmartCardUserInteractionDelegate", "newPINConfirmationRequestedInUserInteraction:")
-					}
-				}()
-				interaction := TKSmartCardUserInteractionFromID(interactionID)
-				fn(interaction)
-				_delegateDone = true
-			},
-		})
-	}
-
-	nsObjectClass := objc.GetClass("NSObject")
-	proto := objc.GetProtocol("TKSmartCardUserInteractionDelegate")
-
-	var protocols []*objc.Protocol
-	if proto != nil {
-		protocols = append(protocols, proto)
-	}
-
-	cls, err := objc.RegisterClass(className, nsObjectClass, protocols, nil, methods)
+	instance, err := delegateClassTKSmartCardUserInteractionDelegate.New(&config, []bool{
+		config.CharacterEnteredInUserInteraction != nil,
+		config.CorrectionKeyPressedInUserInteraction != nil,
+		config.ValidationKeyPressedInUserInteraction != nil,
+		config.InvalidCharacterEnteredInUserInteraction != nil,
+		config.OldPINRequestedInUserInteraction != nil,
+		config.NewPINRequestedInUserInteraction != nil,
+		config.NewPINConfirmationRequestedInUserInteraction != nil,
+	})
 	if err != nil {
-		panic(fmt.Sprintf("NewTKSmartCardUserInteractionDelegate: RegisterClass %s: %v", className, err))
+		panic(fmt.Sprintf("NewTKSmartCardUserInteractionDelegate: %v", err))
 	}
-
-	instance := objc.ID(cls).Send(objc.RegisterName("alloc")).Send(objc.RegisterName("init"))
 	return TKSmartCardUserInteractionDelegateObjectFromID(instance)
 }
+
+// delegateClassTKSmartCardUserInteractionDelegate holds the Objective-C classes behind
+// [NewTKSmartCardUserInteractionDelegate]. Its methods are shared by every object and find the
+// object's [TKSmartCardUserInteractionDelegateConfig] with [objc.DelegateConfig].
+var delegateClassTKSmartCardUserInteractionDelegate = objc.NewDelegateClass("TKSmartCardUserInteractionDelegate",
+	objc.DelegateMethod{
+		Selector: "characterEnteredInUserInteraction:",
+		Fn: func(self objc.ID, _cmd objc.SEL, interactionID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*TKSmartCardUserInteractionDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.CharacterEnteredInUserInteraction == nil {
+				return
+			}
+			fn := _delegateConfig.CharacterEnteredInUserInteraction
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("TKSmartCardUserInteractionDelegate", "characterEnteredInUserInteraction:")
+				}
+			}()
+			interaction := TKSmartCardUserInteractionFromID(interactionID)
+			fn(interaction)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "correctionKeyPressedInUserInteraction:",
+		Fn: func(self objc.ID, _cmd objc.SEL, interactionID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*TKSmartCardUserInteractionDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.CorrectionKeyPressedInUserInteraction == nil {
+				return
+			}
+			fn := _delegateConfig.CorrectionKeyPressedInUserInteraction
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("TKSmartCardUserInteractionDelegate", "correctionKeyPressedInUserInteraction:")
+				}
+			}()
+			interaction := TKSmartCardUserInteractionFromID(interactionID)
+			fn(interaction)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "validationKeyPressedInUserInteraction:",
+		Fn: func(self objc.ID, _cmd objc.SEL, interactionID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*TKSmartCardUserInteractionDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.ValidationKeyPressedInUserInteraction == nil {
+				return
+			}
+			fn := _delegateConfig.ValidationKeyPressedInUserInteraction
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("TKSmartCardUserInteractionDelegate", "validationKeyPressedInUserInteraction:")
+				}
+			}()
+			interaction := TKSmartCardUserInteractionFromID(interactionID)
+			fn(interaction)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "invalidCharacterEnteredInUserInteraction:",
+		Fn: func(self objc.ID, _cmd objc.SEL, interactionID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*TKSmartCardUserInteractionDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.InvalidCharacterEnteredInUserInteraction == nil {
+				return
+			}
+			fn := _delegateConfig.InvalidCharacterEnteredInUserInteraction
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("TKSmartCardUserInteractionDelegate", "invalidCharacterEnteredInUserInteraction:")
+				}
+			}()
+			interaction := TKSmartCardUserInteractionFromID(interactionID)
+			fn(interaction)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "oldPINRequestedInUserInteraction:",
+		Fn: func(self objc.ID, _cmd objc.SEL, interactionID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*TKSmartCardUserInteractionDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.OldPINRequestedInUserInteraction == nil {
+				return
+			}
+			fn := _delegateConfig.OldPINRequestedInUserInteraction
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("TKSmartCardUserInteractionDelegate", "oldPINRequestedInUserInteraction:")
+				}
+			}()
+			interaction := TKSmartCardUserInteractionFromID(interactionID)
+			fn(interaction)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "newPINRequestedInUserInteraction:",
+		Fn: func(self objc.ID, _cmd objc.SEL, interactionID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*TKSmartCardUserInteractionDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.NewPINRequestedInUserInteraction == nil {
+				return
+			}
+			fn := _delegateConfig.NewPINRequestedInUserInteraction
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("TKSmartCardUserInteractionDelegate", "newPINRequestedInUserInteraction:")
+				}
+			}()
+			interaction := TKSmartCardUserInteractionFromID(interactionID)
+			fn(interaction)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "newPINConfirmationRequestedInUserInteraction:",
+		Fn: func(self objc.ID, _cmd objc.SEL, interactionID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*TKSmartCardUserInteractionDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.NewPINConfirmationRequestedInUserInteraction == nil {
+				return
+			}
+			fn := _delegateConfig.NewPINConfirmationRequestedInUserInteraction
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("TKSmartCardUserInteractionDelegate", "newPINConfirmationRequestedInUserInteraction:")
+				}
+			}()
+			interaction := TKSmartCardUserInteractionFromID(interactionID)
+			fn(interaction)
+			_delegateDone = true
+		},
+	},
+)

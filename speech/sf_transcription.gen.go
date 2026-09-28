@@ -83,6 +83,11 @@ func (sc SFTranscriptionClass) Alloc() SFTranscription {
 //
 //   - [SFTranscription.Segments]: An array of transcription segments that represent the parts of the transcription, as identified by the speech recognizer.
 //
+// # Deprecated
+//
+//   - [SFTranscription.AveragePauseDuration]: The average pause duration between words, measured in seconds.
+//   - [SFTranscription.SpeakingRate]: The number of words spoken per minute.
+//
 // See: https://developer.apple.com/documentation/Speech/SFTranscription
 type SFTranscription struct {
 	objectivec.Object
@@ -109,6 +114,11 @@ func SFTranscriptionFromID(id objc.ID) SFTranscription {
 //
 //   - [ISFTranscription.Segments]: An array of transcription segments that represent the parts of the transcription, as identified by the speech recognizer.
 //
+// # Deprecated
+//
+//   - [ISFTranscription.AveragePauseDuration]: The average pause duration between words, measured in seconds.
+//   - [ISFTranscription.SpeakingRate]: The number of words spoken per minute.
+//
 // See: https://developer.apple.com/documentation/Speech/SFTranscription
 type ISFTranscription interface {
 	objectivec.IObject
@@ -122,6 +132,13 @@ type ISFTranscription interface {
 
 	// An array of transcription segments that represent the parts of the transcription, as identified by the speech recognizer.
 	Segments() []SFTranscriptionSegment
+
+	// Topic: Deprecated
+
+	// The average pause duration between words, measured in seconds.
+	AveragePauseDuration() foundation.TimeInterval
+	// The number of words spoken per minute.
+	SpeakingRate() float64
 
 	EncodeWithCoder(coder foundation.INSCoder)
 }
@@ -143,6 +160,13 @@ func NewSFTranscription() SFTranscription {
 	class := getSFTranscriptionClass()
 	rv := objc.Send[SFTranscription](objc.ID(class.class), objc.Sel("new"))
 	return rv
+}
+
+// Deprecated: Use [NewSFTranscription] instead.
+//
+//go:fix inline
+func NewTranscription() SFTranscription {
+	return NewSFTranscription()
 }
 
 func (t SFTranscription) EncodeWithCoder(coder foundation.INSCoder) {
@@ -172,4 +196,20 @@ func (t SFTranscription) Segments() []SFTranscriptionSegment {
 	return objc.ConvertSlice(rv, func(id objc.ID) SFTranscriptionSegment {
 		return SFTranscriptionSegmentFromID(id)
 	})
+}
+
+// The average pause duration between words, measured in seconds.
+//
+// See: https://developer.apple.com/documentation/Speech/SFTranscription/averagePauseDuration
+func (t SFTranscription) AveragePauseDuration() foundation.TimeInterval {
+	rv := objc.Send[foundation.NSTimeInterval](t.ID, objc.Sel("averagePauseDuration"))
+	return foundation.TimeInterval(rv)
+}
+
+// The number of words spoken per minute.
+//
+// See: https://developer.apple.com/documentation/Speech/SFTranscription/speakingRate
+func (t SFTranscription) SpeakingRate() float64 {
+	rv := objc.Send[float64](t.ID, objc.Sel("speakingRate"))
+	return rv
 }

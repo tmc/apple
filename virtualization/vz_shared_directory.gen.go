@@ -120,6 +120,13 @@ func NewVZSharedDirectory() VZSharedDirectory {
 	return rv
 }
 
+// Deprecated: Use [NewVZSharedDirectory] instead.
+//
+//go:fix inline
+func NewSharedDirectory() VZSharedDirectory {
+	return NewVZSharedDirectory()
+}
+
 // Initialize with a host directory.
 //
 // url: A local file URL to expose to the guest.
@@ -130,10 +137,17 @@ func NewVZSharedDirectory() VZSharedDirectory {
 // # Discussion
 //
 // See: https://developer.apple.com/documentation/Virtualization/VZSharedDirectory/init(url:readOnly:)
-func NewSharedDirectoryWithURLReadOnly(url foundation.NSURL, readOnly bool) VZSharedDirectory {
+func NewVZSharedDirectoryWithURLReadOnly(url foundation.NSURL, readOnly bool) VZSharedDirectory {
 	instance := getVZSharedDirectoryClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithURL:readOnly:"), url, readOnly)
 	return VZSharedDirectoryFromID(rv)
+}
+
+// Deprecated: Use [NewVZSharedDirectoryWithURLReadOnly] instead.
+//
+//go:fix inline
+func NewSharedDirectoryWithURLReadOnly(url foundation.NSURL, readOnly bool) VZSharedDirectory {
+	return NewVZSharedDirectoryWithURLReadOnly(url, readOnly)
 }
 
 // Initialize with a host directory.

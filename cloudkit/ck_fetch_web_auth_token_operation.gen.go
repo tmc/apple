@@ -64,10 +64,11 @@ func (cc CKFetchWebAuthTokenOperationClass) Alloc() CKFetchWebAuthTokenOperation
 // This operation executes the handlers you provide on a background queue.
 // Tasks that need access to the main queue must redirect as appropriate.
 //
-// The operation calls [fetchWebAuthTokenCompletionBlock] after it executes to
-// provide the fetched token. Use the completion handler to perform
-// housekeeping tasks for the operation. It should also manage any failures,
-// whether due to an error or an explicit cancellation.
+// The operation calls
+// [CKFetchWebAuthTokenOperation.FetchWebAuthTokenCompletionBlock] after it
+// executes to provide the fetched token. Use the completion handler to
+// perform housekeeping tasks for the operation. It should also manage any
+// failures, whether due to an error or an explicit cancellation.
 //
 // CloudKit operations have a default QoS of [QualityOfService.default].
 // Operations with this service level are discretionary. The system schedules
@@ -86,13 +87,14 @@ func (cc CKFetchWebAuthTokenOperationClass) Alloc() CKFetchWebAuthTokenOperation
 //
 //   - [CKFetchWebAuthTokenOperation.APIToken]: The API token that allows access to an app’s container.
 //   - [CKFetchWebAuthTokenOperation.SetAPIToken]
+//   - [CKFetchWebAuthTokenOperation.FetchWebAuthTokenCompletionBlock]: The block to execute when the operation finishes.
+//   - [CKFetchWebAuthTokenOperation.SetFetchWebAuthTokenCompletionBlock]
 //
 // See: https://developer.apple.com/documentation/CloudKit/CKFetchWebAuthTokenOperation
 //
 // [Changing Access Controls on User Data]: https://developer.apple.com/documentation/CloudKit/changing-access-controls-on-user-data
 // [CloudKit Dashboard]: https://icloud.developer.apple.com
 // [QualityOfService.default]: https://developer.apple.com/documentation/Foundation/QualityOfService/default
-// [fetchWebAuthTokenCompletionBlock]: https://developer.apple.com/documentation/CloudKit/CKFetchWebAuthTokenOperation/fetchWebAuthTokenCompletionBlock
 // [qualityOfService]: https://developer.apple.com/documentation/Foundation/Operation/qualityOfService
 type CKFetchWebAuthTokenOperation struct {
 	CKDatabaseOperation
@@ -119,6 +121,8 @@ func CKFetchWebAuthTokenOperationFromID(id objc.ID) CKFetchWebAuthTokenOperation
 //
 //   - [ICKFetchWebAuthTokenOperation.APIToken]: The API token that allows access to an app’s container.
 //   - [ICKFetchWebAuthTokenOperation.SetAPIToken]
+//   - [ICKFetchWebAuthTokenOperation.FetchWebAuthTokenCompletionBlock]: The block to execute when the operation finishes.
+//   - [ICKFetchWebAuthTokenOperation.SetFetchWebAuthTokenCompletionBlock]
 //
 // See: https://developer.apple.com/documentation/CloudKit/CKFetchWebAuthTokenOperation
 type ICKFetchWebAuthTokenOperation interface {
@@ -134,6 +138,9 @@ type ICKFetchWebAuthTokenOperation interface {
 	// The API token that allows access to an app’s container.
 	APIToken() string
 	SetAPIToken(value string)
+	// The block to execute when the operation finishes.
+	FetchWebAuthTokenCompletionBlock() StringErrorHandler
+	SetFetchWebAuthTokenCompletionBlock(value StringErrorHandler)
 }
 
 // Init initializes the instance.
@@ -185,4 +192,30 @@ func (c CKFetchWebAuthTokenOperation) APIToken() string {
 }
 func (c CKFetchWebAuthTokenOperation) SetAPIToken(value string) {
 	objc.Send[struct{}](c.ID, objc.Sel("setAPIToken:"), objc.String(value))
+}
+
+// The block to execute when the operation finishes.
+//
+// # Discussion
+//
+// The closure returns no value and takes the following parameters:
+//
+// - If the operation is successful, the web authentication token; otherwise,
+// `nil`. - An error that contains information about a problem, or `nil` if
+// the system successfully fetches the token.
+//
+// The operation executes this closure only once. Your closure must be capable
+// of executing on a background thread, so any tasks that require access to
+// the main thread must dispatch accordingly.
+//
+// See: https://developer.apple.com/documentation/CloudKit/CKFetchWebAuthTokenOperation/fetchWebAuthTokenCompletionBlock
+func (c CKFetchWebAuthTokenOperation) FetchWebAuthTokenCompletionBlock() StringErrorHandler {
+	rv := objc.Send[objc.ID](c.ID, objc.Sel("fetchWebAuthTokenCompletionBlock"))
+	_ = rv
+	return nil
+}
+func (c CKFetchWebAuthTokenOperation) SetFetchWebAuthTokenCompletionBlock(value StringErrorHandler) {
+	block, cleanup := NewStringErrorBlock(value)
+	defer cleanup()
+	objc.Send[struct{}](c.ID, objc.Sel("setFetchWebAuthTokenCompletionBlock:"), block)
 }

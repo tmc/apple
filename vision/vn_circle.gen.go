@@ -135,6 +135,13 @@ func NewVNCircle() VNCircle {
 	return rv
 }
 
+// Deprecated: Use [NewVNCircle] instead.
+//
+//go:fix inline
+func NewCircle() VNCircle {
+	return NewVNCircle()
+}
+
 // Creates a circle with the specified center and diameter.
 //
 // center: The circle center.
@@ -142,10 +149,17 @@ func NewVNCircle() VNCircle {
 // diameter: The circle diameter.
 //
 // See: https://developer.apple.com/documentation/Vision/VNCircle/init(center:diameter:)
-func NewCircleWithCenterDiameter(center IVNPoint, diameter float64) VNCircle {
+func NewVNCircleWithCenterDiameter(center IVNPoint, diameter float64) VNCircle {
 	instance := getVNCircleClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCenter:diameter:"), center, diameter)
 	return VNCircleFromID(rv)
+}
+
+// Deprecated: Use [NewVNCircleWithCenterDiameter] instead.
+//
+//go:fix inline
+func NewCircleWithCenterDiameter(center IVNPoint, diameter float64) VNCircle {
+	return NewVNCircleWithCenterDiameter(center, diameter)
 }
 
 // Creates a circle with the specified center and radius.
@@ -155,17 +169,31 @@ func NewCircleWithCenterDiameter(center IVNPoint, diameter float64) VNCircle {
 // radius: The circle radius.
 //
 // See: https://developer.apple.com/documentation/Vision/VNCircle/init(center:radius:)
-func NewCircleWithCenterRadius(center IVNPoint, radius float64) VNCircle {
+func NewVNCircleWithCenterRadius(center IVNPoint, radius float64) VNCircle {
 	instance := getVNCircleClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCenter:radius:"), center, radius)
 	return VNCircleFromID(rv)
 }
 
+// Deprecated: Use [NewVNCircleWithCenterRadius] instead.
+//
+//go:fix inline
+func NewCircleWithCenterRadius(center IVNPoint, radius float64) VNCircle {
+	return NewVNCircleWithCenterRadius(center, radius)
+}
+
 // See: https://developer.apple.com/documentation/Vision/VNCircle/init(coder:)
-func NewCircleWithCoder(coder foundation.INSCoder) VNCircle {
+func NewVNCircleWithCoder(coder foundation.INSCoder) VNCircle {
 	instance := getVNCircleClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return VNCircleFromID(rv)
+}
+
+// Deprecated: Use [NewVNCircleWithCoder] instead.
+//
+//go:fix inline
+func NewCircleWithCoder(coder foundation.INSCoder) VNCircle {
+	return NewVNCircleWithCoder(coder)
 }
 
 // Creates a circle with the specified center and radius.

@@ -96,3 +96,10 @@ func NewVZVirtioEntropyDeviceConfiguration() VZVirtioEntropyDeviceConfiguration 
 	rv := objc.Send[VZVirtioEntropyDeviceConfiguration](objc.ID(class.class), objc.Sel("new"))
 	return rv
 }
+
+// Deprecated: Use [NewVZVirtioEntropyDeviceConfiguration] instead.
+//
+//go:fix inline
+func NewVirtioEntropyDeviceConfiguration() VZVirtioEntropyDeviceConfiguration {
+	return NewVZVirtioEntropyDeviceConfiguration()
+}

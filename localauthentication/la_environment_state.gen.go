@@ -102,6 +102,13 @@ func NewLAEnvironmentState() LAEnvironmentState {
 	return rv
 }
 
+// Deprecated: Use [NewLAEnvironmentState] instead.
+//
+//go:fix inline
+func NewEnvironmentState() LAEnvironmentState {
+	return NewLAEnvironmentState()
+}
+
 // # Discussion
 //
 // Information about all authentication mechanisms.

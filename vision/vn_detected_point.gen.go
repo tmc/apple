@@ -101,11 +101,25 @@ func NewVNDetectedPoint() VNDetectedPoint {
 	return rv
 }
 
+// Deprecated: Use [NewVNDetectedPoint] instead.
+//
+//go:fix inline
+func NewDetectedPoint() VNDetectedPoint {
+	return NewVNDetectedPoint()
+}
+
 // See: https://developer.apple.com/documentation/Vision/VNPoint/init(coder:)
-func NewDetectedPointWithCoder(coder foundation.INSCoder) VNDetectedPoint {
+func NewVNDetectedPointWithCoder(coder foundation.INSCoder) VNDetectedPoint {
 	instance := getVNDetectedPointClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return VNDetectedPointFromID(rv)
+}
+
+// Deprecated: Use [NewVNDetectedPointWithCoder] instead.
+//
+//go:fix inline
+func NewDetectedPointWithCoder(coder foundation.INSCoder) VNDetectedPoint {
+	return NewVNDetectedPointWithCoder(coder)
 }
 
 // Creates a point object from the specified Core Graphics point.
@@ -113,10 +127,17 @@ func NewDetectedPointWithCoder(coder foundation.INSCoder) VNDetectedPoint {
 // location: The Core Graphics point.
 //
 // See: https://developer.apple.com/documentation/Vision/VNPoint/init(location:)
-func NewDetectedPointWithLocation(location corefoundation.CGPoint) VNDetectedPoint {
+func NewVNDetectedPointWithLocation(location corefoundation.CGPoint) VNDetectedPoint {
 	instance := getVNDetectedPointClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithLocation:"), location)
 	return VNDetectedPointFromID(rv)
+}
+
+// Deprecated: Use [NewVNDetectedPointWithLocation] instead.
+//
+//go:fix inline
+func NewDetectedPointWithLocation(location corefoundation.CGPoint) VNDetectedPoint {
+	return NewVNDetectedPointWithLocation(location)
 }
 
 // Creates a point object with the specified coordinates.
@@ -126,10 +147,17 @@ func NewDetectedPointWithLocation(location corefoundation.CGPoint) VNDetectedPoi
 // y: The y-coordinate value.
 //
 // See: https://developer.apple.com/documentation/Vision/VNPoint/init(x:y:)
-func NewDetectedPointWithXY(x float64, y float64) VNDetectedPoint {
+func NewVNDetectedPointWithXY(x float64, y float64) VNDetectedPoint {
 	instance := getVNDetectedPointClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithX:y:"), x, y)
 	return VNDetectedPointFromID(rv)
+}
+
+// Deprecated: Use [NewVNDetectedPointWithXY] instead.
+//
+//go:fix inline
+func NewDetectedPointWithXY(x float64, y float64) VNDetectedPoint {
+	return NewVNDetectedPointWithXY(x, y)
 }
 
 // A confidence score that indicates the detected point’s accuracy.

@@ -119,15 +119,29 @@ func NewVZGenericMachineIdentifier() VZGenericMachineIdentifier {
 	return rv
 }
 
+// Deprecated: Use [NewVZGenericMachineIdentifier] instead.
+//
+//go:fix inline
+func NewGenericMachineIdentifier() VZGenericMachineIdentifier {
+	return NewVZGenericMachineIdentifier()
+}
+
 // Creates a new unique identifier for a VM with the provided data.
 //
 // dataRepresentation: A data object that describes the machine identifier.
 //
 // See: https://developer.apple.com/documentation/Virtualization/VZGenericMachineIdentifier/init(dataRepresentation:)
-func NewGenericMachineIdentifierWithDataRepresentation(dataRepresentation foundation.NSData) VZGenericMachineIdentifier {
+func NewVZGenericMachineIdentifierWithDataRepresentation(dataRepresentation foundation.NSData) VZGenericMachineIdentifier {
 	instance := getVZGenericMachineIdentifierClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDataRepresentation:"), dataRepresentation)
 	return VZGenericMachineIdentifierFromID(rv)
+}
+
+// Deprecated: Use [NewVZGenericMachineIdentifierWithDataRepresentation] instead.
+//
+//go:fix inline
+func NewGenericMachineIdentifierWithDataRepresentation(dataRepresentation foundation.NSData) VZGenericMachineIdentifier {
+	return NewVZGenericMachineIdentifierWithDataRepresentation(dataRepresentation)
 }
 
 // Creates a new unique identifier for a VM with the provided data.

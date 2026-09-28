@@ -56,20 +56,20 @@ func (cc CKDiscoverAllUserIdentitiesOperationClass) Alloc() CKDiscoverAllUserIde
 // to fetch the corresponding Contact record from the database.
 //
 // Before CloudKit can return a user’s identity, you must ask for their
-// permission by calling
-// [CKContainer.RequestApplicationPermissionCompletionHandler]. Do this as
-// part of any onboarding where you can highlight the benefits of being
-// discoverable within the context of your app.
+// permission by calling [requestApplicationPermission(_:completionHandler:)].
+// Do this as part of any onboarding where you can highlight the benefits of
+// being discoverable within the context of your app.
 //
 // The operation executes the handlers you provide on an internal queue it
 // manages. You must provide handlers capable of executing on a background
 // queue. Tasks that need access to the main queue must redirect as
 // appropriate.
 //
-// The operation calls [discoverAllUserIdentitiesCompletionBlock] after it
-// executes and returns results. Use the completion handler to perform
-// housekeeping tasks for the operation. It should also manage any failures,
-// whether due to an error or an explicit cancellation.
+// The operation calls
+// [CKDiscoverAllUserIdentitiesOperation.DiscoverAllUserIdentitiesCompletionBlock]
+// after it executes and returns results. Use the completion handler to
+// perform housekeeping tasks for the operation. It should also manage any
+// failures, whether due to an error or an explicit cancellation.
 //
 // CloudKit operations have a default QoS of [QualityOfService.default].
 // Operations with this service level are discretionary. The system schedules
@@ -84,12 +84,14 @@ func (cc CKDiscoverAllUserIdentitiesOperationClass) Alloc() CKDiscoverAllUserIde
 //
 //   - [CKDiscoverAllUserIdentitiesOperation.UserIdentityDiscoveredBlock]: The closure to execute for each user identity.
 //   - [CKDiscoverAllUserIdentitiesOperation.SetUserIdentityDiscoveredBlock]
+//   - [CKDiscoverAllUserIdentitiesOperation.DiscoverAllUserIdentitiesCompletionBlock]: The closure to execute when the operation finishes.
+//   - [CKDiscoverAllUserIdentitiesOperation.SetDiscoverAllUserIdentitiesCompletionBlock]
 //
 // See: https://developer.apple.com/documentation/CloudKit/CKDiscoverAllUserIdentitiesOperation
 //
 // [QualityOfService.default]: https://developer.apple.com/documentation/Foundation/QualityOfService/default
-// [discoverAllUserIdentitiesCompletionBlock]: https://developer.apple.com/documentation/CloudKit/CKDiscoverAllUserIdentitiesOperation/discoverAllUserIdentitiesCompletionBlock
 // [qualityOfService]: https://developer.apple.com/documentation/Foundation/Operation/qualityOfService
+// [requestApplicationPermission(_:completionHandler:)]: https://developer.apple.com/documentation/CloudKit/CKContainer/requestApplicationPermission(_:completionHandler:)
 type CKDiscoverAllUserIdentitiesOperation struct {
 	CKOperation
 }
@@ -111,6 +113,8 @@ func CKDiscoverAllUserIdentitiesOperationFromID(id objc.ID) CKDiscoverAllUserIde
 //
 //   - [ICKDiscoverAllUserIdentitiesOperation.UserIdentityDiscoveredBlock]: The closure to execute for each user identity.
 //   - [ICKDiscoverAllUserIdentitiesOperation.SetUserIdentityDiscoveredBlock]
+//   - [ICKDiscoverAllUserIdentitiesOperation.DiscoverAllUserIdentitiesCompletionBlock]: The closure to execute when the operation finishes.
+//   - [ICKDiscoverAllUserIdentitiesOperation.SetDiscoverAllUserIdentitiesCompletionBlock]
 //
 // See: https://developer.apple.com/documentation/CloudKit/CKDiscoverAllUserIdentitiesOperation
 type ICKDiscoverAllUserIdentitiesOperation interface {
@@ -121,6 +125,9 @@ type ICKDiscoverAllUserIdentitiesOperation interface {
 	// The closure to execute for each user identity.
 	UserIdentityDiscoveredBlock() CKUserIdentityHandler
 	SetUserIdentityDiscoveredBlock(value CKUserIdentityHandler)
+	// The closure to execute when the operation finishes.
+	DiscoverAllUserIdentitiesCompletionBlock() ErrorHandler
+	SetDiscoverAllUserIdentitiesCompletionBlock(value ErrorHandler)
 }
 
 // Init initializes the instance.
@@ -167,4 +174,31 @@ func (c CKDiscoverAllUserIdentitiesOperation) SetUserIdentityDiscoveredBlock(val
 	block, cleanup := NewCKUserIdentityBlock(value)
 	defer cleanup()
 	objc.Send[struct{}](c.ID, objc.Sel("setUserIdentityDiscoveredBlock:"), block)
+}
+
+// The closure to execute when the operation finishes.
+//
+// # Discussion
+//
+// The closure doesn’t return a value and takes the following parameter:
+//
+// - An error if a problem occurs, or `nil` if CloudKit successfully fetches
+// the user identities.
+//
+// This closure executes only once, after all of the individual discovery
+// closures finish. The closure executes serially with respect to the
+// operation’s other closures. If you intend to use this closure to process
+// results, update the property’s value before you execute the operation or
+// submit it to a queue.
+//
+// See: https://developer.apple.com/documentation/CloudKit/CKDiscoverAllUserIdentitiesOperation/discoverAllUserIdentitiesCompletionBlock
+func (c CKDiscoverAllUserIdentitiesOperation) DiscoverAllUserIdentitiesCompletionBlock() ErrorHandler {
+	rv := objc.Send[objc.ID](c.ID, objc.Sel("discoverAllUserIdentitiesCompletionBlock"))
+	_ = rv
+	return nil
+}
+func (c CKDiscoverAllUserIdentitiesOperation) SetDiscoverAllUserIdentitiesCompletionBlock(value ErrorHandler) {
+	block, cleanup := NewErrorBlock(value)
+	defer cleanup()
+	objc.Send[struct{}](c.ID, objc.Sel("setDiscoverAllUserIdentitiesCompletionBlock:"), block)
 }

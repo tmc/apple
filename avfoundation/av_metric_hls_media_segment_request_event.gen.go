@@ -87,13 +87,13 @@ type IAVMetricHLSMediaSegmentRequestEvent interface {
 
 	// Topic: Inspecting the event
 
-	ByteRange() foundation.NSRange
+	ByteRange() foundation.Range
 	IndexFileURL() foundation.NSURL
 	IsMapSegment() bool
 	MediaResourceRequestEvent() IAVMetricMediaResourceRequestEvent
 	MediaType() AVMediaType
 	// Returns the duration of segment in seconds.
-	SegmentDuration() foundation.NSTimeInterval
+	SegmentDuration() foundation.TimeInterval
 	Url() foundation.NSURL
 }
 
@@ -116,17 +116,31 @@ func NewAVMetricHLSMediaSegmentRequestEvent() AVMetricHLSMediaSegmentRequestEven
 	return rv
 }
 
+// Deprecated: Use [NewAVMetricHLSMediaSegmentRequestEvent] instead.
+//
+//go:fix inline
+func NewMetricHLSMediaSegmentRequestEvent() AVMetricHLSMediaSegmentRequestEvent {
+	return NewAVMetricHLSMediaSegmentRequestEvent()
+}
+
 // See: https://developer.apple.com/documentation/AVFoundation/AVMetricEvent/init(coder:)
-func NewMetricHLSMediaSegmentRequestEventWithCoder(coder foundation.INSCoder) AVMetricHLSMediaSegmentRequestEvent {
+func NewAVMetricHLSMediaSegmentRequestEventWithCoder(coder foundation.INSCoder) AVMetricHLSMediaSegmentRequestEvent {
 	instance := getAVMetricHLSMediaSegmentRequestEventClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return AVMetricHLSMediaSegmentRequestEventFromID(rv)
 }
 
+// Deprecated: Use [NewAVMetricHLSMediaSegmentRequestEventWithCoder] instead.
+//
+//go:fix inline
+func NewMetricHLSMediaSegmentRequestEventWithCoder(coder foundation.INSCoder) AVMetricHLSMediaSegmentRequestEvent {
+	return NewAVMetricHLSMediaSegmentRequestEventWithCoder(coder)
+}
+
 // See: https://developer.apple.com/documentation/AVFoundation/AVMetricHLSMediaSegmentRequestEvent/byteRange
-func (m AVMetricHLSMediaSegmentRequestEvent) ByteRange() foundation.NSRange {
+func (m AVMetricHLSMediaSegmentRequestEvent) ByteRange() foundation.Range {
 	rv := objc.Send[foundation.NSRange](m.ID, objc.Sel("byteRange"))
-	return foundation.NSRange(rv)
+	return foundation.Range(rv)
 }
 
 // See: https://developer.apple.com/documentation/AVFoundation/AVMetricHLSMediaSegmentRequestEvent/indexFileURL
@@ -156,13 +170,13 @@ func (m AVMetricHLSMediaSegmentRequestEvent) MediaType() AVMediaType {
 // Returns the duration of segment in seconds.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVMetricHLSMediaSegmentRequestEvent/segmentDuration
-func (m AVMetricHLSMediaSegmentRequestEvent) SegmentDuration() foundation.NSTimeInterval {
+func (m AVMetricHLSMediaSegmentRequestEvent) SegmentDuration() foundation.TimeInterval {
 	rv := objc.Send[foundation.NSTimeInterval](m.ID, objc.Sel("segmentDuration"))
-	return foundation.NSTimeInterval(rv)
+	return foundation.TimeInterval(rv)
 }
 
 // See: https://developer.apple.com/documentation/AVFoundation/AVMetricHLSMediaSegmentRequestEvent/url
 func (m AVMetricHLSMediaSegmentRequestEvent) Url() foundation.NSURL {
-	rv := objc.Send[objc.ID](m.ID, objc.Sel("URL"))
+	rv := objc.Send[objc.ID](m.ID, objc.Sel("url"))
 	return foundation.NSURLFromID(objc.ID(rv))
 }

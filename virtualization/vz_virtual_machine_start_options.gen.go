@@ -84,3 +84,10 @@ func NewVZVirtualMachineStartOptions() VZVirtualMachineStartOptions {
 	rv := objc.Send[VZVirtualMachineStartOptions](objc.ID(class.class), objc.Sel("new"))
 	return rv
 }
+
+// Deprecated: Use [NewVZVirtualMachineStartOptions] instead.
+//
+//go:fix inline
+func NewVirtualMachineStartOptions() VZVirtualMachineStartOptions {
+	return NewVZVirtualMachineStartOptions()
+}

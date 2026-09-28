@@ -84,7 +84,8 @@ func (ac AVCapturePhotoOutputClass) Alloc() AVCapturePhotoOutput {
 //
 // Enabling certain photo features (Live Photo capture and high resolution
 // capture) requires a reconfiguration of the capture render pipeline. To opt
-// into these features, set the [isHighResolutionCaptureEnabled],
+// into these features, set the
+// [AVCapturePhotoOutput.HighResolutionCaptureEnabled],
 // [AVCapturePhotoOutput.LivePhotoCaptureEnabled], and
 // [AVCapturePhotoOutput.LivePhotoAutoTrimmingEnabled] properties before
 // calling your [AVCaptureSession] object’s [AVCaptureSession.StartRunning]
@@ -175,9 +176,6 @@ func (ac AVCapturePhotoOutputClass) Alloc() AVCapturePhotoOutput {
 //   - [AVCapturePhotoOutput.SetMaxPhotoQualityPrioritization]
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVCapturePhotoOutput
-//
-// [AVCaptureStillImageOutput]: https://developer.apple.com/documentation/AVFoundation/AVCaptureStillImageOutput
-// [isHighResolutionCaptureEnabled]: https://developer.apple.com/documentation/AVFoundation/AVCapturePhotoOutput/isHighResolutionCaptureEnabled
 type AVCapturePhotoOutput struct {
 	AVCaptureOutput
 }
@@ -338,6 +336,9 @@ type IAVCapturePhotoOutput interface {
 	MaxPhotoQualityPrioritization() AVCapturePhotoQualityPrioritization
 	SetMaxPhotoQualityPrioritization(value AVCapturePhotoQualityPrioritization)
 
+	// A Boolean value that specifies whether to configure the capture pipeline for high resolution still image capture.
+	IsHighResolutionCaptureEnabled() bool
+	SetHighResolutionCaptureEnabled(value bool)
 	// Returns the list of uncompressed pixel formats supported for photo data in the specified file type.
 	SupportedPhotoPixelFormatTypesForFileType(fileType AVFileType) []foundation.NSNumber
 }
@@ -359,6 +360,13 @@ func NewAVCapturePhotoOutput() AVCapturePhotoOutput {
 	class := getAVCapturePhotoOutputClass()
 	rv := objc.Send[AVCapturePhotoOutput](objc.ID(class.class), objc.Sel("new"))
 	return rv
+}
+
+// Deprecated: Use [NewAVCapturePhotoOutput] instead.
+//
+//go:fix inline
+func NewCapturePhotoOutput() AVCapturePhotoOutput {
+	return NewAVCapturePhotoOutput()
 }
 
 // Initiates a photo capture using the specified settings.
@@ -766,4 +774,38 @@ func (c AVCapturePhotoOutput) MaxPhotoQualityPrioritization() AVCapturePhotoQual
 }
 func (c AVCapturePhotoOutput) SetMaxPhotoQualityPrioritization(value AVCapturePhotoQualityPrioritization) {
 	objc.Send[struct{}](c.ID, objc.Sel("setMaxPhotoQualityPrioritization:"), value)
+}
+
+// A Boolean value that specifies whether to configure the capture pipeline
+// for high resolution still image capture.
+//
+// # Discussion
+//
+// Some capture formats support output of still images at a resolution higher
+// than the resolution they use for live preview and video capture (see the
+// [AVCaptureDeviceFormat]
+// [AVCaptureDeviceFormat.HighResolutionStillImageDimensions] property). Under
+// some conditions, a capture session needs to set up its internal rendering
+// pipeline differently to support high resolution still image capture.
+//
+// If you intend to take high resolution still images at all, set this
+// property to before calling the [AVCaptureSession]
+// [AVCaptureSession.StartRunning] method. Changing this property while the
+// session is running requires a lengthy reconfiguration of the capture render
+// pipeline: Live Photo captures in progress will end immediately, unfulfilled
+// photo requests will abort, and video preview will temporarily freeze.
+//
+// You must enable this option before initiating a photo capture with the
+// [AVCapturePhotoSettings.HighResolutionPhotoEnabled] property of your photo
+// settings object set to true. However, after you’ve enabled this option,
+// you are free to issue photo capture requests with any
+// [AVCapturePhotoSettings.HighResolutionPhotoEnabled] setting.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVCapturePhotoOutput/isHighResolutionCaptureEnabled
+func (c AVCapturePhotoOutput) IsHighResolutionCaptureEnabled() bool {
+	rv := objc.Send[bool](c.ID, objc.Sel("isHighResolutionCaptureEnabled"))
+	return rv
+}
+func (c AVCapturePhotoOutput) SetHighResolutionCaptureEnabled(value bool) {
+	objc.Send[struct{}](c.ID, objc.Sel("setHighResolutionCaptureEnabled:"), value)
 }

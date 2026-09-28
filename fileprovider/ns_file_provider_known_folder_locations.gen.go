@@ -121,6 +121,13 @@ func NewNSFileProviderKnownFolderLocations() NSFileProviderKnownFolderLocations 
 	return rv
 }
 
+// Deprecated: Use [NewNSFileProviderKnownFolderLocations] instead.
+//
+//go:fix inline
+func NewFileProviderKnownFolderLocations() NSFileProviderKnownFolderLocations {
+	return NewNSFileProviderKnownFolderLocations()
+}
+
 // See: https://developer.apple.com/documentation/FileProvider/NSFileProviderKnownFolderLocations/desktopLocation
 func (f NSFileProviderKnownFolderLocations) DesktopLocation() INSFileProviderKnownFolderLocation {
 	rv := objc.Send[objc.ID](f.ID, objc.Sel("desktopLocation"))

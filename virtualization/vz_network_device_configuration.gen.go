@@ -115,6 +115,13 @@ func NewVZNetworkDeviceConfiguration() VZNetworkDeviceConfiguration {
 	return rv
 }
 
+// Deprecated: Use [NewVZNetworkDeviceConfiguration] instead.
+//
+//go:fix inline
+func NewNetworkDeviceConfiguration() VZNetworkDeviceConfiguration {
+	return NewVZNetworkDeviceConfiguration()
+}
+
 // The object that defines how the virtual network device communicates with
 // the host system.
 //

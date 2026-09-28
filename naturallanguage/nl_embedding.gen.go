@@ -169,6 +169,13 @@ func NewNLEmbedding() NLEmbedding {
 	return rv
 }
 
+// Deprecated: Use [NewNLEmbedding] instead.
+//
+//go:fix inline
+func NewEmbedding() NLEmbedding {
+	return NewNLEmbedding()
+}
+
 // Creates a word embedding from a model file.
 //
 // url: The location of the .`mlmodel` file that contains a word embedding.
@@ -181,7 +188,7 @@ func NewNLEmbedding() NLEmbedding {
 // See: https://developer.apple.com/documentation/NaturalLanguage/NLEmbedding/init(contentsOf:)
 //
 // [MLWordEmbedding]: https://developer.apple.com/documentation/CreateML/MLWordEmbedding
-func NewEmbeddingWithContentsOfURLError(url foundation.NSURL) (NLEmbedding, error) {
+func NewNLEmbeddingWithContentsOfURLError(url foundation.NSURL) (NLEmbedding, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](objc.ID(getNLEmbeddingClass().class), objc.Sel("embeddingWithContentsOfURL:error:"), url, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
@@ -192,6 +199,13 @@ func NewEmbeddingWithContentsOfURLError(url foundation.NSURL) (NLEmbedding, erro
 		return NLEmbedding{}, objc.ErrInitFailed
 	}
 	return NLEmbeddingFromID(rv), nil
+}
+
+// Deprecated: Use [NewNLEmbeddingWithContentsOfURLError] instead.
+//
+//go:fix inline
+func NewEmbeddingWithContentsOfURLError(url foundation.NSURL) (NLEmbedding, error) {
+	return NewNLEmbeddingWithContentsOfURLError(url)
 }
 
 // Requests a Boolean value that indicates whether the term is in the

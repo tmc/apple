@@ -194,7 +194,7 @@ func bake(inputPath, outputPath string, fadeIn, fadeOut float64) error {
 
 	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
 	defer cancel()
-	if err := writer.FinishWritingSync(ctx); err != nil {
+	if err := writer.FinishWriting(ctx); err != nil {
 		return fmt.Errorf("finish writing: %w", err)
 	}
 
@@ -242,7 +242,7 @@ func buildFadeMix(track avfoundation.AVAssetTrack, fadeIn, fadeOut, totalDuratio
 	}
 
 	mix := avfoundation.NewAVMutableAudioMix()
-	mix.SetInputParameters(foundation.NewArrayWithObject(params))
+	mix.SetInputParameters([]avfoundation.AVAudioMixInputParameters{params.AVAudioMixInputParameters})
 	return mix
 }
 

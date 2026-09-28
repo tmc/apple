@@ -119,6 +119,13 @@ func NewAVCaptionRendererScene() AVCaptionRendererScene {
 	return rv
 }
 
+// Deprecated: Use [NewAVCaptionRendererScene] instead.
+//
+//go:fix inline
+func NewCaptionRendererScene() AVCaptionRendererScene {
+	return NewAVCaptionRendererScene()
+}
+
 // The time range during which the system doesn’t modify the scene.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVCaptionRenderer/Scene/timeRange

@@ -86,14 +86,28 @@ func NewAVAssetVariantQualifier() AVAssetVariantQualifier {
 	return rv
 }
 
+// Deprecated: Use [NewAVAssetVariantQualifier] instead.
+//
+//go:fix inline
+func NewAssetVariantQualifier() AVAssetVariantQualifier {
+	return NewAVAssetVariantQualifier()
+}
+
 // Creates a variant qualifier with a predicate.
 //
 // predicate: A predicate to find a particular asset variant.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVAssetVariantQualifier/init(predicate:)
-func NewAssetVariantQualifierWithPredicate(predicate foundation.NSPredicate) AVAssetVariantQualifier {
+func NewAVAssetVariantQualifierWithPredicate(predicate foundation.NSPredicate) AVAssetVariantQualifier {
 	rv := objc.Send[objc.ID](objc.ID(getAVAssetVariantQualifierClass().class), objc.Sel("assetVariantQualifierWithPredicate:"), predicate)
 	return AVAssetVariantQualifierFromID(rv)
+}
+
+// Deprecated: Use [NewAVAssetVariantQualifierWithPredicate] instead.
+//
+//go:fix inline
+func NewAssetVariantQualifierWithPredicate(predicate foundation.NSPredicate) AVAssetVariantQualifier {
+	return NewAVAssetVariantQualifierWithPredicate(predicate)
 }
 
 // Creates a variant qualifier with an asset variant.
@@ -101,9 +115,16 @@ func NewAssetVariantQualifierWithPredicate(predicate foundation.NSPredicate) AVA
 // variant: The asset variant for the qualifier.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVAssetVariantQualifier/init(variant:)
-func NewAssetVariantQualifierWithVariant(variant IAVAssetVariant) AVAssetVariantQualifier {
+func NewAVAssetVariantQualifierWithVariant(variant IAVAssetVariant) AVAssetVariantQualifier {
 	rv := objc.Send[objc.ID](objc.ID(getAVAssetVariantQualifierClass().class), objc.Sel("assetVariantQualifierWithVariant:"), variant)
 	return AVAssetVariantQualifierFromID(rv)
+}
+
+// Deprecated: Use [NewAVAssetVariantQualifierWithVariant] instead.
+//
+//go:fix inline
+func NewAssetVariantQualifierWithVariant(variant IAVAssetVariant) AVAssetVariantQualifier {
+	return NewAVAssetVariantQualifierWithVariant(variant)
 }
 
 // Creates a predicate for audio sample rate.

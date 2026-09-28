@@ -24,7 +24,7 @@
 // # Playback
 //
 //   - [Media playback]: Manage the playback of media assets and interstitial content, independent of how you present that content in your interface. ([AVPlayer], [AVPlayerItem], [AVPlayerItemTrack], [AVQueuePlayer], [AVPlayerLooper])
-//   - [Offline playback and storage]: Download streamed content to disk to allow offline playback, and define policies to automatically remove downloaded assets. ([AVAssetDownloadURLSession], [AVAssetDownloadTask], [AVAssetDownloadStorageManager], [AVAssetDownloadStorageManagementPolicy], [AVMutableAssetDownloadStorageManagementPolicy])
+//   - [Offline playback and storage]: Download streamed content to disk to allow offline playback, and define policies to automatically remove downloaded assets. ([AVAssetDownloadURLSession], [AVAssetDownloadTask], [AVAggregateAssetDownloadTask], [AVAssetDownloadStorageManager], [AVAssetDownloadStorageManagementPolicy])
 //   - [Streaming and AirPlay]: Stream content wirelessly to other devices using AirPlay, and handle requests involving FairPlay-protected assets. ([AVRouteDetector], [AVAssetResourceLoader], [AVAssetResourceLoaderDelegate], [AVAssetResourceLoadingRequest], [AVAssetResourceRenewalRequest])
 //   - [Sample buffer playback]: Create custom controllers to play and synchronize the timing of sample buffer streams. ([AVSampleBufferRequest], [AVSampleBufferGenerator], [AVSampleBufferGeneratorBatch], [AVQueuedSampleBufferRendering], [AVSampleBufferRenderSynchronizer])
 //
@@ -57,8 +57,8 @@
 //   - [AVCaptureDevice] - An object that represents a hardware or virtual capture device like a camera or microphone.
 //   - [AVPlayerItem] - An object that models the timing and presentation state of an asset during playback.
 //   - [AVCapturePhotoOutput] - A capture output for still image, Live Photos, and other photography workflows.
-//   - [AVCaptureDeviceFormat] - A class that defines media formats and capture settings that capture devices support.
 //   - [AVPlayer] - An object that provides the interface to control the player’s transport behavior.
+//   - [AVCaptureDeviceFormat] - A class that defines media formats and capture settings that capture devices support.
 //   - [AVMutableMovie] - A mutable object that represents an audiovisual container that conforms to the QuickTime movie file format or a related format like MPEG-4.
 //   - [AVMutableMovieTrack] - A mutable track that conforms to the QuickTime or ISO base media file format.
 //   - [AVCaptureSession] - An object that configures capture behavior and coordinates the flow of data from input devices to capture outputs.
@@ -101,7 +101,6 @@ import (
 // shared cache as bundles.
 var frameworkPaths = []string{
 	"/System/Library/Frameworks/AVFoundation.framework/AVFoundation",
-	"/usr/lib/libAVFoundation.dylib",
 }
 
 // frameworkHandle is the handle to the loaded framework.

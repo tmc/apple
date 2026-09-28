@@ -122,6 +122,13 @@ func NewAVFrameRateRange() AVFrameRateRange {
 	return rv
 }
 
+// Deprecated: Use [NewAVFrameRateRange] instead.
+//
+//go:fix inline
+func NewFrameRateRange() AVFrameRateRange {
+	return NewAVFrameRateRange()
+}
+
 // The maximum frame duration supported by the range.
 //
 // # Discussion

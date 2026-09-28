@@ -85,9 +85,23 @@ func NewAVMetricPlayerItemSeekEvent() AVMetricPlayerItemSeekEvent {
 	return rv
 }
 
+// Deprecated: Use [NewAVMetricPlayerItemSeekEvent] instead.
+//
+//go:fix inline
+func NewMetricPlayerItemSeekEvent() AVMetricPlayerItemSeekEvent {
+	return NewAVMetricPlayerItemSeekEvent()
+}
+
 // See: https://developer.apple.com/documentation/AVFoundation/AVMetricEvent/init(coder:)
-func NewMetricPlayerItemSeekEventWithCoder(coder foundation.INSCoder) AVMetricPlayerItemSeekEvent {
+func NewAVMetricPlayerItemSeekEventWithCoder(coder foundation.INSCoder) AVMetricPlayerItemSeekEvent {
 	instance := getAVMetricPlayerItemSeekEventClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return AVMetricPlayerItemSeekEventFromID(rv)
+}
+
+// Deprecated: Use [NewAVMetricPlayerItemSeekEventWithCoder] instead.
+//
+//go:fix inline
+func NewMetricPlayerItemSeekEventWithCoder(coder foundation.INSCoder) AVMetricPlayerItemSeekEvent {
+	return NewAVMetricPlayerItemSeekEventWithCoder(coder)
 }

@@ -111,6 +111,13 @@ func NewICScannerFeatureRange() ICScannerFeatureRange {
 	return rv
 }
 
+// Deprecated: Use [NewICScannerFeatureRange] instead.
+//
+//go:fix inline
+func NewScannerFeatureRange() ICScannerFeatureRange {
+	return NewICScannerFeatureRange()
+}
+
 // See: https://developer.apple.com/documentation/ImageCaptureCore/ICScannerFeatureRange/currentValue
 func (s ICScannerFeatureRange) CurrentValue() float64 {
 	rv := objc.Send[float64](s.ID, objc.Sel("currentValue"))

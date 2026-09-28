@@ -90,3 +90,10 @@ func NewVZPlatformConfiguration() VZPlatformConfiguration {
 	rv := objc.Send[VZPlatformConfiguration](objc.ID(class.class), objc.Sel("new"))
 	return rv
 }
+
+// Deprecated: Use [NewVZPlatformConfiguration] instead.
+//
+//go:fix inline
+func NewPlatformConfiguration() VZPlatformConfiguration {
+	return NewVZPlatformConfiguration()
+}

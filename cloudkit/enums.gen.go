@@ -39,6 +39,7 @@ func (e CKAccountStatus) String() string {
 	}
 }
 
+// Deprecated: Deprecated since macOS 14.0. No longer supported. Please see Sharing CloudKit Data with Other iCloud Users.
 // See: https://developer.apple.com/documentation/CloudKit/CKContainer/ApplicationPermissionStatus
 type CKApplicationPermissionStatus int
 

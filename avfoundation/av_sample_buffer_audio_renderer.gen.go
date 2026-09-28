@@ -212,6 +212,13 @@ func NewAVSampleBufferAudioRenderer() AVSampleBufferAudioRenderer {
 	return rv
 }
 
+// Deprecated: Use [NewAVSampleBufferAudioRenderer] instead.
+//
+//go:fix inline
+func NewSampleBufferAudioRenderer() AVSampleBufferAudioRenderer {
+	return NewAVSampleBufferAudioRenderer()
+}
+
 // Flushes queued sample buffers with presentation time stamps later than or
 // equal to the specified time.
 //
@@ -238,10 +245,11 @@ func NewAVSampleBufferAudioRenderer() AVSampleBufferAudioRenderer {
 // because the source time was too close to (or earlier than) the current time
 // or because the current configuration of the receiver does not support
 // flushing at a particular time. In these cases, the caller can choose to
-// flush all enqueued media data by invoking
-// [AVSampleBufferDisplayLayer.Flush].
+// flush all enqueued media data by invoking [flush()].
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVSampleBufferAudioRenderer/flush(fromSourceTime:completionHandler:)
+//
+// [flush()]: https://developer.apple.com/documentation/AVFoundation/AVSampleBufferDisplayLayer/flush()
 func (s AVSampleBufferAudioRenderer) FlushFromSourceTimeCompletionHandler(time coremedia.CMTime, completionHandler BoolHandler) {
 	_block1, _ := NewBoolBlock(completionHandler)
 	objc.Send[objc.ID](s.ID, objc.Sel("flushFromSourceTime:completionHandler:"), time, _block1)

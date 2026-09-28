@@ -133,15 +133,29 @@ func NewSNTimeDurationConstraint() SNTimeDurationConstraint {
 	return rv
 }
 
+// Deprecated: Use [NewSNTimeDurationConstraint] instead.
+//
+//go:fix inline
+func NewTimeDurationConstraint() SNTimeDurationConstraint {
+	return NewSNTimeDurationConstraint()
+}
+
 // Creates a constraint with a time duration range.
 //
 // durationRange: A range of time durations.
 //
 // See: https://developer.apple.com/documentation/SoundAnalysis/SNTimeDurationConstraint-c.class/initWithDurationRange:
-func NewTimeDurationConstraintWithDurationRange(durationRange coremedia.CMTimeRange) SNTimeDurationConstraint {
+func NewSNTimeDurationConstraintWithDurationRange(durationRange coremedia.CMTimeRange) SNTimeDurationConstraint {
 	instance := getSNTimeDurationConstraintClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDurationRange:"), durationRange)
 	return SNTimeDurationConstraintFromID(rv)
+}
+
+// Deprecated: Use [NewSNTimeDurationConstraintWithDurationRange] instead.
+//
+//go:fix inline
+func NewTimeDurationConstraintWithDurationRange(durationRange coremedia.CMTimeRange) SNTimeDurationConstraint {
+	return NewSNTimeDurationConstraintWithDurationRange(durationRange)
 }
 
 // Creates a constraint with discrete time durations.
@@ -149,10 +163,17 @@ func NewTimeDurationConstraintWithDurationRange(durationRange coremedia.CMTimeRa
 // enumeratedDurations: An array of time durations.
 //
 // See: https://developer.apple.com/documentation/SoundAnalysis/SNTimeDurationConstraint-c.class/initWithEnumeratedDurations:
-func NewTimeDurationConstraintWithEnumeratedDurations(enumeratedDurations []foundation.NSValue) SNTimeDurationConstraint {
+func NewSNTimeDurationConstraintWithEnumeratedDurations(enumeratedDurations []foundation.NSValue) SNTimeDurationConstraint {
 	instance := getSNTimeDurationConstraintClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithEnumeratedDurations:"), objectivec.IObjectSliceToNSArray(enumeratedDurations))
 	return SNTimeDurationConstraintFromID(rv)
+}
+
+// Deprecated: Use [NewSNTimeDurationConstraintWithEnumeratedDurations] instead.
+//
+//go:fix inline
+func NewTimeDurationConstraintWithEnumeratedDurations(enumeratedDurations []foundation.NSValue) SNTimeDurationConstraint {
+	return NewSNTimeDurationConstraintWithEnumeratedDurations(enumeratedDurations)
 }
 
 // Creates a constraint with a time duration range.

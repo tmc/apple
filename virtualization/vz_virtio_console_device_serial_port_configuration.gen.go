@@ -97,3 +97,10 @@ func NewVZVirtioConsoleDeviceSerialPortConfiguration() VZVirtioConsoleDeviceSeri
 	rv := objc.Send[VZVirtioConsoleDeviceSerialPortConfiguration](objc.ID(class.class), objc.Sel("new"))
 	return rv
 }
+
+// Deprecated: Use [NewVZVirtioConsoleDeviceSerialPortConfiguration] instead.
+//
+//go:fix inline
+func NewVirtioConsoleDeviceSerialPortConfiguration() VZVirtioConsoleDeviceSerialPortConfiguration {
+	return NewVZVirtioConsoleDeviceSerialPortConfiguration()
+}

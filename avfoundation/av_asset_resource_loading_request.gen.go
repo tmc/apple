@@ -161,6 +161,13 @@ func NewAVAssetResourceLoadingRequest() AVAssetResourceLoadingRequest {
 	return rv
 }
 
+// Deprecated: Use [NewAVAssetResourceLoadingRequest] instead.
+//
+//go:fix inline
+func NewAssetResourceLoadingRequest() AVAssetResourceLoadingRequest {
+	return NewAVAssetResourceLoadingRequest()
+}
+
 // Causes the receiver to treat the processing of the request as complete.
 //
 // # Discussion

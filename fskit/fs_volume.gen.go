@@ -135,6 +135,13 @@ func NewFSVolume() FSVolume {
 	return rv
 }
 
+// Deprecated: Use [NewFSVolume] instead.
+//
+//go:fix inline
+func NewVolume() FSVolume {
+	return NewFSVolume()
+}
+
 // Creates a volume with the given identifier and name.
 //
 // volumeID: An [FSVolumeIdentifier] to uniquely identify the volume. For a network file
@@ -144,10 +151,17 @@ func NewFSVolume() FSVolume {
 // volumeName: A name for the volume.
 //
 // See: https://developer.apple.com/documentation/FSKit/FSVolume/init(volumeID:volumeName:)
-func NewVolumeWithVolumeIDVolumeName(volumeID IFSVolumeIdentifier, volumeName IFSFileName) FSVolume {
+func NewFSVolumeWithVolumeIDVolumeName(volumeID IFSVolumeIdentifier, volumeName IFSFileName) FSVolume {
 	instance := getFSVolumeClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithVolumeID:volumeName:"), volumeID, volumeName)
 	return FSVolumeFromID(rv)
+}
+
+// Deprecated: Use [NewFSVolumeWithVolumeIDVolumeName] instead.
+//
+//go:fix inline
+func NewVolumeWithVolumeIDVolumeName(volumeID IFSVolumeIdentifier, volumeName IFSFileName) FSVolume {
+	return NewFSVolumeWithVolumeIDVolumeName(volumeID, volumeName)
 }
 
 // Creates a volume with the given identifier and name.

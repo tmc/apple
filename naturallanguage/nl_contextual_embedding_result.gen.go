@@ -114,6 +114,13 @@ func NewNLContextualEmbeddingResult() NLContextualEmbeddingResult {
 	return rv
 }
 
+// Deprecated: Use [NewNLContextualEmbeddingResult] instead.
+//
+//go:fix inline
+func NewContextualEmbeddingResult() NLContextualEmbeddingResult {
+	return NewNLContextualEmbeddingResult()
+}
+
 // Iterates over the embedding vectors corresponding to the subword tokens
 // within the specified range of the input string.
 //

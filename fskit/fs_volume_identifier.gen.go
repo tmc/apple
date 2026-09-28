@@ -94,11 +94,25 @@ func NewFSVolumeIdentifier() FSVolumeIdentifier {
 	return rv
 }
 
+// Deprecated: Use [NewFSVolumeIdentifier] instead.
+//
+//go:fix inline
+func NewVolumeIdentifier() FSVolumeIdentifier {
+	return NewFSVolumeIdentifier()
+}
+
 // See: https://developer.apple.com/documentation/FSKit/FSEntityIdentifier/init(coder:)
-func NewVolumeIdentifierWithCoder(coder foundation.INSCoder) FSVolumeIdentifier {
+func NewFSVolumeIdentifierWithCoder(coder foundation.INSCoder) FSVolumeIdentifier {
 	instance := getFSVolumeIdentifierClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return FSVolumeIdentifierFromID(rv)
+}
+
+// Deprecated: Use [NewFSVolumeIdentifierWithCoder] instead.
+//
+//go:fix inline
+func NewVolumeIdentifierWithCoder(coder foundation.INSCoder) FSVolumeIdentifier {
+	return NewFSVolumeIdentifierWithCoder(coder)
 }
 
 // Creates an entity identifier with the given UUID.
@@ -106,10 +120,17 @@ func NewVolumeIdentifierWithCoder(coder foundation.INSCoder) FSVolumeIdentifier 
 // uuid: The UUID to use for this identifier.
 //
 // See: https://developer.apple.com/documentation/FSKit/FSEntityIdentifier/init(uuid:)
-func NewVolumeIdentifierWithUUID(uuid foundation.NSUUID) FSVolumeIdentifier {
+func NewFSVolumeIdentifierWithUUID(uuid foundation.NSUUID) FSVolumeIdentifier {
 	instance := getFSVolumeIdentifierClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithUUID:"), uuid)
 	return FSVolumeIdentifierFromID(rv)
+}
+
+// Deprecated: Use [NewFSVolumeIdentifierWithUUID] instead.
+//
+//go:fix inline
+func NewVolumeIdentifierWithUUID(uuid foundation.NSUUID) FSVolumeIdentifier {
+	return NewFSVolumeIdentifierWithUUID(uuid)
 }
 
 // Creates an entity identifier with the given UUID and qualifier data.
@@ -119,10 +140,17 @@ func NewVolumeIdentifierWithUUID(uuid foundation.NSUUID) FSVolumeIdentifier {
 // qualifierData: The data to distinguish entities that otherwise share the same UUID.
 //
 // See: https://developer.apple.com/documentation/FSKit/FSEntityIdentifier/init(uuid:data:)
-func NewVolumeIdentifierWithUUIDData(uuid foundation.NSUUID, qualifierData foundation.NSData) FSVolumeIdentifier {
+func NewFSVolumeIdentifierWithUUIDData(uuid foundation.NSUUID, qualifierData foundation.NSData) FSVolumeIdentifier {
 	instance := getFSVolumeIdentifierClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithUUID:data:"), uuid, qualifierData)
 	return FSVolumeIdentifierFromID(rv)
+}
+
+// Deprecated: Use [NewFSVolumeIdentifierWithUUIDData] instead.
+//
+//go:fix inline
+func NewVolumeIdentifierWithUUIDData(uuid foundation.NSUUID, qualifierData foundation.NSData) FSVolumeIdentifier {
+	return NewFSVolumeIdentifierWithUUIDData(uuid, qualifierData)
 }
 
 // Creates an entity identifier with the given UUID and qualifier data as a
@@ -133,8 +161,15 @@ func NewVolumeIdentifierWithUUIDData(uuid foundation.NSUUID, qualifierData found
 // qualifier: The data to distinguish entities that otherwise share the same UUID.
 //
 // See: https://developer.apple.com/documentation/FSKit/FSEntityIdentifier/init(uuid:qualifier:)
-func NewVolumeIdentifierWithUUIDQualifier(uuid foundation.NSUUID, qualifier uint64) FSVolumeIdentifier {
+func NewFSVolumeIdentifierWithUUIDQualifier(uuid foundation.NSUUID, qualifier uint64) FSVolumeIdentifier {
 	instance := getFSVolumeIdentifierClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithUUID:qualifier:"), uuid, qualifier)
 	return FSVolumeIdentifierFromID(rv)
+}
+
+// Deprecated: Use [NewFSVolumeIdentifierWithUUIDQualifier] instead.
+//
+//go:fix inline
+func NewVolumeIdentifierWithUUIDQualifier(uuid foundation.NSUUID, qualifier uint64) FSVolumeIdentifier {
+	return NewFSVolumeIdentifierWithUUIDQualifier(uuid, qualifier)
 }

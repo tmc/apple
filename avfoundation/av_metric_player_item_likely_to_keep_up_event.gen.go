@@ -82,7 +82,7 @@ type IAVMetricPlayerItemLikelyToKeepUpEvent interface {
 	// Topic: Inspecting the event
 
 	LoadedTimeRanges() []foundation.NSValue
-	TimeTaken() foundation.NSTimeInterval
+	TimeTaken() foundation.TimeInterval
 	Variant() IAVAssetVariant
 }
 
@@ -105,11 +105,25 @@ func NewAVMetricPlayerItemLikelyToKeepUpEvent() AVMetricPlayerItemLikelyToKeepUp
 	return rv
 }
 
+// Deprecated: Use [NewAVMetricPlayerItemLikelyToKeepUpEvent] instead.
+//
+//go:fix inline
+func NewMetricPlayerItemLikelyToKeepUpEvent() AVMetricPlayerItemLikelyToKeepUpEvent {
+	return NewAVMetricPlayerItemLikelyToKeepUpEvent()
+}
+
 // See: https://developer.apple.com/documentation/AVFoundation/AVMetricEvent/init(coder:)
-func NewMetricPlayerItemLikelyToKeepUpEventWithCoder(coder foundation.INSCoder) AVMetricPlayerItemLikelyToKeepUpEvent {
+func NewAVMetricPlayerItemLikelyToKeepUpEventWithCoder(coder foundation.INSCoder) AVMetricPlayerItemLikelyToKeepUpEvent {
 	instance := getAVMetricPlayerItemLikelyToKeepUpEventClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return AVMetricPlayerItemLikelyToKeepUpEventFromID(rv)
+}
+
+// Deprecated: Use [NewAVMetricPlayerItemLikelyToKeepUpEventWithCoder] instead.
+//
+//go:fix inline
+func NewMetricPlayerItemLikelyToKeepUpEventWithCoder(coder foundation.INSCoder) AVMetricPlayerItemLikelyToKeepUpEvent {
+	return NewAVMetricPlayerItemLikelyToKeepUpEventWithCoder(coder)
 }
 
 // See: https://developer.apple.com/documentation/AVFoundation/AVMetricPlayerItemLikelyToKeepUpEvent/loadedTimeRanges-960vi
@@ -121,9 +135,9 @@ func (m AVMetricPlayerItemLikelyToKeepUpEvent) LoadedTimeRanges() []foundation.N
 }
 
 // See: https://developer.apple.com/documentation/AVFoundation/AVMetricPlayerItemLikelyToKeepUpEvent/timeTaken
-func (m AVMetricPlayerItemLikelyToKeepUpEvent) TimeTaken() foundation.NSTimeInterval {
+func (m AVMetricPlayerItemLikelyToKeepUpEvent) TimeTaken() foundation.TimeInterval {
 	rv := objc.Send[foundation.NSTimeInterval](m.ID, objc.Sel("timeTaken"))
-	return foundation.NSTimeInterval(rv)
+	return foundation.TimeInterval(rv)
 }
 
 // See: https://developer.apple.com/documentation/AVFoundation/AVMetricPlayerItemLikelyToKeepUpEvent/variant

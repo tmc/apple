@@ -143,6 +143,13 @@ func NewSFSpeechRecognitionResult() SFSpeechRecognitionResult {
 	return rv
 }
 
+// Deprecated: Use [NewSFSpeechRecognitionResult] instead.
+//
+//go:fix inline
+func NewSpeechRecognitionResult() SFSpeechRecognitionResult {
+	return NewSFSpeechRecognitionResult()
+}
+
 func (s SFSpeechRecognitionResult) EncodeWithCoder(coder foundation.INSCoder) {
 	objc.Send[objc.ID](s.ID, objc.Sel("encodeWithCoder:"), coder)
 }

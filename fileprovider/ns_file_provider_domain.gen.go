@@ -227,13 +227,27 @@ func NewNSFileProviderDomain() NSFileProviderDomain {
 	return rv
 }
 
+// Deprecated: Use [NewNSFileProviderDomain] instead.
+//
+//go:fix inline
+func NewFileProviderDomain() NSFileProviderDomain {
+	return NewNSFileProviderDomain()
+}
+
 // Creates a new file provider domain with the specified URL and display name.
 //
 // See: https://developer.apple.com/documentation/FileProvider/NSFileProviderDomain/init(displayName:userInfo:volumeURL:)
-func NewFileProviderDomainWithDisplayNameUserInfoVolumeURL(displayName string, userInfo foundation.INSDictionary, volumeURL foundation.NSURL) NSFileProviderDomain {
+func NewNSFileProviderDomainWithDisplayNameUserInfoVolumeURL(displayName string, userInfo foundation.INSDictionary, volumeURL foundation.NSURL) NSFileProviderDomain {
 	instance := getNSFileProviderDomainClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDisplayName:userInfo:volumeURL:"), objc.String(displayName), userInfo, volumeURL)
 	return NSFileProviderDomainFromID(rv)
+}
+
+// Deprecated: Use [NewNSFileProviderDomainWithDisplayNameUserInfoVolumeURL] instead.
+//
+//go:fix inline
+func NewFileProviderDomainWithDisplayNameUserInfoVolumeURL(displayName string, userInfo foundation.INSDictionary, volumeURL foundation.NSURL) NSFileProviderDomain {
+	return NewNSFileProviderDomainWithDisplayNameUserInfoVolumeURL(displayName, userInfo, volumeURL)
 }
 
 // Creates a new file provider domain with the specified identifier and
@@ -246,10 +260,17 @@ func NewFileProviderDomainWithDisplayNameUserInfoVolumeURL(displayName string, u
 // displayName: The name for the domain that the system shows to the user.
 //
 // See: https://developer.apple.com/documentation/FileProvider/NSFileProviderDomain/init(identifier:displayName:)
-func NewFileProviderDomainWithIdentifierDisplayName(identifier NSFileProviderDomainIdentifier, displayName string) NSFileProviderDomain {
+func NewNSFileProviderDomainWithIdentifierDisplayName(identifier NSFileProviderDomainIdentifier, displayName string) NSFileProviderDomain {
 	instance := getNSFileProviderDomainClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithIdentifier:displayName:"), objc.String(string(identifier)), objc.String(displayName))
 	return NSFileProviderDomainFromID(rv)
+}
+
+// Deprecated: Use [NewNSFileProviderDomainWithIdentifierDisplayName] instead.
+//
+//go:fix inline
+func NewFileProviderDomainWithIdentifierDisplayName(identifier NSFileProviderDomainIdentifier, displayName string) NSFileProviderDomain {
+	return NewNSFileProviderDomainWithIdentifierDisplayName(identifier, displayName)
 }
 
 // Returns a newly instantiated domain.
@@ -266,10 +287,17 @@ func NewFileProviderDomainWithIdentifierDisplayName(identifier NSFileProviderDom
 // See: https://developer.apple.com/documentation/FileProvider/NSFileProviderDomain/init(identifier:displayName:pathRelativeToDocumentStorage:)
 //
 // [documentStorageURL]: https://developer.apple.com/documentation/FileProvider/NSFileProviderExtension/documentStorageURL
-func NewFileProviderDomainWithIdentifierDisplayNamePathRelativeToDocumentStorage(identifier NSFileProviderDomainIdentifier, displayName string, pathRelativeToDocumentStorage string) NSFileProviderDomain {
+func NewNSFileProviderDomainWithIdentifierDisplayNamePathRelativeToDocumentStorage(identifier NSFileProviderDomainIdentifier, displayName string, pathRelativeToDocumentStorage string) NSFileProviderDomain {
 	instance := getNSFileProviderDomainClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithIdentifier:displayName:pathRelativeToDocumentStorage:"), objc.String(string(identifier)), objc.String(displayName), objc.String(pathRelativeToDocumentStorage))
 	return NSFileProviderDomainFromID(rv)
+}
+
+// Deprecated: Use [NewNSFileProviderDomainWithIdentifierDisplayNamePathRelativeToDocumentStorage] instead.
+//
+//go:fix inline
+func NewFileProviderDomainWithIdentifierDisplayNamePathRelativeToDocumentStorage(identifier NSFileProviderDomainIdentifier, displayName string, pathRelativeToDocumentStorage string) NSFileProviderDomain {
+	return NewNSFileProviderDomainWithIdentifierDisplayNamePathRelativeToDocumentStorage(identifier, displayName, pathRelativeToDocumentStorage)
 }
 
 // Creates a new file provider domain with the specified identifier and

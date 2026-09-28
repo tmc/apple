@@ -90,3 +90,10 @@ func NewVZSocketDeviceConfiguration() VZSocketDeviceConfiguration {
 	rv := objc.Send[VZSocketDeviceConfiguration](objc.ID(class.class), objc.Sel("new"))
 	return rv
 }
+
+// Deprecated: Use [NewVZSocketDeviceConfiguration] instead.
+//
+//go:fix inline
+func NewSocketDeviceConfiguration() VZSocketDeviceConfiguration {
+	return NewVZSocketDeviceConfiguration()
+}

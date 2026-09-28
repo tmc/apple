@@ -117,6 +117,13 @@ func NewVZLinuxRosettaAbstractSocketCachingOptions() VZLinuxRosettaAbstractSocke
 	return rv
 }
 
+// Deprecated: Use [NewVZLinuxRosettaAbstractSocketCachingOptions] instead.
+//
+//go:fix inline
+func NewLinuxRosettaAbstractSocketCachingOptions() VZLinuxRosettaAbstractSocketCachingOptions {
+	return NewVZLinuxRosettaAbstractSocketCachingOptions()
+}
+
 // Initialize options to set on a Rosetta directory share.
 //
 // name: This is the name of the abstract socket that Rosetta uses.
@@ -129,7 +136,7 @@ func NewVZLinuxRosettaAbstractSocketCachingOptions() VZLinuxRosettaAbstractSocke
 // `name`.
 //
 // See: https://developer.apple.com/documentation/Virtualization/VZLinuxRosettaAbstractSocketCachingOptions/initWithName:error:
-func NewLinuxRosettaAbstractSocketCachingOptionsWithNameError(name string) (VZLinuxRosettaAbstractSocketCachingOptions, error) {
+func NewVZLinuxRosettaAbstractSocketCachingOptionsWithNameError(name string) (VZLinuxRosettaAbstractSocketCachingOptions, error) {
 	var errorPtr objc.ID
 	instance := getVZLinuxRosettaAbstractSocketCachingOptionsClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithName:error:"), objc.String(name), unsafe.Pointer(&errorPtr))
@@ -141,6 +148,13 @@ func NewLinuxRosettaAbstractSocketCachingOptionsWithNameError(name string) (VZLi
 		return VZLinuxRosettaAbstractSocketCachingOptions{}, objc.ErrInitFailed
 	}
 	return VZLinuxRosettaAbstractSocketCachingOptionsFromID(rv), nil
+}
+
+// Deprecated: Use [NewVZLinuxRosettaAbstractSocketCachingOptionsWithNameError] instead.
+//
+//go:fix inline
+func NewLinuxRosettaAbstractSocketCachingOptionsWithNameError(name string) (VZLinuxRosettaAbstractSocketCachingOptions, error) {
+	return NewVZLinuxRosettaAbstractSocketCachingOptionsWithNameError(name)
 }
 
 // Initialize options to set on a Rosetta directory share.

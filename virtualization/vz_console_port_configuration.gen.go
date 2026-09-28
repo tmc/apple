@@ -106,6 +106,13 @@ func NewVZConsolePortConfiguration() VZConsolePortConfiguration {
 	return rv
 }
 
+// Deprecated: Use [NewVZConsolePortConfiguration] instead.
+//
+//go:fix inline
+func NewConsolePortConfiguration() VZConsolePortConfiguration {
+	return NewVZConsolePortConfiguration()
+}
+
 // The serial port attachment.
 //
 // See: https://developer.apple.com/documentation/Virtualization/VZConsolePortConfiguration/attachment
