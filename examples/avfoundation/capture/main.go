@@ -127,7 +127,10 @@ func capture() error {
 	session.AddOutput(videoOutput)
 	session.AddOutput(audioOutput)
 	session.StartRunning()
-	defer session.StopRunning()
+	defer func() {
+		cancel()
+		session.StopRunning()
+	}()
 
 	var img image.Image
 	var pcm []byte
