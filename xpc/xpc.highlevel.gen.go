@@ -48,8 +48,56 @@ type Xpc_type_t uintptr
 
 type Dictionary map[string]any
 
+// Endpoint is an XPC endpoint handle. Values returned by Connection.Endpoint
+// or decoded from a message own a reference and must be closed. Copies share
+// that ownership, so closing one copy invalidates all of them. EndpointFromHandle
+// creates a borrowed wrapper and does not release the caller's reference.
 type Endpoint struct {
+	raw   unsafe.Pointer
+	owner *endpointOwner
+}
+
+type endpointOwner struct {
+	mu  sync.Mutex
 	raw unsafe.Pointer
+}
+
+func newOwnedEndpoint(raw unsafe.Pointer) Endpoint {
+	return Endpoint{owner: &endpointOwner{raw: raw}}
+}
+
+func (e Endpoint) rawHandle() unsafe.Pointer {
+	if e.owner == nil {
+		return e.raw
+	}
+	e.owner.mu.Lock()
+	defer e.owner.mu.Unlock()
+	return e.owner.raw
+}
+
+// Close releases an endpoint reference owned by e. It is safe to call on a
+// borrowed, zero, or already closed Endpoint. Copies share the same reference
+// and observe the closed state. Calls using an Endpoint must be synchronized
+// with Close.
+//
+// If xpc_release is unavailable, Close clears the handle and reports the
+// error; the reference is then leaked because it cannot be released.
+func (e Endpoint) Close() error {
+	if e.owner == nil {
+		return nil
+	}
+	e.owner.mu.Lock()
+	raw := e.owner.raw
+	e.owner.raw = nil
+	e.owner.mu.Unlock()
+	if raw == nil {
+		return nil
+	}
+	if err := requireRawSymbols(rawSyms_Endpoint_Close...); err != nil {
+		return err
+	}
+	raw_xpc_release(raw)
+	return nil
 }
 
 // UUID is an xpc_uuid_t, the 16 bytes exactly as they travel on the wire.
@@ -551,13 +599,14 @@ func NewAnonymousConnection(queue dispatch.Queue, handler ConnectionHandler) (*C
 // NewConnectionFromEndpoint creates an inactive peer connection to endpoint.
 // handler is installed before the connection can be activated.
 func NewConnectionFromEndpoint(endpoint Endpoint, handler ConnectionHandler) (*Connection, error) {
-	if endpoint.raw == nil {
-		return nil, errors.New("xpc: endpoint is zero")
+	raw := endpoint.rawHandle()
+	if raw == nil {
+		return nil, errors.New("xpc: endpoint is zero or closed")
 	}
 	if err := requireRawSymbols(rawSyms_NewConnectionFromEndpoint...); err != nil {
 		return nil, err
 	}
-	return newConnection(raw_xpc_connection_create_from_endpoint(endpoint.raw), handler)
+	return newConnection(raw_xpc_connection_create_from_endpoint(raw), handler)
 }
 
 // ConnectionMachServiceListener and ConnectionMachServicePrivileged are the
@@ -645,7 +694,7 @@ func (c *Connection) Endpoint() (Endpoint, error) {
 	if raw == nil {
 		return Endpoint{}, errors.New("xpc: failed to create endpoint")
 	}
-	return Endpoint{raw: raw}, nil
+	return newOwnedEndpoint(raw), nil
 }
 
 // CallDictionary sends msg and waits for its reply. ctx is caller-side only:
@@ -998,9 +1047,10 @@ func SetEventStreamHandler(stream string, queue dispatch.Queue, handler EventHan
 	return nil
 }
 
-// Handle returns the underlying XPC endpoint handle.
+// Handle returns the underlying XPC endpoint handle. It returns zero after
+// Close; a borrowed Endpoint remains nonzero because Close does not own it.
 func (e Endpoint) Handle() uintptr {
-	return uintptr(e.raw)
+	return uintptr(e.rawHandle())
 }
 
 // EndpointFromHandle wraps a borrowed XPC endpoint handle. The caller retains
@@ -2446,10 +2496,11 @@ func writeRawDictionaryValue(dst unsafe.Pointer, key string, value any) error {
 		// A zero Endpoint used to write nothing at all and report success,
 		// so the key was simply missing from the message the peer received
 		// and the sender was told it had been sent.
-		if v.raw == nil {
+		raw := v.rawHandle()
+		if raw == nil {
 			return fmt.Errorf("xpc: zero Endpoint for key %q", key)
 		}
-		raw_xpc_dictionary_set_value(dst, key, v.raw)
+		raw_xpc_dictionary_set_value(dst, key, raw)
 		return nil
 	case time.Time:
 		date := raw_xpc_date_create(v.UnixNano())
@@ -2562,11 +2613,15 @@ func scalarToRawObject(value any) (unsafe.Pointer, error) {
 	case Endpoint:
 		// Arrays decode through rawObjectToValue, which yields Endpoint,
 		// so an array that arrived carrying one has to be able to go back.
-		if v.raw == nil {
+		raw := v.rawHandle()
+		if raw == nil {
 			return nil, errors.New("xpc: zero Endpoint")
 		}
-		raw_xpc_retain(v.raw)
-		return v.raw, nil
+		if err := requireRawSymbols("xpc_retain"); err != nil {
+			return nil, err
+		}
+		raw_xpc_retain(raw)
+		return raw, nil
 	case *FileDescriptor:
 		// Decoding yields these, so a message that arrived carrying one has
 		// to be able to go back. The retain matches the one in the Endpoint
@@ -2651,7 +2706,11 @@ func rawObjectToValue(raw unsafe.Pointer) any {
 	case typ == xpcTypeSymbol("xpc_type_array"):
 		return rawArrayToSlice(raw)
 	case typ == xpcTypeSymbol("xpc_type_endpoint"):
-		return Endpoint{raw: raw}
+		if err := requireRawSymbols("xpc_retain"); err != nil {
+			return Unsupported{Type: "endpoint", Description: "xpc_retain is unavailable"}
+		}
+		raw_xpc_retain(raw)
+		return newOwnedEndpoint(raw)
 	case typ == xpcTypeSymbol("xpc_type_date"):
 		// XPC dates are nanoseconds since the Unix epoch.
 		return time.Unix(0, raw_xpc_date_get_value(raw))

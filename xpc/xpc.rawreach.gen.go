@@ -49,6 +49,7 @@ var rawSyms_Session_SetTargetQueue = []string{"xpc_session_set_target_queue"}
 var rawSyms_Session_String = []string{"xpc_session_copy_description"}
 var rawSyms_SharedMemory_Close = []string{"xpc_release"}
 var rawSyms_SharedMemory_Map = []string{"xpc_shmem_map"}
+var rawSyms_Endpoint_Close = []string{"xpc_release"}
 var rawSyms_ReceivedMessage_Decode = []string{"xpc_array_apply", "xpc_bool_get_value", "xpc_copy_description", "xpc_data_get_bytes_ptr", "xpc_data_get_length", "xpc_date_get_value", "xpc_dictionary_apply", "xpc_double_get_value", "xpc_get_type", "xpc_int64_get_value", "xpc_retain", "xpc_string_get_string_ptr", "xpc_type_get_name", "xpc_uint64_get_value", "xpc_uuid_get_bytes"}
 var rawSyms_ReceivedMessage_Dictionary = []string{"xpc_array_apply", "xpc_bool_get_value", "xpc_copy_description", "xpc_data_get_bytes_ptr", "xpc_data_get_length", "xpc_date_get_value", "xpc_dictionary_apply", "xpc_double_get_value", "xpc_get_type", "xpc_int64_get_value", "xpc_retain", "xpc_string_get_string_ptr", "xpc_type_get_name", "xpc_uint64_get_value", "xpc_uuid_get_bytes"}
 var rawSyms_ReceivedMessage_SenderSatisfies = []string{"xpc_peer_requirement_match_received_message"}
@@ -124,6 +125,7 @@ var rawReachability = map[string][]string{
 	"(*Session).String":                                 rawSyms_Session_String,
 	"(*SharedMemory).Close":                             rawSyms_SharedMemory_Close,
 	"(*SharedMemory).Map":                               rawSyms_SharedMemory_Map,
+	"(Endpoint).Close":                                  rawSyms_Endpoint_Close,
 	"(ReceivedMessage).Decode":                          rawSyms_ReceivedMessage_Decode,
 	"(ReceivedMessage).Dictionary":                      rawSyms_ReceivedMessage_Dictionary,
 	"(ReceivedMessage).SenderSatisfies":                 rawSyms_ReceivedMessage_SenderSatisfies,
@@ -169,25 +171,27 @@ type rawReachEdge struct {
 // entry is a place where a reachable set above may be an UNDER-estimate.
 // It is emitted, not dropped.
 var rawReachUnresolved = []rawReachEdge{
-	{Entry: "(RichError).Error", File: "xpc.highlevel.gen.go", Line: 267, Expr: "e.cause.Error(...)", Kind: "unresolvable receiver expression"},
-	{Entry: "NewSharedMemory", File: "xpc.highlevel.gen.go", Line: 186, Expr: "m.Close(...)", Kind: "unresolved receiver type"},
-	{Entry: "RegisterActivity", File: "xpc.highlevel.gen.go", Line: 348, Expr: "handler(...)", Kind: "func-value or unknown callee"},
-	{Entry: "SetEventStreamHandler", File: "xpc.highlevel.gen.go", Line: 755, Expr: "handler(...)", Kind: "func-value or unknown callee"},
-	{Entry: "decodeJSONPayload", File: "xpc.highlevel.gen.go", Line: 1074, Expr: "dec.Decode(...)", Kind: "unresolved receiver type"},
-	{Entry: "encodeMessage", File: "xpc.highlevel.gen.go", Line: 1185, Expr: "iter.Key(...).String(...)", Kind: "unresolvable receiver expression"},
-	{Entry: "entitlementValueToRawObject", File: "xpc.highlevel.gen.go", Line: 964, Expr: "rv.String(...)", Kind: "unresolved receiver type"},
-	{Entry: "freeMemory", File: "xpc.highlevel.gen.go", Line: 2513, Expr: "libcfn_free(...)", Kind: "func-value or unknown callee"},
-	{Entry: "jsonNumbersToWire", File: "xpc.highlevel.gen.go", Line: 1089, Expr: "x.String(...)", Kind: "unresolved receiver type"},
-	{Entry: "mapShared", File: "xpc.highlevel.gen.go", Line: 2490, Expr: "libcfn_mmap(...)", Kind: "func-value or unknown callee"},
-	{Entry: "munmapRegion", File: "xpc.highlevel.gen.go", Line: 2505, Expr: "libcfn_munmap(...)", Kind: "func-value or unknown callee"},
-	{Entry: "newConnection", File: "xpc.highlevel.gen.go", Line: 532, Expr: "handler(...)", Kind: "func-value or unknown callee"},
-	{Entry: "newListener", File: "xpc.highlevel.gen.go", Line: 1328, Expr: "incoming(...)", Kind: "func-value or unknown callee"},
-	{Entry: "newRequirement", File: "xpc.highlevel.gen.go", Line: 931, Expr: "create(...)", Kind: "func-value or unknown callee"},
-	{Entry: "targetQueuePointer", File: "xpc.highlevel.gen.go", Line: 487, Expr: "queue.Handle(...)", Kind: "unresolved receiver type"},
-	{Entry: "xpcCancelTrampoline", File: "xpc.highlevel.gen.go", Line: 2882, Expr: "handler(...)", Kind: "func-value or unknown callee"},
-	{Entry: "xpcIncomingTrampoline", File: "xpc.highlevel.gen.go", Line: 2847, Expr: "handler(...)", Kind: "func-value or unknown callee"},
-	{Entry: "xpcIncomingTrampoline", File: "xpc.highlevel.gen.go", Line: 2855, Expr: "err.Error(...)", Kind: "unresolved receiver type"},
-	{Entry: "xpcIncomingTrampoline", File: "xpc.highlevel.gen.go", Line: 2860, Expr: "encErr.Error(...)", Kind: "unresolved receiver type"},
-	{Entry: "xpcReplyTrampoline", File: "xpc.highlevel.gen.go", Line: 2957, Expr: "reply(...)", Kind: "func-value or unknown callee"},
-	{Entry: "xpcReplyTrampoline", File: "xpc.highlevel.gen.go", Line: 2961, Expr: "reply(...)", Kind: "func-value or unknown callee"},
+	{Entry: "(RichError).Error", File: "xpc.highlevel.gen.go", Line: 315, Expr: "e.cause.Error(...)", Kind: "unresolvable receiver expression"},
+	{Entry: "NewSharedMemory", File: "xpc.highlevel.gen.go", Line: 234, Expr: "m.Close(...)", Kind: "unresolved receiver type"},
+	{Entry: "RegisterActivity", File: "xpc.highlevel.gen.go", Line: 396, Expr: "handler(...)", Kind: "func-value or unknown callee"},
+	{Entry: "SetEventStreamHandler", File: "xpc.highlevel.gen.go", Line: 804, Expr: "handler(...)", Kind: "func-value or unknown callee"},
+	{Entry: "decodeJSONPayload", File: "xpc.highlevel.gen.go", Line: 1124, Expr: "dec.Decode(...)", Kind: "unresolved receiver type"},
+	{Entry: "encodeMessage", File: "xpc.highlevel.gen.go", Line: 1235, Expr: "iter.Key(...).String(...)", Kind: "unresolvable receiver expression"},
+	{Entry: "entitlementValueToRawObject", File: "xpc.highlevel.gen.go", Line: 1014, Expr: "rv.String(...)", Kind: "unresolved receiver type"},
+	{Entry: "freeMemory", File: "xpc.highlevel.gen.go", Line: 2572, Expr: "libcfn_free(...)", Kind: "func-value or unknown callee"},
+	{Entry: "jsonNumbersToWire", File: "xpc.highlevel.gen.go", Line: 1139, Expr: "x.String(...)", Kind: "unresolved receiver type"},
+	{Entry: "mapShared", File: "xpc.highlevel.gen.go", Line: 2549, Expr: "libcfn_mmap(...)", Kind: "func-value or unknown callee"},
+	{Entry: "munmapRegion", File: "xpc.highlevel.gen.go", Line: 2564, Expr: "libcfn_munmap(...)", Kind: "func-value or unknown callee"},
+	{Entry: "newConnection", File: "xpc.highlevel.gen.go", Line: 581, Expr: "handler(...)", Kind: "func-value or unknown callee"},
+	{Entry: "newListener", File: "xpc.highlevel.gen.go", Line: 1378, Expr: "incoming(...)", Kind: "func-value or unknown callee"},
+	{Entry: "newRequirement", File: "xpc.highlevel.gen.go", Line: 981, Expr: "create(...)", Kind: "func-value or unknown callee"},
+	{Entry: "scalarToRawObject", File: "xpc.highlevel.gen.go", Line: 2380, Expr: "v.rawHandle(...)", Kind: "unresolved receiver type"},
+	{Entry: "targetQueuePointer", File: "xpc.highlevel.gen.go", Line: 535, Expr: "queue.Handle(...)", Kind: "unresolved receiver type"},
+	{Entry: "writeRawDictionaryValue", File: "xpc.highlevel.gen.go", Line: 2263, Expr: "v.rawHandle(...)", Kind: "unresolved receiver type"},
+	{Entry: "xpcCancelTrampoline", File: "xpc.highlevel.gen.go", Line: 2941, Expr: "handler(...)", Kind: "func-value or unknown callee"},
+	{Entry: "xpcIncomingTrampoline", File: "xpc.highlevel.gen.go", Line: 2906, Expr: "handler(...)", Kind: "func-value or unknown callee"},
+	{Entry: "xpcIncomingTrampoline", File: "xpc.highlevel.gen.go", Line: 2914, Expr: "err.Error(...)", Kind: "unresolved receiver type"},
+	{Entry: "xpcIncomingTrampoline", File: "xpc.highlevel.gen.go", Line: 2919, Expr: "encErr.Error(...)", Kind: "unresolved receiver type"},
+	{Entry: "xpcReplyTrampoline", File: "xpc.highlevel.gen.go", Line: 3016, Expr: "reply(...)", Kind: "func-value or unknown callee"},
+	{Entry: "xpcReplyTrampoline", File: "xpc.highlevel.gen.go", Line: 3020, Expr: "reply(...)", Kind: "func-value or unknown callee"},
 }

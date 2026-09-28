@@ -4,6 +4,7 @@ import (
 	"os"
 	"syscall"
 	"testing"
+	"unsafe"
 
 	"github.com/tmc/apple/dispatch"
 )
@@ -46,6 +47,8 @@ var rawReachAllowed = map[string]string{
 	"encodeMessage|iter.Key(...).String(...)":    "reflect.Value.String is a standard-library method and cannot reach an xpc raw_ call",
 	"entitlementValueToRawObject|rv.String(...)": "reflect.Value.String is a standard-library method and cannot reach an xpc raw_ call",
 	"jsonNumbersToWire|x.String(...)":            "json.Number.String is a standard-library method and cannot reach an xpc raw_ call",
+	"scalarToRawObject|v.rawHandle(...)":          "the type switch narrows v to Endpoint; rawHandle only reads its retained handle and makes no raw_ call",
+	"writeRawDictionaryValue|v.rawHandle(...)":     "the type switch narrows v to Endpoint; rawHandle only reads its retained handle and makes no raw_ call",
 	"decodeJSONPayload|dec.Decode(...)":          "encoding/json's Decoder.Decode; it decodes bytes into an any and reaches no xpc raw_ call",
 	// mmap and munmap are bound from libxpc's dependency chain rather than
 	// generated, so they carry no raw_ prefix and the analysis cannot follow
@@ -257,6 +260,12 @@ var canaries = []canaryRow{
 			_ = m.Close()
 		}
 		return s.Close()
+	}},
+	{"(Endpoint).Close", "xpc_release", func(t *testing.T) error {
+		oldRelease := rawfn_xpc_release
+		rawfn_xpc_release = func(unsafe.Pointer) {}
+		t.Cleanup(func() { rawfn_xpc_release = oldRelease })
+		return newOwnedEndpoint(pointerFromHandle(0x1234)).Close()
 	}},
 	{"CopyValue", "xpc_copy", func(t *testing.T) error {
 		_, err := CopyValue("canary")

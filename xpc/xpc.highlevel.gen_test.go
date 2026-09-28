@@ -43,6 +43,76 @@ func TestBorrowedHandleRoundTrip(t *testing.T) {
 			}
 		})
 	}
+	borrowed := EndpointFromHandle(handle)
+	if err := borrowed.Close(); err != nil {
+		t.Fatalf("borrowed Endpoint.Close(): %v", err)
+	}
+	if got := borrowed.Handle(); got != handle {
+		t.Fatalf("borrowed Endpoint.Handle() after Close = %#x, want %#x", got, handle)
+	}
+}
+
+// TestDecodedEndpointOwnsMessageLifetime uses reference-count hooks in place
+// of libxpc so it can make release order observable without depending on a
+// freed endpoint's memory contents. The no-retain branch is the positive
+// control: it must become dead when the message releases its reference.
+func TestDecodedEndpointOwnsMessageLifetime(t *testing.T) {
+	oldGetType, oldRetain, oldRelease := rawfn_xpc_get_type, rawfn_xpc_retain, rawfn_xpc_release
+	oldFramework, oldTypes, oldSymbolErrors := frameworkHandle, xpcTypeCache, rawSymbolLookupErrors
+	defer func() {
+		rawfn_xpc_get_type, rawfn_xpc_retain, rawfn_xpc_release = oldGetType, oldRetain, oldRelease
+		frameworkHandle, xpcTypeCache, rawSymbolLookupErrors = oldFramework, oldTypes, oldSymbolErrors
+	}()
+
+	endpointType := unsafe.Pointer(new(byte))
+	frameworkHandle = 1 // requireRawSymbols checks availability, not this fake handle.
+	rawSymbolLookupErrors = map[string]error{}
+	xpcTypeCache = map[string]unsafe.Pointer{
+		"xpc_type_null": nil, "xpc_type_bool": nil, "xpc_type_int64": nil,
+		"xpc_type_uint64": nil, "xpc_type_double": nil, "xpc_type_string": nil,
+		"xpc_type_data": nil, "xpc_type_dictionary": nil, "xpc_type_array": nil,
+		"xpc_type_endpoint": endpointType,
+	}
+	rawfn_xpc_get_type = func(unsafe.Pointer) unsafe.Pointer { return endpointType }
+
+	decodeAndReleaseMessage := func(retain bool) (alive bool, refs, releases int) {
+		refs = 1 // the inbound message owns the initial reference
+		releases = 0
+		if retain {
+			rawfn_xpc_retain = func(raw unsafe.Pointer) unsafe.Pointer { refs++; return raw }
+		} else {
+			rawfn_xpc_retain = func(raw unsafe.Pointer) unsafe.Pointer { return raw }
+		}
+		rawfn_xpc_release = func(unsafe.Pointer) { refs--; releases++ }
+		raw := unsafe.Pointer(new(byte))
+		endpoint, ok := rawObjectToValue(raw).(Endpoint)
+		if !ok {
+			t.Fatalf("rawObjectToValue() = %T, want Endpoint", rawObjectToValue(raw))
+		}
+		releaseRaw(raw) // the handler's inbound message is released on return
+		alive = refs > 0 && endpoint.Handle() == uintptr(raw)
+		if !alive {
+			return alive, refs, releases
+		}
+		copy := endpoint
+		if err := endpoint.Close(); err != nil {
+			t.Fatalf("Endpoint.Close(): %v", err)
+		}
+		if err := copy.Close(); err != nil {
+			t.Fatalf("copied Endpoint.Close(): %v", err)
+		}
+		if copy.Handle() != 0 {
+			t.Fatalf("copied Endpoint.Handle() after Close = %#x, want zero", copy.Handle())
+		}
+		return alive, refs, releases
+	}
+
+	if alive, refs, releases := decodeAndReleaseMessage(false); alive || refs != 0 || releases != 1 {
+		t.Fatalf("positive control: alive=%v refs=%d releases=%d, want dead with one message release", alive, refs, releases)
+	}
+	if alive, refs, releases := decodeAndReleaseMessage(true); !alive || refs != 0 || releases != 2 {
+		t.Fatalf("decoded endpoint: alive=%v refs=%d releases=%d, want retained then released exactly once", alive, refs, releases)
+	}
 }
 
 func TestNilPointerWrapperHandle(t *testing.T) {
