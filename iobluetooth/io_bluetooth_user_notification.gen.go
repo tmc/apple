@@ -105,6 +105,13 @@ func NewIOBluetoothUserNotification() IOBluetoothUserNotification {
 	return rv
 }
 
+// Deprecated: Use [NewIOBluetoothUserNotification] instead.
+//
+//go:fix inline
+func NewBluetoothUserNotification() IOBluetoothUserNotification {
+	return NewIOBluetoothUserNotification()
+}
+
 // Called to unregister the target notification.
 //
 // # Discussion

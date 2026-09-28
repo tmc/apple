@@ -92,11 +92,25 @@ func NewMPSNNReshapeGradientNode() MPSNNReshapeGradientNode {
 	return rv
 }
 
+// Deprecated: Use [NewMPSNNReshapeGradientNode] instead.
+//
+//go:fix inline
+func NewReshapeGradientNode() MPSNNReshapeGradientNode {
+	return NewMPSNNReshapeGradientNode()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNReshapeGradientNode/init(sourceGradient:sourceImage:gradientState:)
-func NewReshapeGradientNodeWithSourceGradientSourceImageGradientState(sourceGradient IMPSNNImageNode, sourceImage IMPSNNImageNode, gradientState IMPSNNGradientStateNode) MPSNNReshapeGradientNode {
+func NewMPSNNReshapeGradientNodeWithSourceGradientSourceImageGradientState(sourceGradient IMPSNNImageNode, sourceImage IMPSNNImageNode, gradientState IMPSNNGradientStateNode) MPSNNReshapeGradientNode {
 	instance := getMPSNNReshapeGradientNodeClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithSourceGradient:sourceImage:gradientState:"), sourceGradient, sourceImage, gradientState)
 	return MPSNNReshapeGradientNodeFromID(rv)
+}
+
+// Deprecated: Use [NewMPSNNReshapeGradientNodeWithSourceGradientSourceImageGradientState] instead.
+//
+//go:fix inline
+func NewReshapeGradientNodeWithSourceGradientSourceImageGradientState(sourceGradient IMPSNNImageNode, sourceImage IMPSNNImageNode, gradientState IMPSNNGradientStateNode) MPSNNReshapeGradientNode {
+	return NewMPSNNReshapeGradientNodeWithSourceGradientSourceImageGradientState(sourceGradient, sourceImage, gradientState)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNReshapeGradientNode/init(sourceGradient:sourceImage:gradientState:)

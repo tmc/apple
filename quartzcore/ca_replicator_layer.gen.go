@@ -205,6 +205,13 @@ func NewCAReplicatorLayer() CAReplicatorLayer {
 	return rv
 }
 
+// Deprecated: Use [NewCAReplicatorLayer] instead.
+//
+//go:fix inline
+func NewReplicatorLayer() CAReplicatorLayer {
+	return NewCAReplicatorLayer()
+}
+
 // Override to copy or initialize custom fields of the specified layer.
 //
 // layer: The layer from which custom fields should be copied.
@@ -228,10 +235,17 @@ func NewCAReplicatorLayer() CAReplicatorLayer {
 // presentation layer.
 //
 // See: https://developer.apple.com/documentation/QuartzCore/CALayer/init(layer:)
-func NewReplicatorLayerWithLayer(layer objectivec.IObject) CAReplicatorLayer {
+func NewCAReplicatorLayerWithLayer(layer objectivec.IObject) CAReplicatorLayer {
 	instance := getCAReplicatorLayerClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithLayer:"), layer)
 	return CAReplicatorLayerFromID(rv)
+}
+
+// Deprecated: Use [NewCAReplicatorLayerWithLayer] instead.
+//
+//go:fix inline
+func NewReplicatorLayerWithLayer(layer objectivec.IObject) CAReplicatorLayer {
+	return NewCAReplicatorLayerWithLayer(layer)
 }
 
 // The number of copies to create, including the source layers.

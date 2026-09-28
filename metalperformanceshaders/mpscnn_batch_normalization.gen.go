@@ -149,39 +149,81 @@ func NewMPSCNNBatchNormalization() MPSCNNBatchNormalization {
 	return rv
 }
 
+// Deprecated: Use [NewMPSCNNBatchNormalization] instead.
+//
+//go:fix inline
+func NewCNNBatchNormalization() MPSCNNBatchNormalization {
+	return NewMPSCNNBatchNormalization()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
-func NewCNNBatchNormalizationWithCoder(aDecoder foundation.INSCoder) MPSCNNBatchNormalization {
+func NewMPSCNNBatchNormalizationWithCoder(aDecoder foundation.INSCoder) MPSCNNBatchNormalization {
 	instance := getMPSCNNBatchNormalizationClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), aDecoder)
 	return MPSCNNBatchNormalizationFromID(rv)
 }
 
+// Deprecated: Use [NewMPSCNNBatchNormalizationWithCoder] instead.
+//
+//go:fix inline
+func NewCNNBatchNormalizationWithCoder(aDecoder foundation.INSCoder) MPSCNNBatchNormalization {
+	return NewMPSCNNBatchNormalizationWithCoder(aDecoder)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNBatchNormalization/init(coder:device:)
-func NewCNNBatchNormalizationWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNBatchNormalization {
+func NewMPSCNNBatchNormalizationWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNBatchNormalization {
 	instance := getMPSCNNBatchNormalizationClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:device:"), aDecoder, device)
 	return MPSCNNBatchNormalizationFromID(rv)
 }
 
+// Deprecated: Use [NewMPSCNNBatchNormalizationWithCoderDevice] instead.
+//
+//go:fix inline
+func NewCNNBatchNormalizationWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNBatchNormalization {
+	return NewMPSCNNBatchNormalizationWithCoderDevice(aDecoder, device)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNKernel/init(device:)
-func NewCNNBatchNormalizationWithDevice(device metal.MTLDevice) MPSCNNBatchNormalization {
+func NewMPSCNNBatchNormalizationWithDevice(device metal.MTLDevice) MPSCNNBatchNormalization {
 	instance := getMPSCNNBatchNormalizationClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:"), device)
 	return MPSCNNBatchNormalizationFromID(rv)
 }
 
+// Deprecated: Use [NewMPSCNNBatchNormalizationWithDevice] instead.
+//
+//go:fix inline
+func NewCNNBatchNormalizationWithDevice(device metal.MTLDevice) MPSCNNBatchNormalization {
+	return NewMPSCNNBatchNormalizationWithDevice(device)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNBatchNormalization/init(device:dataSource:)
-func NewCNNBatchNormalizationWithDeviceDataSource(device metal.MTLDevice, dataSource MPSCNNBatchNormalizationDataSource) MPSCNNBatchNormalization {
+func NewMPSCNNBatchNormalizationWithDeviceDataSource(device metal.MTLDevice, dataSource MPSCNNBatchNormalizationDataSource) MPSCNNBatchNormalization {
 	instance := getMPSCNNBatchNormalizationClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:dataSource:"), device, dataSource)
 	return MPSCNNBatchNormalizationFromID(rv)
 }
 
+// Deprecated: Use [NewMPSCNNBatchNormalizationWithDeviceDataSource] instead.
+//
+//go:fix inline
+func NewCNNBatchNormalizationWithDeviceDataSource(device metal.MTLDevice, dataSource MPSCNNBatchNormalizationDataSource) MPSCNNBatchNormalization {
+	return NewMPSCNNBatchNormalizationWithDeviceDataSource(device, dataSource)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNBatchNormalization/init(device:dataSource:fusedNeuronDescriptor:)
-func NewCNNBatchNormalizationWithDeviceDataSourceFusedNeuronDescriptor(device metal.MTLDevice, dataSource MPSCNNBatchNormalizationDataSource, fusedNeuronDescriptor IMPSNNNeuronDescriptor) MPSCNNBatchNormalization {
+func NewMPSCNNBatchNormalizationWithDeviceDataSourceFusedNeuronDescriptor(device metal.MTLDevice, dataSource MPSCNNBatchNormalizationDataSource, fusedNeuronDescriptor IMPSNNNeuronDescriptor) MPSCNNBatchNormalization {
 	instance := getMPSCNNBatchNormalizationClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:dataSource:fusedNeuronDescriptor:"), device, dataSource, fusedNeuronDescriptor)
 	return MPSCNNBatchNormalizationFromID(rv)
+}
+
+// Deprecated: Use [NewMPSCNNBatchNormalizationWithDeviceDataSourceFusedNeuronDescriptor] instead.
+//
+//go:fix inline
+func NewCNNBatchNormalizationWithDeviceDataSourceFusedNeuronDescriptor(device metal.MTLDevice, dataSource MPSCNNBatchNormalizationDataSource, fusedNeuronDescriptor IMPSNNNeuronDescriptor) MPSCNNBatchNormalization {
+	return NewMPSCNNBatchNormalizationWithDeviceDataSourceFusedNeuronDescriptor(device, dataSource, fusedNeuronDescriptor)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNBatchNormalization/init(device:dataSource:)

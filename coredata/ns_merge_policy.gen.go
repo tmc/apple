@@ -142,6 +142,13 @@ func NewNSMergePolicy() NSMergePolicy {
 	return rv
 }
 
+// Deprecated: Use [NewNSMergePolicy] instead.
+//
+//go:fix inline
+func NewMergePolicy() NSMergePolicy {
+	return NewNSMergePolicy()
+}
+
 // Returns a merge policy initialized with a given policy type.
 //
 // ty: A merge policy type.
@@ -162,10 +169,17 @@ func NewNSMergePolicy() NSMergePolicy {
 // with the expectation that you call super as the base implementation.
 //
 // See: https://developer.apple.com/documentation/CoreData/NSMergePolicy/init(merge:)
-func NewMergePolicyWithMergeType(ty NSMergePolicyType) NSMergePolicy {
+func NewNSMergePolicyWithMergeType(ty NSMergePolicyType) NSMergePolicy {
 	instance := getNSMergePolicyClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithMergeType:"), ty)
 	return NSMergePolicyFromID(rv)
+}
+
+// Deprecated: Use [NewNSMergePolicyWithMergeType] instead.
+//
+//go:fix inline
+func NewMergePolicyWithMergeType(ty NSMergePolicyType) NSMergePolicy {
+	return NewNSMergePolicyWithMergeType(ty)
 }
 
 // Returns a merge policy initialized with a given policy type.

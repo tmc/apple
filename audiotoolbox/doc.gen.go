@@ -112,7 +112,6 @@ import (
 // shared cache as bundles.
 var frameworkPaths = []string{
 	"/System/Library/Frameworks/AudioToolbox.framework/AudioToolbox",
-	"/usr/lib/libAudioToolbox.dylib",
 }
 
 // frameworkHandle is the handle to the loaded framework.

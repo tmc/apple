@@ -226,6 +226,13 @@ func NewCIRenderDestination() CIRenderDestination {
 	return rv
 }
 
+// Deprecated: Use [NewCIRenderDestination] instead.
+//
+//go:fix inline
+func NewRenderDestination() CIRenderDestination {
+	return NewCIRenderDestination()
+}
+
 // Creates a render destination based on a client-managed buffer.
 //
 // data: Pointer to raw bits of a client-managed buffer that is at least
@@ -257,10 +264,17 @@ func NewCIRenderDestination() CIRenderDestination {
 // [extendedSRGB]: https://developer.apple.com/documentation/CoreGraphics/CGColorSpace/extendedSRGB
 // [genericGrayGamma2_2]: https://developer.apple.com/documentation/CoreGraphics/CGColorSpace/genericGrayGamma2_2
 // [sRGB]: https://developer.apple.com/documentation/CoreGraphics/CGColorSpace/sRGB
-func NewRenderDestinationWithBitmapDataWidthHeightBytesPerRowFormat(data unsafe.Pointer, width uint, height uint, bytesPerRow uint, format CIFormat) CIRenderDestination {
+func NewCIRenderDestinationWithBitmapDataWidthHeightBytesPerRowFormat(data unsafe.Pointer, width uint, height uint, bytesPerRow uint, format CIFormat) CIRenderDestination {
 	instance := getCIRenderDestinationClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithBitmapData:width:height:bytesPerRow:format:"), data, width, height, bytesPerRow, format)
 	return CIRenderDestinationFromID(rv)
+}
+
+// Deprecated: Use [NewCIRenderDestinationWithBitmapDataWidthHeightBytesPerRowFormat] instead.
+//
+//go:fix inline
+func NewRenderDestinationWithBitmapDataWidthHeightBytesPerRowFormat(data unsafe.Pointer, width uint, height uint, bytesPerRow uint, format CIFormat) CIRenderDestination {
+	return NewCIRenderDestinationWithBitmapDataWidthHeightBytesPerRowFormat(data, width, height, bytesPerRow, format)
 }
 
 // Creates a render destination based on an OpenGL texture.
@@ -295,10 +309,17 @@ func NewRenderDestinationWithBitmapDataWidthHeightBytesPerRowFormat(data unsafe.
 // [extendedSRGB]: https://developer.apple.com/documentation/CoreGraphics/CGColorSpace/extendedSRGB
 // [genericGrayGamma2_2]: https://developer.apple.com/documentation/CoreGraphics/CGColorSpace/genericGrayGamma2_2
 // [sRGB]: https://developer.apple.com/documentation/CoreGraphics/CGColorSpace/sRGB
-func NewRenderDestinationWithGLTextureTargetWidthHeight(texture uint32, target uint32, width uint, height uint) CIRenderDestination {
+func NewCIRenderDestinationWithGLTextureTargetWidthHeight(texture uint32, target uint32, width uint, height uint) CIRenderDestination {
 	instance := getCIRenderDestinationClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithGLTexture:target:width:height:"), texture, target, width, height)
 	return CIRenderDestinationFromID(rv)
+}
+
+// Deprecated: Use [NewCIRenderDestinationWithGLTextureTargetWidthHeight] instead.
+//
+//go:fix inline
+func NewRenderDestinationWithGLTextureTargetWidthHeight(texture uint32, target uint32, width uint, height uint) CIRenderDestination {
+	return NewCIRenderDestinationWithGLTextureTargetWidthHeight(texture, target, width, height)
 }
 
 // Creates a render destination based on an [IOSurface] object.
@@ -318,10 +339,17 @@ func NewRenderDestinationWithGLTextureTargetWidthHeight(texture uint32, target u
 // See: https://developer.apple.com/documentation/CoreImage/CIRenderDestination/init(ioSurface:)
 //
 // [CGColorSpace]: https://developer.apple.com/documentation/CoreGraphics/CGColorSpace
-func NewRenderDestinationWithIOSurface(surface *iosurface.IOSurface) CIRenderDestination {
+func NewCIRenderDestinationWithIOSurface(surface *iosurface.IOSurface) CIRenderDestination {
 	instance := getCIRenderDestinationClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithIOSurface:"), surface.ID)
 	return CIRenderDestinationFromID(rv)
+}
+
+// Deprecated: Use [NewCIRenderDestinationWithIOSurface] instead.
+//
+//go:fix inline
+func NewRenderDestinationWithIOSurface(surface *iosurface.IOSurface) CIRenderDestination {
+	return NewCIRenderDestinationWithIOSurface(surface)
 }
 
 // Creates a render destination based on a Metal texture.
@@ -361,10 +389,17 @@ func NewRenderDestinationWithIOSurface(surface *iosurface.IOSurface) CIRenderDes
 // [MTLTextureType.type2D]: https://developer.apple.com/documentation/Metal/MTLTextureType/type2D
 // [MTLTextureType]: https://developer.apple.com/documentation/Metal/MTLTextureType
 // [MTLTexture]: https://developer.apple.com/documentation/Metal/MTLTexture
-func NewRenderDestinationWithMTLTextureCommandBuffer(texture metal.MTLTexture, commandBuffer metal.MTLCommandBuffer) CIRenderDestination {
+func NewCIRenderDestinationWithMTLTextureCommandBuffer(texture metal.MTLTexture, commandBuffer metal.MTLCommandBuffer) CIRenderDestination {
 	instance := getCIRenderDestinationClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithMTLTexture:commandBuffer:"), texture, commandBuffer)
 	return CIRenderDestinationFromID(rv)
+}
+
+// Deprecated: Use [NewCIRenderDestinationWithMTLTextureCommandBuffer] instead.
+//
+//go:fix inline
+func NewRenderDestinationWithMTLTextureCommandBuffer(texture metal.MTLTexture, commandBuffer metal.MTLCommandBuffer) CIRenderDestination {
+	return NewCIRenderDestinationWithMTLTextureCommandBuffer(texture, commandBuffer)
 }
 
 // Creates a render destination based on a Core Video pixel buffer.
@@ -388,10 +423,17 @@ func NewRenderDestinationWithMTLTextureCommandBuffer(texture metal.MTLTexture, c
 //
 // [CVPixelBuffer]: https://developer.apple.com/documentation/CoreVideo/CVPixelBuffer
 // [CVPixelBuffer]: https://developer.apple.com/documentation/CoreVideo/CVPixelBuffer
-func NewRenderDestinationWithPixelBuffer(pixelBuffer corevideo.CVImageBufferRef) CIRenderDestination {
+func NewCIRenderDestinationWithPixelBuffer(pixelBuffer corevideo.CVImageBufferRef) CIRenderDestination {
 	instance := getCIRenderDestinationClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithPixelBuffer:"), pixelBuffer)
 	return CIRenderDestinationFromID(rv)
+}
+
+// Deprecated: Use [NewCIRenderDestinationWithPixelBuffer] instead.
+//
+//go:fix inline
+func NewRenderDestinationWithPixelBuffer(pixelBuffer corevideo.CVImageBufferRef) CIRenderDestination {
+	return NewCIRenderDestinationWithPixelBuffer(pixelBuffer)
 }
 
 // Creates a render destination based on a Core Video pixel buffer.

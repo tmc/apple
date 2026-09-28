@@ -12,7 +12,7 @@ import (
 type AudioClassID = uint32
 
 // See: https://developer.apple.com/documentation/CoreAudio/AudioDeviceID
-type AudioDeviceID = uint32
+type AudioDeviceID = AudioObjectID
 
 // See: https://developer.apple.com/documentation/CoreAudio/AudioDeviceIOBlock
 type AudioDeviceIOBlock = func(inNow *coreaudiotypes.AudioTimeStamp, inInputData *coreaudiotypes.AudioBufferList, inInputTime *coreaudiotypes.AudioTimeStamp, outOutputData *coreaudiotypes.AudioBufferList, inOutputTime *coreaudiotypes.AudioTimeStamp)
@@ -24,7 +24,7 @@ type AudioDeviceIOProc = func(inDevice uint32, inNow uintptr, inInputData uintpt
 type AudioDeviceIOProcID = unsafe.Pointer
 
 // See: https://developer.apple.com/documentation/CoreAudio/AudioDevicePropertyID
-type AudioDevicePropertyID = uint32
+type AudioDevicePropertyID = AudioObjectPropertySelector
 
 // See: https://developer.apple.com/documentation/CoreAudio/AudioDevicePropertyListenerProc
 type AudioDevicePropertyListenerProc = func(inDevice uint32, inChannel uint32, isInput uint8, inPropertyID uint32, inClientData unsafe.Pointer) int32
@@ -36,7 +36,7 @@ type AudioDriverPlugInDevicePropertyChangedProc = func(inDevice uint32, inChanne
 type AudioDriverPlugInStreamPropertyChangedProc = func(inDevice uint32, inIOAudioStream uint32, inChannel uint32, inPropertyID uint32) int32
 
 // See: https://developer.apple.com/documentation/CoreAudio/AudioHardwarePropertyID
-type AudioHardwarePropertyID = uint32
+type AudioHardwarePropertyID = AudioObjectPropertySelector
 
 // See: https://developer.apple.com/documentation/CoreAudio/AudioHardwarePropertyListenerProc
 type AudioHardwarePropertyListenerProc = func(inPropertyID uint32, inClientData unsafe.Pointer) int32
@@ -71,7 +71,7 @@ type AudioServerPlugInDriverRef = **AudioServerPlugInDriverInterface
 type AudioServerPlugInHostRef = *AudioServerPlugInHostInterface
 
 // See: https://developer.apple.com/documentation/CoreAudio/AudioStreamID
-type AudioStreamID = uint32
+type AudioStreamID = AudioObjectID
 
 // See: https://developer.apple.com/documentation/CoreAudio/AudioStreamPropertyListenerProc
 type AudioStreamPropertyListenerProc = func(inStream uint32, inChannel uint32, inPropertyID uint32, inClientData unsafe.Pointer) int32

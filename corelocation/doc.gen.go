@@ -68,7 +68,6 @@
 // # Location push service extension
 //
 //   - [Location Push Service Extension]: An entitlement to enable a location-sharing app to query someone’s location in response to a push notification.
-//   - [CLLocationPushServiceError]: Error codes the location manager returns if starting to monitor for location push notifications fails.
 //
 // # Errors
 //
@@ -92,9 +91,9 @@
 //   - [CLBeacon] - Information about an observed iBeacon device and its relative distance to a person’s device.
 //   - [CLHeading] - The orientation of the user’s device, relative to true or magnetic north.
 //   - [CLMonitor] - An object that monitors the conditions you add to it.
+//   - [CLRegion] - A base class representing an area that can be monitored.
 //   - [CLBeaconIdentityCondition] - A condition that describes the identity characteristics of a beacon.
 //   - [CLLocationUpdater] - An object that provides device location updates.
-//   - [CLVisit] - Information about the user’s location during a specific period of time.
 //
 // [Configuring your app to use location services]: https://developer.apple.com/documentation/corelocation/configuring-your-app-to-use-location-services
 // [Converting a user’s location to a descriptive placemark]: https://developer.apple.com/documentation/corelocation/converting-a-user-s-location-to-a-descriptive-placemark
@@ -127,7 +126,6 @@ import (
 // shared cache as bundles.
 var frameworkPaths = []string{
 	"/System/Library/Frameworks/CoreLocation.framework/CoreLocation",
-	"/usr/lib/libCoreLocation.dylib",
 }
 
 // frameworkHandle is the handle to the loaded framework.

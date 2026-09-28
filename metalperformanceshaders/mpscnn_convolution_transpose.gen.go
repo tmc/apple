@@ -4,6 +4,7 @@ package metalperformanceshaders
 
 import (
 	"sync"
+	"unsafe"
 
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/metal"
@@ -146,7 +147,7 @@ type IMPSCNNConvolutionTranspose interface {
 
 	EncodeToCommandBufferSourceImageConvolutionGradientState(commandBuffer metal.MTLCommandBuffer, sourceImage IMPSImage, convolutionGradientState IMPSCNNConvolutionGradientState) IMPSImage
 	EncodeToCommandBufferSourceImageConvolutionGradientStateDestinationImage(commandBuffer metal.MTLCommandBuffer, sourceImage IMPSImage, convolutionGradientState IMPSCNNConvolutionGradientState, destinationImage IMPSImage)
-	EncodeToCommandBufferSourceImageConvolutionGradientStateDestinationStateDestinationStateIsTemporary(commandBuffer metal.MTLCommandBuffer, sourceImage IMPSImage, convolutionGradientState IMPSCNNConvolutionGradientState, outState IMPSCNNConvolutionTransposeGradientState, isTemporary bool) IMPSImage
+	EncodeToCommandBufferSourceImageConvolutionGradientStateDestinationStateDestinationStateIsTemporary(commandBuffer metal.MTLCommandBuffer, sourceImage IMPSImage, convolutionGradientState IMPSCNNConvolutionGradientState, outState *MPSCNNConvolutionTransposeGradientState, isTemporary bool) IMPSImage
 	EncodeBatchToCommandBufferSourceImagesConvolutionGradientStates(commandBuffer metal.MTLCommandBuffer, sourceImage MPSImageBatch, convolutionGradientState MPSCNNConvolutionGradientStateBatch) MPSImageBatch
 	EncodeBatchToCommandBufferSourceImagesConvolutionGradientStatesDestinationImages(commandBuffer metal.MTLCommandBuffer, sourceImage MPSImageBatch, convolutionGradientState MPSCNNConvolutionGradientStateBatch, destinationImage MPSImageBatch)
 	EncodeBatchToCommandBufferSourceImagesConvolutionGradientStatesDestinationStatesDestinationStateIsTemporary(commandBuffer metal.MTLCommandBuffer, sourceImages MPSImageBatch, convolutionGradientStates MPSCNNConvolutionGradientStateBatch, outStates MPSCNNConvolutionTransposeGradientStateBatch, isTemporary bool) MPSImageBatch
@@ -174,36 +175,71 @@ func NewMPSCNNConvolutionTranspose() MPSCNNConvolutionTranspose {
 	return rv
 }
 
+// Deprecated: Use [NewMPSCNNConvolutionTranspose] instead.
+//
+//go:fix inline
+func NewCNNConvolutionTranspose() MPSCNNConvolutionTranspose {
+	return NewMPSCNNConvolutionTranspose()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
-func NewCNNConvolutionTransposeWithCoder(aDecoder foundation.INSCoder) MPSCNNConvolutionTranspose {
+func NewMPSCNNConvolutionTransposeWithCoder(aDecoder foundation.INSCoder) MPSCNNConvolutionTranspose {
 	instance := getMPSCNNConvolutionTransposeClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), aDecoder)
 	return MPSCNNConvolutionTransposeFromID(rv)
 }
 
+// Deprecated: Use [NewMPSCNNConvolutionTransposeWithCoder] instead.
+//
+//go:fix inline
+func NewCNNConvolutionTransposeWithCoder(aDecoder foundation.INSCoder) MPSCNNConvolutionTranspose {
+	return NewMPSCNNConvolutionTransposeWithCoder(aDecoder)
+}
+
 // Initializes a transposed convolution kernel.
 //
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNConvolutionTranspose/init(coder:device:)
-func NewCNNConvolutionTransposeWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNConvolutionTranspose {
+func NewMPSCNNConvolutionTransposeWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNConvolutionTranspose {
 	instance := getMPSCNNConvolutionTransposeClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:device:"), aDecoder, device)
 	return MPSCNNConvolutionTransposeFromID(rv)
 }
 
+// Deprecated: Use [NewMPSCNNConvolutionTransposeWithCoderDevice] instead.
+//
+//go:fix inline
+func NewCNNConvolutionTransposeWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNConvolutionTranspose {
+	return NewMPSCNNConvolutionTransposeWithCoderDevice(aDecoder, device)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNKernel/init(device:)
-func NewCNNConvolutionTransposeWithDevice(device metal.MTLDevice) MPSCNNConvolutionTranspose {
+func NewMPSCNNConvolutionTransposeWithDevice(device metal.MTLDevice) MPSCNNConvolutionTranspose {
 	instance := getMPSCNNConvolutionTransposeClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:"), device)
 	return MPSCNNConvolutionTransposeFromID(rv)
 }
 
+// Deprecated: Use [NewMPSCNNConvolutionTransposeWithDevice] instead.
+//
+//go:fix inline
+func NewCNNConvolutionTransposeWithDevice(device metal.MTLDevice) MPSCNNConvolutionTranspose {
+	return NewMPSCNNConvolutionTransposeWithDevice(device)
+}
+
 // Initializes a transposed convolution kernel.
 //
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNConvolutionTranspose/init(device:weights:)
-func NewCNNConvolutionTransposeWithDeviceWeights(device metal.MTLDevice, weights MPSCNNConvolutionDataSource) MPSCNNConvolutionTranspose {
+func NewMPSCNNConvolutionTransposeWithDeviceWeights(device metal.MTLDevice, weights MPSCNNConvolutionDataSource) MPSCNNConvolutionTranspose {
 	instance := getMPSCNNConvolutionTransposeClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:weights:"), device, weights)
 	return MPSCNNConvolutionTransposeFromID(rv)
+}
+
+// Deprecated: Use [NewMPSCNNConvolutionTransposeWithDeviceWeights] instead.
+//
+//go:fix inline
+func NewCNNConvolutionTransposeWithDeviceWeights(device metal.MTLDevice, weights MPSCNNConvolutionDataSource) MPSCNNConvolutionTranspose {
+	return NewMPSCNNConvolutionTransposeWithDeviceWeights(device, weights)
 }
 
 // Initializes a transposed convolution kernel.
@@ -226,8 +262,8 @@ func (c MPSCNNConvolutionTranspose) EncodeToCommandBufferSourceImageConvolutionG
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNConvolutionTranspose/encode(commandBuffer:sourceImage:convolutionGradientState:destinationState:destinationStateIsTemporary:)
-func (c MPSCNNConvolutionTranspose) EncodeToCommandBufferSourceImageConvolutionGradientStateDestinationStateDestinationStateIsTemporary(commandBuffer metal.MTLCommandBuffer, sourceImage IMPSImage, convolutionGradientState IMPSCNNConvolutionGradientState, outState IMPSCNNConvolutionTransposeGradientState, isTemporary bool) IMPSImage {
-	rv := objc.Send[objc.ID](c.ID, objc.Sel("encodeToCommandBuffer:sourceImage:convolutionGradientState:destinationState:destinationStateIsTemporary:"), commandBuffer, sourceImage, convolutionGradientState, outState, isTemporary)
+func (c MPSCNNConvolutionTranspose) EncodeToCommandBufferSourceImageConvolutionGradientStateDestinationStateDestinationStateIsTemporary(commandBuffer metal.MTLCommandBuffer, sourceImage IMPSImage, convolutionGradientState IMPSCNNConvolutionGradientState, outState *MPSCNNConvolutionTransposeGradientState, isTemporary bool) IMPSImage {
+	rv := objc.Send[objc.ID](c.ID, objc.Sel("encodeToCommandBuffer:sourceImage:convolutionGradientState:destinationState:destinationStateIsTemporary:"), commandBuffer, sourceImage, convolutionGradientState, unsafe.Pointer(outState), isTemporary)
 	return MPSImageFromID(rv)
 }
 

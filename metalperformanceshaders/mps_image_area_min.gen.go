@@ -97,25 +97,53 @@ func NewMPSImageAreaMin() MPSImageAreaMin {
 	return rv
 }
 
+// Deprecated: Use [NewMPSImageAreaMin] instead.
+//
+//go:fix inline
+func NewImageAreaMin() MPSImageAreaMin {
+	return NewMPSImageAreaMin()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
-func NewImageAreaMinWithCoder(aDecoder foundation.INSCoder) MPSImageAreaMin {
+func NewMPSImageAreaMinWithCoder(aDecoder foundation.INSCoder) MPSImageAreaMin {
 	instance := getMPSImageAreaMinClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), aDecoder)
 	return MPSImageAreaMinFromID(rv)
 }
 
+// Deprecated: Use [NewMPSImageAreaMinWithCoder] instead.
+//
+//go:fix inline
+func NewImageAreaMinWithCoder(aDecoder foundation.INSCoder) MPSImageAreaMin {
+	return NewMPSImageAreaMinWithCoder(aDecoder)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSImageAreaMax/init(coder:device:)
-func NewImageAreaMinWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSImageAreaMin {
+func NewMPSImageAreaMinWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSImageAreaMin {
 	instance := getMPSImageAreaMinClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:device:"), aDecoder, device)
 	return MPSImageAreaMinFromID(rv)
 }
 
+// Deprecated: Use [NewMPSImageAreaMinWithCoderDevice] instead.
+//
+//go:fix inline
+func NewImageAreaMinWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSImageAreaMin {
+	return NewMPSImageAreaMinWithCoderDevice(aDecoder, device)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSUnaryImageKernel/init(device:)
-func NewImageAreaMinWithDevice(device metal.MTLDevice) MPSImageAreaMin {
+func NewMPSImageAreaMinWithDevice(device metal.MTLDevice) MPSImageAreaMin {
 	instance := getMPSImageAreaMinClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:"), device)
 	return MPSImageAreaMinFromID(rv)
+}
+
+// Deprecated: Use [NewMPSImageAreaMinWithDevice] instead.
+//
+//go:fix inline
+func NewImageAreaMinWithDevice(device metal.MTLDevice) MPSImageAreaMin {
+	return NewMPSImageAreaMinWithDevice(device)
 }
 
 // Initializes the kernel with a specified width and height.
@@ -131,8 +159,15 @@ func NewImageAreaMinWithDevice(device metal.MTLDevice) MPSImageAreaMin {
 // Returns an initialized kernel object with a specific width and height.
 //
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSImageAreaMax/init(device:kernelWidth:kernelHeight:)
-func NewImageAreaMinWithDeviceKernelWidthKernelHeight(device metal.MTLDevice, kernelWidth uint, kernelHeight uint) MPSImageAreaMin {
+func NewMPSImageAreaMinWithDeviceKernelWidthKernelHeight(device metal.MTLDevice, kernelWidth uint, kernelHeight uint) MPSImageAreaMin {
 	instance := getMPSImageAreaMinClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:kernelWidth:kernelHeight:"), device, kernelWidth, kernelHeight)
 	return MPSImageAreaMinFromID(rv)
+}
+
+// Deprecated: Use [NewMPSImageAreaMinWithDeviceKernelWidthKernelHeight] instead.
+//
+//go:fix inline
+func NewImageAreaMinWithDeviceKernelWidthKernelHeight(device metal.MTLDevice, kernelWidth uint, kernelHeight uint) MPSImageAreaMin {
+	return NewMPSImageAreaMinWithDeviceKernelWidthKernelHeight(device, kernelWidth, kernelHeight)
 }

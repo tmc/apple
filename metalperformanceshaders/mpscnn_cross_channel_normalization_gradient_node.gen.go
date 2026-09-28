@@ -110,11 +110,25 @@ func NewMPSCNNCrossChannelNormalizationGradientNode() MPSCNNCrossChannelNormaliz
 	return rv
 }
 
+// Deprecated: Use [NewMPSCNNCrossChannelNormalizationGradientNode] instead.
+//
+//go:fix inline
+func NewCNNCrossChannelNormalizationGradientNode() MPSCNNCrossChannelNormalizationGradientNode {
+	return NewMPSCNNCrossChannelNormalizationGradientNode()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNCrossChannelNormalizationGradientNode/init(sourceGradient:sourceImage:gradientState:kernelSize:)
-func NewCNNCrossChannelNormalizationGradientNodeWithSourceGradientSourceImageGradientStateKernelSize(sourceGradient IMPSNNImageNode, sourceImage IMPSNNImageNode, gradientState IMPSNNGradientStateNode, kernelSize uint) MPSCNNCrossChannelNormalizationGradientNode {
+func NewMPSCNNCrossChannelNormalizationGradientNodeWithSourceGradientSourceImageGradientStateKernelSize(sourceGradient IMPSNNImageNode, sourceImage IMPSNNImageNode, gradientState IMPSNNGradientStateNode, kernelSize uint) MPSCNNCrossChannelNormalizationGradientNode {
 	instance := getMPSCNNCrossChannelNormalizationGradientNodeClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithSourceGradient:sourceImage:gradientState:kernelSize:"), sourceGradient, sourceImage, gradientState, kernelSize)
 	return MPSCNNCrossChannelNormalizationGradientNodeFromID(rv)
+}
+
+// Deprecated: Use [NewMPSCNNCrossChannelNormalizationGradientNodeWithSourceGradientSourceImageGradientStateKernelSize] instead.
+//
+//go:fix inline
+func NewCNNCrossChannelNormalizationGradientNodeWithSourceGradientSourceImageGradientStateKernelSize(sourceGradient IMPSNNImageNode, sourceImage IMPSNNImageNode, gradientState IMPSNNGradientStateNode, kernelSize uint) MPSCNNCrossChannelNormalizationGradientNode {
+	return NewMPSCNNCrossChannelNormalizationGradientNodeWithSourceGradientSourceImageGradientStateKernelSize(sourceGradient, sourceImage, gradientState, kernelSize)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNCrossChannelNormalizationGradientNode/init(sourceGradient:sourceImage:gradientState:kernelSize:)

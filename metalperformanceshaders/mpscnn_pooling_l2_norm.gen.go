@@ -93,27 +93,55 @@ func NewMPSCNNPoolingL2Norm() MPSCNNPoolingL2Norm {
 	return rv
 }
 
+// Deprecated: Use [NewMPSCNNPoolingL2Norm] instead.
+//
+//go:fix inline
+func NewCNNPoolingL2Norm() MPSCNNPoolingL2Norm {
+	return NewMPSCNNPoolingL2Norm()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
-func NewCNNPoolingL2NormWithCoder(aDecoder foundation.INSCoder) MPSCNNPoolingL2Norm {
+func NewMPSCNNPoolingL2NormWithCoder(aDecoder foundation.INSCoder) MPSCNNPoolingL2Norm {
 	instance := getMPSCNNPoolingL2NormClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), aDecoder)
 	return MPSCNNPoolingL2NormFromID(rv)
 }
 
+// Deprecated: Use [NewMPSCNNPoolingL2NormWithCoder] instead.
+//
+//go:fix inline
+func NewCNNPoolingL2NormWithCoder(aDecoder foundation.INSCoder) MPSCNNPoolingL2Norm {
+	return NewMPSCNNPoolingL2NormWithCoder(aDecoder)
+}
+
 // Initializes an L2-norm pooling filter.
 //
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNPoolingL2Norm/init(coder:device:)
-func NewCNNPoolingL2NormWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNPoolingL2Norm {
+func NewMPSCNNPoolingL2NormWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNPoolingL2Norm {
 	instance := getMPSCNNPoolingL2NormClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:device:"), aDecoder, device)
 	return MPSCNNPoolingL2NormFromID(rv)
 }
 
+// Deprecated: Use [NewMPSCNNPoolingL2NormWithCoderDevice] instead.
+//
+//go:fix inline
+func NewCNNPoolingL2NormWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNPoolingL2Norm {
+	return NewMPSCNNPoolingL2NormWithCoderDevice(aDecoder, device)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNKernel/init(device:)
-func NewCNNPoolingL2NormWithDevice(device metal.MTLDevice) MPSCNNPoolingL2Norm {
+func NewMPSCNNPoolingL2NormWithDevice(device metal.MTLDevice) MPSCNNPoolingL2Norm {
 	instance := getMPSCNNPoolingL2NormClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:"), device)
 	return MPSCNNPoolingL2NormFromID(rv)
+}
+
+// Deprecated: Use [NewMPSCNNPoolingL2NormWithDevice] instead.
+//
+//go:fix inline
+func NewCNNPoolingL2NormWithDevice(device metal.MTLDevice) MPSCNNPoolingL2Norm {
+	return NewMPSCNNPoolingL2NormWithDevice(device)
 }
 
 // Initializes a pooling filter.
@@ -133,17 +161,31 @@ func NewCNNPoolingL2NormWithDevice(device metal.MTLDevice) MPSCNNPoolingL2Norm {
 // A valid [MPSCNNPooling] object or `nil`, if failure.
 //
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNPooling/init(device:kernelWidth:kernelHeight:)
-func NewCNNPoolingL2NormWithDeviceKernelWidthKernelHeight(device metal.MTLDevice, kernelWidth uint, kernelHeight uint) MPSCNNPoolingL2Norm {
+func NewMPSCNNPoolingL2NormWithDeviceKernelWidthKernelHeight(device metal.MTLDevice, kernelWidth uint, kernelHeight uint) MPSCNNPoolingL2Norm {
 	instance := getMPSCNNPoolingL2NormClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:kernelWidth:kernelHeight:"), device, kernelWidth, kernelHeight)
 	return MPSCNNPoolingL2NormFromID(rv)
 }
 
+// Deprecated: Use [NewMPSCNNPoolingL2NormWithDeviceKernelWidthKernelHeight] instead.
+//
+//go:fix inline
+func NewCNNPoolingL2NormWithDeviceKernelWidthKernelHeight(device metal.MTLDevice, kernelWidth uint, kernelHeight uint) MPSCNNPoolingL2Norm {
+	return NewMPSCNNPoolingL2NormWithDeviceKernelWidthKernelHeight(device, kernelWidth, kernelHeight)
+}
+
 // Initializes an L2-norm pooling filter.
 //
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNPoolingL2Norm/init(device:kernelWidth:kernelHeight:strideInPixelsX:strideInPixelsY:)
-func NewCNNPoolingL2NormWithDeviceKernelWidthKernelHeightStrideInPixelsXStrideInPixelsY(device metal.MTLDevice, kernelWidth uint, kernelHeight uint, strideInPixelsX uint, strideInPixelsY uint) MPSCNNPoolingL2Norm {
+func NewMPSCNNPoolingL2NormWithDeviceKernelWidthKernelHeightStrideInPixelsXStrideInPixelsY(device metal.MTLDevice, kernelWidth uint, kernelHeight uint, strideInPixelsX uint, strideInPixelsY uint) MPSCNNPoolingL2Norm {
 	instance := getMPSCNNPoolingL2NormClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:kernelWidth:kernelHeight:strideInPixelsX:strideInPixelsY:"), device, kernelWidth, kernelHeight, strideInPixelsX, strideInPixelsY)
 	return MPSCNNPoolingL2NormFromID(rv)
+}
+
+// Deprecated: Use [NewMPSCNNPoolingL2NormWithDeviceKernelWidthKernelHeightStrideInPixelsXStrideInPixelsY] instead.
+//
+//go:fix inline
+func NewCNNPoolingL2NormWithDeviceKernelWidthKernelHeightStrideInPixelsXStrideInPixelsY(device metal.MTLDevice, kernelWidth uint, kernelHeight uint, strideInPixelsX uint, strideInPixelsY uint) MPSCNNPoolingL2Norm {
+	return NewMPSCNNPoolingL2NormWithDeviceKernelWidthKernelHeightStrideInPixelsXStrideInPixelsY(device, kernelWidth, kernelHeight, strideInPixelsX, strideInPixelsY)
 }

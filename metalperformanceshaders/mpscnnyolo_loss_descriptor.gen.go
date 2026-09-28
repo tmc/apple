@@ -191,6 +191,13 @@ func NewMPSCNNYOLOLossDescriptor() MPSCNNYOLOLossDescriptor {
 	return rv
 }
 
+// Deprecated: Use [NewMPSCNNYOLOLossDescriptor] instead.
+//
+//go:fix inline
+func NewCNNYOLOLossDescriptor() MPSCNNYOLOLossDescriptor {
+	return NewMPSCNNYOLOLossDescriptor()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNYOLOLossDescriptor/cnnLossDescriptor(withXYLossType:whLossType:confidenceLossType:classesLossType:reductionType:anchorBoxes:numberOfAnchorBoxes:)
 func (_MPSCNNYOLOLossDescriptorClass MPSCNNYOLOLossDescriptorClass) CnnLossDescriptorWithXYLossTypeWHLossTypeConfidenceLossTypeClassesLossTypeReductionTypeAnchorBoxesNumberOfAnchorBoxes(XYLossType MPSCNNLossType, WHLossType MPSCNNLossType, confidenceLossType MPSCNNLossType, classesLossType MPSCNNLossType, reductionType MPSCNNReductionType, anchorBoxes foundation.NSData, numberOfAnchorBoxes uint) MPSCNNYOLOLossDescriptor {
 	rv := objc.Send[objc.ID](objc.ID(_MPSCNNYOLOLossDescriptorClass.class), objc.Sel("cnnLossDescriptorWithXYLossType:WHLossType:confidenceLossType:classesLossType:reductionType:anchorBoxes:numberOfAnchorBoxes:"), XYLossType, WHLossType, confidenceLossType, classesLossType, reductionType, anchorBoxes, numberOfAnchorBoxes)

@@ -99,6 +99,13 @@ func NewNSPersistentHistoryToken() NSPersistentHistoryToken {
 	return rv
 }
 
+// Deprecated: Use [NewNSPersistentHistoryToken] instead.
+//
+//go:fix inline
+func NewPersistentHistoryToken() NSPersistentHistoryToken {
+	return NewNSPersistentHistoryToken()
+}
+
 func (p NSPersistentHistoryToken) EncodeWithCoder(coder foundation.INSCoder) {
 	objc.Send[objc.ID](p.ID, objc.Sel("encodeWithCoder:"), coder)
 }

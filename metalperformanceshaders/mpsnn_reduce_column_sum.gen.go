@@ -88,23 +88,51 @@ func NewMPSNNReduceColumnSum() MPSNNReduceColumnSum {
 	return rv
 }
 
+// Deprecated: Use [NewMPSNNReduceColumnSum] instead.
+//
+//go:fix inline
+func NewReduceColumnSum() MPSNNReduceColumnSum {
+	return NewMPSNNReduceColumnSum()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
-func NewReduceColumnSumWithCoder(aDecoder foundation.INSCoder) MPSNNReduceColumnSum {
+func NewMPSNNReduceColumnSumWithCoder(aDecoder foundation.INSCoder) MPSNNReduceColumnSum {
 	instance := getMPSNNReduceColumnSumClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), aDecoder)
 	return MPSNNReduceColumnSumFromID(rv)
 }
 
+// Deprecated: Use [NewMPSNNReduceColumnSumWithCoder] instead.
+//
+//go:fix inline
+func NewReduceColumnSumWithCoder(aDecoder foundation.INSCoder) MPSNNReduceColumnSum {
+	return NewMPSNNReduceColumnSumWithCoder(aDecoder)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNReduceColumnSum/init(coder:device:)
-func NewReduceColumnSumWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSNNReduceColumnSum {
+func NewMPSNNReduceColumnSumWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSNNReduceColumnSum {
 	instance := getMPSNNReduceColumnSumClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:device:"), aDecoder, device)
 	return MPSNNReduceColumnSumFromID(rv)
 }
 
+// Deprecated: Use [NewMPSNNReduceColumnSumWithCoderDevice] instead.
+//
+//go:fix inline
+func NewReduceColumnSumWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSNNReduceColumnSum {
+	return NewMPSNNReduceColumnSumWithCoderDevice(aDecoder, device)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNReduceColumnSum/init(device:)
-func NewReduceColumnSumWithDevice(device metal.MTLDevice) MPSNNReduceColumnSum {
+func NewMPSNNReduceColumnSumWithDevice(device metal.MTLDevice) MPSNNReduceColumnSum {
 	instance := getMPSNNReduceColumnSumClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:"), device)
 	return MPSNNReduceColumnSumFromID(rv)
+}
+
+// Deprecated: Use [NewMPSNNReduceColumnSumWithDevice] instead.
+//
+//go:fix inline
+func NewReduceColumnSumWithDevice(device metal.MTLDevice) MPSNNReduceColumnSum {
+	return NewMPSNNReduceColumnSumWithDevice(device)
 }

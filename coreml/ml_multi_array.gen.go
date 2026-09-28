@@ -222,6 +222,13 @@ func NewMLMultiArray() MLMultiArray {
 	return rv
 }
 
+// Deprecated: Use [NewMLMultiArray] instead.
+//
+//go:fix inline
+func NewMultiArray() MLMultiArray {
+	return NewMLMultiArray()
+}
+
 // Concatenate MLMultiArrays to form a new MLMultiArray.
 //
 // multiArrays: Array of MLMultiArray instances to be concatenated.
@@ -246,16 +253,30 @@ func NewMLMultiArray() MLMultiArray {
 // arrays are not compatible for concatenation.
 //
 // See: https://developer.apple.com/documentation/CoreML/MLMultiArray/init(concatenating:axis:dataType:)
-func NewMultiArrayByConcatenatingMultiArraysAlongAxisDataType(multiArrays []MLMultiArray, axis int, dataType MLMultiArrayDataType) MLMultiArray {
+func NewMLMultiArrayByConcatenatingMultiArraysAlongAxisDataType(multiArrays []MLMultiArray, axis int, dataType MLMultiArrayDataType) MLMultiArray {
 	rv := objc.Send[objc.ID](objc.ID(getMLMultiArrayClass().class), objc.Sel("multiArrayByConcatenatingMultiArrays:alongAxis:dataType:"), objectivec.IObjectSliceToNSArray(multiArrays), axis, dataType)
 	return MLMultiArrayFromID(rv)
 }
 
+// Deprecated: Use [NewMLMultiArrayByConcatenatingMultiArraysAlongAxisDataType] instead.
+//
+//go:fix inline
+func NewMultiArrayByConcatenatingMultiArraysAlongAxisDataType(multiArrays []MLMultiArray, axis int, dataType MLMultiArrayDataType) MLMultiArray {
+	return NewMLMultiArrayByConcatenatingMultiArraysAlongAxisDataType(multiArrays, axis, dataType)
+}
+
 // See: https://developer.apple.com/documentation/CoreML/MLMultiArray/init(coder:)
-func NewMultiArrayWithCoder(coder foundation.INSCoder) MLMultiArray {
+func NewMLMultiArrayWithCoder(coder foundation.INSCoder) MLMultiArray {
 	instance := getMLMultiArrayClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return MLMultiArrayFromID(rv)
+}
+
+// Deprecated: Use [NewMLMultiArrayWithCoder] instead.
+//
+//go:fix inline
+func NewMultiArrayWithCoder(coder foundation.INSCoder) MLMultiArray {
+	return NewMLMultiArrayWithCoder(coder)
 }
 
 // Creates a multiarray sharing the surface of a pixel buffer.
@@ -282,10 +303,17 @@ func NewMultiArrayWithCoder(coder foundation.INSCoder) MLMultiArray {
 //
 // [IOSurface]: https://developer.apple.com/documentation/IOSurface
 // [kCVPixelFormatType_OneComponent16Half]: https://developer.apple.com/documentation/CoreVideo/kCVPixelFormatType_OneComponent16Half
-func NewMultiArrayWithPixelBufferShape(pixelBuffer corevideo.CVImageBufferRef, shape []foundation.NSNumber) MLMultiArray {
+func NewMLMultiArrayWithPixelBufferShape(pixelBuffer corevideo.CVImageBufferRef, shape []foundation.NSNumber) MLMultiArray {
 	instance := getMLMultiArrayClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithPixelBuffer:shape:"), pixelBuffer, objectivec.IObjectSliceToNSArray(shape))
 	return MLMultiArrayFromID(rv)
+}
+
+// Deprecated: Use [NewMLMultiArrayWithPixelBufferShape] instead.
+//
+//go:fix inline
+func NewMultiArrayWithPixelBufferShape(pixelBuffer corevideo.CVImageBufferRef, shape []foundation.NSNumber) MLMultiArray {
+	return NewMLMultiArrayWithPixelBufferShape(pixelBuffer, shape)
 }
 
 // Creates a multidimensional array with a shape and type.
@@ -308,7 +336,7 @@ func NewMultiArrayWithPixelBufferShape(pixelBuffer corevideo.CVImageBufferRef, s
 //
 // [MLMultiArrayDataType]: https://developer.apple.com/documentation/CoreML/MLMultiArrayDataType
 // [dealloc]: https://developer.apple.com/documentation/ObjectiveC/NSObject-swift.class/dealloc
-func NewMultiArrayWithShapeDataTypeError(shape []foundation.NSNumber, dataType MLMultiArrayDataType) (MLMultiArray, error) {
+func NewMLMultiArrayWithShapeDataTypeError(shape []foundation.NSNumber, dataType MLMultiArrayDataType) (MLMultiArray, error) {
 	var errorPtr objc.ID
 	instance := getMLMultiArrayClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithShape:dataType:error:"), objectivec.IObjectSliceToNSArray(shape), dataType, unsafe.Pointer(&errorPtr))
@@ -320,6 +348,13 @@ func NewMultiArrayWithShapeDataTypeError(shape []foundation.NSNumber, dataType M
 		return MLMultiArray{}, objc.ErrInitFailed
 	}
 	return MLMultiArrayFromID(rv), nil
+}
+
+// Deprecated: Use [NewMLMultiArrayWithShapeDataTypeError] instead.
+//
+//go:fix inline
+func NewMultiArrayWithShapeDataTypeError(shape []foundation.NSNumber, dataType MLMultiArrayDataType) (MLMultiArray, error) {
+	return NewMLMultiArrayWithShapeDataTypeError(shape, dataType)
 }
 
 // Creates the object with specified strides.
@@ -336,10 +371,17 @@ func NewMultiArrayWithShapeDataTypeError(shape []foundation.NSNumber, dataType M
 // initialize it.
 //
 // See: https://developer.apple.com/documentation/CoreML/MLMultiArray/initWithShape:dataType:strides:
-func NewMultiArrayWithShapeDataTypeStrides(shape []foundation.NSNumber, dataType MLMultiArrayDataType, strides []foundation.NSNumber) MLMultiArray {
+func NewMLMultiArrayWithShapeDataTypeStrides(shape []foundation.NSNumber, dataType MLMultiArrayDataType, strides []foundation.NSNumber) MLMultiArray {
 	instance := getMLMultiArrayClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithShape:dataType:strides:"), objectivec.IObjectSliceToNSArray(shape), dataType, objectivec.IObjectSliceToNSArray(strides))
 	return MLMultiArrayFromID(rv)
+}
+
+// Deprecated: Use [NewMLMultiArrayWithShapeDataTypeStrides] instead.
+//
+//go:fix inline
+func NewMultiArrayWithShapeDataTypeStrides(shape []foundation.NSNumber, dataType MLMultiArrayDataType, strides []foundation.NSNumber) MLMultiArray {
+	return NewMLMultiArrayWithShapeDataTypeStrides(shape, dataType, strides)
 }
 
 // Creates a multidimensional array with a shape and type.

@@ -150,11 +150,25 @@ func NewCLVisit() CLVisit {
 	return rv
 }
 
+// Deprecated: Use [NewCLVisit] instead.
+//
+//go:fix inline
+func NewVisit() CLVisit {
+	return NewCLVisit()
+}
+
 // See: https://developer.apple.com/documentation/CoreLocation/CLVisit/init(coder:)
-func NewVisitWithCoder(coder foundation.INSCoder) CLVisit {
+func NewCLVisitWithCoder(coder foundation.INSCoder) CLVisit {
 	instance := getCLVisitClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return CLVisitFromID(rv)
+}
+
+// Deprecated: Use [NewCLVisitWithCoder] instead.
+//
+//go:fix inline
+func NewVisitWithCoder(coder foundation.INSCoder) CLVisit {
+	return NewCLVisitWithCoder(coder)
 }
 
 // See: https://developer.apple.com/documentation/CoreLocation/CLVisit/init(coder:)

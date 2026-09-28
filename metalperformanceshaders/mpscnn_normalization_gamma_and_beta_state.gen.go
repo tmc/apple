@@ -115,46 +115,95 @@ func NewMPSCNNNormalizationGammaAndBetaState() MPSCNNNormalizationGammaAndBetaSt
 	return rv
 }
 
+// Deprecated: Use [NewMPSCNNNormalizationGammaAndBetaState] instead.
+//
+//go:fix inline
+func NewCNNNormalizationGammaAndBetaState() MPSCNNNormalizationGammaAndBetaState {
+	return NewMPSCNNNormalizationGammaAndBetaState()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSState/init(device:bufferSize:)
-func NewCNNNormalizationGammaAndBetaStateWithDeviceBufferSize(device metal.MTLDevice, bufferSize uintptr) MPSCNNNormalizationGammaAndBetaState {
+func NewMPSCNNNormalizationGammaAndBetaStateWithDeviceBufferSize(device metal.MTLDevice, bufferSize uintptr) MPSCNNNormalizationGammaAndBetaState {
 	instance := getMPSCNNNormalizationGammaAndBetaStateClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:bufferSize:"), device, bufferSize)
 	return MPSCNNNormalizationGammaAndBetaStateFromID(rv)
 }
 
+// Deprecated: Use [NewMPSCNNNormalizationGammaAndBetaStateWithDeviceBufferSize] instead.
+//
+//go:fix inline
+func NewCNNNormalizationGammaAndBetaStateWithDeviceBufferSize(device metal.MTLDevice, bufferSize uintptr) MPSCNNNormalizationGammaAndBetaState {
+	return NewMPSCNNNormalizationGammaAndBetaStateWithDeviceBufferSize(device, bufferSize)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSState/init(device:resourceList:)
-func NewCNNNormalizationGammaAndBetaStateWithDeviceResourceList(device metal.MTLDevice, resourceList IMPSStateResourceList) MPSCNNNormalizationGammaAndBetaState {
+func NewMPSCNNNormalizationGammaAndBetaStateWithDeviceResourceList(device metal.MTLDevice, resourceList IMPSStateResourceList) MPSCNNNormalizationGammaAndBetaState {
 	instance := getMPSCNNNormalizationGammaAndBetaStateClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:resourceList:"), device, resourceList)
 	return MPSCNNNormalizationGammaAndBetaStateFromID(rv)
 }
 
+// Deprecated: Use [NewMPSCNNNormalizationGammaAndBetaStateWithDeviceResourceList] instead.
+//
+//go:fix inline
+func NewCNNNormalizationGammaAndBetaStateWithDeviceResourceList(device metal.MTLDevice, resourceList IMPSStateResourceList) MPSCNNNormalizationGammaAndBetaState {
+	return NewMPSCNNNormalizationGammaAndBetaStateWithDeviceResourceList(device, resourceList)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSState/init(device:textureDescriptor:)
-func NewCNNNormalizationGammaAndBetaStateWithDeviceTextureDescriptor(device metal.MTLDevice, descriptor metal.MTLTextureDescriptor) MPSCNNNormalizationGammaAndBetaState {
+func NewMPSCNNNormalizationGammaAndBetaStateWithDeviceTextureDescriptor(device metal.MTLDevice, descriptor metal.MTLTextureDescriptor) MPSCNNNormalizationGammaAndBetaState {
 	instance := getMPSCNNNormalizationGammaAndBetaStateClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:textureDescriptor:"), device, descriptor)
 	return MPSCNNNormalizationGammaAndBetaStateFromID(rv)
 }
 
+// Deprecated: Use [NewMPSCNNNormalizationGammaAndBetaStateWithDeviceTextureDescriptor] instead.
+//
+//go:fix inline
+func NewCNNNormalizationGammaAndBetaStateWithDeviceTextureDescriptor(device metal.MTLDevice, descriptor metal.MTLTextureDescriptor) MPSCNNNormalizationGammaAndBetaState {
+	return NewMPSCNNNormalizationGammaAndBetaStateWithDeviceTextureDescriptor(device, descriptor)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNNormalizationGammaAndBetaState/init(gamma:beta:)
-func NewCNNNormalizationGammaAndBetaStateWithGammaBeta(gamma metal.MTLBuffer, beta metal.MTLBuffer) MPSCNNNormalizationGammaAndBetaState {
+func NewMPSCNNNormalizationGammaAndBetaStateWithGammaBeta(gamma metal.MTLBuffer, beta metal.MTLBuffer) MPSCNNNormalizationGammaAndBetaState {
 	instance := getMPSCNNNormalizationGammaAndBetaStateClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithGamma:beta:"), gamma, beta)
 	return MPSCNNNormalizationGammaAndBetaStateFromID(rv)
 }
 
+// Deprecated: Use [NewMPSCNNNormalizationGammaAndBetaStateWithGammaBeta] instead.
+//
+//go:fix inline
+func NewCNNNormalizationGammaAndBetaStateWithGammaBeta(gamma metal.MTLBuffer, beta metal.MTLBuffer) MPSCNNNormalizationGammaAndBetaState {
+	return NewMPSCNNNormalizationGammaAndBetaStateWithGammaBeta(gamma, beta)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSState/init(resource:)
-func NewCNNNormalizationGammaAndBetaStateWithResource(resource metal.MTLResource) MPSCNNNormalizationGammaAndBetaState {
+func NewMPSCNNNormalizationGammaAndBetaStateWithResource(resource metal.MTLResource) MPSCNNNormalizationGammaAndBetaState {
 	instance := getMPSCNNNormalizationGammaAndBetaStateClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithResource:"), resource)
 	return MPSCNNNormalizationGammaAndBetaStateFromID(rv)
 }
 
+// Deprecated: Use [NewMPSCNNNormalizationGammaAndBetaStateWithResource] instead.
+//
+//go:fix inline
+func NewCNNNormalizationGammaAndBetaStateWithResource(resource metal.MTLResource) MPSCNNNormalizationGammaAndBetaState {
+	return NewMPSCNNNormalizationGammaAndBetaStateWithResource(resource)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSState/init(resources:)
-func NewCNNNormalizationGammaAndBetaStateWithResources(resources []objectivec.IObject) MPSCNNNormalizationGammaAndBetaState {
+func NewMPSCNNNormalizationGammaAndBetaStateWithResources(resources []objectivec.IObject) MPSCNNNormalizationGammaAndBetaState {
 	instance := getMPSCNNNormalizationGammaAndBetaStateClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithResources:"), objectivec.IObjectSliceToNSArray(resources))
 	return MPSCNNNormalizationGammaAndBetaStateFromID(rv)
+}
+
+// Deprecated: Use [NewMPSCNNNormalizationGammaAndBetaStateWithResources] instead.
+//
+//go:fix inline
+func NewCNNNormalizationGammaAndBetaStateWithResources(resources []objectivec.IObject) MPSCNNNormalizationGammaAndBetaState {
+	return NewMPSCNNNormalizationGammaAndBetaStateWithResources(resources)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNNormalizationGammaAndBetaState/init(gamma:beta:)

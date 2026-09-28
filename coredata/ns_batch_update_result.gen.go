@@ -102,6 +102,13 @@ func NewNSBatchUpdateResult() NSBatchUpdateResult {
 	return rv
 }
 
+// Deprecated: Use [NewNSBatchUpdateResult] instead.
+//
+//go:fix inline
+func NewBatchUpdateResult() NSBatchUpdateResult {
+	return NewNSBatchUpdateResult()
+}
+
 // The result of a batch-update request, either the number of updated objects,
 // the identifiers of the updated objects, or a status value.
 //

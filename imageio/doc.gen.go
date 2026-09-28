@@ -132,8 +132,7 @@ import (
 // dylib fallback, which covers C-API frameworks that are not in the dyld
 // shared cache as bundles.
 var frameworkPaths = []string{
-	"/System/Library/Frameworks/ImageIO.framework/ImageIO",
-	"/usr/lib/libImageIO.dylib",
+	"/System/Library/Frameworks/ApplicationServices.framework/Frameworks/ImageIO.framework/ImageIO",
 }
 
 // frameworkHandle is the handle to the loaded framework.

@@ -90,6 +90,13 @@ func NewNSSymbolContentTransition() NSSymbolContentTransition {
 	return rv
 }
 
+// Deprecated: Use [NewNSSymbolContentTransition] instead.
+//
+//go:fix inline
+func NewSymbolContentTransition() NSSymbolContentTransition {
+	return NewNSSymbolContentTransition()
+}
+
 func (s NSSymbolContentTransition) EncodeWithCoder(coder foundation.INSCoder) {
 	objc.Send[objc.ID](s.ID, objc.Sel("encodeWithCoder:"), coder)
 }

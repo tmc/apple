@@ -106,6 +106,7 @@ func NewCLMonitorBlock(handler CLMonitorHandler) (objc.ID, func()) {
 // The error can be type-asserted to *foundation.NSError for Domain, Code, and UserInfo.
 //
 // Used by:
+//   - [CLGeocoder.GeocodeAddressDictionaryCompletionHandler]
 //   - [CLGeocoder.GeocodeAddressStringCompletionHandler]
 //   - [CLGeocoder.GeocodeAddressStringInRegionCenteredAtInRegionRadiusPreferredLocaleCompletionHandler]
 //   - [CLGeocoder.GeocodeAddressStringInRegionCompletionHandler]
@@ -120,6 +121,7 @@ type CLPlacemarkArrayErrorHandler = func(*[]CLPlacemark, error)
 // The caller must defer the returned cleanup function.
 //
 // Used by:
+//   - [CLGeocoder.GeocodeAddressDictionaryCompletionHandler]
 //   - [CLGeocoder.GeocodeAddressStringCompletionHandler]
 //   - [CLGeocoder.GeocodeAddressStringInRegionCenteredAtInRegionRadiusPreferredLocaleCompletionHandler]
 //   - [CLGeocoder.GeocodeAddressStringInRegionCompletionHandler]

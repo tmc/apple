@@ -30,15 +30,22 @@ type MTL4NewMachineLearningPipelineStateCompletionHandler = func(MTL4MachineLear
 // See: https://developer.apple.com/documentation/Metal/MTLArgumentAccess
 type MTLArgumentAccess = MTLBindingAccess
 
+// MTLAutoreleasedArgument is a convenience type alias for an autoreleased argument instance.
+//
+// Deprecated: Deprecated since macOS 13.0. Use [MTLBinding](<https://developer.apple.com/documentation/Metal/MTLBinding>) instead, and cast it to specific binding type, such as [MTLTextureBinding](<https://developer.apple.com/documentation/Metal/MTLTextureBinding>), [MTLBufferBinding](<https://developer.apple.com/documentation/Metal/MTLBufferBinding>), and so on.
+//
+// See: https://developer.apple.com/documentation/Metal/MTLAutoreleasedArgument
+type MTLAutoreleasedArgument = MTLArgument
+
 // MTLAutoreleasedComputePipelineReflection is a convenience type alias for an autoreleased compute pipeline reflection object.
 //
 // See: https://developer.apple.com/documentation/Metal/MTLAutoreleasedComputePipelineReflection
-type MTLAutoreleasedComputePipelineReflection = *MTLComputePipelineReflection
+type MTLAutoreleasedComputePipelineReflection = MTLComputePipelineReflection
 
 // MTLAutoreleasedRenderPipelineReflection is a convenience type alias for an autoreleased pipeline reflection instance.
 //
 // See: https://developer.apple.com/documentation/Metal/MTLAutoreleasedRenderPipelineReflection
-type MTLAutoreleasedRenderPipelineReflection = *MTLRenderPipelineReflection
+type MTLAutoreleasedRenderPipelineReflection = MTLRenderPipelineReflection
 
 // MTLCommandBufferHandler is a completion handler signature a GPU device calls when it finishes scheduling a command buffer, or when the GPU finishes running it.
 //

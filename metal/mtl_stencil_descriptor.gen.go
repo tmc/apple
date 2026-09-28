@@ -166,6 +166,13 @@ func NewMTLStencilDescriptor() MTLStencilDescriptor {
 	return rv
 }
 
+// Deprecated: Use [NewMTLStencilDescriptor] instead.
+//
+//go:fix inline
+func NewStencilDescriptor() MTLStencilDescriptor {
+	return NewMTLStencilDescriptor()
+}
+
 // The operation that is performed to update the values in the stencil
 // attachment when the stencil test fails.
 //

@@ -76,7 +76,6 @@ import (
 // shared cache as bundles.
 var frameworkPaths = []string{
 	"/System/Library/Frameworks/CoreVideo.framework/CoreVideo",
-	"/usr/lib/libCoreVideo.dylib",
 }
 
 // frameworkHandle is the handle to the loaded framework.

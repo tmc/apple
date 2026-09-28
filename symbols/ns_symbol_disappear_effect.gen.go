@@ -109,6 +109,13 @@ func NewNSSymbolDisappearEffect() NSSymbolDisappearEffect {
 	return rv
 }
 
+// Deprecated: Use [NewNSSymbolDisappearEffect] instead.
+//
+//go:fix inline
+func NewSymbolDisappearEffect() NSSymbolDisappearEffect {
+	return NewNSSymbolDisappearEffect()
+}
+
 // An effect that makes each layer disappear separately.
 //
 // # Return Value

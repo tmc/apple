@@ -61,7 +61,7 @@ func run(pid int, bundleID string, mute, unmute bool, holdDuration time.Duration
 	}
 
 	var tapID uint32
-	status := coreaudio.AudioHardwareCreateProcessTap(&tapDesc, &tapID)
+	status := coreaudio.AudioHardwareCreateProcessTap(tapDesc, &tapID)
 	if status != 0 {
 		return fmt.Errorf("AudioHardwareCreateProcessTap failed: 0x%x (%d)", status, status)
 	}

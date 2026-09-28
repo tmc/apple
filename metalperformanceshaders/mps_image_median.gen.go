@@ -121,25 +121,53 @@ func NewMPSImageMedian() MPSImageMedian {
 	return rv
 }
 
+// Deprecated: Use [NewMPSImageMedian] instead.
+//
+//go:fix inline
+func NewImageMedian() MPSImageMedian {
+	return NewMPSImageMedian()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
-func NewImageMedianWithCoder(aDecoder foundation.INSCoder) MPSImageMedian {
+func NewMPSImageMedianWithCoder(aDecoder foundation.INSCoder) MPSImageMedian {
 	instance := getMPSImageMedianClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), aDecoder)
 	return MPSImageMedianFromID(rv)
 }
 
+// Deprecated: Use [NewMPSImageMedianWithCoder] instead.
+//
+//go:fix inline
+func NewImageMedianWithCoder(aDecoder foundation.INSCoder) MPSImageMedian {
+	return NewMPSImageMedianWithCoder(aDecoder)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSImageMedian/init(coder:device:)
-func NewImageMedianWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSImageMedian {
+func NewMPSImageMedianWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSImageMedian {
 	instance := getMPSImageMedianClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:device:"), aDecoder, device)
 	return MPSImageMedianFromID(rv)
 }
 
+// Deprecated: Use [NewMPSImageMedianWithCoderDevice] instead.
+//
+//go:fix inline
+func NewImageMedianWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSImageMedian {
+	return NewMPSImageMedianWithCoderDevice(aDecoder, device)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSUnaryImageKernel/init(device:)
-func NewImageMedianWithDevice(device metal.MTLDevice) MPSImageMedian {
+func NewMPSImageMedianWithDevice(device metal.MTLDevice) MPSImageMedian {
 	instance := getMPSImageMedianClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:"), device)
 	return MPSImageMedianFromID(rv)
+}
+
+// Deprecated: Use [NewMPSImageMedianWithDevice] instead.
+//
+//go:fix inline
+func NewImageMedianWithDevice(device metal.MTLDevice) MPSImageMedian {
+	return NewMPSImageMedianWithDevice(device)
 }
 
 // Initializes a filter for a particular kernel size and device.
@@ -153,10 +181,17 @@ func NewImageMedianWithDevice(device metal.MTLDevice) MPSImageMedian {
 // An initialized median filter object.
 //
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSImageMedian/init(device:kernelDiameter:)
-func NewImageMedianWithDeviceKernelDiameter(device metal.MTLDevice, kernelDiameter uint) MPSImageMedian {
+func NewMPSImageMedianWithDeviceKernelDiameter(device metal.MTLDevice, kernelDiameter uint) MPSImageMedian {
 	instance := getMPSImageMedianClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:kernelDiameter:"), device, kernelDiameter)
 	return MPSImageMedianFromID(rv)
+}
+
+// Deprecated: Use [NewMPSImageMedianWithDeviceKernelDiameter] instead.
+//
+//go:fix inline
+func NewImageMedianWithDeviceKernelDiameter(device metal.MTLDevice, kernelDiameter uint) MPSImageMedian {
+	return NewMPSImageMedianWithDeviceKernelDiameter(device, kernelDiameter)
 }
 
 // Initializes a filter for a particular kernel size and device.

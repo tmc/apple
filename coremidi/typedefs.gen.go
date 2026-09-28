@@ -34,19 +34,19 @@ type MIDICIMUID = uint32
 // Deprecated: Deprecated since macOS 15.0. No longer supported for CoreMIDI
 //
 // See: https://developer.apple.com/documentation/CoreMIDI/MIDICIProfileChangedBlock
-type MIDICIProfileChangedBlock = func(session MIDICISession, channel uint32, profile MIDICIProfile, enabled int32)
+type MIDICIProfileChangedBlock = func(session MIDICISession, channel byte, profile MIDICIProfile, enabled int8)
 
 // MIDICIProfileSpecificDataBlock is a block the system calls when a MIDI-CI session or responder receives profile-specific data.
 //
 // Deprecated: Deprecated since macOS 15.0. No longer supported for CoreMIDI
 //
 // See: https://developer.apple.com/documentation/CoreMIDI/MIDICIProfileSpecificDataBlock
-type MIDICIProfileSpecificDataBlock = func(session MIDICISession, channel uint32, profile MIDICIProfile, profileSpecificData foundation.NSData)
+type MIDICIProfileSpecificDataBlock = func(session MIDICISession, channel byte, profile MIDICIProfile, profileSpecificData foundation.NSData)
 
 // MIDICIProfileStateList is an array of profile state objects that describes the profile configuration for all channels of a reachable MIDI-CI node.
 //
 // See: https://developer.apple.com/documentation/CoreMIDI/MIDICIProfileStateList
-type MIDICIProfileStateList = []*MIDICIProfileState
+type MIDICIProfileStateList = []MIDICIProfileState
 
 // See: https://developer.apple.com/documentation/CoreMIDI/MIDICIPropertyExchangeRequestID
 type MIDICIPropertyExchangeRequestID = uint8
@@ -128,6 +128,20 @@ type MIDIObjectRef = uint32
 //
 // See: https://developer.apple.com/documentation/CoreMIDI/MIDIPortRef
 type MIDIPortRef = uint32
+
+// MIDIReadBlock is a block receiving MIDI input.
+//
+// Deprecated: Deprecated since macOS 11.0. use MIDIReceiveBlock and MIDIEventLists
+//
+// See: https://developer.apple.com/documentation/CoreMIDI/MIDIReadBlock
+type MIDIReadBlock = func(pktlist *MIDIPacketList, srcConnRefCon unsafe.Pointer)
+
+// MIDIReadProc is a function receiving MIDI input.
+//
+// Deprecated: Deprecated since macOS 11.0. use MIDIReceiveBlock and MIDIEventLists
+//
+// See: https://developer.apple.com/documentation/CoreMIDI/MIDIReadProc
+type MIDIReadProc = func(pktlist uintptr, readProcRefCon unsafe.Pointer, srcConnRefCon unsafe.Pointer)
 
 // MIDIReceiveBlock is a block receiving MIDI input that includes the incoming messages and a refCon to identify the source.
 //

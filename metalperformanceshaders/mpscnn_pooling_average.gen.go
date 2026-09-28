@@ -120,27 +120,55 @@ func NewMPSCNNPoolingAverage() MPSCNNPoolingAverage {
 	return rv
 }
 
+// Deprecated: Use [NewMPSCNNPoolingAverage] instead.
+//
+//go:fix inline
+func NewCNNPoolingAverage() MPSCNNPoolingAverage {
+	return NewMPSCNNPoolingAverage()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
-func NewCNNPoolingAverageWithCoder(aDecoder foundation.INSCoder) MPSCNNPoolingAverage {
+func NewMPSCNNPoolingAverageWithCoder(aDecoder foundation.INSCoder) MPSCNNPoolingAverage {
 	instance := getMPSCNNPoolingAverageClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), aDecoder)
 	return MPSCNNPoolingAverageFromID(rv)
 }
 
+// Deprecated: Use [NewMPSCNNPoolingAverageWithCoder] instead.
+//
+//go:fix inline
+func NewCNNPoolingAverageWithCoder(aDecoder foundation.INSCoder) MPSCNNPoolingAverage {
+	return NewMPSCNNPoolingAverageWithCoder(aDecoder)
+}
+
 // Initializes an average pooling filter.
 //
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNPoolingAverage/init(coder:device:)
-func NewCNNPoolingAverageWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNPoolingAverage {
+func NewMPSCNNPoolingAverageWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNPoolingAverage {
 	instance := getMPSCNNPoolingAverageClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:device:"), aDecoder, device)
 	return MPSCNNPoolingAverageFromID(rv)
 }
 
+// Deprecated: Use [NewMPSCNNPoolingAverageWithCoderDevice] instead.
+//
+//go:fix inline
+func NewCNNPoolingAverageWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNPoolingAverage {
+	return NewMPSCNNPoolingAverageWithCoderDevice(aDecoder, device)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNKernel/init(device:)
-func NewCNNPoolingAverageWithDevice(device metal.MTLDevice) MPSCNNPoolingAverage {
+func NewMPSCNNPoolingAverageWithDevice(device metal.MTLDevice) MPSCNNPoolingAverage {
 	instance := getMPSCNNPoolingAverageClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:"), device)
 	return MPSCNNPoolingAverageFromID(rv)
+}
+
+// Deprecated: Use [NewMPSCNNPoolingAverageWithDevice] instead.
+//
+//go:fix inline
+func NewCNNPoolingAverageWithDevice(device metal.MTLDevice) MPSCNNPoolingAverage {
+	return NewMPSCNNPoolingAverageWithDevice(device)
 }
 
 // Initializes a pooling filter.
@@ -160,19 +188,33 @@ func NewCNNPoolingAverageWithDevice(device metal.MTLDevice) MPSCNNPoolingAverage
 // A valid [MPSCNNPooling] object or `nil`, if failure.
 //
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNPooling/init(device:kernelWidth:kernelHeight:)
-func NewCNNPoolingAverageWithDeviceKernelWidthKernelHeight(device metal.MTLDevice, kernelWidth uint, kernelHeight uint) MPSCNNPoolingAverage {
+func NewMPSCNNPoolingAverageWithDeviceKernelWidthKernelHeight(device metal.MTLDevice, kernelWidth uint, kernelHeight uint) MPSCNNPoolingAverage {
 	instance := getMPSCNNPoolingAverageClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:kernelWidth:kernelHeight:"), device, kernelWidth, kernelHeight)
 	return MPSCNNPoolingAverageFromID(rv)
 }
 
+// Deprecated: Use [NewMPSCNNPoolingAverageWithDeviceKernelWidthKernelHeight] instead.
+//
+//go:fix inline
+func NewCNNPoolingAverageWithDeviceKernelWidthKernelHeight(device metal.MTLDevice, kernelWidth uint, kernelHeight uint) MPSCNNPoolingAverage {
+	return NewMPSCNNPoolingAverageWithDeviceKernelWidthKernelHeight(device, kernelWidth, kernelHeight)
+}
+
 // Initializes an average pooling filter.
 //
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNPoolingAverage/init(device:kernelWidth:kernelHeight:strideInPixelsX:strideInPixelsY:)
-func NewCNNPoolingAverageWithDeviceKernelWidthKernelHeightStrideInPixelsXStrideInPixelsY(device metal.MTLDevice, kernelWidth uint, kernelHeight uint, strideInPixelsX uint, strideInPixelsY uint) MPSCNNPoolingAverage {
+func NewMPSCNNPoolingAverageWithDeviceKernelWidthKernelHeightStrideInPixelsXStrideInPixelsY(device metal.MTLDevice, kernelWidth uint, kernelHeight uint, strideInPixelsX uint, strideInPixelsY uint) MPSCNNPoolingAverage {
 	instance := getMPSCNNPoolingAverageClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:kernelWidth:kernelHeight:strideInPixelsX:strideInPixelsY:"), device, kernelWidth, kernelHeight, strideInPixelsX, strideInPixelsY)
 	return MPSCNNPoolingAverageFromID(rv)
+}
+
+// Deprecated: Use [NewMPSCNNPoolingAverageWithDeviceKernelWidthKernelHeightStrideInPixelsXStrideInPixelsY] instead.
+//
+//go:fix inline
+func NewCNNPoolingAverageWithDeviceKernelWidthKernelHeightStrideInPixelsXStrideInPixelsY(device metal.MTLDevice, kernelWidth uint, kernelHeight uint, strideInPixelsX uint, strideInPixelsY uint) MPSCNNPoolingAverage {
+	return NewMPSCNNPoolingAverageWithDeviceKernelWidthKernelHeightStrideInPixelsXStrideInPixelsY(device, kernelWidth, kernelHeight, strideInPixelsX, strideInPixelsY)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNPoolingAverage/zeroPadSizeX

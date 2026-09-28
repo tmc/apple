@@ -137,21 +137,22 @@ func (e CBCentralManagerFeature) String() string {
 	}
 }
 
+// Deprecated: Deprecated since macOS 10.13. Use [CBManagerState](<https://developer.apple.com/documentation/CoreBluetooth/CBManagerState>) instead.
 // See: https://developer.apple.com/documentation/CoreBluetooth/CBCentralManagerState
 type CBCentralManagerState int
 
 const (
-	// CBCentralManagerStatePoweredOff: A state that indicates Bluetooth is currently powered off.
+	// Deprecated.
 	CBCentralManagerStatePoweredOff CBCentralManagerState = 4
-	// CBCentralManagerStatePoweredOn: A state that indicates Bluetooth is currently powered on and available to use.
+	// Deprecated.
 	CBCentralManagerStatePoweredOn CBCentralManagerState = 5
-	// CBCentralManagerStateResetting: A state that indicates the connection with the system service was momentarily lost.
+	// Deprecated.
 	CBCentralManagerStateResetting CBCentralManagerState = 1
-	// CBCentralManagerStateUnauthorized: A state that indicates the application isn’t authorized to use the Bluetooth low energy role.
+	// Deprecated.
 	CBCentralManagerStateUnauthorized CBCentralManagerState = 3
-	// CBCentralManagerStateUnknown: The manager’s state is unknown.
+	// Deprecated.
 	CBCentralManagerStateUnknown CBCentralManagerState = 0
-	// CBCentralManagerStateUnsupported: A state that indicates this device doesn’t support the Bluetooth low energy central or client role.
+	// Deprecated.
 	CBCentralManagerStateUnsupported CBCentralManagerState = 2
 )
 
@@ -173,11 +174,6 @@ func (e CBCentralManagerState) String() string {
 		return fmt.Sprintf("CBCentralManagerState(%d)", e)
 	}
 }
-
-// See: https://developer.apple.com/documentation/CoreBluetooth/CBChannelSoundingSessionConfiguration/Role-swift.enum
-type CBChannelSoundingSessionConfigurationRole int
-
-const ()
 
 // See: https://developer.apple.com/documentation/CoreBluetooth/CBCharacteristicProperties
 type CBCharacteristicProperties uint
@@ -425,17 +421,18 @@ func (e CBManagerState) String() string {
 	}
 }
 
+// Deprecated: Deprecated since macOS 10.15. Use CBManagerAuthorization instead
 // See: https://developer.apple.com/documentation/CoreBluetooth/CBPeripheralManagerAuthorizationStatus
 type CBPeripheralManagerAuthorizationStatus int
 
 const (
-	// CBPeripheralManagerAuthorizationStatusAuthorized: An authorization status that indicates the user authorized this app to share data using Bluetooth while in the background.
+	// Deprecated.
 	CBPeripheralManagerAuthorizationStatusAuthorized CBPeripheralManagerAuthorizationStatus = 3
-	// CBPeripheralManagerAuthorizationStatusDenied: An authorization status that indicates the user explicitly denied this app from sharing data using Bluetooth while in the background.
+	// Deprecated.
 	CBPeripheralManagerAuthorizationStatusDenied CBPeripheralManagerAuthorizationStatus = 2
-	// CBPeripheralManagerAuthorizationStatusNotDetermined: An authorization status that indicates the user hasn’t indicated whether this app can share data using Bluetooth while in the background.
+	// Deprecated.
 	CBPeripheralManagerAuthorizationStatusNotDetermined CBPeripheralManagerAuthorizationStatus = 0
-	// CBPeripheralManagerAuthorizationStatusRestricted: An authorization status that indicates this app isn’t authorized to share data using Bluetooth while in the background.
+	// Deprecated.
 	CBPeripheralManagerAuthorizationStatusRestricted CBPeripheralManagerAuthorizationStatus = 1
 )
 
@@ -479,21 +476,22 @@ func (e CBPeripheralManagerConnectionLatency) String() string {
 	}
 }
 
+// Deprecated: Deprecated since macOS 10.13. Use [CBManagerState](<https://developer.apple.com/documentation/CoreBluetooth/CBManagerState>) instead.
 // See: https://developer.apple.com/documentation/CoreBluetooth/CBPeripheralManagerState
 type CBPeripheralManagerState int
 
 const (
-	// CBPeripheralManagerStatePoweredOff: A manager state that indicates Bluetooth is currently powered off.
+	// Deprecated.
 	CBPeripheralManagerStatePoweredOff CBPeripheralManagerState = 4
-	// CBPeripheralManagerStatePoweredOn: A manager state that indicates Bluetooth is currently powered on and is available to use.
+	// Deprecated.
 	CBPeripheralManagerStatePoweredOn CBPeripheralManagerState = 5
-	// CBPeripheralManagerStateResetting: A manager state that indicates the connection with the system service was momentarily lost.
+	// Deprecated.
 	CBPeripheralManagerStateResetting CBPeripheralManagerState = 1
-	// CBPeripheralManagerStateUnauthorized: A manager state that indicates the app isn’t authorized to use the Bluetooth low energy peripheral/server role.
+	// Deprecated.
 	CBPeripheralManagerStateUnauthorized CBPeripheralManagerState = 3
-	// CBPeripheralManagerStateUnknown: A manager state that indicates the current state of the peripheral manager is unknown.
+	// Deprecated.
 	CBPeripheralManagerStateUnknown CBPeripheralManagerState = 0
-	// CBPeripheralManagerStateUnsupported: A manager state that indicates the platform doesn’t support the Bluetooth low energy peripheral/server role.
+	// Deprecated.
 	CBPeripheralManagerStateUnsupported CBPeripheralManagerState = 2
 )
 

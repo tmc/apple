@@ -80,9 +80,23 @@ func NewMPSNNReductionFeatureChannelsArgumentMaxNode() MPSNNReductionFeatureChan
 	return rv
 }
 
+// Deprecated: Use [NewMPSNNReductionFeatureChannelsArgumentMaxNode] instead.
+//
+//go:fix inline
+func NewReductionFeatureChannelsArgumentMaxNode() MPSNNReductionFeatureChannelsArgumentMaxNode {
+	return NewMPSNNReductionFeatureChannelsArgumentMaxNode()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNUnaryReductionNode/init(source:)
-func NewReductionFeatureChannelsArgumentMaxNodeWithSource(sourceNode IMPSNNImageNode) MPSNNReductionFeatureChannelsArgumentMaxNode {
+func NewMPSNNReductionFeatureChannelsArgumentMaxNodeWithSource(sourceNode IMPSNNImageNode) MPSNNReductionFeatureChannelsArgumentMaxNode {
 	instance := getMPSNNReductionFeatureChannelsArgumentMaxNodeClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithSource:"), sourceNode)
 	return MPSNNReductionFeatureChannelsArgumentMaxNodeFromID(rv)
+}
+
+// Deprecated: Use [NewMPSNNReductionFeatureChannelsArgumentMaxNodeWithSource] instead.
+//
+//go:fix inline
+func NewReductionFeatureChannelsArgumentMaxNodeWithSource(sourceNode IMPSNNImageNode) MPSNNReductionFeatureChannelsArgumentMaxNode {
+	return NewMPSNNReductionFeatureChannelsArgumentMaxNodeWithSource(sourceNode)
 }

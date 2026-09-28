@@ -155,6 +155,13 @@ func NewCIKernel() CIKernel {
 	return rv
 }
 
+// Deprecated: Use [NewCIKernel] instead.
+//
+//go:fix inline
+func NewKernel() CIKernel {
+	return NewCIKernel()
+}
+
 // Creates a single kernel object using a Metal Shading Language (MSL) kernel
 // function.
 //
@@ -221,7 +228,7 @@ func NewCIKernel() CIKernel {
 // See: https://developer.apple.com/documentation/CoreImage/CIKernel/init(functionName:fromMetalLibraryData:)
 //
 // [Bundle]: https://developer.apple.com/library/archive/documentation/General/Conceptual/DevPedia-CocoaCore/Bundle.html#//apple_ref/doc/uid/TP40008195-CH4
-func NewKernelWithFunctionNameFromMetalLibraryDataError(name string, data foundation.NSData) (CIKernel, error) {
+func NewCIKernelWithFunctionNameFromMetalLibraryDataError(name string, data foundation.NSData) (CIKernel, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](objc.ID(getCIKernelClass().class), objc.Sel("kernelWithFunctionName:fromMetalLibraryData:error:"), objc.String(name), data, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
@@ -232,6 +239,13 @@ func NewKernelWithFunctionNameFromMetalLibraryDataError(name string, data founda
 		return CIKernel{}, objc.ErrInitFailed
 	}
 	return CIKernelFromID(rv), nil
+}
+
+// Deprecated: Use [NewCIKernelWithFunctionNameFromMetalLibraryDataError] instead.
+//
+//go:fix inline
+func NewKernelWithFunctionNameFromMetalLibraryDataError(name string, data foundation.NSData) (CIKernel, error) {
+	return NewCIKernelWithFunctionNameFromMetalLibraryDataError(name, data)
 }
 
 // Creates a single kernel object using a Metal Shading Language kernel
@@ -256,7 +270,7 @@ func NewKernelWithFunctionNameFromMetalLibraryDataError(name string, data founda
 // the same filter graph as traditional CIKL kernels.
 //
 // See: https://developer.apple.com/documentation/CoreImage/CIKernel/init(functionName:fromMetalLibraryData:outputPixelFormat:)
-func NewKernelWithFunctionNameFromMetalLibraryDataOutputPixelFormatError(name string, data foundation.NSData, format CIFormat) (CIKernel, error) {
+func NewCIKernelWithFunctionNameFromMetalLibraryDataOutputPixelFormatError(name string, data foundation.NSData, format CIFormat) (CIKernel, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](objc.ID(getCIKernelClass().class), objc.Sel("kernelWithFunctionName:fromMetalLibraryData:outputPixelFormat:error:"), objc.String(name), data, format, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
@@ -267,6 +281,46 @@ func NewKernelWithFunctionNameFromMetalLibraryDataOutputPixelFormatError(name st
 		return CIKernel{}, objc.ErrInitFailed
 	}
 	return CIKernelFromID(rv), nil
+}
+
+// Deprecated: Use [NewCIKernelWithFunctionNameFromMetalLibraryDataOutputPixelFormatError] instead.
+//
+//go:fix inline
+func NewKernelWithFunctionNameFromMetalLibraryDataOutputPixelFormatError(name string, data foundation.NSData, format CIFormat) (CIKernel, error) {
+	return NewCIKernelWithFunctionNameFromMetalLibraryDataOutputPixelFormatError(name, data, format)
+}
+
+// Creates a single kernel object.
+//
+// string: A program in the Core Image Kernel Language that contains a single routine
+// marked using the `kernel` keyword.
+//
+// # Return Value
+//
+// A new kernel object. The class of the returned object can be [CIKernel],
+// [CIColorKernel], or [CIWarpKernel] depending on the type of routine
+// specified in the Core Image Kernel Language source code string.
+//
+// # Discussion
+//
+// The Core Image Kernel Language is a dialect of the OpenGL Shading Language.
+// See [Core Image Kernel Language Reference] and [Core Image Programming
+// Guide] for more details.
+//
+// See: https://developer.apple.com/documentation/CoreImage/CIKernel/init(source:)
+//
+// [Core Image Kernel Language Reference]: https://developer.apple.com/library/archive/documentation/GraphicsImaging/Reference/CIKernelLangRef/Introduction/Introduction.html#//apple_ref/doc/uid/TP40004397
+// [Core Image Programming Guide]: https://developer.apple.com/library/archive/documentation/GraphicsImaging/Conceptual/CoreImaging/ci_intro/ci_intro.html#//apple_ref/doc/uid/TP30001185
+func NewCIKernelWithString(string_ string) CIKernel {
+	rv := objc.Send[objc.ID](objc.ID(getCIKernelClass().class), objc.Sel("kernelWithString:"), objc.String(string_))
+	return CIKernelFromID(rv)
+}
+
+// Deprecated: Use [NewCIKernelWithString] instead.
+//
+//go:fix inline
+func NewKernelWithString(string_ string) CIKernel {
+	return NewCIKernelWithString(string_)
 }
 
 // Sets the selector Core Image uses to query the region of interest for image
@@ -408,12 +462,11 @@ func (_CIKernelClass CIKernelClass) KernelsWithMetalStringError(source string) (
 //
 // The name of a kernel routine is the identifier used to declare it in the
 // Core Image Kernel Language source code. For example, if you use the
-// [init(source:)] method to create a kernel from the source code below, the
-// name of the returned [CIKernel] object is “moveUpTwoPixels”.
+// [CIKernelClass.KernelWithString] method to create a kernel from the source
+// code below, the name of the returned [CIKernel] object is
+// “moveUpTwoPixels”.
 //
 // See: https://developer.apple.com/documentation/CoreImage/CIKernel/name
-//
-// [init(source:)]: https://developer.apple.com/documentation/CoreImage/CIKernel/init(source:)
 func (k CIKernel) Name() string {
 	rv := objc.Send[objc.ID](k.ID, objc.Sel("name"))
 	return foundation.NSStringFromID(rv).String()

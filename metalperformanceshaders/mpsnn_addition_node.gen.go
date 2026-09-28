@@ -85,16 +85,37 @@ func NewMPSNNAdditionNode() MPSNNAdditionNode {
 	return rv
 }
 
+// Deprecated: Use [NewMPSNNAdditionNode] instead.
+//
+//go:fix inline
+func NewAdditionNode() MPSNNAdditionNode {
+	return NewMPSNNAdditionNode()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNBinaryArithmeticNode/init(leftSource:rightSource:)
-func NewAdditionNodeWithLeftSourceRightSource(left IMPSNNImageNode, right IMPSNNImageNode) MPSNNAdditionNode {
+func NewMPSNNAdditionNodeWithLeftSourceRightSource(left IMPSNNImageNode, right IMPSNNImageNode) MPSNNAdditionNode {
 	instance := getMPSNNAdditionNodeClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithLeftSource:rightSource:"), left, right)
 	return MPSNNAdditionNodeFromID(rv)
 }
 
+// Deprecated: Use [NewMPSNNAdditionNodeWithLeftSourceRightSource] instead.
+//
+//go:fix inline
+func NewAdditionNodeWithLeftSourceRightSource(left IMPSNNImageNode, right IMPSNNImageNode) MPSNNAdditionNode {
+	return NewMPSNNAdditionNodeWithLeftSourceRightSource(left, right)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNBinaryArithmeticNode/init(sources:)
-func NewAdditionNodeWithSources(sourceNodes []MPSNNImageNode) MPSNNAdditionNode {
+func NewMPSNNAdditionNodeWithSources(sourceNodes []MPSNNImageNode) MPSNNAdditionNode {
 	instance := getMPSNNAdditionNodeClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithSources:"), objectivec.IObjectSliceToNSArray(sourceNodes))
 	return MPSNNAdditionNodeFromID(rv)
+}
+
+// Deprecated: Use [NewMPSNNAdditionNodeWithSources] instead.
+//
+//go:fix inline
+func NewAdditionNodeWithSources(sourceNodes []MPSNNImageNode) MPSNNAdditionNode {
+	return NewMPSNNAdditionNodeWithSources(sourceNodes)
 }

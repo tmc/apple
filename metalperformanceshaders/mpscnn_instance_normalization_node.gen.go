@@ -97,11 +97,25 @@ func NewMPSCNNInstanceNormalizationNode() MPSCNNInstanceNormalizationNode {
 	return rv
 }
 
+// Deprecated: Use [NewMPSCNNInstanceNormalizationNode] instead.
+//
+//go:fix inline
+func NewCNNInstanceNormalizationNode() MPSCNNInstanceNormalizationNode {
+	return NewMPSCNNInstanceNormalizationNode()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNInstanceNormalizationNode/init(source:dataSource:)
-func NewCNNInstanceNormalizationNodeWithSourceDataSource(source IMPSNNImageNode, dataSource MPSCNNInstanceNormalizationDataSource) MPSCNNInstanceNormalizationNode {
+func NewMPSCNNInstanceNormalizationNodeWithSourceDataSource(source IMPSNNImageNode, dataSource MPSCNNInstanceNormalizationDataSource) MPSCNNInstanceNormalizationNode {
 	instance := getMPSCNNInstanceNormalizationNodeClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithSource:dataSource:"), source, dataSource)
 	return MPSCNNInstanceNormalizationNodeFromID(rv)
+}
+
+// Deprecated: Use [NewMPSCNNInstanceNormalizationNodeWithSourceDataSource] instead.
+//
+//go:fix inline
+func NewCNNInstanceNormalizationNodeWithSourceDataSource(source IMPSNNImageNode, dataSource MPSCNNInstanceNormalizationDataSource) MPSCNNInstanceNormalizationNode {
+	return NewMPSCNNInstanceNormalizationNodeWithSourceDataSource(source, dataSource)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNInstanceNormalizationNode/init(source:dataSource:)

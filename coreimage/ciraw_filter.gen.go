@@ -379,6 +379,13 @@ func NewCIRAWFilter() CIRAWFilter {
 	return rv
 }
 
+// Deprecated: Use [NewCIRAWFilter] instead.
+//
+//go:fix inline
+func NewRAWFilter() CIRAWFilter {
+	return NewCIRAWFilter()
+}
+
 // Creates a RAW filter from the pixel buffer and its properties that you
 // specify.
 //
@@ -387,16 +394,30 @@ func NewCIRAWFilter() CIRAWFilter {
 // properties: A dictionary that defines the properties of the pixel buffer.
 //
 // See: https://developer.apple.com/documentation/CoreImage/CIRAWFilter/init(cvPixelBuffer:properties:)
-func NewRAWFilterWithCVPixelBufferProperties(buffer corevideo.CVImageBufferRef, properties foundation.INSDictionary) CIRAWFilter {
+func NewCIRAWFilterWithCVPixelBufferProperties(buffer corevideo.CVImageBufferRef, properties foundation.INSDictionary) CIRAWFilter {
 	rv := objc.Send[objc.ID](objc.ID(getCIRAWFilterClass().class), objc.Sel("filterWithCVPixelBuffer:properties:"), buffer, properties)
 	return CIRAWFilterFromID(rv)
 }
 
+// Deprecated: Use [NewCIRAWFilterWithCVPixelBufferProperties] instead.
+//
+//go:fix inline
+func NewRAWFilterWithCVPixelBufferProperties(buffer corevideo.CVImageBufferRef, properties foundation.INSDictionary) CIRAWFilter {
+	return NewCIRAWFilterWithCVPixelBufferProperties(buffer, properties)
+}
+
 // See: https://developer.apple.com/documentation/CoreImage/CIFilter-swift.class/init(coder:)
-func NewRAWFilterWithCoder(coder foundation.INSCoder) CIRAWFilter {
+func NewCIRAWFilterWithCoder(coder foundation.INSCoder) CIRAWFilter {
 	instance := getCIRAWFilterClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return CIRAWFilterFromID(rv)
+}
+
+// Deprecated: Use [NewCIRAWFilterWithCoder] instead.
+//
+//go:fix inline
+func NewRAWFilterWithCoder(coder foundation.INSCoder) CIRAWFilter {
+	return NewCIRAWFilterWithCoder(coder)
 }
 
 // Creates a RAW filter from the image data and type hint that you specify.
@@ -406,9 +427,16 @@ func NewRAWFilterWithCoder(coder foundation.INSCoder) CIRAWFilter {
 // identifierHint: A string that identifies the image type.
 //
 // See: https://developer.apple.com/documentation/CoreImage/CIRAWFilter/init(imageData:identifierHint:)
-func NewRAWFilterWithImageDataIdentifierHint(data foundation.NSData, identifierHint string) CIRAWFilter {
+func NewCIRAWFilterWithImageDataIdentifierHint(data foundation.NSData, identifierHint string) CIRAWFilter {
 	rv := objc.Send[objc.ID](objc.ID(getCIRAWFilterClass().class), objc.Sel("filterWithImageData:identifierHint:"), data, objc.String(identifierHint))
 	return CIRAWFilterFromID(rv)
+}
+
+// Deprecated: Use [NewCIRAWFilterWithImageDataIdentifierHint] instead.
+//
+//go:fix inline
+func NewRAWFilterWithImageDataIdentifierHint(data foundation.NSData, identifierHint string) CIRAWFilter {
+	return NewCIRAWFilterWithImageDataIdentifierHint(data, identifierHint)
 }
 
 // Creates a RAW filter from the image at the URL location that you specify.
@@ -416,9 +444,16 @@ func NewRAWFilterWithImageDataIdentifierHint(data foundation.NSData, identifierH
 // url: The URL location of the image.
 //
 // See: https://developer.apple.com/documentation/CoreImage/CIRAWFilter/init(imageURL:)
-func NewRAWFilterWithImageURL(url foundation.NSURL) CIRAWFilter {
+func NewCIRAWFilterWithImageURL(url foundation.NSURL) CIRAWFilter {
 	rv := objc.Send[objc.ID](objc.ID(getCIRAWFilterClass().class), objc.Sel("filterWithImageURL:"), url)
 	return CIRAWFilterFromID(rv)
+}
+
+// Deprecated: Use [NewCIRAWFilterWithImageURL] instead.
+//
+//go:fix inline
+func NewRAWFilterWithImageURL(url foundation.NSURL) CIRAWFilter {
+	return NewCIRAWFilterWithImageURL(url)
 }
 
 // An array of all supported decoder versions for the given image type.

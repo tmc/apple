@@ -69,7 +69,6 @@ import (
 // shared cache as bundles.
 var frameworkPaths = []string{
 	"/System/Library/Frameworks/Symbols.framework/Symbols",
-	"/usr/lib/libSymbols.dylib",
 }
 
 // frameworkHandle is the handle to the loaded framework.

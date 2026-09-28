@@ -132,6 +132,13 @@ func NewMTLVertexDescriptor() MTLVertexDescriptor {
 	return rv
 }
 
+// Deprecated: Use [NewMTLVertexDescriptor] instead.
+//
+//go:fix inline
+func NewVertexDescriptor() MTLVertexDescriptor {
+	return NewMTLVertexDescriptor()
+}
+
 // Resets the default state for the vertex descriptor.
 //
 // # Discussion

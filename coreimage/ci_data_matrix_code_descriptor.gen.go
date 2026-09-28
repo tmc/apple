@@ -131,11 +131,25 @@ func NewCIDataMatrixCodeDescriptor() CIDataMatrixCodeDescriptor {
 	return rv
 }
 
+// Deprecated: Use [NewCIDataMatrixCodeDescriptor] instead.
+//
+//go:fix inline
+func NewDataMatrixCodeDescriptor() CIDataMatrixCodeDescriptor {
+	return NewCIDataMatrixCodeDescriptor()
+}
+
 // See: https://developer.apple.com/documentation/CoreImage/CIBarcodeDescriptor/init(coder:)
-func NewDataMatrixCodeDescriptorWithCoder(coder foundation.INSCoder) CIDataMatrixCodeDescriptor {
+func NewCIDataMatrixCodeDescriptorWithCoder(coder foundation.INSCoder) CIDataMatrixCodeDescriptor {
 	instance := getCIDataMatrixCodeDescriptorClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return CIDataMatrixCodeDescriptorFromID(rv)
+}
+
+// Deprecated: Use [NewCIDataMatrixCodeDescriptorWithCoder] instead.
+//
+//go:fix inline
+func NewDataMatrixCodeDescriptorWithCoder(coder foundation.INSCoder) CIDataMatrixCodeDescriptor {
+	return NewCIDataMatrixCodeDescriptorWithCoder(coder)
 }
 
 // Initializes a Data Matrix code descriptor for the given payload and
@@ -158,10 +172,17 @@ func NewDataMatrixCodeDescriptorWithCoder(coder foundation.INSCoder) CIDataMatri
 // See: https://developer.apple.com/documentation/CoreImage/CIDataMatrixCodeDescriptor/init(payload:rowCount:columnCount:eccVersion:)
 //
 // [CIDataMatrixCodeDescriptor.ECCVersion]: https://developer.apple.com/documentation/CoreImage/CIDataMatrixCodeDescriptor/ECCVersion-swift.enum
-func NewDataMatrixCodeDescriptorWithPayloadRowCountColumnCountEccVersion(errorCorrectedPayload foundation.NSData, rowCount int, columnCount int, eccVersion CIDataMatrixCodeECCVersion) CIDataMatrixCodeDescriptor {
+func NewCIDataMatrixCodeDescriptorWithPayloadRowCountColumnCountEccVersion(errorCorrectedPayload foundation.NSData, rowCount int, columnCount int, eccVersion CIDataMatrixCodeECCVersion) CIDataMatrixCodeDescriptor {
 	instance := getCIDataMatrixCodeDescriptorClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithPayload:rowCount:columnCount:eccVersion:"), errorCorrectedPayload, rowCount, columnCount, eccVersion)
 	return CIDataMatrixCodeDescriptorFromID(rv)
+}
+
+// Deprecated: Use [NewCIDataMatrixCodeDescriptorWithPayloadRowCountColumnCountEccVersion] instead.
+//
+//go:fix inline
+func NewDataMatrixCodeDescriptorWithPayloadRowCountColumnCountEccVersion(errorCorrectedPayload foundation.NSData, rowCount int, columnCount int, eccVersion CIDataMatrixCodeECCVersion) CIDataMatrixCodeDescriptor {
+	return NewCIDataMatrixCodeDescriptorWithPayloadRowCountColumnCountEccVersion(errorCorrectedPayload, rowCount, columnCount, eccVersion)
 }
 
 // Initializes a Data Matrix code descriptor for the given payload and

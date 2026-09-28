@@ -148,27 +148,55 @@ func NewMPSCNNSpatialNormalization() MPSCNNSpatialNormalization {
 	return rv
 }
 
+// Deprecated: Use [NewMPSCNNSpatialNormalization] instead.
+//
+//go:fix inline
+func NewCNNSpatialNormalization() MPSCNNSpatialNormalization {
+	return NewMPSCNNSpatialNormalization()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
-func NewCNNSpatialNormalizationWithCoder(aDecoder foundation.INSCoder) MPSCNNSpatialNormalization {
+func NewMPSCNNSpatialNormalizationWithCoder(aDecoder foundation.INSCoder) MPSCNNSpatialNormalization {
 	instance := getMPSCNNSpatialNormalizationClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), aDecoder)
 	return MPSCNNSpatialNormalizationFromID(rv)
 }
 
+// Deprecated: Use [NewMPSCNNSpatialNormalizationWithCoder] instead.
+//
+//go:fix inline
+func NewCNNSpatialNormalizationWithCoder(aDecoder foundation.INSCoder) MPSCNNSpatialNormalization {
+	return NewMPSCNNSpatialNormalizationWithCoder(aDecoder)
+}
+
 // Initializes a spatial normalization kernel.
 //
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNSpatialNormalization/init(coder:device:)
-func NewCNNSpatialNormalizationWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNSpatialNormalization {
+func NewMPSCNNSpatialNormalizationWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNSpatialNormalization {
 	instance := getMPSCNNSpatialNormalizationClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:device:"), aDecoder, device)
 	return MPSCNNSpatialNormalizationFromID(rv)
 }
 
+// Deprecated: Use [NewMPSCNNSpatialNormalizationWithCoderDevice] instead.
+//
+//go:fix inline
+func NewCNNSpatialNormalizationWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNSpatialNormalization {
+	return NewMPSCNNSpatialNormalizationWithCoderDevice(aDecoder, device)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNKernel/init(device:)
-func NewCNNSpatialNormalizationWithDevice(device metal.MTLDevice) MPSCNNSpatialNormalization {
+func NewMPSCNNSpatialNormalizationWithDevice(device metal.MTLDevice) MPSCNNSpatialNormalization {
 	instance := getMPSCNNSpatialNormalizationClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:"), device)
 	return MPSCNNSpatialNormalizationFromID(rv)
+}
+
+// Deprecated: Use [NewMPSCNNSpatialNormalizationWithDevice] instead.
+//
+//go:fix inline
+func NewCNNSpatialNormalizationWithDevice(device metal.MTLDevice) MPSCNNSpatialNormalization {
+	return NewMPSCNNSpatialNormalizationWithDevice(device)
 }
 
 // Initializes a spatial normalization kernel.
@@ -186,10 +214,17 @@ func NewCNNSpatialNormalizationWithDevice(device metal.MTLDevice) MPSCNNSpatialN
 // # Discussion
 //
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNSpatialNormalization/init(device:kernelWidth:kernelHeight:)
-func NewCNNSpatialNormalizationWithDeviceKernelWidthKernelHeight(device metal.MTLDevice, kernelWidth uint, kernelHeight uint) MPSCNNSpatialNormalization {
+func NewMPSCNNSpatialNormalizationWithDeviceKernelWidthKernelHeight(device metal.MTLDevice, kernelWidth uint, kernelHeight uint) MPSCNNSpatialNormalization {
 	instance := getMPSCNNSpatialNormalizationClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:kernelWidth:kernelHeight:"), device, kernelWidth, kernelHeight)
 	return MPSCNNSpatialNormalizationFromID(rv)
+}
+
+// Deprecated: Use [NewMPSCNNSpatialNormalizationWithDeviceKernelWidthKernelHeight] instead.
+//
+//go:fix inline
+func NewCNNSpatialNormalizationWithDeviceKernelWidthKernelHeight(device metal.MTLDevice, kernelWidth uint, kernelHeight uint) MPSCNNSpatialNormalization {
+	return NewMPSCNNSpatialNormalizationWithDeviceKernelWidthKernelHeight(device, kernelWidth, kernelHeight)
 }
 
 // Initializes a spatial normalization kernel.

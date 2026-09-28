@@ -87,3 +87,10 @@ func NewNSSymbolMagicReplaceContentTransition() NSSymbolMagicReplaceContentTrans
 	rv := objc.Send[NSSymbolMagicReplaceContentTransition](objc.ID(class.class), objc.Sel("new"))
 	return rv
 }
+
+// Deprecated: Use [NewNSSymbolMagicReplaceContentTransition] instead.
+//
+//go:fix inline
+func NewSymbolMagicReplaceContentTransition() NSSymbolMagicReplaceContentTransition {
+	return NewNSSymbolMagicReplaceContentTransition()
+}

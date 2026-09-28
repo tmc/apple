@@ -103,6 +103,13 @@ func NewMLModelStructureProgramNamedValueType() MLModelStructureProgramNamedValu
 	return rv
 }
 
+// Deprecated: Use [NewMLModelStructureProgramNamedValueType] instead.
+//
+//go:fix inline
+func NewModelStructureProgramNamedValueType() MLModelStructureProgramNamedValueType {
+	return NewMLModelStructureProgramNamedValueType()
+}
+
 // The name of the parameter.
 //
 // See: https://developer.apple.com/documentation/CoreML/MLModelStructureProgramNamedValueType/name

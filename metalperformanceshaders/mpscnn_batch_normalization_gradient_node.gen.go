@@ -98,11 +98,25 @@ func NewMPSCNNBatchNormalizationGradientNode() MPSCNNBatchNormalizationGradientN
 	return rv
 }
 
+// Deprecated: Use [NewMPSCNNBatchNormalizationGradientNode] instead.
+//
+//go:fix inline
+func NewCNNBatchNormalizationGradientNode() MPSCNNBatchNormalizationGradientNode {
+	return NewMPSCNNBatchNormalizationGradientNode()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNBatchNormalizationGradientNode/init(sourceGradient:sourceImage:gradientState:)
-func NewCNNBatchNormalizationGradientNodeWithSourceGradientSourceImageGradientState(sourceGradient IMPSNNImageNode, sourceImage IMPSNNImageNode, gradientState IMPSNNGradientStateNode) MPSCNNBatchNormalizationGradientNode {
+func NewMPSCNNBatchNormalizationGradientNodeWithSourceGradientSourceImageGradientState(sourceGradient IMPSNNImageNode, sourceImage IMPSNNImageNode, gradientState IMPSNNGradientStateNode) MPSCNNBatchNormalizationGradientNode {
 	instance := getMPSCNNBatchNormalizationGradientNodeClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithSourceGradient:sourceImage:gradientState:"), sourceGradient, sourceImage, gradientState)
 	return MPSCNNBatchNormalizationGradientNodeFromID(rv)
+}
+
+// Deprecated: Use [NewMPSCNNBatchNormalizationGradientNodeWithSourceGradientSourceImageGradientState] instead.
+//
+//go:fix inline
+func NewCNNBatchNormalizationGradientNodeWithSourceGradientSourceImageGradientState(sourceGradient IMPSNNImageNode, sourceImage IMPSNNImageNode, gradientState IMPSNNGradientStateNode) MPSCNNBatchNormalizationGradientNode {
+	return NewMPSCNNBatchNormalizationGradientNodeWithSourceGradientSourceImageGradientState(sourceGradient, sourceImage, gradientState)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNBatchNormalizationGradientNode/init(sourceGradient:sourceImage:gradientState:)

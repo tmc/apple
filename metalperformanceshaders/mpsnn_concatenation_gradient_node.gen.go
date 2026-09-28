@@ -96,11 +96,25 @@ func NewMPSNNConcatenationGradientNode() MPSNNConcatenationGradientNode {
 	return rv
 }
 
+// Deprecated: Use [NewMPSNNConcatenationGradientNode] instead.
+//
+//go:fix inline
+func NewConcatenationGradientNode() MPSNNConcatenationGradientNode {
+	return NewMPSNNConcatenationGradientNode()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNConcatenationGradientNode/init(sourceGradient:sourceImage:gradientState:)
-func NewConcatenationGradientNodeWithSourceGradientSourceImageGradientState(gradientSourceNode IMPSNNImageNode, sourceImage IMPSNNImageNode, gradientState IMPSNNGradientStateNode) MPSNNConcatenationGradientNode {
+func NewMPSNNConcatenationGradientNodeWithSourceGradientSourceImageGradientState(gradientSourceNode IMPSNNImageNode, sourceImage IMPSNNImageNode, gradientState IMPSNNGradientStateNode) MPSNNConcatenationGradientNode {
 	instance := getMPSNNConcatenationGradientNodeClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithSourceGradient:sourceImage:gradientState:"), gradientSourceNode, sourceImage, gradientState)
 	return MPSNNConcatenationGradientNodeFromID(rv)
+}
+
+// Deprecated: Use [NewMPSNNConcatenationGradientNodeWithSourceGradientSourceImageGradientState] instead.
+//
+//go:fix inline
+func NewConcatenationGradientNodeWithSourceGradientSourceImageGradientState(gradientSourceNode IMPSNNImageNode, sourceImage IMPSNNImageNode, gradientState IMPSNNGradientStateNode) MPSNNConcatenationGradientNode {
+	return NewMPSNNConcatenationGradientNodeWithSourceGradientSourceImageGradientState(gradientSourceNode, sourceImage, gradientState)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNConcatenationGradientNode/init(sourceGradient:sourceImage:gradientState:)

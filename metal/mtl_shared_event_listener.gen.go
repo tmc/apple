@@ -112,13 +112,27 @@ func NewMTLSharedEventListener() MTLSharedEventListener {
 	return rv
 }
 
+// Deprecated: Use [NewMTLSharedEventListener] instead.
+//
+//go:fix inline
+func NewSharedEventListener() MTLSharedEventListener {
+	return NewMTLSharedEventListener()
+}
+
 // Creates a new shareable event listener with a specific dispatch queue.
 //
 // See: https://developer.apple.com/documentation/Metal/MTLSharedEventListener/init(dispatchQueue:)
-func NewSharedEventListenerWithDispatchQueue(dispatchQueue dispatch.Queue) MTLSharedEventListener {
+func NewMTLSharedEventListenerWithDispatchQueue(dispatchQueue dispatch.Queue) MTLSharedEventListener {
 	instance := getMTLSharedEventListenerClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDispatchQueue:"), uintptr(dispatchQueue.Handle()))
 	return MTLSharedEventListenerFromID(rv)
+}
+
+// Deprecated: Use [NewMTLSharedEventListenerWithDispatchQueue] instead.
+//
+//go:fix inline
+func NewSharedEventListenerWithDispatchQueue(dispatchQueue dispatch.Queue) MTLSharedEventListener {
+	return NewMTLSharedEventListenerWithDispatchQueue(dispatchQueue)
 }
 
 // Creates a new shareable event listener with a specific dispatch queue.

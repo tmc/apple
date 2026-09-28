@@ -143,32 +143,67 @@ func NewMPSCNNLocalContrastNormalizationGradient() MPSCNNLocalContrastNormalizat
 	return rv
 }
 
+// Deprecated: Use [NewMPSCNNLocalContrastNormalizationGradient] instead.
+//
+//go:fix inline
+func NewCNNLocalContrastNormalizationGradient() MPSCNNLocalContrastNormalizationGradient {
+	return NewMPSCNNLocalContrastNormalizationGradient()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
-func NewCNNLocalContrastNormalizationGradientWithCoder(aDecoder foundation.INSCoder) MPSCNNLocalContrastNormalizationGradient {
+func NewMPSCNNLocalContrastNormalizationGradientWithCoder(aDecoder foundation.INSCoder) MPSCNNLocalContrastNormalizationGradient {
 	instance := getMPSCNNLocalContrastNormalizationGradientClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), aDecoder)
 	return MPSCNNLocalContrastNormalizationGradientFromID(rv)
 }
 
+// Deprecated: Use [NewMPSCNNLocalContrastNormalizationGradientWithCoder] instead.
+//
+//go:fix inline
+func NewCNNLocalContrastNormalizationGradientWithCoder(aDecoder foundation.INSCoder) MPSCNNLocalContrastNormalizationGradient {
+	return NewMPSCNNLocalContrastNormalizationGradientWithCoder(aDecoder)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNLocalContrastNormalizationGradient/init(coder:device:)
-func NewCNNLocalContrastNormalizationGradientWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNLocalContrastNormalizationGradient {
+func NewMPSCNNLocalContrastNormalizationGradientWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNLocalContrastNormalizationGradient {
 	instance := getMPSCNNLocalContrastNormalizationGradientClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:device:"), aDecoder, device)
 	return MPSCNNLocalContrastNormalizationGradientFromID(rv)
 }
 
+// Deprecated: Use [NewMPSCNNLocalContrastNormalizationGradientWithCoderDevice] instead.
+//
+//go:fix inline
+func NewCNNLocalContrastNormalizationGradientWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNLocalContrastNormalizationGradient {
+	return NewMPSCNNLocalContrastNormalizationGradientWithCoderDevice(aDecoder, device)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNGradientKernel/init(device:)
-func NewCNNLocalContrastNormalizationGradientWithDevice(device metal.MTLDevice) MPSCNNLocalContrastNormalizationGradient {
+func NewMPSCNNLocalContrastNormalizationGradientWithDevice(device metal.MTLDevice) MPSCNNLocalContrastNormalizationGradient {
 	instance := getMPSCNNLocalContrastNormalizationGradientClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:"), device)
 	return MPSCNNLocalContrastNormalizationGradientFromID(rv)
 }
 
+// Deprecated: Use [NewMPSCNNLocalContrastNormalizationGradientWithDevice] instead.
+//
+//go:fix inline
+func NewCNNLocalContrastNormalizationGradientWithDevice(device metal.MTLDevice) MPSCNNLocalContrastNormalizationGradient {
+	return NewMPSCNNLocalContrastNormalizationGradientWithDevice(device)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNLocalContrastNormalizationGradient/init(device:kernelWidth:kernelHeight:)
-func NewCNNLocalContrastNormalizationGradientWithDeviceKernelWidthKernelHeight(device metal.MTLDevice, kernelWidth uint, kernelHeight uint) MPSCNNLocalContrastNormalizationGradient {
+func NewMPSCNNLocalContrastNormalizationGradientWithDeviceKernelWidthKernelHeight(device metal.MTLDevice, kernelWidth uint, kernelHeight uint) MPSCNNLocalContrastNormalizationGradient {
 	instance := getMPSCNNLocalContrastNormalizationGradientClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:kernelWidth:kernelHeight:"), device, kernelWidth, kernelHeight)
 	return MPSCNNLocalContrastNormalizationGradientFromID(rv)
+}
+
+// Deprecated: Use [NewMPSCNNLocalContrastNormalizationGradientWithDeviceKernelWidthKernelHeight] instead.
+//
+//go:fix inline
+func NewCNNLocalContrastNormalizationGradientWithDeviceKernelWidthKernelHeight(device metal.MTLDevice, kernelWidth uint, kernelHeight uint) MPSCNNLocalContrastNormalizationGradient {
+	return NewMPSCNNLocalContrastNormalizationGradientWithDeviceKernelWidthKernelHeight(device, kernelWidth, kernelHeight)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNLocalContrastNormalizationGradient/init(device:kernelWidth:kernelHeight:)

@@ -131,11 +131,25 @@ func NewCIAztecCodeDescriptor() CIAztecCodeDescriptor {
 	return rv
 }
 
+// Deprecated: Use [NewCIAztecCodeDescriptor] instead.
+//
+//go:fix inline
+func NewAztecCodeDescriptor() CIAztecCodeDescriptor {
+	return NewCIAztecCodeDescriptor()
+}
+
 // See: https://developer.apple.com/documentation/CoreImage/CIBarcodeDescriptor/init(coder:)
-func NewAztecCodeDescriptorWithCoder(coder foundation.INSCoder) CIAztecCodeDescriptor {
+func NewCIAztecCodeDescriptorWithCoder(coder foundation.INSCoder) CIAztecCodeDescriptor {
 	instance := getCIAztecCodeDescriptorClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return CIAztecCodeDescriptorFromID(rv)
+}
+
+// Deprecated: Use [NewCIAztecCodeDescriptorWithCoder] instead.
+//
+//go:fix inline
+func NewAztecCodeDescriptorWithCoder(coder foundation.INSCoder) CIAztecCodeDescriptor {
+	return NewCIAztecCodeDescriptorWithCoder(coder)
 }
 
 // Initializes an Aztec code descriptor for the given payload and parameters.
@@ -154,10 +168,17 @@ func NewAztecCodeDescriptorWithCoder(coder foundation.INSCoder) CIAztecCodeDescr
 // are invalid
 //
 // See: https://developer.apple.com/documentation/CoreImage/CIAztecCodeDescriptor/init(payload:isCompact:layerCount:dataCodewordCount:)
-func NewAztecCodeDescriptorWithPayloadIsCompactLayerCountDataCodewordCount(errorCorrectedPayload foundation.NSData, isCompact bool, layerCount int, dataCodewordCount int) CIAztecCodeDescriptor {
+func NewCIAztecCodeDescriptorWithPayloadIsCompactLayerCountDataCodewordCount(errorCorrectedPayload foundation.NSData, isCompact bool, layerCount int, dataCodewordCount int) CIAztecCodeDescriptor {
 	instance := getCIAztecCodeDescriptorClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithPayload:isCompact:layerCount:dataCodewordCount:"), errorCorrectedPayload, isCompact, layerCount, dataCodewordCount)
 	return CIAztecCodeDescriptorFromID(rv)
+}
+
+// Deprecated: Use [NewCIAztecCodeDescriptorWithPayloadIsCompactLayerCountDataCodewordCount] instead.
+//
+//go:fix inline
+func NewAztecCodeDescriptorWithPayloadIsCompactLayerCountDataCodewordCount(errorCorrectedPayload foundation.NSData, isCompact bool, layerCount int, dataCodewordCount int) CIAztecCodeDescriptor {
+	return NewCIAztecCodeDescriptorWithPayloadIsCompactLayerCountDataCodewordCount(errorCorrectedPayload, isCompact, layerCount, dataCodewordCount)
 }
 
 // Initializes an Aztec code descriptor for the given payload and parameters.

@@ -101,6 +101,13 @@ func NewMLUpdateProgressHandlers() MLUpdateProgressHandlers {
 	return rv
 }
 
+// Deprecated: Use [NewMLUpdateProgressHandlers] instead.
+//
+//go:fix inline
+func NewUpdateProgressHandlers() MLUpdateProgressHandlers {
+	return NewMLUpdateProgressHandlers()
+}
+
 // Creates the collection of closures an update task uses to notify your app
 // of its progress.
 //

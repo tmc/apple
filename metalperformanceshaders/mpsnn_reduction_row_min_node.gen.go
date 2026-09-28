@@ -80,9 +80,23 @@ func NewMPSNNReductionRowMinNode() MPSNNReductionRowMinNode {
 	return rv
 }
 
+// Deprecated: Use [NewMPSNNReductionRowMinNode] instead.
+//
+//go:fix inline
+func NewReductionRowMinNode() MPSNNReductionRowMinNode {
+	return NewMPSNNReductionRowMinNode()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNUnaryReductionNode/init(source:)
-func NewReductionRowMinNodeWithSource(sourceNode IMPSNNImageNode) MPSNNReductionRowMinNode {
+func NewMPSNNReductionRowMinNodeWithSource(sourceNode IMPSNNImageNode) MPSNNReductionRowMinNode {
 	instance := getMPSNNReductionRowMinNodeClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithSource:"), sourceNode)
 	return MPSNNReductionRowMinNodeFromID(rv)
+}
+
+// Deprecated: Use [NewMPSNNReductionRowMinNodeWithSource] instead.
+//
+//go:fix inline
+func NewReductionRowMinNodeWithSource(sourceNode IMPSNNImageNode) MPSNNReductionRowMinNode {
+	return NewMPSNNReductionRowMinNodeWithSource(sourceNode)
 }

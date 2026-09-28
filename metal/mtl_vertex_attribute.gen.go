@@ -126,6 +126,13 @@ func NewMTLVertexAttribute() MTLVertexAttribute {
 	return rv
 }
 
+// Deprecated: Use [NewMTLVertexAttribute] instead.
+//
+//go:fix inline
+func NewVertexAttribute() MTLVertexAttribute {
+	return NewMTLVertexAttribute()
+}
+
 // The name of the attribute.
 //
 // See: https://developer.apple.com/documentation/Metal/MTLVertexAttribute/name

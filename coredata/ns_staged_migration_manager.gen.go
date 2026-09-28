@@ -131,6 +131,13 @@ func NewNSStagedMigrationManager() NSStagedMigrationManager {
 	return rv
 }
 
+// Deprecated: Use [NewNSStagedMigrationManager] instead.
+//
+//go:fix inline
+func NewStagedMigrationManager() NSStagedMigrationManager {
+	return NewNSStagedMigrationManager()
+}
+
 // The container that provides access to the migrating persistent store.
 //
 // See: https://developer.apple.com/documentation/CoreData/NSStagedMigrationManager/container

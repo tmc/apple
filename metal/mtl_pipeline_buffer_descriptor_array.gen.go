@@ -101,6 +101,13 @@ func NewMTLPipelineBufferDescriptorArray() MTLPipelineBufferDescriptorArray {
 	return rv
 }
 
+// Deprecated: Use [NewMTLPipelineBufferDescriptorArray] instead.
+//
+//go:fix inline
+func NewPipelineBufferDescriptorArray() MTLPipelineBufferDescriptorArray {
+	return NewMTLPipelineBufferDescriptorArray()
+}
+
 // Returns the pipeline buffer descriptor at the specified array index.
 //
 // bufferIndex: The array index of the requested pipeline buffer descriptor.

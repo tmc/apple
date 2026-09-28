@@ -207,11 +207,25 @@ func NewCAKeyframeAnimation() CAKeyframeAnimation {
 	return rv
 }
 
+// Deprecated: Use [NewCAKeyframeAnimation] instead.
+//
+//go:fix inline
+func NewKeyframeAnimation() CAKeyframeAnimation {
+	return NewCAKeyframeAnimation()
+}
+
 // See: https://developer.apple.com/documentation/QuartzCore/CAAnimation/init(coder:)
-func NewKeyframeAnimationWithCoder(coder foundation.INSCoder) CAKeyframeAnimation {
+func NewCAKeyframeAnimationWithCoder(coder foundation.INSCoder) CAKeyframeAnimation {
 	instance := getCAKeyframeAnimationClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return CAKeyframeAnimationFromID(rv)
+}
+
+// Deprecated: Use [NewCAKeyframeAnimationWithCoder] instead.
+//
+//go:fix inline
+func NewKeyframeAnimationWithCoder(coder foundation.INSCoder) CAKeyframeAnimation {
+	return NewCAKeyframeAnimationWithCoder(coder)
 }
 
 // Creates and returns an [CAPropertyAnimation] instance for the specified key
@@ -224,9 +238,16 @@ func NewKeyframeAnimationWithCoder(coder foundation.INSCoder) CAKeyframeAnimatio
 // A new instance of [CAPropertyAnimation] with the key path set to `keyPath`.
 //
 // See: https://developer.apple.com/documentation/QuartzCore/CAPropertyAnimation/init(keyPath:)
-func NewKeyframeAnimationWithKeyPath(path string) CAKeyframeAnimation {
+func NewCAKeyframeAnimationWithKeyPath(path string) CAKeyframeAnimation {
 	rv := objc.Send[objc.ID](objc.ID(getCAKeyframeAnimationClass().class), objc.Sel("animationWithKeyPath:"), objc.String(path))
 	return CAKeyframeAnimationFromID(rv)
+}
+
+// Deprecated: Use [NewCAKeyframeAnimationWithKeyPath] instead.
+//
+//go:fix inline
+func NewKeyframeAnimationWithKeyPath(path string) CAKeyframeAnimation {
+	return NewCAKeyframeAnimationWithKeyPath(path)
 }
 
 // An array of objects that specify the keyframe values to use for the

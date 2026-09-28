@@ -103,6 +103,13 @@ func NewNSPersistentCloudKitContainerEventRequest() NSPersistentCloudKitContaine
 	return rv
 }
 
+// Deprecated: Use [NewNSPersistentCloudKitContainerEventRequest] instead.
+//
+//go:fix inline
+func NewPersistentCloudKitContainerEventRequest() NSPersistentCloudKitContainerEventRequest {
+	return NewNSPersistentCloudKitContainerEventRequest()
+}
+
 // Creates a fetch request for events after a specified date from a persistent
 // CloudKit container.
 //

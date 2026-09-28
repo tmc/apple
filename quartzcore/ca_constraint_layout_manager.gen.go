@@ -115,6 +115,13 @@ func NewCAConstraintLayoutManager() CAConstraintLayoutManager {
 	return rv
 }
 
+// Deprecated: Use [NewCAConstraintLayoutManager] instead.
+//
+//go:fix inline
+func NewConstraintLayoutManager() CAConstraintLayoutManager {
+	return NewCAConstraintLayoutManager()
+}
+
 // Invalidates the layout of a layer so it knows to refresh its content on the
 // next frame.
 //

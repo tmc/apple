@@ -139,18 +139,39 @@ func NewMPSSVGFDenoiser() MPSSVGFDenoiser {
 	return rv
 }
 
+// Deprecated: Use [NewMPSSVGFDenoiser] instead.
+//
+//go:fix inline
+func NewSVGFDenoiser() MPSSVGFDenoiser {
+	return NewMPSSVGFDenoiser()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSSVGFDenoiser/init(device:)
-func NewSVGFDenoiserWithDevice(device metal.MTLDevice) MPSSVGFDenoiser {
+func NewMPSSVGFDenoiserWithDevice(device metal.MTLDevice) MPSSVGFDenoiser {
 	instance := getMPSSVGFDenoiserClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:"), device)
 	return MPSSVGFDenoiserFromID(rv)
 }
 
+// Deprecated: Use [NewMPSSVGFDenoiserWithDevice] instead.
+//
+//go:fix inline
+func NewSVGFDenoiserWithDevice(device metal.MTLDevice) MPSSVGFDenoiser {
+	return NewMPSSVGFDenoiserWithDevice(device)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSSVGFDenoiser/init(SVGF:textureAllocator:)
-func NewSVGFDenoiserWithSVGFTextureAllocator(svgf IMPSSVGF, textureAllocator MPSSVGFTextureAllocator) MPSSVGFDenoiser {
+func NewMPSSVGFDenoiserWithSVGFTextureAllocator(svgf IMPSSVGF, textureAllocator MPSSVGFTextureAllocator) MPSSVGFDenoiser {
 	instance := getMPSSVGFDenoiserClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithSVGF:textureAllocator:"), svgf, textureAllocator)
 	return MPSSVGFDenoiserFromID(rv)
+}
+
+// Deprecated: Use [NewMPSSVGFDenoiserWithSVGFTextureAllocator] instead.
+//
+//go:fix inline
+func NewSVGFDenoiserWithSVGFTextureAllocator(svgf IMPSSVGF, textureAllocator MPSSVGFTextureAllocator) MPSSVGFDenoiser {
+	return NewMPSSVGFDenoiserWithSVGFTextureAllocator(svgf, textureAllocator)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSSVGFDenoiser/init(SVGF:textureAllocator:)

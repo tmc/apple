@@ -85,16 +85,37 @@ func NewMPSNNLanczosScaleNode() MPSNNLanczosScaleNode {
 	return rv
 }
 
+// Deprecated: Use [NewMPSNNLanczosScaleNode] instead.
+//
+//go:fix inline
+func NewLanczosScaleNode() MPSNNLanczosScaleNode {
+	return NewMPSNNLanczosScaleNode()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNScaleNode/init(source:outputSize:)
-func NewLanczosScaleNodeWithSourceOutputSize(sourceNode IMPSNNImageNode, size metal.MTLSize) MPSNNLanczosScaleNode {
+func NewMPSNNLanczosScaleNodeWithSourceOutputSize(sourceNode IMPSNNImageNode, size metal.MTLSize) MPSNNLanczosScaleNode {
 	instance := getMPSNNLanczosScaleNodeClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithSource:outputSize:"), sourceNode, size)
 	return MPSNNLanczosScaleNodeFromID(rv)
 }
 
+// Deprecated: Use [NewMPSNNLanczosScaleNodeWithSourceOutputSize] instead.
+//
+//go:fix inline
+func NewLanczosScaleNodeWithSourceOutputSize(sourceNode IMPSNNImageNode, size metal.MTLSize) MPSNNLanczosScaleNode {
+	return NewMPSNNLanczosScaleNodeWithSourceOutputSize(sourceNode, size)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNScaleNode/init(source:transformProvider:outputSize:)
-func NewLanczosScaleNodeWithSourceTransformProviderOutputSize(sourceNode IMPSNNImageNode, transformProvider MPSImageTransformProvider, size metal.MTLSize) MPSNNLanczosScaleNode {
+func NewMPSNNLanczosScaleNodeWithSourceTransformProviderOutputSize(sourceNode IMPSNNImageNode, transformProvider MPSImageTransformProvider, size metal.MTLSize) MPSNNLanczosScaleNode {
 	instance := getMPSNNLanczosScaleNodeClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithSource:transformProvider:outputSize:"), sourceNode, transformProvider, size)
 	return MPSNNLanczosScaleNodeFromID(rv)
+}
+
+// Deprecated: Use [NewMPSNNLanczosScaleNodeWithSourceTransformProviderOutputSize] instead.
+//
+//go:fix inline
+func NewLanczosScaleNodeWithSourceTransformProviderOutputSize(sourceNode IMPSNNImageNode, transformProvider MPSImageTransformProvider, size metal.MTLSize) MPSNNLanczosScaleNode {
+	return NewMPSNNLanczosScaleNodeWithSourceTransformProviderOutputSize(sourceNode, transformProvider, size)
 }

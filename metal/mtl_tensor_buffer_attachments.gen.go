@@ -112,6 +112,13 @@ func NewMTLTensorBufferAttachments() MTLTensorBufferAttachments {
 	return rv
 }
 
+// Deprecated: Use [NewMTLTensorBufferAttachments] instead.
+//
+//go:fix inline
+func NewTensorBufferAttachments() MTLTensorBufferAttachments {
+	return NewMTLTensorBufferAttachments()
+}
+
 // Returns the buffer backing the given plane, or `nil` if none has been set.
 //
 // plane: The plane type to look up.

@@ -88,37 +88,79 @@ func NewMPSNNBinaryGradientState() MPSNNBinaryGradientState {
 	return rv
 }
 
+// Deprecated: Use [NewMPSNNBinaryGradientState] instead.
+//
+//go:fix inline
+func NewBinaryGradientState() MPSNNBinaryGradientState {
+	return NewMPSNNBinaryGradientState()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSState/init(device:bufferSize:)
-func NewBinaryGradientStateWithDeviceBufferSize(device metal.MTLDevice, bufferSize uintptr) MPSNNBinaryGradientState {
+func NewMPSNNBinaryGradientStateWithDeviceBufferSize(device metal.MTLDevice, bufferSize uintptr) MPSNNBinaryGradientState {
 	instance := getMPSNNBinaryGradientStateClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:bufferSize:"), device, bufferSize)
 	return MPSNNBinaryGradientStateFromID(rv)
 }
 
+// Deprecated: Use [NewMPSNNBinaryGradientStateWithDeviceBufferSize] instead.
+//
+//go:fix inline
+func NewBinaryGradientStateWithDeviceBufferSize(device metal.MTLDevice, bufferSize uintptr) MPSNNBinaryGradientState {
+	return NewMPSNNBinaryGradientStateWithDeviceBufferSize(device, bufferSize)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSState/init(device:resourceList:)
-func NewBinaryGradientStateWithDeviceResourceList(device metal.MTLDevice, resourceList IMPSStateResourceList) MPSNNBinaryGradientState {
+func NewMPSNNBinaryGradientStateWithDeviceResourceList(device metal.MTLDevice, resourceList IMPSStateResourceList) MPSNNBinaryGradientState {
 	instance := getMPSNNBinaryGradientStateClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:resourceList:"), device, resourceList)
 	return MPSNNBinaryGradientStateFromID(rv)
 }
 
+// Deprecated: Use [NewMPSNNBinaryGradientStateWithDeviceResourceList] instead.
+//
+//go:fix inline
+func NewBinaryGradientStateWithDeviceResourceList(device metal.MTLDevice, resourceList IMPSStateResourceList) MPSNNBinaryGradientState {
+	return NewMPSNNBinaryGradientStateWithDeviceResourceList(device, resourceList)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSState/init(device:textureDescriptor:)
-func NewBinaryGradientStateWithDeviceTextureDescriptor(device metal.MTLDevice, descriptor metal.MTLTextureDescriptor) MPSNNBinaryGradientState {
+func NewMPSNNBinaryGradientStateWithDeviceTextureDescriptor(device metal.MTLDevice, descriptor metal.MTLTextureDescriptor) MPSNNBinaryGradientState {
 	instance := getMPSNNBinaryGradientStateClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:textureDescriptor:"), device, descriptor)
 	return MPSNNBinaryGradientStateFromID(rv)
 }
 
+// Deprecated: Use [NewMPSNNBinaryGradientStateWithDeviceTextureDescriptor] instead.
+//
+//go:fix inline
+func NewBinaryGradientStateWithDeviceTextureDescriptor(device metal.MTLDevice, descriptor metal.MTLTextureDescriptor) MPSNNBinaryGradientState {
+	return NewMPSNNBinaryGradientStateWithDeviceTextureDescriptor(device, descriptor)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSState/init(resource:)
-func NewBinaryGradientStateWithResource(resource metal.MTLResource) MPSNNBinaryGradientState {
+func NewMPSNNBinaryGradientStateWithResource(resource metal.MTLResource) MPSNNBinaryGradientState {
 	instance := getMPSNNBinaryGradientStateClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithResource:"), resource)
 	return MPSNNBinaryGradientStateFromID(rv)
 }
 
+// Deprecated: Use [NewMPSNNBinaryGradientStateWithResource] instead.
+//
+//go:fix inline
+func NewBinaryGradientStateWithResource(resource metal.MTLResource) MPSNNBinaryGradientState {
+	return NewMPSNNBinaryGradientStateWithResource(resource)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSState/init(resources:)
-func NewBinaryGradientStateWithResources(resources []objectivec.IObject) MPSNNBinaryGradientState {
+func NewMPSNNBinaryGradientStateWithResources(resources []objectivec.IObject) MPSNNBinaryGradientState {
 	instance := getMPSNNBinaryGradientStateClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithResources:"), objectivec.IObjectSliceToNSArray(resources))
 	return MPSNNBinaryGradientStateFromID(rv)
+}
+
+// Deprecated: Use [NewMPSNNBinaryGradientStateWithResources] instead.
+//
+//go:fix inline
+func NewBinaryGradientStateWithResources(resources []objectivec.IObject) MPSNNBinaryGradientState {
+	return NewMPSNNBinaryGradientStateWithResources(resources)
 }

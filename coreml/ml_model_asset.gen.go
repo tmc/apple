@@ -128,6 +128,13 @@ func NewMLModelAsset() MLModelAsset {
 	return rv
 }
 
+// Deprecated: Use [NewMLModelAsset] instead.
+//
+//go:fix inline
+func NewModelAsset() MLModelAsset {
+	return NewMLModelAsset()
+}
+
 // Construct a model asset from an ML Program specification by replacing blob
 // file references with corresponding in-memory blobs.
 //
@@ -144,7 +151,7 @@ func NewMLModelAsset() MLModelAsset {
 // dictionary must contain all the reference URLs used in the specification.
 //
 // See: https://developer.apple.com/documentation/CoreML/MLModelAsset/init(specification:blobMapping:)
-func NewModelAssetWithSpecificationDataBlobMappingError(specificationData foundation.NSData, blobMapping foundation.INSDictionary) (MLModelAsset, error) {
+func NewMLModelAssetWithSpecificationDataBlobMappingError(specificationData foundation.NSData, blobMapping foundation.INSDictionary) (MLModelAsset, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](objc.ID(getMLModelAssetClass().class), objc.Sel("modelAssetWithSpecificationData:blobMapping:error:"), specificationData, blobMapping, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
@@ -157,12 +164,19 @@ func NewModelAssetWithSpecificationDataBlobMappingError(specificationData founda
 	return MLModelAssetFromID(rv), nil
 }
 
+// Deprecated: Use [NewMLModelAssetWithSpecificationDataBlobMappingError] instead.
+//
+//go:fix inline
+func NewModelAssetWithSpecificationDataBlobMappingError(specificationData foundation.NSData, blobMapping foundation.INSDictionary) (MLModelAsset, error) {
+	return NewMLModelAssetWithSpecificationDataBlobMappingError(specificationData, blobMapping)
+}
+
 // Creates a model asset from an in-memory model specification.
 //
 // specificationData: The contents of a `XCUIElementTypeMlmodel` as a data blob.
 //
 // See: https://developer.apple.com/documentation/CoreML/MLModelAsset/init(specification:)
-func NewModelAssetWithSpecificationDataError(specificationData foundation.NSData) (MLModelAsset, error) {
+func NewMLModelAssetWithSpecificationDataError(specificationData foundation.NSData) (MLModelAsset, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](objc.ID(getMLModelAssetClass().class), objc.Sel("modelAssetWithSpecificationData:error:"), specificationData, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
@@ -175,6 +189,13 @@ func NewModelAssetWithSpecificationDataError(specificationData foundation.NSData
 	return MLModelAssetFromID(rv), nil
 }
 
+// Deprecated: Use [NewMLModelAssetWithSpecificationDataError] instead.
+//
+//go:fix inline
+func NewModelAssetWithSpecificationDataError(specificationData foundation.NSData) (MLModelAsset, error) {
+	return NewMLModelAssetWithSpecificationDataError(specificationData)
+}
+
 // Constructs a ModelAsset from a compiled model URL.
 //
 // compiledModelURL: Location on the disk where the model asset is present.
@@ -184,7 +205,7 @@ func NewModelAssetWithSpecificationDataError(specificationData foundation.NSData
 // A model asset or nil if there is an error.
 //
 // See: https://developer.apple.com/documentation/CoreML/MLModelAsset/init(url:)
-func NewModelAssetWithURLError(compiledModelURL foundation.NSURL) (MLModelAsset, error) {
+func NewMLModelAssetWithURLError(compiledModelURL foundation.NSURL) (MLModelAsset, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](objc.ID(getMLModelAssetClass().class), objc.Sel("modelAssetWithURL:error:"), compiledModelURL, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
@@ -195,6 +216,13 @@ func NewModelAssetWithURLError(compiledModelURL foundation.NSURL) (MLModelAsset,
 		return MLModelAsset{}, objc.ErrInitFailed
 	}
 	return MLModelAssetFromID(rv), nil
+}
+
+// Deprecated: Use [NewMLModelAssetWithURLError] instead.
+//
+//go:fix inline
+func NewModelAssetWithURLError(compiledModelURL foundation.NSURL) (MLModelAsset, error) {
+	return NewMLModelAssetWithURLError(compiledModelURL)
 }
 
 // The list of function names in the model asset.

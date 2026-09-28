@@ -92,17 +92,38 @@ func NewMPSCNNNeuronGeLUNode() MPSCNNNeuronGeLUNode {
 	return rv
 }
 
+// Deprecated: Use [NewMPSCNNNeuronGeLUNode] instead.
+//
+//go:fix inline
+func NewCNNNeuronGeLUNode() MPSCNNNeuronGeLUNode {
+	return NewMPSCNNNeuronGeLUNode()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNNeuronGeLUNode/init(source:)
-func NewCNNNeuronGeLUNodeWithSource(sourceNode IMPSNNImageNode) MPSCNNNeuronGeLUNode {
+func NewMPSCNNNeuronGeLUNodeWithSource(sourceNode IMPSNNImageNode) MPSCNNNeuronGeLUNode {
 	instance := getMPSCNNNeuronGeLUNodeClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithSource:"), sourceNode)
 	return MPSCNNNeuronGeLUNodeFromID(rv)
 }
 
+// Deprecated: Use [NewMPSCNNNeuronGeLUNodeWithSource] instead.
+//
+//go:fix inline
+func NewCNNNeuronGeLUNodeWithSource(sourceNode IMPSNNImageNode) MPSCNNNeuronGeLUNode {
+	return NewMPSCNNNeuronGeLUNodeWithSource(sourceNode)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNNeuronNode/init(source:descriptor:)
-func NewCNNNeuronGeLUNodeWithSourceDescriptor(sourceNode IMPSNNImageNode, descriptor IMPSNNNeuronDescriptor) MPSCNNNeuronGeLUNode {
+func NewMPSCNNNeuronGeLUNodeWithSourceDescriptor(sourceNode IMPSNNImageNode, descriptor IMPSNNNeuronDescriptor) MPSCNNNeuronGeLUNode {
 	rv := objc.Send[objc.ID](objc.ID(getMPSCNNNeuronGeLUNodeClass().class), objc.Sel("nodeWithSource:descriptor:"), sourceNode, descriptor)
 	return MPSCNNNeuronGeLUNodeFromID(rv)
+}
+
+// Deprecated: Use [NewMPSCNNNeuronGeLUNodeWithSourceDescriptor] instead.
+//
+//go:fix inline
+func NewCNNNeuronGeLUNodeWithSourceDescriptor(sourceNode IMPSNNImageNode, descriptor IMPSNNNeuronDescriptor) MPSCNNNeuronGeLUNode {
+	return NewMPSCNNNeuronGeLUNodeWithSourceDescriptor(sourceNode, descriptor)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNNeuronGeLUNode/init(source:)

@@ -155,6 +155,8 @@ func (mc MTLRenderPipelineDescriptorClass) Alloc() MTLRenderPipelineDescriptor {
 //   - [MTLRenderPipelineDescriptor.SetInputPrimitiveTopology]
 //   - [MTLRenderPipelineDescriptor.RasterSampleCount]: The number of samples the pipeline applies for each fragment.
 //   - [MTLRenderPipelineDescriptor.SetRasterSampleCount]
+//   - [MTLRenderPipelineDescriptor.SampleCount]: The number of samples the pipeline applies for each fragment.
+//   - [MTLRenderPipelineDescriptor.SetSampleCount]
 //
 // # Specifying tessellation state
 //
@@ -278,6 +280,8 @@ func MTLRenderPipelineDescriptorFromID(id objc.ID) MTLRenderPipelineDescriptor {
 //   - [IMTLRenderPipelineDescriptor.SetInputPrimitiveTopology]
 //   - [IMTLRenderPipelineDescriptor.RasterSampleCount]: The number of samples the pipeline applies for each fragment.
 //   - [IMTLRenderPipelineDescriptor.SetRasterSampleCount]
+//   - [IMTLRenderPipelineDescriptor.SampleCount]: The number of samples the pipeline applies for each fragment.
+//   - [IMTLRenderPipelineDescriptor.SetSampleCount]
 //
 // # Specifying tessellation state
 //
@@ -402,6 +406,9 @@ type IMTLRenderPipelineDescriptor interface {
 	// The number of samples the pipeline applies for each fragment.
 	RasterSampleCount() uint
 	SetRasterSampleCount(value uint)
+	// The number of samples the pipeline applies for each fragment.
+	SampleCount() uint
+	SetSampleCount(value uint)
 
 	// Topic: Specifying tessellation state
 
@@ -491,6 +498,13 @@ func NewMTLRenderPipelineDescriptor() MTLRenderPipelineDescriptor {
 	class := getMTLRenderPipelineDescriptorClass()
 	rv := objc.Send[MTLRenderPipelineDescriptor](objc.ID(class.class), objc.Sel("new"))
 	return rv
+}
+
+// Deprecated: Use [NewMTLRenderPipelineDescriptor] instead.
+//
+//go:fix inline
+func NewRenderPipelineDescriptor() MTLRenderPipelineDescriptor {
+	return NewMTLRenderPipelineDescriptor()
 }
 
 // Specifies the default rendering pipeline state values for the descriptor.
@@ -763,6 +777,33 @@ func (r MTLRenderPipelineDescriptor) RasterSampleCount() uint {
 }
 func (r MTLRenderPipelineDescriptor) SetRasterSampleCount(value uint) {
 	objc.Send[struct{}](r.ID, objc.Sel("setRasterSampleCount:"), value)
+}
+
+// The number of samples the pipeline applies for each fragment.
+//
+// # Discussion
+//
+// The render pipeline state honors this property only if the pipeline render
+// targets support multisampling.
+//
+// When your create an [MTLRenderCommandEncoder] instance, this property’s
+// value needs to be equal to the number of render target textures.
+// Furthermore, the texture type of all render target textures need to be
+// [MTLTextureType2DMultisample].
+//
+// The number of samples a GPU supports varies by device. You can check
+// whether an [MTLDevice] instance supports a specific sample count by calling
+// its [SupportsTextureSampleCount] method.
+//
+// The default value for this property is `1`.
+//
+// See: https://developer.apple.com/documentation/Metal/MTLRenderPipelineDescriptor/sampleCount
+func (r MTLRenderPipelineDescriptor) SampleCount() uint {
+	rv := objc.Send[uint](r.ID, objc.Sel("sampleCount"))
+	return rv
+}
+func (r MTLRenderPipelineDescriptor) SetSampleCount(value uint) {
+	objc.Send[struct{}](r.ID, objc.Sel("setSampleCount:"), value)
 }
 
 // The maximum tessellation factor that the tessellator uses when tessellating

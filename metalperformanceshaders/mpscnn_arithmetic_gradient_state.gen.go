@@ -86,37 +86,79 @@ func NewMPSCNNArithmeticGradientState() MPSCNNArithmeticGradientState {
 	return rv
 }
 
+// Deprecated: Use [NewMPSCNNArithmeticGradientState] instead.
+//
+//go:fix inline
+func NewCNNArithmeticGradientState() MPSCNNArithmeticGradientState {
+	return NewMPSCNNArithmeticGradientState()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSState/init(device:bufferSize:)
-func NewCNNArithmeticGradientStateWithDeviceBufferSize(device metal.MTLDevice, bufferSize uintptr) MPSCNNArithmeticGradientState {
+func NewMPSCNNArithmeticGradientStateWithDeviceBufferSize(device metal.MTLDevice, bufferSize uintptr) MPSCNNArithmeticGradientState {
 	instance := getMPSCNNArithmeticGradientStateClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:bufferSize:"), device, bufferSize)
 	return MPSCNNArithmeticGradientStateFromID(rv)
 }
 
+// Deprecated: Use [NewMPSCNNArithmeticGradientStateWithDeviceBufferSize] instead.
+//
+//go:fix inline
+func NewCNNArithmeticGradientStateWithDeviceBufferSize(device metal.MTLDevice, bufferSize uintptr) MPSCNNArithmeticGradientState {
+	return NewMPSCNNArithmeticGradientStateWithDeviceBufferSize(device, bufferSize)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSState/init(device:resourceList:)
-func NewCNNArithmeticGradientStateWithDeviceResourceList(device metal.MTLDevice, resourceList IMPSStateResourceList) MPSCNNArithmeticGradientState {
+func NewMPSCNNArithmeticGradientStateWithDeviceResourceList(device metal.MTLDevice, resourceList IMPSStateResourceList) MPSCNNArithmeticGradientState {
 	instance := getMPSCNNArithmeticGradientStateClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:resourceList:"), device, resourceList)
 	return MPSCNNArithmeticGradientStateFromID(rv)
 }
 
+// Deprecated: Use [NewMPSCNNArithmeticGradientStateWithDeviceResourceList] instead.
+//
+//go:fix inline
+func NewCNNArithmeticGradientStateWithDeviceResourceList(device metal.MTLDevice, resourceList IMPSStateResourceList) MPSCNNArithmeticGradientState {
+	return NewMPSCNNArithmeticGradientStateWithDeviceResourceList(device, resourceList)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSState/init(device:textureDescriptor:)
-func NewCNNArithmeticGradientStateWithDeviceTextureDescriptor(device metal.MTLDevice, descriptor metal.MTLTextureDescriptor) MPSCNNArithmeticGradientState {
+func NewMPSCNNArithmeticGradientStateWithDeviceTextureDescriptor(device metal.MTLDevice, descriptor metal.MTLTextureDescriptor) MPSCNNArithmeticGradientState {
 	instance := getMPSCNNArithmeticGradientStateClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:textureDescriptor:"), device, descriptor)
 	return MPSCNNArithmeticGradientStateFromID(rv)
 }
 
+// Deprecated: Use [NewMPSCNNArithmeticGradientStateWithDeviceTextureDescriptor] instead.
+//
+//go:fix inline
+func NewCNNArithmeticGradientStateWithDeviceTextureDescriptor(device metal.MTLDevice, descriptor metal.MTLTextureDescriptor) MPSCNNArithmeticGradientState {
+	return NewMPSCNNArithmeticGradientStateWithDeviceTextureDescriptor(device, descriptor)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSState/init(resource:)
-func NewCNNArithmeticGradientStateWithResource(resource metal.MTLResource) MPSCNNArithmeticGradientState {
+func NewMPSCNNArithmeticGradientStateWithResource(resource metal.MTLResource) MPSCNNArithmeticGradientState {
 	instance := getMPSCNNArithmeticGradientStateClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithResource:"), resource)
 	return MPSCNNArithmeticGradientStateFromID(rv)
 }
 
+// Deprecated: Use [NewMPSCNNArithmeticGradientStateWithResource] instead.
+//
+//go:fix inline
+func NewCNNArithmeticGradientStateWithResource(resource metal.MTLResource) MPSCNNArithmeticGradientState {
+	return NewMPSCNNArithmeticGradientStateWithResource(resource)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSState/init(resources:)
-func NewCNNArithmeticGradientStateWithResources(resources []objectivec.IObject) MPSCNNArithmeticGradientState {
+func NewMPSCNNArithmeticGradientStateWithResources(resources []objectivec.IObject) MPSCNNArithmeticGradientState {
 	instance := getMPSCNNArithmeticGradientStateClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithResources:"), objectivec.IObjectSliceToNSArray(resources))
 	return MPSCNNArithmeticGradientStateFromID(rv)
+}
+
+// Deprecated: Use [NewMPSCNNArithmeticGradientStateWithResources] instead.
+//
+//go:fix inline
+func NewCNNArithmeticGradientStateWithResources(resources []objectivec.IObject) MPSCNNArithmeticGradientState {
+	return NewMPSCNNArithmeticGradientStateWithResources(resources)
 }

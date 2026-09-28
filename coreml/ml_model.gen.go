@@ -180,6 +180,13 @@ func NewMLModel() MLModel {
 	return rv
 }
 
+// Deprecated: Use [NewMLModel] instead.
+//
+//go:fix inline
+func NewModel() MLModel {
+	return NewMLModel()
+}
+
 // Creates a Core ML model instance from a compiled model file and a custom
 // configuration.
 //
@@ -207,7 +214,7 @@ func NewMLModel() MLModel {
 //
 // [Downloading and Compiling a Model on the User’s Device]: https://developer.apple.com/documentation/CoreML/downloading-and-compiling-a-model-on-the-user-s-device
 // [Integrating a Core ML Model into Your App]: https://developer.apple.com/documentation/CoreML/integrating-a-core-ml-model-into-your-app
-func NewModelWithContentsOfURLConfigurationError(url foundation.NSURL, configuration IMLModelConfiguration) (MLModel, error) {
+func NewMLModelWithContentsOfURLConfigurationError(url foundation.NSURL, configuration IMLModelConfiguration) (MLModel, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](objc.ID(getMLModelClass().class), objc.Sel("modelWithContentsOfURL:configuration:error:"), url, configuration, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
@@ -218,6 +225,13 @@ func NewModelWithContentsOfURLConfigurationError(url foundation.NSURL, configura
 		return MLModel{}, objc.ErrInitFailed
 	}
 	return MLModelFromID(rv), nil
+}
+
+// Deprecated: Use [NewMLModelWithContentsOfURLConfigurationError] instead.
+//
+//go:fix inline
+func NewModelWithContentsOfURLConfigurationError(url foundation.NSURL, configuration IMLModelConfiguration) (MLModel, error) {
+	return NewMLModelWithContentsOfURLConfigurationError(url, configuration)
 }
 
 // Creates a Core ML model instance from a compiled model file.
@@ -244,7 +258,7 @@ func NewModelWithContentsOfURLConfigurationError(url foundation.NSURL, configura
 //
 // [Downloading and Compiling a Model on the User’s Device]: https://developer.apple.com/documentation/CoreML/downloading-and-compiling-a-model-on-the-user-s-device
 // [Integrating a Core ML Model into Your App]: https://developer.apple.com/documentation/CoreML/integrating-a-core-ml-model-into-your-app
-func NewModelWithContentsOfURLError(url foundation.NSURL) (MLModel, error) {
+func NewMLModelWithContentsOfURLError(url foundation.NSURL) (MLModel, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](objc.ID(getMLModelClass().class), objc.Sel("modelWithContentsOfURL:error:"), url, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
@@ -255,6 +269,13 @@ func NewModelWithContentsOfURLError(url foundation.NSURL) (MLModel, error) {
 		return MLModel{}, objc.ErrInitFailed
 	}
 	return MLModelFromID(rv), nil
+}
+
+// Deprecated: Use [NewMLModelWithContentsOfURLError] instead.
+//
+//go:fix inline
+func NewModelWithContentsOfURLError(url foundation.NSURL) (MLModel, error) {
+	return NewMLModelWithContentsOfURLError(url)
 }
 
 // Generates a prediction from the feature values within the input feature

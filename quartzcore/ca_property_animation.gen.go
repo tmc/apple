@@ -142,11 +142,25 @@ func NewCAPropertyAnimation() CAPropertyAnimation {
 	return rv
 }
 
+// Deprecated: Use [NewCAPropertyAnimation] instead.
+//
+//go:fix inline
+func NewPropertyAnimation() CAPropertyAnimation {
+	return NewCAPropertyAnimation()
+}
+
 // See: https://developer.apple.com/documentation/QuartzCore/CAAnimation/init(coder:)
-func NewPropertyAnimationWithCoder(coder foundation.INSCoder) CAPropertyAnimation {
+func NewCAPropertyAnimationWithCoder(coder foundation.INSCoder) CAPropertyAnimation {
 	instance := getCAPropertyAnimationClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return CAPropertyAnimationFromID(rv)
+}
+
+// Deprecated: Use [NewCAPropertyAnimationWithCoder] instead.
+//
+//go:fix inline
+func NewPropertyAnimationWithCoder(coder foundation.INSCoder) CAPropertyAnimation {
+	return NewCAPropertyAnimationWithCoder(coder)
 }
 
 // Creates and returns an [CAPropertyAnimation] instance for the specified key
@@ -159,9 +173,16 @@ func NewPropertyAnimationWithCoder(coder foundation.INSCoder) CAPropertyAnimatio
 // A new instance of [CAPropertyAnimation] with the key path set to `keyPath`.
 //
 // See: https://developer.apple.com/documentation/QuartzCore/CAPropertyAnimation/init(keyPath:)
-func NewPropertyAnimationWithKeyPath(path string) CAPropertyAnimation {
+func NewCAPropertyAnimationWithKeyPath(path string) CAPropertyAnimation {
 	rv := objc.Send[objc.ID](objc.ID(getCAPropertyAnimationClass().class), objc.Sel("animationWithKeyPath:"), objc.String(path))
 	return CAPropertyAnimationFromID(rv)
+}
+
+// Deprecated: Use [NewCAPropertyAnimationWithKeyPath] instead.
+//
+//go:fix inline
+func NewPropertyAnimationWithKeyPath(path string) CAPropertyAnimation {
+	return NewCAPropertyAnimationWithKeyPath(path)
 }
 
 // Specifies the key path the receiver animates.

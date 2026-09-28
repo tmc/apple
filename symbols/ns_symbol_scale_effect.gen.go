@@ -108,6 +108,13 @@ func NewNSSymbolScaleEffect() NSSymbolScaleEffect {
 	return rv
 }
 
+// Deprecated: Use [NewNSSymbolScaleEffect] instead.
+//
+//go:fix inline
+func NewSymbolScaleEffect() NSSymbolScaleEffect {
+	return NewNSSymbolScaleEffect()
+}
+
 // An effect that scales each layer separately.
 //
 // # Return Value

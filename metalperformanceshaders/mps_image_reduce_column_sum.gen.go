@@ -86,23 +86,51 @@ func NewMPSImageReduceColumnSum() MPSImageReduceColumnSum {
 	return rv
 }
 
+// Deprecated: Use [NewMPSImageReduceColumnSum] instead.
+//
+//go:fix inline
+func NewImageReduceColumnSum() MPSImageReduceColumnSum {
+	return NewMPSImageReduceColumnSum()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
-func NewImageReduceColumnSumWithCoder(aDecoder foundation.INSCoder) MPSImageReduceColumnSum {
+func NewMPSImageReduceColumnSumWithCoder(aDecoder foundation.INSCoder) MPSImageReduceColumnSum {
 	instance := getMPSImageReduceColumnSumClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), aDecoder)
 	return MPSImageReduceColumnSumFromID(rv)
 }
 
+// Deprecated: Use [NewMPSImageReduceColumnSumWithCoder] instead.
+//
+//go:fix inline
+func NewImageReduceColumnSumWithCoder(aDecoder foundation.INSCoder) MPSImageReduceColumnSum {
+	return NewMPSImageReduceColumnSumWithCoder(aDecoder)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSUnaryImageKernel/init(coder:device:)
-func NewImageReduceColumnSumWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSImageReduceColumnSum {
+func NewMPSImageReduceColumnSumWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSImageReduceColumnSum {
 	instance := getMPSImageReduceColumnSumClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:device:"), aDecoder, device)
 	return MPSImageReduceColumnSumFromID(rv)
 }
 
+// Deprecated: Use [NewMPSImageReduceColumnSumWithCoderDevice] instead.
+//
+//go:fix inline
+func NewImageReduceColumnSumWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSImageReduceColumnSum {
+	return NewMPSImageReduceColumnSumWithCoderDevice(aDecoder, device)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSImageReduceColumnSum/init(device:)
-func NewImageReduceColumnSumWithDevice(device metal.MTLDevice) MPSImageReduceColumnSum {
+func NewMPSImageReduceColumnSumWithDevice(device metal.MTLDevice) MPSImageReduceColumnSum {
 	instance := getMPSImageReduceColumnSumClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:"), device)
 	return MPSImageReduceColumnSumFromID(rv)
+}
+
+// Deprecated: Use [NewMPSImageReduceColumnSumWithDevice] instead.
+//
+//go:fix inline
+func NewImageReduceColumnSumWithDevice(device metal.MTLDevice) MPSImageReduceColumnSum {
+	return NewMPSImageReduceColumnSumWithDevice(device)
 }

@@ -130,6 +130,13 @@ func NewCAScrollLayer() CAScrollLayer {
 	return rv
 }
 
+// Deprecated: Use [NewCAScrollLayer] instead.
+//
+//go:fix inline
+func NewScrollLayer() CAScrollLayer {
+	return NewCAScrollLayer()
+}
+
 // Override to copy or initialize custom fields of the specified layer.
 //
 // layer: The layer from which custom fields should be copied.
@@ -153,10 +160,17 @@ func NewCAScrollLayer() CAScrollLayer {
 // presentation layer.
 //
 // See: https://developer.apple.com/documentation/QuartzCore/CALayer/init(layer:)
-func NewScrollLayerWithLayer(layer objectivec.IObject) CAScrollLayer {
+func NewCAScrollLayerWithLayer(layer objectivec.IObject) CAScrollLayer {
 	instance := getCAScrollLayerClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithLayer:"), layer)
 	return CAScrollLayerFromID(rv)
+}
+
+// Deprecated: Use [NewCAScrollLayerWithLayer] instead.
+//
+//go:fix inline
+func NewScrollLayerWithLayer(layer objectivec.IObject) CAScrollLayer {
+	return NewCAScrollLayerWithLayer(layer)
 }
 
 // Changes the origin of the receiver to the specified point.

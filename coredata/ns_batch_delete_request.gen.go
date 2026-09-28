@@ -158,15 +158,29 @@ func NewNSBatchDeleteRequest() NSBatchDeleteRequest {
 	return rv
 }
 
+// Deprecated: Use [NewNSBatchDeleteRequest] instead.
+//
+//go:fix inline
+func NewBatchDeleteRequest() NSBatchDeleteRequest {
+	return NewNSBatchDeleteRequest()
+}
+
 // Creates a request that deletes the results of the specified fetch request.
 //
 // fetch: The fetch request that identifies the managed objects to delete.
 //
 // See: https://developer.apple.com/documentation/CoreData/NSBatchDeleteRequest/init(fetchRequest:)
-func NewBatchDeleteRequestWithFetchRequest(fetch INSFetchRequest) NSBatchDeleteRequest {
+func NewNSBatchDeleteRequestWithFetchRequest(fetch INSFetchRequest) NSBatchDeleteRequest {
 	instance := getNSBatchDeleteRequestClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithFetchRequest:"), fetch)
 	return NSBatchDeleteRequestFromID(rv)
+}
+
+// Deprecated: Use [NewNSBatchDeleteRequestWithFetchRequest] instead.
+//
+//go:fix inline
+func NewBatchDeleteRequestWithFetchRequest(fetch INSFetchRequest) NSBatchDeleteRequest {
+	return NewNSBatchDeleteRequestWithFetchRequest(fetch)
 }
 
 // Creates a request that deletes the managed objects with the specified
@@ -177,10 +191,17 @@ func NewBatchDeleteRequestWithFetchRequest(fetch INSFetchRequest) NSBatchDeleteR
 // # Discussion
 //
 // See: https://developer.apple.com/documentation/CoreData/NSBatchDeleteRequest/init(objectIDs:)
-func NewBatchDeleteRequestWithObjectIDs(objects []NSManagedObjectID) NSBatchDeleteRequest {
+func NewNSBatchDeleteRequestWithObjectIDs(objects []NSManagedObjectID) NSBatchDeleteRequest {
 	instance := getNSBatchDeleteRequestClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithObjectIDs:"), objectivec.IObjectSliceToNSArray(objects))
 	return NSBatchDeleteRequestFromID(rv)
+}
+
+// Deprecated: Use [NewNSBatchDeleteRequestWithObjectIDs] instead.
+//
+//go:fix inline
+func NewBatchDeleteRequestWithObjectIDs(objects []NSManagedObjectID) NSBatchDeleteRequest {
+	return NewNSBatchDeleteRequestWithObjectIDs(objects)
 }
 
 // Creates a request that deletes the results of the specified fetch request.

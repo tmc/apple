@@ -135,11 +135,25 @@ func NewMPSCNNSpatialNormalizationGradientNode() MPSCNNSpatialNormalizationGradi
 	return rv
 }
 
+// Deprecated: Use [NewMPSCNNSpatialNormalizationGradientNode] instead.
+//
+//go:fix inline
+func NewCNNSpatialNormalizationGradientNode() MPSCNNSpatialNormalizationGradientNode {
+	return NewMPSCNNSpatialNormalizationGradientNode()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNSpatialNormalizationGradientNode/init(sourceGradient:sourceImage:gradientState:kernelSize:)
-func NewCNNSpatialNormalizationGradientNodeWithSourceGradientSourceImageGradientStateKernelSize(sourceGradient IMPSNNImageNode, sourceImage IMPSNNImageNode, gradientState IMPSNNGradientStateNode, kernelSize uint) MPSCNNSpatialNormalizationGradientNode {
+func NewMPSCNNSpatialNormalizationGradientNodeWithSourceGradientSourceImageGradientStateKernelSize(sourceGradient IMPSNNImageNode, sourceImage IMPSNNImageNode, gradientState IMPSNNGradientStateNode, kernelSize uint) MPSCNNSpatialNormalizationGradientNode {
 	instance := getMPSCNNSpatialNormalizationGradientNodeClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithSourceGradient:sourceImage:gradientState:kernelSize:"), sourceGradient, sourceImage, gradientState, kernelSize)
 	return MPSCNNSpatialNormalizationGradientNodeFromID(rv)
+}
+
+// Deprecated: Use [NewMPSCNNSpatialNormalizationGradientNodeWithSourceGradientSourceImageGradientStateKernelSize] instead.
+//
+//go:fix inline
+func NewCNNSpatialNormalizationGradientNodeWithSourceGradientSourceImageGradientStateKernelSize(sourceGradient IMPSNNImageNode, sourceImage IMPSNNImageNode, gradientState IMPSNNGradientStateNode, kernelSize uint) MPSCNNSpatialNormalizationGradientNode {
+	return NewMPSCNNSpatialNormalizationGradientNodeWithSourceGradientSourceImageGradientStateKernelSize(sourceGradient, sourceImage, gradientState, kernelSize)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNSpatialNormalizationGradientNode/init(sourceGradient:sourceImage:gradientState:kernelSize:)

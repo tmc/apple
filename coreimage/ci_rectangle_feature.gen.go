@@ -131,6 +131,13 @@ func NewCIRectangleFeature() CIRectangleFeature {
 	return rv
 }
 
+// Deprecated: Use [NewCIRectangleFeature] instead.
+//
+//go:fix inline
+func NewRectangleFeature() CIRectangleFeature {
+	return NewCIRectangleFeature()
+}
+
 // The lower-left corner of the detected rectangle, in image coordinates.
 //
 // See: https://developer.apple.com/documentation/CoreImage/CIRectangleFeature/bottomLeft-swift.property

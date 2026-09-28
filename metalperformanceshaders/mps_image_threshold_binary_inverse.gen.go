@@ -134,25 +134,53 @@ func NewMPSImageThresholdBinaryInverse() MPSImageThresholdBinaryInverse {
 	return rv
 }
 
+// Deprecated: Use [NewMPSImageThresholdBinaryInverse] instead.
+//
+//go:fix inline
+func NewImageThresholdBinaryInverse() MPSImageThresholdBinaryInverse {
+	return NewMPSImageThresholdBinaryInverse()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
-func NewImageThresholdBinaryInverseWithCoder(aDecoder foundation.INSCoder) MPSImageThresholdBinaryInverse {
+func NewMPSImageThresholdBinaryInverseWithCoder(aDecoder foundation.INSCoder) MPSImageThresholdBinaryInverse {
 	instance := getMPSImageThresholdBinaryInverseClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), aDecoder)
 	return MPSImageThresholdBinaryInverseFromID(rv)
 }
 
+// Deprecated: Use [NewMPSImageThresholdBinaryInverseWithCoder] instead.
+//
+//go:fix inline
+func NewImageThresholdBinaryInverseWithCoder(aDecoder foundation.INSCoder) MPSImageThresholdBinaryInverse {
+	return NewMPSImageThresholdBinaryInverseWithCoder(aDecoder)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSImageThresholdBinaryInverse/init(coder:device:)
-func NewImageThresholdBinaryInverseWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSImageThresholdBinaryInverse {
+func NewMPSImageThresholdBinaryInverseWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSImageThresholdBinaryInverse {
 	instance := getMPSImageThresholdBinaryInverseClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:device:"), aDecoder, device)
 	return MPSImageThresholdBinaryInverseFromID(rv)
 }
 
+// Deprecated: Use [NewMPSImageThresholdBinaryInverseWithCoderDevice] instead.
+//
+//go:fix inline
+func NewImageThresholdBinaryInverseWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSImageThresholdBinaryInverse {
+	return NewMPSImageThresholdBinaryInverseWithCoderDevice(aDecoder, device)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSUnaryImageKernel/init(device:)
-func NewImageThresholdBinaryInverseWithDevice(device metal.MTLDevice) MPSImageThresholdBinaryInverse {
+func NewMPSImageThresholdBinaryInverseWithDevice(device metal.MTLDevice) MPSImageThresholdBinaryInverse {
 	instance := getMPSImageThresholdBinaryInverseClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:"), device)
 	return MPSImageThresholdBinaryInverseFromID(rv)
+}
+
+// Deprecated: Use [NewMPSImageThresholdBinaryInverseWithDevice] instead.
+//
+//go:fix inline
+func NewImageThresholdBinaryInverseWithDevice(device metal.MTLDevice) MPSImageThresholdBinaryInverse {
+	return NewMPSImageThresholdBinaryInverseWithDevice(device)
 }
 
 // Initializes the kernel.
@@ -171,10 +199,17 @@ func NewImageThresholdBinaryInverseWithDevice(device metal.MTLDevice) MPSImageTh
 // An initialized kernel object.
 //
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSImageThresholdBinaryInverse/init(device:thresholdValue:maximumValue:linearGrayColorTransform:)
-func NewImageThresholdBinaryInverseWithDeviceThresholdValueMaximumValueLinearGrayColorTransform(device metal.MTLDevice, thresholdValue float32, maximumValue float32, transform *float32) MPSImageThresholdBinaryInverse {
+func NewMPSImageThresholdBinaryInverseWithDeviceThresholdValueMaximumValueLinearGrayColorTransform(device metal.MTLDevice, thresholdValue float32, maximumValue float32, transform *float32) MPSImageThresholdBinaryInverse {
 	instance := getMPSImageThresholdBinaryInverseClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:thresholdValue:maximumValue:linearGrayColorTransform:"), device, thresholdValue, maximumValue, transform)
 	return MPSImageThresholdBinaryInverseFromID(rv)
+}
+
+// Deprecated: Use [NewMPSImageThresholdBinaryInverseWithDeviceThresholdValueMaximumValueLinearGrayColorTransform] instead.
+//
+//go:fix inline
+func NewImageThresholdBinaryInverseWithDeviceThresholdValueMaximumValueLinearGrayColorTransform(device metal.MTLDevice, thresholdValue float32, maximumValue float32, transform *float32) MPSImageThresholdBinaryInverse {
+	return NewMPSImageThresholdBinaryInverseWithDeviceThresholdValueMaximumValueLinearGrayColorTransform(device, thresholdValue, maximumValue, transform)
 }
 
 // Initializes the kernel.

@@ -149,7 +149,6 @@ import (
 // shared cache as bundles.
 var frameworkPaths = []string{
 	"/System/Library/Frameworks/Network.framework/Network",
-	"/usr/lib/libNetwork.dylib",
 }
 
 // frameworkHandle is the handle to the loaded framework.

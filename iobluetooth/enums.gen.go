@@ -3506,21 +3506,21 @@ func (e KBluetoothDeviceClassMinor) String() string {
 
 const KBluetoothDeviceNameMaxLength uint32 = 248
 
-type KBluetoothDontAllowRoleSwitch uint32
+type KBluetoothDontAllowRoleSwitchConstants uint32
 
 const (
-	KBluetoothAllowRoleSwitch          KBluetoothDontAllowRoleSwitch = 0x1
-	KBluetoothDontAllowRoleSwitchValue KBluetoothDontAllowRoleSwitch = 0
+	KBluetoothAllowRoleSwitch     KBluetoothDontAllowRoleSwitchConstants = 0x1
+	KBluetoothDontAllowRoleSwitch KBluetoothDontAllowRoleSwitchConstants = 0
 )
 
-func (e KBluetoothDontAllowRoleSwitch) String() string {
+func (e KBluetoothDontAllowRoleSwitchConstants) String() string {
 	switch e {
 	case KBluetoothAllowRoleSwitch:
 		return "KBluetoothAllowRoleSwitch"
-	case KBluetoothDontAllowRoleSwitchValue:
-		return "KBluetoothDontAllowRoleSwitchValue"
+	case KBluetoothDontAllowRoleSwitch:
+		return "KBluetoothDontAllowRoleSwitch"
 	default:
-		return fmt.Sprintf("KBluetoothDontAllowRoleSwitch(%d)", e)
+		return fmt.Sprintf("KBluetoothDontAllowRoleSwitchConstants(%d)", e)
 	}
 }
 
@@ -3640,20 +3640,20 @@ func (e KBluetoothGAPAppearance) String() string {
 	}
 }
 
-type KBluetoothGeneralInquiryAccessCodeIndex uint32
+type KBluetoothGeneralInquiryAccessCodeIndexConstants uint32
 
 const (
-	KBluetoothGeneralInquiryAccessCodeIndexValue KBluetoothGeneralInquiryAccessCodeIndex = 0
-	KBluetoothGeneralInquiryAccessCodeLAPValue   KBluetoothGeneralInquiryAccessCodeIndex = 0x9e8b33
-	KBluetoothLimitedInquiryAccessCodeEnd        KBluetoothGeneralInquiryAccessCodeIndex = 10390273
-	KBluetoothLimitedInquiryAccessCodeIndex      KBluetoothGeneralInquiryAccessCodeIndex = 1
-	KBluetoothLimitedInquiryAccessCodeLAPValue   KBluetoothGeneralInquiryAccessCodeIndex = 0x9e8b00
+	KBluetoothGeneralInquiryAccessCodeIndex    KBluetoothGeneralInquiryAccessCodeIndexConstants = 0
+	KBluetoothGeneralInquiryAccessCodeLAPValue KBluetoothGeneralInquiryAccessCodeIndexConstants = 0x9e8b33
+	KBluetoothLimitedInquiryAccessCodeEnd      KBluetoothGeneralInquiryAccessCodeIndexConstants = 10390273
+	KBluetoothLimitedInquiryAccessCodeIndex    KBluetoothGeneralInquiryAccessCodeIndexConstants = 1
+	KBluetoothLimitedInquiryAccessCodeLAPValue KBluetoothGeneralInquiryAccessCodeIndexConstants = 0x9e8b00
 )
 
-func (e KBluetoothGeneralInquiryAccessCodeIndex) String() string {
+func (e KBluetoothGeneralInquiryAccessCodeIndexConstants) String() string {
 	switch e {
-	case KBluetoothGeneralInquiryAccessCodeIndexValue:
-		return "KBluetoothGeneralInquiryAccessCodeIndexValue"
+	case KBluetoothGeneralInquiryAccessCodeIndex:
+		return "KBluetoothGeneralInquiryAccessCodeIndex"
 	case KBluetoothGeneralInquiryAccessCodeLAPValue:
 		return "KBluetoothGeneralInquiryAccessCodeLAPValue"
 	case KBluetoothLimitedInquiryAccessCodeEnd:
@@ -3663,28 +3663,28 @@ func (e KBluetoothGeneralInquiryAccessCodeIndex) String() string {
 	case KBluetoothLimitedInquiryAccessCodeLAPValue:
 		return "KBluetoothLimitedInquiryAccessCodeLAPValue"
 	default:
-		return fmt.Sprintf("KBluetoothGeneralInquiryAccessCodeIndex(%d)", e)
+		return fmt.Sprintf("KBluetoothGeneralInquiryAccessCodeIndexConstants(%d)", e)
 	}
 }
 
-type KBluetoothHCICommandPacketHeaderSize uint32
+type KBluetoothHCICommandPacketHeaderSizeConstants uint32
 
 const (
-	KBluetoothHCICommandPacketHeaderSizeValue KBluetoothHCICommandPacketHeaderSize = 3
-	KBluetoothHCICommandPacketMaxDataSize     KBluetoothHCICommandPacketHeaderSize = 255
-	KBluetoothHCIDataPacketHeaderSize         KBluetoothHCICommandPacketHeaderSize = 4
-	KBluetoothHCIDataPacketMaxDataSize        KBluetoothHCICommandPacketHeaderSize = 65535
-	KBluetoothHCIEventPacketHeaderSize        KBluetoothHCICommandPacketHeaderSize = 2
-	KBluetoothHCIEventPacketMaxDataSize       KBluetoothHCICommandPacketHeaderSize = 255
-	KBluetoothHCIMaxCommandPacketSize         KBluetoothHCICommandPacketHeaderSize = 258
-	KBluetoothHCIMaxDataPacketSize            KBluetoothHCICommandPacketHeaderSize = 65539
-	KBluetoothHCIMaxEventPacketSize           KBluetoothHCICommandPacketHeaderSize = 257
+	KBluetoothHCICommandPacketHeaderSize  KBluetoothHCICommandPacketHeaderSizeConstants = 3
+	KBluetoothHCICommandPacketMaxDataSize KBluetoothHCICommandPacketHeaderSizeConstants = 255
+	KBluetoothHCIDataPacketHeaderSize     KBluetoothHCICommandPacketHeaderSizeConstants = 4
+	KBluetoothHCIDataPacketMaxDataSize    KBluetoothHCICommandPacketHeaderSizeConstants = 65535
+	KBluetoothHCIEventPacketHeaderSize    KBluetoothHCICommandPacketHeaderSizeConstants = 2
+	KBluetoothHCIEventPacketMaxDataSize   KBluetoothHCICommandPacketHeaderSizeConstants = 255
+	KBluetoothHCIMaxCommandPacketSize     KBluetoothHCICommandPacketHeaderSizeConstants = 258
+	KBluetoothHCIMaxDataPacketSize        KBluetoothHCICommandPacketHeaderSizeConstants = 65539
+	KBluetoothHCIMaxEventPacketSize       KBluetoothHCICommandPacketHeaderSizeConstants = 257
 )
 
-func (e KBluetoothHCICommandPacketHeaderSize) String() string {
+func (e KBluetoothHCICommandPacketHeaderSizeConstants) String() string {
 	switch e {
-	case KBluetoothHCICommandPacketHeaderSizeValue:
-		return "KBluetoothHCICommandPacketHeaderSizeValue"
+	case KBluetoothHCICommandPacketHeaderSize:
+		return "KBluetoothHCICommandPacketHeaderSize"
 	case KBluetoothHCICommandPacketMaxDataSize:
 		return "KBluetoothHCICommandPacketMaxDataSize"
 	case KBluetoothHCIDataPacketHeaderSize:
@@ -3700,7 +3700,7 @@ func (e KBluetoothHCICommandPacketHeaderSize) String() string {
 	case KBluetoothHCIMaxEventPacketSize:
 		return "KBluetoothHCIMaxEventPacketSize"
 	default:
-		return fmt.Sprintf("KBluetoothHCICommandPacketHeaderSize(%d)", e)
+		return fmt.Sprintf("KBluetoothHCICommandPacketHeaderSizeConstants(%d)", e)
 	}
 }
 
@@ -3930,100 +3930,100 @@ func (e KBluetoothHCIError) String() string {
 
 const KBluetoothHCIErrorPowerIsOFF uint32 = 65
 
-type KBluetoothHCIEventInquiryComplete uint32
+type KBluetoothHCIEventInquiryCompleteConstants uint32
 
 const (
-	KBluetoothHCIEventAMPReceiverReport                       KBluetoothHCIEventInquiryComplete = 0x4b
-	KBluetoothHCIEventAMPStartTest                            KBluetoothHCIEventInquiryComplete = 0x49
-	KBluetoothHCIEventAMPStatusChange                         KBluetoothHCIEventInquiryComplete = 0x4d
-	KBluetoothHCIEventAMPTestEnd                              KBluetoothHCIEventInquiryComplete = 0x4a
-	KBluetoothHCIEventAuthenticationComplete                  KBluetoothHCIEventInquiryComplete = 0x6
-	KBluetoothHCIEventChangeConnectionLinkKeyComplete         KBluetoothHCIEventInquiryComplete = 0x9
-	KBluetoothHCIEventChannelSelected                         KBluetoothHCIEventInquiryComplete = 0x41
-	KBluetoothHCIEventCommandComplete                         KBluetoothHCIEventInquiryComplete = 0xe
-	KBluetoothHCIEventCommandStatus                           KBluetoothHCIEventInquiryComplete = 0xf
-	KBluetoothHCIEventConnectionComplete                      KBluetoothHCIEventInquiryComplete = 0x3
-	KBluetoothHCIEventConnectionPacketType                    KBluetoothHCIEventInquiryComplete = 0x1d
-	KBluetoothHCIEventConnectionRequest                       KBluetoothHCIEventInquiryComplete = 0x4
-	KBluetoothHCIEventDataBufferOverflow                      KBluetoothHCIEventInquiryComplete = 0x1a
-	KBluetoothHCIEventDisconnectionComplete                   KBluetoothHCIEventInquiryComplete = 0x5
-	KBluetoothHCIEventDisconnectionLogicalLinkComplete        KBluetoothHCIEventInquiryComplete = 0x46
-	KBluetoothHCIEventDisconnectionPhysicalLinkComplete       KBluetoothHCIEventInquiryComplete = 0x42
-	KBluetoothHCIEventEncryptionChange                        KBluetoothHCIEventInquiryComplete = 0x8
-	KBluetoothHCIEventEncryptionKeyRefreshComplete            KBluetoothHCIEventInquiryComplete = 0x30
-	KBluetoothHCIEventEnhancedFlushComplete                   KBluetoothHCIEventInquiryComplete = 0x39
-	KBluetoothHCIEventExtendedInquiryResult                   KBluetoothHCIEventInquiryComplete = 0x2f
-	KBluetoothHCIEventFlowSpecModifyComplete                  KBluetoothHCIEventInquiryComplete = 0x47
-	KBluetoothHCIEventFlowSpecificationComplete               KBluetoothHCIEventInquiryComplete = 0x21
-	KBluetoothHCIEventFlushOccurred                           KBluetoothHCIEventInquiryComplete = 0x11
-	KBluetoothHCIEventHardwareError                           KBluetoothHCIEventInquiryComplete = 0x10
-	KBluetoothHCIEventIOCapabilityRequest                     KBluetoothHCIEventInquiryComplete = 0x31
-	KBluetoothHCIEventIOCapabilityResponse                    KBluetoothHCIEventInquiryComplete = 0x32
-	KBluetoothHCIEventInquiryCompleteValue                    KBluetoothHCIEventInquiryComplete = 0x1
-	KBluetoothHCIEventInquiryResult                           KBluetoothHCIEventInquiryComplete = 0x2
-	KBluetoothHCIEventInquiryResultWithRSSI                   KBluetoothHCIEventInquiryComplete = 0x22
-	KBluetoothHCIEventKeypressNotification                    KBluetoothHCIEventInquiryComplete = 0x3c
-	KBluetoothHCIEventLEMetaEvent                             KBluetoothHCIEventInquiryComplete = 0x3e
-	KBluetoothHCIEventLinkKeyNotification                     KBluetoothHCIEventInquiryComplete = 0x18
-	KBluetoothHCIEventLinkKeyRequest                          KBluetoothHCIEventInquiryComplete = 0x17
-	KBluetoothHCIEventLinkSupervisionTimeoutChanged           KBluetoothHCIEventInquiryComplete = 0x38
-	KBluetoothHCIEventLogicalLinkComplete                     KBluetoothHCIEventInquiryComplete = 0x45
-	KBluetoothHCIEventLogoTesting                             KBluetoothHCIEventInquiryComplete = 0xfe
-	KBluetoothHCIEventLoopbackCommand                         KBluetoothHCIEventInquiryComplete = 0x19
-	KBluetoothHCIEventMasterLinkKeyComplete                   KBluetoothHCIEventInquiryComplete = 0xa
-	KBluetoothHCIEventMaxSlotsChange                          KBluetoothHCIEventInquiryComplete = 0x1b
-	KBluetoothHCIEventModeChange                              KBluetoothHCIEventInquiryComplete = 0x14
-	KBluetoothHCIEventNumberOfCompletedDataBlocks             KBluetoothHCIEventInquiryComplete = 0x48
-	KBluetoothHCIEventNumberOfCompletedPackets                KBluetoothHCIEventInquiryComplete = 0x13
-	KBluetoothHCIEventPINCodeRequest                          KBluetoothHCIEventInquiryComplete = 0x16
-	KBluetoothHCIEventPageScanModeChange                      KBluetoothHCIEventInquiryComplete = 0x1f
-	KBluetoothHCIEventPageScanRepetitionModeChange            KBluetoothHCIEventInquiryComplete = 0x20
-	KBluetoothHCIEventPhysicalLinkComplete                    KBluetoothHCIEventInquiryComplete = 0x40
-	KBluetoothHCIEventPhysicalLinkLossEarlyWarning            KBluetoothHCIEventInquiryComplete = 0x43
-	KBluetoothHCIEventPhysicalLinkRecovery                    KBluetoothHCIEventInquiryComplete = 0x44
-	KBluetoothHCIEventQoSSetupComplete                        KBluetoothHCIEventInquiryComplete = 0xd
-	KBluetoothHCIEventQoSViolation                            KBluetoothHCIEventInquiryComplete = 0x1e
-	KBluetoothHCIEventReadClockOffsetComplete                 KBluetoothHCIEventInquiryComplete = 0x1c
-	KBluetoothHCIEventReadRemoteExtendedFeaturesComplete      KBluetoothHCIEventInquiryComplete = 0x23
-	KBluetoothHCIEventReadRemoteSupportedFeaturesComplete     KBluetoothHCIEventInquiryComplete = 0xb
-	KBluetoothHCIEventReadRemoteVersionInformationComplete    KBluetoothHCIEventInquiryComplete = 0xc
-	KBluetoothHCIEventRemoteHostSupportedFeaturesNotification KBluetoothHCIEventInquiryComplete = 0x3d
-	KBluetoothHCIEventRemoteNameRequestComplete               KBluetoothHCIEventInquiryComplete = 0x7
-	KBluetoothHCIEventRemoteOOBDataRequest                    KBluetoothHCIEventInquiryComplete = 0x35
-	KBluetoothHCIEventReturnLinkKeys                          KBluetoothHCIEventInquiryComplete = 0x15
-	KBluetoothHCIEventRoleChange                              KBluetoothHCIEventInquiryComplete = 0x12
-	KBluetoothHCIEventShortRangeModeChangeComplete            KBluetoothHCIEventInquiryComplete = 0x4c
-	KBluetoothHCIEventSimplePairingComplete                   KBluetoothHCIEventInquiryComplete = 0x36
-	KBluetoothHCIEventSniffSubrating                          KBluetoothHCIEventInquiryComplete = 0x2e
-	KBluetoothHCIEventSynchronousConnectionChanged            KBluetoothHCIEventInquiryComplete = 0x2d
-	KBluetoothHCIEventSynchronousConnectionComplete           KBluetoothHCIEventInquiryComplete = 0x2c
-	KBluetoothHCIEventUserConfirmationRequest                 KBluetoothHCIEventInquiryComplete = 0x33
-	KBluetoothHCIEventUserPasskeyNotification                 KBluetoothHCIEventInquiryComplete = 0x3b
-	KBluetoothHCIEventUserPasskeyRequest                      KBluetoothHCIEventInquiryComplete = 0x34
-	KBluetoothHCIEventVendorSpecific                          KBluetoothHCIEventInquiryComplete = 0xff
-	KBluetoothHCISubEventLEAdvertisingReport                  KBluetoothHCIEventInquiryComplete = 0x2
-	KBluetoothHCISubEventLEAdvertisingSetTerminated           KBluetoothHCIEventInquiryComplete = 0x12
-	KBluetoothHCISubEventLEChannelSelectionAlgorithm          KBluetoothHCIEventInquiryComplete = 0x14
-	KBluetoothHCISubEventLEConnectionComplete                 KBluetoothHCIEventInquiryComplete = 0x1
-	KBluetoothHCISubEventLEConnectionUpdateComplete           KBluetoothHCIEventInquiryComplete = 0x3
-	KBluetoothHCISubEventLEDataLengthChange                   KBluetoothHCIEventInquiryComplete = 0x7
-	KBluetoothHCISubEventLEDirectAdvertisingReport            KBluetoothHCIEventInquiryComplete = 0xb
-	KBluetoothHCISubEventLEEnhancedConnectionComplete         KBluetoothHCIEventInquiryComplete = 0xa
-	KBluetoothHCISubEventLEExtendedAdvertising                KBluetoothHCIEventInquiryComplete = 0xd
-	KBluetoothHCISubEventLEGenerateDHKeyComplete              KBluetoothHCIEventInquiryComplete = 0x9
-	KBluetoothHCISubEventLELongTermKeyRequest                 KBluetoothHCIEventInquiryComplete = 0x5
-	KBluetoothHCISubEventLEPeriodicAdvertisingReport          KBluetoothHCIEventInquiryComplete = 0xf
-	KBluetoothHCISubEventLEPeriodicAdvertisingSyncEstablished KBluetoothHCIEventInquiryComplete = 0xe
-	KBluetoothHCISubEventLEPeriodicAdvertisingSyncLost        KBluetoothHCIEventInquiryComplete = 0x10
-	KBluetoothHCISubEventLEPhyUpdateComplete                  KBluetoothHCIEventInquiryComplete = 0xc
-	KBluetoothHCISubEventLEReadLocalP256PublicKeyComplete     KBluetoothHCIEventInquiryComplete = 0x8
-	KBluetoothHCISubEventLEReadRemoteUsedFeaturesComplete     KBluetoothHCIEventInquiryComplete = 0x4
-	KBluetoothHCISubEventLERemoteConnectionParameterRequest   KBluetoothHCIEventInquiryComplete = 0x6
-	KBluetoothHCISubEventLEScanRequestReceived                KBluetoothHCIEventInquiryComplete = 0x13
-	KBluetoothHCISubEventLEScanTimeout                        KBluetoothHCIEventInquiryComplete = 0x11
+	KBluetoothHCIEventAMPReceiverReport                       KBluetoothHCIEventInquiryCompleteConstants = 0x4b
+	KBluetoothHCIEventAMPStartTest                            KBluetoothHCIEventInquiryCompleteConstants = 0x49
+	KBluetoothHCIEventAMPStatusChange                         KBluetoothHCIEventInquiryCompleteConstants = 0x4d
+	KBluetoothHCIEventAMPTestEnd                              KBluetoothHCIEventInquiryCompleteConstants = 0x4a
+	KBluetoothHCIEventAuthenticationComplete                  KBluetoothHCIEventInquiryCompleteConstants = 0x6
+	KBluetoothHCIEventChangeConnectionLinkKeyComplete         KBluetoothHCIEventInquiryCompleteConstants = 0x9
+	KBluetoothHCIEventChannelSelected                         KBluetoothHCIEventInquiryCompleteConstants = 0x41
+	KBluetoothHCIEventCommandComplete                         KBluetoothHCIEventInquiryCompleteConstants = 0xe
+	KBluetoothHCIEventCommandStatus                           KBluetoothHCIEventInquiryCompleteConstants = 0xf
+	KBluetoothHCIEventConnectionComplete                      KBluetoothHCIEventInquiryCompleteConstants = 0x3
+	KBluetoothHCIEventConnectionPacketType                    KBluetoothHCIEventInquiryCompleteConstants = 0x1d
+	KBluetoothHCIEventConnectionRequest                       KBluetoothHCIEventInquiryCompleteConstants = 0x4
+	KBluetoothHCIEventDataBufferOverflow                      KBluetoothHCIEventInquiryCompleteConstants = 0x1a
+	KBluetoothHCIEventDisconnectionComplete                   KBluetoothHCIEventInquiryCompleteConstants = 0x5
+	KBluetoothHCIEventDisconnectionLogicalLinkComplete        KBluetoothHCIEventInquiryCompleteConstants = 0x46
+	KBluetoothHCIEventDisconnectionPhysicalLinkComplete       KBluetoothHCIEventInquiryCompleteConstants = 0x42
+	KBluetoothHCIEventEncryptionChange                        KBluetoothHCIEventInquiryCompleteConstants = 0x8
+	KBluetoothHCIEventEncryptionKeyRefreshComplete            KBluetoothHCIEventInquiryCompleteConstants = 0x30
+	KBluetoothHCIEventEnhancedFlushComplete                   KBluetoothHCIEventInquiryCompleteConstants = 0x39
+	KBluetoothHCIEventExtendedInquiryResult                   KBluetoothHCIEventInquiryCompleteConstants = 0x2f
+	KBluetoothHCIEventFlowSpecModifyComplete                  KBluetoothHCIEventInquiryCompleteConstants = 0x47
+	KBluetoothHCIEventFlowSpecificationComplete               KBluetoothHCIEventInquiryCompleteConstants = 0x21
+	KBluetoothHCIEventFlushOccurred                           KBluetoothHCIEventInquiryCompleteConstants = 0x11
+	KBluetoothHCIEventHardwareError                           KBluetoothHCIEventInquiryCompleteConstants = 0x10
+	KBluetoothHCIEventIOCapabilityRequest                     KBluetoothHCIEventInquiryCompleteConstants = 0x31
+	KBluetoothHCIEventIOCapabilityResponse                    KBluetoothHCIEventInquiryCompleteConstants = 0x32
+	KBluetoothHCIEventInquiryComplete                         KBluetoothHCIEventInquiryCompleteConstants = 0x1
+	KBluetoothHCIEventInquiryResult                           KBluetoothHCIEventInquiryCompleteConstants = 0x2
+	KBluetoothHCIEventInquiryResultWithRSSI                   KBluetoothHCIEventInquiryCompleteConstants = 0x22
+	KBluetoothHCIEventKeypressNotification                    KBluetoothHCIEventInquiryCompleteConstants = 0x3c
+	KBluetoothHCIEventLEMetaEvent                             KBluetoothHCIEventInquiryCompleteConstants = 0x3e
+	KBluetoothHCIEventLinkKeyNotification                     KBluetoothHCIEventInquiryCompleteConstants = 0x18
+	KBluetoothHCIEventLinkKeyRequest                          KBluetoothHCIEventInquiryCompleteConstants = 0x17
+	KBluetoothHCIEventLinkSupervisionTimeoutChanged           KBluetoothHCIEventInquiryCompleteConstants = 0x38
+	KBluetoothHCIEventLogicalLinkComplete                     KBluetoothHCIEventInquiryCompleteConstants = 0x45
+	KBluetoothHCIEventLogoTesting                             KBluetoothHCIEventInquiryCompleteConstants = 0xfe
+	KBluetoothHCIEventLoopbackCommand                         KBluetoothHCIEventInquiryCompleteConstants = 0x19
+	KBluetoothHCIEventMasterLinkKeyComplete                   KBluetoothHCIEventInquiryCompleteConstants = 0xa
+	KBluetoothHCIEventMaxSlotsChange                          KBluetoothHCIEventInquiryCompleteConstants = 0x1b
+	KBluetoothHCIEventModeChange                              KBluetoothHCIEventInquiryCompleteConstants = 0x14
+	KBluetoothHCIEventNumberOfCompletedDataBlocks             KBluetoothHCIEventInquiryCompleteConstants = 0x48
+	KBluetoothHCIEventNumberOfCompletedPackets                KBluetoothHCIEventInquiryCompleteConstants = 0x13
+	KBluetoothHCIEventPINCodeRequest                          KBluetoothHCIEventInquiryCompleteConstants = 0x16
+	KBluetoothHCIEventPageScanModeChange                      KBluetoothHCIEventInquiryCompleteConstants = 0x1f
+	KBluetoothHCIEventPageScanRepetitionModeChange            KBluetoothHCIEventInquiryCompleteConstants = 0x20
+	KBluetoothHCIEventPhysicalLinkComplete                    KBluetoothHCIEventInquiryCompleteConstants = 0x40
+	KBluetoothHCIEventPhysicalLinkLossEarlyWarning            KBluetoothHCIEventInquiryCompleteConstants = 0x43
+	KBluetoothHCIEventPhysicalLinkRecovery                    KBluetoothHCIEventInquiryCompleteConstants = 0x44
+	KBluetoothHCIEventQoSSetupComplete                        KBluetoothHCIEventInquiryCompleteConstants = 0xd
+	KBluetoothHCIEventQoSViolation                            KBluetoothHCIEventInquiryCompleteConstants = 0x1e
+	KBluetoothHCIEventReadClockOffsetComplete                 KBluetoothHCIEventInquiryCompleteConstants = 0x1c
+	KBluetoothHCIEventReadRemoteExtendedFeaturesComplete      KBluetoothHCIEventInquiryCompleteConstants = 0x23
+	KBluetoothHCIEventReadRemoteSupportedFeaturesComplete     KBluetoothHCIEventInquiryCompleteConstants = 0xb
+	KBluetoothHCIEventReadRemoteVersionInformationComplete    KBluetoothHCIEventInquiryCompleteConstants = 0xc
+	KBluetoothHCIEventRemoteHostSupportedFeaturesNotification KBluetoothHCIEventInquiryCompleteConstants = 0x3d
+	KBluetoothHCIEventRemoteNameRequestComplete               KBluetoothHCIEventInquiryCompleteConstants = 0x7
+	KBluetoothHCIEventRemoteOOBDataRequest                    KBluetoothHCIEventInquiryCompleteConstants = 0x35
+	KBluetoothHCIEventReturnLinkKeys                          KBluetoothHCIEventInquiryCompleteConstants = 0x15
+	KBluetoothHCIEventRoleChange                              KBluetoothHCIEventInquiryCompleteConstants = 0x12
+	KBluetoothHCIEventShortRangeModeChangeComplete            KBluetoothHCIEventInquiryCompleteConstants = 0x4c
+	KBluetoothHCIEventSimplePairingComplete                   KBluetoothHCIEventInquiryCompleteConstants = 0x36
+	KBluetoothHCIEventSniffSubrating                          KBluetoothHCIEventInquiryCompleteConstants = 0x2e
+	KBluetoothHCIEventSynchronousConnectionChanged            KBluetoothHCIEventInquiryCompleteConstants = 0x2d
+	KBluetoothHCIEventSynchronousConnectionComplete           KBluetoothHCIEventInquiryCompleteConstants = 0x2c
+	KBluetoothHCIEventUserConfirmationRequest                 KBluetoothHCIEventInquiryCompleteConstants = 0x33
+	KBluetoothHCIEventUserPasskeyNotification                 KBluetoothHCIEventInquiryCompleteConstants = 0x3b
+	KBluetoothHCIEventUserPasskeyRequest                      KBluetoothHCIEventInquiryCompleteConstants = 0x34
+	KBluetoothHCIEventVendorSpecific                          KBluetoothHCIEventInquiryCompleteConstants = 0xff
+	KBluetoothHCISubEventLEAdvertisingReport                  KBluetoothHCIEventInquiryCompleteConstants = 0x2
+	KBluetoothHCISubEventLEAdvertisingSetTerminated           KBluetoothHCIEventInquiryCompleteConstants = 0x12
+	KBluetoothHCISubEventLEChannelSelectionAlgorithm          KBluetoothHCIEventInquiryCompleteConstants = 0x14
+	KBluetoothHCISubEventLEConnectionComplete                 KBluetoothHCIEventInquiryCompleteConstants = 0x1
+	KBluetoothHCISubEventLEConnectionUpdateComplete           KBluetoothHCIEventInquiryCompleteConstants = 0x3
+	KBluetoothHCISubEventLEDataLengthChange                   KBluetoothHCIEventInquiryCompleteConstants = 0x7
+	KBluetoothHCISubEventLEDirectAdvertisingReport            KBluetoothHCIEventInquiryCompleteConstants = 0xb
+	KBluetoothHCISubEventLEEnhancedConnectionComplete         KBluetoothHCIEventInquiryCompleteConstants = 0xa
+	KBluetoothHCISubEventLEExtendedAdvertising                KBluetoothHCIEventInquiryCompleteConstants = 0xd
+	KBluetoothHCISubEventLEGenerateDHKeyComplete              KBluetoothHCIEventInquiryCompleteConstants = 0x9
+	KBluetoothHCISubEventLELongTermKeyRequest                 KBluetoothHCIEventInquiryCompleteConstants = 0x5
+	KBluetoothHCISubEventLEPeriodicAdvertisingReport          KBluetoothHCIEventInquiryCompleteConstants = 0xf
+	KBluetoothHCISubEventLEPeriodicAdvertisingSyncEstablished KBluetoothHCIEventInquiryCompleteConstants = 0xe
+	KBluetoothHCISubEventLEPeriodicAdvertisingSyncLost        KBluetoothHCIEventInquiryCompleteConstants = 0x10
+	KBluetoothHCISubEventLEPhyUpdateComplete                  KBluetoothHCIEventInquiryCompleteConstants = 0xc
+	KBluetoothHCISubEventLEReadLocalP256PublicKeyComplete     KBluetoothHCIEventInquiryCompleteConstants = 0x8
+	KBluetoothHCISubEventLEReadRemoteUsedFeaturesComplete     KBluetoothHCIEventInquiryCompleteConstants = 0x4
+	KBluetoothHCISubEventLERemoteConnectionParameterRequest   KBluetoothHCIEventInquiryCompleteConstants = 0x6
+	KBluetoothHCISubEventLEScanRequestReceived                KBluetoothHCIEventInquiryCompleteConstants = 0x13
+	KBluetoothHCISubEventLEScanTimeout                        KBluetoothHCIEventInquiryCompleteConstants = 0x11
 )
 
-func (e KBluetoothHCIEventInquiryComplete) String() string {
+func (e KBluetoothHCIEventInquiryCompleteConstants) String() string {
 	switch e {
 	case KBluetoothHCIEventAMPReceiverReport:
 		return "KBluetoothHCIEventAMPReceiverReport"
@@ -4077,8 +4077,8 @@ func (e KBluetoothHCIEventInquiryComplete) String() string {
 		return "KBluetoothHCIEventIOCapabilityRequest"
 	case KBluetoothHCIEventIOCapabilityResponse:
 		return "KBluetoothHCIEventIOCapabilityResponse"
-	case KBluetoothHCIEventInquiryCompleteValue:
-		return "KBluetoothHCIEventInquiryCompleteValue"
+	case KBluetoothHCIEventInquiryComplete:
+		return "KBluetoothHCIEventInquiryComplete"
 	case KBluetoothHCIEventInquiryResult:
 		return "KBluetoothHCIEventInquiryResult"
 	case KBluetoothHCIEventInquiryResultWithRSSI:
@@ -4162,7 +4162,7 @@ func (e KBluetoothHCIEventInquiryComplete) String() string {
 	case KBluetoothHCIEventVendorSpecific:
 		return "KBluetoothHCIEventVendorSpecific"
 	default:
-		return fmt.Sprintf("KBluetoothHCIEventInquiryComplete(%d)", e)
+		return fmt.Sprintf("KBluetoothHCIEventInquiryCompleteConstants(%d)", e)
 	}
 }
 
@@ -4302,300 +4302,300 @@ func (e KBluetoothHCILoopbackMode) String() string {
 	}
 }
 
-type KBluetoothHCIOpCodeNoOp uint32
+type KBluetoothHCIOpCodeNoOpConstants uint32
 
 const (
-	KBluetoothHCICommandAMPTest                                         KBluetoothHCIOpCodeNoOp = 0x9
-	KBluetoothHCICommandAMPTestEnd                                      KBluetoothHCIOpCodeNoOp = 0x8
-	KBluetoothHCICommandAcceptConnectionRequest                         KBluetoothHCIOpCodeNoOp = 0x9
-	KBluetoothHCICommandAcceptSniffRequest                              KBluetoothHCIOpCodeNoOp = 0x31
-	KBluetoothHCICommandAcceptSynchronousConnectionRequest              KBluetoothHCIOpCodeNoOp = 0x29
-	KBluetoothHCICommandAddSCOConnection                                KBluetoothHCIOpCodeNoOp = 0x7
-	KBluetoothHCICommandAuthenticationRequested                         KBluetoothHCIOpCodeNoOp = 0x11
-	KBluetoothHCICommandChangeConnectionLinkKey                         KBluetoothHCIOpCodeNoOp = 0x15
-	KBluetoothHCICommandChangeConnectionPacketType                      KBluetoothHCIOpCodeNoOp = 0xf
-	KBluetoothHCICommandChangeLocalName                                 KBluetoothHCIOpCodeNoOp = 0x13
-	KBluetoothHCICommandCreateConnection                                KBluetoothHCIOpCodeNoOp = 0x5
-	KBluetoothHCICommandCreateConnectionCancel                          KBluetoothHCIOpCodeNoOp = 0x8
-	KBluetoothHCICommandCreateNewUnitKey                                KBluetoothHCIOpCodeNoOp = 0xb
-	KBluetoothHCICommandDeleteReservedLTADDR                            KBluetoothHCIOpCodeNoOp = 0x75
-	KBluetoothHCICommandDeleteStoredLinkKey                             KBluetoothHCIOpCodeNoOp = 0x12
-	KBluetoothHCICommandDisconnect                                      KBluetoothHCIOpCodeNoOp = 0x6
-	KBluetoothHCICommandEnableAMPReceiverReports                        KBluetoothHCIOpCodeNoOp = 0x7
-	KBluetoothHCICommandEnableDeviceUnderTestMode                       KBluetoothHCIOpCodeNoOp = 0x3
-	KBluetoothHCICommandEnhancedAcceptSynchronousConnectionRequest      KBluetoothHCIOpCodeNoOp = 0x3e
-	KBluetoothHCICommandEnhancedFlush                                   KBluetoothHCIOpCodeNoOp = 0x5f
-	KBluetoothHCICommandEnhancedSetupSynchronousConnection              KBluetoothHCIOpCodeNoOp = 0x3d
-	KBluetoothHCICommandExitParkMode                                    KBluetoothHCIOpCodeNoOp = 0x6
-	KBluetoothHCICommandExitPeriodicInquiryMode                         KBluetoothHCIOpCodeNoOp = 0x4
-	KBluetoothHCICommandExitSniffMode                                   KBluetoothHCIOpCodeNoOp = 0x4
-	KBluetoothHCICommandFlowSpecification                               KBluetoothHCIOpCodeNoOp = 0x10
-	KBluetoothHCICommandFlush                                           KBluetoothHCIOpCodeNoOp = 0x8
-	KBluetoothHCICommandGetLinkQuality                                  KBluetoothHCIOpCodeNoOp = 0x3
-	KBluetoothHCICommandGetMWSTransportLayerConfiguration               KBluetoothHCIOpCodeNoOp = 0xc
-	KBluetoothHCICommandGroupHostController                             KBluetoothHCIOpCodeNoOp = 0x3
-	KBluetoothHCICommandGroupInformational                              KBluetoothHCIOpCodeNoOp = 0x4
-	KBluetoothHCICommandGroupLinkControl                                KBluetoothHCIOpCodeNoOp = 0x1
-	KBluetoothHCICommandGroupLinkPolicy                                 KBluetoothHCIOpCodeNoOp = 0x2
-	KBluetoothHCICommandGroupLogoTesting                                KBluetoothHCIOpCodeNoOp = 0x3e
-	KBluetoothHCICommandGroupLowEnergy                                  KBluetoothHCIOpCodeNoOp = 0x8
-	KBluetoothHCICommandGroupMax                                        KBluetoothHCIOpCodeNoOp = 0x40
-	KBluetoothHCICommandGroupNoOp                                       KBluetoothHCIOpCodeNoOp = 0
-	KBluetoothHCICommandGroupStatus                                     KBluetoothHCIOpCodeNoOp = 0x5
-	KBluetoothHCICommandGroupTesting                                    KBluetoothHCIOpCodeNoOp = 0x6
-	KBluetoothHCICommandGroupVendorSpecific                             KBluetoothHCIOpCodeNoOp = 0x3f
-	KBluetoothHCICommandHoldMode                                        KBluetoothHCIOpCodeNoOp = 0x1
-	KBluetoothHCICommandHostBufferSize                                  KBluetoothHCIOpCodeNoOp = 0x33
-	KBluetoothHCICommandHostNumberOfCompletedPackets                    KBluetoothHCIOpCodeNoOp = 0x35
-	KBluetoothHCICommandIOCapabilityRequestNegativeReply                KBluetoothHCIOpCodeNoOp = 0x34
-	KBluetoothHCICommandIOCapabilityRequestReply                        KBluetoothHCIOpCodeNoOp = 0x2b
-	KBluetoothHCICommandInquiry                                         KBluetoothHCIOpCodeNoOp = 0x1
-	KBluetoothHCICommandInquiryCancel                                   KBluetoothHCIOpCodeNoOp = 0x2
-	KBluetoothHCICommandLEAddDeviceToPeriodicAdvertiserList             KBluetoothHCIOpCodeNoOp = 0x47
-	KBluetoothHCICommandLEAddDeviceToResolvingList                      KBluetoothHCIOpCodeNoOp = 0x27
-	KBluetoothHCICommandLEAddDeviceToWhiteList                          KBluetoothHCIOpCodeNoOp = 0x11
-	KBluetoothHCICommandLEClearAdvertisingSets                          KBluetoothHCIOpCodeNoOp = 0x3d
-	KBluetoothHCICommandLEClearPeriodicAdvertiserList                   KBluetoothHCIOpCodeNoOp = 0x49
-	KBluetoothHCICommandLEClearResolvingList                            KBluetoothHCIOpCodeNoOp = 0x29
-	KBluetoothHCICommandLEClearWhiteList                                KBluetoothHCIOpCodeNoOp = 0x10
-	KBluetoothHCICommandLEConnectionUpdate                              KBluetoothHCIOpCodeNoOp = 0x13
-	KBluetoothHCICommandLECreateConnection                              KBluetoothHCIOpCodeNoOp = 0xd
-	KBluetoothHCICommandLECreateConnectionCancel                        KBluetoothHCIOpCodeNoOp = 0xe
-	KBluetoothHCICommandLEEncrypt                                       KBluetoothHCIOpCodeNoOp = 0x17
-	KBluetoothHCICommandLEEnhancedReceiverTest                          KBluetoothHCIOpCodeNoOp = 0x33
-	KBluetoothHCICommandLEEnhancedTransmitterTest                       KBluetoothHCIOpCodeNoOp = 0x34
-	KBluetoothHCICommandLEExtendedCreateConnection                      KBluetoothHCIOpCodeNoOp = 0x43
-	KBluetoothHCICommandLEGenerateDHKey                                 KBluetoothHCIOpCodeNoOp = 0x26
-	KBluetoothHCICommandLELongTermKeyRequestNegativeReply               KBluetoothHCIOpCodeNoOp = 0x1b
-	KBluetoothHCICommandLELongTermKeyRequestReply                       KBluetoothHCIOpCodeNoOp = 0x1a
-	KBluetoothHCICommandLEPeriodicAdvertisingCreateSync                 KBluetoothHCIOpCodeNoOp = 0x44
-	KBluetoothHCICommandLEPeriodicAdvertisingCreateSyncCancel           KBluetoothHCIOpCodeNoOp = 0x45
-	KBluetoothHCICommandLEPeriodicAdvertisingTerminateSync              KBluetoothHCIOpCodeNoOp = 0x46
-	KBluetoothHCICommandLERand                                          KBluetoothHCIOpCodeNoOp = 0x18
-	KBluetoothHCICommandLEReadAdvertisingChannelTxPower                 KBluetoothHCIOpCodeNoOp = 0x7
-	KBluetoothHCICommandLEReadBufferSize                                KBluetoothHCIOpCodeNoOp = 0x2
-	KBluetoothHCICommandLEReadChannelMap                                KBluetoothHCIOpCodeNoOp = 0x15
-	KBluetoothHCICommandLEReadLocalP256PublicKey                        KBluetoothHCIOpCodeNoOp = 0x25
-	KBluetoothHCICommandLEReadLocalResolvableAddress                    KBluetoothHCIOpCodeNoOp = 0x2c
-	KBluetoothHCICommandLEReadLocalSupportedFeatures                    KBluetoothHCIOpCodeNoOp = 0x3
-	KBluetoothHCICommandLEReadMaximumDataLength                         KBluetoothHCIOpCodeNoOp = 0x2f
-	KBluetoothHCICommandLEReadNumberofSupportedAdvertisingSets          KBluetoothHCIOpCodeNoOp = 0x3b
-	KBluetoothHCICommandLEReadPeerResolvableAddress                     KBluetoothHCIOpCodeNoOp = 0x2b
-	KBluetoothHCICommandLEReadPeriodicAdvertiserListSize                KBluetoothHCIOpCodeNoOp = 0x4a
-	KBluetoothHCICommandLEReadPhy                                       KBluetoothHCIOpCodeNoOp = 0x30
-	KBluetoothHCICommandLEReadRFPathCompensation                        KBluetoothHCIOpCodeNoOp = 0x4c
-	KBluetoothHCICommandLEReadRemoteUsedFeatures                        KBluetoothHCIOpCodeNoOp = 0x16
-	KBluetoothHCICommandLEReadResolvingListSize                         KBluetoothHCIOpCodeNoOp = 0x2a
-	KBluetoothHCICommandLEReadSuggestedDefaultDataLength                KBluetoothHCIOpCodeNoOp = 0x23
-	KBluetoothHCICommandLEReadSupportedStates                           KBluetoothHCIOpCodeNoOp = 0x1c
-	KBluetoothHCICommandLEReadTransmitPower                             KBluetoothHCIOpCodeNoOp = 0x4b
-	KBluetoothHCICommandLEReadWhiteListSize                             KBluetoothHCIOpCodeNoOp = 0xf
-	KBluetoothHCICommandLEReceiverTest                                  KBluetoothHCIOpCodeNoOp = 0x1d
-	KBluetoothHCICommandLERemoteConnectionParameterRequestNegativeReply KBluetoothHCIOpCodeNoOp = 0x21
-	KBluetoothHCICommandLERemoteConnectionParameterRequestReply         KBluetoothHCIOpCodeNoOp = 0x20
-	KBluetoothHCICommandLERemoveAdvertisingSet                          KBluetoothHCIOpCodeNoOp = 0x3c
-	KBluetoothHCICommandLERemoveDeviceFromPeriodicAdvertiserList        KBluetoothHCIOpCodeNoOp = 0x48
-	KBluetoothHCICommandLERemoveDeviceFromResolvingList                 KBluetoothHCIOpCodeNoOp = 0x28
-	KBluetoothHCICommandLERemoveDeviceFromWhiteList                     KBluetoothHCIOpCodeNoOp = 0x12
-	KBluetoothHCICommandLESetAddressResolutionEnable                    KBluetoothHCIOpCodeNoOp = 0x2d
-	KBluetoothHCICommandLESetAdvertiseEnable                            KBluetoothHCIOpCodeNoOp = 0xa
-	KBluetoothHCICommandLESetAdvertisingData                            KBluetoothHCIOpCodeNoOp = 0x8
-	KBluetoothHCICommandLESetAdvertisingParameters                      KBluetoothHCIOpCodeNoOp = 0x6
-	KBluetoothHCICommandLESetAdvertisingSetRandomAddress                KBluetoothHCIOpCodeNoOp = 0x35
-	KBluetoothHCICommandLESetDataLength                                 KBluetoothHCIOpCodeNoOp = 0x22
-	KBluetoothHCICommandLESetDefaultPhy                                 KBluetoothHCIOpCodeNoOp = 0x31
-	KBluetoothHCICommandLESetEventMask                                  KBluetoothHCIOpCodeNoOp = 0x1
-	KBluetoothHCICommandLESetExtendedAdvertisingData                    KBluetoothHCIOpCodeNoOp = 0x37
-	KBluetoothHCICommandLESetExtendedAdvertisingEnableCommand           KBluetoothHCIOpCodeNoOp = 0x39
-	KBluetoothHCICommandLESetExtendedAdvertisingParameters              KBluetoothHCIOpCodeNoOp = 0x36
-	KBluetoothHCICommandLESetExtendedScanEnable                         KBluetoothHCIOpCodeNoOp = 0x42
-	KBluetoothHCICommandLESetExtendedScanParameters                     KBluetoothHCIOpCodeNoOp = 0x41
-	KBluetoothHCICommandLESetExtendedScanResponseData                   KBluetoothHCIOpCodeNoOp = 0x38
-	KBluetoothHCICommandLESetHostChannelClassification                  KBluetoothHCIOpCodeNoOp = 0x14
-	KBluetoothHCICommandLESetPeriodicAdvertisingData                    KBluetoothHCIOpCodeNoOp = 0x3f
-	KBluetoothHCICommandLESetPeriodicAdvertisingEnable                  KBluetoothHCIOpCodeNoOp = 0x40
-	KBluetoothHCICommandLESetPeriodicAdvertisingParameters              KBluetoothHCIOpCodeNoOp = 0x3e
-	KBluetoothHCICommandLESetPhy                                        KBluetoothHCIOpCodeNoOp = 0x32
-	KBluetoothHCICommandLESetPrivacyMode                                KBluetoothHCIOpCodeNoOp = 0x4e
-	KBluetoothHCICommandLESetRandomAddress                              KBluetoothHCIOpCodeNoOp = 0x5
-	KBluetoothHCICommandLESetResolvablePrivateAddressTimeout            KBluetoothHCIOpCodeNoOp = 0x2e
-	KBluetoothHCICommandLESetScanEnable                                 KBluetoothHCIOpCodeNoOp = 0xc
-	KBluetoothHCICommandLESetScanParameters                             KBluetoothHCIOpCodeNoOp = 0xb
-	KBluetoothHCICommandLESetScanResponseData                           KBluetoothHCIOpCodeNoOp = 0x9
-	KBluetoothHCICommandLEStartEncryption                               KBluetoothHCIOpCodeNoOp = 0x19
-	KBluetoothHCICommandLETestEnd                                       KBluetoothHCIOpCodeNoOp = 0x1f
-	KBluetoothHCICommandLETransmitterTest                               KBluetoothHCIOpCodeNoOp = 0x1e
-	KBluetoothHCICommandLEWriteRFPathCompensation                       KBluetoothHCIOpCodeNoOp = 0x4d
-	KBluetoothHCICommandLEWriteSuggestedDefaultDataLength               KBluetoothHCIOpCodeNoOp = 0x24
-	KBluetoothHCICommandLinkKeyRequestNegativeReply                     KBluetoothHCIOpCodeNoOp = 0xc
-	KBluetoothHCICommandLinkKeyRequestReply                             KBluetoothHCIOpCodeNoOp = 0xb
-	KBluetoothHCICommandMasterLinkKey                                   KBluetoothHCIOpCodeNoOp = 0x17
-	KBluetoothHCICommandMax                                             KBluetoothHCIOpCodeNoOp = 0x3ff
-	KBluetoothHCICommandNoOp                                            KBluetoothHCIOpCodeNoOp = 0
-	KBluetoothHCICommandPINCodeRequestNegativeReply                     KBluetoothHCIOpCodeNoOp = 0xe
-	KBluetoothHCICommandPINCodeRequestReply                             KBluetoothHCIOpCodeNoOp = 0xd
-	KBluetoothHCICommandParkMode                                        KBluetoothHCIOpCodeNoOp = 0x5
-	KBluetoothHCICommandPeriodicInquiryMode                             KBluetoothHCIOpCodeNoOp = 0x3
-	KBluetoothHCICommandQoSSetup                                        KBluetoothHCIOpCodeNoOp = 0x7
-	KBluetoothHCICommandReadAFHChannelAssessmentMode                    KBluetoothHCIOpCodeNoOp = 0x48
-	KBluetoothHCICommandReadAFHMappings                                 KBluetoothHCIOpCodeNoOp = 0x6
-	KBluetoothHCICommandReadAuthenticatedPayloadTimeout                 KBluetoothHCIOpCodeNoOp = 0x7b
-	KBluetoothHCICommandReadAuthenticationEnable                        KBluetoothHCIOpCodeNoOp = 0x1f
-	KBluetoothHCICommandReadAutomaticFlushTimeout                       KBluetoothHCIOpCodeNoOp = 0x27
-	KBluetoothHCICommandReadBestEffortFlushTimeout                      KBluetoothHCIOpCodeNoOp = 0x69
-	KBluetoothHCICommandReadBufferSize                                  KBluetoothHCIOpCodeNoOp = 0x5
-	KBluetoothHCICommandReadClassOfDevice                               KBluetoothHCIOpCodeNoOp = 0x23
-	KBluetoothHCICommandReadClock                                       KBluetoothHCIOpCodeNoOp = 0x7
-	KBluetoothHCICommandReadClockOffset                                 KBluetoothHCIOpCodeNoOp = 0x1f
-	KBluetoothHCICommandReadConnectionAcceptTimeout                     KBluetoothHCIOpCodeNoOp = 0x15
-	KBluetoothHCICommandReadCountryCode                                 KBluetoothHCIOpCodeNoOp = 0x7
-	KBluetoothHCICommandReadCurrentIACLAP                               KBluetoothHCIOpCodeNoOp = 0x39
-	KBluetoothHCICommandReadDataBlockSize                               KBluetoothHCIOpCodeNoOp = 0xa
-	KBluetoothHCICommandReadDefaultErroneousDataReporting               KBluetoothHCIOpCodeNoOp = 0x5a
-	KBluetoothHCICommandReadDefaultLinkPolicySettings                   KBluetoothHCIOpCodeNoOp = 0xe
-	KBluetoothHCICommandReadDeviceAddress                               KBluetoothHCIOpCodeNoOp = 0x9
-	KBluetoothHCICommandReadEncryptionKeySize                           KBluetoothHCIOpCodeNoOp = 0x8
-	KBluetoothHCICommandReadEncryptionMode                              KBluetoothHCIOpCodeNoOp = 0x21
-	KBluetoothHCICommandReadEnhancedTransmitPowerLevel                  KBluetoothHCIOpCodeNoOp = 0x68
-	KBluetoothHCICommandReadExtendedInquiryLength                       KBluetoothHCIOpCodeNoOp = 0x80
-	KBluetoothHCICommandReadExtendedInquiryResponse                     KBluetoothHCIOpCodeNoOp = 0x51
-	KBluetoothHCICommandReadExtendedPageTimeout                         KBluetoothHCIOpCodeNoOp = 0x7e
-	KBluetoothHCICommandReadFailedContactCounter                        KBluetoothHCIOpCodeNoOp = 0x1
-	KBluetoothHCICommandReadFlowControlMode                             KBluetoothHCIOpCodeNoOp = 0x66
-	KBluetoothHCICommandReadHoldModeActivity                            KBluetoothHCIOpCodeNoOp = 0x2b
-	KBluetoothHCICommandReadInquiryMode                                 KBluetoothHCIOpCodeNoOp = 0x44
-	KBluetoothHCICommandReadInquiryResponseTransmitPower                KBluetoothHCIOpCodeNoOp = 0x58
-	KBluetoothHCICommandReadInquiryScanActivity                         KBluetoothHCIOpCodeNoOp = 0x1d
-	KBluetoothHCICommandReadInquiryScanType                             KBluetoothHCIOpCodeNoOp = 0x42
-	KBluetoothHCICommandReadLEHostSupported                             KBluetoothHCIOpCodeNoOp = 0x6c
-	KBluetoothHCICommandReadLMPHandle                                   KBluetoothHCIOpCodeNoOp = 0x20
-	KBluetoothHCICommandReadLinkPolicySettings                          KBluetoothHCIOpCodeNoOp = 0xc
-	KBluetoothHCICommandReadLinkSupervisionTimeout                      KBluetoothHCIOpCodeNoOp = 0x36
-	KBluetoothHCICommandReadLocalAMPASSOC                               KBluetoothHCIOpCodeNoOp = 0xa
-	KBluetoothHCICommandReadLocalAMPInfo                                KBluetoothHCIOpCodeNoOp = 0x9
-	KBluetoothHCICommandReadLocalExtendedFeatures                       KBluetoothHCIOpCodeNoOp = 0x4
-	KBluetoothHCICommandReadLocalName                                   KBluetoothHCIOpCodeNoOp = 0x14
-	KBluetoothHCICommandReadLocalOOBData                                KBluetoothHCIOpCodeNoOp = 0x57
-	KBluetoothHCICommandReadLocalOOBExtendedData                        KBluetoothHCIOpCodeNoOp = 0x7d
-	KBluetoothHCICommandReadLocalSupportedCodecs                        KBluetoothHCIOpCodeNoOp = 0xb
-	KBluetoothHCICommandReadLocalSupportedCommands                      KBluetoothHCIOpCodeNoOp = 0x2
-	KBluetoothHCICommandReadLocalSupportedFeatures                      KBluetoothHCIOpCodeNoOp = 0x3
-	KBluetoothHCICommandReadLocalVersionInformation                     KBluetoothHCIOpCodeNoOp = 0x1
-	KBluetoothHCICommandReadLocationData                                KBluetoothHCIOpCodeNoOp = 0x64
-	KBluetoothHCICommandReadLogicalLinkAcceptTimeout                    KBluetoothHCIOpCodeNoOp = 0x61
-	KBluetoothHCICommandReadLoopbackMode                                KBluetoothHCIOpCodeNoOp = 0x1
-	KBluetoothHCICommandReadNumberOfBroadcastRetransmissions            KBluetoothHCIOpCodeNoOp = 0x29
-	KBluetoothHCICommandReadNumberOfSupportedIAC                        KBluetoothHCIOpCodeNoOp = 0x38
-	KBluetoothHCICommandReadPINType                                     KBluetoothHCIOpCodeNoOp = 0x9
-	KBluetoothHCICommandReadPageScanActivity                            KBluetoothHCIOpCodeNoOp = 0x1b
-	KBluetoothHCICommandReadPageScanMode                                KBluetoothHCIOpCodeNoOp = 0x3d
-	KBluetoothHCICommandReadPageScanPeriodMode                          KBluetoothHCIOpCodeNoOp = 0x3b
-	KBluetoothHCICommandReadPageScanType                                KBluetoothHCIOpCodeNoOp = 0x46
-	KBluetoothHCICommandReadPageTimeout                                 KBluetoothHCIOpCodeNoOp = 0x17
-	KBluetoothHCICommandReadRSSI                                        KBluetoothHCIOpCodeNoOp = 0x5
-	KBluetoothHCICommandReadRemoteExtendedFeatures                      KBluetoothHCIOpCodeNoOp = 0x1c
-	KBluetoothHCICommandReadRemoteSupportedFeatures                     KBluetoothHCIOpCodeNoOp = 0x1b
-	KBluetoothHCICommandReadRemoteVersionInformation                    KBluetoothHCIOpCodeNoOp = 0x1d
-	KBluetoothHCICommandReadSCOFlowControlEnable                        KBluetoothHCIOpCodeNoOp = 0x2e
-	KBluetoothHCICommandReadScanEnable                                  KBluetoothHCIOpCodeNoOp = 0x19
-	KBluetoothHCICommandReadSecureConnectionsHostSupport                KBluetoothHCIOpCodeNoOp = 0x79
-	KBluetoothHCICommandReadSimplePairingMode                           KBluetoothHCIOpCodeNoOp = 0x55
-	KBluetoothHCICommandReadStoredLinkKey                               KBluetoothHCIOpCodeNoOp = 0xd
-	KBluetoothHCICommandReadSynchronizationTrainParameters              KBluetoothHCIOpCodeNoOp = 0x77
-	KBluetoothHCICommandReadTransmitPowerLevel                          KBluetoothHCIOpCodeNoOp = 0x2d
-	KBluetoothHCICommandReadVoiceSetting                                KBluetoothHCIOpCodeNoOp = 0x25
-	KBluetoothHCICommandReceiveSynchronizationTrain                     KBluetoothHCIOpCodeNoOp = 0x44
-	KBluetoothHCICommandRefreshEncryptionKey                            KBluetoothHCIOpCodeNoOp = 0x53
-	KBluetoothHCICommandRejectConnectionRequest                         KBluetoothHCIOpCodeNoOp = 0xa
-	KBluetoothHCICommandRejectSniffRequest                              KBluetoothHCIOpCodeNoOp = 0x32
-	KBluetoothHCICommandRejectSynchronousConnectionRequest              KBluetoothHCIOpCodeNoOp = 0x2a
-	KBluetoothHCICommandRemoteNameRequest                               KBluetoothHCIOpCodeNoOp = 0x19
-	KBluetoothHCICommandRemoteNameRequestCancel                         KBluetoothHCIOpCodeNoOp = 0x1a
-	KBluetoothHCICommandRemoteOOBDataRequestNegativeReply               KBluetoothHCIOpCodeNoOp = 0x33
-	KBluetoothHCICommandRemoteOOBDataRequestReply                       KBluetoothHCIOpCodeNoOp = 0x30
-	KBluetoothHCICommandRemoteOOBExtendedDataRequestReply               KBluetoothHCIOpCodeNoOp = 0x45
-	KBluetoothHCICommandReset                                           KBluetoothHCIOpCodeNoOp = 0x3
-	KBluetoothHCICommandResetFailedContactCounter                       KBluetoothHCIOpCodeNoOp = 0x2
-	KBluetoothHCICommandRoleDiscovery                                   KBluetoothHCIOpCodeNoOp = 0x9
-	KBluetoothHCICommandSendKeypressNotification                        KBluetoothHCIOpCodeNoOp = 0x60
-	KBluetoothHCICommandSetAFHClassification                            KBluetoothHCIOpCodeNoOp = 0x3f
-	KBluetoothHCICommandSetConnectionEncryption                         KBluetoothHCIOpCodeNoOp = 0x13
-	KBluetoothHCICommandSetConnectionlessPeripheralBroadcast            KBluetoothHCIOpCodeNoOp = 0x41
-	KBluetoothHCICommandSetConnectionlessPeripheralBroadcastData        KBluetoothHCIOpCodeNoOp = 0x76
-	KBluetoothHCICommandSetConnectionlessPeripheralBroadcastReceive     KBluetoothHCIOpCodeNoOp = 0x42
-	KBluetoothHCICommandSetConnectionlessSlaveBroadcast                 KBluetoothHCIOpCodeNoOp = 65
-	KBluetoothHCICommandSetConnectionlessSlaveBroadcastData             KBluetoothHCIOpCodeNoOp = 118
-	KBluetoothHCICommandSetConnectionlessSlaveBroadcastReceive          KBluetoothHCIOpCodeNoOp = 66
-	KBluetoothHCICommandSetEventFilter                                  KBluetoothHCIOpCodeNoOp = 0x5
-	KBluetoothHCICommandSetEventMask                                    KBluetoothHCIOpCodeNoOp = 0x1
-	KBluetoothHCICommandSetEventMaskPageTwo                             KBluetoothHCIOpCodeNoOp = 0x63
-	KBluetoothHCICommandSetExternalFrameConfiguration                   KBluetoothHCIOpCodeNoOp = 0x6f
-	KBluetoothHCICommandSetHostControllerToHostFlowControl              KBluetoothHCIOpCodeNoOp = 0x31
-	KBluetoothHCICommandSetMWSChannelParameters                         KBluetoothHCIOpCodeNoOp = 0x6e
-	KBluetoothHCICommandSetMWSPATTERNConfiguration                      KBluetoothHCIOpCodeNoOp = 0x73
-	KBluetoothHCICommandSetMWSScanFrequencyTable                        KBluetoothHCIOpCodeNoOp = 0x72
-	KBluetoothHCICommandSetMWSSignaling                                 KBluetoothHCIOpCodeNoOp = 0x70
-	KBluetoothHCICommandSetMWSTransportLayer                            KBluetoothHCIOpCodeNoOp = 0x71
-	KBluetoothHCICommandSetReservedLTADDR                               KBluetoothHCIOpCodeNoOp = 0x74
-	KBluetoothHCICommandSetTriggeredClockCapture                        KBluetoothHCIOpCodeNoOp = 0xd
-	KBluetoothHCICommandSetupSynchronousConnection                      KBluetoothHCIOpCodeNoOp = 0x28
-	KBluetoothHCICommandShortRangeMode                                  KBluetoothHCIOpCodeNoOp = 0x6b
-	KBluetoothHCICommandSniffMode                                       KBluetoothHCIOpCodeNoOp = 0x3
-	KBluetoothHCICommandSniffSubrating                                  KBluetoothHCIOpCodeNoOp = 0x11
-	KBluetoothHCICommandStartSynchronizationTrain                       KBluetoothHCIOpCodeNoOp = 0x43
-	KBluetoothHCICommandSwitchRole                                      KBluetoothHCIOpCodeNoOp = 0xb
-	KBluetoothHCICommandTruncatedPage                                   KBluetoothHCIOpCodeNoOp = 0x3f
-	KBluetoothHCICommandTruncatedPageCancel                             KBluetoothHCIOpCodeNoOp = 0x40
-	KBluetoothHCICommandUserConfirmationRequestNegativeReply            KBluetoothHCIOpCodeNoOp = 0x2d
-	KBluetoothHCICommandUserConfirmationRequestReply                    KBluetoothHCIOpCodeNoOp = 0x2c
-	KBluetoothHCICommandUserPasskeyRequestNegativeReply                 KBluetoothHCIOpCodeNoOp = 0x2f
-	KBluetoothHCICommandUserPasskeyRequestReply                         KBluetoothHCIOpCodeNoOp = 0x2e
-	KBluetoothHCICommandWriteAFHChannelAssessmentMode                   KBluetoothHCIOpCodeNoOp = 0x49
-	KBluetoothHCICommandWriteAuthenticatedPayloadTimeout                KBluetoothHCIOpCodeNoOp = 0x7c
-	KBluetoothHCICommandWriteAuthenticationEnable                       KBluetoothHCIOpCodeNoOp = 0x20
-	KBluetoothHCICommandWriteAutomaticFlushTimeout                      KBluetoothHCIOpCodeNoOp = 0x28
-	KBluetoothHCICommandWriteBestEffortFlushTimeout                     KBluetoothHCIOpCodeNoOp = 0x6a
-	KBluetoothHCICommandWriteClassOfDevice                              KBluetoothHCIOpCodeNoOp = 0x24
-	KBluetoothHCICommandWriteConnectionAcceptTimeout                    KBluetoothHCIOpCodeNoOp = 0x16
-	KBluetoothHCICommandWriteCurrentIACLAP                              KBluetoothHCIOpCodeNoOp = 0x3a
-	KBluetoothHCICommandWriteDefaultErroneousDataReporting              KBluetoothHCIOpCodeNoOp = 0x5b
-	KBluetoothHCICommandWriteDefaultLinkPolicySettings                  KBluetoothHCIOpCodeNoOp = 0xf
-	KBluetoothHCICommandWriteEncryptionMode                             KBluetoothHCIOpCodeNoOp = 0x22
-	KBluetoothHCICommandWriteExtendedInquiryLength                      KBluetoothHCIOpCodeNoOp = 0x81
-	KBluetoothHCICommandWriteExtendedInquiryResponse                    KBluetoothHCIOpCodeNoOp = 0x52
-	KBluetoothHCICommandWriteExtendedPageTimeout                        KBluetoothHCIOpCodeNoOp = 0x7f
-	KBluetoothHCICommandWriteFlowControlMode                            KBluetoothHCIOpCodeNoOp = 0x67
-	KBluetoothHCICommandWriteHoldModeActivity                           KBluetoothHCIOpCodeNoOp = 0x2c
-	KBluetoothHCICommandWriteInquiryMode                                KBluetoothHCIOpCodeNoOp = 0x45
-	KBluetoothHCICommandWriteInquiryResponseTransmitPower               KBluetoothHCIOpCodeNoOp = 0x59
-	KBluetoothHCICommandWriteInquiryScanActivity                        KBluetoothHCIOpCodeNoOp = 0x1e
-	KBluetoothHCICommandWriteInquiryScanType                            KBluetoothHCIOpCodeNoOp = 0x43
-	KBluetoothHCICommandWriteLEHostSupported                            KBluetoothHCIOpCodeNoOp = 0x6d
-	KBluetoothHCICommandWriteLinkPolicySettings                         KBluetoothHCIOpCodeNoOp = 0xd
-	KBluetoothHCICommandWriteLinkSupervisionTimeout                     KBluetoothHCIOpCodeNoOp = 0x37
-	KBluetoothHCICommandWriteLocationData                               KBluetoothHCIOpCodeNoOp = 0x65
-	KBluetoothHCICommandWriteLogicalLinkAcceptTimeout                   KBluetoothHCIOpCodeNoOp = 0x62
-	KBluetoothHCICommandWriteLoopbackMode                               KBluetoothHCIOpCodeNoOp = 0x2
-	KBluetoothHCICommandWriteNumberOfBroadcastRetransmissions           KBluetoothHCIOpCodeNoOp = 0x2a
-	KBluetoothHCICommandWritePINType                                    KBluetoothHCIOpCodeNoOp = 0xa
-	KBluetoothHCICommandWritePageScanActivity                           KBluetoothHCIOpCodeNoOp = 0x1c
-	KBluetoothHCICommandWritePageScanMode                               KBluetoothHCIOpCodeNoOp = 0x3e
-	KBluetoothHCICommandWritePageScanPeriodMode                         KBluetoothHCIOpCodeNoOp = 0x3c
-	KBluetoothHCICommandWritePageScanType                               KBluetoothHCIOpCodeNoOp = 0x47
-	KBluetoothHCICommandWritePageTimeout                                KBluetoothHCIOpCodeNoOp = 0x18
-	KBluetoothHCICommandWriteRemoteAMPASSOC                             KBluetoothHCIOpCodeNoOp = 0xb
-	KBluetoothHCICommandWriteSCOFlowControlEnable                       KBluetoothHCIOpCodeNoOp = 0x2f
-	KBluetoothHCICommandWriteScanEnable                                 KBluetoothHCIOpCodeNoOp = 0x1a
-	KBluetoothHCICommandWriteSecureConnectionsHostSupport               KBluetoothHCIOpCodeNoOp = 0x7a
-	KBluetoothHCICommandWriteSimplePairingDebugMode                     KBluetoothHCIOpCodeNoOp = 0x4
-	KBluetoothHCICommandWriteSimplePairingMode                          KBluetoothHCIOpCodeNoOp = 0x56
-	KBluetoothHCICommandWriteStoredLinkKey                              KBluetoothHCIOpCodeNoOp = 0x11
-	KBluetoothHCICommandWriteSynchronizationTrainParameters             KBluetoothHCIOpCodeNoOp = 0x78
-	KBluetoothHCICommandWriteVoiceSetting                               KBluetoothHCIOpCodeNoOp = 0x26
-	KBluetoothHCIOpCodeNoOpValue                                        KBluetoothHCIOpCodeNoOp = 0
+	KBluetoothHCICommandAMPTest                                         KBluetoothHCIOpCodeNoOpConstants = 0x9
+	KBluetoothHCICommandAMPTestEnd                                      KBluetoothHCIOpCodeNoOpConstants = 0x8
+	KBluetoothHCICommandAcceptConnectionRequest                         KBluetoothHCIOpCodeNoOpConstants = 0x9
+	KBluetoothHCICommandAcceptSniffRequest                              KBluetoothHCIOpCodeNoOpConstants = 0x31
+	KBluetoothHCICommandAcceptSynchronousConnectionRequest              KBluetoothHCIOpCodeNoOpConstants = 0x29
+	KBluetoothHCICommandAddSCOConnection                                KBluetoothHCIOpCodeNoOpConstants = 0x7
+	KBluetoothHCICommandAuthenticationRequested                         KBluetoothHCIOpCodeNoOpConstants = 0x11
+	KBluetoothHCICommandChangeConnectionLinkKey                         KBluetoothHCIOpCodeNoOpConstants = 0x15
+	KBluetoothHCICommandChangeConnectionPacketType                      KBluetoothHCIOpCodeNoOpConstants = 0xf
+	KBluetoothHCICommandChangeLocalName                                 KBluetoothHCIOpCodeNoOpConstants = 0x13
+	KBluetoothHCICommandCreateConnection                                KBluetoothHCIOpCodeNoOpConstants = 0x5
+	KBluetoothHCICommandCreateConnectionCancel                          KBluetoothHCIOpCodeNoOpConstants = 0x8
+	KBluetoothHCICommandCreateNewUnitKey                                KBluetoothHCIOpCodeNoOpConstants = 0xb
+	KBluetoothHCICommandDeleteReservedLTADDR                            KBluetoothHCIOpCodeNoOpConstants = 0x75
+	KBluetoothHCICommandDeleteStoredLinkKey                             KBluetoothHCIOpCodeNoOpConstants = 0x12
+	KBluetoothHCICommandDisconnect                                      KBluetoothHCIOpCodeNoOpConstants = 0x6
+	KBluetoothHCICommandEnableAMPReceiverReports                        KBluetoothHCIOpCodeNoOpConstants = 0x7
+	KBluetoothHCICommandEnableDeviceUnderTestMode                       KBluetoothHCIOpCodeNoOpConstants = 0x3
+	KBluetoothHCICommandEnhancedAcceptSynchronousConnectionRequest      KBluetoothHCIOpCodeNoOpConstants = 0x3e
+	KBluetoothHCICommandEnhancedFlush                                   KBluetoothHCIOpCodeNoOpConstants = 0x5f
+	KBluetoothHCICommandEnhancedSetupSynchronousConnection              KBluetoothHCIOpCodeNoOpConstants = 0x3d
+	KBluetoothHCICommandExitParkMode                                    KBluetoothHCIOpCodeNoOpConstants = 0x6
+	KBluetoothHCICommandExitPeriodicInquiryMode                         KBluetoothHCIOpCodeNoOpConstants = 0x4
+	KBluetoothHCICommandExitSniffMode                                   KBluetoothHCIOpCodeNoOpConstants = 0x4
+	KBluetoothHCICommandFlowSpecification                               KBluetoothHCIOpCodeNoOpConstants = 0x10
+	KBluetoothHCICommandFlush                                           KBluetoothHCIOpCodeNoOpConstants = 0x8
+	KBluetoothHCICommandGetLinkQuality                                  KBluetoothHCIOpCodeNoOpConstants = 0x3
+	KBluetoothHCICommandGetMWSTransportLayerConfiguration               KBluetoothHCIOpCodeNoOpConstants = 0xc
+	KBluetoothHCICommandGroupHostController                             KBluetoothHCIOpCodeNoOpConstants = 0x3
+	KBluetoothHCICommandGroupInformational                              KBluetoothHCIOpCodeNoOpConstants = 0x4
+	KBluetoothHCICommandGroupLinkControl                                KBluetoothHCIOpCodeNoOpConstants = 0x1
+	KBluetoothHCICommandGroupLinkPolicy                                 KBluetoothHCIOpCodeNoOpConstants = 0x2
+	KBluetoothHCICommandGroupLogoTesting                                KBluetoothHCIOpCodeNoOpConstants = 0x3e
+	KBluetoothHCICommandGroupLowEnergy                                  KBluetoothHCIOpCodeNoOpConstants = 0x8
+	KBluetoothHCICommandGroupMax                                        KBluetoothHCIOpCodeNoOpConstants = 0x40
+	KBluetoothHCICommandGroupNoOp                                       KBluetoothHCIOpCodeNoOpConstants = 0
+	KBluetoothHCICommandGroupStatus                                     KBluetoothHCIOpCodeNoOpConstants = 0x5
+	KBluetoothHCICommandGroupTesting                                    KBluetoothHCIOpCodeNoOpConstants = 0x6
+	KBluetoothHCICommandGroupVendorSpecific                             KBluetoothHCIOpCodeNoOpConstants = 0x3f
+	KBluetoothHCICommandHoldMode                                        KBluetoothHCIOpCodeNoOpConstants = 0x1
+	KBluetoothHCICommandHostBufferSize                                  KBluetoothHCIOpCodeNoOpConstants = 0x33
+	KBluetoothHCICommandHostNumberOfCompletedPackets                    KBluetoothHCIOpCodeNoOpConstants = 0x35
+	KBluetoothHCICommandIOCapabilityRequestNegativeReply                KBluetoothHCIOpCodeNoOpConstants = 0x34
+	KBluetoothHCICommandIOCapabilityRequestReply                        KBluetoothHCIOpCodeNoOpConstants = 0x2b
+	KBluetoothHCICommandInquiry                                         KBluetoothHCIOpCodeNoOpConstants = 0x1
+	KBluetoothHCICommandInquiryCancel                                   KBluetoothHCIOpCodeNoOpConstants = 0x2
+	KBluetoothHCICommandLEAddDeviceToPeriodicAdvertiserList             KBluetoothHCIOpCodeNoOpConstants = 0x47
+	KBluetoothHCICommandLEAddDeviceToResolvingList                      KBluetoothHCIOpCodeNoOpConstants = 0x27
+	KBluetoothHCICommandLEAddDeviceToWhiteList                          KBluetoothHCIOpCodeNoOpConstants = 0x11
+	KBluetoothHCICommandLEClearAdvertisingSets                          KBluetoothHCIOpCodeNoOpConstants = 0x3d
+	KBluetoothHCICommandLEClearPeriodicAdvertiserList                   KBluetoothHCIOpCodeNoOpConstants = 0x49
+	KBluetoothHCICommandLEClearResolvingList                            KBluetoothHCIOpCodeNoOpConstants = 0x29
+	KBluetoothHCICommandLEClearWhiteList                                KBluetoothHCIOpCodeNoOpConstants = 0x10
+	KBluetoothHCICommandLEConnectionUpdate                              KBluetoothHCIOpCodeNoOpConstants = 0x13
+	KBluetoothHCICommandLECreateConnection                              KBluetoothHCIOpCodeNoOpConstants = 0xd
+	KBluetoothHCICommandLECreateConnectionCancel                        KBluetoothHCIOpCodeNoOpConstants = 0xe
+	KBluetoothHCICommandLEEncrypt                                       KBluetoothHCIOpCodeNoOpConstants = 0x17
+	KBluetoothHCICommandLEEnhancedReceiverTest                          KBluetoothHCIOpCodeNoOpConstants = 0x33
+	KBluetoothHCICommandLEEnhancedTransmitterTest                       KBluetoothHCIOpCodeNoOpConstants = 0x34
+	KBluetoothHCICommandLEExtendedCreateConnection                      KBluetoothHCIOpCodeNoOpConstants = 0x43
+	KBluetoothHCICommandLEGenerateDHKey                                 KBluetoothHCIOpCodeNoOpConstants = 0x26
+	KBluetoothHCICommandLELongTermKeyRequestNegativeReply               KBluetoothHCIOpCodeNoOpConstants = 0x1b
+	KBluetoothHCICommandLELongTermKeyRequestReply                       KBluetoothHCIOpCodeNoOpConstants = 0x1a
+	KBluetoothHCICommandLEPeriodicAdvertisingCreateSync                 KBluetoothHCIOpCodeNoOpConstants = 0x44
+	KBluetoothHCICommandLEPeriodicAdvertisingCreateSyncCancel           KBluetoothHCIOpCodeNoOpConstants = 0x45
+	KBluetoothHCICommandLEPeriodicAdvertisingTerminateSync              KBluetoothHCIOpCodeNoOpConstants = 0x46
+	KBluetoothHCICommandLERand                                          KBluetoothHCIOpCodeNoOpConstants = 0x18
+	KBluetoothHCICommandLEReadAdvertisingChannelTxPower                 KBluetoothHCIOpCodeNoOpConstants = 0x7
+	KBluetoothHCICommandLEReadBufferSize                                KBluetoothHCIOpCodeNoOpConstants = 0x2
+	KBluetoothHCICommandLEReadChannelMap                                KBluetoothHCIOpCodeNoOpConstants = 0x15
+	KBluetoothHCICommandLEReadLocalP256PublicKey                        KBluetoothHCIOpCodeNoOpConstants = 0x25
+	KBluetoothHCICommandLEReadLocalResolvableAddress                    KBluetoothHCIOpCodeNoOpConstants = 0x2c
+	KBluetoothHCICommandLEReadLocalSupportedFeatures                    KBluetoothHCIOpCodeNoOpConstants = 0x3
+	KBluetoothHCICommandLEReadMaximumDataLength                         KBluetoothHCIOpCodeNoOpConstants = 0x2f
+	KBluetoothHCICommandLEReadNumberofSupportedAdvertisingSets          KBluetoothHCIOpCodeNoOpConstants = 0x3b
+	KBluetoothHCICommandLEReadPeerResolvableAddress                     KBluetoothHCIOpCodeNoOpConstants = 0x2b
+	KBluetoothHCICommandLEReadPeriodicAdvertiserListSize                KBluetoothHCIOpCodeNoOpConstants = 0x4a
+	KBluetoothHCICommandLEReadPhy                                       KBluetoothHCIOpCodeNoOpConstants = 0x30
+	KBluetoothHCICommandLEReadRFPathCompensation                        KBluetoothHCIOpCodeNoOpConstants = 0x4c
+	KBluetoothHCICommandLEReadRemoteUsedFeatures                        KBluetoothHCIOpCodeNoOpConstants = 0x16
+	KBluetoothHCICommandLEReadResolvingListSize                         KBluetoothHCIOpCodeNoOpConstants = 0x2a
+	KBluetoothHCICommandLEReadSuggestedDefaultDataLength                KBluetoothHCIOpCodeNoOpConstants = 0x23
+	KBluetoothHCICommandLEReadSupportedStates                           KBluetoothHCIOpCodeNoOpConstants = 0x1c
+	KBluetoothHCICommandLEReadTransmitPower                             KBluetoothHCIOpCodeNoOpConstants = 0x4b
+	KBluetoothHCICommandLEReadWhiteListSize                             KBluetoothHCIOpCodeNoOpConstants = 0xf
+	KBluetoothHCICommandLEReceiverTest                                  KBluetoothHCIOpCodeNoOpConstants = 0x1d
+	KBluetoothHCICommandLERemoteConnectionParameterRequestNegativeReply KBluetoothHCIOpCodeNoOpConstants = 0x21
+	KBluetoothHCICommandLERemoteConnectionParameterRequestReply         KBluetoothHCIOpCodeNoOpConstants = 0x20
+	KBluetoothHCICommandLERemoveAdvertisingSet                          KBluetoothHCIOpCodeNoOpConstants = 0x3c
+	KBluetoothHCICommandLERemoveDeviceFromPeriodicAdvertiserList        KBluetoothHCIOpCodeNoOpConstants = 0x48
+	KBluetoothHCICommandLERemoveDeviceFromResolvingList                 KBluetoothHCIOpCodeNoOpConstants = 0x28
+	KBluetoothHCICommandLERemoveDeviceFromWhiteList                     KBluetoothHCIOpCodeNoOpConstants = 0x12
+	KBluetoothHCICommandLESetAddressResolutionEnable                    KBluetoothHCIOpCodeNoOpConstants = 0x2d
+	KBluetoothHCICommandLESetAdvertiseEnable                            KBluetoothHCIOpCodeNoOpConstants = 0xa
+	KBluetoothHCICommandLESetAdvertisingData                            KBluetoothHCIOpCodeNoOpConstants = 0x8
+	KBluetoothHCICommandLESetAdvertisingParameters                      KBluetoothHCIOpCodeNoOpConstants = 0x6
+	KBluetoothHCICommandLESetAdvertisingSetRandomAddress                KBluetoothHCIOpCodeNoOpConstants = 0x35
+	KBluetoothHCICommandLESetDataLength                                 KBluetoothHCIOpCodeNoOpConstants = 0x22
+	KBluetoothHCICommandLESetDefaultPhy                                 KBluetoothHCIOpCodeNoOpConstants = 0x31
+	KBluetoothHCICommandLESetEventMask                                  KBluetoothHCIOpCodeNoOpConstants = 0x1
+	KBluetoothHCICommandLESetExtendedAdvertisingData                    KBluetoothHCIOpCodeNoOpConstants = 0x37
+	KBluetoothHCICommandLESetExtendedAdvertisingEnableCommand           KBluetoothHCIOpCodeNoOpConstants = 0x39
+	KBluetoothHCICommandLESetExtendedAdvertisingParameters              KBluetoothHCIOpCodeNoOpConstants = 0x36
+	KBluetoothHCICommandLESetExtendedScanEnable                         KBluetoothHCIOpCodeNoOpConstants = 0x42
+	KBluetoothHCICommandLESetExtendedScanParameters                     KBluetoothHCIOpCodeNoOpConstants = 0x41
+	KBluetoothHCICommandLESetExtendedScanResponseData                   KBluetoothHCIOpCodeNoOpConstants = 0x38
+	KBluetoothHCICommandLESetHostChannelClassification                  KBluetoothHCIOpCodeNoOpConstants = 0x14
+	KBluetoothHCICommandLESetPeriodicAdvertisingData                    KBluetoothHCIOpCodeNoOpConstants = 0x3f
+	KBluetoothHCICommandLESetPeriodicAdvertisingEnable                  KBluetoothHCIOpCodeNoOpConstants = 0x40
+	KBluetoothHCICommandLESetPeriodicAdvertisingParameters              KBluetoothHCIOpCodeNoOpConstants = 0x3e
+	KBluetoothHCICommandLESetPhy                                        KBluetoothHCIOpCodeNoOpConstants = 0x32
+	KBluetoothHCICommandLESetPrivacyMode                                KBluetoothHCIOpCodeNoOpConstants = 0x4e
+	KBluetoothHCICommandLESetRandomAddress                              KBluetoothHCIOpCodeNoOpConstants = 0x5
+	KBluetoothHCICommandLESetResolvablePrivateAddressTimeout            KBluetoothHCIOpCodeNoOpConstants = 0x2e
+	KBluetoothHCICommandLESetScanEnable                                 KBluetoothHCIOpCodeNoOpConstants = 0xc
+	KBluetoothHCICommandLESetScanParameters                             KBluetoothHCIOpCodeNoOpConstants = 0xb
+	KBluetoothHCICommandLESetScanResponseData                           KBluetoothHCIOpCodeNoOpConstants = 0x9
+	KBluetoothHCICommandLEStartEncryption                               KBluetoothHCIOpCodeNoOpConstants = 0x19
+	KBluetoothHCICommandLETestEnd                                       KBluetoothHCIOpCodeNoOpConstants = 0x1f
+	KBluetoothHCICommandLETransmitterTest                               KBluetoothHCIOpCodeNoOpConstants = 0x1e
+	KBluetoothHCICommandLEWriteRFPathCompensation                       KBluetoothHCIOpCodeNoOpConstants = 0x4d
+	KBluetoothHCICommandLEWriteSuggestedDefaultDataLength               KBluetoothHCIOpCodeNoOpConstants = 0x24
+	KBluetoothHCICommandLinkKeyRequestNegativeReply                     KBluetoothHCIOpCodeNoOpConstants = 0xc
+	KBluetoothHCICommandLinkKeyRequestReply                             KBluetoothHCIOpCodeNoOpConstants = 0xb
+	KBluetoothHCICommandMasterLinkKey                                   KBluetoothHCIOpCodeNoOpConstants = 0x17
+	KBluetoothHCICommandMax                                             KBluetoothHCIOpCodeNoOpConstants = 0x3ff
+	KBluetoothHCICommandNoOp                                            KBluetoothHCIOpCodeNoOpConstants = 0
+	KBluetoothHCICommandPINCodeRequestNegativeReply                     KBluetoothHCIOpCodeNoOpConstants = 0xe
+	KBluetoothHCICommandPINCodeRequestReply                             KBluetoothHCIOpCodeNoOpConstants = 0xd
+	KBluetoothHCICommandParkMode                                        KBluetoothHCIOpCodeNoOpConstants = 0x5
+	KBluetoothHCICommandPeriodicInquiryMode                             KBluetoothHCIOpCodeNoOpConstants = 0x3
+	KBluetoothHCICommandQoSSetup                                        KBluetoothHCIOpCodeNoOpConstants = 0x7
+	KBluetoothHCICommandReadAFHChannelAssessmentMode                    KBluetoothHCIOpCodeNoOpConstants = 0x48
+	KBluetoothHCICommandReadAFHMappings                                 KBluetoothHCIOpCodeNoOpConstants = 0x6
+	KBluetoothHCICommandReadAuthenticatedPayloadTimeout                 KBluetoothHCIOpCodeNoOpConstants = 0x7b
+	KBluetoothHCICommandReadAuthenticationEnable                        KBluetoothHCIOpCodeNoOpConstants = 0x1f
+	KBluetoothHCICommandReadAutomaticFlushTimeout                       KBluetoothHCIOpCodeNoOpConstants = 0x27
+	KBluetoothHCICommandReadBestEffortFlushTimeout                      KBluetoothHCIOpCodeNoOpConstants = 0x69
+	KBluetoothHCICommandReadBufferSize                                  KBluetoothHCIOpCodeNoOpConstants = 0x5
+	KBluetoothHCICommandReadClassOfDevice                               KBluetoothHCIOpCodeNoOpConstants = 0x23
+	KBluetoothHCICommandReadClock                                       KBluetoothHCIOpCodeNoOpConstants = 0x7
+	KBluetoothHCICommandReadClockOffset                                 KBluetoothHCIOpCodeNoOpConstants = 0x1f
+	KBluetoothHCICommandReadConnectionAcceptTimeout                     KBluetoothHCIOpCodeNoOpConstants = 0x15
+	KBluetoothHCICommandReadCountryCode                                 KBluetoothHCIOpCodeNoOpConstants = 0x7
+	KBluetoothHCICommandReadCurrentIACLAP                               KBluetoothHCIOpCodeNoOpConstants = 0x39
+	KBluetoothHCICommandReadDataBlockSize                               KBluetoothHCIOpCodeNoOpConstants = 0xa
+	KBluetoothHCICommandReadDefaultErroneousDataReporting               KBluetoothHCIOpCodeNoOpConstants = 0x5a
+	KBluetoothHCICommandReadDefaultLinkPolicySettings                   KBluetoothHCIOpCodeNoOpConstants = 0xe
+	KBluetoothHCICommandReadDeviceAddress                               KBluetoothHCIOpCodeNoOpConstants = 0x9
+	KBluetoothHCICommandReadEncryptionKeySize                           KBluetoothHCIOpCodeNoOpConstants = 0x8
+	KBluetoothHCICommandReadEncryptionMode                              KBluetoothHCIOpCodeNoOpConstants = 0x21
+	KBluetoothHCICommandReadEnhancedTransmitPowerLevel                  KBluetoothHCIOpCodeNoOpConstants = 0x68
+	KBluetoothHCICommandReadExtendedInquiryLength                       KBluetoothHCIOpCodeNoOpConstants = 0x80
+	KBluetoothHCICommandReadExtendedInquiryResponse                     KBluetoothHCIOpCodeNoOpConstants = 0x51
+	KBluetoothHCICommandReadExtendedPageTimeout                         KBluetoothHCIOpCodeNoOpConstants = 0x7e
+	KBluetoothHCICommandReadFailedContactCounter                        KBluetoothHCIOpCodeNoOpConstants = 0x1
+	KBluetoothHCICommandReadFlowControlMode                             KBluetoothHCIOpCodeNoOpConstants = 0x66
+	KBluetoothHCICommandReadHoldModeActivity                            KBluetoothHCIOpCodeNoOpConstants = 0x2b
+	KBluetoothHCICommandReadInquiryMode                                 KBluetoothHCIOpCodeNoOpConstants = 0x44
+	KBluetoothHCICommandReadInquiryResponseTransmitPower                KBluetoothHCIOpCodeNoOpConstants = 0x58
+	KBluetoothHCICommandReadInquiryScanActivity                         KBluetoothHCIOpCodeNoOpConstants = 0x1d
+	KBluetoothHCICommandReadInquiryScanType                             KBluetoothHCIOpCodeNoOpConstants = 0x42
+	KBluetoothHCICommandReadLEHostSupported                             KBluetoothHCIOpCodeNoOpConstants = 0x6c
+	KBluetoothHCICommandReadLMPHandle                                   KBluetoothHCIOpCodeNoOpConstants = 0x20
+	KBluetoothHCICommandReadLinkPolicySettings                          KBluetoothHCIOpCodeNoOpConstants = 0xc
+	KBluetoothHCICommandReadLinkSupervisionTimeout                      KBluetoothHCIOpCodeNoOpConstants = 0x36
+	KBluetoothHCICommandReadLocalAMPASSOC                               KBluetoothHCIOpCodeNoOpConstants = 0xa
+	KBluetoothHCICommandReadLocalAMPInfo                                KBluetoothHCIOpCodeNoOpConstants = 0x9
+	KBluetoothHCICommandReadLocalExtendedFeatures                       KBluetoothHCIOpCodeNoOpConstants = 0x4
+	KBluetoothHCICommandReadLocalName                                   KBluetoothHCIOpCodeNoOpConstants = 0x14
+	KBluetoothHCICommandReadLocalOOBData                                KBluetoothHCIOpCodeNoOpConstants = 0x57
+	KBluetoothHCICommandReadLocalOOBExtendedData                        KBluetoothHCIOpCodeNoOpConstants = 0x7d
+	KBluetoothHCICommandReadLocalSupportedCodecs                        KBluetoothHCIOpCodeNoOpConstants = 0xb
+	KBluetoothHCICommandReadLocalSupportedCommands                      KBluetoothHCIOpCodeNoOpConstants = 0x2
+	KBluetoothHCICommandReadLocalSupportedFeatures                      KBluetoothHCIOpCodeNoOpConstants = 0x3
+	KBluetoothHCICommandReadLocalVersionInformation                     KBluetoothHCIOpCodeNoOpConstants = 0x1
+	KBluetoothHCICommandReadLocationData                                KBluetoothHCIOpCodeNoOpConstants = 0x64
+	KBluetoothHCICommandReadLogicalLinkAcceptTimeout                    KBluetoothHCIOpCodeNoOpConstants = 0x61
+	KBluetoothHCICommandReadLoopbackMode                                KBluetoothHCIOpCodeNoOpConstants = 0x1
+	KBluetoothHCICommandReadNumberOfBroadcastRetransmissions            KBluetoothHCIOpCodeNoOpConstants = 0x29
+	KBluetoothHCICommandReadNumberOfSupportedIAC                        KBluetoothHCIOpCodeNoOpConstants = 0x38
+	KBluetoothHCICommandReadPINType                                     KBluetoothHCIOpCodeNoOpConstants = 0x9
+	KBluetoothHCICommandReadPageScanActivity                            KBluetoothHCIOpCodeNoOpConstants = 0x1b
+	KBluetoothHCICommandReadPageScanMode                                KBluetoothHCIOpCodeNoOpConstants = 0x3d
+	KBluetoothHCICommandReadPageScanPeriodMode                          KBluetoothHCIOpCodeNoOpConstants = 0x3b
+	KBluetoothHCICommandReadPageScanType                                KBluetoothHCIOpCodeNoOpConstants = 0x46
+	KBluetoothHCICommandReadPageTimeout                                 KBluetoothHCIOpCodeNoOpConstants = 0x17
+	KBluetoothHCICommandReadRSSI                                        KBluetoothHCIOpCodeNoOpConstants = 0x5
+	KBluetoothHCICommandReadRemoteExtendedFeatures                      KBluetoothHCIOpCodeNoOpConstants = 0x1c
+	KBluetoothHCICommandReadRemoteSupportedFeatures                     KBluetoothHCIOpCodeNoOpConstants = 0x1b
+	KBluetoothHCICommandReadRemoteVersionInformation                    KBluetoothHCIOpCodeNoOpConstants = 0x1d
+	KBluetoothHCICommandReadSCOFlowControlEnable                        KBluetoothHCIOpCodeNoOpConstants = 0x2e
+	KBluetoothHCICommandReadScanEnable                                  KBluetoothHCIOpCodeNoOpConstants = 0x19
+	KBluetoothHCICommandReadSecureConnectionsHostSupport                KBluetoothHCIOpCodeNoOpConstants = 0x79
+	KBluetoothHCICommandReadSimplePairingMode                           KBluetoothHCIOpCodeNoOpConstants = 0x55
+	KBluetoothHCICommandReadStoredLinkKey                               KBluetoothHCIOpCodeNoOpConstants = 0xd
+	KBluetoothHCICommandReadSynchronizationTrainParameters              KBluetoothHCIOpCodeNoOpConstants = 0x77
+	KBluetoothHCICommandReadTransmitPowerLevel                          KBluetoothHCIOpCodeNoOpConstants = 0x2d
+	KBluetoothHCICommandReadVoiceSetting                                KBluetoothHCIOpCodeNoOpConstants = 0x25
+	KBluetoothHCICommandReceiveSynchronizationTrain                     KBluetoothHCIOpCodeNoOpConstants = 0x44
+	KBluetoothHCICommandRefreshEncryptionKey                            KBluetoothHCIOpCodeNoOpConstants = 0x53
+	KBluetoothHCICommandRejectConnectionRequest                         KBluetoothHCIOpCodeNoOpConstants = 0xa
+	KBluetoothHCICommandRejectSniffRequest                              KBluetoothHCIOpCodeNoOpConstants = 0x32
+	KBluetoothHCICommandRejectSynchronousConnectionRequest              KBluetoothHCIOpCodeNoOpConstants = 0x2a
+	KBluetoothHCICommandRemoteNameRequest                               KBluetoothHCIOpCodeNoOpConstants = 0x19
+	KBluetoothHCICommandRemoteNameRequestCancel                         KBluetoothHCIOpCodeNoOpConstants = 0x1a
+	KBluetoothHCICommandRemoteOOBDataRequestNegativeReply               KBluetoothHCIOpCodeNoOpConstants = 0x33
+	KBluetoothHCICommandRemoteOOBDataRequestReply                       KBluetoothHCIOpCodeNoOpConstants = 0x30
+	KBluetoothHCICommandRemoteOOBExtendedDataRequestReply               KBluetoothHCIOpCodeNoOpConstants = 0x45
+	KBluetoothHCICommandReset                                           KBluetoothHCIOpCodeNoOpConstants = 0x3
+	KBluetoothHCICommandResetFailedContactCounter                       KBluetoothHCIOpCodeNoOpConstants = 0x2
+	KBluetoothHCICommandRoleDiscovery                                   KBluetoothHCIOpCodeNoOpConstants = 0x9
+	KBluetoothHCICommandSendKeypressNotification                        KBluetoothHCIOpCodeNoOpConstants = 0x60
+	KBluetoothHCICommandSetAFHClassification                            KBluetoothHCIOpCodeNoOpConstants = 0x3f
+	KBluetoothHCICommandSetConnectionEncryption                         KBluetoothHCIOpCodeNoOpConstants = 0x13
+	KBluetoothHCICommandSetConnectionlessPeripheralBroadcast            KBluetoothHCIOpCodeNoOpConstants = 0x41
+	KBluetoothHCICommandSetConnectionlessPeripheralBroadcastData        KBluetoothHCIOpCodeNoOpConstants = 0x76
+	KBluetoothHCICommandSetConnectionlessPeripheralBroadcastReceive     KBluetoothHCIOpCodeNoOpConstants = 0x42
+	KBluetoothHCICommandSetConnectionlessSlaveBroadcast                 KBluetoothHCIOpCodeNoOpConstants = 65
+	KBluetoothHCICommandSetConnectionlessSlaveBroadcastData             KBluetoothHCIOpCodeNoOpConstants = 118
+	KBluetoothHCICommandSetConnectionlessSlaveBroadcastReceive          KBluetoothHCIOpCodeNoOpConstants = 66
+	KBluetoothHCICommandSetEventFilter                                  KBluetoothHCIOpCodeNoOpConstants = 0x5
+	KBluetoothHCICommandSetEventMask                                    KBluetoothHCIOpCodeNoOpConstants = 0x1
+	KBluetoothHCICommandSetEventMaskPageTwo                             KBluetoothHCIOpCodeNoOpConstants = 0x63
+	KBluetoothHCICommandSetExternalFrameConfiguration                   KBluetoothHCIOpCodeNoOpConstants = 0x6f
+	KBluetoothHCICommandSetHostControllerToHostFlowControl              KBluetoothHCIOpCodeNoOpConstants = 0x31
+	KBluetoothHCICommandSetMWSChannelParameters                         KBluetoothHCIOpCodeNoOpConstants = 0x6e
+	KBluetoothHCICommandSetMWSPATTERNConfiguration                      KBluetoothHCIOpCodeNoOpConstants = 0x73
+	KBluetoothHCICommandSetMWSScanFrequencyTable                        KBluetoothHCIOpCodeNoOpConstants = 0x72
+	KBluetoothHCICommandSetMWSSignaling                                 KBluetoothHCIOpCodeNoOpConstants = 0x70
+	KBluetoothHCICommandSetMWSTransportLayer                            KBluetoothHCIOpCodeNoOpConstants = 0x71
+	KBluetoothHCICommandSetReservedLTADDR                               KBluetoothHCIOpCodeNoOpConstants = 0x74
+	KBluetoothHCICommandSetTriggeredClockCapture                        KBluetoothHCIOpCodeNoOpConstants = 0xd
+	KBluetoothHCICommandSetupSynchronousConnection                      KBluetoothHCIOpCodeNoOpConstants = 0x28
+	KBluetoothHCICommandShortRangeMode                                  KBluetoothHCIOpCodeNoOpConstants = 0x6b
+	KBluetoothHCICommandSniffMode                                       KBluetoothHCIOpCodeNoOpConstants = 0x3
+	KBluetoothHCICommandSniffSubrating                                  KBluetoothHCIOpCodeNoOpConstants = 0x11
+	KBluetoothHCICommandStartSynchronizationTrain                       KBluetoothHCIOpCodeNoOpConstants = 0x43
+	KBluetoothHCICommandSwitchRole                                      KBluetoothHCIOpCodeNoOpConstants = 0xb
+	KBluetoothHCICommandTruncatedPage                                   KBluetoothHCIOpCodeNoOpConstants = 0x3f
+	KBluetoothHCICommandTruncatedPageCancel                             KBluetoothHCIOpCodeNoOpConstants = 0x40
+	KBluetoothHCICommandUserConfirmationRequestNegativeReply            KBluetoothHCIOpCodeNoOpConstants = 0x2d
+	KBluetoothHCICommandUserConfirmationRequestReply                    KBluetoothHCIOpCodeNoOpConstants = 0x2c
+	KBluetoothHCICommandUserPasskeyRequestNegativeReply                 KBluetoothHCIOpCodeNoOpConstants = 0x2f
+	KBluetoothHCICommandUserPasskeyRequestReply                         KBluetoothHCIOpCodeNoOpConstants = 0x2e
+	KBluetoothHCICommandWriteAFHChannelAssessmentMode                   KBluetoothHCIOpCodeNoOpConstants = 0x49
+	KBluetoothHCICommandWriteAuthenticatedPayloadTimeout                KBluetoothHCIOpCodeNoOpConstants = 0x7c
+	KBluetoothHCICommandWriteAuthenticationEnable                       KBluetoothHCIOpCodeNoOpConstants = 0x20
+	KBluetoothHCICommandWriteAutomaticFlushTimeout                      KBluetoothHCIOpCodeNoOpConstants = 0x28
+	KBluetoothHCICommandWriteBestEffortFlushTimeout                     KBluetoothHCIOpCodeNoOpConstants = 0x6a
+	KBluetoothHCICommandWriteClassOfDevice                              KBluetoothHCIOpCodeNoOpConstants = 0x24
+	KBluetoothHCICommandWriteConnectionAcceptTimeout                    KBluetoothHCIOpCodeNoOpConstants = 0x16
+	KBluetoothHCICommandWriteCurrentIACLAP                              KBluetoothHCIOpCodeNoOpConstants = 0x3a
+	KBluetoothHCICommandWriteDefaultErroneousDataReporting              KBluetoothHCIOpCodeNoOpConstants = 0x5b
+	KBluetoothHCICommandWriteDefaultLinkPolicySettings                  KBluetoothHCIOpCodeNoOpConstants = 0xf
+	KBluetoothHCICommandWriteEncryptionMode                             KBluetoothHCIOpCodeNoOpConstants = 0x22
+	KBluetoothHCICommandWriteExtendedInquiryLength                      KBluetoothHCIOpCodeNoOpConstants = 0x81
+	KBluetoothHCICommandWriteExtendedInquiryResponse                    KBluetoothHCIOpCodeNoOpConstants = 0x52
+	KBluetoothHCICommandWriteExtendedPageTimeout                        KBluetoothHCIOpCodeNoOpConstants = 0x7f
+	KBluetoothHCICommandWriteFlowControlMode                            KBluetoothHCIOpCodeNoOpConstants = 0x67
+	KBluetoothHCICommandWriteHoldModeActivity                           KBluetoothHCIOpCodeNoOpConstants = 0x2c
+	KBluetoothHCICommandWriteInquiryMode                                KBluetoothHCIOpCodeNoOpConstants = 0x45
+	KBluetoothHCICommandWriteInquiryResponseTransmitPower               KBluetoothHCIOpCodeNoOpConstants = 0x59
+	KBluetoothHCICommandWriteInquiryScanActivity                        KBluetoothHCIOpCodeNoOpConstants = 0x1e
+	KBluetoothHCICommandWriteInquiryScanType                            KBluetoothHCIOpCodeNoOpConstants = 0x43
+	KBluetoothHCICommandWriteLEHostSupported                            KBluetoothHCIOpCodeNoOpConstants = 0x6d
+	KBluetoothHCICommandWriteLinkPolicySettings                         KBluetoothHCIOpCodeNoOpConstants = 0xd
+	KBluetoothHCICommandWriteLinkSupervisionTimeout                     KBluetoothHCIOpCodeNoOpConstants = 0x37
+	KBluetoothHCICommandWriteLocationData                               KBluetoothHCIOpCodeNoOpConstants = 0x65
+	KBluetoothHCICommandWriteLogicalLinkAcceptTimeout                   KBluetoothHCIOpCodeNoOpConstants = 0x62
+	KBluetoothHCICommandWriteLoopbackMode                               KBluetoothHCIOpCodeNoOpConstants = 0x2
+	KBluetoothHCICommandWriteNumberOfBroadcastRetransmissions           KBluetoothHCIOpCodeNoOpConstants = 0x2a
+	KBluetoothHCICommandWritePINType                                    KBluetoothHCIOpCodeNoOpConstants = 0xa
+	KBluetoothHCICommandWritePageScanActivity                           KBluetoothHCIOpCodeNoOpConstants = 0x1c
+	KBluetoothHCICommandWritePageScanMode                               KBluetoothHCIOpCodeNoOpConstants = 0x3e
+	KBluetoothHCICommandWritePageScanPeriodMode                         KBluetoothHCIOpCodeNoOpConstants = 0x3c
+	KBluetoothHCICommandWritePageScanType                               KBluetoothHCIOpCodeNoOpConstants = 0x47
+	KBluetoothHCICommandWritePageTimeout                                KBluetoothHCIOpCodeNoOpConstants = 0x18
+	KBluetoothHCICommandWriteRemoteAMPASSOC                             KBluetoothHCIOpCodeNoOpConstants = 0xb
+	KBluetoothHCICommandWriteSCOFlowControlEnable                       KBluetoothHCIOpCodeNoOpConstants = 0x2f
+	KBluetoothHCICommandWriteScanEnable                                 KBluetoothHCIOpCodeNoOpConstants = 0x1a
+	KBluetoothHCICommandWriteSecureConnectionsHostSupport               KBluetoothHCIOpCodeNoOpConstants = 0x7a
+	KBluetoothHCICommandWriteSimplePairingDebugMode                     KBluetoothHCIOpCodeNoOpConstants = 0x4
+	KBluetoothHCICommandWriteSimplePairingMode                          KBluetoothHCIOpCodeNoOpConstants = 0x56
+	KBluetoothHCICommandWriteStoredLinkKey                              KBluetoothHCIOpCodeNoOpConstants = 0x11
+	KBluetoothHCICommandWriteSynchronizationTrainParameters             KBluetoothHCIOpCodeNoOpConstants = 0x78
+	KBluetoothHCICommandWriteVoiceSetting                               KBluetoothHCIOpCodeNoOpConstants = 0x26
+	KBluetoothHCIOpCodeNoOp                                             KBluetoothHCIOpCodeNoOpConstants = 0
 )
 
-func (e KBluetoothHCIOpCodeNoOp) String() string {
+func (e KBluetoothHCIOpCodeNoOpConstants) String() string {
 	switch e {
 	case KBluetoothHCICommandAMPTest:
 		return "KBluetoothHCICommandAMPTest"
@@ -4848,7 +4848,7 @@ func (e KBluetoothHCIOpCodeNoOp) String() string {
 	case KBluetoothHCICommandWriteSynchronizationTrainParameters:
 		return "KBluetoothHCICommandWriteSynchronizationTrainParameters"
 	default:
-		return fmt.Sprintf("KBluetoothHCIOpCodeNoOp(%d)", e)
+		return fmt.Sprintf("KBluetoothHCIOpCodeNoOpConstants(%d)", e)
 	}
 }
 
@@ -4995,16 +4995,16 @@ func (e KBluetoothL2CAPChannel) String() string {
 	}
 }
 
-type KBluetoothL2CAPConfigurationOptionMTULength uint32
+type KBluetoothL2CAPConfigurationOptionMTULengthConstants uint32
 
 const (
-	KBluetoothL2CAPConfigurationOptionFlushTimeoutLength                 KBluetoothL2CAPConfigurationOptionMTULength = 2
-	KBluetoothL2CAPConfigurationOptionMTULengthValue                     KBluetoothL2CAPConfigurationOptionMTULength = 2
-	KBluetoothL2CAPConfigurationOptionQoSLength                          KBluetoothL2CAPConfigurationOptionMTULength = 22
-	KBluetoothL2CAPConfigurationOptionRetransmissionAndFlowControlLength KBluetoothL2CAPConfigurationOptionMTULength = 9
+	KBluetoothL2CAPConfigurationOptionFlushTimeoutLength                 KBluetoothL2CAPConfigurationOptionMTULengthConstants = 2
+	KBluetoothL2CAPConfigurationOptionMTULength                          KBluetoothL2CAPConfigurationOptionMTULengthConstants = 2
+	KBluetoothL2CAPConfigurationOptionQoSLength                          KBluetoothL2CAPConfigurationOptionMTULengthConstants = 22
+	KBluetoothL2CAPConfigurationOptionRetransmissionAndFlowControlLength KBluetoothL2CAPConfigurationOptionMTULengthConstants = 9
 )
 
-func (e KBluetoothL2CAPConfigurationOptionMTULength) String() string {
+func (e KBluetoothL2CAPConfigurationOptionMTULengthConstants) String() string {
 	switch e {
 	case KBluetoothL2CAPConfigurationOptionFlushTimeoutLength:
 		return "KBluetoothL2CAPConfigurationOptionFlushTimeoutLength"
@@ -5013,7 +5013,7 @@ func (e KBluetoothL2CAPConfigurationOptionMTULength) String() string {
 	case KBluetoothL2CAPConfigurationOptionRetransmissionAndFlowControlLength:
 		return "KBluetoothL2CAPConfigurationOptionRetransmissionAndFlowControlLength"
 	default:
-		return fmt.Sprintf("KBluetoothL2CAPConfigurationOptionMTULength(%d)", e)
+		return fmt.Sprintf("KBluetoothL2CAPConfigurationOptionMTULengthConstants(%d)", e)
 	}
 }
 
@@ -5043,34 +5043,34 @@ func (e KBluetoothL2CAPFlushTimeout) String() string {
 
 const KBluetoothL2CAPInfoTypeMaxConnectionlessMTUSize uint32 = 0x1
 
-type KBluetoothL2CAPMTULowEnergyDefault uint32
+type KBluetoothL2CAPMTULowEnergyDefaultConstants uint32
 
 const (
-	KBluetoothL2CAPFlushTimeoutDefault       KBluetoothL2CAPMTULowEnergyDefault = 65535
-	KBluetoothL2CAPMTUDefault                KBluetoothL2CAPMTULowEnergyDefault = 0x3f9
-	KBluetoothL2CAPMTULowEnergyDefaultValue  KBluetoothL2CAPMTULowEnergyDefault = 27
-	KBluetoothL2CAPMTULowEnergyMax           KBluetoothL2CAPMTULowEnergyDefault = 251
-	KBluetoothL2CAPMTUMaximum                KBluetoothL2CAPMTULowEnergyDefault = 0xffff
-	KBluetoothL2CAPMTUMinimum                KBluetoothL2CAPMTULowEnergyDefault = 0x30
-	KBluetoothL2CAPMTUSIG                    KBluetoothL2CAPMTULowEnergyDefault = 0x30
-	KBluetoothL2CAPMTUStart                  KBluetoothL2CAPMTULowEnergyDefault = 0x7fff
-	KBluetoothL2CAPQoSDelayVariationDefault  KBluetoothL2CAPMTULowEnergyDefault = 0xffffffff
-	KBluetoothL2CAPQoSFlagsDefault           KBluetoothL2CAPMTULowEnergyDefault = 0
-	KBluetoothL2CAPQoSLatencyDefault         KBluetoothL2CAPMTULowEnergyDefault = 0xffffffff
-	KBluetoothL2CAPQoSPeakBandwidthDefault   KBluetoothL2CAPMTULowEnergyDefault = 0
-	KBluetoothL2CAPQoSTokenBucketSizeDefault KBluetoothL2CAPMTULowEnergyDefault = 0
-	KBluetoothL2CAPQoSTokenRateDefault       KBluetoothL2CAPMTULowEnergyDefault = 0
-	KBluetoothL2CAPQoSTypeDefault            KBluetoothL2CAPMTULowEnergyDefault = 1
+	KBluetoothL2CAPFlushTimeoutDefault       KBluetoothL2CAPMTULowEnergyDefaultConstants = 65535
+	KBluetoothL2CAPMTUDefault                KBluetoothL2CAPMTULowEnergyDefaultConstants = 0x3f9
+	KBluetoothL2CAPMTULowEnergyDefault       KBluetoothL2CAPMTULowEnergyDefaultConstants = 27
+	KBluetoothL2CAPMTULowEnergyMax           KBluetoothL2CAPMTULowEnergyDefaultConstants = 251
+	KBluetoothL2CAPMTUMaximum                KBluetoothL2CAPMTULowEnergyDefaultConstants = 0xffff
+	KBluetoothL2CAPMTUMinimum                KBluetoothL2CAPMTULowEnergyDefaultConstants = 0x30
+	KBluetoothL2CAPMTUSIG                    KBluetoothL2CAPMTULowEnergyDefaultConstants = 0x30
+	KBluetoothL2CAPMTUStart                  KBluetoothL2CAPMTULowEnergyDefaultConstants = 0x7fff
+	KBluetoothL2CAPQoSDelayVariationDefault  KBluetoothL2CAPMTULowEnergyDefaultConstants = 0xffffffff
+	KBluetoothL2CAPQoSFlagsDefault           KBluetoothL2CAPMTULowEnergyDefaultConstants = 0
+	KBluetoothL2CAPQoSLatencyDefault         KBluetoothL2CAPMTULowEnergyDefaultConstants = 0xffffffff
+	KBluetoothL2CAPQoSPeakBandwidthDefault   KBluetoothL2CAPMTULowEnergyDefaultConstants = 0
+	KBluetoothL2CAPQoSTokenBucketSizeDefault KBluetoothL2CAPMTULowEnergyDefaultConstants = 0
+	KBluetoothL2CAPQoSTokenRateDefault       KBluetoothL2CAPMTULowEnergyDefaultConstants = 0
+	KBluetoothL2CAPQoSTypeDefault            KBluetoothL2CAPMTULowEnergyDefaultConstants = 1
 )
 
-func (e KBluetoothL2CAPMTULowEnergyDefault) String() string {
+func (e KBluetoothL2CAPMTULowEnergyDefaultConstants) String() string {
 	switch e {
 	case KBluetoothL2CAPFlushTimeoutDefault:
 		return "KBluetoothL2CAPFlushTimeoutDefault"
 	case KBluetoothL2CAPMTUDefault:
 		return "KBluetoothL2CAPMTUDefault"
-	case KBluetoothL2CAPMTULowEnergyDefaultValue:
-		return "KBluetoothL2CAPMTULowEnergyDefaultValue"
+	case KBluetoothL2CAPMTULowEnergyDefault:
+		return "KBluetoothL2CAPMTULowEnergyDefault"
 	case KBluetoothL2CAPMTULowEnergyMax:
 		return "KBluetoothL2CAPMTULowEnergyMax"
 	case KBluetoothL2CAPMTUMinimum:
@@ -5084,21 +5084,21 @@ func (e KBluetoothL2CAPMTULowEnergyDefault) String() string {
 	case KBluetoothL2CAPQoSTypeDefault:
 		return "KBluetoothL2CAPQoSTypeDefault"
 	default:
-		return fmt.Sprintf("KBluetoothL2CAPMTULowEnergyDefault(%d)", e)
+		return fmt.Sprintf("KBluetoothL2CAPMTULowEnergyDefaultConstants(%d)", e)
 	}
 }
 
-type KBluetoothL2CAPMaxPacketSize uint32
+type KBluetoothL2CAPMaxPacketSizeConstants uint32
 
 const (
-	KBluetoothACLLogicalChannelL2CAPContinue KBluetoothL2CAPMaxPacketSize = 1
-	KBluetoothACLLogicalChannelL2CAPStart    KBluetoothL2CAPMaxPacketSize = 2
-	KBluetoothACLLogicalChannelLMP           KBluetoothL2CAPMaxPacketSize = 3
-	KBluetoothACLLogicalChannelReserved      KBluetoothL2CAPMaxPacketSize = 0
-	KBluetoothL2CAPMaxPacketSizeValue        KBluetoothL2CAPMaxPacketSize = 65535
+	KBluetoothACLLogicalChannelL2CAPContinue KBluetoothL2CAPMaxPacketSizeConstants = 1
+	KBluetoothACLLogicalChannelL2CAPStart    KBluetoothL2CAPMaxPacketSizeConstants = 2
+	KBluetoothACLLogicalChannelLMP           KBluetoothL2CAPMaxPacketSizeConstants = 3
+	KBluetoothACLLogicalChannelReserved      KBluetoothL2CAPMaxPacketSizeConstants = 0
+	KBluetoothL2CAPMaxPacketSize             KBluetoothL2CAPMaxPacketSizeConstants = 65535
 )
 
-func (e KBluetoothL2CAPMaxPacketSize) String() string {
+func (e KBluetoothL2CAPMaxPacketSizeConstants) String() string {
 	switch e {
 	case KBluetoothACLLogicalChannelL2CAPContinue:
 		return "KBluetoothACLLogicalChannelL2CAPContinue"
@@ -5108,10 +5108,10 @@ func (e KBluetoothL2CAPMaxPacketSize) String() string {
 		return "KBluetoothACLLogicalChannelLMP"
 	case KBluetoothACLLogicalChannelReserved:
 		return "KBluetoothACLLogicalChannelReserved"
-	case KBluetoothL2CAPMaxPacketSizeValue:
-		return "KBluetoothL2CAPMaxPacketSizeValue"
+	case KBluetoothL2CAPMaxPacketSize:
+		return "KBluetoothL2CAPMaxPacketSize"
 	default:
-		return fmt.Sprintf("KBluetoothL2CAPMaxPacketSize(%d)", e)
+		return fmt.Sprintf("KBluetoothL2CAPMaxPacketSizeConstants(%d)", e)
 	}
 }
 
@@ -5312,27 +5312,27 @@ func (e KBluetoothLEMaxTX) String() string {
 	}
 }
 
-type KBluetoothLESecurityManagerNoBonding uint32
+type KBluetoothLESecurityManagerNoBondingConstants uint32
 
 const (
-	KBluetoothLESecurityManagerBonding        KBluetoothLESecurityManagerNoBonding = 1
-	KBluetoothLESecurityManagerNoBondingValue KBluetoothLESecurityManagerNoBonding = 0
-	KBluetoothLESecurityManagerReservedEnd    KBluetoothLESecurityManagerNoBonding = 3
-	KBluetoothLESecurityManagerReservedStart  KBluetoothLESecurityManagerNoBonding = 2
+	KBluetoothLESecurityManagerBonding       KBluetoothLESecurityManagerNoBondingConstants = 1
+	KBluetoothLESecurityManagerNoBonding     KBluetoothLESecurityManagerNoBondingConstants = 0
+	KBluetoothLESecurityManagerReservedEnd   KBluetoothLESecurityManagerNoBondingConstants = 3
+	KBluetoothLESecurityManagerReservedStart KBluetoothLESecurityManagerNoBondingConstants = 2
 )
 
-func (e KBluetoothLESecurityManagerNoBonding) String() string {
+func (e KBluetoothLESecurityManagerNoBondingConstants) String() string {
 	switch e {
 	case KBluetoothLESecurityManagerBonding:
 		return "KBluetoothLESecurityManagerBonding"
-	case KBluetoothLESecurityManagerNoBondingValue:
-		return "KBluetoothLESecurityManagerNoBondingValue"
+	case KBluetoothLESecurityManagerNoBonding:
+		return "KBluetoothLESecurityManagerNoBonding"
 	case KBluetoothLESecurityManagerReservedEnd:
 		return "KBluetoothLESecurityManagerReservedEnd"
 	case KBluetoothLESecurityManagerReservedStart:
 		return "KBluetoothLESecurityManagerReservedStart"
 	default:
-		return fmt.Sprintf("KBluetoothLESecurityManagerNoBonding(%d)", e)
+		return fmt.Sprintf("KBluetoothLESecurityManagerNoBondingConstants(%d)", e)
 	}
 }
 

@@ -184,27 +184,55 @@ func NewMPSCNNLocalContrastNormalization() MPSCNNLocalContrastNormalization {
 	return rv
 }
 
+// Deprecated: Use [NewMPSCNNLocalContrastNormalization] instead.
+//
+//go:fix inline
+func NewCNNLocalContrastNormalization() MPSCNNLocalContrastNormalization {
+	return NewMPSCNNLocalContrastNormalization()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
-func NewCNNLocalContrastNormalizationWithCoder(aDecoder foundation.INSCoder) MPSCNNLocalContrastNormalization {
+func NewMPSCNNLocalContrastNormalizationWithCoder(aDecoder foundation.INSCoder) MPSCNNLocalContrastNormalization {
 	instance := getMPSCNNLocalContrastNormalizationClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), aDecoder)
 	return MPSCNNLocalContrastNormalizationFromID(rv)
 }
 
+// Deprecated: Use [NewMPSCNNLocalContrastNormalizationWithCoder] instead.
+//
+//go:fix inline
+func NewCNNLocalContrastNormalizationWithCoder(aDecoder foundation.INSCoder) MPSCNNLocalContrastNormalization {
+	return NewMPSCNNLocalContrastNormalizationWithCoder(aDecoder)
+}
+
 // Initializes a local contrast normalization kernel.
 //
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNLocalContrastNormalization/init(coder:device:)
-func NewCNNLocalContrastNormalizationWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNLocalContrastNormalization {
+func NewMPSCNNLocalContrastNormalizationWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNLocalContrastNormalization {
 	instance := getMPSCNNLocalContrastNormalizationClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:device:"), aDecoder, device)
 	return MPSCNNLocalContrastNormalizationFromID(rv)
 }
 
+// Deprecated: Use [NewMPSCNNLocalContrastNormalizationWithCoderDevice] instead.
+//
+//go:fix inline
+func NewCNNLocalContrastNormalizationWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNLocalContrastNormalization {
+	return NewMPSCNNLocalContrastNormalizationWithCoderDevice(aDecoder, device)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNKernel/init(device:)
-func NewCNNLocalContrastNormalizationWithDevice(device metal.MTLDevice) MPSCNNLocalContrastNormalization {
+func NewMPSCNNLocalContrastNormalizationWithDevice(device metal.MTLDevice) MPSCNNLocalContrastNormalization {
 	instance := getMPSCNNLocalContrastNormalizationClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:"), device)
 	return MPSCNNLocalContrastNormalizationFromID(rv)
+}
+
+// Deprecated: Use [NewMPSCNNLocalContrastNormalizationWithDevice] instead.
+//
+//go:fix inline
+func NewCNNLocalContrastNormalizationWithDevice(device metal.MTLDevice) MPSCNNLocalContrastNormalization {
+	return NewMPSCNNLocalContrastNormalizationWithDevice(device)
 }
 
 // Initializes a local contrast normalization kernel.
@@ -222,10 +250,17 @@ func NewCNNLocalContrastNormalizationWithDevice(device metal.MTLDevice) MPSCNNLo
 // # Discussion
 //
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNLocalContrastNormalization/init(device:kernelWidth:kernelHeight:)
-func NewCNNLocalContrastNormalizationWithDeviceKernelWidthKernelHeight(device metal.MTLDevice, kernelWidth uint, kernelHeight uint) MPSCNNLocalContrastNormalization {
+func NewMPSCNNLocalContrastNormalizationWithDeviceKernelWidthKernelHeight(device metal.MTLDevice, kernelWidth uint, kernelHeight uint) MPSCNNLocalContrastNormalization {
 	instance := getMPSCNNLocalContrastNormalizationClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:kernelWidth:kernelHeight:"), device, kernelWidth, kernelHeight)
 	return MPSCNNLocalContrastNormalizationFromID(rv)
+}
+
+// Deprecated: Use [NewMPSCNNLocalContrastNormalizationWithDeviceKernelWidthKernelHeight] instead.
+//
+//go:fix inline
+func NewCNNLocalContrastNormalizationWithDeviceKernelWidthKernelHeight(device metal.MTLDevice, kernelWidth uint, kernelHeight uint) MPSCNNLocalContrastNormalization {
+	return NewMPSCNNLocalContrastNormalizationWithDeviceKernelWidthKernelHeight(device, kernelWidth, kernelHeight)
 }
 
 // Initializes a local contrast normalization kernel.

@@ -103,39 +103,81 @@ func NewMPSRNNRecurrentMatrixState() MPSRNNRecurrentMatrixState {
 	return rv
 }
 
+// Deprecated: Use [NewMPSRNNRecurrentMatrixState] instead.
+//
+//go:fix inline
+func NewRNNRecurrentMatrixState() MPSRNNRecurrentMatrixState {
+	return NewMPSRNNRecurrentMatrixState()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSState/init(device:bufferSize:)
-func NewRNNRecurrentMatrixStateWithDeviceBufferSize(device metal.MTLDevice, bufferSize uintptr) MPSRNNRecurrentMatrixState {
+func NewMPSRNNRecurrentMatrixStateWithDeviceBufferSize(device metal.MTLDevice, bufferSize uintptr) MPSRNNRecurrentMatrixState {
 	instance := getMPSRNNRecurrentMatrixStateClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:bufferSize:"), device, bufferSize)
 	return MPSRNNRecurrentMatrixStateFromID(rv)
 }
 
+// Deprecated: Use [NewMPSRNNRecurrentMatrixStateWithDeviceBufferSize] instead.
+//
+//go:fix inline
+func NewRNNRecurrentMatrixStateWithDeviceBufferSize(device metal.MTLDevice, bufferSize uintptr) MPSRNNRecurrentMatrixState {
+	return NewMPSRNNRecurrentMatrixStateWithDeviceBufferSize(device, bufferSize)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSState/init(device:resourceList:)
-func NewRNNRecurrentMatrixStateWithDeviceResourceList(device metal.MTLDevice, resourceList IMPSStateResourceList) MPSRNNRecurrentMatrixState {
+func NewMPSRNNRecurrentMatrixStateWithDeviceResourceList(device metal.MTLDevice, resourceList IMPSStateResourceList) MPSRNNRecurrentMatrixState {
 	instance := getMPSRNNRecurrentMatrixStateClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:resourceList:"), device, resourceList)
 	return MPSRNNRecurrentMatrixStateFromID(rv)
 }
 
+// Deprecated: Use [NewMPSRNNRecurrentMatrixStateWithDeviceResourceList] instead.
+//
+//go:fix inline
+func NewRNNRecurrentMatrixStateWithDeviceResourceList(device metal.MTLDevice, resourceList IMPSStateResourceList) MPSRNNRecurrentMatrixState {
+	return NewMPSRNNRecurrentMatrixStateWithDeviceResourceList(device, resourceList)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSState/init(device:textureDescriptor:)
-func NewRNNRecurrentMatrixStateWithDeviceTextureDescriptor(device metal.MTLDevice, descriptor metal.MTLTextureDescriptor) MPSRNNRecurrentMatrixState {
+func NewMPSRNNRecurrentMatrixStateWithDeviceTextureDescriptor(device metal.MTLDevice, descriptor metal.MTLTextureDescriptor) MPSRNNRecurrentMatrixState {
 	instance := getMPSRNNRecurrentMatrixStateClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:textureDescriptor:"), device, descriptor)
 	return MPSRNNRecurrentMatrixStateFromID(rv)
 }
 
+// Deprecated: Use [NewMPSRNNRecurrentMatrixStateWithDeviceTextureDescriptor] instead.
+//
+//go:fix inline
+func NewRNNRecurrentMatrixStateWithDeviceTextureDescriptor(device metal.MTLDevice, descriptor metal.MTLTextureDescriptor) MPSRNNRecurrentMatrixState {
+	return NewMPSRNNRecurrentMatrixStateWithDeviceTextureDescriptor(device, descriptor)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSState/init(resource:)
-func NewRNNRecurrentMatrixStateWithResource(resource metal.MTLResource) MPSRNNRecurrentMatrixState {
+func NewMPSRNNRecurrentMatrixStateWithResource(resource metal.MTLResource) MPSRNNRecurrentMatrixState {
 	instance := getMPSRNNRecurrentMatrixStateClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithResource:"), resource)
 	return MPSRNNRecurrentMatrixStateFromID(rv)
 }
 
+// Deprecated: Use [NewMPSRNNRecurrentMatrixStateWithResource] instead.
+//
+//go:fix inline
+func NewRNNRecurrentMatrixStateWithResource(resource metal.MTLResource) MPSRNNRecurrentMatrixState {
+	return NewMPSRNNRecurrentMatrixStateWithResource(resource)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSState/init(resources:)
-func NewRNNRecurrentMatrixStateWithResources(resources []objectivec.IObject) MPSRNNRecurrentMatrixState {
+func NewMPSRNNRecurrentMatrixStateWithResources(resources []objectivec.IObject) MPSRNNRecurrentMatrixState {
 	instance := getMPSRNNRecurrentMatrixStateClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithResources:"), objectivec.IObjectSliceToNSArray(resources))
 	return MPSRNNRecurrentMatrixStateFromID(rv)
+}
+
+// Deprecated: Use [NewMPSRNNRecurrentMatrixStateWithResources] instead.
+//
+//go:fix inline
+func NewRNNRecurrentMatrixStateWithResources(resources []objectivec.IObject) MPSRNNRecurrentMatrixState {
+	return NewMPSRNNRecurrentMatrixStateWithResources(resources)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSRNNRecurrentMatrixState/getMemoryCellMatrix(forLayerIndex:)

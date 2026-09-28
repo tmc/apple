@@ -109,6 +109,13 @@ func NewNSSymbolAppearEffect() NSSymbolAppearEffect {
 	return rv
 }
 
+// Deprecated: Use [NewNSSymbolAppearEffect] instead.
+//
+//go:fix inline
+func NewSymbolAppearEffect() NSSymbolAppearEffect {
+	return NewNSSymbolAppearEffect()
+}
+
 // An effect that makes each layer appear separately.
 //
 // # Return Value

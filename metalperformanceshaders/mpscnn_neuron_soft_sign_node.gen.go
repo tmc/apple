@@ -96,17 +96,38 @@ func NewMPSCNNNeuronSoftSignNode() MPSCNNNeuronSoftSignNode {
 	return rv
 }
 
+// Deprecated: Use [NewMPSCNNNeuronSoftSignNode] instead.
+//
+//go:fix inline
+func NewCNNNeuronSoftSignNode() MPSCNNNeuronSoftSignNode {
+	return NewMPSCNNNeuronSoftSignNode()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNNeuronSoftSignNode/init(source:)
-func NewCNNNeuronSoftSignNodeWithSource(sourceNode IMPSNNImageNode) MPSCNNNeuronSoftSignNode {
+func NewMPSCNNNeuronSoftSignNodeWithSource(sourceNode IMPSNNImageNode) MPSCNNNeuronSoftSignNode {
 	instance := getMPSCNNNeuronSoftSignNodeClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithSource:"), sourceNode)
 	return MPSCNNNeuronSoftSignNodeFromID(rv)
 }
 
+// Deprecated: Use [NewMPSCNNNeuronSoftSignNodeWithSource] instead.
+//
+//go:fix inline
+func NewCNNNeuronSoftSignNodeWithSource(sourceNode IMPSNNImageNode) MPSCNNNeuronSoftSignNode {
+	return NewMPSCNNNeuronSoftSignNodeWithSource(sourceNode)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNNeuronNode/init(source:descriptor:)
-func NewCNNNeuronSoftSignNodeWithSourceDescriptor(sourceNode IMPSNNImageNode, descriptor IMPSNNNeuronDescriptor) MPSCNNNeuronSoftSignNode {
+func NewMPSCNNNeuronSoftSignNodeWithSourceDescriptor(sourceNode IMPSNNImageNode, descriptor IMPSNNNeuronDescriptor) MPSCNNNeuronSoftSignNode {
 	rv := objc.Send[objc.ID](objc.ID(getMPSCNNNeuronSoftSignNodeClass().class), objc.Sel("nodeWithSource:descriptor:"), sourceNode, descriptor)
 	return MPSCNNNeuronSoftSignNodeFromID(rv)
+}
+
+// Deprecated: Use [NewMPSCNNNeuronSoftSignNodeWithSourceDescriptor] instead.
+//
+//go:fix inline
+func NewCNNNeuronSoftSignNodeWithSourceDescriptor(sourceNode IMPSNNImageNode, descriptor IMPSNNNeuronDescriptor) MPSCNNNeuronSoftSignNode {
+	return NewMPSCNNNeuronSoftSignNodeWithSourceDescriptor(sourceNode, descriptor)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNNeuronSoftSignNode/init(source:)

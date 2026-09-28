@@ -116,6 +116,13 @@ func NewCIDetector() CIDetector {
 	return rv
 }
 
+// Deprecated: Use [NewCIDetector] instead.
+//
+//go:fix inline
+func NewDetector() CIDetector {
+	return NewCIDetector()
+}
+
 // Creates and returns a configured detector.
 //
 // type: A string indicating the kind of detector you are interested in. See
@@ -143,9 +150,16 @@ func NewCIDetector() CIDetector {
 // [Detector Types]: https://developer.apple.com/documentation/CoreImage/detector-types
 // [Detector Configuration Keys]: https://developer.apple.com/documentation/CoreImage/detector-configuration-keys
 // [ciImage]: https://developer.apple.com/documentation/UIKit/UIImage/ciImage
-func NewDetectorOfTypeContextOptions(type_ string, context ICIContext, options foundation.INSDictionary) CIDetector {
+func NewCIDetectorOfTypeContextOptions(type_ string, context ICIContext, options foundation.INSDictionary) CIDetector {
 	rv := objc.Send[objc.ID](objc.ID(getCIDetectorClass().class), objc.Sel("detectorOfType:context:options:"), objc.String(type_), context, options)
 	return CIDetectorFromID(rv)
+}
+
+// Deprecated: Use [NewCIDetectorOfTypeContextOptions] instead.
+//
+//go:fix inline
+func NewDetectorOfTypeContextOptions(type_ string, context ICIContext, options foundation.INSDictionary) CIDetector {
+	return NewCIDetectorOfTypeContextOptions(type_, context, options)
 }
 
 // Searches for features in an image.

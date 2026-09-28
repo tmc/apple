@@ -78,10 +78,60 @@ func registerSymbol(dst *uintptr, errDst *error, handle uintptr, name, introduce
 	*errDst = nil
 }
 
+// SymbolAddress returns the address of name in JavaScriptCore, whether or not
+// this package generated a binding for it.
+//
+// What is generated is bounded by what is documented, and for a private
+// framework that is whatever a manifest happened to enumerate. The dylib
+// usually exports far more. Without this, a symbol nobody wrote down is
+// unreachable from a package that has already loaded the image holding it, and
+// the generated surface becomes a ceiling instead of a floor.
+//
+// The lookup is scoped to this framework's handle, not RTLD_DEFAULT, so a
+// symbol some other loaded image exports is not reported as this one's.
+func SymbolAddress(name string) (uintptr, error) {
+	if frameworkHandle == 0 {
+		return 0, fmt.Errorf("JavaScriptCore: symbol %s unavailable because the framework could not be loaded", name)
+	}
+	sym, err := purego.Dlsym(frameworkHandle, name)
+	if err != nil || sym == 0 {
+		return 0, missingSymbolError(name, "", err)
+	}
+	return sym, nil
+}
+
+// BindFunc binds the JavaScriptCore symbol name into fptr, which must be a
+// pointer to a func variable.
+//
+// The caller supplies the signature, and nothing checks it. A dylib records no
+// argument count or types for a C symbol, so a wrong signature here is not a
+// type error: it is the wrong number of machine words moved on a live stack,
+// and the failure surfaces somewhere else entirely. Prefer a generated binding,
+// whose signature carries recorded evidence, and reach for this only for a
+// symbol that has none.
+// purego.RegisterFunc panics on a signature it cannot lower; that is recovered
+// and returned, because an escape hatch that takes down the process on a
+// mistyped experiment is not one anybody can experiment with.
+func BindFunc(fptr any, name string) (err error) {
+	sym, err := SymbolAddress(name)
+	if err != nil {
+		return err
+	}
+	defer func() {
+		if r := recover(); r != nil {
+			err = fmt.Errorf("JavaScriptCore: bind symbol %s: %v", name, r)
+		}
+	}()
+	purego.RegisterFunc(fptr, sym)
+	return nil
+}
+
 var _jSBigIntCreateWithDouble func(ctx JSContextRef, value float64, exception *JSValueRef) JSValueRef
 var _jSBigIntCreateWithDoubleErr error
 
-func tryJSBigIntCreateWithDouble(ctx JSContextRef, value float64, exception *JSValueRef) (JSValueRef, error) {
+// TryJSBigIntCreateWithDouble is like [JSBigIntCreateWithDouble] but returns an error
+// instead of panicking if JSBigIntCreateWithDouble is unavailable at run time.
+func TryJSBigIntCreateWithDouble(ctx JSContextRef, value float64, exception *JSValueRef) (JSValueRef, error) {
 	if _jSBigIntCreateWithDouble == nil {
 		return *new(JSValueRef), symbolCallError("JSBigIntCreateWithDouble", "15.0", _jSBigIntCreateWithDoubleErr)
 	}
@@ -90,9 +140,12 @@ func tryJSBigIntCreateWithDouble(ctx JSContextRef, value float64, exception *JSV
 
 // JSBigIntCreateWithDouble.
 //
+// It panics if JSBigIntCreateWithDouble is unavailable at run time;
+// use [TryJSBigIntCreateWithDouble] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/JavaScriptCore/JSBigIntCreateWithDouble(_:_:_:)
 func JSBigIntCreateWithDouble(ctx JSContextRef, value float64, exception *JSValueRef) JSValueRef {
-	result, callErr := tryJSBigIntCreateWithDouble(ctx, value, exception)
+	result, callErr := TryJSBigIntCreateWithDouble(ctx, value, exception)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -102,7 +155,9 @@ func JSBigIntCreateWithDouble(ctx JSContextRef, value float64, exception *JSValu
 var _jSBigIntCreateWithInt64 func(ctx JSContextRef, integer int64, exception *JSValueRef) JSValueRef
 var _jSBigIntCreateWithInt64Err error
 
-func tryJSBigIntCreateWithInt64(ctx JSContextRef, integer int64, exception *JSValueRef) (JSValueRef, error) {
+// TryJSBigIntCreateWithInt64 is like [JSBigIntCreateWithInt64] but returns an error
+// instead of panicking if JSBigIntCreateWithInt64 is unavailable at run time.
+func TryJSBigIntCreateWithInt64(ctx JSContextRef, integer int64, exception *JSValueRef) (JSValueRef, error) {
 	if _jSBigIntCreateWithInt64 == nil {
 		return *new(JSValueRef), symbolCallError("JSBigIntCreateWithInt64", "15.0", _jSBigIntCreateWithInt64Err)
 	}
@@ -111,9 +166,12 @@ func tryJSBigIntCreateWithInt64(ctx JSContextRef, integer int64, exception *JSVa
 
 // JSBigIntCreateWithInt64.
 //
+// It panics if JSBigIntCreateWithInt64 is unavailable at run time;
+// use [TryJSBigIntCreateWithInt64] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/JavaScriptCore/JSBigIntCreateWithInt64(_:_:_:)
 func JSBigIntCreateWithInt64(ctx JSContextRef, integer int64, exception *JSValueRef) JSValueRef {
-	result, callErr := tryJSBigIntCreateWithInt64(ctx, integer, exception)
+	result, callErr := TryJSBigIntCreateWithInt64(ctx, integer, exception)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -123,7 +181,9 @@ func JSBigIntCreateWithInt64(ctx JSContextRef, integer int64, exception *JSValue
 var _jSBigIntCreateWithString func(ctx JSContextRef, string_ JSStringRef, exception *JSValueRef) JSValueRef
 var _jSBigIntCreateWithStringErr error
 
-func tryJSBigIntCreateWithString(ctx JSContextRef, string_ JSStringRef, exception *JSValueRef) (JSValueRef, error) {
+// TryJSBigIntCreateWithString is like [JSBigIntCreateWithString] but returns an error
+// instead of panicking if JSBigIntCreateWithString is unavailable at run time.
+func TryJSBigIntCreateWithString(ctx JSContextRef, string_ JSStringRef, exception *JSValueRef) (JSValueRef, error) {
 	if _jSBigIntCreateWithString == nil {
 		return *new(JSValueRef), symbolCallError("JSBigIntCreateWithString", "15.0", _jSBigIntCreateWithStringErr)
 	}
@@ -132,9 +192,12 @@ func tryJSBigIntCreateWithString(ctx JSContextRef, string_ JSStringRef, exceptio
 
 // JSBigIntCreateWithString.
 //
+// It panics if JSBigIntCreateWithString is unavailable at run time;
+// use [TryJSBigIntCreateWithString] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/JavaScriptCore/JSBigIntCreateWithString(_:_:_:)
 func JSBigIntCreateWithString(ctx JSContextRef, string_ JSStringRef, exception *JSValueRef) JSValueRef {
-	result, callErr := tryJSBigIntCreateWithString(ctx, string_, exception)
+	result, callErr := TryJSBigIntCreateWithString(ctx, string_, exception)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -144,7 +207,9 @@ func JSBigIntCreateWithString(ctx JSContextRef, string_ JSStringRef, exception *
 var _jSBigIntCreateWithUInt64 func(ctx JSContextRef, integer uint64, exception *JSValueRef) JSValueRef
 var _jSBigIntCreateWithUInt64Err error
 
-func tryJSBigIntCreateWithUInt64(ctx JSContextRef, integer uint64, exception *JSValueRef) (JSValueRef, error) {
+// TryJSBigIntCreateWithUInt64 is like [JSBigIntCreateWithUInt64] but returns an error
+// instead of panicking if JSBigIntCreateWithUInt64 is unavailable at run time.
+func TryJSBigIntCreateWithUInt64(ctx JSContextRef, integer uint64, exception *JSValueRef) (JSValueRef, error) {
 	if _jSBigIntCreateWithUInt64 == nil {
 		return *new(JSValueRef), symbolCallError("JSBigIntCreateWithUInt64", "15.0", _jSBigIntCreateWithUInt64Err)
 	}
@@ -153,9 +218,12 @@ func tryJSBigIntCreateWithUInt64(ctx JSContextRef, integer uint64, exception *JS
 
 // JSBigIntCreateWithUInt64.
 //
+// It panics if JSBigIntCreateWithUInt64 is unavailable at run time;
+// use [TryJSBigIntCreateWithUInt64] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/JavaScriptCore/JSBigIntCreateWithUInt64(_:_:_:)
 func JSBigIntCreateWithUInt64(ctx JSContextRef, integer uint64, exception *JSValueRef) JSValueRef {
-	result, callErr := tryJSBigIntCreateWithUInt64(ctx, integer, exception)
+	result, callErr := TryJSBigIntCreateWithUInt64(ctx, integer, exception)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -165,7 +233,9 @@ func JSBigIntCreateWithUInt64(ctx JSContextRef, integer uint64, exception *JSVal
 var _jSCheckScriptSyntax func(ctx JSContextRef, script JSStringRef, sourceURL JSStringRef, startingLineNumber int32, exception *JSValueRef) bool
 var _jSCheckScriptSyntaxErr error
 
-func tryJSCheckScriptSyntax(ctx JSContextRef, script JSStringRef, sourceURL JSStringRef, startingLineNumber int32, exception *JSValueRef) (bool, error) {
+// TryJSCheckScriptSyntax is like [JSCheckScriptSyntax] but returns an error
+// instead of panicking if JSCheckScriptSyntax is unavailable at run time.
+func TryJSCheckScriptSyntax(ctx JSContextRef, script JSStringRef, sourceURL JSStringRef, startingLineNumber int32, exception *JSValueRef) (bool, error) {
 	if _jSCheckScriptSyntax == nil {
 		return false, symbolCallError("JSCheckScriptSyntax", "10.5", _jSCheckScriptSyntaxErr)
 	}
@@ -174,9 +244,12 @@ func tryJSCheckScriptSyntax(ctx JSContextRef, script JSStringRef, sourceURL JSSt
 
 // JSCheckScriptSyntax checks for syntax errors in a string of JavaScript.
 //
+// It panics if JSCheckScriptSyntax is unavailable at run time;
+// use [TryJSCheckScriptSyntax] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/JavaScriptCore/JSCheckScriptSyntax(_:_:_:_:_:)
 func JSCheckScriptSyntax(ctx JSContextRef, script JSStringRef, sourceURL JSStringRef, startingLineNumber int32, exception *JSValueRef) bool {
-	result, callErr := tryJSCheckScriptSyntax(ctx, script, sourceURL, startingLineNumber, exception)
+	result, callErr := TryJSCheckScriptSyntax(ctx, script, sourceURL, startingLineNumber, exception)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -186,7 +259,9 @@ func JSCheckScriptSyntax(ctx JSContextRef, script JSStringRef, sourceURL JSStrin
 var _jSClassCreate func(definition *JSClassDefinition) JSClassRef
 var _jSClassCreateErr error
 
-func tryJSClassCreate(definition *JSClassDefinition) (JSClassRef, error) {
+// TryJSClassCreate is like [JSClassCreate] but returns an error
+// instead of panicking if JSClassCreate is unavailable at run time.
+func TryJSClassCreate(definition *JSClassDefinition) (JSClassRef, error) {
 	if _jSClassCreate == nil {
 		return *new(JSClassRef), symbolCallError("JSClassCreate", "10.5", _jSClassCreateErr)
 	}
@@ -195,9 +270,12 @@ func tryJSClassCreate(definition *JSClassDefinition) (JSClassRef, error) {
 
 // JSClassCreate creates a JavaScript class.
 //
+// It panics if JSClassCreate is unavailable at run time;
+// use [TryJSClassCreate] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/JavaScriptCore/JSClassCreate(_:)
 func JSClassCreate(definition *JSClassDefinition) JSClassRef {
-	result, callErr := tryJSClassCreate(definition)
+	result, callErr := TryJSClassCreate(definition)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -207,7 +285,9 @@ func JSClassCreate(definition *JSClassDefinition) JSClassRef {
 var _jSClassRelease func(jsClass JSClassRef)
 var _jSClassReleaseErr error
 
-func tryJSClassRelease(jsClass JSClassRef) error {
+// TryJSClassRelease is like [JSClassRelease] but returns an error
+// instead of panicking if JSClassRelease is unavailable at run time.
+func TryJSClassRelease(jsClass JSClassRef) error {
 	if _jSClassRelease == nil {
 		return symbolCallError("JSClassRelease", "10.5", _jSClassReleaseErr)
 	}
@@ -217,9 +297,12 @@ func tryJSClassRelease(jsClass JSClassRef) error {
 
 // JSClassRelease releases a JavaScript class.
 //
+// It panics if JSClassRelease is unavailable at run time;
+// use [TryJSClassRelease] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/JavaScriptCore/JSClassRelease(_:)
 func JSClassRelease(jsClass JSClassRef) {
-	if callErr := tryJSClassRelease(jsClass); callErr != nil {
+	if callErr := TryJSClassRelease(jsClass); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -227,7 +310,9 @@ func JSClassRelease(jsClass JSClassRef) {
 var _jSClassRetain func(jsClass JSClassRef) JSClassRef
 var _jSClassRetainErr error
 
-func tryJSClassRetain(jsClass JSClassRef) (JSClassRef, error) {
+// TryJSClassRetain is like [JSClassRetain] but returns an error
+// instead of panicking if JSClassRetain is unavailable at run time.
+func TryJSClassRetain(jsClass JSClassRef) (JSClassRef, error) {
 	if _jSClassRetain == nil {
 		return *new(JSClassRef), symbolCallError("JSClassRetain", "10.5", _jSClassRetainErr)
 	}
@@ -236,9 +321,12 @@ func tryJSClassRetain(jsClass JSClassRef) (JSClassRef, error) {
 
 // JSClassRetain retains a JavaScript class.
 //
+// It panics if JSClassRetain is unavailable at run time;
+// use [TryJSClassRetain] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/JavaScriptCore/JSClassRetain(_:)
 func JSClassRetain(jsClass JSClassRef) JSClassRef {
-	result, callErr := tryJSClassRetain(jsClass)
+	result, callErr := TryJSClassRetain(jsClass)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -248,7 +336,9 @@ func JSClassRetain(jsClass JSClassRef) JSClassRef {
 var _jSContextGetGlobalContext func(ctx JSContextRef) JSGlobalContextRef
 var _jSContextGetGlobalContextErr error
 
-func tryJSContextGetGlobalContext(ctx JSContextRef) (JSGlobalContextRef, error) {
+// TryJSContextGetGlobalContext is like [JSContextGetGlobalContext] but returns an error
+// instead of panicking if JSContextGetGlobalContext is unavailable at run time.
+func TryJSContextGetGlobalContext(ctx JSContextRef) (JSGlobalContextRef, error) {
 	if _jSContextGetGlobalContext == nil {
 		return *new(JSGlobalContextRef), symbolCallError("JSContextGetGlobalContext", "10.7", _jSContextGetGlobalContextErr)
 	}
@@ -257,9 +347,12 @@ func tryJSContextGetGlobalContext(ctx JSContextRef) (JSGlobalContextRef, error) 
 
 // JSContextGetGlobalContext gets the global context of a JavaScript execution context.
 //
+// It panics if JSContextGetGlobalContext is unavailable at run time;
+// use [TryJSContextGetGlobalContext] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/JavaScriptCore/JSContextGetGlobalContext(_:)
 func JSContextGetGlobalContext(ctx JSContextRef) JSGlobalContextRef {
-	result, callErr := tryJSContextGetGlobalContext(ctx)
+	result, callErr := TryJSContextGetGlobalContext(ctx)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -269,7 +362,9 @@ func JSContextGetGlobalContext(ctx JSContextRef) JSGlobalContextRef {
 var _jSContextGetGlobalObject func(ctx JSContextRef) JSObjectRef
 var _jSContextGetGlobalObjectErr error
 
-func tryJSContextGetGlobalObject(ctx JSContextRef) (JSObjectRef, error) {
+// TryJSContextGetGlobalObject is like [JSContextGetGlobalObject] but returns an error
+// instead of panicking if JSContextGetGlobalObject is unavailable at run time.
+func TryJSContextGetGlobalObject(ctx JSContextRef) (JSObjectRef, error) {
 	if _jSContextGetGlobalObject == nil {
 		return *new(JSObjectRef), symbolCallError("JSContextGetGlobalObject", "10.5", _jSContextGetGlobalObjectErr)
 	}
@@ -278,9 +373,12 @@ func tryJSContextGetGlobalObject(ctx JSContextRef) (JSObjectRef, error) {
 
 // JSContextGetGlobalObject gets the global object of a JavaScript execution context.
 //
+// It panics if JSContextGetGlobalObject is unavailable at run time;
+// use [TryJSContextGetGlobalObject] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/JavaScriptCore/JSContextGetGlobalObject(_:)
 func JSContextGetGlobalObject(ctx JSContextRef) JSObjectRef {
-	result, callErr := tryJSContextGetGlobalObject(ctx)
+	result, callErr := TryJSContextGetGlobalObject(ctx)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -290,7 +388,9 @@ func JSContextGetGlobalObject(ctx JSContextRef) JSObjectRef {
 var _jSContextGetGroup func(ctx JSContextRef) JSContextGroupRef
 var _jSContextGetGroupErr error
 
-func tryJSContextGetGroup(ctx JSContextRef) (JSContextGroupRef, error) {
+// TryJSContextGetGroup is like [JSContextGetGroup] but returns an error
+// instead of panicking if JSContextGetGroup is unavailable at run time.
+func TryJSContextGetGroup(ctx JSContextRef) (JSContextGroupRef, error) {
 	if _jSContextGetGroup == nil {
 		return *new(JSContextGroupRef), symbolCallError("JSContextGetGroup", "10.6", _jSContextGetGroupErr)
 	}
@@ -299,9 +399,12 @@ func tryJSContextGetGroup(ctx JSContextRef) (JSContextGroupRef, error) {
 
 // JSContextGetGroup gets the context group that a JavaScript execution context belongs to.
 //
+// It panics if JSContextGetGroup is unavailable at run time;
+// use [TryJSContextGetGroup] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/JavaScriptCore/JSContextGetGroup(_:)
 func JSContextGetGroup(ctx JSContextRef) JSContextGroupRef {
-	result, callErr := tryJSContextGetGroup(ctx)
+	result, callErr := TryJSContextGetGroup(ctx)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -311,7 +414,9 @@ func JSContextGetGroup(ctx JSContextRef) JSContextGroupRef {
 var _jSContextGroupCreate func() JSContextGroupRef
 var _jSContextGroupCreateErr error
 
-func tryJSContextGroupCreate() (JSContextGroupRef, error) {
+// TryJSContextGroupCreate is like [JSContextGroupCreate] but returns an error
+// instead of panicking if JSContextGroupCreate is unavailable at run time.
+func TryJSContextGroupCreate() (JSContextGroupRef, error) {
 	if _jSContextGroupCreate == nil {
 		return *new(JSContextGroupRef), symbolCallError("JSContextGroupCreate", "10.6", _jSContextGroupCreateErr)
 	}
@@ -320,9 +425,12 @@ func tryJSContextGroupCreate() (JSContextGroupRef, error) {
 
 // JSContextGroupCreate creates a JavaScript context group.
 //
+// It panics if JSContextGroupCreate is unavailable at run time;
+// use [TryJSContextGroupCreate] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/JavaScriptCore/JSContextGroupCreate()
 func JSContextGroupCreate() JSContextGroupRef {
-	result, callErr := tryJSContextGroupCreate()
+	result, callErr := TryJSContextGroupCreate()
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -332,7 +440,9 @@ func JSContextGroupCreate() JSContextGroupRef {
 var _jSContextGroupRelease func(group JSContextGroupRef)
 var _jSContextGroupReleaseErr error
 
-func tryJSContextGroupRelease(group JSContextGroupRef) error {
+// TryJSContextGroupRelease is like [JSContextGroupRelease] but returns an error
+// instead of panicking if JSContextGroupRelease is unavailable at run time.
+func TryJSContextGroupRelease(group JSContextGroupRef) error {
 	if _jSContextGroupRelease == nil {
 		return symbolCallError("JSContextGroupRelease", "10.6", _jSContextGroupReleaseErr)
 	}
@@ -342,9 +452,12 @@ func tryJSContextGroupRelease(group JSContextGroupRef) error {
 
 // JSContextGroupRelease releases a JavaScript context group.
 //
+// It panics if JSContextGroupRelease is unavailable at run time;
+// use [TryJSContextGroupRelease] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/JavaScriptCore/JSContextGroupRelease(_:)
 func JSContextGroupRelease(group JSContextGroupRef) {
-	if callErr := tryJSContextGroupRelease(group); callErr != nil {
+	if callErr := TryJSContextGroupRelease(group); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -352,7 +465,9 @@ func JSContextGroupRelease(group JSContextGroupRef) {
 var _jSContextGroupRetain func(group JSContextGroupRef) JSContextGroupRef
 var _jSContextGroupRetainErr error
 
-func tryJSContextGroupRetain(group JSContextGroupRef) (JSContextGroupRef, error) {
+// TryJSContextGroupRetain is like [JSContextGroupRetain] but returns an error
+// instead of panicking if JSContextGroupRetain is unavailable at run time.
+func TryJSContextGroupRetain(group JSContextGroupRef) (JSContextGroupRef, error) {
 	if _jSContextGroupRetain == nil {
 		return *new(JSContextGroupRef), symbolCallError("JSContextGroupRetain", "10.6", _jSContextGroupRetainErr)
 	}
@@ -361,9 +476,12 @@ func tryJSContextGroupRetain(group JSContextGroupRef) (JSContextGroupRef, error)
 
 // JSContextGroupRetain retains a JavaScript context group.
 //
+// It panics if JSContextGroupRetain is unavailable at run time;
+// use [TryJSContextGroupRetain] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/JavaScriptCore/JSContextGroupRetain(_:)
 func JSContextGroupRetain(group JSContextGroupRef) JSContextGroupRef {
-	result, callErr := tryJSContextGroupRetain(group)
+	result, callErr := TryJSContextGroupRetain(group)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -373,7 +491,9 @@ func JSContextGroupRetain(group JSContextGroupRef) JSContextGroupRef {
 var _jSEvaluateScript func(ctx JSContextRef, script JSStringRef, thisObject JSObjectRef, sourceURL JSStringRef, startingLineNumber int32, exception *JSValueRef) JSValueRef
 var _jSEvaluateScriptErr error
 
-func tryJSEvaluateScript(ctx JSContextRef, script JSStringRef, thisObject JSObjectRef, sourceURL JSStringRef, startingLineNumber int32, exception *JSValueRef) (JSValueRef, error) {
+// TryJSEvaluateScript is like [JSEvaluateScript] but returns an error
+// instead of panicking if JSEvaluateScript is unavailable at run time.
+func TryJSEvaluateScript(ctx JSContextRef, script JSStringRef, thisObject JSObjectRef, sourceURL JSStringRef, startingLineNumber int32, exception *JSValueRef) (JSValueRef, error) {
 	if _jSEvaluateScript == nil {
 		return *new(JSValueRef), symbolCallError("JSEvaluateScript", "10.5", _jSEvaluateScriptErr)
 	}
@@ -382,9 +502,12 @@ func tryJSEvaluateScript(ctx JSContextRef, script JSStringRef, thisObject JSObje
 
 // JSEvaluateScript evaluates a string of JavaScript.
 //
+// It panics if JSEvaluateScript is unavailable at run time;
+// use [TryJSEvaluateScript] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/JavaScriptCore/JSEvaluateScript(_:_:_:_:_:_:)
 func JSEvaluateScript(ctx JSContextRef, script JSStringRef, thisObject JSObjectRef, sourceURL JSStringRef, startingLineNumber int32, exception *JSValueRef) JSValueRef {
-	result, callErr := tryJSEvaluateScript(ctx, script, thisObject, sourceURL, startingLineNumber, exception)
+	result, callErr := TryJSEvaluateScript(ctx, script, thisObject, sourceURL, startingLineNumber, exception)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -394,7 +517,9 @@ func JSEvaluateScript(ctx JSContextRef, script JSStringRef, thisObject JSObjectR
 var _jSGarbageCollect func(ctx JSContextRef)
 var _jSGarbageCollectErr error
 
-func tryJSGarbageCollect(ctx JSContextRef) error {
+// TryJSGarbageCollect is like [JSGarbageCollect] but returns an error
+// instead of panicking if JSGarbageCollect is unavailable at run time.
+func TryJSGarbageCollect(ctx JSContextRef) error {
 	if _jSGarbageCollect == nil {
 		return symbolCallError("JSGarbageCollect", "10.5", _jSGarbageCollectErr)
 	}
@@ -404,9 +529,12 @@ func tryJSGarbageCollect(ctx JSContextRef) error {
 
 // JSGarbageCollect performs a JavaScript garbage collection.
 //
+// It panics if JSGarbageCollect is unavailable at run time;
+// use [TryJSGarbageCollect] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/JavaScriptCore/JSGarbageCollect(_:)
 func JSGarbageCollect(ctx JSContextRef) {
-	if callErr := tryJSGarbageCollect(ctx); callErr != nil {
+	if callErr := TryJSGarbageCollect(ctx); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -414,7 +542,9 @@ func JSGarbageCollect(ctx JSContextRef) {
 var _jSGlobalContextCopyName func(ctx JSGlobalContextRef) JSStringRef
 var _jSGlobalContextCopyNameErr error
 
-func tryJSGlobalContextCopyName(ctx JSGlobalContextRef) (JSStringRef, error) {
+// TryJSGlobalContextCopyName is like [JSGlobalContextCopyName] but returns an error
+// instead of panicking if JSGlobalContextCopyName is unavailable at run time.
+func TryJSGlobalContextCopyName(ctx JSGlobalContextRef) (JSStringRef, error) {
 	if _jSGlobalContextCopyName == nil {
 		return *new(JSStringRef), symbolCallError("JSGlobalContextCopyName", "10.10", _jSGlobalContextCopyNameErr)
 	}
@@ -423,9 +553,12 @@ func tryJSGlobalContextCopyName(ctx JSGlobalContextRef) (JSStringRef, error) {
 
 // JSGlobalContextCopyName gets a copy of the name of a context.
 //
+// It panics if JSGlobalContextCopyName is unavailable at run time;
+// use [TryJSGlobalContextCopyName] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/JavaScriptCore/JSGlobalContextCopyName(_:)
 func JSGlobalContextCopyName(ctx JSGlobalContextRef) JSStringRef {
-	result, callErr := tryJSGlobalContextCopyName(ctx)
+	result, callErr := TryJSGlobalContextCopyName(ctx)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -435,7 +568,9 @@ func JSGlobalContextCopyName(ctx JSGlobalContextRef) JSStringRef {
 var _jSGlobalContextCreate func(globalObjectClass JSClassRef) JSGlobalContextRef
 var _jSGlobalContextCreateErr error
 
-func tryJSGlobalContextCreate(globalObjectClass JSClassRef) (JSGlobalContextRef, error) {
+// TryJSGlobalContextCreate is like [JSGlobalContextCreate] but returns an error
+// instead of panicking if JSGlobalContextCreate is unavailable at run time.
+func TryJSGlobalContextCreate(globalObjectClass JSClassRef) (JSGlobalContextRef, error) {
 	if _jSGlobalContextCreate == nil {
 		return *new(JSGlobalContextRef), symbolCallError("JSGlobalContextCreate", "10.5", _jSGlobalContextCreateErr)
 	}
@@ -444,9 +579,12 @@ func tryJSGlobalContextCreate(globalObjectClass JSClassRef) (JSGlobalContextRef,
 
 // JSGlobalContextCreate creates a global JavaScript execution context.
 //
+// It panics if JSGlobalContextCreate is unavailable at run time;
+// use [TryJSGlobalContextCreate] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/JavaScriptCore/JSGlobalContextCreate(_:)
 func JSGlobalContextCreate(globalObjectClass JSClassRef) JSGlobalContextRef {
-	result, callErr := tryJSGlobalContextCreate(globalObjectClass)
+	result, callErr := TryJSGlobalContextCreate(globalObjectClass)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -456,7 +594,9 @@ func JSGlobalContextCreate(globalObjectClass JSClassRef) JSGlobalContextRef {
 var _jSGlobalContextCreateInGroup func(group JSContextGroupRef, globalObjectClass JSClassRef) JSGlobalContextRef
 var _jSGlobalContextCreateInGroupErr error
 
-func tryJSGlobalContextCreateInGroup(group JSContextGroupRef, globalObjectClass JSClassRef) (JSGlobalContextRef, error) {
+// TryJSGlobalContextCreateInGroup is like [JSGlobalContextCreateInGroup] but returns an error
+// instead of panicking if JSGlobalContextCreateInGroup is unavailable at run time.
+func TryJSGlobalContextCreateInGroup(group JSContextGroupRef, globalObjectClass JSClassRef) (JSGlobalContextRef, error) {
 	if _jSGlobalContextCreateInGroup == nil {
 		return *new(JSGlobalContextRef), symbolCallError("JSGlobalContextCreateInGroup", "10.6", _jSGlobalContextCreateInGroupErr)
 	}
@@ -465,9 +605,12 @@ func tryJSGlobalContextCreateInGroup(group JSContextGroupRef, globalObjectClass 
 
 // JSGlobalContextCreateInGroup creates a global JavaScript execution context in the provided context group.
 //
+// It panics if JSGlobalContextCreateInGroup is unavailable at run time;
+// use [TryJSGlobalContextCreateInGroup] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/JavaScriptCore/JSGlobalContextCreateInGroup(_:_:)
 func JSGlobalContextCreateInGroup(group JSContextGroupRef, globalObjectClass JSClassRef) JSGlobalContextRef {
-	result, callErr := tryJSGlobalContextCreateInGroup(group, globalObjectClass)
+	result, callErr := TryJSGlobalContextCreateInGroup(group, globalObjectClass)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -477,7 +620,9 @@ func JSGlobalContextCreateInGroup(group JSContextGroupRef, globalObjectClass JSC
 var _jSGlobalContextIsInspectable func(ctx JSGlobalContextRef) bool
 var _jSGlobalContextIsInspectableErr error
 
-func tryJSGlobalContextIsInspectable(ctx JSGlobalContextRef) (bool, error) {
+// TryJSGlobalContextIsInspectable is like [JSGlobalContextIsInspectable] but returns an error
+// instead of panicking if JSGlobalContextIsInspectable is unavailable at run time.
+func TryJSGlobalContextIsInspectable(ctx JSGlobalContextRef) (bool, error) {
 	if _jSGlobalContextIsInspectable == nil {
 		return false, symbolCallError("JSGlobalContextIsInspectable", "13.3", _jSGlobalContextIsInspectableErr)
 	}
@@ -486,9 +631,12 @@ func tryJSGlobalContextIsInspectable(ctx JSGlobalContextRef) (bool, error) {
 
 // JSGlobalContextIsInspectable returns a Boolean value that indicates whether the JavaScript context is inspectable.
 //
+// It panics if JSGlobalContextIsInspectable is unavailable at run time;
+// use [TryJSGlobalContextIsInspectable] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/JavaScriptCore/JSGlobalContextIsInspectable(_:)
 func JSGlobalContextIsInspectable(ctx JSGlobalContextRef) bool {
-	result, callErr := tryJSGlobalContextIsInspectable(ctx)
+	result, callErr := TryJSGlobalContextIsInspectable(ctx)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -498,7 +646,9 @@ func JSGlobalContextIsInspectable(ctx JSGlobalContextRef) bool {
 var _jSGlobalContextRelease func(ctx JSGlobalContextRef)
 var _jSGlobalContextReleaseErr error
 
-func tryJSGlobalContextRelease(ctx JSGlobalContextRef) error {
+// TryJSGlobalContextRelease is like [JSGlobalContextRelease] but returns an error
+// instead of panicking if JSGlobalContextRelease is unavailable at run time.
+func TryJSGlobalContextRelease(ctx JSGlobalContextRef) error {
 	if _jSGlobalContextRelease == nil {
 		return symbolCallError("JSGlobalContextRelease", "10.5", _jSGlobalContextReleaseErr)
 	}
@@ -508,9 +658,12 @@ func tryJSGlobalContextRelease(ctx JSGlobalContextRef) error {
 
 // JSGlobalContextRelease releases a global JavaScript execution context.
 //
+// It panics if JSGlobalContextRelease is unavailable at run time;
+// use [TryJSGlobalContextRelease] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/JavaScriptCore/JSGlobalContextRelease(_:)
 func JSGlobalContextRelease(ctx JSGlobalContextRef) {
-	if callErr := tryJSGlobalContextRelease(ctx); callErr != nil {
+	if callErr := TryJSGlobalContextRelease(ctx); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -518,7 +671,9 @@ func JSGlobalContextRelease(ctx JSGlobalContextRef) {
 var _jSGlobalContextRetain func(ctx JSGlobalContextRef) JSGlobalContextRef
 var _jSGlobalContextRetainErr error
 
-func tryJSGlobalContextRetain(ctx JSGlobalContextRef) (JSGlobalContextRef, error) {
+// TryJSGlobalContextRetain is like [JSGlobalContextRetain] but returns an error
+// instead of panicking if JSGlobalContextRetain is unavailable at run time.
+func TryJSGlobalContextRetain(ctx JSGlobalContextRef) (JSGlobalContextRef, error) {
 	if _jSGlobalContextRetain == nil {
 		return *new(JSGlobalContextRef), symbolCallError("JSGlobalContextRetain", "10.5", _jSGlobalContextRetainErr)
 	}
@@ -527,9 +682,12 @@ func tryJSGlobalContextRetain(ctx JSGlobalContextRef) (JSGlobalContextRef, error
 
 // JSGlobalContextRetain retains a global JavaScript execution context.
 //
+// It panics if JSGlobalContextRetain is unavailable at run time;
+// use [TryJSGlobalContextRetain] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/JavaScriptCore/JSGlobalContextRetain(_:)
 func JSGlobalContextRetain(ctx JSGlobalContextRef) JSGlobalContextRef {
-	result, callErr := tryJSGlobalContextRetain(ctx)
+	result, callErr := TryJSGlobalContextRetain(ctx)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -539,7 +697,9 @@ func JSGlobalContextRetain(ctx JSGlobalContextRef) JSGlobalContextRef {
 var _jSGlobalContextSetInspectable func(ctx JSGlobalContextRef, inspectable bool)
 var _jSGlobalContextSetInspectableErr error
 
-func tryJSGlobalContextSetInspectable(ctx JSGlobalContextRef, inspectable bool) error {
+// TryJSGlobalContextSetInspectable is like [JSGlobalContextSetInspectable] but returns an error
+// instead of panicking if JSGlobalContextSetInspectable is unavailable at run time.
+func TryJSGlobalContextSetInspectable(ctx JSGlobalContextRef, inspectable bool) error {
 	if _jSGlobalContextSetInspectable == nil {
 		return symbolCallError("JSGlobalContextSetInspectable", "13.3", _jSGlobalContextSetInspectableErr)
 	}
@@ -549,9 +709,12 @@ func tryJSGlobalContextSetInspectable(ctx JSGlobalContextRef, inspectable bool) 
 
 // JSGlobalContextSetInspectable sets a JavaScript context to be either inspectable or not inspectable.
 //
+// It panics if JSGlobalContextSetInspectable is unavailable at run time;
+// use [TryJSGlobalContextSetInspectable] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/JavaScriptCore/JSGlobalContextSetInspectable(_:_:)
 func JSGlobalContextSetInspectable(ctx JSGlobalContextRef, inspectable bool) {
-	if callErr := tryJSGlobalContextSetInspectable(ctx, inspectable); callErr != nil {
+	if callErr := TryJSGlobalContextSetInspectable(ctx, inspectable); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -559,7 +722,9 @@ func JSGlobalContextSetInspectable(ctx JSGlobalContextRef, inspectable bool) {
 var _jSGlobalContextSetName func(ctx JSGlobalContextRef, name JSStringRef)
 var _jSGlobalContextSetNameErr error
 
-func tryJSGlobalContextSetName(ctx JSGlobalContextRef, name JSStringRef) error {
+// TryJSGlobalContextSetName is like [JSGlobalContextSetName] but returns an error
+// instead of panicking if JSGlobalContextSetName is unavailable at run time.
+func TryJSGlobalContextSetName(ctx JSGlobalContextRef, name JSStringRef) error {
 	if _jSGlobalContextSetName == nil {
 		return symbolCallError("JSGlobalContextSetName", "10.10", _jSGlobalContextSetNameErr)
 	}
@@ -569,9 +734,12 @@ func tryJSGlobalContextSetName(ctx JSGlobalContextRef, name JSStringRef) error {
 
 // JSGlobalContextSetName sets the remote debugging name for a context.
 //
+// It panics if JSGlobalContextSetName is unavailable at run time;
+// use [TryJSGlobalContextSetName] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/JavaScriptCore/JSGlobalContextSetName(_:_:)
 func JSGlobalContextSetName(ctx JSGlobalContextRef, name JSStringRef) {
-	if callErr := tryJSGlobalContextSetName(ctx, name); callErr != nil {
+	if callErr := TryJSGlobalContextSetName(ctx, name); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -579,7 +747,9 @@ func JSGlobalContextSetName(ctx JSGlobalContextRef, name JSStringRef) {
 var _jSObjectCallAsConstructor func(ctx JSContextRef, object JSObjectRef, argumentCount uintptr, arguments *JSValueRef, exception *JSValueRef) JSObjectRef
 var _jSObjectCallAsConstructorErr error
 
-func tryJSObjectCallAsConstructor(ctx JSContextRef, object JSObjectRef, argumentCount uintptr, arguments *JSValueRef, exception *JSValueRef) (JSObjectRef, error) {
+// TryJSObjectCallAsConstructor is like [JSObjectCallAsConstructor] but returns an error
+// instead of panicking if JSObjectCallAsConstructor is unavailable at run time.
+func TryJSObjectCallAsConstructor(ctx JSContextRef, object JSObjectRef, argumentCount uintptr, arguments *JSValueRef, exception *JSValueRef) (JSObjectRef, error) {
 	if _jSObjectCallAsConstructor == nil {
 		return *new(JSObjectRef), symbolCallError("JSObjectCallAsConstructor", "10.5", _jSObjectCallAsConstructorErr)
 	}
@@ -588,9 +758,12 @@ func tryJSObjectCallAsConstructor(ctx JSContextRef, object JSObjectRef, argument
 
 // JSObjectCallAsConstructor calls an object as a constructor.
 //
+// It panics if JSObjectCallAsConstructor is unavailable at run time;
+// use [TryJSObjectCallAsConstructor] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/JavaScriptCore/JSObjectCallAsConstructor(_:_:_:_:_:)
 func JSObjectCallAsConstructor(ctx JSContextRef, object JSObjectRef, argumentCount uintptr, arguments *JSValueRef, exception *JSValueRef) JSObjectRef {
-	result, callErr := tryJSObjectCallAsConstructor(ctx, object, argumentCount, arguments, exception)
+	result, callErr := TryJSObjectCallAsConstructor(ctx, object, argumentCount, arguments, exception)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -600,7 +773,9 @@ func JSObjectCallAsConstructor(ctx JSContextRef, object JSObjectRef, argumentCou
 var _jSObjectCallAsFunction func(ctx JSContextRef, object JSObjectRef, thisObject JSObjectRef, argumentCount uintptr, arguments *JSValueRef, exception *JSValueRef) JSValueRef
 var _jSObjectCallAsFunctionErr error
 
-func tryJSObjectCallAsFunction(ctx JSContextRef, object JSObjectRef, thisObject JSObjectRef, argumentCount uintptr, arguments *JSValueRef, exception *JSValueRef) (JSValueRef, error) {
+// TryJSObjectCallAsFunction is like [JSObjectCallAsFunction] but returns an error
+// instead of panicking if JSObjectCallAsFunction is unavailable at run time.
+func TryJSObjectCallAsFunction(ctx JSContextRef, object JSObjectRef, thisObject JSObjectRef, argumentCount uintptr, arguments *JSValueRef, exception *JSValueRef) (JSValueRef, error) {
 	if _jSObjectCallAsFunction == nil {
 		return *new(JSValueRef), symbolCallError("JSObjectCallAsFunction", "10.5", _jSObjectCallAsFunctionErr)
 	}
@@ -609,9 +784,12 @@ func tryJSObjectCallAsFunction(ctx JSContextRef, object JSObjectRef, thisObject 
 
 // JSObjectCallAsFunction calls an object as a function.
 //
+// It panics if JSObjectCallAsFunction is unavailable at run time;
+// use [TryJSObjectCallAsFunction] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/JavaScriptCore/JSObjectCallAsFunction(_:_:_:_:_:_:)
 func JSObjectCallAsFunction(ctx JSContextRef, object JSObjectRef, thisObject JSObjectRef, argumentCount uintptr, arguments *JSValueRef, exception *JSValueRef) JSValueRef {
-	result, callErr := tryJSObjectCallAsFunction(ctx, object, thisObject, argumentCount, arguments, exception)
+	result, callErr := TryJSObjectCallAsFunction(ctx, object, thisObject, argumentCount, arguments, exception)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -621,7 +799,9 @@ func JSObjectCallAsFunction(ctx JSContextRef, object JSObjectRef, thisObject JSO
 var _jSObjectCopyPropertyNames func(ctx JSContextRef, object JSObjectRef) JSPropertyNameArrayRef
 var _jSObjectCopyPropertyNamesErr error
 
-func tryJSObjectCopyPropertyNames(ctx JSContextRef, object JSObjectRef) (JSPropertyNameArrayRef, error) {
+// TryJSObjectCopyPropertyNames is like [JSObjectCopyPropertyNames] but returns an error
+// instead of panicking if JSObjectCopyPropertyNames is unavailable at run time.
+func TryJSObjectCopyPropertyNames(ctx JSContextRef, object JSObjectRef) (JSPropertyNameArrayRef, error) {
 	if _jSObjectCopyPropertyNames == nil {
 		return *new(JSPropertyNameArrayRef), symbolCallError("JSObjectCopyPropertyNames", "10.5", _jSObjectCopyPropertyNamesErr)
 	}
@@ -630,9 +810,12 @@ func tryJSObjectCopyPropertyNames(ctx JSContextRef, object JSObjectRef) (JSPrope
 
 // JSObjectCopyPropertyNames gets the names of an object’s enumerable properties.
 //
+// It panics if JSObjectCopyPropertyNames is unavailable at run time;
+// use [TryJSObjectCopyPropertyNames] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/JavaScriptCore/JSObjectCopyPropertyNames(_:_:)
 func JSObjectCopyPropertyNames(ctx JSContextRef, object JSObjectRef) JSPropertyNameArrayRef {
-	result, callErr := tryJSObjectCopyPropertyNames(ctx, object)
+	result, callErr := TryJSObjectCopyPropertyNames(ctx, object)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -642,7 +825,9 @@ func JSObjectCopyPropertyNames(ctx JSContextRef, object JSObjectRef) JSPropertyN
 var _jSObjectDeleteProperty func(ctx JSContextRef, object JSObjectRef, propertyName JSStringRef, exception *JSValueRef) bool
 var _jSObjectDeletePropertyErr error
 
-func tryJSObjectDeleteProperty(ctx JSContextRef, object JSObjectRef, propertyName JSStringRef, exception *JSValueRef) (bool, error) {
+// TryJSObjectDeleteProperty is like [JSObjectDeleteProperty] but returns an error
+// instead of panicking if JSObjectDeleteProperty is unavailable at run time.
+func TryJSObjectDeleteProperty(ctx JSContextRef, object JSObjectRef, propertyName JSStringRef, exception *JSValueRef) (bool, error) {
 	if _jSObjectDeleteProperty == nil {
 		return false, symbolCallError("JSObjectDeleteProperty", "10.5", _jSObjectDeletePropertyErr)
 	}
@@ -651,9 +836,12 @@ func tryJSObjectDeleteProperty(ctx JSContextRef, object JSObjectRef, propertyNam
 
 // JSObjectDeleteProperty deletes a property from an object.
 //
+// It panics if JSObjectDeleteProperty is unavailable at run time;
+// use [TryJSObjectDeleteProperty] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/JavaScriptCore/JSObjectDeleteProperty(_:_:_:_:)
 func JSObjectDeleteProperty(ctx JSContextRef, object JSObjectRef, propertyName JSStringRef, exception *JSValueRef) bool {
-	result, callErr := tryJSObjectDeleteProperty(ctx, object, propertyName, exception)
+	result, callErr := TryJSObjectDeleteProperty(ctx, object, propertyName, exception)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -663,7 +851,9 @@ func JSObjectDeleteProperty(ctx JSContextRef, object JSObjectRef, propertyName J
 var _jSObjectDeletePropertyForKey func(ctx JSContextRef, object JSObjectRef, propertyKey JSValueRef, exception *JSValueRef) bool
 var _jSObjectDeletePropertyForKeyErr error
 
-func tryJSObjectDeletePropertyForKey(ctx JSContextRef, object JSObjectRef, propertyKey JSValueRef, exception *JSValueRef) (bool, error) {
+// TryJSObjectDeletePropertyForKey is like [JSObjectDeletePropertyForKey] but returns an error
+// instead of panicking if JSObjectDeletePropertyForKey is unavailable at run time.
+func TryJSObjectDeletePropertyForKey(ctx JSContextRef, object JSObjectRef, propertyKey JSValueRef, exception *JSValueRef) (bool, error) {
 	if _jSObjectDeletePropertyForKey == nil {
 		return false, symbolCallError("JSObjectDeletePropertyForKey", "10.15", _jSObjectDeletePropertyForKeyErr)
 	}
@@ -672,9 +862,12 @@ func tryJSObjectDeletePropertyForKey(ctx JSContextRef, object JSObjectRef, prope
 
 // JSObjectDeletePropertyForKey deletes a property from an object using a JavaScript value as the property key.
 //
+// It panics if JSObjectDeletePropertyForKey is unavailable at run time;
+// use [TryJSObjectDeletePropertyForKey] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/JavaScriptCore/JSObjectDeletePropertyForKey(_:_:_:_:)
 func JSObjectDeletePropertyForKey(ctx JSContextRef, object JSObjectRef, propertyKey JSValueRef, exception *JSValueRef) bool {
-	result, callErr := tryJSObjectDeletePropertyForKey(ctx, object, propertyKey, exception)
+	result, callErr := TryJSObjectDeletePropertyForKey(ctx, object, propertyKey, exception)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -684,7 +877,9 @@ func JSObjectDeletePropertyForKey(ctx JSContextRef, object JSObjectRef, property
 var _jSObjectGetArrayBufferByteLength func(ctx JSContextRef, object JSObjectRef, exception *JSValueRef) uintptr
 var _jSObjectGetArrayBufferByteLengthErr error
 
-func tryJSObjectGetArrayBufferByteLength(ctx JSContextRef, object JSObjectRef, exception *JSValueRef) (uintptr, error) {
+// TryJSObjectGetArrayBufferByteLength is like [JSObjectGetArrayBufferByteLength] but returns an error
+// instead of panicking if JSObjectGetArrayBufferByteLength is unavailable at run time.
+func TryJSObjectGetArrayBufferByteLength(ctx JSContextRef, object JSObjectRef, exception *JSValueRef) (uintptr, error) {
 	if _jSObjectGetArrayBufferByteLength == nil {
 		return 0, symbolCallError("JSObjectGetArrayBufferByteLength", "10.12", _jSObjectGetArrayBufferByteLengthErr)
 	}
@@ -693,9 +888,12 @@ func tryJSObjectGetArrayBufferByteLength(ctx JSContextRef, object JSObjectRef, e
 
 // JSObjectGetArrayBufferByteLength returns the number of bytes in a JavaScript data object.
 //
+// It panics if JSObjectGetArrayBufferByteLength is unavailable at run time;
+// use [TryJSObjectGetArrayBufferByteLength] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/JavaScriptCore/JSObjectGetArrayBufferByteLength(_:_:_:)
 func JSObjectGetArrayBufferByteLength(ctx JSContextRef, object JSObjectRef, exception *JSValueRef) uintptr {
-	result, callErr := tryJSObjectGetArrayBufferByteLength(ctx, object, exception)
+	result, callErr := TryJSObjectGetArrayBufferByteLength(ctx, object, exception)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -705,7 +903,9 @@ func JSObjectGetArrayBufferByteLength(ctx JSContextRef, object JSObjectRef, exce
 var _jSObjectGetArrayBufferBytesPtr func(ctx JSContextRef, object JSObjectRef, exception *JSValueRef) unsafe.Pointer
 var _jSObjectGetArrayBufferBytesPtrErr error
 
-func tryJSObjectGetArrayBufferBytesPtr(ctx JSContextRef, object JSObjectRef, exception *JSValueRef) (unsafe.Pointer, error) {
+// TryJSObjectGetArrayBufferBytesPtr is like [JSObjectGetArrayBufferBytesPtr] but returns an error
+// instead of panicking if JSObjectGetArrayBufferBytesPtr is unavailable at run time.
+func TryJSObjectGetArrayBufferBytesPtr(ctx JSContextRef, object JSObjectRef, exception *JSValueRef) (unsafe.Pointer, error) {
 	if _jSObjectGetArrayBufferBytesPtr == nil {
 		return nil, symbolCallError("JSObjectGetArrayBufferBytesPtr", "10.12", _jSObjectGetArrayBufferBytesPtrErr)
 	}
@@ -714,9 +914,12 @@ func tryJSObjectGetArrayBufferBytesPtr(ctx JSContextRef, object JSObjectRef, exc
 
 // JSObjectGetArrayBufferBytesPtr returns a pointer to the data buffer that serves as the backing store for a JavaScript typed array object.
 //
+// It panics if JSObjectGetArrayBufferBytesPtr is unavailable at run time;
+// use [TryJSObjectGetArrayBufferBytesPtr] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/JavaScriptCore/JSObjectGetArrayBufferBytesPtr(_:_:_:)
 func JSObjectGetArrayBufferBytesPtr(ctx JSContextRef, object JSObjectRef, exception *JSValueRef) unsafe.Pointer {
-	result, callErr := tryJSObjectGetArrayBufferBytesPtr(ctx, object, exception)
+	result, callErr := TryJSObjectGetArrayBufferBytesPtr(ctx, object, exception)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -726,7 +929,9 @@ func JSObjectGetArrayBufferBytesPtr(ctx JSContextRef, object JSObjectRef, except
 var _jSObjectGetPrivate func(object JSObjectRef) unsafe.Pointer
 var _jSObjectGetPrivateErr error
 
-func tryJSObjectGetPrivate(object JSObjectRef) (unsafe.Pointer, error) {
+// TryJSObjectGetPrivate is like [JSObjectGetPrivate] but returns an error
+// instead of panicking if JSObjectGetPrivate is unavailable at run time.
+func TryJSObjectGetPrivate(object JSObjectRef) (unsafe.Pointer, error) {
 	if _jSObjectGetPrivate == nil {
 		return nil, symbolCallError("JSObjectGetPrivate", "10.5", _jSObjectGetPrivateErr)
 	}
@@ -735,9 +940,12 @@ func tryJSObjectGetPrivate(object JSObjectRef) (unsafe.Pointer, error) {
 
 // JSObjectGetPrivate gets an object’s private data.
 //
+// It panics if JSObjectGetPrivate is unavailable at run time;
+// use [TryJSObjectGetPrivate] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/JavaScriptCore/JSObjectGetPrivate(_:)
 func JSObjectGetPrivate(object JSObjectRef) unsafe.Pointer {
-	result, callErr := tryJSObjectGetPrivate(object)
+	result, callErr := TryJSObjectGetPrivate(object)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -747,7 +955,9 @@ func JSObjectGetPrivate(object JSObjectRef) unsafe.Pointer {
 var _jSObjectGetProperty func(ctx JSContextRef, object JSObjectRef, propertyName JSStringRef, exception *JSValueRef) JSValueRef
 var _jSObjectGetPropertyErr error
 
-func tryJSObjectGetProperty(ctx JSContextRef, object JSObjectRef, propertyName JSStringRef, exception *JSValueRef) (JSValueRef, error) {
+// TryJSObjectGetProperty is like [JSObjectGetProperty] but returns an error
+// instead of panicking if JSObjectGetProperty is unavailable at run time.
+func TryJSObjectGetProperty(ctx JSContextRef, object JSObjectRef, propertyName JSStringRef, exception *JSValueRef) (JSValueRef, error) {
 	if _jSObjectGetProperty == nil {
 		return *new(JSValueRef), symbolCallError("JSObjectGetProperty", "10.5", _jSObjectGetPropertyErr)
 	}
@@ -756,9 +966,12 @@ func tryJSObjectGetProperty(ctx JSContextRef, object JSObjectRef, propertyName J
 
 // JSObjectGetProperty gets a property from an object.
 //
+// It panics if JSObjectGetProperty is unavailable at run time;
+// use [TryJSObjectGetProperty] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/JavaScriptCore/JSObjectGetProperty(_:_:_:_:)
 func JSObjectGetProperty(ctx JSContextRef, object JSObjectRef, propertyName JSStringRef, exception *JSValueRef) JSValueRef {
-	result, callErr := tryJSObjectGetProperty(ctx, object, propertyName, exception)
+	result, callErr := TryJSObjectGetProperty(ctx, object, propertyName, exception)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -768,7 +981,9 @@ func JSObjectGetProperty(ctx JSContextRef, object JSObjectRef, propertyName JSSt
 var _jSObjectGetPropertyAtIndex func(ctx JSContextRef, object JSObjectRef, propertyIndex uint32, exception *JSValueRef) JSValueRef
 var _jSObjectGetPropertyAtIndexErr error
 
-func tryJSObjectGetPropertyAtIndex(ctx JSContextRef, object JSObjectRef, propertyIndex uint32, exception *JSValueRef) (JSValueRef, error) {
+// TryJSObjectGetPropertyAtIndex is like [JSObjectGetPropertyAtIndex] but returns an error
+// instead of panicking if JSObjectGetPropertyAtIndex is unavailable at run time.
+func TryJSObjectGetPropertyAtIndex(ctx JSContextRef, object JSObjectRef, propertyIndex uint32, exception *JSValueRef) (JSValueRef, error) {
 	if _jSObjectGetPropertyAtIndex == nil {
 		return *new(JSValueRef), symbolCallError("JSObjectGetPropertyAtIndex", "10.5", _jSObjectGetPropertyAtIndexErr)
 	}
@@ -777,9 +992,12 @@ func tryJSObjectGetPropertyAtIndex(ctx JSContextRef, object JSObjectRef, propert
 
 // JSObjectGetPropertyAtIndex gets a property from an object by numeric index.
 //
+// It panics if JSObjectGetPropertyAtIndex is unavailable at run time;
+// use [TryJSObjectGetPropertyAtIndex] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/JavaScriptCore/JSObjectGetPropertyAtIndex(_:_:_:_:)
 func JSObjectGetPropertyAtIndex(ctx JSContextRef, object JSObjectRef, propertyIndex uint32, exception *JSValueRef) JSValueRef {
-	result, callErr := tryJSObjectGetPropertyAtIndex(ctx, object, propertyIndex, exception)
+	result, callErr := TryJSObjectGetPropertyAtIndex(ctx, object, propertyIndex, exception)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -789,7 +1007,9 @@ func JSObjectGetPropertyAtIndex(ctx JSContextRef, object JSObjectRef, propertyIn
 var _jSObjectGetPropertyForKey func(ctx JSContextRef, object JSObjectRef, propertyKey JSValueRef, exception *JSValueRef) JSValueRef
 var _jSObjectGetPropertyForKeyErr error
 
-func tryJSObjectGetPropertyForKey(ctx JSContextRef, object JSObjectRef, propertyKey JSValueRef, exception *JSValueRef) (JSValueRef, error) {
+// TryJSObjectGetPropertyForKey is like [JSObjectGetPropertyForKey] but returns an error
+// instead of panicking if JSObjectGetPropertyForKey is unavailable at run time.
+func TryJSObjectGetPropertyForKey(ctx JSContextRef, object JSObjectRef, propertyKey JSValueRef, exception *JSValueRef) (JSValueRef, error) {
 	if _jSObjectGetPropertyForKey == nil {
 		return *new(JSValueRef), symbolCallError("JSObjectGetPropertyForKey", "10.15", _jSObjectGetPropertyForKeyErr)
 	}
@@ -798,9 +1018,12 @@ func tryJSObjectGetPropertyForKey(ctx JSContextRef, object JSObjectRef, property
 
 // JSObjectGetPropertyForKey gets a property from an object using a JavaScript value as the property key.
 //
+// It panics if JSObjectGetPropertyForKey is unavailable at run time;
+// use [TryJSObjectGetPropertyForKey] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/JavaScriptCore/JSObjectGetPropertyForKey(_:_:_:_:)
 func JSObjectGetPropertyForKey(ctx JSContextRef, object JSObjectRef, propertyKey JSValueRef, exception *JSValueRef) JSValueRef {
-	result, callErr := tryJSObjectGetPropertyForKey(ctx, object, propertyKey, exception)
+	result, callErr := TryJSObjectGetPropertyForKey(ctx, object, propertyKey, exception)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -810,7 +1033,9 @@ func JSObjectGetPropertyForKey(ctx JSContextRef, object JSObjectRef, propertyKey
 var _jSObjectGetPrototype func(ctx JSContextRef, object JSObjectRef) JSValueRef
 var _jSObjectGetPrototypeErr error
 
-func tryJSObjectGetPrototype(ctx JSContextRef, object JSObjectRef) (JSValueRef, error) {
+// TryJSObjectGetPrototype is like [JSObjectGetPrototype] but returns an error
+// instead of panicking if JSObjectGetPrototype is unavailable at run time.
+func TryJSObjectGetPrototype(ctx JSContextRef, object JSObjectRef) (JSValueRef, error) {
 	if _jSObjectGetPrototype == nil {
 		return *new(JSValueRef), symbolCallError("JSObjectGetPrototype", "10.5", _jSObjectGetPrototypeErr)
 	}
@@ -819,9 +1044,12 @@ func tryJSObjectGetPrototype(ctx JSContextRef, object JSObjectRef) (JSValueRef, 
 
 // JSObjectGetPrototype gets an object’s prototype.
 //
+// It panics if JSObjectGetPrototype is unavailable at run time;
+// use [TryJSObjectGetPrototype] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/JavaScriptCore/JSObjectGetPrototype(_:_:)
 func JSObjectGetPrototype(ctx JSContextRef, object JSObjectRef) JSValueRef {
-	result, callErr := tryJSObjectGetPrototype(ctx, object)
+	result, callErr := TryJSObjectGetPrototype(ctx, object)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -831,7 +1059,9 @@ func JSObjectGetPrototype(ctx JSContextRef, object JSObjectRef) JSValueRef {
 var _jSObjectGetTypedArrayBuffer func(ctx JSContextRef, object JSObjectRef, exception *JSValueRef) JSObjectRef
 var _jSObjectGetTypedArrayBufferErr error
 
-func tryJSObjectGetTypedArrayBuffer(ctx JSContextRef, object JSObjectRef, exception *JSValueRef) (JSObjectRef, error) {
+// TryJSObjectGetTypedArrayBuffer is like [JSObjectGetTypedArrayBuffer] but returns an error
+// instead of panicking if JSObjectGetTypedArrayBuffer is unavailable at run time.
+func TryJSObjectGetTypedArrayBuffer(ctx JSContextRef, object JSObjectRef, exception *JSValueRef) (JSObjectRef, error) {
 	if _jSObjectGetTypedArrayBuffer == nil {
 		return *new(JSObjectRef), symbolCallError("JSObjectGetTypedArrayBuffer", "10.12", _jSObjectGetTypedArrayBufferErr)
 	}
@@ -840,9 +1070,12 @@ func tryJSObjectGetTypedArrayBuffer(ctx JSContextRef, object JSObjectRef, except
 
 // JSObjectGetTypedArrayBuffer returns the JavaScript array buffer object to use as the backing of a JavaScript typed array object.
 //
+// It panics if JSObjectGetTypedArrayBuffer is unavailable at run time;
+// use [TryJSObjectGetTypedArrayBuffer] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/JavaScriptCore/JSObjectGetTypedArrayBuffer(_:_:_:)
 func JSObjectGetTypedArrayBuffer(ctx JSContextRef, object JSObjectRef, exception *JSValueRef) JSObjectRef {
-	result, callErr := tryJSObjectGetTypedArrayBuffer(ctx, object, exception)
+	result, callErr := TryJSObjectGetTypedArrayBuffer(ctx, object, exception)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -852,7 +1085,9 @@ func JSObjectGetTypedArrayBuffer(ctx JSContextRef, object JSObjectRef, exception
 var _jSObjectGetTypedArrayByteLength func(ctx JSContextRef, object JSObjectRef, exception *JSValueRef) uintptr
 var _jSObjectGetTypedArrayByteLengthErr error
 
-func tryJSObjectGetTypedArrayByteLength(ctx JSContextRef, object JSObjectRef, exception *JSValueRef) (uintptr, error) {
+// TryJSObjectGetTypedArrayByteLength is like [JSObjectGetTypedArrayByteLength] but returns an error
+// instead of panicking if JSObjectGetTypedArrayByteLength is unavailable at run time.
+func TryJSObjectGetTypedArrayByteLength(ctx JSContextRef, object JSObjectRef, exception *JSValueRef) (uintptr, error) {
 	if _jSObjectGetTypedArrayByteLength == nil {
 		return 0, symbolCallError("JSObjectGetTypedArrayByteLength", "10.12", _jSObjectGetTypedArrayByteLengthErr)
 	}
@@ -861,9 +1096,12 @@ func tryJSObjectGetTypedArrayByteLength(ctx JSContextRef, object JSObjectRef, ex
 
 // JSObjectGetTypedArrayByteLength returns the byte length of a JavaScript typed array object.
 //
+// It panics if JSObjectGetTypedArrayByteLength is unavailable at run time;
+// use [TryJSObjectGetTypedArrayByteLength] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/JavaScriptCore/JSObjectGetTypedArrayByteLength(_:_:_:)
 func JSObjectGetTypedArrayByteLength(ctx JSContextRef, object JSObjectRef, exception *JSValueRef) uintptr {
-	result, callErr := tryJSObjectGetTypedArrayByteLength(ctx, object, exception)
+	result, callErr := TryJSObjectGetTypedArrayByteLength(ctx, object, exception)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -873,7 +1111,9 @@ func JSObjectGetTypedArrayByteLength(ctx JSContextRef, object JSObjectRef, excep
 var _jSObjectGetTypedArrayByteOffset func(ctx JSContextRef, object JSObjectRef, exception *JSValueRef) uintptr
 var _jSObjectGetTypedArrayByteOffsetErr error
 
-func tryJSObjectGetTypedArrayByteOffset(ctx JSContextRef, object JSObjectRef, exception *JSValueRef) (uintptr, error) {
+// TryJSObjectGetTypedArrayByteOffset is like [JSObjectGetTypedArrayByteOffset] but returns an error
+// instead of panicking if JSObjectGetTypedArrayByteOffset is unavailable at run time.
+func TryJSObjectGetTypedArrayByteOffset(ctx JSContextRef, object JSObjectRef, exception *JSValueRef) (uintptr, error) {
 	if _jSObjectGetTypedArrayByteOffset == nil {
 		return 0, symbolCallError("JSObjectGetTypedArrayByteOffset", "10.12", _jSObjectGetTypedArrayByteOffsetErr)
 	}
@@ -882,9 +1122,12 @@ func tryJSObjectGetTypedArrayByteOffset(ctx JSContextRef, object JSObjectRef, ex
 
 // JSObjectGetTypedArrayByteOffset returns the byte offset of a JavaScript typed array object.
 //
+// It panics if JSObjectGetTypedArrayByteOffset is unavailable at run time;
+// use [TryJSObjectGetTypedArrayByteOffset] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/JavaScriptCore/JSObjectGetTypedArrayByteOffset(_:_:_:)
 func JSObjectGetTypedArrayByteOffset(ctx JSContextRef, object JSObjectRef, exception *JSValueRef) uintptr {
-	result, callErr := tryJSObjectGetTypedArrayByteOffset(ctx, object, exception)
+	result, callErr := TryJSObjectGetTypedArrayByteOffset(ctx, object, exception)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -894,7 +1137,9 @@ func JSObjectGetTypedArrayByteOffset(ctx JSContextRef, object JSObjectRef, excep
 var _jSObjectGetTypedArrayBytesPtr func(ctx JSContextRef, object JSObjectRef, exception *JSValueRef) unsafe.Pointer
 var _jSObjectGetTypedArrayBytesPtrErr error
 
-func tryJSObjectGetTypedArrayBytesPtr(ctx JSContextRef, object JSObjectRef, exception *JSValueRef) (unsafe.Pointer, error) {
+// TryJSObjectGetTypedArrayBytesPtr is like [JSObjectGetTypedArrayBytesPtr] but returns an error
+// instead of panicking if JSObjectGetTypedArrayBytesPtr is unavailable at run time.
+func TryJSObjectGetTypedArrayBytesPtr(ctx JSContextRef, object JSObjectRef, exception *JSValueRef) (unsafe.Pointer, error) {
 	if _jSObjectGetTypedArrayBytesPtr == nil {
 		return nil, symbolCallError("JSObjectGetTypedArrayBytesPtr", "10.12", _jSObjectGetTypedArrayBytesPtrErr)
 	}
@@ -903,9 +1148,12 @@ func tryJSObjectGetTypedArrayBytesPtr(ctx JSContextRef, object JSObjectRef, exce
 
 // JSObjectGetTypedArrayBytesPtr returns a temporary pointer to the backing store of a JavaScript typed array object.
 //
+// It panics if JSObjectGetTypedArrayBytesPtr is unavailable at run time;
+// use [TryJSObjectGetTypedArrayBytesPtr] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/JavaScriptCore/JSObjectGetTypedArrayBytesPtr(_:_:_:)
 func JSObjectGetTypedArrayBytesPtr(ctx JSContextRef, object JSObjectRef, exception *JSValueRef) unsafe.Pointer {
-	result, callErr := tryJSObjectGetTypedArrayBytesPtr(ctx, object, exception)
+	result, callErr := TryJSObjectGetTypedArrayBytesPtr(ctx, object, exception)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -915,7 +1163,9 @@ func JSObjectGetTypedArrayBytesPtr(ctx JSContextRef, object JSObjectRef, excepti
 var _jSObjectGetTypedArrayLength func(ctx JSContextRef, object JSObjectRef, exception *JSValueRef) uintptr
 var _jSObjectGetTypedArrayLengthErr error
 
-func tryJSObjectGetTypedArrayLength(ctx JSContextRef, object JSObjectRef, exception *JSValueRef) (uintptr, error) {
+// TryJSObjectGetTypedArrayLength is like [JSObjectGetTypedArrayLength] but returns an error
+// instead of panicking if JSObjectGetTypedArrayLength is unavailable at run time.
+func TryJSObjectGetTypedArrayLength(ctx JSContextRef, object JSObjectRef, exception *JSValueRef) (uintptr, error) {
 	if _jSObjectGetTypedArrayLength == nil {
 		return 0, symbolCallError("JSObjectGetTypedArrayLength", "10.12", _jSObjectGetTypedArrayLengthErr)
 	}
@@ -924,9 +1174,12 @@ func tryJSObjectGetTypedArrayLength(ctx JSContextRef, object JSObjectRef, except
 
 // JSObjectGetTypedArrayLength returns the length of a JavaScript typed array object.
 //
+// It panics if JSObjectGetTypedArrayLength is unavailable at run time;
+// use [TryJSObjectGetTypedArrayLength] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/JavaScriptCore/JSObjectGetTypedArrayLength(_:_:_:)
 func JSObjectGetTypedArrayLength(ctx JSContextRef, object JSObjectRef, exception *JSValueRef) uintptr {
-	result, callErr := tryJSObjectGetTypedArrayLength(ctx, object, exception)
+	result, callErr := TryJSObjectGetTypedArrayLength(ctx, object, exception)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -936,7 +1189,9 @@ func JSObjectGetTypedArrayLength(ctx JSContextRef, object JSObjectRef, exception
 var _jSObjectHasProperty func(ctx JSContextRef, object JSObjectRef, propertyName JSStringRef) bool
 var _jSObjectHasPropertyErr error
 
-func tryJSObjectHasProperty(ctx JSContextRef, object JSObjectRef, propertyName JSStringRef) (bool, error) {
+// TryJSObjectHasProperty is like [JSObjectHasProperty] but returns an error
+// instead of panicking if JSObjectHasProperty is unavailable at run time.
+func TryJSObjectHasProperty(ctx JSContextRef, object JSObjectRef, propertyName JSStringRef) (bool, error) {
 	if _jSObjectHasProperty == nil {
 		return false, symbolCallError("JSObjectHasProperty", "10.5", _jSObjectHasPropertyErr)
 	}
@@ -945,9 +1200,12 @@ func tryJSObjectHasProperty(ctx JSContextRef, object JSObjectRef, propertyName J
 
 // JSObjectHasProperty tests whether an object has a specified property.
 //
+// It panics if JSObjectHasProperty is unavailable at run time;
+// use [TryJSObjectHasProperty] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/JavaScriptCore/JSObjectHasProperty(_:_:_:)
 func JSObjectHasProperty(ctx JSContextRef, object JSObjectRef, propertyName JSStringRef) bool {
-	result, callErr := tryJSObjectHasProperty(ctx, object, propertyName)
+	result, callErr := TryJSObjectHasProperty(ctx, object, propertyName)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -957,7 +1215,9 @@ func JSObjectHasProperty(ctx JSContextRef, object JSObjectRef, propertyName JSSt
 var _jSObjectHasPropertyForKey func(ctx JSContextRef, object JSObjectRef, propertyKey JSValueRef, exception *JSValueRef) bool
 var _jSObjectHasPropertyForKeyErr error
 
-func tryJSObjectHasPropertyForKey(ctx JSContextRef, object JSObjectRef, propertyKey JSValueRef, exception *JSValueRef) (bool, error) {
+// TryJSObjectHasPropertyForKey is like [JSObjectHasPropertyForKey] but returns an error
+// instead of panicking if JSObjectHasPropertyForKey is unavailable at run time.
+func TryJSObjectHasPropertyForKey(ctx JSContextRef, object JSObjectRef, propertyKey JSValueRef, exception *JSValueRef) (bool, error) {
 	if _jSObjectHasPropertyForKey == nil {
 		return false, symbolCallError("JSObjectHasPropertyForKey", "10.15", _jSObjectHasPropertyForKeyErr)
 	}
@@ -966,9 +1226,12 @@ func tryJSObjectHasPropertyForKey(ctx JSContextRef, object JSObjectRef, property
 
 // JSObjectHasPropertyForKey tests whether an object has the specified property using a JavaScript value as the property key.
 //
+// It panics if JSObjectHasPropertyForKey is unavailable at run time;
+// use [TryJSObjectHasPropertyForKey] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/JavaScriptCore/JSObjectHasPropertyForKey(_:_:_:_:)
 func JSObjectHasPropertyForKey(ctx JSContextRef, object JSObjectRef, propertyKey JSValueRef, exception *JSValueRef) bool {
-	result, callErr := tryJSObjectHasPropertyForKey(ctx, object, propertyKey, exception)
+	result, callErr := TryJSObjectHasPropertyForKey(ctx, object, propertyKey, exception)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -978,7 +1241,9 @@ func JSObjectHasPropertyForKey(ctx JSContextRef, object JSObjectRef, propertyKey
 var _jSObjectIsConstructor func(ctx JSContextRef, object JSObjectRef) bool
 var _jSObjectIsConstructorErr error
 
-func tryJSObjectIsConstructor(ctx JSContextRef, object JSObjectRef) (bool, error) {
+// TryJSObjectIsConstructor is like [JSObjectIsConstructor] but returns an error
+// instead of panicking if JSObjectIsConstructor is unavailable at run time.
+func TryJSObjectIsConstructor(ctx JSContextRef, object JSObjectRef) (bool, error) {
 	if _jSObjectIsConstructor == nil {
 		return false, symbolCallError("JSObjectIsConstructor", "10.5", _jSObjectIsConstructorErr)
 	}
@@ -987,9 +1252,12 @@ func tryJSObjectIsConstructor(ctx JSContextRef, object JSObjectRef) (bool, error
 
 // JSObjectIsConstructor tests whether you can call an object as a constructor.
 //
+// It panics if JSObjectIsConstructor is unavailable at run time;
+// use [TryJSObjectIsConstructor] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/JavaScriptCore/JSObjectIsConstructor(_:_:)
 func JSObjectIsConstructor(ctx JSContextRef, object JSObjectRef) bool {
-	result, callErr := tryJSObjectIsConstructor(ctx, object)
+	result, callErr := TryJSObjectIsConstructor(ctx, object)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -999,7 +1267,9 @@ func JSObjectIsConstructor(ctx JSContextRef, object JSObjectRef) bool {
 var _jSObjectIsFunction func(ctx JSContextRef, object JSObjectRef) bool
 var _jSObjectIsFunctionErr error
 
-func tryJSObjectIsFunction(ctx JSContextRef, object JSObjectRef) (bool, error) {
+// TryJSObjectIsFunction is like [JSObjectIsFunction] but returns an error
+// instead of panicking if JSObjectIsFunction is unavailable at run time.
+func TryJSObjectIsFunction(ctx JSContextRef, object JSObjectRef) (bool, error) {
 	if _jSObjectIsFunction == nil {
 		return false, symbolCallError("JSObjectIsFunction", "10.5", _jSObjectIsFunctionErr)
 	}
@@ -1008,9 +1278,12 @@ func tryJSObjectIsFunction(ctx JSContextRef, object JSObjectRef) (bool, error) {
 
 // JSObjectIsFunction tests whether you can call an object as a function.
 //
+// It panics if JSObjectIsFunction is unavailable at run time;
+// use [TryJSObjectIsFunction] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/JavaScriptCore/JSObjectIsFunction(_:_:)
 func JSObjectIsFunction(ctx JSContextRef, object JSObjectRef) bool {
-	result, callErr := tryJSObjectIsFunction(ctx, object)
+	result, callErr := TryJSObjectIsFunction(ctx, object)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1020,7 +1293,9 @@ func JSObjectIsFunction(ctx JSContextRef, object JSObjectRef) bool {
 var _jSObjectMake func(ctx JSContextRef, jsClass JSClassRef, data unsafe.Pointer) JSObjectRef
 var _jSObjectMakeErr error
 
-func tryJSObjectMake(ctx JSContextRef, jsClass JSClassRef, data unsafe.Pointer) (JSObjectRef, error) {
+// TryJSObjectMake is like [JSObjectMake] but returns an error
+// instead of panicking if JSObjectMake is unavailable at run time.
+func TryJSObjectMake(ctx JSContextRef, jsClass JSClassRef, data unsafe.Pointer) (JSObjectRef, error) {
 	if _jSObjectMake == nil {
 		return *new(JSObjectRef), symbolCallError("JSObjectMake", "10.5", _jSObjectMakeErr)
 	}
@@ -1029,9 +1304,12 @@ func tryJSObjectMake(ctx JSContextRef, jsClass JSClassRef, data unsafe.Pointer) 
 
 // JSObjectMake creates a JavaScript object.
 //
+// It panics if JSObjectMake is unavailable at run time;
+// use [TryJSObjectMake] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/JavaScriptCore/JSObjectMake(_:_:_:)
 func JSObjectMake(ctx JSContextRef, jsClass JSClassRef, data unsafe.Pointer) JSObjectRef {
-	result, callErr := tryJSObjectMake(ctx, jsClass, data)
+	result, callErr := TryJSObjectMake(ctx, jsClass, data)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1041,7 +1319,9 @@ func JSObjectMake(ctx JSContextRef, jsClass JSClassRef, data unsafe.Pointer) JSO
 var _jSObjectMakeArray func(ctx JSContextRef, argumentCount uintptr, arguments *JSValueRef, exception *JSValueRef) JSObjectRef
 var _jSObjectMakeArrayErr error
 
-func tryJSObjectMakeArray(ctx JSContextRef, argumentCount uintptr, arguments *JSValueRef, exception *JSValueRef) (JSObjectRef, error) {
+// TryJSObjectMakeArray is like [JSObjectMakeArray] but returns an error
+// instead of panicking if JSObjectMakeArray is unavailable at run time.
+func TryJSObjectMakeArray(ctx JSContextRef, argumentCount uintptr, arguments *JSValueRef, exception *JSValueRef) (JSObjectRef, error) {
 	if _jSObjectMakeArray == nil {
 		return *new(JSObjectRef), symbolCallError("JSObjectMakeArray", "10.6", _jSObjectMakeArrayErr)
 	}
@@ -1050,9 +1330,12 @@ func tryJSObjectMakeArray(ctx JSContextRef, argumentCount uintptr, arguments *JS
 
 // JSObjectMakeArray creates a JavaScript array object.
 //
+// It panics if JSObjectMakeArray is unavailable at run time;
+// use [TryJSObjectMakeArray] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/JavaScriptCore/JSObjectMakeArray(_:_:_:_:)
 func JSObjectMakeArray(ctx JSContextRef, argumentCount uintptr, arguments *JSValueRef, exception *JSValueRef) JSObjectRef {
-	result, callErr := tryJSObjectMakeArray(ctx, argumentCount, arguments, exception)
+	result, callErr := TryJSObjectMakeArray(ctx, argumentCount, arguments, exception)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1062,7 +1345,9 @@ func JSObjectMakeArray(ctx JSContextRef, argumentCount uintptr, arguments *JSVal
 var _jSObjectMakeArrayBufferWithBytesNoCopy func(ctx JSContextRef, bytes unsafe.Pointer, byteLength uintptr, bytesDeallocator JSTypedArrayBytesDeallocator, deallocatorContext unsafe.Pointer, exception *JSValueRef) JSObjectRef
 var _jSObjectMakeArrayBufferWithBytesNoCopyErr error
 
-func tryJSObjectMakeArrayBufferWithBytesNoCopy(ctx JSContextRef, bytes unsafe.Pointer, byteLength uintptr, bytesDeallocator JSTypedArrayBytesDeallocator, deallocatorContext unsafe.Pointer, exception *JSValueRef) (JSObjectRef, error) {
+// TryJSObjectMakeArrayBufferWithBytesNoCopy is like [JSObjectMakeArrayBufferWithBytesNoCopy] but returns an error
+// instead of panicking if JSObjectMakeArrayBufferWithBytesNoCopy is unavailable at run time.
+func TryJSObjectMakeArrayBufferWithBytesNoCopy(ctx JSContextRef, bytes unsafe.Pointer, byteLength uintptr, bytesDeallocator JSTypedArrayBytesDeallocator, deallocatorContext unsafe.Pointer, exception *JSValueRef) (JSObjectRef, error) {
 	if _jSObjectMakeArrayBufferWithBytesNoCopy == nil {
 		return *new(JSObjectRef), symbolCallError("JSObjectMakeArrayBufferWithBytesNoCopy", "10.12", _jSObjectMakeArrayBufferWithBytesNoCopyErr)
 	}
@@ -1071,9 +1356,12 @@ func tryJSObjectMakeArrayBufferWithBytesNoCopy(ctx JSContextRef, bytes unsafe.Po
 
 // JSObjectMakeArrayBufferWithBytesNoCopy creates a JavaScript array buffer object from an existing pointer.
 //
+// It panics if JSObjectMakeArrayBufferWithBytesNoCopy is unavailable at run time;
+// use [TryJSObjectMakeArrayBufferWithBytesNoCopy] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/JavaScriptCore/JSObjectMakeArrayBufferWithBytesNoCopy(_:_:_:_:_:_:)
 func JSObjectMakeArrayBufferWithBytesNoCopy(ctx JSContextRef, bytes unsafe.Pointer, byteLength uintptr, bytesDeallocator JSTypedArrayBytesDeallocator, deallocatorContext unsafe.Pointer, exception *JSValueRef) JSObjectRef {
-	result, callErr := tryJSObjectMakeArrayBufferWithBytesNoCopy(ctx, bytes, byteLength, bytesDeallocator, deallocatorContext, exception)
+	result, callErr := TryJSObjectMakeArrayBufferWithBytesNoCopy(ctx, bytes, byteLength, bytesDeallocator, deallocatorContext, exception)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1083,7 +1371,9 @@ func JSObjectMakeArrayBufferWithBytesNoCopy(ctx JSContextRef, bytes unsafe.Point
 var _jSObjectMakeConstructor func(ctx JSContextRef, jsClass JSClassRef, callAsConstructor JSObjectCallAsConstructorCallback) JSObjectRef
 var _jSObjectMakeConstructorErr error
 
-func tryJSObjectMakeConstructor(ctx JSContextRef, jsClass JSClassRef, callAsConstructor JSObjectCallAsConstructorCallback) (JSObjectRef, error) {
+// TryJSObjectMakeConstructor is like [JSObjectMakeConstructor] but returns an error
+// instead of panicking if JSObjectMakeConstructor is unavailable at run time.
+func TryJSObjectMakeConstructor(ctx JSContextRef, jsClass JSClassRef, callAsConstructor JSObjectCallAsConstructorCallback) (JSObjectRef, error) {
 	if _jSObjectMakeConstructor == nil {
 		return *new(JSObjectRef), symbolCallError("JSObjectMakeConstructor", "10.5", _jSObjectMakeConstructorErr)
 	}
@@ -1092,9 +1382,12 @@ func tryJSObjectMakeConstructor(ctx JSContextRef, jsClass JSClassRef, callAsCons
 
 // JSObjectMakeConstructor creates a JavaScript constructor.
 //
+// It panics if JSObjectMakeConstructor is unavailable at run time;
+// use [TryJSObjectMakeConstructor] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/JavaScriptCore/JSObjectMakeConstructor(_:_:_:)
 func JSObjectMakeConstructor(ctx JSContextRef, jsClass JSClassRef, callAsConstructor JSObjectCallAsConstructorCallback) JSObjectRef {
-	result, callErr := tryJSObjectMakeConstructor(ctx, jsClass, callAsConstructor)
+	result, callErr := TryJSObjectMakeConstructor(ctx, jsClass, callAsConstructor)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1104,7 +1397,9 @@ func JSObjectMakeConstructor(ctx JSContextRef, jsClass JSClassRef, callAsConstru
 var _jSObjectMakeDate func(ctx JSContextRef, argumentCount uintptr, arguments *JSValueRef, exception *JSValueRef) JSObjectRef
 var _jSObjectMakeDateErr error
 
-func tryJSObjectMakeDate(ctx JSContextRef, argumentCount uintptr, arguments *JSValueRef, exception *JSValueRef) (JSObjectRef, error) {
+// TryJSObjectMakeDate is like [JSObjectMakeDate] but returns an error
+// instead of panicking if JSObjectMakeDate is unavailable at run time.
+func TryJSObjectMakeDate(ctx JSContextRef, argumentCount uintptr, arguments *JSValueRef, exception *JSValueRef) (JSObjectRef, error) {
 	if _jSObjectMakeDate == nil {
 		return *new(JSObjectRef), symbolCallError("JSObjectMakeDate", "10.6", _jSObjectMakeDateErr)
 	}
@@ -1113,9 +1408,12 @@ func tryJSObjectMakeDate(ctx JSContextRef, argumentCount uintptr, arguments *JSV
 
 // JSObjectMakeDate creates a JavaScript date object as though invoking the built-in date constructor.
 //
+// It panics if JSObjectMakeDate is unavailable at run time;
+// use [TryJSObjectMakeDate] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/JavaScriptCore/JSObjectMakeDate(_:_:_:_:)
 func JSObjectMakeDate(ctx JSContextRef, argumentCount uintptr, arguments *JSValueRef, exception *JSValueRef) JSObjectRef {
-	result, callErr := tryJSObjectMakeDate(ctx, argumentCount, arguments, exception)
+	result, callErr := TryJSObjectMakeDate(ctx, argumentCount, arguments, exception)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1125,7 +1423,9 @@ func JSObjectMakeDate(ctx JSContextRef, argumentCount uintptr, arguments *JSValu
 var _jSObjectMakeDeferredPromise func(ctx JSContextRef, resolve *JSObjectRef, reject *JSObjectRef, exception *JSValueRef) JSObjectRef
 var _jSObjectMakeDeferredPromiseErr error
 
-func tryJSObjectMakeDeferredPromise(ctx JSContextRef, resolve *JSObjectRef, reject *JSObjectRef, exception *JSValueRef) (JSObjectRef, error) {
+// TryJSObjectMakeDeferredPromise is like [JSObjectMakeDeferredPromise] but returns an error
+// instead of panicking if JSObjectMakeDeferredPromise is unavailable at run time.
+func TryJSObjectMakeDeferredPromise(ctx JSContextRef, resolve *JSObjectRef, reject *JSObjectRef, exception *JSValueRef) (JSObjectRef, error) {
 	if _jSObjectMakeDeferredPromise == nil {
 		return *new(JSObjectRef), symbolCallError("JSObjectMakeDeferredPromise", "10.15", _jSObjectMakeDeferredPromiseErr)
 	}
@@ -1134,9 +1434,12 @@ func tryJSObjectMakeDeferredPromise(ctx JSContextRef, resolve *JSObjectRef, reje
 
 // JSObjectMakeDeferredPromise creates a JavaScript promise object by invoking the provided executor.
 //
+// It panics if JSObjectMakeDeferredPromise is unavailable at run time;
+// use [TryJSObjectMakeDeferredPromise] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/JavaScriptCore/JSObjectMakeDeferredPromise(_:_:_:_:)
 func JSObjectMakeDeferredPromise(ctx JSContextRef, resolve *JSObjectRef, reject *JSObjectRef, exception *JSValueRef) JSObjectRef {
-	result, callErr := tryJSObjectMakeDeferredPromise(ctx, resolve, reject, exception)
+	result, callErr := TryJSObjectMakeDeferredPromise(ctx, resolve, reject, exception)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1146,7 +1449,9 @@ func JSObjectMakeDeferredPromise(ctx JSContextRef, resolve *JSObjectRef, reject 
 var _jSObjectMakeError func(ctx JSContextRef, argumentCount uintptr, arguments *JSValueRef, exception *JSValueRef) JSObjectRef
 var _jSObjectMakeErrorErr error
 
-func tryJSObjectMakeError(ctx JSContextRef, argumentCount uintptr, arguments *JSValueRef, exception *JSValueRef) (JSObjectRef, error) {
+// TryJSObjectMakeError is like [JSObjectMakeError] but returns an error
+// instead of panicking if JSObjectMakeError is unavailable at run time.
+func TryJSObjectMakeError(ctx JSContextRef, argumentCount uintptr, arguments *JSValueRef, exception *JSValueRef) (JSObjectRef, error) {
 	if _jSObjectMakeError == nil {
 		return *new(JSObjectRef), symbolCallError("JSObjectMakeError", "10.6", _jSObjectMakeErrorErr)
 	}
@@ -1155,9 +1460,12 @@ func tryJSObjectMakeError(ctx JSContextRef, argumentCount uintptr, arguments *JS
 
 // JSObjectMakeError creates a JavaScript error object as though invoking the built-in error constructor.
 //
+// It panics if JSObjectMakeError is unavailable at run time;
+// use [TryJSObjectMakeError] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/JavaScriptCore/JSObjectMakeError(_:_:_:_:)
 func JSObjectMakeError(ctx JSContextRef, argumentCount uintptr, arguments *JSValueRef, exception *JSValueRef) JSObjectRef {
-	result, callErr := tryJSObjectMakeError(ctx, argumentCount, arguments, exception)
+	result, callErr := TryJSObjectMakeError(ctx, argumentCount, arguments, exception)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1167,7 +1475,9 @@ func JSObjectMakeError(ctx JSContextRef, argumentCount uintptr, arguments *JSVal
 var _jSObjectMakeFunction func(ctx JSContextRef, name JSStringRef, parameterCount uint32, parameterNames *JSStringRef, body JSStringRef, sourceURL JSStringRef, startingLineNumber int32, exception *JSValueRef) JSObjectRef
 var _jSObjectMakeFunctionErr error
 
-func tryJSObjectMakeFunction(ctx JSContextRef, name JSStringRef, parameterCount uint32, parameterNames *JSStringRef, body JSStringRef, sourceURL JSStringRef, startingLineNumber int32, exception *JSValueRef) (JSObjectRef, error) {
+// TryJSObjectMakeFunction is like [JSObjectMakeFunction] but returns an error
+// instead of panicking if JSObjectMakeFunction is unavailable at run time.
+func TryJSObjectMakeFunction(ctx JSContextRef, name JSStringRef, parameterCount uint32, parameterNames *JSStringRef, body JSStringRef, sourceURL JSStringRef, startingLineNumber int32, exception *JSValueRef) (JSObjectRef, error) {
 	if _jSObjectMakeFunction == nil {
 		return *new(JSObjectRef), symbolCallError("JSObjectMakeFunction", "10.5", _jSObjectMakeFunctionErr)
 	}
@@ -1176,9 +1486,12 @@ func tryJSObjectMakeFunction(ctx JSContextRef, name JSStringRef, parameterCount 
 
 // JSObjectMakeFunction creates a function with a specified script as its body.
 //
+// It panics if JSObjectMakeFunction is unavailable at run time;
+// use [TryJSObjectMakeFunction] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/JavaScriptCore/JSObjectMakeFunction(_:_:_:_:_:_:_:_:)
 func JSObjectMakeFunction(ctx JSContextRef, name JSStringRef, parameterCount uint32, parameterNames *JSStringRef, body JSStringRef, sourceURL JSStringRef, startingLineNumber int32, exception *JSValueRef) JSObjectRef {
-	result, callErr := tryJSObjectMakeFunction(ctx, name, parameterCount, parameterNames, body, sourceURL, startingLineNumber, exception)
+	result, callErr := TryJSObjectMakeFunction(ctx, name, parameterCount, parameterNames, body, sourceURL, startingLineNumber, exception)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1188,7 +1501,9 @@ func JSObjectMakeFunction(ctx JSContextRef, name JSStringRef, parameterCount uin
 var _jSObjectMakeFunctionWithCallback func(ctx JSContextRef, name JSStringRef, callAsFunction JSObjectCallAsFunctionCallback) JSObjectRef
 var _jSObjectMakeFunctionWithCallbackErr error
 
-func tryJSObjectMakeFunctionWithCallback(ctx JSContextRef, name JSStringRef, callAsFunction JSObjectCallAsFunctionCallback) (JSObjectRef, error) {
+// TryJSObjectMakeFunctionWithCallback is like [JSObjectMakeFunctionWithCallback] but returns an error
+// instead of panicking if JSObjectMakeFunctionWithCallback is unavailable at run time.
+func TryJSObjectMakeFunctionWithCallback(ctx JSContextRef, name JSStringRef, callAsFunction JSObjectCallAsFunctionCallback) (JSObjectRef, error) {
 	if _jSObjectMakeFunctionWithCallback == nil {
 		return *new(JSObjectRef), symbolCallError("JSObjectMakeFunctionWithCallback", "10.5", _jSObjectMakeFunctionWithCallbackErr)
 	}
@@ -1197,9 +1512,12 @@ func tryJSObjectMakeFunctionWithCallback(ctx JSContextRef, name JSStringRef, cal
 
 // JSObjectMakeFunctionWithCallback creates a JavaScript function with a specified callback as its implementation.
 //
+// It panics if JSObjectMakeFunctionWithCallback is unavailable at run time;
+// use [TryJSObjectMakeFunctionWithCallback] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/JavaScriptCore/JSObjectMakeFunctionWithCallback(_:_:_:)
 func JSObjectMakeFunctionWithCallback(ctx JSContextRef, name JSStringRef, callAsFunction JSObjectCallAsFunctionCallback) JSObjectRef {
-	result, callErr := tryJSObjectMakeFunctionWithCallback(ctx, name, callAsFunction)
+	result, callErr := TryJSObjectMakeFunctionWithCallback(ctx, name, callAsFunction)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1209,7 +1527,9 @@ func JSObjectMakeFunctionWithCallback(ctx JSContextRef, name JSStringRef, callAs
 var _jSObjectMakeRegExp func(ctx JSContextRef, argumentCount uintptr, arguments *JSValueRef, exception *JSValueRef) JSObjectRef
 var _jSObjectMakeRegExpErr error
 
-func tryJSObjectMakeRegExp(ctx JSContextRef, argumentCount uintptr, arguments *JSValueRef, exception *JSValueRef) (JSObjectRef, error) {
+// TryJSObjectMakeRegExp is like [JSObjectMakeRegExp] but returns an error
+// instead of panicking if JSObjectMakeRegExp is unavailable at run time.
+func TryJSObjectMakeRegExp(ctx JSContextRef, argumentCount uintptr, arguments *JSValueRef, exception *JSValueRef) (JSObjectRef, error) {
 	if _jSObjectMakeRegExp == nil {
 		return *new(JSObjectRef), symbolCallError("JSObjectMakeRegExp", "10.6", _jSObjectMakeRegExpErr)
 	}
@@ -1218,9 +1538,12 @@ func tryJSObjectMakeRegExp(ctx JSContextRef, argumentCount uintptr, arguments *J
 
 // JSObjectMakeRegExp creates a JavaScript regular expression object as though invoking the built-in regular expression constructor.
 //
+// It panics if JSObjectMakeRegExp is unavailable at run time;
+// use [TryJSObjectMakeRegExp] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/JavaScriptCore/JSObjectMakeRegExp(_:_:_:_:)
 func JSObjectMakeRegExp(ctx JSContextRef, argumentCount uintptr, arguments *JSValueRef, exception *JSValueRef) JSObjectRef {
-	result, callErr := tryJSObjectMakeRegExp(ctx, argumentCount, arguments, exception)
+	result, callErr := TryJSObjectMakeRegExp(ctx, argumentCount, arguments, exception)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1230,7 +1553,9 @@ func JSObjectMakeRegExp(ctx JSContextRef, argumentCount uintptr, arguments *JSVa
 var _jSObjectMakeTypedArray func(ctx JSContextRef, arrayType JSTypedArrayType, length uintptr, exception *JSValueRef) JSObjectRef
 var _jSObjectMakeTypedArrayErr error
 
-func tryJSObjectMakeTypedArray(ctx JSContextRef, arrayType JSTypedArrayType, length uintptr, exception *JSValueRef) (JSObjectRef, error) {
+// TryJSObjectMakeTypedArray is like [JSObjectMakeTypedArray] but returns an error
+// instead of panicking if JSObjectMakeTypedArray is unavailable at run time.
+func TryJSObjectMakeTypedArray(ctx JSContextRef, arrayType JSTypedArrayType, length uintptr, exception *JSValueRef) (JSObjectRef, error) {
 	if _jSObjectMakeTypedArray == nil {
 		return *new(JSObjectRef), symbolCallError("JSObjectMakeTypedArray", "10.12", _jSObjectMakeTypedArrayErr)
 	}
@@ -1239,9 +1564,12 @@ func tryJSObjectMakeTypedArray(ctx JSContextRef, arrayType JSTypedArrayType, len
 
 // JSObjectMakeTypedArray creates a JavaScript typed array object with the specified number of elements.
 //
+// It panics if JSObjectMakeTypedArray is unavailable at run time;
+// use [TryJSObjectMakeTypedArray] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/JavaScriptCore/JSObjectMakeTypedArray(_:_:_:_:)
 func JSObjectMakeTypedArray(ctx JSContextRef, arrayType JSTypedArrayType, length uintptr, exception *JSValueRef) JSObjectRef {
-	result, callErr := tryJSObjectMakeTypedArray(ctx, arrayType, length, exception)
+	result, callErr := TryJSObjectMakeTypedArray(ctx, arrayType, length, exception)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1251,7 +1579,9 @@ func JSObjectMakeTypedArray(ctx JSContextRef, arrayType JSTypedArrayType, length
 var _jSObjectMakeTypedArrayWithArrayBuffer func(ctx JSContextRef, arrayType JSTypedArrayType, buffer JSObjectRef, exception *JSValueRef) JSObjectRef
 var _jSObjectMakeTypedArrayWithArrayBufferErr error
 
-func tryJSObjectMakeTypedArrayWithArrayBuffer(ctx JSContextRef, arrayType JSTypedArrayType, buffer JSObjectRef, exception *JSValueRef) (JSObjectRef, error) {
+// TryJSObjectMakeTypedArrayWithArrayBuffer is like [JSObjectMakeTypedArrayWithArrayBuffer] but returns an error
+// instead of panicking if JSObjectMakeTypedArrayWithArrayBuffer is unavailable at run time.
+func TryJSObjectMakeTypedArrayWithArrayBuffer(ctx JSContextRef, arrayType JSTypedArrayType, buffer JSObjectRef, exception *JSValueRef) (JSObjectRef, error) {
 	if _jSObjectMakeTypedArrayWithArrayBuffer == nil {
 		return *new(JSObjectRef), symbolCallError("JSObjectMakeTypedArrayWithArrayBuffer", "10.12", _jSObjectMakeTypedArrayWithArrayBufferErr)
 	}
@@ -1260,9 +1590,12 @@ func tryJSObjectMakeTypedArrayWithArrayBuffer(ctx JSContextRef, arrayType JSType
 
 // JSObjectMakeTypedArrayWithArrayBuffer creates a JavaScript typed array object from an existing JavaScript array buffer object.
 //
+// It panics if JSObjectMakeTypedArrayWithArrayBuffer is unavailable at run time;
+// use [TryJSObjectMakeTypedArrayWithArrayBuffer] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/JavaScriptCore/JSObjectMakeTypedArrayWithArrayBuffer(_:_:_:_:)
 func JSObjectMakeTypedArrayWithArrayBuffer(ctx JSContextRef, arrayType JSTypedArrayType, buffer JSObjectRef, exception *JSValueRef) JSObjectRef {
-	result, callErr := tryJSObjectMakeTypedArrayWithArrayBuffer(ctx, arrayType, buffer, exception)
+	result, callErr := TryJSObjectMakeTypedArrayWithArrayBuffer(ctx, arrayType, buffer, exception)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1272,7 +1605,9 @@ func JSObjectMakeTypedArrayWithArrayBuffer(ctx JSContextRef, arrayType JSTypedAr
 var _jSObjectMakeTypedArrayWithArrayBufferAndOffset func(ctx JSContextRef, arrayType JSTypedArrayType, buffer JSObjectRef, byteOffset uintptr, length uintptr, exception *JSValueRef) JSObjectRef
 var _jSObjectMakeTypedArrayWithArrayBufferAndOffsetErr error
 
-func tryJSObjectMakeTypedArrayWithArrayBufferAndOffset(ctx JSContextRef, arrayType JSTypedArrayType, buffer JSObjectRef, byteOffset uintptr, length uintptr, exception *JSValueRef) (JSObjectRef, error) {
+// TryJSObjectMakeTypedArrayWithArrayBufferAndOffset is like [JSObjectMakeTypedArrayWithArrayBufferAndOffset] but returns an error
+// instead of panicking if JSObjectMakeTypedArrayWithArrayBufferAndOffset is unavailable at run time.
+func TryJSObjectMakeTypedArrayWithArrayBufferAndOffset(ctx JSContextRef, arrayType JSTypedArrayType, buffer JSObjectRef, byteOffset uintptr, length uintptr, exception *JSValueRef) (JSObjectRef, error) {
 	if _jSObjectMakeTypedArrayWithArrayBufferAndOffset == nil {
 		return *new(JSObjectRef), symbolCallError("JSObjectMakeTypedArrayWithArrayBufferAndOffset", "10.12", _jSObjectMakeTypedArrayWithArrayBufferAndOffsetErr)
 	}
@@ -1281,9 +1616,12 @@ func tryJSObjectMakeTypedArrayWithArrayBufferAndOffset(ctx JSContextRef, arrayTy
 
 // JSObjectMakeTypedArrayWithArrayBufferAndOffset creates a JavaScript typed array object from an existing JavaScript array buffer object with the specified offset and length.
 //
+// It panics if JSObjectMakeTypedArrayWithArrayBufferAndOffset is unavailable at run time;
+// use [TryJSObjectMakeTypedArrayWithArrayBufferAndOffset] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/JavaScriptCore/JSObjectMakeTypedArrayWithArrayBufferAndOffset(_:_:_:_:_:_:)
 func JSObjectMakeTypedArrayWithArrayBufferAndOffset(ctx JSContextRef, arrayType JSTypedArrayType, buffer JSObjectRef, byteOffset uintptr, length uintptr, exception *JSValueRef) JSObjectRef {
-	result, callErr := tryJSObjectMakeTypedArrayWithArrayBufferAndOffset(ctx, arrayType, buffer, byteOffset, length, exception)
+	result, callErr := TryJSObjectMakeTypedArrayWithArrayBufferAndOffset(ctx, arrayType, buffer, byteOffset, length, exception)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1293,7 +1631,9 @@ func JSObjectMakeTypedArrayWithArrayBufferAndOffset(ctx JSContextRef, arrayType 
 var _jSObjectMakeTypedArrayWithBytesNoCopy func(ctx JSContextRef, arrayType JSTypedArrayType, bytes unsafe.Pointer, byteLength uintptr, bytesDeallocator JSTypedArrayBytesDeallocator, deallocatorContext unsafe.Pointer, exception *JSValueRef) JSObjectRef
 var _jSObjectMakeTypedArrayWithBytesNoCopyErr error
 
-func tryJSObjectMakeTypedArrayWithBytesNoCopy(ctx JSContextRef, arrayType JSTypedArrayType, bytes unsafe.Pointer, byteLength uintptr, bytesDeallocator JSTypedArrayBytesDeallocator, deallocatorContext unsafe.Pointer, exception *JSValueRef) (JSObjectRef, error) {
+// TryJSObjectMakeTypedArrayWithBytesNoCopy is like [JSObjectMakeTypedArrayWithBytesNoCopy] but returns an error
+// instead of panicking if JSObjectMakeTypedArrayWithBytesNoCopy is unavailable at run time.
+func TryJSObjectMakeTypedArrayWithBytesNoCopy(ctx JSContextRef, arrayType JSTypedArrayType, bytes unsafe.Pointer, byteLength uintptr, bytesDeallocator JSTypedArrayBytesDeallocator, deallocatorContext unsafe.Pointer, exception *JSValueRef) (JSObjectRef, error) {
 	if _jSObjectMakeTypedArrayWithBytesNoCopy == nil {
 		return *new(JSObjectRef), symbolCallError("JSObjectMakeTypedArrayWithBytesNoCopy", "10.12", _jSObjectMakeTypedArrayWithBytesNoCopyErr)
 	}
@@ -1302,9 +1642,12 @@ func tryJSObjectMakeTypedArrayWithBytesNoCopy(ctx JSContextRef, arrayType JSType
 
 // JSObjectMakeTypedArrayWithBytesNoCopy creates a JavaScript typed array object from an existing pointer.
 //
+// It panics if JSObjectMakeTypedArrayWithBytesNoCopy is unavailable at run time;
+// use [TryJSObjectMakeTypedArrayWithBytesNoCopy] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/JavaScriptCore/JSObjectMakeTypedArrayWithBytesNoCopy(_:_:_:_:_:_:_:)
 func JSObjectMakeTypedArrayWithBytesNoCopy(ctx JSContextRef, arrayType JSTypedArrayType, bytes unsafe.Pointer, byteLength uintptr, bytesDeallocator JSTypedArrayBytesDeallocator, deallocatorContext unsafe.Pointer, exception *JSValueRef) JSObjectRef {
-	result, callErr := tryJSObjectMakeTypedArrayWithBytesNoCopy(ctx, arrayType, bytes, byteLength, bytesDeallocator, deallocatorContext, exception)
+	result, callErr := TryJSObjectMakeTypedArrayWithBytesNoCopy(ctx, arrayType, bytes, byteLength, bytesDeallocator, deallocatorContext, exception)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1314,7 +1657,9 @@ func JSObjectMakeTypedArrayWithBytesNoCopy(ctx JSContextRef, arrayType JSTypedAr
 var _jSObjectSetPrivate func(object JSObjectRef, data unsafe.Pointer) bool
 var _jSObjectSetPrivateErr error
 
-func tryJSObjectSetPrivate(object JSObjectRef, data unsafe.Pointer) (bool, error) {
+// TryJSObjectSetPrivate is like [JSObjectSetPrivate] but returns an error
+// instead of panicking if JSObjectSetPrivate is unavailable at run time.
+func TryJSObjectSetPrivate(object JSObjectRef, data unsafe.Pointer) (bool, error) {
 	if _jSObjectSetPrivate == nil {
 		return false, symbolCallError("JSObjectSetPrivate", "10.5", _jSObjectSetPrivateErr)
 	}
@@ -1323,9 +1668,12 @@ func tryJSObjectSetPrivate(object JSObjectRef, data unsafe.Pointer) (bool, error
 
 // JSObjectSetPrivate sets a pointer to private data on an object.
 //
+// It panics if JSObjectSetPrivate is unavailable at run time;
+// use [TryJSObjectSetPrivate] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/JavaScriptCore/JSObjectSetPrivate(_:_:)
 func JSObjectSetPrivate(object JSObjectRef, data unsafe.Pointer) bool {
-	result, callErr := tryJSObjectSetPrivate(object, data)
+	result, callErr := TryJSObjectSetPrivate(object, data)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1335,7 +1683,9 @@ func JSObjectSetPrivate(object JSObjectRef, data unsafe.Pointer) bool {
 var _jSObjectSetProperty func(ctx JSContextRef, object JSObjectRef, propertyName JSStringRef, value JSValueRef, attributes JSPropertyAttributes, exception *JSValueRef)
 var _jSObjectSetPropertyErr error
 
-func tryJSObjectSetProperty(ctx JSContextRef, object JSObjectRef, propertyName JSStringRef, value JSValueRef, attributes JSPropertyAttributes, exception *JSValueRef) error {
+// TryJSObjectSetProperty is like [JSObjectSetProperty] but returns an error
+// instead of panicking if JSObjectSetProperty is unavailable at run time.
+func TryJSObjectSetProperty(ctx JSContextRef, object JSObjectRef, propertyName JSStringRef, value JSValueRef, attributes JSPropertyAttributes, exception *JSValueRef) error {
 	if _jSObjectSetProperty == nil {
 		return symbolCallError("JSObjectSetProperty", "10.5", _jSObjectSetPropertyErr)
 	}
@@ -1345,9 +1695,12 @@ func tryJSObjectSetProperty(ctx JSContextRef, object JSObjectRef, propertyName J
 
 // JSObjectSetProperty sets a property on an object.
 //
+// It panics if JSObjectSetProperty is unavailable at run time;
+// use [TryJSObjectSetProperty] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/JavaScriptCore/JSObjectSetProperty(_:_:_:_:_:_:)
 func JSObjectSetProperty(ctx JSContextRef, object JSObjectRef, propertyName JSStringRef, value JSValueRef, attributes JSPropertyAttributes, exception *JSValueRef) {
-	if callErr := tryJSObjectSetProperty(ctx, object, propertyName, value, attributes, exception); callErr != nil {
+	if callErr := TryJSObjectSetProperty(ctx, object, propertyName, value, attributes, exception); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -1355,7 +1708,9 @@ func JSObjectSetProperty(ctx JSContextRef, object JSObjectRef, propertyName JSSt
 var _jSObjectSetPropertyAtIndex func(ctx JSContextRef, object JSObjectRef, propertyIndex uint32, value JSValueRef, exception *JSValueRef)
 var _jSObjectSetPropertyAtIndexErr error
 
-func tryJSObjectSetPropertyAtIndex(ctx JSContextRef, object JSObjectRef, propertyIndex uint32, value JSValueRef, exception *JSValueRef) error {
+// TryJSObjectSetPropertyAtIndex is like [JSObjectSetPropertyAtIndex] but returns an error
+// instead of panicking if JSObjectSetPropertyAtIndex is unavailable at run time.
+func TryJSObjectSetPropertyAtIndex(ctx JSContextRef, object JSObjectRef, propertyIndex uint32, value JSValueRef, exception *JSValueRef) error {
 	if _jSObjectSetPropertyAtIndex == nil {
 		return symbolCallError("JSObjectSetPropertyAtIndex", "10.5", _jSObjectSetPropertyAtIndexErr)
 	}
@@ -1365,9 +1720,12 @@ func tryJSObjectSetPropertyAtIndex(ctx JSContextRef, object JSObjectRef, propert
 
 // JSObjectSetPropertyAtIndex sets a property on an object by numeric index.
 //
+// It panics if JSObjectSetPropertyAtIndex is unavailable at run time;
+// use [TryJSObjectSetPropertyAtIndex] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/JavaScriptCore/JSObjectSetPropertyAtIndex(_:_:_:_:_:)
 func JSObjectSetPropertyAtIndex(ctx JSContextRef, object JSObjectRef, propertyIndex uint32, value JSValueRef, exception *JSValueRef) {
-	if callErr := tryJSObjectSetPropertyAtIndex(ctx, object, propertyIndex, value, exception); callErr != nil {
+	if callErr := TryJSObjectSetPropertyAtIndex(ctx, object, propertyIndex, value, exception); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -1375,7 +1733,9 @@ func JSObjectSetPropertyAtIndex(ctx JSContextRef, object JSObjectRef, propertyIn
 var _jSObjectSetPropertyForKey func(ctx JSContextRef, object JSObjectRef, propertyKey JSValueRef, value JSValueRef, attributes JSPropertyAttributes, exception *JSValueRef)
 var _jSObjectSetPropertyForKeyErr error
 
-func tryJSObjectSetPropertyForKey(ctx JSContextRef, object JSObjectRef, propertyKey JSValueRef, value JSValueRef, attributes JSPropertyAttributes, exception *JSValueRef) error {
+// TryJSObjectSetPropertyForKey is like [JSObjectSetPropertyForKey] but returns an error
+// instead of panicking if JSObjectSetPropertyForKey is unavailable at run time.
+func TryJSObjectSetPropertyForKey(ctx JSContextRef, object JSObjectRef, propertyKey JSValueRef, value JSValueRef, attributes JSPropertyAttributes, exception *JSValueRef) error {
 	if _jSObjectSetPropertyForKey == nil {
 		return symbolCallError("JSObjectSetPropertyForKey", "10.15", _jSObjectSetPropertyForKeyErr)
 	}
@@ -1385,9 +1745,12 @@ func tryJSObjectSetPropertyForKey(ctx JSContextRef, object JSObjectRef, property
 
 // JSObjectSetPropertyForKey sets a property on an object using a JavaScript value as the property key.
 //
+// It panics if JSObjectSetPropertyForKey is unavailable at run time;
+// use [TryJSObjectSetPropertyForKey] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/JavaScriptCore/JSObjectSetPropertyForKey(_:_:_:_:_:_:)
 func JSObjectSetPropertyForKey(ctx JSContextRef, object JSObjectRef, propertyKey JSValueRef, value JSValueRef, attributes JSPropertyAttributes, exception *JSValueRef) {
-	if callErr := tryJSObjectSetPropertyForKey(ctx, object, propertyKey, value, attributes, exception); callErr != nil {
+	if callErr := TryJSObjectSetPropertyForKey(ctx, object, propertyKey, value, attributes, exception); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -1395,7 +1758,9 @@ func JSObjectSetPropertyForKey(ctx JSContextRef, object JSObjectRef, propertyKey
 var _jSObjectSetPrototype func(ctx JSContextRef, object JSObjectRef, value JSValueRef)
 var _jSObjectSetPrototypeErr error
 
-func tryJSObjectSetPrototype(ctx JSContextRef, object JSObjectRef, value JSValueRef) error {
+// TryJSObjectSetPrototype is like [JSObjectSetPrototype] but returns an error
+// instead of panicking if JSObjectSetPrototype is unavailable at run time.
+func TryJSObjectSetPrototype(ctx JSContextRef, object JSObjectRef, value JSValueRef) error {
 	if _jSObjectSetPrototype == nil {
 		return symbolCallError("JSObjectSetPrototype", "10.5", _jSObjectSetPrototypeErr)
 	}
@@ -1405,9 +1770,12 @@ func tryJSObjectSetPrototype(ctx JSContextRef, object JSObjectRef, value JSValue
 
 // JSObjectSetPrototype sets an object’s prototype.
 //
+// It panics if JSObjectSetPrototype is unavailable at run time;
+// use [TryJSObjectSetPrototype] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/JavaScriptCore/JSObjectSetPrototype(_:_:_:)
 func JSObjectSetPrototype(ctx JSContextRef, object JSObjectRef, value JSValueRef) {
-	if callErr := tryJSObjectSetPrototype(ctx, object, value); callErr != nil {
+	if callErr := TryJSObjectSetPrototype(ctx, object, value); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -1415,7 +1783,9 @@ func JSObjectSetPrototype(ctx JSContextRef, object JSObjectRef, value JSValueRef
 var _jSPropertyNameAccumulatorAddName func(accumulator JSPropertyNameAccumulatorRef, propertyName JSStringRef)
 var _jSPropertyNameAccumulatorAddNameErr error
 
-func tryJSPropertyNameAccumulatorAddName(accumulator JSPropertyNameAccumulatorRef, propertyName JSStringRef) error {
+// TryJSPropertyNameAccumulatorAddName is like [JSPropertyNameAccumulatorAddName] but returns an error
+// instead of panicking if JSPropertyNameAccumulatorAddName is unavailable at run time.
+func TryJSPropertyNameAccumulatorAddName(accumulator JSPropertyNameAccumulatorRef, propertyName JSStringRef) error {
 	if _jSPropertyNameAccumulatorAddName == nil {
 		return symbolCallError("JSPropertyNameAccumulatorAddName", "10.5", _jSPropertyNameAccumulatorAddNameErr)
 	}
@@ -1425,9 +1795,12 @@ func tryJSPropertyNameAccumulatorAddName(accumulator JSPropertyNameAccumulatorRe
 
 // JSPropertyNameAccumulatorAddName adds a property name to a JavaScript property name accumulator.
 //
+// It panics if JSPropertyNameAccumulatorAddName is unavailable at run time;
+// use [TryJSPropertyNameAccumulatorAddName] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/JavaScriptCore/JSPropertyNameAccumulatorAddName(_:_:)
 func JSPropertyNameAccumulatorAddName(accumulator JSPropertyNameAccumulatorRef, propertyName JSStringRef) {
-	if callErr := tryJSPropertyNameAccumulatorAddName(accumulator, propertyName); callErr != nil {
+	if callErr := TryJSPropertyNameAccumulatorAddName(accumulator, propertyName); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -1435,7 +1808,9 @@ func JSPropertyNameAccumulatorAddName(accumulator JSPropertyNameAccumulatorRef, 
 var _jSPropertyNameArrayGetCount func(array JSPropertyNameArrayRef) uintptr
 var _jSPropertyNameArrayGetCountErr error
 
-func tryJSPropertyNameArrayGetCount(array JSPropertyNameArrayRef) (uintptr, error) {
+// TryJSPropertyNameArrayGetCount is like [JSPropertyNameArrayGetCount] but returns an error
+// instead of panicking if JSPropertyNameArrayGetCount is unavailable at run time.
+func TryJSPropertyNameArrayGetCount(array JSPropertyNameArrayRef) (uintptr, error) {
 	if _jSPropertyNameArrayGetCount == nil {
 		return 0, symbolCallError("JSPropertyNameArrayGetCount", "10.5", _jSPropertyNameArrayGetCountErr)
 	}
@@ -1444,9 +1819,12 @@ func tryJSPropertyNameArrayGetCount(array JSPropertyNameArrayRef) (uintptr, erro
 
 // JSPropertyNameArrayGetCount gets a count of the number of items in a JavaScript property name array.
 //
+// It panics if JSPropertyNameArrayGetCount is unavailable at run time;
+// use [TryJSPropertyNameArrayGetCount] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/JavaScriptCore/JSPropertyNameArrayGetCount(_:)
 func JSPropertyNameArrayGetCount(array JSPropertyNameArrayRef) uintptr {
-	result, callErr := tryJSPropertyNameArrayGetCount(array)
+	result, callErr := TryJSPropertyNameArrayGetCount(array)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1456,7 +1834,9 @@ func JSPropertyNameArrayGetCount(array JSPropertyNameArrayRef) uintptr {
 var _jSPropertyNameArrayGetNameAtIndex func(array JSPropertyNameArrayRef, index uintptr) JSStringRef
 var _jSPropertyNameArrayGetNameAtIndexErr error
 
-func tryJSPropertyNameArrayGetNameAtIndex(array JSPropertyNameArrayRef, index uintptr) (JSStringRef, error) {
+// TryJSPropertyNameArrayGetNameAtIndex is like [JSPropertyNameArrayGetNameAtIndex] but returns an error
+// instead of panicking if JSPropertyNameArrayGetNameAtIndex is unavailable at run time.
+func TryJSPropertyNameArrayGetNameAtIndex(array JSPropertyNameArrayRef, index uintptr) (JSStringRef, error) {
 	if _jSPropertyNameArrayGetNameAtIndex == nil {
 		return *new(JSStringRef), symbolCallError("JSPropertyNameArrayGetNameAtIndex", "10.5", _jSPropertyNameArrayGetNameAtIndexErr)
 	}
@@ -1465,9 +1845,12 @@ func tryJSPropertyNameArrayGetNameAtIndex(array JSPropertyNameArrayRef, index ui
 
 // JSPropertyNameArrayGetNameAtIndex gets a property name at a specified index in a JavaScript property name array.
 //
+// It panics if JSPropertyNameArrayGetNameAtIndex is unavailable at run time;
+// use [TryJSPropertyNameArrayGetNameAtIndex] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/JavaScriptCore/JSPropertyNameArrayGetNameAtIndex(_:_:)
 func JSPropertyNameArrayGetNameAtIndex(array JSPropertyNameArrayRef, index uintptr) JSStringRef {
-	result, callErr := tryJSPropertyNameArrayGetNameAtIndex(array, index)
+	result, callErr := TryJSPropertyNameArrayGetNameAtIndex(array, index)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1477,7 +1860,9 @@ func JSPropertyNameArrayGetNameAtIndex(array JSPropertyNameArrayRef, index uintp
 var _jSPropertyNameArrayRelease func(array JSPropertyNameArrayRef)
 var _jSPropertyNameArrayReleaseErr error
 
-func tryJSPropertyNameArrayRelease(array JSPropertyNameArrayRef) error {
+// TryJSPropertyNameArrayRelease is like [JSPropertyNameArrayRelease] but returns an error
+// instead of panicking if JSPropertyNameArrayRelease is unavailable at run time.
+func TryJSPropertyNameArrayRelease(array JSPropertyNameArrayRef) error {
 	if _jSPropertyNameArrayRelease == nil {
 		return symbolCallError("JSPropertyNameArrayRelease", "10.5", _jSPropertyNameArrayReleaseErr)
 	}
@@ -1487,9 +1872,12 @@ func tryJSPropertyNameArrayRelease(array JSPropertyNameArrayRef) error {
 
 // JSPropertyNameArrayRelease releases a JavaScript property name array.
 //
+// It panics if JSPropertyNameArrayRelease is unavailable at run time;
+// use [TryJSPropertyNameArrayRelease] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/JavaScriptCore/JSPropertyNameArrayRelease(_:)
 func JSPropertyNameArrayRelease(array JSPropertyNameArrayRef) {
-	if callErr := tryJSPropertyNameArrayRelease(array); callErr != nil {
+	if callErr := TryJSPropertyNameArrayRelease(array); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -1497,7 +1885,9 @@ func JSPropertyNameArrayRelease(array JSPropertyNameArrayRef) {
 var _jSPropertyNameArrayRetain func(array JSPropertyNameArrayRef) JSPropertyNameArrayRef
 var _jSPropertyNameArrayRetainErr error
 
-func tryJSPropertyNameArrayRetain(array JSPropertyNameArrayRef) (JSPropertyNameArrayRef, error) {
+// TryJSPropertyNameArrayRetain is like [JSPropertyNameArrayRetain] but returns an error
+// instead of panicking if JSPropertyNameArrayRetain is unavailable at run time.
+func TryJSPropertyNameArrayRetain(array JSPropertyNameArrayRef) (JSPropertyNameArrayRef, error) {
 	if _jSPropertyNameArrayRetain == nil {
 		return *new(JSPropertyNameArrayRef), symbolCallError("JSPropertyNameArrayRetain", "10.5", _jSPropertyNameArrayRetainErr)
 	}
@@ -1506,9 +1896,12 @@ func tryJSPropertyNameArrayRetain(array JSPropertyNameArrayRef) (JSPropertyNameA
 
 // JSPropertyNameArrayRetain retains a JavaScript property name array.
 //
+// It panics if JSPropertyNameArrayRetain is unavailable at run time;
+// use [TryJSPropertyNameArrayRetain] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/JavaScriptCore/JSPropertyNameArrayRetain(_:)
 func JSPropertyNameArrayRetain(array JSPropertyNameArrayRef) JSPropertyNameArrayRef {
-	result, callErr := tryJSPropertyNameArrayRetain(array)
+	result, callErr := TryJSPropertyNameArrayRetain(array)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1518,7 +1911,9 @@ func JSPropertyNameArrayRetain(array JSPropertyNameArrayRef) JSPropertyNameArray
 var _jSStringCopyCFString func(alloc corefoundation.CFAllocatorRef, string_ JSStringRef) corefoundation.CFStringRef
 var _jSStringCopyCFStringErr error
 
-func tryJSStringCopyCFString(alloc corefoundation.CFAllocatorRef, string_ JSStringRef) (corefoundation.CFStringRef, error) {
+// TryJSStringCopyCFString is like [JSStringCopyCFString] but returns an error
+// instead of panicking if JSStringCopyCFString is unavailable at run time.
+func TryJSStringCopyCFString(alloc corefoundation.CFAllocatorRef, string_ JSStringRef) (corefoundation.CFStringRef, error) {
 	if _jSStringCopyCFString == nil {
 		return *new(corefoundation.CFStringRef), symbolCallError("JSStringCopyCFString", "10.5", _jSStringCopyCFStringErr)
 	}
@@ -1527,9 +1922,12 @@ func tryJSStringCopyCFString(alloc corefoundation.CFAllocatorRef, string_ JSStri
 
 // JSStringCopyCFString creates a Core Foundation string from a JavaScript string.
 //
+// It panics if JSStringCopyCFString is unavailable at run time;
+// use [TryJSStringCopyCFString] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/JavaScriptCore/JSStringCopyCFString(_:_:)
 func JSStringCopyCFString(alloc corefoundation.CFAllocatorRef, string_ JSStringRef) corefoundation.CFStringRef {
-	result, callErr := tryJSStringCopyCFString(alloc, string_)
+	result, callErr := TryJSStringCopyCFString(alloc, string_)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1539,7 +1937,9 @@ func JSStringCopyCFString(alloc corefoundation.CFAllocatorRef, string_ JSStringR
 var _jSStringCreateWithCFString func(string_ corefoundation.CFStringRef) JSStringRef
 var _jSStringCreateWithCFStringErr error
 
-func tryJSStringCreateWithCFString(string_ corefoundation.CFStringRef) (JSStringRef, error) {
+// TryJSStringCreateWithCFString is like [JSStringCreateWithCFString] but returns an error
+// instead of panicking if JSStringCreateWithCFString is unavailable at run time.
+func TryJSStringCreateWithCFString(string_ corefoundation.CFStringRef) (JSStringRef, error) {
 	if _jSStringCreateWithCFString == nil {
 		return *new(JSStringRef), symbolCallError("JSStringCreateWithCFString", "10.5", _jSStringCreateWithCFStringErr)
 	}
@@ -1548,9 +1948,12 @@ func tryJSStringCreateWithCFString(string_ corefoundation.CFStringRef) (JSString
 
 // JSStringCreateWithCFString creates a JavaScript string from a Core Foundation string.
 //
+// It panics if JSStringCreateWithCFString is unavailable at run time;
+// use [TryJSStringCreateWithCFString] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/JavaScriptCore/JSStringCreateWithCFString(_:)
 func JSStringCreateWithCFString(string_ corefoundation.CFStringRef) JSStringRef {
-	result, callErr := tryJSStringCreateWithCFString(string_)
+	result, callErr := TryJSStringCreateWithCFString(string_)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1560,7 +1963,9 @@ func JSStringCreateWithCFString(string_ corefoundation.CFStringRef) JSStringRef 
 var _jSStringCreateWithCharacters func(chars *JSChar, numChars uintptr) JSStringRef
 var _jSStringCreateWithCharactersErr error
 
-func tryJSStringCreateWithCharacters(chars *JSChar, numChars uintptr) (JSStringRef, error) {
+// TryJSStringCreateWithCharacters is like [JSStringCreateWithCharacters] but returns an error
+// instead of panicking if JSStringCreateWithCharacters is unavailable at run time.
+func TryJSStringCreateWithCharacters(chars *JSChar, numChars uintptr) (JSStringRef, error) {
 	if _jSStringCreateWithCharacters == nil {
 		return *new(JSStringRef), symbolCallError("JSStringCreateWithCharacters", "10.5", _jSStringCreateWithCharactersErr)
 	}
@@ -1569,9 +1974,12 @@ func tryJSStringCreateWithCharacters(chars *JSChar, numChars uintptr) (JSStringR
 
 // JSStringCreateWithCharacters creates a JavaScript string from a buffer of Unicode characters.
 //
+// It panics if JSStringCreateWithCharacters is unavailable at run time;
+// use [TryJSStringCreateWithCharacters] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/JavaScriptCore/JSStringCreateWithCharacters(_:_:)
 func JSStringCreateWithCharacters(chars *JSChar, numChars uintptr) JSStringRef {
-	result, callErr := tryJSStringCreateWithCharacters(chars, numChars)
+	result, callErr := TryJSStringCreateWithCharacters(chars, numChars)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1581,7 +1989,9 @@ func JSStringCreateWithCharacters(chars *JSChar, numChars uintptr) JSStringRef {
 var _jSStringCreateWithUTF8CString func(string_ string) JSStringRef
 var _jSStringCreateWithUTF8CStringErr error
 
-func tryJSStringCreateWithUTF8CString(string_ string) (JSStringRef, error) {
+// TryJSStringCreateWithUTF8CString is like [JSStringCreateWithUTF8CString] but returns an error
+// instead of panicking if JSStringCreateWithUTF8CString is unavailable at run time.
+func TryJSStringCreateWithUTF8CString(string_ string) (JSStringRef, error) {
 	if _jSStringCreateWithUTF8CString == nil {
 		return *new(JSStringRef), symbolCallError("JSStringCreateWithUTF8CString", "10.5", _jSStringCreateWithUTF8CStringErr)
 	}
@@ -1590,9 +2000,12 @@ func tryJSStringCreateWithUTF8CString(string_ string) (JSStringRef, error) {
 
 // JSStringCreateWithUTF8CString creates a JavaScript string from a null-terminated UTF-8 string.
 //
+// It panics if JSStringCreateWithUTF8CString is unavailable at run time;
+// use [TryJSStringCreateWithUTF8CString] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/JavaScriptCore/JSStringCreateWithUTF8CString(_:)
 func JSStringCreateWithUTF8CString(string_ string) JSStringRef {
-	result, callErr := tryJSStringCreateWithUTF8CString(string_)
+	result, callErr := TryJSStringCreateWithUTF8CString(string_)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1602,7 +2015,9 @@ func JSStringCreateWithUTF8CString(string_ string) JSStringRef {
 var _jSStringGetCharactersPtr func(string_ JSStringRef) *JSChar
 var _jSStringGetCharactersPtrErr error
 
-func tryJSStringGetCharactersPtr(string_ JSStringRef) (*JSChar, error) {
+// TryJSStringGetCharactersPtr is like [JSStringGetCharactersPtr] but returns an error
+// instead of panicking if JSStringGetCharactersPtr is unavailable at run time.
+func TryJSStringGetCharactersPtr(string_ JSStringRef) (*JSChar, error) {
 	if _jSStringGetCharactersPtr == nil {
 		return nil, symbolCallError("JSStringGetCharactersPtr", "10.5", _jSStringGetCharactersPtrErr)
 	}
@@ -1611,9 +2026,12 @@ func tryJSStringGetCharactersPtr(string_ JSStringRef) (*JSChar, error) {
 
 // JSStringGetCharactersPtr returns a pointer to the Unicode character buffer that serves as the backing store for a JavaScript string.
 //
+// It panics if JSStringGetCharactersPtr is unavailable at run time;
+// use [TryJSStringGetCharactersPtr] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/JavaScriptCore/JSStringGetCharactersPtr(_:)
 func JSStringGetCharactersPtr(string_ JSStringRef) *JSChar {
-	result, callErr := tryJSStringGetCharactersPtr(string_)
+	result, callErr := TryJSStringGetCharactersPtr(string_)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1623,7 +2041,9 @@ func JSStringGetCharactersPtr(string_ JSStringRef) *JSChar {
 var _jSStringGetLength func(string_ JSStringRef) uintptr
 var _jSStringGetLengthErr error
 
-func tryJSStringGetLength(string_ JSStringRef) (uintptr, error) {
+// TryJSStringGetLength is like [JSStringGetLength] but returns an error
+// instead of panicking if JSStringGetLength is unavailable at run time.
+func TryJSStringGetLength(string_ JSStringRef) (uintptr, error) {
 	if _jSStringGetLength == nil {
 		return 0, symbolCallError("JSStringGetLength", "10.5", _jSStringGetLengthErr)
 	}
@@ -1632,9 +2052,12 @@ func tryJSStringGetLength(string_ JSStringRef) (uintptr, error) {
 
 // JSStringGetLength returns the number of Unicode characters in a JavaScript string.
 //
+// It panics if JSStringGetLength is unavailable at run time;
+// use [TryJSStringGetLength] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/JavaScriptCore/JSStringGetLength(_:)
 func JSStringGetLength(string_ JSStringRef) uintptr {
-	result, callErr := tryJSStringGetLength(string_)
+	result, callErr := TryJSStringGetLength(string_)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1644,7 +2067,9 @@ func JSStringGetLength(string_ JSStringRef) uintptr {
 var _jSStringGetMaximumUTF8CStringSize func(string_ JSStringRef) uintptr
 var _jSStringGetMaximumUTF8CStringSizeErr error
 
-func tryJSStringGetMaximumUTF8CStringSize(string_ JSStringRef) (uintptr, error) {
+// TryJSStringGetMaximumUTF8CStringSize is like [JSStringGetMaximumUTF8CStringSize] but returns an error
+// instead of panicking if JSStringGetMaximumUTF8CStringSize is unavailable at run time.
+func TryJSStringGetMaximumUTF8CStringSize(string_ JSStringRef) (uintptr, error) {
 	if _jSStringGetMaximumUTF8CStringSize == nil {
 		return 0, symbolCallError("JSStringGetMaximumUTF8CStringSize", "10.5", _jSStringGetMaximumUTF8CStringSizeErr)
 	}
@@ -1653,9 +2078,12 @@ func tryJSStringGetMaximumUTF8CStringSize(string_ JSStringRef) (uintptr, error) 
 
 // JSStringGetMaximumUTF8CStringSize returns the maximum number of bytes a JavaScript string uses when you convert it into a null-terminated UTF-8 string.
 //
+// It panics if JSStringGetMaximumUTF8CStringSize is unavailable at run time;
+// use [TryJSStringGetMaximumUTF8CStringSize] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/JavaScriptCore/JSStringGetMaximumUTF8CStringSize(_:)
 func JSStringGetMaximumUTF8CStringSize(string_ JSStringRef) uintptr {
-	result, callErr := tryJSStringGetMaximumUTF8CStringSize(string_)
+	result, callErr := TryJSStringGetMaximumUTF8CStringSize(string_)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1665,7 +2093,9 @@ func JSStringGetMaximumUTF8CStringSize(string_ JSStringRef) uintptr {
 var _jSStringGetUTF8CString func(string_ JSStringRef, buffer *byte, bufferSize uintptr) uintptr
 var _jSStringGetUTF8CStringErr error
 
-func tryJSStringGetUTF8CString(string_ JSStringRef, buffer *byte, bufferSize uintptr) (uintptr, error) {
+// TryJSStringGetUTF8CString is like [JSStringGetUTF8CString] but returns an error
+// instead of panicking if JSStringGetUTF8CString is unavailable at run time.
+func TryJSStringGetUTF8CString(string_ JSStringRef, buffer *byte, bufferSize uintptr) (uintptr, error) {
 	if _jSStringGetUTF8CString == nil {
 		return 0, symbolCallError("JSStringGetUTF8CString", "10.5", _jSStringGetUTF8CStringErr)
 	}
@@ -1674,9 +2104,12 @@ func tryJSStringGetUTF8CString(string_ JSStringRef, buffer *byte, bufferSize uin
 
 // JSStringGetUTF8CString converts a JavaScript string into a null-terminated UTF-8 string, and copies the result into an external byte buffer.
 //
+// It panics if JSStringGetUTF8CString is unavailable at run time;
+// use [TryJSStringGetUTF8CString] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/JavaScriptCore/JSStringGetUTF8CString(_:_:_:)
 func JSStringGetUTF8CString(string_ JSStringRef, buffer *byte, bufferSize uintptr) uintptr {
-	result, callErr := tryJSStringGetUTF8CString(string_, buffer, bufferSize)
+	result, callErr := TryJSStringGetUTF8CString(string_, buffer, bufferSize)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1686,7 +2119,9 @@ func JSStringGetUTF8CString(string_ JSStringRef, buffer *byte, bufferSize uintpt
 var _jSStringIsEqual func(a JSStringRef, b JSStringRef) bool
 var _jSStringIsEqualErr error
 
-func tryJSStringIsEqual(a JSStringRef, b JSStringRef) (bool, error) {
+// TryJSStringIsEqual is like [JSStringIsEqual] but returns an error
+// instead of panicking if JSStringIsEqual is unavailable at run time.
+func TryJSStringIsEqual(a JSStringRef, b JSStringRef) (bool, error) {
 	if _jSStringIsEqual == nil {
 		return false, symbolCallError("JSStringIsEqual", "10.5", _jSStringIsEqualErr)
 	}
@@ -1695,9 +2130,12 @@ func tryJSStringIsEqual(a JSStringRef, b JSStringRef) (bool, error) {
 
 // JSStringIsEqual tests whether two JavaScript strings match.
 //
+// It panics if JSStringIsEqual is unavailable at run time;
+// use [TryJSStringIsEqual] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/JavaScriptCore/JSStringIsEqual(_:_:)
 func JSStringIsEqual(a JSStringRef, b JSStringRef) bool {
-	result, callErr := tryJSStringIsEqual(a, b)
+	result, callErr := TryJSStringIsEqual(a, b)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1707,7 +2145,9 @@ func JSStringIsEqual(a JSStringRef, b JSStringRef) bool {
 var _jSStringIsEqualToUTF8CString func(a JSStringRef, b string) bool
 var _jSStringIsEqualToUTF8CStringErr error
 
-func tryJSStringIsEqualToUTF8CString(a JSStringRef, b string) (bool, error) {
+// TryJSStringIsEqualToUTF8CString is like [JSStringIsEqualToUTF8CString] but returns an error
+// instead of panicking if JSStringIsEqualToUTF8CString is unavailable at run time.
+func TryJSStringIsEqualToUTF8CString(a JSStringRef, b string) (bool, error) {
 	if _jSStringIsEqualToUTF8CString == nil {
 		return false, symbolCallError("JSStringIsEqualToUTF8CString", "10.5", _jSStringIsEqualToUTF8CStringErr)
 	}
@@ -1716,9 +2156,12 @@ func tryJSStringIsEqualToUTF8CString(a JSStringRef, b string) (bool, error) {
 
 // JSStringIsEqualToUTF8CString tests whether a JavaScript string matches a null-terminated UTF-8 string.
 //
+// It panics if JSStringIsEqualToUTF8CString is unavailable at run time;
+// use [TryJSStringIsEqualToUTF8CString] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/JavaScriptCore/JSStringIsEqualToUTF8CString(_:_:)
 func JSStringIsEqualToUTF8CString(a JSStringRef, b string) bool {
-	result, callErr := tryJSStringIsEqualToUTF8CString(a, b)
+	result, callErr := TryJSStringIsEqualToUTF8CString(a, b)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1728,7 +2171,9 @@ func JSStringIsEqualToUTF8CString(a JSStringRef, b string) bool {
 var _jSStringRelease func(string_ JSStringRef)
 var _jSStringReleaseErr error
 
-func tryJSStringRelease(string_ JSStringRef) error {
+// TryJSStringRelease is like [JSStringRelease] but returns an error
+// instead of panicking if JSStringRelease is unavailable at run time.
+func TryJSStringRelease(string_ JSStringRef) error {
 	if _jSStringRelease == nil {
 		return symbolCallError("JSStringRelease", "10.5", _jSStringReleaseErr)
 	}
@@ -1738,9 +2183,12 @@ func tryJSStringRelease(string_ JSStringRef) error {
 
 // JSStringRelease releases a JavaScript string.
 //
+// It panics if JSStringRelease is unavailable at run time;
+// use [TryJSStringRelease] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/JavaScriptCore/JSStringRelease(_:)
 func JSStringRelease(string_ JSStringRef) {
-	if callErr := tryJSStringRelease(string_); callErr != nil {
+	if callErr := TryJSStringRelease(string_); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -1748,7 +2196,9 @@ func JSStringRelease(string_ JSStringRef) {
 var _jSStringRetain func(string_ JSStringRef) JSStringRef
 var _jSStringRetainErr error
 
-func tryJSStringRetain(string_ JSStringRef) (JSStringRef, error) {
+// TryJSStringRetain is like [JSStringRetain] but returns an error
+// instead of panicking if JSStringRetain is unavailable at run time.
+func TryJSStringRetain(string_ JSStringRef) (JSStringRef, error) {
 	if _jSStringRetain == nil {
 		return *new(JSStringRef), symbolCallError("JSStringRetain", "10.5", _jSStringRetainErr)
 	}
@@ -1757,9 +2207,12 @@ func tryJSStringRetain(string_ JSStringRef) (JSStringRef, error) {
 
 // JSStringRetain retains a JavaScript string.
 //
+// It panics if JSStringRetain is unavailable at run time;
+// use [TryJSStringRetain] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/JavaScriptCore/JSStringRetain(_:)
 func JSStringRetain(string_ JSStringRef) JSStringRef {
-	result, callErr := tryJSStringRetain(string_)
+	result, callErr := TryJSStringRetain(string_)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1769,7 +2222,9 @@ func JSStringRetain(string_ JSStringRef) JSStringRef {
 var _jSValueCompare func(ctx JSContextRef, left JSValueRef, right JSValueRef, exception *JSValueRef) JSRelationCondition
 var _jSValueCompareErr error
 
-func tryJSValueCompare(ctx JSContextRef, left JSValueRef, right JSValueRef, exception *JSValueRef) (JSRelationCondition, error) {
+// TryJSValueCompare is like [JSValueCompare] but returns an error
+// instead of panicking if JSValueCompare is unavailable at run time.
+func TryJSValueCompare(ctx JSContextRef, left JSValueRef, right JSValueRef, exception *JSValueRef) (JSRelationCondition, error) {
 	if _jSValueCompare == nil {
 		return *new(JSRelationCondition), symbolCallError("JSValueCompare", "15.0", _jSValueCompareErr)
 	}
@@ -1778,9 +2233,12 @@ func tryJSValueCompare(ctx JSContextRef, left JSValueRef, right JSValueRef, exce
 
 // JSValueCompare.
 //
+// It panics if JSValueCompare is unavailable at run time;
+// use [TryJSValueCompare] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/JavaScriptCore/JSValueCompare(_:_:_:_:)
 func JSValueCompare(ctx JSContextRef, left JSValueRef, right JSValueRef, exception *JSValueRef) JSRelationCondition {
-	result, callErr := tryJSValueCompare(ctx, left, right, exception)
+	result, callErr := TryJSValueCompare(ctx, left, right, exception)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1790,7 +2248,9 @@ func JSValueCompare(ctx JSContextRef, left JSValueRef, right JSValueRef, excepti
 var _jSValueCompareDouble func(ctx JSContextRef, left JSValueRef, right float64, exception *JSValueRef) JSRelationCondition
 var _jSValueCompareDoubleErr error
 
-func tryJSValueCompareDouble(ctx JSContextRef, left JSValueRef, right float64, exception *JSValueRef) (JSRelationCondition, error) {
+// TryJSValueCompareDouble is like [JSValueCompareDouble] but returns an error
+// instead of panicking if JSValueCompareDouble is unavailable at run time.
+func TryJSValueCompareDouble(ctx JSContextRef, left JSValueRef, right float64, exception *JSValueRef) (JSRelationCondition, error) {
 	if _jSValueCompareDouble == nil {
 		return *new(JSRelationCondition), symbolCallError("JSValueCompareDouble", "15.0", _jSValueCompareDoubleErr)
 	}
@@ -1799,9 +2259,12 @@ func tryJSValueCompareDouble(ctx JSContextRef, left JSValueRef, right float64, e
 
 // JSValueCompareDouble.
 //
+// It panics if JSValueCompareDouble is unavailable at run time;
+// use [TryJSValueCompareDouble] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/JavaScriptCore/JSValueCompareDouble(_:_:_:_:)
 func JSValueCompareDouble(ctx JSContextRef, left JSValueRef, right float64, exception *JSValueRef) JSRelationCondition {
-	result, callErr := tryJSValueCompareDouble(ctx, left, right, exception)
+	result, callErr := TryJSValueCompareDouble(ctx, left, right, exception)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1811,7 +2274,9 @@ func JSValueCompareDouble(ctx JSContextRef, left JSValueRef, right float64, exce
 var _jSValueCompareInt64 func(ctx JSContextRef, left JSValueRef, right int64, exception *JSValueRef) JSRelationCondition
 var _jSValueCompareInt64Err error
 
-func tryJSValueCompareInt64(ctx JSContextRef, left JSValueRef, right int64, exception *JSValueRef) (JSRelationCondition, error) {
+// TryJSValueCompareInt64 is like [JSValueCompareInt64] but returns an error
+// instead of panicking if JSValueCompareInt64 is unavailable at run time.
+func TryJSValueCompareInt64(ctx JSContextRef, left JSValueRef, right int64, exception *JSValueRef) (JSRelationCondition, error) {
 	if _jSValueCompareInt64 == nil {
 		return *new(JSRelationCondition), symbolCallError("JSValueCompareInt64", "15.0", _jSValueCompareInt64Err)
 	}
@@ -1820,9 +2285,12 @@ func tryJSValueCompareInt64(ctx JSContextRef, left JSValueRef, right int64, exce
 
 // JSValueCompareInt64.
 //
+// It panics if JSValueCompareInt64 is unavailable at run time;
+// use [TryJSValueCompareInt64] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/JavaScriptCore/JSValueCompareInt64(_:_:_:_:)
 func JSValueCompareInt64(ctx JSContextRef, left JSValueRef, right int64, exception *JSValueRef) JSRelationCondition {
-	result, callErr := tryJSValueCompareInt64(ctx, left, right, exception)
+	result, callErr := TryJSValueCompareInt64(ctx, left, right, exception)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1832,7 +2300,9 @@ func JSValueCompareInt64(ctx JSContextRef, left JSValueRef, right int64, excepti
 var _jSValueCompareUInt64 func(ctx JSContextRef, left JSValueRef, right uint64, exception *JSValueRef) JSRelationCondition
 var _jSValueCompareUInt64Err error
 
-func tryJSValueCompareUInt64(ctx JSContextRef, left JSValueRef, right uint64, exception *JSValueRef) (JSRelationCondition, error) {
+// TryJSValueCompareUInt64 is like [JSValueCompareUInt64] but returns an error
+// instead of panicking if JSValueCompareUInt64 is unavailable at run time.
+func TryJSValueCompareUInt64(ctx JSContextRef, left JSValueRef, right uint64, exception *JSValueRef) (JSRelationCondition, error) {
 	if _jSValueCompareUInt64 == nil {
 		return *new(JSRelationCondition), symbolCallError("JSValueCompareUInt64", "15.0", _jSValueCompareUInt64Err)
 	}
@@ -1841,9 +2311,12 @@ func tryJSValueCompareUInt64(ctx JSContextRef, left JSValueRef, right uint64, ex
 
 // JSValueCompareUInt64.
 //
+// It panics if JSValueCompareUInt64 is unavailable at run time;
+// use [TryJSValueCompareUInt64] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/JavaScriptCore/JSValueCompareUInt64(_:_:_:_:)
 func JSValueCompareUInt64(ctx JSContextRef, left JSValueRef, right uint64, exception *JSValueRef) JSRelationCondition {
-	result, callErr := tryJSValueCompareUInt64(ctx, left, right, exception)
+	result, callErr := TryJSValueCompareUInt64(ctx, left, right, exception)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1853,7 +2326,9 @@ func JSValueCompareUInt64(ctx JSContextRef, left JSValueRef, right uint64, excep
 var _jSValueCreateJSONString func(ctx JSContextRef, value JSValueRef, indent uint32, exception *JSValueRef) JSStringRef
 var _jSValueCreateJSONStringErr error
 
-func tryJSValueCreateJSONString(ctx JSContextRef, value JSValueRef, indent uint32, exception *JSValueRef) (JSStringRef, error) {
+// TryJSValueCreateJSONString is like [JSValueCreateJSONString] but returns an error
+// instead of panicking if JSValueCreateJSONString is unavailable at run time.
+func TryJSValueCreateJSONString(ctx JSContextRef, value JSValueRef, indent uint32, exception *JSValueRef) (JSStringRef, error) {
 	if _jSValueCreateJSONString == nil {
 		return *new(JSStringRef), symbolCallError("JSValueCreateJSONString", "10.7", _jSValueCreateJSONStringErr)
 	}
@@ -1862,9 +2337,12 @@ func tryJSValueCreateJSONString(ctx JSContextRef, value JSValueRef, indent uint3
 
 // JSValueCreateJSONString creates a JavaScript string that contains the JSON-serialized representation of a JavaScript value.
 //
+// It panics if JSValueCreateJSONString is unavailable at run time;
+// use [TryJSValueCreateJSONString] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/JavaScriptCore/JSValueCreateJSONString(_:_:_:_:)
 func JSValueCreateJSONString(ctx JSContextRef, value JSValueRef, indent uint32, exception *JSValueRef) JSStringRef {
-	result, callErr := tryJSValueCreateJSONString(ctx, value, indent, exception)
+	result, callErr := TryJSValueCreateJSONString(ctx, value, indent, exception)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1874,7 +2352,9 @@ func JSValueCreateJSONString(ctx JSContextRef, value JSValueRef, indent uint32, 
 var _jSValueGetType func(ctx JSContextRef, value JSValueRef) JSType
 var _jSValueGetTypeErr error
 
-func tryJSValueGetType(ctx JSContextRef, value JSValueRef) (JSType, error) {
+// TryJSValueGetType is like [JSValueGetType] but returns an error
+// instead of panicking if JSValueGetType is unavailable at run time.
+func TryJSValueGetType(ctx JSContextRef, value JSValueRef) (JSType, error) {
 	if _jSValueGetType == nil {
 		return *new(JSType), symbolCallError("JSValueGetType", "10.5", _jSValueGetTypeErr)
 	}
@@ -1883,9 +2363,12 @@ func tryJSValueGetType(ctx JSContextRef, value JSValueRef) (JSType, error) {
 
 // JSValueGetType returns a JavaScript value’s type.
 //
+// It panics if JSValueGetType is unavailable at run time;
+// use [TryJSValueGetType] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/JavaScriptCore/JSValueGetType(_:_:)
 func JSValueGetType(ctx JSContextRef, value JSValueRef) JSType {
-	result, callErr := tryJSValueGetType(ctx, value)
+	result, callErr := TryJSValueGetType(ctx, value)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1895,7 +2378,9 @@ func JSValueGetType(ctx JSContextRef, value JSValueRef) JSType {
 var _jSValueGetTypedArrayType func(ctx JSContextRef, value JSValueRef, exception *JSValueRef) JSTypedArrayType
 var _jSValueGetTypedArrayTypeErr error
 
-func tryJSValueGetTypedArrayType(ctx JSContextRef, value JSValueRef, exception *JSValueRef) (JSTypedArrayType, error) {
+// TryJSValueGetTypedArrayType is like [JSValueGetTypedArrayType] but returns an error
+// instead of panicking if JSValueGetTypedArrayType is unavailable at run time.
+func TryJSValueGetTypedArrayType(ctx JSContextRef, value JSValueRef, exception *JSValueRef) (JSTypedArrayType, error) {
 	if _jSValueGetTypedArrayType == nil {
 		return *new(JSTypedArrayType), symbolCallError("JSValueGetTypedArrayType", "10.12", _jSValueGetTypedArrayTypeErr)
 	}
@@ -1904,9 +2389,12 @@ func tryJSValueGetTypedArrayType(ctx JSContextRef, value JSValueRef, exception *
 
 // JSValueGetTypedArrayType returns a JavaScript value’s typed array type.
 //
+// It panics if JSValueGetTypedArrayType is unavailable at run time;
+// use [TryJSValueGetTypedArrayType] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/JavaScriptCore/JSValueGetTypedArrayType(_:_:_:)
 func JSValueGetTypedArrayType(ctx JSContextRef, value JSValueRef, exception *JSValueRef) JSTypedArrayType {
-	result, callErr := tryJSValueGetTypedArrayType(ctx, value, exception)
+	result, callErr := TryJSValueGetTypedArrayType(ctx, value, exception)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1916,7 +2404,9 @@ func JSValueGetTypedArrayType(ctx JSContextRef, value JSValueRef, exception *JSV
 var _jSValueIsArray func(ctx JSContextRef, value JSValueRef) bool
 var _jSValueIsArrayErr error
 
-func tryJSValueIsArray(ctx JSContextRef, value JSValueRef) (bool, error) {
+// TryJSValueIsArray is like [JSValueIsArray] but returns an error
+// instead of panicking if JSValueIsArray is unavailable at run time.
+func TryJSValueIsArray(ctx JSContextRef, value JSValueRef) (bool, error) {
 	if _jSValueIsArray == nil {
 		return false, symbolCallError("JSValueIsArray", "10.11", _jSValueIsArrayErr)
 	}
@@ -1925,9 +2415,12 @@ func tryJSValueIsArray(ctx JSContextRef, value JSValueRef) (bool, error) {
 
 // JSValueIsArray tests whether a JavaScript value is an array.
 //
+// It panics if JSValueIsArray is unavailable at run time;
+// use [TryJSValueIsArray] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/JavaScriptCore/JSValueIsArray(_:_:)
 func JSValueIsArray(ctx JSContextRef, value JSValueRef) bool {
-	result, callErr := tryJSValueIsArray(ctx, value)
+	result, callErr := TryJSValueIsArray(ctx, value)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1937,7 +2430,9 @@ func JSValueIsArray(ctx JSContextRef, value JSValueRef) bool {
 var _jSValueIsBigInt func(ctx JSContextRef, value JSValueRef) bool
 var _jSValueIsBigIntErr error
 
-func tryJSValueIsBigInt(ctx JSContextRef, value JSValueRef) (bool, error) {
+// TryJSValueIsBigInt is like [JSValueIsBigInt] but returns an error
+// instead of panicking if JSValueIsBigInt is unavailable at run time.
+func TryJSValueIsBigInt(ctx JSContextRef, value JSValueRef) (bool, error) {
 	if _jSValueIsBigInt == nil {
 		return false, symbolCallError("JSValueIsBigInt", "15.0", _jSValueIsBigIntErr)
 	}
@@ -1946,9 +2441,12 @@ func tryJSValueIsBigInt(ctx JSContextRef, value JSValueRef) (bool, error) {
 
 // JSValueIsBigInt.
 //
+// It panics if JSValueIsBigInt is unavailable at run time;
+// use [TryJSValueIsBigInt] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/JavaScriptCore/JSValueIsBigInt(_:_:)
 func JSValueIsBigInt(ctx JSContextRef, value JSValueRef) bool {
-	result, callErr := tryJSValueIsBigInt(ctx, value)
+	result, callErr := TryJSValueIsBigInt(ctx, value)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1958,7 +2456,9 @@ func JSValueIsBigInt(ctx JSContextRef, value JSValueRef) bool {
 var _jSValueIsBoolean func(ctx JSContextRef, value JSValueRef) bool
 var _jSValueIsBooleanErr error
 
-func tryJSValueIsBoolean(ctx JSContextRef, value JSValueRef) (bool, error) {
+// TryJSValueIsBoolean is like [JSValueIsBoolean] but returns an error
+// instead of panicking if JSValueIsBoolean is unavailable at run time.
+func TryJSValueIsBoolean(ctx JSContextRef, value JSValueRef) (bool, error) {
 	if _jSValueIsBoolean == nil {
 		return false, symbolCallError("JSValueIsBoolean", "10.5", _jSValueIsBooleanErr)
 	}
@@ -1967,9 +2467,12 @@ func tryJSValueIsBoolean(ctx JSContextRef, value JSValueRef) (bool, error) {
 
 // JSValueIsBoolean tests whether a JavaScript value is Boolean.
 //
+// It panics if JSValueIsBoolean is unavailable at run time;
+// use [TryJSValueIsBoolean] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/JavaScriptCore/JSValueIsBoolean(_:_:)
 func JSValueIsBoolean(ctx JSContextRef, value JSValueRef) bool {
-	result, callErr := tryJSValueIsBoolean(ctx, value)
+	result, callErr := TryJSValueIsBoolean(ctx, value)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1979,7 +2482,9 @@ func JSValueIsBoolean(ctx JSContextRef, value JSValueRef) bool {
 var _jSValueIsDate func(ctx JSContextRef, value JSValueRef) bool
 var _jSValueIsDateErr error
 
-func tryJSValueIsDate(ctx JSContextRef, value JSValueRef) (bool, error) {
+// TryJSValueIsDate is like [JSValueIsDate] but returns an error
+// instead of panicking if JSValueIsDate is unavailable at run time.
+func TryJSValueIsDate(ctx JSContextRef, value JSValueRef) (bool, error) {
 	if _jSValueIsDate == nil {
 		return false, symbolCallError("JSValueIsDate", "10.11", _jSValueIsDateErr)
 	}
@@ -1988,9 +2493,12 @@ func tryJSValueIsDate(ctx JSContextRef, value JSValueRef) (bool, error) {
 
 // JSValueIsDate tests whether a JavaScript value is a date.
 //
+// It panics if JSValueIsDate is unavailable at run time;
+// use [TryJSValueIsDate] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/JavaScriptCore/JSValueIsDate(_:_:)
 func JSValueIsDate(ctx JSContextRef, value JSValueRef) bool {
-	result, callErr := tryJSValueIsDate(ctx, value)
+	result, callErr := TryJSValueIsDate(ctx, value)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -2000,7 +2508,9 @@ func JSValueIsDate(ctx JSContextRef, value JSValueRef) bool {
 var _jSValueIsEqual func(ctx JSContextRef, a JSValueRef, b JSValueRef, exception *JSValueRef) bool
 var _jSValueIsEqualErr error
 
-func tryJSValueIsEqual(ctx JSContextRef, a JSValueRef, b JSValueRef, exception *JSValueRef) (bool, error) {
+// TryJSValueIsEqual is like [JSValueIsEqual] but returns an error
+// instead of panicking if JSValueIsEqual is unavailable at run time.
+func TryJSValueIsEqual(ctx JSContextRef, a JSValueRef, b JSValueRef, exception *JSValueRef) (bool, error) {
 	if _jSValueIsEqual == nil {
 		return false, symbolCallError("JSValueIsEqual", "10.5", _jSValueIsEqualErr)
 	}
@@ -2009,9 +2519,12 @@ func tryJSValueIsEqual(ctx JSContextRef, a JSValueRef, b JSValueRef, exception *
 
 // JSValueIsEqual tests whether two JavaScript values are equal.
 //
+// It panics if JSValueIsEqual is unavailable at run time;
+// use [TryJSValueIsEqual] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/JavaScriptCore/JSValueIsEqual(_:_:_:_:)
 func JSValueIsEqual(ctx JSContextRef, a JSValueRef, b JSValueRef, exception *JSValueRef) bool {
-	result, callErr := tryJSValueIsEqual(ctx, a, b, exception)
+	result, callErr := TryJSValueIsEqual(ctx, a, b, exception)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -2021,7 +2534,9 @@ func JSValueIsEqual(ctx JSContextRef, a JSValueRef, b JSValueRef, exception *JSV
 var _jSValueIsInstanceOfConstructor func(ctx JSContextRef, value JSValueRef, constructor JSObjectRef, exception *JSValueRef) bool
 var _jSValueIsInstanceOfConstructorErr error
 
-func tryJSValueIsInstanceOfConstructor(ctx JSContextRef, value JSValueRef, constructor JSObjectRef, exception *JSValueRef) (bool, error) {
+// TryJSValueIsInstanceOfConstructor is like [JSValueIsInstanceOfConstructor] but returns an error
+// instead of panicking if JSValueIsInstanceOfConstructor is unavailable at run time.
+func TryJSValueIsInstanceOfConstructor(ctx JSContextRef, value JSValueRef, constructor JSObjectRef, exception *JSValueRef) (bool, error) {
 	if _jSValueIsInstanceOfConstructor == nil {
 		return false, symbolCallError("JSValueIsInstanceOfConstructor", "10.5", _jSValueIsInstanceOfConstructorErr)
 	}
@@ -2030,9 +2545,12 @@ func tryJSValueIsInstanceOfConstructor(ctx JSContextRef, value JSValueRef, const
 
 // JSValueIsInstanceOfConstructor tests whether a JavaScript value is an object that the specified constructor creates.
 //
+// It panics if JSValueIsInstanceOfConstructor is unavailable at run time;
+// use [TryJSValueIsInstanceOfConstructor] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/JavaScriptCore/JSValueIsInstanceOfConstructor(_:_:_:_:)
 func JSValueIsInstanceOfConstructor(ctx JSContextRef, value JSValueRef, constructor JSObjectRef, exception *JSValueRef) bool {
-	result, callErr := tryJSValueIsInstanceOfConstructor(ctx, value, constructor, exception)
+	result, callErr := TryJSValueIsInstanceOfConstructor(ctx, value, constructor, exception)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -2042,7 +2560,9 @@ func JSValueIsInstanceOfConstructor(ctx JSContextRef, value JSValueRef, construc
 var _jSValueIsNull func(ctx JSContextRef, value JSValueRef) bool
 var _jSValueIsNullErr error
 
-func tryJSValueIsNull(ctx JSContextRef, value JSValueRef) (bool, error) {
+// TryJSValueIsNull is like [JSValueIsNull] but returns an error
+// instead of panicking if JSValueIsNull is unavailable at run time.
+func TryJSValueIsNull(ctx JSContextRef, value JSValueRef) (bool, error) {
 	if _jSValueIsNull == nil {
 		return false, symbolCallError("JSValueIsNull", "10.5", _jSValueIsNullErr)
 	}
@@ -2051,9 +2571,12 @@ func tryJSValueIsNull(ctx JSContextRef, value JSValueRef) (bool, error) {
 
 // JSValueIsNull tests whether a JavaScript value’s type is the null type.
 //
+// It panics if JSValueIsNull is unavailable at run time;
+// use [TryJSValueIsNull] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/JavaScriptCore/JSValueIsNull(_:_:)
 func JSValueIsNull(ctx JSContextRef, value JSValueRef) bool {
-	result, callErr := tryJSValueIsNull(ctx, value)
+	result, callErr := TryJSValueIsNull(ctx, value)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -2063,7 +2586,9 @@ func JSValueIsNull(ctx JSContextRef, value JSValueRef) bool {
 var _jSValueIsNumber func(ctx JSContextRef, value JSValueRef) bool
 var _jSValueIsNumberErr error
 
-func tryJSValueIsNumber(ctx JSContextRef, value JSValueRef) (bool, error) {
+// TryJSValueIsNumber is like [JSValueIsNumber] but returns an error
+// instead of panicking if JSValueIsNumber is unavailable at run time.
+func TryJSValueIsNumber(ctx JSContextRef, value JSValueRef) (bool, error) {
 	if _jSValueIsNumber == nil {
 		return false, symbolCallError("JSValueIsNumber", "10.5", _jSValueIsNumberErr)
 	}
@@ -2072,9 +2597,12 @@ func tryJSValueIsNumber(ctx JSContextRef, value JSValueRef) (bool, error) {
 
 // JSValueIsNumber tests whether a JavaScript value’s type is the number type.
 //
+// It panics if JSValueIsNumber is unavailable at run time;
+// use [TryJSValueIsNumber] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/JavaScriptCore/JSValueIsNumber(_:_:)
 func JSValueIsNumber(ctx JSContextRef, value JSValueRef) bool {
-	result, callErr := tryJSValueIsNumber(ctx, value)
+	result, callErr := TryJSValueIsNumber(ctx, value)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -2084,7 +2612,9 @@ func JSValueIsNumber(ctx JSContextRef, value JSValueRef) bool {
 var _jSValueIsObject func(ctx JSContextRef, value JSValueRef) bool
 var _jSValueIsObjectErr error
 
-func tryJSValueIsObject(ctx JSContextRef, value JSValueRef) (bool, error) {
+// TryJSValueIsObject is like [JSValueIsObject] but returns an error
+// instead of panicking if JSValueIsObject is unavailable at run time.
+func TryJSValueIsObject(ctx JSContextRef, value JSValueRef) (bool, error) {
 	if _jSValueIsObject == nil {
 		return false, symbolCallError("JSValueIsObject", "10.5", _jSValueIsObjectErr)
 	}
@@ -2093,9 +2623,12 @@ func tryJSValueIsObject(ctx JSContextRef, value JSValueRef) (bool, error) {
 
 // JSValueIsObject tests whether a JavaScript value’s type is the object type.
 //
+// It panics if JSValueIsObject is unavailable at run time;
+// use [TryJSValueIsObject] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/JavaScriptCore/JSValueIsObject(_:_:)
 func JSValueIsObject(ctx JSContextRef, value JSValueRef) bool {
-	result, callErr := tryJSValueIsObject(ctx, value)
+	result, callErr := TryJSValueIsObject(ctx, value)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -2105,7 +2638,9 @@ func JSValueIsObject(ctx JSContextRef, value JSValueRef) bool {
 var _jSValueIsObjectOfClass func(ctx JSContextRef, value JSValueRef, jsClass JSClassRef) bool
 var _jSValueIsObjectOfClassErr error
 
-func tryJSValueIsObjectOfClass(ctx JSContextRef, value JSValueRef, jsClass JSClassRef) (bool, error) {
+// TryJSValueIsObjectOfClass is like [JSValueIsObjectOfClass] but returns an error
+// instead of panicking if JSValueIsObjectOfClass is unavailable at run time.
+func TryJSValueIsObjectOfClass(ctx JSContextRef, value JSValueRef, jsClass JSClassRef) (bool, error) {
 	if _jSValueIsObjectOfClass == nil {
 		return false, symbolCallError("JSValueIsObjectOfClass", "10.5", _jSValueIsObjectOfClassErr)
 	}
@@ -2114,9 +2649,12 @@ func tryJSValueIsObjectOfClass(ctx JSContextRef, value JSValueRef, jsClass JSCla
 
 // JSValueIsObjectOfClass tests whether a JavaScript value is an object with a specified class in its class chain.
 //
+// It panics if JSValueIsObjectOfClass is unavailable at run time;
+// use [TryJSValueIsObjectOfClass] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/JavaScriptCore/JSValueIsObjectOfClass(_:_:_:)
 func JSValueIsObjectOfClass(ctx JSContextRef, value JSValueRef, jsClass JSClassRef) bool {
-	result, callErr := tryJSValueIsObjectOfClass(ctx, value, jsClass)
+	result, callErr := TryJSValueIsObjectOfClass(ctx, value, jsClass)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -2126,7 +2664,9 @@ func JSValueIsObjectOfClass(ctx JSContextRef, value JSValueRef, jsClass JSClassR
 var _jSValueIsStrictEqual func(ctx JSContextRef, a JSValueRef, b JSValueRef) bool
 var _jSValueIsStrictEqualErr error
 
-func tryJSValueIsStrictEqual(ctx JSContextRef, a JSValueRef, b JSValueRef) (bool, error) {
+// TryJSValueIsStrictEqual is like [JSValueIsStrictEqual] but returns an error
+// instead of panicking if JSValueIsStrictEqual is unavailable at run time.
+func TryJSValueIsStrictEqual(ctx JSContextRef, a JSValueRef, b JSValueRef) (bool, error) {
 	if _jSValueIsStrictEqual == nil {
 		return false, symbolCallError("JSValueIsStrictEqual", "10.5", _jSValueIsStrictEqualErr)
 	}
@@ -2135,9 +2675,12 @@ func tryJSValueIsStrictEqual(ctx JSContextRef, a JSValueRef, b JSValueRef) (bool
 
 // JSValueIsStrictEqual tests whether two JavaScript values are strict equal.
 //
+// It panics if JSValueIsStrictEqual is unavailable at run time;
+// use [TryJSValueIsStrictEqual] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/JavaScriptCore/JSValueIsStrictEqual(_:_:_:)
 func JSValueIsStrictEqual(ctx JSContextRef, a JSValueRef, b JSValueRef) bool {
-	result, callErr := tryJSValueIsStrictEqual(ctx, a, b)
+	result, callErr := TryJSValueIsStrictEqual(ctx, a, b)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -2147,7 +2690,9 @@ func JSValueIsStrictEqual(ctx JSContextRef, a JSValueRef, b JSValueRef) bool {
 var _jSValueIsString func(ctx JSContextRef, value JSValueRef) bool
 var _jSValueIsStringErr error
 
-func tryJSValueIsString(ctx JSContextRef, value JSValueRef) (bool, error) {
+// TryJSValueIsString is like [JSValueIsString] but returns an error
+// instead of panicking if JSValueIsString is unavailable at run time.
+func TryJSValueIsString(ctx JSContextRef, value JSValueRef) (bool, error) {
 	if _jSValueIsString == nil {
 		return false, symbolCallError("JSValueIsString", "10.5", _jSValueIsStringErr)
 	}
@@ -2156,9 +2701,12 @@ func tryJSValueIsString(ctx JSContextRef, value JSValueRef) (bool, error) {
 
 // JSValueIsString tests whether a JavaScript value’s type is the string type.
 //
+// It panics if JSValueIsString is unavailable at run time;
+// use [TryJSValueIsString] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/JavaScriptCore/JSValueIsString(_:_:)
 func JSValueIsString(ctx JSContextRef, value JSValueRef) bool {
-	result, callErr := tryJSValueIsString(ctx, value)
+	result, callErr := TryJSValueIsString(ctx, value)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -2168,7 +2716,9 @@ func JSValueIsString(ctx JSContextRef, value JSValueRef) bool {
 var _jSValueIsSymbol func(ctx JSContextRef, value JSValueRef) bool
 var _jSValueIsSymbolErr error
 
-func tryJSValueIsSymbol(ctx JSContextRef, value JSValueRef) (bool, error) {
+// TryJSValueIsSymbol is like [JSValueIsSymbol] but returns an error
+// instead of panicking if JSValueIsSymbol is unavailable at run time.
+func TryJSValueIsSymbol(ctx JSContextRef, value JSValueRef) (bool, error) {
 	if _jSValueIsSymbol == nil {
 		return false, symbolCallError("JSValueIsSymbol", "10.15", _jSValueIsSymbolErr)
 	}
@@ -2177,9 +2727,12 @@ func tryJSValueIsSymbol(ctx JSContextRef, value JSValueRef) (bool, error) {
 
 // JSValueIsSymbol tests whether a JavaScript value’s type is the symbol type.
 //
+// It panics if JSValueIsSymbol is unavailable at run time;
+// use [TryJSValueIsSymbol] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/JavaScriptCore/JSValueIsSymbol(_:_:)
 func JSValueIsSymbol(ctx JSContextRef, value JSValueRef) bool {
-	result, callErr := tryJSValueIsSymbol(ctx, value)
+	result, callErr := TryJSValueIsSymbol(ctx, value)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -2189,7 +2742,9 @@ func JSValueIsSymbol(ctx JSContextRef, value JSValueRef) bool {
 var _jSValueIsUndefined func(ctx JSContextRef, value JSValueRef) bool
 var _jSValueIsUndefinedErr error
 
-func tryJSValueIsUndefined(ctx JSContextRef, value JSValueRef) (bool, error) {
+// TryJSValueIsUndefined is like [JSValueIsUndefined] but returns an error
+// instead of panicking if JSValueIsUndefined is unavailable at run time.
+func TryJSValueIsUndefined(ctx JSContextRef, value JSValueRef) (bool, error) {
 	if _jSValueIsUndefined == nil {
 		return false, symbolCallError("JSValueIsUndefined", "10.5", _jSValueIsUndefinedErr)
 	}
@@ -2198,9 +2753,12 @@ func tryJSValueIsUndefined(ctx JSContextRef, value JSValueRef) (bool, error) {
 
 // JSValueIsUndefined tests whether a JavaScript value’s type is the undefined type.
 //
+// It panics if JSValueIsUndefined is unavailable at run time;
+// use [TryJSValueIsUndefined] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/JavaScriptCore/JSValueIsUndefined(_:_:)
 func JSValueIsUndefined(ctx JSContextRef, value JSValueRef) bool {
-	result, callErr := tryJSValueIsUndefined(ctx, value)
+	result, callErr := TryJSValueIsUndefined(ctx, value)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -2210,7 +2768,9 @@ func JSValueIsUndefined(ctx JSContextRef, value JSValueRef) bool {
 var _jSValueMakeBoolean func(ctx JSContextRef, boolean bool) JSValueRef
 var _jSValueMakeBooleanErr error
 
-func tryJSValueMakeBoolean(ctx JSContextRef, boolean bool) (JSValueRef, error) {
+// TryJSValueMakeBoolean is like [JSValueMakeBoolean] but returns an error
+// instead of panicking if JSValueMakeBoolean is unavailable at run time.
+func TryJSValueMakeBoolean(ctx JSContextRef, boolean bool) (JSValueRef, error) {
 	if _jSValueMakeBoolean == nil {
 		return *new(JSValueRef), symbolCallError("JSValueMakeBoolean", "10.5", _jSValueMakeBooleanErr)
 	}
@@ -2219,9 +2779,12 @@ func tryJSValueMakeBoolean(ctx JSContextRef, boolean bool) (JSValueRef, error) {
 
 // JSValueMakeBoolean creates a JavaScript Boolean value.
 //
+// It panics if JSValueMakeBoolean is unavailable at run time;
+// use [TryJSValueMakeBoolean] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/JavaScriptCore/JSValueMakeBoolean(_:_:)
 func JSValueMakeBoolean(ctx JSContextRef, boolean bool) JSValueRef {
-	result, callErr := tryJSValueMakeBoolean(ctx, boolean)
+	result, callErr := TryJSValueMakeBoolean(ctx, boolean)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -2231,7 +2794,9 @@ func JSValueMakeBoolean(ctx JSContextRef, boolean bool) JSValueRef {
 var _jSValueMakeFromJSONString func(ctx JSContextRef, string_ JSStringRef) JSValueRef
 var _jSValueMakeFromJSONStringErr error
 
-func tryJSValueMakeFromJSONString(ctx JSContextRef, string_ JSStringRef) (JSValueRef, error) {
+// TryJSValueMakeFromJSONString is like [JSValueMakeFromJSONString] but returns an error
+// instead of panicking if JSValueMakeFromJSONString is unavailable at run time.
+func TryJSValueMakeFromJSONString(ctx JSContextRef, string_ JSStringRef) (JSValueRef, error) {
 	if _jSValueMakeFromJSONString == nil {
 		return *new(JSValueRef), symbolCallError("JSValueMakeFromJSONString", "10.7", _jSValueMakeFromJSONStringErr)
 	}
@@ -2240,9 +2805,12 @@ func tryJSValueMakeFromJSONString(ctx JSContextRef, string_ JSStringRef) (JSValu
 
 // JSValueMakeFromJSONString creates a JavaScript value from a JSON-formatted string.
 //
+// It panics if JSValueMakeFromJSONString is unavailable at run time;
+// use [TryJSValueMakeFromJSONString] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/JavaScriptCore/JSValueMakeFromJSONString(_:_:)
 func JSValueMakeFromJSONString(ctx JSContextRef, string_ JSStringRef) JSValueRef {
-	result, callErr := tryJSValueMakeFromJSONString(ctx, string_)
+	result, callErr := TryJSValueMakeFromJSONString(ctx, string_)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -2252,7 +2820,9 @@ func JSValueMakeFromJSONString(ctx JSContextRef, string_ JSStringRef) JSValueRef
 var _jSValueMakeNull func(ctx JSContextRef) JSValueRef
 var _jSValueMakeNullErr error
 
-func tryJSValueMakeNull(ctx JSContextRef) (JSValueRef, error) {
+// TryJSValueMakeNull is like [JSValueMakeNull] but returns an error
+// instead of panicking if JSValueMakeNull is unavailable at run time.
+func TryJSValueMakeNull(ctx JSContextRef) (JSValueRef, error) {
 	if _jSValueMakeNull == nil {
 		return *new(JSValueRef), symbolCallError("JSValueMakeNull", "10.5", _jSValueMakeNullErr)
 	}
@@ -2261,9 +2831,12 @@ func tryJSValueMakeNull(ctx JSContextRef) (JSValueRef, error) {
 
 // JSValueMakeNull creates a JavaScript value of the null type.
 //
+// It panics if JSValueMakeNull is unavailable at run time;
+// use [TryJSValueMakeNull] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/JavaScriptCore/JSValueMakeNull(_:)
 func JSValueMakeNull(ctx JSContextRef) JSValueRef {
-	result, callErr := tryJSValueMakeNull(ctx)
+	result, callErr := TryJSValueMakeNull(ctx)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -2273,7 +2846,9 @@ func JSValueMakeNull(ctx JSContextRef) JSValueRef {
 var _jSValueMakeNumber func(ctx JSContextRef, number float64) JSValueRef
 var _jSValueMakeNumberErr error
 
-func tryJSValueMakeNumber(ctx JSContextRef, number float64) (JSValueRef, error) {
+// TryJSValueMakeNumber is like [JSValueMakeNumber] but returns an error
+// instead of panicking if JSValueMakeNumber is unavailable at run time.
+func TryJSValueMakeNumber(ctx JSContextRef, number float64) (JSValueRef, error) {
 	if _jSValueMakeNumber == nil {
 		return *new(JSValueRef), symbolCallError("JSValueMakeNumber", "10.5", _jSValueMakeNumberErr)
 	}
@@ -2282,9 +2857,12 @@ func tryJSValueMakeNumber(ctx JSContextRef, number float64) (JSValueRef, error) 
 
 // JSValueMakeNumber creates a JavaScript value of the number type.
 //
+// It panics if JSValueMakeNumber is unavailable at run time;
+// use [TryJSValueMakeNumber] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/JavaScriptCore/JSValueMakeNumber(_:_:)
 func JSValueMakeNumber(ctx JSContextRef, number float64) JSValueRef {
-	result, callErr := tryJSValueMakeNumber(ctx, number)
+	result, callErr := TryJSValueMakeNumber(ctx, number)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -2294,7 +2872,9 @@ func JSValueMakeNumber(ctx JSContextRef, number float64) JSValueRef {
 var _jSValueMakeString func(ctx JSContextRef, string_ JSStringRef) JSValueRef
 var _jSValueMakeStringErr error
 
-func tryJSValueMakeString(ctx JSContextRef, string_ JSStringRef) (JSValueRef, error) {
+// TryJSValueMakeString is like [JSValueMakeString] but returns an error
+// instead of panicking if JSValueMakeString is unavailable at run time.
+func TryJSValueMakeString(ctx JSContextRef, string_ JSStringRef) (JSValueRef, error) {
 	if _jSValueMakeString == nil {
 		return *new(JSValueRef), symbolCallError("JSValueMakeString", "10.5", _jSValueMakeStringErr)
 	}
@@ -2303,9 +2883,12 @@ func tryJSValueMakeString(ctx JSContextRef, string_ JSStringRef) (JSValueRef, er
 
 // JSValueMakeString creates a JavaScript value of the string type.
 //
+// It panics if JSValueMakeString is unavailable at run time;
+// use [TryJSValueMakeString] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/JavaScriptCore/JSValueMakeString(_:_:)
 func JSValueMakeString(ctx JSContextRef, string_ JSStringRef) JSValueRef {
-	result, callErr := tryJSValueMakeString(ctx, string_)
+	result, callErr := TryJSValueMakeString(ctx, string_)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -2315,7 +2898,9 @@ func JSValueMakeString(ctx JSContextRef, string_ JSStringRef) JSValueRef {
 var _jSValueMakeSymbol func(ctx JSContextRef, description JSStringRef) JSValueRef
 var _jSValueMakeSymbolErr error
 
-func tryJSValueMakeSymbol(ctx JSContextRef, description JSStringRef) (JSValueRef, error) {
+// TryJSValueMakeSymbol is like [JSValueMakeSymbol] but returns an error
+// instead of panicking if JSValueMakeSymbol is unavailable at run time.
+func TryJSValueMakeSymbol(ctx JSContextRef, description JSStringRef) (JSValueRef, error) {
 	if _jSValueMakeSymbol == nil {
 		return *new(JSValueRef), symbolCallError("JSValueMakeSymbol", "10.15", _jSValueMakeSymbolErr)
 	}
@@ -2324,9 +2909,12 @@ func tryJSValueMakeSymbol(ctx JSContextRef, description JSStringRef) (JSValueRef
 
 // JSValueMakeSymbol creates a JavaScript value of the symbol type.
 //
+// It panics if JSValueMakeSymbol is unavailable at run time;
+// use [TryJSValueMakeSymbol] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/JavaScriptCore/JSValueMakeSymbol(_:_:)
 func JSValueMakeSymbol(ctx JSContextRef, description JSStringRef) JSValueRef {
-	result, callErr := tryJSValueMakeSymbol(ctx, description)
+	result, callErr := TryJSValueMakeSymbol(ctx, description)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -2336,7 +2924,9 @@ func JSValueMakeSymbol(ctx JSContextRef, description JSStringRef) JSValueRef {
 var _jSValueMakeUndefined func(ctx JSContextRef) JSValueRef
 var _jSValueMakeUndefinedErr error
 
-func tryJSValueMakeUndefined(ctx JSContextRef) (JSValueRef, error) {
+// TryJSValueMakeUndefined is like [JSValueMakeUndefined] but returns an error
+// instead of panicking if JSValueMakeUndefined is unavailable at run time.
+func TryJSValueMakeUndefined(ctx JSContextRef) (JSValueRef, error) {
 	if _jSValueMakeUndefined == nil {
 		return *new(JSValueRef), symbolCallError("JSValueMakeUndefined", "10.5", _jSValueMakeUndefinedErr)
 	}
@@ -2345,9 +2935,12 @@ func tryJSValueMakeUndefined(ctx JSContextRef) (JSValueRef, error) {
 
 // JSValueMakeUndefined creates a JavaScript value of the undefined type.
 //
+// It panics if JSValueMakeUndefined is unavailable at run time;
+// use [TryJSValueMakeUndefined] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/JavaScriptCore/JSValueMakeUndefined(_:)
 func JSValueMakeUndefined(ctx JSContextRef) JSValueRef {
-	result, callErr := tryJSValueMakeUndefined(ctx)
+	result, callErr := TryJSValueMakeUndefined(ctx)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -2357,7 +2950,9 @@ func JSValueMakeUndefined(ctx JSContextRef) JSValueRef {
 var _jSValueProtect func(ctx JSContextRef, value JSValueRef)
 var _jSValueProtectErr error
 
-func tryJSValueProtect(ctx JSContextRef, value JSValueRef) error {
+// TryJSValueProtect is like [JSValueProtect] but returns an error
+// instead of panicking if JSValueProtect is unavailable at run time.
+func TryJSValueProtect(ctx JSContextRef, value JSValueRef) error {
 	if _jSValueProtect == nil {
 		return symbolCallError("JSValueProtect", "10.5", _jSValueProtectErr)
 	}
@@ -2367,9 +2962,12 @@ func tryJSValueProtect(ctx JSContextRef, value JSValueRef) error {
 
 // JSValueProtect protects a JavaScript value from garbage collection.
 //
+// It panics if JSValueProtect is unavailable at run time;
+// use [TryJSValueProtect] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/JavaScriptCore/JSValueProtect(_:_:)
 func JSValueProtect(ctx JSContextRef, value JSValueRef) {
-	if callErr := tryJSValueProtect(ctx, value); callErr != nil {
+	if callErr := TryJSValueProtect(ctx, value); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -2377,7 +2975,9 @@ func JSValueProtect(ctx JSContextRef, value JSValueRef) {
 var _jSValueToBoolean func(ctx JSContextRef, value JSValueRef) bool
 var _jSValueToBooleanErr error
 
-func tryJSValueToBoolean(ctx JSContextRef, value JSValueRef) (bool, error) {
+// TryJSValueToBoolean is like [JSValueToBoolean] but returns an error
+// instead of panicking if JSValueToBoolean is unavailable at run time.
+func TryJSValueToBoolean(ctx JSContextRef, value JSValueRef) (bool, error) {
 	if _jSValueToBoolean == nil {
 		return false, symbolCallError("JSValueToBoolean", "10.5", _jSValueToBooleanErr)
 	}
@@ -2386,9 +2986,12 @@ func tryJSValueToBoolean(ctx JSContextRef, value JSValueRef) (bool, error) {
 
 // JSValueToBoolean converts a JavaScript value to a Boolean and returns the resulting Boolean.
 //
+// It panics if JSValueToBoolean is unavailable at run time;
+// use [TryJSValueToBoolean] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/JavaScriptCore/JSValueToBoolean(_:_:)
 func JSValueToBoolean(ctx JSContextRef, value JSValueRef) bool {
-	result, callErr := tryJSValueToBoolean(ctx, value)
+	result, callErr := TryJSValueToBoolean(ctx, value)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -2398,7 +3001,9 @@ func JSValueToBoolean(ctx JSContextRef, value JSValueRef) bool {
 var _jSValueToInt32 func(ctx JSContextRef, value JSValueRef, exception *JSValueRef) int32
 var _jSValueToInt32Err error
 
-func tryJSValueToInt32(ctx JSContextRef, value JSValueRef, exception *JSValueRef) (int32, error) {
+// TryJSValueToInt32 is like [JSValueToInt32] but returns an error
+// instead of panicking if JSValueToInt32 is unavailable at run time.
+func TryJSValueToInt32(ctx JSContextRef, value JSValueRef, exception *JSValueRef) (int32, error) {
 	if _jSValueToInt32 == nil {
 		return 0, symbolCallError("JSValueToInt32", "15.0", _jSValueToInt32Err)
 	}
@@ -2407,9 +3012,12 @@ func tryJSValueToInt32(ctx JSContextRef, value JSValueRef, exception *JSValueRef
 
 // JSValueToInt32.
 //
+// It panics if JSValueToInt32 is unavailable at run time;
+// use [TryJSValueToInt32] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/JavaScriptCore/JSValueToInt32(_:_:_:)
 func JSValueToInt32(ctx JSContextRef, value JSValueRef, exception *JSValueRef) int32 {
-	result, callErr := tryJSValueToInt32(ctx, value, exception)
+	result, callErr := TryJSValueToInt32(ctx, value, exception)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -2419,7 +3027,9 @@ func JSValueToInt32(ctx JSContextRef, value JSValueRef, exception *JSValueRef) i
 var _jSValueToInt64 func(ctx JSContextRef, value JSValueRef, exception *JSValueRef) int64
 var _jSValueToInt64Err error
 
-func tryJSValueToInt64(ctx JSContextRef, value JSValueRef, exception *JSValueRef) (int64, error) {
+// TryJSValueToInt64 is like [JSValueToInt64] but returns an error
+// instead of panicking if JSValueToInt64 is unavailable at run time.
+func TryJSValueToInt64(ctx JSContextRef, value JSValueRef, exception *JSValueRef) (int64, error) {
 	if _jSValueToInt64 == nil {
 		return 0, symbolCallError("JSValueToInt64", "15.0", _jSValueToInt64Err)
 	}
@@ -2428,9 +3038,12 @@ func tryJSValueToInt64(ctx JSContextRef, value JSValueRef, exception *JSValueRef
 
 // JSValueToInt64.
 //
+// It panics if JSValueToInt64 is unavailable at run time;
+// use [TryJSValueToInt64] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/JavaScriptCore/JSValueToInt64(_:_:_:)
 func JSValueToInt64(ctx JSContextRef, value JSValueRef, exception *JSValueRef) int64 {
-	result, callErr := tryJSValueToInt64(ctx, value, exception)
+	result, callErr := TryJSValueToInt64(ctx, value, exception)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -2440,7 +3053,9 @@ func JSValueToInt64(ctx JSContextRef, value JSValueRef, exception *JSValueRef) i
 var _jSValueToNumber func(ctx JSContextRef, value JSValueRef, exception *JSValueRef) float64
 var _jSValueToNumberErr error
 
-func tryJSValueToNumber(ctx JSContextRef, value JSValueRef, exception *JSValueRef) (float64, error) {
+// TryJSValueToNumber is like [JSValueToNumber] but returns an error
+// instead of panicking if JSValueToNumber is unavailable at run time.
+func TryJSValueToNumber(ctx JSContextRef, value JSValueRef, exception *JSValueRef) (float64, error) {
 	if _jSValueToNumber == nil {
 		return 0.0, symbolCallError("JSValueToNumber", "10.5", _jSValueToNumberErr)
 	}
@@ -2449,9 +3064,12 @@ func tryJSValueToNumber(ctx JSContextRef, value JSValueRef, exception *JSValueRe
 
 // JSValueToNumber converts a JavaScript value to a number and returns the resulting number.
 //
+// It panics if JSValueToNumber is unavailable at run time;
+// use [TryJSValueToNumber] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/JavaScriptCore/JSValueToNumber(_:_:_:)
 func JSValueToNumber(ctx JSContextRef, value JSValueRef, exception *JSValueRef) float64 {
-	result, callErr := tryJSValueToNumber(ctx, value, exception)
+	result, callErr := TryJSValueToNumber(ctx, value, exception)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -2461,7 +3079,9 @@ func JSValueToNumber(ctx JSContextRef, value JSValueRef, exception *JSValueRef) 
 var _jSValueToObject func(ctx JSContextRef, value JSValueRef, exception *JSValueRef) JSObjectRef
 var _jSValueToObjectErr error
 
-func tryJSValueToObject(ctx JSContextRef, value JSValueRef, exception *JSValueRef) (JSObjectRef, error) {
+// TryJSValueToObject is like [JSValueToObject] but returns an error
+// instead of panicking if JSValueToObject is unavailable at run time.
+func TryJSValueToObject(ctx JSContextRef, value JSValueRef, exception *JSValueRef) (JSObjectRef, error) {
 	if _jSValueToObject == nil {
 		return *new(JSObjectRef), symbolCallError("JSValueToObject", "10.5", _jSValueToObjectErr)
 	}
@@ -2470,9 +3090,12 @@ func tryJSValueToObject(ctx JSContextRef, value JSValueRef, exception *JSValueRe
 
 // JSValueToObject converts a JavaScript value to an object and returns the resulting object.
 //
+// It panics if JSValueToObject is unavailable at run time;
+// use [TryJSValueToObject] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/JavaScriptCore/JSValueToObject(_:_:_:)
 func JSValueToObject(ctx JSContextRef, value JSValueRef, exception *JSValueRef) JSObjectRef {
-	result, callErr := tryJSValueToObject(ctx, value, exception)
+	result, callErr := TryJSValueToObject(ctx, value, exception)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -2482,7 +3105,9 @@ func JSValueToObject(ctx JSContextRef, value JSValueRef, exception *JSValueRef) 
 var _jSValueToStringCopy func(ctx JSContextRef, value JSValueRef, exception *JSValueRef) JSStringRef
 var _jSValueToStringCopyErr error
 
-func tryJSValueToStringCopy(ctx JSContextRef, value JSValueRef, exception *JSValueRef) (JSStringRef, error) {
+// TryJSValueToStringCopy is like [JSValueToStringCopy] but returns an error
+// instead of panicking if JSValueToStringCopy is unavailable at run time.
+func TryJSValueToStringCopy(ctx JSContextRef, value JSValueRef, exception *JSValueRef) (JSStringRef, error) {
 	if _jSValueToStringCopy == nil {
 		return *new(JSStringRef), symbolCallError("JSValueToStringCopy", "10.5", _jSValueToStringCopyErr)
 	}
@@ -2491,9 +3116,12 @@ func tryJSValueToStringCopy(ctx JSContextRef, value JSValueRef, exception *JSVal
 
 // JSValueToStringCopy converts a JavaScript value to a string and copies the result into a JavaScript string.
 //
+// It panics if JSValueToStringCopy is unavailable at run time;
+// use [TryJSValueToStringCopy] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/JavaScriptCore/JSValueToStringCopy(_:_:_:)
 func JSValueToStringCopy(ctx JSContextRef, value JSValueRef, exception *JSValueRef) JSStringRef {
-	result, callErr := tryJSValueToStringCopy(ctx, value, exception)
+	result, callErr := TryJSValueToStringCopy(ctx, value, exception)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -2503,7 +3131,9 @@ func JSValueToStringCopy(ctx JSContextRef, value JSValueRef, exception *JSValueR
 var _jSValueToUInt32 func(ctx JSContextRef, value JSValueRef, exception *JSValueRef) uint32
 var _jSValueToUInt32Err error
 
-func tryJSValueToUInt32(ctx JSContextRef, value JSValueRef, exception *JSValueRef) (uint32, error) {
+// TryJSValueToUInt32 is like [JSValueToUInt32] but returns an error
+// instead of panicking if JSValueToUInt32 is unavailable at run time.
+func TryJSValueToUInt32(ctx JSContextRef, value JSValueRef, exception *JSValueRef) (uint32, error) {
 	if _jSValueToUInt32 == nil {
 		return 0, symbolCallError("JSValueToUInt32", "15.0", _jSValueToUInt32Err)
 	}
@@ -2512,9 +3142,12 @@ func tryJSValueToUInt32(ctx JSContextRef, value JSValueRef, exception *JSValueRe
 
 // JSValueToUInt32.
 //
+// It panics if JSValueToUInt32 is unavailable at run time;
+// use [TryJSValueToUInt32] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/JavaScriptCore/JSValueToUInt32(_:_:_:)
 func JSValueToUInt32(ctx JSContextRef, value JSValueRef, exception *JSValueRef) uint32 {
-	result, callErr := tryJSValueToUInt32(ctx, value, exception)
+	result, callErr := TryJSValueToUInt32(ctx, value, exception)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -2524,7 +3157,9 @@ func JSValueToUInt32(ctx JSContextRef, value JSValueRef, exception *JSValueRef) 
 var _jSValueToUInt64 func(ctx JSContextRef, value JSValueRef, exception *JSValueRef) uint64
 var _jSValueToUInt64Err error
 
-func tryJSValueToUInt64(ctx JSContextRef, value JSValueRef, exception *JSValueRef) (uint64, error) {
+// TryJSValueToUInt64 is like [JSValueToUInt64] but returns an error
+// instead of panicking if JSValueToUInt64 is unavailable at run time.
+func TryJSValueToUInt64(ctx JSContextRef, value JSValueRef, exception *JSValueRef) (uint64, error) {
 	if _jSValueToUInt64 == nil {
 		return 0, symbolCallError("JSValueToUInt64", "15.0", _jSValueToUInt64Err)
 	}
@@ -2533,9 +3168,12 @@ func tryJSValueToUInt64(ctx JSContextRef, value JSValueRef, exception *JSValueRe
 
 // JSValueToUInt64.
 //
+// It panics if JSValueToUInt64 is unavailable at run time;
+// use [TryJSValueToUInt64] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/JavaScriptCore/JSValueToUInt64(_:_:_:)
 func JSValueToUInt64(ctx JSContextRef, value JSValueRef, exception *JSValueRef) uint64 {
-	result, callErr := tryJSValueToUInt64(ctx, value, exception)
+	result, callErr := TryJSValueToUInt64(ctx, value, exception)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -2545,7 +3183,9 @@ func JSValueToUInt64(ctx JSContextRef, value JSValueRef, exception *JSValueRef) 
 var _jSValueUnprotect func(ctx JSContextRef, value JSValueRef)
 var _jSValueUnprotectErr error
 
-func tryJSValueUnprotect(ctx JSContextRef, value JSValueRef) error {
+// TryJSValueUnprotect is like [JSValueUnprotect] but returns an error
+// instead of panicking if JSValueUnprotect is unavailable at run time.
+func TryJSValueUnprotect(ctx JSContextRef, value JSValueRef) error {
 	if _jSValueUnprotect == nil {
 		return symbolCallError("JSValueUnprotect", "10.5", _jSValueUnprotectErr)
 	}
@@ -2555,9 +3195,12 @@ func tryJSValueUnprotect(ctx JSContextRef, value JSValueRef) error {
 
 // JSValueUnprotect unprotects a JavaScript value from garbage collection.
 //
+// It panics if JSValueUnprotect is unavailable at run time;
+// use [TryJSValueUnprotect] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/JavaScriptCore/JSValueUnprotect(_:_:)
 func JSValueUnprotect(ctx JSContextRef, value JSValueRef) {
-	if callErr := tryJSValueUnprotect(ctx, value); callErr != nil {
+	if callErr := TryJSValueUnprotect(ctx, value); callErr != nil {
 		panic(callErr)
 	}
 }

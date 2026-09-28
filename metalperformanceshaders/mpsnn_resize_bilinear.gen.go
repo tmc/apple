@@ -116,32 +116,67 @@ func NewMPSNNResizeBilinear() MPSNNResizeBilinear {
 	return rv
 }
 
+// Deprecated: Use [NewMPSNNResizeBilinear] instead.
+//
+//go:fix inline
+func NewResizeBilinear() MPSNNResizeBilinear {
+	return NewMPSNNResizeBilinear()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
-func NewResizeBilinearWithCoder(aDecoder foundation.INSCoder) MPSNNResizeBilinear {
+func NewMPSNNResizeBilinearWithCoder(aDecoder foundation.INSCoder) MPSNNResizeBilinear {
 	instance := getMPSNNResizeBilinearClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), aDecoder)
 	return MPSNNResizeBilinearFromID(rv)
 }
 
+// Deprecated: Use [NewMPSNNResizeBilinearWithCoder] instead.
+//
+//go:fix inline
+func NewResizeBilinearWithCoder(aDecoder foundation.INSCoder) MPSNNResizeBilinear {
+	return NewMPSNNResizeBilinearWithCoder(aDecoder)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNResizeBilinear/init(coder:device:)
-func NewResizeBilinearWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSNNResizeBilinear {
+func NewMPSNNResizeBilinearWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSNNResizeBilinear {
 	instance := getMPSNNResizeBilinearClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:device:"), aDecoder, device)
 	return MPSNNResizeBilinearFromID(rv)
 }
 
+// Deprecated: Use [NewMPSNNResizeBilinearWithCoderDevice] instead.
+//
+//go:fix inline
+func NewResizeBilinearWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSNNResizeBilinear {
+	return NewMPSNNResizeBilinearWithCoderDevice(aDecoder, device)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNKernel/init(device:)
-func NewResizeBilinearWithDevice(device metal.MTLDevice) MPSNNResizeBilinear {
+func NewMPSNNResizeBilinearWithDevice(device metal.MTLDevice) MPSNNResizeBilinear {
 	instance := getMPSNNResizeBilinearClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:"), device)
 	return MPSNNResizeBilinearFromID(rv)
 }
 
+// Deprecated: Use [NewMPSNNResizeBilinearWithDevice] instead.
+//
+//go:fix inline
+func NewResizeBilinearWithDevice(device metal.MTLDevice) MPSNNResizeBilinear {
+	return NewMPSNNResizeBilinearWithDevice(device)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNResizeBilinear/init(device:resizeWidth:resizeHeight:alignCorners:)
-func NewResizeBilinearWithDeviceResizeWidthResizeHeightAlignCorners(device metal.MTLDevice, resizeWidth uint, resizeHeight uint, alignCorners bool) MPSNNResizeBilinear {
+func NewMPSNNResizeBilinearWithDeviceResizeWidthResizeHeightAlignCorners(device metal.MTLDevice, resizeWidth uint, resizeHeight uint, alignCorners bool) MPSNNResizeBilinear {
 	instance := getMPSNNResizeBilinearClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:resizeWidth:resizeHeight:alignCorners:"), device, resizeWidth, resizeHeight, alignCorners)
 	return MPSNNResizeBilinearFromID(rv)
+}
+
+// Deprecated: Use [NewMPSNNResizeBilinearWithDeviceResizeWidthResizeHeightAlignCorners] instead.
+//
+//go:fix inline
+func NewResizeBilinearWithDeviceResizeWidthResizeHeightAlignCorners(device metal.MTLDevice, resizeWidth uint, resizeHeight uint, alignCorners bool) MPSNNResizeBilinear {
+	return NewMPSNNResizeBilinearWithDeviceResizeWidthResizeHeightAlignCorners(device, resizeWidth, resizeHeight, alignCorners)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNResizeBilinear/init(device:resizeWidth:resizeHeight:alignCorners:)

@@ -56,7 +56,6 @@ import (
 // shared cache as bundles.
 var frameworkPaths = []string{
 	"/System/Library/Frameworks/OSLog.framework/OSLog",
-	"/usr/lib/libOSLog.dylib",
 }
 
 // frameworkHandle is the handle to the loaded framework.

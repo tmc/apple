@@ -172,11 +172,25 @@ func NewCABasicAnimation() CABasicAnimation {
 	return rv
 }
 
+// Deprecated: Use [NewCABasicAnimation] instead.
+//
+//go:fix inline
+func NewBasicAnimation() CABasicAnimation {
+	return NewCABasicAnimation()
+}
+
 // See: https://developer.apple.com/documentation/QuartzCore/CAAnimation/init(coder:)
-func NewBasicAnimationWithCoder(coder foundation.INSCoder) CABasicAnimation {
+func NewCABasicAnimationWithCoder(coder foundation.INSCoder) CABasicAnimation {
 	instance := getCABasicAnimationClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return CABasicAnimationFromID(rv)
+}
+
+// Deprecated: Use [NewCABasicAnimationWithCoder] instead.
+//
+//go:fix inline
+func NewBasicAnimationWithCoder(coder foundation.INSCoder) CABasicAnimation {
+	return NewCABasicAnimationWithCoder(coder)
 }
 
 // Creates and returns an [CAPropertyAnimation] instance for the specified key
@@ -189,9 +203,16 @@ func NewBasicAnimationWithCoder(coder foundation.INSCoder) CABasicAnimation {
 // A new instance of [CAPropertyAnimation] with the key path set to `keyPath`.
 //
 // See: https://developer.apple.com/documentation/QuartzCore/CAPropertyAnimation/init(keyPath:)
-func NewBasicAnimationWithKeyPath(path string) CABasicAnimation {
+func NewCABasicAnimationWithKeyPath(path string) CABasicAnimation {
 	rv := objc.Send[objc.ID](objc.ID(getCABasicAnimationClass().class), objc.Sel("animationWithKeyPath:"), objc.String(path))
 	return CABasicAnimationFromID(rv)
+}
+
+// Deprecated: Use [NewCABasicAnimationWithKeyPath] instead.
+//
+//go:fix inline
+func NewBasicAnimationWithKeyPath(path string) CABasicAnimation {
+	return NewCABasicAnimationWithKeyPath(path)
 }
 
 // Defines the value the receiver uses to start interpolation.

@@ -152,6 +152,13 @@ func NewCIFilterShape() CIFilterShape {
 	return rv
 }
 
+// Deprecated: Use [NewCIFilterShape] instead.
+//
+//go:fix inline
+func NewFilterShape() CIFilterShape {
+	return NewCIFilterShape()
+}
+
 // Initializes a filter shape object with a rectangle.
 //
 // r: A rectangle. Core Image uses the rectangle specified by integer parts of
@@ -162,10 +169,17 @@ func NewCIFilterShape() CIFilterShape {
 // An initialized CIFilterShape object, or `nil` if the method fails.
 //
 // See: https://developer.apple.com/documentation/CoreImage/CIFilterShape/init(rect:)
-func NewFilterShapeWithRect(r corefoundation.CGRect) CIFilterShape {
+func NewCIFilterShapeWithRect(r corefoundation.CGRect) CIFilterShape {
 	instance := getCIFilterShapeClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithRect:"), r)
 	return CIFilterShapeFromID(rv)
+}
+
+// Deprecated: Use [NewCIFilterShapeWithRect] instead.
+//
+//go:fix inline
+func NewFilterShapeWithRect(r corefoundation.CGRect) CIFilterShape {
+	return NewCIFilterShapeWithRect(r)
 }
 
 // Initializes a filter shape object with a rectangle.

@@ -131,6 +131,13 @@ func NewCIWarpKernel() CIWarpKernel {
 	return rv
 }
 
+// Deprecated: Use [NewCIWarpKernel] instead.
+//
+//go:fix inline
+func NewWarpKernel() CIWarpKernel {
+	return NewCIWarpKernel()
+}
+
 // Creates a single kernel object using a Metal Shading Language (MSL) kernel
 // function.
 //
@@ -197,7 +204,7 @@ func NewCIWarpKernel() CIWarpKernel {
 // See: https://developer.apple.com/documentation/CoreImage/CIKernel/init(functionName:fromMetalLibraryData:)
 //
 // [Bundle]: https://developer.apple.com/library/archive/documentation/General/Conceptual/DevPedia-CocoaCore/Bundle.html#//apple_ref/doc/uid/TP40008195-CH4
-func NewWarpKernelWithFunctionNameFromMetalLibraryDataError(name string, data foundation.NSData) (CIWarpKernel, error) {
+func NewCIWarpKernelWithFunctionNameFromMetalLibraryDataError(name string, data foundation.NSData) (CIWarpKernel, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](objc.ID(getCIWarpKernelClass().class), objc.Sel("kernelWithFunctionName:fromMetalLibraryData:error:"), objc.String(name), data, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
@@ -208,6 +215,13 @@ func NewWarpKernelWithFunctionNameFromMetalLibraryDataError(name string, data fo
 		return CIWarpKernel{}, objc.ErrInitFailed
 	}
 	return CIWarpKernelFromID(rv), nil
+}
+
+// Deprecated: Use [NewCIWarpKernelWithFunctionNameFromMetalLibraryDataError] instead.
+//
+//go:fix inline
+func NewWarpKernelWithFunctionNameFromMetalLibraryDataError(name string, data foundation.NSData) (CIWarpKernel, error) {
+	return NewCIWarpKernelWithFunctionNameFromMetalLibraryDataError(name, data)
 }
 
 // Creates a single kernel object using a Metal Shading Language kernel
@@ -232,7 +246,7 @@ func NewWarpKernelWithFunctionNameFromMetalLibraryDataError(name string, data fo
 // the same filter graph as traditional CIKL kernels.
 //
 // See: https://developer.apple.com/documentation/CoreImage/CIKernel/init(functionName:fromMetalLibraryData:outputPixelFormat:)
-func NewWarpKernelWithFunctionNameFromMetalLibraryDataOutputPixelFormatError(name string, data foundation.NSData, format CIFormat) (CIWarpKernel, error) {
+func NewCIWarpKernelWithFunctionNameFromMetalLibraryDataOutputPixelFormatError(name string, data foundation.NSData, format CIFormat) (CIWarpKernel, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](objc.ID(getCIWarpKernelClass().class), objc.Sel("kernelWithFunctionName:fromMetalLibraryData:outputPixelFormat:error:"), objc.String(name), data, format, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
@@ -243,6 +257,43 @@ func NewWarpKernelWithFunctionNameFromMetalLibraryDataOutputPixelFormatError(nam
 		return CIWarpKernel{}, objc.ErrInitFailed
 	}
 	return CIWarpKernelFromID(rv), nil
+}
+
+// Deprecated: Use [NewCIWarpKernelWithFunctionNameFromMetalLibraryDataOutputPixelFormatError] instead.
+//
+//go:fix inline
+func NewWarpKernelWithFunctionNameFromMetalLibraryDataOutputPixelFormatError(name string, data foundation.NSData, format CIFormat) (CIWarpKernel, error) {
+	return NewCIWarpKernelWithFunctionNameFromMetalLibraryDataOutputPixelFormatError(name, data, format)
+}
+
+// Creates a warp kernel object from the specified kernel source code.
+//
+// string: A program in the Core Image Kernel Language that contains a single routine
+// marked using the `kernel` keyword.
+//
+// # Return Value
+//
+// A new warp kernel object, or nil if the specified source code does not
+// contain a valid warp kernel routine.
+//
+// # Discussion
+//
+// This method is similar to the [CIKernelClass.KernelWithString] method of
+// the superclass [CIKernel], but creates only warp kernels. Use this method
+// when you want to ensure that the type of kernel object returned (if any) is
+// always [CIWarpKernel].
+//
+// See: https://developer.apple.com/documentation/CoreImage/CIWarpKernel/init(source:)
+func NewCIWarpKernelWithString(string_ string) CIWarpKernel {
+	rv := objc.Send[objc.ID](objc.ID(getCIWarpKernelClass().class), objc.Sel("kernelWithString:"), objc.String(string_))
+	return CIWarpKernelFromID(rv)
+}
+
+// Deprecated: Use [NewCIWarpKernelWithString] instead.
+//
+//go:fix inline
+func NewWarpKernelWithString(string_ string) CIWarpKernel {
+	return NewCIWarpKernelWithString(string_)
 }
 
 // Creates a new image using the kernel and the specified input image and

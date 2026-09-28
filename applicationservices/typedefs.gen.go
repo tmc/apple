@@ -260,13 +260,256 @@ type BitMapPtr = *BitMap
 // See: https://developer.apple.com/documentation/applicationservices/cgrafport
 type CGrafPort = GrafPort
 
+// CM2Header is contains information that supports the header format specified by the ICC format specification for version 2.x profiles.
+//
+// Deprecated: Deprecated since macOS 10.6.
+//
+// See: https://developer.apple.com/documentation/applicationservices/cm2header
+// CM2Header is opaque storage with the size and alignment C gives CM2Header:
+// 128 bytes. C declares a record here, not a handle, so a
+// pointer-width rendering would hand the framework eight bytes to write
+// 128 into.
+type CM2Header [64]uint16
+
+// Deprecated: Deprecated since macOS 10.6.
+//
+// See: https://developer.apple.com/documentation/applicationservices/cm2profilehandle
+type CM2ProfileHandle = uintptr
+
 // See: https://developer.apple.com/documentation/applicationservices/cm2profileptr
 type CM2ProfilePtr = *CM2Profile
+
+// Deprecated: Deprecated since macOS 10.6.
+//
+// See: https://developer.apple.com/documentation/applicationservices/cm4header
+// CM4Header is opaque storage with the size and alignment C gives CM4Header:
+// 128 bytes. C declares a record here, not a handle, so a
+// pointer-width rendering would hand the framework eight bytes to write
+// 128 into.
+type CM4Header [64]uint16
+
+// Deprecated: Deprecated since macOS 10.6.
+//
+// See: https://developer.apple.com/documentation/applicationservices/cmadaptationmatrixtype
+// CMAdaptationMatrixType is opaque storage with the size and alignment C gives CMAdaptationMatrixType:
+// 44 bytes. C declares a record here, not a handle, so a
+// pointer-width rendering would hand the framework eight bytes to write
+// 44 into.
+type CMAdaptationMatrixType [22]uint16
+
+// CMAppleProfileHeader is defines a data structure to provide access to both version 2.x and version 1.0 profiles, as specified by the International Color Consortium.
+//
+// Deprecated: Deprecated since macOS 10.6.
+//
+// See: https://developer.apple.com/documentation/applicationservices/1560290-cmappleprofileheader
+// CMAppleProfileHeader is opaque storage with the size and alignment C gives CMAppleProfileHeader:
+// 128 bytes. C declares a record here, not a handle, so a
+// pointer-width rendering would hand the framework eight bytes to write
+// 128 into.
+type CMAppleProfileHeader [64]uint16
+
+// CMBitmap is contains information that describes color bitmap images.
+//
+// Deprecated: Deprecated since macOS 10.6.
+//
+// See: https://developer.apple.com/documentation/applicationservices/cmbitmap
+// CMBitmap is opaque storage with the size and alignment C gives CMBitmap:
+// 56 bytes. C declares a record here, not a handle, so a
+// pointer-width rendering would hand the framework eight bytes to write
+// 56 into.
+type CMBitmap [7]uint64
+
+// CMBitmapCallBackUPP is defines a universal procedure pointer to a bitmap callback.
+//
+// Deprecated: Deprecated since macOS 10.6.
+//
+// See: https://developer.apple.com/documentation/applicationservices/cmbitmapcallbackupp
+type CMBitmapCallBackUPP = unsafe.Pointer
+
+// CMBitmapColorSpace is specifies bitmap spaces with a wide range of data formats appropriate for multiple platforms.
+//
+// Deprecated: Deprecated since macOS 10.6.
+//
+// See: https://developer.apple.com/documentation/applicationservices/cmbitmapcolorspace
+type CMBitmapColorSpace = uint32
+
+// Deprecated: Deprecated since macOS 10.6.
+//
+// See: https://developer.apple.com/documentation/applicationservices/cmbufferlocation
+// CMBufferLocation is opaque storage with the size and alignment C gives CMBufferLocation:
+// 16 bytes. C declares a record here, not a handle, so a
+// pointer-width rendering would hand the framework eight bytes to write
+// 16 into.
+type CMBufferLocation [2]uint64
+
+// CMCMYColor is contains color values expressed in the CMY color space.
+//
+// Deprecated: Deprecated since macOS 10.6.
+//
+// See: https://developer.apple.com/documentation/applicationservices/cmcmycolor
+// CMCMYColor is opaque storage with the size and alignment C gives CMCMYColor:
+// 6 bytes. C declares a record here, not a handle, so a
+// pointer-width rendering would hand the framework eight bytes to write
+// 6 into.
+type CMCMYColor [3]uint16
+
+// CMCMYKColor is contains color values expressed in the CMYK color space.
+//
+// Deprecated: Deprecated since macOS 10.6.
+//
+// See: https://developer.apple.com/documentation/applicationservices/cmcmykcolor
+// CMCMYKColor is opaque storage with the size and alignment C gives CMCMYKColor:
+// 8 bytes. C declares a record here, not a handle, so a
+// pointer-width rendering would hand the framework eight bytes to write
+// 8 into.
+type CMCMYKColor [4]uint16
+
+// CMChromaticAdaptation is specify a transformation to use for chromaric adaptation.
+//
+// Deprecated: Deprecated since macOS 10.6.
+//
+// See: https://developer.apple.com/documentation/applicationservices/cmchromaticadaptation
+type CMChromaticAdaptation = uint32
+
+// CMColor is defines a union that can be used to specify a color value defined by one of the 15 data types supported by the union.
+//
+// Deprecated: Deprecated since macOS 10.6.
+//
+// See: https://developer.apple.com/documentation/applicationservices/1560453-cmcolor
+// CMColor is opaque storage with the size and alignment C gives CMColor:
+// 8 bytes. C declares a record here, not a handle, so a
+// pointer-width rendering would hand the framework eight bytes to write
+// 8 into.
+type CMColor [2]uint32
+
+// CMConcatCallBackUPP is defines a universal procedure pointer to a progress-monitoring function that the ColorSync Manager calls during lengthy color world processing.
+//
+// Deprecated: Deprecated since macOS 10.6.
+//
+// See: https://developer.apple.com/documentation/applicationservices/cmconcatcallbackupp
+type CMConcatCallBackUPP = unsafe.Pointer
+
+// CMConcatProfileSet is contains profile and other information needed to set up a color world.
+//
+// Deprecated: Deprecated since macOS 10.6.
+//
+// See: https://developer.apple.com/documentation/applicationservices/cmconcatprofileset
+// CMConcatProfileSet is opaque storage with the size and alignment C gives CMConcatProfileSet:
+// 16 bytes. C declares a record here, not a handle, so a
+// pointer-width rendering would hand the framework eight bytes to write
+// 16 into.
+type CMConcatProfileSet [2]uint64
+
+// Deprecated: Deprecated since macOS 10.6.
+//
+// See: https://developer.apple.com/documentation/applicationservices/cmcurvetype
+// CMCurveType is opaque storage with the size and alignment C gives CMCurveType:
+// 14 bytes. C declares a record here, not a handle, so a
+// pointer-width rendering would hand the framework eight bytes to write
+// 14 into.
+type CMCurveType [7]uint16
+
+// Deprecated: Deprecated since macOS 10.6.
+//
+// See: https://developer.apple.com/documentation/applicationservices/cmdatatype
+// CMDataType is opaque storage with the size and alignment C gives CMDataType:
+// 14 bytes. C declares a record here, not a handle, so a
+// pointer-width rendering would hand the framework eight bytes to write
+// 14 into.
+type CMDataType [7]uint16
+
+// CMDateTime is contains data that specifies a date and time in year, month, day of the month, hours, minutes, and seconds.
+//
+// Deprecated: Deprecated since macOS 10.6.
+//
+// See: https://developer.apple.com/documentation/applicationservices/cmdatetime
+// CMDateTime is opaque storage with the size and alignment C gives CMDateTime:
+// 12 bytes. C declares a record here, not a handle, so a
+// pointer-width rendering would hand the framework eight bytes to write
+// 12 into.
+type CMDateTime [6]uint16
+
+// Deprecated: Deprecated since macOS 10.6.
+//
+// See: https://developer.apple.com/documentation/applicationservices/cmdatetimetype
+// CMDateTimeType is opaque storage with the size and alignment C gives CMDateTimeType:
+// 20 bytes. C declares a record here, not a handle, so a
+// pointer-width rendering would hand the framework eight bytes to write
+// 20 into.
+type CMDateTimeType [10]uint16
 
 // CMDeviceClass is define constants to represent a variety of input and output devices.
 //
 // See: https://developer.apple.com/documentation/applicationservices/cmdeviceclass
 type CMDeviceClass = uint32
+
+// CMDeviceID is defines a data type for a CM device ID.
+//
+// Deprecated: Deprecated since macOS 10.6.
+//
+// See: https://developer.apple.com/documentation/applicationservices/cmdeviceid
+type CMDeviceID = uint32
+
+// Deprecated: Deprecated since macOS 10.6.
+//
+// See: https://developer.apple.com/documentation/applicationservices/cmdeviceinfoptr
+type CMDeviceInfoPtr = uintptr
+
+// Deprecated: Deprecated since macOS 10.6.
+//
+// See: https://developer.apple.com/documentation/applicationservices/cmdeviceprofilearrayptr
+type CMDeviceProfileArrayPtr = uintptr
+
+// Deprecated: Deprecated since macOS 10.6.
+//
+// See: https://developer.apple.com/documentation/applicationservices/cmdeviceprofileid
+type CMDeviceProfileID = uint32
+
+// Deprecated: Deprecated since macOS 10.6.
+//
+// See: https://developer.apple.com/documentation/applicationservices/cmdeviceprofileinfo
+// CMDeviceProfileInfo is opaque storage with the size and alignment C gives CMDeviceProfileInfo:
+// 1056 bytes. C declares a record here, not a handle, so a
+// pointer-width rendering would hand the framework eight bytes to write
+// 1056 into.
+type CMDeviceProfileInfo [132]uint64
+
+// Deprecated: Deprecated since macOS 10.6.
+//
+// See: https://developer.apple.com/documentation/applicationservices/cmdeviceprofilescope
+type CMDeviceProfileScope = CMDeviceScope
+
+// Deprecated: Deprecated since macOS 10.6.
+//
+// See: https://developer.apple.com/documentation/applicationservices/cmdevicestate
+type CMDeviceState = uint32
+
+// CMDisplayIDType is defines a data type for a display ID type.
+//
+// Deprecated: Deprecated since macOS 10.6.
+//
+// See: https://developer.apple.com/documentation/applicationservices/cmdisplayidtype
+type CMDisplayIDType = uint32
+
+// Deprecated: Deprecated since macOS 10.6.
+//
+// See: https://developer.apple.com/documentation/applicationservices/cmfixedxycolor
+// CMFixedXYColor is opaque storage with the size and alignment C gives CMFixedXYColor:
+// 8 bytes. C declares a record here, not a handle, so a
+// pointer-width rendering would hand the framework eight bytes to write
+// 8 into.
+type CMFixedXYColor [4]uint16
+
+// CMFixedXYZColor is contains data that specifies the profile illuminant in the profile header’s `white` field and other profile element values.
+//
+// Deprecated: Deprecated since macOS 10.6.
+//
+// See: https://developer.apple.com/documentation/applicationservices/cmfixedxyzcolor
+// CMFixedXYZColor is opaque storage with the size and alignment C gives CMFixedXYZColor:
+// 12 bytes. C declares a record here, not a handle, so a
+// pointer-width rendering would hand the framework eight bytes to write
+// 12 into.
+type CMFixedXYZColor [6]uint16
 
 // CMFlattenProcPtr is defines a pointer to a data transfer callback function that transfers profile data from the format for embedded profiles to disk file format or vice versa.
 //
@@ -278,11 +521,612 @@ type CMFlattenProcPtr = func(command int32, size unsafe.Pointer, data unsafe.Poi
 // See: https://developer.apple.com/documentation/applicationservices/cmflattenupp
 type CMFlattenUPP = unsafe.Pointer
 
+// Deprecated: Deprecated since macOS 10.6.
+//
+// See: https://developer.apple.com/documentation/applicationservices/cmfloatbitmap
+// CMFloatBitmap is opaque storage with the size and alignment C gives CMFloatBitmap:
+// 176 bytes. C declares a record here, not a handle, so a
+// pointer-width rendering would hand the framework eight bytes to write
+// 176 into.
+type CMFloatBitmap [22]uint64
+
+// CMGrayColor is contains a color value expressed in the gray color space.
+//
+// Deprecated: Deprecated since macOS 10.6.
+//
+// See: https://developer.apple.com/documentation/applicationservices/cmgraycolor
+// CMGrayColor is opaque storage with the size and alignment C gives CMGrayColor:
+// 2 bytes. C declares a record here, not a handle, so a
+// pointer-width rendering would hand the framework eight bytes to write
+// 2 into.
+type CMGrayColor [1]uint16
+
+// CMHLSColor is contains a color value expressed in the HLS color space.
+//
+// Deprecated: Deprecated since macOS 10.6.
+//
+// See: https://developer.apple.com/documentation/applicationservices/cmhlscolor
+// CMHLSColor is opaque storage with the size and alignment C gives CMHLSColor:
+// 6 bytes. C declares a record here, not a handle, so a
+// pointer-width rendering would hand the framework eight bytes to write
+// 6 into.
+type CMHLSColor [3]uint16
+
+// CMHSVColor is contains a color value expressed in the HSV color space.
+//
+// Deprecated: Deprecated since macOS 10.6.
+//
+// See: https://developer.apple.com/documentation/applicationservices/cmhsvcolor
+// CMHSVColor is opaque storage with the size and alignment C gives CMHSVColor:
+// 6 bytes. C declares a record here, not a handle, so a
+// pointer-width rendering would hand the framework eight bytes to write
+// 6 into.
+type CMHSVColor [3]uint16
+
+// CMHandleLocation is contains a handle specification for a profile stored in relocatable memory.
+//
+// Deprecated: Deprecated since macOS 10.6.
+//
+// See: https://developer.apple.com/documentation/applicationservices/cmhandlelocation
+// CMHandleLocation is opaque storage with the size and alignment C gives CMHandleLocation:
+// 8 bytes. C declares a record here, not a handle, so a
+// pointer-width rendering would hand the framework eight bytes to write
+// 8 into.
+type CMHandleLocation [1]uint64
+
+// CMIntentCRDVMSize is defines the rendering intent and its maximum VM size.
+//
+// Deprecated: Deprecated since macOS 10.6.
+//
+// See: https://developer.apple.com/documentation/applicationservices/cmintentcrdvmsize
+// CMIntentCRDVMSize is opaque storage with the size and alignment C gives CMIntentCRDVMSize:
+// 8 bytes. C declares a record here, not a handle, so a
+// pointer-width rendering would hand the framework eight bytes to write
+// 8 into.
+type CMIntentCRDVMSize [4]uint16
+
+// CMLabColor is contains a color value expressed in the L*a*b* color space.
+//
+// Deprecated: Deprecated since macOS 10.6.
+//
+// See: https://developer.apple.com/documentation/applicationservices/cmlabcolor
+// CMLabColor is opaque storage with the size and alignment C gives CMLabColor:
+// 6 bytes. C declares a record here, not a handle, so a
+// pointer-width rendering would hand the framework eight bytes to write
+// 6 into.
+type CMLabColor [3]uint16
+
+// Deprecated: Deprecated since macOS 10.6.
+//
+// See: https://developer.apple.com/documentation/applicationservices/cmlut16type
+// CMLut16Type is opaque storage with the size and alignment C gives CMLut16Type:
+// 54 bytes. C declares a record here, not a handle, so a
+// pointer-width rendering would hand the framework eight bytes to write
+// 54 into.
+type CMLut16Type [27]uint16
+
+// Deprecated: Deprecated since macOS 10.6.
+//
+// See: https://developer.apple.com/documentation/applicationservices/cmlut8type
+// CMLut8Type is opaque storage with the size and alignment C gives CMLut8Type:
+// 50 bytes. C declares a record here, not a handle, so a
+// pointer-width rendering would hand the framework eight bytes to write
+// 50 into.
+type CMLut8Type [25]uint16
+
+// CMLuvColor is contains a color value expressed in the L*u*v* color space.
+//
+// Deprecated: Deprecated since macOS 10.6.
+//
+// See: https://developer.apple.com/documentation/applicationservices/cmluvcolor
+// CMLuvColor is opaque storage with the size and alignment C gives CMLuvColor:
+// 6 bytes. C declares a record here, not a handle, so a
+// pointer-width rendering would hand the framework eight bytes to write
+// 6 into.
+type CMLuvColor [3]uint16
+
+// CMMInfo is contains information pertaining to a color management module.
+//
+// Deprecated: Deprecated since macOS 10.6.
+//
+// See: https://developer.apple.com/documentation/applicationservices/cmminfo
+// CMMInfo is opaque storage with the size and alignment C gives CMMInfo:
+// 904 bytes. C declares a record here, not a handle, so a
+// pointer-width rendering would hand the framework eight bytes to write
+// 904 into.
+type CMMInfo [113]uint64
+
+// CMMIterateUPP is defines a universal procedure pointer to a CMM iteration callback.
+//
+// Deprecated: Deprecated since macOS 10.6.
+//
+// See: https://developer.apple.com/documentation/applicationservices/cmmiterateupp
+type CMMIterateUPP = unsafe.Pointer
+
+// CMMakeAndModel is contains make and model information fro a device.
+//
+// Deprecated: Deprecated since macOS 10.6.
+//
+// See: https://developer.apple.com/documentation/applicationservices/cmmakeandmodel
+// CMMakeAndModel is opaque storage with the size and alignment C gives CMMakeAndModel:
+// 32 bytes. C declares a record here, not a handle, so a
+// pointer-width rendering would hand the framework eight bytes to write
+// 32 into.
+type CMMakeAndModel [16]uint16
+
+// CMMakeAndModelType is contains make and model information along with a type descriptor.
+//
+// Deprecated: Deprecated since macOS 10.6.
+//
+// See: https://developer.apple.com/documentation/applicationservices/cmmakeandmodeltype
+// CMMakeAndModelType is opaque storage with the size and alignment C gives CMMakeAndModelType:
+// 40 bytes. C declares a record here, not a handle, so a
+// pointer-width rendering would hand the framework eight bytes to write
+// 40 into.
+type CMMakeAndModelType [20]uint16
+
+// CMMeasurementType is contains measurement type information.
+//
+// Deprecated: Deprecated since macOS 10.6.
+//
+// See: https://developer.apple.com/documentation/applicationservices/cmmeasurementtype
+// CMMeasurementType is opaque storage with the size and alignment C gives CMMeasurementType:
+// 36 bytes. C declares a record here, not a handle, so a
+// pointer-width rendering would hand the framework eight bytes to write
+// 36 into.
+type CMMeasurementType [18]uint16
+
+// Deprecated: Deprecated since macOS 10.6.
+//
+// See: https://developer.apple.com/documentation/applicationservices/cmmultifunctcluttype
+// CMMultiFunctCLUTType is opaque storage with the size and alignment C gives CMMultiFunctCLUTType:
+// 22 bytes. C declares a record here, not a handle, so a
+// pointer-width rendering would hand the framework eight bytes to write
+// 22 into.
+type CMMultiFunctCLUTType [22]byte
+
 // See: https://developer.apple.com/documentation/applicationservices/cmmultifunctluta2btype
 type CMMultiFunctLutA2BType = CMMultiFunctLutType
 
+// Deprecated: Deprecated since macOS 10.6.
+//
+// See: https://developer.apple.com/documentation/applicationservices/cmmultifunctlutb2atype
+type CMMultiFunctLutB2AType = CMMultiFunctLutType
+
+// Deprecated: Deprecated since macOS 10.6.
+//
+// See: https://developer.apple.com/documentation/applicationservices/cmmultilocalizedunicodeentryrec
+// CMMultiLocalizedUniCodeEntryRec is opaque storage with the size and alignment C gives CMMultiLocalizedUniCodeEntryRec:
+// 12 bytes. C declares a record here, not a handle, so a
+// pointer-width rendering would hand the framework eight bytes to write
+// 12 into.
+type CMMultiLocalizedUniCodeEntryRec [6]uint16
+
+// Deprecated: Deprecated since macOS 10.6.
+//
+// See: https://developer.apple.com/documentation/applicationservices/cmmultilocalizedunicodetype
+// CMMultiLocalizedUniCodeType is opaque storage with the size and alignment C gives CMMultiLocalizedUniCodeType:
+// 16 bytes. C declares a record here, not a handle, so a
+// pointer-width rendering would hand the framework eight bytes to write
+// 16 into.
+type CMMultiLocalizedUniCodeType [8]uint16
+
+// CMMultichannel5Color is contains a color value expressed in the multichannel color space with 5 channels.
+//
+// Deprecated: Deprecated since macOS 10.6.
+//
+// See: https://developer.apple.com/documentation/applicationservices/cmmultichannel5color
+// CMMultichannel5Color is opaque storage with the size and alignment C gives CMMultichannel5Color:
+// 5 bytes. C declares a record here, not a handle, so a
+// pointer-width rendering would hand the framework eight bytes to write
+// 5 into.
+type CMMultichannel5Color [5]byte
+
+// CMMultichannel6Color is contains a color expressed in the multichannel color space with 6 channels.
+//
+// Deprecated: Deprecated since macOS 10.6.
+//
+// See: https://developer.apple.com/documentation/applicationservices/cmmultichannel6color
+// CMMultichannel6Color is opaque storage with the size and alignment C gives CMMultichannel6Color:
+// 6 bytes. C declares a record here, not a handle, so a
+// pointer-width rendering would hand the framework eight bytes to write
+// 6 into.
+type CMMultichannel6Color [6]byte
+
+// CMMultichannel7Color is contains a color value expressed in the multichannel color space with 7 channels.
+//
+// Deprecated: Deprecated since macOS 10.6.
+//
+// See: https://developer.apple.com/documentation/applicationservices/cmmultichannel7color
+// CMMultichannel7Color is opaque storage with the size and alignment C gives CMMultichannel7Color:
+// 7 bytes. C declares a record here, not a handle, so a
+// pointer-width rendering would hand the framework eight bytes to write
+// 7 into.
+type CMMultichannel7Color [7]byte
+
+// CMMultichannel8Color is contains a color value expressed in the multichannel color space with 8 channels.
+//
+// Deprecated: Deprecated since macOS 10.6.
+//
+// See: https://developer.apple.com/documentation/applicationservices/cmmultichannel8color
+// CMMultichannel8Color is opaque storage with the size and alignment C gives CMMultichannel8Color:
+// 8 bytes. C declares a record here, not a handle, so a
+// pointer-width rendering would hand the framework eight bytes to write
+// 8 into.
+type CMMultichannel8Color [8]byte
+
+// CMNamedColor is contains a color value expressed in a named color space.
+//
+// Deprecated: Deprecated since macOS 10.6.
+//
+// See: https://developer.apple.com/documentation/applicationservices/cmnamedcolor
+// CMNamedColor is opaque storage with the size and alignment C gives CMNamedColor:
+// 4 bytes. C declares a record here, not a handle, so a
+// pointer-width rendering would hand the framework eight bytes to write
+// 4 into.
+type CMNamedColor [1]uint32
+
+// Deprecated: Deprecated since macOS 10.6.
+//
+// See: https://developer.apple.com/documentation/applicationservices/cmnamedcolor2entrytype
+// CMNamedColor2EntryType is opaque storage with the size and alignment C gives CMNamedColor2EntryType:
+// 40 bytes. C declares a record here, not a handle, so a
+// pointer-width rendering would hand the framework eight bytes to write
+// 40 into.
+type CMNamedColor2EntryType [20]uint16
+
+// Deprecated: Deprecated since macOS 10.6.
+//
+// See: https://developer.apple.com/documentation/applicationservices/cmnamedcolor2type
+// CMNamedColor2Type is opaque storage with the size and alignment C gives CMNamedColor2Type:
+// 86 bytes. C declares a record here, not a handle, so a
+// pointer-width rendering would hand the framework eight bytes to write
+// 86 into.
+type CMNamedColor2Type [43]uint16
+
+// Deprecated: Deprecated since macOS 10.6.
+//
+// See: https://developer.apple.com/documentation/applicationservices/cmnamedcolortype
+// CMNamedColorType is opaque storage with the size and alignment C gives CMNamedColorType:
+// 18 bytes. C declares a record here, not a handle, so a
+// pointer-width rendering would hand the framework eight bytes to write
+// 18 into.
+type CMNamedColorType [9]uint16
+
+// CMNativeDisplayInfo is contains color information for a native display.
+//
+// Deprecated: Deprecated since macOS 10.6.
+//
+// See: https://developer.apple.com/documentation/applicationservices/cmnativedisplayinfo
+// CMNativeDisplayInfo is opaque storage with the size and alignment C gives CMNativeDisplayInfo:
+// 56 bytes. C declares a record here, not a handle, so a
+// pointer-width rendering would hand the framework eight bytes to write
+// 56 into.
+type CMNativeDisplayInfo [28]uint16
+
+// CMNativeDisplayInfoType is contains color information and a type descriptor for a native display.
+//
+// Deprecated: Deprecated since macOS 10.6.
+//
+// See: https://developer.apple.com/documentation/applicationservices/cmnativedisplayinfotype
+// CMNativeDisplayInfoType is opaque storage with the size and alignment C gives CMNativeDisplayInfoType:
+// 64 bytes. C declares a record here, not a handle, so a
+// pointer-width rendering would hand the framework eight bytes to write
+// 64 into.
+type CMNativeDisplayInfoType [32]uint16
+
+// CMPS2CRDVMSizeType is defines the Apple-defined `'psvm'` optional tag.
+//
+// Deprecated: Deprecated since macOS 10.6.
+//
+// See: https://developer.apple.com/documentation/applicationservices/cmps2crdvmsizetype
+// CMPS2CRDVMSizeType is opaque storage with the size and alignment C gives CMPS2CRDVMSizeType:
+// 20 bytes. C declares a record here, not a handle, so a
+// pointer-width rendering would hand the framework eight bytes to write
+// 20 into.
+type CMPS2CRDVMSizeType [10]uint16
+
+// Deprecated: Deprecated since macOS 10.6.
+//
+// See: https://developer.apple.com/documentation/applicationservices/cmparametriccurvetype
+// CMParametricCurveType is opaque storage with the size and alignment C gives CMParametricCurveType:
+// 16 bytes. C declares a record here, not a handle, so a
+// pointer-width rendering would hand the framework eight bytes to write
+// 16 into.
+type CMParametricCurveType [8]uint16
+
+// CMPathLocation is contains path information.
+//
+// Deprecated: Deprecated since macOS 10.6.
+//
+// See: https://developer.apple.com/documentation/applicationservices/cmpathlocation
+// CMPathLocation is opaque storage with the size and alignment C gives CMPathLocation:
+// 1024 bytes. C declares a record here, not a handle, so a
+// pointer-width rendering would hand the framework eight bytes to write
+// 1024 into.
+type CMPathLocation [1024]byte
+
+// CMProfLoc is defines a union that identifies the location of a profile.
+//
+// Deprecated: Deprecated since macOS 10.6.
+//
+// See: https://developer.apple.com/documentation/applicationservices/1560460-cmprofloc
+// CMProfLoc is opaque storage with the size and alignment C gives CMProfLoc:
+// 1024 bytes. C declares a record here, not a handle, so a
+// pointer-width rendering would hand the framework eight bytes to write
+// 1024 into.
+type CMProfLoc [128]uint64
+
+// CMProfileIterateData is contains a callback routine with a description of a profile that is during an iteration through the available profiles.
+//
+// Deprecated: Deprecated since macOS 10.6.
+//
+// See: https://developer.apple.com/documentation/applicationservices/cmprofileiteratedata
+// CMProfileIterateData is opaque storage with the size and alignment C gives CMProfileIterateData:
+// 1464 bytes. C declares a record here, not a handle, so a
+// pointer-width rendering would hand the framework eight bytes to write
+// 1464 into.
+type CMProfileIterateData [183]uint64
+
+// CMProfileIterateUPP is defines a universal procedure pointer to a profile iteration callback.
+//
+// Deprecated: Deprecated since macOS 10.6.
+//
+// See: https://developer.apple.com/documentation/applicationservices/cmprofileiterateupp
+type CMProfileIterateUPP = unsafe.Pointer
+
+// CMProfileLocation is contains profile location information.
+//
+// Deprecated: Deprecated since macOS 10.6.
+//
+// See: https://developer.apple.com/documentation/applicationservices/cmprofilelocation
+// CMProfileLocation is opaque storage with the size and alignment C gives CMProfileLocation:
+// 1032 bytes. C declares a record here, not a handle, so a
+// pointer-width rendering would hand the framework eight bytes to write
+// 1032 into.
+type CMProfileLocation [129]uint64
+
+// Deprecated: Deprecated since macOS 10.6.
+//
+// See: https://developer.apple.com/documentation/applicationservices/cmprofilemd5ptr
+type CMProfileMD5Ptr = *uintptr
+
+// CMProfileMD5 is defines a data type for an MD5 digest.
+//
+// Deprecated: Deprecated since macOS 10.6.
+//
+// See: https://developer.apple.com/documentation/applicationservices/cmprofilemd5
+type CMProfileMD5 = byte
+
+// CMProfileRef is defines a reference to an opaque data type that specifies profile information.
+//
+// Deprecated: Deprecated since macOS 10.6.
+//
+// See: https://developer.apple.com/documentation/applicationservices/cmprofileref
+type CMProfileRef uintptr
+
+// Deprecated: Deprecated since macOS 10.6.
+//
+// See: https://developer.apple.com/documentation/applicationservices/cmprofilesequencedesctype
+// CMProfileSequenceDescType is opaque storage with the size and alignment C gives CMProfileSequenceDescType:
+// 14 bytes. C declares a record here, not a handle, so a
+// pointer-width rendering would hand the framework eight bytes to write
+// 14 into.
+type CMProfileSequenceDescType [7]uint16
+
+// Deprecated: Deprecated since macOS 10.6.
+//
+// See: https://developer.apple.com/documentation/applicationservices/cms15fixed16arraytype
+// CMS15Fixed16ArrayType is opaque storage with the size and alignment C gives CMS15Fixed16ArrayType:
+// 12 bytes. C declares a record here, not a handle, so a
+// pointer-width rendering would hand the framework eight bytes to write
+// 12 into.
+type CMS15Fixed16ArrayType [6]uint16
+
+// Deprecated: Deprecated since macOS 10.6.
+//
+// See: https://developer.apple.com/documentation/applicationservices/cmscreeningchannelrec
+// CMScreeningChannelRec is opaque storage with the size and alignment C gives CMScreeningChannelRec:
+// 12 bytes. C declares a record here, not a handle, so a
+// pointer-width rendering would hand the framework eight bytes to write
+// 12 into.
+type CMScreeningChannelRec [6]uint16
+
+// Deprecated: Deprecated since macOS 10.6.
+//
+// See: https://developer.apple.com/documentation/applicationservices/cmscreeningtype
+// CMScreeningType is opaque storage with the size and alignment C gives CMScreeningType:
+// 28 bytes. C declares a record here, not a handle, so a
+// pointer-width rendering would hand the framework eight bytes to write
+// 28 into.
+type CMScreeningType [14]uint16
+
+// Deprecated: Deprecated since macOS 10.6.
+//
+// See: https://developer.apple.com/documentation/applicationservices/cmsignaturetype
+// CMSignatureType is opaque storage with the size and alignment C gives CMSignatureType:
+// 12 bytes. C declares a record here, not a handle, so a
+// pointer-width rendering would hand the framework eight bytes to write
+// 12 into.
+type CMSignatureType [6]uint16
+
+// Deprecated: Deprecated since macOS 10.6.
+//
+// See: https://developer.apple.com/documentation/applicationservices/cmtagelemtable
+// CMTagElemTable is opaque storage with the size and alignment C gives CMTagElemTable:
+// 16 bytes. C declares a record here, not a handle, so a
+// pointer-width rendering would hand the framework eight bytes to write
+// 16 into.
+type CMTagElemTable [8]uint16
+
+// Deprecated: Deprecated since macOS 10.6.
+//
+// See: https://developer.apple.com/documentation/applicationservices/cmtagrecord
+// CMTagRecord is opaque storage with the size and alignment C gives CMTagRecord:
+// 12 bytes. C declares a record here, not a handle, so a
+// pointer-width rendering would hand the framework eight bytes to write
+// 12 into.
+type CMTagRecord [6]uint16
+
+// Deprecated: Deprecated since macOS 10.6.
+//
+// See: https://developer.apple.com/documentation/applicationservices/cmtextdescriptiontype
+// CMTextDescriptionType is opaque storage with the size and alignment C gives CMTextDescriptionType:
+// 14 bytes. C declares a record here, not a handle, so a
+// pointer-width rendering would hand the framework eight bytes to write
+// 14 into.
+type CMTextDescriptionType [7]uint16
+
+// Deprecated: Deprecated since macOS 10.6.
+//
+// See: https://developer.apple.com/documentation/applicationservices/cmtexttype
+// CMTextType is opaque storage with the size and alignment C gives CMTextType:
+// 10 bytes. C declares a record here, not a handle, so a
+// pointer-width rendering would hand the framework eight bytes to write
+// 10 into.
+type CMTextType [5]uint16
+
+// Deprecated: Deprecated since macOS 10.6.
+//
+// See: https://developer.apple.com/documentation/applicationservices/cmu16fixed16arraytype
+// CMU16Fixed16ArrayType is opaque storage with the size and alignment C gives CMU16Fixed16ArrayType:
+// 12 bytes. C declares a record here, not a handle, so a
+// pointer-width rendering would hand the framework eight bytes to write
+// 12 into.
+type CMU16Fixed16ArrayType [6]uint16
+
+// Deprecated: Deprecated since macOS 10.6.
+//
+// See: https://developer.apple.com/documentation/applicationservices/cmuint16arraytype
+// CMUInt16ArrayType is opaque storage with the size and alignment C gives CMUInt16ArrayType:
+// 10 bytes. C declares a record here, not a handle, so a
+// pointer-width rendering would hand the framework eight bytes to write
+// 10 into.
+type CMUInt16ArrayType [5]uint16
+
+// Deprecated: Deprecated since macOS 10.6.
+//
+// See: https://developer.apple.com/documentation/applicationservices/cmuint32arraytype
+// CMUInt32ArrayType is opaque storage with the size and alignment C gives CMUInt32ArrayType:
+// 12 bytes. C declares a record here, not a handle, so a
+// pointer-width rendering would hand the framework eight bytes to write
+// 12 into.
+type CMUInt32ArrayType [6]uint16
+
+// Deprecated: Deprecated since macOS 10.6.
+//
+// See: https://developer.apple.com/documentation/applicationservices/cmuint64arraytype
+// CMUInt64ArrayType is opaque storage with the size and alignment C gives CMUInt64ArrayType:
+// 12 bytes. C declares a record here, not a handle, so a
+// pointer-width rendering would hand the framework eight bytes to write
+// 12 into.
+type CMUInt64ArrayType [6]uint16
+
+// Deprecated: Deprecated since macOS 10.6.
+//
+// See: https://developer.apple.com/documentation/applicationservices/cmuint8arraytype
+// CMUInt8ArrayType is opaque storage with the size and alignment C gives CMUInt8ArrayType:
+// 10 bytes. C declares a record here, not a handle, so a
+// pointer-width rendering would hand the framework eight bytes to write
+// 10 into.
+type CMUInt8ArrayType [5]uint16
+
+// Deprecated: Deprecated since macOS 10.6.
+//
+// See: https://developer.apple.com/documentation/applicationservices/cmucrbgtype
+// CMUcrBgType is opaque storage with the size and alignment C gives CMUcrBgType:
+// 14 bytes. C declares a record here, not a handle, so a
+// pointer-width rendering would hand the framework eight bytes to write
+// 14 into.
+type CMUcrBgType [7]uint16
+
+// Deprecated: Deprecated since macOS 10.6.
+//
+// See: https://developer.apple.com/documentation/applicationservices/cmunicodetexttype
+// CMUnicodeTextType is opaque storage with the size and alignment C gives CMUnicodeTextType:
+// 10 bytes. C declares a record here, not a handle, so a
+// pointer-width rendering would hand the framework eight bytes to write
+// 10 into.
+type CMUnicodeTextType [5]uint16
+
+// CMVideoCardGamma is contains video gamma data to store with a video gamma profile tag.
+//
+// Deprecated: Deprecated since macOS 10.6.
+//
+// See: https://developer.apple.com/documentation/applicationservices/cmvideocardgamma
+// CMVideoCardGamma is opaque storage with the size and alignment C gives CMVideoCardGamma:
+// 40 bytes. C declares a record here, not a handle, so a
+// pointer-width rendering would hand the framework eight bytes to write
+// 40 into.
+type CMVideoCardGamma [20]uint16
+
+// Deprecated: Deprecated since macOS 10.6.
+//
+// See: https://developer.apple.com/documentation/applicationservices/cmvideocardgammaformula
+// CMVideoCardGammaFormula is opaque storage with the size and alignment C gives CMVideoCardGammaFormula:
+// 36 bytes. C declares a record here, not a handle, so a
+// pointer-width rendering would hand the framework eight bytes to write
+// 36 into.
+type CMVideoCardGammaFormula [18]uint16
+
+// Deprecated: Deprecated since macOS 10.6.
+//
+// See: https://developer.apple.com/documentation/applicationservices/cmvideocardgammatable
+// CMVideoCardGammaTable is opaque storage with the size and alignment C gives CMVideoCardGammaTable:
+// 8 bytes. C declares a record here, not a handle, so a
+// pointer-width rendering would hand the framework eight bytes to write
+// 8 into.
+type CMVideoCardGammaTable [4]uint16
+
+// CMVideoCardGammaType is specifies a video card gamma profile tag.
+//
+// Deprecated: Deprecated since macOS 10.6.
+//
+// See: https://developer.apple.com/documentation/applicationservices/cmvideocardgammatype
+// CMVideoCardGammaType is opaque storage with the size and alignment C gives CMVideoCardGammaType:
+// 48 bytes. C declares a record here, not a handle, so a
+// pointer-width rendering would hand the framework eight bytes to write
+// 48 into.
+type CMVideoCardGammaType [24]uint16
+
+// Deprecated: Deprecated since macOS 10.6.
+//
+// See: https://developer.apple.com/documentation/applicationservices/cmviewingconditionstype
+// CMViewingConditionsType is opaque storage with the size and alignment C gives CMViewingConditionsType:
+// 36 bytes. C declares a record here, not a handle, so a
+// pointer-width rendering would hand the framework eight bytes to write
+// 36 into.
+type CMViewingConditionsType [18]uint16
+
+// CMWorldRef is defines an opaque data type used for color-matching and color-checking sessions.
+//
+// Deprecated: Deprecated since macOS 10.6.
+//
+// See: https://developer.apple.com/documentation/applicationservices/cmworldref
+type CMWorldRef uintptr
+
 // See: https://developer.apple.com/documentation/applicationservices/cmxyzcomponent
 type CMXYZComponent = uint16
+
+// Deprecated: Deprecated since macOS 10.6.
+//
+// See: https://developer.apple.com/documentation/applicationservices/cmxyztype
+// CMXYZType is opaque storage with the size and alignment C gives CMXYZType:
+// 20 bytes. C declares a record here, not a handle, so a
+// pointer-width rendering would hand the framework eight bytes to write
+// 20 into.
+type CMXYZType [10]uint16
+
+// CMYxyColor is contains values for a color expressed in the Yxy color space.
+//
+// Deprecated: Deprecated since macOS 10.6.
+//
+// See: https://developer.apple.com/documentation/applicationservices/cmyxycolor
+// CMYxyColor is opaque storage with the size and alignment C gives CMYxyColor:
+// 6 bytes. C declares a record here, not a handle, so a
+// pointer-width rendering would hand the framework eight bytes to write
+// 6 into.
+type CMYxyColor [3]uint16
 
 // See: https://developer.apple.com/documentation/applicationservices/cqdprocsptr
 type CQDProcsPtr = *CQDProcs
@@ -384,7 +1228,7 @@ type ICFileSpecHandle = *ICFileSpecPtr
 type ICFileSpecPtr = *ICFileSpec
 
 // See: https://developer.apple.com/documentation/applicationservices/icfixedlength
-type ICFixedLength = int32
+type ICFixedLength = int16
 
 // See: https://developer.apple.com/documentation/applicationservices/icfontrecordhandle
 type ICFontRecordHandle = *ICFontRecordPtr
@@ -442,6 +1286,33 @@ type IconTransformType = int16
 
 // See: https://developer.apple.com/documentation/applicationservices/launchflags
 type LaunchFlags = uint16
+
+// Deprecated: Deprecated since macOS 10.6.
+//
+// See: https://developer.apple.com/documentation/applicationservices/ncmconcatprofileset
+// NCMConcatProfileSet is opaque storage with the size and alignment C gives NCMConcatProfileSet:
+// 32 bytes. C declares a record here, not a handle, so a
+// pointer-width rendering would hand the framework eight bytes to write
+// 32 into.
+type NCMConcatProfileSet [4]uint64
+
+// Deprecated: Deprecated since macOS 10.6.
+//
+// See: https://developer.apple.com/documentation/applicationservices/ncmconcatprofilespec
+// NCMConcatProfileSpec is opaque storage with the size and alignment C gives NCMConcatProfileSpec:
+// 16 bytes. C declares a record here, not a handle, so a
+// pointer-width rendering would hand the framework eight bytes to write
+// 16 into.
+type NCMConcatProfileSpec [2]uint64
+
+// Deprecated: Deprecated since macOS 10.6.
+//
+// See: https://developer.apple.com/documentation/applicationservices/ncmdeviceprofileinfo
+// NCMDeviceProfileInfo is opaque storage with the size and alignment C gives NCMDeviceProfileInfo:
+// 1072 bytes. C declares a record here, not a handle, so a
+// pointer-width rendering would hand the framework eight bytes to write
+// 1072 into.
+type NCMDeviceProfileInfo [134]uint64
 
 // See: https://developer.apple.com/documentation/applicationservices/pmbordertype
 type PMBorderType = uint16

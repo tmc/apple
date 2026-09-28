@@ -133,6 +133,13 @@ func NewNSManagedObjectID() NSManagedObjectID {
 	return rv
 }
 
+// Deprecated: Use [NewNSManagedObjectID] instead.
+//
+//go:fix inline
+func NewManagedObjectID() NSManagedObjectID {
+	return NewNSManagedObjectID()
+}
+
 // Returns a URI that provides an archiveable reference to the object for the
 // object ID.
 //

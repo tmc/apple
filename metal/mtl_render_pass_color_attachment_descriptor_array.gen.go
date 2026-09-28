@@ -101,6 +101,13 @@ func NewMTLRenderPassColorAttachmentDescriptorArray() MTLRenderPassColorAttachme
 	return rv
 }
 
+// Deprecated: Use [NewMTLRenderPassColorAttachmentDescriptorArray] instead.
+//
+//go:fix inline
+func NewRenderPassColorAttachmentDescriptorArray() MTLRenderPassColorAttachmentDescriptorArray {
+	return NewMTLRenderPassColorAttachmentDescriptorArray()
+}
+
 // Returns the descriptor object for the specified color attachment.
 //
 // attachmentIndex: An index in the color attachment array.

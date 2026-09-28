@@ -102,10 +102,24 @@ func NewMPSCNNNeuronNode() MPSCNNNeuronNode {
 	return rv
 }
 
+// Deprecated: Use [NewMPSCNNNeuronNode] instead.
+//
+//go:fix inline
+func NewCNNNeuronNode() MPSCNNNeuronNode {
+	return NewMPSCNNNeuronNode()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNNeuronNode/init(source:descriptor:)
-func NewCNNNeuronNodeWithSourceDescriptor(sourceNode IMPSNNImageNode, descriptor IMPSNNNeuronDescriptor) MPSCNNNeuronNode {
+func NewMPSCNNNeuronNodeWithSourceDescriptor(sourceNode IMPSNNImageNode, descriptor IMPSNNNeuronDescriptor) MPSCNNNeuronNode {
 	rv := objc.Send[objc.ID](objc.ID(getMPSCNNNeuronNodeClass().class), objc.Sel("nodeWithSource:descriptor:"), sourceNode, descriptor)
 	return MPSCNNNeuronNodeFromID(rv)
+}
+
+// Deprecated: Use [NewMPSCNNNeuronNodeWithSourceDescriptor] instead.
+//
+//go:fix inline
+func NewCNNNeuronNodeWithSourceDescriptor(sourceNode IMPSNNImageNode, descriptor IMPSNNNeuronDescriptor) MPSCNNNeuronNode {
+	return NewMPSCNNNeuronNodeWithSourceDescriptor(sourceNode, descriptor)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNNeuronNode/a

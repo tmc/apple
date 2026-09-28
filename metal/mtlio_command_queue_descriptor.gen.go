@@ -163,6 +163,13 @@ func NewMTLIOCommandQueueDescriptor() MTLIOCommandQueueDescriptor {
 	return rv
 }
 
+// Deprecated: Use [NewMTLIOCommandQueueDescriptor] instead.
+//
+//go:fix inline
+func NewIOCommandQueueDescriptor() MTLIOCommandQueueDescriptor {
+	return NewMTLIOCommandQueueDescriptor()
+}
+
 // Configures the priority for a new input/output command queue.
 //
 // See: https://developer.apple.com/documentation/Metal/MTLIOCommandQueueDescriptor/priority

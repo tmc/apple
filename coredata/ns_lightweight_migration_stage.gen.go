@@ -106,6 +106,13 @@ func NewNSLightweightMigrationStage() NSLightweightMigrationStage {
 	return rv
 }
 
+// Deprecated: Use [NewNSLightweightMigrationStage] instead.
+//
+//go:fix inline
+func NewLightweightMigrationStage() NSLightweightMigrationStage {
+	return NewNSLightweightMigrationStage()
+}
+
 // The array of version checksums.
 //
 // # Discussion

@@ -109,6 +109,13 @@ func NewMTLTensorExtents() MTLTensorExtents {
 	return rv
 }
 
+// Deprecated: Use [NewMTLTensorExtents] instead.
+//
+//go:fix inline
+func NewTensorExtents() MTLTensorExtents {
+	return NewMTLTensorExtents()
+}
+
 // Creates an extents object with the rank and values you provide.
 //
 // rank: The number of values in the extents. Pass `0` to create a scalar
@@ -130,10 +137,17 @@ func NewMTLTensorExtents() MTLTensorExtents {
 // See: https://developer.apple.com/documentation/Metal/MTLTensorExtents/initWithRank:values:
 //
 // [MTL_TENSOR_MAX_RANK]: https://developer.apple.com/documentation/Metal/MTL_TENSOR_MAX_RANK
-func NewTensorExtentsWithRankValues(rank uint, values *int) MTLTensorExtents {
+func NewMTLTensorExtentsWithRankValues(rank uint, values *int) MTLTensorExtents {
 	instance := getMTLTensorExtentsClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithRank:values:"), rank, values)
 	return MTLTensorExtentsFromID(rv)
+}
+
+// Deprecated: Use [NewMTLTensorExtentsWithRankValues] instead.
+//
+//go:fix inline
+func NewTensorExtentsWithRankValues(rank uint, values *int) MTLTensorExtents {
+	return NewMTLTensorExtentsWithRankValues(rank, values)
 }
 
 // Returns the value at the specified dimension index.

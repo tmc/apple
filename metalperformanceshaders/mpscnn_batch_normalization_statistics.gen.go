@@ -98,25 +98,53 @@ func NewMPSCNNBatchNormalizationStatistics() MPSCNNBatchNormalizationStatistics 
 	return rv
 }
 
+// Deprecated: Use [NewMPSCNNBatchNormalizationStatistics] instead.
+//
+//go:fix inline
+func NewCNNBatchNormalizationStatistics() MPSCNNBatchNormalizationStatistics {
+	return NewMPSCNNBatchNormalizationStatistics()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
-func NewCNNBatchNormalizationStatisticsWithCoder(aDecoder foundation.INSCoder) MPSCNNBatchNormalizationStatistics {
+func NewMPSCNNBatchNormalizationStatisticsWithCoder(aDecoder foundation.INSCoder) MPSCNNBatchNormalizationStatistics {
 	instance := getMPSCNNBatchNormalizationStatisticsClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), aDecoder)
 	return MPSCNNBatchNormalizationStatisticsFromID(rv)
 }
 
+// Deprecated: Use [NewMPSCNNBatchNormalizationStatisticsWithCoder] instead.
+//
+//go:fix inline
+func NewCNNBatchNormalizationStatisticsWithCoder(aDecoder foundation.INSCoder) MPSCNNBatchNormalizationStatistics {
+	return NewMPSCNNBatchNormalizationStatisticsWithCoder(aDecoder)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNBatchNormalizationStatistics/init(coder:device:)
-func NewCNNBatchNormalizationStatisticsWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNBatchNormalizationStatistics {
+func NewMPSCNNBatchNormalizationStatisticsWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNBatchNormalizationStatistics {
 	instance := getMPSCNNBatchNormalizationStatisticsClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:device:"), aDecoder, device)
 	return MPSCNNBatchNormalizationStatisticsFromID(rv)
 }
 
+// Deprecated: Use [NewMPSCNNBatchNormalizationStatisticsWithCoderDevice] instead.
+//
+//go:fix inline
+func NewCNNBatchNormalizationStatisticsWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNBatchNormalizationStatistics {
+	return NewMPSCNNBatchNormalizationStatisticsWithCoderDevice(aDecoder, device)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNBatchNormalizationStatistics/init(device:)
-func NewCNNBatchNormalizationStatisticsWithDevice(device metal.MTLDevice) MPSCNNBatchNormalizationStatistics {
+func NewMPSCNNBatchNormalizationStatisticsWithDevice(device metal.MTLDevice) MPSCNNBatchNormalizationStatistics {
 	instance := getMPSCNNBatchNormalizationStatisticsClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:"), device)
 	return MPSCNNBatchNormalizationStatisticsFromID(rv)
+}
+
+// Deprecated: Use [NewMPSCNNBatchNormalizationStatisticsWithDevice] instead.
+//
+//go:fix inline
+func NewCNNBatchNormalizationStatisticsWithDevice(device metal.MTLDevice) MPSCNNBatchNormalizationStatistics {
+	return NewMPSCNNBatchNormalizationStatisticsWithDevice(device)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNBatchNormalizationStatistics/encodeBatch(to:sourceImages:batchNormalizationState:)

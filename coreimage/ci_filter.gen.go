@@ -5,6 +5,7 @@ package coreimage
 import (
 	"sync"
 
+	"github.com/tmc/apple/corevideo"
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
@@ -251,11 +252,157 @@ func NewCIFilter() CIFilter {
 	return rv
 }
 
+// Deprecated: Use [NewCIFilter] instead.
+//
+//go:fix inline
+func NewFilter() CIFilter {
+	return NewCIFilter()
+}
+
+// Creates a filter from a Core Video pixel buffer.
+//
+// pixelBuffer: CVPixelBufferRef with one of the following RAW pixel format types:
+//
+// [kCVPixelFormatType_14Bayer_GRBG]
+//
+// [kCVPixelFormatType_14Bayer_RGGB]
+//
+// [kCVPixelFormatType_14Bayer_BGGR]
+//
+// [kCVPixelFormatType_14Bayer_GBRG]
+//
+// properties: A properties dictionary. Defines the properties of the pixel buffer.
+//
+// options: An options dictionary. You can pass any of the keys defined in [RAW Image
+// Options].
+//
+// # Return Value
+//
+// A [CIFilter] object.
+//
+// # Discussion
+//
+// The first step when working with RAW images in Core Image is to process the
+// image using either [CIRAWFilterClass.FilterWithImageDataOptions] or
+// [CIRAWFilterClass.FilterWithImageURLOptions]. These initializers create a
+// [CIFilter] object with an [CIFilter.OutputImage] which is a [CIImage]
+// representation of the supplied RAW image.
+//
+// See: https://developer.apple.com/documentation/CoreImage/CIFilter-swift.class/init(CVPixelBuffer:properties:options:)
+//
+// [kCVPixelFormatType_14Bayer_BGGR]: https://developer.apple.com/documentation/CoreVideo/kCVPixelFormatType_14Bayer_BGGR
+// [kCVPixelFormatType_14Bayer_GBRG]: https://developer.apple.com/documentation/CoreVideo/kCVPixelFormatType_14Bayer_GBRG
+// [kCVPixelFormatType_14Bayer_GRBG]: https://developer.apple.com/documentation/CoreVideo/kCVPixelFormatType_14Bayer_GRBG
+// [kCVPixelFormatType_14Bayer_RGGB]: https://developer.apple.com/documentation/CoreVideo/kCVPixelFormatType_14Bayer_RGGB
+// [RAW Image Options]: https://developer.apple.com/documentation/CoreImage/raw-image-options
+func NewCIFilterWithCVPixelBufferPropertiesOptions(pixelBuffer corevideo.CVImageBufferRef, properties foundation.INSDictionary, options foundation.INSDictionary) CIFilter {
+	rv := objc.Send[objc.ID](objc.ID(getCIFilterClass().class), objc.Sel("filterWithCVPixelBuffer:properties:options:"), pixelBuffer, properties, options)
+	return CIFilterFromID(rv)
+}
+
+// Deprecated: Use [NewCIFilterWithCVPixelBufferPropertiesOptions] instead.
+//
+//go:fix inline
+func NewFilterWithCVPixelBufferPropertiesOptions(pixelBuffer corevideo.CVImageBufferRef, properties foundation.INSDictionary, options foundation.INSDictionary) CIFilter {
+	return NewCIFilterWithCVPixelBufferPropertiesOptions(pixelBuffer, properties, options)
+}
+
 // See: https://developer.apple.com/documentation/CoreImage/CIFilter-swift.class/init(coder:)
-func NewFilterWithCoder(coder foundation.INSCoder) CIFilter {
+func NewCIFilterWithCoder(coder foundation.INSCoder) CIFilter {
 	instance := getCIFilterClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return CIFilterFromID(rv)
+}
+
+// Deprecated: Use [NewCIFilterWithCoder] instead.
+//
+//go:fix inline
+func NewFilterWithCoder(coder foundation.INSCoder) CIFilter {
+	return NewCIFilterWithCoder(coder)
+}
+
+// Creates a filter that allows the processing of RAW images.
+//
+// data: The RAW image data to initialize the object with.
+//
+// options: An options dictionary.
+//
+// # Return Value
+//
+// A [CIFilter] object.
+//
+// # Discussion
+//
+// You can pass any of the keys defined in [RAW Image Options] along with the
+// appropriate value in `options`. You should provide a source type identifier
+// hint key ([kCGImageSourceTypeIdentifierHint]) and the appropriate source
+// type value to help the decoder determine the file type. Otherwise it’s
+// possible to obtain incorrect results.
+//
+// The first step when working with RAW images in Core Image is to process the
+// image using either [CIRAWFilterClass.FilterWithImageDataOptions] or
+// [CIRAWFilterClass.FilterWithImageURLOptions]. These initializers create a
+// [CIFilter] object with an [CIFilter.OutputImage] which is a [CIImage]
+// representation of the supplied RAW image. You can process After calling
+// this method, the [CIFilter] object returns a [CIImage] object that’s
+// properly processed similar to images retrieved using the `outputImage` key.
+//
+// See: https://developer.apple.com/documentation/CoreImage/CIFilter-swift.class/init(imageData:options:)
+//
+// [RAW Image Options]: https://developer.apple.com/documentation/CoreImage/raw-image-options
+// [kCGImageSourceTypeIdentifierHint]: https://developer.apple.com/documentation/ImageIO/kCGImageSourceTypeIdentifierHint
+func NewCIFilterWithImageDataOptions(data foundation.NSData, options foundation.INSDictionary) CIFilter {
+	rv := objc.Send[objc.ID](objc.ID(getCIFilterClass().class), objc.Sel("filterWithImageData:options:"), data, options)
+	return CIFilterFromID(rv)
+}
+
+// Deprecated: Use [NewCIFilterWithImageDataOptions] instead.
+//
+//go:fix inline
+func NewFilterWithImageDataOptions(data foundation.NSData, options foundation.INSDictionary) CIFilter {
+	return NewCIFilterWithImageDataOptions(data, options)
+}
+
+// Creates a filter that allows the processing of RAW images.
+//
+// url: The location of a RAW image file.
+//
+// options: An options dictionary. You can pass any of the keys defined in [RAW Image
+// Options].
+//
+// # Return Value
+//
+// A [CIFilter] object.
+//
+// # Discussion
+//
+// The first step when working with RAW images in Core Image is to process the
+// image using either [CIRAWFilterClass.FilterWithImageDataOptions] or
+// [CIRAWFilterClass.FilterWithImageURLOptions]. These initializers create a
+// [CIFilter] object with an [CIFilter.OutputImage] which is a [CIImage]
+// representation of the supplied RAW image.
+//
+// The newly created filter object allows you fine control over the image
+// processing that isn’t available when working with processed images such a
+// JPEG. The following listing shows how to create a Core Image filter based
+// on a URL named `imageURL`. The image is processed so that its neutral
+// temperature is set to 2,000 Kelvin (giving a blue tint) and its baseline
+// exposure doubled. Finally, a Core Image vignette filter is applied to the
+// processed image in the same way it would be with any other source image:
+//
+// See: https://developer.apple.com/documentation/CoreImage/CIFilter-swift.class/init(imageURL:options:)
+//
+// [RAW Image Options]: https://developer.apple.com/documentation/CoreImage/raw-image-options
+func NewCIFilterWithImageURLOptions(url foundation.NSURL, options foundation.INSDictionary) CIFilter {
+	rv := objc.Send[objc.ID](objc.ID(getCIFilterClass().class), objc.Sel("filterWithImageURL:options:"), url, options)
+	return CIFilterFromID(rv)
+}
+
+// Deprecated: Use [NewCIFilterWithImageURLOptions] instead.
+//
+//go:fix inline
+func NewFilterWithImageURLOptions(url foundation.NSURL, options foundation.INSDictionary) CIFilter {
+	return NewCIFilterWithImageURLOptions(url, options)
 }
 
 // Creates a [CIFilter] object for a specific kind of filter.
@@ -279,9 +426,16 @@ func NewFilterWithCoder(coder foundation.INSCoder) CIFilter {
 // See: https://developer.apple.com/documentation/CoreImage/CIFilter-swift.class/init(name:)
 //
 // [setValue(_:forKey:)]: https://developer.apple.com/documentation/ObjectiveC/NSObject-swift.class/setValue(_:forKey:)
-func NewFilterWithName(name string) CIFilter {
+func NewCIFilterWithName(name string) CIFilter {
 	rv := objc.Send[objc.ID](objc.ID(getCIFilterClass().class), objc.Sel("filterWithName:"), objc.String(name))
 	return CIFilterFromID(rv)
+}
+
+// Deprecated: Use [NewCIFilterWithName] instead.
+//
+//go:fix inline
+func NewFilterWithName(name string) CIFilter {
+	return NewCIFilterWithName(name)
 }
 
 // Creates a [CIFilter] object for a specific kind of filter and initializes
@@ -309,9 +463,16 @@ func NewFilterWithName(name string) CIFilter {
 // See: https://developer.apple.com/documentation/CoreImage/CIFilter-swift.class/init(name:withInputParameters:)
 //
 // [Core Image Filter Reference]: https://developer.apple.com/library/archive/documentation/GraphicsImaging/Reference/CoreImageFilterReference/index.html#//apple_ref/doc/uid/TP40004346
-func NewFilterWithNameWithInputParameters(name string, params foundation.INSDictionary) CIFilter {
+func NewCIFilterWithNameWithInputParameters(name string, params foundation.INSDictionary) CIFilter {
 	rv := objc.Send[objc.ID](objc.ID(getCIFilterClass().class), objc.Sel("filterWithName:withInputParameters:"), objc.String(name), params)
 	return CIFilterFromID(rv)
+}
+
+// Deprecated: Use [NewCIFilterWithNameWithInputParameters] instead.
+//
+//go:fix inline
+func NewFilterWithNameWithInputParameters(name string, params foundation.INSDictionary) CIFilter {
+	return NewCIFilterWithNameWithInputParameters(name, params)
 }
 
 // Sets all input values for a filter to default values.

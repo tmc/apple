@@ -119,7 +119,6 @@ import (
 // shared cache as bundles.
 var frameworkPaths = []string{
 	"/System/Library/Frameworks/QuartzCore.framework/QuartzCore",
-	"/usr/lib/libQuartzCore.dylib",
 }
 
 // frameworkHandle is the handle to the loaded framework.

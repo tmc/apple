@@ -244,7 +244,6 @@ import (
 // shared cache as bundles.
 var frameworkPaths = []string{
 	"/System/Library/Frameworks/Accelerate.framework/Accelerate",
-	"/usr/lib/libAccelerate.dylib",
 }
 
 // frameworkHandle is the handle to the loaded framework.

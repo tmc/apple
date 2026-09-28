@@ -4,6 +4,7 @@ package metalperformanceshaders
 
 import (
 	"sync"
+	"unsafe"
 
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/metal"
@@ -198,7 +199,7 @@ type IMPSCNNMultiaryKernel interface {
 	EdgeModeAtIndex(index uint) MPSImageEdgeMode
 	EncodeToCommandBufferSourceImages(commandBuffer metal.MTLCommandBuffer, sourceImages []MPSImage) IMPSImage
 	EncodeToCommandBufferSourceImagesDestinationImage(commandBuffer metal.MTLCommandBuffer, sourceImages []MPSImage, destinationImage IMPSImage)
-	EncodeToCommandBufferSourceImagesDestinationStateDestinationStateIsTemporary(commandBuffer metal.MTLCommandBuffer, sourceImages []MPSImage, outState IMPSState, isTemporary bool) IMPSImage
+	EncodeToCommandBufferSourceImagesDestinationStateDestinationStateIsTemporary(commandBuffer metal.MTLCommandBuffer, sourceImages []MPSImage, outState *MPSState, isTemporary bool) IMPSImage
 	EncodeBatchToCommandBufferSourceImages(commandBuffer metal.MTLCommandBuffer, sourceImageBatches []foundation.NSArray) MPSImageBatch
 	EncodeBatchToCommandBufferSourceImagesDestinationImages(commandBuffer metal.MTLCommandBuffer, sourceImages []foundation.NSArray, destinationImages MPSImageBatch)
 	EncodeBatchToCommandBufferSourceImagesDestinationStatesDestinationStateIsTemporary(commandBuffer metal.MTLCommandBuffer, sourceImageBatches []foundation.NSArray, outState MPSStateBatch, isTemporary bool) MPSImageBatch
@@ -245,18 +246,39 @@ func NewMPSCNNMultiaryKernel() MPSCNNMultiaryKernel {
 	return rv
 }
 
+// Deprecated: Use [NewMPSCNNMultiaryKernel] instead.
+//
+//go:fix inline
+func NewCNNMultiaryKernel() MPSCNNMultiaryKernel {
+	return NewMPSCNNMultiaryKernel()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
-func NewCNNMultiaryKernelWithCoder(aDecoder foundation.INSCoder) MPSCNNMultiaryKernel {
+func NewMPSCNNMultiaryKernelWithCoder(aDecoder foundation.INSCoder) MPSCNNMultiaryKernel {
 	instance := getMPSCNNMultiaryKernelClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), aDecoder)
 	return MPSCNNMultiaryKernelFromID(rv)
 }
 
+// Deprecated: Use [NewMPSCNNMultiaryKernelWithCoder] instead.
+//
+//go:fix inline
+func NewCNNMultiaryKernelWithCoder(aDecoder foundation.INSCoder) MPSCNNMultiaryKernel {
+	return NewMPSCNNMultiaryKernelWithCoder(aDecoder)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNMultiaryKernel/init(coder:device:)
-func NewCNNMultiaryKernelWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNMultiaryKernel {
+func NewMPSCNNMultiaryKernelWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNMultiaryKernel {
 	instance := getMPSCNNMultiaryKernelClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:device:"), aDecoder, device)
 	return MPSCNNMultiaryKernelFromID(rv)
+}
+
+// Deprecated: Use [NewMPSCNNMultiaryKernelWithCoderDevice] instead.
+//
+//go:fix inline
+func NewCNNMultiaryKernelWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNMultiaryKernel {
+	return NewMPSCNNMultiaryKernelWithCoderDevice(aDecoder, device)
 }
 
 // Initializes a new kernel object.
@@ -274,17 +296,31 @@ func NewCNNMultiaryKernelWithCoderDevice(aDecoder foundation.INSCoder, device me
 // supported.
 //
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(device:)
-func NewCNNMultiaryKernelWithDevice(device metal.MTLDevice) MPSCNNMultiaryKernel {
+func NewMPSCNNMultiaryKernelWithDevice(device metal.MTLDevice) MPSCNNMultiaryKernel {
 	instance := getMPSCNNMultiaryKernelClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:"), device)
 	return MPSCNNMultiaryKernelFromID(rv)
 }
 
+// Deprecated: Use [NewMPSCNNMultiaryKernelWithDevice] instead.
+//
+//go:fix inline
+func NewCNNMultiaryKernelWithDevice(device metal.MTLDevice) MPSCNNMultiaryKernel {
+	return NewMPSCNNMultiaryKernelWithDevice(device)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNMultiaryKernel/init(device:sourceCount:)
-func NewCNNMultiaryKernelWithDeviceSourceCount(device metal.MTLDevice, sourceCount uint) MPSCNNMultiaryKernel {
+func NewMPSCNNMultiaryKernelWithDeviceSourceCount(device metal.MTLDevice, sourceCount uint) MPSCNNMultiaryKernel {
 	instance := getMPSCNNMultiaryKernelClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:sourceCount:"), device, sourceCount)
 	return MPSCNNMultiaryKernelFromID(rv)
+}
+
+// Deprecated: Use [NewMPSCNNMultiaryKernelWithDeviceSourceCount] instead.
+//
+//go:fix inline
+func NewCNNMultiaryKernelWithDeviceSourceCount(device metal.MTLDevice, sourceCount uint) MPSCNNMultiaryKernel {
+	return NewMPSCNNMultiaryKernelWithDeviceSourceCount(device, sourceCount)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNMultiaryKernel/init(device:sourceCount:)
@@ -335,8 +371,8 @@ func (c MPSCNNMultiaryKernel) EncodeToCommandBufferSourceImagesDestinationImage(
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNMultiaryKernel/encode(commandBuffer:sourceImages:destinationState:destinationStateIsTemporary:)
-func (c MPSCNNMultiaryKernel) EncodeToCommandBufferSourceImagesDestinationStateDestinationStateIsTemporary(commandBuffer metal.MTLCommandBuffer, sourceImages []MPSImage, outState IMPSState, isTemporary bool) IMPSImage {
-	rv := objc.Send[objc.ID](c.ID, objc.Sel("encodeToCommandBuffer:sourceImages:destinationState:destinationStateIsTemporary:"), commandBuffer, objectivec.IObjectSliceToNSArray(sourceImages), outState, isTemporary)
+func (c MPSCNNMultiaryKernel) EncodeToCommandBufferSourceImagesDestinationStateDestinationStateIsTemporary(commandBuffer metal.MTLCommandBuffer, sourceImages []MPSImage, outState *MPSState, isTemporary bool) IMPSImage {
+	rv := objc.Send[objc.ID](c.ID, objc.Sel("encodeToCommandBuffer:sourceImages:destinationState:destinationStateIsTemporary:"), commandBuffer, objectivec.IObjectSliceToNSArray(sourceImages), unsafe.Pointer(outState), isTemporary)
 	return MPSImageFromID(rv)
 }
 

@@ -202,25 +202,53 @@ func NewMPSSVGF() MPSSVGF {
 	return rv
 }
 
+// Deprecated: Use [NewMPSSVGF] instead.
+//
+//go:fix inline
+func NewSVGF() MPSSVGF {
+	return NewMPSSVGF()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
-func NewSVGFWithCoder(aDecoder foundation.INSCoder) MPSSVGF {
+func NewMPSSVGFWithCoder(aDecoder foundation.INSCoder) MPSSVGF {
 	instance := getMPSSVGFClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), aDecoder)
 	return MPSSVGFFromID(rv)
 }
 
+// Deprecated: Use [NewMPSSVGFWithCoder] instead.
+//
+//go:fix inline
+func NewSVGFWithCoder(aDecoder foundation.INSCoder) MPSSVGF {
+	return NewMPSSVGFWithCoder(aDecoder)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSSVGF/init(coder:device:)
-func NewSVGFWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSSVGF {
+func NewMPSSVGFWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSSVGF {
 	instance := getMPSSVGFClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:device:"), aDecoder, device)
 	return MPSSVGFFromID(rv)
 }
 
+// Deprecated: Use [NewMPSSVGFWithCoderDevice] instead.
+//
+//go:fix inline
+func NewSVGFWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSSVGF {
+	return NewMPSSVGFWithCoderDevice(aDecoder, device)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSSVGF/init(device:)
-func NewSVGFWithDevice(device metal.MTLDevice) MPSSVGF {
+func NewMPSSVGFWithDevice(device metal.MTLDevice) MPSSVGF {
 	instance := getMPSSVGFClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:"), device)
 	return MPSSVGFFromID(rv)
+}
+
+// Deprecated: Use [NewMPSSVGFWithDevice] instead.
+//
+//go:fix inline
+func NewSVGFWithDevice(device metal.MTLDevice) MPSSVGF {
+	return NewMPSSVGFWithDevice(device)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSSVGF/encodeBilateralFilter(to:stepDistance:sourceTexture:destinationTexture:depthNormalTexture:)

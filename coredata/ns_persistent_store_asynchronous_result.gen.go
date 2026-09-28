@@ -119,6 +119,13 @@ func NewNSPersistentStoreAsynchronousResult() NSPersistentStoreAsynchronousResul
 	return rv
 }
 
+// Deprecated: Use [NewNSPersistentStoreAsynchronousResult] instead.
+//
+//go:fix inline
+func NewPersistentStoreAsynchronousResult() NSPersistentStoreAsynchronousResult {
+	return NewNSPersistentStoreAsynchronousResult()
+}
+
 // Cancels the asynchronous fetch request.
 //
 // See: https://developer.apple.com/documentation/CoreData/NSPersistentStoreAsynchronousResult/cancel()

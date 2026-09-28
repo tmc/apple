@@ -143,25 +143,53 @@ func NewMPSMatrixNeuron() MPSMatrixNeuron {
 	return rv
 }
 
+// Deprecated: Use [NewMPSMatrixNeuron] instead.
+//
+//go:fix inline
+func NewMatrixNeuron() MPSMatrixNeuron {
+	return NewMPSMatrixNeuron()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
-func NewMatrixNeuronWithCoder(aDecoder foundation.INSCoder) MPSMatrixNeuron {
+func NewMPSMatrixNeuronWithCoder(aDecoder foundation.INSCoder) MPSMatrixNeuron {
 	instance := getMPSMatrixNeuronClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), aDecoder)
 	return MPSMatrixNeuronFromID(rv)
 }
 
+// Deprecated: Use [NewMPSMatrixNeuronWithCoder] instead.
+//
+//go:fix inline
+func NewMatrixNeuronWithCoder(aDecoder foundation.INSCoder) MPSMatrixNeuron {
+	return NewMPSMatrixNeuronWithCoder(aDecoder)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSMatrixNeuron/init(coder:device:)
-func NewMatrixNeuronWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSMatrixNeuron {
+func NewMPSMatrixNeuronWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSMatrixNeuron {
 	instance := getMPSMatrixNeuronClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:device:"), aDecoder, device)
 	return MPSMatrixNeuronFromID(rv)
 }
 
+// Deprecated: Use [NewMPSMatrixNeuronWithCoderDevice] instead.
+//
+//go:fix inline
+func NewMatrixNeuronWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSMatrixNeuron {
+	return NewMPSMatrixNeuronWithCoderDevice(aDecoder, device)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSMatrixNeuron/init(device:)
-func NewMatrixNeuronWithDevice(device metal.MTLDevice) MPSMatrixNeuron {
+func NewMPSMatrixNeuronWithDevice(device metal.MTLDevice) MPSMatrixNeuron {
 	instance := getMPSMatrixNeuronClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:"), device)
 	return MPSMatrixNeuronFromID(rv)
+}
+
+// Deprecated: Use [NewMPSMatrixNeuronWithDevice] instead.
+//
+//go:fix inline
+func NewMatrixNeuronWithDevice(device metal.MTLDevice) MPSMatrixNeuron {
+	return NewMPSMatrixNeuronWithDevice(device)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSMatrixNeuron/encode(commandBuffer:inputMatrix:biasVector:resultMatrix:)

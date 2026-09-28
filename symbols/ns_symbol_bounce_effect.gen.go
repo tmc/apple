@@ -109,6 +109,13 @@ func NewNSSymbolBounceEffect() NSSymbolBounceEffect {
 	return rv
 }
 
+// Deprecated: Use [NewNSSymbolBounceEffect] instead.
+//
+//go:fix inline
+func NewSymbolBounceEffect() NSSymbolBounceEffect {
+	return NewNSSymbolBounceEffect()
+}
+
 // An effect that bounces each layer separately.
 //
 // # Return Value

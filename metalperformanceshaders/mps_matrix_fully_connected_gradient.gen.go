@@ -134,25 +134,53 @@ func NewMPSMatrixFullyConnectedGradient() MPSMatrixFullyConnectedGradient {
 	return rv
 }
 
+// Deprecated: Use [NewMPSMatrixFullyConnectedGradient] instead.
+//
+//go:fix inline
+func NewMatrixFullyConnectedGradient() MPSMatrixFullyConnectedGradient {
+	return NewMPSMatrixFullyConnectedGradient()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
-func NewMatrixFullyConnectedGradientWithCoder(aDecoder foundation.INSCoder) MPSMatrixFullyConnectedGradient {
+func NewMPSMatrixFullyConnectedGradientWithCoder(aDecoder foundation.INSCoder) MPSMatrixFullyConnectedGradient {
 	instance := getMPSMatrixFullyConnectedGradientClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), aDecoder)
 	return MPSMatrixFullyConnectedGradientFromID(rv)
 }
 
+// Deprecated: Use [NewMPSMatrixFullyConnectedGradientWithCoder] instead.
+//
+//go:fix inline
+func NewMatrixFullyConnectedGradientWithCoder(aDecoder foundation.INSCoder) MPSMatrixFullyConnectedGradient {
+	return NewMPSMatrixFullyConnectedGradientWithCoder(aDecoder)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSMatrixFullyConnectedGradient/init(coder:device:)
-func NewMatrixFullyConnectedGradientWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSMatrixFullyConnectedGradient {
+func NewMPSMatrixFullyConnectedGradientWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSMatrixFullyConnectedGradient {
 	instance := getMPSMatrixFullyConnectedGradientClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:device:"), aDecoder, device)
 	return MPSMatrixFullyConnectedGradientFromID(rv)
 }
 
+// Deprecated: Use [NewMPSMatrixFullyConnectedGradientWithCoderDevice] instead.
+//
+//go:fix inline
+func NewMatrixFullyConnectedGradientWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSMatrixFullyConnectedGradient {
+	return NewMPSMatrixFullyConnectedGradientWithCoderDevice(aDecoder, device)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSMatrixFullyConnectedGradient/init(device:)
-func NewMatrixFullyConnectedGradientWithDevice(device metal.MTLDevice) MPSMatrixFullyConnectedGradient {
+func NewMPSMatrixFullyConnectedGradientWithDevice(device metal.MTLDevice) MPSMatrixFullyConnectedGradient {
 	instance := getMPSMatrixFullyConnectedGradientClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:"), device)
 	return MPSMatrixFullyConnectedGradientFromID(rv)
+}
+
+// Deprecated: Use [NewMPSMatrixFullyConnectedGradientWithDevice] instead.
+//
+//go:fix inline
+func NewMatrixFullyConnectedGradientWithDevice(device metal.MTLDevice) MPSMatrixFullyConnectedGradient {
+	return NewMPSMatrixFullyConnectedGradientWithDevice(device)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSMatrixFullyConnectedGradient/encodeForData(to:gradientMatrix:weightMatrix:resultGradientForDataMatrix:)

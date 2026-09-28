@@ -86,23 +86,51 @@ func NewMPSNNReduceRowMin() MPSNNReduceRowMin {
 	return rv
 }
 
+// Deprecated: Use [NewMPSNNReduceRowMin] instead.
+//
+//go:fix inline
+func NewReduceRowMin() MPSNNReduceRowMin {
+	return NewMPSNNReduceRowMin()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
-func NewReduceRowMinWithCoder(aDecoder foundation.INSCoder) MPSNNReduceRowMin {
+func NewMPSNNReduceRowMinWithCoder(aDecoder foundation.INSCoder) MPSNNReduceRowMin {
 	instance := getMPSNNReduceRowMinClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), aDecoder)
 	return MPSNNReduceRowMinFromID(rv)
 }
 
+// Deprecated: Use [NewMPSNNReduceRowMinWithCoder] instead.
+//
+//go:fix inline
+func NewReduceRowMinWithCoder(aDecoder foundation.INSCoder) MPSNNReduceRowMin {
+	return NewMPSNNReduceRowMinWithCoder(aDecoder)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNReduceRowMin/init(coder:device:)
-func NewReduceRowMinWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSNNReduceRowMin {
+func NewMPSNNReduceRowMinWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSNNReduceRowMin {
 	instance := getMPSNNReduceRowMinClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:device:"), aDecoder, device)
 	return MPSNNReduceRowMinFromID(rv)
 }
 
+// Deprecated: Use [NewMPSNNReduceRowMinWithCoderDevice] instead.
+//
+//go:fix inline
+func NewReduceRowMinWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSNNReduceRowMin {
+	return NewMPSNNReduceRowMinWithCoderDevice(aDecoder, device)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNReduceRowMin/init(device:)
-func NewReduceRowMinWithDevice(device metal.MTLDevice) MPSNNReduceRowMin {
+func NewMPSNNReduceRowMinWithDevice(device metal.MTLDevice) MPSNNReduceRowMin {
 	instance := getMPSNNReduceRowMinClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:"), device)
 	return MPSNNReduceRowMinFromID(rv)
+}
+
+// Deprecated: Use [NewMPSNNReduceRowMinWithDevice] instead.
+//
+//go:fix inline
+func NewReduceRowMinWithDevice(device metal.MTLDevice) MPSNNReduceRowMin {
+	return NewMPSNNReduceRowMinWithDevice(device)
 }

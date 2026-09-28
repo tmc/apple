@@ -86,37 +86,79 @@ func NewMPSCNNPoolingL2NormGradient() MPSCNNPoolingL2NormGradient {
 	return rv
 }
 
+// Deprecated: Use [NewMPSCNNPoolingL2NormGradient] instead.
+//
+//go:fix inline
+func NewCNNPoolingL2NormGradient() MPSCNNPoolingL2NormGradient {
+	return NewMPSCNNPoolingL2NormGradient()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
-func NewCNNPoolingL2NormGradientWithCoder(aDecoder foundation.INSCoder) MPSCNNPoolingL2NormGradient {
+func NewMPSCNNPoolingL2NormGradientWithCoder(aDecoder foundation.INSCoder) MPSCNNPoolingL2NormGradient {
 	instance := getMPSCNNPoolingL2NormGradientClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), aDecoder)
 	return MPSCNNPoolingL2NormGradientFromID(rv)
 }
 
+// Deprecated: Use [NewMPSCNNPoolingL2NormGradientWithCoder] instead.
+//
+//go:fix inline
+func NewCNNPoolingL2NormGradientWithCoder(aDecoder foundation.INSCoder) MPSCNNPoolingL2NormGradient {
+	return NewMPSCNNPoolingL2NormGradientWithCoder(aDecoder)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNPoolingL2NormGradient/init(coder:device:)
-func NewCNNPoolingL2NormGradientWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNPoolingL2NormGradient {
+func NewMPSCNNPoolingL2NormGradientWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNPoolingL2NormGradient {
 	instance := getMPSCNNPoolingL2NormGradientClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:device:"), aDecoder, device)
 	return MPSCNNPoolingL2NormGradientFromID(rv)
 }
 
+// Deprecated: Use [NewMPSCNNPoolingL2NormGradientWithCoderDevice] instead.
+//
+//go:fix inline
+func NewCNNPoolingL2NormGradientWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNPoolingL2NormGradient {
+	return NewMPSCNNPoolingL2NormGradientWithCoderDevice(aDecoder, device)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNGradientKernel/init(device:)
-func NewCNNPoolingL2NormGradientWithDevice(device metal.MTLDevice) MPSCNNPoolingL2NormGradient {
+func NewMPSCNNPoolingL2NormGradientWithDevice(device metal.MTLDevice) MPSCNNPoolingL2NormGradient {
 	instance := getMPSCNNPoolingL2NormGradientClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:"), device)
 	return MPSCNNPoolingL2NormGradientFromID(rv)
 }
 
+// Deprecated: Use [NewMPSCNNPoolingL2NormGradientWithDevice] instead.
+//
+//go:fix inline
+func NewCNNPoolingL2NormGradientWithDevice(device metal.MTLDevice) MPSCNNPoolingL2NormGradient {
+	return NewMPSCNNPoolingL2NormGradientWithDevice(device)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNPoolingGradient/init(device:kernelWidth:kernelHeight:)
-func NewCNNPoolingL2NormGradientWithDeviceKernelWidthKernelHeight(device metal.MTLDevice, kernelWidth uint, kernelHeight uint) MPSCNNPoolingL2NormGradient {
+func NewMPSCNNPoolingL2NormGradientWithDeviceKernelWidthKernelHeight(device metal.MTLDevice, kernelWidth uint, kernelHeight uint) MPSCNNPoolingL2NormGradient {
 	instance := getMPSCNNPoolingL2NormGradientClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:kernelWidth:kernelHeight:"), device, kernelWidth, kernelHeight)
 	return MPSCNNPoolingL2NormGradientFromID(rv)
 }
 
+// Deprecated: Use [NewMPSCNNPoolingL2NormGradientWithDeviceKernelWidthKernelHeight] instead.
+//
+//go:fix inline
+func NewCNNPoolingL2NormGradientWithDeviceKernelWidthKernelHeight(device metal.MTLDevice, kernelWidth uint, kernelHeight uint) MPSCNNPoolingL2NormGradient {
+	return NewMPSCNNPoolingL2NormGradientWithDeviceKernelWidthKernelHeight(device, kernelWidth, kernelHeight)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNPoolingL2NormGradient/init(device:kernelWidth:kernelHeight:strideInPixelsX:strideInPixelsY:)
-func NewCNNPoolingL2NormGradientWithDeviceKernelWidthKernelHeightStrideInPixelsXStrideInPixelsY(device metal.MTLDevice, kernelWidth uint, kernelHeight uint, strideInPixelsX uint, strideInPixelsY uint) MPSCNNPoolingL2NormGradient {
+func NewMPSCNNPoolingL2NormGradientWithDeviceKernelWidthKernelHeightStrideInPixelsXStrideInPixelsY(device metal.MTLDevice, kernelWidth uint, kernelHeight uint, strideInPixelsX uint, strideInPixelsY uint) MPSCNNPoolingL2NormGradient {
 	instance := getMPSCNNPoolingL2NormGradientClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:kernelWidth:kernelHeight:strideInPixelsX:strideInPixelsY:"), device, kernelWidth, kernelHeight, strideInPixelsX, strideInPixelsY)
 	return MPSCNNPoolingL2NormGradientFromID(rv)
+}
+
+// Deprecated: Use [NewMPSCNNPoolingL2NormGradientWithDeviceKernelWidthKernelHeightStrideInPixelsXStrideInPixelsY] instead.
+//
+//go:fix inline
+func NewCNNPoolingL2NormGradientWithDeviceKernelWidthKernelHeightStrideInPixelsXStrideInPixelsY(device metal.MTLDevice, kernelWidth uint, kernelHeight uint, strideInPixelsX uint, strideInPixelsY uint) MPSCNNPoolingL2NormGradient {
+	return NewMPSCNNPoolingL2NormGradientWithDeviceKernelWidthKernelHeightStrideInPixelsXStrideInPixelsY(device, kernelWidth, kernelHeight, strideInPixelsX, strideInPixelsY)
 }

@@ -196,6 +196,13 @@ func NewMTLAccelerationStructureTriangleGeometryDescriptor() MTLAccelerationStru
 	return rv
 }
 
+// Deprecated: Use [NewMTLAccelerationStructureTriangleGeometryDescriptor] instead.
+//
+//go:fix inline
+func NewAccelerationStructureTriangleGeometryDescriptor() MTLAccelerationStructureTriangleGeometryDescriptor {
+	return NewMTLAccelerationStructureTriangleGeometryDescriptor()
+}
+
 // Creates a new triangle descriptor.
 //
 // See: https://developer.apple.com/documentation/Metal/MTLAccelerationStructureTriangleGeometryDescriptor/descriptor

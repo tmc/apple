@@ -153,6 +153,13 @@ func NewMTLPrimitiveAccelerationStructureDescriptor() MTLPrimitiveAccelerationSt
 	return rv
 }
 
+// Deprecated: Use [NewMTLPrimitiveAccelerationStructureDescriptor] instead.
+//
+//go:fix inline
+func NewPrimitiveAccelerationStructureDescriptor() MTLPrimitiveAccelerationStructureDescriptor {
+	return NewMTLPrimitiveAccelerationStructureDescriptor()
+}
+
 // Creates a new primitive descriptor.
 //
 // See: https://developer.apple.com/documentation/Metal/MTLPrimitiveAccelerationStructureDescriptor/descriptor

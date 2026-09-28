@@ -86,37 +86,79 @@ func NewMPSNNGradientState() MPSNNGradientState {
 	return rv
 }
 
+// Deprecated: Use [NewMPSNNGradientState] instead.
+//
+//go:fix inline
+func NewGradientState() MPSNNGradientState {
+	return NewMPSNNGradientState()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSState/init(device:bufferSize:)
-func NewGradientStateWithDeviceBufferSize(device metal.MTLDevice, bufferSize uintptr) MPSNNGradientState {
+func NewMPSNNGradientStateWithDeviceBufferSize(device metal.MTLDevice, bufferSize uintptr) MPSNNGradientState {
 	instance := getMPSNNGradientStateClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:bufferSize:"), device, bufferSize)
 	return MPSNNGradientStateFromID(rv)
 }
 
+// Deprecated: Use [NewMPSNNGradientStateWithDeviceBufferSize] instead.
+//
+//go:fix inline
+func NewGradientStateWithDeviceBufferSize(device metal.MTLDevice, bufferSize uintptr) MPSNNGradientState {
+	return NewMPSNNGradientStateWithDeviceBufferSize(device, bufferSize)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSState/init(device:resourceList:)
-func NewGradientStateWithDeviceResourceList(device metal.MTLDevice, resourceList IMPSStateResourceList) MPSNNGradientState {
+func NewMPSNNGradientStateWithDeviceResourceList(device metal.MTLDevice, resourceList IMPSStateResourceList) MPSNNGradientState {
 	instance := getMPSNNGradientStateClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:resourceList:"), device, resourceList)
 	return MPSNNGradientStateFromID(rv)
 }
 
+// Deprecated: Use [NewMPSNNGradientStateWithDeviceResourceList] instead.
+//
+//go:fix inline
+func NewGradientStateWithDeviceResourceList(device metal.MTLDevice, resourceList IMPSStateResourceList) MPSNNGradientState {
+	return NewMPSNNGradientStateWithDeviceResourceList(device, resourceList)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSState/init(device:textureDescriptor:)
-func NewGradientStateWithDeviceTextureDescriptor(device metal.MTLDevice, descriptor metal.MTLTextureDescriptor) MPSNNGradientState {
+func NewMPSNNGradientStateWithDeviceTextureDescriptor(device metal.MTLDevice, descriptor metal.MTLTextureDescriptor) MPSNNGradientState {
 	instance := getMPSNNGradientStateClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:textureDescriptor:"), device, descriptor)
 	return MPSNNGradientStateFromID(rv)
 }
 
+// Deprecated: Use [NewMPSNNGradientStateWithDeviceTextureDescriptor] instead.
+//
+//go:fix inline
+func NewGradientStateWithDeviceTextureDescriptor(device metal.MTLDevice, descriptor metal.MTLTextureDescriptor) MPSNNGradientState {
+	return NewMPSNNGradientStateWithDeviceTextureDescriptor(device, descriptor)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSState/init(resource:)
-func NewGradientStateWithResource(resource metal.MTLResource) MPSNNGradientState {
+func NewMPSNNGradientStateWithResource(resource metal.MTLResource) MPSNNGradientState {
 	instance := getMPSNNGradientStateClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithResource:"), resource)
 	return MPSNNGradientStateFromID(rv)
 }
 
+// Deprecated: Use [NewMPSNNGradientStateWithResource] instead.
+//
+//go:fix inline
+func NewGradientStateWithResource(resource metal.MTLResource) MPSNNGradientState {
+	return NewMPSNNGradientStateWithResource(resource)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSState/init(resources:)
-func NewGradientStateWithResources(resources []objectivec.IObject) MPSNNGradientState {
+func NewMPSNNGradientStateWithResources(resources []objectivec.IObject) MPSNNGradientState {
 	instance := getMPSNNGradientStateClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithResources:"), objectivec.IObjectSliceToNSArray(resources))
 	return MPSNNGradientStateFromID(rv)
+}
+
+// Deprecated: Use [NewMPSNNGradientStateWithResources] instead.
+//
+//go:fix inline
+func NewGradientStateWithResources(resources []objectivec.IObject) MPSNNGradientState {
+	return NewMPSNNGradientStateWithResources(resources)
 }

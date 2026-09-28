@@ -45,11 +45,6 @@ type MTLTexture interface {
 	// See: https://developer.apple.com/documentation/Metal/MTLTexture/makeTextureView(pixelFormat:)
 	NewTextureViewWithPixelFormat(pixelFormat MTLPixelFormat) MTLTexture
 
-	// The resource that owns the storage for this texture.
-	//
-	// See: https://developer.apple.com/documentation/Metal/MTLTexture/rootResource
-	RootResource() MTLResource
-
 	// Creates a new texture handle from a shareable texture.
 	//
 	// See: https://developer.apple.com/documentation/Metal/MTLTexture/makeSharedTextureHandle()
@@ -179,6 +174,11 @@ type MTLTexture interface {
 	//
 	// See: https://developer.apple.com/documentation/Metal/MTLTexture/bufferBytesPerRow
 	BufferBytesPerRow() uint
+
+	// The resource that owns the storage for this texture.
+	//
+	// See: https://developer.apple.com/documentation/Metal/MTLTexture/rootResource
+	RootResource() MTLResource
 
 	// The texture on another GPU that the texture was created from, if any.
 	//
@@ -526,14 +526,6 @@ func (o MTLTextureObject) GetBytesBytesPerRowFromRegionMipmapLevel(pixelBytes un
 func (o MTLTextureObject) NewTextureViewWithPixelFormat(pixelFormat MTLPixelFormat) MTLTexture {
 	rv := objc.Send[objc.ID](o.ID, objc.Sel("newTextureViewWithPixelFormat:"), pixelFormat)
 	return MTLTextureObjectFromID(rv)
-}
-
-// The resource that owns the storage for this texture.
-//
-// See: https://developer.apple.com/documentation/Metal/MTLTexture/rootResource
-func (o MTLTextureObject) RootResource() MTLResource {
-	rv := objc.Send[objc.ID](o.ID, objc.Sel("rootResource"))
-	return MTLResourceObjectFromID(rv)
 }
 
 // Creates a new texture handle from a shareable texture.
@@ -1113,6 +1105,22 @@ func (o MTLTextureObject) BufferOffset() uint {
 func (o MTLTextureObject) BufferBytesPerRow() uint {
 	rv := objc.Send[uint](o.ID, objc.Sel("bufferBytesPerRow"))
 	return uint(rv)
+}
+
+// The resource that owns the storage for this texture.
+//
+// # Discussion
+//
+// If the value is `nil`, then this texture image owns its own data.
+// Otherwise, this value is the [MTLResource] instance used to create the
+// texture. For example, it might be a texture that uses the contents of an
+// [MTLBuffer] object or a texture view that reinterprets the contents of
+// another [MTLTexture].
+//
+// See: https://developer.apple.com/documentation/Metal/MTLTexture/rootResource
+func (o MTLTextureObject) RootResource() MTLResource {
+	rv := objc.Send[objc.ID](o.ID, objc.Sel("rootResource"))
+	return MTLResourceObjectFromID(rv)
 }
 
 // The texture on another GPU that the texture was created from, if any.

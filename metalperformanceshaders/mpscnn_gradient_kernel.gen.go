@@ -128,25 +128,53 @@ func NewMPSCNNGradientKernel() MPSCNNGradientKernel {
 	return rv
 }
 
+// Deprecated: Use [NewMPSCNNGradientKernel] instead.
+//
+//go:fix inline
+func NewCNNGradientKernel() MPSCNNGradientKernel {
+	return NewMPSCNNGradientKernel()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
-func NewCNNGradientKernelWithCoder(aDecoder foundation.INSCoder) MPSCNNGradientKernel {
+func NewMPSCNNGradientKernelWithCoder(aDecoder foundation.INSCoder) MPSCNNGradientKernel {
 	instance := getMPSCNNGradientKernelClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), aDecoder)
 	return MPSCNNGradientKernelFromID(rv)
 }
 
+// Deprecated: Use [NewMPSCNNGradientKernelWithCoder] instead.
+//
+//go:fix inline
+func NewCNNGradientKernelWithCoder(aDecoder foundation.INSCoder) MPSCNNGradientKernel {
+	return NewMPSCNNGradientKernelWithCoder(aDecoder)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNGradientKernel/init(coder:device:)
-func NewCNNGradientKernelWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNGradientKernel {
+func NewMPSCNNGradientKernelWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNGradientKernel {
 	instance := getMPSCNNGradientKernelClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:device:"), aDecoder, device)
 	return MPSCNNGradientKernelFromID(rv)
 }
 
+// Deprecated: Use [NewMPSCNNGradientKernelWithCoderDevice] instead.
+//
+//go:fix inline
+func NewCNNGradientKernelWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNGradientKernel {
+	return NewMPSCNNGradientKernelWithCoderDevice(aDecoder, device)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNGradientKernel/init(device:)
-func NewCNNGradientKernelWithDevice(device metal.MTLDevice) MPSCNNGradientKernel {
+func NewMPSCNNGradientKernelWithDevice(device metal.MTLDevice) MPSCNNGradientKernel {
 	instance := getMPSCNNGradientKernelClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:"), device)
 	return MPSCNNGradientKernelFromID(rv)
+}
+
+// Deprecated: Use [NewMPSCNNGradientKernelWithDevice] instead.
+//
+//go:fix inline
+func NewCNNGradientKernelWithDevice(device metal.MTLDevice) MPSCNNGradientKernel {
+	return NewMPSCNNGradientKernelWithDevice(device)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNGradientKernel/encode(commandBuffer:sourceGradient:sourceImage:gradientState:)

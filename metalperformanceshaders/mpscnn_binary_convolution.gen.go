@@ -204,43 +204,85 @@ func NewMPSCNNBinaryConvolution() MPSCNNBinaryConvolution {
 	return rv
 }
 
+// Deprecated: Use [NewMPSCNNBinaryConvolution] instead.
+//
+//go:fix inline
+func NewCNNBinaryConvolution() MPSCNNBinaryConvolution {
+	return NewMPSCNNBinaryConvolution()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
-func NewCNNBinaryConvolutionWithCoder(aDecoder foundation.INSCoder) MPSCNNBinaryConvolution {
+func NewMPSCNNBinaryConvolutionWithCoder(aDecoder foundation.INSCoder) MPSCNNBinaryConvolution {
 	instance := getMPSCNNBinaryConvolutionClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), aDecoder)
 	return MPSCNNBinaryConvolutionFromID(rv)
 }
 
+// Deprecated: Use [NewMPSCNNBinaryConvolutionWithCoder] instead.
+//
+//go:fix inline
+func NewCNNBinaryConvolutionWithCoder(aDecoder foundation.INSCoder) MPSCNNBinaryConvolution {
+	return NewMPSCNNBinaryConvolutionWithCoder(aDecoder)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNBinaryConvolution/init(coder:device:)
-func NewCNNBinaryConvolutionWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNBinaryConvolution {
+func NewMPSCNNBinaryConvolutionWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNBinaryConvolution {
 	instance := getMPSCNNBinaryConvolutionClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:device:"), aDecoder, device)
 	return MPSCNNBinaryConvolutionFromID(rv)
 }
 
+// Deprecated: Use [NewMPSCNNBinaryConvolutionWithCoderDevice] instead.
+//
+//go:fix inline
+func NewCNNBinaryConvolutionWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNBinaryConvolution {
+	return NewMPSCNNBinaryConvolutionWithCoderDevice(aDecoder, device)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNKernel/init(device:)
-func NewCNNBinaryConvolutionWithDevice(device metal.MTLDevice) MPSCNNBinaryConvolution {
+func NewMPSCNNBinaryConvolutionWithDevice(device metal.MTLDevice) MPSCNNBinaryConvolution {
 	instance := getMPSCNNBinaryConvolutionClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:"), device)
 	return MPSCNNBinaryConvolutionFromID(rv)
 }
 
+// Deprecated: Use [NewMPSCNNBinaryConvolutionWithDevice] instead.
+//
+//go:fix inline
+func NewCNNBinaryConvolutionWithDevice(device metal.MTLDevice) MPSCNNBinaryConvolution {
+	return NewMPSCNNBinaryConvolutionWithDevice(device)
+}
+
 // Initializes a binary convolution kernel.
 //
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNBinaryConvolution/init(device:convolutionData:outputBiasTerms:outputScaleTerms:inputBiasTerms:inputScaleTerms:type:flags:)
-func NewCNNBinaryConvolutionWithDeviceConvolutionDataOutputBiasTermsOutputScaleTermsInputBiasTermsInputScaleTermsTypeFlags(device metal.MTLDevice, convolutionData MPSCNNConvolutionDataSource, outputBiasTerms *float32, outputScaleTerms *float32, inputBiasTerms *float32, inputScaleTerms *float32, type_ MPSCNNBinaryConvolutionType, flags MPSCNNBinaryConvolutionFlags) MPSCNNBinaryConvolution {
+func NewMPSCNNBinaryConvolutionWithDeviceConvolutionDataOutputBiasTermsOutputScaleTermsInputBiasTermsInputScaleTermsTypeFlags(device metal.MTLDevice, convolutionData MPSCNNConvolutionDataSource, outputBiasTerms *float32, outputScaleTerms *float32, inputBiasTerms *float32, inputScaleTerms *float32, type_ MPSCNNBinaryConvolutionType, flags MPSCNNBinaryConvolutionFlags) MPSCNNBinaryConvolution {
 	instance := getMPSCNNBinaryConvolutionClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:convolutionData:outputBiasTerms:outputScaleTerms:inputBiasTerms:inputScaleTerms:type:flags:"), device, convolutionData, outputBiasTerms, outputScaleTerms, inputBiasTerms, inputScaleTerms, type_, flags)
 	return MPSCNNBinaryConvolutionFromID(rv)
 }
 
+// Deprecated: Use [NewMPSCNNBinaryConvolutionWithDeviceConvolutionDataOutputBiasTermsOutputScaleTermsInputBiasTermsInputScaleTermsTypeFlags] instead.
+//
+//go:fix inline
+func NewCNNBinaryConvolutionWithDeviceConvolutionDataOutputBiasTermsOutputScaleTermsInputBiasTermsInputScaleTermsTypeFlags(device metal.MTLDevice, convolutionData MPSCNNConvolutionDataSource, outputBiasTerms *float32, outputScaleTerms *float32, inputBiasTerms *float32, inputScaleTerms *float32, type_ MPSCNNBinaryConvolutionType, flags MPSCNNBinaryConvolutionFlags) MPSCNNBinaryConvolution {
+	return NewMPSCNNBinaryConvolutionWithDeviceConvolutionDataOutputBiasTermsOutputScaleTermsInputBiasTermsInputScaleTermsTypeFlags(device, convolutionData, outputBiasTerms, outputScaleTerms, inputBiasTerms, inputScaleTerms, type_, flags)
+}
+
 // Initializes a binary convolution kernel.
 //
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNBinaryConvolution/init(device:convolutionData:scaleValue:type:flags:)
-func NewCNNBinaryConvolutionWithDeviceConvolutionDataScaleValueTypeFlags(device metal.MTLDevice, convolutionData MPSCNNConvolutionDataSource, scaleValue float32, type_ MPSCNNBinaryConvolutionType, flags MPSCNNBinaryConvolutionFlags) MPSCNNBinaryConvolution {
+func NewMPSCNNBinaryConvolutionWithDeviceConvolutionDataScaleValueTypeFlags(device metal.MTLDevice, convolutionData MPSCNNConvolutionDataSource, scaleValue float32, type_ MPSCNNBinaryConvolutionType, flags MPSCNNBinaryConvolutionFlags) MPSCNNBinaryConvolution {
 	instance := getMPSCNNBinaryConvolutionClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:convolutionData:scaleValue:type:flags:"), device, convolutionData, scaleValue, type_, flags)
 	return MPSCNNBinaryConvolutionFromID(rv)
+}
+
+// Deprecated: Use [NewMPSCNNBinaryConvolutionWithDeviceConvolutionDataScaleValueTypeFlags] instead.
+//
+//go:fix inline
+func NewCNNBinaryConvolutionWithDeviceConvolutionDataScaleValueTypeFlags(device metal.MTLDevice, convolutionData MPSCNNConvolutionDataSource, scaleValue float32, type_ MPSCNNBinaryConvolutionType, flags MPSCNNBinaryConvolutionFlags) MPSCNNBinaryConvolution {
+	return NewMPSCNNBinaryConvolutionWithDeviceConvolutionDataScaleValueTypeFlags(device, convolutionData, scaleValue, type_, flags)
 }
 
 // Initializes a binary convolution kernel.

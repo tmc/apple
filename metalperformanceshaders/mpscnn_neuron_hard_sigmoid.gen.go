@@ -92,30 +92,81 @@ func NewMPSCNNNeuronHardSigmoid() MPSCNNNeuronHardSigmoid {
 	return rv
 }
 
+// Deprecated: Use [NewMPSCNNNeuronHardSigmoid] instead.
+//
+//go:fix inline
+func NewCNNNeuronHardSigmoid() MPSCNNNeuronHardSigmoid {
+	return NewMPSCNNNeuronHardSigmoid()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
-func NewCNNNeuronHardSigmoidWithCoder(aDecoder foundation.INSCoder) MPSCNNNeuronHardSigmoid {
+func NewMPSCNNNeuronHardSigmoidWithCoder(aDecoder foundation.INSCoder) MPSCNNNeuronHardSigmoid {
 	instance := getMPSCNNNeuronHardSigmoidClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), aDecoder)
 	return MPSCNNNeuronHardSigmoidFromID(rv)
 }
 
+// Deprecated: Use [NewMPSCNNNeuronHardSigmoidWithCoder] instead.
+//
+//go:fix inline
+func NewCNNNeuronHardSigmoidWithCoder(aDecoder foundation.INSCoder) MPSCNNNeuronHardSigmoid {
+	return NewMPSCNNNeuronHardSigmoidWithCoder(aDecoder)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNNeuron/init(coder:device:)
-func NewCNNNeuronHardSigmoidWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNNeuronHardSigmoid {
+func NewMPSCNNNeuronHardSigmoidWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNNeuronHardSigmoid {
 	instance := getMPSCNNNeuronHardSigmoidClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:device:"), aDecoder, device)
 	return MPSCNNNeuronHardSigmoidFromID(rv)
 }
 
+// Deprecated: Use [NewMPSCNNNeuronHardSigmoidWithCoderDevice] instead.
+//
+//go:fix inline
+func NewCNNNeuronHardSigmoidWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNNeuronHardSigmoid {
+	return NewMPSCNNNeuronHardSigmoidWithCoderDevice(aDecoder, device)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNKernel/init(device:)
-func NewCNNNeuronHardSigmoidWithDevice(device metal.MTLDevice) MPSCNNNeuronHardSigmoid {
+func NewMPSCNNNeuronHardSigmoidWithDevice(device metal.MTLDevice) MPSCNNNeuronHardSigmoid {
 	instance := getMPSCNNNeuronHardSigmoidClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:"), device)
 	return MPSCNNNeuronHardSigmoidFromID(rv)
 }
 
+// Deprecated: Use [NewMPSCNNNeuronHardSigmoidWithDevice] instead.
+//
+//go:fix inline
+func NewCNNNeuronHardSigmoidWithDevice(device metal.MTLDevice) MPSCNNNeuronHardSigmoid {
+	return NewMPSCNNNeuronHardSigmoidWithDevice(device)
+}
+
+// Initializes a hard sigmoid neuron filter.
+//
+// See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNNeuronHardSigmoid/init(device:a:b:)
+func NewMPSCNNNeuronHardSigmoidWithDeviceAB(device metal.MTLDevice, a float32, b float32) MPSCNNNeuronHardSigmoid {
+	instance := getMPSCNNNeuronHardSigmoidClass().Alloc()
+	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:a:b:"), device, a, b)
+	return MPSCNNNeuronHardSigmoidFromID(rv)
+}
+
+// Deprecated: Use [NewMPSCNNNeuronHardSigmoidWithDeviceAB] instead.
+//
+//go:fix inline
+func NewCNNNeuronHardSigmoidWithDeviceAB(device metal.MTLDevice, a float32, b float32) MPSCNNNeuronHardSigmoid {
+	return NewMPSCNNNeuronHardSigmoidWithDeviceAB(device, a, b)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNNeuron/init(device:neuronDescriptor:)
-func NewCNNNeuronHardSigmoidWithDeviceNeuronDescriptor(device metal.MTLDevice, neuronDescriptor IMPSNNNeuronDescriptor) MPSCNNNeuronHardSigmoid {
+func NewMPSCNNNeuronHardSigmoidWithDeviceNeuronDescriptor(device metal.MTLDevice, neuronDescriptor IMPSNNNeuronDescriptor) MPSCNNNeuronHardSigmoid {
 	instance := getMPSCNNNeuronHardSigmoidClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:neuronDescriptor:"), device, neuronDescriptor)
 	return MPSCNNNeuronHardSigmoidFromID(rv)
+}
+
+// Deprecated: Use [NewMPSCNNNeuronHardSigmoidWithDeviceNeuronDescriptor] instead.
+//
+//go:fix inline
+func NewCNNNeuronHardSigmoidWithDeviceNeuronDescriptor(device metal.MTLDevice, neuronDescriptor IMPSNNNeuronDescriptor) MPSCNNNeuronHardSigmoid {
+	return NewMPSCNNNeuronHardSigmoidWithDeviceNeuronDescriptor(device, neuronDescriptor)
 }

@@ -149,25 +149,53 @@ func NewMPSVector() MPSVector {
 	return rv
 }
 
+// Deprecated: Use [NewMPSVector] instead.
+//
+//go:fix inline
+func NewVector() MPSVector {
+	return NewMPSVector()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSVector/init(buffer:descriptor:)
-func NewVectorWithBufferDescriptor(buffer metal.MTLBuffer, descriptor IMPSVectorDescriptor) MPSVector {
+func NewMPSVectorWithBufferDescriptor(buffer metal.MTLBuffer, descriptor IMPSVectorDescriptor) MPSVector {
 	instance := getMPSVectorClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithBuffer:descriptor:"), buffer, descriptor)
 	return MPSVectorFromID(rv)
 }
 
+// Deprecated: Use [NewMPSVectorWithBufferDescriptor] instead.
+//
+//go:fix inline
+func NewVectorWithBufferDescriptor(buffer metal.MTLBuffer, descriptor IMPSVectorDescriptor) MPSVector {
+	return NewMPSVectorWithBufferDescriptor(buffer, descriptor)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSVector/init(buffer:offset:descriptor:)
-func NewVectorWithBufferOffsetDescriptor(buffer metal.MTLBuffer, offset uint, descriptor IMPSVectorDescriptor) MPSVector {
+func NewMPSVectorWithBufferOffsetDescriptor(buffer metal.MTLBuffer, offset uint, descriptor IMPSVectorDescriptor) MPSVector {
 	instance := getMPSVectorClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithBuffer:offset:descriptor:"), buffer, offset, descriptor)
 	return MPSVectorFromID(rv)
 }
 
+// Deprecated: Use [NewMPSVectorWithBufferOffsetDescriptor] instead.
+//
+//go:fix inline
+func NewVectorWithBufferOffsetDescriptor(buffer metal.MTLBuffer, offset uint, descriptor IMPSVectorDescriptor) MPSVector {
+	return NewMPSVectorWithBufferOffsetDescriptor(buffer, offset, descriptor)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSVector/init(device:descriptor:)
-func NewVectorWithDeviceDescriptor(device metal.MTLDevice, descriptor IMPSVectorDescriptor) MPSVector {
+func NewMPSVectorWithDeviceDescriptor(device metal.MTLDevice, descriptor IMPSVectorDescriptor) MPSVector {
 	instance := getMPSVectorClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:descriptor:"), device, descriptor)
 	return MPSVectorFromID(rv)
+}
+
+// Deprecated: Use [NewMPSVectorWithDeviceDescriptor] instead.
+//
+//go:fix inline
+func NewVectorWithDeviceDescriptor(device metal.MTLDevice, descriptor IMPSVectorDescriptor) MPSVector {
+	return NewMPSVectorWithDeviceDescriptor(device, descriptor)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSVector/init(buffer:descriptor:)

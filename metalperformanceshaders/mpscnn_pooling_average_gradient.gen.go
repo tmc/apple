@@ -107,39 +107,81 @@ func NewMPSCNNPoolingAverageGradient() MPSCNNPoolingAverageGradient {
 	return rv
 }
 
+// Deprecated: Use [NewMPSCNNPoolingAverageGradient] instead.
+//
+//go:fix inline
+func NewCNNPoolingAverageGradient() MPSCNNPoolingAverageGradient {
+	return NewMPSCNNPoolingAverageGradient()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
-func NewCNNPoolingAverageGradientWithCoder(aDecoder foundation.INSCoder) MPSCNNPoolingAverageGradient {
+func NewMPSCNNPoolingAverageGradientWithCoder(aDecoder foundation.INSCoder) MPSCNNPoolingAverageGradient {
 	instance := getMPSCNNPoolingAverageGradientClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), aDecoder)
 	return MPSCNNPoolingAverageGradientFromID(rv)
 }
 
+// Deprecated: Use [NewMPSCNNPoolingAverageGradientWithCoder] instead.
+//
+//go:fix inline
+func NewCNNPoolingAverageGradientWithCoder(aDecoder foundation.INSCoder) MPSCNNPoolingAverageGradient {
+	return NewMPSCNNPoolingAverageGradientWithCoder(aDecoder)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNPoolingAverageGradient/init(coder:device:)
-func NewCNNPoolingAverageGradientWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNPoolingAverageGradient {
+func NewMPSCNNPoolingAverageGradientWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNPoolingAverageGradient {
 	instance := getMPSCNNPoolingAverageGradientClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:device:"), aDecoder, device)
 	return MPSCNNPoolingAverageGradientFromID(rv)
 }
 
+// Deprecated: Use [NewMPSCNNPoolingAverageGradientWithCoderDevice] instead.
+//
+//go:fix inline
+func NewCNNPoolingAverageGradientWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNPoolingAverageGradient {
+	return NewMPSCNNPoolingAverageGradientWithCoderDevice(aDecoder, device)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNGradientKernel/init(device:)
-func NewCNNPoolingAverageGradientWithDevice(device metal.MTLDevice) MPSCNNPoolingAverageGradient {
+func NewMPSCNNPoolingAverageGradientWithDevice(device metal.MTLDevice) MPSCNNPoolingAverageGradient {
 	instance := getMPSCNNPoolingAverageGradientClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:"), device)
 	return MPSCNNPoolingAverageGradientFromID(rv)
 }
 
+// Deprecated: Use [NewMPSCNNPoolingAverageGradientWithDevice] instead.
+//
+//go:fix inline
+func NewCNNPoolingAverageGradientWithDevice(device metal.MTLDevice) MPSCNNPoolingAverageGradient {
+	return NewMPSCNNPoolingAverageGradientWithDevice(device)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNPoolingGradient/init(device:kernelWidth:kernelHeight:)
-func NewCNNPoolingAverageGradientWithDeviceKernelWidthKernelHeight(device metal.MTLDevice, kernelWidth uint, kernelHeight uint) MPSCNNPoolingAverageGradient {
+func NewMPSCNNPoolingAverageGradientWithDeviceKernelWidthKernelHeight(device metal.MTLDevice, kernelWidth uint, kernelHeight uint) MPSCNNPoolingAverageGradient {
 	instance := getMPSCNNPoolingAverageGradientClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:kernelWidth:kernelHeight:"), device, kernelWidth, kernelHeight)
 	return MPSCNNPoolingAverageGradientFromID(rv)
 }
 
+// Deprecated: Use [NewMPSCNNPoolingAverageGradientWithDeviceKernelWidthKernelHeight] instead.
+//
+//go:fix inline
+func NewCNNPoolingAverageGradientWithDeviceKernelWidthKernelHeight(device metal.MTLDevice, kernelWidth uint, kernelHeight uint) MPSCNNPoolingAverageGradient {
+	return NewMPSCNNPoolingAverageGradientWithDeviceKernelWidthKernelHeight(device, kernelWidth, kernelHeight)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNPoolingAverageGradient/init(device:kernelWidth:kernelHeight:strideInPixelsX:strideInPixelsY:)
-func NewCNNPoolingAverageGradientWithDeviceKernelWidthKernelHeightStrideInPixelsXStrideInPixelsY(device metal.MTLDevice, kernelWidth uint, kernelHeight uint, strideInPixelsX uint, strideInPixelsY uint) MPSCNNPoolingAverageGradient {
+func NewMPSCNNPoolingAverageGradientWithDeviceKernelWidthKernelHeightStrideInPixelsXStrideInPixelsY(device metal.MTLDevice, kernelWidth uint, kernelHeight uint, strideInPixelsX uint, strideInPixelsY uint) MPSCNNPoolingAverageGradient {
 	instance := getMPSCNNPoolingAverageGradientClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:kernelWidth:kernelHeight:strideInPixelsX:strideInPixelsY:"), device, kernelWidth, kernelHeight, strideInPixelsX, strideInPixelsY)
 	return MPSCNNPoolingAverageGradientFromID(rv)
+}
+
+// Deprecated: Use [NewMPSCNNPoolingAverageGradientWithDeviceKernelWidthKernelHeightStrideInPixelsXStrideInPixelsY] instead.
+//
+//go:fix inline
+func NewCNNPoolingAverageGradientWithDeviceKernelWidthKernelHeightStrideInPixelsXStrideInPixelsY(device metal.MTLDevice, kernelWidth uint, kernelHeight uint, strideInPixelsX uint, strideInPixelsY uint) MPSCNNPoolingAverageGradient {
+	return NewMPSCNNPoolingAverageGradientWithDeviceKernelWidthKernelHeightStrideInPixelsXStrideInPixelsY(device, kernelWidth, kernelHeight, strideInPixelsX, strideInPixelsY)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNPoolingAverageGradient/zeroPadSizeX

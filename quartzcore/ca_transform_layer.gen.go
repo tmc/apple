@@ -123,6 +123,13 @@ func NewCATransformLayer() CATransformLayer {
 	return rv
 }
 
+// Deprecated: Use [NewCATransformLayer] instead.
+//
+//go:fix inline
+func NewTransformLayer() CATransformLayer {
+	return NewCATransformLayer()
+}
+
 // Override to copy or initialize custom fields of the specified layer.
 //
 // layer: The layer from which custom fields should be copied.
@@ -146,8 +153,15 @@ func NewCATransformLayer() CATransformLayer {
 // presentation layer.
 //
 // See: https://developer.apple.com/documentation/QuartzCore/CALayer/init(layer:)
-func NewTransformLayerWithLayer(layer objectivec.IObject) CATransformLayer {
+func NewCATransformLayerWithLayer(layer objectivec.IObject) CATransformLayer {
 	instance := getCATransformLayerClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithLayer:"), layer)
 	return CATransformLayerFromID(rv)
+}
+
+// Deprecated: Use [NewCATransformLayerWithLayer] instead.
+//
+//go:fix inline
+func NewTransformLayerWithLayer(layer objectivec.IObject) CATransformLayer {
+	return NewCATransformLayerWithLayer(layer)
 }

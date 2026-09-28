@@ -130,6 +130,13 @@ func NewIOBluetoothHandsFreeAudioGateway() IOBluetoothHandsFreeAudioGateway {
 	return rv
 }
 
+// Deprecated: Use [NewIOBluetoothHandsFreeAudioGateway] instead.
+//
+//go:fix inline
+func NewBluetoothHandsFreeAudioGateway() IOBluetoothHandsFreeAudioGateway {
+	return NewIOBluetoothHandsFreeAudioGateway()
+}
+
 // Creates an object that controls a connected Bluetooth hands-free phone or
 // headset.
 //
@@ -139,10 +146,17 @@ func NewIOBluetoothHandsFreeAudioGateway() IOBluetoothHandsFreeAudioGateway {
 // protocol.
 //
 // See: https://developer.apple.com/documentation/IOBluetooth/IOBluetoothHandsFreeAudioGateway/init(device:delegate:)
-func NewBluetoothHandsFreeAudioGatewayWithDeviceDelegate(device IIOBluetoothDevice, inDelegate objectivec.IObject) IOBluetoothHandsFreeAudioGateway {
+func NewIOBluetoothHandsFreeAudioGatewayWithDeviceDelegate(device IIOBluetoothDevice, inDelegate objectivec.IObject) IOBluetoothHandsFreeAudioGateway {
 	instance := getIOBluetoothHandsFreeAudioGatewayClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:delegate:"), device, inDelegate)
 	return IOBluetoothHandsFreeAudioGatewayFromID(rv)
+}
+
+// Deprecated: Use [NewIOBluetoothHandsFreeAudioGatewayWithDeviceDelegate] instead.
+//
+//go:fix inline
+func NewBluetoothHandsFreeAudioGatewayWithDeviceDelegate(device IIOBluetoothDevice, inDelegate objectivec.IObject) IOBluetoothHandsFreeAudioGateway {
+	return NewIOBluetoothHandsFreeAudioGatewayWithDeviceDelegate(device, inDelegate)
 }
 
 // Sends a request to the Bluetooth device to show or update a status

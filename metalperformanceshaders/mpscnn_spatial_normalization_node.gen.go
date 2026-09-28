@@ -117,18 +117,39 @@ func NewMPSCNNSpatialNormalizationNode() MPSCNNSpatialNormalizationNode {
 	return rv
 }
 
+// Deprecated: Use [NewMPSCNNSpatialNormalizationNode] instead.
+//
+//go:fix inline
+func NewCNNSpatialNormalizationNode() MPSCNNSpatialNormalizationNode {
+	return NewMPSCNNSpatialNormalizationNode()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNSpatialNormalizationNode/init(source:)
-func NewCNNSpatialNormalizationNodeWithSource(sourceNode IMPSNNImageNode) MPSCNNSpatialNormalizationNode {
+func NewMPSCNNSpatialNormalizationNodeWithSource(sourceNode IMPSNNImageNode) MPSCNNSpatialNormalizationNode {
 	instance := getMPSCNNSpatialNormalizationNodeClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithSource:"), sourceNode)
 	return MPSCNNSpatialNormalizationNodeFromID(rv)
 }
 
+// Deprecated: Use [NewMPSCNNSpatialNormalizationNodeWithSource] instead.
+//
+//go:fix inline
+func NewCNNSpatialNormalizationNodeWithSource(sourceNode IMPSNNImageNode) MPSCNNSpatialNormalizationNode {
+	return NewMPSCNNSpatialNormalizationNodeWithSource(sourceNode)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNSpatialNormalizationNode/init(source:kernelSize:)
-func NewCNNSpatialNormalizationNodeWithSourceKernelSize(sourceNode IMPSNNImageNode, kernelSize uint) MPSCNNSpatialNormalizationNode {
+func NewMPSCNNSpatialNormalizationNodeWithSourceKernelSize(sourceNode IMPSNNImageNode, kernelSize uint) MPSCNNSpatialNormalizationNode {
 	instance := getMPSCNNSpatialNormalizationNodeClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithSource:kernelSize:"), sourceNode, kernelSize)
 	return MPSCNNSpatialNormalizationNodeFromID(rv)
+}
+
+// Deprecated: Use [NewMPSCNNSpatialNormalizationNodeWithSourceKernelSize] instead.
+//
+//go:fix inline
+func NewCNNSpatialNormalizationNodeWithSourceKernelSize(sourceNode IMPSNNImageNode, kernelSize uint) MPSCNNSpatialNormalizationNode {
+	return NewMPSCNNSpatialNormalizationNodeWithSourceKernelSize(sourceNode, kernelSize)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNSpatialNormalizationNode/init(source:kernelSize:)

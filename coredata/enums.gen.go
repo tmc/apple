@@ -735,17 +735,18 @@ func (e NSPersistentStoreRequestType) String() string {
 	}
 }
 
+// Deprecated: Deprecated since macOS 10.12. Please see the release notes and Core Data documentation.
 // See: https://developer.apple.com/documentation/CoreData/NSPersistentStoreUbiquitousTransitionType
 type NSPersistentStoreUbiquitousTransitionType uint
 
 const (
-	// NSPersistentStoreUbiquitousTransitionTypeAccountAdded: This value indicates that a new iCloud account is available, and the persistent store in use will or did transition to the new account.
+	// Deprecated.
 	NSPersistentStoreUbiquitousTransitionTypeAccountAdded NSPersistentStoreUbiquitousTransitionType = 1
-	// NSPersistentStoreUbiquitousTransitionTypeAccountRemoved: This value indicates that no iCloud account is available, and the persistent store in use will or did transition to the “local” store.
+	// Deprecated.
 	NSPersistentStoreUbiquitousTransitionTypeAccountRemoved NSPersistentStoreUbiquitousTransitionType = 2
-	// NSPersistentStoreUbiquitousTransitionTypeContentRemoved: This value indicates that the user has wiped the contents of the iCloud account, usually using Delete All from Documents & Data in Settings.
+	// Deprecated.
 	NSPersistentStoreUbiquitousTransitionTypeContentRemoved NSPersistentStoreUbiquitousTransitionType = 3
-	// NSPersistentStoreUbiquitousTransitionTypeInitialImportCompleted: This value indicates that the Core Data integration has finished building a store file that is consistent with the contents of the iCloud account, and is ready to replace the fallback store with that file.
+	// Deprecated.
 	NSPersistentStoreUbiquitousTransitionTypeInitialImportCompleted NSPersistentStoreUbiquitousTransitionType = 4
 )
 

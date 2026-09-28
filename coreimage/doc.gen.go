@@ -172,7 +172,6 @@ import (
 // shared cache as bundles.
 var frameworkPaths = []string{
 	"/System/Library/Frameworks/CoreImage.framework/CoreImage",
-	"/usr/lib/libCoreImage.dylib",
 }
 
 // frameworkHandle is the handle to the loaded framework.

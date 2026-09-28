@@ -88,23 +88,51 @@ func NewMPSNNReduceColumnMin() MPSNNReduceColumnMin {
 	return rv
 }
 
+// Deprecated: Use [NewMPSNNReduceColumnMin] instead.
+//
+//go:fix inline
+func NewReduceColumnMin() MPSNNReduceColumnMin {
+	return NewMPSNNReduceColumnMin()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
-func NewReduceColumnMinWithCoder(aDecoder foundation.INSCoder) MPSNNReduceColumnMin {
+func NewMPSNNReduceColumnMinWithCoder(aDecoder foundation.INSCoder) MPSNNReduceColumnMin {
 	instance := getMPSNNReduceColumnMinClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), aDecoder)
 	return MPSNNReduceColumnMinFromID(rv)
 }
 
+// Deprecated: Use [NewMPSNNReduceColumnMinWithCoder] instead.
+//
+//go:fix inline
+func NewReduceColumnMinWithCoder(aDecoder foundation.INSCoder) MPSNNReduceColumnMin {
+	return NewMPSNNReduceColumnMinWithCoder(aDecoder)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNReduceColumnMin/init(coder:device:)
-func NewReduceColumnMinWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSNNReduceColumnMin {
+func NewMPSNNReduceColumnMinWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSNNReduceColumnMin {
 	instance := getMPSNNReduceColumnMinClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:device:"), aDecoder, device)
 	return MPSNNReduceColumnMinFromID(rv)
 }
 
+// Deprecated: Use [NewMPSNNReduceColumnMinWithCoderDevice] instead.
+//
+//go:fix inline
+func NewReduceColumnMinWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSNNReduceColumnMin {
+	return NewMPSNNReduceColumnMinWithCoderDevice(aDecoder, device)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNReduceColumnMin/init(device:)
-func NewReduceColumnMinWithDevice(device metal.MTLDevice) MPSNNReduceColumnMin {
+func NewMPSNNReduceColumnMinWithDevice(device metal.MTLDevice) MPSNNReduceColumnMin {
 	instance := getMPSNNReduceColumnMinClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:"), device)
 	return MPSNNReduceColumnMinFromID(rv)
+}
+
+// Deprecated: Use [NewMPSNNReduceColumnMinWithDevice] instead.
+//
+//go:fix inline
+func NewReduceColumnMinWithDevice(device metal.MTLDevice) MPSNNReduceColumnMin {
+	return NewMPSNNReduceColumnMinWithDevice(device)
 }

@@ -113,24 +113,52 @@ func NewMPSMatrixCopyDescriptor() MPSMatrixCopyDescriptor {
 	return rv
 }
 
+// Deprecated: Use [NewMPSMatrixCopyDescriptor] instead.
+//
+//go:fix inline
+func NewMatrixCopyDescriptor() MPSMatrixCopyDescriptor {
+	return NewMPSMatrixCopyDescriptor()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSMatrixCopyDescriptor/init(device:count:)
-func NewMatrixCopyDescriptorWithDeviceCount(device metal.MTLDevice, count uint) MPSMatrixCopyDescriptor {
+func NewMPSMatrixCopyDescriptorWithDeviceCount(device metal.MTLDevice, count uint) MPSMatrixCopyDescriptor {
 	instance := getMPSMatrixCopyDescriptorClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:count:"), device, count)
 	return MPSMatrixCopyDescriptorFromID(rv)
 }
 
+// Deprecated: Use [NewMPSMatrixCopyDescriptorWithDeviceCount] instead.
+//
+//go:fix inline
+func NewMatrixCopyDescriptorWithDeviceCount(device metal.MTLDevice, count uint) MPSMatrixCopyDescriptor {
+	return NewMPSMatrixCopyDescriptorWithDeviceCount(device, count)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSMatrixCopyDescriptor/init(sourceMatrices:destinationMatrices:offsetVector:offset:)
-func NewMatrixCopyDescriptorWithSourceMatricesDestinationMatricesOffsetVectorOffset(sourceMatrices []MPSMatrix, destinationMatrices []MPSMatrix, offsets IMPSVector, byteOffset uint) MPSMatrixCopyDescriptor {
+func NewMPSMatrixCopyDescriptorWithSourceMatricesDestinationMatricesOffsetVectorOffset(sourceMatrices []MPSMatrix, destinationMatrices []MPSMatrix, offsets IMPSVector, byteOffset uint) MPSMatrixCopyDescriptor {
 	instance := getMPSMatrixCopyDescriptorClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithSourceMatrices:destinationMatrices:offsetVector:offset:"), objectivec.IObjectSliceToNSArray(sourceMatrices), objectivec.IObjectSliceToNSArray(destinationMatrices), offsets, byteOffset)
 	return MPSMatrixCopyDescriptorFromID(rv)
 }
 
+// Deprecated: Use [NewMPSMatrixCopyDescriptorWithSourceMatricesDestinationMatricesOffsetVectorOffset] instead.
+//
+//go:fix inline
+func NewMatrixCopyDescriptorWithSourceMatricesDestinationMatricesOffsetVectorOffset(sourceMatrices []MPSMatrix, destinationMatrices []MPSMatrix, offsets IMPSVector, byteOffset uint) MPSMatrixCopyDescriptor {
+	return NewMPSMatrixCopyDescriptorWithSourceMatricesDestinationMatricesOffsetVectorOffset(sourceMatrices, destinationMatrices, offsets, byteOffset)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSMatrixCopyDescriptor/init(sourceMatrix:destinationMatrix:offsets:)
-func NewMatrixCopyDescriptorWithSourceMatrixDestinationMatrixOffsets(sourceMatrix IMPSMatrix, destinationMatrix IMPSMatrix, offsets MPSMatrixCopyOffsets) MPSMatrixCopyDescriptor {
+func NewMPSMatrixCopyDescriptorWithSourceMatrixDestinationMatrixOffsets(sourceMatrix IMPSMatrix, destinationMatrix IMPSMatrix, offsets MPSMatrixCopyOffsets) MPSMatrixCopyDescriptor {
 	rv := objc.Send[objc.ID](objc.ID(getMPSMatrixCopyDescriptorClass().class), objc.Sel("descriptorWithSourceMatrix:destinationMatrix:offsets:"), sourceMatrix, destinationMatrix, offsets)
 	return MPSMatrixCopyDescriptorFromID(rv)
+}
+
+// Deprecated: Use [NewMPSMatrixCopyDescriptorWithSourceMatrixDestinationMatrixOffsets] instead.
+//
+//go:fix inline
+func NewMatrixCopyDescriptorWithSourceMatrixDestinationMatrixOffsets(sourceMatrix IMPSMatrix, destinationMatrix IMPSMatrix, offsets MPSMatrixCopyOffsets) MPSMatrixCopyDescriptor {
+	return NewMPSMatrixCopyDescriptorWithSourceMatrixDestinationMatrixOffsets(sourceMatrix, destinationMatrix, offsets)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSMatrixCopyDescriptor/init(device:count:)

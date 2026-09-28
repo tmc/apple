@@ -99,24 +99,52 @@ func NewMPSCNNNeuronSoftPlusNode() MPSCNNNeuronSoftPlusNode {
 	return rv
 }
 
+// Deprecated: Use [NewMPSCNNNeuronSoftPlusNode] instead.
+//
+//go:fix inline
+func NewCNNNeuronSoftPlusNode() MPSCNNNeuronSoftPlusNode {
+	return NewMPSCNNNeuronSoftPlusNode()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNNeuronSoftPlusNode/init(source:)
-func NewCNNNeuronSoftPlusNodeWithSource(sourceNode IMPSNNImageNode) MPSCNNNeuronSoftPlusNode {
+func NewMPSCNNNeuronSoftPlusNodeWithSource(sourceNode IMPSNNImageNode) MPSCNNNeuronSoftPlusNode {
 	instance := getMPSCNNNeuronSoftPlusNodeClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithSource:"), sourceNode)
 	return MPSCNNNeuronSoftPlusNodeFromID(rv)
 }
 
+// Deprecated: Use [NewMPSCNNNeuronSoftPlusNodeWithSource] instead.
+//
+//go:fix inline
+func NewCNNNeuronSoftPlusNodeWithSource(sourceNode IMPSNNImageNode) MPSCNNNeuronSoftPlusNode {
+	return NewMPSCNNNeuronSoftPlusNodeWithSource(sourceNode)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNNeuronSoftPlusNode/init(source:a:b:)
-func NewCNNNeuronSoftPlusNodeWithSourceAB(sourceNode IMPSNNImageNode, a float32, b float32) MPSCNNNeuronSoftPlusNode {
+func NewMPSCNNNeuronSoftPlusNodeWithSourceAB(sourceNode IMPSNNImageNode, a float32, b float32) MPSCNNNeuronSoftPlusNode {
 	instance := getMPSCNNNeuronSoftPlusNodeClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithSource:a:b:"), sourceNode, a, b)
 	return MPSCNNNeuronSoftPlusNodeFromID(rv)
 }
 
+// Deprecated: Use [NewMPSCNNNeuronSoftPlusNodeWithSourceAB] instead.
+//
+//go:fix inline
+func NewCNNNeuronSoftPlusNodeWithSourceAB(sourceNode IMPSNNImageNode, a float32, b float32) MPSCNNNeuronSoftPlusNode {
+	return NewMPSCNNNeuronSoftPlusNodeWithSourceAB(sourceNode, a, b)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNNeuronNode/init(source:descriptor:)
-func NewCNNNeuronSoftPlusNodeWithSourceDescriptor(sourceNode IMPSNNImageNode, descriptor IMPSNNNeuronDescriptor) MPSCNNNeuronSoftPlusNode {
+func NewMPSCNNNeuronSoftPlusNodeWithSourceDescriptor(sourceNode IMPSNNImageNode, descriptor IMPSNNNeuronDescriptor) MPSCNNNeuronSoftPlusNode {
 	rv := objc.Send[objc.ID](objc.ID(getMPSCNNNeuronSoftPlusNodeClass().class), objc.Sel("nodeWithSource:descriptor:"), sourceNode, descriptor)
 	return MPSCNNNeuronSoftPlusNodeFromID(rv)
+}
+
+// Deprecated: Use [NewMPSCNNNeuronSoftPlusNodeWithSourceDescriptor] instead.
+//
+//go:fix inline
+func NewCNNNeuronSoftPlusNodeWithSourceDescriptor(sourceNode IMPSNNImageNode, descriptor IMPSNNNeuronDescriptor) MPSCNNNeuronSoftPlusNode {
+	return NewMPSCNNNeuronSoftPlusNodeWithSourceDescriptor(sourceNode, descriptor)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNNeuronSoftPlusNode/init(source:a:b:)

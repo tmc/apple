@@ -107,18 +107,39 @@ func NewMPSNNGramMatrixCalculationGradientNode() MPSNNGramMatrixCalculationGradi
 	return rv
 }
 
+// Deprecated: Use [NewMPSNNGramMatrixCalculationGradientNode] instead.
+//
+//go:fix inline
+func NewGramMatrixCalculationGradientNode() MPSNNGramMatrixCalculationGradientNode {
+	return NewMPSNNGramMatrixCalculationGradientNode()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNGramMatrixCalculationGradientNode/init(sourceGradient:sourceImage:gradientState:)
-func NewGramMatrixCalculationGradientNodeWithSourceGradientSourceImageGradientState(sourceGradient IMPSNNImageNode, sourceImage IMPSNNImageNode, gradientState IMPSNNGradientStateNode) MPSNNGramMatrixCalculationGradientNode {
+func NewMPSNNGramMatrixCalculationGradientNodeWithSourceGradientSourceImageGradientState(sourceGradient IMPSNNImageNode, sourceImage IMPSNNImageNode, gradientState IMPSNNGradientStateNode) MPSNNGramMatrixCalculationGradientNode {
 	instance := getMPSNNGramMatrixCalculationGradientNodeClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithSourceGradient:sourceImage:gradientState:"), sourceGradient, sourceImage, gradientState)
 	return MPSNNGramMatrixCalculationGradientNodeFromID(rv)
 }
 
+// Deprecated: Use [NewMPSNNGramMatrixCalculationGradientNodeWithSourceGradientSourceImageGradientState] instead.
+//
+//go:fix inline
+func NewGramMatrixCalculationGradientNodeWithSourceGradientSourceImageGradientState(sourceGradient IMPSNNImageNode, sourceImage IMPSNNImageNode, gradientState IMPSNNGradientStateNode) MPSNNGramMatrixCalculationGradientNode {
+	return NewMPSNNGramMatrixCalculationGradientNodeWithSourceGradientSourceImageGradientState(sourceGradient, sourceImage, gradientState)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNGramMatrixCalculationGradientNode/init(sourceGradient:sourceImage:gradientState:alpha:)
-func NewGramMatrixCalculationGradientNodeWithSourceGradientSourceImageGradientStateAlpha(sourceGradient IMPSNNImageNode, sourceImage IMPSNNImageNode, gradientState IMPSNNGradientStateNode, alpha float32) MPSNNGramMatrixCalculationGradientNode {
+func NewMPSNNGramMatrixCalculationGradientNodeWithSourceGradientSourceImageGradientStateAlpha(sourceGradient IMPSNNImageNode, sourceImage IMPSNNImageNode, gradientState IMPSNNGradientStateNode, alpha float32) MPSNNGramMatrixCalculationGradientNode {
 	instance := getMPSNNGramMatrixCalculationGradientNodeClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithSourceGradient:sourceImage:gradientState:alpha:"), sourceGradient, sourceImage, gradientState, alpha)
 	return MPSNNGramMatrixCalculationGradientNodeFromID(rv)
+}
+
+// Deprecated: Use [NewMPSNNGramMatrixCalculationGradientNodeWithSourceGradientSourceImageGradientStateAlpha] instead.
+//
+//go:fix inline
+func NewGramMatrixCalculationGradientNodeWithSourceGradientSourceImageGradientStateAlpha(sourceGradient IMPSNNImageNode, sourceImage IMPSNNImageNode, gradientState IMPSNNGradientStateNode, alpha float32) MPSNNGramMatrixCalculationGradientNode {
+	return NewMPSNNGramMatrixCalculationGradientNodeWithSourceGradientSourceImageGradientStateAlpha(sourceGradient, sourceImage, gradientState, alpha)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNGramMatrixCalculationGradientNode/init(sourceGradient:sourceImage:gradientState:)

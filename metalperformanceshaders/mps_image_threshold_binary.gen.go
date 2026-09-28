@@ -135,25 +135,53 @@ func NewMPSImageThresholdBinary() MPSImageThresholdBinary {
 	return rv
 }
 
+// Deprecated: Use [NewMPSImageThresholdBinary] instead.
+//
+//go:fix inline
+func NewImageThresholdBinary() MPSImageThresholdBinary {
+	return NewMPSImageThresholdBinary()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
-func NewImageThresholdBinaryWithCoder(aDecoder foundation.INSCoder) MPSImageThresholdBinary {
+func NewMPSImageThresholdBinaryWithCoder(aDecoder foundation.INSCoder) MPSImageThresholdBinary {
 	instance := getMPSImageThresholdBinaryClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), aDecoder)
 	return MPSImageThresholdBinaryFromID(rv)
 }
 
+// Deprecated: Use [NewMPSImageThresholdBinaryWithCoder] instead.
+//
+//go:fix inline
+func NewImageThresholdBinaryWithCoder(aDecoder foundation.INSCoder) MPSImageThresholdBinary {
+	return NewMPSImageThresholdBinaryWithCoder(aDecoder)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSImageThresholdBinary/init(coder:device:)
-func NewImageThresholdBinaryWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSImageThresholdBinary {
+func NewMPSImageThresholdBinaryWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSImageThresholdBinary {
 	instance := getMPSImageThresholdBinaryClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:device:"), aDecoder, device)
 	return MPSImageThresholdBinaryFromID(rv)
 }
 
+// Deprecated: Use [NewMPSImageThresholdBinaryWithCoderDevice] instead.
+//
+//go:fix inline
+func NewImageThresholdBinaryWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSImageThresholdBinary {
+	return NewMPSImageThresholdBinaryWithCoderDevice(aDecoder, device)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSUnaryImageKernel/init(device:)
-func NewImageThresholdBinaryWithDevice(device metal.MTLDevice) MPSImageThresholdBinary {
+func NewMPSImageThresholdBinaryWithDevice(device metal.MTLDevice) MPSImageThresholdBinary {
 	instance := getMPSImageThresholdBinaryClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:"), device)
 	return MPSImageThresholdBinaryFromID(rv)
+}
+
+// Deprecated: Use [NewMPSImageThresholdBinaryWithDevice] instead.
+//
+//go:fix inline
+func NewImageThresholdBinaryWithDevice(device metal.MTLDevice) MPSImageThresholdBinary {
+	return NewMPSImageThresholdBinaryWithDevice(device)
 }
 
 // Initializes the kernel.
@@ -172,10 +200,17 @@ func NewImageThresholdBinaryWithDevice(device metal.MTLDevice) MPSImageThreshold
 // An initialized kernel object.
 //
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSImageThresholdBinary/init(device:thresholdValue:maximumValue:linearGrayColorTransform:)
-func NewImageThresholdBinaryWithDeviceThresholdValueMaximumValueLinearGrayColorTransform(device metal.MTLDevice, thresholdValue float32, maximumValue float32, transform *float32) MPSImageThresholdBinary {
+func NewMPSImageThresholdBinaryWithDeviceThresholdValueMaximumValueLinearGrayColorTransform(device metal.MTLDevice, thresholdValue float32, maximumValue float32, transform *float32) MPSImageThresholdBinary {
 	instance := getMPSImageThresholdBinaryClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:thresholdValue:maximumValue:linearGrayColorTransform:"), device, thresholdValue, maximumValue, transform)
 	return MPSImageThresholdBinaryFromID(rv)
+}
+
+// Deprecated: Use [NewMPSImageThresholdBinaryWithDeviceThresholdValueMaximumValueLinearGrayColorTransform] instead.
+//
+//go:fix inline
+func NewImageThresholdBinaryWithDeviceThresholdValueMaximumValueLinearGrayColorTransform(device metal.MTLDevice, thresholdValue float32, maximumValue float32, transform *float32) MPSImageThresholdBinary {
+	return NewMPSImageThresholdBinaryWithDeviceThresholdValueMaximumValueLinearGrayColorTransform(device, thresholdValue, maximumValue, transform)
 }
 
 // Initializes the kernel.

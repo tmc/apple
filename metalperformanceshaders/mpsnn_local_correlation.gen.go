@@ -127,32 +127,67 @@ func NewMPSNNLocalCorrelation() MPSNNLocalCorrelation {
 	return rv
 }
 
+// Deprecated: Use [NewMPSNNLocalCorrelation] instead.
+//
+//go:fix inline
+func NewLocalCorrelation() MPSNNLocalCorrelation {
+	return NewMPSNNLocalCorrelation()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
-func NewLocalCorrelationWithCoder(aDecoder foundation.INSCoder) MPSNNLocalCorrelation {
+func NewMPSNNLocalCorrelationWithCoder(aDecoder foundation.INSCoder) MPSNNLocalCorrelation {
 	instance := getMPSNNLocalCorrelationClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), aDecoder)
 	return MPSNNLocalCorrelationFromID(rv)
 }
 
+// Deprecated: Use [NewMPSNNLocalCorrelationWithCoder] instead.
+//
+//go:fix inline
+func NewLocalCorrelationWithCoder(aDecoder foundation.INSCoder) MPSNNLocalCorrelation {
+	return NewMPSNNLocalCorrelationWithCoder(aDecoder)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNLocalCorrelation/init(coder:device:)
-func NewLocalCorrelationWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSNNLocalCorrelation {
+func NewMPSNNLocalCorrelationWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSNNLocalCorrelation {
 	instance := getMPSNNLocalCorrelationClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:device:"), aDecoder, device)
 	return MPSNNLocalCorrelationFromID(rv)
 }
 
+// Deprecated: Use [NewMPSNNLocalCorrelationWithCoderDevice] instead.
+//
+//go:fix inline
+func NewLocalCorrelationWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSNNLocalCorrelation {
+	return NewMPSNNLocalCorrelationWithCoderDevice(aDecoder, device)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNLocalCorrelation/init(device:)
-func NewLocalCorrelationWithDevice(device metal.MTLDevice) MPSNNLocalCorrelation {
+func NewMPSNNLocalCorrelationWithDevice(device metal.MTLDevice) MPSNNLocalCorrelation {
 	instance := getMPSNNLocalCorrelationClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:"), device)
 	return MPSNNLocalCorrelationFromID(rv)
 }
 
+// Deprecated: Use [NewMPSNNLocalCorrelationWithDevice] instead.
+//
+//go:fix inline
+func NewLocalCorrelationWithDevice(device metal.MTLDevice) MPSNNLocalCorrelation {
+	return NewMPSNNLocalCorrelationWithDevice(device)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNLocalCorrelation/init(device:windowInX:windowInY:strideInX:strideInY:)
-func NewLocalCorrelationWithDeviceWindowInXWindowInYStrideInXStrideInY(device metal.MTLDevice, windowInX uint, windowInY uint, strideInX uint, strideInY uint) MPSNNLocalCorrelation {
+func NewMPSNNLocalCorrelationWithDeviceWindowInXWindowInYStrideInXStrideInY(device metal.MTLDevice, windowInX uint, windowInY uint, strideInX uint, strideInY uint) MPSNNLocalCorrelation {
 	instance := getMPSNNLocalCorrelationClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:windowInX:windowInY:strideInX:strideInY:"), device, windowInX, windowInY, strideInX, strideInY)
 	return MPSNNLocalCorrelationFromID(rv)
+}
+
+// Deprecated: Use [NewMPSNNLocalCorrelationWithDeviceWindowInXWindowInYStrideInXStrideInY] instead.
+//
+//go:fix inline
+func NewLocalCorrelationWithDeviceWindowInXWindowInYStrideInXStrideInY(device metal.MTLDevice, windowInX uint, windowInY uint, strideInX uint, strideInY uint) MPSNNLocalCorrelation {
+	return NewMPSNNLocalCorrelationWithDeviceWindowInXWindowInYStrideInXStrideInY(device, windowInX, windowInY, strideInX, strideInY)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNLocalCorrelation/init(device:windowInX:windowInY:strideInX:strideInY:)

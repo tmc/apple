@@ -86,6 +86,13 @@ func NewNSSymbolAutomaticContentTransition() NSSymbolAutomaticContentTransition 
 	return rv
 }
 
+// Deprecated: Use [NewNSSymbolAutomaticContentTransition] instead.
+//
+//go:fix inline
+func NewSymbolAutomaticContentTransition() NSSymbolAutomaticContentTransition {
+	return NewNSSymbolAutomaticContentTransition()
+}
+
 // A transition that applies the default animation to a symbol-based image in
 // a context-sensitive manner.
 //

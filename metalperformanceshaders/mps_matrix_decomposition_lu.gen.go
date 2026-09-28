@@ -120,18 +120,39 @@ func NewMPSMatrixDecompositionLU() MPSMatrixDecompositionLU {
 	return rv
 }
 
+// Deprecated: Use [NewMPSMatrixDecompositionLU] instead.
+//
+//go:fix inline
+func NewMatrixDecompositionLU() MPSMatrixDecompositionLU {
+	return NewMPSMatrixDecompositionLU()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
-func NewMatrixDecompositionLUWithCoder(aDecoder foundation.INSCoder) MPSMatrixDecompositionLU {
+func NewMPSMatrixDecompositionLUWithCoder(aDecoder foundation.INSCoder) MPSMatrixDecompositionLU {
 	instance := getMPSMatrixDecompositionLUClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), aDecoder)
 	return MPSMatrixDecompositionLUFromID(rv)
 }
 
+// Deprecated: Use [NewMPSMatrixDecompositionLUWithCoder] instead.
+//
+//go:fix inline
+func NewMatrixDecompositionLUWithCoder(aDecoder foundation.INSCoder) MPSMatrixDecompositionLU {
+	return NewMPSMatrixDecompositionLUWithCoder(aDecoder)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:device:)
-func NewMatrixDecompositionLUWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSMatrixDecompositionLU {
+func NewMPSMatrixDecompositionLUWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSMatrixDecompositionLU {
 	instance := getMPSMatrixDecompositionLUClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:device:"), aDecoder, device)
 	return MPSMatrixDecompositionLUFromID(rv)
+}
+
+// Deprecated: Use [NewMPSMatrixDecompositionLUWithCoderDevice] instead.
+//
+//go:fix inline
+func NewMatrixDecompositionLUWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSMatrixDecompositionLU {
+	return NewMPSMatrixDecompositionLUWithCoderDevice(aDecoder, device)
 }
 
 // Initializes a new kernel object.
@@ -149,17 +170,31 @@ func NewMatrixDecompositionLUWithCoderDevice(aDecoder foundation.INSCoder, devic
 // supported.
 //
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(device:)
-func NewMatrixDecompositionLUWithDevice(device metal.MTLDevice) MPSMatrixDecompositionLU {
+func NewMPSMatrixDecompositionLUWithDevice(device metal.MTLDevice) MPSMatrixDecompositionLU {
 	instance := getMPSMatrixDecompositionLUClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:"), device)
 	return MPSMatrixDecompositionLUFromID(rv)
 }
 
+// Deprecated: Use [NewMPSMatrixDecompositionLUWithDevice] instead.
+//
+//go:fix inline
+func NewMatrixDecompositionLUWithDevice(device metal.MTLDevice) MPSMatrixDecompositionLU {
+	return NewMPSMatrixDecompositionLUWithDevice(device)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSMatrixDecompositionLU/init(device:rows:columns:)
-func NewMatrixDecompositionLUWithDeviceRowsColumns(device metal.MTLDevice, rows uint, columns uint) MPSMatrixDecompositionLU {
+func NewMPSMatrixDecompositionLUWithDeviceRowsColumns(device metal.MTLDevice, rows uint, columns uint) MPSMatrixDecompositionLU {
 	instance := getMPSMatrixDecompositionLUClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:rows:columns:"), device, rows, columns)
 	return MPSMatrixDecompositionLUFromID(rv)
+}
+
+// Deprecated: Use [NewMPSMatrixDecompositionLUWithDeviceRowsColumns] instead.
+//
+//go:fix inline
+func NewMatrixDecompositionLUWithDeviceRowsColumns(device metal.MTLDevice, rows uint, columns uint) MPSMatrixDecompositionLU {
+	return NewMPSMatrixDecompositionLUWithDeviceRowsColumns(device, rows, columns)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSMatrixDecompositionLU/init(device:rows:columns:)

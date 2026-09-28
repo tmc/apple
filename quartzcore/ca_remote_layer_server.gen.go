@@ -108,6 +108,13 @@ func NewCARemoteLayerServer() CARemoteLayerServer {
 	return rv
 }
 
+// Deprecated: Use [NewCARemoteLayerServer] instead.
+//
+//go:fix inline
+func NewRemoteLayerServer() CARemoteLayerServer {
+	return NewCARemoteLayerServer()
+}
+
 // Returns the (singleton) instance of the shared remote layer server.
 //
 // See: https://developer.apple.com/documentation/QuartzCore/CARemoteLayerServer/shared()

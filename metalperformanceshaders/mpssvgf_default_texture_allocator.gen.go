@@ -122,11 +122,25 @@ func NewMPSSVGFDefaultTextureAllocator() MPSSVGFDefaultTextureAllocator {
 	return rv
 }
 
+// Deprecated: Use [NewMPSSVGFDefaultTextureAllocator] instead.
+//
+//go:fix inline
+func NewSVGFDefaultTextureAllocator() MPSSVGFDefaultTextureAllocator {
+	return NewMPSSVGFDefaultTextureAllocator()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSSVGFDefaultTextureAllocator/init(device:)
-func NewSVGFDefaultTextureAllocatorWithDevice(device metal.MTLDevice) MPSSVGFDefaultTextureAllocator {
+func NewMPSSVGFDefaultTextureAllocatorWithDevice(device metal.MTLDevice) MPSSVGFDefaultTextureAllocator {
 	instance := getMPSSVGFDefaultTextureAllocatorClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:"), device)
 	return MPSSVGFDefaultTextureAllocatorFromID(rv)
+}
+
+// Deprecated: Use [NewMPSSVGFDefaultTextureAllocatorWithDevice] instead.
+//
+//go:fix inline
+func NewSVGFDefaultTextureAllocatorWithDevice(device metal.MTLDevice) MPSSVGFDefaultTextureAllocator {
+	return NewMPSSVGFDefaultTextureAllocatorWithDevice(device)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSSVGFDefaultTextureAllocator/init(device:)

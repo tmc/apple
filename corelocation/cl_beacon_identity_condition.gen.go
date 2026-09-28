@@ -136,15 +136,29 @@ func NewCLBeaconIdentityCondition() CLBeaconIdentityCondition {
 	return rv
 }
 
+// Deprecated: Use [NewCLBeaconIdentityCondition] instead.
+//
+//go:fix inline
+func NewBeaconIdentityCondition() CLBeaconIdentityCondition {
+	return NewCLBeaconIdentityCondition()
+}
+
 // Creates a new beacon identity condition with the identifier you specify.
 //
 // uuid: A [CLBeaconIdentityCondition.UUID] to use as the beacon’s identifier.
 //
 // See: https://developer.apple.com/documentation/CoreLocation/CLBeaconIdentityCondition/initWithUUID:
-func NewBeaconIdentityConditionWithUUID(uuid foundation.NSUUID) CLBeaconIdentityCondition {
+func NewCLBeaconIdentityConditionWithUUID(uuid foundation.NSUUID) CLBeaconIdentityCondition {
 	instance := getCLBeaconIdentityConditionClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithUUID:"), uuid)
 	return CLBeaconIdentityConditionFromID(rv)
+}
+
+// Deprecated: Use [NewCLBeaconIdentityConditionWithUUID] instead.
+//
+//go:fix inline
+func NewBeaconIdentityConditionWithUUID(uuid foundation.NSUUID) CLBeaconIdentityCondition {
+	return NewCLBeaconIdentityConditionWithUUID(uuid)
 }
 
 // Creates a new beacon identity condition with the identifier and major value
@@ -155,10 +169,17 @@ func NewBeaconIdentityConditionWithUUID(uuid foundation.NSUUID) CLBeaconIdentity
 // major: A [CLBeaconMajorValue] to use as the beacon’s major value.
 //
 // See: https://developer.apple.com/documentation/CoreLocation/CLBeaconIdentityCondition/initWithUUID:major:
-func NewBeaconIdentityConditionWithUUIDMajor(uuid foundation.NSUUID, major CLBeaconMajorValue) CLBeaconIdentityCondition {
+func NewCLBeaconIdentityConditionWithUUIDMajor(uuid foundation.NSUUID, major CLBeaconMajorValue) CLBeaconIdentityCondition {
 	instance := getCLBeaconIdentityConditionClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithUUID:major:"), uuid, major)
 	return CLBeaconIdentityConditionFromID(rv)
+}
+
+// Deprecated: Use [NewCLBeaconIdentityConditionWithUUIDMajor] instead.
+//
+//go:fix inline
+func NewBeaconIdentityConditionWithUUIDMajor(uuid foundation.NSUUID, major CLBeaconMajorValue) CLBeaconIdentityCondition {
+	return NewCLBeaconIdentityConditionWithUUIDMajor(uuid, major)
 }
 
 // Creates a new beacon identity condition with the identifier, and major and
@@ -171,10 +192,17 @@ func NewBeaconIdentityConditionWithUUIDMajor(uuid foundation.NSUUID, major CLBea
 // minor: A [CLBeaconMinorValue] to use as the beacon’s minor value.
 //
 // See: https://developer.apple.com/documentation/CoreLocation/CLBeaconIdentityCondition/initWithUUID:major:minor:
-func NewBeaconIdentityConditionWithUUIDMajorMinor(uuid foundation.NSUUID, major CLBeaconMajorValue, minor CLBeaconMinorValue) CLBeaconIdentityCondition {
+func NewCLBeaconIdentityConditionWithUUIDMajorMinor(uuid foundation.NSUUID, major CLBeaconMajorValue, minor CLBeaconMinorValue) CLBeaconIdentityCondition {
 	instance := getCLBeaconIdentityConditionClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithUUID:major:minor:"), uuid, major, minor)
 	return CLBeaconIdentityConditionFromID(rv)
+}
+
+// Deprecated: Use [NewCLBeaconIdentityConditionWithUUIDMajorMinor] instead.
+//
+//go:fix inline
+func NewBeaconIdentityConditionWithUUIDMajorMinor(uuid foundation.NSUUID, major CLBeaconMajorValue, minor CLBeaconMinorValue) CLBeaconIdentityCondition {
+	return NewCLBeaconIdentityConditionWithUUIDMajorMinor(uuid, major, minor)
 }
 
 // Creates a new beacon identity condition with the identifier you specify.

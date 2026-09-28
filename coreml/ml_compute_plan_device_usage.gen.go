@@ -102,6 +102,13 @@ func NewMLComputePlanDeviceUsage() MLComputePlanDeviceUsage {
 	return rv
 }
 
+// Deprecated: Use [NewMLComputePlanDeviceUsage] instead.
+//
+//go:fix inline
+func NewComputePlanDeviceUsage() MLComputePlanDeviceUsage {
+	return NewMLComputePlanDeviceUsage()
+}
+
 // The compute device that the framework prefers to execute the
 // layer/operation.
 //

@@ -123,9 +123,9 @@ type IMLImageSizeConstraint interface {
 	// Topic: Accessing the image size ranges
 
 	// The range of widths a model’s image feature accepts as input or produces as output.
-	PixelsWideRange() foundation.NSRange
+	PixelsWideRange() foundation.Range
 	// The range of heights a model’s image feature accepts as input or produces as output.
-	PixelsHighRange() foundation.NSRange
+	PixelsHighRange() foundation.Range
 
 	// Topic: Accessing the enumerated image sizes
 
@@ -155,11 +155,25 @@ func NewMLImageSizeConstraint() MLImageSizeConstraint {
 	return rv
 }
 
+// Deprecated: Use [NewMLImageSizeConstraint] instead.
+//
+//go:fix inline
+func NewImageSizeConstraint() MLImageSizeConstraint {
+	return NewMLImageSizeConstraint()
+}
+
 // See: https://developer.apple.com/documentation/CoreML/MLImageSizeConstraint/init(coder:)
-func NewImageSizeConstraintWithCoder(coder foundation.INSCoder) MLImageSizeConstraint {
+func NewMLImageSizeConstraintWithCoder(coder foundation.INSCoder) MLImageSizeConstraint {
 	instance := getMLImageSizeConstraintClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return MLImageSizeConstraintFromID(rv)
+}
+
+// Deprecated: Use [NewMLImageSizeConstraintWithCoder] instead.
+//
+//go:fix inline
+func NewImageSizeConstraintWithCoder(coder foundation.INSCoder) MLImageSizeConstraint {
+	return NewMLImageSizeConstraintWithCoder(coder)
 }
 
 // See: https://developer.apple.com/documentation/CoreML/MLImageSizeConstraint/init(coder:)
@@ -183,18 +197,18 @@ func (i MLImageSizeConstraint) Type() MLImageSizeConstraintType {
 // as output.
 //
 // See: https://developer.apple.com/documentation/CoreML/MLImageSizeConstraint/pixelsWideRange
-func (i MLImageSizeConstraint) PixelsWideRange() foundation.NSRange {
+func (i MLImageSizeConstraint) PixelsWideRange() foundation.Range {
 	rv := objc.Send[foundation.NSRange](i.ID, objc.Sel("pixelsWideRange"))
-	return foundation.NSRange(rv)
+	return foundation.Range(rv)
 }
 
 // The range of heights a model’s image feature accepts as input or produces
 // as output.
 //
 // See: https://developer.apple.com/documentation/CoreML/MLImageSizeConstraint/pixelsHighRange
-func (i MLImageSizeConstraint) PixelsHighRange() foundation.NSRange {
+func (i MLImageSizeConstraint) PixelsHighRange() foundation.Range {
 	rv := objc.Send[foundation.NSRange](i.ID, objc.Sel("pixelsHighRange"))
-	return foundation.NSRange(rv)
+	return foundation.Range(rv)
 }
 
 // An array of image sizes a model’s image feature accepts as input or

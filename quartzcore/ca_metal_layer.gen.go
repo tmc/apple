@@ -308,6 +308,13 @@ func NewCAMetalLayer() CAMetalLayer {
 	return rv
 }
 
+// Deprecated: Use [NewCAMetalLayer] instead.
+//
+//go:fix inline
+func NewMetalLayer() CAMetalLayer {
+	return NewCAMetalLayer()
+}
+
 // Override to copy or initialize custom fields of the specified layer.
 //
 // layer: The layer from which custom fields should be copied.
@@ -331,10 +338,17 @@ func NewCAMetalLayer() CAMetalLayer {
 // presentation layer.
 //
 // See: https://developer.apple.com/documentation/QuartzCore/CALayer/init(layer:)
-func NewMetalLayerWithLayer(layer objectivec.IObject) CAMetalLayer {
+func NewCAMetalLayerWithLayer(layer objectivec.IObject) CAMetalLayer {
 	instance := getCAMetalLayerClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithLayer:"), layer)
 	return CAMetalLayerFromID(rv)
+}
+
+// Deprecated: Use [NewCAMetalLayerWithLayer] instead.
+//
+//go:fix inline
+func NewMetalLayerWithLayer(layer objectivec.IObject) CAMetalLayer {
+	return NewCAMetalLayerWithLayer(layer)
 }
 
 // Waits until a Metal drawable is available, and then returns it.
@@ -575,7 +589,8 @@ func (m CAMetalLayer) SetDisplaySyncEnabled(value bool) {
 // the display, based on the display’s current characteristics. You must
 // also set [CAMetalLayer.PixelFormat] to a pixel format that supports pixel
 // values greater than `1.0` (such as [MTLPixelFormat.rgba16Float]) and
-// [colorspace] to a color space that supports a linear transfer function.
+// [CAOpenGLLayer.Colorspace] to a color space that supports a linear transfer
+// function.
 //
 // The tone mapping process requires significant amounts of memory and GPU
 // processing.
@@ -583,7 +598,6 @@ func (m CAMetalLayer) SetDisplaySyncEnabled(value bool) {
 // See: https://developer.apple.com/documentation/QuartzCore/CAMetalLayer/edrMetadata
 //
 // [MTLPixelFormat.rgba16Float]: https://developer.apple.com/documentation/Metal/MTLPixelFormat/rgba16Float
-// [colorspace]: https://developer.apple.com/documentation/QuartzCore/CAOpenGLLayer/colorspace
 // [maximumExtendedDynamicRangeColorComponentValue]: https://developer.apple.com/documentation/AppKit/NSScreen/maximumExtendedDynamicRangeColorComponentValue
 func (m CAMetalLayer) EDRMetadata() ICAEDRMetadata {
 	rv := objc.Send[objc.ID](m.ID, objc.Sel("EDRMetadata"))

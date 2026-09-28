@@ -177,6 +177,13 @@ func NewNSRelationshipDescription() NSRelationshipDescription {
 	return rv
 }
 
+// Deprecated: Use [NewNSRelationshipDescription] instead.
+//
+//go:fix inline
+func NewRelationshipDescription() NSRelationshipDescription {
+	return NewNSRelationshipDescription()
+}
+
 // The relationship that represents the inverse of the current relationship.
 //
 // # Discussion

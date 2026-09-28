@@ -165,6 +165,13 @@ func NewCIImageAccumulator() CIImageAccumulator {
 	return rv
 }
 
+// Deprecated: Use [NewCIImageAccumulator] instead.
+//
+//go:fix inline
+func NewImageAccumulator() CIImageAccumulator {
+	return NewCIImageAccumulator()
+}
+
 // Initializes an image accumulator with the specified extent and pixel
 // format.
 //
@@ -181,10 +188,17 @@ func NewCIImageAccumulator() CIImageAccumulator {
 // The initialized image accumulator object.
 //
 // See: https://developer.apple.com/documentation/CoreImage/CIImageAccumulator/init(extent:format:)
-func NewImageAccumulatorWithExtentFormat(extent corefoundation.CGRect, format CIFormat) CIImageAccumulator {
+func NewCIImageAccumulatorWithExtentFormat(extent corefoundation.CGRect, format CIFormat) CIImageAccumulator {
 	instance := getCIImageAccumulatorClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithExtent:format:"), extent, format)
 	return CIImageAccumulatorFromID(rv)
+}
+
+// Deprecated: Use [NewCIImageAccumulatorWithExtentFormat] instead.
+//
+//go:fix inline
+func NewImageAccumulatorWithExtentFormat(extent corefoundation.CGRect, format CIFormat) CIImageAccumulator {
+	return NewCIImageAccumulatorWithExtentFormat(extent, format)
 }
 
 // Initializes an image accumulator with the specified extent, pixel format,
@@ -208,10 +222,17 @@ func NewImageAccumulatorWithExtentFormat(extent corefoundation.CGRect, format CI
 // See: https://developer.apple.com/documentation/CoreImage/CIImageAccumulator/init(extent:format:colorSpace:)
 //
 // [CGColorSpace]: https://developer.apple.com/documentation/CoreGraphics/CGColorSpace
-func NewImageAccumulatorWithExtentFormatColorSpace(extent corefoundation.CGRect, format CIFormat, colorSpace coregraphics.CGColorSpaceRef) CIImageAccumulator {
+func NewCIImageAccumulatorWithExtentFormatColorSpace(extent corefoundation.CGRect, format CIFormat, colorSpace coregraphics.CGColorSpaceRef) CIImageAccumulator {
 	instance := getCIImageAccumulatorClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithExtent:format:colorSpace:"), extent, format, colorSpace)
 	return CIImageAccumulatorFromID(rv)
+}
+
+// Deprecated: Use [NewCIImageAccumulatorWithExtentFormatColorSpace] instead.
+//
+//go:fix inline
+func NewImageAccumulatorWithExtentFormatColorSpace(extent corefoundation.CGRect, format CIFormat, colorSpace coregraphics.CGColorSpaceRef) CIImageAccumulator {
+	return NewCIImageAccumulatorWithExtentFormatColorSpace(extent, format, colorSpace)
 }
 
 // Initializes an image accumulator with the specified extent and pixel

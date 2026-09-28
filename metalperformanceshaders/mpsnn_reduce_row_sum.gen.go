@@ -88,23 +88,51 @@ func NewMPSNNReduceRowSum() MPSNNReduceRowSum {
 	return rv
 }
 
+// Deprecated: Use [NewMPSNNReduceRowSum] instead.
+//
+//go:fix inline
+func NewReduceRowSum() MPSNNReduceRowSum {
+	return NewMPSNNReduceRowSum()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
-func NewReduceRowSumWithCoder(aDecoder foundation.INSCoder) MPSNNReduceRowSum {
+func NewMPSNNReduceRowSumWithCoder(aDecoder foundation.INSCoder) MPSNNReduceRowSum {
 	instance := getMPSNNReduceRowSumClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), aDecoder)
 	return MPSNNReduceRowSumFromID(rv)
 }
 
+// Deprecated: Use [NewMPSNNReduceRowSumWithCoder] instead.
+//
+//go:fix inline
+func NewReduceRowSumWithCoder(aDecoder foundation.INSCoder) MPSNNReduceRowSum {
+	return NewMPSNNReduceRowSumWithCoder(aDecoder)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNReduceRowSum/init(coder:device:)
-func NewReduceRowSumWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSNNReduceRowSum {
+func NewMPSNNReduceRowSumWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSNNReduceRowSum {
 	instance := getMPSNNReduceRowSumClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:device:"), aDecoder, device)
 	return MPSNNReduceRowSumFromID(rv)
 }
 
+// Deprecated: Use [NewMPSNNReduceRowSumWithCoderDevice] instead.
+//
+//go:fix inline
+func NewReduceRowSumWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSNNReduceRowSum {
+	return NewMPSNNReduceRowSumWithCoderDevice(aDecoder, device)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNReduceRowSum/init(device:)
-func NewReduceRowSumWithDevice(device metal.MTLDevice) MPSNNReduceRowSum {
+func NewMPSNNReduceRowSumWithDevice(device metal.MTLDevice) MPSNNReduceRowSum {
 	instance := getMPSNNReduceRowSumClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:"), device)
 	return MPSNNReduceRowSumFromID(rv)
+}
+
+// Deprecated: Use [NewMPSNNReduceRowSumWithDevice] instead.
+//
+//go:fix inline
+func NewReduceRowSumWithDevice(device metal.MTLDevice) MPSNNReduceRowSum {
+	return NewMPSNNReduceRowSumWithDevice(device)
 }

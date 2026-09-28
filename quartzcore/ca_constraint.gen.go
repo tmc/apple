@@ -150,6 +150,13 @@ func NewCAConstraint() CAConstraint {
 	return rv
 }
 
+// Deprecated: Use [NewCAConstraint] instead.
+//
+//go:fix inline
+func NewConstraint() CAConstraint {
+	return NewCAConstraint()
+}
+
 // Creates and returns an [CAConstraint] object with the specified parameters.
 //
 // attr: The attribute of the layer for which to create a new constraint.
@@ -168,9 +175,16 @@ func NewCAConstraint() CAConstraint {
 // The value for the constraint is calculated is `srcAttr`.
 //
 // See: https://developer.apple.com/documentation/QuartzCore/CAConstraint/init(attribute:relativeTo:attribute:)
-func NewConstraintWithAttributeRelativeToAttribute(attr CAConstraintAttribute, srcId string, srcAttr CAConstraintAttribute) CAConstraint {
+func NewCAConstraintWithAttributeRelativeToAttribute(attr CAConstraintAttribute, srcId string, srcAttr CAConstraintAttribute) CAConstraint {
 	rv := objc.Send[objc.ID](objc.ID(getCAConstraintClass().class), objc.Sel("constraintWithAttribute:relativeTo:attribute:"), attr, objc.String(srcId), srcAttr)
 	return CAConstraintFromID(rv)
+}
+
+// Deprecated: Use [NewCAConstraintWithAttributeRelativeToAttribute] instead.
+//
+//go:fix inline
+func NewConstraintWithAttributeRelativeToAttribute(attr CAConstraintAttribute, srcId string, srcAttr CAConstraintAttribute) CAConstraint {
+	return NewCAConstraintWithAttributeRelativeToAttribute(attr, srcId, srcAttr)
 }
 
 // Creates and returns an [CAConstraint] object with the specified parameters.
@@ -193,9 +207,16 @@ func NewConstraintWithAttributeRelativeToAttribute(attr CAConstraintAttribute, s
 // The value for the constraint is calculated as (`srcAttr` + `offset`).
 //
 // See: https://developer.apple.com/documentation/QuartzCore/CAConstraint/init(attribute:relativeTo:attribute:offset:)
-func NewConstraintWithAttributeRelativeToAttributeOffset(attr CAConstraintAttribute, srcId string, srcAttr CAConstraintAttribute, c float64) CAConstraint {
+func NewCAConstraintWithAttributeRelativeToAttributeOffset(attr CAConstraintAttribute, srcId string, srcAttr CAConstraintAttribute, c float64) CAConstraint {
 	rv := objc.Send[objc.ID](objc.ID(getCAConstraintClass().class), objc.Sel("constraintWithAttribute:relativeTo:attribute:offset:"), attr, objc.String(srcId), srcAttr, c)
 	return CAConstraintFromID(rv)
+}
+
+// Deprecated: Use [NewCAConstraintWithAttributeRelativeToAttributeOffset] instead.
+//
+//go:fix inline
+func NewConstraintWithAttributeRelativeToAttributeOffset(attr CAConstraintAttribute, srcId string, srcAttr CAConstraintAttribute, c float64) CAConstraint {
+	return NewCAConstraintWithAttributeRelativeToAttributeOffset(attr, srcId, srcAttr, c)
 }
 
 // Returns an [CAConstraint] object with the specified parameters. Designated
@@ -221,17 +242,31 @@ func NewConstraintWithAttributeRelativeToAttributeOffset(attr CAConstraintAttrib
 // `offset`).
 //
 // See: https://developer.apple.com/documentation/QuartzCore/CAConstraint/init(attribute:relativeTo:attribute:scale:offset:)
-func NewConstraintWithAttributeRelativeToAttributeScaleOffset(attr CAConstraintAttribute, srcId string, srcAttr CAConstraintAttribute, m float64, c float64) CAConstraint {
+func NewCAConstraintWithAttributeRelativeToAttributeScaleOffset(attr CAConstraintAttribute, srcId string, srcAttr CAConstraintAttribute, m float64, c float64) CAConstraint {
 	instance := getCAConstraintClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithAttribute:relativeTo:attribute:scale:offset:"), attr, objc.String(srcId), srcAttr, m, c)
 	return CAConstraintFromID(rv)
 }
 
+// Deprecated: Use [NewCAConstraintWithAttributeRelativeToAttributeScaleOffset] instead.
+//
+//go:fix inline
+func NewConstraintWithAttributeRelativeToAttributeScaleOffset(attr CAConstraintAttribute, srcId string, srcAttr CAConstraintAttribute, m float64, c float64) CAConstraint {
+	return NewCAConstraintWithAttributeRelativeToAttributeScaleOffset(attr, srcId, srcAttr, m, c)
+}
+
 // See: https://developer.apple.com/documentation/QuartzCore/CAConstraint/init(coder:)
-func NewConstraintWithCoder(coder foundation.INSCoder) CAConstraint {
+func NewCAConstraintWithCoder(coder foundation.INSCoder) CAConstraint {
 	instance := getCAConstraintClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return CAConstraintFromID(rv)
+}
+
+// Deprecated: Use [NewCAConstraintWithCoder] instead.
+//
+//go:fix inline
+func NewConstraintWithCoder(coder foundation.INSCoder) CAConstraint {
+	return NewCAConstraintWithCoder(coder)
 }
 
 // Returns an [CAConstraint] object with the specified parameters. Designated

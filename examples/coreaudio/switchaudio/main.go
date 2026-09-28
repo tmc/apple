@@ -105,7 +105,7 @@ func getDefaultDevice(selector uint32) (uint32, error) {
 	size := uint32(unsafe.Sizeof(devID))
 	addr := coreaudio.AudioObjectPropertyAddress{
 		MSelector: selector,
-		MScope:    uint32(coreaudio.KAudioObjectPropertyScopeGlobalValue),
+		MScope:    uint32(coreaudio.KAudioObjectPropertyScopeGlobal),
 		MElement:  uint32(coreaudio.KAudioObjectPropertyElementMain),
 	}
 	status := coreaudio.AudioObjectGetPropertyData(uint32(coreaudio.KAudioObjectSystemObject), &addr, 0, nil, &size, unsafe.Pointer(&devID))
@@ -119,7 +119,7 @@ func setDefaultDevice(selector uint32, devID uint32) error {
 	size := uint32(unsafe.Sizeof(devID))
 	addr := coreaudio.AudioObjectPropertyAddress{
 		MSelector: selector,
-		MScope:    uint32(coreaudio.KAudioObjectPropertyScopeGlobalValue),
+		MScope:    uint32(coreaudio.KAudioObjectPropertyScopeGlobal),
 		MElement:  uint32(coreaudio.KAudioObjectPropertyElementMain),
 	}
 	status := coreaudio.AudioObjectSetPropertyData(uint32(coreaudio.KAudioObjectSystemObject), &addr, 0, nil, size, unsafe.Pointer(&devID))
@@ -131,8 +131,8 @@ func setDefaultDevice(selector uint32, devID uint32) error {
 
 func getDevices() ([]DeviceInfo, error) {
 	addr := coreaudio.AudioObjectPropertyAddress{
-		MSelector: uint32(coreaudio.KAudioHardwarePropertyDevicesValue),
-		MScope:    uint32(coreaudio.KAudioObjectPropertyScopeGlobalValue),
+		MSelector: uint32(coreaudio.KAudioHardwarePropertyDevices),
+		MScope:    uint32(coreaudio.KAudioObjectPropertyScopeGlobal),
 		MElement:  uint32(coreaudio.KAudioObjectPropertyElementMain),
 	}
 
@@ -170,7 +170,7 @@ func getDeviceInfo(devID uint32) (DeviceInfo, error) {
 func getStringProperty(devID uint32, selector uint32) string {
 	addr := coreaudio.AudioObjectPropertyAddress{
 		MSelector: selector,
-		MScope:    uint32(coreaudio.KAudioObjectPropertyScopeGlobalValue),
+		MScope:    uint32(coreaudio.KAudioObjectPropertyScopeGlobal),
 		MElement:  uint32(coreaudio.KAudioObjectPropertyElementMain),
 	}
 	var cfStr corefoundation.CFStringRef

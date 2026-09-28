@@ -131,6 +131,13 @@ func NewIOBluetoothSDPServiceAttribute() IOBluetoothSDPServiceAttribute {
 	return rv
 }
 
+// Deprecated: Use [NewIOBluetoothSDPServiceAttribute] instead.
+//
+//go:fix inline
+func NewBluetoothSDPServiceAttribute() IOBluetoothSDPServiceAttribute {
+	return NewIOBluetoothSDPServiceAttribute()
+}
+
 // Initializes a new service attribute with the given ID and data element.
 //
 // newAttributeID: The attribute ID of the new service attribute.
@@ -142,10 +149,17 @@ func NewIOBluetoothSDPServiceAttribute() IOBluetoothSDPServiceAttribute {
 // Returns self if successful. Returns nil if there was an error.
 //
 // See: https://developer.apple.com/documentation/IOBluetooth/IOBluetoothSDPServiceAttribute/init(id:attributeElement:)
-func NewBluetoothSDPServiceAttributeWithIDAttributeElement(newAttributeID BluetoothSDPServiceAttributeID, attributeElement IIOBluetoothSDPDataElement) IOBluetoothSDPServiceAttribute {
+func NewIOBluetoothSDPServiceAttributeWithIDAttributeElement(newAttributeID BluetoothSDPServiceAttributeID, attributeElement IIOBluetoothSDPDataElement) IOBluetoothSDPServiceAttribute {
 	instance := getIOBluetoothSDPServiceAttributeClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithID:attributeElement:"), newAttributeID, attributeElement)
 	return IOBluetoothSDPServiceAttributeFromID(rv)
+}
+
+// Deprecated: Use [NewIOBluetoothSDPServiceAttributeWithIDAttributeElement] instead.
+//
+//go:fix inline
+func NewBluetoothSDPServiceAttributeWithIDAttributeElement(newAttributeID BluetoothSDPServiceAttributeID, attributeElement IIOBluetoothSDPDataElement) IOBluetoothSDPServiceAttribute {
+	return NewIOBluetoothSDPServiceAttributeWithIDAttributeElement(newAttributeID, attributeElement)
 }
 
 // Initializes a new service attribute with the given ID and element value.
@@ -165,10 +179,17 @@ func NewBluetoothSDPServiceAttributeWithIDAttributeElement(newAttributeID Blueto
 // types that may be passed in as the attributeElementValue.
 //
 // See: https://developer.apple.com/documentation/IOBluetooth/IOBluetoothSDPServiceAttribute/init(id:attributeElementValue:)
-func NewBluetoothSDPServiceAttributeWithIDAttributeElementValue(newAttributeID BluetoothSDPServiceAttributeID, attributeElementValue objectivec.NSObject) IOBluetoothSDPServiceAttribute {
+func NewIOBluetoothSDPServiceAttributeWithIDAttributeElementValue(newAttributeID BluetoothSDPServiceAttributeID, attributeElementValue objectivec.NSObject) IOBluetoothSDPServiceAttribute {
 	instance := getIOBluetoothSDPServiceAttributeClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithID:attributeElementValue:"), newAttributeID, attributeElementValue)
 	return IOBluetoothSDPServiceAttributeFromID(rv)
+}
+
+// Deprecated: Use [NewIOBluetoothSDPServiceAttributeWithIDAttributeElementValue] instead.
+//
+//go:fix inline
+func NewBluetoothSDPServiceAttributeWithIDAttributeElementValue(newAttributeID BluetoothSDPServiceAttributeID, attributeElementValue objectivec.NSObject) IOBluetoothSDPServiceAttribute {
+	return NewIOBluetoothSDPServiceAttributeWithIDAttributeElementValue(newAttributeID, attributeElementValue)
 }
 
 // Initializes a new service attribute with the given ID and data element.

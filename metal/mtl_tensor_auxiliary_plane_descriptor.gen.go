@@ -113,6 +113,13 @@ func NewMTLTensorAuxiliaryPlaneDescriptor() MTLTensorAuxiliaryPlaneDescriptor {
 	return rv
 }
 
+// Deprecated: Use [NewMTLTensorAuxiliaryPlaneDescriptor] instead.
+//
+//go:fix inline
+func NewTensorAuxiliaryPlaneDescriptor() MTLTensorAuxiliaryPlaneDescriptor {
+	return NewMTLTensorAuxiliaryPlaneDescriptor()
+}
+
 // An extents instance that represents the number of data plane elements which
 // correspond to one element in a plane you create with this descriptor.
 //

@@ -264,17 +264,17 @@ type IIOBluetoothDevice interface {
 	// Create a baseband connection to the device.
 	OpenConnectionWithPageTimeoutAuthenticationRequired(target objectivec.IObject, pageTimeoutValue BluetoothHCIPageTimeout, authenticationRequired bool) kernel.IOReturn
 	// Opens a new L2CAP channel to the target device. Returns immediately after starting the opening process.
-	OpenL2CAPChannelAsyncWithPSMDelegate(newChannel IIOBluetoothL2CAPChannel, psm BluetoothL2CAPPSM, channelDelegate objectivec.IObject) kernel.IOReturn
+	OpenL2CAPChannelAsyncWithPSMDelegate(newChannel *IOBluetoothL2CAPChannel, psm BluetoothL2CAPPSM, channelDelegate objectivec.IObject) kernel.IOReturn
 	// Opens a new L2CAP channel to the target device. Returns immediately after starting the opening process.
-	OpenL2CAPChannelAsyncWithPSMWithConfigurationDelegate(newChannel IIOBluetoothL2CAPChannel, psm BluetoothL2CAPPSM, channelConfiguration foundation.INSDictionary, channelDelegate objectivec.IObject) kernel.IOReturn
+	OpenL2CAPChannelAsyncWithPSMWithConfigurationDelegate(newChannel *IOBluetoothL2CAPChannel, psm BluetoothL2CAPPSM, channelConfiguration foundation.INSDictionary, channelDelegate objectivec.IObject) kernel.IOReturn
 	// Opens a new L2CAP channel to the target device. Returns only after the channel is opened.
-	OpenL2CAPChannelSyncWithPSMDelegate(newChannel IIOBluetoothL2CAPChannel, psm BluetoothL2CAPPSM, channelDelegate objectivec.IObject) kernel.IOReturn
+	OpenL2CAPChannelSyncWithPSMDelegate(newChannel *IOBluetoothL2CAPChannel, psm BluetoothL2CAPPSM, channelDelegate objectivec.IObject) kernel.IOReturn
 	// Opens a new L2CAP channel to the target device. Returns only after the channel is opened.
-	OpenL2CAPChannelSyncWithPSMWithConfigurationDelegate(newChannel IIOBluetoothL2CAPChannel, psm BluetoothL2CAPPSM, channelConfiguration foundation.INSDictionary, channelDelegate objectivec.IObject) kernel.IOReturn
+	OpenL2CAPChannelSyncWithPSMWithConfigurationDelegate(newChannel *IOBluetoothL2CAPChannel, psm BluetoothL2CAPPSM, channelConfiguration foundation.INSDictionary, channelDelegate objectivec.IObject) kernel.IOReturn
 	// Opens a new RFCOMM channel to the target device. Returns immediately.
-	OpenRFCOMMChannelAsyncWithChannelIDDelegate(rfcommChannel IIOBluetoothRFCOMMChannel, channelID BluetoothRFCOMMChannelID, channelDelegate objectivec.IObject) kernel.IOReturn
+	OpenRFCOMMChannelAsyncWithChannelIDDelegate(rfcommChannel *IOBluetoothRFCOMMChannel, channelID BluetoothRFCOMMChannelID, channelDelegate objectivec.IObject) kernel.IOReturn
 	// Opens a new RFCOMM channel to the target device. Returns only once the channel is open or failed to open.
-	OpenRFCOMMChannelSyncWithChannelIDDelegate(rfcommChannel IIOBluetoothRFCOMMChannel, channelID BluetoothRFCOMMChannelID, channelDelegate objectivec.IObject) kernel.IOReturn
+	OpenRFCOMMChannelSyncWithChannelIDDelegate(rfcommChannel *IOBluetoothRFCOMMChannel, channelID BluetoothRFCOMMChannelID, channelDelegate objectivec.IObject) kernel.IOReturn
 	// Performs an SDP query on the target device.
 	PerformSDPQuery(target objectivec.IObject) kernel.IOReturn
 	// Performs an SDP query on the target device with the specified service UUIDs.
@@ -320,6 +320,13 @@ func NewIOBluetoothDevice() IOBluetoothDevice {
 	return rv
 }
 
+// Deprecated: Use [NewIOBluetoothDevice] instead.
+//
+//go:fix inline
+func NewBluetoothDevice() IOBluetoothDevice {
+	return NewIOBluetoothDevice()
+}
+
 // Returns the IOBluetoothDevice object for the given BluetoothDeviceAddress
 //
 // address: Pointer to a BluetoothDeviceAddress for which an IOBluetoothDevice instance
@@ -335,9 +342,16 @@ func NewIOBluetoothDevice() IOBluetoothDevice {
 // IOBluetoothDevice for a given remote device address.
 //
 // See: https://developer.apple.com/documentation/IOBluetooth/IOBluetoothDevice/init(address:)
-func NewBluetoothDeviceWithAddress(address *BluetoothDeviceAddress) IOBluetoothDevice {
+func NewIOBluetoothDeviceWithAddress(address *BluetoothDeviceAddress) IOBluetoothDevice {
 	rv := objc.Send[objc.ID](objc.ID(getIOBluetoothDeviceClass().class), objc.Sel("deviceWithAddress:"), unsafe.Pointer(address))
 	return IOBluetoothDeviceFromID(rv)
+}
+
+// Deprecated: Use [NewIOBluetoothDeviceWithAddress] instead.
+//
+//go:fix inline
+func NewBluetoothDeviceWithAddress(address *BluetoothDeviceAddress) IOBluetoothDevice {
+	return NewIOBluetoothDeviceWithAddress(address)
 }
 
 // Returns the IOBluetoothDevice object for the given BluetoothDeviceAddress
@@ -356,9 +370,16 @@ func NewBluetoothDeviceWithAddress(address *BluetoothDeviceAddress) IOBluetoothD
 // IOBluetoothDevice for a given remote device address.
 //
 // See: https://developer.apple.com/documentation/IOBluetooth/IOBluetoothDevice/init(addressString:)
-func NewBluetoothDeviceWithAddressString(address string) IOBluetoothDevice {
+func NewIOBluetoothDeviceWithAddressString(address string) IOBluetoothDevice {
 	rv := objc.Send[objc.ID](objc.ID(getIOBluetoothDeviceClass().class), objc.Sel("deviceWithAddressString:"), objc.String(address))
 	return IOBluetoothDeviceFromID(rv)
+}
+
+// Deprecated: Use [NewIOBluetoothDeviceWithAddressString] instead.
+//
+//go:fix inline
+func NewBluetoothDeviceWithAddressString(address string) IOBluetoothDevice {
+	return NewIOBluetoothDeviceWithAddressString(address)
 }
 
 // Adds the target device to the user’s favorite devices list.
@@ -779,8 +800,8 @@ func (b IOBluetoothDevice) OpenConnectionWithPageTimeoutAuthenticationRequired(t
 // later.
 //
 // See: https://developer.apple.com/documentation/IOBluetooth/IOBluetoothDevice/openL2CAPChannelAsync(_:withPSM:delegate:)
-func (b IOBluetoothDevice) OpenL2CAPChannelAsyncWithPSMDelegate(newChannel IIOBluetoothL2CAPChannel, psm BluetoothL2CAPPSM, channelDelegate objectivec.IObject) kernel.IOReturn {
-	rv := objc.Send[kernel.IOReturn](b.ID, objc.Sel("openL2CAPChannelAsync:withPSM:delegate:"), newChannel, psm, channelDelegate)
+func (b IOBluetoothDevice) OpenL2CAPChannelAsyncWithPSMDelegate(newChannel *IOBluetoothL2CAPChannel, psm BluetoothL2CAPPSM, channelDelegate objectivec.IObject) kernel.IOReturn {
+	rv := objc.Send[kernel.IOReturn](b.ID, objc.Sel("openL2CAPChannelAsync:withPSM:delegate:"), unsafe.Pointer(newChannel), psm, channelDelegate)
 	return kernel.IOReturn(rv)
 }
 
@@ -824,8 +845,8 @@ func (b IOBluetoothDevice) OpenL2CAPChannelAsyncWithPSMDelegate(newChannel IIOBl
 // later.
 //
 // See: https://developer.apple.com/documentation/IOBluetooth/IOBluetoothDevice/openL2CAPChannelAsync(_:withPSM:withConfiguration:delegate:)
-func (b IOBluetoothDevice) OpenL2CAPChannelAsyncWithPSMWithConfigurationDelegate(newChannel IIOBluetoothL2CAPChannel, psm BluetoothL2CAPPSM, channelConfiguration foundation.INSDictionary, channelDelegate objectivec.IObject) kernel.IOReturn {
-	rv := objc.Send[kernel.IOReturn](b.ID, objc.Sel("openL2CAPChannelAsync:withPSM:withConfiguration:delegate:"), newChannel, psm, channelConfiguration, channelDelegate)
+func (b IOBluetoothDevice) OpenL2CAPChannelAsyncWithPSMWithConfigurationDelegate(newChannel *IOBluetoothL2CAPChannel, psm BluetoothL2CAPPSM, channelConfiguration foundation.INSDictionary, channelDelegate objectivec.IObject) kernel.IOReturn {
+	rv := objc.Send[kernel.IOReturn](b.ID, objc.Sel("openL2CAPChannelAsync:withPSM:withConfiguration:delegate:"), unsafe.Pointer(newChannel), psm, channelConfiguration, channelDelegate)
 	return kernel.IOReturn(rv)
 }
 
@@ -864,8 +885,8 @@ func (b IOBluetoothDevice) OpenL2CAPChannelAsyncWithPSMWithConfigurationDelegate
 // later.
 //
 // See: https://developer.apple.com/documentation/IOBluetooth/IOBluetoothDevice/openL2CAPChannelSync(_:withPSM:delegate:)
-func (b IOBluetoothDevice) OpenL2CAPChannelSyncWithPSMDelegate(newChannel IIOBluetoothL2CAPChannel, psm BluetoothL2CAPPSM, channelDelegate objectivec.IObject) kernel.IOReturn {
-	rv := objc.Send[kernel.IOReturn](b.ID, objc.Sel("openL2CAPChannelSync:withPSM:delegate:"), newChannel, psm, channelDelegate)
+func (b IOBluetoothDevice) OpenL2CAPChannelSyncWithPSMDelegate(newChannel *IOBluetoothL2CAPChannel, psm BluetoothL2CAPPSM, channelDelegate objectivec.IObject) kernel.IOReturn {
+	rv := objc.Send[kernel.IOReturn](b.ID, objc.Sel("openL2CAPChannelSync:withPSM:delegate:"), unsafe.Pointer(newChannel), psm, channelDelegate)
 	return kernel.IOReturn(rv)
 }
 
@@ -909,8 +930,8 @@ func (b IOBluetoothDevice) OpenL2CAPChannelSyncWithPSMDelegate(newChannel IIOBlu
 // later.
 //
 // See: https://developer.apple.com/documentation/IOBluetooth/IOBluetoothDevice/openL2CAPChannelSync(_:withPSM:withConfiguration:delegate:)
-func (b IOBluetoothDevice) OpenL2CAPChannelSyncWithPSMWithConfigurationDelegate(newChannel IIOBluetoothL2CAPChannel, psm BluetoothL2CAPPSM, channelConfiguration foundation.INSDictionary, channelDelegate objectivec.IObject) kernel.IOReturn {
-	rv := objc.Send[kernel.IOReturn](b.ID, objc.Sel("openL2CAPChannelSync:withPSM:withConfiguration:delegate:"), newChannel, psm, channelConfiguration, channelDelegate)
+func (b IOBluetoothDevice) OpenL2CAPChannelSyncWithPSMWithConfigurationDelegate(newChannel *IOBluetoothL2CAPChannel, psm BluetoothL2CAPPSM, channelConfiguration foundation.INSDictionary, channelDelegate objectivec.IObject) kernel.IOReturn {
+	rv := objc.Send[kernel.IOReturn](b.ID, objc.Sel("openL2CAPChannelSync:withPSM:withConfiguration:delegate:"), unsafe.Pointer(newChannel), psm, channelConfiguration, channelDelegate)
 	return kernel.IOReturn(rv)
 }
 
@@ -959,8 +980,8 @@ func (b IOBluetoothDevice) OpenL2CAPChannelSyncWithPSMWithConfigurationDelegate(
 // later.
 //
 // See: https://developer.apple.com/documentation/IOBluetooth/IOBluetoothDevice/openRFCOMMChannelAsync(_:withChannelID:delegate:)
-func (b IOBluetoothDevice) OpenRFCOMMChannelAsyncWithChannelIDDelegate(rfcommChannel IIOBluetoothRFCOMMChannel, channelID BluetoothRFCOMMChannelID, channelDelegate objectivec.IObject) kernel.IOReturn {
-	rv := objc.Send[kernel.IOReturn](b.ID, objc.Sel("openRFCOMMChannelAsync:withChannelID:delegate:"), rfcommChannel, channelID, channelDelegate)
+func (b IOBluetoothDevice) OpenRFCOMMChannelAsyncWithChannelIDDelegate(rfcommChannel *IOBluetoothRFCOMMChannel, channelID BluetoothRFCOMMChannelID, channelDelegate objectivec.IObject) kernel.IOReturn {
+	rv := objc.Send[kernel.IOReturn](b.ID, objc.Sel("openRFCOMMChannelAsync:withChannelID:delegate:"), unsafe.Pointer(rfcommChannel), channelID, channelDelegate)
 	return kernel.IOReturn(rv)
 }
 
@@ -1010,8 +1031,8 @@ func (b IOBluetoothDevice) OpenRFCOMMChannelAsyncWithChannelIDDelegate(rfcommCha
 // later.
 //
 // See: https://developer.apple.com/documentation/IOBluetooth/IOBluetoothDevice/openRFCOMMChannelSync(_:withChannelID:delegate:)
-func (b IOBluetoothDevice) OpenRFCOMMChannelSyncWithChannelIDDelegate(rfcommChannel IIOBluetoothRFCOMMChannel, channelID BluetoothRFCOMMChannelID, channelDelegate objectivec.IObject) kernel.IOReturn {
-	rv := objc.Send[kernel.IOReturn](b.ID, objc.Sel("openRFCOMMChannelSync:withChannelID:delegate:"), rfcommChannel, channelID, channelDelegate)
+func (b IOBluetoothDevice) OpenRFCOMMChannelSyncWithChannelIDDelegate(rfcommChannel *IOBluetoothRFCOMMChannel, channelID BluetoothRFCOMMChannelID, channelDelegate objectivec.IObject) kernel.IOReturn {
+	rv := objc.Send[kernel.IOReturn](b.ID, objc.Sel("openRFCOMMChannelSync:withChannelID:delegate:"), unsafe.Pointer(rfcommChannel), channelID, channelDelegate)
 	return kernel.IOReturn(rv)
 }
 

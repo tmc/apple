@@ -4,7 +4,6 @@ package coreml
 
 import (
 	"github.com/ebitengine/purego"
-	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
 )
 
@@ -31,11 +30,6 @@ var (
 	//
 	// See: https://developer.apple.com/documentation/CoreML/MLModelMetadataKey/versionString
 	MLModelVersionStringKey MLModelMetadataKey
-)
-
-var (
-	// See: https://developer.apple.com/documentation/coreml/mlmodelcollection/didchangenotification
-	MLModelCollectionDidChangeNotification foundation.NSNotification
 )
 
 var (
@@ -78,10 +72,6 @@ func init() {
 				MLModelAuthorKey = MLModelMetadataKey(objc.GoString(cstr))
 			}
 		}
-	}
-
-	if ptr, err := purego.Dlsym(frameworkHandle, "MLModelCollectionDidChangeNotification"); err == nil && ptr != 0 {
-		MLModelCollectionDidChangeNotification = objc.ValueAt[foundation.NSNotification](ptr)
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "MLModelCreatorDefinedKey"); err == nil && ptr != 0 {

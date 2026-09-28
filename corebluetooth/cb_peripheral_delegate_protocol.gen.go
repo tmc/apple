@@ -278,6 +278,25 @@ func (o CBPeripheralDelegateObject) PeripheralDidReadRSSIError(peripheral ICBPer
 	objc.Send[struct{}](o.ID, objc.Sel("peripheral:didReadRSSI:error:"), peripheral, RSSI, error_)
 }
 
+// Tells the delegate that retrieving the value of the peripheral’s current
+// Received Signal Strength Indicator (RSSI) succeeded.
+//
+// peripheral: The peripheral providing this information.
+//
+// error: The reason the call failed, or `nil` if no error occurred.
+//
+// # Discussion
+//
+// Core Bluetooth invokes this method when your app calls the
+// [CBPeripheral.ReadRSSI] method, while the peripheral is connected to the
+// central manager. If successful, the `error` parameter is `nil`. If
+// unsuccessful, the `error` parameter returns the cause of the failure.
+//
+// See: https://developer.apple.com/documentation/CoreBluetooth/CBPeripheralDelegate/peripheralDidUpdateRSSI(_:error:)
+func (o CBPeripheralDelegateObject) PeripheralDidUpdateRSSIError(peripheral ICBPeripheral, error_ foundation.NSError) {
+	objc.Send[struct{}](o.ID, objc.Sel("peripheralDidUpdateRSSI:error:"), peripheral, error_)
+}
+
 // Tells the delegate that a peripheral’s name changed.
 //
 // peripheral: The peripheral providing this information.
@@ -379,6 +398,8 @@ type CBPeripheralDelegateConfig struct {
 	// Retrieving a Peripheral’s RSSI Data
 	// PeripheralDidReadRSSIError — Tells the delegate that retrieving the value of the peripheral’s current Received Signal Strength Indicator (RSSI) succeeded.
 	PeripheralDidReadRSSIError func(peripheral CBPeripheral, RSSI foundation.NSNumber, error_ foundation.NSError)
+	// PeripheralDidUpdateRSSIError — Tells the delegate that retrieving the value of the peripheral’s current Received Signal Strength Indicator (RSSI) succeeded.
+	PeripheralDidUpdateRSSIError func(peripheral CBPeripheral, error_ foundation.NSError)
 
 	// Monitoring Changes to a Peripheral’s Name or Services
 	// PeripheralDidUpdateName — Tells the delegate that a peripheral’s name changed.
@@ -409,9 +430,12 @@ type CBPeripheralDelegateConfig struct {
 
 // NewCBPeripheralDelegate creates an Objective-C object implementing the [CBPeripheralDelegate] protocol.
 //
-// Each call registers a unique Objective-C class containing only the methods
-// set in config. This means [NSObject.RespondsToSelector] works correctly
-// for optional delegate methods — only non-nil callbacks are registered.
+// The object implements only the methods set in config, so
+// [NSObject.RespondsToSelector] reports optional delegate methods
+// accurately. Objects with the same set of methods share one Objective-C
+// class, registered on first use, so creating many of them costs no
+// class or callback registration. The caller owns the returned object;
+// config is dropped when it deallocates.
 //
 // The returned [CBPeripheralDelegateObject] satisfies the [CBPeripheralDelegate] interface
 // and can be passed directly to SetDelegate and similar methods.
@@ -420,344 +444,388 @@ type CBPeripheralDelegateConfig struct {
 //
 // [Apple Documentation]: https://developer.apple.com/documentation/corebluetooth/cbperipheraldelegate
 func NewCBPeripheralDelegate(config CBPeripheralDelegateConfig) CBPeripheralDelegateObject {
-	n := delegateClassCounter.Add(1)
-	className := fmt.Sprintf("GoCBPeripheralDelegate_%d", n)
-
-	var methods []objc.MethodDef
-
-	if config.PeripheralDidDiscoverServices != nil {
-		fn := config.PeripheralDidDiscoverServices
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("peripheral:didDiscoverServices:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, peripheralID objc.ID, error_ID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("CBPeripheralDelegate", "peripheral:didDiscoverServices:")
-					}
-				}()
-				peripheral := CBPeripheralFromID(peripheralID)
-				error_ := foundation.NSErrorFromID(error_ID)
-				fn(peripheral, error_)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.PeripheralDidDiscoverIncludedServicesForServiceError != nil {
-		fn := config.PeripheralDidDiscoverIncludedServicesForServiceError
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("peripheral:didDiscoverIncludedServicesForService:error:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, peripheralID objc.ID, serviceID objc.ID, error_ID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("CBPeripheralDelegate", "peripheral:didDiscoverIncludedServicesForService:error:")
-					}
-				}()
-				peripheral := CBPeripheralFromID(peripheralID)
-				service := CBServiceFromID(serviceID)
-				error_ := foundation.NSErrorFromID(error_ID)
-				fn(peripheral, service, error_)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.PeripheralDidDiscoverCharacteristicsForServiceError != nil {
-		fn := config.PeripheralDidDiscoverCharacteristicsForServiceError
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("peripheral:didDiscoverCharacteristicsForService:error:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, peripheralID objc.ID, serviceID objc.ID, error_ID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("CBPeripheralDelegate", "peripheral:didDiscoverCharacteristicsForService:error:")
-					}
-				}()
-				peripheral := CBPeripheralFromID(peripheralID)
-				service := CBServiceFromID(serviceID)
-				error_ := foundation.NSErrorFromID(error_ID)
-				fn(peripheral, service, error_)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.PeripheralDidDiscoverDescriptorsForCharacteristicError != nil {
-		fn := config.PeripheralDidDiscoverDescriptorsForCharacteristicError
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("peripheral:didDiscoverDescriptorsForCharacteristic:error:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, peripheralID objc.ID, characteristicID objc.ID, error_ID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("CBPeripheralDelegate", "peripheral:didDiscoverDescriptorsForCharacteristic:error:")
-					}
-				}()
-				peripheral := CBPeripheralFromID(peripheralID)
-				characteristic := CBCharacteristicFromID(characteristicID)
-				error_ := foundation.NSErrorFromID(error_ID)
-				fn(peripheral, characteristic, error_)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.PeripheralDidUpdateValueForCharacteristicError != nil {
-		fn := config.PeripheralDidUpdateValueForCharacteristicError
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("peripheral:didUpdateValueForCharacteristic:error:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, peripheralID objc.ID, characteristicID objc.ID, error_ID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("CBPeripheralDelegate", "peripheral:didUpdateValueForCharacteristic:error:")
-					}
-				}()
-				peripheral := CBPeripheralFromID(peripheralID)
-				characteristic := CBCharacteristicFromID(characteristicID)
-				error_ := foundation.NSErrorFromID(error_ID)
-				fn(peripheral, characteristic, error_)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.PeripheralDidUpdateValueForDescriptorError != nil {
-		fn := config.PeripheralDidUpdateValueForDescriptorError
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("peripheral:didUpdateValueForDescriptor:error:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, peripheralID objc.ID, descriptorID objc.ID, error_ID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("CBPeripheralDelegate", "peripheral:didUpdateValueForDescriptor:error:")
-					}
-				}()
-				peripheral := CBPeripheralFromID(peripheralID)
-				descriptor := CBDescriptorFromID(descriptorID)
-				error_ := foundation.NSErrorFromID(error_ID)
-				fn(peripheral, descriptor, error_)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.PeripheralDidWriteValueForCharacteristicError != nil {
-		fn := config.PeripheralDidWriteValueForCharacteristicError
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("peripheral:didWriteValueForCharacteristic:error:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, peripheralID objc.ID, characteristicID objc.ID, error_ID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("CBPeripheralDelegate", "peripheral:didWriteValueForCharacteristic:error:")
-					}
-				}()
-				peripheral := CBPeripheralFromID(peripheralID)
-				characteristic := CBCharacteristicFromID(characteristicID)
-				error_ := foundation.NSErrorFromID(error_ID)
-				fn(peripheral, characteristic, error_)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.PeripheralDidWriteValueForDescriptorError != nil {
-		fn := config.PeripheralDidWriteValueForDescriptorError
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("peripheral:didWriteValueForDescriptor:error:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, peripheralID objc.ID, descriptorID objc.ID, error_ID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("CBPeripheralDelegate", "peripheral:didWriteValueForDescriptor:error:")
-					}
-				}()
-				peripheral := CBPeripheralFromID(peripheralID)
-				descriptor := CBDescriptorFromID(descriptorID)
-				error_ := foundation.NSErrorFromID(error_ID)
-				fn(peripheral, descriptor, error_)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.PeripheralIsReadyToSendWriteWithoutResponse != nil {
-		fn := config.PeripheralIsReadyToSendWriteWithoutResponse
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("peripheralIsReadyToSendWriteWithoutResponse:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, peripheralID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("CBPeripheralDelegate", "peripheralIsReadyToSendWriteWithoutResponse:")
-					}
-				}()
-				peripheral := CBPeripheralFromID(peripheralID)
-				fn(peripheral)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.PeripheralDidUpdateNotificationStateForCharacteristicError != nil {
-		fn := config.PeripheralDidUpdateNotificationStateForCharacteristicError
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("peripheral:didUpdateNotificationStateForCharacteristic:error:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, peripheralID objc.ID, characteristicID objc.ID, error_ID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("CBPeripheralDelegate", "peripheral:didUpdateNotificationStateForCharacteristic:error:")
-					}
-				}()
-				peripheral := CBPeripheralFromID(peripheralID)
-				characteristic := CBCharacteristicFromID(characteristicID)
-				error_ := foundation.NSErrorFromID(error_ID)
-				fn(peripheral, characteristic, error_)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.PeripheralDidReadRSSIError != nil {
-		fn := config.PeripheralDidReadRSSIError
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("peripheral:didReadRSSI:error:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, peripheralID objc.ID, RSSIID objc.ID, error_ID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("CBPeripheralDelegate", "peripheral:didReadRSSI:error:")
-					}
-				}()
-				peripheral := CBPeripheralFromID(peripheralID)
-				RSSI := foundation.NSNumberFromID(RSSIID)
-				error_ := foundation.NSErrorFromID(error_ID)
-				fn(peripheral, RSSI, error_)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.PeripheralDidUpdateName != nil {
-		fn := config.PeripheralDidUpdateName
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("peripheralDidUpdateName:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, peripheralID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("CBPeripheralDelegate", "peripheralDidUpdateName:")
-					}
-				}()
-				peripheral := CBPeripheralFromID(peripheralID)
-				fn(peripheral)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.PeripheralDidOpenL2CAPChannelError != nil {
-		fn := config.PeripheralDidOpenL2CAPChannelError
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("peripheral:didOpenL2CAPChannel:error:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, peripheralID objc.ID, channelID objc.ID, error_ID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("CBPeripheralDelegate", "peripheral:didOpenL2CAPChannel:error:")
-					}
-				}()
-				peripheral := CBPeripheralFromID(peripheralID)
-				channel := CBL2CAPChannelFromID(channelID)
-				error_ := foundation.NSErrorFromID(error_ID)
-				fn(peripheral, channel, error_)
-				_delegateDone = true
-			},
-		})
-	}
-
-	nsObjectClass := objc.GetClass("NSObject")
-	proto := objc.GetProtocol("CBPeripheralDelegate")
-
-	var protocols []*objc.Protocol
-	if proto != nil {
-		protocols = append(protocols, proto)
-	}
-
-	cls, err := objc.RegisterClass(className, nsObjectClass, protocols, nil, methods)
+	instance, err := delegateClassCBPeripheralDelegate.New(&config, []bool{
+		config.PeripheralDidDiscoverServices != nil,
+		config.PeripheralDidDiscoverIncludedServicesForServiceError != nil,
+		config.PeripheralDidDiscoverCharacteristicsForServiceError != nil,
+		config.PeripheralDidDiscoverDescriptorsForCharacteristicError != nil,
+		config.PeripheralDidUpdateValueForCharacteristicError != nil,
+		config.PeripheralDidUpdateValueForDescriptorError != nil,
+		config.PeripheralDidWriteValueForCharacteristicError != nil,
+		config.PeripheralDidWriteValueForDescriptorError != nil,
+		config.PeripheralIsReadyToSendWriteWithoutResponse != nil,
+		config.PeripheralDidUpdateNotificationStateForCharacteristicError != nil,
+		config.PeripheralDidReadRSSIError != nil,
+		config.PeripheralDidUpdateRSSIError != nil,
+		config.PeripheralDidUpdateName != nil,
+		config.PeripheralDidOpenL2CAPChannelError != nil,
+	})
 	if err != nil {
-		panic(fmt.Sprintf("NewCBPeripheralDelegate: RegisterClass %s: %v", className, err))
+		panic(fmt.Sprintf("NewCBPeripheralDelegate: %v", err))
 	}
-
-	instance := objc.ID(cls).Send(objc.RegisterName("alloc")).Send(objc.RegisterName("init"))
 	return CBPeripheralDelegateObjectFromID(instance)
 }
+
+// delegateClassCBPeripheralDelegate holds the Objective-C classes behind
+// [NewCBPeripheralDelegate]. Its methods are shared by every object and find the
+// object's [CBPeripheralDelegateConfig] with [objc.DelegateConfig].
+var delegateClassCBPeripheralDelegate = objc.NewDelegateClass("CBPeripheralDelegate",
+	objc.DelegateMethod{
+		Selector: "peripheral:didDiscoverServices:",
+		Fn: func(self objc.ID, _cmd objc.SEL, peripheralID objc.ID, error_ID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*CBPeripheralDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.PeripheralDidDiscoverServices == nil {
+				return
+			}
+			fn := _delegateConfig.PeripheralDidDiscoverServices
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("CBPeripheralDelegate", "peripheral:didDiscoverServices:")
+				}
+			}()
+			peripheral := CBPeripheralFromID(peripheralID)
+			error_ := foundation.NSErrorFromID(error_ID)
+			fn(peripheral, error_)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "peripheral:didDiscoverIncludedServicesForService:error:",
+		Fn: func(self objc.ID, _cmd objc.SEL, peripheralID objc.ID, serviceID objc.ID, error_ID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*CBPeripheralDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.PeripheralDidDiscoverIncludedServicesForServiceError == nil {
+				return
+			}
+			fn := _delegateConfig.PeripheralDidDiscoverIncludedServicesForServiceError
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("CBPeripheralDelegate", "peripheral:didDiscoverIncludedServicesForService:error:")
+				}
+			}()
+			peripheral := CBPeripheralFromID(peripheralID)
+			service := CBServiceFromID(serviceID)
+			error_ := foundation.NSErrorFromID(error_ID)
+			fn(peripheral, service, error_)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "peripheral:didDiscoverCharacteristicsForService:error:",
+		Fn: func(self objc.ID, _cmd objc.SEL, peripheralID objc.ID, serviceID objc.ID, error_ID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*CBPeripheralDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.PeripheralDidDiscoverCharacteristicsForServiceError == nil {
+				return
+			}
+			fn := _delegateConfig.PeripheralDidDiscoverCharacteristicsForServiceError
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("CBPeripheralDelegate", "peripheral:didDiscoverCharacteristicsForService:error:")
+				}
+			}()
+			peripheral := CBPeripheralFromID(peripheralID)
+			service := CBServiceFromID(serviceID)
+			error_ := foundation.NSErrorFromID(error_ID)
+			fn(peripheral, service, error_)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "peripheral:didDiscoverDescriptorsForCharacteristic:error:",
+		Fn: func(self objc.ID, _cmd objc.SEL, peripheralID objc.ID, characteristicID objc.ID, error_ID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*CBPeripheralDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.PeripheralDidDiscoverDescriptorsForCharacteristicError == nil {
+				return
+			}
+			fn := _delegateConfig.PeripheralDidDiscoverDescriptorsForCharacteristicError
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("CBPeripheralDelegate", "peripheral:didDiscoverDescriptorsForCharacteristic:error:")
+				}
+			}()
+			peripheral := CBPeripheralFromID(peripheralID)
+			characteristic := CBCharacteristicFromID(characteristicID)
+			error_ := foundation.NSErrorFromID(error_ID)
+			fn(peripheral, characteristic, error_)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "peripheral:didUpdateValueForCharacteristic:error:",
+		Fn: func(self objc.ID, _cmd objc.SEL, peripheralID objc.ID, characteristicID objc.ID, error_ID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*CBPeripheralDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.PeripheralDidUpdateValueForCharacteristicError == nil {
+				return
+			}
+			fn := _delegateConfig.PeripheralDidUpdateValueForCharacteristicError
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("CBPeripheralDelegate", "peripheral:didUpdateValueForCharacteristic:error:")
+				}
+			}()
+			peripheral := CBPeripheralFromID(peripheralID)
+			characteristic := CBCharacteristicFromID(characteristicID)
+			error_ := foundation.NSErrorFromID(error_ID)
+			fn(peripheral, characteristic, error_)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "peripheral:didUpdateValueForDescriptor:error:",
+		Fn: func(self objc.ID, _cmd objc.SEL, peripheralID objc.ID, descriptorID objc.ID, error_ID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*CBPeripheralDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.PeripheralDidUpdateValueForDescriptorError == nil {
+				return
+			}
+			fn := _delegateConfig.PeripheralDidUpdateValueForDescriptorError
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("CBPeripheralDelegate", "peripheral:didUpdateValueForDescriptor:error:")
+				}
+			}()
+			peripheral := CBPeripheralFromID(peripheralID)
+			descriptor := CBDescriptorFromID(descriptorID)
+			error_ := foundation.NSErrorFromID(error_ID)
+			fn(peripheral, descriptor, error_)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "peripheral:didWriteValueForCharacteristic:error:",
+		Fn: func(self objc.ID, _cmd objc.SEL, peripheralID objc.ID, characteristicID objc.ID, error_ID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*CBPeripheralDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.PeripheralDidWriteValueForCharacteristicError == nil {
+				return
+			}
+			fn := _delegateConfig.PeripheralDidWriteValueForCharacteristicError
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("CBPeripheralDelegate", "peripheral:didWriteValueForCharacteristic:error:")
+				}
+			}()
+			peripheral := CBPeripheralFromID(peripheralID)
+			characteristic := CBCharacteristicFromID(characteristicID)
+			error_ := foundation.NSErrorFromID(error_ID)
+			fn(peripheral, characteristic, error_)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "peripheral:didWriteValueForDescriptor:error:",
+		Fn: func(self objc.ID, _cmd objc.SEL, peripheralID objc.ID, descriptorID objc.ID, error_ID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*CBPeripheralDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.PeripheralDidWriteValueForDescriptorError == nil {
+				return
+			}
+			fn := _delegateConfig.PeripheralDidWriteValueForDescriptorError
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("CBPeripheralDelegate", "peripheral:didWriteValueForDescriptor:error:")
+				}
+			}()
+			peripheral := CBPeripheralFromID(peripheralID)
+			descriptor := CBDescriptorFromID(descriptorID)
+			error_ := foundation.NSErrorFromID(error_ID)
+			fn(peripheral, descriptor, error_)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "peripheralIsReadyToSendWriteWithoutResponse:",
+		Fn: func(self objc.ID, _cmd objc.SEL, peripheralID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*CBPeripheralDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.PeripheralIsReadyToSendWriteWithoutResponse == nil {
+				return
+			}
+			fn := _delegateConfig.PeripheralIsReadyToSendWriteWithoutResponse
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("CBPeripheralDelegate", "peripheralIsReadyToSendWriteWithoutResponse:")
+				}
+			}()
+			peripheral := CBPeripheralFromID(peripheralID)
+			fn(peripheral)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "peripheral:didUpdateNotificationStateForCharacteristic:error:",
+		Fn: func(self objc.ID, _cmd objc.SEL, peripheralID objc.ID, characteristicID objc.ID, error_ID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*CBPeripheralDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.PeripheralDidUpdateNotificationStateForCharacteristicError == nil {
+				return
+			}
+			fn := _delegateConfig.PeripheralDidUpdateNotificationStateForCharacteristicError
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("CBPeripheralDelegate", "peripheral:didUpdateNotificationStateForCharacteristic:error:")
+				}
+			}()
+			peripheral := CBPeripheralFromID(peripheralID)
+			characteristic := CBCharacteristicFromID(characteristicID)
+			error_ := foundation.NSErrorFromID(error_ID)
+			fn(peripheral, characteristic, error_)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "peripheral:didReadRSSI:error:",
+		Fn: func(self objc.ID, _cmd objc.SEL, peripheralID objc.ID, RSSIID objc.ID, error_ID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*CBPeripheralDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.PeripheralDidReadRSSIError == nil {
+				return
+			}
+			fn := _delegateConfig.PeripheralDidReadRSSIError
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("CBPeripheralDelegate", "peripheral:didReadRSSI:error:")
+				}
+			}()
+			peripheral := CBPeripheralFromID(peripheralID)
+			RSSI := foundation.NSNumberFromID(RSSIID)
+			error_ := foundation.NSErrorFromID(error_ID)
+			fn(peripheral, RSSI, error_)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "peripheralDidUpdateRSSI:error:",
+		Fn: func(self objc.ID, _cmd objc.SEL, peripheralID objc.ID, error_ID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*CBPeripheralDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.PeripheralDidUpdateRSSIError == nil {
+				return
+			}
+			fn := _delegateConfig.PeripheralDidUpdateRSSIError
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("CBPeripheralDelegate", "peripheralDidUpdateRSSI:error:")
+				}
+			}()
+			peripheral := CBPeripheralFromID(peripheralID)
+			error_ := foundation.NSErrorFromID(error_ID)
+			fn(peripheral, error_)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "peripheralDidUpdateName:",
+		Fn: func(self objc.ID, _cmd objc.SEL, peripheralID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*CBPeripheralDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.PeripheralDidUpdateName == nil {
+				return
+			}
+			fn := _delegateConfig.PeripheralDidUpdateName
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("CBPeripheralDelegate", "peripheralDidUpdateName:")
+				}
+			}()
+			peripheral := CBPeripheralFromID(peripheralID)
+			fn(peripheral)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "peripheral:didOpenL2CAPChannel:error:",
+		Fn: func(self objc.ID, _cmd objc.SEL, peripheralID objc.ID, channelID objc.ID, error_ID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*CBPeripheralDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.PeripheralDidOpenL2CAPChannelError == nil {
+				return
+			}
+			fn := _delegateConfig.PeripheralDidOpenL2CAPChannelError
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("CBPeripheralDelegate", "peripheral:didOpenL2CAPChannel:error:")
+				}
+			}()
+			peripheral := CBPeripheralFromID(peripheralID)
+			channel := CBL2CAPChannelFromID(channelID)
+			error_ := foundation.NSErrorFromID(error_ID)
+			fn(peripheral, channel, error_)
+			_delegateDone = true
+		},
+	},
+)

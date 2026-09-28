@@ -103,18 +103,39 @@ func NewMPSNDArrayMatrixMultiplication() MPSNDArrayMatrixMultiplication {
 	return rv
 }
 
+// Deprecated: Use [NewMPSNDArrayMatrixMultiplication] instead.
+//
+//go:fix inline
+func NewNDArrayMatrixMultiplication() MPSNDArrayMatrixMultiplication {
+	return NewMPSNDArrayMatrixMultiplication()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
-func NewNDArrayMatrixMultiplicationWithCoder(aDecoder foundation.INSCoder) MPSNDArrayMatrixMultiplication {
+func NewMPSNDArrayMatrixMultiplicationWithCoder(aDecoder foundation.INSCoder) MPSNDArrayMatrixMultiplication {
 	instance := getMPSNDArrayMatrixMultiplicationClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), aDecoder)
 	return MPSNDArrayMatrixMultiplicationFromID(rv)
 }
 
+// Deprecated: Use [NewMPSNDArrayMatrixMultiplicationWithCoder] instead.
+//
+//go:fix inline
+func NewNDArrayMatrixMultiplicationWithCoder(aDecoder foundation.INSCoder) MPSNDArrayMatrixMultiplication {
+	return NewMPSNDArrayMatrixMultiplicationWithCoder(aDecoder)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNDArrayMultiaryKernel/init(coder:device:)
-func NewNDArrayMatrixMultiplicationWithCoderDevice(coder foundation.INSCoder, device metal.MTLDevice) MPSNDArrayMatrixMultiplication {
+func NewMPSNDArrayMatrixMultiplicationWithCoderDevice(coder foundation.INSCoder, device metal.MTLDevice) MPSNDArrayMatrixMultiplication {
 	instance := getMPSNDArrayMatrixMultiplicationClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:device:"), coder, device)
 	return MPSNDArrayMatrixMultiplicationFromID(rv)
+}
+
+// Deprecated: Use [NewMPSNDArrayMatrixMultiplicationWithCoderDevice] instead.
+//
+//go:fix inline
+func NewNDArrayMatrixMultiplicationWithCoderDevice(coder foundation.INSCoder, device metal.MTLDevice) MPSNDArrayMatrixMultiplication {
+	return NewMPSNDArrayMatrixMultiplicationWithCoderDevice(coder, device)
 }
 
 // Initializes a new kernel object.
@@ -132,17 +153,31 @@ func NewNDArrayMatrixMultiplicationWithCoderDevice(coder foundation.INSCoder, de
 // supported.
 //
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(device:)
-func NewNDArrayMatrixMultiplicationWithDevice(device metal.MTLDevice) MPSNDArrayMatrixMultiplication {
+func NewMPSNDArrayMatrixMultiplicationWithDevice(device metal.MTLDevice) MPSNDArrayMatrixMultiplication {
 	instance := getMPSNDArrayMatrixMultiplicationClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:"), device)
 	return MPSNDArrayMatrixMultiplicationFromID(rv)
 }
 
+// Deprecated: Use [NewMPSNDArrayMatrixMultiplicationWithDevice] instead.
+//
+//go:fix inline
+func NewNDArrayMatrixMultiplicationWithDevice(device metal.MTLDevice) MPSNDArrayMatrixMultiplication {
+	return NewMPSNDArrayMatrixMultiplicationWithDevice(device)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNDArrayMultiaryKernel/init(device:sourceCount:)
-func NewNDArrayMatrixMultiplicationWithDeviceSourceCount(device metal.MTLDevice, count uint) MPSNDArrayMatrixMultiplication {
+func NewMPSNDArrayMatrixMultiplicationWithDeviceSourceCount(device metal.MTLDevice, count uint) MPSNDArrayMatrixMultiplication {
 	instance := getMPSNDArrayMatrixMultiplicationClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:sourceCount:"), device, count)
 	return MPSNDArrayMatrixMultiplicationFromID(rv)
+}
+
+// Deprecated: Use [NewMPSNDArrayMatrixMultiplicationWithDeviceSourceCount] instead.
+//
+//go:fix inline
+func NewNDArrayMatrixMultiplicationWithDeviceSourceCount(device metal.MTLDevice, count uint) MPSNDArrayMatrixMultiplication {
+	return NewMPSNDArrayMatrixMultiplicationWithDeviceSourceCount(device, count)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNDArrayMatrixMultiplication/alpha

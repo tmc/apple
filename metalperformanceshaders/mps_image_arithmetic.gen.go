@@ -137,25 +137,53 @@ func NewMPSImageArithmetic() MPSImageArithmetic {
 	return rv
 }
 
+// Deprecated: Use [NewMPSImageArithmetic] instead.
+//
+//go:fix inline
+func NewImageArithmetic() MPSImageArithmetic {
+	return NewMPSImageArithmetic()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
-func NewImageArithmeticWithCoder(aDecoder foundation.INSCoder) MPSImageArithmetic {
+func NewMPSImageArithmeticWithCoder(aDecoder foundation.INSCoder) MPSImageArithmetic {
 	instance := getMPSImageArithmeticClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), aDecoder)
 	return MPSImageArithmeticFromID(rv)
 }
 
+// Deprecated: Use [NewMPSImageArithmeticWithCoder] instead.
+//
+//go:fix inline
+func NewImageArithmeticWithCoder(aDecoder foundation.INSCoder) MPSImageArithmetic {
+	return NewMPSImageArithmeticWithCoder(aDecoder)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSBinaryImageKernel/init(coder:device:)
-func NewImageArithmeticWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSImageArithmetic {
+func NewMPSImageArithmeticWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSImageArithmetic {
 	instance := getMPSImageArithmeticClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:device:"), aDecoder, device)
 	return MPSImageArithmeticFromID(rv)
 }
 
+// Deprecated: Use [NewMPSImageArithmeticWithCoderDevice] instead.
+//
+//go:fix inline
+func NewImageArithmeticWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSImageArithmetic {
+	return NewMPSImageArithmeticWithCoderDevice(aDecoder, device)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSBinaryImageKernel/init(device:)
-func NewImageArithmeticWithDevice(device metal.MTLDevice) MPSImageArithmetic {
+func NewMPSImageArithmeticWithDevice(device metal.MTLDevice) MPSImageArithmetic {
 	instance := getMPSImageArithmeticClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:"), device)
 	return MPSImageArithmeticFromID(rv)
+}
+
+// Deprecated: Use [NewMPSImageArithmeticWithDevice] instead.
+//
+//go:fix inline
+func NewImageArithmeticWithDevice(device metal.MTLDevice) MPSImageArithmetic {
+	return NewMPSImageArithmeticWithDevice(device)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSImageArithmetic/bias

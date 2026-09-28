@@ -119,6 +119,13 @@ func NewNSFetchRequestExpression() NSFetchRequestExpression {
 	return rv
 }
 
+// Deprecated: Use [NewNSFetchRequestExpression] instead.
+//
+//go:fix inline
+func NewFetchRequestExpression() NSFetchRequestExpression {
+	return NewNSFetchRequestExpression()
+}
+
 // Returns an expression which will evaluate to the result of executing a
 // fetch request on a context.
 //

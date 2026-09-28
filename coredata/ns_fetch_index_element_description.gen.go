@@ -135,14 +135,28 @@ func NewNSFetchIndexElementDescription() NSFetchIndexElementDescription {
 	return rv
 }
 
+// Deprecated: Use [NewNSFetchIndexElementDescription] instead.
+//
+//go:fix inline
+func NewFetchIndexElementDescription() NSFetchIndexElementDescription {
+	return NewNSFetchIndexElementDescription()
+}
+
 // Creates an index element description using the specified property
 // description and collation type.
 //
 // See: https://developer.apple.com/documentation/CoreData/NSFetchIndexElementDescription/init(property:collationType:)
-func NewFetchIndexElementDescriptionWithPropertyCollationType(property INSPropertyDescription, collationType NSFetchIndexElementType) NSFetchIndexElementDescription {
+func NewNSFetchIndexElementDescriptionWithPropertyCollationType(property INSPropertyDescription, collationType NSFetchIndexElementType) NSFetchIndexElementDescription {
 	instance := getNSFetchIndexElementDescriptionClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithProperty:collationType:"), property, collationType)
 	return NSFetchIndexElementDescriptionFromID(rv)
+}
+
+// Deprecated: Use [NewNSFetchIndexElementDescriptionWithPropertyCollationType] instead.
+//
+//go:fix inline
+func NewFetchIndexElementDescriptionWithPropertyCollationType(property INSPropertyDescription, collationType NSFetchIndexElementType) NSFetchIndexElementDescription {
+	return NewNSFetchIndexElementDescriptionWithPropertyCollationType(property, collationType)
 }
 
 // Creates an index element description using the specified property

@@ -52,7 +52,7 @@ func NewMIDICIProfileChangedBlock(handler MIDICIProfileChangedBlock) (objc.ID, f
 	if handler == nil {
 		return 0, func() {}
 	}
-	block := objc.NewBlock(func(b objc.Block, primitive MIDICISession, extra0 uint32, extra1 MIDICIProfile, extra2 int32) {
+	block := objc.NewBlock(func(b objc.Block, primitive MIDICISession, extra0 byte, extra1 MIDICIProfile, extra2 int8) {
 		handler(primitive, extra0, extra1, extra2)
 	})
 	return objc.ID(block), func() { block.Release() }
@@ -66,7 +66,7 @@ func NewMIDICIProfileSpecificDataBlock(handler MIDICIProfileSpecificDataBlock) (
 	if handler == nil {
 		return 0, func() {}
 	}
-	block := objc.NewBlock(func(b objc.Block, primitive MIDICISession, extra0 uint32, extra1 MIDICIProfile, extra2 foundation.NSData) {
+	block := objc.NewBlock(func(b objc.Block, primitive MIDICISession, extra0 byte, extra1 MIDICIProfile, extra2 foundation.NSData) {
 		handler(primitive, extra0, extra1, extra2)
 	})
 	return objc.ID(block), func() { block.Release() }
@@ -114,16 +114,16 @@ func NewMIDICISessionErrorBlock(handler MIDICISessionErrorHandler) (objc.ID, fun
 	return objc.ID(block), func() { block.Release() }
 }
 
-// MIDICISessionUint32MIDICIProfileDataHandler is the signature for a completion handler block.
-type MIDICISessionUint32MIDICIProfileDataHandler = func(*MIDICISession, uint32, *MIDICIProfile, *foundation.NSData)
+// MIDICISessionUint8MIDICIProfileDataHandler is the signature for a completion handler block.
+type MIDICISessionUint8MIDICIProfileDataHandler = func(*MIDICISession, uint8, *MIDICIProfile, *foundation.NSData)
 
-// NewMIDICISessionUint32MIDICIProfileDataBlock wraps a Go [MIDICISessionUint32MIDICIProfileDataHandler] as an Objective-C block.
+// NewMIDICISessionUint8MIDICIProfileDataBlock wraps a Go [MIDICISessionUint8MIDICIProfileDataHandler] as an Objective-C block.
 // The caller must defer the returned cleanup function.
-func NewMIDICISessionUint32MIDICIProfileDataBlock(handler MIDICISessionUint32MIDICIProfileDataHandler) (objc.ID, func()) {
+func NewMIDICISessionUint8MIDICIProfileDataBlock(handler MIDICISessionUint8MIDICIProfileDataHandler) (objc.ID, func()) {
 	if handler == nil {
 		return 0, func() {}
 	}
-	block := objc.NewBlock(func(b objc.Block, resultID objc.ID, extra0 uint32, extra1ID objc.ID, extra2ID objc.ID) {
+	block := objc.NewBlock(func(b objc.Block, resultID objc.ID, extra0 uint8, extra1ID objc.ID, extra2ID objc.ID) {
 		var result *MIDICISession
 		if resultID != 0 {
 			objc.Send[objc.ID](resultID, objc.Sel("retain"))
@@ -147,16 +147,16 @@ func NewMIDICISessionUint32MIDICIProfileDataBlock(handler MIDICISessionUint32MID
 	return objc.ID(block), func() { block.Release() }
 }
 
-// MIDICISessionUint32MIDICIProfileInt32Handler is the signature for a completion handler block.
-type MIDICISessionUint32MIDICIProfileInt32Handler = func(*MIDICISession, uint32, *MIDICIProfile, int32)
+// MIDICISessionUint8MIDICIProfileInt8Handler is the signature for a completion handler block.
+type MIDICISessionUint8MIDICIProfileInt8Handler = func(*MIDICISession, uint8, *MIDICIProfile, int8)
 
-// NewMIDICISessionUint32MIDICIProfileInt32Block wraps a Go [MIDICISessionUint32MIDICIProfileInt32Handler] as an Objective-C block.
+// NewMIDICISessionUint8MIDICIProfileInt8Block wraps a Go [MIDICISessionUint8MIDICIProfileInt8Handler] as an Objective-C block.
 // The caller must defer the returned cleanup function.
-func NewMIDICISessionUint32MIDICIProfileInt32Block(handler MIDICISessionUint32MIDICIProfileInt32Handler) (objc.ID, func()) {
+func NewMIDICISessionUint8MIDICIProfileInt8Block(handler MIDICISessionUint8MIDICIProfileInt8Handler) (objc.ID, func()) {
 	if handler == nil {
 		return 0, func() {}
 	}
-	block := objc.NewBlock(func(b objc.Block, resultID objc.ID, extra0 uint32, extra1ID objc.ID, extra2 int32) {
+	block := objc.NewBlock(func(b objc.Block, resultID objc.ID, extra0 uint8, extra1ID objc.ID, extra2 int8) {
 		var result *MIDICISession
 		if resultID != 0 {
 			objc.Send[objc.ID](resultID, objc.Sel("retain"))
@@ -205,6 +205,20 @@ func NewMIDINotifyBlock(handler MIDINotifyBlock) (objc.ID, func()) {
 	}
 	block := objc.NewBlock(func(b objc.Block, primitiveVal *MIDINotification) {
 		handler(primitiveVal)
+	})
+	return objc.ID(block), func() { block.Release() }
+}
+
+// MIDIReadBlock handles A block receiving MIDI input.
+
+// NewMIDIReadBlock wraps a Go [MIDIReadBlock] as an Objective-C block.
+// The caller must defer the returned cleanup function.
+func NewMIDIReadBlock(handler MIDIReadBlock) (objc.ID, func()) {
+	if handler == nil {
+		return 0, func() {}
+	}
+	block := objc.NewBlock(func(b objc.Block, primitive *MIDIPacketList, extra0 unsafe.Pointer) {
+		handler(primitive, extra0)
 	})
 	return objc.ID(block), func() { block.Release() }
 }

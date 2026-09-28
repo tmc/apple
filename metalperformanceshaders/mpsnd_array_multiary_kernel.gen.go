@@ -4,6 +4,7 @@ package metalperformanceshaders
 
 import (
 	"sync"
+	"unsafe"
 
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/metal"
@@ -85,7 +86,7 @@ type IMPSNDArrayMultiaryKernel interface {
 	EncodeToCommandBufferSourceArrays(cmdBuf metal.MTLCommandBuffer, sourceArrays []MPSNDArray) IMPSNDArray
 	EncodeToCommandBufferSourceArraysDestinationArray(cmdBuf metal.MTLCommandBuffer, sourceArrays []MPSNDArray, destination IMPSNDArray)
 	EncodeToCommandBufferSourceArraysResultStateDestinationArray(cmdBuf metal.MTLCommandBuffer, sourceArrays []MPSNDArray, outGradientState IMPSState, destination IMPSNDArray)
-	EncodeToCommandBufferSourceArraysResultStateOutputStateIsTemporary(cmdBuf metal.MTLCommandBuffer, sourceArrays []MPSNDArray, outGradientState IMPSState, outputStateIsTemporary bool) IMPSNDArray
+	EncodeToCommandBufferSourceArraysResultStateOutputStateIsTemporary(cmdBuf metal.MTLCommandBuffer, sourceArrays []MPSNDArray, outGradientState *MPSState, outputStateIsTemporary bool) IMPSNDArray
 }
 
 // Init initializes the instance.
@@ -107,18 +108,39 @@ func NewMPSNDArrayMultiaryKernel() MPSNDArrayMultiaryKernel {
 	return rv
 }
 
+// Deprecated: Use [NewMPSNDArrayMultiaryKernel] instead.
+//
+//go:fix inline
+func NewNDArrayMultiaryKernel() MPSNDArrayMultiaryKernel {
+	return NewMPSNDArrayMultiaryKernel()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
-func NewNDArrayMultiaryKernelWithCoder(aDecoder foundation.INSCoder) MPSNDArrayMultiaryKernel {
+func NewMPSNDArrayMultiaryKernelWithCoder(aDecoder foundation.INSCoder) MPSNDArrayMultiaryKernel {
 	instance := getMPSNDArrayMultiaryKernelClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), aDecoder)
 	return MPSNDArrayMultiaryKernelFromID(rv)
 }
 
+// Deprecated: Use [NewMPSNDArrayMultiaryKernelWithCoder] instead.
+//
+//go:fix inline
+func NewNDArrayMultiaryKernelWithCoder(aDecoder foundation.INSCoder) MPSNDArrayMultiaryKernel {
+	return NewMPSNDArrayMultiaryKernelWithCoder(aDecoder)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNDArrayMultiaryKernel/init(coder:device:)
-func NewNDArrayMultiaryKernelWithCoderDevice(coder foundation.INSCoder, device metal.MTLDevice) MPSNDArrayMultiaryKernel {
+func NewMPSNDArrayMultiaryKernelWithCoderDevice(coder foundation.INSCoder, device metal.MTLDevice) MPSNDArrayMultiaryKernel {
 	instance := getMPSNDArrayMultiaryKernelClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:device:"), coder, device)
 	return MPSNDArrayMultiaryKernelFromID(rv)
+}
+
+// Deprecated: Use [NewMPSNDArrayMultiaryKernelWithCoderDevice] instead.
+//
+//go:fix inline
+func NewNDArrayMultiaryKernelWithCoderDevice(coder foundation.INSCoder, device metal.MTLDevice) MPSNDArrayMultiaryKernel {
+	return NewMPSNDArrayMultiaryKernelWithCoderDevice(coder, device)
 }
 
 // Initializes a new kernel object.
@@ -136,17 +158,31 @@ func NewNDArrayMultiaryKernelWithCoderDevice(coder foundation.INSCoder, device m
 // supported.
 //
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(device:)
-func NewNDArrayMultiaryKernelWithDevice(device metal.MTLDevice) MPSNDArrayMultiaryKernel {
+func NewMPSNDArrayMultiaryKernelWithDevice(device metal.MTLDevice) MPSNDArrayMultiaryKernel {
 	instance := getMPSNDArrayMultiaryKernelClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:"), device)
 	return MPSNDArrayMultiaryKernelFromID(rv)
 }
 
+// Deprecated: Use [NewMPSNDArrayMultiaryKernelWithDevice] instead.
+//
+//go:fix inline
+func NewNDArrayMultiaryKernelWithDevice(device metal.MTLDevice) MPSNDArrayMultiaryKernel {
+	return NewMPSNDArrayMultiaryKernelWithDevice(device)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNDArrayMultiaryKernel/init(device:sourceCount:)
-func NewNDArrayMultiaryKernelWithDeviceSourceCount(device metal.MTLDevice, count uint) MPSNDArrayMultiaryKernel {
+func NewMPSNDArrayMultiaryKernelWithDeviceSourceCount(device metal.MTLDevice, count uint) MPSNDArrayMultiaryKernel {
 	instance := getMPSNDArrayMultiaryKernelClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:sourceCount:"), device, count)
 	return MPSNDArrayMultiaryKernelFromID(rv)
+}
+
+// Deprecated: Use [NewMPSNDArrayMultiaryKernelWithDeviceSourceCount] instead.
+//
+//go:fix inline
+func NewNDArrayMultiaryKernelWithDeviceSourceCount(device metal.MTLDevice, count uint) MPSNDArrayMultiaryKernel {
+	return NewMPSNDArrayMultiaryKernelWithDeviceSourceCount(device, count)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNDArrayMultiaryKernel/encode(to:commandBuffer:sourceArrays:destinationArray:)
@@ -171,7 +207,7 @@ func (n MPSNDArrayMultiaryKernel) EncodeToCommandBufferSourceArraysResultStateDe
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNDArrayMultiaryKernel/encode(to:sourceArrays:resultState:outputStateIsTemporary:)
-func (n MPSNDArrayMultiaryKernel) EncodeToCommandBufferSourceArraysResultStateOutputStateIsTemporary(cmdBuf metal.MTLCommandBuffer, sourceArrays []MPSNDArray, outGradientState IMPSState, outputStateIsTemporary bool) IMPSNDArray {
-	rv := objc.Send[objc.ID](n.ID, objc.Sel("encodeToCommandBuffer:sourceArrays:resultState:outputStateIsTemporary:"), cmdBuf, objectivec.IObjectSliceToNSArray(sourceArrays), outGradientState, outputStateIsTemporary)
+func (n MPSNDArrayMultiaryKernel) EncodeToCommandBufferSourceArraysResultStateOutputStateIsTemporary(cmdBuf metal.MTLCommandBuffer, sourceArrays []MPSNDArray, outGradientState *MPSState, outputStateIsTemporary bool) IMPSNDArray {
+	rv := objc.Send[objc.ID](n.ID, objc.Sel("encodeToCommandBuffer:sourceArrays:resultState:outputStateIsTemporary:"), cmdBuf, objectivec.IObjectSliceToNSArray(sourceArrays), unsafe.Pointer(outGradientState), outputStateIsTemporary)
 	return MPSNDArrayFromID(rv)
 }

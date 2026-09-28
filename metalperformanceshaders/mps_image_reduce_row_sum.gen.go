@@ -86,23 +86,51 @@ func NewMPSImageReduceRowSum() MPSImageReduceRowSum {
 	return rv
 }
 
+// Deprecated: Use [NewMPSImageReduceRowSum] instead.
+//
+//go:fix inline
+func NewImageReduceRowSum() MPSImageReduceRowSum {
+	return NewMPSImageReduceRowSum()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
-func NewImageReduceRowSumWithCoder(aDecoder foundation.INSCoder) MPSImageReduceRowSum {
+func NewMPSImageReduceRowSumWithCoder(aDecoder foundation.INSCoder) MPSImageReduceRowSum {
 	instance := getMPSImageReduceRowSumClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), aDecoder)
 	return MPSImageReduceRowSumFromID(rv)
 }
 
+// Deprecated: Use [NewMPSImageReduceRowSumWithCoder] instead.
+//
+//go:fix inline
+func NewImageReduceRowSumWithCoder(aDecoder foundation.INSCoder) MPSImageReduceRowSum {
+	return NewMPSImageReduceRowSumWithCoder(aDecoder)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSUnaryImageKernel/init(coder:device:)
-func NewImageReduceRowSumWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSImageReduceRowSum {
+func NewMPSImageReduceRowSumWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSImageReduceRowSum {
 	instance := getMPSImageReduceRowSumClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:device:"), aDecoder, device)
 	return MPSImageReduceRowSumFromID(rv)
 }
 
+// Deprecated: Use [NewMPSImageReduceRowSumWithCoderDevice] instead.
+//
+//go:fix inline
+func NewImageReduceRowSumWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSImageReduceRowSum {
+	return NewMPSImageReduceRowSumWithCoderDevice(aDecoder, device)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSImageReduceRowSum/init(device:)
-func NewImageReduceRowSumWithDevice(device metal.MTLDevice) MPSImageReduceRowSum {
+func NewMPSImageReduceRowSumWithDevice(device metal.MTLDevice) MPSImageReduceRowSum {
 	instance := getMPSImageReduceRowSumClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:"), device)
 	return MPSImageReduceRowSumFromID(rv)
+}
+
+// Deprecated: Use [NewMPSImageReduceRowSumWithDevice] instead.
+//
+//go:fix inline
+func NewImageReduceRowSumWithDevice(device metal.MTLDevice) MPSImageReduceRowSum {
+	return NewMPSImageReduceRowSumWithDevice(device)
 }

@@ -92,9 +92,97 @@ func NewCLCircularRegion() CLCircularRegion {
 	return rv
 }
 
+// Deprecated: Use [NewCLCircularRegion] instead.
+//
+//go:fix inline
+func NewCircularRegion() CLCircularRegion {
+	return NewCLCircularRegion()
+}
+
+// Initializes and returns a region object defining a circular area.
+//
+// center: The center point of the region.
+//
+// radius: The distance (measured in meters) from the center point that marks the
+// boundary of the region.
+//
+// identifier: A unique identifier to associate with the region object. You use this
+// identifier to differentiate regions within your application. This value
+// must not be `nil`.
+//
+// # Return Value
+//
+// An initialized region object.
+//
+// # Discussion
+//
+// In iOS, use a [CLCircularRegion] object to manage geographic regions.
+//
+// See: https://developer.apple.com/documentation/CoreLocation/CLRegion/init(circularRegionWithCenter:radius:identifier:)
+func NewCLCircularRegionCircularRegionWithCenterRadiusIdentifier(center CLLocationCoordinate2D, radius CLLocationDistance, identifier string) CLCircularRegion {
+	instance := getCLCircularRegionClass().Alloc()
+	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initCircularRegionWithCenter:radius:identifier:"), center, radius, objc.String(identifier))
+	return CLCircularRegionFromID(rv)
+}
+
+// Deprecated: Use [NewCLCircularRegionCircularRegionWithCenterRadiusIdentifier] instead.
+//
+//go:fix inline
+func NewCircularRegionCircularRegionWithCenterRadiusIdentifier(center CLLocationCoordinate2D, radius CLLocationDistance, identifier string) CLCircularRegion {
+	return NewCLCircularRegionCircularRegionWithCenterRadiusIdentifier(center, radius, identifier)
+}
+
+// Creates and returns a region object defining a circular geographic area.
+//
+// center: The center point of the geographic region to monitor.
+//
+// radius: The distance (measured in meters) from the center point of the geographic
+// region to the edge of the circular boundary.
+//
+// identifier: A unique identifier to associate with the region object. You use this
+// identifier to differentiate regions within your app. This value can’t be
+// `nil`.
+//
+// # Return Value
+//
+// An initialized region object.
+//
+// # Discussion
+//
+// When defining a geographic region, remember that the location manager
+// doesn’t generate notifications immediately upon crossing a region
+// boundary. Instead, it applies time and distance criteria to ensure that the
+// crossing is intentional and needs to trigger a notification. So choose a
+// center point and radius that are appropriate and give you enough time to
+// alert the user. For more information, see the information about region
+// monitoring in [Location and Maps Programming Guide].
+//
+// See: https://developer.apple.com/documentation/CoreLocation/CLCircularRegion/init(center:radius:identifier:)
+//
+// [Location and Maps Programming Guide]: https://developer.apple.com/library/archive/documentation/UserExperience/Conceptual/LocationAwarenessPG/Introduction/Introduction.html#//apple_ref/doc/uid/TP40009497
+func NewCLCircularRegionWithCenterRadiusIdentifier(center CLLocationCoordinate2D, radius CLLocationDistance, identifier string) CLCircularRegion {
+	instance := getCLCircularRegionClass().Alloc()
+	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCenter:radius:identifier:"), center, radius, objc.String(identifier))
+	return CLCircularRegionFromID(rv)
+}
+
+// Deprecated: Use [NewCLCircularRegionWithCenterRadiusIdentifier] instead.
+//
+//go:fix inline
+func NewCircularRegionWithCenterRadiusIdentifier(center CLLocationCoordinate2D, radius CLLocationDistance, identifier string) CLCircularRegion {
+	return NewCLCircularRegionWithCenterRadiusIdentifier(center, radius, identifier)
+}
+
 // See: https://developer.apple.com/documentation/CoreLocation/CLRegion/init(coder:)
-func NewCircularRegionWithCoder(coder foundation.INSCoder) CLCircularRegion {
+func NewCLCircularRegionWithCoder(coder foundation.INSCoder) CLCircularRegion {
 	instance := getCLCircularRegionClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return CLCircularRegionFromID(rv)
+}
+
+// Deprecated: Use [NewCLCircularRegionWithCoder] instead.
+//
+//go:fix inline
+func NewCircularRegionWithCoder(coder foundation.INSCoder) CLCircularRegion {
+	return NewCLCircularRegionWithCoder(coder)
 }

@@ -75,9 +75,9 @@ func (o MPSCNNInstanceNormalizationDataSourceObject) Label() string {
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNInstanceNormalizationDataSource/copy(with:device:)
-func (o MPSCNNInstanceNormalizationDataSourceObject) CopyWithZoneDevice(zone unsafe.Pointer, device metal.MTLDevice) objectivec.IObject {
+func (o MPSCNNInstanceNormalizationDataSourceObject) CopyWithZoneDevice(zone unsafe.Pointer, device metal.MTLDevice) objc.ID {
 	rv := objc.Send[objc.ID](o.ID, objc.Sel("copyWithZone:device:"), zone, device)
-	return objectivec.Object{ID: rv}
+	return rv
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNInstanceNormalizationDataSource/encode(with:)

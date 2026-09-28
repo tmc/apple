@@ -108,6 +108,7 @@ func (cc CBPeripheralClass) Alloc() CBPeripheral {
 // # Accessing a Peripheral’s Signal Strength
 //
 //   - [CBPeripheral.ReadRSSI]: Retrieves the current RSSI value for the peripheral while connected to the central manager.
+//   - [CBPeripheral.RSSI]: The Received Signal Strength Indicator (RSSI), in decibels, of the peripheral.
 //
 // # Working with L2CAP Channels
 //
@@ -172,6 +173,7 @@ func CBPeripheralFromID(id objc.ID) CBPeripheral {
 // # Accessing a Peripheral’s Signal Strength
 //
 //   - [ICBPeripheral.ReadRSSI]: Retrieves the current RSSI value for the peripheral while connected to the central manager.
+//   - [ICBPeripheral.RSSI]: The Received Signal Strength Indicator (RSSI), in decibels, of the peripheral.
 //
 // # Working with L2CAP Channels
 //
@@ -237,6 +239,8 @@ type ICBPeripheral interface {
 
 	// Retrieves the current RSSI value for the peripheral while connected to the central manager.
 	ReadRSSI()
+	// The Received Signal Strength Indicator (RSSI), in decibels, of the peripheral.
+	RSSI() foundation.NSNumber
 
 	// Topic: Working with L2CAP Channels
 
@@ -520,9 +524,9 @@ func (c CBPeripheral) SetNotifyValueForCharacteristic(enabled bool, characterist
 //
 // On macOS, when you call this method to retrieve the Received Signal
 // Strength Indicator (RSSI) of the peripheral while connected to the central
-// manager, the peripheral calls the [peripheralDidUpdateRSSI(_:error:)]
-// method of its delegate object. If retrieving the RSSI value of the
-// peripheral succeeds, you can access it through the peripheral’s [rssi]
+// manager, the peripheral calls the [PeripheralDidUpdateRSSIError] method of
+// its delegate object. If retrieving the RSSI value of the peripheral
+// succeeds, you can access it through the peripheral’s [CBPeripheral.RSSI]
 // property.
 //
 // On iOS and tvOS, when you call this method to retrieve the RSSI of the
@@ -531,9 +535,6 @@ func (c CBPeripheral) SetNotifyValueForCharacteristic(enabled bool, characterist
 // the RSSI value as a parameter.
 //
 // See: https://developer.apple.com/documentation/CoreBluetooth/CBPeripheral/readRSSI()
-//
-// [peripheralDidUpdateRSSI(_:error:)]: https://developer.apple.com/documentation/CoreBluetooth/CBPeripheralDelegate/peripheralDidUpdateRSSI(_:error:)
-// [rssi]: https://developer.apple.com/documentation/CoreBluetooth/CBPeripheral/rssi
 func (c CBPeripheral) ReadRSSI() {
 	objc.Send[objc.ID](c.ID, objc.Sel("readRSSI"))
 }
@@ -627,4 +628,21 @@ func (c CBPeripheral) State() CBPeripheralState {
 func (c CBPeripheral) CanSendWriteWithoutResponse() bool {
 	rv := objc.Send[bool](c.ID, objc.Sel("canSendWriteWithoutResponse"))
 	return rv
+}
+
+// The Received Signal Strength Indicator (RSSI), in decibels, of the
+// peripheral.
+//
+// # Discussion
+//
+// Returns a number, in decibels, that indicates the RSSI of the peripheral
+// while connected to the central manager. You can use a connected
+// peripheral’s RSSI property to determine the peripheral’s proximity. The
+// default value of this property is `nil`; the first successful call to
+// [CBPeripheral.ReadRSSI] sets its value.
+//
+// See: https://developer.apple.com/documentation/CoreBluetooth/CBPeripheral/rssi
+func (c CBPeripheral) RSSI() foundation.NSNumber {
+	rv := objc.Send[objc.ID](c.ID, objc.Sel("RSSI"))
+	return foundation.NSNumberFromID(objc.ID(rv))
 }

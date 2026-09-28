@@ -146,7 +146,6 @@ import (
 // shared cache as bundles.
 var frameworkPaths = []string{
 	"/System/Library/Frameworks/Metal.framework/Metal",
-	"/usr/lib/libMetal.dylib",
 }
 
 // frameworkHandle is the handle to the loaded framework.

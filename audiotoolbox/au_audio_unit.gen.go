@@ -508,9 +508,9 @@ type IAUAudioUnit interface {
 	// Topic: Optimizing Performance
 
 	// The audio unit’s processing latency, in seconds.
-	Latency() foundation.NSTimeInterval
+	Latency() foundation.TimeInterval
 	// The audio unit’s tail time, in seconds.
-	TailTime() foundation.NSTimeInterval
+	TailTime() foundation.TimeInterval
 	// Provides a trade-off between rendering quality and CPU load.
 	RenderQuality() int
 	SetRenderQuality(value int)
@@ -548,8 +548,8 @@ type IAUAudioUnit interface {
 	ProfileStateForCableChannel(cable uint8, channel MIDIChannelNumber) coremidi.MIDICIProfileState
 	EnableProfileCableOnChannelError(profile *coremidi.MIDICIProfile, cable uint8, channel MIDIChannelNumber) (bool, error)
 	DisableProfileCableOnChannelError(profile *coremidi.MIDICIProfile, cable uint8, channel MIDIChannelNumber) (bool, error)
-	ProfileChangedBlock() Uint32Uint32MIDICIProfileBoolHandler
-	SetProfileChangedBlock(value Uint32Uint32MIDICIProfileBoolHandler)
+	ProfileChangedBlock() Uint8Uint8MIDICIProfileBoolHandler
+	SetProfileChangedBlock(value Uint8Uint8MIDICIProfileBoolHandler)
 
 	// Topic: Configuring the Device
 
@@ -574,9 +574,9 @@ type IAUAudioUnit interface {
 	OutputProvider() IntAudioUnitRenderActionFlagsHandler
 	SetOutputProvider(value IntAudioUnitRenderActionFlagsHandler)
 	// The audio device’s input latency, in seconds.
-	DeviceInputLatency() foundation.NSTimeInterval
+	DeviceInputLatency() foundation.TimeInterval
 	// The audio devic’s output latency, in seconds.
-	DeviceOutputLatency() foundation.NSTimeInterval
+	DeviceOutputLatency() foundation.TimeInterval
 	// Starts the audio hardware.
 	StartHardwareAndReturnError() (bool, error)
 	// Stops the audio hardware.
@@ -629,6 +629,13 @@ func NewAUAudioUnit() AUAudioUnit {
 	return rv
 }
 
+// Deprecated: Use [NewAUAudioUnit] instead.
+//
+//go:fix inline
+func NewAudioUnit() AUAudioUnit {
+	return NewAUAudioUnit()
+}
+
 // Synchronously initializes a new audio unit object.
 //
 // componentDescription: The component to instantiate.
@@ -646,7 +653,7 @@ func NewAUAudioUnit() AUAudioUnit {
 // related effects.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/AUAudioUnit/init(componentDescription:)
-func NewAudioUnitWithComponentDescriptionError(componentDescription AudioComponentDescription) (AUAudioUnit, error) {
+func NewAUAudioUnitWithComponentDescriptionError(componentDescription AudioComponentDescription) (AUAudioUnit, error) {
 	var errorPtr objc.ID
 	instance := getAUAudioUnitClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithComponentDescription:error:"), componentDescription, unsafe.Pointer(&errorPtr))
@@ -658,6 +665,13 @@ func NewAudioUnitWithComponentDescriptionError(componentDescription AudioCompone
 		return AUAudioUnit{}, objc.ErrInitFailed
 	}
 	return AUAudioUnitFromID(rv), nil
+}
+
+// Deprecated: Use [NewAUAudioUnitWithComponentDescriptionError] instead.
+//
+//go:fix inline
+func NewAudioUnitWithComponentDescriptionError(componentDescription AudioComponentDescription) (AUAudioUnit, error) {
+	return NewAUAudioUnitWithComponentDescriptionError(componentDescription)
 }
 
 // Synchronously initializes a new audio unit object.
@@ -679,7 +693,7 @@ func NewAudioUnitWithComponentDescriptionError(componentDescription AudioCompone
 // related effects.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/AUAudioUnit/init(componentDescription:options:)
-func NewAudioUnitWithComponentDescriptionOptionsError(componentDescription AudioComponentDescription, options AudioComponentInstantiationOptions) (AUAudioUnit, error) {
+func NewAUAudioUnitWithComponentDescriptionOptionsError(componentDescription AudioComponentDescription, options AudioComponentInstantiationOptions) (AUAudioUnit, error) {
 	var errorPtr objc.ID
 	instance := getAUAudioUnitClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithComponentDescription:options:error:"), componentDescription, options, unsafe.Pointer(&errorPtr))
@@ -691,6 +705,13 @@ func NewAudioUnitWithComponentDescriptionOptionsError(componentDescription Audio
 		return AUAudioUnit{}, objc.ErrInitFailed
 	}
 	return AUAudioUnitFromID(rv), nil
+}
+
+// Deprecated: Use [NewAUAudioUnitWithComponentDescriptionOptionsError] instead.
+//
+//go:fix inline
+func NewAudioUnitWithComponentDescriptionOptionsError(componentDescription AudioComponentDescription, options AudioComponentInstantiationOptions) (AUAudioUnit, error) {
+	return NewAUAudioUnitWithComponentDescriptionOptionsError(componentDescription, options)
 }
 
 // Synchronously initializes a new audio unit object.
@@ -1127,7 +1148,7 @@ func (_AUAudioUnitClass AUAudioUnitClass) InstantiateWithComponentDescriptionOpt
 //
 // [AVAudioUnit]: https://developer.apple.com/documentation/AVFAudio/AVAudioUnit
 // [instantiate(with:options:completionHandler:)]: https://developer.apple.com/documentation/AVFAudio/AVAudioUnit/instantiate(with:options:completionHandler:)
-func (_AUAudioUnitClass AUAudioUnitClass) RegisterSubclassAsComponentDescriptionNameVersion(cls objectivec.Class, componentDescription AudioComponentDescription, name string, version uint32) {
+func (_AUAudioUnitClass AUAudioUnitClass) RegisterSubclassAsComponentDescriptionNameVersion(cls objc.Class, componentDescription AudioComponentDescription, name string, version uint32) {
 	objc.Send[objc.ID](objc.ID(_AUAudioUnitClass.class), objc.Sel("registerSubclass:asComponentDescription:name:version:"), cls, componentDescription, objc.String(name), version)
 }
 
@@ -1552,9 +1573,9 @@ func (a AUAudioUnit) SetMaximumFramesToRender(value AUAudioFrameCount) {
 // `kAudioUnitProperty_Latency` API.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/AUAudioUnit/latency
-func (a AUAudioUnit) Latency() foundation.NSTimeInterval {
+func (a AUAudioUnit) Latency() foundation.TimeInterval {
 	rv := objc.Send[foundation.NSTimeInterval](a.ID, objc.Sel("latency"))
-	return foundation.NSTimeInterval(rv)
+	return foundation.TimeInterval(rv)
 }
 
 // The audio unit’s tail time, in seconds.
@@ -1570,9 +1591,9 @@ func (a AUAudioUnit) Latency() foundation.NSTimeInterval {
 // `kAudioUnitProperty_TailTime` API.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/AUAudioUnit/tailTime
-func (a AUAudioUnit) TailTime() foundation.NSTimeInterval {
+func (a AUAudioUnit) TailTime() foundation.TimeInterval {
 	rv := objc.Send[foundation.NSTimeInterval](a.ID, objc.Sel("tailTime"))
-	return foundation.NSTimeInterval(rv)
+	return foundation.TimeInterval(rv)
 }
 
 // Provides a trade-off between rendering quality and CPU load.
@@ -1771,13 +1792,13 @@ func (a AUAudioUnit) SetChannelMap(value []foundation.NSNumber) {
 }
 
 // See: https://developer.apple.com/documentation/AudioToolbox/AUAudioUnit/profileChangedBlock
-func (a AUAudioUnit) ProfileChangedBlock() Uint32Uint32MIDICIProfileBoolHandler {
+func (a AUAudioUnit) ProfileChangedBlock() Uint8Uint8MIDICIProfileBoolHandler {
 	rv := objc.Send[objc.ID](a.ID, objc.Sel("profileChangedBlock"))
 	_ = rv
 	return nil
 }
-func (a AUAudioUnit) SetProfileChangedBlock(value Uint32Uint32MIDICIProfileBoolHandler) {
-	block, cleanup := NewUint32Uint32MIDICIProfileBoolBlock(value)
+func (a AUAudioUnit) SetProfileChangedBlock(value Uint8Uint8MIDICIProfileBoolHandler) {
+	block, cleanup := NewUint8Uint8MIDICIProfileBoolBlock(value)
 	defer cleanup()
 	objc.Send[struct{}](a.ID, objc.Sel("setProfileChangedBlock:"), block)
 }
@@ -1875,17 +1896,17 @@ func (a AUAudioUnit) SetOutputProvider(value IntAudioUnitRenderActionFlagsHandle
 // The audio device’s input latency, in seconds.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/AUAudioUnit/deviceInputLatency
-func (a AUAudioUnit) DeviceInputLatency() foundation.NSTimeInterval {
+func (a AUAudioUnit) DeviceInputLatency() foundation.TimeInterval {
 	rv := objc.Send[foundation.NSTimeInterval](a.ID, objc.Sel("deviceInputLatency"))
-	return foundation.NSTimeInterval(rv)
+	return foundation.TimeInterval(rv)
 }
 
 // The audio devic’s output latency, in seconds.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/AUAudioUnit/deviceOutputLatency
-func (a AUAudioUnit) DeviceOutputLatency() foundation.NSTimeInterval {
+func (a AUAudioUnit) DeviceOutputLatency() foundation.TimeInterval {
 	rv := objc.Send[foundation.NSTimeInterval](a.ID, objc.Sel("deviceOutputLatency"))
-	return foundation.NSTimeInterval(rv)
+	return foundation.TimeInterval(rv)
 }
 
 // A Boolean that indicates whether the audio unit provides a user interface,

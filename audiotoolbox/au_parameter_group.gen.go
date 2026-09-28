@@ -113,11 +113,25 @@ func NewAUParameterGroup() AUParameterGroup {
 	return rv
 }
 
+// Deprecated: Use [NewAUParameterGroup] instead.
+//
+//go:fix inline
+func NewParameterGroup() AUParameterGroup {
+	return NewAUParameterGroup()
+}
+
 // See: https://developer.apple.com/documentation/AudioToolbox/AUParameterGroup/init(coder:)
-func NewParameterGroupWithCoder(coder foundation.INSCoder) AUParameterGroup {
+func NewAUParameterGroupWithCoder(coder foundation.INSCoder) AUParameterGroup {
 	instance := getAUParameterGroupClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return AUParameterGroupFromID(rv)
+}
+
+// Deprecated: Use [NewAUParameterGroupWithCoder] instead.
+//
+//go:fix inline
+func NewParameterGroupWithCoder(coder foundation.INSCoder) AUParameterGroup {
+	return NewAUParameterGroupWithCoder(coder)
 }
 
 // Returns a flat array of all parameters in the group, including those in

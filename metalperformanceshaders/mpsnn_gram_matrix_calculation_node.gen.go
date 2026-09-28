@@ -113,18 +113,39 @@ func NewMPSNNGramMatrixCalculationNode() MPSNNGramMatrixCalculationNode {
 	return rv
 }
 
+// Deprecated: Use [NewMPSNNGramMatrixCalculationNode] instead.
+//
+//go:fix inline
+func NewGramMatrixCalculationNode() MPSNNGramMatrixCalculationNode {
+	return NewMPSNNGramMatrixCalculationNode()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNGramMatrixCalculationNode/init(source:)
-func NewGramMatrixCalculationNodeWithSource(sourceNode IMPSNNImageNode) MPSNNGramMatrixCalculationNode {
+func NewMPSNNGramMatrixCalculationNodeWithSource(sourceNode IMPSNNImageNode) MPSNNGramMatrixCalculationNode {
 	instance := getMPSNNGramMatrixCalculationNodeClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithSource:"), sourceNode)
 	return MPSNNGramMatrixCalculationNodeFromID(rv)
 }
 
+// Deprecated: Use [NewMPSNNGramMatrixCalculationNodeWithSource] instead.
+//
+//go:fix inline
+func NewGramMatrixCalculationNodeWithSource(sourceNode IMPSNNImageNode) MPSNNGramMatrixCalculationNode {
+	return NewMPSNNGramMatrixCalculationNodeWithSource(sourceNode)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNGramMatrixCalculationNode/init(source:alpha:)
-func NewGramMatrixCalculationNodeWithSourceAlpha(sourceNode IMPSNNImageNode, alpha float32) MPSNNGramMatrixCalculationNode {
+func NewMPSNNGramMatrixCalculationNodeWithSourceAlpha(sourceNode IMPSNNImageNode, alpha float32) MPSNNGramMatrixCalculationNode {
 	instance := getMPSNNGramMatrixCalculationNodeClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithSource:alpha:"), sourceNode, alpha)
 	return MPSNNGramMatrixCalculationNodeFromID(rv)
+}
+
+// Deprecated: Use [NewMPSNNGramMatrixCalculationNodeWithSourceAlpha] instead.
+//
+//go:fix inline
+func NewGramMatrixCalculationNodeWithSourceAlpha(sourceNode IMPSNNImageNode, alpha float32) MPSNNGramMatrixCalculationNode {
+	return NewMPSNNGramMatrixCalculationNodeWithSourceAlpha(sourceNode, alpha)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNGramMatrixCalculationNode/init(source:)

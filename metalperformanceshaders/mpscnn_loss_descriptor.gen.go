@@ -142,10 +142,24 @@ func NewMPSCNNLossDescriptor() MPSCNNLossDescriptor {
 	return rv
 }
 
+// Deprecated: Use [NewMPSCNNLossDescriptor] instead.
+//
+//go:fix inline
+func NewCNNLossDescriptor() MPSCNNLossDescriptor {
+	return NewMPSCNNLossDescriptor()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNLossDescriptor/init(type:reductionType:)
-func NewCNNLossDescriptorCnnLossDescriptorWithTypeReductionType(lossType MPSCNNLossType, reductionType MPSCNNReductionType) MPSCNNLossDescriptor {
+func NewMPSCNNLossDescriptorCnnLossDescriptorWithTypeReductionType(lossType MPSCNNLossType, reductionType MPSCNNReductionType) MPSCNNLossDescriptor {
 	rv := objc.Send[objc.ID](objc.ID(getMPSCNNLossDescriptorClass().class), objc.Sel("cnnLossDescriptorWithType:reductionType:"), lossType, reductionType)
 	return MPSCNNLossDescriptorFromID(rv)
+}
+
+// Deprecated: Use [NewMPSCNNLossDescriptorCnnLossDescriptorWithTypeReductionType] instead.
+//
+//go:fix inline
+func NewCNNLossDescriptorCnnLossDescriptorWithTypeReductionType(lossType MPSCNNLossType, reductionType MPSCNNReductionType) MPSCNNLossDescriptor {
+	return NewMPSCNNLossDescriptorCnnLossDescriptorWithTypeReductionType(lossType, reductionType)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNLossDescriptor/delta

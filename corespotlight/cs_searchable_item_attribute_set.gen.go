@@ -1599,6 +1599,22 @@ func NewCSSearchableItemAttributeSetWithContentType(contentType uniformtypeident
 
 // Creates an attribute set for the specified content type.
 //
+// itemContentType: The uniform type identifier of the content. For example, `kUTTypePNG` or
+// `kUTTypeMovie`.
+//
+// # Return Value
+//
+// An attribute set that represents an item of the specified content type.
+//
+// See: https://developer.apple.com/documentation/CoreSpotlight/CSSearchableItemAttributeSet/init(itemContentType:)
+func NewCSSearchableItemAttributeSetWithItemContentType(itemContentType string) CSSearchableItemAttributeSet {
+	instance := getCSSearchableItemAttributeSetClass().Alloc()
+	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithItemContentType:"), objc.String(itemContentType))
+	return CSSearchableItemAttributeSetFromID(rv)
+}
+
+// Creates an attribute set for the specified content type.
+//
 // contentType: The type of the content. For example, [png] or [movie].
 //
 // # Return Value

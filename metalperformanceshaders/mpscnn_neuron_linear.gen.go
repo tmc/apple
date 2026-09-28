@@ -92,30 +92,91 @@ func NewMPSCNNNeuronLinear() MPSCNNNeuronLinear {
 	return rv
 }
 
+// Deprecated: Use [NewMPSCNNNeuronLinear] instead.
+//
+//go:fix inline
+func NewCNNNeuronLinear() MPSCNNNeuronLinear {
+	return NewMPSCNNNeuronLinear()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
-func NewCNNNeuronLinearWithCoder(aDecoder foundation.INSCoder) MPSCNNNeuronLinear {
+func NewMPSCNNNeuronLinearWithCoder(aDecoder foundation.INSCoder) MPSCNNNeuronLinear {
 	instance := getMPSCNNNeuronLinearClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), aDecoder)
 	return MPSCNNNeuronLinearFromID(rv)
 }
 
+// Deprecated: Use [NewMPSCNNNeuronLinearWithCoder] instead.
+//
+//go:fix inline
+func NewCNNNeuronLinearWithCoder(aDecoder foundation.INSCoder) MPSCNNNeuronLinear {
+	return NewMPSCNNNeuronLinearWithCoder(aDecoder)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNNeuron/init(coder:device:)
-func NewCNNNeuronLinearWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNNeuronLinear {
+func NewMPSCNNNeuronLinearWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNNeuronLinear {
 	instance := getMPSCNNNeuronLinearClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:device:"), aDecoder, device)
 	return MPSCNNNeuronLinearFromID(rv)
 }
 
+// Deprecated: Use [NewMPSCNNNeuronLinearWithCoderDevice] instead.
+//
+//go:fix inline
+func NewCNNNeuronLinearWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNNeuronLinear {
+	return NewMPSCNNNeuronLinearWithCoderDevice(aDecoder, device)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNKernel/init(device:)
-func NewCNNNeuronLinearWithDevice(device metal.MTLDevice) MPSCNNNeuronLinear {
+func NewMPSCNNNeuronLinearWithDevice(device metal.MTLDevice) MPSCNNNeuronLinear {
 	instance := getMPSCNNNeuronLinearClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:"), device)
 	return MPSCNNNeuronLinearFromID(rv)
 }
 
+// Deprecated: Use [NewMPSCNNNeuronLinearWithDevice] instead.
+//
+//go:fix inline
+func NewCNNNeuronLinearWithDevice(device metal.MTLDevice) MPSCNNNeuronLinear {
+	return NewMPSCNNNeuronLinearWithDevice(device)
+}
+
+// Initializes a linear neuron filter.
+//
+// device: The device the filter will run on.
+//
+// a: The “a” variable of the filter function.
+//
+// b: The “b” variable of the filter function.
+//
+// # Return Value
+//
+// A valid [MPSCNNNeuronLinear] object or `nil`, if failure.
+//
+// See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNNeuronLinear/init(device:a:b:)
+func NewMPSCNNNeuronLinearWithDeviceAB(device metal.MTLDevice, a float32, b float32) MPSCNNNeuronLinear {
+	instance := getMPSCNNNeuronLinearClass().Alloc()
+	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:a:b:"), device, a, b)
+	return MPSCNNNeuronLinearFromID(rv)
+}
+
+// Deprecated: Use [NewMPSCNNNeuronLinearWithDeviceAB] instead.
+//
+//go:fix inline
+func NewCNNNeuronLinearWithDeviceAB(device metal.MTLDevice, a float32, b float32) MPSCNNNeuronLinear {
+	return NewMPSCNNNeuronLinearWithDeviceAB(device, a, b)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNNeuron/init(device:neuronDescriptor:)
-func NewCNNNeuronLinearWithDeviceNeuronDescriptor(device metal.MTLDevice, neuronDescriptor IMPSNNNeuronDescriptor) MPSCNNNeuronLinear {
+func NewMPSCNNNeuronLinearWithDeviceNeuronDescriptor(device metal.MTLDevice, neuronDescriptor IMPSNNNeuronDescriptor) MPSCNNNeuronLinear {
 	instance := getMPSCNNNeuronLinearClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:neuronDescriptor:"), device, neuronDescriptor)
 	return MPSCNNNeuronLinearFromID(rv)
+}
+
+// Deprecated: Use [NewMPSCNNNeuronLinearWithDeviceNeuronDescriptor] instead.
+//
+//go:fix inline
+func NewCNNNeuronLinearWithDeviceNeuronDescriptor(device metal.MTLDevice, neuronDescriptor IMPSNNNeuronDescriptor) MPSCNNNeuronLinear {
+	return NewMPSCNNNeuronLinearWithDeviceNeuronDescriptor(device, neuronDescriptor)
 }

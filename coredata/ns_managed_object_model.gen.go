@@ -297,6 +297,13 @@ func NewNSManagedObjectModel() NSManagedObjectModel {
 	return rv
 }
 
+// Deprecated: Use [NewNSManagedObjectModel] instead.
+//
+//go:fix inline
+func NewManagedObjectModel() NSManagedObjectModel {
+	return NewNSManagedObjectModel()
+}
+
 // Creates a single model from an array of existing models.
 //
 // models: An array of instances of [NSManagedObjectModel].
@@ -311,9 +318,16 @@ func NewNSManagedObjectModel() NSManagedObjectModel {
 // frameworks) into one.
 //
 // See: https://developer.apple.com/documentation/CoreData/NSManagedObjectModel/init(byMerging:)
-func NewManagedObjectModelByMergingModels(models []NSManagedObjectModel) NSManagedObjectModel {
+func NewNSManagedObjectModelByMergingModels(models []NSManagedObjectModel) NSManagedObjectModel {
 	rv := objc.Send[objc.ID](objc.ID(getNSManagedObjectModelClass().class), objc.Sel("modelByMergingModels:"), objectivec.IObjectSliceToNSArray(models))
 	return NSManagedObjectModelFromID(rv)
+}
+
+// Deprecated: Use [NewNSManagedObjectModelByMergingModels] instead.
+//
+//go:fix inline
+func NewManagedObjectModelByMergingModels(models []NSManagedObjectModel) NSManagedObjectModel {
+	return NewNSManagedObjectModelByMergingModels(models)
 }
 
 // Returns, for the version information in given metadata, a model merged from
@@ -336,9 +350,16 @@ func NewManagedObjectModelByMergingModels(models []NSManagedObjectModel) NSManag
 // [NSManagedObjectModelClass.MergedModelFromBundlesForStoreMetadata].
 //
 // See: https://developer.apple.com/documentation/CoreData/NSManagedObjectModel/init(byMerging:forStoreMetadata:)
-func NewManagedObjectModelByMergingModelsForStoreMetadata(models []NSManagedObjectModel, metadata foundation.INSDictionary) NSManagedObjectModel {
+func NewNSManagedObjectModelByMergingModelsForStoreMetadata(models []NSManagedObjectModel, metadata foundation.INSDictionary) NSManagedObjectModel {
 	rv := objc.Send[objc.ID](objc.ID(getNSManagedObjectModelClass().class), objc.Sel("modelByMergingModels:forStoreMetadata:"), objectivec.IObjectSliceToNSArray(models), metadata)
 	return NSManagedObjectModelFromID(rv)
+}
+
+// Deprecated: Use [NewNSManagedObjectModelByMergingModelsForStoreMetadata] instead.
+//
+//go:fix inline
+func NewManagedObjectModelByMergingModelsForStoreMetadata(models []NSManagedObjectModel, metadata foundation.INSDictionary) NSManagedObjectModel {
+	return NewNSManagedObjectModelByMergingModelsForStoreMetadata(models, metadata)
 }
 
 // Initializes the managed object model using the model file at the specified
@@ -351,10 +372,17 @@ func NewManagedObjectModelByMergingModelsForStoreMetadata(models []NSManagedObje
 // A managed object model initialized using the file at `url`.
 //
 // See: https://developer.apple.com/documentation/CoreData/NSManagedObjectModel/init(contentsOf:)
-func NewManagedObjectModelWithContentsOfURL(url foundation.NSURL) NSManagedObjectModel {
+func NewNSManagedObjectModelWithContentsOfURL(url foundation.NSURL) NSManagedObjectModel {
 	instance := getNSManagedObjectModelClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithContentsOfURL:"), url)
 	return NSManagedObjectModelFromID(rv)
+}
+
+// Deprecated: Use [NewNSManagedObjectModelWithContentsOfURL] instead.
+//
+//go:fix inline
+func NewManagedObjectModelWithContentsOfURL(url foundation.NSURL) NSManagedObjectModel {
+	return NewNSManagedObjectModelWithContentsOfURL(url)
 }
 
 // Initializes the managed object model using the model file at the specified

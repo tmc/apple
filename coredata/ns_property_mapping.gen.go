@@ -118,6 +118,13 @@ func NewNSPropertyMapping() NSPropertyMapping {
 	return rv
 }
 
+// Deprecated: Use [NewNSPropertyMapping] instead.
+//
+//go:fix inline
+func NewPropertyMapping() NSPropertyMapping {
+	return NewNSPropertyMapping()
+}
+
 // The name of the property in the destination entity for the property
 // mapping.
 //

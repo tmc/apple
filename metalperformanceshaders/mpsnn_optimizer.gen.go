@@ -119,18 +119,39 @@ func NewMPSNNOptimizer() MPSNNOptimizer {
 	return rv
 }
 
+// Deprecated: Use [NewMPSNNOptimizer] instead.
+//
+//go:fix inline
+func NewOptimizer() MPSNNOptimizer {
+	return NewMPSNNOptimizer()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
-func NewOptimizerWithCoder(aDecoder foundation.INSCoder) MPSNNOptimizer {
+func NewMPSNNOptimizerWithCoder(aDecoder foundation.INSCoder) MPSNNOptimizer {
 	instance := getMPSNNOptimizerClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), aDecoder)
 	return MPSNNOptimizerFromID(rv)
 }
 
+// Deprecated: Use [NewMPSNNOptimizerWithCoder] instead.
+//
+//go:fix inline
+func NewOptimizerWithCoder(aDecoder foundation.INSCoder) MPSNNOptimizer {
+	return NewMPSNNOptimizerWithCoder(aDecoder)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:device:)
-func NewOptimizerWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSNNOptimizer {
+func NewMPSNNOptimizerWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSNNOptimizer {
 	instance := getMPSNNOptimizerClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:device:"), aDecoder, device)
 	return MPSNNOptimizerFromID(rv)
+}
+
+// Deprecated: Use [NewMPSNNOptimizerWithCoderDevice] instead.
+//
+//go:fix inline
+func NewOptimizerWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSNNOptimizer {
+	return NewMPSNNOptimizerWithCoderDevice(aDecoder, device)
 }
 
 // Initializes a new kernel object.
@@ -148,10 +169,17 @@ func NewOptimizerWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLD
 // supported.
 //
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(device:)
-func NewOptimizerWithDevice(device metal.MTLDevice) MPSNNOptimizer {
+func NewMPSNNOptimizerWithDevice(device metal.MTLDevice) MPSNNOptimizer {
 	instance := getMPSNNOptimizerClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:"), device)
 	return MPSNNOptimizerFromID(rv)
+}
+
+// Deprecated: Use [NewMPSNNOptimizerWithDevice] instead.
+//
+//go:fix inline
+func NewOptimizerWithDevice(device metal.MTLDevice) MPSNNOptimizer {
+	return NewMPSNNOptimizerWithDevice(device)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNOptimizer/applyGradientClipping

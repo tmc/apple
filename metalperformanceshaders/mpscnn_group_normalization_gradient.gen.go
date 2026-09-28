@@ -82,23 +82,51 @@ func NewMPSCNNGroupNormalizationGradient() MPSCNNGroupNormalizationGradient {
 	return rv
 }
 
+// Deprecated: Use [NewMPSCNNGroupNormalizationGradient] instead.
+//
+//go:fix inline
+func NewCNNGroupNormalizationGradient() MPSCNNGroupNormalizationGradient {
+	return NewMPSCNNGroupNormalizationGradient()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
-func NewCNNGroupNormalizationGradientWithCoder(aDecoder foundation.INSCoder) MPSCNNGroupNormalizationGradient {
+func NewMPSCNNGroupNormalizationGradientWithCoder(aDecoder foundation.INSCoder) MPSCNNGroupNormalizationGradient {
 	instance := getMPSCNNGroupNormalizationGradientClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), aDecoder)
 	return MPSCNNGroupNormalizationGradientFromID(rv)
 }
 
+// Deprecated: Use [NewMPSCNNGroupNormalizationGradientWithCoder] instead.
+//
+//go:fix inline
+func NewCNNGroupNormalizationGradientWithCoder(aDecoder foundation.INSCoder) MPSCNNGroupNormalizationGradient {
+	return NewMPSCNNGroupNormalizationGradientWithCoder(aDecoder)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNGradientKernel/init(coder:device:)
-func NewCNNGroupNormalizationGradientWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNGroupNormalizationGradient {
+func NewMPSCNNGroupNormalizationGradientWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNGroupNormalizationGradient {
 	instance := getMPSCNNGroupNormalizationGradientClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:device:"), aDecoder, device)
 	return MPSCNNGroupNormalizationGradientFromID(rv)
 }
 
+// Deprecated: Use [NewMPSCNNGroupNormalizationGradientWithCoderDevice] instead.
+//
+//go:fix inline
+func NewCNNGroupNormalizationGradientWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNGroupNormalizationGradient {
+	return NewMPSCNNGroupNormalizationGradientWithCoderDevice(aDecoder, device)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNGradientKernel/init(device:)
-func NewCNNGroupNormalizationGradientWithDevice(device metal.MTLDevice) MPSCNNGroupNormalizationGradient {
+func NewMPSCNNGroupNormalizationGradientWithDevice(device metal.MTLDevice) MPSCNNGroupNormalizationGradient {
 	instance := getMPSCNNGroupNormalizationGradientClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:"), device)
 	return MPSCNNGroupNormalizationGradientFromID(rv)
+}
+
+// Deprecated: Use [NewMPSCNNGroupNormalizationGradientWithDevice] instead.
+//
+//go:fix inline
+func NewCNNGroupNormalizationGradientWithDevice(device metal.MTLDevice) MPSCNNGroupNormalizationGradient {
+	return NewMPSCNNGroupNormalizationGradientWithDevice(device)
 }

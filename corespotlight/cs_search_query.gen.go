@@ -198,6 +198,39 @@ func NewCSSearchQuery() CSSearchQuery {
 }
 
 // Initializes and returns a query object with the specified query string and
+// item attributes.
+//
+// # Return Value
+//
+// An initialized query object.
+//
+// # Discussion
+//
+// - queryString: A formatted string that defines the matching criteria to
+// apply to indexed items. To learn how to construct a query string, see
+// [Create a query string for your search]. - This parameter must not be
+// `nil`. - - attributes: An array of strings that represent the attributes of
+// indexed items. Each string corresponds to a property name that your app can
+// set for an item; for a list of possible properties, see
+// [CSSearchableItemAttributeSet]. Passing `nil` for this parameter means that
+// the query doesn’t use attributes to find matching items.
+//
+// # Discussion
+//
+// After you create and initialize a query object, and call
+// [CSSearchQuery.Start] to begin the query, you can’t update or reuse the
+// query object for a new query.
+//
+// See: https://developer.apple.com/documentation/CoreSpotlight/CSSearchQuery/init(queryString:attributes:)
+//
+// [Create a query string for your search]: https://developer.apple.com/documentation/CoreSpotlight/searching-for-information-in-your-app#Create-a-query-string-for-your-search
+func NewCSSearchQueryWithQueryStringAttributes(queryString string, attributes []string) CSSearchQuery {
+	instance := getCSSearchQueryClass().Alloc()
+	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithQueryString:attributes:"), objc.String(queryString), objectivec.StringSliceToNSArray(attributes))
+	return CSSearchQueryFromID(rv)
+}
+
+// Initializes and returns a query object with the specified query string and
 // query context.
 //
 // # Return Value

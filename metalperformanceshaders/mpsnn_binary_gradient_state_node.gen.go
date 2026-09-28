@@ -85,3 +85,10 @@ func NewMPSNNBinaryGradientStateNode() MPSNNBinaryGradientStateNode {
 	rv := objc.Send[MPSNNBinaryGradientStateNode](objc.ID(class.class), objc.Sel("new"))
 	return rv
 }
+
+// Deprecated: Use [NewMPSNNBinaryGradientStateNode] instead.
+//
+//go:fix inline
+func NewBinaryGradientStateNode() MPSNNBinaryGradientStateNode {
+	return NewMPSNNBinaryGradientStateNode()
+}

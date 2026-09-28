@@ -86,23 +86,51 @@ func NewMPSMatrixLogSoftMax() MPSMatrixLogSoftMax {
 	return rv
 }
 
+// Deprecated: Use [NewMPSMatrixLogSoftMax] instead.
+//
+//go:fix inline
+func NewMatrixLogSoftMax() MPSMatrixLogSoftMax {
+	return NewMPSMatrixLogSoftMax()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
-func NewMatrixLogSoftMaxWithCoder(aDecoder foundation.INSCoder) MPSMatrixLogSoftMax {
+func NewMPSMatrixLogSoftMaxWithCoder(aDecoder foundation.INSCoder) MPSMatrixLogSoftMax {
 	instance := getMPSMatrixLogSoftMaxClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), aDecoder)
 	return MPSMatrixLogSoftMaxFromID(rv)
 }
 
+// Deprecated: Use [NewMPSMatrixLogSoftMaxWithCoder] instead.
+//
+//go:fix inline
+func NewMatrixLogSoftMaxWithCoder(aDecoder foundation.INSCoder) MPSMatrixLogSoftMax {
+	return NewMPSMatrixLogSoftMaxWithCoder(aDecoder)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSMatrixSoftMax/init(coder:device:)
-func NewMatrixLogSoftMaxWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSMatrixLogSoftMax {
+func NewMPSMatrixLogSoftMaxWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSMatrixLogSoftMax {
 	instance := getMPSMatrixLogSoftMaxClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:device:"), aDecoder, device)
 	return MPSMatrixLogSoftMaxFromID(rv)
 }
 
+// Deprecated: Use [NewMPSMatrixLogSoftMaxWithCoderDevice] instead.
+//
+//go:fix inline
+func NewMatrixLogSoftMaxWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSMatrixLogSoftMax {
+	return NewMPSMatrixLogSoftMaxWithCoderDevice(aDecoder, device)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSMatrixSoftMax/init(device:)
-func NewMatrixLogSoftMaxWithDevice(device metal.MTLDevice) MPSMatrixLogSoftMax {
+func NewMPSMatrixLogSoftMaxWithDevice(device metal.MTLDevice) MPSMatrixLogSoftMax {
 	instance := getMPSMatrixLogSoftMaxClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:"), device)
 	return MPSMatrixLogSoftMaxFromID(rv)
+}
+
+// Deprecated: Use [NewMPSMatrixLogSoftMaxWithDevice] instead.
+//
+//go:fix inline
+func NewMatrixLogSoftMaxWithDevice(device metal.MTLDevice) MPSMatrixLogSoftMax {
+	return NewMPSMatrixLogSoftMaxWithDevice(device)
 }

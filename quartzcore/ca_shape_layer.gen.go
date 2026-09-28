@@ -213,6 +213,13 @@ func NewCAShapeLayer() CAShapeLayer {
 	return rv
 }
 
+// Deprecated: Use [NewCAShapeLayer] instead.
+//
+//go:fix inline
+func NewShapeLayer() CAShapeLayer {
+	return NewCAShapeLayer()
+}
+
 // Override to copy or initialize custom fields of the specified layer.
 //
 // layer: The layer from which custom fields should be copied.
@@ -236,10 +243,17 @@ func NewCAShapeLayer() CAShapeLayer {
 // presentation layer.
 //
 // See: https://developer.apple.com/documentation/QuartzCore/CALayer/init(layer:)
-func NewShapeLayerWithLayer(layer objectivec.IObject) CAShapeLayer {
+func NewCAShapeLayerWithLayer(layer objectivec.IObject) CAShapeLayer {
 	instance := getCAShapeLayerClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithLayer:"), layer)
 	return CAShapeLayerFromID(rv)
+}
+
+// Deprecated: Use [NewCAShapeLayerWithLayer] instead.
+//
+//go:fix inline
+func NewShapeLayerWithLayer(layer objectivec.IObject) CAShapeLayer {
+	return NewCAShapeLayerWithLayer(layer)
 }
 
 // The path defining the shape to be rendered. Animatable.

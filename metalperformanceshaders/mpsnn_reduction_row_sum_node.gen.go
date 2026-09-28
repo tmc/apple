@@ -80,9 +80,23 @@ func NewMPSNNReductionRowSumNode() MPSNNReductionRowSumNode {
 	return rv
 }
 
+// Deprecated: Use [NewMPSNNReductionRowSumNode] instead.
+//
+//go:fix inline
+func NewReductionRowSumNode() MPSNNReductionRowSumNode {
+	return NewMPSNNReductionRowSumNode()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNUnaryReductionNode/init(source:)
-func NewReductionRowSumNodeWithSource(sourceNode IMPSNNImageNode) MPSNNReductionRowSumNode {
+func NewMPSNNReductionRowSumNodeWithSource(sourceNode IMPSNNImageNode) MPSNNReductionRowSumNode {
 	instance := getMPSNNReductionRowSumNodeClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithSource:"), sourceNode)
 	return MPSNNReductionRowSumNodeFromID(rv)
+}
+
+// Deprecated: Use [NewMPSNNReductionRowSumNodeWithSource] instead.
+//
+//go:fix inline
+func NewReductionRowSumNodeWithSource(sourceNode IMPSNNImageNode) MPSNNReductionRowSumNode {
+	return NewMPSNNReductionRowSumNodeWithSource(sourceNode)
 }

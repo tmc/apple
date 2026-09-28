@@ -110,11 +110,25 @@ func NewMTLSharedEventHandle() MTLSharedEventHandle {
 	return rv
 }
 
+// Deprecated: Use [NewMTLSharedEventHandle] instead.
+//
+//go:fix inline
+func NewSharedEventHandle() MTLSharedEventHandle {
+	return NewMTLSharedEventHandle()
+}
+
 // See: https://developer.apple.com/documentation/Metal/MTLSharedEventHandle/init(coder:)
-func NewSharedEventHandleWithCoder(coder foundation.INSCoder) MTLSharedEventHandle {
+func NewMTLSharedEventHandleWithCoder(coder foundation.INSCoder) MTLSharedEventHandle {
 	instance := getMTLSharedEventHandleClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return MTLSharedEventHandleFromID(rv)
+}
+
+// Deprecated: Use [NewMTLSharedEventHandleWithCoder] instead.
+//
+//go:fix inline
+func NewSharedEventHandleWithCoder(coder foundation.INSCoder) MTLSharedEventHandle {
+	return NewMTLSharedEventHandleWithCoder(coder)
 }
 
 // See: https://developer.apple.com/documentation/Metal/MTLSharedEventHandle/init(coder:)

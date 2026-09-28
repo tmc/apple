@@ -167,25 +167,53 @@ func NewMPSRayIntersector() MPSRayIntersector {
 	return rv
 }
 
+// Deprecated: Use [NewMPSRayIntersector] instead.
+//
+//go:fix inline
+func NewRayIntersector() MPSRayIntersector {
+	return NewMPSRayIntersector()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
-func NewRayIntersectorWithCoder(aDecoder foundation.INSCoder) MPSRayIntersector {
+func NewMPSRayIntersectorWithCoder(aDecoder foundation.INSCoder) MPSRayIntersector {
 	instance := getMPSRayIntersectorClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), aDecoder)
 	return MPSRayIntersectorFromID(rv)
 }
 
+// Deprecated: Use [NewMPSRayIntersectorWithCoder] instead.
+//
+//go:fix inline
+func NewRayIntersectorWithCoder(aDecoder foundation.INSCoder) MPSRayIntersector {
+	return NewMPSRayIntersectorWithCoder(aDecoder)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSRayIntersector/init(coder:device:)
-func NewRayIntersectorWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSRayIntersector {
+func NewMPSRayIntersectorWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSRayIntersector {
 	instance := getMPSRayIntersectorClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:device:"), aDecoder, device)
 	return MPSRayIntersectorFromID(rv)
 }
 
+// Deprecated: Use [NewMPSRayIntersectorWithCoderDevice] instead.
+//
+//go:fix inline
+func NewRayIntersectorWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSRayIntersector {
+	return NewMPSRayIntersectorWithCoderDevice(aDecoder, device)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSRayIntersector/init(device:)
-func NewRayIntersectorWithDevice(device metal.MTLDevice) MPSRayIntersector {
+func NewMPSRayIntersectorWithDevice(device metal.MTLDevice) MPSRayIntersector {
 	instance := getMPSRayIntersectorClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:"), device)
 	return MPSRayIntersectorFromID(rv)
+}
+
+// Deprecated: Use [NewMPSRayIntersectorWithDevice] instead.
+//
+//go:fix inline
+func NewRayIntersectorWithDevice(device metal.MTLDevice) MPSRayIntersector {
+	return NewMPSRayIntersectorWithDevice(device)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSRayIntersector/boundingBoxIntersectionTestType

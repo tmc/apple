@@ -242,6 +242,13 @@ func NewMPSLSTMDescriptor() MPSLSTMDescriptor {
 	return rv
 }
 
+// Deprecated: Use [NewMPSLSTMDescriptor] instead.
+//
+//go:fix inline
+func NewLSTMDescriptor() MPSLSTMDescriptor {
+	return NewMPSLSTMDescriptor()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSLSTMDescriptor/createLSTMDescriptor(withInputFeatureChannels:outputFeatureChannels:)
 func (_MPSLSTMDescriptorClass MPSLSTMDescriptorClass) CreateLSTMDescriptorWithInputFeatureChannelsOutputFeatureChannels(inputFeatureChannels uint, outputFeatureChannels uint) MPSLSTMDescriptor {
 	rv := objc.Send[objc.ID](objc.ID(_MPSLSTMDescriptorClass.class), objc.Sel("createLSTMDescriptorWithInputFeatureChannels:outputFeatureChannels:"), inputFeatureChannels, outputFeatureChannels)

@@ -125,6 +125,13 @@ func NewMTLFunctionConstant() MTLFunctionConstant {
 	return rv
 }
 
+// Deprecated: Use [NewMTLFunctionConstant] instead.
+//
+//go:fix inline
+func NewFunctionConstant() MTLFunctionConstant {
+	return NewMTLFunctionConstant()
+}
+
 // The name of the function constant.
 //
 // See: https://developer.apple.com/documentation/Metal/MTLFunctionConstant/name

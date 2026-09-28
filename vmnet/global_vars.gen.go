@@ -38,6 +38,11 @@ var (
 	vmnet_mtu_key int8
 	// See: https://developer.apple.com/documentation/vmnet/vmnet_nat66_prefix_key
 	vmnet_nat66_prefix_key int8
+	//
+	// Deprecated: Deprecated since macOS 11.0.
+	//
+	// See: https://developer.apple.com/documentation/vmnet/vmnet_nat66_prefix_length_key
+	vmnet_nat66_prefix_length_key int8
 	// See: https://developer.apple.com/documentation/vmnet/vmnet_network_identifier_key
 	vmnet_network_identifier_key int8
 	// See: https://developer.apple.com/documentation/vmnet/vmnet_operation_mode_key
@@ -117,6 +122,10 @@ func init() {
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "vmnet_nat66_prefix_key"); err == nil && ptr != 0 {
 		vmnet_nat66_prefix_key = objc.ValueAt[int8](ptr)
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "vmnet_nat66_prefix_length_key"); err == nil && ptr != 0 {
+		vmnet_nat66_prefix_length_key = objc.ValueAt[int8](ptr)
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "vmnet_network_identifier_key"); err == nil && ptr != 0 {

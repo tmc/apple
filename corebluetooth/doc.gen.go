@@ -52,19 +52,15 @@
 //   - [CBErrorDomain]: The domain for Core Bluetooth errors.
 //   - [CBError]: The codes for errors that Core Bluetooth returns during Bluetooth transactions.
 //   - [CBATTErrorDomain]: The domain for Core Bluetooth ATT errors.
-//   - [CBATTError]: The possible errors returned by a GATT server (a remote peripheral) during Bluetooth low energy ATT transactions.
-//
-// # Enumerations
-//
-//   - [CBChannelSoundingSessionConfigurationRole]//
+//   - [CBATTError]: The possible errors returned by a GATT server (a remote peripheral) during Bluetooth low energy ATT transactions.//
 //
 // # Key Types
 //
 //   - [CBPeripheral] - A remote peripheral device.
 //   - [CBPeripheralManager] - An object that manages and advertises peripheral services exposed by this app.
 //   - [CBCentralManager] - An object that scans for, discovers, connects to, and manages peripherals.
-//   - [CBMutableCharacteristic] - A characteristic of a local peripheral’s service.
 //   - [CBCharacteristic] - A characteristic of a remote peripheral’s service.
+//   - [CBMutableCharacteristic] - A characteristic of a local peripheral’s service.
 //   - [CBUUID] - A universally unique identifier, as defined by Bluetooth standards.
 //   - [CBATTRequest] - A request that uses the Attribute Protocol (ATT).
 //   - [CBL2CAPChannel] - A live L2CAP connection to a remote device.
@@ -88,7 +84,6 @@ import (
 // shared cache as bundles.
 var frameworkPaths = []string{
 	"/System/Library/Frameworks/CoreBluetooth.framework/CoreBluetooth",
-	"/usr/lib/libCoreBluetooth.dylib",
 }
 
 // frameworkHandle is the handle to the loaded framework.

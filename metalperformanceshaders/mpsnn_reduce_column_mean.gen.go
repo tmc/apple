@@ -86,23 +86,51 @@ func NewMPSNNReduceColumnMean() MPSNNReduceColumnMean {
 	return rv
 }
 
+// Deprecated: Use [NewMPSNNReduceColumnMean] instead.
+//
+//go:fix inline
+func NewReduceColumnMean() MPSNNReduceColumnMean {
+	return NewMPSNNReduceColumnMean()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
-func NewReduceColumnMeanWithCoder(aDecoder foundation.INSCoder) MPSNNReduceColumnMean {
+func NewMPSNNReduceColumnMeanWithCoder(aDecoder foundation.INSCoder) MPSNNReduceColumnMean {
 	instance := getMPSNNReduceColumnMeanClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), aDecoder)
 	return MPSNNReduceColumnMeanFromID(rv)
 }
 
+// Deprecated: Use [NewMPSNNReduceColumnMeanWithCoder] instead.
+//
+//go:fix inline
+func NewReduceColumnMeanWithCoder(aDecoder foundation.INSCoder) MPSNNReduceColumnMean {
+	return NewMPSNNReduceColumnMeanWithCoder(aDecoder)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNReduceColumnMean/init(coder:device:)
-func NewReduceColumnMeanWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSNNReduceColumnMean {
+func NewMPSNNReduceColumnMeanWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSNNReduceColumnMean {
 	instance := getMPSNNReduceColumnMeanClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:device:"), aDecoder, device)
 	return MPSNNReduceColumnMeanFromID(rv)
 }
 
+// Deprecated: Use [NewMPSNNReduceColumnMeanWithCoderDevice] instead.
+//
+//go:fix inline
+func NewReduceColumnMeanWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSNNReduceColumnMean {
+	return NewMPSNNReduceColumnMeanWithCoderDevice(aDecoder, device)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNReduceColumnMean/init(device:)
-func NewReduceColumnMeanWithDevice(device metal.MTLDevice) MPSNNReduceColumnMean {
+func NewMPSNNReduceColumnMeanWithDevice(device metal.MTLDevice) MPSNNReduceColumnMean {
 	instance := getMPSNNReduceColumnMeanClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:"), device)
 	return MPSNNReduceColumnMeanFromID(rv)
+}
+
+// Deprecated: Use [NewMPSNNReduceColumnMeanWithDevice] instead.
+//
+//go:fix inline
+func NewReduceColumnMeanWithDevice(device metal.MTLDevice) MPSNNReduceColumnMean {
+	return NewMPSNNReduceColumnMeanWithDevice(device)
 }

@@ -179,6 +179,13 @@ func NewIOBluetoothDeviceInquiry() IOBluetoothDeviceInquiry {
 	return rv
 }
 
+// Deprecated: Use [NewIOBluetoothDeviceInquiry] instead.
+//
+//go:fix inline
+func NewBluetoothDeviceInquiry() IOBluetoothDeviceInquiry {
+	return NewIOBluetoothDeviceInquiry()
+}
+
 // Initializes an alloc’d inquiry object, and sets the delegate object, as
 // if -setDelegate: were called on it.
 //
@@ -190,10 +197,17 @@ func NewIOBluetoothDeviceInquiry() IOBluetoothDeviceInquiry {
 // A pointer to the initialized IOBluetoothDeviceInquiry object.
 //
 // See: https://developer.apple.com/documentation/IOBluetooth/IOBluetoothDeviceInquiry/init(delegate:)
-func NewBluetoothDeviceInquiryWithDelegate(delegate objectivec.IObject) IOBluetoothDeviceInquiry {
+func NewIOBluetoothDeviceInquiryWithDelegate(delegate objectivec.IObject) IOBluetoothDeviceInquiry {
 	instance := getIOBluetoothDeviceInquiryClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDelegate:"), delegate)
 	return IOBluetoothDeviceInquiryFromID(rv)
+}
+
+// Deprecated: Use [NewIOBluetoothDeviceInquiryWithDelegate] instead.
+//
+//go:fix inline
+func NewBluetoothDeviceInquiryWithDelegate(delegate objectivec.IObject) IOBluetoothDeviceInquiry {
+	return NewIOBluetoothDeviceInquiryWithDelegate(delegate)
 }
 
 // Initializes an alloc’d inquiry object, and sets the delegate object, as

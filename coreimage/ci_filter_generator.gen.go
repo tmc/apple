@@ -221,11 +221,25 @@ func NewCIFilterGenerator() CIFilterGenerator {
 	return rv
 }
 
+// Deprecated: Use [NewCIFilterGenerator] instead.
+//
+//go:fix inline
+func NewFilterGenerator() CIFilterGenerator {
+	return NewCIFilterGenerator()
+}
+
 // See: https://developer.apple.com/documentation/CoreImage/CIFilterGenerator/init(coder:)
-func NewFilterGeneratorWithCoder(coder foundation.INSCoder) CIFilterGenerator {
+func NewCIFilterGeneratorWithCoder(coder foundation.INSCoder) CIFilterGenerator {
 	instance := getCIFilterGeneratorClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return CIFilterGeneratorFromID(rv)
+}
+
+// Deprecated: Use [NewCIFilterGeneratorWithCoder] instead.
+//
+//go:fix inline
+func NewFilterGeneratorWithCoder(coder foundation.INSCoder) CIFilterGenerator {
+	return NewCIFilterGeneratorWithCoder(coder)
 }
 
 // Initializes a filter generator object with the contents of a filter
@@ -239,10 +253,17 @@ func NewFilterGeneratorWithCoder(coder foundation.INSCoder) CIFilterGenerator {
 // can’t be read.
 //
 // See: https://developer.apple.com/documentation/CoreImage/CIFilterGenerator/init(contentsOf:)
-func NewFilterGeneratorWithContentsOfURL(aURL foundation.NSURL) CIFilterGenerator {
+func NewCIFilterGeneratorWithContentsOfURL(aURL foundation.NSURL) CIFilterGenerator {
 	instance := getCIFilterGeneratorClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithContentsOfURL:"), aURL)
 	return CIFilterGeneratorFromID(rv)
+}
+
+// Deprecated: Use [NewCIFilterGeneratorWithContentsOfURL] instead.
+//
+//go:fix inline
+func NewFilterGeneratorWithContentsOfURL(aURL foundation.NSURL) CIFilterGenerator {
+	return NewCIFilterGeneratorWithContentsOfURL(aURL)
 }
 
 // Initializes a filter generator object with the contents of a filter

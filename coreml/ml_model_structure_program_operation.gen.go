@@ -111,6 +111,13 @@ func NewMLModelStructureProgramOperation() MLModelStructureProgramOperation {
 	return rv
 }
 
+// Deprecated: Use [NewMLModelStructureProgramOperation] instead.
+//
+//go:fix inline
+func NewModelStructureProgramOperation() MLModelStructureProgramOperation {
+	return NewMLModelStructureProgramOperation()
+}
+
 // Nested blocks for loops and conditionals, e.g., a conditional block will
 // have two entries here.
 //

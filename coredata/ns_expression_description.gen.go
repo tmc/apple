@@ -116,6 +116,13 @@ func NewNSExpressionDescription() NSExpressionDescription {
 	return rv
 }
 
+// Deprecated: Use [NewNSExpressionDescription] instead.
+//
+//go:fix inline
+func NewExpressionDescription() NSExpressionDescription {
+	return NewNSExpressionDescription()
+}
+
 // The expression to evaluate.
 //
 // See: https://developer.apple.com/documentation/CoreData/NSExpressionDescription/expression

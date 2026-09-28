@@ -125,18 +125,39 @@ func NewMPSMatrixBinaryKernel() MPSMatrixBinaryKernel {
 	return rv
 }
 
+// Deprecated: Use [NewMPSMatrixBinaryKernel] instead.
+//
+//go:fix inline
+func NewMatrixBinaryKernel() MPSMatrixBinaryKernel {
+	return NewMPSMatrixBinaryKernel()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
-func NewMatrixBinaryKernelWithCoder(aDecoder foundation.INSCoder) MPSMatrixBinaryKernel {
+func NewMPSMatrixBinaryKernelWithCoder(aDecoder foundation.INSCoder) MPSMatrixBinaryKernel {
 	instance := getMPSMatrixBinaryKernelClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), aDecoder)
 	return MPSMatrixBinaryKernelFromID(rv)
 }
 
+// Deprecated: Use [NewMPSMatrixBinaryKernelWithCoder] instead.
+//
+//go:fix inline
+func NewMatrixBinaryKernelWithCoder(aDecoder foundation.INSCoder) MPSMatrixBinaryKernel {
+	return NewMPSMatrixBinaryKernelWithCoder(aDecoder)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:device:)
-func NewMatrixBinaryKernelWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSMatrixBinaryKernel {
+func NewMPSMatrixBinaryKernelWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSMatrixBinaryKernel {
 	instance := getMPSMatrixBinaryKernelClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:device:"), aDecoder, device)
 	return MPSMatrixBinaryKernelFromID(rv)
+}
+
+// Deprecated: Use [NewMPSMatrixBinaryKernelWithCoderDevice] instead.
+//
+//go:fix inline
+func NewMatrixBinaryKernelWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSMatrixBinaryKernel {
+	return NewMPSMatrixBinaryKernelWithCoderDevice(aDecoder, device)
 }
 
 // Initializes a new kernel object.
@@ -154,10 +175,17 @@ func NewMatrixBinaryKernelWithCoderDevice(aDecoder foundation.INSCoder, device m
 // supported.
 //
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(device:)
-func NewMatrixBinaryKernelWithDevice(device metal.MTLDevice) MPSMatrixBinaryKernel {
+func NewMPSMatrixBinaryKernelWithDevice(device metal.MTLDevice) MPSMatrixBinaryKernel {
 	instance := getMPSMatrixBinaryKernelClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:"), device)
 	return MPSMatrixBinaryKernelFromID(rv)
+}
+
+// Deprecated: Use [NewMPSMatrixBinaryKernelWithDevice] instead.
+//
+//go:fix inline
+func NewMatrixBinaryKernelWithDevice(device metal.MTLDevice) MPSMatrixBinaryKernel {
+	return NewMPSMatrixBinaryKernelWithDevice(device)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSMatrixBinaryKernel/batchSize

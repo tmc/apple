@@ -75,7 +75,6 @@ import (
 // shared cache as bundles.
 var frameworkPaths = []string{
 	"/System/Library/Frameworks/IOBluetooth.framework/IOBluetooth",
-	"/usr/lib/libIOBluetooth.dylib",
 }
 
 // frameworkHandle is the handle to the loaded framework.

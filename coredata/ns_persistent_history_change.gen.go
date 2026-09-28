@@ -121,6 +121,13 @@ func NewNSPersistentHistoryChange() NSPersistentHistoryChange {
 	return rv
 }
 
+// Deprecated: Use [NewNSPersistentHistoryChange] instead.
+//
+//go:fix inline
+func NewPersistentHistoryChange() NSPersistentHistoryChange {
+	return NewNSPersistentHistoryChange()
+}
+
 // Requests an entity description for the managed object type affected by the
 // change using the provided context.
 //

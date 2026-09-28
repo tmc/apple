@@ -163,6 +163,13 @@ func NewMTLAccelerationStructureGeometryDescriptor() MTLAccelerationStructureGeo
 	return rv
 }
 
+// Deprecated: Use [NewMTLAccelerationStructureGeometryDescriptor] instead.
+//
+//go:fix inline
+func NewAccelerationStructureGeometryDescriptor() MTLAccelerationStructureGeometryDescriptor {
+	return NewMTLAccelerationStructureGeometryDescriptor()
+}
+
 // A label for the geometry structure, suitable for debugging.
 //
 // See: https://developer.apple.com/documentation/Metal/MTLAccelerationStructureGeometryDescriptor/label

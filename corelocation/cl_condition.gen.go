@@ -88,6 +88,13 @@ func NewCLCondition() CLCondition {
 	return rv
 }
 
+// Deprecated: Use [NewCLCondition] instead.
+//
+//go:fix inline
+func NewCondition() CLCondition {
+	return NewCLCondition()
+}
+
 func (c CLCondition) EncodeWithCoder(coder foundation.INSCoder) {
 	objc.Send[objc.ID](c.ID, objc.Sel("encodeWithCoder:"), coder)
 }

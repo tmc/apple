@@ -120,6 +120,13 @@ func NewNSAsynchronousFetchRequest() NSAsynchronousFetchRequest {
 	return rv
 }
 
+// Deprecated: Use [NewNSAsynchronousFetchRequest] instead.
+//
+//go:fix inline
+func NewAsynchronousFetchRequest() NSAsynchronousFetchRequest {
+	return NewNSAsynchronousFetchRequest()
+}
+
 // Initializes a new asynchronous fetch request configured with the provided
 // fetch request and completion block.
 //

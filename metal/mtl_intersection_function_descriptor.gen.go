@@ -89,3 +89,10 @@ func NewMTLIntersectionFunctionDescriptor() MTLIntersectionFunctionDescriptor {
 	rv := objc.Send[MTLIntersectionFunctionDescriptor](objc.ID(class.class), objc.Sel("new"))
 	return rv
 }
+
+// Deprecated: Use [NewMTLIntersectionFunctionDescriptor] instead.
+//
+//go:fix inline
+func NewIntersectionFunctionDescriptor() MTLIntersectionFunctionDescriptor {
+	return NewMTLIntersectionFunctionDescriptor()
+}

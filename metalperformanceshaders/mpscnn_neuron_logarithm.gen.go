@@ -86,30 +86,79 @@ func NewMPSCNNNeuronLogarithm() MPSCNNNeuronLogarithm {
 	return rv
 }
 
+// Deprecated: Use [NewMPSCNNNeuronLogarithm] instead.
+//
+//go:fix inline
+func NewCNNNeuronLogarithm() MPSCNNNeuronLogarithm {
+	return NewMPSCNNNeuronLogarithm()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
-func NewCNNNeuronLogarithmWithCoder(aDecoder foundation.INSCoder) MPSCNNNeuronLogarithm {
+func NewMPSCNNNeuronLogarithmWithCoder(aDecoder foundation.INSCoder) MPSCNNNeuronLogarithm {
 	instance := getMPSCNNNeuronLogarithmClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), aDecoder)
 	return MPSCNNNeuronLogarithmFromID(rv)
 }
 
+// Deprecated: Use [NewMPSCNNNeuronLogarithmWithCoder] instead.
+//
+//go:fix inline
+func NewCNNNeuronLogarithmWithCoder(aDecoder foundation.INSCoder) MPSCNNNeuronLogarithm {
+	return NewMPSCNNNeuronLogarithmWithCoder(aDecoder)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNNeuron/init(coder:device:)
-func NewCNNNeuronLogarithmWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNNeuronLogarithm {
+func NewMPSCNNNeuronLogarithmWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNNeuronLogarithm {
 	instance := getMPSCNNNeuronLogarithmClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:device:"), aDecoder, device)
 	return MPSCNNNeuronLogarithmFromID(rv)
 }
 
+// Deprecated: Use [NewMPSCNNNeuronLogarithmWithCoderDevice] instead.
+//
+//go:fix inline
+func NewCNNNeuronLogarithmWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNNeuronLogarithm {
+	return NewMPSCNNNeuronLogarithmWithCoderDevice(aDecoder, device)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNKernel/init(device:)
-func NewCNNNeuronLogarithmWithDevice(device metal.MTLDevice) MPSCNNNeuronLogarithm {
+func NewMPSCNNNeuronLogarithmWithDevice(device metal.MTLDevice) MPSCNNNeuronLogarithm {
 	instance := getMPSCNNNeuronLogarithmClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:"), device)
 	return MPSCNNNeuronLogarithmFromID(rv)
 }
 
+// Deprecated: Use [NewMPSCNNNeuronLogarithmWithDevice] instead.
+//
+//go:fix inline
+func NewCNNNeuronLogarithmWithDevice(device metal.MTLDevice) MPSCNNNeuronLogarithm {
+	return NewMPSCNNNeuronLogarithmWithDevice(device)
+}
+
+// See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNNeuronLogarithm/init(device:a:b:c:)
+func NewMPSCNNNeuronLogarithmWithDeviceABC(device metal.MTLDevice, a float32, b float32, c float32) MPSCNNNeuronLogarithm {
+	instance := getMPSCNNNeuronLogarithmClass().Alloc()
+	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:a:b:c:"), device, a, b, c)
+	return MPSCNNNeuronLogarithmFromID(rv)
+}
+
+// Deprecated: Use [NewMPSCNNNeuronLogarithmWithDeviceABC] instead.
+//
+//go:fix inline
+func NewCNNNeuronLogarithmWithDeviceABC(device metal.MTLDevice, a float32, b float32, c float32) MPSCNNNeuronLogarithm {
+	return NewMPSCNNNeuronLogarithmWithDeviceABC(device, a, b, c)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNNeuron/init(device:neuronDescriptor:)
-func NewCNNNeuronLogarithmWithDeviceNeuronDescriptor(device metal.MTLDevice, neuronDescriptor IMPSNNNeuronDescriptor) MPSCNNNeuronLogarithm {
+func NewMPSCNNNeuronLogarithmWithDeviceNeuronDescriptor(device metal.MTLDevice, neuronDescriptor IMPSNNNeuronDescriptor) MPSCNNNeuronLogarithm {
 	instance := getMPSCNNNeuronLogarithmClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:neuronDescriptor:"), device, neuronDescriptor)
 	return MPSCNNNeuronLogarithmFromID(rv)
+}
+
+// Deprecated: Use [NewMPSCNNNeuronLogarithmWithDeviceNeuronDescriptor] instead.
+//
+//go:fix inline
+func NewCNNNeuronLogarithmWithDeviceNeuronDescriptor(device metal.MTLDevice, neuronDescriptor IMPSNNNeuronDescriptor) MPSCNNNeuronLogarithm {
+	return NewMPSCNNNeuronLogarithmWithDeviceNeuronDescriptor(device, neuronDescriptor)
 }

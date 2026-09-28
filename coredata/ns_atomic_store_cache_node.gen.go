@@ -127,6 +127,13 @@ func NewNSAtomicStoreCacheNode() NSAtomicStoreCacheNode {
 	return rv
 }
 
+// Deprecated: Use [NewNSAtomicStoreCacheNode] instead.
+//
+//go:fix inline
+func NewAtomicStoreCacheNode() NSAtomicStoreCacheNode {
+	return NewNSAtomicStoreCacheNode()
+}
+
 // Returns a cache node for the given managed object ID.
 //
 // moid: A managed object ID.
@@ -137,10 +144,17 @@ func NewNSAtomicStoreCacheNode() NSAtomicStoreCacheNode {
 // not be initialized.
 //
 // See: https://developer.apple.com/documentation/CoreData/NSAtomicStoreCacheNode/init(objectID:)
-func NewAtomicStoreCacheNodeWithObjectID(moid INSManagedObjectID) NSAtomicStoreCacheNode {
+func NewNSAtomicStoreCacheNodeWithObjectID(moid INSManagedObjectID) NSAtomicStoreCacheNode {
 	instance := getNSAtomicStoreCacheNodeClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithObjectID:"), moid)
 	return NSAtomicStoreCacheNodeFromID(rv)
+}
+
+// Deprecated: Use [NewNSAtomicStoreCacheNodeWithObjectID] instead.
+//
+//go:fix inline
+func NewAtomicStoreCacheNodeWithObjectID(moid INSManagedObjectID) NSAtomicStoreCacheNode {
+	return NewNSAtomicStoreCacheNodeWithObjectID(moid)
 }
 
 // Returns a cache node for the given managed object ID.

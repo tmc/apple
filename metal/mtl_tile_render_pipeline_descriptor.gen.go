@@ -263,6 +263,13 @@ func NewMTLTileRenderPipelineDescriptor() MTLTileRenderPipelineDescriptor {
 	return rv
 }
 
+// Deprecated: Use [NewMTLTileRenderPipelineDescriptor] instead.
+//
+//go:fix inline
+func NewTileRenderPipelineDescriptor() MTLTileRenderPipelineDescriptor {
+	return NewMTLTileRenderPipelineDescriptor()
+}
+
 // Specifies the default rendering pipeline state values for the descriptor.
 //
 // See: https://developer.apple.com/documentation/Metal/MTLTileRenderPipelineDescriptor/reset()

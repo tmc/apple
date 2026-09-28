@@ -8698,6 +8698,90 @@ func CMTimebaseGetEffectiveRate(timebase CMTimebaseRef) float64 {
 	return result
 }
 
+var _cMTimebaseGetMaster func(timebase CMTimebaseRef) CMClockOrTimebaseRef
+var _cMTimebaseGetMasterErr error
+
+// TryCMTimebaseGetMaster is like [CMTimebaseGetMaster] but returns an error
+// instead of panicking if CMTimebaseGetMaster is unavailable at run time.
+func TryCMTimebaseGetMaster(timebase CMTimebaseRef) (CMClockOrTimebaseRef, error) {
+	if _cMTimebaseGetMaster == nil {
+		return *new(CMClockOrTimebaseRef), symbolCallError("CMTimebaseGetMaster", "10.8", _cMTimebaseGetMasterErr)
+	}
+	return _cMTimebaseGetMaster(timebase), nil
+}
+
+// CMTimebaseGetMaster returns the immediate host (either timebase or clock) of a timebase.
+//
+// It panics if CMTimebaseGetMaster is unavailable at run time;
+// use [TryCMTimebaseGetMaster] to get an error instead.
+//
+// Deprecated: Deprecated since macOS 10.11. Use [CMTimebaseCopySource(_:)](<https://developer.apple.com/documentation/CoreMedia/CMTimebaseCopySource(_:)>) instead.
+//
+// See: https://developer.apple.com/documentation/CoreMedia/CMTimebaseGetMaster(_:)
+func CMTimebaseGetMaster(timebase CMTimebaseRef) CMClockOrTimebaseRef {
+	result, callErr := TryCMTimebaseGetMaster(timebase)
+	if callErr != nil {
+		panic(callErr)
+	}
+	return result
+}
+
+var _cMTimebaseGetMasterClock func(timebase CMTimebaseRef) CMClockRef
+var _cMTimebaseGetMasterClockErr error
+
+// TryCMTimebaseGetMasterClock is like [CMTimebaseGetMasterClock] but returns an error
+// instead of panicking if CMTimebaseGetMasterClock is unavailable at run time.
+func TryCMTimebaseGetMasterClock(timebase CMTimebaseRef) (CMClockRef, error) {
+	if _cMTimebaseGetMasterClock == nil {
+		return *new(CMClockRef), symbolCallError("CMTimebaseGetMasterClock", "10.8", _cMTimebaseGetMasterClockErr)
+	}
+	return _cMTimebaseGetMasterClock(timebase), nil
+}
+
+// CMTimebaseGetMasterClock returns the immediate host clock of a timebase.
+//
+// It panics if CMTimebaseGetMasterClock is unavailable at run time;
+// use [TryCMTimebaseGetMasterClock] to get an error instead.
+//
+// Deprecated: Deprecated since macOS 10.11. Use [CMTimebaseCopySourceClock(_:)](<https://developer.apple.com/documentation/CoreMedia/CMTimebaseCopySourceClock(_:)>) instead.
+//
+// See: https://developer.apple.com/documentation/CoreMedia/CMTimebaseGetMasterClock(_:)
+func CMTimebaseGetMasterClock(timebase CMTimebaseRef) CMClockRef {
+	result, callErr := TryCMTimebaseGetMasterClock(timebase)
+	if callErr != nil {
+		panic(callErr)
+	}
+	return result
+}
+
+var _cMTimebaseGetMasterTimebase func(timebase CMTimebaseRef) CMTimebaseRef
+var _cMTimebaseGetMasterTimebaseErr error
+
+// TryCMTimebaseGetMasterTimebase is like [CMTimebaseGetMasterTimebase] but returns an error
+// instead of panicking if CMTimebaseGetMasterTimebase is unavailable at run time.
+func TryCMTimebaseGetMasterTimebase(timebase CMTimebaseRef) (CMTimebaseRef, error) {
+	if _cMTimebaseGetMasterTimebase == nil {
+		return *new(CMTimebaseRef), symbolCallError("CMTimebaseGetMasterTimebase", "10.8", _cMTimebaseGetMasterTimebaseErr)
+	}
+	return _cMTimebaseGetMasterTimebase(timebase), nil
+}
+
+// CMTimebaseGetMasterTimebase returns the immediate host timebase of a timebase.
+//
+// It panics if CMTimebaseGetMasterTimebase is unavailable at run time;
+// use [TryCMTimebaseGetMasterTimebase] to get an error instead.
+//
+// Deprecated: Deprecated since macOS 10.11. Use [CMTimebaseCopySourceTimebase(_:)](<https://developer.apple.com/documentation/CoreMedia/CMTimebaseCopySourceTimebase(_:)>) instead.
+//
+// See: https://developer.apple.com/documentation/CoreMedia/CMTimebaseGetMasterTimebase(_:)
+func CMTimebaseGetMasterTimebase(timebase CMTimebaseRef) CMTimebaseRef {
+	result, callErr := TryCMTimebaseGetMasterTimebase(timebase)
+	if callErr != nil {
+		panic(callErr)
+	}
+	return result
+}
+
 var _cMTimebaseGetRate func(timebase CMTimebaseRef) float64
 var _cMTimebaseGetRateErr error
 
@@ -8822,6 +8906,34 @@ func TryCMTimebaseGetTypeID() (uint, error) {
 // See: https://developer.apple.com/documentation/CoreMedia/CMTimebaseGetTypeID()
 func CMTimebaseGetTypeID() uint {
 	result, callErr := TryCMTimebaseGetTypeID()
+	if callErr != nil {
+		panic(callErr)
+	}
+	return result
+}
+
+var _cMTimebaseGetUltimateMasterClock func(timebase CMTimebaseRef) CMClockRef
+var _cMTimebaseGetUltimateMasterClockErr error
+
+// TryCMTimebaseGetUltimateMasterClock is like [CMTimebaseGetUltimateMasterClock] but returns an error
+// instead of panicking if CMTimebaseGetUltimateMasterClock is unavailable at run time.
+func TryCMTimebaseGetUltimateMasterClock(timebase CMTimebaseRef) (CMClockRef, error) {
+	if _cMTimebaseGetUltimateMasterClock == nil {
+		return *new(CMClockRef), symbolCallError("CMTimebaseGetUltimateMasterClock", "10.8", _cMTimebaseGetUltimateMasterClockErr)
+	}
+	return _cMTimebaseGetUltimateMasterClock(timebase), nil
+}
+
+// CMTimebaseGetUltimateMasterClock returns the host clock that is the host of all of a timebase’s host timebases.
+//
+// It panics if CMTimebaseGetUltimateMasterClock is unavailable at run time;
+// use [TryCMTimebaseGetUltimateMasterClock] to get an error instead.
+//
+// Deprecated: Deprecated since macOS 10.11. Use [CMTimebaseCopyUltimateSourceClock(_:)](<https://developer.apple.com/documentation/CoreMedia/CMTimebaseCopyUltimateSourceClock(_:)>) instead.
+//
+// See: https://developer.apple.com/documentation/CoreMedia/CMTimebaseGetUltimateMasterClock(_:)
+func CMTimebaseGetUltimateMasterClock(timebase CMTimebaseRef) CMClockRef {
+	result, callErr := TryCMTimebaseGetUltimateMasterClock(timebase)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -9889,11 +10001,15 @@ func init() {
 	registerFunc(&_cMTimebaseCreateWithSourceClock, &_cMTimebaseCreateWithSourceClockErr, frameworkHandle, "CMTimebaseCreateWithSourceClock", "10.8")
 	registerFunc(&_cMTimebaseCreateWithSourceTimebase, &_cMTimebaseCreateWithSourceTimebaseErr, frameworkHandle, "CMTimebaseCreateWithSourceTimebase", "10.8")
 	registerFunc(&_cMTimebaseGetEffectiveRate, &_cMTimebaseGetEffectiveRateErr, frameworkHandle, "CMTimebaseGetEffectiveRate", "10.8")
+	registerFunc(&_cMTimebaseGetMaster, &_cMTimebaseGetMasterErr, frameworkHandle, "CMTimebaseGetMaster", "10.8")
+	registerFunc(&_cMTimebaseGetMasterClock, &_cMTimebaseGetMasterClockErr, frameworkHandle, "CMTimebaseGetMasterClock", "10.8")
+	registerFunc(&_cMTimebaseGetMasterTimebase, &_cMTimebaseGetMasterTimebaseErr, frameworkHandle, "CMTimebaseGetMasterTimebase", "10.8")
 	registerFunc(&_cMTimebaseGetRate, &_cMTimebaseGetRateErr, frameworkHandle, "CMTimebaseGetRate", "10.8")
 	registerFunc(&_cMTimebaseGetTime, &_cMTimebaseGetTimeErr, frameworkHandle, "CMTimebaseGetTime", "10.8")
 	registerFunc(&_cMTimebaseGetTimeAndRate, &_cMTimebaseGetTimeAndRateErr, frameworkHandle, "CMTimebaseGetTimeAndRate", "10.8")
 	registerFunc(&_cMTimebaseGetTimeWithTimeScale, &_cMTimebaseGetTimeWithTimeScaleErr, frameworkHandle, "CMTimebaseGetTimeWithTimeScale", "10.8")
 	registerFunc(&_cMTimebaseGetTypeID, &_cMTimebaseGetTypeIDErr, frameworkHandle, "CMTimebaseGetTypeID", "10.8")
+	registerFunc(&_cMTimebaseGetUltimateMasterClock, &_cMTimebaseGetUltimateMasterClockErr, frameworkHandle, "CMTimebaseGetUltimateMasterClock", "10.8")
 	registerFunc(&_cMTimebaseNotificationBarrier, &_cMTimebaseNotificationBarrierErr, frameworkHandle, "CMTimebaseNotificationBarrier", "10.8")
 	registerFunc(&_cMTimebaseRemoveTimer, &_cMTimebaseRemoveTimerErr, frameworkHandle, "CMTimebaseRemoveTimer", "10.8")
 	registerFunc(&_cMTimebaseRemoveTimerDispatchSource, &_cMTimebaseRemoveTimerDispatchSourceErr, frameworkHandle, "CMTimebaseRemoveTimerDispatchSource", "10.8")

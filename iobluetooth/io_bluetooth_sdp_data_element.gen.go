@@ -230,6 +230,13 @@ func NewIOBluetoothSDPDataElement() IOBluetoothSDPDataElement {
 	return rv
 }
 
+// Deprecated: Use [NewIOBluetoothSDPDataElement] instead.
+//
+//go:fix inline
+func NewBluetoothSDPDataElement() IOBluetoothSDPDataElement {
+	return NewIOBluetoothSDPDataElement()
+}
+
 // Initializes a new IOBluetoothSDPDataElement with the given value.
 //
 // element: The data element value of one of the specified types.
@@ -245,10 +252,17 @@ func NewIOBluetoothSDPDataElement() IOBluetoothSDPDataElement {
 // NSData, NSString, NSNumber, NSArray, NSDictionary, IOBluetoothSDPUUID.
 //
 // See: https://developer.apple.com/documentation/IOBluetooth/IOBluetoothSDPDataElement/init(elementValue:)
-func NewBluetoothSDPDataElementWithElementValue(element objectivec.NSObject) IOBluetoothSDPDataElement {
+func NewIOBluetoothSDPDataElementWithElementValue(element objectivec.NSObject) IOBluetoothSDPDataElement {
 	instance := getIOBluetoothSDPDataElementClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithElementValue:"), element)
 	return IOBluetoothSDPDataElementFromID(rv)
+}
+
+// Deprecated: Use [NewIOBluetoothSDPDataElementWithElementValue] instead.
+//
+//go:fix inline
+func NewBluetoothSDPDataElementWithElementValue(element objectivec.NSObject) IOBluetoothSDPDataElement {
+	return NewIOBluetoothSDPDataElementWithElementValue(element)
 }
 
 // Initializes a new IOBluetoothSDPDataElement with the given attributes.
@@ -278,10 +292,17 @@ func NewBluetoothSDPDataElementWithElementValue(element objectivec.NSObject) IOB
 // this one.
 //
 // See: https://developer.apple.com/documentation/IOBluetooth/IOBluetoothSDPDataElement/init(type:sizeDescriptor:size:value:)
-func NewBluetoothSDPDataElementWithTypeSizeDescriptorSizeValue(newType BluetoothSDPDataElementTypeDescriptor, newSizeDescriptor BluetoothSDPDataElementSizeDescriptor, newSize uint32, newValue objectivec.NSObject) IOBluetoothSDPDataElement {
+func NewIOBluetoothSDPDataElementWithTypeSizeDescriptorSizeValue(newType BluetoothSDPDataElementTypeDescriptor, newSizeDescriptor BluetoothSDPDataElementSizeDescriptor, newSize uint32, newValue objectivec.NSObject) IOBluetoothSDPDataElement {
 	instance := getIOBluetoothSDPDataElementClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithType:sizeDescriptor:size:value:"), newType, newSizeDescriptor, newSize, newValue)
 	return IOBluetoothSDPDataElementFromID(rv)
+}
+
+// Deprecated: Use [NewIOBluetoothSDPDataElementWithTypeSizeDescriptorSizeValue] instead.
+//
+//go:fix inline
+func NewBluetoothSDPDataElementWithTypeSizeDescriptorSizeValue(newType BluetoothSDPDataElementTypeDescriptor, newSizeDescriptor BluetoothSDPDataElementSizeDescriptor, newSize uint32, newValue objectivec.NSObject) IOBluetoothSDPDataElement {
+	return NewIOBluetoothSDPDataElementWithTypeSizeDescriptorSizeValue(newType, newSizeDescriptor, newSize, newValue)
 }
 
 // Initializes a new IOBluetoothSDPDataElement with the given value.

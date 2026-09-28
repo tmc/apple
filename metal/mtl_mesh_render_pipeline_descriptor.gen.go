@@ -272,6 +272,13 @@ func NewMTLMeshRenderPipelineDescriptor() MTLMeshRenderPipelineDescriptor {
 	return rv
 }
 
+// Deprecated: Use [NewMTLMeshRenderPipelineDescriptor] instead.
+//
+//go:fix inline
+func NewMeshRenderPipelineDescriptor() MTLMeshRenderPipelineDescriptor {
+	return NewMTLMeshRenderPipelineDescriptor()
+}
+
 // See: https://developer.apple.com/documentation/Metal/MTLMeshRenderPipelineDescriptor/reset()
 func (m MTLMeshRenderPipelineDescriptor) Reset() {
 	objc.Send[objc.ID](m.ID, objc.Sel("reset"))

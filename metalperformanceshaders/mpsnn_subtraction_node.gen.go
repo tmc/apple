@@ -85,16 +85,37 @@ func NewMPSNNSubtractionNode() MPSNNSubtractionNode {
 	return rv
 }
 
+// Deprecated: Use [NewMPSNNSubtractionNode] instead.
+//
+//go:fix inline
+func NewSubtractionNode() MPSNNSubtractionNode {
+	return NewMPSNNSubtractionNode()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNBinaryArithmeticNode/init(leftSource:rightSource:)
-func NewSubtractionNodeWithLeftSourceRightSource(left IMPSNNImageNode, right IMPSNNImageNode) MPSNNSubtractionNode {
+func NewMPSNNSubtractionNodeWithLeftSourceRightSource(left IMPSNNImageNode, right IMPSNNImageNode) MPSNNSubtractionNode {
 	instance := getMPSNNSubtractionNodeClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithLeftSource:rightSource:"), left, right)
 	return MPSNNSubtractionNodeFromID(rv)
 }
 
+// Deprecated: Use [NewMPSNNSubtractionNodeWithLeftSourceRightSource] instead.
+//
+//go:fix inline
+func NewSubtractionNodeWithLeftSourceRightSource(left IMPSNNImageNode, right IMPSNNImageNode) MPSNNSubtractionNode {
+	return NewMPSNNSubtractionNodeWithLeftSourceRightSource(left, right)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNBinaryArithmeticNode/init(sources:)
-func NewSubtractionNodeWithSources(sourceNodes []MPSNNImageNode) MPSNNSubtractionNode {
+func NewMPSNNSubtractionNodeWithSources(sourceNodes []MPSNNImageNode) MPSNNSubtractionNode {
 	instance := getMPSNNSubtractionNodeClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithSources:"), objectivec.IObjectSliceToNSArray(sourceNodes))
 	return MPSNNSubtractionNodeFromID(rv)
+}
+
+// Deprecated: Use [NewMPSNNSubtractionNodeWithSources] instead.
+//
+//go:fix inline
+func NewSubtractionNodeWithSources(sourceNodes []MPSNNImageNode) MPSNNSubtractionNode {
+	return NewMPSNNSubtractionNodeWithSources(sourceNodes)
 }

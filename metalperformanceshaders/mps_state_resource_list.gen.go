@@ -103,6 +103,13 @@ func NewMPSStateResourceList() MPSStateResourceList {
 	return rv
 }
 
+// Deprecated: Use [NewMPSStateResourceList] instead.
+//
+//go:fix inline
+func NewStateResourceList() MPSStateResourceList {
+	return NewMPSStateResourceList()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSStateResourceList/appendBuffer(_:)
 func (s MPSStateResourceList) AppendBuffer(size uint) {
 	objc.Send[objc.ID](s.ID, objc.Sel("appendBuffer:"), size)

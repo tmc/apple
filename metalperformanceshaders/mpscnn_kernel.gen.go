@@ -4,6 +4,7 @@ package metalperformanceshaders
 
 import (
 	"sync"
+	"unsafe"
 
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/metal"
@@ -260,7 +261,7 @@ type IMPSCNNKernel interface {
 	BatchEncodingStorageSizeForSourceImageSourceStatesDestinationImage(sourceImage MPSImageBatch, sourceStates []foundation.NSArray, destinationImage MPSImageBatch) uint
 	DestinationImageDescriptorForSourceImagesSourceStates(sourceImages []MPSImage, sourceStates []MPSState) IMPSImageDescriptor
 	EncodeToCommandBufferSourceImageDestinationStateDestinationImage(commandBuffer metal.MTLCommandBuffer, sourceImage IMPSImage, destinationState IMPSState, destinationImage IMPSImage)
-	EncodeToCommandBufferSourceImageDestinationStateDestinationStateIsTemporary(commandBuffer metal.MTLCommandBuffer, sourceImage IMPSImage, outState IMPSState, isTemporary bool) IMPSImage
+	EncodeToCommandBufferSourceImageDestinationStateDestinationStateIsTemporary(commandBuffer metal.MTLCommandBuffer, sourceImage IMPSImage, outState *MPSState, isTemporary bool) IMPSImage
 	EncodeBatchToCommandBufferSourceImages(commandBuffer metal.MTLCommandBuffer, sourceImages MPSImageBatch) MPSImageBatch
 	EncodeBatchToCommandBufferSourceImagesDestinationImages(commandBuffer metal.MTLCommandBuffer, sourceImages MPSImageBatch, destinationImages MPSImageBatch)
 	EncodeBatchToCommandBufferSourceImagesDestinationStatesDestinationImages(commandBuffer metal.MTLCommandBuffer, sourceImages MPSImageBatch, destinationStates MPSStateBatch, destinationImages MPSImageBatch)
@@ -292,25 +293,53 @@ func NewMPSCNNKernel() MPSCNNKernel {
 	return rv
 }
 
+// Deprecated: Use [NewMPSCNNKernel] instead.
+//
+//go:fix inline
+func NewCNNKernel() MPSCNNKernel {
+	return NewMPSCNNKernel()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
-func NewCNNKernelWithCoder(aDecoder foundation.INSCoder) MPSCNNKernel {
+func NewMPSCNNKernelWithCoder(aDecoder foundation.INSCoder) MPSCNNKernel {
 	instance := getMPSCNNKernelClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), aDecoder)
 	return MPSCNNKernelFromID(rv)
 }
 
+// Deprecated: Use [NewMPSCNNKernelWithCoder] instead.
+//
+//go:fix inline
+func NewCNNKernelWithCoder(aDecoder foundation.INSCoder) MPSCNNKernel {
+	return NewMPSCNNKernelWithCoder(aDecoder)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNKernel/init(coder:device:)
-func NewCNNKernelWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNKernel {
+func NewMPSCNNKernelWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNKernel {
 	instance := getMPSCNNKernelClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:device:"), aDecoder, device)
 	return MPSCNNKernelFromID(rv)
 }
 
+// Deprecated: Use [NewMPSCNNKernelWithCoderDevice] instead.
+//
+//go:fix inline
+func NewCNNKernelWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNKernel {
+	return NewMPSCNNKernelWithCoderDevice(aDecoder, device)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNKernel/init(device:)
-func NewCNNKernelWithDevice(device metal.MTLDevice) MPSCNNKernel {
+func NewMPSCNNKernelWithDevice(device metal.MTLDevice) MPSCNNKernel {
 	instance := getMPSCNNKernelClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:"), device)
 	return MPSCNNKernelFromID(rv)
+}
+
+// Deprecated: Use [NewMPSCNNKernelWithDevice] instead.
+//
+//go:fix inline
+func NewCNNKernelWithDevice(device metal.MTLDevice) MPSCNNKernel {
+	return NewMPSCNNKernelWithDevice(device)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNKernel/encode(commandBuffer:sourceImage:)
@@ -361,8 +390,8 @@ func (c MPSCNNKernel) EncodeToCommandBufferSourceImageDestinationStateDestinatio
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNKernel/encode(commandBuffer:sourceImage:destinationState:destinationStateIsTemporary:)
-func (c MPSCNNKernel) EncodeToCommandBufferSourceImageDestinationStateDestinationStateIsTemporary(commandBuffer metal.MTLCommandBuffer, sourceImage IMPSImage, outState IMPSState, isTemporary bool) IMPSImage {
-	rv := objc.Send[objc.ID](c.ID, objc.Sel("encodeToCommandBuffer:sourceImage:destinationState:destinationStateIsTemporary:"), commandBuffer, sourceImage, outState, isTemporary)
+func (c MPSCNNKernel) EncodeToCommandBufferSourceImageDestinationStateDestinationStateIsTemporary(commandBuffer metal.MTLCommandBuffer, sourceImage IMPSImage, outState *MPSState, isTemporary bool) IMPSImage {
+	rv := objc.Send[objc.ID](c.ID, objc.Sel("encodeToCommandBuffer:sourceImage:destinationState:destinationStateIsTemporary:"), commandBuffer, sourceImage, unsafe.Pointer(outState), isTemporary)
 	return MPSImageFromID(rv)
 }
 

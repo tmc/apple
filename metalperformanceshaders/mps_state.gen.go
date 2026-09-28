@@ -94,6 +94,7 @@ func (mc MPSStateClass) Alloc() MPSState {
 //   - [MPSState.SetLabel]
 //   - [MPSState.ReadCount]
 //   - [MPSState.SetReadCount]
+//   - [MPSState.Resource]
 //   - [MPSState.ResourceCount]
 //
 // # Initializers
@@ -141,6 +142,7 @@ func MPSStateFromID(id objc.ID) MPSState {
 //   - [IMPSState.SetLabel]
 //   - [IMPSState.ReadCount]
 //   - [IMPSState.SetReadCount]
+//   - [IMPSState.Resource]
 //   - [IMPSState.ResourceCount]
 //
 // # Initializers
@@ -172,6 +174,7 @@ type IMPSState interface {
 	SetLabel(value string)
 	ReadCount() uint
 	SetReadCount(value uint)
+	Resource() metal.MTLResource
 	ResourceCount() uint
 
 	// Topic: Initializers
@@ -212,39 +215,81 @@ func NewMPSState() MPSState {
 	return rv
 }
 
+// Deprecated: Use [NewMPSState] instead.
+//
+//go:fix inline
+func NewState() MPSState {
+	return NewMPSState()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSState/init(device:bufferSize:)
-func NewStateWithDeviceBufferSize(device metal.MTLDevice, bufferSize uintptr) MPSState {
+func NewMPSStateWithDeviceBufferSize(device metal.MTLDevice, bufferSize uintptr) MPSState {
 	instance := getMPSStateClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:bufferSize:"), device, bufferSize)
 	return MPSStateFromID(rv)
 }
 
+// Deprecated: Use [NewMPSStateWithDeviceBufferSize] instead.
+//
+//go:fix inline
+func NewStateWithDeviceBufferSize(device metal.MTLDevice, bufferSize uintptr) MPSState {
+	return NewMPSStateWithDeviceBufferSize(device, bufferSize)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSState/init(device:resourceList:)
-func NewStateWithDeviceResourceList(device metal.MTLDevice, resourceList IMPSStateResourceList) MPSState {
+func NewMPSStateWithDeviceResourceList(device metal.MTLDevice, resourceList IMPSStateResourceList) MPSState {
 	instance := getMPSStateClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:resourceList:"), device, resourceList)
 	return MPSStateFromID(rv)
 }
 
+// Deprecated: Use [NewMPSStateWithDeviceResourceList] instead.
+//
+//go:fix inline
+func NewStateWithDeviceResourceList(device metal.MTLDevice, resourceList IMPSStateResourceList) MPSState {
+	return NewMPSStateWithDeviceResourceList(device, resourceList)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSState/init(device:textureDescriptor:)
-func NewStateWithDeviceTextureDescriptor(device metal.MTLDevice, descriptor metal.MTLTextureDescriptor) MPSState {
+func NewMPSStateWithDeviceTextureDescriptor(device metal.MTLDevice, descriptor metal.MTLTextureDescriptor) MPSState {
 	instance := getMPSStateClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:textureDescriptor:"), device, descriptor)
 	return MPSStateFromID(rv)
 }
 
+// Deprecated: Use [NewMPSStateWithDeviceTextureDescriptor] instead.
+//
+//go:fix inline
+func NewStateWithDeviceTextureDescriptor(device metal.MTLDevice, descriptor metal.MTLTextureDescriptor) MPSState {
+	return NewMPSStateWithDeviceTextureDescriptor(device, descriptor)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSState/init(resource:)
-func NewStateWithResource(resource metal.MTLResource) MPSState {
+func NewMPSStateWithResource(resource metal.MTLResource) MPSState {
 	instance := getMPSStateClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithResource:"), resource)
 	return MPSStateFromID(rv)
 }
 
+// Deprecated: Use [NewMPSStateWithResource] instead.
+//
+//go:fix inline
+func NewStateWithResource(resource metal.MTLResource) MPSState {
+	return NewMPSStateWithResource(resource)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSState/init(resources:)
-func NewStateWithResources(resources []objectivec.IObject) MPSState {
+func NewMPSStateWithResources(resources []objectivec.IObject) MPSState {
 	instance := getMPSStateClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithResources:"), objectivec.IObjectSliceToNSArray(resources))
 	return MPSStateFromID(rv)
+}
+
+// Deprecated: Use [NewMPSStateWithResources] instead.
+//
+//go:fix inline
+func NewStateWithResources(resources []objectivec.IObject) MPSState {
+	return NewMPSStateWithResources(resources)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSState/init(device:bufferSize:)
@@ -364,6 +409,12 @@ func (s MPSState) ReadCount() uint {
 }
 func (s MPSState) SetReadCount(value uint) {
 	objc.Send[struct{}](s.ID, objc.Sel("setReadCount:"), value)
+}
+
+// See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSState/resource
+func (s MPSState) Resource() metal.MTLResource {
+	rv := objc.Send[objc.ID](s.ID, objc.Sel("resource"))
+	return metal.MTLResourceObjectFromID(rv)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSState/resourceCount

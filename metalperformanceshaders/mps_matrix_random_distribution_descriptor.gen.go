@@ -120,6 +120,13 @@ func NewMPSMatrixRandomDistributionDescriptor() MPSMatrixRandomDistributionDescr
 	return rv
 }
 
+// Deprecated: Use [NewMPSMatrixRandomDistributionDescriptor] instead.
+//
+//go:fix inline
+func NewMatrixRandomDistributionDescriptor() MPSMatrixRandomDistributionDescriptor {
+	return NewMPSMatrixRandomDistributionDescriptor()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSMatrixRandomDistributionDescriptor/default()
 func (_MPSMatrixRandomDistributionDescriptorClass MPSMatrixRandomDistributionDescriptorClass) DefaultDistributionDescriptor() MPSMatrixRandomDistributionDescriptor {
 	rv := objc.Send[objc.ID](objc.ID(_MPSMatrixRandomDistributionDescriptorClass.class), objc.Sel("defaultDistributionDescriptor"))

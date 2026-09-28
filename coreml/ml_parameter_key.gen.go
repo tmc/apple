@@ -131,11 +131,25 @@ func NewMLParameterKey() MLParameterKey {
 	return rv
 }
 
+// Deprecated: Use [NewMLParameterKey] instead.
+//
+//go:fix inline
+func NewParameterKey() MLParameterKey {
+	return NewMLParameterKey()
+}
+
 // See: https://developer.apple.com/documentation/CoreML/MLKey/init(coder:)
-func NewParameterKeyWithCoder(coder foundation.INSCoder) MLParameterKey {
+func NewMLParameterKeyWithCoder(coder foundation.INSCoder) MLParameterKey {
 	instance := getMLParameterKeyClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return MLParameterKeyFromID(rv)
+}
+
+// Deprecated: Use [NewMLParameterKeyWithCoder] instead.
+//
+//go:fix inline
+func NewParameterKeyWithCoder(coder foundation.INSCoder) MLParameterKey {
+	return NewMLParameterKeyWithCoder(coder)
 }
 
 // Creates a copy of a parameter key and adds the scope to it.

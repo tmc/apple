@@ -42,7 +42,6 @@ import (
 // shared cache as bundles.
 var frameworkPaths = []string{
 	"/System/Library/Frameworks/ApplicationServices.framework/ApplicationServices",
-	"/usr/lib/libApplicationServices.dylib",
 }
 
 // frameworkHandle is the handle to the loaded framework.

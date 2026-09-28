@@ -196,6 +196,13 @@ func NewCIVector() CIVector {
 	return rv
 }
 
+// Deprecated: Use [NewCIVector] instead.
+//
+//go:fix inline
+func NewVector() CIVector {
+	return NewCIVector()
+}
+
 // Initialize a Core Image vector object with six values provided by a
 // [CGAffineTransform] structure.
 //
@@ -211,10 +218,17 @@ func NewCIVector() CIVector {
 // values are stored in the vector’s six values.
 //
 // See: https://developer.apple.com/documentation/CoreImage/CIVector/init(cgAffineTransform:)
-func NewVectorWithCGAffineTransform(t corefoundation.CGAffineTransform) CIVector {
+func NewCIVectorWithCGAffineTransform(t corefoundation.CGAffineTransform) CIVector {
 	instance := getCIVectorClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCGAffineTransform:"), t)
 	return CIVectorFromID(rv)
+}
+
+// Deprecated: Use [NewCIVectorWithCGAffineTransform] instead.
+//
+//go:fix inline
+func NewVectorWithCGAffineTransform(t corefoundation.CGAffineTransform) CIVector {
+	return NewCIVectorWithCGAffineTransform(t)
 }
 
 // Initialize a Core Image vector object with two values provided by a
@@ -232,10 +246,17 @@ func NewVectorWithCGAffineTransform(t corefoundation.CGAffineTransform) CIVector
 // two values.
 //
 // See: https://developer.apple.com/documentation/CoreImage/CIVector/init(cgPoint:)
-func NewVectorWithCGPoint(p corefoundation.CGPoint) CIVector {
+func NewCIVectorWithCGPoint(p corefoundation.CGPoint) CIVector {
 	instance := getCIVectorClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCGPoint:"), p)
 	return CIVectorFromID(rv)
+}
+
+// Deprecated: Use [NewCIVectorWithCGPoint] instead.
+//
+//go:fix inline
+func NewVectorWithCGPoint(p corefoundation.CGPoint) CIVector {
+	return NewCIVectorWithCGPoint(p)
 }
 
 // Initialize a Core Image vector object with four values provided by a
@@ -253,17 +274,31 @@ func NewVectorWithCGPoint(p corefoundation.CGPoint) CIVector {
 // in the vector’s four values.
 //
 // See: https://developer.apple.com/documentation/CoreImage/CIVector/init(cgRect:)
-func NewVectorWithCGRect(r corefoundation.CGRect) CIVector {
+func NewCIVectorWithCGRect(r corefoundation.CGRect) CIVector {
 	instance := getCIVectorClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCGRect:"), r)
 	return CIVectorFromID(rv)
 }
 
+// Deprecated: Use [NewCIVectorWithCGRect] instead.
+//
+//go:fix inline
+func NewVectorWithCGRect(r corefoundation.CGRect) CIVector {
+	return NewCIVectorWithCGRect(r)
+}
+
 // See: https://developer.apple.com/documentation/CoreImage/CIVector/init(coder:)
-func NewVectorWithCoder(coder foundation.INSCoder) CIVector {
+func NewCIVectorWithCoder(coder foundation.INSCoder) CIVector {
 	instance := getCIVectorClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return CIVectorFromID(rv)
+}
+
+// Deprecated: Use [NewCIVectorWithCoder] instead.
+//
+//go:fix inline
+func NewVectorWithCoder(coder foundation.INSCoder) CIVector {
+	return NewCIVectorWithCoder(coder)
 }
 
 // Initialize a Core Image vector object with values provided in a string
@@ -277,10 +312,17 @@ func NewVectorWithCoder(coder foundation.INSCoder) CIVector {
 // An initialized [CIVector] object.
 //
 // See: https://developer.apple.com/documentation/CoreImage/CIVector/init(string:)
-func NewVectorWithString(representation string) CIVector {
+func NewCIVectorWithString(representation string) CIVector {
 	instance := getCIVectorClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithString:"), objc.String(representation))
 	return CIVectorFromID(rv)
+}
+
+// Deprecated: Use [NewCIVectorWithString] instead.
+//
+//go:fix inline
+func NewVectorWithString(representation string) CIVector {
+	return NewCIVectorWithString(representation)
 }
 
 // Initialize a Core Image vector object with the specified the values.
@@ -294,10 +336,17 @@ func NewVectorWithString(representation string) CIVector {
 // An initialized [CIVector] object of length `count`.
 //
 // See: https://developer.apple.com/documentation/CoreImage/CIVector/init(values:count:)
-func NewVectorWithValuesCount(values []float64, count uintptr) CIVector {
+func NewCIVectorWithValuesCount(values []float64, count uintptr) CIVector {
 	instance := getCIVectorClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithValues:count:"), objc.CArray(values), count)
 	return CIVectorFromID(rv)
+}
+
+// Deprecated: Use [NewCIVectorWithValuesCount] instead.
+//
+//go:fix inline
+func NewVectorWithValuesCount(values []float64, count uintptr) CIVector {
+	return NewCIVectorWithValuesCount(values, count)
 }
 
 // Initialize a Core Image vector object with one value.
@@ -309,10 +358,17 @@ func NewVectorWithValuesCount(values []float64, count uintptr) CIVector {
 // An initialized [CIVector] object of length 1.
 //
 // See: https://developer.apple.com/documentation/CoreImage/CIVector/init(x:)
-func NewVectorWithX(x float64) CIVector {
+func NewCIVectorWithX(x float64) CIVector {
 	instance := getCIVectorClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithX:"), x)
 	return CIVectorFromID(rv)
+}
+
+// Deprecated: Use [NewCIVectorWithX] instead.
+//
+//go:fix inline
+func NewVectorWithX(x float64) CIVector {
+	return NewCIVectorWithX(x)
 }
 
 // Initialize a Core Image vector object with two values.
@@ -326,10 +382,17 @@ func NewVectorWithX(x float64) CIVector {
 // An initialized [CIVector] object of length 2.
 //
 // See: https://developer.apple.com/documentation/CoreImage/CIVector/init(x:y:)
-func NewVectorWithXY(x float64, y float64) CIVector {
+func NewCIVectorWithXY(x float64, y float64) CIVector {
 	instance := getCIVectorClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithX:Y:"), x, y)
 	return CIVectorFromID(rv)
+}
+
+// Deprecated: Use [NewCIVectorWithXY] instead.
+//
+//go:fix inline
+func NewVectorWithXY(x float64, y float64) CIVector {
+	return NewCIVectorWithXY(x, y)
 }
 
 // Initialize a Core Image vector object with three values.
@@ -345,10 +408,17 @@ func NewVectorWithXY(x float64, y float64) CIVector {
 // An initialized [CIVector] object of length 3.
 //
 // See: https://developer.apple.com/documentation/CoreImage/CIVector/init(x:y:z:)
-func NewVectorWithXYZ(x float64, y float64, z float64) CIVector {
+func NewCIVectorWithXYZ(x float64, y float64, z float64) CIVector {
 	instance := getCIVectorClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithX:Y:Z:"), x, y, z)
 	return CIVectorFromID(rv)
+}
+
+// Deprecated: Use [NewCIVectorWithXYZ] instead.
+//
+//go:fix inline
+func NewVectorWithXYZ(x float64, y float64, z float64) CIVector {
+	return NewCIVectorWithXYZ(x, y, z)
 }
 
 // Initialize a Core Image vector object with four values.
@@ -366,10 +436,17 @@ func NewVectorWithXYZ(x float64, y float64, z float64) CIVector {
 // An initialized [CIVector] object of length 4.
 //
 // See: https://developer.apple.com/documentation/CoreImage/CIVector/init(x:y:z:w:)
-func NewVectorWithXYZW(x float64, y float64, z float64, w float64) CIVector {
+func NewCIVectorWithXYZW(x float64, y float64, z float64, w float64) CIVector {
 	instance := getCIVectorClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithX:Y:Z:W:"), x, y, z, w)
 	return CIVectorFromID(rv)
+}
+
+// Deprecated: Use [NewCIVectorWithXYZW] instead.
+//
+//go:fix inline
+func NewVectorWithXYZW(x float64, y float64, z float64, w float64) CIVector {
+	return NewCIVectorWithXYZW(x, y, z, w)
 }
 
 // Initialize a Core Image vector object with the specified the values.

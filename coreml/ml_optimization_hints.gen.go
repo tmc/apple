@@ -124,6 +124,13 @@ func NewMLOptimizationHints() MLOptimizationHints {
 	return rv
 }
 
+// Deprecated: Use [NewMLOptimizationHints] instead.
+//
+//go:fix inline
+func NewOptimizationHints() MLOptimizationHints {
+	return NewMLOptimizationHints()
+}
+
 func (o MLOptimizationHints) EncodeWithCoder(coder foundation.INSCoder) {
 	objc.Send[objc.ID](o.ID, objc.Sel("encodeWithCoder:"), coder)
 }

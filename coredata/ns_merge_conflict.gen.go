@@ -150,6 +150,13 @@ func NewNSMergeConflict() NSMergeConflict {
 	return rv
 }
 
+// Deprecated: Use [NewNSMergeConflict] instead.
+//
+//go:fix inline
+func NewMergeConflict() NSMergeConflict {
+	return NewNSMergeConflict()
+}
+
 // Initializes a merge conflict.
 //
 // srcObject: The source object for the conflict.
@@ -172,10 +179,17 @@ func NewNSMergeConflict() NSMergeConflict {
 // A merge conflict object initialized with the given parameters.
 //
 // See: https://developer.apple.com/documentation/CoreData/NSMergeConflict/init(source:newVersion:oldVersion:cachedSnapshot:persistedSnapshot:)
-func NewMergeConflictWithSourceNewVersionOldVersionCachedSnapshotPersistedSnapshot(srcObject INSManagedObject, newvers uint, oldvers uint, cachesnap foundation.INSDictionary, persnap foundation.INSDictionary) NSMergeConflict {
+func NewNSMergeConflictWithSourceNewVersionOldVersionCachedSnapshotPersistedSnapshot(srcObject INSManagedObject, newvers uint, oldvers uint, cachesnap foundation.INSDictionary, persnap foundation.INSDictionary) NSMergeConflict {
 	instance := getNSMergeConflictClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithSource:newVersion:oldVersion:cachedSnapshot:persistedSnapshot:"), srcObject, newvers, oldvers, cachesnap, persnap)
 	return NSMergeConflictFromID(rv)
+}
+
+// Deprecated: Use [NewNSMergeConflictWithSourceNewVersionOldVersionCachedSnapshotPersistedSnapshot] instead.
+//
+//go:fix inline
+func NewMergeConflictWithSourceNewVersionOldVersionCachedSnapshotPersistedSnapshot(srcObject INSManagedObject, newvers uint, oldvers uint, cachesnap foundation.INSDictionary, persnap foundation.INSDictionary) NSMergeConflict {
+	return NewNSMergeConflictWithSourceNewVersionOldVersionCachedSnapshotPersistedSnapshot(srcObject, newvers, oldvers, cachesnap, persnap)
 }
 
 // Initializes a merge conflict.

@@ -121,6 +121,13 @@ func NewMTLAttribute() MTLAttribute {
 	return rv
 }
 
+// Deprecated: Use [NewMTLAttribute] instead.
+//
+//go:fix inline
+func NewAttribute() MTLAttribute {
+	return NewMTLAttribute()
+}
+
 // The name of the attribute.
 //
 // See: https://developer.apple.com/documentation/Metal/MTLAttribute/name

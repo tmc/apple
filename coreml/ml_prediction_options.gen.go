@@ -50,6 +50,11 @@ func (mc MLPredictionOptionsClass) Alloc() MLPredictionOptions {
 //   - [MLPredictionOptions.OutputBackings]: A dictionary of feature names and client-allocated buffers.
 //   - [MLPredictionOptions.SetOutputBackings]
 //
+// # Restricting computation to the CPU
+//
+//   - [MLPredictionOptions.UsesCPUOnly]: A Boolean value that indicates whether a prediction is computed using only the CPU.
+//   - [MLPredictionOptions.SetUsesCPUOnly]
+//
 // See: https://developer.apple.com/documentation/CoreML/MLPredictionOptions
 type MLPredictionOptions struct {
 	objectivec.Object
@@ -72,6 +77,11 @@ func MLPredictionOptionsFromID(id objc.ID) MLPredictionOptions {
 //   - [IMLPredictionOptions.OutputBackings]: A dictionary of feature names and client-allocated buffers.
 //   - [IMLPredictionOptions.SetOutputBackings]
 //
+// # Restricting computation to the CPU
+//
+//   - [IMLPredictionOptions.UsesCPUOnly]: A Boolean value that indicates whether a prediction is computed using only the CPU.
+//   - [IMLPredictionOptions.SetUsesCPUOnly]
+//
 // See: https://developer.apple.com/documentation/CoreML/MLPredictionOptions
 type IMLPredictionOptions interface {
 	objectivec.IObject
@@ -81,6 +91,12 @@ type IMLPredictionOptions interface {
 	// A dictionary of feature names and client-allocated buffers.
 	OutputBackings() foundation.INSDictionary
 	SetOutputBackings(value foundation.INSDictionary)
+
+	// Topic: Restricting computation to the CPU
+
+	// A Boolean value that indicates whether a prediction is computed using only the CPU.
+	UsesCPUOnly() bool
+	SetUsesCPUOnly(value bool)
 }
 
 // Init initializes the instance.
@@ -102,6 +118,13 @@ func NewMLPredictionOptions() MLPredictionOptions {
 	return rv
 }
 
+// Deprecated: Use [NewMLPredictionOptions] instead.
+//
+//go:fix inline
+func NewPredictionOptions() MLPredictionOptions {
+	return NewMLPredictionOptions()
+}
+
 // A dictionary of feature names and client-allocated buffers.
 //
 // See: https://developer.apple.com/documentation/CoreML/MLPredictionOptions/outputBackings
@@ -111,4 +134,21 @@ func (p MLPredictionOptions) OutputBackings() foundation.INSDictionary {
 }
 func (p MLPredictionOptions) SetOutputBackings(value foundation.INSDictionary) {
 	objc.Send[struct{}](p.ID, objc.Sel("setOutputBackings:"), value)
+}
+
+// A Boolean value that indicates whether a prediction is computed using only
+// the CPU.
+//
+// # Discussion
+//
+// Your model should be restricted to the CPU if it might run in the
+// background or if your app has other GPU intensive tasks.
+//
+// See: https://developer.apple.com/documentation/CoreML/MLPredictionOptions/usesCPUOnly
+func (p MLPredictionOptions) UsesCPUOnly() bool {
+	rv := objc.Send[bool](p.ID, objc.Sel("usesCPUOnly"))
+	return rv
+}
+func (p MLPredictionOptions) SetUsesCPUOnly(value bool) {
+	objc.Send[struct{}](p.ID, objc.Sel("setUsesCPUOnly:"), value)
 }

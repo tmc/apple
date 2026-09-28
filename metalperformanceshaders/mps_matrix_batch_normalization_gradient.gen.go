@@ -140,25 +140,53 @@ func NewMPSMatrixBatchNormalizationGradient() MPSMatrixBatchNormalizationGradien
 	return rv
 }
 
+// Deprecated: Use [NewMPSMatrixBatchNormalizationGradient] instead.
+//
+//go:fix inline
+func NewMatrixBatchNormalizationGradient() MPSMatrixBatchNormalizationGradient {
+	return NewMPSMatrixBatchNormalizationGradient()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
-func NewMatrixBatchNormalizationGradientWithCoder(aDecoder foundation.INSCoder) MPSMatrixBatchNormalizationGradient {
+func NewMPSMatrixBatchNormalizationGradientWithCoder(aDecoder foundation.INSCoder) MPSMatrixBatchNormalizationGradient {
 	instance := getMPSMatrixBatchNormalizationGradientClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), aDecoder)
 	return MPSMatrixBatchNormalizationGradientFromID(rv)
 }
 
+// Deprecated: Use [NewMPSMatrixBatchNormalizationGradientWithCoder] instead.
+//
+//go:fix inline
+func NewMatrixBatchNormalizationGradientWithCoder(aDecoder foundation.INSCoder) MPSMatrixBatchNormalizationGradient {
+	return NewMPSMatrixBatchNormalizationGradientWithCoder(aDecoder)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSMatrixBatchNormalizationGradient/init(coder:device:)
-func NewMatrixBatchNormalizationGradientWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSMatrixBatchNormalizationGradient {
+func NewMPSMatrixBatchNormalizationGradientWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSMatrixBatchNormalizationGradient {
 	instance := getMPSMatrixBatchNormalizationGradientClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:device:"), aDecoder, device)
 	return MPSMatrixBatchNormalizationGradientFromID(rv)
 }
 
+// Deprecated: Use [NewMPSMatrixBatchNormalizationGradientWithCoderDevice] instead.
+//
+//go:fix inline
+func NewMatrixBatchNormalizationGradientWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSMatrixBatchNormalizationGradient {
+	return NewMPSMatrixBatchNormalizationGradientWithCoderDevice(aDecoder, device)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSMatrixBatchNormalizationGradient/init(device:)
-func NewMatrixBatchNormalizationGradientWithDevice(device metal.MTLDevice) MPSMatrixBatchNormalizationGradient {
+func NewMPSMatrixBatchNormalizationGradientWithDevice(device metal.MTLDevice) MPSMatrixBatchNormalizationGradient {
 	instance := getMPSMatrixBatchNormalizationGradientClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:"), device)
 	return MPSMatrixBatchNormalizationGradientFromID(rv)
+}
+
+// Deprecated: Use [NewMPSMatrixBatchNormalizationGradientWithDevice] instead.
+//
+//go:fix inline
+func NewMatrixBatchNormalizationGradientWithDevice(device metal.MTLDevice) MPSMatrixBatchNormalizationGradient {
+	return NewMPSMatrixBatchNormalizationGradientWithDevice(device)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSMatrixBatchNormalizationGradient/encode(to:gradientMatrix:inputMatrix:mean:varianceVector:gammaVector:betaVector:resultGradientForDataMatrix:resultGradientForGammaVector:resultGradientForBetaVector:)

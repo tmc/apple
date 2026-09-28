@@ -165,11 +165,25 @@ func NewCATransition() CATransition {
 	return rv
 }
 
+// Deprecated: Use [NewCATransition] instead.
+//
+//go:fix inline
+func NewTransition() CATransition {
+	return NewCATransition()
+}
+
 // See: https://developer.apple.com/documentation/QuartzCore/CAAnimation/init(coder:)
-func NewTransitionWithCoder(coder foundation.INSCoder) CATransition {
+func NewCATransitionWithCoder(coder foundation.INSCoder) CATransition {
 	instance := getCATransitionClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return CATransitionFromID(rv)
+}
+
+// Deprecated: Use [NewCATransitionWithCoder] instead.
+//
+//go:fix inline
+func NewTransitionWithCoder(coder foundation.INSCoder) CATransition {
+	return NewCATransitionWithCoder(coder)
 }
 
 // Indicates the start point of the receiver as a fraction of the entire

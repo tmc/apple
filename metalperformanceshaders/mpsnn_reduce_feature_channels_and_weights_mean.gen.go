@@ -88,23 +88,51 @@ func NewMPSNNReduceFeatureChannelsAndWeightsMean() MPSNNReduceFeatureChannelsAnd
 	return rv
 }
 
+// Deprecated: Use [NewMPSNNReduceFeatureChannelsAndWeightsMean] instead.
+//
+//go:fix inline
+func NewReduceFeatureChannelsAndWeightsMean() MPSNNReduceFeatureChannelsAndWeightsMean {
+	return NewMPSNNReduceFeatureChannelsAndWeightsMean()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
-func NewReduceFeatureChannelsAndWeightsMeanWithCoder(aDecoder foundation.INSCoder) MPSNNReduceFeatureChannelsAndWeightsMean {
+func NewMPSNNReduceFeatureChannelsAndWeightsMeanWithCoder(aDecoder foundation.INSCoder) MPSNNReduceFeatureChannelsAndWeightsMean {
 	instance := getMPSNNReduceFeatureChannelsAndWeightsMeanClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), aDecoder)
 	return MPSNNReduceFeatureChannelsAndWeightsMeanFromID(rv)
 }
 
+// Deprecated: Use [NewMPSNNReduceFeatureChannelsAndWeightsMeanWithCoder] instead.
+//
+//go:fix inline
+func NewReduceFeatureChannelsAndWeightsMeanWithCoder(aDecoder foundation.INSCoder) MPSNNReduceFeatureChannelsAndWeightsMean {
+	return NewMPSNNReduceFeatureChannelsAndWeightsMeanWithCoder(aDecoder)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNReduceFeatureChannelsAndWeightsMean/init(coder:device:)
-func NewReduceFeatureChannelsAndWeightsMeanWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSNNReduceFeatureChannelsAndWeightsMean {
+func NewMPSNNReduceFeatureChannelsAndWeightsMeanWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSNNReduceFeatureChannelsAndWeightsMean {
 	instance := getMPSNNReduceFeatureChannelsAndWeightsMeanClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:device:"), aDecoder, device)
 	return MPSNNReduceFeatureChannelsAndWeightsMeanFromID(rv)
 }
 
+// Deprecated: Use [NewMPSNNReduceFeatureChannelsAndWeightsMeanWithCoderDevice] instead.
+//
+//go:fix inline
+func NewReduceFeatureChannelsAndWeightsMeanWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSNNReduceFeatureChannelsAndWeightsMean {
+	return NewMPSNNReduceFeatureChannelsAndWeightsMeanWithCoderDevice(aDecoder, device)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNReduceFeatureChannelsAndWeightsMean/init(device:)
-func NewReduceFeatureChannelsAndWeightsMeanWithDevice(device metal.MTLDevice) MPSNNReduceFeatureChannelsAndWeightsMean {
+func NewMPSNNReduceFeatureChannelsAndWeightsMeanWithDevice(device metal.MTLDevice) MPSNNReduceFeatureChannelsAndWeightsMean {
 	instance := getMPSNNReduceFeatureChannelsAndWeightsMeanClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:"), device)
 	return MPSNNReduceFeatureChannelsAndWeightsMeanFromID(rv)
+}
+
+// Deprecated: Use [NewMPSNNReduceFeatureChannelsAndWeightsMeanWithDevice] instead.
+//
+//go:fix inline
+func NewReduceFeatureChannelsAndWeightsMeanWithDevice(device metal.MTLDevice) MPSNNReduceFeatureChannelsAndWeightsMean {
+	return NewMPSNNReduceFeatureChannelsAndWeightsMeanWithDevice(device)
 }

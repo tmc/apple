@@ -135,6 +135,13 @@ func NewNSFetchIndexDescription() NSFetchIndexDescription {
 	return rv
 }
 
+// Deprecated: Use [NewNSFetchIndexDescription] instead.
+//
+//go:fix inline
+func NewFetchIndexDescription() NSFetchIndexDescription {
+	return NewNSFetchIndexDescription()
+}
+
 // Creates a fetch index description using the specified name and element
 // descriptions.
 //
@@ -143,10 +150,17 @@ func NewNSFetchIndexDescription() NSFetchIndexDescription {
 // elements: An array of fetch index element descriptions.
 //
 // See: https://developer.apple.com/documentation/CoreData/NSFetchIndexDescription/init(name:elements:)
-func NewFetchIndexDescriptionWithNameElements(name string, elements []NSFetchIndexElementDescription) NSFetchIndexDescription {
+func NewNSFetchIndexDescriptionWithNameElements(name string, elements []NSFetchIndexElementDescription) NSFetchIndexDescription {
 	instance := getNSFetchIndexDescriptionClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithName:elements:"), objc.String(name), objectivec.IObjectSliceToNSArray(elements))
 	return NSFetchIndexDescriptionFromID(rv)
+}
+
+// Deprecated: Use [NewNSFetchIndexDescriptionWithNameElements] instead.
+//
+//go:fix inline
+func NewFetchIndexDescriptionWithNameElements(name string, elements []NSFetchIndexElementDescription) NSFetchIndexDescription {
+	return NewNSFetchIndexDescriptionWithNameElements(name, elements)
 }
 
 // Creates a fetch index description using the specified name and element

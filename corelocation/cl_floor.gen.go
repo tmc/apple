@@ -123,11 +123,25 @@ func NewCLFloor() CLFloor {
 	return rv
 }
 
+// Deprecated: Use [NewCLFloor] instead.
+//
+//go:fix inline
+func NewFloor() CLFloor {
+	return NewCLFloor()
+}
+
 // See: https://developer.apple.com/documentation/CoreLocation/CLFloor/init(coder:)
-func NewFloorWithCoder(coder foundation.INSCoder) CLFloor {
+func NewCLFloorWithCoder(coder foundation.INSCoder) CLFloor {
 	instance := getCLFloorClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return CLFloorFromID(rv)
+}
+
+// Deprecated: Use [NewCLFloorWithCoder] instead.
+//
+//go:fix inline
+func NewFloorWithCoder(coder foundation.INSCoder) CLFloor {
+	return NewCLFloorWithCoder(coder)
 }
 
 // See: https://developer.apple.com/documentation/CoreLocation/CLFloor/init(coder:)

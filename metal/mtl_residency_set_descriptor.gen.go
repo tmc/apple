@@ -120,6 +120,13 @@ func NewMTLResidencySetDescriptor() MTLResidencySetDescriptor {
 	return rv
 }
 
+// Deprecated: Use [NewMTLResidencySetDescriptor] instead.
+//
+//go:fix inline
+func NewResidencySetDescriptor() MTLResidencySetDescriptor {
+	return NewMTLResidencySetDescriptor()
+}
+
 // An optional name that can help you identify a residency set you create with
 // the descriptor.
 //

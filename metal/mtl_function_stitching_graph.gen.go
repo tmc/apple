@@ -197,6 +197,13 @@ func NewMTLFunctionStitchingGraph() MTLFunctionStitchingGraph {
 	return rv
 }
 
+// Deprecated: Use [NewMTLFunctionStitchingGraph] instead.
+//
+//go:fix inline
+func NewFunctionStitchingGraph() MTLFunctionStitchingGraph {
+	return NewMTLFunctionStitchingGraph()
+}
+
 // Creates a description of a new function call graph.
 //
 // functionName: The name of the new function.
@@ -208,10 +215,17 @@ func NewMTLFunctionStitchingGraph() MTLFunctionStitchingGraph {
 // attributes: A list of attributes used to generate the new stitched function.
 //
 // See: https://developer.apple.com/documentation/Metal/MTLFunctionStitchingGraph/init(functionName:nodes:outputNode:attributes:)
-func NewFunctionStitchingGraphWithFunctionNameNodesOutputNodeAttributes(functionName string, nodes []MTLFunctionStitchingFunctionNode, outputNode IMTLFunctionStitchingFunctionNode, attributes []objectivec.IObject) MTLFunctionStitchingGraph {
+func NewMTLFunctionStitchingGraphWithFunctionNameNodesOutputNodeAttributes(functionName string, nodes []MTLFunctionStitchingFunctionNode, outputNode IMTLFunctionStitchingFunctionNode, attributes []objectivec.IObject) MTLFunctionStitchingGraph {
 	instance := getMTLFunctionStitchingGraphClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithFunctionName:nodes:outputNode:attributes:"), objc.String(functionName), objectivec.IObjectSliceToNSArray(nodes), outputNode, objectivec.IObjectSliceToNSArray(attributes))
 	return MTLFunctionStitchingGraphFromID(rv)
+}
+
+// Deprecated: Use [NewMTLFunctionStitchingGraphWithFunctionNameNodesOutputNodeAttributes] instead.
+//
+//go:fix inline
+func NewFunctionStitchingGraphWithFunctionNameNodesOutputNodeAttributes(functionName string, nodes []MTLFunctionStitchingFunctionNode, outputNode IMTLFunctionStitchingFunctionNode, attributes []objectivec.IObject) MTLFunctionStitchingGraph {
+	return NewMTLFunctionStitchingGraphWithFunctionNameNodesOutputNodeAttributes(functionName, nodes, outputNode, attributes)
 }
 
 // Creates a description of a new function call graph.

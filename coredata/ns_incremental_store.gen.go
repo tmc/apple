@@ -174,6 +174,13 @@ func NewNSIncrementalStore() NSIncrementalStore {
 	return rv
 }
 
+// Deprecated: Use [NewNSIncrementalStore] instead.
+//
+//go:fix inline
+func NewIncrementalStore() NSIncrementalStore {
+	return NewNSIncrementalStore()
+}
+
 // Returns a store initialized with the given arguments.
 //
 // root: A persistent store coordinator.
@@ -203,10 +210,17 @@ func NewNSIncrementalStore() NSIncrementalStore {
 // This is the designated initializer for persistent stores.
 //
 // See: https://developer.apple.com/documentation/CoreData/NSPersistentStore/init(persistentStoreCoordinator:configurationName:at:options:)
-func NewIncrementalStoreWithPersistentStoreCoordinatorConfigurationNameURLOptions(root INSPersistentStoreCoordinator, name string, url foundation.NSURL, options foundation.INSDictionary) NSIncrementalStore {
+func NewNSIncrementalStoreWithPersistentStoreCoordinatorConfigurationNameURLOptions(root INSPersistentStoreCoordinator, name string, url foundation.NSURL, options foundation.INSDictionary) NSIncrementalStore {
 	instance := getNSIncrementalStoreClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithPersistentStoreCoordinator:configurationName:URL:options:"), root, objc.String(name), url, options)
 	return NSIncrementalStoreFromID(rv)
+}
+
+// Deprecated: Use [NewNSIncrementalStoreWithPersistentStoreCoordinatorConfigurationNameURLOptions] instead.
+//
+//go:fix inline
+func NewIncrementalStoreWithPersistentStoreCoordinatorConfigurationNameURLOptions(root INSPersistentStoreCoordinator, name string, url foundation.NSURL, options foundation.INSDictionary) NSIncrementalStore {
+	return NewNSIncrementalStoreWithPersistentStoreCoordinatorConfigurationNameURLOptions(root, name, url, options)
 }
 
 // Returns a value as appropriate for the given request, or nil if the request

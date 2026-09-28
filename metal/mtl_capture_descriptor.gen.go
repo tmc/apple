@@ -116,6 +116,13 @@ func NewMTLCaptureDescriptor() MTLCaptureDescriptor {
 	return rv
 }
 
+// Deprecated: Use [NewMTLCaptureDescriptor] instead.
+//
+//go:fix inline
+func NewCaptureDescriptor() MTLCaptureDescriptor {
+	return NewMTLCaptureDescriptor()
+}
+
 // The instance whose contents should be captured.
 //
 // # Discussion

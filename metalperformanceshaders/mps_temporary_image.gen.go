@@ -181,6 +181,13 @@ func NewMPSTemporaryImage() MPSTemporaryImage {
 	return rv
 }
 
+// Deprecated: Use [NewMPSTemporaryImage] instead.
+//
+//go:fix inline
+func NewTemporaryImage() MPSTemporaryImage {
+	return NewMPSTemporaryImage()
+}
+
 // Initializes a temporary image for use on a command buffer.
 //
 // commandBuffer: The command buffer on which the temporary image will be exclusively used.
@@ -198,9 +205,16 @@ func NewMPSTemporaryImage() MPSTemporaryImage {
 // action of the [MPSTemporaryImage.ReadCount] property.
 //
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSTemporaryImage/init(commandBuffer:imageDescriptor:)
-func NewTemporaryImageWithCommandBufferImageDescriptor(commandBuffer metal.MTLCommandBuffer, imageDescriptor IMPSImageDescriptor) MPSTemporaryImage {
+func NewMPSTemporaryImageWithCommandBufferImageDescriptor(commandBuffer metal.MTLCommandBuffer, imageDescriptor IMPSImageDescriptor) MPSTemporaryImage {
 	rv := objc.Send[objc.ID](objc.ID(getMPSTemporaryImageClass().class), objc.Sel("temporaryImageWithCommandBuffer:imageDescriptor:"), commandBuffer, imageDescriptor)
 	return MPSTemporaryImageFromID(rv)
+}
+
+// Deprecated: Use [NewMPSTemporaryImageWithCommandBufferImageDescriptor] instead.
+//
+//go:fix inline
+func NewTemporaryImageWithCommandBufferImageDescriptor(commandBuffer metal.MTLCommandBuffer, imageDescriptor IMPSImageDescriptor) MPSTemporaryImage {
+	return NewMPSTemporaryImageWithCommandBufferImageDescriptor(commandBuffer, imageDescriptor)
 }
 
 // Low-level interface for creating a temporary image using a texture
@@ -237,15 +251,29 @@ func NewTemporaryImageWithCommandBufferImageDescriptor(commandBuffer metal.MTLCo
 // [MTLTextureType.type2D]: https://developer.apple.com/documentation/Metal/MTLTextureType/type2D
 // [shaderRead]: https://developer.apple.com/documentation/Metal/MTLTextureUsage/shaderRead
 // [shaderWrite]: https://developer.apple.com/documentation/Metal/MTLTextureUsage/shaderWrite
-func NewTemporaryImageWithCommandBufferTextureDescriptor(commandBuffer metal.MTLCommandBuffer, textureDescriptor metal.MTLTextureDescriptor) MPSTemporaryImage {
+func NewMPSTemporaryImageWithCommandBufferTextureDescriptor(commandBuffer metal.MTLCommandBuffer, textureDescriptor metal.MTLTextureDescriptor) MPSTemporaryImage {
 	rv := objc.Send[objc.ID](objc.ID(getMPSTemporaryImageClass().class), objc.Sel("temporaryImageWithCommandBuffer:textureDescriptor:"), commandBuffer, textureDescriptor)
 	return MPSTemporaryImageFromID(rv)
 }
 
+// Deprecated: Use [NewMPSTemporaryImageWithCommandBufferTextureDescriptor] instead.
+//
+//go:fix inline
+func NewTemporaryImageWithCommandBufferTextureDescriptor(commandBuffer metal.MTLCommandBuffer, textureDescriptor metal.MTLTextureDescriptor) MPSTemporaryImage {
+	return NewMPSTemporaryImageWithCommandBufferTextureDescriptor(commandBuffer, textureDescriptor)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSTemporaryImage/init(commandBuffer:textureDescriptor:featureChannels:)
-func NewTemporaryImageWithCommandBufferTextureDescriptorFeatureChannels(commandBuffer metal.MTLCommandBuffer, textureDescriptor metal.MTLTextureDescriptor, featureChannels uint) MPSTemporaryImage {
+func NewMPSTemporaryImageWithCommandBufferTextureDescriptorFeatureChannels(commandBuffer metal.MTLCommandBuffer, textureDescriptor metal.MTLTextureDescriptor, featureChannels uint) MPSTemporaryImage {
 	rv := objc.Send[objc.ID](objc.ID(getMPSTemporaryImageClass().class), objc.Sel("temporaryImageWithCommandBuffer:textureDescriptor:featureChannels:"), commandBuffer, textureDescriptor, featureChannels)
 	return MPSTemporaryImageFromID(rv)
+}
+
+// Deprecated: Use [NewMPSTemporaryImageWithCommandBufferTextureDescriptorFeatureChannels] instead.
+//
+//go:fix inline
+func NewTemporaryImageWithCommandBufferTextureDescriptorFeatureChannels(commandBuffer metal.MTLCommandBuffer, textureDescriptor metal.MTLTextureDescriptor, featureChannels uint) MPSTemporaryImage {
+	return NewMPSTemporaryImageWithCommandBufferTextureDescriptorFeatureChannels(commandBuffer, textureDescriptor, featureChannels)
 }
 
 // Initializes an empty image.
@@ -264,17 +292,31 @@ func NewTemporaryImageWithCommandBufferTextureDescriptorFeatureChannels(commandB
 // [MPSImage] object, or when the [MPSImage.Texture] property is first read.
 //
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSImage/init(device:imageDescriptor:)
-func NewTemporaryImageWithDeviceImageDescriptor(device metal.MTLDevice, imageDescriptor IMPSImageDescriptor) MPSTemporaryImage {
+func NewMPSTemporaryImageWithDeviceImageDescriptor(device metal.MTLDevice, imageDescriptor IMPSImageDescriptor) MPSTemporaryImage {
 	instance := getMPSTemporaryImageClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:imageDescriptor:"), device, imageDescriptor)
 	return MPSTemporaryImageFromID(rv)
 }
 
+// Deprecated: Use [NewMPSTemporaryImageWithDeviceImageDescriptor] instead.
+//
+//go:fix inline
+func NewTemporaryImageWithDeviceImageDescriptor(device metal.MTLDevice, imageDescriptor IMPSImageDescriptor) MPSTemporaryImage {
+	return NewMPSTemporaryImageWithDeviceImageDescriptor(device, imageDescriptor)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSImage/init(parentImage:sliceRange:featureChannels:)
-func NewTemporaryImageWithParentImageSliceRangeFeatureChannels(parent IMPSImage, sliceRange foundation.NSRange, featureChannels uint) MPSTemporaryImage {
+func NewMPSTemporaryImageWithParentImageSliceRangeFeatureChannels(parent IMPSImage, sliceRange foundation.NSRange, featureChannels uint) MPSTemporaryImage {
 	instance := getMPSTemporaryImageClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithParentImage:sliceRange:featureChannels:"), parent, sliceRange, featureChannels)
 	return MPSTemporaryImageFromID(rv)
+}
+
+// Deprecated: Use [NewMPSTemporaryImageWithParentImageSliceRangeFeatureChannels] instead.
+//
+//go:fix inline
+func NewTemporaryImageWithParentImageSliceRangeFeatureChannels(parent IMPSImage, sliceRange foundation.NSRange, featureChannels uint) MPSTemporaryImage {
+	return NewMPSTemporaryImageWithParentImageSliceRangeFeatureChannels(parent, sliceRange, featureChannels)
 }
 
 // Initializes an image from a texture. The user-allocated texture has been
@@ -317,10 +359,17 @@ func NewTemporaryImageWithParentImageSliceRangeFeatureChannels(parent IMPSImage,
 // [MTLTextureType.type2D]: https://developer.apple.com/documentation/Metal/MTLTextureType/type2D
 // [arrayLength]: https://developer.apple.com/documentation/Metal/MTLTexture/arrayLength
 // [textureType]: https://developer.apple.com/documentation/Metal/MTLTexture/textureType
-func NewTemporaryImageWithTextureFeatureChannels(texture metal.MTLTexture, featureChannels uint) MPSTemporaryImage {
+func NewMPSTemporaryImageWithTextureFeatureChannels(texture metal.MTLTexture, featureChannels uint) MPSTemporaryImage {
 	instance := getMPSTemporaryImageClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithTexture:featureChannels:"), texture, featureChannels)
 	return MPSTemporaryImageFromID(rv)
+}
+
+// Deprecated: Use [NewMPSTemporaryImageWithTextureFeatureChannels] instead.
+//
+//go:fix inline
+func NewTemporaryImageWithTextureFeatureChannels(texture metal.MTLTexture, featureChannels uint) MPSTemporaryImage {
+	return NewMPSTemporaryImageWithTextureFeatureChannels(texture, featureChannels)
 }
 
 // A method that helps the framework decide which allocations to make ahead of

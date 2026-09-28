@@ -102,6 +102,13 @@ func NewMLModelStructureProgramFunction() MLModelStructureProgramFunction {
 	return rv
 }
 
+// Deprecated: Use [NewMLModelStructureProgramFunction] instead.
+//
+//go:fix inline
+func NewModelStructureProgramFunction() MLModelStructureProgramFunction {
+	return NewMLModelStructureProgramFunction()
+}
+
 // The active block in the function.
 //
 // See: https://developer.apple.com/documentation/CoreML/MLModelStructureProgramFunction/block

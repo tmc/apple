@@ -127,6 +127,13 @@ func NewNSSymbolEffectOptions() NSSymbolEffectOptions {
 	return rv
 }
 
+// Deprecated: Use [NewNSSymbolEffectOptions] instead.
+//
+//go:fix inline
+func NewSymbolEffectOptions() NSSymbolEffectOptions {
+	return NewNSSymbolEffectOptions()
+}
+
 // A set of effect options that prefers to not repeat.
 //
 // # Return Value

@@ -86,9 +86,12 @@ type IOBluetoothL2CAPChannelDelegateConfig struct {
 
 // NewIOBluetoothL2CAPChannelDelegate creates an Objective-C object implementing the [IOBluetoothL2CAPChannelDelegate] protocol.
 //
-// Each call registers a unique Objective-C class containing only the methods
-// set in config. This means [NSObject.RespondsToSelector] works correctly
-// for optional delegate methods — only non-nil callbacks are registered.
+// The object implements only the methods set in config, so
+// [NSObject.RespondsToSelector] reports optional delegate methods
+// accurately. Objects with the same set of methods share one Objective-C
+// class, registered on first use, so creating many of them costs no
+// class or callback registration. The caller owns the returned object;
+// config is dropped when it deallocates.
 //
 // The returned [IOBluetoothL2CAPChannelDelegateObject] satisfies the [IOBluetoothL2CAPChannelDelegate] interface
 // and can be passed directly to SetDelegate and similar methods.
@@ -97,116 +100,116 @@ type IOBluetoothL2CAPChannelDelegateConfig struct {
 //
 // [Apple Documentation]: https://developer.apple.com/documentation/iobluetooth/iobluetoothl2capchanneldelegate
 func NewIOBluetoothL2CAPChannelDelegate(config IOBluetoothL2CAPChannelDelegateConfig) IOBluetoothL2CAPChannelDelegateObject {
-	n := delegateClassCounter.Add(1)
-	className := fmt.Sprintf("GoIOBluetoothL2CAPChannelDelegate_%d", n)
-
-	var methods []objc.MethodDef
-
-	if config.L2capChannelClosed != nil {
-		fn := config.L2capChannelClosed
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("l2capChannelClosed:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, l2capChannelID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("IOBluetoothL2CAPChannelDelegate", "l2capChannelClosed:")
-					}
-				}()
-				l2capChannel := IOBluetoothL2CAPChannelFromID(l2capChannelID)
-				fn(l2capChannel)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.L2capChannelOpenCompleteStatus != nil {
-		fn := config.L2capChannelOpenCompleteStatus
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("l2capChannelOpenComplete:status:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, l2capChannelID objc.ID, error_ kernel.IOReturn) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("IOBluetoothL2CAPChannelDelegate", "l2capChannelOpenComplete:status:")
-					}
-				}()
-				l2capChannel := IOBluetoothL2CAPChannelFromID(l2capChannelID)
-				fn(l2capChannel, error_)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.L2capChannelQueueSpaceAvailable != nil {
-		fn := config.L2capChannelQueueSpaceAvailable
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("l2capChannelQueueSpaceAvailable:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, l2capChannelID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("IOBluetoothL2CAPChannelDelegate", "l2capChannelQueueSpaceAvailable:")
-					}
-				}()
-				l2capChannel := IOBluetoothL2CAPChannelFromID(l2capChannelID)
-				fn(l2capChannel)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.L2capChannelReconfigured != nil {
-		fn := config.L2capChannelReconfigured
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("l2capChannelReconfigured:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, l2capChannelID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("IOBluetoothL2CAPChannelDelegate", "l2capChannelReconfigured:")
-					}
-				}()
-				l2capChannel := IOBluetoothL2CAPChannelFromID(l2capChannelID)
-				fn(l2capChannel)
-				_delegateDone = true
-			},
-		})
-	}
-
-	nsObjectClass := objc.GetClass("NSObject")
-	proto := objc.GetProtocol("IOBluetoothL2CAPChannelDelegate")
-
-	var protocols []*objc.Protocol
-	if proto != nil {
-		protocols = append(protocols, proto)
-	}
-
-	cls, err := objc.RegisterClass(className, nsObjectClass, protocols, nil, methods)
+	instance, err := delegateClassIOBluetoothL2CAPChannelDelegate.New(&config, []bool{
+		config.L2capChannelClosed != nil,
+		config.L2capChannelOpenCompleteStatus != nil,
+		config.L2capChannelQueueSpaceAvailable != nil,
+		config.L2capChannelReconfigured != nil,
+	})
 	if err != nil {
-		panic(fmt.Sprintf("NewIOBluetoothL2CAPChannelDelegate: RegisterClass %s: %v", className, err))
+		panic(fmt.Sprintf("NewIOBluetoothL2CAPChannelDelegate: %v", err))
 	}
-
-	instance := objc.ID(cls).Send(objc.RegisterName("alloc")).Send(objc.RegisterName("init"))
 	return IOBluetoothL2CAPChannelDelegateObjectFromID(instance)
 }
+
+// delegateClassIOBluetoothL2CAPChannelDelegate holds the Objective-C classes behind
+// [NewIOBluetoothL2CAPChannelDelegate]. Its methods are shared by every object and find the
+// object's [IOBluetoothL2CAPChannelDelegateConfig] with [objc.DelegateConfig].
+var delegateClassIOBluetoothL2CAPChannelDelegate = objc.NewDelegateClass("IOBluetoothL2CAPChannelDelegate",
+	objc.DelegateMethod{
+		Selector: "l2capChannelClosed:",
+		Fn: func(self objc.ID, _cmd objc.SEL, l2capChannelID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*IOBluetoothL2CAPChannelDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.L2capChannelClosed == nil {
+				return
+			}
+			fn := _delegateConfig.L2capChannelClosed
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("IOBluetoothL2CAPChannelDelegate", "l2capChannelClosed:")
+				}
+			}()
+			l2capChannel := IOBluetoothL2CAPChannelFromID(l2capChannelID)
+			fn(l2capChannel)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "l2capChannelOpenComplete:status:",
+		Fn: func(self objc.ID, _cmd objc.SEL, l2capChannelID objc.ID, error_ kernel.IOReturn) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*IOBluetoothL2CAPChannelDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.L2capChannelOpenCompleteStatus == nil {
+				return
+			}
+			fn := _delegateConfig.L2capChannelOpenCompleteStatus
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("IOBluetoothL2CAPChannelDelegate", "l2capChannelOpenComplete:status:")
+				}
+			}()
+			l2capChannel := IOBluetoothL2CAPChannelFromID(l2capChannelID)
+			fn(l2capChannel, error_)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "l2capChannelQueueSpaceAvailable:",
+		Fn: func(self objc.ID, _cmd objc.SEL, l2capChannelID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*IOBluetoothL2CAPChannelDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.L2capChannelQueueSpaceAvailable == nil {
+				return
+			}
+			fn := _delegateConfig.L2capChannelQueueSpaceAvailable
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("IOBluetoothL2CAPChannelDelegate", "l2capChannelQueueSpaceAvailable:")
+				}
+			}()
+			l2capChannel := IOBluetoothL2CAPChannelFromID(l2capChannelID)
+			fn(l2capChannel)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "l2capChannelReconfigured:",
+		Fn: func(self objc.ID, _cmd objc.SEL, l2capChannelID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*IOBluetoothL2CAPChannelDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.L2capChannelReconfigured == nil {
+				return
+			}
+			fn := _delegateConfig.L2capChannelReconfigured
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("IOBluetoothL2CAPChannelDelegate", "l2capChannelReconfigured:")
+				}
+			}()
+			l2capChannel := IOBluetoothL2CAPChannelFromID(l2capChannelID)
+			fn(l2capChannel)
+			_delegateDone = true
+		},
+	},
+)

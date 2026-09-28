@@ -161,6 +161,13 @@ func NewCATextLayer() CATextLayer {
 	return rv
 }
 
+// Deprecated: Use [NewCATextLayer] instead.
+//
+//go:fix inline
+func NewTextLayer() CATextLayer {
+	return NewCATextLayer()
+}
+
 // Override to copy or initialize custom fields of the specified layer.
 //
 // layer: The layer from which custom fields should be copied.
@@ -184,10 +191,17 @@ func NewCATextLayer() CATextLayer {
 // presentation layer.
 //
 // See: https://developer.apple.com/documentation/QuartzCore/CALayer/init(layer:)
-func NewTextLayerWithLayer(layer objectivec.IObject) CATextLayer {
+func NewCATextLayerWithLayer(layer objectivec.IObject) CATextLayer {
 	instance := getCATextLayerClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithLayer:"), layer)
 	return CATextLayerFromID(rv)
+}
+
+// Deprecated: Use [NewCATextLayerWithLayer] instead.
+//
+//go:fix inline
+func NewTextLayerWithLayer(layer objectivec.IObject) CATextLayer {
+	return NewCATextLayerWithLayer(layer)
 }
 
 // The font used to render the receiver’s text.

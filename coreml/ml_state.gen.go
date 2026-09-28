@@ -104,6 +104,13 @@ func NewMLState() MLState {
 	return rv
 }
 
+// Deprecated: Use [NewMLState] instead.
+//
+//go:fix inline
+func NewState() MLState {
+	return NewMLState()
+}
+
 // Gets a mutable view into a state buffer.
 //
 // handler: Block to access the state buffer through [MLMultiArray].

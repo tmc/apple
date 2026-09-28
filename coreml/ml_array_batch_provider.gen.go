@@ -127,6 +127,13 @@ func NewMLArrayBatchProvider() MLArrayBatchProvider {
 	return rv
 }
 
+// Deprecated: Use [NewMLArrayBatchProvider] instead.
+//
+//go:fix inline
+func NewArrayBatchProvider() MLArrayBatchProvider {
+	return NewMLArrayBatchProvider()
+}
+
 // Creates a batch provider based on feature names and their associated arrays
 // of data.
 //
@@ -140,7 +147,7 @@ func NewMLArrayBatchProvider() MLArrayBatchProvider {
 // arrays.
 //
 // See: https://developer.apple.com/documentation/CoreML/MLArrayBatchProvider/init(dictionary:)
-func NewArrayBatchProviderWithDictionaryError(dictionary foundation.INSDictionary) (MLArrayBatchProvider, error) {
+func NewMLArrayBatchProviderWithDictionaryError(dictionary foundation.INSDictionary) (MLArrayBatchProvider, error) {
 	var errorPtr objc.ID
 	instance := getMLArrayBatchProviderClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDictionary:error:"), dictionary, unsafe.Pointer(&errorPtr))
@@ -154,15 +161,29 @@ func NewArrayBatchProviderWithDictionaryError(dictionary foundation.INSDictionar
 	return MLArrayBatchProviderFromID(rv), nil
 }
 
+// Deprecated: Use [NewMLArrayBatchProviderWithDictionaryError] instead.
+//
+//go:fix inline
+func NewArrayBatchProviderWithDictionaryError(dictionary foundation.INSDictionary) (MLArrayBatchProvider, error) {
+	return NewMLArrayBatchProviderWithDictionaryError(dictionary)
+}
+
 // Creates the batch provider based on the array of feature providers.
 //
 // array: The array of feature providers for the batch.
 //
 // See: https://developer.apple.com/documentation/CoreML/MLArrayBatchProvider/init(array:)
-func NewArrayBatchProviderWithFeatureProviderArray(array []objectivec.IObject) MLArrayBatchProvider {
+func NewMLArrayBatchProviderWithFeatureProviderArray(array []objectivec.IObject) MLArrayBatchProvider {
 	instance := getMLArrayBatchProviderClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithFeatureProviderArray:"), objectivec.IObjectSliceToNSArray(array))
 	return MLArrayBatchProviderFromID(rv)
+}
+
+// Deprecated: Use [NewMLArrayBatchProviderWithFeatureProviderArray] instead.
+//
+//go:fix inline
+func NewArrayBatchProviderWithFeatureProviderArray(array []objectivec.IObject) MLArrayBatchProvider {
+	return NewMLArrayBatchProviderWithFeatureProviderArray(array)
 }
 
 // Creates the batch provider based on the array of feature providers.

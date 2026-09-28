@@ -7,6 +7,7 @@ import (
 
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
+	"github.com/tmc/apple/objectivec"
 )
 
 // The class instance for the [CBMutableCharacteristic] class.
@@ -63,6 +64,9 @@ func (cc CBMutableCharacteristicClass) Alloc() CBMutableCharacteristic {
 //
 // # Managing a Mutable Characteristic
 //
+//   - [CBMutableCharacteristic.SetValue]: The value of the characteristic.
+//   - [CBMutableCharacteristic.SetDescriptors]: An array of the characteristic’s descriptors.
+//   - [CBMutableCharacteristic.SetProperties]: The properties of the characteristic.
 //   - [CBMutableCharacteristic.Permissions]: The permissions of the characteristic value.
 //   - [CBMutableCharacteristic.SetPermissions]
 //   - [CBMutableCharacteristic.SubscribedCentrals]: A list of centrals that are currently subscribed to the characteristic’s value.
@@ -90,6 +94,9 @@ func CBMutableCharacteristicFromID(id objc.ID) CBMutableCharacteristic {
 //
 // # Managing a Mutable Characteristic
 //
+//   - [ICBMutableCharacteristic.SetValue]: The value of the characteristic.
+//   - [ICBMutableCharacteristic.SetDescriptors]: An array of the characteristic’s descriptors.
+//   - [ICBMutableCharacteristic.SetProperties]: The properties of the characteristic.
 //   - [ICBMutableCharacteristic.Permissions]: The permissions of the characteristic value.
 //   - [ICBMutableCharacteristic.SetPermissions]
 //   - [ICBMutableCharacteristic.SubscribedCentrals]: A list of centrals that are currently subscribed to the characteristic’s value.
@@ -105,6 +112,12 @@ type ICBMutableCharacteristic interface {
 
 	// Topic: Managing a Mutable Characteristic
 
+	// The value of the characteristic.
+	SetValue(value foundation.NSData)
+	// An array of the characteristic’s descriptors.
+	SetDescriptors(value []CBDescriptor)
+	// The properties of the characteristic.
+	SetProperties(value CBCharacteristicProperties)
 	// The permissions of the characteristic value.
 	Permissions() CBAttributePermissions
 	SetPermissions(value CBAttributePermissions)
@@ -214,6 +227,27 @@ func NewCBMutableCharacteristicWithTypePropertiesValuePermissions(UUID ICBUUID, 
 func (c CBMutableCharacteristic) InitWithTypePropertiesValuePermissions(UUID ICBUUID, properties CBCharacteristicProperties, value foundation.NSData, permissions CBAttributePermissions) CBMutableCharacteristic {
 	rv := objc.Send[CBMutableCharacteristic](c.ID, objc.Sel("initWithType:properties:value:permissions:"), UUID, properties, value, permissions)
 	return rv
+}
+
+// SetValue sets the value property. The superclass provides its getter.
+//
+// See: https://developer.apple.com/documentation/CoreBluetooth/CBMutableCharacteristic/value
+func (c CBMutableCharacteristic) SetValue(value foundation.NSData) {
+	objc.Send[struct{}](c.ID, objc.Sel("setValue:"), value)
+}
+
+// SetDescriptors sets the descriptors property. The superclass provides its getter.
+//
+// See: https://developer.apple.com/documentation/CoreBluetooth/CBMutableCharacteristic/descriptors
+func (c CBMutableCharacteristic) SetDescriptors(value []CBDescriptor) {
+	objc.Send[struct{}](c.ID, objc.Sel("setDescriptors:"), objectivec.IObjectSliceToNSArray(value))
+}
+
+// SetProperties sets the properties property. The superclass provides its getter.
+//
+// See: https://developer.apple.com/documentation/CoreBluetooth/CBMutableCharacteristic/properties
+func (c CBMutableCharacteristic) SetProperties(value CBCharacteristicProperties) {
+	objc.Send[struct{}](c.ID, objc.Sel("setProperties:"), value)
 }
 
 // The permissions of the characteristic value.

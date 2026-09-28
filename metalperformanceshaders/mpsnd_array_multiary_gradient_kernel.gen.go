@@ -110,18 +110,39 @@ func NewMPSNDArrayMultiaryGradientKernel() MPSNDArrayMultiaryGradientKernel {
 	return rv
 }
 
+// Deprecated: Use [NewMPSNDArrayMultiaryGradientKernel] instead.
+//
+//go:fix inline
+func NewNDArrayMultiaryGradientKernel() MPSNDArrayMultiaryGradientKernel {
+	return NewMPSNDArrayMultiaryGradientKernel()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
-func NewNDArrayMultiaryGradientKernelWithCoder(aDecoder foundation.INSCoder) MPSNDArrayMultiaryGradientKernel {
+func NewMPSNDArrayMultiaryGradientKernelWithCoder(aDecoder foundation.INSCoder) MPSNDArrayMultiaryGradientKernel {
 	instance := getMPSNDArrayMultiaryGradientKernelClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), aDecoder)
 	return MPSNDArrayMultiaryGradientKernelFromID(rv)
 }
 
+// Deprecated: Use [NewMPSNDArrayMultiaryGradientKernelWithCoder] instead.
+//
+//go:fix inline
+func NewNDArrayMultiaryGradientKernelWithCoder(aDecoder foundation.INSCoder) MPSNDArrayMultiaryGradientKernel {
+	return NewMPSNDArrayMultiaryGradientKernelWithCoder(aDecoder)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNDArrayMultiaryGradientKernel/init(coder:device:)
-func NewNDArrayMultiaryGradientKernelWithCoderDevice(coder foundation.INSCoder, device metal.MTLDevice) MPSNDArrayMultiaryGradientKernel {
+func NewMPSNDArrayMultiaryGradientKernelWithCoderDevice(coder foundation.INSCoder, device metal.MTLDevice) MPSNDArrayMultiaryGradientKernel {
 	instance := getMPSNDArrayMultiaryGradientKernelClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:device:"), coder, device)
 	return MPSNDArrayMultiaryGradientKernelFromID(rv)
+}
+
+// Deprecated: Use [NewMPSNDArrayMultiaryGradientKernelWithCoderDevice] instead.
+//
+//go:fix inline
+func NewNDArrayMultiaryGradientKernelWithCoderDevice(coder foundation.INSCoder, device metal.MTLDevice) MPSNDArrayMultiaryGradientKernel {
+	return NewMPSNDArrayMultiaryGradientKernelWithCoderDevice(coder, device)
 }
 
 // Initializes a new kernel object.
@@ -139,24 +160,45 @@ func NewNDArrayMultiaryGradientKernelWithCoderDevice(coder foundation.INSCoder, 
 // supported.
 //
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(device:)
-func NewNDArrayMultiaryGradientKernelWithDevice(device metal.MTLDevice) MPSNDArrayMultiaryGradientKernel {
+func NewMPSNDArrayMultiaryGradientKernelWithDevice(device metal.MTLDevice) MPSNDArrayMultiaryGradientKernel {
 	instance := getMPSNDArrayMultiaryGradientKernelClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:"), device)
 	return MPSNDArrayMultiaryGradientKernelFromID(rv)
 }
 
+// Deprecated: Use [NewMPSNDArrayMultiaryGradientKernelWithDevice] instead.
+//
+//go:fix inline
+func NewNDArrayMultiaryGradientKernelWithDevice(device metal.MTLDevice) MPSNDArrayMultiaryGradientKernel {
+	return NewMPSNDArrayMultiaryGradientKernelWithDevice(device)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNDArrayMultiaryBase/init(device:sourceCount:)
-func NewNDArrayMultiaryGradientKernelWithDeviceSourceCount(device metal.MTLDevice, count uint) MPSNDArrayMultiaryGradientKernel {
+func NewMPSNDArrayMultiaryGradientKernelWithDeviceSourceCount(device metal.MTLDevice, count uint) MPSNDArrayMultiaryGradientKernel {
 	instance := getMPSNDArrayMultiaryGradientKernelClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:sourceCount:"), device, count)
 	return MPSNDArrayMultiaryGradientKernelFromID(rv)
 }
 
+// Deprecated: Use [NewMPSNDArrayMultiaryGradientKernelWithDeviceSourceCount] instead.
+//
+//go:fix inline
+func NewNDArrayMultiaryGradientKernelWithDeviceSourceCount(device metal.MTLDevice, count uint) MPSNDArrayMultiaryGradientKernel {
+	return NewMPSNDArrayMultiaryGradientKernelWithDeviceSourceCount(device, count)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNDArrayMultiaryGradientKernel/init(device:sourceCount:sourceGradientIndex:)
-func NewNDArrayMultiaryGradientKernelWithDeviceSourceCountSourceGradientIndex(device metal.MTLDevice, count uint, sourceGradientIndex uint) MPSNDArrayMultiaryGradientKernel {
+func NewMPSNDArrayMultiaryGradientKernelWithDeviceSourceCountSourceGradientIndex(device metal.MTLDevice, count uint, sourceGradientIndex uint) MPSNDArrayMultiaryGradientKernel {
 	instance := getMPSNDArrayMultiaryGradientKernelClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:sourceCount:sourceGradientIndex:"), device, count, sourceGradientIndex)
 	return MPSNDArrayMultiaryGradientKernelFromID(rv)
+}
+
+// Deprecated: Use [NewMPSNDArrayMultiaryGradientKernelWithDeviceSourceCountSourceGradientIndex] instead.
+//
+//go:fix inline
+func NewNDArrayMultiaryGradientKernelWithDeviceSourceCountSourceGradientIndex(device metal.MTLDevice, count uint, sourceGradientIndex uint) MPSNDArrayMultiaryGradientKernel {
+	return NewMPSNDArrayMultiaryGradientKernelWithDeviceSourceCountSourceGradientIndex(device, count, sourceGradientIndex)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNDArrayMultiaryGradientKernel/init(device:sourceCount:sourceGradientIndex:)

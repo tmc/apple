@@ -82,37 +82,79 @@ func NewMPSNDArrayGatherGradient() MPSNDArrayGatherGradient {
 	return rv
 }
 
+// Deprecated: Use [NewMPSNDArrayGatherGradient] instead.
+//
+//go:fix inline
+func NewNDArrayGatherGradient() MPSNDArrayGatherGradient {
+	return NewMPSNDArrayGatherGradient()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
-func NewNDArrayGatherGradientWithCoder(aDecoder foundation.INSCoder) MPSNDArrayGatherGradient {
+func NewMPSNDArrayGatherGradientWithCoder(aDecoder foundation.INSCoder) MPSNDArrayGatherGradient {
 	instance := getMPSNDArrayGatherGradientClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), aDecoder)
 	return MPSNDArrayGatherGradientFromID(rv)
 }
 
+// Deprecated: Use [NewMPSNDArrayGatherGradientWithCoder] instead.
+//
+//go:fix inline
+func NewNDArrayGatherGradientWithCoder(aDecoder foundation.INSCoder) MPSNDArrayGatherGradient {
+	return NewMPSNDArrayGatherGradientWithCoder(aDecoder)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNDArrayBinaryPrimaryGradientKernel/init(coder:device:)
-func NewNDArrayGatherGradientWithCoderDevice(coder foundation.INSCoder, device metal.MTLDevice) MPSNDArrayGatherGradient {
+func NewMPSNDArrayGatherGradientWithCoderDevice(coder foundation.INSCoder, device metal.MTLDevice) MPSNDArrayGatherGradient {
 	instance := getMPSNDArrayGatherGradientClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:device:"), coder, device)
 	return MPSNDArrayGatherGradientFromID(rv)
 }
 
+// Deprecated: Use [NewMPSNDArrayGatherGradientWithCoderDevice] instead.
+//
+//go:fix inline
+func NewNDArrayGatherGradientWithCoderDevice(coder foundation.INSCoder, device metal.MTLDevice) MPSNDArrayGatherGradient {
+	return NewMPSNDArrayGatherGradientWithCoderDevice(coder, device)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNDArrayBinaryPrimaryGradientKernel/init(device:)
-func NewNDArrayGatherGradientWithDevice(device metal.MTLDevice) MPSNDArrayGatherGradient {
+func NewMPSNDArrayGatherGradientWithDevice(device metal.MTLDevice) MPSNDArrayGatherGradient {
 	instance := getMPSNDArrayGatherGradientClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:"), device)
 	return MPSNDArrayGatherGradientFromID(rv)
 }
 
+// Deprecated: Use [NewMPSNDArrayGatherGradientWithDevice] instead.
+//
+//go:fix inline
+func NewNDArrayGatherGradientWithDevice(device metal.MTLDevice) MPSNDArrayGatherGradient {
+	return NewMPSNDArrayGatherGradientWithDevice(device)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNDArrayMultiaryBase/init(device:sourceCount:)
-func NewNDArrayGatherGradientWithDeviceSourceCount(device metal.MTLDevice, count uint) MPSNDArrayGatherGradient {
+func NewMPSNDArrayGatherGradientWithDeviceSourceCount(device metal.MTLDevice, count uint) MPSNDArrayGatherGradient {
 	instance := getMPSNDArrayGatherGradientClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:sourceCount:"), device, count)
 	return MPSNDArrayGatherGradientFromID(rv)
 }
 
+// Deprecated: Use [NewMPSNDArrayGatherGradientWithDeviceSourceCount] instead.
+//
+//go:fix inline
+func NewNDArrayGatherGradientWithDeviceSourceCount(device metal.MTLDevice, count uint) MPSNDArrayGatherGradient {
+	return NewMPSNDArrayGatherGradientWithDeviceSourceCount(device, count)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNDArrayMultiaryGradientKernel/init(device:sourceCount:sourceGradientIndex:)
-func NewNDArrayGatherGradientWithDeviceSourceCountSourceGradientIndex(device metal.MTLDevice, count uint, sourceGradientIndex uint) MPSNDArrayGatherGradient {
+func NewMPSNDArrayGatherGradientWithDeviceSourceCountSourceGradientIndex(device metal.MTLDevice, count uint, sourceGradientIndex uint) MPSNDArrayGatherGradient {
 	instance := getMPSNDArrayGatherGradientClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:sourceCount:sourceGradientIndex:"), device, count, sourceGradientIndex)
 	return MPSNDArrayGatherGradientFromID(rv)
+}
+
+// Deprecated: Use [NewMPSNDArrayGatherGradientWithDeviceSourceCountSourceGradientIndex] instead.
+//
+//go:fix inline
+func NewNDArrayGatherGradientWithDeviceSourceCountSourceGradientIndex(device metal.MTLDevice, count uint, sourceGradientIndex uint) MPSNDArrayGatherGradient {
+	return NewMPSNDArrayGatherGradientWithDeviceSourceCountSourceGradientIndex(device, count, sourceGradientIndex)
 }

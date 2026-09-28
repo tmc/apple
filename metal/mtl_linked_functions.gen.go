@@ -135,6 +135,13 @@ func NewMTLLinkedFunctions() MTLLinkedFunctions {
 	return rv
 }
 
+// Deprecated: Use [NewMTLLinkedFunctions] instead.
+//
+//go:fix inline
+func NewLinkedFunctions() MTLLinkedFunctions {
+	return NewMTLLinkedFunctions()
+}
+
 // Creates an empty linked functions object.
 //
 // See: https://developer.apple.com/documentation/Metal/MTLLinkedFunctions/linkedFunctions

@@ -112,11 +112,25 @@ func NewMLMultiArrayShapeConstraint() MLMultiArrayShapeConstraint {
 	return rv
 }
 
+// Deprecated: Use [NewMLMultiArrayShapeConstraint] instead.
+//
+//go:fix inline
+func NewMultiArrayShapeConstraint() MLMultiArrayShapeConstraint {
+	return NewMLMultiArrayShapeConstraint()
+}
+
 // See: https://developer.apple.com/documentation/CoreML/MLMultiArrayShapeConstraint/init(coder:)
-func NewMultiArrayShapeConstraintWithCoder(coder foundation.INSCoder) MLMultiArrayShapeConstraint {
+func NewMLMultiArrayShapeConstraintWithCoder(coder foundation.INSCoder) MLMultiArrayShapeConstraint {
 	instance := getMLMultiArrayShapeConstraintClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return MLMultiArrayShapeConstraintFromID(rv)
+}
+
+// Deprecated: Use [NewMLMultiArrayShapeConstraintWithCoder] instead.
+//
+//go:fix inline
+func NewMultiArrayShapeConstraintWithCoder(coder foundation.INSCoder) MLMultiArrayShapeConstraint {
+	return NewMLMultiArrayShapeConstraintWithCoder(coder)
 }
 
 // See: https://developer.apple.com/documentation/CoreML/MLMultiArrayShapeConstraint/init(coder:)

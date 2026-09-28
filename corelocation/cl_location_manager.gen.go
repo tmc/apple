@@ -365,6 +365,16 @@ type ICLLocationManager interface {
 
 	HeadingBody() CLBodyIdentifiable
 	SetHeadingBody(value CLBodyIdentifiable)
+
+	// A Boolean value indicating whether the location manager is able to generate heading-related events.
+	HeadingAvailable() bool
+	// A Boolean value indicating whether location services are enabled on the device.
+	LocationServicesEnabled() bool
+	// An app-provided string that describes the reason for using location services.
+	Purpose() string
+	SetPurpose(value string)
+	// The set of regions currently being tracked using ranging.
+	RangedRegions() foundation.INSSet
 }
 
 // Init initializes the instance.
@@ -384,6 +394,13 @@ func NewCLLocationManager() CLLocationManager {
 	class := getCLLocationManagerClass()
 	rv := objc.Send[CLLocationManager](objc.ID(class.class), objc.Sel("new"))
 	return rv
+}
+
+// Deprecated: Use [NewCLLocationManager] instead.
+//
+//go:fix inline
+func NewLocationManager() CLLocationManager {
+	return NewCLLocationManager()
 }
 
 // Requests the user’s permission to use location services while the app is
@@ -408,10 +425,10 @@ func NewCLLocationManager() CLLocationManager {
 //
 // After the user makes a selection and determines the status, the location
 // manager delivers the results to the delegate’s
-// [locationManager(_:didChangeAuthorization:)] method. If the initial
+// [LocationManagerDidChangeAuthorizationStatus] method. If the initial
 // authorization status is anything other than
 // [KCLAuthorizationStatusNotDetermined], this method does nothing and
-// doesn’t call the [locationManager(_:didChangeAuthorization:)] method.
+// doesn’t call the [LocationManagerDidChangeAuthorizationStatus] method.
 //
 // If the user’s choice grants When In Use authorization to your app, your
 // app can start any location service and is eligible to receive the results
@@ -431,7 +448,6 @@ func NewCLLocationManager() CLLocationManager {
 // See: https://developer.apple.com/documentation/CoreLocation/CLLocationManager/requestWhenInUseAuthorization()
 //
 // [NSLocationWhenInUseUsageDescription]: https://developer.apple.com/documentation/BundleResources/Information-Property-List/NSLocationWhenInUseUsageDescription
-// [locationManager(_:didChangeAuthorization:)]: https://developer.apple.com/documentation/CoreLocation/CLLocationManagerDelegate/locationManager(_:didChangeAuthorization:)
 //
 // [Choosing the  Location Services Authorization to Request]: https://developer.apple.com/documentation/BundleResources/choosing-the-location-services-authorization-to-request
 func (l CLLocationManager) RequestWhenInUseAuthorization() {
@@ -806,10 +822,11 @@ func (l CLLocationManager) StopMonitoringVisits() {
 // After that, the receiver generates update events when the value in the
 // [CLLocationManager.HeadingFilter] property is exceeded.
 //
-// Before calling this method, you should always check the [headingAvailable]
-// property to see whether heading information is supported on the current
-// device. If heading information is not supported, calling this method has no
-// effect and does not result in the delivery of events to your delegate.
+// Before calling this method, you should always check the
+// [CLLocationManager.HeadingAvailable] property to see whether heading
+// information is supported on the current device. If heading information is
+// not supported, calling this method has no effect and does not result in the
+// delivery of events to your delegate.
 //
 // Calling this method several times in succession does not automatically
 // result in new events being generated. Calling
@@ -830,8 +847,6 @@ func (l CLLocationManager) StopMonitoringVisits() {
 // visionOS, the method does nothing.
 //
 // See: https://developer.apple.com/documentation/CoreLocation/CLLocationManager/startUpdatingHeading()
-//
-// [headingAvailable]: https://developer.apple.com/documentation/CoreLocation/CLLocationManager/headingAvailable-swift.property
 func (l CLLocationManager) StartUpdatingHeading() {
 	objc.Send[objc.ID](l.ID, objc.Sel("startUpdatingHeading"))
 }
@@ -929,7 +944,7 @@ func (_CLLocationManagerClass CLLocationManagerClass) HeadingAvailable() bool {
 // authorization status separately.
 //
 // See: https://developer.apple.com/documentation/CoreLocation/CLLocationManager/isMonitoringAvailable(for:)
-func (_CLLocationManagerClass CLLocationManagerClass) IsMonitoringAvailableForClass(regionClass objectivec.Class) bool {
+func (_CLLocationManagerClass CLLocationManagerClass) IsMonitoringAvailableForClass(regionClass objc.Class) bool {
 	rv := objc.Send[bool](objc.ID(_CLLocationManagerClass.class), objc.Sel("isMonitoringAvailableForClass:"), regionClass)
 	return rv
 }
@@ -960,11 +975,11 @@ func (_CLLocationManagerClass CLLocationManagerClass) IsRangingAvailable() bool 
 // Services switch in Settings > Privacy.
 //
 // - When users disable the switch, the system calls your delegate’s
-// [locationManager(_:didChangeAuthorization:)] method with a denied
+// [LocationManagerDidChangeAuthorizationStatus] method with a denied
 // authorization status ([KCLAuthorizationStatusDenied]). - When users enable
 // the switch, the system returns your app’s authorization to its previous
 // state and calls your delegate’s
-// [locationManager(_:didChangeAuthorization:)] method.
+// [LocationManagerDidChangeAuthorizationStatus] method.
 //
 // You are not required to call
 // [CLLocationManagerClass.LocationServicesEnabled]. However, If you wish to
@@ -981,8 +996,6 @@ func (_CLLocationManagerClass CLLocationManagerClass) IsRangingAvailable() bool 
 // [LocationManagerMonitoringDidFailForRegionWithError] for more information.
 //
 // See: https://developer.apple.com/documentation/CoreLocation/CLLocationManager/locationServicesEnabled()
-//
-// [locationManager(_:didChangeAuthorization:)]: https://developer.apple.com/documentation/CoreLocation/CLLocationManagerDelegate/locationManager(_:didChangeAuthorization:)
 func (_CLLocationManagerClass CLLocationManagerClass) LocationServicesEnabled() bool {
 	rv := objc.Send[bool](objc.ID(_CLLocationManagerClass.class), objc.Sel("locationServicesEnabled"))
 	return rv
@@ -1323,10 +1336,9 @@ func (l CLLocationManager) SetHeadingOrientation(value CLDeviceOrientation) {
 // # Discussion
 //
 // You cannot add regions to this property directly. Instead, you must
-// register regions by calling the
-// [CLLocationManager.StartMonitoringForRegion] method. The regions in this
-// property are shared by all instances of the [CLLocationManager] class in
-// your app.
+// register regions by calling the [startMonitoring(for:)] method. The regions
+// in this property are shared by all instances of the [CLLocationManager]
+// class in your app.
 //
 // The objects in this set may not necessarily be the same objects you
 // specified at registration time. Only the region data itself is maintained
@@ -1342,6 +1354,8 @@ func (l CLLocationManager) SetHeadingOrientation(value CLDeviceOrientation) {
 // contains an empty set.
 //
 // See: https://developer.apple.com/documentation/CoreLocation/CLLocationManager/monitoredRegions
+//
+// [startMonitoring(for:)]: https://developer.apple.com/documentation/CoreLocation/CLLocationManager/startMonitoring(for:)
 func (l CLLocationManager) MonitoredRegions() foundation.INSSet {
 	rv := objc.Send[objc.ID](l.ID, objc.Sel("monitoredRegions"))
 	return foundation.NSSetFromID(objc.ID(rv))
@@ -1419,6 +1433,79 @@ func (l CLLocationManager) HeadingBody() CLBodyIdentifiable {
 }
 func (l CLLocationManager) SetHeadingBody(value CLBodyIdentifiable) {
 	objc.Send[struct{}](l.ID, objc.Sel("setHeadingBody:"), value)
+}
+
+// A Boolean value indicating whether the location manager is able to generate
+// heading-related events.
+//
+// # Discussion
+//
+// Heading data may not be available on all iOS-based devices. You should
+// check the value of this property before asking the location manager to
+// deliver heading-related events.
+//
+// See: https://developer.apple.com/documentation/CoreLocation/CLLocationManager/headingAvailable-swift.property
+func (l CLLocationManager) HeadingAvailable() bool {
+	rv := objc.Send[bool](l.ID, objc.Sel("headingAvailable"))
+	return rv
+}
+
+// A Boolean value indicating whether location services are enabled on the
+// device.
+//
+// # Discussion
+//
+// In iOS, the user can enable or disable location services using the controls
+// in Settings > Location Services. In macOS, the user can enable or disable
+// location services from the Security & Privacy system preference.
+//
+// If this property contains the value false and you start location updates
+// anyway, the Core Location framework prompts the user with a confirmation
+// alert asking whether location services should be reenabled.
+//
+// # Special Considerations
+//
+// In iOS, this property is declared as `nonatomic`. In macOS, it is declared
+// as `atomic`.
+//
+// See: https://developer.apple.com/documentation/CoreLocation/CLLocationManager/locationServicesEnabled-swift.property
+func (l CLLocationManager) LocationServicesEnabled() bool {
+	rv := objc.Send[bool](l.ID, objc.Sel("locationServicesEnabled"))
+	return rv
+}
+
+// An app-provided string that describes the reason for using location
+// services.
+//
+// # Discussion
+//
+// If this property isn’t `nil` and the system needs to ask for the user’s
+// consent to use location services, it displays the provided string. You can
+// use this string to explain why your app is using location services.
+//
+// You must set the value of this property prior to starting any location
+// services. Because the string is ultimately displayed to the user, you
+// should always load it from a localized strings file.
+//
+// See: https://developer.apple.com/documentation/CoreLocation/CLLocationManager/purpose
+func (l CLLocationManager) Purpose() string {
+	rv := objc.Send[objc.ID](l.ID, objc.Sel("purpose"))
+	return foundation.NSStringFromID(rv).String()
+}
+func (l CLLocationManager) SetPurpose(value string) {
+	objc.Send[struct{}](l.ID, objc.Sel("setPurpose:"), objc.String(value))
+}
+
+// The set of regions currently being tracked using ranging.
+//
+// # Discussion
+//
+// The objects in the set are instances of the [CLBeaconRegion] class.
+//
+// See: https://developer.apple.com/documentation/CoreLocation/CLLocationManager/rangedRegions
+func (l CLLocationManager) RangedRegions() foundation.INSSet {
+	rv := objc.Send[objc.ID](l.ID, objc.Sel("rangedRegions"))
+	return foundation.NSSetFromID(objc.ID(rv))
 }
 
 // RequestTemporaryFullAccuracyAuthorizationWithPurposeKeyCompletionSync is a synchronous wrapper around [CLLocationManager.RequestTemporaryFullAccuracyAuthorizationWithPurposeKeyCompletion].

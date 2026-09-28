@@ -100,25 +100,53 @@ func NewMPSImageTent() MPSImageTent {
 	return rv
 }
 
+// Deprecated: Use [NewMPSImageTent] instead.
+//
+//go:fix inline
+func NewImageTent() MPSImageTent {
+	return NewMPSImageTent()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
-func NewImageTentWithCoder(aDecoder foundation.INSCoder) MPSImageTent {
+func NewMPSImageTentWithCoder(aDecoder foundation.INSCoder) MPSImageTent {
 	instance := getMPSImageTentClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), aDecoder)
 	return MPSImageTentFromID(rv)
 }
 
+// Deprecated: Use [NewMPSImageTentWithCoder] instead.
+//
+//go:fix inline
+func NewImageTentWithCoder(aDecoder foundation.INSCoder) MPSImageTent {
+	return NewMPSImageTentWithCoder(aDecoder)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSImageBox/init(coder:device:)
-func NewImageTentWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSImageTent {
+func NewMPSImageTentWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSImageTent {
 	instance := getMPSImageTentClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:device:"), aDecoder, device)
 	return MPSImageTentFromID(rv)
 }
 
+// Deprecated: Use [NewMPSImageTentWithCoderDevice] instead.
+//
+//go:fix inline
+func NewImageTentWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSImageTent {
+	return NewMPSImageTentWithCoderDevice(aDecoder, device)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSUnaryImageKernel/init(device:)
-func NewImageTentWithDevice(device metal.MTLDevice) MPSImageTent {
+func NewMPSImageTentWithDevice(device metal.MTLDevice) MPSImageTent {
 	instance := getMPSImageTentClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:"), device)
 	return MPSImageTentFromID(rv)
+}
+
+// Deprecated: Use [NewMPSImageTentWithDevice] instead.
+//
+//go:fix inline
+func NewImageTentWithDevice(device metal.MTLDevice) MPSImageTent {
+	return NewMPSImageTentWithDevice(device)
 }
 
 // Initializes a box filter.
@@ -134,8 +162,15 @@ func NewImageTentWithDevice(device metal.MTLDevice) MPSImageTent {
 // An initialized box filter object.
 //
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSImageBox/init(device:kernelWidth:kernelHeight:)
-func NewImageTentWithDeviceKernelWidthKernelHeight(device metal.MTLDevice, kernelWidth uint, kernelHeight uint) MPSImageTent {
+func NewMPSImageTentWithDeviceKernelWidthKernelHeight(device metal.MTLDevice, kernelWidth uint, kernelHeight uint) MPSImageTent {
 	instance := getMPSImageTentClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:kernelWidth:kernelHeight:"), device, kernelWidth, kernelHeight)
 	return MPSImageTentFromID(rv)
+}
+
+// Deprecated: Use [NewMPSImageTentWithDeviceKernelWidthKernelHeight] instead.
+//
+//go:fix inline
+func NewImageTentWithDeviceKernelWidthKernelHeight(device metal.MTLDevice, kernelWidth uint, kernelHeight uint) MPSImageTent {
+	return NewMPSImageTentWithDeviceKernelWidthKernelHeight(device, kernelWidth, kernelHeight)
 }

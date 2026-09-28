@@ -92,18 +92,39 @@ func NewMPSCNNConvolutionTransposeGradientNode() MPSCNNConvolutionTransposeGradi
 	return rv
 }
 
+// Deprecated: Use [NewMPSCNNConvolutionTransposeGradientNode] instead.
+//
+//go:fix inline
+func NewCNNConvolutionTransposeGradientNode() MPSCNNConvolutionTransposeGradientNode {
+	return NewMPSCNNConvolutionTransposeGradientNode()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNConvolutionGradientNode/init(sourceGradient:sourceImage:convolutionGradientState:weights:)
-func NewCNNConvolutionTransposeGradientNodeWithSourceGradientSourceImageConvolutionGradientStateWeights(sourceGradient IMPSNNImageNode, sourceImage IMPSNNImageNode, gradientState IMPSCNNConvolutionGradientStateNode, weights MPSCNNConvolutionDataSource) MPSCNNConvolutionTransposeGradientNode {
+func NewMPSCNNConvolutionTransposeGradientNodeWithSourceGradientSourceImageConvolutionGradientStateWeights(sourceGradient IMPSNNImageNode, sourceImage IMPSNNImageNode, gradientState IMPSCNNConvolutionGradientStateNode, weights MPSCNNConvolutionDataSource) MPSCNNConvolutionTransposeGradientNode {
 	instance := getMPSCNNConvolutionTransposeGradientNodeClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithSourceGradient:sourceImage:convolutionGradientState:weights:"), sourceGradient, sourceImage, gradientState, weights)
 	return MPSCNNConvolutionTransposeGradientNodeFromID(rv)
 }
 
+// Deprecated: Use [NewMPSCNNConvolutionTransposeGradientNodeWithSourceGradientSourceImageConvolutionGradientStateWeights] instead.
+//
+//go:fix inline
+func NewCNNConvolutionTransposeGradientNodeWithSourceGradientSourceImageConvolutionGradientStateWeights(sourceGradient IMPSNNImageNode, sourceImage IMPSNNImageNode, gradientState IMPSCNNConvolutionGradientStateNode, weights MPSCNNConvolutionDataSource) MPSCNNConvolutionTransposeGradientNode {
+	return NewMPSCNNConvolutionTransposeGradientNodeWithSourceGradientSourceImageConvolutionGradientStateWeights(sourceGradient, sourceImage, gradientState, weights)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNConvolutionTransposeGradientNode/init(sourceGradient:sourceImage:convolutionTransposeGradientState:weights:)
-func NewCNNConvolutionTransposeGradientNodeWithSourceGradientSourceImageConvolutionTransposeGradientStateWeights(sourceGradient IMPSNNImageNode, sourceImage IMPSNNImageNode, gradientState IMPSCNNConvolutionTransposeGradientStateNode, weights MPSCNNConvolutionDataSource) MPSCNNConvolutionTransposeGradientNode {
+func NewMPSCNNConvolutionTransposeGradientNodeWithSourceGradientSourceImageConvolutionTransposeGradientStateWeights(sourceGradient IMPSNNImageNode, sourceImage IMPSNNImageNode, gradientState IMPSCNNConvolutionTransposeGradientStateNode, weights MPSCNNConvolutionDataSource) MPSCNNConvolutionTransposeGradientNode {
 	instance := getMPSCNNConvolutionTransposeGradientNodeClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithSourceGradient:sourceImage:convolutionTransposeGradientState:weights:"), sourceGradient, sourceImage, gradientState, weights)
 	return MPSCNNConvolutionTransposeGradientNodeFromID(rv)
+}
+
+// Deprecated: Use [NewMPSCNNConvolutionTransposeGradientNodeWithSourceGradientSourceImageConvolutionTransposeGradientStateWeights] instead.
+//
+//go:fix inline
+func NewCNNConvolutionTransposeGradientNodeWithSourceGradientSourceImageConvolutionTransposeGradientStateWeights(sourceGradient IMPSNNImageNode, sourceImage IMPSNNImageNode, gradientState IMPSCNNConvolutionTransposeGradientStateNode, weights MPSCNNConvolutionDataSource) MPSCNNConvolutionTransposeGradientNode {
+	return NewMPSCNNConvolutionTransposeGradientNodeWithSourceGradientSourceImageConvolutionTransposeGradientStateWeights(sourceGradient, sourceImage, gradientState, weights)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNConvolutionTransposeGradientNode/init(sourceGradient:sourceImage:convolutionTransposeGradientState:weights:)

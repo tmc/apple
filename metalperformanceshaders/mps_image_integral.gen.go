@@ -102,23 +102,51 @@ func NewMPSImageIntegral() MPSImageIntegral {
 	return rv
 }
 
+// Deprecated: Use [NewMPSImageIntegral] instead.
+//
+//go:fix inline
+func NewImageIntegral() MPSImageIntegral {
+	return NewMPSImageIntegral()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
-func NewImageIntegralWithCoder(aDecoder foundation.INSCoder) MPSImageIntegral {
+func NewMPSImageIntegralWithCoder(aDecoder foundation.INSCoder) MPSImageIntegral {
 	instance := getMPSImageIntegralClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), aDecoder)
 	return MPSImageIntegralFromID(rv)
 }
 
+// Deprecated: Use [NewMPSImageIntegralWithCoder] instead.
+//
+//go:fix inline
+func NewImageIntegralWithCoder(aDecoder foundation.INSCoder) MPSImageIntegral {
+	return NewMPSImageIntegralWithCoder(aDecoder)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSUnaryImageKernel/init(coder:device:)
-func NewImageIntegralWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSImageIntegral {
+func NewMPSImageIntegralWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSImageIntegral {
 	instance := getMPSImageIntegralClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:device:"), aDecoder, device)
 	return MPSImageIntegralFromID(rv)
 }
 
+// Deprecated: Use [NewMPSImageIntegralWithCoderDevice] instead.
+//
+//go:fix inline
+func NewImageIntegralWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSImageIntegral {
+	return NewMPSImageIntegralWithCoderDevice(aDecoder, device)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSUnaryImageKernel/init(device:)
-func NewImageIntegralWithDevice(device metal.MTLDevice) MPSImageIntegral {
+func NewMPSImageIntegralWithDevice(device metal.MTLDevice) MPSImageIntegral {
 	instance := getMPSImageIntegralClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:"), device)
 	return MPSImageIntegralFromID(rv)
+}
+
+// Deprecated: Use [NewMPSImageIntegralWithDevice] instead.
+//
+//go:fix inline
+func NewImageIntegralWithDevice(device metal.MTLDevice) MPSImageIntegral {
+	return NewMPSImageIntegralWithDevice(device)
 }

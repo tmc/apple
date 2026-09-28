@@ -408,11 +408,25 @@ func NewCAEmitterCell() CAEmitterCell {
 	return rv
 }
 
+// Deprecated: Use [NewCAEmitterCell] instead.
+//
+//go:fix inline
+func NewEmitterCell() CAEmitterCell {
+	return NewCAEmitterCell()
+}
+
 // See: https://developer.apple.com/documentation/QuartzCore/CAEmitterCell/init(coder:)
-func NewEmitterCellWithCoder(coder foundation.INSCoder) CAEmitterCell {
+func NewCAEmitterCellWithCoder(coder foundation.INSCoder) CAEmitterCell {
 	instance := getCAEmitterCellClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return CAEmitterCellFromID(rv)
+}
+
+// Deprecated: Use [NewCAEmitterCellWithCoder] instead.
+//
+//go:fix inline
+func NewEmitterCellWithCoder(coder foundation.INSCoder) CAEmitterCell {
+	return NewCAEmitterCellWithCoder(coder)
 }
 
 // Returns a Boolean value indicating whether the value for a given key should

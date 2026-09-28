@@ -67,8 +67,8 @@
 //   - [CSSearchableItemAttributeSet] - The detailed metadata for a searchable item.
 //   - [CSSearchableIndex] - An on-device index for your app’s searchable content.
 //   - [CSUserQuery] - A type you use to initiate searches from your interface and offer suggested text completions.
-//   - [CSIndexExtensionRequestHandler] - An interface that implements an index-maintenance app extension.
 //   - [CSSearchQuery] - A type you use to programmatically search the indexed app content.
+//   - [CSIndexExtensionRequestHandler] - An interface that implements an index-maintenance app extension.
 //   - [CSSearchableItem] - The details of your app-specific content that someone might search for on their devices.
 //   - [CSCustomAttributeKey] - A key associated with a custom attribute for a searchable item.
 //   - [CSUserQueryContext] - The configuration details to apply to a user query.
@@ -98,7 +98,6 @@ import (
 // shared cache as bundles.
 var frameworkPaths = []string{
 	"/System/Library/Frameworks/CoreSpotlight.framework/CoreSpotlight",
-	"/usr/lib/libCoreSpotlight.dylib",
 }
 
 // frameworkHandle is the handle to the loaded framework.

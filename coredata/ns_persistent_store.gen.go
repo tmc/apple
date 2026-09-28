@@ -231,6 +231,13 @@ func NewNSPersistentStore() NSPersistentStore {
 	return rv
 }
 
+// Deprecated: Use [NewNSPersistentStore] instead.
+//
+//go:fix inline
+func NewPersistentStore() NSPersistentStore {
+	return NewNSPersistentStore()
+}
+
 // Returns a store initialized with the given arguments.
 //
 // root: A persistent store coordinator.
@@ -260,10 +267,17 @@ func NewNSPersistentStore() NSPersistentStore {
 // This is the designated initializer for persistent stores.
 //
 // See: https://developer.apple.com/documentation/CoreData/NSPersistentStore/init(persistentStoreCoordinator:configurationName:at:options:)
-func NewPersistentStoreWithPersistentStoreCoordinatorConfigurationNameURLOptions(root INSPersistentStoreCoordinator, name string, url foundation.NSURL, options foundation.INSDictionary) NSPersistentStore {
+func NewNSPersistentStoreWithPersistentStoreCoordinatorConfigurationNameURLOptions(root INSPersistentStoreCoordinator, name string, url foundation.NSURL, options foundation.INSDictionary) NSPersistentStore {
 	instance := getNSPersistentStoreClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithPersistentStoreCoordinator:configurationName:URL:options:"), root, objc.String(name), url, options)
 	return NSPersistentStoreFromID(rv)
+}
+
+// Deprecated: Use [NewNSPersistentStoreWithPersistentStoreCoordinatorConfigurationNameURLOptions] instead.
+//
+//go:fix inline
+func NewPersistentStoreWithPersistentStoreCoordinatorConfigurationNameURLOptions(root INSPersistentStoreCoordinator, name string, url foundation.NSURL, options foundation.INSDictionary) NSPersistentStore {
+	return NewNSPersistentStoreWithPersistentStoreCoordinatorConfigurationNameURLOptions(root, name, url, options)
 }
 
 // Returns a store initialized with the given arguments.
@@ -416,9 +430,9 @@ func (_NSPersistentStoreClass NSPersistentStoreClass) SetMetadataForPersistentSt
 // store-specific functionality to improve migration performance).
 //
 // See: https://developer.apple.com/documentation/CoreData/NSPersistentStore/migrationManagerClass()
-func (_NSPersistentStoreClass NSPersistentStoreClass) MigrationManagerClass() objectivec.Class {
-	rv := objc.Send[objectivec.Class](objc.ID(_NSPersistentStoreClass.class), objc.Sel("migrationManagerClass"))
-	return objectivec.Class(rv)
+func (_NSPersistentStoreClass NSPersistentStoreClass) MigrationManagerClass() objc.Class {
+	rv := objc.Send[objc.Class](objc.ID(_NSPersistentStoreClass.class), objc.Sel("migrationManagerClass"))
+	return rv
 }
 
 // The name of the managed object model configuration that creates the

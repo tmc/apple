@@ -98,32 +98,67 @@ func NewMPSCNNMultiplyGradient() MPSCNNMultiplyGradient {
 	return rv
 }
 
+// Deprecated: Use [NewMPSCNNMultiplyGradient] instead.
+//
+//go:fix inline
+func NewCNNMultiplyGradient() MPSCNNMultiplyGradient {
+	return NewMPSCNNMultiplyGradient()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
-func NewCNNMultiplyGradientWithCoder(aDecoder foundation.INSCoder) MPSCNNMultiplyGradient {
+func NewMPSCNNMultiplyGradientWithCoder(aDecoder foundation.INSCoder) MPSCNNMultiplyGradient {
 	instance := getMPSCNNMultiplyGradientClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), aDecoder)
 	return MPSCNNMultiplyGradientFromID(rv)
 }
 
+// Deprecated: Use [NewMPSCNNMultiplyGradientWithCoder] instead.
+//
+//go:fix inline
+func NewCNNMultiplyGradientWithCoder(aDecoder foundation.INSCoder) MPSCNNMultiplyGradient {
+	return NewMPSCNNMultiplyGradientWithCoder(aDecoder)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNGradientKernel/init(coder:device:)
-func NewCNNMultiplyGradientWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNMultiplyGradient {
+func NewMPSCNNMultiplyGradientWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNMultiplyGradient {
 	instance := getMPSCNNMultiplyGradientClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:device:"), aDecoder, device)
 	return MPSCNNMultiplyGradientFromID(rv)
 }
 
+// Deprecated: Use [NewMPSCNNMultiplyGradientWithCoderDevice] instead.
+//
+//go:fix inline
+func NewCNNMultiplyGradientWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNMultiplyGradient {
+	return NewMPSCNNMultiplyGradientWithCoderDevice(aDecoder, device)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNGradientKernel/init(device:)
-func NewCNNMultiplyGradientWithDevice(device metal.MTLDevice) MPSCNNMultiplyGradient {
+func NewMPSCNNMultiplyGradientWithDevice(device metal.MTLDevice) MPSCNNMultiplyGradient {
 	instance := getMPSCNNMultiplyGradientClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:"), device)
 	return MPSCNNMultiplyGradientFromID(rv)
 }
 
+// Deprecated: Use [NewMPSCNNMultiplyGradientWithDevice] instead.
+//
+//go:fix inline
+func NewCNNMultiplyGradientWithDevice(device metal.MTLDevice) MPSCNNMultiplyGradient {
+	return NewMPSCNNMultiplyGradientWithDevice(device)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNMultiplyGradient/init(device:isSecondarySourceFilter:)
-func NewCNNMultiplyGradientWithDeviceIsSecondarySourceFilter(device metal.MTLDevice, isSecondarySourceFilter bool) MPSCNNMultiplyGradient {
+func NewMPSCNNMultiplyGradientWithDeviceIsSecondarySourceFilter(device metal.MTLDevice, isSecondarySourceFilter bool) MPSCNNMultiplyGradient {
 	instance := getMPSCNNMultiplyGradientClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:isSecondarySourceFilter:"), device, isSecondarySourceFilter)
 	return MPSCNNMultiplyGradientFromID(rv)
+}
+
+// Deprecated: Use [NewMPSCNNMultiplyGradientWithDeviceIsSecondarySourceFilter] instead.
+//
+//go:fix inline
+func NewCNNMultiplyGradientWithDeviceIsSecondarySourceFilter(device metal.MTLDevice, isSecondarySourceFilter bool) MPSCNNMultiplyGradient {
+	return NewMPSCNNMultiplyGradientWithDeviceIsSecondarySourceFilter(device, isSecondarySourceFilter)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNMultiplyGradient/init(device:isSecondarySourceFilter:)

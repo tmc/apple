@@ -140,6 +140,13 @@ func NewIOBluetoothHostController() IOBluetoothHostController {
 	return rv
 }
 
+// Deprecated: Use [NewIOBluetoothHostController] instead.
+//
+//go:fix inline
+func NewBluetoothHostController() IOBluetoothHostController {
+	return NewIOBluetoothHostController()
+}
+
 // Convience routine to get the HCI controller’s Bluetooth address as an
 // NSString object.
 //

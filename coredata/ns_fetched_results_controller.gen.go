@@ -359,6 +359,13 @@ func NewNSFetchedResultsController() NSFetchedResultsController {
 	return rv
 }
 
+// Deprecated: Use [NewNSFetchedResultsController] instead.
+//
+//go:fix inline
+func NewFetchedResultsController() NSFetchedResultsController {
+	return NewNSFetchedResultsController()
+}
+
 // Returns a fetch request controller initialized using the given arguments.
 //
 // fetchRequest: The fetch request used to get the objects.
@@ -399,10 +406,17 @@ func NewNSFetchedResultsController() NSFetchedResultsController {
 // path, and cache name.
 //
 // See: https://developer.apple.com/documentation/CoreData/NSFetchedResultsController/init(fetchRequest:managedObjectContext:sectionNameKeyPath:cacheName:)
-func NewFetchedResultsControllerWithFetchRequestManagedObjectContextSectionNameKeyPathCacheName(fetchRequest INSFetchRequest, context INSManagedObjectContext, sectionNameKeyPath string, name string) NSFetchedResultsController {
+func NewNSFetchedResultsControllerWithFetchRequestManagedObjectContextSectionNameKeyPathCacheName(fetchRequest INSFetchRequest, context INSManagedObjectContext, sectionNameKeyPath string, name string) NSFetchedResultsController {
 	instance := getNSFetchedResultsControllerClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithFetchRequest:managedObjectContext:sectionNameKeyPath:cacheName:"), fetchRequest, context, objc.String(sectionNameKeyPath), objc.String(name))
 	return NSFetchedResultsControllerFromID(rv)
+}
+
+// Deprecated: Use [NewNSFetchedResultsControllerWithFetchRequestManagedObjectContextSectionNameKeyPathCacheName] instead.
+//
+//go:fix inline
+func NewFetchedResultsControllerWithFetchRequestManagedObjectContextSectionNameKeyPathCacheName(fetchRequest INSFetchRequest, context INSManagedObjectContext, sectionNameKeyPath string, name string) NSFetchedResultsController {
+	return NewNSFetchedResultsControllerWithFetchRequestManagedObjectContextSectionNameKeyPathCacheName(fetchRequest, context, sectionNameKeyPath, name)
 }
 
 // Returns a fetch request controller initialized using the given arguments.

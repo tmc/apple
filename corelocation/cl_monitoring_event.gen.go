@@ -170,6 +170,13 @@ func NewCLMonitoringEvent() CLMonitoringEvent {
 	return rv
 }
 
+// Deprecated: Use [NewCLMonitoringEvent] instead.
+//
+//go:fix inline
+func NewMonitoringEvent() CLMonitoringEvent {
+	return NewCLMonitoringEvent()
+}
+
 func (m CLMonitoringEvent) EncodeWithCoder(coder foundation.INSCoder) {
 	objc.Send[objc.ID](m.ID, objc.Sel("encodeWithCoder:"), coder)
 }

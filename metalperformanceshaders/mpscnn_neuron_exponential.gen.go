@@ -86,30 +86,79 @@ func NewMPSCNNNeuronExponential() MPSCNNNeuronExponential {
 	return rv
 }
 
+// Deprecated: Use [NewMPSCNNNeuronExponential] instead.
+//
+//go:fix inline
+func NewCNNNeuronExponential() MPSCNNNeuronExponential {
+	return NewMPSCNNNeuronExponential()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
-func NewCNNNeuronExponentialWithCoder(aDecoder foundation.INSCoder) MPSCNNNeuronExponential {
+func NewMPSCNNNeuronExponentialWithCoder(aDecoder foundation.INSCoder) MPSCNNNeuronExponential {
 	instance := getMPSCNNNeuronExponentialClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), aDecoder)
 	return MPSCNNNeuronExponentialFromID(rv)
 }
 
+// Deprecated: Use [NewMPSCNNNeuronExponentialWithCoder] instead.
+//
+//go:fix inline
+func NewCNNNeuronExponentialWithCoder(aDecoder foundation.INSCoder) MPSCNNNeuronExponential {
+	return NewMPSCNNNeuronExponentialWithCoder(aDecoder)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNNeuron/init(coder:device:)
-func NewCNNNeuronExponentialWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNNeuronExponential {
+func NewMPSCNNNeuronExponentialWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNNeuronExponential {
 	instance := getMPSCNNNeuronExponentialClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:device:"), aDecoder, device)
 	return MPSCNNNeuronExponentialFromID(rv)
 }
 
+// Deprecated: Use [NewMPSCNNNeuronExponentialWithCoderDevice] instead.
+//
+//go:fix inline
+func NewCNNNeuronExponentialWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNNeuronExponential {
+	return NewMPSCNNNeuronExponentialWithCoderDevice(aDecoder, device)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNKernel/init(device:)
-func NewCNNNeuronExponentialWithDevice(device metal.MTLDevice) MPSCNNNeuronExponential {
+func NewMPSCNNNeuronExponentialWithDevice(device metal.MTLDevice) MPSCNNNeuronExponential {
 	instance := getMPSCNNNeuronExponentialClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:"), device)
 	return MPSCNNNeuronExponentialFromID(rv)
 }
 
+// Deprecated: Use [NewMPSCNNNeuronExponentialWithDevice] instead.
+//
+//go:fix inline
+func NewCNNNeuronExponentialWithDevice(device metal.MTLDevice) MPSCNNNeuronExponential {
+	return NewMPSCNNNeuronExponentialWithDevice(device)
+}
+
+// See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNNeuronExponential/init(device:a:b:c:)
+func NewMPSCNNNeuronExponentialWithDeviceABC(device metal.MTLDevice, a float32, b float32, c float32) MPSCNNNeuronExponential {
+	instance := getMPSCNNNeuronExponentialClass().Alloc()
+	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:a:b:c:"), device, a, b, c)
+	return MPSCNNNeuronExponentialFromID(rv)
+}
+
+// Deprecated: Use [NewMPSCNNNeuronExponentialWithDeviceABC] instead.
+//
+//go:fix inline
+func NewCNNNeuronExponentialWithDeviceABC(device metal.MTLDevice, a float32, b float32, c float32) MPSCNNNeuronExponential {
+	return NewMPSCNNNeuronExponentialWithDeviceABC(device, a, b, c)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNNeuron/init(device:neuronDescriptor:)
-func NewCNNNeuronExponentialWithDeviceNeuronDescriptor(device metal.MTLDevice, neuronDescriptor IMPSNNNeuronDescriptor) MPSCNNNeuronExponential {
+func NewMPSCNNNeuronExponentialWithDeviceNeuronDescriptor(device metal.MTLDevice, neuronDescriptor IMPSNNNeuronDescriptor) MPSCNNNeuronExponential {
 	instance := getMPSCNNNeuronExponentialClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:neuronDescriptor:"), device, neuronDescriptor)
 	return MPSCNNNeuronExponentialFromID(rv)
+}
+
+// Deprecated: Use [NewMPSCNNNeuronExponentialWithDeviceNeuronDescriptor] instead.
+//
+//go:fix inline
+func NewCNNNeuronExponentialWithDeviceNeuronDescriptor(device metal.MTLDevice, neuronDescriptor IMPSNNNeuronDescriptor) MPSCNNNeuronExponential {
+	return NewMPSCNNNeuronExponentialWithDeviceNeuronDescriptor(device, neuronDescriptor)
 }

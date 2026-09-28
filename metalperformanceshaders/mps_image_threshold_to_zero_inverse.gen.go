@@ -131,25 +131,53 @@ func NewMPSImageThresholdToZeroInverse() MPSImageThresholdToZeroInverse {
 	return rv
 }
 
+// Deprecated: Use [NewMPSImageThresholdToZeroInverse] instead.
+//
+//go:fix inline
+func NewImageThresholdToZeroInverse() MPSImageThresholdToZeroInverse {
+	return NewMPSImageThresholdToZeroInverse()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
-func NewImageThresholdToZeroInverseWithCoder(aDecoder foundation.INSCoder) MPSImageThresholdToZeroInverse {
+func NewMPSImageThresholdToZeroInverseWithCoder(aDecoder foundation.INSCoder) MPSImageThresholdToZeroInverse {
 	instance := getMPSImageThresholdToZeroInverseClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), aDecoder)
 	return MPSImageThresholdToZeroInverseFromID(rv)
 }
 
+// Deprecated: Use [NewMPSImageThresholdToZeroInverseWithCoder] instead.
+//
+//go:fix inline
+func NewImageThresholdToZeroInverseWithCoder(aDecoder foundation.INSCoder) MPSImageThresholdToZeroInverse {
+	return NewMPSImageThresholdToZeroInverseWithCoder(aDecoder)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSImageThresholdToZeroInverse/init(coder:device:)
-func NewImageThresholdToZeroInverseWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSImageThresholdToZeroInverse {
+func NewMPSImageThresholdToZeroInverseWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSImageThresholdToZeroInverse {
 	instance := getMPSImageThresholdToZeroInverseClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:device:"), aDecoder, device)
 	return MPSImageThresholdToZeroInverseFromID(rv)
 }
 
+// Deprecated: Use [NewMPSImageThresholdToZeroInverseWithCoderDevice] instead.
+//
+//go:fix inline
+func NewImageThresholdToZeroInverseWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSImageThresholdToZeroInverse {
+	return NewMPSImageThresholdToZeroInverseWithCoderDevice(aDecoder, device)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSUnaryImageKernel/init(device:)
-func NewImageThresholdToZeroInverseWithDevice(device metal.MTLDevice) MPSImageThresholdToZeroInverse {
+func NewMPSImageThresholdToZeroInverseWithDevice(device metal.MTLDevice) MPSImageThresholdToZeroInverse {
 	instance := getMPSImageThresholdToZeroInverseClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:"), device)
 	return MPSImageThresholdToZeroInverseFromID(rv)
+}
+
+// Deprecated: Use [NewMPSImageThresholdToZeroInverseWithDevice] instead.
+//
+//go:fix inline
+func NewImageThresholdToZeroInverseWithDevice(device metal.MTLDevice) MPSImageThresholdToZeroInverse {
+	return NewMPSImageThresholdToZeroInverseWithDevice(device)
 }
 
 // Initializes the kernel.
@@ -166,10 +194,17 @@ func NewImageThresholdToZeroInverseWithDevice(device metal.MTLDevice) MPSImageTh
 // An initialized kernel object.
 //
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSImageThresholdToZeroInverse/init(device:thresholdValue:linearGrayColorTransform:)
-func NewImageThresholdToZeroInverseWithDeviceThresholdValueLinearGrayColorTransform(device metal.MTLDevice, thresholdValue float32, transform *float32) MPSImageThresholdToZeroInverse {
+func NewMPSImageThresholdToZeroInverseWithDeviceThresholdValueLinearGrayColorTransform(device metal.MTLDevice, thresholdValue float32, transform *float32) MPSImageThresholdToZeroInverse {
 	instance := getMPSImageThresholdToZeroInverseClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:thresholdValue:linearGrayColorTransform:"), device, thresholdValue, transform)
 	return MPSImageThresholdToZeroInverseFromID(rv)
+}
+
+// Deprecated: Use [NewMPSImageThresholdToZeroInverseWithDeviceThresholdValueLinearGrayColorTransform] instead.
+//
+//go:fix inline
+func NewImageThresholdToZeroInverseWithDeviceThresholdValueLinearGrayColorTransform(device metal.MTLDevice, thresholdValue float32, transform *float32) MPSImageThresholdToZeroInverse {
+	return NewMPSImageThresholdToZeroInverseWithDeviceThresholdValueLinearGrayColorTransform(device, thresholdValue, transform)
 }
 
 // Initializes the kernel.

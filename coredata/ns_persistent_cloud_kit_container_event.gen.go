@@ -123,6 +123,13 @@ func NewNSPersistentCloudKitContainerEvent() NSPersistentCloudKitContainerEvent 
 	return rv
 }
 
+// Deprecated: Use [NewNSPersistentCloudKitContainerEvent] instead.
+//
+//go:fix inline
+func NewPersistentCloudKitContainerEvent() NSPersistentCloudKitContainerEvent {
+	return NewNSPersistentCloudKitContainerEvent()
+}
+
 // The type of event, either setup, import, or export.
 //
 // See: https://developer.apple.com/documentation/CoreData/NSPersistentCloudKitContainer/Event/type

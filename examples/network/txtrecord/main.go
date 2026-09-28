@@ -28,7 +28,7 @@ func main() {
 	}
 
 	ok := network.NWTXTRecordAccessKeyFunc(record, "framework",
-		func(key string, status network.NWTXTRecordFindKey, value *uint8, valueLen uint32) bool {
+		func(key string, status network.NWTXTRecordFindKey, value *uint8, valueLen uint64) bool {
 			bytes := unsafe.Slice(value, valueLen)
 			fmt.Printf("%s=%s status=%s\n", key, string(bytes), status)
 			return true

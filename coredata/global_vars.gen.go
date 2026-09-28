@@ -22,6 +22,12 @@ var (
 	//
 	// See: https://developer.apple.com/documentation/CoreData/NSAffectedStoresErrorKey
 	AffectedStoresErrorKey string
+	// BinaryExternalRecordType is specifies a binary file format.
+	//
+	// Deprecated: Deprecated since macOS 10.13. Spotlight integration is deprecated. Use CoreSpotlight integration instead.
+	//
+	// See: https://developer.apple.com/documentation/CoreData/NSBinaryExternalRecordType
+	BinaryExternalRecordType string
 	// BinaryStoreInsecureDecodingCompatibilityOption is a flag that indicates Core Data decodes the binary store insecurely.
 	//
 	// See: https://developer.apple.com/documentation/CoreData/NSBinaryStoreInsecureDecodingCompatibilityOption
@@ -50,6 +56,30 @@ var (
 	//
 	// See: https://developer.apple.com/documentation/CoreData/NSDetailedErrorsKey
 	DetailedErrorsKey string
+	// EntityNameInPathKey is dictionary key for the entity name extracted from an external record file.
+	//
+	// Deprecated: Deprecated since macOS 10.13. Spotlight integration is deprecated. Use CoreSpotlight integration instead.
+	//
+	// See: https://developer.apple.com/documentation/CoreData/NSEntityNameInPathKey
+	EntityNameInPathKey string
+	// ExternalRecordExtensionOption is option indicating the file extension to use for Spotlight external record files.
+	//
+	// Deprecated: Deprecated since macOS 10.13. Spotlight integration is deprecated. Use CoreSpotlight integration instead.
+	//
+	// See: https://developer.apple.com/documentation/CoreData/NSExternalRecordExtensionOption
+	ExternalRecordExtensionOption string
+	// ExternalRecordsDirectoryOption is option indicating the directory where Spotlight external record files should be written to.
+	//
+	// Deprecated: Deprecated since macOS 10.13. Spotlight integration is deprecated. Use CoreSpotlight integration instead.
+	//
+	// See: https://developer.apple.com/documentation/CoreData/NSExternalRecordsDirectoryOption
+	ExternalRecordsDirectoryOption string
+	// ExternalRecordsFileFormatOption is option to specify the file format of a Spotlight external records.
+	//
+	// Deprecated: Deprecated since macOS 10.13. Spotlight integration is deprecated. Use CoreSpotlight integration instead.
+	//
+	// See: https://developer.apple.com/documentation/CoreData/NSExternalRecordsFileFormatOption
+	ExternalRecordsFileFormatOption string
 	// IgnorePersistentStoreVersioningOption is key to ignore the built-in versioning provided by Core Data.
 	//
 	// See: https://developer.apple.com/documentation/CoreData/NSIgnorePersistentStoreVersioningOption
@@ -132,6 +162,18 @@ var (
 	//
 	// See: https://developer.apple.com/documentation/CoreData/NSMigrationSourceObjectKey
 	MigrationSourceObjectKey string
+	// ModelPathKey is dictionary key for the managed object model path (an instance of [NSURL]) extracted from an external record file.
+	//
+	// Deprecated: Deprecated since macOS 10.13. Spotlight integration is deprecated. Use CoreSpotlight integration instead.
+	//
+	// See: https://developer.apple.com/documentation/CoreData/NSModelPathKey
+	ModelPathKey string
+	// ObjectURIKey is dictionary key for the object URI extracted from an external record file.
+	//
+	// Deprecated: Deprecated since macOS 10.13. Spotlight integration is deprecated. Use CoreSpotlight integration instead.
+	//
+	// See: https://developer.apple.com/documentation/CoreData/NSObjectURIKey
+	ObjectURIKey string
 	// PersistentCloudKitContainerEventUserInfoKey is the user info dictionary key for the persistent CloudKit container event.
 	//
 	// See: https://developer.apple.com/documentation/CoreData/NSPersistentCloudKitContainer/eventNotificationUserInfoKey
@@ -164,6 +206,12 @@ var (
 	//
 	// See: https://developer.apple.com/documentation/CoreData/NSPersistentStoreDeferredLightweightMigrationOptionKey
 	PersistentStoreDeferredLightweightMigrationOptionKey string
+	// PersistentStoreDidImportUbiquitousContentChangesNotification is posted after records are imported from the ubiquitous content store.
+	//
+	// Deprecated: Deprecated since macOS 10.12.
+	//
+	// See: https://developer.apple.com/documentation/CoreData/NSPersistentStoreDidImportUbiquitousContentChangesNotification
+	PersistentStoreDidImportUbiquitousContentChangesNotification string
 	// PersistentStoreForceDestroyOption is a flag that indicates the coordinator destroys the store file even if the operation might be unsafe, overriding locks, if necessary.
 	//
 	// See: https://developer.apple.com/documentation/CoreData/NSPersistentStoreForceDestroyOption
@@ -174,12 +222,24 @@ var (
 	//
 	// See: https://developer.apple.com/documentation/CoreData/NSPersistentStoreOSCompatibility
 	PersistentStoreOSCompatibility string
+	// PersistentStoreRebuildFromUbiquitousContentOption is the corresponding value is an [NSNumber] object representing a boolean that indicates whether the receiver should erase the local store file and rebuild it from the iCloud data in Mobile Documents.
+	//
+	// Deprecated: Deprecated since macOS 10.12. Please see the release notes and Core Data documentation.
+	//
+	// See: https://developer.apple.com/documentation/CoreData/NSPersistentStoreRebuildFromUbiquitousContentOption
+	PersistentStoreRebuildFromUbiquitousContentOption string
 	// See: https://developer.apple.com/documentation/CoreData/NSPersistentStoreRemoteChangeNotification
 	PersistentStoreRemoteChangeNotification string
 	// PersistentStoreRemoteChangeNotificationPostOptionKey is a key that indicates a persistent store posts a remote change notification for every write to the store, including writes by other processes.
 	//
 	// See: https://developer.apple.com/documentation/CoreData/NSPersistentStoreRemoteChangeNotificationPostOptionKey
 	PersistentStoreRemoteChangeNotificationPostOptionKey string
+	// PersistentStoreRemoveUbiquitousMetadataOption is the corresponding value is an [NSNumber] object representing a boolean that indicates whether the receiver should remove all associated ubiquity metadata from a persistent store. You typically use this option during migration or copying to disassociate a persistent store file from an iCloud account.
+	//
+	// Deprecated: Deprecated since macOS 10.12. Please see the release notes and Core Data documentation.
+	//
+	// See: https://developer.apple.com/documentation/CoreData/NSPersistentStoreRemoveUbiquitousMetadataOption
+	PersistentStoreRemoveUbiquitousMetadataOption string
 	// PersistentStoreSaveConflictsErrorKey is the key for the array of merge conflict objects (instances of [NSMergeConflict]).
 	//
 	// See: https://developer.apple.com/documentation/CoreData/NSPersistentStoreSaveConflictsErrorKey
@@ -196,6 +256,35 @@ var (
 	//
 	// See: https://developer.apple.com/documentation/CoreData/NSPersistentStoreURLKey
 	PersistentStoreURLKey string
+	// PersistentStoreUbiquitousContainerIdentifierKey is the a string specifying the iCloud container identifier.
+	//
+	// Deprecated: Deprecated since macOS 10.12. Please see the release notes and Core Data documentation.
+	//
+	// See: https://developer.apple.com/documentation/CoreData/NSPersistentStoreUbiquitousContainerIdentifierKey
+	PersistentStoreUbiquitousContainerIdentifierKey string
+	// PersistentStoreUbiquitousContentNameKey is option to specify that a persistent store has a given name in ubiquity.
+	//
+	// Deprecated: Deprecated since macOS 10.12. Please see the release notes and Core Data documentation.
+	//
+	// See: https://developer.apple.com/documentation/CoreData/NSPersistentStoreUbiquitousContentNameKey
+	PersistentStoreUbiquitousContentNameKey string
+	// PersistentStoreUbiquitousContentURLKey is option to specify the log path to use for ubiquitous content logs.
+	//
+	// Deprecated: Deprecated since macOS 10.12. Please see the release notes and Core Data documentation.
+	//
+	// See: https://developer.apple.com/documentation/CoreData/NSPersistentStoreUbiquitousContentURLKey
+	PersistentStoreUbiquitousContentURLKey string
+	// PersistentStoreUbiquitousPeerTokenOption is the corresponding value is an optionally specified string which will be mixed in to Core Data’s identifier for each iCloud peer. The value must be an alphanumeric string without any special characters, whitespace or punctuation. The primary use for this option is to allow multiple applications on the same peer (device) to share a Core Data store integrated with iCloud. Each application will require its own store file.
+	//
+	// Deprecated: Deprecated since macOS 10.12. Please see the release notes and Core Data documentation.
+	//
+	// See: https://developer.apple.com/documentation/CoreData/NSPersistentStoreUbiquitousPeerTokenOption
+	PersistentStoreUbiquitousPeerTokenOption string
+	//
+	// Deprecated: Deprecated since macOS 10.12. Please see the release notes and Core Data documentation.
+	//
+	// See: https://developer.apple.com/documentation/CoreData/NSPersistentStoreUbiquitousTransitionTypeKey
+	PersistentStoreUbiquitousTransitionTypeKey string
 	// ReadOnlyPersistentStoreOption is a flag that indicates whether a store is treated as read-only or not.
 	//
 	// See: https://developer.apple.com/documentation/CoreData/NSReadOnlyPersistentStoreOption
@@ -240,10 +329,22 @@ var (
 	//
 	// See: https://developer.apple.com/documentation/CoreData/NSStoreModelVersionIdentifiersKey
 	StoreModelVersionIdentifiersKey string
+	// StorePathKey is dictionary key for the store path (an instance of [NSURL]) extracted from an external record file.
+	//
+	// Deprecated: Deprecated since macOS 10.13. Spotlight integration is deprecated. Use CoreSpotlight integration instead.
+	//
+	// See: https://developer.apple.com/documentation/CoreData/NSStorePathKey
+	StorePathKey string
 	// StoreTypeKey is a key that identifies the store type.
 	//
 	// See: https://developer.apple.com/documentation/CoreData/NSStoreTypeKey
 	StoreTypeKey string
+	// StoreUUIDInPathKey is dictionary key for the store UUID extracted from an external record file.
+	//
+	// Deprecated: Deprecated since macOS 10.13. Spotlight integration is deprecated. Use CoreSpotlight integration instead.
+	//
+	// See: https://developer.apple.com/documentation/CoreData/NSStoreUUIDInPathKey
+	StoreUUIDInPathKey string
 	// StoreUUIDKey is a key that provides the store’s UUID.
 	//
 	// See: https://developer.apple.com/documentation/CoreData/NSStoreUUIDKey
@@ -280,6 +381,12 @@ var (
 	//
 	// See: https://developer.apple.com/documentation/CoreData/NSValidationValueErrorKey
 	ValidationValueErrorKey string
+	// XMLExternalRecordType is specifies an XML file format.
+	//
+	// Deprecated: Deprecated since macOS 10.13. Spotlight integration is deprecated. Use CoreSpotlight integration instead.
+	//
+	// See: https://developer.apple.com/documentation/CoreData/NSXMLExternalRecordType
+	XMLExternalRecordType string
 	// XMLStoreType is the XML store type.
 	//
 	// See: https://developer.apple.com/documentation/CoreData/NSXMLStoreType
@@ -356,6 +463,16 @@ func init() {
 			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
 			if cstr != nil {
 				AffectedStoresErrorKey = objc.GoString(cstr)
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "NSBinaryExternalRecordType"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				BinaryExternalRecordType = objc.GoString(cstr)
 			}
 		}
 	}
@@ -444,8 +561,48 @@ func init() {
 		}
 	}
 
+	if ptr, err := purego.Dlsym(frameworkHandle, "NSEntityNameInPathKey"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				EntityNameInPathKey = objc.GoString(cstr)
+			}
+		}
+	}
+
 	if ptr, err := purego.Dlsym(frameworkHandle, "NSErrorMergePolicy"); err == nil && ptr != 0 {
 		ErrorMergePolicy = objectivec.ObjectFromID(objc.IDValueAt(ptr))
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "NSExternalRecordExtensionOption"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				ExternalRecordExtensionOption = objc.GoString(cstr)
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "NSExternalRecordsDirectoryOption"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				ExternalRecordsDirectoryOption = objc.GoString(cstr)
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "NSExternalRecordsFileFormatOption"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				ExternalRecordsFileFormatOption = objc.GoString(cstr)
+			}
+		}
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "NSIgnorePersistentStoreVersioningOption"); err == nil && ptr != 0 {
@@ -666,6 +823,26 @@ func init() {
 		}
 	}
 
+	if ptr, err := purego.Dlsym(frameworkHandle, "NSModelPathKey"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				ModelPathKey = objc.GoString(cstr)
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "NSObjectURIKey"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				ObjectURIKey = objc.GoString(cstr)
+			}
+		}
+	}
+
 	if ptr, err := purego.Dlsym(frameworkHandle, "NSOverwriteMergePolicy"); err == nil && ptr != 0 {
 		OverwriteMergePolicy = objectivec.ObjectFromID(objc.IDValueAt(ptr))
 	}
@@ -760,6 +937,16 @@ func init() {
 		}
 	}
 
+	if ptr, err := purego.Dlsym(frameworkHandle, "NSPersistentStoreDidImportUbiquitousContentChangesNotification"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				PersistentStoreDidImportUbiquitousContentChangesNotification = objc.GoString(cstr)
+			}
+		}
+	}
+
 	if ptr, err := purego.Dlsym(frameworkHandle, "NSPersistentStoreForceDestroyOption"); err == nil && ptr != 0 {
 		nsStringID := objc.IDValueAt(ptr)
 		if nsStringID != 0 {
@@ -790,6 +977,16 @@ func init() {
 		}
 	}
 
+	if ptr, err := purego.Dlsym(frameworkHandle, "NSPersistentStoreRebuildFromUbiquitousContentOption"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				PersistentStoreRebuildFromUbiquitousContentOption = objc.GoString(cstr)
+			}
+		}
+	}
+
 	if ptr, err := purego.Dlsym(frameworkHandle, "NSPersistentStoreRemoteChangeNotification"); err == nil && ptr != 0 {
 		nsStringID := objc.IDValueAt(ptr)
 		if nsStringID != 0 {
@@ -806,6 +1003,16 @@ func init() {
 			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
 			if cstr != nil {
 				PersistentStoreRemoteChangeNotificationPostOptionKey = objc.GoString(cstr)
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "NSPersistentStoreRemoveUbiquitousMetadataOption"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				PersistentStoreRemoveUbiquitousMetadataOption = objc.GoString(cstr)
 			}
 		}
 	}
@@ -846,6 +1053,56 @@ func init() {
 			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
 			if cstr != nil {
 				PersistentStoreURLKey = objc.GoString(cstr)
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "NSPersistentStoreUbiquitousContainerIdentifierKey"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				PersistentStoreUbiquitousContainerIdentifierKey = objc.GoString(cstr)
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "NSPersistentStoreUbiquitousContentNameKey"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				PersistentStoreUbiquitousContentNameKey = objc.GoString(cstr)
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "NSPersistentStoreUbiquitousContentURLKey"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				PersistentStoreUbiquitousContentURLKey = objc.GoString(cstr)
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "NSPersistentStoreUbiquitousPeerTokenOption"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				PersistentStoreUbiquitousPeerTokenOption = objc.GoString(cstr)
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "NSPersistentStoreUbiquitousTransitionTypeKey"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				PersistentStoreUbiquitousTransitionTypeKey = objc.GoString(cstr)
 			}
 		}
 	}
@@ -964,12 +1221,32 @@ func init() {
 		}
 	}
 
+	if ptr, err := purego.Dlsym(frameworkHandle, "NSStorePathKey"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				StorePathKey = objc.GoString(cstr)
+			}
+		}
+	}
+
 	if ptr, err := purego.Dlsym(frameworkHandle, "NSStoreTypeKey"); err == nil && ptr != 0 {
 		nsStringID := objc.IDValueAt(ptr)
 		if nsStringID != 0 {
 			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
 			if cstr != nil {
 				StoreTypeKey = objc.GoString(cstr)
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "NSStoreUUIDInPathKey"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				StoreUUIDInPathKey = objc.GoString(cstr)
 			}
 		}
 	}
@@ -1060,6 +1337,16 @@ func init() {
 			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
 			if cstr != nil {
 				ValidationValueErrorKey = objc.GoString(cstr)
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "NSXMLExternalRecordType"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				XMLExternalRecordType = objc.GoString(cstr)
 			}
 		}
 	}

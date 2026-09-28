@@ -131,11 +131,25 @@ func NewCAValueFunction() CAValueFunction {
 	return rv
 }
 
+// Deprecated: Use [NewCAValueFunction] instead.
+//
+//go:fix inline
+func NewValueFunction() CAValueFunction {
+	return NewCAValueFunction()
+}
+
 // See: https://developer.apple.com/documentation/QuartzCore/CAValueFunction/init(coder:)
-func NewValueFunctionWithCoder(coder foundation.INSCoder) CAValueFunction {
+func NewCAValueFunctionWithCoder(coder foundation.INSCoder) CAValueFunction {
 	instance := getCAValueFunctionClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return CAValueFunctionFromID(rv)
+}
+
+// Deprecated: Use [NewCAValueFunctionWithCoder] instead.
+//
+//go:fix inline
+func NewValueFunctionWithCoder(coder foundation.INSCoder) CAValueFunction {
+	return NewCAValueFunctionWithCoder(coder)
 }
 
 // Returns the value function object identified by the name.
@@ -157,9 +171,16 @@ func NewValueFunctionWithCoder(coder foundation.INSCoder) CAValueFunction {
 // [Rotate Value Functions]: https://developer.apple.com/documentation/QuartzCore/rotate-value-functions
 // [Scale Value Functions]: https://developer.apple.com/documentation/QuartzCore/scale-value-functions
 // [Translate Functions]: https://developer.apple.com/documentation/QuartzCore/translate-functions
-func NewValueFunctionWithName(name CAValueFunctionName) CAValueFunction {
+func NewCAValueFunctionWithName(name CAValueFunctionName) CAValueFunction {
 	rv := objc.Send[objc.ID](objc.ID(getCAValueFunctionClass().class), objc.Sel("functionWithName:"), objc.String(string(name)))
 	return CAValueFunctionFromID(rv)
+}
+
+// Deprecated: Use [NewCAValueFunctionWithName] instead.
+//
+//go:fix inline
+func NewValueFunctionWithName(name CAValueFunctionName) CAValueFunction {
+	return NewCAValueFunctionWithName(name)
 }
 
 // See: https://developer.apple.com/documentation/QuartzCore/CAValueFunction/init(coder:)

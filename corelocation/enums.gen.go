@@ -261,39 +261,6 @@ func (e CLLiveUpdateConfiguration) String() string {
 	}
 }
 
-// See: https://developer.apple.com/documentation/CoreLocation/CLLocationPushServiceError-swift.struct/Code
-type CLLocationPushServiceError int
-
-const (
-	// CLLocationPushServiceErrorMissingEntitlement: An error code that indicates the app is missing the entitlement it needs to use the location push service.
-	CLLocationPushServiceErrorMissingEntitlement CLLocationPushServiceError = 3
-	// CLLocationPushServiceErrorMissingPushExtension: An error code that indicates the app is missing a Location Push Service Extension.
-	CLLocationPushServiceErrorMissingPushExtension CLLocationPushServiceError = 1
-	// CLLocationPushServiceErrorMissingPushServerEnvironment: An error code that indicates the app is missing an Apple Push Notification service (APNs) environment entitlement.
-	CLLocationPushServiceErrorMissingPushServerEnvironment CLLocationPushServiceError = 2
-	// CLLocationPushServiceErrorUnknown: An error code that indicates the app was unable to start the location push service for an unknown reason.
-	CLLocationPushServiceErrorUnknown CLLocationPushServiceError = 0
-	// CLLocationPushServiceErrorUnsupportedPlatform: An error code that indicates the location push service isn’t available on this platform.
-	CLLocationPushServiceErrorUnsupportedPlatform CLLocationPushServiceError = 4
-)
-
-func (e CLLocationPushServiceError) String() string {
-	switch e {
-	case CLLocationPushServiceErrorMissingEntitlement:
-		return "CLLocationPushServiceErrorMissingEntitlement"
-	case CLLocationPushServiceErrorMissingPushExtension:
-		return "CLLocationPushServiceErrorMissingPushExtension"
-	case CLLocationPushServiceErrorMissingPushServerEnvironment:
-		return "CLLocationPushServiceErrorMissingPushServerEnvironment"
-	case CLLocationPushServiceErrorUnknown:
-		return "CLLocationPushServiceErrorUnknown"
-	case CLLocationPushServiceErrorUnsupportedPlatform:
-		return "CLLocationPushServiceErrorUnsupportedPlatform"
-	default:
-		return fmt.Sprintf("CLLocationPushServiceError(%d)", e)
-	}
-}
-
 // See: https://developer.apple.com/documentation/CoreLocation/CLMonitoringState
 type CLMonitoringState uint
 

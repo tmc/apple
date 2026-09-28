@@ -118,6 +118,13 @@ func NewMTLRenderPassDepthAttachmentDescriptor() MTLRenderPassDepthAttachmentDes
 	return rv
 }
 
+// Deprecated: Use [NewMTLRenderPassDepthAttachmentDescriptor] instead.
+//
+//go:fix inline
+func NewRenderPassDepthAttachmentDescriptor() MTLRenderPassDepthAttachmentDescriptor {
+	return NewMTLRenderPassDepthAttachmentDescriptor()
+}
+
 // The depth to use when clearing the depth attachment.
 //
 // # Discussion

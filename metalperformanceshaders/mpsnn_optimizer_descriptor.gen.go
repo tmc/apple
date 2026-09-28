@@ -151,18 +151,39 @@ func NewMPSNNOptimizerDescriptor() MPSNNOptimizerDescriptor {
 	return rv
 }
 
+// Deprecated: Use [NewMPSNNOptimizerDescriptor] instead.
+//
+//go:fix inline
+func NewOptimizerDescriptor() MPSNNOptimizerDescriptor {
+	return NewMPSNNOptimizerDescriptor()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNOptimizerDescriptor/init(learningRate:gradientRescale:applyGradientClipping:gradientClipMax:gradientClipMin:regularizationType:regularizationScale:)
-func NewOptimizerDescriptorWithLearningRateGradientRescaleApplyGradientClippingGradientClipMaxGradientClipMinRegularizationTypeRegularizationScale(learningRate float32, gradientRescale float32, applyGradientClipping bool, gradientClipMax float32, gradientClipMin float32, regularizationType MPSNNRegularizationType, regularizationScale float32) MPSNNOptimizerDescriptor {
+func NewMPSNNOptimizerDescriptorWithLearningRateGradientRescaleApplyGradientClippingGradientClipMaxGradientClipMinRegularizationTypeRegularizationScale(learningRate float32, gradientRescale float32, applyGradientClipping bool, gradientClipMax float32, gradientClipMin float32, regularizationType MPSNNRegularizationType, regularizationScale float32) MPSNNOptimizerDescriptor {
 	instance := getMPSNNOptimizerDescriptorClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithLearningRate:gradientRescale:applyGradientClipping:gradientClipMax:gradientClipMin:regularizationType:regularizationScale:"), learningRate, gradientRescale, applyGradientClipping, gradientClipMax, gradientClipMin, regularizationType, regularizationScale)
 	return MPSNNOptimizerDescriptorFromID(rv)
 }
 
+// Deprecated: Use [NewMPSNNOptimizerDescriptorWithLearningRateGradientRescaleApplyGradientClippingGradientClipMaxGradientClipMinRegularizationTypeRegularizationScale] instead.
+//
+//go:fix inline
+func NewOptimizerDescriptorWithLearningRateGradientRescaleApplyGradientClippingGradientClipMaxGradientClipMinRegularizationTypeRegularizationScale(learningRate float32, gradientRescale float32, applyGradientClipping bool, gradientClipMax float32, gradientClipMin float32, regularizationType MPSNNRegularizationType, regularizationScale float32) MPSNNOptimizerDescriptor {
+	return NewMPSNNOptimizerDescriptorWithLearningRateGradientRescaleApplyGradientClippingGradientClipMaxGradientClipMinRegularizationTypeRegularizationScale(learningRate, gradientRescale, applyGradientClipping, gradientClipMax, gradientClipMin, regularizationType, regularizationScale)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNOptimizerDescriptor/init(learningRate:gradientRescale:regularizationType:regularizationScale:)
-func NewOptimizerDescriptorWithLearningRateGradientRescaleRegularizationTypeRegularizationScale(learningRate float32, gradientRescale float32, regularizationType MPSNNRegularizationType, regularizationScale float32) MPSNNOptimizerDescriptor {
+func NewMPSNNOptimizerDescriptorWithLearningRateGradientRescaleRegularizationTypeRegularizationScale(learningRate float32, gradientRescale float32, regularizationType MPSNNRegularizationType, regularizationScale float32) MPSNNOptimizerDescriptor {
 	instance := getMPSNNOptimizerDescriptorClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithLearningRate:gradientRescale:regularizationType:regularizationScale:"), learningRate, gradientRescale, regularizationType, regularizationScale)
 	return MPSNNOptimizerDescriptorFromID(rv)
+}
+
+// Deprecated: Use [NewMPSNNOptimizerDescriptorWithLearningRateGradientRescaleRegularizationTypeRegularizationScale] instead.
+//
+//go:fix inline
+func NewOptimizerDescriptorWithLearningRateGradientRescaleRegularizationTypeRegularizationScale(learningRate float32, gradientRescale float32, regularizationType MPSNNRegularizationType, regularizationScale float32) MPSNNOptimizerDescriptor {
+	return NewMPSNNOptimizerDescriptorWithLearningRateGradientRescaleRegularizationTypeRegularizationScale(learningRate, gradientRescale, regularizationType, regularizationScale)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNOptimizerDescriptor/init(learningRate:gradientRescale:applyGradientClipping:gradientClipMax:gradientClipMin:regularizationType:regularizationScale:)

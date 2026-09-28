@@ -526,6 +526,13 @@ func NewNSManagedObject() NSManagedObject {
 	return rv
 }
 
+// Deprecated: Use [NewNSManagedObject] instead.
+//
+//go:fix inline
+func NewManagedObject() NSManagedObject {
+	return NewNSManagedObject()
+}
+
 // Initializes a managed object subclass and inserts it into the specified
 // managed object context.
 //
@@ -539,10 +546,17 @@ func NewNSManagedObject() NSManagedObject {
 // represent a single entity in the model.
 //
 // See: https://developer.apple.com/documentation/CoreData/NSManagedObject/init(context:)
-func NewManagedObjectWithContext(moc INSManagedObjectContext) NSManagedObject {
+func NewNSManagedObjectWithContext(moc INSManagedObjectContext) NSManagedObject {
 	instance := getNSManagedObjectClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithContext:"), moc)
 	return NSManagedObjectFromID(rv)
+}
+
+// Deprecated: Use [NewNSManagedObjectWithContext] instead.
+//
+//go:fix inline
+func NewManagedObjectWithContext(moc INSManagedObjectContext) NSManagedObject {
+	return NewNSManagedObjectWithContext(moc)
 }
 
 // Initializes a managed object from an entity description and inserts it into
@@ -593,10 +607,17 @@ func NewManagedObjectWithContext(moc INSManagedObjectContext) NSManagedObject {
 // `super`’s implementation, as shown in the following example:
 //
 // See: https://developer.apple.com/documentation/CoreData/NSManagedObject/init(entity:insertInto:)
-func NewManagedObjectWithEntityInsertIntoManagedObjectContext(entity INSEntityDescription, context INSManagedObjectContext) NSManagedObject {
+func NewNSManagedObjectWithEntityInsertIntoManagedObjectContext(entity INSEntityDescription, context INSManagedObjectContext) NSManagedObject {
 	instance := getNSManagedObjectClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithEntity:insertIntoManagedObjectContext:"), entity, context)
 	return NSManagedObjectFromID(rv)
+}
+
+// Deprecated: Use [NewNSManagedObjectWithEntityInsertIntoManagedObjectContext] instead.
+//
+//go:fix inline
+func NewManagedObjectWithEntityInsertIntoManagedObjectContext(entity INSEntityDescription, context INSManagedObjectContext) NSManagedObject {
+	return NewNSManagedObjectWithEntityInsertIntoManagedObjectContext(entity, context)
 }
 
 // Initializes a managed object from an entity description and inserts it into

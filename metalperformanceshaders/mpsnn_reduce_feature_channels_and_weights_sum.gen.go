@@ -112,32 +112,67 @@ func NewMPSNNReduceFeatureChannelsAndWeightsSum() MPSNNReduceFeatureChannelsAndW
 	return rv
 }
 
+// Deprecated: Use [NewMPSNNReduceFeatureChannelsAndWeightsSum] instead.
+//
+//go:fix inline
+func NewReduceFeatureChannelsAndWeightsSum() MPSNNReduceFeatureChannelsAndWeightsSum {
+	return NewMPSNNReduceFeatureChannelsAndWeightsSum()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
-func NewReduceFeatureChannelsAndWeightsSumWithCoder(aDecoder foundation.INSCoder) MPSNNReduceFeatureChannelsAndWeightsSum {
+func NewMPSNNReduceFeatureChannelsAndWeightsSumWithCoder(aDecoder foundation.INSCoder) MPSNNReduceFeatureChannelsAndWeightsSum {
 	instance := getMPSNNReduceFeatureChannelsAndWeightsSumClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), aDecoder)
 	return MPSNNReduceFeatureChannelsAndWeightsSumFromID(rv)
 }
 
+// Deprecated: Use [NewMPSNNReduceFeatureChannelsAndWeightsSumWithCoder] instead.
+//
+//go:fix inline
+func NewReduceFeatureChannelsAndWeightsSumWithCoder(aDecoder foundation.INSCoder) MPSNNReduceFeatureChannelsAndWeightsSum {
+	return NewMPSNNReduceFeatureChannelsAndWeightsSumWithCoder(aDecoder)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNReduceFeatureChannelsAndWeightsSum/init(coder:device:)
-func NewReduceFeatureChannelsAndWeightsSumWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSNNReduceFeatureChannelsAndWeightsSum {
+func NewMPSNNReduceFeatureChannelsAndWeightsSumWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSNNReduceFeatureChannelsAndWeightsSum {
 	instance := getMPSNNReduceFeatureChannelsAndWeightsSumClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:device:"), aDecoder, device)
 	return MPSNNReduceFeatureChannelsAndWeightsSumFromID(rv)
 }
 
+// Deprecated: Use [NewMPSNNReduceFeatureChannelsAndWeightsSumWithCoderDevice] instead.
+//
+//go:fix inline
+func NewReduceFeatureChannelsAndWeightsSumWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSNNReduceFeatureChannelsAndWeightsSum {
+	return NewMPSNNReduceFeatureChannelsAndWeightsSumWithCoderDevice(aDecoder, device)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNReduceFeatureChannelsAndWeightsSum/init(device:)
-func NewReduceFeatureChannelsAndWeightsSumWithDevice(device metal.MTLDevice) MPSNNReduceFeatureChannelsAndWeightsSum {
+func NewMPSNNReduceFeatureChannelsAndWeightsSumWithDevice(device metal.MTLDevice) MPSNNReduceFeatureChannelsAndWeightsSum {
 	instance := getMPSNNReduceFeatureChannelsAndWeightsSumClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:"), device)
 	return MPSNNReduceFeatureChannelsAndWeightsSumFromID(rv)
 }
 
+// Deprecated: Use [NewMPSNNReduceFeatureChannelsAndWeightsSumWithDevice] instead.
+//
+//go:fix inline
+func NewReduceFeatureChannelsAndWeightsSumWithDevice(device metal.MTLDevice) MPSNNReduceFeatureChannelsAndWeightsSum {
+	return NewMPSNNReduceFeatureChannelsAndWeightsSumWithDevice(device)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNReduceFeatureChannelsAndWeightsSum/init(device:doWeightedSumByNonZeroWeights:)
-func NewReduceFeatureChannelsAndWeightsSumWithDeviceDoWeightedSumByNonZeroWeights(device metal.MTLDevice, doWeightedSumByNonZeroWeights bool) MPSNNReduceFeatureChannelsAndWeightsSum {
+func NewMPSNNReduceFeatureChannelsAndWeightsSumWithDeviceDoWeightedSumByNonZeroWeights(device metal.MTLDevice, doWeightedSumByNonZeroWeights bool) MPSNNReduceFeatureChannelsAndWeightsSum {
 	instance := getMPSNNReduceFeatureChannelsAndWeightsSumClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:doWeightedSumByNonZeroWeights:"), device, doWeightedSumByNonZeroWeights)
 	return MPSNNReduceFeatureChannelsAndWeightsSumFromID(rv)
+}
+
+// Deprecated: Use [NewMPSNNReduceFeatureChannelsAndWeightsSumWithDeviceDoWeightedSumByNonZeroWeights] instead.
+//
+//go:fix inline
+func NewReduceFeatureChannelsAndWeightsSumWithDeviceDoWeightedSumByNonZeroWeights(device metal.MTLDevice, doWeightedSumByNonZeroWeights bool) MPSNNReduceFeatureChannelsAndWeightsSum {
+	return NewMPSNNReduceFeatureChannelsAndWeightsSumWithDeviceDoWeightedSumByNonZeroWeights(device, doWeightedSumByNonZeroWeights)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNReduceFeatureChannelsAndWeightsSum/init(device:doWeightedSumByNonZeroWeights:)

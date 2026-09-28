@@ -186,25 +186,53 @@ func NewMPSNDArray() MPSNDArray {
 	return rv
 }
 
+// Deprecated: Use [NewMPSNDArray] instead.
+//
+//go:fix inline
+func NewNDArray() MPSNDArray {
+	return NewMPSNDArray()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNDArray/init(buffer:offset:descriptor:)
-func NewNDArrayWithBufferOffsetDescriptor(buffer metal.MTLBuffer, offset uint, descriptor IMPSNDArrayDescriptor) MPSNDArray {
+func NewMPSNDArrayWithBufferOffsetDescriptor(buffer metal.MTLBuffer, offset uint, descriptor IMPSNDArrayDescriptor) MPSNDArray {
 	instance := getMPSNDArrayClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithBuffer:offset:descriptor:"), buffer, offset, descriptor)
 	return MPSNDArrayFromID(rv)
 }
 
+// Deprecated: Use [NewMPSNDArrayWithBufferOffsetDescriptor] instead.
+//
+//go:fix inline
+func NewNDArrayWithBufferOffsetDescriptor(buffer metal.MTLBuffer, offset uint, descriptor IMPSNDArrayDescriptor) MPSNDArray {
+	return NewMPSNDArrayWithBufferOffsetDescriptor(buffer, offset, descriptor)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNDArray/init(device:descriptor:)
-func NewNDArrayWithDeviceDescriptor(device metal.MTLDevice, descriptor IMPSNDArrayDescriptor) MPSNDArray {
+func NewMPSNDArrayWithDeviceDescriptor(device metal.MTLDevice, descriptor IMPSNDArrayDescriptor) MPSNDArray {
 	instance := getMPSNDArrayClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:descriptor:"), device, descriptor)
 	return MPSNDArrayFromID(rv)
 }
 
+// Deprecated: Use [NewMPSNDArrayWithDeviceDescriptor] instead.
+//
+//go:fix inline
+func NewNDArrayWithDeviceDescriptor(device metal.MTLDevice, descriptor IMPSNDArrayDescriptor) MPSNDArray {
+	return NewMPSNDArrayWithDeviceDescriptor(device, descriptor)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNDArray/init(device:scalar:)
-func NewNDArrayWithDeviceScalar(device metal.MTLDevice, value float64) MPSNDArray {
+func NewMPSNDArrayWithDeviceScalar(device metal.MTLDevice, value float64) MPSNDArray {
 	instance := getMPSNDArrayClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:scalar:"), device, value)
 	return MPSNDArrayFromID(rv)
+}
+
+// Deprecated: Use [NewMPSNDArrayWithDeviceScalar] instead.
+//
+//go:fix inline
+func NewNDArrayWithDeviceScalar(device metal.MTLDevice, value float64) MPSNDArray {
+	return NewMPSNDArrayWithDeviceScalar(device, value)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNDArray/init(buffer:offset:descriptor:)

@@ -86,3 +86,10 @@ func NewNSPersistentStoreResult() NSPersistentStoreResult {
 	rv := objc.Send[NSPersistentStoreResult](objc.ID(class.class), objc.Sel("new"))
 	return rv
 }
+
+// Deprecated: Use [NewNSPersistentStoreResult] instead.
+//
+//go:fix inline
+func NewPersistentStoreResult() NSPersistentStoreResult {
+	return NewNSPersistentStoreResult()
+}

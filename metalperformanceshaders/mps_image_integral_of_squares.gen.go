@@ -102,23 +102,51 @@ func NewMPSImageIntegralOfSquares() MPSImageIntegralOfSquares {
 	return rv
 }
 
+// Deprecated: Use [NewMPSImageIntegralOfSquares] instead.
+//
+//go:fix inline
+func NewImageIntegralOfSquares() MPSImageIntegralOfSquares {
+	return NewMPSImageIntegralOfSquares()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
-func NewImageIntegralOfSquaresWithCoder(aDecoder foundation.INSCoder) MPSImageIntegralOfSquares {
+func NewMPSImageIntegralOfSquaresWithCoder(aDecoder foundation.INSCoder) MPSImageIntegralOfSquares {
 	instance := getMPSImageIntegralOfSquaresClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), aDecoder)
 	return MPSImageIntegralOfSquaresFromID(rv)
 }
 
+// Deprecated: Use [NewMPSImageIntegralOfSquaresWithCoder] instead.
+//
+//go:fix inline
+func NewImageIntegralOfSquaresWithCoder(aDecoder foundation.INSCoder) MPSImageIntegralOfSquares {
+	return NewMPSImageIntegralOfSquaresWithCoder(aDecoder)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSUnaryImageKernel/init(coder:device:)
-func NewImageIntegralOfSquaresWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSImageIntegralOfSquares {
+func NewMPSImageIntegralOfSquaresWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSImageIntegralOfSquares {
 	instance := getMPSImageIntegralOfSquaresClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:device:"), aDecoder, device)
 	return MPSImageIntegralOfSquaresFromID(rv)
 }
 
+// Deprecated: Use [NewMPSImageIntegralOfSquaresWithCoderDevice] instead.
+//
+//go:fix inline
+func NewImageIntegralOfSquaresWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSImageIntegralOfSquares {
+	return NewMPSImageIntegralOfSquaresWithCoderDevice(aDecoder, device)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSUnaryImageKernel/init(device:)
-func NewImageIntegralOfSquaresWithDevice(device metal.MTLDevice) MPSImageIntegralOfSquares {
+func NewMPSImageIntegralOfSquaresWithDevice(device metal.MTLDevice) MPSImageIntegralOfSquares {
 	instance := getMPSImageIntegralOfSquaresClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:"), device)
 	return MPSImageIntegralOfSquaresFromID(rv)
+}
+
+// Deprecated: Use [NewMPSImageIntegralOfSquaresWithDevice] instead.
+//
+//go:fix inline
+func NewImageIntegralOfSquaresWithDevice(device metal.MTLDevice) MPSImageIntegralOfSquares {
+	return NewMPSImageIntegralOfSquaresWithDevice(device)
 }

@@ -83,3 +83,10 @@ func NewMPSNNGradientFilterNode() MPSNNGradientFilterNode {
 	rv := objc.Send[MPSNNGradientFilterNode](objc.ID(class.class), objc.Sel("new"))
 	return rv
 }
+
+// Deprecated: Use [NewMPSNNGradientFilterNode] instead.
+//
+//go:fix inline
+func NewGradientFilterNode() MPSNNGradientFilterNode {
+	return NewMPSNNGradientFilterNode()
+}

@@ -102,6 +102,13 @@ func NewNSPersistentCloudKitContainerEventResult() NSPersistentCloudKitContainer
 	return rv
 }
 
+// Deprecated: Use [NewNSPersistentCloudKitContainerEventResult] instead.
+//
+//go:fix inline
+func NewPersistentCloudKitContainerEventResult() NSPersistentCloudKitContainerEventResult {
+	return NewNSPersistentCloudKitContainerEventResult()
+}
+
 // The result of the persistent CloudKit container event request, which the
 // result type determines.
 //

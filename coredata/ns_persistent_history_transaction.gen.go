@@ -146,6 +146,13 @@ func NewNSPersistentHistoryTransaction() NSPersistentHistoryTransaction {
 	return rv
 }
 
+// Deprecated: Use [NewNSPersistentHistoryTransaction] instead.
+//
+//go:fix inline
+func NewPersistentHistoryTransaction() NSPersistentHistoryTransaction {
+	return NewNSPersistentHistoryTransaction()
+}
+
 // Obtains a notification for use in merging the transaction’s changes into
 // a managed object context.
 //

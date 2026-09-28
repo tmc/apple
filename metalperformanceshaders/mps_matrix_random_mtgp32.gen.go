@@ -109,39 +109,81 @@ func NewMPSMatrixRandomMTGP32() MPSMatrixRandomMTGP32 {
 	return rv
 }
 
+// Deprecated: Use [NewMPSMatrixRandomMTGP32] instead.
+//
+//go:fix inline
+func NewMatrixRandomMTGP32() MPSMatrixRandomMTGP32 {
+	return NewMPSMatrixRandomMTGP32()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
-func NewMatrixRandomMTGP32WithCoder(aDecoder foundation.INSCoder) MPSMatrixRandomMTGP32 {
+func NewMPSMatrixRandomMTGP32WithCoder(aDecoder foundation.INSCoder) MPSMatrixRandomMTGP32 {
 	instance := getMPSMatrixRandomMTGP32Class().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), aDecoder)
 	return MPSMatrixRandomMTGP32FromID(rv)
 }
 
+// Deprecated: Use [NewMPSMatrixRandomMTGP32WithCoder] instead.
+//
+//go:fix inline
+func NewMatrixRandomMTGP32WithCoder(aDecoder foundation.INSCoder) MPSMatrixRandomMTGP32 {
+	return NewMPSMatrixRandomMTGP32WithCoder(aDecoder)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSMatrixRandomMTGP32/init(coder:device:)
-func NewMatrixRandomMTGP32WithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSMatrixRandomMTGP32 {
+func NewMPSMatrixRandomMTGP32WithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSMatrixRandomMTGP32 {
 	instance := getMPSMatrixRandomMTGP32Class().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:device:"), aDecoder, device)
 	return MPSMatrixRandomMTGP32FromID(rv)
 }
 
+// Deprecated: Use [NewMPSMatrixRandomMTGP32WithCoderDevice] instead.
+//
+//go:fix inline
+func NewMatrixRandomMTGP32WithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSMatrixRandomMTGP32 {
+	return NewMPSMatrixRandomMTGP32WithCoderDevice(aDecoder, device)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSMatrixRandomMTGP32/init(device:)
-func NewMatrixRandomMTGP32WithDevice(device metal.MTLDevice) MPSMatrixRandomMTGP32 {
+func NewMPSMatrixRandomMTGP32WithDevice(device metal.MTLDevice) MPSMatrixRandomMTGP32 {
 	instance := getMPSMatrixRandomMTGP32Class().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:"), device)
 	return MPSMatrixRandomMTGP32FromID(rv)
 }
 
+// Deprecated: Use [NewMPSMatrixRandomMTGP32WithDevice] instead.
+//
+//go:fix inline
+func NewMatrixRandomMTGP32WithDevice(device metal.MTLDevice) MPSMatrixRandomMTGP32 {
+	return NewMPSMatrixRandomMTGP32WithDevice(device)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSMatrixRandomMTGP32/init(device:destinationDataType:seed:)
-func NewMatrixRandomMTGP32WithDeviceDestinationDataTypeSeed(device metal.MTLDevice, destinationDataType MPSDataType, seed uint) MPSMatrixRandomMTGP32 {
+func NewMPSMatrixRandomMTGP32WithDeviceDestinationDataTypeSeed(device metal.MTLDevice, destinationDataType MPSDataType, seed uint) MPSMatrixRandomMTGP32 {
 	instance := getMPSMatrixRandomMTGP32Class().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:destinationDataType:seed:"), device, destinationDataType, seed)
 	return MPSMatrixRandomMTGP32FromID(rv)
 }
 
+// Deprecated: Use [NewMPSMatrixRandomMTGP32WithDeviceDestinationDataTypeSeed] instead.
+//
+//go:fix inline
+func NewMatrixRandomMTGP32WithDeviceDestinationDataTypeSeed(device metal.MTLDevice, destinationDataType MPSDataType, seed uint) MPSMatrixRandomMTGP32 {
+	return NewMPSMatrixRandomMTGP32WithDeviceDestinationDataTypeSeed(device, destinationDataType, seed)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSMatrixRandomMTGP32/init(device:destinationDataType:seed:distributionDescriptor:)
-func NewMatrixRandomMTGP32WithDeviceDestinationDataTypeSeedDistributionDescriptor(device metal.MTLDevice, destinationDataType MPSDataType, seed uint, distributionDescriptor IMPSMatrixRandomDistributionDescriptor) MPSMatrixRandomMTGP32 {
+func NewMPSMatrixRandomMTGP32WithDeviceDestinationDataTypeSeedDistributionDescriptor(device metal.MTLDevice, destinationDataType MPSDataType, seed uint, distributionDescriptor IMPSMatrixRandomDistributionDescriptor) MPSMatrixRandomMTGP32 {
 	instance := getMPSMatrixRandomMTGP32Class().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:destinationDataType:seed:distributionDescriptor:"), device, destinationDataType, seed, distributionDescriptor)
 	return MPSMatrixRandomMTGP32FromID(rv)
+}
+
+// Deprecated: Use [NewMPSMatrixRandomMTGP32WithDeviceDestinationDataTypeSeedDistributionDescriptor] instead.
+//
+//go:fix inline
+func NewMatrixRandomMTGP32WithDeviceDestinationDataTypeSeedDistributionDescriptor(device metal.MTLDevice, destinationDataType MPSDataType, seed uint, distributionDescriptor IMPSMatrixRandomDistributionDescriptor) MPSMatrixRandomMTGP32 {
+	return NewMPSMatrixRandomMTGP32WithDeviceDestinationDataTypeSeedDistributionDescriptor(device, destinationDataType, seed, distributionDescriptor)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSMatrixRandomMTGP32/init(device:destinationDataType:seed:)

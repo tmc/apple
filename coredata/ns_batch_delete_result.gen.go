@@ -102,6 +102,13 @@ func NewNSBatchDeleteResult() NSBatchDeleteResult {
 	return rv
 }
 
+// Deprecated: Use [NewNSBatchDeleteResult] instead.
+//
+//go:fix inline
+func NewBatchDeleteResult() NSBatchDeleteResult {
+	return NewNSBatchDeleteResult()
+}
+
 // The value the request returns after it executes.
 //
 // # Discussion

@@ -121,11 +121,25 @@ func NewMLParameterDescription() MLParameterDescription {
 	return rv
 }
 
+// Deprecated: Use [NewMLParameterDescription] instead.
+//
+//go:fix inline
+func NewParameterDescription() MLParameterDescription {
+	return NewMLParameterDescription()
+}
+
 // See: https://developer.apple.com/documentation/CoreML/MLParameterDescription/init(coder:)
-func NewParameterDescriptionWithCoder(coder foundation.INSCoder) MLParameterDescription {
+func NewMLParameterDescriptionWithCoder(coder foundation.INSCoder) MLParameterDescription {
 	instance := getMLParameterDescriptionClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return MLParameterDescriptionFromID(rv)
+}
+
+// Deprecated: Use [NewMLParameterDescriptionWithCoder] instead.
+//
+//go:fix inline
+func NewParameterDescriptionWithCoder(coder foundation.INSCoder) MLParameterDescription {
+	return NewMLParameterDescriptionWithCoder(coder)
 }
 
 // See: https://developer.apple.com/documentation/CoreML/MLParameterDescription/init(coder:)

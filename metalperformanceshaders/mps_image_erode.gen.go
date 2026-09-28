@@ -110,25 +110,53 @@ func NewMPSImageErode() MPSImageErode {
 	return rv
 }
 
+// Deprecated: Use [NewMPSImageErode] instead.
+//
+//go:fix inline
+func NewImageErode() MPSImageErode {
+	return NewMPSImageErode()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
-func NewImageErodeWithCoder(aDecoder foundation.INSCoder) MPSImageErode {
+func NewMPSImageErodeWithCoder(aDecoder foundation.INSCoder) MPSImageErode {
 	instance := getMPSImageErodeClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), aDecoder)
 	return MPSImageErodeFromID(rv)
 }
 
+// Deprecated: Use [NewMPSImageErodeWithCoder] instead.
+//
+//go:fix inline
+func NewImageErodeWithCoder(aDecoder foundation.INSCoder) MPSImageErode {
+	return NewMPSImageErodeWithCoder(aDecoder)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSImageDilate/init(coder:device:)
-func NewImageErodeWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSImageErode {
+func NewMPSImageErodeWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSImageErode {
 	instance := getMPSImageErodeClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:device:"), aDecoder, device)
 	return MPSImageErodeFromID(rv)
 }
 
+// Deprecated: Use [NewMPSImageErodeWithCoderDevice] instead.
+//
+//go:fix inline
+func NewImageErodeWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSImageErode {
+	return NewMPSImageErodeWithCoderDevice(aDecoder, device)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSUnaryImageKernel/init(device:)
-func NewImageErodeWithDevice(device metal.MTLDevice) MPSImageErode {
+func NewMPSImageErodeWithDevice(device metal.MTLDevice) MPSImageErode {
 	instance := getMPSImageErodeClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:"), device)
 	return MPSImageErodeFromID(rv)
+}
+
+// Deprecated: Use [NewMPSImageErodeWithDevice] instead.
+//
+//go:fix inline
+func NewImageErodeWithDevice(device metal.MTLDevice) MPSImageErode {
+	return NewMPSImageErodeWithDevice(device)
 }
 
 // Initializes the kernel with a specified width, height, and weight values.
@@ -160,8 +188,15 @@ func NewImageErodeWithDevice(device metal.MTLDevice) MPSImageErode {
 // error.
 //
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSImageDilate/init(device:kernelWidth:kernelHeight:values:)
-func NewImageErodeWithDeviceKernelWidthKernelHeightValues(device metal.MTLDevice, kernelWidth uint, kernelHeight uint, values *float32) MPSImageErode {
+func NewMPSImageErodeWithDeviceKernelWidthKernelHeightValues(device metal.MTLDevice, kernelWidth uint, kernelHeight uint, values *float32) MPSImageErode {
 	instance := getMPSImageErodeClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:kernelWidth:kernelHeight:values:"), device, kernelWidth, kernelHeight, values)
 	return MPSImageErodeFromID(rv)
+}
+
+// Deprecated: Use [NewMPSImageErodeWithDeviceKernelWidthKernelHeightValues] instead.
+//
+//go:fix inline
+func NewImageErodeWithDeviceKernelWidthKernelHeightValues(device metal.MTLDevice, kernelWidth uint, kernelHeight uint, values *float32) MPSImageErode {
+	return NewMPSImageErodeWithDeviceKernelWidthKernelHeightValues(device, kernelWidth, kernelHeight, values)
 }

@@ -193,11 +193,25 @@ func NewMLModelConfiguration() MLModelConfiguration {
 	return rv
 }
 
+// Deprecated: Use [NewMLModelConfiguration] instead.
+//
+//go:fix inline
+func NewModelConfiguration() MLModelConfiguration {
+	return NewMLModelConfiguration()
+}
+
 // See: https://developer.apple.com/documentation/CoreML/MLModelConfiguration/init(coder:)
-func NewModelConfigurationWithCoder(coder foundation.INSCoder) MLModelConfiguration {
+func NewMLModelConfigurationWithCoder(coder foundation.INSCoder) MLModelConfiguration {
 	instance := getMLModelConfigurationClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return MLModelConfigurationFromID(rv)
+}
+
+// Deprecated: Use [NewMLModelConfigurationWithCoder] instead.
+//
+//go:fix inline
+func NewModelConfigurationWithCoder(coder foundation.INSCoder) MLModelConfiguration {
+	return NewMLModelConfigurationWithCoder(coder)
 }
 
 // See: https://developer.apple.com/documentation/CoreML/MLModelConfiguration/init(coder:)

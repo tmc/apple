@@ -23,8 +23,7 @@ import (
 // dylib fallback, which covers C-API frameworks that are not in the dyld
 // shared cache as bundles.
 var frameworkPaths = []string{
-	"/System/Library/Frameworks/coreservices.framework/coreservices",
-	"/usr/lib/libcoreservices.dylib",
+	"/System/Library/Frameworks/CoreServices.framework/CoreServices",
 }
 
 // frameworkHandle is the handle to the loaded framework.

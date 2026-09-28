@@ -98,32 +98,67 @@ func NewMPSCNNAddGradient() MPSCNNAddGradient {
 	return rv
 }
 
+// Deprecated: Use [NewMPSCNNAddGradient] instead.
+//
+//go:fix inline
+func NewCNNAddGradient() MPSCNNAddGradient {
+	return NewMPSCNNAddGradient()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
-func NewCNNAddGradientWithCoder(aDecoder foundation.INSCoder) MPSCNNAddGradient {
+func NewMPSCNNAddGradientWithCoder(aDecoder foundation.INSCoder) MPSCNNAddGradient {
 	instance := getMPSCNNAddGradientClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), aDecoder)
 	return MPSCNNAddGradientFromID(rv)
 }
 
+// Deprecated: Use [NewMPSCNNAddGradientWithCoder] instead.
+//
+//go:fix inline
+func NewCNNAddGradientWithCoder(aDecoder foundation.INSCoder) MPSCNNAddGradient {
+	return NewMPSCNNAddGradientWithCoder(aDecoder)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNGradientKernel/init(coder:device:)
-func NewCNNAddGradientWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNAddGradient {
+func NewMPSCNNAddGradientWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNAddGradient {
 	instance := getMPSCNNAddGradientClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:device:"), aDecoder, device)
 	return MPSCNNAddGradientFromID(rv)
 }
 
+// Deprecated: Use [NewMPSCNNAddGradientWithCoderDevice] instead.
+//
+//go:fix inline
+func NewCNNAddGradientWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNAddGradient {
+	return NewMPSCNNAddGradientWithCoderDevice(aDecoder, device)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNGradientKernel/init(device:)
-func NewCNNAddGradientWithDevice(device metal.MTLDevice) MPSCNNAddGradient {
+func NewMPSCNNAddGradientWithDevice(device metal.MTLDevice) MPSCNNAddGradient {
 	instance := getMPSCNNAddGradientClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:"), device)
 	return MPSCNNAddGradientFromID(rv)
 }
 
+// Deprecated: Use [NewMPSCNNAddGradientWithDevice] instead.
+//
+//go:fix inline
+func NewCNNAddGradientWithDevice(device metal.MTLDevice) MPSCNNAddGradient {
+	return NewMPSCNNAddGradientWithDevice(device)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNAddGradient/init(device:isSecondarySourceFilter:)
-func NewCNNAddGradientWithDeviceIsSecondarySourceFilter(device metal.MTLDevice, isSecondarySourceFilter bool) MPSCNNAddGradient {
+func NewMPSCNNAddGradientWithDeviceIsSecondarySourceFilter(device metal.MTLDevice, isSecondarySourceFilter bool) MPSCNNAddGradient {
 	instance := getMPSCNNAddGradientClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:isSecondarySourceFilter:"), device, isSecondarySourceFilter)
 	return MPSCNNAddGradientFromID(rv)
+}
+
+// Deprecated: Use [NewMPSCNNAddGradientWithDeviceIsSecondarySourceFilter] instead.
+//
+//go:fix inline
+func NewCNNAddGradientWithDeviceIsSecondarySourceFilter(device metal.MTLDevice, isSecondarySourceFilter bool) MPSCNNAddGradient {
+	return NewMPSCNNAddGradientWithDeviceIsSecondarySourceFilter(device, isSecondarySourceFilter)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNAddGradient/init(device:isSecondarySourceFilter:)

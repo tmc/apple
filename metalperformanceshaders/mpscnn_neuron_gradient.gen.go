@@ -122,32 +122,67 @@ func NewMPSCNNNeuronGradient() MPSCNNNeuronGradient {
 	return rv
 }
 
+// Deprecated: Use [NewMPSCNNNeuronGradient] instead.
+//
+//go:fix inline
+func NewCNNNeuronGradient() MPSCNNNeuronGradient {
+	return NewMPSCNNNeuronGradient()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
-func NewCNNNeuronGradientWithCoder(aDecoder foundation.INSCoder) MPSCNNNeuronGradient {
+func NewMPSCNNNeuronGradientWithCoder(aDecoder foundation.INSCoder) MPSCNNNeuronGradient {
 	instance := getMPSCNNNeuronGradientClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), aDecoder)
 	return MPSCNNNeuronGradientFromID(rv)
 }
 
+// Deprecated: Use [NewMPSCNNNeuronGradientWithCoder] instead.
+//
+//go:fix inline
+func NewCNNNeuronGradientWithCoder(aDecoder foundation.INSCoder) MPSCNNNeuronGradient {
+	return NewMPSCNNNeuronGradientWithCoder(aDecoder)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNNeuronGradient/init(coder:device:)
-func NewCNNNeuronGradientWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNNeuronGradient {
+func NewMPSCNNNeuronGradientWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNNeuronGradient {
 	instance := getMPSCNNNeuronGradientClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:device:"), aDecoder, device)
 	return MPSCNNNeuronGradientFromID(rv)
 }
 
+// Deprecated: Use [NewMPSCNNNeuronGradientWithCoderDevice] instead.
+//
+//go:fix inline
+func NewCNNNeuronGradientWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNNeuronGradient {
+	return NewMPSCNNNeuronGradientWithCoderDevice(aDecoder, device)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNGradientKernel/init(device:)
-func NewCNNNeuronGradientWithDevice(device metal.MTLDevice) MPSCNNNeuronGradient {
+func NewMPSCNNNeuronGradientWithDevice(device metal.MTLDevice) MPSCNNNeuronGradient {
 	instance := getMPSCNNNeuronGradientClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:"), device)
 	return MPSCNNNeuronGradientFromID(rv)
 }
 
+// Deprecated: Use [NewMPSCNNNeuronGradientWithDevice] instead.
+//
+//go:fix inline
+func NewCNNNeuronGradientWithDevice(device metal.MTLDevice) MPSCNNNeuronGradient {
+	return NewMPSCNNNeuronGradientWithDevice(device)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNNeuronGradient/init(device:neuronDescriptor:)
-func NewCNNNeuronGradientWithDeviceNeuronDescriptor(device metal.MTLDevice, neuronDescriptor IMPSNNNeuronDescriptor) MPSCNNNeuronGradient {
+func NewMPSCNNNeuronGradientWithDeviceNeuronDescriptor(device metal.MTLDevice, neuronDescriptor IMPSNNNeuronDescriptor) MPSCNNNeuronGradient {
 	instance := getMPSCNNNeuronGradientClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:neuronDescriptor:"), device, neuronDescriptor)
 	return MPSCNNNeuronGradientFromID(rv)
+}
+
+// Deprecated: Use [NewMPSCNNNeuronGradientWithDeviceNeuronDescriptor] instead.
+//
+//go:fix inline
+func NewCNNNeuronGradientWithDeviceNeuronDescriptor(device metal.MTLDevice, neuronDescriptor IMPSNNNeuronDescriptor) MPSCNNNeuronGradient {
+	return NewMPSCNNNeuronGradientWithDeviceNeuronDescriptor(device, neuronDescriptor)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNNeuronGradient/init(device:neuronDescriptor:)

@@ -135,6 +135,13 @@ func NewMLUpdateContext() MLUpdateContext {
 	return rv
 }
 
+// Deprecated: Use [NewMLUpdateContext] instead.
+//
+//go:fix inline
+func NewUpdateContext() MLUpdateContext {
+	return NewMLUpdateContext()
+}
+
 // The event type that triggered an update task to notify your app’s
 // completion and update progress handlers.
 //

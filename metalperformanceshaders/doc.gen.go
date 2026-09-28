@@ -172,12 +172,12 @@
 //   - [MPSCNNMultiaryKernel]
 //   - [MPSCNNKernel] - Base class for neural network layers.
 //   - [MPSImage] - A texture that may have more than four channels for use in convolutional neural networks.
+//   - [MPSCNNConvolution] - A convolution kernel that convolves the input image with a set of filters, with each producing one feature map in the output image.
 //   - [MPSNDArray]
-//   - [MPSCNNConvolutionTranspose] - A transposed convolution kernel.
 //   - [MPSNNGraph] - An optimized representation of a graph of neural network image and filter nodes.
+//   - [MPSCNNConvolutionTranspose] - A transposed convolution kernel.
 //   - [MPSSVGF]
 //   - [MPSCNNYOLOLoss] - A kernel that computes the YOLO loss and loss gradient between specified predictions and labels.
-//   - [MPSRayIntersector] - A kernel that performs intersection tests between rays and geometry.
 //
 // [Accelerating ray tracing and motion blur using Metal]: https://developer.apple.com/documentation/metal/accelerating-ray-tracing-and-motion-blur-using-metal
 // [Convolutional Neural Network Kernels]: https://developer.apple.com/documentation/metalperformanceshaders/convolutional-neural-network-kernels
@@ -204,7 +204,6 @@ import (
 // shared cache as bundles.
 var frameworkPaths = []string{
 	"/System/Library/Frameworks/MetalPerformanceShaders.framework/MetalPerformanceShaders",
-	"/usr/lib/libMetalPerformanceShaders.dylib",
 }
 
 // frameworkHandle is the handle to the loaded framework.

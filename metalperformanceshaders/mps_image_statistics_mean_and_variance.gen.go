@@ -111,25 +111,53 @@ func NewMPSImageStatisticsMeanAndVariance() MPSImageStatisticsMeanAndVariance {
 	return rv
 }
 
+// Deprecated: Use [NewMPSImageStatisticsMeanAndVariance] instead.
+//
+//go:fix inline
+func NewImageStatisticsMeanAndVariance() MPSImageStatisticsMeanAndVariance {
+	return NewMPSImageStatisticsMeanAndVariance()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
-func NewImageStatisticsMeanAndVarianceWithCoder(aDecoder foundation.INSCoder) MPSImageStatisticsMeanAndVariance {
+func NewMPSImageStatisticsMeanAndVarianceWithCoder(aDecoder foundation.INSCoder) MPSImageStatisticsMeanAndVariance {
 	instance := getMPSImageStatisticsMeanAndVarianceClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), aDecoder)
 	return MPSImageStatisticsMeanAndVarianceFromID(rv)
 }
 
+// Deprecated: Use [NewMPSImageStatisticsMeanAndVarianceWithCoder] instead.
+//
+//go:fix inline
+func NewImageStatisticsMeanAndVarianceWithCoder(aDecoder foundation.INSCoder) MPSImageStatisticsMeanAndVariance {
+	return NewMPSImageStatisticsMeanAndVarianceWithCoder(aDecoder)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSImageStatisticsMeanAndVariance/init(coder:device:)
-func NewImageStatisticsMeanAndVarianceWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSImageStatisticsMeanAndVariance {
+func NewMPSImageStatisticsMeanAndVarianceWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSImageStatisticsMeanAndVariance {
 	instance := getMPSImageStatisticsMeanAndVarianceClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:device:"), aDecoder, device)
 	return MPSImageStatisticsMeanAndVarianceFromID(rv)
 }
 
+// Deprecated: Use [NewMPSImageStatisticsMeanAndVarianceWithCoderDevice] instead.
+//
+//go:fix inline
+func NewImageStatisticsMeanAndVarianceWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSImageStatisticsMeanAndVariance {
+	return NewMPSImageStatisticsMeanAndVarianceWithCoderDevice(aDecoder, device)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSImageStatisticsMeanAndVariance/init(device:)
-func NewImageStatisticsMeanAndVarianceWithDevice(device metal.MTLDevice) MPSImageStatisticsMeanAndVariance {
+func NewMPSImageStatisticsMeanAndVarianceWithDevice(device metal.MTLDevice) MPSImageStatisticsMeanAndVariance {
 	instance := getMPSImageStatisticsMeanAndVarianceClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:"), device)
 	return MPSImageStatisticsMeanAndVarianceFromID(rv)
+}
+
+// Deprecated: Use [NewMPSImageStatisticsMeanAndVarianceWithDevice] instead.
+//
+//go:fix inline
+func NewImageStatisticsMeanAndVarianceWithDevice(device metal.MTLDevice) MPSImageStatisticsMeanAndVariance {
+	return NewMPSImageStatisticsMeanAndVarianceWithDevice(device)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSImageStatisticsMeanAndVariance/clipRectSource

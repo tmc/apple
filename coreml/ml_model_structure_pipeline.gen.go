@@ -102,6 +102,13 @@ func NewMLModelStructurePipeline() MLModelStructurePipeline {
 	return rv
 }
 
+// Deprecated: Use [NewMLModelStructurePipeline] instead.
+//
+//go:fix inline
+func NewModelStructurePipeline() MLModelStructurePipeline {
+	return NewMLModelStructurePipeline()
+}
+
 // The names of the sub models in the pipeline.
 //
 // See: https://developer.apple.com/documentation/CoreML/MLModelStructurePipeline/subModelNames

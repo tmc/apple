@@ -48,10 +48,10 @@ func (mc MTLStructTypeClass) Alloc() MTLStructType {
 // [MTLStructType] is part of the reflection API that allows Metal framework
 // code to query details of a struct that is passed as an argument of a Metal
 // shading language function. Don’t create [MTLStructType] instances
-// directly; instead query the [bufferStructType] property of an [MTLArgument]
-// instance, or call the [MTLStructMember.StructType] method for an
-// [MTLStructMember] instance. To examine the details of the struct, you can
-// recursively drill down the [MTLStructType.Members] property of the
+// directly; instead query the [MTLArgument.BufferStructType] property of an
+// [MTLArgument] instance, or call the [MTLStructMember.StructType] method for
+// an [MTLStructMember] instance. To examine the details of the struct, you
+// can recursively drill down the [MTLStructType.Members] property of the
 // [MTLStructType] instance, which contains details about struct members, each
 // of which is represented by an [MTLStructMember] instance.
 //
@@ -61,9 +61,6 @@ func (mc MTLStructTypeClass) Alloc() MTLStructType {
 //   - [MTLStructType.MemberByName]: Provides a representation of a struct member.
 //
 // See: https://developer.apple.com/documentation/Metal/MTLStructType
-//
-// [MTLArgument]: https://developer.apple.com/documentation/Metal/MTLArgument
-// [bufferStructType]: https://developer.apple.com/documentation/Metal/MTLArgument/bufferStructType
 type MTLStructType struct {
 	MTLType
 }
@@ -114,6 +111,13 @@ func NewMTLStructType() MTLStructType {
 	class := getMTLStructTypeClass()
 	rv := objc.Send[MTLStructType](objc.ID(class.class), objc.Sel("new"))
 	return rv
+}
+
+// Deprecated: Use [NewMTLStructType] instead.
+//
+//go:fix inline
+func NewStructType() MTLStructType {
+	return NewMTLStructType()
 }
 
 // Provides a representation of a struct member.

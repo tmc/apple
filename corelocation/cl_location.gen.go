@@ -236,11 +236,25 @@ func NewCLLocation() CLLocation {
 	return rv
 }
 
+// Deprecated: Use [NewCLLocation] instead.
+//
+//go:fix inline
+func NewLocation() CLLocation {
+	return NewCLLocation()
+}
+
 // See: https://developer.apple.com/documentation/CoreLocation/CLLocation/init(coder:)
-func NewLocationWithCoder(coder foundation.INSCoder) CLLocation {
+func NewCLLocationWithCoder(coder foundation.INSCoder) CLLocation {
 	instance := getCLLocationClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return CLLocationFromID(rv)
+}
+
+// Deprecated: Use [NewCLLocationWithCoder] instead.
+//
+//go:fix inline
+func NewLocationWithCoder(coder foundation.INSCoder) CLLocation {
+	return NewCLLocationWithCoder(coder)
 }
 
 // Creates a location object with the specified coordinate, altitude, course,
@@ -273,17 +287,31 @@ func NewLocationWithCoder(coder foundation.INSCoder) CLLocation {
 // current time.
 //
 // See: https://developer.apple.com/documentation/CoreLocation/CLLocation/init(coordinate:altitude:horizontalAccuracy:verticalAccuracy:course:courseAccuracy:speed:speedAccuracy:timestamp:)
-func NewLocationWithCoordinateAltitudeHorizontalAccuracyVerticalAccuracyCourseCourseAccuracySpeedSpeedAccuracyTimestamp(coordinate CLLocationCoordinate2D, altitude CLLocationDistance, hAccuracy CLLocationAccuracy, vAccuracy CLLocationAccuracy, course CLLocationDirection, courseAccuracy CLLocationDirectionAccuracy, speed CLLocationSpeed, speedAccuracy CLLocationSpeedAccuracy, timestamp foundation.NSDate) CLLocation {
+func NewCLLocationWithCoordinateAltitudeHorizontalAccuracyVerticalAccuracyCourseCourseAccuracySpeedSpeedAccuracyTimestamp(coordinate CLLocationCoordinate2D, altitude CLLocationDistance, hAccuracy CLLocationAccuracy, vAccuracy CLLocationAccuracy, course CLLocationDirection, courseAccuracy CLLocationDirectionAccuracy, speed CLLocationSpeed, speedAccuracy CLLocationSpeedAccuracy, timestamp foundation.NSDate) CLLocation {
 	instance := getCLLocationClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoordinate:altitude:horizontalAccuracy:verticalAccuracy:course:courseAccuracy:speed:speedAccuracy:timestamp:"), coordinate, altitude, hAccuracy, vAccuracy, course, courseAccuracy, speed, speedAccuracy, timestamp)
 	return CLLocationFromID(rv)
 }
 
+// Deprecated: Use [NewCLLocationWithCoordinateAltitudeHorizontalAccuracyVerticalAccuracyCourseCourseAccuracySpeedSpeedAccuracyTimestamp] instead.
+//
+//go:fix inline
+func NewLocationWithCoordinateAltitudeHorizontalAccuracyVerticalAccuracyCourseCourseAccuracySpeedSpeedAccuracyTimestamp(coordinate CLLocationCoordinate2D, altitude CLLocationDistance, hAccuracy CLLocationAccuracy, vAccuracy CLLocationAccuracy, course CLLocationDirection, courseAccuracy CLLocationDirectionAccuracy, speed CLLocationSpeed, speedAccuracy CLLocationSpeedAccuracy, timestamp foundation.NSDate) CLLocation {
+	return NewCLLocationWithCoordinateAltitudeHorizontalAccuracyVerticalAccuracyCourseCourseAccuracySpeedSpeedAccuracyTimestamp(coordinate, altitude, hAccuracy, vAccuracy, course, courseAccuracy, speed, speedAccuracy, timestamp)
+}
+
 // See: https://developer.apple.com/documentation/CoreLocation/CLLocation/init(coordinate:altitude:horizontalAccuracy:verticalAccuracy:course:courseAccuracy:speed:speedAccuracy:timestamp:sourceInfo:)
-func NewLocationWithCoordinateAltitudeHorizontalAccuracyVerticalAccuracyCourseCourseAccuracySpeedSpeedAccuracyTimestampSourceInfo(coordinate CLLocationCoordinate2D, altitude CLLocationDistance, hAccuracy CLLocationAccuracy, vAccuracy CLLocationAccuracy, course CLLocationDirection, courseAccuracy CLLocationDirectionAccuracy, speed CLLocationSpeed, speedAccuracy CLLocationSpeedAccuracy, timestamp foundation.NSDate, sourceInfo ICLLocationSourceInformation) CLLocation {
+func NewCLLocationWithCoordinateAltitudeHorizontalAccuracyVerticalAccuracyCourseCourseAccuracySpeedSpeedAccuracyTimestampSourceInfo(coordinate CLLocationCoordinate2D, altitude CLLocationDistance, hAccuracy CLLocationAccuracy, vAccuracy CLLocationAccuracy, course CLLocationDirection, courseAccuracy CLLocationDirectionAccuracy, speed CLLocationSpeed, speedAccuracy CLLocationSpeedAccuracy, timestamp foundation.NSDate, sourceInfo ICLLocationSourceInformation) CLLocation {
 	instance := getCLLocationClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoordinate:altitude:horizontalAccuracy:verticalAccuracy:course:courseAccuracy:speed:speedAccuracy:timestamp:sourceInfo:"), coordinate, altitude, hAccuracy, vAccuracy, course, courseAccuracy, speed, speedAccuracy, timestamp, sourceInfo)
 	return CLLocationFromID(rv)
+}
+
+// Deprecated: Use [NewCLLocationWithCoordinateAltitudeHorizontalAccuracyVerticalAccuracyCourseCourseAccuracySpeedSpeedAccuracyTimestampSourceInfo] instead.
+//
+//go:fix inline
+func NewLocationWithCoordinateAltitudeHorizontalAccuracyVerticalAccuracyCourseCourseAccuracySpeedSpeedAccuracyTimestampSourceInfo(coordinate CLLocationCoordinate2D, altitude CLLocationDistance, hAccuracy CLLocationAccuracy, vAccuracy CLLocationAccuracy, course CLLocationDirection, courseAccuracy CLLocationDirectionAccuracy, speed CLLocationSpeed, speedAccuracy CLLocationSpeedAccuracy, timestamp foundation.NSDate, sourceInfo ICLLocationSourceInformation) CLLocation {
+	return NewCLLocationWithCoordinateAltitudeHorizontalAccuracyVerticalAccuracyCourseCourseAccuracySpeedSpeedAccuracyTimestampSourceInfo(coordinate, altitude, hAccuracy, vAccuracy, course, courseAccuracy, speed, speedAccuracy, timestamp, sourceInfo)
 }
 
 // Creates a location object with the specified coordinate, altitude, and
@@ -324,10 +352,17 @@ func NewLocationWithCoordinateAltitudeHorizontalAccuracyVerticalAccuracyCourseCo
 // user’s intended destination.
 //
 // See: https://developer.apple.com/documentation/CoreLocation/CLLocation/init(coordinate:altitude:horizontalAccuracy:verticalAccuracy:course:speed:timestamp:)
-func NewLocationWithCoordinateAltitudeHorizontalAccuracyVerticalAccuracyCourseSpeedTimestamp(coordinate CLLocationCoordinate2D, altitude CLLocationDistance, hAccuracy CLLocationAccuracy, vAccuracy CLLocationAccuracy, course CLLocationDirection, speed CLLocationSpeed, timestamp foundation.NSDate) CLLocation {
+func NewCLLocationWithCoordinateAltitudeHorizontalAccuracyVerticalAccuracyCourseSpeedTimestamp(coordinate CLLocationCoordinate2D, altitude CLLocationDistance, hAccuracy CLLocationAccuracy, vAccuracy CLLocationAccuracy, course CLLocationDirection, speed CLLocationSpeed, timestamp foundation.NSDate) CLLocation {
 	instance := getCLLocationClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoordinate:altitude:horizontalAccuracy:verticalAccuracy:course:speed:timestamp:"), coordinate, altitude, hAccuracy, vAccuracy, course, speed, timestamp)
 	return CLLocationFromID(rv)
+}
+
+// Deprecated: Use [NewCLLocationWithCoordinateAltitudeHorizontalAccuracyVerticalAccuracyCourseSpeedTimestamp] instead.
+//
+//go:fix inline
+func NewLocationWithCoordinateAltitudeHorizontalAccuracyVerticalAccuracyCourseSpeedTimestamp(coordinate CLLocationCoordinate2D, altitude CLLocationDistance, hAccuracy CLLocationAccuracy, vAccuracy CLLocationAccuracy, course CLLocationDirection, speed CLLocationSpeed, timestamp foundation.NSDate) CLLocation {
+	return NewCLLocationWithCoordinateAltitudeHorizontalAccuracyVerticalAccuracyCourseSpeedTimestamp(coordinate, altitude, hAccuracy, vAccuracy, course, speed, timestamp)
 }
 
 // Creates a location object with the specified coordinate and altitude
@@ -366,10 +401,17 @@ func NewLocationWithCoordinateAltitudeHorizontalAccuracyVerticalAccuracyCourseSp
 // the speed and course values to `-1`.
 //
 // See: https://developer.apple.com/documentation/CoreLocation/CLLocation/init(coordinate:altitude:horizontalAccuracy:verticalAccuracy:timestamp:)
-func NewLocationWithCoordinateAltitudeHorizontalAccuracyVerticalAccuracyTimestamp(coordinate CLLocationCoordinate2D, altitude CLLocationDistance, hAccuracy CLLocationAccuracy, vAccuracy CLLocationAccuracy, timestamp foundation.NSDate) CLLocation {
+func NewCLLocationWithCoordinateAltitudeHorizontalAccuracyVerticalAccuracyTimestamp(coordinate CLLocationCoordinate2D, altitude CLLocationDistance, hAccuracy CLLocationAccuracy, vAccuracy CLLocationAccuracy, timestamp foundation.NSDate) CLLocation {
 	instance := getCLLocationClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoordinate:altitude:horizontalAccuracy:verticalAccuracy:timestamp:"), coordinate, altitude, hAccuracy, vAccuracy, timestamp)
 	return CLLocationFromID(rv)
+}
+
+// Deprecated: Use [NewCLLocationWithCoordinateAltitudeHorizontalAccuracyVerticalAccuracyTimestamp] instead.
+//
+//go:fix inline
+func NewLocationWithCoordinateAltitudeHorizontalAccuracyVerticalAccuracyTimestamp(coordinate CLLocationCoordinate2D, altitude CLLocationDistance, hAccuracy CLLocationAccuracy, vAccuracy CLLocationAccuracy, timestamp foundation.NSDate) CLLocation {
+	return NewCLLocationWithCoordinateAltitudeHorizontalAccuracyVerticalAccuracyTimestamp(coordinate, altitude, hAccuracy, vAccuracy, timestamp)
 }
 
 // Creates a location object with the specified latitude and longitude.
@@ -401,10 +443,17 @@ func NewLocationWithCoordinateAltitudeHorizontalAccuracyVerticalAccuracyTimestam
 // which the returned object was created.
 //
 // See: https://developer.apple.com/documentation/CoreLocation/CLLocation/init(latitude:longitude:)
-func NewLocationWithLatitudeLongitude(latitude CLLocationDegrees, longitude CLLocationDegrees) CLLocation {
+func NewCLLocationWithLatitudeLongitude(latitude CLLocationDegrees, longitude CLLocationDegrees) CLLocation {
 	instance := getCLLocationClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithLatitude:longitude:"), latitude, longitude)
 	return CLLocationFromID(rv)
+}
+
+// Deprecated: Use [NewCLLocationWithLatitudeLongitude] instead.
+//
+//go:fix inline
+func NewLocationWithLatitudeLongitude(latitude CLLocationDegrees, longitude CLLocationDegrees) CLLocation {
+	return NewCLLocationWithLatitudeLongitude(latitude, longitude)
 }
 
 // Creates a location object with the specified latitude and longitude.

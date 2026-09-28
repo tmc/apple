@@ -134,6 +134,13 @@ func NewNSEntityMigrationPolicy() NSEntityMigrationPolicy {
 	return rv
 }
 
+// Deprecated: Use [NewNSEntityMigrationPolicy] instead.
+//
+//go:fix inline
+func NewEntityMigrationPolicy() NSEntityMigrationPolicy {
+	return NewNSEntityMigrationPolicy()
+}
+
 // Sets up state information before the start of a given entity mapping.
 //
 // mapping: The mapping object in use.

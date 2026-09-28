@@ -110,11 +110,25 @@ func NewMLMultiArrayConstraint() MLMultiArrayConstraint {
 	return rv
 }
 
+// Deprecated: Use [NewMLMultiArrayConstraint] instead.
+//
+//go:fix inline
+func NewMultiArrayConstraint() MLMultiArrayConstraint {
+	return NewMLMultiArrayConstraint()
+}
+
 // See: https://developer.apple.com/documentation/CoreML/MLMultiArrayConstraint/init(coder:)
-func NewMultiArrayConstraintWithCoder(coder foundation.INSCoder) MLMultiArrayConstraint {
+func NewMLMultiArrayConstraintWithCoder(coder foundation.INSCoder) MLMultiArrayConstraint {
 	instance := getMLMultiArrayConstraintClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return MLMultiArrayConstraintFromID(rv)
+}
+
+// Deprecated: Use [NewMLMultiArrayConstraintWithCoder] instead.
+//
+//go:fix inline
+func NewMultiArrayConstraintWithCoder(coder foundation.INSCoder) MLMultiArrayConstraint {
+	return NewMLMultiArrayConstraintWithCoder(coder)
 }
 
 // See: https://developer.apple.com/documentation/CoreML/MLMultiArrayConstraint/init(coder:)

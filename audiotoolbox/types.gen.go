@@ -459,61 +459,31 @@ type AURenderCallbackStruct struct {
 	InputProcRefCon unsafe.Pointer
 }
 
-// AURenderEvent
-type AURenderEvent struct {
-	// storage holds the record exactly as the C compiler lays it out. Its
-	// members are reached through the accessors below, which slice it at
-	// their measured offsets.
-	//
-	// The members cannot be ordinary Go fields: Go would place at least one
-	// of them somewhere other than where C measured it, and every member
-	// after that one would move with it.
+// AURenderEvent is a C union type.
+type AURenderEvent [74]uint32
 
-	// A storage array alone has alignment 1. This zero-length array carries
-	// the alignment C measured without contributing any size, so an
-	// embedding record places this one where C does.
-	_       [0]uint32
-	storage [296]byte
+// Head returns the union interpreted as *AURenderEventHeader.
+// The returned pointer aliases the receiver's memory.
+func (u *AURenderEvent) Head() *AURenderEventHeader {
+	return (*AURenderEventHeader)(unsafe.Pointer(u))
 }
 
-// Head returns the Head field from the record's packed storage.
-func (s *AURenderEvent) Head() AURenderEventHeader {
-	return *(*AURenderEventHeader)(unsafe.Pointer(&s.storage[0]))
+// Parameter returns the union interpreted as *AUParameterEvent.
+// The returned pointer aliases the receiver's memory.
+func (u *AURenderEvent) Parameter() *AUParameterEvent {
+	return (*AUParameterEvent)(unsafe.Pointer(u))
 }
 
-// SetHead updates the Head field in the record's packed storage.
-func (s *AURenderEvent) SetHead(v AURenderEventHeader) {
-	*(*AURenderEventHeader)(unsafe.Pointer(&s.storage[0])) = v
+// MIDI returns the union interpreted as *AUMIDIEvent.
+// The returned pointer aliases the receiver's memory.
+func (u *AURenderEvent) MIDI() *AUMIDIEvent {
+	return (*AUMIDIEvent)(unsafe.Pointer(u))
 }
 
-// Parameter returns the Parameter field from the record's packed storage.
-func (s *AURenderEvent) Parameter() AUParameterEvent {
-	return *(*AUParameterEvent)(unsafe.Pointer(&s.storage[0]))
-}
-
-// SetParameter updates the Parameter field in the record's packed storage.
-func (s *AURenderEvent) SetParameter(v AUParameterEvent) {
-	*(*AUParameterEvent)(unsafe.Pointer(&s.storage[0])) = v
-}
-
-// MIDI returns the MIDI field from the record's packed storage.
-func (s *AURenderEvent) MIDI() AUMIDIEvent {
-	return *(*AUMIDIEvent)(unsafe.Pointer(&s.storage[0]))
-}
-
-// SetMIDI updates the MIDI field in the record's packed storage.
-func (s *AURenderEvent) SetMIDI(v AUMIDIEvent) {
-	*(*AUMIDIEvent)(unsafe.Pointer(&s.storage[0])) = v
-}
-
-// MIDIEventsList returns the MIDIEventsList field from the record's packed storage.
-func (s *AURenderEvent) MIDIEventsList() AUMIDIEventList {
-	return *(*AUMIDIEventList)(unsafe.Pointer(&s.storage[0]))
-}
-
-// SetMIDIEventsList updates the MIDIEventsList field in the record's packed storage.
-func (s *AURenderEvent) SetMIDIEventsList(v AUMIDIEventList) {
-	*(*AUMIDIEventList)(unsafe.Pointer(&s.storage[0])) = v
+// MIDIEventsList returns the union interpreted as *AUMIDIEventList.
+// The returned pointer aliases the receiver's memory.
+func (u *AURenderEvent) MIDIEventsList() *AUMIDIEventList {
+	return (*AUMIDIEventList)(unsafe.Pointer(u))
 }
 
 // AURenderEventHeader - The common header for a render event.

@@ -160,6 +160,13 @@ func NewCIImageProcessorKernel() CIImageProcessorKernel {
 	return rv
 }
 
+// Deprecated: Use [NewCIImageProcessorKernel] instead.
+//
+//go:fix inline
+func NewImageProcessorKernel() CIImageProcessorKernel {
+	return NewCIImageProcessorKernel()
+}
+
 // Call this method on your Core Image Processor Kernel subclass to create a
 // new image of the specified extent.
 //

@@ -101,25 +101,53 @@ func NewMPSImageStatisticsMean() MPSImageStatisticsMean {
 	return rv
 }
 
+// Deprecated: Use [NewMPSImageStatisticsMean] instead.
+//
+//go:fix inline
+func NewImageStatisticsMean() MPSImageStatisticsMean {
+	return NewMPSImageStatisticsMean()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
-func NewImageStatisticsMeanWithCoder(aDecoder foundation.INSCoder) MPSImageStatisticsMean {
+func NewMPSImageStatisticsMeanWithCoder(aDecoder foundation.INSCoder) MPSImageStatisticsMean {
 	instance := getMPSImageStatisticsMeanClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), aDecoder)
 	return MPSImageStatisticsMeanFromID(rv)
 }
 
+// Deprecated: Use [NewMPSImageStatisticsMeanWithCoder] instead.
+//
+//go:fix inline
+func NewImageStatisticsMeanWithCoder(aDecoder foundation.INSCoder) MPSImageStatisticsMean {
+	return NewMPSImageStatisticsMeanWithCoder(aDecoder)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSImageStatisticsMean/init(coder:device:)
-func NewImageStatisticsMeanWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSImageStatisticsMean {
+func NewMPSImageStatisticsMeanWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSImageStatisticsMean {
 	instance := getMPSImageStatisticsMeanClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:device:"), aDecoder, device)
 	return MPSImageStatisticsMeanFromID(rv)
 }
 
+// Deprecated: Use [NewMPSImageStatisticsMeanWithCoderDevice] instead.
+//
+//go:fix inline
+func NewImageStatisticsMeanWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSImageStatisticsMean {
+	return NewMPSImageStatisticsMeanWithCoderDevice(aDecoder, device)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSImageStatisticsMean/init(device:)
-func NewImageStatisticsMeanWithDevice(device metal.MTLDevice) MPSImageStatisticsMean {
+func NewMPSImageStatisticsMeanWithDevice(device metal.MTLDevice) MPSImageStatisticsMean {
 	instance := getMPSImageStatisticsMeanClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:"), device)
 	return MPSImageStatisticsMeanFromID(rv)
+}
+
+// Deprecated: Use [NewMPSImageStatisticsMeanWithDevice] instead.
+//
+//go:fix inline
+func NewImageStatisticsMeanWithDevice(device metal.MTLDevice) MPSImageStatisticsMean {
+	return NewMPSImageStatisticsMeanWithDevice(device)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSImageStatisticsMean/clipRectSource

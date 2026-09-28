@@ -106,6 +106,13 @@ func NewNSSymbolRotateEffect() NSSymbolRotateEffect {
 	return rv
 }
 
+// Deprecated: Use [NewNSSymbolRotateEffect] instead.
+//
+//go:fix inline
+func NewSymbolRotateEffect() NSSymbolRotateEffect {
+	return NewNSSymbolRotateEffect()
+}
+
 // Returns a copy of the effect that animates incrementally, by layer.
 //
 // See: https://developer.apple.com/documentation/Symbols/NSSymbolRotateEffect/effectWithByLayer

@@ -146,25 +146,53 @@ func NewMPSMatrixBatchNormalization() MPSMatrixBatchNormalization {
 	return rv
 }
 
+// Deprecated: Use [NewMPSMatrixBatchNormalization] instead.
+//
+//go:fix inline
+func NewMatrixBatchNormalization() MPSMatrixBatchNormalization {
+	return NewMPSMatrixBatchNormalization()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
-func NewMatrixBatchNormalizationWithCoder(aDecoder foundation.INSCoder) MPSMatrixBatchNormalization {
+func NewMPSMatrixBatchNormalizationWithCoder(aDecoder foundation.INSCoder) MPSMatrixBatchNormalization {
 	instance := getMPSMatrixBatchNormalizationClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), aDecoder)
 	return MPSMatrixBatchNormalizationFromID(rv)
 }
 
+// Deprecated: Use [NewMPSMatrixBatchNormalizationWithCoder] instead.
+//
+//go:fix inline
+func NewMatrixBatchNormalizationWithCoder(aDecoder foundation.INSCoder) MPSMatrixBatchNormalization {
+	return NewMPSMatrixBatchNormalizationWithCoder(aDecoder)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSMatrixBatchNormalization/init(coder:device:)
-func NewMatrixBatchNormalizationWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSMatrixBatchNormalization {
+func NewMPSMatrixBatchNormalizationWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSMatrixBatchNormalization {
 	instance := getMPSMatrixBatchNormalizationClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:device:"), aDecoder, device)
 	return MPSMatrixBatchNormalizationFromID(rv)
 }
 
+// Deprecated: Use [NewMPSMatrixBatchNormalizationWithCoderDevice] instead.
+//
+//go:fix inline
+func NewMatrixBatchNormalizationWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSMatrixBatchNormalization {
+	return NewMPSMatrixBatchNormalizationWithCoderDevice(aDecoder, device)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSMatrixBatchNormalization/init(device:)
-func NewMatrixBatchNormalizationWithDevice(device metal.MTLDevice) MPSMatrixBatchNormalization {
+func NewMPSMatrixBatchNormalizationWithDevice(device metal.MTLDevice) MPSMatrixBatchNormalization {
 	instance := getMPSMatrixBatchNormalizationClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:"), device)
 	return MPSMatrixBatchNormalizationFromID(rv)
+}
+
+// Deprecated: Use [NewMPSMatrixBatchNormalizationWithDevice] instead.
+//
+//go:fix inline
+func NewMatrixBatchNormalizationWithDevice(device metal.MTLDevice) MPSMatrixBatchNormalization {
+	return NewMPSMatrixBatchNormalizationWithDevice(device)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSMatrixBatchNormalization/encode(commandBuffer:inputMatrix:meanVector:varianceVector:gammaVector:betaVector:resultMatrix:)

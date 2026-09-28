@@ -6,6 +6,7 @@ import (
 	"sync"
 
 	"github.com/tmc/apple/objc"
+	"github.com/tmc/apple/objectivec"
 )
 
 // The class instance for the [CBMutableService] class.
@@ -58,6 +59,11 @@ func (cc CBMutableServiceClass) Alloc() CBMutableService {
 //
 //   - [CBMutableService.InitWithTypePrimary]: Creates a newly initialized mutable service specified by UUID and service type.
 //
+// # Managing a Mutable Service
+//
+//   - [CBMutableService.SetCharacteristics]: A list of characteristics of a service.
+//   - [CBMutableService.SetIncludedServices]: A list of included services.
+//
 // See: https://developer.apple.com/documentation/CoreBluetooth/CBMutableService
 type CBMutableService struct {
 	CBService
@@ -79,6 +85,11 @@ func CBMutableServiceFromID(id objc.ID) CBMutableService {
 //
 //   - [ICBMutableService.InitWithTypePrimary]: Creates a newly initialized mutable service specified by UUID and service type.
 //
+// # Managing a Mutable Service
+//
+//   - [ICBMutableService.SetCharacteristics]: A list of characteristics of a service.
+//   - [ICBMutableService.SetIncludedServices]: A list of included services.
+//
 // See: https://developer.apple.com/documentation/CoreBluetooth/CBMutableService
 type ICBMutableService interface {
 	ICBService
@@ -87,6 +98,13 @@ type ICBMutableService interface {
 
 	// Creates a newly initialized mutable service specified by UUID and service type.
 	InitWithTypePrimary(UUID ICBUUID, isPrimary bool) CBMutableService
+
+	// Topic: Managing a Mutable Service
+
+	// A list of characteristics of a service.
+	SetCharacteristics(value []CBCharacteristic)
+	// A list of included services.
+	SetIncludedServices(value []CBService)
 }
 
 // Init initializes the instance.
@@ -157,4 +175,18 @@ func NewCBMutableServiceWithTypePrimary(UUID ICBUUID, isPrimary bool) CBMutableS
 func (c CBMutableService) InitWithTypePrimary(UUID ICBUUID, isPrimary bool) CBMutableService {
 	rv := objc.Send[CBMutableService](c.ID, objc.Sel("initWithType:primary:"), UUID, isPrimary)
 	return rv
+}
+
+// SetCharacteristics sets the characteristics property. The superclass provides its getter.
+//
+// See: https://developer.apple.com/documentation/CoreBluetooth/CBMutableService/characteristics
+func (c CBMutableService) SetCharacteristics(value []CBCharacteristic) {
+	objc.Send[struct{}](c.ID, objc.Sel("setCharacteristics:"), objectivec.IObjectSliceToNSArray(value))
+}
+
+// SetIncludedServices sets the includedServices property. The superclass provides its getter.
+//
+// See: https://developer.apple.com/documentation/CoreBluetooth/CBMutableService/includedServices
+func (c CBMutableService) SetIncludedServices(value []CBService) {
+	objc.Send[struct{}](c.ID, objc.Sel("setIncludedServices:"), objectivec.IObjectSliceToNSArray(value))
 }

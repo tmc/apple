@@ -85,16 +85,37 @@ func NewMPSNNMultiplicationNode() MPSNNMultiplicationNode {
 	return rv
 }
 
+// Deprecated: Use [NewMPSNNMultiplicationNode] instead.
+//
+//go:fix inline
+func NewMultiplicationNode() MPSNNMultiplicationNode {
+	return NewMPSNNMultiplicationNode()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNBinaryArithmeticNode/init(leftSource:rightSource:)
-func NewMultiplicationNodeWithLeftSourceRightSource(left IMPSNNImageNode, right IMPSNNImageNode) MPSNNMultiplicationNode {
+func NewMPSNNMultiplicationNodeWithLeftSourceRightSource(left IMPSNNImageNode, right IMPSNNImageNode) MPSNNMultiplicationNode {
 	instance := getMPSNNMultiplicationNodeClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithLeftSource:rightSource:"), left, right)
 	return MPSNNMultiplicationNodeFromID(rv)
 }
 
+// Deprecated: Use [NewMPSNNMultiplicationNodeWithLeftSourceRightSource] instead.
+//
+//go:fix inline
+func NewMultiplicationNodeWithLeftSourceRightSource(left IMPSNNImageNode, right IMPSNNImageNode) MPSNNMultiplicationNode {
+	return NewMPSNNMultiplicationNodeWithLeftSourceRightSource(left, right)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNBinaryArithmeticNode/init(sources:)
-func NewMultiplicationNodeWithSources(sourceNodes []MPSNNImageNode) MPSNNMultiplicationNode {
+func NewMPSNNMultiplicationNodeWithSources(sourceNodes []MPSNNImageNode) MPSNNMultiplicationNode {
 	instance := getMPSNNMultiplicationNodeClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithSources:"), objectivec.IObjectSliceToNSArray(sourceNodes))
 	return MPSNNMultiplicationNodeFromID(rv)
+}
+
+// Deprecated: Use [NewMPSNNMultiplicationNodeWithSources] instead.
+//
+//go:fix inline
+func NewMultiplicationNodeWithSources(sourceNodes []MPSNNImageNode) MPSNNMultiplicationNode {
+	return NewMPSNNMultiplicationNodeWithSources(sourceNodes)
 }

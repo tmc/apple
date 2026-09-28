@@ -154,6 +154,13 @@ func NewMTLArrayType() MTLArrayType {
 	return rv
 }
 
+// Deprecated: Use [NewMTLArrayType] instead.
+//
+//go:fix inline
+func NewArrayType() MTLArrayType {
+	return NewMTLArrayType()
+}
+
 // Provides a description of the underlying type when an array holds other
 // arrays as its elements.
 //

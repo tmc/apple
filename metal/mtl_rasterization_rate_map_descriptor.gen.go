@@ -154,6 +154,13 @@ func NewMTLRasterizationRateMapDescriptor() MTLRasterizationRateMapDescriptor {
 	return rv
 }
 
+// Deprecated: Use [NewMTLRasterizationRateMapDescriptor] instead.
+//
+//go:fix inline
+func NewRasterizationRateMapDescriptor() MTLRasterizationRateMapDescriptor {
+	return NewMTLRasterizationRateMapDescriptor()
+}
+
 // Returns the layer description for a layer in the rate map.
 //
 // layerIndex: The entry to return.

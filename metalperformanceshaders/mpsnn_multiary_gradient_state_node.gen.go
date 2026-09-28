@@ -79,3 +79,10 @@ func NewMPSNNMultiaryGradientStateNode() MPSNNMultiaryGradientStateNode {
 	rv := objc.Send[MPSNNMultiaryGradientStateNode](objc.ID(class.class), objc.Sel("new"))
 	return rv
 }
+
+// Deprecated: Use [NewMPSNNMultiaryGradientStateNode] instead.
+//
+//go:fix inline
+func NewMultiaryGradientStateNode() MPSNNMultiaryGradientStateNode {
+	return NewMPSNNMultiaryGradientStateNode()
+}

@@ -84,6 +84,54 @@ func registerSymbol(dst *uintptr, errDst *error, handle uintptr, name, introduce
 	*errDst = nil
 }
 
+// SymbolAddress returns the address of name in Network, whether or not
+// this package generated a binding for it.
+//
+// What is generated is bounded by what is documented, and for a private
+// framework that is whatever a manifest happened to enumerate. The dylib
+// usually exports far more. Without this, a symbol nobody wrote down is
+// unreachable from a package that has already loaded the image holding it, and
+// the generated surface becomes a ceiling instead of a floor.
+//
+// The lookup is scoped to this framework's handle, not RTLD_DEFAULT, so a
+// symbol some other loaded image exports is not reported as this one's.
+func SymbolAddress(name string) (uintptr, error) {
+	if frameworkHandle == 0 {
+		return 0, fmt.Errorf("Network: symbol %s unavailable because the framework could not be loaded", name)
+	}
+	sym, err := purego.Dlsym(frameworkHandle, name)
+	if err != nil || sym == 0 {
+		return 0, missingSymbolError(name, "", err)
+	}
+	return sym, nil
+}
+
+// BindFunc binds the Network symbol name into fptr, which must be a
+// pointer to a func variable.
+//
+// The caller supplies the signature, and nothing checks it. A dylib records no
+// argument count or types for a C symbol, so a wrong signature here is not a
+// type error: it is the wrong number of machine words moved on a live stack,
+// and the failure surfaces somewhere else entirely. Prefer a generated binding,
+// whose signature carries recorded evidence, and reach for this only for a
+// symbol that has none.
+// purego.RegisterFunc panics on a signature it cannot lower; that is recovered
+// and returned, because an escape hatch that takes down the process on a
+// mistyped experiment is not one anybody can experiment with.
+func BindFunc(fptr any, name string) (err error) {
+	sym, err := SymbolAddress(name)
+	if err != nil {
+		return err
+	}
+	defer func() {
+		if r := recover(); r != nil {
+			err = fmt.Errorf("Network: bind symbol %s: %v", name, r)
+		}
+	}()
+	purego.RegisterFunc(fptr, sym)
+	return nil
+}
+
 type networkAsyncBlockKey struct {
 	owner  objc.ID
 	setter string
@@ -177,7 +225,9 @@ func NWParametersCreatePlainTCP(configureTCP NWParametersConfigureProtocolBlock)
 var _nWAdvertiseDescriptorCopyTXTRecordObject func(advertise_descriptor NWAdvertiseDescriptor) NWTXTRecord
 var _nWAdvertiseDescriptorCopyTXTRecordObjectErr error
 
-func tryNWAdvertiseDescriptorCopyTXTRecordObject(advertise_descriptor NWAdvertiseDescriptor) (NWTXTRecord, error) {
+// TryNWAdvertiseDescriptorCopyTXTRecordObject is like [NWAdvertiseDescriptorCopyTXTRecordObject] but returns an error
+// instead of panicking if nw_advertise_descriptor_copy_txt_record_object is unavailable at run time.
+func TryNWAdvertiseDescriptorCopyTXTRecordObject(advertise_descriptor NWAdvertiseDescriptor) (NWTXTRecord, error) {
 	if _nWAdvertiseDescriptorCopyTXTRecordObject == nil {
 		return *new(NWTXTRecord), symbolCallError("nw_advertise_descriptor_copy_txt_record_object", "10.15", _nWAdvertiseDescriptorCopyTXTRecordObjectErr)
 	}
@@ -186,9 +236,12 @@ func tryNWAdvertiseDescriptorCopyTXTRecordObject(advertise_descriptor NWAdvertis
 
 // NWAdvertiseDescriptorCopyTXTRecordObject accesses the TXT record to advertise with the service.
 //
+// It panics if nw_advertise_descriptor_copy_txt_record_object is unavailable at run time;
+// use [TryNWAdvertiseDescriptorCopyTXTRecordObject] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_advertise_descriptor_copy_txt_record_object(_:)
 func NWAdvertiseDescriptorCopyTXTRecordObject(advertise_descriptor NWAdvertiseDescriptor) NWTXTRecord {
-	result, callErr := tryNWAdvertiseDescriptorCopyTXTRecordObject(advertise_descriptor)
+	result, callErr := TryNWAdvertiseDescriptorCopyTXTRecordObject(advertise_descriptor)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -198,7 +251,9 @@ func NWAdvertiseDescriptorCopyTXTRecordObject(advertise_descriptor NWAdvertiseDe
 var _nWAdvertiseDescriptorCreateApplicationService func(application_service_name string) NWAdvertiseDescriptor
 var _nWAdvertiseDescriptorCreateApplicationServiceErr error
 
-func tryNWAdvertiseDescriptorCreateApplicationService(application_service_name string) (NWAdvertiseDescriptor, error) {
+// TryNWAdvertiseDescriptorCreateApplicationService is like [NWAdvertiseDescriptorCreateApplicationService] but returns an error
+// instead of panicking if nw_advertise_descriptor_create_application_service is unavailable at run time.
+func TryNWAdvertiseDescriptorCreateApplicationService(application_service_name string) (NWAdvertiseDescriptor, error) {
 	if _nWAdvertiseDescriptorCreateApplicationService == nil {
 		return *new(NWAdvertiseDescriptor), symbolCallError("nw_advertise_descriptor_create_application_service", "13.0", _nWAdvertiseDescriptorCreateApplicationServiceErr)
 	}
@@ -207,9 +262,12 @@ func tryNWAdvertiseDescriptorCreateApplicationService(application_service_name s
 
 // NWAdvertiseDescriptorCreateApplicationService.
 //
+// It panics if nw_advertise_descriptor_create_application_service is unavailable at run time;
+// use [TryNWAdvertiseDescriptorCreateApplicationService] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_advertise_descriptor_create_application_service(_:)
 func NWAdvertiseDescriptorCreateApplicationService(application_service_name string) NWAdvertiseDescriptor {
-	result, callErr := tryNWAdvertiseDescriptorCreateApplicationService(application_service_name)
+	result, callErr := TryNWAdvertiseDescriptorCreateApplicationService(application_service_name)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -219,7 +277,9 @@ func NWAdvertiseDescriptorCreateApplicationService(application_service_name stri
 var _nWAdvertiseDescriptorCreateBonjourService func(name string, type_ string, domain string) NWAdvertiseDescriptor
 var _nWAdvertiseDescriptorCreateBonjourServiceErr error
 
-func tryNWAdvertiseDescriptorCreateBonjourService(name string, type_ string, domain string) (NWAdvertiseDescriptor, error) {
+// TryNWAdvertiseDescriptorCreateBonjourService is like [NWAdvertiseDescriptorCreateBonjourService] but returns an error
+// instead of panicking if nw_advertise_descriptor_create_bonjour_service is unavailable at run time.
+func TryNWAdvertiseDescriptorCreateBonjourService(name string, type_ string, domain string) (NWAdvertiseDescriptor, error) {
 	if _nWAdvertiseDescriptorCreateBonjourService == nil {
 		return *new(NWAdvertiseDescriptor), symbolCallError("nw_advertise_descriptor_create_bonjour_service", "10.14", _nWAdvertiseDescriptorCreateBonjourServiceErr)
 	}
@@ -228,9 +288,12 @@ func tryNWAdvertiseDescriptorCreateBonjourService(name string, type_ string, dom
 
 // NWAdvertiseDescriptorCreateBonjourService initializes a Bonjour service to advertise.
 //
+// It panics if nw_advertise_descriptor_create_bonjour_service is unavailable at run time;
+// use [TryNWAdvertiseDescriptorCreateBonjourService] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_advertise_descriptor_create_bonjour_service(_:_:_:)
 func NWAdvertiseDescriptorCreateBonjourService(name string, type_ string, domain string) NWAdvertiseDescriptor {
-	result, callErr := tryNWAdvertiseDescriptorCreateBonjourService(name, type_, domain)
+	result, callErr := TryNWAdvertiseDescriptorCreateBonjourService(name, type_, domain)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -240,7 +303,9 @@ func NWAdvertiseDescriptorCreateBonjourService(name string, type_ string, domain
 var _nWAdvertiseDescriptorGetApplicationServiceName func(advertise_descriptor NWAdvertiseDescriptor) *byte
 var _nWAdvertiseDescriptorGetApplicationServiceNameErr error
 
-func tryNWAdvertiseDescriptorGetApplicationServiceName(advertise_descriptor NWAdvertiseDescriptor) (*byte, error) {
+// TryNWAdvertiseDescriptorGetApplicationServiceName is like [NWAdvertiseDescriptorGetApplicationServiceName] but returns an error
+// instead of panicking if nw_advertise_descriptor_get_application_service_name is unavailable at run time.
+func TryNWAdvertiseDescriptorGetApplicationServiceName(advertise_descriptor NWAdvertiseDescriptor) (*byte, error) {
 	if _nWAdvertiseDescriptorGetApplicationServiceName == nil {
 		return nil, symbolCallError("nw_advertise_descriptor_get_application_service_name", "13.0", _nWAdvertiseDescriptorGetApplicationServiceNameErr)
 	}
@@ -249,9 +314,12 @@ func tryNWAdvertiseDescriptorGetApplicationServiceName(advertise_descriptor NWAd
 
 // NWAdvertiseDescriptorGetApplicationServiceName.
 //
+// It panics if nw_advertise_descriptor_get_application_service_name is unavailable at run time;
+// use [TryNWAdvertiseDescriptorGetApplicationServiceName] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_advertise_descriptor_get_application_service_name(_:)
 func NWAdvertiseDescriptorGetApplicationServiceName(advertise_descriptor NWAdvertiseDescriptor) *byte {
-	result, callErr := tryNWAdvertiseDescriptorGetApplicationServiceName(advertise_descriptor)
+	result, callErr := TryNWAdvertiseDescriptorGetApplicationServiceName(advertise_descriptor)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -261,7 +329,9 @@ func NWAdvertiseDescriptorGetApplicationServiceName(advertise_descriptor NWAdver
 var _nWAdvertiseDescriptorGetNoAutoRename func(advertise_descriptor NWAdvertiseDescriptor) bool
 var _nWAdvertiseDescriptorGetNoAutoRenameErr error
 
-func tryNWAdvertiseDescriptorGetNoAutoRename(advertise_descriptor NWAdvertiseDescriptor) (bool, error) {
+// TryNWAdvertiseDescriptorGetNoAutoRename is like [NWAdvertiseDescriptorGetNoAutoRename] but returns an error
+// instead of panicking if nw_advertise_descriptor_get_no_auto_rename is unavailable at run time.
+func TryNWAdvertiseDescriptorGetNoAutoRename(advertise_descriptor NWAdvertiseDescriptor) (bool, error) {
 	if _nWAdvertiseDescriptorGetNoAutoRename == nil {
 		return false, symbolCallError("nw_advertise_descriptor_get_no_auto_rename", "10.14", _nWAdvertiseDescriptorGetNoAutoRenameErr)
 	}
@@ -270,9 +340,12 @@ func tryNWAdvertiseDescriptorGetNoAutoRename(advertise_descriptor NWAdvertiseDes
 
 // NWAdvertiseDescriptorGetNoAutoRename checks whether the service prohibits automatic renaming in the event of a name conflict.
 //
+// It panics if nw_advertise_descriptor_get_no_auto_rename is unavailable at run time;
+// use [TryNWAdvertiseDescriptorGetNoAutoRename] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_advertise_descriptor_get_no_auto_rename(_:)
 func NWAdvertiseDescriptorGetNoAutoRename(advertise_descriptor NWAdvertiseDescriptor) bool {
-	result, callErr := tryNWAdvertiseDescriptorGetNoAutoRename(advertise_descriptor)
+	result, callErr := TryNWAdvertiseDescriptorGetNoAutoRename(advertise_descriptor)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -282,7 +355,9 @@ func NWAdvertiseDescriptorGetNoAutoRename(advertise_descriptor NWAdvertiseDescri
 var _nWAdvertiseDescriptorSetNoAutoRename func(advertise_descriptor NWAdvertiseDescriptor, no_auto_rename bool)
 var _nWAdvertiseDescriptorSetNoAutoRenameErr error
 
-func tryNWAdvertiseDescriptorSetNoAutoRename(advertise_descriptor NWAdvertiseDescriptor, no_auto_rename bool) error {
+// TryNWAdvertiseDescriptorSetNoAutoRename is like [NWAdvertiseDescriptorSetNoAutoRename] but returns an error
+// instead of panicking if nw_advertise_descriptor_set_no_auto_rename is unavailable at run time.
+func TryNWAdvertiseDescriptorSetNoAutoRename(advertise_descriptor NWAdvertiseDescriptor, no_auto_rename bool) error {
 	if _nWAdvertiseDescriptorSetNoAutoRename == nil {
 		return symbolCallError("nw_advertise_descriptor_set_no_auto_rename", "10.14", _nWAdvertiseDescriptorSetNoAutoRenameErr)
 	}
@@ -292,9 +367,12 @@ func tryNWAdvertiseDescriptorSetNoAutoRename(advertise_descriptor NWAdvertiseDes
 
 // NWAdvertiseDescriptorSetNoAutoRename sets a Boolean to indicate whether the service prohibits automatic renaming in the event of a name conflict.
 //
+// It panics if nw_advertise_descriptor_set_no_auto_rename is unavailable at run time;
+// use [TryNWAdvertiseDescriptorSetNoAutoRename] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_advertise_descriptor_set_no_auto_rename(_:_:)
 func NWAdvertiseDescriptorSetNoAutoRename(advertise_descriptor NWAdvertiseDescriptor, no_auto_rename bool) {
-	if callErr := tryNWAdvertiseDescriptorSetNoAutoRename(advertise_descriptor, no_auto_rename); callErr != nil {
+	if callErr := TryNWAdvertiseDescriptorSetNoAutoRename(advertise_descriptor, no_auto_rename); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -302,7 +380,9 @@ func NWAdvertiseDescriptorSetNoAutoRename(advertise_descriptor NWAdvertiseDescri
 var _nWAdvertiseDescriptorSetTXTRecord func(advertise_descriptor NWAdvertiseDescriptor, txt_record unsafe.Pointer, txt_length uintptr)
 var _nWAdvertiseDescriptorSetTXTRecordErr error
 
-func tryNWAdvertiseDescriptorSetTXTRecord(advertise_descriptor NWAdvertiseDescriptor, txt_record unsafe.Pointer, txt_length uintptr) error {
+// TryNWAdvertiseDescriptorSetTXTRecord is like [NWAdvertiseDescriptorSetTXTRecord] but returns an error
+// instead of panicking if nw_advertise_descriptor_set_txt_record is unavailable at run time.
+func TryNWAdvertiseDescriptorSetTXTRecord(advertise_descriptor NWAdvertiseDescriptor, txt_record unsafe.Pointer, txt_length uintptr) error {
 	if _nWAdvertiseDescriptorSetTXTRecord == nil {
 		return symbolCallError("nw_advertise_descriptor_set_txt_record", "10.14", _nWAdvertiseDescriptorSetTXTRecordErr)
 	}
@@ -312,9 +392,12 @@ func tryNWAdvertiseDescriptorSetTXTRecord(advertise_descriptor NWAdvertiseDescri
 
 // NWAdvertiseDescriptorSetTXTRecord sets the TXT record as a raw buffer to advertise with the service.
 //
+// It panics if nw_advertise_descriptor_set_txt_record is unavailable at run time;
+// use [TryNWAdvertiseDescriptorSetTXTRecord] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_advertise_descriptor_set_txt_record(_:_:_:)
 func NWAdvertiseDescriptorSetTXTRecord(advertise_descriptor NWAdvertiseDescriptor, txt_record unsafe.Pointer, txt_length uintptr) {
-	if callErr := tryNWAdvertiseDescriptorSetTXTRecord(advertise_descriptor, txt_record, txt_length); callErr != nil {
+	if callErr := TryNWAdvertiseDescriptorSetTXTRecord(advertise_descriptor, txt_record, txt_length); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -322,7 +405,9 @@ func NWAdvertiseDescriptorSetTXTRecord(advertise_descriptor NWAdvertiseDescripto
 var _nWAdvertiseDescriptorSetTXTRecordObject func(advertise_descriptor NWAdvertiseDescriptor, txt_record NWTXTRecord)
 var _nWAdvertiseDescriptorSetTXTRecordObjectErr error
 
-func tryNWAdvertiseDescriptorSetTXTRecordObject(advertise_descriptor NWAdvertiseDescriptor, txt_record NWTXTRecord) error {
+// TryNWAdvertiseDescriptorSetTXTRecordObject is like [NWAdvertiseDescriptorSetTXTRecordObject] but returns an error
+// instead of panicking if nw_advertise_descriptor_set_txt_record_object is unavailable at run time.
+func TryNWAdvertiseDescriptorSetTXTRecordObject(advertise_descriptor NWAdvertiseDescriptor, txt_record NWTXTRecord) error {
 	if _nWAdvertiseDescriptorSetTXTRecordObject == nil {
 		return symbolCallError("nw_advertise_descriptor_set_txt_record_object", "10.15", _nWAdvertiseDescriptorSetTXTRecordObjectErr)
 	}
@@ -332,9 +417,12 @@ func tryNWAdvertiseDescriptorSetTXTRecordObject(advertise_descriptor NWAdvertise
 
 // NWAdvertiseDescriptorSetTXTRecordObject sets the TXT record to advertise with the service.
 //
+// It panics if nw_advertise_descriptor_set_txt_record_object is unavailable at run time;
+// use [TryNWAdvertiseDescriptorSetTXTRecordObject] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_advertise_descriptor_set_txt_record_object(_:_:)
 func NWAdvertiseDescriptorSetTXTRecordObject(advertise_descriptor NWAdvertiseDescriptor, txt_record NWTXTRecord) {
-	if callErr := tryNWAdvertiseDescriptorSetTXTRecordObject(advertise_descriptor, txt_record); callErr != nil {
+	if callErr := TryNWAdvertiseDescriptorSetTXTRecordObject(advertise_descriptor, txt_record); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -342,7 +430,9 @@ func NWAdvertiseDescriptorSetTXTRecordObject(advertise_descriptor NWAdvertiseDes
 var _nWBrowseDescriptorCreateApplicationService func(application_service_name string) NWBrowseDescriptor
 var _nWBrowseDescriptorCreateApplicationServiceErr error
 
-func tryNWBrowseDescriptorCreateApplicationService(application_service_name string) (NWBrowseDescriptor, error) {
+// TryNWBrowseDescriptorCreateApplicationService is like [NWBrowseDescriptorCreateApplicationService] but returns an error
+// instead of panicking if nw_browse_descriptor_create_application_service is unavailable at run time.
+func TryNWBrowseDescriptorCreateApplicationService(application_service_name string) (NWBrowseDescriptor, error) {
 	if _nWBrowseDescriptorCreateApplicationService == nil {
 		return *new(NWBrowseDescriptor), symbolCallError("nw_browse_descriptor_create_application_service", "13.0", _nWBrowseDescriptorCreateApplicationServiceErr)
 	}
@@ -351,9 +441,12 @@ func tryNWBrowseDescriptorCreateApplicationService(application_service_name stri
 
 // NWBrowseDescriptorCreateApplicationService.
 //
+// It panics if nw_browse_descriptor_create_application_service is unavailable at run time;
+// use [TryNWBrowseDescriptorCreateApplicationService] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_browse_descriptor_create_application_service(_:)
 func NWBrowseDescriptorCreateApplicationService(application_service_name string) NWBrowseDescriptor {
-	result, callErr := tryNWBrowseDescriptorCreateApplicationService(application_service_name)
+	result, callErr := TryNWBrowseDescriptorCreateApplicationService(application_service_name)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -363,7 +456,9 @@ func NWBrowseDescriptorCreateApplicationService(application_service_name string)
 var _nWBrowseDescriptorCreateBonjourService func(type_ string, domain string) NWBrowseDescriptor
 var _nWBrowseDescriptorCreateBonjourServiceErr error
 
-func tryNWBrowseDescriptorCreateBonjourService(type_ string, domain string) (NWBrowseDescriptor, error) {
+// TryNWBrowseDescriptorCreateBonjourService is like [NWBrowseDescriptorCreateBonjourService] but returns an error
+// instead of panicking if nw_browse_descriptor_create_bonjour_service is unavailable at run time.
+func TryNWBrowseDescriptorCreateBonjourService(type_ string, domain string) (NWBrowseDescriptor, error) {
 	if _nWBrowseDescriptorCreateBonjourService == nil {
 		return *new(NWBrowseDescriptor), symbolCallError("nw_browse_descriptor_create_bonjour_service", "10.15", _nWBrowseDescriptorCreateBonjourServiceErr)
 	}
@@ -372,9 +467,12 @@ func tryNWBrowseDescriptorCreateBonjourService(type_ string, domain string) (NWB
 
 // NWBrowseDescriptorCreateBonjourService initializes a service descriptor used to discover a Bonjour service.
 //
+// It panics if nw_browse_descriptor_create_bonjour_service is unavailable at run time;
+// use [TryNWBrowseDescriptorCreateBonjourService] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_browse_descriptor_create_bonjour_service(_:_:)
 func NWBrowseDescriptorCreateBonjourService(type_ string, domain string) NWBrowseDescriptor {
-	result, callErr := tryNWBrowseDescriptorCreateBonjourService(type_, domain)
+	result, callErr := TryNWBrowseDescriptorCreateBonjourService(type_, domain)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -384,7 +482,9 @@ func NWBrowseDescriptorCreateBonjourService(type_ string, domain string) NWBrows
 var _nWBrowseDescriptorGetApplicationServiceName func(descriptor NWBrowseDescriptor) *byte
 var _nWBrowseDescriptorGetApplicationServiceNameErr error
 
-func tryNWBrowseDescriptorGetApplicationServiceName(descriptor NWBrowseDescriptor) (*byte, error) {
+// TryNWBrowseDescriptorGetApplicationServiceName is like [NWBrowseDescriptorGetApplicationServiceName] but returns an error
+// instead of panicking if nw_browse_descriptor_get_application_service_name is unavailable at run time.
+func TryNWBrowseDescriptorGetApplicationServiceName(descriptor NWBrowseDescriptor) (*byte, error) {
 	if _nWBrowseDescriptorGetApplicationServiceName == nil {
 		return nil, symbolCallError("nw_browse_descriptor_get_application_service_name", "13.0", _nWBrowseDescriptorGetApplicationServiceNameErr)
 	}
@@ -393,9 +493,12 @@ func tryNWBrowseDescriptorGetApplicationServiceName(descriptor NWBrowseDescripto
 
 // NWBrowseDescriptorGetApplicationServiceName.
 //
+// It panics if nw_browse_descriptor_get_application_service_name is unavailable at run time;
+// use [TryNWBrowseDescriptorGetApplicationServiceName] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_browse_descriptor_get_application_service_name(_:)
 func NWBrowseDescriptorGetApplicationServiceName(descriptor NWBrowseDescriptor) *byte {
-	result, callErr := tryNWBrowseDescriptorGetApplicationServiceName(descriptor)
+	result, callErr := TryNWBrowseDescriptorGetApplicationServiceName(descriptor)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -405,7 +508,9 @@ func NWBrowseDescriptorGetApplicationServiceName(descriptor NWBrowseDescriptor) 
 var _nWBrowseDescriptorGetBonjourServiceDomain func(descriptor NWBrowseDescriptor) *byte
 var _nWBrowseDescriptorGetBonjourServiceDomainErr error
 
-func tryNWBrowseDescriptorGetBonjourServiceDomain(descriptor NWBrowseDescriptor) (*byte, error) {
+// TryNWBrowseDescriptorGetBonjourServiceDomain is like [NWBrowseDescriptorGetBonjourServiceDomain] but returns an error
+// instead of panicking if nw_browse_descriptor_get_bonjour_service_domain is unavailable at run time.
+func TryNWBrowseDescriptorGetBonjourServiceDomain(descriptor NWBrowseDescriptor) (*byte, error) {
 	if _nWBrowseDescriptorGetBonjourServiceDomain == nil {
 		return nil, symbolCallError("nw_browse_descriptor_get_bonjour_service_domain", "10.15", _nWBrowseDescriptorGetBonjourServiceDomainErr)
 	}
@@ -414,9 +519,12 @@ func tryNWBrowseDescriptorGetBonjourServiceDomain(descriptor NWBrowseDescriptor)
 
 // NWBrowseDescriptorGetBonjourServiceDomain accesses the Bonjour service domain set on a browse descriptor.
 //
+// It panics if nw_browse_descriptor_get_bonjour_service_domain is unavailable at run time;
+// use [TryNWBrowseDescriptorGetBonjourServiceDomain] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_browse_descriptor_get_bonjour_service_domain(_:)
 func NWBrowseDescriptorGetBonjourServiceDomain(descriptor NWBrowseDescriptor) *byte {
-	result, callErr := tryNWBrowseDescriptorGetBonjourServiceDomain(descriptor)
+	result, callErr := TryNWBrowseDescriptorGetBonjourServiceDomain(descriptor)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -426,7 +534,9 @@ func NWBrowseDescriptorGetBonjourServiceDomain(descriptor NWBrowseDescriptor) *b
 var _nWBrowseDescriptorGetBonjourServiceType func(descriptor NWBrowseDescriptor) *byte
 var _nWBrowseDescriptorGetBonjourServiceTypeErr error
 
-func tryNWBrowseDescriptorGetBonjourServiceType(descriptor NWBrowseDescriptor) (*byte, error) {
+// TryNWBrowseDescriptorGetBonjourServiceType is like [NWBrowseDescriptorGetBonjourServiceType] but returns an error
+// instead of panicking if nw_browse_descriptor_get_bonjour_service_type is unavailable at run time.
+func TryNWBrowseDescriptorGetBonjourServiceType(descriptor NWBrowseDescriptor) (*byte, error) {
 	if _nWBrowseDescriptorGetBonjourServiceType == nil {
 		return nil, symbolCallError("nw_browse_descriptor_get_bonjour_service_type", "10.15", _nWBrowseDescriptorGetBonjourServiceTypeErr)
 	}
@@ -435,9 +545,12 @@ func tryNWBrowseDescriptorGetBonjourServiceType(descriptor NWBrowseDescriptor) (
 
 // NWBrowseDescriptorGetBonjourServiceType accesses the Bonjour service type set on a browse descriptor.
 //
+// It panics if nw_browse_descriptor_get_bonjour_service_type is unavailable at run time;
+// use [TryNWBrowseDescriptorGetBonjourServiceType] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_browse_descriptor_get_bonjour_service_type(_:)
 func NWBrowseDescriptorGetBonjourServiceType(descriptor NWBrowseDescriptor) *byte {
-	result, callErr := tryNWBrowseDescriptorGetBonjourServiceType(descriptor)
+	result, callErr := TryNWBrowseDescriptorGetBonjourServiceType(descriptor)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -447,7 +560,9 @@ func NWBrowseDescriptorGetBonjourServiceType(descriptor NWBrowseDescriptor) *byt
 var _nWBrowseDescriptorGetIncludeTXTRecord func(descriptor NWBrowseDescriptor) bool
 var _nWBrowseDescriptorGetIncludeTXTRecordErr error
 
-func tryNWBrowseDescriptorGetIncludeTXTRecord(descriptor NWBrowseDescriptor) (bool, error) {
+// TryNWBrowseDescriptorGetIncludeTXTRecord is like [NWBrowseDescriptorGetIncludeTXTRecord] but returns an error
+// instead of panicking if nw_browse_descriptor_get_include_txt_record is unavailable at run time.
+func TryNWBrowseDescriptorGetIncludeTXTRecord(descriptor NWBrowseDescriptor) (bool, error) {
 	if _nWBrowseDescriptorGetIncludeTXTRecord == nil {
 		return false, symbolCallError("nw_browse_descriptor_get_include_txt_record", "10.15", _nWBrowseDescriptorGetIncludeTXTRecordErr)
 	}
@@ -456,9 +571,12 @@ func tryNWBrowseDescriptorGetIncludeTXTRecord(descriptor NWBrowseDescriptor) (bo
 
 // NWBrowseDescriptorGetIncludeTXTRecord checks if the browse descriptor requires including associated TXT records with all results.
 //
+// It panics if nw_browse_descriptor_get_include_txt_record is unavailable at run time;
+// use [TryNWBrowseDescriptorGetIncludeTXTRecord] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_browse_descriptor_get_include_txt_record(_:)
 func NWBrowseDescriptorGetIncludeTXTRecord(descriptor NWBrowseDescriptor) bool {
-	result, callErr := tryNWBrowseDescriptorGetIncludeTXTRecord(descriptor)
+	result, callErr := TryNWBrowseDescriptorGetIncludeTXTRecord(descriptor)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -468,7 +586,9 @@ func NWBrowseDescriptorGetIncludeTXTRecord(descriptor NWBrowseDescriptor) bool {
 var _nWBrowseDescriptorSetIncludeTXTRecord func(descriptor NWBrowseDescriptor, include_txt_record bool)
 var _nWBrowseDescriptorSetIncludeTXTRecordErr error
 
-func tryNWBrowseDescriptorSetIncludeTXTRecord(descriptor NWBrowseDescriptor, include_txt_record bool) error {
+// TryNWBrowseDescriptorSetIncludeTXTRecord is like [NWBrowseDescriptorSetIncludeTXTRecord] but returns an error
+// instead of panicking if nw_browse_descriptor_set_include_txt_record is unavailable at run time.
+func TryNWBrowseDescriptorSetIncludeTXTRecord(descriptor NWBrowseDescriptor, include_txt_record bool) error {
 	if _nWBrowseDescriptorSetIncludeTXTRecord == nil {
 		return symbolCallError("nw_browse_descriptor_set_include_txt_record", "10.15", _nWBrowseDescriptorSetIncludeTXTRecordErr)
 	}
@@ -478,9 +598,12 @@ func tryNWBrowseDescriptorSetIncludeTXTRecord(descriptor NWBrowseDescriptor, inc
 
 // NWBrowseDescriptorSetIncludeTXTRecord requires including associated TXT records with all results generated for this service descriptor.
 //
+// It panics if nw_browse_descriptor_set_include_txt_record is unavailable at run time;
+// use [TryNWBrowseDescriptorSetIncludeTXTRecord] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_browse_descriptor_set_include_txt_record(_:_:)
 func NWBrowseDescriptorSetIncludeTXTRecord(descriptor NWBrowseDescriptor, include_txt_record bool) {
-	if callErr := tryNWBrowseDescriptorSetIncludeTXTRecord(descriptor, include_txt_record); callErr != nil {
+	if callErr := TryNWBrowseDescriptorSetIncludeTXTRecord(descriptor, include_txt_record); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -488,7 +611,9 @@ func NWBrowseDescriptorSetIncludeTXTRecord(descriptor NWBrowseDescriptor, includ
 var _nWBrowseResultCopyEndpoint func(result NWBrowseResult) NWEndpoint
 var _nWBrowseResultCopyEndpointErr error
 
-func tryNWBrowseResultCopyEndpoint(result NWBrowseResult) (NWEndpoint, error) {
+// TryNWBrowseResultCopyEndpoint is like [NWBrowseResultCopyEndpoint] but returns an error
+// instead of panicking if nw_browse_result_copy_endpoint is unavailable at run time.
+func TryNWBrowseResultCopyEndpoint(result NWBrowseResult) (NWEndpoint, error) {
 	if _nWBrowseResultCopyEndpoint == nil {
 		return NWEndpoint{}, symbolCallError("nw_browse_result_copy_endpoint", "10.15", _nWBrowseResultCopyEndpointErr)
 	}
@@ -497,9 +622,12 @@ func tryNWBrowseResultCopyEndpoint(result NWBrowseResult) (NWEndpoint, error) {
 
 // NWBrowseResultCopyEndpoint the discovered service endpoint.
 //
+// It panics if nw_browse_result_copy_endpoint is unavailable at run time;
+// use [TryNWBrowseResultCopyEndpoint] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_browse_result_copy_endpoint(_:)
 func NWBrowseResultCopyEndpoint(result NWBrowseResult) NWEndpoint {
-	result0, callErr := tryNWBrowseResultCopyEndpoint(result)
+	result0, callErr := TryNWBrowseResultCopyEndpoint(result)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -509,7 +637,9 @@ func NWBrowseResultCopyEndpoint(result NWBrowseResult) NWEndpoint {
 var _nWBrowseResultCopyTXTRecordObject func(result NWBrowseResult) NWTXTRecord
 var _nWBrowseResultCopyTXTRecordObjectErr error
 
-func tryNWBrowseResultCopyTXTRecordObject(result NWBrowseResult) (NWTXTRecord, error) {
+// TryNWBrowseResultCopyTXTRecordObject is like [NWBrowseResultCopyTXTRecordObject] but returns an error
+// instead of panicking if nw_browse_result_copy_txt_record_object is unavailable at run time.
+func TryNWBrowseResultCopyTXTRecordObject(result NWBrowseResult) (NWTXTRecord, error) {
 	if _nWBrowseResultCopyTXTRecordObject == nil {
 		return *new(NWTXTRecord), symbolCallError("nw_browse_result_copy_txt_record_object", "10.15", _nWBrowseResultCopyTXTRecordObjectErr)
 	}
@@ -518,9 +648,12 @@ func tryNWBrowseResultCopyTXTRecordObject(result NWBrowseResult) (NWTXTRecord, e
 
 // NWBrowseResultCopyTXTRecordObject accesses the TXT record associated with a discovered service.
 //
+// It panics if nw_browse_result_copy_txt_record_object is unavailable at run time;
+// use [TryNWBrowseResultCopyTXTRecordObject] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_browse_result_copy_txt_record_object(_:)
 func NWBrowseResultCopyTXTRecordObject(result NWBrowseResult) NWTXTRecord {
-	result0, callErr := tryNWBrowseResultCopyTXTRecordObject(result)
+	result0, callErr := TryNWBrowseResultCopyTXTRecordObject(result)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -530,7 +663,9 @@ func NWBrowseResultCopyTXTRecordObject(result NWBrowseResult) NWTXTRecord {
 var _nWBrowseResultEnumerateInterfaces func(result NWBrowseResult, enumerator unsafe.Pointer)
 var _nWBrowseResultEnumerateInterfacesErr error
 
-func tryNWBrowseResultEnumerateInterfaces(result NWBrowseResult, enumerator NWBrowseResultEnumerateInterface) error {
+// TryNWBrowseResultEnumerateInterfaces is like [NWBrowseResultEnumerateInterfaces] but returns an error
+// instead of panicking if nw_browse_result_enumerate_interfaces is unavailable at run time.
+func TryNWBrowseResultEnumerateInterfaces(result NWBrowseResult, enumerator NWBrowseResultEnumerateInterface) error {
 	if _nWBrowseResultEnumerateInterfaces == nil {
 		return symbolCallError("nw_browse_result_enumerate_interfaces", "10.15", _nWBrowseResultEnumerateInterfacesErr)
 	}
@@ -543,9 +678,12 @@ func tryNWBrowseResultEnumerateInterfaces(result NWBrowseResult, enumerator NWBr
 
 // NWBrowseResultEnumerateInterfaces enumerates the list of interfaces on which the service was discovered.
 //
+// It panics if nw_browse_result_enumerate_interfaces is unavailable at run time;
+// use [TryNWBrowseResultEnumerateInterfaces] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_browse_result_enumerate_interfaces(_:_:)
 func NWBrowseResultEnumerateInterfaces(result NWBrowseResult, enumerator NWBrowseResultEnumerateInterface) {
-	if callErr := tryNWBrowseResultEnumerateInterfaces(result, enumerator); callErr != nil {
+	if callErr := TryNWBrowseResultEnumerateInterfaces(result, enumerator); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -553,7 +691,9 @@ func NWBrowseResultEnumerateInterfaces(result NWBrowseResult, enumerator NWBrows
 var _nWBrowseResultGetChanges func(old_result NWBrowseResult, new_result NWBrowseResult) NWBrowseResultChange
 var _nWBrowseResultGetChangesErr error
 
-func tryNWBrowseResultGetChanges(old_result NWBrowseResult, new_result NWBrowseResult) (NWBrowseResultChange, error) {
+// TryNWBrowseResultGetChanges is like [NWBrowseResultGetChanges] but returns an error
+// instead of panicking if nw_browse_result_get_changes is unavailable at run time.
+func TryNWBrowseResultGetChanges(old_result NWBrowseResult, new_result NWBrowseResult) (NWBrowseResultChange, error) {
 	if _nWBrowseResultGetChanges == nil {
 		return *new(NWBrowseResultChange), symbolCallError("nw_browse_result_get_changes", "10.15", _nWBrowseResultGetChangesErr)
 	}
@@ -562,9 +702,12 @@ func tryNWBrowseResultGetChanges(old_result NWBrowseResult, new_result NWBrowseR
 
 // NWBrowseResultGetChanges compares two discovered services and calculates changes between them.
 //
+// It panics if nw_browse_result_get_changes is unavailable at run time;
+// use [TryNWBrowseResultGetChanges] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_browse_result_get_changes(_:_:)
 func NWBrowseResultGetChanges(old_result NWBrowseResult, new_result NWBrowseResult) NWBrowseResultChange {
-	result, callErr := tryNWBrowseResultGetChanges(old_result, new_result)
+	result, callErr := TryNWBrowseResultGetChanges(old_result, new_result)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -574,7 +717,9 @@ func NWBrowseResultGetChanges(old_result NWBrowseResult, new_result NWBrowseResu
 var _nWBrowseResultGetInterfacesCount func(result NWBrowseResult) uintptr
 var _nWBrowseResultGetInterfacesCountErr error
 
-func tryNWBrowseResultGetInterfacesCount(result NWBrowseResult) (uintptr, error) {
+// TryNWBrowseResultGetInterfacesCount is like [NWBrowseResultGetInterfacesCount] but returns an error
+// instead of panicking if nw_browse_result_get_interfaces_count is unavailable at run time.
+func TryNWBrowseResultGetInterfacesCount(result NWBrowseResult) (uintptr, error) {
 	if _nWBrowseResultGetInterfacesCount == nil {
 		return 0, symbolCallError("nw_browse_result_get_interfaces_count", "10.15", _nWBrowseResultGetInterfacesCountErr)
 	}
@@ -583,9 +728,12 @@ func tryNWBrowseResultGetInterfacesCount(result NWBrowseResult) (uintptr, error)
 
 // NWBrowseResultGetInterfacesCount accesses the number of interfaces associated with a discovered service.
 //
+// It panics if nw_browse_result_get_interfaces_count is unavailable at run time;
+// use [TryNWBrowseResultGetInterfacesCount] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_browse_result_get_interfaces_count(_:)
 func NWBrowseResultGetInterfacesCount(result NWBrowseResult) uintptr {
-	result0, callErr := tryNWBrowseResultGetInterfacesCount(result)
+	result0, callErr := TryNWBrowseResultGetInterfacesCount(result)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -595,7 +743,9 @@ func NWBrowseResultGetInterfacesCount(result NWBrowseResult) uintptr {
 var _nWBrowserCancel func(browser NWBrowser)
 var _nWBrowserCancelErr error
 
-func tryNWBrowserCancel(browser NWBrowser) error {
+// TryNWBrowserCancel is like [NWBrowserCancel] but returns an error
+// instead of panicking if nw_browser_cancel is unavailable at run time.
+func TryNWBrowserCancel(browser NWBrowser) error {
 	if _nWBrowserCancel == nil {
 		return symbolCallError("nw_browser_cancel", "10.15", _nWBrowserCancelErr)
 	}
@@ -605,9 +755,12 @@ func tryNWBrowserCancel(browser NWBrowser) error {
 
 // NWBrowserCancel stops browsing for services.
 //
+// It panics if nw_browser_cancel is unavailable at run time;
+// use [TryNWBrowserCancel] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_browser_cancel(_:)
 func NWBrowserCancel(browser NWBrowser) {
-	if callErr := tryNWBrowserCancel(browser); callErr != nil {
+	if callErr := TryNWBrowserCancel(browser); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -615,7 +768,9 @@ func NWBrowserCancel(browser NWBrowser) {
 var _nWBrowserCopyBrowseDescriptor func(browser NWBrowser) NWBrowseDescriptor
 var _nWBrowserCopyBrowseDescriptorErr error
 
-func tryNWBrowserCopyBrowseDescriptor(browser NWBrowser) (NWBrowseDescriptor, error) {
+// TryNWBrowserCopyBrowseDescriptor is like [NWBrowserCopyBrowseDescriptor] but returns an error
+// instead of panicking if nw_browser_copy_browse_descriptor is unavailable at run time.
+func TryNWBrowserCopyBrowseDescriptor(browser NWBrowser) (NWBrowseDescriptor, error) {
 	if _nWBrowserCopyBrowseDescriptor == nil {
 		return *new(NWBrowseDescriptor), symbolCallError("nw_browser_copy_browse_descriptor", "10.15", _nWBrowserCopyBrowseDescriptorErr)
 	}
@@ -624,9 +779,12 @@ func tryNWBrowserCopyBrowseDescriptor(browser NWBrowser) (NWBrowseDescriptor, er
 
 // NWBrowserCopyBrowseDescriptor accesses the service descriptor with which the browser was created.
 //
+// It panics if nw_browser_copy_browse_descriptor is unavailable at run time;
+// use [TryNWBrowserCopyBrowseDescriptor] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_browser_copy_browse_descriptor(_:)
 func NWBrowserCopyBrowseDescriptor(browser NWBrowser) NWBrowseDescriptor {
-	result, callErr := tryNWBrowserCopyBrowseDescriptor(browser)
+	result, callErr := TryNWBrowserCopyBrowseDescriptor(browser)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -636,7 +794,9 @@ func NWBrowserCopyBrowseDescriptor(browser NWBrowser) NWBrowseDescriptor {
 var _nWBrowserCopyParameters func(browser NWBrowser) NWParameters
 var _nWBrowserCopyParametersErr error
 
-func tryNWBrowserCopyParameters(browser NWBrowser) (NWParameters, error) {
+// TryNWBrowserCopyParameters is like [NWBrowserCopyParameters] but returns an error
+// instead of panicking if nw_browser_copy_parameters is unavailable at run time.
+func TryNWBrowserCopyParameters(browser NWBrowser) (NWParameters, error) {
 	if _nWBrowserCopyParameters == nil {
 		return *new(NWParameters), symbolCallError("nw_browser_copy_parameters", "10.15", _nWBrowserCopyParametersErr)
 	}
@@ -645,9 +805,12 @@ func tryNWBrowserCopyParameters(browser NWBrowser) (NWParameters, error) {
 
 // NWBrowserCopyParameters accesses the parameters with which the browser was created.
 //
+// It panics if nw_browser_copy_parameters is unavailable at run time;
+// use [TryNWBrowserCopyParameters] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_browser_copy_parameters(_:)
 func NWBrowserCopyParameters(browser NWBrowser) NWParameters {
-	result, callErr := tryNWBrowserCopyParameters(browser)
+	result, callErr := TryNWBrowserCopyParameters(browser)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -657,7 +820,9 @@ func NWBrowserCopyParameters(browser NWBrowser) NWParameters {
 var _nWBrowserCreate func(descriptor NWBrowseDescriptor, parameters NWParameters) NWBrowser
 var _nWBrowserCreateErr error
 
-func tryNWBrowserCreate(descriptor NWBrowseDescriptor, parameters NWParameters) (NWBrowser, error) {
+// TryNWBrowserCreate is like [NWBrowserCreate] but returns an error
+// instead of panicking if nw_browser_create is unavailable at run time.
+func TryNWBrowserCreate(descriptor NWBrowseDescriptor, parameters NWParameters) (NWBrowser, error) {
 	if _nWBrowserCreate == nil {
 		return *new(NWBrowser), symbolCallError("nw_browser_create", "10.15", _nWBrowserCreateErr)
 	}
@@ -666,9 +831,12 @@ func tryNWBrowserCreate(descriptor NWBrowseDescriptor, parameters NWParameters) 
 
 // NWBrowserCreate initializes a browser with a type of service to discover.
 //
+// It panics if nw_browser_create is unavailable at run time;
+// use [TryNWBrowserCreate] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_browser_create(_:_:)
 func NWBrowserCreate(descriptor NWBrowseDescriptor, parameters NWParameters) NWBrowser {
-	result, callErr := tryNWBrowserCreate(descriptor, parameters)
+	result, callErr := TryNWBrowserCreate(descriptor, parameters)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -678,7 +846,9 @@ func NWBrowserCreate(descriptor NWBrowseDescriptor, parameters NWParameters) NWB
 var _nWBrowserSetBrowseResultsChangedHandler func(browser NWBrowser, handler unsafe.Pointer)
 var _nWBrowserSetBrowseResultsChangedHandlerErr error
 
-func tryNWBrowserSetBrowseResultsChangedHandler(browser NWBrowser, handler NWBrowserBrowseResultsChangedHandler) error {
+// TryNWBrowserSetBrowseResultsChangedHandler is like [NWBrowserSetBrowseResultsChangedHandler] but returns an error
+// instead of panicking if nw_browser_set_browse_results_changed_handler is unavailable at run time.
+func TryNWBrowserSetBrowseResultsChangedHandler(browser NWBrowser, handler NWBrowserBrowseResultsChangedHandler) error {
 	if _nWBrowserSetBrowseResultsChangedHandler == nil {
 		return symbolCallError("nw_browser_set_browse_results_changed_handler", "10.15", _nWBrowserSetBrowseResultsChangedHandlerErr)
 	}
@@ -693,9 +863,12 @@ func tryNWBrowserSetBrowseResultsChangedHandler(browser NWBrowser, handler NWBro
 
 // NWBrowserSetBrowseResultsChangedHandler sets the handler to receive updates about discovered services.
 //
+// It panics if nw_browser_set_browse_results_changed_handler is unavailable at run time;
+// use [TryNWBrowserSetBrowseResultsChangedHandler] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_browser_set_browse_results_changed_handler(_:_:)
 func NWBrowserSetBrowseResultsChangedHandler(browser NWBrowser, handler NWBrowserBrowseResultsChangedHandler) {
-	if callErr := tryNWBrowserSetBrowseResultsChangedHandler(browser, handler); callErr != nil {
+	if callErr := TryNWBrowserSetBrowseResultsChangedHandler(browser, handler); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -703,7 +876,9 @@ func NWBrowserSetBrowseResultsChangedHandler(browser NWBrowser, handler NWBrowse
 var _nWBrowserSetQueue func(browser NWBrowser, queue uintptr)
 var _nWBrowserSetQueueErr error
 
-func tryNWBrowserSetQueue(browser NWBrowser, queue dispatch.Queue) error {
+// TryNWBrowserSetQueue is like [NWBrowserSetQueue] but returns an error
+// instead of panicking if nw_browser_set_queue is unavailable at run time.
+func TryNWBrowserSetQueue(browser NWBrowser, queue dispatch.Queue) error {
 	if _nWBrowserSetQueue == nil {
 		return symbolCallError("nw_browser_set_queue", "10.15", _nWBrowserSetQueueErr)
 	}
@@ -713,9 +888,12 @@ func tryNWBrowserSetQueue(browser NWBrowser, queue dispatch.Queue) error {
 
 // NWBrowserSetQueue sets the queue on which all browser events will be delivered.
 //
+// It panics if nw_browser_set_queue is unavailable at run time;
+// use [TryNWBrowserSetQueue] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_browser_set_queue(_:_:)
 func NWBrowserSetQueue(browser NWBrowser, queue dispatch.Queue) {
-	if callErr := tryNWBrowserSetQueue(browser, queue); callErr != nil {
+	if callErr := TryNWBrowserSetQueue(browser, queue); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -723,7 +901,9 @@ func NWBrowserSetQueue(browser NWBrowser, queue dispatch.Queue) {
 var _nWBrowserSetStateChangedHandler func(browser NWBrowser, state_changed_handler unsafe.Pointer)
 var _nWBrowserSetStateChangedHandlerErr error
 
-func tryNWBrowserSetStateChangedHandler(browser NWBrowser, state_changed_handler NWBrowserStateChangedHandler) error {
+// TryNWBrowserSetStateChangedHandler is like [NWBrowserSetStateChangedHandler] but returns an error
+// instead of panicking if nw_browser_set_state_changed_handler is unavailable at run time.
+func TryNWBrowserSetStateChangedHandler(browser NWBrowser, state_changed_handler NWBrowserStateChangedHandler) error {
 	if _nWBrowserSetStateChangedHandler == nil {
 		return symbolCallError("nw_browser_set_state_changed_handler", "10.15", _nWBrowserSetStateChangedHandlerErr)
 	}
@@ -738,9 +918,12 @@ func tryNWBrowserSetStateChangedHandler(browser NWBrowser, state_changed_handler
 
 // NWBrowserSetStateChangedHandler sets a handler to receive browser state updates.
 //
+// It panics if nw_browser_set_state_changed_handler is unavailable at run time;
+// use [TryNWBrowserSetStateChangedHandler] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_browser_set_state_changed_handler(_:_:)
 func NWBrowserSetStateChangedHandler(browser NWBrowser, state_changed_handler NWBrowserStateChangedHandler) {
-	if callErr := tryNWBrowserSetStateChangedHandler(browser, state_changed_handler); callErr != nil {
+	if callErr := TryNWBrowserSetStateChangedHandler(browser, state_changed_handler); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -748,7 +931,9 @@ func NWBrowserSetStateChangedHandler(browser NWBrowser, state_changed_handler NW
 var _nWBrowserStart func(browser NWBrowser)
 var _nWBrowserStartErr error
 
-func tryNWBrowserStart(browser NWBrowser) error {
+// TryNWBrowserStart is like [NWBrowserStart] but returns an error
+// instead of panicking if nw_browser_start is unavailable at run time.
+func TryNWBrowserStart(browser NWBrowser) error {
 	if _nWBrowserStart == nil {
 		return symbolCallError("nw_browser_start", "10.15", _nWBrowserStartErr)
 	}
@@ -758,9 +943,12 @@ func tryNWBrowserStart(browser NWBrowser) error {
 
 // NWBrowserStart starts browsing for services.
 //
+// It panics if nw_browser_start is unavailable at run time;
+// use [TryNWBrowserStart] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_browser_start(_:)
 func NWBrowserStart(browser NWBrowser) {
-	if callErr := tryNWBrowserStart(browser); callErr != nil {
+	if callErr := TryNWBrowserStart(browser); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -768,7 +956,9 @@ func NWBrowserStart(browser NWBrowser) {
 var _nWConnectionAccessEstablishmentReport func(connection NWConnection, queue uintptr, access_block unsafe.Pointer)
 var _nWConnectionAccessEstablishmentReportErr error
 
-func tryNWConnectionAccessEstablishmentReport(connection NWConnection, queue dispatch.Queue, access_block NWEstablishmentReportAccessBlock) error {
+// TryNWConnectionAccessEstablishmentReport is like [NWConnectionAccessEstablishmentReport] but returns an error
+// instead of panicking if nw_connection_access_establishment_report is unavailable at run time.
+func TryNWConnectionAccessEstablishmentReport(connection NWConnection, queue dispatch.Queue, access_block NWEstablishmentReportAccessBlock) error {
 	if _nWConnectionAccessEstablishmentReport == nil {
 		return symbolCallError("nw_connection_access_establishment_report", "10.15", _nWConnectionAccessEstablishmentReportErr)
 	}
@@ -781,9 +971,12 @@ func tryNWConnectionAccessEstablishmentReport(connection NWConnection, queue dis
 
 // NWConnectionAccessEstablishmentReport requests a copy of the connection’s establishment report once the connection is in the ready state.
 //
+// It panics if nw_connection_access_establishment_report is unavailable at run time;
+// use [TryNWConnectionAccessEstablishmentReport] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_connection_access_establishment_report(_:_:_:)
 func NWConnectionAccessEstablishmentReport(connection NWConnection, queue dispatch.Queue, access_block NWEstablishmentReportAccessBlock) {
-	if callErr := tryNWConnectionAccessEstablishmentReport(connection, queue, access_block); callErr != nil {
+	if callErr := TryNWConnectionAccessEstablishmentReport(connection, queue, access_block); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -791,7 +984,9 @@ func NWConnectionAccessEstablishmentReport(connection NWConnection, queue dispat
 var _nWConnectionBatch func(connection NWConnection, batch_block unsafe.Pointer)
 var _nWConnectionBatchErr error
 
-func tryNWConnectionBatch(connection NWConnection, batch_block unsafe.Pointer) error {
+// TryNWConnectionBatch is like [NWConnectionBatch] but returns an error
+// instead of panicking if nw_connection_batch is unavailable at run time.
+func TryNWConnectionBatch(connection NWConnection, batch_block unsafe.Pointer) error {
 	if _nWConnectionBatch == nil {
 		return symbolCallError("nw_connection_batch", "10.14", _nWConnectionBatchErr)
 	}
@@ -801,9 +996,12 @@ func tryNWConnectionBatch(connection NWConnection, batch_block unsafe.Pointer) e
 
 // NWConnectionBatch defines a block in which calls to send and receive are processed as a batch to improve performance.
 //
+// It panics if nw_connection_batch is unavailable at run time;
+// use [TryNWConnectionBatch] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_connection_batch(_:_:)
 func NWConnectionBatch(connection NWConnection, batch_block unsafe.Pointer) {
-	if callErr := tryNWConnectionBatch(connection, batch_block); callErr != nil {
+	if callErr := TryNWConnectionBatch(connection, batch_block); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -811,7 +1009,9 @@ func NWConnectionBatch(connection NWConnection, batch_block unsafe.Pointer) {
 var _nWConnectionCancel func(connection NWConnection)
 var _nWConnectionCancelErr error
 
-func tryNWConnectionCancel(connection NWConnection) error {
+// TryNWConnectionCancel is like [NWConnectionCancel] but returns an error
+// instead of panicking if nw_connection_cancel is unavailable at run time.
+func TryNWConnectionCancel(connection NWConnection) error {
 	if _nWConnectionCancel == nil {
 		return symbolCallError("nw_connection_cancel", "10.14", _nWConnectionCancelErr)
 	}
@@ -821,9 +1021,12 @@ func tryNWConnectionCancel(connection NWConnection) error {
 
 // NWConnectionCancel cancels the connection and gracefully disconnects any established network protocols.
 //
+// It panics if nw_connection_cancel is unavailable at run time;
+// use [TryNWConnectionCancel] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_connection_cancel(_:)
 func NWConnectionCancel(connection NWConnection) {
-	if callErr := tryNWConnectionCancel(connection); callErr != nil {
+	if callErr := TryNWConnectionCancel(connection); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -831,7 +1034,9 @@ func NWConnectionCancel(connection NWConnection) {
 var _nWConnectionCancelCurrentEndpoint func(connection NWConnection)
 var _nWConnectionCancelCurrentEndpointErr error
 
-func tryNWConnectionCancelCurrentEndpoint(connection NWConnection) error {
+// TryNWConnectionCancelCurrentEndpoint is like [NWConnectionCancelCurrentEndpoint] but returns an error
+// instead of panicking if nw_connection_cancel_current_endpoint is unavailable at run time.
+func TryNWConnectionCancelCurrentEndpoint(connection NWConnection) error {
 	if _nWConnectionCancelCurrentEndpoint == nil {
 		return symbolCallError("nw_connection_cancel_current_endpoint", "10.14", _nWConnectionCancelCurrentEndpointErr)
 	}
@@ -841,9 +1046,12 @@ func tryNWConnectionCancelCurrentEndpoint(connection NWConnection) error {
 
 // NWConnectionCancelCurrentEndpoint causes the current endpoint to be rejected, allowing the connection to try another resolved address.
 //
+// It panics if nw_connection_cancel_current_endpoint is unavailable at run time;
+// use [TryNWConnectionCancelCurrentEndpoint] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_connection_cancel_current_endpoint(_:)
 func NWConnectionCancelCurrentEndpoint(connection NWConnection) {
-	if callErr := tryNWConnectionCancelCurrentEndpoint(connection); callErr != nil {
+	if callErr := TryNWConnectionCancelCurrentEndpoint(connection); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -851,7 +1059,9 @@ func NWConnectionCancelCurrentEndpoint(connection NWConnection) {
 var _nWConnectionCopyCurrentPath func(connection NWConnection) NWPath
 var _nWConnectionCopyCurrentPathErr error
 
-func tryNWConnectionCopyCurrentPath(connection NWConnection) (NWPath, error) {
+// TryNWConnectionCopyCurrentPath is like [NWConnectionCopyCurrentPath] but returns an error
+// instead of panicking if nw_connection_copy_current_path is unavailable at run time.
+func TryNWConnectionCopyCurrentPath(connection NWConnection) (NWPath, error) {
 	if _nWConnectionCopyCurrentPath == nil {
 		return NWPath{}, symbolCallError("nw_connection_copy_current_path", "10.14", _nWConnectionCopyCurrentPathErr)
 	}
@@ -860,9 +1070,12 @@ func tryNWConnectionCopyCurrentPath(connection NWConnection) (NWPath, error) {
 
 // NWConnectionCopyCurrentPath accesses the network path the connection is using.
 //
+// It panics if nw_connection_copy_current_path is unavailable at run time;
+// use [TryNWConnectionCopyCurrentPath] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_connection_copy_current_path(_:)
 func NWConnectionCopyCurrentPath(connection NWConnection) NWPath {
-	result, callErr := tryNWConnectionCopyCurrentPath(connection)
+	result, callErr := TryNWConnectionCopyCurrentPath(connection)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -872,7 +1085,9 @@ func NWConnectionCopyCurrentPath(connection NWConnection) NWPath {
 var _nWConnectionCopyDescription func(connection NWConnection) *byte
 var _nWConnectionCopyDescriptionErr error
 
-func tryNWConnectionCopyDescription(connection NWConnection) (*byte, error) {
+// TryNWConnectionCopyDescription is like [NWConnectionCopyDescription] but returns an error
+// instead of panicking if nw_connection_copy_description is unavailable at run time.
+func TryNWConnectionCopyDescription(connection NWConnection) (*byte, error) {
 	if _nWConnectionCopyDescription == nil {
 		return nil, symbolCallError("nw_connection_copy_description", "10.14", _nWConnectionCopyDescriptionErr)
 	}
@@ -881,9 +1096,12 @@ func tryNWConnectionCopyDescription(connection NWConnection) (*byte, error) {
 
 // NWConnectionCopyDescription copies the description of the connection as a string.
 //
+// It panics if nw_connection_copy_description is unavailable at run time;
+// use [TryNWConnectionCopyDescription] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_connection_copy_description(_:)
 func NWConnectionCopyDescription(connection NWConnection) *byte {
-	result, callErr := tryNWConnectionCopyDescription(connection)
+	result, callErr := TryNWConnectionCopyDescription(connection)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -893,7 +1111,9 @@ func NWConnectionCopyDescription(connection NWConnection) *byte {
 var _nWConnectionCopyEndpoint func(connection NWConnection) NWEndpoint
 var _nWConnectionCopyEndpointErr error
 
-func tryNWConnectionCopyEndpoint(connection NWConnection) (NWEndpoint, error) {
+// TryNWConnectionCopyEndpoint is like [NWConnectionCopyEndpoint] but returns an error
+// instead of panicking if nw_connection_copy_endpoint is unavailable at run time.
+func TryNWConnectionCopyEndpoint(connection NWConnection) (NWEndpoint, error) {
 	if _nWConnectionCopyEndpoint == nil {
 		return NWEndpoint{}, symbolCallError("nw_connection_copy_endpoint", "10.14", _nWConnectionCopyEndpointErr)
 	}
@@ -902,9 +1122,12 @@ func tryNWConnectionCopyEndpoint(connection NWConnection) (NWEndpoint, error) {
 
 // NWConnectionCopyEndpoint accesses the endpoint with which the connection was created.
 //
+// It panics if nw_connection_copy_endpoint is unavailable at run time;
+// use [TryNWConnectionCopyEndpoint] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_connection_copy_endpoint(_:)
 func NWConnectionCopyEndpoint(connection NWConnection) NWEndpoint {
-	result, callErr := tryNWConnectionCopyEndpoint(connection)
+	result, callErr := TryNWConnectionCopyEndpoint(connection)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -914,7 +1137,9 @@ func NWConnectionCopyEndpoint(connection NWConnection) NWEndpoint {
 var _nWConnectionCopyParameters func(connection NWConnection) NWParameters
 var _nWConnectionCopyParametersErr error
 
-func tryNWConnectionCopyParameters(connection NWConnection) (NWParameters, error) {
+// TryNWConnectionCopyParameters is like [NWConnectionCopyParameters] but returns an error
+// instead of panicking if nw_connection_copy_parameters is unavailable at run time.
+func TryNWConnectionCopyParameters(connection NWConnection) (NWParameters, error) {
 	if _nWConnectionCopyParameters == nil {
 		return *new(NWParameters), symbolCallError("nw_connection_copy_parameters", "10.14", _nWConnectionCopyParametersErr)
 	}
@@ -923,9 +1148,12 @@ func tryNWConnectionCopyParameters(connection NWConnection) (NWParameters, error
 
 // NWConnectionCopyParameters accesses the parameters with which the connection was created.
 //
+// It panics if nw_connection_copy_parameters is unavailable at run time;
+// use [TryNWConnectionCopyParameters] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_connection_copy_parameters(_:)
 func NWConnectionCopyParameters(connection NWConnection) NWParameters {
-	result, callErr := tryNWConnectionCopyParameters(connection)
+	result, callErr := TryNWConnectionCopyParameters(connection)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -935,7 +1163,9 @@ func NWConnectionCopyParameters(connection NWConnection) NWParameters {
 var _nWConnectionCopyProtocolMetadata func(connection NWConnection, definition NWProtocolDefinition) NWProtocolMetadata
 var _nWConnectionCopyProtocolMetadataErr error
 
-func tryNWConnectionCopyProtocolMetadata(connection NWConnection, definition NWProtocolDefinition) (NWProtocolMetadata, error) {
+// TryNWConnectionCopyProtocolMetadata is like [NWConnectionCopyProtocolMetadata] but returns an error
+// instead of panicking if nw_connection_copy_protocol_metadata is unavailable at run time.
+func TryNWConnectionCopyProtocolMetadata(connection NWConnection, definition NWProtocolDefinition) (NWProtocolMetadata, error) {
 	if _nWConnectionCopyProtocolMetadata == nil {
 		return *new(NWProtocolMetadata), symbolCallError("nw_connection_copy_protocol_metadata", "10.14", _nWConnectionCopyProtocolMetadataErr)
 	}
@@ -944,9 +1174,12 @@ func tryNWConnectionCopyProtocolMetadata(connection NWConnection, definition NWP
 
 // NWConnectionCopyProtocolMetadata retrieves the connection-wide metadata for a specific protocol.
 //
+// It panics if nw_connection_copy_protocol_metadata is unavailable at run time;
+// use [TryNWConnectionCopyProtocolMetadata] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_connection_copy_protocol_metadata(_:_:)
 func NWConnectionCopyProtocolMetadata(connection NWConnection, definition NWProtocolDefinition) NWProtocolMetadata {
-	result, callErr := tryNWConnectionCopyProtocolMetadata(connection, definition)
+	result, callErr := TryNWConnectionCopyProtocolMetadata(connection, definition)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -956,7 +1189,9 @@ func NWConnectionCopyProtocolMetadata(connection NWConnection, definition NWProt
 var _nWConnectionCreate func(endpoint NWEndpoint, parameters NWParameters) NWConnection
 var _nWConnectionCreateErr error
 
-func tryNWConnectionCreate(endpoint NWEndpoint, parameters NWParameters) (NWConnection, error) {
+// TryNWConnectionCreate is like [NWConnectionCreate] but returns an error
+// instead of panicking if nw_connection_create is unavailable at run time.
+func TryNWConnectionCreate(endpoint NWEndpoint, parameters NWParameters) (NWConnection, error) {
 	if _nWConnectionCreate == nil {
 		return *new(NWConnection), symbolCallError("nw_connection_create", "10.14", _nWConnectionCreateErr)
 	}
@@ -965,9 +1200,12 @@ func tryNWConnectionCreate(endpoint NWEndpoint, parameters NWParameters) (NWConn
 
 // NWConnectionCreate initializes a new connection to a remote endpoint.
 //
+// It panics if nw_connection_create is unavailable at run time;
+// use [TryNWConnectionCreate] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_connection_create(_:_:)
 func NWConnectionCreate(endpoint NWEndpoint, parameters NWParameters) NWConnection {
-	result, callErr := tryNWConnectionCreate(endpoint, parameters)
+	result, callErr := TryNWConnectionCreate(endpoint, parameters)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -977,7 +1215,9 @@ func NWConnectionCreate(endpoint NWEndpoint, parameters NWParameters) NWConnecti
 var _nWConnectionCreateNewDataTransferReport func(connection NWConnection) NWDataTransferReport
 var _nWConnectionCreateNewDataTransferReportErr error
 
-func tryNWConnectionCreateNewDataTransferReport(connection NWConnection) (NWDataTransferReport, error) {
+// TryNWConnectionCreateNewDataTransferReport is like [NWConnectionCreateNewDataTransferReport] but returns an error
+// instead of panicking if nw_connection_create_new_data_transfer_report is unavailable at run time.
+func TryNWConnectionCreateNewDataTransferReport(connection NWConnection) (NWDataTransferReport, error) {
 	if _nWConnectionCreateNewDataTransferReport == nil {
 		return *new(NWDataTransferReport), symbolCallError("nw_connection_create_new_data_transfer_report", "10.15", _nWConnectionCreateNewDataTransferReportErr)
 	}
@@ -986,9 +1226,12 @@ func tryNWConnectionCreateNewDataTransferReport(connection NWConnection) (NWData
 
 // NWConnectionCreateNewDataTransferReport begins a new data transfer report, which can later be collected.
 //
+// It panics if nw_connection_create_new_data_transfer_report is unavailable at run time;
+// use [TryNWConnectionCreateNewDataTransferReport] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_connection_create_new_data_transfer_report(_:)
 func NWConnectionCreateNewDataTransferReport(connection NWConnection) NWDataTransferReport {
-	result, callErr := tryNWConnectionCreateNewDataTransferReport(connection)
+	result, callErr := TryNWConnectionCreateNewDataTransferReport(connection)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -998,7 +1241,9 @@ func NWConnectionCreateNewDataTransferReport(connection NWConnection) NWDataTran
 var _nWConnectionForceCancel func(connection NWConnection)
 var _nWConnectionForceCancelErr error
 
-func tryNWConnectionForceCancel(connection NWConnection) error {
+// TryNWConnectionForceCancel is like [NWConnectionForceCancel] but returns an error
+// instead of panicking if nw_connection_force_cancel is unavailable at run time.
+func TryNWConnectionForceCancel(connection NWConnection) error {
 	if _nWConnectionForceCancel == nil {
 		return symbolCallError("nw_connection_force_cancel", "10.14", _nWConnectionForceCancelErr)
 	}
@@ -1008,9 +1253,12 @@ func tryNWConnectionForceCancel(connection NWConnection) error {
 
 // NWConnectionForceCancel cancels the connection and immediately disconnects any established network protocols.
 //
+// It panics if nw_connection_force_cancel is unavailable at run time;
+// use [TryNWConnectionForceCancel] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_connection_force_cancel(_:)
 func NWConnectionForceCancel(connection NWConnection) {
-	if callErr := tryNWConnectionForceCancel(connection); callErr != nil {
+	if callErr := TryNWConnectionForceCancel(connection); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -1018,7 +1266,9 @@ func NWConnectionForceCancel(connection NWConnection) {
 var _nWConnectionGetMaximumDatagramSize func(connection NWConnection) uint32
 var _nWConnectionGetMaximumDatagramSizeErr error
 
-func tryNWConnectionGetMaximumDatagramSize(connection NWConnection) (uint32, error) {
+// TryNWConnectionGetMaximumDatagramSize is like [NWConnectionGetMaximumDatagramSize] but returns an error
+// instead of panicking if nw_connection_get_maximum_datagram_size is unavailable at run time.
+func TryNWConnectionGetMaximumDatagramSize(connection NWConnection) (uint32, error) {
 	if _nWConnectionGetMaximumDatagramSize == nil {
 		return 0, symbolCallError("nw_connection_get_maximum_datagram_size", "10.14", _nWConnectionGetMaximumDatagramSizeErr)
 	}
@@ -1027,9 +1277,12 @@ func tryNWConnectionGetMaximumDatagramSize(connection NWConnection) (uint32, err
 
 // NWConnectionGetMaximumDatagramSize accesses the maximum size of a datagram message that can be sent on a connection.
 //
+// It panics if nw_connection_get_maximum_datagram_size is unavailable at run time;
+// use [TryNWConnectionGetMaximumDatagramSize] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_connection_get_maximum_datagram_size(_:)
 func NWConnectionGetMaximumDatagramSize(connection NWConnection) uint32 {
-	result, callErr := tryNWConnectionGetMaximumDatagramSize(connection)
+	result, callErr := TryNWConnectionGetMaximumDatagramSize(connection)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1039,7 +1292,9 @@ func NWConnectionGetMaximumDatagramSize(connection NWConnection) uint32 {
 var _nWConnectionGroupCancel func(group NWConnectionGroup)
 var _nWConnectionGroupCancelErr error
 
-func tryNWConnectionGroupCancel(group NWConnectionGroup) error {
+// TryNWConnectionGroupCancel is like [NWConnectionGroupCancel] but returns an error
+// instead of panicking if nw_connection_group_cancel is unavailable at run time.
+func TryNWConnectionGroupCancel(group NWConnectionGroup) error {
 	if _nWConnectionGroupCancel == nil {
 		return symbolCallError("nw_connection_group_cancel", "11.0", _nWConnectionGroupCancelErr)
 	}
@@ -1049,9 +1304,12 @@ func tryNWConnectionGroupCancel(group NWConnectionGroup) error {
 
 // NWConnectionGroupCancel cancels the connection group object and leaves the network group.
 //
+// It panics if nw_connection_group_cancel is unavailable at run time;
+// use [TryNWConnectionGroupCancel] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_connection_group_cancel(_:)
 func NWConnectionGroupCancel(group NWConnectionGroup) {
-	if callErr := tryNWConnectionGroupCancel(group); callErr != nil {
+	if callErr := TryNWConnectionGroupCancel(group); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -1059,7 +1317,9 @@ func NWConnectionGroupCancel(group NWConnectionGroup) {
 var _nWConnectionGroupCopyDescriptor func(group NWConnectionGroup) NWGroupDescriptor
 var _nWConnectionGroupCopyDescriptorErr error
 
-func tryNWConnectionGroupCopyDescriptor(group NWConnectionGroup) (NWGroupDescriptor, error) {
+// TryNWConnectionGroupCopyDescriptor is like [NWConnectionGroupCopyDescriptor] but returns an error
+// instead of panicking if nw_connection_group_copy_descriptor is unavailable at run time.
+func TryNWConnectionGroupCopyDescriptor(group NWConnectionGroup) (NWGroupDescriptor, error) {
 	if _nWConnectionGroupCopyDescriptor == nil {
 		return *new(NWGroupDescriptor), symbolCallError("nw_connection_group_copy_descriptor", "11.0", _nWConnectionGroupCopyDescriptorErr)
 	}
@@ -1068,9 +1328,12 @@ func tryNWConnectionGroupCopyDescriptor(group NWConnectionGroup) (NWGroupDescrip
 
 // NWConnectionGroupCopyDescriptor accesses the descriptor of the group you use to initialize the connection group.
 //
+// It panics if nw_connection_group_copy_descriptor is unavailable at run time;
+// use [TryNWConnectionGroupCopyDescriptor] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_connection_group_copy_descriptor(_:)
 func NWConnectionGroupCopyDescriptor(group NWConnectionGroup) NWGroupDescriptor {
-	result, callErr := tryNWConnectionGroupCopyDescriptor(group)
+	result, callErr := TryNWConnectionGroupCopyDescriptor(group)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1080,7 +1343,9 @@ func NWConnectionGroupCopyDescriptor(group NWConnectionGroup) NWGroupDescriptor 
 var _nWConnectionGroupCopyLocalEndpointForMessage func(group NWConnectionGroup, context NWContentContext) NWEndpoint
 var _nWConnectionGroupCopyLocalEndpointForMessageErr error
 
-func tryNWConnectionGroupCopyLocalEndpointForMessage(group NWConnectionGroup, context NWContentContext) (NWEndpoint, error) {
+// TryNWConnectionGroupCopyLocalEndpointForMessage is like [NWConnectionGroupCopyLocalEndpointForMessage] but returns an error
+// instead of panicking if nw_connection_group_copy_local_endpoint_for_message is unavailable at run time.
+func TryNWConnectionGroupCopyLocalEndpointForMessage(group NWConnectionGroup, context NWContentContext) (NWEndpoint, error) {
 	if _nWConnectionGroupCopyLocalEndpointForMessage == nil {
 		return NWEndpoint{}, symbolCallError("nw_connection_group_copy_local_endpoint_for_message", "11.0", _nWConnectionGroupCopyLocalEndpointForMessageErr)
 	}
@@ -1089,9 +1354,12 @@ func tryNWConnectionGroupCopyLocalEndpointForMessage(group NWConnectionGroup, co
 
 // NWConnectionGroupCopyLocalEndpointForMessage accesses the local address and port you use to receive the message.
 //
+// It panics if nw_connection_group_copy_local_endpoint_for_message is unavailable at run time;
+// use [TryNWConnectionGroupCopyLocalEndpointForMessage] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_connection_group_copy_local_endpoint_for_message(_:_:)
 func NWConnectionGroupCopyLocalEndpointForMessage(group NWConnectionGroup, context NWContentContext) NWEndpoint {
-	result, callErr := tryNWConnectionGroupCopyLocalEndpointForMessage(group, context)
+	result, callErr := TryNWConnectionGroupCopyLocalEndpointForMessage(group, context)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1101,7 +1369,9 @@ func NWConnectionGroupCopyLocalEndpointForMessage(group NWConnectionGroup, conte
 var _nWConnectionGroupCopyParameters func(group NWConnectionGroup) NWParameters
 var _nWConnectionGroupCopyParametersErr error
 
-func tryNWConnectionGroupCopyParameters(group NWConnectionGroup) (NWParameters, error) {
+// TryNWConnectionGroupCopyParameters is like [NWConnectionGroupCopyParameters] but returns an error
+// instead of panicking if nw_connection_group_copy_parameters is unavailable at run time.
+func TryNWConnectionGroupCopyParameters(group NWConnectionGroup) (NWParameters, error) {
 	if _nWConnectionGroupCopyParameters == nil {
 		return *new(NWParameters), symbolCallError("nw_connection_group_copy_parameters", "11.0", _nWConnectionGroupCopyParametersErr)
 	}
@@ -1110,9 +1380,12 @@ func tryNWConnectionGroupCopyParameters(group NWConnectionGroup) (NWParameters, 
 
 // NWConnectionGroupCopyParameters accesses the parameters with which you initialize the connection group.
 //
+// It panics if nw_connection_group_copy_parameters is unavailable at run time;
+// use [TryNWConnectionGroupCopyParameters] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_connection_group_copy_parameters(_:)
 func NWConnectionGroupCopyParameters(group NWConnectionGroup) NWParameters {
-	result, callErr := tryNWConnectionGroupCopyParameters(group)
+	result, callErr := TryNWConnectionGroupCopyParameters(group)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1122,7 +1395,9 @@ func NWConnectionGroupCopyParameters(group NWConnectionGroup) NWParameters {
 var _nWConnectionGroupCopyPathForMessage func(group NWConnectionGroup, context NWContentContext) NWPath
 var _nWConnectionGroupCopyPathForMessageErr error
 
-func tryNWConnectionGroupCopyPathForMessage(group NWConnectionGroup, context NWContentContext) (NWPath, error) {
+// TryNWConnectionGroupCopyPathForMessage is like [NWConnectionGroupCopyPathForMessage] but returns an error
+// instead of panicking if nw_connection_group_copy_path_for_message is unavailable at run time.
+func TryNWConnectionGroupCopyPathForMessage(group NWConnectionGroup, context NWContentContext) (NWPath, error) {
 	if _nWConnectionGroupCopyPathForMessage == nil {
 		return NWPath{}, symbolCallError("nw_connection_group_copy_path_for_message", "11.0", _nWConnectionGroupCopyPathForMessageErr)
 	}
@@ -1131,9 +1406,12 @@ func tryNWConnectionGroupCopyPathForMessage(group NWConnectionGroup, context NWC
 
 // NWConnectionGroupCopyPathForMessage accesses the network path on which you receive the message.
 //
+// It panics if nw_connection_group_copy_path_for_message is unavailable at run time;
+// use [TryNWConnectionGroupCopyPathForMessage] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_connection_group_copy_path_for_message(_:_:)
 func NWConnectionGroupCopyPathForMessage(group NWConnectionGroup, context NWContentContext) NWPath {
-	result, callErr := tryNWConnectionGroupCopyPathForMessage(group, context)
+	result, callErr := TryNWConnectionGroupCopyPathForMessage(group, context)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1143,7 +1421,9 @@ func NWConnectionGroupCopyPathForMessage(group NWConnectionGroup, context NWCont
 var _nWConnectionGroupCopyProtocolMetadata func(group NWConnectionGroup, definition NWProtocolDefinition) NWProtocolMetadata
 var _nWConnectionGroupCopyProtocolMetadataErr error
 
-func tryNWConnectionGroupCopyProtocolMetadata(group NWConnectionGroup, definition NWProtocolDefinition) (NWProtocolMetadata, error) {
+// TryNWConnectionGroupCopyProtocolMetadata is like [NWConnectionGroupCopyProtocolMetadata] but returns an error
+// instead of panicking if nw_connection_group_copy_protocol_metadata is unavailable at run time.
+func TryNWConnectionGroupCopyProtocolMetadata(group NWConnectionGroup, definition NWProtocolDefinition) (NWProtocolMetadata, error) {
 	if _nWConnectionGroupCopyProtocolMetadata == nil {
 		return *new(NWProtocolMetadata), symbolCallError("nw_connection_group_copy_protocol_metadata", "12.0", _nWConnectionGroupCopyProtocolMetadataErr)
 	}
@@ -1152,9 +1432,12 @@ func tryNWConnectionGroupCopyProtocolMetadata(group NWConnectionGroup, definitio
 
 // NWConnectionGroupCopyProtocolMetadata.
 //
+// It panics if nw_connection_group_copy_protocol_metadata is unavailable at run time;
+// use [TryNWConnectionGroupCopyProtocolMetadata] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_connection_group_copy_protocol_metadata(_:_:)
 func NWConnectionGroupCopyProtocolMetadata(group NWConnectionGroup, definition NWProtocolDefinition) NWProtocolMetadata {
-	result, callErr := tryNWConnectionGroupCopyProtocolMetadata(group, definition)
+	result, callErr := TryNWConnectionGroupCopyProtocolMetadata(group, definition)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1164,7 +1447,9 @@ func NWConnectionGroupCopyProtocolMetadata(group NWConnectionGroup, definition N
 var _nWConnectionGroupCopyProtocolMetadataForMessage func(group NWConnectionGroup, context NWContentContext, definition NWProtocolDefinition) NWProtocolMetadata
 var _nWConnectionGroupCopyProtocolMetadataForMessageErr error
 
-func tryNWConnectionGroupCopyProtocolMetadataForMessage(group NWConnectionGroup, context NWContentContext, definition NWProtocolDefinition) (NWProtocolMetadata, error) {
+// TryNWConnectionGroupCopyProtocolMetadataForMessage is like [NWConnectionGroupCopyProtocolMetadataForMessage] but returns an error
+// instead of panicking if nw_connection_group_copy_protocol_metadata_for_message is unavailable at run time.
+func TryNWConnectionGroupCopyProtocolMetadataForMessage(group NWConnectionGroup, context NWContentContext, definition NWProtocolDefinition) (NWProtocolMetadata, error) {
 	if _nWConnectionGroupCopyProtocolMetadataForMessage == nil {
 		return *new(NWProtocolMetadata), symbolCallError("nw_connection_group_copy_protocol_metadata_for_message", "12.0", _nWConnectionGroupCopyProtocolMetadataForMessageErr)
 	}
@@ -1173,9 +1458,12 @@ func tryNWConnectionGroupCopyProtocolMetadataForMessage(group NWConnectionGroup,
 
 // NWConnectionGroupCopyProtocolMetadataForMessage.
 //
+// It panics if nw_connection_group_copy_protocol_metadata_for_message is unavailable at run time;
+// use [TryNWConnectionGroupCopyProtocolMetadataForMessage] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_connection_group_copy_protocol_metadata_for_message(_:_:_:)
 func NWConnectionGroupCopyProtocolMetadataForMessage(group NWConnectionGroup, context NWContentContext, definition NWProtocolDefinition) NWProtocolMetadata {
-	result, callErr := tryNWConnectionGroupCopyProtocolMetadataForMessage(group, context, definition)
+	result, callErr := TryNWConnectionGroupCopyProtocolMetadataForMessage(group, context, definition)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1185,7 +1473,9 @@ func NWConnectionGroupCopyProtocolMetadataForMessage(group NWConnectionGroup, co
 var _nWConnectionGroupCopyRemoteEndpointForMessage func(group NWConnectionGroup, context NWContentContext) NWEndpoint
 var _nWConnectionGroupCopyRemoteEndpointForMessageErr error
 
-func tryNWConnectionGroupCopyRemoteEndpointForMessage(group NWConnectionGroup, context NWContentContext) (NWEndpoint, error) {
+// TryNWConnectionGroupCopyRemoteEndpointForMessage is like [NWConnectionGroupCopyRemoteEndpointForMessage] but returns an error
+// instead of panicking if nw_connection_group_copy_remote_endpoint_for_message is unavailable at run time.
+func TryNWConnectionGroupCopyRemoteEndpointForMessage(group NWConnectionGroup, context NWContentContext) (NWEndpoint, error) {
 	if _nWConnectionGroupCopyRemoteEndpointForMessage == nil {
 		return NWEndpoint{}, symbolCallError("nw_connection_group_copy_remote_endpoint_for_message", "11.0", _nWConnectionGroupCopyRemoteEndpointForMessageErr)
 	}
@@ -1194,9 +1484,12 @@ func tryNWConnectionGroupCopyRemoteEndpointForMessage(group NWConnectionGroup, c
 
 // NWConnectionGroupCopyRemoteEndpointForMessage accesses the endpoint that originates the message you receive.
 //
+// It panics if nw_connection_group_copy_remote_endpoint_for_message is unavailable at run time;
+// use [TryNWConnectionGroupCopyRemoteEndpointForMessage] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_connection_group_copy_remote_endpoint_for_message(_:_:)
 func NWConnectionGroupCopyRemoteEndpointForMessage(group NWConnectionGroup, context NWContentContext) NWEndpoint {
-	result, callErr := tryNWConnectionGroupCopyRemoteEndpointForMessage(group, context)
+	result, callErr := TryNWConnectionGroupCopyRemoteEndpointForMessage(group, context)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1206,7 +1499,9 @@ func NWConnectionGroupCopyRemoteEndpointForMessage(group NWConnectionGroup, cont
 var _nWConnectionGroupCreate func(group_descriptor NWGroupDescriptor, parameters NWParameters) NWConnectionGroup
 var _nWConnectionGroupCreateErr error
 
-func tryNWConnectionGroupCreate(group_descriptor NWGroupDescriptor, parameters NWParameters) (NWConnectionGroup, error) {
+// TryNWConnectionGroupCreate is like [NWConnectionGroupCreate] but returns an error
+// instead of panicking if nw_connection_group_create is unavailable at run time.
+func TryNWConnectionGroupCreate(group_descriptor NWGroupDescriptor, parameters NWParameters) (NWConnectionGroup, error) {
 	if _nWConnectionGroupCreate == nil {
 		return *new(NWConnectionGroup), symbolCallError("nw_connection_group_create", "11.0", _nWConnectionGroupCreateErr)
 	}
@@ -1215,9 +1510,12 @@ func tryNWConnectionGroupCreate(group_descriptor NWGroupDescriptor, parameters N
 
 // NWConnectionGroupCreate initializes a new connection group with a group identifier.
 //
+// It panics if nw_connection_group_create is unavailable at run time;
+// use [TryNWConnectionGroupCreate] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_connection_group_create(_:_:)
 func NWConnectionGroupCreate(group_descriptor NWGroupDescriptor, parameters NWParameters) NWConnectionGroup {
-	result, callErr := tryNWConnectionGroupCreate(group_descriptor, parameters)
+	result, callErr := TryNWConnectionGroupCreate(group_descriptor, parameters)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1227,7 +1525,9 @@ func NWConnectionGroupCreate(group_descriptor NWGroupDescriptor, parameters NWPa
 var _nWConnectionGroupExtractConnection func(group NWConnectionGroup, endpoint NWEndpoint, protocol_options NWProtocolOptions) NWConnection
 var _nWConnectionGroupExtractConnectionErr error
 
-func tryNWConnectionGroupExtractConnection(group NWConnectionGroup, endpoint NWEndpoint, protocol_options NWProtocolOptions) (NWConnection, error) {
+// TryNWConnectionGroupExtractConnection is like [NWConnectionGroupExtractConnection] but returns an error
+// instead of panicking if nw_connection_group_extract_connection is unavailable at run time.
+func TryNWConnectionGroupExtractConnection(group NWConnectionGroup, endpoint NWEndpoint, protocol_options NWProtocolOptions) (NWConnection, error) {
 	if _nWConnectionGroupExtractConnection == nil {
 		return *new(NWConnection), symbolCallError("nw_connection_group_extract_connection", "12.0", _nWConnectionGroupExtractConnectionErr)
 	}
@@ -1236,9 +1536,12 @@ func tryNWConnectionGroupExtractConnection(group NWConnectionGroup, endpoint NWE
 
 // NWConnectionGroupExtractConnection.
 //
+// It panics if nw_connection_group_extract_connection is unavailable at run time;
+// use [TryNWConnectionGroupExtractConnection] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_connection_group_extract_connection(_:_:_:)
 func NWConnectionGroupExtractConnection(group NWConnectionGroup, endpoint NWEndpoint, protocol_options NWProtocolOptions) NWConnection {
-	result, callErr := tryNWConnectionGroupExtractConnection(group, endpoint, protocol_options)
+	result, callErr := TryNWConnectionGroupExtractConnection(group, endpoint, protocol_options)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1248,7 +1551,9 @@ func NWConnectionGroupExtractConnection(group NWConnectionGroup, endpoint NWEndp
 var _nWConnectionGroupExtractConnectionForMessage func(group NWConnectionGroup, context NWContentContext) NWConnection
 var _nWConnectionGroupExtractConnectionForMessageErr error
 
-func tryNWConnectionGroupExtractConnectionForMessage(group NWConnectionGroup, context NWContentContext) (NWConnection, error) {
+// TryNWConnectionGroupExtractConnectionForMessage is like [NWConnectionGroupExtractConnectionForMessage] but returns an error
+// instead of panicking if nw_connection_group_extract_connection_for_message is unavailable at run time.
+func TryNWConnectionGroupExtractConnectionForMessage(group NWConnectionGroup, context NWContentContext) (NWConnection, error) {
 	if _nWConnectionGroupExtractConnectionForMessage == nil {
 		return *new(NWConnection), symbolCallError("nw_connection_group_extract_connection_for_message", "11.0", _nWConnectionGroupExtractConnectionForMessageErr)
 	}
@@ -1257,9 +1562,12 @@ func tryNWConnectionGroupExtractConnectionForMessage(group NWConnectionGroup, co
 
 // NWConnectionGroupExtractConnectionForMessage converts a message you receive from an endpoint into a connection object that you use for long-term communication with that endpoint.
 //
+// It panics if nw_connection_group_extract_connection_for_message is unavailable at run time;
+// use [TryNWConnectionGroupExtractConnectionForMessage] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_connection_group_extract_connection_for_message(_:_:)
 func NWConnectionGroupExtractConnectionForMessage(group NWConnectionGroup, context NWContentContext) NWConnection {
-	result, callErr := tryNWConnectionGroupExtractConnectionForMessage(group, context)
+	result, callErr := TryNWConnectionGroupExtractConnectionForMessage(group, context)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1269,7 +1577,9 @@ func NWConnectionGroupExtractConnectionForMessage(group NWConnectionGroup, conte
 var _nWConnectionGroupReinsertExtractedConnection func(group NWConnectionGroup, connection NWConnection) bool
 var _nWConnectionGroupReinsertExtractedConnectionErr error
 
-func tryNWConnectionGroupReinsertExtractedConnection(group NWConnectionGroup, connection NWConnection) (bool, error) {
+// TryNWConnectionGroupReinsertExtractedConnection is like [NWConnectionGroupReinsertExtractedConnection] but returns an error
+// instead of panicking if nw_connection_group_reinsert_extracted_connection is unavailable at run time.
+func TryNWConnectionGroupReinsertExtractedConnection(group NWConnectionGroup, connection NWConnection) (bool, error) {
 	if _nWConnectionGroupReinsertExtractedConnection == nil {
 		return false, symbolCallError("nw_connection_group_reinsert_extracted_connection", "12.0", _nWConnectionGroupReinsertExtractedConnectionErr)
 	}
@@ -1278,9 +1588,12 @@ func tryNWConnectionGroupReinsertExtractedConnection(group NWConnectionGroup, co
 
 // NWConnectionGroupReinsertExtractedConnection.
 //
+// It panics if nw_connection_group_reinsert_extracted_connection is unavailable at run time;
+// use [TryNWConnectionGroupReinsertExtractedConnection] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_connection_group_reinsert_extracted_connection(_:_:)
 func NWConnectionGroupReinsertExtractedConnection(group NWConnectionGroup, connection NWConnection) bool {
-	result, callErr := tryNWConnectionGroupReinsertExtractedConnection(group, connection)
+	result, callErr := TryNWConnectionGroupReinsertExtractedConnection(group, connection)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1290,7 +1603,9 @@ func NWConnectionGroupReinsertExtractedConnection(group NWConnectionGroup, conne
 var _nWConnectionGroupReply func(group NWConnectionGroup, inbound_message NWContentContext, outbound_message NWContentContext, content uintptr)
 var _nWConnectionGroupReplyErr error
 
-func tryNWConnectionGroupReply(group NWConnectionGroup, inbound_message NWContentContext, outbound_message NWContentContext, content dispatch.Data) error {
+// TryNWConnectionGroupReply is like [NWConnectionGroupReply] but returns an error
+// instead of panicking if nw_connection_group_reply is unavailable at run time.
+func TryNWConnectionGroupReply(group NWConnectionGroup, inbound_message NWContentContext, outbound_message NWContentContext, content dispatch.Data) error {
 	if _nWConnectionGroupReply == nil {
 		return symbolCallError("nw_connection_group_reply", "11.0", _nWConnectionGroupReplyErr)
 	}
@@ -1300,9 +1615,12 @@ func tryNWConnectionGroupReply(group NWConnectionGroup, inbound_message NWConten
 
 // NWConnectionGroupReply sends a reply to the specific endpoint that originates a group message you receive.
 //
+// It panics if nw_connection_group_reply is unavailable at run time;
+// use [TryNWConnectionGroupReply] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_connection_group_reply(_:_:_:_:)
 func NWConnectionGroupReply(group NWConnectionGroup, inbound_message NWContentContext, outbound_message NWContentContext, content dispatch.Data) {
-	if callErr := tryNWConnectionGroupReply(group, inbound_message, outbound_message, content); callErr != nil {
+	if callErr := TryNWConnectionGroupReply(group, inbound_message, outbound_message, content); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -1310,7 +1628,9 @@ func NWConnectionGroupReply(group NWConnectionGroup, inbound_message NWContentCo
 var _nWConnectionGroupSendMessage func(group NWConnectionGroup, content uintptr, endpoint NWEndpoint, context NWContentContext, completion unsafe.Pointer)
 var _nWConnectionGroupSendMessageErr error
 
-func tryNWConnectionGroupSendMessage(group NWConnectionGroup, content dispatch.Data, endpoint NWEndpoint, context NWContentContext, completion NWConnectionGroupSendCompletion) error {
+// TryNWConnectionGroupSendMessage is like [NWConnectionGroupSendMessage] but returns an error
+// instead of panicking if nw_connection_group_send_message is unavailable at run time.
+func TryNWConnectionGroupSendMessage(group NWConnectionGroup, content dispatch.Data, endpoint NWEndpoint, context NWContentContext, completion NWConnectionGroupSendCompletion) error {
 	if _nWConnectionGroupSendMessage == nil {
 		return symbolCallError("nw_connection_group_send_message", "11.0", _nWConnectionGroupSendMessageErr)
 	}
@@ -1323,9 +1643,12 @@ func tryNWConnectionGroupSendMessage(group NWConnectionGroup, content dispatch.D
 
 // NWConnectionGroupSendMessage sends data to the entire group, or to a specific member of the group.
 //
+// It panics if nw_connection_group_send_message is unavailable at run time;
+// use [TryNWConnectionGroupSendMessage] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_connection_group_send_message(_:_:_:_:_:)
 func NWConnectionGroupSendMessage(group NWConnectionGroup, content dispatch.Data, endpoint NWEndpoint, context NWContentContext, completion NWConnectionGroupSendCompletion) {
-	if callErr := tryNWConnectionGroupSendMessage(group, content, endpoint, context, completion); callErr != nil {
+	if callErr := TryNWConnectionGroupSendMessage(group, content, endpoint, context, completion); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -1333,7 +1656,9 @@ func NWConnectionGroupSendMessage(group NWConnectionGroup, content dispatch.Data
 var _nWConnectionGroupSetNewConnectionHandler func(group NWConnectionGroup, new_connection_handler unsafe.Pointer)
 var _nWConnectionGroupSetNewConnectionHandlerErr error
 
-func tryNWConnectionGroupSetNewConnectionHandler(group NWConnectionGroup, new_connection_handler NWConnectionGroupNewConnectionHandler) error {
+// TryNWConnectionGroupSetNewConnectionHandler is like [NWConnectionGroupSetNewConnectionHandler] but returns an error
+// instead of panicking if nw_connection_group_set_new_connection_handler is unavailable at run time.
+func TryNWConnectionGroupSetNewConnectionHandler(group NWConnectionGroup, new_connection_handler NWConnectionGroupNewConnectionHandler) error {
 	if _nWConnectionGroupSetNewConnectionHandler == nil {
 		return symbolCallError("nw_connection_group_set_new_connection_handler", "12.0", _nWConnectionGroupSetNewConnectionHandlerErr)
 	}
@@ -1346,9 +1671,12 @@ func tryNWConnectionGroupSetNewConnectionHandler(group NWConnectionGroup, new_co
 
 // NWConnectionGroupSetNewConnectionHandler.
 //
+// It panics if nw_connection_group_set_new_connection_handler is unavailable at run time;
+// use [TryNWConnectionGroupSetNewConnectionHandler] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_connection_group_set_new_connection_handler(_:_:)
 func NWConnectionGroupSetNewConnectionHandler(group NWConnectionGroup, new_connection_handler NWConnectionGroupNewConnectionHandler) {
-	if callErr := tryNWConnectionGroupSetNewConnectionHandler(group, new_connection_handler); callErr != nil {
+	if callErr := TryNWConnectionGroupSetNewConnectionHandler(group, new_connection_handler); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -1356,7 +1684,9 @@ func NWConnectionGroupSetNewConnectionHandler(group NWConnectionGroup, new_conne
 var _nWConnectionGroupSetQueue func(group NWConnectionGroup, queue uintptr)
 var _nWConnectionGroupSetQueueErr error
 
-func tryNWConnectionGroupSetQueue(group NWConnectionGroup, queue dispatch.Queue) error {
+// TryNWConnectionGroupSetQueue is like [NWConnectionGroupSetQueue] but returns an error
+// instead of panicking if nw_connection_group_set_queue is unavailable at run time.
+func TryNWConnectionGroupSetQueue(group NWConnectionGroup, queue dispatch.Queue) error {
 	if _nWConnectionGroupSetQueue == nil {
 		return symbolCallError("nw_connection_group_set_queue", "11.0", _nWConnectionGroupSetQueueErr)
 	}
@@ -1366,9 +1696,12 @@ func tryNWConnectionGroupSetQueue(group NWConnectionGroup, queue dispatch.Queue)
 
 // NWConnectionGroupSetQueue sets the queue on which you handle connection group events.
 //
+// It panics if nw_connection_group_set_queue is unavailable at run time;
+// use [TryNWConnectionGroupSetQueue] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_connection_group_set_queue(_:_:)
 func NWConnectionGroupSetQueue(group NWConnectionGroup, queue dispatch.Queue) {
-	if callErr := tryNWConnectionGroupSetQueue(group, queue); callErr != nil {
+	if callErr := TryNWConnectionGroupSetQueue(group, queue); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -1376,7 +1709,9 @@ func NWConnectionGroupSetQueue(group NWConnectionGroup, queue dispatch.Queue) {
 var _nWConnectionGroupSetReceiveHandler func(group NWConnectionGroup, maximum_message_size uint32, reject_oversized_messages bool, receive_handler unsafe.Pointer)
 var _nWConnectionGroupSetReceiveHandlerErr error
 
-func tryNWConnectionGroupSetReceiveHandler(group NWConnectionGroup, maximum_message_size uint32, reject_oversized_messages bool, receive_handler NWConnectionGroupReceiveHandler) error {
+// TryNWConnectionGroupSetReceiveHandler is like [NWConnectionGroupSetReceiveHandler] but returns an error
+// instead of panicking if nw_connection_group_set_receive_handler is unavailable at run time.
+func TryNWConnectionGroupSetReceiveHandler(group NWConnectionGroup, maximum_message_size uint32, reject_oversized_messages bool, receive_handler NWConnectionGroupReceiveHandler) error {
 	if _nWConnectionGroupSetReceiveHandler == nil {
 		return symbolCallError("nw_connection_group_set_receive_handler", "11.0", _nWConnectionGroupSetReceiveHandlerErr)
 	}
@@ -1391,9 +1726,12 @@ func tryNWConnectionGroupSetReceiveHandler(group NWConnectionGroup, maximum_mess
 
 // NWConnectionGroupSetReceiveHandler sets a handler that receives inbound messages from members of the group.
 //
+// It panics if nw_connection_group_set_receive_handler is unavailable at run time;
+// use [TryNWConnectionGroupSetReceiveHandler] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_connection_group_set_receive_handler(_:_:_:_:)
 func NWConnectionGroupSetReceiveHandler(group NWConnectionGroup, maximum_message_size uint32, reject_oversized_messages bool, receive_handler NWConnectionGroupReceiveHandler) {
-	if callErr := tryNWConnectionGroupSetReceiveHandler(group, maximum_message_size, reject_oversized_messages, receive_handler); callErr != nil {
+	if callErr := TryNWConnectionGroupSetReceiveHandler(group, maximum_message_size, reject_oversized_messages, receive_handler); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -1401,7 +1739,9 @@ func NWConnectionGroupSetReceiveHandler(group NWConnectionGroup, maximum_message
 var _nWConnectionGroupSetStateChangedHandler func(group NWConnectionGroup, state_changed_handler unsafe.Pointer)
 var _nWConnectionGroupSetStateChangedHandlerErr error
 
-func tryNWConnectionGroupSetStateChangedHandler(group NWConnectionGroup, state_changed_handler NWConnectionGroupStateChangedHandler) error {
+// TryNWConnectionGroupSetStateChangedHandler is like [NWConnectionGroupSetStateChangedHandler] but returns an error
+// instead of panicking if nw_connection_group_set_state_changed_handler is unavailable at run time.
+func TryNWConnectionGroupSetStateChangedHandler(group NWConnectionGroup, state_changed_handler NWConnectionGroupStateChangedHandler) error {
 	if _nWConnectionGroupSetStateChangedHandler == nil {
 		return symbolCallError("nw_connection_group_set_state_changed_handler", "11.0", _nWConnectionGroupSetStateChangedHandlerErr)
 	}
@@ -1416,9 +1756,12 @@ func tryNWConnectionGroupSetStateChangedHandler(group NWConnectionGroup, state_c
 
 // NWConnectionGroupSetStateChangedHandler sets a handler that receives connection group state updates.
 //
+// It panics if nw_connection_group_set_state_changed_handler is unavailable at run time;
+// use [TryNWConnectionGroupSetStateChangedHandler] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_connection_group_set_state_changed_handler(_:_:)
 func NWConnectionGroupSetStateChangedHandler(group NWConnectionGroup, state_changed_handler NWConnectionGroupStateChangedHandler) {
-	if callErr := tryNWConnectionGroupSetStateChangedHandler(group, state_changed_handler); callErr != nil {
+	if callErr := TryNWConnectionGroupSetStateChangedHandler(group, state_changed_handler); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -1426,7 +1769,9 @@ func NWConnectionGroupSetStateChangedHandler(group NWConnectionGroup, state_chan
 var _nWConnectionGroupStart func(group NWConnectionGroup)
 var _nWConnectionGroupStartErr error
 
-func tryNWConnectionGroupStart(group NWConnectionGroup) error {
+// TryNWConnectionGroupStart is like [NWConnectionGroupStart] but returns an error
+// instead of panicking if nw_connection_group_start is unavailable at run time.
+func TryNWConnectionGroupStart(group NWConnectionGroup) error {
 	if _nWConnectionGroupStart == nil {
 		return symbolCallError("nw_connection_group_start", "11.0", _nWConnectionGroupStartErr)
 	}
@@ -1436,9 +1781,12 @@ func tryNWConnectionGroupStart(group NWConnectionGroup) error {
 
 // NWConnectionGroupStart joins the group and registers to receive messages.
 //
+// It panics if nw_connection_group_start is unavailable at run time;
+// use [TryNWConnectionGroupStart] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_connection_group_start(_:)
 func NWConnectionGroupStart(group NWConnectionGroup) {
-	if callErr := tryNWConnectionGroupStart(group); callErr != nil {
+	if callErr := TryNWConnectionGroupStart(group); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -1446,7 +1794,9 @@ func NWConnectionGroupStart(group NWConnectionGroup) {
 var _nWConnectionReceive func(connection NWConnection, minimum_incomplete_length uint32, maximum_length uint32, completion unsafe.Pointer)
 var _nWConnectionReceiveErr error
 
-func tryNWConnectionReceive(connection NWConnection, minimum_incomplete_length uint32, maximum_length uint32, completion NWConnectionReceiveCompletion) error {
+// TryNWConnectionReceive is like [NWConnectionReceive] but returns an error
+// instead of panicking if nw_connection_receive is unavailable at run time.
+func TryNWConnectionReceive(connection NWConnection, minimum_incomplete_length uint32, maximum_length uint32, completion NWConnectionReceiveCompletion) error {
 	if _nWConnectionReceive == nil {
 		return symbolCallError("nw_connection_receive", "10.14", _nWConnectionReceiveErr)
 	}
@@ -1461,9 +1811,12 @@ func tryNWConnectionReceive(connection NWConnection, minimum_incomplete_length u
 
 // NWConnectionReceive schedules a single receive completion handler, with a range indicating how many bytes the handler can receive at one time.
 //
+// It panics if nw_connection_receive is unavailable at run time;
+// use [TryNWConnectionReceive] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_connection_receive(_:_:_:_:)
 func NWConnectionReceive(connection NWConnection, minimum_incomplete_length uint32, maximum_length uint32, completion NWConnectionReceiveCompletion) {
-	if callErr := tryNWConnectionReceive(connection, minimum_incomplete_length, maximum_length, completion); callErr != nil {
+	if callErr := TryNWConnectionReceive(connection, minimum_incomplete_length, maximum_length, completion); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -1471,7 +1824,9 @@ func NWConnectionReceive(connection NWConnection, minimum_incomplete_length uint
 var _nWConnectionReceiveMessage func(connection NWConnection, completion unsafe.Pointer)
 var _nWConnectionReceiveMessageErr error
 
-func tryNWConnectionReceiveMessage(connection NWConnection, completion NWConnectionReceiveCompletion) error {
+// TryNWConnectionReceiveMessage is like [NWConnectionReceiveMessage] but returns an error
+// instead of panicking if nw_connection_receive_message is unavailable at run time.
+func TryNWConnectionReceiveMessage(connection NWConnection, completion NWConnectionReceiveCompletion) error {
 	if _nWConnectionReceiveMessage == nil {
 		return symbolCallError("nw_connection_receive_message", "10.14", _nWConnectionReceiveMessageErr)
 	}
@@ -1486,9 +1841,12 @@ func tryNWConnectionReceiveMessage(connection NWConnection, completion NWConnect
 
 // NWConnectionReceiveMessage schedules a single receive completion handler for a complete message, as opposed to a range of bytes.
 //
+// It panics if nw_connection_receive_message is unavailable at run time;
+// use [TryNWConnectionReceiveMessage] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_connection_receive_message(_:_:)
 func NWConnectionReceiveMessage(connection NWConnection, completion NWConnectionReceiveCompletion) {
-	if callErr := tryNWConnectionReceiveMessage(connection, completion); callErr != nil {
+	if callErr := TryNWConnectionReceiveMessage(connection, completion); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -1496,7 +1854,9 @@ func NWConnectionReceiveMessage(connection NWConnection, completion NWConnection
 var _nWConnectionRestart func(connection NWConnection)
 var _nWConnectionRestartErr error
 
-func tryNWConnectionRestart(connection NWConnection) error {
+// TryNWConnectionRestart is like [NWConnectionRestart] but returns an error
+// instead of panicking if nw_connection_restart is unavailable at run time.
+func TryNWConnectionRestart(connection NWConnection) error {
 	if _nWConnectionRestart == nil {
 		return symbolCallError("nw_connection_restart", "10.14", _nWConnectionRestartErr)
 	}
@@ -1506,9 +1866,12 @@ func tryNWConnectionRestart(connection NWConnection) error {
 
 // NWConnectionRestart restarts a connection that is in the waiting state.
 //
+// It panics if nw_connection_restart is unavailable at run time;
+// use [TryNWConnectionRestart] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_connection_restart(_:)
 func NWConnectionRestart(connection NWConnection) {
-	if callErr := tryNWConnectionRestart(connection); callErr != nil {
+	if callErr := TryNWConnectionRestart(connection); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -1516,7 +1879,9 @@ func NWConnectionRestart(connection NWConnection) {
 var _nWConnectionSend func(connection NWConnection, content uintptr, context NWContentContext, is_complete bool, completion unsafe.Pointer)
 var _nWConnectionSendErr error
 
-func tryNWConnectionSend(connection NWConnection, content dispatch.Data, context NWContentContext, is_complete bool, completion NWConnectionSendCompletion) error {
+// TryNWConnectionSend is like [NWConnectionSend] but returns an error
+// instead of panicking if nw_connection_send is unavailable at run time.
+func TryNWConnectionSend(connection NWConnection, content dispatch.Data, context NWContentContext, is_complete bool, completion NWConnectionSendCompletion) error {
 	if _nWConnectionSend == nil {
 		return symbolCallError("nw_connection_send", "10.14", _nWConnectionSendErr)
 	}
@@ -1529,9 +1894,12 @@ func tryNWConnectionSend(connection NWConnection, content dispatch.Data, context
 
 // NWConnectionSend sends data on a connection.
 //
+// It panics if nw_connection_send is unavailable at run time;
+// use [TryNWConnectionSend] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_connection_send(_:_:_:_:_:)
 func NWConnectionSend(connection NWConnection, content dispatch.Data, context NWContentContext, is_complete bool, completion NWConnectionSendCompletion) {
-	if callErr := tryNWConnectionSend(connection, content, context, is_complete, completion); callErr != nil {
+	if callErr := TryNWConnectionSend(connection, content, context, is_complete, completion); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -1539,7 +1907,9 @@ func NWConnectionSend(connection NWConnection, content dispatch.Data, context NW
 var _nWConnectionSetBetterPathAvailableHandler func(connection NWConnection, handler unsafe.Pointer)
 var _nWConnectionSetBetterPathAvailableHandlerErr error
 
-func tryNWConnectionSetBetterPathAvailableHandler(connection NWConnection, handler NWConnectionBooleanEventHandler) error {
+// TryNWConnectionSetBetterPathAvailableHandler is like [NWConnectionSetBetterPathAvailableHandler] but returns an error
+// instead of panicking if nw_connection_set_better_path_available_handler is unavailable at run time.
+func TryNWConnectionSetBetterPathAvailableHandler(connection NWConnection, handler NWConnectionBooleanEventHandler) error {
 	if _nWConnectionSetBetterPathAvailableHandler == nil {
 		return symbolCallError("nw_connection_set_better_path_available_handler", "10.14", _nWConnectionSetBetterPathAvailableHandlerErr)
 	}
@@ -1552,9 +1922,12 @@ func tryNWConnectionSetBetterPathAvailableHandler(connection NWConnection, handl
 
 // NWConnectionSetBetterPathAvailableHandler sets a handler that receives updates when an alternative network path is preferred over the current path.
 //
+// It panics if nw_connection_set_better_path_available_handler is unavailable at run time;
+// use [TryNWConnectionSetBetterPathAvailableHandler] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_connection_set_better_path_available_handler(_:_:)
 func NWConnectionSetBetterPathAvailableHandler(connection NWConnection, handler NWConnectionBooleanEventHandler) {
-	if callErr := tryNWConnectionSetBetterPathAvailableHandler(connection, handler); callErr != nil {
+	if callErr := TryNWConnectionSetBetterPathAvailableHandler(connection, handler); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -1562,11 +1935,13 @@ func NWConnectionSetBetterPathAvailableHandler(connection NWConnection, handler 
 var _nWConnectionSetPathChangedHandler func(connection NWConnection, handler unsafe.Pointer)
 var _nWConnectionSetPathChangedHandlerErr error
 
-func tryNWConnectionSetPathChangedHandler(connection NWConnection, handler NWConnectionPathEventHandler) error {
+// TryNWConnectionSetPathChangedHandler is like [NWConnectionSetPathChangedHandler] but returns an error
+// instead of panicking if nw_connection_set_path_changed_handler is unavailable at run time.
+func TryNWConnectionSetPathChangedHandler(connection NWConnection, handler NWConnectionPathEventHandler) error {
 	if _nWConnectionSetPathChangedHandler == nil {
 		return symbolCallError("nw_connection_set_path_changed_handler", "10.14", _nWConnectionSetPathChangedHandlerErr)
 	}
-	_block0Value := objc.NewBlock(func(_ objc.Block, blockArg0 objc.ID) { handler(NWPathFromID(blockArg0)) })
+	_block0Value := objc.NewBlock(func(_ objc.Block, blockArg0 NWPath) { handler(blockArg0) })
 	retainNetworkAsyncBlock(connection.ID, "nw_connection_set_path_changed_handler:0", _block0Value)
 	_block0 := unsafe.Pointer(_block0Value)
 	_nWConnectionSetPathChangedHandler(connection, _block0)
@@ -1575,9 +1950,12 @@ func tryNWConnectionSetPathChangedHandler(connection NWConnection, handler NWCon
 
 // NWConnectionSetPathChangedHandler sets a handler that receives network path updates.
 //
+// It panics if nw_connection_set_path_changed_handler is unavailable at run time;
+// use [TryNWConnectionSetPathChangedHandler] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_connection_set_path_changed_handler(_:_:)
 func NWConnectionSetPathChangedHandler(connection NWConnection, handler NWConnectionPathEventHandler) {
-	if callErr := tryNWConnectionSetPathChangedHandler(connection, handler); callErr != nil {
+	if callErr := TryNWConnectionSetPathChangedHandler(connection, handler); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -1585,7 +1963,9 @@ func NWConnectionSetPathChangedHandler(connection NWConnection, handler NWConnec
 var _nWConnectionSetQueue func(connection NWConnection, queue uintptr)
 var _nWConnectionSetQueueErr error
 
-func tryNWConnectionSetQueue(connection NWConnection, queue dispatch.Queue) error {
+// TryNWConnectionSetQueue is like [NWConnectionSetQueue] but returns an error
+// instead of panicking if nw_connection_set_queue is unavailable at run time.
+func TryNWConnectionSetQueue(connection NWConnection, queue dispatch.Queue) error {
 	if _nWConnectionSetQueue == nil {
 		return symbolCallError("nw_connection_set_queue", "10.14", _nWConnectionSetQueueErr)
 	}
@@ -1595,9 +1975,12 @@ func tryNWConnectionSetQueue(connection NWConnection, queue dispatch.Queue) erro
 
 // NWConnectionSetQueue sets the queue on which all connection events are delivered.
 //
+// It panics if nw_connection_set_queue is unavailable at run time;
+// use [TryNWConnectionSetQueue] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_connection_set_queue(_:_:)
 func NWConnectionSetQueue(connection NWConnection, queue dispatch.Queue) {
-	if callErr := tryNWConnectionSetQueue(connection, queue); callErr != nil {
+	if callErr := TryNWConnectionSetQueue(connection, queue); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -1605,7 +1988,9 @@ func NWConnectionSetQueue(connection NWConnection, queue dispatch.Queue) {
 var _nWConnectionSetStateChangedHandler func(connection NWConnection, handler unsafe.Pointer)
 var _nWConnectionSetStateChangedHandlerErr error
 
-func tryNWConnectionSetStateChangedHandler(connection NWConnection, handler NWConnectionStateChangedHandler) error {
+// TryNWConnectionSetStateChangedHandler is like [NWConnectionSetStateChangedHandler] but returns an error
+// instead of panicking if nw_connection_set_state_changed_handler is unavailable at run time.
+func TryNWConnectionSetStateChangedHandler(connection NWConnection, handler NWConnectionStateChangedHandler) error {
 	if _nWConnectionSetStateChangedHandler == nil {
 		return symbolCallError("nw_connection_set_state_changed_handler", "10.14", _nWConnectionSetStateChangedHandlerErr)
 	}
@@ -1620,9 +2005,12 @@ func tryNWConnectionSetStateChangedHandler(connection NWConnection, handler NWCo
 
 // NWConnectionSetStateChangedHandler sets a handler to receive connection state updates.
 //
+// It panics if nw_connection_set_state_changed_handler is unavailable at run time;
+// use [TryNWConnectionSetStateChangedHandler] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_connection_set_state_changed_handler(_:_:)
 func NWConnectionSetStateChangedHandler(connection NWConnection, handler NWConnectionStateChangedHandler) {
-	if callErr := tryNWConnectionSetStateChangedHandler(connection, handler); callErr != nil {
+	if callErr := TryNWConnectionSetStateChangedHandler(connection, handler); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -1630,7 +2018,9 @@ func NWConnectionSetStateChangedHandler(connection NWConnection, handler NWConne
 var _nWConnectionSetViabilityChangedHandler func(connection NWConnection, handler unsafe.Pointer)
 var _nWConnectionSetViabilityChangedHandlerErr error
 
-func tryNWConnectionSetViabilityChangedHandler(connection NWConnection, handler NWConnectionBooleanEventHandler) error {
+// TryNWConnectionSetViabilityChangedHandler is like [NWConnectionSetViabilityChangedHandler] but returns an error
+// instead of panicking if nw_connection_set_viability_changed_handler is unavailable at run time.
+func TryNWConnectionSetViabilityChangedHandler(connection NWConnection, handler NWConnectionBooleanEventHandler) error {
 	if _nWConnectionSetViabilityChangedHandler == nil {
 		return symbolCallError("nw_connection_set_viability_changed_handler", "10.14", _nWConnectionSetViabilityChangedHandlerErr)
 	}
@@ -1643,9 +2033,12 @@ func tryNWConnectionSetViabilityChangedHandler(connection NWConnection, handler 
 
 // NWConnectionSetViabilityChangedHandler sets a handler that receives updates when data can be sent and received.
 //
+// It panics if nw_connection_set_viability_changed_handler is unavailable at run time;
+// use [TryNWConnectionSetViabilityChangedHandler] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_connection_set_viability_changed_handler(_:_:)
 func NWConnectionSetViabilityChangedHandler(connection NWConnection, handler NWConnectionBooleanEventHandler) {
-	if callErr := tryNWConnectionSetViabilityChangedHandler(connection, handler); callErr != nil {
+	if callErr := TryNWConnectionSetViabilityChangedHandler(connection, handler); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -1653,7 +2046,9 @@ func NWConnectionSetViabilityChangedHandler(connection NWConnection, handler NWC
 var _nWConnectionStart func(connection NWConnection)
 var _nWConnectionStartErr error
 
-func tryNWConnectionStart(connection NWConnection) error {
+// TryNWConnectionStart is like [NWConnectionStart] but returns an error
+// instead of panicking if nw_connection_start is unavailable at run time.
+func TryNWConnectionStart(connection NWConnection) error {
 	if _nWConnectionStart == nil {
 		return symbolCallError("nw_connection_start", "10.14", _nWConnectionStartErr)
 	}
@@ -1663,9 +2058,12 @@ func tryNWConnectionStart(connection NWConnection) error {
 
 // NWConnectionStart starts establishing a connection.
 //
+// It panics if nw_connection_start is unavailable at run time;
+// use [TryNWConnectionStart] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_connection_start(_:)
 func NWConnectionStart(connection NWConnection) {
-	if callErr := tryNWConnectionStart(connection); callErr != nil {
+	if callErr := TryNWConnectionStart(connection); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -1673,7 +2071,9 @@ func NWConnectionStart(connection NWConnection) {
 var _nWContentContextCopyAntecedent func(context NWContentContext) NWContentContext
 var _nWContentContextCopyAntecedentErr error
 
-func tryNWContentContextCopyAntecedent(context NWContentContext) (NWContentContext, error) {
+// TryNWContentContextCopyAntecedent is like [NWContentContextCopyAntecedent] but returns an error
+// instead of panicking if nw_content_context_copy_antecedent is unavailable at run time.
+func TryNWContentContextCopyAntecedent(context NWContentContext) (NWContentContext, error) {
 	if _nWContentContextCopyAntecedent == nil {
 		return *new(NWContentContext), symbolCallError("nw_content_context_copy_antecedent", "10.14", _nWContentContextCopyAntecedentErr)
 	}
@@ -1682,9 +2082,12 @@ func tryNWContentContextCopyAntecedent(context NWContentContext) (NWContentConte
 
 // NWContentContextCopyAntecedent accesses the optional message context that must be sent before the context you are sending.
 //
+// It panics if nw_content_context_copy_antecedent is unavailable at run time;
+// use [TryNWContentContextCopyAntecedent] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_content_context_copy_antecedent(_:)
 func NWContentContextCopyAntecedent(context NWContentContext) NWContentContext {
-	result, callErr := tryNWContentContextCopyAntecedent(context)
+	result, callErr := TryNWContentContextCopyAntecedent(context)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1694,7 +2097,9 @@ func NWContentContextCopyAntecedent(context NWContentContext) NWContentContext {
 var _nWContentContextCopyProtocolMetadata func(context NWContentContext, protocol_ NWProtocolDefinition) NWProtocolMetadata
 var _nWContentContextCopyProtocolMetadataErr error
 
-func tryNWContentContextCopyProtocolMetadata(context NWContentContext, protocol_ NWProtocolDefinition) (NWProtocolMetadata, error) {
+// TryNWContentContextCopyProtocolMetadata is like [NWContentContextCopyProtocolMetadata] but returns an error
+// instead of panicking if nw_content_context_copy_protocol_metadata is unavailable at run time.
+func TryNWContentContextCopyProtocolMetadata(context NWContentContext, protocol_ NWProtocolDefinition) (NWProtocolMetadata, error) {
 	if _nWContentContextCopyProtocolMetadata == nil {
 		return *new(NWProtocolMetadata), symbolCallError("nw_content_context_copy_protocol_metadata", "10.14", _nWContentContextCopyProtocolMetadataErr)
 	}
@@ -1703,9 +2108,12 @@ func tryNWContentContextCopyProtocolMetadata(context NWContentContext, protocol_
 
 // NWContentContextCopyProtocolMetadata retreives the metadata associated with a specific protocol.
 //
+// It panics if nw_content_context_copy_protocol_metadata is unavailable at run time;
+// use [TryNWContentContextCopyProtocolMetadata] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_content_context_copy_protocol_metadata(_:_:)
 func NWContentContextCopyProtocolMetadata(context NWContentContext, protocol_ NWProtocolDefinition) NWProtocolMetadata {
-	result, callErr := tryNWContentContextCopyProtocolMetadata(context, protocol_)
+	result, callErr := TryNWContentContextCopyProtocolMetadata(context, protocol_)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1715,7 +2123,9 @@ func NWContentContextCopyProtocolMetadata(context NWContentContext, protocol_ NW
 var _nWContentContextCreate func(context_identifier string) NWContentContext
 var _nWContentContextCreateErr error
 
-func tryNWContentContextCreate(context_identifier string) (NWContentContext, error) {
+// TryNWContentContextCreate is like [NWContentContextCreate] but returns an error
+// instead of panicking if nw_content_context_create is unavailable at run time.
+func TryNWContentContextCreate(context_identifier string) (NWContentContext, error) {
 	if _nWContentContextCreate == nil {
 		return *new(NWContentContext), symbolCallError("nw_content_context_create", "10.14", _nWContentContextCreateErr)
 	}
@@ -1724,9 +2134,12 @@ func tryNWContentContextCreate(context_identifier string) (NWContentContext, err
 
 // NWContentContextCreate initializes a custom message context.
 //
+// It panics if nw_content_context_create is unavailable at run time;
+// use [TryNWContentContextCreate] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_content_context_create(_:)
 func NWContentContextCreate(context_identifier string) NWContentContext {
-	result, callErr := tryNWContentContextCreate(context_identifier)
+	result, callErr := TryNWContentContextCreate(context_identifier)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1736,7 +2149,9 @@ func NWContentContextCreate(context_identifier string) NWContentContext {
 var _nWContentContextForeachProtocolMetadata func(context NWContentContext)
 var _nWContentContextForeachProtocolMetadataErr error
 
-func tryNWContentContextForeachProtocolMetadata(context NWContentContext) error {
+// TryNWContentContextForeachProtocolMetadata is like [NWContentContextForeachProtocolMetadata] but returns an error
+// instead of panicking if nw_content_context_foreach_protocol_metadata is unavailable at run time.
+func TryNWContentContextForeachProtocolMetadata(context NWContentContext) error {
 	if _nWContentContextForeachProtocolMetadata == nil {
 		return symbolCallError("nw_content_context_foreach_protocol_metadata", "10.14", _nWContentContextForeachProtocolMetadataErr)
 	}
@@ -1746,9 +2161,12 @@ func tryNWContentContextForeachProtocolMetadata(context NWContentContext) error 
 
 // NWContentContextForeachProtocolMetadata iterates through all protocol metadata associated with the message context.
 //
+// It panics if nw_content_context_foreach_protocol_metadata is unavailable at run time;
+// use [TryNWContentContextForeachProtocolMetadata] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_content_context_foreach_protocol_metadata(_:_:)
 func NWContentContextForeachProtocolMetadata(context NWContentContext) {
-	if callErr := tryNWContentContextForeachProtocolMetadata(context); callErr != nil {
+	if callErr := TryNWContentContextForeachProtocolMetadata(context); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -1756,7 +2174,9 @@ func NWContentContextForeachProtocolMetadata(context NWContentContext) {
 var _nWContentContextGetExpirationMilliseconds func(context NWContentContext) uint64
 var _nWContentContextGetExpirationMillisecondsErr error
 
-func tryNWContentContextGetExpirationMilliseconds(context NWContentContext) (uint64, error) {
+// TryNWContentContextGetExpirationMilliseconds is like [NWContentContextGetExpirationMilliseconds] but returns an error
+// instead of panicking if nw_content_context_get_expiration_milliseconds is unavailable at run time.
+func TryNWContentContextGetExpirationMilliseconds(context NWContentContext) (uint64, error) {
 	if _nWContentContextGetExpirationMilliseconds == nil {
 		return 0, symbolCallError("nw_content_context_get_expiration_milliseconds", "10.14", _nWContentContextGetExpirationMillisecondsErr)
 	}
@@ -1765,9 +2185,12 @@ func tryNWContentContextGetExpirationMilliseconds(context NWContentContext) (uin
 
 // NWContentContextGetExpirationMilliseconds accesses the expiration set for this message context.
 //
+// It panics if nw_content_context_get_expiration_milliseconds is unavailable at run time;
+// use [TryNWContentContextGetExpirationMilliseconds] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_content_context_get_expiration_milliseconds(_:)
 func NWContentContextGetExpirationMilliseconds(context NWContentContext) uint64 {
-	result, callErr := tryNWContentContextGetExpirationMilliseconds(context)
+	result, callErr := TryNWContentContextGetExpirationMilliseconds(context)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1777,7 +2200,9 @@ func NWContentContextGetExpirationMilliseconds(context NWContentContext) uint64 
 var _nWContentContextGetIdentifier func(context NWContentContext) *byte
 var _nWContentContextGetIdentifierErr error
 
-func tryNWContentContextGetIdentifier(context NWContentContext) (*byte, error) {
+// TryNWContentContextGetIdentifier is like [NWContentContextGetIdentifier] but returns an error
+// instead of panicking if nw_content_context_get_identifier is unavailable at run time.
+func TryNWContentContextGetIdentifier(context NWContentContext) (*byte, error) {
 	if _nWContentContextGetIdentifier == nil {
 		return nil, symbolCallError("nw_content_context_get_identifier", "10.14", _nWContentContextGetIdentifierErr)
 	}
@@ -1786,9 +2211,12 @@ func tryNWContentContextGetIdentifier(context NWContentContext) (*byte, error) {
 
 // NWContentContextGetIdentifier accesses the identifier used to create this message context.
 //
+// It panics if nw_content_context_get_identifier is unavailable at run time;
+// use [TryNWContentContextGetIdentifier] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_content_context_get_identifier(_:)
 func NWContentContextGetIdentifier(context NWContentContext) *byte {
-	result, callErr := tryNWContentContextGetIdentifier(context)
+	result, callErr := TryNWContentContextGetIdentifier(context)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1798,7 +2226,9 @@ func NWContentContextGetIdentifier(context NWContentContext) *byte {
 var _nWContentContextGetIsFinal func(context NWContentContext) bool
 var _nWContentContextGetIsFinalErr error
 
-func tryNWContentContextGetIsFinal(context NWContentContext) (bool, error) {
+// TryNWContentContextGetIsFinal is like [NWContentContextGetIsFinal] but returns an error
+// instead of panicking if nw_content_context_get_is_final is unavailable at run time.
+func TryNWContentContextGetIsFinal(context NWContentContext) (bool, error) {
 	if _nWContentContextGetIsFinal == nil {
 		return false, symbolCallError("nw_content_context_get_is_final", "10.14", _nWContentContextGetIsFinalErr)
 	}
@@ -1807,9 +2237,12 @@ func tryNWContentContextGetIsFinal(context NWContentContext) (bool, error) {
 
 // NWContentContextGetIsFinal checks whether this context represents the final message being received.
 //
+// It panics if nw_content_context_get_is_final is unavailable at run time;
+// use [TryNWContentContextGetIsFinal] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_content_context_get_is_final(_:)
 func NWContentContextGetIsFinal(context NWContentContext) bool {
-	result, callErr := tryNWContentContextGetIsFinal(context)
+	result, callErr := TryNWContentContextGetIsFinal(context)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1819,7 +2252,9 @@ func NWContentContextGetIsFinal(context NWContentContext) bool {
 var _nWContentContextGetRelativePriority func(context NWContentContext) float64
 var _nWContentContextGetRelativePriorityErr error
 
-func tryNWContentContextGetRelativePriority(context NWContentContext) (float64, error) {
+// TryNWContentContextGetRelativePriority is like [NWContentContextGetRelativePriority] but returns an error
+// instead of panicking if nw_content_context_get_relative_priority is unavailable at run time.
+func TryNWContentContextGetRelativePriority(context NWContentContext) (float64, error) {
 	if _nWContentContextGetRelativePriority == nil {
 		return 0.0, symbolCallError("nw_content_context_get_relative_priority", "10.14", _nWContentContextGetRelativePriorityErr)
 	}
@@ -1828,9 +2263,12 @@ func tryNWContentContextGetRelativePriority(context NWContentContext) (float64, 
 
 // NWContentContextGetRelativePriority accesses the relative value of priority used to reorder contexts when sending.
 //
+// It panics if nw_content_context_get_relative_priority is unavailable at run time;
+// use [TryNWContentContextGetRelativePriority] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_content_context_get_relative_priority(_:)
 func NWContentContextGetRelativePriority(context NWContentContext) float64 {
-	result, callErr := tryNWContentContextGetRelativePriority(context)
+	result, callErr := TryNWContentContextGetRelativePriority(context)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1840,7 +2278,9 @@ func NWContentContextGetRelativePriority(context NWContentContext) float64 {
 var _nWContentContextSetAntecedent func(context NWContentContext, antecedent_context NWContentContext)
 var _nWContentContextSetAntecedentErr error
 
-func tryNWContentContextSetAntecedent(context NWContentContext, antecedent_context NWContentContext) error {
+// TryNWContentContextSetAntecedent is like [NWContentContextSetAntecedent] but returns an error
+// instead of panicking if nw_content_context_set_antecedent is unavailable at run time.
+func TryNWContentContextSetAntecedent(context NWContentContext, antecedent_context NWContentContext) error {
 	if _nWContentContextSetAntecedent == nil {
 		return symbolCallError("nw_content_context_set_antecedent", "10.14", _nWContentContextSetAntecedentErr)
 	}
@@ -1850,9 +2290,12 @@ func tryNWContentContextSetAntecedent(context NWContentContext, antecedent_conte
 
 // NWContentContextSetAntecedent set an optional message context that must be sent before the context you are sending.
 //
+// It panics if nw_content_context_set_antecedent is unavailable at run time;
+// use [TryNWContentContextSetAntecedent] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_content_context_set_antecedent(_:_:)
 func NWContentContextSetAntecedent(context NWContentContext, antecedent_context NWContentContext) {
-	if callErr := tryNWContentContextSetAntecedent(context, antecedent_context); callErr != nil {
+	if callErr := TryNWContentContextSetAntecedent(context, antecedent_context); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -1860,7 +2303,9 @@ func NWContentContextSetAntecedent(context NWContentContext, antecedent_context 
 var _nWContentContextSetExpirationMilliseconds func(context NWContentContext, expiration_milliseconds uint64)
 var _nWContentContextSetExpirationMillisecondsErr error
 
-func tryNWContentContextSetExpirationMilliseconds(context NWContentContext, expiration_milliseconds uint64) error {
+// TryNWContentContextSetExpirationMilliseconds is like [NWContentContextSetExpirationMilliseconds] but returns an error
+// instead of panicking if nw_content_context_set_expiration_milliseconds is unavailable at run time.
+func TryNWContentContextSetExpirationMilliseconds(context NWContentContext, expiration_milliseconds uint64) error {
 	if _nWContentContextSetExpirationMilliseconds == nil {
 		return symbolCallError("nw_content_context_set_expiration_milliseconds", "10.14", _nWContentContextSetExpirationMillisecondsErr)
 	}
@@ -1870,9 +2315,12 @@ func tryNWContentContextSetExpirationMilliseconds(context NWContentContext, expi
 
 // NWContentContextSetExpirationMilliseconds sets the number of milliseconds after which sending the data associated with this context must begin, otherwise the data is discarded.
 //
+// It panics if nw_content_context_set_expiration_milliseconds is unavailable at run time;
+// use [TryNWContentContextSetExpirationMilliseconds] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_content_context_set_expiration_milliseconds(_:_:)
 func NWContentContextSetExpirationMilliseconds(context NWContentContext, expiration_milliseconds uint64) {
-	if callErr := tryNWContentContextSetExpirationMilliseconds(context, expiration_milliseconds); callErr != nil {
+	if callErr := TryNWContentContextSetExpirationMilliseconds(context, expiration_milliseconds); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -1880,7 +2328,9 @@ func NWContentContextSetExpirationMilliseconds(context NWContentContext, expirat
 var _nWContentContextSetIsFinal func(context NWContentContext, is_final bool)
 var _nWContentContextSetIsFinalErr error
 
-func tryNWContentContextSetIsFinal(context NWContentContext, is_final bool) error {
+// TryNWContentContextSetIsFinal is like [NWContentContextSetIsFinal] but returns an error
+// instead of panicking if nw_content_context_set_is_final is unavailable at run time.
+func TryNWContentContextSetIsFinal(context NWContentContext, is_final bool) error {
 	if _nWContentContextSetIsFinal == nil {
 		return symbolCallError("nw_content_context_set_is_final", "10.14", _nWContentContextSetIsFinalErr)
 	}
@@ -1890,9 +2340,12 @@ func tryNWContentContextSetIsFinal(context NWContentContext, is_final bool) erro
 
 // NWContentContextSetIsFinal sets a Boolean indicating if this context represents the final message being sent.
 //
+// It panics if nw_content_context_set_is_final is unavailable at run time;
+// use [TryNWContentContextSetIsFinal] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_content_context_set_is_final(_:_:)
 func NWContentContextSetIsFinal(context NWContentContext, is_final bool) {
-	if callErr := tryNWContentContextSetIsFinal(context, is_final); callErr != nil {
+	if callErr := TryNWContentContextSetIsFinal(context, is_final); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -1900,7 +2353,9 @@ func NWContentContextSetIsFinal(context NWContentContext, is_final bool) {
 var _nWContentContextSetMetadataForProtocol func(context NWContentContext, protocol_metadata NWProtocolMetadata)
 var _nWContentContextSetMetadataForProtocolErr error
 
-func tryNWContentContextSetMetadataForProtocol(context NWContentContext, protocol_metadata NWProtocolMetadata) error {
+// TryNWContentContextSetMetadataForProtocol is like [NWContentContextSetMetadataForProtocol] but returns an error
+// instead of panicking if nw_content_context_set_metadata_for_protocol is unavailable at run time.
+func TryNWContentContextSetMetadataForProtocol(context NWContentContext, protocol_metadata NWProtocolMetadata) error {
 	if _nWContentContextSetMetadataForProtocol == nil {
 		return symbolCallError("nw_content_context_set_metadata_for_protocol", "10.14", _nWContentContextSetMetadataForProtocolErr)
 	}
@@ -1910,9 +2365,12 @@ func tryNWContentContextSetMetadataForProtocol(context NWContentContext, protoco
 
 // NWContentContextSetMetadataForProtocol sets protocol metadata to configure per-message or per-packet properties.
 //
+// It panics if nw_content_context_set_metadata_for_protocol is unavailable at run time;
+// use [TryNWContentContextSetMetadataForProtocol] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_content_context_set_metadata_for_protocol(_:_:)
 func NWContentContextSetMetadataForProtocol(context NWContentContext, protocol_metadata NWProtocolMetadata) {
-	if callErr := tryNWContentContextSetMetadataForProtocol(context, protocol_metadata); callErr != nil {
+	if callErr := TryNWContentContextSetMetadataForProtocol(context, protocol_metadata); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -1920,7 +2378,9 @@ func NWContentContextSetMetadataForProtocol(context NWContentContext, protocol_m
 var _nWContentContextSetRelativePriority func(context NWContentContext, relative_priority float64)
 var _nWContentContextSetRelativePriorityErr error
 
-func tryNWContentContextSetRelativePriority(context NWContentContext, relative_priority float64) error {
+// TryNWContentContextSetRelativePriority is like [NWContentContextSetRelativePriority] but returns an error
+// instead of panicking if nw_content_context_set_relative_priority is unavailable at run time.
+func TryNWContentContextSetRelativePriority(context NWContentContext, relative_priority float64) error {
 	if _nWContentContextSetRelativePriority == nil {
 		return symbolCallError("nw_content_context_set_relative_priority", "10.14", _nWContentContextSetRelativePriorityErr)
 	}
@@ -1930,9 +2390,12 @@ func tryNWContentContextSetRelativePriority(context NWContentContext, relative_p
 
 // NWContentContextSetRelativePriority sets the relative value of priority used to reorder contexts when sending.
 //
+// It panics if nw_content_context_set_relative_priority is unavailable at run time;
+// use [TryNWContentContextSetRelativePriority] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_content_context_set_relative_priority(_:_:)
 func NWContentContextSetRelativePriority(context NWContentContext, relative_priority float64) {
-	if callErr := tryNWContentContextSetRelativePriority(context, relative_priority); callErr != nil {
+	if callErr := TryNWContentContextSetRelativePriority(context, relative_priority); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -1940,7 +2403,9 @@ func NWContentContextSetRelativePriority(context NWContentContext, relative_prio
 var _nWDataTransferReportCollect func(report NWDataTransferReport, queue uintptr, collect_block unsafe.Pointer)
 var _nWDataTransferReportCollectErr error
 
-func tryNWDataTransferReportCollect(report NWDataTransferReport, queue dispatch.Queue, collect_block NWDataTransferReportCollectBlock) error {
+// TryNWDataTransferReportCollect is like [NWDataTransferReportCollect] but returns an error
+// instead of panicking if nw_data_transfer_report_collect is unavailable at run time.
+func TryNWDataTransferReportCollect(report NWDataTransferReport, queue dispatch.Queue, collect_block NWDataTransferReportCollectBlock) error {
 	if _nWDataTransferReportCollect == nil {
 		return symbolCallError("nw_data_transfer_report_collect", "10.15", _nWDataTransferReportCollectErr)
 	}
@@ -1953,9 +2418,12 @@ func tryNWDataTransferReportCollect(report NWDataTransferReport, queue dispatch.
 
 // NWDataTransferReportCollect stops an outstanding data transfer report and calculates the results.
 //
+// It panics if nw_data_transfer_report_collect is unavailable at run time;
+// use [TryNWDataTransferReportCollect] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_data_transfer_report_collect(_:_:_:)
 func NWDataTransferReportCollect(report NWDataTransferReport, queue dispatch.Queue, collect_block NWDataTransferReportCollectBlock) {
-	if callErr := tryNWDataTransferReportCollect(report, queue, collect_block); callErr != nil {
+	if callErr := TryNWDataTransferReportCollect(report, queue, collect_block); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -1963,7 +2431,9 @@ func NWDataTransferReportCollect(report NWDataTransferReport, queue dispatch.Que
 var _nWDataTransferReportCopyPathInterface func(report NWDataTransferReport, path_index uint32) NWInterface
 var _nWDataTransferReportCopyPathInterfaceErr error
 
-func tryNWDataTransferReportCopyPathInterface(report NWDataTransferReport, path_index uint32) (NWInterface, error) {
+// TryNWDataTransferReportCopyPathInterface is like [NWDataTransferReportCopyPathInterface] but returns an error
+// instead of panicking if nw_data_transfer_report_copy_path_interface is unavailable at run time.
+func TryNWDataTransferReportCopyPathInterface(report NWDataTransferReport, path_index uint32) (NWInterface, error) {
 	if _nWDataTransferReportCopyPathInterface == nil {
 		return *new(NWInterface), symbolCallError("nw_data_transfer_report_copy_path_interface", "10.15", _nWDataTransferReportCopyPathInterfaceErr)
 	}
@@ -1972,9 +2442,12 @@ func tryNWDataTransferReportCopyPathInterface(report NWDataTransferReport, path_
 
 // NWDataTransferReportCopyPathInterface accesses the network interface the path used.
 //
+// It panics if nw_data_transfer_report_copy_path_interface is unavailable at run time;
+// use [TryNWDataTransferReportCopyPathInterface] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_data_transfer_report_copy_path_interface(_:_:)
 func NWDataTransferReportCopyPathInterface(report NWDataTransferReport, path_index uint32) NWInterface {
-	result, callErr := tryNWDataTransferReportCopyPathInterface(report, path_index)
+	result, callErr := TryNWDataTransferReportCopyPathInterface(report, path_index)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1984,7 +2457,9 @@ func NWDataTransferReportCopyPathInterface(report NWDataTransferReport, path_ind
 var _nWDataTransferReportGetDurationMilliseconds func(report NWDataTransferReport) uint64
 var _nWDataTransferReportGetDurationMillisecondsErr error
 
-func tryNWDataTransferReportGetDurationMilliseconds(report NWDataTransferReport) (uint64, error) {
+// TryNWDataTransferReportGetDurationMilliseconds is like [NWDataTransferReportGetDurationMilliseconds] but returns an error
+// instead of panicking if nw_data_transfer_report_get_duration_milliseconds is unavailable at run time.
+func TryNWDataTransferReportGetDurationMilliseconds(report NWDataTransferReport) (uint64, error) {
 	if _nWDataTransferReportGetDurationMilliseconds == nil {
 		return 0, symbolCallError("nw_data_transfer_report_get_duration_milliseconds", "10.15", _nWDataTransferReportGetDurationMillisecondsErr)
 	}
@@ -1993,9 +2468,12 @@ func tryNWDataTransferReportGetDurationMilliseconds(report NWDataTransferReport)
 
 // NWDataTransferReportGetDurationMilliseconds checks the duration of the data transfer report, from when it was started to when it was collected.
 //
+// It panics if nw_data_transfer_report_get_duration_milliseconds is unavailable at run time;
+// use [TryNWDataTransferReportGetDurationMilliseconds] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_data_transfer_report_get_duration_milliseconds(_:)
 func NWDataTransferReportGetDurationMilliseconds(report NWDataTransferReport) uint64 {
-	result, callErr := tryNWDataTransferReportGetDurationMilliseconds(report)
+	result, callErr := TryNWDataTransferReportGetDurationMilliseconds(report)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -2005,7 +2483,9 @@ func NWDataTransferReportGetDurationMilliseconds(report NWDataTransferReport) ui
 var _nWDataTransferReportGetPathCount func(report NWDataTransferReport) uint32
 var _nWDataTransferReportGetPathCountErr error
 
-func tryNWDataTransferReportGetPathCount(report NWDataTransferReport) (uint32, error) {
+// TryNWDataTransferReportGetPathCount is like [NWDataTransferReportGetPathCount] but returns an error
+// instead of panicking if nw_data_transfer_report_get_path_count is unavailable at run time.
+func TryNWDataTransferReportGetPathCount(report NWDataTransferReport) (uint32, error) {
 	if _nWDataTransferReportGetPathCount == nil {
 		return 0, symbolCallError("nw_data_transfer_report_get_path_count", "10.15", _nWDataTransferReportGetPathCountErr)
 	}
@@ -2014,9 +2494,12 @@ func tryNWDataTransferReportGetPathCount(report NWDataTransferReport) (uint32, e
 
 // NWDataTransferReportGetPathCount checks the number of valid paths in the report.
 //
+// It panics if nw_data_transfer_report_get_path_count is unavailable at run time;
+// use [TryNWDataTransferReportGetPathCount] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_data_transfer_report_get_path_count(_:)
 func NWDataTransferReportGetPathCount(report NWDataTransferReport) uint32 {
-	result, callErr := tryNWDataTransferReportGetPathCount(report)
+	result, callErr := TryNWDataTransferReportGetPathCount(report)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -2026,7 +2509,9 @@ func NWDataTransferReportGetPathCount(report NWDataTransferReport) uint32 {
 var _nWDataTransferReportGetPathRadioType func(report NWDataTransferReport, path_index uint32) NWInterfaceRadioType
 var _nWDataTransferReportGetPathRadioTypeErr error
 
-func tryNWDataTransferReportGetPathRadioType(report NWDataTransferReport, path_index uint32) (NWInterfaceRadioType, error) {
+// TryNWDataTransferReportGetPathRadioType is like [NWDataTransferReportGetPathRadioType] but returns an error
+// instead of panicking if nw_data_transfer_report_get_path_radio_type is unavailable at run time.
+func TryNWDataTransferReportGetPathRadioType(report NWDataTransferReport, path_index uint32) (NWInterfaceRadioType, error) {
 	if _nWDataTransferReportGetPathRadioType == nil {
 		return *new(NWInterfaceRadioType), symbolCallError("nw_data_transfer_report_get_path_radio_type", "12.0", _nWDataTransferReportGetPathRadioTypeErr)
 	}
@@ -2035,9 +2520,12 @@ func tryNWDataTransferReportGetPathRadioType(report NWDataTransferReport, path_i
 
 // NWDataTransferReportGetPathRadioType.
 //
+// It panics if nw_data_transfer_report_get_path_radio_type is unavailable at run time;
+// use [TryNWDataTransferReportGetPathRadioType] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_data_transfer_report_get_path_radio_type(_:_:)
 func NWDataTransferReportGetPathRadioType(report NWDataTransferReport, path_index uint32) NWInterfaceRadioType {
-	result, callErr := tryNWDataTransferReportGetPathRadioType(report, path_index)
+	result, callErr := TryNWDataTransferReportGetPathRadioType(report, path_index)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -2047,7 +2535,9 @@ func NWDataTransferReportGetPathRadioType(report NWDataTransferReport, path_inde
 var _nWDataTransferReportGetReceivedApplicationByteCount func(report NWDataTransferReport, path_index uint32) uint64
 var _nWDataTransferReportGetReceivedApplicationByteCountErr error
 
-func tryNWDataTransferReportGetReceivedApplicationByteCount(report NWDataTransferReport, path_index uint32) (uint64, error) {
+// TryNWDataTransferReportGetReceivedApplicationByteCount is like [NWDataTransferReportGetReceivedApplicationByteCount] but returns an error
+// instead of panicking if nw_data_transfer_report_get_received_application_byte_count is unavailable at run time.
+func TryNWDataTransferReportGetReceivedApplicationByteCount(report NWDataTransferReport, path_index uint32) (uint64, error) {
 	if _nWDataTransferReportGetReceivedApplicationByteCount == nil {
 		return 0, symbolCallError("nw_data_transfer_report_get_received_application_byte_count", "10.15", _nWDataTransferReportGetReceivedApplicationByteCountErr)
 	}
@@ -2056,9 +2546,12 @@ func tryNWDataTransferReportGetReceivedApplicationByteCount(report NWDataTransfe
 
 // NWDataTransferReportGetReceivedApplicationByteCount accesses the number of bytes the connection delivered.
 //
+// It panics if nw_data_transfer_report_get_received_application_byte_count is unavailable at run time;
+// use [TryNWDataTransferReportGetReceivedApplicationByteCount] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_data_transfer_report_get_received_application_byte_count(_:_:)
 func NWDataTransferReportGetReceivedApplicationByteCount(report NWDataTransferReport, path_index uint32) uint64 {
-	result, callErr := tryNWDataTransferReportGetReceivedApplicationByteCount(report, path_index)
+	result, callErr := TryNWDataTransferReportGetReceivedApplicationByteCount(report, path_index)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -2068,7 +2561,9 @@ func NWDataTransferReportGetReceivedApplicationByteCount(report NWDataTransferRe
 var _nWDataTransferReportGetReceivedIPPacketCount func(report NWDataTransferReport, path_index uint32) uint64
 var _nWDataTransferReportGetReceivedIPPacketCountErr error
 
-func tryNWDataTransferReportGetReceivedIPPacketCount(report NWDataTransferReport, path_index uint32) (uint64, error) {
+// TryNWDataTransferReportGetReceivedIPPacketCount is like [NWDataTransferReportGetReceivedIPPacketCount] but returns an error
+// instead of panicking if nw_data_transfer_report_get_received_ip_packet_count is unavailable at run time.
+func TryNWDataTransferReportGetReceivedIPPacketCount(report NWDataTransferReport, path_index uint32) (uint64, error) {
 	if _nWDataTransferReportGetReceivedIPPacketCount == nil {
 		return 0, symbolCallError("nw_data_transfer_report_get_received_ip_packet_count", "10.15", _nWDataTransferReportGetReceivedIPPacketCountErr)
 	}
@@ -2077,9 +2572,12 @@ func tryNWDataTransferReportGetReceivedIPPacketCount(report NWDataTransferReport
 
 // NWDataTransferReportGetReceivedIPPacketCount accesses the number of IP packets the connection received.
 //
+// It panics if nw_data_transfer_report_get_received_ip_packet_count is unavailable at run time;
+// use [TryNWDataTransferReportGetReceivedIPPacketCount] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_data_transfer_report_get_received_ip_packet_count(_:_:)
 func NWDataTransferReportGetReceivedIPPacketCount(report NWDataTransferReport, path_index uint32) uint64 {
-	result, callErr := tryNWDataTransferReportGetReceivedIPPacketCount(report, path_index)
+	result, callErr := TryNWDataTransferReportGetReceivedIPPacketCount(report, path_index)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -2089,7 +2587,9 @@ func NWDataTransferReportGetReceivedIPPacketCount(report NWDataTransferReport, p
 var _nWDataTransferReportGetReceivedTransportByteCount func(report NWDataTransferReport, path_index uint32) uint64
 var _nWDataTransferReportGetReceivedTransportByteCountErr error
 
-func tryNWDataTransferReportGetReceivedTransportByteCount(report NWDataTransferReport, path_index uint32) (uint64, error) {
+// TryNWDataTransferReportGetReceivedTransportByteCount is like [NWDataTransferReportGetReceivedTransportByteCount] but returns an error
+// instead of panicking if nw_data_transfer_report_get_received_transport_byte_count is unavailable at run time.
+func TryNWDataTransferReportGetReceivedTransportByteCount(report NWDataTransferReport, path_index uint32) (uint64, error) {
 	if _nWDataTransferReportGetReceivedTransportByteCount == nil {
 		return 0, symbolCallError("nw_data_transfer_report_get_received_transport_byte_count", "10.15", _nWDataTransferReportGetReceivedTransportByteCountErr)
 	}
@@ -2098,9 +2598,12 @@ func tryNWDataTransferReportGetReceivedTransportByteCount(report NWDataTransferR
 
 // NWDataTransferReportGetReceivedTransportByteCount accesses the number of bytes the transport protocol delivered.
 //
+// It panics if nw_data_transfer_report_get_received_transport_byte_count is unavailable at run time;
+// use [TryNWDataTransferReportGetReceivedTransportByteCount] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_data_transfer_report_get_received_transport_byte_count(_:_:)
 func NWDataTransferReportGetReceivedTransportByteCount(report NWDataTransferReport, path_index uint32) uint64 {
-	result, callErr := tryNWDataTransferReportGetReceivedTransportByteCount(report, path_index)
+	result, callErr := TryNWDataTransferReportGetReceivedTransportByteCount(report, path_index)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -2110,7 +2613,9 @@ func NWDataTransferReportGetReceivedTransportByteCount(report NWDataTransferRepo
 var _nWDataTransferReportGetReceivedTransportDuplicateByteCount func(report NWDataTransferReport, path_index uint32) uint64
 var _nWDataTransferReportGetReceivedTransportDuplicateByteCountErr error
 
-func tryNWDataTransferReportGetReceivedTransportDuplicateByteCount(report NWDataTransferReport, path_index uint32) (uint64, error) {
+// TryNWDataTransferReportGetReceivedTransportDuplicateByteCount is like [NWDataTransferReportGetReceivedTransportDuplicateByteCount] but returns an error
+// instead of panicking if nw_data_transfer_report_get_received_transport_duplicate_byte_count is unavailable at run time.
+func TryNWDataTransferReportGetReceivedTransportDuplicateByteCount(report NWDataTransferReport, path_index uint32) (uint64, error) {
 	if _nWDataTransferReportGetReceivedTransportDuplicateByteCount == nil {
 		return 0, symbolCallError("nw_data_transfer_report_get_received_transport_duplicate_byte_count", "10.15", _nWDataTransferReportGetReceivedTransportDuplicateByteCountErr)
 	}
@@ -2119,9 +2624,12 @@ func tryNWDataTransferReportGetReceivedTransportDuplicateByteCount(report NWData
 
 // NWDataTransferReportGetReceivedTransportDuplicateByteCount accesses the number of duplicated bytes the transport protocol detected.
 //
+// It panics if nw_data_transfer_report_get_received_transport_duplicate_byte_count is unavailable at run time;
+// use [TryNWDataTransferReportGetReceivedTransportDuplicateByteCount] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_data_transfer_report_get_received_transport_duplicate_byte_count(_:_:)
 func NWDataTransferReportGetReceivedTransportDuplicateByteCount(report NWDataTransferReport, path_index uint32) uint64 {
-	result, callErr := tryNWDataTransferReportGetReceivedTransportDuplicateByteCount(report, path_index)
+	result, callErr := TryNWDataTransferReportGetReceivedTransportDuplicateByteCount(report, path_index)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -2131,7 +2639,9 @@ func NWDataTransferReportGetReceivedTransportDuplicateByteCount(report NWDataTra
 var _nWDataTransferReportGetReceivedTransportOutOfOrderByteCount func(report NWDataTransferReport, path_index uint32) uint64
 var _nWDataTransferReportGetReceivedTransportOutOfOrderByteCountErr error
 
-func tryNWDataTransferReportGetReceivedTransportOutOfOrderByteCount(report NWDataTransferReport, path_index uint32) (uint64, error) {
+// TryNWDataTransferReportGetReceivedTransportOutOfOrderByteCount is like [NWDataTransferReportGetReceivedTransportOutOfOrderByteCount] but returns an error
+// instead of panicking if nw_data_transfer_report_get_received_transport_out_of_order_byte_count is unavailable at run time.
+func TryNWDataTransferReportGetReceivedTransportOutOfOrderByteCount(report NWDataTransferReport, path_index uint32) (uint64, error) {
 	if _nWDataTransferReportGetReceivedTransportOutOfOrderByteCount == nil {
 		return 0, symbolCallError("nw_data_transfer_report_get_received_transport_out_of_order_byte_count", "10.15", _nWDataTransferReportGetReceivedTransportOutOfOrderByteCountErr)
 	}
@@ -2140,9 +2650,12 @@ func tryNWDataTransferReportGetReceivedTransportOutOfOrderByteCount(report NWDat
 
 // NWDataTransferReportGetReceivedTransportOutOfOrderByteCount accesses the number of bytes the transport protocol received out of order.
 //
+// It panics if nw_data_transfer_report_get_received_transport_out_of_order_byte_count is unavailable at run time;
+// use [TryNWDataTransferReportGetReceivedTransportOutOfOrderByteCount] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_data_transfer_report_get_received_transport_out_of_order_byte_count(_:_:)
 func NWDataTransferReportGetReceivedTransportOutOfOrderByteCount(report NWDataTransferReport, path_index uint32) uint64 {
-	result, callErr := tryNWDataTransferReportGetReceivedTransportOutOfOrderByteCount(report, path_index)
+	result, callErr := TryNWDataTransferReportGetReceivedTransportOutOfOrderByteCount(report, path_index)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -2152,7 +2665,9 @@ func NWDataTransferReportGetReceivedTransportOutOfOrderByteCount(report NWDataTr
 var _nWDataTransferReportGetSentApplicationByteCount func(report NWDataTransferReport, path_index uint32) uint64
 var _nWDataTransferReportGetSentApplicationByteCountErr error
 
-func tryNWDataTransferReportGetSentApplicationByteCount(report NWDataTransferReport, path_index uint32) (uint64, error) {
+// TryNWDataTransferReportGetSentApplicationByteCount is like [NWDataTransferReportGetSentApplicationByteCount] but returns an error
+// instead of panicking if nw_data_transfer_report_get_sent_application_byte_count is unavailable at run time.
+func TryNWDataTransferReportGetSentApplicationByteCount(report NWDataTransferReport, path_index uint32) (uint64, error) {
 	if _nWDataTransferReportGetSentApplicationByteCount == nil {
 		return 0, symbolCallError("nw_data_transfer_report_get_sent_application_byte_count", "10.15", _nWDataTransferReportGetSentApplicationByteCountErr)
 	}
@@ -2161,9 +2676,12 @@ func tryNWDataTransferReportGetSentApplicationByteCount(report NWDataTransferRep
 
 // NWDataTransferReportGetSentApplicationByteCount accesses the number of bytes sent on the connection.
 //
+// It panics if nw_data_transfer_report_get_sent_application_byte_count is unavailable at run time;
+// use [TryNWDataTransferReportGetSentApplicationByteCount] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_data_transfer_report_get_sent_application_byte_count(_:_:)
 func NWDataTransferReportGetSentApplicationByteCount(report NWDataTransferReport, path_index uint32) uint64 {
-	result, callErr := tryNWDataTransferReportGetSentApplicationByteCount(report, path_index)
+	result, callErr := TryNWDataTransferReportGetSentApplicationByteCount(report, path_index)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -2173,7 +2691,9 @@ func NWDataTransferReportGetSentApplicationByteCount(report NWDataTransferReport
 var _nWDataTransferReportGetSentIPPacketCount func(report NWDataTransferReport, path_index uint32) uint64
 var _nWDataTransferReportGetSentIPPacketCountErr error
 
-func tryNWDataTransferReportGetSentIPPacketCount(report NWDataTransferReport, path_index uint32) (uint64, error) {
+// TryNWDataTransferReportGetSentIPPacketCount is like [NWDataTransferReportGetSentIPPacketCount] but returns an error
+// instead of panicking if nw_data_transfer_report_get_sent_ip_packet_count is unavailable at run time.
+func TryNWDataTransferReportGetSentIPPacketCount(report NWDataTransferReport, path_index uint32) (uint64, error) {
 	if _nWDataTransferReportGetSentIPPacketCount == nil {
 		return 0, symbolCallError("nw_data_transfer_report_get_sent_ip_packet_count", "10.15", _nWDataTransferReportGetSentIPPacketCountErr)
 	}
@@ -2182,9 +2702,12 @@ func tryNWDataTransferReportGetSentIPPacketCount(report NWDataTransferReport, pa
 
 // NWDataTransferReportGetSentIPPacketCount accesses the number of IP packets the connection sent.
 //
+// It panics if nw_data_transfer_report_get_sent_ip_packet_count is unavailable at run time;
+// use [TryNWDataTransferReportGetSentIPPacketCount] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_data_transfer_report_get_sent_ip_packet_count(_:_:)
 func NWDataTransferReportGetSentIPPacketCount(report NWDataTransferReport, path_index uint32) uint64 {
-	result, callErr := tryNWDataTransferReportGetSentIPPacketCount(report, path_index)
+	result, callErr := TryNWDataTransferReportGetSentIPPacketCount(report, path_index)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -2194,7 +2717,9 @@ func NWDataTransferReportGetSentIPPacketCount(report NWDataTransferReport, path_
 var _nWDataTransferReportGetSentTransportByteCount func(report NWDataTransferReport, path_index uint32) uint64
 var _nWDataTransferReportGetSentTransportByteCountErr error
 
-func tryNWDataTransferReportGetSentTransportByteCount(report NWDataTransferReport, path_index uint32) (uint64, error) {
+// TryNWDataTransferReportGetSentTransportByteCount is like [NWDataTransferReportGetSentTransportByteCount] but returns an error
+// instead of panicking if nw_data_transfer_report_get_sent_transport_byte_count is unavailable at run time.
+func TryNWDataTransferReportGetSentTransportByteCount(report NWDataTransferReport, path_index uint32) (uint64, error) {
 	if _nWDataTransferReportGetSentTransportByteCount == nil {
 		return 0, symbolCallError("nw_data_transfer_report_get_sent_transport_byte_count", "10.15", _nWDataTransferReportGetSentTransportByteCountErr)
 	}
@@ -2203,9 +2728,12 @@ func tryNWDataTransferReportGetSentTransportByteCount(report NWDataTransferRepor
 
 // NWDataTransferReportGetSentTransportByteCount accesses the number of bytes sent into the transport protocol.
 //
+// It panics if nw_data_transfer_report_get_sent_transport_byte_count is unavailable at run time;
+// use [TryNWDataTransferReportGetSentTransportByteCount] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_data_transfer_report_get_sent_transport_byte_count(_:_:)
 func NWDataTransferReportGetSentTransportByteCount(report NWDataTransferReport, path_index uint32) uint64 {
-	result, callErr := tryNWDataTransferReportGetSentTransportByteCount(report, path_index)
+	result, callErr := TryNWDataTransferReportGetSentTransportByteCount(report, path_index)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -2215,7 +2743,9 @@ func NWDataTransferReportGetSentTransportByteCount(report NWDataTransferReport, 
 var _nWDataTransferReportGetSentTransportRetransmittedByteCount func(report NWDataTransferReport, path_index uint32) uint64
 var _nWDataTransferReportGetSentTransportRetransmittedByteCountErr error
 
-func tryNWDataTransferReportGetSentTransportRetransmittedByteCount(report NWDataTransferReport, path_index uint32) (uint64, error) {
+// TryNWDataTransferReportGetSentTransportRetransmittedByteCount is like [NWDataTransferReportGetSentTransportRetransmittedByteCount] but returns an error
+// instead of panicking if nw_data_transfer_report_get_sent_transport_retransmitted_byte_count is unavailable at run time.
+func TryNWDataTransferReportGetSentTransportRetransmittedByteCount(report NWDataTransferReport, path_index uint32) (uint64, error) {
 	if _nWDataTransferReportGetSentTransportRetransmittedByteCount == nil {
 		return 0, symbolCallError("nw_data_transfer_report_get_sent_transport_retransmitted_byte_count", "10.15", _nWDataTransferReportGetSentTransportRetransmittedByteCountErr)
 	}
@@ -2224,9 +2754,12 @@ func tryNWDataTransferReportGetSentTransportRetransmittedByteCount(report NWData
 
 // NWDataTransferReportGetSentTransportRetransmittedByteCount accesses the number of bytes the transport protocol retransmitted.
 //
+// It panics if nw_data_transfer_report_get_sent_transport_retransmitted_byte_count is unavailable at run time;
+// use [TryNWDataTransferReportGetSentTransportRetransmittedByteCount] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_data_transfer_report_get_sent_transport_retransmitted_byte_count(_:_:)
 func NWDataTransferReportGetSentTransportRetransmittedByteCount(report NWDataTransferReport, path_index uint32) uint64 {
-	result, callErr := tryNWDataTransferReportGetSentTransportRetransmittedByteCount(report, path_index)
+	result, callErr := TryNWDataTransferReportGetSentTransportRetransmittedByteCount(report, path_index)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -2236,7 +2769,9 @@ func NWDataTransferReportGetSentTransportRetransmittedByteCount(report NWDataTra
 var _nWDataTransferReportGetState func(report NWDataTransferReport) NWDataTransferReportState
 var _nWDataTransferReportGetStateErr error
 
-func tryNWDataTransferReportGetState(report NWDataTransferReport) (NWDataTransferReportState, error) {
+// TryNWDataTransferReportGetState is like [NWDataTransferReportGetState] but returns an error
+// instead of panicking if nw_data_transfer_report_get_state is unavailable at run time.
+func TryNWDataTransferReportGetState(report NWDataTransferReport) (NWDataTransferReportState, error) {
 	if _nWDataTransferReportGetState == nil {
 		return *new(NWDataTransferReportState), symbolCallError("nw_data_transfer_report_get_state", "10.15", _nWDataTransferReportGetStateErr)
 	}
@@ -2245,9 +2780,12 @@ func tryNWDataTransferReportGetState(report NWDataTransferReport) (NWDataTransfe
 
 // NWDataTransferReportGetState checks whether a data transfer report is collected.
 //
+// It panics if nw_data_transfer_report_get_state is unavailable at run time;
+// use [TryNWDataTransferReportGetState] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_data_transfer_report_get_state(_:)
 func NWDataTransferReportGetState(report NWDataTransferReport) NWDataTransferReportState {
-	result, callErr := tryNWDataTransferReportGetState(report)
+	result, callErr := TryNWDataTransferReportGetState(report)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -2257,7 +2795,9 @@ func NWDataTransferReportGetState(report NWDataTransferReport) NWDataTransferRep
 var _nWDataTransferReportGetTransportMinimumRttMilliseconds func(report NWDataTransferReport, path_index uint32) uint64
 var _nWDataTransferReportGetTransportMinimumRttMillisecondsErr error
 
-func tryNWDataTransferReportGetTransportMinimumRttMilliseconds(report NWDataTransferReport, path_index uint32) (uint64, error) {
+// TryNWDataTransferReportGetTransportMinimumRttMilliseconds is like [NWDataTransferReportGetTransportMinimumRttMilliseconds] but returns an error
+// instead of panicking if nw_data_transfer_report_get_transport_minimum_rtt_milliseconds is unavailable at run time.
+func TryNWDataTransferReportGetTransportMinimumRttMilliseconds(report NWDataTransferReport, path_index uint32) (uint64, error) {
 	if _nWDataTransferReportGetTransportMinimumRttMilliseconds == nil {
 		return 0, symbolCallError("nw_data_transfer_report_get_transport_minimum_rtt_milliseconds", "10.15", _nWDataTransferReportGetTransportMinimumRttMillisecondsErr)
 	}
@@ -2266,9 +2806,12 @@ func tryNWDataTransferReportGetTransportMinimumRttMilliseconds(report NWDataTran
 
 // NWDataTransferReportGetTransportMinimumRttMilliseconds accesses the minimum round-trip time the transport protocol measured, in milliseconds.
 //
+// It panics if nw_data_transfer_report_get_transport_minimum_rtt_milliseconds is unavailable at run time;
+// use [TryNWDataTransferReportGetTransportMinimumRttMilliseconds] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_data_transfer_report_get_transport_minimum_rtt_milliseconds(_:_:)
 func NWDataTransferReportGetTransportMinimumRttMilliseconds(report NWDataTransferReport, path_index uint32) uint64 {
-	result, callErr := tryNWDataTransferReportGetTransportMinimumRttMilliseconds(report, path_index)
+	result, callErr := TryNWDataTransferReportGetTransportMinimumRttMilliseconds(report, path_index)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -2278,7 +2821,9 @@ func NWDataTransferReportGetTransportMinimumRttMilliseconds(report NWDataTransfe
 var _nWDataTransferReportGetTransportRttVariance func(report NWDataTransferReport, path_index uint32) uint64
 var _nWDataTransferReportGetTransportRttVarianceErr error
 
-func tryNWDataTransferReportGetTransportRttVariance(report NWDataTransferReport, path_index uint32) (uint64, error) {
+// TryNWDataTransferReportGetTransportRttVariance is like [NWDataTransferReportGetTransportRttVariance] but returns an error
+// instead of panicking if nw_data_transfer_report_get_transport_rtt_variance is unavailable at run time.
+func TryNWDataTransferReportGetTransportRttVariance(report NWDataTransferReport, path_index uint32) (uint64, error) {
 	if _nWDataTransferReportGetTransportRttVariance == nil {
 		return 0, symbolCallError("nw_data_transfer_report_get_transport_rtt_variance", "10.15", _nWDataTransferReportGetTransportRttVarianceErr)
 	}
@@ -2287,9 +2832,12 @@ func tryNWDataTransferReportGetTransportRttVariance(report NWDataTransferReport,
 
 // NWDataTransferReportGetTransportRttVariance accesses the variance of the round-trip time the transport protocol measured.
 //
+// It panics if nw_data_transfer_report_get_transport_rtt_variance is unavailable at run time;
+// use [TryNWDataTransferReportGetTransportRttVariance] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_data_transfer_report_get_transport_rtt_variance(_:_:)
 func NWDataTransferReportGetTransportRttVariance(report NWDataTransferReport, path_index uint32) uint64 {
-	result, callErr := tryNWDataTransferReportGetTransportRttVariance(report, path_index)
+	result, callErr := TryNWDataTransferReportGetTransportRttVariance(report, path_index)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -2299,7 +2847,9 @@ func NWDataTransferReportGetTransportRttVariance(report NWDataTransferReport, pa
 var _nWDataTransferReportGetTransportSmoothedRttMilliseconds func(report NWDataTransferReport, path_index uint32) uint64
 var _nWDataTransferReportGetTransportSmoothedRttMillisecondsErr error
 
-func tryNWDataTransferReportGetTransportSmoothedRttMilliseconds(report NWDataTransferReport, path_index uint32) (uint64, error) {
+// TryNWDataTransferReportGetTransportSmoothedRttMilliseconds is like [NWDataTransferReportGetTransportSmoothedRttMilliseconds] but returns an error
+// instead of panicking if nw_data_transfer_report_get_transport_smoothed_rtt_milliseconds is unavailable at run time.
+func TryNWDataTransferReportGetTransportSmoothedRttMilliseconds(report NWDataTransferReport, path_index uint32) (uint64, error) {
 	if _nWDataTransferReportGetTransportSmoothedRttMilliseconds == nil {
 		return 0, symbolCallError("nw_data_transfer_report_get_transport_smoothed_rtt_milliseconds", "10.15", _nWDataTransferReportGetTransportSmoothedRttMillisecondsErr)
 	}
@@ -2308,9 +2858,12 @@ func tryNWDataTransferReportGetTransportSmoothedRttMilliseconds(report NWDataTra
 
 // NWDataTransferReportGetTransportSmoothedRttMilliseconds accesses the smoothed round-trip time the transport protocol measured, in milliseconds.
 //
+// It panics if nw_data_transfer_report_get_transport_smoothed_rtt_milliseconds is unavailable at run time;
+// use [TryNWDataTransferReportGetTransportSmoothedRttMilliseconds] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_data_transfer_report_get_transport_smoothed_rtt_milliseconds(_:_:)
 func NWDataTransferReportGetTransportSmoothedRttMilliseconds(report NWDataTransferReport, path_index uint32) uint64 {
-	result, callErr := tryNWDataTransferReportGetTransportSmoothedRttMilliseconds(report, path_index)
+	result, callErr := TryNWDataTransferReportGetTransportSmoothedRttMilliseconds(report, path_index)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -2320,7 +2873,9 @@ func NWDataTransferReportGetTransportSmoothedRttMilliseconds(report NWDataTransf
 var _nWEndpointCopyAddressString func(endpoint NWEndpoint) *byte
 var _nWEndpointCopyAddressStringErr error
 
-func tryNWEndpointCopyAddressString(endpoint NWEndpoint) (*byte, error) {
+// TryNWEndpointCopyAddressString is like [NWEndpointCopyAddressString] but returns an error
+// instead of panicking if nw_endpoint_copy_address_string is unavailable at run time.
+func TryNWEndpointCopyAddressString(endpoint NWEndpoint) (*byte, error) {
 	if _nWEndpointCopyAddressString == nil {
 		return nil, symbolCallError("nw_endpoint_copy_address_string", "10.14", _nWEndpointCopyAddressStringErr)
 	}
@@ -2329,9 +2884,12 @@ func tryNWEndpointCopyAddressString(endpoint NWEndpoint) (*byte, error) {
 
 // NWEndpointCopyAddressString copies the address of an endpoint as a string.
 //
+// It panics if nw_endpoint_copy_address_string is unavailable at run time;
+// use [TryNWEndpointCopyAddressString] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_endpoint_copy_address_string(_:)
 func NWEndpointCopyAddressString(endpoint NWEndpoint) *byte {
-	result, callErr := tryNWEndpointCopyAddressString(endpoint)
+	result, callErr := TryNWEndpointCopyAddressString(endpoint)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -2341,7 +2899,9 @@ func NWEndpointCopyAddressString(endpoint NWEndpoint) *byte {
 var _nWEndpointCopyPortString func(endpoint NWEndpoint) *byte
 var _nWEndpointCopyPortStringErr error
 
-func tryNWEndpointCopyPortString(endpoint NWEndpoint) (*byte, error) {
+// TryNWEndpointCopyPortString is like [NWEndpointCopyPortString] but returns an error
+// instead of panicking if nw_endpoint_copy_port_string is unavailable at run time.
+func TryNWEndpointCopyPortString(endpoint NWEndpoint) (*byte, error) {
 	if _nWEndpointCopyPortString == nil {
 		return nil, symbolCallError("nw_endpoint_copy_port_string", "10.14", _nWEndpointCopyPortStringErr)
 	}
@@ -2350,9 +2910,12 @@ func tryNWEndpointCopyPortString(endpoint NWEndpoint) (*byte, error) {
 
 // NWEndpointCopyPortString copies the port of an endpoint as a string.
 //
+// It panics if nw_endpoint_copy_port_string is unavailable at run time;
+// use [TryNWEndpointCopyPortString] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_endpoint_copy_port_string(_:)
 func NWEndpointCopyPortString(endpoint NWEndpoint) *byte {
-	result, callErr := tryNWEndpointCopyPortString(endpoint)
+	result, callErr := TryNWEndpointCopyPortString(endpoint)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -2362,7 +2925,9 @@ func NWEndpointCopyPortString(endpoint NWEndpoint) *byte {
 var _nWEndpointCopyTXTRecord func(endpoint NWEndpoint) NWTXTRecord
 var _nWEndpointCopyTXTRecordErr error
 
-func tryNWEndpointCopyTXTRecord(endpoint NWEndpoint) (NWTXTRecord, error) {
+// TryNWEndpointCopyTXTRecord is like [NWEndpointCopyTXTRecord] but returns an error
+// instead of panicking if nw_endpoint_copy_txt_record is unavailable at run time.
+func TryNWEndpointCopyTXTRecord(endpoint NWEndpoint) (NWTXTRecord, error) {
 	if _nWEndpointCopyTXTRecord == nil {
 		return *new(NWTXTRecord), symbolCallError("nw_endpoint_copy_txt_record", "13.0", _nWEndpointCopyTXTRecordErr)
 	}
@@ -2371,9 +2936,12 @@ func tryNWEndpointCopyTXTRecord(endpoint NWEndpoint) (NWTXTRecord, error) {
 
 // NWEndpointCopyTXTRecord.
 //
+// It panics if nw_endpoint_copy_txt_record is unavailable at run time;
+// use [TryNWEndpointCopyTXTRecord] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_endpoint_copy_txt_record(_:)
 func NWEndpointCopyTXTRecord(endpoint NWEndpoint) NWTXTRecord {
-	result, callErr := tryNWEndpointCopyTXTRecord(endpoint)
+	result, callErr := TryNWEndpointCopyTXTRecord(endpoint)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -2383,7 +2951,9 @@ func NWEndpointCopyTXTRecord(endpoint NWEndpoint) NWTXTRecord {
 var _nWEndpointCreateAddress func(address unsafe.Pointer) NWEndpoint
 var _nWEndpointCreateAddressErr error
 
-func tryNWEndpointCreateAddress(address unsafe.Pointer) (NWEndpoint, error) {
+// TryNWEndpointCreateAddress is like [NWEndpointCreateAddress] but returns an error
+// instead of panicking if nw_endpoint_create_address is unavailable at run time.
+func TryNWEndpointCreateAddress(address unsafe.Pointer) (NWEndpoint, error) {
 	if _nWEndpointCreateAddress == nil {
 		return NWEndpoint{}, symbolCallError("nw_endpoint_create_address", "10.14", _nWEndpointCreateAddressErr)
 	}
@@ -2392,9 +2962,12 @@ func tryNWEndpointCreateAddress(address unsafe.Pointer) (NWEndpoint, error) {
 
 // NWEndpointCreateAddress creates a network endpoint with an address structure.
 //
+// It panics if nw_endpoint_create_address is unavailable at run time;
+// use [TryNWEndpointCreateAddress] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_endpoint_create_address(_:)
 func NWEndpointCreateAddress(address unsafe.Pointer) NWEndpoint {
-	result, callErr := tryNWEndpointCreateAddress(address)
+	result, callErr := TryNWEndpointCreateAddress(address)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -2404,7 +2977,9 @@ func NWEndpointCreateAddress(address unsafe.Pointer) NWEndpoint {
 var _nWEndpointCreateBonjourService func(name string, type_ string, domain string) NWEndpoint
 var _nWEndpointCreateBonjourServiceErr error
 
-func tryNWEndpointCreateBonjourService(name string, type_ string, domain string) (NWEndpoint, error) {
+// TryNWEndpointCreateBonjourService is like [NWEndpointCreateBonjourService] but returns an error
+// instead of panicking if nw_endpoint_create_bonjour_service is unavailable at run time.
+func TryNWEndpointCreateBonjourService(name string, type_ string, domain string) (NWEndpoint, error) {
 	if _nWEndpointCreateBonjourService == nil {
 		return NWEndpoint{}, symbolCallError("nw_endpoint_create_bonjour_service", "10.14", _nWEndpointCreateBonjourServiceErr)
 	}
@@ -2413,9 +2988,12 @@ func tryNWEndpointCreateBonjourService(name string, type_ string, domain string)
 
 // NWEndpointCreateBonjourService creates a network endpoint with a Bonjour service name, type, and domain.
 //
+// It panics if nw_endpoint_create_bonjour_service is unavailable at run time;
+// use [TryNWEndpointCreateBonjourService] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_endpoint_create_bonjour_service(_:_:_:)
 func NWEndpointCreateBonjourService(name string, type_ string, domain string) NWEndpoint {
-	result, callErr := tryNWEndpointCreateBonjourService(name, type_, domain)
+	result, callErr := TryNWEndpointCreateBonjourService(name, type_, domain)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -2425,7 +3003,9 @@ func NWEndpointCreateBonjourService(name string, type_ string, domain string) NW
 var _nWEndpointCreateHost func(hostname string, port string) NWEndpoint
 var _nWEndpointCreateHostErr error
 
-func tryNWEndpointCreateHost(hostname string, port string) (NWEndpoint, error) {
+// TryNWEndpointCreateHost is like [NWEndpointCreateHost] but returns an error
+// instead of panicking if nw_endpoint_create_host is unavailable at run time.
+func TryNWEndpointCreateHost(hostname string, port string) (NWEndpoint, error) {
 	if _nWEndpointCreateHost == nil {
 		return NWEndpoint{}, symbolCallError("nw_endpoint_create_host", "10.14", _nWEndpointCreateHostErr)
 	}
@@ -2434,9 +3014,12 @@ func tryNWEndpointCreateHost(hostname string, port string) (NWEndpoint, error) {
 
 // NWEndpointCreateHost creates a network endpoint with a hostname and port, where the hostname may be interpreted as an IP address.
 //
+// It panics if nw_endpoint_create_host is unavailable at run time;
+// use [TryNWEndpointCreateHost] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_endpoint_create_host(_:_:)
 func NWEndpointCreateHost(hostname string, port string) NWEndpoint {
-	result, callErr := tryNWEndpointCreateHost(hostname, port)
+	result, callErr := TryNWEndpointCreateHost(hostname, port)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -2446,7 +3029,9 @@ func NWEndpointCreateHost(hostname string, port string) NWEndpoint {
 var _nWEndpointCreateURL func(url string) NWEndpoint
 var _nWEndpointCreateURLErr error
 
-func tryNWEndpointCreateURL(url string) (NWEndpoint, error) {
+// TryNWEndpointCreateURL is like [NWEndpointCreateURL] but returns an error
+// instead of panicking if nw_endpoint_create_url is unavailable at run time.
+func TryNWEndpointCreateURL(url string) (NWEndpoint, error) {
 	if _nWEndpointCreateURL == nil {
 		return NWEndpoint{}, symbolCallError("nw_endpoint_create_url", "10.15", _nWEndpointCreateURLErr)
 	}
@@ -2455,9 +3040,12 @@ func tryNWEndpointCreateURL(url string) (NWEndpoint, error) {
 
 // NWEndpointCreateURL creates a network endpoint with a URL string.
 //
+// It panics if nw_endpoint_create_url is unavailable at run time;
+// use [TryNWEndpointCreateURL] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_endpoint_create_url(_:)
 func NWEndpointCreateURL(url string) NWEndpoint {
-	result, callErr := tryNWEndpointCreateURL(url)
+	result, callErr := TryNWEndpointCreateURL(url)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -2467,7 +3055,9 @@ func NWEndpointCreateURL(url string) NWEndpoint {
 var _nWEndpointGetAddress func(endpoint NWEndpoint) unsafe.Pointer
 var _nWEndpointGetAddressErr error
 
-func tryNWEndpointGetAddress(endpoint NWEndpoint) (unsafe.Pointer, error) {
+// TryNWEndpointGetAddress is like [NWEndpointGetAddress] but returns an error
+// instead of panicking if nw_endpoint_get_address is unavailable at run time.
+func TryNWEndpointGetAddress(endpoint NWEndpoint) (unsafe.Pointer, error) {
 	if _nWEndpointGetAddress == nil {
 		return nil, symbolCallError("nw_endpoint_get_address", "10.14", _nWEndpointGetAddressErr)
 	}
@@ -2476,9 +3066,12 @@ func tryNWEndpointGetAddress(endpoint NWEndpoint) (unsafe.Pointer, error) {
 
 // NWEndpointGetAddress accesses the address structure stored in an address endpoint.
 //
+// It panics if nw_endpoint_get_address is unavailable at run time;
+// use [TryNWEndpointGetAddress] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_endpoint_get_address(_:)
 func NWEndpointGetAddress(endpoint NWEndpoint) unsafe.Pointer {
-	result, callErr := tryNWEndpointGetAddress(endpoint)
+	result, callErr := TryNWEndpointGetAddress(endpoint)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -2488,7 +3081,9 @@ func NWEndpointGetAddress(endpoint NWEndpoint) unsafe.Pointer {
 var _nWEndpointGetBonjourServiceDomain func(endpoint NWEndpoint) *byte
 var _nWEndpointGetBonjourServiceDomainErr error
 
-func tryNWEndpointGetBonjourServiceDomain(endpoint NWEndpoint) (*byte, error) {
+// TryNWEndpointGetBonjourServiceDomain is like [NWEndpointGetBonjourServiceDomain] but returns an error
+// instead of panicking if nw_endpoint_get_bonjour_service_domain is unavailable at run time.
+func TryNWEndpointGetBonjourServiceDomain(endpoint NWEndpoint) (*byte, error) {
 	if _nWEndpointGetBonjourServiceDomain == nil {
 		return nil, symbolCallError("nw_endpoint_get_bonjour_service_domain", "10.14", _nWEndpointGetBonjourServiceDomainErr)
 	}
@@ -2497,9 +3092,12 @@ func tryNWEndpointGetBonjourServiceDomain(endpoint NWEndpoint) (*byte, error) {
 
 // NWEndpointGetBonjourServiceDomain accesses the Bonjour service domain stored in an endpoint.
 //
+// It panics if nw_endpoint_get_bonjour_service_domain is unavailable at run time;
+// use [TryNWEndpointGetBonjourServiceDomain] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_endpoint_get_bonjour_service_domain(_:)
 func NWEndpointGetBonjourServiceDomain(endpoint NWEndpoint) *byte {
-	result, callErr := tryNWEndpointGetBonjourServiceDomain(endpoint)
+	result, callErr := TryNWEndpointGetBonjourServiceDomain(endpoint)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -2509,7 +3107,9 @@ func NWEndpointGetBonjourServiceDomain(endpoint NWEndpoint) *byte {
 var _nWEndpointGetBonjourServiceName func(endpoint NWEndpoint) *byte
 var _nWEndpointGetBonjourServiceNameErr error
 
-func tryNWEndpointGetBonjourServiceName(endpoint NWEndpoint) (*byte, error) {
+// TryNWEndpointGetBonjourServiceName is like [NWEndpointGetBonjourServiceName] but returns an error
+// instead of panicking if nw_endpoint_get_bonjour_service_name is unavailable at run time.
+func TryNWEndpointGetBonjourServiceName(endpoint NWEndpoint) (*byte, error) {
 	if _nWEndpointGetBonjourServiceName == nil {
 		return nil, symbolCallError("nw_endpoint_get_bonjour_service_name", "10.14", _nWEndpointGetBonjourServiceNameErr)
 	}
@@ -2518,9 +3118,12 @@ func tryNWEndpointGetBonjourServiceName(endpoint NWEndpoint) (*byte, error) {
 
 // NWEndpointGetBonjourServiceName accesses the Bonjour service name stored in an endpoint.
 //
+// It panics if nw_endpoint_get_bonjour_service_name is unavailable at run time;
+// use [TryNWEndpointGetBonjourServiceName] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_endpoint_get_bonjour_service_name(_:)
 func NWEndpointGetBonjourServiceName(endpoint NWEndpoint) *byte {
-	result, callErr := tryNWEndpointGetBonjourServiceName(endpoint)
+	result, callErr := TryNWEndpointGetBonjourServiceName(endpoint)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -2530,7 +3133,9 @@ func NWEndpointGetBonjourServiceName(endpoint NWEndpoint) *byte {
 var _nWEndpointGetBonjourServiceType func(endpoint NWEndpoint) *byte
 var _nWEndpointGetBonjourServiceTypeErr error
 
-func tryNWEndpointGetBonjourServiceType(endpoint NWEndpoint) (*byte, error) {
+// TryNWEndpointGetBonjourServiceType is like [NWEndpointGetBonjourServiceType] but returns an error
+// instead of panicking if nw_endpoint_get_bonjour_service_type is unavailable at run time.
+func TryNWEndpointGetBonjourServiceType(endpoint NWEndpoint) (*byte, error) {
 	if _nWEndpointGetBonjourServiceType == nil {
 		return nil, symbolCallError("nw_endpoint_get_bonjour_service_type", "10.14", _nWEndpointGetBonjourServiceTypeErr)
 	}
@@ -2539,9 +3144,12 @@ func tryNWEndpointGetBonjourServiceType(endpoint NWEndpoint) (*byte, error) {
 
 // NWEndpointGetBonjourServiceType accesses the Bonjour service type stored in an endpoint.
 //
+// It panics if nw_endpoint_get_bonjour_service_type is unavailable at run time;
+// use [TryNWEndpointGetBonjourServiceType] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_endpoint_get_bonjour_service_type(_:)
 func NWEndpointGetBonjourServiceType(endpoint NWEndpoint) *byte {
-	result, callErr := tryNWEndpointGetBonjourServiceType(endpoint)
+	result, callErr := TryNWEndpointGetBonjourServiceType(endpoint)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -2551,7 +3159,9 @@ func NWEndpointGetBonjourServiceType(endpoint NWEndpoint) *byte {
 var _nWEndpointGetHostname func(endpoint NWEndpoint) *byte
 var _nWEndpointGetHostnameErr error
 
-func tryNWEndpointGetHostname(endpoint NWEndpoint) (*byte, error) {
+// TryNWEndpointGetHostname is like [NWEndpointGetHostname] but returns an error
+// instead of panicking if nw_endpoint_get_hostname is unavailable at run time.
+func TryNWEndpointGetHostname(endpoint NWEndpoint) (*byte, error) {
 	if _nWEndpointGetHostname == nil {
 		return nil, symbolCallError("nw_endpoint_get_hostname", "10.14", _nWEndpointGetHostnameErr)
 	}
@@ -2560,9 +3170,12 @@ func tryNWEndpointGetHostname(endpoint NWEndpoint) (*byte, error) {
 
 // NWEndpointGetHostname accesses the hostname stored in an endpoint.
 //
+// It panics if nw_endpoint_get_hostname is unavailable at run time;
+// use [TryNWEndpointGetHostname] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_endpoint_get_hostname(_:)
 func NWEndpointGetHostname(endpoint NWEndpoint) *byte {
-	result, callErr := tryNWEndpointGetHostname(endpoint)
+	result, callErr := TryNWEndpointGetHostname(endpoint)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -2572,7 +3185,9 @@ func NWEndpointGetHostname(endpoint NWEndpoint) *byte {
 var _nWEndpointGetPort func(endpoint NWEndpoint) uint16
 var _nWEndpointGetPortErr error
 
-func tryNWEndpointGetPort(endpoint NWEndpoint) (uint16, error) {
+// TryNWEndpointGetPort is like [NWEndpointGetPort] but returns an error
+// instead of panicking if nw_endpoint_get_port is unavailable at run time.
+func TryNWEndpointGetPort(endpoint NWEndpoint) (uint16, error) {
 	if _nWEndpointGetPort == nil {
 		return 0, symbolCallError("nw_endpoint_get_port", "10.14", _nWEndpointGetPortErr)
 	}
@@ -2581,9 +3196,12 @@ func tryNWEndpointGetPort(endpoint NWEndpoint) (uint16, error) {
 
 // NWEndpointGetPort accesses the port stored in an endpoint, in host-byte order.
 //
+// It panics if nw_endpoint_get_port is unavailable at run time;
+// use [TryNWEndpointGetPort] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_endpoint_get_port(_:)
 func NWEndpointGetPort(endpoint NWEndpoint) uint16 {
-	result, callErr := tryNWEndpointGetPort(endpoint)
+	result, callErr := TryNWEndpointGetPort(endpoint)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -2593,7 +3211,9 @@ func NWEndpointGetPort(endpoint NWEndpoint) uint16 {
 var _nWEndpointGetSignature func(endpoint NWEndpoint, out_signature_length *uintptr) *uint8
 var _nWEndpointGetSignatureErr error
 
-func tryNWEndpointGetSignature(endpoint NWEndpoint, out_signature_length *uintptr) (*uint8, error) {
+// TryNWEndpointGetSignature is like [NWEndpointGetSignature] but returns an error
+// instead of panicking if nw_endpoint_get_signature is unavailable at run time.
+func TryNWEndpointGetSignature(endpoint NWEndpoint, out_signature_length *uintptr) (*uint8, error) {
 	if _nWEndpointGetSignature == nil {
 		return nil, symbolCallError("nw_endpoint_get_signature", "13.0", _nWEndpointGetSignatureErr)
 	}
@@ -2602,9 +3222,12 @@ func tryNWEndpointGetSignature(endpoint NWEndpoint, out_signature_length *uintpt
 
 // NWEndpointGetSignature.
 //
+// It panics if nw_endpoint_get_signature is unavailable at run time;
+// use [TryNWEndpointGetSignature] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_endpoint_get_signature(_:_:)
 func NWEndpointGetSignature(endpoint NWEndpoint, out_signature_length *uintptr) *uint8 {
-	result, callErr := tryNWEndpointGetSignature(endpoint, out_signature_length)
+	result, callErr := TryNWEndpointGetSignature(endpoint, out_signature_length)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -2614,7 +3237,9 @@ func NWEndpointGetSignature(endpoint NWEndpoint, out_signature_length *uintptr) 
 var _nWEndpointGetType func(endpoint NWEndpoint) NWEndpointType
 var _nWEndpointGetTypeErr error
 
-func tryNWEndpointGetType(endpoint NWEndpoint) (NWEndpointType, error) {
+// TryNWEndpointGetType is like [NWEndpointGetType] but returns an error
+// instead of panicking if nw_endpoint_get_type is unavailable at run time.
+func TryNWEndpointGetType(endpoint NWEndpoint) (NWEndpointType, error) {
 	if _nWEndpointGetType == nil {
 		return *new(NWEndpointType), symbolCallError("nw_endpoint_get_type", "10.14", _nWEndpointGetTypeErr)
 	}
@@ -2623,9 +3248,12 @@ func tryNWEndpointGetType(endpoint NWEndpoint) (NWEndpointType, error) {
 
 // NWEndpointGetType accesses the type of a endpoint.
 //
+// It panics if nw_endpoint_get_type is unavailable at run time;
+// use [TryNWEndpointGetType] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_endpoint_get_type(_:)
 func NWEndpointGetType(endpoint NWEndpoint) NWEndpointType {
-	result, callErr := tryNWEndpointGetType(endpoint)
+	result, callErr := TryNWEndpointGetType(endpoint)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -2635,7 +3263,9 @@ func NWEndpointGetType(endpoint NWEndpoint) NWEndpointType {
 var _nWEndpointGetURL func(endpoint NWEndpoint) *byte
 var _nWEndpointGetURLErr error
 
-func tryNWEndpointGetURL(endpoint NWEndpoint) (*byte, error) {
+// TryNWEndpointGetURL is like [NWEndpointGetURL] but returns an error
+// instead of panicking if nw_endpoint_get_url is unavailable at run time.
+func TryNWEndpointGetURL(endpoint NWEndpoint) (*byte, error) {
 	if _nWEndpointGetURL == nil {
 		return nil, symbolCallError("nw_endpoint_get_url", "10.15", _nWEndpointGetURLErr)
 	}
@@ -2644,9 +3274,12 @@ func tryNWEndpointGetURL(endpoint NWEndpoint) (*byte, error) {
 
 // NWEndpointGetURL accesses the URL string stored in an endpoint.
 //
+// It panics if nw_endpoint_get_url is unavailable at run time;
+// use [TryNWEndpointGetURL] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_endpoint_get_url(_:)
 func NWEndpointGetURL(endpoint NWEndpoint) *byte {
-	result, callErr := tryNWEndpointGetURL(endpoint)
+	result, callErr := TryNWEndpointGetURL(endpoint)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -2656,7 +3289,9 @@ func NWEndpointGetURL(endpoint NWEndpoint) *byte {
 var _nWErrorCopyCfError func(err NWError) corefoundation.CFErrorRef
 var _nWErrorCopyCfErrorErr error
 
-func tryNWErrorCopyCfError(err NWError) (corefoundation.CFErrorRef, error) {
+// TryNWErrorCopyCfError is like [NWErrorCopyCfError] but returns an error
+// instead of panicking if nw_error_copy_cf_error is unavailable at run time.
+func TryNWErrorCopyCfError(err NWError) (corefoundation.CFErrorRef, error) {
 	if _nWErrorCopyCfError == nil {
 		return *new(corefoundation.CFErrorRef), symbolCallError("nw_error_copy_cf_error", "10.14", _nWErrorCopyCfErrorErr)
 	}
@@ -2665,9 +3300,12 @@ func tryNWErrorCopyCfError(err NWError) (corefoundation.CFErrorRef, error) {
 
 // NWErrorCopyCfError returns a copy of a network error.
 //
+// It panics if nw_error_copy_cf_error is unavailable at run time;
+// use [TryNWErrorCopyCfError] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_error_copy_cf_error(_:)
 func NWErrorCopyCfError(err NWError) corefoundation.CFErrorRef {
-	result, callErr := tryNWErrorCopyCfError(err)
+	result, callErr := TryNWErrorCopyCfError(err)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -2677,7 +3315,9 @@ func NWErrorCopyCfError(err NWError) corefoundation.CFErrorRef {
 var _nWErrorGetErrorCode func(err NWError) int32
 var _nWErrorGetErrorCodeErr error
 
-func tryNWErrorGetErrorCode(err NWError) (int32, error) {
+// TryNWErrorGetErrorCode is like [NWErrorGetErrorCode] but returns an error
+// instead of panicking if nw_error_get_error_code is unavailable at run time.
+func TryNWErrorGetErrorCode(err NWError) (int32, error) {
 	if _nWErrorGetErrorCode == nil {
 		return 0, symbolCallError("nw_error_get_error_code", "10.14", _nWErrorGetErrorCodeErr)
 	}
@@ -2686,9 +3326,12 @@ func tryNWErrorGetErrorCode(err NWError) (int32, error) {
 
 // NWErrorGetErrorCode accesses the specific code of the network error.
 //
+// It panics if nw_error_get_error_code is unavailable at run time;
+// use [TryNWErrorGetErrorCode] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_error_get_error_code(_:)
 func NWErrorGetErrorCode(err NWError) int32 {
-	result, callErr := tryNWErrorGetErrorCode(err)
+	result, callErr := TryNWErrorGetErrorCode(err)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -2698,7 +3341,9 @@ func NWErrorGetErrorCode(err NWError) int32 {
 var _nWErrorGetErrorDomain func(err NWError) NWErrorDomain
 var _nWErrorGetErrorDomainErr error
 
-func tryNWErrorGetErrorDomain(err NWError) (NWErrorDomain, error) {
+// TryNWErrorGetErrorDomain is like [NWErrorGetErrorDomain] but returns an error
+// instead of panicking if nw_error_get_error_domain is unavailable at run time.
+func TryNWErrorGetErrorDomain(err NWError) (NWErrorDomain, error) {
 	if _nWErrorGetErrorDomain == nil {
 		return *new(NWErrorDomain), symbolCallError("nw_error_get_error_domain", "10.14", _nWErrorGetErrorDomainErr)
 	}
@@ -2707,9 +3352,12 @@ func tryNWErrorGetErrorDomain(err NWError) (NWErrorDomain, error) {
 
 // NWErrorGetErrorDomain accesses the domain of the network error.
 //
+// It panics if nw_error_get_error_domain is unavailable at run time;
+// use [TryNWErrorGetErrorDomain] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_error_get_error_domain(_:)
 func NWErrorGetErrorDomain(err NWError) NWErrorDomain {
-	result, callErr := tryNWErrorGetErrorDomain(err)
+	result, callErr := TryNWErrorGetErrorDomain(err)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -2719,7 +3367,9 @@ func NWErrorGetErrorDomain(err NWError) NWErrorDomain {
 var _nWEstablishmentReportCopyProxyEndpoint func(report NWEstablishmentReport) NWEndpoint
 var _nWEstablishmentReportCopyProxyEndpointErr error
 
-func tryNWEstablishmentReportCopyProxyEndpoint(report NWEstablishmentReport) (NWEndpoint, error) {
+// TryNWEstablishmentReportCopyProxyEndpoint is like [NWEstablishmentReportCopyProxyEndpoint] but returns an error
+// instead of panicking if nw_establishment_report_copy_proxy_endpoint is unavailable at run time.
+func TryNWEstablishmentReportCopyProxyEndpoint(report NWEstablishmentReport) (NWEndpoint, error) {
 	if _nWEstablishmentReportCopyProxyEndpoint == nil {
 		return NWEndpoint{}, symbolCallError("nw_establishment_report_copy_proxy_endpoint", "10.15", _nWEstablishmentReportCopyProxyEndpointErr)
 	}
@@ -2728,9 +3378,12 @@ func tryNWEstablishmentReportCopyProxyEndpoint(report NWEstablishmentReport) (NW
 
 // NWEstablishmentReportCopyProxyEndpoint accesses the endpoint of the proxy the connection used.
 //
+// It panics if nw_establishment_report_copy_proxy_endpoint is unavailable at run time;
+// use [TryNWEstablishmentReportCopyProxyEndpoint] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_establishment_report_copy_proxy_endpoint(_:)
 func NWEstablishmentReportCopyProxyEndpoint(report NWEstablishmentReport) NWEndpoint {
-	result, callErr := tryNWEstablishmentReportCopyProxyEndpoint(report)
+	result, callErr := TryNWEstablishmentReportCopyProxyEndpoint(report)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -2740,7 +3393,9 @@ func NWEstablishmentReportCopyProxyEndpoint(report NWEstablishmentReport) NWEndp
 var _nWEstablishmentReportEnumerateProtocols func(report NWEstablishmentReport, enumerate_block unsafe.Pointer)
 var _nWEstablishmentReportEnumerateProtocolsErr error
 
-func tryNWEstablishmentReportEnumerateProtocols(report NWEstablishmentReport, enumerate_block NWReportProtocolEnumerator) error {
+// TryNWEstablishmentReportEnumerateProtocols is like [NWEstablishmentReportEnumerateProtocols] but returns an error
+// instead of panicking if nw_establishment_report_enumerate_protocols is unavailable at run time.
+func TryNWEstablishmentReportEnumerateProtocols(report NWEstablishmentReport, enumerate_block NWReportProtocolEnumerator) error {
 	if _nWEstablishmentReportEnumerateProtocols == nil {
 		return symbolCallError("nw_establishment_report_enumerate_protocols", "10.15", _nWEstablishmentReportEnumerateProtocolsErr)
 	}
@@ -2755,9 +3410,12 @@ func tryNWEstablishmentReportEnumerateProtocols(report NWEstablishmentReport, en
 
 // NWEstablishmentReportEnumerateProtocols iterates a list of protocol handshakes in order from first completed to last completed.
 //
+// It panics if nw_establishment_report_enumerate_protocols is unavailable at run time;
+// use [TryNWEstablishmentReportEnumerateProtocols] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_establishment_report_enumerate_protocols(_:_:)
 func NWEstablishmentReportEnumerateProtocols(report NWEstablishmentReport, enumerate_block NWReportProtocolEnumerator) {
-	if callErr := tryNWEstablishmentReportEnumerateProtocols(report, enumerate_block); callErr != nil {
+	if callErr := TryNWEstablishmentReportEnumerateProtocols(report, enumerate_block); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -2765,7 +3423,9 @@ func NWEstablishmentReportEnumerateProtocols(report NWEstablishmentReport, enume
 var _nWEstablishmentReportEnumerateResolutionReports func(report NWEstablishmentReport, enumerate_block unsafe.Pointer)
 var _nWEstablishmentReportEnumerateResolutionReportsErr error
 
-func tryNWEstablishmentReportEnumerateResolutionReports(report NWEstablishmentReport, enumerate_block NWReportResolutionReportEnumerator) error {
+// TryNWEstablishmentReportEnumerateResolutionReports is like [NWEstablishmentReportEnumerateResolutionReports] but returns an error
+// instead of panicking if nw_establishment_report_enumerate_resolution_reports is unavailable at run time.
+func TryNWEstablishmentReportEnumerateResolutionReports(report NWEstablishmentReport, enumerate_block NWReportResolutionReportEnumerator) error {
 	if _nWEstablishmentReportEnumerateResolutionReports == nil {
 		return symbolCallError("nw_establishment_report_enumerate_resolution_reports", "11.0", _nWEstablishmentReportEnumerateResolutionReportsErr)
 	}
@@ -2778,9 +3438,12 @@ func tryNWEstablishmentReportEnumerateResolutionReports(report NWEstablishmentRe
 
 // NWEstablishmentReportEnumerateResolutionReports.
 //
+// It panics if nw_establishment_report_enumerate_resolution_reports is unavailable at run time;
+// use [TryNWEstablishmentReportEnumerateResolutionReports] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_establishment_report_enumerate_resolution_reports(_:_:)
 func NWEstablishmentReportEnumerateResolutionReports(report NWEstablishmentReport, enumerate_block NWReportResolutionReportEnumerator) {
-	if callErr := tryNWEstablishmentReportEnumerateResolutionReports(report, enumerate_block); callErr != nil {
+	if callErr := TryNWEstablishmentReportEnumerateResolutionReports(report, enumerate_block); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -2788,12 +3451,14 @@ func NWEstablishmentReportEnumerateResolutionReports(report NWEstablishmentRepor
 var _nWEstablishmentReportEnumerateResolutions func(report NWEstablishmentReport, enumerate_block unsafe.Pointer)
 var _nWEstablishmentReportEnumerateResolutionsErr error
 
-func tryNWEstablishmentReportEnumerateResolutions(report NWEstablishmentReport, enumerate_block NWReportResolutionEnumerator) error {
+// TryNWEstablishmentReportEnumerateResolutions is like [NWEstablishmentReportEnumerateResolutions] but returns an error
+// instead of panicking if nw_establishment_report_enumerate_resolutions is unavailable at run time.
+func TryNWEstablishmentReportEnumerateResolutions(report NWEstablishmentReport, enumerate_block NWReportResolutionEnumerator) error {
 	if _nWEstablishmentReportEnumerateResolutions == nil {
 		return symbolCallError("nw_establishment_report_enumerate_resolutions", "10.15", _nWEstablishmentReportEnumerateResolutionsErr)
 	}
-	_block0Value := objc.NewBlock(func(_ objc.Block, blockArg0 NWReportResolutionSource, blockArg1 uint64, blockArg2 uint32, blockArg3 objc.ID, blockArg4 objc.ID) bool {
-		return enumerate_block(blockArg0, blockArg1, blockArg2, NWEndpointFromID(blockArg3), NWEndpointFromID(blockArg4))
+	_block0Value := objc.NewBlock(func(_ objc.Block, blockArg0 NWReportResolutionSource, blockArg1 uint64, blockArg2 uint32, blockArg3 NWEndpoint, blockArg4 NWEndpoint) bool {
+		return enumerate_block(blockArg0, blockArg1, blockArg2, blockArg3, blockArg4)
 	})
 	defer _block0Value.Release()
 	_block0 := unsafe.Pointer(_block0Value)
@@ -2803,9 +3468,12 @@ func tryNWEstablishmentReportEnumerateResolutions(report NWEstablishmentReport, 
 
 // NWEstablishmentReportEnumerateResolutions iterates a list of resolution steps performed during connection establishment, in order from first resolved to last resolved.
 //
+// It panics if nw_establishment_report_enumerate_resolutions is unavailable at run time;
+// use [TryNWEstablishmentReportEnumerateResolutions] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_establishment_report_enumerate_resolutions(_:_:)
 func NWEstablishmentReportEnumerateResolutions(report NWEstablishmentReport, enumerate_block NWReportResolutionEnumerator) {
-	if callErr := tryNWEstablishmentReportEnumerateResolutions(report, enumerate_block); callErr != nil {
+	if callErr := TryNWEstablishmentReportEnumerateResolutions(report, enumerate_block); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -2813,7 +3481,9 @@ func NWEstablishmentReportEnumerateResolutions(report NWEstablishmentReport, enu
 var _nWEstablishmentReportGetAttemptStartedAfterMilliseconds func(report NWEstablishmentReport) uint64
 var _nWEstablishmentReportGetAttemptStartedAfterMillisecondsErr error
 
-func tryNWEstablishmentReportGetAttemptStartedAfterMilliseconds(report NWEstablishmentReport) (uint64, error) {
+// TryNWEstablishmentReportGetAttemptStartedAfterMilliseconds is like [NWEstablishmentReportGetAttemptStartedAfterMilliseconds] but returns an error
+// instead of panicking if nw_establishment_report_get_attempt_started_after_milliseconds is unavailable at run time.
+func TryNWEstablishmentReportGetAttemptStartedAfterMilliseconds(report NWEstablishmentReport) (uint64, error) {
 	if _nWEstablishmentReportGetAttemptStartedAfterMilliseconds == nil {
 		return 0, symbolCallError("nw_establishment_report_get_attempt_started_after_milliseconds", "10.15", _nWEstablishmentReportGetAttemptStartedAfterMillisecondsErr)
 	}
@@ -2822,9 +3492,12 @@ func tryNWEstablishmentReportGetAttemptStartedAfterMilliseconds(report NWEstabli
 
 // NWEstablishmentReportGetAttemptStartedAfterMilliseconds accesses the time between the call to start and the beginning of the successful connection attempt, in milliseconds.
 //
+// It panics if nw_establishment_report_get_attempt_started_after_milliseconds is unavailable at run time;
+// use [TryNWEstablishmentReportGetAttemptStartedAfterMilliseconds] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_establishment_report_get_attempt_started_after_milliseconds(_:)
 func NWEstablishmentReportGetAttemptStartedAfterMilliseconds(report NWEstablishmentReport) uint64 {
-	result, callErr := tryNWEstablishmentReportGetAttemptStartedAfterMilliseconds(report)
+	result, callErr := TryNWEstablishmentReportGetAttemptStartedAfterMilliseconds(report)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -2834,7 +3507,9 @@ func NWEstablishmentReportGetAttemptStartedAfterMilliseconds(report NWEstablishm
 var _nWEstablishmentReportGetDurationMilliseconds func(report NWEstablishmentReport) uint64
 var _nWEstablishmentReportGetDurationMillisecondsErr error
 
-func tryNWEstablishmentReportGetDurationMilliseconds(report NWEstablishmentReport) (uint64, error) {
+// TryNWEstablishmentReportGetDurationMilliseconds is like [NWEstablishmentReportGetDurationMilliseconds] but returns an error
+// instead of panicking if nw_establishment_report_get_duration_milliseconds is unavailable at run time.
+func TryNWEstablishmentReportGetDurationMilliseconds(report NWEstablishmentReport) (uint64, error) {
 	if _nWEstablishmentReportGetDurationMilliseconds == nil {
 		return 0, symbolCallError("nw_establishment_report_get_duration_milliseconds", "10.15", _nWEstablishmentReportGetDurationMillisecondsErr)
 	}
@@ -2843,9 +3518,12 @@ func tryNWEstablishmentReportGetDurationMilliseconds(report NWEstablishmentRepor
 
 // NWEstablishmentReportGetDurationMilliseconds checks the total duration of the successful connection establishment attempt, from the preparing state to the ready state.
 //
+// It panics if nw_establishment_report_get_duration_milliseconds is unavailable at run time;
+// use [TryNWEstablishmentReportGetDurationMilliseconds] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_establishment_report_get_duration_milliseconds(_:)
 func NWEstablishmentReportGetDurationMilliseconds(report NWEstablishmentReport) uint64 {
-	result, callErr := tryNWEstablishmentReportGetDurationMilliseconds(report)
+	result, callErr := TryNWEstablishmentReportGetDurationMilliseconds(report)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -2855,7 +3533,9 @@ func NWEstablishmentReportGetDurationMilliseconds(report NWEstablishmentReport) 
 var _nWEstablishmentReportGetPreviousAttemptCount func(report NWEstablishmentReport) uint32
 var _nWEstablishmentReportGetPreviousAttemptCountErr error
 
-func tryNWEstablishmentReportGetPreviousAttemptCount(report NWEstablishmentReport) (uint32, error) {
+// TryNWEstablishmentReportGetPreviousAttemptCount is like [NWEstablishmentReportGetPreviousAttemptCount] but returns an error
+// instead of panicking if nw_establishment_report_get_previous_attempt_count is unavailable at run time.
+func TryNWEstablishmentReportGetPreviousAttemptCount(report NWEstablishmentReport) (uint32, error) {
 	if _nWEstablishmentReportGetPreviousAttemptCount == nil {
 		return 0, symbolCallError("nw_establishment_report_get_previous_attempt_count", "10.15", _nWEstablishmentReportGetPreviousAttemptCountErr)
 	}
@@ -2864,9 +3544,12 @@ func tryNWEstablishmentReportGetPreviousAttemptCount(report NWEstablishmentRepor
 
 // NWEstablishmentReportGetPreviousAttemptCount checks the number of attempts made before the successful attempt, when the connection moved from the preparing state back to the waiting state.
 //
+// It panics if nw_establishment_report_get_previous_attempt_count is unavailable at run time;
+// use [TryNWEstablishmentReportGetPreviousAttemptCount] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_establishment_report_get_previous_attempt_count(_:)
 func NWEstablishmentReportGetPreviousAttemptCount(report NWEstablishmentReport) uint32 {
-	result, callErr := tryNWEstablishmentReportGetPreviousAttemptCount(report)
+	result, callErr := TryNWEstablishmentReportGetPreviousAttemptCount(report)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -2876,7 +3559,9 @@ func NWEstablishmentReportGetPreviousAttemptCount(report NWEstablishmentReport) 
 var _nWEstablishmentReportGetProxyConfigured func(report NWEstablishmentReport) bool
 var _nWEstablishmentReportGetProxyConfiguredErr error
 
-func tryNWEstablishmentReportGetProxyConfigured(report NWEstablishmentReport) (bool, error) {
+// TryNWEstablishmentReportGetProxyConfigured is like [NWEstablishmentReportGetProxyConfigured] but returns an error
+// instead of panicking if nw_establishment_report_get_proxy_configured is unavailable at run time.
+func TryNWEstablishmentReportGetProxyConfigured(report NWEstablishmentReport) (bool, error) {
 	if _nWEstablishmentReportGetProxyConfigured == nil {
 		return false, symbolCallError("nw_establishment_report_get_proxy_configured", "10.15", _nWEstablishmentReportGetProxyConfiguredErr)
 	}
@@ -2885,9 +3570,12 @@ func tryNWEstablishmentReportGetProxyConfigured(report NWEstablishmentReport) (b
 
 // NWEstablishmentReportGetProxyConfigured checks whether a proxy was configured on the connection.
 //
+// It panics if nw_establishment_report_get_proxy_configured is unavailable at run time;
+// use [TryNWEstablishmentReportGetProxyConfigured] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_establishment_report_get_proxy_configured(_:)
 func NWEstablishmentReportGetProxyConfigured(report NWEstablishmentReport) bool {
-	result, callErr := tryNWEstablishmentReportGetProxyConfigured(report)
+	result, callErr := TryNWEstablishmentReportGetProxyConfigured(report)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -2897,7 +3585,9 @@ func NWEstablishmentReportGetProxyConfigured(report NWEstablishmentReport) bool 
 var _nWEstablishmentReportGetUsedProxy func(report NWEstablishmentReport) bool
 var _nWEstablishmentReportGetUsedProxyErr error
 
-func tryNWEstablishmentReportGetUsedProxy(report NWEstablishmentReport) (bool, error) {
+// TryNWEstablishmentReportGetUsedProxy is like [NWEstablishmentReportGetUsedProxy] but returns an error
+// instead of panicking if nw_establishment_report_get_used_proxy is unavailable at run time.
+func TryNWEstablishmentReportGetUsedProxy(report NWEstablishmentReport) (bool, error) {
 	if _nWEstablishmentReportGetUsedProxy == nil {
 		return false, symbolCallError("nw_establishment_report_get_used_proxy", "10.15", _nWEstablishmentReportGetUsedProxyErr)
 	}
@@ -2906,9 +3596,12 @@ func tryNWEstablishmentReportGetUsedProxy(report NWEstablishmentReport) (bool, e
 
 // NWEstablishmentReportGetUsedProxy checks whether the connection used a proxy.
 //
+// It panics if nw_establishment_report_get_used_proxy is unavailable at run time;
+// use [TryNWEstablishmentReportGetUsedProxy] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_establishment_report_get_used_proxy(_:)
 func NWEstablishmentReportGetUsedProxy(report NWEstablishmentReport) bool {
-	result, callErr := tryNWEstablishmentReportGetUsedProxy(report)
+	result, callErr := TryNWEstablishmentReportGetUsedProxy(report)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -2918,7 +3611,9 @@ func NWEstablishmentReportGetUsedProxy(report NWEstablishmentReport) bool {
 var _nWEthernetChannelCancel func(ethernet_channel NWEthernetChannel)
 var _nWEthernetChannelCancelErr error
 
-func tryNWEthernetChannelCancel(ethernet_channel NWEthernetChannel) error {
+// TryNWEthernetChannelCancel is like [NWEthernetChannelCancel] but returns an error
+// instead of panicking if nw_ethernet_channel_cancel is unavailable at run time.
+func TryNWEthernetChannelCancel(ethernet_channel NWEthernetChannel) error {
 	if _nWEthernetChannelCancel == nil {
 		return symbolCallError("nw_ethernet_channel_cancel", "10.15", _nWEthernetChannelCancelErr)
 	}
@@ -2928,9 +3623,12 @@ func tryNWEthernetChannelCancel(ethernet_channel NWEthernetChannel) error {
 
 // NWEthernetChannelCancel unregisters the channel from the interface.
 //
+// It panics if nw_ethernet_channel_cancel is unavailable at run time;
+// use [TryNWEthernetChannelCancel] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_ethernet_channel_cancel(_:)
 func NWEthernetChannelCancel(ethernet_channel NWEthernetChannel) {
-	if callErr := tryNWEthernetChannelCancel(ethernet_channel); callErr != nil {
+	if callErr := TryNWEthernetChannelCancel(ethernet_channel); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -2938,7 +3636,9 @@ func NWEthernetChannelCancel(ethernet_channel NWEthernetChannel) {
 var _nWEthernetChannelCreate func(ether_type uint16, interface_ NWInterface) NWEthernetChannel
 var _nWEthernetChannelCreateErr error
 
-func tryNWEthernetChannelCreate(ether_type uint16, interface_ NWInterface) (NWEthernetChannel, error) {
+// TryNWEthernetChannelCreate is like [NWEthernetChannelCreate] but returns an error
+// instead of panicking if nw_ethernet_channel_create is unavailable at run time.
+func TryNWEthernetChannelCreate(ether_type uint16, interface_ NWInterface) (NWEthernetChannel, error) {
 	if _nWEthernetChannelCreate == nil {
 		return *new(NWEthernetChannel), symbolCallError("nw_ethernet_channel_create", "10.15", _nWEthernetChannelCreateErr)
 	}
@@ -2947,9 +3647,12 @@ func tryNWEthernetChannelCreate(ether_type uint16, interface_ NWInterface) (NWEt
 
 // NWEthernetChannelCreate initializes an Ethernet channel on a specific interface with a custom Ethernet type.
 //
+// It panics if nw_ethernet_channel_create is unavailable at run time;
+// use [TryNWEthernetChannelCreate] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_ethernet_channel_create(_:_:)
 func NWEthernetChannelCreate(ether_type uint16, interface_ NWInterface) NWEthernetChannel {
-	result, callErr := tryNWEthernetChannelCreate(ether_type, interface_)
+	result, callErr := TryNWEthernetChannelCreate(ether_type, interface_)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -2959,7 +3662,9 @@ func NWEthernetChannelCreate(ether_type uint16, interface_ NWInterface) NWEthern
 var _nWEthernetChannelCreateWithParameters func(ether_type uint16, interface_ NWInterface, parameters NWParameters) NWEthernetChannel
 var _nWEthernetChannelCreateWithParametersErr error
 
-func tryNWEthernetChannelCreateWithParameters(ether_type uint16, interface_ NWInterface, parameters NWParameters) (NWEthernetChannel, error) {
+// TryNWEthernetChannelCreateWithParameters is like [NWEthernetChannelCreateWithParameters] but returns an error
+// instead of panicking if nw_ethernet_channel_create_with_parameters is unavailable at run time.
+func TryNWEthernetChannelCreateWithParameters(ether_type uint16, interface_ NWInterface, parameters NWParameters) (NWEthernetChannel, error) {
 	if _nWEthernetChannelCreateWithParameters == nil {
 		return *new(NWEthernetChannel), symbolCallError("nw_ethernet_channel_create_with_parameters", "13.0", _nWEthernetChannelCreateWithParametersErr)
 	}
@@ -2968,9 +3673,12 @@ func tryNWEthernetChannelCreateWithParameters(ether_type uint16, interface_ NWIn
 
 // NWEthernetChannelCreateWithParameters.
 //
+// It panics if nw_ethernet_channel_create_with_parameters is unavailable at run time;
+// use [TryNWEthernetChannelCreateWithParameters] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_ethernet_channel_create_with_parameters(_:_:_:)
 func NWEthernetChannelCreateWithParameters(ether_type uint16, interface_ NWInterface, parameters NWParameters) NWEthernetChannel {
-	result, callErr := tryNWEthernetChannelCreateWithParameters(ether_type, interface_, parameters)
+	result, callErr := TryNWEthernetChannelCreateWithParameters(ether_type, interface_, parameters)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -2980,7 +3688,9 @@ func NWEthernetChannelCreateWithParameters(ether_type uint16, interface_ NWInter
 var _nWEthernetChannelGetMaximumPayloadSize func(ethernet_channel NWEthernetChannel) uint32
 var _nWEthernetChannelGetMaximumPayloadSizeErr error
 
-func tryNWEthernetChannelGetMaximumPayloadSize(ethernet_channel NWEthernetChannel) (uint32, error) {
+// TryNWEthernetChannelGetMaximumPayloadSize is like [NWEthernetChannelGetMaximumPayloadSize] but returns an error
+// instead of panicking if nw_ethernet_channel_get_maximum_payload_size is unavailable at run time.
+func TryNWEthernetChannelGetMaximumPayloadSize(ethernet_channel NWEthernetChannel) (uint32, error) {
 	if _nWEthernetChannelGetMaximumPayloadSize == nil {
 		return 0, symbolCallError("nw_ethernet_channel_get_maximum_payload_size", "13.0", _nWEthernetChannelGetMaximumPayloadSizeErr)
 	}
@@ -2989,9 +3699,12 @@ func tryNWEthernetChannelGetMaximumPayloadSize(ethernet_channel NWEthernetChanne
 
 // NWEthernetChannelGetMaximumPayloadSize.
 //
+// It panics if nw_ethernet_channel_get_maximum_payload_size is unavailable at run time;
+// use [TryNWEthernetChannelGetMaximumPayloadSize] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_ethernet_channel_get_maximum_payload_size(_:)
 func NWEthernetChannelGetMaximumPayloadSize(ethernet_channel NWEthernetChannel) uint32 {
-	result, callErr := tryNWEthernetChannelGetMaximumPayloadSize(ethernet_channel)
+	result, callErr := TryNWEthernetChannelGetMaximumPayloadSize(ethernet_channel)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -3001,7 +3714,9 @@ func NWEthernetChannelGetMaximumPayloadSize(ethernet_channel NWEthernetChannel) 
 var _nWEthernetChannelSend func(ethernet_channel NWEthernetChannel, content uintptr, vlan_tag uint16, remote_address NWEthernetAddress, completion unsafe.Pointer)
 var _nWEthernetChannelSendErr error
 
-func tryNWEthernetChannelSend(ethernet_channel NWEthernetChannel, content dispatch.Data, vlan_tag uint16, remote_address NWEthernetAddress, completion NWEthernetChannelSendCompletion) error {
+// TryNWEthernetChannelSend is like [NWEthernetChannelSend] but returns an error
+// instead of panicking if nw_ethernet_channel_send is unavailable at run time.
+func TryNWEthernetChannelSend(ethernet_channel NWEthernetChannel, content dispatch.Data, vlan_tag uint16, remote_address NWEthernetAddress, completion NWEthernetChannelSendCompletion) error {
 	if _nWEthernetChannelSend == nil {
 		return symbolCallError("nw_ethernet_channel_send", "10.15", _nWEthernetChannelSendErr)
 	}
@@ -3014,9 +3729,12 @@ func tryNWEthernetChannelSend(ethernet_channel NWEthernetChannel, content dispat
 
 // NWEthernetChannelSend sends a single Ethernet frame over a channel to a specific Ethernet address.
 //
+// It panics if nw_ethernet_channel_send is unavailable at run time;
+// use [TryNWEthernetChannelSend] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_ethernet_channel_send(_:_:_:_:_:)
 func NWEthernetChannelSend(ethernet_channel NWEthernetChannel, content dispatch.Data, vlan_tag uint16, remote_address NWEthernetAddress, completion NWEthernetChannelSendCompletion) {
-	if callErr := tryNWEthernetChannelSend(ethernet_channel, content, vlan_tag, remote_address, completion); callErr != nil {
+	if callErr := TryNWEthernetChannelSend(ethernet_channel, content, vlan_tag, remote_address, completion); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -3024,7 +3742,9 @@ func NWEthernetChannelSend(ethernet_channel NWEthernetChannel, content dispatch.
 var _nWEthernetChannelSetQueue func(ethernet_channel NWEthernetChannel, queue uintptr)
 var _nWEthernetChannelSetQueueErr error
 
-func tryNWEthernetChannelSetQueue(ethernet_channel NWEthernetChannel, queue dispatch.Queue) error {
+// TryNWEthernetChannelSetQueue is like [NWEthernetChannelSetQueue] but returns an error
+// instead of panicking if nw_ethernet_channel_set_queue is unavailable at run time.
+func TryNWEthernetChannelSetQueue(ethernet_channel NWEthernetChannel, queue dispatch.Queue) error {
 	if _nWEthernetChannelSetQueue == nil {
 		return symbolCallError("nw_ethernet_channel_set_queue", "10.15", _nWEthernetChannelSetQueueErr)
 	}
@@ -3034,9 +3754,12 @@ func tryNWEthernetChannelSetQueue(ethernet_channel NWEthernetChannel, queue disp
 
 // NWEthernetChannelSetQueue sets the queue on which all channel events are delivered.
 //
+// It panics if nw_ethernet_channel_set_queue is unavailable at run time;
+// use [TryNWEthernetChannelSetQueue] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_ethernet_channel_set_queue(_:_:)
 func NWEthernetChannelSetQueue(ethernet_channel NWEthernetChannel, queue dispatch.Queue) {
-	if callErr := tryNWEthernetChannelSetQueue(ethernet_channel, queue); callErr != nil {
+	if callErr := TryNWEthernetChannelSetQueue(ethernet_channel, queue); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -3044,11 +3767,13 @@ func NWEthernetChannelSetQueue(ethernet_channel NWEthernetChannel, queue dispatc
 var _nWEthernetChannelSetReceiveHandler func(ethernet_channel NWEthernetChannel, handler unsafe.Pointer)
 var _nWEthernetChannelSetReceiveHandlerErr error
 
-func tryNWEthernetChannelSetReceiveHandler(ethernet_channel NWEthernetChannel, handler NWEthernetChannelReceiveHandler) error {
+// TryNWEthernetChannelSetReceiveHandler is like [NWEthernetChannelSetReceiveHandler] but returns an error
+// instead of panicking if nw_ethernet_channel_set_receive_handler is unavailable at run time.
+func TryNWEthernetChannelSetReceiveHandler(ethernet_channel NWEthernetChannel, handler NWEthernetChannelReceiveHandler) error {
 	if _nWEthernetChannelSetReceiveHandler == nil {
 		return symbolCallError("nw_ethernet_channel_set_receive_handler", "10.15", _nWEthernetChannelSetReceiveHandlerErr)
 	}
-	_block0Value := objc.NewBlock(func(_ objc.Block, blockArg0 objc.ID, blockArg1 uint32, blockArg2 *uint8, blockArg3 *uint8) {
+	_block0Value := objc.NewBlock(func(_ objc.Block, blockArg0 objc.ID, blockArg1 uint16, blockArg2 *uint8, blockArg3 *uint8) {
 		handler(objectivec.ObjectFromID(blockArg0), blockArg1, blockArg2, blockArg3)
 	})
 	retainNetworkAsyncBlock(ethernet_channel.ID, "nw_ethernet_channel_set_receive_handler:0", _block0Value)
@@ -3059,9 +3784,12 @@ func tryNWEthernetChannelSetReceiveHandler(ethernet_channel NWEthernetChannel, h
 
 // NWEthernetChannelSetReceiveHandler sets a handler to receive inbound Ethernet frames.
 //
+// It panics if nw_ethernet_channel_set_receive_handler is unavailable at run time;
+// use [TryNWEthernetChannelSetReceiveHandler] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_ethernet_channel_set_receive_handler(_:_:)
 func NWEthernetChannelSetReceiveHandler(ethernet_channel NWEthernetChannel, handler NWEthernetChannelReceiveHandler) {
-	if callErr := tryNWEthernetChannelSetReceiveHandler(ethernet_channel, handler); callErr != nil {
+	if callErr := TryNWEthernetChannelSetReceiveHandler(ethernet_channel, handler); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -3069,7 +3797,9 @@ func NWEthernetChannelSetReceiveHandler(ethernet_channel NWEthernetChannel, hand
 var _nWEthernetChannelSetStateChangedHandler func(ethernet_channel NWEthernetChannel, handler unsafe.Pointer)
 var _nWEthernetChannelSetStateChangedHandlerErr error
 
-func tryNWEthernetChannelSetStateChangedHandler(ethernet_channel NWEthernetChannel, handler NWEthernetChannelStateChangedHandler) error {
+// TryNWEthernetChannelSetStateChangedHandler is like [NWEthernetChannelSetStateChangedHandler] but returns an error
+// instead of panicking if nw_ethernet_channel_set_state_changed_handler is unavailable at run time.
+func TryNWEthernetChannelSetStateChangedHandler(ethernet_channel NWEthernetChannel, handler NWEthernetChannelStateChangedHandler) error {
 	if _nWEthernetChannelSetStateChangedHandler == nil {
 		return symbolCallError("nw_ethernet_channel_set_state_changed_handler", "10.15", _nWEthernetChannelSetStateChangedHandlerErr)
 	}
@@ -3084,9 +3814,12 @@ func tryNWEthernetChannelSetStateChangedHandler(ethernet_channel NWEthernetChann
 
 // NWEthernetChannelSetStateChangedHandler sets a handler to receive channel state updates.
 //
+// It panics if nw_ethernet_channel_set_state_changed_handler is unavailable at run time;
+// use [TryNWEthernetChannelSetStateChangedHandler] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_ethernet_channel_set_state_changed_handler(_:_:)
 func NWEthernetChannelSetStateChangedHandler(ethernet_channel NWEthernetChannel, handler NWEthernetChannelStateChangedHandler) {
-	if callErr := tryNWEthernetChannelSetStateChangedHandler(ethernet_channel, handler); callErr != nil {
+	if callErr := TryNWEthernetChannelSetStateChangedHandler(ethernet_channel, handler); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -3094,7 +3827,9 @@ func NWEthernetChannelSetStateChangedHandler(ethernet_channel NWEthernetChannel,
 var _nWEthernetChannelStart func(ethernet_channel NWEthernetChannel)
 var _nWEthernetChannelStartErr error
 
-func tryNWEthernetChannelStart(ethernet_channel NWEthernetChannel) error {
+// TryNWEthernetChannelStart is like [NWEthernetChannelStart] but returns an error
+// instead of panicking if nw_ethernet_channel_start is unavailable at run time.
+func TryNWEthernetChannelStart(ethernet_channel NWEthernetChannel) error {
 	if _nWEthernetChannelStart == nil {
 		return symbolCallError("nw_ethernet_channel_start", "10.15", _nWEthernetChannelStartErr)
 	}
@@ -3104,9 +3839,12 @@ func tryNWEthernetChannelStart(ethernet_channel NWEthernetChannel) error {
 
 // NWEthernetChannelStart starts the process of registering the channel.
 //
+// It panics if nw_ethernet_channel_start is unavailable at run time;
+// use [TryNWEthernetChannelStart] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_ethernet_channel_start(_:)
 func NWEthernetChannelStart(ethernet_channel NWEthernetChannel) {
-	if callErr := tryNWEthernetChannelStart(ethernet_channel); callErr != nil {
+	if callErr := TryNWEthernetChannelStart(ethernet_channel); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -3114,7 +3852,9 @@ func NWEthernetChannelStart(ethernet_channel NWEthernetChannel) {
 var _nWFramerAsync func(framer NWFramer, async_block unsafe.Pointer)
 var _nWFramerAsyncErr error
 
-func tryNWFramerAsync(framer NWFramer, async_block NWFramerBlock) error {
+// TryNWFramerAsync is like [NWFramerAsync] but returns an error
+// instead of panicking if nw_framer_async is unavailable at run time.
+func TryNWFramerAsync(framer NWFramer, async_block NWFramerBlock) error {
 	if _nWFramerAsync == nil {
 		return symbolCallError("nw_framer_async", "10.15", _nWFramerAsyncErr)
 	}
@@ -3127,9 +3867,12 @@ func tryNWFramerAsync(framer NWFramer, async_block NWFramerBlock) error {
 
 // NWFramerAsync requests that a block be executed on the connection’s internal scheduling context.
 //
+// It panics if nw_framer_async is unavailable at run time;
+// use [TryNWFramerAsync] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_framer_async(_:_:)
 func NWFramerAsync(framer NWFramer, async_block NWFramerBlock) {
-	if callErr := tryNWFramerAsync(framer, async_block); callErr != nil {
+	if callErr := TryNWFramerAsync(framer, async_block); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -3137,7 +3880,9 @@ func NWFramerAsync(framer NWFramer, async_block NWFramerBlock) {
 var _nWFramerCopyLocalEndpoint func(framer NWFramer) NWEndpoint
 var _nWFramerCopyLocalEndpointErr error
 
-func tryNWFramerCopyLocalEndpoint(framer NWFramer) (NWEndpoint, error) {
+// TryNWFramerCopyLocalEndpoint is like [NWFramerCopyLocalEndpoint] but returns an error
+// instead of panicking if nw_framer_copy_local_endpoint is unavailable at run time.
+func TryNWFramerCopyLocalEndpoint(framer NWFramer) (NWEndpoint, error) {
 	if _nWFramerCopyLocalEndpoint == nil {
 		return NWEndpoint{}, symbolCallError("nw_framer_copy_local_endpoint", "10.15", _nWFramerCopyLocalEndpointErr)
 	}
@@ -3146,9 +3891,12 @@ func tryNWFramerCopyLocalEndpoint(framer NWFramer) (NWEndpoint, error) {
 
 // NWFramerCopyLocalEndpoint accesses the local endpoint of the connection in which your protocol is running.
 //
+// It panics if nw_framer_copy_local_endpoint is unavailable at run time;
+// use [TryNWFramerCopyLocalEndpoint] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_framer_copy_local_endpoint(_:)
 func NWFramerCopyLocalEndpoint(framer NWFramer) NWEndpoint {
-	result, callErr := tryNWFramerCopyLocalEndpoint(framer)
+	result, callErr := TryNWFramerCopyLocalEndpoint(framer)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -3158,7 +3906,9 @@ func NWFramerCopyLocalEndpoint(framer NWFramer) NWEndpoint {
 var _nWFramerCopyOptions func(framer NWFramer) NWProtocolOptions
 var _nWFramerCopyOptionsErr error
 
-func tryNWFramerCopyOptions(framer NWFramer) (NWProtocolOptions, error) {
+// TryNWFramerCopyOptions is like [NWFramerCopyOptions] but returns an error
+// instead of panicking if nw_framer_copy_options is unavailable at run time.
+func TryNWFramerCopyOptions(framer NWFramer) (NWProtocolOptions, error) {
 	if _nWFramerCopyOptions == nil {
 		return *new(NWProtocolOptions), symbolCallError("nw_framer_copy_options", "12.3", _nWFramerCopyOptionsErr)
 	}
@@ -3167,9 +3917,12 @@ func tryNWFramerCopyOptions(framer NWFramer) (NWProtocolOptions, error) {
 
 // NWFramerCopyOptions.
 //
+// It panics if nw_framer_copy_options is unavailable at run time;
+// use [TryNWFramerCopyOptions] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_framer_copy_options(_:)
 func NWFramerCopyOptions(framer NWFramer) NWProtocolOptions {
-	result, callErr := tryNWFramerCopyOptions(framer)
+	result, callErr := TryNWFramerCopyOptions(framer)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -3179,7 +3932,9 @@ func NWFramerCopyOptions(framer NWFramer) NWProtocolOptions {
 var _nWFramerCopyParameters func(framer NWFramer) NWParameters
 var _nWFramerCopyParametersErr error
 
-func tryNWFramerCopyParameters(framer NWFramer) (NWParameters, error) {
+// TryNWFramerCopyParameters is like [NWFramerCopyParameters] but returns an error
+// instead of panicking if nw_framer_copy_parameters is unavailable at run time.
+func TryNWFramerCopyParameters(framer NWFramer) (NWParameters, error) {
 	if _nWFramerCopyParameters == nil {
 		return *new(NWParameters), symbolCallError("nw_framer_copy_parameters", "10.15", _nWFramerCopyParametersErr)
 	}
@@ -3188,9 +3943,12 @@ func tryNWFramerCopyParameters(framer NWFramer) (NWParameters, error) {
 
 // NWFramerCopyParameters accesses the parameters of the connection in which your protocol is running.
 //
+// It panics if nw_framer_copy_parameters is unavailable at run time;
+// use [TryNWFramerCopyParameters] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_framer_copy_parameters(_:)
 func NWFramerCopyParameters(framer NWFramer) NWParameters {
-	result, callErr := tryNWFramerCopyParameters(framer)
+	result, callErr := TryNWFramerCopyParameters(framer)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -3200,7 +3958,9 @@ func NWFramerCopyParameters(framer NWFramer) NWParameters {
 var _nWFramerCopyRemoteEndpoint func(framer NWFramer) NWEndpoint
 var _nWFramerCopyRemoteEndpointErr error
 
-func tryNWFramerCopyRemoteEndpoint(framer NWFramer) (NWEndpoint, error) {
+// TryNWFramerCopyRemoteEndpoint is like [NWFramerCopyRemoteEndpoint] but returns an error
+// instead of panicking if nw_framer_copy_remote_endpoint is unavailable at run time.
+func TryNWFramerCopyRemoteEndpoint(framer NWFramer) (NWEndpoint, error) {
 	if _nWFramerCopyRemoteEndpoint == nil {
 		return NWEndpoint{}, symbolCallError("nw_framer_copy_remote_endpoint", "10.15", _nWFramerCopyRemoteEndpointErr)
 	}
@@ -3209,9 +3969,12 @@ func tryNWFramerCopyRemoteEndpoint(framer NWFramer) (NWEndpoint, error) {
 
 // NWFramerCopyRemoteEndpoint accesses the remote endpoint of the connection in which your protocol is running.
 //
+// It panics if nw_framer_copy_remote_endpoint is unavailable at run time;
+// use [TryNWFramerCopyRemoteEndpoint] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_framer_copy_remote_endpoint(_:)
 func NWFramerCopyRemoteEndpoint(framer NWFramer) NWEndpoint {
-	result, callErr := tryNWFramerCopyRemoteEndpoint(framer)
+	result, callErr := TryNWFramerCopyRemoteEndpoint(framer)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -3221,7 +3984,9 @@ func NWFramerCopyRemoteEndpoint(framer NWFramer) NWEndpoint {
 var _nWFramerCreateDefinition func(identifier string, flags uint32, start_handler unsafe.Pointer) NWProtocolDefinition
 var _nWFramerCreateDefinitionErr error
 
-func tryNWFramerCreateDefinition(identifier string, flags uint32, start_handler NWFramerStartHandler) (NWProtocolDefinition, error) {
+// TryNWFramerCreateDefinition is like [NWFramerCreateDefinition] but returns an error
+// instead of panicking if nw_framer_create_definition is unavailable at run time.
+func TryNWFramerCreateDefinition(identifier string, flags uint32, start_handler NWFramerStartHandler) (NWProtocolDefinition, error) {
 	if _nWFramerCreateDefinition == nil {
 		return *new(NWProtocolDefinition), symbolCallError("nw_framer_create_definition", "10.15", _nWFramerCreateDefinitionErr)
 	}
@@ -3233,9 +3998,12 @@ func tryNWFramerCreateDefinition(identifier string, flags uint32, start_handler 
 
 // NWFramerCreateDefinition initializes a new protocol definition based on your protocol implementation.
 //
+// It panics if nw_framer_create_definition is unavailable at run time;
+// use [TryNWFramerCreateDefinition] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_framer_create_definition(_:_:_:)
 func NWFramerCreateDefinition(identifier string, flags uint32, start_handler NWFramerStartHandler) NWProtocolDefinition {
-	result, callErr := tryNWFramerCreateDefinition(identifier, flags, start_handler)
+	result, callErr := TryNWFramerCreateDefinition(identifier, flags, start_handler)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -3245,7 +4013,9 @@ func NWFramerCreateDefinition(identifier string, flags uint32, start_handler NWF
 var _nWFramerCreateOptions func(framer_definition NWProtocolDefinition) NWProtocolOptions
 var _nWFramerCreateOptionsErr error
 
-func tryNWFramerCreateOptions(framer_definition NWProtocolDefinition) (NWProtocolOptions, error) {
+// TryNWFramerCreateOptions is like [NWFramerCreateOptions] but returns an error
+// instead of panicking if nw_framer_create_options is unavailable at run time.
+func TryNWFramerCreateOptions(framer_definition NWProtocolDefinition) (NWProtocolOptions, error) {
 	if _nWFramerCreateOptions == nil {
 		return *new(NWProtocolOptions), symbolCallError("nw_framer_create_options", "10.15", _nWFramerCreateOptionsErr)
 	}
@@ -3254,9 +4024,12 @@ func tryNWFramerCreateOptions(framer_definition NWProtocolDefinition) (NWProtoco
 
 // NWFramerCreateOptions initializes a set of protocol options with a custom framer definition.
 //
+// It panics if nw_framer_create_options is unavailable at run time;
+// use [TryNWFramerCreateOptions] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_framer_create_options(_:)
 func NWFramerCreateOptions(framer_definition NWProtocolDefinition) NWProtocolOptions {
-	result, callErr := tryNWFramerCreateOptions(framer_definition)
+	result, callErr := TryNWFramerCreateOptions(framer_definition)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -3266,7 +4039,9 @@ func NWFramerCreateOptions(framer_definition NWProtocolDefinition) NWProtocolOpt
 var _nWFramerDeliverInput func(framer NWFramer, input_buffer *byte, input_length uintptr, message NWFramerMessage, is_complete bool)
 var _nWFramerDeliverInputErr error
 
-func tryNWFramerDeliverInput(framer NWFramer, input_buffer []byte, input_length uintptr, message NWFramerMessage, is_complete bool) error {
+// TryNWFramerDeliverInput is like [NWFramerDeliverInput] but returns an error
+// instead of panicking if nw_framer_deliver_input is unavailable at run time.
+func TryNWFramerDeliverInput(framer NWFramer, input_buffer []byte, input_length uintptr, message NWFramerMessage, is_complete bool) error {
 	if _nWFramerDeliverInput == nil {
 		return symbolCallError("nw_framer_deliver_input", "10.15", _nWFramerDeliverInputErr)
 	}
@@ -3276,9 +4051,12 @@ func tryNWFramerDeliverInput(framer NWFramer, input_buffer []byte, input_length 
 
 // NWFramerDeliverInput delivers an inbound message containing arbitrary data from your protocol to the application.
 //
+// It panics if nw_framer_deliver_input is unavailable at run time;
+// use [TryNWFramerDeliverInput] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_framer_deliver_input(_:_:_:_:_:)
 func NWFramerDeliverInput(framer NWFramer, input_buffer []byte, input_length uintptr, message NWFramerMessage, is_complete bool) {
-	if callErr := tryNWFramerDeliverInput(framer, input_buffer, input_length, message, is_complete); callErr != nil {
+	if callErr := TryNWFramerDeliverInput(framer, input_buffer, input_length, message, is_complete); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -3286,7 +4064,9 @@ func NWFramerDeliverInput(framer NWFramer, input_buffer []byte, input_length uin
 var _nWFramerDeliverInputNoCopy func(framer NWFramer, input_length uintptr, message NWFramerMessage, is_complete bool) bool
 var _nWFramerDeliverInputNoCopyErr error
 
-func tryNWFramerDeliverInputNoCopy(framer NWFramer, input_length uintptr, message NWFramerMessage, is_complete bool) (bool, error) {
+// TryNWFramerDeliverInputNoCopy is like [NWFramerDeliverInputNoCopy] but returns an error
+// instead of panicking if nw_framer_deliver_input_no_copy is unavailable at run time.
+func TryNWFramerDeliverInputNoCopy(framer NWFramer, input_length uintptr, message NWFramerMessage, is_complete bool) (bool, error) {
 	if _nWFramerDeliverInputNoCopy == nil {
 		return false, symbolCallError("nw_framer_deliver_input_no_copy", "10.15", _nWFramerDeliverInputNoCopyErr)
 	}
@@ -3295,9 +4075,12 @@ func tryNWFramerDeliverInputNoCopy(framer NWFramer, input_length uintptr, messag
 
 // NWFramerDeliverInputNoCopy delivers an inbound message containing a specific number of next received bytes.
 //
+// It panics if nw_framer_deliver_input_no_copy is unavailable at run time;
+// use [TryNWFramerDeliverInputNoCopy] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_framer_deliver_input_no_copy(_:_:_:_:)
 func NWFramerDeliverInputNoCopy(framer NWFramer, input_length uintptr, message NWFramerMessage, is_complete bool) bool {
-	result, callErr := tryNWFramerDeliverInputNoCopy(framer, input_length, message, is_complete)
+	result, callErr := TryNWFramerDeliverInputNoCopy(framer, input_length, message, is_complete)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -3307,7 +4090,9 @@ func NWFramerDeliverInputNoCopy(framer NWFramer, input_length uintptr, message N
 var _nWFramerMarkFailedWithError func(framer NWFramer, error_code int32)
 var _nWFramerMarkFailedWithErrorErr error
 
-func tryNWFramerMarkFailedWithError(framer NWFramer, error_code int32) error {
+// TryNWFramerMarkFailedWithError is like [NWFramerMarkFailedWithError] but returns an error
+// instead of panicking if nw_framer_mark_failed_with_error is unavailable at run time.
+func TryNWFramerMarkFailedWithError(framer NWFramer, error_code int32) error {
 	if _nWFramerMarkFailedWithError == nil {
 		return symbolCallError("nw_framer_mark_failed_with_error", "10.15", _nWFramerMarkFailedWithErrorErr)
 	}
@@ -3317,9 +4102,12 @@ func tryNWFramerMarkFailedWithError(framer NWFramer, error_code int32) error {
 
 // NWFramerMarkFailedWithError indicates to a connection that your protocol has encountered an error, or has gracefully closed.
 //
+// It panics if nw_framer_mark_failed_with_error is unavailable at run time;
+// use [TryNWFramerMarkFailedWithError] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_framer_mark_failed_with_error(_:_:)
 func NWFramerMarkFailedWithError(framer NWFramer, error_code int32) {
-	if callErr := tryNWFramerMarkFailedWithError(framer, error_code); callErr != nil {
+	if callErr := TryNWFramerMarkFailedWithError(framer, error_code); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -3327,7 +4115,9 @@ func NWFramerMarkFailedWithError(framer NWFramer, error_code int32) {
 var _nWFramerMarkReady func(framer NWFramer)
 var _nWFramerMarkReadyErr error
 
-func tryNWFramerMarkReady(framer NWFramer) error {
+// TryNWFramerMarkReady is like [NWFramerMarkReady] but returns an error
+// instead of panicking if nw_framer_mark_ready is unavailable at run time.
+func TryNWFramerMarkReady(framer NWFramer) error {
 	if _nWFramerMarkReady == nil {
 		return symbolCallError("nw_framer_mark_ready", "10.15", _nWFramerMarkReadyErr)
 	}
@@ -3337,9 +4127,12 @@ func tryNWFramerMarkReady(framer NWFramer) error {
 
 // NWFramerMarkReady indicates to a connection that your protocol’s handshake is complete.
 //
+// It panics if nw_framer_mark_ready is unavailable at run time;
+// use [TryNWFramerMarkReady] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_framer_mark_ready(_:)
 func NWFramerMarkReady(framer NWFramer) {
-	if callErr := tryNWFramerMarkReady(framer); callErr != nil {
+	if callErr := TryNWFramerMarkReady(framer); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -3347,7 +4140,9 @@ func NWFramerMarkReady(framer NWFramer) {
 var _nWFramerMessageAccessValue func(message NWFramerMessage, key string, access_value bool) bool
 var _nWFramerMessageAccessValueErr error
 
-func tryNWFramerMessageAccessValue(message NWFramerMessage, key string, access_value bool) (bool, error) {
+// TryNWFramerMessageAccessValue is like [NWFramerMessageAccessValue] but returns an error
+// instead of panicking if nw_framer_message_access_value is unavailable at run time.
+func TryNWFramerMessageAccessValue(message NWFramerMessage, key string, access_value bool) (bool, error) {
 	if _nWFramerMessageAccessValue == nil {
 		return false, symbolCallError("nw_framer_message_access_value", "10.15", _nWFramerMessageAccessValueErr)
 	}
@@ -3356,9 +4151,12 @@ func tryNWFramerMessageAccessValue(message NWFramerMessage, key string, access_v
 
 // NWFramerMessageAccessValue accesses a custom value stored in a framer message.
 //
+// It panics if nw_framer_message_access_value is unavailable at run time;
+// use [TryNWFramerMessageAccessValue] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_framer_message_access_value(_:_:_:)
 func NWFramerMessageAccessValue(message NWFramerMessage, key string, access_value bool) bool {
-	result, callErr := tryNWFramerMessageAccessValue(message, key, access_value)
+	result, callErr := TryNWFramerMessageAccessValue(message, key, access_value)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -3368,7 +4166,9 @@ func NWFramerMessageAccessValue(message NWFramerMessage, key string, access_valu
 var _nWFramerMessageCopyObjectValue func(message NWFramerMessage, key string) objectivec.Object
 var _nWFramerMessageCopyObjectValueErr error
 
-func tryNWFramerMessageCopyObjectValue(message NWFramerMessage, key string) (objectivec.Object, error) {
+// TryNWFramerMessageCopyObjectValue is like [NWFramerMessageCopyObjectValue] but returns an error
+// instead of panicking if nw_framer_message_copy_object_value is unavailable at run time.
+func TryNWFramerMessageCopyObjectValue(message NWFramerMessage, key string) (objectivec.Object, error) {
 	if _nWFramerMessageCopyObjectValue == nil {
 		return objectivec.Object{}, symbolCallError("nw_framer_message_copy_object_value", "10.15", _nWFramerMessageCopyObjectValueErr)
 	}
@@ -3377,9 +4177,12 @@ func tryNWFramerMessageCopyObjectValue(message NWFramerMessage, key string) (obj
 
 // NWFramerMessageCopyObjectValue accesses an NSObject value stored in a framer message.
 //
+// It panics if nw_framer_message_copy_object_value is unavailable at run time;
+// use [TryNWFramerMessageCopyObjectValue] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_framer_message_copy_object_value(_:_:)
 func NWFramerMessageCopyObjectValue(message NWFramerMessage, key string) objectivec.Object {
-	result, callErr := tryNWFramerMessageCopyObjectValue(message, key)
+	result, callErr := TryNWFramerMessageCopyObjectValue(message, key)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -3389,7 +4192,9 @@ func NWFramerMessageCopyObjectValue(message NWFramerMessage, key string) objecti
 var _nWFramerMessageCreate func(framer NWFramer) NWFramerMessage
 var _nWFramerMessageCreateErr error
 
-func tryNWFramerMessageCreate(framer NWFramer) (NWFramerMessage, error) {
+// TryNWFramerMessageCreate is like [NWFramerMessageCreate] but returns an error
+// instead of panicking if nw_framer_message_create is unavailable at run time.
+func TryNWFramerMessageCreate(framer NWFramer) (NWFramerMessage, error) {
 	if _nWFramerMessageCreate == nil {
 		return *new(NWFramerMessage), symbolCallError("nw_framer_message_create", "10.15", _nWFramerMessageCreateErr)
 	}
@@ -3398,9 +4203,12 @@ func tryNWFramerMessageCreate(framer NWFramer) (NWFramerMessage, error) {
 
 // NWFramerMessageCreate initializes an empty message from within a framer implementation.
 //
+// It panics if nw_framer_message_create is unavailable at run time;
+// use [TryNWFramerMessageCreate] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_framer_message_create(_:)
 func NWFramerMessageCreate(framer NWFramer) NWFramerMessage {
-	result, callErr := tryNWFramerMessageCreate(framer)
+	result, callErr := TryNWFramerMessageCreate(framer)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -3410,7 +4218,9 @@ func NWFramerMessageCreate(framer NWFramer) NWFramerMessage {
 var _nWFramerMessageSetObjectValue func(message NWFramerMessage, key string, value objectivec.Object)
 var _nWFramerMessageSetObjectValueErr error
 
-func tryNWFramerMessageSetObjectValue(message NWFramerMessage, key string, value objectivec.Object) error {
+// TryNWFramerMessageSetObjectValue is like [NWFramerMessageSetObjectValue] but returns an error
+// instead of panicking if nw_framer_message_set_object_value is unavailable at run time.
+func TryNWFramerMessageSetObjectValue(message NWFramerMessage, key string, value objectivec.Object) error {
 	if _nWFramerMessageSetObjectValue == nil {
 		return symbolCallError("nw_framer_message_set_object_value", "10.15", _nWFramerMessageSetObjectValueErr)
 	}
@@ -3420,9 +4230,12 @@ func tryNWFramerMessageSetObjectValue(message NWFramerMessage, key string, value
 
 // NWFramerMessageSetObjectValue sets an NSObject value to be stored in a framer message.
 //
+// It panics if nw_framer_message_set_object_value is unavailable at run time;
+// use [TryNWFramerMessageSetObjectValue] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_framer_message_set_object_value(_:_:_:)
 func NWFramerMessageSetObjectValue(message NWFramerMessage, key string, value objectivec.Object) {
-	if callErr := tryNWFramerMessageSetObjectValue(message, key, value); callErr != nil {
+	if callErr := TryNWFramerMessageSetObjectValue(message, key, value); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -3430,7 +4243,9 @@ func NWFramerMessageSetObjectValue(message NWFramerMessage, key string, value ob
 var _nWFramerMessageSetValue func(message NWFramerMessage, key string, value unsafe.Pointer, dispose_value unsafe.Pointer)
 var _nWFramerMessageSetValueErr error
 
-func tryNWFramerMessageSetValue(message NWFramerMessage, key string, value unsafe.Pointer, dispose_value func(kernel.Pointer)) error {
+// TryNWFramerMessageSetValue is like [NWFramerMessageSetValue] but returns an error
+// instead of panicking if nw_framer_message_set_value is unavailable at run time.
+func TryNWFramerMessageSetValue(message NWFramerMessage, key string, value unsafe.Pointer, dispose_value func(kernel.Pointer)) error {
 	if _nWFramerMessageSetValue == nil {
 		return symbolCallError("nw_framer_message_set_value", "10.15", _nWFramerMessageSetValueErr)
 	}
@@ -3443,9 +4258,12 @@ func tryNWFramerMessageSetValue(message NWFramerMessage, key string, value unsaf
 
 // NWFramerMessageSetValue sets a value to be stored in a framer message, with a completion to call to disposed the stored value when the message is released.
 //
+// It panics if nw_framer_message_set_value is unavailable at run time;
+// use [TryNWFramerMessageSetValue] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_framer_message_set_value(_:_:_:_:)
 func NWFramerMessageSetValue(message NWFramerMessage, key string, value unsafe.Pointer, dispose_value func(kernel.Pointer)) {
-	if callErr := tryNWFramerMessageSetValue(message, key, value, dispose_value); callErr != nil {
+	if callErr := TryNWFramerMessageSetValue(message, key, value, dispose_value); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -3453,7 +4271,9 @@ func NWFramerMessageSetValue(message NWFramerMessage, key string, value unsafe.P
 var _nWFramerOptionsCopyObjectValue func(options NWProtocolOptions, key string) objectivec.Object
 var _nWFramerOptionsCopyObjectValueErr error
 
-func tryNWFramerOptionsCopyObjectValue(options NWProtocolOptions, key string) (objectivec.Object, error) {
+// TryNWFramerOptionsCopyObjectValue is like [NWFramerOptionsCopyObjectValue] but returns an error
+// instead of panicking if nw_framer_options_copy_object_value is unavailable at run time.
+func TryNWFramerOptionsCopyObjectValue(options NWProtocolOptions, key string) (objectivec.Object, error) {
 	if _nWFramerOptionsCopyObjectValue == nil {
 		return objectivec.Object{}, symbolCallError("nw_framer_options_copy_object_value", "12.3", _nWFramerOptionsCopyObjectValueErr)
 	}
@@ -3462,9 +4282,12 @@ func tryNWFramerOptionsCopyObjectValue(options NWProtocolOptions, key string) (o
 
 // NWFramerOptionsCopyObjectValue.
 //
+// It panics if nw_framer_options_copy_object_value is unavailable at run time;
+// use [TryNWFramerOptionsCopyObjectValue] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_framer_options_copy_object_value(_:_:)
 func NWFramerOptionsCopyObjectValue(options NWProtocolOptions, key string) objectivec.Object {
-	result, callErr := tryNWFramerOptionsCopyObjectValue(options, key)
+	result, callErr := TryNWFramerOptionsCopyObjectValue(options, key)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -3474,7 +4297,9 @@ func NWFramerOptionsCopyObjectValue(options NWProtocolOptions, key string) objec
 var _nWFramerOptionsSetObjectValue func(options NWProtocolOptions, key string, value objectivec.Object)
 var _nWFramerOptionsSetObjectValueErr error
 
-func tryNWFramerOptionsSetObjectValue(options NWProtocolOptions, key string, value objectivec.Object) error {
+// TryNWFramerOptionsSetObjectValue is like [NWFramerOptionsSetObjectValue] but returns an error
+// instead of panicking if nw_framer_options_set_object_value is unavailable at run time.
+func TryNWFramerOptionsSetObjectValue(options NWProtocolOptions, key string, value objectivec.Object) error {
 	if _nWFramerOptionsSetObjectValue == nil {
 		return symbolCallError("nw_framer_options_set_object_value", "12.3", _nWFramerOptionsSetObjectValueErr)
 	}
@@ -3484,9 +4309,12 @@ func tryNWFramerOptionsSetObjectValue(options NWProtocolOptions, key string, val
 
 // NWFramerOptionsSetObjectValue.
 //
+// It panics if nw_framer_options_set_object_value is unavailable at run time;
+// use [TryNWFramerOptionsSetObjectValue] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_framer_options_set_object_value(_:_:_:)
 func NWFramerOptionsSetObjectValue(options NWProtocolOptions, key string, value objectivec.Object) {
-	if callErr := tryNWFramerOptionsSetObjectValue(options, key, value); callErr != nil {
+	if callErr := TryNWFramerOptionsSetObjectValue(options, key, value); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -3494,11 +4322,13 @@ func NWFramerOptionsSetObjectValue(options NWProtocolOptions, key string, value 
 var _nWFramerParseInput func(framer NWFramer, minimum_incomplete_length uintptr, maximum_length uintptr, temp_buffer *byte, parse unsafe.Pointer) bool
 var _nWFramerParseInputErr error
 
-func tryNWFramerParseInput(framer NWFramer, minimum_incomplete_length uintptr, maximum_length uintptr, temp_buffer []byte, parse NWFramerParseCompletion) (bool, error) {
+// TryNWFramerParseInput is like [NWFramerParseInput] but returns an error
+// instead of panicking if nw_framer_parse_input is unavailable at run time.
+func TryNWFramerParseInput(framer NWFramer, minimum_incomplete_length uintptr, maximum_length uintptr, temp_buffer []byte, parse NWFramerParseCompletion) (bool, error) {
 	if _nWFramerParseInput == nil {
 		return false, symbolCallError("nw_framer_parse_input", "10.15", _nWFramerParseInputErr)
 	}
-	_block0Value := objc.NewBlock(func(_ objc.Block, blockArg0 *uint8, blockArg1 uint32, blockArg2 bool) uint64 {
+	_block0Value := objc.NewBlock(func(_ objc.Block, blockArg0 *uint8, blockArg1 uint64, blockArg2 bool) uint64 {
 		return parse(blockArg0, blockArg1, blockArg2)
 	})
 	defer _block0Value.Release()
@@ -3508,9 +4338,12 @@ func tryNWFramerParseInput(framer NWFramer, minimum_incomplete_length uintptr, m
 
 // NWFramerParseInput examines the content of input data while inside your input handler block.
 //
+// It panics if nw_framer_parse_input is unavailable at run time;
+// use [TryNWFramerParseInput] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_framer_parse_input(_:_:_:_:_:)
 func NWFramerParseInput(framer NWFramer, minimum_incomplete_length uintptr, maximum_length uintptr, temp_buffer []byte, parse NWFramerParseCompletion) bool {
-	result, callErr := tryNWFramerParseInput(framer, minimum_incomplete_length, maximum_length, temp_buffer, parse)
+	result, callErr := TryNWFramerParseInput(framer, minimum_incomplete_length, maximum_length, temp_buffer, parse)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -3520,11 +4353,13 @@ func NWFramerParseInput(framer NWFramer, minimum_incomplete_length uintptr, maxi
 var _nWFramerParseOutput func(framer NWFramer, minimum_incomplete_length uintptr, maximum_length uintptr, temp_buffer *byte, parse unsafe.Pointer) bool
 var _nWFramerParseOutputErr error
 
-func tryNWFramerParseOutput(framer NWFramer, minimum_incomplete_length uintptr, maximum_length uintptr, temp_buffer []byte, parse NWFramerParseCompletion) (bool, error) {
+// TryNWFramerParseOutput is like [NWFramerParseOutput] but returns an error
+// instead of panicking if nw_framer_parse_output is unavailable at run time.
+func TryNWFramerParseOutput(framer NWFramer, minimum_incomplete_length uintptr, maximum_length uintptr, temp_buffer []byte, parse NWFramerParseCompletion) (bool, error) {
 	if _nWFramerParseOutput == nil {
 		return false, symbolCallError("nw_framer_parse_output", "10.15", _nWFramerParseOutputErr)
 	}
-	_block0Value := objc.NewBlock(func(_ objc.Block, blockArg0 *uint8, blockArg1 uint32, blockArg2 bool) uint64 {
+	_block0Value := objc.NewBlock(func(_ objc.Block, blockArg0 *uint8, blockArg1 uint64, blockArg2 bool) uint64 {
 		return parse(blockArg0, blockArg1, blockArg2)
 	})
 	defer _block0Value.Release()
@@ -3534,9 +4369,12 @@ func tryNWFramerParseOutput(framer NWFramer, minimum_incomplete_length uintptr, 
 
 // NWFramerParseOutput examines the content of output data while inside your output handler.
 //
+// It panics if nw_framer_parse_output is unavailable at run time;
+// use [TryNWFramerParseOutput] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_framer_parse_output(_:_:_:_:_:)
 func NWFramerParseOutput(framer NWFramer, minimum_incomplete_length uintptr, maximum_length uintptr, temp_buffer []byte, parse NWFramerParseCompletion) bool {
-	result, callErr := tryNWFramerParseOutput(framer, minimum_incomplete_length, maximum_length, temp_buffer, parse)
+	result, callErr := TryNWFramerParseOutput(framer, minimum_incomplete_length, maximum_length, temp_buffer, parse)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -3546,7 +4384,9 @@ func NWFramerParseOutput(framer NWFramer, minimum_incomplete_length uintptr, max
 var _nWFramerPassThroughInput func(framer NWFramer)
 var _nWFramerPassThroughInputErr error
 
-func tryNWFramerPassThroughInput(framer NWFramer) error {
+// TryNWFramerPassThroughInput is like [NWFramerPassThroughInput] but returns an error
+// instead of panicking if nw_framer_pass_through_input is unavailable at run time.
+func TryNWFramerPassThroughInput(framer NWFramer) error {
 	if _nWFramerPassThroughInput == nil {
 		return symbolCallError("nw_framer_pass_through_input", "10.15", _nWFramerPassThroughInputErr)
 	}
@@ -3556,9 +4396,12 @@ func tryNWFramerPassThroughInput(framer NWFramer) error {
 
 // NWFramerPassThroughInput indicates that your protocol no longer needs to handle input data.
 //
+// It panics if nw_framer_pass_through_input is unavailable at run time;
+// use [TryNWFramerPassThroughInput] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_framer_pass_through_input(_:)
 func NWFramerPassThroughInput(framer NWFramer) {
-	if callErr := tryNWFramerPassThroughInput(framer); callErr != nil {
+	if callErr := TryNWFramerPassThroughInput(framer); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -3566,7 +4409,9 @@ func NWFramerPassThroughInput(framer NWFramer) {
 var _nWFramerPassThroughOutput func(framer NWFramer)
 var _nWFramerPassThroughOutputErr error
 
-func tryNWFramerPassThroughOutput(framer NWFramer) error {
+// TryNWFramerPassThroughOutput is like [NWFramerPassThroughOutput] but returns an error
+// instead of panicking if nw_framer_pass_through_output is unavailable at run time.
+func TryNWFramerPassThroughOutput(framer NWFramer) error {
 	if _nWFramerPassThroughOutput == nil {
 		return symbolCallError("nw_framer_pass_through_output", "10.15", _nWFramerPassThroughOutputErr)
 	}
@@ -3576,9 +4421,12 @@ func tryNWFramerPassThroughOutput(framer NWFramer) error {
 
 // NWFramerPassThroughOutput indicates that your protocol no longer needs to handle output data.
 //
+// It panics if nw_framer_pass_through_output is unavailable at run time;
+// use [TryNWFramerPassThroughOutput] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_framer_pass_through_output(_:)
 func NWFramerPassThroughOutput(framer NWFramer) {
-	if callErr := tryNWFramerPassThroughOutput(framer); callErr != nil {
+	if callErr := TryNWFramerPassThroughOutput(framer); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -3586,7 +4434,9 @@ func NWFramerPassThroughOutput(framer NWFramer) {
 var _nWFramerPrependApplicationProtocol func(framer NWFramer, protocol_options NWProtocolOptions) bool
 var _nWFramerPrependApplicationProtocolErr error
 
-func tryNWFramerPrependApplicationProtocol(framer NWFramer, protocol_options NWProtocolOptions) (bool, error) {
+// TryNWFramerPrependApplicationProtocol is like [NWFramerPrependApplicationProtocol] but returns an error
+// instead of panicking if nw_framer_prepend_application_protocol is unavailable at run time.
+func TryNWFramerPrependApplicationProtocol(framer NWFramer, protocol_options NWProtocolOptions) (bool, error) {
 	if _nWFramerPrependApplicationProtocol == nil {
 		return false, symbolCallError("nw_framer_prepend_application_protocol", "10.15", _nWFramerPrependApplicationProtocolErr)
 	}
@@ -3595,9 +4445,12 @@ func tryNWFramerPrependApplicationProtocol(framer NWFramer, protocol_options NWP
 
 // NWFramerPrependApplicationProtocol dynamically adds another protocol that will run above your protocol after your protocol calls nw_framer_mark_ready(_:).
 //
+// It panics if nw_framer_prepend_application_protocol is unavailable at run time;
+// use [TryNWFramerPrependApplicationProtocol] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_framer_prepend_application_protocol(_:_:)
 func NWFramerPrependApplicationProtocol(framer NWFramer, protocol_options NWProtocolOptions) bool {
-	result, callErr := tryNWFramerPrependApplicationProtocol(framer, protocol_options)
+	result, callErr := TryNWFramerPrependApplicationProtocol(framer, protocol_options)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -3607,7 +4460,9 @@ func NWFramerPrependApplicationProtocol(framer NWFramer, protocol_options NWProt
 var _nWFramerProtocolCreateMessage func(definition NWProtocolDefinition) NWFramerMessage
 var _nWFramerProtocolCreateMessageErr error
 
-func tryNWFramerProtocolCreateMessage(definition NWProtocolDefinition) (NWFramerMessage, error) {
+// TryNWFramerProtocolCreateMessage is like [NWFramerProtocolCreateMessage] but returns an error
+// instead of panicking if nw_framer_protocol_create_message is unavailable at run time.
+func TryNWFramerProtocolCreateMessage(definition NWProtocolDefinition) (NWFramerMessage, error) {
 	if _nWFramerProtocolCreateMessage == nil {
 		return *new(NWFramerMessage), symbolCallError("nw_framer_protocol_create_message", "10.15", _nWFramerProtocolCreateMessageErr)
 	}
@@ -3616,9 +4471,12 @@ func tryNWFramerProtocolCreateMessage(definition NWProtocolDefinition) (NWFramer
 
 // NWFramerProtocolCreateMessage initializes an empty message for a custom framer definition.
 //
+// It panics if nw_framer_protocol_create_message is unavailable at run time;
+// use [TryNWFramerProtocolCreateMessage] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_framer_protocol_create_message(_:)
 func NWFramerProtocolCreateMessage(definition NWProtocolDefinition) NWFramerMessage {
-	result, callErr := tryNWFramerProtocolCreateMessage(definition)
+	result, callErr := TryNWFramerProtocolCreateMessage(definition)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -3628,7 +4486,9 @@ func NWFramerProtocolCreateMessage(definition NWProtocolDefinition) NWFramerMess
 var _nWFramerScheduleWakeup func(framer NWFramer, milliseconds uint64)
 var _nWFramerScheduleWakeupErr error
 
-func tryNWFramerScheduleWakeup(framer NWFramer, milliseconds uint64) error {
+// TryNWFramerScheduleWakeup is like [NWFramerScheduleWakeup] but returns an error
+// instead of panicking if nw_framer_schedule_wakeup is unavailable at run time.
+func TryNWFramerScheduleWakeup(framer NWFramer, milliseconds uint64) error {
 	if _nWFramerScheduleWakeup == nil {
 		return symbolCallError("nw_framer_schedule_wakeup", "10.15", _nWFramerScheduleWakeupErr)
 	}
@@ -3638,9 +4498,12 @@ func tryNWFramerScheduleWakeup(framer NWFramer, milliseconds uint64) error {
 
 // NWFramerScheduleWakeup requests that the nw_framer_wakeup_handler_t be called on your protocol at a specific time in the future.
 //
+// It panics if nw_framer_schedule_wakeup is unavailable at run time;
+// use [TryNWFramerScheduleWakeup] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_framer_schedule_wakeup(_:_:)
 func NWFramerScheduleWakeup(framer NWFramer, milliseconds uint64) {
-	if callErr := tryNWFramerScheduleWakeup(framer, milliseconds); callErr != nil {
+	if callErr := TryNWFramerScheduleWakeup(framer, milliseconds); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -3648,7 +4511,9 @@ func NWFramerScheduleWakeup(framer NWFramer, milliseconds uint64) {
 var _nWFramerSetCleanupHandler func(framer NWFramer, cleanup_handler unsafe.Pointer)
 var _nWFramerSetCleanupHandlerErr error
 
-func tryNWFramerSetCleanupHandler(framer NWFramer, cleanup_handler NWFramerCleanupHandler) error {
+// TryNWFramerSetCleanupHandler is like [NWFramerSetCleanupHandler] but returns an error
+// instead of panicking if nw_framer_set_cleanup_handler is unavailable at run time.
+func TryNWFramerSetCleanupHandler(framer NWFramer, cleanup_handler NWFramerCleanupHandler) error {
 	if _nWFramerSetCleanupHandler == nil {
 		return symbolCallError("nw_framer_set_cleanup_handler", "10.15", _nWFramerSetCleanupHandlerErr)
 	}
@@ -3661,9 +4526,12 @@ func tryNWFramerSetCleanupHandler(framer NWFramer, cleanup_handler NWFramerClean
 
 // NWFramerSetCleanupHandler sets a block to handle the final cleanup of allocations made by your protocol instance.
 //
+// It panics if nw_framer_set_cleanup_handler is unavailable at run time;
+// use [TryNWFramerSetCleanupHandler] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_framer_set_cleanup_handler(_:_:)
 func NWFramerSetCleanupHandler(framer NWFramer, cleanup_handler NWFramerCleanupHandler) {
-	if callErr := tryNWFramerSetCleanupHandler(framer, cleanup_handler); callErr != nil {
+	if callErr := TryNWFramerSetCleanupHandler(framer, cleanup_handler); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -3671,7 +4539,9 @@ func NWFramerSetCleanupHandler(framer NWFramer, cleanup_handler NWFramerCleanupH
 var _nWFramerSetInputHandler func(framer NWFramer, input_handler unsafe.Pointer)
 var _nWFramerSetInputHandlerErr error
 
-func tryNWFramerSetInputHandler(framer NWFramer, input_handler NWFramerInputHandler) error {
+// TryNWFramerSetInputHandler is like [NWFramerSetInputHandler] but returns an error
+// instead of panicking if nw_framer_set_input_handler is unavailable at run time.
+func TryNWFramerSetInputHandler(framer NWFramer, input_handler NWFramerInputHandler) error {
 	if _nWFramerSetInputHandler == nil {
 		return symbolCallError("nw_framer_set_input_handler", "10.15", _nWFramerSetInputHandlerErr)
 	}
@@ -3684,9 +4554,12 @@ func tryNWFramerSetInputHandler(framer NWFramer, input_handler NWFramerInputHand
 
 // NWFramerSetInputHandler sets a block to handle new inbound data.
 //
+// It panics if nw_framer_set_input_handler is unavailable at run time;
+// use [TryNWFramerSetInputHandler] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_framer_set_input_handler(_:_:)
 func NWFramerSetInputHandler(framer NWFramer, input_handler NWFramerInputHandler) {
-	if callErr := tryNWFramerSetInputHandler(framer, input_handler); callErr != nil {
+	if callErr := TryNWFramerSetInputHandler(framer, input_handler); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -3694,11 +4567,13 @@ func NWFramerSetInputHandler(framer NWFramer, input_handler NWFramerInputHandler
 var _nWFramerSetOutputHandler func(framer NWFramer, output_handler unsafe.Pointer)
 var _nWFramerSetOutputHandlerErr error
 
-func tryNWFramerSetOutputHandler(framer NWFramer, output_handler NWFramerOutputHandler) error {
+// TryNWFramerSetOutputHandler is like [NWFramerSetOutputHandler] but returns an error
+// instead of panicking if nw_framer_set_output_handler is unavailable at run time.
+func TryNWFramerSetOutputHandler(framer NWFramer, output_handler NWFramerOutputHandler) error {
 	if _nWFramerSetOutputHandler == nil {
 		return symbolCallError("nw_framer_set_output_handler", "10.15", _nWFramerSetOutputHandlerErr)
 	}
-	_block0Value := objc.NewBlock(func(_ objc.Block, blockArg0 NWFramer, blockArg1 NWProtocolMetadata, blockArg2 uint32, blockArg3 bool) {
+	_block0Value := objc.NewBlock(func(_ objc.Block, blockArg0 NWFramer, blockArg1 NWProtocolMetadata, blockArg2 uint64, blockArg3 bool) {
 		output_handler(blockArg0, blockArg1, blockArg2, blockArg3)
 	})
 	retainNetworkAsyncBlock(framer.ID, "nw_framer_set_output_handler:0", _block0Value)
@@ -3709,9 +4584,12 @@ func tryNWFramerSetOutputHandler(framer NWFramer, output_handler NWFramerOutputH
 
 // NWFramerSetOutputHandler sets a block to handle new outbound messages.
 //
+// It panics if nw_framer_set_output_handler is unavailable at run time;
+// use [TryNWFramerSetOutputHandler] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_framer_set_output_handler(_:_:)
 func NWFramerSetOutputHandler(framer NWFramer, output_handler NWFramerOutputHandler) {
-	if callErr := tryNWFramerSetOutputHandler(framer, output_handler); callErr != nil {
+	if callErr := TryNWFramerSetOutputHandler(framer, output_handler); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -3719,7 +4597,9 @@ func NWFramerSetOutputHandler(framer NWFramer, output_handler NWFramerOutputHand
 var _nWFramerSetStopHandler func(framer NWFramer, stop_handler unsafe.Pointer)
 var _nWFramerSetStopHandlerErr error
 
-func tryNWFramerSetStopHandler(framer NWFramer, stop_handler NWFramerStopHandler) error {
+// TryNWFramerSetStopHandler is like [NWFramerSetStopHandler] but returns an error
+// instead of panicking if nw_framer_set_stop_handler is unavailable at run time.
+func TryNWFramerSetStopHandler(framer NWFramer, stop_handler NWFramerStopHandler) error {
 	if _nWFramerSetStopHandler == nil {
 		return symbolCallError("nw_framer_set_stop_handler", "10.15", _nWFramerSetStopHandlerErr)
 	}
@@ -3732,9 +4612,12 @@ func tryNWFramerSetStopHandler(framer NWFramer, stop_handler NWFramerStopHandler
 
 // NWFramerSetStopHandler sets a block to handle when the connection is being closed.
 //
+// It panics if nw_framer_set_stop_handler is unavailable at run time;
+// use [TryNWFramerSetStopHandler] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_framer_set_stop_handler(_:_:)
 func NWFramerSetStopHandler(framer NWFramer, stop_handler NWFramerStopHandler) {
-	if callErr := tryNWFramerSetStopHandler(framer, stop_handler); callErr != nil {
+	if callErr := TryNWFramerSetStopHandler(framer, stop_handler); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -3742,7 +4625,9 @@ func NWFramerSetStopHandler(framer NWFramer, stop_handler NWFramerStopHandler) {
 var _nWFramerSetWakeupHandler func(framer NWFramer, wakeup_handler unsafe.Pointer)
 var _nWFramerSetWakeupHandlerErr error
 
-func tryNWFramerSetWakeupHandler(framer NWFramer, wakeup_handler NWFramerWakeupHandler) error {
+// TryNWFramerSetWakeupHandler is like [NWFramerSetWakeupHandler] but returns an error
+// instead of panicking if nw_framer_set_wakeup_handler is unavailable at run time.
+func TryNWFramerSetWakeupHandler(framer NWFramer, wakeup_handler NWFramerWakeupHandler) error {
 	if _nWFramerSetWakeupHandler == nil {
 		return symbolCallError("nw_framer_set_wakeup_handler", "10.15", _nWFramerSetWakeupHandlerErr)
 	}
@@ -3755,9 +4640,12 @@ func tryNWFramerSetWakeupHandler(framer NWFramer, wakeup_handler NWFramerWakeupH
 
 // NWFramerSetWakeupHandler sets a handler to receive scheduled wakeup events.
 //
+// It panics if nw_framer_set_wakeup_handler is unavailable at run time;
+// use [TryNWFramerSetWakeupHandler] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_framer_set_wakeup_handler(_:_:)
 func NWFramerSetWakeupHandler(framer NWFramer, wakeup_handler NWFramerWakeupHandler) {
-	if callErr := tryNWFramerSetWakeupHandler(framer, wakeup_handler); callErr != nil {
+	if callErr := TryNWFramerSetWakeupHandler(framer, wakeup_handler); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -3765,7 +4653,9 @@ func NWFramerSetWakeupHandler(framer NWFramer, wakeup_handler NWFramerWakeupHand
 var _nWFramerWriteOutput func(framer NWFramer, output_buffer *byte, output_length uintptr)
 var _nWFramerWriteOutputErr error
 
-func tryNWFramerWriteOutput(framer NWFramer, output_buffer []byte, output_length uintptr) error {
+// TryNWFramerWriteOutput is like [NWFramerWriteOutput] but returns an error
+// instead of panicking if nw_framer_write_output is unavailable at run time.
+func TryNWFramerWriteOutput(framer NWFramer, output_buffer []byte, output_length uintptr) error {
 	if _nWFramerWriteOutput == nil {
 		return symbolCallError("nw_framer_write_output", "10.15", _nWFramerWriteOutputErr)
 	}
@@ -3775,9 +4665,12 @@ func tryNWFramerWriteOutput(framer NWFramer, output_buffer []byte, output_length
 
 // NWFramerWriteOutput sends arbitrary output data in a buffer from your protocol to the next protocol.
 //
+// It panics if nw_framer_write_output is unavailable at run time;
+// use [TryNWFramerWriteOutput] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_framer_write_output(_:_:_:)
 func NWFramerWriteOutput(framer NWFramer, output_buffer []byte, output_length uintptr) {
-	if callErr := tryNWFramerWriteOutput(framer, output_buffer, output_length); callErr != nil {
+	if callErr := TryNWFramerWriteOutput(framer, output_buffer, output_length); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -3785,7 +4678,9 @@ func NWFramerWriteOutput(framer NWFramer, output_buffer []byte, output_length ui
 var _nWFramerWriteOutputData func(framer NWFramer, output_data uintptr)
 var _nWFramerWriteOutputDataErr error
 
-func tryNWFramerWriteOutputData(framer NWFramer, output_data dispatch.Data) error {
+// TryNWFramerWriteOutputData is like [NWFramerWriteOutputData] but returns an error
+// instead of panicking if nw_framer_write_output_data is unavailable at run time.
+func TryNWFramerWriteOutputData(framer NWFramer, output_data dispatch.Data) error {
 	if _nWFramerWriteOutputData == nil {
 		return symbolCallError("nw_framer_write_output_data", "10.15", _nWFramerWriteOutputDataErr)
 	}
@@ -3795,9 +4690,12 @@ func tryNWFramerWriteOutputData(framer NWFramer, output_data dispatch.Data) erro
 
 // NWFramerWriteOutputData sends arbitrary output data from your protocol to the next protocol.
 //
+// It panics if nw_framer_write_output_data is unavailable at run time;
+// use [TryNWFramerWriteOutputData] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_framer_write_output_data(_:_:)
 func NWFramerWriteOutputData(framer NWFramer, output_data dispatch.Data) {
-	if callErr := tryNWFramerWriteOutputData(framer, output_data); callErr != nil {
+	if callErr := TryNWFramerWriteOutputData(framer, output_data); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -3805,7 +4703,9 @@ func NWFramerWriteOutputData(framer NWFramer, output_data dispatch.Data) {
 var _nWFramerWriteOutputNoCopy func(framer NWFramer, output_length uintptr) bool
 var _nWFramerWriteOutputNoCopyErr error
 
-func tryNWFramerWriteOutputNoCopy(framer NWFramer, output_length uintptr) (bool, error) {
+// TryNWFramerWriteOutputNoCopy is like [NWFramerWriteOutputNoCopy] but returns an error
+// instead of panicking if nw_framer_write_output_no_copy is unavailable at run time.
+func TryNWFramerWriteOutputNoCopy(framer NWFramer, output_length uintptr) (bool, error) {
 	if _nWFramerWriteOutputNoCopy == nil {
 		return false, symbolCallError("nw_framer_write_output_no_copy", "10.15", _nWFramerWriteOutputNoCopyErr)
 	}
@@ -3814,9 +4714,12 @@ func tryNWFramerWriteOutputNoCopy(framer NWFramer, output_length uintptr) (bool,
 
 // NWFramerWriteOutputNoCopy sends a specific number of bytes from a message while inside your output handler.
 //
+// It panics if nw_framer_write_output_no_copy is unavailable at run time;
+// use [TryNWFramerWriteOutputNoCopy] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_framer_write_output_no_copy(_:_:)
 func NWFramerWriteOutputNoCopy(framer NWFramer, output_length uintptr) bool {
-	result, callErr := tryNWFramerWriteOutputNoCopy(framer, output_length)
+	result, callErr := TryNWFramerWriteOutputNoCopy(framer, output_length)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -3826,7 +4729,9 @@ func NWFramerWriteOutputNoCopy(framer NWFramer, output_length uintptr) bool {
 var _nWGroupDescriptorAddEndpoint func(descriptor NWGroupDescriptor, endpoint NWEndpoint) bool
 var _nWGroupDescriptorAddEndpointErr error
 
-func tryNWGroupDescriptorAddEndpoint(descriptor NWGroupDescriptor, endpoint NWEndpoint) (bool, error) {
+// TryNWGroupDescriptorAddEndpoint is like [NWGroupDescriptorAddEndpoint] but returns an error
+// instead of panicking if nw_group_descriptor_add_endpoint is unavailable at run time.
+func TryNWGroupDescriptorAddEndpoint(descriptor NWGroupDescriptor, endpoint NWEndpoint) (bool, error) {
 	if _nWGroupDescriptorAddEndpoint == nil {
 		return false, symbolCallError("nw_group_descriptor_add_endpoint", "11.0", _nWGroupDescriptorAddEndpointErr)
 	}
@@ -3835,9 +4740,12 @@ func tryNWGroupDescriptorAddEndpoint(descriptor NWGroupDescriptor, endpoint NWEn
 
 // NWGroupDescriptorAddEndpoint adds a multicast address endpoint you specify to define an extra IP multicast group to join.
 //
+// It panics if nw_group_descriptor_add_endpoint is unavailable at run time;
+// use [TryNWGroupDescriptorAddEndpoint] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_group_descriptor_add_endpoint(_:_:)
 func NWGroupDescriptorAddEndpoint(descriptor NWGroupDescriptor, endpoint NWEndpoint) bool {
-	result, callErr := tryNWGroupDescriptorAddEndpoint(descriptor, endpoint)
+	result, callErr := TryNWGroupDescriptorAddEndpoint(descriptor, endpoint)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -3847,7 +4755,9 @@ func NWGroupDescriptorAddEndpoint(descriptor NWGroupDescriptor, endpoint NWEndpo
 var _nWGroupDescriptorCreateMulticast func(multicast_group NWEndpoint) NWGroupDescriptor
 var _nWGroupDescriptorCreateMulticastErr error
 
-func tryNWGroupDescriptorCreateMulticast(multicast_group NWEndpoint) (NWGroupDescriptor, error) {
+// TryNWGroupDescriptorCreateMulticast is like [NWGroupDescriptorCreateMulticast] but returns an error
+// instead of panicking if nw_group_descriptor_create_multicast is unavailable at run time.
+func TryNWGroupDescriptorCreateMulticast(multicast_group NWEndpoint) (NWGroupDescriptor, error) {
 	if _nWGroupDescriptorCreateMulticast == nil {
 		return *new(NWGroupDescriptor), symbolCallError("nw_group_descriptor_create_multicast", "11.0", _nWGroupDescriptorCreateMulticastErr)
 	}
@@ -3856,9 +4766,12 @@ func tryNWGroupDescriptorCreateMulticast(multicast_group NWEndpoint) (NWGroupDes
 
 // NWGroupDescriptorCreateMulticast creates group descriptor you use to join an IP multicast group on a local network.
 //
+// It panics if nw_group_descriptor_create_multicast is unavailable at run time;
+// use [TryNWGroupDescriptorCreateMulticast] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_group_descriptor_create_multicast(_:)
 func NWGroupDescriptorCreateMulticast(multicast_group NWEndpoint) NWGroupDescriptor {
-	result, callErr := tryNWGroupDescriptorCreateMulticast(multicast_group)
+	result, callErr := TryNWGroupDescriptorCreateMulticast(multicast_group)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -3868,7 +4781,9 @@ func NWGroupDescriptorCreateMulticast(multicast_group NWEndpoint) NWGroupDescrip
 var _nWGroupDescriptorCreateMultiplex func(remote_endpoint NWEndpoint) NWGroupDescriptor
 var _nWGroupDescriptorCreateMultiplexErr error
 
-func tryNWGroupDescriptorCreateMultiplex(remote_endpoint NWEndpoint) (NWGroupDescriptor, error) {
+// TryNWGroupDescriptorCreateMultiplex is like [NWGroupDescriptorCreateMultiplex] but returns an error
+// instead of panicking if nw_group_descriptor_create_multiplex is unavailable at run time.
+func TryNWGroupDescriptorCreateMultiplex(remote_endpoint NWEndpoint) (NWGroupDescriptor, error) {
 	if _nWGroupDescriptorCreateMultiplex == nil {
 		return *new(NWGroupDescriptor), symbolCallError("nw_group_descriptor_create_multiplex", "12.0", _nWGroupDescriptorCreateMultiplexErr)
 	}
@@ -3877,9 +4792,12 @@ func tryNWGroupDescriptorCreateMultiplex(remote_endpoint NWEndpoint) (NWGroupDes
 
 // NWGroupDescriptorCreateMultiplex.
 //
+// It panics if nw_group_descriptor_create_multiplex is unavailable at run time;
+// use [TryNWGroupDescriptorCreateMultiplex] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_group_descriptor_create_multiplex(_:)
 func NWGroupDescriptorCreateMultiplex(remote_endpoint NWEndpoint) NWGroupDescriptor {
-	result, callErr := tryNWGroupDescriptorCreateMultiplex(remote_endpoint)
+	result, callErr := TryNWGroupDescriptorCreateMultiplex(remote_endpoint)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -3889,11 +4807,13 @@ func NWGroupDescriptorCreateMultiplex(remote_endpoint NWEndpoint) NWGroupDescrip
 var _nWGroupDescriptorEnumerateEndpoints func(descriptor NWGroupDescriptor, enumerate_block unsafe.Pointer)
 var _nWGroupDescriptorEnumerateEndpointsErr error
 
-func tryNWGroupDescriptorEnumerateEndpoints(descriptor NWGroupDescriptor, enumerate_block NWGroupDescriptorEnumerateEndpointsBlock) error {
+// TryNWGroupDescriptorEnumerateEndpoints is like [NWGroupDescriptorEnumerateEndpoints] but returns an error
+// instead of panicking if nw_group_descriptor_enumerate_endpoints is unavailable at run time.
+func TryNWGroupDescriptorEnumerateEndpoints(descriptor NWGroupDescriptor, enumerate_block NWGroupDescriptorEnumerateEndpointsBlock) error {
 	if _nWGroupDescriptorEnumerateEndpoints == nil {
 		return symbolCallError("nw_group_descriptor_enumerate_endpoints", "11.0", _nWGroupDescriptorEnumerateEndpointsErr)
 	}
-	_block0Value := objc.NewBlock(func(_ objc.Block, blockArg0 objc.ID) bool { return enumerate_block(NWEndpointFromID(blockArg0)) })
+	_block0Value := objc.NewBlock(func(_ objc.Block, blockArg0 NWEndpoint) bool { return enumerate_block(blockArg0) })
 	defer _block0Value.Release()
 	_block0 := unsafe.Pointer(_block0Value)
 	_nWGroupDescriptorEnumerateEndpoints(descriptor, _block0)
@@ -3902,9 +4822,12 @@ func tryNWGroupDescriptorEnumerateEndpoints(descriptor NWGroupDescriptor, enumer
 
 // NWGroupDescriptorEnumerateEndpoints sets a handler to list all endpoints added to the group descriptor.
 //
+// It panics if nw_group_descriptor_enumerate_endpoints is unavailable at run time;
+// use [TryNWGroupDescriptorEnumerateEndpoints] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_group_descriptor_enumerate_endpoints(_:_:)
 func NWGroupDescriptorEnumerateEndpoints(descriptor NWGroupDescriptor, enumerate_block NWGroupDescriptorEnumerateEndpointsBlock) {
-	if callErr := tryNWGroupDescriptorEnumerateEndpoints(descriptor, enumerate_block); callErr != nil {
+	if callErr := TryNWGroupDescriptorEnumerateEndpoints(descriptor, enumerate_block); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -3912,7 +4835,9 @@ func NWGroupDescriptorEnumerateEndpoints(descriptor NWGroupDescriptor, enumerate
 var _nWInterfaceGetIndex func(interface_ NWInterface) uint32
 var _nWInterfaceGetIndexErr error
 
-func tryNWInterfaceGetIndex(interface_ NWInterface) (uint32, error) {
+// TryNWInterfaceGetIndex is like [NWInterfaceGetIndex] but returns an error
+// instead of panicking if nw_interface_get_index is unavailable at run time.
+func TryNWInterfaceGetIndex(interface_ NWInterface) (uint32, error) {
 	if _nWInterfaceGetIndex == nil {
 		return 0, symbolCallError("nw_interface_get_index", "10.14", _nWInterfaceGetIndexErr)
 	}
@@ -3921,9 +4846,12 @@ func tryNWInterfaceGetIndex(interface_ NWInterface) (uint32, error) {
 
 // NWInterfaceGetIndex accesses the system interface index associated with the interface.
 //
+// It panics if nw_interface_get_index is unavailable at run time;
+// use [TryNWInterfaceGetIndex] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_interface_get_index(_:)
 func NWInterfaceGetIndex(interface_ NWInterface) uint32 {
-	result, callErr := tryNWInterfaceGetIndex(interface_)
+	result, callErr := TryNWInterfaceGetIndex(interface_)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -3933,7 +4861,9 @@ func NWInterfaceGetIndex(interface_ NWInterface) uint32 {
 var _nWInterfaceGetName func(interface_ NWInterface) *byte
 var _nWInterfaceGetNameErr error
 
-func tryNWInterfaceGetName(interface_ NWInterface) (*byte, error) {
+// TryNWInterfaceGetName is like [NWInterfaceGetName] but returns an error
+// instead of panicking if nw_interface_get_name is unavailable at run time.
+func TryNWInterfaceGetName(interface_ NWInterface) (*byte, error) {
 	if _nWInterfaceGetName == nil {
 		return nil, symbolCallError("nw_interface_get_name", "10.14", _nWInterfaceGetNameErr)
 	}
@@ -3942,9 +4872,12 @@ func tryNWInterfaceGetName(interface_ NWInterface) (*byte, error) {
 
 // NWInterfaceGetName accesses the name of the interface.
 //
+// It panics if nw_interface_get_name is unavailable at run time;
+// use [TryNWInterfaceGetName] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_interface_get_name(_:)
 func NWInterfaceGetName(interface_ NWInterface) *byte {
-	result, callErr := tryNWInterfaceGetName(interface_)
+	result, callErr := TryNWInterfaceGetName(interface_)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -3954,7 +4887,9 @@ func NWInterfaceGetName(interface_ NWInterface) *byte {
 var _nWInterfaceGetType func(interface_ NWInterface) NWInterfaceType
 var _nWInterfaceGetTypeErr error
 
-func tryNWInterfaceGetType(interface_ NWInterface) (NWInterfaceType, error) {
+// TryNWInterfaceGetType is like [NWInterfaceGetType] but returns an error
+// instead of panicking if nw_interface_get_type is unavailable at run time.
+func TryNWInterfaceGetType(interface_ NWInterface) (NWInterfaceType, error) {
 	if _nWInterfaceGetType == nil {
 		return *new(NWInterfaceType), symbolCallError("nw_interface_get_type", "10.14", _nWInterfaceGetTypeErr)
 	}
@@ -3963,9 +4898,12 @@ func tryNWInterfaceGetType(interface_ NWInterface) (NWInterfaceType, error) {
 
 // NWInterfaceGetType accesses the type of the interface, such as Wi-Fi or Loopback.
 //
+// It panics if nw_interface_get_type is unavailable at run time;
+// use [TryNWInterfaceGetType] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_interface_get_type(_:)
 func NWInterfaceGetType(interface_ NWInterface) NWInterfaceType {
-	result, callErr := tryNWInterfaceGetType(interface_)
+	result, callErr := TryNWInterfaceGetType(interface_)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -3975,7 +4913,9 @@ func NWInterfaceGetType(interface_ NWInterface) NWInterfaceType {
 var _nWIPCreateMetadata func() NWProtocolMetadata
 var _nWIPCreateMetadataErr error
 
-func tryNWIPCreateMetadata() (NWProtocolMetadata, error) {
+// TryNWIPCreateMetadata is like [NWIPCreateMetadata] but returns an error
+// instead of panicking if nw_ip_create_metadata is unavailable at run time.
+func TryNWIPCreateMetadata() (NWProtocolMetadata, error) {
 	if _nWIPCreateMetadata == nil {
 		return *new(NWProtocolMetadata), symbolCallError("nw_ip_create_metadata", "10.14", _nWIPCreateMetadataErr)
 	}
@@ -3984,9 +4924,12 @@ func tryNWIPCreateMetadata() (NWProtocolMetadata, error) {
 
 // NWIPCreateMetadata initializes an IP packet configuration with default settings.
 //
+// It panics if nw_ip_create_metadata is unavailable at run time;
+// use [TryNWIPCreateMetadata] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_ip_create_metadata()
 func NWIPCreateMetadata() NWProtocolMetadata {
-	result, callErr := tryNWIPCreateMetadata()
+	result, callErr := TryNWIPCreateMetadata()
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -3996,7 +4939,9 @@ func NWIPCreateMetadata() NWProtocolMetadata {
 var _nWIPMetadataGetEcnFlag func(metadata NWProtocolMetadata) NWIPEcnFlag
 var _nWIPMetadataGetEcnFlagErr error
 
-func tryNWIPMetadataGetEcnFlag(metadata NWProtocolMetadata) (NWIPEcnFlag, error) {
+// TryNWIPMetadataGetEcnFlag is like [NWIPMetadataGetEcnFlag] but returns an error
+// instead of panicking if nw_ip_metadata_get_ecn_flag is unavailable at run time.
+func TryNWIPMetadataGetEcnFlag(metadata NWProtocolMetadata) (NWIPEcnFlag, error) {
 	if _nWIPMetadataGetEcnFlag == nil {
 		return *new(NWIPEcnFlag), symbolCallError("nw_ip_metadata_get_ecn_flag", "10.14", _nWIPMetadataGetEcnFlagErr)
 	}
@@ -4005,9 +4950,12 @@ func tryNWIPMetadataGetEcnFlag(metadata NWProtocolMetadata) (NWIPEcnFlag, error)
 
 // NWIPMetadataGetEcnFlag checks the Explicit Congestion Notification flag value received on an IP packet.
 //
+// It panics if nw_ip_metadata_get_ecn_flag is unavailable at run time;
+// use [TryNWIPMetadataGetEcnFlag] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_ip_metadata_get_ecn_flag(_:)
 func NWIPMetadataGetEcnFlag(metadata NWProtocolMetadata) NWIPEcnFlag {
-	result, callErr := tryNWIPMetadataGetEcnFlag(metadata)
+	result, callErr := TryNWIPMetadataGetEcnFlag(metadata)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -4017,7 +4965,9 @@ func NWIPMetadataGetEcnFlag(metadata NWProtocolMetadata) NWIPEcnFlag {
 var _nWIPMetadataGetReceiveTime func(metadata NWProtocolMetadata) uint64
 var _nWIPMetadataGetReceiveTimeErr error
 
-func tryNWIPMetadataGetReceiveTime(metadata NWProtocolMetadata) (uint64, error) {
+// TryNWIPMetadataGetReceiveTime is like [NWIPMetadataGetReceiveTime] but returns an error
+// instead of panicking if nw_ip_metadata_get_receive_time is unavailable at run time.
+func TryNWIPMetadataGetReceiveTime(metadata NWProtocolMetadata) (uint64, error) {
 	if _nWIPMetadataGetReceiveTime == nil {
 		return 0, symbolCallError("nw_ip_metadata_get_receive_time", "10.14", _nWIPMetadataGetReceiveTimeErr)
 	}
@@ -4026,9 +4976,12 @@ func tryNWIPMetadataGetReceiveTime(metadata NWProtocolMetadata) (uint64, error) 
 
 // NWIPMetadataGetReceiveTime access the time at which a packet was received, in nanoseconds, based on `CLOCK_MONOTONIC_RAW`.
 //
+// It panics if nw_ip_metadata_get_receive_time is unavailable at run time;
+// use [TryNWIPMetadataGetReceiveTime] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_ip_metadata_get_receive_time(_:)
 func NWIPMetadataGetReceiveTime(metadata NWProtocolMetadata) uint64 {
-	result, callErr := tryNWIPMetadataGetReceiveTime(metadata)
+	result, callErr := TryNWIPMetadataGetReceiveTime(metadata)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -4038,7 +4991,9 @@ func NWIPMetadataGetReceiveTime(metadata NWProtocolMetadata) uint64 {
 var _nWIPMetadataGetServiceClass func(metadata NWProtocolMetadata) NWServiceClass
 var _nWIPMetadataGetServiceClassErr error
 
-func tryNWIPMetadataGetServiceClass(metadata NWProtocolMetadata) (NWServiceClass, error) {
+// TryNWIPMetadataGetServiceClass is like [NWIPMetadataGetServiceClass] but returns an error
+// instead of panicking if nw_ip_metadata_get_service_class is unavailable at run time.
+func TryNWIPMetadataGetServiceClass(metadata NWProtocolMetadata) (NWServiceClass, error) {
 	if _nWIPMetadataGetServiceClass == nil {
 		return *new(NWServiceClass), symbolCallError("nw_ip_metadata_get_service_class", "10.14", _nWIPMetadataGetServiceClassErr)
 	}
@@ -4047,9 +5002,12 @@ func tryNWIPMetadataGetServiceClass(metadata NWProtocolMetadata) (NWServiceClass
 
 // NWIPMetadataGetServiceClass accesses a specific service class to mark on an IP packet.
 //
+// It panics if nw_ip_metadata_get_service_class is unavailable at run time;
+// use [TryNWIPMetadataGetServiceClass] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_ip_metadata_get_service_class(_:)
 func NWIPMetadataGetServiceClass(metadata NWProtocolMetadata) NWServiceClass {
-	result, callErr := tryNWIPMetadataGetServiceClass(metadata)
+	result, callErr := TryNWIPMetadataGetServiceClass(metadata)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -4059,7 +5017,9 @@ func NWIPMetadataGetServiceClass(metadata NWProtocolMetadata) NWServiceClass {
 var _nWIPMetadataSetEcnFlag func(metadata NWProtocolMetadata, ecn_flag NWIPEcnFlag)
 var _nWIPMetadataSetEcnFlagErr error
 
-func tryNWIPMetadataSetEcnFlag(metadata NWProtocolMetadata, ecn_flag NWIPEcnFlag) error {
+// TryNWIPMetadataSetEcnFlag is like [NWIPMetadataSetEcnFlag] but returns an error
+// instead of panicking if nw_ip_metadata_set_ecn_flag is unavailable at run time.
+func TryNWIPMetadataSetEcnFlag(metadata NWProtocolMetadata, ecn_flag NWIPEcnFlag) error {
 	if _nWIPMetadataSetEcnFlag == nil {
 		return symbolCallError("nw_ip_metadata_set_ecn_flag", "10.14", _nWIPMetadataSetEcnFlagErr)
 	}
@@ -4069,9 +5029,12 @@ func tryNWIPMetadataSetEcnFlag(metadata NWProtocolMetadata, ecn_flag NWIPEcnFlag
 
 // NWIPMetadataSetEcnFlag sets a specific Explicit Congestion Notification flag value to set on an IP packet.
 //
+// It panics if nw_ip_metadata_set_ecn_flag is unavailable at run time;
+// use [TryNWIPMetadataSetEcnFlag] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_ip_metadata_set_ecn_flag(_:_:)
 func NWIPMetadataSetEcnFlag(metadata NWProtocolMetadata, ecn_flag NWIPEcnFlag) {
-	if callErr := tryNWIPMetadataSetEcnFlag(metadata, ecn_flag); callErr != nil {
+	if callErr := TryNWIPMetadataSetEcnFlag(metadata, ecn_flag); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -4079,7 +5042,9 @@ func NWIPMetadataSetEcnFlag(metadata NWProtocolMetadata, ecn_flag NWIPEcnFlag) {
 var _nWIPMetadataSetServiceClass func(metadata NWProtocolMetadata, service_class NWServiceClass)
 var _nWIPMetadataSetServiceClassErr error
 
-func tryNWIPMetadataSetServiceClass(metadata NWProtocolMetadata, service_class NWServiceClass) error {
+// TryNWIPMetadataSetServiceClass is like [NWIPMetadataSetServiceClass] but returns an error
+// instead of panicking if nw_ip_metadata_set_service_class is unavailable at run time.
+func TryNWIPMetadataSetServiceClass(metadata NWProtocolMetadata, service_class NWServiceClass) error {
 	if _nWIPMetadataSetServiceClass == nil {
 		return symbolCallError("nw_ip_metadata_set_service_class", "10.14", _nWIPMetadataSetServiceClassErr)
 	}
@@ -4089,9 +5054,12 @@ func tryNWIPMetadataSetServiceClass(metadata NWProtocolMetadata, service_class N
 
 // NWIPMetadataSetServiceClass sets a specific service class to mark on an IP packet.
 //
+// It panics if nw_ip_metadata_set_service_class is unavailable at run time;
+// use [TryNWIPMetadataSetServiceClass] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_ip_metadata_set_service_class(_:_:)
 func NWIPMetadataSetServiceClass(metadata NWProtocolMetadata, service_class NWServiceClass) {
-	if callErr := tryNWIPMetadataSetServiceClass(metadata, service_class); callErr != nil {
+	if callErr := TryNWIPMetadataSetServiceClass(metadata, service_class); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -4099,7 +5067,9 @@ func NWIPMetadataSetServiceClass(metadata NWProtocolMetadata, service_class NWSe
 var _nWIPOptionsSetCalculateReceiveTime func(options NWProtocolOptions, calculate_receive_time bool)
 var _nWIPOptionsSetCalculateReceiveTimeErr error
 
-func tryNWIPOptionsSetCalculateReceiveTime(options NWProtocolOptions, calculate_receive_time bool) error {
+// TryNWIPOptionsSetCalculateReceiveTime is like [NWIPOptionsSetCalculateReceiveTime] but returns an error
+// instead of panicking if nw_ip_options_set_calculate_receive_time is unavailable at run time.
+func TryNWIPOptionsSetCalculateReceiveTime(options NWProtocolOptions, calculate_receive_time bool) error {
 	if _nWIPOptionsSetCalculateReceiveTime == nil {
 		return symbolCallError("nw_ip_options_set_calculate_receive_time", "10.14", _nWIPOptionsSetCalculateReceiveTimeErr)
 	}
@@ -4109,9 +5079,12 @@ func tryNWIPOptionsSetCalculateReceiveTime(options NWProtocolOptions, calculate_
 
 // NWIPOptionsSetCalculateReceiveTime configures a connection to deliver receive timestamps for IP packets.
 //
+// It panics if nw_ip_options_set_calculate_receive_time is unavailable at run time;
+// use [TryNWIPOptionsSetCalculateReceiveTime] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_ip_options_set_calculate_receive_time(_:_:)
 func NWIPOptionsSetCalculateReceiveTime(options NWProtocolOptions, calculate_receive_time bool) {
-	if callErr := tryNWIPOptionsSetCalculateReceiveTime(options, calculate_receive_time); callErr != nil {
+	if callErr := TryNWIPOptionsSetCalculateReceiveTime(options, calculate_receive_time); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -4119,7 +5092,9 @@ func NWIPOptionsSetCalculateReceiveTime(options NWProtocolOptions, calculate_rec
 var _nWIPOptionsSetDisableFragmentation func(options NWProtocolOptions, disable_fragmentation bool)
 var _nWIPOptionsSetDisableFragmentationErr error
 
-func tryNWIPOptionsSetDisableFragmentation(options NWProtocolOptions, disable_fragmentation bool) error {
+// TryNWIPOptionsSetDisableFragmentation is like [NWIPOptionsSetDisableFragmentation] but returns an error
+// instead of panicking if nw_ip_options_set_disable_fragmentation is unavailable at run time.
+func TryNWIPOptionsSetDisableFragmentation(options NWProtocolOptions, disable_fragmentation bool) error {
 	if _nWIPOptionsSetDisableFragmentation == nil {
 		return symbolCallError("nw_ip_options_set_disable_fragmentation", "10.14", _nWIPOptionsSetDisableFragmentationErr)
 	}
@@ -4129,9 +5104,12 @@ func tryNWIPOptionsSetDisableFragmentation(options NWProtocolOptions, disable_fr
 
 // NWIPOptionsSetDisableFragmentation configures a connection to disable fragmentation on outbound packets.
 //
+// It panics if nw_ip_options_set_disable_fragmentation is unavailable at run time;
+// use [TryNWIPOptionsSetDisableFragmentation] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_ip_options_set_disable_fragmentation(_:_:)
 func NWIPOptionsSetDisableFragmentation(options NWProtocolOptions, disable_fragmentation bool) {
-	if callErr := tryNWIPOptionsSetDisableFragmentation(options, disable_fragmentation); callErr != nil {
+	if callErr := TryNWIPOptionsSetDisableFragmentation(options, disable_fragmentation); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -4139,7 +5117,9 @@ func NWIPOptionsSetDisableFragmentation(options NWProtocolOptions, disable_fragm
 var _nWIPOptionsSetDisableMulticastLoopback func(options NWProtocolOptions, disable_multicast_loopback bool)
 var _nWIPOptionsSetDisableMulticastLoopbackErr error
 
-func tryNWIPOptionsSetDisableMulticastLoopback(options NWProtocolOptions, disable_multicast_loopback bool) error {
+// TryNWIPOptionsSetDisableMulticastLoopback is like [NWIPOptionsSetDisableMulticastLoopback] but returns an error
+// instead of panicking if nw_ip_options_set_disable_multicast_loopback is unavailable at run time.
+func TryNWIPOptionsSetDisableMulticastLoopback(options NWProtocolOptions, disable_multicast_loopback bool) error {
 	if _nWIPOptionsSetDisableMulticastLoopback == nil {
 		return symbolCallError("nw_ip_options_set_disable_multicast_loopback", "11.0", _nWIPOptionsSetDisableMulticastLoopbackErr)
 	}
@@ -4149,9 +5129,12 @@ func tryNWIPOptionsSetDisableMulticastLoopback(options NWProtocolOptions, disabl
 
 // NWIPOptionsSetDisableMulticastLoopback.
 //
+// It panics if nw_ip_options_set_disable_multicast_loopback is unavailable at run time;
+// use [TryNWIPOptionsSetDisableMulticastLoopback] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_ip_options_set_disable_multicast_loopback(_:_:)
 func NWIPOptionsSetDisableMulticastLoopback(options NWProtocolOptions, disable_multicast_loopback bool) {
-	if callErr := tryNWIPOptionsSetDisableMulticastLoopback(options, disable_multicast_loopback); callErr != nil {
+	if callErr := TryNWIPOptionsSetDisableMulticastLoopback(options, disable_multicast_loopback); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -4159,7 +5142,9 @@ func NWIPOptionsSetDisableMulticastLoopback(options NWProtocolOptions, disable_m
 var _nWIPOptionsSetHopLimit func(options NWProtocolOptions, hop_limit uint8)
 var _nWIPOptionsSetHopLimitErr error
 
-func tryNWIPOptionsSetHopLimit(options NWProtocolOptions, hop_limit uint8) error {
+// TryNWIPOptionsSetHopLimit is like [NWIPOptionsSetHopLimit] but returns an error
+// instead of panicking if nw_ip_options_set_hop_limit is unavailable at run time.
+func TryNWIPOptionsSetHopLimit(options NWProtocolOptions, hop_limit uint8) error {
 	if _nWIPOptionsSetHopLimit == nil {
 		return symbolCallError("nw_ip_options_set_hop_limit", "10.14", _nWIPOptionsSetHopLimitErr)
 	}
@@ -4169,9 +5154,12 @@ func tryNWIPOptionsSetHopLimit(options NWProtocolOptions, hop_limit uint8) error
 
 // NWIPOptionsSetHopLimit configures the default hop limit for packets generated by a connection.
 //
+// It panics if nw_ip_options_set_hop_limit is unavailable at run time;
+// use [TryNWIPOptionsSetHopLimit] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_ip_options_set_hop_limit(_:_:)
 func NWIPOptionsSetHopLimit(options NWProtocolOptions, hop_limit uint8) {
-	if callErr := tryNWIPOptionsSetHopLimit(options, hop_limit); callErr != nil {
+	if callErr := TryNWIPOptionsSetHopLimit(options, hop_limit); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -4179,7 +5167,9 @@ func NWIPOptionsSetHopLimit(options NWProtocolOptions, hop_limit uint8) {
 var _nWIPOptionsSetLocalAddressPreference func(options NWProtocolOptions, preference NWIPLocalAddressPreference)
 var _nWIPOptionsSetLocalAddressPreferenceErr error
 
-func tryNWIPOptionsSetLocalAddressPreference(options NWProtocolOptions, preference NWIPLocalAddressPreference) error {
+// TryNWIPOptionsSetLocalAddressPreference is like [NWIPOptionsSetLocalAddressPreference] but returns an error
+// instead of panicking if nw_ip_options_set_local_address_preference is unavailable at run time.
+func TryNWIPOptionsSetLocalAddressPreference(options NWProtocolOptions, preference NWIPLocalAddressPreference) error {
 	if _nWIPOptionsSetLocalAddressPreference == nil {
 		return symbolCallError("nw_ip_options_set_local_address_preference", "10.15", _nWIPOptionsSetLocalAddressPreferenceErr)
 	}
@@ -4189,9 +5179,12 @@ func tryNWIPOptionsSetLocalAddressPreference(options NWProtocolOptions, preferen
 
 // NWIPOptionsSetLocalAddressPreference configures a connection to prefer certain types of local addresses, such as temporary or stable.
 //
+// It panics if nw_ip_options_set_local_address_preference is unavailable at run time;
+// use [TryNWIPOptionsSetLocalAddressPreference] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_ip_options_set_local_address_preference(_:_:)
 func NWIPOptionsSetLocalAddressPreference(options NWProtocolOptions, preference NWIPLocalAddressPreference) {
-	if callErr := tryNWIPOptionsSetLocalAddressPreference(options, preference); callErr != nil {
+	if callErr := TryNWIPOptionsSetLocalAddressPreference(options, preference); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -4199,7 +5192,9 @@ func NWIPOptionsSetLocalAddressPreference(options NWProtocolOptions, preference 
 var _nWIPOptionsSetUseMinimumMtu func(options NWProtocolOptions, use_minimum_mtu bool)
 var _nWIPOptionsSetUseMinimumMtuErr error
 
-func tryNWIPOptionsSetUseMinimumMtu(options NWProtocolOptions, use_minimum_mtu bool) error {
+// TryNWIPOptionsSetUseMinimumMtu is like [NWIPOptionsSetUseMinimumMtu] but returns an error
+// instead of panicking if nw_ip_options_set_use_minimum_mtu is unavailable at run time.
+func TryNWIPOptionsSetUseMinimumMtu(options NWProtocolOptions, use_minimum_mtu bool) error {
 	if _nWIPOptionsSetUseMinimumMtu == nil {
 		return symbolCallError("nw_ip_options_set_use_minimum_mtu", "10.14", _nWIPOptionsSetUseMinimumMtuErr)
 	}
@@ -4209,9 +5204,12 @@ func tryNWIPOptionsSetUseMinimumMtu(options NWProtocolOptions, use_minimum_mtu b
 
 // NWIPOptionsSetUseMinimumMtu configures a connection to use the minimum MTU value, which is 1280 bytes for IPv6.
 //
+// It panics if nw_ip_options_set_use_minimum_mtu is unavailable at run time;
+// use [TryNWIPOptionsSetUseMinimumMtu] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_ip_options_set_use_minimum_mtu(_:_:)
 func NWIPOptionsSetUseMinimumMtu(options NWProtocolOptions, use_minimum_mtu bool) {
-	if callErr := tryNWIPOptionsSetUseMinimumMtu(options, use_minimum_mtu); callErr != nil {
+	if callErr := TryNWIPOptionsSetUseMinimumMtu(options, use_minimum_mtu); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -4219,7 +5217,9 @@ func NWIPOptionsSetUseMinimumMtu(options NWProtocolOptions, use_minimum_mtu bool
 var _nWIPOptionsSetVersion func(options NWProtocolOptions, version NWIPVersion)
 var _nWIPOptionsSetVersionErr error
 
-func tryNWIPOptionsSetVersion(options NWProtocolOptions, version NWIPVersion) error {
+// TryNWIPOptionsSetVersion is like [NWIPOptionsSetVersion] but returns an error
+// instead of panicking if nw_ip_options_set_version is unavailable at run time.
+func TryNWIPOptionsSetVersion(options NWProtocolOptions, version NWIPVersion) error {
 	if _nWIPOptionsSetVersion == nil {
 		return symbolCallError("nw_ip_options_set_version", "10.14", _nWIPOptionsSetVersionErr)
 	}
@@ -4229,9 +5229,12 @@ func tryNWIPOptionsSetVersion(options NWProtocolOptions, version NWIPVersion) er
 
 // NWIPOptionsSetVersion sets a required IP version to disable all other versions for a connection.
 //
+// It panics if nw_ip_options_set_version is unavailable at run time;
+// use [TryNWIPOptionsSetVersion] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_ip_options_set_version(_:_:)
 func NWIPOptionsSetVersion(options NWProtocolOptions, version NWIPVersion) {
-	if callErr := tryNWIPOptionsSetVersion(options, version); callErr != nil {
+	if callErr := TryNWIPOptionsSetVersion(options, version); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -4239,7 +5242,9 @@ func NWIPOptionsSetVersion(options NWProtocolOptions, version NWIPVersion) {
 var _nWListenerCancel func(listener NWListener)
 var _nWListenerCancelErr error
 
-func tryNWListenerCancel(listener NWListener) error {
+// TryNWListenerCancel is like [NWListenerCancel] but returns an error
+// instead of panicking if nw_listener_cancel is unavailable at run time.
+func TryNWListenerCancel(listener NWListener) error {
 	if _nWListenerCancel == nil {
 		return symbolCallError("nw_listener_cancel", "10.14", _nWListenerCancelErr)
 	}
@@ -4249,9 +5254,12 @@ func tryNWListenerCancel(listener NWListener) error {
 
 // NWListenerCancel stops listening for inbound connections.
 //
+// It panics if nw_listener_cancel is unavailable at run time;
+// use [TryNWListenerCancel] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_listener_cancel(_:)
 func NWListenerCancel(listener NWListener) {
-	if callErr := tryNWListenerCancel(listener); callErr != nil {
+	if callErr := TryNWListenerCancel(listener); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -4259,7 +5267,9 @@ func NWListenerCancel(listener NWListener) {
 var _nWListenerCreate func(parameters NWParameters) NWListener
 var _nWListenerCreateErr error
 
-func tryNWListenerCreate(parameters NWParameters) (NWListener, error) {
+// TryNWListenerCreate is like [NWListenerCreate] but returns an error
+// instead of panicking if nw_listener_create is unavailable at run time.
+func TryNWListenerCreate(parameters NWParameters) (NWListener, error) {
 	if _nWListenerCreate == nil {
 		return *new(NWListener), symbolCallError("nw_listener_create", "10.14", _nWListenerCreateErr)
 	}
@@ -4268,9 +5278,12 @@ func tryNWListenerCreate(parameters NWParameters) (NWListener, error) {
 
 // NWListenerCreate initializes a network listener, which will select a random port.
 //
+// It panics if nw_listener_create is unavailable at run time;
+// use [TryNWListenerCreate] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_listener_create(_:)
 func NWListenerCreate(parameters NWParameters) NWListener {
-	result, callErr := tryNWListenerCreate(parameters)
+	result, callErr := TryNWListenerCreate(parameters)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -4280,7 +5293,9 @@ func NWListenerCreate(parameters NWParameters) NWListener {
 var _nWListenerCreateWithConnection func(connection NWConnection, parameters NWParameters) NWListener
 var _nWListenerCreateWithConnectionErr error
 
-func tryNWListenerCreateWithConnection(connection NWConnection, parameters NWParameters) (NWListener, error) {
+// TryNWListenerCreateWithConnection is like [NWListenerCreateWithConnection] but returns an error
+// instead of panicking if nw_listener_create_with_connection is unavailable at run time.
+func TryNWListenerCreateWithConnection(connection NWConnection, parameters NWParameters) (NWListener, error) {
 	if _nWListenerCreateWithConnection == nil {
 		return *new(NWListener), symbolCallError("nw_listener_create_with_connection", "10.14", _nWListenerCreateWithConnectionErr)
 	}
@@ -4289,9 +5304,12 @@ func tryNWListenerCreateWithConnection(connection NWConnection, parameters NWPar
 
 // NWListenerCreateWithConnection initializes a network listener to receive new streams on a multiplexed connection.
 //
+// It panics if nw_listener_create_with_connection is unavailable at run time;
+// use [TryNWListenerCreateWithConnection] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_listener_create_with_connection(_:_:)
 func NWListenerCreateWithConnection(connection NWConnection, parameters NWParameters) NWListener {
-	result, callErr := tryNWListenerCreateWithConnection(connection, parameters)
+	result, callErr := TryNWListenerCreateWithConnection(connection, parameters)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -4301,7 +5319,9 @@ func NWListenerCreateWithConnection(connection NWConnection, parameters NWParame
 var _nWListenerCreateWithLaunchdKey func(parameters NWParameters, launchd_key string) NWListener
 var _nWListenerCreateWithLaunchdKeyErr error
 
-func tryNWListenerCreateWithLaunchdKey(parameters NWParameters, launchd_key string) (NWListener, error) {
+// TryNWListenerCreateWithLaunchdKey is like [NWListenerCreateWithLaunchdKey] but returns an error
+// instead of panicking if nw_listener_create_with_launchd_key is unavailable at run time.
+func TryNWListenerCreateWithLaunchdKey(parameters NWParameters, launchd_key string) (NWListener, error) {
 	if _nWListenerCreateWithLaunchdKey == nil {
 		return *new(NWListener), symbolCallError("nw_listener_create_with_launchd_key", "10.14", _nWListenerCreateWithLaunchdKeyErr)
 	}
@@ -4310,9 +5330,12 @@ func tryNWListenerCreateWithLaunchdKey(parameters NWParameters, launchd_key stri
 
 // NWListenerCreateWithLaunchdKey.
 //
+// It panics if nw_listener_create_with_launchd_key is unavailable at run time;
+// use [TryNWListenerCreateWithLaunchdKey] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_listener_create_with_launchd_key(_:_:)
 func NWListenerCreateWithLaunchdKey(parameters NWParameters, launchd_key string) NWListener {
-	result, callErr := tryNWListenerCreateWithLaunchdKey(parameters, launchd_key)
+	result, callErr := TryNWListenerCreateWithLaunchdKey(parameters, launchd_key)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -4322,7 +5345,9 @@ func NWListenerCreateWithLaunchdKey(parameters NWParameters, launchd_key string)
 var _nWListenerCreateWithPort func(port string, parameters NWParameters) NWListener
 var _nWListenerCreateWithPortErr error
 
-func tryNWListenerCreateWithPort(port string, parameters NWParameters) (NWListener, error) {
+// TryNWListenerCreateWithPort is like [NWListenerCreateWithPort] but returns an error
+// instead of panicking if nw_listener_create_with_port is unavailable at run time.
+func TryNWListenerCreateWithPort(port string, parameters NWParameters) (NWListener, error) {
 	if _nWListenerCreateWithPort == nil {
 		return *new(NWListener), symbolCallError("nw_listener_create_with_port", "10.14", _nWListenerCreateWithPortErr)
 	}
@@ -4331,9 +5356,12 @@ func tryNWListenerCreateWithPort(port string, parameters NWParameters) (NWListen
 
 // NWListenerCreateWithPort initializes a network listener with a specified local port.
 //
+// It panics if nw_listener_create_with_port is unavailable at run time;
+// use [TryNWListenerCreateWithPort] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_listener_create_with_port(_:_:)
 func NWListenerCreateWithPort(port string, parameters NWParameters) NWListener {
-	result, callErr := tryNWListenerCreateWithPort(port, parameters)
+	result, callErr := TryNWListenerCreateWithPort(port, parameters)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -4343,7 +5371,9 @@ func NWListenerCreateWithPort(port string, parameters NWParameters) NWListener {
 var _nWListenerGetNewConnectionLimit func(listener NWListener) uint32
 var _nWListenerGetNewConnectionLimitErr error
 
-func tryNWListenerGetNewConnectionLimit(listener NWListener) (uint32, error) {
+// TryNWListenerGetNewConnectionLimit is like [NWListenerGetNewConnectionLimit] but returns an error
+// instead of panicking if nw_listener_get_new_connection_limit is unavailable at run time.
+func TryNWListenerGetNewConnectionLimit(listener NWListener) (uint32, error) {
 	if _nWListenerGetNewConnectionLimit == nil {
 		return 0, symbolCallError("nw_listener_get_new_connection_limit", "10.15", _nWListenerGetNewConnectionLimitErr)
 	}
@@ -4352,9 +5382,12 @@ func tryNWListenerGetNewConnectionLimit(listener NWListener) (uint32, error) {
 
 // NWListenerGetNewConnectionLimit checks the remaining number of inbound connections to deliver before rejecting connections.
 //
+// It panics if nw_listener_get_new_connection_limit is unavailable at run time;
+// use [TryNWListenerGetNewConnectionLimit] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_listener_get_new_connection_limit(_:)
 func NWListenerGetNewConnectionLimit(listener NWListener) uint32 {
-	result, callErr := tryNWListenerGetNewConnectionLimit(listener)
+	result, callErr := TryNWListenerGetNewConnectionLimit(listener)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -4364,7 +5397,9 @@ func NWListenerGetNewConnectionLimit(listener NWListener) uint32 {
 var _nWListenerGetPort func(listener NWListener) uint16
 var _nWListenerGetPortErr error
 
-func tryNWListenerGetPort(listener NWListener) (uint16, error) {
+// TryNWListenerGetPort is like [NWListenerGetPort] but returns an error
+// instead of panicking if nw_listener_get_port is unavailable at run time.
+func TryNWListenerGetPort(listener NWListener) (uint16, error) {
 	if _nWListenerGetPort == nil {
 		return 0, symbolCallError("nw_listener_get_port", "10.14", _nWListenerGetPortErr)
 	}
@@ -4373,9 +5408,12 @@ func tryNWListenerGetPort(listener NWListener) (uint16, error) {
 
 // NWListenerGetPort the port on which the listener can accept connections.
 //
+// It panics if nw_listener_get_port is unavailable at run time;
+// use [TryNWListenerGetPort] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_listener_get_port(_:)
 func NWListenerGetPort(listener NWListener) uint16 {
-	result, callErr := tryNWListenerGetPort(listener)
+	result, callErr := TryNWListenerGetPort(listener)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -4385,7 +5423,9 @@ func NWListenerGetPort(listener NWListener) uint16 {
 var _nWListenerSetAdvertiseDescriptor func(listener NWListener, advertise_descriptor NWAdvertiseDescriptor)
 var _nWListenerSetAdvertiseDescriptorErr error
 
-func tryNWListenerSetAdvertiseDescriptor(listener NWListener, advertise_descriptor NWAdvertiseDescriptor) error {
+// TryNWListenerSetAdvertiseDescriptor is like [NWListenerSetAdvertiseDescriptor] but returns an error
+// instead of panicking if nw_listener_set_advertise_descriptor is unavailable at run time.
+func TryNWListenerSetAdvertiseDescriptor(listener NWListener, advertise_descriptor NWAdvertiseDescriptor) error {
 	if _nWListenerSetAdvertiseDescriptor == nil {
 		return symbolCallError("nw_listener_set_advertise_descriptor", "10.14", _nWListenerSetAdvertiseDescriptorErr)
 	}
@@ -4395,9 +5435,12 @@ func tryNWListenerSetAdvertiseDescriptor(listener NWListener, advertise_descript
 
 // NWListenerSetAdvertiseDescriptor sets a Bonjour service that advertises the listener on the local network.
 //
+// It panics if nw_listener_set_advertise_descriptor is unavailable at run time;
+// use [TryNWListenerSetAdvertiseDescriptor] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_listener_set_advertise_descriptor(_:_:)
 func NWListenerSetAdvertiseDescriptor(listener NWListener, advertise_descriptor NWAdvertiseDescriptor) {
-	if callErr := tryNWListenerSetAdvertiseDescriptor(listener, advertise_descriptor); callErr != nil {
+	if callErr := TryNWListenerSetAdvertiseDescriptor(listener, advertise_descriptor); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -4405,11 +5448,13 @@ func NWListenerSetAdvertiseDescriptor(listener NWListener, advertise_descriptor 
 var _nWListenerSetAdvertisedEndpointChangedHandler func(listener NWListener, handler unsafe.Pointer)
 var _nWListenerSetAdvertisedEndpointChangedHandlerErr error
 
-func tryNWListenerSetAdvertisedEndpointChangedHandler(listener NWListener, handler NWListenerAdvertisedEndpointChangedHandler) error {
+// TryNWListenerSetAdvertisedEndpointChangedHandler is like [NWListenerSetAdvertisedEndpointChangedHandler] but returns an error
+// instead of panicking if nw_listener_set_advertised_endpoint_changed_handler is unavailable at run time.
+func TryNWListenerSetAdvertisedEndpointChangedHandler(listener NWListener, handler NWListenerAdvertisedEndpointChangedHandler) error {
 	if _nWListenerSetAdvertisedEndpointChangedHandler == nil {
 		return symbolCallError("nw_listener_set_advertised_endpoint_changed_handler", "10.14", _nWListenerSetAdvertisedEndpointChangedHandlerErr)
 	}
-	_block0Value := objc.NewBlock(func(_ objc.Block, blockArg0 objc.ID, blockArg1 bool) { handler(NWEndpointFromID(blockArg0), blockArg1) })
+	_block0Value := objc.NewBlock(func(_ objc.Block, blockArg0 NWEndpoint, blockArg1 bool) { handler(blockArg0, blockArg1) })
 	retainNetworkAsyncBlock(listener.ID, "nw_listener_set_advertised_endpoint_changed_handler:0", _block0Value)
 	_block0 := unsafe.Pointer(_block0Value)
 	_nWListenerSetAdvertisedEndpointChangedHandler(listener, _block0)
@@ -4418,9 +5463,12 @@ func tryNWListenerSetAdvertisedEndpointChangedHandler(listener NWListener, handl
 
 // NWListenerSetAdvertisedEndpointChangedHandler sets a handler that receives updates for the service endpoint being advertised.
 //
+// It panics if nw_listener_set_advertised_endpoint_changed_handler is unavailable at run time;
+// use [TryNWListenerSetAdvertisedEndpointChangedHandler] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_listener_set_advertised_endpoint_changed_handler(_:_:)
 func NWListenerSetAdvertisedEndpointChangedHandler(listener NWListener, handler NWListenerAdvertisedEndpointChangedHandler) {
-	if callErr := tryNWListenerSetAdvertisedEndpointChangedHandler(listener, handler); callErr != nil {
+	if callErr := TryNWListenerSetAdvertisedEndpointChangedHandler(listener, handler); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -4428,7 +5476,9 @@ func NWListenerSetAdvertisedEndpointChangedHandler(listener NWListener, handler 
 var _nWListenerSetNewConnectionGroupHandler func(listener NWListener, handler unsafe.Pointer)
 var _nWListenerSetNewConnectionGroupHandlerErr error
 
-func tryNWListenerSetNewConnectionGroupHandler(listener NWListener, handler NWListenerNewConnectionGroupHandler) error {
+// TryNWListenerSetNewConnectionGroupHandler is like [NWListenerSetNewConnectionGroupHandler] but returns an error
+// instead of panicking if nw_listener_set_new_connection_group_handler is unavailable at run time.
+func TryNWListenerSetNewConnectionGroupHandler(listener NWListener, handler NWListenerNewConnectionGroupHandler) error {
 	if _nWListenerSetNewConnectionGroupHandler == nil {
 		return symbolCallError("nw_listener_set_new_connection_group_handler", "12.0", _nWListenerSetNewConnectionGroupHandlerErr)
 	}
@@ -4441,9 +5491,12 @@ func tryNWListenerSetNewConnectionGroupHandler(listener NWListener, handler NWLi
 
 // NWListenerSetNewConnectionGroupHandler.
 //
+// It panics if nw_listener_set_new_connection_group_handler is unavailable at run time;
+// use [TryNWListenerSetNewConnectionGroupHandler] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_listener_set_new_connection_group_handler(_:_:)
 func NWListenerSetNewConnectionGroupHandler(listener NWListener, handler NWListenerNewConnectionGroupHandler) {
-	if callErr := tryNWListenerSetNewConnectionGroupHandler(listener, handler); callErr != nil {
+	if callErr := TryNWListenerSetNewConnectionGroupHandler(listener, handler); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -4451,7 +5504,9 @@ func NWListenerSetNewConnectionGroupHandler(listener NWListener, handler NWListe
 var _nWListenerSetNewConnectionHandler func(listener NWListener, handler unsafe.Pointer)
 var _nWListenerSetNewConnectionHandlerErr error
 
-func tryNWListenerSetNewConnectionHandler(listener NWListener, handler NWListenerNewConnectionHandler) error {
+// TryNWListenerSetNewConnectionHandler is like [NWListenerSetNewConnectionHandler] but returns an error
+// instead of panicking if nw_listener_set_new_connection_handler is unavailable at run time.
+func TryNWListenerSetNewConnectionHandler(listener NWListener, handler NWListenerNewConnectionHandler) error {
 	if _nWListenerSetNewConnectionHandler == nil {
 		return symbolCallError("nw_listener_set_new_connection_handler", "10.14", _nWListenerSetNewConnectionHandlerErr)
 	}
@@ -4464,9 +5519,12 @@ func tryNWListenerSetNewConnectionHandler(listener NWListener, handler NWListene
 
 // NWListenerSetNewConnectionHandler sets a handler that receives inbound connections.
 //
+// It panics if nw_listener_set_new_connection_handler is unavailable at run time;
+// use [TryNWListenerSetNewConnectionHandler] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_listener_set_new_connection_handler(_:_:)
 func NWListenerSetNewConnectionHandler(listener NWListener, handler NWListenerNewConnectionHandler) {
-	if callErr := tryNWListenerSetNewConnectionHandler(listener, handler); callErr != nil {
+	if callErr := TryNWListenerSetNewConnectionHandler(listener, handler); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -4474,7 +5532,9 @@ func NWListenerSetNewConnectionHandler(listener NWListener, handler NWListenerNe
 var _nWListenerSetNewConnectionLimit func(listener NWListener, new_connection_limit uint32)
 var _nWListenerSetNewConnectionLimitErr error
 
-func tryNWListenerSetNewConnectionLimit(listener NWListener, new_connection_limit uint32) error {
+// TryNWListenerSetNewConnectionLimit is like [NWListenerSetNewConnectionLimit] but returns an error
+// instead of panicking if nw_listener_set_new_connection_limit is unavailable at run time.
+func TryNWListenerSetNewConnectionLimit(listener NWListener, new_connection_limit uint32) error {
 	if _nWListenerSetNewConnectionLimit == nil {
 		return symbolCallError("nw_listener_set_new_connection_limit", "10.15", _nWListenerSetNewConnectionLimitErr)
 	}
@@ -4484,9 +5544,12 @@ func tryNWListenerSetNewConnectionLimit(listener NWListener, new_connection_limi
 
 // NWListenerSetNewConnectionLimit resets the number of inbound connections to deliver before rejecting connections.
 //
+// It panics if nw_listener_set_new_connection_limit is unavailable at run time;
+// use [TryNWListenerSetNewConnectionLimit] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_listener_set_new_connection_limit(_:_:)
 func NWListenerSetNewConnectionLimit(listener NWListener, new_connection_limit uint32) {
-	if callErr := tryNWListenerSetNewConnectionLimit(listener, new_connection_limit); callErr != nil {
+	if callErr := TryNWListenerSetNewConnectionLimit(listener, new_connection_limit); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -4494,7 +5557,9 @@ func NWListenerSetNewConnectionLimit(listener NWListener, new_connection_limit u
 var _nWListenerSetQueue func(listener NWListener, queue uintptr)
 var _nWListenerSetQueueErr error
 
-func tryNWListenerSetQueue(listener NWListener, queue dispatch.Queue) error {
+// TryNWListenerSetQueue is like [NWListenerSetQueue] but returns an error
+// instead of panicking if nw_listener_set_queue is unavailable at run time.
+func TryNWListenerSetQueue(listener NWListener, queue dispatch.Queue) error {
 	if _nWListenerSetQueue == nil {
 		return symbolCallError("nw_listener_set_queue", "10.14", _nWListenerSetQueueErr)
 	}
@@ -4504,9 +5569,12 @@ func tryNWListenerSetQueue(listener NWListener, queue dispatch.Queue) error {
 
 // NWListenerSetQueue sets the queue on which all listener events are delivered.
 //
+// It panics if nw_listener_set_queue is unavailable at run time;
+// use [TryNWListenerSetQueue] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_listener_set_queue(_:_:)
 func NWListenerSetQueue(listener NWListener, queue dispatch.Queue) {
-	if callErr := tryNWListenerSetQueue(listener, queue); callErr != nil {
+	if callErr := TryNWListenerSetQueue(listener, queue); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -4514,7 +5582,9 @@ func NWListenerSetQueue(listener NWListener, queue dispatch.Queue) {
 var _nWListenerSetStateChangedHandler func(listener NWListener, handler unsafe.Pointer)
 var _nWListenerSetStateChangedHandlerErr error
 
-func tryNWListenerSetStateChangedHandler(listener NWListener, handler NWListenerStateChangedHandler) error {
+// TryNWListenerSetStateChangedHandler is like [NWListenerSetStateChangedHandler] but returns an error
+// instead of panicking if nw_listener_set_state_changed_handler is unavailable at run time.
+func TryNWListenerSetStateChangedHandler(listener NWListener, handler NWListenerStateChangedHandler) error {
 	if _nWListenerSetStateChangedHandler == nil {
 		return symbolCallError("nw_listener_set_state_changed_handler", "10.14", _nWListenerSetStateChangedHandlerErr)
 	}
@@ -4529,9 +5599,12 @@ func tryNWListenerSetStateChangedHandler(listener NWListener, handler NWListener
 
 // NWListenerSetStateChangedHandler sets a handler to receive listener state updates.
 //
+// It panics if nw_listener_set_state_changed_handler is unavailable at run time;
+// use [TryNWListenerSetStateChangedHandler] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_listener_set_state_changed_handler(_:_:)
 func NWListenerSetStateChangedHandler(listener NWListener, handler NWListenerStateChangedHandler) {
-	if callErr := tryNWListenerSetStateChangedHandler(listener, handler); callErr != nil {
+	if callErr := TryNWListenerSetStateChangedHandler(listener, handler); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -4539,7 +5612,9 @@ func NWListenerSetStateChangedHandler(listener NWListener, handler NWListenerSta
 var _nWListenerStart func(listener NWListener)
 var _nWListenerStartErr error
 
-func tryNWListenerStart(listener NWListener) error {
+// TryNWListenerStart is like [NWListenerStart] but returns an error
+// instead of panicking if nw_listener_start is unavailable at run time.
+func TryNWListenerStart(listener NWListener) error {
 	if _nWListenerStart == nil {
 		return symbolCallError("nw_listener_start", "10.14", _nWListenerStartErr)
 	}
@@ -4549,9 +5624,12 @@ func tryNWListenerStart(listener NWListener) error {
 
 // NWListenerStart registers for listening for inbound connections.
 //
+// It panics if nw_listener_start is unavailable at run time;
+// use [TryNWListenerStart] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_listener_start(_:)
 func NWListenerStart(listener NWListener) {
-	if callErr := tryNWListenerStart(listener); callErr != nil {
+	if callErr := TryNWListenerStart(listener); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -4559,7 +5637,9 @@ func NWListenerStart(listener NWListener) {
 var _nWMulticastGroupDescriptorGetDisableUnicastTraffic func(multicast_descriptor NWGroupDescriptor) bool
 var _nWMulticastGroupDescriptorGetDisableUnicastTrafficErr error
 
-func tryNWMulticastGroupDescriptorGetDisableUnicastTraffic(multicast_descriptor NWGroupDescriptor) (bool, error) {
+// TryNWMulticastGroupDescriptorGetDisableUnicastTraffic is like [NWMulticastGroupDescriptorGetDisableUnicastTraffic] but returns an error
+// instead of panicking if nw_multicast_group_descriptor_get_disable_unicast_traffic is unavailable at run time.
+func TryNWMulticastGroupDescriptorGetDisableUnicastTraffic(multicast_descriptor NWGroupDescriptor) (bool, error) {
 	if _nWMulticastGroupDescriptorGetDisableUnicastTraffic == nil {
 		return false, symbolCallError("nw_multicast_group_descriptor_get_disable_unicast_traffic", "11.0", _nWMulticastGroupDescriptorGetDisableUnicastTrafficErr)
 	}
@@ -4568,9 +5648,12 @@ func tryNWMulticastGroupDescriptorGetDisableUnicastTraffic(multicast_descriptor 
 
 // NWMulticastGroupDescriptorGetDisableUnicastTraffic checks a Boolean that indicates whether a connection group should reject unicast traffic.
 //
+// It panics if nw_multicast_group_descriptor_get_disable_unicast_traffic is unavailable at run time;
+// use [TryNWMulticastGroupDescriptorGetDisableUnicastTraffic] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_multicast_group_descriptor_get_disable_unicast_traffic(_:)
 func NWMulticastGroupDescriptorGetDisableUnicastTraffic(multicast_descriptor NWGroupDescriptor) bool {
-	result, callErr := tryNWMulticastGroupDescriptorGetDisableUnicastTraffic(multicast_descriptor)
+	result, callErr := TryNWMulticastGroupDescriptorGetDisableUnicastTraffic(multicast_descriptor)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -4580,7 +5663,9 @@ func NWMulticastGroupDescriptorGetDisableUnicastTraffic(multicast_descriptor NWG
 var _nWMulticastGroupDescriptorSetDisableUnicastTraffic func(multicast_descriptor NWGroupDescriptor, disable_unicast_traffic bool)
 var _nWMulticastGroupDescriptorSetDisableUnicastTrafficErr error
 
-func tryNWMulticastGroupDescriptorSetDisableUnicastTraffic(multicast_descriptor NWGroupDescriptor, disable_unicast_traffic bool) error {
+// TryNWMulticastGroupDescriptorSetDisableUnicastTraffic is like [NWMulticastGroupDescriptorSetDisableUnicastTraffic] but returns an error
+// instead of panicking if nw_multicast_group_descriptor_set_disable_unicast_traffic is unavailable at run time.
+func TryNWMulticastGroupDescriptorSetDisableUnicastTraffic(multicast_descriptor NWGroupDescriptor, disable_unicast_traffic bool) error {
 	if _nWMulticastGroupDescriptorSetDisableUnicastTraffic == nil {
 		return symbolCallError("nw_multicast_group_descriptor_set_disable_unicast_traffic", "11.0", _nWMulticastGroupDescriptorSetDisableUnicastTrafficErr)
 	}
@@ -4590,9 +5675,12 @@ func tryNWMulticastGroupDescriptorSetDisableUnicastTraffic(multicast_descriptor 
 
 // NWMulticastGroupDescriptorSetDisableUnicastTraffic sets a Boolean that indicates whether a connection group should reject unicast traffic.
 //
+// It panics if nw_multicast_group_descriptor_set_disable_unicast_traffic is unavailable at run time;
+// use [TryNWMulticastGroupDescriptorSetDisableUnicastTraffic] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_multicast_group_descriptor_set_disable_unicast_traffic(_:_:)
 func NWMulticastGroupDescriptorSetDisableUnicastTraffic(multicast_descriptor NWGroupDescriptor, disable_unicast_traffic bool) {
-	if callErr := tryNWMulticastGroupDescriptorSetDisableUnicastTraffic(multicast_descriptor, disable_unicast_traffic); callErr != nil {
+	if callErr := TryNWMulticastGroupDescriptorSetDisableUnicastTraffic(multicast_descriptor, disable_unicast_traffic); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -4600,7 +5688,9 @@ func NWMulticastGroupDescriptorSetDisableUnicastTraffic(multicast_descriptor NWG
 var _nWMulticastGroupDescriptorSetSpecificSource func(multicast_descriptor NWGroupDescriptor, source NWEndpoint)
 var _nWMulticastGroupDescriptorSetSpecificSourceErr error
 
-func tryNWMulticastGroupDescriptorSetSpecificSource(multicast_descriptor NWGroupDescriptor, source NWEndpoint) error {
+// TryNWMulticastGroupDescriptorSetSpecificSource is like [NWMulticastGroupDescriptorSetSpecificSource] but returns an error
+// instead of panicking if nw_multicast_group_descriptor_set_specific_source is unavailable at run time.
+func TryNWMulticastGroupDescriptorSetSpecificSource(multicast_descriptor NWGroupDescriptor, source NWEndpoint) error {
 	if _nWMulticastGroupDescriptorSetSpecificSource == nil {
 		return symbolCallError("nw_multicast_group_descriptor_set_specific_source", "11.0", _nWMulticastGroupDescriptorSetSpecificSourceErr)
 	}
@@ -4610,9 +5700,12 @@ func tryNWMulticastGroupDescriptorSetSpecificSource(multicast_descriptor NWGroup
 
 // NWMulticastGroupDescriptorSetSpecificSource sets an optional address endpoint used to filter received multicast packets.
 //
+// It panics if nw_multicast_group_descriptor_set_specific_source is unavailable at run time;
+// use [TryNWMulticastGroupDescriptorSetSpecificSource] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_multicast_group_descriptor_set_specific_source(_:_:)
 func NWMulticastGroupDescriptorSetSpecificSource(multicast_descriptor NWGroupDescriptor, source NWEndpoint) {
-	if callErr := tryNWMulticastGroupDescriptorSetSpecificSource(multicast_descriptor, source); callErr != nil {
+	if callErr := TryNWMulticastGroupDescriptorSetSpecificSource(multicast_descriptor, source); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -4620,7 +5713,9 @@ func NWMulticastGroupDescriptorSetSpecificSource(multicast_descriptor NWGroupDes
 var _nWParametersClearProhibitedInterfaceTypes func(parameters NWParameters)
 var _nWParametersClearProhibitedInterfaceTypesErr error
 
-func tryNWParametersClearProhibitedInterfaceTypes(parameters NWParameters) error {
+// TryNWParametersClearProhibitedInterfaceTypes is like [NWParametersClearProhibitedInterfaceTypes] but returns an error
+// instead of panicking if nw_parameters_clear_prohibited_interface_types is unavailable at run time.
+func TryNWParametersClearProhibitedInterfaceTypes(parameters NWParameters) error {
 	if _nWParametersClearProhibitedInterfaceTypes == nil {
 		return symbolCallError("nw_parameters_clear_prohibited_interface_types", "10.14", _nWParametersClearProhibitedInterfaceTypesErr)
 	}
@@ -4630,9 +5725,12 @@ func tryNWParametersClearProhibitedInterfaceTypes(parameters NWParameters) error
 
 // NWParametersClearProhibitedInterfaceTypes removes all prohibited interface types.
 //
+// It panics if nw_parameters_clear_prohibited_interface_types is unavailable at run time;
+// use [TryNWParametersClearProhibitedInterfaceTypes] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_parameters_clear_prohibited_interface_types(_:)
 func NWParametersClearProhibitedInterfaceTypes(parameters NWParameters) {
-	if callErr := tryNWParametersClearProhibitedInterfaceTypes(parameters); callErr != nil {
+	if callErr := TryNWParametersClearProhibitedInterfaceTypes(parameters); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -4640,7 +5738,9 @@ func NWParametersClearProhibitedInterfaceTypes(parameters NWParameters) {
 var _nWParametersClearProhibitedInterfaces func(parameters NWParameters)
 var _nWParametersClearProhibitedInterfacesErr error
 
-func tryNWParametersClearProhibitedInterfaces(parameters NWParameters) error {
+// TryNWParametersClearProhibitedInterfaces is like [NWParametersClearProhibitedInterfaces] but returns an error
+// instead of panicking if nw_parameters_clear_prohibited_interfaces is unavailable at run time.
+func TryNWParametersClearProhibitedInterfaces(parameters NWParameters) error {
 	if _nWParametersClearProhibitedInterfaces == nil {
 		return symbolCallError("nw_parameters_clear_prohibited_interfaces", "10.14", _nWParametersClearProhibitedInterfacesErr)
 	}
@@ -4650,9 +5750,12 @@ func tryNWParametersClearProhibitedInterfaces(parameters NWParameters) error {
 
 // NWParametersClearProhibitedInterfaces removes all prohibited interface types.
 //
+// It panics if nw_parameters_clear_prohibited_interfaces is unavailable at run time;
+// use [TryNWParametersClearProhibitedInterfaces] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_parameters_clear_prohibited_interfaces(_:)
 func NWParametersClearProhibitedInterfaces(parameters NWParameters) {
-	if callErr := tryNWParametersClearProhibitedInterfaces(parameters); callErr != nil {
+	if callErr := TryNWParametersClearProhibitedInterfaces(parameters); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -4660,7 +5763,9 @@ func NWParametersClearProhibitedInterfaces(parameters NWParameters) {
 var _nWParametersCopy func(parameters NWParameters) NWParameters
 var _nWParametersCopyErr error
 
-func tryNWParametersCopy(parameters NWParameters) (NWParameters, error) {
+// TryNWParametersCopy is like [NWParametersCopy] but returns an error
+// instead of panicking if nw_parameters_copy is unavailable at run time.
+func TryNWParametersCopy(parameters NWParameters) (NWParameters, error) {
 	if _nWParametersCopy == nil {
 		return *new(NWParameters), symbolCallError("nw_parameters_copy", "10.14", _nWParametersCopyErr)
 	}
@@ -4669,9 +5774,12 @@ func tryNWParametersCopy(parameters NWParameters) (NWParameters, error) {
 
 // NWParametersCopy peforms a deep copy of a parameters object.
 //
+// It panics if nw_parameters_copy is unavailable at run time;
+// use [TryNWParametersCopy] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_parameters_copy(_:)
 func NWParametersCopy(parameters NWParameters) NWParameters {
-	result, callErr := tryNWParametersCopy(parameters)
+	result, callErr := TryNWParametersCopy(parameters)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -4681,7 +5789,9 @@ func NWParametersCopy(parameters NWParameters) NWParameters {
 var _nWParametersCopyDefaultProtocolStack func(parameters NWParameters) NWProtocolStack
 var _nWParametersCopyDefaultProtocolStackErr error
 
-func tryNWParametersCopyDefaultProtocolStack(parameters NWParameters) (NWProtocolStack, error) {
+// TryNWParametersCopyDefaultProtocolStack is like [NWParametersCopyDefaultProtocolStack] but returns an error
+// instead of panicking if nw_parameters_copy_default_protocol_stack is unavailable at run time.
+func TryNWParametersCopyDefaultProtocolStack(parameters NWParameters) (NWProtocolStack, error) {
 	if _nWParametersCopyDefaultProtocolStack == nil {
 		return *new(NWProtocolStack), symbolCallError("nw_parameters_copy_default_protocol_stack", "10.14", _nWParametersCopyDefaultProtocolStackErr)
 	}
@@ -4690,9 +5800,12 @@ func tryNWParametersCopyDefaultProtocolStack(parameters NWParameters) (NWProtoco
 
 // NWParametersCopyDefaultProtocolStack accesses the protocol stack used by connections and listeners.
 //
+// It panics if nw_parameters_copy_default_protocol_stack is unavailable at run time;
+// use [TryNWParametersCopyDefaultProtocolStack] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_parameters_copy_default_protocol_stack(_:)
 func NWParametersCopyDefaultProtocolStack(parameters NWParameters) NWProtocolStack {
-	result, callErr := tryNWParametersCopyDefaultProtocolStack(parameters)
+	result, callErr := TryNWParametersCopyDefaultProtocolStack(parameters)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -4702,7 +5815,9 @@ func NWParametersCopyDefaultProtocolStack(parameters NWParameters) NWProtocolSta
 var _nWParametersCopyLocalEndpoint func(parameters NWParameters) NWEndpoint
 var _nWParametersCopyLocalEndpointErr error
 
-func tryNWParametersCopyLocalEndpoint(parameters NWParameters) (NWEndpoint, error) {
+// TryNWParametersCopyLocalEndpoint is like [NWParametersCopyLocalEndpoint] but returns an error
+// instead of panicking if nw_parameters_copy_local_endpoint is unavailable at run time.
+func TryNWParametersCopyLocalEndpoint(parameters NWParameters) (NWEndpoint, error) {
 	if _nWParametersCopyLocalEndpoint == nil {
 		return NWEndpoint{}, symbolCallError("nw_parameters_copy_local_endpoint", "10.14", _nWParametersCopyLocalEndpointErr)
 	}
@@ -4711,9 +5826,12 @@ func tryNWParametersCopyLocalEndpoint(parameters NWParameters) (NWEndpoint, erro
 
 // NWParametersCopyLocalEndpoint accesses the local IP address and port used for connections and listeners.
 //
+// It panics if nw_parameters_copy_local_endpoint is unavailable at run time;
+// use [TryNWParametersCopyLocalEndpoint] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_parameters_copy_local_endpoint(_:)
 func NWParametersCopyLocalEndpoint(parameters NWParameters) NWEndpoint {
-	result, callErr := tryNWParametersCopyLocalEndpoint(parameters)
+	result, callErr := TryNWParametersCopyLocalEndpoint(parameters)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -4723,7 +5841,9 @@ func NWParametersCopyLocalEndpoint(parameters NWParameters) NWEndpoint {
 var _nWParametersCopyRequiredInterface func(parameters NWParameters) NWInterface
 var _nWParametersCopyRequiredInterfaceErr error
 
-func tryNWParametersCopyRequiredInterface(parameters NWParameters) (NWInterface, error) {
+// TryNWParametersCopyRequiredInterface is like [NWParametersCopyRequiredInterface] but returns an error
+// instead of panicking if nw_parameters_copy_required_interface is unavailable at run time.
+func TryNWParametersCopyRequiredInterface(parameters NWParameters) (NWInterface, error) {
 	if _nWParametersCopyRequiredInterface == nil {
 		return *new(NWInterface), symbolCallError("nw_parameters_copy_required_interface", "10.14", _nWParametersCopyRequiredInterfaceErr)
 	}
@@ -4732,9 +5852,12 @@ func tryNWParametersCopyRequiredInterface(parameters NWParameters) (NWInterface,
 
 // NWParametersCopyRequiredInterface accesses the interface required on connections, listeners, and browsers.
 //
+// It panics if nw_parameters_copy_required_interface is unavailable at run time;
+// use [TryNWParametersCopyRequiredInterface] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_parameters_copy_required_interface(_:)
 func NWParametersCopyRequiredInterface(parameters NWParameters) NWInterface {
-	result, callErr := tryNWParametersCopyRequiredInterface(parameters)
+	result, callErr := TryNWParametersCopyRequiredInterface(parameters)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -4744,7 +5867,9 @@ func NWParametersCopyRequiredInterface(parameters NWParameters) NWInterface {
 var _nWParametersCreate func() NWParameters
 var _nWParametersCreateErr error
 
-func tryNWParametersCreate() (NWParameters, error) {
+// TryNWParametersCreate is like [NWParametersCreate] but returns an error
+// instead of panicking if nw_parameters_create is unavailable at run time.
+func TryNWParametersCreate() (NWParameters, error) {
 	if _nWParametersCreate == nil {
 		return *new(NWParameters), symbolCallError("nw_parameters_create", "10.14", _nWParametersCreateErr)
 	}
@@ -4753,9 +5878,12 @@ func tryNWParametersCreate() (NWParameters, error) {
 
 // NWParametersCreate initializes parameters for connections, listeners, and browsers with no protocols specified.
 //
+// It panics if nw_parameters_create is unavailable at run time;
+// use [TryNWParametersCreate] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_parameters_create()
 func NWParametersCreate() NWParameters {
-	result, callErr := tryNWParametersCreate()
+	result, callErr := TryNWParametersCreate()
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -4765,7 +5893,9 @@ func NWParametersCreate() NWParameters {
 var _nWParametersCreateApplicationService func() NWParameters
 var _nWParametersCreateApplicationServiceErr error
 
-func tryNWParametersCreateApplicationService() (NWParameters, error) {
+// TryNWParametersCreateApplicationService is like [NWParametersCreateApplicationService] but returns an error
+// instead of panicking if nw_parameters_create_application_service is unavailable at run time.
+func TryNWParametersCreateApplicationService() (NWParameters, error) {
 	if _nWParametersCreateApplicationService == nil {
 		return *new(NWParameters), symbolCallError("nw_parameters_create_application_service", "13.0", _nWParametersCreateApplicationServiceErr)
 	}
@@ -4774,9 +5904,12 @@ func tryNWParametersCreateApplicationService() (NWParameters, error) {
 
 // NWParametersCreateApplicationService.
 //
+// It panics if nw_parameters_create_application_service is unavailable at run time;
+// use [TryNWParametersCreateApplicationService] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_parameters_create_application_service()
 func NWParametersCreateApplicationService() NWParameters {
-	result, callErr := tryNWParametersCreateApplicationService()
+	result, callErr := TryNWParametersCreateApplicationService()
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -4786,7 +5919,9 @@ func NWParametersCreateApplicationService() NWParameters {
 var _nWParametersCreateCustomIP func(custom_ip_protocol_number uint8, configure_ip unsafe.Pointer) NWParameters
 var _nWParametersCreateCustomIPErr error
 
-func tryNWParametersCreateCustomIP(custom_ip_protocol_number uint8, configure_ip NWParametersConfigureProtocolBlock) (NWParameters, error) {
+// TryNWParametersCreateCustomIP is like [NWParametersCreateCustomIP] but returns an error
+// instead of panicking if nw_parameters_create_custom_ip is unavailable at run time.
+func TryNWParametersCreateCustomIP(custom_ip_protocol_number uint8, configure_ip NWParametersConfigureProtocolBlock) (NWParameters, error) {
 	if _nWParametersCreateCustomIP == nil {
 		return *new(NWParameters), symbolCallError("nw_parameters_create_custom_ip", "10.15", _nWParametersCreateCustomIPErr)
 	}
@@ -4806,9 +5941,12 @@ func tryNWParametersCreateCustomIP(custom_ip_protocol_number uint8, configure_ip
 
 // NWParametersCreateCustomIP initializes parameters for connections and listeners using a custom IP protocol.
 //
+// It panics if nw_parameters_create_custom_ip is unavailable at run time;
+// use [TryNWParametersCreateCustomIP] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_parameters_create_custom_ip(_:_:)
 func NWParametersCreateCustomIP(custom_ip_protocol_number uint8, configure_ip NWParametersConfigureProtocolBlock) NWParameters {
-	result, callErr := tryNWParametersCreateCustomIP(custom_ip_protocol_number, configure_ip)
+	result, callErr := TryNWParametersCreateCustomIP(custom_ip_protocol_number, configure_ip)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -4818,7 +5956,9 @@ func NWParametersCreateCustomIP(custom_ip_protocol_number uint8, configure_ip NW
 var _nWParametersCreateQuic func(configure_quic unsafe.Pointer) NWParameters
 var _nWParametersCreateQuicErr error
 
-func tryNWParametersCreateQuic(configure_quic NWParametersConfigureProtocolBlock) (NWParameters, error) {
+// TryNWParametersCreateQuic is like [NWParametersCreateQuic] but returns an error
+// instead of panicking if nw_parameters_create_quic is unavailable at run time.
+func TryNWParametersCreateQuic(configure_quic NWParametersConfigureProtocolBlock) (NWParameters, error) {
 	if _nWParametersCreateQuic == nil {
 		return *new(NWParameters), symbolCallError("nw_parameters_create_quic", "12.0", _nWParametersCreateQuicErr)
 	}
@@ -4830,9 +5970,12 @@ func tryNWParametersCreateQuic(configure_quic NWParametersConfigureProtocolBlock
 
 // NWParametersCreateQuic initializes parameters for QUIC connections and listeners.
 //
+// It panics if nw_parameters_create_quic is unavailable at run time;
+// use [TryNWParametersCreateQuic] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_parameters_create_quic(_:)
 func NWParametersCreateQuic(configure_quic NWParametersConfigureProtocolBlock) NWParameters {
-	result, callErr := tryNWParametersCreateQuic(configure_quic)
+	result, callErr := TryNWParametersCreateQuic(configure_quic)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -4842,7 +5985,9 @@ func NWParametersCreateQuic(configure_quic NWParametersConfigureProtocolBlock) N
 var _nWParametersCreateSecureTCP func(configure_tls unsafe.Pointer, configure_tcp unsafe.Pointer) NWParameters
 var _nWParametersCreateSecureTCPErr error
 
-func tryNWParametersCreateSecureTCP(configure_tls NWParametersConfigureProtocolBlock, configure_tcp NWParametersConfigureProtocolBlock) (NWParameters, error) {
+// TryNWParametersCreateSecureTCP is like [NWParametersCreateSecureTCP] but returns an error
+// instead of panicking if nw_parameters_create_secure_tcp is unavailable at run time.
+func TryNWParametersCreateSecureTCP(configure_tls NWParametersConfigureProtocolBlock, configure_tcp NWParametersConfigureProtocolBlock) (NWParameters, error) {
 	if _nWParametersCreateSecureTCP == nil {
 		return *new(NWParameters), symbolCallError("nw_parameters_create_secure_tcp", "10.14", _nWParametersCreateSecureTCPErr)
 	}
@@ -4873,9 +6018,12 @@ func tryNWParametersCreateSecureTCP(configure_tls NWParametersConfigureProtocolB
 
 // NWParametersCreateSecureTCP initializes parameters for TLS or TCP connections and listeners.
 //
+// It panics if nw_parameters_create_secure_tcp is unavailable at run time;
+// use [TryNWParametersCreateSecureTCP] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_parameters_create_secure_tcp(_:_:)
 func NWParametersCreateSecureTCP(configure_tls NWParametersConfigureProtocolBlock, configure_tcp NWParametersConfigureProtocolBlock) NWParameters {
-	result, callErr := tryNWParametersCreateSecureTCP(configure_tls, configure_tcp)
+	result, callErr := TryNWParametersCreateSecureTCP(configure_tls, configure_tcp)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -4885,7 +6033,9 @@ func NWParametersCreateSecureTCP(configure_tls NWParametersConfigureProtocolBloc
 var _nWParametersCreateSecureUDP func(configure_dtls unsafe.Pointer, configure_udp unsafe.Pointer) NWParameters
 var _nWParametersCreateSecureUDPErr error
 
-func tryNWParametersCreateSecureUDP(configure_dtls NWParametersConfigureProtocolBlock, configure_udp NWParametersConfigureProtocolBlock) (NWParameters, error) {
+// TryNWParametersCreateSecureUDP is like [NWParametersCreateSecureUDP] but returns an error
+// instead of panicking if nw_parameters_create_secure_udp is unavailable at run time.
+func TryNWParametersCreateSecureUDP(configure_dtls NWParametersConfigureProtocolBlock, configure_udp NWParametersConfigureProtocolBlock) (NWParameters, error) {
 	if _nWParametersCreateSecureUDP == nil {
 		return *new(NWParameters), symbolCallError("nw_parameters_create_secure_udp", "10.14", _nWParametersCreateSecureUDPErr)
 	}
@@ -4916,9 +6066,12 @@ func tryNWParametersCreateSecureUDP(configure_dtls NWParametersConfigureProtocol
 
 // NWParametersCreateSecureUDP initializes parameters for DTLS or UDP connections and listeners.
 //
+// It panics if nw_parameters_create_secure_udp is unavailable at run time;
+// use [TryNWParametersCreateSecureUDP] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_parameters_create_secure_udp(_:_:)
 func NWParametersCreateSecureUDP(configure_dtls NWParametersConfigureProtocolBlock, configure_udp NWParametersConfigureProtocolBlock) NWParameters {
-	result, callErr := tryNWParametersCreateSecureUDP(configure_dtls, configure_udp)
+	result, callErr := TryNWParametersCreateSecureUDP(configure_dtls, configure_udp)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -4928,7 +6081,9 @@ func NWParametersCreateSecureUDP(configure_dtls NWParametersConfigureProtocolBlo
 var _nWParametersGetAllowUltraConstrained func(parameters NWParameters) bool
 var _nWParametersGetAllowUltraConstrainedErr error
 
-func tryNWParametersGetAllowUltraConstrained(parameters NWParameters) (bool, error) {
+// TryNWParametersGetAllowUltraConstrained is like [NWParametersGetAllowUltraConstrained] but returns an error
+// instead of panicking if nw_parameters_get_allow_ultra_constrained is unavailable at run time.
+func TryNWParametersGetAllowUltraConstrained(parameters NWParameters) (bool, error) {
 	if _nWParametersGetAllowUltraConstrained == nil {
 		return false, symbolCallError("nw_parameters_get_allow_ultra_constrained", "26.0", _nWParametersGetAllowUltraConstrainedErr)
 	}
@@ -4937,9 +6092,12 @@ func tryNWParametersGetAllowUltraConstrained(parameters NWParameters) (bool, err
 
 // NWParametersGetAllowUltraConstrained.
 //
+// It panics if nw_parameters_get_allow_ultra_constrained is unavailable at run time;
+// use [TryNWParametersGetAllowUltraConstrained] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_parameters_get_allow_ultra_constrained(_:)
 func NWParametersGetAllowUltraConstrained(parameters NWParameters) bool {
-	result, callErr := tryNWParametersGetAllowUltraConstrained(parameters)
+	result, callErr := TryNWParametersGetAllowUltraConstrained(parameters)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -4949,7 +6107,9 @@ func NWParametersGetAllowUltraConstrained(parameters NWParameters) bool {
 var _nWParametersGetAttribution func(parameters NWParameters) NWParametersAttribution
 var _nWParametersGetAttributionErr error
 
-func tryNWParametersGetAttribution(parameters NWParameters) (NWParametersAttribution, error) {
+// TryNWParametersGetAttribution is like [NWParametersGetAttribution] but returns an error
+// instead of panicking if nw_parameters_get_attribution is unavailable at run time.
+func TryNWParametersGetAttribution(parameters NWParameters) (NWParametersAttribution, error) {
 	if _nWParametersGetAttribution == nil {
 		return *new(NWParametersAttribution), symbolCallError("nw_parameters_get_attribution", "12.0", _nWParametersGetAttributionErr)
 	}
@@ -4958,9 +6118,12 @@ func tryNWParametersGetAttribution(parameters NWParameters) (NWParametersAttribu
 
 // NWParametersGetAttribution gets a flag that indicates whether the network request originates from the developer or the user.
 //
+// It panics if nw_parameters_get_attribution is unavailable at run time;
+// use [TryNWParametersGetAttribution] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_parameters_get_attribution(_:)
 func NWParametersGetAttribution(parameters NWParameters) NWParametersAttribution {
-	result, callErr := tryNWParametersGetAttribution(parameters)
+	result, callErr := TryNWParametersGetAttribution(parameters)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -4970,7 +6133,9 @@ func NWParametersGetAttribution(parameters NWParameters) NWParametersAttribution
 var _nWParametersGetExpiredDnsBehavior func(parameters NWParameters) NWParametersExpiredDnsBehavior
 var _nWParametersGetExpiredDnsBehaviorErr error
 
-func tryNWParametersGetExpiredDnsBehavior(parameters NWParameters) (NWParametersExpiredDnsBehavior, error) {
+// TryNWParametersGetExpiredDnsBehavior is like [NWParametersGetExpiredDnsBehavior] but returns an error
+// instead of panicking if nw_parameters_get_expired_dns_behavior is unavailable at run time.
+func TryNWParametersGetExpiredDnsBehavior(parameters NWParameters) (NWParametersExpiredDnsBehavior, error) {
 	if _nWParametersGetExpiredDnsBehavior == nil {
 		return *new(NWParametersExpiredDnsBehavior), symbolCallError("nw_parameters_get_expired_dns_behavior", "10.14", _nWParametersGetExpiredDnsBehaviorErr)
 	}
@@ -4979,9 +6144,12 @@ func tryNWParametersGetExpiredDnsBehavior(parameters NWParameters) (NWParameters
 
 // NWParametersGetExpiredDnsBehavior checks the behavior for how expired DNS answers should be used.
 //
+// It panics if nw_parameters_get_expired_dns_behavior is unavailable at run time;
+// use [TryNWParametersGetExpiredDnsBehavior] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_parameters_get_expired_dns_behavior(_:)
 func NWParametersGetExpiredDnsBehavior(parameters NWParameters) NWParametersExpiredDnsBehavior {
-	result, callErr := tryNWParametersGetExpiredDnsBehavior(parameters)
+	result, callErr := TryNWParametersGetExpiredDnsBehavior(parameters)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -4991,7 +6159,9 @@ func NWParametersGetExpiredDnsBehavior(parameters NWParameters) NWParametersExpi
 var _nWParametersGetFastOpenEnabled func(parameters NWParameters) bool
 var _nWParametersGetFastOpenEnabledErr error
 
-func tryNWParametersGetFastOpenEnabled(parameters NWParameters) (bool, error) {
+// TryNWParametersGetFastOpenEnabled is like [NWParametersGetFastOpenEnabled] but returns an error
+// instead of panicking if nw_parameters_get_fast_open_enabled is unavailable at run time.
+func TryNWParametersGetFastOpenEnabled(parameters NWParameters) (bool, error) {
 	if _nWParametersGetFastOpenEnabled == nil {
 		return false, symbolCallError("nw_parameters_get_fast_open_enabled", "10.14", _nWParametersGetFastOpenEnabledErr)
 	}
@@ -5000,9 +6170,12 @@ func tryNWParametersGetFastOpenEnabled(parameters NWParameters) (bool, error) {
 
 // NWParametersGetFastOpenEnabled checks if sending application data with protocol handshakes is enabled.
 //
+// It panics if nw_parameters_get_fast_open_enabled is unavailable at run time;
+// use [TryNWParametersGetFastOpenEnabled] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_parameters_get_fast_open_enabled(_:)
 func NWParametersGetFastOpenEnabled(parameters NWParameters) bool {
-	result, callErr := tryNWParametersGetFastOpenEnabled(parameters)
+	result, callErr := TryNWParametersGetFastOpenEnabled(parameters)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -5012,7 +6185,9 @@ func NWParametersGetFastOpenEnabled(parameters NWParameters) bool {
 var _nWParametersGetIncludePeerToPeer func(parameters NWParameters) bool
 var _nWParametersGetIncludePeerToPeerErr error
 
-func tryNWParametersGetIncludePeerToPeer(parameters NWParameters) (bool, error) {
+// TryNWParametersGetIncludePeerToPeer is like [NWParametersGetIncludePeerToPeer] but returns an error
+// instead of panicking if nw_parameters_get_include_peer_to_peer is unavailable at run time.
+func TryNWParametersGetIncludePeerToPeer(parameters NWParameters) (bool, error) {
 	if _nWParametersGetIncludePeerToPeer == nil {
 		return false, symbolCallError("nw_parameters_get_include_peer_to_peer", "10.14", _nWParametersGetIncludePeerToPeerErr)
 	}
@@ -5021,9 +6196,12 @@ func tryNWParametersGetIncludePeerToPeer(parameters NWParameters) (bool, error) 
 
 // NWParametersGetIncludePeerToPeer checks whether a connection is allowed to use peer-to-peer link technologies.
 //
+// It panics if nw_parameters_get_include_peer_to_peer is unavailable at run time;
+// use [TryNWParametersGetIncludePeerToPeer] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_parameters_get_include_peer_to_peer(_:)
 func NWParametersGetIncludePeerToPeer(parameters NWParameters) bool {
-	result, callErr := tryNWParametersGetIncludePeerToPeer(parameters)
+	result, callErr := TryNWParametersGetIncludePeerToPeer(parameters)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -5033,7 +6211,9 @@ func NWParametersGetIncludePeerToPeer(parameters NWParameters) bool {
 var _nWParametersGetLocalOnly func(parameters NWParameters) bool
 var _nWParametersGetLocalOnlyErr error
 
-func tryNWParametersGetLocalOnly(parameters NWParameters) (bool, error) {
+// TryNWParametersGetLocalOnly is like [NWParametersGetLocalOnly] but returns an error
+// instead of panicking if nw_parameters_get_local_only is unavailable at run time.
+func TryNWParametersGetLocalOnly(parameters NWParameters) (bool, error) {
 	if _nWParametersGetLocalOnly == nil {
 		return false, symbolCallError("nw_parameters_get_local_only", "10.14", _nWParametersGetLocalOnlyErr)
 	}
@@ -5042,9 +6222,12 @@ func tryNWParametersGetLocalOnly(parameters NWParameters) (bool, error) {
 
 // NWParametersGetLocalOnly checks if a listener is restricted to accepting connections from the local link.
 //
+// It panics if nw_parameters_get_local_only is unavailable at run time;
+// use [TryNWParametersGetLocalOnly] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_parameters_get_local_only(_:)
 func NWParametersGetLocalOnly(parameters NWParameters) bool {
-	result, callErr := tryNWParametersGetLocalOnly(parameters)
+	result, callErr := TryNWParametersGetLocalOnly(parameters)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -5054,7 +6237,9 @@ func NWParametersGetLocalOnly(parameters NWParameters) bool {
 var _nWParametersGetMultipathService func(parameters NWParameters) NWMultipathService
 var _nWParametersGetMultipathServiceErr error
 
-func tryNWParametersGetMultipathService(parameters NWParameters) (NWMultipathService, error) {
+// TryNWParametersGetMultipathService is like [NWParametersGetMultipathService] but returns an error
+// instead of panicking if nw_parameters_get_multipath_service is unavailable at run time.
+func TryNWParametersGetMultipathService(parameters NWParameters) (NWMultipathService, error) {
 	if _nWParametersGetMultipathService == nil {
 		return *new(NWMultipathService), symbolCallError("nw_parameters_get_multipath_service", "10.14", _nWParametersGetMultipathServiceErr)
 	}
@@ -5063,9 +6248,12 @@ func tryNWParametersGetMultipathService(parameters NWParameters) (NWMultipathSer
 
 // NWParametersGetMultipathService checks if multipath is enabled on a connection.
 //
+// It panics if nw_parameters_get_multipath_service is unavailable at run time;
+// use [TryNWParametersGetMultipathService] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_parameters_get_multipath_service(_:)
 func NWParametersGetMultipathService(parameters NWParameters) NWMultipathService {
-	result, callErr := tryNWParametersGetMultipathService(parameters)
+	result, callErr := TryNWParametersGetMultipathService(parameters)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -5075,7 +6263,9 @@ func NWParametersGetMultipathService(parameters NWParameters) NWMultipathService
 var _nWParametersGetPreferNoProxy func(parameters NWParameters) bool
 var _nWParametersGetPreferNoProxyErr error
 
-func tryNWParametersGetPreferNoProxy(parameters NWParameters) (bool, error) {
+// TryNWParametersGetPreferNoProxy is like [NWParametersGetPreferNoProxy] but returns an error
+// instead of panicking if nw_parameters_get_prefer_no_proxy is unavailable at run time.
+func TryNWParametersGetPreferNoProxy(parameters NWParameters) (bool, error) {
 	if _nWParametersGetPreferNoProxy == nil {
 		return false, symbolCallError("nw_parameters_get_prefer_no_proxy", "10.14", _nWParametersGetPreferNoProxyErr)
 	}
@@ -5084,9 +6274,12 @@ func tryNWParametersGetPreferNoProxy(parameters NWParameters) (bool, error) {
 
 // NWParametersGetPreferNoProxy checks if proxies are ignored by default.
 //
+// It panics if nw_parameters_get_prefer_no_proxy is unavailable at run time;
+// use [TryNWParametersGetPreferNoProxy] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_parameters_get_prefer_no_proxy(_:)
 func NWParametersGetPreferNoProxy(parameters NWParameters) bool {
-	result, callErr := tryNWParametersGetPreferNoProxy(parameters)
+	result, callErr := TryNWParametersGetPreferNoProxy(parameters)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -5096,7 +6289,9 @@ func NWParametersGetPreferNoProxy(parameters NWParameters) bool {
 var _nWParametersGetProhibitConstrained func(parameters NWParameters) bool
 var _nWParametersGetProhibitConstrainedErr error
 
-func tryNWParametersGetProhibitConstrained(parameters NWParameters) (bool, error) {
+// TryNWParametersGetProhibitConstrained is like [NWParametersGetProhibitConstrained] but returns an error
+// instead of panicking if nw_parameters_get_prohibit_constrained is unavailable at run time.
+func TryNWParametersGetProhibitConstrained(parameters NWParameters) (bool, error) {
 	if _nWParametersGetProhibitConstrained == nil {
 		return false, symbolCallError("nw_parameters_get_prohibit_constrained", "10.15", _nWParametersGetProhibitConstrainedErr)
 	}
@@ -5105,9 +6300,12 @@ func tryNWParametersGetProhibitConstrained(parameters NWParameters) (bool, error
 
 // NWParametersGetProhibitConstrained checks if connections, listeners, and browsers are prevented from using network paths marked as constrained by Low Data Mode.
 //
+// It panics if nw_parameters_get_prohibit_constrained is unavailable at run time;
+// use [TryNWParametersGetProhibitConstrained] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_parameters_get_prohibit_constrained(_:)
 func NWParametersGetProhibitConstrained(parameters NWParameters) bool {
-	result, callErr := tryNWParametersGetProhibitConstrained(parameters)
+	result, callErr := TryNWParametersGetProhibitConstrained(parameters)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -5117,7 +6315,9 @@ func NWParametersGetProhibitConstrained(parameters NWParameters) bool {
 var _nWParametersGetProhibitExpensive func(parameters NWParameters) bool
 var _nWParametersGetProhibitExpensiveErr error
 
-func tryNWParametersGetProhibitExpensive(parameters NWParameters) (bool, error) {
+// TryNWParametersGetProhibitExpensive is like [NWParametersGetProhibitExpensive] but returns an error
+// instead of panicking if nw_parameters_get_prohibit_expensive is unavailable at run time.
+func TryNWParametersGetProhibitExpensive(parameters NWParameters) (bool, error) {
 	if _nWParametersGetProhibitExpensive == nil {
 		return false, symbolCallError("nw_parameters_get_prohibit_expensive", "10.14", _nWParametersGetProhibitExpensiveErr)
 	}
@@ -5126,9 +6326,12 @@ func tryNWParametersGetProhibitExpensive(parameters NWParameters) (bool, error) 
 
 // NWParametersGetProhibitExpensive checks if connections, listeners, and browsers are prevented from using network paths marked as expensive.
 //
+// It panics if nw_parameters_get_prohibit_expensive is unavailable at run time;
+// use [TryNWParametersGetProhibitExpensive] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_parameters_get_prohibit_expensive(_:)
 func NWParametersGetProhibitExpensive(parameters NWParameters) bool {
-	result, callErr := tryNWParametersGetProhibitExpensive(parameters)
+	result, callErr := TryNWParametersGetProhibitExpensive(parameters)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -5138,7 +6341,9 @@ func NWParametersGetProhibitExpensive(parameters NWParameters) bool {
 var _nWParametersGetRequiredInterfaceType func(parameters NWParameters) NWInterfaceType
 var _nWParametersGetRequiredInterfaceTypeErr error
 
-func tryNWParametersGetRequiredInterfaceType(parameters NWParameters) (NWInterfaceType, error) {
+// TryNWParametersGetRequiredInterfaceType is like [NWParametersGetRequiredInterfaceType] but returns an error
+// instead of panicking if nw_parameters_get_required_interface_type is unavailable at run time.
+func TryNWParametersGetRequiredInterfaceType(parameters NWParameters) (NWInterfaceType, error) {
 	if _nWParametersGetRequiredInterfaceType == nil {
 		return *new(NWInterfaceType), symbolCallError("nw_parameters_get_required_interface_type", "10.14", _nWParametersGetRequiredInterfaceTypeErr)
 	}
@@ -5147,9 +6352,12 @@ func tryNWParametersGetRequiredInterfaceType(parameters NWParameters) (NWInterfa
 
 // NWParametersGetRequiredInterfaceType accesses the interface type required on connections and listeners.
 //
+// It panics if nw_parameters_get_required_interface_type is unavailable at run time;
+// use [TryNWParametersGetRequiredInterfaceType] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_parameters_get_required_interface_type(_:)
 func NWParametersGetRequiredInterfaceType(parameters NWParameters) NWInterfaceType {
-	result, callErr := tryNWParametersGetRequiredInterfaceType(parameters)
+	result, callErr := TryNWParametersGetRequiredInterfaceType(parameters)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -5159,7 +6367,9 @@ func NWParametersGetRequiredInterfaceType(parameters NWParameters) NWInterfaceTy
 var _nWParametersGetReuseLocalAddress func(parameters NWParameters) bool
 var _nWParametersGetReuseLocalAddressErr error
 
-func tryNWParametersGetReuseLocalAddress(parameters NWParameters) (bool, error) {
+// TryNWParametersGetReuseLocalAddress is like [NWParametersGetReuseLocalAddress] but returns an error
+// instead of panicking if nw_parameters_get_reuse_local_address is unavailable at run time.
+func TryNWParametersGetReuseLocalAddress(parameters NWParameters) (bool, error) {
 	if _nWParametersGetReuseLocalAddress == nil {
 		return false, symbolCallError("nw_parameters_get_reuse_local_address", "10.14", _nWParametersGetReuseLocalAddressErr)
 	}
@@ -5168,9 +6378,12 @@ func tryNWParametersGetReuseLocalAddress(parameters NWParameters) (bool, error) 
 
 // NWParametersGetReuseLocalAddress checks whether a connection allows reusing local addresses and ports.
 //
+// It panics if nw_parameters_get_reuse_local_address is unavailable at run time;
+// use [TryNWParametersGetReuseLocalAddress] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_parameters_get_reuse_local_address(_:)
 func NWParametersGetReuseLocalAddress(parameters NWParameters) bool {
-	result, callErr := tryNWParametersGetReuseLocalAddress(parameters)
+	result, callErr := TryNWParametersGetReuseLocalAddress(parameters)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -5180,7 +6393,9 @@ func NWParametersGetReuseLocalAddress(parameters NWParameters) bool {
 var _nWParametersGetServiceClass func(parameters NWParameters) NWServiceClass
 var _nWParametersGetServiceClassErr error
 
-func tryNWParametersGetServiceClass(parameters NWParameters) (NWServiceClass, error) {
+// TryNWParametersGetServiceClass is like [NWParametersGetServiceClass] but returns an error
+// instead of panicking if nw_parameters_get_service_class is unavailable at run time.
+func TryNWParametersGetServiceClass(parameters NWParameters) (NWServiceClass, error) {
 	if _nWParametersGetServiceClass == nil {
 		return *new(NWServiceClass), symbolCallError("nw_parameters_get_service_class", "10.14", _nWParametersGetServiceClassErr)
 	}
@@ -5189,9 +6404,12 @@ func tryNWParametersGetServiceClass(parameters NWParameters) (NWServiceClass, er
 
 // NWParametersGetServiceClass checks the level of service quality used for connections.
 //
+// It panics if nw_parameters_get_service_class is unavailable at run time;
+// use [TryNWParametersGetServiceClass] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_parameters_get_service_class(_:)
 func NWParametersGetServiceClass(parameters NWParameters) NWServiceClass {
-	result, callErr := tryNWParametersGetServiceClass(parameters)
+	result, callErr := TryNWParametersGetServiceClass(parameters)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -5201,7 +6419,9 @@ func NWParametersGetServiceClass(parameters NWParameters) NWServiceClass {
 var _nWParametersIterateProhibitedInterfaceTypes func(parameters NWParameters, iterate_block unsafe.Pointer)
 var _nWParametersIterateProhibitedInterfaceTypesErr error
 
-func tryNWParametersIterateProhibitedInterfaceTypes(parameters NWParameters, iterate_block NWParametersIterateInterfaceTypesBlock) error {
+// TryNWParametersIterateProhibitedInterfaceTypes is like [NWParametersIterateProhibitedInterfaceTypes] but returns an error
+// instead of panicking if nw_parameters_iterate_prohibited_interface_types is unavailable at run time.
+func TryNWParametersIterateProhibitedInterfaceTypes(parameters NWParameters, iterate_block NWParametersIterateInterfaceTypesBlock) error {
 	if _nWParametersIterateProhibitedInterfaceTypes == nil {
 		return symbolCallError("nw_parameters_iterate_prohibited_interface_types", "10.14", _nWParametersIterateProhibitedInterfaceTypesErr)
 	}
@@ -5214,9 +6434,12 @@ func tryNWParametersIterateProhibitedInterfaceTypes(parameters NWParameters, ite
 
 // NWParametersIterateProhibitedInterfaceTypes examines the list of prohibited interface types.
 //
+// It panics if nw_parameters_iterate_prohibited_interface_types is unavailable at run time;
+// use [TryNWParametersIterateProhibitedInterfaceTypes] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_parameters_iterate_prohibited_interface_types(_:_:)
 func NWParametersIterateProhibitedInterfaceTypes(parameters NWParameters, iterate_block NWParametersIterateInterfaceTypesBlock) {
-	if callErr := tryNWParametersIterateProhibitedInterfaceTypes(parameters, iterate_block); callErr != nil {
+	if callErr := TryNWParametersIterateProhibitedInterfaceTypes(parameters, iterate_block); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -5224,7 +6447,9 @@ func NWParametersIterateProhibitedInterfaceTypes(parameters NWParameters, iterat
 var _nWParametersIterateProhibitedInterfaces func(parameters NWParameters, iterate_block unsafe.Pointer)
 var _nWParametersIterateProhibitedInterfacesErr error
 
-func tryNWParametersIterateProhibitedInterfaces(parameters NWParameters, iterate_block NWParametersIterateInterfacesBlock) error {
+// TryNWParametersIterateProhibitedInterfaces is like [NWParametersIterateProhibitedInterfaces] but returns an error
+// instead of panicking if nw_parameters_iterate_prohibited_interfaces is unavailable at run time.
+func TryNWParametersIterateProhibitedInterfaces(parameters NWParameters, iterate_block NWParametersIterateInterfacesBlock) error {
 	if _nWParametersIterateProhibitedInterfaces == nil {
 		return symbolCallError("nw_parameters_iterate_prohibited_interfaces", "10.14", _nWParametersIterateProhibitedInterfacesErr)
 	}
@@ -5237,9 +6462,12 @@ func tryNWParametersIterateProhibitedInterfaces(parameters NWParameters, iterate
 
 // NWParametersIterateProhibitedInterfaces examines the list of prohibited interfaces.
 //
+// It panics if nw_parameters_iterate_prohibited_interfaces is unavailable at run time;
+// use [TryNWParametersIterateProhibitedInterfaces] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_parameters_iterate_prohibited_interfaces(_:_:)
 func NWParametersIterateProhibitedInterfaces(parameters NWParameters, iterate_block NWParametersIterateInterfacesBlock) {
-	if callErr := tryNWParametersIterateProhibitedInterfaces(parameters, iterate_block); callErr != nil {
+	if callErr := TryNWParametersIterateProhibitedInterfaces(parameters, iterate_block); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -5247,7 +6475,9 @@ func NWParametersIterateProhibitedInterfaces(parameters NWParameters, iterate_bl
 var _nWParametersProhibitInterface func(parameters NWParameters, interface_ NWInterface)
 var _nWParametersProhibitInterfaceErr error
 
-func tryNWParametersProhibitInterface(parameters NWParameters, interface_ NWInterface) error {
+// TryNWParametersProhibitInterface is like [NWParametersProhibitInterface] but returns an error
+// instead of panicking if nw_parameters_prohibit_interface is unavailable at run time.
+func TryNWParametersProhibitInterface(parameters NWParameters, interface_ NWInterface) error {
 	if _nWParametersProhibitInterface == nil {
 		return symbolCallError("nw_parameters_prohibit_interface", "10.14", _nWParametersProhibitInterfaceErr)
 	}
@@ -5257,9 +6487,12 @@ func tryNWParametersProhibitInterface(parameters NWParameters, interface_ NWInte
 
 // NWParametersProhibitInterface prevents connections and listeners from using a specific interface.
 //
+// It panics if nw_parameters_prohibit_interface is unavailable at run time;
+// use [TryNWParametersProhibitInterface] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_parameters_prohibit_interface(_:_:)
 func NWParametersProhibitInterface(parameters NWParameters, interface_ NWInterface) {
-	if callErr := tryNWParametersProhibitInterface(parameters, interface_); callErr != nil {
+	if callErr := TryNWParametersProhibitInterface(parameters, interface_); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -5267,7 +6500,9 @@ func NWParametersProhibitInterface(parameters NWParameters, interface_ NWInterfa
 var _nWParametersProhibitInterfaceType func(parameters NWParameters, interface_type NWInterfaceType)
 var _nWParametersProhibitInterfaceTypeErr error
 
-func tryNWParametersProhibitInterfaceType(parameters NWParameters, interface_type NWInterfaceType) error {
+// TryNWParametersProhibitInterfaceType is like [NWParametersProhibitInterfaceType] but returns an error
+// instead of panicking if nw_parameters_prohibit_interface_type is unavailable at run time.
+func TryNWParametersProhibitInterfaceType(parameters NWParameters, interface_type NWInterfaceType) error {
 	if _nWParametersProhibitInterfaceType == nil {
 		return symbolCallError("nw_parameters_prohibit_interface_type", "10.14", _nWParametersProhibitInterfaceTypeErr)
 	}
@@ -5277,9 +6512,12 @@ func tryNWParametersProhibitInterfaceType(parameters NWParameters, interface_typ
 
 // NWParametersProhibitInterfaceType prevents connections, listeners, and browsers from using a specific interface type.
 //
+// It panics if nw_parameters_prohibit_interface_type is unavailable at run time;
+// use [TryNWParametersProhibitInterfaceType] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_parameters_prohibit_interface_type(_:_:)
 func NWParametersProhibitInterfaceType(parameters NWParameters, interface_type NWInterfaceType) {
-	if callErr := tryNWParametersProhibitInterfaceType(parameters, interface_type); callErr != nil {
+	if callErr := TryNWParametersProhibitInterfaceType(parameters, interface_type); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -5287,7 +6525,9 @@ func NWParametersProhibitInterfaceType(parameters NWParameters, interface_type N
 var _nWParametersRequireInterface func(parameters NWParameters, interface_ NWInterface)
 var _nWParametersRequireInterfaceErr error
 
-func tryNWParametersRequireInterface(parameters NWParameters, interface_ NWInterface) error {
+// TryNWParametersRequireInterface is like [NWParametersRequireInterface] but returns an error
+// instead of panicking if nw_parameters_require_interface is unavailable at run time.
+func TryNWParametersRequireInterface(parameters NWParameters, interface_ NWInterface) error {
 	if _nWParametersRequireInterface == nil {
 		return symbolCallError("nw_parameters_require_interface", "10.14", _nWParametersRequireInterfaceErr)
 	}
@@ -5297,9 +6537,12 @@ func tryNWParametersRequireInterface(parameters NWParameters, interface_ NWInter
 
 // NWParametersRequireInterface sets a specific interface to require on connections, listeners, and browsers.
 //
+// It panics if nw_parameters_require_interface is unavailable at run time;
+// use [TryNWParametersRequireInterface] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_parameters_require_interface(_:_:)
 func NWParametersRequireInterface(parameters NWParameters, interface_ NWInterface) {
-	if callErr := tryNWParametersRequireInterface(parameters, interface_); callErr != nil {
+	if callErr := TryNWParametersRequireInterface(parameters, interface_); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -5307,7 +6550,9 @@ func NWParametersRequireInterface(parameters NWParameters, interface_ NWInterfac
 var _nWParametersRequiresDnssecValidation func(parameters NWParameters) bool
 var _nWParametersRequiresDnssecValidationErr error
 
-func tryNWParametersRequiresDnssecValidation(parameters NWParameters) (bool, error) {
+// TryNWParametersRequiresDnssecValidation is like [NWParametersRequiresDnssecValidation] but returns an error
+// instead of panicking if nw_parameters_requires_dnssec_validation is unavailable at run time.
+func TryNWParametersRequiresDnssecValidation(parameters NWParameters) (bool, error) {
 	if _nWParametersRequiresDnssecValidation == nil {
 		return false, symbolCallError("nw_parameters_requires_dnssec_validation", "13.0", _nWParametersRequiresDnssecValidationErr)
 	}
@@ -5316,9 +6561,12 @@ func tryNWParametersRequiresDnssecValidation(parameters NWParameters) (bool, err
 
 // NWParametersRequiresDnssecValidation checks whether a connection requires DNSSEC validation when resolving endpoints.
 //
+// It panics if nw_parameters_requires_dnssec_validation is unavailable at run time;
+// use [TryNWParametersRequiresDnssecValidation] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_parameters_requires_dnssec_validation(_:)
 func NWParametersRequiresDnssecValidation(parameters NWParameters) bool {
-	result, callErr := tryNWParametersRequiresDnssecValidation(parameters)
+	result, callErr := TryNWParametersRequiresDnssecValidation(parameters)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -5328,7 +6576,9 @@ func NWParametersRequiresDnssecValidation(parameters NWParameters) bool {
 var _nWParametersSetAllowUltraConstrained func(parameters NWParameters, allow_ultra_constrained bool)
 var _nWParametersSetAllowUltraConstrainedErr error
 
-func tryNWParametersSetAllowUltraConstrained(parameters NWParameters, allow_ultra_constrained bool) error {
+// TryNWParametersSetAllowUltraConstrained is like [NWParametersSetAllowUltraConstrained] but returns an error
+// instead of panicking if nw_parameters_set_allow_ultra_constrained is unavailable at run time.
+func TryNWParametersSetAllowUltraConstrained(parameters NWParameters, allow_ultra_constrained bool) error {
 	if _nWParametersSetAllowUltraConstrained == nil {
 		return symbolCallError("nw_parameters_set_allow_ultra_constrained", "26.0", _nWParametersSetAllowUltraConstrainedErr)
 	}
@@ -5338,9 +6588,12 @@ func tryNWParametersSetAllowUltraConstrained(parameters NWParameters, allow_ultr
 
 // NWParametersSetAllowUltraConstrained.
 //
+// It panics if nw_parameters_set_allow_ultra_constrained is unavailable at run time;
+// use [TryNWParametersSetAllowUltraConstrained] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_parameters_set_allow_ultra_constrained(_:_:)
 func NWParametersSetAllowUltraConstrained(parameters NWParameters, allow_ultra_constrained bool) {
-	if callErr := tryNWParametersSetAllowUltraConstrained(parameters, allow_ultra_constrained); callErr != nil {
+	if callErr := TryNWParametersSetAllowUltraConstrained(parameters, allow_ultra_constrained); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -5348,7 +6601,9 @@ func NWParametersSetAllowUltraConstrained(parameters NWParameters, allow_ultra_c
 var _nWParametersSetAttribution func(parameters NWParameters, attribution NWParametersAttribution)
 var _nWParametersSetAttributionErr error
 
-func tryNWParametersSetAttribution(parameters NWParameters, attribution NWParametersAttribution) error {
+// TryNWParametersSetAttribution is like [NWParametersSetAttribution] but returns an error
+// instead of panicking if nw_parameters_set_attribution is unavailable at run time.
+func TryNWParametersSetAttribution(parameters NWParameters, attribution NWParametersAttribution) error {
 	if _nWParametersSetAttribution == nil {
 		return symbolCallError("nw_parameters_set_attribution", "12.0", _nWParametersSetAttributionErr)
 	}
@@ -5358,9 +6613,12 @@ func tryNWParametersSetAttribution(parameters NWParameters, attribution NWParame
 
 // NWParametersSetAttribution sets a flag that indicates whether the network request originates from the developer or the user.
 //
+// It panics if nw_parameters_set_attribution is unavailable at run time;
+// use [TryNWParametersSetAttribution] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_parameters_set_attribution(_:_:)
 func NWParametersSetAttribution(parameters NWParameters, attribution NWParametersAttribution) {
-	if callErr := tryNWParametersSetAttribution(parameters, attribution); callErr != nil {
+	if callErr := TryNWParametersSetAttribution(parameters, attribution); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -5368,7 +6626,9 @@ func NWParametersSetAttribution(parameters NWParameters, attribution NWParameter
 var _nWParametersSetExpiredDnsBehavior func(parameters NWParameters, expired_dns_behavior NWParametersExpiredDnsBehavior)
 var _nWParametersSetExpiredDnsBehaviorErr error
 
-func tryNWParametersSetExpiredDnsBehavior(parameters NWParameters, expired_dns_behavior NWParametersExpiredDnsBehavior) error {
+// TryNWParametersSetExpiredDnsBehavior is like [NWParametersSetExpiredDnsBehavior] but returns an error
+// instead of panicking if nw_parameters_set_expired_dns_behavior is unavailable at run time.
+func TryNWParametersSetExpiredDnsBehavior(parameters NWParameters, expired_dns_behavior NWParametersExpiredDnsBehavior) error {
 	if _nWParametersSetExpiredDnsBehavior == nil {
 		return symbolCallError("nw_parameters_set_expired_dns_behavior", "10.14", _nWParametersSetExpiredDnsBehaviorErr)
 	}
@@ -5378,9 +6638,12 @@ func tryNWParametersSetExpiredDnsBehavior(parameters NWParameters, expired_dns_b
 
 // NWParametersSetExpiredDnsBehavior sets the behavior for how expired DNS answers should be used.
 //
+// It panics if nw_parameters_set_expired_dns_behavior is unavailable at run time;
+// use [TryNWParametersSetExpiredDnsBehavior] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_parameters_set_expired_dns_behavior(_:_:)
 func NWParametersSetExpiredDnsBehavior(parameters NWParameters, expired_dns_behavior NWParametersExpiredDnsBehavior) {
-	if callErr := tryNWParametersSetExpiredDnsBehavior(parameters, expired_dns_behavior); callErr != nil {
+	if callErr := TryNWParametersSetExpiredDnsBehavior(parameters, expired_dns_behavior); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -5388,7 +6651,9 @@ func NWParametersSetExpiredDnsBehavior(parameters NWParameters, expired_dns_beha
 var _nWParametersSetFastOpenEnabled func(parameters NWParameters, fast_open_enabled bool)
 var _nWParametersSetFastOpenEnabledErr error
 
-func tryNWParametersSetFastOpenEnabled(parameters NWParameters, fast_open_enabled bool) error {
+// TryNWParametersSetFastOpenEnabled is like [NWParametersSetFastOpenEnabled] but returns an error
+// instead of panicking if nw_parameters_set_fast_open_enabled is unavailable at run time.
+func TryNWParametersSetFastOpenEnabled(parameters NWParameters, fast_open_enabled bool) error {
 	if _nWParametersSetFastOpenEnabled == nil {
 		return symbolCallError("nw_parameters_set_fast_open_enabled", "10.14", _nWParametersSetFastOpenEnabledErr)
 	}
@@ -5398,9 +6663,12 @@ func tryNWParametersSetFastOpenEnabled(parameters NWParameters, fast_open_enable
 
 // NWParametersSetFastOpenEnabled enables sending application data with protocol handshakes.
 //
+// It panics if nw_parameters_set_fast_open_enabled is unavailable at run time;
+// use [TryNWParametersSetFastOpenEnabled] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_parameters_set_fast_open_enabled(_:_:)
 func NWParametersSetFastOpenEnabled(parameters NWParameters, fast_open_enabled bool) {
-	if callErr := tryNWParametersSetFastOpenEnabled(parameters, fast_open_enabled); callErr != nil {
+	if callErr := TryNWParametersSetFastOpenEnabled(parameters, fast_open_enabled); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -5408,7 +6676,9 @@ func NWParametersSetFastOpenEnabled(parameters NWParameters, fast_open_enabled b
 var _nWParametersSetIncludePeerToPeer func(parameters NWParameters, include_peer_to_peer bool)
 var _nWParametersSetIncludePeerToPeerErr error
 
-func tryNWParametersSetIncludePeerToPeer(parameters NWParameters, include_peer_to_peer bool) error {
+// TryNWParametersSetIncludePeerToPeer is like [NWParametersSetIncludePeerToPeer] but returns an error
+// instead of panicking if nw_parameters_set_include_peer_to_peer is unavailable at run time.
+func TryNWParametersSetIncludePeerToPeer(parameters NWParameters, include_peer_to_peer bool) error {
 	if _nWParametersSetIncludePeerToPeer == nil {
 		return symbolCallError("nw_parameters_set_include_peer_to_peer", "10.14", _nWParametersSetIncludePeerToPeerErr)
 	}
@@ -5418,9 +6688,12 @@ func tryNWParametersSetIncludePeerToPeer(parameters NWParameters, include_peer_t
 
 // NWParametersSetIncludePeerToPeer enables peer-to-peer link technologies for connections and listeners.
 //
+// It panics if nw_parameters_set_include_peer_to_peer is unavailable at run time;
+// use [TryNWParametersSetIncludePeerToPeer] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_parameters_set_include_peer_to_peer(_:_:)
 func NWParametersSetIncludePeerToPeer(parameters NWParameters, include_peer_to_peer bool) {
-	if callErr := tryNWParametersSetIncludePeerToPeer(parameters, include_peer_to_peer); callErr != nil {
+	if callErr := TryNWParametersSetIncludePeerToPeer(parameters, include_peer_to_peer); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -5428,7 +6701,9 @@ func NWParametersSetIncludePeerToPeer(parameters NWParameters, include_peer_to_p
 var _nWParametersSetLocalEndpoint func(parameters NWParameters, local_endpoint NWEndpoint)
 var _nWParametersSetLocalEndpointErr error
 
-func tryNWParametersSetLocalEndpoint(parameters NWParameters, local_endpoint NWEndpoint) error {
+// TryNWParametersSetLocalEndpoint is like [NWParametersSetLocalEndpoint] but returns an error
+// instead of panicking if nw_parameters_set_local_endpoint is unavailable at run time.
+func TryNWParametersSetLocalEndpoint(parameters NWParameters, local_endpoint NWEndpoint) error {
 	if _nWParametersSetLocalEndpoint == nil {
 		return symbolCallError("nw_parameters_set_local_endpoint", "10.14", _nWParametersSetLocalEndpointErr)
 	}
@@ -5438,9 +6713,12 @@ func tryNWParametersSetLocalEndpoint(parameters NWParameters, local_endpoint NWE
 
 // NWParametersSetLocalEndpoint sets a specific local IP address and port to use for connections and listeners.
 //
+// It panics if nw_parameters_set_local_endpoint is unavailable at run time;
+// use [TryNWParametersSetLocalEndpoint] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_parameters_set_local_endpoint(_:_:)
 func NWParametersSetLocalEndpoint(parameters NWParameters, local_endpoint NWEndpoint) {
-	if callErr := tryNWParametersSetLocalEndpoint(parameters, local_endpoint); callErr != nil {
+	if callErr := TryNWParametersSetLocalEndpoint(parameters, local_endpoint); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -5448,7 +6726,9 @@ func NWParametersSetLocalEndpoint(parameters NWParameters, local_endpoint NWEndp
 var _nWParametersSetLocalOnly func(parameters NWParameters, local_only bool)
 var _nWParametersSetLocalOnlyErr error
 
-func tryNWParametersSetLocalOnly(parameters NWParameters, local_only bool) error {
+// TryNWParametersSetLocalOnly is like [NWParametersSetLocalOnly] but returns an error
+// instead of panicking if nw_parameters_set_local_only is unavailable at run time.
+func TryNWParametersSetLocalOnly(parameters NWParameters, local_only bool) error {
 	if _nWParametersSetLocalOnly == nil {
 		return symbolCallError("nw_parameters_set_local_only", "10.14", _nWParametersSetLocalOnlyErr)
 	}
@@ -5458,9 +6738,12 @@ func tryNWParametersSetLocalOnly(parameters NWParameters, local_only bool) error
 
 // NWParametersSetLocalOnly restricts listeners to only accepting connections from the local link.
 //
+// It panics if nw_parameters_set_local_only is unavailable at run time;
+// use [TryNWParametersSetLocalOnly] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_parameters_set_local_only(_:_:)
 func NWParametersSetLocalOnly(parameters NWParameters, local_only bool) {
-	if callErr := tryNWParametersSetLocalOnly(parameters, local_only); callErr != nil {
+	if callErr := TryNWParametersSetLocalOnly(parameters, local_only); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -5468,7 +6751,9 @@ func NWParametersSetLocalOnly(parameters NWParameters, local_only bool) {
 var _nWParametersSetMultipathService func(parameters NWParameters, multipath_service NWMultipathService)
 var _nWParametersSetMultipathServiceErr error
 
-func tryNWParametersSetMultipathService(parameters NWParameters, multipath_service NWMultipathService) error {
+// TryNWParametersSetMultipathService is like [NWParametersSetMultipathService] but returns an error
+// instead of panicking if nw_parameters_set_multipath_service is unavailable at run time.
+func TryNWParametersSetMultipathService(parameters NWParameters, multipath_service NWMultipathService) error {
 	if _nWParametersSetMultipathService == nil {
 		return symbolCallError("nw_parameters_set_multipath_service", "10.14", _nWParametersSetMultipathServiceErr)
 	}
@@ -5478,9 +6763,12 @@ func tryNWParametersSetMultipathService(parameters NWParameters, multipath_servi
 
 // NWParametersSetMultipathService enables multipath protocols to allow connections to use multiple interfaces.
 //
+// It panics if nw_parameters_set_multipath_service is unavailable at run time;
+// use [TryNWParametersSetMultipathService] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_parameters_set_multipath_service(_:_:)
 func NWParametersSetMultipathService(parameters NWParameters, multipath_service NWMultipathService) {
-	if callErr := tryNWParametersSetMultipathService(parameters, multipath_service); callErr != nil {
+	if callErr := TryNWParametersSetMultipathService(parameters, multipath_service); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -5488,7 +6776,9 @@ func NWParametersSetMultipathService(parameters NWParameters, multipath_service 
 var _nWParametersSetPreferNoProxy func(parameters NWParameters, prefer_no_proxy bool)
 var _nWParametersSetPreferNoProxyErr error
 
-func tryNWParametersSetPreferNoProxy(parameters NWParameters, prefer_no_proxy bool) error {
+// TryNWParametersSetPreferNoProxy is like [NWParametersSetPreferNoProxy] but returns an error
+// instead of panicking if nw_parameters_set_prefer_no_proxy is unavailable at run time.
+func TryNWParametersSetPreferNoProxy(parameters NWParameters, prefer_no_proxy bool) error {
 	if _nWParametersSetPreferNoProxy == nil {
 		return symbolCallError("nw_parameters_set_prefer_no_proxy", "10.14", _nWParametersSetPreferNoProxyErr)
 	}
@@ -5498,9 +6788,12 @@ func tryNWParametersSetPreferNoProxy(parameters NWParameters, prefer_no_proxy bo
 
 // NWParametersSetPreferNoProxy sets a Boolean that indicates that connections should ignore proxies when they are enabled on the system.
 //
+// It panics if nw_parameters_set_prefer_no_proxy is unavailable at run time;
+// use [TryNWParametersSetPreferNoProxy] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_parameters_set_prefer_no_proxy(_:_:)
 func NWParametersSetPreferNoProxy(parameters NWParameters, prefer_no_proxy bool) {
-	if callErr := tryNWParametersSetPreferNoProxy(parameters, prefer_no_proxy); callErr != nil {
+	if callErr := TryNWParametersSetPreferNoProxy(parameters, prefer_no_proxy); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -5508,7 +6801,9 @@ func NWParametersSetPreferNoProxy(parameters NWParameters, prefer_no_proxy bool)
 var _nWParametersSetPrivacyContext func(parameters NWParameters, privacy_context NWPrivacyContext)
 var _nWParametersSetPrivacyContextErr error
 
-func tryNWParametersSetPrivacyContext(parameters NWParameters, privacy_context NWPrivacyContext) error {
+// TryNWParametersSetPrivacyContext is like [NWParametersSetPrivacyContext] but returns an error
+// instead of panicking if nw_parameters_set_privacy_context is unavailable at run time.
+func TryNWParametersSetPrivacyContext(parameters NWParameters, privacy_context NWPrivacyContext) error {
 	if _nWParametersSetPrivacyContext == nil {
 		return symbolCallError("nw_parameters_set_privacy_context", "11.0", _nWParametersSetPrivacyContextErr)
 	}
@@ -5518,9 +6813,12 @@ func tryNWParametersSetPrivacyContext(parameters NWParameters, privacy_context N
 
 // NWParametersSetPrivacyContext associates a privacy context with any connections or listeners that use the parameters.
 //
+// It panics if nw_parameters_set_privacy_context is unavailable at run time;
+// use [TryNWParametersSetPrivacyContext] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_parameters_set_privacy_context(_:_:)
 func NWParametersSetPrivacyContext(parameters NWParameters, privacy_context NWPrivacyContext) {
-	if callErr := tryNWParametersSetPrivacyContext(parameters, privacy_context); callErr != nil {
+	if callErr := TryNWParametersSetPrivacyContext(parameters, privacy_context); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -5528,7 +6826,9 @@ func NWParametersSetPrivacyContext(parameters NWParameters, privacy_context NWPr
 var _nWParametersSetProhibitConstrained func(parameters NWParameters, prohibit_constrained bool)
 var _nWParametersSetProhibitConstrainedErr error
 
-func tryNWParametersSetProhibitConstrained(parameters NWParameters, prohibit_constrained bool) error {
+// TryNWParametersSetProhibitConstrained is like [NWParametersSetProhibitConstrained] but returns an error
+// instead of panicking if nw_parameters_set_prohibit_constrained is unavailable at run time.
+func TryNWParametersSetProhibitConstrained(parameters NWParameters, prohibit_constrained bool) error {
 	if _nWParametersSetProhibitConstrained == nil {
 		return symbolCallError("nw_parameters_set_prohibit_constrained", "10.15", _nWParametersSetProhibitConstrainedErr)
 	}
@@ -5538,9 +6838,12 @@ func tryNWParametersSetProhibitConstrained(parameters NWParameters, prohibit_con
 
 // NWParametersSetProhibitConstrained prevents connections, listeners, and browsers from using network paths marked as constrained by Low Data Mode.
 //
+// It panics if nw_parameters_set_prohibit_constrained is unavailable at run time;
+// use [TryNWParametersSetProhibitConstrained] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_parameters_set_prohibit_constrained(_:_:)
 func NWParametersSetProhibitConstrained(parameters NWParameters, prohibit_constrained bool) {
-	if callErr := tryNWParametersSetProhibitConstrained(parameters, prohibit_constrained); callErr != nil {
+	if callErr := TryNWParametersSetProhibitConstrained(parameters, prohibit_constrained); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -5548,7 +6851,9 @@ func NWParametersSetProhibitConstrained(parameters NWParameters, prohibit_constr
 var _nWParametersSetProhibitExpensive func(parameters NWParameters, prohibit_expensive bool)
 var _nWParametersSetProhibitExpensiveErr error
 
-func tryNWParametersSetProhibitExpensive(parameters NWParameters, prohibit_expensive bool) error {
+// TryNWParametersSetProhibitExpensive is like [NWParametersSetProhibitExpensive] but returns an error
+// instead of panicking if nw_parameters_set_prohibit_expensive is unavailable at run time.
+func TryNWParametersSetProhibitExpensive(parameters NWParameters, prohibit_expensive bool) error {
 	if _nWParametersSetProhibitExpensive == nil {
 		return symbolCallError("nw_parameters_set_prohibit_expensive", "10.14", _nWParametersSetProhibitExpensiveErr)
 	}
@@ -5558,9 +6863,12 @@ func tryNWParametersSetProhibitExpensive(parameters NWParameters, prohibit_expen
 
 // NWParametersSetProhibitExpensive prevents connections, listeners, and browsers from using network paths marked as expensive.
 //
+// It panics if nw_parameters_set_prohibit_expensive is unavailable at run time;
+// use [TryNWParametersSetProhibitExpensive] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_parameters_set_prohibit_expensive(_:_:)
 func NWParametersSetProhibitExpensive(parameters NWParameters, prohibit_expensive bool) {
-	if callErr := tryNWParametersSetProhibitExpensive(parameters, prohibit_expensive); callErr != nil {
+	if callErr := TryNWParametersSetProhibitExpensive(parameters, prohibit_expensive); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -5568,7 +6876,9 @@ func NWParametersSetProhibitExpensive(parameters NWParameters, prohibit_expensiv
 var _nWParametersSetRequiredInterfaceType func(parameters NWParameters, interface_type NWInterfaceType)
 var _nWParametersSetRequiredInterfaceTypeErr error
 
-func tryNWParametersSetRequiredInterfaceType(parameters NWParameters, interface_type NWInterfaceType) error {
+// TryNWParametersSetRequiredInterfaceType is like [NWParametersSetRequiredInterfaceType] but returns an error
+// instead of panicking if nw_parameters_set_required_interface_type is unavailable at run time.
+func TryNWParametersSetRequiredInterfaceType(parameters NWParameters, interface_type NWInterfaceType) error {
 	if _nWParametersSetRequiredInterfaceType == nil {
 		return symbolCallError("nw_parameters_set_required_interface_type", "10.14", _nWParametersSetRequiredInterfaceTypeErr)
 	}
@@ -5578,9 +6888,12 @@ func tryNWParametersSetRequiredInterfaceType(parameters NWParameters, interface_
 
 // NWParametersSetRequiredInterfaceType sets an interface type to require on connections and listeners.
 //
+// It panics if nw_parameters_set_required_interface_type is unavailable at run time;
+// use [TryNWParametersSetRequiredInterfaceType] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_parameters_set_required_interface_type(_:_:)
 func NWParametersSetRequiredInterfaceType(parameters NWParameters, interface_type NWInterfaceType) {
-	if callErr := tryNWParametersSetRequiredInterfaceType(parameters, interface_type); callErr != nil {
+	if callErr := TryNWParametersSetRequiredInterfaceType(parameters, interface_type); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -5588,7 +6901,9 @@ func NWParametersSetRequiredInterfaceType(parameters NWParameters, interface_typ
 var _nWParametersSetRequiresDnssecValidation func(parameters NWParameters, requires_dnssec_validation bool)
 var _nWParametersSetRequiresDnssecValidationErr error
 
-func tryNWParametersSetRequiresDnssecValidation(parameters NWParameters, requires_dnssec_validation bool) error {
+// TryNWParametersSetRequiresDnssecValidation is like [NWParametersSetRequiresDnssecValidation] but returns an error
+// instead of panicking if nw_parameters_set_requires_dnssec_validation is unavailable at run time.
+func TryNWParametersSetRequiresDnssecValidation(parameters NWParameters, requires_dnssec_validation bool) error {
 	if _nWParametersSetRequiresDnssecValidation == nil {
 		return symbolCallError("nw_parameters_set_requires_dnssec_validation", "13.0", _nWParametersSetRequiresDnssecValidationErr)
 	}
@@ -5598,9 +6913,12 @@ func tryNWParametersSetRequiresDnssecValidation(parameters NWParameters, require
 
 // NWParametersSetRequiresDnssecValidation determines whether a connection requires DNSSEC validation when resolving endpoints.
 //
+// It panics if nw_parameters_set_requires_dnssec_validation is unavailable at run time;
+// use [TryNWParametersSetRequiresDnssecValidation] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_parameters_set_requires_dnssec_validation(_:_:)
 func NWParametersSetRequiresDnssecValidation(parameters NWParameters, requires_dnssec_validation bool) {
-	if callErr := tryNWParametersSetRequiresDnssecValidation(parameters, requires_dnssec_validation); callErr != nil {
+	if callErr := TryNWParametersSetRequiresDnssecValidation(parameters, requires_dnssec_validation); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -5608,7 +6926,9 @@ func NWParametersSetRequiresDnssecValidation(parameters NWParameters, requires_d
 var _nWParametersSetReuseLocalAddress func(parameters NWParameters, reuse_local_address bool)
 var _nWParametersSetReuseLocalAddressErr error
 
-func tryNWParametersSetReuseLocalAddress(parameters NWParameters, reuse_local_address bool) error {
+// TryNWParametersSetReuseLocalAddress is like [NWParametersSetReuseLocalAddress] but returns an error
+// instead of panicking if nw_parameters_set_reuse_local_address is unavailable at run time.
+func TryNWParametersSetReuseLocalAddress(parameters NWParameters, reuse_local_address bool) error {
 	if _nWParametersSetReuseLocalAddress == nil {
 		return symbolCallError("nw_parameters_set_reuse_local_address", "10.14", _nWParametersSetReuseLocalAddressErr)
 	}
@@ -5618,9 +6938,12 @@ func tryNWParametersSetReuseLocalAddress(parameters NWParameters, reuse_local_ad
 
 // NWParametersSetReuseLocalAddress allows reusing local addresses and ports across connections.
 //
+// It panics if nw_parameters_set_reuse_local_address is unavailable at run time;
+// use [TryNWParametersSetReuseLocalAddress] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_parameters_set_reuse_local_address(_:_:)
 func NWParametersSetReuseLocalAddress(parameters NWParameters, reuse_local_address bool) {
-	if callErr := tryNWParametersSetReuseLocalAddress(parameters, reuse_local_address); callErr != nil {
+	if callErr := TryNWParametersSetReuseLocalAddress(parameters, reuse_local_address); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -5628,7 +6951,9 @@ func NWParametersSetReuseLocalAddress(parameters NWParameters, reuse_local_addre
 var _nWParametersSetServiceClass func(parameters NWParameters, service_class NWServiceClass)
 var _nWParametersSetServiceClassErr error
 
-func tryNWParametersSetServiceClass(parameters NWParameters, service_class NWServiceClass) error {
+// TryNWParametersSetServiceClass is like [NWParametersSetServiceClass] but returns an error
+// instead of panicking if nw_parameters_set_service_class is unavailable at run time.
+func TryNWParametersSetServiceClass(parameters NWParameters, service_class NWServiceClass) error {
 	if _nWParametersSetServiceClass == nil {
 		return symbolCallError("nw_parameters_set_service_class", "10.14", _nWParametersSetServiceClassErr)
 	}
@@ -5638,9 +6963,12 @@ func tryNWParametersSetServiceClass(parameters NWParameters, service_class NWSer
 
 // NWParametersSetServiceClass sets a level of service quality to use for connections.
 //
+// It panics if nw_parameters_set_service_class is unavailable at run time;
+// use [TryNWParametersSetServiceClass] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_parameters_set_service_class(_:_:)
 func NWParametersSetServiceClass(parameters NWParameters, service_class NWServiceClass) {
-	if callErr := tryNWParametersSetServiceClass(parameters, service_class); callErr != nil {
+	if callErr := TryNWParametersSetServiceClass(parameters, service_class); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -5648,7 +6976,9 @@ func NWParametersSetServiceClass(parameters NWParameters, service_class NWServic
 var _nWPathCopyEffectiveLocalEndpoint func(path NWPath) NWEndpoint
 var _nWPathCopyEffectiveLocalEndpointErr error
 
-func tryNWPathCopyEffectiveLocalEndpoint(path NWPath) (NWEndpoint, error) {
+// TryNWPathCopyEffectiveLocalEndpoint is like [NWPathCopyEffectiveLocalEndpoint] but returns an error
+// instead of panicking if nw_path_copy_effective_local_endpoint is unavailable at run time.
+func TryNWPathCopyEffectiveLocalEndpoint(path NWPath) (NWEndpoint, error) {
 	if _nWPathCopyEffectiveLocalEndpoint == nil {
 		return NWEndpoint{}, symbolCallError("nw_path_copy_effective_local_endpoint", "10.14", _nWPathCopyEffectiveLocalEndpointErr)
 	}
@@ -5657,9 +6987,12 @@ func tryNWPathCopyEffectiveLocalEndpoint(path NWPath) (NWEndpoint, error) {
 
 // NWPathCopyEffectiveLocalEndpoint accesses the local endpoint in use by a connection’s network path.
 //
+// It panics if nw_path_copy_effective_local_endpoint is unavailable at run time;
+// use [TryNWPathCopyEffectiveLocalEndpoint] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_path_copy_effective_local_endpoint(_:)
 func NWPathCopyEffectiveLocalEndpoint(path NWPath) NWEndpoint {
-	result, callErr := tryNWPathCopyEffectiveLocalEndpoint(path)
+	result, callErr := TryNWPathCopyEffectiveLocalEndpoint(path)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -5669,7 +7002,9 @@ func NWPathCopyEffectiveLocalEndpoint(path NWPath) NWEndpoint {
 var _nWPathCopyEffectiveRemoteEndpoint func(path NWPath) NWEndpoint
 var _nWPathCopyEffectiveRemoteEndpointErr error
 
-func tryNWPathCopyEffectiveRemoteEndpoint(path NWPath) (NWEndpoint, error) {
+// TryNWPathCopyEffectiveRemoteEndpoint is like [NWPathCopyEffectiveRemoteEndpoint] but returns an error
+// instead of panicking if nw_path_copy_effective_remote_endpoint is unavailable at run time.
+func TryNWPathCopyEffectiveRemoteEndpoint(path NWPath) (NWEndpoint, error) {
 	if _nWPathCopyEffectiveRemoteEndpoint == nil {
 		return NWEndpoint{}, symbolCallError("nw_path_copy_effective_remote_endpoint", "10.14", _nWPathCopyEffectiveRemoteEndpointErr)
 	}
@@ -5678,9 +7013,12 @@ func tryNWPathCopyEffectiveRemoteEndpoint(path NWPath) (NWEndpoint, error) {
 
 // NWPathCopyEffectiveRemoteEndpoint accesses the remote endpoint in use by a connection’s network path.
 //
+// It panics if nw_path_copy_effective_remote_endpoint is unavailable at run time;
+// use [TryNWPathCopyEffectiveRemoteEndpoint] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_path_copy_effective_remote_endpoint(_:)
 func NWPathCopyEffectiveRemoteEndpoint(path NWPath) NWEndpoint {
-	result, callErr := tryNWPathCopyEffectiveRemoteEndpoint(path)
+	result, callErr := TryNWPathCopyEffectiveRemoteEndpoint(path)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -5690,11 +7028,13 @@ func NWPathCopyEffectiveRemoteEndpoint(path NWPath) NWEndpoint {
 var _nWPathEnumerateGateways func(path NWPath, enumerate_block unsafe.Pointer)
 var _nWPathEnumerateGatewaysErr error
 
-func tryNWPathEnumerateGateways(path NWPath, enumerate_block NWPathEnumerateGatewaysBlock) error {
+// TryNWPathEnumerateGateways is like [NWPathEnumerateGateways] but returns an error
+// instead of panicking if nw_path_enumerate_gateways is unavailable at run time.
+func TryNWPathEnumerateGateways(path NWPath, enumerate_block NWPathEnumerateGatewaysBlock) error {
 	if _nWPathEnumerateGateways == nil {
 		return symbolCallError("nw_path_enumerate_gateways", "10.15", _nWPathEnumerateGatewaysErr)
 	}
-	_block0Value := objc.NewBlock(func(_ objc.Block, blockArg0 objc.ID) bool { return enumerate_block(NWEndpointFromID(blockArg0)) })
+	_block0Value := objc.NewBlock(func(_ objc.Block, blockArg0 NWEndpoint) bool { return enumerate_block(blockArg0) })
 	defer _block0Value.Release()
 	_block0 := unsafe.Pointer(_block0Value)
 	_nWPathEnumerateGateways(path, _block0)
@@ -5703,9 +7043,12 @@ func tryNWPathEnumerateGateways(path NWPath, enumerate_block NWPathEnumerateGate
 
 // NWPathEnumerateGateways enumerates the list of gateways configured on the interfaces available to a path.
 //
+// It panics if nw_path_enumerate_gateways is unavailable at run time;
+// use [TryNWPathEnumerateGateways] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_path_enumerate_gateways(_:_:)
 func NWPathEnumerateGateways(path NWPath, enumerate_block NWPathEnumerateGatewaysBlock) {
-	if callErr := tryNWPathEnumerateGateways(path, enumerate_block); callErr != nil {
+	if callErr := TryNWPathEnumerateGateways(path, enumerate_block); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -5713,7 +7056,9 @@ func NWPathEnumerateGateways(path NWPath, enumerate_block NWPathEnumerateGateway
 var _nWPathEnumerateInterfaces func(path NWPath, enumerate_block unsafe.Pointer)
 var _nWPathEnumerateInterfacesErr error
 
-func tryNWPathEnumerateInterfaces(path NWPath, enumerate_block NWPathEnumerateInterfacesBlock) error {
+// TryNWPathEnumerateInterfaces is like [NWPathEnumerateInterfaces] but returns an error
+// instead of panicking if nw_path_enumerate_interfaces is unavailable at run time.
+func TryNWPathEnumerateInterfaces(path NWPath, enumerate_block NWPathEnumerateInterfacesBlock) error {
 	if _nWPathEnumerateInterfaces == nil {
 		return symbolCallError("nw_path_enumerate_interfaces", "10.14", _nWPathEnumerateInterfacesErr)
 	}
@@ -5726,9 +7071,12 @@ func tryNWPathEnumerateInterfaces(path NWPath, enumerate_block NWPathEnumerateIn
 
 // NWPathEnumerateInterfaces enumerates the list of all interfaces available to the path, in order of preference.
 //
+// It panics if nw_path_enumerate_interfaces is unavailable at run time;
+// use [TryNWPathEnumerateInterfaces] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_path_enumerate_interfaces(_:_:)
 func NWPathEnumerateInterfaces(path NWPath, enumerate_block NWPathEnumerateInterfacesBlock) {
-	if callErr := tryNWPathEnumerateInterfaces(path, enumerate_block); callErr != nil {
+	if callErr := TryNWPathEnumerateInterfaces(path, enumerate_block); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -5736,7 +7084,9 @@ func NWPathEnumerateInterfaces(path NWPath, enumerate_block NWPathEnumerateInter
 var _nWPathGetLinkQuality func(path NWPath) NWLinkQuality
 var _nWPathGetLinkQualityErr error
 
-func tryNWPathGetLinkQuality(path NWPath) (NWLinkQuality, error) {
+// TryNWPathGetLinkQuality is like [NWPathGetLinkQuality] but returns an error
+// instead of panicking if nw_path_get_link_quality is unavailable at run time.
+func TryNWPathGetLinkQuality(path NWPath) (NWLinkQuality, error) {
 	if _nWPathGetLinkQuality == nil {
 		return *new(NWLinkQuality), symbolCallError("nw_path_get_link_quality", "26.0", _nWPathGetLinkQualityErr)
 	}
@@ -5745,9 +7095,12 @@ func tryNWPathGetLinkQuality(path NWPath) (NWLinkQuality, error) {
 
 // NWPathGetLinkQuality.
 //
+// It panics if nw_path_get_link_quality is unavailable at run time;
+// use [TryNWPathGetLinkQuality] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_path_get_link_quality(_:)
 func NWPathGetLinkQuality(path NWPath) NWLinkQuality {
-	result, callErr := tryNWPathGetLinkQuality(path)
+	result, callErr := TryNWPathGetLinkQuality(path)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -5757,7 +7110,9 @@ func NWPathGetLinkQuality(path NWPath) NWLinkQuality {
 var _nWPathGetStatus func(path NWPath) NWPathStatus
 var _nWPathGetStatusErr error
 
-func tryNWPathGetStatus(path NWPath) (NWPathStatus, error) {
+// TryNWPathGetStatus is like [NWPathGetStatus] but returns an error
+// instead of panicking if nw_path_get_status is unavailable at run time.
+func TryNWPathGetStatus(path NWPath) (NWPathStatus, error) {
 	if _nWPathGetStatus == nil {
 		return *new(NWPathStatus), symbolCallError("nw_path_get_status", "10.14", _nWPathGetStatusErr)
 	}
@@ -5766,9 +7121,12 @@ func tryNWPathGetStatus(path NWPath) (NWPathStatus, error) {
 
 // NWPathGetStatus checks whether a path can be used by connections.
 //
+// It panics if nw_path_get_status is unavailable at run time;
+// use [TryNWPathGetStatus] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_path_get_status(_:)
 func NWPathGetStatus(path NWPath) NWPathStatus {
-	result, callErr := tryNWPathGetStatus(path)
+	result, callErr := TryNWPathGetStatus(path)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -5778,7 +7136,9 @@ func NWPathGetStatus(path NWPath) NWPathStatus {
 var _nWPathGetUnsatisfiedReason func(path NWPath) NWPathUnsatisfiedReason
 var _nWPathGetUnsatisfiedReasonErr error
 
-func tryNWPathGetUnsatisfiedReason(path NWPath) (NWPathUnsatisfiedReason, error) {
+// TryNWPathGetUnsatisfiedReason is like [NWPathGetUnsatisfiedReason] but returns an error
+// instead of panicking if nw_path_get_unsatisfied_reason is unavailable at run time.
+func TryNWPathGetUnsatisfiedReason(path NWPath) (NWPathUnsatisfiedReason, error) {
 	if _nWPathGetUnsatisfiedReason == nil {
 		return *new(NWPathUnsatisfiedReason), symbolCallError("nw_path_get_unsatisfied_reason", "11.0", _nWPathGetUnsatisfiedReasonErr)
 	}
@@ -5787,9 +7147,12 @@ func tryNWPathGetUnsatisfiedReason(path NWPath) (NWPathUnsatisfiedReason, error)
 
 // NWPathGetUnsatisfiedReason.
 //
+// It panics if nw_path_get_unsatisfied_reason is unavailable at run time;
+// use [TryNWPathGetUnsatisfiedReason] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_path_get_unsatisfied_reason(_:)
 func NWPathGetUnsatisfiedReason(path NWPath) NWPathUnsatisfiedReason {
-	result, callErr := tryNWPathGetUnsatisfiedReason(path)
+	result, callErr := TryNWPathGetUnsatisfiedReason(path)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -5799,7 +7162,9 @@ func NWPathGetUnsatisfiedReason(path NWPath) NWPathUnsatisfiedReason {
 var _nWPathHasDns func(path NWPath) bool
 var _nWPathHasDnsErr error
 
-func tryNWPathHasDns(path NWPath) (bool, error) {
+// TryNWPathHasDns is like [NWPathHasDns] but returns an error
+// instead of panicking if nw_path_has_dns is unavailable at run time.
+func TryNWPathHasDns(path NWPath) (bool, error) {
 	if _nWPathHasDns == nil {
 		return false, symbolCallError("nw_path_has_dns", "10.14", _nWPathHasDnsErr)
 	}
@@ -5808,9 +7173,12 @@ func tryNWPathHasDns(path NWPath) (bool, error) {
 
 // NWPathHasDns checks whether the path has a DNS server configured.
 //
+// It panics if nw_path_has_dns is unavailable at run time;
+// use [TryNWPathHasDns] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_path_has_dns(_:)
 func NWPathHasDns(path NWPath) bool {
-	result, callErr := tryNWPathHasDns(path)
+	result, callErr := TryNWPathHasDns(path)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -5820,7 +7188,9 @@ func NWPathHasDns(path NWPath) bool {
 var _nWPathHasIpv4 func(path NWPath) bool
 var _nWPathHasIpv4Err error
 
-func tryNWPathHasIpv4(path NWPath) (bool, error) {
+// TryNWPathHasIpv4 is like [NWPathHasIpv4] but returns an error
+// instead of panicking if nw_path_has_ipv4 is unavailable at run time.
+func TryNWPathHasIpv4(path NWPath) (bool, error) {
 	if _nWPathHasIpv4 == nil {
 		return false, symbolCallError("nw_path_has_ipv4", "10.14", _nWPathHasIpv4Err)
 	}
@@ -5829,9 +7199,12 @@ func tryNWPathHasIpv4(path NWPath) (bool, error) {
 
 // NWPathHasIpv4 checks whether the path can route IPv4 traffic.
 //
+// It panics if nw_path_has_ipv4 is unavailable at run time;
+// use [TryNWPathHasIpv4] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_path_has_ipv4(_:)
 func NWPathHasIpv4(path NWPath) bool {
-	result, callErr := tryNWPathHasIpv4(path)
+	result, callErr := TryNWPathHasIpv4(path)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -5841,7 +7214,9 @@ func NWPathHasIpv4(path NWPath) bool {
 var _nWPathHasIpv6 func(path NWPath) bool
 var _nWPathHasIpv6Err error
 
-func tryNWPathHasIpv6(path NWPath) (bool, error) {
+// TryNWPathHasIpv6 is like [NWPathHasIpv6] but returns an error
+// instead of panicking if nw_path_has_ipv6 is unavailable at run time.
+func TryNWPathHasIpv6(path NWPath) (bool, error) {
 	if _nWPathHasIpv6 == nil {
 		return false, symbolCallError("nw_path_has_ipv6", "10.14", _nWPathHasIpv6Err)
 	}
@@ -5850,9 +7225,12 @@ func tryNWPathHasIpv6(path NWPath) (bool, error) {
 
 // NWPathHasIpv6 checks whether the path can route IPv6 traffic.
 //
+// It panics if nw_path_has_ipv6 is unavailable at run time;
+// use [TryNWPathHasIpv6] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_path_has_ipv6(_:)
 func NWPathHasIpv6(path NWPath) bool {
-	result, callErr := tryNWPathHasIpv6(path)
+	result, callErr := TryNWPathHasIpv6(path)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -5862,7 +7240,9 @@ func NWPathHasIpv6(path NWPath) bool {
 var _nWPathIsConstrained func(path NWPath) bool
 var _nWPathIsConstrainedErr error
 
-func tryNWPathIsConstrained(path NWPath) (bool, error) {
+// TryNWPathIsConstrained is like [NWPathIsConstrained] but returns an error
+// instead of panicking if nw_path_is_constrained is unavailable at run time.
+func TryNWPathIsConstrained(path NWPath) (bool, error) {
 	if _nWPathIsConstrained == nil {
 		return false, symbolCallError("nw_path_is_constrained", "10.15", _nWPathIsConstrainedErr)
 	}
@@ -5871,9 +7251,12 @@ func tryNWPathIsConstrained(path NWPath) (bool, error) {
 
 // NWPathIsConstrained checks whether the path uses an interface in Low Data Mode.
 //
+// It panics if nw_path_is_constrained is unavailable at run time;
+// use [TryNWPathIsConstrained] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_path_is_constrained(_:)
 func NWPathIsConstrained(path NWPath) bool {
-	result, callErr := tryNWPathIsConstrained(path)
+	result, callErr := TryNWPathIsConstrained(path)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -5883,7 +7266,9 @@ func NWPathIsConstrained(path NWPath) bool {
 var _nWPathIsEqual func(path NWPath, other_path NWPath) bool
 var _nWPathIsEqualErr error
 
-func tryNWPathIsEqual(path NWPath, other_path NWPath) (bool, error) {
+// TryNWPathIsEqual is like [NWPathIsEqual] but returns an error
+// instead of panicking if nw_path_is_equal is unavailable at run time.
+func TryNWPathIsEqual(path NWPath, other_path NWPath) (bool, error) {
 	if _nWPathIsEqual == nil {
 		return false, symbolCallError("nw_path_is_equal", "10.14", _nWPathIsEqualErr)
 	}
@@ -5892,9 +7277,12 @@ func tryNWPathIsEqual(path NWPath, other_path NWPath) (bool, error) {
 
 // NWPathIsEqual compares if two paths are identical.
 //
+// It panics if nw_path_is_equal is unavailable at run time;
+// use [TryNWPathIsEqual] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_path_is_equal(_:_:)
 func NWPathIsEqual(path NWPath, other_path NWPath) bool {
-	result, callErr := tryNWPathIsEqual(path, other_path)
+	result, callErr := TryNWPathIsEqual(path, other_path)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -5904,7 +7292,9 @@ func NWPathIsEqual(path NWPath, other_path NWPath) bool {
 var _nWPathIsExpensive func(path NWPath) bool
 var _nWPathIsExpensiveErr error
 
-func tryNWPathIsExpensive(path NWPath) (bool, error) {
+// TryNWPathIsExpensive is like [NWPathIsExpensive] but returns an error
+// instead of panicking if nw_path_is_expensive is unavailable at run time.
+func TryNWPathIsExpensive(path NWPath) (bool, error) {
 	if _nWPathIsExpensive == nil {
 		return false, symbolCallError("nw_path_is_expensive", "10.14", _nWPathIsExpensiveErr)
 	}
@@ -5913,9 +7303,12 @@ func tryNWPathIsExpensive(path NWPath) (bool, error) {
 
 // NWPathIsExpensive checks whether the path uses an interface that is considered expensive, such as Cellular or a Personal Hotspot.
 //
+// It panics if nw_path_is_expensive is unavailable at run time;
+// use [TryNWPathIsExpensive] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_path_is_expensive(_:)
 func NWPathIsExpensive(path NWPath) bool {
-	result, callErr := tryNWPathIsExpensive(path)
+	result, callErr := TryNWPathIsExpensive(path)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -5925,7 +7318,9 @@ func NWPathIsExpensive(path NWPath) bool {
 var _nWPathIsUltraConstrained func(path NWPath) bool
 var _nWPathIsUltraConstrainedErr error
 
-func tryNWPathIsUltraConstrained(path NWPath) (bool, error) {
+// TryNWPathIsUltraConstrained is like [NWPathIsUltraConstrained] but returns an error
+// instead of panicking if nw_path_is_ultra_constrained is unavailable at run time.
+func TryNWPathIsUltraConstrained(path NWPath) (bool, error) {
 	if _nWPathIsUltraConstrained == nil {
 		return false, symbolCallError("nw_path_is_ultra_constrained", "26.0", _nWPathIsUltraConstrainedErr)
 	}
@@ -5934,9 +7329,12 @@ func tryNWPathIsUltraConstrained(path NWPath) (bool, error) {
 
 // NWPathIsUltraConstrained.
 //
+// It panics if nw_path_is_ultra_constrained is unavailable at run time;
+// use [TryNWPathIsUltraConstrained] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_path_is_ultra_constrained(_:)
 func NWPathIsUltraConstrained(path NWPath) bool {
-	result, callErr := tryNWPathIsUltraConstrained(path)
+	result, callErr := TryNWPathIsUltraConstrained(path)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -5946,7 +7344,9 @@ func NWPathIsUltraConstrained(path NWPath) bool {
 var _nWPathMonitorCancel func(monitor NWPathMonitor)
 var _nWPathMonitorCancelErr error
 
-func tryNWPathMonitorCancel(monitor NWPathMonitor) error {
+// TryNWPathMonitorCancel is like [NWPathMonitorCancel] but returns an error
+// instead of panicking if nw_path_monitor_cancel is unavailable at run time.
+func TryNWPathMonitorCancel(monitor NWPathMonitor) error {
 	if _nWPathMonitorCancel == nil {
 		return symbolCallError("nw_path_monitor_cancel", "10.14", _nWPathMonitorCancelErr)
 	}
@@ -5956,9 +7356,12 @@ func tryNWPathMonitorCancel(monitor NWPathMonitor) error {
 
 // NWPathMonitorCancel stops receiving network path updates.
 //
+// It panics if nw_path_monitor_cancel is unavailable at run time;
+// use [TryNWPathMonitorCancel] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_path_monitor_cancel(_:)
 func NWPathMonitorCancel(monitor NWPathMonitor) {
-	if callErr := tryNWPathMonitorCancel(monitor); callErr != nil {
+	if callErr := TryNWPathMonitorCancel(monitor); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -5966,7 +7369,9 @@ func NWPathMonitorCancel(monitor NWPathMonitor) {
 var _nWPathMonitorCreate func() NWPathMonitor
 var _nWPathMonitorCreateErr error
 
-func tryNWPathMonitorCreate() (NWPathMonitor, error) {
+// TryNWPathMonitorCreate is like [NWPathMonitorCreate] but returns an error
+// instead of panicking if nw_path_monitor_create is unavailable at run time.
+func TryNWPathMonitorCreate() (NWPathMonitor, error) {
 	if _nWPathMonitorCreate == nil {
 		return *new(NWPathMonitor), symbolCallError("nw_path_monitor_create", "10.14", _nWPathMonitorCreateErr)
 	}
@@ -5975,9 +7380,12 @@ func tryNWPathMonitorCreate() (NWPathMonitor, error) {
 
 // NWPathMonitorCreate initializes a path monitor to observe all available interface types.
 //
+// It panics if nw_path_monitor_create is unavailable at run time;
+// use [TryNWPathMonitorCreate] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_path_monitor_create()
 func NWPathMonitorCreate() NWPathMonitor {
-	result, callErr := tryNWPathMonitorCreate()
+	result, callErr := TryNWPathMonitorCreate()
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -5987,7 +7395,9 @@ func NWPathMonitorCreate() NWPathMonitor {
 var _nWPathMonitorCreateForEthernetChannel func() NWPathMonitor
 var _nWPathMonitorCreateForEthernetChannelErr error
 
-func tryNWPathMonitorCreateForEthernetChannel() (NWPathMonitor, error) {
+// TryNWPathMonitorCreateForEthernetChannel is like [NWPathMonitorCreateForEthernetChannel] but returns an error
+// instead of panicking if nw_path_monitor_create_for_ethernet_channel is unavailable at run time.
+func TryNWPathMonitorCreateForEthernetChannel() (NWPathMonitor, error) {
 	if _nWPathMonitorCreateForEthernetChannel == nil {
 		return *new(NWPathMonitor), symbolCallError("nw_path_monitor_create_for_ethernet_channel", "13.0", _nWPathMonitorCreateForEthernetChannelErr)
 	}
@@ -5996,9 +7406,12 @@ func tryNWPathMonitorCreateForEthernetChannel() (NWPathMonitor, error) {
 
 // NWPathMonitorCreateForEthernetChannel.
 //
+// It panics if nw_path_monitor_create_for_ethernet_channel is unavailable at run time;
+// use [TryNWPathMonitorCreateForEthernetChannel] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_path_monitor_create_for_ethernet_channel()
 func NWPathMonitorCreateForEthernetChannel() NWPathMonitor {
-	result, callErr := tryNWPathMonitorCreateForEthernetChannel()
+	result, callErr := TryNWPathMonitorCreateForEthernetChannel()
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -6008,7 +7421,9 @@ func NWPathMonitorCreateForEthernetChannel() NWPathMonitor {
 var _nWPathMonitorCreateWithType func(required_interface_type NWInterfaceType) NWPathMonitor
 var _nWPathMonitorCreateWithTypeErr error
 
-func tryNWPathMonitorCreateWithType(required_interface_type NWInterfaceType) (NWPathMonitor, error) {
+// TryNWPathMonitorCreateWithType is like [NWPathMonitorCreateWithType] but returns an error
+// instead of panicking if nw_path_monitor_create_with_type is unavailable at run time.
+func TryNWPathMonitorCreateWithType(required_interface_type NWInterfaceType) (NWPathMonitor, error) {
 	if _nWPathMonitorCreateWithType == nil {
 		return *new(NWPathMonitor), symbolCallError("nw_path_monitor_create_with_type", "10.14", _nWPathMonitorCreateWithTypeErr)
 	}
@@ -6017,9 +7432,12 @@ func tryNWPathMonitorCreateWithType(required_interface_type NWInterfaceType) (NW
 
 // NWPathMonitorCreateWithType initializes a path monitor to observe a specific interface type.
 //
+// It panics if nw_path_monitor_create_with_type is unavailable at run time;
+// use [TryNWPathMonitorCreateWithType] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_path_monitor_create_with_type(_:)
 func NWPathMonitorCreateWithType(required_interface_type NWInterfaceType) NWPathMonitor {
-	result, callErr := tryNWPathMonitorCreateWithType(required_interface_type)
+	result, callErr := TryNWPathMonitorCreateWithType(required_interface_type)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -6029,7 +7447,9 @@ func NWPathMonitorCreateWithType(required_interface_type NWInterfaceType) NWPath
 var _nWPathMonitorProhibitInterfaceType func(monitor NWPathMonitor, interface_type NWInterfaceType)
 var _nWPathMonitorProhibitInterfaceTypeErr error
 
-func tryNWPathMonitorProhibitInterfaceType(monitor NWPathMonitor, interface_type NWInterfaceType) error {
+// TryNWPathMonitorProhibitInterfaceType is like [NWPathMonitorProhibitInterfaceType] but returns an error
+// instead of panicking if nw_path_monitor_prohibit_interface_type is unavailable at run time.
+func TryNWPathMonitorProhibitInterfaceType(monitor NWPathMonitor, interface_type NWInterfaceType) error {
 	if _nWPathMonitorProhibitInterfaceType == nil {
 		return symbolCallError("nw_path_monitor_prohibit_interface_type", "11.0", _nWPathMonitorProhibitInterfaceTypeErr)
 	}
@@ -6039,9 +7459,12 @@ func tryNWPathMonitorProhibitInterfaceType(monitor NWPathMonitor, interface_type
 
 // NWPathMonitorProhibitInterfaceType prohibit a path monitor from using a specific interface type.
 //
+// It panics if nw_path_monitor_prohibit_interface_type is unavailable at run time;
+// use [TryNWPathMonitorProhibitInterfaceType] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_path_monitor_prohibit_interface_type(_:_:)
 func NWPathMonitorProhibitInterfaceType(monitor NWPathMonitor, interface_type NWInterfaceType) {
-	if callErr := tryNWPathMonitorProhibitInterfaceType(monitor, interface_type); callErr != nil {
+	if callErr := TryNWPathMonitorProhibitInterfaceType(monitor, interface_type); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -6049,7 +7472,9 @@ func NWPathMonitorProhibitInterfaceType(monitor NWPathMonitor, interface_type NW
 var _nWPathMonitorSetCancelHandler func(monitor NWPathMonitor, cancel_handler unsafe.Pointer)
 var _nWPathMonitorSetCancelHandlerErr error
 
-func tryNWPathMonitorSetCancelHandler(monitor NWPathMonitor, cancel_handler NWPathMonitorCancelHandler) error {
+// TryNWPathMonitorSetCancelHandler is like [NWPathMonitorSetCancelHandler] but returns an error
+// instead of panicking if nw_path_monitor_set_cancel_handler is unavailable at run time.
+func TryNWPathMonitorSetCancelHandler(monitor NWPathMonitor, cancel_handler NWPathMonitorCancelHandler) error {
 	if _nWPathMonitorSetCancelHandler == nil {
 		return symbolCallError("nw_path_monitor_set_cancel_handler", "10.14", _nWPathMonitorSetCancelHandlerErr)
 	}
@@ -6062,9 +7487,12 @@ func tryNWPathMonitorSetCancelHandler(monitor NWPathMonitor, cancel_handler NWPa
 
 // NWPathMonitorSetCancelHandler sets a handler to determine when a monitor is fully cancelled and will no longer deliver events.
 //
+// It panics if nw_path_monitor_set_cancel_handler is unavailable at run time;
+// use [TryNWPathMonitorSetCancelHandler] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_path_monitor_set_cancel_handler(_:_:)
 func NWPathMonitorSetCancelHandler(monitor NWPathMonitor, cancel_handler NWPathMonitorCancelHandler) {
-	if callErr := tryNWPathMonitorSetCancelHandler(monitor, cancel_handler); callErr != nil {
+	if callErr := TryNWPathMonitorSetCancelHandler(monitor, cancel_handler); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -6072,7 +7500,9 @@ func NWPathMonitorSetCancelHandler(monitor NWPathMonitor, cancel_handler NWPathM
 var _nWPathMonitorSetQueue func(monitor NWPathMonitor, queue uintptr)
 var _nWPathMonitorSetQueueErr error
 
-func tryNWPathMonitorSetQueue(monitor NWPathMonitor, queue dispatch.Queue) error {
+// TryNWPathMonitorSetQueue is like [NWPathMonitorSetQueue] but returns an error
+// instead of panicking if nw_path_monitor_set_queue is unavailable at run time.
+func TryNWPathMonitorSetQueue(monitor NWPathMonitor, queue dispatch.Queue) error {
 	if _nWPathMonitorSetQueue == nil {
 		return symbolCallError("nw_path_monitor_set_queue", "10.14", _nWPathMonitorSetQueueErr)
 	}
@@ -6082,9 +7512,12 @@ func tryNWPathMonitorSetQueue(monitor NWPathMonitor, queue dispatch.Queue) error
 
 // NWPathMonitorSetQueue sets a queue on which to deliver path events.
 //
+// It panics if nw_path_monitor_set_queue is unavailable at run time;
+// use [TryNWPathMonitorSetQueue] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_path_monitor_set_queue(_:_:)
 func NWPathMonitorSetQueue(monitor NWPathMonitor, queue dispatch.Queue) {
-	if callErr := tryNWPathMonitorSetQueue(monitor, queue); callErr != nil {
+	if callErr := TryNWPathMonitorSetQueue(monitor, queue); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -6092,11 +7525,13 @@ func NWPathMonitorSetQueue(monitor NWPathMonitor, queue dispatch.Queue) {
 var _nWPathMonitorSetUpdateHandler func(monitor NWPathMonitor, update_handler unsafe.Pointer)
 var _nWPathMonitorSetUpdateHandlerErr error
 
-func tryNWPathMonitorSetUpdateHandler(monitor NWPathMonitor, update_handler NWPathMonitorUpdateHandler) error {
+// TryNWPathMonitorSetUpdateHandler is like [NWPathMonitorSetUpdateHandler] but returns an error
+// instead of panicking if nw_path_monitor_set_update_handler is unavailable at run time.
+func TryNWPathMonitorSetUpdateHandler(monitor NWPathMonitor, update_handler NWPathMonitorUpdateHandler) error {
 	if _nWPathMonitorSetUpdateHandler == nil {
 		return symbolCallError("nw_path_monitor_set_update_handler", "10.14", _nWPathMonitorSetUpdateHandlerErr)
 	}
-	_block0Value := objc.NewBlock(func(_ objc.Block, blockArg0 objc.ID) { update_handler(NWPathFromID(blockArg0)) })
+	_block0Value := objc.NewBlock(func(_ objc.Block, blockArg0 NWPath) { update_handler(blockArg0) })
 	retainNetworkAsyncBlock(monitor.ID, "nw_path_monitor_set_update_handler:0", _block0Value)
 	_block0 := unsafe.Pointer(_block0Value)
 	_nWPathMonitorSetUpdateHandler(monitor, _block0)
@@ -6105,9 +7540,12 @@ func tryNWPathMonitorSetUpdateHandler(monitor NWPathMonitor, update_handler NWPa
 
 // NWPathMonitorSetUpdateHandler sets a handler to receive network path updates.
 //
+// It panics if nw_path_monitor_set_update_handler is unavailable at run time;
+// use [TryNWPathMonitorSetUpdateHandler] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_path_monitor_set_update_handler(_:_:)
 func NWPathMonitorSetUpdateHandler(monitor NWPathMonitor, update_handler NWPathMonitorUpdateHandler) {
-	if callErr := tryNWPathMonitorSetUpdateHandler(monitor, update_handler); callErr != nil {
+	if callErr := TryNWPathMonitorSetUpdateHandler(monitor, update_handler); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -6115,7 +7553,9 @@ func NWPathMonitorSetUpdateHandler(monitor NWPathMonitor, update_handler NWPathM
 var _nWPathMonitorStart func(monitor NWPathMonitor)
 var _nWPathMonitorStartErr error
 
-func tryNWPathMonitorStart(monitor NWPathMonitor) error {
+// TryNWPathMonitorStart is like [NWPathMonitorStart] but returns an error
+// instead of panicking if nw_path_monitor_start is unavailable at run time.
+func TryNWPathMonitorStart(monitor NWPathMonitor) error {
 	if _nWPathMonitorStart == nil {
 		return symbolCallError("nw_path_monitor_start", "10.14", _nWPathMonitorStartErr)
 	}
@@ -6125,9 +7565,12 @@ func tryNWPathMonitorStart(monitor NWPathMonitor) error {
 
 // NWPathMonitorStart starts monitoring path changes.
 //
+// It panics if nw_path_monitor_start is unavailable at run time;
+// use [TryNWPathMonitorStart] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_path_monitor_start(_:)
 func NWPathMonitorStart(monitor NWPathMonitor) {
-	if callErr := tryNWPathMonitorStart(monitor); callErr != nil {
+	if callErr := TryNWPathMonitorStart(monitor); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -6135,7 +7578,9 @@ func NWPathMonitorStart(monitor NWPathMonitor) {
 var _nWPathUsesInterfaceType func(path NWPath, interface_type NWInterfaceType) bool
 var _nWPathUsesInterfaceTypeErr error
 
-func tryNWPathUsesInterfaceType(path NWPath, interface_type NWInterfaceType) (bool, error) {
+// TryNWPathUsesInterfaceType is like [NWPathUsesInterfaceType] but returns an error
+// instead of panicking if nw_path_uses_interface_type is unavailable at run time.
+func TryNWPathUsesInterfaceType(path NWPath, interface_type NWInterfaceType) (bool, error) {
 	if _nWPathUsesInterfaceType == nil {
 		return false, symbolCallError("nw_path_uses_interface_type", "10.14", _nWPathUsesInterfaceTypeErr)
 	}
@@ -6144,9 +7589,12 @@ func tryNWPathUsesInterfaceType(path NWPath, interface_type NWInterfaceType) (bo
 
 // NWPathUsesInterfaceType checks if connections using the path may send traffic over a specific interface type.
 //
+// It panics if nw_path_uses_interface_type is unavailable at run time;
+// use [TryNWPathUsesInterfaceType] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_path_uses_interface_type(_:_:)
 func NWPathUsesInterfaceType(path NWPath, interface_type NWInterfaceType) bool {
-	result, callErr := tryNWPathUsesInterfaceType(path, interface_type)
+	result, callErr := TryNWPathUsesInterfaceType(path, interface_type)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -6156,7 +7604,9 @@ func NWPathUsesInterfaceType(path NWPath, interface_type NWInterfaceType) bool {
 var _nWPrivacyContextAddProxy func(privacy_context NWPrivacyContext, proxy_config NWProxyConfig)
 var _nWPrivacyContextAddProxyErr error
 
-func tryNWPrivacyContextAddProxy(privacy_context NWPrivacyContext, proxy_config NWProxyConfig) error {
+// TryNWPrivacyContextAddProxy is like [NWPrivacyContextAddProxy] but returns an error
+// instead of panicking if nw_privacy_context_add_proxy is unavailable at run time.
+func TryNWPrivacyContextAddProxy(privacy_context NWPrivacyContext, proxy_config NWProxyConfig) error {
 	if _nWPrivacyContextAddProxy == nil {
 		return symbolCallError("nw_privacy_context_add_proxy", "14.0", _nWPrivacyContextAddProxyErr)
 	}
@@ -6166,9 +7616,12 @@ func tryNWPrivacyContextAddProxy(privacy_context NWPrivacyContext, proxy_config 
 
 // NWPrivacyContextAddProxy applies a proxy configuration to all connections associated with this context.
 //
+// It panics if nw_privacy_context_add_proxy is unavailable at run time;
+// use [TryNWPrivacyContextAddProxy] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_privacy_context_add_proxy(_:_:)
 func NWPrivacyContextAddProxy(privacy_context NWPrivacyContext, proxy_config NWProxyConfig) {
-	if callErr := tryNWPrivacyContextAddProxy(privacy_context, proxy_config); callErr != nil {
+	if callErr := TryNWPrivacyContextAddProxy(privacy_context, proxy_config); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -6176,7 +7629,9 @@ func NWPrivacyContextAddProxy(privacy_context NWPrivacyContext, proxy_config NWP
 var _nWPrivacyContextClearProxies func(privacy_context NWPrivacyContext)
 var _nWPrivacyContextClearProxiesErr error
 
-func tryNWPrivacyContextClearProxies(privacy_context NWPrivacyContext) error {
+// TryNWPrivacyContextClearProxies is like [NWPrivacyContextClearProxies] but returns an error
+// instead of panicking if nw_privacy_context_clear_proxies is unavailable at run time.
+func TryNWPrivacyContextClearProxies(privacy_context NWPrivacyContext) error {
 	if _nWPrivacyContextClearProxies == nil {
 		return symbolCallError("nw_privacy_context_clear_proxies", "14.0", _nWPrivacyContextClearProxiesErr)
 	}
@@ -6186,9 +7641,12 @@ func tryNWPrivacyContextClearProxies(privacy_context NWPrivacyContext) error {
 
 // NWPrivacyContextClearProxies clears out any proxies added using nw_privacy_context_add_proxy(_:_:)
 //
+// It panics if nw_privacy_context_clear_proxies is unavailable at run time;
+// use [TryNWPrivacyContextClearProxies] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_privacy_context_clear_proxies(_:)
 func NWPrivacyContextClearProxies(privacy_context NWPrivacyContext) {
-	if callErr := tryNWPrivacyContextClearProxies(privacy_context); callErr != nil {
+	if callErr := TryNWPrivacyContextClearProxies(privacy_context); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -6196,7 +7654,9 @@ func NWPrivacyContextClearProxies(privacy_context NWPrivacyContext) {
 var _nWPrivacyContextCreate func(description string) NWPrivacyContext
 var _nWPrivacyContextCreateErr error
 
-func tryNWPrivacyContextCreate(description string) (NWPrivacyContext, error) {
+// TryNWPrivacyContextCreate is like [NWPrivacyContextCreate] but returns an error
+// instead of panicking if nw_privacy_context_create is unavailable at run time.
+func TryNWPrivacyContextCreate(description string) (NWPrivacyContext, error) {
 	if _nWPrivacyContextCreate == nil {
 		return *new(NWPrivacyContext), symbolCallError("nw_privacy_context_create", "11.0", _nWPrivacyContextCreateErr)
 	}
@@ -6205,9 +7665,12 @@ func tryNWPrivacyContextCreate(description string) (NWPrivacyContext, error) {
 
 // NWPrivacyContextCreate initializes a privacy context with a description string.
 //
+// It panics if nw_privacy_context_create is unavailable at run time;
+// use [TryNWPrivacyContextCreate] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_privacy_context_create(_:)
 func NWPrivacyContextCreate(description string) NWPrivacyContext {
-	result, callErr := tryNWPrivacyContextCreate(description)
+	result, callErr := TryNWPrivacyContextCreate(description)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -6217,7 +7680,9 @@ func NWPrivacyContextCreate(description string) NWPrivacyContext {
 var _nWPrivacyContextDisableLogging func(privacy_context NWPrivacyContext)
 var _nWPrivacyContextDisableLoggingErr error
 
-func tryNWPrivacyContextDisableLogging(privacy_context NWPrivacyContext) error {
+// TryNWPrivacyContextDisableLogging is like [NWPrivacyContextDisableLogging] but returns an error
+// instead of panicking if nw_privacy_context_disable_logging is unavailable at run time.
+func TryNWPrivacyContextDisableLogging(privacy_context NWPrivacyContext) error {
 	if _nWPrivacyContextDisableLogging == nil {
 		return symbolCallError("nw_privacy_context_disable_logging", "11.0", _nWPrivacyContextDisableLoggingErr)
 	}
@@ -6227,9 +7692,12 @@ func tryNWPrivacyContextDisableLogging(privacy_context NWPrivacyContext) error {
 
 // NWPrivacyContextDisableLogging disables system logging of connection activity.
 //
+// It panics if nw_privacy_context_disable_logging is unavailable at run time;
+// use [TryNWPrivacyContextDisableLogging] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_privacy_context_disable_logging(_:)
 func NWPrivacyContextDisableLogging(privacy_context NWPrivacyContext) {
-	if callErr := tryNWPrivacyContextDisableLogging(privacy_context); callErr != nil {
+	if callErr := TryNWPrivacyContextDisableLogging(privacy_context); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -6237,7 +7705,9 @@ func NWPrivacyContextDisableLogging(privacy_context NWPrivacyContext) {
 var _nWPrivacyContextFlushCache func(privacy_context NWPrivacyContext)
 var _nWPrivacyContextFlushCacheErr error
 
-func tryNWPrivacyContextFlushCache(privacy_context NWPrivacyContext) error {
+// TryNWPrivacyContextFlushCache is like [NWPrivacyContextFlushCache] but returns an error
+// instead of panicking if nw_privacy_context_flush_cache is unavailable at run time.
+func TryNWPrivacyContextFlushCache(privacy_context NWPrivacyContext) error {
 	if _nWPrivacyContextFlushCache == nil {
 		return symbolCallError("nw_privacy_context_flush_cache", "11.0", _nWPrivacyContextFlushCacheErr)
 	}
@@ -6247,9 +7717,12 @@ func tryNWPrivacyContextFlushCache(privacy_context NWPrivacyContext) error {
 
 // NWPrivacyContextFlushCache flushes all cached data, such as TLS session state, created by connections associated with the privacy context.
 //
+// It panics if nw_privacy_context_flush_cache is unavailable at run time;
+// use [TryNWPrivacyContextFlushCache] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_privacy_context_flush_cache(_:)
 func NWPrivacyContextFlushCache(privacy_context NWPrivacyContext) {
-	if callErr := tryNWPrivacyContextFlushCache(privacy_context); callErr != nil {
+	if callErr := TryNWPrivacyContextFlushCache(privacy_context); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -6257,7 +7730,9 @@ func NWPrivacyContextFlushCache(privacy_context NWPrivacyContext) {
 var _nWPrivacyContextRequireEncryptedNameResolution func(privacy_context NWPrivacyContext, require_encrypted_name_resolution bool, fallback_resolver_config NWResolverConfig)
 var _nWPrivacyContextRequireEncryptedNameResolutionErr error
 
-func tryNWPrivacyContextRequireEncryptedNameResolution(privacy_context NWPrivacyContext, require_encrypted_name_resolution bool, fallback_resolver_config NWResolverConfig) error {
+// TryNWPrivacyContextRequireEncryptedNameResolution is like [NWPrivacyContextRequireEncryptedNameResolution] but returns an error
+// instead of panicking if nw_privacy_context_require_encrypted_name_resolution is unavailable at run time.
+func TryNWPrivacyContextRequireEncryptedNameResolution(privacy_context NWPrivacyContext, require_encrypted_name_resolution bool, fallback_resolver_config NWResolverConfig) error {
 	if _nWPrivacyContextRequireEncryptedNameResolution == nil {
 		return symbolCallError("nw_privacy_context_require_encrypted_name_resolution", "11.0", _nWPrivacyContextRequireEncryptedNameResolutionErr)
 	}
@@ -6267,9 +7742,12 @@ func tryNWPrivacyContextRequireEncryptedNameResolution(privacy_context NWPrivacy
 
 // NWPrivacyContextRequireEncryptedNameResolution requires that any DNS name resolution for connections associated with this context use encrypted transports, such as TLS or HTTPS.
 //
+// It panics if nw_privacy_context_require_encrypted_name_resolution is unavailable at run time;
+// use [TryNWPrivacyContextRequireEncryptedNameResolution] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_privacy_context_require_encrypted_name_resolution(_:_:_:)
 func NWPrivacyContextRequireEncryptedNameResolution(privacy_context NWPrivacyContext, require_encrypted_name_resolution bool, fallback_resolver_config NWResolverConfig) {
-	if callErr := tryNWPrivacyContextRequireEncryptedNameResolution(privacy_context, require_encrypted_name_resolution, fallback_resolver_config); callErr != nil {
+	if callErr := TryNWPrivacyContextRequireEncryptedNameResolution(privacy_context, require_encrypted_name_resolution, fallback_resolver_config); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -6277,7 +7755,9 @@ func NWPrivacyContextRequireEncryptedNameResolution(privacy_context NWPrivacyCon
 var _nWProtocolCopyIPDefinition func() NWProtocolDefinition
 var _nWProtocolCopyIPDefinitionErr error
 
-func tryNWProtocolCopyIPDefinition() (NWProtocolDefinition, error) {
+// TryNWProtocolCopyIPDefinition is like [NWProtocolCopyIPDefinition] but returns an error
+// instead of panicking if nw_protocol_copy_ip_definition is unavailable at run time.
+func TryNWProtocolCopyIPDefinition() (NWProtocolDefinition, error) {
 	if _nWProtocolCopyIPDefinition == nil {
 		return *new(NWProtocolDefinition), symbolCallError("nw_protocol_copy_ip_definition", "10.14", _nWProtocolCopyIPDefinitionErr)
 	}
@@ -6286,9 +7766,12 @@ func tryNWProtocolCopyIPDefinition() (NWProtocolDefinition, error) {
 
 // NWProtocolCopyIPDefinition accesses the system definition of the Internet Protocol.
 //
+// It panics if nw_protocol_copy_ip_definition is unavailable at run time;
+// use [TryNWProtocolCopyIPDefinition] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_protocol_copy_ip_definition()
 func NWProtocolCopyIPDefinition() NWProtocolDefinition {
-	result, callErr := tryNWProtocolCopyIPDefinition()
+	result, callErr := TryNWProtocolCopyIPDefinition()
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -6298,7 +7781,9 @@ func NWProtocolCopyIPDefinition() NWProtocolDefinition {
 var _nWProtocolCopyQuicDefinition func() NWProtocolDefinition
 var _nWProtocolCopyQuicDefinitionErr error
 
-func tryNWProtocolCopyQuicDefinition() (NWProtocolDefinition, error) {
+// TryNWProtocolCopyQuicDefinition is like [NWProtocolCopyQuicDefinition] but returns an error
+// instead of panicking if nw_protocol_copy_quic_definition is unavailable at run time.
+func TryNWProtocolCopyQuicDefinition() (NWProtocolDefinition, error) {
 	if _nWProtocolCopyQuicDefinition == nil {
 		return *new(NWProtocolDefinition), symbolCallError("nw_protocol_copy_quic_definition", "12.0", _nWProtocolCopyQuicDefinitionErr)
 	}
@@ -6307,9 +7792,12 @@ func tryNWProtocolCopyQuicDefinition() (NWProtocolDefinition, error) {
 
 // NWProtocolCopyQuicDefinition accesses the system definition of the QUIC transport protocol.
 //
+// It panics if nw_protocol_copy_quic_definition is unavailable at run time;
+// use [TryNWProtocolCopyQuicDefinition] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_protocol_copy_quic_definition()
 func NWProtocolCopyQuicDefinition() NWProtocolDefinition {
-	result, callErr := tryNWProtocolCopyQuicDefinition()
+	result, callErr := TryNWProtocolCopyQuicDefinition()
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -6319,7 +7807,9 @@ func NWProtocolCopyQuicDefinition() NWProtocolDefinition {
 var _nWProtocolCopyTCPDefinition func() NWProtocolDefinition
 var _nWProtocolCopyTCPDefinitionErr error
 
-func tryNWProtocolCopyTCPDefinition() (NWProtocolDefinition, error) {
+// TryNWProtocolCopyTCPDefinition is like [NWProtocolCopyTCPDefinition] but returns an error
+// instead of panicking if nw_protocol_copy_tcp_definition is unavailable at run time.
+func TryNWProtocolCopyTCPDefinition() (NWProtocolDefinition, error) {
 	if _nWProtocolCopyTCPDefinition == nil {
 		return *new(NWProtocolDefinition), symbolCallError("nw_protocol_copy_tcp_definition", "10.14", _nWProtocolCopyTCPDefinitionErr)
 	}
@@ -6328,9 +7818,12 @@ func tryNWProtocolCopyTCPDefinition() (NWProtocolDefinition, error) {
 
 // NWProtocolCopyTCPDefinition accesses the system definition of the Transport Control Protocol.
 //
+// It panics if nw_protocol_copy_tcp_definition is unavailable at run time;
+// use [TryNWProtocolCopyTCPDefinition] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_protocol_copy_tcp_definition()
 func NWProtocolCopyTCPDefinition() NWProtocolDefinition {
-	result, callErr := tryNWProtocolCopyTCPDefinition()
+	result, callErr := TryNWProtocolCopyTCPDefinition()
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -6340,7 +7833,9 @@ func NWProtocolCopyTCPDefinition() NWProtocolDefinition {
 var _nWProtocolCopyTLSDefinition func() NWProtocolDefinition
 var _nWProtocolCopyTLSDefinitionErr error
 
-func tryNWProtocolCopyTLSDefinition() (NWProtocolDefinition, error) {
+// TryNWProtocolCopyTLSDefinition is like [NWProtocolCopyTLSDefinition] but returns an error
+// instead of panicking if nw_protocol_copy_tls_definition is unavailable at run time.
+func TryNWProtocolCopyTLSDefinition() (NWProtocolDefinition, error) {
 	if _nWProtocolCopyTLSDefinition == nil {
 		return *new(NWProtocolDefinition), symbolCallError("nw_protocol_copy_tls_definition", "10.14", _nWProtocolCopyTLSDefinitionErr)
 	}
@@ -6349,9 +7844,12 @@ func tryNWProtocolCopyTLSDefinition() (NWProtocolDefinition, error) {
 
 // NWProtocolCopyTLSDefinition accesses the system definition of the Transport Layer Security protocol.
 //
+// It panics if nw_protocol_copy_tls_definition is unavailable at run time;
+// use [TryNWProtocolCopyTLSDefinition] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_protocol_copy_tls_definition()
 func NWProtocolCopyTLSDefinition() NWProtocolDefinition {
-	result, callErr := tryNWProtocolCopyTLSDefinition()
+	result, callErr := TryNWProtocolCopyTLSDefinition()
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -6361,7 +7859,9 @@ func NWProtocolCopyTLSDefinition() NWProtocolDefinition {
 var _nWProtocolCopyUDPDefinition func() NWProtocolDefinition
 var _nWProtocolCopyUDPDefinitionErr error
 
-func tryNWProtocolCopyUDPDefinition() (NWProtocolDefinition, error) {
+// TryNWProtocolCopyUDPDefinition is like [NWProtocolCopyUDPDefinition] but returns an error
+// instead of panicking if nw_protocol_copy_udp_definition is unavailable at run time.
+func TryNWProtocolCopyUDPDefinition() (NWProtocolDefinition, error) {
 	if _nWProtocolCopyUDPDefinition == nil {
 		return *new(NWProtocolDefinition), symbolCallError("nw_protocol_copy_udp_definition", "10.14", _nWProtocolCopyUDPDefinitionErr)
 	}
@@ -6370,9 +7870,12 @@ func tryNWProtocolCopyUDPDefinition() (NWProtocolDefinition, error) {
 
 // NWProtocolCopyUDPDefinition accesses the system definition of the User Datagram Protocol.
 //
+// It panics if nw_protocol_copy_udp_definition is unavailable at run time;
+// use [TryNWProtocolCopyUDPDefinition] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_protocol_copy_udp_definition()
 func NWProtocolCopyUDPDefinition() NWProtocolDefinition {
-	result, callErr := tryNWProtocolCopyUDPDefinition()
+	result, callErr := TryNWProtocolCopyUDPDefinition()
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -6382,7 +7885,9 @@ func NWProtocolCopyUDPDefinition() NWProtocolDefinition {
 var _nWProtocolCopyWsDefinition func() NWProtocolDefinition
 var _nWProtocolCopyWsDefinitionErr error
 
-func tryNWProtocolCopyWsDefinition() (NWProtocolDefinition, error) {
+// TryNWProtocolCopyWsDefinition is like [NWProtocolCopyWsDefinition] but returns an error
+// instead of panicking if nw_protocol_copy_ws_definition is unavailable at run time.
+func TryNWProtocolCopyWsDefinition() (NWProtocolDefinition, error) {
 	if _nWProtocolCopyWsDefinition == nil {
 		return *new(NWProtocolDefinition), symbolCallError("nw_protocol_copy_ws_definition", "10.15", _nWProtocolCopyWsDefinitionErr)
 	}
@@ -6391,9 +7896,12 @@ func tryNWProtocolCopyWsDefinition() (NWProtocolDefinition, error) {
 
 // NWProtocolCopyWsDefinition accesses the system definition of the WebSocket protocol.
 //
+// It panics if nw_protocol_copy_ws_definition is unavailable at run time;
+// use [TryNWProtocolCopyWsDefinition] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_protocol_copy_ws_definition()
 func NWProtocolCopyWsDefinition() NWProtocolDefinition {
-	result, callErr := tryNWProtocolCopyWsDefinition()
+	result, callErr := TryNWProtocolCopyWsDefinition()
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -6403,7 +7911,9 @@ func NWProtocolCopyWsDefinition() NWProtocolDefinition {
 var _nWProtocolDefinitionIsEqual func(definition1 NWProtocolDefinition, definition2 NWProtocolDefinition) bool
 var _nWProtocolDefinitionIsEqualErr error
 
-func tryNWProtocolDefinitionIsEqual(definition1 NWProtocolDefinition, definition2 NWProtocolDefinition) (bool, error) {
+// TryNWProtocolDefinitionIsEqual is like [NWProtocolDefinitionIsEqual] but returns an error
+// instead of panicking if nw_protocol_definition_is_equal is unavailable at run time.
+func TryNWProtocolDefinitionIsEqual(definition1 NWProtocolDefinition, definition2 NWProtocolDefinition) (bool, error) {
 	if _nWProtocolDefinitionIsEqual == nil {
 		return false, symbolCallError("nw_protocol_definition_is_equal", "10.14", _nWProtocolDefinitionIsEqualErr)
 	}
@@ -6412,9 +7922,12 @@ func tryNWProtocolDefinitionIsEqual(definition1 NWProtocolDefinition, definition
 
 // NWProtocolDefinitionIsEqual compares two protocol definitions, and returns true if they represent the same protocol implementation.
 //
+// It panics if nw_protocol_definition_is_equal is unavailable at run time;
+// use [TryNWProtocolDefinitionIsEqual] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_protocol_definition_is_equal(_:_:)
 func NWProtocolDefinitionIsEqual(definition1 NWProtocolDefinition, definition2 NWProtocolDefinition) bool {
-	result, callErr := tryNWProtocolDefinitionIsEqual(definition1, definition2)
+	result, callErr := TryNWProtocolDefinitionIsEqual(definition1, definition2)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -6424,7 +7937,9 @@ func NWProtocolDefinitionIsEqual(definition1 NWProtocolDefinition, definition2 N
 var _nWProtocolMetadataCopyDefinition func(metadata NWProtocolMetadata) NWProtocolDefinition
 var _nWProtocolMetadataCopyDefinitionErr error
 
-func tryNWProtocolMetadataCopyDefinition(metadata NWProtocolMetadata) (NWProtocolDefinition, error) {
+// TryNWProtocolMetadataCopyDefinition is like [NWProtocolMetadataCopyDefinition] but returns an error
+// instead of panicking if nw_protocol_metadata_copy_definition is unavailable at run time.
+func TryNWProtocolMetadataCopyDefinition(metadata NWProtocolMetadata) (NWProtocolDefinition, error) {
 	if _nWProtocolMetadataCopyDefinition == nil {
 		return *new(NWProtocolDefinition), symbolCallError("nw_protocol_metadata_copy_definition", "10.14", _nWProtocolMetadataCopyDefinitionErr)
 	}
@@ -6433,9 +7948,12 @@ func tryNWProtocolMetadataCopyDefinition(metadata NWProtocolMetadata) (NWProtoco
 
 // NWProtocolMetadataCopyDefinition accesses the protocol definition associated with the metadata object.
 //
+// It panics if nw_protocol_metadata_copy_definition is unavailable at run time;
+// use [TryNWProtocolMetadataCopyDefinition] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_protocol_metadata_copy_definition(_:)
 func NWProtocolMetadataCopyDefinition(metadata NWProtocolMetadata) NWProtocolDefinition {
-	result, callErr := tryNWProtocolMetadataCopyDefinition(metadata)
+	result, callErr := TryNWProtocolMetadataCopyDefinition(metadata)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -6445,7 +7963,9 @@ func NWProtocolMetadataCopyDefinition(metadata NWProtocolMetadata) NWProtocolDef
 var _nWProtocolMetadataIsFramerMessage func(metadata NWProtocolMetadata) bool
 var _nWProtocolMetadataIsFramerMessageErr error
 
-func tryNWProtocolMetadataIsFramerMessage(metadata NWProtocolMetadata) (bool, error) {
+// TryNWProtocolMetadataIsFramerMessage is like [NWProtocolMetadataIsFramerMessage] but returns an error
+// instead of panicking if nw_protocol_metadata_is_framer_message is unavailable at run time.
+func TryNWProtocolMetadataIsFramerMessage(metadata NWProtocolMetadata) (bool, error) {
 	if _nWProtocolMetadataIsFramerMessage == nil {
 		return false, symbolCallError("nw_protocol_metadata_is_framer_message", "10.15", _nWProtocolMetadataIsFramerMessageErr)
 	}
@@ -6454,9 +7974,12 @@ func tryNWProtocolMetadataIsFramerMessage(metadata NWProtocolMetadata) (bool, er
 
 // NWProtocolMetadataIsFramerMessage checks if a metadata object represents a custom framer protocol message.
 //
+// It panics if nw_protocol_metadata_is_framer_message is unavailable at run time;
+// use [TryNWProtocolMetadataIsFramerMessage] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_protocol_metadata_is_framer_message(_:)
 func NWProtocolMetadataIsFramerMessage(metadata NWProtocolMetadata) bool {
-	result, callErr := tryNWProtocolMetadataIsFramerMessage(metadata)
+	result, callErr := TryNWProtocolMetadataIsFramerMessage(metadata)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -6466,7 +7989,9 @@ func NWProtocolMetadataIsFramerMessage(metadata NWProtocolMetadata) bool {
 var _nWProtocolMetadataIsIP func(metadata NWProtocolMetadata) bool
 var _nWProtocolMetadataIsIPErr error
 
-func tryNWProtocolMetadataIsIP(metadata NWProtocolMetadata) (bool, error) {
+// TryNWProtocolMetadataIsIP is like [NWProtocolMetadataIsIP] but returns an error
+// instead of panicking if nw_protocol_metadata_is_ip is unavailable at run time.
+func TryNWProtocolMetadataIsIP(metadata NWProtocolMetadata) (bool, error) {
 	if _nWProtocolMetadataIsIP == nil {
 		return false, symbolCallError("nw_protocol_metadata_is_ip", "10.14", _nWProtocolMetadataIsIPErr)
 	}
@@ -6475,9 +8000,12 @@ func tryNWProtocolMetadataIsIP(metadata NWProtocolMetadata) (bool, error) {
 
 // NWProtocolMetadataIsIP checks whether a metadata object represents an IP packet.
 //
+// It panics if nw_protocol_metadata_is_ip is unavailable at run time;
+// use [TryNWProtocolMetadataIsIP] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_protocol_metadata_is_ip(_:)
 func NWProtocolMetadataIsIP(metadata NWProtocolMetadata) bool {
-	result, callErr := tryNWProtocolMetadataIsIP(metadata)
+	result, callErr := TryNWProtocolMetadataIsIP(metadata)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -6487,7 +8015,9 @@ func NWProtocolMetadataIsIP(metadata NWProtocolMetadata) bool {
 var _nWProtocolMetadataIsQuic func(metadata NWProtocolMetadata) bool
 var _nWProtocolMetadataIsQuicErr error
 
-func tryNWProtocolMetadataIsQuic(metadata NWProtocolMetadata) (bool, error) {
+// TryNWProtocolMetadataIsQuic is like [NWProtocolMetadataIsQuic] but returns an error
+// instead of panicking if nw_protocol_metadata_is_quic is unavailable at run time.
+func TryNWProtocolMetadataIsQuic(metadata NWProtocolMetadata) (bool, error) {
 	if _nWProtocolMetadataIsQuic == nil {
 		return false, symbolCallError("nw_protocol_metadata_is_quic", "12.0", _nWProtocolMetadataIsQuicErr)
 	}
@@ -6496,9 +8026,12 @@ func tryNWProtocolMetadataIsQuic(metadata NWProtocolMetadata) (bool, error) {
 
 // NWProtocolMetadataIsQuic checks whether a metadata object contains QUIC connection state.
 //
+// It panics if nw_protocol_metadata_is_quic is unavailable at run time;
+// use [TryNWProtocolMetadataIsQuic] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_protocol_metadata_is_quic(_:)
 func NWProtocolMetadataIsQuic(metadata NWProtocolMetadata) bool {
-	result, callErr := tryNWProtocolMetadataIsQuic(metadata)
+	result, callErr := TryNWProtocolMetadataIsQuic(metadata)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -6508,7 +8041,9 @@ func NWProtocolMetadataIsQuic(metadata NWProtocolMetadata) bool {
 var _nWProtocolMetadataIsTCP func(metadata NWProtocolMetadata) bool
 var _nWProtocolMetadataIsTCPErr error
 
-func tryNWProtocolMetadataIsTCP(metadata NWProtocolMetadata) (bool, error) {
+// TryNWProtocolMetadataIsTCP is like [NWProtocolMetadataIsTCP] but returns an error
+// instead of panicking if nw_protocol_metadata_is_tcp is unavailable at run time.
+func TryNWProtocolMetadataIsTCP(metadata NWProtocolMetadata) (bool, error) {
 	if _nWProtocolMetadataIsTCP == nil {
 		return false, symbolCallError("nw_protocol_metadata_is_tcp", "10.14", _nWProtocolMetadataIsTCPErr)
 	}
@@ -6517,9 +8052,12 @@ func tryNWProtocolMetadataIsTCP(metadata NWProtocolMetadata) (bool, error) {
 
 // NWProtocolMetadataIsTCP checks whether a metadata object contains TCP connection state.
 //
+// It panics if nw_protocol_metadata_is_tcp is unavailable at run time;
+// use [TryNWProtocolMetadataIsTCP] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_protocol_metadata_is_tcp(_:)
 func NWProtocolMetadataIsTCP(metadata NWProtocolMetadata) bool {
-	result, callErr := tryNWProtocolMetadataIsTCP(metadata)
+	result, callErr := TryNWProtocolMetadataIsTCP(metadata)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -6529,7 +8067,9 @@ func NWProtocolMetadataIsTCP(metadata NWProtocolMetadata) bool {
 var _nWProtocolMetadataIsTLS func(metadata NWProtocolMetadata) bool
 var _nWProtocolMetadataIsTLSErr error
 
-func tryNWProtocolMetadataIsTLS(metadata NWProtocolMetadata) (bool, error) {
+// TryNWProtocolMetadataIsTLS is like [NWProtocolMetadataIsTLS] but returns an error
+// instead of panicking if nw_protocol_metadata_is_tls is unavailable at run time.
+func TryNWProtocolMetadataIsTLS(metadata NWProtocolMetadata) (bool, error) {
 	if _nWProtocolMetadataIsTLS == nil {
 		return false, symbolCallError("nw_protocol_metadata_is_tls", "10.14", _nWProtocolMetadataIsTLSErr)
 	}
@@ -6538,9 +8078,12 @@ func tryNWProtocolMetadataIsTLS(metadata NWProtocolMetadata) (bool, error) {
 
 // NWProtocolMetadataIsTLS checks whether a metadata object contains TLS connection state.
 //
+// It panics if nw_protocol_metadata_is_tls is unavailable at run time;
+// use [TryNWProtocolMetadataIsTLS] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_protocol_metadata_is_tls(_:)
 func NWProtocolMetadataIsTLS(metadata NWProtocolMetadata) bool {
-	result, callErr := tryNWProtocolMetadataIsTLS(metadata)
+	result, callErr := TryNWProtocolMetadataIsTLS(metadata)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -6550,7 +8093,9 @@ func NWProtocolMetadataIsTLS(metadata NWProtocolMetadata) bool {
 var _nWProtocolMetadataIsUDP func(metadata NWProtocolMetadata) bool
 var _nWProtocolMetadataIsUDPErr error
 
-func tryNWProtocolMetadataIsUDP(metadata NWProtocolMetadata) (bool, error) {
+// TryNWProtocolMetadataIsUDP is like [NWProtocolMetadataIsUDP] but returns an error
+// instead of panicking if nw_protocol_metadata_is_udp is unavailable at run time.
+func TryNWProtocolMetadataIsUDP(metadata NWProtocolMetadata) (bool, error) {
 	if _nWProtocolMetadataIsUDP == nil {
 		return false, symbolCallError("nw_protocol_metadata_is_udp", "10.14", _nWProtocolMetadataIsUDPErr)
 	}
@@ -6559,9 +8104,12 @@ func tryNWProtocolMetadataIsUDP(metadata NWProtocolMetadata) (bool, error) {
 
 // NWProtocolMetadataIsUDP checks whether a metadata object represents a UDP datagram.
 //
+// It panics if nw_protocol_metadata_is_udp is unavailable at run time;
+// use [TryNWProtocolMetadataIsUDP] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_protocol_metadata_is_udp(_:)
 func NWProtocolMetadataIsUDP(metadata NWProtocolMetadata) bool {
-	result, callErr := tryNWProtocolMetadataIsUDP(metadata)
+	result, callErr := TryNWProtocolMetadataIsUDP(metadata)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -6571,7 +8119,9 @@ func NWProtocolMetadataIsUDP(metadata NWProtocolMetadata) bool {
 var _nWProtocolMetadataIsWs func(metadata NWProtocolMetadata) bool
 var _nWProtocolMetadataIsWsErr error
 
-func tryNWProtocolMetadataIsWs(metadata NWProtocolMetadata) (bool, error) {
+// TryNWProtocolMetadataIsWs is like [NWProtocolMetadataIsWs] but returns an error
+// instead of panicking if nw_protocol_metadata_is_ws is unavailable at run time.
+func TryNWProtocolMetadataIsWs(metadata NWProtocolMetadata) (bool, error) {
 	if _nWProtocolMetadataIsWs == nil {
 		return false, symbolCallError("nw_protocol_metadata_is_ws", "10.15", _nWProtocolMetadataIsWsErr)
 	}
@@ -6580,9 +8130,12 @@ func tryNWProtocolMetadataIsWs(metadata NWProtocolMetadata) (bool, error) {
 
 // NWProtocolMetadataIsWs checks whether a metadata object represents a WebSocket message.
 //
+// It panics if nw_protocol_metadata_is_ws is unavailable at run time;
+// use [TryNWProtocolMetadataIsWs] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_protocol_metadata_is_ws(_:)
 func NWProtocolMetadataIsWs(metadata NWProtocolMetadata) bool {
-	result, callErr := tryNWProtocolMetadataIsWs(metadata)
+	result, callErr := TryNWProtocolMetadataIsWs(metadata)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -6592,7 +8145,9 @@ func NWProtocolMetadataIsWs(metadata NWProtocolMetadata) bool {
 var _nWProtocolOptionsCopyDefinition func(options NWProtocolOptions) NWProtocolDefinition
 var _nWProtocolOptionsCopyDefinitionErr error
 
-func tryNWProtocolOptionsCopyDefinition(options NWProtocolOptions) (NWProtocolDefinition, error) {
+// TryNWProtocolOptionsCopyDefinition is like [NWProtocolOptionsCopyDefinition] but returns an error
+// instead of panicking if nw_protocol_options_copy_definition is unavailable at run time.
+func TryNWProtocolOptionsCopyDefinition(options NWProtocolOptions) (NWProtocolDefinition, error) {
 	if _nWProtocolOptionsCopyDefinition == nil {
 		return *new(NWProtocolDefinition), symbolCallError("nw_protocol_options_copy_definition", "10.14", _nWProtocolOptionsCopyDefinitionErr)
 	}
@@ -6601,9 +8156,12 @@ func tryNWProtocolOptionsCopyDefinition(options NWProtocolOptions) (NWProtocolDe
 
 // NWProtocolOptionsCopyDefinition accesses the protocol definition associated with the options object.
 //
+// It panics if nw_protocol_options_copy_definition is unavailable at run time;
+// use [TryNWProtocolOptionsCopyDefinition] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_protocol_options_copy_definition(_:)
 func NWProtocolOptionsCopyDefinition(options NWProtocolOptions) NWProtocolDefinition {
-	result, callErr := tryNWProtocolOptionsCopyDefinition(options)
+	result, callErr := TryNWProtocolOptionsCopyDefinition(options)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -6613,7 +8171,9 @@ func NWProtocolOptionsCopyDefinition(options NWProtocolOptions) NWProtocolDefini
 var _nWProtocolOptionsIsQuic func(options NWProtocolOptions) bool
 var _nWProtocolOptionsIsQuicErr error
 
-func tryNWProtocolOptionsIsQuic(options NWProtocolOptions) (bool, error) {
+// TryNWProtocolOptionsIsQuic is like [NWProtocolOptionsIsQuic] but returns an error
+// instead of panicking if nw_protocol_options_is_quic is unavailable at run time.
+func TryNWProtocolOptionsIsQuic(options NWProtocolOptions) (bool, error) {
 	if _nWProtocolOptionsIsQuic == nil {
 		return false, symbolCallError("nw_protocol_options_is_quic", "12.0", _nWProtocolOptionsIsQuicErr)
 	}
@@ -6622,9 +8182,12 @@ func tryNWProtocolOptionsIsQuic(options NWProtocolOptions) (bool, error) {
 
 // NWProtocolOptionsIsQuic checks whether an options object uses the QUIC protocol.
 //
+// It panics if nw_protocol_options_is_quic is unavailable at run time;
+// use [TryNWProtocolOptionsIsQuic] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_protocol_options_is_quic(_:)
 func NWProtocolOptionsIsQuic(options NWProtocolOptions) bool {
-	result, callErr := tryNWProtocolOptionsIsQuic(options)
+	result, callErr := TryNWProtocolOptionsIsQuic(options)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -6634,7 +8197,9 @@ func NWProtocolOptionsIsQuic(options NWProtocolOptions) bool {
 var _nWProtocolStackClearApplicationProtocols func(stack NWProtocolStack)
 var _nWProtocolStackClearApplicationProtocolsErr error
 
-func tryNWProtocolStackClearApplicationProtocols(stack NWProtocolStack) error {
+// TryNWProtocolStackClearApplicationProtocols is like [NWProtocolStackClearApplicationProtocols] but returns an error
+// instead of panicking if nw_protocol_stack_clear_application_protocols is unavailable at run time.
+func TryNWProtocolStackClearApplicationProtocols(stack NWProtocolStack) error {
 	if _nWProtocolStackClearApplicationProtocols == nil {
 		return symbolCallError("nw_protocol_stack_clear_application_protocols", "10.14", _nWProtocolStackClearApplicationProtocolsErr)
 	}
@@ -6644,9 +8209,12 @@ func tryNWProtocolStackClearApplicationProtocols(stack NWProtocolStack) error {
 
 // NWProtocolStackClearApplicationProtocols removes all application protocols from the protocol stack.
 //
+// It panics if nw_protocol_stack_clear_application_protocols is unavailable at run time;
+// use [TryNWProtocolStackClearApplicationProtocols] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_protocol_stack_clear_application_protocols(_:)
 func NWProtocolStackClearApplicationProtocols(stack NWProtocolStack) {
-	if callErr := tryNWProtocolStackClearApplicationProtocols(stack); callErr != nil {
+	if callErr := TryNWProtocolStackClearApplicationProtocols(stack); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -6654,7 +8222,9 @@ func NWProtocolStackClearApplicationProtocols(stack NWProtocolStack) {
 var _nWProtocolStackCopyInternetProtocol func(stack NWProtocolStack) NWProtocolOptions
 var _nWProtocolStackCopyInternetProtocolErr error
 
-func tryNWProtocolStackCopyInternetProtocol(stack NWProtocolStack) (NWProtocolOptions, error) {
+// TryNWProtocolStackCopyInternetProtocol is like [NWProtocolStackCopyInternetProtocol] but returns an error
+// instead of panicking if nw_protocol_stack_copy_internet_protocol is unavailable at run time.
+func TryNWProtocolStackCopyInternetProtocol(stack NWProtocolStack) (NWProtocolOptions, error) {
 	if _nWProtocolStackCopyInternetProtocol == nil {
 		return *new(NWProtocolOptions), symbolCallError("nw_protocol_stack_copy_internet_protocol", "10.14", _nWProtocolStackCopyInternetProtocolErr)
 	}
@@ -6663,9 +8233,12 @@ func tryNWProtocolStackCopyInternetProtocol(stack NWProtocolStack) (NWProtocolOp
 
 // NWProtocolStackCopyInternetProtocol accesses the protocol stack’s Internet Protocol options.
 //
+// It panics if nw_protocol_stack_copy_internet_protocol is unavailable at run time;
+// use [TryNWProtocolStackCopyInternetProtocol] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_protocol_stack_copy_internet_protocol(_:)
 func NWProtocolStackCopyInternetProtocol(stack NWProtocolStack) NWProtocolOptions {
-	result, callErr := tryNWProtocolStackCopyInternetProtocol(stack)
+	result, callErr := TryNWProtocolStackCopyInternetProtocol(stack)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -6675,7 +8248,9 @@ func NWProtocolStackCopyInternetProtocol(stack NWProtocolStack) NWProtocolOption
 var _nWProtocolStackCopyTransportProtocol func(stack NWProtocolStack) NWProtocolOptions
 var _nWProtocolStackCopyTransportProtocolErr error
 
-func tryNWProtocolStackCopyTransportProtocol(stack NWProtocolStack) (NWProtocolOptions, error) {
+// TryNWProtocolStackCopyTransportProtocol is like [NWProtocolStackCopyTransportProtocol] but returns an error
+// instead of panicking if nw_protocol_stack_copy_transport_protocol is unavailable at run time.
+func TryNWProtocolStackCopyTransportProtocol(stack NWProtocolStack) (NWProtocolOptions, error) {
 	if _nWProtocolStackCopyTransportProtocol == nil {
 		return *new(NWProtocolOptions), symbolCallError("nw_protocol_stack_copy_transport_protocol", "10.14", _nWProtocolStackCopyTransportProtocolErr)
 	}
@@ -6684,9 +8259,12 @@ func tryNWProtocolStackCopyTransportProtocol(stack NWProtocolStack) (NWProtocolO
 
 // NWProtocolStackCopyTransportProtocol accesses the options for the protocol stack’s transport protocol.
 //
+// It panics if nw_protocol_stack_copy_transport_protocol is unavailable at run time;
+// use [TryNWProtocolStackCopyTransportProtocol] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_protocol_stack_copy_transport_protocol(_:)
 func NWProtocolStackCopyTransportProtocol(stack NWProtocolStack) NWProtocolOptions {
-	result, callErr := tryNWProtocolStackCopyTransportProtocol(stack)
+	result, callErr := TryNWProtocolStackCopyTransportProtocol(stack)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -6696,7 +8274,9 @@ func NWProtocolStackCopyTransportProtocol(stack NWProtocolStack) NWProtocolOptio
 var _nWProtocolStackIterateApplicationProtocols func(stack NWProtocolStack, iterate_block unsafe.Pointer)
 var _nWProtocolStackIterateApplicationProtocolsErr error
 
-func tryNWProtocolStackIterateApplicationProtocols(stack NWProtocolStack, iterate_block NWProtocolStackIterateProtocolsBlock) error {
+// TryNWProtocolStackIterateApplicationProtocols is like [NWProtocolStackIterateApplicationProtocols] but returns an error
+// instead of panicking if nw_protocol_stack_iterate_application_protocols is unavailable at run time.
+func TryNWProtocolStackIterateApplicationProtocols(stack NWProtocolStack, iterate_block NWProtocolStackIterateProtocolsBlock) error {
 	if _nWProtocolStackIterateApplicationProtocols == nil {
 		return symbolCallError("nw_protocol_stack_iterate_application_protocols", "10.14", _nWProtocolStackIterateApplicationProtocolsErr)
 	}
@@ -6709,9 +8289,12 @@ func tryNWProtocolStackIterateApplicationProtocols(stack NWProtocolStack, iterat
 
 // NWProtocolStackIterateApplicationProtocols iterates through the array of application protocol options that will be used by connections and listeners.
 //
+// It panics if nw_protocol_stack_iterate_application_protocols is unavailable at run time;
+// use [TryNWProtocolStackIterateApplicationProtocols] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_protocol_stack_iterate_application_protocols(_:_:)
 func NWProtocolStackIterateApplicationProtocols(stack NWProtocolStack, iterate_block NWProtocolStackIterateProtocolsBlock) {
-	if callErr := tryNWProtocolStackIterateApplicationProtocols(stack, iterate_block); callErr != nil {
+	if callErr := TryNWProtocolStackIterateApplicationProtocols(stack, iterate_block); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -6719,7 +8302,9 @@ func NWProtocolStackIterateApplicationProtocols(stack NWProtocolStack, iterate_b
 var _nWProtocolStackPrependApplicationProtocol func(stack NWProtocolStack, protocol_ NWProtocolOptions)
 var _nWProtocolStackPrependApplicationProtocolErr error
 
-func tryNWProtocolStackPrependApplicationProtocol(stack NWProtocolStack, protocol_ NWProtocolOptions) error {
+// TryNWProtocolStackPrependApplicationProtocol is like [NWProtocolStackPrependApplicationProtocol] but returns an error
+// instead of panicking if nw_protocol_stack_prepend_application_protocol is unavailable at run time.
+func TryNWProtocolStackPrependApplicationProtocol(stack NWProtocolStack, protocol_ NWProtocolOptions) error {
 	if _nWProtocolStackPrependApplicationProtocol == nil {
 		return symbolCallError("nw_protocol_stack_prepend_application_protocol", "10.14", _nWProtocolStackPrependApplicationProtocolErr)
 	}
@@ -6729,9 +8314,12 @@ func tryNWProtocolStackPrependApplicationProtocol(stack NWProtocolStack, protoco
 
 // NWProtocolStackPrependApplicationProtocol adds a protocol onto the top of the protocol stack.
 //
+// It panics if nw_protocol_stack_prepend_application_protocol is unavailable at run time;
+// use [TryNWProtocolStackPrependApplicationProtocol] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_protocol_stack_prepend_application_protocol(_:_:)
 func NWProtocolStackPrependApplicationProtocol(stack NWProtocolStack, protocol_ NWProtocolOptions) {
-	if callErr := tryNWProtocolStackPrependApplicationProtocol(stack, protocol_); callErr != nil {
+	if callErr := TryNWProtocolStackPrependApplicationProtocol(stack, protocol_); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -6739,7 +8327,9 @@ func NWProtocolStackPrependApplicationProtocol(stack NWProtocolStack, protocol_ 
 var _nWProtocolStackSetTransportProtocol func(stack NWProtocolStack, protocol_ NWProtocolOptions)
 var _nWProtocolStackSetTransportProtocolErr error
 
-func tryNWProtocolStackSetTransportProtocol(stack NWProtocolStack, protocol_ NWProtocolOptions) error {
+// TryNWProtocolStackSetTransportProtocol is like [NWProtocolStackSetTransportProtocol] but returns an error
+// instead of panicking if nw_protocol_stack_set_transport_protocol is unavailable at run time.
+func TryNWProtocolStackSetTransportProtocol(stack NWProtocolStack, protocol_ NWProtocolOptions) error {
 	if _nWProtocolStackSetTransportProtocol == nil {
 		return symbolCallError("nw_protocol_stack_set_transport_protocol", "10.14", _nWProtocolStackSetTransportProtocolErr)
 	}
@@ -6749,9 +8339,12 @@ func tryNWProtocolStackSetTransportProtocol(stack NWProtocolStack, protocol_ NWP
 
 // NWProtocolStackSetTransportProtocol replaces the protocol stack’s transport protocol with a new set of options.
 //
+// It panics if nw_protocol_stack_set_transport_protocol is unavailable at run time;
+// use [TryNWProtocolStackSetTransportProtocol] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_protocol_stack_set_transport_protocol(_:_:)
 func NWProtocolStackSetTransportProtocol(stack NWProtocolStack, protocol_ NWProtocolOptions) {
-	if callErr := tryNWProtocolStackSetTransportProtocol(stack, protocol_); callErr != nil {
+	if callErr := TryNWProtocolStackSetTransportProtocol(stack, protocol_); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -6759,7 +8352,9 @@ func NWProtocolStackSetTransportProtocol(stack NWProtocolStack, protocol_ NWProt
 var _nWProxyConfigAddExcludedDomain func(config NWProxyConfig, excluded_domain string)
 var _nWProxyConfigAddExcludedDomainErr error
 
-func tryNWProxyConfigAddExcludedDomain(config NWProxyConfig, excluded_domain string) error {
+// TryNWProxyConfigAddExcludedDomain is like [NWProxyConfigAddExcludedDomain] but returns an error
+// instead of panicking if nw_proxy_config_add_excluded_domain is unavailable at run time.
+func TryNWProxyConfigAddExcludedDomain(config NWProxyConfig, excluded_domain string) error {
 	if _nWProxyConfigAddExcludedDomain == nil {
 		return symbolCallError("nw_proxy_config_add_excluded_domain", "14.0", _nWProxyConfigAddExcludedDomainErr)
 	}
@@ -6769,9 +8364,12 @@ func tryNWProxyConfigAddExcludedDomain(config NWProxyConfig, excluded_domain str
 
 // NWProxyConfigAddExcludedDomain.
 //
+// It panics if nw_proxy_config_add_excluded_domain is unavailable at run time;
+// use [TryNWProxyConfigAddExcludedDomain] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_proxy_config_add_excluded_domain(_:_:)
 func NWProxyConfigAddExcludedDomain(config NWProxyConfig, excluded_domain string) {
-	if callErr := tryNWProxyConfigAddExcludedDomain(config, excluded_domain); callErr != nil {
+	if callErr := TryNWProxyConfigAddExcludedDomain(config, excluded_domain); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -6779,7 +8377,9 @@ func NWProxyConfigAddExcludedDomain(config NWProxyConfig, excluded_domain string
 var _nWProxyConfigAddMatchDomain func(config NWProxyConfig, match_domain string)
 var _nWProxyConfigAddMatchDomainErr error
 
-func tryNWProxyConfigAddMatchDomain(config NWProxyConfig, match_domain string) error {
+// TryNWProxyConfigAddMatchDomain is like [NWProxyConfigAddMatchDomain] but returns an error
+// instead of panicking if nw_proxy_config_add_match_domain is unavailable at run time.
+func TryNWProxyConfigAddMatchDomain(config NWProxyConfig, match_domain string) error {
 	if _nWProxyConfigAddMatchDomain == nil {
 		return symbolCallError("nw_proxy_config_add_match_domain", "14.0", _nWProxyConfigAddMatchDomainErr)
 	}
@@ -6789,9 +8389,12 @@ func tryNWProxyConfigAddMatchDomain(config NWProxyConfig, match_domain string) e
 
 // NWProxyConfigAddMatchDomain.
 //
+// It panics if nw_proxy_config_add_match_domain is unavailable at run time;
+// use [TryNWProxyConfigAddMatchDomain] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_proxy_config_add_match_domain(_:_:)
 func NWProxyConfigAddMatchDomain(config NWProxyConfig, match_domain string) {
-	if callErr := tryNWProxyConfigAddMatchDomain(config, match_domain); callErr != nil {
+	if callErr := TryNWProxyConfigAddMatchDomain(config, match_domain); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -6799,7 +8402,9 @@ func NWProxyConfigAddMatchDomain(config NWProxyConfig, match_domain string) {
 var _nWProxyConfigClearExcludedDomains func(config NWProxyConfig)
 var _nWProxyConfigClearExcludedDomainsErr error
 
-func tryNWProxyConfigClearExcludedDomains(config NWProxyConfig) error {
+// TryNWProxyConfigClearExcludedDomains is like [NWProxyConfigClearExcludedDomains] but returns an error
+// instead of panicking if nw_proxy_config_clear_excluded_domains is unavailable at run time.
+func TryNWProxyConfigClearExcludedDomains(config NWProxyConfig) error {
 	if _nWProxyConfigClearExcludedDomains == nil {
 		return symbolCallError("nw_proxy_config_clear_excluded_domains", "14.0", _nWProxyConfigClearExcludedDomainsErr)
 	}
@@ -6809,9 +8414,12 @@ func tryNWProxyConfigClearExcludedDomains(config NWProxyConfig) error {
 
 // NWProxyConfigClearExcludedDomains.
 //
+// It panics if nw_proxy_config_clear_excluded_domains is unavailable at run time;
+// use [TryNWProxyConfigClearExcludedDomains] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_proxy_config_clear_excluded_domains(_:)
 func NWProxyConfigClearExcludedDomains(config NWProxyConfig) {
-	if callErr := tryNWProxyConfigClearExcludedDomains(config); callErr != nil {
+	if callErr := TryNWProxyConfigClearExcludedDomains(config); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -6819,7 +8427,9 @@ func NWProxyConfigClearExcludedDomains(config NWProxyConfig) {
 var _nWProxyConfigClearMatchDomains func(config NWProxyConfig)
 var _nWProxyConfigClearMatchDomainsErr error
 
-func tryNWProxyConfigClearMatchDomains(config NWProxyConfig) error {
+// TryNWProxyConfigClearMatchDomains is like [NWProxyConfigClearMatchDomains] but returns an error
+// instead of panicking if nw_proxy_config_clear_match_domains is unavailable at run time.
+func TryNWProxyConfigClearMatchDomains(config NWProxyConfig) error {
 	if _nWProxyConfigClearMatchDomains == nil {
 		return symbolCallError("nw_proxy_config_clear_match_domains", "14.0", _nWProxyConfigClearMatchDomainsErr)
 	}
@@ -6829,9 +8439,12 @@ func tryNWProxyConfigClearMatchDomains(config NWProxyConfig) error {
 
 // NWProxyConfigClearMatchDomains.
 //
+// It panics if nw_proxy_config_clear_match_domains is unavailable at run time;
+// use [TryNWProxyConfigClearMatchDomains] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_proxy_config_clear_match_domains(_:)
 func NWProxyConfigClearMatchDomains(config NWProxyConfig) {
-	if callErr := tryNWProxyConfigClearMatchDomains(config); callErr != nil {
+	if callErr := TryNWProxyConfigClearMatchDomains(config); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -6839,7 +8452,9 @@ func NWProxyConfigClearMatchDomains(config NWProxyConfig) {
 var _nWProxyConfigCreateHttpConnect func(proxy_endpoint NWEndpoint, proxy_tls_options NWProtocolOptions) NWProxyConfig
 var _nWProxyConfigCreateHttpConnectErr error
 
-func tryNWProxyConfigCreateHttpConnect(proxy_endpoint NWEndpoint, proxy_tls_options NWProtocolOptions) (NWProxyConfig, error) {
+// TryNWProxyConfigCreateHttpConnect is like [NWProxyConfigCreateHttpConnect] but returns an error
+// instead of panicking if nw_proxy_config_create_http_connect is unavailable at run time.
+func TryNWProxyConfigCreateHttpConnect(proxy_endpoint NWEndpoint, proxy_tls_options NWProtocolOptions) (NWProxyConfig, error) {
 	if _nWProxyConfigCreateHttpConnect == nil {
 		return *new(NWProxyConfig), symbolCallError("nw_proxy_config_create_http_connect", "14.0", _nWProxyConfigCreateHttpConnectErr)
 	}
@@ -6848,9 +8463,12 @@ func tryNWProxyConfigCreateHttpConnect(proxy_endpoint NWEndpoint, proxy_tls_opti
 
 // NWProxyConfigCreateHttpConnect initializes a legacy HTTP CONNECT configuration for a proxy server accessible using HTTP/1.1.
 //
+// It panics if nw_proxy_config_create_http_connect is unavailable at run time;
+// use [TryNWProxyConfigCreateHttpConnect] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_proxy_config_create_http_connect(_:_:)
 func NWProxyConfigCreateHttpConnect(proxy_endpoint NWEndpoint, proxy_tls_options NWProtocolOptions) NWProxyConfig {
-	result, callErr := tryNWProxyConfigCreateHttpConnect(proxy_endpoint, proxy_tls_options)
+	result, callErr := TryNWProxyConfigCreateHttpConnect(proxy_endpoint, proxy_tls_options)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -6860,7 +8478,9 @@ func NWProxyConfigCreateHttpConnect(proxy_endpoint NWEndpoint, proxy_tls_options
 var _nWProxyConfigCreateObliviousHttp func(relay NWRelayHop, relay_resource_path string, gateway_key_config *byte, gateway_key_config_length uintptr) NWProxyConfig
 var _nWProxyConfigCreateObliviousHttpErr error
 
-func tryNWProxyConfigCreateObliviousHttp(relay NWRelayHop, relay_resource_path string, gateway_key_config []byte, gateway_key_config_length uintptr) (NWProxyConfig, error) {
+// TryNWProxyConfigCreateObliviousHttp is like [NWProxyConfigCreateObliviousHttp] but returns an error
+// instead of panicking if nw_proxy_config_create_oblivious_http is unavailable at run time.
+func TryNWProxyConfigCreateObliviousHttp(relay NWRelayHop, relay_resource_path string, gateway_key_config []byte, gateway_key_config_length uintptr) (NWProxyConfig, error) {
 	if _nWProxyConfigCreateObliviousHttp == nil {
 		return *new(NWProxyConfig), symbolCallError("nw_proxy_config_create_oblivious_http", "14.0", _nWProxyConfigCreateObliviousHttpErr)
 	}
@@ -6869,9 +8489,12 @@ func tryNWProxyConfigCreateObliviousHttp(relay NWRelayHop, relay_resource_path s
 
 // NWProxyConfigCreateObliviousHttp initializes an Oblivious HTTP proxy configuration using a relay and a gateway.
 //
+// It panics if nw_proxy_config_create_oblivious_http is unavailable at run time;
+// use [TryNWProxyConfigCreateObliviousHttp] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_proxy_config_create_oblivious_http(_:_:_:_:)
 func NWProxyConfigCreateObliviousHttp(relay NWRelayHop, relay_resource_path string, gateway_key_config []byte, gateway_key_config_length uintptr) NWProxyConfig {
-	result, callErr := tryNWProxyConfigCreateObliviousHttp(relay, relay_resource_path, gateway_key_config, gateway_key_config_length)
+	result, callErr := TryNWProxyConfigCreateObliviousHttp(relay, relay_resource_path, gateway_key_config, gateway_key_config_length)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -6881,7 +8504,9 @@ func NWProxyConfigCreateObliviousHttp(relay NWRelayHop, relay_resource_path stri
 var _nWProxyConfigCreateRelay func(first_hop NWRelayHop, second_hop NWRelayHop) NWProxyConfig
 var _nWProxyConfigCreateRelayErr error
 
-func tryNWProxyConfigCreateRelay(first_hop NWRelayHop, second_hop NWRelayHop) (NWProxyConfig, error) {
+// TryNWProxyConfigCreateRelay is like [NWProxyConfigCreateRelay] but returns an error
+// instead of panicking if nw_proxy_config_create_relay is unavailable at run time.
+func TryNWProxyConfigCreateRelay(first_hop NWRelayHop, second_hop NWRelayHop) (NWProxyConfig, error) {
 	if _nWProxyConfigCreateRelay == nil {
 		return *new(NWProxyConfig), symbolCallError("nw_proxy_config_create_relay", "14.0", _nWProxyConfigCreateRelayErr)
 	}
@@ -6890,9 +8515,12 @@ func tryNWProxyConfigCreateRelay(first_hop NWRelayHop, second_hop NWRelayHop) (N
 
 // NWProxyConfigCreateRelay initializes a proxy configuration with one or two relay hops.
 //
+// It panics if nw_proxy_config_create_relay is unavailable at run time;
+// use [TryNWProxyConfigCreateRelay] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_proxy_config_create_relay(_:_:)
 func NWProxyConfigCreateRelay(first_hop NWRelayHop, second_hop NWRelayHop) NWProxyConfig {
-	result, callErr := tryNWProxyConfigCreateRelay(first_hop, second_hop)
+	result, callErr := TryNWProxyConfigCreateRelay(first_hop, second_hop)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -6902,7 +8530,9 @@ func NWProxyConfigCreateRelay(first_hop NWRelayHop, second_hop NWRelayHop) NWPro
 var _nWProxyConfigCreateSocksv5 func(proxy_endpoint NWEndpoint) NWProxyConfig
 var _nWProxyConfigCreateSocksv5Err error
 
-func tryNWProxyConfigCreateSocksv5(proxy_endpoint NWEndpoint) (NWProxyConfig, error) {
+// TryNWProxyConfigCreateSocksv5 is like [NWProxyConfigCreateSocksv5] but returns an error
+// instead of panicking if nw_proxy_config_create_socksv5 is unavailable at run time.
+func TryNWProxyConfigCreateSocksv5(proxy_endpoint NWEndpoint) (NWProxyConfig, error) {
 	if _nWProxyConfigCreateSocksv5 == nil {
 		return *new(NWProxyConfig), symbolCallError("nw_proxy_config_create_socksv5", "14.0", _nWProxyConfigCreateSocksv5Err)
 	}
@@ -6911,9 +8541,12 @@ func tryNWProxyConfigCreateSocksv5(proxy_endpoint NWEndpoint) (NWProxyConfig, er
 
 // NWProxyConfigCreateSocksv5 initializes a SOCKSv5 proxy configuration.
 //
+// It panics if nw_proxy_config_create_socksv5 is unavailable at run time;
+// use [TryNWProxyConfigCreateSocksv5] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_proxy_config_create_socksv5(_:)
 func NWProxyConfigCreateSocksv5(proxy_endpoint NWEndpoint) NWProxyConfig {
-	result, callErr := tryNWProxyConfigCreateSocksv5(proxy_endpoint)
+	result, callErr := TryNWProxyConfigCreateSocksv5(proxy_endpoint)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -6923,7 +8556,9 @@ func NWProxyConfigCreateSocksv5(proxy_endpoint NWEndpoint) NWProxyConfig {
 var _nWProxyConfigEnumerateExcludedDomains func(config NWProxyConfig, enumerator unsafe.Pointer)
 var _nWProxyConfigEnumerateExcludedDomainsErr error
 
-func tryNWProxyConfigEnumerateExcludedDomains(config NWProxyConfig, enumerator NWProxyDomainEnumerator) error {
+// TryNWProxyConfigEnumerateExcludedDomains is like [NWProxyConfigEnumerateExcludedDomains] but returns an error
+// instead of panicking if nw_proxy_config_enumerate_excluded_domains is unavailable at run time.
+func TryNWProxyConfigEnumerateExcludedDomains(config NWProxyConfig, enumerator NWProxyDomainEnumerator) error {
 	if _nWProxyConfigEnumerateExcludedDomains == nil {
 		return symbolCallError("nw_proxy_config_enumerate_excluded_domains", "14.0", _nWProxyConfigEnumerateExcludedDomainsErr)
 	}
@@ -6936,9 +8571,12 @@ func tryNWProxyConfigEnumerateExcludedDomains(config NWProxyConfig, enumerator N
 
 // NWProxyConfigEnumerateExcludedDomains.
 //
+// It panics if nw_proxy_config_enumerate_excluded_domains is unavailable at run time;
+// use [TryNWProxyConfigEnumerateExcludedDomains] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_proxy_config_enumerate_excluded_domains(_:_:)
 func NWProxyConfigEnumerateExcludedDomains(config NWProxyConfig, enumerator NWProxyDomainEnumerator) {
-	if callErr := tryNWProxyConfigEnumerateExcludedDomains(config, enumerator); callErr != nil {
+	if callErr := TryNWProxyConfigEnumerateExcludedDomains(config, enumerator); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -6946,7 +8584,9 @@ func NWProxyConfigEnumerateExcludedDomains(config NWProxyConfig, enumerator NWPr
 var _nWProxyConfigEnumerateMatchDomains func(config NWProxyConfig, enumerator unsafe.Pointer)
 var _nWProxyConfigEnumerateMatchDomainsErr error
 
-func tryNWProxyConfigEnumerateMatchDomains(config NWProxyConfig, enumerator NWProxyDomainEnumerator) error {
+// TryNWProxyConfigEnumerateMatchDomains is like [NWProxyConfigEnumerateMatchDomains] but returns an error
+// instead of panicking if nw_proxy_config_enumerate_match_domains is unavailable at run time.
+func TryNWProxyConfigEnumerateMatchDomains(config NWProxyConfig, enumerator NWProxyDomainEnumerator) error {
 	if _nWProxyConfigEnumerateMatchDomains == nil {
 		return symbolCallError("nw_proxy_config_enumerate_match_domains", "14.0", _nWProxyConfigEnumerateMatchDomainsErr)
 	}
@@ -6959,9 +8599,12 @@ func tryNWProxyConfigEnumerateMatchDomains(config NWProxyConfig, enumerator NWPr
 
 // NWProxyConfigEnumerateMatchDomains.
 //
+// It panics if nw_proxy_config_enumerate_match_domains is unavailable at run time;
+// use [TryNWProxyConfigEnumerateMatchDomains] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_proxy_config_enumerate_match_domains(_:_:)
 func NWProxyConfigEnumerateMatchDomains(config NWProxyConfig, enumerator NWProxyDomainEnumerator) {
-	if callErr := tryNWProxyConfigEnumerateMatchDomains(config, enumerator); callErr != nil {
+	if callErr := TryNWProxyConfigEnumerateMatchDomains(config, enumerator); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -6969,7 +8612,9 @@ func NWProxyConfigEnumerateMatchDomains(config NWProxyConfig, enumerator NWProxy
 var _nWProxyConfigGetFailoverAllowed func(proxy_config NWProxyConfig) bool
 var _nWProxyConfigGetFailoverAllowedErr error
 
-func tryNWProxyConfigGetFailoverAllowed(proxy_config NWProxyConfig) (bool, error) {
+// TryNWProxyConfigGetFailoverAllowed is like [NWProxyConfigGetFailoverAllowed] but returns an error
+// instead of panicking if nw_proxy_config_get_failover_allowed is unavailable at run time.
+func TryNWProxyConfigGetFailoverAllowed(proxy_config NWProxyConfig) (bool, error) {
 	if _nWProxyConfigGetFailoverAllowed == nil {
 		return false, symbolCallError("nw_proxy_config_get_failover_allowed", "14.0", _nWProxyConfigGetFailoverAllowedErr)
 	}
@@ -6978,9 +8623,12 @@ func tryNWProxyConfigGetFailoverAllowed(proxy_config NWProxyConfig) (bool, error
 
 // NWProxyConfigGetFailoverAllowed checks if a proxy configuration allows failover to non-proxied connections.
 //
+// It panics if nw_proxy_config_get_failover_allowed is unavailable at run time;
+// use [TryNWProxyConfigGetFailoverAllowed] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_proxy_config_get_failover_allowed(_:)
 func NWProxyConfigGetFailoverAllowed(proxy_config NWProxyConfig) bool {
-	result, callErr := tryNWProxyConfigGetFailoverAllowed(proxy_config)
+	result, callErr := TryNWProxyConfigGetFailoverAllowed(proxy_config)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -6990,7 +8638,9 @@ func NWProxyConfigGetFailoverAllowed(proxy_config NWProxyConfig) bool {
 var _nWProxyConfigSetFailoverAllowed func(proxy_config NWProxyConfig, failover_allowed bool)
 var _nWProxyConfigSetFailoverAllowedErr error
 
-func tryNWProxyConfigSetFailoverAllowed(proxy_config NWProxyConfig, failover_allowed bool) error {
+// TryNWProxyConfigSetFailoverAllowed is like [NWProxyConfigSetFailoverAllowed] but returns an error
+// instead of panicking if nw_proxy_config_set_failover_allowed is unavailable at run time.
+func TryNWProxyConfigSetFailoverAllowed(proxy_config NWProxyConfig, failover_allowed bool) error {
 	if _nWProxyConfigSetFailoverAllowed == nil {
 		return symbolCallError("nw_proxy_config_set_failover_allowed", "14.0", _nWProxyConfigSetFailoverAllowedErr)
 	}
@@ -7000,9 +8650,12 @@ func tryNWProxyConfigSetFailoverAllowed(proxy_config NWProxyConfig, failover_all
 
 // NWProxyConfigSetFailoverAllowed configures whether or not a proxy configuration allows failover to non-proxied connections.
 //
+// It panics if nw_proxy_config_set_failover_allowed is unavailable at run time;
+// use [TryNWProxyConfigSetFailoverAllowed] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_proxy_config_set_failover_allowed(_:_:)
 func NWProxyConfigSetFailoverAllowed(proxy_config NWProxyConfig, failover_allowed bool) {
-	if callErr := tryNWProxyConfigSetFailoverAllowed(proxy_config, failover_allowed); callErr != nil {
+	if callErr := TryNWProxyConfigSetFailoverAllowed(proxy_config, failover_allowed); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -7010,7 +8663,9 @@ func NWProxyConfigSetFailoverAllowed(proxy_config NWProxyConfig, failover_allowe
 var _nWProxyConfigSetUsernameAndPassword func(proxy_config NWProxyConfig, username string, password string)
 var _nWProxyConfigSetUsernameAndPasswordErr error
 
-func tryNWProxyConfigSetUsernameAndPassword(proxy_config NWProxyConfig, username string, password string) error {
+// TryNWProxyConfigSetUsernameAndPassword is like [NWProxyConfigSetUsernameAndPassword] but returns an error
+// instead of panicking if nw_proxy_config_set_username_and_password is unavailable at run time.
+func TryNWProxyConfigSetUsernameAndPassword(proxy_config NWProxyConfig, username string, password string) error {
 	if _nWProxyConfigSetUsernameAndPassword == nil {
 		return symbolCallError("nw_proxy_config_set_username_and_password", "14.0", _nWProxyConfigSetUsernameAndPasswordErr)
 	}
@@ -7020,9 +8675,12 @@ func tryNWProxyConfigSetUsernameAndPassword(proxy_config NWProxyConfig, username
 
 // NWProxyConfigSetUsernameAndPassword sets a username and password to use as authentication for a proxy configuration.
 //
+// It panics if nw_proxy_config_set_username_and_password is unavailable at run time;
+// use [TryNWProxyConfigSetUsernameAndPassword] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_proxy_config_set_username_and_password(_:_:_:)
 func NWProxyConfigSetUsernameAndPassword(proxy_config NWProxyConfig, username string, password string) {
-	if callErr := tryNWProxyConfigSetUsernameAndPassword(proxy_config, username, password); callErr != nil {
+	if callErr := TryNWProxyConfigSetUsernameAndPassword(proxy_config, username, password); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -7030,7 +8688,9 @@ func NWProxyConfigSetUsernameAndPassword(proxy_config NWProxyConfig, username st
 var _nWQuicAddTLSApplicationProtocol func(options NWProtocolOptions, application_protocol string)
 var _nWQuicAddTLSApplicationProtocolErr error
 
-func tryNWQuicAddTLSApplicationProtocol(options NWProtocolOptions, application_protocol string) error {
+// TryNWQuicAddTLSApplicationProtocol is like [NWQuicAddTLSApplicationProtocol] but returns an error
+// instead of panicking if nw_quic_add_tls_application_protocol is unavailable at run time.
+func TryNWQuicAddTLSApplicationProtocol(options NWProtocolOptions, application_protocol string) error {
 	if _nWQuicAddTLSApplicationProtocol == nil {
 		return symbolCallError("nw_quic_add_tls_application_protocol", "12.0", _nWQuicAddTLSApplicationProtocolErr)
 	}
@@ -7040,9 +8700,12 @@ func tryNWQuicAddTLSApplicationProtocol(options NWProtocolOptions, application_p
 
 // NWQuicAddTLSApplicationProtocol adds a supported Application-Layer Protocol Negotiation value.
 //
+// It panics if nw_quic_add_tls_application_protocol is unavailable at run time;
+// use [TryNWQuicAddTLSApplicationProtocol] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_quic_add_tls_application_protocol(_:_:)
 func NWQuicAddTLSApplicationProtocol(options NWProtocolOptions, application_protocol string) {
-	if callErr := tryNWQuicAddTLSApplicationProtocol(options, application_protocol); callErr != nil {
+	if callErr := TryNWQuicAddTLSApplicationProtocol(options, application_protocol); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -7050,7 +8713,9 @@ func NWQuicAddTLSApplicationProtocol(options NWProtocolOptions, application_prot
 var _nWQuicCopySecProtocolMetadata func(metadata NWProtocolMetadata) security.Sec_protocol_metadata_t
 var _nWQuicCopySecProtocolMetadataErr error
 
-func tryNWQuicCopySecProtocolMetadata(metadata NWProtocolMetadata) (security.Sec_protocol_metadata_t, error) {
+// TryNWQuicCopySecProtocolMetadata is like [NWQuicCopySecProtocolMetadata] but returns an error
+// instead of panicking if nw_quic_copy_sec_protocol_metadata is unavailable at run time.
+func TryNWQuicCopySecProtocolMetadata(metadata NWProtocolMetadata) (security.Sec_protocol_metadata_t, error) {
 	if _nWQuicCopySecProtocolMetadata == nil {
 		return *new(security.Sec_protocol_metadata_t), symbolCallError("nw_quic_copy_sec_protocol_metadata", "12.0", _nWQuicCopySecProtocolMetadataErr)
 	}
@@ -7059,9 +8724,12 @@ func tryNWQuicCopySecProtocolMetadata(metadata NWProtocolMetadata) (security.Sec
 
 // NWQuicCopySecProtocolMetadata accesses the result of the QUIC handshake.
 //
+// It panics if nw_quic_copy_sec_protocol_metadata is unavailable at run time;
+// use [TryNWQuicCopySecProtocolMetadata] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_quic_copy_sec_protocol_metadata(_:)
 func NWQuicCopySecProtocolMetadata(metadata NWProtocolMetadata) security.Sec_protocol_metadata_t {
-	result, callErr := tryNWQuicCopySecProtocolMetadata(metadata)
+	result, callErr := TryNWQuicCopySecProtocolMetadata(metadata)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -7071,7 +8739,9 @@ func NWQuicCopySecProtocolMetadata(metadata NWProtocolMetadata) security.Sec_pro
 var _nWQuicCopySecProtocolOptions func(options NWProtocolOptions) security.Sec_protocol_options_t
 var _nWQuicCopySecProtocolOptionsErr error
 
-func tryNWQuicCopySecProtocolOptions(options NWProtocolOptions) (security.Sec_protocol_options_t, error) {
+// TryNWQuicCopySecProtocolOptions is like [NWQuicCopySecProtocolOptions] but returns an error
+// instead of panicking if nw_quic_copy_sec_protocol_options is unavailable at run time.
+func TryNWQuicCopySecProtocolOptions(options NWProtocolOptions) (security.Sec_protocol_options_t, error) {
 	if _nWQuicCopySecProtocolOptions == nil {
 		return *new(security.Sec_protocol_options_t), symbolCallError("nw_quic_copy_sec_protocol_options", "12.0", _nWQuicCopySecProtocolOptionsErr)
 	}
@@ -7080,9 +8750,12 @@ func tryNWQuicCopySecProtocolOptions(options NWProtocolOptions) (security.Sec_pr
 
 // NWQuicCopySecProtocolOptions accesses the handshake security options QUIC will use.
 //
+// It panics if nw_quic_copy_sec_protocol_options is unavailable at run time;
+// use [TryNWQuicCopySecProtocolOptions] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_quic_copy_sec_protocol_options(_:)
 func NWQuicCopySecProtocolOptions(options NWProtocolOptions) security.Sec_protocol_options_t {
-	result, callErr := tryNWQuicCopySecProtocolOptions(options)
+	result, callErr := TryNWQuicCopySecProtocolOptions(options)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -7092,7 +8765,9 @@ func NWQuicCopySecProtocolOptions(options NWProtocolOptions) security.Sec_protoc
 var _nWQuicCreateOptions func() NWProtocolOptions
 var _nWQuicCreateOptionsErr error
 
-func tryNWQuicCreateOptions() (NWProtocolOptions, error) {
+// TryNWQuicCreateOptions is like [NWQuicCreateOptions] but returns an error
+// instead of panicking if nw_quic_create_options is unavailable at run time.
+func TryNWQuicCreateOptions() (NWProtocolOptions, error) {
 	if _nWQuicCreateOptions == nil {
 		return *new(NWProtocolOptions), symbolCallError("nw_quic_create_options", "12.0", _nWQuicCreateOptionsErr)
 	}
@@ -7101,9 +8776,12 @@ func tryNWQuicCreateOptions() (NWProtocolOptions, error) {
 
 // NWQuicCreateOptions initializes a default set of QUIC connection options.
 //
+// It panics if nw_quic_create_options is unavailable at run time;
+// use [TryNWQuicCreateOptions] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_quic_create_options()
 func NWQuicCreateOptions() NWProtocolOptions {
-	result, callErr := tryNWQuicCreateOptions()
+	result, callErr := TryNWQuicCreateOptions()
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -7113,7 +8791,9 @@ func NWQuicCreateOptions() NWProtocolOptions {
 var _nWQuicGetApplicationError func(metadata NWProtocolMetadata) uint64
 var _nWQuicGetApplicationErrorErr error
 
-func tryNWQuicGetApplicationError(metadata NWProtocolMetadata) (uint64, error) {
+// TryNWQuicGetApplicationError is like [NWQuicGetApplicationError] but returns an error
+// instead of panicking if nw_quic_get_application_error is unavailable at run time.
+func TryNWQuicGetApplicationError(metadata NWProtocolMetadata) (uint64, error) {
 	if _nWQuicGetApplicationError == nil {
 		return 0, symbolCallError("nw_quic_get_application_error", "12.0", _nWQuicGetApplicationErrorErr)
 	}
@@ -7122,9 +8802,12 @@ func tryNWQuicGetApplicationError(metadata NWProtocolMetadata) (uint64, error) {
 
 // NWQuicGetApplicationError accesses the QUIC application error code received from the peer.
 //
+// It panics if nw_quic_get_application_error is unavailable at run time;
+// use [TryNWQuicGetApplicationError] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_quic_get_application_error(_:)
 func NWQuicGetApplicationError(metadata NWProtocolMetadata) uint64 {
-	result, callErr := tryNWQuicGetApplicationError(metadata)
+	result, callErr := TryNWQuicGetApplicationError(metadata)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -7134,7 +8817,9 @@ func NWQuicGetApplicationError(metadata NWProtocolMetadata) uint64 {
 var _nWQuicGetApplicationErrorReason func(metadata NWProtocolMetadata) *byte
 var _nWQuicGetApplicationErrorReasonErr error
 
-func tryNWQuicGetApplicationErrorReason(metadata NWProtocolMetadata) (*byte, error) {
+// TryNWQuicGetApplicationErrorReason is like [NWQuicGetApplicationErrorReason] but returns an error
+// instead of panicking if nw_quic_get_application_error_reason is unavailable at run time.
+func TryNWQuicGetApplicationErrorReason(metadata NWProtocolMetadata) (*byte, error) {
 	if _nWQuicGetApplicationErrorReason == nil {
 		return nil, symbolCallError("nw_quic_get_application_error_reason", "12.0", _nWQuicGetApplicationErrorReasonErr)
 	}
@@ -7143,9 +8828,12 @@ func tryNWQuicGetApplicationErrorReason(metadata NWProtocolMetadata) (*byte, err
 
 // NWQuicGetApplicationErrorReason accesses the QUIC application error reason received from the peer.
 //
+// It panics if nw_quic_get_application_error_reason is unavailable at run time;
+// use [TryNWQuicGetApplicationErrorReason] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_quic_get_application_error_reason(_:)
 func NWQuicGetApplicationErrorReason(metadata NWProtocolMetadata) *byte {
-	result, callErr := tryNWQuicGetApplicationErrorReason(metadata)
+	result, callErr := TryNWQuicGetApplicationErrorReason(metadata)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -7155,7 +8843,9 @@ func NWQuicGetApplicationErrorReason(metadata NWProtocolMetadata) *byte {
 var _nWQuicGetIdleTimeout func(options NWProtocolOptions) uint32
 var _nWQuicGetIdleTimeoutErr error
 
-func tryNWQuicGetIdleTimeout(options NWProtocolOptions) (uint32, error) {
+// TryNWQuicGetIdleTimeout is like [NWQuicGetIdleTimeout] but returns an error
+// instead of panicking if nw_quic_get_idle_timeout is unavailable at run time.
+func TryNWQuicGetIdleTimeout(options NWProtocolOptions) (uint32, error) {
 	if _nWQuicGetIdleTimeout == nil {
 		return 0, symbolCallError("nw_quic_get_idle_timeout", "12.0", _nWQuicGetIdleTimeoutErr)
 	}
@@ -7164,9 +8854,12 @@ func tryNWQuicGetIdleTimeout(options NWProtocolOptions) (uint32, error) {
 
 // NWQuicGetIdleTimeout accesses the idle timeout for the QUIC connection, in milliseconds.
 //
+// It panics if nw_quic_get_idle_timeout is unavailable at run time;
+// use [TryNWQuicGetIdleTimeout] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_quic_get_idle_timeout(_:)
 func NWQuicGetIdleTimeout(options NWProtocolOptions) uint32 {
-	result, callErr := tryNWQuicGetIdleTimeout(options)
+	result, callErr := TryNWQuicGetIdleTimeout(options)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -7176,7 +8869,9 @@ func NWQuicGetIdleTimeout(options NWProtocolOptions) uint32 {
 var _nWQuicGetInitialMaxData func(options NWProtocolOptions) uint64
 var _nWQuicGetInitialMaxDataErr error
 
-func tryNWQuicGetInitialMaxData(options NWProtocolOptions) (uint64, error) {
+// TryNWQuicGetInitialMaxData is like [NWQuicGetInitialMaxData] but returns an error
+// instead of panicking if nw_quic_get_initial_max_data is unavailable at run time.
+func TryNWQuicGetInitialMaxData(options NWProtocolOptions) (uint64, error) {
 	if _nWQuicGetInitialMaxData == nil {
 		return 0, symbolCallError("nw_quic_get_initial_max_data", "12.0", _nWQuicGetInitialMaxDataErr)
 	}
@@ -7185,9 +8880,12 @@ func tryNWQuicGetInitialMaxData(options NWProtocolOptions) (uint64, error) {
 
 // NWQuicGetInitialMaxData accesses a QUIC connection’s initial maximum data transport parameter.
 //
+// It panics if nw_quic_get_initial_max_data is unavailable at run time;
+// use [TryNWQuicGetInitialMaxData] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_quic_get_initial_max_data(_:)
 func NWQuicGetInitialMaxData(options NWProtocolOptions) uint64 {
-	result, callErr := tryNWQuicGetInitialMaxData(options)
+	result, callErr := TryNWQuicGetInitialMaxData(options)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -7197,7 +8895,9 @@ func NWQuicGetInitialMaxData(options NWProtocolOptions) uint64 {
 var _nWQuicGetInitialMaxStreamDataBidirectionalLocal func(options NWProtocolOptions) uint64
 var _nWQuicGetInitialMaxStreamDataBidirectionalLocalErr error
 
-func tryNWQuicGetInitialMaxStreamDataBidirectionalLocal(options NWProtocolOptions) (uint64, error) {
+// TryNWQuicGetInitialMaxStreamDataBidirectionalLocal is like [NWQuicGetInitialMaxStreamDataBidirectionalLocal] but returns an error
+// instead of panicking if nw_quic_get_initial_max_stream_data_bidirectional_local is unavailable at run time.
+func TryNWQuicGetInitialMaxStreamDataBidirectionalLocal(options NWProtocolOptions) (uint64, error) {
 	if _nWQuicGetInitialMaxStreamDataBidirectionalLocal == nil {
 		return 0, symbolCallError("nw_quic_get_initial_max_stream_data_bidirectional_local", "12.0", _nWQuicGetInitialMaxStreamDataBidirectionalLocalErr)
 	}
@@ -7206,9 +8906,12 @@ func tryNWQuicGetInitialMaxStreamDataBidirectionalLocal(options NWProtocolOption
 
 // NWQuicGetInitialMaxStreamDataBidirectionalLocal accesses a QUIC connection’s initial maximum stream data limit for locally-initiated bidirectional streams.
 //
+// It panics if nw_quic_get_initial_max_stream_data_bidirectional_local is unavailable at run time;
+// use [TryNWQuicGetInitialMaxStreamDataBidirectionalLocal] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_quic_get_initial_max_stream_data_bidirectional_local(_:)
 func NWQuicGetInitialMaxStreamDataBidirectionalLocal(options NWProtocolOptions) uint64 {
-	result, callErr := tryNWQuicGetInitialMaxStreamDataBidirectionalLocal(options)
+	result, callErr := TryNWQuicGetInitialMaxStreamDataBidirectionalLocal(options)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -7218,7 +8921,9 @@ func NWQuicGetInitialMaxStreamDataBidirectionalLocal(options NWProtocolOptions) 
 var _nWQuicGetInitialMaxStreamDataBidirectionalRemote func(options NWProtocolOptions) uint64
 var _nWQuicGetInitialMaxStreamDataBidirectionalRemoteErr error
 
-func tryNWQuicGetInitialMaxStreamDataBidirectionalRemote(options NWProtocolOptions) (uint64, error) {
+// TryNWQuicGetInitialMaxStreamDataBidirectionalRemote is like [NWQuicGetInitialMaxStreamDataBidirectionalRemote] but returns an error
+// instead of panicking if nw_quic_get_initial_max_stream_data_bidirectional_remote is unavailable at run time.
+func TryNWQuicGetInitialMaxStreamDataBidirectionalRemote(options NWProtocolOptions) (uint64, error) {
 	if _nWQuicGetInitialMaxStreamDataBidirectionalRemote == nil {
 		return 0, symbolCallError("nw_quic_get_initial_max_stream_data_bidirectional_remote", "12.0", _nWQuicGetInitialMaxStreamDataBidirectionalRemoteErr)
 	}
@@ -7227,9 +8932,12 @@ func tryNWQuicGetInitialMaxStreamDataBidirectionalRemote(options NWProtocolOptio
 
 // NWQuicGetInitialMaxStreamDataBidirectionalRemote accesses a QUIC connection’s initial maximum stream data limit for remote-initiated bidirectional streams.
 //
+// It panics if nw_quic_get_initial_max_stream_data_bidirectional_remote is unavailable at run time;
+// use [TryNWQuicGetInitialMaxStreamDataBidirectionalRemote] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_quic_get_initial_max_stream_data_bidirectional_remote(_:)
 func NWQuicGetInitialMaxStreamDataBidirectionalRemote(options NWProtocolOptions) uint64 {
-	result, callErr := tryNWQuicGetInitialMaxStreamDataBidirectionalRemote(options)
+	result, callErr := TryNWQuicGetInitialMaxStreamDataBidirectionalRemote(options)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -7239,7 +8947,9 @@ func NWQuicGetInitialMaxStreamDataBidirectionalRemote(options NWProtocolOptions)
 var _nWQuicGetInitialMaxStreamDataUnidirectional func(options NWProtocolOptions) uint64
 var _nWQuicGetInitialMaxStreamDataUnidirectionalErr error
 
-func tryNWQuicGetInitialMaxStreamDataUnidirectional(options NWProtocolOptions) (uint64, error) {
+// TryNWQuicGetInitialMaxStreamDataUnidirectional is like [NWQuicGetInitialMaxStreamDataUnidirectional] but returns an error
+// instead of panicking if nw_quic_get_initial_max_stream_data_unidirectional is unavailable at run time.
+func TryNWQuicGetInitialMaxStreamDataUnidirectional(options NWProtocolOptions) (uint64, error) {
 	if _nWQuicGetInitialMaxStreamDataUnidirectional == nil {
 		return 0, symbolCallError("nw_quic_get_initial_max_stream_data_unidirectional", "12.0", _nWQuicGetInitialMaxStreamDataUnidirectionalErr)
 	}
@@ -7248,9 +8958,12 @@ func tryNWQuicGetInitialMaxStreamDataUnidirectional(options NWProtocolOptions) (
 
 // NWQuicGetInitialMaxStreamDataUnidirectional accesses a QUIC connection’s initial maximum stream data limit for unidirectional streams.
 //
+// It panics if nw_quic_get_initial_max_stream_data_unidirectional is unavailable at run time;
+// use [TryNWQuicGetInitialMaxStreamDataUnidirectional] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_quic_get_initial_max_stream_data_unidirectional(_:)
 func NWQuicGetInitialMaxStreamDataUnidirectional(options NWProtocolOptions) uint64 {
-	result, callErr := tryNWQuicGetInitialMaxStreamDataUnidirectional(options)
+	result, callErr := TryNWQuicGetInitialMaxStreamDataUnidirectional(options)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -7260,7 +8973,9 @@ func NWQuicGetInitialMaxStreamDataUnidirectional(options NWProtocolOptions) uint
 var _nWQuicGetInitialMaxStreamsBidirectional func(options NWProtocolOptions) uint64
 var _nWQuicGetInitialMaxStreamsBidirectionalErr error
 
-func tryNWQuicGetInitialMaxStreamsBidirectional(options NWProtocolOptions) (uint64, error) {
+// TryNWQuicGetInitialMaxStreamsBidirectional is like [NWQuicGetInitialMaxStreamsBidirectional] but returns an error
+// instead of panicking if nw_quic_get_initial_max_streams_bidirectional is unavailable at run time.
+func TryNWQuicGetInitialMaxStreamsBidirectional(options NWProtocolOptions) (uint64, error) {
 	if _nWQuicGetInitialMaxStreamsBidirectional == nil {
 		return 0, symbolCallError("nw_quic_get_initial_max_streams_bidirectional", "12.0", _nWQuicGetInitialMaxStreamsBidirectionalErr)
 	}
@@ -7269,9 +8984,12 @@ func tryNWQuicGetInitialMaxStreamsBidirectional(options NWProtocolOptions) (uint
 
 // NWQuicGetInitialMaxStreamsBidirectional accesses a QUIC connection’s initial maximum number of bidirectional streams.
 //
+// It panics if nw_quic_get_initial_max_streams_bidirectional is unavailable at run time;
+// use [TryNWQuicGetInitialMaxStreamsBidirectional] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_quic_get_initial_max_streams_bidirectional(_:)
 func NWQuicGetInitialMaxStreamsBidirectional(options NWProtocolOptions) uint64 {
-	result, callErr := tryNWQuicGetInitialMaxStreamsBidirectional(options)
+	result, callErr := TryNWQuicGetInitialMaxStreamsBidirectional(options)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -7281,7 +8999,9 @@ func NWQuicGetInitialMaxStreamsBidirectional(options NWProtocolOptions) uint64 {
 var _nWQuicGetInitialMaxStreamsUnidirectional func(options NWProtocolOptions) uint64
 var _nWQuicGetInitialMaxStreamsUnidirectionalErr error
 
-func tryNWQuicGetInitialMaxStreamsUnidirectional(options NWProtocolOptions) (uint64, error) {
+// TryNWQuicGetInitialMaxStreamsUnidirectional is like [NWQuicGetInitialMaxStreamsUnidirectional] but returns an error
+// instead of panicking if nw_quic_get_initial_max_streams_unidirectional is unavailable at run time.
+func TryNWQuicGetInitialMaxStreamsUnidirectional(options NWProtocolOptions) (uint64, error) {
 	if _nWQuicGetInitialMaxStreamsUnidirectional == nil {
 		return 0, symbolCallError("nw_quic_get_initial_max_streams_unidirectional", "12.0", _nWQuicGetInitialMaxStreamsUnidirectionalErr)
 	}
@@ -7290,9 +9010,12 @@ func tryNWQuicGetInitialMaxStreamsUnidirectional(options NWProtocolOptions) (uin
 
 // NWQuicGetInitialMaxStreamsUnidirectional accesses a QUIC connection’s initial maximum number of unidirectional streams.
 //
+// It panics if nw_quic_get_initial_max_streams_unidirectional is unavailable at run time;
+// use [TryNWQuicGetInitialMaxStreamsUnidirectional] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_quic_get_initial_max_streams_unidirectional(_:)
 func NWQuicGetInitialMaxStreamsUnidirectional(options NWProtocolOptions) uint64 {
-	result, callErr := tryNWQuicGetInitialMaxStreamsUnidirectional(options)
+	result, callErr := TryNWQuicGetInitialMaxStreamsUnidirectional(options)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -7302,7 +9025,9 @@ func NWQuicGetInitialMaxStreamsUnidirectional(options NWProtocolOptions) uint64 
 var _nWQuicGetKeepaliveInterval func(metadata NWProtocolMetadata) uint16
 var _nWQuicGetKeepaliveIntervalErr error
 
-func tryNWQuicGetKeepaliveInterval(metadata NWProtocolMetadata) (uint16, error) {
+// TryNWQuicGetKeepaliveInterval is like [NWQuicGetKeepaliveInterval] but returns an error
+// instead of panicking if nw_quic_get_keepalive_interval is unavailable at run time.
+func TryNWQuicGetKeepaliveInterval(metadata NWProtocolMetadata) (uint16, error) {
 	if _nWQuicGetKeepaliveInterval == nil {
 		return 0, symbolCallError("nw_quic_get_keepalive_interval", "12.0", _nWQuicGetKeepaliveIntervalErr)
 	}
@@ -7311,9 +9036,12 @@ func tryNWQuicGetKeepaliveInterval(metadata NWProtocolMetadata) (uint16, error) 
 
 // NWQuicGetKeepaliveInterval accesses the keepalive interval for the QUIC connection, in seconds.
 //
+// It panics if nw_quic_get_keepalive_interval is unavailable at run time;
+// use [TryNWQuicGetKeepaliveInterval] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_quic_get_keepalive_interval(_:)
 func NWQuicGetKeepaliveInterval(metadata NWProtocolMetadata) uint16 {
-	result, callErr := tryNWQuicGetKeepaliveInterval(metadata)
+	result, callErr := TryNWQuicGetKeepaliveInterval(metadata)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -7323,7 +9051,9 @@ func NWQuicGetKeepaliveInterval(metadata NWProtocolMetadata) uint16 {
 var _nWQuicGetLocalMaxStreamsBidirectional func(metadata NWProtocolMetadata) uint64
 var _nWQuicGetLocalMaxStreamsBidirectionalErr error
 
-func tryNWQuicGetLocalMaxStreamsBidirectional(metadata NWProtocolMetadata) (uint64, error) {
+// TryNWQuicGetLocalMaxStreamsBidirectional is like [NWQuicGetLocalMaxStreamsBidirectional] but returns an error
+// instead of panicking if nw_quic_get_local_max_streams_bidirectional is unavailable at run time.
+func TryNWQuicGetLocalMaxStreamsBidirectional(metadata NWProtocolMetadata) (uint64, error) {
 	if _nWQuicGetLocalMaxStreamsBidirectional == nil {
 		return 0, symbolCallError("nw_quic_get_local_max_streams_bidirectional", "12.0", _nWQuicGetLocalMaxStreamsBidirectionalErr)
 	}
@@ -7332,9 +9062,12 @@ func tryNWQuicGetLocalMaxStreamsBidirectional(metadata NWProtocolMetadata) (uint
 
 // NWQuicGetLocalMaxStreamsBidirectional accesses the maximum number of bidirectional streams that the peer can create on a QUIC connection.
 //
+// It panics if nw_quic_get_local_max_streams_bidirectional is unavailable at run time;
+// use [TryNWQuicGetLocalMaxStreamsBidirectional] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_quic_get_local_max_streams_bidirectional(_:)
 func NWQuicGetLocalMaxStreamsBidirectional(metadata NWProtocolMetadata) uint64 {
-	result, callErr := tryNWQuicGetLocalMaxStreamsBidirectional(metadata)
+	result, callErr := TryNWQuicGetLocalMaxStreamsBidirectional(metadata)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -7344,7 +9077,9 @@ func NWQuicGetLocalMaxStreamsBidirectional(metadata NWProtocolMetadata) uint64 {
 var _nWQuicGetLocalMaxStreamsUnidirectional func(metadata NWProtocolMetadata) uint64
 var _nWQuicGetLocalMaxStreamsUnidirectionalErr error
 
-func tryNWQuicGetLocalMaxStreamsUnidirectional(metadata NWProtocolMetadata) (uint64, error) {
+// TryNWQuicGetLocalMaxStreamsUnidirectional is like [NWQuicGetLocalMaxStreamsUnidirectional] but returns an error
+// instead of panicking if nw_quic_get_local_max_streams_unidirectional is unavailable at run time.
+func TryNWQuicGetLocalMaxStreamsUnidirectional(metadata NWProtocolMetadata) (uint64, error) {
 	if _nWQuicGetLocalMaxStreamsUnidirectional == nil {
 		return 0, symbolCallError("nw_quic_get_local_max_streams_unidirectional", "12.0", _nWQuicGetLocalMaxStreamsUnidirectionalErr)
 	}
@@ -7353,9 +9088,12 @@ func tryNWQuicGetLocalMaxStreamsUnidirectional(metadata NWProtocolMetadata) (uin
 
 // NWQuicGetLocalMaxStreamsUnidirectional accesses the maximum number of unidirectional streams that the peer can create on a QUIC connection.
 //
+// It panics if nw_quic_get_local_max_streams_unidirectional is unavailable at run time;
+// use [TryNWQuicGetLocalMaxStreamsUnidirectional] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_quic_get_local_max_streams_unidirectional(_:)
 func NWQuicGetLocalMaxStreamsUnidirectional(metadata NWProtocolMetadata) uint64 {
-	result, callErr := tryNWQuicGetLocalMaxStreamsUnidirectional(metadata)
+	result, callErr := TryNWQuicGetLocalMaxStreamsUnidirectional(metadata)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -7365,7 +9103,9 @@ func NWQuicGetLocalMaxStreamsUnidirectional(metadata NWProtocolMetadata) uint64 
 var _nWQuicGetMaxDatagramFrameSize func(options NWProtocolOptions) uint16
 var _nWQuicGetMaxDatagramFrameSizeErr error
 
-func tryNWQuicGetMaxDatagramFrameSize(options NWProtocolOptions) (uint16, error) {
+// TryNWQuicGetMaxDatagramFrameSize is like [NWQuicGetMaxDatagramFrameSize] but returns an error
+// instead of panicking if nw_quic_get_max_datagram_frame_size is unavailable at run time.
+func TryNWQuicGetMaxDatagramFrameSize(options NWProtocolOptions) (uint16, error) {
 	if _nWQuicGetMaxDatagramFrameSize == nil {
 		return 0, symbolCallError("nw_quic_get_max_datagram_frame_size", "13.0", _nWQuicGetMaxDatagramFrameSizeErr)
 	}
@@ -7374,9 +9114,12 @@ func tryNWQuicGetMaxDatagramFrameSize(options NWProtocolOptions) (uint16, error)
 
 // NWQuicGetMaxDatagramFrameSize accesses a QUIC connection’s maximum DATAGRAM frame size.
 //
+// It panics if nw_quic_get_max_datagram_frame_size is unavailable at run time;
+// use [TryNWQuicGetMaxDatagramFrameSize] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_quic_get_max_datagram_frame_size(_:)
 func NWQuicGetMaxDatagramFrameSize(options NWProtocolOptions) uint16 {
-	result, callErr := tryNWQuicGetMaxDatagramFrameSize(options)
+	result, callErr := TryNWQuicGetMaxDatagramFrameSize(options)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -7386,7 +9129,9 @@ func NWQuicGetMaxDatagramFrameSize(options NWProtocolOptions) uint16 {
 var _nWQuicGetMaxUDPPayloadSize func(options NWProtocolOptions) uint16
 var _nWQuicGetMaxUDPPayloadSizeErr error
 
-func tryNWQuicGetMaxUDPPayloadSize(options NWProtocolOptions) (uint16, error) {
+// TryNWQuicGetMaxUDPPayloadSize is like [NWQuicGetMaxUDPPayloadSize] but returns an error
+// instead of panicking if nw_quic_get_max_udp_payload_size is unavailable at run time.
+func TryNWQuicGetMaxUDPPayloadSize(options NWProtocolOptions) (uint16, error) {
 	if _nWQuicGetMaxUDPPayloadSize == nil {
 		return 0, symbolCallError("nw_quic_get_max_udp_payload_size", "12.0", _nWQuicGetMaxUDPPayloadSizeErr)
 	}
@@ -7395,9 +9140,12 @@ func tryNWQuicGetMaxUDPPayloadSize(options NWProtocolOptions) (uint16, error) {
 
 // NWQuicGetMaxUDPPayloadSize accesses the maximum length of a QUIC packet that can be received on a connection, in bytes.
 //
+// It panics if nw_quic_get_max_udp_payload_size is unavailable at run time;
+// use [TryNWQuicGetMaxUDPPayloadSize] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_quic_get_max_udp_payload_size(_:)
 func NWQuicGetMaxUDPPayloadSize(options NWProtocolOptions) uint16 {
-	result, callErr := tryNWQuicGetMaxUDPPayloadSize(options)
+	result, callErr := TryNWQuicGetMaxUDPPayloadSize(options)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -7407,7 +9155,9 @@ func NWQuicGetMaxUDPPayloadSize(options NWProtocolOptions) uint16 {
 var _nWQuicGetRemoteIdleTimeout func(metadata NWProtocolMetadata) uint64
 var _nWQuicGetRemoteIdleTimeoutErr error
 
-func tryNWQuicGetRemoteIdleTimeout(metadata NWProtocolMetadata) (uint64, error) {
+// TryNWQuicGetRemoteIdleTimeout is like [NWQuicGetRemoteIdleTimeout] but returns an error
+// instead of panicking if nw_quic_get_remote_idle_timeout is unavailable at run time.
+func TryNWQuicGetRemoteIdleTimeout(metadata NWProtocolMetadata) (uint64, error) {
 	if _nWQuicGetRemoteIdleTimeout == nil {
 		return 0, symbolCallError("nw_quic_get_remote_idle_timeout", "12.0", _nWQuicGetRemoteIdleTimeoutErr)
 	}
@@ -7416,9 +9166,12 @@ func tryNWQuicGetRemoteIdleTimeout(metadata NWProtocolMetadata) (uint64, error) 
 
 // NWQuicGetRemoteIdleTimeout accesses the idle timeout value from the peer’s transport parameters, in milliseconds.
 //
+// It panics if nw_quic_get_remote_idle_timeout is unavailable at run time;
+// use [TryNWQuicGetRemoteIdleTimeout] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_quic_get_remote_idle_timeout(_:)
 func NWQuicGetRemoteIdleTimeout(metadata NWProtocolMetadata) uint64 {
-	result, callErr := tryNWQuicGetRemoteIdleTimeout(metadata)
+	result, callErr := TryNWQuicGetRemoteIdleTimeout(metadata)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -7428,7 +9181,9 @@ func NWQuicGetRemoteIdleTimeout(metadata NWProtocolMetadata) uint64 {
 var _nWQuicGetRemoteMaxStreamsBidirectional func(metadata NWProtocolMetadata) uint64
 var _nWQuicGetRemoteMaxStreamsBidirectionalErr error
 
-func tryNWQuicGetRemoteMaxStreamsBidirectional(metadata NWProtocolMetadata) (uint64, error) {
+// TryNWQuicGetRemoteMaxStreamsBidirectional is like [NWQuicGetRemoteMaxStreamsBidirectional] but returns an error
+// instead of panicking if nw_quic_get_remote_max_streams_bidirectional is unavailable at run time.
+func TryNWQuicGetRemoteMaxStreamsBidirectional(metadata NWProtocolMetadata) (uint64, error) {
 	if _nWQuicGetRemoteMaxStreamsBidirectional == nil {
 		return 0, symbolCallError("nw_quic_get_remote_max_streams_bidirectional", "12.0", _nWQuicGetRemoteMaxStreamsBidirectionalErr)
 	}
@@ -7437,9 +9192,12 @@ func tryNWQuicGetRemoteMaxStreamsBidirectional(metadata NWProtocolMetadata) (uin
 
 // NWQuicGetRemoteMaxStreamsBidirectional accesses the maximum number of bidirectional streams advertised by peer that the connection is allowed to create.
 //
+// It panics if nw_quic_get_remote_max_streams_bidirectional is unavailable at run time;
+// use [TryNWQuicGetRemoteMaxStreamsBidirectional] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_quic_get_remote_max_streams_bidirectional(_:)
 func NWQuicGetRemoteMaxStreamsBidirectional(metadata NWProtocolMetadata) uint64 {
-	result, callErr := tryNWQuicGetRemoteMaxStreamsBidirectional(metadata)
+	result, callErr := TryNWQuicGetRemoteMaxStreamsBidirectional(metadata)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -7449,7 +9207,9 @@ func NWQuicGetRemoteMaxStreamsBidirectional(metadata NWProtocolMetadata) uint64 
 var _nWQuicGetRemoteMaxStreamsUnidirectional func(metadata NWProtocolMetadata) uint64
 var _nWQuicGetRemoteMaxStreamsUnidirectionalErr error
 
-func tryNWQuicGetRemoteMaxStreamsUnidirectional(metadata NWProtocolMetadata) (uint64, error) {
+// TryNWQuicGetRemoteMaxStreamsUnidirectional is like [NWQuicGetRemoteMaxStreamsUnidirectional] but returns an error
+// instead of panicking if nw_quic_get_remote_max_streams_unidirectional is unavailable at run time.
+func TryNWQuicGetRemoteMaxStreamsUnidirectional(metadata NWProtocolMetadata) (uint64, error) {
 	if _nWQuicGetRemoteMaxStreamsUnidirectional == nil {
 		return 0, symbolCallError("nw_quic_get_remote_max_streams_unidirectional", "12.0", _nWQuicGetRemoteMaxStreamsUnidirectionalErr)
 	}
@@ -7458,9 +9218,12 @@ func tryNWQuicGetRemoteMaxStreamsUnidirectional(metadata NWProtocolMetadata) (ui
 
 // NWQuicGetRemoteMaxStreamsUnidirectional accesses the maximum number of unidirectional streams advertised by peer that the connection is allowed to create.
 //
+// It panics if nw_quic_get_remote_max_streams_unidirectional is unavailable at run time;
+// use [TryNWQuicGetRemoteMaxStreamsUnidirectional] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_quic_get_remote_max_streams_unidirectional(_:)
 func NWQuicGetRemoteMaxStreamsUnidirectional(metadata NWProtocolMetadata) uint64 {
-	result, callErr := tryNWQuicGetRemoteMaxStreamsUnidirectional(metadata)
+	result, callErr := TryNWQuicGetRemoteMaxStreamsUnidirectional(metadata)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -7470,7 +9233,9 @@ func NWQuicGetRemoteMaxStreamsUnidirectional(metadata NWProtocolMetadata) uint64
 var _nWQuicGetStreamApplicationError func(metadata NWProtocolMetadata) uint64
 var _nWQuicGetStreamApplicationErrorErr error
 
-func tryNWQuicGetStreamApplicationError(metadata NWProtocolMetadata) (uint64, error) {
+// TryNWQuicGetStreamApplicationError is like [NWQuicGetStreamApplicationError] but returns an error
+// instead of panicking if nw_quic_get_stream_application_error is unavailable at run time.
+func TryNWQuicGetStreamApplicationError(metadata NWProtocolMetadata) (uint64, error) {
 	if _nWQuicGetStreamApplicationError == nil {
 		return 0, symbolCallError("nw_quic_get_stream_application_error", "12.0", _nWQuicGetStreamApplicationErrorErr)
 	}
@@ -7479,9 +9244,12 @@ func tryNWQuicGetStreamApplicationError(metadata NWProtocolMetadata) (uint64, er
 
 // NWQuicGetStreamApplicationError accesses the QUIC application error code received from the peer for the stream.
 //
+// It panics if nw_quic_get_stream_application_error is unavailable at run time;
+// use [TryNWQuicGetStreamApplicationError] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_quic_get_stream_application_error(_:)
 func NWQuicGetStreamApplicationError(metadata NWProtocolMetadata) uint64 {
-	result, callErr := tryNWQuicGetStreamApplicationError(metadata)
+	result, callErr := TryNWQuicGetStreamApplicationError(metadata)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -7491,7 +9259,9 @@ func NWQuicGetStreamApplicationError(metadata NWProtocolMetadata) uint64 {
 var _nWQuicGetStreamID func(metadata NWProtocolMetadata) uint64
 var _nWQuicGetStreamIDErr error
 
-func tryNWQuicGetStreamID(metadata NWProtocolMetadata) (uint64, error) {
+// TryNWQuicGetStreamID is like [NWQuicGetStreamID] but returns an error
+// instead of panicking if nw_quic_get_stream_id is unavailable at run time.
+func TryNWQuicGetStreamID(metadata NWProtocolMetadata) (uint64, error) {
 	if _nWQuicGetStreamID == nil {
 		return 0, symbolCallError("nw_quic_get_stream_id", "12.0", _nWQuicGetStreamIDErr)
 	}
@@ -7500,9 +9270,12 @@ func tryNWQuicGetStreamID(metadata NWProtocolMetadata) (uint64, error) {
 
 // NWQuicGetStreamID accesses the QUIC stream identifier.
 //
+// It panics if nw_quic_get_stream_id is unavailable at run time;
+// use [TryNWQuicGetStreamID] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_quic_get_stream_id(_:)
 func NWQuicGetStreamID(metadata NWProtocolMetadata) uint64 {
-	result, callErr := tryNWQuicGetStreamID(metadata)
+	result, callErr := TryNWQuicGetStreamID(metadata)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -7512,7 +9285,9 @@ func NWQuicGetStreamID(metadata NWProtocolMetadata) uint64 {
 var _nWQuicGetStreamIsDatagram func(options NWProtocolOptions) bool
 var _nWQuicGetStreamIsDatagramErr error
 
-func tryNWQuicGetStreamIsDatagram(options NWProtocolOptions) (bool, error) {
+// TryNWQuicGetStreamIsDatagram is like [NWQuicGetStreamIsDatagram] but returns an error
+// instead of panicking if nw_quic_get_stream_is_datagram is unavailable at run time.
+func TryNWQuicGetStreamIsDatagram(options NWProtocolOptions) (bool, error) {
 	if _nWQuicGetStreamIsDatagram == nil {
 		return false, symbolCallError("nw_quic_get_stream_is_datagram", "13.0", _nWQuicGetStreamIsDatagramErr)
 	}
@@ -7521,9 +9296,12 @@ func tryNWQuicGetStreamIsDatagram(options NWProtocolOptions) (bool, error) {
 
 // NWQuicGetStreamIsDatagram checks if a QUIC stream is a datagram flow, instead of a byte stream.
 //
+// It panics if nw_quic_get_stream_is_datagram is unavailable at run time;
+// use [TryNWQuicGetStreamIsDatagram] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_quic_get_stream_is_datagram(_:)
 func NWQuicGetStreamIsDatagram(options NWProtocolOptions) bool {
-	result, callErr := tryNWQuicGetStreamIsDatagram(options)
+	result, callErr := TryNWQuicGetStreamIsDatagram(options)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -7533,7 +9311,9 @@ func NWQuicGetStreamIsDatagram(options NWProtocolOptions) bool {
 var _nWQuicGetStreamIsUnidirectional func(options NWProtocolOptions) bool
 var _nWQuicGetStreamIsUnidirectionalErr error
 
-func tryNWQuicGetStreamIsUnidirectional(options NWProtocolOptions) (bool, error) {
+// TryNWQuicGetStreamIsUnidirectional is like [NWQuicGetStreamIsUnidirectional] but returns an error
+// instead of panicking if nw_quic_get_stream_is_unidirectional is unavailable at run time.
+func TryNWQuicGetStreamIsUnidirectional(options NWProtocolOptions) (bool, error) {
 	if _nWQuicGetStreamIsUnidirectional == nil {
 		return false, symbolCallError("nw_quic_get_stream_is_unidirectional", "12.0", _nWQuicGetStreamIsUnidirectionalErr)
 	}
@@ -7542,9 +9322,12 @@ func tryNWQuicGetStreamIsUnidirectional(options NWProtocolOptions) (bool, error)
 
 // NWQuicGetStreamIsUnidirectional checks if a QUIC stream is unidirectional, instead of bidirectional.
 //
+// It panics if nw_quic_get_stream_is_unidirectional is unavailable at run time;
+// use [TryNWQuicGetStreamIsUnidirectional] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_quic_get_stream_is_unidirectional(_:)
 func NWQuicGetStreamIsUnidirectional(options NWProtocolOptions) bool {
-	result, callErr := tryNWQuicGetStreamIsUnidirectional(options)
+	result, callErr := TryNWQuicGetStreamIsUnidirectional(options)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -7554,7 +9337,9 @@ func NWQuicGetStreamIsUnidirectional(options NWProtocolOptions) bool {
 var _nWQuicGetStreamType func(stream_metadata NWProtocolMetadata) uint8
 var _nWQuicGetStreamTypeErr error
 
-func tryNWQuicGetStreamType(stream_metadata NWProtocolMetadata) (uint8, error) {
+// TryNWQuicGetStreamType is like [NWQuicGetStreamType] but returns an error
+// instead of panicking if nw_quic_get_stream_type is unavailable at run time.
+func TryNWQuicGetStreamType(stream_metadata NWProtocolMetadata) (uint8, error) {
 	if _nWQuicGetStreamType == nil {
 		return 0, symbolCallError("nw_quic_get_stream_type", "12.0", _nWQuicGetStreamTypeErr)
 	}
@@ -7563,9 +9348,12 @@ func tryNWQuicGetStreamType(stream_metadata NWProtocolMetadata) (uint8, error) {
 
 // NWQuicGetStreamType accesses the stream type of the QUIC stream.
 //
+// It panics if nw_quic_get_stream_type is unavailable at run time;
+// use [TryNWQuicGetStreamType] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_quic_get_stream_type(_:)
 func NWQuicGetStreamType(stream_metadata NWProtocolMetadata) uint8 {
-	result, callErr := tryNWQuicGetStreamType(stream_metadata)
+	result, callErr := TryNWQuicGetStreamType(stream_metadata)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -7575,7 +9363,9 @@ func NWQuicGetStreamType(stream_metadata NWProtocolMetadata) uint8 {
 var _nWQuicGetStreamUsableDatagramFrameSize func(metadata NWProtocolMetadata) uint16
 var _nWQuicGetStreamUsableDatagramFrameSizeErr error
 
-func tryNWQuicGetStreamUsableDatagramFrameSize(metadata NWProtocolMetadata) (uint16, error) {
+// TryNWQuicGetStreamUsableDatagramFrameSize is like [NWQuicGetStreamUsableDatagramFrameSize] but returns an error
+// instead of panicking if nw_quic_get_stream_usable_datagram_frame_size is unavailable at run time.
+func TryNWQuicGetStreamUsableDatagramFrameSize(metadata NWProtocolMetadata) (uint16, error) {
 	if _nWQuicGetStreamUsableDatagramFrameSize == nil {
 		return 0, symbolCallError("nw_quic_get_stream_usable_datagram_frame_size", "13.0", _nWQuicGetStreamUsableDatagramFrameSizeErr)
 	}
@@ -7584,9 +9374,12 @@ func tryNWQuicGetStreamUsableDatagramFrameSize(metadata NWProtocolMetadata) (uin
 
 // NWQuicGetStreamUsableDatagramFrameSize accesses the maximum usable size of a datagram frame on a QUIC datagram flow.
 //
+// It panics if nw_quic_get_stream_usable_datagram_frame_size is unavailable at run time;
+// use [TryNWQuicGetStreamUsableDatagramFrameSize] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_quic_get_stream_usable_datagram_frame_size(_:)
 func NWQuicGetStreamUsableDatagramFrameSize(metadata NWProtocolMetadata) uint16 {
-	result, callErr := tryNWQuicGetStreamUsableDatagramFrameSize(metadata)
+	result, callErr := TryNWQuicGetStreamUsableDatagramFrameSize(metadata)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -7596,7 +9389,9 @@ func NWQuicGetStreamUsableDatagramFrameSize(metadata NWProtocolMetadata) uint16 
 var _nWQuicSetApplicationError func(metadata NWProtocolMetadata, application_error uint64, reason string)
 var _nWQuicSetApplicationErrorErr error
 
-func tryNWQuicSetApplicationError(metadata NWProtocolMetadata, application_error uint64, reason string) error {
+// TryNWQuicSetApplicationError is like [NWQuicSetApplicationError] but returns an error
+// instead of panicking if nw_quic_set_application_error is unavailable at run time.
+func TryNWQuicSetApplicationError(metadata NWProtocolMetadata, application_error uint64, reason string) error {
 	if _nWQuicSetApplicationError == nil {
 		return symbolCallError("nw_quic_set_application_error", "12.0", _nWQuicSetApplicationErrorErr)
 	}
@@ -7606,9 +9401,12 @@ func tryNWQuicSetApplicationError(metadata NWProtocolMetadata, application_error
 
 // NWQuicSetApplicationError sets the QUIC application error code to send for the connection.
 //
+// It panics if nw_quic_set_application_error is unavailable at run time;
+// use [TryNWQuicSetApplicationError] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_quic_set_application_error(_:_:_:)
 func NWQuicSetApplicationError(metadata NWProtocolMetadata, application_error uint64, reason string) {
-	if callErr := tryNWQuicSetApplicationError(metadata, application_error, reason); callErr != nil {
+	if callErr := TryNWQuicSetApplicationError(metadata, application_error, reason); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -7616,7 +9414,9 @@ func NWQuicSetApplicationError(metadata NWProtocolMetadata, application_error ui
 var _nWQuicSetIdleTimeout func(options NWProtocolOptions, idle_timeout uint32)
 var _nWQuicSetIdleTimeoutErr error
 
-func tryNWQuicSetIdleTimeout(options NWProtocolOptions, idle_timeout uint32) error {
+// TryNWQuicSetIdleTimeout is like [NWQuicSetIdleTimeout] but returns an error
+// instead of panicking if nw_quic_set_idle_timeout is unavailable at run time.
+func TryNWQuicSetIdleTimeout(options NWProtocolOptions, idle_timeout uint32) error {
 	if _nWQuicSetIdleTimeout == nil {
 		return symbolCallError("nw_quic_set_idle_timeout", "12.0", _nWQuicSetIdleTimeoutErr)
 	}
@@ -7626,9 +9426,12 @@ func tryNWQuicSetIdleTimeout(options NWProtocolOptions, idle_timeout uint32) err
 
 // NWQuicSetIdleTimeout sets the idle timeout for the QUIC connection, in milliseconds.
 //
+// It panics if nw_quic_set_idle_timeout is unavailable at run time;
+// use [TryNWQuicSetIdleTimeout] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_quic_set_idle_timeout(_:_:)
 func NWQuicSetIdleTimeout(options NWProtocolOptions, idle_timeout uint32) {
-	if callErr := tryNWQuicSetIdleTimeout(options, idle_timeout); callErr != nil {
+	if callErr := TryNWQuicSetIdleTimeout(options, idle_timeout); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -7636,7 +9439,9 @@ func NWQuicSetIdleTimeout(options NWProtocolOptions, idle_timeout uint32) {
 var _nWQuicSetInitialMaxData func(options NWProtocolOptions, initial_max_data uint64)
 var _nWQuicSetInitialMaxDataErr error
 
-func tryNWQuicSetInitialMaxData(options NWProtocolOptions, initial_max_data uint64) error {
+// TryNWQuicSetInitialMaxData is like [NWQuicSetInitialMaxData] but returns an error
+// instead of panicking if nw_quic_set_initial_max_data is unavailable at run time.
+func TryNWQuicSetInitialMaxData(options NWProtocolOptions, initial_max_data uint64) error {
 	if _nWQuicSetInitialMaxData == nil {
 		return symbolCallError("nw_quic_set_initial_max_data", "12.0", _nWQuicSetInitialMaxDataErr)
 	}
@@ -7646,9 +9451,12 @@ func tryNWQuicSetInitialMaxData(options NWProtocolOptions, initial_max_data uint
 
 // NWQuicSetInitialMaxData sets a QUIC connection’s initial maximum data transport parameter.
 //
+// It panics if nw_quic_set_initial_max_data is unavailable at run time;
+// use [TryNWQuicSetInitialMaxData] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_quic_set_initial_max_data(_:_:)
 func NWQuicSetInitialMaxData(options NWProtocolOptions, initial_max_data uint64) {
-	if callErr := tryNWQuicSetInitialMaxData(options, initial_max_data); callErr != nil {
+	if callErr := TryNWQuicSetInitialMaxData(options, initial_max_data); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -7656,7 +9464,9 @@ func NWQuicSetInitialMaxData(options NWProtocolOptions, initial_max_data uint64)
 var _nWQuicSetInitialMaxStreamDataBidirectionalLocal func(options NWProtocolOptions, initial_max_stream_data_bidirectional_local uint64)
 var _nWQuicSetInitialMaxStreamDataBidirectionalLocalErr error
 
-func tryNWQuicSetInitialMaxStreamDataBidirectionalLocal(options NWProtocolOptions, initial_max_stream_data_bidirectional_local uint64) error {
+// TryNWQuicSetInitialMaxStreamDataBidirectionalLocal is like [NWQuicSetInitialMaxStreamDataBidirectionalLocal] but returns an error
+// instead of panicking if nw_quic_set_initial_max_stream_data_bidirectional_local is unavailable at run time.
+func TryNWQuicSetInitialMaxStreamDataBidirectionalLocal(options NWProtocolOptions, initial_max_stream_data_bidirectional_local uint64) error {
 	if _nWQuicSetInitialMaxStreamDataBidirectionalLocal == nil {
 		return symbolCallError("nw_quic_set_initial_max_stream_data_bidirectional_local", "12.0", _nWQuicSetInitialMaxStreamDataBidirectionalLocalErr)
 	}
@@ -7666,9 +9476,12 @@ func tryNWQuicSetInitialMaxStreamDataBidirectionalLocal(options NWProtocolOption
 
 // NWQuicSetInitialMaxStreamDataBidirectionalLocal sets a QUIC connection’s initial maximum stream data limit for locally-initiated bidirectional streams.
 //
+// It panics if nw_quic_set_initial_max_stream_data_bidirectional_local is unavailable at run time;
+// use [TryNWQuicSetInitialMaxStreamDataBidirectionalLocal] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_quic_set_initial_max_stream_data_bidirectional_local(_:_:)
 func NWQuicSetInitialMaxStreamDataBidirectionalLocal(options NWProtocolOptions, initial_max_stream_data_bidirectional_local uint64) {
-	if callErr := tryNWQuicSetInitialMaxStreamDataBidirectionalLocal(options, initial_max_stream_data_bidirectional_local); callErr != nil {
+	if callErr := TryNWQuicSetInitialMaxStreamDataBidirectionalLocal(options, initial_max_stream_data_bidirectional_local); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -7676,7 +9489,9 @@ func NWQuicSetInitialMaxStreamDataBidirectionalLocal(options NWProtocolOptions, 
 var _nWQuicSetInitialMaxStreamDataBidirectionalRemote func(options NWProtocolOptions, initial_max_stream_data_bidirectional_remote uint64)
 var _nWQuicSetInitialMaxStreamDataBidirectionalRemoteErr error
 
-func tryNWQuicSetInitialMaxStreamDataBidirectionalRemote(options NWProtocolOptions, initial_max_stream_data_bidirectional_remote uint64) error {
+// TryNWQuicSetInitialMaxStreamDataBidirectionalRemote is like [NWQuicSetInitialMaxStreamDataBidirectionalRemote] but returns an error
+// instead of panicking if nw_quic_set_initial_max_stream_data_bidirectional_remote is unavailable at run time.
+func TryNWQuicSetInitialMaxStreamDataBidirectionalRemote(options NWProtocolOptions, initial_max_stream_data_bidirectional_remote uint64) error {
 	if _nWQuicSetInitialMaxStreamDataBidirectionalRemote == nil {
 		return symbolCallError("nw_quic_set_initial_max_stream_data_bidirectional_remote", "12.0", _nWQuicSetInitialMaxStreamDataBidirectionalRemoteErr)
 	}
@@ -7686,9 +9501,12 @@ func tryNWQuicSetInitialMaxStreamDataBidirectionalRemote(options NWProtocolOptio
 
 // NWQuicSetInitialMaxStreamDataBidirectionalRemote sets a QUIC connection’s initial maximum stream data limit for remote-initiated bidirectional streams.
 //
+// It panics if nw_quic_set_initial_max_stream_data_bidirectional_remote is unavailable at run time;
+// use [TryNWQuicSetInitialMaxStreamDataBidirectionalRemote] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_quic_set_initial_max_stream_data_bidirectional_remote(_:_:)
 func NWQuicSetInitialMaxStreamDataBidirectionalRemote(options NWProtocolOptions, initial_max_stream_data_bidirectional_remote uint64) {
-	if callErr := tryNWQuicSetInitialMaxStreamDataBidirectionalRemote(options, initial_max_stream_data_bidirectional_remote); callErr != nil {
+	if callErr := TryNWQuicSetInitialMaxStreamDataBidirectionalRemote(options, initial_max_stream_data_bidirectional_remote); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -7696,7 +9514,9 @@ func NWQuicSetInitialMaxStreamDataBidirectionalRemote(options NWProtocolOptions,
 var _nWQuicSetInitialMaxStreamDataUnidirectional func(options NWProtocolOptions, initial_max_stream_data_unidirectional uint64)
 var _nWQuicSetInitialMaxStreamDataUnidirectionalErr error
 
-func tryNWQuicSetInitialMaxStreamDataUnidirectional(options NWProtocolOptions, initial_max_stream_data_unidirectional uint64) error {
+// TryNWQuicSetInitialMaxStreamDataUnidirectional is like [NWQuicSetInitialMaxStreamDataUnidirectional] but returns an error
+// instead of panicking if nw_quic_set_initial_max_stream_data_unidirectional is unavailable at run time.
+func TryNWQuicSetInitialMaxStreamDataUnidirectional(options NWProtocolOptions, initial_max_stream_data_unidirectional uint64) error {
 	if _nWQuicSetInitialMaxStreamDataUnidirectional == nil {
 		return symbolCallError("nw_quic_set_initial_max_stream_data_unidirectional", "12.0", _nWQuicSetInitialMaxStreamDataUnidirectionalErr)
 	}
@@ -7706,9 +9526,12 @@ func tryNWQuicSetInitialMaxStreamDataUnidirectional(options NWProtocolOptions, i
 
 // NWQuicSetInitialMaxStreamDataUnidirectional sets a QUIC connection’s initial maximum stream data limit for unidirectional streams.
 //
+// It panics if nw_quic_set_initial_max_stream_data_unidirectional is unavailable at run time;
+// use [TryNWQuicSetInitialMaxStreamDataUnidirectional] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_quic_set_initial_max_stream_data_unidirectional(_:_:)
 func NWQuicSetInitialMaxStreamDataUnidirectional(options NWProtocolOptions, initial_max_stream_data_unidirectional uint64) {
-	if callErr := tryNWQuicSetInitialMaxStreamDataUnidirectional(options, initial_max_stream_data_unidirectional); callErr != nil {
+	if callErr := TryNWQuicSetInitialMaxStreamDataUnidirectional(options, initial_max_stream_data_unidirectional); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -7716,7 +9539,9 @@ func NWQuicSetInitialMaxStreamDataUnidirectional(options NWProtocolOptions, init
 var _nWQuicSetInitialMaxStreamsBidirectional func(options NWProtocolOptions, initial_max_streams_bidirectional uint64)
 var _nWQuicSetInitialMaxStreamsBidirectionalErr error
 
-func tryNWQuicSetInitialMaxStreamsBidirectional(options NWProtocolOptions, initial_max_streams_bidirectional uint64) error {
+// TryNWQuicSetInitialMaxStreamsBidirectional is like [NWQuicSetInitialMaxStreamsBidirectional] but returns an error
+// instead of panicking if nw_quic_set_initial_max_streams_bidirectional is unavailable at run time.
+func TryNWQuicSetInitialMaxStreamsBidirectional(options NWProtocolOptions, initial_max_streams_bidirectional uint64) error {
 	if _nWQuicSetInitialMaxStreamsBidirectional == nil {
 		return symbolCallError("nw_quic_set_initial_max_streams_bidirectional", "12.0", _nWQuicSetInitialMaxStreamsBidirectionalErr)
 	}
@@ -7726,9 +9551,12 @@ func tryNWQuicSetInitialMaxStreamsBidirectional(options NWProtocolOptions, initi
 
 // NWQuicSetInitialMaxStreamsBidirectional sets a QUIC connection’s initial maximum number of bidirectional streams.
 //
+// It panics if nw_quic_set_initial_max_streams_bidirectional is unavailable at run time;
+// use [TryNWQuicSetInitialMaxStreamsBidirectional] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_quic_set_initial_max_streams_bidirectional(_:_:)
 func NWQuicSetInitialMaxStreamsBidirectional(options NWProtocolOptions, initial_max_streams_bidirectional uint64) {
-	if callErr := tryNWQuicSetInitialMaxStreamsBidirectional(options, initial_max_streams_bidirectional); callErr != nil {
+	if callErr := TryNWQuicSetInitialMaxStreamsBidirectional(options, initial_max_streams_bidirectional); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -7736,7 +9564,9 @@ func NWQuicSetInitialMaxStreamsBidirectional(options NWProtocolOptions, initial_
 var _nWQuicSetInitialMaxStreamsUnidirectional func(options NWProtocolOptions, initial_max_streams_unidirectional uint64)
 var _nWQuicSetInitialMaxStreamsUnidirectionalErr error
 
-func tryNWQuicSetInitialMaxStreamsUnidirectional(options NWProtocolOptions, initial_max_streams_unidirectional uint64) error {
+// TryNWQuicSetInitialMaxStreamsUnidirectional is like [NWQuicSetInitialMaxStreamsUnidirectional] but returns an error
+// instead of panicking if nw_quic_set_initial_max_streams_unidirectional is unavailable at run time.
+func TryNWQuicSetInitialMaxStreamsUnidirectional(options NWProtocolOptions, initial_max_streams_unidirectional uint64) error {
 	if _nWQuicSetInitialMaxStreamsUnidirectional == nil {
 		return symbolCallError("nw_quic_set_initial_max_streams_unidirectional", "12.0", _nWQuicSetInitialMaxStreamsUnidirectionalErr)
 	}
@@ -7746,9 +9576,12 @@ func tryNWQuicSetInitialMaxStreamsUnidirectional(options NWProtocolOptions, init
 
 // NWQuicSetInitialMaxStreamsUnidirectional sets a QUIC connection’s initial maximum number of unidirectional streams.
 //
+// It panics if nw_quic_set_initial_max_streams_unidirectional is unavailable at run time;
+// use [TryNWQuicSetInitialMaxStreamsUnidirectional] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_quic_set_initial_max_streams_unidirectional(_:_:)
 func NWQuicSetInitialMaxStreamsUnidirectional(options NWProtocolOptions, initial_max_streams_unidirectional uint64) {
-	if callErr := tryNWQuicSetInitialMaxStreamsUnidirectional(options, initial_max_streams_unidirectional); callErr != nil {
+	if callErr := TryNWQuicSetInitialMaxStreamsUnidirectional(options, initial_max_streams_unidirectional); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -7756,7 +9589,9 @@ func NWQuicSetInitialMaxStreamsUnidirectional(options NWProtocolOptions, initial
 var _nWQuicSetKeepaliveInterval func(metadata NWProtocolMetadata, keepalive_interval uint16)
 var _nWQuicSetKeepaliveIntervalErr error
 
-func tryNWQuicSetKeepaliveInterval(metadata NWProtocolMetadata, keepalive_interval uint16) error {
+// TryNWQuicSetKeepaliveInterval is like [NWQuicSetKeepaliveInterval] but returns an error
+// instead of panicking if nw_quic_set_keepalive_interval is unavailable at run time.
+func TryNWQuicSetKeepaliveInterval(metadata NWProtocolMetadata, keepalive_interval uint16) error {
 	if _nWQuicSetKeepaliveInterval == nil {
 		return symbolCallError("nw_quic_set_keepalive_interval", "12.0", _nWQuicSetKeepaliveIntervalErr)
 	}
@@ -7766,9 +9601,12 @@ func tryNWQuicSetKeepaliveInterval(metadata NWProtocolMetadata, keepalive_interv
 
 // NWQuicSetKeepaliveInterval sets the keepalive interval for the QUIC connection, in seconds.
 //
+// It panics if nw_quic_set_keepalive_interval is unavailable at run time;
+// use [TryNWQuicSetKeepaliveInterval] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_quic_set_keepalive_interval(_:_:)
 func NWQuicSetKeepaliveInterval(metadata NWProtocolMetadata, keepalive_interval uint16) {
-	if callErr := tryNWQuicSetKeepaliveInterval(metadata, keepalive_interval); callErr != nil {
+	if callErr := TryNWQuicSetKeepaliveInterval(metadata, keepalive_interval); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -7776,7 +9614,9 @@ func NWQuicSetKeepaliveInterval(metadata NWProtocolMetadata, keepalive_interval 
 var _nWQuicSetLocalMaxStreamsBidirectional func(metadata NWProtocolMetadata, max_streams_bidirectional uint64)
 var _nWQuicSetLocalMaxStreamsBidirectionalErr error
 
-func tryNWQuicSetLocalMaxStreamsBidirectional(metadata NWProtocolMetadata, max_streams_bidirectional uint64) error {
+// TryNWQuicSetLocalMaxStreamsBidirectional is like [NWQuicSetLocalMaxStreamsBidirectional] but returns an error
+// instead of panicking if nw_quic_set_local_max_streams_bidirectional is unavailable at run time.
+func TryNWQuicSetLocalMaxStreamsBidirectional(metadata NWProtocolMetadata, max_streams_bidirectional uint64) error {
 	if _nWQuicSetLocalMaxStreamsBidirectional == nil {
 		return symbolCallError("nw_quic_set_local_max_streams_bidirectional", "12.0", _nWQuicSetLocalMaxStreamsBidirectionalErr)
 	}
@@ -7786,9 +9626,12 @@ func tryNWQuicSetLocalMaxStreamsBidirectional(metadata NWProtocolMetadata, max_s
 
 // NWQuicSetLocalMaxStreamsBidirectional sets the maximum number of bidirectional streams that the peer can create on a QUIC connection.
 //
+// It panics if nw_quic_set_local_max_streams_bidirectional is unavailable at run time;
+// use [TryNWQuicSetLocalMaxStreamsBidirectional] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_quic_set_local_max_streams_bidirectional(_:_:)
 func NWQuicSetLocalMaxStreamsBidirectional(metadata NWProtocolMetadata, max_streams_bidirectional uint64) {
-	if callErr := tryNWQuicSetLocalMaxStreamsBidirectional(metadata, max_streams_bidirectional); callErr != nil {
+	if callErr := TryNWQuicSetLocalMaxStreamsBidirectional(metadata, max_streams_bidirectional); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -7796,7 +9639,9 @@ func NWQuicSetLocalMaxStreamsBidirectional(metadata NWProtocolMetadata, max_stre
 var _nWQuicSetLocalMaxStreamsUnidirectional func(metadata NWProtocolMetadata, max_streams_unidirectional uint64)
 var _nWQuicSetLocalMaxStreamsUnidirectionalErr error
 
-func tryNWQuicSetLocalMaxStreamsUnidirectional(metadata NWProtocolMetadata, max_streams_unidirectional uint64) error {
+// TryNWQuicSetLocalMaxStreamsUnidirectional is like [NWQuicSetLocalMaxStreamsUnidirectional] but returns an error
+// instead of panicking if nw_quic_set_local_max_streams_unidirectional is unavailable at run time.
+func TryNWQuicSetLocalMaxStreamsUnidirectional(metadata NWProtocolMetadata, max_streams_unidirectional uint64) error {
 	if _nWQuicSetLocalMaxStreamsUnidirectional == nil {
 		return symbolCallError("nw_quic_set_local_max_streams_unidirectional", "12.0", _nWQuicSetLocalMaxStreamsUnidirectionalErr)
 	}
@@ -7806,9 +9651,12 @@ func tryNWQuicSetLocalMaxStreamsUnidirectional(metadata NWProtocolMetadata, max_
 
 // NWQuicSetLocalMaxStreamsUnidirectional sets the maximum number of unidirectional streams that the peer can create on a QUIC connection.
 //
+// It panics if nw_quic_set_local_max_streams_unidirectional is unavailable at run time;
+// use [TryNWQuicSetLocalMaxStreamsUnidirectional] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_quic_set_local_max_streams_unidirectional(_:_:)
 func NWQuicSetLocalMaxStreamsUnidirectional(metadata NWProtocolMetadata, max_streams_unidirectional uint64) {
-	if callErr := tryNWQuicSetLocalMaxStreamsUnidirectional(metadata, max_streams_unidirectional); callErr != nil {
+	if callErr := TryNWQuicSetLocalMaxStreamsUnidirectional(metadata, max_streams_unidirectional); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -7816,7 +9664,9 @@ func NWQuicSetLocalMaxStreamsUnidirectional(metadata NWProtocolMetadata, max_str
 var _nWQuicSetMaxDatagramFrameSize func(options NWProtocolOptions, max_datagram_frame_size uint16)
 var _nWQuicSetMaxDatagramFrameSizeErr error
 
-func tryNWQuicSetMaxDatagramFrameSize(options NWProtocolOptions, max_datagram_frame_size uint16) error {
+// TryNWQuicSetMaxDatagramFrameSize is like [NWQuicSetMaxDatagramFrameSize] but returns an error
+// instead of panicking if nw_quic_set_max_datagram_frame_size is unavailable at run time.
+func TryNWQuicSetMaxDatagramFrameSize(options NWProtocolOptions, max_datagram_frame_size uint16) error {
 	if _nWQuicSetMaxDatagramFrameSize == nil {
 		return symbolCallError("nw_quic_set_max_datagram_frame_size", "13.0", _nWQuicSetMaxDatagramFrameSizeErr)
 	}
@@ -7826,9 +9676,12 @@ func tryNWQuicSetMaxDatagramFrameSize(options NWProtocolOptions, max_datagram_fr
 
 // NWQuicSetMaxDatagramFrameSize sets a QUIC connection’s maximum DATAGRAM frame size.
 //
+// It panics if nw_quic_set_max_datagram_frame_size is unavailable at run time;
+// use [TryNWQuicSetMaxDatagramFrameSize] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_quic_set_max_datagram_frame_size(_:_:)
 func NWQuicSetMaxDatagramFrameSize(options NWProtocolOptions, max_datagram_frame_size uint16) {
-	if callErr := tryNWQuicSetMaxDatagramFrameSize(options, max_datagram_frame_size); callErr != nil {
+	if callErr := TryNWQuicSetMaxDatagramFrameSize(options, max_datagram_frame_size); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -7836,7 +9689,9 @@ func NWQuicSetMaxDatagramFrameSize(options NWProtocolOptions, max_datagram_frame
 var _nWQuicSetMaxUDPPayloadSize func(options NWProtocolOptions, max_udp_payload_size uint16)
 var _nWQuicSetMaxUDPPayloadSizeErr error
 
-func tryNWQuicSetMaxUDPPayloadSize(options NWProtocolOptions, max_udp_payload_size uint16) error {
+// TryNWQuicSetMaxUDPPayloadSize is like [NWQuicSetMaxUDPPayloadSize] but returns an error
+// instead of panicking if nw_quic_set_max_udp_payload_size is unavailable at run time.
+func TryNWQuicSetMaxUDPPayloadSize(options NWProtocolOptions, max_udp_payload_size uint16) error {
 	if _nWQuicSetMaxUDPPayloadSize == nil {
 		return symbolCallError("nw_quic_set_max_udp_payload_size", "12.0", _nWQuicSetMaxUDPPayloadSizeErr)
 	}
@@ -7846,9 +9701,12 @@ func tryNWQuicSetMaxUDPPayloadSize(options NWProtocolOptions, max_udp_payload_si
 
 // NWQuicSetMaxUDPPayloadSize sets the maximum length of a QUIC packet that can be received on a connection, in bytes.
 //
+// It panics if nw_quic_set_max_udp_payload_size is unavailable at run time;
+// use [TryNWQuicSetMaxUDPPayloadSize] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_quic_set_max_udp_payload_size(_:_:)
 func NWQuicSetMaxUDPPayloadSize(options NWProtocolOptions, max_udp_payload_size uint16) {
-	if callErr := tryNWQuicSetMaxUDPPayloadSize(options, max_udp_payload_size); callErr != nil {
+	if callErr := TryNWQuicSetMaxUDPPayloadSize(options, max_udp_payload_size); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -7856,7 +9714,9 @@ func NWQuicSetMaxUDPPayloadSize(options NWProtocolOptions, max_udp_payload_size 
 var _nWQuicSetStreamApplicationError func(metadata NWProtocolMetadata, application_error uint64)
 var _nWQuicSetStreamApplicationErrorErr error
 
-func tryNWQuicSetStreamApplicationError(metadata NWProtocolMetadata, application_error uint64) error {
+// TryNWQuicSetStreamApplicationError is like [NWQuicSetStreamApplicationError] but returns an error
+// instead of panicking if nw_quic_set_stream_application_error is unavailable at run time.
+func TryNWQuicSetStreamApplicationError(metadata NWProtocolMetadata, application_error uint64) error {
 	if _nWQuicSetStreamApplicationError == nil {
 		return symbolCallError("nw_quic_set_stream_application_error", "12.0", _nWQuicSetStreamApplicationErrorErr)
 	}
@@ -7866,9 +9726,12 @@ func tryNWQuicSetStreamApplicationError(metadata NWProtocolMetadata, application
 
 // NWQuicSetStreamApplicationError sets the QUIC application error code to send for the stream.
 //
+// It panics if nw_quic_set_stream_application_error is unavailable at run time;
+// use [TryNWQuicSetStreamApplicationError] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_quic_set_stream_application_error(_:_:)
 func NWQuicSetStreamApplicationError(metadata NWProtocolMetadata, application_error uint64) {
-	if callErr := tryNWQuicSetStreamApplicationError(metadata, application_error); callErr != nil {
+	if callErr := TryNWQuicSetStreamApplicationError(metadata, application_error); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -7876,7 +9739,9 @@ func NWQuicSetStreamApplicationError(metadata NWProtocolMetadata, application_er
 var _nWQuicSetStreamIsDatagram func(options NWProtocolOptions, is_datagram bool)
 var _nWQuicSetStreamIsDatagramErr error
 
-func tryNWQuicSetStreamIsDatagram(options NWProtocolOptions, is_datagram bool) error {
+// TryNWQuicSetStreamIsDatagram is like [NWQuicSetStreamIsDatagram] but returns an error
+// instead of panicking if nw_quic_set_stream_is_datagram is unavailable at run time.
+func TryNWQuicSetStreamIsDatagram(options NWProtocolOptions, is_datagram bool) error {
 	if _nWQuicSetStreamIsDatagram == nil {
 		return symbolCallError("nw_quic_set_stream_is_datagram", "13.0", _nWQuicSetStreamIsDatagramErr)
 	}
@@ -7886,9 +9751,12 @@ func tryNWQuicSetStreamIsDatagram(options NWProtocolOptions, is_datagram bool) e
 
 // NWQuicSetStreamIsDatagram configures a QUIC stream as a datagram flow, instead of a byte stream.
 //
+// It panics if nw_quic_set_stream_is_datagram is unavailable at run time;
+// use [TryNWQuicSetStreamIsDatagram] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_quic_set_stream_is_datagram(_:_:)
 func NWQuicSetStreamIsDatagram(options NWProtocolOptions, is_datagram bool) {
-	if callErr := tryNWQuicSetStreamIsDatagram(options, is_datagram); callErr != nil {
+	if callErr := TryNWQuicSetStreamIsDatagram(options, is_datagram); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -7896,7 +9764,9 @@ func NWQuicSetStreamIsDatagram(options NWProtocolOptions, is_datagram bool) {
 var _nWQuicSetStreamIsUnidirectional func(options NWProtocolOptions, is_unidirectional bool)
 var _nWQuicSetStreamIsUnidirectionalErr error
 
-func tryNWQuicSetStreamIsUnidirectional(options NWProtocolOptions, is_unidirectional bool) error {
+// TryNWQuicSetStreamIsUnidirectional is like [NWQuicSetStreamIsUnidirectional] but returns an error
+// instead of panicking if nw_quic_set_stream_is_unidirectional is unavailable at run time.
+func TryNWQuicSetStreamIsUnidirectional(options NWProtocolOptions, is_unidirectional bool) error {
 	if _nWQuicSetStreamIsUnidirectional == nil {
 		return symbolCallError("nw_quic_set_stream_is_unidirectional", "12.0", _nWQuicSetStreamIsUnidirectionalErr)
 	}
@@ -7906,9 +9776,12 @@ func tryNWQuicSetStreamIsUnidirectional(options NWProtocolOptions, is_unidirecti
 
 // NWQuicSetStreamIsUnidirectional configures a QUIC stream as unidirectional, instead of bidirectional.
 //
+// It panics if nw_quic_set_stream_is_unidirectional is unavailable at run time;
+// use [TryNWQuicSetStreamIsUnidirectional] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_quic_set_stream_is_unidirectional(_:_:)
 func NWQuicSetStreamIsUnidirectional(options NWProtocolOptions, is_unidirectional bool) {
-	if callErr := tryNWQuicSetStreamIsUnidirectional(options, is_unidirectional); callErr != nil {
+	if callErr := TryNWQuicSetStreamIsUnidirectional(options, is_unidirectional); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -7916,7 +9789,9 @@ func NWQuicSetStreamIsUnidirectional(options NWProtocolOptions, is_unidirectiona
 var _nWRelayHopAddAdditionalHttpHeaderField func(relay_hop NWRelayHop, field_name string, field_value string)
 var _nWRelayHopAddAdditionalHttpHeaderFieldErr error
 
-func tryNWRelayHopAddAdditionalHttpHeaderField(relay_hop NWRelayHop, field_name string, field_value string) error {
+// TryNWRelayHopAddAdditionalHttpHeaderField is like [NWRelayHopAddAdditionalHttpHeaderField] but returns an error
+// instead of panicking if nw_relay_hop_add_additional_http_header_field is unavailable at run time.
+func TryNWRelayHopAddAdditionalHttpHeaderField(relay_hop NWRelayHop, field_name string, field_value string) error {
 	if _nWRelayHopAddAdditionalHttpHeaderField == nil {
 		return symbolCallError("nw_relay_hop_add_additional_http_header_field", "14.0", _nWRelayHopAddAdditionalHttpHeaderFieldErr)
 	}
@@ -7926,9 +9801,12 @@ func tryNWRelayHopAddAdditionalHttpHeaderField(relay_hop NWRelayHop, field_name 
 
 // NWRelayHopAddAdditionalHttpHeaderField adds an HTTP header name and value pair to send as part of [CONNECT] requests to the relay.
 //
+// It panics if nw_relay_hop_add_additional_http_header_field is unavailable at run time;
+// use [TryNWRelayHopAddAdditionalHttpHeaderField] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_relay_hop_add_additional_http_header_field(_:_:_:)
 func NWRelayHopAddAdditionalHttpHeaderField(relay_hop NWRelayHop, field_name string, field_value string) {
-	if callErr := tryNWRelayHopAddAdditionalHttpHeaderField(relay_hop, field_name, field_value); callErr != nil {
+	if callErr := TryNWRelayHopAddAdditionalHttpHeaderField(relay_hop, field_name, field_value); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -7936,7 +9814,9 @@ func NWRelayHopAddAdditionalHttpHeaderField(relay_hop NWRelayHop, field_name str
 var _nWRelayHopCreate func(http3_relay_endpoint NWEndpoint, http2_relay_endpoint NWEndpoint, relay_tls_options NWProtocolOptions) NWRelayHop
 var _nWRelayHopCreateErr error
 
-func tryNWRelayHopCreate(http3_relay_endpoint NWEndpoint, http2_relay_endpoint NWEndpoint, relay_tls_options NWProtocolOptions) (NWRelayHop, error) {
+// TryNWRelayHopCreate is like [NWRelayHopCreate] but returns an error
+// instead of panicking if nw_relay_hop_create is unavailable at run time.
+func TryNWRelayHopCreate(http3_relay_endpoint NWEndpoint, http2_relay_endpoint NWEndpoint, relay_tls_options NWProtocolOptions) (NWRelayHop, error) {
 	if _nWRelayHopCreate == nil {
 		return *new(NWRelayHop), symbolCallError("nw_relay_hop_create", "14.0", _nWRelayHopCreateErr)
 	}
@@ -7945,9 +9825,12 @@ func tryNWRelayHopCreate(http3_relay_endpoint NWEndpoint, http2_relay_endpoint N
 
 // NWRelayHopCreate creates a configuration for a secure relay accessible using HTTP/3, with an optional HTTP/2 fallback.
 //
+// It panics if nw_relay_hop_create is unavailable at run time;
+// use [TryNWRelayHopCreate] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_relay_hop_create(_:_:_:)
 func NWRelayHopCreate(http3_relay_endpoint NWEndpoint, http2_relay_endpoint NWEndpoint, relay_tls_options NWProtocolOptions) NWRelayHop {
-	result, callErr := tryNWRelayHopCreate(http3_relay_endpoint, http2_relay_endpoint, relay_tls_options)
+	result, callErr := TryNWRelayHopCreate(http3_relay_endpoint, http2_relay_endpoint, relay_tls_options)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -7957,7 +9840,9 @@ func NWRelayHopCreate(http3_relay_endpoint NWEndpoint, http2_relay_endpoint NWEn
 var _nWRelease func(obj unsafe.Pointer)
 var _nWReleaseErr error
 
-func tryNWRelease(obj unsafe.Pointer) error {
+// TryNWRelease is like [NWRelease] but returns an error
+// instead of panicking if nw_release is unavailable at run time.
+func TryNWRelease(obj unsafe.Pointer) error {
 	if _nWRelease == nil {
 		return symbolCallError("nw_release", "10.14", _nWReleaseErr)
 	}
@@ -7967,9 +9852,12 @@ func tryNWRelease(obj unsafe.Pointer) error {
 
 // NWRelease releases a reference count on a Network.framework object.
 //
+// It panics if nw_release is unavailable at run time;
+// use [TryNWRelease] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_release
 func NWRelease(obj unsafe.Pointer) {
-	if callErr := tryNWRelease(obj); callErr != nil {
+	if callErr := TryNWRelease(obj); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -7977,7 +9865,9 @@ func NWRelease(obj unsafe.Pointer) {
 var _nWResolutionReportCopyPreferredEndpoint func(resolution_report NWResolutionReport) NWEndpoint
 var _nWResolutionReportCopyPreferredEndpointErr error
 
-func tryNWResolutionReportCopyPreferredEndpoint(resolution_report NWResolutionReport) (NWEndpoint, error) {
+// TryNWResolutionReportCopyPreferredEndpoint is like [NWResolutionReportCopyPreferredEndpoint] but returns an error
+// instead of panicking if nw_resolution_report_copy_preferred_endpoint is unavailable at run time.
+func TryNWResolutionReportCopyPreferredEndpoint(resolution_report NWResolutionReport) (NWEndpoint, error) {
 	if _nWResolutionReportCopyPreferredEndpoint == nil {
 		return NWEndpoint{}, symbolCallError("nw_resolution_report_copy_preferred_endpoint", "11.0", _nWResolutionReportCopyPreferredEndpointErr)
 	}
@@ -7986,9 +9876,12 @@ func tryNWResolutionReportCopyPreferredEndpoint(resolution_report NWResolutionRe
 
 // NWResolutionReportCopyPreferredEndpoint accesses the resolved endpoint that the connection used for its first connection attempt.
 //
+// It panics if nw_resolution_report_copy_preferred_endpoint is unavailable at run time;
+// use [TryNWResolutionReportCopyPreferredEndpoint] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_resolution_report_copy_preferred_endpoint(_:)
 func NWResolutionReportCopyPreferredEndpoint(resolution_report NWResolutionReport) NWEndpoint {
-	result, callErr := tryNWResolutionReportCopyPreferredEndpoint(resolution_report)
+	result, callErr := TryNWResolutionReportCopyPreferredEndpoint(resolution_report)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -7998,7 +9891,9 @@ func NWResolutionReportCopyPreferredEndpoint(resolution_report NWResolutionRepor
 var _nWResolutionReportCopySuccessfulEndpoint func(resolution_report NWResolutionReport) NWEndpoint
 var _nWResolutionReportCopySuccessfulEndpointErr error
 
-func tryNWResolutionReportCopySuccessfulEndpoint(resolution_report NWResolutionReport) (NWEndpoint, error) {
+// TryNWResolutionReportCopySuccessfulEndpoint is like [NWResolutionReportCopySuccessfulEndpoint] but returns an error
+// instead of panicking if nw_resolution_report_copy_successful_endpoint is unavailable at run time.
+func TryNWResolutionReportCopySuccessfulEndpoint(resolution_report NWResolutionReport) (NWEndpoint, error) {
 	if _nWResolutionReportCopySuccessfulEndpoint == nil {
 		return NWEndpoint{}, symbolCallError("nw_resolution_report_copy_successful_endpoint", "11.0", _nWResolutionReportCopySuccessfulEndpointErr)
 	}
@@ -8007,9 +9902,12 @@ func tryNWResolutionReportCopySuccessfulEndpoint(resolution_report NWResolutionR
 
 // NWResolutionReportCopySuccessfulEndpoint accesses the resolved endpoint that led to the established connection.
 //
+// It panics if nw_resolution_report_copy_successful_endpoint is unavailable at run time;
+// use [TryNWResolutionReportCopySuccessfulEndpoint] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_resolution_report_copy_successful_endpoint(_:)
 func NWResolutionReportCopySuccessfulEndpoint(resolution_report NWResolutionReport) NWEndpoint {
-	result, callErr := tryNWResolutionReportCopySuccessfulEndpoint(resolution_report)
+	result, callErr := TryNWResolutionReportCopySuccessfulEndpoint(resolution_report)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -8019,7 +9917,9 @@ func NWResolutionReportCopySuccessfulEndpoint(resolution_report NWResolutionRepo
 var _nWResolutionReportGetEndpointCount func(resolution_report NWResolutionReport) uint32
 var _nWResolutionReportGetEndpointCountErr error
 
-func tryNWResolutionReportGetEndpointCount(resolution_report NWResolutionReport) (uint32, error) {
+// TryNWResolutionReportGetEndpointCount is like [NWResolutionReportGetEndpointCount] but returns an error
+// instead of panicking if nw_resolution_report_get_endpoint_count is unavailable at run time.
+func TryNWResolutionReportGetEndpointCount(resolution_report NWResolutionReport) (uint32, error) {
 	if _nWResolutionReportGetEndpointCount == nil {
 		return 0, symbolCallError("nw_resolution_report_get_endpoint_count", "11.0", _nWResolutionReportGetEndpointCountErr)
 	}
@@ -8028,9 +9928,12 @@ func tryNWResolutionReportGetEndpointCount(resolution_report NWResolutionReport)
 
 // NWResolutionReportGetEndpointCount accesses the number of endpoints resolved in this step.
 //
+// It panics if nw_resolution_report_get_endpoint_count is unavailable at run time;
+// use [TryNWResolutionReportGetEndpointCount] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_resolution_report_get_endpoint_count(_:)
 func NWResolutionReportGetEndpointCount(resolution_report NWResolutionReport) uint32 {
-	result, callErr := tryNWResolutionReportGetEndpointCount(resolution_report)
+	result, callErr := TryNWResolutionReportGetEndpointCount(resolution_report)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -8040,7 +9943,9 @@ func NWResolutionReportGetEndpointCount(resolution_report NWResolutionReport) ui
 var _nWResolutionReportGetMilliseconds func(resolution_report NWResolutionReport) uint64
 var _nWResolutionReportGetMillisecondsErr error
 
-func tryNWResolutionReportGetMilliseconds(resolution_report NWResolutionReport) (uint64, error) {
+// TryNWResolutionReportGetMilliseconds is like [NWResolutionReportGetMilliseconds] but returns an error
+// instead of panicking if nw_resolution_report_get_milliseconds is unavailable at run time.
+func TryNWResolutionReportGetMilliseconds(resolution_report NWResolutionReport) (uint64, error) {
 	if _nWResolutionReportGetMilliseconds == nil {
 		return 0, symbolCallError("nw_resolution_report_get_milliseconds", "11.0", _nWResolutionReportGetMillisecondsErr)
 	}
@@ -8049,9 +9954,12 @@ func tryNWResolutionReportGetMilliseconds(resolution_report NWResolutionReport) 
 
 // NWResolutionReportGetMilliseconds accesses the duration of this resolution step, from when the query was issued to when the response was complete.
 //
+// It panics if nw_resolution_report_get_milliseconds is unavailable at run time;
+// use [TryNWResolutionReportGetMilliseconds] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_resolution_report_get_milliseconds(_:)
 func NWResolutionReportGetMilliseconds(resolution_report NWResolutionReport) uint64 {
-	result, callErr := tryNWResolutionReportGetMilliseconds(resolution_report)
+	result, callErr := TryNWResolutionReportGetMilliseconds(resolution_report)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -8061,7 +9969,9 @@ func NWResolutionReportGetMilliseconds(resolution_report NWResolutionReport) uin
 var _nWResolutionReportGetProtocol func(resolution_report NWResolutionReport) NWReportResolutionProtocol
 var _nWResolutionReportGetProtocolErr error
 
-func tryNWResolutionReportGetProtocol(resolution_report NWResolutionReport) (NWReportResolutionProtocol, error) {
+// TryNWResolutionReportGetProtocol is like [NWResolutionReportGetProtocol] but returns an error
+// instead of panicking if nw_resolution_report_get_protocol is unavailable at run time.
+func TryNWResolutionReportGetProtocol(resolution_report NWResolutionReport) (NWReportResolutionProtocol, error) {
 	if _nWResolutionReportGetProtocol == nil {
 		return *new(NWReportResolutionProtocol), symbolCallError("nw_resolution_report_get_protocol", "11.0", _nWResolutionReportGetProtocolErr)
 	}
@@ -8070,9 +9980,12 @@ func tryNWResolutionReportGetProtocol(resolution_report NWResolutionReport) (NWR
 
 // NWResolutionReportGetProtocol accesses the transport protocol your connection used for DNS resolution.
 //
+// It panics if nw_resolution_report_get_protocol is unavailable at run time;
+// use [TryNWResolutionReportGetProtocol] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_resolution_report_get_protocol(_:)
 func NWResolutionReportGetProtocol(resolution_report NWResolutionReport) NWReportResolutionProtocol {
-	result, callErr := tryNWResolutionReportGetProtocol(resolution_report)
+	result, callErr := TryNWResolutionReportGetProtocol(resolution_report)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -8082,7 +9995,9 @@ func NWResolutionReportGetProtocol(resolution_report NWResolutionReport) NWRepor
 var _nWResolutionReportGetSource func(resolution_report NWResolutionReport) NWReportResolutionSource
 var _nWResolutionReportGetSourceErr error
 
-func tryNWResolutionReportGetSource(resolution_report NWResolutionReport) (NWReportResolutionSource, error) {
+// TryNWResolutionReportGetSource is like [NWResolutionReportGetSource] but returns an error
+// instead of panicking if nw_resolution_report_get_source is unavailable at run time.
+func TryNWResolutionReportGetSource(resolution_report NWResolutionReport) (NWReportResolutionSource, error) {
 	if _nWResolutionReportGetSource == nil {
 		return *new(NWReportResolutionSource), symbolCallError("nw_resolution_report_get_source", "11.0", _nWResolutionReportGetSourceErr)
 	}
@@ -8091,9 +10006,12 @@ func tryNWResolutionReportGetSource(resolution_report NWResolutionReport) (NWRep
 
 // NWResolutionReportGetSource accesses the source of the DNS response.
 //
+// It panics if nw_resolution_report_get_source is unavailable at run time;
+// use [TryNWResolutionReportGetSource] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_resolution_report_get_source(_:)
 func NWResolutionReportGetSource(resolution_report NWResolutionReport) NWReportResolutionSource {
-	result, callErr := tryNWResolutionReportGetSource(resolution_report)
+	result, callErr := TryNWResolutionReportGetSource(resolution_report)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -8103,7 +10021,9 @@ func NWResolutionReportGetSource(resolution_report NWResolutionReport) NWReportR
 var _nWResolverConfigAddServerAddress func(config NWResolverConfig, server_address NWEndpoint)
 var _nWResolverConfigAddServerAddressErr error
 
-func tryNWResolverConfigAddServerAddress(config NWResolverConfig, server_address NWEndpoint) error {
+// TryNWResolverConfigAddServerAddress is like [NWResolverConfigAddServerAddress] but returns an error
+// instead of panicking if nw_resolver_config_add_server_address is unavailable at run time.
+func TryNWResolverConfigAddServerAddress(config NWResolverConfig, server_address NWEndpoint) error {
 	if _nWResolverConfigAddServerAddress == nil {
 		return symbolCallError("nw_resolver_config_add_server_address", "11.0", _nWResolverConfigAddServerAddressErr)
 	}
@@ -8113,9 +10033,12 @@ func tryNWResolverConfigAddServerAddress(config NWResolverConfig, server_address
 
 // NWResolverConfigAddServerAddress provides a well-known DNS server address to use instead of looking up the address dynamically.
 //
+// It panics if nw_resolver_config_add_server_address is unavailable at run time;
+// use [TryNWResolverConfigAddServerAddress] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_resolver_config_add_server_address(_:_:)
 func NWResolverConfigAddServerAddress(config NWResolverConfig, server_address NWEndpoint) {
-	if callErr := tryNWResolverConfigAddServerAddress(config, server_address); callErr != nil {
+	if callErr := TryNWResolverConfigAddServerAddress(config, server_address); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -8123,7 +10046,9 @@ func NWResolverConfigAddServerAddress(config NWResolverConfig, server_address NW
 var _nWResolverConfigCreateHttps func(url_endpoint NWEndpoint) NWResolverConfig
 var _nWResolverConfigCreateHttpsErr error
 
-func tryNWResolverConfigCreateHttps(url_endpoint NWEndpoint) (NWResolverConfig, error) {
+// TryNWResolverConfigCreateHttps is like [NWResolverConfigCreateHttps] but returns an error
+// instead of panicking if nw_resolver_config_create_https is unavailable at run time.
+func TryNWResolverConfigCreateHttps(url_endpoint NWEndpoint) (NWResolverConfig, error) {
 	if _nWResolverConfigCreateHttps == nil {
 		return *new(NWResolverConfig), symbolCallError("nw_resolver_config_create_https", "11.0", _nWResolverConfigCreateHttpsErr)
 	}
@@ -8132,9 +10057,12 @@ func tryNWResolverConfigCreateHttps(url_endpoint NWEndpoint) (NWResolverConfig, 
 
 // NWResolverConfigCreateHttps initializes a DNS-over-HTTPS resolver configuration.
 //
+// It panics if nw_resolver_config_create_https is unavailable at run time;
+// use [TryNWResolverConfigCreateHttps] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_resolver_config_create_https(_:)
 func NWResolverConfigCreateHttps(url_endpoint NWEndpoint) NWResolverConfig {
-	result, callErr := tryNWResolverConfigCreateHttps(url_endpoint)
+	result, callErr := TryNWResolverConfigCreateHttps(url_endpoint)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -8144,7 +10072,9 @@ func NWResolverConfigCreateHttps(url_endpoint NWEndpoint) NWResolverConfig {
 var _nWResolverConfigCreateTLS func(server_endpoint NWEndpoint) NWResolverConfig
 var _nWResolverConfigCreateTLSErr error
 
-func tryNWResolverConfigCreateTLS(server_endpoint NWEndpoint) (NWResolverConfig, error) {
+// TryNWResolverConfigCreateTLS is like [NWResolverConfigCreateTLS] but returns an error
+// instead of panicking if nw_resolver_config_create_tls is unavailable at run time.
+func TryNWResolverConfigCreateTLS(server_endpoint NWEndpoint) (NWResolverConfig, error) {
 	if _nWResolverConfigCreateTLS == nil {
 		return *new(NWResolverConfig), symbolCallError("nw_resolver_config_create_tls", "11.0", _nWResolverConfigCreateTLSErr)
 	}
@@ -8153,9 +10083,12 @@ func tryNWResolverConfigCreateTLS(server_endpoint NWEndpoint) (NWResolverConfig,
 
 // NWResolverConfigCreateTLS initializes a DNS-over-TLS resolver configuration.
 //
+// It panics if nw_resolver_config_create_tls is unavailable at run time;
+// use [TryNWResolverConfigCreateTLS] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_resolver_config_create_tls(_:)
 func NWResolverConfigCreateTLS(server_endpoint NWEndpoint) NWResolverConfig {
-	result, callErr := tryNWResolverConfigCreateTLS(server_endpoint)
+	result, callErr := TryNWResolverConfigCreateTLS(server_endpoint)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -8165,7 +10098,9 @@ func NWResolverConfigCreateTLS(server_endpoint NWEndpoint) NWResolverConfig {
 var _nWRetain func(obj unsafe.Pointer) unsafe.Pointer
 var _nWRetainErr error
 
-func tryNWRetain(obj unsafe.Pointer) (unsafe.Pointer, error) {
+// TryNWRetain is like [NWRetain] but returns an error
+// instead of panicking if nw_retain is unavailable at run time.
+func TryNWRetain(obj unsafe.Pointer) (unsafe.Pointer, error) {
 	if _nWRetain == nil {
 		return nil, symbolCallError("nw_retain", "10.14", _nWRetainErr)
 	}
@@ -8174,9 +10109,12 @@ func tryNWRetain(obj unsafe.Pointer) (unsafe.Pointer, error) {
 
 // NWRetain adds a reference count to a Network.framework object.
 //
+// It panics if nw_retain is unavailable at run time;
+// use [TryNWRetain] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_retain
 func NWRetain(obj unsafe.Pointer) unsafe.Pointer {
-	result, callErr := tryNWRetain(obj)
+	result, callErr := TryNWRetain(obj)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -8186,7 +10124,9 @@ func NWRetain(obj unsafe.Pointer) unsafe.Pointer {
 var _nWTCPCreateOptions func() NWProtocolOptions
 var _nWTCPCreateOptionsErr error
 
-func tryNWTCPCreateOptions() (NWProtocolOptions, error) {
+// TryNWTCPCreateOptions is like [NWTCPCreateOptions] but returns an error
+// instead of panicking if nw_tcp_create_options is unavailable at run time.
+func TryNWTCPCreateOptions() (NWProtocolOptions, error) {
 	if _nWTCPCreateOptions == nil {
 		return *new(NWProtocolOptions), symbolCallError("nw_tcp_create_options", "10.14", _nWTCPCreateOptionsErr)
 	}
@@ -8195,9 +10135,12 @@ func tryNWTCPCreateOptions() (NWProtocolOptions, error) {
 
 // NWTCPCreateOptions initializes a default set of TCP connection options.
 //
+// It panics if nw_tcp_create_options is unavailable at run time;
+// use [TryNWTCPCreateOptions] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_tcp_create_options()
 func NWTCPCreateOptions() NWProtocolOptions {
-	result, callErr := tryNWTCPCreateOptions()
+	result, callErr := TryNWTCPCreateOptions()
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -8207,7 +10150,9 @@ func NWTCPCreateOptions() NWProtocolOptions {
 var _nWTCPGetAvailableReceiveBuffer func(metadata NWProtocolMetadata) uint32
 var _nWTCPGetAvailableReceiveBufferErr error
 
-func tryNWTCPGetAvailableReceiveBuffer(metadata NWProtocolMetadata) (uint32, error) {
+// TryNWTCPGetAvailableReceiveBuffer is like [NWTCPGetAvailableReceiveBuffer] but returns an error
+// instead of panicking if nw_tcp_get_available_receive_buffer is unavailable at run time.
+func TryNWTCPGetAvailableReceiveBuffer(metadata NWProtocolMetadata) (uint32, error) {
 	if _nWTCPGetAvailableReceiveBuffer == nil {
 		return 0, symbolCallError("nw_tcp_get_available_receive_buffer", "10.14", _nWTCPGetAvailableReceiveBufferErr)
 	}
@@ -8216,9 +10161,12 @@ func tryNWTCPGetAvailableReceiveBuffer(metadata NWProtocolMetadata) (uint32, err
 
 // NWTCPGetAvailableReceiveBuffer accesses the number of available bytes in the TCP receive buffer.
 //
+// It panics if nw_tcp_get_available_receive_buffer is unavailable at run time;
+// use [TryNWTCPGetAvailableReceiveBuffer] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_tcp_get_available_receive_buffer(_:)
 func NWTCPGetAvailableReceiveBuffer(metadata NWProtocolMetadata) uint32 {
-	result, callErr := tryNWTCPGetAvailableReceiveBuffer(metadata)
+	result, callErr := TryNWTCPGetAvailableReceiveBuffer(metadata)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -8228,7 +10176,9 @@ func NWTCPGetAvailableReceiveBuffer(metadata NWProtocolMetadata) uint32 {
 var _nWTCPGetAvailableSendBuffer func(metadata NWProtocolMetadata) uint32
 var _nWTCPGetAvailableSendBufferErr error
 
-func tryNWTCPGetAvailableSendBuffer(metadata NWProtocolMetadata) (uint32, error) {
+// TryNWTCPGetAvailableSendBuffer is like [NWTCPGetAvailableSendBuffer] but returns an error
+// instead of panicking if nw_tcp_get_available_send_buffer is unavailable at run time.
+func TryNWTCPGetAvailableSendBuffer(metadata NWProtocolMetadata) (uint32, error) {
 	if _nWTCPGetAvailableSendBuffer == nil {
 		return 0, symbolCallError("nw_tcp_get_available_send_buffer", "10.14", _nWTCPGetAvailableSendBufferErr)
 	}
@@ -8237,9 +10187,12 @@ func tryNWTCPGetAvailableSendBuffer(metadata NWProtocolMetadata) (uint32, error)
 
 // NWTCPGetAvailableSendBuffer accesses the number of available bytes in the TCP send buffer.
 //
+// It panics if nw_tcp_get_available_send_buffer is unavailable at run time;
+// use [TryNWTCPGetAvailableSendBuffer] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_tcp_get_available_send_buffer(_:)
 func NWTCPGetAvailableSendBuffer(metadata NWProtocolMetadata) uint32 {
-	result, callErr := tryNWTCPGetAvailableSendBuffer(metadata)
+	result, callErr := TryNWTCPGetAvailableSendBuffer(metadata)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -8249,7 +10202,9 @@ func NWTCPGetAvailableSendBuffer(metadata NWProtocolMetadata) uint32 {
 var _nWTCPOptionsSetConnectionTimeout func(options NWProtocolOptions, connection_timeout uint32)
 var _nWTCPOptionsSetConnectionTimeoutErr error
 
-func tryNWTCPOptionsSetConnectionTimeout(options NWProtocolOptions, connection_timeout uint32) error {
+// TryNWTCPOptionsSetConnectionTimeout is like [NWTCPOptionsSetConnectionTimeout] but returns an error
+// instead of panicking if nw_tcp_options_set_connection_timeout is unavailable at run time.
+func TryNWTCPOptionsSetConnectionTimeout(options NWProtocolOptions, connection_timeout uint32) error {
 	if _nWTCPOptionsSetConnectionTimeout == nil {
 		return symbolCallError("nw_tcp_options_set_connection_timeout", "10.14", _nWTCPOptionsSetConnectionTimeoutErr)
 	}
@@ -8259,9 +10214,12 @@ func tryNWTCPOptionsSetConnectionTimeout(options NWProtocolOptions, connection_t
 
 // NWTCPOptionsSetConnectionTimeout sets the number of seconds that TCP waits before timing out its handshake.
 //
+// It panics if nw_tcp_options_set_connection_timeout is unavailable at run time;
+// use [TryNWTCPOptionsSetConnectionTimeout] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_tcp_options_set_connection_timeout(_:_:)
 func NWTCPOptionsSetConnectionTimeout(options NWProtocolOptions, connection_timeout uint32) {
-	if callErr := tryNWTCPOptionsSetConnectionTimeout(options, connection_timeout); callErr != nil {
+	if callErr := TryNWTCPOptionsSetConnectionTimeout(options, connection_timeout); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -8269,7 +10227,9 @@ func NWTCPOptionsSetConnectionTimeout(options NWProtocolOptions, connection_time
 var _nWTCPOptionsSetDisableAckStretching func(options NWProtocolOptions, disable_ack_stretching bool)
 var _nWTCPOptionsSetDisableAckStretchingErr error
 
-func tryNWTCPOptionsSetDisableAckStretching(options NWProtocolOptions, disable_ack_stretching bool) error {
+// TryNWTCPOptionsSetDisableAckStretching is like [NWTCPOptionsSetDisableAckStretching] but returns an error
+// instead of panicking if nw_tcp_options_set_disable_ack_stretching is unavailable at run time.
+func TryNWTCPOptionsSetDisableAckStretching(options NWProtocolOptions, disable_ack_stretching bool) error {
 	if _nWTCPOptionsSetDisableAckStretching == nil {
 		return symbolCallError("nw_tcp_options_set_disable_ack_stretching", "10.14", _nWTCPOptionsSetDisableAckStretchingErr)
 	}
@@ -8279,9 +10239,12 @@ func tryNWTCPOptionsSetDisableAckStretching(options NWProtocolOptions, disable_a
 
 // NWTCPOptionsSetDisableAckStretching disables TCP acknowledgment stretching.
 //
+// It panics if nw_tcp_options_set_disable_ack_stretching is unavailable at run time;
+// use [TryNWTCPOptionsSetDisableAckStretching] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_tcp_options_set_disable_ack_stretching(_:_:)
 func NWTCPOptionsSetDisableAckStretching(options NWProtocolOptions, disable_ack_stretching bool) {
-	if callErr := tryNWTCPOptionsSetDisableAckStretching(options, disable_ack_stretching); callErr != nil {
+	if callErr := TryNWTCPOptionsSetDisableAckStretching(options, disable_ack_stretching); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -8289,7 +10252,9 @@ func NWTCPOptionsSetDisableAckStretching(options NWProtocolOptions, disable_ack_
 var _nWTCPOptionsSetDisableEcn func(options NWProtocolOptions, disable_ecn bool)
 var _nWTCPOptionsSetDisableEcnErr error
 
-func tryNWTCPOptionsSetDisableEcn(options NWProtocolOptions, disable_ecn bool) error {
+// TryNWTCPOptionsSetDisableEcn is like [NWTCPOptionsSetDisableEcn] but returns an error
+// instead of panicking if nw_tcp_options_set_disable_ecn is unavailable at run time.
+func TryNWTCPOptionsSetDisableEcn(options NWProtocolOptions, disable_ecn bool) error {
 	if _nWTCPOptionsSetDisableEcn == nil {
 		return symbolCallError("nw_tcp_options_set_disable_ecn", "10.14", _nWTCPOptionsSetDisableEcnErr)
 	}
@@ -8299,9 +10264,12 @@ func tryNWTCPOptionsSetDisableEcn(options NWProtocolOptions, disable_ecn bool) e
 
 // NWTCPOptionsSetDisableEcn disables negotiation of Explicit Congestion Notification markings.
 //
+// It panics if nw_tcp_options_set_disable_ecn is unavailable at run time;
+// use [TryNWTCPOptionsSetDisableEcn] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_tcp_options_set_disable_ecn(_:_:)
 func NWTCPOptionsSetDisableEcn(options NWProtocolOptions, disable_ecn bool) {
-	if callErr := tryNWTCPOptionsSetDisableEcn(options, disable_ecn); callErr != nil {
+	if callErr := TryNWTCPOptionsSetDisableEcn(options, disable_ecn); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -8309,7 +10277,9 @@ func NWTCPOptionsSetDisableEcn(options NWProtocolOptions, disable_ecn bool) {
 var _nWTCPOptionsSetEnableFastOpen func(options NWProtocolOptions, enable_fast_open bool)
 var _nWTCPOptionsSetEnableFastOpenErr error
 
-func tryNWTCPOptionsSetEnableFastOpen(options NWProtocolOptions, enable_fast_open bool) error {
+// TryNWTCPOptionsSetEnableFastOpen is like [NWTCPOptionsSetEnableFastOpen] but returns an error
+// instead of panicking if nw_tcp_options_set_enable_fast_open is unavailable at run time.
+func TryNWTCPOptionsSetEnableFastOpen(options NWProtocolOptions, enable_fast_open bool) error {
 	if _nWTCPOptionsSetEnableFastOpen == nil {
 		return symbolCallError("nw_tcp_options_set_enable_fast_open", "10.14", _nWTCPOptionsSetEnableFastOpenErr)
 	}
@@ -8319,9 +10289,12 @@ func tryNWTCPOptionsSetEnableFastOpen(options NWProtocolOptions, enable_fast_ope
 
 // NWTCPOptionsSetEnableFastOpen enables TCP Fast Open on a connection.
 //
+// It panics if nw_tcp_options_set_enable_fast_open is unavailable at run time;
+// use [TryNWTCPOptionsSetEnableFastOpen] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_tcp_options_set_enable_fast_open(_:_:)
 func NWTCPOptionsSetEnableFastOpen(options NWProtocolOptions, enable_fast_open bool) {
-	if callErr := tryNWTCPOptionsSetEnableFastOpen(options, enable_fast_open); callErr != nil {
+	if callErr := TryNWTCPOptionsSetEnableFastOpen(options, enable_fast_open); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -8329,7 +10302,9 @@ func NWTCPOptionsSetEnableFastOpen(options NWProtocolOptions, enable_fast_open b
 var _nWTCPOptionsSetEnableKeepalive func(options NWProtocolOptions, enable_keepalive bool)
 var _nWTCPOptionsSetEnableKeepaliveErr error
 
-func tryNWTCPOptionsSetEnableKeepalive(options NWProtocolOptions, enable_keepalive bool) error {
+// TryNWTCPOptionsSetEnableKeepalive is like [NWTCPOptionsSetEnableKeepalive] but returns an error
+// instead of panicking if nw_tcp_options_set_enable_keepalive is unavailable at run time.
+func TryNWTCPOptionsSetEnableKeepalive(options NWProtocolOptions, enable_keepalive bool) error {
 	if _nWTCPOptionsSetEnableKeepalive == nil {
 		return symbolCallError("nw_tcp_options_set_enable_keepalive", "10.14", _nWTCPOptionsSetEnableKeepaliveErr)
 	}
@@ -8339,9 +10314,12 @@ func tryNWTCPOptionsSetEnableKeepalive(options NWProtocolOptions, enable_keepali
 
 // NWTCPOptionsSetEnableKeepalive enables TCP keepalives.
 //
+// It panics if nw_tcp_options_set_enable_keepalive is unavailable at run time;
+// use [TryNWTCPOptionsSetEnableKeepalive] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_tcp_options_set_enable_keepalive(_:_:)
 func NWTCPOptionsSetEnableKeepalive(options NWProtocolOptions, enable_keepalive bool) {
-	if callErr := tryNWTCPOptionsSetEnableKeepalive(options, enable_keepalive); callErr != nil {
+	if callErr := TryNWTCPOptionsSetEnableKeepalive(options, enable_keepalive); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -8349,7 +10327,9 @@ func NWTCPOptionsSetEnableKeepalive(options NWProtocolOptions, enable_keepalive 
 var _nWTCPOptionsSetKeepaliveCount func(options NWProtocolOptions, keepalive_count uint32)
 var _nWTCPOptionsSetKeepaliveCountErr error
 
-func tryNWTCPOptionsSetKeepaliveCount(options NWProtocolOptions, keepalive_count uint32) error {
+// TryNWTCPOptionsSetKeepaliveCount is like [NWTCPOptionsSetKeepaliveCount] but returns an error
+// instead of panicking if nw_tcp_options_set_keepalive_count is unavailable at run time.
+func TryNWTCPOptionsSetKeepaliveCount(options NWProtocolOptions, keepalive_count uint32) error {
 	if _nWTCPOptionsSetKeepaliveCount == nil {
 		return symbolCallError("nw_tcp_options_set_keepalive_count", "10.14", _nWTCPOptionsSetKeepaliveCountErr)
 	}
@@ -8359,9 +10339,12 @@ func tryNWTCPOptionsSetKeepaliveCount(options NWProtocolOptions, keepalive_count
 
 // NWTCPOptionsSetKeepaliveCount sets the number of keepalive probes that TCP sends before terminating the connection.
 //
+// It panics if nw_tcp_options_set_keepalive_count is unavailable at run time;
+// use [TryNWTCPOptionsSetKeepaliveCount] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_tcp_options_set_keepalive_count(_:_:)
 func NWTCPOptionsSetKeepaliveCount(options NWProtocolOptions, keepalive_count uint32) {
-	if callErr := tryNWTCPOptionsSetKeepaliveCount(options, keepalive_count); callErr != nil {
+	if callErr := TryNWTCPOptionsSetKeepaliveCount(options, keepalive_count); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -8369,7 +10352,9 @@ func NWTCPOptionsSetKeepaliveCount(options NWProtocolOptions, keepalive_count ui
 var _nWTCPOptionsSetKeepaliveIdleTime func(options NWProtocolOptions, keepalive_idle_time uint32)
 var _nWTCPOptionsSetKeepaliveIdleTimeErr error
 
-func tryNWTCPOptionsSetKeepaliveIdleTime(options NWProtocolOptions, keepalive_idle_time uint32) error {
+// TryNWTCPOptionsSetKeepaliveIdleTime is like [NWTCPOptionsSetKeepaliveIdleTime] but returns an error
+// instead of panicking if nw_tcp_options_set_keepalive_idle_time is unavailable at run time.
+func TryNWTCPOptionsSetKeepaliveIdleTime(options NWProtocolOptions, keepalive_idle_time uint32) error {
 	if _nWTCPOptionsSetKeepaliveIdleTime == nil {
 		return symbolCallError("nw_tcp_options_set_keepalive_idle_time", "10.14", _nWTCPOptionsSetKeepaliveIdleTimeErr)
 	}
@@ -8379,9 +10364,12 @@ func tryNWTCPOptionsSetKeepaliveIdleTime(options NWProtocolOptions, keepalive_id
 
 // NWTCPOptionsSetKeepaliveIdleTime sets the number of seconds of idleness that TCP waits before sending keepalive probes.
 //
+// It panics if nw_tcp_options_set_keepalive_idle_time is unavailable at run time;
+// use [TryNWTCPOptionsSetKeepaliveIdleTime] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_tcp_options_set_keepalive_idle_time(_:_:)
 func NWTCPOptionsSetKeepaliveIdleTime(options NWProtocolOptions, keepalive_idle_time uint32) {
-	if callErr := tryNWTCPOptionsSetKeepaliveIdleTime(options, keepalive_idle_time); callErr != nil {
+	if callErr := TryNWTCPOptionsSetKeepaliveIdleTime(options, keepalive_idle_time); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -8389,7 +10377,9 @@ func NWTCPOptionsSetKeepaliveIdleTime(options NWProtocolOptions, keepalive_idle_
 var _nWTCPOptionsSetKeepaliveInterval func(options NWProtocolOptions, keepalive_interval uint32)
 var _nWTCPOptionsSetKeepaliveIntervalErr error
 
-func tryNWTCPOptionsSetKeepaliveInterval(options NWProtocolOptions, keepalive_interval uint32) error {
+// TryNWTCPOptionsSetKeepaliveInterval is like [NWTCPOptionsSetKeepaliveInterval] but returns an error
+// instead of panicking if nw_tcp_options_set_keepalive_interval is unavailable at run time.
+func TryNWTCPOptionsSetKeepaliveInterval(options NWProtocolOptions, keepalive_interval uint32) error {
 	if _nWTCPOptionsSetKeepaliveInterval == nil {
 		return symbolCallError("nw_tcp_options_set_keepalive_interval", "10.14", _nWTCPOptionsSetKeepaliveIntervalErr)
 	}
@@ -8399,9 +10389,12 @@ func tryNWTCPOptionsSetKeepaliveInterval(options NWProtocolOptions, keepalive_in
 
 // NWTCPOptionsSetKeepaliveInterval sets the number of seconds that TCP waits between sending keepalive probes.
 //
+// It panics if nw_tcp_options_set_keepalive_interval is unavailable at run time;
+// use [TryNWTCPOptionsSetKeepaliveInterval] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_tcp_options_set_keepalive_interval(_:_:)
 func NWTCPOptionsSetKeepaliveInterval(options NWProtocolOptions, keepalive_interval uint32) {
-	if callErr := tryNWTCPOptionsSetKeepaliveInterval(options, keepalive_interval); callErr != nil {
+	if callErr := TryNWTCPOptionsSetKeepaliveInterval(options, keepalive_interval); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -8409,7 +10402,9 @@ func NWTCPOptionsSetKeepaliveInterval(options NWProtocolOptions, keepalive_inter
 var _nWTCPOptionsSetMaximumSegmentSize func(options NWProtocolOptions, maximum_segment_size uint32)
 var _nWTCPOptionsSetMaximumSegmentSizeErr error
 
-func tryNWTCPOptionsSetMaximumSegmentSize(options NWProtocolOptions, maximum_segment_size uint32) error {
+// TryNWTCPOptionsSetMaximumSegmentSize is like [NWTCPOptionsSetMaximumSegmentSize] but returns an error
+// instead of panicking if nw_tcp_options_set_maximum_segment_size is unavailable at run time.
+func TryNWTCPOptionsSetMaximumSegmentSize(options NWProtocolOptions, maximum_segment_size uint32) error {
 	if _nWTCPOptionsSetMaximumSegmentSize == nil {
 		return symbolCallError("nw_tcp_options_set_maximum_segment_size", "10.14", _nWTCPOptionsSetMaximumSegmentSizeErr)
 	}
@@ -8419,9 +10414,12 @@ func tryNWTCPOptionsSetMaximumSegmentSize(options NWProtocolOptions, maximum_seg
 
 // NWTCPOptionsSetMaximumSegmentSize sets TCP’s maximum segment size in bytes.
 //
+// It panics if nw_tcp_options_set_maximum_segment_size is unavailable at run time;
+// use [TryNWTCPOptionsSetMaximumSegmentSize] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_tcp_options_set_maximum_segment_size(_:_:)
 func NWTCPOptionsSetMaximumSegmentSize(options NWProtocolOptions, maximum_segment_size uint32) {
-	if callErr := tryNWTCPOptionsSetMaximumSegmentSize(options, maximum_segment_size); callErr != nil {
+	if callErr := TryNWTCPOptionsSetMaximumSegmentSize(options, maximum_segment_size); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -8429,7 +10427,9 @@ func NWTCPOptionsSetMaximumSegmentSize(options NWProtocolOptions, maximum_segmen
 var _nWTCPOptionsSetMultipathForceVersion func(options NWProtocolOptions, multipath_force_version NWMultipathVersion)
 var _nWTCPOptionsSetMultipathForceVersionErr error
 
-func tryNWTCPOptionsSetMultipathForceVersion(options NWProtocolOptions, multipath_force_version NWMultipathVersion) error {
+// TryNWTCPOptionsSetMultipathForceVersion is like [NWTCPOptionsSetMultipathForceVersion] but returns an error
+// instead of panicking if nw_tcp_options_set_multipath_force_version is unavailable at run time.
+func TryNWTCPOptionsSetMultipathForceVersion(options NWProtocolOptions, multipath_force_version NWMultipathVersion) error {
 	if _nWTCPOptionsSetMultipathForceVersion == nil {
 		return symbolCallError("nw_tcp_options_set_multipath_force_version", "12.0", _nWTCPOptionsSetMultipathForceVersionErr)
 	}
@@ -8439,9 +10439,12 @@ func tryNWTCPOptionsSetMultipathForceVersion(options NWProtocolOptions, multipat
 
 // NWTCPOptionsSetMultipathForceVersion.
 //
+// It panics if nw_tcp_options_set_multipath_force_version is unavailable at run time;
+// use [TryNWTCPOptionsSetMultipathForceVersion] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_tcp_options_set_multipath_force_version(_:_:)
 func NWTCPOptionsSetMultipathForceVersion(options NWProtocolOptions, multipath_force_version NWMultipathVersion) {
-	if callErr := tryNWTCPOptionsSetMultipathForceVersion(options, multipath_force_version); callErr != nil {
+	if callErr := TryNWTCPOptionsSetMultipathForceVersion(options, multipath_force_version); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -8449,7 +10452,9 @@ func NWTCPOptionsSetMultipathForceVersion(options NWProtocolOptions, multipath_f
 var _nWTCPOptionsSetNoDelay func(options NWProtocolOptions, no_delay bool)
 var _nWTCPOptionsSetNoDelayErr error
 
-func tryNWTCPOptionsSetNoDelay(options NWProtocolOptions, no_delay bool) error {
+// TryNWTCPOptionsSetNoDelay is like [NWTCPOptionsSetNoDelay] but returns an error
+// instead of panicking if nw_tcp_options_set_no_delay is unavailable at run time.
+func TryNWTCPOptionsSetNoDelay(options NWProtocolOptions, no_delay bool) error {
 	if _nWTCPOptionsSetNoDelay == nil {
 		return symbolCallError("nw_tcp_options_set_no_delay", "10.14", _nWTCPOptionsSetNoDelayErr)
 	}
@@ -8459,9 +10464,12 @@ func tryNWTCPOptionsSetNoDelay(options NWProtocolOptions, no_delay bool) error {
 
 // NWTCPOptionsSetNoDelay disables Nagle’s algorithm for TCP.
 //
+// It panics if nw_tcp_options_set_no_delay is unavailable at run time;
+// use [TryNWTCPOptionsSetNoDelay] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_tcp_options_set_no_delay(_:_:)
 func NWTCPOptionsSetNoDelay(options NWProtocolOptions, no_delay bool) {
-	if callErr := tryNWTCPOptionsSetNoDelay(options, no_delay); callErr != nil {
+	if callErr := TryNWTCPOptionsSetNoDelay(options, no_delay); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -8469,7 +10477,9 @@ func NWTCPOptionsSetNoDelay(options NWProtocolOptions, no_delay bool) {
 var _nWTCPOptionsSetNoOptions func(options NWProtocolOptions, no_options bool)
 var _nWTCPOptionsSetNoOptionsErr error
 
-func tryNWTCPOptionsSetNoOptions(options NWProtocolOptions, no_options bool) error {
+// TryNWTCPOptionsSetNoOptions is like [NWTCPOptionsSetNoOptions] but returns an error
+// instead of panicking if nw_tcp_options_set_no_options is unavailable at run time.
+func TryNWTCPOptionsSetNoOptions(options NWProtocolOptions, no_options bool) error {
 	if _nWTCPOptionsSetNoOptions == nil {
 		return symbolCallError("nw_tcp_options_set_no_options", "10.14", _nWTCPOptionsSetNoOptionsErr)
 	}
@@ -8479,9 +10489,12 @@ func tryNWTCPOptionsSetNoOptions(options NWProtocolOptions, no_options bool) err
 
 // NWTCPOptionsSetNoOptions sets TCP into no-options mode.
 //
+// It panics if nw_tcp_options_set_no_options is unavailable at run time;
+// use [TryNWTCPOptionsSetNoOptions] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_tcp_options_set_no_options(_:_:)
 func NWTCPOptionsSetNoOptions(options NWProtocolOptions, no_options bool) {
-	if callErr := tryNWTCPOptionsSetNoOptions(options, no_options); callErr != nil {
+	if callErr := TryNWTCPOptionsSetNoOptions(options, no_options); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -8489,7 +10502,9 @@ func NWTCPOptionsSetNoOptions(options NWProtocolOptions, no_options bool) {
 var _nWTCPOptionsSetNoPush func(options NWProtocolOptions, no_push bool)
 var _nWTCPOptionsSetNoPushErr error
 
-func tryNWTCPOptionsSetNoPush(options NWProtocolOptions, no_push bool) error {
+// TryNWTCPOptionsSetNoPush is like [NWTCPOptionsSetNoPush] but returns an error
+// instead of panicking if nw_tcp_options_set_no_push is unavailable at run time.
+func TryNWTCPOptionsSetNoPush(options NWProtocolOptions, no_push bool) error {
 	if _nWTCPOptionsSetNoPush == nil {
 		return symbolCallError("nw_tcp_options_set_no_push", "10.14", _nWTCPOptionsSetNoPushErr)
 	}
@@ -8499,9 +10514,12 @@ func tryNWTCPOptionsSetNoPush(options NWProtocolOptions, no_push bool) error {
 
 // NWTCPOptionsSetNoPush sets TCP into no-push mode.
 //
+// It panics if nw_tcp_options_set_no_push is unavailable at run time;
+// use [TryNWTCPOptionsSetNoPush] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_tcp_options_set_no_push(_:_:)
 func NWTCPOptionsSetNoPush(options NWProtocolOptions, no_push bool) {
-	if callErr := tryNWTCPOptionsSetNoPush(options, no_push); callErr != nil {
+	if callErr := TryNWTCPOptionsSetNoPush(options, no_push); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -8509,7 +10527,9 @@ func NWTCPOptionsSetNoPush(options NWProtocolOptions, no_push bool) {
 var _nWTCPOptionsSetPersistTimeout func(options NWProtocolOptions, persist_timeout uint32)
 var _nWTCPOptionsSetPersistTimeoutErr error
 
-func tryNWTCPOptionsSetPersistTimeout(options NWProtocolOptions, persist_timeout uint32) error {
+// TryNWTCPOptionsSetPersistTimeout is like [NWTCPOptionsSetPersistTimeout] but returns an error
+// instead of panicking if nw_tcp_options_set_persist_timeout is unavailable at run time.
+func TryNWTCPOptionsSetPersistTimeout(options NWProtocolOptions, persist_timeout uint32) error {
 	if _nWTCPOptionsSetPersistTimeout == nil {
 		return symbolCallError("nw_tcp_options_set_persist_timeout", "10.14", _nWTCPOptionsSetPersistTimeoutErr)
 	}
@@ -8519,9 +10539,12 @@ func tryNWTCPOptionsSetPersistTimeout(options NWProtocolOptions, persist_timeout
 
 // NWTCPOptionsSetPersistTimeout sets the TCP persist timeout in seconds, as defined by RFC 6429.
 //
+// It panics if nw_tcp_options_set_persist_timeout is unavailable at run time;
+// use [TryNWTCPOptionsSetPersistTimeout] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_tcp_options_set_persist_timeout(_:_:)
 func NWTCPOptionsSetPersistTimeout(options NWProtocolOptions, persist_timeout uint32) {
-	if callErr := tryNWTCPOptionsSetPersistTimeout(options, persist_timeout); callErr != nil {
+	if callErr := TryNWTCPOptionsSetPersistTimeout(options, persist_timeout); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -8529,7 +10552,9 @@ func NWTCPOptionsSetPersistTimeout(options NWProtocolOptions, persist_timeout ui
 var _nWTCPOptionsSetRetransmitConnectionDropTime func(options NWProtocolOptions, retransmit_connection_drop_time uint32)
 var _nWTCPOptionsSetRetransmitConnectionDropTimeErr error
 
-func tryNWTCPOptionsSetRetransmitConnectionDropTime(options NWProtocolOptions, retransmit_connection_drop_time uint32) error {
+// TryNWTCPOptionsSetRetransmitConnectionDropTime is like [NWTCPOptionsSetRetransmitConnectionDropTime] but returns an error
+// instead of panicking if nw_tcp_options_set_retransmit_connection_drop_time is unavailable at run time.
+func TryNWTCPOptionsSetRetransmitConnectionDropTime(options NWProtocolOptions, retransmit_connection_drop_time uint32) error {
 	if _nWTCPOptionsSetRetransmitConnectionDropTime == nil {
 		return symbolCallError("nw_tcp_options_set_retransmit_connection_drop_time", "10.14", _nWTCPOptionsSetRetransmitConnectionDropTimeErr)
 	}
@@ -8539,9 +10564,12 @@ func tryNWTCPOptionsSetRetransmitConnectionDropTime(options NWProtocolOptions, r
 
 // NWTCPOptionsSetRetransmitConnectionDropTime sets the number of seconds that TCP waits between retransmission attempts.
 //
+// It panics if nw_tcp_options_set_retransmit_connection_drop_time is unavailable at run time;
+// use [TryNWTCPOptionsSetRetransmitConnectionDropTime] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_tcp_options_set_retransmit_connection_drop_time(_:_:)
 func NWTCPOptionsSetRetransmitConnectionDropTime(options NWProtocolOptions, retransmit_connection_drop_time uint32) {
-	if callErr := tryNWTCPOptionsSetRetransmitConnectionDropTime(options, retransmit_connection_drop_time); callErr != nil {
+	if callErr := TryNWTCPOptionsSetRetransmitConnectionDropTime(options, retransmit_connection_drop_time); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -8549,7 +10577,9 @@ func NWTCPOptionsSetRetransmitConnectionDropTime(options NWProtocolOptions, retr
 var _nWTCPOptionsSetRetransmitFinDrop func(options NWProtocolOptions, retransmit_fin_drop bool)
 var _nWTCPOptionsSetRetransmitFinDropErr error
 
-func tryNWTCPOptionsSetRetransmitFinDrop(options NWProtocolOptions, retransmit_fin_drop bool) error {
+// TryNWTCPOptionsSetRetransmitFinDrop is like [NWTCPOptionsSetRetransmitFinDrop] but returns an error
+// instead of panicking if nw_tcp_options_set_retransmit_fin_drop is unavailable at run time.
+func TryNWTCPOptionsSetRetransmitFinDrop(options NWProtocolOptions, retransmit_fin_drop bool) error {
 	if _nWTCPOptionsSetRetransmitFinDrop == nil {
 		return symbolCallError("nw_tcp_options_set_retransmit_fin_drop", "10.14", _nWTCPOptionsSetRetransmitFinDropErr)
 	}
@@ -8559,9 +10589,12 @@ func tryNWTCPOptionsSetRetransmitFinDrop(options NWProtocolOptions, retransmit_f
 
 // NWTCPOptionsSetRetransmitFinDrop causes TCP to drop its connection after not receiving an ACK after a FIN.
 //
+// It panics if nw_tcp_options_set_retransmit_fin_drop is unavailable at run time;
+// use [TryNWTCPOptionsSetRetransmitFinDrop] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_tcp_options_set_retransmit_fin_drop(_:_:)
 func NWTCPOptionsSetRetransmitFinDrop(options NWProtocolOptions, retransmit_fin_drop bool) {
-	if callErr := tryNWTCPOptionsSetRetransmitFinDrop(options, retransmit_fin_drop); callErr != nil {
+	if callErr := TryNWTCPOptionsSetRetransmitFinDrop(options, retransmit_fin_drop); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -8569,7 +10602,9 @@ func NWTCPOptionsSetRetransmitFinDrop(options NWProtocolOptions, retransmit_fin_
 var _nWTLSCopySecProtocolMetadata func(metadata NWProtocolMetadata) security.Sec_protocol_metadata_t
 var _nWTLSCopySecProtocolMetadataErr error
 
-func tryNWTLSCopySecProtocolMetadata(metadata NWProtocolMetadata) (security.Sec_protocol_metadata_t, error) {
+// TryNWTLSCopySecProtocolMetadata is like [NWTLSCopySecProtocolMetadata] but returns an error
+// instead of panicking if nw_tls_copy_sec_protocol_metadata is unavailable at run time.
+func TryNWTLSCopySecProtocolMetadata(metadata NWProtocolMetadata) (security.Sec_protocol_metadata_t, error) {
 	if _nWTLSCopySecProtocolMetadata == nil {
 		return *new(security.Sec_protocol_metadata_t), symbolCallError("nw_tls_copy_sec_protocol_metadata", "10.14", _nWTLSCopySecProtocolMetadataErr)
 	}
@@ -8578,9 +10613,12 @@ func tryNWTLSCopySecProtocolMetadata(metadata NWProtocolMetadata) (security.Sec_
 
 // NWTLSCopySecProtocolMetadata accesses the result of the TLS handshake.
 //
+// It panics if nw_tls_copy_sec_protocol_metadata is unavailable at run time;
+// use [TryNWTLSCopySecProtocolMetadata] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_tls_copy_sec_protocol_metadata(_:)
 func NWTLSCopySecProtocolMetadata(metadata NWProtocolMetadata) security.Sec_protocol_metadata_t {
-	result, callErr := tryNWTLSCopySecProtocolMetadata(metadata)
+	result, callErr := TryNWTLSCopySecProtocolMetadata(metadata)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -8590,7 +10628,9 @@ func NWTLSCopySecProtocolMetadata(metadata NWProtocolMetadata) security.Sec_prot
 var _nWTLSCopySecProtocolOptions func(options NWProtocolOptions) security.Sec_protocol_options_t
 var _nWTLSCopySecProtocolOptionsErr error
 
-func tryNWTLSCopySecProtocolOptions(options NWProtocolOptions) (security.Sec_protocol_options_t, error) {
+// TryNWTLSCopySecProtocolOptions is like [NWTLSCopySecProtocolOptions] but returns an error
+// instead of panicking if nw_tls_copy_sec_protocol_options is unavailable at run time.
+func TryNWTLSCopySecProtocolOptions(options NWProtocolOptions) (security.Sec_protocol_options_t, error) {
 	if _nWTLSCopySecProtocolOptions == nil {
 		return *new(security.Sec_protocol_options_t), symbolCallError("nw_tls_copy_sec_protocol_options", "10.14", _nWTLSCopySecProtocolOptionsErr)
 	}
@@ -8599,9 +10639,12 @@ func tryNWTLSCopySecProtocolOptions(options NWProtocolOptions) (security.Sec_pro
 
 // NWTLSCopySecProtocolOptions accesses the handshake security options TLS will use.
 //
+// It panics if nw_tls_copy_sec_protocol_options is unavailable at run time;
+// use [TryNWTLSCopySecProtocolOptions] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_tls_copy_sec_protocol_options(_:)
 func NWTLSCopySecProtocolOptions(options NWProtocolOptions) security.Sec_protocol_options_t {
-	result, callErr := tryNWTLSCopySecProtocolOptions(options)
+	result, callErr := TryNWTLSCopySecProtocolOptions(options)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -8611,7 +10654,9 @@ func NWTLSCopySecProtocolOptions(options NWProtocolOptions) security.Sec_protoco
 var _nWTLSCreateOptions func() NWProtocolOptions
 var _nWTLSCreateOptionsErr error
 
-func tryNWTLSCreateOptions() (NWProtocolOptions, error) {
+// TryNWTLSCreateOptions is like [NWTLSCreateOptions] but returns an error
+// instead of panicking if nw_tls_create_options is unavailable at run time.
+func TryNWTLSCreateOptions() (NWProtocolOptions, error) {
 	if _nWTLSCreateOptions == nil {
 		return *new(NWProtocolOptions), symbolCallError("nw_tls_create_options", "10.14", _nWTLSCreateOptionsErr)
 	}
@@ -8620,9 +10665,12 @@ func tryNWTLSCreateOptions() (NWProtocolOptions, error) {
 
 // NWTLSCreateOptions initializes a default set of TLS connection options.
 //
+// It panics if nw_tls_create_options is unavailable at run time;
+// use [TryNWTLSCreateOptions] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_tls_create_options()
 func NWTLSCreateOptions() NWProtocolOptions {
-	result, callErr := tryNWTLSCreateOptions()
+	result, callErr := TryNWTLSCreateOptions()
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -8632,11 +10680,13 @@ func NWTLSCreateOptions() NWProtocolOptions {
 var _nWTXTRecordAccessBytesFunc func(txt_record NWTXTRecord, access_bytes unsafe.Pointer) bool
 var _nWTXTRecordAccessBytesFuncErr error
 
-func tryNWTXTRecordAccessBytesFunc(txt_record NWTXTRecord, access_bytes NWTXTRecordAccessBytes) (bool, error) {
+// TryNWTXTRecordAccessBytesFunc is like [NWTXTRecordAccessBytesFunc] but returns an error
+// instead of panicking if nw_txt_record_access_bytes is unavailable at run time.
+func TryNWTXTRecordAccessBytesFunc(txt_record NWTXTRecord, access_bytes NWTXTRecordAccessBytes) (bool, error) {
 	if _nWTXTRecordAccessBytesFunc == nil {
 		return false, symbolCallError("nw_txt_record_access_bytes", "10.15", _nWTXTRecordAccessBytesFuncErr)
 	}
-	_block0Value := objc.NewBlock(func(_ objc.Block, blockArg0 *uint8, blockArg1 uint32) bool { return access_bytes(blockArg0, blockArg1) })
+	_block0Value := objc.NewBlock(func(_ objc.Block, blockArg0 *uint8, blockArg1 uint64) bool { return access_bytes(blockArg0, blockArg1) })
 	defer _block0Value.Release()
 	_block0 := unsafe.Pointer(_block0Value)
 	return _nWTXTRecordAccessBytesFunc(txt_record, _block0), nil
@@ -8644,9 +10694,12 @@ func tryNWTXTRecordAccessBytesFunc(txt_record NWTXTRecord, access_bytes NWTXTRec
 
 // NWTXTRecordAccessBytesFunc accesses the raw bytes contained within a TXT record.
 //
+// It panics if nw_txt_record_access_bytes is unavailable at run time;
+// use [TryNWTXTRecordAccessBytesFunc] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_txt_record_access_bytes(_:_:)
 func NWTXTRecordAccessBytesFunc(txt_record NWTXTRecord, access_bytes NWTXTRecordAccessBytes) bool {
-	result, callErr := tryNWTXTRecordAccessBytesFunc(txt_record, access_bytes)
+	result, callErr := TryNWTXTRecordAccessBytesFunc(txt_record, access_bytes)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -8656,11 +10709,13 @@ func NWTXTRecordAccessBytesFunc(txt_record NWTXTRecord, access_bytes NWTXTRecord
 var _nWTXTRecordAccessKeyFunc func(txt_record NWTXTRecord, key string, access_value unsafe.Pointer) bool
 var _nWTXTRecordAccessKeyFuncErr error
 
-func tryNWTXTRecordAccessKeyFunc(txt_record NWTXTRecord, key string, access_value NWTXTRecordAccessKey) (bool, error) {
+// TryNWTXTRecordAccessKeyFunc is like [NWTXTRecordAccessKeyFunc] but returns an error
+// instead of panicking if nw_txt_record_access_key is unavailable at run time.
+func TryNWTXTRecordAccessKeyFunc(txt_record NWTXTRecord, key string, access_value NWTXTRecordAccessKey) (bool, error) {
 	if _nWTXTRecordAccessKeyFunc == nil {
 		return false, symbolCallError("nw_txt_record_access_key", "10.15", _nWTXTRecordAccessKeyFuncErr)
 	}
-	_block0Value := objc.NewBlock(func(_ objc.Block, blockArg0 *byte, blockArg1 NWTXTRecordFindKey, blockArg2 *uint8, blockArg3 uint32) bool {
+	_block0Value := objc.NewBlock(func(_ objc.Block, blockArg0 *byte, blockArg1 NWTXTRecordFindKey, blockArg2 *uint8, blockArg3 uint64) bool {
 		return access_value(objc.GoString(blockArg0), blockArg1, blockArg2, blockArg3)
 	})
 	defer _block0Value.Release()
@@ -8670,9 +10725,12 @@ func tryNWTXTRecordAccessKeyFunc(txt_record NWTXTRecord, key string, access_valu
 
 // NWTXTRecordAccessKeyFunc accesses the value for a specific key in a TXT record dictionary.
 //
+// It panics if nw_txt_record_access_key is unavailable at run time;
+// use [TryNWTXTRecordAccessKeyFunc] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_txt_record_access_key(_:_:_:)
 func NWTXTRecordAccessKeyFunc(txt_record NWTXTRecord, key string, access_value NWTXTRecordAccessKey) bool {
-	result, callErr := tryNWTXTRecordAccessKeyFunc(txt_record, key, access_value)
+	result, callErr := TryNWTXTRecordAccessKeyFunc(txt_record, key, access_value)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -8682,11 +10740,13 @@ func NWTXTRecordAccessKeyFunc(txt_record NWTXTRecord, key string, access_value N
 var _nWTXTRecordApply func(txt_record NWTXTRecord, applier unsafe.Pointer) bool
 var _nWTXTRecordApplyErr error
 
-func tryNWTXTRecordApply(txt_record NWTXTRecord, applier NWTXTRecordApplier) (bool, error) {
+// TryNWTXTRecordApply is like [NWTXTRecordApply] but returns an error
+// instead of panicking if nw_txt_record_apply is unavailable at run time.
+func TryNWTXTRecordApply(txt_record NWTXTRecord, applier NWTXTRecordApplier) (bool, error) {
 	if _nWTXTRecordApply == nil {
 		return false, symbolCallError("nw_txt_record_apply", "10.15", _nWTXTRecordApplyErr)
 	}
-	_block0Value := objc.NewBlock(func(_ objc.Block, blockArg0 *byte, blockArg1 NWTXTRecordFindKey, blockArg2 *uint8, blockArg3 uint32) bool {
+	_block0Value := objc.NewBlock(func(_ objc.Block, blockArg0 *byte, blockArg1 NWTXTRecordFindKey, blockArg2 *uint8, blockArg3 uint64) bool {
 		return applier(objc.GoString(blockArg0), blockArg1, blockArg2, blockArg3)
 	})
 	defer _block0Value.Release()
@@ -8696,9 +10756,12 @@ func tryNWTXTRecordApply(txt_record NWTXTRecord, applier NWTXTRecordApplier) (bo
 
 // NWTXTRecordApply iterates through all keys in a TXT record dictionary.
 //
+// It panics if nw_txt_record_apply is unavailable at run time;
+// use [TryNWTXTRecordApply] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_txt_record_apply(_:_:)
 func NWTXTRecordApply(txt_record NWTXTRecord, applier NWTXTRecordApplier) bool {
-	result, callErr := tryNWTXTRecordApply(txt_record, applier)
+	result, callErr := TryNWTXTRecordApply(txt_record, applier)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -8708,7 +10771,9 @@ func NWTXTRecordApply(txt_record NWTXTRecord, applier NWTXTRecordApplier) bool {
 var _nWTXTRecordCopy func(txt_record NWTXTRecord) NWTXTRecord
 var _nWTXTRecordCopyErr error
 
-func tryNWTXTRecordCopy(txt_record NWTXTRecord) (NWTXTRecord, error) {
+// TryNWTXTRecordCopy is like [NWTXTRecordCopy] but returns an error
+// instead of panicking if nw_txt_record_copy is unavailable at run time.
+func TryNWTXTRecordCopy(txt_record NWTXTRecord) (NWTXTRecord, error) {
 	if _nWTXTRecordCopy == nil {
 		return *new(NWTXTRecord), symbolCallError("nw_txt_record_copy", "10.15", _nWTXTRecordCopyErr)
 	}
@@ -8717,9 +10782,12 @@ func tryNWTXTRecordCopy(txt_record NWTXTRecord) (NWTXTRecord, error) {
 
 // NWTXTRecordCopy performs a deep copy of a TXT record.
 //
+// It panics if nw_txt_record_copy is unavailable at run time;
+// use [TryNWTXTRecordCopy] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_txt_record_copy(_:)
 func NWTXTRecordCopy(txt_record NWTXTRecord) NWTXTRecord {
-	result, callErr := tryNWTXTRecordCopy(txt_record)
+	result, callErr := TryNWTXTRecordCopy(txt_record)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -8729,7 +10797,9 @@ func NWTXTRecordCopy(txt_record NWTXTRecord) NWTXTRecord {
 var _nWTXTRecordCreateDictionary func() NWTXTRecord
 var _nWTXTRecordCreateDictionaryErr error
 
-func tryNWTXTRecordCreateDictionary() (NWTXTRecord, error) {
+// TryNWTXTRecordCreateDictionary is like [NWTXTRecordCreateDictionary] but returns an error
+// instead of panicking if nw_txt_record_create_dictionary is unavailable at run time.
+func TryNWTXTRecordCreateDictionary() (NWTXTRecord, error) {
 	if _nWTXTRecordCreateDictionary == nil {
 		return *new(NWTXTRecord), symbolCallError("nw_txt_record_create_dictionary", "10.15", _nWTXTRecordCreateDictionaryErr)
 	}
@@ -8738,9 +10808,12 @@ func tryNWTXTRecordCreateDictionary() (NWTXTRecord, error) {
 
 // NWTXTRecordCreateDictionary initializes a TXT record as a dictionary of strings.
 //
+// It panics if nw_txt_record_create_dictionary is unavailable at run time;
+// use [TryNWTXTRecordCreateDictionary] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_txt_record_create_dictionary()
 func NWTXTRecordCreateDictionary() NWTXTRecord {
-	result, callErr := tryNWTXTRecordCreateDictionary()
+	result, callErr := TryNWTXTRecordCreateDictionary()
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -8750,7 +10823,9 @@ func NWTXTRecordCreateDictionary() NWTXTRecord {
 var _nWTXTRecordCreateWithBytes func(txt_bytes *byte, txt_len uintptr) NWTXTRecord
 var _nWTXTRecordCreateWithBytesErr error
 
-func tryNWTXTRecordCreateWithBytes(txt_bytes []byte, txt_len uintptr) (NWTXTRecord, error) {
+// TryNWTXTRecordCreateWithBytes is like [NWTXTRecordCreateWithBytes] but returns an error
+// instead of panicking if nw_txt_record_create_with_bytes is unavailable at run time.
+func TryNWTXTRecordCreateWithBytes(txt_bytes []byte, txt_len uintptr) (NWTXTRecord, error) {
 	if _nWTXTRecordCreateWithBytes == nil {
 		return *new(NWTXTRecord), symbolCallError("nw_txt_record_create_with_bytes", "10.15", _nWTXTRecordCreateWithBytesErr)
 	}
@@ -8759,9 +10834,12 @@ func tryNWTXTRecordCreateWithBytes(txt_bytes []byte, txt_len uintptr) (NWTXTReco
 
 // NWTXTRecordCreateWithBytes initializes a TXT record with raw bytes.
 //
+// It panics if nw_txt_record_create_with_bytes is unavailable at run time;
+// use [TryNWTXTRecordCreateWithBytes] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_txt_record_create_with_bytes(_:_:)
 func NWTXTRecordCreateWithBytes(txt_bytes []byte, txt_len uintptr) NWTXTRecord {
-	result, callErr := tryNWTXTRecordCreateWithBytes(txt_bytes, txt_len)
+	result, callErr := TryNWTXTRecordCreateWithBytes(txt_bytes, txt_len)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -8771,7 +10849,9 @@ func NWTXTRecordCreateWithBytes(txt_bytes []byte, txt_len uintptr) NWTXTRecord {
 var _nWTXTRecordFindKeyFunc func(txt_record NWTXTRecord, key string) NWTXTRecordFindKey
 var _nWTXTRecordFindKeyFuncErr error
 
-func tryNWTXTRecordFindKeyFunc(txt_record NWTXTRecord, key string) (NWTXTRecordFindKey, error) {
+// TryNWTXTRecordFindKeyFunc is like [NWTXTRecordFindKeyFunc] but returns an error
+// instead of panicking if nw_txt_record_find_key is unavailable at run time.
+func TryNWTXTRecordFindKeyFunc(txt_record NWTXTRecord, key string) (NWTXTRecordFindKey, error) {
 	if _nWTXTRecordFindKeyFunc == nil {
 		return *new(NWTXTRecordFindKey), symbolCallError("nw_txt_record_find_key", "10.15", _nWTXTRecordFindKeyFuncErr)
 	}
@@ -8780,9 +10860,12 @@ func tryNWTXTRecordFindKeyFunc(txt_record NWTXTRecord, key string) (NWTXTRecordF
 
 // NWTXTRecordFindKeyFunc checks the status of value associated with a key in a TXT record dictionary.
 //
+// It panics if nw_txt_record_find_key is unavailable at run time;
+// use [TryNWTXTRecordFindKeyFunc] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_txt_record_find_key(_:_:)
 func NWTXTRecordFindKeyFunc(txt_record NWTXTRecord, key string) NWTXTRecordFindKey {
-	result, callErr := tryNWTXTRecordFindKeyFunc(txt_record, key)
+	result, callErr := TryNWTXTRecordFindKeyFunc(txt_record, key)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -8792,7 +10875,9 @@ func NWTXTRecordFindKeyFunc(txt_record NWTXTRecord, key string) NWTXTRecordFindK
 var _nWTXTRecordGetKeyCount func(txt_record NWTXTRecord) uintptr
 var _nWTXTRecordGetKeyCountErr error
 
-func tryNWTXTRecordGetKeyCount(txt_record NWTXTRecord) (uintptr, error) {
+// TryNWTXTRecordGetKeyCount is like [NWTXTRecordGetKeyCount] but returns an error
+// instead of panicking if nw_txt_record_get_key_count is unavailable at run time.
+func TryNWTXTRecordGetKeyCount(txt_record NWTXTRecord) (uintptr, error) {
 	if _nWTXTRecordGetKeyCount == nil {
 		return 0, symbolCallError("nw_txt_record_get_key_count", "10.15", _nWTXTRecordGetKeyCountErr)
 	}
@@ -8801,9 +10886,12 @@ func tryNWTXTRecordGetKeyCount(txt_record NWTXTRecord) (uintptr, error) {
 
 // NWTXTRecordGetKeyCount accesses the number of keys stored in the TXT record dictionary.
 //
+// It panics if nw_txt_record_get_key_count is unavailable at run time;
+// use [TryNWTXTRecordGetKeyCount] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_txt_record_get_key_count(_:)
 func NWTXTRecordGetKeyCount(txt_record NWTXTRecord) uintptr {
-	result, callErr := tryNWTXTRecordGetKeyCount(txt_record)
+	result, callErr := TryNWTXTRecordGetKeyCount(txt_record)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -8813,7 +10901,9 @@ func NWTXTRecordGetKeyCount(txt_record NWTXTRecord) uintptr {
 var _nWTXTRecordIsDictionary func(txt_record NWTXTRecord) bool
 var _nWTXTRecordIsDictionaryErr error
 
-func tryNWTXTRecordIsDictionary(txt_record NWTXTRecord) (bool, error) {
+// TryNWTXTRecordIsDictionary is like [NWTXTRecordIsDictionary] but returns an error
+// instead of panicking if nw_txt_record_is_dictionary is unavailable at run time.
+func TryNWTXTRecordIsDictionary(txt_record NWTXTRecord) (bool, error) {
 	if _nWTXTRecordIsDictionary == nil {
 		return false, symbolCallError("nw_txt_record_is_dictionary", "10.15", _nWTXTRecordIsDictionaryErr)
 	}
@@ -8822,9 +10912,12 @@ func tryNWTXTRecordIsDictionary(txt_record NWTXTRecord) (bool, error) {
 
 // NWTXTRecordIsDictionary checks whether a TXT record conforms to a dictionary format.
 //
+// It panics if nw_txt_record_is_dictionary is unavailable at run time;
+// use [TryNWTXTRecordIsDictionary] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_txt_record_is_dictionary(_:)
 func NWTXTRecordIsDictionary(txt_record NWTXTRecord) bool {
-	result, callErr := tryNWTXTRecordIsDictionary(txt_record)
+	result, callErr := TryNWTXTRecordIsDictionary(txt_record)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -8834,7 +10927,9 @@ func NWTXTRecordIsDictionary(txt_record NWTXTRecord) bool {
 var _nWTXTRecordIsEqual func(left NWTXTRecord, right NWTXTRecord) bool
 var _nWTXTRecordIsEqualErr error
 
-func tryNWTXTRecordIsEqual(left NWTXTRecord, right NWTXTRecord) (bool, error) {
+// TryNWTXTRecordIsEqual is like [NWTXTRecordIsEqual] but returns an error
+// instead of panicking if nw_txt_record_is_equal is unavailable at run time.
+func TryNWTXTRecordIsEqual(left NWTXTRecord, right NWTXTRecord) (bool, error) {
 	if _nWTXTRecordIsEqual == nil {
 		return false, symbolCallError("nw_txt_record_is_equal", "10.15", _nWTXTRecordIsEqualErr)
 	}
@@ -8843,9 +10938,12 @@ func tryNWTXTRecordIsEqual(left NWTXTRecord, right NWTXTRecord) (bool, error) {
 
 // NWTXTRecordIsEqual checks whether two TXT records are equivalent.
 //
+// It panics if nw_txt_record_is_equal is unavailable at run time;
+// use [TryNWTXTRecordIsEqual] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_txt_record_is_equal(_:_:)
 func NWTXTRecordIsEqual(left NWTXTRecord, right NWTXTRecord) bool {
-	result, callErr := tryNWTXTRecordIsEqual(left, right)
+	result, callErr := TryNWTXTRecordIsEqual(left, right)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -8855,7 +10953,9 @@ func NWTXTRecordIsEqual(left NWTXTRecord, right NWTXTRecord) bool {
 var _nWTXTRecordRemoveKey func(txt_record NWTXTRecord, key string) bool
 var _nWTXTRecordRemoveKeyErr error
 
-func tryNWTXTRecordRemoveKey(txt_record NWTXTRecord, key string) (bool, error) {
+// TryNWTXTRecordRemoveKey is like [NWTXTRecordRemoveKey] but returns an error
+// instead of panicking if nw_txt_record_remove_key is unavailable at run time.
+func TryNWTXTRecordRemoveKey(txt_record NWTXTRecord, key string) (bool, error) {
 	if _nWTXTRecordRemoveKey == nil {
 		return false, symbolCallError("nw_txt_record_remove_key", "10.15", _nWTXTRecordRemoveKeyErr)
 	}
@@ -8864,9 +10964,12 @@ func tryNWTXTRecordRemoveKey(txt_record NWTXTRecord, key string) (bool, error) {
 
 // NWTXTRecordRemoveKey removes a data value in a TXT record dictionary.
 //
+// It panics if nw_txt_record_remove_key is unavailable at run time;
+// use [TryNWTXTRecordRemoveKey] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_txt_record_remove_key(_:_:)
 func NWTXTRecordRemoveKey(txt_record NWTXTRecord, key string) bool {
-	result, callErr := tryNWTXTRecordRemoveKey(txt_record, key)
+	result, callErr := TryNWTXTRecordRemoveKey(txt_record, key)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -8876,7 +10979,9 @@ func NWTXTRecordRemoveKey(txt_record NWTXTRecord, key string) bool {
 var _nWTXTRecordSetKey func(txt_record NWTXTRecord, key string, value *byte, value_len uintptr) bool
 var _nWTXTRecordSetKeyErr error
 
-func tryNWTXTRecordSetKey(txt_record NWTXTRecord, key string, value []byte, value_len uintptr) (bool, error) {
+// TryNWTXTRecordSetKey is like [NWTXTRecordSetKey] but returns an error
+// instead of panicking if nw_txt_record_set_key is unavailable at run time.
+func TryNWTXTRecordSetKey(txt_record NWTXTRecord, key string, value []byte, value_len uintptr) (bool, error) {
 	if _nWTXTRecordSetKey == nil {
 		return false, symbolCallError("nw_txt_record_set_key", "10.15", _nWTXTRecordSetKeyErr)
 	}
@@ -8885,9 +10990,12 @@ func tryNWTXTRecordSetKey(txt_record NWTXTRecord, key string, value []byte, valu
 
 // NWTXTRecordSetKey sets a data value in a TXT record dictionary.
 //
+// It panics if nw_txt_record_set_key is unavailable at run time;
+// use [TryNWTXTRecordSetKey] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_txt_record_set_key(_:_:_:_:)
 func NWTXTRecordSetKey(txt_record NWTXTRecord, key string, value []byte, value_len uintptr) bool {
-	result, callErr := tryNWTXTRecordSetKey(txt_record, key, value, value_len)
+	result, callErr := TryNWTXTRecordSetKey(txt_record, key, value, value_len)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -8897,7 +11005,9 @@ func NWTXTRecordSetKey(txt_record NWTXTRecord, key string, value []byte, value_l
 var _nWUDPCreateMetadata func() NWProtocolMetadata
 var _nWUDPCreateMetadataErr error
 
-func tryNWUDPCreateMetadata() (NWProtocolMetadata, error) {
+// TryNWUDPCreateMetadata is like [NWUDPCreateMetadata] but returns an error
+// instead of panicking if nw_udp_create_metadata is unavailable at run time.
+func TryNWUDPCreateMetadata() (NWProtocolMetadata, error) {
 	if _nWUDPCreateMetadata == nil {
 		return *new(NWProtocolMetadata), symbolCallError("nw_udp_create_metadata", "10.14", _nWUDPCreateMetadataErr)
 	}
@@ -8906,9 +11016,12 @@ func tryNWUDPCreateMetadata() (NWProtocolMetadata, error) {
 
 // NWUDPCreateMetadata initializes a default UDP message.
 //
+// It panics if nw_udp_create_metadata is unavailable at run time;
+// use [TryNWUDPCreateMetadata] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_udp_create_metadata()
 func NWUDPCreateMetadata() NWProtocolMetadata {
-	result, callErr := tryNWUDPCreateMetadata()
+	result, callErr := TryNWUDPCreateMetadata()
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -8918,7 +11031,9 @@ func NWUDPCreateMetadata() NWProtocolMetadata {
 var _nWUDPCreateOptions func() NWProtocolOptions
 var _nWUDPCreateOptionsErr error
 
-func tryNWUDPCreateOptions() (NWProtocolOptions, error) {
+// TryNWUDPCreateOptions is like [NWUDPCreateOptions] but returns an error
+// instead of panicking if nw_udp_create_options is unavailable at run time.
+func TryNWUDPCreateOptions() (NWProtocolOptions, error) {
 	if _nWUDPCreateOptions == nil {
 		return *new(NWProtocolOptions), symbolCallError("nw_udp_create_options", "10.14", _nWUDPCreateOptionsErr)
 	}
@@ -8927,9 +11042,12 @@ func tryNWUDPCreateOptions() (NWProtocolOptions, error) {
 
 // NWUDPCreateOptions initializes a default set of UDP connection options.
 //
+// It panics if nw_udp_create_options is unavailable at run time;
+// use [TryNWUDPCreateOptions] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_udp_create_options()
 func NWUDPCreateOptions() NWProtocolOptions {
-	result, callErr := tryNWUDPCreateOptions()
+	result, callErr := TryNWUDPCreateOptions()
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -8939,7 +11057,9 @@ func NWUDPCreateOptions() NWProtocolOptions {
 var _nWUDPOptionsSetPreferNoChecksum func(options NWProtocolOptions, prefer_no_checksum bool)
 var _nWUDPOptionsSetPreferNoChecksumErr error
 
-func tryNWUDPOptionsSetPreferNoChecksum(options NWProtocolOptions, prefer_no_checksum bool) error {
+// TryNWUDPOptionsSetPreferNoChecksum is like [NWUDPOptionsSetPreferNoChecksum] but returns an error
+// instead of panicking if nw_udp_options_set_prefer_no_checksum is unavailable at run time.
+func TryNWUDPOptionsSetPreferNoChecksum(options NWProtocolOptions, prefer_no_checksum bool) error {
 	if _nWUDPOptionsSetPreferNoChecksum == nil {
 		return symbolCallError("nw_udp_options_set_prefer_no_checksum", "10.14", _nWUDPOptionsSetPreferNoChecksumErr)
 	}
@@ -8949,9 +11069,12 @@ func tryNWUDPOptionsSetPreferNoChecksum(options NWProtocolOptions, prefer_no_che
 
 // NWUDPOptionsSetPreferNoChecksum configures the connection to not send UDP checksums.
 //
+// It panics if nw_udp_options_set_prefer_no_checksum is unavailable at run time;
+// use [TryNWUDPOptionsSetPreferNoChecksum] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_udp_options_set_prefer_no_checksum(_:_:)
 func NWUDPOptionsSetPreferNoChecksum(options NWProtocolOptions, prefer_no_checksum bool) {
-	if callErr := tryNWUDPOptionsSetPreferNoChecksum(options, prefer_no_checksum); callErr != nil {
+	if callErr := TryNWUDPOptionsSetPreferNoChecksum(options, prefer_no_checksum); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -8959,7 +11082,9 @@ func NWUDPOptionsSetPreferNoChecksum(options NWProtocolOptions, prefer_no_checks
 var _nWWsCreateMetadata func(opcode NWWsOpcode) NWProtocolMetadata
 var _nWWsCreateMetadataErr error
 
-func tryNWWsCreateMetadata(opcode NWWsOpcode) (NWProtocolMetadata, error) {
+// TryNWWsCreateMetadata is like [NWWsCreateMetadata] but returns an error
+// instead of panicking if nw_ws_create_metadata is unavailable at run time.
+func TryNWWsCreateMetadata(opcode NWWsOpcode) (NWProtocolMetadata, error) {
 	if _nWWsCreateMetadata == nil {
 		return *new(NWProtocolMetadata), symbolCallError("nw_ws_create_metadata", "10.15", _nWWsCreateMetadataErr)
 	}
@@ -8968,9 +11093,12 @@ func tryNWWsCreateMetadata(opcode NWWsOpcode) (NWProtocolMetadata, error) {
 
 // NWWsCreateMetadata initializes a WebSocket message with a specific type code.
 //
+// It panics if nw_ws_create_metadata is unavailable at run time;
+// use [TryNWWsCreateMetadata] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_ws_create_metadata(_:)
 func NWWsCreateMetadata(opcode NWWsOpcode) NWProtocolMetadata {
-	result, callErr := tryNWWsCreateMetadata(opcode)
+	result, callErr := TryNWWsCreateMetadata(opcode)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -8980,7 +11108,9 @@ func NWWsCreateMetadata(opcode NWWsOpcode) NWProtocolMetadata {
 var _nWWsCreateOptions func(version NWWsVersion) NWProtocolOptions
 var _nWWsCreateOptionsErr error
 
-func tryNWWsCreateOptions(version NWWsVersion) (NWProtocolOptions, error) {
+// TryNWWsCreateOptions is like [NWWsCreateOptions] but returns an error
+// instead of panicking if nw_ws_create_options is unavailable at run time.
+func TryNWWsCreateOptions(version NWWsVersion) (NWProtocolOptions, error) {
 	if _nWWsCreateOptions == nil {
 		return *new(NWProtocolOptions), symbolCallError("nw_ws_create_options", "10.15", _nWWsCreateOptionsErr)
 	}
@@ -8989,9 +11119,12 @@ func tryNWWsCreateOptions(version NWWsVersion) (NWProtocolOptions, error) {
 
 // NWWsCreateOptions initializes a default set of WebSocket connection options.
 //
+// It panics if nw_ws_create_options is unavailable at run time;
+// use [TryNWWsCreateOptions] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_ws_create_options(_:)
 func NWWsCreateOptions(version NWWsVersion) NWProtocolOptions {
-	result, callErr := tryNWWsCreateOptions(version)
+	result, callErr := TryNWWsCreateOptions(version)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -9001,7 +11134,9 @@ func NWWsCreateOptions(version NWWsVersion) NWProtocolOptions {
 var _nWWsMetadataCopyServerResponse func(metadata NWProtocolMetadata) NWWsResponse
 var _nWWsMetadataCopyServerResponseErr error
 
-func tryNWWsMetadataCopyServerResponse(metadata NWProtocolMetadata) (NWWsResponse, error) {
+// TryNWWsMetadataCopyServerResponse is like [NWWsMetadataCopyServerResponse] but returns an error
+// instead of panicking if nw_ws_metadata_copy_server_response is unavailable at run time.
+func TryNWWsMetadataCopyServerResponse(metadata NWProtocolMetadata) (NWWsResponse, error) {
 	if _nWWsMetadataCopyServerResponse == nil {
 		return *new(NWWsResponse), symbolCallError("nw_ws_metadata_copy_server_response", "10.15", _nWWsMetadataCopyServerResponseErr)
 	}
@@ -9010,9 +11145,12 @@ func tryNWWsMetadataCopyServerResponse(metadata NWProtocolMetadata) (NWWsRespons
 
 // NWWsMetadataCopyServerResponse accesses the WebSocket server’s response sent during the handshake.
 //
+// It panics if nw_ws_metadata_copy_server_response is unavailable at run time;
+// use [TryNWWsMetadataCopyServerResponse] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_ws_metadata_copy_server_response(_:)
 func NWWsMetadataCopyServerResponse(metadata NWProtocolMetadata) NWWsResponse {
-	result, callErr := tryNWWsMetadataCopyServerResponse(metadata)
+	result, callErr := TryNWWsMetadataCopyServerResponse(metadata)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -9022,7 +11160,9 @@ func NWWsMetadataCopyServerResponse(metadata NWProtocolMetadata) NWWsResponse {
 var _nWWsMetadataGetCloseCode func(metadata NWProtocolMetadata) NWWsCloseCode
 var _nWWsMetadataGetCloseCodeErr error
 
-func tryNWWsMetadataGetCloseCode(metadata NWProtocolMetadata) (NWWsCloseCode, error) {
+// TryNWWsMetadataGetCloseCode is like [NWWsMetadataGetCloseCode] but returns an error
+// instead of panicking if nw_ws_metadata_get_close_code is unavailable at run time.
+func TryNWWsMetadataGetCloseCode(metadata NWProtocolMetadata) (NWWsCloseCode, error) {
 	if _nWWsMetadataGetCloseCode == nil {
 		return *new(NWWsCloseCode), symbolCallError("nw_ws_metadata_get_close_code", "10.15", _nWWsMetadataGetCloseCodeErr)
 	}
@@ -9031,9 +11171,12 @@ func tryNWWsMetadataGetCloseCode(metadata NWProtocolMetadata) (NWWsCloseCode, er
 
 // NWWsMetadataGetCloseCode accesses the close code on a WebSocket message.
 //
+// It panics if nw_ws_metadata_get_close_code is unavailable at run time;
+// use [TryNWWsMetadataGetCloseCode] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_ws_metadata_get_close_code(_:)
 func NWWsMetadataGetCloseCode(metadata NWProtocolMetadata) NWWsCloseCode {
-	result, callErr := tryNWWsMetadataGetCloseCode(metadata)
+	result, callErr := TryNWWsMetadataGetCloseCode(metadata)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -9043,7 +11186,9 @@ func NWWsMetadataGetCloseCode(metadata NWProtocolMetadata) NWWsCloseCode {
 var _nWWsMetadataGetOpcode func(metadata NWProtocolMetadata) NWWsOpcode
 var _nWWsMetadataGetOpcodeErr error
 
-func tryNWWsMetadataGetOpcode(metadata NWProtocolMetadata) (NWWsOpcode, error) {
+// TryNWWsMetadataGetOpcode is like [NWWsMetadataGetOpcode] but returns an error
+// instead of panicking if nw_ws_metadata_get_opcode is unavailable at run time.
+func TryNWWsMetadataGetOpcode(metadata NWProtocolMetadata) (NWWsOpcode, error) {
 	if _nWWsMetadataGetOpcode == nil {
 		return *new(NWWsOpcode), symbolCallError("nw_ws_metadata_get_opcode", "10.15", _nWWsMetadataGetOpcodeErr)
 	}
@@ -9052,9 +11197,12 @@ func tryNWWsMetadataGetOpcode(metadata NWProtocolMetadata) (NWWsOpcode, error) {
 
 // NWWsMetadataGetOpcode checks the type code on a WebSocket message.
 //
+// It panics if nw_ws_metadata_get_opcode is unavailable at run time;
+// use [TryNWWsMetadataGetOpcode] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_ws_metadata_get_opcode(_:)
 func NWWsMetadataGetOpcode(metadata NWProtocolMetadata) NWWsOpcode {
-	result, callErr := tryNWWsMetadataGetOpcode(metadata)
+	result, callErr := TryNWWsMetadataGetOpcode(metadata)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -9064,7 +11212,9 @@ func NWWsMetadataGetOpcode(metadata NWProtocolMetadata) NWWsOpcode {
 var _nWWsMetadataSetCloseCode func(metadata NWProtocolMetadata, close_code NWWsCloseCode)
 var _nWWsMetadataSetCloseCodeErr error
 
-func tryNWWsMetadataSetCloseCode(metadata NWProtocolMetadata, close_code NWWsCloseCode) error {
+// TryNWWsMetadataSetCloseCode is like [NWWsMetadataSetCloseCode] but returns an error
+// instead of panicking if nw_ws_metadata_set_close_code is unavailable at run time.
+func TryNWWsMetadataSetCloseCode(metadata NWProtocolMetadata, close_code NWWsCloseCode) error {
 	if _nWWsMetadataSetCloseCode == nil {
 		return symbolCallError("nw_ws_metadata_set_close_code", "10.15", _nWWsMetadataSetCloseCodeErr)
 	}
@@ -9074,9 +11224,12 @@ func tryNWWsMetadataSetCloseCode(metadata NWProtocolMetadata, close_code NWWsClo
 
 // NWWsMetadataSetCloseCode sets a close code on a WebSocket message.
 //
+// It panics if nw_ws_metadata_set_close_code is unavailable at run time;
+// use [TryNWWsMetadataSetCloseCode] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_ws_metadata_set_close_code(_:_:)
 func NWWsMetadataSetCloseCode(metadata NWProtocolMetadata, close_code NWWsCloseCode) {
-	if callErr := tryNWWsMetadataSetCloseCode(metadata, close_code); callErr != nil {
+	if callErr := TryNWWsMetadataSetCloseCode(metadata, close_code); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -9084,7 +11237,9 @@ func NWWsMetadataSetCloseCode(metadata NWProtocolMetadata, close_code NWWsCloseC
 var _nWWsMetadataSetPongHandler func(metadata NWProtocolMetadata, client_queue uintptr, pong_handler unsafe.Pointer)
 var _nWWsMetadataSetPongHandlerErr error
 
-func tryNWWsMetadataSetPongHandler(metadata NWProtocolMetadata, client_queue dispatch.Queue, pong_handler NWWsPongHandler) error {
+// TryNWWsMetadataSetPongHandler is like [NWWsMetadataSetPongHandler] but returns an error
+// instead of panicking if nw_ws_metadata_set_pong_handler is unavailable at run time.
+func TryNWWsMetadataSetPongHandler(metadata NWProtocolMetadata, client_queue dispatch.Queue, pong_handler NWWsPongHandler) error {
 	if _nWWsMetadataSetPongHandler == nil {
 		return symbolCallError("nw_ws_metadata_set_pong_handler", "10.15", _nWWsMetadataSetPongHandlerErr)
 	}
@@ -9099,9 +11254,12 @@ func tryNWWsMetadataSetPongHandler(metadata NWProtocolMetadata, client_queue dis
 
 // NWWsMetadataSetPongHandler sets a handler on a Ping message to be invoked when the corresponding Pong message is received.
 //
+// It panics if nw_ws_metadata_set_pong_handler is unavailable at run time;
+// use [TryNWWsMetadataSetPongHandler] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_ws_metadata_set_pong_handler(_:_:_:)
 func NWWsMetadataSetPongHandler(metadata NWProtocolMetadata, client_queue dispatch.Queue, pong_handler NWWsPongHandler) {
-	if callErr := tryNWWsMetadataSetPongHandler(metadata, client_queue, pong_handler); callErr != nil {
+	if callErr := TryNWWsMetadataSetPongHandler(metadata, client_queue, pong_handler); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -9109,7 +11267,9 @@ func NWWsMetadataSetPongHandler(metadata NWProtocolMetadata, client_queue dispat
 var _nWWsOptionsAddAdditionalHeader func(options NWProtocolOptions, name string, value string)
 var _nWWsOptionsAddAdditionalHeaderErr error
 
-func tryNWWsOptionsAddAdditionalHeader(options NWProtocolOptions, name string, value string) error {
+// TryNWWsOptionsAddAdditionalHeader is like [NWWsOptionsAddAdditionalHeader] but returns an error
+// instead of panicking if nw_ws_options_add_additional_header is unavailable at run time.
+func TryNWWsOptionsAddAdditionalHeader(options NWProtocolOptions, name string, value string) error {
 	if _nWWsOptionsAddAdditionalHeader == nil {
 		return symbolCallError("nw_ws_options_add_additional_header", "10.15", _nWWsOptionsAddAdditionalHeaderErr)
 	}
@@ -9119,9 +11279,12 @@ func tryNWWsOptionsAddAdditionalHeader(options NWProtocolOptions, name string, v
 
 // NWWsOptionsAddAdditionalHeader adds additional HTTP header fields to be sent by the client during the WebSocket handshake.
 //
+// It panics if nw_ws_options_add_additional_header is unavailable at run time;
+// use [TryNWWsOptionsAddAdditionalHeader] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_ws_options_add_additional_header(_:_:_:)
 func NWWsOptionsAddAdditionalHeader(options NWProtocolOptions, name string, value string) {
-	if callErr := tryNWWsOptionsAddAdditionalHeader(options, name, value); callErr != nil {
+	if callErr := TryNWWsOptionsAddAdditionalHeader(options, name, value); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -9129,7 +11292,9 @@ func NWWsOptionsAddAdditionalHeader(options NWProtocolOptions, name string, valu
 var _nWWsOptionsAddSubprotocol func(options NWProtocolOptions, subprotocol string)
 var _nWWsOptionsAddSubprotocolErr error
 
-func tryNWWsOptionsAddSubprotocol(options NWProtocolOptions, subprotocol string) error {
+// TryNWWsOptionsAddSubprotocol is like [NWWsOptionsAddSubprotocol] but returns an error
+// instead of panicking if nw_ws_options_add_subprotocol is unavailable at run time.
+func TryNWWsOptionsAddSubprotocol(options NWProtocolOptions, subprotocol string) error {
 	if _nWWsOptionsAddSubprotocol == nil {
 		return symbolCallError("nw_ws_options_add_subprotocol", "10.15", _nWWsOptionsAddSubprotocolErr)
 	}
@@ -9139,9 +11304,12 @@ func tryNWWsOptionsAddSubprotocol(options NWProtocolOptions, subprotocol string)
 
 // NWWsOptionsAddSubprotocol adds to the list of supported application protocols that will be presented to a WebSocket server during connection establishment.
 //
+// It panics if nw_ws_options_add_subprotocol is unavailable at run time;
+// use [TryNWWsOptionsAddSubprotocol] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_ws_options_add_subprotocol(_:_:)
 func NWWsOptionsAddSubprotocol(options NWProtocolOptions, subprotocol string) {
-	if callErr := tryNWWsOptionsAddSubprotocol(options, subprotocol); callErr != nil {
+	if callErr := TryNWWsOptionsAddSubprotocol(options, subprotocol); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -9149,7 +11317,9 @@ func NWWsOptionsAddSubprotocol(options NWProtocolOptions, subprotocol string) {
 var _nWWsOptionsSetAutoReplyPing func(options NWProtocolOptions, auto_reply_ping bool)
 var _nWWsOptionsSetAutoReplyPingErr error
 
-func tryNWWsOptionsSetAutoReplyPing(options NWProtocolOptions, auto_reply_ping bool) error {
+// TryNWWsOptionsSetAutoReplyPing is like [NWWsOptionsSetAutoReplyPing] but returns an error
+// instead of panicking if nw_ws_options_set_auto_reply_ping is unavailable at run time.
+func TryNWWsOptionsSetAutoReplyPing(options NWProtocolOptions, auto_reply_ping bool) error {
 	if _nWWsOptionsSetAutoReplyPing == nil {
 		return symbolCallError("nw_ws_options_set_auto_reply_ping", "10.15", _nWWsOptionsSetAutoReplyPingErr)
 	}
@@ -9159,9 +11329,12 @@ func tryNWWsOptionsSetAutoReplyPing(options NWProtocolOptions, auto_reply_ping b
 
 // NWWsOptionsSetAutoReplyPing configures the connection to automatically reply to Ping messages instead of delivering them to you.
 //
+// It panics if nw_ws_options_set_auto_reply_ping is unavailable at run time;
+// use [TryNWWsOptionsSetAutoReplyPing] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_ws_options_set_auto_reply_ping(_:_:)
 func NWWsOptionsSetAutoReplyPing(options NWProtocolOptions, auto_reply_ping bool) {
-	if callErr := tryNWWsOptionsSetAutoReplyPing(options, auto_reply_ping); callErr != nil {
+	if callErr := TryNWWsOptionsSetAutoReplyPing(options, auto_reply_ping); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -9169,7 +11342,9 @@ func NWWsOptionsSetAutoReplyPing(options NWProtocolOptions, auto_reply_ping bool
 var _nWWsOptionsSetClientRequestHandler func(options NWProtocolOptions, client_queue uintptr, handler unsafe.Pointer)
 var _nWWsOptionsSetClientRequestHandlerErr error
 
-func tryNWWsOptionsSetClientRequestHandler(options NWProtocolOptions, client_queue dispatch.Queue, handler NWWsClientRequestHandler) error {
+// TryNWWsOptionsSetClientRequestHandler is like [NWWsOptionsSetClientRequestHandler] but returns an error
+// instead of panicking if nw_ws_options_set_client_request_handler is unavailable at run time.
+func TryNWWsOptionsSetClientRequestHandler(options NWProtocolOptions, client_queue dispatch.Queue, handler NWWsClientRequestHandler) error {
 	if _nWWsOptionsSetClientRequestHandler == nil {
 		return symbolCallError("nw_ws_options_set_client_request_handler", "10.15", _nWWsOptionsSetClientRequestHandlerErr)
 	}
@@ -9182,9 +11357,12 @@ func tryNWWsOptionsSetClientRequestHandler(options NWProtocolOptions, client_que
 
 // NWWsOptionsSetClientRequestHandler sets a handler to react to as a server to inbound WebSocket client handshakes.
 //
+// It panics if nw_ws_options_set_client_request_handler is unavailable at run time;
+// use [TryNWWsOptionsSetClientRequestHandler] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_ws_options_set_client_request_handler(_:_:_:)
 func NWWsOptionsSetClientRequestHandler(options NWProtocolOptions, client_queue dispatch.Queue, handler NWWsClientRequestHandler) {
-	if callErr := tryNWWsOptionsSetClientRequestHandler(options, client_queue, handler); callErr != nil {
+	if callErr := TryNWWsOptionsSetClientRequestHandler(options, client_queue, handler); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -9192,7 +11370,9 @@ func NWWsOptionsSetClientRequestHandler(options NWProtocolOptions, client_queue 
 var _nWWsOptionsSetMaximumMessageSize func(options NWProtocolOptions, maximum_message_size uintptr)
 var _nWWsOptionsSetMaximumMessageSizeErr error
 
-func tryNWWsOptionsSetMaximumMessageSize(options NWProtocolOptions, maximum_message_size uintptr) error {
+// TryNWWsOptionsSetMaximumMessageSize is like [NWWsOptionsSetMaximumMessageSize] but returns an error
+// instead of panicking if nw_ws_options_set_maximum_message_size is unavailable at run time.
+func TryNWWsOptionsSetMaximumMessageSize(options NWProtocolOptions, maximum_message_size uintptr) error {
 	if _nWWsOptionsSetMaximumMessageSize == nil {
 		return symbolCallError("nw_ws_options_set_maximum_message_size", "10.15", _nWWsOptionsSetMaximumMessageSizeErr)
 	}
@@ -9202,9 +11382,12 @@ func tryNWWsOptionsSetMaximumMessageSize(options NWProtocolOptions, maximum_mess
 
 // NWWsOptionsSetMaximumMessageSize sets the maximum allowed message size, in bytes, to be received by the WebSocket connection.
 //
+// It panics if nw_ws_options_set_maximum_message_size is unavailable at run time;
+// use [TryNWWsOptionsSetMaximumMessageSize] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_ws_options_set_maximum_message_size(_:_:)
 func NWWsOptionsSetMaximumMessageSize(options NWProtocolOptions, maximum_message_size uintptr) {
-	if callErr := tryNWWsOptionsSetMaximumMessageSize(options, maximum_message_size); callErr != nil {
+	if callErr := TryNWWsOptionsSetMaximumMessageSize(options, maximum_message_size); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -9212,7 +11395,9 @@ func NWWsOptionsSetMaximumMessageSize(options NWProtocolOptions, maximum_message
 var _nWWsOptionsSetSkipHandshake func(options NWProtocolOptions, skip_handshake bool)
 var _nWWsOptionsSetSkipHandshakeErr error
 
-func tryNWWsOptionsSetSkipHandshake(options NWProtocolOptions, skip_handshake bool) error {
+// TryNWWsOptionsSetSkipHandshake is like [NWWsOptionsSetSkipHandshake] but returns an error
+// instead of panicking if nw_ws_options_set_skip_handshake is unavailable at run time.
+func TryNWWsOptionsSetSkipHandshake(options NWProtocolOptions, skip_handshake bool) error {
 	if _nWWsOptionsSetSkipHandshake == nil {
 		return symbolCallError("nw_ws_options_set_skip_handshake", "10.15", _nWWsOptionsSetSkipHandshakeErr)
 	}
@@ -9222,9 +11407,12 @@ func tryNWWsOptionsSetSkipHandshake(options NWProtocolOptions, skip_handshake bo
 
 // NWWsOptionsSetSkipHandshake specifies whether the WebSocket protocol skips its handshake and begins framing data once the underlying connection is established.
 //
+// It panics if nw_ws_options_set_skip_handshake is unavailable at run time;
+// use [TryNWWsOptionsSetSkipHandshake] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_ws_options_set_skip_handshake(_:_:)
 func NWWsOptionsSetSkipHandshake(options NWProtocolOptions, skip_handshake bool) {
-	if callErr := tryNWWsOptionsSetSkipHandshake(options, skip_handshake); callErr != nil {
+	if callErr := TryNWWsOptionsSetSkipHandshake(options, skip_handshake); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -9232,7 +11420,9 @@ func NWWsOptionsSetSkipHandshake(options NWProtocolOptions, skip_handshake bool)
 var _nWWsRequestEnumerateAdditionalHeaders func(request NWWsRequest, enumerator unsafe.Pointer) bool
 var _nWWsRequestEnumerateAdditionalHeadersErr error
 
-func tryNWWsRequestEnumerateAdditionalHeaders(request NWWsRequest, enumerator NWWsAdditionalHeaderEnumerator) (bool, error) {
+// TryNWWsRequestEnumerateAdditionalHeaders is like [NWWsRequestEnumerateAdditionalHeaders] but returns an error
+// instead of panicking if nw_ws_request_enumerate_additional_headers is unavailable at run time.
+func TryNWWsRequestEnumerateAdditionalHeaders(request NWWsRequest, enumerator NWWsAdditionalHeaderEnumerator) (bool, error) {
 	if _nWWsRequestEnumerateAdditionalHeaders == nil {
 		return false, symbolCallError("nw_ws_request_enumerate_additional_headers", "10.15", _nWWsRequestEnumerateAdditionalHeadersErr)
 	}
@@ -9246,9 +11436,12 @@ func tryNWWsRequestEnumerateAdditionalHeaders(request NWWsRequest, enumerator NW
 
 // NWWsRequestEnumerateAdditionalHeaders enumerates additional HTTP headers in a WebSocket message.
 //
+// It panics if nw_ws_request_enumerate_additional_headers is unavailable at run time;
+// use [TryNWWsRequestEnumerateAdditionalHeaders] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_ws_request_enumerate_additional_headers(_:_:)
 func NWWsRequestEnumerateAdditionalHeaders(request NWWsRequest, enumerator NWWsAdditionalHeaderEnumerator) bool {
-	result, callErr := tryNWWsRequestEnumerateAdditionalHeaders(request, enumerator)
+	result, callErr := TryNWWsRequestEnumerateAdditionalHeaders(request, enumerator)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -9258,7 +11451,9 @@ func NWWsRequestEnumerateAdditionalHeaders(request NWWsRequest, enumerator NWWsA
 var _nWWsRequestEnumerateSubprotocols func(request NWWsRequest, enumerator unsafe.Pointer) bool
 var _nWWsRequestEnumerateSubprotocolsErr error
 
-func tryNWWsRequestEnumerateSubprotocols(request NWWsRequest, enumerator NWWsSubprotocolEnumerator) (bool, error) {
+// TryNWWsRequestEnumerateSubprotocols is like [NWWsRequestEnumerateSubprotocols] but returns an error
+// instead of panicking if nw_ws_request_enumerate_subprotocols is unavailable at run time.
+func TryNWWsRequestEnumerateSubprotocols(request NWWsRequest, enumerator NWWsSubprotocolEnumerator) (bool, error) {
 	if _nWWsRequestEnumerateSubprotocols == nil {
 		return false, symbolCallError("nw_ws_request_enumerate_subprotocols", "10.15", _nWWsRequestEnumerateSubprotocolsErr)
 	}
@@ -9270,9 +11465,12 @@ func tryNWWsRequestEnumerateSubprotocols(request NWWsRequest, enumerator NWWsSub
 
 // NWWsRequestEnumerateSubprotocols enumerates the supported subprotocols in a WebSocket message.
 //
+// It panics if nw_ws_request_enumerate_subprotocols is unavailable at run time;
+// use [TryNWWsRequestEnumerateSubprotocols] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_ws_request_enumerate_subprotocols(_:_:)
 func NWWsRequestEnumerateSubprotocols(request NWWsRequest, enumerator NWWsSubprotocolEnumerator) bool {
-	result, callErr := tryNWWsRequestEnumerateSubprotocols(request, enumerator)
+	result, callErr := TryNWWsRequestEnumerateSubprotocols(request, enumerator)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -9282,7 +11480,9 @@ func NWWsRequestEnumerateSubprotocols(request NWWsRequest, enumerator NWWsSubpro
 var _nWWsResponseAddAdditionalHeader func(response NWWsResponse, name string, value string)
 var _nWWsResponseAddAdditionalHeaderErr error
 
-func tryNWWsResponseAddAdditionalHeader(response NWWsResponse, name string, value string) error {
+// TryNWWsResponseAddAdditionalHeader is like [NWWsResponseAddAdditionalHeader] but returns an error
+// instead of panicking if nw_ws_response_add_additional_header is unavailable at run time.
+func TryNWWsResponseAddAdditionalHeader(response NWWsResponse, name string, value string) error {
 	if _nWWsResponseAddAdditionalHeader == nil {
 		return symbolCallError("nw_ws_response_add_additional_header", "10.15", _nWWsResponseAddAdditionalHeaderErr)
 	}
@@ -9292,9 +11492,12 @@ func tryNWWsResponseAddAdditionalHeader(response NWWsResponse, name string, valu
 
 // NWWsResponseAddAdditionalHeader adds an additional HTTP header to a WebSocket server response.
 //
+// It panics if nw_ws_response_add_additional_header is unavailable at run time;
+// use [TryNWWsResponseAddAdditionalHeader] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_ws_response_add_additional_header(_:_:_:)
 func NWWsResponseAddAdditionalHeader(response NWWsResponse, name string, value string) {
-	if callErr := tryNWWsResponseAddAdditionalHeader(response, name, value); callErr != nil {
+	if callErr := TryNWWsResponseAddAdditionalHeader(response, name, value); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -9302,7 +11505,9 @@ func NWWsResponseAddAdditionalHeader(response NWWsResponse, name string, value s
 var _nWWsResponseCreate func(status NWWsResponseStatus, selected_subprotocol string) NWWsResponse
 var _nWWsResponseCreateErr error
 
-func tryNWWsResponseCreate(status NWWsResponseStatus, selected_subprotocol string) (NWWsResponse, error) {
+// TryNWWsResponseCreate is like [NWWsResponseCreate] but returns an error
+// instead of panicking if nw_ws_response_create is unavailable at run time.
+func TryNWWsResponseCreate(status NWWsResponseStatus, selected_subprotocol string) (NWWsResponse, error) {
 	if _nWWsResponseCreate == nil {
 		return *new(NWWsResponse), symbolCallError("nw_ws_response_create", "10.15", _nWWsResponseCreateErr)
 	}
@@ -9311,9 +11516,12 @@ func tryNWWsResponseCreate(status NWWsResponseStatus, selected_subprotocol strin
 
 // NWWsResponseCreate initializes a WebSocket server response with a status and selected subprotocol.
 //
+// It panics if nw_ws_response_create is unavailable at run time;
+// use [TryNWWsResponseCreate] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_ws_response_create(_:_:)
 func NWWsResponseCreate(status NWWsResponseStatus, selected_subprotocol string) NWWsResponse {
-	result, callErr := tryNWWsResponseCreate(status, selected_subprotocol)
+	result, callErr := TryNWWsResponseCreate(status, selected_subprotocol)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -9323,7 +11531,9 @@ func NWWsResponseCreate(status NWWsResponseStatus, selected_subprotocol string) 
 var _nWWsResponseEnumerateAdditionalHeaders func(response NWWsResponse, enumerator unsafe.Pointer) bool
 var _nWWsResponseEnumerateAdditionalHeadersErr error
 
-func tryNWWsResponseEnumerateAdditionalHeaders(response NWWsResponse, enumerator NWWsAdditionalHeaderEnumerator) (bool, error) {
+// TryNWWsResponseEnumerateAdditionalHeaders is like [NWWsResponseEnumerateAdditionalHeaders] but returns an error
+// instead of panicking if nw_ws_response_enumerate_additional_headers is unavailable at run time.
+func TryNWWsResponseEnumerateAdditionalHeaders(response NWWsResponse, enumerator NWWsAdditionalHeaderEnumerator) (bool, error) {
 	if _nWWsResponseEnumerateAdditionalHeaders == nil {
 		return false, symbolCallError("nw_ws_response_enumerate_additional_headers", "10.15", _nWWsResponseEnumerateAdditionalHeadersErr)
 	}
@@ -9337,9 +11547,12 @@ func tryNWWsResponseEnumerateAdditionalHeaders(response NWWsResponse, enumerator
 
 // NWWsResponseEnumerateAdditionalHeaders enumerates the additional HTTP headers in a WebSocket server response.
 //
+// It panics if nw_ws_response_enumerate_additional_headers is unavailable at run time;
+// use [TryNWWsResponseEnumerateAdditionalHeaders] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_ws_response_enumerate_additional_headers(_:_:)
 func NWWsResponseEnumerateAdditionalHeaders(response NWWsResponse, enumerator NWWsAdditionalHeaderEnumerator) bool {
-	result, callErr := tryNWWsResponseEnumerateAdditionalHeaders(response, enumerator)
+	result, callErr := TryNWWsResponseEnumerateAdditionalHeaders(response, enumerator)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -9349,7 +11562,9 @@ func NWWsResponseEnumerateAdditionalHeaders(response NWWsResponse, enumerator NW
 var _nWWsResponseGetSelectedSubprotocol func(response NWWsResponse) *byte
 var _nWWsResponseGetSelectedSubprotocolErr error
 
-func tryNWWsResponseGetSelectedSubprotocol(response NWWsResponse) (*byte, error) {
+// TryNWWsResponseGetSelectedSubprotocol is like [NWWsResponseGetSelectedSubprotocol] but returns an error
+// instead of panicking if nw_ws_response_get_selected_subprotocol is unavailable at run time.
+func TryNWWsResponseGetSelectedSubprotocol(response NWWsResponse) (*byte, error) {
 	if _nWWsResponseGetSelectedSubprotocol == nil {
 		return nil, symbolCallError("nw_ws_response_get_selected_subprotocol", "10.15", _nWWsResponseGetSelectedSubprotocolErr)
 	}
@@ -9358,9 +11573,12 @@ func tryNWWsResponseGetSelectedSubprotocol(response NWWsResponse) (*byte, error)
 
 // NWWsResponseGetSelectedSubprotocol accesses the selected subprotocol in a WebSocket server response.
 //
+// It panics if nw_ws_response_get_selected_subprotocol is unavailable at run time;
+// use [TryNWWsResponseGetSelectedSubprotocol] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_ws_response_get_selected_subprotocol(_:)
 func NWWsResponseGetSelectedSubprotocol(response NWWsResponse) *byte {
-	result, callErr := tryNWWsResponseGetSelectedSubprotocol(response)
+	result, callErr := TryNWWsResponseGetSelectedSubprotocol(response)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -9370,7 +11588,9 @@ func NWWsResponseGetSelectedSubprotocol(response NWWsResponse) *byte {
 var _nWWsResponseGetStatus func(response NWWsResponse) NWWsResponseStatus
 var _nWWsResponseGetStatusErr error
 
-func tryNWWsResponseGetStatus(response NWWsResponse) (NWWsResponseStatus, error) {
+// TryNWWsResponseGetStatus is like [NWWsResponseGetStatus] but returns an error
+// instead of panicking if nw_ws_response_get_status is unavailable at run time.
+func TryNWWsResponseGetStatus(response NWWsResponse) (NWWsResponseStatus, error) {
 	if _nWWsResponseGetStatus == nil {
 		return *new(NWWsResponseStatus), symbolCallError("nw_ws_response_get_status", "10.15", _nWWsResponseGetStatusErr)
 	}
@@ -9379,9 +11599,12 @@ func tryNWWsResponseGetStatus(response NWWsResponse) (NWWsResponseStatus, error)
 
 // NWWsResponseGetStatus accesses the status of a WebSocket server response.
 //
+// It panics if nw_ws_response_get_status is unavailable at run time;
+// use [TryNWWsResponseGetStatus] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Network/nw_ws_response_get_status(_:)
 func NWWsResponseGetStatus(response NWWsResponse) NWWsResponseStatus {
-	result, callErr := tryNWWsResponseGetStatus(response)
+	result, callErr := TryNWWsResponseGetStatus(response)
 	if callErr != nil {
 		panic(callErr)
 	}

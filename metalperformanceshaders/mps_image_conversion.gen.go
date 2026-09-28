@@ -139,25 +139,53 @@ func NewMPSImageConversion() MPSImageConversion {
 	return rv
 }
 
+// Deprecated: Use [NewMPSImageConversion] instead.
+//
+//go:fix inline
+func NewImageConversion() MPSImageConversion {
+	return NewMPSImageConversion()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
-func NewImageConversionWithCoder(aDecoder foundation.INSCoder) MPSImageConversion {
+func NewMPSImageConversionWithCoder(aDecoder foundation.INSCoder) MPSImageConversion {
 	instance := getMPSImageConversionClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), aDecoder)
 	return MPSImageConversionFromID(rv)
 }
 
+// Deprecated: Use [NewMPSImageConversionWithCoder] instead.
+//
+//go:fix inline
+func NewImageConversionWithCoder(aDecoder foundation.INSCoder) MPSImageConversion {
+	return NewMPSImageConversionWithCoder(aDecoder)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSUnaryImageKernel/init(coder:device:)
-func NewImageConversionWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSImageConversion {
+func NewMPSImageConversionWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSImageConversion {
 	instance := getMPSImageConversionClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:device:"), aDecoder, device)
 	return MPSImageConversionFromID(rv)
 }
 
+// Deprecated: Use [NewMPSImageConversionWithCoderDevice] instead.
+//
+//go:fix inline
+func NewImageConversionWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSImageConversion {
+	return NewMPSImageConversionWithCoderDevice(aDecoder, device)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSUnaryImageKernel/init(device:)
-func NewImageConversionWithDevice(device metal.MTLDevice) MPSImageConversion {
+func NewMPSImageConversionWithDevice(device metal.MTLDevice) MPSImageConversion {
 	instance := getMPSImageConversionClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:"), device)
 	return MPSImageConversionFromID(rv)
+}
+
+// Deprecated: Use [NewMPSImageConversionWithDevice] instead.
+//
+//go:fix inline
+func NewImageConversionWithDevice(device metal.MTLDevice) MPSImageConversion {
+	return NewMPSImageConversionWithDevice(device)
 }
 
 // Initializes a filter that can convert texture color space, alpha, and pixel
@@ -186,10 +214,17 @@ func NewImageConversionWithDevice(device metal.MTLDevice) MPSImageConversion {
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSImageConversion/init(device:srcAlpha:destAlpha:backgroundColor:conversionInfo:)
 //
 // [CGFloat]: https://developer.apple.com/documentation/CoreFoundation/CGFloat-swift.struct
-func NewImageConversionWithDeviceSrcAlphaDestAlphaBackgroundColorConversionInfo(device metal.MTLDevice, srcAlpha MPSAlphaType, destAlpha MPSAlphaType, backgroundColor *float64, conversionInfo coregraphics.CGColorConversionInfoRef) MPSImageConversion {
+func NewMPSImageConversionWithDeviceSrcAlphaDestAlphaBackgroundColorConversionInfo(device metal.MTLDevice, srcAlpha MPSAlphaType, destAlpha MPSAlphaType, backgroundColor *float64, conversionInfo coregraphics.CGColorConversionInfoRef) MPSImageConversion {
 	instance := getMPSImageConversionClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:srcAlpha:destAlpha:backgroundColor:conversionInfo:"), device, srcAlpha, destAlpha, backgroundColor, conversionInfo)
 	return MPSImageConversionFromID(rv)
+}
+
+// Deprecated: Use [NewMPSImageConversionWithDeviceSrcAlphaDestAlphaBackgroundColorConversionInfo] instead.
+//
+//go:fix inline
+func NewImageConversionWithDeviceSrcAlphaDestAlphaBackgroundColorConversionInfo(device metal.MTLDevice, srcAlpha MPSAlphaType, destAlpha MPSAlphaType, backgroundColor *float64, conversionInfo coregraphics.CGColorConversionInfoRef) MPSImageConversion {
+	return NewMPSImageConversionWithDeviceSrcAlphaDestAlphaBackgroundColorConversionInfo(device, srcAlpha, destAlpha, backgroundColor, conversionInfo)
 }
 
 // Initializes a filter that can convert texture color space, alpha, and pixel

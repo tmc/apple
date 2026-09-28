@@ -98,6 +98,13 @@ func NewMTLType() MTLType {
 	return rv
 }
 
+// Deprecated: Use [NewMTLType] instead.
+//
+//go:fix inline
+func NewType() MTLType {
+	return NewMTLType()
+}
+
 // The data type of the function argument.
 //
 // See: https://developer.apple.com/documentation/Metal/MTLType/dataType

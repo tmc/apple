@@ -116,6 +116,13 @@ func NewNSDerivedAttributeDescription() NSDerivedAttributeDescription {
 	return rv
 }
 
+// Deprecated: Use [NewNSDerivedAttributeDescription] instead.
+//
+//go:fix inline
+func NewDerivedAttributeDescription() NSDerivedAttributeDescription {
+	return NewNSDerivedAttributeDescription()
+}
+
 // An expression for generating derived data.
 //
 // # Discussion

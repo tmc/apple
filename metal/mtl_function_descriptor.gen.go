@@ -130,6 +130,13 @@ func NewMTLFunctionDescriptor() MTLFunctionDescriptor {
 	return rv
 }
 
+// Deprecated: Use [NewMTLFunctionDescriptor] instead.
+//
+//go:fix inline
+func NewFunctionDescriptor() MTLFunctionDescriptor {
+	return NewMTLFunctionDescriptor()
+}
+
 // Creates a default function descriptor.
 //
 // See: https://developer.apple.com/documentation/Metal/MTLFunctionDescriptor/functionDescriptor

@@ -37,7 +37,7 @@ func TestTXTRecordAccessBytesMoreThanBlockLimit(t *testing.T) {
 
 	callbacks := 0
 	for i := 0; i < networkBlockStressCount; i++ {
-		ok := NWTXTRecordAccessBytesFunc(record, func(value *uint8, valueLen uint32) bool {
+		ok := NWTXTRecordAccessBytesFunc(record, func(value *uint8, valueLen uint64) bool {
 			if valueLen == 0 {
 				t.Fatalf("callback %d returned empty data", i)
 			}
@@ -93,7 +93,7 @@ func TestTXTRecordAccessKeyStringCallbackMoreThanBlockLimit(t *testing.T) {
 
 	callbacks := 0
 	for i := 0; i < networkBlockStressCount; i++ {
-		ok := NWTXTRecordAccessKeyFunc(record, "key", func(key string, status NWTXTRecordFindKey, value *uint8, valueLen uint32) bool {
+		ok := NWTXTRecordAccessKeyFunc(record, "key", func(key string, status NWTXTRecordFindKey, value *uint8, valueLen uint64) bool {
 			if key != "key" {
 				t.Fatalf("callback %d key = %q, want %q", i, key, "key")
 			}
@@ -126,7 +126,7 @@ func TestTXTRecordApplyStringCallbackMoreThanBlockLimit(t *testing.T) {
 	callbacks := 0
 	for i := 0; i < networkBlockStressCount; i++ {
 		iterationCallbacks := 0
-		ok := NWTXTRecordApply(record, func(key string, status NWTXTRecordFindKey, value *uint8, valueLen uint32) bool {
+		ok := NWTXTRecordApply(record, func(key string, status NWTXTRecordFindKey, value *uint8, valueLen uint64) bool {
 			if key != "key" {
 				t.Fatalf("callback %d key = %q, want %q", i, key, "key")
 			}

@@ -115,46 +115,95 @@ func NewMPSCNNNormalizationMeanAndVarianceState() MPSCNNNormalizationMeanAndVari
 	return rv
 }
 
+// Deprecated: Use [NewMPSCNNNormalizationMeanAndVarianceState] instead.
+//
+//go:fix inline
+func NewCNNNormalizationMeanAndVarianceState() MPSCNNNormalizationMeanAndVarianceState {
+	return NewMPSCNNNormalizationMeanAndVarianceState()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSState/init(device:bufferSize:)
-func NewCNNNormalizationMeanAndVarianceStateWithDeviceBufferSize(device metal.MTLDevice, bufferSize uintptr) MPSCNNNormalizationMeanAndVarianceState {
+func NewMPSCNNNormalizationMeanAndVarianceStateWithDeviceBufferSize(device metal.MTLDevice, bufferSize uintptr) MPSCNNNormalizationMeanAndVarianceState {
 	instance := getMPSCNNNormalizationMeanAndVarianceStateClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:bufferSize:"), device, bufferSize)
 	return MPSCNNNormalizationMeanAndVarianceStateFromID(rv)
 }
 
+// Deprecated: Use [NewMPSCNNNormalizationMeanAndVarianceStateWithDeviceBufferSize] instead.
+//
+//go:fix inline
+func NewCNNNormalizationMeanAndVarianceStateWithDeviceBufferSize(device metal.MTLDevice, bufferSize uintptr) MPSCNNNormalizationMeanAndVarianceState {
+	return NewMPSCNNNormalizationMeanAndVarianceStateWithDeviceBufferSize(device, bufferSize)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSState/init(device:resourceList:)
-func NewCNNNormalizationMeanAndVarianceStateWithDeviceResourceList(device metal.MTLDevice, resourceList IMPSStateResourceList) MPSCNNNormalizationMeanAndVarianceState {
+func NewMPSCNNNormalizationMeanAndVarianceStateWithDeviceResourceList(device metal.MTLDevice, resourceList IMPSStateResourceList) MPSCNNNormalizationMeanAndVarianceState {
 	instance := getMPSCNNNormalizationMeanAndVarianceStateClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:resourceList:"), device, resourceList)
 	return MPSCNNNormalizationMeanAndVarianceStateFromID(rv)
 }
 
+// Deprecated: Use [NewMPSCNNNormalizationMeanAndVarianceStateWithDeviceResourceList] instead.
+//
+//go:fix inline
+func NewCNNNormalizationMeanAndVarianceStateWithDeviceResourceList(device metal.MTLDevice, resourceList IMPSStateResourceList) MPSCNNNormalizationMeanAndVarianceState {
+	return NewMPSCNNNormalizationMeanAndVarianceStateWithDeviceResourceList(device, resourceList)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSState/init(device:textureDescriptor:)
-func NewCNNNormalizationMeanAndVarianceStateWithDeviceTextureDescriptor(device metal.MTLDevice, descriptor metal.MTLTextureDescriptor) MPSCNNNormalizationMeanAndVarianceState {
+func NewMPSCNNNormalizationMeanAndVarianceStateWithDeviceTextureDescriptor(device metal.MTLDevice, descriptor metal.MTLTextureDescriptor) MPSCNNNormalizationMeanAndVarianceState {
 	instance := getMPSCNNNormalizationMeanAndVarianceStateClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:textureDescriptor:"), device, descriptor)
 	return MPSCNNNormalizationMeanAndVarianceStateFromID(rv)
 }
 
+// Deprecated: Use [NewMPSCNNNormalizationMeanAndVarianceStateWithDeviceTextureDescriptor] instead.
+//
+//go:fix inline
+func NewCNNNormalizationMeanAndVarianceStateWithDeviceTextureDescriptor(device metal.MTLDevice, descriptor metal.MTLTextureDescriptor) MPSCNNNormalizationMeanAndVarianceState {
+	return NewMPSCNNNormalizationMeanAndVarianceStateWithDeviceTextureDescriptor(device, descriptor)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNNormalizationMeanAndVarianceState/init(mean:variance:)
-func NewCNNNormalizationMeanAndVarianceStateWithMeanVariance(mean metal.MTLBuffer, variance metal.MTLBuffer) MPSCNNNormalizationMeanAndVarianceState {
+func NewMPSCNNNormalizationMeanAndVarianceStateWithMeanVariance(mean metal.MTLBuffer, variance metal.MTLBuffer) MPSCNNNormalizationMeanAndVarianceState {
 	instance := getMPSCNNNormalizationMeanAndVarianceStateClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithMean:variance:"), mean, variance)
 	return MPSCNNNormalizationMeanAndVarianceStateFromID(rv)
 }
 
+// Deprecated: Use [NewMPSCNNNormalizationMeanAndVarianceStateWithMeanVariance] instead.
+//
+//go:fix inline
+func NewCNNNormalizationMeanAndVarianceStateWithMeanVariance(mean metal.MTLBuffer, variance metal.MTLBuffer) MPSCNNNormalizationMeanAndVarianceState {
+	return NewMPSCNNNormalizationMeanAndVarianceStateWithMeanVariance(mean, variance)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSState/init(resource:)
-func NewCNNNormalizationMeanAndVarianceStateWithResource(resource metal.MTLResource) MPSCNNNormalizationMeanAndVarianceState {
+func NewMPSCNNNormalizationMeanAndVarianceStateWithResource(resource metal.MTLResource) MPSCNNNormalizationMeanAndVarianceState {
 	instance := getMPSCNNNormalizationMeanAndVarianceStateClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithResource:"), resource)
 	return MPSCNNNormalizationMeanAndVarianceStateFromID(rv)
 }
 
+// Deprecated: Use [NewMPSCNNNormalizationMeanAndVarianceStateWithResource] instead.
+//
+//go:fix inline
+func NewCNNNormalizationMeanAndVarianceStateWithResource(resource metal.MTLResource) MPSCNNNormalizationMeanAndVarianceState {
+	return NewMPSCNNNormalizationMeanAndVarianceStateWithResource(resource)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSState/init(resources:)
-func NewCNNNormalizationMeanAndVarianceStateWithResources(resources []objectivec.IObject) MPSCNNNormalizationMeanAndVarianceState {
+func NewMPSCNNNormalizationMeanAndVarianceStateWithResources(resources []objectivec.IObject) MPSCNNNormalizationMeanAndVarianceState {
 	instance := getMPSCNNNormalizationMeanAndVarianceStateClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithResources:"), objectivec.IObjectSliceToNSArray(resources))
 	return MPSCNNNormalizationMeanAndVarianceStateFromID(rv)
+}
+
+// Deprecated: Use [NewMPSCNNNormalizationMeanAndVarianceStateWithResources] instead.
+//
+//go:fix inline
+func NewCNNNormalizationMeanAndVarianceStateWithResources(resources []objectivec.IObject) MPSCNNNormalizationMeanAndVarianceState {
+	return NewMPSCNNNormalizationMeanAndVarianceStateWithResources(resources)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNNormalizationMeanAndVarianceState/init(mean:variance:)

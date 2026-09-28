@@ -186,6 +186,13 @@ func NewMPSMatrix() MPSMatrix {
 	return rv
 }
 
+// Deprecated: Use [NewMPSMatrix] instead.
+//
+//go:fix inline
+func NewMatrix() MPSMatrix {
+	return NewMPSMatrix()
+}
+
 // Initializes a matrix with a buffer.
 //
 // buffer: The buffer that stores the matrix data.
@@ -208,24 +215,45 @@ func NewMPSMatrix() MPSMatrix {
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSMatrix/init(buffer:descriptor:)
 //
 // [MTLBuffer]: https://developer.apple.com/documentation/Metal/MTLBuffer
-func NewMatrixWithBufferDescriptor(buffer metal.MTLBuffer, descriptor IMPSMatrixDescriptor) MPSMatrix {
+func NewMPSMatrixWithBufferDescriptor(buffer metal.MTLBuffer, descriptor IMPSMatrixDescriptor) MPSMatrix {
 	instance := getMPSMatrixClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithBuffer:descriptor:"), buffer, descriptor)
 	return MPSMatrixFromID(rv)
 }
 
+// Deprecated: Use [NewMPSMatrixWithBufferDescriptor] instead.
+//
+//go:fix inline
+func NewMatrixWithBufferDescriptor(buffer metal.MTLBuffer, descriptor IMPSMatrixDescriptor) MPSMatrix {
+	return NewMPSMatrixWithBufferDescriptor(buffer, descriptor)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSMatrix/init(buffer:offset:descriptor:)
-func NewMatrixWithBufferOffsetDescriptor(buffer metal.MTLBuffer, offset uint, descriptor IMPSMatrixDescriptor) MPSMatrix {
+func NewMPSMatrixWithBufferOffsetDescriptor(buffer metal.MTLBuffer, offset uint, descriptor IMPSMatrixDescriptor) MPSMatrix {
 	instance := getMPSMatrixClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithBuffer:offset:descriptor:"), buffer, offset, descriptor)
 	return MPSMatrixFromID(rv)
 }
 
+// Deprecated: Use [NewMPSMatrixWithBufferOffsetDescriptor] instead.
+//
+//go:fix inline
+func NewMatrixWithBufferOffsetDescriptor(buffer metal.MTLBuffer, offset uint, descriptor IMPSMatrixDescriptor) MPSMatrix {
+	return NewMPSMatrixWithBufferOffsetDescriptor(buffer, offset, descriptor)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSMatrix/init(device:descriptor:)
-func NewMatrixWithDeviceDescriptor(device metal.MTLDevice, descriptor IMPSMatrixDescriptor) MPSMatrix {
+func NewMPSMatrixWithDeviceDescriptor(device metal.MTLDevice, descriptor IMPSMatrixDescriptor) MPSMatrix {
 	instance := getMPSMatrixClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:descriptor:"), device, descriptor)
 	return MPSMatrixFromID(rv)
+}
+
+// Deprecated: Use [NewMPSMatrixWithDeviceDescriptor] instead.
+//
+//go:fix inline
+func NewMatrixWithDeviceDescriptor(device metal.MTLDevice, descriptor IMPSMatrixDescriptor) MPSMatrix {
+	return NewMPSMatrixWithDeviceDescriptor(device, descriptor)
 }
 
 // Initializes a matrix with a buffer.

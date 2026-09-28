@@ -183,6 +183,13 @@ func NewNSPersistentContainer() NSPersistentContainer {
 	return rv
 }
 
+// Deprecated: Use [NewNSPersistentContainer] instead.
+//
+//go:fix inline
+func NewPersistentContainer() NSPersistentContainer {
+	return NewNSPersistentContainer()
+}
+
 // Creates a container with the specified name.
 //
 // name: The name of the [NSPersistentContainer] object.
@@ -198,10 +205,17 @@ func NewNSPersistentContainer() NSPersistentContainer {
 // used with the [NSPersistentContainer] object.
 //
 // See: https://developer.apple.com/documentation/CoreData/NSPersistentContainer/init(name:)
-func NewPersistentContainerWithName(name string) NSPersistentContainer {
+func NewNSPersistentContainerWithName(name string) NSPersistentContainer {
 	instance := getNSPersistentContainerClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithName:"), objc.String(name))
 	return NSPersistentContainerFromID(rv)
+}
+
+// Deprecated: Use [NewNSPersistentContainerWithName] instead.
+//
+//go:fix inline
+func NewPersistentContainerWithName(name string) NSPersistentContainer {
+	return NewNSPersistentContainerWithName(name)
 }
 
 // Create a container with the specified name and managed object model.
@@ -222,10 +236,17 @@ func NewPersistentContainerWithName(name string) NSPersistentContainer {
 // provided name value.
 //
 // See: https://developer.apple.com/documentation/CoreData/NSPersistentContainer/init(name:managedObjectModel:)
-func NewPersistentContainerWithNameManagedObjectModel(name string, model INSManagedObjectModel) NSPersistentContainer {
+func NewNSPersistentContainerWithNameManagedObjectModel(name string, model INSManagedObjectModel) NSPersistentContainer {
 	instance := getNSPersistentContainerClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithName:managedObjectModel:"), objc.String(name), model)
 	return NSPersistentContainerFromID(rv)
+}
+
+// Deprecated: Use [NewNSPersistentContainerWithNameManagedObjectModel] instead.
+//
+//go:fix inline
+func NewPersistentContainerWithNameManagedObjectModel(name string, model INSManagedObjectModel) NSPersistentContainer {
+	return NewNSPersistentContainerWithNameManagedObjectModel(name, model)
 }
 
 // Creates a container with the specified name.

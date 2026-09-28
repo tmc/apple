@@ -101,6 +101,13 @@ func NewMPSTemporaryMatrix() MPSTemporaryMatrix {
 	return rv
 }
 
+// Deprecated: Use [NewMPSTemporaryMatrix] instead.
+//
+//go:fix inline
+func NewTemporaryMatrix() MPSTemporaryMatrix {
+	return NewMPSTemporaryMatrix()
+}
+
 // Initializes a matrix with a buffer.
 //
 // buffer: The buffer that stores the matrix data.
@@ -123,30 +130,58 @@ func NewMPSTemporaryMatrix() MPSTemporaryMatrix {
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSMatrix/init(buffer:descriptor:)
 //
 // [MTLBuffer]: https://developer.apple.com/documentation/Metal/MTLBuffer
-func NewTemporaryMatrixWithBufferDescriptor(buffer metal.MTLBuffer, descriptor IMPSMatrixDescriptor) MPSTemporaryMatrix {
+func NewMPSTemporaryMatrixWithBufferDescriptor(buffer metal.MTLBuffer, descriptor IMPSMatrixDescriptor) MPSTemporaryMatrix {
 	instance := getMPSTemporaryMatrixClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithBuffer:descriptor:"), buffer, descriptor)
 	return MPSTemporaryMatrixFromID(rv)
 }
 
+// Deprecated: Use [NewMPSTemporaryMatrixWithBufferDescriptor] instead.
+//
+//go:fix inline
+func NewTemporaryMatrixWithBufferDescriptor(buffer metal.MTLBuffer, descriptor IMPSMatrixDescriptor) MPSTemporaryMatrix {
+	return NewMPSTemporaryMatrixWithBufferDescriptor(buffer, descriptor)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSMatrix/init(buffer:offset:descriptor:)
-func NewTemporaryMatrixWithBufferOffsetDescriptor(buffer metal.MTLBuffer, offset uint, descriptor IMPSMatrixDescriptor) MPSTemporaryMatrix {
+func NewMPSTemporaryMatrixWithBufferOffsetDescriptor(buffer metal.MTLBuffer, offset uint, descriptor IMPSMatrixDescriptor) MPSTemporaryMatrix {
 	instance := getMPSTemporaryMatrixClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithBuffer:offset:descriptor:"), buffer, offset, descriptor)
 	return MPSTemporaryMatrixFromID(rv)
 }
 
+// Deprecated: Use [NewMPSTemporaryMatrixWithBufferOffsetDescriptor] instead.
+//
+//go:fix inline
+func NewTemporaryMatrixWithBufferOffsetDescriptor(buffer metal.MTLBuffer, offset uint, descriptor IMPSMatrixDescriptor) MPSTemporaryMatrix {
+	return NewMPSTemporaryMatrixWithBufferOffsetDescriptor(buffer, offset, descriptor)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSTemporaryMatrix/init(commandBuffer:matrixDescriptor:)
-func NewTemporaryMatrixWithCommandBufferMatrixDescriptor(commandBuffer metal.MTLCommandBuffer, matrixDescriptor IMPSMatrixDescriptor) MPSTemporaryMatrix {
+func NewMPSTemporaryMatrixWithCommandBufferMatrixDescriptor(commandBuffer metal.MTLCommandBuffer, matrixDescriptor IMPSMatrixDescriptor) MPSTemporaryMatrix {
 	rv := objc.Send[objc.ID](objc.ID(getMPSTemporaryMatrixClass().class), objc.Sel("temporaryMatrixWithCommandBuffer:matrixDescriptor:"), commandBuffer, matrixDescriptor)
 	return MPSTemporaryMatrixFromID(rv)
 }
 
+// Deprecated: Use [NewMPSTemporaryMatrixWithCommandBufferMatrixDescriptor] instead.
+//
+//go:fix inline
+func NewTemporaryMatrixWithCommandBufferMatrixDescriptor(commandBuffer metal.MTLCommandBuffer, matrixDescriptor IMPSMatrixDescriptor) MPSTemporaryMatrix {
+	return NewMPSTemporaryMatrixWithCommandBufferMatrixDescriptor(commandBuffer, matrixDescriptor)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSMatrix/init(device:descriptor:)
-func NewTemporaryMatrixWithDeviceDescriptor(device metal.MTLDevice, descriptor IMPSMatrixDescriptor) MPSTemporaryMatrix {
+func NewMPSTemporaryMatrixWithDeviceDescriptor(device metal.MTLDevice, descriptor IMPSMatrixDescriptor) MPSTemporaryMatrix {
 	instance := getMPSTemporaryMatrixClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:descriptor:"), device, descriptor)
 	return MPSTemporaryMatrixFromID(rv)
+}
+
+// Deprecated: Use [NewMPSTemporaryMatrixWithDeviceDescriptor] instead.
+//
+//go:fix inline
+func NewTemporaryMatrixWithDeviceDescriptor(device metal.MTLDevice, descriptor IMPSMatrixDescriptor) MPSTemporaryMatrix {
+	return NewMPSTemporaryMatrixWithDeviceDescriptor(device, descriptor)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSTemporaryMatrix/prefetchStorage(with:matrixDescriptorList:)

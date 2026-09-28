@@ -58,7 +58,7 @@ func (o MPSNNPaddingObject) Label() string {
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNPadding/inverse()
-func (o MPSNNPaddingObject) Inverse() objectivec.IObject {
+func (o MPSNNPaddingObject) Inverse() objc.ID {
 	rv := objc.Send[objc.ID](o.ID, objc.Sel("inverse"))
-	return objectivec.Object{ID: rv}
+	return rv
 }

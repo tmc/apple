@@ -132,6 +132,13 @@ func NewCIBlendKernel() CIBlendKernel {
 	return rv
 }
 
+// Deprecated: Use [NewCIBlendKernel] instead.
+//
+//go:fix inline
+func NewBlendKernel() CIBlendKernel {
+	return NewCIBlendKernel()
+}
+
 // Creates a single kernel object using a Metal Shading Language (MSL) kernel
 // function.
 //
@@ -198,7 +205,7 @@ func NewCIBlendKernel() CIBlendKernel {
 // See: https://developer.apple.com/documentation/CoreImage/CIKernel/init(functionName:fromMetalLibraryData:)
 //
 // [Bundle]: https://developer.apple.com/library/archive/documentation/General/Conceptual/DevPedia-CocoaCore/Bundle.html#//apple_ref/doc/uid/TP40008195-CH4
-func NewBlendKernelWithFunctionNameFromMetalLibraryDataError(name string, data foundation.NSData) (CIBlendKernel, error) {
+func NewCIBlendKernelWithFunctionNameFromMetalLibraryDataError(name string, data foundation.NSData) (CIBlendKernel, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](objc.ID(getCIBlendKernelClass().class), objc.Sel("kernelWithFunctionName:fromMetalLibraryData:error:"), objc.String(name), data, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
@@ -209,6 +216,13 @@ func NewBlendKernelWithFunctionNameFromMetalLibraryDataError(name string, data f
 		return CIBlendKernel{}, objc.ErrInitFailed
 	}
 	return CIBlendKernelFromID(rv), nil
+}
+
+// Deprecated: Use [NewCIBlendKernelWithFunctionNameFromMetalLibraryDataError] instead.
+//
+//go:fix inline
+func NewBlendKernelWithFunctionNameFromMetalLibraryDataError(name string, data foundation.NSData) (CIBlendKernel, error) {
+	return NewCIBlendKernelWithFunctionNameFromMetalLibraryDataError(name, data)
 }
 
 // Creates a single kernel object using a Metal Shading Language kernel
@@ -233,7 +247,7 @@ func NewBlendKernelWithFunctionNameFromMetalLibraryDataError(name string, data f
 // the same filter graph as traditional CIKL kernels.
 //
 // See: https://developer.apple.com/documentation/CoreImage/CIKernel/init(functionName:fromMetalLibraryData:outputPixelFormat:)
-func NewBlendKernelWithFunctionNameFromMetalLibraryDataOutputPixelFormatError(name string, data foundation.NSData, format CIFormat) (CIBlendKernel, error) {
+func NewCIBlendKernelWithFunctionNameFromMetalLibraryDataOutputPixelFormatError(name string, data foundation.NSData, format CIFormat) (CIBlendKernel, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](objc.ID(getCIBlendKernelClass().class), objc.Sel("kernelWithFunctionName:fromMetalLibraryData:outputPixelFormat:error:"), objc.String(name), data, format, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
@@ -244,6 +258,43 @@ func NewBlendKernelWithFunctionNameFromMetalLibraryDataOutputPixelFormatError(na
 		return CIBlendKernel{}, objc.ErrInitFailed
 	}
 	return CIBlendKernelFromID(rv), nil
+}
+
+// Deprecated: Use [NewCIBlendKernelWithFunctionNameFromMetalLibraryDataOutputPixelFormatError] instead.
+//
+//go:fix inline
+func NewBlendKernelWithFunctionNameFromMetalLibraryDataOutputPixelFormatError(name string, data foundation.NSData, format CIFormat) (CIBlendKernel, error) {
+	return NewCIBlendKernelWithFunctionNameFromMetalLibraryDataOutputPixelFormatError(name, data, format)
+}
+
+// Creates a custom blend kernel from a program string.
+//
+// string: A program in the Core Image Kernel Language that contains a single routine
+// marked using the `kernel` keyword.
+//
+// # Return Value
+//
+// A new blend kernel object, or nil if the specified source code does not
+// contain a valid blend kernel routine.
+//
+// # Discussion
+//
+// This method is similar to the [CIKernelClass.KernelWithString] method of
+// the superclass [CIKernel], but creates only blend kernels. Use this method
+// when you want to ensure that the type of kernel object returned (if any) is
+// always [CIBlendKernel].
+//
+// See: https://developer.apple.com/documentation/CoreImage/CIBlendKernel/init(source:)
+func NewCIBlendKernelWithString(string_ string) CIBlendKernel {
+	rv := objc.Send[objc.ID](objc.ID(getCIBlendKernelClass().class), objc.Sel("kernelWithString:"), objc.String(string_))
+	return CIBlendKernelFromID(rv)
+}
+
+// Deprecated: Use [NewCIBlendKernelWithString] instead.
+//
+//go:fix inline
+func NewBlendKernelWithString(string_ string) CIBlendKernel {
+	return NewCIBlendKernelWithString(string_)
 }
 
 // Creates a new image using the blend kernel and specified foreground and

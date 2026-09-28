@@ -91,23 +91,51 @@ func NewMPSImageTranspose() MPSImageTranspose {
 	return rv
 }
 
+// Deprecated: Use [NewMPSImageTranspose] instead.
+//
+//go:fix inline
+func NewImageTranspose() MPSImageTranspose {
+	return NewMPSImageTranspose()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
-func NewImageTransposeWithCoder(aDecoder foundation.INSCoder) MPSImageTranspose {
+func NewMPSImageTransposeWithCoder(aDecoder foundation.INSCoder) MPSImageTranspose {
 	instance := getMPSImageTransposeClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), aDecoder)
 	return MPSImageTransposeFromID(rv)
 }
 
+// Deprecated: Use [NewMPSImageTransposeWithCoder] instead.
+//
+//go:fix inline
+func NewImageTransposeWithCoder(aDecoder foundation.INSCoder) MPSImageTranspose {
+	return NewMPSImageTransposeWithCoder(aDecoder)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSUnaryImageKernel/init(coder:device:)
-func NewImageTransposeWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSImageTranspose {
+func NewMPSImageTransposeWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSImageTranspose {
 	instance := getMPSImageTransposeClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:device:"), aDecoder, device)
 	return MPSImageTransposeFromID(rv)
 }
 
+// Deprecated: Use [NewMPSImageTransposeWithCoderDevice] instead.
+//
+//go:fix inline
+func NewImageTransposeWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSImageTranspose {
+	return NewMPSImageTransposeWithCoderDevice(aDecoder, device)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSUnaryImageKernel/init(device:)
-func NewImageTransposeWithDevice(device metal.MTLDevice) MPSImageTranspose {
+func NewMPSImageTransposeWithDevice(device metal.MTLDevice) MPSImageTranspose {
 	instance := getMPSImageTransposeClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:"), device)
 	return MPSImageTransposeFromID(rv)
+}
+
+// Deprecated: Use [NewMPSImageTransposeWithDevice] instead.
+//
+//go:fix inline
+func NewImageTransposeWithDevice(device metal.MTLDevice) MPSImageTranspose {
+	return NewMPSImageTransposeWithDevice(device)
 }

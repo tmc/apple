@@ -85,16 +85,37 @@ func NewMPSNNDivisionNode() MPSNNDivisionNode {
 	return rv
 }
 
+// Deprecated: Use [NewMPSNNDivisionNode] instead.
+//
+//go:fix inline
+func NewDivisionNode() MPSNNDivisionNode {
+	return NewMPSNNDivisionNode()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNBinaryArithmeticNode/init(leftSource:rightSource:)
-func NewDivisionNodeWithLeftSourceRightSource(left IMPSNNImageNode, right IMPSNNImageNode) MPSNNDivisionNode {
+func NewMPSNNDivisionNodeWithLeftSourceRightSource(left IMPSNNImageNode, right IMPSNNImageNode) MPSNNDivisionNode {
 	instance := getMPSNNDivisionNodeClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithLeftSource:rightSource:"), left, right)
 	return MPSNNDivisionNodeFromID(rv)
 }
 
+// Deprecated: Use [NewMPSNNDivisionNodeWithLeftSourceRightSource] instead.
+//
+//go:fix inline
+func NewDivisionNodeWithLeftSourceRightSource(left IMPSNNImageNode, right IMPSNNImageNode) MPSNNDivisionNode {
+	return NewMPSNNDivisionNodeWithLeftSourceRightSource(left, right)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNBinaryArithmeticNode/init(sources:)
-func NewDivisionNodeWithSources(sourceNodes []MPSNNImageNode) MPSNNDivisionNode {
+func NewMPSNNDivisionNodeWithSources(sourceNodes []MPSNNImageNode) MPSNNDivisionNode {
 	instance := getMPSNNDivisionNodeClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithSources:"), objectivec.IObjectSliceToNSArray(sourceNodes))
 	return MPSNNDivisionNodeFromID(rv)
+}
+
+// Deprecated: Use [NewMPSNNDivisionNodeWithSources] instead.
+//
+//go:fix inline
+func NewDivisionNodeWithSources(sourceNodes []MPSNNImageNode) MPSNNDivisionNode {
+	return NewMPSNNDivisionNodeWithSources(sourceNodes)
 }

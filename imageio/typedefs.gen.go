@@ -30,7 +30,7 @@ type CGImageMetadataTagRef uintptr
 // CGImageSourceAnimationBlock is the block to execute for each frame of an image animation.
 //
 // See: https://developer.apple.com/documentation/ImageIO/CGImageSourceAnimationBlock
-type CGImageSourceAnimationBlock = func(index uint32, image *coregraphics.CGImageRef, stop *bool)
+type CGImageSourceAnimationBlock = func(index uint64, image *coregraphics.CGImageRef, stop *bool)
 
 // CGImageSourceRef is an opaque type that you use to read image data from a URL, data object, or data consumer.
 //

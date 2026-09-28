@@ -139,8 +139,8 @@ type IAUAudioUnitBus interface {
 	// An array of audio channel layout tags.
 	SupportedChannelLayoutTags() []foundation.NSNumber
 	// Information about latency in the audio unit’s processing context.
-	ContextPresentationLatency() foundation.NSTimeInterval
-	SetContextPresentationLatency(value foundation.NSTimeInterval)
+	ContextPresentationLatency() foundation.TimeInterval
+	SetContextPresentationLatency(value foundation.TimeInterval)
 	ShouldAllocateBuffer() bool
 	SetShouldAllocateBuffer(value bool)
 
@@ -175,6 +175,13 @@ func NewAUAudioUnitBus() AUAudioUnitBus {
 	return rv
 }
 
+// Deprecated: Use [NewAUAudioUnitBus] instead.
+//
+//go:fix inline
+func NewAudioUnitBus() AUAudioUnitBus {
+	return NewAUAudioUnitBus()
+}
+
 // Initializes a bus object with a specific format.
 //
 // format: The initial audio format.
@@ -197,7 +204,7 @@ func NewAUAudioUnitBus() AUAudioUnitBus {
 // See: https://developer.apple.com/documentation/AudioToolbox/AUAudioUnitBus/init(format:)
 //
 // [AVAudioFormat]: https://developer.apple.com/documentation/AVFAudio/AVAudioFormat
-func NewAudioUnitBusWithFormatError(format objectivec.IObject) (AUAudioUnitBus, error) {
+func NewAUAudioUnitBusWithFormatError(format objectivec.IObject) (AUAudioUnitBus, error) {
 	var errorPtr objc.ID
 	instance := getAUAudioUnitBusClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithFormat:error:"), format, unsafe.Pointer(&errorPtr))
@@ -209,6 +216,13 @@ func NewAudioUnitBusWithFormatError(format objectivec.IObject) (AUAudioUnitBus, 
 		return AUAudioUnitBus{}, objc.ErrInitFailed
 	}
 	return AUAudioUnitBusFromID(rv), nil
+}
+
+// Deprecated: Use [NewAUAudioUnitBusWithFormatError] instead.
+//
+//go:fix inline
+func NewAudioUnitBusWithFormatError(format objectivec.IObject) (AUAudioUnitBus, error) {
+	return NewAUAudioUnitBusWithFormatError(format)
 }
 
 // Sets the bus’s audio format.
@@ -415,11 +429,11 @@ func (a AUAudioUnitBus) SupportedChannelLayoutTags() []foundation.NSNumber {
 // `kAudioUnitProperty_PresentationLatency` API.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/AUAudioUnitBus/contextPresentationLatency
-func (a AUAudioUnitBus) ContextPresentationLatency() foundation.NSTimeInterval {
+func (a AUAudioUnitBus) ContextPresentationLatency() foundation.TimeInterval {
 	rv := objc.Send[foundation.NSTimeInterval](a.ID, objc.Sel("contextPresentationLatency"))
-	return foundation.NSTimeInterval(rv)
+	return foundation.TimeInterval(rv)
 }
-func (a AUAudioUnitBus) SetContextPresentationLatency(value foundation.NSTimeInterval) {
+func (a AUAudioUnitBus) SetContextPresentationLatency(value foundation.TimeInterval) {
 	objc.Send[struct{}](a.ID, objc.Sel("setContextPresentationLatency:"), value)
 }
 

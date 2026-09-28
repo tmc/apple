@@ -111,11 +111,25 @@ func NewMPSCNNUpsamplingNearestNode() MPSCNNUpsamplingNearestNode {
 	return rv
 }
 
+// Deprecated: Use [NewMPSCNNUpsamplingNearestNode] instead.
+//
+//go:fix inline
+func NewCNNUpsamplingNearestNode() MPSCNNUpsamplingNearestNode {
+	return NewMPSCNNUpsamplingNearestNode()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNUpsamplingNearestNode/init(source:integerScaleFactorX:integerScaleFactorY:)
-func NewCNNUpsamplingNearestNodeWithSourceIntegerScaleFactorXIntegerScaleFactorY(sourceNode IMPSNNImageNode, integerScaleFactorX uint, integerScaleFactorY uint) MPSCNNUpsamplingNearestNode {
+func NewMPSCNNUpsamplingNearestNodeWithSourceIntegerScaleFactorXIntegerScaleFactorY(sourceNode IMPSNNImageNode, integerScaleFactorX uint, integerScaleFactorY uint) MPSCNNUpsamplingNearestNode {
 	instance := getMPSCNNUpsamplingNearestNodeClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithSource:integerScaleFactorX:integerScaleFactorY:"), sourceNode, integerScaleFactorX, integerScaleFactorY)
 	return MPSCNNUpsamplingNearestNodeFromID(rv)
+}
+
+// Deprecated: Use [NewMPSCNNUpsamplingNearestNodeWithSourceIntegerScaleFactorXIntegerScaleFactorY] instead.
+//
+//go:fix inline
+func NewCNNUpsamplingNearestNodeWithSourceIntegerScaleFactorXIntegerScaleFactorY(sourceNode IMPSNNImageNode, integerScaleFactorX uint, integerScaleFactorY uint) MPSCNNUpsamplingNearestNode {
+	return NewMPSCNNUpsamplingNearestNodeWithSourceIntegerScaleFactorXIntegerScaleFactorY(sourceNode, integerScaleFactorX, integerScaleFactorY)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNUpsamplingNearestNode/init(source:integerScaleFactorX:integerScaleFactorY:)

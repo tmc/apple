@@ -175,27 +175,55 @@ func NewMPSCNNPooling() MPSCNNPooling {
 	return rv
 }
 
+// Deprecated: Use [NewMPSCNNPooling] instead.
+//
+//go:fix inline
+func NewCNNPooling() MPSCNNPooling {
+	return NewMPSCNNPooling()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
-func NewCNNPoolingWithCoder(aDecoder foundation.INSCoder) MPSCNNPooling {
+func NewMPSCNNPoolingWithCoder(aDecoder foundation.INSCoder) MPSCNNPooling {
 	instance := getMPSCNNPoolingClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), aDecoder)
 	return MPSCNNPoolingFromID(rv)
 }
 
+// Deprecated: Use [NewMPSCNNPoolingWithCoder] instead.
+//
+//go:fix inline
+func NewCNNPoolingWithCoder(aDecoder foundation.INSCoder) MPSCNNPooling {
+	return NewMPSCNNPoolingWithCoder(aDecoder)
+}
+
 // Initializes a pooling filter.
 //
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNPooling/init(coder:device:)
-func NewCNNPoolingWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNPooling {
+func NewMPSCNNPoolingWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNPooling {
 	instance := getMPSCNNPoolingClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:device:"), aDecoder, device)
 	return MPSCNNPoolingFromID(rv)
 }
 
+// Deprecated: Use [NewMPSCNNPoolingWithCoderDevice] instead.
+//
+//go:fix inline
+func NewCNNPoolingWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNPooling {
+	return NewMPSCNNPoolingWithCoderDevice(aDecoder, device)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNKernel/init(device:)
-func NewCNNPoolingWithDevice(device metal.MTLDevice) MPSCNNPooling {
+func NewMPSCNNPoolingWithDevice(device metal.MTLDevice) MPSCNNPooling {
 	instance := getMPSCNNPoolingClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:"), device)
 	return MPSCNNPoolingFromID(rv)
+}
+
+// Deprecated: Use [NewMPSCNNPoolingWithDevice] instead.
+//
+//go:fix inline
+func NewCNNPoolingWithDevice(device metal.MTLDevice) MPSCNNPooling {
+	return NewMPSCNNPoolingWithDevice(device)
 }
 
 // Initializes a pooling filter.
@@ -215,10 +243,17 @@ func NewCNNPoolingWithDevice(device metal.MTLDevice) MPSCNNPooling {
 // A valid [MPSCNNPooling] object or `nil`, if failure.
 //
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNPooling/init(device:kernelWidth:kernelHeight:)
-func NewCNNPoolingWithDeviceKernelWidthKernelHeight(device metal.MTLDevice, kernelWidth uint, kernelHeight uint) MPSCNNPooling {
+func NewMPSCNNPoolingWithDeviceKernelWidthKernelHeight(device metal.MTLDevice, kernelWidth uint, kernelHeight uint) MPSCNNPooling {
 	instance := getMPSCNNPoolingClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:kernelWidth:kernelHeight:"), device, kernelWidth, kernelHeight)
 	return MPSCNNPoolingFromID(rv)
+}
+
+// Deprecated: Use [NewMPSCNNPoolingWithDeviceKernelWidthKernelHeight] instead.
+//
+//go:fix inline
+func NewCNNPoolingWithDeviceKernelWidthKernelHeight(device metal.MTLDevice, kernelWidth uint, kernelHeight uint) MPSCNNPooling {
+	return NewMPSCNNPoolingWithDeviceKernelWidthKernelHeight(device, kernelWidth, kernelHeight)
 }
 
 // Initializes a pooling filter.
@@ -242,10 +277,17 @@ func NewCNNPoolingWithDeviceKernelWidthKernelHeight(device metal.MTLDevice, kern
 // A valid [MPSCNNPooling] object or `nil`, if failure.
 //
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNPooling/init(device:kernelWidth:kernelHeight:strideInPixelsX:strideInPixelsY:)
-func NewCNNPoolingWithDeviceKernelWidthKernelHeightStrideInPixelsXStrideInPixelsY(device metal.MTLDevice, kernelWidth uint, kernelHeight uint, strideInPixelsX uint, strideInPixelsY uint) MPSCNNPooling {
+func NewMPSCNNPoolingWithDeviceKernelWidthKernelHeightStrideInPixelsXStrideInPixelsY(device metal.MTLDevice, kernelWidth uint, kernelHeight uint, strideInPixelsX uint, strideInPixelsY uint) MPSCNNPooling {
 	instance := getMPSCNNPoolingClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:kernelWidth:kernelHeight:strideInPixelsX:strideInPixelsY:"), device, kernelWidth, kernelHeight, strideInPixelsX, strideInPixelsY)
 	return MPSCNNPoolingFromID(rv)
+}
+
+// Deprecated: Use [NewMPSCNNPoolingWithDeviceKernelWidthKernelHeightStrideInPixelsXStrideInPixelsY] instead.
+//
+//go:fix inline
+func NewCNNPoolingWithDeviceKernelWidthKernelHeightStrideInPixelsXStrideInPixelsY(device metal.MTLDevice, kernelWidth uint, kernelHeight uint, strideInPixelsX uint, strideInPixelsY uint) MPSCNNPooling {
+	return NewMPSCNNPoolingWithDeviceKernelWidthKernelHeightStrideInPixelsXStrideInPixelsY(device, kernelWidth, kernelHeight, strideInPixelsX, strideInPixelsY)
 }
 
 // Initializes a pooling filter.

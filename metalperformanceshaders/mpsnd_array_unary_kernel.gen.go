@@ -4,6 +4,7 @@ package metalperformanceshaders
 
 import (
 	"sync"
+	"unsafe"
 
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/metal"
@@ -43,6 +44,14 @@ func (mc MPSNDArrayUnaryKernelClass) Alloc() MPSNDArrayUnaryKernel {
 	return rv
 }
 
+// # Instance Properties
+//
+//   - [MPSNDArrayUnaryKernel.DilationRates]
+//   - [MPSNDArrayUnaryKernel.EdgeMode]
+//   - [MPSNDArrayUnaryKernel.KernelSizes]
+//   - [MPSNDArrayUnaryKernel.Offsets]
+//   - [MPSNDArrayUnaryKernel.Strides]
+//
 // # Instance Methods
 //
 //   - [MPSNDArrayUnaryKernel.EncodeToCommandBufferSourceArray]
@@ -65,6 +74,14 @@ func MPSNDArrayUnaryKernelFromID(id objc.ID) MPSNDArrayUnaryKernel {
 
 // An interface definition for the [MPSNDArrayUnaryKernel] class.
 //
+// # Instance Properties
+//
+//   - [IMPSNDArrayUnaryKernel.DilationRates]
+//   - [IMPSNDArrayUnaryKernel.EdgeMode]
+//   - [IMPSNDArrayUnaryKernel.KernelSizes]
+//   - [IMPSNDArrayUnaryKernel.Offsets]
+//   - [IMPSNDArrayUnaryKernel.Strides]
+//
 // # Instance Methods
 //
 //   - [IMPSNDArrayUnaryKernel.EncodeToCommandBufferSourceArray]
@@ -76,12 +93,20 @@ func MPSNDArrayUnaryKernelFromID(id objc.ID) MPSNDArrayUnaryKernel {
 type IMPSNDArrayUnaryKernel interface {
 	IMPSNDArrayMultiaryKernel
 
+	// Topic: Instance Properties
+
+	DilationRates() MPSNDArraySizes
+	EdgeMode() MPSImageEdgeMode
+	KernelSizes() MPSNDArraySizes
+	Offsets() MPSNDArrayOffsets
+	Strides() MPSNDArrayOffsets
+
 	// Topic: Instance Methods
 
 	EncodeToCommandBufferSourceArray(cmdBuf metal.MTLCommandBuffer, sourceArray IMPSNDArray) IMPSNDArray
 	EncodeToCommandBufferSourceArrayDestinationArray(cmdBuf metal.MTLCommandBuffer, sourceArray IMPSNDArray, destination IMPSNDArray)
 	EncodeToCommandBufferSourceArrayResultStateDestinationArray(cmdBuf metal.MTLCommandBuffer, sourceArray IMPSNDArray, outGradientState IMPSState, destination IMPSNDArray)
-	EncodeToCommandBufferSourceArrayResultStateOutputStateIsTemporary(cmdBuf metal.MTLCommandBuffer, sourceArray IMPSNDArray, outGradientState IMPSState, outputStateIsTemporary bool) IMPSNDArray
+	EncodeToCommandBufferSourceArrayResultStateOutputStateIsTemporary(cmdBuf metal.MTLCommandBuffer, sourceArray IMPSNDArray, outGradientState *MPSState, outputStateIsTemporary bool) IMPSNDArray
 }
 
 // Init initializes the instance.
@@ -103,32 +128,67 @@ func NewMPSNDArrayUnaryKernel() MPSNDArrayUnaryKernel {
 	return rv
 }
 
+// Deprecated: Use [NewMPSNDArrayUnaryKernel] instead.
+//
+//go:fix inline
+func NewNDArrayUnaryKernel() MPSNDArrayUnaryKernel {
+	return NewMPSNDArrayUnaryKernel()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
-func NewNDArrayUnaryKernelWithCoder(aDecoder foundation.INSCoder) MPSNDArrayUnaryKernel {
+func NewMPSNDArrayUnaryKernelWithCoder(aDecoder foundation.INSCoder) MPSNDArrayUnaryKernel {
 	instance := getMPSNDArrayUnaryKernelClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), aDecoder)
 	return MPSNDArrayUnaryKernelFromID(rv)
 }
 
+// Deprecated: Use [NewMPSNDArrayUnaryKernelWithCoder] instead.
+//
+//go:fix inline
+func NewNDArrayUnaryKernelWithCoder(aDecoder foundation.INSCoder) MPSNDArrayUnaryKernel {
+	return NewMPSNDArrayUnaryKernelWithCoder(aDecoder)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNDArrayUnaryKernel/init(coder:device:)
-func NewNDArrayUnaryKernelWithCoderDevice(coder foundation.INSCoder, device metal.MTLDevice) MPSNDArrayUnaryKernel {
+func NewMPSNDArrayUnaryKernelWithCoderDevice(coder foundation.INSCoder, device metal.MTLDevice) MPSNDArrayUnaryKernel {
 	instance := getMPSNDArrayUnaryKernelClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:device:"), coder, device)
 	return MPSNDArrayUnaryKernelFromID(rv)
 }
 
+// Deprecated: Use [NewMPSNDArrayUnaryKernelWithCoderDevice] instead.
+//
+//go:fix inline
+func NewNDArrayUnaryKernelWithCoderDevice(coder foundation.INSCoder, device metal.MTLDevice) MPSNDArrayUnaryKernel {
+	return NewMPSNDArrayUnaryKernelWithCoderDevice(coder, device)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNDArrayUnaryKernel/init(device:)
-func NewNDArrayUnaryKernelWithDevice(device metal.MTLDevice) MPSNDArrayUnaryKernel {
+func NewMPSNDArrayUnaryKernelWithDevice(device metal.MTLDevice) MPSNDArrayUnaryKernel {
 	instance := getMPSNDArrayUnaryKernelClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:"), device)
 	return MPSNDArrayUnaryKernelFromID(rv)
 }
 
+// Deprecated: Use [NewMPSNDArrayUnaryKernelWithDevice] instead.
+//
+//go:fix inline
+func NewNDArrayUnaryKernelWithDevice(device metal.MTLDevice) MPSNDArrayUnaryKernel {
+	return NewMPSNDArrayUnaryKernelWithDevice(device)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNDArrayMultiaryKernel/init(device:sourceCount:)
-func NewNDArrayUnaryKernelWithDeviceSourceCount(device metal.MTLDevice, count uint) MPSNDArrayUnaryKernel {
+func NewMPSNDArrayUnaryKernelWithDeviceSourceCount(device metal.MTLDevice, count uint) MPSNDArrayUnaryKernel {
 	instance := getMPSNDArrayUnaryKernelClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:sourceCount:"), device, count)
 	return MPSNDArrayUnaryKernelFromID(rv)
+}
+
+// Deprecated: Use [NewMPSNDArrayUnaryKernelWithDeviceSourceCount] instead.
+//
+//go:fix inline
+func NewNDArrayUnaryKernelWithDeviceSourceCount(device metal.MTLDevice, count uint) MPSNDArrayUnaryKernel {
+	return NewMPSNDArrayUnaryKernelWithDeviceSourceCount(device, count)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNDArrayUnaryKernel/encode(to:sourceArray:)
@@ -148,7 +208,37 @@ func (n MPSNDArrayUnaryKernel) EncodeToCommandBufferSourceArrayResultStateDestin
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNDArrayUnaryKernel/encode(to:sourceArray:resultState:outputStateIsTemporary:)
-func (n MPSNDArrayUnaryKernel) EncodeToCommandBufferSourceArrayResultStateOutputStateIsTemporary(cmdBuf metal.MTLCommandBuffer, sourceArray IMPSNDArray, outGradientState IMPSState, outputStateIsTemporary bool) IMPSNDArray {
-	rv := objc.Send[objc.ID](n.ID, objc.Sel("encodeToCommandBuffer:sourceArray:resultState:outputStateIsTemporary:"), cmdBuf, sourceArray, outGradientState, outputStateIsTemporary)
+func (n MPSNDArrayUnaryKernel) EncodeToCommandBufferSourceArrayResultStateOutputStateIsTemporary(cmdBuf metal.MTLCommandBuffer, sourceArray IMPSNDArray, outGradientState *MPSState, outputStateIsTemporary bool) IMPSNDArray {
+	rv := objc.Send[objc.ID](n.ID, objc.Sel("encodeToCommandBuffer:sourceArray:resultState:outputStateIsTemporary:"), cmdBuf, sourceArray, unsafe.Pointer(outGradientState), outputStateIsTemporary)
 	return MPSNDArrayFromID(rv)
+}
+
+// See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNDArrayUnaryKernel/dilationRates
+func (n MPSNDArrayUnaryKernel) DilationRates() MPSNDArraySizes {
+	rv := objc.Send[MPSNDArraySizes](n.ID, objc.Sel("dilationRates"))
+	return MPSNDArraySizes(rv)
+}
+
+// See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNDArrayUnaryKernel/edgeMode
+func (n MPSNDArrayUnaryKernel) EdgeMode() MPSImageEdgeMode {
+	rv := objc.Send[MPSImageEdgeMode](n.ID, objc.Sel("edgeMode"))
+	return MPSImageEdgeMode(rv)
+}
+
+// See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNDArrayUnaryKernel/kernelSizes
+func (n MPSNDArrayUnaryKernel) KernelSizes() MPSNDArraySizes {
+	rv := objc.Send[MPSNDArraySizes](n.ID, objc.Sel("kernelSizes"))
+	return MPSNDArraySizes(rv)
+}
+
+// See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNDArrayUnaryKernel/offsets
+func (n MPSNDArrayUnaryKernel) Offsets() MPSNDArrayOffsets {
+	rv := objc.Send[MPSNDArrayOffsets](n.ID, objc.Sel("offsets"))
+	return MPSNDArrayOffsets(rv)
+}
+
+// See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNDArrayUnaryKernel/strides
+func (n MPSNDArrayUnaryKernel) Strides() MPSNDArrayOffsets {
+	rv := objc.Send[MPSNDArrayOffsets](n.ID, objc.Sel("strides"))
+	return MPSNDArrayOffsets(rv)
 }

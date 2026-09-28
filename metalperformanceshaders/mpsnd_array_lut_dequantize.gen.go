@@ -82,30 +82,65 @@ func NewMPSNDArrayLUTDequantize() MPSNDArrayLUTDequantize {
 	return rv
 }
 
+// Deprecated: Use [NewMPSNDArrayLUTDequantize] instead.
+//
+//go:fix inline
+func NewNDArrayLUTDequantize() MPSNDArrayLUTDequantize {
+	return NewMPSNDArrayLUTDequantize()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
-func NewNDArrayLUTDequantizeWithCoder(aDecoder foundation.INSCoder) MPSNDArrayLUTDequantize {
+func NewMPSNDArrayLUTDequantizeWithCoder(aDecoder foundation.INSCoder) MPSNDArrayLUTDequantize {
 	instance := getMPSNDArrayLUTDequantizeClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), aDecoder)
 	return MPSNDArrayLUTDequantizeFromID(rv)
 }
 
+// Deprecated: Use [NewMPSNDArrayLUTDequantizeWithCoder] instead.
+//
+//go:fix inline
+func NewNDArrayLUTDequantizeWithCoder(aDecoder foundation.INSCoder) MPSNDArrayLUTDequantize {
+	return NewMPSNDArrayLUTDequantizeWithCoder(aDecoder)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNDArrayMultiaryKernel/init(coder:device:)
-func NewNDArrayLUTDequantizeWithCoderDevice(coder foundation.INSCoder, device metal.MTLDevice) MPSNDArrayLUTDequantize {
+func NewMPSNDArrayLUTDequantizeWithCoderDevice(coder foundation.INSCoder, device metal.MTLDevice) MPSNDArrayLUTDequantize {
 	instance := getMPSNDArrayLUTDequantizeClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:device:"), coder, device)
 	return MPSNDArrayLUTDequantizeFromID(rv)
 }
 
+// Deprecated: Use [NewMPSNDArrayLUTDequantizeWithCoderDevice] instead.
+//
+//go:fix inline
+func NewNDArrayLUTDequantizeWithCoderDevice(coder foundation.INSCoder, device metal.MTLDevice) MPSNDArrayLUTDequantize {
+	return NewMPSNDArrayLUTDequantizeWithCoderDevice(coder, device)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNDArrayLUTDequantize/init(device:)
-func NewNDArrayLUTDequantizeWithDevice(device metal.MTLDevice) MPSNDArrayLUTDequantize {
+func NewMPSNDArrayLUTDequantizeWithDevice(device metal.MTLDevice) MPSNDArrayLUTDequantize {
 	instance := getMPSNDArrayLUTDequantizeClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:"), device)
 	return MPSNDArrayLUTDequantizeFromID(rv)
 }
 
+// Deprecated: Use [NewMPSNDArrayLUTDequantizeWithDevice] instead.
+//
+//go:fix inline
+func NewNDArrayLUTDequantizeWithDevice(device metal.MTLDevice) MPSNDArrayLUTDequantize {
+	return NewMPSNDArrayLUTDequantizeWithDevice(device)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNDArrayMultiaryKernel/init(device:sourceCount:)
-func NewNDArrayLUTDequantizeWithDeviceSourceCount(device metal.MTLDevice, count uint) MPSNDArrayLUTDequantize {
+func NewMPSNDArrayLUTDequantizeWithDeviceSourceCount(device metal.MTLDevice, count uint) MPSNDArrayLUTDequantize {
 	instance := getMPSNDArrayLUTDequantizeClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:sourceCount:"), device, count)
 	return MPSNDArrayLUTDequantizeFromID(rv)
+}
+
+// Deprecated: Use [NewMPSNDArrayLUTDequantizeWithDeviceSourceCount] instead.
+//
+//go:fix inline
+func NewNDArrayLUTDequantizeWithDeviceSourceCount(device metal.MTLDevice, count uint) MPSNDArrayLUTDequantize {
+	return NewMPSNDArrayLUTDequantizeWithDeviceSourceCount(device, count)
 }

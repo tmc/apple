@@ -160,6 +160,13 @@ func NewMPSImageDescriptor() MPSImageDescriptor {
 	return rv
 }
 
+// Deprecated: Use [NewMPSImageDescriptor] instead.
+//
+//go:fix inline
+func NewImageDescriptor() MPSImageDescriptor {
+	return NewMPSImageDescriptor()
+}
+
 // Creates an image descriptor for a single image.
 //
 // channelFormat: The storage format to use for each channel in the image.
@@ -175,9 +182,16 @@ func NewMPSImageDescriptor() MPSImageDescriptor {
 // A valid [MPSImageDescriptor] object.
 //
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSImageDescriptor/init(channelFormat:width:height:featureChannels:)
-func NewImageDescriptorWithChannelFormatWidthHeightFeatureChannels(channelFormat MPSImageFeatureChannelFormat, width uint, height uint, featureChannels uint) MPSImageDescriptor {
+func NewMPSImageDescriptorWithChannelFormatWidthHeightFeatureChannels(channelFormat MPSImageFeatureChannelFormat, width uint, height uint, featureChannels uint) MPSImageDescriptor {
 	rv := objc.Send[objc.ID](objc.ID(getMPSImageDescriptorClass().class), objc.Sel("imageDescriptorWithChannelFormat:width:height:featureChannels:"), channelFormat, width, height, featureChannels)
 	return MPSImageDescriptorFromID(rv)
+}
+
+// Deprecated: Use [NewMPSImageDescriptorWithChannelFormatWidthHeightFeatureChannels] instead.
+//
+//go:fix inline
+func NewImageDescriptorWithChannelFormatWidthHeightFeatureChannels(channelFormat MPSImageFeatureChannelFormat, width uint, height uint, featureChannels uint) MPSImageDescriptor {
+	return NewMPSImageDescriptorWithChannelFormatWidthHeightFeatureChannels(channelFormat, width, height, featureChannels)
 }
 
 // Creates an image descriptor for an image container with options to set
@@ -200,9 +214,16 @@ func NewImageDescriptorWithChannelFormatWidthHeightFeatureChannels(channelFormat
 // A valid [MPSImageDescriptor] object.
 //
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSImageDescriptor/init(channelFormat:width:height:featureChannels:numberOfImages:usage:)
-func NewImageDescriptorWithChannelFormatWidthHeightFeatureChannelsNumberOfImagesUsage(channelFormat MPSImageFeatureChannelFormat, width uint, height uint, featureChannels uint, numberOfImages uint, usage metal.MTLTextureUsage) MPSImageDescriptor {
+func NewMPSImageDescriptorWithChannelFormatWidthHeightFeatureChannelsNumberOfImagesUsage(channelFormat MPSImageFeatureChannelFormat, width uint, height uint, featureChannels uint, numberOfImages uint, usage metal.MTLTextureUsage) MPSImageDescriptor {
 	rv := objc.Send[objc.ID](objc.ID(getMPSImageDescriptorClass().class), objc.Sel("imageDescriptorWithChannelFormat:width:height:featureChannels:numberOfImages:usage:"), channelFormat, width, height, featureChannels, numberOfImages, usage)
 	return MPSImageDescriptorFromID(rv)
+}
+
+// Deprecated: Use [NewMPSImageDescriptorWithChannelFormatWidthHeightFeatureChannelsNumberOfImagesUsage] instead.
+//
+//go:fix inline
+func NewImageDescriptorWithChannelFormatWidthHeightFeatureChannelsNumberOfImagesUsage(channelFormat MPSImageFeatureChannelFormat, width uint, height uint, featureChannels uint, numberOfImages uint, usage metal.MTLTextureUsage) MPSImageDescriptor {
+	return NewMPSImageDescriptorWithChannelFormatWidthHeightFeatureChannelsNumberOfImagesUsage(channelFormat, width, height, featureChannels, numberOfImages, usage)
 }
 
 // The width of the image.

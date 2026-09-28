@@ -108,6 +108,13 @@ func NewCLLocationUpdater() CLLocationUpdater {
 	return rv
 }
 
+// Deprecated: Use [NewCLLocationUpdater] instead.
+//
+//go:fix inline
+func NewLocationUpdater() CLLocationUpdater {
+	return NewCLLocationUpdater()
+}
+
 // Invalidates the updater.
 //
 // See: https://developer.apple.com/documentation/CoreLocation/CLLocationUpdater/invalidate

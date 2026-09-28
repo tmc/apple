@@ -134,18 +134,39 @@ func NewMPSMatrixCopy() MPSMatrixCopy {
 	return rv
 }
 
+// Deprecated: Use [NewMPSMatrixCopy] instead.
+//
+//go:fix inline
+func NewMatrixCopy() MPSMatrixCopy {
+	return NewMPSMatrixCopy()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
-func NewMatrixCopyWithCoder(aDecoder foundation.INSCoder) MPSMatrixCopy {
+func NewMPSMatrixCopyWithCoder(aDecoder foundation.INSCoder) MPSMatrixCopy {
 	instance := getMPSMatrixCopyClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), aDecoder)
 	return MPSMatrixCopyFromID(rv)
 }
 
+// Deprecated: Use [NewMPSMatrixCopyWithCoder] instead.
+//
+//go:fix inline
+func NewMatrixCopyWithCoder(aDecoder foundation.INSCoder) MPSMatrixCopy {
+	return NewMPSMatrixCopyWithCoder(aDecoder)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSMatrixCopy/init(coder:device:)
-func NewMatrixCopyWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSMatrixCopy {
+func NewMPSMatrixCopyWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSMatrixCopy {
 	instance := getMPSMatrixCopyClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:device:"), aDecoder, device)
 	return MPSMatrixCopyFromID(rv)
+}
+
+// Deprecated: Use [NewMPSMatrixCopyWithCoderDevice] instead.
+//
+//go:fix inline
+func NewMatrixCopyWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSMatrixCopy {
+	return NewMPSMatrixCopyWithCoderDevice(aDecoder, device)
 }
 
 // Initializes a new kernel object.
@@ -163,17 +184,31 @@ func NewMatrixCopyWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTL
 // supported.
 //
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(device:)
-func NewMatrixCopyWithDevice(device metal.MTLDevice) MPSMatrixCopy {
+func NewMPSMatrixCopyWithDevice(device metal.MTLDevice) MPSMatrixCopy {
 	instance := getMPSMatrixCopyClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:"), device)
 	return MPSMatrixCopyFromID(rv)
 }
 
+// Deprecated: Use [NewMPSMatrixCopyWithDevice] instead.
+//
+//go:fix inline
+func NewMatrixCopyWithDevice(device metal.MTLDevice) MPSMatrixCopy {
+	return NewMPSMatrixCopyWithDevice(device)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSMatrixCopy/init(device:copyRows:copyColumns:sourcesAreTransposed:destinationsAreTransposed:)
-func NewMatrixCopyWithDeviceCopyRowsCopyColumnsSourcesAreTransposedDestinationsAreTransposed(device metal.MTLDevice, copyRows uint, copyColumns uint, sourcesAreTransposed bool, destinationsAreTransposed bool) MPSMatrixCopy {
+func NewMPSMatrixCopyWithDeviceCopyRowsCopyColumnsSourcesAreTransposedDestinationsAreTransposed(device metal.MTLDevice, copyRows uint, copyColumns uint, sourcesAreTransposed bool, destinationsAreTransposed bool) MPSMatrixCopy {
 	instance := getMPSMatrixCopyClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:copyRows:copyColumns:sourcesAreTransposed:destinationsAreTransposed:"), device, copyRows, copyColumns, sourcesAreTransposed, destinationsAreTransposed)
 	return MPSMatrixCopyFromID(rv)
+}
+
+// Deprecated: Use [NewMPSMatrixCopyWithDeviceCopyRowsCopyColumnsSourcesAreTransposedDestinationsAreTransposed] instead.
+//
+//go:fix inline
+func NewMatrixCopyWithDeviceCopyRowsCopyColumnsSourcesAreTransposedDestinationsAreTransposed(device metal.MTLDevice, copyRows uint, copyColumns uint, sourcesAreTransposed bool, destinationsAreTransposed bool) MPSMatrixCopy {
+	return NewMPSMatrixCopyWithDeviceCopyRowsCopyColumnsSourcesAreTransposedDestinationsAreTransposed(device, copyRows, copyColumns, sourcesAreTransposed, destinationsAreTransposed)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSMatrixCopy/init(device:copyRows:copyColumns:sourcesAreTransposed:destinationsAreTransposed:)

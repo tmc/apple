@@ -100,6 +100,13 @@ func NewMLGPUComputeDevice() MLGPUComputeDevice {
 	return rv
 }
 
+// Deprecated: Use [NewMLGPUComputeDevice] instead.
+//
+//go:fix inline
+func NewGPUComputeDevice() MLGPUComputeDevice {
+	return NewMLGPUComputeDevice()
+}
+
 // The device that represents the underlying metal device.
 //
 // See: https://developer.apple.com/documentation/CoreML/MLGPUComputeDevice/metalDevice

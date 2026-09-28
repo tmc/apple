@@ -140,6 +140,13 @@ func NewCATiledLayer() CATiledLayer {
 	return rv
 }
 
+// Deprecated: Use [NewCATiledLayer] instead.
+//
+//go:fix inline
+func NewTiledLayer() CATiledLayer {
+	return NewCATiledLayer()
+}
+
 // Override to copy or initialize custom fields of the specified layer.
 //
 // layer: The layer from which custom fields should be copied.
@@ -163,10 +170,17 @@ func NewCATiledLayer() CATiledLayer {
 // presentation layer.
 //
 // See: https://developer.apple.com/documentation/QuartzCore/CALayer/init(layer:)
-func NewTiledLayerWithLayer(layer objectivec.IObject) CATiledLayer {
+func NewCATiledLayerWithLayer(layer objectivec.IObject) CATiledLayer {
 	instance := getCATiledLayerClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithLayer:"), layer)
 	return CATiledLayerFromID(rv)
+}
+
+// Deprecated: Use [NewCATiledLayerWithLayer] instead.
+//
+//go:fix inline
+func NewTiledLayerWithLayer(layer objectivec.IObject) CATiledLayer {
+	return NewCATiledLayerWithLayer(layer)
 }
 
 // The time, in seconds, that newly added images take to “fade-in” to the

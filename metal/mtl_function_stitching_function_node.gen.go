@@ -143,6 +143,13 @@ func NewMTLFunctionStitchingFunctionNode() MTLFunctionStitchingFunctionNode {
 	return rv
 }
 
+// Deprecated: Use [NewMTLFunctionStitchingFunctionNode] instead.
+//
+//go:fix inline
+func NewFunctionStitchingFunctionNode() MTLFunctionStitchingFunctionNode {
+	return NewMTLFunctionStitchingFunctionNode()
+}
+
 // Creates a new function node.
 //
 // name: The name of the function to call.
@@ -152,10 +159,17 @@ func NewMTLFunctionStitchingFunctionNode() MTLFunctionStitchingFunctionNode {
 // controlDependencies: The list of nodes that need to run before executing this node.
 //
 // See: https://developer.apple.com/documentation/Metal/MTLFunctionStitchingFunctionNode/init(name:arguments:controlDependencies:)
-func NewFunctionStitchingFunctionNodeWithNameArgumentsControlDependencies(name string, arguments []objectivec.IObject, controlDependencies []MTLFunctionStitchingFunctionNode) MTLFunctionStitchingFunctionNode {
+func NewMTLFunctionStitchingFunctionNodeWithNameArgumentsControlDependencies(name string, arguments []objectivec.IObject, controlDependencies []MTLFunctionStitchingFunctionNode) MTLFunctionStitchingFunctionNode {
 	instance := getMTLFunctionStitchingFunctionNodeClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithName:arguments:controlDependencies:"), objc.String(name), objectivec.IObjectSliceToNSArray(arguments), objectivec.IObjectSliceToNSArray(controlDependencies))
 	return MTLFunctionStitchingFunctionNodeFromID(rv)
+}
+
+// Deprecated: Use [NewMTLFunctionStitchingFunctionNodeWithNameArgumentsControlDependencies] instead.
+//
+//go:fix inline
+func NewFunctionStitchingFunctionNodeWithNameArgumentsControlDependencies(name string, arguments []objectivec.IObject, controlDependencies []MTLFunctionStitchingFunctionNode) MTLFunctionStitchingFunctionNode {
+	return NewMTLFunctionStitchingFunctionNodeWithNameArgumentsControlDependencies(name, arguments, controlDependencies)
 }
 
 // Creates a new function node.

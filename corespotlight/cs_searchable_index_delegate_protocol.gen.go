@@ -216,9 +216,12 @@ type CSSearchableIndexDelegateConfig struct {
 
 // NewCSSearchableIndexDelegate creates an Objective-C object implementing the [CSSearchableIndexDelegate] protocol.
 //
-// Each call registers a unique Objective-C class containing only the methods
-// set in config. This means [NSObject.RespondsToSelector] works correctly
-// for optional delegate methods — only non-nil callbacks are registered.
+// The object implements only the methods set in config, so
+// [NSObject.RespondsToSelector] reports optional delegate methods
+// accurately. Objects with the same set of methods share one Objective-C
+// class, registered on first use, so creating many of them costs no
+// class or callback registration. The caller owns the returned object;
+// config is dropped when it deallocates.
 //
 // The returned [CSSearchableIndexDelegateObject] satisfies the [CSSearchableIndexDelegate] interface
 // and can be passed directly to SetDelegate and similar methods.
@@ -227,70 +230,66 @@ type CSSearchableIndexDelegateConfig struct {
 //
 // [Apple Documentation]: https://developer.apple.com/documentation/corespotlight/cssearchableindexdelegate
 func NewCSSearchableIndexDelegate(config CSSearchableIndexDelegateConfig) CSSearchableIndexDelegateObject {
-	n := delegateClassCounter.Add(1)
-	className := fmt.Sprintf("GoCSSearchableIndexDelegate_%d", n)
-
-	var methods []objc.MethodDef
-
-	if config.SearchableIndexDidThrottle != nil {
-		fn := config.SearchableIndexDidThrottle
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("searchableIndexDidThrottle:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, searchableIndexID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("CSSearchableIndexDelegate", "searchableIndexDidThrottle:")
-					}
-				}()
-				searchableIndex := CSSearchableIndexFromID(searchableIndexID)
-				fn(searchableIndex)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.SearchableIndexDidFinishThrottle != nil {
-		fn := config.SearchableIndexDidFinishThrottle
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("searchableIndexDidFinishThrottle:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, searchableIndexID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("CSSearchableIndexDelegate", "searchableIndexDidFinishThrottle:")
-					}
-				}()
-				searchableIndex := CSSearchableIndexFromID(searchableIndexID)
-				fn(searchableIndex)
-				_delegateDone = true
-			},
-		})
-	}
-
-	nsObjectClass := objc.GetClass("NSObject")
-	proto := objc.GetProtocol("CSSearchableIndexDelegate")
-
-	var protocols []*objc.Protocol
-	if proto != nil {
-		protocols = append(protocols, proto)
-	}
-
-	cls, err := objc.RegisterClass(className, nsObjectClass, protocols, nil, methods)
+	instance, err := delegateClassCSSearchableIndexDelegate.New(&config, []bool{
+		config.SearchableIndexDidThrottle != nil,
+		config.SearchableIndexDidFinishThrottle != nil,
+	})
 	if err != nil {
-		panic(fmt.Sprintf("NewCSSearchableIndexDelegate: RegisterClass %s: %v", className, err))
+		panic(fmt.Sprintf("NewCSSearchableIndexDelegate: %v", err))
 	}
-
-	instance := objc.ID(cls).Send(objc.RegisterName("alloc")).Send(objc.RegisterName("init"))
 	return CSSearchableIndexDelegateObjectFromID(instance)
 }
+
+// delegateClassCSSearchableIndexDelegate holds the Objective-C classes behind
+// [NewCSSearchableIndexDelegate]. Its methods are shared by every object and find the
+// object's [CSSearchableIndexDelegateConfig] with [objc.DelegateConfig].
+var delegateClassCSSearchableIndexDelegate = objc.NewDelegateClass("CSSearchableIndexDelegate",
+	objc.DelegateMethod{
+		Selector: "searchableIndexDidThrottle:",
+		Fn: func(self objc.ID, _cmd objc.SEL, searchableIndexID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*CSSearchableIndexDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.SearchableIndexDidThrottle == nil {
+				return
+			}
+			fn := _delegateConfig.SearchableIndexDidThrottle
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("CSSearchableIndexDelegate", "searchableIndexDidThrottle:")
+				}
+			}()
+			searchableIndex := CSSearchableIndexFromID(searchableIndexID)
+			fn(searchableIndex)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "searchableIndexDidFinishThrottle:",
+		Fn: func(self objc.ID, _cmd objc.SEL, searchableIndexID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*CSSearchableIndexDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.SearchableIndexDidFinishThrottle == nil {
+				return
+			}
+			fn := _delegateConfig.SearchableIndexDidFinishThrottle
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("CSSearchableIndexDelegate", "searchableIndexDidFinishThrottle:")
+				}
+			}()
+			searchableIndex := CSSearchableIndexFromID(searchableIndexID)
+			fn(searchableIndex)
+			_delegateDone = true
+		},
+	},
+)

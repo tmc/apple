@@ -236,12 +236,12 @@ func (s *CMBufferCallbacks) SetCompare(v uintptr) {
 
 // DataBecameReadyNotification returns the DataBecameReadyNotification field from the record's packed storage.
 func (s *CMBufferCallbacks) DataBecameReadyNotification() corefoundation.CFStringRef {
-	return *(*corefoundation.CFStringRef)(unsafe.Pointer(&s.storage[52]))
+	return corefoundation.CFStringRef(binary.NativeEndian.Uint64(s.storage[52:60]))
 }
 
 // SetDataBecameReadyNotification updates the DataBecameReadyNotification field in the record's packed storage.
 func (s *CMBufferCallbacks) SetDataBecameReadyNotification(v corefoundation.CFStringRef) {
-	*(*corefoundation.CFStringRef)(unsafe.Pointer(&s.storage[52])) = v
+	binary.NativeEndian.PutUint64(s.storage[52:60], uint64(v))
 }
 
 // GetSize returns a raw C code address from the record's packed storage.

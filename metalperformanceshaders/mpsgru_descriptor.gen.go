@@ -192,6 +192,13 @@ func NewMPSGRUDescriptor() MPSGRUDescriptor {
 	return rv
 }
 
+// Deprecated: Use [NewMPSGRUDescriptor] instead.
+//
+//go:fix inline
+func NewRUDescriptor() MPSGRUDescriptor {
+	return NewMPSGRUDescriptor()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSGRUDescriptor/createGRUDescriptor(withInputFeatureChannels:outputFeatureChannels:)
 func (_MPSGRUDescriptorClass MPSGRUDescriptorClass) CreateGRUDescriptorWithInputFeatureChannelsOutputFeatureChannels(inputFeatureChannels uint, outputFeatureChannels uint) MPSGRUDescriptor {
 	rv := objc.Send[objc.ID](objc.ID(_MPSGRUDescriptorClass.class), objc.Sel("createGRUDescriptorWithInputFeatureChannels:outputFeatureChannels:"), inputFeatureChannels, outputFeatureChannels)

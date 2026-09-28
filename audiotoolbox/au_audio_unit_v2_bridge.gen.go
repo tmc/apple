@@ -109,6 +109,13 @@ func NewAUAudioUnitV2Bridge() AUAudioUnitV2Bridge {
 	return rv
 }
 
+// Deprecated: Use [NewAUAudioUnitV2Bridge] instead.
+//
+//go:fix inline
+func NewAudioUnitV2Bridge() AUAudioUnitV2Bridge {
+	return NewAUAudioUnitV2Bridge()
+}
+
 // Synchronously initializes a new audio unit object.
 //
 // componentDescription: The component to instantiate.
@@ -126,7 +133,7 @@ func NewAUAudioUnitV2Bridge() AUAudioUnitV2Bridge {
 // related effects.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/AUAudioUnit/init(componentDescription:)
-func NewAudioUnitV2BridgeWithComponentDescriptionError(componentDescription AudioComponentDescription) (AUAudioUnitV2Bridge, error) {
+func NewAUAudioUnitV2BridgeWithComponentDescriptionError(componentDescription AudioComponentDescription) (AUAudioUnitV2Bridge, error) {
 	var errorPtr objc.ID
 	instance := getAUAudioUnitV2BridgeClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithComponentDescription:error:"), componentDescription, unsafe.Pointer(&errorPtr))
@@ -138,6 +145,13 @@ func NewAudioUnitV2BridgeWithComponentDescriptionError(componentDescription Audi
 		return AUAudioUnitV2Bridge{}, objc.ErrInitFailed
 	}
 	return AUAudioUnitV2BridgeFromID(rv), nil
+}
+
+// Deprecated: Use [NewAUAudioUnitV2BridgeWithComponentDescriptionError] instead.
+//
+//go:fix inline
+func NewAudioUnitV2BridgeWithComponentDescriptionError(componentDescription AudioComponentDescription) (AUAudioUnitV2Bridge, error) {
+	return NewAUAudioUnitV2BridgeWithComponentDescriptionError(componentDescription)
 }
 
 // Synchronously initializes a new audio unit object.
@@ -159,7 +173,7 @@ func NewAudioUnitV2BridgeWithComponentDescriptionError(componentDescription Audi
 // related effects.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/AUAudioUnit/init(componentDescription:options:)
-func NewAudioUnitV2BridgeWithComponentDescriptionOptionsError(componentDescription AudioComponentDescription, options AudioComponentInstantiationOptions) (AUAudioUnitV2Bridge, error) {
+func NewAUAudioUnitV2BridgeWithComponentDescriptionOptionsError(componentDescription AudioComponentDescription, options AudioComponentInstantiationOptions) (AUAudioUnitV2Bridge, error) {
 	var errorPtr objc.ID
 	instance := getAUAudioUnitV2BridgeClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithComponentDescription:options:error:"), componentDescription, options, unsafe.Pointer(&errorPtr))
@@ -171,6 +185,13 @@ func NewAudioUnitV2BridgeWithComponentDescriptionOptionsError(componentDescripti
 		return AUAudioUnitV2Bridge{}, objc.ErrInitFailed
 	}
 	return AUAudioUnitV2BridgeFromID(rv), nil
+}
+
+// Deprecated: Use [NewAUAudioUnitV2BridgeWithComponentDescriptionOptionsError] instead.
+//
+//go:fix inline
+func NewAudioUnitV2BridgeWithComponentDescriptionOptionsError(componentDescription AudioComponentDescription, options AudioComponentInstantiationOptions) (AUAudioUnitV2Bridge, error) {
+	return NewAUAudioUnitV2BridgeWithComponentDescriptionOptionsError(componentDescription, options)
 }
 
 // See: https://developer.apple.com/documentation/AudioToolbox/AUAudioUnitV2Bridge/audioUnit

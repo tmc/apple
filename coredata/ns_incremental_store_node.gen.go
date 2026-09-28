@@ -132,6 +132,13 @@ func NewNSIncrementalStoreNode() NSIncrementalStoreNode {
 	return rv
 }
 
+// Deprecated: Use [NewNSIncrementalStoreNode] instead.
+//
+//go:fix inline
+func NewIncrementalStoreNode() NSIncrementalStoreNode {
+	return NewNSIncrementalStoreNode()
+}
+
 // Returns an object initialized with the given values.
 //
 // objectID: A managed object ID.
@@ -162,10 +169,17 @@ func NewNSIncrementalStoreNode() NSIncrementalStoreNode {
 // An object initialized with the given values.
 //
 // See: https://developer.apple.com/documentation/CoreData/NSIncrementalStoreNode/init(objectID:withValues:version:)
-func NewIncrementalStoreNodeWithObjectIDWithValuesVersion(objectID INSManagedObjectID, values foundation.INSDictionary, version uint64) NSIncrementalStoreNode {
+func NewNSIncrementalStoreNodeWithObjectIDWithValuesVersion(objectID INSManagedObjectID, values foundation.INSDictionary, version uint64) NSIncrementalStoreNode {
 	instance := getNSIncrementalStoreNodeClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithObjectID:withValues:version:"), objectID, values, version)
 	return NSIncrementalStoreNodeFromID(rv)
+}
+
+// Deprecated: Use [NewNSIncrementalStoreNodeWithObjectIDWithValuesVersion] instead.
+//
+//go:fix inline
+func NewIncrementalStoreNodeWithObjectIDWithValuesVersion(objectID INSManagedObjectID, values foundation.INSDictionary, version uint64) NSIncrementalStoreNode {
+	return NewNSIncrementalStoreNodeWithObjectIDWithValuesVersion(objectID, values, version)
 }
 
 // Returns an object initialized with the given values.

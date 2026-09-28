@@ -82,23 +82,51 @@ func NewMPSNNPadGradient() MPSNNPadGradient {
 	return rv
 }
 
+// Deprecated: Use [NewMPSNNPadGradient] instead.
+//
+//go:fix inline
+func NewPadGradient() MPSNNPadGradient {
+	return NewMPSNNPadGradient()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
-func NewPadGradientWithCoder(aDecoder foundation.INSCoder) MPSNNPadGradient {
+func NewMPSNNPadGradientWithCoder(aDecoder foundation.INSCoder) MPSNNPadGradient {
 	instance := getMPSNNPadGradientClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), aDecoder)
 	return MPSNNPadGradientFromID(rv)
 }
 
+// Deprecated: Use [NewMPSNNPadGradientWithCoder] instead.
+//
+//go:fix inline
+func NewPadGradientWithCoder(aDecoder foundation.INSCoder) MPSNNPadGradient {
+	return NewMPSNNPadGradientWithCoder(aDecoder)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNPadGradient/init(coder:device:)
-func NewPadGradientWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSNNPadGradient {
+func NewMPSNNPadGradientWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSNNPadGradient {
 	instance := getMPSNNPadGradientClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:device:"), aDecoder, device)
 	return MPSNNPadGradientFromID(rv)
 }
 
+// Deprecated: Use [NewMPSNNPadGradientWithCoderDevice] instead.
+//
+//go:fix inline
+func NewPadGradientWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSNNPadGradient {
+	return NewMPSNNPadGradientWithCoderDevice(aDecoder, device)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNPadGradient/init(device:)
-func NewPadGradientWithDevice(device metal.MTLDevice) MPSNNPadGradient {
+func NewMPSNNPadGradientWithDevice(device metal.MTLDevice) MPSNNPadGradient {
 	instance := getMPSNNPadGradientClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:"), device)
 	return MPSNNPadGradientFromID(rv)
+}
+
+// Deprecated: Use [NewMPSNNPadGradientWithDevice] instead.
+//
+//go:fix inline
+func NewPadGradientWithDevice(device metal.MTLDevice) MPSNNPadGradient {
+	return NewMPSNNPadGradientWithDevice(device)
 }

@@ -107,25 +107,53 @@ func NewMPSNNReduceBinary() MPSNNReduceBinary {
 	return rv
 }
 
+// Deprecated: Use [NewMPSNNReduceBinary] instead.
+//
+//go:fix inline
+func NewReduceBinary() MPSNNReduceBinary {
+	return NewMPSNNReduceBinary()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
-func NewReduceBinaryWithCoder(aDecoder foundation.INSCoder) MPSNNReduceBinary {
+func NewMPSNNReduceBinaryWithCoder(aDecoder foundation.INSCoder) MPSNNReduceBinary {
 	instance := getMPSNNReduceBinaryClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), aDecoder)
 	return MPSNNReduceBinaryFromID(rv)
 }
 
+// Deprecated: Use [NewMPSNNReduceBinaryWithCoder] instead.
+//
+//go:fix inline
+func NewReduceBinaryWithCoder(aDecoder foundation.INSCoder) MPSNNReduceBinary {
+	return NewMPSNNReduceBinaryWithCoder(aDecoder)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNBinaryKernel/init(coder:device:)
-func NewReduceBinaryWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSNNReduceBinary {
+func NewMPSNNReduceBinaryWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSNNReduceBinary {
 	instance := getMPSNNReduceBinaryClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:device:"), aDecoder, device)
 	return MPSNNReduceBinaryFromID(rv)
 }
 
+// Deprecated: Use [NewMPSNNReduceBinaryWithCoderDevice] instead.
+//
+//go:fix inline
+func NewReduceBinaryWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSNNReduceBinary {
+	return NewMPSNNReduceBinaryWithCoderDevice(aDecoder, device)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNBinaryKernel/init(device:)
-func NewReduceBinaryWithDevice(device metal.MTLDevice) MPSNNReduceBinary {
+func NewMPSNNReduceBinaryWithDevice(device metal.MTLDevice) MPSNNReduceBinary {
 	instance := getMPSNNReduceBinaryClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:"), device)
 	return MPSNNReduceBinaryFromID(rv)
+}
+
+// Deprecated: Use [NewMPSNNReduceBinaryWithDevice] instead.
+//
+//go:fix inline
+func NewReduceBinaryWithDevice(device metal.MTLDevice) MPSNNReduceBinary {
+	return NewMPSNNReduceBinaryWithDevice(device)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNReduceBinary/primarySourceClipRect

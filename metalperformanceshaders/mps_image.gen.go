@@ -397,6 +397,13 @@ func NewMPSImage() MPSImage {
 	return rv
 }
 
+// Deprecated: Use [NewMPSImage] instead.
+//
+//go:fix inline
+func NewImage() MPSImage {
+	return NewMPSImage()
+}
+
 // Initializes an empty image.
 //
 // device: The device on which the image will be used.
@@ -413,17 +420,31 @@ func NewMPSImage() MPSImage {
 // [MPSImage] object, or when the [MPSImage.Texture] property is first read.
 //
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSImage/init(device:imageDescriptor:)
-func NewImageWithDeviceImageDescriptor(device metal.MTLDevice, imageDescriptor IMPSImageDescriptor) MPSImage {
+func NewMPSImageWithDeviceImageDescriptor(device metal.MTLDevice, imageDescriptor IMPSImageDescriptor) MPSImage {
 	instance := getMPSImageClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:imageDescriptor:"), device, imageDescriptor)
 	return MPSImageFromID(rv)
 }
 
+// Deprecated: Use [NewMPSImageWithDeviceImageDescriptor] instead.
+//
+//go:fix inline
+func NewImageWithDeviceImageDescriptor(device metal.MTLDevice, imageDescriptor IMPSImageDescriptor) MPSImage {
+	return NewMPSImageWithDeviceImageDescriptor(device, imageDescriptor)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSImage/init(parentImage:sliceRange:featureChannels:)
-func NewImageWithParentImageSliceRangeFeatureChannels(parent IMPSImage, sliceRange foundation.NSRange, featureChannels uint) MPSImage {
+func NewMPSImageWithParentImageSliceRangeFeatureChannels(parent IMPSImage, sliceRange foundation.NSRange, featureChannels uint) MPSImage {
 	instance := getMPSImageClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithParentImage:sliceRange:featureChannels:"), parent, sliceRange, featureChannels)
 	return MPSImageFromID(rv)
+}
+
+// Deprecated: Use [NewMPSImageWithParentImageSliceRangeFeatureChannels] instead.
+//
+//go:fix inline
+func NewImageWithParentImageSliceRangeFeatureChannels(parent IMPSImage, sliceRange foundation.NSRange, featureChannels uint) MPSImage {
+	return NewMPSImageWithParentImageSliceRangeFeatureChannels(parent, sliceRange, featureChannels)
 }
 
 // Initializes an image from a texture. The user-allocated texture has been
@@ -466,10 +487,17 @@ func NewImageWithParentImageSliceRangeFeatureChannels(parent IMPSImage, sliceRan
 // [MTLTextureType.type2D]: https://developer.apple.com/documentation/Metal/MTLTextureType/type2D
 // [arrayLength]: https://developer.apple.com/documentation/Metal/MTLTexture/arrayLength
 // [textureType]: https://developer.apple.com/documentation/Metal/MTLTexture/textureType
-func NewImageWithTextureFeatureChannels(texture metal.MTLTexture, featureChannels uint) MPSImage {
+func NewMPSImageWithTextureFeatureChannels(texture metal.MTLTexture, featureChannels uint) MPSImage {
 	instance := getMPSImageClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithTexture:featureChannels:"), texture, featureChannels)
 	return MPSImageFromID(rv)
+}
+
+// Deprecated: Use [NewMPSImageWithTextureFeatureChannels] instead.
+//
+//go:fix inline
+func NewImageWithTextureFeatureChannels(texture metal.MTLTexture, featureChannels uint) MPSImage {
+	return NewMPSImageWithTextureFeatureChannels(texture, featureChannels)
 }
 
 // Initializes an empty image.

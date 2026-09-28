@@ -103,39 +103,81 @@ func NewMPSRNNRecurrentImageState() MPSRNNRecurrentImageState {
 	return rv
 }
 
+// Deprecated: Use [NewMPSRNNRecurrentImageState] instead.
+//
+//go:fix inline
+func NewRNNRecurrentImageState() MPSRNNRecurrentImageState {
+	return NewMPSRNNRecurrentImageState()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSState/init(device:bufferSize:)
-func NewRNNRecurrentImageStateWithDeviceBufferSize(device metal.MTLDevice, bufferSize uintptr) MPSRNNRecurrentImageState {
+func NewMPSRNNRecurrentImageStateWithDeviceBufferSize(device metal.MTLDevice, bufferSize uintptr) MPSRNNRecurrentImageState {
 	instance := getMPSRNNRecurrentImageStateClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:bufferSize:"), device, bufferSize)
 	return MPSRNNRecurrentImageStateFromID(rv)
 }
 
+// Deprecated: Use [NewMPSRNNRecurrentImageStateWithDeviceBufferSize] instead.
+//
+//go:fix inline
+func NewRNNRecurrentImageStateWithDeviceBufferSize(device metal.MTLDevice, bufferSize uintptr) MPSRNNRecurrentImageState {
+	return NewMPSRNNRecurrentImageStateWithDeviceBufferSize(device, bufferSize)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSState/init(device:resourceList:)
-func NewRNNRecurrentImageStateWithDeviceResourceList(device metal.MTLDevice, resourceList IMPSStateResourceList) MPSRNNRecurrentImageState {
+func NewMPSRNNRecurrentImageStateWithDeviceResourceList(device metal.MTLDevice, resourceList IMPSStateResourceList) MPSRNNRecurrentImageState {
 	instance := getMPSRNNRecurrentImageStateClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:resourceList:"), device, resourceList)
 	return MPSRNNRecurrentImageStateFromID(rv)
 }
 
+// Deprecated: Use [NewMPSRNNRecurrentImageStateWithDeviceResourceList] instead.
+//
+//go:fix inline
+func NewRNNRecurrentImageStateWithDeviceResourceList(device metal.MTLDevice, resourceList IMPSStateResourceList) MPSRNNRecurrentImageState {
+	return NewMPSRNNRecurrentImageStateWithDeviceResourceList(device, resourceList)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSState/init(device:textureDescriptor:)
-func NewRNNRecurrentImageStateWithDeviceTextureDescriptor(device metal.MTLDevice, descriptor metal.MTLTextureDescriptor) MPSRNNRecurrentImageState {
+func NewMPSRNNRecurrentImageStateWithDeviceTextureDescriptor(device metal.MTLDevice, descriptor metal.MTLTextureDescriptor) MPSRNNRecurrentImageState {
 	instance := getMPSRNNRecurrentImageStateClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:textureDescriptor:"), device, descriptor)
 	return MPSRNNRecurrentImageStateFromID(rv)
 }
 
+// Deprecated: Use [NewMPSRNNRecurrentImageStateWithDeviceTextureDescriptor] instead.
+//
+//go:fix inline
+func NewRNNRecurrentImageStateWithDeviceTextureDescriptor(device metal.MTLDevice, descriptor metal.MTLTextureDescriptor) MPSRNNRecurrentImageState {
+	return NewMPSRNNRecurrentImageStateWithDeviceTextureDescriptor(device, descriptor)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSState/init(resource:)
-func NewRNNRecurrentImageStateWithResource(resource metal.MTLResource) MPSRNNRecurrentImageState {
+func NewMPSRNNRecurrentImageStateWithResource(resource metal.MTLResource) MPSRNNRecurrentImageState {
 	instance := getMPSRNNRecurrentImageStateClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithResource:"), resource)
 	return MPSRNNRecurrentImageStateFromID(rv)
 }
 
+// Deprecated: Use [NewMPSRNNRecurrentImageStateWithResource] instead.
+//
+//go:fix inline
+func NewRNNRecurrentImageStateWithResource(resource metal.MTLResource) MPSRNNRecurrentImageState {
+	return NewMPSRNNRecurrentImageStateWithResource(resource)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSState/init(resources:)
-func NewRNNRecurrentImageStateWithResources(resources []objectivec.IObject) MPSRNNRecurrentImageState {
+func NewMPSRNNRecurrentImageStateWithResources(resources []objectivec.IObject) MPSRNNRecurrentImageState {
 	instance := getMPSRNNRecurrentImageStateClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithResources:"), objectivec.IObjectSliceToNSArray(resources))
 	return MPSRNNRecurrentImageStateFromID(rv)
+}
+
+// Deprecated: Use [NewMPSRNNRecurrentImageStateWithResources] instead.
+//
+//go:fix inline
+func NewRNNRecurrentImageStateWithResources(resources []objectivec.IObject) MPSRNNRecurrentImageState {
+	return NewMPSRNNRecurrentImageStateWithResources(resources)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSRNNRecurrentImageState/getMemoryCellImage(forLayerIndex:)

@@ -84,3 +84,10 @@ func NewMLModelStructureProgramValueType() MLModelStructureProgramValueType {
 	rv := objc.Send[MLModelStructureProgramValueType](objc.ID(class.class), objc.Sel("new"))
 	return rv
 }
+
+// Deprecated: Use [NewMLModelStructureProgramValueType] instead.
+//
+//go:fix inline
+func NewModelStructureProgramValueType() MLModelStructureProgramValueType {
+	return NewMLModelStructureProgramValueType()
+}

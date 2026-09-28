@@ -85,3 +85,10 @@ func NewMPSNNLabelsNode() MPSNNLabelsNode {
 	rv := objc.Send[MPSNNLabelsNode](objc.ID(class.class), objc.Sel("new"))
 	return rv
 }
+
+// Deprecated: Use [NewMPSNNLabelsNode] instead.
+//
+//go:fix inline
+func NewLabelsNode() MPSNNLabelsNode {
+	return NewMPSNNLabelsNode()
+}

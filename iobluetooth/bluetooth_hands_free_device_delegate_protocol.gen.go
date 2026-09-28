@@ -282,9 +282,12 @@ type IOBluetoothHandsFreeDeviceDelegateConfig struct {
 
 // NewIOBluetoothHandsFreeDeviceDelegate creates an Objective-C object implementing the [IOBluetoothHandsFreeDeviceDelegate] protocol.
 //
-// Each call registers a unique Objective-C class containing only the methods
-// set in config. This means [NSObject.RespondsToSelector] works correctly
-// for optional delegate methods — only non-nil callbacks are registered.
+// The object implements only the methods set in config, so
+// [NSObject.RespondsToSelector] reports optional delegate methods
+// accurately. Objects with the same set of methods share one Objective-C
+// class, registered on first use, so creating many of them costs no
+// class or callback registration. The caller owns the returned object;
+// config is dropped when it deallocates.
 //
 // The returned [IOBluetoothHandsFreeDeviceDelegateObject] satisfies the [IOBluetoothHandsFreeDeviceDelegate] interface
 // and can be passed directly to SetDelegate and similar methods.
@@ -293,264 +296,276 @@ type IOBluetoothHandsFreeDeviceDelegateConfig struct {
 //
 // [Apple Documentation]: https://developer.apple.com/documentation/iobluetooth/iobluetoothhandsfreedevicedelegate
 func NewIOBluetoothHandsFreeDeviceDelegate(config IOBluetoothHandsFreeDeviceDelegateConfig) IOBluetoothHandsFreeDeviceDelegateObject {
-	n := delegateClassCounter.Add(1)
-	className := fmt.Sprintf("GoIOBluetoothHandsFreeDeviceDelegate_%d", n)
-
-	var methods []objc.MethodDef
-
-	if config.HandsFreeCallSetupMode != nil {
-		fn := config.HandsFreeCallSetupMode
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("handsFree:callSetupMode:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, deviceID objc.ID, callSetupModeID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("IOBluetoothHandsFreeDeviceDelegate", "handsFree:callSetupMode:")
-					}
-				}()
-				device := IOBluetoothHandsFreeDeviceFromID(deviceID)
-				callSetupMode := foundation.NSNumberFromID(callSetupModeID)
-				fn(device, callSetupMode)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.HandsFreeIsCallActive != nil {
-		fn := config.HandsFreeIsCallActive
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("handsFree:isCallActive:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, deviceID objc.ID, isCallActiveID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("IOBluetoothHandsFreeDeviceDelegate", "handsFree:isCallActive:")
-					}
-				}()
-				device := IOBluetoothHandsFreeDeviceFromID(deviceID)
-				isCallActive := foundation.NSNumberFromID(isCallActiveID)
-				fn(device, isCallActive)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.HandsFreeIsServiceAvailable != nil {
-		fn := config.HandsFreeIsServiceAvailable
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("handsFree:isServiceAvailable:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, deviceID objc.ID, isServiceAvailableID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("IOBluetoothHandsFreeDeviceDelegate", "handsFree:isServiceAvailable:")
-					}
-				}()
-				device := IOBluetoothHandsFreeDeviceFromID(deviceID)
-				isServiceAvailable := foundation.NSNumberFromID(isServiceAvailableID)
-				fn(device, isServiceAvailable)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.HandsFreeSignalStrength != nil {
-		fn := config.HandsFreeSignalStrength
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("handsFree:signalStrength:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, deviceID objc.ID, signalStrengthID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("IOBluetoothHandsFreeDeviceDelegate", "handsFree:signalStrength:")
-					}
-				}()
-				device := IOBluetoothHandsFreeDeviceFromID(deviceID)
-				signalStrength := foundation.NSNumberFromID(signalStrengthID)
-				fn(device, signalStrength)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.HandsFreeCallHoldState != nil {
-		fn := config.HandsFreeCallHoldState
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("handsFree:callHoldState:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, deviceID objc.ID, callHoldStateID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("IOBluetoothHandsFreeDeviceDelegate", "handsFree:callHoldState:")
-					}
-				}()
-				device := IOBluetoothHandsFreeDeviceFromID(deviceID)
-				callHoldState := foundation.NSNumberFromID(callHoldStateID)
-				fn(device, callHoldState)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.HandsFreeIsRoaming != nil {
-		fn := config.HandsFreeIsRoaming
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("handsFree:isRoaming:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, deviceID objc.ID, isRoamingID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("IOBluetoothHandsFreeDeviceDelegate", "handsFree:isRoaming:")
-					}
-				}()
-				device := IOBluetoothHandsFreeDeviceFromID(deviceID)
-				isRoaming := foundation.NSNumberFromID(isRoamingID)
-				fn(device, isRoaming)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.HandsFreeBatteryCharge != nil {
-		fn := config.HandsFreeBatteryCharge
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("handsFree:batteryCharge:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, deviceID objc.ID, batteryChargeID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("IOBluetoothHandsFreeDeviceDelegate", "handsFree:batteryCharge:")
-					}
-				}()
-				device := IOBluetoothHandsFreeDeviceFromID(deviceID)
-				batteryCharge := foundation.NSNumberFromID(batteryChargeID)
-				fn(device, batteryCharge)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.HandsFreeCurrentCall != nil {
-		fn := config.HandsFreeCurrentCall
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("handsFree:currentCall:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, deviceID objc.ID, currentCallID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("IOBluetoothHandsFreeDeviceDelegate", "handsFree:currentCall:")
-					}
-				}()
-				device := IOBluetoothHandsFreeDeviceFromID(deviceID)
-				currentCall := foundation.NSDictionaryFromID(currentCallID)
-				fn(device, currentCall)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.HandsFreeIncomingSMS != nil {
-		fn := config.HandsFreeIncomingSMS
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("handsFree:incomingSMS:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, deviceID objc.ID, smsID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("IOBluetoothHandsFreeDeviceDelegate", "handsFree:incomingSMS:")
-					}
-				}()
-				device := IOBluetoothHandsFreeDeviceFromID(deviceID)
-				sms := foundation.NSDictionaryFromID(smsID)
-				fn(device, sms)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.HandsFreeRingAttempt != nil {
-		fn := config.HandsFreeRingAttempt
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("handsFree:ringAttempt:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, deviceID objc.ID, ringAttemptID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("IOBluetoothHandsFreeDeviceDelegate", "handsFree:ringAttempt:")
-					}
-				}()
-				device := IOBluetoothHandsFreeDeviceFromID(deviceID)
-				ringAttempt := foundation.NSNumberFromID(ringAttemptID)
-				fn(device, ringAttempt)
-				_delegateDone = true
-			},
-		})
-	}
-
-	nsObjectClass := objc.GetClass("NSObject")
-	proto := objc.GetProtocol("IOBluetoothHandsFreeDeviceDelegate")
-
-	var protocols []*objc.Protocol
-	if proto != nil {
-		protocols = append(protocols, proto)
-	}
-
-	cls, err := objc.RegisterClass(className, nsObjectClass, protocols, nil, methods)
+	instance, err := delegateClassIOBluetoothHandsFreeDeviceDelegate.New(&config, []bool{
+		config.HandsFreeCallSetupMode != nil,
+		config.HandsFreeIsCallActive != nil,
+		config.HandsFreeIsServiceAvailable != nil,
+		config.HandsFreeSignalStrength != nil,
+		config.HandsFreeCallHoldState != nil,
+		config.HandsFreeIsRoaming != nil,
+		config.HandsFreeBatteryCharge != nil,
+		config.HandsFreeCurrentCall != nil,
+		config.HandsFreeIncomingSMS != nil,
+		config.HandsFreeRingAttempt != nil,
+	})
 	if err != nil {
-		panic(fmt.Sprintf("NewIOBluetoothHandsFreeDeviceDelegate: RegisterClass %s: %v", className, err))
+		panic(fmt.Sprintf("NewIOBluetoothHandsFreeDeviceDelegate: %v", err))
 	}
-
-	instance := objc.ID(cls).Send(objc.RegisterName("alloc")).Send(objc.RegisterName("init"))
 	return IOBluetoothHandsFreeDeviceDelegateObjectFromID(instance)
 }
+
+// delegateClassIOBluetoothHandsFreeDeviceDelegate holds the Objective-C classes behind
+// [NewIOBluetoothHandsFreeDeviceDelegate]. Its methods are shared by every object and find the
+// object's [IOBluetoothHandsFreeDeviceDelegateConfig] with [objc.DelegateConfig].
+var delegateClassIOBluetoothHandsFreeDeviceDelegate = objc.NewDelegateClass("IOBluetoothHandsFreeDeviceDelegate",
+	objc.DelegateMethod{
+		Selector: "handsFree:callSetupMode:",
+		Fn: func(self objc.ID, _cmd objc.SEL, deviceID objc.ID, callSetupModeID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*IOBluetoothHandsFreeDeviceDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.HandsFreeCallSetupMode == nil {
+				return
+			}
+			fn := _delegateConfig.HandsFreeCallSetupMode
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("IOBluetoothHandsFreeDeviceDelegate", "handsFree:callSetupMode:")
+				}
+			}()
+			device := IOBluetoothHandsFreeDeviceFromID(deviceID)
+			callSetupMode := foundation.NSNumberFromID(callSetupModeID)
+			fn(device, callSetupMode)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "handsFree:isCallActive:",
+		Fn: func(self objc.ID, _cmd objc.SEL, deviceID objc.ID, isCallActiveID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*IOBluetoothHandsFreeDeviceDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.HandsFreeIsCallActive == nil {
+				return
+			}
+			fn := _delegateConfig.HandsFreeIsCallActive
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("IOBluetoothHandsFreeDeviceDelegate", "handsFree:isCallActive:")
+				}
+			}()
+			device := IOBluetoothHandsFreeDeviceFromID(deviceID)
+			isCallActive := foundation.NSNumberFromID(isCallActiveID)
+			fn(device, isCallActive)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "handsFree:isServiceAvailable:",
+		Fn: func(self objc.ID, _cmd objc.SEL, deviceID objc.ID, isServiceAvailableID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*IOBluetoothHandsFreeDeviceDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.HandsFreeIsServiceAvailable == nil {
+				return
+			}
+			fn := _delegateConfig.HandsFreeIsServiceAvailable
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("IOBluetoothHandsFreeDeviceDelegate", "handsFree:isServiceAvailable:")
+				}
+			}()
+			device := IOBluetoothHandsFreeDeviceFromID(deviceID)
+			isServiceAvailable := foundation.NSNumberFromID(isServiceAvailableID)
+			fn(device, isServiceAvailable)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "handsFree:signalStrength:",
+		Fn: func(self objc.ID, _cmd objc.SEL, deviceID objc.ID, signalStrengthID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*IOBluetoothHandsFreeDeviceDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.HandsFreeSignalStrength == nil {
+				return
+			}
+			fn := _delegateConfig.HandsFreeSignalStrength
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("IOBluetoothHandsFreeDeviceDelegate", "handsFree:signalStrength:")
+				}
+			}()
+			device := IOBluetoothHandsFreeDeviceFromID(deviceID)
+			signalStrength := foundation.NSNumberFromID(signalStrengthID)
+			fn(device, signalStrength)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "handsFree:callHoldState:",
+		Fn: func(self objc.ID, _cmd objc.SEL, deviceID objc.ID, callHoldStateID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*IOBluetoothHandsFreeDeviceDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.HandsFreeCallHoldState == nil {
+				return
+			}
+			fn := _delegateConfig.HandsFreeCallHoldState
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("IOBluetoothHandsFreeDeviceDelegate", "handsFree:callHoldState:")
+				}
+			}()
+			device := IOBluetoothHandsFreeDeviceFromID(deviceID)
+			callHoldState := foundation.NSNumberFromID(callHoldStateID)
+			fn(device, callHoldState)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "handsFree:isRoaming:",
+		Fn: func(self objc.ID, _cmd objc.SEL, deviceID objc.ID, isRoamingID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*IOBluetoothHandsFreeDeviceDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.HandsFreeIsRoaming == nil {
+				return
+			}
+			fn := _delegateConfig.HandsFreeIsRoaming
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("IOBluetoothHandsFreeDeviceDelegate", "handsFree:isRoaming:")
+				}
+			}()
+			device := IOBluetoothHandsFreeDeviceFromID(deviceID)
+			isRoaming := foundation.NSNumberFromID(isRoamingID)
+			fn(device, isRoaming)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "handsFree:batteryCharge:",
+		Fn: func(self objc.ID, _cmd objc.SEL, deviceID objc.ID, batteryChargeID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*IOBluetoothHandsFreeDeviceDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.HandsFreeBatteryCharge == nil {
+				return
+			}
+			fn := _delegateConfig.HandsFreeBatteryCharge
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("IOBluetoothHandsFreeDeviceDelegate", "handsFree:batteryCharge:")
+				}
+			}()
+			device := IOBluetoothHandsFreeDeviceFromID(deviceID)
+			batteryCharge := foundation.NSNumberFromID(batteryChargeID)
+			fn(device, batteryCharge)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "handsFree:currentCall:",
+		Fn: func(self objc.ID, _cmd objc.SEL, deviceID objc.ID, currentCallID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*IOBluetoothHandsFreeDeviceDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.HandsFreeCurrentCall == nil {
+				return
+			}
+			fn := _delegateConfig.HandsFreeCurrentCall
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("IOBluetoothHandsFreeDeviceDelegate", "handsFree:currentCall:")
+				}
+			}()
+			device := IOBluetoothHandsFreeDeviceFromID(deviceID)
+			currentCall := foundation.NSDictionaryFromID(currentCallID)
+			fn(device, currentCall)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "handsFree:incomingSMS:",
+		Fn: func(self objc.ID, _cmd objc.SEL, deviceID objc.ID, smsID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*IOBluetoothHandsFreeDeviceDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.HandsFreeIncomingSMS == nil {
+				return
+			}
+			fn := _delegateConfig.HandsFreeIncomingSMS
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("IOBluetoothHandsFreeDeviceDelegate", "handsFree:incomingSMS:")
+				}
+			}()
+			device := IOBluetoothHandsFreeDeviceFromID(deviceID)
+			sms := foundation.NSDictionaryFromID(smsID)
+			fn(device, sms)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "handsFree:ringAttempt:",
+		Fn: func(self objc.ID, _cmd objc.SEL, deviceID objc.ID, ringAttemptID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*IOBluetoothHandsFreeDeviceDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.HandsFreeRingAttempt == nil {
+				return
+			}
+			fn := _delegateConfig.HandsFreeRingAttempt
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("IOBluetoothHandsFreeDeviceDelegate", "handsFree:ringAttempt:")
+				}
+			}()
+			device := IOBluetoothHandsFreeDeviceFromID(deviceID)
+			ringAttempt := foundation.NSNumberFromID(ringAttemptID)
+			fn(device, ringAttempt)
+			_delegateDone = true
+		},
+	},
+)

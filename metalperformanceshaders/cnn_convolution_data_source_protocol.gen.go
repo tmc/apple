@@ -125,9 +125,9 @@ func (o MPSCNNConvolutionDataSourceObject) RangesForUInt8Kernel() float32 {
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNConvolutionDataSource/copy(with:device:)
-func (o MPSCNNConvolutionDataSourceObject) CopyWithZoneDevice(zone unsafe.Pointer, device metal.MTLDevice) objectivec.IObject {
+func (o MPSCNNConvolutionDataSourceObject) CopyWithZoneDevice(zone unsafe.Pointer, device metal.MTLDevice) objc.ID {
 	rv := objc.Send[objc.ID](o.ID, objc.Sel("copyWithZone:device:"), zone, device)
-	return objectivec.Object{ID: rv}
+	return rv
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNConvolutionDataSource/kernelWeightsDataType()

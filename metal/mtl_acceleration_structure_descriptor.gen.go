@@ -109,6 +109,13 @@ func NewMTLAccelerationStructureDescriptor() MTLAccelerationStructureDescriptor 
 	return rv
 }
 
+// Deprecated: Use [NewMTLAccelerationStructureDescriptor] instead.
+//
+//go:fix inline
+func NewAccelerationStructureDescriptor() MTLAccelerationStructureDescriptor {
+	return NewMTLAccelerationStructureDescriptor()
+}
+
 // The options that describe how you intend to use the acceleration structure.
 //
 // See: https://developer.apple.com/documentation/Metal/MTLAccelerationStructureDescriptor/usage

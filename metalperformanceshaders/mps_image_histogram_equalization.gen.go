@@ -140,25 +140,53 @@ func NewMPSImageHistogramEqualization() MPSImageHistogramEqualization {
 	return rv
 }
 
+// Deprecated: Use [NewMPSImageHistogramEqualization] instead.
+//
+//go:fix inline
+func NewImageHistogramEqualization() MPSImageHistogramEqualization {
+	return NewMPSImageHistogramEqualization()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
-func NewImageHistogramEqualizationWithCoder(aDecoder foundation.INSCoder) MPSImageHistogramEqualization {
+func NewMPSImageHistogramEqualizationWithCoder(aDecoder foundation.INSCoder) MPSImageHistogramEqualization {
 	instance := getMPSImageHistogramEqualizationClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), aDecoder)
 	return MPSImageHistogramEqualizationFromID(rv)
 }
 
+// Deprecated: Use [NewMPSImageHistogramEqualizationWithCoder] instead.
+//
+//go:fix inline
+func NewImageHistogramEqualizationWithCoder(aDecoder foundation.INSCoder) MPSImageHistogramEqualization {
+	return NewMPSImageHistogramEqualizationWithCoder(aDecoder)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSImageHistogramEqualization/init(coder:device:)
-func NewImageHistogramEqualizationWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSImageHistogramEqualization {
+func NewMPSImageHistogramEqualizationWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSImageHistogramEqualization {
 	instance := getMPSImageHistogramEqualizationClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:device:"), aDecoder, device)
 	return MPSImageHistogramEqualizationFromID(rv)
 }
 
+// Deprecated: Use [NewMPSImageHistogramEqualizationWithCoderDevice] instead.
+//
+//go:fix inline
+func NewImageHistogramEqualizationWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSImageHistogramEqualization {
+	return NewMPSImageHistogramEqualizationWithCoderDevice(aDecoder, device)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSUnaryImageKernel/init(device:)
-func NewImageHistogramEqualizationWithDevice(device metal.MTLDevice) MPSImageHistogramEqualization {
+func NewMPSImageHistogramEqualizationWithDevice(device metal.MTLDevice) MPSImageHistogramEqualization {
 	instance := getMPSImageHistogramEqualizationClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:"), device)
 	return MPSImageHistogramEqualizationFromID(rv)
+}
+
+// Deprecated: Use [NewMPSImageHistogramEqualizationWithDevice] instead.
+//
+//go:fix inline
+func NewImageHistogramEqualizationWithDevice(device metal.MTLDevice) MPSImageHistogramEqualization {
+	return NewMPSImageHistogramEqualizationWithDevice(device)
 }
 
 // Initializes a histogram with specific information.
@@ -172,10 +200,17 @@ func NewImageHistogramEqualizationWithDevice(device metal.MTLDevice) MPSImageHis
 // An initialized histogram object.
 //
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSImageHistogramEqualization/init(device:histogramInfo:)
-func NewImageHistogramEqualizationWithDeviceHistogramInfo(device metal.MTLDevice, histogramInfo *MPSImageHistogramInfo) MPSImageHistogramEqualization {
+func NewMPSImageHistogramEqualizationWithDeviceHistogramInfo(device metal.MTLDevice, histogramInfo *MPSImageHistogramInfo) MPSImageHistogramEqualization {
 	instance := getMPSImageHistogramEqualizationClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:histogramInfo:"), device, unsafe.Pointer(histogramInfo))
 	return MPSImageHistogramEqualizationFromID(rv)
+}
+
+// Deprecated: Use [NewMPSImageHistogramEqualizationWithDeviceHistogramInfo] instead.
+//
+//go:fix inline
+func NewImageHistogramEqualizationWithDeviceHistogramInfo(device metal.MTLDevice, histogramInfo *MPSImageHistogramInfo) MPSImageHistogramEqualization {
+	return NewMPSImageHistogramEqualizationWithDeviceHistogramInfo(device, histogramInfo)
 }
 
 // Initializes a histogram with specific information.

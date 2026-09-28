@@ -99,24 +99,52 @@ func NewMPSCNNNeuronLogarithmNode() MPSCNNNeuronLogarithmNode {
 	return rv
 }
 
+// Deprecated: Use [NewMPSCNNNeuronLogarithmNode] instead.
+//
+//go:fix inline
+func NewCNNNeuronLogarithmNode() MPSCNNNeuronLogarithmNode {
+	return NewMPSCNNNeuronLogarithmNode()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNNeuronLogarithmNode/init(source:)
-func NewCNNNeuronLogarithmNodeWithSource(sourceNode IMPSNNImageNode) MPSCNNNeuronLogarithmNode {
+func NewMPSCNNNeuronLogarithmNodeWithSource(sourceNode IMPSNNImageNode) MPSCNNNeuronLogarithmNode {
 	instance := getMPSCNNNeuronLogarithmNodeClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithSource:"), sourceNode)
 	return MPSCNNNeuronLogarithmNodeFromID(rv)
 }
 
+// Deprecated: Use [NewMPSCNNNeuronLogarithmNodeWithSource] instead.
+//
+//go:fix inline
+func NewCNNNeuronLogarithmNodeWithSource(sourceNode IMPSNNImageNode) MPSCNNNeuronLogarithmNode {
+	return NewMPSCNNNeuronLogarithmNodeWithSource(sourceNode)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNNeuronLogarithmNode/init(source:a:b:c:)
-func NewCNNNeuronLogarithmNodeWithSourceABC(sourceNode IMPSNNImageNode, a float32, b float32, c float32) MPSCNNNeuronLogarithmNode {
+func NewMPSCNNNeuronLogarithmNodeWithSourceABC(sourceNode IMPSNNImageNode, a float32, b float32, c float32) MPSCNNNeuronLogarithmNode {
 	instance := getMPSCNNNeuronLogarithmNodeClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithSource:a:b:c:"), sourceNode, a, b, c)
 	return MPSCNNNeuronLogarithmNodeFromID(rv)
 }
 
+// Deprecated: Use [NewMPSCNNNeuronLogarithmNodeWithSourceABC] instead.
+//
+//go:fix inline
+func NewCNNNeuronLogarithmNodeWithSourceABC(sourceNode IMPSNNImageNode, a float32, b float32, c float32) MPSCNNNeuronLogarithmNode {
+	return NewMPSCNNNeuronLogarithmNodeWithSourceABC(sourceNode, a, b, c)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNNeuronNode/init(source:descriptor:)
-func NewCNNNeuronLogarithmNodeWithSourceDescriptor(sourceNode IMPSNNImageNode, descriptor IMPSNNNeuronDescriptor) MPSCNNNeuronLogarithmNode {
+func NewMPSCNNNeuronLogarithmNodeWithSourceDescriptor(sourceNode IMPSNNImageNode, descriptor IMPSNNNeuronDescriptor) MPSCNNNeuronLogarithmNode {
 	rv := objc.Send[objc.ID](objc.ID(getMPSCNNNeuronLogarithmNodeClass().class), objc.Sel("nodeWithSource:descriptor:"), sourceNode, descriptor)
 	return MPSCNNNeuronLogarithmNodeFromID(rv)
+}
+
+// Deprecated: Use [NewMPSCNNNeuronLogarithmNodeWithSourceDescriptor] instead.
+//
+//go:fix inline
+func NewCNNNeuronLogarithmNodeWithSourceDescriptor(sourceNode IMPSNNImageNode, descriptor IMPSNNNeuronDescriptor) MPSCNNNeuronLogarithmNode {
+	return NewMPSCNNNeuronLogarithmNodeWithSourceDescriptor(sourceNode, descriptor)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNNeuronLogarithmNode/init(source:)

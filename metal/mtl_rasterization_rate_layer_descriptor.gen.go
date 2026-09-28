@@ -154,6 +154,13 @@ func NewMTLRasterizationRateLayerDescriptor() MTLRasterizationRateLayerDescripto
 	return rv
 }
 
+// Deprecated: Use [NewMTLRasterizationRateLayerDescriptor] instead.
+//
+//go:fix inline
+func NewRasterizationRateLayerDescriptor() MTLRasterizationRateLayerDescriptor {
+	return NewMTLRasterizationRateLayerDescriptor()
+}
+
 // Initializes the layer map with an empty grid.
 //
 // sampleCount: The size of the grid. Specify the width and height to determine the number
@@ -166,10 +173,17 @@ func NewMTLRasterizationRateLayerDescriptor() MTLRasterizationRateLayerDescripto
 // rasterization rates are set to `0.0`.
 //
 // See: https://developer.apple.com/documentation/Metal/MTLRasterizationRateLayerDescriptor/init(sampleCount:)
-func NewRasterizationRateLayerDescriptorWithSampleCount(sampleCount MTLSize) MTLRasterizationRateLayerDescriptor {
+func NewMTLRasterizationRateLayerDescriptorWithSampleCount(sampleCount MTLSize) MTLRasterizationRateLayerDescriptor {
 	instance := getMTLRasterizationRateLayerDescriptorClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithSampleCount:"), sampleCount)
 	return MTLRasterizationRateLayerDescriptorFromID(rv)
+}
+
+// Deprecated: Use [NewMTLRasterizationRateLayerDescriptorWithSampleCount] instead.
+//
+//go:fix inline
+func NewRasterizationRateLayerDescriptorWithSampleCount(sampleCount MTLSize) MTLRasterizationRateLayerDescriptor {
+	return NewMTLRasterizationRateLayerDescriptorWithSampleCount(sampleCount)
 }
 
 // Initializes the layer map with the provided grid size and rasterization
@@ -191,10 +205,17 @@ func NewRasterizationRateLayerDescriptorWithSampleCount(sampleCount MTLSize) MTL
 // copies the rasterization rates.
 //
 // See: https://developer.apple.com/documentation/Metal/MTLRasterizationRateLayerDescriptor/initWithSampleCount:horizontal:vertical:
-func NewRasterizationRateLayerDescriptorWithSampleCountHorizontalVertical(sampleCount MTLSize, horizontal *float32, vertical *float32) MTLRasterizationRateLayerDescriptor {
+func NewMTLRasterizationRateLayerDescriptorWithSampleCountHorizontalVertical(sampleCount MTLSize, horizontal *float32, vertical *float32) MTLRasterizationRateLayerDescriptor {
 	instance := getMTLRasterizationRateLayerDescriptorClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithSampleCount:horizontal:vertical:"), sampleCount, horizontal, vertical)
 	return MTLRasterizationRateLayerDescriptorFromID(rv)
+}
+
+// Deprecated: Use [NewMTLRasterizationRateLayerDescriptorWithSampleCountHorizontalVertical] instead.
+//
+//go:fix inline
+func NewRasterizationRateLayerDescriptorWithSampleCountHorizontalVertical(sampleCount MTLSize, horizontal *float32, vertical *float32) MTLRasterizationRateLayerDescriptor {
+	return NewMTLRasterizationRateLayerDescriptorWithSampleCountHorizontalVertical(sampleCount, horizontal, vertical)
 }
 
 // Initializes the layer map with an empty grid.

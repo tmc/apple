@@ -62,7 +62,7 @@ func (cc CBPeripheralManagerClass) Alloc() CBPeripheralManager {
 //
 // Before you call [CBPeripheralManager] methods, the peripheral manager
 // object must be in the powered-on state, as indicated by the
-// [CBPeripheralManagerState.poweredOn]. This state indicates that the device
+// [CBPeripheralManagerStatePoweredOn]. This state indicates that the device
 // (your iPhone or iPad, for instance) supports Bluetooth low energy and that
 // its Bluetooth is on and available for use.
 //
@@ -106,8 +106,6 @@ func (cc CBPeripheralManagerClass) Alloc() CBPeripheralManager {
 //   - [CBPeripheralManager.UnpublishL2CAPChannel]: Removes a published service from the local system.
 //
 // See: https://developer.apple.com/documentation/CoreBluetooth/CBPeripheralManager
-//
-// [CBPeripheralManagerState.poweredOn]: https://developer.apple.com/documentation/CoreBluetooth/CBPeripheralManagerState/poweredOn
 type CBPeripheralManager struct {
 	CBManager
 }

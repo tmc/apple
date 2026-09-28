@@ -127,6 +127,13 @@ func NewMTLRenderPipelineFunctionsDescriptor() MTLRenderPipelineFunctionsDescrip
 	return rv
 }
 
+// Deprecated: Use [NewMTLRenderPipelineFunctionsDescriptor] instead.
+//
+//go:fix inline
+func NewRenderPipelineFunctionsDescriptor() MTLRenderPipelineFunctionsDescriptor {
+	return NewMTLRenderPipelineFunctionsDescriptor()
+}
+
 // The vertex functions to add to the render pipeline.
 //
 // See: https://developer.apple.com/documentation/Metal/MTLRenderPipelineFunctionsDescriptor/vertexAdditionalBinaryFunctions

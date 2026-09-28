@@ -318,6 +318,11 @@ type MTLDevice interface {
 	// See: https://developer.apple.com/documentation/Metal/MTLDevice/makeLibrary(data:)
 	NewLibraryWithDataError(data dispatch.Data) (MTLLibrary, error)
 
+	// Creates a Metal library instance that contains the functions in the Metal library file at a file path.
+	//
+	// See: https://developer.apple.com/documentation/Metal/MTLDevice/makeLibrary(filepath:)
+	NewLibraryWithFileError(filepath string) (MTLLibrary, error)
+
 	// Asynchronously creates a Metal library instance by compiling the functions in a source string.
 	//
 	// See: https://developer.apple.com/documentation/Metal/MTLDevice/makeLibrary(source:options:completionHandler:)
@@ -463,6 +468,11 @@ type MTLDevice interface {
 	// See: https://developer.apple.com/documentation/Metal/MTLDevice/supportsFamily(_:)
 	SupportsFamily(gpuFamily MTLGPUFamily) bool
 
+	// Returns a Boolean value that indicates whether the GPU device supports a specific feature set.
+	//
+	// See: https://developer.apple.com/documentation/Metal/MTLDevice/supportsFeatureSet(_:)
+	SupportsFeatureSet(featureSet MTLFeatureSet) bool
+
 	// Returns a Boolean value that indicates whether the GPU can create a rasterization rate map with a specific number of layers.
 	//
 	// See: https://developer.apple.com/documentation/Metal/MTLDevice/supportsRasterizationRateMap(layerCount:)
@@ -498,6 +508,11 @@ type MTLDevice interface {
 	//
 	// See: https://developer.apple.com/documentation/Metal/MTLDevice/argumentBuffersSupport
 	ArgumentBuffersSupport() MTLArgumentBuffersTier
+
+	// A Boolean value that indicates whether the GPU supports barycentric coordinates.
+	//
+	// See: https://developer.apple.com/documentation/Metal/MTLDevice/areBarycentricCoordsSupported
+	BarycentricCoordsSupported() bool
 
 	// The counter sets supported by the device object.
 	//
@@ -1936,6 +1951,26 @@ func (o MTLDeviceObject) NewLibraryWithDataError(data dispatch.Data) (MTLLibrary
 	return MTLLibraryObjectFromID(rv), nil
 }
 
+// Creates a Metal library instance that contains the functions in the Metal
+// library file at a file path.
+//
+// filepath: A string of the absolute file path to a Metal library file (ending in
+// `XCUIElementTypeMetallib`).
+//
+// # Return Value
+//
+// A new [MTLLibrary] instance if the method completes successfully; otherwise
+// Swift throws an error and Objective-C returns `nil`.
+//
+// See: https://developer.apple.com/documentation/Metal/MTLDevice/makeLibrary(filepath:)
+func (o MTLDeviceObject) NewLibraryWithFileError(filepath string) (MTLLibrary, error) {
+	rv, err := objc.SendWithError[objc.ID](o.ID, objc.Sel("newLibraryWithFile:error:"), objc.String(filepath))
+	if err != nil {
+		return nil, err
+	}
+	return MTLLibraryObjectFromID(rv), nil
+}
+
 // Asynchronously creates a Metal library instance by compiling the functions
 // in a source string.
 //
@@ -2578,6 +2613,19 @@ func (o MTLDeviceObject) SupportsFamily(gpuFamily MTLGPUFamily) bool {
 	return rv
 }
 
+// Returns a Boolean value that indicates whether the GPU device supports a
+// specific feature set.
+//
+// featureSet: An [MTLFeatureSet] instance.
+//
+// See: https://developer.apple.com/documentation/Metal/MTLDevice/supportsFeatureSet(_:)
+//
+// [MTLFeatureSet]: https://developer.apple.com/documentation/Metal/MTLFeatureSet
+func (o MTLDeviceObject) SupportsFeatureSet(featureSet MTLFeatureSet) bool {
+	rv := objc.Send[bool](o.ID, objc.Sel("supportsFeatureSet:"), featureSet)
+	return rv
+}
+
 // Returns a Boolean value that indicates whether the GPU can create a
 // rasterization rate map with a specific number of layers.
 //
@@ -2731,6 +2779,15 @@ func (o MTLDeviceObject) Architecture() IMTLArchitecture {
 func (o MTLDeviceObject) ArgumentBuffersSupport() MTLArgumentBuffersTier {
 	rv := objc.Send[MTLArgumentBuffersTier](o.ID, objc.Sel("argumentBuffersSupport"))
 	return MTLArgumentBuffersTier(rv)
+}
+
+// A Boolean value that indicates whether the GPU supports barycentric
+// coordinates.
+//
+// See: https://developer.apple.com/documentation/Metal/MTLDevice/areBarycentricCoordsSupported
+func (o MTLDeviceObject) BarycentricCoordsSupported() bool {
+	rv := objc.Send[bool](o.ID, objc.Sel("areBarycentricCoordsSupported"))
+	return bool(rv)
 }
 
 // The counter sets supported by the device object.

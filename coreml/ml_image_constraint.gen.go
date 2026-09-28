@@ -146,11 +146,25 @@ func NewMLImageConstraint() MLImageConstraint {
 	return rv
 }
 
+// Deprecated: Use [NewMLImageConstraint] instead.
+//
+//go:fix inline
+func NewImageConstraint() MLImageConstraint {
+	return NewMLImageConstraint()
+}
+
 // See: https://developer.apple.com/documentation/CoreML/MLImageConstraint/init(coder:)
-func NewImageConstraintWithCoder(coder foundation.INSCoder) MLImageConstraint {
+func NewMLImageConstraintWithCoder(coder foundation.INSCoder) MLImageConstraint {
 	instance := getMLImageConstraintClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return MLImageConstraintFromID(rv)
+}
+
+// Deprecated: Use [NewMLImageConstraintWithCoder] instead.
+//
+//go:fix inline
+func NewImageConstraintWithCoder(coder foundation.INSCoder) MLImageConstraint {
+	return NewMLImageConstraintWithCoder(coder)
 }
 
 // See: https://developer.apple.com/documentation/CoreML/MLImageConstraint/init(coder:)

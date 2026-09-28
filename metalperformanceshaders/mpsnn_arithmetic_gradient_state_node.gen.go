@@ -83,3 +83,10 @@ func NewMPSNNArithmeticGradientStateNode() MPSNNArithmeticGradientStateNode {
 	rv := objc.Send[MPSNNArithmeticGradientStateNode](objc.ID(class.class), objc.Sel("new"))
 	return rv
 }
+
+// Deprecated: Use [NewMPSNNArithmeticGradientStateNode] instead.
+//
+//go:fix inline
+func NewArithmeticGradientStateNode() MPSNNArithmeticGradientStateNode {
+	return NewMPSNNArithmeticGradientStateNode()
+}

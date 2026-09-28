@@ -239,6 +239,13 @@ func NewMTLCompileOptions() MTLCompileOptions {
 	return rv
 }
 
+// Deprecated: Use [NewMTLCompileOptions] instead.
+//
+//go:fix inline
+func NewCompileOptions() MTLCompileOptions {
+	return NewMTLCompileOptions()
+}
+
 // A Boolean value that enables shader logging.
 //
 // # Discussion

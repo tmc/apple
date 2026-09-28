@@ -184,18 +184,39 @@ func NewMPSKernel() MPSKernel {
 	return rv
 }
 
+// Deprecated: Use [NewMPSKernel] instead.
+//
+//go:fix inline
+func NewKernel() MPSKernel {
+	return NewMPSKernel()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
-func NewKernelWithCoder(aDecoder foundation.INSCoder) MPSKernel {
+func NewMPSKernelWithCoder(aDecoder foundation.INSCoder) MPSKernel {
 	instance := getMPSKernelClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), aDecoder)
 	return MPSKernelFromID(rv)
 }
 
+// Deprecated: Use [NewMPSKernelWithCoder] instead.
+//
+//go:fix inline
+func NewKernelWithCoder(aDecoder foundation.INSCoder) MPSKernel {
+	return NewMPSKernelWithCoder(aDecoder)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:device:)
-func NewKernelWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSKernel {
+func NewMPSKernelWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSKernel {
 	instance := getMPSKernelClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:device:"), aDecoder, device)
 	return MPSKernelFromID(rv)
+}
+
+// Deprecated: Use [NewMPSKernelWithCoderDevice] instead.
+//
+//go:fix inline
+func NewKernelWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSKernel {
+	return NewMPSKernelWithCoderDevice(aDecoder, device)
 }
 
 // Initializes a new kernel object.
@@ -213,10 +234,17 @@ func NewKernelWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevi
 // supported.
 //
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(device:)
-func NewKernelWithDevice(device metal.MTLDevice) MPSKernel {
+func NewMPSKernelWithDevice(device metal.MTLDevice) MPSKernel {
 	instance := getMPSKernelClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:"), device)
 	return MPSKernelFromID(rv)
+}
+
+// Deprecated: Use [NewMPSKernelWithDevice] instead.
+//
+//go:fix inline
+func NewKernelWithDevice(device metal.MTLDevice) MPSKernel {
+	return NewMPSKernelWithDevice(device)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)

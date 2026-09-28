@@ -132,6 +132,13 @@ func NewMPSMatrixDescriptor() MPSMatrixDescriptor {
 	return rv
 }
 
+// Deprecated: Use [NewMPSMatrixDescriptor] instead.
+//
+//go:fix inline
+func NewMatrixDescriptor() MPSMatrixDescriptor {
+	return NewMPSMatrixDescriptor()
+}
+
 // Creates a matrix descriptor with the specified dimensions and data type.
 //
 // rows: The number of rows in the matrix.
@@ -151,25 +158,48 @@ func NewMPSMatrixDescriptor() MPSMatrixDescriptor {
 //
 // For performance considerations, the optimal row stride may not necessarily
 // be equal to the number of columns in the matrix. The
-// [MPSMatrixDescriptorClass.RowBytesFromColumnsDataType] method may be used
-// to help you determine this value.
+// [rowBytes(fromColumns:dataType:)] method may be used to help you determine
+// this value.
 //
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSMatrixDescriptor/init(dimensions:columns:rowBytes:dataType:)
-func NewMatrixDescriptorWithDimensionsColumnsRowBytesDataType(rows uint, columns uint, rowBytes uint, dataType MPSDataType) MPSMatrixDescriptor {
+//
+// [rowBytes(fromColumns:dataType:)]: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSMatrixDescriptor/rowBytes(fromColumns:dataType:)
+func NewMPSMatrixDescriptorWithDimensionsColumnsRowBytesDataType(rows uint, columns uint, rowBytes uint, dataType MPSDataType) MPSMatrixDescriptor {
 	rv := objc.Send[objc.ID](objc.ID(getMPSMatrixDescriptorClass().class), objc.Sel("matrixDescriptorWithDimensions:columns:rowBytes:dataType:"), rows, columns, rowBytes, dataType)
 	return MPSMatrixDescriptorFromID(rv)
 }
 
+// Deprecated: Use [NewMPSMatrixDescriptorWithDimensionsColumnsRowBytesDataType] instead.
+//
+//go:fix inline
+func NewMatrixDescriptorWithDimensionsColumnsRowBytesDataType(rows uint, columns uint, rowBytes uint, dataType MPSDataType) MPSMatrixDescriptor {
+	return NewMPSMatrixDescriptorWithDimensionsColumnsRowBytesDataType(rows, columns, rowBytes, dataType)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSMatrixDescriptor/init(rows:columns:matrices:rowBytes:matrixBytes:dataType:)
-func NewMatrixDescriptorWithRowsColumnsMatricesRowBytesMatrixBytesDataType(rows uint, columns uint, matrices uint, rowBytes uint, matrixBytes uint, dataType MPSDataType) MPSMatrixDescriptor {
+func NewMPSMatrixDescriptorWithRowsColumnsMatricesRowBytesMatrixBytesDataType(rows uint, columns uint, matrices uint, rowBytes uint, matrixBytes uint, dataType MPSDataType) MPSMatrixDescriptor {
 	rv := objc.Send[objc.ID](objc.ID(getMPSMatrixDescriptorClass().class), objc.Sel("matrixDescriptorWithRows:columns:matrices:rowBytes:matrixBytes:dataType:"), rows, columns, matrices, rowBytes, matrixBytes, dataType)
 	return MPSMatrixDescriptorFromID(rv)
 }
 
+// Deprecated: Use [NewMPSMatrixDescriptorWithRowsColumnsMatricesRowBytesMatrixBytesDataType] instead.
+//
+//go:fix inline
+func NewMatrixDescriptorWithRowsColumnsMatricesRowBytesMatrixBytesDataType(rows uint, columns uint, matrices uint, rowBytes uint, matrixBytes uint, dataType MPSDataType) MPSMatrixDescriptor {
+	return NewMPSMatrixDescriptorWithRowsColumnsMatricesRowBytesMatrixBytesDataType(rows, columns, matrices, rowBytes, matrixBytes, dataType)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSMatrixDescriptor/init(rows:columns:rowBytes:dataType:)
-func NewMatrixDescriptorWithRowsColumnsRowBytesDataType(rows uint, columns uint, rowBytes uint, dataType MPSDataType) MPSMatrixDescriptor {
+func NewMPSMatrixDescriptorWithRowsColumnsRowBytesDataType(rows uint, columns uint, rowBytes uint, dataType MPSDataType) MPSMatrixDescriptor {
 	rv := objc.Send[objc.ID](objc.ID(getMPSMatrixDescriptorClass().class), objc.Sel("matrixDescriptorWithRows:columns:rowBytes:dataType:"), rows, columns, rowBytes, dataType)
 	return MPSMatrixDescriptorFromID(rv)
+}
+
+// Deprecated: Use [NewMPSMatrixDescriptorWithRowsColumnsRowBytesDataType] instead.
+//
+//go:fix inline
+func NewMatrixDescriptorWithRowsColumnsRowBytesDataType(rows uint, columns uint, rowBytes uint, dataType MPSDataType) MPSMatrixDescriptor {
+	return NewMPSMatrixDescriptorWithRowsColumnsRowBytesDataType(rows, columns, rowBytes, dataType)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSMatrixDescriptor/rowBytes(forColumns:dataType:)

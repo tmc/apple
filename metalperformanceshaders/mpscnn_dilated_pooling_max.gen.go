@@ -105,27 +105,55 @@ func NewMPSCNNDilatedPoolingMax() MPSCNNDilatedPoolingMax {
 	return rv
 }
 
+// Deprecated: Use [NewMPSCNNDilatedPoolingMax] instead.
+//
+//go:fix inline
+func NewCNNDilatedPoolingMax() MPSCNNDilatedPoolingMax {
+	return NewMPSCNNDilatedPoolingMax()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
-func NewCNNDilatedPoolingMaxWithCoder(aDecoder foundation.INSCoder) MPSCNNDilatedPoolingMax {
+func NewMPSCNNDilatedPoolingMaxWithCoder(aDecoder foundation.INSCoder) MPSCNNDilatedPoolingMax {
 	instance := getMPSCNNDilatedPoolingMaxClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), aDecoder)
 	return MPSCNNDilatedPoolingMaxFromID(rv)
 }
 
+// Deprecated: Use [NewMPSCNNDilatedPoolingMaxWithCoder] instead.
+//
+//go:fix inline
+func NewCNNDilatedPoolingMaxWithCoder(aDecoder foundation.INSCoder) MPSCNNDilatedPoolingMax {
+	return NewMPSCNNDilatedPoolingMaxWithCoder(aDecoder)
+}
+
 // Initializes a dilated max pooling filter.
 //
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNDilatedPoolingMax/init(coder:device:)
-func NewCNNDilatedPoolingMaxWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNDilatedPoolingMax {
+func NewMPSCNNDilatedPoolingMaxWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNDilatedPoolingMax {
 	instance := getMPSCNNDilatedPoolingMaxClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:device:"), aDecoder, device)
 	return MPSCNNDilatedPoolingMaxFromID(rv)
 }
 
+// Deprecated: Use [NewMPSCNNDilatedPoolingMaxWithCoderDevice] instead.
+//
+//go:fix inline
+func NewCNNDilatedPoolingMaxWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNDilatedPoolingMax {
+	return NewMPSCNNDilatedPoolingMaxWithCoderDevice(aDecoder, device)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNKernel/init(device:)
-func NewCNNDilatedPoolingMaxWithDevice(device metal.MTLDevice) MPSCNNDilatedPoolingMax {
+func NewMPSCNNDilatedPoolingMaxWithDevice(device metal.MTLDevice) MPSCNNDilatedPoolingMax {
 	instance := getMPSCNNDilatedPoolingMaxClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:"), device)
 	return MPSCNNDilatedPoolingMaxFromID(rv)
+}
+
+// Deprecated: Use [NewMPSCNNDilatedPoolingMaxWithDevice] instead.
+//
+//go:fix inline
+func NewCNNDilatedPoolingMaxWithDevice(device metal.MTLDevice) MPSCNNDilatedPoolingMax {
+	return NewMPSCNNDilatedPoolingMaxWithDevice(device)
 }
 
 // Initializes a pooling filter.
@@ -145,19 +173,33 @@ func NewCNNDilatedPoolingMaxWithDevice(device metal.MTLDevice) MPSCNNDilatedPool
 // A valid [MPSCNNPooling] object or `nil`, if failure.
 //
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNPooling/init(device:kernelWidth:kernelHeight:)
-func NewCNNDilatedPoolingMaxWithDeviceKernelWidthKernelHeight(device metal.MTLDevice, kernelWidth uint, kernelHeight uint) MPSCNNDilatedPoolingMax {
+func NewMPSCNNDilatedPoolingMaxWithDeviceKernelWidthKernelHeight(device metal.MTLDevice, kernelWidth uint, kernelHeight uint) MPSCNNDilatedPoolingMax {
 	instance := getMPSCNNDilatedPoolingMaxClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:kernelWidth:kernelHeight:"), device, kernelWidth, kernelHeight)
 	return MPSCNNDilatedPoolingMaxFromID(rv)
 }
 
+// Deprecated: Use [NewMPSCNNDilatedPoolingMaxWithDeviceKernelWidthKernelHeight] instead.
+//
+//go:fix inline
+func NewCNNDilatedPoolingMaxWithDeviceKernelWidthKernelHeight(device metal.MTLDevice, kernelWidth uint, kernelHeight uint) MPSCNNDilatedPoolingMax {
+	return NewMPSCNNDilatedPoolingMaxWithDeviceKernelWidthKernelHeight(device, kernelWidth, kernelHeight)
+}
+
 // Initializes a dilated max pooling filter.
 //
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNDilatedPoolingMax/init(device:kernelWidth:kernelHeight:dilationRateX:dilationRateY:strideInPixelsX:strideInPixelsY:)
-func NewCNNDilatedPoolingMaxWithDeviceKernelWidthKernelHeightDilationRateXDilationRateYStrideInPixelsXStrideInPixelsY(device metal.MTLDevice, kernelWidth uint, kernelHeight uint, dilationRateX uint, dilationRateY uint, strideInPixelsX uint, strideInPixelsY uint) MPSCNNDilatedPoolingMax {
+func NewMPSCNNDilatedPoolingMaxWithDeviceKernelWidthKernelHeightDilationRateXDilationRateYStrideInPixelsXStrideInPixelsY(device metal.MTLDevice, kernelWidth uint, kernelHeight uint, dilationRateX uint, dilationRateY uint, strideInPixelsX uint, strideInPixelsY uint) MPSCNNDilatedPoolingMax {
 	instance := getMPSCNNDilatedPoolingMaxClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:kernelWidth:kernelHeight:dilationRateX:dilationRateY:strideInPixelsX:strideInPixelsY:"), device, kernelWidth, kernelHeight, dilationRateX, dilationRateY, strideInPixelsX, strideInPixelsY)
 	return MPSCNNDilatedPoolingMaxFromID(rv)
+}
+
+// Deprecated: Use [NewMPSCNNDilatedPoolingMaxWithDeviceKernelWidthKernelHeightDilationRateXDilationRateYStrideInPixelsXStrideInPixelsY] instead.
+//
+//go:fix inline
+func NewCNNDilatedPoolingMaxWithDeviceKernelWidthKernelHeightDilationRateXDilationRateYStrideInPixelsXStrideInPixelsY(device metal.MTLDevice, kernelWidth uint, kernelHeight uint, dilationRateX uint, dilationRateY uint, strideInPixelsX uint, strideInPixelsY uint) MPSCNNDilatedPoolingMax {
+	return NewMPSCNNDilatedPoolingMaxWithDeviceKernelWidthKernelHeightDilationRateXDilationRateYStrideInPixelsXStrideInPixelsY(device, kernelWidth, kernelHeight, dilationRateX, dilationRateY, strideInPixelsX, strideInPixelsY)
 }
 
 // Initializes a pooling filter.
@@ -181,10 +223,17 @@ func NewCNNDilatedPoolingMaxWithDeviceKernelWidthKernelHeightDilationRateXDilati
 // A valid [MPSCNNPooling] object or `nil`, if failure.
 //
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNPooling/init(device:kernelWidth:kernelHeight:strideInPixelsX:strideInPixelsY:)
-func NewCNNDilatedPoolingMaxWithDeviceKernelWidthKernelHeightStrideInPixelsXStrideInPixelsY(device metal.MTLDevice, kernelWidth uint, kernelHeight uint, strideInPixelsX uint, strideInPixelsY uint) MPSCNNDilatedPoolingMax {
+func NewMPSCNNDilatedPoolingMaxWithDeviceKernelWidthKernelHeightStrideInPixelsXStrideInPixelsY(device metal.MTLDevice, kernelWidth uint, kernelHeight uint, strideInPixelsX uint, strideInPixelsY uint) MPSCNNDilatedPoolingMax {
 	instance := getMPSCNNDilatedPoolingMaxClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:kernelWidth:kernelHeight:strideInPixelsX:strideInPixelsY:"), device, kernelWidth, kernelHeight, strideInPixelsX, strideInPixelsY)
 	return MPSCNNDilatedPoolingMaxFromID(rv)
+}
+
+// Deprecated: Use [NewMPSCNNDilatedPoolingMaxWithDeviceKernelWidthKernelHeightStrideInPixelsXStrideInPixelsY] instead.
+//
+//go:fix inline
+func NewCNNDilatedPoolingMaxWithDeviceKernelWidthKernelHeightStrideInPixelsXStrideInPixelsY(device metal.MTLDevice, kernelWidth uint, kernelHeight uint, strideInPixelsX uint, strideInPixelsY uint) MPSCNNDilatedPoolingMax {
+	return NewMPSCNNDilatedPoolingMaxWithDeviceKernelWidthKernelHeightStrideInPixelsXStrideInPixelsY(device, kernelWidth, kernelHeight, strideInPixelsX, strideInPixelsY)
 }
 
 // Initializes a dilated max pooling filter.

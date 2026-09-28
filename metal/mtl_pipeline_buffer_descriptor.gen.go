@@ -112,6 +112,13 @@ func NewMTLPipelineBufferDescriptor() MTLPipelineBufferDescriptor {
 	return rv
 }
 
+// Deprecated: Use [NewMTLPipelineBufferDescriptor] instead.
+//
+//go:fix inline
+func NewPipelineBufferDescriptor() MTLPipelineBufferDescriptor {
+	return NewMTLPipelineBufferDescriptor()
+}
+
 // A mutability option that determines whether you can update a buffer’s
 // contents before related commands use the buffer.
 //

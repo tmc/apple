@@ -101,25 +101,53 @@ func NewMPSImageReduceUnary() MPSImageReduceUnary {
 	return rv
 }
 
+// Deprecated: Use [NewMPSImageReduceUnary] instead.
+//
+//go:fix inline
+func NewImageReduceUnary() MPSImageReduceUnary {
+	return NewMPSImageReduceUnary()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
-func NewImageReduceUnaryWithCoder(aDecoder foundation.INSCoder) MPSImageReduceUnary {
+func NewMPSImageReduceUnaryWithCoder(aDecoder foundation.INSCoder) MPSImageReduceUnary {
 	instance := getMPSImageReduceUnaryClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), aDecoder)
 	return MPSImageReduceUnaryFromID(rv)
 }
 
+// Deprecated: Use [NewMPSImageReduceUnaryWithCoder] instead.
+//
+//go:fix inline
+func NewImageReduceUnaryWithCoder(aDecoder foundation.INSCoder) MPSImageReduceUnary {
+	return NewMPSImageReduceUnaryWithCoder(aDecoder)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSUnaryImageKernel/init(coder:device:)
-func NewImageReduceUnaryWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSImageReduceUnary {
+func NewMPSImageReduceUnaryWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSImageReduceUnary {
 	instance := getMPSImageReduceUnaryClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:device:"), aDecoder, device)
 	return MPSImageReduceUnaryFromID(rv)
 }
 
+// Deprecated: Use [NewMPSImageReduceUnaryWithCoderDevice] instead.
+//
+//go:fix inline
+func NewImageReduceUnaryWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSImageReduceUnary {
+	return NewMPSImageReduceUnaryWithCoderDevice(aDecoder, device)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSUnaryImageKernel/init(device:)
-func NewImageReduceUnaryWithDevice(device metal.MTLDevice) MPSImageReduceUnary {
+func NewMPSImageReduceUnaryWithDevice(device metal.MTLDevice) MPSImageReduceUnary {
 	instance := getMPSImageReduceUnaryClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:"), device)
 	return MPSImageReduceUnaryFromID(rv)
+}
+
+// Deprecated: Use [NewMPSImageReduceUnaryWithDevice] instead.
+//
+//go:fix inline
+func NewImageReduceUnaryWithDevice(device metal.MTLDevice) MPSImageReduceUnary {
+	return NewMPSImageReduceUnaryWithDevice(device)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSImageReduceUnary/clipRectSource

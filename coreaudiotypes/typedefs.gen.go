@@ -32,7 +32,17 @@ type AudioFormatFlags = uint32
 // See: https://developer.apple.com/documentation/CoreAudioTypes/AudioFormatID
 type AudioFormatID = uint32
 
+// AudioSampleType is the canonical audio data sample type for input and output.
+//
+// See: https://developer.apple.com/documentation/CoreAudioTypes/AudioSampleType
+type AudioSampleType = float32
+
 // AudioSessionID is a unique identifier of an audio session.
 //
 // See: https://developer.apple.com/documentation/CoreAudioTypes/AudioSessionID
 type AudioSessionID = uint32
+
+// AudioUnitSampleType is the canonical audio data sample type for audio processing.
+//
+// See: https://developer.apple.com/documentation/CoreAudioTypes/AudioUnitSampleType
+type AudioUnitSampleType = float32

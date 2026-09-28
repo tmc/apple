@@ -98,11 +98,25 @@ func NewMPSCNNConvolutionGradientNode() MPSCNNConvolutionGradientNode {
 	return rv
 }
 
+// Deprecated: Use [NewMPSCNNConvolutionGradientNode] instead.
+//
+//go:fix inline
+func NewCNNConvolutionGradientNode() MPSCNNConvolutionGradientNode {
+	return NewMPSCNNConvolutionGradientNode()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNConvolutionGradientNode/init(sourceGradient:sourceImage:convolutionGradientState:weights:)
-func NewCNNConvolutionGradientNodeWithSourceGradientSourceImageConvolutionGradientStateWeights(sourceGradient IMPSNNImageNode, sourceImage IMPSNNImageNode, gradientState IMPSCNNConvolutionGradientStateNode, weights MPSCNNConvolutionDataSource) MPSCNNConvolutionGradientNode {
+func NewMPSCNNConvolutionGradientNodeWithSourceGradientSourceImageConvolutionGradientStateWeights(sourceGradient IMPSNNImageNode, sourceImage IMPSNNImageNode, gradientState IMPSCNNConvolutionGradientStateNode, weights MPSCNNConvolutionDataSource) MPSCNNConvolutionGradientNode {
 	instance := getMPSCNNConvolutionGradientNodeClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithSourceGradient:sourceImage:convolutionGradientState:weights:"), sourceGradient, sourceImage, gradientState, weights)
 	return MPSCNNConvolutionGradientNodeFromID(rv)
+}
+
+// Deprecated: Use [NewMPSCNNConvolutionGradientNodeWithSourceGradientSourceImageConvolutionGradientStateWeights] instead.
+//
+//go:fix inline
+func NewCNNConvolutionGradientNodeWithSourceGradientSourceImageConvolutionGradientStateWeights(sourceGradient IMPSNNImageNode, sourceImage IMPSNNImageNode, gradientState IMPSCNNConvolutionGradientStateNode, weights MPSCNNConvolutionDataSource) MPSCNNConvolutionGradientNode {
+	return NewMPSCNNConvolutionGradientNodeWithSourceGradientSourceImageConvolutionGradientStateWeights(sourceGradient, sourceImage, gradientState, weights)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNConvolutionGradientNode/init(sourceGradient:sourceImage:convolutionGradientState:weights:)

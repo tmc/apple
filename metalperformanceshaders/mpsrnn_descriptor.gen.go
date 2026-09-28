@@ -124,6 +124,13 @@ func NewMPSRNNDescriptor() MPSRNNDescriptor {
 	return rv
 }
 
+// Deprecated: Use [NewMPSRNNDescriptor] instead.
+//
+//go:fix inline
+func NewRNNDescriptor() MPSRNNDescriptor {
+	return NewMPSRNNDescriptor()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSRNNDescriptor/inputFeatureChannels
 func (r MPSRNNDescriptor) InputFeatureChannels() uint {
 	rv := objc.Send[uint](r.ID, objc.Sel("inputFeatureChannels"))

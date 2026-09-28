@@ -114,6 +114,13 @@ func NewMTLTensorReferenceType() MTLTensorReferenceType {
 	return rv
 }
 
+// Deprecated: Use [NewMTLTensorReferenceType] instead.
+//
+//go:fix inline
+func NewTensorReferenceType() MTLTensorReferenceType {
+	return NewMTLTensorReferenceType()
+}
+
 // A value that represents the read/write permissions of the tensor.
 //
 // See: https://developer.apple.com/documentation/Metal/MTLTensorReferenceType/access

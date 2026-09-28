@@ -75,7 +75,7 @@ func NewAUMIDICIProfileChangedBlock(handler AUMIDICIProfileChangedBlock) (objc.I
 	if handler == nil {
 		return 0, func() {}
 	}
-	block := objc.NewBlock(func(b objc.Block, primitive uint32, extra0 uint32, extra1 *coremidi.MIDICIProfile, extra2 bool) {
+	block := objc.NewBlock(func(b objc.Block, primitive byte, extra0 byte, extra1 *coremidi.MIDICIProfile, extra2 bool) {
 		handler(primitive, extra0, extra1, extra2)
 	})
 	return objc.ID(block), func() { block.Release() }
@@ -194,7 +194,7 @@ func NewAUScheduleMIDIEventBlock(handler AUScheduleMIDIEventBlock) (objc.ID, fun
 	if handler == nil {
 		return 0, func() {}
 	}
-	block := objc.NewBlock(func(b objc.Block, primitive int, extra0 uint32, extra1 int, extra2 *uint8) {
+	block := objc.NewBlock(func(b objc.Block, primitive int64, extra0 byte, extra1 int, extra2 *uint8) {
 		handler(primitive, extra0, extra1, extra2)
 	})
 	return objc.ID(block), func() { block.Release() }
@@ -208,7 +208,7 @@ func NewAUScheduleParameterBlock(handler AUScheduleParameterBlock) (objc.ID, fun
 	if handler == nil {
 		return 0, func() {}
 	}
-	block := objc.NewBlock(func(b objc.Block, primitive int, extra0 uint32, extra1 uint64, extra2 float32) {
+	block := objc.NewBlock(func(b objc.Block, primitive int64, extra0 uint32, extra1 uint64, extra2 float32) {
 		handler(primitive, extra0, extra1, extra2)
 	})
 	return objc.ID(block), func() { block.Release() }
@@ -532,27 +532,6 @@ func NewStringVoidBlock(handler StringVoidHandler) (objc.ID, func()) {
 	return objc.ID(block), func() { block.Release() }
 }
 
-// Uint32Uint32MIDICIProfileBoolHandler handles completion with primitive and object results.
-type Uint32Uint32MIDICIProfileBoolHandler = func(uint32, uint32, *coremidi.MIDICIProfile, bool)
-
-// NewUint32Uint32MIDICIProfileBoolBlock wraps a Go [Uint32Uint32MIDICIProfileBoolHandler] as an Objective-C block.
-// The caller must defer the returned cleanup function.
-func NewUint32Uint32MIDICIProfileBoolBlock(handler Uint32Uint32MIDICIProfileBoolHandler) (objc.ID, func()) {
-	if handler == nil {
-		return 0, func() {}
-	}
-	block := objc.NewBlock(func(b objc.Block, primitive uint32, extra0 uint32, extra1ID objc.ID, extra2 bool) {
-		var extra1 *coremidi.MIDICIProfile
-		if extra1ID != 0 {
-			objc.Send[objc.ID](extra1ID, objc.Sel("retain"))
-			v := coremidi.MIDICIProfileFromID(extra1ID)
-			extra1 = &v
-		}
-		handler(primitive, extra0, extra1, extra2)
-	})
-	return objc.ID(block), func() { block.Release() }
-}
-
 // Uint64Float32Handler handles A block called after the value of a parameter has changed.
 //
 // Used by:
@@ -570,6 +549,27 @@ func NewUint64Float32Block(handler Uint64Float32Handler) (objc.ID, func()) {
 	}
 	block := objc.NewBlock(func(b objc.Block, primitive uint64, extra0 float32) {
 		handler(primitive, extra0)
+	})
+	return objc.ID(block), func() { block.Release() }
+}
+
+// Uint8Uint8MIDICIProfileBoolHandler handles completion with primitive and object results.
+type Uint8Uint8MIDICIProfileBoolHandler = func(uint8, uint8, *coremidi.MIDICIProfile, bool)
+
+// NewUint8Uint8MIDICIProfileBoolBlock wraps a Go [Uint8Uint8MIDICIProfileBoolHandler] as an Objective-C block.
+// The caller must defer the returned cleanup function.
+func NewUint8Uint8MIDICIProfileBoolBlock(handler Uint8Uint8MIDICIProfileBoolHandler) (objc.ID, func()) {
+	if handler == nil {
+		return 0, func() {}
+	}
+	block := objc.NewBlock(func(b objc.Block, primitive uint8, extra0 uint8, extra1ID objc.ID, extra2 bool) {
+		var extra1 *coremidi.MIDICIProfile
+		if extra1ID != 0 {
+			objc.Send[objc.ID](extra1ID, objc.Sel("retain"))
+			v := coremidi.MIDICIProfileFromID(extra1ID)
+			extra1 = &v
+		}
+		handler(primitive, extra0, extra1, extra2)
 	})
 	return objc.ID(block), func() { block.Release() }
 }

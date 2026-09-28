@@ -86,23 +86,51 @@ func NewMPSImageMultiply() MPSImageMultiply {
 	return rv
 }
 
+// Deprecated: Use [NewMPSImageMultiply] instead.
+//
+//go:fix inline
+func NewImageMultiply() MPSImageMultiply {
+	return NewMPSImageMultiply()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
-func NewImageMultiplyWithCoder(aDecoder foundation.INSCoder) MPSImageMultiply {
+func NewMPSImageMultiplyWithCoder(aDecoder foundation.INSCoder) MPSImageMultiply {
 	instance := getMPSImageMultiplyClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), aDecoder)
 	return MPSImageMultiplyFromID(rv)
 }
 
+// Deprecated: Use [NewMPSImageMultiplyWithCoder] instead.
+//
+//go:fix inline
+func NewImageMultiplyWithCoder(aDecoder foundation.INSCoder) MPSImageMultiply {
+	return NewMPSImageMultiplyWithCoder(aDecoder)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSBinaryImageKernel/init(coder:device:)
-func NewImageMultiplyWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSImageMultiply {
+func NewMPSImageMultiplyWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSImageMultiply {
 	instance := getMPSImageMultiplyClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:device:"), aDecoder, device)
 	return MPSImageMultiplyFromID(rv)
 }
 
+// Deprecated: Use [NewMPSImageMultiplyWithCoderDevice] instead.
+//
+//go:fix inline
+func NewImageMultiplyWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSImageMultiply {
+	return NewMPSImageMultiplyWithCoderDevice(aDecoder, device)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSImageMultiply/init(device:)
-func NewImageMultiplyWithDevice(device metal.MTLDevice) MPSImageMultiply {
+func NewMPSImageMultiplyWithDevice(device metal.MTLDevice) MPSImageMultiply {
 	instance := getMPSImageMultiplyClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:"), device)
 	return MPSImageMultiplyFromID(rv)
+}
+
+// Deprecated: Use [NewMPSImageMultiplyWithDevice] instead.
+//
+//go:fix inline
+func NewImageMultiplyWithDevice(device metal.MTLDevice) MPSImageMultiply {
+	return NewMPSImageMultiplyWithDevice(device)
 }

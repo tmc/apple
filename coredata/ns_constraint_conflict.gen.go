@@ -143,13 +143,27 @@ func NewNSConstraintConflict() NSConstraintConflict {
 	return rv
 }
 
+// Deprecated: Use [NewNSConstraintConflict] instead.
+//
+//go:fix inline
+func NewConstraintConflict() NSConstraintConflict {
+	return NewNSConstraintConflict()
+}
+
 // Initializes a constraint conflict.
 //
 // See: https://developer.apple.com/documentation/CoreData/NSConstraintConflict/init(constraint:database:databaseSnapshot:conflicting:conflictingSnapshots:)
-func NewConstraintConflictWithConstraintDatabaseObjectDatabaseSnapshotConflictingObjectsConflictingSnapshots(contraint []string, databaseObject INSManagedObject, databaseSnapshot foundation.INSDictionary, conflictingObjects []NSManagedObject, conflictingSnapshots foundation.INSArray) NSConstraintConflict {
+func NewNSConstraintConflictWithConstraintDatabaseObjectDatabaseSnapshotConflictingObjectsConflictingSnapshots(contraint []string, databaseObject INSManagedObject, databaseSnapshot foundation.INSDictionary, conflictingObjects []NSManagedObject, conflictingSnapshots foundation.INSArray) NSConstraintConflict {
 	instance := getNSConstraintConflictClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithConstraint:databaseObject:databaseSnapshot:conflictingObjects:conflictingSnapshots:"), objectivec.StringSliceToNSArray(contraint), databaseObject, databaseSnapshot, objectivec.IObjectSliceToNSArray(conflictingObjects), conflictingSnapshots)
 	return NSConstraintConflictFromID(rv)
+}
+
+// Deprecated: Use [NewNSConstraintConflictWithConstraintDatabaseObjectDatabaseSnapshotConflictingObjectsConflictingSnapshots] instead.
+//
+//go:fix inline
+func NewConstraintConflictWithConstraintDatabaseObjectDatabaseSnapshotConflictingObjectsConflictingSnapshots(contraint []string, databaseObject INSManagedObject, databaseSnapshot foundation.INSDictionary, conflictingObjects []NSManagedObject, conflictingSnapshots foundation.INSArray) NSConstraintConflict {
+	return NewNSConstraintConflictWithConstraintDatabaseObjectDatabaseSnapshotConflictingObjectsConflictingSnapshots(contraint, databaseObject, databaseSnapshot, conflictingObjects, conflictingSnapshots)
 }
 
 // Initializes a constraint conflict.

@@ -101,23 +101,51 @@ func NewMPSCNNLogSoftMax() MPSCNNLogSoftMax {
 	return rv
 }
 
+// Deprecated: Use [NewMPSCNNLogSoftMax] instead.
+//
+//go:fix inline
+func NewCNNLogSoftMax() MPSCNNLogSoftMax {
+	return NewMPSCNNLogSoftMax()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
-func NewCNNLogSoftMaxWithCoder(aDecoder foundation.INSCoder) MPSCNNLogSoftMax {
+func NewMPSCNNLogSoftMaxWithCoder(aDecoder foundation.INSCoder) MPSCNNLogSoftMax {
 	instance := getMPSCNNLogSoftMaxClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), aDecoder)
 	return MPSCNNLogSoftMaxFromID(rv)
 }
 
+// Deprecated: Use [NewMPSCNNLogSoftMaxWithCoder] instead.
+//
+//go:fix inline
+func NewCNNLogSoftMaxWithCoder(aDecoder foundation.INSCoder) MPSCNNLogSoftMax {
+	return NewMPSCNNLogSoftMaxWithCoder(aDecoder)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNKernel/init(coder:device:)
-func NewCNNLogSoftMaxWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNLogSoftMax {
+func NewMPSCNNLogSoftMaxWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNLogSoftMax {
 	instance := getMPSCNNLogSoftMaxClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:device:"), aDecoder, device)
 	return MPSCNNLogSoftMaxFromID(rv)
 }
 
+// Deprecated: Use [NewMPSCNNLogSoftMaxWithCoderDevice] instead.
+//
+//go:fix inline
+func NewCNNLogSoftMaxWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNLogSoftMax {
+	return NewMPSCNNLogSoftMaxWithCoderDevice(aDecoder, device)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNKernel/init(device:)
-func NewCNNLogSoftMaxWithDevice(device metal.MTLDevice) MPSCNNLogSoftMax {
+func NewMPSCNNLogSoftMaxWithDevice(device metal.MTLDevice) MPSCNNLogSoftMax {
 	instance := getMPSCNNLogSoftMaxClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:"), device)
 	return MPSCNNLogSoftMaxFromID(rv)
+}
+
+// Deprecated: Use [NewMPSCNNLogSoftMaxWithDevice] instead.
+//
+//go:fix inline
+func NewCNNLogSoftMaxWithDevice(device metal.MTLDevice) MPSCNNLogSoftMax {
+	return NewMPSCNNLogSoftMaxWithDevice(device)
 }

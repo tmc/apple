@@ -8,6 +8,7 @@ import (
 	"github.com/tmc/apple/applicationservices"
 	"github.com/tmc/apple/corefoundation"
 	"github.com/tmc/apple/kernel"
+	"github.com/tmc/apple/objc"
 )
 
 // See: https://developer.apple.com/documentation/iokit/ataoperationtype
@@ -196,7 +197,7 @@ type ColorSpecPtr = *applicationservices.ColorSpec
 type DASDModeParameterBlockDescriptor [8]byte
 
 // See: https://developer.apple.com/documentation/iokit/dclcallcommandproc
-type DCLCallCommandProc = *kernel.ID
+type DCLCallCommandProc = *objc.ID
 
 // See: https://developer.apple.com/documentation/iokit/dclcallcommandprocptr
 type DCLCallCommandProcPtr = *DCLCallCommandProc
@@ -3431,7 +3432,7 @@ type USBStatus = uint16
 type USBStatusPtr = *USBStatus
 
 // See: https://developer.apple.com/documentation/iokit/userexportdclcallcommandproc
-type UserExportDCLCallCommandProc = *kernel.ID
+type UserExportDCLCallCommandProc = *objc.ID
 
 // See: https://developer.apple.com/documentation/iokit/userexportdclcallproc
 // UserExportDCLCallProc is opaque storage with the size and alignment C gives UserExportDCLCallProc:

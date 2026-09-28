@@ -175,6 +175,13 @@ func NewNSAttributeDescription() NSAttributeDescription {
 	return rv
 }
 
+// Deprecated: Use [NewNSAttributeDescription] instead.
+//
+//go:fix inline
+func NewAttributeDescription() NSAttributeDescription {
+	return NewNSAttributeDescription()
+}
+
 // The class name that represents the attribute’s value.
 //
 // See: https://developer.apple.com/documentation/CoreData/NSAttributeDescription/attributeValueClassName

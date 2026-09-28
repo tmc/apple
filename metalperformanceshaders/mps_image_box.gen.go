@@ -129,25 +129,53 @@ func NewMPSImageBox() MPSImageBox {
 	return rv
 }
 
+// Deprecated: Use [NewMPSImageBox] instead.
+//
+//go:fix inline
+func NewImageBox() MPSImageBox {
+	return NewMPSImageBox()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
-func NewImageBoxWithCoder(aDecoder foundation.INSCoder) MPSImageBox {
+func NewMPSImageBoxWithCoder(aDecoder foundation.INSCoder) MPSImageBox {
 	instance := getMPSImageBoxClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), aDecoder)
 	return MPSImageBoxFromID(rv)
 }
 
+// Deprecated: Use [NewMPSImageBoxWithCoder] instead.
+//
+//go:fix inline
+func NewImageBoxWithCoder(aDecoder foundation.INSCoder) MPSImageBox {
+	return NewMPSImageBoxWithCoder(aDecoder)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSImageBox/init(coder:device:)
-func NewImageBoxWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSImageBox {
+func NewMPSImageBoxWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSImageBox {
 	instance := getMPSImageBoxClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:device:"), aDecoder, device)
 	return MPSImageBoxFromID(rv)
 }
 
+// Deprecated: Use [NewMPSImageBoxWithCoderDevice] instead.
+//
+//go:fix inline
+func NewImageBoxWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSImageBox {
+	return NewMPSImageBoxWithCoderDevice(aDecoder, device)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSUnaryImageKernel/init(device:)
-func NewImageBoxWithDevice(device metal.MTLDevice) MPSImageBox {
+func NewMPSImageBoxWithDevice(device metal.MTLDevice) MPSImageBox {
 	instance := getMPSImageBoxClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:"), device)
 	return MPSImageBoxFromID(rv)
+}
+
+// Deprecated: Use [NewMPSImageBoxWithDevice] instead.
+//
+//go:fix inline
+func NewImageBoxWithDevice(device metal.MTLDevice) MPSImageBox {
+	return NewMPSImageBoxWithDevice(device)
 }
 
 // Initializes a box filter.
@@ -163,10 +191,17 @@ func NewImageBoxWithDevice(device metal.MTLDevice) MPSImageBox {
 // An initialized box filter object.
 //
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSImageBox/init(device:kernelWidth:kernelHeight:)
-func NewImageBoxWithDeviceKernelWidthKernelHeight(device metal.MTLDevice, kernelWidth uint, kernelHeight uint) MPSImageBox {
+func NewMPSImageBoxWithDeviceKernelWidthKernelHeight(device metal.MTLDevice, kernelWidth uint, kernelHeight uint) MPSImageBox {
 	instance := getMPSImageBoxClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:kernelWidth:kernelHeight:"), device, kernelWidth, kernelHeight)
 	return MPSImageBoxFromID(rv)
+}
+
+// Deprecated: Use [NewMPSImageBoxWithDeviceKernelWidthKernelHeight] instead.
+//
+//go:fix inline
+func NewImageBoxWithDeviceKernelWidthKernelHeight(device metal.MTLDevice, kernelWidth uint, kernelHeight uint) MPSImageBox {
+	return NewMPSImageBoxWithDeviceKernelWidthKernelHeight(device, kernelWidth, kernelHeight)
 }
 
 // Initializes a box filter.

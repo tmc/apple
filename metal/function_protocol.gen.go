@@ -3,6 +3,8 @@
 package metal
 
 import (
+	"unsafe"
+
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
@@ -18,6 +20,11 @@ type MTLFunction interface {
 	//
 	// See: https://developer.apple.com/documentation/Metal/MTLFunction/makeArgumentEncoder(bufferIndex:)
 	NewArgumentEncoderWithBufferIndex(bufferIndex uint) MTLArgumentEncoder
+
+	// Creates an argument encoder and returns reflection information for an argument buffer that’s one of this function’s arguments
+	//
+	// See: https://developer.apple.com/documentation/Metal/MTLFunction/makeArgumentEncoder(bufferIndex:reflection:)
+	NewArgumentEncoderWithBufferIndexReflection(bufferIndex uint, reflection *MTLAutoreleasedArgument) MTLArgumentEncoder
 
 	// The device object that created the shader function.
 	//
@@ -106,6 +113,28 @@ func MTLFunctionObjectFromID(id objc.ID) MTLFunctionObject {
 // See: https://developer.apple.com/documentation/Metal/MTLFunction/makeArgumentEncoder(bufferIndex:)
 func (o MTLFunctionObject) NewArgumentEncoderWithBufferIndex(bufferIndex uint) MTLArgumentEncoder {
 	rv := objc.Send[objc.ID](o.ID, objc.Sel("newArgumentEncoderWithBufferIndex:"), bufferIndex)
+	return MTLArgumentEncoderObjectFromID(rv)
+}
+
+// Creates an argument encoder and returns reflection information for an
+// argument buffer that’s one of this function’s arguments
+//
+// bufferIndex: The index of an argument buffer in the function’s argument list. This
+// method fails if the specified index doesn’t correspond to an argument
+// buffer.
+//
+// reflection: A pointer that Metal populates with the function reflection data in the
+// argument buffer at `bufferIndex`.
+//
+// # Discussion
+//
+// Resources encoded into an argument buffer by the [MTLArgumentEncoder]
+// object need to match the structure of the argument buffer located at the
+// function’s specified buffer index.
+//
+// See: https://developer.apple.com/documentation/Metal/MTLFunction/makeArgumentEncoder(bufferIndex:reflection:)
+func (o MTLFunctionObject) NewArgumentEncoderWithBufferIndexReflection(bufferIndex uint, reflection *MTLAutoreleasedArgument) MTLArgumentEncoder {
+	rv := objc.Send[objc.ID](o.ID, objc.Sel("newArgumentEncoderWithBufferIndex:reflection:"), bufferIndex, unsafe.Pointer(reflection))
 	return MTLArgumentEncoderObjectFromID(rv)
 }
 

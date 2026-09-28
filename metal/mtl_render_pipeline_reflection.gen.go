@@ -68,6 +68,12 @@ func (mc MTLRenderPipelineReflectionClass) Alloc() MTLRenderPipelineReflection {
 //   - [MTLRenderPipelineReflection.TileBindings]: An array of binding instances, each of which represents a parameter of the pipeline state’s tile shader.
 //   - [MTLRenderPipelineReflection.VertexBindings]: An array of binding instances, each of which represents a parameter of the pipeline state’s vertex shader.
 //
+// # Deprecated
+//
+//   - [MTLRenderPipelineReflection.VertexArguments]: An array of argument instances, each of which represent a parameter of the pipeline state’s vertex shader.
+//   - [MTLRenderPipelineReflection.FragmentArguments]: An array of argument instances, each of which represent a parameter of the pipeline state’s fragment shader.
+//   - [MTLRenderPipelineReflection.TileArguments]: An array of argument instances, each of which represent a parameter of the pipeline state’s tile shader.
+//
 // See: https://developer.apple.com/documentation/Metal/MTLRenderPipelineReflection
 //
 // [Pipeline state creation]: https://developer.apple.com/documentation/Metal/pipeline-state-creation
@@ -95,6 +101,12 @@ func MTLRenderPipelineReflectionFromID(id objc.ID) MTLRenderPipelineReflection {
 //   - [IMTLRenderPipelineReflection.TileBindings]: An array of binding instances, each of which represents a parameter of the pipeline state’s tile shader.
 //   - [IMTLRenderPipelineReflection.VertexBindings]: An array of binding instances, each of which represents a parameter of the pipeline state’s vertex shader.
 //
+// # Deprecated
+//
+//   - [IMTLRenderPipelineReflection.VertexArguments]: An array of argument instances, each of which represent a parameter of the pipeline state’s vertex shader.
+//   - [IMTLRenderPipelineReflection.FragmentArguments]: An array of argument instances, each of which represent a parameter of the pipeline state’s fragment shader.
+//   - [IMTLRenderPipelineReflection.TileArguments]: An array of argument instances, each of which represent a parameter of the pipeline state’s tile shader.
+//
 // See: https://developer.apple.com/documentation/Metal/MTLRenderPipelineReflection
 type IMTLRenderPipelineReflection interface {
 	objectivec.IObject
@@ -111,6 +123,15 @@ type IMTLRenderPipelineReflection interface {
 	TileBindings() []objectivec.IObject
 	// An array of binding instances, each of which represents a parameter of the pipeline state’s vertex shader.
 	VertexBindings() []objectivec.IObject
+
+	// Topic: Deprecated
+
+	// An array of argument instances, each of which represent a parameter of the pipeline state’s vertex shader.
+	VertexArguments() []MTLArgument
+	// An array of argument instances, each of which represent a parameter of the pipeline state’s fragment shader.
+	FragmentArguments() []MTLArgument
+	// An array of argument instances, each of which represent a parameter of the pipeline state’s tile shader.
+	TileArguments() []MTLArgument
 }
 
 // Init initializes the instance.
@@ -130,6 +151,13 @@ func NewMTLRenderPipelineReflection() MTLRenderPipelineReflection {
 	class := getMTLRenderPipelineReflectionClass()
 	rv := objc.Send[MTLRenderPipelineReflection](objc.ID(class.class), objc.Sel("new"))
 	return rv
+}
+
+// Deprecated: Use [NewMTLRenderPipelineReflection] instead.
+//
+//go:fix inline
+func NewRenderPipelineReflection() MTLRenderPipelineReflection {
+	return NewMTLRenderPipelineReflection()
 }
 
 // An array of binding instances, each of which represents a parameter of the
@@ -209,5 +237,53 @@ func (r MTLRenderPipelineReflection) VertexBindings() []objectivec.IObject {
 	rv := objc.Send[[]objc.ID](r.ID, objc.Sel("vertexBindings"))
 	return objc.ConvertSlice(rv, func(id objc.ID) objectivec.IObject {
 		return objectivec.Object{ID: id}
+	})
+}
+
+// An array of argument instances, each of which represent a parameter of the
+// pipeline state’s vertex shader.
+//
+// # Discussion
+//
+// The [MTLArgument] elements in the array are in the same order as the vertex
+// shader’s declaration signature.
+//
+// See: https://developer.apple.com/documentation/Metal/MTLRenderPipelineReflection/vertexArguments
+func (r MTLRenderPipelineReflection) VertexArguments() []MTLArgument {
+	rv := objc.Send[[]objc.ID](r.ID, objc.Sel("vertexArguments"))
+	return objc.ConvertSlice(rv, func(id objc.ID) MTLArgument {
+		return MTLArgumentFromID(id)
+	})
+}
+
+// An array of argument instances, each of which represent a parameter of the
+// pipeline state’s fragment shader.
+//
+// # Discussion
+//
+// The [MTLArgument] elements in the array are in the same order as the
+// fragment shader’s declaration signature.
+//
+// See: https://developer.apple.com/documentation/Metal/MTLRenderPipelineReflection/fragmentArguments
+func (r MTLRenderPipelineReflection) FragmentArguments() []MTLArgument {
+	rv := objc.Send[[]objc.ID](r.ID, objc.Sel("fragmentArguments"))
+	return objc.ConvertSlice(rv, func(id objc.ID) MTLArgument {
+		return MTLArgumentFromID(id)
+	})
+}
+
+// An array of argument instances, each of which represent a parameter of the
+// pipeline state’s tile shader.
+//
+// # Discussion
+//
+// The [MTLArgument] elements in the array are in the same order as the tile
+// shader’s declaration signature.
+//
+// See: https://developer.apple.com/documentation/Metal/MTLRenderPipelineReflection/tileArguments
+func (r MTLRenderPipelineReflection) TileArguments() []MTLArgument {
+	rv := objc.Send[[]objc.ID](r.ID, objc.Sel("tileArguments"))
+	return objc.ConvertSlice(rv, func(id objc.ID) MTLArgument {
+		return MTLArgumentFromID(id)
 	})
 }

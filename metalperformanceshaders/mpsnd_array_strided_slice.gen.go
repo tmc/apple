@@ -45,7 +45,6 @@ func (mc MPSNDArrayStridedSliceClass) Alloc() MPSNDArrayStridedSlice {
 
 // # Instance Properties
 //
-//   - [MPSNDArrayStridedSlice.Strides]
 //   - [MPSNDArrayStridedSlice.SetStrides]
 //
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNDArrayStridedSlice
@@ -65,7 +64,6 @@ func MPSNDArrayStridedSliceFromID(id objc.ID) MPSNDArrayStridedSlice {
 //
 // # Instance Properties
 //
-//   - [IMPSNDArrayStridedSlice.Strides]
 //   - [IMPSNDArrayStridedSlice.SetStrides]
 //
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNDArrayStridedSlice
@@ -74,7 +72,6 @@ type IMPSNDArrayStridedSlice interface {
 
 	// Topic: Instance Properties
 
-	Strides() MPSNDArrayOffsets
 	SetStrides(value MPSNDArrayOffsets)
 }
 
@@ -97,39 +94,72 @@ func NewMPSNDArrayStridedSlice() MPSNDArrayStridedSlice {
 	return rv
 }
 
+// Deprecated: Use [NewMPSNDArrayStridedSlice] instead.
+//
+//go:fix inline
+func NewNDArrayStridedSlice() MPSNDArrayStridedSlice {
+	return NewMPSNDArrayStridedSlice()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
-func NewNDArrayStridedSliceWithCoder(aDecoder foundation.INSCoder) MPSNDArrayStridedSlice {
+func NewMPSNDArrayStridedSliceWithCoder(aDecoder foundation.INSCoder) MPSNDArrayStridedSlice {
 	instance := getMPSNDArrayStridedSliceClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), aDecoder)
 	return MPSNDArrayStridedSliceFromID(rv)
 }
 
+// Deprecated: Use [NewMPSNDArrayStridedSliceWithCoder] instead.
+//
+//go:fix inline
+func NewNDArrayStridedSliceWithCoder(aDecoder foundation.INSCoder) MPSNDArrayStridedSlice {
+	return NewMPSNDArrayStridedSliceWithCoder(aDecoder)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNDArrayUnaryKernel/init(coder:device:)
-func NewNDArrayStridedSliceWithCoderDevice(coder foundation.INSCoder, device metal.MTLDevice) MPSNDArrayStridedSlice {
+func NewMPSNDArrayStridedSliceWithCoderDevice(coder foundation.INSCoder, device metal.MTLDevice) MPSNDArrayStridedSlice {
 	instance := getMPSNDArrayStridedSliceClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:device:"), coder, device)
 	return MPSNDArrayStridedSliceFromID(rv)
 }
 
+// Deprecated: Use [NewMPSNDArrayStridedSliceWithCoderDevice] instead.
+//
+//go:fix inline
+func NewNDArrayStridedSliceWithCoderDevice(coder foundation.INSCoder, device metal.MTLDevice) MPSNDArrayStridedSlice {
+	return NewMPSNDArrayStridedSliceWithCoderDevice(coder, device)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNDArrayUnaryKernel/init(device:)
-func NewNDArrayStridedSliceWithDevice(device metal.MTLDevice) MPSNDArrayStridedSlice {
+func NewMPSNDArrayStridedSliceWithDevice(device metal.MTLDevice) MPSNDArrayStridedSlice {
 	instance := getMPSNDArrayStridedSliceClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:"), device)
 	return MPSNDArrayStridedSliceFromID(rv)
 }
 
+// Deprecated: Use [NewMPSNDArrayStridedSliceWithDevice] instead.
+//
+//go:fix inline
+func NewNDArrayStridedSliceWithDevice(device metal.MTLDevice) MPSNDArrayStridedSlice {
+	return NewMPSNDArrayStridedSliceWithDevice(device)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNDArrayMultiaryKernel/init(device:sourceCount:)
-func NewNDArrayStridedSliceWithDeviceSourceCount(device metal.MTLDevice, count uint) MPSNDArrayStridedSlice {
+func NewMPSNDArrayStridedSliceWithDeviceSourceCount(device metal.MTLDevice, count uint) MPSNDArrayStridedSlice {
 	instance := getMPSNDArrayStridedSliceClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:sourceCount:"), device, count)
 	return MPSNDArrayStridedSliceFromID(rv)
 }
 
-// See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNDArrayStridedSlice/strides
-func (n MPSNDArrayStridedSlice) Strides() MPSNDArrayOffsets {
-	rv := objc.Send[MPSNDArrayOffsets](n.ID, objc.Sel("strides"))
-	return MPSNDArrayOffsets(rv)
+// Deprecated: Use [NewMPSNDArrayStridedSliceWithDeviceSourceCount] instead.
+//
+//go:fix inline
+func NewNDArrayStridedSliceWithDeviceSourceCount(device metal.MTLDevice, count uint) MPSNDArrayStridedSlice {
+	return NewMPSNDArrayStridedSliceWithDeviceSourceCount(device, count)
 }
+
+// SetStrides sets the strides property. The superclass provides its getter.
+//
+// See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNDArrayStridedSlice/strides
 func (n MPSNDArrayStridedSlice) SetStrides(value MPSNDArrayOffsets) {
 	objc.Send[struct{}](n.ID, objc.Sel("setStrides:"), value)
 }

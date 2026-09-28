@@ -95,6 +95,13 @@ func NewMTLAccelerationStructurePassSampleBufferAttachmentDescriptorArray() MTLA
 	return rv
 }
 
+// Deprecated: Use [NewMTLAccelerationStructurePassSampleBufferAttachmentDescriptorArray] instead.
+//
+//go:fix inline
+func NewAccelerationStructurePassSampleBufferAttachmentDescriptorArray() MTLAccelerationStructurePassSampleBufferAttachmentDescriptorArray {
+	return NewMTLAccelerationStructurePassSampleBufferAttachmentDescriptorArray()
+}
+
 // See: https://developer.apple.com/documentation/Metal/MTLAccelerationStructurePassSampleBufferAttachmentDescriptorArray/subscript(_:)
 func (a MTLAccelerationStructurePassSampleBufferAttachmentDescriptorArray) ObjectAtIndexedSubscript(attachmentIndex uint) IMTLAccelerationStructurePassSampleBufferAttachmentDescriptor {
 	rv := objc.Send[objc.ID](a.ID, objc.Sel("objectAtIndexedSubscript:"), attachmentIndex)

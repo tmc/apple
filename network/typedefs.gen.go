@@ -258,7 +258,7 @@ type NWEthernetAddress = [6]uint8
 // NWEthernetChannelReceiveHandler is a handler that delivers inbound Ethernet frames.
 //
 // See: https://developer.apple.com/documentation/Network/nw_ethernet_channel_receive_handler_t
-type NWEthernetChannelReceiveHandler = func(objectivec.Object, uint32, *uint8, *uint8)
+type NWEthernetChannelReceiveHandler = func(objectivec.Object, uint16, *uint8, *uint8)
 
 // NWEthernetChannelSendCompletion is a handler that indicates when an Ethernet frame has been sent, or if an error was encountered.
 //
@@ -310,12 +310,12 @@ type NWFramerMessage = NWProtocolMetadata
 // NWFramerOutputHandler is a handler that notifies your protocol about a new outbound message.
 //
 // See: https://developer.apple.com/documentation/Network/nw_framer_output_handler_t
-type NWFramerOutputHandler = func(framer NWFramer, message NWProtocolMetadata, message_length uint32, is_complete bool)
+type NWFramerOutputHandler = func(framer NWFramer, message NWProtocolMetadata, message_length uint64, is_complete bool)
 
 // NWFramerParseCompletion is a handler that examines a range of data being sent or received.
 //
 // See: https://developer.apple.com/documentation/Network/nw_framer_parse_completion_t
-type NWFramerParseCompletion = func(buffer *uint8, buffer_length uint32, is_complete bool) uint64
+type NWFramerParseCompletion = func(buffer *uint8, buffer_length uint64, is_complete bool) uint64
 
 // NWFramerStartHandler is a handler that represents the entry point into your custom protocol.
 //
@@ -620,17 +620,17 @@ func NWResolverConfigFromID(id objc.ID) NWResolverConfig {
 // NWTXTRecordAccessBytes is a block that provides access to the raw bytes of a TXT record.
 //
 // See: https://developer.apple.com/documentation/Network/nw_txt_record_access_bytes_t
-type NWTXTRecordAccessBytes = func(*uint8, uint32) bool
+type NWTXTRecordAccessBytes = func(*uint8, uint64) bool
 
 // NWTXTRecordAccessKey is a block that returns a value in a TXT record dictionary.
 //
 // See: https://developer.apple.com/documentation/Network/nw_txt_record_access_key_t
-type NWTXTRecordAccessKey = func(string, NWTXTRecordFindKey, *uint8, uint32) bool
+type NWTXTRecordAccessKey = func(string, NWTXTRecordFindKey, *uint8, uint64) bool
 
 // NWTXTRecordApplier is a block that iterates over values and keys in a TXT record dictionary.
 //
 // See: https://developer.apple.com/documentation/Network/nw_txt_record_applier_t
-type NWTXTRecordApplier = func(string, NWTXTRecordFindKey, *uint8, uint32) bool
+type NWTXTRecordApplier = func(string, NWTXTRecordFindKey, *uint8, uint64) bool
 
 // NWTXTRecord is a dictionary representing a TXT record in a DNS packet.
 //

@@ -111,11 +111,25 @@ func NewMLKey() MLKey {
 	return rv
 }
 
+// Deprecated: Use [NewMLKey] instead.
+//
+//go:fix inline
+func NewKey() MLKey {
+	return NewMLKey()
+}
+
 // See: https://developer.apple.com/documentation/CoreML/MLKey/init(coder:)
-func NewKeyWithCoder(coder foundation.INSCoder) MLKey {
+func NewMLKeyWithCoder(coder foundation.INSCoder) MLKey {
 	instance := getMLKeyClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return MLKeyFromID(rv)
+}
+
+// Deprecated: Use [NewMLKeyWithCoder] instead.
+//
+//go:fix inline
+func NewKeyWithCoder(coder foundation.INSCoder) MLKey {
+	return NewMLKeyWithCoder(coder)
 }
 
 // See: https://developer.apple.com/documentation/CoreML/MLKey/init(coder:)

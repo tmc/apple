@@ -116,18 +116,39 @@ func NewMPSImageGaussianPyramid() MPSImageGaussianPyramid {
 	return rv
 }
 
+// Deprecated: Use [NewMPSImageGaussianPyramid] instead.
+//
+//go:fix inline
+func NewImageGaussianPyramid() MPSImageGaussianPyramid {
+	return NewMPSImageGaussianPyramid()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
-func NewImageGaussianPyramidWithCoder(aDecoder foundation.INSCoder) MPSImageGaussianPyramid {
+func NewMPSImageGaussianPyramidWithCoder(aDecoder foundation.INSCoder) MPSImageGaussianPyramid {
 	instance := getMPSImageGaussianPyramidClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), aDecoder)
 	return MPSImageGaussianPyramidFromID(rv)
 }
 
+// Deprecated: Use [NewMPSImageGaussianPyramidWithCoder] instead.
+//
+//go:fix inline
+func NewImageGaussianPyramidWithCoder(aDecoder foundation.INSCoder) MPSImageGaussianPyramid {
+	return NewMPSImageGaussianPyramidWithCoder(aDecoder)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSImagePyramid/init(coder:device:)
-func NewImageGaussianPyramidWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSImageGaussianPyramid {
+func NewMPSImageGaussianPyramidWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSImageGaussianPyramid {
 	instance := getMPSImageGaussianPyramidClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:device:"), aDecoder, device)
 	return MPSImageGaussianPyramidFromID(rv)
+}
+
+// Deprecated: Use [NewMPSImageGaussianPyramidWithCoderDevice] instead.
+//
+//go:fix inline
+func NewImageGaussianPyramidWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSImageGaussianPyramid {
+	return NewMPSImageGaussianPyramidWithCoderDevice(aDecoder, device)
 }
 
 // Initializes a downwards 5-tap image pyramid with the default filter kernel
@@ -145,10 +166,17 @@ func NewImageGaussianPyramidWithCoderDevice(aDecoder foundation.INSCoder, device
 // 1/16]^T`, with itself.
 //
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSImagePyramid/init(device:)
-func NewImageGaussianPyramidWithDevice(device metal.MTLDevice) MPSImageGaussianPyramid {
+func NewMPSImageGaussianPyramidWithDevice(device metal.MTLDevice) MPSImageGaussianPyramid {
 	instance := getMPSImageGaussianPyramidClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:"), device)
 	return MPSImageGaussianPyramidFromID(rv)
+}
+
+// Deprecated: Use [NewMPSImageGaussianPyramidWithDevice] instead.
+//
+//go:fix inline
+func NewImageGaussianPyramidWithDevice(device metal.MTLDevice) MPSImageGaussianPyramid {
+	return NewMPSImageGaussianPyramidWithDevice(device)
 }
 
 // Initialize a downwards 5-tap image pyramid with a central weight parameter
@@ -165,10 +193,17 @@ func NewImageGaussianPyramidWithDevice(device metal.MTLDevice) MPSImageGaussianP
 // A valid [MPSImagePyramid] object or `nil`, if failure.
 //
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSImagePyramid/init(device:centerWeight:)
-func NewImageGaussianPyramidWithDeviceCenterWeight(device metal.MTLDevice, centerWeight float32) MPSImageGaussianPyramid {
+func NewMPSImageGaussianPyramidWithDeviceCenterWeight(device metal.MTLDevice, centerWeight float32) MPSImageGaussianPyramid {
 	instance := getMPSImageGaussianPyramidClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:centerWeight:"), device, centerWeight)
 	return MPSImageGaussianPyramidFromID(rv)
+}
+
+// Deprecated: Use [NewMPSImageGaussianPyramidWithDeviceCenterWeight] instead.
+//
+//go:fix inline
+func NewImageGaussianPyramidWithDeviceCenterWeight(device metal.MTLDevice, centerWeight float32) MPSImageGaussianPyramid {
+	return NewMPSImageGaussianPyramidWithDeviceCenterWeight(device, centerWeight)
 }
 
 // Initialize a downwards n-tap image pyramid with a custom filter kernel and
@@ -188,8 +223,15 @@ func NewImageGaussianPyramidWithDeviceCenterWeight(device metal.MTLDevice, cente
 // A valid [MPSImagePyramid] object or `nil`, if failure.
 //
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSImagePyramid/init(device:kernelWidth:kernelHeight:weights:)
-func NewImageGaussianPyramidWithDeviceKernelWidthKernelHeightWeights(device metal.MTLDevice, kernelWidth uint, kernelHeight uint, kernelWeights *float32) MPSImageGaussianPyramid {
+func NewMPSImageGaussianPyramidWithDeviceKernelWidthKernelHeightWeights(device metal.MTLDevice, kernelWidth uint, kernelHeight uint, kernelWeights *float32) MPSImageGaussianPyramid {
 	instance := getMPSImageGaussianPyramidClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:kernelWidth:kernelHeight:weights:"), device, kernelWidth, kernelHeight, kernelWeights)
 	return MPSImageGaussianPyramidFromID(rv)
+}
+
+// Deprecated: Use [NewMPSImageGaussianPyramidWithDeviceKernelWidthKernelHeightWeights] instead.
+//
+//go:fix inline
+func NewImageGaussianPyramidWithDeviceKernelWidthKernelHeightWeights(device metal.MTLDevice, kernelWidth uint, kernelHeight uint, kernelWeights *float32) MPSImageGaussianPyramid {
+	return NewMPSImageGaussianPyramidWithDeviceKernelWidthKernelHeightWeights(device, kernelWidth, kernelHeight, kernelWeights)
 }

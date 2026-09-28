@@ -134,25 +134,53 @@ func NewMPSCNNArithmeticGradient() MPSCNNArithmeticGradient {
 	return rv
 }
 
+// Deprecated: Use [NewMPSCNNArithmeticGradient] instead.
+//
+//go:fix inline
+func NewCNNArithmeticGradient() MPSCNNArithmeticGradient {
+	return NewMPSCNNArithmeticGradient()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
-func NewCNNArithmeticGradientWithCoder(aDecoder foundation.INSCoder) MPSCNNArithmeticGradient {
+func NewMPSCNNArithmeticGradientWithCoder(aDecoder foundation.INSCoder) MPSCNNArithmeticGradient {
 	instance := getMPSCNNArithmeticGradientClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), aDecoder)
 	return MPSCNNArithmeticGradientFromID(rv)
 }
 
+// Deprecated: Use [NewMPSCNNArithmeticGradientWithCoder] instead.
+//
+//go:fix inline
+func NewCNNArithmeticGradientWithCoder(aDecoder foundation.INSCoder) MPSCNNArithmeticGradient {
+	return NewMPSCNNArithmeticGradientWithCoder(aDecoder)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNGradientKernel/init(coder:device:)
-func NewCNNArithmeticGradientWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNArithmeticGradient {
+func NewMPSCNNArithmeticGradientWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNArithmeticGradient {
 	instance := getMPSCNNArithmeticGradientClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:device:"), aDecoder, device)
 	return MPSCNNArithmeticGradientFromID(rv)
 }
 
+// Deprecated: Use [NewMPSCNNArithmeticGradientWithCoderDevice] instead.
+//
+//go:fix inline
+func NewCNNArithmeticGradientWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNArithmeticGradient {
+	return NewMPSCNNArithmeticGradientWithCoderDevice(aDecoder, device)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNGradientKernel/init(device:)
-func NewCNNArithmeticGradientWithDevice(device metal.MTLDevice) MPSCNNArithmeticGradient {
+func NewMPSCNNArithmeticGradientWithDevice(device metal.MTLDevice) MPSCNNArithmeticGradient {
 	instance := getMPSCNNArithmeticGradientClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:"), device)
 	return MPSCNNArithmeticGradientFromID(rv)
+}
+
+// Deprecated: Use [NewMPSCNNArithmeticGradientWithDevice] instead.
+//
+//go:fix inline
+func NewCNNArithmeticGradientWithDevice(device metal.MTLDevice) MPSCNNArithmeticGradient {
+	return NewMPSCNNArithmeticGradientWithDevice(device)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNArithmeticGradient/bias

@@ -111,6 +111,13 @@ func NewMLModelStructureNeuralNetworkLayer() MLModelStructureNeuralNetworkLayer 
 	return rv
 }
 
+// Deprecated: Use [NewMLModelStructureNeuralNetworkLayer] instead.
+//
+//go:fix inline
+func NewModelStructureNeuralNetworkLayer() MLModelStructureNeuralNetworkLayer {
+	return NewMLModelStructureNeuralNetworkLayer()
+}
+
 // The input names.
 //
 // See: https://developer.apple.com/documentation/CoreML/MLModelStructureNeuralNetworkLayer/inputNames

@@ -5,6 +5,7 @@ package corebluetooth
 import (
 	"sync"
 
+	"github.com/tmc/apple/corefoundation"
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
@@ -126,6 +127,22 @@ func NewCBUUID() CBUUID {
 	class := getCBUUIDClass()
 	rv := objc.Send[CBUUID](objc.ID(class.class), objc.Sel("new"))
 	return rv
+}
+
+// Creates a Core Bluetooth UUID object from a Core Foundation UUID object.
+//
+// theUUID: A UUID represented by a [CFUUID] object.
+//
+// # Return Value
+//
+// A new [CBUUID] object for the specified UUID.
+//
+// See: https://developer.apple.com/documentation/CoreBluetooth/CBUUID/init(cfuuid:)
+//
+// [CFUUID]: https://developer.apple.com/documentation/CoreFoundation/CFUUID
+func NewCBUUIDWithCFUUID(theUUID corefoundation.CFUUID) CBUUID {
+	rv := objc.Send[objc.ID](objc.ID(getCBUUIDClass().class), objc.Sel("UUIDWithCFUUID:"), theUUID)
+	return CBUUIDFromID(rv)
 }
 
 // Creates a Core Bluetooth UUID object from a 16-, 32-, or 128-bit UUID data

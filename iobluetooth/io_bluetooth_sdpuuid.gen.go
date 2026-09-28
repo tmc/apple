@@ -7,7 +7,6 @@ import (
 
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
-	"github.com/tmc/apple/objectivec"
 )
 
 // The class instance for the [IOBluetoothSDPUUID] class.
@@ -110,9 +109,9 @@ type IIOBluetoothSDPUUID interface {
 
 	// Topic: Instance Methods
 
-	ClassForArchiver() objectivec.Class
-	ClassForCoder() objectivec.Class
-	ClassForPortCoder() objectivec.Class
+	ClassForArchiver() objc.Class
+	ClassForCoder() objc.Class
+	ClassForPortCoder() objc.Class
 	// Returns an IOBluetoothSDPUUID object matching the target UUID, but with the given number of bytes.
 	GetUUIDWithLength(newLength uint32) IIOBluetoothSDPUUID
 	// Compares the target IOBluetoothSDPUUID object with the given otherUUID object.
@@ -138,6 +137,13 @@ func NewIOBluetoothSDPUUID() IOBluetoothSDPUUID {
 	return rv
 }
 
+// Deprecated: Use [NewIOBluetoothSDPUUID] instead.
+//
+//go:fix inline
+func NewBluetoothSDPUUID() IOBluetoothSDPUUID {
+	return NewIOBluetoothSDPUUID()
+}
+
 // Creates a new IOBluetoothSDPUUID object with the given bytes of the given
 // length.
 //
@@ -154,9 +160,16 @@ func NewIOBluetoothSDPUUID() IOBluetoothSDPUUID {
 // If the length is invalid for a UUID, nil is returned.
 //
 // See: https://developer.apple.com/documentation/IOBluetooth/IOBluetoothSDPUUID/init(bytes:length:)
-func NewBluetoothSDPUUIDUuidWithBytesLength(bytes []byte) IOBluetoothSDPUUID {
+func NewIOBluetoothSDPUUIDUuidWithBytesLength(bytes []byte) IOBluetoothSDPUUID {
 	rv := objc.Send[objc.ID](objc.ID(getIOBluetoothSDPUUIDClass().class), objc.Sel("uuidWithBytes:length:"), objc.BytesPointer(bytes), uint32(len(bytes)))
 	return IOBluetoothSDPUUIDFromID(rv)
+}
+
+// Deprecated: Use [NewIOBluetoothSDPUUIDUuidWithBytesLength] instead.
+//
+//go:fix inline
+func NewBluetoothSDPUUIDUuidWithBytesLength(bytes []byte) IOBluetoothSDPUUID {
+	return NewIOBluetoothSDPUUIDUuidWithBytesLength(bytes)
 }
 
 // Creates a new IOBluetoothSDPUUID object from the given NSData.
@@ -172,9 +185,16 @@ func NewBluetoothSDPUUIDUuidWithBytesLength(bytes []byte) IOBluetoothSDPUUID {
 // If the length of the NSData is invalid for a UUID, nil is returned.
 //
 // See: https://developer.apple.com/documentation/IOBluetooth/IOBluetoothSDPUUID/init(data:)
-func NewBluetoothSDPUUIDUuidWithData(data foundation.NSData) IOBluetoothSDPUUID {
+func NewIOBluetoothSDPUUIDUuidWithData(data foundation.NSData) IOBluetoothSDPUUID {
 	rv := objc.Send[objc.ID](objc.ID(getIOBluetoothSDPUUIDClass().class), objc.Sel("uuidWithData:"), data)
 	return IOBluetoothSDPUUIDFromID(rv)
+}
+
+// Deprecated: Use [NewIOBluetoothSDPUUIDUuidWithData] instead.
+//
+//go:fix inline
+func NewBluetoothSDPUUIDUuidWithData(data foundation.NSData) IOBluetoothSDPUUID {
+	return NewIOBluetoothSDPUUIDUuidWithData(data)
 }
 
 // Initializes a new 16-bit IOBluetoothSDPUUID with the given UUID16
@@ -186,10 +206,17 @@ func NewBluetoothSDPUUIDUuidWithData(data foundation.NSData) IOBluetoothSDPUUID 
 // Returns self.
 //
 // See: https://developer.apple.com/documentation/IOBluetooth/IOBluetoothSDPUUID/init(uuid16:)
-func NewBluetoothSDPUUIDWithUUID16(uuid16 BluetoothSDPUUID16) IOBluetoothSDPUUID {
+func NewIOBluetoothSDPUUIDWithUUID16(uuid16 BluetoothSDPUUID16) IOBluetoothSDPUUID {
 	instance := getIOBluetoothSDPUUIDClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithUUID16:"), uuid16)
 	return IOBluetoothSDPUUIDFromID(rv)
+}
+
+// Deprecated: Use [NewIOBluetoothSDPUUIDWithUUID16] instead.
+//
+//go:fix inline
+func NewBluetoothSDPUUIDWithUUID16(uuid16 BluetoothSDPUUID16) IOBluetoothSDPUUID {
+	return NewIOBluetoothSDPUUIDWithUUID16(uuid16)
 }
 
 // Creates a new 32-bit IOBluetoothSDPUUID with the given UUID32
@@ -201,10 +228,17 @@ func NewBluetoothSDPUUIDWithUUID16(uuid16 BluetoothSDPUUID16) IOBluetoothSDPUUID
 // Returns self.
 //
 // See: https://developer.apple.com/documentation/IOBluetooth/IOBluetoothSDPUUID/init(uuid32:)
-func NewBluetoothSDPUUIDWithUUID32(uuid32 BluetoothSDPUUID32) IOBluetoothSDPUUID {
+func NewIOBluetoothSDPUUIDWithUUID32(uuid32 BluetoothSDPUUID32) IOBluetoothSDPUUID {
 	instance := getIOBluetoothSDPUUIDClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithUUID32:"), uuid32)
 	return IOBluetoothSDPUUIDFromID(rv)
+}
+
+// Deprecated: Use [NewIOBluetoothSDPUUIDWithUUID32] instead.
+//
+//go:fix inline
+func NewBluetoothSDPUUIDWithUUID32(uuid32 BluetoothSDPUUID32) IOBluetoothSDPUUID {
+	return NewIOBluetoothSDPUUIDWithUUID32(uuid32)
 }
 
 // Initializes a new 16-bit IOBluetoothSDPUUID with the given UUID16
@@ -236,21 +270,21 @@ func (b IOBluetoothSDPUUID) InitWithUUID32(uuid32 BluetoothSDPUUID32) IOBluetoot
 }
 
 // See: https://developer.apple.com/documentation/IOBluetooth/IOBluetoothSDPUUID/classForArchiver()
-func (b IOBluetoothSDPUUID) ClassForArchiver() objectivec.Class {
-	rv := objc.Send[objectivec.Class](b.ID, objc.Sel("classForArchiver"))
-	return objectivec.Class(rv)
+func (b IOBluetoothSDPUUID) ClassForArchiver() objc.Class {
+	rv := objc.Send[objc.Class](b.ID, objc.Sel("classForArchiver"))
+	return rv
 }
 
 // See: https://developer.apple.com/documentation/IOBluetooth/IOBluetoothSDPUUID/classForCoder()
-func (b IOBluetoothSDPUUID) ClassForCoder() objectivec.Class {
-	rv := objc.Send[objectivec.Class](b.ID, objc.Sel("classForCoder"))
-	return objectivec.Class(rv)
+func (b IOBluetoothSDPUUID) ClassForCoder() objc.Class {
+	rv := objc.Send[objc.Class](b.ID, objc.Sel("classForCoder"))
+	return rv
 }
 
 // See: https://developer.apple.com/documentation/IOBluetooth/IOBluetoothSDPUUID/classForPortCoder()
-func (b IOBluetoothSDPUUID) ClassForPortCoder() objectivec.Class {
-	rv := objc.Send[objectivec.Class](b.ID, objc.Sel("classForPortCoder"))
-	return objectivec.Class(rv)
+func (b IOBluetoothSDPUUID) ClassForPortCoder() objc.Class {
+	rv := objc.Send[objc.Class](b.ID, objc.Sel("classForPortCoder"))
+	return rv
 }
 
 // Returns an IOBluetoothSDPUUID object matching the target UUID, but with the

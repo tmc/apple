@@ -132,45 +132,45 @@ func (e KCMIOAVCDeviceType) String() string {
 	}
 }
 
-type KCMIOBlackLevelControlClassID uint32
+type KCMIOBlackLevelControlClassIDConstants uint32
 
 const (
-	KCMIOBacklightCompensationControlClassID KCMIOBlackLevelControlClassID = 'b'<<24 | 'k'<<16 | 'l'<<8 | 't' // 'bklt'
-	KCMIOBlackLevelControlClassIDValue       KCMIOBlackLevelControlClassID = 'b'<<24 | 'k'<<16 | 'l'<<8 | 'v' // 'bklv'
-	KCMIOBrightnessControlClassID            KCMIOBlackLevelControlClassID = 'b'<<24 | 'r'<<16 | 'i'<<8 | 't' // 'brit'
-	KCMIOContrastControlClassID              KCMIOBlackLevelControlClassID = 'c'<<24 | 't'<<16 | 's'<<8 | 't' // 'ctst'
-	KCMIOExposureControlClassID              KCMIOBlackLevelControlClassID = 'x'<<24 | 'p'<<16 | 's'<<8 | 'r' // 'xpsr'
-	KCMIOFocusControlClassID                 KCMIOBlackLevelControlClassID = 'f'<<24 | 'c'<<16 | 'u'<<8 | 's' // 'fcus'
-	KCMIOGainControlClassID                  KCMIOBlackLevelControlClassID = 'g'<<24 | 'a'<<16 | 'i'<<8 | 'n' // 'gain'
-	KCMIOGammaControlClassID                 KCMIOBlackLevelControlClassID = 'g'<<24 | 'm'<<16 | 'm'<<8 | 'a' // 'gmma'
-	KCMIOHueControlClassID                   KCMIOBlackLevelControlClassID = 'h'<<24 | 'u'<<16 | 'e'<<8 | ' ' // 'hue '
-	KCMIOIrisControlClassID                  KCMIOBlackLevelControlClassID = 'i'<<24 | 'r'<<16 | 'i'<<8 | 's' // 'iris'
-	KCMIONoiseReductionControlClassID        KCMIOBlackLevelControlClassID = 's'<<24 | '2'<<16 | 'n'<<8 | 'r' // 's2nr'
-	KCMIOOpticalFilterClassID                KCMIOBlackLevelControlClassID = 'o'<<24 | 'p'<<16 | 'f'<<8 | 't' // 'opft'
-	KCMIOPanControlClassID                   KCMIOBlackLevelControlClassID = 'p'<<24 | 'a'<<16 | 'n'<<8 | ' ' // 'pan '
-	KCMIOPanTiltAbsoluteControlClassID       KCMIOBlackLevelControlClassID = 'p'<<24 | 't'<<16 | 'a'<<8 | 'b' // 'ptab'
-	KCMIOPanTiltRelativeControlClassID       KCMIOBlackLevelControlClassID = 'p'<<24 | 't'<<16 | 'r'<<8 | 'l' // 'ptrl'
-	KCMIOPowerLineFrequencyControlClassID    KCMIOBlackLevelControlClassID = 'p'<<24 | 'w'<<16 | 'f'<<8 | 'q' // 'pwfq'
-	KCMIORollAbsoluteControlClassID          KCMIOBlackLevelControlClassID = 'r'<<24 | 'o'<<16 | 'l'<<8 | 'a' // 'rola'
-	KCMIOSaturationControlClassID            KCMIOBlackLevelControlClassID = 's'<<24 | 'a'<<16 | 't'<<8 | 'u' // 'satu'
-	KCMIOSharpnessControlClassID             KCMIOBlackLevelControlClassID = 's'<<24 | 'h'<<16 | 'r'<<8 | 'p' // 'shrp'
-	KCMIOShutterControlClassID               KCMIOBlackLevelControlClassID = 's'<<24 | 'h'<<16 | 't'<<8 | 'r' // 'shtr'
-	KCMIOTemperatureControlClassID           KCMIOBlackLevelControlClassID = 't'<<24 | 'e'<<16 | 'm'<<8 | 'p' // 'temp'
-	KCMIOTiltControlClassID                  KCMIOBlackLevelControlClassID = 't'<<24 | 'i'<<16 | 'l'<<8 | 't' // 'tilt'
-	KCMIOWhiteBalanceControlClassID          KCMIOBlackLevelControlClassID = 'w'<<24 | 'h'<<16 | 'b'<<8 | 'l' // 'whbl'
-	KCMIOWhiteBalanceUControlClassID         KCMIOBlackLevelControlClassID = 'w'<<24 | 'h'<<16 | 'b'<<8 | 'u' // 'whbu'
-	KCMIOWhiteBalanceVControlClassID         KCMIOBlackLevelControlClassID = 'w'<<24 | 'h'<<16 | 'b'<<8 | 'v' // 'whbv'
-	KCMIOWhiteLevelControlClassID            KCMIOBlackLevelControlClassID = 'w'<<24 | 'h'<<16 | 'l'<<8 | 'v' // 'whlv'
-	KCMIOZoomControlClassID                  KCMIOBlackLevelControlClassID = 'z'<<24 | 'o'<<16 | 'o'<<8 | 'm' // 'zoom'
-	KCMIOZoomRelativeControlClassID          KCMIOBlackLevelControlClassID = 'z'<<24 | 'o'<<16 | 'm'<<8 | 'r' // 'zomr'
+	KCMIOBacklightCompensationControlClassID KCMIOBlackLevelControlClassIDConstants = 'b'<<24 | 'k'<<16 | 'l'<<8 | 't' // 'bklt'
+	KCMIOBlackLevelControlClassID            KCMIOBlackLevelControlClassIDConstants = 'b'<<24 | 'k'<<16 | 'l'<<8 | 'v' // 'bklv'
+	KCMIOBrightnessControlClassID            KCMIOBlackLevelControlClassIDConstants = 'b'<<24 | 'r'<<16 | 'i'<<8 | 't' // 'brit'
+	KCMIOContrastControlClassID              KCMIOBlackLevelControlClassIDConstants = 'c'<<24 | 't'<<16 | 's'<<8 | 't' // 'ctst'
+	KCMIOExposureControlClassID              KCMIOBlackLevelControlClassIDConstants = 'x'<<24 | 'p'<<16 | 's'<<8 | 'r' // 'xpsr'
+	KCMIOFocusControlClassID                 KCMIOBlackLevelControlClassIDConstants = 'f'<<24 | 'c'<<16 | 'u'<<8 | 's' // 'fcus'
+	KCMIOGainControlClassID                  KCMIOBlackLevelControlClassIDConstants = 'g'<<24 | 'a'<<16 | 'i'<<8 | 'n' // 'gain'
+	KCMIOGammaControlClassID                 KCMIOBlackLevelControlClassIDConstants = 'g'<<24 | 'm'<<16 | 'm'<<8 | 'a' // 'gmma'
+	KCMIOHueControlClassID                   KCMIOBlackLevelControlClassIDConstants = 'h'<<24 | 'u'<<16 | 'e'<<8 | ' ' // 'hue '
+	KCMIOIrisControlClassID                  KCMIOBlackLevelControlClassIDConstants = 'i'<<24 | 'r'<<16 | 'i'<<8 | 's' // 'iris'
+	KCMIONoiseReductionControlClassID        KCMIOBlackLevelControlClassIDConstants = 's'<<24 | '2'<<16 | 'n'<<8 | 'r' // 's2nr'
+	KCMIOOpticalFilterClassID                KCMIOBlackLevelControlClassIDConstants = 'o'<<24 | 'p'<<16 | 'f'<<8 | 't' // 'opft'
+	KCMIOPanControlClassID                   KCMIOBlackLevelControlClassIDConstants = 'p'<<24 | 'a'<<16 | 'n'<<8 | ' ' // 'pan '
+	KCMIOPanTiltAbsoluteControlClassID       KCMIOBlackLevelControlClassIDConstants = 'p'<<24 | 't'<<16 | 'a'<<8 | 'b' // 'ptab'
+	KCMIOPanTiltRelativeControlClassID       KCMIOBlackLevelControlClassIDConstants = 'p'<<24 | 't'<<16 | 'r'<<8 | 'l' // 'ptrl'
+	KCMIOPowerLineFrequencyControlClassID    KCMIOBlackLevelControlClassIDConstants = 'p'<<24 | 'w'<<16 | 'f'<<8 | 'q' // 'pwfq'
+	KCMIORollAbsoluteControlClassID          KCMIOBlackLevelControlClassIDConstants = 'r'<<24 | 'o'<<16 | 'l'<<8 | 'a' // 'rola'
+	KCMIOSaturationControlClassID            KCMIOBlackLevelControlClassIDConstants = 's'<<24 | 'a'<<16 | 't'<<8 | 'u' // 'satu'
+	KCMIOSharpnessControlClassID             KCMIOBlackLevelControlClassIDConstants = 's'<<24 | 'h'<<16 | 'r'<<8 | 'p' // 'shrp'
+	KCMIOShutterControlClassID               KCMIOBlackLevelControlClassIDConstants = 's'<<24 | 'h'<<16 | 't'<<8 | 'r' // 'shtr'
+	KCMIOTemperatureControlClassID           KCMIOBlackLevelControlClassIDConstants = 't'<<24 | 'e'<<16 | 'm'<<8 | 'p' // 'temp'
+	KCMIOTiltControlClassID                  KCMIOBlackLevelControlClassIDConstants = 't'<<24 | 'i'<<16 | 'l'<<8 | 't' // 'tilt'
+	KCMIOWhiteBalanceControlClassID          KCMIOBlackLevelControlClassIDConstants = 'w'<<24 | 'h'<<16 | 'b'<<8 | 'l' // 'whbl'
+	KCMIOWhiteBalanceUControlClassID         KCMIOBlackLevelControlClassIDConstants = 'w'<<24 | 'h'<<16 | 'b'<<8 | 'u' // 'whbu'
+	KCMIOWhiteBalanceVControlClassID         KCMIOBlackLevelControlClassIDConstants = 'w'<<24 | 'h'<<16 | 'b'<<8 | 'v' // 'whbv'
+	KCMIOWhiteLevelControlClassID            KCMIOBlackLevelControlClassIDConstants = 'w'<<24 | 'h'<<16 | 'l'<<8 | 'v' // 'whlv'
+	KCMIOZoomControlClassID                  KCMIOBlackLevelControlClassIDConstants = 'z'<<24 | 'o'<<16 | 'o'<<8 | 'm' // 'zoom'
+	KCMIOZoomRelativeControlClassID          KCMIOBlackLevelControlClassIDConstants = 'z'<<24 | 'o'<<16 | 'm'<<8 | 'r' // 'zomr'
 )
 
-func (e KCMIOBlackLevelControlClassID) String() string {
+func (e KCMIOBlackLevelControlClassIDConstants) String() string {
 	switch e {
 	case KCMIOBacklightCompensationControlClassID:
 		return "KCMIOBacklightCompensationControlClassID"
-	case KCMIOBlackLevelControlClassIDValue:
-		return "KCMIOBlackLevelControlClassIDValue"
+	case KCMIOBlackLevelControlClassID:
+		return "KCMIOBlackLevelControlClassID"
 	case KCMIOBrightnessControlClassID:
 		return "KCMIOBrightnessControlClassID"
 	case KCMIOContrastControlClassID:
@@ -224,7 +224,7 @@ func (e KCMIOBlackLevelControlClassID) String() string {
 	case KCMIOZoomRelativeControlClassID:
 		return "KCMIOZoomRelativeControlClassID"
 	default:
-		return fmt.Sprintf("KCMIOBlackLevelControlClassID(%d)", e)
+		return fmt.Sprintf("KCMIOBlackLevelControlClassIDConstants(%d)", e)
 	}
 }
 
@@ -243,27 +243,27 @@ func (e KCMIOBooleanControlProperty) String() string {
 	}
 }
 
-type KCMIOControlClassID uint32
+type KCMIOControlClassIDConstants uint32
 
 const (
-	KCMIOBooleanControlClassID  KCMIOControlClassID = 't'<<24 | 'o'<<16 | 'g'<<8 | 'l' // 'togl'
-	KCMIOControlClassIDValue    KCMIOControlClassID = 'a'<<24 | 'c'<<16 | 't'<<8 | 'l' // 'actl'
-	KCMIOFeatureControlClassID  KCMIOControlClassID = 'f'<<24 | 't'<<16 | 'c'<<8 | 't' // 'ftct'
-	KCMIOSelectorControlClassID KCMIOControlClassID = 's'<<24 | 'l'<<16 | 'c'<<8 | 't' // 'slct'
+	KCMIOBooleanControlClassID  KCMIOControlClassIDConstants = 't'<<24 | 'o'<<16 | 'g'<<8 | 'l' // 'togl'
+	KCMIOControlClassID         KCMIOControlClassIDConstants = 'a'<<24 | 'c'<<16 | 't'<<8 | 'l' // 'actl'
+	KCMIOFeatureControlClassID  KCMIOControlClassIDConstants = 'f'<<24 | 't'<<16 | 'c'<<8 | 't' // 'ftct'
+	KCMIOSelectorControlClassID KCMIOControlClassIDConstants = 's'<<24 | 'l'<<16 | 'c'<<8 | 't' // 'slct'
 )
 
-func (e KCMIOControlClassID) String() string {
+func (e KCMIOControlClassIDConstants) String() string {
 	switch e {
 	case KCMIOBooleanControlClassID:
 		return "KCMIOBooleanControlClassID"
-	case KCMIOControlClassIDValue:
-		return "KCMIOControlClassIDValue"
+	case KCMIOControlClassID:
+		return "KCMIOControlClassID"
 	case KCMIOFeatureControlClassID:
 		return "KCMIOFeatureControlClassID"
 	case KCMIOSelectorControlClassID:
 		return "KCMIOSelectorControlClassID"
 	default:
-		return fmt.Sprintf("KCMIOControlClassID(%d)", e)
+		return fmt.Sprintf("KCMIOControlClassIDConstants(%d)", e)
 	}
 }
 
@@ -826,26 +826,26 @@ func (e KCMIOFeatureControlProperty) String() string {
 	}
 }
 
-type KCMIOHardwareNoError uint32
+type KCMIOHardwareNoErrorConstants uint32
 
 const (
-	KCMIODevicePermissionsError            KCMIOHardwareNoError = '!'<<24 | 'h'<<16 | 'o'<<8 | 'g' // '!hog'
-	KCMIODeviceUnsupportedFormatError      KCMIOHardwareNoError = '!'<<24 | 'd'<<16 | 'a'<<8 | 't' // '!dat'
-	KCMIOHardwareBadDeviceError            KCMIOHardwareNoError = '!'<<24 | 'd'<<16 | 'e'<<8 | 'v' // '!dev'
-	KCMIOHardwareBadObjectError            KCMIOHardwareNoError = '!'<<24 | 'o'<<16 | 'b'<<8 | 'j' // '!obj'
-	KCMIOHardwareBadPropertySizeError      KCMIOHardwareNoError = '!'<<24 | 's'<<16 | 'i'<<8 | 'z' // '!siz'
-	KCMIOHardwareBadStreamError            KCMIOHardwareNoError = '!'<<24 | 's'<<16 | 't'<<8 | 'r' // '!str'
-	KCMIOHardwareIllegalOperationError     KCMIOHardwareNoError = 'n'<<24 | 'o'<<16 | 'p'<<8 | 'e' // 'nope'
-	KCMIOHardwareNoErrorValue              KCMIOHardwareNoError = 0
-	KCMIOHardwareNotRunningError           KCMIOHardwareNoError = 's'<<24 | 't'<<16 | 'o'<<8 | 'p' // 'stop'
-	KCMIOHardwareNotStoppedError           KCMIOHardwareNoError = 'r'<<24 | 'u'<<16 | 'n'<<8 | ' ' // 'run '
-	KCMIOHardwareSuspendedBySystemError    KCMIOHardwareNoError = 'd'<<24 | 'e'<<16 | 'n'<<8 | 'y' // 'deny'
-	KCMIOHardwareUnknownPropertyError      KCMIOHardwareNoError = 'w'<<24 | 'h'<<16 | 'o'<<8 | '?' // 'who?'
-	KCMIOHardwareUnspecifiedError          KCMIOHardwareNoError = 'w'<<24 | 'h'<<16 | 'a'<<8 | 't' // 'what'
-	KCMIOHardwareUnsupportedOperationError KCMIOHardwareNoError = 'u'<<24 | 'n'<<16 | 'o'<<8 | 'p' // 'unop'
+	KCMIODevicePermissionsError            KCMIOHardwareNoErrorConstants = '!'<<24 | 'h'<<16 | 'o'<<8 | 'g' // '!hog'
+	KCMIODeviceUnsupportedFormatError      KCMIOHardwareNoErrorConstants = '!'<<24 | 'd'<<16 | 'a'<<8 | 't' // '!dat'
+	KCMIOHardwareBadDeviceError            KCMIOHardwareNoErrorConstants = '!'<<24 | 'd'<<16 | 'e'<<8 | 'v' // '!dev'
+	KCMIOHardwareBadObjectError            KCMIOHardwareNoErrorConstants = '!'<<24 | 'o'<<16 | 'b'<<8 | 'j' // '!obj'
+	KCMIOHardwareBadPropertySizeError      KCMIOHardwareNoErrorConstants = '!'<<24 | 's'<<16 | 'i'<<8 | 'z' // '!siz'
+	KCMIOHardwareBadStreamError            KCMIOHardwareNoErrorConstants = '!'<<24 | 's'<<16 | 't'<<8 | 'r' // '!str'
+	KCMIOHardwareIllegalOperationError     KCMIOHardwareNoErrorConstants = 'n'<<24 | 'o'<<16 | 'p'<<8 | 'e' // 'nope'
+	KCMIOHardwareNoError                   KCMIOHardwareNoErrorConstants = 0
+	KCMIOHardwareNotRunningError           KCMIOHardwareNoErrorConstants = 's'<<24 | 't'<<16 | 'o'<<8 | 'p' // 'stop'
+	KCMIOHardwareNotStoppedError           KCMIOHardwareNoErrorConstants = 'r'<<24 | 'u'<<16 | 'n'<<8 | ' ' // 'run '
+	KCMIOHardwareSuspendedBySystemError    KCMIOHardwareNoErrorConstants = 'd'<<24 | 'e'<<16 | 'n'<<8 | 'y' // 'deny'
+	KCMIOHardwareUnknownPropertyError      KCMIOHardwareNoErrorConstants = 'w'<<24 | 'h'<<16 | 'o'<<8 | '?' // 'who?'
+	KCMIOHardwareUnspecifiedError          KCMIOHardwareNoErrorConstants = 'w'<<24 | 'h'<<16 | 'a'<<8 | 't' // 'what'
+	KCMIOHardwareUnsupportedOperationError KCMIOHardwareNoErrorConstants = 'u'<<24 | 'n'<<16 | 'o'<<8 | 'p' // 'unop'
 )
 
-func (e KCMIOHardwareNoError) String() string {
+func (e KCMIOHardwareNoErrorConstants) String() string {
 	switch e {
 	case KCMIODevicePermissionsError:
 		return "KCMIODevicePermissionsError"
@@ -861,8 +861,8 @@ func (e KCMIOHardwareNoError) String() string {
 		return "KCMIOHardwareBadStreamError"
 	case KCMIOHardwareIllegalOperationError:
 		return "KCMIOHardwareIllegalOperationError"
-	case KCMIOHardwareNoErrorValue:
-		return "KCMIOHardwareNoErrorValue"
+	case KCMIOHardwareNoError:
+		return "KCMIOHardwareNoError"
 	case KCMIOHardwareNotRunningError:
 		return "KCMIOHardwareNotRunningError"
 	case KCMIOHardwareNotStoppedError:
@@ -876,7 +876,7 @@ func (e KCMIOHardwareNoError) String() string {
 	case KCMIOHardwareUnsupportedOperationError:
 		return "KCMIOHardwareUnsupportedOperationError"
 	default:
-		return fmt.Sprintf("KCMIOHardwareNoError(%d)", e)
+		return fmt.Sprintf("KCMIOHardwareNoErrorConstants(%d)", e)
 	}
 }
 
@@ -935,21 +935,21 @@ func (e KCMIOHardwareProperty) String() string {
 	}
 }
 
-type KCMIOJackControlClassID uint32
+type KCMIOJackControlClassIDConstants uint32
 
 const (
-	KCMIODirectionControlClassID KCMIOJackControlClassID = 'd'<<24 | 'i'<<16 | 'r'<<8 | 'e' // 'dire'
-	KCMIOJackControlClassIDValue KCMIOJackControlClassID = 'j'<<24 | 'a'<<16 | 'c'<<8 | 'k' // 'jack'
+	KCMIODirectionControlClassID KCMIOJackControlClassIDConstants = 'd'<<24 | 'i'<<16 | 'r'<<8 | 'e' // 'dire'
+	KCMIOJackControlClassID      KCMIOJackControlClassIDConstants = 'j'<<24 | 'a'<<16 | 'c'<<8 | 'k' // 'jack'
 )
 
-func (e KCMIOJackControlClassID) String() string {
+func (e KCMIOJackControlClassIDConstants) String() string {
 	switch e {
 	case KCMIODirectionControlClassID:
 		return "KCMIODirectionControlClassID"
-	case KCMIOJackControlClassIDValue:
-		return "KCMIOJackControlClassIDValue"
+	case KCMIOJackControlClassID:
+		return "KCMIOJackControlClassID"
 	default:
-		return fmt.Sprintf("KCMIOJackControlClassID(%d)", e)
+		return fmt.Sprintf("KCMIOJackControlClassIDConstants(%d)", e)
 	}
 }
 
@@ -980,26 +980,26 @@ func (e KCMIOObject) String() string {
 	}
 }
 
-type KCMIOObjectPropertyClass uint32
+type KCMIOObjectPropertyClassConstants uint32
 
 const (
-	KCMIOObjectPropertyClassValue          KCMIOObjectPropertyClass = 'c'<<24 | 'l'<<16 | 'a'<<8 | 's' // 'clas'
-	KCMIOObjectPropertyCreator             KCMIOObjectPropertyClass = 'o'<<24 | 'p'<<16 | 'l'<<8 | 'g' // 'oplg'
-	KCMIOObjectPropertyElementCategoryName KCMIOObjectPropertyClass = 'l'<<24 | 'c'<<16 | 'c'<<8 | 'n' // 'lccn'
-	KCMIOObjectPropertyElementName         KCMIOObjectPropertyClass = 'l'<<24 | 'c'<<16 | 'h'<<8 | 'n' // 'lchn'
-	KCMIOObjectPropertyElementNumberName   KCMIOObjectPropertyClass = 'l'<<24 | 'c'<<16 | 'n'<<8 | 'n' // 'lcnn'
-	KCMIOObjectPropertyListenerAdded       KCMIOObjectPropertyClass = 'l'<<24 | 'i'<<16 | 's'<<8 | 'a' // 'lisa'
-	KCMIOObjectPropertyListenerRemoved     KCMIOObjectPropertyClass = 'l'<<24 | 'i'<<16 | 's'<<8 | 'r' // 'lisr'
-	KCMIOObjectPropertyManufacturer        KCMIOObjectPropertyClass = 'l'<<24 | 'm'<<16 | 'a'<<8 | 'k' // 'lmak'
-	KCMIOObjectPropertyName                KCMIOObjectPropertyClass = 'l'<<24 | 'n'<<16 | 'a'<<8 | 'm' // 'lnam'
-	KCMIOObjectPropertyOwnedObjects        KCMIOObjectPropertyClass = 'o'<<24 | 'w'<<16 | 'n'<<8 | 'd' // 'ownd'
-	KCMIOObjectPropertyOwner               KCMIOObjectPropertyClass = 's'<<24 | 't'<<16 | 'd'<<8 | 'v' // 'stdv'
+	KCMIOObjectPropertyClass               KCMIOObjectPropertyClassConstants = 'c'<<24 | 'l'<<16 | 'a'<<8 | 's' // 'clas'
+	KCMIOObjectPropertyCreator             KCMIOObjectPropertyClassConstants = 'o'<<24 | 'p'<<16 | 'l'<<8 | 'g' // 'oplg'
+	KCMIOObjectPropertyElementCategoryName KCMIOObjectPropertyClassConstants = 'l'<<24 | 'c'<<16 | 'c'<<8 | 'n' // 'lccn'
+	KCMIOObjectPropertyElementName         KCMIOObjectPropertyClassConstants = 'l'<<24 | 'c'<<16 | 'h'<<8 | 'n' // 'lchn'
+	KCMIOObjectPropertyElementNumberName   KCMIOObjectPropertyClassConstants = 'l'<<24 | 'c'<<16 | 'n'<<8 | 'n' // 'lcnn'
+	KCMIOObjectPropertyListenerAdded       KCMIOObjectPropertyClassConstants = 'l'<<24 | 'i'<<16 | 's'<<8 | 'a' // 'lisa'
+	KCMIOObjectPropertyListenerRemoved     KCMIOObjectPropertyClassConstants = 'l'<<24 | 'i'<<16 | 's'<<8 | 'r' // 'lisr'
+	KCMIOObjectPropertyManufacturer        KCMIOObjectPropertyClassConstants = 'l'<<24 | 'm'<<16 | 'a'<<8 | 'k' // 'lmak'
+	KCMIOObjectPropertyName                KCMIOObjectPropertyClassConstants = 'l'<<24 | 'n'<<16 | 'a'<<8 | 'm' // 'lnam'
+	KCMIOObjectPropertyOwnedObjects        KCMIOObjectPropertyClassConstants = 'o'<<24 | 'w'<<16 | 'n'<<8 | 'd' // 'ownd'
+	KCMIOObjectPropertyOwner               KCMIOObjectPropertyClassConstants = 's'<<24 | 't'<<16 | 'd'<<8 | 'v' // 'stdv'
 )
 
-func (e KCMIOObjectPropertyClass) String() string {
+func (e KCMIOObjectPropertyClassConstants) String() string {
 	switch e {
-	case KCMIOObjectPropertyClassValue:
-		return "KCMIOObjectPropertyClassValue"
+	case KCMIOObjectPropertyClass:
+		return "KCMIOObjectPropertyClass"
 	case KCMIOObjectPropertyCreator:
 		return "KCMIOObjectPropertyCreator"
 	case KCMIOObjectPropertyElementCategoryName:
@@ -1021,26 +1021,26 @@ func (e KCMIOObjectPropertyClass) String() string {
 	case KCMIOObjectPropertyOwner:
 		return "KCMIOObjectPropertyOwner"
 	default:
-		return fmt.Sprintf("KCMIOObjectPropertyClass(%d)", e)
+		return fmt.Sprintf("KCMIOObjectPropertyClassConstants(%d)", e)
 	}
 }
 
-type KCMIOObjectPropertySelectorWildcard uint32
+type KCMIOObjectPropertySelectorWildcardConstants uint32
 
 const (
-	KCMIOObjectPropertyElementWildcard       KCMIOObjectPropertySelectorWildcard = 0xffffffff
-	KCMIOObjectPropertyScopeWildcard         KCMIOObjectPropertySelectorWildcard = '*'<<24 | '*'<<16 | '*'<<8 | '*' // '****'
-	KCMIOObjectPropertySelectorWildcardValue KCMIOObjectPropertySelectorWildcard = '*'<<24 | '*'<<16 | '*'<<8 | '*' // '****'
+	KCMIOObjectPropertyElementWildcard  KCMIOObjectPropertySelectorWildcardConstants = 0xffffffff
+	KCMIOObjectPropertyScopeWildcard    KCMIOObjectPropertySelectorWildcardConstants = '*'<<24 | '*'<<16 | '*'<<8 | '*' // '****'
+	KCMIOObjectPropertySelectorWildcard KCMIOObjectPropertySelectorWildcardConstants = '*'<<24 | '*'<<16 | '*'<<8 | '*' // '****'
 )
 
-func (e KCMIOObjectPropertySelectorWildcard) String() string {
+func (e KCMIOObjectPropertySelectorWildcardConstants) String() string {
 	switch e {
 	case KCMIOObjectPropertyElementWildcard:
 		return "KCMIOObjectPropertyElementWildcard"
 	case KCMIOObjectPropertyScopeWildcard:
 		return "KCMIOObjectPropertyScopeWildcard"
 	default:
-		return fmt.Sprintf("KCMIOObjectPropertySelectorWildcard(%d)", e)
+		return fmt.Sprintf("KCMIOObjectPropertySelectorWildcardConstants(%d)", e)
 	}
 }
 
@@ -1336,20 +1336,20 @@ func (e KCMIOStreamProperty) String() string {
 	}
 }
 
-type KCMIOSystemObjectClassID uint32
+type KCMIOSystemObjectClassIDConstants uint32
 
 const (
-	KCMIOObjectSystemObject       KCMIOSystemObjectClassID = 1
-	KCMIOSystemObjectClassIDValue KCMIOSystemObjectClassID = 'a'<<24 | 's'<<16 | 'y'<<8 | 's' // 'asys'
+	KCMIOObjectSystemObject  KCMIOSystemObjectClassIDConstants = 1
+	KCMIOSystemObjectClassID KCMIOSystemObjectClassIDConstants = 'a'<<24 | 's'<<16 | 'y'<<8 | 's' // 'asys'
 )
 
-func (e KCMIOSystemObjectClassID) String() string {
+func (e KCMIOSystemObjectClassIDConstants) String() string {
 	switch e {
 	case KCMIOObjectSystemObject:
 		return "KCMIOObjectSystemObject"
-	case KCMIOSystemObjectClassIDValue:
-		return "KCMIOSystemObjectClassIDValue"
+	case KCMIOSystemObjectClassID:
+		return "KCMIOSystemObjectClassID"
 	default:
-		return fmt.Sprintf("KCMIOSystemObjectClassID(%d)", e)
+		return fmt.Sprintf("KCMIOSystemObjectClassIDConstants(%d)", e)
 	}
 }

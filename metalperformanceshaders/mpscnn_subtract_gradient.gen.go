@@ -98,32 +98,67 @@ func NewMPSCNNSubtractGradient() MPSCNNSubtractGradient {
 	return rv
 }
 
+// Deprecated: Use [NewMPSCNNSubtractGradient] instead.
+//
+//go:fix inline
+func NewCNNSubtractGradient() MPSCNNSubtractGradient {
+	return NewMPSCNNSubtractGradient()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
-func NewCNNSubtractGradientWithCoder(aDecoder foundation.INSCoder) MPSCNNSubtractGradient {
+func NewMPSCNNSubtractGradientWithCoder(aDecoder foundation.INSCoder) MPSCNNSubtractGradient {
 	instance := getMPSCNNSubtractGradientClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), aDecoder)
 	return MPSCNNSubtractGradientFromID(rv)
 }
 
+// Deprecated: Use [NewMPSCNNSubtractGradientWithCoder] instead.
+//
+//go:fix inline
+func NewCNNSubtractGradientWithCoder(aDecoder foundation.INSCoder) MPSCNNSubtractGradient {
+	return NewMPSCNNSubtractGradientWithCoder(aDecoder)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNGradientKernel/init(coder:device:)
-func NewCNNSubtractGradientWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNSubtractGradient {
+func NewMPSCNNSubtractGradientWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNSubtractGradient {
 	instance := getMPSCNNSubtractGradientClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:device:"), aDecoder, device)
 	return MPSCNNSubtractGradientFromID(rv)
 }
 
+// Deprecated: Use [NewMPSCNNSubtractGradientWithCoderDevice] instead.
+//
+//go:fix inline
+func NewCNNSubtractGradientWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNSubtractGradient {
+	return NewMPSCNNSubtractGradientWithCoderDevice(aDecoder, device)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNGradientKernel/init(device:)
-func NewCNNSubtractGradientWithDevice(device metal.MTLDevice) MPSCNNSubtractGradient {
+func NewMPSCNNSubtractGradientWithDevice(device metal.MTLDevice) MPSCNNSubtractGradient {
 	instance := getMPSCNNSubtractGradientClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:"), device)
 	return MPSCNNSubtractGradientFromID(rv)
 }
 
+// Deprecated: Use [NewMPSCNNSubtractGradientWithDevice] instead.
+//
+//go:fix inline
+func NewCNNSubtractGradientWithDevice(device metal.MTLDevice) MPSCNNSubtractGradient {
+	return NewMPSCNNSubtractGradientWithDevice(device)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNSubtractGradient/init(device:isSecondarySourceFilter:)
-func NewCNNSubtractGradientWithDeviceIsSecondarySourceFilter(device metal.MTLDevice, isSecondarySourceFilter bool) MPSCNNSubtractGradient {
+func NewMPSCNNSubtractGradientWithDeviceIsSecondarySourceFilter(device metal.MTLDevice, isSecondarySourceFilter bool) MPSCNNSubtractGradient {
 	instance := getMPSCNNSubtractGradientClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:isSecondarySourceFilter:"), device, isSecondarySourceFilter)
 	return MPSCNNSubtractGradientFromID(rv)
+}
+
+// Deprecated: Use [NewMPSCNNSubtractGradientWithDeviceIsSecondarySourceFilter] instead.
+//
+//go:fix inline
+func NewCNNSubtractGradientWithDeviceIsSecondarySourceFilter(device metal.MTLDevice, isSecondarySourceFilter bool) MPSCNNSubtractGradient {
+	return NewMPSCNNSubtractGradientWithDeviceIsSecondarySourceFilter(device, isSecondarySourceFilter)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNSubtractGradient/init(device:isSecondarySourceFilter:)

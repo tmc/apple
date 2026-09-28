@@ -141,13 +141,27 @@ func NewCARemoteLayerClient() CARemoteLayerClient {
 	return rv
 }
 
+// Deprecated: Use [NewCARemoteLayerClient] instead.
+//
+//go:fix inline
+func NewRemoteLayerClient() CARemoteLayerClient {
+	return NewCARemoteLayerClient()
+}
+
 // Creates a layer client from a server port.
 //
 // See: https://developer.apple.com/documentation/QuartzCore/CARemoteLayerClient/init(serverPort:)
-func NewRemoteLayerClientWithServerPort(port uint32) CARemoteLayerClient {
+func NewCARemoteLayerClientWithServerPort(port uint32) CARemoteLayerClient {
 	instance := getCARemoteLayerClientClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithServerPort:"), port)
 	return CARemoteLayerClientFromID(rv)
+}
+
+// Deprecated: Use [NewCARemoteLayerClientWithServerPort] instead.
+//
+//go:fix inline
+func NewRemoteLayerClientWithServerPort(port uint32) CARemoteLayerClient {
+	return NewCARemoteLayerClientWithServerPort(port)
 }
 
 // Creates a layer client from a server port.

@@ -127,6 +127,13 @@ func NewMPSNNNeuronDescriptor() MPSNNNeuronDescriptor {
 	return rv
 }
 
+// Deprecated: Use [NewMPSNNNeuronDescriptor] instead.
+//
+//go:fix inline
+func NewNeuronDescriptor() MPSNNNeuronDescriptor {
+	return NewMPSNNNeuronDescriptor()
+}
+
 func (n MPSNNNeuronDescriptor) EncodeWithCoder(coder foundation.INSCoder) {
 	objc.Send[objc.ID](n.ID, objc.Sel("encodeWithCoder:"), coder)
 }

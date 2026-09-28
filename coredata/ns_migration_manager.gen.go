@@ -231,6 +231,13 @@ func NewNSMigrationManager() NSMigrationManager {
 	return rv
 }
 
+// Deprecated: Use [NewNSMigrationManager] instead.
+//
+//go:fix inline
+func NewMigrationManager() NSMigrationManager {
+	return NewNSMigrationManager()
+}
+
 // Initializes a migration manager instance with given source and destination
 // models.
 //
@@ -258,10 +265,17 @@ func NewNSMigrationManager() NSMigrationManager {
 // migration manager they are immutable and cannot be altered.
 //
 // See: https://developer.apple.com/documentation/CoreData/NSMigrationManager/init(sourceModel:destinationModel:)
-func NewMigrationManagerWithSourceModelDestinationModel(sourceModel INSManagedObjectModel, destinationModel INSManagedObjectModel) NSMigrationManager {
+func NewNSMigrationManagerWithSourceModelDestinationModel(sourceModel INSManagedObjectModel, destinationModel INSManagedObjectModel) NSMigrationManager {
 	instance := getNSMigrationManagerClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithSourceModel:destinationModel:"), sourceModel, destinationModel)
 	return NSMigrationManagerFromID(rv)
+}
+
+// Deprecated: Use [NewNSMigrationManagerWithSourceModelDestinationModel] instead.
+//
+//go:fix inline
+func NewMigrationManagerWithSourceModelDestinationModel(sourceModel INSManagedObjectModel, destinationModel INSManagedObjectModel) NSMigrationManager {
+	return NewNSMigrationManagerWithSourceModelDestinationModel(sourceModel, destinationModel)
 }
 
 // Initializes a migration manager instance with given source and destination

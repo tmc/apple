@@ -88,23 +88,51 @@ func NewMPSNNReduceColumnMax() MPSNNReduceColumnMax {
 	return rv
 }
 
+// Deprecated: Use [NewMPSNNReduceColumnMax] instead.
+//
+//go:fix inline
+func NewReduceColumnMax() MPSNNReduceColumnMax {
+	return NewMPSNNReduceColumnMax()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
-func NewReduceColumnMaxWithCoder(aDecoder foundation.INSCoder) MPSNNReduceColumnMax {
+func NewMPSNNReduceColumnMaxWithCoder(aDecoder foundation.INSCoder) MPSNNReduceColumnMax {
 	instance := getMPSNNReduceColumnMaxClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), aDecoder)
 	return MPSNNReduceColumnMaxFromID(rv)
 }
 
+// Deprecated: Use [NewMPSNNReduceColumnMaxWithCoder] instead.
+//
+//go:fix inline
+func NewReduceColumnMaxWithCoder(aDecoder foundation.INSCoder) MPSNNReduceColumnMax {
+	return NewMPSNNReduceColumnMaxWithCoder(aDecoder)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNReduceColumnMax/init(coder:device:)
-func NewReduceColumnMaxWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSNNReduceColumnMax {
+func NewMPSNNReduceColumnMaxWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSNNReduceColumnMax {
 	instance := getMPSNNReduceColumnMaxClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:device:"), aDecoder, device)
 	return MPSNNReduceColumnMaxFromID(rv)
 }
 
+// Deprecated: Use [NewMPSNNReduceColumnMaxWithCoderDevice] instead.
+//
+//go:fix inline
+func NewReduceColumnMaxWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSNNReduceColumnMax {
+	return NewMPSNNReduceColumnMaxWithCoderDevice(aDecoder, device)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNReduceColumnMax/init(device:)
-func NewReduceColumnMaxWithDevice(device metal.MTLDevice) MPSNNReduceColumnMax {
+func NewMPSNNReduceColumnMaxWithDevice(device metal.MTLDevice) MPSNNReduceColumnMax {
 	instance := getMPSNNReduceColumnMaxClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:"), device)
 	return MPSNNReduceColumnMaxFromID(rv)
+}
+
+// Deprecated: Use [NewMPSNNReduceColumnMaxWithDevice] instead.
+//
+//go:fix inline
+func NewReduceColumnMaxWithDevice(device metal.MTLDevice) MPSNNReduceColumnMax {
+	return NewMPSNNReduceColumnMaxWithDevice(device)
 }

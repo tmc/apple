@@ -608,6 +608,192 @@ var (
 )
 
 var (
+	// KCIActiveKeys is a key for the set of input keys available for use.
+	//
+	// Deprecated: Deprecated since macOS 11.0. Use new CIRAWFilter class instead.
+	//
+	// See: https://developer.apple.com/documentation/CoreImage/CIRAWFilterOption/activeKeys
+	KCIActiveKeys CIRAWFilterOption
+	// KCIInputAllowDraftModeKey is a key for allowing draft mode.
+	//
+	// Deprecated: Deprecated since macOS 11.0. Use new CIRAWFilter class instead.
+	//
+	// See: https://developer.apple.com/documentation/CoreImage/CIRAWFilterOption/allowDraftMode
+	KCIInputAllowDraftModeKey CIRAWFilterOption
+	// KCIInputBaselineExposureKey is the amount of baseline exposure applied.
+	//
+	// Deprecated: Deprecated since macOS 11.0. Use new CIRAWFilter class instead.
+	//
+	// See: https://developer.apple.com/documentation/CoreImage/CIRAWFilterOption/baselineExposure
+	KCIInputBaselineExposureKey CIRAWFilterOption
+	// KCIInputBoostKey is a key for the amount of boost to apply to an image.
+	//
+	// Deprecated: Deprecated since macOS 11.0. Use new CIRAWFilter class instead.
+	//
+	// See: https://developer.apple.com/documentation/CoreImage/CIRAWFilterOption/boostAmount
+	KCIInputBoostKey CIRAWFilterOption
+	// KCIInputBoostShadowAmountKey is a key for the amount to boost the shadow areas of the image.
+	//
+	// Deprecated: Deprecated since macOS 11.0. Use new CIRAWFilter class instead.
+	//
+	// See: https://developer.apple.com/documentation/CoreImage/CIRAWFilterOption/boostShadowAmount
+	KCIInputBoostShadowAmountKey CIRAWFilterOption
+	// KCIInputColorNoiseReductionAmountKey is a key for the amount of noise reduction to apply to color data in the image.
+	//
+	// Deprecated: Deprecated since macOS 11.0. Use new CIRAWFilter class instead.
+	//
+	// See: https://developer.apple.com/documentation/CoreImage/CIRAWFilterOption/colorNoiseReductionAmount
+	KCIInputColorNoiseReductionAmountKey CIRAWFilterOption
+	// KCIInputDecoderVersionKey is a key for the version number of the method to be used for decoding. A newly initialized object defaults to the newest available decoder version for the given image type. You can request an alternative, older version to maintain compatibility with older releases. Must be one of the values listed for the [supportedDecoderVersions] key, otherwise a `nil` output image is generated. The associated value must be an [NSNumber] object that specifies an integer value in range of `0` to the current decoder version. When you request a specific version of the decoder, Core Image produces an image that is visually the same across different versions of the operating system. Core Image, however, does not guarantee that the same bits are produced across different versions of the operating system. That’s because the rounding behavior of floating-point arithmetic can vary due to differences in compilers or hardware. Note that this option has no effect if the image used for initialization is not RAW.
+	//
+	// Deprecated: Deprecated since macOS 11.0. Use new CIRAWFilter class instead.
+	//
+	// See: https://developer.apple.com/documentation/CoreImage/CIRAWFilterOption/decoderVersion
+	KCIInputDecoderVersionKey CIRAWFilterOption
+	// KCIInputDisableGamutMapKey is whether or not to disable gamut mapping.
+	//
+	// Deprecated: Deprecated since macOS 11.0. Use new CIRAWFilter class instead.
+	//
+	// See: https://developer.apple.com/documentation/CoreImage/CIRAWFilterOption/disableGamutMap
+	KCIInputDisableGamutMapKey CIRAWFilterOption
+	// KCIInputEnableChromaticNoiseTrackingKey is a key for progressive chromatic noise tracking (based on ISO and exposure time).
+	//
+	// Deprecated: Deprecated since macOS 11.0. Use new CIRAWFilter class instead.
+	//
+	// See: https://developer.apple.com/documentation/CoreImage/CIRAWFilterOption/enableChromaticNoiseTracking
+	KCIInputEnableChromaticNoiseTrackingKey CIRAWFilterOption
+	//
+	// Deprecated: Deprecated since macOS 11.0. Use new CIRAWFilter class instead.
+	//
+	// See: https://developer.apple.com/documentation/CoreImage/CIRAWFilterOption/ciInputEnableEDRModeKey
+	KCIInputEnableEDRModeKey CIRAWFilterOption
+	// KCIInputEnableSharpeningKey is a key for the sharpening state.
+	//
+	// Deprecated: Deprecated since macOS 11.0. Use new CIRAWFilter class instead.
+	//
+	// See: https://developer.apple.com/documentation/CoreImage/CIRAWFilterOption/enableSharpening
+	KCIInputEnableSharpeningKey CIRAWFilterOption
+	// KCIInputEnableVendorLensCorrectionKey is a key for whether to automatically correct for image distortion from known lenses.
+	//
+	// Deprecated: Deprecated since macOS 11.0. Use new CIRAWFilter class instead.
+	//
+	// See: https://developer.apple.com/documentation/CoreImage/CIRAWFilterOption/enableVendorLensCorrection
+	KCIInputEnableVendorLensCorrectionKey CIRAWFilterOption
+	// KCIInputIgnoreImageOrientationKey is a key for specifying whether to ignore the image orientation.
+	//
+	// Deprecated: Deprecated since macOS 11.0. Use new CIRAWFilter class instead.
+	//
+	// See: https://developer.apple.com/documentation/CoreImage/CIRAWFilterOption/ignoreImageOrientation
+	KCIInputIgnoreImageOrientationKey CIRAWFilterOption
+	// KCIInputImageOrientationKey is a key for the image orientation.
+	//
+	// Deprecated: Deprecated since macOS 11.0. Use new CIRAWFilter class instead.
+	//
+	// See: https://developer.apple.com/documentation/CoreImage/CIRAWFilterOption/imageOrientation
+	KCIInputImageOrientationKey CIRAWFilterOption
+	// KCIInputLinearSpaceFilter is a key for the filter to apply to the image while it is temporarily in a linear color space as part of RAW image processing. The associated value must be a [CIFilter] object.
+	//
+	// Deprecated: Deprecated since macOS 11.0. Use new CIRAWFilter class instead.
+	//
+	// See: https://developer.apple.com/documentation/CoreImage/CIRAWFilterOption/linearSpaceFilter
+	KCIInputLinearSpaceFilter CIRAWFilterOption
+	//
+	// Deprecated: Deprecated since macOS 11.0. Use new CIRAWFilter class instead.
+	//
+	// See: https://developer.apple.com/documentation/CoreImage/CIRAWFilterOption/ciInputLocalToneMapAmountKey
+	KCIInputLocalToneMapAmountKey CIRAWFilterOption
+	// KCIInputLuminanceNoiseReductionAmountKey is a key for the amount of noise reduction to apply to luminance data in the image.
+	//
+	// Deprecated: Deprecated since macOS 11.0. Use new CIRAWFilter class instead.
+	//
+	// See: https://developer.apple.com/documentation/CoreImage/CIRAWFilterOption/luminanceNoiseReductionAmount
+	KCIInputLuminanceNoiseReductionAmountKey CIRAWFilterOption
+	// KCIInputMoireAmountKey is the amount of moiré reduction to apply.
+	//
+	// Deprecated: Deprecated since macOS 11.0. Use new CIRAWFilter class instead.
+	//
+	// See: https://developer.apple.com/documentation/CoreImage/CIRAWFilterOption/moireAmount
+	KCIInputMoireAmountKey CIRAWFilterOption
+	// KCIInputNeutralChromaticityXKey is the x value of the chromaticity.
+	//
+	// Deprecated: Deprecated since macOS 11.0. Use new CIRAWFilter class instead.
+	//
+	// See: https://developer.apple.com/documentation/CoreImage/CIRAWFilterOption/neutralChromaticityX
+	KCIInputNeutralChromaticityXKey CIRAWFilterOption
+	// KCIInputNeutralChromaticityYKey is the y value of the chromaticity.
+	//
+	// Deprecated: Deprecated since macOS 11.0. Use new CIRAWFilter class instead.
+	//
+	// See: https://developer.apple.com/documentation/CoreImage/CIRAWFilterOption/neutralChromaticityY
+	KCIInputNeutralChromaticityYKey CIRAWFilterOption
+	// KCIInputNeutralLocationKey is a key for the neutral position. Use this key to set the location in geometric coordinates of the unrotated output image that should be used as neutral. You cannot query this value; it is undefined for reading. The associated value is a two-element [CIVector] object that specifies the location (`x`, `y`).
+	//
+	// Deprecated: Deprecated since macOS 11.0. Use new CIRAWFilter class instead.
+	//
+	// See: https://developer.apple.com/documentation/CoreImage/CIRAWFilterOption/neutralLocation
+	KCIInputNeutralLocationKey CIRAWFilterOption
+	// KCIInputNeutralTemperatureKey is a key for neutral temperature.
+	//
+	// Deprecated: Deprecated since macOS 11.0. Use new CIRAWFilter class instead.
+	//
+	// See: https://developer.apple.com/documentation/CoreImage/CIRAWFilterOption/neutralTemperature
+	KCIInputNeutralTemperatureKey CIRAWFilterOption
+	// KCIInputNeutralTintKey is a key for the neutral tint.
+	//
+	// Deprecated: Deprecated since macOS 11.0. Use new CIRAWFilter class instead.
+	//
+	// See: https://developer.apple.com/documentation/CoreImage/CIRAWFilterOption/neutralTint
+	KCIInputNeutralTintKey CIRAWFilterOption
+	// KCIInputNoiseReductionAmountKey is a key for the amount to reduce noise in the image.
+	//
+	// Deprecated: Deprecated since macOS 11.0. Use new CIRAWFilter class instead.
+	//
+	// See: https://developer.apple.com/documentation/CoreImage/CIRAWFilterOption/noiseReductionAmount
+	KCIInputNoiseReductionAmountKey CIRAWFilterOption
+	// KCIInputNoiseReductionContrastAmountKey is a key for the amount of contrast enhancement to apply during noise reduction.
+	//
+	// Deprecated: Deprecated since macOS 11.0. Use new CIRAWFilter class instead.
+	//
+	// See: https://developer.apple.com/documentation/CoreImage/CIRAWFilterOption/noiseReductionContrastAmount
+	KCIInputNoiseReductionContrastAmountKey CIRAWFilterOption
+	// KCIInputNoiseReductionDetailAmountKey is a key for the amount of detail enhancement to apply during noise reduction.
+	//
+	// Deprecated: Deprecated since macOS 11.0. Use new CIRAWFilter class instead.
+	//
+	// See: https://developer.apple.com/documentation/CoreImage/CIRAWFilterOption/noiseReductionDetailAmount
+	KCIInputNoiseReductionDetailAmountKey CIRAWFilterOption
+	// KCIInputNoiseReductionSharpnessAmountKey is a key for the amount of sharpness enhancement to apply during noise reduction.
+	//
+	// Deprecated: Deprecated since macOS 11.0. Use new CIRAWFilter class instead.
+	//
+	// See: https://developer.apple.com/documentation/CoreImage/CIRAWFilterOption/noiseReductionSharpnessAmount
+	KCIInputNoiseReductionSharpnessAmountKey CIRAWFilterOption
+	// KCIInputScaleFactorKey is a key for the scale factor.
+	//
+	// Deprecated: Deprecated since macOS 11.0. Use new CIRAWFilter class instead.
+	//
+	// See: https://developer.apple.com/documentation/CoreImage/CIRAWFilterOption/scaleFactor
+	KCIInputScaleFactorKey CIRAWFilterOption
+	// KCIOutputNativeSizeKey is a key for the full native size of the original, non-transformed RAW image. The associated value is a [CIVector] object whose X and Y values are the image’s width and height. This key is read-only.
+	//
+	// Deprecated: Deprecated since macOS 11.0. Use new CIRAWFilter class instead.
+	//
+	// See: https://developer.apple.com/documentation/CoreImage/CIRAWFilterOption/outputNativeSize
+	KCIOutputNativeSizeKey CIRAWFilterOption
+	//
+	// Deprecated: Deprecated since macOS 11.0. Use new CIRAWFilter class instead.
+	//
+	// See: https://developer.apple.com/documentation/CoreImage/CIRAWFilterOption/propertiesKey
+	KCIPropertiesKey CIRAWFilterOption
+	// KCISupportedDecoderVersionsKey is a key for the supported decoder versions.
+	//
+	// Deprecated: Deprecated since macOS 11.0. Use new CIRAWFilter class instead.
+	//
+	// See: https://developer.apple.com/documentation/CoreImage/CIRAWFilterOption/supportedDecoderVersions
+	KCISupportedDecoderVersionsKey CIRAWFilterOption
+)
+
+var (
 	// KCIContextAllowLowPower is a Boolean value to control the power level of Core Image context renders.
 	//
 	// See: https://developer.apple.com/documentation/CoreImage/CIContextOption/allowLowPower
@@ -859,6 +1045,18 @@ var (
 	//
 	// See: https://developer.apple.com/documentation/CoreImage/CIImageOption/providerUserInfo
 	KCIImageProviderUserInfo CIImageOption
+	// KCIImageTextureFormat is the key for an OpenGL texture format.
+	//
+	// Deprecated: Deprecated since macOS 10.14. Core Image OpenGL API deprecated. (Define CI_SILENCE_GL_DEPRECATION to silence these warnings)
+	//
+	// See: https://developer.apple.com/documentation/CoreImage/CIImageOption/textureFormat
+	KCIImageTextureFormat CIImageOption
+	// KCIImageTextureTarget is the key for an OpenGL texture target.
+	//
+	// Deprecated: Deprecated since macOS 10.14. Core Image OpenGL API deprecated. (Define CI_SILENCE_GL_DEPRECATION to silence these warnings)
+	//
+	// See: https://developer.apple.com/documentation/CoreImage/CIImageOption/textureTarget
+	KCIImageTextureTarget CIImageOption
 	// See: https://developer.apple.com/documentation/CoreImage/CIImageOption/toneMapHDRtoSDR
 	KCIImageToneMapHDRtoSDR CIImageOption
 )
@@ -1205,6 +1403,16 @@ func init() {
 			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
 			if cstr != nil {
 				CIRAWDecoderVersionNone = CIRAWDecoderVersion(objc.GoString(cstr))
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "kCIActiveKeys"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				KCIActiveKeys = CIRAWFilterOption(objc.GoString(cstr))
 			}
 		}
 	}
@@ -2487,12 +2695,42 @@ func init() {
 		}
 	}
 
+	if ptr, err := purego.Dlsym(frameworkHandle, "kCIImageTextureFormat"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				KCIImageTextureFormat = CIImageOption(objc.GoString(cstr))
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "kCIImageTextureTarget"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				KCIImageTextureTarget = CIImageOption(objc.GoString(cstr))
+			}
+		}
+	}
+
 	if ptr, err := purego.Dlsym(frameworkHandle, "kCIImageToneMapHDRtoSDR"); err == nil && ptr != 0 {
 		nsStringID := objc.IDValueAt(ptr)
 		if nsStringID != 0 {
 			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
 			if cstr != nil {
 				KCIImageToneMapHDRtoSDR = CIImageOption(objc.GoString(cstr))
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "kCIInputAllowDraftModeKey"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				KCIInputAllowDraftModeKey = CIRAWFilterOption(objc.GoString(cstr))
 			}
 		}
 	}
@@ -2547,6 +2785,16 @@ func init() {
 		}
 	}
 
+	if ptr, err := purego.Dlsym(frameworkHandle, "kCIInputBaselineExposureKey"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				KCIInputBaselineExposureKey = CIRAWFilterOption(objc.GoString(cstr))
+			}
+		}
+	}
+
 	if ptr, err := purego.Dlsym(frameworkHandle, "kCIInputBiasKey"); err == nil && ptr != 0 {
 		nsStringID := objc.IDValueAt(ptr)
 		if nsStringID != 0 {
@@ -2563,6 +2811,26 @@ func init() {
 			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
 			if cstr != nil {
 				KCIInputBiasVectorKey = objc.GoString(cstr)
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "kCIInputBoostKey"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				KCIInputBoostKey = CIRAWFilterOption(objc.GoString(cstr))
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "kCIInputBoostShadowAmountKey"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				KCIInputBoostShadowAmountKey = CIRAWFilterOption(objc.GoString(cstr))
 			}
 		}
 	}
@@ -2617,6 +2885,16 @@ func init() {
 		}
 	}
 
+	if ptr, err := purego.Dlsym(frameworkHandle, "kCIInputColorNoiseReductionAmountKey"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				KCIInputColorNoiseReductionAmountKey = CIRAWFilterOption(objc.GoString(cstr))
+			}
+		}
+	}
+
 	if ptr, err := purego.Dlsym(frameworkHandle, "kCIInputColorSpaceKey"); err == nil && ptr != 0 {
 		nsStringID := objc.IDValueAt(ptr)
 		if nsStringID != 0 {
@@ -2647,12 +2925,32 @@ func init() {
 		}
 	}
 
+	if ptr, err := purego.Dlsym(frameworkHandle, "kCIInputDecoderVersionKey"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				KCIInputDecoderVersionKey = CIRAWFilterOption(objc.GoString(cstr))
+			}
+		}
+	}
+
 	if ptr, err := purego.Dlsym(frameworkHandle, "kCIInputDepthImageKey"); err == nil && ptr != 0 {
 		nsStringID := objc.IDValueAt(ptr)
 		if nsStringID != 0 {
 			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
 			if cstr != nil {
 				KCIInputDepthImageKey = objc.GoString(cstr)
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "kCIInputDisableGamutMapKey"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				KCIInputDisableGamutMapKey = CIRAWFilterOption(objc.GoString(cstr))
 			}
 		}
 	}
@@ -2673,6 +2971,46 @@ func init() {
 			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
 			if cstr != nil {
 				KCIInputEVKey = objc.GoString(cstr)
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "kCIInputEnableChromaticNoiseTrackingKey"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				KCIInputEnableChromaticNoiseTrackingKey = CIRAWFilterOption(objc.GoString(cstr))
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "kCIInputEnableEDRModeKey"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				KCIInputEnableEDRModeKey = CIRAWFilterOption(objc.GoString(cstr))
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "kCIInputEnableSharpeningKey"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				KCIInputEnableSharpeningKey = CIRAWFilterOption(objc.GoString(cstr))
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "kCIInputEnableVendorLensCorrectionKey"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				KCIInputEnableVendorLensCorrectionKey = CIRAWFilterOption(objc.GoString(cstr))
 			}
 		}
 	}
@@ -2707,6 +3045,16 @@ func init() {
 		}
 	}
 
+	if ptr, err := purego.Dlsym(frameworkHandle, "kCIInputIgnoreImageOrientationKey"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				KCIInputIgnoreImageOrientationKey = CIRAWFilterOption(objc.GoString(cstr))
+			}
+		}
+	}
+
 	if ptr, err := purego.Dlsym(frameworkHandle, "kCIInputImageKey"); err == nil && ptr != 0 {
 		nsStringID := objc.IDValueAt(ptr)
 		if nsStringID != 0 {
@@ -2717,12 +3065,52 @@ func init() {
 		}
 	}
 
+	if ptr, err := purego.Dlsym(frameworkHandle, "kCIInputImageOrientationKey"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				KCIInputImageOrientationKey = CIRAWFilterOption(objc.GoString(cstr))
+			}
+		}
+	}
+
 	if ptr, err := purego.Dlsym(frameworkHandle, "kCIInputIntensityKey"); err == nil && ptr != 0 {
 		nsStringID := objc.IDValueAt(ptr)
 		if nsStringID != 0 {
 			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
 			if cstr != nil {
 				KCIInputIntensityKey = objc.GoString(cstr)
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "kCIInputLinearSpaceFilter"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				KCIInputLinearSpaceFilter = CIRAWFilterOption(objc.GoString(cstr))
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "kCIInputLocalToneMapAmountKey"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				KCIInputLocalToneMapAmountKey = CIRAWFilterOption(objc.GoString(cstr))
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "kCIInputLuminanceNoiseReductionAmountKey"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				KCIInputLuminanceNoiseReductionAmountKey = CIRAWFilterOption(objc.GoString(cstr))
 			}
 		}
 	}
@@ -2743,6 +3131,106 @@ func init() {
 			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
 			if cstr != nil {
 				KCIInputMatteImageKey = objc.GoString(cstr)
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "kCIInputMoireAmountKey"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				KCIInputMoireAmountKey = CIRAWFilterOption(objc.GoString(cstr))
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "kCIInputNeutralChromaticityXKey"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				KCIInputNeutralChromaticityXKey = CIRAWFilterOption(objc.GoString(cstr))
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "kCIInputNeutralChromaticityYKey"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				KCIInputNeutralChromaticityYKey = CIRAWFilterOption(objc.GoString(cstr))
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "kCIInputNeutralLocationKey"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				KCIInputNeutralLocationKey = CIRAWFilterOption(objc.GoString(cstr))
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "kCIInputNeutralTemperatureKey"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				KCIInputNeutralTemperatureKey = CIRAWFilterOption(objc.GoString(cstr))
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "kCIInputNeutralTintKey"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				KCIInputNeutralTintKey = CIRAWFilterOption(objc.GoString(cstr))
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "kCIInputNoiseReductionAmountKey"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				KCIInputNoiseReductionAmountKey = CIRAWFilterOption(objc.GoString(cstr))
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "kCIInputNoiseReductionContrastAmountKey"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				KCIInputNoiseReductionContrastAmountKey = CIRAWFilterOption(objc.GoString(cstr))
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "kCIInputNoiseReductionDetailAmountKey"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				KCIInputNoiseReductionDetailAmountKey = CIRAWFilterOption(objc.GoString(cstr))
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "kCIInputNoiseReductionSharpnessAmountKey"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				KCIInputNoiseReductionSharpnessAmountKey = CIRAWFilterOption(objc.GoString(cstr))
 			}
 		}
 	}
@@ -2833,6 +3321,16 @@ func init() {
 			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
 			if cstr != nil {
 				KCIInputSaturationKey = objc.GoString(cstr)
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "kCIInputScaleFactorKey"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				KCIInputScaleFactorKey = CIRAWFilterOption(objc.GoString(cstr))
 			}
 		}
 	}
@@ -2947,6 +3445,26 @@ func init() {
 		}
 	}
 
+	if ptr, err := purego.Dlsym(frameworkHandle, "kCIOutputNativeSizeKey"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				KCIOutputNativeSizeKey = CIRAWFilterOption(objc.GoString(cstr))
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "kCIPropertiesKey"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				KCIPropertiesKey = CIRAWFilterOption(objc.GoString(cstr))
+			}
+		}
+	}
+
 	if ptr, err := purego.Dlsym(frameworkHandle, "kCISamplerAffineMatrix"); err == nil && ptr != 0 {
 		nsStringID := objc.IDValueAt(ptr)
 		if nsStringID != 0 {
@@ -3023,6 +3541,16 @@ func init() {
 			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
 			if cstr != nil {
 				KCISamplerWrapMode = objc.GoString(cstr)
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "kCISupportedDecoderVersionsKey"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				KCISupportedDecoderVersionsKey = CIRAWFilterOption(objc.GoString(cstr))
 			}
 		}
 	}

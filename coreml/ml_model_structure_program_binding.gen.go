@@ -108,6 +108,13 @@ func NewMLModelStructureProgramBinding() MLModelStructureProgramBinding {
 	return rv
 }
 
+// Deprecated: Use [NewMLModelStructureProgramBinding] instead.
+//
+//go:fix inline
+func NewModelStructureProgramBinding() MLModelStructureProgramBinding {
+	return NewMLModelStructureProgramBinding()
+}
+
 // The name of the variable in the Program.
 //
 // See: https://developer.apple.com/documentation/CoreML/MLModelStructureProgramBinding/name

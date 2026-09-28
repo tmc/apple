@@ -82,37 +82,79 @@ func NewMPSNDArrayGatherGradientState() MPSNDArrayGatherGradientState {
 	return rv
 }
 
+// Deprecated: Use [NewMPSNDArrayGatherGradientState] instead.
+//
+//go:fix inline
+func NewNDArrayGatherGradientState() MPSNDArrayGatherGradientState {
+	return NewMPSNDArrayGatherGradientState()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSState/init(device:bufferSize:)
-func NewNDArrayGatherGradientStateWithDeviceBufferSize(device metal.MTLDevice, bufferSize uintptr) MPSNDArrayGatherGradientState {
+func NewMPSNDArrayGatherGradientStateWithDeviceBufferSize(device metal.MTLDevice, bufferSize uintptr) MPSNDArrayGatherGradientState {
 	instance := getMPSNDArrayGatherGradientStateClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:bufferSize:"), device, bufferSize)
 	return MPSNDArrayGatherGradientStateFromID(rv)
 }
 
+// Deprecated: Use [NewMPSNDArrayGatherGradientStateWithDeviceBufferSize] instead.
+//
+//go:fix inline
+func NewNDArrayGatherGradientStateWithDeviceBufferSize(device metal.MTLDevice, bufferSize uintptr) MPSNDArrayGatherGradientState {
+	return NewMPSNDArrayGatherGradientStateWithDeviceBufferSize(device, bufferSize)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSState/init(device:resourceList:)
-func NewNDArrayGatherGradientStateWithDeviceResourceList(device metal.MTLDevice, resourceList IMPSStateResourceList) MPSNDArrayGatherGradientState {
+func NewMPSNDArrayGatherGradientStateWithDeviceResourceList(device metal.MTLDevice, resourceList IMPSStateResourceList) MPSNDArrayGatherGradientState {
 	instance := getMPSNDArrayGatherGradientStateClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:resourceList:"), device, resourceList)
 	return MPSNDArrayGatherGradientStateFromID(rv)
 }
 
+// Deprecated: Use [NewMPSNDArrayGatherGradientStateWithDeviceResourceList] instead.
+//
+//go:fix inline
+func NewNDArrayGatherGradientStateWithDeviceResourceList(device metal.MTLDevice, resourceList IMPSStateResourceList) MPSNDArrayGatherGradientState {
+	return NewMPSNDArrayGatherGradientStateWithDeviceResourceList(device, resourceList)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSState/init(device:textureDescriptor:)
-func NewNDArrayGatherGradientStateWithDeviceTextureDescriptor(device metal.MTLDevice, descriptor metal.MTLTextureDescriptor) MPSNDArrayGatherGradientState {
+func NewMPSNDArrayGatherGradientStateWithDeviceTextureDescriptor(device metal.MTLDevice, descriptor metal.MTLTextureDescriptor) MPSNDArrayGatherGradientState {
 	instance := getMPSNDArrayGatherGradientStateClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:textureDescriptor:"), device, descriptor)
 	return MPSNDArrayGatherGradientStateFromID(rv)
 }
 
+// Deprecated: Use [NewMPSNDArrayGatherGradientStateWithDeviceTextureDescriptor] instead.
+//
+//go:fix inline
+func NewNDArrayGatherGradientStateWithDeviceTextureDescriptor(device metal.MTLDevice, descriptor metal.MTLTextureDescriptor) MPSNDArrayGatherGradientState {
+	return NewMPSNDArrayGatherGradientStateWithDeviceTextureDescriptor(device, descriptor)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSState/init(resource:)
-func NewNDArrayGatherGradientStateWithResource(resource metal.MTLResource) MPSNDArrayGatherGradientState {
+func NewMPSNDArrayGatherGradientStateWithResource(resource metal.MTLResource) MPSNDArrayGatherGradientState {
 	instance := getMPSNDArrayGatherGradientStateClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithResource:"), resource)
 	return MPSNDArrayGatherGradientStateFromID(rv)
 }
 
+// Deprecated: Use [NewMPSNDArrayGatherGradientStateWithResource] instead.
+//
+//go:fix inline
+func NewNDArrayGatherGradientStateWithResource(resource metal.MTLResource) MPSNDArrayGatherGradientState {
+	return NewMPSNDArrayGatherGradientStateWithResource(resource)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSState/init(resources:)
-func NewNDArrayGatherGradientStateWithResources(resources []objectivec.IObject) MPSNDArrayGatherGradientState {
+func NewMPSNDArrayGatherGradientStateWithResources(resources []objectivec.IObject) MPSNDArrayGatherGradientState {
 	instance := getMPSNDArrayGatherGradientStateClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithResources:"), objectivec.IObjectSliceToNSArray(resources))
 	return MPSNDArrayGatherGradientStateFromID(rv)
+}
+
+// Deprecated: Use [NewMPSNDArrayGatherGradientStateWithResources] instead.
+//
+//go:fix inline
+func NewNDArrayGatherGradientStateWithResources(resources []objectivec.IObject) MPSNDArrayGatherGradientState {
+	return NewMPSNDArrayGatherGradientStateWithResources(resources)
 }

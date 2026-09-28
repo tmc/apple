@@ -127,32 +127,67 @@ func NewMPSCNNGroupNormalization() MPSCNNGroupNormalization {
 	return rv
 }
 
+// Deprecated: Use [NewMPSCNNGroupNormalization] instead.
+//
+//go:fix inline
+func NewCNNGroupNormalization() MPSCNNGroupNormalization {
+	return NewMPSCNNGroupNormalization()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
-func NewCNNGroupNormalizationWithCoder(aDecoder foundation.INSCoder) MPSCNNGroupNormalization {
+func NewMPSCNNGroupNormalizationWithCoder(aDecoder foundation.INSCoder) MPSCNNGroupNormalization {
 	instance := getMPSCNNGroupNormalizationClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), aDecoder)
 	return MPSCNNGroupNormalizationFromID(rv)
 }
 
+// Deprecated: Use [NewMPSCNNGroupNormalizationWithCoder] instead.
+//
+//go:fix inline
+func NewCNNGroupNormalizationWithCoder(aDecoder foundation.INSCoder) MPSCNNGroupNormalization {
+	return NewMPSCNNGroupNormalizationWithCoder(aDecoder)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNGroupNormalization/init(coder:device:)
-func NewCNNGroupNormalizationWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNGroupNormalization {
+func NewMPSCNNGroupNormalizationWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNGroupNormalization {
 	instance := getMPSCNNGroupNormalizationClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:device:"), aDecoder, device)
 	return MPSCNNGroupNormalizationFromID(rv)
 }
 
+// Deprecated: Use [NewMPSCNNGroupNormalizationWithCoderDevice] instead.
+//
+//go:fix inline
+func NewCNNGroupNormalizationWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNGroupNormalization {
+	return NewMPSCNNGroupNormalizationWithCoderDevice(aDecoder, device)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNKernel/init(device:)
-func NewCNNGroupNormalizationWithDevice(device metal.MTLDevice) MPSCNNGroupNormalization {
+func NewMPSCNNGroupNormalizationWithDevice(device metal.MTLDevice) MPSCNNGroupNormalization {
 	instance := getMPSCNNGroupNormalizationClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:"), device)
 	return MPSCNNGroupNormalizationFromID(rv)
 }
 
+// Deprecated: Use [NewMPSCNNGroupNormalizationWithDevice] instead.
+//
+//go:fix inline
+func NewCNNGroupNormalizationWithDevice(device metal.MTLDevice) MPSCNNGroupNormalization {
+	return NewMPSCNNGroupNormalizationWithDevice(device)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNGroupNormalization/init(device:dataSource:)
-func NewCNNGroupNormalizationWithDeviceDataSource(device metal.MTLDevice, dataSource MPSCNNGroupNormalizationDataSource) MPSCNNGroupNormalization {
+func NewMPSCNNGroupNormalizationWithDeviceDataSource(device metal.MTLDevice, dataSource MPSCNNGroupNormalizationDataSource) MPSCNNGroupNormalization {
 	instance := getMPSCNNGroupNormalizationClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:dataSource:"), device, dataSource)
 	return MPSCNNGroupNormalizationFromID(rv)
+}
+
+// Deprecated: Use [NewMPSCNNGroupNormalizationWithDeviceDataSource] instead.
+//
+//go:fix inline
+func NewCNNGroupNormalizationWithDeviceDataSource(device metal.MTLDevice, dataSource MPSCNNGroupNormalizationDataSource) MPSCNNGroupNormalization {
+	return NewMPSCNNGroupNormalizationWithDeviceDataSource(device, dataSource)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNGroupNormalization/init(device:dataSource:)

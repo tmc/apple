@@ -1314,41 +1314,19 @@ func (s *ATSUAttributeInfo) SetFValueSize(v uint) {
 	binary.NativeEndian.PutUint64(s.storage[4:12], uint64(v))
 }
 
-// ATSUBackgroundData
-type ATSUBackgroundData struct {
-	// storage holds the record exactly as the C compiler lays it out. Its
-	// members are reached through the accessors below, which slice it at
-	// their measured offsets.
-	//
-	// The members cannot be ordinary Go fields: Go would place at least one
-	// of them somewhere other than where C measured it, and every member
-	// after that one would move with it.
+// ATSUBackgroundData is a C union type.
+type ATSUBackgroundData [8]uint16
 
-	// A storage array alone has alignment 1. This zero-length array carries
-	// the alignment C measured without contributing any size, so an
-	// embedding record places this one where C does.
-	_       [0]uint16
-	storage [16]byte
+// BackgroundColor returns the union interpreted as *ATSUBackgroundColor.
+// The returned pointer aliases the receiver's memory.
+func (u *ATSUBackgroundData) BackgroundColor() *ATSUBackgroundColor {
+	return (*ATSUBackgroundColor)(unsafe.Pointer(u))
 }
 
-// BackgroundColor returns the BackgroundColor field from the record's packed storage.
-func (s *ATSUBackgroundData) BackgroundColor() ATSUBackgroundColor {
-	return *(*ATSUBackgroundColor)(unsafe.Pointer(&s.storage[0]))
-}
-
-// SetBackgroundColor updates the BackgroundColor field in the record's packed storage.
-func (s *ATSUBackgroundData) SetBackgroundColor(v ATSUBackgroundColor) {
-	*(*ATSUBackgroundColor)(unsafe.Pointer(&s.storage[0])) = v
-}
-
-// BackgroundUPP returns the BackgroundUPP field from the record's packed storage.
-func (s *ATSUBackgroundData) BackgroundUPP() [16]byte {
-	return *(*[16]byte)(unsafe.Pointer(&s.storage[0]))
-}
-
-// SetBackgroundUPP updates the BackgroundUPP field in the record's packed storage.
-func (s *ATSUBackgroundData) SetBackgroundUPP(v [16]byte) {
-	*(*[16]byte)(unsafe.Pointer(&s.storage[0])) = v
+// BackgroundUPP returns the union interpreted as *RedrawBackgroundUPP.
+// The returned pointer aliases the receiver's memory.
+func (u *ATSUBackgroundData) BackgroundUPP() *RedrawBackgroundUPP {
+	return (*RedrawBackgroundUPP)(unsafe.Pointer(u))
 }
 
 // ATSUCaret
@@ -3227,12 +3205,12 @@ func (s *ICMapEntry) SetTotalLength(v int16) {
 
 // FixedLength returns the FixedLength field from the record's packed storage.
 func (s *ICMapEntry) FixedLength() ICFixedLength {
-	return ICFixedLength(binary.NativeEndian.Uint32(s.storage[2:4]))
+	return ICFixedLength(binary.NativeEndian.Uint16(s.storage[2:4]))
 }
 
 // SetFixedLength updates the FixedLength field in the record's packed storage.
 func (s *ICMapEntry) SetFixedLength(v ICFixedLength) {
-	binary.NativeEndian.PutUint32(s.storage[2:4], uint32(v))
+	binary.NativeEndian.PutUint16(s.storage[2:4], uint16(v))
 }
 
 // Version returns the Version field from the record's packed storage.

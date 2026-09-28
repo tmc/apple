@@ -132,15 +132,29 @@ func NewCISampler() CISampler {
 	return rv
 }
 
+// Deprecated: Use [NewCISampler] instead.
+//
+//go:fix inline
+func NewSampler() CISampler {
+	return NewCISampler()
+}
+
 // Initializes a sampler with an image object.
 //
 // im: The image object to initialize the sampler with.
 //
 // See: https://developer.apple.com/documentation/CoreImage/CISampler/init(image:)
-func NewSamplerWithImage(im ICIImage) CISampler {
+func NewCISamplerWithImage(im ICIImage) CISampler {
 	instance := getCISamplerClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithImage:"), im)
 	return CISamplerFromID(rv)
+}
+
+// Deprecated: Use [NewCISamplerWithImage] instead.
+//
+//go:fix inline
+func NewSamplerWithImage(im ICIImage) CISampler {
+	return NewCISamplerWithImage(im)
 }
 
 // Initializes the sampler with an image object using options specified as
@@ -156,10 +170,17 @@ func NewSamplerWithImage(im ICIImage) CISampler {
 // See: https://developer.apple.com/documentation/CoreImage/CISampler/initWithImage:keysAndValues:
 //
 // [Sampler Option Keys]: https://developer.apple.com/documentation/CoreImage/sampler-option-keys
-func NewSamplerWithImageKeysAndValues(im ICIImage, key0 objectivec.IObject) CISampler {
+func NewCISamplerWithImageKeysAndValues(im ICIImage, key0 objectivec.IObject) CISampler {
 	instance := getCISamplerClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithImage:keysAndValues:"), im, key0)
 	return CISamplerFromID(rv)
+}
+
+// Deprecated: Use [NewCISamplerWithImageKeysAndValues] instead.
+//
+//go:fix inline
+func NewSamplerWithImageKeysAndValues(im ICIImage, key0 objectivec.IObject) CISampler {
+	return NewCISamplerWithImageKeysAndValues(im, key0)
 }
 
 // Initializes the sampler with an image object using options specified in a
@@ -173,10 +194,17 @@ func NewSamplerWithImageKeysAndValues(im ICIImage, key0 objectivec.IObject) CISa
 // See: https://developer.apple.com/documentation/CoreImage/CISampler/init(image:options:)
 //
 // [Sampler Option Keys]: https://developer.apple.com/documentation/CoreImage/sampler-option-keys
-func NewSamplerWithImageOptions(im ICIImage, dict foundation.INSDictionary) CISampler {
+func NewCISamplerWithImageOptions(im ICIImage, dict foundation.INSDictionary) CISampler {
 	instance := getCISamplerClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithImage:options:"), im, dict)
 	return CISamplerFromID(rv)
+}
+
+// Deprecated: Use [NewCISamplerWithImageOptions] instead.
+//
+//go:fix inline
+func NewSamplerWithImageOptions(im ICIImage, dict foundation.INSDictionary) CISampler {
+	return NewCISamplerWithImageOptions(im, dict)
 }
 
 // Initializes a sampler with an image object.

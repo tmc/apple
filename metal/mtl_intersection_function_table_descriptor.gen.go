@@ -101,6 +101,13 @@ func NewMTLIntersectionFunctionTableDescriptor() MTLIntersectionFunctionTableDes
 	return rv
 }
 
+// Deprecated: Use [NewMTLIntersectionFunctionTableDescriptor] instead.
+//
+//go:fix inline
+func NewIntersectionFunctionTableDescriptor() MTLIntersectionFunctionTableDescriptor {
+	return NewMTLIntersectionFunctionTableDescriptor()
+}
+
 // Creates an intersection function table descriptor.
 //
 // See: https://developer.apple.com/documentation/Metal/MTLIntersectionFunctionTableDescriptor/intersectionFunctionTableDescriptor

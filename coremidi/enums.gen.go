@@ -82,8 +82,6 @@ func (e KMIDI) String() string {
 	}
 }
 
-const KMIDIInvalidUniqueID int32 = 0
-
 type KmidithruconnectionMaxendpoints uint32
 
 const (
@@ -452,6 +450,11 @@ func (e MIDIUMPProtocolOptions) String() string {
 		return fmt.Sprintf("MIDIUMPProtocolOptions(%d)", e)
 	}
 }
+
+const (
+	// KMIDIInvalidUniqueID: An invalid identifier.
+	KMIDIInvalidUniqueID MIDIUniqueID = 0
+)
 
 // See: https://developer.apple.com/documentation/CoreMIDI/MIDIUtilityStatus
 type MIDIUtilityStatus uint32

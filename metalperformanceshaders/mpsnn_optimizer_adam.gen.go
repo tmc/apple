@@ -165,18 +165,39 @@ func NewMPSNNOptimizerAdam() MPSNNOptimizerAdam {
 	return rv
 }
 
+// Deprecated: Use [NewMPSNNOptimizerAdam] instead.
+//
+//go:fix inline
+func NewOptimizerAdam() MPSNNOptimizerAdam {
+	return NewMPSNNOptimizerAdam()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
-func NewOptimizerAdamWithCoder(aDecoder foundation.INSCoder) MPSNNOptimizerAdam {
+func NewMPSNNOptimizerAdamWithCoder(aDecoder foundation.INSCoder) MPSNNOptimizerAdam {
 	instance := getMPSNNOptimizerAdamClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), aDecoder)
 	return MPSNNOptimizerAdamFromID(rv)
 }
 
+// Deprecated: Use [NewMPSNNOptimizerAdamWithCoder] instead.
+//
+//go:fix inline
+func NewOptimizerAdamWithCoder(aDecoder foundation.INSCoder) MPSNNOptimizerAdam {
+	return NewMPSNNOptimizerAdamWithCoder(aDecoder)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:device:)
-func NewOptimizerAdamWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSNNOptimizerAdam {
+func NewMPSNNOptimizerAdamWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSNNOptimizerAdam {
 	instance := getMPSNNOptimizerAdamClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:device:"), aDecoder, device)
 	return MPSNNOptimizerAdamFromID(rv)
+}
+
+// Deprecated: Use [NewMPSNNOptimizerAdamWithCoderDevice] instead.
+//
+//go:fix inline
+func NewOptimizerAdamWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSNNOptimizerAdam {
+	return NewMPSNNOptimizerAdamWithCoderDevice(aDecoder, device)
 }
 
 // Initializes a new kernel object.
@@ -194,24 +215,45 @@ func NewOptimizerAdamWithCoderDevice(aDecoder foundation.INSCoder, device metal.
 // supported.
 //
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(device:)
-func NewOptimizerAdamWithDevice(device metal.MTLDevice) MPSNNOptimizerAdam {
+func NewMPSNNOptimizerAdamWithDevice(device metal.MTLDevice) MPSNNOptimizerAdam {
 	instance := getMPSNNOptimizerAdamClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:"), device)
 	return MPSNNOptimizerAdamFromID(rv)
 }
 
+// Deprecated: Use [NewMPSNNOptimizerAdamWithDevice] instead.
+//
+//go:fix inline
+func NewOptimizerAdamWithDevice(device metal.MTLDevice) MPSNNOptimizerAdam {
+	return NewMPSNNOptimizerAdamWithDevice(device)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNOptimizerAdam/init(device:beta1:beta2:epsilon:timeStep:optimizerDescriptor:)
-func NewOptimizerAdamWithDeviceBeta1Beta2EpsilonTimeStepOptimizerDescriptor(device metal.MTLDevice, beta1 float64, beta2 float64, epsilon float32, timeStep uint, optimizerDescriptor IMPSNNOptimizerDescriptor) MPSNNOptimizerAdam {
+func NewMPSNNOptimizerAdamWithDeviceBeta1Beta2EpsilonTimeStepOptimizerDescriptor(device metal.MTLDevice, beta1 float64, beta2 float64, epsilon float32, timeStep uint, optimizerDescriptor IMPSNNOptimizerDescriptor) MPSNNOptimizerAdam {
 	instance := getMPSNNOptimizerAdamClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:beta1:beta2:epsilon:timeStep:optimizerDescriptor:"), device, beta1, beta2, epsilon, timeStep, optimizerDescriptor)
 	return MPSNNOptimizerAdamFromID(rv)
 }
 
+// Deprecated: Use [NewMPSNNOptimizerAdamWithDeviceBeta1Beta2EpsilonTimeStepOptimizerDescriptor] instead.
+//
+//go:fix inline
+func NewOptimizerAdamWithDeviceBeta1Beta2EpsilonTimeStepOptimizerDescriptor(device metal.MTLDevice, beta1 float64, beta2 float64, epsilon float32, timeStep uint, optimizerDescriptor IMPSNNOptimizerDescriptor) MPSNNOptimizerAdam {
+	return NewMPSNNOptimizerAdamWithDeviceBeta1Beta2EpsilonTimeStepOptimizerDescriptor(device, beta1, beta2, epsilon, timeStep, optimizerDescriptor)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNOptimizerAdam/init(device:learningRate:)
-func NewOptimizerAdamWithDeviceLearningRate(device metal.MTLDevice, learningRate float32) MPSNNOptimizerAdam {
+func NewMPSNNOptimizerAdamWithDeviceLearningRate(device metal.MTLDevice, learningRate float32) MPSNNOptimizerAdam {
 	instance := getMPSNNOptimizerAdamClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:learningRate:"), device, learningRate)
 	return MPSNNOptimizerAdamFromID(rv)
+}
+
+// Deprecated: Use [NewMPSNNOptimizerAdamWithDeviceLearningRate] instead.
+//
+//go:fix inline
+func NewOptimizerAdamWithDeviceLearningRate(device metal.MTLDevice, learningRate float32) MPSNNOptimizerAdam {
+	return NewMPSNNOptimizerAdamWithDeviceLearningRate(device, learningRate)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNOptimizerAdam/init(device:beta1:beta2:epsilon:timeStep:optimizerDescriptor:)

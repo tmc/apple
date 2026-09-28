@@ -213,6 +213,13 @@ func NewCADisplayLink() CADisplayLink {
 	return rv
 }
 
+// Deprecated: Use [NewCADisplayLink] instead.
+//
+//go:fix inline
+func NewDisplayLink() CADisplayLink {
+	return NewCADisplayLink()
+}
+
 // Creates a display link for a target that calls its selector.
 //
 // target: An object in your app that you want the system to notify each time it
@@ -232,9 +239,16 @@ func NewCADisplayLink() CADisplayLink {
 // The newly constructed display link retains the target.
 //
 // See: https://developer.apple.com/documentation/QuartzCore/CADisplayLink/init(target:selector:)
-func NewDisplayLinkWithTargetSelector(target objectivec.IObject, sel objc.SEL) CADisplayLink {
+func NewCADisplayLinkWithTargetSelector(target objectivec.IObject, sel objc.SEL) CADisplayLink {
 	rv := objc.Send[objc.ID](objc.ID(getCADisplayLinkClass().class), objc.Sel("displayLinkWithTarget:selector:"), target, sel)
 	return CADisplayLinkFromID(rv)
+}
+
+// Deprecated: Use [NewCADisplayLinkWithTargetSelector] instead.
+//
+//go:fix inline
+func NewDisplayLinkWithTargetSelector(target objectivec.IObject, sel objc.SEL) CADisplayLink {
+	return NewCADisplayLinkWithTargetSelector(target, sel)
 }
 
 // Registers the display link with a run loop.

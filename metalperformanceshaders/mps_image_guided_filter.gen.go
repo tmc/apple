@@ -149,18 +149,39 @@ func NewMPSImageGuidedFilter() MPSImageGuidedFilter {
 	return rv
 }
 
+// Deprecated: Use [NewMPSImageGuidedFilter] instead.
+//
+//go:fix inline
+func NewImageGuidedFilter() MPSImageGuidedFilter {
+	return NewMPSImageGuidedFilter()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
-func NewImageGuidedFilterWithCoder(aDecoder foundation.INSCoder) MPSImageGuidedFilter {
+func NewMPSImageGuidedFilterWithCoder(aDecoder foundation.INSCoder) MPSImageGuidedFilter {
 	instance := getMPSImageGuidedFilterClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), aDecoder)
 	return MPSImageGuidedFilterFromID(rv)
 }
 
+// Deprecated: Use [NewMPSImageGuidedFilterWithCoder] instead.
+//
+//go:fix inline
+func NewImageGuidedFilterWithCoder(aDecoder foundation.INSCoder) MPSImageGuidedFilter {
+	return NewMPSImageGuidedFilterWithCoder(aDecoder)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSImageGuidedFilter/init(coder:device:)
-func NewImageGuidedFilterWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSImageGuidedFilter {
+func NewMPSImageGuidedFilterWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSImageGuidedFilter {
 	instance := getMPSImageGuidedFilterClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:device:"), aDecoder, device)
 	return MPSImageGuidedFilterFromID(rv)
+}
+
+// Deprecated: Use [NewMPSImageGuidedFilterWithCoderDevice] instead.
+//
+//go:fix inline
+func NewImageGuidedFilterWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSImageGuidedFilter {
+	return NewMPSImageGuidedFilterWithCoderDevice(aDecoder, device)
 }
 
 // Initializes a new kernel object.
@@ -178,17 +199,31 @@ func NewImageGuidedFilterWithCoderDevice(aDecoder foundation.INSCoder, device me
 // supported.
 //
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(device:)
-func NewImageGuidedFilterWithDevice(device metal.MTLDevice) MPSImageGuidedFilter {
+func NewMPSImageGuidedFilterWithDevice(device metal.MTLDevice) MPSImageGuidedFilter {
 	instance := getMPSImageGuidedFilterClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:"), device)
 	return MPSImageGuidedFilterFromID(rv)
 }
 
+// Deprecated: Use [NewMPSImageGuidedFilterWithDevice] instead.
+//
+//go:fix inline
+func NewImageGuidedFilterWithDevice(device metal.MTLDevice) MPSImageGuidedFilter {
+	return NewMPSImageGuidedFilterWithDevice(device)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSImageGuidedFilter/init(device:kernelDiameter:)
-func NewImageGuidedFilterWithDeviceKernelDiameter(device metal.MTLDevice, kernelDiameter uint) MPSImageGuidedFilter {
+func NewMPSImageGuidedFilterWithDeviceKernelDiameter(device metal.MTLDevice, kernelDiameter uint) MPSImageGuidedFilter {
 	instance := getMPSImageGuidedFilterClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:kernelDiameter:"), device, kernelDiameter)
 	return MPSImageGuidedFilterFromID(rv)
+}
+
+// Deprecated: Use [NewMPSImageGuidedFilterWithDeviceKernelDiameter] instead.
+//
+//go:fix inline
+func NewImageGuidedFilterWithDeviceKernelDiameter(device metal.MTLDevice, kernelDiameter uint) MPSImageGuidedFilter {
+	return NewMPSImageGuidedFilterWithDeviceKernelDiameter(device, kernelDiameter)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSImageGuidedFilter/init(device:kernelDiameter:)

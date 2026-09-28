@@ -79,10 +79,60 @@ func registerSymbol(dst *uintptr, errDst *error, handle uintptr, name, introduce
 	*errDst = nil
 }
 
+// SymbolAddress returns the address of name in Metal, whether or not
+// this package generated a binding for it.
+//
+// What is generated is bounded by what is documented, and for a private
+// framework that is whatever a manifest happened to enumerate. The dylib
+// usually exports far more. Without this, a symbol nobody wrote down is
+// unreachable from a package that has already loaded the image holding it, and
+// the generated surface becomes a ceiling instead of a floor.
+//
+// The lookup is scoped to this framework's handle, not RTLD_DEFAULT, so a
+// symbol some other loaded image exports is not reported as this one's.
+func SymbolAddress(name string) (uintptr, error) {
+	if frameworkHandle == 0 {
+		return 0, fmt.Errorf("Metal: symbol %s unavailable because the framework could not be loaded", name)
+	}
+	sym, err := purego.Dlsym(frameworkHandle, name)
+	if err != nil || sym == 0 {
+		return 0, missingSymbolError(name, "", err)
+	}
+	return sym, nil
+}
+
+// BindFunc binds the Metal symbol name into fptr, which must be a
+// pointer to a func variable.
+//
+// The caller supplies the signature, and nothing checks it. A dylib records no
+// argument count or types for a C symbol, so a wrong signature here is not a
+// type error: it is the wrong number of machine words moved on a live stack,
+// and the failure surfaces somewhere else entirely. Prefer a generated binding,
+// whose signature carries recorded evidence, and reach for this only for a
+// symbol that has none.
+// purego.RegisterFunc panics on a signature it cannot lower; that is recovered
+// and returned, because an escape hatch that takes down the process on a
+// mistyped experiment is not one anybody can experiment with.
+func BindFunc(fptr any, name string) (err error) {
+	sym, err := SymbolAddress(name)
+	if err != nil {
+		return err
+	}
+	defer func() {
+		if r := recover(); r != nil {
+			err = fmt.Errorf("Metal: bind symbol %s: %v", name, r)
+		}
+	}()
+	purego.RegisterFunc(fptr, sym)
+	return nil
+}
+
 var _mTLCopyAllDevices func() []unsafe.Pointer
 var _mTLCopyAllDevicesErr error
 
-func tryMTLCopyAllDevices() ([]MTLDeviceObject, error) {
+// TryMTLCopyAllDevices is like [MTLCopyAllDevices] but returns an error
+// instead of panicking if MTLCopyAllDevices is unavailable at run time.
+func TryMTLCopyAllDevices() ([]MTLDeviceObject, error) {
 	if _mTLCopyAllDevices == nil {
 		return nil, symbolCallError("MTLCopyAllDevices", "10.11", _mTLCopyAllDevicesErr)
 	}
@@ -96,9 +146,12 @@ func tryMTLCopyAllDevices() ([]MTLDeviceObject, error) {
 
 // MTLCopyAllDevices returns an array of all the Metal device instances in the system.
 //
+// It panics if MTLCopyAllDevices is unavailable at run time;
+// use [TryMTLCopyAllDevices] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Metal/MTLCopyAllDevices()
 func MTLCopyAllDevices() []MTLDeviceObject {
-	result, callErr := tryMTLCopyAllDevices()
+	result, callErr := TryMTLCopyAllDevices()
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -108,7 +161,9 @@ func MTLCopyAllDevices() []MTLDeviceObject {
 var _mTLCopyAllDevicesWithObserver func(observer objectivec.Object, handler unsafe.Pointer) []unsafe.Pointer
 var _mTLCopyAllDevicesWithObserverErr error
 
-func tryMTLCopyAllDevicesWithObserver(observer objectivec.Object, handler MTLDeviceNotificationHandler) ([]MTLDeviceObject, error) {
+// TryMTLCopyAllDevicesWithObserver is like [MTLCopyAllDevicesWithObserver] but returns an error
+// instead of panicking if MTLCopyAllDevicesWithObserver is unavailable at run time.
+func TryMTLCopyAllDevicesWithObserver(observer objectivec.Object, handler MTLDeviceNotificationHandler) ([]MTLDeviceObject, error) {
 	if _mTLCopyAllDevicesWithObserver == nil {
 		return nil, symbolCallError("MTLCopyAllDevicesWithObserver", "10.13", _mTLCopyAllDevicesWithObserverErr)
 	}
@@ -127,9 +182,12 @@ func tryMTLCopyAllDevicesWithObserver(observer objectivec.Object, handler MTLDev
 
 // MTLCopyAllDevicesWithObserver returns an array of all the Metal GPU devices in the system and registers a notification handler that Metal calls when the device list changes.
 //
+// It panics if MTLCopyAllDevicesWithObserver is unavailable at run time;
+// use [TryMTLCopyAllDevicesWithObserver] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Metal/MTLCopyAllDevicesWithObserver
 func MTLCopyAllDevicesWithObserver(observer objectivec.Object, handler MTLDeviceNotificationHandler) []MTLDeviceObject {
-	result, callErr := tryMTLCopyAllDevicesWithObserver(observer, handler)
+	result, callErr := TryMTLCopyAllDevicesWithObserver(observer, handler)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -139,7 +197,9 @@ func MTLCopyAllDevicesWithObserver(observer objectivec.Object, handler MTLDevice
 var _mTLCreateSystemDefaultDevice func() unsafe.Pointer
 var _mTLCreateSystemDefaultDeviceErr error
 
-func tryMTLCreateSystemDefaultDevice() (MTLDeviceObject, error) {
+// TryMTLCreateSystemDefaultDevice is like [MTLCreateSystemDefaultDevice] but returns an error
+// instead of panicking if MTLCreateSystemDefaultDevice is unavailable at run time.
+func TryMTLCreateSystemDefaultDevice() (MTLDeviceObject, error) {
 	if _mTLCreateSystemDefaultDevice == nil {
 		return *new(MTLDeviceObject), symbolCallError("MTLCreateSystemDefaultDevice", "10.11", _mTLCreateSystemDefaultDeviceErr)
 	}
@@ -149,9 +209,12 @@ func tryMTLCreateSystemDefaultDevice() (MTLDeviceObject, error) {
 
 // MTLCreateSystemDefaultDevice returns the device instance Metal selects as the default.
 //
+// It panics if MTLCreateSystemDefaultDevice is unavailable at run time;
+// use [TryMTLCreateSystemDefaultDevice] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Metal/MTLCreateSystemDefaultDevice()
 func MTLCreateSystemDefaultDevice() MTLDeviceObject {
-	result, callErr := tryMTLCreateSystemDefaultDevice()
+	result, callErr := TryMTLCreateSystemDefaultDevice()
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -161,7 +224,9 @@ func MTLCreateSystemDefaultDevice() MTLDeviceObject {
 var _mTLIOCompressionContextAppendData func(context MTLIOCompressionContext, data unsafe.Pointer, size uintptr)
 var _mTLIOCompressionContextAppendDataErr error
 
-func tryMTLIOCompressionContextAppendData(context MTLIOCompressionContext, data unsafe.Pointer, size uintptr) error {
+// TryMTLIOCompressionContextAppendData is like [MTLIOCompressionContextAppendData] but returns an error
+// instead of panicking if MTLIOCompressionContextAppendData is unavailable at run time.
+func TryMTLIOCompressionContextAppendData(context MTLIOCompressionContext, data unsafe.Pointer, size uintptr) error {
 	if _mTLIOCompressionContextAppendData == nil {
 		return symbolCallError("MTLIOCompressionContextAppendData", "13.0", _mTLIOCompressionContextAppendDataErr)
 	}
@@ -171,9 +236,12 @@ func tryMTLIOCompressionContextAppendData(context MTLIOCompressionContext, data 
 
 // MTLIOCompressionContextAppendData adds data to a compression context.
 //
+// It panics if MTLIOCompressionContextAppendData is unavailable at run time;
+// use [TryMTLIOCompressionContextAppendData] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Metal/MTLIOCompressionContextAppendData(_:_:_:)
 func MTLIOCompressionContextAppendData(context MTLIOCompressionContext, data unsafe.Pointer, size uintptr) {
-	if callErr := tryMTLIOCompressionContextAppendData(context, data, size); callErr != nil {
+	if callErr := TryMTLIOCompressionContextAppendData(context, data, size); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -181,7 +249,9 @@ func MTLIOCompressionContextAppendData(context MTLIOCompressionContext, data uns
 var _mTLIOCompressionContextDefaultChunkSize func() uintptr
 var _mTLIOCompressionContextDefaultChunkSizeErr error
 
-func tryMTLIOCompressionContextDefaultChunkSize() (uintptr, error) {
+// TryMTLIOCompressionContextDefaultChunkSize is like [MTLIOCompressionContextDefaultChunkSize] but returns an error
+// instead of panicking if MTLIOCompressionContextDefaultChunkSize is unavailable at run time.
+func TryMTLIOCompressionContextDefaultChunkSize() (uintptr, error) {
 	if _mTLIOCompressionContextDefaultChunkSize == nil {
 		return 0, symbolCallError("MTLIOCompressionContextDefaultChunkSize", "", _mTLIOCompressionContextDefaultChunkSizeErr)
 	}
@@ -190,9 +260,12 @@ func tryMTLIOCompressionContextDefaultChunkSize() (uintptr, error) {
 
 // MTLIOCompressionContextDefaultChunkSize returns a compression chunk size you can use as a default for creating a compression context.
 //
+// It panics if MTLIOCompressionContextDefaultChunkSize is unavailable at run time;
+// use [TryMTLIOCompressionContextDefaultChunkSize] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Metal/MTLIOCompressionContextDefaultChunkSize()
 func MTLIOCompressionContextDefaultChunkSize() uintptr {
-	result, callErr := tryMTLIOCompressionContextDefaultChunkSize()
+	result, callErr := TryMTLIOCompressionContextDefaultChunkSize()
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -202,7 +275,9 @@ func MTLIOCompressionContextDefaultChunkSize() uintptr {
 var _mTLIOCreateCompressionContext func(path string, type_ MTLIOCompressionMethod, chunkSize uintptr) MTLIOCompressionContext
 var _mTLIOCreateCompressionContextErr error
 
-func tryMTLIOCreateCompressionContext(path string, type_ MTLIOCompressionMethod, chunkSize uintptr) (MTLIOCompressionContext, error) {
+// TryMTLIOCreateCompressionContext is like [MTLIOCreateCompressionContext] but returns an error
+// instead of panicking if MTLIOCreateCompressionContext is unavailable at run time.
+func TryMTLIOCreateCompressionContext(path string, type_ MTLIOCompressionMethod, chunkSize uintptr) (MTLIOCompressionContext, error) {
 	if _mTLIOCreateCompressionContext == nil {
 		return *new(MTLIOCompressionContext), symbolCallError("MTLIOCreateCompressionContext", "13.0", _mTLIOCreateCompressionContextErr)
 	}
@@ -211,9 +286,12 @@ func tryMTLIOCreateCompressionContext(path string, type_ MTLIOCompressionMethod,
 
 // MTLIOCreateCompressionContext creates a compression context that you use to compress data into a single file.
 //
+// It panics if MTLIOCreateCompressionContext is unavailable at run time;
+// use [TryMTLIOCreateCompressionContext] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Metal/MTLIOCreateCompressionContext
 func MTLIOCreateCompressionContext(path string, type_ MTLIOCompressionMethod, chunkSize uintptr) MTLIOCompressionContext {
-	result, callErr := tryMTLIOCreateCompressionContext(path, type_, chunkSize)
+	result, callErr := TryMTLIOCreateCompressionContext(path, type_, chunkSize)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -223,7 +301,9 @@ func MTLIOCreateCompressionContext(path string, type_ MTLIOCompressionMethod, ch
 var _mTLIOFlushAndDestroyCompressionContext func(context MTLIOCompressionContext) MTLIOCompressionStatus
 var _mTLIOFlushAndDestroyCompressionContextErr error
 
-func tryMTLIOFlushAndDestroyCompressionContext(context MTLIOCompressionContext) (MTLIOCompressionStatus, error) {
+// TryMTLIOFlushAndDestroyCompressionContext is like [MTLIOFlushAndDestroyCompressionContext] but returns an error
+// instead of panicking if MTLIOFlushAndDestroyCompressionContext is unavailable at run time.
+func TryMTLIOFlushAndDestroyCompressionContext(context MTLIOCompressionContext) (MTLIOCompressionStatus, error) {
 	if _mTLIOFlushAndDestroyCompressionContext == nil {
 		return *new(MTLIOCompressionStatus), symbolCallError("MTLIOFlushAndDestroyCompressionContext", "13.0", _mTLIOFlushAndDestroyCompressionContextErr)
 	}
@@ -232,9 +312,12 @@ func tryMTLIOFlushAndDestroyCompressionContext(context MTLIOCompressionContext) 
 
 // MTLIOFlushAndDestroyCompressionContext finishes compressing and saves the file that a compression context represents.
 //
+// It panics if MTLIOFlushAndDestroyCompressionContext is unavailable at run time;
+// use [TryMTLIOFlushAndDestroyCompressionContext] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Metal/MTLIOFlushAndDestroyCompressionContext(_:)
 func MTLIOFlushAndDestroyCompressionContext(context MTLIOCompressionContext) MTLIOCompressionStatus {
-	result, callErr := tryMTLIOFlushAndDestroyCompressionContext(context)
+	result, callErr := TryMTLIOFlushAndDestroyCompressionContext(context)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -244,7 +327,9 @@ func MTLIOFlushAndDestroyCompressionContext(context MTLIOCompressionContext) MTL
 var _mTLRemoveDeviceObserver func(observer objectivec.Object)
 var _mTLRemoveDeviceObserverErr error
 
-func tryMTLRemoveDeviceObserver(observer objectivec.Object) error {
+// TryMTLRemoveDeviceObserver is like [MTLRemoveDeviceObserver] but returns an error
+// instead of panicking if MTLRemoveDeviceObserver is unavailable at run time.
+func TryMTLRemoveDeviceObserver(observer objectivec.Object) error {
 	if _mTLRemoveDeviceObserver == nil {
 		return symbolCallError("MTLRemoveDeviceObserver", "10.13", _mTLRemoveDeviceObserverErr)
 	}
@@ -254,9 +339,12 @@ func tryMTLRemoveDeviceObserver(observer objectivec.Object) error {
 
 // MTLRemoveDeviceObserver removes a registered observer of device notifications.
 //
+// It panics if MTLRemoveDeviceObserver is unavailable at run time;
+// use [TryMTLRemoveDeviceObserver] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Metal/MTLRemoveDeviceObserver(_:)
 func MTLRemoveDeviceObserver(observer objectivec.Object) {
-	if callErr := tryMTLRemoveDeviceObserver(observer); callErr != nil {
+	if callErr := TryMTLRemoveDeviceObserver(observer); callErr != nil {
 		panic(callErr)
 	}
 }

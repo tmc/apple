@@ -109,25 +109,53 @@ func NewMPSImageLaplacian() MPSImageLaplacian {
 	return rv
 }
 
+// Deprecated: Use [NewMPSImageLaplacian] instead.
+//
+//go:fix inline
+func NewImageLaplacian() MPSImageLaplacian {
+	return NewMPSImageLaplacian()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
-func NewImageLaplacianWithCoder(aDecoder foundation.INSCoder) MPSImageLaplacian {
+func NewMPSImageLaplacianWithCoder(aDecoder foundation.INSCoder) MPSImageLaplacian {
 	instance := getMPSImageLaplacianClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), aDecoder)
 	return MPSImageLaplacianFromID(rv)
 }
 
+// Deprecated: Use [NewMPSImageLaplacianWithCoder] instead.
+//
+//go:fix inline
+func NewImageLaplacianWithCoder(aDecoder foundation.INSCoder) MPSImageLaplacian {
+	return NewMPSImageLaplacianWithCoder(aDecoder)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSUnaryImageKernel/init(coder:device:)
-func NewImageLaplacianWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSImageLaplacian {
+func NewMPSImageLaplacianWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSImageLaplacian {
 	instance := getMPSImageLaplacianClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:device:"), aDecoder, device)
 	return MPSImageLaplacianFromID(rv)
 }
 
+// Deprecated: Use [NewMPSImageLaplacianWithCoderDevice] instead.
+//
+//go:fix inline
+func NewImageLaplacianWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSImageLaplacian {
+	return NewMPSImageLaplacianWithCoderDevice(aDecoder, device)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSUnaryImageKernel/init(device:)
-func NewImageLaplacianWithDevice(device metal.MTLDevice) MPSImageLaplacian {
+func NewMPSImageLaplacianWithDevice(device metal.MTLDevice) MPSImageLaplacian {
 	instance := getMPSImageLaplacianClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:"), device)
 	return MPSImageLaplacianFromID(rv)
+}
+
+// Deprecated: Use [NewMPSImageLaplacianWithDevice] instead.
+//
+//go:fix inline
+func NewImageLaplacianWithDevice(device metal.MTLDevice) MPSImageLaplacian {
+	return NewMPSImageLaplacianWithDevice(device)
 }
 
 // The value added to a convolved pixel before it is converted back to its

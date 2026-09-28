@@ -104,6 +104,13 @@ func NewNSAsynchronousFetchResult() NSAsynchronousFetchResult {
 	return rv
 }
 
+// Deprecated: Use [NewNSAsynchronousFetchResult] instead.
+//
+//go:fix inline
+func NewAsynchronousFetchResult() NSAsynchronousFetchResult {
+	return NewNSAsynchronousFetchResult()
+}
+
 // The underlying fetch request that was executed.
 //
 // See: https://developer.apple.com/documentation/CoreData/NSAsynchronousFetchResult/fetchRequest

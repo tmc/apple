@@ -146,16 +146,37 @@ func NewMPSNDArrayDescriptor() MPSNDArrayDescriptor {
 	return rv
 }
 
+// Deprecated: Use [NewMPSNDArrayDescriptor] instead.
+//
+//go:fix inline
+func NewNDArrayDescriptor() MPSNDArrayDescriptor {
+	return NewMPSNDArrayDescriptor()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNDArrayDescriptor/init(dataType:dimensionCount:dimensionSizes:)
-func NewNDArrayDescriptorWithDataTypeDimensionCountDimensionSizes(dataType MPSDataType, numberOfDimensions uint, dimensionSizes *uint) MPSNDArrayDescriptor {
+func NewMPSNDArrayDescriptorWithDataTypeDimensionCountDimensionSizes(dataType MPSDataType, numberOfDimensions uint, dimensionSizes *uint) MPSNDArrayDescriptor {
 	rv := objc.Send[objc.ID](objc.ID(getMPSNDArrayDescriptorClass().class), objc.Sel("descriptorWithDataType:dimensionCount:dimensionSizes:"), dataType, numberOfDimensions, unsafe.Pointer(dimensionSizes))
 	return MPSNDArrayDescriptorFromID(rv)
 }
 
+// Deprecated: Use [NewMPSNDArrayDescriptorWithDataTypeDimensionCountDimensionSizes] instead.
+//
+//go:fix inline
+func NewNDArrayDescriptorWithDataTypeDimensionCountDimensionSizes(dataType MPSDataType, numberOfDimensions uint, dimensionSizes *uint) MPSNDArrayDescriptor {
+	return NewMPSNDArrayDescriptorWithDataTypeDimensionCountDimensionSizes(dataType, numberOfDimensions, dimensionSizes)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNDArrayDescriptor/init(dataType:shape:)
-func NewNDArrayDescriptorWithDataTypeShape(dataType MPSDataType, shape []foundation.NSNumber) MPSNDArrayDescriptor {
+func NewMPSNDArrayDescriptorWithDataTypeShape(dataType MPSDataType, shape []foundation.NSNumber) MPSNDArrayDescriptor {
 	rv := objc.Send[objc.ID](objc.ID(getMPSNDArrayDescriptorClass().class), objc.Sel("descriptorWithDataType:shape:"), dataType, objectivec.IObjectSliceToNSArray(shape))
 	return MPSNDArrayDescriptorFromID(rv)
+}
+
+// Deprecated: Use [NewMPSNDArrayDescriptorWithDataTypeShape] instead.
+//
+//go:fix inline
+func NewNDArrayDescriptorWithDataTypeShape(dataType MPSDataType, shape []foundation.NSNumber) MPSNDArrayDescriptor {
+	return NewMPSNDArrayDescriptorWithDataTypeShape(dataType, shape)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNDArrayDescriptor/dimensionOrder()

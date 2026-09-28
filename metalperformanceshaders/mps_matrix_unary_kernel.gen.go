@@ -119,18 +119,39 @@ func NewMPSMatrixUnaryKernel() MPSMatrixUnaryKernel {
 	return rv
 }
 
+// Deprecated: Use [NewMPSMatrixUnaryKernel] instead.
+//
+//go:fix inline
+func NewMatrixUnaryKernel() MPSMatrixUnaryKernel {
+	return NewMPSMatrixUnaryKernel()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
-func NewMatrixUnaryKernelWithCoder(aDecoder foundation.INSCoder) MPSMatrixUnaryKernel {
+func NewMPSMatrixUnaryKernelWithCoder(aDecoder foundation.INSCoder) MPSMatrixUnaryKernel {
 	instance := getMPSMatrixUnaryKernelClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), aDecoder)
 	return MPSMatrixUnaryKernelFromID(rv)
 }
 
+// Deprecated: Use [NewMPSMatrixUnaryKernelWithCoder] instead.
+//
+//go:fix inline
+func NewMatrixUnaryKernelWithCoder(aDecoder foundation.INSCoder) MPSMatrixUnaryKernel {
+	return NewMPSMatrixUnaryKernelWithCoder(aDecoder)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:device:)
-func NewMatrixUnaryKernelWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSMatrixUnaryKernel {
+func NewMPSMatrixUnaryKernelWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSMatrixUnaryKernel {
 	instance := getMPSMatrixUnaryKernelClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:device:"), aDecoder, device)
 	return MPSMatrixUnaryKernelFromID(rv)
+}
+
+// Deprecated: Use [NewMPSMatrixUnaryKernelWithCoderDevice] instead.
+//
+//go:fix inline
+func NewMatrixUnaryKernelWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSMatrixUnaryKernel {
+	return NewMPSMatrixUnaryKernelWithCoderDevice(aDecoder, device)
 }
 
 // Initializes a new kernel object.
@@ -148,10 +169,17 @@ func NewMatrixUnaryKernelWithCoderDevice(aDecoder foundation.INSCoder, device me
 // supported.
 //
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(device:)
-func NewMatrixUnaryKernelWithDevice(device metal.MTLDevice) MPSMatrixUnaryKernel {
+func NewMPSMatrixUnaryKernelWithDevice(device metal.MTLDevice) MPSMatrixUnaryKernel {
 	instance := getMPSMatrixUnaryKernelClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:"), device)
 	return MPSMatrixUnaryKernelFromID(rv)
+}
+
+// Deprecated: Use [NewMPSMatrixUnaryKernelWithDevice] instead.
+//
+//go:fix inline
+func NewMatrixUnaryKernelWithDevice(device metal.MTLDevice) MPSMatrixUnaryKernel {
+	return NewMPSMatrixUnaryKernelWithDevice(device)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSMatrixUnaryKernel/batchSize

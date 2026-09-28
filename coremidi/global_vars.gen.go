@@ -157,6 +157,12 @@ var (
 	//
 	// See: https://developer.apple.com/documentation/CoreMIDI/kMIDIPropertyDriverVersion
 	KMIDIPropertyDriverVersion string
+	// KMIDIPropertyFactoryPatchNameFile is an alias to the device’s current factory patch name file.
+	//
+	// Deprecated: Deprecated since macOS 10.2. Use [kMIDIPropertyNameConfiguration](<https://developer.apple.com/documentation/CoreMIDI/kMIDIPropertyNameConfiguration>) instead.
+	//
+	// See: https://developer.apple.com/documentation/CoreMIDI/kMIDIPropertyFactoryPatchNameFile
+	KMIDIPropertyFactoryPatchNameFile string
 	// KMIDIPropertyImage is the full path to a device icon on the system.
 	//
 	// See: https://developer.apple.com/documentation/CoreMIDI/kMIDIPropertyImage
@@ -209,6 +215,12 @@ var (
 	//
 	// See: https://developer.apple.com/documentation/CoreMIDI/kMIDIPropertyName
 	KMIDIPropertyName string
+	// KMIDIPropertyNameConfiguration is an XML representation of the device’s current patch, note, and control name values.
+	//
+	// Deprecated: Deprecated since macOS 10.15. Use [kMIDIPropertyNameConfigurationDictionary](<https://developer.apple.com/documentation/CoreMIDI/kMIDIPropertyNameConfigurationDictionary>) instead.
+	//
+	// See: https://developer.apple.com/documentation/CoreMIDI/kMIDIPropertyNameConfiguration
+	KMIDIPropertyNameConfiguration string
 	// KMIDIPropertyNameConfigurationDictionary is the device’s current patch, note, and control name values in MIDINameDocument XML format.
 	//
 	// See: https://developer.apple.com/documentation/CoreMIDI/kMIDIPropertyNameConfigurationDictionary
@@ -313,6 +325,12 @@ var (
 	//
 	// See: https://developer.apple.com/documentation/CoreMIDI/kMIDIPropertyUniqueID
 	KMIDIPropertyUniqueID string
+	// KMIDIPropertyUserPatchNameFile is an alias to the device’s current user patch name file.
+	//
+	// Deprecated: Deprecated since macOS 10.2. Use [kMIDIPropertyNameConfiguration](<https://developer.apple.com/documentation/CoreMIDI/kMIDIPropertyNameConfiguration>) instead.
+	//
+	// See: https://developer.apple.com/documentation/CoreMIDI/kMIDIPropertyUserPatchNameFile
+	KMIDIPropertyUserPatchNameFile string
 )
 
 func init() {
@@ -538,6 +556,16 @@ func init() {
 		}
 	}
 
+	if ptr, err := purego.Dlsym(frameworkHandle, "kMIDIPropertyFactoryPatchNameFile"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				KMIDIPropertyFactoryPatchNameFile = objc.GoString(cstr)
+			}
+		}
+	}
+
 	if ptr, err := purego.Dlsym(frameworkHandle, "kMIDIPropertyImage"); err == nil && ptr != 0 {
 		nsStringID := objc.IDValueAt(ptr)
 		if nsStringID != 0 {
@@ -664,6 +692,16 @@ func init() {
 			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
 			if cstr != nil {
 				KMIDIPropertyName = objc.GoString(cstr)
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "kMIDIPropertyNameConfiguration"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				KMIDIPropertyNameConfiguration = objc.GoString(cstr)
 			}
 		}
 	}
@@ -934,6 +972,16 @@ func init() {
 			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
 			if cstr != nil {
 				KMIDIPropertyUniqueID = objc.GoString(cstr)
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "kMIDIPropertyUserPatchNameFile"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				KMIDIPropertyUserPatchNameFile = objc.GoString(cstr)
 			}
 		}
 	}

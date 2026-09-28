@@ -130,6 +130,13 @@ func NewCIColorKernel() CIColorKernel {
 	return rv
 }
 
+// Deprecated: Use [NewCIColorKernel] instead.
+//
+//go:fix inline
+func NewColorKernel() CIColorKernel {
+	return NewCIColorKernel()
+}
+
 // Creates a single kernel object using a Metal Shading Language (MSL) kernel
 // function.
 //
@@ -196,7 +203,7 @@ func NewCIColorKernel() CIColorKernel {
 // See: https://developer.apple.com/documentation/CoreImage/CIKernel/init(functionName:fromMetalLibraryData:)
 //
 // [Bundle]: https://developer.apple.com/library/archive/documentation/General/Conceptual/DevPedia-CocoaCore/Bundle.html#//apple_ref/doc/uid/TP40008195-CH4
-func NewColorKernelWithFunctionNameFromMetalLibraryDataError(name string, data foundation.NSData) (CIColorKernel, error) {
+func NewCIColorKernelWithFunctionNameFromMetalLibraryDataError(name string, data foundation.NSData) (CIColorKernel, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](objc.ID(getCIColorKernelClass().class), objc.Sel("kernelWithFunctionName:fromMetalLibraryData:error:"), objc.String(name), data, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
@@ -207,6 +214,13 @@ func NewColorKernelWithFunctionNameFromMetalLibraryDataError(name string, data f
 		return CIColorKernel{}, objc.ErrInitFailed
 	}
 	return CIColorKernelFromID(rv), nil
+}
+
+// Deprecated: Use [NewCIColorKernelWithFunctionNameFromMetalLibraryDataError] instead.
+//
+//go:fix inline
+func NewColorKernelWithFunctionNameFromMetalLibraryDataError(name string, data foundation.NSData) (CIColorKernel, error) {
+	return NewCIColorKernelWithFunctionNameFromMetalLibraryDataError(name, data)
 }
 
 // Creates a single kernel object using a Metal Shading Language kernel
@@ -231,7 +245,7 @@ func NewColorKernelWithFunctionNameFromMetalLibraryDataError(name string, data f
 // the same filter graph as traditional CIKL kernels.
 //
 // See: https://developer.apple.com/documentation/CoreImage/CIKernel/init(functionName:fromMetalLibraryData:outputPixelFormat:)
-func NewColorKernelWithFunctionNameFromMetalLibraryDataOutputPixelFormatError(name string, data foundation.NSData, format CIFormat) (CIColorKernel, error) {
+func NewCIColorKernelWithFunctionNameFromMetalLibraryDataOutputPixelFormatError(name string, data foundation.NSData, format CIFormat) (CIColorKernel, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](objc.ID(getCIColorKernelClass().class), objc.Sel("kernelWithFunctionName:fromMetalLibraryData:outputPixelFormat:error:"), objc.String(name), data, format, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
@@ -242,6 +256,43 @@ func NewColorKernelWithFunctionNameFromMetalLibraryDataOutputPixelFormatError(na
 		return CIColorKernel{}, objc.ErrInitFailed
 	}
 	return CIColorKernelFromID(rv), nil
+}
+
+// Deprecated: Use [NewCIColorKernelWithFunctionNameFromMetalLibraryDataOutputPixelFormatError] instead.
+//
+//go:fix inline
+func NewColorKernelWithFunctionNameFromMetalLibraryDataOutputPixelFormatError(name string, data foundation.NSData, format CIFormat) (CIColorKernel, error) {
+	return NewCIColorKernelWithFunctionNameFromMetalLibraryDataOutputPixelFormatError(name, data, format)
+}
+
+// Creates a color kernel object from the specified kernel source code.
+//
+// string: A program in the Core Image Kernel Language that contains a single routine
+// marked using the `kernel` keyword.
+//
+// # Return Value
+//
+// A new color kernel object, or `nil` if the specified source code does not
+// contain a valid color kernel routine.
+//
+// # Discussion
+//
+// This method is similar to the [CIKernelClass.KernelWithString] method of
+// the superclass [CIKernel], but creates only color kernels. Use this method
+// when you want to ensure that the type of kernel object returned (if any) is
+// always [CIColorKernel].
+//
+// See: https://developer.apple.com/documentation/CoreImage/CIColorKernel/init(source:)
+func NewCIColorKernelWithString(string_ string) CIColorKernel {
+	rv := objc.Send[objc.ID](objc.ID(getCIColorKernelClass().class), objc.Sel("kernelWithString:"), objc.String(string_))
+	return CIColorKernelFromID(rv)
+}
+
+// Deprecated: Use [NewCIColorKernelWithString] instead.
+//
+//go:fix inline
+func NewColorKernelWithString(string_ string) CIColorKernel {
+	return NewCIColorKernelWithString(string_)
 }
 
 // Creates a new image using the kernel and specified arguments.

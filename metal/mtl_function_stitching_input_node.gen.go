@@ -121,16 +121,30 @@ func NewMTLFunctionStitchingInputNode() MTLFunctionStitchingInputNode {
 	return rv
 }
 
+// Deprecated: Use [NewMTLFunctionStitchingInputNode] instead.
+//
+//go:fix inline
+func NewFunctionStitchingInputNode() MTLFunctionStitchingInputNode {
+	return NewMTLFunctionStitchingInputNode()
+}
+
 // Creates a new input node.
 //
 // argument: The index of the parameter in the stitched function’s parameter list. The
 // first parameter is `0`, the second is `1`, and so on.
 //
 // See: https://developer.apple.com/documentation/Metal/MTLFunctionStitchingInputNode/init(argumentIndex:)
-func NewFunctionStitchingInputNodeWithArgumentIndex(argument uint) MTLFunctionStitchingInputNode {
+func NewMTLFunctionStitchingInputNodeWithArgumentIndex(argument uint) MTLFunctionStitchingInputNode {
 	instance := getMTLFunctionStitchingInputNodeClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithArgumentIndex:"), argument)
 	return MTLFunctionStitchingInputNodeFromID(rv)
+}
+
+// Deprecated: Use [NewMTLFunctionStitchingInputNodeWithArgumentIndex] instead.
+//
+//go:fix inline
+func NewFunctionStitchingInputNodeWithArgumentIndex(argument uint) MTLFunctionStitchingInputNode {
+	return NewMTLFunctionStitchingInputNodeWithArgumentIndex(argument)
 }
 
 // Creates a new input node.

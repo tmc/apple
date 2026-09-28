@@ -106,6 +106,13 @@ func NewMTLTensorAuxiliaryPlaneType() MTLTensorAuxiliaryPlaneType {
 	return rv
 }
 
+// Deprecated: Use [NewMTLTensorAuxiliaryPlaneType] instead.
+//
+//go:fix inline
+func NewTensorAuxiliaryPlaneType() MTLTensorAuxiliaryPlaneType {
+	return NewMTLTensorAuxiliaryPlaneType()
+}
+
 // The number of data plane elements that correspond to one element in this
 // plane.
 //

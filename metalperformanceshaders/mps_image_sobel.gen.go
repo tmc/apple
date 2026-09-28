@@ -122,18 +122,39 @@ func NewMPSImageSobel() MPSImageSobel {
 	return rv
 }
 
+// Deprecated: Use [NewMPSImageSobel] instead.
+//
+//go:fix inline
+func NewImageSobel() MPSImageSobel {
+	return NewMPSImageSobel()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
-func NewImageSobelWithCoder(aDecoder foundation.INSCoder) MPSImageSobel {
+func NewMPSImageSobelWithCoder(aDecoder foundation.INSCoder) MPSImageSobel {
 	instance := getMPSImageSobelClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), aDecoder)
 	return MPSImageSobelFromID(rv)
 }
 
+// Deprecated: Use [NewMPSImageSobelWithCoder] instead.
+//
+//go:fix inline
+func NewImageSobelWithCoder(aDecoder foundation.INSCoder) MPSImageSobel {
+	return NewMPSImageSobelWithCoder(aDecoder)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSImageSobel/init(coder:device:)
-func NewImageSobelWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSImageSobel {
+func NewMPSImageSobelWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSImageSobel {
 	instance := getMPSImageSobelClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:device:"), aDecoder, device)
 	return MPSImageSobelFromID(rv)
+}
+
+// Deprecated: Use [NewMPSImageSobelWithCoderDevice] instead.
+//
+//go:fix inline
+func NewImageSobelWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSImageSobel {
+	return NewMPSImageSobelWithCoderDevice(aDecoder, device)
 }
 
 // Initializes a Sobel filter on a given device using the default color
@@ -151,10 +172,17 @@ func NewImageSobelWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTL
 // BT.601/JPEG standard: `{0.299f, 0.587f, 0.114f}`.
 //
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSImageSobel/init(device:)
-func NewImageSobelWithDevice(device metal.MTLDevice) MPSImageSobel {
+func NewMPSImageSobelWithDevice(device metal.MTLDevice) MPSImageSobel {
 	instance := getMPSImageSobelClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:"), device)
 	return MPSImageSobelFromID(rv)
+}
+
+// Deprecated: Use [NewMPSImageSobelWithDevice] instead.
+//
+//go:fix inline
+func NewImageSobelWithDevice(device metal.MTLDevice) MPSImageSobel {
+	return NewMPSImageSobelWithDevice(device)
 }
 
 // Initializes a Sobel filter on a given device using a specific color
@@ -173,10 +201,17 @@ func NewImageSobelWithDevice(device metal.MTLDevice) MPSImageSobel {
 // An initialized Sobel filter object.
 //
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSImageSobel/init(device:linearGrayColorTransform:)
-func NewImageSobelWithDeviceLinearGrayColorTransform(device metal.MTLDevice, transform *float32) MPSImageSobel {
+func NewMPSImageSobelWithDeviceLinearGrayColorTransform(device metal.MTLDevice, transform *float32) MPSImageSobel {
 	instance := getMPSImageSobelClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:linearGrayColorTransform:"), device, transform)
 	return MPSImageSobelFromID(rv)
+}
+
+// Deprecated: Use [NewMPSImageSobelWithDeviceLinearGrayColorTransform] instead.
+//
+//go:fix inline
+func NewImageSobelWithDeviceLinearGrayColorTransform(device metal.MTLDevice, transform *float32) MPSImageSobel {
+	return NewMPSImageSobelWithDeviceLinearGrayColorTransform(device, transform)
 }
 
 // Initializes a Sobel filter on a given device using a specific color

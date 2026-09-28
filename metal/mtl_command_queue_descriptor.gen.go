@@ -108,6 +108,13 @@ func NewMTLCommandQueueDescriptor() MTLCommandQueueDescriptor {
 	return rv
 }
 
+// Deprecated: Use [NewMTLCommandQueueDescriptor] instead.
+//
+//go:fix inline
+func NewCommandQueueDescriptor() MTLCommandQueueDescriptor {
+	return NewMTLCommandQueueDescriptor()
+}
+
 // The shader logging configuration that the command queue uses.
 //
 // See: https://developer.apple.com/documentation/Metal/MTLCommandQueueDescriptor/logState

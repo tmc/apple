@@ -39,6 +39,11 @@ type MTLCommandQueue interface {
 	// See: https://developer.apple.com/documentation/Metal/MTLCommandQueue/removeResidencySet(_:)
 	RemoveResidencySet(residencySet MTLResidencySet)
 
+	// Informs Xcode about when GPU Frame Capture starts and stops.
+	//
+	// See: https://developer.apple.com/documentation/Metal/MTLCommandQueue/insertDebugCaptureBoundary()
+	InsertDebugCaptureBoundary()
+
 	// Applies multiple residency sets to a queue, which Metal applies to the queue’s command buffers as you commit them.
 	//
 	// See: https://developer.apple.com/documentation/Metal/MTLCommandQueue/addResidencySets:count:
@@ -202,6 +207,40 @@ func (o MTLCommandQueueObject) AddResidencySet(residencySet MTLResidencySet) {
 // [Simplifying GPU resource management with residency sets]: https://developer.apple.com/documentation/Metal/simplifying-gpu-resource-management-with-residency-sets
 func (o MTLCommandQueueObject) RemoveResidencySet(residencySet MTLResidencySet) {
 	objc.Send[struct{}](o.ID, objc.Sel("removeResidencySet:"), residencySet)
+}
+
+// Informs Xcode about when GPU Frame Capture starts and stops.
+//
+// # Discussion
+//
+// You can explicitly define the boundary between two GPU captures by calling
+// this method, which overrides the default behavior in Xcode when you caputre
+// a GPU frame. If your app doesn’t call the method, Xcode adds a frame
+// boundary each time your app calls the [PresentDrawable] or
+// [PresentDrawableAtTime] methods.
+//
+// For example, an app with a single drawable may not need this method because
+// the default behavior’s implicit frame boundaries are appropriate for that
+// scenario.
+//
+// [insertDebugCaptureBoundary-1]
+//
+// However, you may want to create explicit frame boundaries for apps with
+// multiple drawables that produce frames at different rates.
+//
+// [insertDebugCaptureBoundary-2]
+//
+// In this example scenario, the app uses three drawables, each of which
+// presents their frames at different rates or times. The developer can use
+// this method to add arbitrary boundaries that create two captures. The first
+// capture contains the first two frames from Drawable A, the first frame from
+// Drawable B, and the first frame from Drawable C. The second capture
+// contains the third and fourth frames from Drawable A, the second frame from
+// Drawable B, and the second and third frames from Drawable C.
+//
+// See: https://developer.apple.com/documentation/Metal/MTLCommandQueue/insertDebugCaptureBoundary()
+func (o MTLCommandQueueObject) InsertDebugCaptureBoundary() {
+	objc.Send[struct{}](o.ID, objc.Sel("insertDebugCaptureBoundary"))
 }
 
 // Applies multiple residency sets to a queue, which Metal applies to the

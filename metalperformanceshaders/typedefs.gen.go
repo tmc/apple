@@ -17,33 +17,33 @@ type MPSAccelerationStructureCompletionHandler = func(MPSAccelerationStructure)
 // MPSCNNArithmeticGradientStateBatch is a batch of arithmetic gradient state instances.
 //
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNArithmeticGradientStateBatch
-type MPSCNNArithmeticGradientStateBatch = []*MPSCNNArithmeticGradientState
+type MPSCNNArithmeticGradientStateBatch = []MPSCNNArithmeticGradientState
 
 // MPSCNNConvolutionGradientStateBatch is a batch of convolution gradient state instances.
 //
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNConvolutionGradientStateBatch
-type MPSCNNConvolutionGradientStateBatch = []*MPSCNNConvolutionGradientState
+type MPSCNNConvolutionGradientStateBatch = []MPSCNNConvolutionGradientState
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNConvolutionTransposeGradientStateBatch
-type MPSCNNConvolutionTransposeGradientStateBatch = []*MPSCNNConvolutionTransposeGradientState
+type MPSCNNConvolutionTransposeGradientStateBatch = []MPSCNNConvolutionTransposeGradientState
 
 // MPSCNNDropoutGradientStateBatch is a batch of dropout gradient state instances.
 //
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNDropoutGradientStateBatch
-type MPSCNNDropoutGradientStateBatch = []*MPSCNNDropoutGradientState
+type MPSCNNDropoutGradientStateBatch = []MPSCNNDropoutGradientState
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNGroupNormalizationGradientStateBatch
-type MPSCNNGroupNormalizationGradientStateBatch = []*MPSCNNGroupNormalizationGradientState
+type MPSCNNGroupNormalizationGradientStateBatch = []MPSCNNGroupNormalizationGradientState
 
 // MPSCNNInstanceNormalizationGradientStateBatch is a batch of instance normalization gradient state instances.
 //
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNInstanceNormalizationGradientStateBatch
-type MPSCNNInstanceNormalizationGradientStateBatch = []*MPSCNNInstanceNormalizationGradientState
+type MPSCNNInstanceNormalizationGradientStateBatch = []MPSCNNInstanceNormalizationGradientState
 
 // MPSCNNLossLabelsBatch is a batch of loss labels instances.
 //
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNLossLabelsBatch
-type MPSCNNLossLabelsBatch = []*MPSCNNLossLabels
+type MPSCNNLossLabelsBatch = []MPSCNNLossLabels
 
 // MPSCopyAllocator is a block to make a copy of a source texture for filters that can only execute out of place.
 //
@@ -65,17 +65,17 @@ type MPSGradientNodeBlock = func(MPSNNFilterNode, MPSNNFilterNode, MPSNNImageNod
 // MPSImageBatch is a batch of Metal Performance Shader image instances.
 //
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSImageBatch
-type MPSImageBatch = []*MPSImage
+type MPSImageBatch = []MPSImage
 
 // MPSNNBinaryGradientStateBatch is a batch of binary gradient state instances.
 //
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNBinaryGradientStateBatch
-type MPSNNBinaryGradientStateBatch = []*MPSNNBinaryGradientState
+type MPSNNBinaryGradientStateBatch = []MPSNNBinaryGradientState
 
 // MPSNNGradientStateBatch is a batch of gradient state instances.
 //
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNGradientStateBatch
-type MPSNNGradientStateBatch = []*MPSNNGradientState
+type MPSNNGradientStateBatch = []MPSNNGradientState
 
 // MPSNNGraphCompletionHandler is a notification when an asynchronous graph execution has finished.
 //
@@ -83,7 +83,7 @@ type MPSNNGradientStateBatch = []*MPSNNGradientState
 type MPSNNGraphCompletionHandler = func(MPSImage, foundation.NSError)
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNMultiaryGradientStateBatch
-type MPSNNMultiaryGradientStateBatch = []*MPSNNMultiaryGradientState
+type MPSNNMultiaryGradientStateBatch = []MPSNNMultiaryGradientState
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSShape
 type MPSShape = []*foundation.NSNumber
@@ -91,4 +91,4 @@ type MPSShape = []*foundation.NSNumber
 // MPSStateBatch is a batch of Metal Performance Shader state instances.
 //
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSStateBatch
-type MPSStateBatch = []*MPSState
+type MPSStateBatch = []MPSState

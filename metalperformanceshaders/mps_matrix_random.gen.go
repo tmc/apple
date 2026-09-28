@@ -124,18 +124,39 @@ func NewMPSMatrixRandom() MPSMatrixRandom {
 	return rv
 }
 
+// Deprecated: Use [NewMPSMatrixRandom] instead.
+//
+//go:fix inline
+func NewMatrixRandom() MPSMatrixRandom {
+	return NewMPSMatrixRandom()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
-func NewMatrixRandomWithCoder(aDecoder foundation.INSCoder) MPSMatrixRandom {
+func NewMPSMatrixRandomWithCoder(aDecoder foundation.INSCoder) MPSMatrixRandom {
 	instance := getMPSMatrixRandomClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), aDecoder)
 	return MPSMatrixRandomFromID(rv)
 }
 
+// Deprecated: Use [NewMPSMatrixRandomWithCoder] instead.
+//
+//go:fix inline
+func NewMatrixRandomWithCoder(aDecoder foundation.INSCoder) MPSMatrixRandom {
+	return NewMPSMatrixRandomWithCoder(aDecoder)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:device:)
-func NewMatrixRandomWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSMatrixRandom {
+func NewMPSMatrixRandomWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSMatrixRandom {
 	instance := getMPSMatrixRandomClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:device:"), aDecoder, device)
 	return MPSMatrixRandomFromID(rv)
+}
+
+// Deprecated: Use [NewMPSMatrixRandomWithCoderDevice] instead.
+//
+//go:fix inline
+func NewMatrixRandomWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSMatrixRandom {
+	return NewMPSMatrixRandomWithCoderDevice(aDecoder, device)
 }
 
 // Initializes a new kernel object.
@@ -153,10 +174,17 @@ func NewMatrixRandomWithCoderDevice(aDecoder foundation.INSCoder, device metal.M
 // supported.
 //
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(device:)
-func NewMatrixRandomWithDevice(device metal.MTLDevice) MPSMatrixRandom {
+func NewMPSMatrixRandomWithDevice(device metal.MTLDevice) MPSMatrixRandom {
 	instance := getMPSMatrixRandomClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:"), device)
 	return MPSMatrixRandomFromID(rv)
+}
+
+// Deprecated: Use [NewMPSMatrixRandomWithDevice] instead.
+//
+//go:fix inline
+func NewMatrixRandomWithDevice(device metal.MTLDevice) MPSMatrixRandom {
+	return NewMPSMatrixRandomWithDevice(device)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSMatrixRandom/encode(commandBuffer:destinationMatrix:)

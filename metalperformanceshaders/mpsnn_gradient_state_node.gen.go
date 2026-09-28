@@ -85,3 +85,10 @@ func NewMPSNNGradientStateNode() MPSNNGradientStateNode {
 	rv := objc.Send[MPSNNGradientStateNode](objc.ID(class.class), objc.Sel("new"))
 	return rv
 }
+
+// Deprecated: Use [NewMPSNNGradientStateNode] instead.
+//
+//go:fix inline
+func NewGradientStateNode() MPSNNGradientStateNode {
+	return NewMPSNNGradientStateNode()
+}

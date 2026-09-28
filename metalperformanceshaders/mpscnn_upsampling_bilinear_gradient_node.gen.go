@@ -111,11 +111,25 @@ func NewMPSCNNUpsamplingBilinearGradientNode() MPSCNNUpsamplingBilinearGradientN
 	return rv
 }
 
+// Deprecated: Use [NewMPSCNNUpsamplingBilinearGradientNode] instead.
+//
+//go:fix inline
+func NewCNNUpsamplingBilinearGradientNode() MPSCNNUpsamplingBilinearGradientNode {
+	return NewMPSCNNUpsamplingBilinearGradientNode()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNUpsamplingBilinearGradientNode/init(sourceGradient:sourceImage:gradientState:scaleFactorX:scaleFactorY:)
-func NewCNNUpsamplingBilinearGradientNodeWithSourceGradientSourceImageGradientStateScaleFactorXScaleFactorY(sourceGradient IMPSNNImageNode, sourceImage IMPSNNImageNode, gradientState IMPSNNGradientStateNode, scaleFactorX float64, scaleFactorY float64) MPSCNNUpsamplingBilinearGradientNode {
+func NewMPSCNNUpsamplingBilinearGradientNodeWithSourceGradientSourceImageGradientStateScaleFactorXScaleFactorY(sourceGradient IMPSNNImageNode, sourceImage IMPSNNImageNode, gradientState IMPSNNGradientStateNode, scaleFactorX float64, scaleFactorY float64) MPSCNNUpsamplingBilinearGradientNode {
 	instance := getMPSCNNUpsamplingBilinearGradientNodeClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithSourceGradient:sourceImage:gradientState:scaleFactorX:scaleFactorY:"), sourceGradient, sourceImage, gradientState, scaleFactorX, scaleFactorY)
 	return MPSCNNUpsamplingBilinearGradientNodeFromID(rv)
+}
+
+// Deprecated: Use [NewMPSCNNUpsamplingBilinearGradientNodeWithSourceGradientSourceImageGradientStateScaleFactorXScaleFactorY] instead.
+//
+//go:fix inline
+func NewCNNUpsamplingBilinearGradientNodeWithSourceGradientSourceImageGradientStateScaleFactorXScaleFactorY(sourceGradient IMPSNNImageNode, sourceImage IMPSNNImageNode, gradientState IMPSNNGradientStateNode, scaleFactorX float64, scaleFactorY float64) MPSCNNUpsamplingBilinearGradientNode {
+	return NewMPSCNNUpsamplingBilinearGradientNodeWithSourceGradientSourceImageGradientStateScaleFactorXScaleFactorY(sourceGradient, sourceImage, gradientState, scaleFactorX, scaleFactorY)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNUpsamplingBilinearGradientNode/init(sourceGradient:sourceImage:gradientState:scaleFactorX:scaleFactorY:)

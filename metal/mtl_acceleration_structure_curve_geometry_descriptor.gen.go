@@ -214,6 +214,13 @@ func NewMTLAccelerationStructureCurveGeometryDescriptor() MTLAccelerationStructu
 	return rv
 }
 
+// Deprecated: Use [NewMTLAccelerationStructureCurveGeometryDescriptor] instead.
+//
+//go:fix inline
+func NewAccelerationStructureCurveGeometryDescriptor() MTLAccelerationStructureCurveGeometryDescriptor {
+	return NewMTLAccelerationStructureCurveGeometryDescriptor()
+}
+
 // Creates a curve geometry descriptor.
 //
 // See: https://developer.apple.com/documentation/Metal/MTLAccelerationStructureCurveGeometryDescriptor/descriptor

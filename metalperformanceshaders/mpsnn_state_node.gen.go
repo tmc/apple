@@ -112,6 +112,13 @@ func NewMPSNNStateNode() MPSNNStateNode {
 	return rv
 }
 
+// Deprecated: Use [NewMPSNNStateNode] instead.
+//
+//go:fix inline
+func NewStateNode() MPSNNStateNode {
+	return NewMPSNNStateNode()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNStateNode/handle
 func (s MPSNNStateNode) Handle() MPSHandle {
 	rv := objc.Send[objc.ID](s.ID, objc.Sel("handle"))

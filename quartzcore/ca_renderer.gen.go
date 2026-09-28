@@ -176,12 +176,50 @@ func NewCARenderer() CARenderer {
 	return rv
 }
 
+// Deprecated: Use [NewCARenderer] instead.
+//
+//go:fix inline
+func NewRenderer() CARenderer {
+	return NewCARenderer()
+}
+
+// Creates and returns a [CARenderer] instance with the render target
+// specified by the Core OpenGL context.
+//
+// ctx: A Core OpenGL render context that is used as the render target.
+//
+// dict: A dictionary of optional parameters.
+//
+// # Return Value
+//
+// A new instance of [CARenderer] that will use `ctx` as the render target.
+//
+// See: https://developer.apple.com/documentation/QuartzCore/CARenderer/init(cglContext:options:)
+func NewCARendererWithCGLContextOptions(ctx unsafe.Pointer, dict foundation.INSDictionary) CARenderer {
+	rv := objc.Send[objc.ID](objc.ID(getCARendererClass().class), objc.Sel("rendererWithCGLContext:options:"), ctx, dict)
+	return CARendererFromID(rv)
+}
+
+// Deprecated: Use [NewCARendererWithCGLContextOptions] instead.
+//
+//go:fix inline
+func NewRendererWithCGLContextOptions(ctx unsafe.Pointer, dict foundation.INSDictionary) CARenderer {
+	return NewCARendererWithCGLContextOptions(ctx, dict)
+}
+
 // Creates a layer renderer from a Metal texture.
 //
 // See: https://developer.apple.com/documentation/QuartzCore/CARenderer/init(mtlTexture:options:)
-func NewRendererWithMTLTextureOptions(tex metal.MTLTexture, dict foundation.INSDictionary) CARenderer {
+func NewCARendererWithMTLTextureOptions(tex metal.MTLTexture, dict foundation.INSDictionary) CARenderer {
 	rv := objc.Send[objc.ID](objc.ID(getCARendererClass().class), objc.Sel("rendererWithMTLTexture:options:"), tex, dict)
 	return CARendererFromID(rv)
+}
+
+// Deprecated: Use [NewCARendererWithMTLTextureOptions] instead.
+//
+//go:fix inline
+func NewRendererWithMTLTextureOptions(tex metal.MTLTexture, dict foundation.INSDictionary) CARenderer {
+	return NewCARendererWithMTLTextureOptions(tex, dict)
 }
 
 // Begin rendering a frame at the specified time.

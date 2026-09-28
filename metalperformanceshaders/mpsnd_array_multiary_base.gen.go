@@ -125,18 +125,39 @@ func NewMPSNDArrayMultiaryBase() MPSNDArrayMultiaryBase {
 	return rv
 }
 
+// Deprecated: Use [NewMPSNDArrayMultiaryBase] instead.
+//
+//go:fix inline
+func NewNDArrayMultiaryBase() MPSNDArrayMultiaryBase {
+	return NewMPSNDArrayMultiaryBase()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
-func NewNDArrayMultiaryBaseWithCoder(aDecoder foundation.INSCoder) MPSNDArrayMultiaryBase {
+func NewMPSNDArrayMultiaryBaseWithCoder(aDecoder foundation.INSCoder) MPSNDArrayMultiaryBase {
 	instance := getMPSNDArrayMultiaryBaseClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), aDecoder)
 	return MPSNDArrayMultiaryBaseFromID(rv)
 }
 
+// Deprecated: Use [NewMPSNDArrayMultiaryBaseWithCoder] instead.
+//
+//go:fix inline
+func NewNDArrayMultiaryBaseWithCoder(aDecoder foundation.INSCoder) MPSNDArrayMultiaryBase {
+	return NewMPSNDArrayMultiaryBaseWithCoder(aDecoder)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNDArrayMultiaryBase/init(coder:device:)
-func NewNDArrayMultiaryBaseWithCoderDevice(coder foundation.INSCoder, device metal.MTLDevice) MPSNDArrayMultiaryBase {
+func NewMPSNDArrayMultiaryBaseWithCoderDevice(coder foundation.INSCoder, device metal.MTLDevice) MPSNDArrayMultiaryBase {
 	instance := getMPSNDArrayMultiaryBaseClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:device:"), coder, device)
 	return MPSNDArrayMultiaryBaseFromID(rv)
+}
+
+// Deprecated: Use [NewMPSNDArrayMultiaryBaseWithCoderDevice] instead.
+//
+//go:fix inline
+func NewNDArrayMultiaryBaseWithCoderDevice(coder foundation.INSCoder, device metal.MTLDevice) MPSNDArrayMultiaryBase {
+	return NewMPSNDArrayMultiaryBaseWithCoderDevice(coder, device)
 }
 
 // Initializes a new kernel object.
@@ -154,17 +175,31 @@ func NewNDArrayMultiaryBaseWithCoderDevice(coder foundation.INSCoder, device met
 // supported.
 //
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(device:)
-func NewNDArrayMultiaryBaseWithDevice(device metal.MTLDevice) MPSNDArrayMultiaryBase {
+func NewMPSNDArrayMultiaryBaseWithDevice(device metal.MTLDevice) MPSNDArrayMultiaryBase {
 	instance := getMPSNDArrayMultiaryBaseClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:"), device)
 	return MPSNDArrayMultiaryBaseFromID(rv)
 }
 
+// Deprecated: Use [NewMPSNDArrayMultiaryBaseWithDevice] instead.
+//
+//go:fix inline
+func NewNDArrayMultiaryBaseWithDevice(device metal.MTLDevice) MPSNDArrayMultiaryBase {
+	return NewMPSNDArrayMultiaryBaseWithDevice(device)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNDArrayMultiaryBase/init(device:sourceCount:)
-func NewNDArrayMultiaryBaseWithDeviceSourceCount(device metal.MTLDevice, count uint) MPSNDArrayMultiaryBase {
+func NewMPSNDArrayMultiaryBaseWithDeviceSourceCount(device metal.MTLDevice, count uint) MPSNDArrayMultiaryBase {
 	instance := getMPSNDArrayMultiaryBaseClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:sourceCount:"), device, count)
 	return MPSNDArrayMultiaryBaseFromID(rv)
+}
+
+// Deprecated: Use [NewMPSNDArrayMultiaryBaseWithDeviceSourceCount] instead.
+//
+//go:fix inline
+func NewNDArrayMultiaryBaseWithDeviceSourceCount(device metal.MTLDevice, count uint) MPSNDArrayMultiaryBase {
+	return NewMPSNDArrayMultiaryBaseWithDeviceSourceCount(device, count)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNDArrayMultiaryBase/init(device:sourceCount:)

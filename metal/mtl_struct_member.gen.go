@@ -80,8 +80,6 @@ func (mc MTLStructMemberClass) Alloc() MTLStructMember {
 //   - [MTLStructMember.TensorReferenceType]: Provides a description of the underlying tensor type when this struct member holds a tensor.
 //
 // See: https://developer.apple.com/documentation/Metal/MTLStructMember
-//
-// [MTLArgument]: https://developer.apple.com/documentation/Metal/MTLArgument
 type MTLStructMember struct {
 	objectivec.Object
 }
@@ -165,6 +163,13 @@ func NewMTLStructMember() MTLStructMember {
 	class := getMTLStructMemberClass()
 	rv := objc.Send[MTLStructMember](objc.ID(class.class), objc.Sel("new"))
 	return rv
+}
+
+// Deprecated: Use [NewMTLStructMember] instead.
+//
+//go:fix inline
+func NewStructMember() MTLStructMember {
+	return NewMTLStructMember()
 }
 
 // Provides a description of the underlying array when the struct member holds

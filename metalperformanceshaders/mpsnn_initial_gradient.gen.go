@@ -82,23 +82,51 @@ func NewMPSNNInitialGradient() MPSNNInitialGradient {
 	return rv
 }
 
+// Deprecated: Use [NewMPSNNInitialGradient] instead.
+//
+//go:fix inline
+func NewInitialGradient() MPSNNInitialGradient {
+	return NewMPSNNInitialGradient()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
-func NewInitialGradientWithCoder(aDecoder foundation.INSCoder) MPSNNInitialGradient {
+func NewMPSNNInitialGradientWithCoder(aDecoder foundation.INSCoder) MPSNNInitialGradient {
 	instance := getMPSNNInitialGradientClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), aDecoder)
 	return MPSNNInitialGradientFromID(rv)
 }
 
+// Deprecated: Use [NewMPSNNInitialGradientWithCoder] instead.
+//
+//go:fix inline
+func NewInitialGradientWithCoder(aDecoder foundation.INSCoder) MPSNNInitialGradient {
+	return NewMPSNNInitialGradientWithCoder(aDecoder)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNKernel/init(coder:device:)
-func NewInitialGradientWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSNNInitialGradient {
+func NewMPSNNInitialGradientWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSNNInitialGradient {
 	instance := getMPSNNInitialGradientClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:device:"), aDecoder, device)
 	return MPSNNInitialGradientFromID(rv)
 }
 
+// Deprecated: Use [NewMPSNNInitialGradientWithCoderDevice] instead.
+//
+//go:fix inline
+func NewInitialGradientWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSNNInitialGradient {
+	return NewMPSNNInitialGradientWithCoderDevice(aDecoder, device)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNInitialGradient/init(device:)
-func NewInitialGradientWithDevice(device metal.MTLDevice) MPSNNInitialGradient {
+func NewMPSNNInitialGradientWithDevice(device metal.MTLDevice) MPSNNInitialGradient {
 	instance := getMPSNNInitialGradientClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:"), device)
 	return MPSNNInitialGradientFromID(rv)
+}
+
+// Deprecated: Use [NewMPSNNInitialGradientWithDevice] instead.
+//
+//go:fix inline
+func NewInitialGradientWithDevice(device metal.MTLDevice) MPSNNInitialGradient {
+	return NewMPSNNInitialGradientWithDevice(device)
 }

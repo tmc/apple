@@ -129,25 +129,53 @@ func NewMPSImageThresholdTruncate() MPSImageThresholdTruncate {
 	return rv
 }
 
+// Deprecated: Use [NewMPSImageThresholdTruncate] instead.
+//
+//go:fix inline
+func NewImageThresholdTruncate() MPSImageThresholdTruncate {
+	return NewMPSImageThresholdTruncate()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
-func NewImageThresholdTruncateWithCoder(aDecoder foundation.INSCoder) MPSImageThresholdTruncate {
+func NewMPSImageThresholdTruncateWithCoder(aDecoder foundation.INSCoder) MPSImageThresholdTruncate {
 	instance := getMPSImageThresholdTruncateClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), aDecoder)
 	return MPSImageThresholdTruncateFromID(rv)
 }
 
+// Deprecated: Use [NewMPSImageThresholdTruncateWithCoder] instead.
+//
+//go:fix inline
+func NewImageThresholdTruncateWithCoder(aDecoder foundation.INSCoder) MPSImageThresholdTruncate {
+	return NewMPSImageThresholdTruncateWithCoder(aDecoder)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSImageThresholdTruncate/init(coder:device:)
-func NewImageThresholdTruncateWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSImageThresholdTruncate {
+func NewMPSImageThresholdTruncateWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSImageThresholdTruncate {
 	instance := getMPSImageThresholdTruncateClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:device:"), aDecoder, device)
 	return MPSImageThresholdTruncateFromID(rv)
 }
 
+// Deprecated: Use [NewMPSImageThresholdTruncateWithCoderDevice] instead.
+//
+//go:fix inline
+func NewImageThresholdTruncateWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSImageThresholdTruncate {
+	return NewMPSImageThresholdTruncateWithCoderDevice(aDecoder, device)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSUnaryImageKernel/init(device:)
-func NewImageThresholdTruncateWithDevice(device metal.MTLDevice) MPSImageThresholdTruncate {
+func NewMPSImageThresholdTruncateWithDevice(device metal.MTLDevice) MPSImageThresholdTruncate {
 	instance := getMPSImageThresholdTruncateClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:"), device)
 	return MPSImageThresholdTruncateFromID(rv)
+}
+
+// Deprecated: Use [NewMPSImageThresholdTruncateWithDevice] instead.
+//
+//go:fix inline
+func NewImageThresholdTruncateWithDevice(device metal.MTLDevice) MPSImageThresholdTruncate {
+	return NewMPSImageThresholdTruncateWithDevice(device)
 }
 
 // Initializes the kernel.
@@ -164,10 +192,17 @@ func NewImageThresholdTruncateWithDevice(device metal.MTLDevice) MPSImageThresho
 // An initialized kernel object.
 //
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSImageThresholdTruncate/init(device:thresholdValue:linearGrayColorTransform:)
-func NewImageThresholdTruncateWithDeviceThresholdValueLinearGrayColorTransform(device metal.MTLDevice, thresholdValue float32, transform *float32) MPSImageThresholdTruncate {
+func NewMPSImageThresholdTruncateWithDeviceThresholdValueLinearGrayColorTransform(device metal.MTLDevice, thresholdValue float32, transform *float32) MPSImageThresholdTruncate {
 	instance := getMPSImageThresholdTruncateClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:thresholdValue:linearGrayColorTransform:"), device, thresholdValue, transform)
 	return MPSImageThresholdTruncateFromID(rv)
+}
+
+// Deprecated: Use [NewMPSImageThresholdTruncateWithDeviceThresholdValueLinearGrayColorTransform] instead.
+//
+//go:fix inline
+func NewImageThresholdTruncateWithDeviceThresholdValueLinearGrayColorTransform(device metal.MTLDevice, thresholdValue float32, transform *float32) MPSImageThresholdTruncate {
+	return NewMPSImageThresholdTruncateWithDeviceThresholdValueLinearGrayColorTransform(device, thresholdValue, transform)
 }
 
 // Initializes the kernel.

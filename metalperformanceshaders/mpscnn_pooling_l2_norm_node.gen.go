@@ -84,23 +84,51 @@ func NewMPSCNNPoolingL2NormNode() MPSCNNPoolingL2NormNode {
 	return rv
 }
 
+// Deprecated: Use [NewMPSCNNPoolingL2NormNode] instead.
+//
+//go:fix inline
+func NewCNNPoolingL2NormNode() MPSCNNPoolingL2NormNode {
+	return NewMPSCNNPoolingL2NormNode()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNPoolingNode/init(source:filterSize:)
-func NewCNNPoolingL2NormNodeWithSourceFilterSize(sourceNode IMPSNNImageNode, size uint) MPSCNNPoolingL2NormNode {
+func NewMPSCNNPoolingL2NormNodeWithSourceFilterSize(sourceNode IMPSNNImageNode, size uint) MPSCNNPoolingL2NormNode {
 	instance := getMPSCNNPoolingL2NormNodeClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithSource:filterSize:"), sourceNode, size)
 	return MPSCNNPoolingL2NormNodeFromID(rv)
 }
 
+// Deprecated: Use [NewMPSCNNPoolingL2NormNodeWithSourceFilterSize] instead.
+//
+//go:fix inline
+func NewCNNPoolingL2NormNodeWithSourceFilterSize(sourceNode IMPSNNImageNode, size uint) MPSCNNPoolingL2NormNode {
+	return NewMPSCNNPoolingL2NormNodeWithSourceFilterSize(sourceNode, size)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNPoolingNode/init(source:filterSize:stride:)
-func NewCNNPoolingL2NormNodeWithSourceFilterSizeStride(sourceNode IMPSNNImageNode, size uint, stride uint) MPSCNNPoolingL2NormNode {
+func NewMPSCNNPoolingL2NormNodeWithSourceFilterSizeStride(sourceNode IMPSNNImageNode, size uint, stride uint) MPSCNNPoolingL2NormNode {
 	instance := getMPSCNNPoolingL2NormNodeClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithSource:filterSize:stride:"), sourceNode, size, stride)
 	return MPSCNNPoolingL2NormNodeFromID(rv)
 }
 
+// Deprecated: Use [NewMPSCNNPoolingL2NormNodeWithSourceFilterSizeStride] instead.
+//
+//go:fix inline
+func NewCNNPoolingL2NormNodeWithSourceFilterSizeStride(sourceNode IMPSNNImageNode, size uint, stride uint) MPSCNNPoolingL2NormNode {
+	return NewMPSCNNPoolingL2NormNodeWithSourceFilterSizeStride(sourceNode, size, stride)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNPoolingNode/init(source:kernelWidth:kernelHeight:strideInPixelsX:strideInPixelsY:)
-func NewCNNPoolingL2NormNodeWithSourceKernelWidthKernelHeightStrideInPixelsXStrideInPixelsY(sourceNode IMPSNNImageNode, kernelWidth uint, kernelHeight uint, strideInPixelsX uint, strideInPixelsY uint) MPSCNNPoolingL2NormNode {
+func NewMPSCNNPoolingL2NormNodeWithSourceKernelWidthKernelHeightStrideInPixelsXStrideInPixelsY(sourceNode IMPSNNImageNode, kernelWidth uint, kernelHeight uint, strideInPixelsX uint, strideInPixelsY uint) MPSCNNPoolingL2NormNode {
 	instance := getMPSCNNPoolingL2NormNodeClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithSource:kernelWidth:kernelHeight:strideInPixelsX:strideInPixelsY:"), sourceNode, kernelWidth, kernelHeight, strideInPixelsX, strideInPixelsY)
 	return MPSCNNPoolingL2NormNodeFromID(rv)
+}
+
+// Deprecated: Use [NewMPSCNNPoolingL2NormNodeWithSourceKernelWidthKernelHeightStrideInPixelsXStrideInPixelsY] instead.
+//
+//go:fix inline
+func NewCNNPoolingL2NormNodeWithSourceKernelWidthKernelHeightStrideInPixelsXStrideInPixelsY(sourceNode IMPSNNImageNode, kernelWidth uint, kernelHeight uint, strideInPixelsX uint, strideInPixelsY uint) MPSCNNPoolingL2NormNode {
+	return NewMPSCNNPoolingL2NormNodeWithSourceKernelWidthKernelHeightStrideInPixelsXStrideInPixelsY(sourceNode, kernelWidth, kernelHeight, strideInPixelsX, strideInPixelsY)
 }

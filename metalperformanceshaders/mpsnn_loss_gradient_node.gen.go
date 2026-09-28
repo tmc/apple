@@ -141,25 +141,53 @@ func NewMPSNNLossGradientNode() MPSNNLossGradientNode {
 	return rv
 }
 
+// Deprecated: Use [NewMPSNNLossGradientNode] instead.
+//
+//go:fix inline
+func NewLossGradientNode() MPSNNLossGradientNode {
+	return NewMPSNNLossGradientNode()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNLossGradientNode/init(sourceGradient:sourceImage:labels:gradientState:lossDescriptor:isLabelsGradientFilter:)
-func NewLossGradientNodeWithSourceGradientSourceImageLabelsGradientStateLossDescriptorIsLabelsGradientFilter(sourceGradient IMPSNNImageNode, sourceImage IMPSNNImageNode, labels IMPSNNImageNode, gradientState IMPSNNGradientStateNode, descriptor IMPSCNNLossDescriptor, isLabelsGradientFilter bool) MPSNNLossGradientNode {
+func NewMPSNNLossGradientNodeWithSourceGradientSourceImageLabelsGradientStateLossDescriptorIsLabelsGradientFilter(sourceGradient IMPSNNImageNode, sourceImage IMPSNNImageNode, labels IMPSNNImageNode, gradientState IMPSNNGradientStateNode, descriptor IMPSCNNLossDescriptor, isLabelsGradientFilter bool) MPSNNLossGradientNode {
 	instance := getMPSNNLossGradientNodeClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithSourceGradient:sourceImage:labels:gradientState:lossDescriptor:isLabelsGradientFilter:"), sourceGradient, sourceImage, labels, gradientState, descriptor, isLabelsGradientFilter)
 	return MPSNNLossGradientNodeFromID(rv)
 }
 
+// Deprecated: Use [NewMPSNNLossGradientNodeWithSourceGradientSourceImageLabelsGradientStateLossDescriptorIsLabelsGradientFilter] instead.
+//
+//go:fix inline
+func NewLossGradientNodeWithSourceGradientSourceImageLabelsGradientStateLossDescriptorIsLabelsGradientFilter(sourceGradient IMPSNNImageNode, sourceImage IMPSNNImageNode, labels IMPSNNImageNode, gradientState IMPSNNGradientStateNode, descriptor IMPSCNNLossDescriptor, isLabelsGradientFilter bool) MPSNNLossGradientNode {
+	return NewMPSNNLossGradientNodeWithSourceGradientSourceImageLabelsGradientStateLossDescriptorIsLabelsGradientFilter(sourceGradient, sourceImage, labels, gradientState, descriptor, isLabelsGradientFilter)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNLossGradientNode/init(sourceGradient:sourceImage:labels:weights:gradientState:lossDescriptor:isLabelsGradientFilter:)-3rcen
-func NewLossGradientNodeWithSourceGradientSourceImageLabelsWeightsGradientStateLossDescriptorIsLabelsGradientFilter(sourceGradient IMPSNNImageNode, sourceImage IMPSNNImageNode, labels IMPSNNImageNode, weights IMPSNNImageNode, gradientState IMPSNNGradientStateNode, descriptor IMPSCNNLossDescriptor, isLabelsGradientFilter bool) MPSNNLossGradientNode {
+func NewMPSNNLossGradientNodeWithSourceGradientSourceImageLabelsWeightsGradientStateLossDescriptorIsLabelsGradientFilter(sourceGradient IMPSNNImageNode, sourceImage IMPSNNImageNode, labels IMPSNNImageNode, weights IMPSNNImageNode, gradientState IMPSNNGradientStateNode, descriptor IMPSCNNLossDescriptor, isLabelsGradientFilter bool) MPSNNLossGradientNode {
 	instance := getMPSNNLossGradientNodeClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithSourceGradient:sourceImage:labels:weights:gradientState:lossDescriptor:isLabelsGradientFilter:"), sourceGradient, sourceImage, labels, weights, gradientState, descriptor, isLabelsGradientFilter)
 	return MPSNNLossGradientNodeFromID(rv)
 }
 
+// Deprecated: Use [NewMPSNNLossGradientNodeWithSourceGradientSourceImageLabelsWeightsGradientStateLossDescriptorIsLabelsGradientFilter] instead.
+//
+//go:fix inline
+func NewLossGradientNodeWithSourceGradientSourceImageLabelsWeightsGradientStateLossDescriptorIsLabelsGradientFilter(sourceGradient IMPSNNImageNode, sourceImage IMPSNNImageNode, labels IMPSNNImageNode, weights IMPSNNImageNode, gradientState IMPSNNGradientStateNode, descriptor IMPSCNNLossDescriptor, isLabelsGradientFilter bool) MPSNNLossGradientNode {
+	return NewMPSNNLossGradientNodeWithSourceGradientSourceImageLabelsWeightsGradientStateLossDescriptorIsLabelsGradientFilter(sourceGradient, sourceImage, labels, weights, gradientState, descriptor, isLabelsGradientFilter)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNLossGradientNode/init(sources:gradientState:lossDescriptor:isLabelsGradientFilter:)
-func NewLossGradientNodeWithSourcesGradientStateLossDescriptorIsLabelsGradientFilter(sourceNodes []MPSNNImageNode, gradientState IMPSNNGradientStateNode, descriptor IMPSCNNLossDescriptor, isLabelsGradientFilter bool) MPSNNLossGradientNode {
+func NewMPSNNLossGradientNodeWithSourcesGradientStateLossDescriptorIsLabelsGradientFilter(sourceNodes []MPSNNImageNode, gradientState IMPSNNGradientStateNode, descriptor IMPSCNNLossDescriptor, isLabelsGradientFilter bool) MPSNNLossGradientNode {
 	instance := getMPSNNLossGradientNodeClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithSources:gradientState:lossDescriptor:isLabelsGradientFilter:"), objectivec.IObjectSliceToNSArray(sourceNodes), gradientState, descriptor, isLabelsGradientFilter)
 	return MPSNNLossGradientNodeFromID(rv)
+}
+
+// Deprecated: Use [NewMPSNNLossGradientNodeWithSourcesGradientStateLossDescriptorIsLabelsGradientFilter] instead.
+//
+//go:fix inline
+func NewLossGradientNodeWithSourcesGradientStateLossDescriptorIsLabelsGradientFilter(sourceNodes []MPSNNImageNode, gradientState IMPSNNGradientStateNode, descriptor IMPSCNNLossDescriptor, isLabelsGradientFilter bool) MPSNNLossGradientNode {
+	return NewMPSNNLossGradientNodeWithSourcesGradientStateLossDescriptorIsLabelsGradientFilter(sourceNodes, gradientState, descriptor, isLabelsGradientFilter)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNLossGradientNode/init(sourceGradient:sourceImage:labels:gradientState:lossDescriptor:isLabelsGradientFilter:)

@@ -114,6 +114,13 @@ func NewMTLTensorAuxiliaryPlaneDescriptorMap() MTLTensorAuxiliaryPlaneDescriptor
 	return rv
 }
 
+// Deprecated: Use [NewMTLTensorAuxiliaryPlaneDescriptorMap] instead.
+//
+//go:fix inline
+func NewTensorAuxiliaryPlaneDescriptorMap() MTLTensorAuxiliaryPlaneDescriptorMap {
+	return NewMTLTensorAuxiliaryPlaneDescriptorMap()
+}
+
 // Returns the auxiliary plane descriptor for the given plane type, or `nil`
 // if none has been set.
 //

@@ -192,6 +192,13 @@ func NewNSEntityMapping() NSEntityMapping {
 	return rv
 }
 
+// Deprecated: Use [NewNSEntityMapping] instead.
+//
+//go:fix inline
+func NewEntityMapping() NSEntityMapping {
+	return NewNSEntityMapping()
+}
+
 // The source entity name for the entity mapping.
 //
 // # Discussion

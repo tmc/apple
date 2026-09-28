@@ -85,11 +85,25 @@ func NewMLMetricKey() MLMetricKey {
 	return rv
 }
 
+// Deprecated: Use [NewMLMetricKey] instead.
+//
+//go:fix inline
+func NewMetricKey() MLMetricKey {
+	return NewMLMetricKey()
+}
+
 // See: https://developer.apple.com/documentation/CoreML/MLKey/init(coder:)
-func NewMetricKeyWithCoder(coder foundation.INSCoder) MLMetricKey {
+func NewMLMetricKeyWithCoder(coder foundation.INSCoder) MLMetricKey {
 	instance := getMLMetricKeyClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return MLMetricKeyFromID(rv)
+}
+
+// Deprecated: Use [NewMLMetricKeyWithCoder] instead.
+//
+//go:fix inline
+func NewMetricKeyWithCoder(coder foundation.INSCoder) MLMetricKey {
+	return NewMLMetricKeyWithCoder(coder)
 }
 
 // The key you use to access the current loss (a `float` value).

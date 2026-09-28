@@ -86,23 +86,51 @@ func NewMPSImageReduceColumnMin() MPSImageReduceColumnMin {
 	return rv
 }
 
+// Deprecated: Use [NewMPSImageReduceColumnMin] instead.
+//
+//go:fix inline
+func NewImageReduceColumnMin() MPSImageReduceColumnMin {
+	return NewMPSImageReduceColumnMin()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
-func NewImageReduceColumnMinWithCoder(aDecoder foundation.INSCoder) MPSImageReduceColumnMin {
+func NewMPSImageReduceColumnMinWithCoder(aDecoder foundation.INSCoder) MPSImageReduceColumnMin {
 	instance := getMPSImageReduceColumnMinClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), aDecoder)
 	return MPSImageReduceColumnMinFromID(rv)
 }
 
+// Deprecated: Use [NewMPSImageReduceColumnMinWithCoder] instead.
+//
+//go:fix inline
+func NewImageReduceColumnMinWithCoder(aDecoder foundation.INSCoder) MPSImageReduceColumnMin {
+	return NewMPSImageReduceColumnMinWithCoder(aDecoder)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSUnaryImageKernel/init(coder:device:)
-func NewImageReduceColumnMinWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSImageReduceColumnMin {
+func NewMPSImageReduceColumnMinWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSImageReduceColumnMin {
 	instance := getMPSImageReduceColumnMinClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:device:"), aDecoder, device)
 	return MPSImageReduceColumnMinFromID(rv)
 }
 
+// Deprecated: Use [NewMPSImageReduceColumnMinWithCoderDevice] instead.
+//
+//go:fix inline
+func NewImageReduceColumnMinWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSImageReduceColumnMin {
+	return NewMPSImageReduceColumnMinWithCoderDevice(aDecoder, device)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSImageReduceColumnMin/init(device:)
-func NewImageReduceColumnMinWithDevice(device metal.MTLDevice) MPSImageReduceColumnMin {
+func NewMPSImageReduceColumnMinWithDevice(device metal.MTLDevice) MPSImageReduceColumnMin {
 	instance := getMPSImageReduceColumnMinClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:"), device)
 	return MPSImageReduceColumnMinFromID(rv)
+}
+
+// Deprecated: Use [NewMPSImageReduceColumnMinWithDevice] instead.
+//
+//go:fix inline
+func NewImageReduceColumnMinWithDevice(device metal.MTLDevice) MPSImageReduceColumnMin {
+	return NewMPSImageReduceColumnMinWithDevice(device)
 }

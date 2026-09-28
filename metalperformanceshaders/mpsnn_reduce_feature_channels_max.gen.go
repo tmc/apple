@@ -88,23 +88,51 @@ func NewMPSNNReduceFeatureChannelsMax() MPSNNReduceFeatureChannelsMax {
 	return rv
 }
 
+// Deprecated: Use [NewMPSNNReduceFeatureChannelsMax] instead.
+//
+//go:fix inline
+func NewReduceFeatureChannelsMax() MPSNNReduceFeatureChannelsMax {
+	return NewMPSNNReduceFeatureChannelsMax()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
-func NewReduceFeatureChannelsMaxWithCoder(aDecoder foundation.INSCoder) MPSNNReduceFeatureChannelsMax {
+func NewMPSNNReduceFeatureChannelsMaxWithCoder(aDecoder foundation.INSCoder) MPSNNReduceFeatureChannelsMax {
 	instance := getMPSNNReduceFeatureChannelsMaxClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), aDecoder)
 	return MPSNNReduceFeatureChannelsMaxFromID(rv)
 }
 
+// Deprecated: Use [NewMPSNNReduceFeatureChannelsMaxWithCoder] instead.
+//
+//go:fix inline
+func NewReduceFeatureChannelsMaxWithCoder(aDecoder foundation.INSCoder) MPSNNReduceFeatureChannelsMax {
+	return NewMPSNNReduceFeatureChannelsMaxWithCoder(aDecoder)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNReduceFeatureChannelsMax/init(coder:device:)
-func NewReduceFeatureChannelsMaxWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSNNReduceFeatureChannelsMax {
+func NewMPSNNReduceFeatureChannelsMaxWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSNNReduceFeatureChannelsMax {
 	instance := getMPSNNReduceFeatureChannelsMaxClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:device:"), aDecoder, device)
 	return MPSNNReduceFeatureChannelsMaxFromID(rv)
 }
 
+// Deprecated: Use [NewMPSNNReduceFeatureChannelsMaxWithCoderDevice] instead.
+//
+//go:fix inline
+func NewReduceFeatureChannelsMaxWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSNNReduceFeatureChannelsMax {
+	return NewMPSNNReduceFeatureChannelsMaxWithCoderDevice(aDecoder, device)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNReduceFeatureChannelsMax/init(device:)
-func NewReduceFeatureChannelsMaxWithDevice(device metal.MTLDevice) MPSNNReduceFeatureChannelsMax {
+func NewMPSNNReduceFeatureChannelsMaxWithDevice(device metal.MTLDevice) MPSNNReduceFeatureChannelsMax {
 	instance := getMPSNNReduceFeatureChannelsMaxClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:"), device)
 	return MPSNNReduceFeatureChannelsMaxFromID(rv)
+}
+
+// Deprecated: Use [NewMPSNNReduceFeatureChannelsMaxWithDevice] instead.
+//
+//go:fix inline
+func NewReduceFeatureChannelsMaxWithDevice(device metal.MTLDevice) MPSNNReduceFeatureChannelsMax {
+	return NewMPSNNReduceFeatureChannelsMaxWithDevice(device)
 }

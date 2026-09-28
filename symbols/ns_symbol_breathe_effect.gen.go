@@ -105,6 +105,13 @@ func NewNSSymbolBreatheEffect() NSSymbolBreatheEffect {
 	return rv
 }
 
+// Deprecated: Use [NewNSSymbolBreatheEffect] instead.
+//
+//go:fix inline
+func NewSymbolBreatheEffect() NSSymbolBreatheEffect {
+	return NewNSSymbolBreatheEffect()
+}
+
 // Returns a copy of the effect that animates incrementally, by layer.
 //
 // See: https://developer.apple.com/documentation/Symbols/NSSymbolBreatheEffect/effectWithByLayer

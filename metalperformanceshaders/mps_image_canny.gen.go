@@ -128,32 +128,67 @@ func NewMPSImageCanny() MPSImageCanny {
 	return rv
 }
 
+// Deprecated: Use [NewMPSImageCanny] instead.
+//
+//go:fix inline
+func NewImageCanny() MPSImageCanny {
+	return NewMPSImageCanny()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
-func NewImageCannyWithCoder(aDecoder foundation.INSCoder) MPSImageCanny {
+func NewMPSImageCannyWithCoder(aDecoder foundation.INSCoder) MPSImageCanny {
 	instance := getMPSImageCannyClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), aDecoder)
 	return MPSImageCannyFromID(rv)
 }
 
+// Deprecated: Use [NewMPSImageCannyWithCoder] instead.
+//
+//go:fix inline
+func NewImageCannyWithCoder(aDecoder foundation.INSCoder) MPSImageCanny {
+	return NewMPSImageCannyWithCoder(aDecoder)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSImageCanny/init(coder:device:)
-func NewImageCannyWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSImageCanny {
+func NewMPSImageCannyWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSImageCanny {
 	instance := getMPSImageCannyClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:device:"), aDecoder, device)
 	return MPSImageCannyFromID(rv)
 }
 
+// Deprecated: Use [NewMPSImageCannyWithCoderDevice] instead.
+//
+//go:fix inline
+func NewImageCannyWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSImageCanny {
+	return NewMPSImageCannyWithCoderDevice(aDecoder, device)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSImageCanny/init(device:)
-func NewImageCannyWithDevice(device metal.MTLDevice) MPSImageCanny {
+func NewMPSImageCannyWithDevice(device metal.MTLDevice) MPSImageCanny {
 	instance := getMPSImageCannyClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:"), device)
 	return MPSImageCannyFromID(rv)
 }
 
+// Deprecated: Use [NewMPSImageCannyWithDevice] instead.
+//
+//go:fix inline
+func NewImageCannyWithDevice(device metal.MTLDevice) MPSImageCanny {
+	return NewMPSImageCannyWithDevice(device)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSImageCanny/init(device:linearToGrayScaleTransform:sigma:)
-func NewImageCannyWithDeviceLinearToGrayScaleTransformSigma(device metal.MTLDevice, transform *float32, sigma float32) MPSImageCanny {
+func NewMPSImageCannyWithDeviceLinearToGrayScaleTransformSigma(device metal.MTLDevice, transform *float32, sigma float32) MPSImageCanny {
 	instance := getMPSImageCannyClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:linearToGrayScaleTransform:sigma:"), device, transform, sigma)
 	return MPSImageCannyFromID(rv)
+}
+
+// Deprecated: Use [NewMPSImageCannyWithDeviceLinearToGrayScaleTransformSigma] instead.
+//
+//go:fix inline
+func NewImageCannyWithDeviceLinearToGrayScaleTransformSigma(device metal.MTLDevice, transform *float32, sigma float32) MPSImageCanny {
+	return NewMPSImageCannyWithDeviceLinearToGrayScaleTransformSigma(device, transform, sigma)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSImageCanny/init(device:linearToGrayScaleTransform:sigma:)

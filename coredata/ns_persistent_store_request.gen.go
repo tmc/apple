@@ -105,6 +105,13 @@ func NewNSPersistentStoreRequest() NSPersistentStoreRequest {
 	return rv
 }
 
+// Deprecated: Use [NewNSPersistentStoreRequest] instead.
+//
+//go:fix inline
+func NewPersistentStoreRequest() NSPersistentStoreRequest {
+	return NewNSPersistentStoreRequest()
+}
+
 // The stores the request should be sent to.
 //
 // # Discussion

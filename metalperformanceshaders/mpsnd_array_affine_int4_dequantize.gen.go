@@ -94,18 +94,39 @@ func NewMPSNDArrayAffineInt4Dequantize() MPSNDArrayAffineInt4Dequantize {
 	return rv
 }
 
+// Deprecated: Use [NewMPSNDArrayAffineInt4Dequantize] instead.
+//
+//go:fix inline
+func NewNDArrayAffineInt4Dequantize() MPSNDArrayAffineInt4Dequantize {
+	return NewMPSNDArrayAffineInt4Dequantize()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
-func NewNDArrayAffineInt4DequantizeWithCoder(aDecoder foundation.INSCoder) MPSNDArrayAffineInt4Dequantize {
+func NewMPSNDArrayAffineInt4DequantizeWithCoder(aDecoder foundation.INSCoder) MPSNDArrayAffineInt4Dequantize {
 	instance := getMPSNDArrayAffineInt4DequantizeClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), aDecoder)
 	return MPSNDArrayAffineInt4DequantizeFromID(rv)
 }
 
+// Deprecated: Use [NewMPSNDArrayAffineInt4DequantizeWithCoder] instead.
+//
+//go:fix inline
+func NewNDArrayAffineInt4DequantizeWithCoder(aDecoder foundation.INSCoder) MPSNDArrayAffineInt4Dequantize {
+	return NewMPSNDArrayAffineInt4DequantizeWithCoder(aDecoder)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNDArrayMultiaryKernel/init(coder:device:)
-func NewNDArrayAffineInt4DequantizeWithCoderDevice(coder foundation.INSCoder, device metal.MTLDevice) MPSNDArrayAffineInt4Dequantize {
+func NewMPSNDArrayAffineInt4DequantizeWithCoderDevice(coder foundation.INSCoder, device metal.MTLDevice) MPSNDArrayAffineInt4Dequantize {
 	instance := getMPSNDArrayAffineInt4DequantizeClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:device:"), coder, device)
 	return MPSNDArrayAffineInt4DequantizeFromID(rv)
+}
+
+// Deprecated: Use [NewMPSNDArrayAffineInt4DequantizeWithCoderDevice] instead.
+//
+//go:fix inline
+func NewNDArrayAffineInt4DequantizeWithCoderDevice(coder foundation.INSCoder, device metal.MTLDevice) MPSNDArrayAffineInt4Dequantize {
+	return NewMPSNDArrayAffineInt4DequantizeWithCoderDevice(coder, device)
 }
 
 // Initializes a new kernel object.
@@ -123,24 +144,45 @@ func NewNDArrayAffineInt4DequantizeWithCoderDevice(coder foundation.INSCoder, de
 // supported.
 //
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(device:)
-func NewNDArrayAffineInt4DequantizeWithDevice(device metal.MTLDevice) MPSNDArrayAffineInt4Dequantize {
+func NewMPSNDArrayAffineInt4DequantizeWithDevice(device metal.MTLDevice) MPSNDArrayAffineInt4Dequantize {
 	instance := getMPSNDArrayAffineInt4DequantizeClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:"), device)
 	return MPSNDArrayAffineInt4DequantizeFromID(rv)
 }
 
+// Deprecated: Use [NewMPSNDArrayAffineInt4DequantizeWithDevice] instead.
+//
+//go:fix inline
+func NewNDArrayAffineInt4DequantizeWithDevice(device metal.MTLDevice) MPSNDArrayAffineInt4Dequantize {
+	return NewMPSNDArrayAffineInt4DequantizeWithDevice(device)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNDArrayAffineInt4Dequantize/init(device:quantizationDescriptor:)
-func NewNDArrayAffineInt4DequantizeWithDeviceQuantizationDescriptor(device metal.MTLDevice, quantizationDescriptor IMPSNDArrayAffineQuantizationDescriptor) MPSNDArrayAffineInt4Dequantize {
+func NewMPSNDArrayAffineInt4DequantizeWithDeviceQuantizationDescriptor(device metal.MTLDevice, quantizationDescriptor IMPSNDArrayAffineQuantizationDescriptor) MPSNDArrayAffineInt4Dequantize {
 	instance := getMPSNDArrayAffineInt4DequantizeClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:quantizationDescriptor:"), device, quantizationDescriptor)
 	return MPSNDArrayAffineInt4DequantizeFromID(rv)
 }
 
+// Deprecated: Use [NewMPSNDArrayAffineInt4DequantizeWithDeviceQuantizationDescriptor] instead.
+//
+//go:fix inline
+func NewNDArrayAffineInt4DequantizeWithDeviceQuantizationDescriptor(device metal.MTLDevice, quantizationDescriptor IMPSNDArrayAffineQuantizationDescriptor) MPSNDArrayAffineInt4Dequantize {
+	return NewMPSNDArrayAffineInt4DequantizeWithDeviceQuantizationDescriptor(device, quantizationDescriptor)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNDArrayMultiaryKernel/init(device:sourceCount:)
-func NewNDArrayAffineInt4DequantizeWithDeviceSourceCount(device metal.MTLDevice, count uint) MPSNDArrayAffineInt4Dequantize {
+func NewMPSNDArrayAffineInt4DequantizeWithDeviceSourceCount(device metal.MTLDevice, count uint) MPSNDArrayAffineInt4Dequantize {
 	instance := getMPSNDArrayAffineInt4DequantizeClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:sourceCount:"), device, count)
 	return MPSNDArrayAffineInt4DequantizeFromID(rv)
+}
+
+// Deprecated: Use [NewMPSNDArrayAffineInt4DequantizeWithDeviceSourceCount] instead.
+//
+//go:fix inline
+func NewNDArrayAffineInt4DequantizeWithDeviceSourceCount(device metal.MTLDevice, count uint) MPSNDArrayAffineInt4Dequantize {
+	return NewMPSNDArrayAffineInt4DequantizeWithDeviceSourceCount(device, count)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNDArrayAffineInt4Dequantize/init(device:quantizationDescriptor:)

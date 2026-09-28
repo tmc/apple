@@ -101,8 +101,15 @@ func NewMPSKeyedUnarchiver() MPSKeyedUnarchiver {
 	return rv
 }
 
+// Deprecated: Use [NewMPSKeyedUnarchiver] instead.
+//
+//go:fix inline
+func NewKeyedUnarchiver() MPSKeyedUnarchiver {
+	return NewMPSKeyedUnarchiver()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKeyedUnarchiver/init(forReadingFrom:device:error:)
-func NewKeyedUnarchiverForReadingFromDataDeviceError(data foundation.NSData, device metal.MTLDevice) (MPSKeyedUnarchiver, error) {
+func NewMPSKeyedUnarchiverForReadingFromDataDeviceError(data foundation.NSData, device metal.MTLDevice) (MPSKeyedUnarchiver, error) {
 	var errorPtr objc.ID
 	instance := getMPSKeyedUnarchiverClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initForReadingFromData:device:error:"), data, device, unsafe.Pointer(&errorPtr))
@@ -114,6 +121,41 @@ func NewKeyedUnarchiverForReadingFromDataDeviceError(data foundation.NSData, dev
 		return MPSKeyedUnarchiver{}, objc.ErrInitFailed
 	}
 	return MPSKeyedUnarchiverFromID(rv), nil
+}
+
+// Deprecated: Use [NewMPSKeyedUnarchiverForReadingFromDataDeviceError] instead.
+//
+//go:fix inline
+func NewKeyedUnarchiverForReadingFromDataDeviceError(data foundation.NSData, device metal.MTLDevice) (MPSKeyedUnarchiver, error) {
+	return NewMPSKeyedUnarchiverForReadingFromDataDeviceError(data, device)
+}
+
+// See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKeyedUnarchiver/init(forReadingWith:device:)
+func NewMPSKeyedUnarchiverForReadingWithDataDevice(data foundation.NSData, device metal.MTLDevice) MPSKeyedUnarchiver {
+	instance := getMPSKeyedUnarchiverClass().Alloc()
+	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initForReadingWithData:device:"), data, device)
+	return MPSKeyedUnarchiverFromID(rv)
+}
+
+// Deprecated: Use [NewMPSKeyedUnarchiverForReadingWithDataDevice] instead.
+//
+//go:fix inline
+func NewKeyedUnarchiverForReadingWithDataDevice(data foundation.NSData, device metal.MTLDevice) MPSKeyedUnarchiver {
+	return NewMPSKeyedUnarchiverForReadingWithDataDevice(data, device)
+}
+
+// See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKeyedUnarchiver/init(device:)
+func NewMPSKeyedUnarchiverWithDevice(device metal.MTLDevice) MPSKeyedUnarchiver {
+	instance := getMPSKeyedUnarchiverClass().Alloc()
+	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:"), device)
+	return MPSKeyedUnarchiverFromID(rv)
+}
+
+// Deprecated: Use [NewMPSKeyedUnarchiverWithDevice] instead.
+//
+//go:fix inline
+func NewKeyedUnarchiverWithDevice(device metal.MTLDevice) MPSKeyedUnarchiver {
+	return NewMPSKeyedUnarchiverWithDevice(device)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKeyedUnarchiver/init(forReadingFrom:device:error:)
@@ -135,7 +177,7 @@ func (k MPSKeyedUnarchiver) MpsMTLDevice() metal.MTLDevice {
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKeyedUnarchiver/unarchivedObject(of:from:device:)
-func (_MPSKeyedUnarchiverClass MPSKeyedUnarchiverClass) UnarchivedObjectOfClassFromDataDeviceError(cls objectivec.Class, data foundation.NSData, device metal.MTLDevice) (objectivec.IObject, error) {
+func (_MPSKeyedUnarchiverClass MPSKeyedUnarchiverClass) UnarchivedObjectOfClassFromDataDeviceError(cls objc.Class, data foundation.NSData, device metal.MTLDevice) (objectivec.IObject, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](objc.ID(_MPSKeyedUnarchiverClass.class), objc.Sel("unarchivedObjectOfClass:fromData:device:error:"), cls, data, device, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {

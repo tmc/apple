@@ -102,25 +102,53 @@ func NewMPSImageScale() MPSImageScale {
 	return rv
 }
 
+// Deprecated: Use [NewMPSImageScale] instead.
+//
+//go:fix inline
+func NewImageScale() MPSImageScale {
+	return NewMPSImageScale()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
-func NewImageScaleWithCoder(aDecoder foundation.INSCoder) MPSImageScale {
+func NewMPSImageScaleWithCoder(aDecoder foundation.INSCoder) MPSImageScale {
 	instance := getMPSImageScaleClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), aDecoder)
 	return MPSImageScaleFromID(rv)
 }
 
+// Deprecated: Use [NewMPSImageScaleWithCoder] instead.
+//
+//go:fix inline
+func NewImageScaleWithCoder(aDecoder foundation.INSCoder) MPSImageScale {
+	return NewMPSImageScaleWithCoder(aDecoder)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSImageScale/init(coder:device:)
-func NewImageScaleWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSImageScale {
+func NewMPSImageScaleWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSImageScale {
 	instance := getMPSImageScaleClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:device:"), aDecoder, device)
 	return MPSImageScaleFromID(rv)
 }
 
+// Deprecated: Use [NewMPSImageScaleWithCoderDevice] instead.
+//
+//go:fix inline
+func NewImageScaleWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSImageScale {
+	return NewMPSImageScaleWithCoderDevice(aDecoder, device)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSImageScale/init(device:)
-func NewImageScaleWithDevice(device metal.MTLDevice) MPSImageScale {
+func NewMPSImageScaleWithDevice(device metal.MTLDevice) MPSImageScale {
 	instance := getMPSImageScaleClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:"), device)
 	return MPSImageScaleFromID(rv)
+}
+
+// Deprecated: Use [NewMPSImageScaleWithDevice] instead.
+//
+//go:fix inline
+func NewImageScaleWithDevice(device metal.MTLDevice) MPSImageScale {
+	return NewMPSImageScaleWithDevice(device)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSImageScale/scaleTransform

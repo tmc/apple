@@ -64,6 +64,7 @@ func (cc CBCharacteristicClass) Alloc() CBCharacteristic {
 //   - [CBCharacteristic.Descriptors]: A list of the descriptors discovered in this characteristic.
 //   - [CBCharacteristic.Properties]: The properties of the characteristic.
 //   - [CBCharacteristic.IsNotifying]: A Boolean value that indicates whether the characteristic is currently notifying a subscribed central of its value.
+//   - [CBCharacteristic.IsBroadcasted]: A Boolean value that indicates whether the characteristic the service broadcasts this characteristic.
 //
 // See: https://developer.apple.com/documentation/CoreBluetooth/CBCharacteristic
 type CBCharacteristic struct {
@@ -92,6 +93,7 @@ func CBCharacteristicFromID(id objc.ID) CBCharacteristic {
 //   - [ICBCharacteristic.Descriptors]: A list of the descriptors discovered in this characteristic.
 //   - [ICBCharacteristic.Properties]: The properties of the characteristic.
 //   - [ICBCharacteristic.IsNotifying]: A Boolean value that indicates whether the characteristic is currently notifying a subscribed central of its value.
+//   - [ICBCharacteristic.IsBroadcasted]: A Boolean value that indicates whether the characteristic the service broadcasts this characteristic.
 //
 // See: https://developer.apple.com/documentation/CoreBluetooth/CBCharacteristic
 type ICBCharacteristic interface {
@@ -112,6 +114,8 @@ type ICBCharacteristic interface {
 	Properties() CBCharacteristicProperties
 	// A Boolean value that indicates whether the characteristic is currently notifying a subscribed central of its value.
 	IsNotifying() bool
+	// A Boolean value that indicates whether the characteristic the service broadcasts this characteristic.
+	IsBroadcasted() bool
 }
 
 // Init initializes the instance.
@@ -209,5 +213,18 @@ func (c CBCharacteristic) Properties() CBCharacteristicProperties {
 // See: https://developer.apple.com/documentation/CoreBluetooth/CBCharacteristic/isNotifying
 func (c CBCharacteristic) IsNotifying() bool {
 	rv := objc.Send[bool](c.ID, objc.Sel("isNotifying"))
+	return rv
+}
+
+// A Boolean value that indicates whether the characteristic the service
+// broadcasts this characteristic.
+//
+// # Discussion
+//
+// Don’t use this deprecated property.
+//
+// See: https://developer.apple.com/documentation/CoreBluetooth/CBCharacteristic/isBroadcasted
+func (c CBCharacteristic) IsBroadcasted() bool {
+	rv := objc.Send[bool](c.ID, objc.Sel("isBroadcasted"))
 	return rv
 }

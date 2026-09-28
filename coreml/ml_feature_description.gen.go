@@ -176,11 +176,25 @@ func NewMLFeatureDescription() MLFeatureDescription {
 	return rv
 }
 
+// Deprecated: Use [NewMLFeatureDescription] instead.
+//
+//go:fix inline
+func NewFeatureDescription() MLFeatureDescription {
+	return NewMLFeatureDescription()
+}
+
 // See: https://developer.apple.com/documentation/CoreML/MLFeatureDescription/init(coder:)
-func NewFeatureDescriptionWithCoder(coder foundation.INSCoder) MLFeatureDescription {
+func NewMLFeatureDescriptionWithCoder(coder foundation.INSCoder) MLFeatureDescription {
 	instance := getMLFeatureDescriptionClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return MLFeatureDescriptionFromID(rv)
+}
+
+// Deprecated: Use [NewMLFeatureDescriptionWithCoder] instead.
+//
+//go:fix inline
+func NewFeatureDescriptionWithCoder(coder foundation.INSCoder) MLFeatureDescription {
+	return NewMLFeatureDescriptionWithCoder(coder)
 }
 
 // Checks whether the model will accept an input feature value.

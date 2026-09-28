@@ -131,32 +131,67 @@ func NewMPSCNNInstanceNormalization() MPSCNNInstanceNormalization {
 	return rv
 }
 
+// Deprecated: Use [NewMPSCNNInstanceNormalization] instead.
+//
+//go:fix inline
+func NewCNNInstanceNormalization() MPSCNNInstanceNormalization {
+	return NewMPSCNNInstanceNormalization()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
-func NewCNNInstanceNormalizationWithCoder(aDecoder foundation.INSCoder) MPSCNNInstanceNormalization {
+func NewMPSCNNInstanceNormalizationWithCoder(aDecoder foundation.INSCoder) MPSCNNInstanceNormalization {
 	instance := getMPSCNNInstanceNormalizationClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), aDecoder)
 	return MPSCNNInstanceNormalizationFromID(rv)
 }
 
+// Deprecated: Use [NewMPSCNNInstanceNormalizationWithCoder] instead.
+//
+//go:fix inline
+func NewCNNInstanceNormalizationWithCoder(aDecoder foundation.INSCoder) MPSCNNInstanceNormalization {
+	return NewMPSCNNInstanceNormalizationWithCoder(aDecoder)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNInstanceNormalization/init(coder:device:)
-func NewCNNInstanceNormalizationWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNInstanceNormalization {
+func NewMPSCNNInstanceNormalizationWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNInstanceNormalization {
 	instance := getMPSCNNInstanceNormalizationClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:device:"), aDecoder, device)
 	return MPSCNNInstanceNormalizationFromID(rv)
 }
 
+// Deprecated: Use [NewMPSCNNInstanceNormalizationWithCoderDevice] instead.
+//
+//go:fix inline
+func NewCNNInstanceNormalizationWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNInstanceNormalization {
+	return NewMPSCNNInstanceNormalizationWithCoderDevice(aDecoder, device)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNKernel/init(device:)
-func NewCNNInstanceNormalizationWithDevice(device metal.MTLDevice) MPSCNNInstanceNormalization {
+func NewMPSCNNInstanceNormalizationWithDevice(device metal.MTLDevice) MPSCNNInstanceNormalization {
 	instance := getMPSCNNInstanceNormalizationClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:"), device)
 	return MPSCNNInstanceNormalizationFromID(rv)
 }
 
+// Deprecated: Use [NewMPSCNNInstanceNormalizationWithDevice] instead.
+//
+//go:fix inline
+func NewCNNInstanceNormalizationWithDevice(device metal.MTLDevice) MPSCNNInstanceNormalization {
+	return NewMPSCNNInstanceNormalizationWithDevice(device)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNInstanceNormalization/init(device:dataSource:)
-func NewCNNInstanceNormalizationWithDeviceDataSource(device metal.MTLDevice, dataSource MPSCNNInstanceNormalizationDataSource) MPSCNNInstanceNormalization {
+func NewMPSCNNInstanceNormalizationWithDeviceDataSource(device metal.MTLDevice, dataSource MPSCNNInstanceNormalizationDataSource) MPSCNNInstanceNormalization {
 	instance := getMPSCNNInstanceNormalizationClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:dataSource:"), device, dataSource)
 	return MPSCNNInstanceNormalizationFromID(rv)
+}
+
+// Deprecated: Use [NewMPSCNNInstanceNormalizationWithDeviceDataSource] instead.
+//
+//go:fix inline
+func NewCNNInstanceNormalizationWithDeviceDataSource(device metal.MTLDevice, dataSource MPSCNNInstanceNormalizationDataSource) MPSCNNInstanceNormalization {
+	return NewMPSCNNInstanceNormalizationWithDeviceDataSource(device, dataSource)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNInstanceNormalization/init(device:dataSource:)

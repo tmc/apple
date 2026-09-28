@@ -102,6 +102,13 @@ func NewNSPersistentHistoryResult() NSPersistentHistoryResult {
 	return rv
 }
 
+// Deprecated: Use [NewNSPersistentHistoryResult] instead.
+//
+//go:fix inline
+func NewPersistentHistoryResult() NSPersistentHistoryResult {
+	return NewNSPersistentHistoryResult()
+}
+
 // The result of the history request determined by the persistent history
 // result type.
 //

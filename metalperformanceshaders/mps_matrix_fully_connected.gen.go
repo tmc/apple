@@ -146,25 +146,53 @@ func NewMPSMatrixFullyConnected() MPSMatrixFullyConnected {
 	return rv
 }
 
+// Deprecated: Use [NewMPSMatrixFullyConnected] instead.
+//
+//go:fix inline
+func NewMatrixFullyConnected() MPSMatrixFullyConnected {
+	return NewMPSMatrixFullyConnected()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
-func NewMatrixFullyConnectedWithCoder(aDecoder foundation.INSCoder) MPSMatrixFullyConnected {
+func NewMPSMatrixFullyConnectedWithCoder(aDecoder foundation.INSCoder) MPSMatrixFullyConnected {
 	instance := getMPSMatrixFullyConnectedClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), aDecoder)
 	return MPSMatrixFullyConnectedFromID(rv)
 }
 
+// Deprecated: Use [NewMPSMatrixFullyConnectedWithCoder] instead.
+//
+//go:fix inline
+func NewMatrixFullyConnectedWithCoder(aDecoder foundation.INSCoder) MPSMatrixFullyConnected {
+	return NewMPSMatrixFullyConnectedWithCoder(aDecoder)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSMatrixFullyConnected/init(coder:device:)
-func NewMatrixFullyConnectedWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSMatrixFullyConnected {
+func NewMPSMatrixFullyConnectedWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSMatrixFullyConnected {
 	instance := getMPSMatrixFullyConnectedClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:device:"), aDecoder, device)
 	return MPSMatrixFullyConnectedFromID(rv)
 }
 
+// Deprecated: Use [NewMPSMatrixFullyConnectedWithCoderDevice] instead.
+//
+//go:fix inline
+func NewMatrixFullyConnectedWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSMatrixFullyConnected {
+	return NewMPSMatrixFullyConnectedWithCoderDevice(aDecoder, device)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSMatrixFullyConnected/init(device:)
-func NewMatrixFullyConnectedWithDevice(device metal.MTLDevice) MPSMatrixFullyConnected {
+func NewMPSMatrixFullyConnectedWithDevice(device metal.MTLDevice) MPSMatrixFullyConnected {
 	instance := getMPSMatrixFullyConnectedClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:"), device)
 	return MPSMatrixFullyConnectedFromID(rv)
+}
+
+// Deprecated: Use [NewMPSMatrixFullyConnectedWithDevice] instead.
+//
+//go:fix inline
+func NewMatrixFullyConnectedWithDevice(device metal.MTLDevice) MPSMatrixFullyConnected {
+	return NewMPSMatrixFullyConnectedWithDevice(device)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSMatrixFullyConnected/encode(commandBuffer:inputMatrix:weightMatrix:biasVector:resultMatrix:)

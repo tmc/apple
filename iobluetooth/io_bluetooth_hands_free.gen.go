@@ -219,6 +219,13 @@ func NewIOBluetoothHandsFree() IOBluetoothHandsFree {
 	return rv
 }
 
+// Deprecated: Use [NewIOBluetoothHandsFree] instead.
+//
+//go:fix inline
+func NewBluetoothHandsFree() IOBluetoothHandsFree {
+	return NewIOBluetoothHandsFree()
+}
+
 // Create a new IOBluetoothHandsFree object
 //
 // device: An IOBluetoothDevice
@@ -237,10 +244,17 @@ func NewIOBluetoothHandsFree() IOBluetoothHandsFree {
 // IOBluetoothHandsFreeAudioGateway) to get full functionality.
 //
 // See: https://developer.apple.com/documentation/IOBluetooth/IOBluetoothHandsFree/init(device:delegate:)
-func NewBluetoothHandsFreeWithDeviceDelegate(device IIOBluetoothDevice, inDelegate IOBluetoothHandsFreeDelegate) IOBluetoothHandsFree {
+func NewIOBluetoothHandsFreeWithDeviceDelegate(device IIOBluetoothDevice, inDelegate IOBluetoothHandsFreeDelegate) IOBluetoothHandsFree {
 	instance := getIOBluetoothHandsFreeClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:delegate:"), device, inDelegate)
 	return IOBluetoothHandsFreeFromID(rv)
+}
+
+// Deprecated: Use [NewIOBluetoothHandsFreeWithDeviceDelegate] instead.
+//
+//go:fix inline
+func NewBluetoothHandsFreeWithDeviceDelegate(device IIOBluetoothDevice, inDelegate IOBluetoothHandsFreeDelegate) IOBluetoothHandsFree {
+	return NewIOBluetoothHandsFreeWithDeviceDelegate(device, inDelegate)
 }
 
 // Create a new IOBluetoothHandsFree object

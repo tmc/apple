@@ -106,6 +106,13 @@ func NewMLModelStructureProgramBlock() MLModelStructureProgramBlock {
 	return rv
 }
 
+// Deprecated: Use [NewMLModelStructureProgramBlock] instead.
+//
+//go:fix inline
+func NewModelStructureProgramBlock() MLModelStructureProgramBlock {
+	return NewMLModelStructureProgramBlock()
+}
+
 // The named inputs to the block.
 //
 // See: https://developer.apple.com/documentation/CoreML/MLModelStructureProgramBlock/inputs

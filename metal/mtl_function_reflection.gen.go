@@ -105,6 +105,13 @@ func NewMTLFunctionReflection() MTLFunctionReflection {
 	return rv
 }
 
+// Deprecated: Use [NewMTLFunctionReflection] instead.
+//
+//go:fix inline
+func NewFunctionReflection() MTLFunctionReflection {
+	return NewMTLFunctionReflection()
+}
+
 // Provides a list of inputs and outputs of the function.
 //
 // See: https://developer.apple.com/documentation/Metal/MTLFunctionReflection/bindings

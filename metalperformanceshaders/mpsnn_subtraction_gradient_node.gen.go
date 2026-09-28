@@ -85,16 +85,37 @@ func NewMPSNNSubtractionGradientNode() MPSNNSubtractionGradientNode {
 	return rv
 }
 
+// Deprecated: Use [NewMPSNNSubtractionGradientNode] instead.
+//
+//go:fix inline
+func NewSubtractionGradientNode() MPSNNSubtractionGradientNode {
+	return NewMPSNNSubtractionGradientNode()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNArithmeticGradientNode/init(gradientImages:forwardFilter:isSecondarySourceFilter:)
-func NewSubtractionGradientNodeWithGradientImagesForwardFilterIsSecondarySourceFilter(gradientImages []MPSNNImageNode, filter IMPSNNFilterNode, isSecondarySourceFilter bool) MPSNNSubtractionGradientNode {
+func NewMPSNNSubtractionGradientNodeWithGradientImagesForwardFilterIsSecondarySourceFilter(gradientImages []MPSNNImageNode, filter IMPSNNFilterNode, isSecondarySourceFilter bool) MPSNNSubtractionGradientNode {
 	instance := getMPSNNSubtractionGradientNodeClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithGradientImages:forwardFilter:isSecondarySourceFilter:"), objectivec.IObjectSliceToNSArray(gradientImages), filter, isSecondarySourceFilter)
 	return MPSNNSubtractionGradientNodeFromID(rv)
 }
 
+// Deprecated: Use [NewMPSNNSubtractionGradientNodeWithGradientImagesForwardFilterIsSecondarySourceFilter] instead.
+//
+//go:fix inline
+func NewSubtractionGradientNodeWithGradientImagesForwardFilterIsSecondarySourceFilter(gradientImages []MPSNNImageNode, filter IMPSNNFilterNode, isSecondarySourceFilter bool) MPSNNSubtractionGradientNode {
+	return NewMPSNNSubtractionGradientNodeWithGradientImagesForwardFilterIsSecondarySourceFilter(gradientImages, filter, isSecondarySourceFilter)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNArithmeticGradientNode/init(sourceGradient:sourceImage:gradientState:isSecondarySourceFilter:)
-func NewSubtractionGradientNodeWithSourceGradientSourceImageGradientStateIsSecondarySourceFilter(sourceGradient IMPSNNImageNode, sourceImage IMPSNNImageNode, gradientState IMPSNNBinaryGradientStateNode, isSecondarySourceFilter bool) MPSNNSubtractionGradientNode {
+func NewMPSNNSubtractionGradientNodeWithSourceGradientSourceImageGradientStateIsSecondarySourceFilter(sourceGradient IMPSNNImageNode, sourceImage IMPSNNImageNode, gradientState IMPSNNBinaryGradientStateNode, isSecondarySourceFilter bool) MPSNNSubtractionGradientNode {
 	instance := getMPSNNSubtractionGradientNodeClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithSourceGradient:sourceImage:gradientState:isSecondarySourceFilter:"), sourceGradient, sourceImage, gradientState, isSecondarySourceFilter)
 	return MPSNNSubtractionGradientNodeFromID(rv)
+}
+
+// Deprecated: Use [NewMPSNNSubtractionGradientNodeWithSourceGradientSourceImageGradientStateIsSecondarySourceFilter] instead.
+//
+//go:fix inline
+func NewSubtractionGradientNodeWithSourceGradientSourceImageGradientStateIsSecondarySourceFilter(sourceGradient IMPSNNImageNode, sourceImage IMPSNNImageNode, gradientState IMPSNNBinaryGradientStateNode, isSecondarySourceFilter bool) MPSNNSubtractionGradientNode {
+	return NewMPSNNSubtractionGradientNodeWithSourceGradientSourceImageGradientStateIsSecondarySourceFilter(sourceGradient, sourceImage, gradientState, isSecondarySourceFilter)
 }

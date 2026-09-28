@@ -174,18 +174,39 @@ func NewMPSRNNMatrixTrainingLayer() MPSRNNMatrixTrainingLayer {
 	return rv
 }
 
+// Deprecated: Use [NewMPSRNNMatrixTrainingLayer] instead.
+//
+//go:fix inline
+func NewRNNMatrixTrainingLayer() MPSRNNMatrixTrainingLayer {
+	return NewMPSRNNMatrixTrainingLayer()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
-func NewRNNMatrixTrainingLayerWithCoder(aDecoder foundation.INSCoder) MPSRNNMatrixTrainingLayer {
+func NewMPSRNNMatrixTrainingLayerWithCoder(aDecoder foundation.INSCoder) MPSRNNMatrixTrainingLayer {
 	instance := getMPSRNNMatrixTrainingLayerClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), aDecoder)
 	return MPSRNNMatrixTrainingLayerFromID(rv)
 }
 
+// Deprecated: Use [NewMPSRNNMatrixTrainingLayerWithCoder] instead.
+//
+//go:fix inline
+func NewRNNMatrixTrainingLayerWithCoder(aDecoder foundation.INSCoder) MPSRNNMatrixTrainingLayer {
+	return NewMPSRNNMatrixTrainingLayerWithCoder(aDecoder)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSRNNMatrixTrainingLayer/init(coder:device:)
-func NewRNNMatrixTrainingLayerWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSRNNMatrixTrainingLayer {
+func NewMPSRNNMatrixTrainingLayerWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSRNNMatrixTrainingLayer {
 	instance := getMPSRNNMatrixTrainingLayerClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:device:"), aDecoder, device)
 	return MPSRNNMatrixTrainingLayerFromID(rv)
+}
+
+// Deprecated: Use [NewMPSRNNMatrixTrainingLayerWithCoderDevice] instead.
+//
+//go:fix inline
+func NewRNNMatrixTrainingLayerWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSRNNMatrixTrainingLayer {
+	return NewMPSRNNMatrixTrainingLayerWithCoderDevice(aDecoder, device)
 }
 
 // Initializes a new kernel object.
@@ -203,17 +224,31 @@ func NewRNNMatrixTrainingLayerWithCoderDevice(aDecoder foundation.INSCoder, devi
 // supported.
 //
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(device:)
-func NewRNNMatrixTrainingLayerWithDevice(device metal.MTLDevice) MPSRNNMatrixTrainingLayer {
+func NewMPSRNNMatrixTrainingLayerWithDevice(device metal.MTLDevice) MPSRNNMatrixTrainingLayer {
 	instance := getMPSRNNMatrixTrainingLayerClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:"), device)
 	return MPSRNNMatrixTrainingLayerFromID(rv)
 }
 
+// Deprecated: Use [NewMPSRNNMatrixTrainingLayerWithDevice] instead.
+//
+//go:fix inline
+func NewRNNMatrixTrainingLayerWithDevice(device metal.MTLDevice) MPSRNNMatrixTrainingLayer {
+	return NewMPSRNNMatrixTrainingLayerWithDevice(device)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSRNNMatrixTrainingLayer/init(device:rnnDescriptor:trainableWeights:)
-func NewRNNMatrixTrainingLayerWithDeviceRnnDescriptorTrainableWeights(device metal.MTLDevice, rnnDescriptor IMPSRNNDescriptor, trainableWeights foundation.INSArray) MPSRNNMatrixTrainingLayer {
+func NewMPSRNNMatrixTrainingLayerWithDeviceRnnDescriptorTrainableWeights(device metal.MTLDevice, rnnDescriptor IMPSRNNDescriptor, trainableWeights foundation.INSArray) MPSRNNMatrixTrainingLayer {
 	instance := getMPSRNNMatrixTrainingLayerClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:rnnDescriptor:trainableWeights:"), device, rnnDescriptor, trainableWeights)
 	return MPSRNNMatrixTrainingLayerFromID(rv)
+}
+
+// Deprecated: Use [NewMPSRNNMatrixTrainingLayerWithDeviceRnnDescriptorTrainableWeights] instead.
+//
+//go:fix inline
+func NewRNNMatrixTrainingLayerWithDeviceRnnDescriptorTrainableWeights(device metal.MTLDevice, rnnDescriptor IMPSRNNDescriptor, trainableWeights foundation.INSArray) MPSRNNMatrixTrainingLayer {
+	return NewMPSRNNMatrixTrainingLayerWithDeviceRnnDescriptorTrainableWeights(device, rnnDescriptor, trainableWeights)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSRNNMatrixTrainingLayer/init(device:rnnDescriptor:trainableWeights:)

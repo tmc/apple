@@ -108,11 +108,25 @@ func NewMPSCNNNeuronGradientNode() MPSCNNNeuronGradientNode {
 	return rv
 }
 
+// Deprecated: Use [NewMPSCNNNeuronGradientNode] instead.
+//
+//go:fix inline
+func NewCNNNeuronGradientNode() MPSCNNNeuronGradientNode {
+	return NewMPSCNNNeuronGradientNode()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNNeuronGradientNode/init(sourceGradient:sourceImage:gradientState:descriptor:)
-func NewCNNNeuronGradientNodeWithSourceGradientSourceImageGradientStateDescriptor(sourceGradient IMPSNNImageNode, sourceImage IMPSNNImageNode, gradientState IMPSNNGradientStateNode, descriptor IMPSNNNeuronDescriptor) MPSCNNNeuronGradientNode {
+func NewMPSCNNNeuronGradientNodeWithSourceGradientSourceImageGradientStateDescriptor(sourceGradient IMPSNNImageNode, sourceImage IMPSNNImageNode, gradientState IMPSNNGradientStateNode, descriptor IMPSNNNeuronDescriptor) MPSCNNNeuronGradientNode {
 	instance := getMPSCNNNeuronGradientNodeClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithSourceGradient:sourceImage:gradientState:descriptor:"), sourceGradient, sourceImage, gradientState, descriptor)
 	return MPSCNNNeuronGradientNodeFromID(rv)
+}
+
+// Deprecated: Use [NewMPSCNNNeuronGradientNodeWithSourceGradientSourceImageGradientStateDescriptor] instead.
+//
+//go:fix inline
+func NewCNNNeuronGradientNodeWithSourceGradientSourceImageGradientStateDescriptor(sourceGradient IMPSNNImageNode, sourceImage IMPSNNImageNode, gradientState IMPSNNGradientStateNode, descriptor IMPSNNNeuronDescriptor) MPSCNNNeuronGradientNode {
+	return NewMPSCNNNeuronGradientNodeWithSourceGradientSourceImageGradientStateDescriptor(sourceGradient, sourceImage, gradientState, descriptor)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNNeuronGradientNode/init(sourceGradient:sourceImage:gradientState:descriptor:)

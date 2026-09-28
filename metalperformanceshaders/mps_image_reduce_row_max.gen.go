@@ -86,23 +86,51 @@ func NewMPSImageReduceRowMax() MPSImageReduceRowMax {
 	return rv
 }
 
+// Deprecated: Use [NewMPSImageReduceRowMax] instead.
+//
+//go:fix inline
+func NewImageReduceRowMax() MPSImageReduceRowMax {
+	return NewMPSImageReduceRowMax()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
-func NewImageReduceRowMaxWithCoder(aDecoder foundation.INSCoder) MPSImageReduceRowMax {
+func NewMPSImageReduceRowMaxWithCoder(aDecoder foundation.INSCoder) MPSImageReduceRowMax {
 	instance := getMPSImageReduceRowMaxClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), aDecoder)
 	return MPSImageReduceRowMaxFromID(rv)
 }
 
+// Deprecated: Use [NewMPSImageReduceRowMaxWithCoder] instead.
+//
+//go:fix inline
+func NewImageReduceRowMaxWithCoder(aDecoder foundation.INSCoder) MPSImageReduceRowMax {
+	return NewMPSImageReduceRowMaxWithCoder(aDecoder)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSUnaryImageKernel/init(coder:device:)
-func NewImageReduceRowMaxWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSImageReduceRowMax {
+func NewMPSImageReduceRowMaxWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSImageReduceRowMax {
 	instance := getMPSImageReduceRowMaxClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:device:"), aDecoder, device)
 	return MPSImageReduceRowMaxFromID(rv)
 }
 
+// Deprecated: Use [NewMPSImageReduceRowMaxWithCoderDevice] instead.
+//
+//go:fix inline
+func NewImageReduceRowMaxWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSImageReduceRowMax {
+	return NewMPSImageReduceRowMaxWithCoderDevice(aDecoder, device)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSImageReduceRowMax/init(device:)
-func NewImageReduceRowMaxWithDevice(device metal.MTLDevice) MPSImageReduceRowMax {
+func NewMPSImageReduceRowMaxWithDevice(device metal.MTLDevice) MPSImageReduceRowMax {
 	instance := getMPSImageReduceRowMaxClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:"), device)
 	return MPSImageReduceRowMaxFromID(rv)
+}
+
+// Deprecated: Use [NewMPSImageReduceRowMaxWithDevice] instead.
+//
+//go:fix inline
+func NewImageReduceRowMaxWithDevice(device metal.MTLDevice) MPSImageReduceRowMax {
+	return NewMPSImageReduceRowMaxWithDevice(device)
 }

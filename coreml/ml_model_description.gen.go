@@ -167,11 +167,25 @@ func NewMLModelDescription() MLModelDescription {
 	return rv
 }
 
+// Deprecated: Use [NewMLModelDescription] instead.
+//
+//go:fix inline
+func NewModelDescription() MLModelDescription {
+	return NewMLModelDescription()
+}
+
 // See: https://developer.apple.com/documentation/CoreML/MLModelDescription/init(coder:)
-func NewModelDescriptionWithCoder(coder foundation.INSCoder) MLModelDescription {
+func NewMLModelDescriptionWithCoder(coder foundation.INSCoder) MLModelDescription {
 	instance := getMLModelDescriptionClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return MLModelDescriptionFromID(rv)
+}
+
+// Deprecated: Use [NewMLModelDescriptionWithCoder] instead.
+//
+//go:fix inline
+func NewModelDescriptionWithCoder(coder foundation.INSCoder) MLModelDescription {
+	return NewMLModelDescriptionWithCoder(coder)
 }
 
 // See: https://developer.apple.com/documentation/CoreML/MLModelDescription/init(coder:)

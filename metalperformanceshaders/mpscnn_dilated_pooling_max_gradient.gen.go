@@ -104,46 +104,95 @@ func NewMPSCNNDilatedPoolingMaxGradient() MPSCNNDilatedPoolingMaxGradient {
 	return rv
 }
 
+// Deprecated: Use [NewMPSCNNDilatedPoolingMaxGradient] instead.
+//
+//go:fix inline
+func NewCNNDilatedPoolingMaxGradient() MPSCNNDilatedPoolingMaxGradient {
+	return NewMPSCNNDilatedPoolingMaxGradient()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
-func NewCNNDilatedPoolingMaxGradientWithCoder(aDecoder foundation.INSCoder) MPSCNNDilatedPoolingMaxGradient {
+func NewMPSCNNDilatedPoolingMaxGradientWithCoder(aDecoder foundation.INSCoder) MPSCNNDilatedPoolingMaxGradient {
 	instance := getMPSCNNDilatedPoolingMaxGradientClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), aDecoder)
 	return MPSCNNDilatedPoolingMaxGradientFromID(rv)
 }
 
+// Deprecated: Use [NewMPSCNNDilatedPoolingMaxGradientWithCoder] instead.
+//
+//go:fix inline
+func NewCNNDilatedPoolingMaxGradientWithCoder(aDecoder foundation.INSCoder) MPSCNNDilatedPoolingMaxGradient {
+	return NewMPSCNNDilatedPoolingMaxGradientWithCoder(aDecoder)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNDilatedPoolingMaxGradient/init(coder:device:)
-func NewCNNDilatedPoolingMaxGradientWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNDilatedPoolingMaxGradient {
+func NewMPSCNNDilatedPoolingMaxGradientWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNDilatedPoolingMaxGradient {
 	instance := getMPSCNNDilatedPoolingMaxGradientClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:device:"), aDecoder, device)
 	return MPSCNNDilatedPoolingMaxGradientFromID(rv)
 }
 
+// Deprecated: Use [NewMPSCNNDilatedPoolingMaxGradientWithCoderDevice] instead.
+//
+//go:fix inline
+func NewCNNDilatedPoolingMaxGradientWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNDilatedPoolingMaxGradient {
+	return NewMPSCNNDilatedPoolingMaxGradientWithCoderDevice(aDecoder, device)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNGradientKernel/init(device:)
-func NewCNNDilatedPoolingMaxGradientWithDevice(device metal.MTLDevice) MPSCNNDilatedPoolingMaxGradient {
+func NewMPSCNNDilatedPoolingMaxGradientWithDevice(device metal.MTLDevice) MPSCNNDilatedPoolingMaxGradient {
 	instance := getMPSCNNDilatedPoolingMaxGradientClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:"), device)
 	return MPSCNNDilatedPoolingMaxGradientFromID(rv)
 }
 
+// Deprecated: Use [NewMPSCNNDilatedPoolingMaxGradientWithDevice] instead.
+//
+//go:fix inline
+func NewCNNDilatedPoolingMaxGradientWithDevice(device metal.MTLDevice) MPSCNNDilatedPoolingMaxGradient {
+	return NewMPSCNNDilatedPoolingMaxGradientWithDevice(device)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNPoolingGradient/init(device:kernelWidth:kernelHeight:)
-func NewCNNDilatedPoolingMaxGradientWithDeviceKernelWidthKernelHeight(device metal.MTLDevice, kernelWidth uint, kernelHeight uint) MPSCNNDilatedPoolingMaxGradient {
+func NewMPSCNNDilatedPoolingMaxGradientWithDeviceKernelWidthKernelHeight(device metal.MTLDevice, kernelWidth uint, kernelHeight uint) MPSCNNDilatedPoolingMaxGradient {
 	instance := getMPSCNNDilatedPoolingMaxGradientClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:kernelWidth:kernelHeight:"), device, kernelWidth, kernelHeight)
 	return MPSCNNDilatedPoolingMaxGradientFromID(rv)
 }
 
+// Deprecated: Use [NewMPSCNNDilatedPoolingMaxGradientWithDeviceKernelWidthKernelHeight] instead.
+//
+//go:fix inline
+func NewCNNDilatedPoolingMaxGradientWithDeviceKernelWidthKernelHeight(device metal.MTLDevice, kernelWidth uint, kernelHeight uint) MPSCNNDilatedPoolingMaxGradient {
+	return NewMPSCNNDilatedPoolingMaxGradientWithDeviceKernelWidthKernelHeight(device, kernelWidth, kernelHeight)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNDilatedPoolingMaxGradient/init(device:kernelWidth:kernelHeight:dilationRateX:dilationRateY:strideInPixelsX:strideInPixelsY:)
-func NewCNNDilatedPoolingMaxGradientWithDeviceKernelWidthKernelHeightDilationRateXDilationRateYStrideInPixelsXStrideInPixelsY(device metal.MTLDevice, kernelWidth uint, kernelHeight uint, dilationRateX uint, dilationRateY uint, strideInPixelsX uint, strideInPixelsY uint) MPSCNNDilatedPoolingMaxGradient {
+func NewMPSCNNDilatedPoolingMaxGradientWithDeviceKernelWidthKernelHeightDilationRateXDilationRateYStrideInPixelsXStrideInPixelsY(device metal.MTLDevice, kernelWidth uint, kernelHeight uint, dilationRateX uint, dilationRateY uint, strideInPixelsX uint, strideInPixelsY uint) MPSCNNDilatedPoolingMaxGradient {
 	instance := getMPSCNNDilatedPoolingMaxGradientClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:kernelWidth:kernelHeight:dilationRateX:dilationRateY:strideInPixelsX:strideInPixelsY:"), device, kernelWidth, kernelHeight, dilationRateX, dilationRateY, strideInPixelsX, strideInPixelsY)
 	return MPSCNNDilatedPoolingMaxGradientFromID(rv)
 }
 
+// Deprecated: Use [NewMPSCNNDilatedPoolingMaxGradientWithDeviceKernelWidthKernelHeightDilationRateXDilationRateYStrideInPixelsXStrideInPixelsY] instead.
+//
+//go:fix inline
+func NewCNNDilatedPoolingMaxGradientWithDeviceKernelWidthKernelHeightDilationRateXDilationRateYStrideInPixelsXStrideInPixelsY(device metal.MTLDevice, kernelWidth uint, kernelHeight uint, dilationRateX uint, dilationRateY uint, strideInPixelsX uint, strideInPixelsY uint) MPSCNNDilatedPoolingMaxGradient {
+	return NewMPSCNNDilatedPoolingMaxGradientWithDeviceKernelWidthKernelHeightDilationRateXDilationRateYStrideInPixelsXStrideInPixelsY(device, kernelWidth, kernelHeight, dilationRateX, dilationRateY, strideInPixelsX, strideInPixelsY)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNPoolingGradient/init(device:kernelWidth:kernelHeight:strideInPixelsX:strideInPixelsY:)
-func NewCNNDilatedPoolingMaxGradientWithDeviceKernelWidthKernelHeightStrideInPixelsXStrideInPixelsY(device metal.MTLDevice, kernelWidth uint, kernelHeight uint, strideInPixelsX uint, strideInPixelsY uint) MPSCNNDilatedPoolingMaxGradient {
+func NewMPSCNNDilatedPoolingMaxGradientWithDeviceKernelWidthKernelHeightStrideInPixelsXStrideInPixelsY(device metal.MTLDevice, kernelWidth uint, kernelHeight uint, strideInPixelsX uint, strideInPixelsY uint) MPSCNNDilatedPoolingMaxGradient {
 	instance := getMPSCNNDilatedPoolingMaxGradientClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:kernelWidth:kernelHeight:strideInPixelsX:strideInPixelsY:"), device, kernelWidth, kernelHeight, strideInPixelsX, strideInPixelsY)
 	return MPSCNNDilatedPoolingMaxGradientFromID(rv)
+}
+
+// Deprecated: Use [NewMPSCNNDilatedPoolingMaxGradientWithDeviceKernelWidthKernelHeightStrideInPixelsXStrideInPixelsY] instead.
+//
+//go:fix inline
+func NewCNNDilatedPoolingMaxGradientWithDeviceKernelWidthKernelHeightStrideInPixelsXStrideInPixelsY(device metal.MTLDevice, kernelWidth uint, kernelHeight uint, strideInPixelsX uint, strideInPixelsY uint) MPSCNNDilatedPoolingMaxGradient {
+	return NewMPSCNNDilatedPoolingMaxGradientWithDeviceKernelWidthKernelHeightStrideInPixelsXStrideInPixelsY(device, kernelWidth, kernelHeight, strideInPixelsX, strideInPixelsY)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNDilatedPoolingMaxGradient/init(device:kernelWidth:kernelHeight:dilationRateX:dilationRateY:strideInPixelsX:strideInPixelsY:)

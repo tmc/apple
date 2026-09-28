@@ -146,6 +146,13 @@ func NewNSSymbolVariableColorEffect() NSSymbolVariableColorEffect {
 	return rv
 }
 
+// Deprecated: Use [NewNSSymbolVariableColorEffect] instead.
+//
+//go:fix inline
+func NewSymbolVariableColorEffect() NSSymbolVariableColorEffect {
+	return NewNSSymbolVariableColorEffect()
+}
+
 // An effect that enables each layer of a symbol-based image in sequence.
 //
 // # Return Value

@@ -142,25 +142,53 @@ func NewMPSImageHistogramSpecification() MPSImageHistogramSpecification {
 	return rv
 }
 
+// Deprecated: Use [NewMPSImageHistogramSpecification] instead.
+//
+//go:fix inline
+func NewImageHistogramSpecification() MPSImageHistogramSpecification {
+	return NewMPSImageHistogramSpecification()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
-func NewImageHistogramSpecificationWithCoder(aDecoder foundation.INSCoder) MPSImageHistogramSpecification {
+func NewMPSImageHistogramSpecificationWithCoder(aDecoder foundation.INSCoder) MPSImageHistogramSpecification {
 	instance := getMPSImageHistogramSpecificationClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), aDecoder)
 	return MPSImageHistogramSpecificationFromID(rv)
 }
 
+// Deprecated: Use [NewMPSImageHistogramSpecificationWithCoder] instead.
+//
+//go:fix inline
+func NewImageHistogramSpecificationWithCoder(aDecoder foundation.INSCoder) MPSImageHistogramSpecification {
+	return NewMPSImageHistogramSpecificationWithCoder(aDecoder)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSImageHistogramSpecification/init(coder:device:)
-func NewImageHistogramSpecificationWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSImageHistogramSpecification {
+func NewMPSImageHistogramSpecificationWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSImageHistogramSpecification {
 	instance := getMPSImageHistogramSpecificationClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:device:"), aDecoder, device)
 	return MPSImageHistogramSpecificationFromID(rv)
 }
 
+// Deprecated: Use [NewMPSImageHistogramSpecificationWithCoderDevice] instead.
+//
+//go:fix inline
+func NewImageHistogramSpecificationWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSImageHistogramSpecification {
+	return NewMPSImageHistogramSpecificationWithCoderDevice(aDecoder, device)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSUnaryImageKernel/init(device:)
-func NewImageHistogramSpecificationWithDevice(device metal.MTLDevice) MPSImageHistogramSpecification {
+func NewMPSImageHistogramSpecificationWithDevice(device metal.MTLDevice) MPSImageHistogramSpecification {
 	instance := getMPSImageHistogramSpecificationClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:"), device)
 	return MPSImageHistogramSpecificationFromID(rv)
+}
+
+// Deprecated: Use [NewMPSImageHistogramSpecificationWithDevice] instead.
+//
+//go:fix inline
+func NewImageHistogramSpecificationWithDevice(device metal.MTLDevice) MPSImageHistogramSpecification {
+	return NewMPSImageHistogramSpecificationWithDevice(device)
 }
 
 // Initializes a histogram with specific information.
@@ -174,10 +202,17 @@ func NewImageHistogramSpecificationWithDevice(device metal.MTLDevice) MPSImageHi
 // An initialized histogram object.
 //
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSImageHistogramSpecification/init(device:histogramInfo:)
-func NewImageHistogramSpecificationWithDeviceHistogramInfo(device metal.MTLDevice, histogramInfo *MPSImageHistogramInfo) MPSImageHistogramSpecification {
+func NewMPSImageHistogramSpecificationWithDeviceHistogramInfo(device metal.MTLDevice, histogramInfo *MPSImageHistogramInfo) MPSImageHistogramSpecification {
 	instance := getMPSImageHistogramSpecificationClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:histogramInfo:"), device, unsafe.Pointer(histogramInfo))
 	return MPSImageHistogramSpecificationFromID(rv)
+}
+
+// Deprecated: Use [NewMPSImageHistogramSpecificationWithDeviceHistogramInfo] instead.
+//
+//go:fix inline
+func NewImageHistogramSpecificationWithDeviceHistogramInfo(device metal.MTLDevice, histogramInfo *MPSImageHistogramInfo) MPSImageHistogramSpecification {
+	return NewMPSImageHistogramSpecificationWithDeviceHistogramInfo(device, histogramInfo)
 }
 
 // Initializes a histogram with specific information.

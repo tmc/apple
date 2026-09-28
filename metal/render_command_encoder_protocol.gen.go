@@ -617,10 +617,25 @@ type MTLRenderCommandEncoder interface {
 	// See: https://developer.apple.com/documentation/Metal/MTLRenderCommandEncoder/setVisibilityResultMode(_:offset:)
 	SetVisibilityResultModeOffset(mode MTLVisibilityResultMode, offset uint)
 
+	// Adds a barrier, which forces any texture read operations to wait until write operations to the same texture finish.
+	//
+	// See: https://developer.apple.com/documentation/Metal/MTLRenderCommandEncoder/textureBarrier()
+	TextureBarrier()
+
+	// Ensures the shaders in the render pass’s subsequent draw commands have access to the resources you allocate from a heap.
+	//
+	// See: https://developer.apple.com/documentation/Metal/MTLRenderCommandEncoder/useHeap(_:)
+	UseHeap(heap MTLHeap)
+
 	// Ensures the shaders in the render pass’s subsequent draw commands have access to the resources you allocate from a heap.
 	//
 	// See: https://developer.apple.com/documentation/Metal/MTLRenderCommandEncoder/useHeap(_:stages:)
 	UseHeapStages(heap MTLHeap, stages MTLRenderStages)
+
+	// Ensures the shaders in the render pass’s subsequent draw commands have access to the resources you allocate from multiple heaps.
+	//
+	// See: https://developer.apple.com/documentation/Metal/MTLRenderCommandEncoder/useHeaps:count:
+	UseHeapsCount(heaps []MTLHeap, count uint)
 
 	// Ensures the shaders in the render pass’s subsequent draw commands have access to the resources you allocate from multiple heaps.
 	//
@@ -629,8 +644,18 @@ type MTLRenderCommandEncoder interface {
 
 	// Ensures the shaders in the render pass’s subsequent draw commands have access to a resource.
 	//
+	// See: https://developer.apple.com/documentation/Metal/MTLRenderCommandEncoder/useResource(_:usage:)
+	UseResourceUsage(resource MTLResource, usage MTLResourceUsage)
+
+	// Ensures the shaders in the render pass’s subsequent draw commands have access to a resource.
+	//
 	// See: https://developer.apple.com/documentation/Metal/MTLRenderCommandEncoder/useResource(_:usage:stages:)
 	UseResourceUsageStages(resource MTLResource, usage MTLResourceUsage, stages MTLRenderStages)
+
+	// Ensures the shaders in the render pass’s subsequent draw commands have access to multiple resources.
+	//
+	// See: https://developer.apple.com/documentation/Metal/MTLRenderCommandEncoder/useResources:count:usage:
+	UseResourcesCountUsage(resources []MTLResource, count uint, usage MTLResourceUsage)
 
 	// Ensures the shaders in the render pass’s subsequent draw commands have access to multiple resources.
 	//
@@ -3815,6 +3840,76 @@ func (o MTLRenderCommandEncoderObject) SetVisibilityResultModeOffset(mode MTLVis
 	objc.Send[struct{}](o.ID, objc.Sel("setVisibilityResultMode:offset:"), mode, offset)
 }
 
+// Adds a barrier, which forces any texture read operations to wait until
+// write operations to the same texture finish.
+//
+// # Discussion
+//
+// Use a barrier if you use the same texture for both an input to a shader and
+// as a rendering destination for the render pass.
+//
+// A barrier let’s your app safely write to and then correctly read from the
+// same texture. The barrier ensures that the draw calls before the barrier
+// finish their write operations before any draw calls after the barrier read
+// from the texture.
+//
+// See: https://developer.apple.com/documentation/Metal/MTLRenderCommandEncoder/textureBarrier()
+func (o MTLRenderCommandEncoderObject) TextureBarrier() {
+	objc.Send[struct{}](o.ID, objc.Sel("textureBarrier"))
+}
+
+// Ensures the shaders in the render pass’s subsequent draw commands have
+// access to the resources you allocate from a heap.
+//
+// heap: An [MTLHeap] instance with resources that subsequent draw commands depend
+// on.
+//
+// # Discussion
+//
+// You can make the resources in `heap` resident (available in GPU memory) for
+// the remaining duration of the render pass by calling this method. Call the
+// method before encoding draw calls that may access resources within `heap`
+// through an argument buffer. The method ensures each resource is in a format
+// that’s compatible with the shaders that depend on it.
+//
+// The method’s applies the [MTLResourceUsageRead] resource usage option to
+// all of the resources within `heap`, except for textures. The method ignores
+// any texture that has [MTLTextureUsageRenderTarget],
+// [MTLTextureUsageShaderWrite], or both in its [Usage] property. For all
+// other textures in `heap`, the method optimizes each texture’s memory
+// layout for rendering with a sampler. However, your shaders can’t read
+// from those textures by calling this method because the texture needs a
+// different memory layout that’s suitable for reading.
+//
+// Methods that apply a usage option for resources (see [Argument buffer
+// resource preparation commands]) override any previous calls that apply to a
+// resource. For example, you can change the usage option for buffer in `heap`
+// to [MTLResourceUsageWrite] by passing it to [UseResourceUsageStages] after
+// calling this method. However, you can’t reverse the call order because
+// this method resets the usage for all resources within `heap` to
+// [MTLResourceUsageRead], overriding previous calls to
+// [UseResourceUsageStages].
+//
+// The method instructs Metal to apply hazard tracking for resources you
+// allocate from a heap that you create with [MTLHazardTrackingModeTracked].
+// However, for untracked resources — which come from heaps you create with
+// [MTLHazardTrackingModeUntracked] — you need to account for hazards by
+// applying [MTLFence] or [MTLEvent] instances.
+//
+// Apps typically call the method for heaps that have resources in argument
+// buffers for a bindless implementation. For more information about argument
+// buffers and bindless implementations, see [Improving CPU performance by
+// using argument buffers] and [Go bindless with Metal 3], respectively.
+//
+// See: https://developer.apple.com/documentation/Metal/MTLRenderCommandEncoder/useHeap(_:)
+//
+// [Argument buffer resource preparation commands]: https://developer.apple.com/documentation/Metal/argument-buffer-resource-preparation-commands
+// [Go bindless with Metal 3]: https://developer.apple.com/videos/play/wwdc2022/10101/
+// [Improving CPU performance by using argument buffers]: https://developer.apple.com/documentation/Metal/improving-cpu-performance-by-using-argument-buffers
+func (o MTLRenderCommandEncoderObject) UseHeap(heap MTLHeap) {
+	objc.Send[struct{}](o.ID, objc.Sel("useHeap:"), heap)
+}
+
 // Ensures the shaders in the render pass’s subsequent draw commands have
 // access to the resources you allocate from a heap.
 //
@@ -3869,6 +3964,60 @@ func (o MTLRenderCommandEncoderObject) SetVisibilityResultModeOffset(mode MTLVis
 // [Improving CPU performance by using argument buffers]: https://developer.apple.com/documentation/Metal/improving-cpu-performance-by-using-argument-buffers
 func (o MTLRenderCommandEncoderObject) UseHeapStages(heap MTLHeap, stages MTLRenderStages) {
 	objc.Send[struct{}](o.ID, objc.Sel("useHeap:stages:"), heap, stages)
+}
+
+// Ensures the shaders in the render pass’s subsequent draw commands have
+// access to the resources you allocate from multiple heaps.
+//
+// heaps: A pointer to a C array of [MTLHeap] instances with resources that
+// subsequent draw commands depend on.
+//
+// count: The number of elements in `heaps`.
+//
+// # Discussion
+//
+// You can make the resources in `heaps` resident (available in GPU memory)
+// for the remaining duration of the render pass by calling this method. Call
+// the method before encoding draw calls that may access resources within
+// `heaps` through an argument buffer. The method ensures each resource is in
+// a format that’s compatible with the shaders that depend on it.
+//
+// The method’s applies the [MTLResourceUsageRead] resource usage option to
+// all of the resources within `heaps`, except for textures. The method
+// ignores any texture that has [MTLTextureUsageRenderTarget],
+// [MTLTextureUsageShaderWrite], or both in its [Usage] property. For all
+// other textures in `heaps`, the method optimizes each texture’s memory
+// layout for rendering with a sampler. However, your shaders can’t read
+// from those textures by calling this method because the texture needs a
+// different memory layout that’s suitable for reading.
+//
+// Methods that apply a usage option for resources (see [Argument buffer
+// resource preparation commands]) override any previous calls that apply to a
+// resource. For example, you can change the usage option for a buffer to
+// [MTLResourceUsageWrite] by passing it to [UseResourceUsageStages] after
+// calling this method. However, you can’t reverse the call order because
+// this method resets the usage for all resources within `heaps` to
+// [MTLResourceUsageRead], overriding previous calls to
+// [UseResourceUsageStages].
+//
+// The method instructs Metal to apply hazard tracking for resources you
+// allocate from a heap that you create with [MTLHazardTrackingModeTracked].
+// However, for untracked resources — which come from heaps you create with
+// [MTLHazardTrackingModeUntracked] — you need to account for hazards by
+// applying [MTLFence] or [MTLEvent] instances.
+//
+// Apps typically call the method for heaps that have resources in argument
+// buffers for a bindless implementation. For more information about argument
+// buffers and bindless implementations, see [Improving CPU performance by
+// using argument buffers] and [Go bindless with Metal 3], respectively.
+//
+// See: https://developer.apple.com/documentation/Metal/MTLRenderCommandEncoder/useHeaps:count:
+//
+// [Argument buffer resource preparation commands]: https://developer.apple.com/documentation/Metal/argument-buffer-resource-preparation-commands
+// [Go bindless with Metal 3]: https://developer.apple.com/videos/play/wwdc2022/10101/
+// [Improving CPU performance by using argument buffers]: https://developer.apple.com/documentation/Metal/improving-cpu-performance-by-using-argument-buffers
+func (o MTLRenderCommandEncoderObject) UseHeapsCount(heaps []MTLHeap, count uint) {
+	objc.Send[struct{}](o.ID, objc.Sel("useHeaps:count:"), objc.CArray(heaps), count)
 }
 
 // Ensures the shaders in the render pass’s subsequent draw commands have
@@ -3934,6 +4083,52 @@ func (o MTLRenderCommandEncoderObject) UseHeapsCountStages(heaps []MTLHeap, coun
 //
 // resource: An [MTLResource] instance that subsequent draw commands depend on.
 //
+// usage: All the applicable access types the render pass’s shaders use for
+// `resource`, including [MTLResourceUsageRead] and [MTLResourceUsageWrite].
+//
+// For applicable resources, you may be able to prevent the GPU from
+// unnecessarily decompressing color attachments on some devices by setting
+// `usage` to [MTLResourceUsageRead].
+//
+// # Discussion
+//
+// You can make a resource resident (available in GPU memory) for the
+// remaining duration of the render pass by calling this method. Call the
+// method before encoding draw calls that may access `resource` through an
+// argument buffer. The method ensures the resource is in a format that’s
+// compatible with the shaders that depend on it.
+//
+// For example, you can explicitly bind resources for the vertex stage with
+// the methods in the [Vertex shader resource preparation commands]
+// collection.
+//
+// The method also informs Metal when to apply hazard tracking for a resource
+// you create with [MTLHazardTrackingModeTracked]. For a resource you create
+// with [MTLHazardTrackingModeUntracked], you need to apply an [MTLFence] or
+// an [MTLEvent] to account for potential reading and writing hazards.
+//
+// You can reconfigure an individual resource’s `usage` options for
+// subsequent draw calls in the same render pass by calling this method again.
+//
+// Apps typically call the method for a resource in an argument buffer as a
+// part of their bindless implementation. For more information about argument
+// buffers and bindless implementations, see [Improving CPU performance by
+// using argument buffers] and [Go bindless with Metal 3], respectively.
+//
+// See: https://developer.apple.com/documentation/Metal/MTLRenderCommandEncoder/useResource(_:usage:)
+//
+// [Go bindless with Metal 3]: https://developer.apple.com/videos/play/wwdc2022/10101/
+// [Improving CPU performance by using argument buffers]: https://developer.apple.com/documentation/Metal/improving-cpu-performance-by-using-argument-buffers
+// [Vertex shader resource preparation commands]: https://developer.apple.com/documentation/Metal/vertex-shader-resource-preparation-commands
+func (o MTLRenderCommandEncoderObject) UseResourceUsage(resource MTLResource, usage MTLResourceUsage) {
+	objc.Send[struct{}](o.ID, objc.Sel("useResource:usage:"), resource, usage)
+}
+
+// Ensures the shaders in the render pass’s subsequent draw commands have
+// access to a resource.
+//
+// resource: An [MTLResource] instance that subsequent draw commands depend on.
+//
 // usage: All the applicable access types the render pass’s shaders use for the
 // resource, including [MTLResourceUsageRead] and [MTLResourceUsageWrite].
 //
@@ -3977,6 +4172,56 @@ func (o MTLRenderCommandEncoderObject) UseHeapsCountStages(heaps []MTLHeap, coun
 // [Vertex shader resource preparation commands]: https://developer.apple.com/documentation/Metal/vertex-shader-resource-preparation-commands
 func (o MTLRenderCommandEncoderObject) UseResourceUsageStages(resource MTLResource, usage MTLResourceUsage, stages MTLRenderStages) {
 	objc.Send[struct{}](o.ID, objc.Sel("useResource:usage:stages:"), resource, usage, stages)
+}
+
+// Ensures the shaders in the render pass’s subsequent draw commands have
+// access to multiple resources.
+//
+// resources: A pointer to a C array of [MTLResource] instances that subsequent draw
+// commands depend on.
+//
+// count: The number of elements in `resources`.
+//
+// usage: All the applicable access types the render pass’s shaders use for
+// `resources`, including [MTLResourceUsageRead] and [MTLResourceUsageWrite].
+//
+// For applicable resources, you may be able to prevent the GPU from
+// unnecessarily decompressing color attachments on some devices by setting
+// `usage` to [MTLResourceUsageRead].
+//
+// # Discussion
+//
+// You can make multiple resources resident (available in GPU memory) for the
+// remaining duration of the render pass by calling this method. Call the
+// method before encoding draw calls that may access the elements of
+// `resources` through an argument buffer. The method ensures each resource is
+// in a format that’s compatible with the shaders that depend on it.
+//
+// For example, you can explicitly bind resources for the vertex stage with
+// the methods in the [Vertex shader resource preparation commands]
+// collection.
+//
+// The method also informs Metal when to apply hazard tracking for the
+// resources you create with [MTLHazardTrackingModeTracked]. For resources you
+// create with [MTLHazardTrackingModeUntracked], you need to apply an
+// [MTLFence] or an [MTLEvent] to account for potential reading and writing
+// hazards.
+//
+// You can reconfigure an individual resource’s `usage` options for
+// subsequent draw calls in the same render pass by calling this method again.
+//
+// Apps typically call the method for resources in an argument buffer as a
+// part of their bindless implementation. For more information about argument
+// buffers and bindless implementations, see [Improving CPU performance by
+// using argument buffers] and [Go bindless with Metal 3], respectively.
+//
+// See: https://developer.apple.com/documentation/Metal/MTLRenderCommandEncoder/useResources:count:usage:
+//
+// [Go bindless with Metal 3]: https://developer.apple.com/videos/play/wwdc2022/10101/
+// [Improving CPU performance by using argument buffers]: https://developer.apple.com/documentation/Metal/improving-cpu-performance-by-using-argument-buffers
+// [Vertex shader resource preparation commands]: https://developer.apple.com/documentation/Metal/vertex-shader-resource-preparation-commands
+func (o MTLRenderCommandEncoderObject) UseResourcesCountUsage(resources []MTLResource, count uint, usage MTLResourceUsage) {
+	objc.Send[struct{}](o.ID, objc.Sel("useResources:count:usage:"), objc.CArray(resources), count, usage)
 }
 
 // Ensures the shaders in the render pass’s subsequent draw commands have

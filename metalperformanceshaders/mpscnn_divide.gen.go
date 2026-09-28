@@ -86,23 +86,51 @@ func NewMPSCNNDivide() MPSCNNDivide {
 	return rv
 }
 
+// Deprecated: Use [NewMPSCNNDivide] instead.
+//
+//go:fix inline
+func NewCNNDivide() MPSCNNDivide {
+	return NewMPSCNNDivide()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
-func NewCNNDivideWithCoder(aDecoder foundation.INSCoder) MPSCNNDivide {
+func NewMPSCNNDivideWithCoder(aDecoder foundation.INSCoder) MPSCNNDivide {
 	instance := getMPSCNNDivideClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), aDecoder)
 	return MPSCNNDivideFromID(rv)
 }
 
+// Deprecated: Use [NewMPSCNNDivideWithCoder] instead.
+//
+//go:fix inline
+func NewCNNDivideWithCoder(aDecoder foundation.INSCoder) MPSCNNDivide {
+	return NewMPSCNNDivideWithCoder(aDecoder)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNBinaryKernel/init(coder:device:)
-func NewCNNDivideWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNDivide {
+func NewMPSCNNDivideWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNDivide {
 	instance := getMPSCNNDivideClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:device:"), aDecoder, device)
 	return MPSCNNDivideFromID(rv)
 }
 
+// Deprecated: Use [NewMPSCNNDivideWithCoderDevice] instead.
+//
+//go:fix inline
+func NewCNNDivideWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNDivide {
+	return NewMPSCNNDivideWithCoderDevice(aDecoder, device)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNDivide/init(device:)
-func NewCNNDivideWithDevice(device metal.MTLDevice) MPSCNNDivide {
+func NewMPSCNNDivideWithDevice(device metal.MTLDevice) MPSCNNDivide {
 	instance := getMPSCNNDivideClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:"), device)
 	return MPSCNNDivideFromID(rv)
+}
+
+// Deprecated: Use [NewMPSCNNDivideWithDevice] instead.
+//
+//go:fix inline
+func NewCNNDivideWithDevice(device metal.MTLDevice) MPSCNNDivide {
+	return NewMPSCNNDivideWithDevice(device)
 }

@@ -123,9 +123,9 @@ type IMPSFColorConversion interface {
 	DescriptorFor3DTexture1() metal.MTLTextureDescriptor
 	DescriptorFor3DTexture2() metal.MTLTextureDescriptor
 	EffectiveRange(inputRange MPSFunctions_AABB) MPSFunctions_AABB
-	Initialize1DTexture1(tex metal.MTLTexture) MPSFColorConversion
-	Initialize3DTexture1(tex metal.MTLTexture) MPSFColorConversion
-	Initialize3DTexture2(tex metal.MTLTexture) MPSFColorConversion
+	Initialize1DTexture1(tex metal.MTLTexture)
+	Initialize3DTexture1(tex metal.MTLTexture)
+	Initialize3DTexture2(tex metal.MTLTexture)
 }
 
 // Init initializes the instance.
@@ -147,6 +147,13 @@ func NewMPSFColorConversion() MPSFColorConversion {
 	return rv
 }
 
+// Deprecated: Use [NewMPSFColorConversion] instead.
+//
+//go:fix inline
+func NewFColorConversion() MPSFColorConversion {
+	return NewMPSFColorConversion()
+}
+
 // # Discussion
 //
 // # Called by NSCoder to decode MPSKernels
@@ -157,10 +164,17 @@ func NewMPSFColorConversion() MPSFColorConversion {
 // function.
 //
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSFunction/init(coder:)
-func NewFColorConversionWithCoder(aDecoder foundation.INSCoder) MPSFColorConversion {
+func NewMPSFColorConversionWithCoder(aDecoder foundation.INSCoder) MPSFColorConversion {
 	instance := getMPSFColorConversionClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), aDecoder)
 	return MPSFColorConversionFromID(rv)
+}
+
+// Deprecated: Use [NewMPSFColorConversionWithCoder] instead.
+//
+//go:fix inline
+func NewFColorConversionWithCoder(aDecoder foundation.INSCoder) MPSFColorConversion {
+	return NewMPSFColorConversionWithCoder(aDecoder)
 }
 
 // device: A valid MTLDevice where the conversion will be used
@@ -203,7 +217,7 @@ func NewFColorConversionWithCoder(aDecoder foundation.INSCoder) MPSFColorConvers
 // object as soon as it knows the conversion will be needed.
 //
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSFColorConversion/init(device:conversion:functionName:sourceRange:options:)
-func NewFColorConversionWithDeviceConversionFunctionNameSourceRangeOptionsError(device metal.MTLDevice, conversion coregraphics.CGColorConversionInfoRef, name string, sourceRange *MPSFunctions_AABB, options MPSFColorConversionOptions) (MPSFColorConversion, error) {
+func NewMPSFColorConversionWithDeviceConversionFunctionNameSourceRangeOptionsError(device metal.MTLDevice, conversion coregraphics.CGColorConversionInfoRef, name string, sourceRange *MPSFunctions_AABB, options MPSFColorConversionOptions) (MPSFColorConversion, error) {
 	var errorPtr objc.ID
 	instance := getMPSFColorConversionClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:conversion:functionName:sourceRange:options:error:"), device, conversion, objc.String(name), unsafe.Pointer(sourceRange), options, unsafe.Pointer(&errorPtr))
@@ -215,6 +229,13 @@ func NewFColorConversionWithDeviceConversionFunctionNameSourceRangeOptionsError(
 		return MPSFColorConversion{}, objc.ErrInitFailed
 	}
 	return MPSFColorConversionFromID(rv), nil
+}
+
+// Deprecated: Use [NewMPSFColorConversionWithDeviceConversionFunctionNameSourceRangeOptionsError] instead.
+//
+//go:fix inline
+func NewFColorConversionWithDeviceConversionFunctionNameSourceRangeOptionsError(device metal.MTLDevice, conversion coregraphics.CGColorConversionInfoRef, name string, sourceRange *MPSFunctions_AABB, options MPSFColorConversionOptions) (MPSFColorConversion, error) {
+	return NewMPSFColorConversionWithDeviceConversionFunctionNameSourceRangeOptionsError(device, conversion, name, sourceRange, options)
 }
 
 // device: A valid MTLDevice where the conversion will be used
@@ -251,7 +272,7 @@ func NewFColorConversionWithDeviceConversionFunctionNameSourceRangeOptionsError(
 // object as soon as it knows the conversion will be needed.
 //
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSFColorConversion/init(device:start:end:functionName:sourceRange:options:)
-func NewFColorConversionWithDeviceStartColorSpaceEndColorSpaceFunctionNameSourceRangeOptionsError(device metal.MTLDevice, start coregraphics.CGColorSpaceRef, end coregraphics.CGColorSpaceRef, name string, sourceRange *MPSFunctions_AABB, options MPSFColorConversionOptions) (MPSFColorConversion, error) {
+func NewMPSFColorConversionWithDeviceStartColorSpaceEndColorSpaceFunctionNameSourceRangeOptionsError(device metal.MTLDevice, start coregraphics.CGColorSpaceRef, end coregraphics.CGColorSpaceRef, name string, sourceRange *MPSFunctions_AABB, options MPSFColorConversionOptions) (MPSFColorConversion, error) {
 	var errorPtr objc.ID
 	instance := getMPSFColorConversionClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:startColorSpace:endColorSpace:functionName:sourceRange:options:error:"), device, start, end, objc.String(name), unsafe.Pointer(sourceRange), options, unsafe.Pointer(&errorPtr))
@@ -263,6 +284,13 @@ func NewFColorConversionWithDeviceStartColorSpaceEndColorSpaceFunctionNameSource
 		return MPSFColorConversion{}, objc.ErrInitFailed
 	}
 	return MPSFColorConversionFromID(rv), nil
+}
+
+// Deprecated: Use [NewMPSFColorConversionWithDeviceStartColorSpaceEndColorSpaceFunctionNameSourceRangeOptionsError] instead.
+//
+//go:fix inline
+func NewFColorConversionWithDeviceStartColorSpaceEndColorSpaceFunctionNameSourceRangeOptionsError(device metal.MTLDevice, start coregraphics.CGColorSpaceRef, end coregraphics.CGColorSpaceRef, name string, sourceRange *MPSFunctions_AABB, options MPSFColorConversionOptions) (MPSFColorConversion, error) {
+	return NewMPSFColorConversionWithDeviceStartColorSpaceEndColorSpaceFunctionNameSourceRangeOptionsError(device, start, end, name, sourceRange, options)
 }
 
 // device: A valid MTLDevice where the conversion will be used
@@ -406,9 +434,8 @@ func (f MPSFColorConversion) EffectiveRange(inputRange MPSFunctions_AABB) MPSFun
 // Overwrite tex1d_1 will the LUT data needed for the conversion
 //
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSFColorConversion/initialize1DTexture1(_:)
-func (f MPSFColorConversion) Initialize1DTexture1(tex metal.MTLTexture) MPSFColorConversion {
-	rv := objc.Send[MPSFColorConversion](f.ID, objc.Sel("initialize1DTexture1:"), tex)
-	return rv
+func (f MPSFColorConversion) Initialize1DTexture1(tex metal.MTLTexture) {
+	objc.Send[objc.ID](f.ID, objc.Sel("initialize1DTexture1:"), tex)
 }
 
 // # Discussion
@@ -416,9 +443,8 @@ func (f MPSFColorConversion) Initialize1DTexture1(tex metal.MTLTexture) MPSFColo
 // Overwrite tex3d_1 will the LUT data needed for the conversion
 //
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSFColorConversion/initialize3DTexture1(_:)
-func (f MPSFColorConversion) Initialize3DTexture1(tex metal.MTLTexture) MPSFColorConversion {
-	rv := objc.Send[MPSFColorConversion](f.ID, objc.Sel("initialize3DTexture1:"), tex)
-	return rv
+func (f MPSFColorConversion) Initialize3DTexture1(tex metal.MTLTexture) {
+	objc.Send[objc.ID](f.ID, objc.Sel("initialize3DTexture1:"), tex)
 }
 
 // # Discussion
@@ -426,9 +452,8 @@ func (f MPSFColorConversion) Initialize3DTexture1(tex metal.MTLTexture) MPSFColo
 // Overwrite tex3d_2 will the LUT data needed for the conversion
 //
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSFColorConversion/initialize3DTexture2(_:)
-func (f MPSFColorConversion) Initialize3DTexture2(tex metal.MTLTexture) MPSFColorConversion {
-	rv := objc.Send[MPSFColorConversion](f.ID, objc.Sel("initialize3DTexture2:"), tex)
-	return rv
+func (f MPSFColorConversion) Initialize3DTexture2(tex metal.MTLTexture) {
+	objc.Send[objc.ID](f.ID, objc.Sel("initialize3DTexture2:"), tex)
 }
 
 // # Discussion

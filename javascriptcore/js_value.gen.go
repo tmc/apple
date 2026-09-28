@@ -288,7 +288,7 @@ type IJSValue interface {
 	// Converts the JavaScript value to a native object.
 	ToObject() objectivec.IObject
 	// Converts the JavaScript value to a native object of the specified class.
-	ToObjectOfClass(expectedClass objectivec.Class) objectivec.IObject
+	ToObjectOfClass(expectedClass objc.Class) objectivec.IObject
 	// Converts the JavaScript value to a native Boolean value.
 	ToBool() bool
 	// Converts the JavaScript value to a native floating-point value.
@@ -310,7 +310,7 @@ type IJSValue interface {
 	// Converts the value to a point structure.
 	ToPoint() corefoundation.CGPoint
 	// Converts the value to a range.
-	ToRange() foundation.NSRange
+	ToRange() foundation.Range
 	// Converts the value to a rectangle structure.
 	ToRect() corefoundation.CGRect
 	// Converts the value to a size.
@@ -910,7 +910,7 @@ func (j JSValue) ToObject() objectivec.IObject {
 // bridged into JavaScript using the [JSExport] protocol.
 //
 // See: https://developer.apple.com/documentation/JavaScriptCore/JSValue/toObjectOf(_:)
-func (j JSValue) ToObjectOfClass(expectedClass objectivec.Class) objectivec.IObject {
+func (j JSValue) ToObjectOfClass(expectedClass objc.Class) objectivec.IObject {
 	rv := objc.Send[objc.ID](j.ID, objc.Sel("toObjectOfClass:"), expectedClass)
 	return objectivec.Object{ID: rv}
 }
@@ -1150,9 +1150,9 @@ func (j JSValue) ToPoint() corefoundation.CGPoint {
 // See: https://developer.apple.com/documentation/JavaScriptCore/JSValue/toRange()
 //
 // [NSRange]: https://developer.apple.com/documentation/Foundation/NSRange-c.struct
-func (j JSValue) ToRange() foundation.NSRange {
+func (j JSValue) ToRange() foundation.Range {
 	rv := objc.Send[foundation.NSRange](j.ID, objc.Sel("toRange"))
-	return foundation.NSRange(rv)
+	return foundation.Range(rv)
 }
 
 // Converts the value to a rectangle structure.

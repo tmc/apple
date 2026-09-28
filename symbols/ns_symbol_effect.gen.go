@@ -95,6 +95,13 @@ func NewNSSymbolEffect() NSSymbolEffect {
 	return rv
 }
 
+// Deprecated: Use [NewNSSymbolEffect] instead.
+//
+//go:fix inline
+func NewSymbolEffect() NSSymbolEffect {
+	return NewNSSymbolEffect()
+}
+
 func (s NSSymbolEffect) EncodeWithCoder(coder foundation.INSCoder) {
 	objc.Send[objc.ID](s.ID, objc.Sel("encodeWithCoder:"), coder)
 }

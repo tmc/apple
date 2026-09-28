@@ -102,6 +102,13 @@ func NewNSBatchInsertResult() NSBatchInsertResult {
 	return rv
 }
 
+// Deprecated: Use [NewNSBatchInsertResult] instead.
+//
+//go:fix inline
+func NewBatchInsertResult() NSBatchInsertResult {
+	return NewNSBatchInsertResult()
+}
+
 // The result of a batch-insertion request.
 //
 // # Discussion

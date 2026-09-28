@@ -86,23 +86,51 @@ func NewMPSNNSlice() MPSNNSlice {
 	return rv
 }
 
+// Deprecated: Use [NewMPSNNSlice] instead.
+//
+//go:fix inline
+func NewSlice() MPSNNSlice {
+	return NewMPSNNSlice()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
-func NewSliceWithCoder(aDecoder foundation.INSCoder) MPSNNSlice {
+func NewMPSNNSliceWithCoder(aDecoder foundation.INSCoder) MPSNNSlice {
 	instance := getMPSNNSliceClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), aDecoder)
 	return MPSNNSliceFromID(rv)
 }
 
+// Deprecated: Use [NewMPSNNSliceWithCoder] instead.
+//
+//go:fix inline
+func NewSliceWithCoder(aDecoder foundation.INSCoder) MPSNNSlice {
+	return NewMPSNNSliceWithCoder(aDecoder)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNSlice/init(coder:device:)
-func NewSliceWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSNNSlice {
+func NewMPSNNSliceWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSNNSlice {
 	instance := getMPSNNSliceClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:device:"), aDecoder, device)
 	return MPSNNSliceFromID(rv)
 }
 
+// Deprecated: Use [NewMPSNNSliceWithCoderDevice] instead.
+//
+//go:fix inline
+func NewSliceWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSNNSlice {
+	return NewMPSNNSliceWithCoderDevice(aDecoder, device)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNSlice/init(device:)
-func NewSliceWithDevice(device metal.MTLDevice) MPSNNSlice {
+func NewMPSNNSliceWithDevice(device metal.MTLDevice) MPSNNSlice {
 	instance := getMPSNNSliceClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:"), device)
 	return MPSNNSliceFromID(rv)
+}
+
+// Deprecated: Use [NewMPSNNSliceWithDevice] instead.
+//
+//go:fix inline
+func NewSliceWithDevice(device metal.MTLDevice) MPSNNSlice {
+	return NewMPSNNSliceWithDevice(device)
 }

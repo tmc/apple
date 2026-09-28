@@ -97,25 +97,53 @@ func NewMPSNNGridSample() MPSNNGridSample {
 	return rv
 }
 
+// Deprecated: Use [NewMPSNNGridSample] instead.
+//
+//go:fix inline
+func NewGridSample() MPSNNGridSample {
+	return NewMPSNNGridSample()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
-func NewGridSampleWithCoder(aDecoder foundation.INSCoder) MPSNNGridSample {
+func NewMPSNNGridSampleWithCoder(aDecoder foundation.INSCoder) MPSNNGridSample {
 	instance := getMPSNNGridSampleClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), aDecoder)
 	return MPSNNGridSampleFromID(rv)
 }
 
+// Deprecated: Use [NewMPSNNGridSampleWithCoder] instead.
+//
+//go:fix inline
+func NewGridSampleWithCoder(aDecoder foundation.INSCoder) MPSNNGridSample {
+	return NewMPSNNGridSampleWithCoder(aDecoder)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNGridSample/init(coder:device:)
-func NewGridSampleWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSNNGridSample {
+func NewMPSNNGridSampleWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSNNGridSample {
 	instance := getMPSNNGridSampleClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:device:"), aDecoder, device)
 	return MPSNNGridSampleFromID(rv)
 }
 
+// Deprecated: Use [NewMPSNNGridSampleWithCoderDevice] instead.
+//
+//go:fix inline
+func NewGridSampleWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSNNGridSample {
+	return NewMPSNNGridSampleWithCoderDevice(aDecoder, device)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNGridSample/init(device:)
-func NewGridSampleWithDevice(device metal.MTLDevice) MPSNNGridSample {
+func NewMPSNNGridSampleWithDevice(device metal.MTLDevice) MPSNNGridSample {
 	instance := getMPSNNGridSampleClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:"), device)
 	return MPSNNGridSampleFromID(rv)
+}
+
+// Deprecated: Use [NewMPSNNGridSampleWithDevice] instead.
+//
+//go:fix inline
+func NewGridSampleWithDevice(device metal.MTLDevice) MPSNNGridSample {
+	return NewMPSNNGridSampleWithDevice(device)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNGridSample/useGridValueAsInputCoordinate

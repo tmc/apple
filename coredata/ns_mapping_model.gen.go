@@ -122,6 +122,13 @@ func NewNSMappingModel() NSMappingModel {
 	return rv
 }
 
+// Deprecated: Use [NewNSMappingModel] instead.
+//
+//go:fix inline
+func NewMappingModel() NSMappingModel {
+	return NewNSMappingModel()
+}
+
 // Returns the mapping model that will translate data from the source to the
 // destination model.
 //
@@ -146,9 +153,16 @@ func NewNSMappingModel() NSMappingModel {
 // locate the appropriate mapping model in the available bundles.
 //
 // See: https://developer.apple.com/documentation/CoreData/NSMappingModel/init(from:forSourceModel:destinationModel:)
-func NewMappingModelFromBundlesForSourceModelDestinationModel(bundles []foundation.NSBundle, sourceModel INSManagedObjectModel, destinationModel INSManagedObjectModel) NSMappingModel {
+func NewNSMappingModelFromBundlesForSourceModelDestinationModel(bundles []foundation.NSBundle, sourceModel INSManagedObjectModel, destinationModel INSManagedObjectModel) NSMappingModel {
 	rv := objc.Send[objc.ID](objc.ID(getNSMappingModelClass().class), objc.Sel("mappingModelFromBundles:forSourceModel:destinationModel:"), objectivec.IObjectSliceToNSArray(bundles), sourceModel, destinationModel)
 	return NSMappingModelFromID(rv)
+}
+
+// Deprecated: Use [NewNSMappingModelFromBundlesForSourceModelDestinationModel] instead.
+//
+//go:fix inline
+func NewMappingModelFromBundlesForSourceModelDestinationModel(bundles []foundation.NSBundle, sourceModel INSManagedObjectModel, destinationModel INSManagedObjectModel) NSMappingModel {
+	return NewNSMappingModelFromBundlesForSourceModelDestinationModel(bundles, sourceModel, destinationModel)
 }
 
 // Returns a mapping model initialized from a given URL.
@@ -160,10 +174,17 @@ func NewMappingModelFromBundlesForSourceModelDestinationModel(bundles []foundati
 // A mapping model initialized from `url`.
 //
 // See: https://developer.apple.com/documentation/CoreData/NSMappingModel/init(contentsOf:)
-func NewMappingModelWithContentsOfURL(url foundation.NSURL) NSMappingModel {
+func NewNSMappingModelWithContentsOfURL(url foundation.NSURL) NSMappingModel {
 	instance := getNSMappingModelClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithContentsOfURL:"), url)
 	return NSMappingModelFromID(rv)
+}
+
+// Deprecated: Use [NewNSMappingModelWithContentsOfURL] instead.
+//
+//go:fix inline
+func NewMappingModelWithContentsOfURL(url foundation.NSURL) NSMappingModel {
+	return NewNSMappingModelWithContentsOfURL(url)
 }
 
 // Returns a mapping model initialized from a given URL.

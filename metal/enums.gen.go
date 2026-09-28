@@ -487,6 +487,7 @@ func (e MTLArgumentBuffersTier) String() string {
 	}
 }
 
+// Deprecated: Deprecated since macOS 13.0.
 // See: https://developer.apple.com/documentation/Metal/MTLArgumentType
 type MTLArgumentType uint
 
@@ -2085,6 +2086,7 @@ func (e MTLDynamicLibraryError) String() string {
 	}
 }
 
+// Deprecated: Deprecated since macOS 13.0. Use [MTLGPUFamily](<https://developer.apple.com/documentation/Metal/MTLGPUFamily>) instead.
 // See: https://developer.apple.com/documentation/Metal/MTLFeatureSet
 type MTLFeatureSet uint
 

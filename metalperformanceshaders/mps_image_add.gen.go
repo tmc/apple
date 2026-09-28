@@ -86,23 +86,51 @@ func NewMPSImageAdd() MPSImageAdd {
 	return rv
 }
 
+// Deprecated: Use [NewMPSImageAdd] instead.
+//
+//go:fix inline
+func NewImageAdd() MPSImageAdd {
+	return NewMPSImageAdd()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
-func NewImageAddWithCoder(aDecoder foundation.INSCoder) MPSImageAdd {
+func NewMPSImageAddWithCoder(aDecoder foundation.INSCoder) MPSImageAdd {
 	instance := getMPSImageAddClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), aDecoder)
 	return MPSImageAddFromID(rv)
 }
 
+// Deprecated: Use [NewMPSImageAddWithCoder] instead.
+//
+//go:fix inline
+func NewImageAddWithCoder(aDecoder foundation.INSCoder) MPSImageAdd {
+	return NewMPSImageAddWithCoder(aDecoder)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSBinaryImageKernel/init(coder:device:)
-func NewImageAddWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSImageAdd {
+func NewMPSImageAddWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSImageAdd {
 	instance := getMPSImageAddClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:device:"), aDecoder, device)
 	return MPSImageAddFromID(rv)
 }
 
+// Deprecated: Use [NewMPSImageAddWithCoderDevice] instead.
+//
+//go:fix inline
+func NewImageAddWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSImageAdd {
+	return NewMPSImageAddWithCoderDevice(aDecoder, device)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSImageAdd/init(device:)
-func NewImageAddWithDevice(device metal.MTLDevice) MPSImageAdd {
+func NewMPSImageAddWithDevice(device metal.MTLDevice) MPSImageAdd {
 	instance := getMPSImageAddClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:"), device)
 	return MPSImageAddFromID(rv)
+}
+
+// Deprecated: Use [NewMPSImageAddWithDevice] instead.
+//
+//go:fix inline
+func NewImageAddWithDevice(device metal.MTLDevice) MPSImageAdd {
+	return NewMPSImageAddWithDevice(device)
 }

@@ -494,8 +494,8 @@ type INSManagedObjectContext interface {
 	// Topic: Managing the staleness interval
 
 	// The maximum length of time that may have elapsed since the store previously fetched data before fulfilling a fault issues a new fetch.
-	StalenessInterval() foundation.NSTimeInterval
-	SetStalenessInterval(value foundation.NSTimeInterval)
+	StalenessInterval() foundation.TimeInterval
+	SetStalenessInterval(value foundation.TimeInterval)
 
 	// Topic: Performing block operations
 
@@ -526,6 +526,13 @@ func NewNSManagedObjectContext() NSManagedObjectContext {
 	return rv
 }
 
+// Deprecated: Use [NewNSManagedObjectContext] instead.
+//
+//go:fix inline
+func NewManagedObjectContext() NSManagedObjectContext {
+	return NewNSManagedObjectContext()
+}
+
 // Creates a context that uses the specified concurrency type.
 //
 // ct: The context’s concurrency type. For possible values, see
@@ -538,10 +545,17 @@ func NewNSManagedObjectContext() NSManagedObjectContext {
 // See: https://developer.apple.com/documentation/CoreData/NSManagedObjectContext/init(concurrencyType:)
 //
 // [NSManagedObjectContextConcurrencyType]: https://developer.apple.com/documentation/CoreData/NSManagedObjectContextConcurrencyType
-func NewManagedObjectContextWithConcurrencyType(ct NSManagedObjectContextConcurrencyType) NSManagedObjectContext {
+func NewNSManagedObjectContextWithConcurrencyType(ct NSManagedObjectContextConcurrencyType) NSManagedObjectContext {
 	instance := getNSManagedObjectContextClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithConcurrencyType:"), ct)
 	return NSManagedObjectContextFromID(rv)
+}
+
+// Deprecated: Use [NewNSManagedObjectContextWithConcurrencyType] instead.
+//
+//go:fix inline
+func NewManagedObjectContextWithConcurrencyType(ct NSManagedObjectContextConcurrencyType) NSManagedObjectContext {
+	return NewNSManagedObjectContextWithConcurrencyType(ct)
 }
 
 // Creates a context that uses the specified concurrency type.
@@ -1425,11 +1439,11 @@ func (m NSManagedObjectContext) SetPropagatesDeletesAtEndOfEvent(value bool) {
 // allowed. `0.0` represents “no staleness acceptable”.
 //
 // See: https://developer.apple.com/documentation/CoreData/NSManagedObjectContext/stalenessInterval
-func (m NSManagedObjectContext) StalenessInterval() foundation.NSTimeInterval {
+func (m NSManagedObjectContext) StalenessInterval() foundation.TimeInterval {
 	rv := objc.Send[foundation.NSTimeInterval](m.ID, objc.Sel("stalenessInterval"))
-	return foundation.NSTimeInterval(rv)
+	return foundation.TimeInterval(rv)
 }
-func (m NSManagedObjectContext) SetStalenessInterval(value foundation.NSTimeInterval) {
+func (m NSManagedObjectContext) SetStalenessInterval(value foundation.TimeInterval) {
 	objc.Send[struct{}](m.ID, objc.Sel("setStalenessInterval:"), value)
 }
 

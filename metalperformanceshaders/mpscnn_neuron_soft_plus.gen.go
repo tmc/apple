@@ -92,30 +92,81 @@ func NewMPSCNNNeuronSoftPlus() MPSCNNNeuronSoftPlus {
 	return rv
 }
 
+// Deprecated: Use [NewMPSCNNNeuronSoftPlus] instead.
+//
+//go:fix inline
+func NewCNNNeuronSoftPlus() MPSCNNNeuronSoftPlus {
+	return NewMPSCNNNeuronSoftPlus()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
-func NewCNNNeuronSoftPlusWithCoder(aDecoder foundation.INSCoder) MPSCNNNeuronSoftPlus {
+func NewMPSCNNNeuronSoftPlusWithCoder(aDecoder foundation.INSCoder) MPSCNNNeuronSoftPlus {
 	instance := getMPSCNNNeuronSoftPlusClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), aDecoder)
 	return MPSCNNNeuronSoftPlusFromID(rv)
 }
 
+// Deprecated: Use [NewMPSCNNNeuronSoftPlusWithCoder] instead.
+//
+//go:fix inline
+func NewCNNNeuronSoftPlusWithCoder(aDecoder foundation.INSCoder) MPSCNNNeuronSoftPlus {
+	return NewMPSCNNNeuronSoftPlusWithCoder(aDecoder)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNNeuron/init(coder:device:)
-func NewCNNNeuronSoftPlusWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNNeuronSoftPlus {
+func NewMPSCNNNeuronSoftPlusWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNNeuronSoftPlus {
 	instance := getMPSCNNNeuronSoftPlusClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:device:"), aDecoder, device)
 	return MPSCNNNeuronSoftPlusFromID(rv)
 }
 
+// Deprecated: Use [NewMPSCNNNeuronSoftPlusWithCoderDevice] instead.
+//
+//go:fix inline
+func NewCNNNeuronSoftPlusWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNNeuronSoftPlus {
+	return NewMPSCNNNeuronSoftPlusWithCoderDevice(aDecoder, device)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNKernel/init(device:)
-func NewCNNNeuronSoftPlusWithDevice(device metal.MTLDevice) MPSCNNNeuronSoftPlus {
+func NewMPSCNNNeuronSoftPlusWithDevice(device metal.MTLDevice) MPSCNNNeuronSoftPlus {
 	instance := getMPSCNNNeuronSoftPlusClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:"), device)
 	return MPSCNNNeuronSoftPlusFromID(rv)
 }
 
+// Deprecated: Use [NewMPSCNNNeuronSoftPlusWithDevice] instead.
+//
+//go:fix inline
+func NewCNNNeuronSoftPlusWithDevice(device metal.MTLDevice) MPSCNNNeuronSoftPlus {
+	return NewMPSCNNNeuronSoftPlusWithDevice(device)
+}
+
+// Initializes a parametric softplus neuron filter.
+//
+// See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNNeuronSoftPlus/init(device:a:b:)
+func NewMPSCNNNeuronSoftPlusWithDeviceAB(device metal.MTLDevice, a float32, b float32) MPSCNNNeuronSoftPlus {
+	instance := getMPSCNNNeuronSoftPlusClass().Alloc()
+	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:a:b:"), device, a, b)
+	return MPSCNNNeuronSoftPlusFromID(rv)
+}
+
+// Deprecated: Use [NewMPSCNNNeuronSoftPlusWithDeviceAB] instead.
+//
+//go:fix inline
+func NewCNNNeuronSoftPlusWithDeviceAB(device metal.MTLDevice, a float32, b float32) MPSCNNNeuronSoftPlus {
+	return NewMPSCNNNeuronSoftPlusWithDeviceAB(device, a, b)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNNeuron/init(device:neuronDescriptor:)
-func NewCNNNeuronSoftPlusWithDeviceNeuronDescriptor(device metal.MTLDevice, neuronDescriptor IMPSNNNeuronDescriptor) MPSCNNNeuronSoftPlus {
+func NewMPSCNNNeuronSoftPlusWithDeviceNeuronDescriptor(device metal.MTLDevice, neuronDescriptor IMPSNNNeuronDescriptor) MPSCNNNeuronSoftPlus {
 	instance := getMPSCNNNeuronSoftPlusClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:neuronDescriptor:"), device, neuronDescriptor)
 	return MPSCNNNeuronSoftPlusFromID(rv)
+}
+
+// Deprecated: Use [NewMPSCNNNeuronSoftPlusWithDeviceNeuronDescriptor] instead.
+//
+//go:fix inline
+func NewCNNNeuronSoftPlusWithDeviceNeuronDescriptor(device metal.MTLDevice, neuronDescriptor IMPSNNNeuronDescriptor) MPSCNNNeuronSoftPlus {
+	return NewMPSCNNNeuronSoftPlusWithDeviceNeuronDescriptor(device, neuronDescriptor)
 }

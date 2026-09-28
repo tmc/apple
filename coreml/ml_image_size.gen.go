@@ -106,11 +106,25 @@ func NewMLImageSize() MLImageSize {
 	return rv
 }
 
+// Deprecated: Use [NewMLImageSize] instead.
+//
+//go:fix inline
+func NewImageSize() MLImageSize {
+	return NewMLImageSize()
+}
+
 // See: https://developer.apple.com/documentation/CoreML/MLImageSize/init(coder:)
-func NewImageSizeWithCoder(coder foundation.INSCoder) MLImageSize {
+func NewMLImageSizeWithCoder(coder foundation.INSCoder) MLImageSize {
 	instance := getMLImageSizeClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return MLImageSizeFromID(rv)
+}
+
+// Deprecated: Use [NewMLImageSizeWithCoder] instead.
+//
+//go:fix inline
+func NewImageSizeWithCoder(coder foundation.INSCoder) MLImageSize {
+	return NewMLImageSizeWithCoder(coder)
 }
 
 // See: https://developer.apple.com/documentation/CoreML/MLImageSize/init(coder:)

@@ -98,6 +98,13 @@ func NewMLModelStructureNeuralNetwork() MLModelStructureNeuralNetwork {
 	return rv
 }
 
+// Deprecated: Use [NewMLModelStructureNeuralNetwork] instead.
+//
+//go:fix inline
+func NewModelStructureNeuralNetwork() MLModelStructureNeuralNetwork {
+	return NewMLModelStructureNeuralNetwork()
+}
+
 // The topologically sorted layers in the NeuralNetwork.
 //
 // See: https://developer.apple.com/documentation/CoreML/MLModelStructureNeuralNetwork/layers

@@ -106,7 +106,7 @@ func (r *Recorder) Start() error {
 
 	// 3. Create Process Tap
 	var tapID uint32
-	status := coreaudio.AudioHardwareCreateProcessTap(&r.tapDesc, &tapID)
+	status := coreaudio.AudioHardwareCreateProcessTap(r.tapDesc, &tapID)
 	if status != 0 {
 		return fmt.Errorf("systap: AudioHardwareCreateProcessTap failed with status 0x%x (%d)", status, status)
 	}

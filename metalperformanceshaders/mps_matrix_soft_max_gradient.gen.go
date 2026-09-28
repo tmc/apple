@@ -119,25 +119,53 @@ func NewMPSMatrixSoftMaxGradient() MPSMatrixSoftMaxGradient {
 	return rv
 }
 
+// Deprecated: Use [NewMPSMatrixSoftMaxGradient] instead.
+//
+//go:fix inline
+func NewMatrixSoftMaxGradient() MPSMatrixSoftMaxGradient {
+	return NewMPSMatrixSoftMaxGradient()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
-func NewMatrixSoftMaxGradientWithCoder(aDecoder foundation.INSCoder) MPSMatrixSoftMaxGradient {
+func NewMPSMatrixSoftMaxGradientWithCoder(aDecoder foundation.INSCoder) MPSMatrixSoftMaxGradient {
 	instance := getMPSMatrixSoftMaxGradientClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), aDecoder)
 	return MPSMatrixSoftMaxGradientFromID(rv)
 }
 
+// Deprecated: Use [NewMPSMatrixSoftMaxGradientWithCoder] instead.
+//
+//go:fix inline
+func NewMatrixSoftMaxGradientWithCoder(aDecoder foundation.INSCoder) MPSMatrixSoftMaxGradient {
+	return NewMPSMatrixSoftMaxGradientWithCoder(aDecoder)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSMatrixSoftMaxGradient/init(coder:device:)
-func NewMatrixSoftMaxGradientWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSMatrixSoftMaxGradient {
+func NewMPSMatrixSoftMaxGradientWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSMatrixSoftMaxGradient {
 	instance := getMPSMatrixSoftMaxGradientClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:device:"), aDecoder, device)
 	return MPSMatrixSoftMaxGradientFromID(rv)
 }
 
+// Deprecated: Use [NewMPSMatrixSoftMaxGradientWithCoderDevice] instead.
+//
+//go:fix inline
+func NewMatrixSoftMaxGradientWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSMatrixSoftMaxGradient {
+	return NewMPSMatrixSoftMaxGradientWithCoderDevice(aDecoder, device)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSMatrixSoftMaxGradient/init(device:)
-func NewMatrixSoftMaxGradientWithDevice(device metal.MTLDevice) MPSMatrixSoftMaxGradient {
+func NewMPSMatrixSoftMaxGradientWithDevice(device metal.MTLDevice) MPSMatrixSoftMaxGradient {
 	instance := getMPSMatrixSoftMaxGradientClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:"), device)
 	return MPSMatrixSoftMaxGradientFromID(rv)
+}
+
+// Deprecated: Use [NewMPSMatrixSoftMaxGradientWithDevice] instead.
+//
+//go:fix inline
+func NewMatrixSoftMaxGradientWithDevice(device metal.MTLDevice) MPSMatrixSoftMaxGradient {
+	return NewMPSMatrixSoftMaxGradientWithDevice(device)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSMatrixSoftMaxGradient/encode(to:gradientMatrix:forwardOutputMatrix:resultMatrix:)

@@ -127,6 +127,13 @@ func NewMTLComputePassSampleBufferAttachmentDescriptor() MTLComputePassSampleBuf
 	return rv
 }
 
+// Deprecated: Use [NewMTLComputePassSampleBufferAttachmentDescriptor] instead.
+//
+//go:fix inline
+func NewComputePassSampleBufferAttachmentDescriptor() MTLComputePassSampleBufferAttachmentDescriptor {
+	return NewMTLComputePassSampleBufferAttachmentDescriptor()
+}
+
 // A specialized memory buffer that the GPU uses to store its counter data
 // during a compute pass.
 //

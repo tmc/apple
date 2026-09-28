@@ -168,11 +168,25 @@ func NewCLHeading() CLHeading {
 	return rv
 }
 
+// Deprecated: Use [NewCLHeading] instead.
+//
+//go:fix inline
+func NewHeading() CLHeading {
+	return NewCLHeading()
+}
+
 // See: https://developer.apple.com/documentation/CoreLocation/CLHeading/init(coder:)
-func NewHeadingWithCoder(coder foundation.INSCoder) CLHeading {
+func NewCLHeadingWithCoder(coder foundation.INSCoder) CLHeading {
 	instance := getCLHeadingClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return CLHeadingFromID(rv)
+}
+
+// Deprecated: Use [NewCLHeadingWithCoder] instead.
+//
+//go:fix inline
+func NewHeadingWithCoder(coder foundation.INSCoder) CLHeading {
+	return NewCLHeadingWithCoder(coder)
 }
 
 // See: https://developer.apple.com/documentation/CoreLocation/CLHeading/init(coder:)

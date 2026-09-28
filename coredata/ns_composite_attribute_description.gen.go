@@ -126,6 +126,13 @@ func NewNSCompositeAttributeDescription() NSCompositeAttributeDescription {
 	return rv
 }
 
+// Deprecated: Use [NewNSCompositeAttributeDescription] instead.
+//
+//go:fix inline
+func NewCompositeAttributeDescription() NSCompositeAttributeDescription {
+	return NewNSCompositeAttributeDescription()
+}
+
 // The composed attribute descriptions.
 //
 // See: https://developer.apple.com/documentation/CoreData/NSCompositeAttributeDescription/elements

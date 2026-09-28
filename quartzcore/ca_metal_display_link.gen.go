@@ -210,15 +210,29 @@ func NewCAMetalDisplayLink() CAMetalDisplayLink {
 	return rv
 }
 
+// Deprecated: Use [NewCAMetalDisplayLink] instead.
+//
+//go:fix inline
+func NewMetalDisplayLink() CAMetalDisplayLink {
+	return NewCAMetalDisplayLink()
+}
+
 // Creates a display link for Metal from a Core Animation layer.
 //
 // layer: A Core Animation layer for Metal.
 //
 // See: https://developer.apple.com/documentation/QuartzCore/CAMetalDisplayLink/init(metalLayer:)
-func NewMetalDisplayLinkWithMetalLayer(layer ICAMetalLayer) CAMetalDisplayLink {
+func NewCAMetalDisplayLinkWithMetalLayer(layer ICAMetalLayer) CAMetalDisplayLink {
 	instance := getCAMetalDisplayLinkClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithMetalLayer:"), layer)
 	return CAMetalDisplayLinkFromID(rv)
+}
+
+// Deprecated: Use [NewCAMetalDisplayLinkWithMetalLayer] instead.
+//
+//go:fix inline
+func NewMetalDisplayLinkWithMetalLayer(layer ICAMetalLayer) CAMetalDisplayLink {
+	return NewCAMetalDisplayLinkWithMetalLayer(layer)
 }
 
 // Creates a display link for Metal from a Core Animation layer.

@@ -187,16 +187,30 @@ func NewIOBluetoothSDPServiceRecord() IOBluetoothSDPServiceRecord {
 	return rv
 }
 
+// Deprecated: Use [NewIOBluetoothSDPServiceRecord] instead.
+//
+//go:fix inline
+func NewBluetoothSDPServiceRecord() IOBluetoothSDPServiceRecord {
+	return NewIOBluetoothSDPServiceRecord()
+}
+
 // Returns an initialized IOBluetoothSDPServiceRecord * with the attributes
 // specified in the provided service dictionary. Provide a pointer to an
 // IOBlueotothDevice if you wish to associate the record to a specific
 // IOBluetoothDevice.
 //
 // See: https://developer.apple.com/documentation/IOBluetooth/IOBluetoothSDPServiceRecord/init(serviceDictionary:device:)
-func NewBluetoothSDPServiceRecordWithServiceDictionaryDevice(serviceDict foundation.INSDictionary, device IIOBluetoothDevice) IOBluetoothSDPServiceRecord {
+func NewIOBluetoothSDPServiceRecordWithServiceDictionaryDevice(serviceDict foundation.INSDictionary, device IIOBluetoothDevice) IOBluetoothSDPServiceRecord {
 	instance := getIOBluetoothSDPServiceRecordClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithServiceDictionary:device:"), serviceDict, device)
 	return IOBluetoothSDPServiceRecordFromID(rv)
+}
+
+// Deprecated: Use [NewIOBluetoothSDPServiceRecordWithServiceDictionaryDevice] instead.
+//
+//go:fix inline
+func NewBluetoothSDPServiceRecordWithServiceDictionaryDevice(serviceDict foundation.INSDictionary, device IIOBluetoothDevice) IOBluetoothSDPServiceRecord {
+	return NewIOBluetoothSDPServiceRecordWithServiceDictionaryDevice(serviceDict, device)
 }
 
 // Returns an initialized IOBluetoothSDPServiceRecord * with the attributes

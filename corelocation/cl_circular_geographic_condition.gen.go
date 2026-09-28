@@ -119,6 +119,13 @@ func NewCLCircularGeographicCondition() CLCircularGeographicCondition {
 	return rv
 }
 
+// Deprecated: Use [NewCLCircularGeographicCondition] instead.
+//
+//go:fix inline
+func NewCircularGeographicCondition() CLCircularGeographicCondition {
+	return NewCLCircularGeographicCondition()
+}
+
 // Creates a new circular geographic condition with the center point and
 // radius you provide.
 //
@@ -132,10 +139,17 @@ func NewCLCircularGeographicCondition() CLCircularGeographicCondition {
 // center coordinate and radius.
 //
 // See: https://developer.apple.com/documentation/CoreLocation/CLCircularGeographicCondition/initWithCenter:radius:
-func NewCircularGeographicConditionWithCenterRadius(center CLLocationCoordinate2D, radius CLLocationDistance) CLCircularGeographicCondition {
+func NewCLCircularGeographicConditionWithCenterRadius(center CLLocationCoordinate2D, radius CLLocationDistance) CLCircularGeographicCondition {
 	instance := getCLCircularGeographicConditionClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCenter:radius:"), center, radius)
 	return CLCircularGeographicConditionFromID(rv)
+}
+
+// Deprecated: Use [NewCLCircularGeographicConditionWithCenterRadius] instead.
+//
+//go:fix inline
+func NewCircularGeographicConditionWithCenterRadius(center CLLocationCoordinate2D, radius CLLocationDistance) CLCircularGeographicCondition {
+	return NewCLCircularGeographicConditionWithCenterRadius(center, radius)
 }
 
 // Creates a new circular geographic condition with the center point and

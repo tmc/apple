@@ -94,6 +94,8 @@ func (mc MTLComputePipelineDescriptorClass) Alloc() MTLComputePipelineDescriptor
 //
 //   - [MTLComputePipelineDescriptor.PreloadedLibraries]: The dynamic libraries that contain precompiled shader functions you want to link.
 //   - [MTLComputePipelineDescriptor.SetPreloadedLibraries]
+//   - [MTLComputePipelineDescriptor.InsertLibraries]: The dynamic libraries that contain precompiled shader functions you want to link.
+//   - [MTLComputePipelineDescriptor.SetInsertLibraries]
 //
 // # Setting callable functions
 //
@@ -173,6 +175,8 @@ func MTLComputePipelineDescriptorFromID(id objc.ID) MTLComputePipelineDescriptor
 //
 //   - [IMTLComputePipelineDescriptor.PreloadedLibraries]: The dynamic libraries that contain precompiled shader functions you want to link.
 //   - [IMTLComputePipelineDescriptor.SetPreloadedLibraries]
+//   - [IMTLComputePipelineDescriptor.InsertLibraries]: The dynamic libraries that contain precompiled shader functions you want to link.
+//   - [IMTLComputePipelineDescriptor.SetInsertLibraries]
 //
 // # Setting callable functions
 //
@@ -249,6 +253,9 @@ type IMTLComputePipelineDescriptor interface {
 	// The dynamic libraries that contain precompiled shader functions you want to link.
 	PreloadedLibraries() []objectivec.IObject
 	SetPreloadedLibraries(value []objectivec.IObject)
+	// The dynamic libraries that contain precompiled shader functions you want to link.
+	InsertLibraries() []objectivec.IObject
+	SetInsertLibraries(value []objectivec.IObject)
 
 	// Topic: Setting callable functions
 
@@ -288,6 +295,13 @@ func NewMTLComputePipelineDescriptor() MTLComputePipelineDescriptor {
 	class := getMTLComputePipelineDescriptorClass()
 	rv := objc.Send[MTLComputePipelineDescriptor](objc.ID(class.class), objc.Sel("new"))
 	return rv
+}
+
+// Deprecated: Use [NewMTLComputePipelineDescriptor] instead.
+//
+//go:fix inline
+func NewComputePipelineDescriptor() MTLComputePipelineDescriptor {
+	return NewMTLComputePipelineDescriptor()
 }
 
 // Resets all compute pipeline descriptor properties to their default values.
@@ -472,6 +486,20 @@ func (c MTLComputePipelineDescriptor) PreloadedLibraries() []objectivec.IObject 
 }
 func (c MTLComputePipelineDescriptor) SetPreloadedLibraries(value []objectivec.IObject) {
 	objc.Send[struct{}](c.ID, objc.Sel("setPreloadedLibraries:"), objectivec.IObjectSliceToNSArray(value))
+}
+
+// The dynamic libraries that contain precompiled shader functions you want to
+// link.
+//
+// See: https://developer.apple.com/documentation/Metal/MTLComputePipelineDescriptor/insertLibraries
+func (c MTLComputePipelineDescriptor) InsertLibraries() []objectivec.IObject {
+	rv := objc.Send[[]objc.ID](c.ID, objc.Sel("insertLibraries"))
+	return objc.ConvertSlice(rv, func(id objc.ID) objectivec.IObject {
+		return objectivec.Object{ID: id}
+	})
+}
+func (c MTLComputePipelineDescriptor) SetInsertLibraries(value []objectivec.IObject) {
+	objc.Send[struct{}](c.ID, objc.Sel("setInsertLibraries:"), objectivec.IObjectSliceToNSArray(value))
 }
 
 // The functions with available function pointers for the next kernel call.

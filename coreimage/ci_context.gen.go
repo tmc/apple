@@ -358,6 +358,98 @@ func NewCIContext() CIContext {
 	return rv
 }
 
+// Deprecated: Use [NewCIContext] instead.
+//
+//go:fix inline
+func NewContext() CIContext {
+	return NewCIContext()
+}
+
+// Creates an OpenGL-based Core Image context using a GPU that is not
+// currently driving a display.
+//
+// index: The index of the offline GPU with which to create the context; a number
+// between zero and the value returned by the [CIContextClass.OfflineGPUCount]
+// method.
+//
+// # Return Value
+//
+// A Core Image context.
+//
+// # Discussion
+//
+// GPU devices that are not currently being used to drive a display can be
+// used for Core Image rendering. Use the [CIContextClass.OfflineGPUCount]
+// method to determine whether any such GPUs are available.
+//
+// To create a Metal-based Core Image context using an offline GPU, use the
+// [MTLCopyAllDevices()] function to list Metal devices, then choose a device
+// without a display to pass to the [CIContextClass.ContextWithMTLDevice]
+// method.
+//
+// See: https://developer.apple.com/documentation/CoreImage/CIContext/init(forOfflineGPUAtIndex:)
+//
+// [MTLCopyAllDevices()]: https://developer.apple.com/documentation/Metal/MTLCopyAllDevices()
+func NewCIContextForOfflineGPUAtIndex(index uint32) CIContext {
+	rv := objc.Send[objc.ID](objc.ID(getCIContextClass().class), objc.Sel("contextForOfflineGPUAtIndex:"), index)
+	return CIContextFromID(rv)
+}
+
+// Deprecated: Use [NewCIContextForOfflineGPUAtIndex] instead.
+//
+//go:fix inline
+func NewContextForOfflineGPUAtIndex(index uint32) CIContext {
+	return NewCIContextForOfflineGPUAtIndex(index)
+}
+
+// Creates an OpenGL-based Core Image context using a GPU that is not
+// currently driving a display, with the specified options.
+//
+// index: The index of the offline GPU with which to create the context; a number
+// between zero and the value returned by the [CIContextClass.OfflineGPUCount]
+// method.
+//
+// colorSpace: A color space object encapsulating color space information that is used to
+// specify how color values are interpreted.
+//
+// options: A dictionary that contains options for creating a [CIContext] object. You
+// can pass any of the keys defined in [CIContextOption] along with the
+// appropriate value.
+//
+// sharedContext: A CGL context with which to share OpenGL resources, obtained by calling the
+// CGL function `CGLCreateContext(_:_:_:)`. Pass [NULL] to use a context that
+// does not share OpenGL resources.
+//
+// # Return Value
+//
+// A Core Image context.
+//
+// # Discussion
+//
+// GPU devices that are not currently being used to drive a display can be
+// used for Core Image rendering. Use the [CIContextClass.OfflineGPUCount]
+// method to determine whether any such GPUs are available.
+//
+// To create a Metal-based Core Image context using an offline GPU, use the
+// [MTLCopyAllDevices()] function to list Metal devices, then choose a device
+// without a display to pass to the [CIContextClass.ContextWithMTLDevice]
+// method.
+//
+// See: https://developer.apple.com/documentation/CoreImage/CIContext/init(forOfflineGPUAtIndex:colorSpace:options:sharedContext:)
+//
+// [MTLCopyAllDevices()]: https://developer.apple.com/documentation/Metal/MTLCopyAllDevices()
+func NewCIContextForOfflineGPUAtIndexColorSpaceOptionsSharedContext(index uint32, colorSpace coregraphics.CGColorSpaceRef, options foundation.INSDictionary, sharedContext unsafe.Pointer) CIContext {
+	rv := objc.Send[objc.ID](objc.ID(getCIContextClass().class), objc.Sel("contextForOfflineGPUAtIndex:colorSpace:options:sharedContext:"), index, colorSpace, options, sharedContext)
+	return CIContextFromID(rv)
+}
+
+// Deprecated: Use [NewCIContextForOfflineGPUAtIndexColorSpaceOptionsSharedContext] instead.
+//
+//go:fix inline
+func NewContextForOfflineGPUAtIndexColorSpaceOptionsSharedContext(index uint32, colorSpace coregraphics.CGColorSpaceRef, options foundation.INSDictionary, sharedContext unsafe.Pointer) CIContext {
+	return NewCIContextForOfflineGPUAtIndexColorSpaceOptionsSharedContext(index, colorSpace, options, sharedContext)
+}
+
 // Creates a Core Image context from a Quartz context, using the specified
 // options.
 //
@@ -376,9 +468,79 @@ func NewCIContext() CIContext {
 // drawing to that context.
 //
 // See: https://developer.apple.com/documentation/CoreImage/CIContext/init(cgContext:options:)-6p78w
-func NewContextWithCGContextOptions(cgctx coregraphics.CGContextRef, options foundation.INSDictionary) CIContext {
+func NewCIContextWithCGContextOptions(cgctx coregraphics.CGContextRef, options foundation.INSDictionary) CIContext {
 	rv := objc.Send[objc.ID](objc.ID(getCIContextClass().class), objc.Sel("contextWithCGContext:options:"), cgctx, options)
 	return CIContextFromID(rv)
+}
+
+// Deprecated: Use [NewCIContextWithCGContextOptions] instead.
+//
+//go:fix inline
+func NewContextWithCGContextOptions(cgctx coregraphics.CGContextRef, options foundation.INSDictionary) CIContext {
+	return NewCIContextWithCGContextOptions(cgctx, options)
+}
+
+// Creates a Core Image context from a CGL context, using the specified
+// options, color space, and pixel format object.
+//
+// cglctx: A CGL context obtained by calling the CGL function
+// `CGLCreateContext(_:_:_:)`.
+//
+// pixelFormat: A CGL pixel format object either obtained from the system or created by
+// calling a CGL function such as `CGLChoosePixelFormat(_:_:_:)`. This
+// parameter must be the same pixel format object used to create the CGL
+// context. The pixel format object must be valid for the lifetime of the Core
+// Image context. Don’t release the pixel format object until after you
+// release the Core Image context.
+//
+// colorSpace: A color space object encapsulating color space information that is used to
+// specify how color values are interpreted.
+//
+// options: A dictionary that contains options for creating a [CIContext] object. You
+// can pass any of the keys defined in [CIContextOption] along with the
+// appropriate value.
+//
+// # Discussion
+//
+// After calling this method, Core Image draws content into the surface
+// (drawable object) attached to the CGL context. A CGL context is a macOS
+// OpenGL context. For more information, see [OpenGL Programming Guide for
+// Mac].
+//
+// When you create a [CIContext] object using a CGL context, all OpenGL states
+// set for the CGL context affect rendering to that context. That means that
+// coordinate and viewport transformations set on the CGL context, as well as
+// the vertex color, affect drawing to that context.
+//
+// For best results, follow these guidelines when you use Core Image to render
+// into an OpenGL context:
+//
+// - Ensure that a single unit in the coordinate space of the OpenGL context
+// represents a single pixel in the output device. - The Core Image coordinate
+// space has the origin in the bottom-left corner of the screen. You should
+// configure the OpenGL context in the same way. - The OpenGL context blending
+// state is respected by Core Image. If the image you want to render contains
+// translucent pixels, it’s best to enable blending using a blend function
+// with the parameters `GL_ONE, GL_ONE_MINUS_SRC_ALPHA`, as shown in the
+// following code example.
+//
+// Core Image manages its own internal OpenGL context that shares resources
+// with the OpenGL context you specify. To enable resource sharing, use the
+// following code:
+//
+// See: https://developer.apple.com/documentation/CoreImage/CIContext/init(cglContext:pixelFormat:colorSpace:options:)-6rp6d
+//
+// [OpenGL Programming Guide for Mac]: https://developer.apple.com/library/archive/documentation/GraphicsImaging/Conceptual/OpenGL-MacProgGuide/opengl_intro/opengl_intro.html#//apple_ref/doc/uid/TP40001987
+func NewCIContextWithCGLContextPixelFormatColorSpaceOptions(cglctx unsafe.Pointer, pixelFormat unsafe.Pointer, colorSpace coregraphics.CGColorSpaceRef, options foundation.INSDictionary) CIContext {
+	rv := objc.Send[objc.ID](objc.ID(getCIContextClass().class), objc.Sel("contextWithCGLContext:pixelFormat:colorSpace:options:"), cglctx, pixelFormat, colorSpace, options)
+	return CIContextFromID(rv)
+}
+
+// Deprecated: Use [NewCIContextWithCGLContextPixelFormatColorSpaceOptions] instead.
+//
+//go:fix inline
+func NewContextWithCGLContextPixelFormatColorSpaceOptions(cglctx unsafe.Pointer, pixelFormat unsafe.Pointer, colorSpace coregraphics.CGColorSpaceRef, options foundation.INSDictionary) CIContext {
+	return NewCIContextWithCGLContextPixelFormatColorSpaceOptions(cglctx, pixelFormat, colorSpace, options)
 }
 
 // Creates a Core Image context from an EAGL context.
@@ -396,9 +558,16 @@ func NewContextWithCGContextOptions(cgctx coregraphics.CGContextRef, options fou
 // context.
 //
 // See: https://developer.apple.com/documentation/CoreImage/CIContext/init(eaglContext:)
-func NewContextWithEAGLContext(eaglContext objectivec.IObject) CIContext {
+func NewCIContextWithEAGLContext(eaglContext objectivec.IObject) CIContext {
 	rv := objc.Send[objc.ID](objc.ID(getCIContextClass().class), objc.Sel("contextWithEAGLContext:"), eaglContext)
 	return CIContextFromID(rv)
+}
+
+// Deprecated: Use [NewCIContextWithEAGLContext] instead.
+//
+//go:fix inline
+func NewContextWithEAGLContext(eaglContext objectivec.IObject) CIContext {
+	return NewCIContextWithEAGLContext(eaglContext)
 }
 
 // Creates a Core Image context from an EAGL context using the specified
@@ -421,21 +590,42 @@ func NewContextWithEAGLContext(eaglContext objectivec.IObject) CIContext {
 // context.
 //
 // See: https://developer.apple.com/documentation/CoreImage/CIContext/init(eaglContext:options:)-6uyqj
-func NewContextWithEAGLContextOptions(eaglContext objectivec.IObject, options foundation.INSDictionary) CIContext {
+func NewCIContextWithEAGLContextOptions(eaglContext objectivec.IObject, options foundation.INSDictionary) CIContext {
 	rv := objc.Send[objc.ID](objc.ID(getCIContextClass().class), objc.Sel("contextWithEAGLContext:options:"), eaglContext, options)
 	return CIContextFromID(rv)
 }
 
+// Deprecated: Use [NewCIContextWithEAGLContextOptions] instead.
+//
+//go:fix inline
+func NewContextWithEAGLContextOptions(eaglContext objectivec.IObject, options foundation.INSDictionary) CIContext {
+	return NewCIContextWithEAGLContextOptions(eaglContext, options)
+}
+
 // See: https://developer.apple.com/documentation/CoreImage/CIContext/init(MTLCommandQueue:)-2pgxu
-func NewContextWithMTLCommandQueue(commandQueue unsafe.Pointer) CIContext {
+func NewCIContextWithMTLCommandQueue(commandQueue unsafe.Pointer) CIContext {
 	rv := objc.Send[objc.ID](objc.ID(getCIContextClass().class), objc.Sel("contextWithMTLCommandQueue:"), commandQueue)
 	return CIContextFromID(rv)
 }
 
+// Deprecated: Use [NewCIContextWithMTLCommandQueue] instead.
+//
+//go:fix inline
+func NewContextWithMTLCommandQueue(commandQueue unsafe.Pointer) CIContext {
+	return NewCIContextWithMTLCommandQueue(commandQueue)
+}
+
 // See: https://developer.apple.com/documentation/CoreImage/CIContext/init(MTLCommandQueue:options:)-q929
-func NewContextWithMTLCommandQueueOptions(commandQueue unsafe.Pointer, options foundation.INSDictionary) CIContext {
+func NewCIContextWithMTLCommandQueueOptions(commandQueue unsafe.Pointer, options foundation.INSDictionary) CIContext {
 	rv := objc.Send[objc.ID](objc.ID(getCIContextClass().class), objc.Sel("contextWithMTLCommandQueue:options:"), commandQueue, options)
 	return CIContextFromID(rv)
+}
+
+// Deprecated: Use [NewCIContextWithMTLCommandQueueOptions] instead.
+//
+//go:fix inline
+func NewContextWithMTLCommandQueueOptions(commandQueue unsafe.Pointer, options foundation.INSDictionary) CIContext {
+	return NewCIContextWithMTLCommandQueueOptions(commandQueue, options)
 }
 
 // Creates a Core Image context using the specified Metal device.
@@ -454,9 +644,16 @@ func NewContextWithMTLCommandQueueOptions(commandQueue unsafe.Pointer, options f
 // [CIContextClass.ContextWithOptions] method.
 //
 // See: https://developer.apple.com/documentation/CoreImage/CIContext/init(mtlDevice:)
-func NewContextWithMTLDevice(device metal.MTLDevice) CIContext {
+func NewCIContextWithMTLDevice(device metal.MTLDevice) CIContext {
 	rv := objc.Send[objc.ID](objc.ID(getCIContextClass().class), objc.Sel("contextWithMTLDevice:"), device)
 	return CIContextFromID(rv)
+}
+
+// Deprecated: Use [NewCIContextWithMTLDevice] instead.
+//
+//go:fix inline
+func NewContextWithMTLDevice(device metal.MTLDevice) CIContext {
+	return NewCIContextWithMTLDevice(device)
 }
 
 // Creates a Core Image context using the specified Metal device and options.
@@ -479,9 +676,16 @@ func NewContextWithMTLDevice(device metal.MTLDevice) CIContext {
 // [CIContextClass.ContextWithOptions] method.
 //
 // See: https://developer.apple.com/documentation/CoreImage/CIContext/init(mtlDevice:options:)-26usb
-func NewContextWithMTLDeviceOptions(device metal.MTLDevice, options foundation.INSDictionary) CIContext {
+func NewCIContextWithMTLDeviceOptions(device metal.MTLDevice, options foundation.INSDictionary) CIContext {
 	rv := objc.Send[objc.ID](objc.ID(getCIContextClass().class), objc.Sel("contextWithMTLDevice:options:"), device, options)
 	return CIContextFromID(rv)
+}
+
+// Deprecated: Use [NewCIContextWithMTLDeviceOptions] instead.
+//
+//go:fix inline
+func NewContextWithMTLDeviceOptions(device metal.MTLDevice, options foundation.INSDictionary) CIContext {
+	return NewCIContextWithMTLDeviceOptions(device, options)
 }
 
 // Initializes a context without a specific rendering destination, using the
@@ -510,10 +714,17 @@ func NewContextWithMTLDeviceOptions(device metal.MTLDevice, options foundation.I
 // See: https://developer.apple.com/documentation/CoreImage/CIContext/init(options:)
 //
 // [useSoftwareRenderer]: https://developer.apple.com/documentation/CoreImage/CIContextOption/useSoftwareRenderer
-func NewContextWithOptions(options foundation.INSDictionary) CIContext {
+func NewCIContextWithOptions(options foundation.INSDictionary) CIContext {
 	instance := getCIContextClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithOptions:"), options)
 	return CIContextFromID(rv)
+}
+
+// Deprecated: Use [NewCIContextWithOptions] instead.
+//
+//go:fix inline
+func NewContextWithOptions(options foundation.INSDictionary) CIContext {
+	return NewCIContextWithOptions(options)
 }
 
 // Creates a Core Graphics image from a region of a Core Image image instance.
@@ -1605,13 +1816,11 @@ func (c CIContext) CreateCGImageFromRectFormatColorSpaceDeferredCalculateHDRStat
 // If this count is greater than zero, the system has attached GPU devices
 // that are not currently driving a display. You can use these devices for
 // Core Image rendering by creating a context with the
-// [init(forOfflineGPUAtIndex:)]
-// or[init(forOfflineGPUAtIndex:colorSpace:options:sharedContext:)] method.
+// [CIContextClass.ContextForOfflineGPUAtIndex]
+// or[CIContextClass.ContextForOfflineGPUAtIndexColorSpaceOptionsSharedContext]
+// method.
 //
 // See: https://developer.apple.com/documentation/CoreImage/CIContext/offlineGPUCount()
-//
-// [init(forOfflineGPUAtIndex:)]: https://developer.apple.com/documentation/CoreImage/CIContext/init(forOfflineGPUAtIndex:)
-// [init(forOfflineGPUAtIndex:colorSpace:options:sharedContext:)]: https://developer.apple.com/documentation/CoreImage/CIContext/init(forOfflineGPUAtIndex:colorSpace:options:sharedContext:)
 func (_CIContextClass CIContextClass) OfflineGPUCount() uint32 {
 	rv := objc.Send[uint32](objc.ID(_CIContextClass.class), objc.Sel("offlineGPUCount"))
 	return rv

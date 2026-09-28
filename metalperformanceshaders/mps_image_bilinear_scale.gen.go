@@ -88,23 +88,51 @@ func NewMPSImageBilinearScale() MPSImageBilinearScale {
 	return rv
 }
 
+// Deprecated: Use [NewMPSImageBilinearScale] instead.
+//
+//go:fix inline
+func NewImageBilinearScale() MPSImageBilinearScale {
+	return NewMPSImageBilinearScale()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
-func NewImageBilinearScaleWithCoder(aDecoder foundation.INSCoder) MPSImageBilinearScale {
+func NewMPSImageBilinearScaleWithCoder(aDecoder foundation.INSCoder) MPSImageBilinearScale {
 	instance := getMPSImageBilinearScaleClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), aDecoder)
 	return MPSImageBilinearScaleFromID(rv)
 }
 
+// Deprecated: Use [NewMPSImageBilinearScaleWithCoder] instead.
+//
+//go:fix inline
+func NewImageBilinearScaleWithCoder(aDecoder foundation.INSCoder) MPSImageBilinearScale {
+	return NewMPSImageBilinearScaleWithCoder(aDecoder)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSImageBilinearScale/init(coder:device:)
-func NewImageBilinearScaleWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSImageBilinearScale {
+func NewMPSImageBilinearScaleWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSImageBilinearScale {
 	instance := getMPSImageBilinearScaleClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:device:"), aDecoder, device)
 	return MPSImageBilinearScaleFromID(rv)
 }
 
+// Deprecated: Use [NewMPSImageBilinearScaleWithCoderDevice] instead.
+//
+//go:fix inline
+func NewImageBilinearScaleWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSImageBilinearScale {
+	return NewMPSImageBilinearScaleWithCoderDevice(aDecoder, device)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSImageBilinearScale/init(device:)
-func NewImageBilinearScaleWithDevice(device metal.MTLDevice) MPSImageBilinearScale {
+func NewMPSImageBilinearScaleWithDevice(device metal.MTLDevice) MPSImageBilinearScale {
 	instance := getMPSImageBilinearScaleClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:"), device)
 	return MPSImageBilinearScaleFromID(rv)
+}
+
+// Deprecated: Use [NewMPSImageBilinearScaleWithDevice] instead.
+//
+//go:fix inline
+func NewImageBilinearScaleWithDevice(device metal.MTLDevice) MPSImageBilinearScale {
+	return NewMPSImageBilinearScaleWithDevice(device)
 }

@@ -123,14 +123,28 @@ func NewNSPersistentCloudKitContainerOptions() NSPersistentCloudKitContainerOpti
 	return rv
 }
 
+// Deprecated: Use [NewNSPersistentCloudKitContainerOptions] instead.
+//
+//go:fix inline
+func NewPersistentCloudKitContainerOptions() NSPersistentCloudKitContainerOptions {
+	return NewNSPersistentCloudKitContainerOptions()
+}
+
 // Initializes container options using the given CloudKit container
 // identifier.
 //
 // See: https://developer.apple.com/documentation/CoreData/NSPersistentCloudKitContainerOptions/init(containerIdentifier:)
-func NewPersistentCloudKitContainerOptionsWithContainerIdentifier(containerIdentifier string) NSPersistentCloudKitContainerOptions {
+func NewNSPersistentCloudKitContainerOptionsWithContainerIdentifier(containerIdentifier string) NSPersistentCloudKitContainerOptions {
 	instance := getNSPersistentCloudKitContainerOptionsClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithContainerIdentifier:"), objc.String(containerIdentifier))
 	return NSPersistentCloudKitContainerOptionsFromID(rv)
+}
+
+// Deprecated: Use [NewNSPersistentCloudKitContainerOptionsWithContainerIdentifier] instead.
+//
+//go:fix inline
+func NewPersistentCloudKitContainerOptionsWithContainerIdentifier(containerIdentifier string) NSPersistentCloudKitContainerOptions {
+	return NewNSPersistentCloudKitContainerOptionsWithContainerIdentifier(containerIdentifier)
 }
 
 // Initializes container options using the given CloudKit container

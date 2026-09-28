@@ -166,6 +166,13 @@ func NewNSCoreDataCoreSpotlightDelegate() NSCoreDataCoreSpotlightDelegate {
 	return rv
 }
 
+// Deprecated: Use [NewNSCoreDataCoreSpotlightDelegate] instead.
+//
+//go:fix inline
+func NewCoreDataCoreSpotlightDelegate() NSCoreDataCoreSpotlightDelegate {
+	return NewNSCoreDataCoreSpotlightDelegate()
+}
+
 // Creates a Core Spotlight delegate with the specified store description and
 // coordinator.
 //
@@ -182,10 +189,40 @@ func NewNSCoreDataCoreSpotlightDelegate() NSCoreDataCoreSpotlightDelegate {
 // your store’s contents.
 //
 // See: https://developer.apple.com/documentation/CoreData/NSCoreDataCoreSpotlightDelegate/init(forStoreWith:coordinator:)
-func NewCoreDataCoreSpotlightDelegateForStoreWithDescriptionCoordinator(description INSPersistentStoreDescription, psc INSPersistentStoreCoordinator) NSCoreDataCoreSpotlightDelegate {
+func NewNSCoreDataCoreSpotlightDelegateForStoreWithDescriptionCoordinator(description INSPersistentStoreDescription, psc INSPersistentStoreCoordinator) NSCoreDataCoreSpotlightDelegate {
 	instance := getNSCoreDataCoreSpotlightDelegateClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initForStoreWithDescription:coordinator:"), description, psc)
 	return NSCoreDataCoreSpotlightDelegateFromID(rv)
+}
+
+// Deprecated: Use [NewNSCoreDataCoreSpotlightDelegateForStoreWithDescriptionCoordinator] instead.
+//
+//go:fix inline
+func NewCoreDataCoreSpotlightDelegateForStoreWithDescriptionCoordinator(description INSPersistentStoreDescription, psc INSPersistentStoreCoordinator) NSCoreDataCoreSpotlightDelegate {
+	return NewNSCoreDataCoreSpotlightDelegateForStoreWithDescriptionCoordinator(description, psc)
+}
+
+// Creates a Core Spotlight delegate with the specified store description and
+// managed object model.
+//
+// description: An object that describes the persistent store that contains the entities to
+// index.
+//
+// model: The managed object model that contains the definitions of the entities to
+// index.
+//
+// See: https://developer.apple.com/documentation/CoreData/NSCoreDataCoreSpotlightDelegate/init(forStoreWith:model:)
+func NewNSCoreDataCoreSpotlightDelegateForStoreWithDescriptionModel(description INSPersistentStoreDescription, model INSManagedObjectModel) NSCoreDataCoreSpotlightDelegate {
+	instance := getNSCoreDataCoreSpotlightDelegateClass().Alloc()
+	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initForStoreWithDescription:model:"), description, model)
+	return NSCoreDataCoreSpotlightDelegateFromID(rv)
+}
+
+// Deprecated: Use [NewNSCoreDataCoreSpotlightDelegateForStoreWithDescriptionModel] instead.
+//
+//go:fix inline
+func NewCoreDataCoreSpotlightDelegateForStoreWithDescriptionModel(description INSPersistentStoreDescription, model INSManagedObjectModel) NSCoreDataCoreSpotlightDelegate {
+	return NewNSCoreDataCoreSpotlightDelegateForStoreWithDescriptionModel(description, model)
 }
 
 // Creates a Core Spotlight delegate with the specified store description and

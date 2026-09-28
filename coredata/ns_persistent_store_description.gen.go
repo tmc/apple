@@ -150,8 +150,8 @@ type INSPersistentStoreDescription interface {
 	Configuration() string
 	SetConfiguration(value string)
 	// The connection timeout for the associated store.
-	Timeout() foundation.NSTimeInterval
-	SetTimeout(value foundation.NSTimeInterval)
+	Timeout() foundation.TimeInterval
+	SetTimeout(value foundation.TimeInterval)
 	// The type of store this description represents.
 	Type() string
 	SetType(value string)
@@ -205,6 +205,13 @@ func NewNSPersistentStoreDescription() NSPersistentStoreDescription {
 	return rv
 }
 
+// Deprecated: Use [NewNSPersistentStoreDescription] instead.
+//
+//go:fix inline
+func NewPersistentStoreDescription() NSPersistentStoreDescription {
+	return NewNSPersistentStoreDescription()
+}
+
 // Initializes the receiver with a URL for the store.
 //
 // url: Location for the store.
@@ -214,10 +221,17 @@ func NewNSPersistentStoreDescription() NSPersistentStoreDescription {
 // Initialized [NSPersistentStoreDescription] configured with the given URL.
 //
 // See: https://developer.apple.com/documentation/CoreData/NSPersistentStoreDescription/init(url:)
-func NewPersistentStoreDescriptionWithURL(url foundation.NSURL) NSPersistentStoreDescription {
+func NewNSPersistentStoreDescriptionWithURL(url foundation.NSURL) NSPersistentStoreDescription {
 	instance := getNSPersistentStoreDescriptionClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithURL:"), url)
 	return NSPersistentStoreDescriptionFromID(rv)
+}
+
+// Deprecated: Use [NewNSPersistentStoreDescriptionWithURL] instead.
+//
+//go:fix inline
+func NewPersistentStoreDescriptionWithURL(url foundation.NSURL) NSPersistentStoreDescription {
+	return NewNSPersistentStoreDescriptionWithURL(url)
 }
 
 // Initializes the receiver with a URL for the store.
@@ -312,11 +326,11 @@ func (p NSPersistentStoreDescription) SetConfiguration(value string) {
 // See: https://developer.apple.com/documentation/CoreData/NSPersistentStoreDescription/timeout
 //
 // [NSPersistentStoreTimeoutOption]: https://developer.apple.com/documentation/CoreData/NSPersistentStoreTimeoutOption
-func (p NSPersistentStoreDescription) Timeout() foundation.NSTimeInterval {
+func (p NSPersistentStoreDescription) Timeout() foundation.TimeInterval {
 	rv := objc.Send[foundation.NSTimeInterval](p.ID, objc.Sel("timeout"))
-	return foundation.NSTimeInterval(rv)
+	return foundation.TimeInterval(rv)
 }
-func (p NSPersistentStoreDescription) SetTimeout(value foundation.NSTimeInterval) {
+func (p NSPersistentStoreDescription) SetTimeout(value foundation.TimeInterval) {
 	objc.Send[struct{}](p.ID, objc.Sel("setTimeout:"), value)
 }
 

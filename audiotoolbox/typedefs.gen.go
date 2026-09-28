@@ -96,13 +96,13 @@ type AUInputSamplesInOutputCallback = func(inRefCon unsafe.Pointer, inOutputTime
 // AUInternalRenderBlock is a block to render the audio unit.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/AUInternalRenderBlock
-type AUInternalRenderBlock = func(*AudioUnitRenderActionFlags, *coreaudiotypes.AudioTimeStamp, uint32, int, *coreaudiotypes.AudioBufferList, unsafe.Pointer, func(*AudioUnitRenderActionFlags, *coreaudiotypes.AudioTimeStamp, unsafe.Pointer, int, *coreaudiotypes.AudioBufferList) int32) int32
+type AUInternalRenderBlock = func(*AudioUnitRenderActionFlags, *coreaudiotypes.AudioTimeStamp, uint32, int, *coreaudiotypes.AudioBufferList, unsafe.Pointer, func(*AudioUnitRenderActionFlags, *coreaudiotypes.AudioTimeStamp, uint32, int, *coreaudiotypes.AudioBufferList) int32) int32
 
 // See: https://developer.apple.com/documentation/AudioToolbox/AUMIDICIProfileChangedBlock
-type AUMIDICIProfileChangedBlock = func(uint32, uint32, *coremidi.MIDICIProfile, bool)
+type AUMIDICIProfileChangedBlock = func(byte, byte, *coremidi.MIDICIProfile, bool)
 
 // See: https://developer.apple.com/documentation/AudioToolbox/AUMIDIEventListBlock
-type AUMIDIEventListBlock = func(int, uint32, *coremidi.MIDIEventList) int32
+type AUMIDIEventListBlock = func(int64, byte, *coremidi.MIDIEventList) int32
 
 // AUMIDIOutputCallback is when called by a host application, gets MIDI data from an audio unit.
 //
@@ -110,7 +110,7 @@ type AUMIDIEventListBlock = func(int, uint32, *coremidi.MIDIEventList) int32
 type AUMIDIOutputCallback = func(userData unsafe.Pointer, timeStamp uintptr, midiOutNum uint32, pktlist uintptr) int32
 
 // See: https://developer.apple.com/documentation/AudioToolbox/AUMIDIOutputEventBlock
-type AUMIDIOutputEventBlock = func(int, uint32, int, *uint8) int32
+type AUMIDIOutputEventBlock = func(int64, byte, int, *uint8) int32
 
 // AUNode is a member of an audio processing graph, associated with an audio unit.
 //
@@ -155,7 +155,7 @@ type AUParameterRecordingObserver = func(int, *AURecordedParameterEvent)
 // AURenderBlock is a block to render the audio unit.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/AURenderBlock
-type AURenderBlock = func(*AudioUnitRenderActionFlags, *coreaudiotypes.AudioTimeStamp, uint32, int, *coreaudiotypes.AudioBufferList, func(*AudioUnitRenderActionFlags, *coreaudiotypes.AudioTimeStamp, unsafe.Pointer, int, *coreaudiotypes.AudioBufferList) int32) int32
+type AURenderBlock = func(*AudioUnitRenderActionFlags, *coreaudiotypes.AudioTimeStamp, uint32, int, *coreaudiotypes.AudioBufferList, func(*AudioUnitRenderActionFlags, *coreaudiotypes.AudioTimeStamp, uint32, int, *coreaudiotypes.AudioBufferList) int32) int32
 
 // AURenderCallback is called by the system when an audio unit requires input samples, or before and after a render operation.
 //
@@ -180,12 +180,12 @@ type AURenderPullInputBlock = func(*AudioUnitRenderActionFlags, *coreaudiotypes.
 // AUScheduleMIDIEventBlock is a block to schedule MIDI events.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/AUScheduleMIDIEventBlock
-type AUScheduleMIDIEventBlock = func(int, uint32, int, *uint8)
+type AUScheduleMIDIEventBlock = func(int64, byte, int, *uint8)
 
 // AUScheduleParameterBlock is a block to schedule parameter changes.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/AUScheduleParameterBlock
-type AUScheduleParameterBlock = func(int, uint32, uint64, float32)
+type AUScheduleParameterBlock = func(int64, uint32, uint64, float32)
 
 // AUValue is a value of an audio unit parameter.
 //
@@ -490,10 +490,25 @@ type AudioServicesPropertyID = uint32
 // See: https://developer.apple.com/documentation/AudioToolbox/AudioServicesSystemSoundCompletionProc
 type AudioServicesSystemSoundCompletionProc = func(ssID uint32, clientData unsafe.Pointer)
 
+// AudioSessionInterruptionListener is invoked when an audio interruption in iOS begins or ends.
+//
+// See: https://developer.apple.com/documentation/AudioToolbox/AudioSessionInterruptionListener
+type AudioSessionInterruptionListener = func(inClientData unsafe.Pointer, inInterruptionState uint32)
+
 // AudioSessionInterruptionType is values that indicate the nature of the interruption that ended.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/AudioSessionInterruptionType
 type AudioSessionInterruptionType = uint32
+
+// AudioSessionPropertyID is the data type for an audio session property identifier.
+//
+// See: https://developer.apple.com/documentation/AudioToolbox/AudioSessionPropertyID
+type AudioSessionPropertyID = uint32
+
+// AudioSessionPropertyListener is invoked when an audio session property changes in iOS.
+//
+// See: https://developer.apple.com/documentation/AudioToolbox/AudioSessionPropertyListener
+type AudioSessionPropertyListener = func(inClientData unsafe.Pointer, inID uint32, inDataSize uint32, inData unsafe.Pointer)
 
 // AudioUnit is the data type for a plug-in component that provides audio processing or audio data generation.
 //
@@ -672,6 +687,11 @@ type HostCallback_GetTransportState2 = func(unsafe.Pointer, *byte, *byte, *byte,
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/MIDIChannelNumber
 type MIDIChannelNumber = uint8
+
+// MagicCookieInfo is a structure holding magic cookie information.
+//
+// See: https://developer.apple.com/documentation/AudioToolbox/MagicCookieInfo
+type MagicCookieInfo = AudioCodecMagicCookieInfo
 
 // See: https://developer.apple.com/documentation/AudioToolbox/MusicDeviceComponent
 type MusicDeviceComponent = unsafe.Pointer

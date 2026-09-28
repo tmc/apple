@@ -131,11 +131,25 @@ func NewMLDictionaryFeatureProvider() MLDictionaryFeatureProvider {
 	return rv
 }
 
+// Deprecated: Use [NewMLDictionaryFeatureProvider] instead.
+//
+//go:fix inline
+func NewDictionaryFeatureProvider() MLDictionaryFeatureProvider {
+	return NewMLDictionaryFeatureProvider()
+}
+
 // See: https://developer.apple.com/documentation/CoreML/MLDictionaryFeatureProvider/init(coder:)
-func NewDictionaryFeatureProviderWithCoder(coder foundation.INSCoder) MLDictionaryFeatureProvider {
+func NewMLDictionaryFeatureProviderWithCoder(coder foundation.INSCoder) MLDictionaryFeatureProvider {
 	instance := getMLDictionaryFeatureProviderClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return MLDictionaryFeatureProviderFromID(rv)
+}
+
+// Deprecated: Use [NewMLDictionaryFeatureProviderWithCoder] instead.
+//
+//go:fix inline
+func NewDictionaryFeatureProviderWithCoder(coder foundation.INSCoder) MLDictionaryFeatureProvider {
+	return NewMLDictionaryFeatureProviderWithCoder(coder)
 }
 
 // Creates the feature provider based on a dictionary.
@@ -143,7 +157,7 @@ func NewDictionaryFeatureProviderWithCoder(coder foundation.INSCoder) MLDictiona
 // dictionary: The dictionary of feature names and feature values.
 //
 // See: https://developer.apple.com/documentation/CoreML/MLDictionaryFeatureProvider/init(dictionary:)
-func NewDictionaryFeatureProviderWithDictionaryError(dictionary foundation.INSDictionary) (MLDictionaryFeatureProvider, error) {
+func NewMLDictionaryFeatureProviderWithDictionaryError(dictionary foundation.INSDictionary) (MLDictionaryFeatureProvider, error) {
 	var errorPtr objc.ID
 	instance := getMLDictionaryFeatureProviderClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDictionary:error:"), dictionary, unsafe.Pointer(&errorPtr))
@@ -155,6 +169,13 @@ func NewDictionaryFeatureProviderWithDictionaryError(dictionary foundation.INSDi
 		return MLDictionaryFeatureProvider{}, objc.ErrInitFailed
 	}
 	return MLDictionaryFeatureProviderFromID(rv), nil
+}
+
+// Deprecated: Use [NewMLDictionaryFeatureProviderWithDictionaryError] instead.
+//
+//go:fix inline
+func NewDictionaryFeatureProviderWithDictionaryError(dictionary foundation.INSDictionary) (MLDictionaryFeatureProvider, error) {
+	return NewMLDictionaryFeatureProviderWithDictionaryError(dictionary)
 }
 
 // Creates the feature provider based on a dictionary.

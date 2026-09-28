@@ -107,11 +107,11 @@ type IMIDICISession interface {
 	// Topic: Configuring a Session
 
 	// An optional block the system calls after it enables or disables a profile.
-	ProfileChangedCallback() MIDICISessionUint32MIDICIProfileInt32Handler
-	SetProfileChangedCallback(value MIDICISessionUint32MIDICIProfileInt32Handler)
+	ProfileChangedCallback() MIDICISessionUint8MIDICIProfileInt8Handler
+	SetProfileChangedCallback(value MIDICISessionUint8MIDICIProfileInt8Handler)
 	// An optional block the system calls when a device sends profile-specific data to the session.
-	ProfileSpecificDataHandler() MIDICISessionUint32MIDICIProfileDataHandler
-	SetProfileSpecificDataHandler(value MIDICISessionUint32MIDICIProfileDataHandler)
+	ProfileSpecificDataHandler() MIDICISessionUint8MIDICIProfileDataHandler
+	SetProfileSpecificDataHandler(value MIDICISessionUint8MIDICIProfileDataHandler)
 
 	// Topic: Inspecting a Session
 
@@ -151,13 +151,13 @@ func NewMIDICISession() MIDICISession {
 // An optional block the system calls after it enables or disables a profile.
 //
 // See: https://developer.apple.com/documentation/CoreMIDI/MIDICISession/profileChangedCallback
-func (m MIDICISession) ProfileChangedCallback() MIDICISessionUint32MIDICIProfileInt32Handler {
+func (m MIDICISession) ProfileChangedCallback() MIDICISessionUint8MIDICIProfileInt8Handler {
 	rv := objc.Send[objc.ID](m.ID, objc.Sel("profileChangedCallback"))
 	_ = rv
 	return nil
 }
-func (m MIDICISession) SetProfileChangedCallback(value MIDICISessionUint32MIDICIProfileInt32Handler) {
-	block, cleanup := NewMIDICISessionUint32MIDICIProfileInt32Block(value)
+func (m MIDICISession) SetProfileChangedCallback(value MIDICISessionUint8MIDICIProfileInt8Handler) {
+	block, cleanup := NewMIDICISessionUint8MIDICIProfileInt8Block(value)
 	defer cleanup()
 	objc.Send[struct{}](m.ID, objc.Sel("setProfileChangedCallback:"), block)
 }
@@ -166,13 +166,13 @@ func (m MIDICISession) SetProfileChangedCallback(value MIDICISessionUint32MIDICI
 // data to the session.
 //
 // See: https://developer.apple.com/documentation/CoreMIDI/MIDICISession/profileSpecificDataHandler
-func (m MIDICISession) ProfileSpecificDataHandler() MIDICISessionUint32MIDICIProfileDataHandler {
+func (m MIDICISession) ProfileSpecificDataHandler() MIDICISessionUint8MIDICIProfileDataHandler {
 	rv := objc.Send[objc.ID](m.ID, objc.Sel("profileSpecificDataHandler"))
 	_ = rv
 	return nil
 }
-func (m MIDICISession) SetProfileSpecificDataHandler(value MIDICISessionUint32MIDICIProfileDataHandler) {
-	block, cleanup := NewMIDICISessionUint32MIDICIProfileDataBlock(value)
+func (m MIDICISession) SetProfileSpecificDataHandler(value MIDICISessionUint8MIDICIProfileDataHandler) {
+	block, cleanup := NewMIDICISessionUint8MIDICIProfileDataBlock(value)
 	defer cleanup()
 	objc.Send[struct{}](m.ID, objc.Sel("setProfileSpecificDataHandler:"), block)
 }

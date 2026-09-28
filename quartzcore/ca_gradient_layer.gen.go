@@ -150,6 +150,13 @@ func NewCAGradientLayer() CAGradientLayer {
 	return rv
 }
 
+// Deprecated: Use [NewCAGradientLayer] instead.
+//
+//go:fix inline
+func NewGradientLayer() CAGradientLayer {
+	return NewCAGradientLayer()
+}
+
 // Override to copy or initialize custom fields of the specified layer.
 //
 // layer: The layer from which custom fields should be copied.
@@ -173,10 +180,17 @@ func NewCAGradientLayer() CAGradientLayer {
 // presentation layer.
 //
 // See: https://developer.apple.com/documentation/QuartzCore/CALayer/init(layer:)
-func NewGradientLayerWithLayer(layer objectivec.IObject) CAGradientLayer {
+func NewCAGradientLayerWithLayer(layer objectivec.IObject) CAGradientLayer {
 	instance := getCAGradientLayerClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithLayer:"), layer)
 	return CAGradientLayerFromID(rv)
+}
+
+// Deprecated: Use [NewCAGradientLayerWithLayer] instead.
+//
+//go:fix inline
+func NewGradientLayerWithLayer(layer objectivec.IObject) CAGradientLayer {
+	return NewCAGradientLayerWithLayer(layer)
 }
 
 // An array of [CGColorRef] objects defining the color of each gradient stop.

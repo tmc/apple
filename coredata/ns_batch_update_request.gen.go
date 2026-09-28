@@ -149,15 +149,29 @@ func NewNSBatchUpdateRequest() NSBatchUpdateRequest {
 	return rv
 }
 
+// Deprecated: Use [NewNSBatchUpdateRequest] instead.
+//
+//go:fix inline
+func NewBatchUpdateRequest() NSBatchUpdateRequest {
+	return NewNSBatchUpdateRequest()
+}
+
 // Creates a batch-update request for a managed entity.
 //
 // entity: The managed entity to update data for.
 //
 // See: https://developer.apple.com/documentation/CoreData/NSBatchUpdateRequest/init(entity:)
-func NewBatchUpdateRequestWithEntity(entity INSEntityDescription) NSBatchUpdateRequest {
+func NewNSBatchUpdateRequestWithEntity(entity INSEntityDescription) NSBatchUpdateRequest {
 	instance := getNSBatchUpdateRequestClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithEntity:"), entity)
 	return NSBatchUpdateRequestFromID(rv)
+}
+
+// Deprecated: Use [NewNSBatchUpdateRequestWithEntity] instead.
+//
+//go:fix inline
+func NewBatchUpdateRequestWithEntity(entity INSEntityDescription) NSBatchUpdateRequest {
+	return NewNSBatchUpdateRequestWithEntity(entity)
 }
 
 // Creates a batch-update request for a named managed entity.
@@ -165,10 +179,17 @@ func NewBatchUpdateRequestWithEntity(entity INSEntityDescription) NSBatchUpdateR
 // entityName: The name of the managed entity to update data for.
 //
 // See: https://developer.apple.com/documentation/CoreData/NSBatchUpdateRequest/init(entityName:)
-func NewBatchUpdateRequestWithEntityName(entityName string) NSBatchUpdateRequest {
+func NewNSBatchUpdateRequestWithEntityName(entityName string) NSBatchUpdateRequest {
 	instance := getNSBatchUpdateRequestClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithEntityName:"), objc.String(entityName))
 	return NSBatchUpdateRequestFromID(rv)
+}
+
+// Deprecated: Use [NewNSBatchUpdateRequestWithEntityName] instead.
+//
+//go:fix inline
+func NewBatchUpdateRequestWithEntityName(entityName string) NSBatchUpdateRequest {
+	return NewNSBatchUpdateRequestWithEntityName(entityName)
 }
 
 // Creates a batch-update request for a managed entity.

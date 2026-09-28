@@ -86,23 +86,51 @@ func NewMPSImageSubtract() MPSImageSubtract {
 	return rv
 }
 
+// Deprecated: Use [NewMPSImageSubtract] instead.
+//
+//go:fix inline
+func NewImageSubtract() MPSImageSubtract {
+	return NewMPSImageSubtract()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
-func NewImageSubtractWithCoder(aDecoder foundation.INSCoder) MPSImageSubtract {
+func NewMPSImageSubtractWithCoder(aDecoder foundation.INSCoder) MPSImageSubtract {
 	instance := getMPSImageSubtractClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), aDecoder)
 	return MPSImageSubtractFromID(rv)
 }
 
+// Deprecated: Use [NewMPSImageSubtractWithCoder] instead.
+//
+//go:fix inline
+func NewImageSubtractWithCoder(aDecoder foundation.INSCoder) MPSImageSubtract {
+	return NewMPSImageSubtractWithCoder(aDecoder)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSBinaryImageKernel/init(coder:device:)
-func NewImageSubtractWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSImageSubtract {
+func NewMPSImageSubtractWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSImageSubtract {
 	instance := getMPSImageSubtractClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:device:"), aDecoder, device)
 	return MPSImageSubtractFromID(rv)
 }
 
+// Deprecated: Use [NewMPSImageSubtractWithCoderDevice] instead.
+//
+//go:fix inline
+func NewImageSubtractWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSImageSubtract {
+	return NewMPSImageSubtractWithCoderDevice(aDecoder, device)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSImageSubtract/init(device:)
-func NewImageSubtractWithDevice(device metal.MTLDevice) MPSImageSubtract {
+func NewMPSImageSubtractWithDevice(device metal.MTLDevice) MPSImageSubtract {
 	instance := getMPSImageSubtractClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:"), device)
 	return MPSImageSubtractFromID(rv)
+}
+
+// Deprecated: Use [NewMPSImageSubtractWithDevice] instead.
+//
+//go:fix inline
+func NewImageSubtractWithDevice(device metal.MTLDevice) MPSImageSubtract {
+	return NewMPSImageSubtractWithDevice(device)
 }

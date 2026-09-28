@@ -85,6 +85,8 @@ func (nc NSPropertyDescriptionClass) Alloc() NSPropertyDescription {
 // # Accessing Features of a Property
 //
 //   - [NSPropertyDescription.Entity]: The entity description of the receiver.
+//   - [NSPropertyDescription.IsIndexed]: A Boolean value that indicates whether the receiver should be indexed for searching.
+//   - [NSPropertyDescription.SetIndexed]
 //   - [NSPropertyDescription.IsOptional]: A Boolean value that indicates whether the receiver is optional.
 //   - [NSPropertyDescription.SetOptional]
 //   - [NSPropertyDescription.IsTransient]: A Boolean value that indicates whether the receiver is transient.
@@ -112,6 +114,8 @@ func (nc NSPropertyDescriptionClass) Alloc() NSPropertyDescription {
 //
 //   - [NSPropertyDescription.IsIndexedBySpotlight]: A Boolean value that indicates whether Core Data adds the property’s value to the Core Spotlight index.
 //   - [NSPropertyDescription.SetIndexedBySpotlight]
+//   - [NSPropertyDescription.IsStoredInExternalRecord]: A Boolean value that indicates whether to write the property’s data in an external record file that corresponds to the managed object.
+//   - [NSPropertyDescription.SetStoredInExternalRecord]
 //
 // See: https://developer.apple.com/documentation/CoreData/NSPropertyDescription
 type NSPropertyDescription struct {
@@ -133,6 +137,8 @@ func NSPropertyDescriptionFromID(id objc.ID) NSPropertyDescription {
 // # Accessing Features of a Property
 //
 //   - [INSPropertyDescription.Entity]: The entity description of the receiver.
+//   - [INSPropertyDescription.IsIndexed]: A Boolean value that indicates whether the receiver should be indexed for searching.
+//   - [INSPropertyDescription.SetIndexed]
 //   - [INSPropertyDescription.IsOptional]: A Boolean value that indicates whether the receiver is optional.
 //   - [INSPropertyDescription.SetOptional]
 //   - [INSPropertyDescription.IsTransient]: A Boolean value that indicates whether the receiver is transient.
@@ -160,6 +166,8 @@ func NSPropertyDescriptionFromID(id objc.ID) NSPropertyDescription {
 //
 //   - [INSPropertyDescription.IsIndexedBySpotlight]: A Boolean value that indicates whether Core Data adds the property’s value to the Core Spotlight index.
 //   - [INSPropertyDescription.SetIndexedBySpotlight]
+//   - [INSPropertyDescription.IsStoredInExternalRecord]: A Boolean value that indicates whether to write the property’s data in an external record file that corresponds to the managed object.
+//   - [INSPropertyDescription.SetStoredInExternalRecord]
 //
 // See: https://developer.apple.com/documentation/CoreData/NSPropertyDescription
 type INSPropertyDescription interface {
@@ -169,6 +177,9 @@ type INSPropertyDescription interface {
 
 	// The entity description of the receiver.
 	Entity() INSEntityDescription
+	// A Boolean value that indicates whether the receiver should be indexed for searching.
+	IsIndexed() bool
+	SetIndexed(value bool)
 	// A Boolean value that indicates whether the receiver is optional.
 	IsOptional() bool
 	SetOptional(value bool)
@@ -207,6 +218,9 @@ type INSPropertyDescription interface {
 	// A Boolean value that indicates whether Core Data adds the property’s value to the Core Spotlight index.
 	IsIndexedBySpotlight() bool
 	SetIndexedBySpotlight(value bool)
+	// A Boolean value that indicates whether to write the property’s data in an external record file that corresponds to the managed object.
+	IsStoredInExternalRecord() bool
+	SetStoredInExternalRecord(value bool)
 
 	EncodeWithCoder(coder foundation.INSCoder)
 }
@@ -228,6 +242,13 @@ func NewNSPropertyDescription() NSPropertyDescription {
 	class := getNSPropertyDescriptionClass()
 	rv := objc.Send[NSPropertyDescription](objc.ID(class.class), objc.Sel("new"))
 	return rv
+}
+
+// Deprecated: Use [NewNSPropertyDescription] instead.
+//
+//go:fix inline
+func NewPropertyDescription() NSPropertyDescription {
+	return NewNSPropertyDescription()
 }
 
 // Sets the validation predicates and warnings of the receiver.
@@ -266,6 +287,29 @@ func (p NSPropertyDescription) EncodeWithCoder(coder foundation.INSCoder) {
 func (p NSPropertyDescription) Entity() INSEntityDescription {
 	rv := objc.Send[objc.ID](p.ID, objc.Sel("entity"))
 	return NSEntityDescriptionFromID(objc.ID(rv))
+}
+
+// A Boolean value that indicates whether the receiver should be indexed for
+// searching.
+//
+// # Discussion
+//
+// true if the receiver should be indexed for searching, otherwise false.
+// Object stores can optionally use this information upon store creation for
+// operations such as defining indexes.
+//
+// # Special Considerations
+//
+// Setting this property raises an exception if the receiver’s model has
+// been used by an object graph manager.
+//
+// See: https://developer.apple.com/documentation/CoreData/NSPropertyDescription/isIndexed
+func (p NSPropertyDescription) IsIndexed() bool {
+	rv := objc.Send[bool](p.ID, objc.Sel("isIndexed"))
+	return rv
+}
+func (p NSPropertyDescription) SetIndexed(value bool) {
+	objc.Send[struct{}](p.ID, objc.Sel("setIndexed:"), value)
 }
 
 // A Boolean value that indicates whether the receiver is optional.
@@ -446,4 +490,28 @@ func (p NSPropertyDescription) IsIndexedBySpotlight() bool {
 }
 func (p NSPropertyDescription) SetIndexedBySpotlight(value bool) {
 	objc.Send[struct{}](p.ID, objc.Sel("setIndexedBySpotlight:"), value)
+}
+
+// A Boolean value that indicates whether to write the property’s data in an
+// external record file that corresponds to the managed object.
+//
+// # Discussion
+//
+// true if the property data should be written out in an external record file
+// corresponding to the managed object, otherwise false. For additional
+// information, see [Core Data Spotlight Integration Programming Guide].
+//
+// # Special Considerations
+//
+// This property has no effect on iOS.
+//
+// See: https://developer.apple.com/documentation/CoreData/NSPropertyDescription/isStoredInExternalRecord
+//
+// [Core Data Spotlight Integration Programming Guide]: https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/SpotlightCoreData/Introduction/introSpotlightCoreData.html#//apple_ref/doc/uid/TP40008065
+func (p NSPropertyDescription) IsStoredInExternalRecord() bool {
+	rv := objc.Send[bool](p.ID, objc.Sel("isStoredInExternalRecord"))
+	return rv
+}
+func (p NSPropertyDescription) SetStoredInExternalRecord(value bool) {
+	objc.Send[struct{}](p.ID, objc.Sel("setStoredInExternalRecord:"), value)
 }

@@ -146,6 +146,13 @@ func NewIOBluetoothOBEXSession() IOBluetoothOBEXSession {
 	return rv
 }
 
+// Deprecated: Use [NewIOBluetoothOBEXSession] instead.
+//
+//go:fix inline
+func NewBluetoothOBEXSession() IOBluetoothOBEXSession {
+	return NewIOBluetoothOBEXSession()
+}
+
 // Initializes a Bluetooth-based OBEX Session using a Bluetooth device.
 //
 // inDevice: The bluetooth device on which to open the OBEXSession.
@@ -153,10 +160,17 @@ func NewIOBluetoothOBEXSession() IOBluetoothOBEXSession {
 // inChannelID: The RFCOMM channel ID to use when opening the connection.
 //
 // See: https://developer.apple.com/documentation/IOBluetooth/IOBluetoothOBEXSession/init(device:channelID:)
-func NewBluetoothOBEXSessionWithDeviceChannelID(inDevice IIOBluetoothDevice, inChannelID BluetoothRFCOMMChannelID) IOBluetoothOBEXSession {
+func NewIOBluetoothOBEXSessionWithDeviceChannelID(inDevice IIOBluetoothDevice, inChannelID BluetoothRFCOMMChannelID) IOBluetoothOBEXSession {
 	instance := getIOBluetoothOBEXSessionClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:channelID:"), inDevice, inChannelID)
 	return IOBluetoothOBEXSessionFromID(rv)
+}
+
+// Deprecated: Use [NewIOBluetoothOBEXSessionWithDeviceChannelID] instead.
+//
+//go:fix inline
+func NewBluetoothOBEXSessionWithDeviceChannelID(inDevice IIOBluetoothDevice, inChannelID BluetoothRFCOMMChannelID) IOBluetoothOBEXSession {
+	return NewIOBluetoothOBEXSessionWithDeviceChannelID(inDevice, inChannelID)
 }
 
 // Initializes a Bluetooth-based OBEX Session using an incoming RFCOMM
@@ -172,19 +186,33 @@ func NewBluetoothOBEXSessionWithDeviceChannelID(inDevice IIOBluetoothDevice, inC
 // you in the selector.
 //
 // See: https://developer.apple.com/documentation/IOBluetooth/IOBluetoothOBEXSession/init(incomingRFCOMMChannel:eventSelector:selectorTarget:refCon:)
-func NewBluetoothOBEXSessionWithIncomingRFCOMMChannelEventSelectorSelectorTargetRefCon(inChannel IIOBluetoothRFCOMMChannel, inEventSelector objc.SEL, inEventSelectorTarget objectivec.IObject, inUserRefCon uintptr) IOBluetoothOBEXSession {
+func NewIOBluetoothOBEXSessionWithIncomingRFCOMMChannelEventSelectorSelectorTargetRefCon(inChannel IIOBluetoothRFCOMMChannel, inEventSelector objc.SEL, inEventSelectorTarget objectivec.IObject, inUserRefCon uintptr) IOBluetoothOBEXSession {
 	instance := getIOBluetoothOBEXSessionClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithIncomingRFCOMMChannel:eventSelector:selectorTarget:refCon:"), inChannel, inEventSelector, inEventSelectorTarget, inUserRefCon)
 	return IOBluetoothOBEXSessionFromID(rv)
 }
 
+// Deprecated: Use [NewIOBluetoothOBEXSessionWithIncomingRFCOMMChannelEventSelectorSelectorTargetRefCon] instead.
+//
+//go:fix inline
+func NewBluetoothOBEXSessionWithIncomingRFCOMMChannelEventSelectorSelectorTargetRefCon(inChannel IIOBluetoothRFCOMMChannel, inEventSelector objc.SEL, inEventSelectorTarget objectivec.IObject, inUserRefCon uintptr) IOBluetoothOBEXSession {
+	return NewIOBluetoothOBEXSessionWithIncomingRFCOMMChannelEventSelectorSelectorTargetRefCon(inChannel, inEventSelector, inEventSelectorTarget, inUserRefCon)
+}
+
 // Initializes a Bluetooth-based OBEX Session using an SDP service record.
 //
 // See: https://developer.apple.com/documentation/IOBluetooth/IOBluetoothOBEXSession/init(sdpServiceRecord:)
-func NewBluetoothOBEXSessionWithSDPServiceRecord(inSDPServiceRecord IIOBluetoothSDPServiceRecord) IOBluetoothOBEXSession {
+func NewIOBluetoothOBEXSessionWithSDPServiceRecord(inSDPServiceRecord IIOBluetoothSDPServiceRecord) IOBluetoothOBEXSession {
 	instance := getIOBluetoothOBEXSessionClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithSDPServiceRecord:"), inSDPServiceRecord)
 	return IOBluetoothOBEXSessionFromID(rv)
+}
+
+// Deprecated: Use [NewIOBluetoothOBEXSessionWithSDPServiceRecord] instead.
+//
+//go:fix inline
+func NewBluetoothOBEXSessionWithSDPServiceRecord(inSDPServiceRecord IIOBluetoothSDPServiceRecord) IOBluetoothOBEXSession {
+	return NewIOBluetoothOBEXSessionWithSDPServiceRecord(inSDPServiceRecord)
 }
 
 // Initializes a Bluetooth-based OBEX Session using a Bluetooth device.

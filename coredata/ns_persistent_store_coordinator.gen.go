@@ -288,6 +288,13 @@ func NewNSPersistentStoreCoordinator() NSPersistentStoreCoordinator {
 	return rv
 }
 
+// Deprecated: Use [NewNSPersistentStoreCoordinator] instead.
+//
+//go:fix inline
+func NewPersistentStoreCoordinator() NSPersistentStoreCoordinator {
+	return NewNSPersistentStoreCoordinator()
+}
+
 // Creates a persistent store coordinator with the specified managed object
 // model.
 //
@@ -298,10 +305,17 @@ func NewNSPersistentStoreCoordinator() NSPersistentStoreCoordinator {
 // The receiver, initialized with `model`.
 //
 // See: https://developer.apple.com/documentation/CoreData/NSPersistentStoreCoordinator/init(managedObjectModel:)
-func NewPersistentStoreCoordinatorWithManagedObjectModel(model INSManagedObjectModel) NSPersistentStoreCoordinator {
+func NewNSPersistentStoreCoordinatorWithManagedObjectModel(model INSManagedObjectModel) NSPersistentStoreCoordinator {
 	instance := getNSPersistentStoreCoordinatorClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithManagedObjectModel:"), model)
 	return NSPersistentStoreCoordinatorFromID(rv)
+}
+
+// Deprecated: Use [NewNSPersistentStoreCoordinatorWithManagedObjectModel] instead.
+//
+//go:fix inline
+func NewPersistentStoreCoordinatorWithManagedObjectModel(model INSManagedObjectModel) NSPersistentStoreCoordinator {
+	return NewNSPersistentStoreCoordinatorWithManagedObjectModel(model)
 }
 
 // Creates a persistent store coordinator with the specified managed object
@@ -720,7 +734,7 @@ func (p NSPersistentStoreCoordinator) ManagedObjectIDForURIRepresentation(url fo
 // You can pass `nil` for `storeClass` to unregister the store type.
 //
 // See: https://developer.apple.com/documentation/CoreData/NSPersistentStoreCoordinator/registerStoreClass(_:forStoreType:)
-func (_NSPersistentStoreCoordinatorClass NSPersistentStoreCoordinatorClass) RegisterStoreClassForStoreType(storeClass objectivec.Class, storeType string) {
+func (_NSPersistentStoreCoordinatorClass NSPersistentStoreCoordinatorClass) RegisterStoreClassForStoreType(storeClass objc.Class, storeType string) {
 	objc.Send[objc.ID](objc.ID(_NSPersistentStoreCoordinatorClass.class), objc.Sel("registerStoreClass:forStoreType:"), storeClass, objc.String(storeType))
 }
 

@@ -170,18 +170,39 @@ func NewMPSMatrixMultiplication() MPSMatrixMultiplication {
 	return rv
 }
 
+// Deprecated: Use [NewMPSMatrixMultiplication] instead.
+//
+//go:fix inline
+func NewMatrixMultiplication() MPSMatrixMultiplication {
+	return NewMPSMatrixMultiplication()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
-func NewMatrixMultiplicationWithCoder(aDecoder foundation.INSCoder) MPSMatrixMultiplication {
+func NewMPSMatrixMultiplicationWithCoder(aDecoder foundation.INSCoder) MPSMatrixMultiplication {
 	instance := getMPSMatrixMultiplicationClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), aDecoder)
 	return MPSMatrixMultiplicationFromID(rv)
 }
 
+// Deprecated: Use [NewMPSMatrixMultiplicationWithCoder] instead.
+//
+//go:fix inline
+func NewMatrixMultiplicationWithCoder(aDecoder foundation.INSCoder) MPSMatrixMultiplication {
+	return NewMPSMatrixMultiplicationWithCoder(aDecoder)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:device:)
-func NewMatrixMultiplicationWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSMatrixMultiplication {
+func NewMPSMatrixMultiplicationWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSMatrixMultiplication {
 	instance := getMPSMatrixMultiplicationClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:device:"), aDecoder, device)
 	return MPSMatrixMultiplicationFromID(rv)
+}
+
+// Deprecated: Use [NewMPSMatrixMultiplicationWithCoderDevice] instead.
+//
+//go:fix inline
+func NewMatrixMultiplicationWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSMatrixMultiplication {
+	return NewMPSMatrixMultiplicationWithCoderDevice(aDecoder, device)
 }
 
 // Initializes a new kernel object.
@@ -199,17 +220,31 @@ func NewMatrixMultiplicationWithCoderDevice(aDecoder foundation.INSCoder, device
 // supported.
 //
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(device:)
-func NewMatrixMultiplicationWithDevice(device metal.MTLDevice) MPSMatrixMultiplication {
+func NewMPSMatrixMultiplicationWithDevice(device metal.MTLDevice) MPSMatrixMultiplication {
 	instance := getMPSMatrixMultiplicationClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:"), device)
 	return MPSMatrixMultiplicationFromID(rv)
 }
 
+// Deprecated: Use [NewMPSMatrixMultiplicationWithDevice] instead.
+//
+//go:fix inline
+func NewMatrixMultiplicationWithDevice(device metal.MTLDevice) MPSMatrixMultiplication {
+	return NewMPSMatrixMultiplicationWithDevice(device)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSMatrixMultiplication/init(device:resultRows:resultColumns:interiorColumns:)
-func NewMatrixMultiplicationWithDeviceResultRowsResultColumnsInteriorColumns(device metal.MTLDevice, resultRows uint, resultColumns uint, interiorColumns uint) MPSMatrixMultiplication {
+func NewMPSMatrixMultiplicationWithDeviceResultRowsResultColumnsInteriorColumns(device metal.MTLDevice, resultRows uint, resultColumns uint, interiorColumns uint) MPSMatrixMultiplication {
 	instance := getMPSMatrixMultiplicationClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:resultRows:resultColumns:interiorColumns:"), device, resultRows, resultColumns, interiorColumns)
 	return MPSMatrixMultiplicationFromID(rv)
+}
+
+// Deprecated: Use [NewMPSMatrixMultiplicationWithDeviceResultRowsResultColumnsInteriorColumns] instead.
+//
+//go:fix inline
+func NewMatrixMultiplicationWithDeviceResultRowsResultColumnsInteriorColumns(device metal.MTLDevice, resultRows uint, resultColumns uint, interiorColumns uint) MPSMatrixMultiplication {
+	return NewMPSMatrixMultiplicationWithDeviceResultRowsResultColumnsInteriorColumns(device, resultRows, resultColumns, interiorColumns)
 }
 
 // Initializes a matrix multiplication kernel.
@@ -246,10 +281,17 @@ func NewMatrixMultiplicationWithDeviceResultRowsResultColumnsInteriorColumns(dev
 // A valid [MPSMatrixMultiplication] object or `nil`, if failure.
 //
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSMatrixMultiplication/init(device:transposeLeft:transposeRight:resultRows:resultColumns:interiorColumns:alpha:beta:)
-func NewMatrixMultiplicationWithDeviceTransposeLeftTransposeRightResultRowsResultColumnsInteriorColumnsAlphaBeta(device metal.MTLDevice, transposeLeft bool, transposeRight bool, resultRows uint, resultColumns uint, interiorColumns uint, alpha float64, beta float64) MPSMatrixMultiplication {
+func NewMPSMatrixMultiplicationWithDeviceTransposeLeftTransposeRightResultRowsResultColumnsInteriorColumnsAlphaBeta(device metal.MTLDevice, transposeLeft bool, transposeRight bool, resultRows uint, resultColumns uint, interiorColumns uint, alpha float64, beta float64) MPSMatrixMultiplication {
 	instance := getMPSMatrixMultiplicationClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:transposeLeft:transposeRight:resultRows:resultColumns:interiorColumns:alpha:beta:"), device, transposeLeft, transposeRight, resultRows, resultColumns, interiorColumns, alpha, beta)
 	return MPSMatrixMultiplicationFromID(rv)
+}
+
+// Deprecated: Use [NewMPSMatrixMultiplicationWithDeviceTransposeLeftTransposeRightResultRowsResultColumnsInteriorColumnsAlphaBeta] instead.
+//
+//go:fix inline
+func NewMatrixMultiplicationWithDeviceTransposeLeftTransposeRightResultRowsResultColumnsInteriorColumnsAlphaBeta(device metal.MTLDevice, transposeLeft bool, transposeRight bool, resultRows uint, resultColumns uint, interiorColumns uint, alpha float64, beta float64) MPSMatrixMultiplication {
+	return NewMPSMatrixMultiplicationWithDeviceTransposeLeftTransposeRightResultRowsResultColumnsInteriorColumnsAlphaBeta(device, transposeLeft, transposeRight, resultRows, resultColumns, interiorColumns, alpha, beta)
 }
 
 // Initializes a matrix multiplication kernel.

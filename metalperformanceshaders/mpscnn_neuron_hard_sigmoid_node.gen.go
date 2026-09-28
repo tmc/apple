@@ -99,24 +99,52 @@ func NewMPSCNNNeuronHardSigmoidNode() MPSCNNNeuronHardSigmoidNode {
 	return rv
 }
 
+// Deprecated: Use [NewMPSCNNNeuronHardSigmoidNode] instead.
+//
+//go:fix inline
+func NewCNNNeuronHardSigmoidNode() MPSCNNNeuronHardSigmoidNode {
+	return NewMPSCNNNeuronHardSigmoidNode()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNNeuronHardSigmoidNode/init(source:)
-func NewCNNNeuronHardSigmoidNodeWithSource(sourceNode IMPSNNImageNode) MPSCNNNeuronHardSigmoidNode {
+func NewMPSCNNNeuronHardSigmoidNodeWithSource(sourceNode IMPSNNImageNode) MPSCNNNeuronHardSigmoidNode {
 	instance := getMPSCNNNeuronHardSigmoidNodeClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithSource:"), sourceNode)
 	return MPSCNNNeuronHardSigmoidNodeFromID(rv)
 }
 
+// Deprecated: Use [NewMPSCNNNeuronHardSigmoidNodeWithSource] instead.
+//
+//go:fix inline
+func NewCNNNeuronHardSigmoidNodeWithSource(sourceNode IMPSNNImageNode) MPSCNNNeuronHardSigmoidNode {
+	return NewMPSCNNNeuronHardSigmoidNodeWithSource(sourceNode)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNNeuronHardSigmoidNode/init(source:a:b:)
-func NewCNNNeuronHardSigmoidNodeWithSourceAB(sourceNode IMPSNNImageNode, a float32, b float32) MPSCNNNeuronHardSigmoidNode {
+func NewMPSCNNNeuronHardSigmoidNodeWithSourceAB(sourceNode IMPSNNImageNode, a float32, b float32) MPSCNNNeuronHardSigmoidNode {
 	instance := getMPSCNNNeuronHardSigmoidNodeClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithSource:a:b:"), sourceNode, a, b)
 	return MPSCNNNeuronHardSigmoidNodeFromID(rv)
 }
 
+// Deprecated: Use [NewMPSCNNNeuronHardSigmoidNodeWithSourceAB] instead.
+//
+//go:fix inline
+func NewCNNNeuronHardSigmoidNodeWithSourceAB(sourceNode IMPSNNImageNode, a float32, b float32) MPSCNNNeuronHardSigmoidNode {
+	return NewMPSCNNNeuronHardSigmoidNodeWithSourceAB(sourceNode, a, b)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNNeuronNode/init(source:descriptor:)
-func NewCNNNeuronHardSigmoidNodeWithSourceDescriptor(sourceNode IMPSNNImageNode, descriptor IMPSNNNeuronDescriptor) MPSCNNNeuronHardSigmoidNode {
+func NewMPSCNNNeuronHardSigmoidNodeWithSourceDescriptor(sourceNode IMPSNNImageNode, descriptor IMPSNNNeuronDescriptor) MPSCNNNeuronHardSigmoidNode {
 	rv := objc.Send[objc.ID](objc.ID(getMPSCNNNeuronHardSigmoidNodeClass().class), objc.Sel("nodeWithSource:descriptor:"), sourceNode, descriptor)
 	return MPSCNNNeuronHardSigmoidNodeFromID(rv)
+}
+
+// Deprecated: Use [NewMPSCNNNeuronHardSigmoidNodeWithSourceDescriptor] instead.
+//
+//go:fix inline
+func NewCNNNeuronHardSigmoidNodeWithSourceDescriptor(sourceNode IMPSNNImageNode, descriptor IMPSNNNeuronDescriptor) MPSCNNNeuronHardSigmoidNode {
+	return NewMPSCNNNeuronHardSigmoidNodeWithSourceDescriptor(sourceNode, descriptor)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNNeuronHardSigmoidNode/init(source:a:b:)

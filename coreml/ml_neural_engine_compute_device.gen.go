@@ -99,6 +99,13 @@ func NewMLNeuralEngineComputeDevice() MLNeuralEngineComputeDevice {
 	return rv
 }
 
+// Deprecated: Use [NewMLNeuralEngineComputeDevice] instead.
+//
+//go:fix inline
+func NewNeuralEngineComputeDevice() MLNeuralEngineComputeDevice {
+	return NewMLNeuralEngineComputeDevice()
+}
+
 // The total number of cores in the Neural Engine.
 //
 // See: https://developer.apple.com/documentation/CoreML/MLNeuralEngineComputeDevice/totalCoreCount

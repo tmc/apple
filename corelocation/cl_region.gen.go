@@ -49,10 +49,9 @@ func (cc CLRegionClass) Alloc() CLRegion {
 //
 // This is an abstract base class. Instantiate one of the provided subclasses
 // that define specific types of regions. After you create a region, register
-// it with a [CLLocationManager] object with the
-// [CLLocationManager.StartMonitoringForRegion] method. The location manager
-// generates appropriate events whenever the user crosses the boundaries of
-// the region.
+// it with a [CLLocationManager] object with the [startMonitoring(for:)]
+// method. The location manager generates appropriate events whenever the user
+// crosses the boundaries of the region.
 //
 // # Getting the region identifier
 //
@@ -65,11 +64,18 @@ func (cc CLRegionClass) Alloc() CLRegion {
 //   - [CLRegion.NotifyOnExit]: A Boolean indicating that notifications are generated upon exit from the region.
 //   - [CLRegion.SetNotifyOnExit]
 //
+// # Deprecated
+//
+//   - [CLRegion.Center]: The center point of the region.
+//   - [CLRegion.Radius]: The radius (measured in meters) that defines the region’s outer boundary.
+//
 // # Initializers
 //
 //   - [CLRegion.InitWithCoder]
 //
 // See: https://developer.apple.com/documentation/CoreLocation/CLRegion
+//
+// [startMonitoring(for:)]: https://developer.apple.com/documentation/CoreLocation/CLLocationManager/startMonitoring(for:)
 type CLRegion struct {
 	objectivec.Object
 }
@@ -97,6 +103,11 @@ func CLRegionFromID(id objc.ID) CLRegion {
 //   - [ICLRegion.NotifyOnExit]: A Boolean indicating that notifications are generated upon exit from the region.
 //   - [ICLRegion.SetNotifyOnExit]
 //
+// # Deprecated
+//
+//   - [ICLRegion.Center]: The center point of the region.
+//   - [ICLRegion.Radius]: The radius (measured in meters) that defines the region’s outer boundary.
+//
 // # Initializers
 //
 //   - [ICLRegion.InitWithCoder]
@@ -118,6 +129,13 @@ type ICLRegion interface {
 	// A Boolean indicating that notifications are generated upon exit from the region.
 	NotifyOnExit() bool
 	SetNotifyOnExit(value bool)
+
+	// Topic: Deprecated
+
+	// The center point of the region.
+	Center() CLLocationCoordinate2D
+	// The radius (measured in meters) that defines the region’s outer boundary.
+	Radius() CLLocationDistance
 
 	// Topic: Initializers
 
@@ -145,11 +163,58 @@ func NewCLRegion() CLRegion {
 	return rv
 }
 
+// Deprecated: Use [NewCLRegion] instead.
+//
+//go:fix inline
+func NewRegion() CLRegion {
+	return NewCLRegion()
+}
+
+// Initializes and returns a region object defining a circular area.
+//
+// center: The center point of the region.
+//
+// radius: The distance (measured in meters) from the center point that marks the
+// boundary of the region.
+//
+// identifier: A unique identifier to associate with the region object. You use this
+// identifier to differentiate regions within your application. This value
+// must not be `nil`.
+//
+// # Return Value
+//
+// An initialized region object.
+//
+// # Discussion
+//
+// In iOS, use a [CLCircularRegion] object to manage geographic regions.
+//
+// See: https://developer.apple.com/documentation/CoreLocation/CLRegion/init(circularRegionWithCenter:radius:identifier:)
+func NewCLRegionCircularRegionWithCenterRadiusIdentifier(center CLLocationCoordinate2D, radius CLLocationDistance, identifier string) CLRegion {
+	instance := getCLRegionClass().Alloc()
+	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initCircularRegionWithCenter:radius:identifier:"), center, radius, objc.String(identifier))
+	return CLRegionFromID(rv)
+}
+
+// Deprecated: Use [NewCLRegionCircularRegionWithCenterRadiusIdentifier] instead.
+//
+//go:fix inline
+func NewRegionCircularRegionWithCenterRadiusIdentifier(center CLLocationCoordinate2D, radius CLLocationDistance, identifier string) CLRegion {
+	return NewCLRegionCircularRegionWithCenterRadiusIdentifier(center, radius, identifier)
+}
+
 // See: https://developer.apple.com/documentation/CoreLocation/CLRegion/init(coder:)
-func NewRegionWithCoder(coder foundation.INSCoder) CLRegion {
+func NewCLRegionWithCoder(coder foundation.INSCoder) CLRegion {
 	instance := getCLRegionClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return CLRegionFromID(rv)
+}
+
+// Deprecated: Use [NewCLRegionWithCoder] instead.
+//
+//go:fix inline
+func NewRegionWithCoder(coder foundation.INSCoder) CLRegion {
+	return NewCLRegionWithCoder(coder)
 }
 
 // See: https://developer.apple.com/documentation/CoreLocation/CLRegion/init(coder:)
@@ -221,4 +286,28 @@ func (r CLRegion) NotifyOnExit() bool {
 }
 func (r CLRegion) SetNotifyOnExit(value bool) {
 	objc.Send[struct{}](r.ID, objc.Sel("setNotifyOnExit:"), value)
+}
+
+// The center point of the region.
+//
+// # Discussion
+//
+// In iOS, use a [CLCircularRegion] object to manage geographic regions.
+//
+// See: https://developer.apple.com/documentation/CoreLocation/CLRegion/center
+func (r CLRegion) Center() CLLocationCoordinate2D {
+	rv := objc.Send[CLLocationCoordinate2D](r.ID, objc.Sel("center"))
+	return CLLocationCoordinate2D(rv)
+}
+
+// The radius (measured in meters) that defines the region’s outer boundary.
+//
+// # Discussion
+//
+// In iOS, use a [CLCircularRegion] object to manage geographic regions.
+//
+// See: https://developer.apple.com/documentation/CoreLocation/CLRegion/radius
+func (r CLRegion) Radius() CLLocationDistance {
+	rv := objc.Send[CLLocationDistance](r.ID, objc.Sel("radius"))
+	return CLLocationDistance(rv)
 }

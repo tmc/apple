@@ -135,6 +135,13 @@ func NewMLComputePlan() MLComputePlan {
 	return rv
 }
 
+// Deprecated: Use [NewMLComputePlan] instead.
+//
+//go:fix inline
+func NewComputePlan() MLComputePlan {
+	return NewMLComputePlan()
+}
+
 // Returns The anticipated compute devices that would be used for executing an
 // ML Program operation.
 //

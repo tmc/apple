@@ -194,6 +194,13 @@ func NewIOBluetoothL2CAPChannel() IOBluetoothL2CAPChannel {
 	return rv
 }
 
+// Deprecated: Use [NewIOBluetoothL2CAPChannel] instead.
+//
+//go:fix inline
+func NewBluetoothL2CAPChannel() IOBluetoothL2CAPChannel {
+	return NewIOBluetoothL2CAPChannel()
+}
+
 // Initiates the close process on an open L2CAP channel.
 //
 // # Return Value

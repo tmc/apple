@@ -101,6 +101,13 @@ func NewMTLRasterizationRateSampleArray() MTLRasterizationRateSampleArray {
 	return rv
 }
 
+// Deprecated: Use [NewMTLRasterizationRateSampleArray] instead.
+//
+//go:fix inline
+func NewRasterizationRateSampleArray() MTLRasterizationRateSampleArray {
+	return NewMTLRasterizationRateSampleArray()
+}
+
 // Retrieves the sample value at the specified index.
 //
 // index: The index of the element to retrieve.

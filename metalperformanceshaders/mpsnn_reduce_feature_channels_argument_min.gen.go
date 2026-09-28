@@ -88,23 +88,51 @@ func NewMPSNNReduceFeatureChannelsArgumentMin() MPSNNReduceFeatureChannelsArgume
 	return rv
 }
 
+// Deprecated: Use [NewMPSNNReduceFeatureChannelsArgumentMin] instead.
+//
+//go:fix inline
+func NewReduceFeatureChannelsArgumentMin() MPSNNReduceFeatureChannelsArgumentMin {
+	return NewMPSNNReduceFeatureChannelsArgumentMin()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
-func NewReduceFeatureChannelsArgumentMinWithCoder(aDecoder foundation.INSCoder) MPSNNReduceFeatureChannelsArgumentMin {
+func NewMPSNNReduceFeatureChannelsArgumentMinWithCoder(aDecoder foundation.INSCoder) MPSNNReduceFeatureChannelsArgumentMin {
 	instance := getMPSNNReduceFeatureChannelsArgumentMinClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), aDecoder)
 	return MPSNNReduceFeatureChannelsArgumentMinFromID(rv)
 }
 
+// Deprecated: Use [NewMPSNNReduceFeatureChannelsArgumentMinWithCoder] instead.
+//
+//go:fix inline
+func NewReduceFeatureChannelsArgumentMinWithCoder(aDecoder foundation.INSCoder) MPSNNReduceFeatureChannelsArgumentMin {
+	return NewMPSNNReduceFeatureChannelsArgumentMinWithCoder(aDecoder)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNReduceFeatureChannelsArgumentMin/init(coder:device:)
-func NewReduceFeatureChannelsArgumentMinWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSNNReduceFeatureChannelsArgumentMin {
+func NewMPSNNReduceFeatureChannelsArgumentMinWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSNNReduceFeatureChannelsArgumentMin {
 	instance := getMPSNNReduceFeatureChannelsArgumentMinClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:device:"), aDecoder, device)
 	return MPSNNReduceFeatureChannelsArgumentMinFromID(rv)
 }
 
+// Deprecated: Use [NewMPSNNReduceFeatureChannelsArgumentMinWithCoderDevice] instead.
+//
+//go:fix inline
+func NewReduceFeatureChannelsArgumentMinWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSNNReduceFeatureChannelsArgumentMin {
+	return NewMPSNNReduceFeatureChannelsArgumentMinWithCoderDevice(aDecoder, device)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNReduceFeatureChannelsArgumentMin/init(device:)
-func NewReduceFeatureChannelsArgumentMinWithDevice(device metal.MTLDevice) MPSNNReduceFeatureChannelsArgumentMin {
+func NewMPSNNReduceFeatureChannelsArgumentMinWithDevice(device metal.MTLDevice) MPSNNReduceFeatureChannelsArgumentMin {
 	instance := getMPSNNReduceFeatureChannelsArgumentMinClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:"), device)
 	return MPSNNReduceFeatureChannelsArgumentMinFromID(rv)
+}
+
+// Deprecated: Use [NewMPSNNReduceFeatureChannelsArgumentMinWithDevice] instead.
+//
+//go:fix inline
+func NewReduceFeatureChannelsArgumentMinWithDevice(device metal.MTLDevice) MPSNNReduceFeatureChannelsArgumentMin {
+	return NewMPSNNReduceFeatureChannelsArgumentMinWithDevice(device)
 }

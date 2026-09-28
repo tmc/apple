@@ -95,11 +95,25 @@ func NewMPSNNReductionFeatureChannelsSumNode() MPSNNReductionFeatureChannelsSumN
 	return rv
 }
 
+// Deprecated: Use [NewMPSNNReductionFeatureChannelsSumNode] instead.
+//
+//go:fix inline
+func NewReductionFeatureChannelsSumNode() MPSNNReductionFeatureChannelsSumNode {
+	return NewMPSNNReductionFeatureChannelsSumNode()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNUnaryReductionNode/init(source:)
-func NewReductionFeatureChannelsSumNodeWithSource(sourceNode IMPSNNImageNode) MPSNNReductionFeatureChannelsSumNode {
+func NewMPSNNReductionFeatureChannelsSumNodeWithSource(sourceNode IMPSNNImageNode) MPSNNReductionFeatureChannelsSumNode {
 	instance := getMPSNNReductionFeatureChannelsSumNodeClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithSource:"), sourceNode)
 	return MPSNNReductionFeatureChannelsSumNodeFromID(rv)
+}
+
+// Deprecated: Use [NewMPSNNReductionFeatureChannelsSumNodeWithSource] instead.
+//
+//go:fix inline
+func NewReductionFeatureChannelsSumNodeWithSource(sourceNode IMPSNNImageNode) MPSNNReductionFeatureChannelsSumNode {
+	return NewMPSNNReductionFeatureChannelsSumNodeWithSource(sourceNode)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNReductionFeatureChannelsSumNode/weight

@@ -100,6 +100,13 @@ func NewMTLResourceStatePassDescriptor() MTLResourceStatePassDescriptor {
 	return rv
 }
 
+// Deprecated: Use [NewMTLResourceStatePassDescriptor] instead.
+//
+//go:fix inline
+func NewResourceStatePassDescriptor() MTLResourceStatePassDescriptor {
+	return NewMTLResourceStatePassDescriptor()
+}
+
 // Creates a new resource state pass descriptor.
 //
 // # Return Value

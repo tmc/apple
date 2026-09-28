@@ -88,12 +88,12 @@ type ICIRenderInfo interface {
 	// Topic: Instance Properties
 
 	// The amount of time a render spent executing kernels.
-	KernelExecutionTime() foundation.NSTimeInterval
+	KernelExecutionTime() foundation.TimeInterval
 	// The number of passes the render took.
 	PassCount() int
 	// The number of pixels the render produced executing kernels.
 	PixelsProcessed() int
-	KernelCompileTime() foundation.NSTimeInterval
+	KernelCompileTime() foundation.TimeInterval
 }
 
 // Init initializes the instance.
@@ -115,12 +115,19 @@ func NewCIRenderInfo() CIRenderInfo {
 	return rv
 }
 
+// Deprecated: Use [NewCIRenderInfo] instead.
+//
+//go:fix inline
+func NewRenderInfo() CIRenderInfo {
+	return NewCIRenderInfo()
+}
+
 // The amount of time a render spent executing kernels.
 //
 // See: https://developer.apple.com/documentation/CoreImage/CIRenderInfo/kernelExecutionTime
-func (r CIRenderInfo) KernelExecutionTime() foundation.NSTimeInterval {
+func (r CIRenderInfo) KernelExecutionTime() foundation.TimeInterval {
 	rv := objc.Send[foundation.NSTimeInterval](r.ID, objc.Sel("kernelExecutionTime"))
-	return foundation.NSTimeInterval(rv)
+	return foundation.TimeInterval(rv)
 }
 
 // The number of passes the render took.
@@ -140,7 +147,7 @@ func (r CIRenderInfo) PixelsProcessed() int {
 }
 
 // See: https://developer.apple.com/documentation/CoreImage/CIRenderInfo/kernelCompileTime
-func (r CIRenderInfo) KernelCompileTime() foundation.NSTimeInterval {
+func (r CIRenderInfo) KernelCompileTime() foundation.TimeInterval {
 	rv := objc.Send[foundation.NSTimeInterval](r.ID, objc.Sel("kernelCompileTime"))
-	return foundation.NSTimeInterval(rv)
+	return foundation.TimeInterval(rv)
 }

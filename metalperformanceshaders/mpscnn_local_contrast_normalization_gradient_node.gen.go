@@ -147,11 +147,25 @@ func NewMPSCNNLocalContrastNormalizationGradientNode() MPSCNNLocalContrastNormal
 	return rv
 }
 
+// Deprecated: Use [NewMPSCNNLocalContrastNormalizationGradientNode] instead.
+//
+//go:fix inline
+func NewCNNLocalContrastNormalizationGradientNode() MPSCNNLocalContrastNormalizationGradientNode {
+	return NewMPSCNNLocalContrastNormalizationGradientNode()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNLocalContrastNormalizationGradientNode/init(sourceGradient:sourceImage:gradientState:kernelWidth:kernelHeight:)
-func NewCNNLocalContrastNormalizationGradientNodeWithSourceGradientSourceImageGradientStateKernelWidthKernelHeight(sourceGradient IMPSNNImageNode, sourceImage IMPSNNImageNode, gradientState IMPSNNGradientStateNode, kernelWidth uint, kernelHeight uint) MPSCNNLocalContrastNormalizationGradientNode {
+func NewMPSCNNLocalContrastNormalizationGradientNodeWithSourceGradientSourceImageGradientStateKernelWidthKernelHeight(sourceGradient IMPSNNImageNode, sourceImage IMPSNNImageNode, gradientState IMPSNNGradientStateNode, kernelWidth uint, kernelHeight uint) MPSCNNLocalContrastNormalizationGradientNode {
 	instance := getMPSCNNLocalContrastNormalizationGradientNodeClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithSourceGradient:sourceImage:gradientState:kernelWidth:kernelHeight:"), sourceGradient, sourceImage, gradientState, kernelWidth, kernelHeight)
 	return MPSCNNLocalContrastNormalizationGradientNodeFromID(rv)
+}
+
+// Deprecated: Use [NewMPSCNNLocalContrastNormalizationGradientNodeWithSourceGradientSourceImageGradientStateKernelWidthKernelHeight] instead.
+//
+//go:fix inline
+func NewCNNLocalContrastNormalizationGradientNodeWithSourceGradientSourceImageGradientStateKernelWidthKernelHeight(sourceGradient IMPSNNImageNode, sourceImage IMPSNNImageNode, gradientState IMPSNNGradientStateNode, kernelWidth uint, kernelHeight uint) MPSCNNLocalContrastNormalizationGradientNode {
+	return NewMPSCNNLocalContrastNormalizationGradientNodeWithSourceGradientSourceImageGradientStateKernelWidthKernelHeight(sourceGradient, sourceImage, gradientState, kernelWidth, kernelHeight)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNLocalContrastNormalizationGradientNode/init(sourceGradient:sourceImage:gradientState:kernelWidth:kernelHeight:)

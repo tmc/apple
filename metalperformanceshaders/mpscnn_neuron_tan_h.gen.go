@@ -92,30 +92,91 @@ func NewMPSCNNNeuronTanH() MPSCNNNeuronTanH {
 	return rv
 }
 
+// Deprecated: Use [NewMPSCNNNeuronTanH] instead.
+//
+//go:fix inline
+func NewCNNNeuronTanH() MPSCNNNeuronTanH {
+	return NewMPSCNNNeuronTanH()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
-func NewCNNNeuronTanHWithCoder(aDecoder foundation.INSCoder) MPSCNNNeuronTanH {
+func NewMPSCNNNeuronTanHWithCoder(aDecoder foundation.INSCoder) MPSCNNNeuronTanH {
 	instance := getMPSCNNNeuronTanHClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), aDecoder)
 	return MPSCNNNeuronTanHFromID(rv)
 }
 
+// Deprecated: Use [NewMPSCNNNeuronTanHWithCoder] instead.
+//
+//go:fix inline
+func NewCNNNeuronTanHWithCoder(aDecoder foundation.INSCoder) MPSCNNNeuronTanH {
+	return NewMPSCNNNeuronTanHWithCoder(aDecoder)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNNeuron/init(coder:device:)
-func NewCNNNeuronTanHWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNNeuronTanH {
+func NewMPSCNNNeuronTanHWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNNeuronTanH {
 	instance := getMPSCNNNeuronTanHClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:device:"), aDecoder, device)
 	return MPSCNNNeuronTanHFromID(rv)
 }
 
+// Deprecated: Use [NewMPSCNNNeuronTanHWithCoderDevice] instead.
+//
+//go:fix inline
+func NewCNNNeuronTanHWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNNeuronTanH {
+	return NewMPSCNNNeuronTanHWithCoderDevice(aDecoder, device)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNKernel/init(device:)
-func NewCNNNeuronTanHWithDevice(device metal.MTLDevice) MPSCNNNeuronTanH {
+func NewMPSCNNNeuronTanHWithDevice(device metal.MTLDevice) MPSCNNNeuronTanH {
 	instance := getMPSCNNNeuronTanHClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:"), device)
 	return MPSCNNNeuronTanHFromID(rv)
 }
 
+// Deprecated: Use [NewMPSCNNNeuronTanHWithDevice] instead.
+//
+//go:fix inline
+func NewCNNNeuronTanHWithDevice(device metal.MTLDevice) MPSCNNNeuronTanH {
+	return NewMPSCNNNeuronTanHWithDevice(device)
+}
+
+// Initializes a hyperbolic tangent neuron filter.
+//
+// device: The device the filter will run on.
+//
+// a: The “a” variable of the filter function.
+//
+// b: The “b” variable of the filter function.
+//
+// # Return Value
+//
+// A valid [MPSCNNNeuronTanH] object or `nil`, if failure.
+//
+// See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNNeuronTanH/init(device:a:b:)
+func NewMPSCNNNeuronTanHWithDeviceAB(device metal.MTLDevice, a float32, b float32) MPSCNNNeuronTanH {
+	instance := getMPSCNNNeuronTanHClass().Alloc()
+	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:a:b:"), device, a, b)
+	return MPSCNNNeuronTanHFromID(rv)
+}
+
+// Deprecated: Use [NewMPSCNNNeuronTanHWithDeviceAB] instead.
+//
+//go:fix inline
+func NewCNNNeuronTanHWithDeviceAB(device metal.MTLDevice, a float32, b float32) MPSCNNNeuronTanH {
+	return NewMPSCNNNeuronTanHWithDeviceAB(device, a, b)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNNeuron/init(device:neuronDescriptor:)
-func NewCNNNeuronTanHWithDeviceNeuronDescriptor(device metal.MTLDevice, neuronDescriptor IMPSNNNeuronDescriptor) MPSCNNNeuronTanH {
+func NewMPSCNNNeuronTanHWithDeviceNeuronDescriptor(device metal.MTLDevice, neuronDescriptor IMPSNNNeuronDescriptor) MPSCNNNeuronTanH {
 	instance := getMPSCNNNeuronTanHClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:neuronDescriptor:"), device, neuronDescriptor)
 	return MPSCNNNeuronTanHFromID(rv)
+}
+
+// Deprecated: Use [NewMPSCNNNeuronTanHWithDeviceNeuronDescriptor] instead.
+//
+//go:fix inline
+func NewCNNNeuronTanHWithDeviceNeuronDescriptor(device metal.MTLDevice, neuronDescriptor IMPSNNNeuronDescriptor) MPSCNNNeuronTanH {
+	return NewMPSCNNNeuronTanHWithDeviceNeuronDescriptor(device, neuronDescriptor)
 }

@@ -118,6 +118,13 @@ func NewCAMetalDisplayLinkUpdate() CAMetalDisplayLinkUpdate {
 	return rv
 }
 
+// Deprecated: Use [NewCAMetalDisplayLinkUpdate] instead.
+//
+//go:fix inline
+func NewMetalDisplayLinkUpdate() CAMetalDisplayLinkUpdate {
+	return NewCAMetalDisplayLinkUpdate()
+}
+
 // The time the system estimates until the display of the next frame.
 //
 // # Discussion

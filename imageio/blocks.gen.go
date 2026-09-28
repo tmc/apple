@@ -15,7 +15,7 @@ func NewCGImageSourceAnimationBlock(handler CGImageSourceAnimationBlock) (objc.I
 	if handler == nil {
 		return 0, func() {}
 	}
-	block := objc.NewBlock(func(b objc.Block, primitive uint32, extra0 *coregraphics.CGImageRef, extra1 *bool) {
+	block := objc.NewBlock(func(b objc.Block, primitive uint64, extra0 *coregraphics.CGImageRef, extra1 *bool) {
 		handler(primitive, extra0, extra1)
 	})
 	return objc.ID(block), func() { block.Release() }

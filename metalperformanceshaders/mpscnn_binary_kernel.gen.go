@@ -4,6 +4,7 @@ package metalperformanceshaders
 
 import (
 	"sync"
+	"unsafe"
 
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/metal"
@@ -245,7 +246,7 @@ type IMPSCNNBinaryKernel interface {
 	AppendBatchBarrier() bool
 	BatchEncodingStorageSizeForPrimaryImageSecondaryImageSourceStatesDestinationImage(primaryImage MPSImageBatch, secondaryImage MPSImageBatch, sourceStates []foundation.NSArray, destinationImage MPSImageBatch) uint
 	DestinationImageDescriptorForSourceImagesSourceStates(sourceImages []MPSImage, sourceStates []MPSState) IMPSImageDescriptor
-	EncodeToCommandBufferPrimaryImageSecondaryImageDestinationStateDestinationStateIsTemporary(commandBuffer metal.MTLCommandBuffer, primaryImage IMPSImage, secondaryImage IMPSImage, outState IMPSState, isTemporary bool) IMPSImage
+	EncodeToCommandBufferPrimaryImageSecondaryImageDestinationStateDestinationStateIsTemporary(commandBuffer metal.MTLCommandBuffer, primaryImage IMPSImage, secondaryImage IMPSImage, outState *MPSState, isTemporary bool) IMPSImage
 	EncodeBatchToCommandBufferPrimaryImagesSecondaryImages(commandBuffer metal.MTLCommandBuffer, primaryImage MPSImageBatch, secondaryImage MPSImageBatch) MPSImageBatch
 	EncodeBatchToCommandBufferPrimaryImagesSecondaryImagesDestinationImages(commandBuffer metal.MTLCommandBuffer, primaryImages MPSImageBatch, secondaryImages MPSImageBatch, destinationImages MPSImageBatch)
 	EncodeBatchToCommandBufferPrimaryImagesSecondaryImagesDestinationStatesDestinationStateIsTemporary(commandBuffer metal.MTLCommandBuffer, primaryImages MPSImageBatch, secondaryImages MPSImageBatch, outState MPSStateBatch, isTemporary bool) MPSImageBatch
@@ -276,25 +277,53 @@ func NewMPSCNNBinaryKernel() MPSCNNBinaryKernel {
 	return rv
 }
 
+// Deprecated: Use [NewMPSCNNBinaryKernel] instead.
+//
+//go:fix inline
+func NewCNNBinaryKernel() MPSCNNBinaryKernel {
+	return NewMPSCNNBinaryKernel()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
-func NewCNNBinaryKernelWithCoder(aDecoder foundation.INSCoder) MPSCNNBinaryKernel {
+func NewMPSCNNBinaryKernelWithCoder(aDecoder foundation.INSCoder) MPSCNNBinaryKernel {
 	instance := getMPSCNNBinaryKernelClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), aDecoder)
 	return MPSCNNBinaryKernelFromID(rv)
 }
 
+// Deprecated: Use [NewMPSCNNBinaryKernelWithCoder] instead.
+//
+//go:fix inline
+func NewCNNBinaryKernelWithCoder(aDecoder foundation.INSCoder) MPSCNNBinaryKernel {
+	return NewMPSCNNBinaryKernelWithCoder(aDecoder)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNBinaryKernel/init(coder:device:)
-func NewCNNBinaryKernelWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNBinaryKernel {
+func NewMPSCNNBinaryKernelWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNBinaryKernel {
 	instance := getMPSCNNBinaryKernelClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:device:"), aDecoder, device)
 	return MPSCNNBinaryKernelFromID(rv)
 }
 
+// Deprecated: Use [NewMPSCNNBinaryKernelWithCoderDevice] instead.
+//
+//go:fix inline
+func NewCNNBinaryKernelWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNBinaryKernel {
+	return NewMPSCNNBinaryKernelWithCoderDevice(aDecoder, device)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNBinaryKernel/init(device:)
-func NewCNNBinaryKernelWithDevice(device metal.MTLDevice) MPSCNNBinaryKernel {
+func NewMPSCNNBinaryKernelWithDevice(device metal.MTLDevice) MPSCNNBinaryKernel {
 	instance := getMPSCNNBinaryKernelClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:"), device)
 	return MPSCNNBinaryKernelFromID(rv)
+}
+
+// Deprecated: Use [NewMPSCNNBinaryKernelWithDevice] instead.
+//
+//go:fix inline
+func NewCNNBinaryKernelWithDevice(device metal.MTLDevice) MPSCNNBinaryKernel {
+	return NewMPSCNNBinaryKernelWithDevice(device)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNBinaryKernel/encode(commandBuffer:primaryImage:secondaryImage:)
@@ -327,8 +356,8 @@ func (c MPSCNNBinaryKernel) DestinationImageDescriptorForSourceImagesSourceState
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNBinaryKernel/encode(commandBuffer:primaryImage:secondaryImage:destinationState:destinationStateIsTemporary:)
-func (c MPSCNNBinaryKernel) EncodeToCommandBufferPrimaryImageSecondaryImageDestinationStateDestinationStateIsTemporary(commandBuffer metal.MTLCommandBuffer, primaryImage IMPSImage, secondaryImage IMPSImage, outState IMPSState, isTemporary bool) IMPSImage {
-	rv := objc.Send[objc.ID](c.ID, objc.Sel("encodeToCommandBuffer:primaryImage:secondaryImage:destinationState:destinationStateIsTemporary:"), commandBuffer, primaryImage, secondaryImage, outState, isTemporary)
+func (c MPSCNNBinaryKernel) EncodeToCommandBufferPrimaryImageSecondaryImageDestinationStateDestinationStateIsTemporary(commandBuffer metal.MTLCommandBuffer, primaryImage IMPSImage, secondaryImage IMPSImage, outState *MPSState, isTemporary bool) IMPSImage {
+	rv := objc.Send[objc.ID](c.ID, objc.Sel("encodeToCommandBuffer:primaryImage:secondaryImage:destinationState:destinationStateIsTemporary:"), commandBuffer, primaryImage, secondaryImage, unsafe.Pointer(outState), isTemporary)
 	return MPSImageFromID(rv)
 }
 

@@ -103,25 +103,53 @@ func NewMPSCNNUpsamplingGradient() MPSCNNUpsamplingGradient {
 	return rv
 }
 
+// Deprecated: Use [NewMPSCNNUpsamplingGradient] instead.
+//
+//go:fix inline
+func NewCNNUpsamplingGradient() MPSCNNUpsamplingGradient {
+	return NewMPSCNNUpsamplingGradient()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
-func NewCNNUpsamplingGradientWithCoder(aDecoder foundation.INSCoder) MPSCNNUpsamplingGradient {
+func NewMPSCNNUpsamplingGradientWithCoder(aDecoder foundation.INSCoder) MPSCNNUpsamplingGradient {
 	instance := getMPSCNNUpsamplingGradientClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), aDecoder)
 	return MPSCNNUpsamplingGradientFromID(rv)
 }
 
+// Deprecated: Use [NewMPSCNNUpsamplingGradientWithCoder] instead.
+//
+//go:fix inline
+func NewCNNUpsamplingGradientWithCoder(aDecoder foundation.INSCoder) MPSCNNUpsamplingGradient {
+	return NewMPSCNNUpsamplingGradientWithCoder(aDecoder)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNGradientKernel/init(coder:device:)
-func NewCNNUpsamplingGradientWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNUpsamplingGradient {
+func NewMPSCNNUpsamplingGradientWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNUpsamplingGradient {
 	instance := getMPSCNNUpsamplingGradientClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:device:"), aDecoder, device)
 	return MPSCNNUpsamplingGradientFromID(rv)
 }
 
+// Deprecated: Use [NewMPSCNNUpsamplingGradientWithCoderDevice] instead.
+//
+//go:fix inline
+func NewCNNUpsamplingGradientWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNUpsamplingGradient {
+	return NewMPSCNNUpsamplingGradientWithCoderDevice(aDecoder, device)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNGradientKernel/init(device:)
-func NewCNNUpsamplingGradientWithDevice(device metal.MTLDevice) MPSCNNUpsamplingGradient {
+func NewMPSCNNUpsamplingGradientWithDevice(device metal.MTLDevice) MPSCNNUpsamplingGradient {
 	instance := getMPSCNNUpsamplingGradientClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:"), device)
 	return MPSCNNUpsamplingGradientFromID(rv)
+}
+
+// Deprecated: Use [NewMPSCNNUpsamplingGradientWithDevice] instead.
+//
+//go:fix inline
+func NewCNNUpsamplingGradientWithDevice(device metal.MTLDevice) MPSCNNUpsamplingGradient {
+	return NewMPSCNNUpsamplingGradientWithDevice(device)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNUpsamplingGradient/scaleFactorX

@@ -86,23 +86,51 @@ func NewMPSNNReduceRowMean() MPSNNReduceRowMean {
 	return rv
 }
 
+// Deprecated: Use [NewMPSNNReduceRowMean] instead.
+//
+//go:fix inline
+func NewReduceRowMean() MPSNNReduceRowMean {
+	return NewMPSNNReduceRowMean()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
-func NewReduceRowMeanWithCoder(aDecoder foundation.INSCoder) MPSNNReduceRowMean {
+func NewMPSNNReduceRowMeanWithCoder(aDecoder foundation.INSCoder) MPSNNReduceRowMean {
 	instance := getMPSNNReduceRowMeanClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), aDecoder)
 	return MPSNNReduceRowMeanFromID(rv)
 }
 
+// Deprecated: Use [NewMPSNNReduceRowMeanWithCoder] instead.
+//
+//go:fix inline
+func NewReduceRowMeanWithCoder(aDecoder foundation.INSCoder) MPSNNReduceRowMean {
+	return NewMPSNNReduceRowMeanWithCoder(aDecoder)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNReduceRowMean/init(coder:device:)
-func NewReduceRowMeanWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSNNReduceRowMean {
+func NewMPSNNReduceRowMeanWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSNNReduceRowMean {
 	instance := getMPSNNReduceRowMeanClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:device:"), aDecoder, device)
 	return MPSNNReduceRowMeanFromID(rv)
 }
 
+// Deprecated: Use [NewMPSNNReduceRowMeanWithCoderDevice] instead.
+//
+//go:fix inline
+func NewReduceRowMeanWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSNNReduceRowMean {
+	return NewMPSNNReduceRowMeanWithCoderDevice(aDecoder, device)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNReduceRowMean/init(device:)
-func NewReduceRowMeanWithDevice(device metal.MTLDevice) MPSNNReduceRowMean {
+func NewMPSNNReduceRowMeanWithDevice(device metal.MTLDevice) MPSNNReduceRowMean {
 	instance := getMPSNNReduceRowMeanClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:"), device)
 	return MPSNNReduceRowMeanFromID(rv)
+}
+
+// Deprecated: Use [NewMPSNNReduceRowMeanWithDevice] instead.
+//
+//go:fix inline
+func NewReduceRowMeanWithDevice(device metal.MTLDevice) MPSNNReduceRowMean {
+	return NewMPSNNReduceRowMeanWithDevice(device)
 }

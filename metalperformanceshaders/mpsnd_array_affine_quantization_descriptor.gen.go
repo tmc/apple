@@ -119,11 +119,25 @@ func NewMPSNDArrayAffineQuantizationDescriptor() MPSNDArrayAffineQuantizationDes
 	return rv
 }
 
+// Deprecated: Use [NewMPSNDArrayAffineQuantizationDescriptor] instead.
+//
+//go:fix inline
+func NewNDArrayAffineQuantizationDescriptor() MPSNDArrayAffineQuantizationDescriptor {
+	return NewMPSNDArrayAffineQuantizationDescriptor()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNDArrayAffineQuantizationDescriptor/init(dataType:hasZeroPoint:hasMinValue:)
-func NewNDArrayAffineQuantizationDescriptorWithDataTypeHasZeroPointHasMinValue(quantizationDataType MPSDataType, hasZeroPoint bool, hasMinValue bool) MPSNDArrayAffineQuantizationDescriptor {
+func NewMPSNDArrayAffineQuantizationDescriptorWithDataTypeHasZeroPointHasMinValue(quantizationDataType MPSDataType, hasZeroPoint bool, hasMinValue bool) MPSNDArrayAffineQuantizationDescriptor {
 	instance := getMPSNDArrayAffineQuantizationDescriptorClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDataType:hasZeroPoint:hasMinValue:"), quantizationDataType, hasZeroPoint, hasMinValue)
 	return MPSNDArrayAffineQuantizationDescriptorFromID(rv)
+}
+
+// Deprecated: Use [NewMPSNDArrayAffineQuantizationDescriptorWithDataTypeHasZeroPointHasMinValue] instead.
+//
+//go:fix inline
+func NewNDArrayAffineQuantizationDescriptorWithDataTypeHasZeroPointHasMinValue(quantizationDataType MPSDataType, hasZeroPoint bool, hasMinValue bool) MPSNDArrayAffineQuantizationDescriptor {
+	return NewMPSNDArrayAffineQuantizationDescriptorWithDataTypeHasZeroPointHasMinValue(quantizationDataType, hasZeroPoint, hasMinValue)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNDArrayAffineQuantizationDescriptor/init(dataType:hasZeroPoint:hasMinValue:)

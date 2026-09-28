@@ -337,6 +337,13 @@ func NewNSFetchRequest() NSFetchRequest {
 	return rv
 }
 
+// Deprecated: Use [NewNSFetchRequest] instead.
+//
+//go:fix inline
+func NewFetchRequest() NSFetchRequest {
+	return NewNSFetchRequest()
+}
+
 // Initializes a fetch request configured with a given entity name.
 //
 // entityName: The name of the entity to fetch.
@@ -354,10 +361,17 @@ func NewNSFetchRequest() NSFetchRequest {
 // persistent store coordinator must contain an entity named `entityName`.
 //
 // See: https://developer.apple.com/documentation/CoreData/NSFetchRequest/init(entityName:)
-func NewFetchRequestWithEntityName(entityName string) NSFetchRequest {
+func NewNSFetchRequestWithEntityName(entityName string) NSFetchRequest {
 	instance := getNSFetchRequestClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithEntityName:"), objc.String(entityName))
 	return NSFetchRequestFromID(rv)
+}
+
+// Deprecated: Use [NewNSFetchRequestWithEntityName] instead.
+//
+//go:fix inline
+func NewFetchRequestWithEntityName(entityName string) NSFetchRequest {
+	return NewNSFetchRequestWithEntityName(entityName)
 }
 
 // Initializes a fetch request configured with a given entity name.

@@ -92,23 +92,73 @@ func NewMPSCNNNeuronAbsolute() MPSCNNNeuronAbsolute {
 	return rv
 }
 
+// Deprecated: Use [NewMPSCNNNeuronAbsolute] instead.
+//
+//go:fix inline
+func NewCNNNeuronAbsolute() MPSCNNNeuronAbsolute {
+	return NewMPSCNNNeuronAbsolute()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
-func NewCNNNeuronAbsoluteWithCoder(aDecoder foundation.INSCoder) MPSCNNNeuronAbsolute {
+func NewMPSCNNNeuronAbsoluteWithCoder(aDecoder foundation.INSCoder) MPSCNNNeuronAbsolute {
 	instance := getMPSCNNNeuronAbsoluteClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), aDecoder)
 	return MPSCNNNeuronAbsoluteFromID(rv)
 }
 
+// Deprecated: Use [NewMPSCNNNeuronAbsoluteWithCoder] instead.
+//
+//go:fix inline
+func NewCNNNeuronAbsoluteWithCoder(aDecoder foundation.INSCoder) MPSCNNNeuronAbsolute {
+	return NewMPSCNNNeuronAbsoluteWithCoder(aDecoder)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNNeuron/init(coder:device:)
-func NewCNNNeuronAbsoluteWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNNeuronAbsolute {
+func NewMPSCNNNeuronAbsoluteWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNNeuronAbsolute {
 	instance := getMPSCNNNeuronAbsoluteClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:device:"), aDecoder, device)
 	return MPSCNNNeuronAbsoluteFromID(rv)
 }
 
+// Deprecated: Use [NewMPSCNNNeuronAbsoluteWithCoderDevice] instead.
+//
+//go:fix inline
+func NewCNNNeuronAbsoluteWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNNeuronAbsolute {
+	return NewMPSCNNNeuronAbsoluteWithCoderDevice(aDecoder, device)
+}
+
+// Initializes an absolute neuron filter.
+//
+// device: The device the filter will run on.
+//
+// # Return Value
+//
+// A valid [MPSCNNNeuronAbsolute] object or `nil`, if failure.
+//
+// See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNNeuronAbsolute/init(device:)
+func NewMPSCNNNeuronAbsoluteWithDevice(device metal.MTLDevice) MPSCNNNeuronAbsolute {
+	instance := getMPSCNNNeuronAbsoluteClass().Alloc()
+	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:"), device)
+	return MPSCNNNeuronAbsoluteFromID(rv)
+}
+
+// Deprecated: Use [NewMPSCNNNeuronAbsoluteWithDevice] instead.
+//
+//go:fix inline
+func NewCNNNeuronAbsoluteWithDevice(device metal.MTLDevice) MPSCNNNeuronAbsolute {
+	return NewMPSCNNNeuronAbsoluteWithDevice(device)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNNeuron/init(device:neuronDescriptor:)
-func NewCNNNeuronAbsoluteWithDeviceNeuronDescriptor(device metal.MTLDevice, neuronDescriptor IMPSNNNeuronDescriptor) MPSCNNNeuronAbsolute {
+func NewMPSCNNNeuronAbsoluteWithDeviceNeuronDescriptor(device metal.MTLDevice, neuronDescriptor IMPSNNNeuronDescriptor) MPSCNNNeuronAbsolute {
 	instance := getMPSCNNNeuronAbsoluteClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:neuronDescriptor:"), device, neuronDescriptor)
 	return MPSCNNNeuronAbsoluteFromID(rv)
+}
+
+// Deprecated: Use [NewMPSCNNNeuronAbsoluteWithDeviceNeuronDescriptor] instead.
+//
+//go:fix inline
+func NewCNNNeuronAbsoluteWithDeviceNeuronDescriptor(device metal.MTLDevice, neuronDescriptor IMPSNNNeuronDescriptor) MPSCNNNeuronAbsolute {
+	return NewMPSCNNNeuronAbsoluteWithDeviceNeuronDescriptor(device, neuronDescriptor)
 }

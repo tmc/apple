@@ -140,6 +140,8 @@ func (nc NSEntityDescriptionClass) Alloc() NSEntityDescription {
 //   - [NSEntityDescription.SetIndexes]
 //   - [NSEntityDescription.UniquenessConstraints]: An array of arrays that contains one or more attributes with a value that must be unique over the instances of that entity.
 //   - [NSEntityDescription.SetUniquenessConstraints]
+//   - [NSEntityDescription.CompoundIndexes]: The compound indexes for the entity as an array of arrays.
+//   - [NSEntityDescription.SetCompoundIndexes]
 //
 // # Managing versioning
 //
@@ -208,6 +210,8 @@ func NSEntityDescriptionFromID(id objc.ID) NSEntityDescription {
 //   - [INSEntityDescription.SetIndexes]
 //   - [INSEntityDescription.UniquenessConstraints]: An array of arrays that contains one or more attributes with a value that must be unique over the instances of that entity.
 //   - [INSEntityDescription.SetUniquenessConstraints]
+//   - [INSEntityDescription.CompoundIndexes]: The compound indexes for the entity as an array of arrays.
+//   - [INSEntityDescription.SetCompoundIndexes]
 //
 // # Managing versioning
 //
@@ -276,6 +280,9 @@ type INSEntityDescription interface {
 	// An array of arrays that contains one or more attributes with a value that must be unique over the instances of that entity.
 	UniquenessConstraints() []foundation.NSArray
 	SetUniquenessConstraints(value []foundation.NSArray)
+	// The compound indexes for the entity as an array of arrays.
+	CompoundIndexes() []foundation.NSArray
+	SetCompoundIndexes(value []foundation.NSArray)
 
 	// Topic: Managing versioning
 
@@ -305,6 +312,13 @@ func NewNSEntityDescription() NSEntityDescription {
 	class := getNSEntityDescriptionClass()
 	rv := objc.Send[NSEntityDescription](objc.ID(class.class), objc.Sel("new"))
 	return rv
+}
+
+// Deprecated: Use [NewNSEntityDescription] instead.
+//
+//go:fix inline
+func NewEntityDescription() NSEntityDescription {
+	return NewNSEntityDescription()
 }
 
 // Returns a Boolean value that indicates whether the receiver is a sub-entity
@@ -666,6 +680,30 @@ func (e NSEntityDescription) UniquenessConstraints() []foundation.NSArray {
 }
 func (e NSEntityDescription) SetUniquenessConstraints(value []foundation.NSArray) {
 	objc.Send[struct{}](e.ID, objc.Sel("setUniquenessConstraints:"), objectivec.IObjectSliceToNSArray(value))
+}
+
+// The compound indexes for the entity as an array of arrays.
+//
+// # Discussion
+//
+// The arrays contained in the returned array contain instances of
+// [NSAttributeDescription], [NSRelationshipDescription] that represent
+// properties of the entity, or of [NSString] that match the name of
+// attributes or relationships of the entity.
+//
+// Compound indexes are only used by stores that natively support compound
+// indices—setting them is only advisory. Indexes apply to the entire
+// inheritance hierarchy.
+//
+// See: https://developer.apple.com/documentation/CoreData/NSEntityDescription/compoundIndexes
+func (e NSEntityDescription) CompoundIndexes() []foundation.NSArray {
+	rv := objc.Send[[]objc.ID](e.ID, objc.Sel("compoundIndexes"))
+	return objc.ConvertSlice(rv, func(id objc.ID) foundation.NSArray {
+		return foundation.NSArrayFromID(id)
+	})
+}
+func (e NSEntityDescription) SetCompoundIndexes(value []foundation.NSArray) {
+	objc.Send[struct{}](e.ID, objc.Sel("setCompoundIndexes:"), objectivec.IObjectSliceToNSArray(value))
 }
 
 // The version hash for the receiver.

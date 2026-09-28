@@ -80,14 +80,64 @@ func registerSymbol(dst *uintptr, errDst *error, handle uintptr, name, introduce
 	*errDst = nil
 }
 
+// SymbolAddress returns the address of name in ImageIO, whether or not
+// this package generated a binding for it.
+//
+// What is generated is bounded by what is documented, and for a private
+// framework that is whatever a manifest happened to enumerate. The dylib
+// usually exports far more. Without this, a symbol nobody wrote down is
+// unreachable from a package that has already loaded the image holding it, and
+// the generated surface becomes a ceiling instead of a floor.
+//
+// The lookup is scoped to this framework's handle, not RTLD_DEFAULT, so a
+// symbol some other loaded image exports is not reported as this one's.
+func SymbolAddress(name string) (uintptr, error) {
+	if frameworkHandle == 0 {
+		return 0, fmt.Errorf("ImageIO: symbol %s unavailable because the framework could not be loaded", name)
+	}
+	sym, err := purego.Dlsym(frameworkHandle, name)
+	if err != nil || sym == 0 {
+		return 0, missingSymbolError(name, "", err)
+	}
+	return sym, nil
+}
+
+// BindFunc binds the ImageIO symbol name into fptr, which must be a
+// pointer to a func variable.
+//
+// The caller supplies the signature, and nothing checks it. A dylib records no
+// argument count or types for a C symbol, so a wrong signature here is not a
+// type error: it is the wrong number of machine words moved on a live stack,
+// and the failure surfaces somewhere else entirely. Prefer a generated binding,
+// whose signature carries recorded evidence, and reach for this only for a
+// symbol that has none.
+// purego.RegisterFunc panics on a signature it cannot lower; that is recovered
+// and returned, because an escape hatch that takes down the process on a
+// mistyped experiment is not one anybody can experiment with.
+func BindFunc(fptr any, name string) (err error) {
+	sym, err := SymbolAddress(name)
+	if err != nil {
+		return err
+	}
+	defer func() {
+		if r := recover(); r != nil {
+			err = fmt.Errorf("ImageIO: bind symbol %s: %v", name, r)
+		}
+	}()
+	purego.RegisterFunc(fptr, sym)
+	return nil
+}
+
 var _cGAnimateImageAtURLWithBlock func(url corefoundation.CFURLRef, options corefoundation.CFDictionaryRef, block unsafe.Pointer) int32
 var _cGAnimateImageAtURLWithBlockErr error
 
-func tryCGAnimateImageAtURLWithBlock(url corefoundation.CFURLRef, options corefoundation.CFDictionaryRef, block CGImageSourceAnimationBlock) (int32, error) {
+// TryCGAnimateImageAtURLWithBlock is like [CGAnimateImageAtURLWithBlock] but returns an error
+// instead of panicking if CGAnimateImageAtURLWithBlock is unavailable at run time.
+func TryCGAnimateImageAtURLWithBlock(url corefoundation.CFURLRef, options corefoundation.CFDictionaryRef, block CGImageSourceAnimationBlock) (int32, error) {
 	if _cGAnimateImageAtURLWithBlock == nil {
 		return 0, symbolCallError("CGAnimateImageAtURLWithBlock", "10.15", _cGAnimateImageAtURLWithBlockErr)
 	}
-	_block0Value := objc.NewBlock(func(_ objc.Block, blockArg0 uint32, blockArg1 unsafe.Pointer, blockArg2 *bool) {
+	_block0Value := objc.NewBlock(func(_ objc.Block, blockArg0 uint64, blockArg1 unsafe.Pointer, blockArg2 *bool) {
 		block(blockArg0, (*coregraphics.CGImageRef)(blockArg1), blockArg2)
 	})
 	defer _block0Value.Release()
@@ -97,9 +147,12 @@ func tryCGAnimateImageAtURLWithBlock(url corefoundation.CFURLRef, options corefo
 
 // CGAnimateImageAtURLWithBlock animate the sequence of images in the Graphics Interchange Format (GIF) or Animated Portable Network Graphics (APNG) file at the specified URL.
 //
+// It panics if CGAnimateImageAtURLWithBlock is unavailable at run time;
+// use [TryCGAnimateImageAtURLWithBlock] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/ImageIO/CGAnimateImageAtURLWithBlock(_:_:_:)
 func CGAnimateImageAtURLWithBlock(url corefoundation.CFURLRef, options corefoundation.CFDictionaryRef, block CGImageSourceAnimationBlock) int32 {
-	result, callErr := tryCGAnimateImageAtURLWithBlock(url, options, block)
+	result, callErr := TryCGAnimateImageAtURLWithBlock(url, options, block)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -109,11 +162,13 @@ func CGAnimateImageAtURLWithBlock(url corefoundation.CFURLRef, options corefound
 var _cGAnimateImageDataWithBlock func(data corefoundation.CFDataRef, options corefoundation.CFDictionaryRef, block unsafe.Pointer) int32
 var _cGAnimateImageDataWithBlockErr error
 
-func tryCGAnimateImageDataWithBlock(data corefoundation.CFDataRef, options corefoundation.CFDictionaryRef, block CGImageSourceAnimationBlock) (int32, error) {
+// TryCGAnimateImageDataWithBlock is like [CGAnimateImageDataWithBlock] but returns an error
+// instead of panicking if CGAnimateImageDataWithBlock is unavailable at run time.
+func TryCGAnimateImageDataWithBlock(data corefoundation.CFDataRef, options corefoundation.CFDictionaryRef, block CGImageSourceAnimationBlock) (int32, error) {
 	if _cGAnimateImageDataWithBlock == nil {
 		return 0, symbolCallError("CGAnimateImageDataWithBlock", "10.15", _cGAnimateImageDataWithBlockErr)
 	}
-	_block0Value := objc.NewBlock(func(_ objc.Block, blockArg0 uint32, blockArg1 unsafe.Pointer, blockArg2 *bool) {
+	_block0Value := objc.NewBlock(func(_ objc.Block, blockArg0 uint64, blockArg1 unsafe.Pointer, blockArg2 *bool) {
 		block(blockArg0, (*coregraphics.CGImageRef)(blockArg1), blockArg2)
 	})
 	defer _block0Value.Release()
@@ -123,9 +178,12 @@ func tryCGAnimateImageDataWithBlock(data corefoundation.CFDataRef, options coref
 
 // CGAnimateImageDataWithBlock animate the sequence of images using data from a Graphics Interchange Format (GIF) or Animated Portable Network Graphics (APNG) file file.
 //
+// It panics if CGAnimateImageDataWithBlock is unavailable at run time;
+// use [TryCGAnimateImageDataWithBlock] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/ImageIO/CGAnimateImageDataWithBlock(_:_:_:)
 func CGAnimateImageDataWithBlock(data corefoundation.CFDataRef, options corefoundation.CFDictionaryRef, block CGImageSourceAnimationBlock) int32 {
-	result, callErr := tryCGAnimateImageDataWithBlock(data, options, block)
+	result, callErr := TryCGAnimateImageDataWithBlock(data, options, block)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -135,7 +193,9 @@ func CGAnimateImageDataWithBlock(data corefoundation.CFDataRef, options corefoun
 var _cGImageDestinationAddAuxiliaryDataInfo func(idst CGImageDestinationRef, auxiliaryImageDataType corefoundation.CFStringRef, auxiliaryDataInfoDictionary corefoundation.CFDictionaryRef)
 var _cGImageDestinationAddAuxiliaryDataInfoErr error
 
-func tryCGImageDestinationAddAuxiliaryDataInfo(idst CGImageDestinationRef, auxiliaryImageDataType corefoundation.CFStringRef, auxiliaryDataInfoDictionary corefoundation.CFDictionaryRef) error {
+// TryCGImageDestinationAddAuxiliaryDataInfo is like [CGImageDestinationAddAuxiliaryDataInfo] but returns an error
+// instead of panicking if CGImageDestinationAddAuxiliaryDataInfo is unavailable at run time.
+func TryCGImageDestinationAddAuxiliaryDataInfo(idst CGImageDestinationRef, auxiliaryImageDataType corefoundation.CFStringRef, auxiliaryDataInfoDictionary corefoundation.CFDictionaryRef) error {
 	if _cGImageDestinationAddAuxiliaryDataInfo == nil {
 		return symbolCallError("CGImageDestinationAddAuxiliaryDataInfo", "10.13", _cGImageDestinationAddAuxiliaryDataInfoErr)
 	}
@@ -145,9 +205,12 @@ func tryCGImageDestinationAddAuxiliaryDataInfo(idst CGImageDestinationRef, auxil
 
 // CGImageDestinationAddAuxiliaryDataInfo sets the auxiliary data, such as mattes and depth information, that accompany the image.
 //
+// It panics if CGImageDestinationAddAuxiliaryDataInfo is unavailable at run time;
+// use [TryCGImageDestinationAddAuxiliaryDataInfo] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/ImageIO/CGImageDestinationAddAuxiliaryDataInfo(_:_:_:)
 func CGImageDestinationAddAuxiliaryDataInfo(idst CGImageDestinationRef, auxiliaryImageDataType corefoundation.CFStringRef, auxiliaryDataInfoDictionary corefoundation.CFDictionaryRef) {
-	if callErr := tryCGImageDestinationAddAuxiliaryDataInfo(idst, auxiliaryImageDataType, auxiliaryDataInfoDictionary); callErr != nil {
+	if callErr := TryCGImageDestinationAddAuxiliaryDataInfo(idst, auxiliaryImageDataType, auxiliaryDataInfoDictionary); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -155,7 +218,9 @@ func CGImageDestinationAddAuxiliaryDataInfo(idst CGImageDestinationRef, auxiliar
 var _cGImageDestinationAddImage func(idst CGImageDestinationRef, image coregraphics.CGImageRef, properties corefoundation.CFDictionaryRef)
 var _cGImageDestinationAddImageErr error
 
-func tryCGImageDestinationAddImage(idst CGImageDestinationRef, image coregraphics.CGImageRef, properties corefoundation.CFDictionaryRef) error {
+// TryCGImageDestinationAddImage is like [CGImageDestinationAddImage] but returns an error
+// instead of panicking if CGImageDestinationAddImage is unavailable at run time.
+func TryCGImageDestinationAddImage(idst CGImageDestinationRef, image coregraphics.CGImageRef, properties corefoundation.CFDictionaryRef) error {
 	if _cGImageDestinationAddImage == nil {
 		return symbolCallError("CGImageDestinationAddImage", "10.4", _cGImageDestinationAddImageErr)
 	}
@@ -165,9 +230,12 @@ func tryCGImageDestinationAddImage(idst CGImageDestinationRef, image coregraphic
 
 // CGImageDestinationAddImage adds an image to an image destination.
 //
+// It panics if CGImageDestinationAddImage is unavailable at run time;
+// use [TryCGImageDestinationAddImage] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/ImageIO/CGImageDestinationAddImage(_:_:_:)
 func CGImageDestinationAddImage(idst CGImageDestinationRef, image coregraphics.CGImageRef, properties corefoundation.CFDictionaryRef) {
-	if callErr := tryCGImageDestinationAddImage(idst, image, properties); callErr != nil {
+	if callErr := TryCGImageDestinationAddImage(idst, image, properties); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -175,7 +243,9 @@ func CGImageDestinationAddImage(idst CGImageDestinationRef, image coregraphics.C
 var _cGImageDestinationAddImageAndMetadata func(idst CGImageDestinationRef, image coregraphics.CGImageRef, metadata CGImageMetadataRef, options corefoundation.CFDictionaryRef)
 var _cGImageDestinationAddImageAndMetadataErr error
 
-func tryCGImageDestinationAddImageAndMetadata(idst CGImageDestinationRef, image coregraphics.CGImageRef, metadata CGImageMetadataRef, options corefoundation.CFDictionaryRef) error {
+// TryCGImageDestinationAddImageAndMetadata is like [CGImageDestinationAddImageAndMetadata] but returns an error
+// instead of panicking if CGImageDestinationAddImageAndMetadata is unavailable at run time.
+func TryCGImageDestinationAddImageAndMetadata(idst CGImageDestinationRef, image coregraphics.CGImageRef, metadata CGImageMetadataRef, options corefoundation.CFDictionaryRef) error {
 	if _cGImageDestinationAddImageAndMetadata == nil {
 		return symbolCallError("CGImageDestinationAddImageAndMetadata", "10.8", _cGImageDestinationAddImageAndMetadataErr)
 	}
@@ -185,9 +255,12 @@ func tryCGImageDestinationAddImageAndMetadata(idst CGImageDestinationRef, image 
 
 // CGImageDestinationAddImageAndMetadata.
 //
+// It panics if CGImageDestinationAddImageAndMetadata is unavailable at run time;
+// use [TryCGImageDestinationAddImageAndMetadata] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/ImageIO/CGImageDestinationAddImageAndMetadata(_:_:_:_:)
 func CGImageDestinationAddImageAndMetadata(idst CGImageDestinationRef, image coregraphics.CGImageRef, metadata CGImageMetadataRef, options corefoundation.CFDictionaryRef) {
-	if callErr := tryCGImageDestinationAddImageAndMetadata(idst, image, metadata, options); callErr != nil {
+	if callErr := TryCGImageDestinationAddImageAndMetadata(idst, image, metadata, options); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -195,7 +268,9 @@ func CGImageDestinationAddImageAndMetadata(idst CGImageDestinationRef, image cor
 var _cGImageDestinationAddImageFromSource func(idst CGImageDestinationRef, isrc CGImageSourceRef, index uintptr, properties corefoundation.CFDictionaryRef)
 var _cGImageDestinationAddImageFromSourceErr error
 
-func tryCGImageDestinationAddImageFromSource(idst CGImageDestinationRef, isrc CGImageSourceRef, index uintptr, properties corefoundation.CFDictionaryRef) error {
+// TryCGImageDestinationAddImageFromSource is like [CGImageDestinationAddImageFromSource] but returns an error
+// instead of panicking if CGImageDestinationAddImageFromSource is unavailable at run time.
+func TryCGImageDestinationAddImageFromSource(idst CGImageDestinationRef, isrc CGImageSourceRef, index uintptr, properties corefoundation.CFDictionaryRef) error {
 	if _cGImageDestinationAddImageFromSource == nil {
 		return symbolCallError("CGImageDestinationAddImageFromSource", "10.4", _cGImageDestinationAddImageFromSourceErr)
 	}
@@ -205,9 +280,12 @@ func tryCGImageDestinationAddImageFromSource(idst CGImageDestinationRef, isrc CG
 
 // CGImageDestinationAddImageFromSource adds an image from an image source to an image destination.
 //
+// It panics if CGImageDestinationAddImageFromSource is unavailable at run time;
+// use [TryCGImageDestinationAddImageFromSource] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/ImageIO/CGImageDestinationAddImageFromSource(_:_:_:_:)
 func CGImageDestinationAddImageFromSource(idst CGImageDestinationRef, isrc CGImageSourceRef, index uintptr, properties corefoundation.CFDictionaryRef) {
-	if callErr := tryCGImageDestinationAddImageFromSource(idst, isrc, index, properties); callErr != nil {
+	if callErr := TryCGImageDestinationAddImageFromSource(idst, isrc, index, properties); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -215,7 +293,9 @@ func CGImageDestinationAddImageFromSource(idst CGImageDestinationRef, isrc CGIma
 var _cGImageDestinationCopyImageSource func(idst CGImageDestinationRef, isrc CGImageSourceRef, options corefoundation.CFDictionaryRef, err *corefoundation.CFErrorRef) bool
 var _cGImageDestinationCopyImageSourceErr error
 
-func tryCGImageDestinationCopyImageSource(idst CGImageDestinationRef, isrc CGImageSourceRef, options corefoundation.CFDictionaryRef, err *corefoundation.CFErrorRef) (bool, error) {
+// TryCGImageDestinationCopyImageSource is like [CGImageDestinationCopyImageSource] but returns an error
+// instead of panicking if CGImageDestinationCopyImageSource is unavailable at run time.
+func TryCGImageDestinationCopyImageSource(idst CGImageDestinationRef, isrc CGImageSourceRef, options corefoundation.CFDictionaryRef, err *corefoundation.CFErrorRef) (bool, error) {
 	if _cGImageDestinationCopyImageSource == nil {
 		return false, symbolCallError("CGImageDestinationCopyImageSource", "10.8", _cGImageDestinationCopyImageSourceErr)
 	}
@@ -224,9 +304,12 @@ func tryCGImageDestinationCopyImageSource(idst CGImageDestinationRef, isrc CGIma
 
 // CGImageDestinationCopyImageSource.
 //
+// It panics if CGImageDestinationCopyImageSource is unavailable at run time;
+// use [TryCGImageDestinationCopyImageSource] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/ImageIO/CGImageDestinationCopyImageSource(_:_:_:_:)
 func CGImageDestinationCopyImageSource(idst CGImageDestinationRef, isrc CGImageSourceRef, options corefoundation.CFDictionaryRef, err *corefoundation.CFErrorRef) bool {
-	result, callErr := tryCGImageDestinationCopyImageSource(idst, isrc, options, err)
+	result, callErr := TryCGImageDestinationCopyImageSource(idst, isrc, options, err)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -236,7 +319,9 @@ func CGImageDestinationCopyImageSource(idst CGImageDestinationRef, isrc CGImageS
 var _cGImageDestinationCopyTypeIdentifiers func() corefoundation.CFArrayRef
 var _cGImageDestinationCopyTypeIdentifiersErr error
 
-func tryCGImageDestinationCopyTypeIdentifiers() (corefoundation.CFArrayRef, error) {
+// TryCGImageDestinationCopyTypeIdentifiers is like [CGImageDestinationCopyTypeIdentifiers] but returns an error
+// instead of panicking if CGImageDestinationCopyTypeIdentifiers is unavailable at run time.
+func TryCGImageDestinationCopyTypeIdentifiers() (corefoundation.CFArrayRef, error) {
 	if _cGImageDestinationCopyTypeIdentifiers == nil {
 		return *new(corefoundation.CFArrayRef), symbolCallError("CGImageDestinationCopyTypeIdentifiers", "10.4", _cGImageDestinationCopyTypeIdentifiersErr)
 	}
@@ -245,9 +330,12 @@ func tryCGImageDestinationCopyTypeIdentifiers() (corefoundation.CFArrayRef, erro
 
 // CGImageDestinationCopyTypeIdentifiers returns an array of the uniform type identifiers that are supported for image destinations.
 //
+// It panics if CGImageDestinationCopyTypeIdentifiers is unavailable at run time;
+// use [TryCGImageDestinationCopyTypeIdentifiers] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/ImageIO/CGImageDestinationCopyTypeIdentifiers()
 func CGImageDestinationCopyTypeIdentifiers() corefoundation.CFArrayRef {
-	result, callErr := tryCGImageDestinationCopyTypeIdentifiers()
+	result, callErr := TryCGImageDestinationCopyTypeIdentifiers()
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -257,7 +345,9 @@ func CGImageDestinationCopyTypeIdentifiers() corefoundation.CFArrayRef {
 var _cGImageDestinationCreateWithData func(data corefoundation.CFMutableDataRef, type_ corefoundation.CFStringRef, count uintptr, options corefoundation.CFDictionaryRef) CGImageDestinationRef
 var _cGImageDestinationCreateWithDataErr error
 
-func tryCGImageDestinationCreateWithData(data corefoundation.CFMutableDataRef, type_ corefoundation.CFStringRef, count uintptr, options corefoundation.CFDictionaryRef) (CGImageDestinationRef, error) {
+// TryCGImageDestinationCreateWithData is like [CGImageDestinationCreateWithData] but returns an error
+// instead of panicking if CGImageDestinationCreateWithData is unavailable at run time.
+func TryCGImageDestinationCreateWithData(data corefoundation.CFMutableDataRef, type_ corefoundation.CFStringRef, count uintptr, options corefoundation.CFDictionaryRef) (CGImageDestinationRef, error) {
 	if _cGImageDestinationCreateWithData == nil {
 		return *new(CGImageDestinationRef), symbolCallError("CGImageDestinationCreateWithData", "10.4", _cGImageDestinationCreateWithDataErr)
 	}
@@ -266,9 +356,12 @@ func tryCGImageDestinationCreateWithData(data corefoundation.CFMutableDataRef, t
 
 // CGImageDestinationCreateWithData creates an image destination that writes to a Core Foundation mutable data object.
 //
+// It panics if CGImageDestinationCreateWithData is unavailable at run time;
+// use [TryCGImageDestinationCreateWithData] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/ImageIO/CGImageDestinationCreateWithData(_:_:_:_:)
 func CGImageDestinationCreateWithData(data corefoundation.CFMutableDataRef, type_ corefoundation.CFStringRef, count uintptr, options corefoundation.CFDictionaryRef) CGImageDestinationRef {
-	result, callErr := tryCGImageDestinationCreateWithData(data, type_, count, options)
+	result, callErr := TryCGImageDestinationCreateWithData(data, type_, count, options)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -278,7 +371,9 @@ func CGImageDestinationCreateWithData(data corefoundation.CFMutableDataRef, type
 var _cGImageDestinationCreateWithDataConsumer func(consumer coregraphics.CGDataConsumerRef, type_ corefoundation.CFStringRef, count uintptr, options corefoundation.CFDictionaryRef) CGImageDestinationRef
 var _cGImageDestinationCreateWithDataConsumerErr error
 
-func tryCGImageDestinationCreateWithDataConsumer(consumer coregraphics.CGDataConsumerRef, type_ corefoundation.CFStringRef, count uintptr, options corefoundation.CFDictionaryRef) (CGImageDestinationRef, error) {
+// TryCGImageDestinationCreateWithDataConsumer is like [CGImageDestinationCreateWithDataConsumer] but returns an error
+// instead of panicking if CGImageDestinationCreateWithDataConsumer is unavailable at run time.
+func TryCGImageDestinationCreateWithDataConsumer(consumer coregraphics.CGDataConsumerRef, type_ corefoundation.CFStringRef, count uintptr, options corefoundation.CFDictionaryRef) (CGImageDestinationRef, error) {
 	if _cGImageDestinationCreateWithDataConsumer == nil {
 		return *new(CGImageDestinationRef), symbolCallError("CGImageDestinationCreateWithDataConsumer", "10.4", _cGImageDestinationCreateWithDataConsumerErr)
 	}
@@ -287,9 +382,12 @@ func tryCGImageDestinationCreateWithDataConsumer(consumer coregraphics.CGDataCon
 
 // CGImageDestinationCreateWithDataConsumer creates an image destination that writes to the specified data consumer.
 //
+// It panics if CGImageDestinationCreateWithDataConsumer is unavailable at run time;
+// use [TryCGImageDestinationCreateWithDataConsumer] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/ImageIO/CGImageDestinationCreateWithDataConsumer(_:_:_:_:)
 func CGImageDestinationCreateWithDataConsumer(consumer coregraphics.CGDataConsumerRef, type_ corefoundation.CFStringRef, count uintptr, options corefoundation.CFDictionaryRef) CGImageDestinationRef {
-	result, callErr := tryCGImageDestinationCreateWithDataConsumer(consumer, type_, count, options)
+	result, callErr := TryCGImageDestinationCreateWithDataConsumer(consumer, type_, count, options)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -299,7 +397,9 @@ func CGImageDestinationCreateWithDataConsumer(consumer coregraphics.CGDataConsum
 var _cGImageDestinationCreateWithURL func(url corefoundation.CFURLRef, type_ corefoundation.CFStringRef, count uintptr, options corefoundation.CFDictionaryRef) CGImageDestinationRef
 var _cGImageDestinationCreateWithURLErr error
 
-func tryCGImageDestinationCreateWithURL(url corefoundation.CFURLRef, type_ corefoundation.CFStringRef, count uintptr, options corefoundation.CFDictionaryRef) (CGImageDestinationRef, error) {
+// TryCGImageDestinationCreateWithURL is like [CGImageDestinationCreateWithURL] but returns an error
+// instead of panicking if CGImageDestinationCreateWithURL is unavailable at run time.
+func TryCGImageDestinationCreateWithURL(url corefoundation.CFURLRef, type_ corefoundation.CFStringRef, count uintptr, options corefoundation.CFDictionaryRef) (CGImageDestinationRef, error) {
 	if _cGImageDestinationCreateWithURL == nil {
 		return *new(CGImageDestinationRef), symbolCallError("CGImageDestinationCreateWithURL", "10.4", _cGImageDestinationCreateWithURLErr)
 	}
@@ -308,9 +408,12 @@ func tryCGImageDestinationCreateWithURL(url corefoundation.CFURLRef, type_ coref
 
 // CGImageDestinationCreateWithURL creates an image destination that writes image data to the specified URL.
 //
+// It panics if CGImageDestinationCreateWithURL is unavailable at run time;
+// use [TryCGImageDestinationCreateWithURL] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/ImageIO/CGImageDestinationCreateWithURL(_:_:_:_:)
 func CGImageDestinationCreateWithURL(url corefoundation.CFURLRef, type_ corefoundation.CFStringRef, count uintptr, options corefoundation.CFDictionaryRef) CGImageDestinationRef {
-	result, callErr := tryCGImageDestinationCreateWithURL(url, type_, count, options)
+	result, callErr := TryCGImageDestinationCreateWithURL(url, type_, count, options)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -320,7 +423,9 @@ func CGImageDestinationCreateWithURL(url corefoundation.CFURLRef, type_ corefoun
 var _cGImageDestinationFinalize func(idst CGImageDestinationRef) bool
 var _cGImageDestinationFinalizeErr error
 
-func tryCGImageDestinationFinalize(idst CGImageDestinationRef) (bool, error) {
+// TryCGImageDestinationFinalize is like [CGImageDestinationFinalize] but returns an error
+// instead of panicking if CGImageDestinationFinalize is unavailable at run time.
+func TryCGImageDestinationFinalize(idst CGImageDestinationRef) (bool, error) {
 	if _cGImageDestinationFinalize == nil {
 		return false, symbolCallError("CGImageDestinationFinalize", "10.4", _cGImageDestinationFinalizeErr)
 	}
@@ -329,9 +434,12 @@ func tryCGImageDestinationFinalize(idst CGImageDestinationRef) (bool, error) {
 
 // CGImageDestinationFinalize writes image data and properties to the data, URL, or data consumer associated with the image destination.
 //
+// It panics if CGImageDestinationFinalize is unavailable at run time;
+// use [TryCGImageDestinationFinalize] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/ImageIO/CGImageDestinationFinalize(_:)
 func CGImageDestinationFinalize(idst CGImageDestinationRef) bool {
-	result, callErr := tryCGImageDestinationFinalize(idst)
+	result, callErr := TryCGImageDestinationFinalize(idst)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -341,7 +449,9 @@ func CGImageDestinationFinalize(idst CGImageDestinationRef) bool {
 var _cGImageDestinationGetTypeID func() uint
 var _cGImageDestinationGetTypeIDErr error
 
-func tryCGImageDestinationGetTypeID() (uint, error) {
+// TryCGImageDestinationGetTypeID is like [CGImageDestinationGetTypeID] but returns an error
+// instead of panicking if CGImageDestinationGetTypeID is unavailable at run time.
+func TryCGImageDestinationGetTypeID() (uint, error) {
 	if _cGImageDestinationGetTypeID == nil {
 		return 0, symbolCallError("CGImageDestinationGetTypeID", "10.4", _cGImageDestinationGetTypeIDErr)
 	}
@@ -350,9 +460,12 @@ func tryCGImageDestinationGetTypeID() (uint, error) {
 
 // CGImageDestinationGetTypeID returns the unique type identifier of an image destination opaque type.
 //
+// It panics if CGImageDestinationGetTypeID is unavailable at run time;
+// use [TryCGImageDestinationGetTypeID] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/ImageIO/CGImageDestinationGetTypeID()
 func CGImageDestinationGetTypeID() uint {
-	result, callErr := tryCGImageDestinationGetTypeID()
+	result, callErr := TryCGImageDestinationGetTypeID()
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -362,7 +475,9 @@ func CGImageDestinationGetTypeID() uint {
 var _cGImageDestinationSetProperties func(idst CGImageDestinationRef, properties corefoundation.CFDictionaryRef)
 var _cGImageDestinationSetPropertiesErr error
 
-func tryCGImageDestinationSetProperties(idst CGImageDestinationRef, properties corefoundation.CFDictionaryRef) error {
+// TryCGImageDestinationSetProperties is like [CGImageDestinationSetProperties] but returns an error
+// instead of panicking if CGImageDestinationSetProperties is unavailable at run time.
+func TryCGImageDestinationSetProperties(idst CGImageDestinationRef, properties corefoundation.CFDictionaryRef) error {
 	if _cGImageDestinationSetProperties == nil {
 		return symbolCallError("CGImageDestinationSetProperties", "10.4", _cGImageDestinationSetPropertiesErr)
 	}
@@ -372,9 +487,12 @@ func tryCGImageDestinationSetProperties(idst CGImageDestinationRef, properties c
 
 // CGImageDestinationSetProperties applies one or more properties to all images in an image destination.
 //
+// It panics if CGImageDestinationSetProperties is unavailable at run time;
+// use [TryCGImageDestinationSetProperties] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/ImageIO/CGImageDestinationSetProperties(_:_:)
 func CGImageDestinationSetProperties(idst CGImageDestinationRef, properties corefoundation.CFDictionaryRef) {
-	if callErr := tryCGImageDestinationSetProperties(idst, properties); callErr != nil {
+	if callErr := TryCGImageDestinationSetProperties(idst, properties); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -382,7 +500,9 @@ func CGImageDestinationSetProperties(idst CGImageDestinationRef, properties core
 var _cGImageMetadataCopyStringValueWithPath func(metadata CGImageMetadataRef, parent CGImageMetadataTagRef, path corefoundation.CFStringRef) corefoundation.CFStringRef
 var _cGImageMetadataCopyStringValueWithPathErr error
 
-func tryCGImageMetadataCopyStringValueWithPath(metadata CGImageMetadataRef, parent CGImageMetadataTagRef, path corefoundation.CFStringRef) (corefoundation.CFStringRef, error) {
+// TryCGImageMetadataCopyStringValueWithPath is like [CGImageMetadataCopyStringValueWithPath] but returns an error
+// instead of panicking if CGImageMetadataCopyStringValueWithPath is unavailable at run time.
+func TryCGImageMetadataCopyStringValueWithPath(metadata CGImageMetadataRef, parent CGImageMetadataTagRef, path corefoundation.CFStringRef) (corefoundation.CFStringRef, error) {
 	if _cGImageMetadataCopyStringValueWithPath == nil {
 		return *new(corefoundation.CFStringRef), symbolCallError("CGImageMetadataCopyStringValueWithPath", "10.8", _cGImageMetadataCopyStringValueWithPathErr)
 	}
@@ -391,9 +511,12 @@ func tryCGImageMetadataCopyStringValueWithPath(metadata CGImageMetadataRef, pare
 
 // CGImageMetadataCopyStringValueWithPath searches the metadata for the specified tag, and returns its string value if it exists.
 //
+// It panics if CGImageMetadataCopyStringValueWithPath is unavailable at run time;
+// use [TryCGImageMetadataCopyStringValueWithPath] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/ImageIO/CGImageMetadataCopyStringValueWithPath(_:_:_:)
 func CGImageMetadataCopyStringValueWithPath(metadata CGImageMetadataRef, parent CGImageMetadataTagRef, path corefoundation.CFStringRef) corefoundation.CFStringRef {
-	result, callErr := tryCGImageMetadataCopyStringValueWithPath(metadata, parent, path)
+	result, callErr := TryCGImageMetadataCopyStringValueWithPath(metadata, parent, path)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -403,7 +526,9 @@ func CGImageMetadataCopyStringValueWithPath(metadata CGImageMetadataRef, parent 
 var _cGImageMetadataCopyTagMatchingImageProperty func(metadata CGImageMetadataRef, dictionaryName corefoundation.CFStringRef, propertyName corefoundation.CFStringRef) CGImageMetadataTagRef
 var _cGImageMetadataCopyTagMatchingImagePropertyErr error
 
-func tryCGImageMetadataCopyTagMatchingImageProperty(metadata CGImageMetadataRef, dictionaryName corefoundation.CFStringRef, propertyName corefoundation.CFStringRef) (CGImageMetadataTagRef, error) {
+// TryCGImageMetadataCopyTagMatchingImageProperty is like [CGImageMetadataCopyTagMatchingImageProperty] but returns an error
+// instead of panicking if CGImageMetadataCopyTagMatchingImageProperty is unavailable at run time.
+func TryCGImageMetadataCopyTagMatchingImageProperty(metadata CGImageMetadataRef, dictionaryName corefoundation.CFStringRef, propertyName corefoundation.CFStringRef) (CGImageMetadataTagRef, error) {
 	if _cGImageMetadataCopyTagMatchingImageProperty == nil {
 		return *new(CGImageMetadataTagRef), symbolCallError("CGImageMetadataCopyTagMatchingImageProperty", "10.8", _cGImageMetadataCopyTagMatchingImagePropertyErr)
 	}
@@ -412,9 +537,12 @@ func tryCGImageMetadataCopyTagMatchingImageProperty(metadata CGImageMetadataRef,
 
 // CGImageMetadataCopyTagMatchingImageProperty searches for the specified image property and, if found, returns the corresponding tag object.
 //
+// It panics if CGImageMetadataCopyTagMatchingImageProperty is unavailable at run time;
+// use [TryCGImageMetadataCopyTagMatchingImageProperty] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/ImageIO/CGImageMetadataCopyTagMatchingImageProperty(_:_:_:)
 func CGImageMetadataCopyTagMatchingImageProperty(metadata CGImageMetadataRef, dictionaryName corefoundation.CFStringRef, propertyName corefoundation.CFStringRef) CGImageMetadataTagRef {
-	result, callErr := tryCGImageMetadataCopyTagMatchingImageProperty(metadata, dictionaryName, propertyName)
+	result, callErr := TryCGImageMetadataCopyTagMatchingImageProperty(metadata, dictionaryName, propertyName)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -424,7 +552,9 @@ func CGImageMetadataCopyTagMatchingImageProperty(metadata CGImageMetadataRef, di
 var _cGImageMetadataCopyTagWithPath func(metadata CGImageMetadataRef, parent CGImageMetadataTagRef, path corefoundation.CFStringRef) CGImageMetadataTagRef
 var _cGImageMetadataCopyTagWithPathErr error
 
-func tryCGImageMetadataCopyTagWithPath(metadata CGImageMetadataRef, parent CGImageMetadataTagRef, path corefoundation.CFStringRef) (CGImageMetadataTagRef, error) {
+// TryCGImageMetadataCopyTagWithPath is like [CGImageMetadataCopyTagWithPath] but returns an error
+// instead of panicking if CGImageMetadataCopyTagWithPath is unavailable at run time.
+func TryCGImageMetadataCopyTagWithPath(metadata CGImageMetadataRef, parent CGImageMetadataTagRef, path corefoundation.CFStringRef) (CGImageMetadataTagRef, error) {
 	if _cGImageMetadataCopyTagWithPath == nil {
 		return *new(CGImageMetadataTagRef), symbolCallError("CGImageMetadataCopyTagWithPath", "10.8", _cGImageMetadataCopyTagWithPathErr)
 	}
@@ -433,9 +563,12 @@ func tryCGImageMetadataCopyTagWithPath(metadata CGImageMetadataRef, parent CGIma
 
 // CGImageMetadataCopyTagWithPath searches for a specific metadata tag within a metadata collection.
 //
+// It panics if CGImageMetadataCopyTagWithPath is unavailable at run time;
+// use [TryCGImageMetadataCopyTagWithPath] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/ImageIO/CGImageMetadataCopyTagWithPath(_:_:_:)
 func CGImageMetadataCopyTagWithPath(metadata CGImageMetadataRef, parent CGImageMetadataTagRef, path corefoundation.CFStringRef) CGImageMetadataTagRef {
-	result, callErr := tryCGImageMetadataCopyTagWithPath(metadata, parent, path)
+	result, callErr := TryCGImageMetadataCopyTagWithPath(metadata, parent, path)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -445,7 +578,9 @@ func CGImageMetadataCopyTagWithPath(metadata CGImageMetadataRef, parent CGImageM
 var _cGImageMetadataCopyTags func(metadata CGImageMetadataRef) corefoundation.CFArrayRef
 var _cGImageMetadataCopyTagsErr error
 
-func tryCGImageMetadataCopyTags(metadata CGImageMetadataRef) (corefoundation.CFArrayRef, error) {
+// TryCGImageMetadataCopyTags is like [CGImageMetadataCopyTags] but returns an error
+// instead of panicking if CGImageMetadataCopyTags is unavailable at run time.
+func TryCGImageMetadataCopyTags(metadata CGImageMetadataRef) (corefoundation.CFArrayRef, error) {
 	if _cGImageMetadataCopyTags == nil {
 		return *new(corefoundation.CFArrayRef), symbolCallError("CGImageMetadataCopyTags", "10.8", _cGImageMetadataCopyTagsErr)
 	}
@@ -454,9 +589,12 @@ func tryCGImageMetadataCopyTags(metadata CGImageMetadataRef) (corefoundation.CFA
 
 // CGImageMetadataCopyTags returns an array of root-level metadata tags from the specified metadata object.
 //
+// It panics if CGImageMetadataCopyTags is unavailable at run time;
+// use [TryCGImageMetadataCopyTags] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/ImageIO/CGImageMetadataCopyTags(_:)
 func CGImageMetadataCopyTags(metadata CGImageMetadataRef) corefoundation.CFArrayRef {
-	result, callErr := tryCGImageMetadataCopyTags(metadata)
+	result, callErr := TryCGImageMetadataCopyTags(metadata)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -466,7 +604,9 @@ func CGImageMetadataCopyTags(metadata CGImageMetadataRef) corefoundation.CFArray
 var _cGImageMetadataCreateFromXMPData func(data corefoundation.CFDataRef) CGImageMetadataRef
 var _cGImageMetadataCreateFromXMPDataErr error
 
-func tryCGImageMetadataCreateFromXMPData(data corefoundation.CFDataRef) (CGImageMetadataRef, error) {
+// TryCGImageMetadataCreateFromXMPData is like [CGImageMetadataCreateFromXMPData] but returns an error
+// instead of panicking if CGImageMetadataCreateFromXMPData is unavailable at run time.
+func TryCGImageMetadataCreateFromXMPData(data corefoundation.CFDataRef) (CGImageMetadataRef, error) {
 	if _cGImageMetadataCreateFromXMPData == nil {
 		return *new(CGImageMetadataRef), symbolCallError("CGImageMetadataCreateFromXMPData", "10.8", _cGImageMetadataCreateFromXMPDataErr)
 	}
@@ -475,9 +615,12 @@ func tryCGImageMetadataCreateFromXMPData(data corefoundation.CFDataRef) (CGImage
 
 // CGImageMetadataCreateFromXMPData creates a collection of metadata tags from the specified XMP data.
 //
+// It panics if CGImageMetadataCreateFromXMPData is unavailable at run time;
+// use [TryCGImageMetadataCreateFromXMPData] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/ImageIO/CGImageMetadataCreateFromXMPData(_:)
 func CGImageMetadataCreateFromXMPData(data corefoundation.CFDataRef) CGImageMetadataRef {
-	result, callErr := tryCGImageMetadataCreateFromXMPData(data)
+	result, callErr := TryCGImageMetadataCreateFromXMPData(data)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -487,7 +630,9 @@ func CGImageMetadataCreateFromXMPData(data corefoundation.CFDataRef) CGImageMeta
 var _cGImageMetadataCreateMutable func() CGMutableImageMetadataRef
 var _cGImageMetadataCreateMutableErr error
 
-func tryCGImageMetadataCreateMutable() (CGMutableImageMetadataRef, error) {
+// TryCGImageMetadataCreateMutable is like [CGImageMetadataCreateMutable] but returns an error
+// instead of panicking if CGImageMetadataCreateMutable is unavailable at run time.
+func TryCGImageMetadataCreateMutable() (CGMutableImageMetadataRef, error) {
 	if _cGImageMetadataCreateMutable == nil {
 		return *new(CGMutableImageMetadataRef), symbolCallError("CGImageMetadataCreateMutable", "10.8", _cGImageMetadataCreateMutableErr)
 	}
@@ -496,9 +641,12 @@ func tryCGImageMetadataCreateMutable() (CGMutableImageMetadataRef, error) {
 
 // CGImageMetadataCreateMutable creates an empty, mutable image metdata opaque type.
 //
+// It panics if CGImageMetadataCreateMutable is unavailable at run time;
+// use [TryCGImageMetadataCreateMutable] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/ImageIO/CGImageMetadataCreateMutable()
 func CGImageMetadataCreateMutable() CGMutableImageMetadataRef {
-	result, callErr := tryCGImageMetadataCreateMutable()
+	result, callErr := TryCGImageMetadataCreateMutable()
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -508,7 +656,9 @@ func CGImageMetadataCreateMutable() CGMutableImageMetadataRef {
 var _cGImageMetadataCreateMutableCopy func(metadata CGImageMetadataRef) CGMutableImageMetadataRef
 var _cGImageMetadataCreateMutableCopyErr error
 
-func tryCGImageMetadataCreateMutableCopy(metadata CGImageMetadataRef) (CGMutableImageMetadataRef, error) {
+// TryCGImageMetadataCreateMutableCopy is like [CGImageMetadataCreateMutableCopy] but returns an error
+// instead of panicking if CGImageMetadataCreateMutableCopy is unavailable at run time.
+func TryCGImageMetadataCreateMutableCopy(metadata CGImageMetadataRef) (CGMutableImageMetadataRef, error) {
 	if _cGImageMetadataCreateMutableCopy == nil {
 		return *new(CGMutableImageMetadataRef), symbolCallError("CGImageMetadataCreateMutableCopy", "10.8", _cGImageMetadataCreateMutableCopyErr)
 	}
@@ -517,9 +667,12 @@ func tryCGImageMetadataCreateMutableCopy(metadata CGImageMetadataRef) (CGMutable
 
 // CGImageMetadataCreateMutableCopy creates a deep, mutable copy of the specified metadata information.
 //
+// It panics if CGImageMetadataCreateMutableCopy is unavailable at run time;
+// use [TryCGImageMetadataCreateMutableCopy] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/ImageIO/CGImageMetadataCreateMutableCopy(_:)
 func CGImageMetadataCreateMutableCopy(metadata CGImageMetadataRef) CGMutableImageMetadataRef {
-	result, callErr := tryCGImageMetadataCreateMutableCopy(metadata)
+	result, callErr := TryCGImageMetadataCreateMutableCopy(metadata)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -529,7 +682,9 @@ func CGImageMetadataCreateMutableCopy(metadata CGImageMetadataRef) CGMutableImag
 var _cGImageMetadataCreateXMPData func(metadata CGImageMetadataRef, options corefoundation.CFDictionaryRef) corefoundation.CFDataRef
 var _cGImageMetadataCreateXMPDataErr error
 
-func tryCGImageMetadataCreateXMPData(metadata CGImageMetadataRef, options corefoundation.CFDictionaryRef) (corefoundation.CFDataRef, error) {
+// TryCGImageMetadataCreateXMPData is like [CGImageMetadataCreateXMPData] but returns an error
+// instead of panicking if CGImageMetadataCreateXMPData is unavailable at run time.
+func TryCGImageMetadataCreateXMPData(metadata CGImageMetadataRef, options corefoundation.CFDictionaryRef) (corefoundation.CFDataRef, error) {
 	if _cGImageMetadataCreateXMPData == nil {
 		return *new(corefoundation.CFDataRef), symbolCallError("CGImageMetadataCreateXMPData", "10.8", _cGImageMetadataCreateXMPDataErr)
 	}
@@ -538,9 +693,12 @@ func tryCGImageMetadataCreateXMPData(metadata CGImageMetadataRef, options corefo
 
 // CGImageMetadataCreateXMPData returns a data object that contains the metadata object’s contents serialized into the XMP format.
 //
+// It panics if CGImageMetadataCreateXMPData is unavailable at run time;
+// use [TryCGImageMetadataCreateXMPData] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/ImageIO/CGImageMetadataCreateXMPData(_:_:)
 func CGImageMetadataCreateXMPData(metadata CGImageMetadataRef, options corefoundation.CFDictionaryRef) corefoundation.CFDataRef {
-	result, callErr := tryCGImageMetadataCreateXMPData(metadata, options)
+	result, callErr := TryCGImageMetadataCreateXMPData(metadata, options)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -550,7 +708,9 @@ func CGImageMetadataCreateXMPData(metadata CGImageMetadataRef, options corefound
 var _cGImageMetadataEnumerateTagsUsingBlock func(metadata CGImageMetadataRef, rootPath corefoundation.CFStringRef, options corefoundation.CFDictionaryRef, block unsafe.Pointer)
 var _cGImageMetadataEnumerateTagsUsingBlockErr error
 
-func tryCGImageMetadataEnumerateTagsUsingBlock(metadata CGImageMetadataRef, rootPath corefoundation.CFStringRef, options corefoundation.CFDictionaryRef, block CGImageMetadataTagBlock) error {
+// TryCGImageMetadataEnumerateTagsUsingBlock is like [CGImageMetadataEnumerateTagsUsingBlock] but returns an error
+// instead of panicking if CGImageMetadataEnumerateTagsUsingBlock is unavailable at run time.
+func TryCGImageMetadataEnumerateTagsUsingBlock(metadata CGImageMetadataRef, rootPath corefoundation.CFStringRef, options corefoundation.CFDictionaryRef, block CGImageMetadataTagBlock) error {
 	if _cGImageMetadataEnumerateTagsUsingBlock == nil {
 		return symbolCallError("CGImageMetadataEnumerateTagsUsingBlock", "10.8", _cGImageMetadataEnumerateTagsUsingBlockErr)
 	}
@@ -565,9 +725,12 @@ func tryCGImageMetadataEnumerateTagsUsingBlock(metadata CGImageMetadataRef, root
 
 // CGImageMetadataEnumerateTagsUsingBlock enumerates the tags of a metadata object and executes the specified block on each tag.
 //
+// It panics if CGImageMetadataEnumerateTagsUsingBlock is unavailable at run time;
+// use [TryCGImageMetadataEnumerateTagsUsingBlock] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/ImageIO/CGImageMetadataEnumerateTagsUsingBlock(_:_:_:_:)
 func CGImageMetadataEnumerateTagsUsingBlock(metadata CGImageMetadataRef, rootPath corefoundation.CFStringRef, options corefoundation.CFDictionaryRef, block CGImageMetadataTagBlock) {
-	if callErr := tryCGImageMetadataEnumerateTagsUsingBlock(metadata, rootPath, options, block); callErr != nil {
+	if callErr := TryCGImageMetadataEnumerateTagsUsingBlock(metadata, rootPath, options, block); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -575,7 +738,9 @@ func CGImageMetadataEnumerateTagsUsingBlock(metadata CGImageMetadataRef, rootPat
 var _cGImageMetadataGetTypeID func() uint
 var _cGImageMetadataGetTypeIDErr error
 
-func tryCGImageMetadataGetTypeID() (uint, error) {
+// TryCGImageMetadataGetTypeID is like [CGImageMetadataGetTypeID] but returns an error
+// instead of panicking if CGImageMetadataGetTypeID is unavailable at run time.
+func TryCGImageMetadataGetTypeID() (uint, error) {
 	if _cGImageMetadataGetTypeID == nil {
 		return 0, symbolCallError("CGImageMetadataGetTypeID", "10.8", _cGImageMetadataGetTypeIDErr)
 	}
@@ -584,9 +749,12 @@ func tryCGImageMetadataGetTypeID() (uint, error) {
 
 // CGImageMetadataGetTypeID returns the type identifier for metadata objects.
 //
+// It panics if CGImageMetadataGetTypeID is unavailable at run time;
+// use [TryCGImageMetadataGetTypeID] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/ImageIO/CGImageMetadataGetTypeID()
 func CGImageMetadataGetTypeID() uint {
-	result, callErr := tryCGImageMetadataGetTypeID()
+	result, callErr := TryCGImageMetadataGetTypeID()
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -596,7 +764,9 @@ func CGImageMetadataGetTypeID() uint {
 var _cGImageMetadataRegisterNamespaceForPrefix func(metadata CGMutableImageMetadataRef, xmlns corefoundation.CFStringRef, prefix corefoundation.CFStringRef, err *corefoundation.CFErrorRef) bool
 var _cGImageMetadataRegisterNamespaceForPrefixErr error
 
-func tryCGImageMetadataRegisterNamespaceForPrefix(metadata CGMutableImageMetadataRef, xmlns corefoundation.CFStringRef, prefix corefoundation.CFStringRef, err *corefoundation.CFErrorRef) (bool, error) {
+// TryCGImageMetadataRegisterNamespaceForPrefix is like [CGImageMetadataRegisterNamespaceForPrefix] but returns an error
+// instead of panicking if CGImageMetadataRegisterNamespaceForPrefix is unavailable at run time.
+func TryCGImageMetadataRegisterNamespaceForPrefix(metadata CGMutableImageMetadataRef, xmlns corefoundation.CFStringRef, prefix corefoundation.CFStringRef, err *corefoundation.CFErrorRef) (bool, error) {
 	if _cGImageMetadataRegisterNamespaceForPrefix == nil {
 		return false, symbolCallError("CGImageMetadataRegisterNamespaceForPrefix", "10.8", _cGImageMetadataRegisterNamespaceForPrefixErr)
 	}
@@ -605,9 +775,12 @@ func tryCGImageMetadataRegisterNamespaceForPrefix(metadata CGMutableImageMetadat
 
 // CGImageMetadataRegisterNamespaceForPrefix registers the specified namespace and prefix with the metadata object.
 //
+// It panics if CGImageMetadataRegisterNamespaceForPrefix is unavailable at run time;
+// use [TryCGImageMetadataRegisterNamespaceForPrefix] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/ImageIO/CGImageMetadataRegisterNamespaceForPrefix(_:_:_:_:)
 func CGImageMetadataRegisterNamespaceForPrefix(metadata CGMutableImageMetadataRef, xmlns corefoundation.CFStringRef, prefix corefoundation.CFStringRef, err *corefoundation.CFErrorRef) bool {
-	result, callErr := tryCGImageMetadataRegisterNamespaceForPrefix(metadata, xmlns, prefix, err)
+	result, callErr := TryCGImageMetadataRegisterNamespaceForPrefix(metadata, xmlns, prefix, err)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -617,7 +790,9 @@ func CGImageMetadataRegisterNamespaceForPrefix(metadata CGMutableImageMetadataRe
 var _cGImageMetadataRemoveTagWithPath func(metadata CGMutableImageMetadataRef, parent CGImageMetadataTagRef, path corefoundation.CFStringRef) bool
 var _cGImageMetadataRemoveTagWithPathErr error
 
-func tryCGImageMetadataRemoveTagWithPath(metadata CGMutableImageMetadataRef, parent CGImageMetadataTagRef, path corefoundation.CFStringRef) (bool, error) {
+// TryCGImageMetadataRemoveTagWithPath is like [CGImageMetadataRemoveTagWithPath] but returns an error
+// instead of panicking if CGImageMetadataRemoveTagWithPath is unavailable at run time.
+func TryCGImageMetadataRemoveTagWithPath(metadata CGMutableImageMetadataRef, parent CGImageMetadataTagRef, path corefoundation.CFStringRef) (bool, error) {
 	if _cGImageMetadataRemoveTagWithPath == nil {
 		return false, symbolCallError("CGImageMetadataRemoveTagWithPath", "10.8", _cGImageMetadataRemoveTagWithPathErr)
 	}
@@ -626,9 +801,12 @@ func tryCGImageMetadataRemoveTagWithPath(metadata CGMutableImageMetadataRef, par
 
 // CGImageMetadataRemoveTagWithPath removes the tag at the specified path from the metadata object.
 //
+// It panics if CGImageMetadataRemoveTagWithPath is unavailable at run time;
+// use [TryCGImageMetadataRemoveTagWithPath] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/ImageIO/CGImageMetadataRemoveTagWithPath(_:_:_:)
 func CGImageMetadataRemoveTagWithPath(metadata CGMutableImageMetadataRef, parent CGImageMetadataTagRef, path corefoundation.CFStringRef) bool {
-	result, callErr := tryCGImageMetadataRemoveTagWithPath(metadata, parent, path)
+	result, callErr := TryCGImageMetadataRemoveTagWithPath(metadata, parent, path)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -638,7 +816,9 @@ func CGImageMetadataRemoveTagWithPath(metadata CGMutableImageMetadataRef, parent
 var _cGImageMetadataSetTagWithPath func(metadata CGMutableImageMetadataRef, parent CGImageMetadataTagRef, path corefoundation.CFStringRef, tag CGImageMetadataTagRef) bool
 var _cGImageMetadataSetTagWithPathErr error
 
-func tryCGImageMetadataSetTagWithPath(metadata CGMutableImageMetadataRef, parent CGImageMetadataTagRef, path corefoundation.CFStringRef, tag CGImageMetadataTagRef) (bool, error) {
+// TryCGImageMetadataSetTagWithPath is like [CGImageMetadataSetTagWithPath] but returns an error
+// instead of panicking if CGImageMetadataSetTagWithPath is unavailable at run time.
+func TryCGImageMetadataSetTagWithPath(metadata CGMutableImageMetadataRef, parent CGImageMetadataTagRef, path corefoundation.CFStringRef, tag CGImageMetadataTagRef) (bool, error) {
 	if _cGImageMetadataSetTagWithPath == nil {
 		return false, symbolCallError("CGImageMetadataSetTagWithPath", "10.8", _cGImageMetadataSetTagWithPathErr)
 	}
@@ -647,9 +827,12 @@ func tryCGImageMetadataSetTagWithPath(metadata CGMutableImageMetadataRef, parent
 
 // CGImageMetadataSetTagWithPath sets the tag at the specified path in the metadata object.
 //
+// It panics if CGImageMetadataSetTagWithPath is unavailable at run time;
+// use [TryCGImageMetadataSetTagWithPath] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/ImageIO/CGImageMetadataSetTagWithPath(_:_:_:_:)
 func CGImageMetadataSetTagWithPath(metadata CGMutableImageMetadataRef, parent CGImageMetadataTagRef, path corefoundation.CFStringRef, tag CGImageMetadataTagRef) bool {
-	result, callErr := tryCGImageMetadataSetTagWithPath(metadata, parent, path, tag)
+	result, callErr := TryCGImageMetadataSetTagWithPath(metadata, parent, path, tag)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -659,7 +842,9 @@ func CGImageMetadataSetTagWithPath(metadata CGMutableImageMetadataRef, parent CG
 var _cGImageMetadataSetValueMatchingImageProperty func(metadata CGMutableImageMetadataRef, dictionaryName corefoundation.CFStringRef, propertyName corefoundation.CFStringRef, value corefoundation.CFTypeRef) bool
 var _cGImageMetadataSetValueMatchingImagePropertyErr error
 
-func tryCGImageMetadataSetValueMatchingImageProperty(metadata CGMutableImageMetadataRef, dictionaryName corefoundation.CFStringRef, propertyName corefoundation.CFStringRef, value corefoundation.CFTypeRef) (bool, error) {
+// TryCGImageMetadataSetValueMatchingImageProperty is like [CGImageMetadataSetValueMatchingImageProperty] but returns an error
+// instead of panicking if CGImageMetadataSetValueMatchingImageProperty is unavailable at run time.
+func TryCGImageMetadataSetValueMatchingImageProperty(metadata CGMutableImageMetadataRef, dictionaryName corefoundation.CFStringRef, propertyName corefoundation.CFStringRef, value corefoundation.CFTypeRef) (bool, error) {
 	if _cGImageMetadataSetValueMatchingImageProperty == nil {
 		return false, symbolCallError("CGImageMetadataSetValueMatchingImageProperty", "10.8", _cGImageMetadataSetValueMatchingImagePropertyErr)
 	}
@@ -668,9 +853,12 @@ func tryCGImageMetadataSetValueMatchingImageProperty(metadata CGMutableImageMeta
 
 // CGImageMetadataSetValueMatchingImageProperty updates the value of the metadata tag assigned to the specified image property.
 //
+// It panics if CGImageMetadataSetValueMatchingImageProperty is unavailable at run time;
+// use [TryCGImageMetadataSetValueMatchingImageProperty] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/ImageIO/CGImageMetadataSetValueMatchingImageProperty(_:_:_:_:)
 func CGImageMetadataSetValueMatchingImageProperty(metadata CGMutableImageMetadataRef, dictionaryName corefoundation.CFStringRef, propertyName corefoundation.CFStringRef, value corefoundation.CFTypeRef) bool {
-	result, callErr := tryCGImageMetadataSetValueMatchingImageProperty(metadata, dictionaryName, propertyName, value)
+	result, callErr := TryCGImageMetadataSetValueMatchingImageProperty(metadata, dictionaryName, propertyName, value)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -680,7 +868,9 @@ func CGImageMetadataSetValueMatchingImageProperty(metadata CGMutableImageMetadat
 var _cGImageMetadataSetValueWithPath func(metadata CGMutableImageMetadataRef, parent CGImageMetadataTagRef, path corefoundation.CFStringRef, value corefoundation.CFTypeRef) bool
 var _cGImageMetadataSetValueWithPathErr error
 
-func tryCGImageMetadataSetValueWithPath(metadata CGMutableImageMetadataRef, parent CGImageMetadataTagRef, path corefoundation.CFStringRef, value corefoundation.CFTypeRef) (bool, error) {
+// TryCGImageMetadataSetValueWithPath is like [CGImageMetadataSetValueWithPath] but returns an error
+// instead of panicking if CGImageMetadataSetValueWithPath is unavailable at run time.
+func TryCGImageMetadataSetValueWithPath(metadata CGMutableImageMetadataRef, parent CGImageMetadataTagRef, path corefoundation.CFStringRef, value corefoundation.CFTypeRef) (bool, error) {
 	if _cGImageMetadataSetValueWithPath == nil {
 		return false, symbolCallError("CGImageMetadataSetValueWithPath", "10.8", _cGImageMetadataSetValueWithPathErr)
 	}
@@ -689,9 +879,12 @@ func tryCGImageMetadataSetValueWithPath(metadata CGMutableImageMetadataRef, pare
 
 // CGImageMetadataSetValueWithPath update the value of an existing metadata tag, or create a new tag using the specified information.
 //
+// It panics if CGImageMetadataSetValueWithPath is unavailable at run time;
+// use [TryCGImageMetadataSetValueWithPath] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/ImageIO/CGImageMetadataSetValueWithPath(_:_:_:_:)
 func CGImageMetadataSetValueWithPath(metadata CGMutableImageMetadataRef, parent CGImageMetadataTagRef, path corefoundation.CFStringRef, value corefoundation.CFTypeRef) bool {
-	result, callErr := tryCGImageMetadataSetValueWithPath(metadata, parent, path, value)
+	result, callErr := TryCGImageMetadataSetValueWithPath(metadata, parent, path, value)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -701,7 +894,9 @@ func CGImageMetadataSetValueWithPath(metadata CGMutableImageMetadataRef, parent 
 var _cGImageMetadataTagCopyName func(tag CGImageMetadataTagRef) corefoundation.CFStringRef
 var _cGImageMetadataTagCopyNameErr error
 
-func tryCGImageMetadataTagCopyName(tag CGImageMetadataTagRef) (corefoundation.CFStringRef, error) {
+// TryCGImageMetadataTagCopyName is like [CGImageMetadataTagCopyName] but returns an error
+// instead of panicking if CGImageMetadataTagCopyName is unavailable at run time.
+func TryCGImageMetadataTagCopyName(tag CGImageMetadataTagRef) (corefoundation.CFStringRef, error) {
 	if _cGImageMetadataTagCopyName == nil {
 		return *new(corefoundation.CFStringRef), symbolCallError("CGImageMetadataTagCopyName", "10.8", _cGImageMetadataTagCopyNameErr)
 	}
@@ -710,9 +905,12 @@ func tryCGImageMetadataTagCopyName(tag CGImageMetadataTagRef) (corefoundation.CF
 
 // CGImageMetadataTagCopyName returns an immutable copy of the tag’s name.
 //
+// It panics if CGImageMetadataTagCopyName is unavailable at run time;
+// use [TryCGImageMetadataTagCopyName] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/ImageIO/CGImageMetadataTagCopyName(_:)
 func CGImageMetadataTagCopyName(tag CGImageMetadataTagRef) corefoundation.CFStringRef {
-	result, callErr := tryCGImageMetadataTagCopyName(tag)
+	result, callErr := TryCGImageMetadataTagCopyName(tag)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -722,7 +920,9 @@ func CGImageMetadataTagCopyName(tag CGImageMetadataTagRef) corefoundation.CFStri
 var _cGImageMetadataTagCopyNamespace func(tag CGImageMetadataTagRef) corefoundation.CFStringRef
 var _cGImageMetadataTagCopyNamespaceErr error
 
-func tryCGImageMetadataTagCopyNamespace(tag CGImageMetadataTagRef) (corefoundation.CFStringRef, error) {
+// TryCGImageMetadataTagCopyNamespace is like [CGImageMetadataTagCopyNamespace] but returns an error
+// instead of panicking if CGImageMetadataTagCopyNamespace is unavailable at run time.
+func TryCGImageMetadataTagCopyNamespace(tag CGImageMetadataTagRef) (corefoundation.CFStringRef, error) {
 	if _cGImageMetadataTagCopyNamespace == nil {
 		return *new(corefoundation.CFStringRef), symbolCallError("CGImageMetadataTagCopyNamespace", "10.8", _cGImageMetadataTagCopyNamespaceErr)
 	}
@@ -731,9 +931,12 @@ func tryCGImageMetadataTagCopyNamespace(tag CGImageMetadataTagRef) (corefoundati
 
 // CGImageMetadataTagCopyNamespace returns an immutable copy of the tag’s XMP namespace.
 //
+// It panics if CGImageMetadataTagCopyNamespace is unavailable at run time;
+// use [TryCGImageMetadataTagCopyNamespace] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/ImageIO/CGImageMetadataTagCopyNamespace(_:)
 func CGImageMetadataTagCopyNamespace(tag CGImageMetadataTagRef) corefoundation.CFStringRef {
-	result, callErr := tryCGImageMetadataTagCopyNamespace(tag)
+	result, callErr := TryCGImageMetadataTagCopyNamespace(tag)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -743,7 +946,9 @@ func CGImageMetadataTagCopyNamespace(tag CGImageMetadataTagRef) corefoundation.C
 var _cGImageMetadataTagCopyPrefix func(tag CGImageMetadataTagRef) corefoundation.CFStringRef
 var _cGImageMetadataTagCopyPrefixErr error
 
-func tryCGImageMetadataTagCopyPrefix(tag CGImageMetadataTagRef) (corefoundation.CFStringRef, error) {
+// TryCGImageMetadataTagCopyPrefix is like [CGImageMetadataTagCopyPrefix] but returns an error
+// instead of panicking if CGImageMetadataTagCopyPrefix is unavailable at run time.
+func TryCGImageMetadataTagCopyPrefix(tag CGImageMetadataTagRef) (corefoundation.CFStringRef, error) {
 	if _cGImageMetadataTagCopyPrefix == nil {
 		return *new(corefoundation.CFStringRef), symbolCallError("CGImageMetadataTagCopyPrefix", "10.8", _cGImageMetadataTagCopyPrefixErr)
 	}
@@ -752,9 +957,12 @@ func tryCGImageMetadataTagCopyPrefix(tag CGImageMetadataTagRef) (corefoundation.
 
 // CGImageMetadataTagCopyPrefix returns an immutable copy of the tag’s prefix.
 //
+// It panics if CGImageMetadataTagCopyPrefix is unavailable at run time;
+// use [TryCGImageMetadataTagCopyPrefix] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/ImageIO/CGImageMetadataTagCopyPrefix(_:)
 func CGImageMetadataTagCopyPrefix(tag CGImageMetadataTagRef) corefoundation.CFStringRef {
-	result, callErr := tryCGImageMetadataTagCopyPrefix(tag)
+	result, callErr := TryCGImageMetadataTagCopyPrefix(tag)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -764,7 +972,9 @@ func CGImageMetadataTagCopyPrefix(tag CGImageMetadataTagRef) corefoundation.CFSt
 var _cGImageMetadataTagCopyQualifiers func(tag CGImageMetadataTagRef) corefoundation.CFArrayRef
 var _cGImageMetadataTagCopyQualifiersErr error
 
-func tryCGImageMetadataTagCopyQualifiers(tag CGImageMetadataTagRef) (corefoundation.CFArrayRef, error) {
+// TryCGImageMetadataTagCopyQualifiers is like [CGImageMetadataTagCopyQualifiers] but returns an error
+// instead of panicking if CGImageMetadataTagCopyQualifiers is unavailable at run time.
+func TryCGImageMetadataTagCopyQualifiers(tag CGImageMetadataTagRef) (corefoundation.CFArrayRef, error) {
 	if _cGImageMetadataTagCopyQualifiers == nil {
 		return *new(corefoundation.CFArrayRef), symbolCallError("CGImageMetadataTagCopyQualifiers", "10.8", _cGImageMetadataTagCopyQualifiersErr)
 	}
@@ -773,9 +983,12 @@ func tryCGImageMetadataTagCopyQualifiers(tag CGImageMetadataTagRef) (corefoundat
 
 // CGImageMetadataTagCopyQualifiers returns a shallow copy of the metadata tags that act as qualifiers for the current tag.
 //
+// It panics if CGImageMetadataTagCopyQualifiers is unavailable at run time;
+// use [TryCGImageMetadataTagCopyQualifiers] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/ImageIO/CGImageMetadataTagCopyQualifiers(_:)
 func CGImageMetadataTagCopyQualifiers(tag CGImageMetadataTagRef) corefoundation.CFArrayRef {
-	result, callErr := tryCGImageMetadataTagCopyQualifiers(tag)
+	result, callErr := TryCGImageMetadataTagCopyQualifiers(tag)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -785,7 +998,9 @@ func CGImageMetadataTagCopyQualifiers(tag CGImageMetadataTagRef) corefoundation.
 var _cGImageMetadataTagCopyValue func(tag CGImageMetadataTagRef) corefoundation.CFTypeRef
 var _cGImageMetadataTagCopyValueErr error
 
-func tryCGImageMetadataTagCopyValue(tag CGImageMetadataTagRef) (corefoundation.CFTypeRef, error) {
+// TryCGImageMetadataTagCopyValue is like [CGImageMetadataTagCopyValue] but returns an error
+// instead of panicking if CGImageMetadataTagCopyValue is unavailable at run time.
+func TryCGImageMetadataTagCopyValue(tag CGImageMetadataTagRef) (corefoundation.CFTypeRef, error) {
 	if _cGImageMetadataTagCopyValue == nil {
 		return *new(corefoundation.CFTypeRef), symbolCallError("CGImageMetadataTagCopyValue", "10.8", _cGImageMetadataTagCopyValueErr)
 	}
@@ -794,9 +1009,12 @@ func tryCGImageMetadataTagCopyValue(tag CGImageMetadataTagRef) (corefoundation.C
 
 // CGImageMetadataTagCopyValue returns a shallow copy of the tag’s value, which is suitable only for reading.
 //
+// It panics if CGImageMetadataTagCopyValue is unavailable at run time;
+// use [TryCGImageMetadataTagCopyValue] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/ImageIO/CGImageMetadataTagCopyValue(_:)
 func CGImageMetadataTagCopyValue(tag CGImageMetadataTagRef) corefoundation.CFTypeRef {
-	result, callErr := tryCGImageMetadataTagCopyValue(tag)
+	result, callErr := TryCGImageMetadataTagCopyValue(tag)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -806,7 +1024,9 @@ func CGImageMetadataTagCopyValue(tag CGImageMetadataTagRef) corefoundation.CFTyp
 var _cGImageMetadataTagCreate func(xmlns corefoundation.CFStringRef, prefix corefoundation.CFStringRef, name corefoundation.CFStringRef, type_ CGImageMetadataType, value corefoundation.CFTypeRef) CGImageMetadataTagRef
 var _cGImageMetadataTagCreateErr error
 
-func tryCGImageMetadataTagCreate(xmlns corefoundation.CFStringRef, prefix corefoundation.CFStringRef, name corefoundation.CFStringRef, type_ CGImageMetadataType, value corefoundation.CFTypeRef) (CGImageMetadataTagRef, error) {
+// TryCGImageMetadataTagCreate is like [CGImageMetadataTagCreate] but returns an error
+// instead of panicking if CGImageMetadataTagCreate is unavailable at run time.
+func TryCGImageMetadataTagCreate(xmlns corefoundation.CFStringRef, prefix corefoundation.CFStringRef, name corefoundation.CFStringRef, type_ CGImageMetadataType, value corefoundation.CFTypeRef) (CGImageMetadataTagRef, error) {
 	if _cGImageMetadataTagCreate == nil {
 		return *new(CGImageMetadataTagRef), symbolCallError("CGImageMetadataTagCreate", "10.8", _cGImageMetadataTagCreateErr)
 	}
@@ -815,9 +1035,12 @@ func tryCGImageMetadataTagCreate(xmlns corefoundation.CFStringRef, prefix corefo
 
 // CGImageMetadataTagCreate creates a new image metadata tag, and fills it with the specified information.
 //
+// It panics if CGImageMetadataTagCreate is unavailable at run time;
+// use [TryCGImageMetadataTagCreate] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/ImageIO/CGImageMetadataTagCreate(_:_:_:_:_:)
 func CGImageMetadataTagCreate(xmlns corefoundation.CFStringRef, prefix corefoundation.CFStringRef, name corefoundation.CFStringRef, type_ CGImageMetadataType, value corefoundation.CFTypeRef) CGImageMetadataTagRef {
-	result, callErr := tryCGImageMetadataTagCreate(xmlns, prefix, name, type_, value)
+	result, callErr := TryCGImageMetadataTagCreate(xmlns, prefix, name, type_, value)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -827,7 +1050,9 @@ func CGImageMetadataTagCreate(xmlns corefoundation.CFStringRef, prefix corefound
 var _cGImageMetadataTagGetType func(tag CGImageMetadataTagRef) CGImageMetadataType
 var _cGImageMetadataTagGetTypeErr error
 
-func tryCGImageMetadataTagGetType(tag CGImageMetadataTagRef) (CGImageMetadataType, error) {
+// TryCGImageMetadataTagGetType is like [CGImageMetadataTagGetType] but returns an error
+// instead of panicking if CGImageMetadataTagGetType is unavailable at run time.
+func TryCGImageMetadataTagGetType(tag CGImageMetadataTagRef) (CGImageMetadataType, error) {
 	if _cGImageMetadataTagGetType == nil {
 		return *new(CGImageMetadataType), symbolCallError("CGImageMetadataTagGetType", "10.8", _cGImageMetadataTagGetTypeErr)
 	}
@@ -836,9 +1061,12 @@ func tryCGImageMetadataTagGetType(tag CGImageMetadataTagRef) (CGImageMetadataTyp
 
 // CGImageMetadataTagGetType returns the type of the metadata tag’s value.
 //
+// It panics if CGImageMetadataTagGetType is unavailable at run time;
+// use [TryCGImageMetadataTagGetType] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/ImageIO/CGImageMetadataTagGetType(_:)
 func CGImageMetadataTagGetType(tag CGImageMetadataTagRef) CGImageMetadataType {
-	result, callErr := tryCGImageMetadataTagGetType(tag)
+	result, callErr := TryCGImageMetadataTagGetType(tag)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -848,7 +1076,9 @@ func CGImageMetadataTagGetType(tag CGImageMetadataTagRef) CGImageMetadataType {
 var _cGImageMetadataTagGetTypeID func() uint
 var _cGImageMetadataTagGetTypeIDErr error
 
-func tryCGImageMetadataTagGetTypeID() (uint, error) {
+// TryCGImageMetadataTagGetTypeID is like [CGImageMetadataTagGetTypeID] but returns an error
+// instead of panicking if CGImageMetadataTagGetTypeID is unavailable at run time.
+func TryCGImageMetadataTagGetTypeID() (uint, error) {
 	if _cGImageMetadataTagGetTypeID == nil {
 		return 0, symbolCallError("CGImageMetadataTagGetTypeID", "10.8", _cGImageMetadataTagGetTypeIDErr)
 	}
@@ -857,9 +1087,12 @@ func tryCGImageMetadataTagGetTypeID() (uint, error) {
 
 // CGImageMetadataTagGetTypeID returns the type identifier for the image metadata tag opaque type
 //
+// It panics if CGImageMetadataTagGetTypeID is unavailable at run time;
+// use [TryCGImageMetadataTagGetTypeID] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/ImageIO/CGImageMetadataTagGetTypeID()
 func CGImageMetadataTagGetTypeID() uint {
-	result, callErr := tryCGImageMetadataTagGetTypeID()
+	result, callErr := TryCGImageMetadataTagGetTypeID()
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -869,7 +1102,9 @@ func CGImageMetadataTagGetTypeID() uint {
 var _cGImageSourceCopyAuxiliaryDataInfoAtIndex func(isrc CGImageSourceRef, index uintptr, auxiliaryImageDataType corefoundation.CFStringRef) corefoundation.CFDictionaryRef
 var _cGImageSourceCopyAuxiliaryDataInfoAtIndexErr error
 
-func tryCGImageSourceCopyAuxiliaryDataInfoAtIndex(isrc CGImageSourceRef, index uintptr, auxiliaryImageDataType corefoundation.CFStringRef) (corefoundation.CFDictionaryRef, error) {
+// TryCGImageSourceCopyAuxiliaryDataInfoAtIndex is like [CGImageSourceCopyAuxiliaryDataInfoAtIndex] but returns an error
+// instead of panicking if CGImageSourceCopyAuxiliaryDataInfoAtIndex is unavailable at run time.
+func TryCGImageSourceCopyAuxiliaryDataInfoAtIndex(isrc CGImageSourceRef, index uintptr, auxiliaryImageDataType corefoundation.CFStringRef) (corefoundation.CFDictionaryRef, error) {
 	if _cGImageSourceCopyAuxiliaryDataInfoAtIndex == nil {
 		return *new(corefoundation.CFDictionaryRef), symbolCallError("CGImageSourceCopyAuxiliaryDataInfoAtIndex", "10.13", _cGImageSourceCopyAuxiliaryDataInfoAtIndexErr)
 	}
@@ -878,9 +1113,12 @@ func tryCGImageSourceCopyAuxiliaryDataInfoAtIndex(isrc CGImageSourceRef, index u
 
 // CGImageSourceCopyAuxiliaryDataInfoAtIndex returns auxiliary data, such as mattes and depth information, that accompany the image.
 //
+// It panics if CGImageSourceCopyAuxiliaryDataInfoAtIndex is unavailable at run time;
+// use [TryCGImageSourceCopyAuxiliaryDataInfoAtIndex] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/ImageIO/CGImageSourceCopyAuxiliaryDataInfoAtIndex(_:_:_:)
 func CGImageSourceCopyAuxiliaryDataInfoAtIndex(isrc CGImageSourceRef, index uintptr, auxiliaryImageDataType corefoundation.CFStringRef) corefoundation.CFDictionaryRef {
-	result, callErr := tryCGImageSourceCopyAuxiliaryDataInfoAtIndex(isrc, index, auxiliaryImageDataType)
+	result, callErr := TryCGImageSourceCopyAuxiliaryDataInfoAtIndex(isrc, index, auxiliaryImageDataType)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -890,7 +1128,9 @@ func CGImageSourceCopyAuxiliaryDataInfoAtIndex(isrc CGImageSourceRef, index uint
 var _cGImageSourceCopyMetadataAtIndex func(isrc CGImageSourceRef, index uintptr, options corefoundation.CFDictionaryRef) CGImageMetadataRef
 var _cGImageSourceCopyMetadataAtIndexErr error
 
-func tryCGImageSourceCopyMetadataAtIndex(isrc CGImageSourceRef, index uintptr, options corefoundation.CFDictionaryRef) (CGImageMetadataRef, error) {
+// TryCGImageSourceCopyMetadataAtIndex is like [CGImageSourceCopyMetadataAtIndex] but returns an error
+// instead of panicking if CGImageSourceCopyMetadataAtIndex is unavailable at run time.
+func TryCGImageSourceCopyMetadataAtIndex(isrc CGImageSourceRef, index uintptr, options corefoundation.CFDictionaryRef) (CGImageMetadataRef, error) {
 	if _cGImageSourceCopyMetadataAtIndex == nil {
 		return *new(CGImageMetadataRef), symbolCallError("CGImageSourceCopyMetadataAtIndex", "10.8", _cGImageSourceCopyMetadataAtIndexErr)
 	}
@@ -899,9 +1139,12 @@ func tryCGImageSourceCopyMetadataAtIndex(isrc CGImageSourceRef, index uintptr, o
 
 // CGImageSourceCopyMetadataAtIndex.
 //
+// It panics if CGImageSourceCopyMetadataAtIndex is unavailable at run time;
+// use [TryCGImageSourceCopyMetadataAtIndex] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/ImageIO/CGImageSourceCopyMetadataAtIndex(_:_:_:)
 func CGImageSourceCopyMetadataAtIndex(isrc CGImageSourceRef, index uintptr, options corefoundation.CFDictionaryRef) CGImageMetadataRef {
-	result, callErr := tryCGImageSourceCopyMetadataAtIndex(isrc, index, options)
+	result, callErr := TryCGImageSourceCopyMetadataAtIndex(isrc, index, options)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -911,7 +1154,9 @@ func CGImageSourceCopyMetadataAtIndex(isrc CGImageSourceRef, index uintptr, opti
 var _cGImageSourceCopyProperties func(isrc CGImageSourceRef, options corefoundation.CFDictionaryRef) corefoundation.CFDictionaryRef
 var _cGImageSourceCopyPropertiesErr error
 
-func tryCGImageSourceCopyProperties(isrc CGImageSourceRef, options corefoundation.CFDictionaryRef) (corefoundation.CFDictionaryRef, error) {
+// TryCGImageSourceCopyProperties is like [CGImageSourceCopyProperties] but returns an error
+// instead of panicking if CGImageSourceCopyProperties is unavailable at run time.
+func TryCGImageSourceCopyProperties(isrc CGImageSourceRef, options corefoundation.CFDictionaryRef) (corefoundation.CFDictionaryRef, error) {
 	if _cGImageSourceCopyProperties == nil {
 		return *new(corefoundation.CFDictionaryRef), symbolCallError("CGImageSourceCopyProperties", "10.4", _cGImageSourceCopyPropertiesErr)
 	}
@@ -920,9 +1165,12 @@ func tryCGImageSourceCopyProperties(isrc CGImageSourceRef, options corefoundatio
 
 // CGImageSourceCopyProperties returns the properties of the image source.
 //
+// It panics if CGImageSourceCopyProperties is unavailable at run time;
+// use [TryCGImageSourceCopyProperties] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/ImageIO/CGImageSourceCopyProperties(_:_:)
 func CGImageSourceCopyProperties(isrc CGImageSourceRef, options corefoundation.CFDictionaryRef) corefoundation.CFDictionaryRef {
-	result, callErr := tryCGImageSourceCopyProperties(isrc, options)
+	result, callErr := TryCGImageSourceCopyProperties(isrc, options)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -932,7 +1180,9 @@ func CGImageSourceCopyProperties(isrc CGImageSourceRef, options corefoundation.C
 var _cGImageSourceCopyPropertiesAtIndex func(isrc CGImageSourceRef, index uintptr, options corefoundation.CFDictionaryRef) corefoundation.CFDictionaryRef
 var _cGImageSourceCopyPropertiesAtIndexErr error
 
-func tryCGImageSourceCopyPropertiesAtIndex(isrc CGImageSourceRef, index uintptr, options corefoundation.CFDictionaryRef) (corefoundation.CFDictionaryRef, error) {
+// TryCGImageSourceCopyPropertiesAtIndex is like [CGImageSourceCopyPropertiesAtIndex] but returns an error
+// instead of panicking if CGImageSourceCopyPropertiesAtIndex is unavailable at run time.
+func TryCGImageSourceCopyPropertiesAtIndex(isrc CGImageSourceRef, index uintptr, options corefoundation.CFDictionaryRef) (corefoundation.CFDictionaryRef, error) {
 	if _cGImageSourceCopyPropertiesAtIndex == nil {
 		return *new(corefoundation.CFDictionaryRef), symbolCallError("CGImageSourceCopyPropertiesAtIndex", "10.4", _cGImageSourceCopyPropertiesAtIndexErr)
 	}
@@ -941,9 +1191,12 @@ func tryCGImageSourceCopyPropertiesAtIndex(isrc CGImageSourceRef, index uintptr,
 
 // CGImageSourceCopyPropertiesAtIndex returns the properties of the image at a specified location in an image source.
 //
+// It panics if CGImageSourceCopyPropertiesAtIndex is unavailable at run time;
+// use [TryCGImageSourceCopyPropertiesAtIndex] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/ImageIO/CGImageSourceCopyPropertiesAtIndex(_:_:_:)
 func CGImageSourceCopyPropertiesAtIndex(isrc CGImageSourceRef, index uintptr, options corefoundation.CFDictionaryRef) corefoundation.CFDictionaryRef {
-	result, callErr := tryCGImageSourceCopyPropertiesAtIndex(isrc, index, options)
+	result, callErr := TryCGImageSourceCopyPropertiesAtIndex(isrc, index, options)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -953,7 +1206,9 @@ func CGImageSourceCopyPropertiesAtIndex(isrc CGImageSourceRef, index uintptr, op
 var _cGImageSourceCopyTypeIdentifiers func() corefoundation.CFArrayRef
 var _cGImageSourceCopyTypeIdentifiersErr error
 
-func tryCGImageSourceCopyTypeIdentifiers() (corefoundation.CFArrayRef, error) {
+// TryCGImageSourceCopyTypeIdentifiers is like [CGImageSourceCopyTypeIdentifiers] but returns an error
+// instead of panicking if CGImageSourceCopyTypeIdentifiers is unavailable at run time.
+func TryCGImageSourceCopyTypeIdentifiers() (corefoundation.CFArrayRef, error) {
 	if _cGImageSourceCopyTypeIdentifiers == nil {
 		return *new(corefoundation.CFArrayRef), symbolCallError("CGImageSourceCopyTypeIdentifiers", "10.4", _cGImageSourceCopyTypeIdentifiersErr)
 	}
@@ -962,9 +1217,12 @@ func tryCGImageSourceCopyTypeIdentifiers() (corefoundation.CFArrayRef, error) {
 
 // CGImageSourceCopyTypeIdentifiers returns an array of uniform type identifiers that are supported for image sources.
 //
+// It panics if CGImageSourceCopyTypeIdentifiers is unavailable at run time;
+// use [TryCGImageSourceCopyTypeIdentifiers] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/ImageIO/CGImageSourceCopyTypeIdentifiers()
 func CGImageSourceCopyTypeIdentifiers() corefoundation.CFArrayRef {
-	result, callErr := tryCGImageSourceCopyTypeIdentifiers()
+	result, callErr := TryCGImageSourceCopyTypeIdentifiers()
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -974,7 +1232,9 @@ func CGImageSourceCopyTypeIdentifiers() corefoundation.CFArrayRef {
 var _cGImageSourceCreateImageAtIndex func(isrc CGImageSourceRef, index uintptr, options corefoundation.CFDictionaryRef) coregraphics.CGImageRef
 var _cGImageSourceCreateImageAtIndexErr error
 
-func tryCGImageSourceCreateImageAtIndex(isrc CGImageSourceRef, index uintptr, options corefoundation.CFDictionaryRef) (coregraphics.CGImageRef, error) {
+// TryCGImageSourceCreateImageAtIndex is like [CGImageSourceCreateImageAtIndex] but returns an error
+// instead of panicking if CGImageSourceCreateImageAtIndex is unavailable at run time.
+func TryCGImageSourceCreateImageAtIndex(isrc CGImageSourceRef, index uintptr, options corefoundation.CFDictionaryRef) (coregraphics.CGImageRef, error) {
 	if _cGImageSourceCreateImageAtIndex == nil {
 		return *new(coregraphics.CGImageRef), symbolCallError("CGImageSourceCreateImageAtIndex", "10.4", _cGImageSourceCreateImageAtIndexErr)
 	}
@@ -983,9 +1243,12 @@ func tryCGImageSourceCreateImageAtIndex(isrc CGImageSourceRef, index uintptr, op
 
 // CGImageSourceCreateImageAtIndex creates an image object from the data at the specified index in an image source.
 //
+// It panics if CGImageSourceCreateImageAtIndex is unavailable at run time;
+// use [TryCGImageSourceCreateImageAtIndex] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/ImageIO/CGImageSourceCreateImageAtIndex(_:_:_:)
 func CGImageSourceCreateImageAtIndex(isrc CGImageSourceRef, index uintptr, options corefoundation.CFDictionaryRef) coregraphics.CGImageRef {
-	result, callErr := tryCGImageSourceCreateImageAtIndex(isrc, index, options)
+	result, callErr := TryCGImageSourceCreateImageAtIndex(isrc, index, options)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -995,7 +1258,9 @@ func CGImageSourceCreateImageAtIndex(isrc CGImageSourceRef, index uintptr, optio
 var _cGImageSourceCreateIncremental func(options corefoundation.CFDictionaryRef) CGImageSourceRef
 var _cGImageSourceCreateIncrementalErr error
 
-func tryCGImageSourceCreateIncremental(options corefoundation.CFDictionaryRef) (CGImageSourceRef, error) {
+// TryCGImageSourceCreateIncremental is like [CGImageSourceCreateIncremental] but returns an error
+// instead of panicking if CGImageSourceCreateIncremental is unavailable at run time.
+func TryCGImageSourceCreateIncremental(options corefoundation.CFDictionaryRef) (CGImageSourceRef, error) {
 	if _cGImageSourceCreateIncremental == nil {
 		return *new(CGImageSourceRef), symbolCallError("CGImageSourceCreateIncremental", "10.4", _cGImageSourceCreateIncrementalErr)
 	}
@@ -1004,9 +1269,12 @@ func tryCGImageSourceCreateIncremental(options corefoundation.CFDictionaryRef) (
 
 // CGImageSourceCreateIncremental creates an empty image source that you can use to accumulate incremental image data.
 //
+// It panics if CGImageSourceCreateIncremental is unavailable at run time;
+// use [TryCGImageSourceCreateIncremental] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/ImageIO/CGImageSourceCreateIncremental(_:)
 func CGImageSourceCreateIncremental(options corefoundation.CFDictionaryRef) CGImageSourceRef {
-	result, callErr := tryCGImageSourceCreateIncremental(options)
+	result, callErr := TryCGImageSourceCreateIncremental(options)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1016,7 +1284,9 @@ func CGImageSourceCreateIncremental(options corefoundation.CFDictionaryRef) CGIm
 var _cGImageSourceCreateThumbnailAtIndex func(isrc CGImageSourceRef, index uintptr, options corefoundation.CFDictionaryRef) coregraphics.CGImageRef
 var _cGImageSourceCreateThumbnailAtIndexErr error
 
-func tryCGImageSourceCreateThumbnailAtIndex(isrc CGImageSourceRef, index uintptr, options corefoundation.CFDictionaryRef) (coregraphics.CGImageRef, error) {
+// TryCGImageSourceCreateThumbnailAtIndex is like [CGImageSourceCreateThumbnailAtIndex] but returns an error
+// instead of panicking if CGImageSourceCreateThumbnailAtIndex is unavailable at run time.
+func TryCGImageSourceCreateThumbnailAtIndex(isrc CGImageSourceRef, index uintptr, options corefoundation.CFDictionaryRef) (coregraphics.CGImageRef, error) {
 	if _cGImageSourceCreateThumbnailAtIndex == nil {
 		return *new(coregraphics.CGImageRef), symbolCallError("CGImageSourceCreateThumbnailAtIndex", "10.4", _cGImageSourceCreateThumbnailAtIndexErr)
 	}
@@ -1025,9 +1295,12 @@ func tryCGImageSourceCreateThumbnailAtIndex(isrc CGImageSourceRef, index uintptr
 
 // CGImageSourceCreateThumbnailAtIndex creates a thumbnail version of the image at the specified index in an image source.
 //
+// It panics if CGImageSourceCreateThumbnailAtIndex is unavailable at run time;
+// use [TryCGImageSourceCreateThumbnailAtIndex] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/ImageIO/CGImageSourceCreateThumbnailAtIndex(_:_:_:)
 func CGImageSourceCreateThumbnailAtIndex(isrc CGImageSourceRef, index uintptr, options corefoundation.CFDictionaryRef) coregraphics.CGImageRef {
-	result, callErr := tryCGImageSourceCreateThumbnailAtIndex(isrc, index, options)
+	result, callErr := TryCGImageSourceCreateThumbnailAtIndex(isrc, index, options)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1037,7 +1310,9 @@ func CGImageSourceCreateThumbnailAtIndex(isrc CGImageSourceRef, index uintptr, o
 var _cGImageSourceCreateWithData func(data corefoundation.CFDataRef, options corefoundation.CFDictionaryRef) CGImageSourceRef
 var _cGImageSourceCreateWithDataErr error
 
-func tryCGImageSourceCreateWithData(data corefoundation.CFDataRef, options corefoundation.CFDictionaryRef) (CGImageSourceRef, error) {
+// TryCGImageSourceCreateWithData is like [CGImageSourceCreateWithData] but returns an error
+// instead of panicking if CGImageSourceCreateWithData is unavailable at run time.
+func TryCGImageSourceCreateWithData(data corefoundation.CFDataRef, options corefoundation.CFDictionaryRef) (CGImageSourceRef, error) {
 	if _cGImageSourceCreateWithData == nil {
 		return *new(CGImageSourceRef), symbolCallError("CGImageSourceCreateWithData", "10.4", _cGImageSourceCreateWithDataErr)
 	}
@@ -1046,9 +1321,12 @@ func tryCGImageSourceCreateWithData(data corefoundation.CFDataRef, options coref
 
 // CGImageSourceCreateWithData creates an image source that reads from a Core Foundation data object.
 //
+// It panics if CGImageSourceCreateWithData is unavailable at run time;
+// use [TryCGImageSourceCreateWithData] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/ImageIO/CGImageSourceCreateWithData(_:_:)
 func CGImageSourceCreateWithData(data corefoundation.CFDataRef, options corefoundation.CFDictionaryRef) CGImageSourceRef {
-	result, callErr := tryCGImageSourceCreateWithData(data, options)
+	result, callErr := TryCGImageSourceCreateWithData(data, options)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1058,7 +1336,9 @@ func CGImageSourceCreateWithData(data corefoundation.CFDataRef, options corefoun
 var _cGImageSourceCreateWithDataProvider func(provider coregraphics.CGDataProviderRef, options corefoundation.CFDictionaryRef) CGImageSourceRef
 var _cGImageSourceCreateWithDataProviderErr error
 
-func tryCGImageSourceCreateWithDataProvider(provider coregraphics.CGDataProviderRef, options corefoundation.CFDictionaryRef) (CGImageSourceRef, error) {
+// TryCGImageSourceCreateWithDataProvider is like [CGImageSourceCreateWithDataProvider] but returns an error
+// instead of panicking if CGImageSourceCreateWithDataProvider is unavailable at run time.
+func TryCGImageSourceCreateWithDataProvider(provider coregraphics.CGDataProviderRef, options corefoundation.CFDictionaryRef) (CGImageSourceRef, error) {
 	if _cGImageSourceCreateWithDataProvider == nil {
 		return *new(CGImageSourceRef), symbolCallError("CGImageSourceCreateWithDataProvider", "10.4", _cGImageSourceCreateWithDataProviderErr)
 	}
@@ -1067,9 +1347,12 @@ func tryCGImageSourceCreateWithDataProvider(provider coregraphics.CGDataProvider
 
 // CGImageSourceCreateWithDataProvider creates an image source that reads data from the specified data provider.
 //
+// It panics if CGImageSourceCreateWithDataProvider is unavailable at run time;
+// use [TryCGImageSourceCreateWithDataProvider] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/ImageIO/CGImageSourceCreateWithDataProvider(_:_:)
 func CGImageSourceCreateWithDataProvider(provider coregraphics.CGDataProviderRef, options corefoundation.CFDictionaryRef) CGImageSourceRef {
-	result, callErr := tryCGImageSourceCreateWithDataProvider(provider, options)
+	result, callErr := TryCGImageSourceCreateWithDataProvider(provider, options)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1079,7 +1362,9 @@ func CGImageSourceCreateWithDataProvider(provider coregraphics.CGDataProviderRef
 var _cGImageSourceCreateWithURL func(url corefoundation.CFURLRef, options corefoundation.CFDictionaryRef) CGImageSourceRef
 var _cGImageSourceCreateWithURLErr error
 
-func tryCGImageSourceCreateWithURL(url corefoundation.CFURLRef, options corefoundation.CFDictionaryRef) (CGImageSourceRef, error) {
+// TryCGImageSourceCreateWithURL is like [CGImageSourceCreateWithURL] but returns an error
+// instead of panicking if CGImageSourceCreateWithURL is unavailable at run time.
+func TryCGImageSourceCreateWithURL(url corefoundation.CFURLRef, options corefoundation.CFDictionaryRef) (CGImageSourceRef, error) {
 	if _cGImageSourceCreateWithURL == nil {
 		return *new(CGImageSourceRef), symbolCallError("CGImageSourceCreateWithURL", "10.4", _cGImageSourceCreateWithURLErr)
 	}
@@ -1088,9 +1373,12 @@ func tryCGImageSourceCreateWithURL(url corefoundation.CFURLRef, options corefoun
 
 // CGImageSourceCreateWithURL creates an image source that reads from a location specified by a URL.
 //
+// It panics if CGImageSourceCreateWithURL is unavailable at run time;
+// use [TryCGImageSourceCreateWithURL] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/ImageIO/CGImageSourceCreateWithURL(_:_:)
 func CGImageSourceCreateWithURL(url corefoundation.CFURLRef, options corefoundation.CFDictionaryRef) CGImageSourceRef {
-	result, callErr := tryCGImageSourceCreateWithURL(url, options)
+	result, callErr := TryCGImageSourceCreateWithURL(url, options)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1100,7 +1388,9 @@ func CGImageSourceCreateWithURL(url corefoundation.CFURLRef, options corefoundat
 var _cGImageSourceGetCount func(isrc CGImageSourceRef) uintptr
 var _cGImageSourceGetCountErr error
 
-func tryCGImageSourceGetCount(isrc CGImageSourceRef) (uintptr, error) {
+// TryCGImageSourceGetCount is like [CGImageSourceGetCount] but returns an error
+// instead of panicking if CGImageSourceGetCount is unavailable at run time.
+func TryCGImageSourceGetCount(isrc CGImageSourceRef) (uintptr, error) {
 	if _cGImageSourceGetCount == nil {
 		return 0, symbolCallError("CGImageSourceGetCount", "10.4", _cGImageSourceGetCountErr)
 	}
@@ -1109,9 +1399,12 @@ func tryCGImageSourceGetCount(isrc CGImageSourceRef) (uintptr, error) {
 
 // CGImageSourceGetCount returns the number of images (not including thumbnails) in the image source.
 //
+// It panics if CGImageSourceGetCount is unavailable at run time;
+// use [TryCGImageSourceGetCount] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/ImageIO/CGImageSourceGetCount(_:)
 func CGImageSourceGetCount(isrc CGImageSourceRef) uintptr {
-	result, callErr := tryCGImageSourceGetCount(isrc)
+	result, callErr := TryCGImageSourceGetCount(isrc)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1121,7 +1414,9 @@ func CGImageSourceGetCount(isrc CGImageSourceRef) uintptr {
 var _cGImageSourceGetPrimaryImageIndex func(isrc CGImageSourceRef) uintptr
 var _cGImageSourceGetPrimaryImageIndexErr error
 
-func tryCGImageSourceGetPrimaryImageIndex(isrc CGImageSourceRef) (uintptr, error) {
+// TryCGImageSourceGetPrimaryImageIndex is like [CGImageSourceGetPrimaryImageIndex] but returns an error
+// instead of panicking if CGImageSourceGetPrimaryImageIndex is unavailable at run time.
+func TryCGImageSourceGetPrimaryImageIndex(isrc CGImageSourceRef) (uintptr, error) {
 	if _cGImageSourceGetPrimaryImageIndex == nil {
 		return 0, symbolCallError("CGImageSourceGetPrimaryImageIndex", "10.14", _cGImageSourceGetPrimaryImageIndexErr)
 	}
@@ -1130,9 +1425,12 @@ func tryCGImageSourceGetPrimaryImageIndex(isrc CGImageSourceRef) (uintptr, error
 
 // CGImageSourceGetPrimaryImageIndex returns the index of the primary image for an High Efficiency Image File Format (HEIF) image.
 //
+// It panics if CGImageSourceGetPrimaryImageIndex is unavailable at run time;
+// use [TryCGImageSourceGetPrimaryImageIndex] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/ImageIO/CGImageSourceGetPrimaryImageIndex(_:)
 func CGImageSourceGetPrimaryImageIndex(isrc CGImageSourceRef) uintptr {
-	result, callErr := tryCGImageSourceGetPrimaryImageIndex(isrc)
+	result, callErr := TryCGImageSourceGetPrimaryImageIndex(isrc)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1142,7 +1440,9 @@ func CGImageSourceGetPrimaryImageIndex(isrc CGImageSourceRef) uintptr {
 var _cGImageSourceGetStatus func(isrc CGImageSourceRef) CGImageSourceStatus
 var _cGImageSourceGetStatusErr error
 
-func tryCGImageSourceGetStatus(isrc CGImageSourceRef) (CGImageSourceStatus, error) {
+// TryCGImageSourceGetStatus is like [CGImageSourceGetStatus] but returns an error
+// instead of panicking if CGImageSourceGetStatus is unavailable at run time.
+func TryCGImageSourceGetStatus(isrc CGImageSourceRef) (CGImageSourceStatus, error) {
 	if _cGImageSourceGetStatus == nil {
 		return *new(CGImageSourceStatus), symbolCallError("CGImageSourceGetStatus", "10.4", _cGImageSourceGetStatusErr)
 	}
@@ -1151,9 +1451,12 @@ func tryCGImageSourceGetStatus(isrc CGImageSourceRef) (CGImageSourceStatus, erro
 
 // CGImageSourceGetStatus return the status of an image source.
 //
+// It panics if CGImageSourceGetStatus is unavailable at run time;
+// use [TryCGImageSourceGetStatus] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/ImageIO/CGImageSourceGetStatus(_:)
 func CGImageSourceGetStatus(isrc CGImageSourceRef) CGImageSourceStatus {
-	result, callErr := tryCGImageSourceGetStatus(isrc)
+	result, callErr := TryCGImageSourceGetStatus(isrc)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1163,7 +1466,9 @@ func CGImageSourceGetStatus(isrc CGImageSourceRef) CGImageSourceStatus {
 var _cGImageSourceGetStatusAtIndex func(isrc CGImageSourceRef, index uintptr) CGImageSourceStatus
 var _cGImageSourceGetStatusAtIndexErr error
 
-func tryCGImageSourceGetStatusAtIndex(isrc CGImageSourceRef, index uintptr) (CGImageSourceStatus, error) {
+// TryCGImageSourceGetStatusAtIndex is like [CGImageSourceGetStatusAtIndex] but returns an error
+// instead of panicking if CGImageSourceGetStatusAtIndex is unavailable at run time.
+func TryCGImageSourceGetStatusAtIndex(isrc CGImageSourceRef, index uintptr) (CGImageSourceStatus, error) {
 	if _cGImageSourceGetStatusAtIndex == nil {
 		return *new(CGImageSourceStatus), symbolCallError("CGImageSourceGetStatusAtIndex", "10.4", _cGImageSourceGetStatusAtIndexErr)
 	}
@@ -1172,9 +1477,12 @@ func tryCGImageSourceGetStatusAtIndex(isrc CGImageSourceRef, index uintptr) (CGI
 
 // CGImageSourceGetStatusAtIndex returns the current status of an image at the specified location in the image source.
 //
+// It panics if CGImageSourceGetStatusAtIndex is unavailable at run time;
+// use [TryCGImageSourceGetStatusAtIndex] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/ImageIO/CGImageSourceGetStatusAtIndex(_:_:)
 func CGImageSourceGetStatusAtIndex(isrc CGImageSourceRef, index uintptr) CGImageSourceStatus {
-	result, callErr := tryCGImageSourceGetStatusAtIndex(isrc, index)
+	result, callErr := TryCGImageSourceGetStatusAtIndex(isrc, index)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1184,7 +1492,9 @@ func CGImageSourceGetStatusAtIndex(isrc CGImageSourceRef, index uintptr) CGImage
 var _cGImageSourceGetType func(isrc CGImageSourceRef) corefoundation.CFStringRef
 var _cGImageSourceGetTypeErr error
 
-func tryCGImageSourceGetType(isrc CGImageSourceRef) (corefoundation.CFStringRef, error) {
+// TryCGImageSourceGetType is like [CGImageSourceGetType] but returns an error
+// instead of panicking if CGImageSourceGetType is unavailable at run time.
+func TryCGImageSourceGetType(isrc CGImageSourceRef) (corefoundation.CFStringRef, error) {
 	if _cGImageSourceGetType == nil {
 		return *new(corefoundation.CFStringRef), symbolCallError("CGImageSourceGetType", "10.4", _cGImageSourceGetTypeErr)
 	}
@@ -1193,9 +1503,12 @@ func tryCGImageSourceGetType(isrc CGImageSourceRef) (corefoundation.CFStringRef,
 
 // CGImageSourceGetType returns the uniform type identifier of the source container.
 //
+// It panics if CGImageSourceGetType is unavailable at run time;
+// use [TryCGImageSourceGetType] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/ImageIO/CGImageSourceGetType(_:)
 func CGImageSourceGetType(isrc CGImageSourceRef) corefoundation.CFStringRef {
-	result, callErr := tryCGImageSourceGetType(isrc)
+	result, callErr := TryCGImageSourceGetType(isrc)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1205,7 +1518,9 @@ func CGImageSourceGetType(isrc CGImageSourceRef) corefoundation.CFStringRef {
 var _cGImageSourceGetTypeID func() uint
 var _cGImageSourceGetTypeIDErr error
 
-func tryCGImageSourceGetTypeID() (uint, error) {
+// TryCGImageSourceGetTypeID is like [CGImageSourceGetTypeID] but returns an error
+// instead of panicking if CGImageSourceGetTypeID is unavailable at run time.
+func TryCGImageSourceGetTypeID() (uint, error) {
 	if _cGImageSourceGetTypeID == nil {
 		return 0, symbolCallError("CGImageSourceGetTypeID", "10.4", _cGImageSourceGetTypeIDErr)
 	}
@@ -1214,9 +1529,12 @@ func tryCGImageSourceGetTypeID() (uint, error) {
 
 // CGImageSourceGetTypeID returns the unique type identifier of an image source opaque type.
 //
+// It panics if CGImageSourceGetTypeID is unavailable at run time;
+// use [TryCGImageSourceGetTypeID] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/ImageIO/CGImageSourceGetTypeID()
 func CGImageSourceGetTypeID() uint {
-	result, callErr := tryCGImageSourceGetTypeID()
+	result, callErr := TryCGImageSourceGetTypeID()
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1226,7 +1544,9 @@ func CGImageSourceGetTypeID() uint {
 var _cGImageSourceRemoveCacheAtIndex func(isrc CGImageSourceRef, index uintptr)
 var _cGImageSourceRemoveCacheAtIndexErr error
 
-func tryCGImageSourceRemoveCacheAtIndex(isrc CGImageSourceRef, index uintptr) error {
+// TryCGImageSourceRemoveCacheAtIndex is like [CGImageSourceRemoveCacheAtIndex] but returns an error
+// instead of panicking if CGImageSourceRemoveCacheAtIndex is unavailable at run time.
+func TryCGImageSourceRemoveCacheAtIndex(isrc CGImageSourceRef, index uintptr) error {
 	if _cGImageSourceRemoveCacheAtIndex == nil {
 		return symbolCallError("CGImageSourceRemoveCacheAtIndex", "10.9", _cGImageSourceRemoveCacheAtIndexErr)
 	}
@@ -1236,9 +1556,12 @@ func tryCGImageSourceRemoveCacheAtIndex(isrc CGImageSourceRef, index uintptr) er
 
 // CGImageSourceRemoveCacheAtIndex.
 //
+// It panics if CGImageSourceRemoveCacheAtIndex is unavailable at run time;
+// use [TryCGImageSourceRemoveCacheAtIndex] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/ImageIO/CGImageSourceRemoveCacheAtIndex(_:_:)
 func CGImageSourceRemoveCacheAtIndex(isrc CGImageSourceRef, index uintptr) {
-	if callErr := tryCGImageSourceRemoveCacheAtIndex(isrc, index); callErr != nil {
+	if callErr := TryCGImageSourceRemoveCacheAtIndex(isrc, index); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -1246,7 +1569,9 @@ func CGImageSourceRemoveCacheAtIndex(isrc CGImageSourceRef, index uintptr) {
 var _cGImageSourceSetAllowableTypes func(allowableTypes corefoundation.CFArrayRef) int32
 var _cGImageSourceSetAllowableTypesErr error
 
-func tryCGImageSourceSetAllowableTypes(allowableTypes corefoundation.CFArrayRef) (int32, error) {
+// TryCGImageSourceSetAllowableTypes is like [CGImageSourceSetAllowableTypes] but returns an error
+// instead of panicking if CGImageSourceSetAllowableTypes is unavailable at run time.
+func TryCGImageSourceSetAllowableTypes(allowableTypes corefoundation.CFArrayRef) (int32, error) {
 	if _cGImageSourceSetAllowableTypes == nil {
 		return 0, symbolCallError("CGImageSourceSetAllowableTypes", "14.2", _cGImageSourceSetAllowableTypesErr)
 	}
@@ -1255,9 +1580,12 @@ func tryCGImageSourceSetAllowableTypes(allowableTypes corefoundation.CFArrayRef)
 
 // CGImageSourceSetAllowableTypes restricts which image formats can be decoded in the current process.
 //
+// It panics if CGImageSourceSetAllowableTypes is unavailable at run time;
+// use [TryCGImageSourceSetAllowableTypes] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/ImageIO/CGImageSourceSetAllowableTypes(_:)
 func CGImageSourceSetAllowableTypes(allowableTypes corefoundation.CFArrayRef) int32 {
-	result, callErr := tryCGImageSourceSetAllowableTypes(allowableTypes)
+	result, callErr := TryCGImageSourceSetAllowableTypes(allowableTypes)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1267,7 +1595,9 @@ func CGImageSourceSetAllowableTypes(allowableTypes corefoundation.CFArrayRef) in
 var _cGImageSourceUpdateData func(isrc CGImageSourceRef, data corefoundation.CFDataRef, final bool)
 var _cGImageSourceUpdateDataErr error
 
-func tryCGImageSourceUpdateData(isrc CGImageSourceRef, data corefoundation.CFDataRef, final bool) error {
+// TryCGImageSourceUpdateData is like [CGImageSourceUpdateData] but returns an error
+// instead of panicking if CGImageSourceUpdateData is unavailable at run time.
+func TryCGImageSourceUpdateData(isrc CGImageSourceRef, data corefoundation.CFDataRef, final bool) error {
 	if _cGImageSourceUpdateData == nil {
 		return symbolCallError("CGImageSourceUpdateData", "10.4", _cGImageSourceUpdateDataErr)
 	}
@@ -1277,9 +1607,12 @@ func tryCGImageSourceUpdateData(isrc CGImageSourceRef, data corefoundation.CFDat
 
 // CGImageSourceUpdateData updates the data in an incremental image source.
 //
+// It panics if CGImageSourceUpdateData is unavailable at run time;
+// use [TryCGImageSourceUpdateData] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/ImageIO/CGImageSourceUpdateData(_:_:_:)
 func CGImageSourceUpdateData(isrc CGImageSourceRef, data corefoundation.CFDataRef, final bool) {
-	if callErr := tryCGImageSourceUpdateData(isrc, data, final); callErr != nil {
+	if callErr := TryCGImageSourceUpdateData(isrc, data, final); callErr != nil {
 		panic(callErr)
 	}
 }
@@ -1287,7 +1620,9 @@ func CGImageSourceUpdateData(isrc CGImageSourceRef, data corefoundation.CFDataRe
 var _cGImageSourceUpdateDataProvider func(isrc CGImageSourceRef, provider coregraphics.CGDataProviderRef, final bool)
 var _cGImageSourceUpdateDataProviderErr error
 
-func tryCGImageSourceUpdateDataProvider(isrc CGImageSourceRef, provider coregraphics.CGDataProviderRef, final bool) error {
+// TryCGImageSourceUpdateDataProvider is like [CGImageSourceUpdateDataProvider] but returns an error
+// instead of panicking if CGImageSourceUpdateDataProvider is unavailable at run time.
+func TryCGImageSourceUpdateDataProvider(isrc CGImageSourceRef, provider coregraphics.CGDataProviderRef, final bool) error {
 	if _cGImageSourceUpdateDataProvider == nil {
 		return symbolCallError("CGImageSourceUpdateDataProvider", "10.4", _cGImageSourceUpdateDataProviderErr)
 	}
@@ -1297,9 +1632,12 @@ func tryCGImageSourceUpdateDataProvider(isrc CGImageSourceRef, provider coregrap
 
 // CGImageSourceUpdateDataProvider updates an incremental image source with a new data provider.
 //
+// It panics if CGImageSourceUpdateDataProvider is unavailable at run time;
+// use [TryCGImageSourceUpdateDataProvider] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/ImageIO/CGImageSourceUpdateDataProvider(_:_:_:)
 func CGImageSourceUpdateDataProvider(isrc CGImageSourceRef, provider coregraphics.CGDataProviderRef, final bool) {
-	if callErr := tryCGImageSourceUpdateDataProvider(isrc, provider, final); callErr != nil {
+	if callErr := TryCGImageSourceUpdateDataProvider(isrc, provider, final); callErr != nil {
 		panic(callErr)
 	}
 }

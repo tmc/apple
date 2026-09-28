@@ -27,8 +27,7 @@ import (
 // dylib fallback, which covers C-API frameworks that are not in the dyld
 // shared cache as bundles.
 var frameworkPaths = []string{
-	"/System/Library/Frameworks/iokit.framework/iokit",
-	"/usr/lib/libiokit.dylib",
+	"/System/Library/Frameworks/IOKit.framework/IOKit",
 }
 
 // frameworkHandle is the handle to the loaded framework.

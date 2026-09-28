@@ -116,6 +116,13 @@ func NewCLMonitoringRecord() CLMonitoringRecord {
 	return rv
 }
 
+// Deprecated: Use [NewCLMonitoringRecord] instead.
+//
+//go:fix inline
+func NewMonitoringRecord() CLMonitoringRecord {
+	return NewCLMonitoringRecord()
+}
+
 func (m CLMonitoringRecord) EncodeWithCoder(coder foundation.INSCoder) {
 	objc.Send[objc.ID](m.ID, objc.Sel("encodeWithCoder:"), coder)
 }

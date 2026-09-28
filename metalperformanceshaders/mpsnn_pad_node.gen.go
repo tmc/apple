@@ -107,11 +107,25 @@ func NewMPSNNPadNode() MPSNNPadNode {
 	return rv
 }
 
+// Deprecated: Use [NewMPSNNPadNode] instead.
+//
+//go:fix inline
+func NewPadNode() MPSNNPadNode {
+	return NewMPSNNPadNode()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNPadNode/init(source:paddingSizeBefore:paddingSizeAfter:edgeMode:)
-func NewPadNodeWithSourcePaddingSizeBeforePaddingSizeAfterEdgeMode(source IMPSNNImageNode, paddingSizeBefore MPSImageCoordinate, paddingSizeAfter MPSImageCoordinate, edgeMode MPSImageEdgeMode) MPSNNPadNode {
+func NewMPSNNPadNodeWithSourcePaddingSizeBeforePaddingSizeAfterEdgeMode(source IMPSNNImageNode, paddingSizeBefore MPSImageCoordinate, paddingSizeAfter MPSImageCoordinate, edgeMode MPSImageEdgeMode) MPSNNPadNode {
 	instance := getMPSNNPadNodeClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithSource:paddingSizeBefore:paddingSizeAfter:edgeMode:"), source, paddingSizeBefore, paddingSizeAfter, edgeMode)
 	return MPSNNPadNodeFromID(rv)
+}
+
+// Deprecated: Use [NewMPSNNPadNodeWithSourcePaddingSizeBeforePaddingSizeAfterEdgeMode] instead.
+//
+//go:fix inline
+func NewPadNodeWithSourcePaddingSizeBeforePaddingSizeAfterEdgeMode(source IMPSNNImageNode, paddingSizeBefore MPSImageCoordinate, paddingSizeAfter MPSImageCoordinate, edgeMode MPSImageEdgeMode) MPSNNPadNode {
+	return NewMPSNNPadNodeWithSourcePaddingSizeBeforePaddingSizeAfterEdgeMode(source, paddingSizeBefore, paddingSizeAfter, edgeMode)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNPadNode/init(source:paddingSizeBefore:paddingSizeAfter:edgeMode:)

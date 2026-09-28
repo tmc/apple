@@ -97,17 +97,38 @@ func NewMPSCNNNeuronPReLUNode() MPSCNNNeuronPReLUNode {
 	return rv
 }
 
+// Deprecated: Use [NewMPSCNNNeuronPReLUNode] instead.
+//
+//go:fix inline
+func NewCNNNeuronPReLUNode() MPSCNNNeuronPReLUNode {
+	return NewMPSCNNNeuronPReLUNode()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNNeuronPReLUNode/init(source:aData:)
-func NewCNNNeuronPReLUNodeWithSourceAData(sourceNode IMPSNNImageNode, aData foundation.NSData) MPSCNNNeuronPReLUNode {
+func NewMPSCNNNeuronPReLUNodeWithSourceAData(sourceNode IMPSNNImageNode, aData foundation.NSData) MPSCNNNeuronPReLUNode {
 	instance := getMPSCNNNeuronPReLUNodeClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithSource:aData:"), sourceNode, aData)
 	return MPSCNNNeuronPReLUNodeFromID(rv)
 }
 
+// Deprecated: Use [NewMPSCNNNeuronPReLUNodeWithSourceAData] instead.
+//
+//go:fix inline
+func NewCNNNeuronPReLUNodeWithSourceAData(sourceNode IMPSNNImageNode, aData foundation.NSData) MPSCNNNeuronPReLUNode {
+	return NewMPSCNNNeuronPReLUNodeWithSourceAData(sourceNode, aData)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNNeuronNode/init(source:descriptor:)
-func NewCNNNeuronPReLUNodeWithSourceDescriptor(sourceNode IMPSNNImageNode, descriptor IMPSNNNeuronDescriptor) MPSCNNNeuronPReLUNode {
+func NewMPSCNNNeuronPReLUNodeWithSourceDescriptor(sourceNode IMPSNNImageNode, descriptor IMPSNNNeuronDescriptor) MPSCNNNeuronPReLUNode {
 	rv := objc.Send[objc.ID](objc.ID(getMPSCNNNeuronPReLUNodeClass().class), objc.Sel("nodeWithSource:descriptor:"), sourceNode, descriptor)
 	return MPSCNNNeuronPReLUNodeFromID(rv)
+}
+
+// Deprecated: Use [NewMPSCNNNeuronPReLUNodeWithSourceDescriptor] instead.
+//
+//go:fix inline
+func NewCNNNeuronPReLUNodeWithSourceDescriptor(sourceNode IMPSNNImageNode, descriptor IMPSNNNeuronDescriptor) MPSCNNNeuronPReLUNode {
+	return NewMPSCNNNeuronPReLUNodeWithSourceDescriptor(sourceNode, descriptor)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNNeuronPReLUNode/init(source:aData:)

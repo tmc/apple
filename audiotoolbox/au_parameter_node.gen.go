@@ -183,6 +183,13 @@ func NewAUParameterNode() AUParameterNode {
 	return rv
 }
 
+// Deprecated: Use [NewAUParameterNode] instead.
+//
+//go:fix inline
+func NewParameterNode() AUParameterNode {
+	return NewAUParameterNode()
+}
+
 // Another version of the display name, possibly truncated to a desired
 // length.
 //

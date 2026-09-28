@@ -103,6 +103,13 @@ func NewMTLRasterizationRateLayerArray() MTLRasterizationRateLayerArray {
 	return rv
 }
 
+// Deprecated: Use [NewMTLRasterizationRateLayerArray] instead.
+//
+//go:fix inline
+func NewRasterizationRateLayerArray() MTLRasterizationRateLayerArray {
+	return NewMTLRasterizationRateLayerArray()
+}
+
 // Retrieves the sample value at the specified index.
 //
 // layerIndex: The index of the sample you want to retrieve.

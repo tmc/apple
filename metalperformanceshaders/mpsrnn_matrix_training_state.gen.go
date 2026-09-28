@@ -86,37 +86,79 @@ func NewMPSRNNMatrixTrainingState() MPSRNNMatrixTrainingState {
 	return rv
 }
 
+// Deprecated: Use [NewMPSRNNMatrixTrainingState] instead.
+//
+//go:fix inline
+func NewRNNMatrixTrainingState() MPSRNNMatrixTrainingState {
+	return NewMPSRNNMatrixTrainingState()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSState/init(device:bufferSize:)
-func NewRNNMatrixTrainingStateWithDeviceBufferSize(device metal.MTLDevice, bufferSize uintptr) MPSRNNMatrixTrainingState {
+func NewMPSRNNMatrixTrainingStateWithDeviceBufferSize(device metal.MTLDevice, bufferSize uintptr) MPSRNNMatrixTrainingState {
 	instance := getMPSRNNMatrixTrainingStateClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:bufferSize:"), device, bufferSize)
 	return MPSRNNMatrixTrainingStateFromID(rv)
 }
 
+// Deprecated: Use [NewMPSRNNMatrixTrainingStateWithDeviceBufferSize] instead.
+//
+//go:fix inline
+func NewRNNMatrixTrainingStateWithDeviceBufferSize(device metal.MTLDevice, bufferSize uintptr) MPSRNNMatrixTrainingState {
+	return NewMPSRNNMatrixTrainingStateWithDeviceBufferSize(device, bufferSize)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSState/init(device:resourceList:)
-func NewRNNMatrixTrainingStateWithDeviceResourceList(device metal.MTLDevice, resourceList IMPSStateResourceList) MPSRNNMatrixTrainingState {
+func NewMPSRNNMatrixTrainingStateWithDeviceResourceList(device metal.MTLDevice, resourceList IMPSStateResourceList) MPSRNNMatrixTrainingState {
 	instance := getMPSRNNMatrixTrainingStateClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:resourceList:"), device, resourceList)
 	return MPSRNNMatrixTrainingStateFromID(rv)
 }
 
+// Deprecated: Use [NewMPSRNNMatrixTrainingStateWithDeviceResourceList] instead.
+//
+//go:fix inline
+func NewRNNMatrixTrainingStateWithDeviceResourceList(device metal.MTLDevice, resourceList IMPSStateResourceList) MPSRNNMatrixTrainingState {
+	return NewMPSRNNMatrixTrainingStateWithDeviceResourceList(device, resourceList)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSState/init(device:textureDescriptor:)
-func NewRNNMatrixTrainingStateWithDeviceTextureDescriptor(device metal.MTLDevice, descriptor metal.MTLTextureDescriptor) MPSRNNMatrixTrainingState {
+func NewMPSRNNMatrixTrainingStateWithDeviceTextureDescriptor(device metal.MTLDevice, descriptor metal.MTLTextureDescriptor) MPSRNNMatrixTrainingState {
 	instance := getMPSRNNMatrixTrainingStateClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:textureDescriptor:"), device, descriptor)
 	return MPSRNNMatrixTrainingStateFromID(rv)
 }
 
+// Deprecated: Use [NewMPSRNNMatrixTrainingStateWithDeviceTextureDescriptor] instead.
+//
+//go:fix inline
+func NewRNNMatrixTrainingStateWithDeviceTextureDescriptor(device metal.MTLDevice, descriptor metal.MTLTextureDescriptor) MPSRNNMatrixTrainingState {
+	return NewMPSRNNMatrixTrainingStateWithDeviceTextureDescriptor(device, descriptor)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSState/init(resource:)
-func NewRNNMatrixTrainingStateWithResource(resource metal.MTLResource) MPSRNNMatrixTrainingState {
+func NewMPSRNNMatrixTrainingStateWithResource(resource metal.MTLResource) MPSRNNMatrixTrainingState {
 	instance := getMPSRNNMatrixTrainingStateClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithResource:"), resource)
 	return MPSRNNMatrixTrainingStateFromID(rv)
 }
 
+// Deprecated: Use [NewMPSRNNMatrixTrainingStateWithResource] instead.
+//
+//go:fix inline
+func NewRNNMatrixTrainingStateWithResource(resource metal.MTLResource) MPSRNNMatrixTrainingState {
+	return NewMPSRNNMatrixTrainingStateWithResource(resource)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSState/init(resources:)
-func NewRNNMatrixTrainingStateWithResources(resources []objectivec.IObject) MPSRNNMatrixTrainingState {
+func NewMPSRNNMatrixTrainingStateWithResources(resources []objectivec.IObject) MPSRNNMatrixTrainingState {
 	instance := getMPSRNNMatrixTrainingStateClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithResources:"), objectivec.IObjectSliceToNSArray(resources))
 	return MPSRNNMatrixTrainingStateFromID(rv)
+}
+
+// Deprecated: Use [NewMPSRNNMatrixTrainingStateWithResources] instead.
+//
+//go:fix inline
+func NewRNNMatrixTrainingStateWithResources(resources []objectivec.IObject) MPSRNNMatrixTrainingState {
+	return NewMPSRNNMatrixTrainingStateWithResources(resources)
 }

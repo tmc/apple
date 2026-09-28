@@ -131,11 +131,25 @@ func NewCIQRCodeDescriptor() CIQRCodeDescriptor {
 	return rv
 }
 
+// Deprecated: Use [NewCIQRCodeDescriptor] instead.
+//
+//go:fix inline
+func NewQRCodeDescriptor() CIQRCodeDescriptor {
+	return NewCIQRCodeDescriptor()
+}
+
 // See: https://developer.apple.com/documentation/CoreImage/CIBarcodeDescriptor/init(coder:)
-func NewQRCodeDescriptorWithCoder(coder foundation.INSCoder) CIQRCodeDescriptor {
+func NewCIQRCodeDescriptorWithCoder(coder foundation.INSCoder) CIQRCodeDescriptor {
 	instance := getCIQRCodeDescriptorClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return CIQRCodeDescriptorFromID(rv)
+}
+
+// Deprecated: Use [NewCIQRCodeDescriptorWithCoder] instead.
+//
+//go:fix inline
+func NewQRCodeDescriptorWithCoder(coder foundation.INSCoder) CIQRCodeDescriptor {
+	return NewCIQRCodeDescriptorWithCoder(coder)
 }
 
 // Initializes a QR code descriptor for the given payload and parameters.
@@ -154,10 +168,17 @@ func NewQRCodeDescriptorWithCoder(coder foundation.INSCoder) CIQRCodeDescriptor 
 // are invalid
 //
 // See: https://developer.apple.com/documentation/CoreImage/CIQRCodeDescriptor/init(payload:symbolVersion:maskPattern:errorCorrectionLevel:)
-func NewQRCodeDescriptorWithPayloadSymbolVersionMaskPatternErrorCorrectionLevel(errorCorrectedPayload foundation.NSData, symbolVersion int, maskPattern uint8, errorCorrectionLevel CIQRCodeErrorCorrectionLevel) CIQRCodeDescriptor {
+func NewCIQRCodeDescriptorWithPayloadSymbolVersionMaskPatternErrorCorrectionLevel(errorCorrectedPayload foundation.NSData, symbolVersion int, maskPattern uint8, errorCorrectionLevel CIQRCodeErrorCorrectionLevel) CIQRCodeDescriptor {
 	instance := getCIQRCodeDescriptorClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithPayload:symbolVersion:maskPattern:errorCorrectionLevel:"), errorCorrectedPayload, symbolVersion, maskPattern, errorCorrectionLevel)
 	return CIQRCodeDescriptorFromID(rv)
+}
+
+// Deprecated: Use [NewCIQRCodeDescriptorWithPayloadSymbolVersionMaskPatternErrorCorrectionLevel] instead.
+//
+//go:fix inline
+func NewQRCodeDescriptorWithPayloadSymbolVersionMaskPatternErrorCorrectionLevel(errorCorrectedPayload foundation.NSData, symbolVersion int, maskPattern uint8, errorCorrectionLevel CIQRCodeErrorCorrectionLevel) CIQRCodeDescriptor {
+	return NewCIQRCodeDescriptorWithPayloadSymbolVersionMaskPatternErrorCorrectionLevel(errorCorrectedPayload, symbolVersion, maskPattern, errorCorrectionLevel)
 }
 
 // Initializes a QR code descriptor for the given payload and parameters.

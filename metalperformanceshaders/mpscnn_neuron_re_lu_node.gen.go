@@ -99,24 +99,52 @@ func NewMPSCNNNeuronReLUNode() MPSCNNNeuronReLUNode {
 	return rv
 }
 
+// Deprecated: Use [NewMPSCNNNeuronReLUNode] instead.
+//
+//go:fix inline
+func NewCNNNeuronReLUNode() MPSCNNNeuronReLUNode {
+	return NewMPSCNNNeuronReLUNode()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNNeuronReLUNode/init(source:)
-func NewCNNNeuronReLUNodeWithSource(sourceNode IMPSNNImageNode) MPSCNNNeuronReLUNode {
+func NewMPSCNNNeuronReLUNodeWithSource(sourceNode IMPSNNImageNode) MPSCNNNeuronReLUNode {
 	instance := getMPSCNNNeuronReLUNodeClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithSource:"), sourceNode)
 	return MPSCNNNeuronReLUNodeFromID(rv)
 }
 
+// Deprecated: Use [NewMPSCNNNeuronReLUNodeWithSource] instead.
+//
+//go:fix inline
+func NewCNNNeuronReLUNodeWithSource(sourceNode IMPSNNImageNode) MPSCNNNeuronReLUNode {
+	return NewMPSCNNNeuronReLUNodeWithSource(sourceNode)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNNeuronReLUNode/init(source:a:)
-func NewCNNNeuronReLUNodeWithSourceA(sourceNode IMPSNNImageNode, a float32) MPSCNNNeuronReLUNode {
+func NewMPSCNNNeuronReLUNodeWithSourceA(sourceNode IMPSNNImageNode, a float32) MPSCNNNeuronReLUNode {
 	instance := getMPSCNNNeuronReLUNodeClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithSource:a:"), sourceNode, a)
 	return MPSCNNNeuronReLUNodeFromID(rv)
 }
 
+// Deprecated: Use [NewMPSCNNNeuronReLUNodeWithSourceA] instead.
+//
+//go:fix inline
+func NewCNNNeuronReLUNodeWithSourceA(sourceNode IMPSNNImageNode, a float32) MPSCNNNeuronReLUNode {
+	return NewMPSCNNNeuronReLUNodeWithSourceA(sourceNode, a)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNNeuronNode/init(source:descriptor:)
-func NewCNNNeuronReLUNodeWithSourceDescriptor(sourceNode IMPSNNImageNode, descriptor IMPSNNNeuronDescriptor) MPSCNNNeuronReLUNode {
+func NewMPSCNNNeuronReLUNodeWithSourceDescriptor(sourceNode IMPSNNImageNode, descriptor IMPSNNNeuronDescriptor) MPSCNNNeuronReLUNode {
 	rv := objc.Send[objc.ID](objc.ID(getMPSCNNNeuronReLUNodeClass().class), objc.Sel("nodeWithSource:descriptor:"), sourceNode, descriptor)
 	return MPSCNNNeuronReLUNodeFromID(rv)
+}
+
+// Deprecated: Use [NewMPSCNNNeuronReLUNodeWithSourceDescriptor] instead.
+//
+//go:fix inline
+func NewCNNNeuronReLUNodeWithSourceDescriptor(sourceNode IMPSNNImageNode, descriptor IMPSNNNeuronDescriptor) MPSCNNNeuronReLUNode {
+	return NewMPSCNNNeuronReLUNodeWithSourceDescriptor(sourceNode, descriptor)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNNeuronReLUNode/init(source:)

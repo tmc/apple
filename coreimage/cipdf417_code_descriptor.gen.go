@@ -133,11 +133,25 @@ func NewCIPDF417CodeDescriptor() CIPDF417CodeDescriptor {
 	return rv
 }
 
+// Deprecated: Use [NewCIPDF417CodeDescriptor] instead.
+//
+//go:fix inline
+func NewPDF417CodeDescriptor() CIPDF417CodeDescriptor {
+	return NewCIPDF417CodeDescriptor()
+}
+
 // See: https://developer.apple.com/documentation/CoreImage/CIBarcodeDescriptor/init(coder:)
-func NewPDF417CodeDescriptorWithCoder(coder foundation.INSCoder) CIPDF417CodeDescriptor {
+func NewCIPDF417CodeDescriptorWithCoder(coder foundation.INSCoder) CIPDF417CodeDescriptor {
 	instance := getCIPDF417CodeDescriptorClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return CIPDF417CodeDescriptorFromID(rv)
+}
+
+// Deprecated: Use [NewCIPDF417CodeDescriptorWithCoder] instead.
+//
+//go:fix inline
+func NewPDF417CodeDescriptorWithCoder(coder foundation.INSCoder) CIPDF417CodeDescriptor {
+	return NewCIPDF417CodeDescriptorWithCoder(coder)
 }
 
 // Initializes an PDF417 code descriptor for the given payload and parameters.
@@ -156,10 +170,17 @@ func NewPDF417CodeDescriptorWithCoder(coder foundation.INSCoder) CIPDF417CodeDes
 // are invalid
 //
 // See: https://developer.apple.com/documentation/CoreImage/CIPDF417CodeDescriptor/init(payload:isCompact:rowCount:columnCount:)
-func NewPDF417CodeDescriptorWithPayloadIsCompactRowCountColumnCount(errorCorrectedPayload foundation.NSData, isCompact bool, rowCount int, columnCount int) CIPDF417CodeDescriptor {
+func NewCIPDF417CodeDescriptorWithPayloadIsCompactRowCountColumnCount(errorCorrectedPayload foundation.NSData, isCompact bool, rowCount int, columnCount int) CIPDF417CodeDescriptor {
 	instance := getCIPDF417CodeDescriptorClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithPayload:isCompact:rowCount:columnCount:"), errorCorrectedPayload, isCompact, rowCount, columnCount)
 	return CIPDF417CodeDescriptorFromID(rv)
+}
+
+// Deprecated: Use [NewCIPDF417CodeDescriptorWithPayloadIsCompactRowCountColumnCount] instead.
+//
+//go:fix inline
+func NewPDF417CodeDescriptorWithPayloadIsCompactRowCountColumnCount(errorCorrectedPayload foundation.NSData, isCompact bool, rowCount int, columnCount int) CIPDF417CodeDescriptor {
+	return NewCIPDF417CodeDescriptorWithPayloadIsCompactRowCountColumnCount(errorCorrectedPayload, isCompact, rowCount, columnCount)
 }
 
 // Initializes an PDF417 code descriptor for the given payload and parameters.

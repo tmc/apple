@@ -3,6 +3,7 @@
 package coredata
 
 import (
+	"errors"
 	"sync"
 	"unsafe"
 
@@ -116,7 +117,7 @@ type INSPersistentCloudKitContainer interface {
 	// Topic: Promoting Your Schema
 
 	// Creates the CloudKit schema for all stores in the container that manage a CloudKit database.
-	InitializeCloudKitSchemaWithOptionsError(options NSPersistentCloudKitContainerSchemaInitializationOptions) (NSPersistentCloudKitContainer, error)
+	InitializeCloudKitSchemaWithOptionsError(options NSPersistentCloudKitContainerSchemaInitializationOptions) (bool, error)
 }
 
 // Init initializes the instance.
@@ -138,6 +139,13 @@ func NewNSPersistentCloudKitContainer() NSPersistentCloudKitContainer {
 	return rv
 }
 
+// Deprecated: Use [NewNSPersistentCloudKitContainer] instead.
+//
+//go:fix inline
+func NewPersistentCloudKitContainer() NSPersistentCloudKitContainer {
+	return NewNSPersistentCloudKitContainer()
+}
+
 // Creates a container with the specified name.
 //
 // name: The name of the [NSPersistentContainer] object.
@@ -153,10 +161,17 @@ func NewNSPersistentCloudKitContainer() NSPersistentCloudKitContainer {
 // used with the [NSPersistentContainer] object.
 //
 // See: https://developer.apple.com/documentation/CoreData/NSPersistentContainer/init(name:)
-func NewPersistentCloudKitContainerWithName(name string) NSPersistentCloudKitContainer {
+func NewNSPersistentCloudKitContainerWithName(name string) NSPersistentCloudKitContainer {
 	instance := getNSPersistentCloudKitContainerClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithName:"), objc.String(name))
 	return NSPersistentCloudKitContainerFromID(rv)
+}
+
+// Deprecated: Use [NewNSPersistentCloudKitContainerWithName] instead.
+//
+//go:fix inline
+func NewPersistentCloudKitContainerWithName(name string) NSPersistentCloudKitContainer {
+	return NewNSPersistentCloudKitContainerWithName(name)
 }
 
 // Create a container with the specified name and managed object model.
@@ -177,10 +192,17 @@ func NewPersistentCloudKitContainerWithName(name string) NSPersistentCloudKitCon
 // provided name value.
 //
 // See: https://developer.apple.com/documentation/CoreData/NSPersistentContainer/init(name:managedObjectModel:)
-func NewPersistentCloudKitContainerWithNameManagedObjectModel(name string, model INSManagedObjectModel) NSPersistentCloudKitContainer {
+func NewNSPersistentCloudKitContainerWithNameManagedObjectModel(name string, model INSManagedObjectModel) NSPersistentCloudKitContainer {
 	instance := getNSPersistentCloudKitContainerClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithName:managedObjectModel:"), objc.String(name), model)
 	return NSPersistentCloudKitContainerFromID(rv)
+}
+
+// Deprecated: Use [NewNSPersistentCloudKitContainerWithNameManagedObjectModel] instead.
+//
+//go:fix inline
+func NewPersistentCloudKitContainerWithNameManagedObjectModel(name string, model INSManagedObjectModel) NSPersistentCloudKitContainer {
+	return NewNSPersistentCloudKitContainerWithNameManagedObjectModel(name, model)
 }
 
 // Returns a Boolean value that indicates whether the user can modify the
@@ -293,13 +315,16 @@ func (p NSPersistentCloudKitContainer) CanModifyManagedObjectsInStore(store INSP
 // See: https://developer.apple.com/documentation/CoreData/NSPersistentCloudKitContainer/initializeCloudKitSchema(options:)
 //
 // [CKRecord]: https://developer.apple.com/documentation/CloudKit/CKRecord
-func (p NSPersistentCloudKitContainer) InitializeCloudKitSchemaWithOptionsError(options NSPersistentCloudKitContainerSchemaInitializationOptions) (NSPersistentCloudKitContainer, error) {
+func (p NSPersistentCloudKitContainer) InitializeCloudKitSchemaWithOptionsError(options NSPersistentCloudKitContainerSchemaInitializationOptions) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](p.ID, objc.Sel("initializeCloudKitSchemaWithOptions:error:"), options, unsafe.Pointer(&errorPtr))
+	rv := objc.Send[bool](p.ID, objc.Sel("initializeCloudKitSchemaWithOptions:error:"), options, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
-		return NSPersistentCloudKitContainer{}, foundation.NSErrorFrom(errorPtr)
+		return false, foundation.NSErrorFrom(errorPtr)
 	}
-	return NSPersistentCloudKitContainerFromID(rv), nil
+	if !rv {
+		return false, errors.New("initializeCloudKitSchemaWithOptions:error: returned NO with nil NSError")
+	}
+	return rv, nil
 
 }

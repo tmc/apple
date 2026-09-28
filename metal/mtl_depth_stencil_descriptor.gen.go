@@ -172,6 +172,13 @@ func NewMTLDepthStencilDescriptor() MTLDepthStencilDescriptor {
 	return rv
 }
 
+// Deprecated: Use [NewMTLDepthStencilDescriptor] instead.
+//
+//go:fix inline
+func NewDepthStencilDescriptor() MTLDepthStencilDescriptor {
+	return NewMTLDepthStencilDescriptor()
+}
+
 // The comparison that is performed between a fragment’s depth value and the
 // depth value in the attachment, which determines whether to discard the
 // fragment.

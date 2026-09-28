@@ -54,7 +54,7 @@ func (cc CBCentralManagerClass) Alloc() CBCentralManager {
 //
 // Before calling the [CBCentralManager] methods, set the state of the central
 // manager object to powered on, as indicated by the
-// [CBCentralManagerState.poweredOn] constant. This state indicates that the
+// [CBCentralManagerStatePoweredOn] constant. This state indicates that the
 // central device (your iPhone or iPad, for instance) supports Bluetooth low
 // energy and that Bluetooth is on and available for use.
 //
@@ -85,8 +85,6 @@ func (cc CBCentralManagerClass) Alloc() CBCentralManager {
 //   - [CBCentralManager.SetDelegate]
 //
 // See: https://developer.apple.com/documentation/CoreBluetooth/CBCentralManager
-//
-// [CBCentralManagerState.poweredOn]: https://developer.apple.com/documentation/CoreBluetooth/CBCentralManagerState/poweredOn
 type CBCentralManager struct {
 	CBManager
 }

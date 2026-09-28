@@ -138,6 +138,13 @@ func NewMLTask() MLTask {
 	return rv
 }
 
+// Deprecated: Use [NewMLTask] instead.
+//
+//go:fix inline
+func NewTask() MLTask {
+	return NewMLTask()
+}
+
 // Begins or resumes a machine learning task.
 //
 // # Discussion

@@ -97,11 +97,25 @@ func NewCAEDRMetadata() CAEDRMetadata {
 	return rv
 }
 
+// Deprecated: Use [NewCAEDRMetadata] instead.
+//
+//go:fix inline
+func NewEDRMetadata() CAEDRMetadata {
+	return NewCAEDRMetadata()
+}
+
 // See: https://developer.apple.com/documentation/QuartzCore/CAEDRMetadata/init(coder:)
-func NewEDRMetadataWithCoder(coder foundation.INSCoder) CAEDRMetadata {
+func NewCAEDRMetadataWithCoder(coder foundation.INSCoder) CAEDRMetadata {
 	instance := getCAEDRMetadataClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return CAEDRMetadataFromID(rv)
+}
+
+// Deprecated: Use [NewCAEDRMetadataWithCoder] instead.
+//
+//go:fix inline
+func NewEDRMetadataWithCoder(coder foundation.INSCoder) CAEDRMetadata {
+	return NewCAEDRMetadataWithCoder(coder)
 }
 
 // See: https://developer.apple.com/documentation/QuartzCore/CAEDRMetadata/init(coder:)

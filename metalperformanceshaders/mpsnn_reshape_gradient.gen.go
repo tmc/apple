@@ -82,23 +82,51 @@ func NewMPSNNReshapeGradient() MPSNNReshapeGradient {
 	return rv
 }
 
+// Deprecated: Use [NewMPSNNReshapeGradient] instead.
+//
+//go:fix inline
+func NewReshapeGradient() MPSNNReshapeGradient {
+	return NewMPSNNReshapeGradient()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
-func NewReshapeGradientWithCoder(aDecoder foundation.INSCoder) MPSNNReshapeGradient {
+func NewMPSNNReshapeGradientWithCoder(aDecoder foundation.INSCoder) MPSNNReshapeGradient {
 	instance := getMPSNNReshapeGradientClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), aDecoder)
 	return MPSNNReshapeGradientFromID(rv)
 }
 
+// Deprecated: Use [NewMPSNNReshapeGradientWithCoder] instead.
+//
+//go:fix inline
+func NewReshapeGradientWithCoder(aDecoder foundation.INSCoder) MPSNNReshapeGradient {
+	return NewMPSNNReshapeGradientWithCoder(aDecoder)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNReshapeGradient/init(coder:device:)
-func NewReshapeGradientWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSNNReshapeGradient {
+func NewMPSNNReshapeGradientWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSNNReshapeGradient {
 	instance := getMPSNNReshapeGradientClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:device:"), aDecoder, device)
 	return MPSNNReshapeGradientFromID(rv)
 }
 
+// Deprecated: Use [NewMPSNNReshapeGradientWithCoderDevice] instead.
+//
+//go:fix inline
+func NewReshapeGradientWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSNNReshapeGradient {
+	return NewMPSNNReshapeGradientWithCoderDevice(aDecoder, device)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNReshapeGradient/init(device:)
-func NewReshapeGradientWithDevice(device metal.MTLDevice) MPSNNReshapeGradient {
+func NewMPSNNReshapeGradientWithDevice(device metal.MTLDevice) MPSNNReshapeGradient {
 	instance := getMPSNNReshapeGradientClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:"), device)
 	return MPSNNReshapeGradientFromID(rv)
+}
+
+// Deprecated: Use [NewMPSNNReshapeGradientWithDevice] instead.
+//
+//go:fix inline
+func NewReshapeGradientWithDevice(device metal.MTLDevice) MPSNNReshapeGradient {
+	return NewMPSNNReshapeGradientWithDevice(device)
 }

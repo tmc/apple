@@ -147,25 +147,53 @@ func NewMPSImageConvolution() MPSImageConvolution {
 	return rv
 }
 
+// Deprecated: Use [NewMPSImageConvolution] instead.
+//
+//go:fix inline
+func NewImageConvolution() MPSImageConvolution {
+	return NewMPSImageConvolution()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
-func NewImageConvolutionWithCoder(aDecoder foundation.INSCoder) MPSImageConvolution {
+func NewMPSImageConvolutionWithCoder(aDecoder foundation.INSCoder) MPSImageConvolution {
 	instance := getMPSImageConvolutionClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), aDecoder)
 	return MPSImageConvolutionFromID(rv)
 }
 
+// Deprecated: Use [NewMPSImageConvolutionWithCoder] instead.
+//
+//go:fix inline
+func NewImageConvolutionWithCoder(aDecoder foundation.INSCoder) MPSImageConvolution {
+	return NewMPSImageConvolutionWithCoder(aDecoder)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSImageConvolution/init(coder:device:)
-func NewImageConvolutionWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSImageConvolution {
+func NewMPSImageConvolutionWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSImageConvolution {
 	instance := getMPSImageConvolutionClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:device:"), aDecoder, device)
 	return MPSImageConvolutionFromID(rv)
 }
 
+// Deprecated: Use [NewMPSImageConvolutionWithCoderDevice] instead.
+//
+//go:fix inline
+func NewImageConvolutionWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSImageConvolution {
+	return NewMPSImageConvolutionWithCoderDevice(aDecoder, device)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSUnaryImageKernel/init(device:)
-func NewImageConvolutionWithDevice(device metal.MTLDevice) MPSImageConvolution {
+func NewMPSImageConvolutionWithDevice(device metal.MTLDevice) MPSImageConvolution {
 	instance := getMPSImageConvolutionClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:"), device)
 	return MPSImageConvolutionFromID(rv)
+}
+
+// Deprecated: Use [NewMPSImageConvolutionWithDevice] instead.
+//
+//go:fix inline
+func NewImageConvolutionWithDevice(device metal.MTLDevice) MPSImageConvolution {
+	return NewMPSImageConvolutionWithDevice(device)
 }
 
 // Initializes a convolution filter.
@@ -184,10 +212,17 @@ func NewImageConvolutionWithDevice(device metal.MTLDevice) MPSImageConvolution {
 // An initialized convolution filter object.
 //
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSImageConvolution/init(device:kernelWidth:kernelHeight:weights:)
-func NewImageConvolutionWithDeviceKernelWidthKernelHeightWeights(device metal.MTLDevice, kernelWidth uint, kernelHeight uint, kernelWeights *float32) MPSImageConvolution {
+func NewMPSImageConvolutionWithDeviceKernelWidthKernelHeightWeights(device metal.MTLDevice, kernelWidth uint, kernelHeight uint, kernelWeights *float32) MPSImageConvolution {
 	instance := getMPSImageConvolutionClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:kernelWidth:kernelHeight:weights:"), device, kernelWidth, kernelHeight, kernelWeights)
 	return MPSImageConvolutionFromID(rv)
+}
+
+// Deprecated: Use [NewMPSImageConvolutionWithDeviceKernelWidthKernelHeightWeights] instead.
+//
+//go:fix inline
+func NewImageConvolutionWithDeviceKernelWidthKernelHeightWeights(device metal.MTLDevice, kernelWidth uint, kernelHeight uint, kernelWeights *float32) MPSImageConvolution {
+	return NewMPSImageConvolutionWithDeviceKernelWidthKernelHeightWeights(device, kernelWidth, kernelHeight, kernelWeights)
 }
 
 // Initializes a convolution filter.

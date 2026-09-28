@@ -86,9 +86,12 @@ type CAMetalDisplayLinkDelegateConfig struct {
 
 // NewCAMetalDisplayLinkDelegate creates an Objective-C object implementing the [CAMetalDisplayLinkDelegate] protocol.
 //
-// Each call registers a unique Objective-C class containing only the methods
-// set in config. This means [NSObject.RespondsToSelector] works correctly
-// for optional delegate methods — only non-nil callbacks are registered.
+// The object implements only the methods set in config, so
+// [NSObject.RespondsToSelector] reports optional delegate methods
+// accurately. Objects with the same set of methods share one Objective-C
+// class, registered on first use, so creating many of them costs no
+// class or callback registration. The caller owns the returned object;
+// config is dropped when it deallocates.
 //
 // The returned [CAMetalDisplayLinkDelegateObject] satisfies the [CAMetalDisplayLinkDelegate] interface
 // and can be passed directly to SetDelegate and similar methods.
@@ -97,48 +100,42 @@ type CAMetalDisplayLinkDelegateConfig struct {
 //
 // [Apple Documentation]: https://developer.apple.com/documentation/quartzcore/cametaldisplaylinkdelegate
 func NewCAMetalDisplayLinkDelegate(config CAMetalDisplayLinkDelegateConfig) CAMetalDisplayLinkDelegateObject {
-	n := delegateClassCounter.Add(1)
-	className := fmt.Sprintf("GoCAMetalDisplayLinkDelegate_%d", n)
-
-	var methods []objc.MethodDef
-
-	if config.MetalDisplayLinkNeedsUpdate != nil {
-		fn := config.MetalDisplayLinkNeedsUpdate
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("metalDisplayLink:needsUpdate:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, linkID objc.ID, updateID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("CAMetalDisplayLinkDelegate", "metalDisplayLink:needsUpdate:")
-					}
-				}()
-				link := CAMetalDisplayLinkFromID(linkID)
-				update := CAMetalDisplayLinkUpdateFromID(updateID)
-				fn(link, update)
-				_delegateDone = true
-			},
-		})
-	}
-
-	nsObjectClass := objc.GetClass("NSObject")
-	proto := objc.GetProtocol("CAMetalDisplayLinkDelegate")
-
-	var protocols []*objc.Protocol
-	if proto != nil {
-		protocols = append(protocols, proto)
-	}
-
-	cls, err := objc.RegisterClass(className, nsObjectClass, protocols, nil, methods)
+	instance, err := delegateClassCAMetalDisplayLinkDelegate.New(&config, []bool{
+		config.MetalDisplayLinkNeedsUpdate != nil,
+	})
 	if err != nil {
-		panic(fmt.Sprintf("NewCAMetalDisplayLinkDelegate: RegisterClass %s: %v", className, err))
+		panic(fmt.Sprintf("NewCAMetalDisplayLinkDelegate: %v", err))
 	}
-
-	instance := objc.ID(cls).Send(objc.RegisterName("alloc")).Send(objc.RegisterName("init"))
 	return CAMetalDisplayLinkDelegateObjectFromID(instance)
 }
+
+// delegateClassCAMetalDisplayLinkDelegate holds the Objective-C classes behind
+// [NewCAMetalDisplayLinkDelegate]. Its methods are shared by every object and find the
+// object's [CAMetalDisplayLinkDelegateConfig] with [objc.DelegateConfig].
+var delegateClassCAMetalDisplayLinkDelegate = objc.NewDelegateClass("CAMetalDisplayLinkDelegate",
+	objc.DelegateMethod{
+		Selector: "metalDisplayLink:needsUpdate:",
+		Fn: func(self objc.ID, _cmd objc.SEL, linkID objc.ID, updateID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*CAMetalDisplayLinkDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.MetalDisplayLinkNeedsUpdate == nil {
+				return
+			}
+			fn := _delegateConfig.MetalDisplayLinkNeedsUpdate
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("CAMetalDisplayLinkDelegate", "metalDisplayLink:needsUpdate:")
+				}
+			}()
+			link := CAMetalDisplayLinkFromID(linkID)
+			update := CAMetalDisplayLinkUpdateFromID(updateID)
+			fn(link, update)
+			_delegateDone = true
+		},
+	},
+)

@@ -60,6 +60,10 @@ func (mc MTLComputePipelineReflectionClass) Alloc() MTLComputePipelineReflection
 // memory; release any strong references to them after you finish creating
 // pipeline objects.
 //
+// # Obtaining the arguments of the compute function
+//
+//   - [MTLComputePipelineReflection.Arguments]: An array of instances that describe the arguments of a compute function.
+//
 // # Instance Properties
 //
 //   - [MTLComputePipelineReflection.Bindings]
@@ -81,6 +85,10 @@ func MTLComputePipelineReflectionFromID(id objc.ID) MTLComputePipelineReflection
 
 // An interface definition for the [MTLComputePipelineReflection] class.
 //
+// # Obtaining the arguments of the compute function
+//
+//   - [IMTLComputePipelineReflection.Arguments]: An array of instances that describe the arguments of a compute function.
+//
 // # Instance Properties
 //
 //   - [IMTLComputePipelineReflection.Bindings]
@@ -88,6 +96,11 @@ func MTLComputePipelineReflectionFromID(id objc.ID) MTLComputePipelineReflection
 // See: https://developer.apple.com/documentation/Metal/MTLComputePipelineReflection
 type IMTLComputePipelineReflection interface {
 	objectivec.IObject
+
+	// Topic: Obtaining the arguments of the compute function
+
+	// An array of instances that describe the arguments of a compute function.
+	Arguments() []MTLArgument
 
 	// Topic: Instance Properties
 
@@ -111,6 +124,29 @@ func NewMTLComputePipelineReflection() MTLComputePipelineReflection {
 	class := getMTLComputePipelineReflectionClass()
 	rv := objc.Send[MTLComputePipelineReflection](objc.ID(class.class), objc.Sel("new"))
 	return rv
+}
+
+// Deprecated: Use [NewMTLComputePipelineReflection] instead.
+//
+//go:fix inline
+func NewComputePipelineReflection() MTLComputePipelineReflection {
+	return NewMTLComputePipelineReflection()
+}
+
+// An array of instances that describe the arguments of a compute function.
+//
+// # Discussion
+//
+// Each element in the array is an [MTLArgument] instance that describes one
+// of the function’s arguments. The elements in the array are in the same
+// order that the arguments appear in the function declaration.
+//
+// See: https://developer.apple.com/documentation/Metal/MTLComputePipelineReflection/arguments
+func (c MTLComputePipelineReflection) Arguments() []MTLArgument {
+	rv := objc.Send[[]objc.ID](c.ID, objc.Sel("arguments"))
+	return objc.ConvertSlice(rv, func(id objc.ID) MTLArgument {
+		return MTLArgumentFromID(id)
+	})
 }
 
 // See: https://developer.apple.com/documentation/Metal/MTLComputePipelineReflection/bindings

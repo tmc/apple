@@ -95,6 +95,13 @@ func NewNSQueryGenerationToken() NSQueryGenerationToken {
 	return rv
 }
 
+// Deprecated: Use [NewNSQueryGenerationToken] instead.
+//
+//go:fix inline
+func NewQueryGenerationToken() NSQueryGenerationToken {
+	return NewNSQueryGenerationToken()
+}
+
 func (q NSQueryGenerationToken) EncodeWithCoder(coder foundation.INSCoder) {
 	objc.Send[objc.ID](q.ID, objc.Sel("encodeWithCoder:"), coder)
 }

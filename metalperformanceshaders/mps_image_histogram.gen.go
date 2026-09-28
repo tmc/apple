@@ -159,18 +159,39 @@ func NewMPSImageHistogram() MPSImageHistogram {
 	return rv
 }
 
+// Deprecated: Use [NewMPSImageHistogram] instead.
+//
+//go:fix inline
+func NewImageHistogram() MPSImageHistogram {
+	return NewMPSImageHistogram()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
-func NewImageHistogramWithCoder(aDecoder foundation.INSCoder) MPSImageHistogram {
+func NewMPSImageHistogramWithCoder(aDecoder foundation.INSCoder) MPSImageHistogram {
 	instance := getMPSImageHistogramClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), aDecoder)
 	return MPSImageHistogramFromID(rv)
 }
 
+// Deprecated: Use [NewMPSImageHistogramWithCoder] instead.
+//
+//go:fix inline
+func NewImageHistogramWithCoder(aDecoder foundation.INSCoder) MPSImageHistogram {
+	return NewMPSImageHistogramWithCoder(aDecoder)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSImageHistogram/init(coder:device:)
-func NewImageHistogramWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSImageHistogram {
+func NewMPSImageHistogramWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSImageHistogram {
 	instance := getMPSImageHistogramClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:device:"), aDecoder, device)
 	return MPSImageHistogramFromID(rv)
+}
+
+// Deprecated: Use [NewMPSImageHistogramWithCoderDevice] instead.
+//
+//go:fix inline
+func NewImageHistogramWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSImageHistogram {
+	return NewMPSImageHistogramWithCoderDevice(aDecoder, device)
 }
 
 // Initializes a new kernel object.
@@ -188,10 +209,17 @@ func NewImageHistogramWithCoderDevice(aDecoder foundation.INSCoder, device metal
 // supported.
 //
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(device:)
-func NewImageHistogramWithDevice(device metal.MTLDevice) MPSImageHistogram {
+func NewMPSImageHistogramWithDevice(device metal.MTLDevice) MPSImageHistogram {
 	instance := getMPSImageHistogramClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:"), device)
 	return MPSImageHistogramFromID(rv)
+}
+
+// Deprecated: Use [NewMPSImageHistogramWithDevice] instead.
+//
+//go:fix inline
+func NewImageHistogramWithDevice(device metal.MTLDevice) MPSImageHistogram {
+	return NewMPSImageHistogramWithDevice(device)
 }
 
 // Initializes a histogram with specific information.
@@ -205,10 +233,17 @@ func NewImageHistogramWithDevice(device metal.MTLDevice) MPSImageHistogram {
 // An initialized histogram object.
 //
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSImageHistogram/init(device:histogramInfo:)
-func NewImageHistogramWithDeviceHistogramInfo(device metal.MTLDevice, histogramInfo *MPSImageHistogramInfo) MPSImageHistogram {
+func NewMPSImageHistogramWithDeviceHistogramInfo(device metal.MTLDevice, histogramInfo *MPSImageHistogramInfo) MPSImageHistogram {
 	instance := getMPSImageHistogramClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:histogramInfo:"), device, unsafe.Pointer(histogramInfo))
 	return MPSImageHistogramFromID(rv)
+}
+
+// Deprecated: Use [NewMPSImageHistogramWithDeviceHistogramInfo] instead.
+//
+//go:fix inline
+func NewImageHistogramWithDeviceHistogramInfo(device metal.MTLDevice, histogramInfo *MPSImageHistogramInfo) MPSImageHistogram {
+	return NewMPSImageHistogramWithDeviceHistogramInfo(device, histogramInfo)
 }
 
 // Initializes a histogram with specific information.

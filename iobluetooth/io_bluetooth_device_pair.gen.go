@@ -154,6 +154,13 @@ func NewIOBluetoothDevicePair() IOBluetoothDevicePair {
 	return rv
 }
 
+// Deprecated: Use [NewIOBluetoothDevicePair] instead.
+//
+//go:fix inline
+func NewBluetoothDevicePair() IOBluetoothDevicePair {
+	return NewIOBluetoothDevicePair()
+}
+
 // Creates an autorelease IOBluetoothDevicePair object with a device as the
 // pairing target.
 //
@@ -165,9 +172,16 @@ func NewIOBluetoothDevicePair() IOBluetoothDevicePair {
 // started.
 //
 // See: https://developer.apple.com/documentation/IOBluetooth/IOBluetoothDevicePair/init(device:)
-func NewBluetoothDevicePairWithDevice(device IIOBluetoothDevice) IOBluetoothDevicePair {
+func NewIOBluetoothDevicePairWithDevice(device IIOBluetoothDevice) IOBluetoothDevicePair {
 	rv := objc.Send[objc.ID](objc.ID(getIOBluetoothDevicePairClass().class), objc.Sel("pairWithDevice:"), device)
 	return IOBluetoothDevicePairFromID(rv)
+}
+
+// Deprecated: Use [NewIOBluetoothDevicePairWithDevice] instead.
+//
+//go:fix inline
+func NewBluetoothDevicePairWithDevice(device IIOBluetoothDevice) IOBluetoothDevicePair {
+	return NewIOBluetoothDevicePairWithDevice(device)
 }
 
 // Get the IOBluetoothDevice being used by the object.

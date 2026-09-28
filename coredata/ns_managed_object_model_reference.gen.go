@@ -128,6 +128,13 @@ func NewNSManagedObjectModelReference() NSManagedObjectModelReference {
 	return rv
 }
 
+// Deprecated: Use [NewNSManagedObjectModelReference] instead.
+//
+//go:fix inline
+func NewManagedObjectModelReference() NSManagedObjectModelReference {
+	return NewNSManagedObjectModelReference()
+}
+
 // Creates an object model reference with the entities corresponding to the
 // specified entity version hashes.
 //
@@ -145,10 +152,17 @@ func NewNSManagedObjectModelReference() NSManagedObjectModelReference {
 // in Xcode’s build log.
 //
 // See: https://developer.apple.com/documentation/CoreData/NSManagedObjectModelReference/init(entityVersionHashes:in:versionChecksum:)
-func NewManagedObjectModelReferenceWithEntityVersionHashesInBundleVersionChecksum(versionHash foundation.INSDictionary, bundle foundation.NSBundle, versionChecksum string) NSManagedObjectModelReference {
+func NewNSManagedObjectModelReferenceWithEntityVersionHashesInBundleVersionChecksum(versionHash foundation.INSDictionary, bundle foundation.NSBundle, versionChecksum string) NSManagedObjectModelReference {
 	instance := getNSManagedObjectModelReferenceClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithEntityVersionHashes:inBundle:versionChecksum:"), versionHash, bundle, objc.String(versionChecksum))
 	return NSManagedObjectModelReferenceFromID(rv)
+}
+
+// Deprecated: Use [NewNSManagedObjectModelReferenceWithEntityVersionHashesInBundleVersionChecksum] instead.
+//
+//go:fix inline
+func NewManagedObjectModelReferenceWithEntityVersionHashesInBundleVersionChecksum(versionHash foundation.INSDictionary, bundle foundation.NSBundle, versionChecksum string) NSManagedObjectModelReference {
+	return NewNSManagedObjectModelReferenceWithEntityVersionHashesInBundleVersionChecksum(versionHash, bundle, versionChecksum)
 }
 
 // Creates an object model reference for the model at the specified file URL.
@@ -165,10 +179,17 @@ func NewManagedObjectModelReferenceWithEntityVersionHashesInBundleVersionChecksu
 // in Xcode’s build log.
 //
 // See: https://developer.apple.com/documentation/CoreData/NSManagedObjectModelReference/init(fileURL:versionChecksum:)
-func NewManagedObjectModelReferenceWithFileURLVersionChecksum(fileURL foundation.NSURL, versionChecksum string) NSManagedObjectModelReference {
+func NewNSManagedObjectModelReferenceWithFileURLVersionChecksum(fileURL foundation.NSURL, versionChecksum string) NSManagedObjectModelReference {
 	instance := getNSManagedObjectModelReferenceClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithFileURL:versionChecksum:"), fileURL, objc.String(versionChecksum))
 	return NSManagedObjectModelReferenceFromID(rv)
+}
+
+// Deprecated: Use [NewNSManagedObjectModelReferenceWithFileURLVersionChecksum] instead.
+//
+//go:fix inline
+func NewManagedObjectModelReferenceWithFileURLVersionChecksum(fileURL foundation.NSURL, versionChecksum string) NSManagedObjectModelReference {
+	return NewNSManagedObjectModelReferenceWithFileURLVersionChecksum(fileURL, versionChecksum)
 }
 
 // Creates an object model reference for the specified model.
@@ -185,10 +206,17 @@ func NewManagedObjectModelReferenceWithFileURLVersionChecksum(fileURL foundation
 // in Xcode’s build log.
 //
 // See: https://developer.apple.com/documentation/CoreData/NSManagedObjectModelReference/init(model:versionChecksum:)
-func NewManagedObjectModelReferenceWithModelVersionChecksum(model INSManagedObjectModel, versionChecksum string) NSManagedObjectModelReference {
+func NewNSManagedObjectModelReferenceWithModelVersionChecksum(model INSManagedObjectModel, versionChecksum string) NSManagedObjectModelReference {
 	instance := getNSManagedObjectModelReferenceClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithModel:versionChecksum:"), model, objc.String(versionChecksum))
 	return NSManagedObjectModelReferenceFromID(rv)
+}
+
+// Deprecated: Use [NewNSManagedObjectModelReferenceWithModelVersionChecksum] instead.
+//
+//go:fix inline
+func NewManagedObjectModelReferenceWithModelVersionChecksum(model INSManagedObjectModel, versionChecksum string) NSManagedObjectModelReference {
+	return NewNSManagedObjectModelReferenceWithModelVersionChecksum(model, versionChecksum)
 }
 
 // Creates an object model reference for the named model in the specified
@@ -208,10 +236,17 @@ func NewManagedObjectModelReferenceWithModelVersionChecksum(model INSManagedObje
 // in Xcode’s build log.
 //
 // See: https://developer.apple.com/documentation/CoreData/NSManagedObjectModelReference/init(name:in:versionChecksum:)
-func NewManagedObjectModelReferenceWithNameInBundleVersionChecksum(modelName string, bundle foundation.NSBundle, versionChecksum string) NSManagedObjectModelReference {
+func NewNSManagedObjectModelReferenceWithNameInBundleVersionChecksum(modelName string, bundle foundation.NSBundle, versionChecksum string) NSManagedObjectModelReference {
 	instance := getNSManagedObjectModelReferenceClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithName:inBundle:versionChecksum:"), objc.String(modelName), bundle, objc.String(versionChecksum))
 	return NSManagedObjectModelReferenceFromID(rv)
+}
+
+// Deprecated: Use [NewNSManagedObjectModelReferenceWithNameInBundleVersionChecksum] instead.
+//
+//go:fix inline
+func NewManagedObjectModelReferenceWithNameInBundleVersionChecksum(modelName string, bundle foundation.NSBundle, versionChecksum string) NSManagedObjectModelReference {
+	return NewNSManagedObjectModelReferenceWithNameInBundleVersionChecksum(modelName, bundle, versionChecksum)
 }
 
 // Creates an object model reference for the specified model.

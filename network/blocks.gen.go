@@ -212,7 +212,7 @@ func NewNWEthernetChannelReceiveHandlerBlock(handler NWEthernetChannelReceiveHan
 	if handler == nil {
 		return 0, func() {}
 	}
-	block := objc.NewBlock(func(b objc.Block, primitive objectivec.Object, extra0 uint32, extra1 *uint8, extra2 *uint8) {
+	block := objc.NewBlock(func(b objc.Block, primitive objectivec.Object, extra0 uint16, extra1 *uint8, extra2 *uint8) {
 		handler(primitive, extra0, extra1, extra2)
 	})
 	return objc.ID(block), func() { block.Release() }
@@ -310,7 +310,7 @@ func NewNWFramerOutputHandlerBlock(handler NWFramerOutputHandler) (objc.ID, func
 	if handler == nil {
 		return 0, func() {}
 	}
-	block := objc.NewBlock(func(b objc.Block, primitive NWFramer, extra0 NWProtocolMetadata, extra1 uint32, extra2 bool) {
+	block := objc.NewBlock(func(b objc.Block, primitive NWFramer, extra0 NWProtocolMetadata, extra1 uint64, extra2 bool) {
 		handler(primitive, extra0, extra1, extra2)
 	})
 	return objc.ID(block), func() { block.Release() }

@@ -138,6 +138,13 @@ func NewCLUpdate() CLUpdate {
 	return rv
 }
 
+// Deprecated: Use [NewCLUpdate] instead.
+//
+//go:fix inline
+func NewUpdate() CLUpdate {
+	return NewCLUpdate()
+}
+
 // A Boolean value that indicates whether the device is stationary.
 //
 // # Discussion

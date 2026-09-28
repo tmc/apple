@@ -210,6 +210,13 @@ func NewMTLInstanceAccelerationStructureDescriptor() MTLInstanceAccelerationStru
 	return rv
 }
 
+// Deprecated: Use [NewMTLInstanceAccelerationStructureDescriptor] instead.
+//
+//go:fix inline
+func NewInstanceAccelerationStructureDescriptor() MTLInstanceAccelerationStructureDescriptor {
+	return NewMTLInstanceAccelerationStructureDescriptor()
+}
+
 // Creates an instance descriptor.
 //
 // See: https://developer.apple.com/documentation/Metal/MTLInstanceAccelerationStructureDescriptor/descriptor

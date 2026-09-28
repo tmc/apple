@@ -144,6 +144,13 @@ func NewNSCustomMigrationStage() NSCustomMigrationStage {
 	return rv
 }
 
+// Deprecated: Use [NewNSCustomMigrationStage] instead.
+//
+//go:fix inline
+func NewCustomMigrationStage() NSCustomMigrationStage {
+	return NewNSCustomMigrationStage()
+}
+
 // The reference that represents the migration’s source model.
 //
 // # Discussion

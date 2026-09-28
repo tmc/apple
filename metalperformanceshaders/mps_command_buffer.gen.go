@@ -136,17 +136,38 @@ func NewMPSCommandBuffer() MPSCommandBuffer {
 	return rv
 }
 
+// Deprecated: Use [NewMPSCommandBuffer] instead.
+//
+//go:fix inline
+func NewCommandBuffer() MPSCommandBuffer {
+	return NewMPSCommandBuffer()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCommandBuffer/init(from:)
-func NewCommandBufferFromCommandQueue(commandQueue metal.MTLCommandQueue) MPSCommandBuffer {
+func NewMPSCommandBufferFromCommandQueue(commandQueue metal.MTLCommandQueue) MPSCommandBuffer {
 	rv := objc.Send[objc.ID](objc.ID(getMPSCommandBufferClass().class), objc.Sel("commandBufferFromCommandQueue:"), commandQueue)
 	return MPSCommandBufferFromID(rv)
 }
 
+// Deprecated: Use [NewMPSCommandBufferFromCommandQueue] instead.
+//
+//go:fix inline
+func NewCommandBufferFromCommandQueue(commandQueue metal.MTLCommandQueue) MPSCommandBuffer {
+	return NewMPSCommandBufferFromCommandQueue(commandQueue)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCommandBuffer/init(commandBuffer:)
-func NewCommandBufferWithCommandBuffer(commandBuffer metal.MTLCommandBuffer) MPSCommandBuffer {
+func NewMPSCommandBufferWithCommandBuffer(commandBuffer metal.MTLCommandBuffer) MPSCommandBuffer {
 	instance := getMPSCommandBufferClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCommandBuffer:"), commandBuffer)
 	return MPSCommandBufferFromID(rv)
+}
+
+// Deprecated: Use [NewMPSCommandBufferWithCommandBuffer] instead.
+//
+//go:fix inline
+func NewCommandBufferWithCommandBuffer(commandBuffer metal.MTLCommandBuffer) MPSCommandBuffer {
+	return NewMPSCommandBufferWithCommandBuffer(commandBuffer)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCommandBuffer/init(commandBuffer:)

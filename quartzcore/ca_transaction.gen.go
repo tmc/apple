@@ -120,6 +120,13 @@ func NewCATransaction() CATransaction {
 	return rv
 }
 
+// Deprecated: Use [NewCATransaction] instead.
+//
+//go:fix inline
+func NewTransaction() CATransaction {
+	return NewCATransaction()
+}
+
 // Begin a new transaction for the current thread.
 //
 // # Discussion

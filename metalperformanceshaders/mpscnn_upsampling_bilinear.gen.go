@@ -114,41 +114,83 @@ func NewMPSCNNUpsamplingBilinear() MPSCNNUpsamplingBilinear {
 	return rv
 }
 
+// Deprecated: Use [NewMPSCNNUpsamplingBilinear] instead.
+//
+//go:fix inline
+func NewCNNUpsamplingBilinear() MPSCNNUpsamplingBilinear {
+	return NewMPSCNNUpsamplingBilinear()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
-func NewCNNUpsamplingBilinearWithCoder(aDecoder foundation.INSCoder) MPSCNNUpsamplingBilinear {
+func NewMPSCNNUpsamplingBilinearWithCoder(aDecoder foundation.INSCoder) MPSCNNUpsamplingBilinear {
 	instance := getMPSCNNUpsamplingBilinearClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), aDecoder)
 	return MPSCNNUpsamplingBilinearFromID(rv)
 }
 
+// Deprecated: Use [NewMPSCNNUpsamplingBilinearWithCoder] instead.
+//
+//go:fix inline
+func NewCNNUpsamplingBilinearWithCoder(aDecoder foundation.INSCoder) MPSCNNUpsamplingBilinear {
+	return NewMPSCNNUpsamplingBilinearWithCoder(aDecoder)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNKernel/init(coder:device:)
-func NewCNNUpsamplingBilinearWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNUpsamplingBilinear {
+func NewMPSCNNUpsamplingBilinearWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNUpsamplingBilinear {
 	instance := getMPSCNNUpsamplingBilinearClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:device:"), aDecoder, device)
 	return MPSCNNUpsamplingBilinearFromID(rv)
 }
 
+// Deprecated: Use [NewMPSCNNUpsamplingBilinearWithCoderDevice] instead.
+//
+//go:fix inline
+func NewCNNUpsamplingBilinearWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNUpsamplingBilinear {
+	return NewMPSCNNUpsamplingBilinearWithCoderDevice(aDecoder, device)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNKernel/init(device:)
-func NewCNNUpsamplingBilinearWithDevice(device metal.MTLDevice) MPSCNNUpsamplingBilinear {
+func NewMPSCNNUpsamplingBilinearWithDevice(device metal.MTLDevice) MPSCNNUpsamplingBilinear {
 	instance := getMPSCNNUpsamplingBilinearClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:"), device)
 	return MPSCNNUpsamplingBilinearFromID(rv)
 }
 
+// Deprecated: Use [NewMPSCNNUpsamplingBilinearWithDevice] instead.
+//
+//go:fix inline
+func NewCNNUpsamplingBilinearWithDevice(device metal.MTLDevice) MPSCNNUpsamplingBilinear {
+	return NewMPSCNNUpsamplingBilinearWithDevice(device)
+}
+
 // Initializes a bilinear spatial upsampling filter.
 //
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNUpsamplingBilinear/init(device:integerScaleFactorX:integerScaleFactorY:)
-func NewCNNUpsamplingBilinearWithDeviceIntegerScaleFactorXIntegerScaleFactorY(device metal.MTLDevice, integerScaleFactorX uint, integerScaleFactorY uint) MPSCNNUpsamplingBilinear {
+func NewMPSCNNUpsamplingBilinearWithDeviceIntegerScaleFactorXIntegerScaleFactorY(device metal.MTLDevice, integerScaleFactorX uint, integerScaleFactorY uint) MPSCNNUpsamplingBilinear {
 	instance := getMPSCNNUpsamplingBilinearClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:integerScaleFactorX:integerScaleFactorY:"), device, integerScaleFactorX, integerScaleFactorY)
 	return MPSCNNUpsamplingBilinearFromID(rv)
 }
 
+// Deprecated: Use [NewMPSCNNUpsamplingBilinearWithDeviceIntegerScaleFactorXIntegerScaleFactorY] instead.
+//
+//go:fix inline
+func NewCNNUpsamplingBilinearWithDeviceIntegerScaleFactorXIntegerScaleFactorY(device metal.MTLDevice, integerScaleFactorX uint, integerScaleFactorY uint) MPSCNNUpsamplingBilinear {
+	return NewMPSCNNUpsamplingBilinearWithDeviceIntegerScaleFactorXIntegerScaleFactorY(device, integerScaleFactorX, integerScaleFactorY)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNUpsamplingBilinear/init(device:integerScaleFactorX:integerScaleFactorY:alignCorners:)
-func NewCNNUpsamplingBilinearWithDeviceIntegerScaleFactorXIntegerScaleFactorYAlignCorners(device metal.MTLDevice, integerScaleFactorX uint, integerScaleFactorY uint, alignCorners bool) MPSCNNUpsamplingBilinear {
+func NewMPSCNNUpsamplingBilinearWithDeviceIntegerScaleFactorXIntegerScaleFactorYAlignCorners(device metal.MTLDevice, integerScaleFactorX uint, integerScaleFactorY uint, alignCorners bool) MPSCNNUpsamplingBilinear {
 	instance := getMPSCNNUpsamplingBilinearClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:integerScaleFactorX:integerScaleFactorY:alignCorners:"), device, integerScaleFactorX, integerScaleFactorY, alignCorners)
 	return MPSCNNUpsamplingBilinearFromID(rv)
+}
+
+// Deprecated: Use [NewMPSCNNUpsamplingBilinearWithDeviceIntegerScaleFactorXIntegerScaleFactorYAlignCorners] instead.
+//
+//go:fix inline
+func NewCNNUpsamplingBilinearWithDeviceIntegerScaleFactorXIntegerScaleFactorYAlignCorners(device metal.MTLDevice, integerScaleFactorX uint, integerScaleFactorY uint, alignCorners bool) MPSCNNUpsamplingBilinear {
+	return NewMPSCNNUpsamplingBilinearWithDeviceIntegerScaleFactorXIntegerScaleFactorYAlignCorners(device, integerScaleFactorX, integerScaleFactorY, alignCorners)
 }
 
 // Initializes a bilinear spatial upsampling filter.

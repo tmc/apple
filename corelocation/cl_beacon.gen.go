@@ -63,6 +63,7 @@ func (cc CLBeaconClass) Alloc() CLBeacon {
 //   - [CLBeacon.UUID]: The UUID that the observed beacon transmitted.
 //   - [CLBeacon.Major]: The major value that the observed beacon transmitted.
 //   - [CLBeacon.Minor]: The minor value that the observed beacon transmitted.
+//   - [CLBeacon.ProximityUUID]: The proximity ID of the beacon.
 //
 // # Determining the distance to the beacon
 //
@@ -101,6 +102,7 @@ func CLBeaconFromID(id objc.ID) CLBeacon {
 //   - [ICLBeacon.UUID]: The UUID that the observed beacon transmitted.
 //   - [ICLBeacon.Major]: The major value that the observed beacon transmitted.
 //   - [ICLBeacon.Minor]: The minor value that the observed beacon transmitted.
+//   - [ICLBeacon.ProximityUUID]: The proximity ID of the beacon.
 //
 // # Determining the distance to the beacon
 //
@@ -128,6 +130,8 @@ type ICLBeacon interface {
 	Major() foundation.NSNumber
 	// The minor value that the observed beacon transmitted.
 	Minor() foundation.NSNumber
+	// The proximity ID of the beacon.
+	ProximityUUID() foundation.NSUUID
 
 	// Topic: Determining the distance to the beacon
 
@@ -169,11 +173,25 @@ func NewCLBeacon() CLBeacon {
 	return rv
 }
 
+// Deprecated: Use [NewCLBeacon] instead.
+//
+//go:fix inline
+func NewBeacon() CLBeacon {
+	return NewCLBeacon()
+}
+
 // See: https://developer.apple.com/documentation/CoreLocation/CLBeacon/init(coder:)
-func NewBeaconWithCoder(coder foundation.INSCoder) CLBeacon {
+func NewCLBeaconWithCoder(coder foundation.INSCoder) CLBeacon {
 	instance := getCLBeaconClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return CLBeaconFromID(rv)
+}
+
+// Deprecated: Use [NewCLBeaconWithCoder] instead.
+//
+//go:fix inline
+func NewBeaconWithCoder(coder foundation.INSCoder) CLBeacon {
+	return NewCLBeaconWithCoder(coder)
 }
 
 // See: https://developer.apple.com/documentation/CoreLocation/CLBeacon/init(coder:)
@@ -212,6 +230,14 @@ func (b CLBeacon) Major() foundation.NSNumber {
 func (b CLBeacon) Minor() foundation.NSNumber {
 	rv := objc.Send[objc.ID](b.ID, objc.Sel("minor"))
 	return foundation.NSNumberFromID(objc.ID(rv))
+}
+
+// The proximity ID of the beacon.
+//
+// See: https://developer.apple.com/documentation/CoreLocation/CLBeacon/proximityUUID
+func (b CLBeacon) ProximityUUID() foundation.NSUUID {
+	rv := objc.Send[objc.ID](b.ID, objc.Sel("proximityUUID"))
+	return foundation.NSUUIDFromID(objc.ID(rv))
 }
 
 // The relative distance to the beacon.

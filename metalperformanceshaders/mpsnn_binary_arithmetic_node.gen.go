@@ -165,7 +165,7 @@ type IMPSNNBinaryArithmeticNode interface {
 
 	// Topic: Instance Methods
 
-	GradientClass() objectivec.Class
+	GradientClass() objc.Class
 }
 
 // Init initializes the instance.
@@ -187,18 +187,39 @@ func NewMPSNNBinaryArithmeticNode() MPSNNBinaryArithmeticNode {
 	return rv
 }
 
+// Deprecated: Use [NewMPSNNBinaryArithmeticNode] instead.
+//
+//go:fix inline
+func NewBinaryArithmeticNode() MPSNNBinaryArithmeticNode {
+	return NewMPSNNBinaryArithmeticNode()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNBinaryArithmeticNode/init(leftSource:rightSource:)
-func NewBinaryArithmeticNodeWithLeftSourceRightSource(left IMPSNNImageNode, right IMPSNNImageNode) MPSNNBinaryArithmeticNode {
+func NewMPSNNBinaryArithmeticNodeWithLeftSourceRightSource(left IMPSNNImageNode, right IMPSNNImageNode) MPSNNBinaryArithmeticNode {
 	instance := getMPSNNBinaryArithmeticNodeClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithLeftSource:rightSource:"), left, right)
 	return MPSNNBinaryArithmeticNodeFromID(rv)
 }
 
+// Deprecated: Use [NewMPSNNBinaryArithmeticNodeWithLeftSourceRightSource] instead.
+//
+//go:fix inline
+func NewBinaryArithmeticNodeWithLeftSourceRightSource(left IMPSNNImageNode, right IMPSNNImageNode) MPSNNBinaryArithmeticNode {
+	return NewMPSNNBinaryArithmeticNodeWithLeftSourceRightSource(left, right)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNBinaryArithmeticNode/init(sources:)
-func NewBinaryArithmeticNodeWithSources(sourceNodes []MPSNNImageNode) MPSNNBinaryArithmeticNode {
+func NewMPSNNBinaryArithmeticNodeWithSources(sourceNodes []MPSNNImageNode) MPSNNBinaryArithmeticNode {
 	instance := getMPSNNBinaryArithmeticNodeClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithSources:"), objectivec.IObjectSliceToNSArray(sourceNodes))
 	return MPSNNBinaryArithmeticNodeFromID(rv)
+}
+
+// Deprecated: Use [NewMPSNNBinaryArithmeticNodeWithSources] instead.
+//
+//go:fix inline
+func NewBinaryArithmeticNodeWithSources(sourceNodes []MPSNNImageNode) MPSNNBinaryArithmeticNode {
+	return NewMPSNNBinaryArithmeticNodeWithSources(sourceNodes)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNBinaryArithmeticNode/init(leftSource:rightSource:)
@@ -214,9 +235,9 @@ func (b MPSNNBinaryArithmeticNode) InitWithSources(sourceNodes []MPSNNImageNode)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNBinaryArithmeticNode/gradientClass()
-func (b MPSNNBinaryArithmeticNode) GradientClass() objectivec.Class {
-	rv := objc.Send[objectivec.Class](b.ID, objc.Sel("gradientClass"))
-	return objectivec.Class(rv)
+func (b MPSNNBinaryArithmeticNode) GradientClass() objc.Class {
+	rv := objc.Send[objc.Class](b.ID, objc.Sel("gradientClass"))
+	return rv
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNBinaryArithmeticNode/nodeWithLeftSource:rightSource:

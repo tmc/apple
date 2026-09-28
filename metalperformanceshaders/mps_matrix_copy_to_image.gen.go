@@ -137,18 +137,39 @@ func NewMPSMatrixCopyToImage() MPSMatrixCopyToImage {
 	return rv
 }
 
+// Deprecated: Use [NewMPSMatrixCopyToImage] instead.
+//
+//go:fix inline
+func NewMatrixCopyToImage() MPSMatrixCopyToImage {
+	return NewMPSMatrixCopyToImage()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
-func NewMatrixCopyToImageWithCoder(aDecoder foundation.INSCoder) MPSMatrixCopyToImage {
+func NewMPSMatrixCopyToImageWithCoder(aDecoder foundation.INSCoder) MPSMatrixCopyToImage {
 	instance := getMPSMatrixCopyToImageClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), aDecoder)
 	return MPSMatrixCopyToImageFromID(rv)
 }
 
+// Deprecated: Use [NewMPSMatrixCopyToImageWithCoder] instead.
+//
+//go:fix inline
+func NewMatrixCopyToImageWithCoder(aDecoder foundation.INSCoder) MPSMatrixCopyToImage {
+	return NewMPSMatrixCopyToImageWithCoder(aDecoder)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSMatrixCopyToImage/init(coder:device:)
-func NewMatrixCopyToImageWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSMatrixCopyToImage {
+func NewMPSMatrixCopyToImageWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSMatrixCopyToImage {
 	instance := getMPSMatrixCopyToImageClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:device:"), aDecoder, device)
 	return MPSMatrixCopyToImageFromID(rv)
+}
+
+// Deprecated: Use [NewMPSMatrixCopyToImageWithCoderDevice] instead.
+//
+//go:fix inline
+func NewMatrixCopyToImageWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSMatrixCopyToImage {
+	return NewMPSMatrixCopyToImageWithCoderDevice(aDecoder, device)
 }
 
 // Initializes a new kernel object.
@@ -166,17 +187,31 @@ func NewMatrixCopyToImageWithCoderDevice(aDecoder foundation.INSCoder, device me
 // supported.
 //
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(device:)
-func NewMatrixCopyToImageWithDevice(device metal.MTLDevice) MPSMatrixCopyToImage {
+func NewMPSMatrixCopyToImageWithDevice(device metal.MTLDevice) MPSMatrixCopyToImage {
 	instance := getMPSMatrixCopyToImageClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:"), device)
 	return MPSMatrixCopyToImageFromID(rv)
 }
 
+// Deprecated: Use [NewMPSMatrixCopyToImageWithDevice] instead.
+//
+//go:fix inline
+func NewMatrixCopyToImageWithDevice(device metal.MTLDevice) MPSMatrixCopyToImage {
+	return NewMPSMatrixCopyToImageWithDevice(device)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSMatrixCopyToImage/init(device:dataLayout:)
-func NewMatrixCopyToImageWithDeviceDataLayout(device metal.MTLDevice, dataLayout MPSDataLayout) MPSMatrixCopyToImage {
+func NewMPSMatrixCopyToImageWithDeviceDataLayout(device metal.MTLDevice, dataLayout MPSDataLayout) MPSMatrixCopyToImage {
 	instance := getMPSMatrixCopyToImageClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:dataLayout:"), device, dataLayout)
 	return MPSMatrixCopyToImageFromID(rv)
+}
+
+// Deprecated: Use [NewMPSMatrixCopyToImageWithDeviceDataLayout] instead.
+//
+//go:fix inline
+func NewMatrixCopyToImageWithDeviceDataLayout(device metal.MTLDevice, dataLayout MPSDataLayout) MPSMatrixCopyToImage {
+	return NewMPSMatrixCopyToImageWithDeviceDataLayout(device, dataLayout)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSMatrixCopyToImage/init(device:dataLayout:)

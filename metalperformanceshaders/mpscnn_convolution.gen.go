@@ -62,11 +62,15 @@ func (mc MPSCNNConvolutionClass) Alloc() MPSCNNConvolution {
 //   - [MPSCNNConvolution.Groups]: The number of groups that the input and output channels are divided into.
 //   - [MPSCNNConvolution.SubPixelScaleFactor]
 //   - [MPSCNNConvolution.Neuron]: The neuron filter to be applied as part of the convolution operation.
+//   - [MPSCNNConvolution.NeuronType]
+//   - [MPSCNNConvolution.NeuronParameterA]
+//   - [MPSCNNConvolution.NeuronParameterB]
 //   - [MPSCNNConvolution.AccumulatorPrecisionOption]
 //   - [MPSCNNConvolution.SetAccumulatorPrecisionOption]
 //   - [MPSCNNConvolution.ChannelMultiplier]
 //   - [MPSCNNConvolution.DataSource]
 //   - [MPSCNNConvolution.FusedNeuronDescriptor]
+//   - [MPSCNNConvolution.NeuronParameterC]
 //
 // # Instance Methods
 //
@@ -103,11 +107,15 @@ func MPSCNNConvolutionFromID(id objc.ID) MPSCNNConvolution {
 //   - [IMPSCNNConvolution.Groups]: The number of groups that the input and output channels are divided into.
 //   - [IMPSCNNConvolution.SubPixelScaleFactor]
 //   - [IMPSCNNConvolution.Neuron]: The neuron filter to be applied as part of the convolution operation.
+//   - [IMPSCNNConvolution.NeuronType]
+//   - [IMPSCNNConvolution.NeuronParameterA]
+//   - [IMPSCNNConvolution.NeuronParameterB]
 //   - [IMPSCNNConvolution.AccumulatorPrecisionOption]
 //   - [IMPSCNNConvolution.SetAccumulatorPrecisionOption]
 //   - [IMPSCNNConvolution.ChannelMultiplier]
 //   - [IMPSCNNConvolution.DataSource]
 //   - [IMPSCNNConvolution.FusedNeuronDescriptor]
+//   - [IMPSCNNConvolution.NeuronParameterC]
 //
 // # Instance Methods
 //
@@ -134,11 +142,15 @@ type IMPSCNNConvolution interface {
 	SubPixelScaleFactor() uint
 	// The neuron filter to be applied as part of the convolution operation.
 	Neuron() IMPSCNNNeuron
+	NeuronType() MPSCNNNeuronType
+	NeuronParameterA() float32
+	NeuronParameterB() float32
 	AccumulatorPrecisionOption() MPSNNConvolutionAccumulatorPrecisionOption
 	SetAccumulatorPrecisionOption(value MPSNNConvolutionAccumulatorPrecisionOption)
 	ChannelMultiplier() uint
 	DataSource() MPSCNNConvolutionDataSource
 	FusedNeuronDescriptor() IMPSNNNeuronDescriptor
+	NeuronParameterC() float32
 
 	// Topic: Instance Methods
 
@@ -166,25 +178,53 @@ func NewMPSCNNConvolution() MPSCNNConvolution {
 	return rv
 }
 
+// Deprecated: Use [NewMPSCNNConvolution] instead.
+//
+//go:fix inline
+func NewCNNConvolution() MPSCNNConvolution {
+	return NewMPSCNNConvolution()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
-func NewCNNConvolutionWithCoder(aDecoder foundation.INSCoder) MPSCNNConvolution {
+func NewMPSCNNConvolutionWithCoder(aDecoder foundation.INSCoder) MPSCNNConvolution {
 	instance := getMPSCNNConvolutionClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), aDecoder)
 	return MPSCNNConvolutionFromID(rv)
 }
 
+// Deprecated: Use [NewMPSCNNConvolutionWithCoder] instead.
+//
+//go:fix inline
+func NewCNNConvolutionWithCoder(aDecoder foundation.INSCoder) MPSCNNConvolution {
+	return NewMPSCNNConvolutionWithCoder(aDecoder)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNConvolution/init(coder:device:)
-func NewCNNConvolutionWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNConvolution {
+func NewMPSCNNConvolutionWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNConvolution {
 	instance := getMPSCNNConvolutionClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:device:"), aDecoder, device)
 	return MPSCNNConvolutionFromID(rv)
 }
 
+// Deprecated: Use [NewMPSCNNConvolutionWithCoderDevice] instead.
+//
+//go:fix inline
+func NewCNNConvolutionWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNConvolution {
+	return NewMPSCNNConvolutionWithCoderDevice(aDecoder, device)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNKernel/init(device:)
-func NewCNNConvolutionWithDevice(device metal.MTLDevice) MPSCNNConvolution {
+func NewMPSCNNConvolutionWithDevice(device metal.MTLDevice) MPSCNNConvolution {
 	instance := getMPSCNNConvolutionClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:"), device)
 	return MPSCNNConvolutionFromID(rv)
+}
+
+// Deprecated: Use [NewMPSCNNConvolutionWithDevice] instead.
+//
+//go:fix inline
+func NewCNNConvolutionWithDevice(device metal.MTLDevice) MPSCNNConvolution {
+	return NewMPSCNNConvolutionWithDevice(device)
 }
 
 // Initializes a convolution kernel.
@@ -222,17 +262,31 @@ func NewCNNConvolutionWithDevice(device metal.MTLDevice) MPSCNNConvolution {
 // A valid [MPSCNNConvolution] object or `nil`, if failure.
 //
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNConvolution/init(device:convolutionDescriptor:kernelWeights:biasTerms:flags:)
-func NewCNNConvolutionWithDeviceConvolutionDescriptorKernelWeightsBiasTermsFlags(device metal.MTLDevice, convolutionDescriptor IMPSCNNConvolutionDescriptor, kernelWeights *float32, biasTerms *float32, flags MPSCNNConvolutionFlags) MPSCNNConvolution {
+func NewMPSCNNConvolutionWithDeviceConvolutionDescriptorKernelWeightsBiasTermsFlags(device metal.MTLDevice, convolutionDescriptor IMPSCNNConvolutionDescriptor, kernelWeights *float32, biasTerms *float32, flags MPSCNNConvolutionFlags) MPSCNNConvolution {
 	instance := getMPSCNNConvolutionClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:convolutionDescriptor:kernelWeights:biasTerms:flags:"), device, convolutionDescriptor, kernelWeights, biasTerms, flags)
 	return MPSCNNConvolutionFromID(rv)
 }
 
+// Deprecated: Use [NewMPSCNNConvolutionWithDeviceConvolutionDescriptorKernelWeightsBiasTermsFlags] instead.
+//
+//go:fix inline
+func NewCNNConvolutionWithDeviceConvolutionDescriptorKernelWeightsBiasTermsFlags(device metal.MTLDevice, convolutionDescriptor IMPSCNNConvolutionDescriptor, kernelWeights *float32, biasTerms *float32, flags MPSCNNConvolutionFlags) MPSCNNConvolution {
+	return NewMPSCNNConvolutionWithDeviceConvolutionDescriptorKernelWeightsBiasTermsFlags(device, convolutionDescriptor, kernelWeights, biasTerms, flags)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNConvolution/init(device:weights:)
-func NewCNNConvolutionWithDeviceWeights(device metal.MTLDevice, weights MPSCNNConvolutionDataSource) MPSCNNConvolution {
+func NewMPSCNNConvolutionWithDeviceWeights(device metal.MTLDevice, weights MPSCNNConvolutionDataSource) MPSCNNConvolution {
 	instance := getMPSCNNConvolutionClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:weights:"), device, weights)
 	return MPSCNNConvolutionFromID(rv)
+}
+
+// Deprecated: Use [NewMPSCNNConvolutionWithDeviceWeights] instead.
+//
+//go:fix inline
+func NewCNNConvolutionWithDeviceWeights(device metal.MTLDevice, weights MPSCNNConvolutionDataSource) MPSCNNConvolution {
+	return NewMPSCNNConvolutionWithDeviceWeights(device, weights)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNConvolution/init(device:weights:)
@@ -295,6 +349,24 @@ func (c MPSCNNConvolution) Neuron() IMPSCNNNeuron {
 	return MPSCNNNeuronFromID(objc.ID(rv))
 }
 
+// See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNConvolution/neuronType
+func (c MPSCNNConvolution) NeuronType() MPSCNNNeuronType {
+	rv := objc.Send[MPSCNNNeuronType](c.ID, objc.Sel("neuronType"))
+	return MPSCNNNeuronType(rv)
+}
+
+// See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNConvolution/neuronParameterA
+func (c MPSCNNConvolution) NeuronParameterA() float32 {
+	rv := objc.Send[float32](c.ID, objc.Sel("neuronParameterA"))
+	return rv
+}
+
+// See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNConvolution/neuronParameterB
+func (c MPSCNNConvolution) NeuronParameterB() float32 {
+	rv := objc.Send[float32](c.ID, objc.Sel("neuronParameterB"))
+	return rv
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNConvolution/accumulatorPrecisionOption
 func (c MPSCNNConvolution) AccumulatorPrecisionOption() MPSNNConvolutionAccumulatorPrecisionOption {
 	rv := objc.Send[MPSNNConvolutionAccumulatorPrecisionOption](c.ID, objc.Sel("accumulatorPrecisionOption"))
@@ -320,4 +392,10 @@ func (c MPSCNNConvolution) DataSource() MPSCNNConvolutionDataSource {
 func (c MPSCNNConvolution) FusedNeuronDescriptor() IMPSNNNeuronDescriptor {
 	rv := objc.Send[objc.ID](c.ID, objc.Sel("fusedNeuronDescriptor"))
 	return MPSNNNeuronDescriptorFromID(objc.ID(rv))
+}
+
+// See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNConvolution/neuronParameterC
+func (c MPSCNNConvolution) NeuronParameterC() float32 {
+	rv := objc.Send[float32](c.ID, objc.Sel("neuronParameterC"))
+	return rv
 }

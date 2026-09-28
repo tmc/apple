@@ -92,6 +92,18 @@ func (o CLLocationManagerDelegateObject) LocationManagerDidChangeAuthorization(m
 	objc.Send[struct{}](o.ID, objc.Sel("locationManagerDidChangeAuthorization:"), manager)
 }
 
+// Tells the delegate its authorization status when the app creates the
+// location manager and when the authorization status changes.
+//
+// manager: The location manager object reporting the event.
+//
+// status: The authorization status for the app.
+//
+// See: https://developer.apple.com/documentation/CoreLocation/CLLocationManagerDelegate/locationManager(_:didChangeAuthorization:)
+func (o CLLocationManagerDelegateObject) LocationManagerDidChangeAuthorizationStatus(manager ICLLocationManager, status CLAuthorizationStatus) {
+	objc.Send[struct{}](o.ID, objc.Sel("locationManager:didChangeAuthorizationStatus:"), manager, status)
+}
+
 // Tells the delegate that the location manager was unable to retrieve a
 // location value.
 //
@@ -374,12 +386,12 @@ func (o CLLocationManagerDelegateObject) LocationManagerDidExitRegion(manager IC
 // transition for a region. It calls this method in addition to calling the
 // [LocationManagerDidEnterRegion] and [LocationManagerDidExitRegion] methods.
 // The location manager also calls this method in response to a call to its
-// [CLLocationManager.RequestStateForRegion] method, which runs
-// asynchronously.
+// [requestState(for:)] method, which runs asynchronously.
 //
 // See: https://developer.apple.com/documentation/CoreLocation/CLLocationManagerDelegate/locationManager(_:didDetermineState:for:)
 //
 // [CLRegionState]: https://developer.apple.com/documentation/CoreLocation/CLRegionState
+// [requestState(for:)]: https://developer.apple.com/documentation/CoreLocation/CLLocationManager/requestState(for:)
 func (o CLLocationManagerDelegateObject) LocationManagerDidDetermineStateForRegion(manager ICLLocationManager, state CLRegionState, region ICLRegion) {
 	objc.Send[struct{}](o.ID, objc.Sel("locationManager:didDetermineState:forRegion:"), manager, state, region)
 }
@@ -451,6 +463,53 @@ func (o CLLocationManagerDelegateObject) LocationManagerDidFailRangingBeaconsFor
 	objc.Send[struct{}](o.ID, objc.Sel("locationManager:didFailRangingBeaconsForConstraint:error:"), manager, beaconConstraint, error_)
 }
 
+// Tells the delegate that one or more beacons are in range.
+//
+// manager: The location manager object reporting the event.
+//
+// beacons: An array of [CLBeacon] objects representing the beacons currently in range.
+// If `beacons` is empty, you can assume that no beacons matching the
+// specified region are in range. When a specific beacon is no longer in
+// `beacons`, that beacon is no longer received by the device. You can use the
+// information in the [CLBeacon] objects to determine the range of each beacon
+// and its identifying information.
+//
+// region: The region object containing the parameters that were used to locate the
+// beacons.
+//
+// # Discussion
+//
+// The location manager calls this method when a new set of beacons becomes
+// available in the specified region or when a beacon goes out of range. The
+// location manager also calls this method when the range of a beacon changes;
+// for example, when a beacon gets closer.
+//
+// See: https://developer.apple.com/documentation/CoreLocation/CLLocationManagerDelegate/locationManager(_:didRangeBeacons:in:)
+func (o CLLocationManagerDelegateObject) LocationManagerDidRangeBeaconsInRegion(manager ICLLocationManager, beacons []CLBeacon, region ICLBeaconRegion) {
+	objc.Send[struct{}](o.ID, objc.Sel("locationManager:didRangeBeacons:inRegion:"), manager, objectivec.IObjectSliceToNSArray(beacons), region)
+}
+
+// Tells the delegate that an error occurred while gathering ranging
+// information for a set of beacons.
+//
+// manager: The location manager object reporting the event.
+//
+// region: The region object that encountered the error.
+//
+// error: An error object containing the error code that indicates why ranging
+// failed.
+//
+// # Discussion
+//
+// Errors occur most often when registering a beacon region failed. If the
+// region object itself is invalid or if it contains invalid data, the
+// location manager calls this method to report the problem.
+//
+// See: https://developer.apple.com/documentation/CoreLocation/CLLocationManagerDelegate/locationManager(_:rangingBeaconsDidFailFor:withError:)
+func (o CLLocationManagerDelegateObject) LocationManagerRangingBeaconsDidFailForRegionWithError(manager ICLLocationManager, region ICLBeaconRegion, error_ foundation.NSError) {
+	objc.Send[struct{}](o.ID, objc.Sel("locationManager:rangingBeaconsDidFailForRegion:withError:"), manager, region, error_)
+}
+
 // CLLocationManagerDelegateConfig holds optional typed callbacks for [CLLocationManagerDelegate] methods.
 // Set non-nil fields to register the corresponding Objective-C delegate method.
 // Methods with nil callbacks are not registered, so [NSObject.RespondsToSelector]
@@ -496,6 +555,8 @@ type CLLocationManagerDelegateConfig struct {
 	LocationManagerDidExitRegion func(manager CLLocationManager, region CLRegion)
 
 	// Other Methods
+	// LocationManagerDidChangeAuthorizationStatus — Tells the delegate its authorization status when the app creates the location manager and when the authorization status changes.
+	LocationManagerDidChangeAuthorizationStatus func(manager CLLocationManager, status CLAuthorizationStatus)
 	// LocationManagerDidUpdateToLocationFromLocation — Tells the delegate that a new location value is available.
 	LocationManagerDidUpdateToLocationFromLocation func(manager CLLocationManager, newLocation CLLocation, oldLocation CLLocation)
 	// LocationManagerDidDetermineStateForRegion — Tells the delegate about the state of the specified region.
@@ -506,6 +567,8 @@ type CLLocationManagerDelegateConfig struct {
 	LocationManagerDidStartMonitoringForRegion func(manager CLLocationManager, region CLRegion)
 	// LocationManagerDidFailRangingBeaconsForConstraintError — Tells the delegate that the location manager couldn’t detect any beacons that satisfy the provided constraint.
 	LocationManagerDidFailRangingBeaconsForConstraintError func(manager CLLocationManager, beaconConstraint CLBeaconIdentityConstraint, error_ foundation.NSError)
+	// LocationManagerRangingBeaconsDidFailForRegionWithError — Tells the delegate that an error occurred while gathering ranging information for a set of beacons.
+	LocationManagerRangingBeaconsDidFailForRegionWithError func(manager CLLocationManager, region CLBeaconRegion, error_ foundation.NSError)
 }
 
 // NewCLLocationManagerDelegate creates an Objective-C object implementing the [CLLocationManagerDelegate] protocol.
@@ -526,6 +589,7 @@ type CLLocationManagerDelegateConfig struct {
 func NewCLLocationManagerDelegate(config CLLocationManagerDelegateConfig) CLLocationManagerDelegateObject {
 	instance, err := delegateClassCLLocationManagerDelegate.New(&config, []bool{
 		config.LocationManagerDidChangeAuthorization != nil,
+		config.LocationManagerDidChangeAuthorizationStatus != nil,
 		config.LocationManagerDidFailWithError != nil,
 		config.LocationManagerDidUpdateToLocationFromLocation != nil,
 		config.LocationManagerDidFinishDeferredUpdatesWithError != nil,
@@ -540,6 +604,7 @@ func NewCLLocationManagerDelegate(config CLLocationManagerDelegateConfig) CLLoca
 		config.LocationManagerMonitoringDidFailForRegionWithError != nil,
 		config.LocationManagerDidStartMonitoringForRegion != nil,
 		config.LocationManagerDidFailRangingBeaconsForConstraintError != nil,
+		config.LocationManagerRangingBeaconsDidFailForRegionWithError != nil,
 	})
 	if err != nil {
 		panic(fmt.Sprintf("NewCLLocationManagerDelegate: %v", err))
@@ -572,6 +637,30 @@ var delegateClassCLLocationManagerDelegate = objc.NewDelegateClass("CLLocationMa
 			}()
 			manager := CLLocationManagerFromID(managerID)
 			fn(manager)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "locationManager:didChangeAuthorizationStatus:",
+		Fn: func(self objc.ID, _cmd objc.SEL, managerID objc.ID, status CLAuthorizationStatus) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*CLLocationManagerDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.LocationManagerDidChangeAuthorizationStatus == nil {
+				return
+			}
+			fn := _delegateConfig.LocationManagerDidChangeAuthorizationStatus
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("CLLocationManagerDelegate", "locationManager:didChangeAuthorizationStatus:")
+				}
+			}()
+			manager := CLLocationManagerFromID(managerID)
+			fn(manager, status)
 			_delegateDone = true
 		},
 	},
@@ -923,6 +1012,32 @@ var delegateClassCLLocationManagerDelegate = objc.NewDelegateClass("CLLocationMa
 			beaconConstraint := CLBeaconIdentityConstraintFromID(beaconConstraintID)
 			error_ := foundation.NSErrorFromID(error_ID)
 			fn(manager, beaconConstraint, error_)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "locationManager:rangingBeaconsDidFailForRegion:withError:",
+		Fn: func(self objc.ID, _cmd objc.SEL, managerID objc.ID, regionID objc.ID, error_ID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*CLLocationManagerDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.LocationManagerRangingBeaconsDidFailForRegionWithError == nil {
+				return
+			}
+			fn := _delegateConfig.LocationManagerRangingBeaconsDidFailForRegionWithError
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("CLLocationManagerDelegate", "locationManager:rangingBeaconsDidFailForRegion:withError:")
+				}
+			}()
+			manager := CLLocationManagerFromID(managerID)
+			region := CLBeaconRegionFromID(regionID)
+			error_ := foundation.NSErrorFromID(error_ID)
+			fn(manager, region, error_)
 			_delegateDone = true
 		},
 	},

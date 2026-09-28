@@ -138,6 +138,13 @@ func NewMPSRNNSingleGateDescriptor() MPSRNNSingleGateDescriptor {
 	return rv
 }
 
+// Deprecated: Use [NewMPSRNNSingleGateDescriptor] instead.
+//
+//go:fix inline
+func NewRNNSingleGateDescriptor() MPSRNNSingleGateDescriptor {
+	return NewMPSRNNSingleGateDescriptor()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSRNNSingleGateDescriptor/createRNNSingleGateDescriptor(withInputFeatureChannels:outputFeatureChannels:)
 func (_MPSRNNSingleGateDescriptorClass MPSRNNSingleGateDescriptorClass) CreateRNNSingleGateDescriptorWithInputFeatureChannelsOutputFeatureChannels(inputFeatureChannels uint, outputFeatureChannels uint) MPSRNNSingleGateDescriptor {
 	rv := objc.Send[objc.ID](objc.ID(_MPSRNNSingleGateDescriptorClass.class), objc.Sel("createRNNSingleGateDescriptorWithInputFeatureChannels:outputFeatureChannels:"), inputFeatureChannels, outputFeatureChannels)

@@ -136,32 +136,67 @@ func NewMPSCNNConvolutionTransposeGradient() MPSCNNConvolutionTransposeGradient 
 	return rv
 }
 
+// Deprecated: Use [NewMPSCNNConvolutionTransposeGradient] instead.
+//
+//go:fix inline
+func NewCNNConvolutionTransposeGradient() MPSCNNConvolutionTransposeGradient {
+	return NewMPSCNNConvolutionTransposeGradient()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
-func NewCNNConvolutionTransposeGradientWithCoder(aDecoder foundation.INSCoder) MPSCNNConvolutionTransposeGradient {
+func NewMPSCNNConvolutionTransposeGradientWithCoder(aDecoder foundation.INSCoder) MPSCNNConvolutionTransposeGradient {
 	instance := getMPSCNNConvolutionTransposeGradientClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), aDecoder)
 	return MPSCNNConvolutionTransposeGradientFromID(rv)
 }
 
+// Deprecated: Use [NewMPSCNNConvolutionTransposeGradientWithCoder] instead.
+//
+//go:fix inline
+func NewCNNConvolutionTransposeGradientWithCoder(aDecoder foundation.INSCoder) MPSCNNConvolutionTransposeGradient {
+	return NewMPSCNNConvolutionTransposeGradientWithCoder(aDecoder)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNConvolutionTransposeGradient/init(coder:device:)
-func NewCNNConvolutionTransposeGradientWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNConvolutionTransposeGradient {
+func NewMPSCNNConvolutionTransposeGradientWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNConvolutionTransposeGradient {
 	instance := getMPSCNNConvolutionTransposeGradientClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:device:"), aDecoder, device)
 	return MPSCNNConvolutionTransposeGradientFromID(rv)
 }
 
+// Deprecated: Use [NewMPSCNNConvolutionTransposeGradientWithCoderDevice] instead.
+//
+//go:fix inline
+func NewCNNConvolutionTransposeGradientWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNConvolutionTransposeGradient {
+	return NewMPSCNNConvolutionTransposeGradientWithCoderDevice(aDecoder, device)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNGradientKernel/init(device:)
-func NewCNNConvolutionTransposeGradientWithDevice(device metal.MTLDevice) MPSCNNConvolutionTransposeGradient {
+func NewMPSCNNConvolutionTransposeGradientWithDevice(device metal.MTLDevice) MPSCNNConvolutionTransposeGradient {
 	instance := getMPSCNNConvolutionTransposeGradientClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:"), device)
 	return MPSCNNConvolutionTransposeGradientFromID(rv)
 }
 
+// Deprecated: Use [NewMPSCNNConvolutionTransposeGradientWithDevice] instead.
+//
+//go:fix inline
+func NewCNNConvolutionTransposeGradientWithDevice(device metal.MTLDevice) MPSCNNConvolutionTransposeGradient {
+	return NewMPSCNNConvolutionTransposeGradientWithDevice(device)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNConvolutionTransposeGradient/init(device:weights:)
-func NewCNNConvolutionTransposeGradientWithDeviceWeights(device metal.MTLDevice, weights MPSCNNConvolutionDataSource) MPSCNNConvolutionTransposeGradient {
+func NewMPSCNNConvolutionTransposeGradientWithDeviceWeights(device metal.MTLDevice, weights MPSCNNConvolutionDataSource) MPSCNNConvolutionTransposeGradient {
 	instance := getMPSCNNConvolutionTransposeGradientClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:weights:"), device, weights)
 	return MPSCNNConvolutionTransposeGradientFromID(rv)
+}
+
+// Deprecated: Use [NewMPSCNNConvolutionTransposeGradientWithDeviceWeights] instead.
+//
+//go:fix inline
+func NewCNNConvolutionTransposeGradientWithDeviceWeights(device metal.MTLDevice, weights MPSCNNConvolutionDataSource) MPSCNNConvolutionTransposeGradient {
+	return NewMPSCNNConvolutionTransposeGradientWithDeviceWeights(device, weights)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNConvolutionTransposeGradient/init(device:weights:)

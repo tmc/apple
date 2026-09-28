@@ -125,60 +125,123 @@ func NewMPSCNNConvolutionWeightsAndBiasesState() MPSCNNConvolutionWeightsAndBias
 	return rv
 }
 
+// Deprecated: Use [NewMPSCNNConvolutionWeightsAndBiasesState] instead.
+//
+//go:fix inline
+func NewCNNConvolutionWeightsAndBiasesState() MPSCNNConvolutionWeightsAndBiasesState {
+	return NewMPSCNNConvolutionWeightsAndBiasesState()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSState/init(device:bufferSize:)
-func NewCNNConvolutionWeightsAndBiasesStateWithDeviceBufferSize(device metal.MTLDevice, bufferSize uintptr) MPSCNNConvolutionWeightsAndBiasesState {
+func NewMPSCNNConvolutionWeightsAndBiasesStateWithDeviceBufferSize(device metal.MTLDevice, bufferSize uintptr) MPSCNNConvolutionWeightsAndBiasesState {
 	instance := getMPSCNNConvolutionWeightsAndBiasesStateClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:bufferSize:"), device, bufferSize)
 	return MPSCNNConvolutionWeightsAndBiasesStateFromID(rv)
 }
 
+// Deprecated: Use [NewMPSCNNConvolutionWeightsAndBiasesStateWithDeviceBufferSize] instead.
+//
+//go:fix inline
+func NewCNNConvolutionWeightsAndBiasesStateWithDeviceBufferSize(device metal.MTLDevice, bufferSize uintptr) MPSCNNConvolutionWeightsAndBiasesState {
+	return NewMPSCNNConvolutionWeightsAndBiasesStateWithDeviceBufferSize(device, bufferSize)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNConvolutionWeightsAndBiasesState/init(device:cnnConvolutionDescriptor:)
-func NewCNNConvolutionWeightsAndBiasesStateWithDeviceCnnConvolutionDescriptor(device metal.MTLDevice, descriptor IMPSCNNConvolutionDescriptor) MPSCNNConvolutionWeightsAndBiasesState {
+func NewMPSCNNConvolutionWeightsAndBiasesStateWithDeviceCnnConvolutionDescriptor(device metal.MTLDevice, descriptor IMPSCNNConvolutionDescriptor) MPSCNNConvolutionWeightsAndBiasesState {
 	instance := getMPSCNNConvolutionWeightsAndBiasesStateClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:cnnConvolutionDescriptor:"), device, descriptor)
 	return MPSCNNConvolutionWeightsAndBiasesStateFromID(rv)
 }
 
+// Deprecated: Use [NewMPSCNNConvolutionWeightsAndBiasesStateWithDeviceCnnConvolutionDescriptor] instead.
+//
+//go:fix inline
+func NewCNNConvolutionWeightsAndBiasesStateWithDeviceCnnConvolutionDescriptor(device metal.MTLDevice, descriptor IMPSCNNConvolutionDescriptor) MPSCNNConvolutionWeightsAndBiasesState {
+	return NewMPSCNNConvolutionWeightsAndBiasesStateWithDeviceCnnConvolutionDescriptor(device, descriptor)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSState/init(device:resourceList:)
-func NewCNNConvolutionWeightsAndBiasesStateWithDeviceResourceList(device metal.MTLDevice, resourceList IMPSStateResourceList) MPSCNNConvolutionWeightsAndBiasesState {
+func NewMPSCNNConvolutionWeightsAndBiasesStateWithDeviceResourceList(device metal.MTLDevice, resourceList IMPSStateResourceList) MPSCNNConvolutionWeightsAndBiasesState {
 	instance := getMPSCNNConvolutionWeightsAndBiasesStateClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:resourceList:"), device, resourceList)
 	return MPSCNNConvolutionWeightsAndBiasesStateFromID(rv)
 }
 
+// Deprecated: Use [NewMPSCNNConvolutionWeightsAndBiasesStateWithDeviceResourceList] instead.
+//
+//go:fix inline
+func NewCNNConvolutionWeightsAndBiasesStateWithDeviceResourceList(device metal.MTLDevice, resourceList IMPSStateResourceList) MPSCNNConvolutionWeightsAndBiasesState {
+	return NewMPSCNNConvolutionWeightsAndBiasesStateWithDeviceResourceList(device, resourceList)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSState/init(device:textureDescriptor:)
-func NewCNNConvolutionWeightsAndBiasesStateWithDeviceTextureDescriptor(device metal.MTLDevice, descriptor metal.MTLTextureDescriptor) MPSCNNConvolutionWeightsAndBiasesState {
+func NewMPSCNNConvolutionWeightsAndBiasesStateWithDeviceTextureDescriptor(device metal.MTLDevice, descriptor metal.MTLTextureDescriptor) MPSCNNConvolutionWeightsAndBiasesState {
 	instance := getMPSCNNConvolutionWeightsAndBiasesStateClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:textureDescriptor:"), device, descriptor)
 	return MPSCNNConvolutionWeightsAndBiasesStateFromID(rv)
 }
 
+// Deprecated: Use [NewMPSCNNConvolutionWeightsAndBiasesStateWithDeviceTextureDescriptor] instead.
+//
+//go:fix inline
+func NewCNNConvolutionWeightsAndBiasesStateWithDeviceTextureDescriptor(device metal.MTLDevice, descriptor metal.MTLTextureDescriptor) MPSCNNConvolutionWeightsAndBiasesState {
+	return NewMPSCNNConvolutionWeightsAndBiasesStateWithDeviceTextureDescriptor(device, descriptor)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSState/init(resource:)
-func NewCNNConvolutionWeightsAndBiasesStateWithResource(resource metal.MTLResource) MPSCNNConvolutionWeightsAndBiasesState {
+func NewMPSCNNConvolutionWeightsAndBiasesStateWithResource(resource metal.MTLResource) MPSCNNConvolutionWeightsAndBiasesState {
 	instance := getMPSCNNConvolutionWeightsAndBiasesStateClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithResource:"), resource)
 	return MPSCNNConvolutionWeightsAndBiasesStateFromID(rv)
 }
 
+// Deprecated: Use [NewMPSCNNConvolutionWeightsAndBiasesStateWithResource] instead.
+//
+//go:fix inline
+func NewCNNConvolutionWeightsAndBiasesStateWithResource(resource metal.MTLResource) MPSCNNConvolutionWeightsAndBiasesState {
+	return NewMPSCNNConvolutionWeightsAndBiasesStateWithResource(resource)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSState/init(resources:)
-func NewCNNConvolutionWeightsAndBiasesStateWithResources(resources []objectivec.IObject) MPSCNNConvolutionWeightsAndBiasesState {
+func NewMPSCNNConvolutionWeightsAndBiasesStateWithResources(resources []objectivec.IObject) MPSCNNConvolutionWeightsAndBiasesState {
 	instance := getMPSCNNConvolutionWeightsAndBiasesStateClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithResources:"), objectivec.IObjectSliceToNSArray(resources))
 	return MPSCNNConvolutionWeightsAndBiasesStateFromID(rv)
 }
 
+// Deprecated: Use [NewMPSCNNConvolutionWeightsAndBiasesStateWithResources] instead.
+//
+//go:fix inline
+func NewCNNConvolutionWeightsAndBiasesStateWithResources(resources []objectivec.IObject) MPSCNNConvolutionWeightsAndBiasesState {
+	return NewMPSCNNConvolutionWeightsAndBiasesStateWithResources(resources)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNConvolutionWeightsAndBiasesState/init(weights:biases:)
-func NewCNNConvolutionWeightsAndBiasesStateWithWeightsBiases(weights metal.MTLBuffer, biases metal.MTLBuffer) MPSCNNConvolutionWeightsAndBiasesState {
+func NewMPSCNNConvolutionWeightsAndBiasesStateWithWeightsBiases(weights metal.MTLBuffer, biases metal.MTLBuffer) MPSCNNConvolutionWeightsAndBiasesState {
 	instance := getMPSCNNConvolutionWeightsAndBiasesStateClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithWeights:biases:"), weights, biases)
 	return MPSCNNConvolutionWeightsAndBiasesStateFromID(rv)
 }
 
+// Deprecated: Use [NewMPSCNNConvolutionWeightsAndBiasesStateWithWeightsBiases] instead.
+//
+//go:fix inline
+func NewCNNConvolutionWeightsAndBiasesStateWithWeightsBiases(weights metal.MTLBuffer, biases metal.MTLBuffer) MPSCNNConvolutionWeightsAndBiasesState {
+	return NewMPSCNNConvolutionWeightsAndBiasesStateWithWeightsBiases(weights, biases)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNConvolutionWeightsAndBiasesState/init(weights:weightsOffset:biases:biasesOffset:cnnConvolutionDescriptor:)
-func NewCNNConvolutionWeightsAndBiasesStateWithWeightsWeightsOffsetBiasesBiasesOffsetCnnConvolutionDescriptor(weights metal.MTLBuffer, weightsOffset uint, biases metal.MTLBuffer, biasesOffset uint, descriptor IMPSCNNConvolutionDescriptor) MPSCNNConvolutionWeightsAndBiasesState {
+func NewMPSCNNConvolutionWeightsAndBiasesStateWithWeightsWeightsOffsetBiasesBiasesOffsetCnnConvolutionDescriptor(weights metal.MTLBuffer, weightsOffset uint, biases metal.MTLBuffer, biasesOffset uint, descriptor IMPSCNNConvolutionDescriptor) MPSCNNConvolutionWeightsAndBiasesState {
 	instance := getMPSCNNConvolutionWeightsAndBiasesStateClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithWeights:weightsOffset:biases:biasesOffset:cnnConvolutionDescriptor:"), weights, weightsOffset, biases, biasesOffset, descriptor)
 	return MPSCNNConvolutionWeightsAndBiasesStateFromID(rv)
+}
+
+// Deprecated: Use [NewMPSCNNConvolutionWeightsAndBiasesStateWithWeightsWeightsOffsetBiasesBiasesOffsetCnnConvolutionDescriptor] instead.
+//
+//go:fix inline
+func NewCNNConvolutionWeightsAndBiasesStateWithWeightsWeightsOffsetBiasesBiasesOffsetCnnConvolutionDescriptor(weights metal.MTLBuffer, weightsOffset uint, biases metal.MTLBuffer, biasesOffset uint, descriptor IMPSCNNConvolutionDescriptor) MPSCNNConvolutionWeightsAndBiasesState {
+	return NewMPSCNNConvolutionWeightsAndBiasesStateWithWeightsWeightsOffsetBiasesBiasesOffsetCnnConvolutionDescriptor(weights, weightsOffset, biases, biasesOffset, descriptor)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNConvolutionWeightsAndBiasesState/init(device:cnnConvolutionDescriptor:)

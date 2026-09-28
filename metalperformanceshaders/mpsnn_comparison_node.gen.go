@@ -96,18 +96,39 @@ func NewMPSNNComparisonNode() MPSNNComparisonNode {
 	return rv
 }
 
+// Deprecated: Use [NewMPSNNComparisonNode] instead.
+//
+//go:fix inline
+func NewComparisonNode() MPSNNComparisonNode {
+	return NewMPSNNComparisonNode()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNBinaryArithmeticNode/init(leftSource:rightSource:)
-func NewComparisonNodeWithLeftSourceRightSource(left IMPSNNImageNode, right IMPSNNImageNode) MPSNNComparisonNode {
+func NewMPSNNComparisonNodeWithLeftSourceRightSource(left IMPSNNImageNode, right IMPSNNImageNode) MPSNNComparisonNode {
 	instance := getMPSNNComparisonNodeClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithLeftSource:rightSource:"), left, right)
 	return MPSNNComparisonNodeFromID(rv)
 }
 
+// Deprecated: Use [NewMPSNNComparisonNodeWithLeftSourceRightSource] instead.
+//
+//go:fix inline
+func NewComparisonNodeWithLeftSourceRightSource(left IMPSNNImageNode, right IMPSNNImageNode) MPSNNComparisonNode {
+	return NewMPSNNComparisonNodeWithLeftSourceRightSource(left, right)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNBinaryArithmeticNode/init(sources:)
-func NewComparisonNodeWithSources(sourceNodes []MPSNNImageNode) MPSNNComparisonNode {
+func NewMPSNNComparisonNodeWithSources(sourceNodes []MPSNNImageNode) MPSNNComparisonNode {
 	instance := getMPSNNComparisonNodeClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithSources:"), objectivec.IObjectSliceToNSArray(sourceNodes))
 	return MPSNNComparisonNodeFromID(rv)
+}
+
+// Deprecated: Use [NewMPSNNComparisonNodeWithSources] instead.
+//
+//go:fix inline
+func NewComparisonNodeWithSources(sourceNodes []MPSNNImageNode) MPSNNComparisonNode {
+	return NewMPSNNComparisonNodeWithSources(sourceNodes)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNComparisonNode/comparisonType

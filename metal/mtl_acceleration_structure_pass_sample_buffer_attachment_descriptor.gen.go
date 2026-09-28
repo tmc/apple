@@ -109,6 +109,13 @@ func NewMTLAccelerationStructurePassSampleBufferAttachmentDescriptor() MTLAccele
 	return rv
 }
 
+// Deprecated: Use [NewMTLAccelerationStructurePassSampleBufferAttachmentDescriptor] instead.
+//
+//go:fix inline
+func NewAccelerationStructurePassSampleBufferAttachmentDescriptor() MTLAccelerationStructurePassSampleBufferAttachmentDescriptor {
+	return NewMTLAccelerationStructurePassSampleBufferAttachmentDescriptor()
+}
+
 // See: https://developer.apple.com/documentation/Metal/MTLAccelerationStructurePassSampleBufferAttachmentDescriptor/endOfEncoderSampleIndex
 func (a MTLAccelerationStructurePassSampleBufferAttachmentDescriptor) EndOfEncoderSampleIndex() uint {
 	rv := objc.Send[uint](a.ID, objc.Sel("endOfEncoderSampleIndex"))

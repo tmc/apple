@@ -918,6 +918,13 @@ func NewCALayer() CALayer {
 	return rv
 }
 
+// Deprecated: Use [NewCALayer] instead.
+//
+//go:fix inline
+func NewLayer() CALayer {
+	return NewCALayer()
+}
+
 // Override to copy or initialize custom fields of the specified layer.
 //
 // layer: The layer from which custom fields should be copied.
@@ -941,18 +948,32 @@ func NewCALayer() CALayer {
 // presentation layer.
 //
 // See: https://developer.apple.com/documentation/QuartzCore/CALayer/init(layer:)
-func NewLayerWithLayer(layer objectivec.IObject) CALayer {
+func NewCALayerWithLayer(layer objectivec.IObject) CALayer {
 	instance := getCALayerClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithLayer:"), layer)
 	return CALayerFromID(rv)
 }
 
+// Deprecated: Use [NewCALayerWithLayer] instead.
+//
+//go:fix inline
+func NewLayerWithLayer(layer objectivec.IObject) CALayer {
+	return NewCALayerWithLayer(layer)
+}
+
 // Initializes a layer with a remote client ID.
 //
 // See: https://developer.apple.com/documentation/QuartzCore/CALayer/init(remoteClientId:)
-func NewLayerWithRemoteClientId(client_id uint32) CALayer {
+func NewCALayerWithRemoteClientId(client_id uint32) CALayer {
 	rv := objc.Send[objc.ID](objc.ID(getCALayerClass().class), objc.Sel("layerWithRemoteClientId:"), client_id)
 	return CALayerFromID(rv)
+}
+
+// Deprecated: Use [NewCALayerWithRemoteClientId] instead.
+//
+//go:fix inline
+func NewLayerWithRemoteClientId(client_id uint32) CALayer {
+	return NewCALayerWithRemoteClientId(client_id)
 }
 
 // Override to copy or initialize custom fields of the specified layer.

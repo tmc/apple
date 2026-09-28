@@ -212,19 +212,19 @@ func (e At) String() string {
 	}
 }
 
-type BadPasteboardSyncErr int32
+type BadPasteboardSyncErrConstants int32
 
 const (
-	BadPasteboardFlavorErr       BadPasteboardSyncErr = -25133
-	BadPasteboardIndexErr        BadPasteboardSyncErr = -25131
-	BadPasteboardItemErr         BadPasteboardSyncErr = -25132
-	BadPasteboardSyncErrValue    BadPasteboardSyncErr = -25130
-	DuplicatePasteboardFlavorErr BadPasteboardSyncErr = -25134
-	NoPasteboardPromiseKeeperErr BadPasteboardSyncErr = -25136
-	NotPasteboardOwnerErr        BadPasteboardSyncErr = -25135
+	BadPasteboardFlavorErr       BadPasteboardSyncErrConstants = -25133
+	BadPasteboardIndexErr        BadPasteboardSyncErrConstants = -25131
+	BadPasteboardItemErr         BadPasteboardSyncErrConstants = -25132
+	BadPasteboardSyncErr         BadPasteboardSyncErrConstants = -25130
+	DuplicatePasteboardFlavorErr BadPasteboardSyncErrConstants = -25134
+	NoPasteboardPromiseKeeperErr BadPasteboardSyncErrConstants = -25136
+	NotPasteboardOwnerErr        BadPasteboardSyncErrConstants = -25135
 )
 
-func (e BadPasteboardSyncErr) String() string {
+func (e BadPasteboardSyncErrConstants) String() string {
 	switch e {
 	case BadPasteboardFlavorErr:
 		return "BadPasteboardFlavorErr"
@@ -232,8 +232,8 @@ func (e BadPasteboardSyncErr) String() string {
 		return "BadPasteboardIndexErr"
 	case BadPasteboardItemErr:
 		return "BadPasteboardItemErr"
-	case BadPasteboardSyncErrValue:
-		return "BadPasteboardSyncErrValue"
+	case BadPasteboardSyncErr:
+		return "BadPasteboardSyncErr"
 	case DuplicatePasteboardFlavorErr:
 		return "DuplicatePasteboardFlavorErr"
 	case NoPasteboardPromiseKeeperErr:
@@ -241,7 +241,7 @@ func (e BadPasteboardSyncErr) String() string {
 	case NotPasteboardOwnerErr:
 		return "NotPasteboardOwnerErr"
 	default:
-		return fmt.Sprintf("BadPasteboardSyncErr(%d)", e)
+		return fmt.Sprintf("BadPasteboardSyncErrConstants(%d)", e)
 	}
 }
 
@@ -309,58 +309,58 @@ func (e Cdev) String() string {
 	}
 }
 
-type CmAToB0Tag uint32
+type CmAToB0TagConstants uint32
 
 const (
-	CmAToB0TagValue            CmAToB0Tag = 'A'<<24 | '2'<<16 | 'B'<<8 | '0' // 'A2B0'
-	CmAToB1Tag                 CmAToB0Tag = 'A'<<24 | '2'<<16 | 'B'<<8 | '1' // 'A2B1'
-	CmAToB2Tag                 CmAToB0Tag = 'A'<<24 | '2'<<16 | 'B'<<8 | '2' // 'A2B2'
-	CmBToA0Tag                 CmAToB0Tag = 'B'<<24 | '2'<<16 | 'A'<<8 | '0' // 'B2A0'
-	CmBToA1Tag                 CmAToB0Tag = 'B'<<24 | '2'<<16 | 'A'<<8 | '1' // 'B2A1'
-	CmBToA2Tag                 CmAToB0Tag = 'B'<<24 | '2'<<16 | 'A'<<8 | '2' // 'B2A2'
-	CmBlueColorantTag          CmAToB0Tag = 'b'<<24 | 'X'<<16 | 'Y'<<8 | 'Z' // 'bXYZ'
-	CmBlueTRCTag               CmAToB0Tag = 'b'<<24 | 'T'<<16 | 'R'<<8 | 'C' // 'bTRC'
-	CmCalibrationDateTimeTag   CmAToB0Tag = 'c'<<24 | 'a'<<16 | 'l'<<8 | 't' // 'calt'
-	CmCharTargetTag            CmAToB0Tag = 't'<<24 | 'a'<<16 | 'r'<<8 | 'g' // 'targ'
-	CmChromaticAdaptationTag   CmAToB0Tag = 'c'<<24 | 'h'<<16 | 'a'<<8 | 'd' // 'chad'
-	CmCopyrightTag             CmAToB0Tag = 'c'<<24 | 'p'<<16 | 'r'<<8 | 't' // 'cprt'
-	CmDeviceMfgDescTag         CmAToB0Tag = 'd'<<24 | 'm'<<16 | 'n'<<8 | 'd' // 'dmnd'
-	CmDeviceModelDescTag       CmAToB0Tag = 'd'<<24 | 'm'<<16 | 'd'<<8 | 'd' // 'dmdd'
-	CmGamutTag                 CmAToB0Tag = 'g'<<24 | 'a'<<16 | 'm'<<8 | 't' // 'gamt'
-	CmGrayTRCTag               CmAToB0Tag = 'k'<<24 | 'T'<<16 | 'R'<<8 | 'C' // 'kTRC'
-	CmGreenColorantTag         CmAToB0Tag = 'g'<<24 | 'X'<<16 | 'Y'<<8 | 'Z' // 'gXYZ'
-	CmGreenTRCTag              CmAToB0Tag = 'g'<<24 | 'T'<<16 | 'R'<<8 | 'C' // 'gTRC'
-	CmLuminanceTag             CmAToB0Tag = 'l'<<24 | 'u'<<16 | 'm'<<8 | 'i' // 'lumi'
-	CmMeasurementTag           CmAToB0Tag = 'm'<<24 | 'e'<<16 | 'a'<<8 | 's' // 'meas'
-	CmMediaBlackPointTag       CmAToB0Tag = 'b'<<24 | 'k'<<16 | 'p'<<8 | 't' // 'bkpt'
-	CmMediaWhitePointTag       CmAToB0Tag = 'w'<<24 | 't'<<16 | 'p'<<8 | 't' // 'wtpt'
-	CmNamedColor2Tag           CmAToB0Tag = 'n'<<24 | 'c'<<16 | 'l'<<8 | '2' // 'ncl2'
-	CmNamedColorTag            CmAToB0Tag = 'n'<<24 | 'c'<<16 | 'o'<<8 | 'l' // 'ncol'
-	CmPS2CRD0Tag               CmAToB0Tag = 'p'<<24 | 's'<<16 | 'd'<<8 | '0' // 'psd0'
-	CmPS2CRD1Tag               CmAToB0Tag = 'p'<<24 | 's'<<16 | 'd'<<8 | '1' // 'psd1'
-	CmPS2CRD2Tag               CmAToB0Tag = 'p'<<24 | 's'<<16 | 'd'<<8 | '2' // 'psd2'
-	CmPS2CRD3Tag               CmAToB0Tag = 'p'<<24 | 's'<<16 | 'd'<<8 | '3' // 'psd3'
-	CmPS2CSATag                CmAToB0Tag = 'p'<<24 | 's'<<16 | '2'<<8 | 's' // 'ps2s'
-	CmPS2RenderingIntentTag    CmAToB0Tag = 'p'<<24 | 's'<<16 | '2'<<8 | 'i' // 'ps2i'
-	CmPreview0Tag              CmAToB0Tag = 'p'<<24 | 'r'<<16 | 'e'<<8 | '0' // 'pre0'
-	CmPreview1Tag              CmAToB0Tag = 'p'<<24 | 'r'<<16 | 'e'<<8 | '1' // 'pre1'
-	CmPreview2Tag              CmAToB0Tag = 'p'<<24 | 'r'<<16 | 'e'<<8 | '2' // 'pre2'
-	CmProfileDescriptionTag    CmAToB0Tag = 'd'<<24 | 'e'<<16 | 's'<<8 | 'c' // 'desc'
-	CmProfileSequenceDescTag   CmAToB0Tag = 'p'<<24 | 's'<<16 | 'e'<<8 | 'q' // 'pseq'
-	CmRedColorantTag           CmAToB0Tag = 'r'<<24 | 'X'<<16 | 'Y'<<8 | 'Z' // 'rXYZ'
-	CmRedTRCTag                CmAToB0Tag = 'r'<<24 | 'T'<<16 | 'R'<<8 | 'C' // 'rTRC'
-	CmScreeningDescTag         CmAToB0Tag = 's'<<24 | 'c'<<16 | 'r'<<8 | 'd' // 'scrd'
-	CmScreeningTag             CmAToB0Tag = 's'<<24 | 'c'<<16 | 'r'<<8 | 'n' // 'scrn'
-	CmTechnologyTag            CmAToB0Tag = 't'<<24 | 'e'<<16 | 'c'<<8 | 'h' // 'tech'
-	CmUcrBgTag                 CmAToB0Tag = 'b'<<24 | 'f'<<16 | 'd'<<8 | ' ' // 'bfd '
-	CmViewingConditionsDescTag CmAToB0Tag = 'v'<<24 | 'u'<<16 | 'e'<<8 | 'd' // 'vued'
-	CmViewingConditionsTag     CmAToB0Tag = 'v'<<24 | 'i'<<16 | 'e'<<8 | 'w' // 'view'
+	CmAToB0Tag                 CmAToB0TagConstants = 'A'<<24 | '2'<<16 | 'B'<<8 | '0' // 'A2B0'
+	CmAToB1Tag                 CmAToB0TagConstants = 'A'<<24 | '2'<<16 | 'B'<<8 | '1' // 'A2B1'
+	CmAToB2Tag                 CmAToB0TagConstants = 'A'<<24 | '2'<<16 | 'B'<<8 | '2' // 'A2B2'
+	CmBToA0Tag                 CmAToB0TagConstants = 'B'<<24 | '2'<<16 | 'A'<<8 | '0' // 'B2A0'
+	CmBToA1Tag                 CmAToB0TagConstants = 'B'<<24 | '2'<<16 | 'A'<<8 | '1' // 'B2A1'
+	CmBToA2Tag                 CmAToB0TagConstants = 'B'<<24 | '2'<<16 | 'A'<<8 | '2' // 'B2A2'
+	CmBlueColorantTag          CmAToB0TagConstants = 'b'<<24 | 'X'<<16 | 'Y'<<8 | 'Z' // 'bXYZ'
+	CmBlueTRCTag               CmAToB0TagConstants = 'b'<<24 | 'T'<<16 | 'R'<<8 | 'C' // 'bTRC'
+	CmCalibrationDateTimeTag   CmAToB0TagConstants = 'c'<<24 | 'a'<<16 | 'l'<<8 | 't' // 'calt'
+	CmCharTargetTag            CmAToB0TagConstants = 't'<<24 | 'a'<<16 | 'r'<<8 | 'g' // 'targ'
+	CmChromaticAdaptationTag   CmAToB0TagConstants = 'c'<<24 | 'h'<<16 | 'a'<<8 | 'd' // 'chad'
+	CmCopyrightTag             CmAToB0TagConstants = 'c'<<24 | 'p'<<16 | 'r'<<8 | 't' // 'cprt'
+	CmDeviceMfgDescTag         CmAToB0TagConstants = 'd'<<24 | 'm'<<16 | 'n'<<8 | 'd' // 'dmnd'
+	CmDeviceModelDescTag       CmAToB0TagConstants = 'd'<<24 | 'm'<<16 | 'd'<<8 | 'd' // 'dmdd'
+	CmGamutTag                 CmAToB0TagConstants = 'g'<<24 | 'a'<<16 | 'm'<<8 | 't' // 'gamt'
+	CmGrayTRCTag               CmAToB0TagConstants = 'k'<<24 | 'T'<<16 | 'R'<<8 | 'C' // 'kTRC'
+	CmGreenColorantTag         CmAToB0TagConstants = 'g'<<24 | 'X'<<16 | 'Y'<<8 | 'Z' // 'gXYZ'
+	CmGreenTRCTag              CmAToB0TagConstants = 'g'<<24 | 'T'<<16 | 'R'<<8 | 'C' // 'gTRC'
+	CmLuminanceTag             CmAToB0TagConstants = 'l'<<24 | 'u'<<16 | 'm'<<8 | 'i' // 'lumi'
+	CmMeasurementTag           CmAToB0TagConstants = 'm'<<24 | 'e'<<16 | 'a'<<8 | 's' // 'meas'
+	CmMediaBlackPointTag       CmAToB0TagConstants = 'b'<<24 | 'k'<<16 | 'p'<<8 | 't' // 'bkpt'
+	CmMediaWhitePointTag       CmAToB0TagConstants = 'w'<<24 | 't'<<16 | 'p'<<8 | 't' // 'wtpt'
+	CmNamedColor2Tag           CmAToB0TagConstants = 'n'<<24 | 'c'<<16 | 'l'<<8 | '2' // 'ncl2'
+	CmNamedColorTag            CmAToB0TagConstants = 'n'<<24 | 'c'<<16 | 'o'<<8 | 'l' // 'ncol'
+	CmPS2CRD0Tag               CmAToB0TagConstants = 'p'<<24 | 's'<<16 | 'd'<<8 | '0' // 'psd0'
+	CmPS2CRD1Tag               CmAToB0TagConstants = 'p'<<24 | 's'<<16 | 'd'<<8 | '1' // 'psd1'
+	CmPS2CRD2Tag               CmAToB0TagConstants = 'p'<<24 | 's'<<16 | 'd'<<8 | '2' // 'psd2'
+	CmPS2CRD3Tag               CmAToB0TagConstants = 'p'<<24 | 's'<<16 | 'd'<<8 | '3' // 'psd3'
+	CmPS2CSATag                CmAToB0TagConstants = 'p'<<24 | 's'<<16 | '2'<<8 | 's' // 'ps2s'
+	CmPS2RenderingIntentTag    CmAToB0TagConstants = 'p'<<24 | 's'<<16 | '2'<<8 | 'i' // 'ps2i'
+	CmPreview0Tag              CmAToB0TagConstants = 'p'<<24 | 'r'<<16 | 'e'<<8 | '0' // 'pre0'
+	CmPreview1Tag              CmAToB0TagConstants = 'p'<<24 | 'r'<<16 | 'e'<<8 | '1' // 'pre1'
+	CmPreview2Tag              CmAToB0TagConstants = 'p'<<24 | 'r'<<16 | 'e'<<8 | '2' // 'pre2'
+	CmProfileDescriptionTag    CmAToB0TagConstants = 'd'<<24 | 'e'<<16 | 's'<<8 | 'c' // 'desc'
+	CmProfileSequenceDescTag   CmAToB0TagConstants = 'p'<<24 | 's'<<16 | 'e'<<8 | 'q' // 'pseq'
+	CmRedColorantTag           CmAToB0TagConstants = 'r'<<24 | 'X'<<16 | 'Y'<<8 | 'Z' // 'rXYZ'
+	CmRedTRCTag                CmAToB0TagConstants = 'r'<<24 | 'T'<<16 | 'R'<<8 | 'C' // 'rTRC'
+	CmScreeningDescTag         CmAToB0TagConstants = 's'<<24 | 'c'<<16 | 'r'<<8 | 'd' // 'scrd'
+	CmScreeningTag             CmAToB0TagConstants = 's'<<24 | 'c'<<16 | 'r'<<8 | 'n' // 'scrn'
+	CmTechnologyTag            CmAToB0TagConstants = 't'<<24 | 'e'<<16 | 'c'<<8 | 'h' // 'tech'
+	CmUcrBgTag                 CmAToB0TagConstants = 'b'<<24 | 'f'<<16 | 'd'<<8 | ' ' // 'bfd '
+	CmViewingConditionsDescTag CmAToB0TagConstants = 'v'<<24 | 'u'<<16 | 'e'<<8 | 'd' // 'vued'
+	CmViewingConditionsTag     CmAToB0TagConstants = 'v'<<24 | 'i'<<16 | 'e'<<8 | 'w' // 'view'
 )
 
-func (e CmAToB0Tag) String() string {
+func (e CmAToB0TagConstants) String() string {
 	switch e {
-	case CmAToB0TagValue:
-		return "CmAToB0TagValue"
+	case CmAToB0Tag:
+		return "CmAToB0Tag"
 	case CmAToB1Tag:
 		return "CmAToB1Tag"
 	case CmAToB2Tag:
@@ -446,27 +446,27 @@ func (e CmAToB0Tag) String() string {
 	case CmViewingConditionsTag:
 		return "CmViewingConditionsTag"
 	default:
-		return fmt.Sprintf("CmAToB0Tag(%d)", e)
+		return fmt.Sprintf("CmAToB0TagConstants(%d)", e)
 	}
 }
 
-type CmAsciiData uint32
+type CmAsciiDataConstants uint32
 
 const (
-	// CmAsciiDataValue: ASCII data.
-	CmAsciiDataValue CmAsciiData = 0
+	// CmAsciiData: ASCII data.
+	CmAsciiData CmAsciiDataConstants = 0
 	// CmBinaryData: Binary data.
-	CmBinaryData CmAsciiData = 1
+	CmBinaryData CmAsciiDataConstants = 1
 )
 
-func (e CmAsciiData) String() string {
+func (e CmAsciiDataConstants) String() string {
 	switch e {
-	case CmAsciiDataValue:
-		return "CmAsciiDataValue"
+	case CmAsciiData:
+		return "CmAsciiData"
 	case CmBinaryData:
 		return "CmBinaryData"
 	default:
-		return fmt.Sprintf("CmAsciiData(%d)", e)
+		return fmt.Sprintf("CmAsciiDataConstants(%d)", e)
 	}
 }
 
@@ -597,28 +597,28 @@ func (e CmDevice) String() string {
 	}
 }
 
-type CmDeviceDBNotFoundErr int32
+type CmDeviceDBNotFoundErrConstants int32
 
 const (
 	// CmDeviceAlreadyRegistered: Device already registered; returned by a CM device integration routine.
-	CmDeviceAlreadyRegistered CmDeviceDBNotFoundErr = -4228
-	// CmDeviceDBNotFoundErrValue: Preferences not found or loaded; returned by a CM device integration routine.
-	CmDeviceDBNotFoundErrValue CmDeviceDBNotFoundErr = -4227
+	CmDeviceAlreadyRegistered CmDeviceDBNotFoundErrConstants = -4228
+	// CmDeviceDBNotFoundErr: Preferences not found or loaded; returned by a CM device integration routine.
+	CmDeviceDBNotFoundErr CmDeviceDBNotFoundErrConstants = -4227
 	// CmDeviceNotRegistered: Device not found; returned by a CM device integration routine.
-	CmDeviceNotRegistered CmDeviceDBNotFoundErr = -4229
+	CmDeviceNotRegistered CmDeviceDBNotFoundErrConstants = -4229
 	// CmDeviceProfilesNotFound: Profiles not found; returned by a CM device integration routine.
-	CmDeviceProfilesNotFound CmDeviceDBNotFoundErr = -4230
+	CmDeviceProfilesNotFound CmDeviceDBNotFoundErrConstants = -4230
 	// CmInternalCFErr: CoreFoundation failure; returned by a CM device integration routine.
-	CmInternalCFErr   CmDeviceDBNotFoundErr = -4231
-	CmPrefsSynchError CmDeviceDBNotFoundErr = -4232
+	CmInternalCFErr   CmDeviceDBNotFoundErrConstants = -4231
+	CmPrefsSynchError CmDeviceDBNotFoundErrConstants = -4232
 )
 
-func (e CmDeviceDBNotFoundErr) String() string {
+func (e CmDeviceDBNotFoundErrConstants) String() string {
 	switch e {
 	case CmDeviceAlreadyRegistered:
 		return "CmDeviceAlreadyRegistered"
-	case CmDeviceDBNotFoundErrValue:
-		return "CmDeviceDBNotFoundErrValue"
+	case CmDeviceDBNotFoundErr:
+		return "CmDeviceDBNotFoundErr"
 	case CmDeviceNotRegistered:
 		return "CmDeviceNotRegistered"
 	case CmDeviceProfilesNotFound:
@@ -628,7 +628,7 @@ func (e CmDeviceDBNotFoundErr) String() string {
 	case CmPrefsSynchError:
 		return "CmPrefsSynchError"
 	default:
-		return fmt.Sprintf("CmDeviceDBNotFoundErr(%d)", e)
+		return fmt.Sprintf("CmDeviceDBNotFoundErrConstants(%d)", e)
 	}
 }
 
@@ -682,126 +682,126 @@ func (e CmEmbedded) String() string {
 	}
 }
 
-type CmFlare0 uint32
+type CmFlare0Constants uint32
 
 const (
-	CmFlare0Value CmFlare0 = 0
-	CmFlare100    CmFlare0 = 0x1
+	CmFlare0   CmFlare0Constants = 0
+	CmFlare100 CmFlare0Constants = 0x1
 )
 
-func (e CmFlare0) String() string {
+func (e CmFlare0Constants) String() string {
 	switch e {
-	case CmFlare0Value:
-		return "CmFlare0Value"
+	case CmFlare0:
+		return "CmFlare0"
 	case CmFlare100:
 		return "CmFlare100"
 	default:
-		return fmt.Sprintf("CmFlare0(%d)", e)
+		return fmt.Sprintf("CmFlare0Constants(%d)", e)
 	}
 }
 
-type CmGeometryUnknown uint32
+type CmGeometryUnknownConstants uint32
 
 const (
-	CmGeometry045or450     CmGeometryUnknown = 0x1
-	CmGeometry0dord0       CmGeometryUnknown = 0x2
-	CmGeometryUnknownValue CmGeometryUnknown = 0
+	CmGeometry045or450 CmGeometryUnknownConstants = 0x1
+	CmGeometry0dord0   CmGeometryUnknownConstants = 0x2
+	CmGeometryUnknown  CmGeometryUnknownConstants = 0
 )
 
-func (e CmGeometryUnknown) String() string {
+func (e CmGeometryUnknownConstants) String() string {
 	switch e {
 	case CmGeometry045or450:
 		return "CmGeometry045or450"
 	case CmGeometry0dord0:
 		return "CmGeometry0dord0"
-	case CmGeometryUnknownValue:
-		return "CmGeometryUnknownValue"
+	case CmGeometryUnknown:
+		return "CmGeometryUnknown"
 	default:
-		return fmt.Sprintf("CmGeometryUnknown(%d)", e)
+		return fmt.Sprintf("CmGeometryUnknownConstants(%d)", e)
 	}
 }
 
-type CmGray8Space uint32
+type CmGray8SpaceConstants uint32
 
 const (
-	CmARGB32PmulSpace CmGray8Space = 6337
+	CmARGB32PmulSpace CmGray8SpaceConstants = 6337
 	// CmARGB32Space: # Discussion
-	CmARGB32Space      CmGray8Space = 6273
-	CmARGB64LPmulSpace CmGray8Space = 31425
-	CmARGB64LSpace     CmGray8Space = 31361
-	CmARGB64PmulSpace  CmGray8Space = 15041
-	CmARGB64Space      CmGray8Space = 14977
+	CmARGB32Space      CmGray8SpaceConstants = 6273
+	CmARGB64LPmulSpace CmGray8SpaceConstants = 31425
+	CmARGB64LSpace     CmGray8SpaceConstants = 31361
+	CmARGB64PmulSpace  CmGray8SpaceConstants = 15041
+	CmARGB64Space      CmGray8SpaceConstants = 14977
 	// CmCMYK32Space: A CMYK color space composed of cyan, magenta, yellow, and black components whose values are packed with 8 bits of storage per component.
-	CmCMYK32Space  CmGray8Space = 2050
-	CmCMYK64LSpace CmGray8Space = 27138
+	CmCMYK32Space  CmGray8SpaceConstants = 2050
+	CmCMYK64LSpace CmGray8SpaceConstants = 27138
 	// CmCMYK64Space: A CMYK color space composed of cyan, magenta, yellow, and black components whose values are packed with 16 bits of storage per component.
-	CmCMYK64Space CmGray8Space = 10754
+	CmCMYK64Space CmGray8SpaceConstants = 10754
 	// CmGamutResult1Space: # Discussion
-	CmGamutResult1Space CmGray8Space = 2828
-	CmGray16LSpace      CmGray8Space = 16394
+	CmGamutResult1Space CmGray8SpaceConstants = 2828
+	CmGray16LSpace      CmGray8SpaceConstants = 16394
 	// CmGray16Space: A luminance color space with a single 16-bit component, gray.
-	CmGray16Space       CmGray8Space = 10
-	CmGray8SpaceValue   CmGray8Space = 10250
-	CmGrayA16PmulSpace  CmGray8Space = 8394
-	CmGrayA16Space      CmGray8Space = 8330
-	CmGrayA32LPmulSpace CmGray8Space = 16586
-	CmGrayA32LSpace     CmGray8Space = 16522
-	CmGrayA32PmulSpace  CmGray8Space = 202
+	CmGray16Space       CmGray8SpaceConstants = 10
+	CmGray8Space        CmGray8SpaceConstants = 10250
+	CmGrayA16PmulSpace  CmGray8SpaceConstants = 8394
+	CmGrayA16Space      CmGray8SpaceConstants = 8330
+	CmGrayA32LPmulSpace CmGray8SpaceConstants = 16586
+	CmGrayA32LSpace     CmGray8SpaceConstants = 16522
+	CmGrayA32PmulSpace  CmGray8SpaceConstants = 202
 	// CmGrayA32Space: A luminance color space with two components, a gray component followed by an alpha channel component.
-	CmGrayA32Space CmGray8Space = 138
+	CmGrayA32Space CmGray8SpaceConstants = 138
 	// CmHLS32Space: An HLS color space composed of hue, lightness, and saturation components whose values are packed with 10 bits of storage per component.
-	CmHLS32Space CmGray8Space = 2564
+	CmHLS32Space CmGray8SpaceConstants = 2564
 	// CmHSV32Space: An HSV color space composed of hue, saturation, and value components whose values are packed with 10 bits of storage per component.
-	CmHSV32Space CmGray8Space = 2563
+	CmHSV32Space CmGray8SpaceConstants = 2563
 	// CmLAB24Space: # Discussion
-	CmLAB24Space CmGray8Space = 8456
+	CmLAB24Space CmGray8SpaceConstants = 8456
 	// CmLAB32Space: # Discussion
-	CmLAB32Space  CmGray8Space = 2568
-	CmLAB48LSpace CmGray8Space = 26888
+	CmLAB32Space  CmGray8SpaceConstants = 2568
+	CmLAB48LSpace CmGray8SpaceConstants = 26888
 	// CmLAB48Space: # Discussion
-	CmLAB48Space CmGray8Space = 10504
+	CmLAB48Space CmGray8SpaceConstants = 10504
 	// CmLUV32Space: An L*u*v* color space composed of L*, u*, and v* components whose values are packed with 10 bits per component.
-	CmLUV32Space CmGray8Space = 2567
+	CmLUV32Space CmGray8SpaceConstants = 2567
 	// CmMCEight8Space: An eight-channel multichannel (HiFi) data color space, whose values are packed with 8 bits per component.
-	CmMCEight8Space CmGray8Space = 9492
+	CmMCEight8Space CmGray8SpaceConstants = 9492
 	// CmMCFive8Space: A five-channel multichannel (HiFi) data color space, whose values are packed with 8 bits per component.
-	CmMCFive8Space CmGray8Space = 8721
+	CmMCFive8Space CmGray8SpaceConstants = 8721
 	// CmMCSeven8Space: A seven-channel multichannel (HiFi) data color space, whose values are packed with 8 bits per component.
-	CmMCSeven8Space CmGray8Space = 9235
+	CmMCSeven8Space CmGray8SpaceConstants = 9235
 	// CmMCSix8Space: A six-channel multichannel (HiFi) data color space, whose values are packed with 8 bits per component.
-	CmMCSix8Space          CmGray8Space = 8978
-	CmNamedIndexed32LSpace CmGray8Space = 26384
+	CmMCSix8Space          CmGray8SpaceConstants = 8978
+	CmNamedIndexed32LSpace CmGray8SpaceConstants = 26384
 	// CmNamedIndexed32Space: A color space where each color is stored as a single 32-bit value, specifying an index into a named color space.
-	CmNamedIndexed32Space CmGray8Space = 10000
-	CmRGB16LSpace         CmGray8Space = 17665
+	CmNamedIndexed32Space CmGray8SpaceConstants = 10000
+	CmRGB16LSpace         CmGray8SpaceConstants = 17665
 	// CmRGB16Space: An RGB color space composed of red, green, and blue components whose values are packed with 5 bits of storage per component.
-	CmRGB16Space CmGray8Space = 1281
+	CmRGB16Space CmGray8SpaceConstants = 1281
 	// CmRGB24Space: An RGB color space composed of red, green, and blue components whose values are packed with 8 bits of storage per component.
-	CmRGB24Space CmGray8Space = 8449
+	CmRGB24Space CmGray8SpaceConstants = 8449
 	// CmRGB32Space: An RGB color space composed of red, green, and blue components whose values are packed with 8 bits of storage per component.
-	CmRGB32Space  CmGray8Space = 2049
-	CmRGB48LSpace CmGray8Space = 26881
+	CmRGB32Space  CmGray8SpaceConstants = 2049
+	CmRGB48LSpace CmGray8SpaceConstants = 26881
 	// CmRGB48Space: An RGB color space composed of red, green, and blue components whose values are packed with 16 bits of storage per component.
-	CmRGB48Space      CmGray8Space = 10497
-	CmRGB565LSpace    CmGray8Space = 17921
-	CmRGB565Space     CmGray8Space = 1537
-	CmRGBA32PmulSpace CmGray8Space = 2241
+	CmRGB48Space      CmGray8SpaceConstants = 10497
+	CmRGB565LSpace    CmGray8SpaceConstants = 17921
+	CmRGB565Space     CmGray8SpaceConstants = 1537
+	CmRGBA32PmulSpace CmGray8SpaceConstants = 2241
 	// CmRGBA32Space: An RGB color space composed of red, green, and blue color value components, followed by an alpha channel component.
-	CmRGBA32Space      CmGray8Space = 2177
-	CmRGBA64LPmulSpace CmGray8Space = 27329
-	CmRGBA64LSpace     CmGray8Space = 27265
-	CmRGBA64PmulSpace  CmGray8Space = 10945
-	CmRGBA64Space      CmGray8Space = 10881
-	CmXYZ24Space       CmGray8Space = 8454
+	CmRGBA32Space      CmGray8SpaceConstants = 2177
+	CmRGBA64LPmulSpace CmGray8SpaceConstants = 27329
+	CmRGBA64LSpace     CmGray8SpaceConstants = 27265
+	CmRGBA64PmulSpace  CmGray8SpaceConstants = 10945
+	CmRGBA64Space      CmGray8SpaceConstants = 10881
+	CmXYZ24Space       CmGray8SpaceConstants = 8454
 	// CmXYZ32Space: An XYZ color space composed of X, Y, and Z components whose values are packed with 10 bits per component.
-	CmXYZ32Space  CmGray8Space = 2566
-	CmXYZ48LSpace CmGray8Space = 26886
-	CmXYZ48Space  CmGray8Space = 10502
+	CmXYZ32Space  CmGray8SpaceConstants = 2566
+	CmXYZ48LSpace CmGray8SpaceConstants = 26886
+	CmXYZ48Space  CmGray8SpaceConstants = 10502
 	// CmYXY32Space: A Yxy color space composed of Y, x, and y components whose values are packed with 10 bits of storage per component.
-	CmYXY32Space CmGray8Space = 2565
+	CmYXY32Space CmGray8SpaceConstants = 2565
 )
 
-func (e CmGray8Space) String() string {
+func (e CmGray8SpaceConstants) String() string {
 	switch e {
 	case CmARGB32PmulSpace:
 		return "CmARGB32PmulSpace"
@@ -827,8 +827,8 @@ func (e CmGray8Space) String() string {
 		return "CmGray16LSpace"
 	case CmGray16Space:
 		return "CmGray16Space"
-	case CmGray8SpaceValue:
-		return "CmGray8SpaceValue"
+	case CmGray8Space:
+		return "CmGray8Space"
 	case CmGrayA16PmulSpace:
 		return "CmGrayA16PmulSpace"
 	case CmGrayA16Space:
@@ -906,21 +906,21 @@ func (e CmGray8Space) String() string {
 	case CmYXY32Space:
 		return "CmYXY32Space"
 	default:
-		return fmt.Sprintf("CmGray8Space(%d)", e)
+		return fmt.Sprintf("CmGray8SpaceConstants(%d)", e)
 	}
 }
 
-type CmICCProfileVersion4 uint32
+type CmICCProfileVersion4Constants uint32
 
 const (
-	CmCS1ProfileVersion       CmICCProfileVersion4 = 0x100
-	CmCS2ProfileVersion       CmICCProfileVersion4 = 33554432
-	CmICCProfileVersion2      CmICCProfileVersion4 = 0x2000000
-	CmICCProfileVersion21     CmICCProfileVersion4 = 0x2100000
-	CmICCProfileVersion4Value CmICCProfileVersion4 = 0x4000000
+	CmCS1ProfileVersion   CmICCProfileVersion4Constants = 0x100
+	CmCS2ProfileVersion   CmICCProfileVersion4Constants = 33554432
+	CmICCProfileVersion2  CmICCProfileVersion4Constants = 0x2000000
+	CmICCProfileVersion21 CmICCProfileVersion4Constants = 0x2100000
+	CmICCProfileVersion4  CmICCProfileVersion4Constants = 0x4000000
 )
 
-func (e CmICCProfileVersion4) String() string {
+func (e CmICCProfileVersion4Constants) String() string {
 	switch e {
 	case CmCS1ProfileVersion:
 		return "CmCS1ProfileVersion"
@@ -928,34 +928,34 @@ func (e CmICCProfileVersion4) String() string {
 		return "CmCS2ProfileVersion"
 	case CmICCProfileVersion21:
 		return "CmICCProfileVersion21"
-	case CmICCProfileVersion4Value:
-		return "CmICCProfileVersion4Value"
+	case CmICCProfileVersion4:
+		return "CmICCProfileVersion4"
 	default:
-		return fmt.Sprintf("CmICCProfileVersion4(%d)", e)
+		return fmt.Sprintf("CmICCProfileVersion4Constants(%d)", e)
 	}
 }
 
-type CmICCReservedFlagsMask int32
+type CmICCReservedFlagsMaskConstants int32
 
 const (
-	CmBlackPointCompensationMask CmICCReservedFlagsMask = 0x4
+	CmBlackPointCompensationMask CmICCReservedFlagsMaskConstants = 0x4
 	// CmCMSReservedFlagsMask: # Discussion
-	CmCMSReservedFlagsMask CmICCReservedFlagsMask = -65536
+	CmCMSReservedFlagsMask CmICCReservedFlagsMaskConstants = -65536
 	// CmEmbeddedMask: This mask provides access to bit 0 of the `flags` field, which specifies whether the profile is embedded.
-	CmEmbeddedMask CmICCReservedFlagsMask = 0x1
+	CmEmbeddedMask CmICCReservedFlagsMaskConstants = 0x1
 	// CmEmbeddedUseMask: # Discussion
-	CmEmbeddedUseMask CmICCReservedFlagsMask = 0x2
+	CmEmbeddedUseMask CmICCReservedFlagsMaskConstants = 0x2
 	// CmGamutCheckingMask: # Discussion
-	CmGamutCheckingMask CmICCReservedFlagsMask = 0x80000
-	// CmICCReservedFlagsMaskValue: # Discussion
-	CmICCReservedFlagsMaskValue CmICCReservedFlagsMask = 0xffff
+	CmGamutCheckingMask CmICCReservedFlagsMaskConstants = 0x80000
+	// CmICCReservedFlagsMask: # Discussion
+	CmICCReservedFlagsMask CmICCReservedFlagsMaskConstants = 0xffff
 	// CmInterpolationMask: # Discussion
-	CmInterpolationMask CmICCReservedFlagsMask = 0x40000
+	CmInterpolationMask CmICCReservedFlagsMaskConstants = 0x40000
 	// CmQualityMask: # Discussion
-	CmQualityMask CmICCReservedFlagsMask = 0x30000
+	CmQualityMask CmICCReservedFlagsMaskConstants = 0x30000
 )
 
-func (e CmICCReservedFlagsMask) String() string {
+func (e CmICCReservedFlagsMaskConstants) String() string {
 	switch e {
 	case CmBlackPointCompensationMask:
 		return "CmBlackPointCompensationMask"
@@ -967,14 +967,14 @@ func (e CmICCReservedFlagsMask) String() string {
 		return "CmEmbeddedUseMask"
 	case CmGamutCheckingMask:
 		return "CmGamutCheckingMask"
-	case CmICCReservedFlagsMaskValue:
-		return "CmICCReservedFlagsMaskValue"
+	case CmICCReservedFlagsMask:
+		return "CmICCReservedFlagsMask"
 	case CmInterpolationMask:
 		return "CmInterpolationMask"
 	case CmQualityMask:
 		return "CmQualityMask"
 	default:
-		return fmt.Sprintf("CmICCReservedFlagsMask(%d)", e)
+		return fmt.Sprintf("CmICCReservedFlagsMaskConstants(%d)", e)
 	}
 }
 
@@ -1017,26 +1017,26 @@ func (e CmIlluminant) String() string {
 	}
 }
 
-type CmInputClass uint32
+type CmInputClassConstants uint32
 
 const (
 	// CmAbstractClass: An abstract profile.
-	CmAbstractClass CmInputClass = 'a'<<24 | 'b'<<16 | 's'<<8 | 't' // 'abst'
+	CmAbstractClass CmInputClassConstants = 'a'<<24 | 'b'<<16 | 's'<<8 | 't' // 'abst'
 	// CmColorSpaceClass: A color space profile.
-	CmColorSpaceClass CmInputClass = 's'<<24 | 'p'<<16 | 'a'<<8 | 'c' // 'spac'
+	CmColorSpaceClass CmInputClassConstants = 's'<<24 | 'p'<<16 | 'a'<<8 | 'c' // 'spac'
 	// CmDisplayClass: A display device profile defined for a monitor.
-	CmDisplayClass CmInputClass = 'm'<<24 | 'n'<<16 | 't'<<8 | 'r' // 'mntr'
-	// CmInputClassValue: An input device profile defined for a scanner.
-	CmInputClassValue CmInputClass = 's'<<24 | 'c'<<16 | 'n'<<8 | 'r' // 'scnr'
+	CmDisplayClass CmInputClassConstants = 'm'<<24 | 'n'<<16 | 't'<<8 | 'r' // 'mntr'
+	// CmInputClass: An input device profile defined for a scanner.
+	CmInputClass CmInputClassConstants = 's'<<24 | 'c'<<16 | 'n'<<8 | 'r' // 'scnr'
 	// CmLinkClass: A device link profile.
-	CmLinkClass CmInputClass = 'l'<<24 | 'i'<<16 | 'n'<<8 | 'k' // 'link'
+	CmLinkClass CmInputClassConstants = 'l'<<24 | 'i'<<16 | 'n'<<8 | 'k' // 'link'
 	// CmNamedColorClass: A named color space profile.
-	CmNamedColorClass CmInputClass = 'n'<<24 | 'm'<<16 | 'c'<<8 | 'l' // 'nmcl'
+	CmNamedColorClass CmInputClassConstants = 'n'<<24 | 'm'<<16 | 'c'<<8 | 'l' // 'nmcl'
 	// CmOutputClass: An output device profile defined for a printer.
-	CmOutputClass CmInputClass = 'p'<<24 | 'r'<<16 | 't'<<8 | 'r' // 'prtr'
+	CmOutputClass CmInputClassConstants = 'p'<<24 | 'r'<<16 | 't'<<8 | 'r' // 'prtr'
 )
 
-func (e CmInputClass) String() string {
+func (e CmInputClassConstants) String() string {
 	switch e {
 	case CmAbstractClass:
 		return "CmAbstractClass"
@@ -1044,8 +1044,8 @@ func (e CmInputClass) String() string {
 		return "CmColorSpaceClass"
 	case CmDisplayClass:
 		return "CmDisplayClass"
-	case CmInputClassValue:
-		return "CmInputClassValue"
+	case CmInputClass:
+		return "CmInputClass"
 	case CmLinkClass:
 		return "CmLinkClass"
 	case CmNamedColorClass:
@@ -1053,31 +1053,31 @@ func (e CmInputClass) String() string {
 	case CmOutputClass:
 		return "CmOutputClass"
 	default:
-		return fmt.Sprintf("CmInputClass(%d)", e)
+		return fmt.Sprintf("CmInputClassConstants(%d)", e)
 	}
 }
 
-type CmInputUse uint32
+type CmInputUseConstants uint32
 
 const (
-	CmDisplayUse    CmInputUse = 'd'<<24 | 'p'<<16 | 'l'<<8 | 'y' // 'dply'
-	CmInputUseValue CmInputUse = 'i'<<24 | 'n'<<16 | 'p'<<8 | 't' // 'inpt'
-	CmOutputUse     CmInputUse = 'o'<<24 | 'u'<<16 | 't'<<8 | 'p' // 'outp'
-	CmProofUse      CmInputUse = 'p'<<24 | 'r'<<16 | 'u'<<8 | 'f' // 'pruf'
+	CmDisplayUse CmInputUseConstants = 'd'<<24 | 'p'<<16 | 'l'<<8 | 'y' // 'dply'
+	CmInputUse   CmInputUseConstants = 'i'<<24 | 'n'<<16 | 'p'<<8 | 't' // 'inpt'
+	CmOutputUse  CmInputUseConstants = 'o'<<24 | 'u'<<16 | 't'<<8 | 'p' // 'outp'
+	CmProofUse   CmInputUseConstants = 'p'<<24 | 'r'<<16 | 'u'<<8 | 'f' // 'pruf'
 )
 
-func (e CmInputUse) String() string {
+func (e CmInputUseConstants) String() string {
 	switch e {
 	case CmDisplayUse:
 		return "CmDisplayUse"
-	case CmInputUseValue:
-		return "CmInputUseValue"
+	case CmInputUse:
+		return "CmInputUse"
 	case CmOutputUse:
 		return "CmOutputUse"
 	case CmProofUse:
 		return "CmProofUse"
 	default:
-		return fmt.Sprintf("CmInputUse(%d)", e)
+		return fmt.Sprintf("CmInputUseConstants(%d)", e)
 	}
 }
 
@@ -1112,20 +1112,20 @@ func (e CmIterate) String() string {
 	}
 }
 
-type CmMacintosh uint32
+type CmMacintoshConstants uint32
 
 const (
-	CmMacintoshValue  CmMacintosh = 'A'<<24 | 'P'<<16 | 'P'<<8 | 'L' // 'APPL'
-	CmMicrosoft       CmMacintosh = 'M'<<24 | 'S'<<16 | 'F'<<8 | 'T' // 'MSFT'
-	CmSiliconGraphics CmMacintosh = 'S'<<24 | 'G'<<16 | 'I'<<8 | ' ' // 'SGI '
-	CmSolaris         CmMacintosh = 'S'<<24 | 'U'<<16 | 'N'<<8 | 'W' // 'SUNW'
-	CmTaligent        CmMacintosh = 'T'<<24 | 'G'<<16 | 'N'<<8 | 'T' // 'TGNT'
+	CmMacintosh       CmMacintoshConstants = 'A'<<24 | 'P'<<16 | 'P'<<8 | 'L' // 'APPL'
+	CmMicrosoft       CmMacintoshConstants = 'M'<<24 | 'S'<<16 | 'F'<<8 | 'T' // 'MSFT'
+	CmSiliconGraphics CmMacintoshConstants = 'S'<<24 | 'G'<<16 | 'I'<<8 | ' ' // 'SGI '
+	CmSolaris         CmMacintoshConstants = 'S'<<24 | 'U'<<16 | 'N'<<8 | 'W' // 'SUNW'
+	CmTaligent        CmMacintoshConstants = 'T'<<24 | 'G'<<16 | 'N'<<8 | 'T' // 'TGNT'
 )
 
-func (e CmMacintosh) String() string {
+func (e CmMacintoshConstants) String() string {
 	switch e {
-	case CmMacintoshValue:
-		return "CmMacintoshValue"
+	case CmMacintosh:
+		return "CmMacintosh"
 	case CmMicrosoft:
 		return "CmMicrosoft"
 	case CmSiliconGraphics:
@@ -1135,7 +1135,7 @@ func (e CmMacintosh) String() string {
 	case CmTaligent:
 		return "CmTaligent"
 	default:
-		return fmt.Sprintf("CmMacintosh(%d)", e)
+		return fmt.Sprintf("CmMacintoshConstants(%d)", e)
 	}
 }
 
@@ -1154,50 +1154,50 @@ func (e CmMagic) String() string {
 	}
 }
 
-type CmNoColorPacking uint32
+type CmNoColorPackingConstants uint32
 
 const (
-	Cm16_8ColorPacking CmNoColorPacking = 0x2000
+	Cm16_8ColorPacking CmNoColorPackingConstants = 0x2000
 	// Cm24_8ColorPacking: The color values for three 8-bit color channels are stored in consecutive bytes, for a total of 24 bits.
-	Cm24_8ColorPacking CmNoColorPacking = 0x2100
+	Cm24_8ColorPacking CmNoColorPackingConstants = 0x2100
 	// Cm32_16ColorPacking: The color values for two 16-bit color channels are stored in a 32-bit word.
-	Cm32_16ColorPacking CmNoColorPacking = 0x2600
+	Cm32_16ColorPacking CmNoColorPackingConstants = 0x2600
 	// Cm32_32ColorPacking: The color value for a 32-bit color channel is stored in a 32-bit word.
-	Cm32_32ColorPacking CmNoColorPacking = 0x2700
+	Cm32_32ColorPacking CmNoColorPackingConstants = 0x2700
 	// Cm32_8ColorPacking: The color values for four 8-bit color channels are stored in consecutive bytes, for a total of 32 bits.
-	Cm32_8ColorPacking CmNoColorPacking = 2048
+	Cm32_8ColorPacking CmNoColorPackingConstants = 2048
 	// Cm40_8ColorPacking: The color values for five 8-bit color channels are stored in consecutive bytes, for a total of 40 bits.
-	Cm40_8ColorPacking CmNoColorPacking = 0x2200
+	Cm40_8ColorPacking CmNoColorPackingConstants = 0x2200
 	// Cm48_16ColorPacking: The color values for three 16-bit color channels are stored in 48 consecutive bits.
-	Cm48_16ColorPacking CmNoColorPacking = 0x2900
+	Cm48_16ColorPacking CmNoColorPackingConstants = 0x2900
 	// Cm48_8ColorPacking: The color values for six 8-bit color channels are stored in consecutive bytes, for a total of 48 bits.
-	Cm48_8ColorPacking CmNoColorPacking = 0x2300
+	Cm48_8ColorPacking CmNoColorPackingConstants = 0x2300
 	// Cm56_8ColorPacking: The color values for seven 8-bit color channels are stored in consecutive bytes, for a total of 56 bits.
-	Cm56_8ColorPacking CmNoColorPacking = 0x2400
+	Cm56_8ColorPacking CmNoColorPackingConstants = 0x2400
 	// Cm64_16ColorPacking: The color values for four 16-bit color channels are stored in 64 consecutive bits.
-	Cm64_16ColorPacking CmNoColorPacking = 0x2a00
+	Cm64_16ColorPacking CmNoColorPackingConstants = 0x2a00
 	// Cm64_8ColorPacking: The color values for eight 8-bit color channels are stored in consecutive bytes, for a total of 64 bits.
-	Cm64_8ColorPacking CmNoColorPacking = 0x2500
-	Cm8_8ColorPacking  CmNoColorPacking = 0x2800
+	Cm64_8ColorPacking CmNoColorPackingConstants = 0x2500
+	Cm8_8ColorPacking  CmNoColorPackingConstants = 0x2800
 	// CmAlphaFirstPacking: An alpha channel is added to the color value as its first component.
-	CmAlphaFirstPacking   CmNoColorPacking = 0x1000
-	CmAlphaLastPacking    CmNoColorPacking = 0
-	CmLittleEndianPacking CmNoColorPacking = 0x4000
+	CmAlphaFirstPacking   CmNoColorPackingConstants = 0x1000
+	CmAlphaLastPacking    CmNoColorPackingConstants = 0
+	CmLittleEndianPacking CmNoColorPackingConstants = 0x4000
 	// CmLong10ColorPacking: The color values for three 10-bit color channels are stored consecutively in a 32-bit long, with the two highest order bits unused.
-	CmLong10ColorPacking CmNoColorPacking = 0xa00
+	CmLong10ColorPacking CmNoColorPackingConstants = 0xa00
 	// CmLong8ColorPacking: # Discussion
-	CmLong8ColorPacking CmNoColorPacking = 0x800
-	// CmNoColorPackingValue: This constant is not used for ColorSync bitmaps.
-	CmNoColorPackingValue CmNoColorPacking = 0
+	CmLong8ColorPacking CmNoColorPackingConstants = 0x800
+	// CmNoColorPacking: This constant is not used for ColorSync bitmaps.
+	CmNoColorPacking CmNoColorPackingConstants = 0
 	// CmOneBitDirectPacking: One bit is used as the pixel format.
-	CmOneBitDirectPacking   CmNoColorPacking = 0xb00
-	CmReverseChannelPacking CmNoColorPacking = 0x8000
-	CmWord565ColorPacking   CmNoColorPacking = 0x600
+	CmOneBitDirectPacking   CmNoColorPackingConstants = 0xb00
+	CmReverseChannelPacking CmNoColorPackingConstants = 0x8000
+	CmWord565ColorPacking   CmNoColorPackingConstants = 0x600
 	// CmWord5ColorPacking: The color values for three 5-bit color channels are stored consecutively in 16-bits, with the highest order bit unused.
-	CmWord5ColorPacking CmNoColorPacking = 0x500
+	CmWord5ColorPacking CmNoColorPackingConstants = 0x500
 )
 
-func (e CmNoColorPacking) String() string {
+func (e CmNoColorPackingConstants) String() string {
 	switch e {
 	case Cm16_8ColorPacking:
 		return "Cm16_8ColorPacking"
@@ -1240,84 +1240,84 @@ func (e CmNoColorPacking) String() string {
 	case CmWord5ColorPacking:
 		return "CmWord5ColorPacking"
 	default:
-		return fmt.Sprintf("CmNoColorPacking(%d)", e)
+		return fmt.Sprintf("CmNoColorPackingConstants(%d)", e)
 	}
 }
 
-type CmNoProfileBase uint32
+type CmNoProfileBaseConstants uint32
 
 const (
-	CmBufferBasedProfile CmNoProfileBase = 6
-	// CmNoProfileBaseValue: The profile is temporary.
-	CmNoProfileBaseValue CmNoProfileBase = 0
-	CmPathBasedProfile   CmNoProfileBase = 5
+	CmBufferBasedProfile CmNoProfileBaseConstants = 6
+	// CmNoProfileBase: The profile is temporary.
+	CmNoProfileBase    CmNoProfileBaseConstants = 0
+	CmPathBasedProfile CmNoProfileBaseConstants = 5
 )
 
-func (e CmNoProfileBase) String() string {
+func (e CmNoProfileBaseConstants) String() string {
 	switch e {
 	case CmBufferBasedProfile:
 		return "CmBufferBasedProfile"
-	case CmNoProfileBaseValue:
-		return "CmNoProfileBaseValue"
+	case CmNoProfileBase:
+		return "CmNoProfileBase"
 	case CmPathBasedProfile:
 		return "CmPathBasedProfile"
 	default:
-		return fmt.Sprintf("CmNoProfileBase(%d)", e)
+		return fmt.Sprintf("CmNoProfileBaseConstants(%d)", e)
 	}
 }
 
-type CmNoSpace uint32
+type CmNoSpaceConstants uint32
 
 const (
 	// CmAlphaPmulSpace: A premultiplied alpha channel component is added to the color value.
-	CmAlphaPmulSpace CmNoSpace = 0x40
+	CmAlphaPmulSpace CmNoSpaceConstants = 0x40
 	// CmAlphaSpace: An alpha channel component is added to the color value.
-	CmAlphaSpace CmNoSpace = 0x80
+	CmAlphaSpace CmNoSpaceConstants = 0x80
 	// CmCMYKSpace: A CMYK color space composed of cyan, magenta, yellow, and black.
-	CmCMYKSpace CmNoSpace = 0x2
+	CmCMYKSpace CmNoSpaceConstants = 0x2
 	// CmGamutResultSpace: # Discussion
-	CmGamutResultSpace CmNoSpace = 0xc
-	CmGrayAPmulSpace   CmNoSpace = 202
+	CmGamutResultSpace CmNoSpaceConstants = 0xc
+	CmGrayAPmulSpace   CmNoSpaceConstants = 202
 	// CmGrayASpace: A luminance color space with two components, a gray component followed by an alpha channel component.
-	CmGrayASpace CmNoSpace = 138
+	CmGrayASpace CmNoSpaceConstants = 138
 	// CmGraySpace: A luminance color space with a single component, gray.
-	CmGraySpace CmNoSpace = 0xa
+	CmGraySpace CmNoSpaceConstants = 0xa
 	// CmHLSSpace: An HLS color space composed of hue, lightness, and saturation components.
-	CmHLSSpace CmNoSpace = 0x4
+	CmHLSSpace CmNoSpaceConstants = 0x4
 	// CmHSVSpace: An HSV color space composed of hue, saturation, and value components.
-	CmHSVSpace CmNoSpace = 0x3
+	CmHSVSpace CmNoSpaceConstants = 0x3
 	// CmLABSpace: An L*a*b* color space composed of L*, a*, b* components.
-	CmLABSpace CmNoSpace = 0x8
+	CmLABSpace CmNoSpaceConstants = 0x8
 	// CmLUVSpace: An L*u*v* color space composed of L*, u*, and v* components.
-	CmLUVSpace CmNoSpace = 0x7
+	CmLUVSpace CmNoSpaceConstants = 0x7
 	// CmMCEightSpace: An eight-channel multichannel (HiFi) data color space.
-	CmMCEightSpace CmNoSpace = 0x14
+	CmMCEightSpace CmNoSpaceConstants = 0x14
 	// CmMCFiveSpace: A five-channel multichannel (HiFi) data color space.
-	CmMCFiveSpace CmNoSpace = 0x11
+	CmMCFiveSpace CmNoSpaceConstants = 0x11
 	// CmMCSevenSpace: A seven-channel multichannel (HiFi) data color space.
-	CmMCSevenSpace CmNoSpace = 0x13
+	CmMCSevenSpace CmNoSpaceConstants = 0x13
 	// CmMCSixSpace: A six-channel multichannel (HiFi) data color space.
-	CmMCSixSpace CmNoSpace = 0x12
+	CmMCSixSpace CmNoSpaceConstants = 0x12
 	// CmNamedIndexedSpace: A named indexed color space.
-	CmNamedIndexedSpace CmNoSpace = 0x10
-	// CmNoSpaceValue: The ColorSync Manager does not use this constant.
-	CmNoSpaceValue  CmNoSpace = 0
-	CmRGBAPmulSpace CmNoSpace = 193
+	CmNamedIndexedSpace CmNoSpaceConstants = 0x10
+	// CmNoSpace: The ColorSync Manager does not use this constant.
+	CmNoSpace       CmNoSpaceConstants = 0
+	CmRGBAPmulSpace CmNoSpaceConstants = 193
 	// CmRGBASpace: # Discussion
-	CmRGBASpace CmNoSpace = 129
+	CmRGBASpace CmNoSpaceConstants = 129
 	// CmRGBSpace: An RGB color space composed of red, green, and blue components.
-	CmRGBSpace CmNoSpace = 0x1
+	CmRGBSpace CmNoSpaceConstants = 0x1
 	// CmReservedSpace1: This field is reserved for use by QuickDraw GX.
-	CmReservedSpace1 CmNoSpace = 0x9
+	CmReservedSpace1 CmNoSpaceConstants = 0x9
 	// CmReservedSpace2: This field is reserved for use by QuickDraw GX.
-	CmReservedSpace2 CmNoSpace = 0xb
+	CmReservedSpace2 CmNoSpaceConstants = 0xb
 	// CmXYZSpace: An XYZ color space composed of X, Y, and Z components.
-	CmXYZSpace CmNoSpace = 0x6
+	CmXYZSpace CmNoSpaceConstants = 0x6
 	// CmYXYSpace: A Yxy color space composed of Y, x, and y components.
-	CmYXYSpace CmNoSpace = 0x5
+	CmYXYSpace CmNoSpaceConstants = 0x5
 )
 
-func (e CmNoSpace) String() string {
+func (e CmNoSpaceConstants) String() string {
 	switch e {
 	case CmAlphaPmulSpace:
 		return "CmAlphaPmulSpace"
@@ -1351,8 +1351,8 @@ func (e CmNoSpace) String() string {
 		return "CmMCSixSpace"
 	case CmNamedIndexedSpace:
 		return "CmNamedIndexedSpace"
-	case CmNoSpaceValue:
-		return "CmNoSpaceValue"
+	case CmNoSpace:
+		return "CmNoSpace"
 	case CmRGBAPmulSpace:
 		return "CmRGBAPmulSpace"
 	case CmRGBASpace:
@@ -1368,31 +1368,31 @@ func (e CmNoSpace) String() string {
 	case CmYXYSpace:
 		return "CmYXYSpace"
 	default:
-		return fmt.Sprintf("CmNoSpace(%d)", e)
+		return fmt.Sprintf("CmNoSpaceConstants(%d)", e)
 	}
 }
 
-type CmNormalMode uint32
+type CmNormalModeConstants uint32
 
 const (
 	// CmBestMode: Best mode indicates that the CMM should maximize resource usage to ensure the highest possible quality.
-	CmBestMode CmNormalMode = 2
+	CmBestMode CmNormalModeConstants = 2
 	// CmDraftMode: Draft mode indicates that the CMM should sacrifice quality, if necessary, to minimize resource requirements.
-	CmDraftMode CmNormalMode = 1
-	// CmNormalModeValue: This is the default setting.
-	CmNormalModeValue CmNormalMode = 0
+	CmDraftMode CmNormalModeConstants = 1
+	// CmNormalMode: This is the default setting.
+	CmNormalMode CmNormalModeConstants = 0
 )
 
-func (e CmNormalMode) String() string {
+func (e CmNormalModeConstants) String() string {
 	switch e {
 	case CmBestMode:
 		return "CmBestMode"
 	case CmDraftMode:
 		return "CmDraftMode"
-	case CmNormalModeValue:
-		return "CmNormalModeValue"
+	case CmNormalMode:
+		return "CmNormalMode"
 	default:
-		return fmt.Sprintf("CmNormalMode(%d)", e)
+		return fmt.Sprintf("CmNormalModeConstants(%d)", e)
 	}
 }
 
@@ -1411,29 +1411,29 @@ func (e CmNumHeader) String() string {
 	}
 }
 
-type CmOpenReadAccess uint32
+type CmOpenReadAccessConstants uint32
 
 const (
 	// CmAbortWriteAccess: Cancel the current write attempt.
-	CmAbortWriteAccess CmOpenReadAccess = 7
+	CmAbortWriteAccess CmOpenReadAccessConstants = 7
 	// CmBeginAccess: Begin the process of procedural access.
-	CmBeginAccess CmOpenReadAccess = 8
+	CmBeginAccess CmOpenReadAccessConstants = 8
 	// CmCloseAccess: Close the profile for reading or writing.
-	CmCloseAccess CmOpenReadAccess = 5
+	CmCloseAccess CmOpenReadAccessConstants = 5
 	// CmCreateNewAccess: Create a new data stream for the profile.
-	CmCreateNewAccess CmOpenReadAccess = 6
+	CmCreateNewAccess CmOpenReadAccessConstants = 6
 	// CmEndAccess: End the process of procedural access.
-	CmEndAccess           CmOpenReadAccess = 9
-	CmOpenReadAccessValue CmOpenReadAccess = 1
+	CmEndAccess      CmOpenReadAccessConstants = 9
+	CmOpenReadAccess CmOpenReadAccessConstants = 1
 	// CmOpenWriteAccess: Open the profile for writing.
-	CmOpenWriteAccess CmOpenReadAccess = 2
+	CmOpenWriteAccess CmOpenReadAccessConstants = 2
 	// CmReadAccess: Read the number of bytes specified by the `size` parameter.
-	CmReadAccess CmOpenReadAccess = 3
+	CmReadAccess CmOpenReadAccessConstants = 3
 	// CmWriteAccess: Write the number of bytes specified by the `size` parameter.
-	CmWriteAccess CmOpenReadAccess = 4
+	CmWriteAccess CmOpenReadAccessConstants = 4
 )
 
-func (e CmOpenReadAccess) String() string {
+func (e CmOpenReadAccessConstants) String() string {
 	switch e {
 	case CmAbortWriteAccess:
 		return "CmAbortWriteAccess"
@@ -1445,8 +1445,8 @@ func (e CmOpenReadAccess) String() string {
 		return "CmCreateNewAccess"
 	case CmEndAccess:
 		return "CmEndAccess"
-	case CmOpenReadAccessValue:
-		return "CmOpenReadAccessValue"
+	case CmOpenReadAccess:
+		return "CmOpenReadAccess"
 	case CmOpenWriteAccess:
 		return "CmOpenWriteAccess"
 	case CmReadAccess:
@@ -1454,31 +1454,31 @@ func (e CmOpenReadAccess) String() string {
 	case CmWriteAccess:
 		return "CmWriteAccess"
 	default:
-		return fmt.Sprintf("CmOpenReadAccess(%d)", e)
+		return fmt.Sprintf("CmOpenReadAccessConstants(%d)", e)
 	}
 }
 
-type CmOpenReadSpool uint32
+type CmOpenReadSpoolConstants uint32
 
 const (
 	// CmCloseSpool: Directs the function to complete the data transfer.
-	CmCloseSpool CmOpenReadSpool = 5
-	// CmOpenReadSpoolValue: Directs the function to begin the process of reading data.
-	CmOpenReadSpoolValue CmOpenReadSpool = 1
+	CmCloseSpool CmOpenReadSpoolConstants = 5
+	// CmOpenReadSpool: Directs the function to begin the process of reading data.
+	CmOpenReadSpool CmOpenReadSpoolConstants = 1
 	// CmOpenWriteSpool: Directs the function to begin the process of writing data.
-	CmOpenWriteSpool CmOpenReadSpool = 2
+	CmOpenWriteSpool CmOpenReadSpoolConstants = 2
 	// CmReadSpool: Directs the function to read the number of bytes specified by the [CMFlattenProcPtr] function’s `size` parameter.
-	CmReadSpool CmOpenReadSpool = 3
+	CmReadSpool CmOpenReadSpoolConstants = 3
 	// CmWriteSpool: Directs the function to write the number of bytes specified by the [CMFlattenProcPtr] function’s `size` parameter.
-	CmWriteSpool CmOpenReadSpool = 4
+	CmWriteSpool CmOpenReadSpoolConstants = 4
 )
 
-func (e CmOpenReadSpool) String() string {
+func (e CmOpenReadSpoolConstants) String() string {
 	switch e {
 	case CmCloseSpool:
 		return "CmCloseSpool"
-	case CmOpenReadSpoolValue:
-		return "CmOpenReadSpoolValue"
+	case CmOpenReadSpool:
+		return "CmOpenReadSpool"
 	case CmOpenWriteSpool:
 		return "CmOpenWriteSpool"
 	case CmReadSpool:
@@ -1486,25 +1486,25 @@ func (e CmOpenReadSpool) String() string {
 	case CmWriteSpool:
 		return "CmWriteSpool"
 	default:
-		return fmt.Sprintf("CmOpenReadSpool(%d)", e)
+		return fmt.Sprintf("CmOpenReadSpoolConstants(%d)", e)
 	}
 }
 
-type CmOriginalProfileLocationSize uint32
+type CmOriginalProfileLocationSizeConstants uint32
 
 const (
-	CmCurrentProfileLocationSize       CmOriginalProfileLocationSize = 1032
-	CmOriginalProfileLocationSizeValue CmOriginalProfileLocationSize = 72
+	CmCurrentProfileLocationSize  CmOriginalProfileLocationSizeConstants = 1032
+	CmOriginalProfileLocationSize CmOriginalProfileLocationSizeConstants = 72
 )
 
-func (e CmOriginalProfileLocationSize) String() string {
+func (e CmOriginalProfileLocationSizeConstants) String() string {
 	switch e {
 	case CmCurrentProfileLocationSize:
 		return "CmCurrentProfileLocationSize"
-	case CmOriginalProfileLocationSizeValue:
-		return "CmOriginalProfileLocationSizeValue"
+	case CmOriginalProfileLocationSize:
+		return "CmOriginalProfileLocationSize"
 	default:
-		return fmt.Sprintf("CmOriginalProfileLocationSize(%d)", e)
+		return fmt.Sprintf("CmOriginalProfileLocationSizeConstants(%d)", e)
 	}
 }
 
@@ -1528,31 +1528,31 @@ func (e CmP) String() string {
 	}
 }
 
-type CmPS2CRDVMSizeTag uint32
+type CmPS2CRDVMSizeTagConstants uint32
 
 const (
-	CmMakeAndModelTag         CmPS2CRDVMSizeTag = 'm'<<24 | 'm'<<16 | 'o'<<8 | 'd' // 'mmod'
-	CmNativeDisplayInfoTag    CmPS2CRDVMSizeTag = 'n'<<24 | 'd'<<16 | 'i'<<8 | 'n' // 'ndin'
-	CmPS2CRDVMSizeTagValue    CmPS2CRDVMSizeTag = 'p'<<24 | 's'<<16 | 'v'<<8 | 'm' // 'psvm'
-	CmProfileDescriptionMLTag CmPS2CRDVMSizeTag = 'd'<<24 | 's'<<16 | 'c'<<8 | 'm' // 'dscm'
+	CmMakeAndModelTag         CmPS2CRDVMSizeTagConstants = 'm'<<24 | 'm'<<16 | 'o'<<8 | 'd' // 'mmod'
+	CmNativeDisplayInfoTag    CmPS2CRDVMSizeTagConstants = 'n'<<24 | 'd'<<16 | 'i'<<8 | 'n' // 'ndin'
+	CmPS2CRDVMSizeTag         CmPS2CRDVMSizeTagConstants = 'p'<<24 | 's'<<16 | 'v'<<8 | 'm' // 'psvm'
+	CmProfileDescriptionMLTag CmPS2CRDVMSizeTagConstants = 'd'<<24 | 's'<<16 | 'c'<<8 | 'm' // 'dscm'
 	// CmVideoCardGammaTag: # Discussion
-	CmVideoCardGammaTag CmPS2CRDVMSizeTag = 'v'<<24 | 'c'<<16 | 'g'<<8 | 't' // 'vcgt'
+	CmVideoCardGammaTag CmPS2CRDVMSizeTagConstants = 'v'<<24 | 'c'<<16 | 'g'<<8 | 't' // 'vcgt'
 )
 
-func (e CmPS2CRDVMSizeTag) String() string {
+func (e CmPS2CRDVMSizeTagConstants) String() string {
 	switch e {
 	case CmMakeAndModelTag:
 		return "CmMakeAndModelTag"
 	case CmNativeDisplayInfoTag:
 		return "CmNativeDisplayInfoTag"
-	case CmPS2CRDVMSizeTagValue:
-		return "CmPS2CRDVMSizeTagValue"
+	case CmPS2CRDVMSizeTag:
+		return "CmPS2CRDVMSizeTag"
 	case CmProfileDescriptionMLTag:
 		return "CmProfileDescriptionMLTag"
 	case CmVideoCardGammaTag:
 		return "CmVideoCardGammaTag"
 	default:
-		return fmt.Sprintf("CmPS2CRDVMSizeTag(%d)", e)
+		return fmt.Sprintf("CmPS2CRDVMSizeTagConstants(%d)", e)
 	}
 }
 
@@ -1588,31 +1588,31 @@ func (e CmParametric) String() string {
 	}
 }
 
-type CmPerceptual uint32
+type CmPerceptualConstants uint32
 
 const (
 	// CmAbsoluteColorimetric: This approach is based on a device-independent color space in which the result is an idealized print viewed on an ideal type of paper having a large dynamic range and color gamut.
-	CmAbsoluteColorimetric CmPerceptual = 3
-	// CmPerceptualValue: All the colors of a given gamut can be scaled to fit within another gamut.
-	CmPerceptualValue CmPerceptual = 0
+	CmAbsoluteColorimetric CmPerceptualConstants = 3
+	// CmPerceptual: All the colors of a given gamut can be scaled to fit within another gamut.
+	CmPerceptual CmPerceptualConstants = 0
 	// CmRelativeColorimetric: The colors that fall within the gamuts of both devices are left unchanged.
-	CmRelativeColorimetric CmPerceptual = 1
+	CmRelativeColorimetric CmPerceptualConstants = 1
 	// CmSaturation: The relative saturation of colors is maintained from gamut to gamut.
-	CmSaturation CmPerceptual = 2
+	CmSaturation CmPerceptualConstants = 2
 )
 
-func (e CmPerceptual) String() string {
+func (e CmPerceptualConstants) String() string {
 	switch e {
 	case CmAbsoluteColorimetric:
 		return "CmAbsoluteColorimetric"
-	case CmPerceptualValue:
-		return "CmPerceptualValue"
+	case CmPerceptual:
+		return "CmPerceptual"
 	case CmRelativeColorimetric:
 		return "CmRelativeColorimetric"
 	case CmSaturation:
 		return "CmSaturation"
 	default:
-		return fmt.Sprintf("CmPerceptual(%d)", e)
+		return fmt.Sprintf("CmPerceptualConstants(%d)", e)
 	}
 }
 
@@ -1642,81 +1642,81 @@ func (e CmProfileIterateData) String() string {
 	}
 }
 
-type CmProfileMajorVersionMask int32
+type CmProfileMajorVersionMaskConstants int32
 
 const (
-	CmCurrentProfileMajorVersion   CmProfileMajorVersionMask = 0x2000000
-	CmProfileMajorVersionMaskValue CmProfileMajorVersionMask = -16777216
+	CmCurrentProfileMajorVersion CmProfileMajorVersionMaskConstants = 0x2000000
+	CmProfileMajorVersionMask    CmProfileMajorVersionMaskConstants = -16777216
 )
 
-func (e CmProfileMajorVersionMask) String() string {
+func (e CmProfileMajorVersionMaskConstants) String() string {
 	switch e {
 	case CmCurrentProfileMajorVersion:
 		return "CmCurrentProfileMajorVersion"
-	case CmProfileMajorVersionMaskValue:
-		return "CmProfileMajorVersionMaskValue"
+	case CmProfileMajorVersionMask:
+		return "CmProfileMajorVersionMask"
 	default:
-		return fmt.Sprintf("CmProfileMajorVersionMask(%d)", e)
+		return fmt.Sprintf("CmProfileMajorVersionMaskConstants(%d)", e)
 	}
 }
 
-type CmPrtrDefaultScreens uint32
+type CmPrtrDefaultScreensConstants uint32
 
 const (
 	// CmLinesPer: Lines per unit; can have an associated value of `0` for lines per centimeter or `1` for lines per inch.
-	CmLinesPer CmPrtrDefaultScreens = 1
-	// CmPrtrDefaultScreensValue: Use printer default screens; can have an associated value of `0` for `false` or `1` for `true`.
-	CmPrtrDefaultScreensValue CmPrtrDefaultScreens = 0
+	CmLinesPer CmPrtrDefaultScreensConstants = 1
+	// CmPrtrDefaultScreens: Use printer default screens; can have an associated value of `0` for `false` or `1` for `true`.
+	CmPrtrDefaultScreens CmPrtrDefaultScreensConstants = 0
 )
 
-func (e CmPrtrDefaultScreens) String() string {
+func (e CmPrtrDefaultScreensConstants) String() string {
 	switch e {
 	case CmLinesPer:
 		return "CmLinesPer"
-	case CmPrtrDefaultScreensValue:
-		return "CmPrtrDefaultScreensValue"
+	case CmPrtrDefaultScreens:
+		return "CmPrtrDefaultScreens"
 	default:
-		return fmt.Sprintf("CmPrtrDefaultScreens(%d)", e)
+		return fmt.Sprintf("CmPrtrDefaultScreensConstants(%d)", e)
 	}
 }
 
-type CmReflective uint32
+type CmReflectiveConstants uint32
 
 const (
 	// CmGlossy: If the bit 1 of the associated mask is `0` then glossy; if `1` then matte.
-	CmGlossy CmReflective = 1
-	// CmReflectiveValue: If the bit 0 of the associated mask is `0` then reflective media; if `1` then transparency media.
-	CmReflectiveValue CmReflective = 0
+	CmGlossy CmReflectiveConstants = 1
+	// CmReflective: If the bit 0 of the associated mask is `0` then reflective media; if `1` then transparency media.
+	CmReflective CmReflectiveConstants = 0
 )
 
-func (e CmReflective) String() string {
+func (e CmReflectiveConstants) String() string {
 	switch e {
 	case CmGlossy:
 		return "CmGlossy"
-	case CmReflectiveValue:
-		return "CmReflectiveValue"
+	case CmReflective:
+		return "CmReflective"
 	default:
-		return fmt.Sprintf("CmReflective(%d)", e)
+		return fmt.Sprintf("CmReflectiveConstants(%d)", e)
 	}
 }
 
-type CmReflectiveTransparentMask uint32
+type CmReflectiveTransparentMaskConstants uint32
 
 const (
 	// CmGlossyMatteMask: # Discussion
-	CmGlossyMatteMask CmReflectiveTransparentMask = 0x2
-	// CmReflectiveTransparentMaskValue: # Discussion
-	CmReflectiveTransparentMaskValue CmReflectiveTransparentMask = 0x1
+	CmGlossyMatteMask CmReflectiveTransparentMaskConstants = 0x2
+	// CmReflectiveTransparentMask: # Discussion
+	CmReflectiveTransparentMask CmReflectiveTransparentMaskConstants = 0x1
 )
 
-func (e CmReflectiveTransparentMask) String() string {
+func (e CmReflectiveTransparentMaskConstants) String() string {
 	switch e {
 	case CmGlossyMatteMask:
 		return "CmGlossyMatteMask"
-	case CmReflectiveTransparentMaskValue:
-		return "CmReflectiveTransparentMaskValue"
+	case CmReflectiveTransparentMask:
+		return "CmReflectiveTransparentMask"
 	default:
-		return fmt.Sprintf("CmReflectiveTransparentMask(%d)", e)
+		return fmt.Sprintf("CmReflectiveTransparentMaskConstants(%d)", e)
 	}
 }
 
@@ -1736,17 +1736,17 @@ func (e CmSRGB16Channel) String() string {
 	}
 }
 
-type CmScannerDeviceClass uint32
+type CmScannerDeviceClassConstants uint32
 
 const (
-	CmCameraDeviceClass       CmScannerDeviceClass = 'c'<<24 | 'm'<<16 | 'r'<<8 | 'a' // 'cmra'
-	CmDisplayDeviceClass      CmScannerDeviceClass = 'm'<<24 | 'n'<<16 | 't'<<8 | 'r' // 'mntr'
-	CmPrinterDeviceClass      CmScannerDeviceClass = 'p'<<24 | 'r'<<16 | 't'<<8 | 'r' // 'prtr'
-	CmProofDeviceClass        CmScannerDeviceClass = 'p'<<24 | 'r'<<16 | 'u'<<8 | 'f' // 'pruf'
-	CmScannerDeviceClassValue CmScannerDeviceClass = 's'<<24 | 'c'<<16 | 'n'<<8 | 'r' // 'scnr'
+	CmCameraDeviceClass  CmScannerDeviceClassConstants = 'c'<<24 | 'm'<<16 | 'r'<<8 | 'a' // 'cmra'
+	CmDisplayDeviceClass CmScannerDeviceClassConstants = 'm'<<24 | 'n'<<16 | 't'<<8 | 'r' // 'mntr'
+	CmPrinterDeviceClass CmScannerDeviceClassConstants = 'p'<<24 | 'r'<<16 | 't'<<8 | 'r' // 'prtr'
+	CmProofDeviceClass   CmScannerDeviceClassConstants = 'p'<<24 | 'r'<<16 | 'u'<<8 | 'f' // 'pruf'
+	CmScannerDeviceClass CmScannerDeviceClassConstants = 's'<<24 | 'c'<<16 | 'n'<<8 | 'r' // 'scnr'
 )
 
-func (e CmScannerDeviceClass) String() string {
+func (e CmScannerDeviceClassConstants) String() string {
 	switch e {
 	case CmCameraDeviceClass:
 		return "CmCameraDeviceClass"
@@ -1756,50 +1756,50 @@ func (e CmScannerDeviceClass) String() string {
 		return "CmPrinterDeviceClass"
 	case CmProofDeviceClass:
 		return "CmProofDeviceClass"
-	case CmScannerDeviceClassValue:
-		return "CmScannerDeviceClassValue"
+	case CmScannerDeviceClass:
+		return "CmScannerDeviceClass"
 	default:
-		return fmt.Sprintf("CmScannerDeviceClass(%d)", e)
+		return fmt.Sprintf("CmScannerDeviceClassConstants(%d)", e)
 	}
 }
 
-type CmSigCrdInfoType uint32
+type CmSigCrdInfoTypeConstants uint32
 
 const (
-	CmSigCrdInfoTypeValue        CmSigCrdInfoType = 'c'<<24 | 'r'<<16 | 'd'<<8 | 'i' // 'crdi'
-	CmSigCurveType               CmSigCrdInfoType = 'c'<<24 | 'u'<<16 | 'r'<<8 | 'v' // 'curv'
-	CmSigDataType                CmSigCrdInfoType = 'd'<<24 | 'a'<<16 | 't'<<8 | 'a' // 'data'
-	CmSigDateTimeType            CmSigCrdInfoType = 'd'<<24 | 't'<<16 | 'i'<<8 | 'm' // 'dtim'
-	CmSigLut16Type               CmSigCrdInfoType = 'm'<<24 | 'f'<<16 | 't'<<8 | '2' // 'mft2'
-	CmSigLut8Type                CmSigCrdInfoType = 'm'<<24 | 'f'<<16 | 't'<<8 | '1' // 'mft1'
-	CmSigMeasurementType         CmSigCrdInfoType = 'm'<<24 | 'e'<<16 | 'a'<<8 | 's' // 'meas'
-	CmSigMultiFunctA2BType       CmSigCrdInfoType = 'm'<<24 | 'A'<<16 | 'B'<<8 | ' ' // 'mAB '
-	CmSigMultiFunctB2AType       CmSigCrdInfoType = 'm'<<24 | 'B'<<16 | 'A'<<8 | ' ' // 'mBA '
-	CmSigNamedColor2Type         CmSigCrdInfoType = 'n'<<24 | 'c'<<16 | 'l'<<8 | '2' // 'ncl2'
-	CmSigNamedColorType          CmSigCrdInfoType = 'n'<<24 | 'c'<<16 | 'o'<<8 | 'l' // 'ncol'
-	CmSigParametricCurveType     CmSigCrdInfoType = 'p'<<24 | 'a'<<16 | 'r'<<8 | 'a' // 'para'
-	CmSigProfileDescriptionType  CmSigCrdInfoType = 'd'<<24 | 'e'<<16 | 's'<<8 | 'c' // 'desc'
-	CmSigProfileSequenceDescType CmSigCrdInfoType = 'p'<<24 | 's'<<16 | 'e'<<8 | 'q' // 'pseq'
-	CmSigS15Fixed16Type          CmSigCrdInfoType = 's'<<24 | 'f'<<16 | '3'<<8 | '2' // 'sf32'
-	CmSigScreeningType           CmSigCrdInfoType = 's'<<24 | 'c'<<16 | 'r'<<8 | 'n' // 'scrn'
-	CmSigSignatureType           CmSigCrdInfoType = 's'<<24 | 'i'<<16 | 'g'<<8 | ' ' // 'sig '
-	CmSigTextType                CmSigCrdInfoType = 't'<<24 | 'e'<<16 | 'x'<<8 | 't' // 'text'
-	CmSigU16Fixed16Type          CmSigCrdInfoType = 'u'<<24 | 'f'<<16 | '3'<<8 | '2' // 'uf32'
-	CmSigU1Fixed15Type           CmSigCrdInfoType = 'u'<<24 | 'f'<<16 | '1'<<8 | '6' // 'uf16'
-	CmSigUInt16Type              CmSigCrdInfoType = 'u'<<24 | 'i'<<16 | '1'<<8 | '6' // 'ui16'
-	CmSigUInt32Type              CmSigCrdInfoType = 'u'<<24 | 'i'<<16 | '3'<<8 | '2' // 'ui32'
-	CmSigUInt64Type              CmSigCrdInfoType = 'u'<<24 | 'i'<<16 | '6'<<8 | '4' // 'ui64'
-	CmSigUInt8Type               CmSigCrdInfoType = 'u'<<24 | 'i'<<16 | '0'<<8 | '8' // 'ui08'
-	CmSigUcrBgType               CmSigCrdInfoType = 'b'<<24 | 'f'<<16 | 'd'<<8 | ' ' // 'bfd '
-	CmSigUnicodeTextType         CmSigCrdInfoType = 'u'<<24 | 't'<<16 | 'x'<<8 | 't' // 'utxt'
-	CmSigViewingConditionsType   CmSigCrdInfoType = 'v'<<24 | 'i'<<16 | 'e'<<8 | 'w' // 'view'
-	CmSigXYZType                 CmSigCrdInfoType = 'X'<<24 | 'Y'<<16 | 'Z'<<8 | ' ' // 'XYZ '
+	CmSigCrdInfoType             CmSigCrdInfoTypeConstants = 'c'<<24 | 'r'<<16 | 'd'<<8 | 'i' // 'crdi'
+	CmSigCurveType               CmSigCrdInfoTypeConstants = 'c'<<24 | 'u'<<16 | 'r'<<8 | 'v' // 'curv'
+	CmSigDataType                CmSigCrdInfoTypeConstants = 'd'<<24 | 'a'<<16 | 't'<<8 | 'a' // 'data'
+	CmSigDateTimeType            CmSigCrdInfoTypeConstants = 'd'<<24 | 't'<<16 | 'i'<<8 | 'm' // 'dtim'
+	CmSigLut16Type               CmSigCrdInfoTypeConstants = 'm'<<24 | 'f'<<16 | 't'<<8 | '2' // 'mft2'
+	CmSigLut8Type                CmSigCrdInfoTypeConstants = 'm'<<24 | 'f'<<16 | 't'<<8 | '1' // 'mft1'
+	CmSigMeasurementType         CmSigCrdInfoTypeConstants = 'm'<<24 | 'e'<<16 | 'a'<<8 | 's' // 'meas'
+	CmSigMultiFunctA2BType       CmSigCrdInfoTypeConstants = 'm'<<24 | 'A'<<16 | 'B'<<8 | ' ' // 'mAB '
+	CmSigMultiFunctB2AType       CmSigCrdInfoTypeConstants = 'm'<<24 | 'B'<<16 | 'A'<<8 | ' ' // 'mBA '
+	CmSigNamedColor2Type         CmSigCrdInfoTypeConstants = 'n'<<24 | 'c'<<16 | 'l'<<8 | '2' // 'ncl2'
+	CmSigNamedColorType          CmSigCrdInfoTypeConstants = 'n'<<24 | 'c'<<16 | 'o'<<8 | 'l' // 'ncol'
+	CmSigParametricCurveType     CmSigCrdInfoTypeConstants = 'p'<<24 | 'a'<<16 | 'r'<<8 | 'a' // 'para'
+	CmSigProfileDescriptionType  CmSigCrdInfoTypeConstants = 'd'<<24 | 'e'<<16 | 's'<<8 | 'c' // 'desc'
+	CmSigProfileSequenceDescType CmSigCrdInfoTypeConstants = 'p'<<24 | 's'<<16 | 'e'<<8 | 'q' // 'pseq'
+	CmSigS15Fixed16Type          CmSigCrdInfoTypeConstants = 's'<<24 | 'f'<<16 | '3'<<8 | '2' // 'sf32'
+	CmSigScreeningType           CmSigCrdInfoTypeConstants = 's'<<24 | 'c'<<16 | 'r'<<8 | 'n' // 'scrn'
+	CmSigSignatureType           CmSigCrdInfoTypeConstants = 's'<<24 | 'i'<<16 | 'g'<<8 | ' ' // 'sig '
+	CmSigTextType                CmSigCrdInfoTypeConstants = 't'<<24 | 'e'<<16 | 'x'<<8 | 't' // 'text'
+	CmSigU16Fixed16Type          CmSigCrdInfoTypeConstants = 'u'<<24 | 'f'<<16 | '3'<<8 | '2' // 'uf32'
+	CmSigU1Fixed15Type           CmSigCrdInfoTypeConstants = 'u'<<24 | 'f'<<16 | '1'<<8 | '6' // 'uf16'
+	CmSigUInt16Type              CmSigCrdInfoTypeConstants = 'u'<<24 | 'i'<<16 | '1'<<8 | '6' // 'ui16'
+	CmSigUInt32Type              CmSigCrdInfoTypeConstants = 'u'<<24 | 'i'<<16 | '3'<<8 | '2' // 'ui32'
+	CmSigUInt64Type              CmSigCrdInfoTypeConstants = 'u'<<24 | 'i'<<16 | '6'<<8 | '4' // 'ui64'
+	CmSigUInt8Type               CmSigCrdInfoTypeConstants = 'u'<<24 | 'i'<<16 | '0'<<8 | '8' // 'ui08'
+	CmSigUcrBgType               CmSigCrdInfoTypeConstants = 'b'<<24 | 'f'<<16 | 'd'<<8 | ' ' // 'bfd '
+	CmSigUnicodeTextType         CmSigCrdInfoTypeConstants = 'u'<<24 | 't'<<16 | 'x'<<8 | 't' // 'utxt'
+	CmSigViewingConditionsType   CmSigCrdInfoTypeConstants = 'v'<<24 | 'i'<<16 | 'e'<<8 | 'w' // 'view'
+	CmSigXYZType                 CmSigCrdInfoTypeConstants = 'X'<<24 | 'Y'<<16 | 'Z'<<8 | ' ' // 'XYZ '
 )
 
-func (e CmSigCrdInfoType) String() string {
+func (e CmSigCrdInfoTypeConstants) String() string {
 	switch e {
-	case CmSigCrdInfoTypeValue:
-		return "CmSigCrdInfoTypeValue"
+	case CmSigCrdInfoType:
+		return "CmSigCrdInfoType"
 	case CmSigCurveType:
 		return "CmSigCurveType"
 	case CmSigDataType:
@@ -1855,22 +1855,22 @@ func (e CmSigCrdInfoType) String() string {
 	case CmSigXYZType:
 		return "CmSigXYZType"
 	default:
-		return fmt.Sprintf("CmSigCrdInfoType(%d)", e)
+		return fmt.Sprintf("CmSigCrdInfoTypeConstants(%d)", e)
 	}
 }
 
-type CmSigPS2CRDVMSizeType uint32
+type CmSigPS2CRDVMSizeTypeConstants uint32
 
 const (
-	CmSigMakeAndModelType          CmSigPS2CRDVMSizeType = 'm'<<24 | 'm'<<16 | 'o'<<8 | 'd' // 'mmod'
-	CmSigMultiLocalizedUniCodeType CmSigPS2CRDVMSizeType = 'm'<<24 | 'l'<<16 | 'u'<<8 | 'c' // 'mluc'
-	CmSigNativeDisplayInfoType     CmSigPS2CRDVMSizeType = 'n'<<24 | 'd'<<16 | 'i'<<8 | 'n' // 'ndin'
-	CmSigPS2CRDVMSizeTypeValue     CmSigPS2CRDVMSizeType = 'p'<<24 | 's'<<16 | 'v'<<8 | 'm' // 'psvm'
+	CmSigMakeAndModelType          CmSigPS2CRDVMSizeTypeConstants = 'm'<<24 | 'm'<<16 | 'o'<<8 | 'd' // 'mmod'
+	CmSigMultiLocalizedUniCodeType CmSigPS2CRDVMSizeTypeConstants = 'm'<<24 | 'l'<<16 | 'u'<<8 | 'c' // 'mluc'
+	CmSigNativeDisplayInfoType     CmSigPS2CRDVMSizeTypeConstants = 'n'<<24 | 'd'<<16 | 'i'<<8 | 'n' // 'ndin'
+	CmSigPS2CRDVMSizeType          CmSigPS2CRDVMSizeTypeConstants = 'p'<<24 | 's'<<16 | 'v'<<8 | 'm' // 'psvm'
 	// CmSigVideoCardGammaType: # Discussion
-	CmSigVideoCardGammaType CmSigPS2CRDVMSizeType = 'v'<<24 | 'c'<<16 | 'g'<<8 | 't' // 'vcgt'
+	CmSigVideoCardGammaType CmSigPS2CRDVMSizeTypeConstants = 'v'<<24 | 'c'<<16 | 'g'<<8 | 't' // 'vcgt'
 )
 
-func (e CmSigPS2CRDVMSizeType) String() string {
+func (e CmSigPS2CRDVMSizeTypeConstants) String() string {
 	switch e {
 	case CmSigMakeAndModelType:
 		return "CmSigMakeAndModelType"
@@ -1878,12 +1878,12 @@ func (e CmSigPS2CRDVMSizeType) String() string {
 		return "CmSigMultiLocalizedUniCodeType"
 	case CmSigNativeDisplayInfoType:
 		return "CmSigNativeDisplayInfoType"
-	case CmSigPS2CRDVMSizeTypeValue:
-		return "CmSigPS2CRDVMSizeTypeValue"
+	case CmSigPS2CRDVMSizeType:
+		return "CmSigPS2CRDVMSizeType"
 	case CmSigVideoCardGammaType:
 		return "CmSigVideoCardGammaType"
 	default:
-		return fmt.Sprintf("CmSigPS2CRDVMSizeType(%d)", e)
+		return fmt.Sprintf("CmSigPS2CRDVMSizeTypeConstants(%d)", e)
 	}
 }
 
@@ -1923,24 +1923,24 @@ func (e CmSpotFunction) String() string {
 	}
 }
 
-type CmStdobsUnknown uint32
+type CmStdobsUnknownConstants uint32
 
 const (
-	CmStdobs1931TwoDegrees CmStdobsUnknown = 0x1
-	CmStdobs1964TenDegrees CmStdobsUnknown = 0x2
-	CmStdobsUnknownValue   CmStdobsUnknown = 0
+	CmStdobs1931TwoDegrees CmStdobsUnknownConstants = 0x1
+	CmStdobs1964TenDegrees CmStdobsUnknownConstants = 0x2
+	CmStdobsUnknown        CmStdobsUnknownConstants = 0
 )
 
-func (e CmStdobsUnknown) String() string {
+func (e CmStdobsUnknownConstants) String() string {
 	switch e {
 	case CmStdobs1931TwoDegrees:
 		return "CmStdobs1931TwoDegrees"
 	case CmStdobs1964TenDegrees:
 		return "CmStdobs1964TenDegrees"
-	case CmStdobsUnknownValue:
-		return "CmStdobsUnknownValue"
+	case CmStdobsUnknown:
+		return "CmStdobsUnknown"
 	default:
-		return fmt.Sprintf("CmStdobsUnknown(%d)", e)
+		return fmt.Sprintf("CmStdobsUnknownConstants(%d)", e)
 	}
 }
 
@@ -2022,27 +2022,27 @@ func (e CmTechnology) String() string {
 	}
 }
 
-type CmUseDefaultChromaticAdaptation uint32
+type CmUseDefaultChromaticAdaptationConstants uint32
 
 const (
-	CmBradfordChromaticAdaptation        CmUseDefaultChromaticAdaptation = 3
-	CmLinearChromaticAdaptation          CmUseDefaultChromaticAdaptation = 1
-	CmUseDefaultChromaticAdaptationValue CmUseDefaultChromaticAdaptation = 0
-	CmVonKriesChromaticAdaptation        CmUseDefaultChromaticAdaptation = 2
+	CmBradfordChromaticAdaptation   CmUseDefaultChromaticAdaptationConstants = 3
+	CmLinearChromaticAdaptation     CmUseDefaultChromaticAdaptationConstants = 1
+	CmUseDefaultChromaticAdaptation CmUseDefaultChromaticAdaptationConstants = 0
+	CmVonKriesChromaticAdaptation   CmUseDefaultChromaticAdaptationConstants = 2
 )
 
-func (e CmUseDefaultChromaticAdaptation) String() string {
+func (e CmUseDefaultChromaticAdaptationConstants) String() string {
 	switch e {
 	case CmBradfordChromaticAdaptation:
 		return "CmBradfordChromaticAdaptation"
 	case CmLinearChromaticAdaptation:
 		return "CmLinearChromaticAdaptation"
-	case CmUseDefaultChromaticAdaptationValue:
-		return "CmUseDefaultChromaticAdaptationValue"
+	case CmUseDefaultChromaticAdaptation:
+		return "CmUseDefaultChromaticAdaptation"
 	case CmVonKriesChromaticAdaptation:
 		return "CmVonKriesChromaticAdaptation"
 	default:
-		return fmt.Sprintf("CmUseDefaultChromaticAdaptation(%d)", e)
+		return fmt.Sprintf("CmUseDefaultChromaticAdaptationConstants(%d)", e)
 	}
 }
 
@@ -2066,56 +2066,56 @@ func (e CmVideoCardGamma) String() string {
 	}
 }
 
-type CmXYZData uint32
+type CmXYZDataConstants uint32
 
 const (
-	Cm10CLRData CmXYZData = 'A'<<24 | 'C'<<16 | 'L'<<8 | 'R' // 'ACLR'
-	Cm11CLRData CmXYZData = 'B'<<24 | 'C'<<16 | 'L'<<8 | 'R' // 'BCLR'
-	Cm12CLRData CmXYZData = 'C'<<24 | 'C'<<16 | 'L'<<8 | 'R' // 'CCLR'
-	Cm13CLRData CmXYZData = 'D'<<24 | 'C'<<16 | 'L'<<8 | 'R' // 'DCLR'
-	Cm14CLRData CmXYZData = 'E'<<24 | 'C'<<16 | 'L'<<8 | 'R' // 'ECLR'
-	Cm15CLRData CmXYZData = 'F'<<24 | 'C'<<16 | 'L'<<8 | 'R' // 'FCLR'
-	Cm3CLRData  CmXYZData = '3'<<24 | 'C'<<16 | 'L'<<8 | 'R' // '3CLR'
-	Cm4CLRData  CmXYZData = '4'<<24 | 'C'<<16 | 'L'<<8 | 'R' // '4CLR'
-	Cm5CLRData  CmXYZData = '5'<<24 | 'C'<<16 | 'L'<<8 | 'R' // '5CLR'
-	Cm6CLRData  CmXYZData = '6'<<24 | 'C'<<16 | 'L'<<8 | 'R' // '6CLR'
-	Cm7CLRData  CmXYZData = '7'<<24 | 'C'<<16 | 'L'<<8 | 'R' // '7CLR'
-	Cm8CLRData  CmXYZData = '8'<<24 | 'C'<<16 | 'L'<<8 | 'R' // '8CLR'
-	Cm9CLRData  CmXYZData = '9'<<24 | 'C'<<16 | 'L'<<8 | 'R' // '9CLR'
+	Cm10CLRData CmXYZDataConstants = 'A'<<24 | 'C'<<16 | 'L'<<8 | 'R' // 'ACLR'
+	Cm11CLRData CmXYZDataConstants = 'B'<<24 | 'C'<<16 | 'L'<<8 | 'R' // 'BCLR'
+	Cm12CLRData CmXYZDataConstants = 'C'<<24 | 'C'<<16 | 'L'<<8 | 'R' // 'CCLR'
+	Cm13CLRData CmXYZDataConstants = 'D'<<24 | 'C'<<16 | 'L'<<8 | 'R' // 'DCLR'
+	Cm14CLRData CmXYZDataConstants = 'E'<<24 | 'C'<<16 | 'L'<<8 | 'R' // 'ECLR'
+	Cm15CLRData CmXYZDataConstants = 'F'<<24 | 'C'<<16 | 'L'<<8 | 'R' // 'FCLR'
+	Cm3CLRData  CmXYZDataConstants = '3'<<24 | 'C'<<16 | 'L'<<8 | 'R' // '3CLR'
+	Cm4CLRData  CmXYZDataConstants = '4'<<24 | 'C'<<16 | 'L'<<8 | 'R' // '4CLR'
+	Cm5CLRData  CmXYZDataConstants = '5'<<24 | 'C'<<16 | 'L'<<8 | 'R' // '5CLR'
+	Cm6CLRData  CmXYZDataConstants = '6'<<24 | 'C'<<16 | 'L'<<8 | 'R' // '6CLR'
+	Cm7CLRData  CmXYZDataConstants = '7'<<24 | 'C'<<16 | 'L'<<8 | 'R' // '7CLR'
+	Cm8CLRData  CmXYZDataConstants = '8'<<24 | 'C'<<16 | 'L'<<8 | 'R' // '8CLR'
+	Cm9CLRData  CmXYZDataConstants = '9'<<24 | 'C'<<16 | 'L'<<8 | 'R' // '9CLR'
 	// CmCMYData: The CMY data color space.
-	CmCMYData CmXYZData = 'C'<<24 | 'M'<<16 | 'Y'<<8 | ' ' // 'CMY '
+	CmCMYData CmXYZDataConstants = 'C'<<24 | 'M'<<16 | 'Y'<<8 | ' ' // 'CMY '
 	// CmCMYKData: The CMYK data color space.
-	CmCMYKData CmXYZData = 'C'<<24 | 'M'<<16 | 'Y'<<8 | 'K' // 'CMYK'
+	CmCMYKData CmXYZDataConstants = 'C'<<24 | 'M'<<16 | 'Y'<<8 | 'K' // 'CMYK'
 	// CmGrayData: The Gray data color space.
-	CmGrayData CmXYZData = 'G'<<24 | 'R'<<16 | 'A'<<8 | 'Y' // 'GRAY'
+	CmGrayData CmXYZDataConstants = 'G'<<24 | 'R'<<16 | 'A'<<8 | 'Y' // 'GRAY'
 	// CmHLSData: The HLS data color space.
-	CmHLSData CmXYZData = 'H'<<24 | 'L'<<16 | 'S'<<8 | ' ' // 'HLS '
+	CmHLSData CmXYZDataConstants = 'H'<<24 | 'L'<<16 | 'S'<<8 | ' ' // 'HLS '
 	// CmHSVData: The HSV data color space.
-	CmHSVData CmXYZData = 'H'<<24 | 'S'<<16 | 'V'<<8 | ' ' // 'HSV '
+	CmHSVData CmXYZDataConstants = 'H'<<24 | 'S'<<16 | 'V'<<8 | ' ' // 'HSV '
 	// CmLabData: The L*a*b* data color space.
-	CmLabData CmXYZData = 'L'<<24 | 'a'<<16 | 'b'<<8 | ' ' // 'Lab '
+	CmLabData CmXYZDataConstants = 'L'<<24 | 'a'<<16 | 'b'<<8 | ' ' // 'Lab '
 	// CmLuvData: The L*u*v* data color space.
-	CmLuvData CmXYZData = 'L'<<24 | 'u'<<16 | 'v'<<8 | ' ' // 'Luv '
+	CmLuvData CmXYZDataConstants = 'L'<<24 | 'u'<<16 | 'v'<<8 | ' ' // 'Luv '
 	// CmMCH5Data: The five-channel multichannel (HiFi) data color space.
-	CmMCH5Data CmXYZData = 'M'<<24 | 'C'<<16 | 'H'<<8 | '5' // 'MCH5'
+	CmMCH5Data CmXYZDataConstants = 'M'<<24 | 'C'<<16 | 'H'<<8 | '5' // 'MCH5'
 	// CmMCH6Data: The six-channel multichannel (HiFi) data color space.
-	CmMCH6Data CmXYZData = 'M'<<24 | 'C'<<16 | 'H'<<8 | '6' // 'MCH6'
+	CmMCH6Data CmXYZDataConstants = 'M'<<24 | 'C'<<16 | 'H'<<8 | '6' // 'MCH6'
 	// CmMCH7Data: The seven-channel multichannel (HiFi) data color space.
-	CmMCH7Data CmXYZData = 'M'<<24 | 'C'<<16 | 'H'<<8 | '7' // 'MCH7'
+	CmMCH7Data CmXYZDataConstants = 'M'<<24 | 'C'<<16 | 'H'<<8 | '7' // 'MCH7'
 	// CmMCH8Data: The eight-channel multichannel (HiFi) data color space.
-	CmMCH8Data  CmXYZData = 'M'<<24 | 'C'<<16 | 'H'<<8 | '8' // 'MCH8'
-	CmNamedData CmXYZData = 'N'<<24 | 'A'<<16 | 'M'<<8 | 'E' // 'NAME'
+	CmMCH8Data  CmXYZDataConstants = 'M'<<24 | 'C'<<16 | 'H'<<8 | '8' // 'MCH8'
+	CmNamedData CmXYZDataConstants = 'N'<<24 | 'A'<<16 | 'M'<<8 | 'E' // 'NAME'
 	// CmRGBData: The RGB data color space.
-	CmRGBData  CmXYZData = 'R'<<24 | 'G'<<16 | 'B'<<8 | ' ' // 'RGB '
-	CmSRGBData CmXYZData = 's'<<24 | 'R'<<16 | 'G'<<8 | 'B' // 'sRGB'
-	// CmXYZDataValue: The XYZ data color space.
-	CmXYZDataValue CmXYZData = 'X'<<24 | 'Y'<<16 | 'Z'<<8 | ' ' // 'XYZ '
-	CmYCbCrData    CmXYZData = 'Y'<<24 | 'C'<<16 | 'b'<<8 | 'r' // 'YCbr'
+	CmRGBData  CmXYZDataConstants = 'R'<<24 | 'G'<<16 | 'B'<<8 | ' ' // 'RGB '
+	CmSRGBData CmXYZDataConstants = 's'<<24 | 'R'<<16 | 'G'<<8 | 'B' // 'sRGB'
+	// CmXYZData: The XYZ data color space.
+	CmXYZData   CmXYZDataConstants = 'X'<<24 | 'Y'<<16 | 'Z'<<8 | ' ' // 'XYZ '
+	CmYCbCrData CmXYZDataConstants = 'Y'<<24 | 'C'<<16 | 'b'<<8 | 'r' // 'YCbr'
 	// CmYxyData: The Yxy data color space.
-	CmYxyData CmXYZData = 'Y'<<24 | 'x'<<16 | 'y'<<8 | ' ' // 'Yxy '
+	CmYxyData CmXYZDataConstants = 'Y'<<24 | 'x'<<16 | 'y'<<8 | ' ' // 'Yxy '
 )
 
-func (e CmXYZData) String() string {
+func (e CmXYZDataConstants) String() string {
 	switch e {
 	case Cm10CLRData:
 		return "Cm10CLRData"
@@ -2171,14 +2171,14 @@ func (e CmXYZData) String() string {
 		return "CmRGBData"
 	case CmSRGBData:
 		return "CmSRGBData"
-	case CmXYZDataValue:
-		return "CmXYZDataValue"
+	case CmXYZData:
+		return "CmXYZData"
 	case CmYCbCrData:
 		return "CmYCbCrData"
 	case CmYxyData:
 		return "CmYxyData"
 	default:
-		return fmt.Sprintf("CmXYZData(%d)", e)
+		return fmt.Sprintf("CmXYZDataConstants(%d)", e)
 	}
 }
 
@@ -2215,45 +2215,45 @@ func (e Extended) String() string {
 	}
 }
 
-type IcNoPerm uint32
+type IcNoPermConstants uint32
 
 const (
-	IcNoPermValue   IcNoPerm = 0
-	IcReadOnlyPerm  IcNoPerm = 1
-	IcReadWritePerm IcNoPerm = 2
+	IcNoPerm        IcNoPermConstants = 0
+	IcReadOnlyPerm  IcNoPermConstants = 1
+	IcReadWritePerm IcNoPermConstants = 2
 )
 
-func (e IcNoPerm) String() string {
+func (e IcNoPermConstants) String() string {
 	switch e {
-	case IcNoPermValue:
-		return "IcNoPermValue"
+	case IcNoPerm:
+		return "IcNoPerm"
 	case IcReadOnlyPerm:
 		return "IcReadOnlyPerm"
 	case IcReadWritePerm:
 		return "IcReadWritePerm"
 	default:
-		return fmt.Sprintf("IcNoPerm(%d)", e)
+		return fmt.Sprintf("IcNoPermConstants(%d)", e)
 	}
 }
 
-type IcPrefNotFoundErr int32
+type IcPrefNotFoundErrConstants int32
 
 const (
-	IcConfigInappropriateErr IcPrefNotFoundErr = -675
-	IcConfigNotFoundErr      IcPrefNotFoundErr = -674
-	IcInternalErr            IcPrefNotFoundErr = -669
-	IcNoMoreWritersErr       IcPrefNotFoundErr = -671
-	IcNoURLErr               IcPrefNotFoundErr = -673
-	IcNothingToOverrideErr   IcPrefNotFoundErr = -672
-	IcPermErr                IcPrefNotFoundErr = -667
-	IcPrefDataErr            IcPrefNotFoundErr = -668
-	IcPrefNotFoundErrValue   IcPrefNotFoundErr = -666
-	IcProfileNotFoundErr     IcPrefNotFoundErr = -676
-	IcTooManyProfilesErr     IcPrefNotFoundErr = -677
-	IcTruncatedErr           IcPrefNotFoundErr = -670
+	IcConfigInappropriateErr IcPrefNotFoundErrConstants = -675
+	IcConfigNotFoundErr      IcPrefNotFoundErrConstants = -674
+	IcInternalErr            IcPrefNotFoundErrConstants = -669
+	IcNoMoreWritersErr       IcPrefNotFoundErrConstants = -671
+	IcNoURLErr               IcPrefNotFoundErrConstants = -673
+	IcNothingToOverrideErr   IcPrefNotFoundErrConstants = -672
+	IcPermErr                IcPrefNotFoundErrConstants = -667
+	IcPrefDataErr            IcPrefNotFoundErrConstants = -668
+	IcPrefNotFoundErr        IcPrefNotFoundErrConstants = -666
+	IcProfileNotFoundErr     IcPrefNotFoundErrConstants = -676
+	IcTooManyProfilesErr     IcPrefNotFoundErrConstants = -677
+	IcTruncatedErr           IcPrefNotFoundErrConstants = -670
 )
 
-func (e IcPrefNotFoundErr) String() string {
+func (e IcPrefNotFoundErrConstants) String() string {
 	switch e {
 	case IcConfigInappropriateErr:
 		return "IcConfigInappropriateErr"
@@ -2271,8 +2271,8 @@ func (e IcPrefNotFoundErr) String() string {
 		return "IcPermErr"
 	case IcPrefDataErr:
 		return "IcPrefDataErr"
-	case IcPrefNotFoundErrValue:
-		return "IcPrefNotFoundErrValue"
+	case IcPrefNotFoundErr:
+		return "IcPrefNotFoundErr"
 	case IcProfileNotFoundErr:
 		return "IcProfileNotFoundErr"
 	case IcTooManyProfilesErr:
@@ -2280,31 +2280,31 @@ func (e IcPrefNotFoundErr) String() string {
 	case IcTruncatedErr:
 		return "IcTruncatedErr"
 	default:
-		return fmt.Sprintf("IcPrefNotFoundErr(%d)", e)
+		return fmt.Sprintf("IcPrefNotFoundErrConstants(%d)", e)
 	}
 }
 
-type InitDev uint32
+type InitDevConstants uint32
 
 const (
-	ActivDev     InitDev = 5
-	ClearDev     InitDev = 13
-	CloseDev     InitDev = 2
-	CopyDev      InitDev = 11
-	CursorDev    InitDev = 14
-	CutDev       InitDev = 10
-	DeactivDev   InitDev = 6
-	HitDev       InitDev = 1
-	InitDevValue InitDev = 0
-	KeyEvtDev    InitDev = 7
-	MacDev       InitDev = 8
-	NulDev       InitDev = 3
-	PasteDev     InitDev = 12
-	UndoDev      InitDev = 9
-	UpdateDev    InitDev = 4
+	ActivDev   InitDevConstants = 5
+	ClearDev   InitDevConstants = 13
+	CloseDev   InitDevConstants = 2
+	CopyDev    InitDevConstants = 11
+	CursorDev  InitDevConstants = 14
+	CutDev     InitDevConstants = 10
+	DeactivDev InitDevConstants = 6
+	HitDev     InitDevConstants = 1
+	InitDev    InitDevConstants = 0
+	KeyEvtDev  InitDevConstants = 7
+	MacDev     InitDevConstants = 8
+	NulDev     InitDevConstants = 3
+	PasteDev   InitDevConstants = 12
+	UndoDev    InitDevConstants = 9
+	UpdateDev  InitDevConstants = 4
 )
 
-func (e InitDev) String() string {
+func (e InitDevConstants) String() string {
 	switch e {
 	case ActivDev:
 		return "ActivDev"
@@ -2322,8 +2322,8 @@ func (e InitDev) String() string {
 		return "DeactivDev"
 	case HitDev:
 		return "HitDev"
-	case InitDevValue:
-		return "InitDevValue"
+	case InitDev:
+		return "InitDev"
 	case KeyEvtDev:
 		return "KeyEvtDev"
 	case MacDev:
@@ -2337,43 +2337,43 @@ func (e InitDev) String() string {
 	case UpdateDev:
 		return "UpdateDev"
 	default:
-		return fmt.Sprintf("InitDev(%d)", e)
+		return fmt.Sprintf("InitDevConstants(%d)", e)
 	}
 }
 
-type K1MonochromePixelFormat uint32
+type K1MonochromePixelFormatConstants uint32
 
 const (
-	K16BE555PixelFormat          K1MonochromePixelFormat = 0x10
-	K16BE565PixelFormat          K1MonochromePixelFormat = 'B'<<24 | '5'<<16 | '6'<<8 | '5' // 'B565'
-	K16LE5551PixelFormat         K1MonochromePixelFormat = '5'<<24 | '5'<<16 | '5'<<8 | '1' // '5551'
-	K16LE555PixelFormat          K1MonochromePixelFormat = 'L'<<24 | '5'<<16 | '5'<<8 | '5' // 'L555'
-	K16LE565PixelFormat          K1MonochromePixelFormat = 'L'<<24 | '5'<<16 | '6'<<8 | '5' // 'L565'
-	K1IndexedGrayPixelFormat     K1MonochromePixelFormat = 0x21
-	K1MonochromePixelFormatValue K1MonochromePixelFormat = 0x1
-	K24BGRPixelFormat            K1MonochromePixelFormat = '2'<<24 | '4'<<16 | 'B'<<8 | 'G' // '24BG'
-	K24RGBPixelFormat            K1MonochromePixelFormat = 0x18
-	K2IndexedGrayPixelFormat     K1MonochromePixelFormat = 0x22
-	K2IndexedPixelFormat         K1MonochromePixelFormat = 0x2
-	K2vuyPixelFormat             K1MonochromePixelFormat = '2'<<24 | 'v'<<16 | 'u'<<8 | 'y' // '2vuy'
-	K32ABGRPixelFormat           K1MonochromePixelFormat = 'A'<<24 | 'B'<<16 | 'G'<<8 | 'R' // 'ABGR'
-	K32ARGBPixelFormat           K1MonochromePixelFormat = 0x20
-	K32BGRAPixelFormat           K1MonochromePixelFormat = 'B'<<24 | 'G'<<16 | 'R'<<8 | 'A' // 'BGRA'
-	K32RGBAPixelFormat           K1MonochromePixelFormat = 'R'<<24 | 'G'<<16 | 'B'<<8 | 'A' // 'RGBA'
-	K4IndexedGrayPixelFormat     K1MonochromePixelFormat = 0x24
-	K4IndexedPixelFormat         K1MonochromePixelFormat = 0x4
-	K8IndexedGrayPixelFormat     K1MonochromePixelFormat = 0x28
-	K8IndexedPixelFormat         K1MonochromePixelFormat = 0x8
-	KUYVY422PixelFormat          K1MonochromePixelFormat = 'U'<<24 | 'Y'<<16 | 'V'<<8 | 'Y' // 'UYVY'
-	KYUV211PixelFormat           K1MonochromePixelFormat = 'Y'<<24 | '2'<<16 | '1'<<8 | '1' // 'Y211'
-	KYUV411PixelFormat           K1MonochromePixelFormat = 'Y'<<24 | '4'<<16 | '1'<<8 | '1' // 'Y411'
-	KYUVSPixelFormat             K1MonochromePixelFormat = 'y'<<24 | 'u'<<16 | 'v'<<8 | 's' // 'yuvs'
-	KYUVUPixelFormat             K1MonochromePixelFormat = 'y'<<24 | 'u'<<16 | 'v'<<8 | 'u' // 'yuvu'
-	KYVU9PixelFormat             K1MonochromePixelFormat = 'Y'<<24 | 'V'<<16 | 'U'<<8 | '9' // 'YVU9'
-	KYVYU422PixelFormat          K1MonochromePixelFormat = 'Y'<<24 | 'V'<<16 | 'Y'<<8 | 'U' // 'YVYU'
+	K16BE555PixelFormat      K1MonochromePixelFormatConstants = 0x10
+	K16BE565PixelFormat      K1MonochromePixelFormatConstants = 'B'<<24 | '5'<<16 | '6'<<8 | '5' // 'B565'
+	K16LE5551PixelFormat     K1MonochromePixelFormatConstants = '5'<<24 | '5'<<16 | '5'<<8 | '1' // '5551'
+	K16LE555PixelFormat      K1MonochromePixelFormatConstants = 'L'<<24 | '5'<<16 | '5'<<8 | '5' // 'L555'
+	K16LE565PixelFormat      K1MonochromePixelFormatConstants = 'L'<<24 | '5'<<16 | '6'<<8 | '5' // 'L565'
+	K1IndexedGrayPixelFormat K1MonochromePixelFormatConstants = 0x21
+	K1MonochromePixelFormat  K1MonochromePixelFormatConstants = 0x1
+	K24BGRPixelFormat        K1MonochromePixelFormatConstants = '2'<<24 | '4'<<16 | 'B'<<8 | 'G' // '24BG'
+	K24RGBPixelFormat        K1MonochromePixelFormatConstants = 0x18
+	K2IndexedGrayPixelFormat K1MonochromePixelFormatConstants = 0x22
+	K2IndexedPixelFormat     K1MonochromePixelFormatConstants = 0x2
+	K2vuyPixelFormat         K1MonochromePixelFormatConstants = '2'<<24 | 'v'<<16 | 'u'<<8 | 'y' // '2vuy'
+	K32ABGRPixelFormat       K1MonochromePixelFormatConstants = 'A'<<24 | 'B'<<16 | 'G'<<8 | 'R' // 'ABGR'
+	K32ARGBPixelFormat       K1MonochromePixelFormatConstants = 0x20
+	K32BGRAPixelFormat       K1MonochromePixelFormatConstants = 'B'<<24 | 'G'<<16 | 'R'<<8 | 'A' // 'BGRA'
+	K32RGBAPixelFormat       K1MonochromePixelFormatConstants = 'R'<<24 | 'G'<<16 | 'B'<<8 | 'A' // 'RGBA'
+	K4IndexedGrayPixelFormat K1MonochromePixelFormatConstants = 0x24
+	K4IndexedPixelFormat     K1MonochromePixelFormatConstants = 0x4
+	K8IndexedGrayPixelFormat K1MonochromePixelFormatConstants = 0x28
+	K8IndexedPixelFormat     K1MonochromePixelFormatConstants = 0x8
+	KUYVY422PixelFormat      K1MonochromePixelFormatConstants = 'U'<<24 | 'Y'<<16 | 'V'<<8 | 'Y' // 'UYVY'
+	KYUV211PixelFormat       K1MonochromePixelFormatConstants = 'Y'<<24 | '2'<<16 | '1'<<8 | '1' // 'Y211'
+	KYUV411PixelFormat       K1MonochromePixelFormatConstants = 'Y'<<24 | '4'<<16 | '1'<<8 | '1' // 'Y411'
+	KYUVSPixelFormat         K1MonochromePixelFormatConstants = 'y'<<24 | 'u'<<16 | 'v'<<8 | 's' // 'yuvs'
+	KYUVUPixelFormat         K1MonochromePixelFormatConstants = 'y'<<24 | 'u'<<16 | 'v'<<8 | 'u' // 'yuvu'
+	KYVU9PixelFormat         K1MonochromePixelFormatConstants = 'Y'<<24 | 'V'<<16 | 'U'<<8 | '9' // 'YVU9'
+	KYVYU422PixelFormat      K1MonochromePixelFormatConstants = 'Y'<<24 | 'V'<<16 | 'Y'<<8 | 'U' // 'YVYU'
 )
 
-func (e K1MonochromePixelFormat) String() string {
+func (e K1MonochromePixelFormatConstants) String() string {
 	switch e {
 	case K16BE555PixelFormat:
 		return "K16BE555PixelFormat"
@@ -2387,8 +2387,8 @@ func (e K1MonochromePixelFormat) String() string {
 		return "K16LE565PixelFormat"
 	case K1IndexedGrayPixelFormat:
 		return "K1IndexedGrayPixelFormat"
-	case K1MonochromePixelFormatValue:
-		return "K1MonochromePixelFormatValue"
+	case K1MonochromePixelFormat:
+		return "K1MonochromePixelFormat"
 	case K24BGRPixelFormat:
 		return "K24BGRPixelFormat"
 	case K24RGBPixelFormat:
@@ -2430,28 +2430,28 @@ func (e K1MonochromePixelFormat) String() string {
 	case KYVYU422PixelFormat:
 		return "KYVYU422PixelFormat"
 	default:
-		return fmt.Sprintf("K1MonochromePixelFormat(%d)", e)
+		return fmt.Sprintf("K1MonochromePixelFormatConstants(%d)", e)
 	}
 }
 
-type KATSCubicCurveType uint32
+type KATSCubicCurveTypeConstants uint32
 
 const (
-	KATSCubicCurveTypeValue KATSCubicCurveType = 0x1
-	KATSOtherCurveType      KATSCubicCurveType = 0x3
-	KATSQuadCurveType       KATSCubicCurveType = 0x2
+	KATSCubicCurveType KATSCubicCurveTypeConstants = 0x1
+	KATSOtherCurveType KATSCubicCurveTypeConstants = 0x3
+	KATSQuadCurveType  KATSCubicCurveTypeConstants = 0x2
 )
 
-func (e KATSCubicCurveType) String() string {
+func (e KATSCubicCurveTypeConstants) String() string {
 	switch e {
-	case KATSCubicCurveTypeValue:
-		return "KATSCubicCurveTypeValue"
+	case KATSCubicCurveType:
+		return "KATSCubicCurveType"
 	case KATSOtherCurveType:
 		return "KATSOtherCurveType"
 	case KATSQuadCurveType:
 		return "KATSQuadCurveType"
 	default:
-		return fmt.Sprintf("KATSCubicCurveType(%d)", e)
+		return fmt.Sprintf("KATSCubicCurveTypeConstants(%d)", e)
 	}
 }
 
@@ -2582,21 +2582,21 @@ func (e KATSFontFormat) String() string {
 	}
 }
 
-type KATSGenerationUnspecified uint32
+type KATSGenerationUnspecifiedConstants uint32
 
 const (
-	KATSFontContainerRefUnspecified KATSGenerationUnspecified = 0
-	KATSFontFamilyRefUnspecified    KATSGenerationUnspecified = 0
-	KATSFontRefUnspecified          KATSGenerationUnspecified = 0
-	KATSGenerationUnspecifiedValue  KATSGenerationUnspecified = 0
+	KATSFontContainerRefUnspecified KATSGenerationUnspecifiedConstants = 0
+	KATSFontFamilyRefUnspecified    KATSGenerationUnspecifiedConstants = 0
+	KATSFontRefUnspecified          KATSGenerationUnspecifiedConstants = 0
+	KATSGenerationUnspecified       KATSGenerationUnspecifiedConstants = 0
 )
 
-func (e KATSGenerationUnspecified) String() string {
+func (e KATSGenerationUnspecifiedConstants) String() string {
 	switch e {
 	case KATSFontContainerRefUnspecified:
 		return "KATSFontContainerRefUnspecified"
 	default:
-		return fmt.Sprintf("KATSGenerationUnspecified(%d)", e)
+		return fmt.Sprintf("KATSGenerationUnspecifiedConstants(%d)", e)
 	}
 }
 
@@ -2636,40 +2636,40 @@ func (e KATSGlyphInfo) String() string {
 	}
 }
 
-type KATSItalicQDSkew uint32
+type KATSItalicQDSkewConstants uint32
 
 const (
-	KATSBoldQDStretch     KATSItalicQDSkew = 98304
-	KATSItalicQDSkewValue KATSItalicQDSkew = 16384
-	KATSRadiansFactor     KATSItalicQDSkew = 1144
+	KATSBoldQDStretch KATSItalicQDSkewConstants = 98304
+	KATSItalicQDSkew  KATSItalicQDSkewConstants = 16384
+	KATSRadiansFactor KATSItalicQDSkewConstants = 1144
 )
 
-func (e KATSItalicQDSkew) String() string {
+func (e KATSItalicQDSkewConstants) String() string {
 	switch e {
 	case KATSBoldQDStretch:
 		return "KATSBoldQDStretch"
-	case KATSItalicQDSkewValue:
-		return "KATSItalicQDSkewValue"
+	case KATSItalicQDSkew:
+		return "KATSItalicQDSkew"
 	case KATSRadiansFactor:
 		return "KATSRadiansFactor"
 	default:
-		return fmt.Sprintf("KATSItalicQDSkew(%d)", e)
+		return fmt.Sprintf("KATSItalicQDSkewConstants(%d)", e)
 	}
 }
 
-type KATSIterationCompleted int32
+type KATSIterationCompletedConstants int32
 
 const (
-	KATSInvalidFontAccess          KATSIterationCompleted = -982
-	KATSInvalidFontContainerAccess KATSIterationCompleted = -985
-	KATSInvalidFontFamilyAccess    KATSIterationCompleted = -981
-	KATSInvalidFontTableAccess     KATSIterationCompleted = -984
-	KATSInvalidGlyphAccess         KATSIterationCompleted = -986
-	KATSIterationCompletedValue    KATSIterationCompleted = -980
-	KATSIterationScopeModified     KATSIterationCompleted = -983
+	KATSInvalidFontAccess          KATSIterationCompletedConstants = -982
+	KATSInvalidFontContainerAccess KATSIterationCompletedConstants = -985
+	KATSInvalidFontFamilyAccess    KATSIterationCompletedConstants = -981
+	KATSInvalidFontTableAccess     KATSIterationCompletedConstants = -984
+	KATSInvalidGlyphAccess         KATSIterationCompletedConstants = -986
+	KATSIterationCompleted         KATSIterationCompletedConstants = -980
+	KATSIterationScopeModified     KATSIterationCompletedConstants = -983
 )
 
-func (e KATSIterationCompleted) String() string {
+func (e KATSIterationCompletedConstants) String() string {
 	switch e {
 	case KATSInvalidFontAccess:
 		return "KATSInvalidFontAccess"
@@ -2681,12 +2681,12 @@ func (e KATSIterationCompleted) String() string {
 		return "KATSInvalidFontTableAccess"
 	case KATSInvalidGlyphAccess:
 		return "KATSInvalidGlyphAccess"
-	case KATSIterationCompletedValue:
-		return "KATSIterationCompletedValue"
+	case KATSIterationCompleted:
+		return "KATSIterationCompleted"
 	case KATSIterationScopeModified:
 		return "KATSIterationScopeModified"
 	default:
-		return fmt.Sprintf("KATSIterationCompleted(%d)", e)
+		return fmt.Sprintf("KATSIterationCompletedConstants(%d)", e)
 	}
 }
 
@@ -2780,19 +2780,19 @@ func (e KATSLine) String() string {
 	}
 }
 
-type KATSOptionFlagsActivateDisabled uint32
+type KATSOptionFlagsActivateDisabledConstants uint32
 
 const (
-	KATSOptionFlagsActivateDisabledValue KATSOptionFlagsActivateDisabled = 32
-	KATSOptionFlagsDoNotNotify           KATSOptionFlagsActivateDisabled = 128
-	KATSOptionFlagsProcessSubdirectories KATSOptionFlagsActivateDisabled = 64
-	KATSOptionFlagsRecordPersistently    KATSOptionFlagsActivateDisabled = 262144
+	KATSOptionFlagsActivateDisabled      KATSOptionFlagsActivateDisabledConstants = 32
+	KATSOptionFlagsDoNotNotify           KATSOptionFlagsActivateDisabledConstants = 128
+	KATSOptionFlagsProcessSubdirectories KATSOptionFlagsActivateDisabledConstants = 64
+	KATSOptionFlagsRecordPersistently    KATSOptionFlagsActivateDisabledConstants = 262144
 )
 
-func (e KATSOptionFlagsActivateDisabled) String() string {
+func (e KATSOptionFlagsActivateDisabledConstants) String() string {
 	switch e {
-	case KATSOptionFlagsActivateDisabledValue:
-		return "KATSOptionFlagsActivateDisabledValue"
+	case KATSOptionFlagsActivateDisabled:
+		return "KATSOptionFlagsActivateDisabled"
 	case KATSOptionFlagsDoNotNotify:
 		return "KATSOptionFlagsDoNotNotify"
 	case KATSOptionFlagsProcessSubdirectories:
@@ -2800,26 +2800,26 @@ func (e KATSOptionFlagsActivateDisabled) String() string {
 	case KATSOptionFlagsRecordPersistently:
 		return "KATSOptionFlagsRecordPersistently"
 	default:
-		return fmt.Sprintf("KATSOptionFlagsActivateDisabled(%d)", e)
+		return fmt.Sprintf("KATSOptionFlagsActivateDisabledConstants(%d)", e)
 	}
 }
 
-type KATSOptionFlagsDefault uint32
+type KATSOptionFlagsDefaultConstants uint32
 
 const (
-	KATSOptionFlagsComposeFontPostScriptName KATSOptionFlagsDefault = 1
-	KATSOptionFlagsDefaultValue              KATSOptionFlagsDefault = 0
-	KATSOptionFlagsUseDataFork               KATSOptionFlagsDefault = 768
-	KATSOptionFlagsUseDataForkAsResourceFork KATSOptionFlagsDefault = 256
-	KATSOptionFlagsUseResourceFork           KATSOptionFlagsDefault = 512
+	KATSOptionFlagsComposeFontPostScriptName KATSOptionFlagsDefaultConstants = 1
+	KATSOptionFlagsDefault                   KATSOptionFlagsDefaultConstants = 0
+	KATSOptionFlagsUseDataFork               KATSOptionFlagsDefaultConstants = 768
+	KATSOptionFlagsUseDataForkAsResourceFork KATSOptionFlagsDefaultConstants = 256
+	KATSOptionFlagsUseResourceFork           KATSOptionFlagsDefaultConstants = 512
 )
 
-func (e KATSOptionFlagsDefault) String() string {
+func (e KATSOptionFlagsDefaultConstants) String() string {
 	switch e {
 	case KATSOptionFlagsComposeFontPostScriptName:
 		return "KATSOptionFlagsComposeFontPostScriptName"
-	case KATSOptionFlagsDefaultValue:
-		return "KATSOptionFlagsDefaultValue"
+	case KATSOptionFlagsDefault:
+		return "KATSOptionFlagsDefault"
 	case KATSOptionFlagsUseDataFork:
 		return "KATSOptionFlagsUseDataFork"
 	case KATSOptionFlagsUseDataForkAsResourceFork:
@@ -2827,29 +2827,29 @@ func (e KATSOptionFlagsDefault) String() string {
 	case KATSOptionFlagsUseResourceFork:
 		return "KATSOptionFlagsUseResourceFork"
 	default:
-		return fmt.Sprintf("KATSOptionFlagsDefault(%d)", e)
+		return fmt.Sprintf("KATSOptionFlagsDefaultConstants(%d)", e)
 	}
 }
 
-type KATSOptionFlagsIterateByPrecedenceMask uint32
+type KATSOptionFlagsIterateByPrecedenceMaskConstants uint32
 
 const (
-	KATSOptionFlagsDefaultScope                 KATSOptionFlagsIterateByPrecedenceMask = 0
-	KATSOptionFlagsIncludeDisabledMask          KATSOptionFlagsIterateByPrecedenceMask = 128
-	KATSOptionFlagsIterateByPrecedenceMaskValue KATSOptionFlagsIterateByPrecedenceMask = 32
-	KATSOptionFlagsIterationScopeMask           KATSOptionFlagsIterateByPrecedenceMask = 28672
-	KATSOptionFlagsRestrictedScope              KATSOptionFlagsIterateByPrecedenceMask = 8192
-	KATSOptionFlagsUnRestrictedScope            KATSOptionFlagsIterateByPrecedenceMask = 4096
+	KATSOptionFlagsDefaultScope            KATSOptionFlagsIterateByPrecedenceMaskConstants = 0
+	KATSOptionFlagsIncludeDisabledMask     KATSOptionFlagsIterateByPrecedenceMaskConstants = 128
+	KATSOptionFlagsIterateByPrecedenceMask KATSOptionFlagsIterateByPrecedenceMaskConstants = 32
+	KATSOptionFlagsIterationScopeMask      KATSOptionFlagsIterateByPrecedenceMaskConstants = 28672
+	KATSOptionFlagsRestrictedScope         KATSOptionFlagsIterateByPrecedenceMaskConstants = 8192
+	KATSOptionFlagsUnRestrictedScope       KATSOptionFlagsIterateByPrecedenceMaskConstants = 4096
 )
 
-func (e KATSOptionFlagsIterateByPrecedenceMask) String() string {
+func (e KATSOptionFlagsIterateByPrecedenceMaskConstants) String() string {
 	switch e {
 	case KATSOptionFlagsDefaultScope:
 		return "KATSOptionFlagsDefaultScope"
 	case KATSOptionFlagsIncludeDisabledMask:
 		return "KATSOptionFlagsIncludeDisabledMask"
-	case KATSOptionFlagsIterateByPrecedenceMaskValue:
-		return "KATSOptionFlagsIterateByPrecedenceMaskValue"
+	case KATSOptionFlagsIterateByPrecedenceMask:
+		return "KATSOptionFlagsIterateByPrecedenceMask"
 	case KATSOptionFlagsIterationScopeMask:
 		return "KATSOptionFlagsIterationScopeMask"
 	case KATSOptionFlagsRestrictedScope:
@@ -2857,7 +2857,7 @@ func (e KATSOptionFlagsIterateByPrecedenceMask) String() string {
 	case KATSOptionFlagsUnRestrictedScope:
 		return "KATSOptionFlagsUnRestrictedScope"
 	default:
-		return fmt.Sprintf("KATSOptionFlagsIterateByPrecedenceMask(%d)", e)
+		return fmt.Sprintf("KATSOptionFlagsIterateByPrecedenceMaskConstants(%d)", e)
 	}
 }
 
@@ -2947,19 +2947,19 @@ func (e KATSUDataStreamUnicodeStyled) String() string {
 	}
 }
 
-type KATSUDefaultFontFallbacks uint32
+type KATSUDefaultFontFallbacksConstants uint32
 
 const (
-	KATSUDefaultFontFallbacksValue    KATSUDefaultFontFallbacks = 0
-	KATSULastResortOnlyFallback       KATSUDefaultFontFallbacks = 1
-	KATSUSequentialFallbacksExclusive KATSUDefaultFontFallbacks = 3
-	KATSUSequentialFallbacksPreferred KATSUDefaultFontFallbacks = 2
+	KATSUDefaultFontFallbacks         KATSUDefaultFontFallbacksConstants = 0
+	KATSULastResortOnlyFallback       KATSUDefaultFontFallbacksConstants = 1
+	KATSUSequentialFallbacksExclusive KATSUDefaultFontFallbacksConstants = 3
+	KATSUSequentialFallbacksPreferred KATSUDefaultFontFallbacksConstants = 2
 )
 
-func (e KATSUDefaultFontFallbacks) String() string {
+func (e KATSUDefaultFontFallbacksConstants) String() string {
 	switch e {
-	case KATSUDefaultFontFallbacksValue:
-		return "KATSUDefaultFontFallbacksValue"
+	case KATSUDefaultFontFallbacks:
+		return "KATSUDefaultFontFallbacks"
 	case KATSULastResortOnlyFallback:
 		return "KATSULastResortOnlyFallback"
 	case KATSUSequentialFallbacksExclusive:
@@ -2967,7 +2967,7 @@ func (e KATSUDefaultFontFallbacks) String() string {
 	case KATSUSequentialFallbacksPreferred:
 		return "KATSUSequentialFallbacksPreferred"
 	default:
-		return fmt.Sprintf("KATSUDefaultFontFallbacks(%d)", e)
+		return fmt.Sprintf("KATSUDefaultFontFallbacksConstants(%d)", e)
 	}
 }
 
@@ -3017,25 +3017,25 @@ func (e KATSUFlattenOptionNoOptions) String() string {
 	}
 }
 
-type KATSUFromTextBeginning uint32
+type KATSUFromTextBeginningConstants uint32
 
 const (
-	KATSUFromFollowingLayout    KATSUFromTextBeginning = 0xfffffffd
-	KATSUFromPreviousLayout     KATSUFromTextBeginning = 0xfffffffe
-	KATSUFromTextBeginningValue KATSUFromTextBeginning = 0xffffffff
-	KATSUToTextEnd              KATSUFromTextBeginning = 0xffffffff
+	KATSUFromFollowingLayout KATSUFromTextBeginningConstants = 0xfffffffd
+	KATSUFromPreviousLayout  KATSUFromTextBeginningConstants = 0xfffffffe
+	KATSUFromTextBeginning   KATSUFromTextBeginningConstants = 0xffffffff
+	KATSUToTextEnd           KATSUFromTextBeginningConstants = 0xffffffff
 )
 
-func (e KATSUFromTextBeginning) String() string {
+func (e KATSUFromTextBeginningConstants) String() string {
 	switch e {
 	case KATSUFromFollowingLayout:
 		return "KATSUFromFollowingLayout"
 	case KATSUFromPreviousLayout:
 		return "KATSUFromPreviousLayout"
-	case KATSUFromTextBeginningValue:
-		return "KATSUFromTextBeginningValue"
+	case KATSUFromTextBeginning:
+		return "KATSUFromTextBeginning"
 	default:
-		return fmt.Sprintf("KATSUFromTextBeginning(%d)", e)
+		return fmt.Sprintf("KATSUFromTextBeginningConstants(%d)", e)
 	}
 }
 
@@ -3108,122 +3108,122 @@ func (e KATSULayoutOperationCallbackStatus) String() string {
 	}
 }
 
-type KATSULeftTab uint32
+type KATSULeftTabConstants uint32
 
 const (
-	KATSUCenterTab      KATSULeftTab = 1
-	KATSUDecimalTab     KATSULeftTab = 3
-	KATSULeftTabValue   KATSULeftTab = 0
-	KATSUNumberTabTypes KATSULeftTab = 4
-	KATSURightTab       KATSULeftTab = 2
+	KATSUCenterTab      KATSULeftTabConstants = 1
+	KATSUDecimalTab     KATSULeftTabConstants = 3
+	KATSULeftTab        KATSULeftTabConstants = 0
+	KATSUNumberTabTypes KATSULeftTabConstants = 4
+	KATSURightTab       KATSULeftTabConstants = 2
 )
 
-func (e KATSULeftTab) String() string {
+func (e KATSULeftTabConstants) String() string {
 	switch e {
 	case KATSUCenterTab:
 		return "KATSUCenterTab"
 	case KATSUDecimalTab:
 		return "KATSUDecimalTab"
-	case KATSULeftTabValue:
-		return "KATSULeftTabValue"
+	case KATSULeftTab:
+		return "KATSULeftTab"
 	case KATSUNumberTabTypes:
 		return "KATSUNumberTabTypes"
 	case KATSURightTab:
 		return "KATSURightTab"
 	default:
-		return fmt.Sprintf("KATSULeftTab(%d)", e)
+		return fmt.Sprintf("KATSULeftTabConstants(%d)", e)
 	}
 }
 
-type KATSULeftToRightBaseDirection uint32
+type KATSULeftToRightBaseDirectionConstants uint32
 
 const (
-	KATSULeftToRightBaseDirectionValue KATSULeftToRightBaseDirection = 0
-	KATSURightToLeftBaseDirection      KATSULeftToRightBaseDirection = 1
+	KATSULeftToRightBaseDirection KATSULeftToRightBaseDirectionConstants = 0
+	KATSURightToLeftBaseDirection KATSULeftToRightBaseDirectionConstants = 1
 )
 
-func (e KATSULeftToRightBaseDirection) String() string {
+func (e KATSULeftToRightBaseDirectionConstants) String() string {
 	switch e {
-	case KATSULeftToRightBaseDirectionValue:
-		return "KATSULeftToRightBaseDirectionValue"
+	case KATSULeftToRightBaseDirection:
+		return "KATSULeftToRightBaseDirection"
 	case KATSURightToLeftBaseDirection:
 		return "KATSURightToLeftBaseDirection"
 	default:
-		return fmt.Sprintf("KATSULeftToRightBaseDirection(%d)", e)
+		return fmt.Sprintf("KATSULeftToRightBaseDirectionConstants(%d)", e)
 	}
 }
 
-type KATSULineWidthTag uint32
+type KATSULineWidthTagConstants uint32
 
 const (
-	KATSUAfterWithStreamShiftTag          KATSULineWidthTag = 268
-	KATSUAscentTag                        KATSULineWidthTag = 284
-	KATSUBaselineClassTag                 KATSULineWidthTag = 274
-	KATSUBeforeWithStreamShiftTag         KATSULineWidthTag = 267
-	KATSUCGContextTag                     KATSULineWidthTag = 32767
-	KATSUColorTag                         KATSULineWidthTag = 263
-	KATSUCrossStreamShiftTag              KATSULineWidthTag = 269
-	KATSUDecompositionFactorTag           KATSULineWidthTag = 273
-	KATSUDescentTag                       KATSULineWidthTag = 285
-	KATSUFontMatrixTag                    KATSULineWidthTag = 289
-	KATSUFontTag                          KATSULineWidthTag = 261
-	KATSUForceHangingTag                  KATSULineWidthTag = 280
-	KATSUGlyphSelectorTag                 KATSULineWidthTag = 287
-	KATSUHangingInhibitFactorTag          KATSULineWidthTag = 271
-	KATSUImposeWidthTag                   KATSULineWidthTag = 266
-	KATSUKerningInhibitFactorTag          KATSULineWidthTag = 272
-	KATSULangRegionTag                    KATSULineWidthTag = 264
-	KATSULanguageTag                      KATSULineWidthTag = 264
-	KATSULayoutOperationOverrideTag       KATSULineWidthTag = 15
-	KATSULeadingTag                       KATSULineWidthTag = 286
-	KATSULineAscentTag                    KATSULineWidthTag = 8
-	KATSULineBaselineValuesTag            KATSULineWidthTag = 6
-	KATSULineDecimalTabCharacterTag       KATSULineWidthTag = 14
-	KATSULineDescentTag                   KATSULineWidthTag = 9
-	KATSULineDirectionTag                 KATSULineWidthTag = 3
-	KATSULineFlushFactorTag               KATSULineWidthTag = 5
-	KATSULineFontFallbacksTag             KATSULineWidthTag = 13
-	KATSULineHighlightCGColorTag          KATSULineWidthTag = 17
-	KATSULineJustificationFactorTag       KATSULineWidthTag = 4
-	KATSULineLangRegionTag                KATSULineWidthTag = 10
-	KATSULineLanguageTag                  KATSULineWidthTag = 10
-	KATSULineLayoutOptionsTag             KATSULineWidthTag = 7
-	KATSULineRotationTag                  KATSULineWidthTag = 2
-	KATSULineTextLocatorTag               KATSULineWidthTag = 11
-	KATSULineTruncationTag                KATSULineWidthTag = 12
-	KATSULineWidthTagValue                KATSULineWidthTag = 1
-	KATSUMaxATSUITagValue                 KATSULineWidthTag = 65535
-	KATSUMaxLineTag                       KATSULineWidthTag = 18
-	KATSUMaxStyleTag                      KATSULineWidthTag = 299
-	KATSUNoCaretAngleTag                  KATSULineWidthTag = 277
-	KATSUNoLigatureSplitTag               KATSULineWidthTag = 276
-	KATSUNoOpticalAlignmentTag            KATSULineWidthTag = 279
-	KATSUNoSpecialJustificationTag        KATSULineWidthTag = 281
-	KATSUPriorityJustOverrideTag          KATSULineWidthTag = 275
-	KATSUQDBoldfaceTag                    KATSULineWidthTag = 256
-	KATSUQDCondensedTag                   KATSULineWidthTag = 259
-	KATSUQDExtendedTag                    KATSULineWidthTag = 260
-	KATSUQDItalicTag                      KATSULineWidthTag = 257
-	KATSUQDUnderlineTag                   KATSULineWidthTag = 258
-	KATSURGBAlphaColorTag                 KATSULineWidthTag = 288
-	KATSUSizeTag                          KATSULineWidthTag = 262
-	KATSUStyleDropShadowBlurOptionTag     KATSULineWidthTag = 296
-	KATSUStyleDropShadowColorOptionTag    KATSULineWidthTag = 298
-	KATSUStyleDropShadowOffsetOptionTag   KATSULineWidthTag = 297
-	KATSUStyleDropShadowTag               KATSULineWidthTag = 295
-	KATSUStyleRenderingOptionsTag         KATSULineWidthTag = 283
-	KATSUStyleStrikeThroughColorOptionTag KATSULineWidthTag = 294
-	KATSUStyleStrikeThroughCountOptionTag KATSULineWidthTag = 293
-	KATSUStyleStrikeThroughTag            KATSULineWidthTag = 292
-	KATSUStyleTextLocatorTag              KATSULineWidthTag = 282
-	KATSUStyleUnderlineColorOptionTag     KATSULineWidthTag = 291
-	KATSUStyleUnderlineCountOptionTag     KATSULineWidthTag = 290
-	KATSUSuppressCrossKerningTag          KATSULineWidthTag = 278
-	KATSUTrackingTag                      KATSULineWidthTag = 270
-	KATSUVerticalCharacterTag             KATSULineWidthTag = 265
+	KATSUAfterWithStreamShiftTag          KATSULineWidthTagConstants = 268
+	KATSUAscentTag                        KATSULineWidthTagConstants = 284
+	KATSUBaselineClassTag                 KATSULineWidthTagConstants = 274
+	KATSUBeforeWithStreamShiftTag         KATSULineWidthTagConstants = 267
+	KATSUCGContextTag                     KATSULineWidthTagConstants = 32767
+	KATSUColorTag                         KATSULineWidthTagConstants = 263
+	KATSUCrossStreamShiftTag              KATSULineWidthTagConstants = 269
+	KATSUDecompositionFactorTag           KATSULineWidthTagConstants = 273
+	KATSUDescentTag                       KATSULineWidthTagConstants = 285
+	KATSUFontMatrixTag                    KATSULineWidthTagConstants = 289
+	KATSUFontTag                          KATSULineWidthTagConstants = 261
+	KATSUForceHangingTag                  KATSULineWidthTagConstants = 280
+	KATSUGlyphSelectorTag                 KATSULineWidthTagConstants = 287
+	KATSUHangingInhibitFactorTag          KATSULineWidthTagConstants = 271
+	KATSUImposeWidthTag                   KATSULineWidthTagConstants = 266
+	KATSUKerningInhibitFactorTag          KATSULineWidthTagConstants = 272
+	KATSULangRegionTag                    KATSULineWidthTagConstants = 264
+	KATSULanguageTag                      KATSULineWidthTagConstants = 264
+	KATSULayoutOperationOverrideTag       KATSULineWidthTagConstants = 15
+	KATSULeadingTag                       KATSULineWidthTagConstants = 286
+	KATSULineAscentTag                    KATSULineWidthTagConstants = 8
+	KATSULineBaselineValuesTag            KATSULineWidthTagConstants = 6
+	KATSULineDecimalTabCharacterTag       KATSULineWidthTagConstants = 14
+	KATSULineDescentTag                   KATSULineWidthTagConstants = 9
+	KATSULineDirectionTag                 KATSULineWidthTagConstants = 3
+	KATSULineFlushFactorTag               KATSULineWidthTagConstants = 5
+	KATSULineFontFallbacksTag             KATSULineWidthTagConstants = 13
+	KATSULineHighlightCGColorTag          KATSULineWidthTagConstants = 17
+	KATSULineJustificationFactorTag       KATSULineWidthTagConstants = 4
+	KATSULineLangRegionTag                KATSULineWidthTagConstants = 10
+	KATSULineLanguageTag                  KATSULineWidthTagConstants = 10
+	KATSULineLayoutOptionsTag             KATSULineWidthTagConstants = 7
+	KATSULineRotationTag                  KATSULineWidthTagConstants = 2
+	KATSULineTextLocatorTag               KATSULineWidthTagConstants = 11
+	KATSULineTruncationTag                KATSULineWidthTagConstants = 12
+	KATSULineWidthTag                     KATSULineWidthTagConstants = 1
+	KATSUMaxATSUITagValue                 KATSULineWidthTagConstants = 65535
+	KATSUMaxLineTag                       KATSULineWidthTagConstants = 18
+	KATSUMaxStyleTag                      KATSULineWidthTagConstants = 299
+	KATSUNoCaretAngleTag                  KATSULineWidthTagConstants = 277
+	KATSUNoLigatureSplitTag               KATSULineWidthTagConstants = 276
+	KATSUNoOpticalAlignmentTag            KATSULineWidthTagConstants = 279
+	KATSUNoSpecialJustificationTag        KATSULineWidthTagConstants = 281
+	KATSUPriorityJustOverrideTag          KATSULineWidthTagConstants = 275
+	KATSUQDBoldfaceTag                    KATSULineWidthTagConstants = 256
+	KATSUQDCondensedTag                   KATSULineWidthTagConstants = 259
+	KATSUQDExtendedTag                    KATSULineWidthTagConstants = 260
+	KATSUQDItalicTag                      KATSULineWidthTagConstants = 257
+	KATSUQDUnderlineTag                   KATSULineWidthTagConstants = 258
+	KATSURGBAlphaColorTag                 KATSULineWidthTagConstants = 288
+	KATSUSizeTag                          KATSULineWidthTagConstants = 262
+	KATSUStyleDropShadowBlurOptionTag     KATSULineWidthTagConstants = 296
+	KATSUStyleDropShadowColorOptionTag    KATSULineWidthTagConstants = 298
+	KATSUStyleDropShadowOffsetOptionTag   KATSULineWidthTagConstants = 297
+	KATSUStyleDropShadowTag               KATSULineWidthTagConstants = 295
+	KATSUStyleRenderingOptionsTag         KATSULineWidthTagConstants = 283
+	KATSUStyleStrikeThroughColorOptionTag KATSULineWidthTagConstants = 294
+	KATSUStyleStrikeThroughCountOptionTag KATSULineWidthTagConstants = 293
+	KATSUStyleStrikeThroughTag            KATSULineWidthTagConstants = 292
+	KATSUStyleTextLocatorTag              KATSULineWidthTagConstants = 282
+	KATSUStyleUnderlineColorOptionTag     KATSULineWidthTagConstants = 291
+	KATSUStyleUnderlineCountOptionTag     KATSULineWidthTagConstants = 290
+	KATSUSuppressCrossKerningTag          KATSULineWidthTagConstants = 278
+	KATSUTrackingTag                      KATSULineWidthTagConstants = 270
+	KATSUVerticalCharacterTag             KATSULineWidthTagConstants = 265
 )
 
-func (e KATSULineWidthTag) String() string {
+func (e KATSULineWidthTagConstants) String() string {
 	switch e {
 	case KATSUAfterWithStreamShiftTag:
 		return "KATSUAfterWithStreamShiftTag"
@@ -3291,8 +3291,8 @@ func (e KATSULineWidthTag) String() string {
 		return "KATSULineTextLocatorTag"
 	case KATSULineTruncationTag:
 		return "KATSULineTruncationTag"
-	case KATSULineWidthTagValue:
-		return "KATSULineWidthTagValue"
+	case KATSULineWidthTag:
+		return "KATSULineWidthTag"
 	case KATSUMaxATSUITagValue:
 		return "KATSUMaxATSUITagValue"
 	case KATSUMaxLineTag:
@@ -3352,7 +3352,7 @@ func (e KATSULineWidthTag) String() string {
 	case KATSUVerticalCharacterTag:
 		return "KATSUVerticalCharacterTag"
 	default:
-		return fmt.Sprintf("KATSULineWidthTag(%d)", e)
+		return fmt.Sprintf("KATSULineWidthTagConstants(%d)", e)
 	}
 }
 
@@ -3389,34 +3389,34 @@ func (e KATSUStrongly) String() string {
 	}
 }
 
-type KATSUStyleSingleLineCount uint32
+type KATSUStyleSingleLineCountConstants uint32
 
 const (
-	KATSUStyleDoubleLineCount      KATSUStyleSingleLineCount = 2
-	KATSUStyleSingleLineCountValue KATSUStyleSingleLineCount = 1
+	KATSUStyleDoubleLineCount KATSUStyleSingleLineCountConstants = 2
+	KATSUStyleSingleLineCount KATSUStyleSingleLineCountConstants = 1
 )
 
-func (e KATSUStyleSingleLineCount) String() string {
+func (e KATSUStyleSingleLineCountConstants) String() string {
 	switch e {
 	case KATSUStyleDoubleLineCount:
 		return "KATSUStyleDoubleLineCount"
-	case KATSUStyleSingleLineCountValue:
-		return "KATSUStyleSingleLineCountValue"
+	case KATSUStyleSingleLineCount:
+		return "KATSUStyleSingleLineCount"
 	default:
-		return fmt.Sprintf("KATSUStyleSingleLineCount(%d)", e)
+		return fmt.Sprintf("KATSUStyleSingleLineCountConstants(%d)", e)
 	}
 }
 
-type KATSUStyleUnequal uint32
+type KATSUStyleUnequalConstants uint32
 
 const (
-	KATSUStyleContainedBy  KATSUStyleUnequal = 3
-	KATSUStyleContains     KATSUStyleUnequal = 1
-	KATSUStyleEquals       KATSUStyleUnequal = 2
-	KATSUStyleUnequalValue KATSUStyleUnequal = 0
+	KATSUStyleContainedBy KATSUStyleUnequalConstants = 3
+	KATSUStyleContains    KATSUStyleUnequalConstants = 1
+	KATSUStyleEquals      KATSUStyleUnequalConstants = 2
+	KATSUStyleUnequal     KATSUStyleUnequalConstants = 0
 )
 
-func (e KATSUStyleUnequal) String() string {
+func (e KATSUStyleUnequalConstants) String() string {
 	switch e {
 	case KATSUStyleContainedBy:
 		return "KATSUStyleContainedBy"
@@ -3424,25 +3424,25 @@ func (e KATSUStyleUnequal) String() string {
 		return "KATSUStyleContains"
 	case KATSUStyleEquals:
 		return "KATSUStyleEquals"
-	case KATSUStyleUnequalValue:
-		return "KATSUStyleUnequalValue"
+	case KATSUStyleUnequal:
+		return "KATSUStyleUnequal"
 	default:
-		return fmt.Sprintf("KATSUStyleUnequal(%d)", e)
+		return fmt.Sprintf("KATSUStyleUnequalConstants(%d)", e)
 	}
 }
 
-type KATSUTruncateNone uint32
+type KATSUTruncateNoneConstants uint32
 
 const (
-	KATSUTruncFeatNoSquishing      KATSUTruncateNone = 0x8
-	KATSUTruncateEnd               KATSUTruncateNone = 2
-	KATSUTruncateMiddle            KATSUTruncateNone = 3
-	KATSUTruncateNoneValue         KATSUTruncateNone = 0
-	KATSUTruncateSpecificationMask KATSUTruncateNone = 0x7
-	KATSUTruncateStart             KATSUTruncateNone = 1
+	KATSUTruncFeatNoSquishing      KATSUTruncateNoneConstants = 0x8
+	KATSUTruncateEnd               KATSUTruncateNoneConstants = 2
+	KATSUTruncateMiddle            KATSUTruncateNoneConstants = 3
+	KATSUTruncateNone              KATSUTruncateNoneConstants = 0
+	KATSUTruncateSpecificationMask KATSUTruncateNoneConstants = 0x7
+	KATSUTruncateStart             KATSUTruncateNoneConstants = 1
 )
 
-func (e KATSUTruncateNone) String() string {
+func (e KATSUTruncateNoneConstants) String() string {
 	switch e {
 	case KATSUTruncFeatNoSquishing:
 		return "KATSUTruncFeatNoSquishing"
@@ -3450,14 +3450,14 @@ func (e KATSUTruncateNone) String() string {
 		return "KATSUTruncateEnd"
 	case KATSUTruncateMiddle:
 		return "KATSUTruncateMiddle"
-	case KATSUTruncateNoneValue:
-		return "KATSUTruncateNoneValue"
+	case KATSUTruncateNone:
+		return "KATSUTruncateNone"
 	case KATSUTruncateSpecificationMask:
 		return "KATSUTruncateSpecificationMask"
 	case KATSUTruncateStart:
 		return "KATSUTruncateStart"
 	default:
-		return fmt.Sprintf("KATSUTruncateNone(%d)", e)
+		return fmt.Sprintf("KATSUTruncateNoneConstants(%d)", e)
 	}
 }
 
@@ -3476,19 +3476,19 @@ func (e KATSUUnFlattenOptionNoOptions) String() string {
 	}
 }
 
-type KATSUUseGrafPortPenLoc uint32
+type KATSUUseGrafPortPenLocConstants uint32
 
 const (
-	KATSUClearAll               KATSUUseGrafPortPenLoc = 0xffffffff
-	KATSUUseGrafPortPenLocValue KATSUUseGrafPortPenLoc = 0xffffffff
+	KATSUClearAll          KATSUUseGrafPortPenLocConstants = 0xffffffff
+	KATSUUseGrafPortPenLoc KATSUUseGrafPortPenLocConstants = 0xffffffff
 )
 
-func (e KATSUUseGrafPortPenLoc) String() string {
+func (e KATSUUseGrafPortPenLocConstants) String() string {
 	switch e {
 	case KATSUClearAll:
 		return "KATSUClearAll"
 	default:
-		return fmt.Sprintf("KATSUUseGrafPortPenLoc(%d)", e)
+		return fmt.Sprintf("KATSUUseGrafPortPenLocConstants(%d)", e)
 	}
 }
 
@@ -3531,22 +3531,22 @@ func (e KATSUse) String() string {
 	}
 }
 
-type KATSUseGlyphAdvance int32
+type KATSUseGlyphAdvanceConstants int32
 
 const (
-	KATSNoTracking           KATSUseGlyphAdvance = -2147483648
-	KATSUseGlyphAdvanceValue KATSUseGlyphAdvance = 0x7fffffff
-	KATSUseLineHeight        KATSUseGlyphAdvance = 0x7fffffff
+	KATSNoTracking      KATSUseGlyphAdvanceConstants = -2147483648
+	KATSUseGlyphAdvance KATSUseGlyphAdvanceConstants = 0x7fffffff
+	KATSUseLineHeight   KATSUseGlyphAdvanceConstants = 0x7fffffff
 )
 
-func (e KATSUseGlyphAdvance) String() string {
+func (e KATSUseGlyphAdvanceConstants) String() string {
 	switch e {
 	case KATSNoTracking:
 		return "KATSNoTracking"
-	case KATSUseGlyphAdvanceValue:
-		return "KATSUseGlyphAdvanceValue"
+	case KATSUseGlyphAdvance:
+		return "KATSUseGlyphAdvance"
 	default:
-		return fmt.Sprintf("KATSUseGlyphAdvance(%d)", e)
+		return fmt.Sprintf("KATSUseGlyphAdvanceConstants(%d)", e)
 	}
 }
 
@@ -3610,27 +3610,27 @@ func (e KAlign) String() string {
 	}
 }
 
-type KAllPPDDomains uint32
+type KAllPPDDomainsConstants uint32
 
 const (
-	// KAllPPDDomainsValue: # Discussion
-	KAllPPDDomainsValue KAllPPDDomains = 1
+	// KAllPPDDomains: # Discussion
+	KAllPPDDomains KAllPPDDomainsConstants = 1
 	// KCUPSPPDDomain: # Discussion
-	KCUPSPPDDomain KAllPPDDomains = 6
+	KCUPSPPDDomain KAllPPDDomainsConstants = 6
 	// KLocalPPDDomain: # Discussion
-	KLocalPPDDomain KAllPPDDomains = 3
+	KLocalPPDDomain KAllPPDDomainsConstants = 3
 	// KNetworkPPDDomain: # Discussion
-	KNetworkPPDDomain KAllPPDDomains = 4
+	KNetworkPPDDomain KAllPPDDomainsConstants = 4
 	// KSystemPPDDomain: # Discussion
-	KSystemPPDDomain KAllPPDDomains = 2
+	KSystemPPDDomain KAllPPDDomainsConstants = 2
 	// KUserPPDDomain: # Discussion
-	KUserPPDDomain KAllPPDDomains = 5
+	KUserPPDDomain KAllPPDDomainsConstants = 5
 )
 
-func (e KAllPPDDomains) String() string {
+func (e KAllPPDDomainsConstants) String() string {
 	switch e {
-	case KAllPPDDomainsValue:
-		return "KAllPPDDomainsValue"
+	case KAllPPDDomains:
+		return "KAllPPDDomains"
 	case KCUPSPPDDomain:
 		return "KCUPSPPDDomain"
 	case KLocalPPDDomain:
@@ -3642,7 +3642,7 @@ func (e KAllPPDDomains) String() string {
 	case KUserPPDDomain:
 		return "KUserPPDDomain"
 	default:
-		return fmt.Sprintf("KAllPPDDomains(%d)", e)
+		return fmt.Sprintf("KAllPPDDomainsConstants(%d)", e)
 	}
 }
 
@@ -3701,19 +3701,19 @@ func (e KFMCurrentFilter) String() string {
 	}
 }
 
-type KFMFontTechnologyFilterSelector uint32
+type KFMFontTechnologyFilterSelectorConstants uint32
 
 const (
-	KFMFontCallbackFilterSelector        KFMFontTechnologyFilterSelector = 5
-	KFMFontContainerFilterSelector       KFMFontTechnologyFilterSelector = 2
-	KFMFontDirectoryFilterSelector       KFMFontTechnologyFilterSelector = 6
-	KFMFontFamilyCallbackFilterSelector  KFMFontTechnologyFilterSelector = 4
-	KFMFontFileRefFilterSelector         KFMFontTechnologyFilterSelector = 10
-	KFMFontTechnologyFilterSelectorValue KFMFontTechnologyFilterSelector = 1
-	KFMGenerationFilterSelector          KFMFontTechnologyFilterSelector = 3
+	KFMFontCallbackFilterSelector       KFMFontTechnologyFilterSelectorConstants = 5
+	KFMFontContainerFilterSelector      KFMFontTechnologyFilterSelectorConstants = 2
+	KFMFontDirectoryFilterSelector      KFMFontTechnologyFilterSelectorConstants = 6
+	KFMFontFamilyCallbackFilterSelector KFMFontTechnologyFilterSelectorConstants = 4
+	KFMFontFileRefFilterSelector        KFMFontTechnologyFilterSelectorConstants = 10
+	KFMFontTechnologyFilterSelector     KFMFontTechnologyFilterSelectorConstants = 1
+	KFMGenerationFilterSelector         KFMFontTechnologyFilterSelectorConstants = 3
 )
 
-func (e KFMFontTechnologyFilterSelector) String() string {
+func (e KFMFontTechnologyFilterSelectorConstants) String() string {
 	switch e {
 	case KFMFontCallbackFilterSelector:
 		return "KFMFontCallbackFilterSelector"
@@ -3725,30 +3725,30 @@ func (e KFMFontTechnologyFilterSelector) String() string {
 		return "KFMFontFamilyCallbackFilterSelector"
 	case KFMFontFileRefFilterSelector:
 		return "KFMFontFileRefFilterSelector"
-	case KFMFontTechnologyFilterSelectorValue:
-		return "KFMFontTechnologyFilterSelectorValue"
+	case KFMFontTechnologyFilterSelector:
+		return "KFMFontTechnologyFilterSelector"
 	case KFMGenerationFilterSelector:
 		return "KFMGenerationFilterSelector"
 	default:
-		return fmt.Sprintf("KFMFontTechnologyFilterSelector(%d)", e)
+		return fmt.Sprintf("KFMFontTechnologyFilterSelectorConstants(%d)", e)
 	}
 }
 
-type KFMTrueTypeFontTechnology uint32
+type KFMTrueTypeFontTechnologyConstants uint32
 
 const (
-	KFMPostScriptFontTechnology    KFMTrueTypeFontTechnology = 't'<<24 | 'y'<<16 | 'p'<<8 | '1' // 'typ1'
-	KFMTrueTypeFontTechnologyValue KFMTrueTypeFontTechnology = 't'<<24 | 'r'<<16 | 'u'<<8 | 'e' // 'true'
+	KFMPostScriptFontTechnology KFMTrueTypeFontTechnologyConstants = 't'<<24 | 'y'<<16 | 'p'<<8 | '1' // 'typ1'
+	KFMTrueTypeFontTechnology   KFMTrueTypeFontTechnologyConstants = 't'<<24 | 'r'<<16 | 'u'<<8 | 'e' // 'true'
 )
 
-func (e KFMTrueTypeFontTechnology) String() string {
+func (e KFMTrueTypeFontTechnologyConstants) String() string {
 	switch e {
 	case KFMPostScriptFontTechnology:
 		return "KFMPostScriptFontTechnology"
-	case KFMTrueTypeFontTechnologyValue:
-		return "KFMTrueTypeFontTechnologyValue"
+	case KFMTrueTypeFontTechnology:
+		return "KFMTrueTypeFontTechnology"
 	default:
-		return fmt.Sprintf("KFMTrueTypeFontTechnology(%d)", e)
+		return fmt.Sprintf("KFMTrueTypeFontTechnologyConstants(%d)", e)
 	}
 }
 
@@ -3832,42 +3832,42 @@ func (e KHIShapeParseFrom) String() string {
 	}
 }
 
-type KICAttrLockedBit uint32
+type KICAttrLockedBitConstants uint32
 
 const (
-	KICAttrLockedBitValue KICAttrLockedBit = 0
-	KICAttrVolatileBit    KICAttrLockedBit = 1
+	KICAttrLockedBit   KICAttrLockedBitConstants = 0
+	KICAttrVolatileBit KICAttrLockedBitConstants = 1
 )
 
-func (e KICAttrLockedBit) String() string {
+func (e KICAttrLockedBitConstants) String() string {
 	switch e {
-	case KICAttrLockedBitValue:
-		return "KICAttrLockedBitValue"
+	case KICAttrLockedBit:
+		return "KICAttrLockedBit"
 	case KICAttrVolatileBit:
 		return "KICAttrVolatileBit"
 	default:
-		return fmt.Sprintf("KICAttrLockedBit(%d)", e)
+		return fmt.Sprintf("KICAttrLockedBitConstants(%d)", e)
 	}
 }
 
-type KICAttrNoChange uint32
+type KICAttrNoChangeConstants uint32
 
 const (
-	KICAttrLockedMask    KICAttrNoChange = 0x1
-	KICAttrNoChangeValue KICAttrNoChange = 0xffffffff
-	KICAttrVolatileMask  KICAttrNoChange = 0x2
+	KICAttrLockedMask   KICAttrNoChangeConstants = 0x1
+	KICAttrNoChange     KICAttrNoChangeConstants = 0xffffffff
+	KICAttrVolatileMask KICAttrNoChangeConstants = 0x2
 )
 
-func (e KICAttrNoChange) String() string {
+func (e KICAttrNoChangeConstants) String() string {
 	switch e {
 	case KICAttrLockedMask:
 		return "KICAttrLockedMask"
-	case KICAttrNoChangeValue:
-		return "KICAttrNoChangeValue"
+	case KICAttrNoChange:
+		return "KICAttrNoChange"
 	case KICAttrVolatileMask:
 		return "KICAttrVolatileMask"
 	default:
-		return fmt.Sprintf("KICAttrNoChange(%d)", e)
+		return fmt.Sprintf("KICAttrNoChangeConstants(%d)", e)
 	}
 }
 
@@ -3899,40 +3899,40 @@ func (e KICComponentInterface) String() string {
 	}
 }
 
-type KICComponentVersion uint32
+type KICComponentVersionConstants uint32
 
 const (
-	KICComponentVersionValue KICComponentVersion = 0
-	KICNumVersion            KICComponentVersion = 1
+	KICComponentVersion KICComponentVersionConstants = 0
+	KICNumVersion       KICComponentVersionConstants = 1
 )
 
-func (e KICComponentVersion) String() string {
+func (e KICComponentVersionConstants) String() string {
 	switch e {
-	case KICComponentVersionValue:
-		return "KICComponentVersionValue"
+	case KICComponentVersion:
+		return "KICComponentVersion"
 	case KICNumVersion:
 		return "KICNumVersion"
 	default:
-		return fmt.Sprintf("KICComponentVersion(%d)", e)
+		return fmt.Sprintf("KICComponentVersionConstants(%d)", e)
 	}
 }
 
-type KICEditPreferenceEventClass uint32
+type KICEditPreferenceEventClassConstants uint32
 
 const (
-	KICEditPreferenceEvent           KICEditPreferenceEventClass = 'I'<<24 | 'C'<<16 | 'A'<<8 | 'p' // 'ICAp'
-	KICEditPreferenceEventClassValue KICEditPreferenceEventClass = 'I'<<24 | 'C'<<16 | 'A'<<8 | 'p' // 'ICAp'
-	KeyICEditPreferenceDestination   KICEditPreferenceEventClass = 'd'<<24 | 'e'<<16 | 's'<<8 | 't' // 'dest'
+	KICEditPreferenceEvent         KICEditPreferenceEventClassConstants = 'I'<<24 | 'C'<<16 | 'A'<<8 | 'p' // 'ICAp'
+	KICEditPreferenceEventClass    KICEditPreferenceEventClassConstants = 'I'<<24 | 'C'<<16 | 'A'<<8 | 'p' // 'ICAp'
+	KeyICEditPreferenceDestination KICEditPreferenceEventClassConstants = 'd'<<24 | 'e'<<16 | 's'<<8 | 't' // 'dest'
 )
 
-func (e KICEditPreferenceEventClass) String() string {
+func (e KICEditPreferenceEventClassConstants) String() string {
 	switch e {
 	case KICEditPreferenceEvent:
 		return "KICEditPreferenceEvent"
 	case KeyICEditPreferenceDestination:
 		return "KeyICEditPreferenceDestination"
 	default:
-		return fmt.Sprintf("KICEditPreferenceEventClass(%d)", e)
+		return fmt.Sprintf("KICEditPreferenceEventClassConstants(%d)", e)
 	}
 }
 
@@ -3951,37 +3951,37 @@ func (e KICFileSpecHeader) String() string {
 	}
 }
 
-type KICFileType uint32
+type KICFileTypeConstants uint32
 
 const (
-	KICCreator       KICFileType = 'I'<<24 | 'C'<<16 | 'A'<<8 | 'p' // 'ICAp'
-	KICFileTypeValue KICFileType = 'I'<<24 | 'C'<<16 | 'A'<<8 | 'p' // 'ICAp'
+	KICCreator  KICFileTypeConstants = 'I'<<24 | 'C'<<16 | 'A'<<8 | 'p' // 'ICAp'
+	KICFileType KICFileTypeConstants = 'I'<<24 | 'C'<<16 | 'A'<<8 | 'p' // 'ICAp'
 )
 
-func (e KICFileType) String() string {
+func (e KICFileTypeConstants) String() string {
 	switch e {
 	case KICCreator:
 		return "KICCreator"
 	default:
-		return fmt.Sprintf("KICFileType(%d)", e)
+		return fmt.Sprintf("KICFileTypeConstants(%d)", e)
 	}
 }
 
-type KICMapBinaryBit uint32
+type KICMapBinaryBitConstants uint32
 
 const (
-	KICMapBinaryBitValue  KICMapBinaryBit = 0
-	KICMapDataForkBit     KICMapBinaryBit = 2
-	KICMapNotIncomingBit  KICMapBinaryBit = 4
-	KICMapNotOutgoingBit  KICMapBinaryBit = 5
-	KICMapPostBit         KICMapBinaryBit = 3
-	KICMapResourceForkBit KICMapBinaryBit = 1
+	KICMapBinaryBit       KICMapBinaryBitConstants = 0
+	KICMapDataForkBit     KICMapBinaryBitConstants = 2
+	KICMapNotIncomingBit  KICMapBinaryBitConstants = 4
+	KICMapNotOutgoingBit  KICMapBinaryBitConstants = 5
+	KICMapPostBit         KICMapBinaryBitConstants = 3
+	KICMapResourceForkBit KICMapBinaryBitConstants = 1
 )
 
-func (e KICMapBinaryBit) String() string {
+func (e KICMapBinaryBitConstants) String() string {
 	switch e {
-	case KICMapBinaryBitValue:
-		return "KICMapBinaryBitValue"
+	case KICMapBinaryBit:
+		return "KICMapBinaryBit"
 	case KICMapDataForkBit:
 		return "KICMapDataForkBit"
 	case KICMapNotIncomingBit:
@@ -3993,25 +3993,25 @@ func (e KICMapBinaryBit) String() string {
 	case KICMapResourceForkBit:
 		return "KICMapResourceForkBit"
 	default:
-		return fmt.Sprintf("KICMapBinaryBit(%d)", e)
+		return fmt.Sprintf("KICMapBinaryBitConstants(%d)", e)
 	}
 }
 
-type KICMapBinaryMask uint32
+type KICMapBinaryMaskConstants uint32
 
 const (
-	KICMapBinaryMaskValue  KICMapBinaryMask = 0x1
-	KICMapDataForkMask     KICMapBinaryMask = 0x4
-	KICMapNotIncomingMask  KICMapBinaryMask = 0x10
-	KICMapNotOutgoingMask  KICMapBinaryMask = 0x20
-	KICMapPostMask         KICMapBinaryMask = 0x8
-	KICMapResourceForkMask KICMapBinaryMask = 0x2
+	KICMapBinaryMask       KICMapBinaryMaskConstants = 0x1
+	KICMapDataForkMask     KICMapBinaryMaskConstants = 0x4
+	KICMapNotIncomingMask  KICMapBinaryMaskConstants = 0x10
+	KICMapNotOutgoingMask  KICMapBinaryMaskConstants = 0x20
+	KICMapPostMask         KICMapBinaryMaskConstants = 0x8
+	KICMapResourceForkMask KICMapBinaryMaskConstants = 0x2
 )
 
-func (e KICMapBinaryMask) String() string {
+func (e KICMapBinaryMaskConstants) String() string {
 	switch e {
-	case KICMapBinaryMaskValue:
-		return "KICMapBinaryMaskValue"
+	case KICMapBinaryMask:
+		return "KICMapBinaryMask"
 	case KICMapDataForkMask:
 		return "KICMapDataForkMask"
 	case KICMapNotIncomingMask:
@@ -4023,7 +4023,7 @@ func (e KICMapBinaryMask) String() string {
 	case KICMapResourceForkMask:
 		return "KICMapResourceForkMask"
 	default:
-		return fmt.Sprintf("KICMapBinaryMask(%d)", e)
+		return fmt.Sprintf("KICMapBinaryMaskConstants(%d)", e)
 	}
 }
 
@@ -4057,80 +4057,106 @@ func (e KICNilProfileI) String() string {
 	}
 }
 
-const KICNoUserInteractionBit uint32 = 0
-
-const KICNoUserInteractionMask uint32 = 0x1
-
-type KICServicesTCPBit uint32
+type KICNoUserInteractionBitConstants uint32
 
 const (
-	KICServicesTCPBitValue KICServicesTCPBit = 0
-	KICServicesUDPBit      KICServicesTCPBit = 1
+	KICNoUserInteractionBit KICNoUserInteractionBitConstants = 0
 )
 
-func (e KICServicesTCPBit) String() string {
+func (e KICNoUserInteractionBitConstants) String() string {
 	switch e {
-	case KICServicesTCPBitValue:
-		return "KICServicesTCPBitValue"
+	case KICNoUserInteractionBit:
+		return "KICNoUserInteractionBit"
+	default:
+		return fmt.Sprintf("KICNoUserInteractionBitConstants(%d)", e)
+	}
+}
+
+type KICNoUserInteractionMaskConstants uint32
+
+const (
+	KICNoUserInteractionMask KICNoUserInteractionMaskConstants = 0x1
+)
+
+func (e KICNoUserInteractionMaskConstants) String() string {
+	switch e {
+	case KICNoUserInteractionMask:
+		return "KICNoUserInteractionMask"
+	default:
+		return fmt.Sprintf("KICNoUserInteractionMaskConstants(%d)", e)
+	}
+}
+
+type KICServicesTCPBitConstants uint32
+
+const (
+	KICServicesTCPBit KICServicesTCPBitConstants = 0
+	KICServicesUDPBit KICServicesTCPBitConstants = 1
+)
+
+func (e KICServicesTCPBitConstants) String() string {
+	switch e {
+	case KICServicesTCPBit:
+		return "KICServicesTCPBit"
 	case KICServicesUDPBit:
 		return "KICServicesUDPBit"
 	default:
-		return fmt.Sprintf("KICServicesTCPBit(%d)", e)
+		return fmt.Sprintf("KICServicesTCPBitConstants(%d)", e)
 	}
 }
 
-type KICServicesTCPMask uint32
+type KICServicesTCPMaskConstants uint32
 
 const (
-	KICServicesTCPMaskValue KICServicesTCPMask = 0x1
-	KICServicesUDPMask      KICServicesTCPMask = 0x2
+	KICServicesTCPMask KICServicesTCPMaskConstants = 0x1
+	KICServicesUDPMask KICServicesTCPMaskConstants = 0x2
 )
 
-func (e KICServicesTCPMask) String() string {
+func (e KICServicesTCPMaskConstants) String() string {
 	switch e {
-	case KICServicesTCPMaskValue:
-		return "KICServicesTCPMaskValue"
+	case KICServicesTCPMask:
+		return "KICServicesTCPMask"
 	case KICServicesUDPMask:
 		return "KICServicesUDPMask"
 	default:
-		return fmt.Sprintf("KICServicesTCPMask(%d)", e)
+		return fmt.Sprintf("KICServicesTCPMaskConstants(%d)", e)
 	}
 }
 
-type KImmediate int32
+type KImmediateConstants int32
 
 const (
 	// KEndOfSentence: Speech should be paused or stopped at the end of the sentence.
-	KEndOfSentence KImmediate = 2
+	KEndOfSentence KImmediateConstants = 2
 	// KEndOfWord: Speech should be paused or stopped at the endof the word.
-	KEndOfWord KImmediate = 1
-	// KImmediateValue: Speech should be paused or stopped immediately.
-	KImmediateValue KImmediate = 0
+	KEndOfWord KImmediateConstants = 1
+	// KImmediate: Speech should be paused or stopped immediately.
+	KImmediate KImmediateConstants = 0
 )
 
-func (e KImmediate) String() string {
+func (e KImmediateConstants) String() string {
 	switch e {
 	case KEndOfSentence:
 		return "KEndOfSentence"
 	case KEndOfWord:
 		return "KEndOfWord"
-	case KImmediateValue:
-		return "KImmediateValue"
+	case KImmediate:
+		return "KImmediate"
 	default:
-		return fmt.Sprintf("KImmediate(%d)", e)
+		return fmt.Sprintf("KImmediateConstants(%d)", e)
 	}
 }
 
-type KInternetEventClass uint32
+type KInternetEventClassConstants uint32
 
 const (
-	KAEFetchURL              KInternetEventClass = 'F'<<24 | 'U'<<16 | 'R'<<8 | 'L' // 'FURL'
-	KAEGetURL                KInternetEventClass = 'G'<<24 | 'U'<<16 | 'R'<<8 | 'L' // 'GURL'
-	KInternetEventClassValue KInternetEventClass = 'G'<<24 | 'U'<<16 | 'R'<<8 | 'L' // 'GURL'
-	KeyAEAttaching           KInternetEventClass = 'A'<<24 | 't'<<16 | 'c'<<8 | 'h' // 'Atch'
+	KAEFetchURL         KInternetEventClassConstants = 'F'<<24 | 'U'<<16 | 'R'<<8 | 'L' // 'FURL'
+	KAEGetURL           KInternetEventClassConstants = 'G'<<24 | 'U'<<16 | 'R'<<8 | 'L' // 'GURL'
+	KInternetEventClass KInternetEventClassConstants = 'G'<<24 | 'U'<<16 | 'R'<<8 | 'L' // 'GURL'
+	KeyAEAttaching      KInternetEventClassConstants = 'A'<<24 | 't'<<16 | 'c'<<8 | 'h' // 'Atch'
 )
 
-func (e KInternetEventClass) String() string {
+func (e KInternetEventClassConstants) String() string {
 	switch e {
 	case KAEFetchURL:
 		return "KAEFetchURL"
@@ -4139,7 +4165,7 @@ func (e KInternetEventClass) String() string {
 	case KeyAEAttaching:
 		return "KeyAEAttaching"
 	default:
-		return fmt.Sprintf("KInternetEventClass(%d)", e)
+		return fmt.Sprintf("KInternetEventClassConstants(%d)", e)
 	}
 }
 
@@ -4162,141 +4188,141 @@ func (e KInvalid) String() string {
 	}
 }
 
-type KInvertHighlighting uint32
+type KInvertHighlightingConstants uint32
 
 const (
-	KInvertHighlightingValue KInvertHighlighting = 0
-	KRedrawHighlighting      KInvertHighlighting = 1
+	KInvertHighlighting KInvertHighlightingConstants = 0
+	KRedrawHighlighting KInvertHighlightingConstants = 1
 )
 
-func (e KInvertHighlighting) String() string {
+func (e KInvertHighlightingConstants) String() string {
 	switch e {
-	case KInvertHighlightingValue:
-		return "KInvertHighlightingValue"
+	case KInvertHighlighting:
+		return "KInvertHighlighting"
 	case KRedrawHighlighting:
 		return "KRedrawHighlighting"
 	default:
-		return fmt.Sprintf("KInvertHighlighting(%d)", e)
+		return fmt.Sprintf("KInvertHighlightingConstants(%d)", e)
 	}
 }
 
-type KNeuter int16
+type KNeuterConstants int16
 
 const (
 	// KFemale: Female voice.
-	KFemale KNeuter = 2
+	KFemale KNeuterConstants = 2
 	// KMale: Male voice.
-	KMale KNeuter = 1
-	// KNeuterValue: Neuter voice.
-	KNeuterValue KNeuter = 0
+	KMale KNeuterConstants = 1
+	// KNeuter: Neuter voice.
+	KNeuter KNeuterConstants = 0
 )
 
-func (e KNeuter) String() string {
+func (e KNeuterConstants) String() string {
 	switch e {
 	case KFemale:
 		return "KFemale"
 	case KMale:
 		return "KMale"
-	case KNeuterValue:
-		return "KNeuterValue"
+	case KNeuter:
+		return "KNeuter"
 	default:
-		return fmt.Sprintf("KNeuter(%d)", e)
+		return fmt.Sprintf("KNeuterConstants(%d)", e)
 	}
 }
 
-type KNoConstraint uint32
+type KNoConstraintConstants uint32
 
 const (
-	KHorizontalConstraint KNoConstraint = 2
-	KNoConstraintValue    KNoConstraint = 0
-	KVerticalConstraint   KNoConstraint = 1
+	KHorizontalConstraint KNoConstraintConstants = 2
+	KNoConstraint         KNoConstraintConstants = 0
+	KVerticalConstraint   KNoConstraintConstants = 1
 )
 
-func (e KNoConstraint) String() string {
+func (e KNoConstraintConstants) String() string {
 	switch e {
 	case KHorizontalConstraint:
 		return "KHorizontalConstraint"
-	case KNoConstraintValue:
-		return "KNoConstraintValue"
+	case KNoConstraint:
+		return "KNoConstraint"
 	case KVerticalConstraint:
 		return "KVerticalConstraint"
 	default:
-		return fmt.Sprintf("KNoConstraint(%d)", e)
+		return fmt.Sprintf("KNoConstraintConstants(%d)", e)
 	}
 }
 
-type KNoEndingProsody int32
+type KNoEndingProsodyConstants int32
 
 const (
-	// KNoEndingProsodyValue: # Discussion
-	KNoEndingProsodyValue KNoEndingProsody = 1
+	// KNoEndingProsody: # Discussion
+	KNoEndingProsody KNoEndingProsodyConstants = 1
 	// KNoSpeechInterrupt: # Discussion
-	KNoSpeechInterrupt KNoEndingProsody = 2
+	KNoSpeechInterrupt KNoEndingProsodyConstants = 2
 	// KPreflightThenPause: # Discussion
-	KPreflightThenPause KNoEndingProsody = 4
+	KPreflightThenPause KNoEndingProsodyConstants = 4
 )
 
-func (e KNoEndingProsody) String() string {
+func (e KNoEndingProsodyConstants) String() string {
 	switch e {
-	case KNoEndingProsodyValue:
-		return "KNoEndingProsodyValue"
+	case KNoEndingProsody:
+		return "KNoEndingProsody"
 	case KNoSpeechInterrupt:
 		return "KNoSpeechInterrupt"
 	case KPreflightThenPause:
 		return "KPreflightThenPause"
 	default:
-		return fmt.Sprintf("KNoEndingProsody(%d)", e)
+		return fmt.Sprintf("KNoEndingProsodyConstants(%d)", e)
 	}
 }
 
-type KNoProcess uint32
+type KNoProcessConstants uint32
 
 const (
-	KCurrentProcess KNoProcess = 2
-	KNoProcessValue KNoProcess = 0
-	KSystemProcess  KNoProcess = 1
+	KCurrentProcess KNoProcessConstants = 2
+	KNoProcess      KNoProcessConstants = 0
+	KSystemProcess  KNoProcessConstants = 1
 )
 
-func (e KNoProcess) String() string {
+func (e KNoProcessConstants) String() string {
 	switch e {
 	case KCurrentProcess:
 		return "KCurrentProcess"
-	case KNoProcessValue:
-		return "KNoProcessValue"
+	case KNoProcess:
+		return "KNoProcess"
 	case KSystemProcess:
 		return "KSystemProcess"
 	default:
-		return fmt.Sprintf("KNoProcess(%d)", e)
+		return fmt.Sprintf("KNoProcessConstants(%d)", e)
 	}
 }
 
-type KNoTransform int32
+type KNoTransformConstants int32
 
 const (
 	// KDeviceToPCS: Device Dependent to Device Independent
-	KDeviceToPCS KNoTransform = 1
-	// KNoTransformValue: Not used.
-	KNoTransformValue KNoTransform = 0
+	KDeviceToPCS KNoTransformConstants = 1
+	// KNoTransform: Not used.
+	KNoTransform KNoTransformConstants = 0
 	// KPCSToDevice: Device Independent to Device Dependent
-	KPCSToDevice KNoTransform = 2
+	KPCSToDevice KNoTransformConstants = 2
 	// KPCSToPCS: Independent, through device's gamut
-	KPCSToPCS KNoTransform = 3
+	KPCSToPCS KNoTransformConstants = 3
 	// KUseAtoB: Use 'A2B*' tag from this profile or equivalent
-	KUseAtoB KNoTransform = 1
+	KUseAtoB KNoTransformConstants = 1
 	// KUseBtoA: Use 'B2A*' tag from this profile or equivalent
-	KUseBtoA KNoTransform = 2
+	KUseBtoA KNoTransformConstants = 2
 	// KUseBtoB: Use 'pre*' tag from this profile or equivalent
-	KUseBtoB KNoTransform = 3
+	KUseBtoB KNoTransformConstants = 3
 	// KUseProfileIntent: For renderingIntent in NCMConcatProfileSpec
-	KUseProfileIntent KNoTransform = -1
+	KUseProfileIntent KNoTransformConstants = -1
 )
 
-func (e KNoTransform) String() string {
+func (e KNoTransformConstants) String() string {
 	switch e {
 	case KDeviceToPCS:
 		return "KDeviceToPCS"
-	case KNoTransformValue:
-		return "KNoTransformValue"
+	case KNoTransform:
+		return "KNoTransform"
 	case KPCSToDevice:
 		return "KPCSToDevice"
 	case KPCSToPCS:
@@ -4304,129 +4330,129 @@ func (e KNoTransform) String() string {
 	case KUseProfileIntent:
 		return "KUseProfileIntent"
 	default:
-		return fmt.Sprintf("KNoTransform(%d)", e)
+		return fmt.Sprintf("KNoTransformConstants(%d)", e)
 	}
 }
 
-type KPMAllocationFailure int32
+type KPMAllocationFailureConstants int32
 
 const (
-	KPMAllocationFailureValue   KPMAllocationFailure = -108
-	KPMCVMSymbolNotFound        KPMAllocationFailure = -9662
-	KPMCloseFailed              KPMAllocationFailure = -9785
-	KPMCreateMessageFailed      KPMAllocationFailure = -9620
-	KPMDeleteSubTicketFailed    KPMAllocationFailure = -9585
-	KPMDocumentNotFound         KPMAllocationFailure = -9644
-	KPMDontSwitchPDEError       KPMAllocationFailure = -9531
-	KPMEditRequestFailed        KPMAllocationFailure = -9544
-	KPMFeatureNotInstalled      KPMAllocationFailure = -9533
-	KPMFileOrDirOperationFailed KPMAllocationFailure = -9634
-	KPMFontNameTooLong          KPMAllocationFailure = -9704
-	KPMFontNotFound             KPMAllocationFailure = -9703
-	KPMGeneralCGError           KPMAllocationFailure = -9705
-	KPMIOAttrNotAvailable       KPMAllocationFailure = -9787
-	KPMIOMSymbolNotFound        KPMAllocationFailure = -9661
-	KPMInternalError            KPMAllocationFailure = -30870
+	KPMAllocationFailure        KPMAllocationFailureConstants = -108
+	KPMCVMSymbolNotFound        KPMAllocationFailureConstants = -9662
+	KPMCloseFailed              KPMAllocationFailureConstants = -9785
+	KPMCreateMessageFailed      KPMAllocationFailureConstants = -9620
+	KPMDeleteSubTicketFailed    KPMAllocationFailureConstants = -9585
+	KPMDocumentNotFound         KPMAllocationFailureConstants = -9644
+	KPMDontSwitchPDEError       KPMAllocationFailureConstants = -9531
+	KPMEditRequestFailed        KPMAllocationFailureConstants = -9544
+	KPMFeatureNotInstalled      KPMAllocationFailureConstants = -9533
+	KPMFileOrDirOperationFailed KPMAllocationFailureConstants = -9634
+	KPMFontNameTooLong          KPMAllocationFailureConstants = -9704
+	KPMFontNotFound             KPMAllocationFailureConstants = -9703
+	KPMGeneralCGError           KPMAllocationFailureConstants = -9705
+	KPMIOAttrNotAvailable       KPMAllocationFailureConstants = -9787
+	KPMIOMSymbolNotFound        KPMAllocationFailureConstants = -9661
+	KPMInternalError            KPMAllocationFailureConstants = -30870
 	// KPMInvalidAllocator: The specified memory allocator is invalid.
-	KPMInvalidAllocator  KPMAllocationFailure = -30890
-	KPMInvalidCVMContext KPMAllocationFailure = -9665
+	KPMInvalidAllocator  KPMAllocationFailureConstants = -30890
+	KPMInvalidCVMContext KPMAllocationFailureConstants = -9665
 	// KPMInvalidCalibrationTarget: The dictionary specifying a printer calibration target is invalid.
-	KPMInvalidCalibrationTarget KPMAllocationFailure = -30898
+	KPMInvalidCalibrationTarget KPMAllocationFailureConstants = -30898
 	// KPMInvalidConnection: The printer connection type is invalid.
-	KPMInvalidConnection KPMAllocationFailure = -30887
+	KPMInvalidConnection KPMAllocationFailureConstants = -30887
 	// KPMInvalidFileType: The file type is invalid.
-	KPMInvalidFileType   KPMAllocationFailure = -30895
-	KPMInvalidIOMContext KPMAllocationFailure = -9664
+	KPMInvalidFileType   KPMAllocationFailureConstants = -30895
+	KPMInvalidIOMContext KPMAllocationFailureConstants = -9664
 	// KPMInvalidIndex: An array index is invalid.
-	KPMInvalidIndex KPMAllocationFailure = -30882
+	KPMInvalidIndex KPMAllocationFailureConstants = -30882
 	// KPMInvalidItem: The item being added to a ticket is invalid.
-	KPMInvalidItem  KPMAllocationFailure = -30892
-	KPMInvalidJobID KPMAllocationFailure = -9666
+	KPMInvalidItem  KPMAllocationFailureConstants = -30892
+	KPMInvalidJobID KPMAllocationFailureConstants = -9666
 	// KPMInvalidJobTemplate: An internal error occurred while creating a job template.
-	KPMInvalidJobTemplate KPMAllocationFailure = -30885
+	KPMInvalidJobTemplate KPMAllocationFailureConstants = -30885
 	// KPMInvalidKey: The key in a ticket, job template, or dictionary is invalid.
-	KPMInvalidKey        KPMAllocationFailure = -30888
-	KPMInvalidLookupSpec KPMAllocationFailure = -9542
+	KPMInvalidKey        KPMAllocationFailureConstants = -30888
+	KPMInvalidLookupSpec KPMAllocationFailureConstants = -9542
 	// KPMInvalidObject: The object is invalid.
-	KPMInvalidObject     KPMAllocationFailure = -30896
-	KPMInvalidPBMRef     KPMAllocationFailure = -9540
-	KPMInvalidPDEContext KPMAllocationFailure = -9530
-	KPMInvalidPMContext  KPMAllocationFailure = -9663
+	KPMInvalidObject     KPMAllocationFailureConstants = -30896
+	KPMInvalidPBMRef     KPMAllocationFailureConstants = -9540
+	KPMInvalidPDEContext KPMAllocationFailureConstants = -9530
+	KPMInvalidPMContext  KPMAllocationFailureConstants = -9663
 	// KPMInvalidPaper: Your application passed an invalid paper object.
-	KPMInvalidPaper          KPMAllocationFailure = -30897
-	KPMInvalidPrinterAddress KPMAllocationFailure = -9780
+	KPMInvalidPaper          KPMAllocationFailureConstants = -30897
+	KPMInvalidPrinterAddress KPMAllocationFailureConstants = -9780
 	// KPMInvalidPrinterInfo: The printer information is invalid.
-	KPMInvalidPrinterInfo KPMAllocationFailure = -30886
+	KPMInvalidPrinterInfo KPMAllocationFailureConstants = -30886
 	// KPMInvalidReply: A remote server or client sent an invalid reply.
-	KPMInvalidReply     KPMAllocationFailure = -30894
-	KPMInvalidState     KPMAllocationFailure = -9706
-	KPMInvalidSubTicket KPMAllocationFailure = -9584
+	KPMInvalidReply     KPMAllocationFailureConstants = -30894
+	KPMInvalidState     KPMAllocationFailureConstants = -9706
+	KPMInvalidSubTicket KPMAllocationFailureConstants = -9584
 	// KPMInvalidTicket: The job ticket is invalid.
-	KPMInvalidTicket KPMAllocationFailure = -30891
+	KPMInvalidTicket KPMAllocationFailureConstants = -30891
 	// KPMInvalidType: The data type in a ticket, job template, or dictionary is not the expected type.
-	KPMInvalidType KPMAllocationFailure = -30893
+	KPMInvalidType KPMAllocationFailureConstants = -30893
 	// KPMInvalidValue: The value in a ticket, job template, or dictionary is missing.
-	KPMInvalidValue                                   KPMAllocationFailure = -30889
-	KPMItemIsLocked                                   KPMAllocationFailure = -9586
-	KPMJobBusy                                        KPMAllocationFailure = -9642
-	KPMJobCanceled                                    KPMAllocationFailure = -9643
-	KPMJobGetTicketBadFormatError                     KPMAllocationFailure = -9672
-	KPMJobGetTicketReadError                          KPMAllocationFailure = -9673
-	KPMJobManagerAborted                              KPMAllocationFailure = -9671
-	KPMJobNotFound                                    KPMAllocationFailure = -9641
-	KPMJobStreamEndError                              KPMAllocationFailure = -9670
-	KPMJobStreamOpenFailed                            KPMAllocationFailure = -9668
-	KPMJobStreamReadFailed                            KPMAllocationFailure = -9669
-	KPMKeyNotFound                                    KPMAllocationFailure = -9589
-	KPMKeyNotUnique                                   KPMAllocationFailure = -9590
-	KPMKeyOrValueNotFound                             KPMAllocationFailure = -9623
-	KPMLastErrorCodeToMakeMaintenanceOfThisListEasier KPMAllocationFailure = -9799
-	KPMMessagingError                                 KPMAllocationFailure = -9624
-	KPMNoDefaultItem                                  KPMAllocationFailure = -9500
-	KPMNoDefaultSettings                              KPMAllocationFailure = -9501
-	KPMNoPrinterJobID                                 KPMAllocationFailure = -9667
-	KPMNoSelectedPrinters                             KPMAllocationFailure = -9541
-	KPMOpenFailed                                     KPMAllocationFailure = -9781
-	KPMPMSymbolNotFound                               KPMAllocationFailure = -9660
-	KPMPermissionError                                KPMAllocationFailure = -9636
-	KPMPluginNotFound                                 KPMAllocationFailure = -9701
-	KPMPluginRegisterationFailed                      KPMAllocationFailure = -9702
-	KPMPrBrowserNoUI                                  KPMAllocationFailure = -9545
-	KPMQueueAlreadyExists                             KPMAllocationFailure = -9639
-	KPMQueueJobFailed                                 KPMAllocationFailure = -9640
-	KPMQueueNotFound                                  KPMAllocationFailure = -9638
-	KPMReadFailed                                     KPMAllocationFailure = -9782
-	KPMReadGotZeroData                                KPMAllocationFailure = -9788
-	KPMServerAlreadyRunning                           KPMAllocationFailure = -9631
-	KPMServerAttributeRestricted                      KPMAllocationFailure = -9633
-	KPMServerCommunicationFailed                      KPMAllocationFailure = -9621
-	KPMServerNotFound                                 KPMAllocationFailure = -9630
-	KPMServerSuspended                                KPMAllocationFailure = -9632
-	KPMStatusFailed                                   KPMAllocationFailure = -9784
+	KPMInvalidValue                                   KPMAllocationFailureConstants = -30889
+	KPMItemIsLocked                                   KPMAllocationFailureConstants = -9586
+	KPMJobBusy                                        KPMAllocationFailureConstants = -9642
+	KPMJobCanceled                                    KPMAllocationFailureConstants = -9643
+	KPMJobGetTicketBadFormatError                     KPMAllocationFailureConstants = -9672
+	KPMJobGetTicketReadError                          KPMAllocationFailureConstants = -9673
+	KPMJobManagerAborted                              KPMAllocationFailureConstants = -9671
+	KPMJobNotFound                                    KPMAllocationFailureConstants = -9641
+	KPMJobStreamEndError                              KPMAllocationFailureConstants = -9670
+	KPMJobStreamOpenFailed                            KPMAllocationFailureConstants = -9668
+	KPMJobStreamReadFailed                            KPMAllocationFailureConstants = -9669
+	KPMKeyNotFound                                    KPMAllocationFailureConstants = -9589
+	KPMKeyNotUnique                                   KPMAllocationFailureConstants = -9590
+	KPMKeyOrValueNotFound                             KPMAllocationFailureConstants = -9623
+	KPMLastErrorCodeToMakeMaintenanceOfThisListEasier KPMAllocationFailureConstants = -9799
+	KPMMessagingError                                 KPMAllocationFailureConstants = -9624
+	KPMNoDefaultItem                                  KPMAllocationFailureConstants = -9500
+	KPMNoDefaultSettings                              KPMAllocationFailureConstants = -9501
+	KPMNoPrinterJobID                                 KPMAllocationFailureConstants = -9667
+	KPMNoSelectedPrinters                             KPMAllocationFailureConstants = -9541
+	KPMOpenFailed                                     KPMAllocationFailureConstants = -9781
+	KPMPMSymbolNotFound                               KPMAllocationFailureConstants = -9660
+	KPMPermissionError                                KPMAllocationFailureConstants = -9636
+	KPMPluginNotFound                                 KPMAllocationFailureConstants = -9701
+	KPMPluginRegisterationFailed                      KPMAllocationFailureConstants = -9702
+	KPMPrBrowserNoUI                                  KPMAllocationFailureConstants = -9545
+	KPMQueueAlreadyExists                             KPMAllocationFailureConstants = -9639
+	KPMQueueJobFailed                                 KPMAllocationFailureConstants = -9640
+	KPMQueueNotFound                                  KPMAllocationFailureConstants = -9638
+	KPMReadFailed                                     KPMAllocationFailureConstants = -9782
+	KPMReadGotZeroData                                KPMAllocationFailureConstants = -9788
+	KPMServerAlreadyRunning                           KPMAllocationFailureConstants = -9631
+	KPMServerAttributeRestricted                      KPMAllocationFailureConstants = -9633
+	KPMServerCommunicationFailed                      KPMAllocationFailureConstants = -9621
+	KPMServerNotFound                                 KPMAllocationFailureConstants = -9630
+	KPMServerSuspended                                KPMAllocationFailureConstants = -9632
+	KPMStatusFailed                                   KPMAllocationFailureConstants = -9784
 	// KPMStringConversionFailure: An internal error occurred while converting a string.
-	KPMStringConversionFailure KPMAllocationFailure = -30883
-	KPMSubTicketNotFound       KPMAllocationFailure = -9583
-	KPMSyncRequestFailed       KPMAllocationFailure = -9543
-	KPMTemplateIsLocked        KPMAllocationFailure = -9588
-	KPMTicketIsLocked          KPMAllocationFailure = -9587
-	KPMTicketTypeNotFound      KPMAllocationFailure = -9580
-	KPMUnableToFindProcess     KPMAllocationFailure = -9532
-	KPMUnexpectedImagingError  KPMAllocationFailure = -9707
-	KPMUnknownDataType         KPMAllocationFailure = -9591
-	KPMUnknownMessage          KPMAllocationFailure = -9637
-	KPMUnsupportedConnection   KPMAllocationFailure = -9786
-	KPMUpdateTicketFailed      KPMAllocationFailure = -9581
-	KPMUserOrGroupNotFound     KPMAllocationFailure = -9635
-	KPMValidateTicketFailed    KPMAllocationFailure = -9582
-	KPMWriteFailed             KPMAllocationFailure = -9783
+	KPMStringConversionFailure KPMAllocationFailureConstants = -30883
+	KPMSubTicketNotFound       KPMAllocationFailureConstants = -9583
+	KPMSyncRequestFailed       KPMAllocationFailureConstants = -9543
+	KPMTemplateIsLocked        KPMAllocationFailureConstants = -9588
+	KPMTicketIsLocked          KPMAllocationFailureConstants = -9587
+	KPMTicketTypeNotFound      KPMAllocationFailureConstants = -9580
+	KPMUnableToFindProcess     KPMAllocationFailureConstants = -9532
+	KPMUnexpectedImagingError  KPMAllocationFailureConstants = -9707
+	KPMUnknownDataType         KPMAllocationFailureConstants = -9591
+	KPMUnknownMessage          KPMAllocationFailureConstants = -9637
+	KPMUnsupportedConnection   KPMAllocationFailureConstants = -9786
+	KPMUpdateTicketFailed      KPMAllocationFailureConstants = -9581
+	KPMUserOrGroupNotFound     KPMAllocationFailureConstants = -9635
+	KPMValidateTicketFailed    KPMAllocationFailureConstants = -9582
+	KPMWriteFailed             KPMAllocationFailureConstants = -9783
 	// KPMXMLParseError: An error occurred while parsing XML data.
-	KPMXMLParseError KPMAllocationFailure = -30884
+	KPMXMLParseError KPMAllocationFailureConstants = -30884
 )
 
-func (e KPMAllocationFailure) String() string {
+func (e KPMAllocationFailureConstants) String() string {
 	switch e {
-	case KPMAllocationFailureValue:
-		return "KPMAllocationFailureValue"
+	case KPMAllocationFailure:
+		return "KPMAllocationFailure"
 	case KPMCVMSymbolNotFound:
 		return "KPMCVMSymbolNotFound"
 	case KPMCloseFailed:
@@ -4612,7 +4638,7 @@ func (e KPMAllocationFailure) String() string {
 	case KPMXMLParseError:
 		return "KPMXMLParseError"
 	default:
-		return fmt.Sprintf("KPMAllocationFailure(%d)", e)
+		return fmt.Sprintf("KPMAllocationFailureConstants(%d)", e)
 	}
 }
 
@@ -4640,7 +4666,21 @@ func (e KPMBorder) String() string {
 	}
 }
 
-const KPMCancel uint32 = 0x80
+type KPMCancelConstants uint32
+
+const (
+	// KPMCancel: Specifies that the user clicked the Cancel button in a Print or Page Setup dialog.
+	KPMCancel KPMCancelConstants = 0x80
+)
+
+func (e KPMCancelConstants) String() string {
+	switch e {
+	case KPMCancel:
+		return "KPMCancel"
+	default:
+		return fmt.Sprintf("KPMCancelConstants(%d)", e)
+	}
+}
 
 type KPMCoverPage uint32
 
@@ -4699,52 +4739,52 @@ func (e KPMDestination) String() string {
 	}
 }
 
-type KPMDuplexNone uint32
+type KPMDuplexNoneConstants uint32
 
 const (
 	// KPMDuplexNoTumble: # Discussion
-	KPMDuplexNoTumble KPMDuplexNone = 0x2
-	// KPMDuplexNoneValue: # Discussion
-	KPMDuplexNoneValue KPMDuplexNone = 0x1
+	KPMDuplexNoTumble KPMDuplexNoneConstants = 0x2
+	// KPMDuplexNone: # Discussion
+	KPMDuplexNone KPMDuplexNoneConstants = 0x1
 	// KPMDuplexTumble: # Discussion
-	KPMDuplexTumble KPMDuplexNone = 0x3
+	KPMDuplexTumble KPMDuplexNoneConstants = 0x3
 	// KPMSimplexTumble: # Discussion
-	KPMSimplexTumble KPMDuplexNone = 0x4
+	KPMSimplexTumble KPMDuplexNoneConstants = 0x4
 )
 
-func (e KPMDuplexNone) String() string {
+func (e KPMDuplexNoneConstants) String() string {
 	switch e {
 	case KPMDuplexNoTumble:
 		return "KPMDuplexNoTumble"
-	case KPMDuplexNoneValue:
-		return "KPMDuplexNoneValue"
+	case KPMDuplexNone:
+		return "KPMDuplexNone"
 	case KPMDuplexTumble:
 		return "KPMDuplexTumble"
 	case KPMSimplexTumble:
 		return "KPMSimplexTumble"
 	default:
-		return fmt.Sprintf("KPMDuplexNone(%d)", e)
+		return fmt.Sprintf("KPMDuplexNoneConstants(%d)", e)
 	}
 }
 
-type KPMHideInlineItems uint32
+type KPMHideInlineItemsConstants uint32
 
 const (
-	KPMHideInlineItemsValue             KPMHideInlineItems = 0
-	KPMShowDefaultInlineItems           KPMHideInlineItems = 32768
-	KPMShowInlineCopies                 KPMHideInlineItems = 1
-	KPMShowInlineOrientation            KPMHideInlineItems = 8
-	KPMShowInlinePageRange              KPMHideInlineItems = 2
-	KPMShowInlinePageRangeWithSelection KPMHideInlineItems = 64
-	KPMShowInlinePaperSize              KPMHideInlineItems = 4
-	KPMShowInlineScale                  KPMHideInlineItems = 128
-	KPMShowPageAttributesPDE            KPMHideInlineItems = 256
+	KPMHideInlineItems                  KPMHideInlineItemsConstants = 0
+	KPMShowDefaultInlineItems           KPMHideInlineItemsConstants = 32768
+	KPMShowInlineCopies                 KPMHideInlineItemsConstants = 1
+	KPMShowInlineOrientation            KPMHideInlineItemsConstants = 8
+	KPMShowInlinePageRange              KPMHideInlineItemsConstants = 2
+	KPMShowInlinePageRangeWithSelection KPMHideInlineItemsConstants = 64
+	KPMShowInlinePaperSize              KPMHideInlineItemsConstants = 4
+	KPMShowInlineScale                  KPMHideInlineItemsConstants = 128
+	KPMShowPageAttributesPDE            KPMHideInlineItemsConstants = 256
 )
 
-func (e KPMHideInlineItems) String() string {
+func (e KPMHideInlineItemsConstants) String() string {
 	switch e {
-	case KPMHideInlineItemsValue:
-		return "KPMHideInlineItemsValue"
+	case KPMHideInlineItems:
+		return "KPMHideInlineItems"
 	case KPMShowDefaultInlineItems:
 		return "KPMShowDefaultInlineItems"
 	case KPMShowInlineCopies:
@@ -4762,35 +4802,35 @@ func (e KPMHideInlineItems) String() string {
 	case KPMShowPageAttributesPDE:
 		return "KPMShowPageAttributesPDE"
 	default:
-		return fmt.Sprintf("KPMHideInlineItems(%d)", e)
+		return fmt.Sprintf("KPMHideInlineItemsConstants(%d)", e)
 	}
 }
 
-type KPMInvalidPrintSession int32
+type KPMInvalidPrintSessionConstants int32
 
 const (
 	// KPMInvalidPreset: Your application passed an invalid preset object.
-	KPMInvalidPreset KPMInvalidPrintSession = -30899
-	// KPMInvalidPrintSessionValue: Your application passed an invalid printing session object.
-	KPMInvalidPrintSessionValue KPMInvalidPrintSession = -30879
+	KPMInvalidPreset KPMInvalidPrintSessionConstants = -30899
+	// KPMInvalidPrintSession: Your application passed an invalid printing session object.
+	KPMInvalidPrintSession KPMInvalidPrintSessionConstants = -30879
 	// KPMInvalidPrinter: Your application passed an invalid printer object.
-	KPMInvalidPrinter KPMInvalidPrintSession = -30880
+	KPMInvalidPrinter KPMInvalidPrintSessionConstants = -30880
 	// KPMObjectInUse: The specified object is in use.
-	KPMObjectInUse KPMInvalidPrintSession = -30881
+	KPMObjectInUse KPMInvalidPrintSessionConstants = -30881
 )
 
-func (e KPMInvalidPrintSession) String() string {
+func (e KPMInvalidPrintSessionConstants) String() string {
 	switch e {
 	case KPMInvalidPreset:
 		return "KPMInvalidPreset"
-	case KPMInvalidPrintSessionValue:
-		return "KPMInvalidPrintSessionValue"
+	case KPMInvalidPrintSession:
+		return "KPMInvalidPrintSession"
 	case KPMInvalidPrinter:
 		return "KPMInvalidPrinter"
 	case KPMObjectInUse:
 		return "KPMObjectInUse"
 	default:
-		return fmt.Sprintf("KPMInvalidPrintSession(%d)", e)
+		return fmt.Sprintf("KPMInvalidPrintSessionConstants(%d)", e)
 	}
 }
 
@@ -4830,30 +4870,30 @@ func (e KPMLayout) String() string {
 	}
 }
 
-type KPMNoError int32
+type KPMNoErrorConstants int32
 
 const (
 	// KPMGeneralError: An unspecified error occurred.
-	KPMGeneralError KPMNoError = -30870
+	KPMGeneralError KPMNoErrorConstants = -30870
 	// KPMInvalidPageFormat: Your application passed an invalid page format object.
-	KPMInvalidPageFormat KPMNoError = -30876
-	KPMInvalidParameter  KPMNoError = -50
+	KPMInvalidPageFormat KPMNoErrorConstants = -30876
+	KPMInvalidParameter  KPMNoErrorConstants = -50
 	// KPMInvalidPrintSettings: Your application passed an invalid print settings object.
-	KPMInvalidPrintSettings KPMNoError = -30875
+	KPMInvalidPrintSettings KPMNoErrorConstants = -30875
 	// KPMNoDefaultPrinter: The user has not specified a default printer.
-	KPMNoDefaultPrinter KPMNoError = -30872
-	KPMNoErrorValue     KPMNoError = 0
+	KPMNoDefaultPrinter KPMNoErrorConstants = -30872
+	KPMNoError          KPMNoErrorConstants = 0
 	// KPMNoSuchEntry: There is no entry to match your application’s request.
-	KPMNoSuchEntry KPMNoError = -30874
+	KPMNoSuchEntry KPMNoErrorConstants = -30874
 	// KPMNotImplemented: The function is not implemented.
-	KPMNotImplemented KPMNoError = -30873
+	KPMNotImplemented KPMNoErrorConstants = -30873
 	// KPMOutOfScope: Your application called this function out of sequence with other printing functions.
-	KPMOutOfScope KPMNoError = -30871
+	KPMOutOfScope KPMNoErrorConstants = -30871
 	// KPMValueOutOfRange: Your application passed an out-of-range value.
-	KPMValueOutOfRange KPMNoError = -30877
+	KPMValueOutOfRange KPMNoErrorConstants = -30877
 )
 
-func (e KPMNoError) String() string {
+func (e KPMNoErrorConstants) String() string {
 	switch e {
 	case KPMGeneralError:
 		return "KPMGeneralError"
@@ -4865,8 +4905,8 @@ func (e KPMNoError) String() string {
 		return "KPMInvalidPrintSettings"
 	case KPMNoDefaultPrinter:
 		return "KPMNoDefaultPrinter"
-	case KPMNoErrorValue:
-		return "KPMNoErrorValue"
+	case KPMNoError:
+		return "KPMNoError"
 	case KPMNoSuchEntry:
 		return "KPMNoSuchEntry"
 	case KPMNotImplemented:
@@ -4876,7 +4916,7 @@ func (e KPMNoError) String() string {
 	case KPMValueOutOfRange:
 		return "KPMValueOutOfRange"
 	default:
-		return fmt.Sprintf("KPMNoError(%d)", e)
+		return fmt.Sprintf("KPMNoErrorConstants(%d)", e)
 	}
 }
 
@@ -4913,31 +4953,31 @@ func (e KPMPaperType) String() string {
 	}
 }
 
-type KPMPortrait uint32
+type KPMPortraitConstants uint32
 
 const (
 	// KPMLandscape: # Discussion
-	KPMLandscape KPMPortrait = 2
-	// KPMPortraitValue: Specifies portrait (vertical) page orientation.
-	KPMPortraitValue KPMPortrait = 1
+	KPMLandscape KPMPortraitConstants = 2
+	// KPMPortrait: Specifies portrait (vertical) page orientation.
+	KPMPortrait KPMPortraitConstants = 1
 	// KPMReverseLandscape: # Discussion
-	KPMReverseLandscape KPMPortrait = 4
+	KPMReverseLandscape KPMPortraitConstants = 4
 	// KPMReversePortrait: # Discussion
-	KPMReversePortrait KPMPortrait = 3
+	KPMReversePortrait KPMPortraitConstants = 3
 )
 
-func (e KPMPortrait) String() string {
+func (e KPMPortraitConstants) String() string {
 	switch e {
 	case KPMLandscape:
 		return "KPMLandscape"
-	case KPMPortraitValue:
-		return "KPMPortraitValue"
+	case KPMPortrait:
+		return "KPMPortrait"
 	case KPMReverseLandscape:
 		return "KPMReverseLandscape"
 	case KPMReversePortrait:
 		return "KPMReversePortrait"
 	default:
-		return fmt.Sprintf("KPMPortrait(%d)", e)
+		return fmt.Sprintf("KPMPortraitConstants(%d)", e)
 	}
 }
 
@@ -5051,17 +5091,17 @@ func (e KPMScaling) String() string {
 	}
 }
 
-type KPMUnknownColorSpaceModel uint32
+type KPMUnknownColorSpaceModelConstants uint32
 
 const (
-	KPMCMYKColorSpaceModel         KPMUnknownColorSpaceModel = 3
-	KPMDevNColorSpaceModel         KPMUnknownColorSpaceModel = 4
-	KPMGrayColorSpaceModel         KPMUnknownColorSpaceModel = 1
-	KPMRGBColorSpaceModel          KPMUnknownColorSpaceModel = 2
-	KPMUnknownColorSpaceModelValue KPMUnknownColorSpaceModel = 0
+	KPMCMYKColorSpaceModel    KPMUnknownColorSpaceModelConstants = 3
+	KPMDevNColorSpaceModel    KPMUnknownColorSpaceModelConstants = 4
+	KPMGrayColorSpaceModel    KPMUnknownColorSpaceModelConstants = 1
+	KPMRGBColorSpaceModel     KPMUnknownColorSpaceModelConstants = 2
+	KPMUnknownColorSpaceModel KPMUnknownColorSpaceModelConstants = 0
 )
 
-func (e KPMUnknownColorSpaceModel) String() string {
+func (e KPMUnknownColorSpaceModelConstants) String() string {
 	switch e {
 	case KPMCMYKColorSpaceModel:
 		return "KPMCMYKColorSpaceModel"
@@ -5071,14 +5111,27 @@ func (e KPMUnknownColorSpaceModel) String() string {
 		return "KPMGrayColorSpaceModel"
 	case KPMRGBColorSpaceModel:
 		return "KPMRGBColorSpaceModel"
-	case KPMUnknownColorSpaceModelValue:
-		return "KPMUnknownColorSpaceModelValue"
+	case KPMUnknownColorSpaceModel:
+		return "KPMUnknownColorSpaceModel"
 	default:
-		return fmt.Sprintf("KPMUnknownColorSpaceModel(%d)", e)
+		return fmt.Sprintf("KPMUnknownColorSpaceModelConstants(%d)", e)
 	}
 }
 
-const KPMUnlocked uint32 = 0
+type KPMUnlockedConstants uint32
+
+const (
+	KPMUnlocked KPMUnlockedConstants = 0
+)
+
+func (e KPMUnlockedConstants) String() string {
+	switch e {
+	case KPMUnlocked:
+		return "KPMUnlocked"
+	default:
+		return fmt.Sprintf("KPMUnlockedConstants(%d)", e)
+	}
+}
 
 type KPlotIconRef uint32
 
@@ -5468,29 +5521,29 @@ func (e Launch) String() string {
 	}
 }
 
-type ModeReserved uint32
+type ModeReservedConstants uint32
 
 const (
-	Mode32BitCompatible        ModeReserved = 0x80
-	ModeCanBackground          ModeReserved = 0x1000
-	ModeControlPanel           ModeReserved = 0x80000
-	ModeDeskAccessory          ModeReserved = 0x20000
-	ModeDisplayManagerAware    ModeReserved = 0x4
-	ModeDoesActivateOnFGSwitch ModeReserved = 0x800
-	ModeGetAppDiedMsg          ModeReserved = 0x100
-	ModeGetFrontClicks         ModeReserved = 0x200
-	ModeHighLevelEventAware    ModeReserved = 0x40
-	ModeLaunchDontSwitch       ModeReserved = 0x40000
-	ModeLocalAndRemoteHLEvents ModeReserved = 0x20
-	ModeMultiLaunch            ModeReserved = 0x10000
-	ModeNeedSuspendResume      ModeReserved = 0x4000
-	ModeOnlyBackground         ModeReserved = 0x400
-	ModeReservedValue          ModeReserved = 0x1000000
-	ModeStationeryAware        ModeReserved = 0x10
-	ModeUseTextEditServices    ModeReserved = 0x8
+	Mode32BitCompatible        ModeReservedConstants = 0x80
+	ModeCanBackground          ModeReservedConstants = 0x1000
+	ModeControlPanel           ModeReservedConstants = 0x80000
+	ModeDeskAccessory          ModeReservedConstants = 0x20000
+	ModeDisplayManagerAware    ModeReservedConstants = 0x4
+	ModeDoesActivateOnFGSwitch ModeReservedConstants = 0x800
+	ModeGetAppDiedMsg          ModeReservedConstants = 0x100
+	ModeGetFrontClicks         ModeReservedConstants = 0x200
+	ModeHighLevelEventAware    ModeReservedConstants = 0x40
+	ModeLaunchDontSwitch       ModeReservedConstants = 0x40000
+	ModeLocalAndRemoteHLEvents ModeReservedConstants = 0x20
+	ModeMultiLaunch            ModeReservedConstants = 0x10000
+	ModeNeedSuspendResume      ModeReservedConstants = 0x4000
+	ModeOnlyBackground         ModeReservedConstants = 0x400
+	ModeReserved               ModeReservedConstants = 0x1000000
+	ModeStationeryAware        ModeReservedConstants = 0x10
+	ModeUseTextEditServices    ModeReservedConstants = 0x8
 )
 
-func (e ModeReserved) String() string {
+func (e ModeReservedConstants) String() string {
 	switch e {
 	case Mode32BitCompatible:
 		return "Mode32BitCompatible"
@@ -5520,32 +5573,32 @@ func (e ModeReserved) String() string {
 		return "ModeNeedSuspendResume"
 	case ModeOnlyBackground:
 		return "ModeOnlyBackground"
-	case ModeReservedValue:
-		return "ModeReservedValue"
+	case ModeReserved:
+		return "ModeReserved"
 	case ModeStationeryAware:
 		return "ModeStationeryAware"
 	case ModeUseTextEditServices:
 		return "ModeUseTextEditServices"
 	default:
-		return fmt.Sprintf("ModeReserved(%d)", e)
+		return fmt.Sprintf("ModeReservedConstants(%d)", e)
 	}
 }
 
-type ModeText uint32
+type ModeTextConstants uint32
 
 const (
 	// ModeLiteral: When the speech channel is in text-processing mode, indicates that characters and digits are spoken literally (for example, “cat” is spoken as “C-A-T” and “12” is spoken as "one, two").
-	ModeLiteral ModeText = 'L'<<24 | 'T'<<16 | 'R'<<8 | 'L' // 'LTRL'
+	ModeLiteral ModeTextConstants = 'L'<<24 | 'T'<<16 | 'R'<<8 | 'L' // 'LTRL'
 	// ModeNormal: When the speech channel is in text-processing mode, indicates that the synthesizer should process characters as expected and assemble digits into numbers.
-	ModeNormal ModeText = 'N'<<24 | 'O'<<16 | 'R'<<8 | 'M' // 'NORM'
+	ModeNormal ModeTextConstants = 'N'<<24 | 'O'<<16 | 'R'<<8 | 'M' // 'NORM'
 	// ModePhonemes: Used with soInputMode to indicate that the speech channel is in phoneme-processing mode.
-	ModePhonemes ModeText = 'P'<<24 | 'H'<<16 | 'O'<<8 | 'N' // 'PHON'
-	// ModeTextValue: Used with soInputMode to indicate that the speech channel is in text-processing mode.
-	ModeTextValue ModeText = 'T'<<24 | 'E'<<16 | 'X'<<8 | 'T' // 'TEXT'
-	ModeTune      ModeText = 'T'<<24 | 'U'<<16 | 'N'<<8 | 'E' // 'TUNE'
+	ModePhonemes ModeTextConstants = 'P'<<24 | 'H'<<16 | 'O'<<8 | 'N' // 'PHON'
+	// ModeText: Used with soInputMode to indicate that the speech channel is in text-processing mode.
+	ModeText ModeTextConstants = 'T'<<24 | 'E'<<16 | 'X'<<8 | 'T' // 'TEXT'
+	ModeTune ModeTextConstants = 'T'<<24 | 'U'<<16 | 'N'<<8 | 'E' // 'TUNE'
 )
 
-func (e ModeText) String() string {
+func (e ModeTextConstants) String() string {
 	switch e {
 	case ModeLiteral:
 		return "ModeLiteral"
@@ -5553,12 +5606,12 @@ func (e ModeText) String() string {
 		return "ModeNormal"
 	case ModePhonemes:
 		return "ModePhonemes"
-	case ModeTextValue:
-		return "ModeTextValue"
+	case ModeText:
+		return "ModeText"
 	case ModeTune:
 		return "ModeTune"
 	default:
-		return fmt.Sprintf("ModeText(%d)", e)
+		return fmt.Sprintf("ModeTextConstants(%d)", e)
 	}
 }
 

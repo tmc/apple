@@ -102,7 +102,7 @@ type ICAMediaTimingFunction interface {
 	// Topic: Accessing the Control Points
 
 	// Returns the control point for the specified index.
-	GetControlPointAtIndexValues(idx uintptr, ptr [2]float32)
+	GetControlPointAtIndexValues(idx uintptr, ptr *[2]float32)
 
 	InitWithCoder(coder foundation.INSCoder) CAMediaTimingFunction
 	EncodeWithCoder(coder foundation.INSCoder)
@@ -127,11 +127,25 @@ func NewCAMediaTimingFunction() CAMediaTimingFunction {
 	return rv
 }
 
+// Deprecated: Use [NewCAMediaTimingFunction] instead.
+//
+//go:fix inline
+func NewMediaTimingFunction() CAMediaTimingFunction {
+	return NewCAMediaTimingFunction()
+}
+
 // See: https://developer.apple.com/documentation/QuartzCore/CAMediaTimingFunction/init(coder:)
-func NewMediaTimingFunctionWithCoder(coder foundation.INSCoder) CAMediaTimingFunction {
+func NewCAMediaTimingFunctionWithCoder(coder foundation.INSCoder) CAMediaTimingFunction {
 	instance := getCAMediaTimingFunctionClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return CAMediaTimingFunctionFromID(rv)
+}
+
+// Deprecated: Use [NewCAMediaTimingFunctionWithCoder] instead.
+//
+//go:fix inline
+func NewMediaTimingFunctionWithCoder(coder foundation.INSCoder) CAMediaTimingFunction {
+	return NewCAMediaTimingFunctionWithCoder(coder)
 }
 
 // Returns an initialized timing function modeled as a cubic Bézier curve
@@ -161,10 +175,17 @@ func NewMediaTimingFunctionWithCoder(coder foundation.INSCoder) CAMediaTimingFun
 // (`c1x`,`c1y`), (`c2x`,`c2y`), (1.0,1.0)].
 //
 // See: https://developer.apple.com/documentation/QuartzCore/CAMediaTimingFunction/init(controlPoints:_:_:_:)
-func NewMediaTimingFunctionWithControlPoints(c1x float32, c1y float32, c2x float32, c2y float32) CAMediaTimingFunction {
+func NewCAMediaTimingFunctionWithControlPoints(c1x float32, c1y float32, c2x float32, c2y float32) CAMediaTimingFunction {
 	instance := getCAMediaTimingFunctionClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithControlPoints::::"), c1x, c1y, c2x, c2y)
 	return CAMediaTimingFunctionFromID(rv)
+}
+
+// Deprecated: Use [NewCAMediaTimingFunctionWithControlPoints] instead.
+//
+//go:fix inline
+func NewMediaTimingFunctionWithControlPoints(c1x float32, c1y float32, c2x float32, c2y float32) CAMediaTimingFunction {
+	return NewCAMediaTimingFunctionWithControlPoints(c1x, c1y, c2x, c2y)
 }
 
 // Creates and returns a new instance of [CAMediaTimingFunction] configured
@@ -180,9 +201,16 @@ func NewMediaTimingFunctionWithControlPoints(c1x float32, c1y float32, c2x float
 // See: https://developer.apple.com/documentation/QuartzCore/CAMediaTimingFunction/init(name:)
 //
 // [Predefined Timing Functions]: https://developer.apple.com/documentation/QuartzCore/predefined-timing-functions
-func NewMediaTimingFunctionWithName(name CAMediaTimingFunctionName) CAMediaTimingFunction {
+func NewCAMediaTimingFunctionWithName(name CAMediaTimingFunctionName) CAMediaTimingFunction {
 	rv := objc.Send[objc.ID](objc.ID(getCAMediaTimingFunctionClass().class), objc.Sel("functionWithName:"), objc.String(string(name)))
 	return CAMediaTimingFunctionFromID(rv)
+}
+
+// Deprecated: Use [NewCAMediaTimingFunctionWithName] instead.
+//
+//go:fix inline
+func NewMediaTimingFunctionWithName(name CAMediaTimingFunctionName) CAMediaTimingFunction {
+	return NewCAMediaTimingFunctionWithName(name)
 }
 
 // Returns an initialized timing function modeled as a cubic Bézier curve
@@ -229,7 +257,7 @@ func (m CAMediaTimingFunction) InitWithControlPoints(c1x float32, c1y float32, c
 // The value of `index` must be between 0 and 3.
 //
 // See: https://developer.apple.com/documentation/QuartzCore/CAMediaTimingFunction/getControlPoint(at:values:)
-func (m CAMediaTimingFunction) GetControlPointAtIndexValues(idx uintptr, ptr [2]float32) {
+func (m CAMediaTimingFunction) GetControlPointAtIndexValues(idx uintptr, ptr *[2]float32) {
 	objc.Send[objc.ID](m.ID, objc.Sel("getControlPointAtIndex:values:"), idx, ptr)
 }
 

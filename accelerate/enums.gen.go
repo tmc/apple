@@ -1690,31 +1690,31 @@ func (e KFFTDirection) String() string {
 	}
 }
 
-type KRotate0DegreesClockwise uint32
+type KRotate0DegreesClockwiseConstants uint32
 
 const (
-	// KRotate0DegreesClockwiseValue: A constant that specifies rotation by 0° (that is, copy without rotating).
-	KRotate0DegreesClockwiseValue KRotate0DegreesClockwise = 0
+	// KRotate0DegreesClockwise: A constant that specifies rotation by 0° (that is, copy without rotating).
+	KRotate0DegreesClockwise KRotate0DegreesClockwiseConstants = 0
 	// KRotate0DegreesCounterClockwise: A constant that specifies rotation by 0° (that is, copy without rotating).
-	KRotate0DegreesCounterClockwise KRotate0DegreesClockwise = 0
+	KRotate0DegreesCounterClockwise KRotate0DegreesClockwiseConstants = 0
 	// KRotate180DegreesClockwise: A constant that specifies rotation by 180° clockwise.
-	KRotate180DegreesClockwise KRotate0DegreesClockwise = 2
+	KRotate180DegreesClockwise KRotate0DegreesClockwiseConstants = 2
 	// KRotate180DegreesCounterClockwise: A constant that specifies rotation by 180° counterclockwise.
-	KRotate180DegreesCounterClockwise KRotate0DegreesClockwise = 2
+	KRotate180DegreesCounterClockwise KRotate0DegreesClockwiseConstants = 2
 	// KRotate270DegreesClockwise: A constant that specifies rotation by 270° clockwise.
-	KRotate270DegreesClockwise KRotate0DegreesClockwise = 1
+	KRotate270DegreesClockwise KRotate0DegreesClockwiseConstants = 1
 	// KRotate270DegreesCounterClockwise: A constant that specifies rotation by 270° counterclockwise.
-	KRotate270DegreesCounterClockwise KRotate0DegreesClockwise = 3
+	KRotate270DegreesCounterClockwise KRotate0DegreesClockwiseConstants = 3
 	// KRotate90DegreesClockwise: A constant that specifies rotation by 90° clockwise.
-	KRotate90DegreesClockwise KRotate0DegreesClockwise = 3
+	KRotate90DegreesClockwise KRotate0DegreesClockwiseConstants = 3
 	// KRotate90DegreesCounterClockwise: A constant that specifies rotation by 90° counterclockwise.
-	KRotate90DegreesCounterClockwise KRotate0DegreesClockwise = 1
+	KRotate90DegreesCounterClockwise KRotate0DegreesClockwiseConstants = 1
 )
 
-func (e KRotate0DegreesClockwise) String() string {
+func (e KRotate0DegreesClockwiseConstants) String() string {
 	switch e {
-	case KRotate0DegreesClockwiseValue:
-		return "KRotate0DegreesClockwiseValue"
+	case KRotate0DegreesClockwise:
+		return "KRotate0DegreesClockwise"
 	case KRotate180DegreesClockwise:
 		return "KRotate180DegreesClockwise"
 	case KRotate270DegreesClockwise:
@@ -1722,7 +1722,7 @@ func (e KRotate0DegreesClockwise) String() string {
 	case KRotate270DegreesCounterClockwise:
 		return "KRotate270DegreesCounterClockwise"
 	default:
-		return fmt.Sprintf("KRotate0DegreesClockwise(%d)", e)
+		return fmt.Sprintf("KRotate0DegreesClockwiseConstants(%d)", e)
 	}
 }
 
@@ -2032,45 +2032,45 @@ func (e KvImageMatrixType) String() string {
 	}
 }
 
-type KvImageNoError int32
+type KvImageNoErrorConstants int32
 
 const (
 	// KvImageBufferSizeMismatch: The function requires the source and destination buffers to have the same height and the same width, but they do not.
-	KvImageBufferSizeMismatch KvImageNoError = -21774
-	KvImageColorSyncIsAbsent  KvImageNoError = -21779
-	KvImageCoreVideoIsAbsent  KvImageNoError = -21784
+	KvImageBufferSizeMismatch KvImageNoErrorConstants = -21774
+	KvImageColorSyncIsAbsent  KvImageNoErrorConstants = -21779
+	KvImageCoreVideoIsAbsent  KvImageNoErrorConstants = -21784
 	// KvImageInternalError: A serious error occured inside vImage, which prevented vImage from continuing.
-	KvImageInternalError        KvImageNoError = -21776
-	KvImageInvalidCVImageFormat KvImageNoError = -21782
+	KvImageInternalError        KvImageNoErrorConstants = -21776
+	KvImageInvalidCVImageFormat KvImageNoErrorConstants = -21782
 	// KvImageInvalidEdgeStyle: The edge style specified is invalid.
-	KvImageInvalidEdgeStyle   KvImageNoError = -21768
-	KvImageInvalidImageFormat KvImageNoError = -21778
-	KvImageInvalidImageObject KvImageNoError = -21781
+	KvImageInvalidEdgeStyle   KvImageNoErrorConstants = -21768
+	KvImageInvalidImageFormat KvImageNoErrorConstants = -21778
+	KvImageInvalidImageObject KvImageNoErrorConstants = -21781
 	// KvImageInvalidKernelSize: Either the kernel height, the kernel width, or both, are even.
-	KvImageInvalidKernelSize KvImageNoError = -21767
+	KvImageInvalidKernelSize KvImageNoErrorConstants = -21767
 	// KvImageInvalidOffset_X: The `srcOffsetToROI_X` parameter that specifies the left edge of the region of interest is greater than the width of the source image.
-	KvImageInvalidOffset_X KvImageNoError = -21769
+	KvImageInvalidOffset_X KvImageNoErrorConstants = -21769
 	// KvImageInvalidOffset_Y: The `srcOffsetToROI_Y` parameter that specifies the top edge of the region of interest is greater than the height of the source image.
-	KvImageInvalidOffset_Y KvImageNoError = -21770
+	KvImageInvalidOffset_Y KvImageNoErrorConstants = -21770
 	// KvImageInvalidParameter: Invalid parameter.
-	KvImageInvalidParameter KvImageNoError = -21773
-	KvImageInvalidRowBytes  KvImageNoError = -21777
+	KvImageInvalidParameter KvImageNoErrorConstants = -21773
+	KvImageInvalidRowBytes  KvImageNoErrorConstants = -21777
 	// KvImageMemoryAllocationError: An attempt to allocate memory failed.
-	KvImageMemoryAllocationError KvImageNoError = -21771
-	// KvImageNoErrorValue: The vImage function completed without error.
-	KvImageNoErrorValue KvImageNoError = 0
+	KvImageMemoryAllocationError KvImageNoErrorConstants = -21771
+	// KvImageNoError: The vImage function completed without error.
+	KvImageNoError KvImageNoErrorConstants = 0
 	// KvImageNullPointerArgument: A pointer parameter is [NULL] and it must not be.
-	KvImageNullPointerArgument         KvImageNoError = -21772
-	KvImageOutOfPlaceOperationRequired KvImageNoError = -21780
+	KvImageNullPointerArgument         KvImageNoErrorConstants = -21772
+	KvImageOutOfPlaceOperationRequired KvImageNoErrorConstants = -21780
 	// KvImageRoiLargerThanInputBuffer: The region of interest, as specified by the `srcOffsetToROI_X` and `srcOffsetToROI_Y` parameters and the height and width of the destination buffer, extends beyond the bottom edge or right edge of the source buffer.
-	KvImageRoiLargerThanInputBuffer KvImageNoError = -21766
+	KvImageRoiLargerThanInputBuffer KvImageNoErrorConstants = -21766
 	// KvImageUnknownFlagsBit: The flag is not recognized.
-	KvImageUnknownFlagsBit KvImageNoError = -21775
+	KvImageUnknownFlagsBit KvImageNoErrorConstants = -21775
 	// KvImageUnsupportedConversion: Some lower level conversion APIs only support conversion among a sparse matrix of image formats.
-	KvImageUnsupportedConversion KvImageNoError = -21783
+	KvImageUnsupportedConversion KvImageNoErrorConstants = -21783
 )
 
-func (e KvImageNoError) String() string {
+func (e KvImageNoErrorConstants) String() string {
 	switch e {
 	case KvImageBufferSizeMismatch:
 		return "KvImageBufferSizeMismatch"
@@ -2100,8 +2100,8 @@ func (e KvImageNoError) String() string {
 		return "KvImageInvalidRowBytes"
 	case KvImageMemoryAllocationError:
 		return "KvImageMemoryAllocationError"
-	case KvImageNoErrorValue:
-		return "KvImageNoErrorValue"
+	case KvImageNoError:
+		return "KvImageNoError"
 	case KvImageNullPointerArgument:
 		return "KvImageNullPointerArgument"
 	case KvImageOutOfPlaceOperationRequired:
@@ -2113,44 +2113,44 @@ func (e KvImageNoError) String() string {
 	case KvImageUnsupportedConversion:
 		return "KvImageUnsupportedConversion"
 	default:
-		return fmt.Sprintf("KvImageNoError(%d)", e)
+		return fmt.Sprintf("KvImageNoErrorConstants(%d)", e)
 	}
 }
 
-type KvImageNoFlags uint32
+type KvImageNoFlagsConstants uint32
 
 const (
 	// KvImageBackgroundColorFill: A flag that uses the background color for missing pixels.
-	KvImageBackgroundColorFill KvImageNoFlags = 4
+	KvImageBackgroundColorFill KvImageNoFlagsConstants = 4
 	// KvImageCopyInPlace: A flag that copies the value of the edge pixel in the source to the destination.
-	KvImageCopyInPlace KvImageNoFlags = 2
+	KvImageCopyInPlace KvImageNoFlagsConstants = 2
 	// KvImageDoNotClamp: A flag that disables clamping in some conversions to floating-point formats.
-	KvImageDoNotClamp KvImageNoFlags = 2048
+	KvImageDoNotClamp KvImageNoFlagsConstants = 2048
 	// KvImageDoNotTile: A flag that disables vImage internal tiling routines.
-	KvImageDoNotTile KvImageNoFlags = 16
+	KvImageDoNotTile KvImageNoFlagsConstants = 16
 	// KvImageEdgeExtend: A flag that extends the edges of the image infinitely.
-	KvImageEdgeExtend KvImageNoFlags = 8
+	KvImageEdgeExtend KvImageNoFlagsConstants = 8
 	// KvImageGetTempBufferSize: A flag that returns the minimum temporary buffer size for the operation, given the parameters provided.
-	KvImageGetTempBufferSize KvImageNoFlags = 128
+	KvImageGetTempBufferSize KvImageNoFlagsConstants = 128
 	// KvImageHDRContent: A flag that uses HDR-aware methods.
-	KvImageHDRContent KvImageNoFlags = 1024
+	KvImageHDRContent KvImageNoFlagsConstants = 1024
 	// KvImageHighQualityResampling: A flag that uses a higher-quality, slower resampling filter for geometry operations.
-	KvImageHighQualityResampling KvImageNoFlags = 32
+	KvImageHighQualityResampling KvImageNoFlagsConstants = 32
 	// KvImageLeaveAlphaUnchanged: A flag that restricts the operation to red, green, and blue channels only.
-	KvImageLeaveAlphaUnchanged KvImageNoFlags = 1
+	KvImageLeaveAlphaUnchanged KvImageNoFlagsConstants = 1
 	// KvImageNoAllocate: A flag that prevents vImage from allocating additional storage.
-	KvImageNoAllocate KvImageNoFlags = 512
-	// KvImageNoFlagsValue: A flag that sets the behavior to the default.
-	KvImageNoFlagsValue KvImageNoFlags = 0
+	KvImageNoAllocate KvImageNoFlagsConstants = 512
+	// KvImageNoFlags: A flag that sets the behavior to the default.
+	KvImageNoFlags KvImageNoFlagsConstants = 0
 	// KvImagePrintDiagnosticsToConsole: A flag that prints a debug message if the operation fails.
-	KvImagePrintDiagnosticsToConsole KvImageNoFlags = 256
+	KvImagePrintDiagnosticsToConsole KvImageNoFlagsConstants = 256
 	// KvImageTruncateKernel: A flag that uses only the part of the kernel that overlaps the image.
-	KvImageTruncateKernel KvImageNoFlags = 64
+	KvImageTruncateKernel KvImageNoFlagsConstants = 64
 	// KvImageUseFP16Accumulator: A flag that specifies vImage uses faster but lower-precision internal arithmetic for floating-point 16-bit operations.
-	KvImageUseFP16Accumulator KvImageNoFlags = 4096
+	KvImageUseFP16Accumulator KvImageNoFlagsConstants = 4096
 )
 
-func (e KvImageNoFlags) String() string {
+func (e KvImageNoFlagsConstants) String() string {
 	switch e {
 	case KvImageBackgroundColorFill:
 		return "KvImageBackgroundColorFill"
@@ -2172,8 +2172,8 @@ func (e KvImageNoFlags) String() string {
 		return "KvImageLeaveAlphaUnchanged"
 	case KvImageNoAllocate:
 		return "KvImageNoAllocate"
-	case KvImageNoFlagsValue:
-		return "KvImageNoFlagsValue"
+	case KvImageNoFlags:
+		return "KvImageNoFlags"
 	case KvImagePrintDiagnosticsToConsole:
 		return "KvImagePrintDiagnosticsToConsole"
 	case KvImageTruncateKernel:
@@ -2181,7 +2181,7 @@ func (e KvImageNoFlags) String() string {
 	case KvImageUseFP16Accumulator:
 		return "KvImageUseFP16Accumulator"
 	default:
-		return fmt.Sprintf("KvImageNoFlags(%d)", e)
+		return fmt.Sprintf("KvImageNoFlagsConstants(%d)", e)
 	}
 }
 

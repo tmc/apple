@@ -130,6 +130,13 @@ func NewMLSequence() MLSequence {
 	return rv
 }
 
+// Deprecated: Use [NewMLSequence] instead.
+//
+//go:fix inline
+func NewSequence() MLSequence {
+	return NewMLSequence()
+}
+
 // Creates an empty sequence of strings or integers.
 //
 // type: An [MLFeatureType] instance that determines the sequence’s element type,
@@ -138,16 +145,30 @@ func NewMLSequence() MLSequence {
 // See: https://developer.apple.com/documentation/CoreML/MLSequence/init(empty:)
 //
 // [MLFeatureType]: https://developer.apple.com/documentation/CoreML/MLFeatureType
-func NewSequenceEmptySequenceWithType(type_ MLFeatureType) MLSequence {
+func NewMLSequenceEmptySequenceWithType(type_ MLFeatureType) MLSequence {
 	rv := objc.Send[objc.ID](objc.ID(getMLSequenceClass().class), objc.Sel("emptySequenceWithType:"), type_)
 	return MLSequenceFromID(rv)
 }
 
+// Deprecated: Use [NewMLSequenceEmptySequenceWithType] instead.
+//
+//go:fix inline
+func NewSequenceEmptySequenceWithType(type_ MLFeatureType) MLSequence {
+	return NewMLSequenceEmptySequenceWithType(type_)
+}
+
 // See: https://developer.apple.com/documentation/CoreML/MLSequence/init(coder:)
-func NewSequenceWithCoder(coder foundation.INSCoder) MLSequence {
+func NewMLSequenceWithCoder(coder foundation.INSCoder) MLSequence {
 	instance := getMLSequenceClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return MLSequenceFromID(rv)
+}
+
+// Deprecated: Use [NewMLSequenceWithCoder] instead.
+//
+//go:fix inline
+func NewSequenceWithCoder(coder foundation.INSCoder) MLSequence {
+	return NewMLSequenceWithCoder(coder)
 }
 
 // Creates a sequence of integers from an array of numbers.
@@ -157,9 +178,16 @@ func NewSequenceWithCoder(coder foundation.INSCoder) MLSequence {
 // See: https://developer.apple.com/documentation/CoreML/MLSequence/init(int64s:)
 //
 // [NSNumber]: https://developer.apple.com/documentation/Foundation/NSNumber
-func NewSequenceWithInt64Array(int64Values []foundation.NSNumber) MLSequence {
+func NewMLSequenceWithInt64Array(int64Values []foundation.NSNumber) MLSequence {
 	rv := objc.Send[objc.ID](objc.ID(getMLSequenceClass().class), objc.Sel("sequenceWithInt64Array:"), objectivec.IObjectSliceToNSArray(int64Values))
 	return MLSequenceFromID(rv)
+}
+
+// Deprecated: Use [NewMLSequenceWithInt64Array] instead.
+//
+//go:fix inline
+func NewSequenceWithInt64Array(int64Values []foundation.NSNumber) MLSequence {
+	return NewMLSequenceWithInt64Array(int64Values)
 }
 
 // Creates a sequence of strings from a string array.
@@ -167,9 +195,16 @@ func NewSequenceWithInt64Array(int64Values []foundation.NSNumber) MLSequence {
 // stringValues: The array of strings for the sequence.
 //
 // See: https://developer.apple.com/documentation/CoreML/MLSequence/init(strings:)
-func NewSequenceWithStringArray(stringValues []string) MLSequence {
+func NewMLSequenceWithStringArray(stringValues []string) MLSequence {
 	rv := objc.Send[objc.ID](objc.ID(getMLSequenceClass().class), objc.Sel("sequenceWithStringArray:"), objectivec.StringSliceToNSArray(stringValues))
 	return MLSequenceFromID(rv)
+}
+
+// Deprecated: Use [NewMLSequenceWithStringArray] instead.
+//
+//go:fix inline
+func NewSequenceWithStringArray(stringValues []string) MLSequence {
+	return NewMLSequenceWithStringArray(stringValues)
 }
 
 // See: https://developer.apple.com/documentation/CoreML/MLSequence/init(coder:)

@@ -148,25 +148,53 @@ func NewMPSUnaryImageKernel() MPSUnaryImageKernel {
 	return rv
 }
 
+// Deprecated: Use [NewMPSUnaryImageKernel] instead.
+//
+//go:fix inline
+func NewUnaryImageKernel() MPSUnaryImageKernel {
+	return NewMPSUnaryImageKernel()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
-func NewUnaryImageKernelWithCoder(aDecoder foundation.INSCoder) MPSUnaryImageKernel {
+func NewMPSUnaryImageKernelWithCoder(aDecoder foundation.INSCoder) MPSUnaryImageKernel {
 	instance := getMPSUnaryImageKernelClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), aDecoder)
 	return MPSUnaryImageKernelFromID(rv)
 }
 
+// Deprecated: Use [NewMPSUnaryImageKernelWithCoder] instead.
+//
+//go:fix inline
+func NewUnaryImageKernelWithCoder(aDecoder foundation.INSCoder) MPSUnaryImageKernel {
+	return NewMPSUnaryImageKernelWithCoder(aDecoder)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSUnaryImageKernel/init(coder:device:)
-func NewUnaryImageKernelWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSUnaryImageKernel {
+func NewMPSUnaryImageKernelWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSUnaryImageKernel {
 	instance := getMPSUnaryImageKernelClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:device:"), aDecoder, device)
 	return MPSUnaryImageKernelFromID(rv)
 }
 
+// Deprecated: Use [NewMPSUnaryImageKernelWithCoderDevice] instead.
+//
+//go:fix inline
+func NewUnaryImageKernelWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSUnaryImageKernel {
+	return NewMPSUnaryImageKernelWithCoderDevice(aDecoder, device)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSUnaryImageKernel/init(device:)
-func NewUnaryImageKernelWithDevice(device metal.MTLDevice) MPSUnaryImageKernel {
+func NewMPSUnaryImageKernelWithDevice(device metal.MTLDevice) MPSUnaryImageKernel {
 	instance := getMPSUnaryImageKernelClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:"), device)
 	return MPSUnaryImageKernelFromID(rv)
+}
+
+// Deprecated: Use [NewMPSUnaryImageKernelWithDevice] instead.
+//
+//go:fix inline
+func NewUnaryImageKernelWithDevice(device metal.MTLDevice) MPSUnaryImageKernel {
+	return NewMPSUnaryImageKernelWithDevice(device)
 }
 
 // This method attempts to apply a kernel in place on a texture.

@@ -86,23 +86,51 @@ func NewMPSImageReduceColumnMax() MPSImageReduceColumnMax {
 	return rv
 }
 
+// Deprecated: Use [NewMPSImageReduceColumnMax] instead.
+//
+//go:fix inline
+func NewImageReduceColumnMax() MPSImageReduceColumnMax {
+	return NewMPSImageReduceColumnMax()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
-func NewImageReduceColumnMaxWithCoder(aDecoder foundation.INSCoder) MPSImageReduceColumnMax {
+func NewMPSImageReduceColumnMaxWithCoder(aDecoder foundation.INSCoder) MPSImageReduceColumnMax {
 	instance := getMPSImageReduceColumnMaxClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), aDecoder)
 	return MPSImageReduceColumnMaxFromID(rv)
 }
 
+// Deprecated: Use [NewMPSImageReduceColumnMaxWithCoder] instead.
+//
+//go:fix inline
+func NewImageReduceColumnMaxWithCoder(aDecoder foundation.INSCoder) MPSImageReduceColumnMax {
+	return NewMPSImageReduceColumnMaxWithCoder(aDecoder)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSUnaryImageKernel/init(coder:device:)
-func NewImageReduceColumnMaxWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSImageReduceColumnMax {
+func NewMPSImageReduceColumnMaxWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSImageReduceColumnMax {
 	instance := getMPSImageReduceColumnMaxClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:device:"), aDecoder, device)
 	return MPSImageReduceColumnMaxFromID(rv)
 }
 
+// Deprecated: Use [NewMPSImageReduceColumnMaxWithCoderDevice] instead.
+//
+//go:fix inline
+func NewImageReduceColumnMaxWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSImageReduceColumnMax {
+	return NewMPSImageReduceColumnMaxWithCoderDevice(aDecoder, device)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSImageReduceColumnMax/init(device:)
-func NewImageReduceColumnMaxWithDevice(device metal.MTLDevice) MPSImageReduceColumnMax {
+func NewMPSImageReduceColumnMaxWithDevice(device metal.MTLDevice) MPSImageReduceColumnMax {
 	instance := getMPSImageReduceColumnMaxClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:"), device)
 	return MPSImageReduceColumnMaxFromID(rv)
+}
+
+// Deprecated: Use [NewMPSImageReduceColumnMaxWithDevice] instead.
+//
+//go:fix inline
+func NewImageReduceColumnMaxWithDevice(device metal.MTLDevice) MPSImageReduceColumnMax {
+	return NewMPSImageReduceColumnMaxWithDevice(device)
 }

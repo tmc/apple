@@ -98,6 +98,13 @@ func NewMLModelStructureProgramArgument() MLModelStructureProgramArgument {
 	return rv
 }
 
+// Deprecated: Use [NewMLModelStructureProgramArgument] instead.
+//
+//go:fix inline
+func NewModelStructureProgramArgument() MLModelStructureProgramArgument {
+	return NewMLModelStructureProgramArgument()
+}
+
 // The array of bindings.
 //
 // See: https://developer.apple.com/documentation/CoreML/MLModelStructureProgramArgument/bindings

@@ -119,18 +119,39 @@ func NewMPSMatrixSolveLU() MPSMatrixSolveLU {
 	return rv
 }
 
+// Deprecated: Use [NewMPSMatrixSolveLU] instead.
+//
+//go:fix inline
+func NewMatrixSolveLU() MPSMatrixSolveLU {
+	return NewMPSMatrixSolveLU()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
-func NewMatrixSolveLUWithCoder(aDecoder foundation.INSCoder) MPSMatrixSolveLU {
+func NewMPSMatrixSolveLUWithCoder(aDecoder foundation.INSCoder) MPSMatrixSolveLU {
 	instance := getMPSMatrixSolveLUClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), aDecoder)
 	return MPSMatrixSolveLUFromID(rv)
 }
 
+// Deprecated: Use [NewMPSMatrixSolveLUWithCoder] instead.
+//
+//go:fix inline
+func NewMatrixSolveLUWithCoder(aDecoder foundation.INSCoder) MPSMatrixSolveLU {
+	return NewMPSMatrixSolveLUWithCoder(aDecoder)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:device:)
-func NewMatrixSolveLUWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSMatrixSolveLU {
+func NewMPSMatrixSolveLUWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSMatrixSolveLU {
 	instance := getMPSMatrixSolveLUClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:device:"), aDecoder, device)
 	return MPSMatrixSolveLUFromID(rv)
+}
+
+// Deprecated: Use [NewMPSMatrixSolveLUWithCoderDevice] instead.
+//
+//go:fix inline
+func NewMatrixSolveLUWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSMatrixSolveLU {
+	return NewMPSMatrixSolveLUWithCoderDevice(aDecoder, device)
 }
 
 // Initializes a new kernel object.
@@ -148,17 +169,31 @@ func NewMatrixSolveLUWithCoderDevice(aDecoder foundation.INSCoder, device metal.
 // supported.
 //
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(device:)
-func NewMatrixSolveLUWithDevice(device metal.MTLDevice) MPSMatrixSolveLU {
+func NewMPSMatrixSolveLUWithDevice(device metal.MTLDevice) MPSMatrixSolveLU {
 	instance := getMPSMatrixSolveLUClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:"), device)
 	return MPSMatrixSolveLUFromID(rv)
 }
 
+// Deprecated: Use [NewMPSMatrixSolveLUWithDevice] instead.
+//
+//go:fix inline
+func NewMatrixSolveLUWithDevice(device metal.MTLDevice) MPSMatrixSolveLU {
+	return NewMPSMatrixSolveLUWithDevice(device)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSMatrixSolveLU/init(device:transpose:order:numberOfRightHandSides:)
-func NewMatrixSolveLUWithDeviceTransposeOrderNumberOfRightHandSides(device metal.MTLDevice, transpose bool, order uint, numberOfRightHandSides uint) MPSMatrixSolveLU {
+func NewMPSMatrixSolveLUWithDeviceTransposeOrderNumberOfRightHandSides(device metal.MTLDevice, transpose bool, order uint, numberOfRightHandSides uint) MPSMatrixSolveLU {
 	instance := getMPSMatrixSolveLUClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:transpose:order:numberOfRightHandSides:"), device, transpose, order, numberOfRightHandSides)
 	return MPSMatrixSolveLUFromID(rv)
+}
+
+// Deprecated: Use [NewMPSMatrixSolveLUWithDeviceTransposeOrderNumberOfRightHandSides] instead.
+//
+//go:fix inline
+func NewMatrixSolveLUWithDeviceTransposeOrderNumberOfRightHandSides(device metal.MTLDevice, transpose bool, order uint, numberOfRightHandSides uint) MPSMatrixSolveLU {
+	return NewMPSMatrixSolveLUWithDeviceTransposeOrderNumberOfRightHandSides(device, transpose, order, numberOfRightHandSides)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSMatrixSolveLU/init(device:transpose:order:numberOfRightHandSides:)

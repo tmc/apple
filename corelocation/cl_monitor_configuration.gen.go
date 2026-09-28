@@ -108,6 +108,13 @@ func NewCLMonitorConfiguration() CLMonitorConfiguration {
 	return rv
 }
 
+// Deprecated: Use [NewCLMonitorConfiguration] instead.
+//
+//go:fix inline
+func NewMonitorConfiguration() CLMonitorConfiguration {
+	return NewCLMonitorConfiguration()
+}
+
 // Creates a location monitor instance with the name, dispatch queue, and
 // event handler you specify.
 //

@@ -162,11 +162,25 @@ func NewAUParameter() AUParameter {
 	return rv
 }
 
+// Deprecated: Use [NewAUParameter] instead.
+//
+//go:fix inline
+func NewParameter() AUParameter {
+	return NewAUParameter()
+}
+
 // See: https://developer.apple.com/documentation/AudioToolbox/AUParameter/init(coder:)
-func NewParameterWithCoder(coder foundation.INSCoder) AUParameter {
+func NewAUParameterWithCoder(coder foundation.INSCoder) AUParameter {
 	instance := getAUParameterClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return AUParameterFromID(rv)
+}
+
+// Deprecated: Use [NewAUParameterWithCoder] instead.
+//
+//go:fix inline
+func NewParameterWithCoder(coder foundation.INSCoder) AUParameter {
+	return NewAUParameterWithCoder(coder)
 }
 
 // Sets the parameter’s value, avoiding redundant notifications to the

@@ -104,6 +104,13 @@ func NewNSMigrationStage() NSMigrationStage {
 	return rv
 }
 
+// Deprecated: Use [NewNSMigrationStage] instead.
+//
+//go:fix inline
+func NewMigrationStage() NSMigrationStage {
+	return NewNSMigrationStage()
+}
+
 // The textual description of the migration stage’s purpose.
 //
 // # Discussion

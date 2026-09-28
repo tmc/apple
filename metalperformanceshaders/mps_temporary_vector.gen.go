@@ -101,31 +101,66 @@ func NewMPSTemporaryVector() MPSTemporaryVector {
 	return rv
 }
 
+// Deprecated: Use [NewMPSTemporaryVector] instead.
+//
+//go:fix inline
+func NewTemporaryVector() MPSTemporaryVector {
+	return NewMPSTemporaryVector()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSVector/init(buffer:descriptor:)
-func NewTemporaryVectorWithBufferDescriptor(buffer metal.MTLBuffer, descriptor IMPSVectorDescriptor) MPSTemporaryVector {
+func NewMPSTemporaryVectorWithBufferDescriptor(buffer metal.MTLBuffer, descriptor IMPSVectorDescriptor) MPSTemporaryVector {
 	instance := getMPSTemporaryVectorClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithBuffer:descriptor:"), buffer, descriptor)
 	return MPSTemporaryVectorFromID(rv)
 }
 
+// Deprecated: Use [NewMPSTemporaryVectorWithBufferDescriptor] instead.
+//
+//go:fix inline
+func NewTemporaryVectorWithBufferDescriptor(buffer metal.MTLBuffer, descriptor IMPSVectorDescriptor) MPSTemporaryVector {
+	return NewMPSTemporaryVectorWithBufferDescriptor(buffer, descriptor)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSVector/init(buffer:offset:descriptor:)
-func NewTemporaryVectorWithBufferOffsetDescriptor(buffer metal.MTLBuffer, offset uint, descriptor IMPSVectorDescriptor) MPSTemporaryVector {
+func NewMPSTemporaryVectorWithBufferOffsetDescriptor(buffer metal.MTLBuffer, offset uint, descriptor IMPSVectorDescriptor) MPSTemporaryVector {
 	instance := getMPSTemporaryVectorClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithBuffer:offset:descriptor:"), buffer, offset, descriptor)
 	return MPSTemporaryVectorFromID(rv)
 }
 
+// Deprecated: Use [NewMPSTemporaryVectorWithBufferOffsetDescriptor] instead.
+//
+//go:fix inline
+func NewTemporaryVectorWithBufferOffsetDescriptor(buffer metal.MTLBuffer, offset uint, descriptor IMPSVectorDescriptor) MPSTemporaryVector {
+	return NewMPSTemporaryVectorWithBufferOffsetDescriptor(buffer, offset, descriptor)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSTemporaryVector/init(commandBuffer:descriptor:)
-func NewTemporaryVectorWithCommandBufferDescriptor(commandBuffer metal.MTLCommandBuffer, descriptor IMPSVectorDescriptor) MPSTemporaryVector {
+func NewMPSTemporaryVectorWithCommandBufferDescriptor(commandBuffer metal.MTLCommandBuffer, descriptor IMPSVectorDescriptor) MPSTemporaryVector {
 	rv := objc.Send[objc.ID](objc.ID(getMPSTemporaryVectorClass().class), objc.Sel("temporaryVectorWithCommandBuffer:descriptor:"), commandBuffer, descriptor)
 	return MPSTemporaryVectorFromID(rv)
 }
 
+// Deprecated: Use [NewMPSTemporaryVectorWithCommandBufferDescriptor] instead.
+//
+//go:fix inline
+func NewTemporaryVectorWithCommandBufferDescriptor(commandBuffer metal.MTLCommandBuffer, descriptor IMPSVectorDescriptor) MPSTemporaryVector {
+	return NewMPSTemporaryVectorWithCommandBufferDescriptor(commandBuffer, descriptor)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSVector/init(device:descriptor:)
-func NewTemporaryVectorWithDeviceDescriptor(device metal.MTLDevice, descriptor IMPSVectorDescriptor) MPSTemporaryVector {
+func NewMPSTemporaryVectorWithDeviceDescriptor(device metal.MTLDevice, descriptor IMPSVectorDescriptor) MPSTemporaryVector {
 	instance := getMPSTemporaryVectorClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:descriptor:"), device, descriptor)
 	return MPSTemporaryVectorFromID(rv)
+}
+
+// Deprecated: Use [NewMPSTemporaryVectorWithDeviceDescriptor] instead.
+//
+//go:fix inline
+func NewTemporaryVectorWithDeviceDescriptor(device metal.MTLDevice, descriptor IMPSVectorDescriptor) MPSTemporaryVector {
+	return NewMPSTemporaryVectorWithDeviceDescriptor(device, descriptor)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSTemporaryVector/prefetchStorage(with:descriptorList:)

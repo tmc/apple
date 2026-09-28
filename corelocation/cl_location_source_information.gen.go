@@ -139,11 +139,25 @@ func NewCLLocationSourceInformation() CLLocationSourceInformation {
 	return rv
 }
 
+// Deprecated: Use [NewCLLocationSourceInformation] instead.
+//
+//go:fix inline
+func NewLocationSourceInformation() CLLocationSourceInformation {
+	return NewCLLocationSourceInformation()
+}
+
 // See: https://developer.apple.com/documentation/CoreLocation/CLLocationSourceInformation/init(coder:)
-func NewLocationSourceInformationWithCoder(coder foundation.INSCoder) CLLocationSourceInformation {
+func NewCLLocationSourceInformationWithCoder(coder foundation.INSCoder) CLLocationSourceInformation {
 	instance := getCLLocationSourceInformationClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return CLLocationSourceInformationFromID(rv)
+}
+
+// Deprecated: Use [NewCLLocationSourceInformationWithCoder] instead.
+//
+//go:fix inline
+func NewLocationSourceInformationWithCoder(coder foundation.INSCoder) CLLocationSourceInformation {
+	return NewCLLocationSourceInformationWithCoder(coder)
 }
 
 // Creates an instance of location source information.
@@ -155,10 +169,17 @@ func NewLocationSourceInformationWithCoder(coder foundation.INSCoder) CLLocation
 // information.
 //
 // See: https://developer.apple.com/documentation/CoreLocation/CLLocationSourceInformation/init(softwareSimulationState:andExternalAccessoryState:)
-func NewLocationSourceInformationWithSoftwareSimulationStateAndExternalAccessoryState(isSoftware bool, isAccessory bool) CLLocationSourceInformation {
+func NewCLLocationSourceInformationWithSoftwareSimulationStateAndExternalAccessoryState(isSoftware bool, isAccessory bool) CLLocationSourceInformation {
 	instance := getCLLocationSourceInformationClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithSoftwareSimulationState:andExternalAccessoryState:"), isSoftware, isAccessory)
 	return CLLocationSourceInformationFromID(rv)
+}
+
+// Deprecated: Use [NewCLLocationSourceInformationWithSoftwareSimulationStateAndExternalAccessoryState] instead.
+//
+//go:fix inline
+func NewLocationSourceInformationWithSoftwareSimulationStateAndExternalAccessoryState(isSoftware bool, isAccessory bool) CLLocationSourceInformation {
+	return NewCLLocationSourceInformationWithSoftwareSimulationStateAndExternalAccessoryState(isSoftware, isAccessory)
 }
 
 // Creates an instance of location source information.

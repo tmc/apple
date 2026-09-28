@@ -102,11 +102,25 @@ func NewMPSImageEuclideanDistanceTransform() MPSImageEuclideanDistanceTransform 
 	return rv
 }
 
+// Deprecated: Use [NewMPSImageEuclideanDistanceTransform] instead.
+//
+//go:fix inline
+func NewImageEuclideanDistanceTransform() MPSImageEuclideanDistanceTransform {
+	return NewMPSImageEuclideanDistanceTransform()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
-func NewImageEuclideanDistanceTransformWithCoder(aDecoder foundation.INSCoder) MPSImageEuclideanDistanceTransform {
+func NewMPSImageEuclideanDistanceTransformWithCoder(aDecoder foundation.INSCoder) MPSImageEuclideanDistanceTransform {
 	instance := getMPSImageEuclideanDistanceTransformClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), aDecoder)
 	return MPSImageEuclideanDistanceTransformFromID(rv)
+}
+
+// Deprecated: Use [NewMPSImageEuclideanDistanceTransformWithCoder] instead.
+//
+//go:fix inline
+func NewImageEuclideanDistanceTransformWithCoder(aDecoder foundation.INSCoder) MPSImageEuclideanDistanceTransform {
+	return NewMPSImageEuclideanDistanceTransformWithCoder(aDecoder)
 }
 
 // Creates a Euclidean distance transform that uses a specified decoder for
@@ -122,10 +136,17 @@ func NewImageEuclideanDistanceTransformWithCoder(aDecoder foundation.INSCoder) M
 // framework may guess incorrectly.
 //
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSImageEuclideanDistanceTransform/init(coder:device:)
-func NewImageEuclideanDistanceTransformWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSImageEuclideanDistanceTransform {
+func NewMPSImageEuclideanDistanceTransformWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSImageEuclideanDistanceTransform {
 	instance := getMPSImageEuclideanDistanceTransformClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:device:"), aDecoder, device)
 	return MPSImageEuclideanDistanceTransformFromID(rv)
+}
+
+// Deprecated: Use [NewMPSImageEuclideanDistanceTransformWithCoderDevice] instead.
+//
+//go:fix inline
+func NewImageEuclideanDistanceTransformWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSImageEuclideanDistanceTransform {
+	return NewMPSImageEuclideanDistanceTransformWithCoderDevice(aDecoder, device)
 }
 
 // Creates a Euclidean distance transform that runs on a specified device.
@@ -133,10 +154,17 @@ func NewImageEuclideanDistanceTransformWithCoderDevice(aDecoder foundation.INSCo
 // device: The device that the filter runs on.
 //
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSImageEuclideanDistanceTransform/init(device:)
-func NewImageEuclideanDistanceTransformWithDevice(device metal.MTLDevice) MPSImageEuclideanDistanceTransform {
+func NewMPSImageEuclideanDistanceTransformWithDevice(device metal.MTLDevice) MPSImageEuclideanDistanceTransform {
 	instance := getMPSImageEuclideanDistanceTransformClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:"), device)
 	return MPSImageEuclideanDistanceTransformFromID(rv)
+}
+
+// Deprecated: Use [NewMPSImageEuclideanDistanceTransformWithDevice] instead.
+//
+//go:fix inline
+func NewImageEuclideanDistanceTransformWithDevice(device metal.MTLDevice) MPSImageEuclideanDistanceTransform {
+	return NewMPSImageEuclideanDistanceTransformWithDevice(device)
 }
 
 // Limits the search in an image from a pixel to the closest nonzero pixel

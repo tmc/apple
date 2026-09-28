@@ -1030,6 +1030,55 @@ func (e KAudio) String() string {
 	}
 }
 
+// See: https://developer.apple.com/documentation/CoreAudioTypes/MPEG4ObjectID
+type MPEG4ObjectID int
+
+const (
+	// KMPEG4Object_AAC_LC: A constant that specifies lossless coding, which provides compression with no loss of quality.
+	KMPEG4Object_AAC_LC MPEG4ObjectID = 2
+	// KMPEG4Object_AAC_LTP: A constant that specifies long-term prediction, which reduces redundancy in a coded signal.
+	KMPEG4Object_AAC_LTP MPEG4ObjectID = 4
+	// KMPEG4Object_AAC_Main: A constant that specifies advanced audio coding, which is the basic MPEG-4 technology.
+	KMPEG4Object_AAC_Main MPEG4ObjectID = 1
+	// KMPEG4Object_AAC_SBR: A constant that specifies spectral band replication, which reconstructs high-frequency content from lower frequencies and side information.
+	KMPEG4Object_AAC_SBR MPEG4ObjectID = 5
+	// KMPEG4Object_AAC_SSR: A constant that specifies scalable sampling rate, which provides different sampling frequencies for different targets.
+	KMPEG4Object_AAC_SSR MPEG4ObjectID = 3
+	// KMPEG4Object_AAC_Scalable: A constant that specifies scalable lossless coding.
+	KMPEG4Object_AAC_Scalable MPEG4ObjectID = 6
+	// KMPEG4Object_CELP: A constant that specifies code-excited linear prediction, which is a narrow-band/wide-band speech codec.
+	KMPEG4Object_CELP MPEG4ObjectID = 8
+	// KMPEG4Object_HVXC: A constant that specifies harmonic vector excitation coding, which is a very-low bit-rate parametric speech codec.
+	KMPEG4Object_HVXC MPEG4ObjectID = 9
+	// KMPEG4Object_TwinVQ: A constant that specifies transform-domain weighted interleaved vector quantization.
+	KMPEG4Object_TwinVQ MPEG4ObjectID = 7
+)
+
+func (e MPEG4ObjectID) String() string {
+	switch e {
+	case KMPEG4Object_AAC_LC:
+		return "KMPEG4Object_AAC_LC"
+	case KMPEG4Object_AAC_LTP:
+		return "KMPEG4Object_AAC_LTP"
+	case KMPEG4Object_AAC_Main:
+		return "KMPEG4Object_AAC_Main"
+	case KMPEG4Object_AAC_SBR:
+		return "KMPEG4Object_AAC_SBR"
+	case KMPEG4Object_AAC_SSR:
+		return "KMPEG4Object_AAC_SSR"
+	case KMPEG4Object_AAC_Scalable:
+		return "KMPEG4Object_AAC_Scalable"
+	case KMPEG4Object_CELP:
+		return "KMPEG4Object_CELP"
+	case KMPEG4Object_HVXC:
+		return "KMPEG4Object_HVXC"
+	case KMPEG4Object_TwinVQ:
+		return "KMPEG4Object_TwinVQ"
+	default:
+		return fmt.Sprintf("MPEG4ObjectID(%d)", e)
+	}
+}
+
 // See: https://developer.apple.com/documentation/CoreAudioTypes/SMPTETimeFlags
 type SMPTETimeFlags uint32
 

@@ -94,7 +94,6 @@ import (
 // shared cache as bundles.
 var frameworkPaths = []string{
 	"/System/Library/Frameworks/vmnet.framework/vmnet",
-	"/usr/lib/libvmnet.dylib",
 }
 
 // frameworkHandle is the handle to the loaded framework.

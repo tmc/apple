@@ -86,23 +86,51 @@ func NewMPSImageReduceColumnMean() MPSImageReduceColumnMean {
 	return rv
 }
 
+// Deprecated: Use [NewMPSImageReduceColumnMean] instead.
+//
+//go:fix inline
+func NewImageReduceColumnMean() MPSImageReduceColumnMean {
+	return NewMPSImageReduceColumnMean()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
-func NewImageReduceColumnMeanWithCoder(aDecoder foundation.INSCoder) MPSImageReduceColumnMean {
+func NewMPSImageReduceColumnMeanWithCoder(aDecoder foundation.INSCoder) MPSImageReduceColumnMean {
 	instance := getMPSImageReduceColumnMeanClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), aDecoder)
 	return MPSImageReduceColumnMeanFromID(rv)
 }
 
+// Deprecated: Use [NewMPSImageReduceColumnMeanWithCoder] instead.
+//
+//go:fix inline
+func NewImageReduceColumnMeanWithCoder(aDecoder foundation.INSCoder) MPSImageReduceColumnMean {
+	return NewMPSImageReduceColumnMeanWithCoder(aDecoder)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSUnaryImageKernel/init(coder:device:)
-func NewImageReduceColumnMeanWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSImageReduceColumnMean {
+func NewMPSImageReduceColumnMeanWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSImageReduceColumnMean {
 	instance := getMPSImageReduceColumnMeanClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:device:"), aDecoder, device)
 	return MPSImageReduceColumnMeanFromID(rv)
 }
 
+// Deprecated: Use [NewMPSImageReduceColumnMeanWithCoderDevice] instead.
+//
+//go:fix inline
+func NewImageReduceColumnMeanWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSImageReduceColumnMean {
+	return NewMPSImageReduceColumnMeanWithCoderDevice(aDecoder, device)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSImageReduceColumnMean/init(device:)
-func NewImageReduceColumnMeanWithDevice(device metal.MTLDevice) MPSImageReduceColumnMean {
+func NewMPSImageReduceColumnMeanWithDevice(device metal.MTLDevice) MPSImageReduceColumnMean {
 	instance := getMPSImageReduceColumnMeanClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:"), device)
 	return MPSImageReduceColumnMeanFromID(rv)
+}
+
+// Deprecated: Use [NewMPSImageReduceColumnMeanWithDevice] instead.
+//
+//go:fix inline
+func NewImageReduceColumnMeanWithDevice(device metal.MTLDevice) MPSImageReduceColumnMean {
+	return NewMPSImageReduceColumnMeanWithDevice(device)
 }

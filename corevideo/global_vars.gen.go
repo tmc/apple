@@ -272,6 +272,12 @@ var (
 	//
 	// See: https://developer.apple.com/documentation/CoreVideo/kCVImageBufferTransferFunctionKey
 	KCVImageBufferTransferFunctionKey string
+	// KCVImageBufferTransferFunction_EBU_3213 is a key to the transfer function that follows the EBU 3213 standard.
+	//
+	// Deprecated: Deprecated since macOS 10.6. Use [kCVImageBufferTransferFunction_ITU_R_709_2](<https://developer.apple.com/documentation/CoreVideo/kCVImageBufferTransferFunction_ITU_R_709_2>) instead.
+	//
+	// See: https://developer.apple.com/documentation/CoreVideo/kCVImageBufferTransferFunction_EBU_3213
+	KCVImageBufferTransferFunction_EBU_3213 string
 	// See: https://developer.apple.com/documentation/CoreVideo/kCVImageBufferTransferFunction_ITU_R_2020
 	KCVImageBufferTransferFunction_ITU_R_2020 string
 	// See: https://developer.apple.com/documentation/CoreVideo/kCVImageBufferTransferFunction_ITU_R_2100_HLG
@@ -286,6 +292,12 @@ var (
 	//
 	// See: https://developer.apple.com/documentation/CoreVideo/kCVImageBufferTransferFunction_SMPTE_240M_1995
 	KCVImageBufferTransferFunction_SMPTE_240M_1995 string
+	// KCVImageBufferTransferFunction_SMPTE_C is a key to the transfer function for standard-definition video.
+	//
+	// Deprecated: Deprecated since macOS 10.6. Use [kCVImageBufferTransferFunction_ITU_R_709_2](<https://developer.apple.com/documentation/CoreVideo/kCVImageBufferTransferFunction_ITU_R_709_2>) instead.
+	//
+	// See: https://developer.apple.com/documentation/CoreVideo/kCVImageBufferTransferFunction_SMPTE_C
+	KCVImageBufferTransferFunction_SMPTE_C string
 	// See: https://developer.apple.com/documentation/CoreVideo/kCVImageBufferTransferFunction_SMPTE_ST_2084_PQ
 	KCVImageBufferTransferFunction_SMPTE_ST_2084_PQ string
 	// See: https://developer.apple.com/documentation/CoreVideo/kCVImageBufferTransferFunction_SMPTE_ST_428_1
@@ -300,6 +312,11 @@ var (
 	//
 	// See: https://developer.apple.com/documentation/CoreVideo/kCVImageBufferYCbCrMatrixKey
 	KCVImageBufferYCbCrMatrixKey string
+	//
+	// Deprecated: Deprecated since macOS 11.0. This value is no longer supported.
+	//
+	// See: https://developer.apple.com/documentation/CoreVideo/kCVImageBufferYCbCrMatrix_DCI_P3
+	KCVImageBufferYCbCrMatrix_DCI_P3 string
 	// See: https://developer.apple.com/documentation/CoreVideo/kCVImageBufferYCbCrMatrix_ITU_R_2020
 	KCVImageBufferYCbCrMatrix_ITU_R_2020 string
 	// KCVImageBufferYCbCrMatrix_ITU_R_601_4 is a key to the conversion matrix for standard digital television images, that follows the ITU R 601 standard.
@@ -310,6 +327,11 @@ var (
 	//
 	// See: https://developer.apple.com/documentation/CoreVideo/kCVImageBufferYCbCrMatrix_ITU_R_709_2
 	KCVImageBufferYCbCrMatrix_ITU_R_709_2 string
+	//
+	// Deprecated: Deprecated since macOS 11.0. This value is no longer supported.
+	//
+	// See: https://developer.apple.com/documentation/CoreVideo/kCVImageBufferYCbCrMatrix_P3_D65
+	KCVImageBufferYCbCrMatrix_P3_D65 string
 	// KCVImageBufferYCbCrMatrix_SMPTE_240M_1995 is a key to the conversion matrix for 1920 x 1135 HDTV images, that follows the SMPTE 240M 1995 standard.
 	//
 	// See: https://developer.apple.com/documentation/CoreVideo/kCVImageBufferYCbCrMatrix_SMPTE_240M_1995
@@ -326,6 +348,72 @@ var (
 	//
 	// See: https://developer.apple.com/documentation/CoreVideo/kCVMetalTextureUsage
 	KCVMetalTextureUsage string
+	// KCVOpenGLBufferHeight is the height of the buffer.
+	//
+	// Deprecated: Deprecated since macOS 10.14. OpenGL/OpenGLES is no longer supported. Use Metal APIs instead. (Define COREVIDEO_SILENCE_GL_DEPRECATION to silence these warnings)
+	//
+	// See: https://developer.apple.com/documentation/CoreVideo/kCVOpenGLBufferHeight
+	KCVOpenGLBufferHeight string
+	// KCVOpenGLBufferInternalFormat is the OpenGL internal format of this buffer.
+	//
+	// Deprecated: Deprecated since macOS 10.14. OpenGL/OpenGLES is no longer supported. Use Metal APIs instead. (Define COREVIDEO_SILENCE_GL_DEPRECATION to silence these warnings)
+	//
+	// See: https://developer.apple.com/documentation/CoreVideo/kCVOpenGLBufferInternalFormat
+	KCVOpenGLBufferInternalFormat string
+	// KCVOpenGLBufferMaximumMipmapLevel is the maximum mipmap level for this buffer.
+	//
+	// Deprecated: Deprecated since macOS 10.14. OpenGL/OpenGLES is no longer supported. Use Metal APIs instead. (Define COREVIDEO_SILENCE_GL_DEPRECATION to silence these warnings)
+	//
+	// See: https://developer.apple.com/documentation/CoreVideo/kCVOpenGLBufferMaximumMipmapLevel
+	KCVOpenGLBufferMaximumMipmapLevel string
+	// KCVOpenGLBufferPoolMaximumBufferAgeKey is the maximum time that unused buffers should be kept before they are deallocated (type [CFAbsoluteTime]).
+	//
+	// Deprecated: Deprecated since macOS 10.14. OpenGL/OpenGLES is no longer supported. Use Metal APIs instead. (Define COREVIDEO_SILENCE_GL_DEPRECATION to silence these warnings)
+	//
+	// See: https://developer.apple.com/documentation/CoreVideo/kCVOpenGLBufferPoolMaximumBufferAgeKey
+	KCVOpenGLBufferPoolMaximumBufferAgeKey string
+	// KCVOpenGLBufferPoolMinimumBufferCountKey is the minimum number of buffers to be kept in the pool (type [CFNumber]).
+	//
+	// Deprecated: Deprecated since macOS 10.14. OpenGL/OpenGLES is no longer supported. Use Metal APIs instead. (Define COREVIDEO_SILENCE_GL_DEPRECATION to silence these warnings)
+	//
+	// See: https://developer.apple.com/documentation/CoreVideo/kCVOpenGLBufferPoolMinimumBufferCountKey
+	KCVOpenGLBufferPoolMinimumBufferCountKey string
+	// KCVOpenGLBufferTarget is the OpenGL target for this buffer.
+	//
+	// Deprecated: Deprecated since macOS 10.14. OpenGL/OpenGLES is no longer supported. Use Metal APIs instead. (Define COREVIDEO_SILENCE_GL_DEPRECATION to silence these warnings)
+	//
+	// See: https://developer.apple.com/documentation/CoreVideo/kCVOpenGLBufferTarget
+	KCVOpenGLBufferTarget string
+	// KCVOpenGLBufferWidth is the width of the buffer.
+	//
+	// Deprecated: Deprecated since macOS 10.14. OpenGL/OpenGLES is no longer supported. Use Metal APIs instead. (Define COREVIDEO_SILENCE_GL_DEPRECATION to silence these warnings)
+	//
+	// See: https://developer.apple.com/documentation/CoreVideo/kCVOpenGLBufferWidth
+	KCVOpenGLBufferWidth string
+	// KCVOpenGLTextureCacheChromaSamplingModeAutomatic is the default mode if not otherwise specified.
+	//
+	// Deprecated: Deprecated since macOS 10.14. OpenGL/OpenGLES is no longer supported. Use Metal APIs instead. (Define COREVIDEO_SILENCE_GL_DEPRECATION to silence these warnings)
+	//
+	// See: https://developer.apple.com/documentation/CoreVideo/kCVOpenGLTextureCacheChromaSamplingModeAutomatic
+	KCVOpenGLTextureCacheChromaSamplingModeAutomatic string
+	// KCVOpenGLTextureCacheChromaSamplingModeBestPerformance is set the chroma sample mode to use the most performant way possible.
+	//
+	// Deprecated: Deprecated since macOS 10.14. OpenGL/OpenGLES is no longer supported. Use Metal APIs instead. (Define COREVIDEO_SILENCE_GL_DEPRECATION to silence these warnings)
+	//
+	// See: https://developer.apple.com/documentation/CoreVideo/kCVOpenGLTextureCacheChromaSamplingModeBestPerformance
+	KCVOpenGLTextureCacheChromaSamplingModeBestPerformance string
+	// KCVOpenGLTextureCacheChromaSamplingModeHighestQuality is forces the highest quality regardless of performance impact.
+	//
+	// Deprecated: Deprecated since macOS 10.14. OpenGL/OpenGLES is no longer supported. Use Metal APIs instead. (Define COREVIDEO_SILENCE_GL_DEPRECATION to silence these warnings)
+	//
+	// See: https://developer.apple.com/documentation/CoreVideo/kCVOpenGLTextureCacheChromaSamplingModeHighestQuality
+	KCVOpenGLTextureCacheChromaSamplingModeHighestQuality string
+	// KCVOpenGLTextureCacheChromaSamplingModeKey is the key used to define the cache’s requested chroma sampling mode.
+	//
+	// Deprecated: Deprecated since macOS 10.14. OpenGL/OpenGLES is no longer supported. Use Metal APIs instead. (Define COREVIDEO_SILENCE_GL_DEPRECATION to silence these warnings)
+	//
+	// See: https://developer.apple.com/documentation/CoreVideo/kCVOpenGLTextureCacheChromaSamplingModeKey
+	KCVOpenGLTextureCacheChromaSamplingModeKey string
 	// KCVPixelBufferBytesPerRowAlignmentKey is a key to a number that specifies the alignment of number of bytes per row in the pixel buffer.
 	//
 	// See: https://developer.apple.com/documentation/CoreVideo/kCVPixelBufferBytesPerRowAlignmentKey
@@ -1294,6 +1382,16 @@ func init() {
 		}
 	}
 
+	if ptr, err := purego.Dlsym(frameworkHandle, "kCVImageBufferTransferFunction_EBU_3213"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				KCVImageBufferTransferFunction_EBU_3213 = objc.GoString(cstr)
+			}
+		}
+	}
+
 	if ptr, err := purego.Dlsym(frameworkHandle, "kCVImageBufferTransferFunction_ITU_R_2020"); err == nil && ptr != 0 {
 		nsStringID := objc.IDValueAt(ptr)
 		if nsStringID != 0 {
@@ -1340,6 +1438,16 @@ func init() {
 			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
 			if cstr != nil {
 				KCVImageBufferTransferFunction_SMPTE_240M_1995 = objc.GoString(cstr)
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "kCVImageBufferTransferFunction_SMPTE_C"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				KCVImageBufferTransferFunction_SMPTE_C = objc.GoString(cstr)
 			}
 		}
 	}
@@ -1394,6 +1502,16 @@ func init() {
 		}
 	}
 
+	if ptr, err := purego.Dlsym(frameworkHandle, "kCVImageBufferYCbCrMatrix_DCI_P3"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				KCVImageBufferYCbCrMatrix_DCI_P3 = objc.GoString(cstr)
+			}
+		}
+	}
+
 	if ptr, err := purego.Dlsym(frameworkHandle, "kCVImageBufferYCbCrMatrix_ITU_R_2020"); err == nil && ptr != 0 {
 		nsStringID := objc.IDValueAt(ptr)
 		if nsStringID != 0 {
@@ -1420,6 +1538,16 @@ func init() {
 			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
 			if cstr != nil {
 				KCVImageBufferYCbCrMatrix_ITU_R_709_2 = objc.GoString(cstr)
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "kCVImageBufferYCbCrMatrix_P3_D65"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				KCVImageBufferYCbCrMatrix_P3_D65 = objc.GoString(cstr)
 			}
 		}
 	}
@@ -1474,6 +1602,116 @@ func init() {
 			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
 			if cstr != nil {
 				KCVMetalTextureUsage = objc.GoString(cstr)
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "kCVOpenGLBufferHeight"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				KCVOpenGLBufferHeight = objc.GoString(cstr)
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "kCVOpenGLBufferInternalFormat"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				KCVOpenGLBufferInternalFormat = objc.GoString(cstr)
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "kCVOpenGLBufferMaximumMipmapLevel"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				KCVOpenGLBufferMaximumMipmapLevel = objc.GoString(cstr)
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "kCVOpenGLBufferPoolMaximumBufferAgeKey"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				KCVOpenGLBufferPoolMaximumBufferAgeKey = objc.GoString(cstr)
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "kCVOpenGLBufferPoolMinimumBufferCountKey"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				KCVOpenGLBufferPoolMinimumBufferCountKey = objc.GoString(cstr)
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "kCVOpenGLBufferTarget"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				KCVOpenGLBufferTarget = objc.GoString(cstr)
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "kCVOpenGLBufferWidth"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				KCVOpenGLBufferWidth = objc.GoString(cstr)
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "kCVOpenGLTextureCacheChromaSamplingModeAutomatic"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				KCVOpenGLTextureCacheChromaSamplingModeAutomatic = objc.GoString(cstr)
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "kCVOpenGLTextureCacheChromaSamplingModeBestPerformance"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				KCVOpenGLTextureCacheChromaSamplingModeBestPerformance = objc.GoString(cstr)
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "kCVOpenGLTextureCacheChromaSamplingModeHighestQuality"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				KCVOpenGLTextureCacheChromaSamplingModeHighestQuality = objc.GoString(cstr)
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "kCVOpenGLTextureCacheChromaSamplingModeKey"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				KCVOpenGLTextureCacheChromaSamplingModeKey = objc.GoString(cstr)
 			}
 		}
 	}

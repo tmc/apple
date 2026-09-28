@@ -136,6 +136,13 @@ func NewMPSFunction() MPSFunction {
 	return rv
 }
 
+// Deprecated: Use [NewMPSFunction] instead.
+//
+//go:fix inline
+func NewFunction() MPSFunction {
+	return NewMPSFunction()
+}
+
 // # Discussion
 //
 // # Called by NSCoder to decode MPSKernels
@@ -146,10 +153,17 @@ func NewMPSFunction() MPSFunction {
 // function.
 //
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSFunction/init(coder:)
-func NewFunctionWithCoder(aDecoder foundation.INSCoder) MPSFunction {
+func NewMPSFunctionWithCoder(aDecoder foundation.INSCoder) MPSFunction {
 	instance := getMPSFunctionClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), aDecoder)
 	return MPSFunctionFromID(rv)
+}
+
+// Deprecated: Use [NewMPSFunctionWithCoder] instead.
+//
+//go:fix inline
+func NewFunctionWithCoder(aDecoder foundation.INSCoder) MPSFunction {
+	return NewMPSFunctionWithCoder(aDecoder)
 }
 
 // # Discussion

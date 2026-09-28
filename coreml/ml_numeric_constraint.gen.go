@@ -110,11 +110,25 @@ func NewMLNumericConstraint() MLNumericConstraint {
 	return rv
 }
 
+// Deprecated: Use [NewMLNumericConstraint] instead.
+//
+//go:fix inline
+func NewNumericConstraint() MLNumericConstraint {
+	return NewMLNumericConstraint()
+}
+
 // See: https://developer.apple.com/documentation/CoreML/MLNumericConstraint/init(coder:)
-func NewNumericConstraintWithCoder(coder foundation.INSCoder) MLNumericConstraint {
+func NewMLNumericConstraintWithCoder(coder foundation.INSCoder) MLNumericConstraint {
 	instance := getMLNumericConstraintClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return MLNumericConstraintFromID(rv)
+}
+
+// Deprecated: Use [NewMLNumericConstraintWithCoder] instead.
+//
+//go:fix inline
+func NewNumericConstraintWithCoder(coder foundation.INSCoder) MLNumericConstraint {
+	return NewMLNumericConstraintWithCoder(coder)
 }
 
 // See: https://developer.apple.com/documentation/CoreML/MLNumericConstraint/init(coder:)

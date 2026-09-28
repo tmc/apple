@@ -173,6 +173,13 @@ func NewAUAudioUnitBusArray() AUAudioUnitBusArray {
 	return rv
 }
 
+// Deprecated: Use [NewAUAudioUnitBusArray] instead.
+//
+//go:fix inline
+func NewAudioUnitBusArray() AUAudioUnitBusArray {
+	return NewAUAudioUnitBusArray()
+}
+
 // Initializes an empty bus array.
 //
 // owner: The audio unit that owns the bus array.
@@ -184,10 +191,17 @@ func NewAUAudioUnitBusArray() AUAudioUnitBusArray {
 // A newly-initialized bus array.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/AUAudioUnitBusArray/init(audioUnit:busType:)
-func NewAudioUnitBusArrayWithAudioUnitBusType(owner IAUAudioUnit, busType AUAudioUnitBusType) AUAudioUnitBusArray {
+func NewAUAudioUnitBusArrayWithAudioUnitBusType(owner IAUAudioUnit, busType AUAudioUnitBusType) AUAudioUnitBusArray {
 	instance := getAUAudioUnitBusArrayClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithAudioUnit:busType:"), owner, busType)
 	return AUAudioUnitBusArrayFromID(rv)
+}
+
+// Deprecated: Use [NewAUAudioUnitBusArrayWithAudioUnitBusType] instead.
+//
+//go:fix inline
+func NewAudioUnitBusArrayWithAudioUnitBusType(owner IAUAudioUnit, busType AUAudioUnitBusType) AUAudioUnitBusArray {
+	return NewAUAudioUnitBusArrayWithAudioUnitBusType(owner, busType)
 }
 
 // Initializes a bus array by making a copy of the supplied busses.
@@ -203,10 +217,17 @@ func NewAudioUnitBusArrayWithAudioUnitBusType(owner IAUAudioUnit, busType AUAudi
 // A newly-initialized bus array.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/AUAudioUnitBusArray/init(audioUnit:busType:busses:)
-func NewAudioUnitBusArrayWithAudioUnitBusTypeBusses(owner IAUAudioUnit, busType AUAudioUnitBusType, busArray []AUAudioUnitBus) AUAudioUnitBusArray {
+func NewAUAudioUnitBusArrayWithAudioUnitBusTypeBusses(owner IAUAudioUnit, busType AUAudioUnitBusType, busArray []AUAudioUnitBus) AUAudioUnitBusArray {
 	instance := getAUAudioUnitBusArrayClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithAudioUnit:busType:busses:"), owner, busType, objectivec.IObjectSliceToNSArray(busArray))
 	return AUAudioUnitBusArrayFromID(rv)
+}
+
+// Deprecated: Use [NewAUAudioUnitBusArrayWithAudioUnitBusTypeBusses] instead.
+//
+//go:fix inline
+func NewAudioUnitBusArrayWithAudioUnitBusTypeBusses(owner IAUAudioUnit, busType AUAudioUnitBusType, busArray []AUAudioUnitBus) AUAudioUnitBusArray {
+	return NewAUAudioUnitBusArrayWithAudioUnitBusTypeBusses(owner, busType, busArray)
 }
 
 // Initializes an empty bus array.

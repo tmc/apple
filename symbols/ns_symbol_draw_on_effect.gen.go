@@ -110,6 +110,13 @@ func NewNSSymbolDrawOnEffect() NSSymbolDrawOnEffect {
 	return rv
 }
 
+// Deprecated: Use [NewNSSymbolDrawOnEffect] instead.
+//
+//go:fix inline
+func NewSymbolDrawOnEffect() NSSymbolDrawOnEffect {
+	return NewNSSymbolDrawOnEffect()
+}
+
 // Returns a copy of the effect requesting an animation that applies
 // separately to each motion group.
 //

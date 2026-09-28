@@ -153,18 +153,39 @@ func NewMPSMatrixSum() MPSMatrixSum {
 	return rv
 }
 
+// Deprecated: Use [NewMPSMatrixSum] instead.
+//
+//go:fix inline
+func NewMatrixSum() MPSMatrixSum {
+	return NewMPSMatrixSum()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
-func NewMatrixSumWithCoder(aDecoder foundation.INSCoder) MPSMatrixSum {
+func NewMPSMatrixSumWithCoder(aDecoder foundation.INSCoder) MPSMatrixSum {
 	instance := getMPSMatrixSumClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), aDecoder)
 	return MPSMatrixSumFromID(rv)
 }
 
+// Deprecated: Use [NewMPSMatrixSumWithCoder] instead.
+//
+//go:fix inline
+func NewMatrixSumWithCoder(aDecoder foundation.INSCoder) MPSMatrixSum {
+	return NewMPSMatrixSumWithCoder(aDecoder)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSMatrixSum/init(coder:device:)
-func NewMatrixSumWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSMatrixSum {
+func NewMPSMatrixSumWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSMatrixSum {
 	instance := getMPSMatrixSumClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:device:"), aDecoder, device)
 	return MPSMatrixSumFromID(rv)
+}
+
+// Deprecated: Use [NewMPSMatrixSumWithCoderDevice] instead.
+//
+//go:fix inline
+func NewMatrixSumWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSMatrixSum {
+	return NewMPSMatrixSumWithCoderDevice(aDecoder, device)
 }
 
 // Initializes a new kernel object.
@@ -182,17 +203,31 @@ func NewMatrixSumWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLD
 // supported.
 //
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(device:)
-func NewMatrixSumWithDevice(device metal.MTLDevice) MPSMatrixSum {
+func NewMPSMatrixSumWithDevice(device metal.MTLDevice) MPSMatrixSum {
 	instance := getMPSMatrixSumClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:"), device)
 	return MPSMatrixSumFromID(rv)
 }
 
+// Deprecated: Use [NewMPSMatrixSumWithDevice] instead.
+//
+//go:fix inline
+func NewMatrixSumWithDevice(device metal.MTLDevice) MPSMatrixSum {
+	return NewMPSMatrixSumWithDevice(device)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSMatrixSum/init(device:count:rows:columns:transpose:)
-func NewMatrixSumWithDeviceCountRowsColumnsTranspose(device metal.MTLDevice, count uint, rows uint, columns uint, transpose bool) MPSMatrixSum {
+func NewMPSMatrixSumWithDeviceCountRowsColumnsTranspose(device metal.MTLDevice, count uint, rows uint, columns uint, transpose bool) MPSMatrixSum {
 	instance := getMPSMatrixSumClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:count:rows:columns:transpose:"), device, count, rows, columns, transpose)
 	return MPSMatrixSumFromID(rv)
+}
+
+// Deprecated: Use [NewMPSMatrixSumWithDeviceCountRowsColumnsTranspose] instead.
+//
+//go:fix inline
+func NewMatrixSumWithDeviceCountRowsColumnsTranspose(device metal.MTLDevice, count uint, rows uint, columns uint, transpose bool) MPSMatrixSum {
+	return NewMPSMatrixSumWithDeviceCountRowsColumnsTranspose(device, count, rows, columns, transpose)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSMatrixSum/init(device:count:rows:columns:transpose:)

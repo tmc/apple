@@ -88,43 +88,85 @@ func NewMPSCNNBinaryFullyConnected() MPSCNNBinaryFullyConnected {
 	return rv
 }
 
+// Deprecated: Use [NewMPSCNNBinaryFullyConnected] instead.
+//
+//go:fix inline
+func NewCNNBinaryFullyConnected() MPSCNNBinaryFullyConnected {
+	return NewMPSCNNBinaryFullyConnected()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
-func NewCNNBinaryFullyConnectedWithCoder(aDecoder foundation.INSCoder) MPSCNNBinaryFullyConnected {
+func NewMPSCNNBinaryFullyConnectedWithCoder(aDecoder foundation.INSCoder) MPSCNNBinaryFullyConnected {
 	instance := getMPSCNNBinaryFullyConnectedClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), aDecoder)
 	return MPSCNNBinaryFullyConnectedFromID(rv)
 }
 
+// Deprecated: Use [NewMPSCNNBinaryFullyConnectedWithCoder] instead.
+//
+//go:fix inline
+func NewCNNBinaryFullyConnectedWithCoder(aDecoder foundation.INSCoder) MPSCNNBinaryFullyConnected {
+	return NewMPSCNNBinaryFullyConnectedWithCoder(aDecoder)
+}
+
 // Initializes a fully connected convolution layer with binary weights.
 //
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNBinaryFullyConnected/init(coder:device:)
-func NewCNNBinaryFullyConnectedWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNBinaryFullyConnected {
+func NewMPSCNNBinaryFullyConnectedWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNBinaryFullyConnected {
 	instance := getMPSCNNBinaryFullyConnectedClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:device:"), aDecoder, device)
 	return MPSCNNBinaryFullyConnectedFromID(rv)
 }
 
+// Deprecated: Use [NewMPSCNNBinaryFullyConnectedWithCoderDevice] instead.
+//
+//go:fix inline
+func NewCNNBinaryFullyConnectedWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNBinaryFullyConnected {
+	return NewMPSCNNBinaryFullyConnectedWithCoderDevice(aDecoder, device)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNKernel/init(device:)
-func NewCNNBinaryFullyConnectedWithDevice(device metal.MTLDevice) MPSCNNBinaryFullyConnected {
+func NewMPSCNNBinaryFullyConnectedWithDevice(device metal.MTLDevice) MPSCNNBinaryFullyConnected {
 	instance := getMPSCNNBinaryFullyConnectedClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:"), device)
 	return MPSCNNBinaryFullyConnectedFromID(rv)
 }
 
+// Deprecated: Use [NewMPSCNNBinaryFullyConnectedWithDevice] instead.
+//
+//go:fix inline
+func NewCNNBinaryFullyConnectedWithDevice(device metal.MTLDevice) MPSCNNBinaryFullyConnected {
+	return NewMPSCNNBinaryFullyConnectedWithDevice(device)
+}
+
 // Initializes a fully connected convolution layer with binary weights.
 //
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNBinaryFullyConnected/init(device:convolutionData:outputBiasTerms:outputScaleTerms:inputBiasTerms:inputScaleTerms:type:flags:)
-func NewCNNBinaryFullyConnectedWithDeviceConvolutionDataOutputBiasTermsOutputScaleTermsInputBiasTermsInputScaleTermsTypeFlags(device metal.MTLDevice, convolutionData MPSCNNConvolutionDataSource, outputBiasTerms *float32, outputScaleTerms *float32, inputBiasTerms *float32, inputScaleTerms *float32, type_ MPSCNNBinaryConvolutionType, flags MPSCNNBinaryConvolutionFlags) MPSCNNBinaryFullyConnected {
+func NewMPSCNNBinaryFullyConnectedWithDeviceConvolutionDataOutputBiasTermsOutputScaleTermsInputBiasTermsInputScaleTermsTypeFlags(device metal.MTLDevice, convolutionData MPSCNNConvolutionDataSource, outputBiasTerms *float32, outputScaleTerms *float32, inputBiasTerms *float32, inputScaleTerms *float32, type_ MPSCNNBinaryConvolutionType, flags MPSCNNBinaryConvolutionFlags) MPSCNNBinaryFullyConnected {
 	instance := getMPSCNNBinaryFullyConnectedClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:convolutionData:outputBiasTerms:outputScaleTerms:inputBiasTerms:inputScaleTerms:type:flags:"), device, convolutionData, outputBiasTerms, outputScaleTerms, inputBiasTerms, inputScaleTerms, type_, flags)
 	return MPSCNNBinaryFullyConnectedFromID(rv)
 }
 
+// Deprecated: Use [NewMPSCNNBinaryFullyConnectedWithDeviceConvolutionDataOutputBiasTermsOutputScaleTermsInputBiasTermsInputScaleTermsTypeFlags] instead.
+//
+//go:fix inline
+func NewCNNBinaryFullyConnectedWithDeviceConvolutionDataOutputBiasTermsOutputScaleTermsInputBiasTermsInputScaleTermsTypeFlags(device metal.MTLDevice, convolutionData MPSCNNConvolutionDataSource, outputBiasTerms *float32, outputScaleTerms *float32, inputBiasTerms *float32, inputScaleTerms *float32, type_ MPSCNNBinaryConvolutionType, flags MPSCNNBinaryConvolutionFlags) MPSCNNBinaryFullyConnected {
+	return NewMPSCNNBinaryFullyConnectedWithDeviceConvolutionDataOutputBiasTermsOutputScaleTermsInputBiasTermsInputScaleTermsTypeFlags(device, convolutionData, outputBiasTerms, outputScaleTerms, inputBiasTerms, inputScaleTerms, type_, flags)
+}
+
 // Initializes a fully connected convolution layer with binary weights.
 //
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNBinaryFullyConnected/init(device:convolutionData:scaleValue:type:flags:)
-func NewCNNBinaryFullyConnectedWithDeviceConvolutionDataScaleValueTypeFlags(device metal.MTLDevice, convolutionData MPSCNNConvolutionDataSource, scaleValue float32, type_ MPSCNNBinaryConvolutionType, flags MPSCNNBinaryConvolutionFlags) MPSCNNBinaryFullyConnected {
+func NewMPSCNNBinaryFullyConnectedWithDeviceConvolutionDataScaleValueTypeFlags(device metal.MTLDevice, convolutionData MPSCNNConvolutionDataSource, scaleValue float32, type_ MPSCNNBinaryConvolutionType, flags MPSCNNBinaryConvolutionFlags) MPSCNNBinaryFullyConnected {
 	instance := getMPSCNNBinaryFullyConnectedClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:convolutionData:scaleValue:type:flags:"), device, convolutionData, scaleValue, type_, flags)
 	return MPSCNNBinaryFullyConnectedFromID(rv)
+}
+
+// Deprecated: Use [NewMPSCNNBinaryFullyConnectedWithDeviceConvolutionDataScaleValueTypeFlags] instead.
+//
+//go:fix inline
+func NewCNNBinaryFullyConnectedWithDeviceConvolutionDataScaleValueTypeFlags(device metal.MTLDevice, convolutionData MPSCNNConvolutionDataSource, scaleValue float32, type_ MPSCNNBinaryConvolutionType, flags MPSCNNBinaryConvolutionFlags) MPSCNNBinaryFullyConnected {
+	return NewMPSCNNBinaryFullyConnectedWithDeviceConvolutionDataScaleValueTypeFlags(device, convolutionData, scaleValue, type_, flags)
 }

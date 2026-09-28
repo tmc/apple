@@ -121,11 +121,25 @@ func NewCAAnimationGroup() CAAnimationGroup {
 	return rv
 }
 
+// Deprecated: Use [NewCAAnimationGroup] instead.
+//
+//go:fix inline
+func NewAnimationGroup() CAAnimationGroup {
+	return NewCAAnimationGroup()
+}
+
 // See: https://developer.apple.com/documentation/QuartzCore/CAAnimation/init(coder:)
-func NewAnimationGroupWithCoder(coder foundation.INSCoder) CAAnimationGroup {
+func NewCAAnimationGroupWithCoder(coder foundation.INSCoder) CAAnimationGroup {
 	instance := getCAAnimationGroupClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return CAAnimationGroupFromID(rv)
+}
+
+// Deprecated: Use [NewCAAnimationGroupWithCoder] instead.
+//
+//go:fix inline
+func NewAnimationGroupWithCoder(coder foundation.INSCoder) CAAnimationGroup {
+	return NewCAAnimationGroupWithCoder(coder)
 }
 
 // An array of [CAAnimation] objects to be evaluated in the time space of the

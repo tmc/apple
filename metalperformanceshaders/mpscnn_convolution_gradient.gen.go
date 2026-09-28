@@ -56,6 +56,8 @@ func (mc MPSCNNConvolutionGradientClass) Alloc() MPSCNNConvolutionGradient {
 //   - [MPSCNNConvolutionGradient.GradientOption]
 //   - [MPSCNNConvolutionGradient.SetGradientOption]
 //   - [MPSCNNConvolutionGradient.Groups]
+//   - [MPSCNNConvolutionGradient.SerializeWeightsAndBiases]
+//   - [MPSCNNConvolutionGradient.SetSerializeWeightsAndBiases]
 //   - [MPSCNNConvolutionGradient.SourceGradientFeatureChannels]
 //   - [MPSCNNConvolutionGradient.SourceImageFeatureChannels]
 //
@@ -92,6 +94,8 @@ func MPSCNNConvolutionGradientFromID(id objc.ID) MPSCNNConvolutionGradient {
 //   - [IMPSCNNConvolutionGradient.GradientOption]
 //   - [IMPSCNNConvolutionGradient.SetGradientOption]
 //   - [IMPSCNNConvolutionGradient.Groups]
+//   - [IMPSCNNConvolutionGradient.SerializeWeightsAndBiases]
+//   - [IMPSCNNConvolutionGradient.SetSerializeWeightsAndBiases]
 //   - [IMPSCNNConvolutionGradient.SourceGradientFeatureChannels]
 //   - [IMPSCNNConvolutionGradient.SourceImageFeatureChannels]
 //
@@ -115,6 +119,8 @@ type IMPSCNNConvolutionGradient interface {
 	GradientOption() MPSCNNConvolutionGradientOption
 	SetGradientOption(value MPSCNNConvolutionGradientOption)
 	Groups() uint
+	SerializeWeightsAndBiases() bool
+	SetSerializeWeightsAndBiases(value bool)
 	SourceGradientFeatureChannels() uint
 	SourceImageFeatureChannels() uint
 
@@ -143,32 +149,67 @@ func NewMPSCNNConvolutionGradient() MPSCNNConvolutionGradient {
 	return rv
 }
 
+// Deprecated: Use [NewMPSCNNConvolutionGradient] instead.
+//
+//go:fix inline
+func NewCNNConvolutionGradient() MPSCNNConvolutionGradient {
+	return NewMPSCNNConvolutionGradient()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
-func NewCNNConvolutionGradientWithCoder(aDecoder foundation.INSCoder) MPSCNNConvolutionGradient {
+func NewMPSCNNConvolutionGradientWithCoder(aDecoder foundation.INSCoder) MPSCNNConvolutionGradient {
 	instance := getMPSCNNConvolutionGradientClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), aDecoder)
 	return MPSCNNConvolutionGradientFromID(rv)
 }
 
+// Deprecated: Use [NewMPSCNNConvolutionGradientWithCoder] instead.
+//
+//go:fix inline
+func NewCNNConvolutionGradientWithCoder(aDecoder foundation.INSCoder) MPSCNNConvolutionGradient {
+	return NewMPSCNNConvolutionGradientWithCoder(aDecoder)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNConvolutionGradient/init(coder:device:)
-func NewCNNConvolutionGradientWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNConvolutionGradient {
+func NewMPSCNNConvolutionGradientWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNConvolutionGradient {
 	instance := getMPSCNNConvolutionGradientClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:device:"), aDecoder, device)
 	return MPSCNNConvolutionGradientFromID(rv)
 }
 
+// Deprecated: Use [NewMPSCNNConvolutionGradientWithCoderDevice] instead.
+//
+//go:fix inline
+func NewCNNConvolutionGradientWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNConvolutionGradient {
+	return NewMPSCNNConvolutionGradientWithCoderDevice(aDecoder, device)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNGradientKernel/init(device:)
-func NewCNNConvolutionGradientWithDevice(device metal.MTLDevice) MPSCNNConvolutionGradient {
+func NewMPSCNNConvolutionGradientWithDevice(device metal.MTLDevice) MPSCNNConvolutionGradient {
 	instance := getMPSCNNConvolutionGradientClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:"), device)
 	return MPSCNNConvolutionGradientFromID(rv)
 }
 
+// Deprecated: Use [NewMPSCNNConvolutionGradientWithDevice] instead.
+//
+//go:fix inline
+func NewCNNConvolutionGradientWithDevice(device metal.MTLDevice) MPSCNNConvolutionGradient {
+	return NewMPSCNNConvolutionGradientWithDevice(device)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNConvolutionGradient/init(device:weights:)
-func NewCNNConvolutionGradientWithDeviceWeights(device metal.MTLDevice, weights MPSCNNConvolutionDataSource) MPSCNNConvolutionGradient {
+func NewMPSCNNConvolutionGradientWithDeviceWeights(device metal.MTLDevice, weights MPSCNNConvolutionDataSource) MPSCNNConvolutionGradient {
 	instance := getMPSCNNConvolutionGradientClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:weights:"), device, weights)
 	return MPSCNNConvolutionGradientFromID(rv)
+}
+
+// Deprecated: Use [NewMPSCNNConvolutionGradientWithDeviceWeights] instead.
+//
+//go:fix inline
+func NewCNNConvolutionGradientWithDeviceWeights(device metal.MTLDevice, weights MPSCNNConvolutionDataSource) MPSCNNConvolutionGradient {
+	return NewMPSCNNConvolutionGradientWithDeviceWeights(device, weights)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNConvolutionGradient/init(device:weights:)
@@ -212,6 +253,15 @@ func (c MPSCNNConvolutionGradient) SetGradientOption(value MPSCNNConvolutionGrad
 func (c MPSCNNConvolutionGradient) Groups() uint {
 	rv := objc.Send[uint](c.ID, objc.Sel("groups"))
 	return rv
+}
+
+// See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNConvolutionGradient/serializeWeightsAndBiases
+func (c MPSCNNConvolutionGradient) SerializeWeightsAndBiases() bool {
+	rv := objc.Send[bool](c.ID, objc.Sel("serializeWeightsAndBiases"))
+	return rv
+}
+func (c MPSCNNConvolutionGradient) SetSerializeWeightsAndBiases(value bool) {
+	objc.Send[struct{}](c.ID, objc.Sel("setSerializeWeightsAndBiases:"), value)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNConvolutionGradient/sourceGradientFeatureChannels

@@ -104,32 +104,67 @@ func NewMPSNDArrayIdentity() MPSNDArrayIdentity {
 	return rv
 }
 
+// Deprecated: Use [NewMPSNDArrayIdentity] instead.
+//
+//go:fix inline
+func NewNDArrayIdentity() MPSNDArrayIdentity {
+	return NewMPSNDArrayIdentity()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
-func NewNDArrayIdentityWithCoder(aDecoder foundation.INSCoder) MPSNDArrayIdentity {
+func NewMPSNDArrayIdentityWithCoder(aDecoder foundation.INSCoder) MPSNDArrayIdentity {
 	instance := getMPSNDArrayIdentityClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), aDecoder)
 	return MPSNDArrayIdentityFromID(rv)
 }
 
+// Deprecated: Use [NewMPSNDArrayIdentityWithCoder] instead.
+//
+//go:fix inline
+func NewNDArrayIdentityWithCoder(aDecoder foundation.INSCoder) MPSNDArrayIdentity {
+	return NewMPSNDArrayIdentityWithCoder(aDecoder)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNDArrayUnaryKernel/init(coder:device:)
-func NewNDArrayIdentityWithCoderDevice(coder foundation.INSCoder, device metal.MTLDevice) MPSNDArrayIdentity {
+func NewMPSNDArrayIdentityWithCoderDevice(coder foundation.INSCoder, device metal.MTLDevice) MPSNDArrayIdentity {
 	instance := getMPSNDArrayIdentityClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:device:"), coder, device)
 	return MPSNDArrayIdentityFromID(rv)
 }
 
+// Deprecated: Use [NewMPSNDArrayIdentityWithCoderDevice] instead.
+//
+//go:fix inline
+func NewNDArrayIdentityWithCoderDevice(coder foundation.INSCoder, device metal.MTLDevice) MPSNDArrayIdentity {
+	return NewMPSNDArrayIdentityWithCoderDevice(coder, device)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNDArrayIdentity/init(device:)
-func NewNDArrayIdentityWithDevice(device metal.MTLDevice) MPSNDArrayIdentity {
+func NewMPSNDArrayIdentityWithDevice(device metal.MTLDevice) MPSNDArrayIdentity {
 	instance := getMPSNDArrayIdentityClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:"), device)
 	return MPSNDArrayIdentityFromID(rv)
 }
 
+// Deprecated: Use [NewMPSNDArrayIdentityWithDevice] instead.
+//
+//go:fix inline
+func NewNDArrayIdentityWithDevice(device metal.MTLDevice) MPSNDArrayIdentity {
+	return NewMPSNDArrayIdentityWithDevice(device)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNDArrayMultiaryKernel/init(device:sourceCount:)
-func NewNDArrayIdentityWithDeviceSourceCount(device metal.MTLDevice, count uint) MPSNDArrayIdentity {
+func NewMPSNDArrayIdentityWithDeviceSourceCount(device metal.MTLDevice, count uint) MPSNDArrayIdentity {
 	instance := getMPSNDArrayIdentityClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:sourceCount:"), device, count)
 	return MPSNDArrayIdentityFromID(rv)
+}
+
+// Deprecated: Use [NewMPSNDArrayIdentityWithDeviceSourceCount] instead.
+//
+//go:fix inline
+func NewNDArrayIdentityWithDeviceSourceCount(device metal.MTLDevice, count uint) MPSNDArrayIdentity {
+	return NewMPSNDArrayIdentityWithDeviceSourceCount(device, count)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNDArrayIdentity/reshape(with:commandBuffer:sourceArray:dimensionCount:dimensionSizes:destinationArray:)

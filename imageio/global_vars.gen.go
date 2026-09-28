@@ -1110,6 +1110,12 @@ var (
 	//
 	// See: https://developer.apple.com/documentation/ImageIO/kCGImagePropertyExifSubsecTimeDigitized
 	KCGImagePropertyExifSubsecTimeDigitized string
+	// KCGImagePropertyExifSubsecTimeOrginal is the fraction of seconds for the original date and time tag.
+	//
+	// Deprecated: Deprecated since macOS 10.11. No longer supported
+	//
+	// See: https://developer.apple.com/documentation/ImageIO/kCGImagePropertyExifSubsecTimeOrginal
+	KCGImagePropertyExifSubsecTimeOrginal string
 	// KCGImagePropertyExifSubsecTimeOriginal is the fraction of seconds for the original date and time tag.
 	//
 	// See: https://developer.apple.com/documentation/ImageIO/kCGImagePropertyExifSubsecTimeOriginal
@@ -5387,6 +5393,16 @@ func init() {
 			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
 			if cstr != nil {
 				KCGImagePropertyExifSubsecTimeDigitized = objc.GoString(cstr)
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "kCGImagePropertyExifSubsecTimeOrginal"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				KCGImagePropertyExifSubsecTimeOrginal = objc.GoString(cstr)
 			}
 		}
 	}

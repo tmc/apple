@@ -148,6 +148,13 @@ func NewNSFetchedPropertyDescription() NSFetchedPropertyDescription {
 	return rv
 }
 
+// Deprecated: Use [NewNSFetchedPropertyDescription] instead.
+//
+//go:fix inline
+func NewFetchedPropertyDescription() NSFetchedPropertyDescription {
+	return NewNSFetchedPropertyDescription()
+}
+
 // The fetch request of the receiver.
 //
 // # Discussion

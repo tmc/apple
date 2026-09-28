@@ -92,11 +92,25 @@ func NewMPSNNInitialGradientNode() MPSNNInitialGradientNode {
 	return rv
 }
 
+// Deprecated: Use [NewMPSNNInitialGradientNode] instead.
+//
+//go:fix inline
+func NewInitialGradientNode() MPSNNInitialGradientNode {
+	return NewMPSNNInitialGradientNode()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNInitialGradientNode/init(source:)
-func NewInitialGradientNodeWithSource(source IMPSNNImageNode) MPSNNInitialGradientNode {
+func NewMPSNNInitialGradientNodeWithSource(source IMPSNNImageNode) MPSNNInitialGradientNode {
 	instance := getMPSNNInitialGradientNodeClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithSource:"), source)
 	return MPSNNInitialGradientNodeFromID(rv)
+}
+
+// Deprecated: Use [NewMPSNNInitialGradientNodeWithSource] instead.
+//
+//go:fix inline
+func NewInitialGradientNodeWithSource(source IMPSNNImageNode) MPSNNInitialGradientNode {
+	return NewMPSNNInitialGradientNodeWithSource(source)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNInitialGradientNode/init(source:)

@@ -118,6 +118,13 @@ func NewMTLMotionKeyframeData() MTLMotionKeyframeData {
 	return rv
 }
 
+// Deprecated: Use [NewMTLMotionKeyframeData] instead.
+//
+//go:fix inline
+func NewMotionKeyframeData() MTLMotionKeyframeData {
+	return NewMTLMotionKeyframeData()
+}
+
 // Creates a new keyframe object.
 //
 // See: https://developer.apple.com/documentation/Metal/MTLMotionKeyframeData/data

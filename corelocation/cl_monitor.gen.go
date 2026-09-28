@@ -138,6 +138,13 @@ func NewCLMonitor() CLMonitor {
 	return rv
 }
 
+// Deprecated: Use [NewCLMonitor] instead.
+//
+//go:fix inline
+func NewMonitor() CLMonitor {
+	return NewCLMonitor()
+}
+
 // Adds a condition to monitor with the identifier you provide.
 //
 // condition: A [CLCondition] to monitor for.

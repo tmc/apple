@@ -109,6 +109,13 @@ func NewMTLTextureReferenceType() MTLTextureReferenceType {
 	return rv
 }
 
+// Deprecated: Use [NewMTLTextureReferenceType] instead.
+//
+//go:fix inline
+func NewTextureReferenceType() MTLTextureReferenceType {
+	return NewMTLTextureReferenceType()
+}
+
 // The texture type of the texture.
 //
 // See: https://developer.apple.com/documentation/Metal/MTLTextureReferenceType/textureType

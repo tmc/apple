@@ -100,18 +100,39 @@ func NewMPSNNScaleNode() MPSNNScaleNode {
 	return rv
 }
 
+// Deprecated: Use [NewMPSNNScaleNode] instead.
+//
+//go:fix inline
+func NewScaleNode() MPSNNScaleNode {
+	return NewMPSNNScaleNode()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNScaleNode/init(source:outputSize:)
-func NewScaleNodeWithSourceOutputSize(sourceNode IMPSNNImageNode, size metal.MTLSize) MPSNNScaleNode {
+func NewMPSNNScaleNodeWithSourceOutputSize(sourceNode IMPSNNImageNode, size metal.MTLSize) MPSNNScaleNode {
 	instance := getMPSNNScaleNodeClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithSource:outputSize:"), sourceNode, size)
 	return MPSNNScaleNodeFromID(rv)
 }
 
+// Deprecated: Use [NewMPSNNScaleNodeWithSourceOutputSize] instead.
+//
+//go:fix inline
+func NewScaleNodeWithSourceOutputSize(sourceNode IMPSNNImageNode, size metal.MTLSize) MPSNNScaleNode {
+	return NewMPSNNScaleNodeWithSourceOutputSize(sourceNode, size)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNScaleNode/init(source:transformProvider:outputSize:)
-func NewScaleNodeWithSourceTransformProviderOutputSize(sourceNode IMPSNNImageNode, transformProvider MPSImageTransformProvider, size metal.MTLSize) MPSNNScaleNode {
+func NewMPSNNScaleNodeWithSourceTransformProviderOutputSize(sourceNode IMPSNNImageNode, transformProvider MPSImageTransformProvider, size metal.MTLSize) MPSNNScaleNode {
 	instance := getMPSNNScaleNodeClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithSource:transformProvider:outputSize:"), sourceNode, transformProvider, size)
 	return MPSNNScaleNodeFromID(rv)
+}
+
+// Deprecated: Use [NewMPSNNScaleNodeWithSourceTransformProviderOutputSize] instead.
+//
+//go:fix inline
+func NewScaleNodeWithSourceTransformProviderOutputSize(sourceNode IMPSNNImageNode, transformProvider MPSImageTransformProvider, size metal.MTLSize) MPSNNScaleNode {
+	return NewMPSNNScaleNodeWithSourceTransformProviderOutputSize(sourceNode, transformProvider, size)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNScaleNode/init(source:outputSize:)

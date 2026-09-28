@@ -110,6 +110,13 @@ func NewNSSymbolPulseEffect() NSSymbolPulseEffect {
 	return rv
 }
 
+// Deprecated: Use [NewNSSymbolPulseEffect] instead.
+//
+//go:fix inline
+func NewSymbolPulseEffect() NSSymbolPulseEffect {
+	return NewNSSymbolPulseEffect()
+}
+
 // A copy of the effect requesting an animation that pulses only the layers
 // marked to always pulse.
 //

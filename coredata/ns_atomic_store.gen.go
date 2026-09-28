@@ -200,6 +200,13 @@ func NewNSAtomicStore() NSAtomicStore {
 	return rv
 }
 
+// Deprecated: Use [NewNSAtomicStore] instead.
+//
+//go:fix inline
+func NewAtomicStore() NSAtomicStore {
+	return NewNSAtomicStore()
+}
+
 // Creates an atomic store at the specified location.
 //
 // coordinator: The persistent store coordinator.
@@ -231,10 +238,17 @@ func NewNSAtomicStore() NSAtomicStore {
 // See: https://developer.apple.com/documentation/CoreData/NSAtomicStore/init(persistentStoreCoordinator:configurationName:at:options:)
 //
 // [Store options]: https://developer.apple.com/documentation/CoreData/store-options
-func NewAtomicStoreWithPersistentStoreCoordinatorConfigurationNameURLOptions(coordinator INSPersistentStoreCoordinator, configurationName string, url foundation.NSURL, options foundation.INSDictionary) NSAtomicStore {
+func NewNSAtomicStoreWithPersistentStoreCoordinatorConfigurationNameURLOptions(coordinator INSPersistentStoreCoordinator, configurationName string, url foundation.NSURL, options foundation.INSDictionary) NSAtomicStore {
 	instance := getNSAtomicStoreClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithPersistentStoreCoordinator:configurationName:URL:options:"), coordinator, objc.String(configurationName), url, options)
 	return NSAtomicStoreFromID(rv)
+}
+
+// Deprecated: Use [NewNSAtomicStoreWithPersistentStoreCoordinatorConfigurationNameURLOptions] instead.
+//
+//go:fix inline
+func NewAtomicStoreWithPersistentStoreCoordinatorConfigurationNameURLOptions(coordinator INSPersistentStoreCoordinator, configurationName string, url foundation.NSURL, options foundation.INSDictionary) NSAtomicStore {
+	return NewNSAtomicStoreWithPersistentStoreCoordinatorConfigurationNameURLOptions(coordinator, configurationName, url, options)
 }
 
 // Loads the cache nodes for the receiver.

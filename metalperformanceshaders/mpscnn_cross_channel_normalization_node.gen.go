@@ -111,18 +111,39 @@ func NewMPSCNNCrossChannelNormalizationNode() MPSCNNCrossChannelNormalizationNod
 	return rv
 }
 
+// Deprecated: Use [NewMPSCNNCrossChannelNormalizationNode] instead.
+//
+//go:fix inline
+func NewCNNCrossChannelNormalizationNode() MPSCNNCrossChannelNormalizationNode {
+	return NewMPSCNNCrossChannelNormalizationNode()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNCrossChannelNormalizationNode/init(source:)
-func NewCNNCrossChannelNormalizationNodeWithSource(sourceNode IMPSNNImageNode) MPSCNNCrossChannelNormalizationNode {
+func NewMPSCNNCrossChannelNormalizationNodeWithSource(sourceNode IMPSNNImageNode) MPSCNNCrossChannelNormalizationNode {
 	instance := getMPSCNNCrossChannelNormalizationNodeClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithSource:"), sourceNode)
 	return MPSCNNCrossChannelNormalizationNodeFromID(rv)
 }
 
+// Deprecated: Use [NewMPSCNNCrossChannelNormalizationNodeWithSource] instead.
+//
+//go:fix inline
+func NewCNNCrossChannelNormalizationNodeWithSource(sourceNode IMPSNNImageNode) MPSCNNCrossChannelNormalizationNode {
+	return NewMPSCNNCrossChannelNormalizationNodeWithSource(sourceNode)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNCrossChannelNormalizationNode/init(source:kernelSize:)
-func NewCNNCrossChannelNormalizationNodeWithSourceKernelSize(sourceNode IMPSNNImageNode, kernelSize uint) MPSCNNCrossChannelNormalizationNode {
+func NewMPSCNNCrossChannelNormalizationNodeWithSourceKernelSize(sourceNode IMPSNNImageNode, kernelSize uint) MPSCNNCrossChannelNormalizationNode {
 	instance := getMPSCNNCrossChannelNormalizationNodeClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithSource:kernelSize:"), sourceNode, kernelSize)
 	return MPSCNNCrossChannelNormalizationNodeFromID(rv)
+}
+
+// Deprecated: Use [NewMPSCNNCrossChannelNormalizationNodeWithSourceKernelSize] instead.
+//
+//go:fix inline
+func NewCNNCrossChannelNormalizationNodeWithSourceKernelSize(sourceNode IMPSNNImageNode, kernelSize uint) MPSCNNCrossChannelNormalizationNode {
+	return NewMPSCNNCrossChannelNormalizationNodeWithSourceKernelSize(sourceNode, kernelSize)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNCrossChannelNormalizationNode/init(source:kernelSize:)

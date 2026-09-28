@@ -8,12 +8,12 @@ import (
 	"github.com/tmc/apple/coreservices"
 )
 
-func ExampleAbortErr() {
-	err := coreservices.AbortErrValue
+func ExampleAbortErrConstants() {
+	err := coreservices.AbortErr
 	fmt.Printf("%s (%d)\n", err, int(err))
 
 	// Output:
-	// AbortErrValue (-27)
+	// AbortErr (-27)
 }
 
 func ExampleLSHandlerOptions() {

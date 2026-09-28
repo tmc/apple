@@ -127,6 +127,13 @@ func NewMTLCommandBufferDescriptor() MTLCommandBufferDescriptor {
 	return rv
 }
 
+// Deprecated: Use [NewMTLCommandBufferDescriptor] instead.
+//
+//go:fix inline
+func NewCommandBufferDescriptor() MTLCommandBufferDescriptor {
+	return NewMTLCommandBufferDescriptor()
+}
+
 // The shader logging configuration that the command buffer uses.
 //
 // See: https://developer.apple.com/documentation/Metal/MTLCommandBufferDescriptor/logState

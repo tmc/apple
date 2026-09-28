@@ -6,6 +6,7 @@ import (
 	"fmt"
 )
 
+// Deprecated: Deprecated since macOS 14.0.
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSAccelerationStructureStatus
 type MPSAccelerationStructureStatus uint
 
@@ -27,6 +28,7 @@ func (e MPSAccelerationStructureStatus) String() string {
 	}
 }
 
+// Deprecated: Deprecated since macOS 14.0.
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSAccelerationStructureUsage
 type MPSAccelerationStructureUsage uint
 
@@ -117,6 +119,7 @@ func (e MPSAlphaType) String() string {
 	}
 }
 
+// Deprecated: Deprecated since macOS 14.0.
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSBoundingBoxIntersectionTestType
 type MPSBoundingBoxIntersectionTestType uint
 
@@ -1174,6 +1177,7 @@ func (e MPSNNTrainingStyle) String() string {
 	}
 }
 
+// Deprecated: Deprecated since macOS 14.0.
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSPolygonType
 type MPSPolygonType uint
 
@@ -1400,6 +1404,7 @@ func (e MPSRayDataType) String() string {
 	}
 }
 
+// Deprecated: Deprecated since macOS 14.0.
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSRayMaskOperator
 type MPSRayMaskOperator uint
 
@@ -1461,6 +1466,7 @@ func (e MPSRayMaskOperator) String() string {
 	}
 }
 
+// Deprecated: Deprecated since macOS 14.0.
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSRayMaskOptions
 type MPSRayMaskOptions uint
 
@@ -1546,6 +1552,7 @@ func (e MPSTransformType) String() string {
 	}
 }
 
+// Deprecated: Deprecated since macOS 14.0.
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSTriangleIntersectionTestType
 type MPSTriangleIntersectionTestType uint
 

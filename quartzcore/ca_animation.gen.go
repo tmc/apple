@@ -4,7 +4,6 @@ package quartzcore
 
 import (
 	"sync"
-	"unsafe"
 
 	"github.com/tmc/apple/corefoundation"
 	"github.com/tmc/apple/foundation"
@@ -267,19 +266,40 @@ func NewCAAnimation() CAAnimation {
 	return rv
 }
 
+// Deprecated: Use [NewCAAnimation] instead.
+//
+//go:fix inline
+func NewAnimation() CAAnimation {
+	return NewCAAnimation()
+}
+
 // See: https://developer.apple.com/documentation/QuartzCore/CAAnimation/init(coder:)
-func NewAnimationWithCoder(coder foundation.INSCoder) CAAnimation {
+func NewCAAnimationWithCoder(coder foundation.INSCoder) CAAnimation {
 	instance := getCAAnimationClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return CAAnimationFromID(rv)
 }
 
+// Deprecated: Use [NewCAAnimationWithCoder] instead.
+//
+//go:fix inline
+func NewAnimationWithCoder(coder foundation.INSCoder) CAAnimation {
+	return NewCAAnimationWithCoder(coder)
+}
+
 // Creates an animation from a SceneKit animation.
 //
 // See: https://developer.apple.com/documentation/QuartzCore/CAAnimation/init(SCNAnimation:)
-func NewAnimationWithSCNAnimation(animation unsafe.Pointer) CAAnimation {
+func NewCAAnimationWithSCNAnimation(animation objectivec.IObject) CAAnimation {
 	rv := objc.Send[objc.ID](objc.ID(getCAAnimationClass().class), objc.Sel("animationWithSCNAnimation:"), animation)
 	return CAAnimationFromID(rv)
+}
+
+// Deprecated: Use [NewCAAnimationWithSCNAnimation] instead.
+//
+//go:fix inline
+func NewAnimationWithSCNAnimation(animation objectivec.IObject) CAAnimation {
+	return NewCAAnimationWithSCNAnimation(animation)
 }
 
 // Specifies whether the value of the property for a given key is archived.

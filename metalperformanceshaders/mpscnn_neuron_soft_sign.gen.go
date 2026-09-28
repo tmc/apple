@@ -92,23 +92,67 @@ func NewMPSCNNNeuronSoftSign() MPSCNNNeuronSoftSign {
 	return rv
 }
 
+// Deprecated: Use [NewMPSCNNNeuronSoftSign] instead.
+//
+//go:fix inline
+func NewCNNNeuronSoftSign() MPSCNNNeuronSoftSign {
+	return NewMPSCNNNeuronSoftSign()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
-func NewCNNNeuronSoftSignWithCoder(aDecoder foundation.INSCoder) MPSCNNNeuronSoftSign {
+func NewMPSCNNNeuronSoftSignWithCoder(aDecoder foundation.INSCoder) MPSCNNNeuronSoftSign {
 	instance := getMPSCNNNeuronSoftSignClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), aDecoder)
 	return MPSCNNNeuronSoftSignFromID(rv)
 }
 
+// Deprecated: Use [NewMPSCNNNeuronSoftSignWithCoder] instead.
+//
+//go:fix inline
+func NewCNNNeuronSoftSignWithCoder(aDecoder foundation.INSCoder) MPSCNNNeuronSoftSign {
+	return NewMPSCNNNeuronSoftSignWithCoder(aDecoder)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNNeuron/init(coder:device:)
-func NewCNNNeuronSoftSignWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNNeuronSoftSign {
+func NewMPSCNNNeuronSoftSignWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNNeuronSoftSign {
 	instance := getMPSCNNNeuronSoftSignClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:device:"), aDecoder, device)
 	return MPSCNNNeuronSoftSignFromID(rv)
 }
 
+// Deprecated: Use [NewMPSCNNNeuronSoftSignWithCoderDevice] instead.
+//
+//go:fix inline
+func NewCNNNeuronSoftSignWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNNeuronSoftSign {
+	return NewMPSCNNNeuronSoftSignWithCoderDevice(aDecoder, device)
+}
+
+// Initializes a softsign neuron filter.
+//
+// See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNNeuronSoftSign/init(device:)
+func NewMPSCNNNeuronSoftSignWithDevice(device metal.MTLDevice) MPSCNNNeuronSoftSign {
+	instance := getMPSCNNNeuronSoftSignClass().Alloc()
+	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:"), device)
+	return MPSCNNNeuronSoftSignFromID(rv)
+}
+
+// Deprecated: Use [NewMPSCNNNeuronSoftSignWithDevice] instead.
+//
+//go:fix inline
+func NewCNNNeuronSoftSignWithDevice(device metal.MTLDevice) MPSCNNNeuronSoftSign {
+	return NewMPSCNNNeuronSoftSignWithDevice(device)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNNeuron/init(device:neuronDescriptor:)
-func NewCNNNeuronSoftSignWithDeviceNeuronDescriptor(device metal.MTLDevice, neuronDescriptor IMPSNNNeuronDescriptor) MPSCNNNeuronSoftSign {
+func NewMPSCNNNeuronSoftSignWithDeviceNeuronDescriptor(device metal.MTLDevice, neuronDescriptor IMPSNNNeuronDescriptor) MPSCNNNeuronSoftSign {
 	instance := getMPSCNNNeuronSoftSignClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:neuronDescriptor:"), device, neuronDescriptor)
 	return MPSCNNNeuronSoftSignFromID(rv)
+}
+
+// Deprecated: Use [NewMPSCNNNeuronSoftSignWithDeviceNeuronDescriptor] instead.
+//
+//go:fix inline
+func NewCNNNeuronSoftSignWithDeviceNeuronDescriptor(device metal.MTLDevice, neuronDescriptor IMPSNNNeuronDescriptor) MPSCNNNeuronSoftSign {
+	return NewMPSCNNNeuronSoftSignWithDeviceNeuronDescriptor(device, neuronDescriptor)
 }

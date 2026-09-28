@@ -106,11 +106,25 @@ func NewMLStateConstraint() MLStateConstraint {
 	return rv
 }
 
+// Deprecated: Use [NewMLStateConstraint] instead.
+//
+//go:fix inline
+func NewStateConstraint() MLStateConstraint {
+	return NewMLStateConstraint()
+}
+
 // See: https://developer.apple.com/documentation/CoreML/MLStateConstraint/init(coder:)
-func NewStateConstraintWithCoder(coder foundation.INSCoder) MLStateConstraint {
+func NewMLStateConstraintWithCoder(coder foundation.INSCoder) MLStateConstraint {
 	instance := getMLStateConstraintClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return MLStateConstraintFromID(rv)
+}
+
+// Deprecated: Use [NewMLStateConstraintWithCoder] instead.
+//
+//go:fix inline
+func NewStateConstraintWithCoder(coder foundation.INSCoder) MLStateConstraint {
+	return NewMLStateConstraintWithCoder(coder)
 }
 
 // See: https://developer.apple.com/documentation/CoreML/MLStateConstraint/init(coder:)

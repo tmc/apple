@@ -160,18 +160,39 @@ func NewMPSImageEDLines() MPSImageEDLines {
 	return rv
 }
 
+// Deprecated: Use [NewMPSImageEDLines] instead.
+//
+//go:fix inline
+func NewImageEDLines() MPSImageEDLines {
+	return NewMPSImageEDLines()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
-func NewImageEDLinesWithCoder(aDecoder foundation.INSCoder) MPSImageEDLines {
+func NewMPSImageEDLinesWithCoder(aDecoder foundation.INSCoder) MPSImageEDLines {
 	instance := getMPSImageEDLinesClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), aDecoder)
 	return MPSImageEDLinesFromID(rv)
 }
 
+// Deprecated: Use [NewMPSImageEDLinesWithCoder] instead.
+//
+//go:fix inline
+func NewImageEDLinesWithCoder(aDecoder foundation.INSCoder) MPSImageEDLines {
+	return NewMPSImageEDLinesWithCoder(aDecoder)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSImageEDLines/init(coder:device:)
-func NewImageEDLinesWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSImageEDLines {
+func NewMPSImageEDLinesWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSImageEDLines {
 	instance := getMPSImageEDLinesClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:device:"), aDecoder, device)
 	return MPSImageEDLinesFromID(rv)
+}
+
+// Deprecated: Use [NewMPSImageEDLinesWithCoderDevice] instead.
+//
+//go:fix inline
+func NewImageEDLinesWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSImageEDLines {
+	return NewMPSImageEDLinesWithCoderDevice(aDecoder, device)
 }
 
 // Initializes a new kernel object.
@@ -189,17 +210,31 @@ func NewImageEDLinesWithCoderDevice(aDecoder foundation.INSCoder, device metal.M
 // supported.
 //
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(device:)
-func NewImageEDLinesWithDevice(device metal.MTLDevice) MPSImageEDLines {
+func NewMPSImageEDLinesWithDevice(device metal.MTLDevice) MPSImageEDLines {
 	instance := getMPSImageEDLinesClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:"), device)
 	return MPSImageEDLinesFromID(rv)
 }
 
+// Deprecated: Use [NewMPSImageEDLinesWithDevice] instead.
+//
+//go:fix inline
+func NewImageEDLinesWithDevice(device metal.MTLDevice) MPSImageEDLines {
+	return NewMPSImageEDLinesWithDevice(device)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSImageEDLines/init(device:gaussianSigma:minLineLength:maxLines:detailRatio:gradientThreshold:lineErrorThreshold:mergeLocalityThreshold:)
-func NewImageEDLinesWithDeviceGaussianSigmaMinLineLengthMaxLinesDetailRatioGradientThresholdLineErrorThresholdMergeLocalityThreshold(device metal.MTLDevice, gaussianSigma float32, minLineLength uint16, maxLines uint, detailRatio uint16, gradientThreshold float32, lineErrorThreshold float32, mergeLocalityThreshold float32) MPSImageEDLines {
+func NewMPSImageEDLinesWithDeviceGaussianSigmaMinLineLengthMaxLinesDetailRatioGradientThresholdLineErrorThresholdMergeLocalityThreshold(device metal.MTLDevice, gaussianSigma float32, minLineLength uint16, maxLines uint, detailRatio uint16, gradientThreshold float32, lineErrorThreshold float32, mergeLocalityThreshold float32) MPSImageEDLines {
 	instance := getMPSImageEDLinesClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:gaussianSigma:minLineLength:maxLines:detailRatio:gradientThreshold:lineErrorThreshold:mergeLocalityThreshold:"), device, gaussianSigma, minLineLength, maxLines, detailRatio, gradientThreshold, lineErrorThreshold, mergeLocalityThreshold)
 	return MPSImageEDLinesFromID(rv)
+}
+
+// Deprecated: Use [NewMPSImageEDLinesWithDeviceGaussianSigmaMinLineLengthMaxLinesDetailRatioGradientThresholdLineErrorThresholdMergeLocalityThreshold] instead.
+//
+//go:fix inline
+func NewImageEDLinesWithDeviceGaussianSigmaMinLineLengthMaxLinesDetailRatioGradientThresholdLineErrorThresholdMergeLocalityThreshold(device metal.MTLDevice, gaussianSigma float32, minLineLength uint16, maxLines uint, detailRatio uint16, gradientThreshold float32, lineErrorThreshold float32, mergeLocalityThreshold float32) MPSImageEDLines {
+	return NewMPSImageEDLinesWithDeviceGaussianSigmaMinLineLengthMaxLinesDetailRatioGradientThresholdLineErrorThresholdMergeLocalityThreshold(device, gaussianSigma, minLineLength, maxLines, detailRatio, gradientThreshold, lineErrorThreshold, mergeLocalityThreshold)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSImageEDLines/init(device:gaussianSigma:minLineLength:maxLines:detailRatio:gradientThreshold:lineErrorThreshold:mergeLocalityThreshold:)

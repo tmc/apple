@@ -109,32 +109,67 @@ func NewMPSNNGramMatrixCalculation() MPSNNGramMatrixCalculation {
 	return rv
 }
 
+// Deprecated: Use [NewMPSNNGramMatrixCalculation] instead.
+//
+//go:fix inline
+func NewGramMatrixCalculation() MPSNNGramMatrixCalculation {
+	return NewMPSNNGramMatrixCalculation()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
-func NewGramMatrixCalculationWithCoder(aDecoder foundation.INSCoder) MPSNNGramMatrixCalculation {
+func NewMPSNNGramMatrixCalculationWithCoder(aDecoder foundation.INSCoder) MPSNNGramMatrixCalculation {
 	instance := getMPSNNGramMatrixCalculationClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), aDecoder)
 	return MPSNNGramMatrixCalculationFromID(rv)
 }
 
+// Deprecated: Use [NewMPSNNGramMatrixCalculationWithCoder] instead.
+//
+//go:fix inline
+func NewGramMatrixCalculationWithCoder(aDecoder foundation.INSCoder) MPSNNGramMatrixCalculation {
+	return NewMPSNNGramMatrixCalculationWithCoder(aDecoder)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNGramMatrixCalculation/init(coder:device:)
-func NewGramMatrixCalculationWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSNNGramMatrixCalculation {
+func NewMPSNNGramMatrixCalculationWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSNNGramMatrixCalculation {
 	instance := getMPSNNGramMatrixCalculationClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:device:"), aDecoder, device)
 	return MPSNNGramMatrixCalculationFromID(rv)
 }
 
+// Deprecated: Use [NewMPSNNGramMatrixCalculationWithCoderDevice] instead.
+//
+//go:fix inline
+func NewGramMatrixCalculationWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSNNGramMatrixCalculation {
+	return NewMPSNNGramMatrixCalculationWithCoderDevice(aDecoder, device)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNGramMatrixCalculation/init(device:)
-func NewGramMatrixCalculationWithDevice(device metal.MTLDevice) MPSNNGramMatrixCalculation {
+func NewMPSNNGramMatrixCalculationWithDevice(device metal.MTLDevice) MPSNNGramMatrixCalculation {
 	instance := getMPSNNGramMatrixCalculationClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:"), device)
 	return MPSNNGramMatrixCalculationFromID(rv)
 }
 
+// Deprecated: Use [NewMPSNNGramMatrixCalculationWithDevice] instead.
+//
+//go:fix inline
+func NewGramMatrixCalculationWithDevice(device metal.MTLDevice) MPSNNGramMatrixCalculation {
+	return NewMPSNNGramMatrixCalculationWithDevice(device)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNGramMatrixCalculation/init(device:alpha:)
-func NewGramMatrixCalculationWithDeviceAlpha(device metal.MTLDevice, alpha float32) MPSNNGramMatrixCalculation {
+func NewMPSNNGramMatrixCalculationWithDeviceAlpha(device metal.MTLDevice, alpha float32) MPSNNGramMatrixCalculation {
 	instance := getMPSNNGramMatrixCalculationClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:alpha:"), device, alpha)
 	return MPSNNGramMatrixCalculationFromID(rv)
+}
+
+// Deprecated: Use [NewMPSNNGramMatrixCalculationWithDeviceAlpha] instead.
+//
+//go:fix inline
+func NewGramMatrixCalculationWithDeviceAlpha(device metal.MTLDevice, alpha float32) MPSNNGramMatrixCalculation {
+	return NewMPSNNGramMatrixCalculationWithDeviceAlpha(device, alpha)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNGramMatrixCalculation/init(device:alpha:)

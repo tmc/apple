@@ -121,6 +121,13 @@ func NewNSPersistentHistoryChangeRequest() NSPersistentHistoryChangeRequest {
 	return rv
 }
 
+// Deprecated: Use [NewNSPersistentHistoryChangeRequest] instead.
+//
+//go:fix inline
+func NewPersistentHistoryChangeRequest() NSPersistentHistoryChangeRequest {
+	return NewNSPersistentHistoryChangeRequest()
+}
+
 // Retrieves history since a given date.
 //
 // date: The date used to define the start of the fetch history.

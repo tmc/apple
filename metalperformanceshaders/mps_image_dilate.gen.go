@@ -134,25 +134,53 @@ func NewMPSImageDilate() MPSImageDilate {
 	return rv
 }
 
+// Deprecated: Use [NewMPSImageDilate] instead.
+//
+//go:fix inline
+func NewImageDilate() MPSImageDilate {
+	return NewMPSImageDilate()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
-func NewImageDilateWithCoder(aDecoder foundation.INSCoder) MPSImageDilate {
+func NewMPSImageDilateWithCoder(aDecoder foundation.INSCoder) MPSImageDilate {
 	instance := getMPSImageDilateClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), aDecoder)
 	return MPSImageDilateFromID(rv)
 }
 
+// Deprecated: Use [NewMPSImageDilateWithCoder] instead.
+//
+//go:fix inline
+func NewImageDilateWithCoder(aDecoder foundation.INSCoder) MPSImageDilate {
+	return NewMPSImageDilateWithCoder(aDecoder)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSImageDilate/init(coder:device:)
-func NewImageDilateWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSImageDilate {
+func NewMPSImageDilateWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSImageDilate {
 	instance := getMPSImageDilateClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:device:"), aDecoder, device)
 	return MPSImageDilateFromID(rv)
 }
 
+// Deprecated: Use [NewMPSImageDilateWithCoderDevice] instead.
+//
+//go:fix inline
+func NewImageDilateWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSImageDilate {
+	return NewMPSImageDilateWithCoderDevice(aDecoder, device)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSUnaryImageKernel/init(device:)
-func NewImageDilateWithDevice(device metal.MTLDevice) MPSImageDilate {
+func NewMPSImageDilateWithDevice(device metal.MTLDevice) MPSImageDilate {
 	instance := getMPSImageDilateClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:"), device)
 	return MPSImageDilateFromID(rv)
+}
+
+// Deprecated: Use [NewMPSImageDilateWithDevice] instead.
+//
+//go:fix inline
+func NewImageDilateWithDevice(device metal.MTLDevice) MPSImageDilate {
+	return NewMPSImageDilateWithDevice(device)
 }
 
 // Initializes the kernel with a specified width, height, and weight values.
@@ -184,10 +212,17 @@ func NewImageDilateWithDevice(device metal.MTLDevice) MPSImageDilate {
 // error.
 //
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSImageDilate/init(device:kernelWidth:kernelHeight:values:)
-func NewImageDilateWithDeviceKernelWidthKernelHeightValues(device metal.MTLDevice, kernelWidth uint, kernelHeight uint, values *float32) MPSImageDilate {
+func NewMPSImageDilateWithDeviceKernelWidthKernelHeightValues(device metal.MTLDevice, kernelWidth uint, kernelHeight uint, values *float32) MPSImageDilate {
 	instance := getMPSImageDilateClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:kernelWidth:kernelHeight:values:"), device, kernelWidth, kernelHeight, values)
 	return MPSImageDilateFromID(rv)
+}
+
+// Deprecated: Use [NewMPSImageDilateWithDeviceKernelWidthKernelHeightValues] instead.
+//
+//go:fix inline
+func NewImageDilateWithDeviceKernelWidthKernelHeightValues(device metal.MTLDevice, kernelWidth uint, kernelHeight uint, values *float32) MPSImageDilate {
+	return NewMPSImageDilateWithDeviceKernelWidthKernelHeightValues(device, kernelWidth, kernelHeight, values)
 }
 
 // Initializes the kernel with a specified width, height, and weight values.

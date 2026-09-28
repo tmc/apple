@@ -118,6 +118,13 @@ func NewNSSymbolDrawOffEffect() NSSymbolDrawOffEffect {
 	return rv
 }
 
+// Deprecated: Use [NewNSSymbolDrawOffEffect] instead.
+//
+//go:fix inline
+func NewSymbolDrawOffEffect() NSSymbolDrawOffEffect {
+	return NewNSSymbolDrawOffEffect()
+}
+
 // Returns a copy of the effect requesting an animation that applies
 // separately to each motion group.
 //

@@ -92,11 +92,25 @@ func NewMPSNNReshapeNode() MPSNNReshapeNode {
 	return rv
 }
 
+// Deprecated: Use [NewMPSNNReshapeNode] instead.
+//
+//go:fix inline
+func NewReshapeNode() MPSNNReshapeNode {
+	return NewMPSNNReshapeNode()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNReshapeNode/init(source:resultWidth:resultHeight:resultFeatureChannels:)
-func NewReshapeNodeWithSourceResultWidthResultHeightResultFeatureChannels(source IMPSNNImageNode, resultWidth uint, resultHeight uint, resultFeatureChannels uint) MPSNNReshapeNode {
+func NewMPSNNReshapeNodeWithSourceResultWidthResultHeightResultFeatureChannels(source IMPSNNImageNode, resultWidth uint, resultHeight uint, resultFeatureChannels uint) MPSNNReshapeNode {
 	instance := getMPSNNReshapeNodeClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithSource:resultWidth:resultHeight:resultFeatureChannels:"), source, resultWidth, resultHeight, resultFeatureChannels)
 	return MPSNNReshapeNodeFromID(rv)
+}
+
+// Deprecated: Use [NewMPSNNReshapeNodeWithSourceResultWidthResultHeightResultFeatureChannels] instead.
+//
+//go:fix inline
+func NewReshapeNodeWithSourceResultWidthResultHeightResultFeatureChannels(source IMPSNNImageNode, resultWidth uint, resultHeight uint, resultFeatureChannels uint) MPSNNReshapeNode {
+	return NewMPSNNReshapeNodeWithSourceResultWidthResultHeightResultFeatureChannels(source, resultWidth, resultHeight, resultFeatureChannels)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNReshapeNode/init(source:resultWidth:resultHeight:resultFeatureChannels:)

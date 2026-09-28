@@ -275,6 +275,13 @@ func NewMTLRenderPassDescriptor() MTLRenderPassDescriptor {
 	return rv
 }
 
+// Deprecated: Use [NewMTLRenderPassDescriptor] instead.
+//
+//go:fix inline
+func NewRenderPassDescriptor() MTLRenderPassDescriptor {
+	return NewMTLRenderPassDescriptor()
+}
+
 // Retrieves the programmable sample positions set for a render pass.
 //
 // positions: A pointer to a destination array of sample positions where Metal writes the

@@ -156,6 +156,13 @@ func NewNSBatchInsertRequest() NSBatchInsertRequest {
 	return rv
 }
 
+// Deprecated: Use [NewNSBatchInsertRequest] instead.
+//
+//go:fix inline
+func NewBatchInsertRequest() NSBatchInsertRequest {
+	return NewNSBatchInsertRequest()
+}
+
 // Creates a batch-insertion request for a named managed entity, and provides
 // an array of data dictionaries for insertion.
 //
@@ -169,10 +176,17 @@ func NewNSBatchInsertRequest() NSBatchInsertRequest {
 // A batch-insertion request.
 //
 // See: https://developer.apple.com/documentation/CoreData/NSBatchInsertRequest/init(entityName:objects:)
-func NewBatchInsertRequestWithEntityNameObjects(entityName string, dictionaries foundation.INSDictionary) NSBatchInsertRequest {
+func NewNSBatchInsertRequestWithEntityNameObjects(entityName string, dictionaries foundation.INSDictionary) NSBatchInsertRequest {
 	instance := getNSBatchInsertRequestClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithEntityName:objects:"), objc.String(entityName), dictionaries)
 	return NSBatchInsertRequestFromID(rv)
+}
+
+// Deprecated: Use [NewNSBatchInsertRequestWithEntityNameObjects] instead.
+//
+//go:fix inline
+func NewBatchInsertRequestWithEntityNameObjects(entityName string, dictionaries foundation.INSDictionary) NSBatchInsertRequest {
+	return NewNSBatchInsertRequestWithEntityNameObjects(entityName, dictionaries)
 }
 
 // Creates a batch-insertion request for a managed entity, and provides an
@@ -188,10 +202,17 @@ func NewBatchInsertRequestWithEntityNameObjects(entityName string, dictionaries 
 // A batch-insertion request.
 //
 // See: https://developer.apple.com/documentation/CoreData/NSBatchInsertRequest/init(entity:objects:)
-func NewBatchInsertRequestWithEntityObjects(entity INSEntityDescription, dictionaries foundation.INSDictionary) NSBatchInsertRequest {
+func NewNSBatchInsertRequestWithEntityObjects(entity INSEntityDescription, dictionaries foundation.INSDictionary) NSBatchInsertRequest {
 	instance := getNSBatchInsertRequestClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithEntity:objects:"), entity, dictionaries)
 	return NSBatchInsertRequestFromID(rv)
+}
+
+// Deprecated: Use [NewNSBatchInsertRequestWithEntityObjects] instead.
+//
+//go:fix inline
+func NewBatchInsertRequestWithEntityObjects(entity INSEntityDescription, dictionaries foundation.INSDictionary) NSBatchInsertRequest {
+	return NewNSBatchInsertRequestWithEntityObjects(entity, dictionaries)
 }
 
 // Creates a batch-insertion request for a managed entity, and specifies a

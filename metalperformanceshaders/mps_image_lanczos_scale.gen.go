@@ -99,23 +99,51 @@ func NewMPSImageLanczosScale() MPSImageLanczosScale {
 	return rv
 }
 
+// Deprecated: Use [NewMPSImageLanczosScale] instead.
+//
+//go:fix inline
+func NewImageLanczosScale() MPSImageLanczosScale {
+	return NewMPSImageLanczosScale()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
-func NewImageLanczosScaleWithCoder(aDecoder foundation.INSCoder) MPSImageLanczosScale {
+func NewMPSImageLanczosScaleWithCoder(aDecoder foundation.INSCoder) MPSImageLanczosScale {
 	instance := getMPSImageLanczosScaleClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), aDecoder)
 	return MPSImageLanczosScaleFromID(rv)
 }
 
+// Deprecated: Use [NewMPSImageLanczosScaleWithCoder] instead.
+//
+//go:fix inline
+func NewImageLanczosScaleWithCoder(aDecoder foundation.INSCoder) MPSImageLanczosScale {
+	return NewMPSImageLanczosScaleWithCoder(aDecoder)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSImageLanczosScale/init(coder:device:)
-func NewImageLanczosScaleWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSImageLanczosScale {
+func NewMPSImageLanczosScaleWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSImageLanczosScale {
 	instance := getMPSImageLanczosScaleClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:device:"), aDecoder, device)
 	return MPSImageLanczosScaleFromID(rv)
 }
 
+// Deprecated: Use [NewMPSImageLanczosScaleWithCoderDevice] instead.
+//
+//go:fix inline
+func NewImageLanczosScaleWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSImageLanczosScale {
+	return NewMPSImageLanczosScaleWithCoderDevice(aDecoder, device)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSImageLanczosScale/init(device:)
-func NewImageLanczosScaleWithDevice(device metal.MTLDevice) MPSImageLanczosScale {
+func NewMPSImageLanczosScaleWithDevice(device metal.MTLDevice) MPSImageLanczosScale {
 	instance := getMPSImageLanczosScaleClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:"), device)
 	return MPSImageLanczosScaleFromID(rv)
+}
+
+// Deprecated: Use [NewMPSImageLanczosScaleWithDevice] instead.
+//
+//go:fix inline
+func NewImageLanczosScaleWithDevice(device metal.MTLDevice) MPSImageLanczosScale {
+	return NewMPSImageLanczosScaleWithDevice(device)
 }

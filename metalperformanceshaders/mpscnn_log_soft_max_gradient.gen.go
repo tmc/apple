@@ -86,23 +86,51 @@ func NewMPSCNNLogSoftMaxGradient() MPSCNNLogSoftMaxGradient {
 	return rv
 }
 
+// Deprecated: Use [NewMPSCNNLogSoftMaxGradient] instead.
+//
+//go:fix inline
+func NewCNNLogSoftMaxGradient() MPSCNNLogSoftMaxGradient {
+	return NewMPSCNNLogSoftMaxGradient()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
-func NewCNNLogSoftMaxGradientWithCoder(aDecoder foundation.INSCoder) MPSCNNLogSoftMaxGradient {
+func NewMPSCNNLogSoftMaxGradientWithCoder(aDecoder foundation.INSCoder) MPSCNNLogSoftMaxGradient {
 	instance := getMPSCNNLogSoftMaxGradientClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), aDecoder)
 	return MPSCNNLogSoftMaxGradientFromID(rv)
 }
 
+// Deprecated: Use [NewMPSCNNLogSoftMaxGradientWithCoder] instead.
+//
+//go:fix inline
+func NewCNNLogSoftMaxGradientWithCoder(aDecoder foundation.INSCoder) MPSCNNLogSoftMaxGradient {
+	return NewMPSCNNLogSoftMaxGradientWithCoder(aDecoder)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNLogSoftMaxGradient/init(coder:device:)
-func NewCNNLogSoftMaxGradientWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNLogSoftMaxGradient {
+func NewMPSCNNLogSoftMaxGradientWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNLogSoftMaxGradient {
 	instance := getMPSCNNLogSoftMaxGradientClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:device:"), aDecoder, device)
 	return MPSCNNLogSoftMaxGradientFromID(rv)
 }
 
+// Deprecated: Use [NewMPSCNNLogSoftMaxGradientWithCoderDevice] instead.
+//
+//go:fix inline
+func NewCNNLogSoftMaxGradientWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNLogSoftMaxGradient {
+	return NewMPSCNNLogSoftMaxGradientWithCoderDevice(aDecoder, device)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNLogSoftMaxGradient/init(device:)
-func NewCNNLogSoftMaxGradientWithDevice(device metal.MTLDevice) MPSCNNLogSoftMaxGradient {
+func NewMPSCNNLogSoftMaxGradientWithDevice(device metal.MTLDevice) MPSCNNLogSoftMaxGradient {
 	instance := getMPSCNNLogSoftMaxGradientClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:"), device)
 	return MPSCNNLogSoftMaxGradientFromID(rv)
+}
+
+// Deprecated: Use [NewMPSCNNLogSoftMaxGradientWithDevice] instead.
+//
+//go:fix inline
+func NewCNNLogSoftMaxGradientWithDevice(device metal.MTLDevice) MPSCNNLogSoftMaxGradient {
+	return NewMPSCNNLogSoftMaxGradientWithDevice(device)
 }

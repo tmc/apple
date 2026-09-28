@@ -86,4 +86,11 @@ func NewMLCPUComputeDevice() MLCPUComputeDevice {
 	return rv
 }
 
+// Deprecated: Use [NewMLCPUComputeDevice] instead.
+//
+//go:fix inline
+func NewCPUComputeDevice() MLCPUComputeDevice {
+	return NewMLCPUComputeDevice()
+}
+
 // Protocol methods for MLComputeDeviceProtocol

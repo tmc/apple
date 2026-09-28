@@ -175,11 +175,25 @@ func NewCASpringAnimation() CASpringAnimation {
 	return rv
 }
 
+// Deprecated: Use [NewCASpringAnimation] instead.
+//
+//go:fix inline
+func NewSpringAnimation() CASpringAnimation {
+	return NewCASpringAnimation()
+}
+
 // See: https://developer.apple.com/documentation/QuartzCore/CAAnimation/init(coder:)
-func NewSpringAnimationWithCoder(coder foundation.INSCoder) CASpringAnimation {
+func NewCASpringAnimationWithCoder(coder foundation.INSCoder) CASpringAnimation {
 	instance := getCASpringAnimationClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return CASpringAnimationFromID(rv)
+}
+
+// Deprecated: Use [NewCASpringAnimationWithCoder] instead.
+//
+//go:fix inline
+func NewSpringAnimationWithCoder(coder foundation.INSCoder) CASpringAnimation {
+	return NewCASpringAnimationWithCoder(coder)
 }
 
 // Creates and returns an [CAPropertyAnimation] instance for the specified key
@@ -192,16 +206,30 @@ func NewSpringAnimationWithCoder(coder foundation.INSCoder) CASpringAnimation {
 // A new instance of [CAPropertyAnimation] with the key path set to `keyPath`.
 //
 // See: https://developer.apple.com/documentation/QuartzCore/CAPropertyAnimation/init(keyPath:)
-func NewSpringAnimationWithKeyPath(path string) CASpringAnimation {
+func NewCASpringAnimationWithKeyPath(path string) CASpringAnimation {
 	rv := objc.Send[objc.ID](objc.ID(getCASpringAnimationClass().class), objc.Sel("animationWithKeyPath:"), objc.String(path))
 	return CASpringAnimationFromID(rv)
 }
 
+// Deprecated: Use [NewCASpringAnimationWithKeyPath] instead.
+//
+//go:fix inline
+func NewSpringAnimationWithKeyPath(path string) CASpringAnimation {
+	return NewCASpringAnimationWithKeyPath(path)
+}
+
 // See: https://developer.apple.com/documentation/QuartzCore/CASpringAnimation/init(perceptualDuration:bounce:)
-func NewSpringAnimationWithPerceptualDurationBounce(perceptualDuration corefoundation.CFTimeInterval, bounce float64) CASpringAnimation {
+func NewCASpringAnimationWithPerceptualDurationBounce(perceptualDuration corefoundation.CFTimeInterval, bounce float64) CASpringAnimation {
 	instance := getCASpringAnimationClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithPerceptualDuration:bounce:"), perceptualDuration, bounce)
 	return CASpringAnimationFromID(rv)
+}
+
+// Deprecated: Use [NewCASpringAnimationWithPerceptualDurationBounce] instead.
+//
+//go:fix inline
+func NewSpringAnimationWithPerceptualDurationBounce(perceptualDuration corefoundation.CFTimeInterval, bounce float64) CASpringAnimation {
+	return NewCASpringAnimationWithPerceptualDurationBounce(perceptualDuration, bounce)
 }
 
 // See: https://developer.apple.com/documentation/QuartzCore/CASpringAnimation/init(perceptualDuration:bounce:)

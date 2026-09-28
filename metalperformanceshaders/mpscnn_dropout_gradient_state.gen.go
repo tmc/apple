@@ -99,39 +99,81 @@ func NewMPSCNNDropoutGradientState() MPSCNNDropoutGradientState {
 	return rv
 }
 
+// Deprecated: Use [NewMPSCNNDropoutGradientState] instead.
+//
+//go:fix inline
+func NewCNNDropoutGradientState() MPSCNNDropoutGradientState {
+	return NewMPSCNNDropoutGradientState()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSState/init(device:bufferSize:)
-func NewCNNDropoutGradientStateWithDeviceBufferSize(device metal.MTLDevice, bufferSize uintptr) MPSCNNDropoutGradientState {
+func NewMPSCNNDropoutGradientStateWithDeviceBufferSize(device metal.MTLDevice, bufferSize uintptr) MPSCNNDropoutGradientState {
 	instance := getMPSCNNDropoutGradientStateClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:bufferSize:"), device, bufferSize)
 	return MPSCNNDropoutGradientStateFromID(rv)
 }
 
+// Deprecated: Use [NewMPSCNNDropoutGradientStateWithDeviceBufferSize] instead.
+//
+//go:fix inline
+func NewCNNDropoutGradientStateWithDeviceBufferSize(device metal.MTLDevice, bufferSize uintptr) MPSCNNDropoutGradientState {
+	return NewMPSCNNDropoutGradientStateWithDeviceBufferSize(device, bufferSize)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSState/init(device:resourceList:)
-func NewCNNDropoutGradientStateWithDeviceResourceList(device metal.MTLDevice, resourceList IMPSStateResourceList) MPSCNNDropoutGradientState {
+func NewMPSCNNDropoutGradientStateWithDeviceResourceList(device metal.MTLDevice, resourceList IMPSStateResourceList) MPSCNNDropoutGradientState {
 	instance := getMPSCNNDropoutGradientStateClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:resourceList:"), device, resourceList)
 	return MPSCNNDropoutGradientStateFromID(rv)
 }
 
+// Deprecated: Use [NewMPSCNNDropoutGradientStateWithDeviceResourceList] instead.
+//
+//go:fix inline
+func NewCNNDropoutGradientStateWithDeviceResourceList(device metal.MTLDevice, resourceList IMPSStateResourceList) MPSCNNDropoutGradientState {
+	return NewMPSCNNDropoutGradientStateWithDeviceResourceList(device, resourceList)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSState/init(device:textureDescriptor:)
-func NewCNNDropoutGradientStateWithDeviceTextureDescriptor(device metal.MTLDevice, descriptor metal.MTLTextureDescriptor) MPSCNNDropoutGradientState {
+func NewMPSCNNDropoutGradientStateWithDeviceTextureDescriptor(device metal.MTLDevice, descriptor metal.MTLTextureDescriptor) MPSCNNDropoutGradientState {
 	instance := getMPSCNNDropoutGradientStateClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:textureDescriptor:"), device, descriptor)
 	return MPSCNNDropoutGradientStateFromID(rv)
 }
 
+// Deprecated: Use [NewMPSCNNDropoutGradientStateWithDeviceTextureDescriptor] instead.
+//
+//go:fix inline
+func NewCNNDropoutGradientStateWithDeviceTextureDescriptor(device metal.MTLDevice, descriptor metal.MTLTextureDescriptor) MPSCNNDropoutGradientState {
+	return NewMPSCNNDropoutGradientStateWithDeviceTextureDescriptor(device, descriptor)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSState/init(resource:)
-func NewCNNDropoutGradientStateWithResource(resource metal.MTLResource) MPSCNNDropoutGradientState {
+func NewMPSCNNDropoutGradientStateWithResource(resource metal.MTLResource) MPSCNNDropoutGradientState {
 	instance := getMPSCNNDropoutGradientStateClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithResource:"), resource)
 	return MPSCNNDropoutGradientStateFromID(rv)
 }
 
+// Deprecated: Use [NewMPSCNNDropoutGradientStateWithResource] instead.
+//
+//go:fix inline
+func NewCNNDropoutGradientStateWithResource(resource metal.MTLResource) MPSCNNDropoutGradientState {
+	return NewMPSCNNDropoutGradientStateWithResource(resource)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSState/init(resources:)
-func NewCNNDropoutGradientStateWithResources(resources []objectivec.IObject) MPSCNNDropoutGradientState {
+func NewMPSCNNDropoutGradientStateWithResources(resources []objectivec.IObject) MPSCNNDropoutGradientState {
 	instance := getMPSCNNDropoutGradientStateClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithResources:"), objectivec.IObjectSliceToNSArray(resources))
 	return MPSCNNDropoutGradientStateFromID(rv)
+}
+
+// Deprecated: Use [NewMPSCNNDropoutGradientStateWithResources] instead.
+//
+//go:fix inline
+func NewCNNDropoutGradientStateWithResources(resources []objectivec.IObject) MPSCNNDropoutGradientState {
+	return NewMPSCNNDropoutGradientStateWithResources(resources)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNDropoutGradientState/maskData()

@@ -167,7 +167,7 @@ func defaultOutputWorkgroup() appleos.OSWorkgroup {
 	size := uint32(unsafe.Sizeof(device))
 	addr := coreaudio.AudioObjectPropertyAddress{
 		MSelector: uint32(coreaudio.KAudioHardwarePropertyDefaultOutputDevice),
-		MScope:    uint32(coreaudio.KAudioObjectPropertyScopeGlobalValue),
+		MScope:    uint32(coreaudio.KAudioObjectPropertyScopeGlobal),
 		MElement:  uint32(coreaudio.KAudioObjectPropertyElementMain),
 	}
 	if rc := coreaudio.AudioObjectGetPropertyData(uint32(coreaudio.KAudioObjectSystemObject), &addr, 0, nil, &size, unsafe.Pointer(&device)); rc != 0 {

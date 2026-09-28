@@ -115,6 +115,13 @@ func NewNSSymbolReplaceContentTransition() NSSymbolReplaceContentTransition {
 	return rv
 }
 
+// Deprecated: Use [NewNSSymbolReplaceContentTransition] instead.
+//
+//go:fix inline
+func NewSymbolReplaceContentTransition() NSSymbolReplaceContentTransition {
+	return NewNSSymbolReplaceContentTransition()
+}
+
 // An effect that replaces each layer separately.
 //
 // # Return Value

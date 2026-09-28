@@ -110,6 +110,13 @@ func NewMLModelStructure() MLModelStructure {
 	return rv
 }
 
+// Deprecated: Use [NewMLModelStructure] instead.
+//
+//go:fix inline
+func NewModelStructure() MLModelStructure {
+	return NewMLModelStructure()
+}
+
 // Construct the model structure asynchronously given the location of its
 // on-disk representation.
 //

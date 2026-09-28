@@ -239,9 +239,12 @@ type NSFetchedResultsControllerDelegateConfig struct {
 
 // NewNSFetchedResultsControllerDelegate creates an Objective-C object implementing the [NSFetchedResultsControllerDelegate] protocol.
 //
-// Each call registers a unique Objective-C class containing only the methods
-// set in config. This means [NSObject.RespondsToSelector] works correctly
-// for optional delegate methods — only non-nil callbacks are registered.
+// The object implements only the methods set in config, so
+// [NSObject.RespondsToSelector] reports optional delegate methods
+// accurately. Objects with the same set of methods share one Objective-C
+// class, registered on first use, so creating many of them costs no
+// class or callback registration. The caller owns the returned object;
+// config is dropped when it deallocates.
 //
 // The returned [NSFetchedResultsControllerDelegateObject] satisfies the [NSFetchedResultsControllerDelegate] interface
 // and can be passed directly to SetDelegate and similar methods.
@@ -250,94 +253,92 @@ type NSFetchedResultsControllerDelegateConfig struct {
 //
 // [Apple Documentation]: https://developer.apple.com/documentation/coredata/nsfetchedresultscontrollerdelegate
 func NewNSFetchedResultsControllerDelegate(config NSFetchedResultsControllerDelegateConfig) NSFetchedResultsControllerDelegateObject {
-	n := delegateClassCounter.Add(1)
-	className := fmt.Sprintf("GoNSFetchedResultsControllerDelegate_%d", n)
-
-	var methods []objc.MethodDef
-
-	if config.ControllerDidChangeContentWithDifference != nil {
-		fn := config.ControllerDidChangeContentWithDifference
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("controller:didChangeContentWithDifference:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, controllerID objc.ID, diffID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("NSFetchedResultsControllerDelegate", "controller:didChangeContentWithDifference:")
-					}
-				}()
-				controller := NSFetchedResultsControllerFromID(controllerID)
-				diff := foundation.NSOrderedCollectionDifferenceFromID(diffID)
-				fn(controller, diff)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.ControllerWillChangeContent != nil {
-		fn := config.ControllerWillChangeContent
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("controllerWillChangeContent:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, controllerID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("NSFetchedResultsControllerDelegate", "controllerWillChangeContent:")
-					}
-				}()
-				controller := NSFetchedResultsControllerFromID(controllerID)
-				fn(controller)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.ControllerDidChangeContent != nil {
-		fn := config.ControllerDidChangeContent
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("controllerDidChangeContent:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, controllerID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("NSFetchedResultsControllerDelegate", "controllerDidChangeContent:")
-					}
-				}()
-				controller := NSFetchedResultsControllerFromID(controllerID)
-				fn(controller)
-				_delegateDone = true
-			},
-		})
-	}
-
-	nsObjectClass := objc.GetClass("NSObject")
-	proto := objc.GetProtocol("NSFetchedResultsControllerDelegate")
-
-	var protocols []*objc.Protocol
-	if proto != nil {
-		protocols = append(protocols, proto)
-	}
-
-	cls, err := objc.RegisterClass(className, nsObjectClass, protocols, nil, methods)
+	instance, err := delegateClassNSFetchedResultsControllerDelegate.New(&config, []bool{
+		config.ControllerDidChangeContentWithDifference != nil,
+		config.ControllerWillChangeContent != nil,
+		config.ControllerDidChangeContent != nil,
+	})
 	if err != nil {
-		panic(fmt.Sprintf("NewNSFetchedResultsControllerDelegate: RegisterClass %s: %v", className, err))
+		panic(fmt.Sprintf("NewNSFetchedResultsControllerDelegate: %v", err))
 	}
-
-	instance := objc.ID(cls).Send(objc.RegisterName("alloc")).Send(objc.RegisterName("init"))
 	return NSFetchedResultsControllerDelegateObjectFromID(instance)
 }
+
+// delegateClassNSFetchedResultsControllerDelegate holds the Objective-C classes behind
+// [NewNSFetchedResultsControllerDelegate]. Its methods are shared by every object and find the
+// object's [NSFetchedResultsControllerDelegateConfig] with [objc.DelegateConfig].
+var delegateClassNSFetchedResultsControllerDelegate = objc.NewDelegateClass("NSFetchedResultsControllerDelegate",
+	objc.DelegateMethod{
+		Selector: "controller:didChangeContentWithDifference:",
+		Fn: func(self objc.ID, _cmd objc.SEL, controllerID objc.ID, diffID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*NSFetchedResultsControllerDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.ControllerDidChangeContentWithDifference == nil {
+				return
+			}
+			fn := _delegateConfig.ControllerDidChangeContentWithDifference
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("NSFetchedResultsControllerDelegate", "controller:didChangeContentWithDifference:")
+				}
+			}()
+			controller := NSFetchedResultsControllerFromID(controllerID)
+			diff := foundation.NSOrderedCollectionDifferenceFromID(diffID)
+			fn(controller, diff)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "controllerWillChangeContent:",
+		Fn: func(self objc.ID, _cmd objc.SEL, controllerID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*NSFetchedResultsControllerDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.ControllerWillChangeContent == nil {
+				return
+			}
+			fn := _delegateConfig.ControllerWillChangeContent
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("NSFetchedResultsControllerDelegate", "controllerWillChangeContent:")
+				}
+			}()
+			controller := NSFetchedResultsControllerFromID(controllerID)
+			fn(controller)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "controllerDidChangeContent:",
+		Fn: func(self objc.ID, _cmd objc.SEL, controllerID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*NSFetchedResultsControllerDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.ControllerDidChangeContent == nil {
+				return
+			}
+			fn := _delegateConfig.ControllerDidChangeContent
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("NSFetchedResultsControllerDelegate", "controllerDidChangeContent:")
+				}
+			}()
+			controller := NSFetchedResultsControllerFromID(controllerID)
+			fn(controller)
+			_delegateDone = true
+		},
+	},
+)

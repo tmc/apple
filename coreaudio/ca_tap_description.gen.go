@@ -175,6 +175,13 @@ func NewCATapDescription() CATapDescription {
 	return rv
 }
 
+// Deprecated: Use [NewCATapDescription] instead.
+//
+//go:fix inline
+func NewTapDescription() CATapDescription {
+	return NewCATapDescription()
+}
+
 // processesObjectIDsToExcludeFromTap: An NSArray of NSNumbers where each NSNumber holds an AudioObjectID of the
 // process object to exclude from the tap. All other processes that output
 // audio will be included in the tap.
@@ -191,10 +198,17 @@ func NewCATapDescription() CATapDescription {
 // except the given processes
 //
 // See: https://developer.apple.com/documentation/CoreAudio/CATapDescription/initExcludingProcesses:andDeviceUID:withStream:
-func NewTapDescriptionExcludingProcessesAndDeviceUIDWithStream(processesObjectIDsToExcludeFromTap []foundation.NSNumber, deviceUID string, stream int) CATapDescription {
+func NewCATapDescriptionExcludingProcessesAndDeviceUIDWithStream(processesObjectIDsToExcludeFromTap []foundation.NSNumber, deviceUID string, stream int) CATapDescription {
 	instance := getCATapDescriptionClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initExcludingProcesses:andDeviceUID:withStream:"), objectivec.IObjectSliceToNSArray(processesObjectIDsToExcludeFromTap), objc.String(deviceUID), stream)
 	return CATapDescriptionFromID(rv)
+}
+
+// Deprecated: Use [NewCATapDescriptionExcludingProcessesAndDeviceUIDWithStream] instead.
+//
+//go:fix inline
+func NewTapDescriptionExcludingProcessesAndDeviceUIDWithStream(processesObjectIDsToExcludeFromTap []foundation.NSNumber, deviceUID string, stream int) CATapDescription {
+	return NewCATapDescriptionExcludingProcessesAndDeviceUIDWithStream(processesObjectIDsToExcludeFromTap, deviceUID, stream)
 }
 
 // processesObjectIDsToExcludeFromTap: An NSArray of NSNumbers where each NSNumber holds an AudioObjectID of the
@@ -206,10 +220,17 @@ func NewTapDescriptionExcludingProcessesAndDeviceUIDWithStream(processesObjectID
 // # Mix all processes to a mono stream except the given processes
 //
 // See: https://developer.apple.com/documentation/CoreAudio/CATapDescription/initMonoGlobalTapButExcludeProcesses:
-func NewTapDescriptionMonoGlobalTapButExcludeProcesses(processesObjectIDsToExcludeFromTap []foundation.NSNumber) CATapDescription {
+func NewCATapDescriptionMonoGlobalTapButExcludeProcesses(processesObjectIDsToExcludeFromTap []foundation.NSNumber) CATapDescription {
 	instance := getCATapDescriptionClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initMonoGlobalTapButExcludeProcesses:"), objectivec.IObjectSliceToNSArray(processesObjectIDsToExcludeFromTap))
 	return CATapDescriptionFromID(rv)
+}
+
+// Deprecated: Use [NewCATapDescriptionMonoGlobalTapButExcludeProcesses] instead.
+//
+//go:fix inline
+func NewTapDescriptionMonoGlobalTapButExcludeProcesses(processesObjectIDsToExcludeFromTap []foundation.NSNumber) CATapDescription {
+	return NewCATapDescriptionMonoGlobalTapButExcludeProcesses(processesObjectIDsToExcludeFromTap)
 }
 
 // processesObjectIDsToIncludeInTap: An NSArray of NSNumbers where each NSNumber holds an AudioObjectID of the
@@ -220,10 +241,17 @@ func NewTapDescriptionMonoGlobalTapButExcludeProcesses(processesObjectIDsToExclu
 // Mix all given process audio streams audio to mono.
 //
 // See: https://developer.apple.com/documentation/CoreAudio/CATapDescription/initMonoMixdownOfProcesses:
-func NewTapDescriptionMonoMixdownOfProcesses(processesObjectIDsToIncludeInTap []foundation.NSNumber) CATapDescription {
+func NewCATapDescriptionMonoMixdownOfProcesses(processesObjectIDsToIncludeInTap []foundation.NSNumber) CATapDescription {
 	instance := getCATapDescriptionClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initMonoMixdownOfProcesses:"), objectivec.IObjectSliceToNSArray(processesObjectIDsToIncludeInTap))
 	return CATapDescriptionFromID(rv)
+}
+
+// Deprecated: Use [NewCATapDescriptionMonoMixdownOfProcesses] instead.
+//
+//go:fix inline
+func NewTapDescriptionMonoMixdownOfProcesses(processesObjectIDsToIncludeInTap []foundation.NSNumber) CATapDescription {
+	return NewCATapDescriptionMonoMixdownOfProcesses(processesObjectIDsToIncludeInTap)
 }
 
 // processesObjectIDsToExcludeFromTap: An NSArray of NSNumbers where each NSNumber holds an AudioObjectID of the
@@ -236,10 +264,17 @@ func NewTapDescriptionMonoMixdownOfProcesses(processesObjectIDsToIncludeInTap []
 // sources will be duplicated in both right and left channels.
 //
 // See: https://developer.apple.com/documentation/CoreAudio/CATapDescription/initStereoGlobalTapButExcludeProcesses:
-func NewTapDescriptionStereoGlobalTapButExcludeProcesses(processesObjectIDsToExcludeFromTap []foundation.NSNumber) CATapDescription {
+func NewCATapDescriptionStereoGlobalTapButExcludeProcesses(processesObjectIDsToExcludeFromTap []foundation.NSNumber) CATapDescription {
 	instance := getCATapDescriptionClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initStereoGlobalTapButExcludeProcesses:"), objectivec.IObjectSliceToNSArray(processesObjectIDsToExcludeFromTap))
 	return CATapDescriptionFromID(rv)
+}
+
+// Deprecated: Use [NewCATapDescriptionStereoGlobalTapButExcludeProcesses] instead.
+//
+//go:fix inline
+func NewTapDescriptionStereoGlobalTapButExcludeProcesses(processesObjectIDsToExcludeFromTap []foundation.NSNumber) CATapDescription {
+	return NewCATapDescriptionStereoGlobalTapButExcludeProcesses(processesObjectIDsToExcludeFromTap)
 }
 
 // processesObjectIDsToIncludeInTap: An NSArray of NSNumbers where each NSNumber holds an AudioObjectID of the
@@ -251,10 +286,17 @@ func NewTapDescriptionStereoGlobalTapButExcludeProcesses(processesObjectIDsToExc
 // duplicated in both right and left channels.
 //
 // See: https://developer.apple.com/documentation/CoreAudio/CATapDescription/initStereoMixdownOfProcesses:
-func NewTapDescriptionStereoMixdownOfProcesses(processesObjectIDsToIncludeInTap []foundation.NSNumber) CATapDescription {
+func NewCATapDescriptionStereoMixdownOfProcesses(processesObjectIDsToIncludeInTap []foundation.NSNumber) CATapDescription {
 	instance := getCATapDescriptionClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initStereoMixdownOfProcesses:"), objectivec.IObjectSliceToNSArray(processesObjectIDsToIncludeInTap))
 	return CATapDescriptionFromID(rv)
+}
+
+// Deprecated: Use [NewCATapDescriptionStereoMixdownOfProcesses] instead.
+//
+//go:fix inline
+func NewTapDescriptionStereoMixdownOfProcesses(processesObjectIDsToIncludeInTap []foundation.NSNumber) CATapDescription {
+	return NewCATapDescriptionStereoMixdownOfProcesses(processesObjectIDsToIncludeInTap)
 }
 
 // processesObjectIDsToIncludeInTap: An NSArray of NSNumbers where each NSNumber holds an AudioObjectID of the
@@ -272,10 +314,17 @@ func NewTapDescriptionStereoMixdownOfProcesses(processesObjectIDsToIncludeInTap 
 // # Mix all given process audio streams destined for the selected device stream
 //
 // See: https://developer.apple.com/documentation/CoreAudio/CATapDescription/initWithProcesses:andDeviceUID:withStream:
-func NewTapDescriptionWithProcessesAndDeviceUIDWithStream(processesObjectIDsToIncludeInTap []foundation.NSNumber, deviceUID string, stream int) CATapDescription {
+func NewCATapDescriptionWithProcessesAndDeviceUIDWithStream(processesObjectIDsToIncludeInTap []foundation.NSNumber, deviceUID string, stream int) CATapDescription {
 	instance := getCATapDescriptionClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithProcesses:andDeviceUID:withStream:"), objectivec.IObjectSliceToNSArray(processesObjectIDsToIncludeInTap), objc.String(deviceUID), stream)
 	return CATapDescriptionFromID(rv)
+}
+
+// Deprecated: Use [NewCATapDescriptionWithProcessesAndDeviceUIDWithStream] instead.
+//
+//go:fix inline
+func NewTapDescriptionWithProcessesAndDeviceUIDWithStream(processesObjectIDsToIncludeInTap []foundation.NSNumber, deviceUID string, stream int) CATapDescription {
+	return NewCATapDescriptionWithProcessesAndDeviceUIDWithStream(processesObjectIDsToIncludeInTap, deviceUID, stream)
 }
 
 // processesObjectIDsToExcludeFromTap: An NSArray of NSNumbers where each NSNumber holds an AudioObjectID of the

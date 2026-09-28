@@ -80,3 +80,10 @@ func NewIOBluetoothObject() IOBluetoothObject {
 	rv := objc.Send[IOBluetoothObject](objc.ID(class.class), objc.Sel("new"))
 	return rv
 }
+
+// Deprecated: Use [NewIOBluetoothObject] instead.
+//
+//go:fix inline
+func NewBluetoothObject() IOBluetoothObject {
+	return NewIOBluetoothObject()
+}

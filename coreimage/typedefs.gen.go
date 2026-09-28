@@ -37,3 +37,8 @@ type CIKernelROICallback = func(int32, corefoundation.CGRect) corefoundation.CGR
 
 // See: https://developer.apple.com/documentation/CoreImage/CIRAWDecoderVersion
 type CIRAWDecoderVersion = string
+
+// Deprecated: Deprecated since macOS 11.0. Use new CIRAWFilter class instead.
+//
+// See: https://developer.apple.com/documentation/CoreImage/CIRAWFilterOption
+type CIRAWFilterOption = string

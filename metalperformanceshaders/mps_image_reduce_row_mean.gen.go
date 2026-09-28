@@ -86,23 +86,51 @@ func NewMPSImageReduceRowMean() MPSImageReduceRowMean {
 	return rv
 }
 
+// Deprecated: Use [NewMPSImageReduceRowMean] instead.
+//
+//go:fix inline
+func NewImageReduceRowMean() MPSImageReduceRowMean {
+	return NewMPSImageReduceRowMean()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
-func NewImageReduceRowMeanWithCoder(aDecoder foundation.INSCoder) MPSImageReduceRowMean {
+func NewMPSImageReduceRowMeanWithCoder(aDecoder foundation.INSCoder) MPSImageReduceRowMean {
 	instance := getMPSImageReduceRowMeanClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), aDecoder)
 	return MPSImageReduceRowMeanFromID(rv)
 }
 
+// Deprecated: Use [NewMPSImageReduceRowMeanWithCoder] instead.
+//
+//go:fix inline
+func NewImageReduceRowMeanWithCoder(aDecoder foundation.INSCoder) MPSImageReduceRowMean {
+	return NewMPSImageReduceRowMeanWithCoder(aDecoder)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSUnaryImageKernel/init(coder:device:)
-func NewImageReduceRowMeanWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSImageReduceRowMean {
+func NewMPSImageReduceRowMeanWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSImageReduceRowMean {
 	instance := getMPSImageReduceRowMeanClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:device:"), aDecoder, device)
 	return MPSImageReduceRowMeanFromID(rv)
 }
 
+// Deprecated: Use [NewMPSImageReduceRowMeanWithCoderDevice] instead.
+//
+//go:fix inline
+func NewImageReduceRowMeanWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSImageReduceRowMean {
+	return NewMPSImageReduceRowMeanWithCoderDevice(aDecoder, device)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSImageReduceRowMean/init(device:)
-func NewImageReduceRowMeanWithDevice(device metal.MTLDevice) MPSImageReduceRowMean {
+func NewMPSImageReduceRowMeanWithDevice(device metal.MTLDevice) MPSImageReduceRowMean {
 	instance := getMPSImageReduceRowMeanClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:"), device)
 	return MPSImageReduceRowMeanFromID(rv)
+}
+
+// Deprecated: Use [NewMPSImageReduceRowMeanWithDevice] instead.
+//
+//go:fix inline
+func NewImageReduceRowMeanWithDevice(device metal.MTLDevice) MPSImageReduceRowMean {
+	return NewMPSImageReduceRowMeanWithDevice(device)
 }

@@ -108,11 +108,25 @@ func NewMPSNNUnaryReductionNode() MPSNNUnaryReductionNode {
 	return rv
 }
 
+// Deprecated: Use [NewMPSNNUnaryReductionNode] instead.
+//
+//go:fix inline
+func NewUnaryReductionNode() MPSNNUnaryReductionNode {
+	return NewMPSNNUnaryReductionNode()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNUnaryReductionNode/init(source:)
-func NewUnaryReductionNodeWithSource(sourceNode IMPSNNImageNode) MPSNNUnaryReductionNode {
+func NewMPSNNUnaryReductionNodeWithSource(sourceNode IMPSNNImageNode) MPSNNUnaryReductionNode {
 	instance := getMPSNNUnaryReductionNodeClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithSource:"), sourceNode)
 	return MPSNNUnaryReductionNodeFromID(rv)
+}
+
+// Deprecated: Use [NewMPSNNUnaryReductionNodeWithSource] instead.
+//
+//go:fix inline
+func NewUnaryReductionNodeWithSource(sourceNode IMPSNNImageNode) MPSNNUnaryReductionNode {
+	return NewMPSNNUnaryReductionNodeWithSource(sourceNode)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNUnaryReductionNode/init(source:)

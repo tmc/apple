@@ -161,27 +161,55 @@ func NewMPSCNNCrossChannelNormalization() MPSCNNCrossChannelNormalization {
 	return rv
 }
 
+// Deprecated: Use [NewMPSCNNCrossChannelNormalization] instead.
+//
+//go:fix inline
+func NewCNNCrossChannelNormalization() MPSCNNCrossChannelNormalization {
+	return NewMPSCNNCrossChannelNormalization()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
-func NewCNNCrossChannelNormalizationWithCoder(aDecoder foundation.INSCoder) MPSCNNCrossChannelNormalization {
+func NewMPSCNNCrossChannelNormalizationWithCoder(aDecoder foundation.INSCoder) MPSCNNCrossChannelNormalization {
 	instance := getMPSCNNCrossChannelNormalizationClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), aDecoder)
 	return MPSCNNCrossChannelNormalizationFromID(rv)
 }
 
+// Deprecated: Use [NewMPSCNNCrossChannelNormalizationWithCoder] instead.
+//
+//go:fix inline
+func NewCNNCrossChannelNormalizationWithCoder(aDecoder foundation.INSCoder) MPSCNNCrossChannelNormalization {
+	return NewMPSCNNCrossChannelNormalizationWithCoder(aDecoder)
+}
+
 // Initializes a normalization kernel in a channel.
 //
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNCrossChannelNormalization/init(coder:device:)
-func NewCNNCrossChannelNormalizationWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNCrossChannelNormalization {
+func NewMPSCNNCrossChannelNormalizationWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNCrossChannelNormalization {
 	instance := getMPSCNNCrossChannelNormalizationClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:device:"), aDecoder, device)
 	return MPSCNNCrossChannelNormalizationFromID(rv)
 }
 
+// Deprecated: Use [NewMPSCNNCrossChannelNormalizationWithCoderDevice] instead.
+//
+//go:fix inline
+func NewCNNCrossChannelNormalizationWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNCrossChannelNormalization {
+	return NewMPSCNNCrossChannelNormalizationWithCoderDevice(aDecoder, device)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNKernel/init(device:)
-func NewCNNCrossChannelNormalizationWithDevice(device metal.MTLDevice) MPSCNNCrossChannelNormalization {
+func NewMPSCNNCrossChannelNormalizationWithDevice(device metal.MTLDevice) MPSCNNCrossChannelNormalization {
 	instance := getMPSCNNCrossChannelNormalizationClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:"), device)
 	return MPSCNNCrossChannelNormalizationFromID(rv)
+}
+
+// Deprecated: Use [NewMPSCNNCrossChannelNormalizationWithDevice] instead.
+//
+//go:fix inline
+func NewCNNCrossChannelNormalizationWithDevice(device metal.MTLDevice) MPSCNNCrossChannelNormalization {
+	return NewMPSCNNCrossChannelNormalizationWithDevice(device)
 }
 
 // Initializes a normalization kernel in a channel.
@@ -195,10 +223,17 @@ func NewCNNCrossChannelNormalizationWithDevice(device metal.MTLDevice) MPSCNNCro
 // A valid [MPSCNNCrossChannelNormalization] object or `nil`, if failure.
 //
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNCrossChannelNormalization/init(device:kernelSize:)
-func NewCNNCrossChannelNormalizationWithDeviceKernelSize(device metal.MTLDevice, kernelSize uint) MPSCNNCrossChannelNormalization {
+func NewMPSCNNCrossChannelNormalizationWithDeviceKernelSize(device metal.MTLDevice, kernelSize uint) MPSCNNCrossChannelNormalization {
 	instance := getMPSCNNCrossChannelNormalizationClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:kernelSize:"), device, kernelSize)
 	return MPSCNNCrossChannelNormalizationFromID(rv)
+}
+
+// Deprecated: Use [NewMPSCNNCrossChannelNormalizationWithDeviceKernelSize] instead.
+//
+//go:fix inline
+func NewCNNCrossChannelNormalizationWithDeviceKernelSize(device metal.MTLDevice, kernelSize uint) MPSCNNCrossChannelNormalization {
+	return NewMPSCNNCrossChannelNormalizationWithDeviceKernelSize(device, kernelSize)
 }
 
 // Initializes a normalization kernel in a channel.

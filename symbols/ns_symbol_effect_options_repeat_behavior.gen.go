@@ -88,6 +88,13 @@ func NewNSSymbolEffectOptionsRepeatBehavior() NSSymbolEffectOptionsRepeatBehavio
 	return rv
 }
 
+// Deprecated: Use [NewNSSymbolEffectOptionsRepeatBehavior] instead.
+//
+//go:fix inline
+func NewSymbolEffectOptionsRepeatBehavior() NSSymbolEffectOptionsRepeatBehavior {
+	return NewNSSymbolEffectOptionsRepeatBehavior()
+}
+
 func (s NSSymbolEffectOptionsRepeatBehavior) EncodeWithCoder(coder foundation.INSCoder) {
 	objc.Send[objc.ID](s.ID, objc.Sel("encodeWithCoder:"), coder)
 }

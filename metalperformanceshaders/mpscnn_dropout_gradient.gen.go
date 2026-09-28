@@ -116,32 +116,67 @@ func NewMPSCNNDropoutGradient() MPSCNNDropoutGradient {
 	return rv
 }
 
+// Deprecated: Use [NewMPSCNNDropoutGradient] instead.
+//
+//go:fix inline
+func NewCNNDropoutGradient() MPSCNNDropoutGradient {
+	return NewMPSCNNDropoutGradient()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
-func NewCNNDropoutGradientWithCoder(aDecoder foundation.INSCoder) MPSCNNDropoutGradient {
+func NewMPSCNNDropoutGradientWithCoder(aDecoder foundation.INSCoder) MPSCNNDropoutGradient {
 	instance := getMPSCNNDropoutGradientClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), aDecoder)
 	return MPSCNNDropoutGradientFromID(rv)
 }
 
+// Deprecated: Use [NewMPSCNNDropoutGradientWithCoder] instead.
+//
+//go:fix inline
+func NewCNNDropoutGradientWithCoder(aDecoder foundation.INSCoder) MPSCNNDropoutGradient {
+	return NewMPSCNNDropoutGradientWithCoder(aDecoder)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNDropoutGradient/init(coder:device:)
-func NewCNNDropoutGradientWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNDropoutGradient {
+func NewMPSCNNDropoutGradientWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNDropoutGradient {
 	instance := getMPSCNNDropoutGradientClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:device:"), aDecoder, device)
 	return MPSCNNDropoutGradientFromID(rv)
 }
 
+// Deprecated: Use [NewMPSCNNDropoutGradientWithCoderDevice] instead.
+//
+//go:fix inline
+func NewCNNDropoutGradientWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSCNNDropoutGradient {
+	return NewMPSCNNDropoutGradientWithCoderDevice(aDecoder, device)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNGradientKernel/init(device:)
-func NewCNNDropoutGradientWithDevice(device metal.MTLDevice) MPSCNNDropoutGradient {
+func NewMPSCNNDropoutGradientWithDevice(device metal.MTLDevice) MPSCNNDropoutGradient {
 	instance := getMPSCNNDropoutGradientClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:"), device)
 	return MPSCNNDropoutGradientFromID(rv)
 }
 
+// Deprecated: Use [NewMPSCNNDropoutGradientWithDevice] instead.
+//
+//go:fix inline
+func NewCNNDropoutGradientWithDevice(device metal.MTLDevice) MPSCNNDropoutGradient {
+	return NewMPSCNNDropoutGradientWithDevice(device)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNDropoutGradient/init(device:keepProbability:seed:maskStrideInPixels:)
-func NewCNNDropoutGradientWithDeviceKeepProbabilitySeedMaskStrideInPixels(device metal.MTLDevice, keepProbability float32, seed uint, maskStrideInPixels metal.MTLSize) MPSCNNDropoutGradient {
+func NewMPSCNNDropoutGradientWithDeviceKeepProbabilitySeedMaskStrideInPixels(device metal.MTLDevice, keepProbability float32, seed uint, maskStrideInPixels metal.MTLSize) MPSCNNDropoutGradient {
 	instance := getMPSCNNDropoutGradientClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:keepProbability:seed:maskStrideInPixels:"), device, keepProbability, seed, maskStrideInPixels)
 	return MPSCNNDropoutGradientFromID(rv)
+}
+
+// Deprecated: Use [NewMPSCNNDropoutGradientWithDeviceKeepProbabilitySeedMaskStrideInPixels] instead.
+//
+//go:fix inline
+func NewCNNDropoutGradientWithDeviceKeepProbabilitySeedMaskStrideInPixels(device metal.MTLDevice, keepProbability float32, seed uint, maskStrideInPixels metal.MTLSize) MPSCNNDropoutGradient {
+	return NewMPSCNNDropoutGradientWithDeviceKeepProbabilitySeedMaskStrideInPixels(device, keepProbability, seed, maskStrideInPixels)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNDropoutGradient/init(device:keepProbability:seed:maskStrideInPixels:)

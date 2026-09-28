@@ -229,18 +229,39 @@ func NewMPSNNGraph() MPSNNGraph {
 	return rv
 }
 
+// Deprecated: Use [NewMPSNNGraph] instead.
+//
+//go:fix inline
+func NewGraph() MPSNNGraph {
+	return NewMPSNNGraph()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
-func NewGraphWithCoder(aDecoder foundation.INSCoder) MPSNNGraph {
+func NewMPSNNGraphWithCoder(aDecoder foundation.INSCoder) MPSNNGraph {
 	instance := getMPSNNGraphClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), aDecoder)
 	return MPSNNGraphFromID(rv)
 }
 
+// Deprecated: Use [NewMPSNNGraphWithCoder] instead.
+//
+//go:fix inline
+func NewGraphWithCoder(aDecoder foundation.INSCoder) MPSNNGraph {
+	return NewMPSNNGraphWithCoder(aDecoder)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNGraph/init(coder:device:)
-func NewGraphWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSNNGraph {
+func NewMPSNNGraphWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSNNGraph {
 	instance := getMPSNNGraphClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:device:"), aDecoder, device)
 	return MPSNNGraphFromID(rv)
+}
+
+// Deprecated: Use [NewMPSNNGraphWithCoderDevice] instead.
+//
+//go:fix inline
+func NewGraphWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSNNGraph {
+	return NewMPSNNGraphWithCoderDevice(aDecoder, device)
 }
 
 // Initializes a new kernel object.
@@ -258,24 +279,59 @@ func NewGraphWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevic
 // supported.
 //
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(device:)
-func NewGraphWithDevice(device metal.MTLDevice) MPSNNGraph {
+func NewMPSNNGraphWithDevice(device metal.MTLDevice) MPSNNGraph {
 	instance := getMPSNNGraphClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:"), device)
 	return MPSNNGraphFromID(rv)
 }
 
+// Deprecated: Use [NewMPSNNGraphWithDevice] instead.
+//
+//go:fix inline
+func NewGraphWithDevice(device metal.MTLDevice) MPSNNGraph {
+	return NewMPSNNGraphWithDevice(device)
+}
+
+// See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNGraph/init(device:resultImage:)
+func NewMPSNNGraphWithDeviceResultImage(device metal.MTLDevice, resultImage IMPSNNImageNode) MPSNNGraph {
+	instance := getMPSNNGraphClass().Alloc()
+	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:resultImage:"), device, resultImage)
+	return MPSNNGraphFromID(rv)
+}
+
+// Deprecated: Use [NewMPSNNGraphWithDeviceResultImage] instead.
+//
+//go:fix inline
+func NewGraphWithDeviceResultImage(device metal.MTLDevice, resultImage IMPSNNImageNode) MPSNNGraph {
+	return NewMPSNNGraphWithDeviceResultImage(device, resultImage)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNGraph/init(device:resultImage:resultImageIsNeeded:)
-func NewGraphWithDeviceResultImageResultImageIsNeeded(device metal.MTLDevice, resultImage IMPSNNImageNode, resultIsNeeded bool) MPSNNGraph {
+func NewMPSNNGraphWithDeviceResultImageResultImageIsNeeded(device metal.MTLDevice, resultImage IMPSNNImageNode, resultIsNeeded bool) MPSNNGraph {
 	instance := getMPSNNGraphClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:resultImage:resultImageIsNeeded:"), device, resultImage, resultIsNeeded)
 	return MPSNNGraphFromID(rv)
 }
 
+// Deprecated: Use [NewMPSNNGraphWithDeviceResultImageResultImageIsNeeded] instead.
+//
+//go:fix inline
+func NewGraphWithDeviceResultImageResultImageIsNeeded(device metal.MTLDevice, resultImage IMPSNNImageNode, resultIsNeeded bool) MPSNNGraph {
+	return NewMPSNNGraphWithDeviceResultImageResultImageIsNeeded(device, resultImage, resultIsNeeded)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNGraph/init(device:resultImages:resultsAreNeeded:)
-func NewGraphWithDeviceResultImagesResultsAreNeeded(device metal.MTLDevice, resultImages []MPSNNImageNode, areResultsNeeded *bool) MPSNNGraph {
+func NewMPSNNGraphWithDeviceResultImagesResultsAreNeeded(device metal.MTLDevice, resultImages []MPSNNImageNode, areResultsNeeded *bool) MPSNNGraph {
 	instance := getMPSNNGraphClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:resultImages:resultsAreNeeded:"), device, objectivec.IObjectSliceToNSArray(resultImages), areResultsNeeded)
 	return MPSNNGraphFromID(rv)
+}
+
+// Deprecated: Use [NewMPSNNGraphWithDeviceResultImagesResultsAreNeeded] instead.
+//
+//go:fix inline
+func NewGraphWithDeviceResultImagesResultsAreNeeded(device metal.MTLDevice, resultImages []MPSNNImageNode, areResultsNeeded *bool) MPSNNGraph {
+	return NewMPSNNGraphWithDeviceResultImagesResultsAreNeeded(device, resultImages, areResultsNeeded)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNGraph/init(device:resultImage:resultImageIsNeeded:)

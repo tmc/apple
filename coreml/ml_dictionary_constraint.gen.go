@@ -102,11 +102,25 @@ func NewMLDictionaryConstraint() MLDictionaryConstraint {
 	return rv
 }
 
+// Deprecated: Use [NewMLDictionaryConstraint] instead.
+//
+//go:fix inline
+func NewDictionaryConstraint() MLDictionaryConstraint {
+	return NewMLDictionaryConstraint()
+}
+
 // See: https://developer.apple.com/documentation/CoreML/MLDictionaryConstraint/init(coder:)
-func NewDictionaryConstraintWithCoder(coder foundation.INSCoder) MLDictionaryConstraint {
+func NewMLDictionaryConstraintWithCoder(coder foundation.INSCoder) MLDictionaryConstraint {
 	instance := getMLDictionaryConstraintClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return MLDictionaryConstraintFromID(rv)
+}
+
+// Deprecated: Use [NewMLDictionaryConstraintWithCoder] instead.
+//
+//go:fix inline
+func NewDictionaryConstraintWithCoder(coder foundation.INSCoder) MLDictionaryConstraint {
+	return NewMLDictionaryConstraintWithCoder(coder)
 }
 
 // See: https://developer.apple.com/documentation/CoreML/MLDictionaryConstraint/init(coder:)

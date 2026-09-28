@@ -146,8 +146,6 @@ var (
 	CBUUIDServerCharacteristicConfigurationString string
 )
 
-var ()
-
 func init() {
 	if frameworkHandle == 0 {
 		return
@@ -363,26 +361,6 @@ func init() {
 		}
 	}
 
-	if ptr, err := purego.Dlsym(frameworkHandle, "CBConnectionEventMatchingOptionPeripheralUUIDs"); err == nil && ptr != 0 {
-		nsStringID := objc.IDValueAt(ptr)
-		if nsStringID != 0 {
-			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
-			if cstr != nil {
-				CBConnectionEventMatchingOptions.PeripheralUUIDs = CBConnectionEventMatchingOption(objc.GoString(cstr))
-			}
-		}
-	}
-
-	if ptr, err := purego.Dlsym(frameworkHandle, "CBConnectionEventMatchingOptionServiceUUIDs"); err == nil && ptr != 0 {
-		nsStringID := objc.IDValueAt(ptr)
-		if nsStringID != 0 {
-			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
-			if cstr != nil {
-				CBConnectionEventMatchingOptions.ServiceUUIDs = CBConnectionEventMatchingOption(objc.GoString(cstr))
-			}
-		}
-	}
-
 	if ptr, err := purego.Dlsym(frameworkHandle, "CBErrorDomain"); err == nil && ptr != 0 {
 		nsStringID := objc.IDValueAt(ptr)
 		if nsStringID != 0 {
@@ -523,12 +501,4 @@ func init() {
 		}
 	}
 
-}
-
-// CBConnectionEventMatchingOptions provides typed accessors for [CBConnectionEventMatchingOption] constants.
-var CBConnectionEventMatchingOptions struct {
-	// PeripheralUUIDs: An array of UUID objects that represents peripherals to match.
-	PeripheralUUIDs CBConnectionEventMatchingOption
-	// ServiceUUIDs: An array that represents service identifiers to match.
-	ServiceUUIDs CBConnectionEventMatchingOption
 }

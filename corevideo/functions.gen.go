@@ -81,6 +81,54 @@ func registerSymbol(dst *uintptr, errDst *error, handle uintptr, name, introduce
 	*errDst = nil
 }
 
+// SymbolAddress returns the address of name in CoreVideo, whether or not
+// this package generated a binding for it.
+//
+// What is generated is bounded by what is documented, and for a private
+// framework that is whatever a manifest happened to enumerate. The dylib
+// usually exports far more. Without this, a symbol nobody wrote down is
+// unreachable from a package that has already loaded the image holding it, and
+// the generated surface becomes a ceiling instead of a floor.
+//
+// The lookup is scoped to this framework's handle, not RTLD_DEFAULT, so a
+// symbol some other loaded image exports is not reported as this one's.
+func SymbolAddress(name string) (uintptr, error) {
+	if frameworkHandle == 0 {
+		return 0, fmt.Errorf("CoreVideo: symbol %s unavailable because the framework could not be loaded", name)
+	}
+	sym, err := purego.Dlsym(frameworkHandle, name)
+	if err != nil || sym == 0 {
+		return 0, missingSymbolError(name, "", err)
+	}
+	return sym, nil
+}
+
+// BindFunc binds the CoreVideo symbol name into fptr, which must be a
+// pointer to a func variable.
+//
+// The caller supplies the signature, and nothing checks it. A dylib records no
+// argument count or types for a C symbol, so a wrong signature here is not a
+// type error: it is the wrong number of machine words moved on a live stack,
+// and the failure surfaces somewhere else entirely. Prefer a generated binding,
+// whose signature carries recorded evidence, and reach for this only for a
+// symbol that has none.
+// purego.RegisterFunc panics on a signature it cannot lower; that is recovered
+// and returned, because an escape hatch that takes down the process on a
+// mistyped experiment is not one anybody can experiment with.
+func BindFunc(fptr any, name string) (err error) {
+	sym, err := SymbolAddress(name)
+	if err != nil {
+		return err
+	}
+	defer func() {
+		if r := recover(); r != nil {
+			err = fmt.Errorf("CoreVideo: bind symbol %s: %v", name, r)
+		}
+	}()
+	purego.RegisterFunc(fptr, sym)
+	return nil
+}
+
 var _cVBufferCopyAttachment func(buffer CVBufferRef, key corefoundation.CFStringRef, attachmentMode *CVAttachmentMode) corefoundation.CFTypeRef
 var _cVBufferCopyAttachmentErr error
 
@@ -127,6 +175,62 @@ func TryCVBufferCopyAttachments(buffer CVBufferRef, attachmentMode CVAttachmentM
 // See: https://developer.apple.com/documentation/CoreVideo/CVBufferCopyAttachments(_:_:)
 func CVBufferCopyAttachments(buffer CVBufferRef, attachmentMode CVAttachmentMode) corefoundation.CFDictionaryRef {
 	result, callErr := TryCVBufferCopyAttachments(buffer, attachmentMode)
+	if callErr != nil {
+		panic(callErr)
+	}
+	return result
+}
+
+var _cVBufferGetAttachment func(buffer CVBufferRef, key corefoundation.CFStringRef, attachmentMode *CVAttachmentMode) corefoundation.CFTypeRef
+var _cVBufferGetAttachmentErr error
+
+// TryCVBufferGetAttachment is like [CVBufferGetAttachment] but returns an error
+// instead of panicking if CVBufferGetAttachment is unavailable at run time.
+func TryCVBufferGetAttachment(buffer CVBufferRef, key corefoundation.CFStringRef, attachmentMode *CVAttachmentMode) (corefoundation.CFTypeRef, error) {
+	if _cVBufferGetAttachment == nil {
+		return *new(corefoundation.CFTypeRef), symbolCallError("CVBufferGetAttachment", "10.4", _cVBufferGetAttachmentErr)
+	}
+	return _cVBufferGetAttachment(buffer, key, attachmentMode), nil
+}
+
+// CVBufferGetAttachment retrieves a specific attachment of a Core Video buffer.
+//
+// It panics if CVBufferGetAttachment is unavailable at run time;
+// use [TryCVBufferGetAttachment] to get an error instead.
+//
+// Deprecated: Deprecated since macOS 12.0. Use [CVBufferCopyAttachment(_:_:_:)](<https://developer.apple.com/documentation/CoreVideo/CVBufferCopyAttachment(_:_:_:)>) instead.
+//
+// See: https://developer.apple.com/documentation/CoreVideo/CVBufferGetAttachment(_:_:_:)
+func CVBufferGetAttachment(buffer CVBufferRef, key corefoundation.CFStringRef, attachmentMode *CVAttachmentMode) corefoundation.CFTypeRef {
+	result, callErr := TryCVBufferGetAttachment(buffer, key, attachmentMode)
+	if callErr != nil {
+		panic(callErr)
+	}
+	return result
+}
+
+var _cVBufferGetAttachments func(buffer CVBufferRef, attachmentMode CVAttachmentMode) corefoundation.CFDictionaryRef
+var _cVBufferGetAttachmentsErr error
+
+// TryCVBufferGetAttachments is like [CVBufferGetAttachments] but returns an error
+// instead of panicking if CVBufferGetAttachments is unavailable at run time.
+func TryCVBufferGetAttachments(buffer CVBufferRef, attachmentMode CVAttachmentMode) (corefoundation.CFDictionaryRef, error) {
+	if _cVBufferGetAttachments == nil {
+		return *new(corefoundation.CFDictionaryRef), symbolCallError("CVBufferGetAttachments", "10.4", _cVBufferGetAttachmentsErr)
+	}
+	return _cVBufferGetAttachments(buffer, attachmentMode), nil
+}
+
+// CVBufferGetAttachments retrieves all attachments of a Core Video buffer.
+//
+// It panics if CVBufferGetAttachments is unavailable at run time;
+// use [TryCVBufferGetAttachments] to get an error instead.
+//
+// Deprecated: Deprecated since macOS 12.0. Use [CVBufferCopyAttachments(_:_:)](<https://developer.apple.com/documentation/CoreVideo/CVBufferCopyAttachments(_:_:)>) instead.
+//
+// See: https://developer.apple.com/documentation/CoreVideo/CVBufferGetAttachments(_:_:)
+func CVBufferGetAttachments(buffer CVBufferRef, attachmentMode CVAttachmentMode) corefoundation.CFDictionaryRef {
+	result, callErr := TryCVBufferGetAttachments(buffer, attachmentMode)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1574,6 +1678,258 @@ func CVMetalTextureIsFlipped(image CVMetalTextureRef) bool {
 	return result
 }
 
+var _cVOpenGLBufferAttach func(openGLBuffer CVOpenGLBufferRef, cglContext unsafe.Pointer, face uint32, level int32, screen int32) CVReturn
+var _cVOpenGLBufferAttachErr error
+
+// TryCVOpenGLBufferAttach is like [CVOpenGLBufferAttach] but returns an error
+// instead of panicking if CVOpenGLBufferAttach is unavailable at run time.
+func TryCVOpenGLBufferAttach(openGLBuffer CVOpenGLBufferRef, cglContext unsafe.Pointer, face uint32, level int32, screen int32) (CVReturn, error) {
+	if _cVOpenGLBufferAttach == nil {
+		return *new(CVReturn), symbolCallError("CVOpenGLBufferAttach", "10.4", _cVOpenGLBufferAttachErr)
+	}
+	return _cVOpenGLBufferAttach(openGLBuffer, cglContext, face, level, screen), nil
+}
+
+// CVOpenGLBufferAttach attaches an OpenGL context to a Core Video OpenGL buffer.
+//
+// It panics if CVOpenGLBufferAttach is unavailable at run time;
+// use [TryCVOpenGLBufferAttach] to get an error instead.
+//
+// Deprecated: Deprecated since macOS 10.14. OpenGL/OpenGLES is no longer supported. Use Metal APIs instead. (Define COREVIDEO_SILENCE_GL_DEPRECATION to silence these warnings)
+//
+// See: https://developer.apple.com/documentation/CoreVideo/CVOpenGLBufferAttach(_:_:_:_:_:)
+func CVOpenGLBufferAttach(openGLBuffer CVOpenGLBufferRef, cglContext unsafe.Pointer, face uint32, level int32, screen int32) CVReturn {
+	result, callErr := TryCVOpenGLBufferAttach(openGLBuffer, cglContext, face, level, screen)
+	if callErr != nil {
+		panic(callErr)
+	}
+	return result
+}
+
+var _cVOpenGLBufferCreate func(allocator corefoundation.CFAllocatorRef, width uintptr, height uintptr, attributes corefoundation.CFDictionaryRef, bufferOut *CVOpenGLBufferRef) CVReturn
+var _cVOpenGLBufferCreateErr error
+
+// TryCVOpenGLBufferCreate is like [CVOpenGLBufferCreate] but returns an error
+// instead of panicking if CVOpenGLBufferCreate is unavailable at run time.
+func TryCVOpenGLBufferCreate(allocator corefoundation.CFAllocatorRef, width uintptr, height uintptr, attributes corefoundation.CFDictionaryRef, bufferOut *CVOpenGLBufferRef) (CVReturn, error) {
+	if _cVOpenGLBufferCreate == nil {
+		return *new(CVReturn), symbolCallError("CVOpenGLBufferCreate", "10.4", _cVOpenGLBufferCreateErr)
+	}
+	return _cVOpenGLBufferCreate(allocator, width, height, attributes, bufferOut), nil
+}
+
+// CVOpenGLBufferCreate creates a new Core Video OpenGL buffer that can be used for OpenGL rendering purposes
+//
+// It panics if CVOpenGLBufferCreate is unavailable at run time;
+// use [TryCVOpenGLBufferCreate] to get an error instead.
+//
+// Deprecated: Deprecated since macOS 10.14. OpenGL/OpenGLES is no longer supported. Use Metal APIs instead. (Define COREVIDEO_SILENCE_GL_DEPRECATION to silence these warnings)
+//
+// See: https://developer.apple.com/documentation/CoreVideo/CVOpenGLBufferCreate(_:_:_:_:_:)
+func CVOpenGLBufferCreate(allocator corefoundation.CFAllocatorRef, width uintptr, height uintptr, attributes corefoundation.CFDictionaryRef, bufferOut *CVOpenGLBufferRef) CVReturn {
+	result, callErr := TryCVOpenGLBufferCreate(allocator, width, height, attributes, bufferOut)
+	if callErr != nil {
+		panic(callErr)
+	}
+	return result
+}
+
+var _cVOpenGLBufferGetAttributes func(openGLBuffer CVOpenGLBufferRef) corefoundation.CFDictionaryRef
+var _cVOpenGLBufferGetAttributesErr error
+
+// TryCVOpenGLBufferGetAttributes is like [CVOpenGLBufferGetAttributes] but returns an error
+// instead of panicking if CVOpenGLBufferGetAttributes is unavailable at run time.
+func TryCVOpenGLBufferGetAttributes(openGLBuffer CVOpenGLBufferRef) (corefoundation.CFDictionaryRef, error) {
+	if _cVOpenGLBufferGetAttributes == nil {
+		return *new(corefoundation.CFDictionaryRef), symbolCallError("CVOpenGLBufferGetAttributes", "10.4", _cVOpenGLBufferGetAttributesErr)
+	}
+	return _cVOpenGLBufferGetAttributes(openGLBuffer), nil
+}
+
+// CVOpenGLBufferGetAttributes obtains the attributes of a Core Video OpenGL buffer.
+//
+// It panics if CVOpenGLBufferGetAttributes is unavailable at run time;
+// use [TryCVOpenGLBufferGetAttributes] to get an error instead.
+//
+// Deprecated: Deprecated since macOS 10.14. OpenGL/OpenGLES is no longer supported. Use Metal APIs instead. (Define COREVIDEO_SILENCE_GL_DEPRECATION to silence these warnings)
+//
+// See: https://developer.apple.com/documentation/CoreVideo/CVOpenGLBufferGetAttributes(_:)
+func CVOpenGLBufferGetAttributes(openGLBuffer CVOpenGLBufferRef) corefoundation.CFDictionaryRef {
+	result, callErr := TryCVOpenGLBufferGetAttributes(openGLBuffer)
+	if callErr != nil {
+		panic(callErr)
+	}
+	return result
+}
+
+var _cVOpenGLBufferGetTypeID func() uint
+var _cVOpenGLBufferGetTypeIDErr error
+
+// TryCVOpenGLBufferGetTypeID is like [CVOpenGLBufferGetTypeID] but returns an error
+// instead of panicking if CVOpenGLBufferGetTypeID is unavailable at run time.
+func TryCVOpenGLBufferGetTypeID() (uint, error) {
+	if _cVOpenGLBufferGetTypeID == nil {
+		return 0, symbolCallError("CVOpenGLBufferGetTypeID", "10.4", _cVOpenGLBufferGetTypeIDErr)
+	}
+	return _cVOpenGLBufferGetTypeID(), nil
+}
+
+// CVOpenGLBufferGetTypeID obtains the Core Foundation type ID for the OpenGL buffer type.
+//
+// It panics if CVOpenGLBufferGetTypeID is unavailable at run time;
+// use [TryCVOpenGLBufferGetTypeID] to get an error instead.
+//
+// Deprecated: Deprecated since macOS 10.14. OpenGL/OpenGLES is no longer supported. Use Metal APIs instead. (Define COREVIDEO_SILENCE_GL_DEPRECATION to silence these warnings)
+//
+// See: https://developer.apple.com/documentation/CoreVideo/CVOpenGLBufferGetTypeID()
+func CVOpenGLBufferGetTypeID() uint {
+	result, callErr := TryCVOpenGLBufferGetTypeID()
+	if callErr != nil {
+		panic(callErr)
+	}
+	return result
+}
+
+var _cVOpenGLBufferPoolCreate func(allocator corefoundation.CFAllocatorRef, poolAttributes corefoundation.CFDictionaryRef, openGLBufferAttributes corefoundation.CFDictionaryRef, poolOut *CVOpenGLBufferPoolRef) CVReturn
+var _cVOpenGLBufferPoolCreateErr error
+
+// TryCVOpenGLBufferPoolCreate is like [CVOpenGLBufferPoolCreate] but returns an error
+// instead of panicking if CVOpenGLBufferPoolCreate is unavailable at run time.
+func TryCVOpenGLBufferPoolCreate(allocator corefoundation.CFAllocatorRef, poolAttributes corefoundation.CFDictionaryRef, openGLBufferAttributes corefoundation.CFDictionaryRef, poolOut *CVOpenGLBufferPoolRef) (CVReturn, error) {
+	if _cVOpenGLBufferPoolCreate == nil {
+		return *new(CVReturn), symbolCallError("CVOpenGLBufferPoolCreate", "10.4", _cVOpenGLBufferPoolCreateErr)
+	}
+	return _cVOpenGLBufferPoolCreate(allocator, poolAttributes, openGLBufferAttributes, poolOut), nil
+}
+
+// CVOpenGLBufferPoolCreate creates a new OpenGL buffer pool.
+//
+// It panics if CVOpenGLBufferPoolCreate is unavailable at run time;
+// use [TryCVOpenGLBufferPoolCreate] to get an error instead.
+//
+// Deprecated: Deprecated since macOS 10.14. OpenGL/OpenGLES is no longer supported. Use Metal APIs instead. (Define COREVIDEO_SILENCE_GL_DEPRECATION to silence these warnings)
+//
+// See: https://developer.apple.com/documentation/CoreVideo/CVOpenGLBufferPoolCreate(_:_:_:_:)
+func CVOpenGLBufferPoolCreate(allocator corefoundation.CFAllocatorRef, poolAttributes corefoundation.CFDictionaryRef, openGLBufferAttributes corefoundation.CFDictionaryRef, poolOut *CVOpenGLBufferPoolRef) CVReturn {
+	result, callErr := TryCVOpenGLBufferPoolCreate(allocator, poolAttributes, openGLBufferAttributes, poolOut)
+	if callErr != nil {
+		panic(callErr)
+	}
+	return result
+}
+
+var _cVOpenGLBufferPoolCreateOpenGLBuffer func(allocator corefoundation.CFAllocatorRef, openGLBufferPool CVOpenGLBufferPoolRef, openGLBufferOut *CVOpenGLBufferRef) CVReturn
+var _cVOpenGLBufferPoolCreateOpenGLBufferErr error
+
+// TryCVOpenGLBufferPoolCreateOpenGLBuffer is like [CVOpenGLBufferPoolCreateOpenGLBuffer] but returns an error
+// instead of panicking if CVOpenGLBufferPoolCreateOpenGLBuffer is unavailable at run time.
+func TryCVOpenGLBufferPoolCreateOpenGLBuffer(allocator corefoundation.CFAllocatorRef, openGLBufferPool CVOpenGLBufferPoolRef, openGLBufferOut *CVOpenGLBufferRef) (CVReturn, error) {
+	if _cVOpenGLBufferPoolCreateOpenGLBuffer == nil {
+		return *new(CVReturn), symbolCallError("CVOpenGLBufferPoolCreateOpenGLBuffer", "10.4", _cVOpenGLBufferPoolCreateOpenGLBufferErr)
+	}
+	return _cVOpenGLBufferPoolCreateOpenGLBuffer(allocator, openGLBufferPool, openGLBufferOut), nil
+}
+
+// CVOpenGLBufferPoolCreateOpenGLBuffer creates a new OpenGL buffer from an OpenGL buffer pool.
+//
+// It panics if CVOpenGLBufferPoolCreateOpenGLBuffer is unavailable at run time;
+// use [TryCVOpenGLBufferPoolCreateOpenGLBuffer] to get an error instead.
+//
+// Deprecated: Deprecated since macOS 10.14. OpenGL/OpenGLES is no longer supported. Use Metal APIs instead. (Define COREVIDEO_SILENCE_GL_DEPRECATION to silence these warnings)
+//
+// See: https://developer.apple.com/documentation/CoreVideo/CVOpenGLBufferPoolCreateOpenGLBuffer(_:_:_:)
+func CVOpenGLBufferPoolCreateOpenGLBuffer(allocator corefoundation.CFAllocatorRef, openGLBufferPool CVOpenGLBufferPoolRef, openGLBufferOut *CVOpenGLBufferRef) CVReturn {
+	result, callErr := TryCVOpenGLBufferPoolCreateOpenGLBuffer(allocator, openGLBufferPool, openGLBufferOut)
+	if callErr != nil {
+		panic(callErr)
+	}
+	return result
+}
+
+var _cVOpenGLBufferPoolGetAttributes func(pool CVOpenGLBufferPoolRef) corefoundation.CFDictionaryRef
+var _cVOpenGLBufferPoolGetAttributesErr error
+
+// TryCVOpenGLBufferPoolGetAttributes is like [CVOpenGLBufferPoolGetAttributes] but returns an error
+// instead of panicking if CVOpenGLBufferPoolGetAttributes is unavailable at run time.
+func TryCVOpenGLBufferPoolGetAttributes(pool CVOpenGLBufferPoolRef) (corefoundation.CFDictionaryRef, error) {
+	if _cVOpenGLBufferPoolGetAttributes == nil {
+		return *new(corefoundation.CFDictionaryRef), symbolCallError("CVOpenGLBufferPoolGetAttributes", "10.4", _cVOpenGLBufferPoolGetAttributesErr)
+	}
+	return _cVOpenGLBufferPoolGetAttributes(pool), nil
+}
+
+// CVOpenGLBufferPoolGetAttributes returns the pool attributes dictionary for an Open GL buffer pool.
+//
+// It panics if CVOpenGLBufferPoolGetAttributes is unavailable at run time;
+// use [TryCVOpenGLBufferPoolGetAttributes] to get an error instead.
+//
+// Deprecated: Deprecated since macOS 10.14. OpenGL/OpenGLES is no longer supported. Use Metal APIs instead. (Define COREVIDEO_SILENCE_GL_DEPRECATION to silence these warnings)
+//
+// See: https://developer.apple.com/documentation/CoreVideo/CVOpenGLBufferPoolGetAttributes(_:)
+func CVOpenGLBufferPoolGetAttributes(pool CVOpenGLBufferPoolRef) corefoundation.CFDictionaryRef {
+	result, callErr := TryCVOpenGLBufferPoolGetAttributes(pool)
+	if callErr != nil {
+		panic(callErr)
+	}
+	return result
+}
+
+var _cVOpenGLBufferPoolGetOpenGLBufferAttributes func(pool CVOpenGLBufferPoolRef) corefoundation.CFDictionaryRef
+var _cVOpenGLBufferPoolGetOpenGLBufferAttributesErr error
+
+// TryCVOpenGLBufferPoolGetOpenGLBufferAttributes is like [CVOpenGLBufferPoolGetOpenGLBufferAttributes] but returns an error
+// instead of panicking if CVOpenGLBufferPoolGetOpenGLBufferAttributes is unavailable at run time.
+func TryCVOpenGLBufferPoolGetOpenGLBufferAttributes(pool CVOpenGLBufferPoolRef) (corefoundation.CFDictionaryRef, error) {
+	if _cVOpenGLBufferPoolGetOpenGLBufferAttributes == nil {
+		return *new(corefoundation.CFDictionaryRef), symbolCallError("CVOpenGLBufferPoolGetOpenGLBufferAttributes", "10.4", _cVOpenGLBufferPoolGetOpenGLBufferAttributesErr)
+	}
+	return _cVOpenGLBufferPoolGetOpenGLBufferAttributes(pool), nil
+}
+
+// CVOpenGLBufferPoolGetOpenGLBufferAttributes returns the attributes of OpenGL buffers that will be created from a buffer pool.
+//
+// It panics if CVOpenGLBufferPoolGetOpenGLBufferAttributes is unavailable at run time;
+// use [TryCVOpenGLBufferPoolGetOpenGLBufferAttributes] to get an error instead.
+//
+// Deprecated: Deprecated since macOS 10.14. OpenGL/OpenGLES is no longer supported. Use Metal APIs instead. (Define COREVIDEO_SILENCE_GL_DEPRECATION to silence these warnings)
+//
+// See: https://developer.apple.com/documentation/CoreVideo/CVOpenGLBufferPoolGetOpenGLBufferAttributes(_:)
+func CVOpenGLBufferPoolGetOpenGLBufferAttributes(pool CVOpenGLBufferPoolRef) corefoundation.CFDictionaryRef {
+	result, callErr := TryCVOpenGLBufferPoolGetOpenGLBufferAttributes(pool)
+	if callErr != nil {
+		panic(callErr)
+	}
+	return result
+}
+
+var _cVOpenGLBufferPoolGetTypeID func() uint
+var _cVOpenGLBufferPoolGetTypeIDErr error
+
+// TryCVOpenGLBufferPoolGetTypeID is like [CVOpenGLBufferPoolGetTypeID] but returns an error
+// instead of panicking if CVOpenGLBufferPoolGetTypeID is unavailable at run time.
+func TryCVOpenGLBufferPoolGetTypeID() (uint, error) {
+	if _cVOpenGLBufferPoolGetTypeID == nil {
+		return 0, symbolCallError("CVOpenGLBufferPoolGetTypeID", "10.4", _cVOpenGLBufferPoolGetTypeIDErr)
+	}
+	return _cVOpenGLBufferPoolGetTypeID(), nil
+}
+
+// CVOpenGLBufferPoolGetTypeID obtains the Core Foundation ID for the OpenGL buffer pool type.
+//
+// It panics if CVOpenGLBufferPoolGetTypeID is unavailable at run time;
+// use [TryCVOpenGLBufferPoolGetTypeID] to get an error instead.
+//
+// Deprecated: Deprecated since macOS 10.14. OpenGL/OpenGLES is no longer supported. Use Metal APIs instead. (Define COREVIDEO_SILENCE_GL_DEPRECATION to silence these warnings)
+//
+// See: https://developer.apple.com/documentation/CoreVideo/CVOpenGLBufferPoolGetTypeID()
+func CVOpenGLBufferPoolGetTypeID() uint {
+	result, callErr := TryCVOpenGLBufferPoolGetTypeID()
+	if callErr != nil {
+		panic(callErr)
+	}
+	return result
+}
+
 var _cVOpenGLBufferPoolRelease func(openGLBufferPool CVOpenGLBufferPoolRef)
 var _cVOpenGLBufferPoolReleaseErr error
 
@@ -1684,6 +2040,117 @@ func CVOpenGLBufferRetain(buffer CVOpenGLBufferRef) CVOpenGLBufferRef {
 	return result
 }
 
+var _cVOpenGLTextureCacheCreate func(allocator corefoundation.CFAllocatorRef, cacheAttributes corefoundation.CFDictionaryRef, cglContext unsafe.Pointer, cglPixelFormat unsafe.Pointer, textureAttributes corefoundation.CFDictionaryRef, cacheOut *CVOpenGLTextureCacheRef) CVReturn
+var _cVOpenGLTextureCacheCreateErr error
+
+// TryCVOpenGLTextureCacheCreate is like [CVOpenGLTextureCacheCreate] but returns an error
+// instead of panicking if CVOpenGLTextureCacheCreate is unavailable at run time.
+func TryCVOpenGLTextureCacheCreate(allocator corefoundation.CFAllocatorRef, cacheAttributes corefoundation.CFDictionaryRef, cglContext unsafe.Pointer, cglPixelFormat unsafe.Pointer, textureAttributes corefoundation.CFDictionaryRef, cacheOut *CVOpenGLTextureCacheRef) (CVReturn, error) {
+	if _cVOpenGLTextureCacheCreate == nil {
+		return *new(CVReturn), symbolCallError("CVOpenGLTextureCacheCreate", "10.4", _cVOpenGLTextureCacheCreateErr)
+	}
+	return _cVOpenGLTextureCacheCreate(allocator, cacheAttributes, cglContext, cglPixelFormat, textureAttributes, cacheOut), nil
+}
+
+// CVOpenGLTextureCacheCreate creates a new texture cache.
+//
+// It panics if CVOpenGLTextureCacheCreate is unavailable at run time;
+// use [TryCVOpenGLTextureCacheCreate] to get an error instead.
+//
+// Deprecated: Deprecated since macOS 10.14. OpenGL/OpenGLES is no longer supported. Use Metal APIs instead. (Define COREVIDEO_SILENCE_GL_DEPRECATION to silence these warnings)
+//
+// See: https://developer.apple.com/documentation/CoreVideo/CVOpenGLTextureCacheCreate(_:_:_:_:_:_:)
+func CVOpenGLTextureCacheCreate(allocator corefoundation.CFAllocatorRef, cacheAttributes corefoundation.CFDictionaryRef, cglContext unsafe.Pointer, cglPixelFormat unsafe.Pointer, textureAttributes corefoundation.CFDictionaryRef, cacheOut *CVOpenGLTextureCacheRef) CVReturn {
+	result, callErr := TryCVOpenGLTextureCacheCreate(allocator, cacheAttributes, cglContext, cglPixelFormat, textureAttributes, cacheOut)
+	if callErr != nil {
+		panic(callErr)
+	}
+	return result
+}
+
+var _cVOpenGLTextureCacheCreateTextureFromImage func(allocator corefoundation.CFAllocatorRef, textureCache CVOpenGLTextureCacheRef, sourceImage CVImageBufferRef, attributes corefoundation.CFDictionaryRef, textureOut *CVOpenGLTextureRef) CVReturn
+var _cVOpenGLTextureCacheCreateTextureFromImageErr error
+
+// TryCVOpenGLTextureCacheCreateTextureFromImage is like [CVOpenGLTextureCacheCreateTextureFromImage] but returns an error
+// instead of panicking if CVOpenGLTextureCacheCreateTextureFromImage is unavailable at run time.
+func TryCVOpenGLTextureCacheCreateTextureFromImage(allocator corefoundation.CFAllocatorRef, textureCache CVOpenGLTextureCacheRef, sourceImage CVImageBufferRef, attributes corefoundation.CFDictionaryRef, textureOut *CVOpenGLTextureRef) (CVReturn, error) {
+	if _cVOpenGLTextureCacheCreateTextureFromImage == nil {
+		return *new(CVReturn), symbolCallError("CVOpenGLTextureCacheCreateTextureFromImage", "10.4", _cVOpenGLTextureCacheCreateTextureFromImageErr)
+	}
+	return _cVOpenGLTextureCacheCreateTextureFromImage(allocator, textureCache, sourceImage, attributes, textureOut), nil
+}
+
+// CVOpenGLTextureCacheCreateTextureFromImage creates a CVOpenGLTexture object from an existing CVImageBuffer.
+//
+// It panics if CVOpenGLTextureCacheCreateTextureFromImage is unavailable at run time;
+// use [TryCVOpenGLTextureCacheCreateTextureFromImage] to get an error instead.
+//
+// Deprecated: Deprecated since macOS 10.14. OpenGL/OpenGLES is no longer supported. Use Metal APIs instead. (Define COREVIDEO_SILENCE_GL_DEPRECATION to silence these warnings)
+//
+// See: https://developer.apple.com/documentation/CoreVideo/CVOpenGLTextureCacheCreateTextureFromImage(_:_:_:_:_:)
+func CVOpenGLTextureCacheCreateTextureFromImage(allocator corefoundation.CFAllocatorRef, textureCache CVOpenGLTextureCacheRef, sourceImage CVImageBufferRef, attributes corefoundation.CFDictionaryRef, textureOut *CVOpenGLTextureRef) CVReturn {
+	result, callErr := TryCVOpenGLTextureCacheCreateTextureFromImage(allocator, textureCache, sourceImage, attributes, textureOut)
+	if callErr != nil {
+		panic(callErr)
+	}
+	return result
+}
+
+var _cVOpenGLTextureCacheFlush func(textureCache CVOpenGLTextureCacheRef, options CVOptionFlags)
+var _cVOpenGLTextureCacheFlushErr error
+
+// TryCVOpenGLTextureCacheFlush is like [CVOpenGLTextureCacheFlush] but returns an error
+// instead of panicking if CVOpenGLTextureCacheFlush is unavailable at run time.
+func TryCVOpenGLTextureCacheFlush(textureCache CVOpenGLTextureCacheRef, options CVOptionFlags) error {
+	if _cVOpenGLTextureCacheFlush == nil {
+		return symbolCallError("CVOpenGLTextureCacheFlush", "10.4", _cVOpenGLTextureCacheFlushErr)
+	}
+	_cVOpenGLTextureCacheFlush(textureCache, options)
+	return nil
+}
+
+// CVOpenGLTextureCacheFlush performs internal housekeeping/recycling operations on the cache.
+//
+// It panics if CVOpenGLTextureCacheFlush is unavailable at run time;
+// use [TryCVOpenGLTextureCacheFlush] to get an error instead.
+//
+// Deprecated: Deprecated since macOS 10.14. OpenGL/OpenGLES is no longer supported. Use Metal APIs instead. (Define COREVIDEO_SILENCE_GL_DEPRECATION to silence these warnings)
+//
+// See: https://developer.apple.com/documentation/CoreVideo/CVOpenGLTextureCacheFlush(_:_:)
+func CVOpenGLTextureCacheFlush(textureCache CVOpenGLTextureCacheRef, options CVOptionFlags) {
+	if callErr := TryCVOpenGLTextureCacheFlush(textureCache, options); callErr != nil {
+		panic(callErr)
+	}
+}
+
+var _cVOpenGLTextureCacheGetTypeID func() uint
+var _cVOpenGLTextureCacheGetTypeIDErr error
+
+// TryCVOpenGLTextureCacheGetTypeID is like [CVOpenGLTextureCacheGetTypeID] but returns an error
+// instead of panicking if CVOpenGLTextureCacheGetTypeID is unavailable at run time.
+func TryCVOpenGLTextureCacheGetTypeID() (uint, error) {
+	if _cVOpenGLTextureCacheGetTypeID == nil {
+		return 0, symbolCallError("CVOpenGLTextureCacheGetTypeID", "10.4", _cVOpenGLTextureCacheGetTypeIDErr)
+	}
+	return _cVOpenGLTextureCacheGetTypeID(), nil
+}
+
+// CVOpenGLTextureCacheGetTypeID returns the Core Foundation type identifier for a the texture cache.
+//
+// It panics if CVOpenGLTextureCacheGetTypeID is unavailable at run time;
+// use [TryCVOpenGLTextureCacheGetTypeID] to get an error instead.
+//
+// Deprecated: Deprecated since macOS 10.14. OpenGL/OpenGLES is no longer supported. Use Metal APIs instead. (Define COREVIDEO_SILENCE_GL_DEPRECATION to silence these warnings)
+//
+// See: https://developer.apple.com/documentation/CoreVideo/CVOpenGLTextureCacheGetTypeID()
+func CVOpenGLTextureCacheGetTypeID() uint {
+	result, callErr := TryCVOpenGLTextureCacheGetTypeID()
+	if callErr != nil {
+		panic(callErr)
+	}
+	return result
+}
+
 var _cVOpenGLTextureCacheRelease func(textureCache CVOpenGLTextureCacheRef)
 var _cVOpenGLTextureCacheReleaseErr error
 
@@ -1733,6 +2200,145 @@ func TryCVOpenGLTextureCacheRetain(textureCache CVOpenGLTextureCacheRef) (CVOpen
 // See: https://developer.apple.com/documentation/CoreVideo/CVOpenGLTextureCacheRetain
 func CVOpenGLTextureCacheRetain(textureCache CVOpenGLTextureCacheRef) CVOpenGLTextureCacheRef {
 	result, callErr := TryCVOpenGLTextureCacheRetain(textureCache)
+	if callErr != nil {
+		panic(callErr)
+	}
+	return result
+}
+
+var _cVOpenGLTextureGetCleanTexCoords func(image CVOpenGLTextureRef, lowerLeft float32, lowerRight float32, upperRight float32, upperLeft float32)
+var _cVOpenGLTextureGetCleanTexCoordsErr error
+
+// TryCVOpenGLTextureGetCleanTexCoords is like [CVOpenGLTextureGetCleanTexCoords] but returns an error
+// instead of panicking if CVOpenGLTextureGetCleanTexCoords is unavailable at run time.
+func TryCVOpenGLTextureGetCleanTexCoords(image CVOpenGLTextureRef, lowerLeft float32, lowerRight float32, upperRight float32, upperLeft float32) error {
+	if _cVOpenGLTextureGetCleanTexCoords == nil {
+		return symbolCallError("CVOpenGLTextureGetCleanTexCoords", "10.4", _cVOpenGLTextureGetCleanTexCoordsErr)
+	}
+	_cVOpenGLTextureGetCleanTexCoords(image, lowerLeft, lowerRight, upperRight, upperLeft)
+	return nil
+}
+
+// CVOpenGLTextureGetCleanTexCoords returns the texture coordinates for the part of the image that should be displayed.
+//
+// It panics if CVOpenGLTextureGetCleanTexCoords is unavailable at run time;
+// use [TryCVOpenGLTextureGetCleanTexCoords] to get an error instead.
+//
+// Deprecated: Deprecated since macOS 10.14. OpenGL/OpenGLES is no longer supported. Use Metal APIs instead. (Define COREVIDEO_SILENCE_GL_DEPRECATION to silence these warnings)
+//
+// See: https://developer.apple.com/documentation/CoreVideo/CVOpenGLTextureGetCleanTexCoords(_:_:_:_:_:)
+func CVOpenGLTextureGetCleanTexCoords(image CVOpenGLTextureRef, lowerLeft float32, lowerRight float32, upperRight float32, upperLeft float32) {
+	if callErr := TryCVOpenGLTextureGetCleanTexCoords(image, lowerLeft, lowerRight, upperRight, upperLeft); callErr != nil {
+		panic(callErr)
+	}
+}
+
+var _cVOpenGLTextureGetName func(image CVOpenGLTextureRef) uint32
+var _cVOpenGLTextureGetNameErr error
+
+// TryCVOpenGLTextureGetName is like [CVOpenGLTextureGetName] but returns an error
+// instead of panicking if CVOpenGLTextureGetName is unavailable at run time.
+func TryCVOpenGLTextureGetName(image CVOpenGLTextureRef) (uint32, error) {
+	if _cVOpenGLTextureGetName == nil {
+		return 0, symbolCallError("CVOpenGLTextureGetName", "10.4", _cVOpenGLTextureGetNameErr)
+	}
+	return _cVOpenGLTextureGetName(image), nil
+}
+
+// CVOpenGLTextureGetName returns the texture target name of a CoreVideo OpenGL texture.
+//
+// It panics if CVOpenGLTextureGetName is unavailable at run time;
+// use [TryCVOpenGLTextureGetName] to get an error instead.
+//
+// Deprecated: Deprecated since macOS 10.14. OpenGL/OpenGLES is no longer supported. Use Metal APIs instead. (Define COREVIDEO_SILENCE_GL_DEPRECATION to silence these warnings)
+//
+// See: https://developer.apple.com/documentation/CoreVideo/CVOpenGLTextureGetName(_:)
+func CVOpenGLTextureGetName(image CVOpenGLTextureRef) uint32 {
+	result, callErr := TryCVOpenGLTextureGetName(image)
+	if callErr != nil {
+		panic(callErr)
+	}
+	return result
+}
+
+var _cVOpenGLTextureGetTarget func(image CVOpenGLTextureRef) uint32
+var _cVOpenGLTextureGetTargetErr error
+
+// TryCVOpenGLTextureGetTarget is like [CVOpenGLTextureGetTarget] but returns an error
+// instead of panicking if CVOpenGLTextureGetTarget is unavailable at run time.
+func TryCVOpenGLTextureGetTarget(image CVOpenGLTextureRef) (uint32, error) {
+	if _cVOpenGLTextureGetTarget == nil {
+		return 0, symbolCallError("CVOpenGLTextureGetTarget", "10.4", _cVOpenGLTextureGetTargetErr)
+	}
+	return _cVOpenGLTextureGetTarget(image), nil
+}
+
+// CVOpenGLTextureGetTarget returns the texture target (for example, `GL_TEXTURE_2D`) of an OpenGL texture.
+//
+// It panics if CVOpenGLTextureGetTarget is unavailable at run time;
+// use [TryCVOpenGLTextureGetTarget] to get an error instead.
+//
+// Deprecated: Deprecated since macOS 10.14. OpenGL/OpenGLES is no longer supported. Use Metal APIs instead. (Define COREVIDEO_SILENCE_GL_DEPRECATION to silence these warnings)
+//
+// See: https://developer.apple.com/documentation/CoreVideo/CVOpenGLTextureGetTarget(_:)
+func CVOpenGLTextureGetTarget(image CVOpenGLTextureRef) uint32 {
+	result, callErr := TryCVOpenGLTextureGetTarget(image)
+	if callErr != nil {
+		panic(callErr)
+	}
+	return result
+}
+
+var _cVOpenGLTextureGetTypeID func() uint
+var _cVOpenGLTextureGetTypeIDErr error
+
+// TryCVOpenGLTextureGetTypeID is like [CVOpenGLTextureGetTypeID] but returns an error
+// instead of panicking if CVOpenGLTextureGetTypeID is unavailable at run time.
+func TryCVOpenGLTextureGetTypeID() (uint, error) {
+	if _cVOpenGLTextureGetTypeID == nil {
+		return 0, symbolCallError("CVOpenGLTextureGetTypeID", "10.4", _cVOpenGLTextureGetTypeIDErr)
+	}
+	return _cVOpenGLTextureGetTypeID(), nil
+}
+
+// CVOpenGLTextureGetTypeID obtains the Core Foundation ID for the Core Video OpenGL texture type.
+//
+// It panics if CVOpenGLTextureGetTypeID is unavailable at run time;
+// use [TryCVOpenGLTextureGetTypeID] to get an error instead.
+//
+// Deprecated: Deprecated since macOS 10.14. OpenGL/OpenGLES is no longer supported. Use Metal APIs instead. (Define COREVIDEO_SILENCE_GL_DEPRECATION to silence these warnings)
+//
+// See: https://developer.apple.com/documentation/CoreVideo/CVOpenGLTextureGetTypeID()
+func CVOpenGLTextureGetTypeID() uint {
+	result, callErr := TryCVOpenGLTextureGetTypeID()
+	if callErr != nil {
+		panic(callErr)
+	}
+	return result
+}
+
+var _cVOpenGLTextureIsFlipped func(image CVOpenGLTextureRef) bool
+var _cVOpenGLTextureIsFlippedErr error
+
+// TryCVOpenGLTextureIsFlipped is like [CVOpenGLTextureIsFlipped] but returns an error
+// instead of panicking if CVOpenGLTextureIsFlipped is unavailable at run time.
+func TryCVOpenGLTextureIsFlipped(image CVOpenGLTextureRef) (bool, error) {
+	if _cVOpenGLTextureIsFlipped == nil {
+		return false, symbolCallError("CVOpenGLTextureIsFlipped", "10.4", _cVOpenGLTextureIsFlippedErr)
+	}
+	return _cVOpenGLTextureIsFlipped(image), nil
+}
+
+// CVOpenGLTextureIsFlipped determines whether an OpenGL texture is flipped vertically.
+//
+// It panics if CVOpenGLTextureIsFlipped is unavailable at run time;
+// use [TryCVOpenGLTextureIsFlipped] to get an error instead.
+//
+// Deprecated: Deprecated since macOS 10.14. OpenGL/OpenGLES is no longer supported. Use Metal APIs instead. (Define COREVIDEO_SILENCE_GL_DEPRECATION to silence these warnings)
+//
+// See: https://developer.apple.com/documentation/CoreVideo/CVOpenGLTextureIsFlipped(_:)
+func CVOpenGLTextureIsFlipped(image CVOpenGLTextureRef) bool {
+	result, callErr := TryCVOpenGLTextureIsFlipped(image)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -2939,6 +3545,8 @@ func init() {
 	}
 	registerFunc(&_cVBufferCopyAttachment, &_cVBufferCopyAttachmentErr, frameworkHandle, "CVBufferCopyAttachment", "12.0")
 	registerFunc(&_cVBufferCopyAttachments, &_cVBufferCopyAttachmentsErr, frameworkHandle, "CVBufferCopyAttachments", "12.0")
+	registerFunc(&_cVBufferGetAttachment, &_cVBufferGetAttachmentErr, frameworkHandle, "CVBufferGetAttachment", "10.4")
+	registerFunc(&_cVBufferGetAttachments, &_cVBufferGetAttachmentsErr, frameworkHandle, "CVBufferGetAttachments", "10.4")
 	registerFunc(&_cVBufferHasAttachment, &_cVBufferHasAttachmentErr, frameworkHandle, "CVBufferHasAttachment", "12.0")
 	registerFunc(&_cVBufferPropagateAttachments, &_cVBufferPropagateAttachmentsErr, frameworkHandle, "CVBufferPropagateAttachments", "10.4")
 	registerFunc(&_cVBufferRelease, &_cVBufferReleaseErr, frameworkHandle, "CVBufferRelease", "10.4")
@@ -2993,12 +3601,30 @@ func init() {
 	registerFunc(&_cVMetalTextureGetTexture, &_cVMetalTextureGetTextureErr, frameworkHandle, "CVMetalTextureGetTexture", "10.11")
 	registerFunc(&_cVMetalTextureGetTypeID, &_cVMetalTextureGetTypeIDErr, frameworkHandle, "CVMetalTextureGetTypeID", "10.11")
 	registerFunc(&_cVMetalTextureIsFlipped, &_cVMetalTextureIsFlippedErr, frameworkHandle, "CVMetalTextureIsFlipped", "10.11")
+	registerFunc(&_cVOpenGLBufferAttach, &_cVOpenGLBufferAttachErr, frameworkHandle, "CVOpenGLBufferAttach", "10.4")
+	registerFunc(&_cVOpenGLBufferCreate, &_cVOpenGLBufferCreateErr, frameworkHandle, "CVOpenGLBufferCreate", "10.4")
+	registerFunc(&_cVOpenGLBufferGetAttributes, &_cVOpenGLBufferGetAttributesErr, frameworkHandle, "CVOpenGLBufferGetAttributes", "10.4")
+	registerFunc(&_cVOpenGLBufferGetTypeID, &_cVOpenGLBufferGetTypeIDErr, frameworkHandle, "CVOpenGLBufferGetTypeID", "10.4")
+	registerFunc(&_cVOpenGLBufferPoolCreate, &_cVOpenGLBufferPoolCreateErr, frameworkHandle, "CVOpenGLBufferPoolCreate", "10.4")
+	registerFunc(&_cVOpenGLBufferPoolCreateOpenGLBuffer, &_cVOpenGLBufferPoolCreateOpenGLBufferErr, frameworkHandle, "CVOpenGLBufferPoolCreateOpenGLBuffer", "10.4")
+	registerFunc(&_cVOpenGLBufferPoolGetAttributes, &_cVOpenGLBufferPoolGetAttributesErr, frameworkHandle, "CVOpenGLBufferPoolGetAttributes", "10.4")
+	registerFunc(&_cVOpenGLBufferPoolGetOpenGLBufferAttributes, &_cVOpenGLBufferPoolGetOpenGLBufferAttributesErr, frameworkHandle, "CVOpenGLBufferPoolGetOpenGLBufferAttributes", "10.4")
+	registerFunc(&_cVOpenGLBufferPoolGetTypeID, &_cVOpenGLBufferPoolGetTypeIDErr, frameworkHandle, "CVOpenGLBufferPoolGetTypeID", "10.4")
 	registerFunc(&_cVOpenGLBufferPoolRelease, &_cVOpenGLBufferPoolReleaseErr, frameworkHandle, "CVOpenGLBufferPoolRelease", "10.4")
 	registerFunc(&_cVOpenGLBufferPoolRetain, &_cVOpenGLBufferPoolRetainErr, frameworkHandle, "CVOpenGLBufferPoolRetain", "10.4")
 	registerFunc(&_cVOpenGLBufferRelease, &_cVOpenGLBufferReleaseErr, frameworkHandle, "CVOpenGLBufferRelease", "10.4")
 	registerFunc(&_cVOpenGLBufferRetain, &_cVOpenGLBufferRetainErr, frameworkHandle, "CVOpenGLBufferRetain", "10.4")
+	registerFunc(&_cVOpenGLTextureCacheCreate, &_cVOpenGLTextureCacheCreateErr, frameworkHandle, "CVOpenGLTextureCacheCreate", "10.4")
+	registerFunc(&_cVOpenGLTextureCacheCreateTextureFromImage, &_cVOpenGLTextureCacheCreateTextureFromImageErr, frameworkHandle, "CVOpenGLTextureCacheCreateTextureFromImage", "10.4")
+	registerFunc(&_cVOpenGLTextureCacheFlush, &_cVOpenGLTextureCacheFlushErr, frameworkHandle, "CVOpenGLTextureCacheFlush", "10.4")
+	registerFunc(&_cVOpenGLTextureCacheGetTypeID, &_cVOpenGLTextureCacheGetTypeIDErr, frameworkHandle, "CVOpenGLTextureCacheGetTypeID", "10.4")
 	registerFunc(&_cVOpenGLTextureCacheRelease, &_cVOpenGLTextureCacheReleaseErr, frameworkHandle, "CVOpenGLTextureCacheRelease", "10.4")
 	registerFunc(&_cVOpenGLTextureCacheRetain, &_cVOpenGLTextureCacheRetainErr, frameworkHandle, "CVOpenGLTextureCacheRetain", "10.4")
+	registerFunc(&_cVOpenGLTextureGetCleanTexCoords, &_cVOpenGLTextureGetCleanTexCoordsErr, frameworkHandle, "CVOpenGLTextureGetCleanTexCoords", "10.4")
+	registerFunc(&_cVOpenGLTextureGetName, &_cVOpenGLTextureGetNameErr, frameworkHandle, "CVOpenGLTextureGetName", "10.4")
+	registerFunc(&_cVOpenGLTextureGetTarget, &_cVOpenGLTextureGetTargetErr, frameworkHandle, "CVOpenGLTextureGetTarget", "10.4")
+	registerFunc(&_cVOpenGLTextureGetTypeID, &_cVOpenGLTextureGetTypeIDErr, frameworkHandle, "CVOpenGLTextureGetTypeID", "10.4")
+	registerFunc(&_cVOpenGLTextureIsFlipped, &_cVOpenGLTextureIsFlippedErr, frameworkHandle, "CVOpenGLTextureIsFlipped", "10.4")
 	registerFunc(&_cVOpenGLTextureRelease, &_cVOpenGLTextureReleaseErr, frameworkHandle, "CVOpenGLTextureRelease", "10.4")
 	registerFunc(&_cVOpenGLTextureRetain, &_cVOpenGLTextureRetainErr, frameworkHandle, "CVOpenGLTextureRetain", "10.4")
 	registerFunc(&_cVPixelBufferCopyCreationAttributes, &_cVPixelBufferCopyCreationAttributesErr, frameworkHandle, "CVPixelBufferCopyCreationAttributes", "12.0")

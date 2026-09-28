@@ -116,25 +116,53 @@ func NewMPSImageGaussianBlur() MPSImageGaussianBlur {
 	return rv
 }
 
+// Deprecated: Use [NewMPSImageGaussianBlur] instead.
+//
+//go:fix inline
+func NewImageGaussianBlur() MPSImageGaussianBlur {
+	return NewMPSImageGaussianBlur()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
-func NewImageGaussianBlurWithCoder(aDecoder foundation.INSCoder) MPSImageGaussianBlur {
+func NewMPSImageGaussianBlurWithCoder(aDecoder foundation.INSCoder) MPSImageGaussianBlur {
 	instance := getMPSImageGaussianBlurClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), aDecoder)
 	return MPSImageGaussianBlurFromID(rv)
 }
 
+// Deprecated: Use [NewMPSImageGaussianBlurWithCoder] instead.
+//
+//go:fix inline
+func NewImageGaussianBlurWithCoder(aDecoder foundation.INSCoder) MPSImageGaussianBlur {
+	return NewMPSImageGaussianBlurWithCoder(aDecoder)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSImageGaussianBlur/init(coder:device:)
-func NewImageGaussianBlurWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSImageGaussianBlur {
+func NewMPSImageGaussianBlurWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSImageGaussianBlur {
 	instance := getMPSImageGaussianBlurClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:device:"), aDecoder, device)
 	return MPSImageGaussianBlurFromID(rv)
 }
 
+// Deprecated: Use [NewMPSImageGaussianBlurWithCoderDevice] instead.
+//
+//go:fix inline
+func NewImageGaussianBlurWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSImageGaussianBlur {
+	return NewMPSImageGaussianBlurWithCoderDevice(aDecoder, device)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSUnaryImageKernel/init(device:)
-func NewImageGaussianBlurWithDevice(device metal.MTLDevice) MPSImageGaussianBlur {
+func NewMPSImageGaussianBlurWithDevice(device metal.MTLDevice) MPSImageGaussianBlur {
 	instance := getMPSImageGaussianBlurClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:"), device)
 	return MPSImageGaussianBlurFromID(rv)
+}
+
+// Deprecated: Use [NewMPSImageGaussianBlurWithDevice] instead.
+//
+//go:fix inline
+func NewImageGaussianBlurWithDevice(device metal.MTLDevice) MPSImageGaussianBlur {
+	return NewMPSImageGaussianBlurWithDevice(device)
 }
 
 // Initializes a Gaussian blur filter.
@@ -156,10 +184,17 @@ func NewImageGaussianBlurWithDevice(device metal.MTLDevice) MPSImageGaussianBlur
 // An initialized Gaussian blur filter object.
 //
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSImageGaussianBlur/init(device:sigma:)
-func NewImageGaussianBlurWithDeviceSigma(device metal.MTLDevice, sigma float32) MPSImageGaussianBlur {
+func NewMPSImageGaussianBlurWithDeviceSigma(device metal.MTLDevice, sigma float32) MPSImageGaussianBlur {
 	instance := getMPSImageGaussianBlurClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:sigma:"), device, sigma)
 	return MPSImageGaussianBlurFromID(rv)
+}
+
+// Deprecated: Use [NewMPSImageGaussianBlurWithDeviceSigma] instead.
+//
+//go:fix inline
+func NewImageGaussianBlurWithDeviceSigma(device metal.MTLDevice, sigma float32) MPSImageGaussianBlur {
+	return NewMPSImageGaussianBlurWithDeviceSigma(device, sigma)
 }
 
 // Initializes a Gaussian blur filter.

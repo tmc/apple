@@ -80,9 +80,23 @@ func NewMPSNNReductionRowMeanNode() MPSNNReductionRowMeanNode {
 	return rv
 }
 
+// Deprecated: Use [NewMPSNNReductionRowMeanNode] instead.
+//
+//go:fix inline
+func NewReductionRowMeanNode() MPSNNReductionRowMeanNode {
+	return NewMPSNNReductionRowMeanNode()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNUnaryReductionNode/init(source:)
-func NewReductionRowMeanNodeWithSource(sourceNode IMPSNNImageNode) MPSNNReductionRowMeanNode {
+func NewMPSNNReductionRowMeanNodeWithSource(sourceNode IMPSNNImageNode) MPSNNReductionRowMeanNode {
 	instance := getMPSNNReductionRowMeanNodeClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithSource:"), sourceNode)
 	return MPSNNReductionRowMeanNodeFromID(rv)
+}
+
+// Deprecated: Use [NewMPSNNReductionRowMeanNodeWithSource] instead.
+//
+//go:fix inline
+func NewReductionRowMeanNodeWithSource(sourceNode IMPSNNImageNode) MPSNNReductionRowMeanNode {
+	return NewMPSNNReductionRowMeanNodeWithSource(sourceNode)
 }

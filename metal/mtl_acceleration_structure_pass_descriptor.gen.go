@@ -93,6 +93,13 @@ func NewMTLAccelerationStructurePassDescriptor() MTLAccelerationStructurePassDes
 	return rv
 }
 
+// Deprecated: Use [NewMTLAccelerationStructurePassDescriptor] instead.
+//
+//go:fix inline
+func NewAccelerationStructurePassDescriptor() MTLAccelerationStructurePassDescriptor {
+	return NewMTLAccelerationStructurePassDescriptor()
+}
+
 // See: https://developer.apple.com/documentation/Metal/MTLAccelerationStructurePassDescriptor/accelerationStructurePassDescriptor
 func (_MTLAccelerationStructurePassDescriptorClass MTLAccelerationStructurePassDescriptorClass) AccelerationStructurePassDescriptor() MTLAccelerationStructurePassDescriptor {
 	rv := objc.Send[objc.ID](objc.ID(_MTLAccelerationStructurePassDescriptorClass.class), objc.Sel("accelerationStructurePassDescriptor"))

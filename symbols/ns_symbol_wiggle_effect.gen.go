@@ -106,6 +106,13 @@ func NewNSSymbolWiggleEffect() NSSymbolWiggleEffect {
 	return rv
 }
 
+// Deprecated: Use [NewNSSymbolWiggleEffect] instead.
+//
+//go:fix inline
+func NewSymbolWiggleEffect() NSSymbolWiggleEffect {
+	return NewNSSymbolWiggleEffect()
+}
+
 // Returns a copy of the effect that animates incrementally, by layer.
 //
 // See: https://developer.apple.com/documentation/Symbols/NSSymbolWiggleEffect/effectWithByLayer

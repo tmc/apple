@@ -79,3 +79,10 @@ func NewMPSCNNConvolutionTransposeGradientStateNode() MPSCNNConvolutionTranspose
 	rv := objc.Send[MPSCNNConvolutionTransposeGradientStateNode](objc.ID(class.class), objc.Sel("new"))
 	return rv
 }
+
+// Deprecated: Use [NewMPSCNNConvolutionTransposeGradientStateNode] instead.
+//
+//go:fix inline
+func NewCNNConvolutionTransposeGradientStateNode() MPSCNNConvolutionTransposeGradientStateNode {
+	return NewMPSCNNConvolutionTransposeGradientStateNode()
+}

@@ -136,11 +136,25 @@ func NewMPSPolygonBuffer() MPSPolygonBuffer {
 	return rv
 }
 
+// Deprecated: Use [NewMPSPolygonBuffer] instead.
+//
+//go:fix inline
+func NewPolygonBuffer() MPSPolygonBuffer {
+	return NewMPSPolygonBuffer()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSPolygonBuffer/init(coder:)
-func NewPolygonBufferWithCoder(aDecoder foundation.INSCoder) MPSPolygonBuffer {
+func NewMPSPolygonBufferWithCoder(aDecoder foundation.INSCoder) MPSPolygonBuffer {
 	instance := getMPSPolygonBufferClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), aDecoder)
 	return MPSPolygonBufferFromID(rv)
+}
+
+// Deprecated: Use [NewMPSPolygonBufferWithCoder] instead.
+//
+//go:fix inline
+func NewPolygonBufferWithCoder(aDecoder foundation.INSCoder) MPSPolygonBuffer {
+	return NewMPSPolygonBufferWithCoder(aDecoder)
 }
 
 func (p MPSPolygonBuffer) EncodeWithCoder(coder foundation.INSCoder) {

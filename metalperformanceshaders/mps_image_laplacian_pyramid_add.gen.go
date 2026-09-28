@@ -86,18 +86,39 @@ func NewMPSImageLaplacianPyramidAdd() MPSImageLaplacianPyramidAdd {
 	return rv
 }
 
+// Deprecated: Use [NewMPSImageLaplacianPyramidAdd] instead.
+//
+//go:fix inline
+func NewImageLaplacianPyramidAdd() MPSImageLaplacianPyramidAdd {
+	return NewMPSImageLaplacianPyramidAdd()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSKernel/init(coder:)
-func NewImageLaplacianPyramidAddWithCoder(aDecoder foundation.INSCoder) MPSImageLaplacianPyramidAdd {
+func NewMPSImageLaplacianPyramidAddWithCoder(aDecoder foundation.INSCoder) MPSImageLaplacianPyramidAdd {
 	instance := getMPSImageLaplacianPyramidAddClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), aDecoder)
 	return MPSImageLaplacianPyramidAddFromID(rv)
 }
 
+// Deprecated: Use [NewMPSImageLaplacianPyramidAddWithCoder] instead.
+//
+//go:fix inline
+func NewImageLaplacianPyramidAddWithCoder(aDecoder foundation.INSCoder) MPSImageLaplacianPyramidAdd {
+	return NewMPSImageLaplacianPyramidAddWithCoder(aDecoder)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSImagePyramid/init(coder:device:)
-func NewImageLaplacianPyramidAddWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSImageLaplacianPyramidAdd {
+func NewMPSImageLaplacianPyramidAddWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSImageLaplacianPyramidAdd {
 	instance := getMPSImageLaplacianPyramidAddClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:device:"), aDecoder, device)
 	return MPSImageLaplacianPyramidAddFromID(rv)
+}
+
+// Deprecated: Use [NewMPSImageLaplacianPyramidAddWithCoderDevice] instead.
+//
+//go:fix inline
+func NewImageLaplacianPyramidAddWithCoderDevice(aDecoder foundation.INSCoder, device metal.MTLDevice) MPSImageLaplacianPyramidAdd {
+	return NewMPSImageLaplacianPyramidAddWithCoderDevice(aDecoder, device)
 }
 
 // Initializes a downwards 5-tap image pyramid with the default filter kernel
@@ -115,10 +136,17 @@ func NewImageLaplacianPyramidAddWithCoderDevice(aDecoder foundation.INSCoder, de
 // 1/16]^T`, with itself.
 //
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSImagePyramid/init(device:)
-func NewImageLaplacianPyramidAddWithDevice(device metal.MTLDevice) MPSImageLaplacianPyramidAdd {
+func NewMPSImageLaplacianPyramidAddWithDevice(device metal.MTLDevice) MPSImageLaplacianPyramidAdd {
 	instance := getMPSImageLaplacianPyramidAddClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:"), device)
 	return MPSImageLaplacianPyramidAddFromID(rv)
+}
+
+// Deprecated: Use [NewMPSImageLaplacianPyramidAddWithDevice] instead.
+//
+//go:fix inline
+func NewImageLaplacianPyramidAddWithDevice(device metal.MTLDevice) MPSImageLaplacianPyramidAdd {
+	return NewMPSImageLaplacianPyramidAddWithDevice(device)
 }
 
 // Initialize a downwards 5-tap image pyramid with a central weight parameter
@@ -135,10 +163,17 @@ func NewImageLaplacianPyramidAddWithDevice(device metal.MTLDevice) MPSImageLapla
 // A valid [MPSImagePyramid] object or `nil`, if failure.
 //
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSImagePyramid/init(device:centerWeight:)
-func NewImageLaplacianPyramidAddWithDeviceCenterWeight(device metal.MTLDevice, centerWeight float32) MPSImageLaplacianPyramidAdd {
+func NewMPSImageLaplacianPyramidAddWithDeviceCenterWeight(device metal.MTLDevice, centerWeight float32) MPSImageLaplacianPyramidAdd {
 	instance := getMPSImageLaplacianPyramidAddClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:centerWeight:"), device, centerWeight)
 	return MPSImageLaplacianPyramidAddFromID(rv)
+}
+
+// Deprecated: Use [NewMPSImageLaplacianPyramidAddWithDeviceCenterWeight] instead.
+//
+//go:fix inline
+func NewImageLaplacianPyramidAddWithDeviceCenterWeight(device metal.MTLDevice, centerWeight float32) MPSImageLaplacianPyramidAdd {
+	return NewMPSImageLaplacianPyramidAddWithDeviceCenterWeight(device, centerWeight)
 }
 
 // Initialize a downwards n-tap image pyramid with a custom filter kernel and
@@ -158,8 +193,15 @@ func NewImageLaplacianPyramidAddWithDeviceCenterWeight(device metal.MTLDevice, c
 // A valid [MPSImagePyramid] object or `nil`, if failure.
 //
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSImagePyramid/init(device:kernelWidth:kernelHeight:weights:)
-func NewImageLaplacianPyramidAddWithDeviceKernelWidthKernelHeightWeights(device metal.MTLDevice, kernelWidth uint, kernelHeight uint, kernelWeights *float32) MPSImageLaplacianPyramidAdd {
+func NewMPSImageLaplacianPyramidAddWithDeviceKernelWidthKernelHeightWeights(device metal.MTLDevice, kernelWidth uint, kernelHeight uint, kernelWeights *float32) MPSImageLaplacianPyramidAdd {
 	instance := getMPSImageLaplacianPyramidAddClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:kernelWidth:kernelHeight:weights:"), device, kernelWidth, kernelHeight, kernelWeights)
 	return MPSImageLaplacianPyramidAddFromID(rv)
+}
+
+// Deprecated: Use [NewMPSImageLaplacianPyramidAddWithDeviceKernelWidthKernelHeightWeights] instead.
+//
+//go:fix inline
+func NewImageLaplacianPyramidAddWithDeviceKernelWidthKernelHeightWeights(device metal.MTLDevice, kernelWidth uint, kernelHeight uint, kernelWeights *float32) MPSImageLaplacianPyramidAdd {
+	return NewMPSImageLaplacianPyramidAddWithDeviceKernelWidthKernelHeightWeights(device, kernelWidth, kernelHeight, kernelWeights)
 }

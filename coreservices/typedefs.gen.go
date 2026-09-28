@@ -381,6 +381,11 @@ type CallingConventionType = uint16
 // 16 into.
 type CatPositionRec [8]uint16
 
+// Deprecated: Deprecated since macOS 13.0.
+//
+// See: https://developer.apple.com/documentation/coreservices/charbytetable
+type CharByteTable = int8
+
 // See: https://developer.apple.com/documentation/coreservices/chunkheader
 // ChunkHeader is opaque storage with the size and alignment C gives ChunkHeader:
 // 8 bytes. C declares a record here, not a handle, so a
@@ -408,6 +413,11 @@ type CollectionTag = uint32
 // pointer-width rendering would hand the framework eight bytes to write
 // 10 into.
 type Comment [5]uint16
+
+// Deprecated: Deprecated since macOS 13.0.
+//
+// See: https://developer.apple.com/documentation/coreservices/commenttype
+type CommentType = int16
 
 // See: https://developer.apple.com/documentation/coreservices/commentschunk
 // CommentsChunk is opaque storage with the size and alignment C gives CommentsChunk:
@@ -671,6 +681,11 @@ type DeferredTaskPtr = unsafe.Pointer
 
 // See: https://developer.apple.com/documentation/coreservices/deferredtaskupp
 type DeferredTaskUPP = unsafe.Pointer
+
+// Deprecated: Deprecated since macOS 13.0.
+//
+// See: https://developer.apple.com/documentation/coreservices/delimtype
+type DelimType = int16
 
 // DescType is specifies the type of the data stored in an [AEDesc] descriptor.
 //
@@ -2069,6 +2084,11 @@ type ScriptCodeRun [5]uint16
 // See: https://developer.apple.com/documentation/coreservices/scriptcoderunptr
 type ScriptCodeRunPtr = unsafe.Pointer
 
+// Deprecated: Deprecated since macOS 13.0.
+//
+// See: https://developer.apple.com/documentation/coreservices/scripttokentype
+type ScriptTokenType = int16
+
 // SelectorFunctionUPP is defines a universal procedure pointer to a selector function callback.
 //
 // See: https://developer.apple.com/documentation/coreservices/selectorfunctionupp
@@ -2468,6 +2488,39 @@ type TogglePB [24]uint16
 
 // See: https://developer.apple.com/documentation/coreservices/toggleresults
 type ToggleResults = int16
+
+// Deprecated: Deprecated since macOS 13.0.
+//
+// See: https://developer.apple.com/documentation/coreservices/tokenblock
+// TokenBlock is opaque storage with the size and alignment C gives TokenBlock:
+// 168 bytes. C declares a record here, not a handle, so a
+// pointer-width rendering would hand the framework eight bytes to write
+// 168 into.
+type TokenBlock [84]uint16
+
+// Deprecated: Deprecated since macOS 13.0.
+//
+// See: https://developer.apple.com/documentation/coreservices/tokenblockptr
+type TokenBlockPtr = unsafe.Pointer
+
+// Deprecated: Deprecated since macOS 13.0.
+//
+// See: https://developer.apple.com/documentation/coreservices/tokenrec
+// TokenRec is opaque storage with the size and alignment C gives TokenRec:
+// 26 bytes. C declares a record here, not a handle, so a
+// pointer-width rendering would hand the framework eight bytes to write
+// 26 into.
+type TokenRec [13]uint16
+
+// Deprecated: Deprecated since macOS 13.0.
+//
+// See: https://developer.apple.com/documentation/coreservices/tokenrecptr
+type TokenRecPtr = unsafe.Pointer
+
+// Deprecated: Deprecated since macOS 13.0.
+//
+// See: https://developer.apple.com/documentation/coreservices/tokenresults
+type TokenResults = int8
 
 // See: https://developer.apple.com/documentation/coreservices/tripleint
 type TripleInt = unsafe.Pointer

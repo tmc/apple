@@ -233,6 +233,13 @@ func NewCAEmitterLayer() CAEmitterLayer {
 	return rv
 }
 
+// Deprecated: Use [NewCAEmitterLayer] instead.
+//
+//go:fix inline
+func NewEmitterLayer() CAEmitterLayer {
+	return NewCAEmitterLayer()
+}
+
 // Override to copy or initialize custom fields of the specified layer.
 //
 // layer: The layer from which custom fields should be copied.
@@ -256,10 +263,17 @@ func NewCAEmitterLayer() CAEmitterLayer {
 // presentation layer.
 //
 // See: https://developer.apple.com/documentation/QuartzCore/CALayer/init(layer:)
-func NewEmitterLayerWithLayer(layer objectivec.IObject) CAEmitterLayer {
+func NewCAEmitterLayerWithLayer(layer objectivec.IObject) CAEmitterLayer {
 	instance := getCAEmitterLayerClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithLayer:"), layer)
 	return CAEmitterLayerFromID(rv)
+}
+
+// Deprecated: Use [NewCAEmitterLayerWithLayer] instead.
+//
+//go:fix inline
+func NewEmitterLayerWithLayer(layer objectivec.IObject) CAEmitterLayer {
+	return NewCAEmitterLayerWithLayer(layer)
 }
 
 // The array emitter cells attached to the layer.

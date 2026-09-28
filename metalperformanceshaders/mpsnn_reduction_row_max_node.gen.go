@@ -80,9 +80,23 @@ func NewMPSNNReductionRowMaxNode() MPSNNReductionRowMaxNode {
 	return rv
 }
 
+// Deprecated: Use [NewMPSNNReductionRowMaxNode] instead.
+//
+//go:fix inline
+func NewReductionRowMaxNode() MPSNNReductionRowMaxNode {
+	return NewMPSNNReductionRowMaxNode()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNUnaryReductionNode/init(source:)
-func NewReductionRowMaxNodeWithSource(sourceNode IMPSNNImageNode) MPSNNReductionRowMaxNode {
+func NewMPSNNReductionRowMaxNodeWithSource(sourceNode IMPSNNImageNode) MPSNNReductionRowMaxNode {
 	instance := getMPSNNReductionRowMaxNodeClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithSource:"), sourceNode)
 	return MPSNNReductionRowMaxNodeFromID(rv)
+}
+
+// Deprecated: Use [NewMPSNNReductionRowMaxNodeWithSource] instead.
+//
+//go:fix inline
+func NewReductionRowMaxNodeWithSource(sourceNode IMPSNNImageNode) MPSNNReductionRowMaxNode {
+	return NewMPSNNReductionRowMaxNodeWithSource(sourceNode)
 }

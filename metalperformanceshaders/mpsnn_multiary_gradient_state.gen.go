@@ -82,37 +82,79 @@ func NewMPSNNMultiaryGradientState() MPSNNMultiaryGradientState {
 	return rv
 }
 
+// Deprecated: Use [NewMPSNNMultiaryGradientState] instead.
+//
+//go:fix inline
+func NewMultiaryGradientState() MPSNNMultiaryGradientState {
+	return NewMPSNNMultiaryGradientState()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSState/init(device:bufferSize:)
-func NewMultiaryGradientStateWithDeviceBufferSize(device metal.MTLDevice, bufferSize uintptr) MPSNNMultiaryGradientState {
+func NewMPSNNMultiaryGradientStateWithDeviceBufferSize(device metal.MTLDevice, bufferSize uintptr) MPSNNMultiaryGradientState {
 	instance := getMPSNNMultiaryGradientStateClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:bufferSize:"), device, bufferSize)
 	return MPSNNMultiaryGradientStateFromID(rv)
 }
 
+// Deprecated: Use [NewMPSNNMultiaryGradientStateWithDeviceBufferSize] instead.
+//
+//go:fix inline
+func NewMultiaryGradientStateWithDeviceBufferSize(device metal.MTLDevice, bufferSize uintptr) MPSNNMultiaryGradientState {
+	return NewMPSNNMultiaryGradientStateWithDeviceBufferSize(device, bufferSize)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSState/init(device:resourceList:)
-func NewMultiaryGradientStateWithDeviceResourceList(device metal.MTLDevice, resourceList IMPSStateResourceList) MPSNNMultiaryGradientState {
+func NewMPSNNMultiaryGradientStateWithDeviceResourceList(device metal.MTLDevice, resourceList IMPSStateResourceList) MPSNNMultiaryGradientState {
 	instance := getMPSNNMultiaryGradientStateClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:resourceList:"), device, resourceList)
 	return MPSNNMultiaryGradientStateFromID(rv)
 }
 
+// Deprecated: Use [NewMPSNNMultiaryGradientStateWithDeviceResourceList] instead.
+//
+//go:fix inline
+func NewMultiaryGradientStateWithDeviceResourceList(device metal.MTLDevice, resourceList IMPSStateResourceList) MPSNNMultiaryGradientState {
+	return NewMPSNNMultiaryGradientStateWithDeviceResourceList(device, resourceList)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSState/init(device:textureDescriptor:)
-func NewMultiaryGradientStateWithDeviceTextureDescriptor(device metal.MTLDevice, descriptor metal.MTLTextureDescriptor) MPSNNMultiaryGradientState {
+func NewMPSNNMultiaryGradientStateWithDeviceTextureDescriptor(device metal.MTLDevice, descriptor metal.MTLTextureDescriptor) MPSNNMultiaryGradientState {
 	instance := getMPSNNMultiaryGradientStateClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:textureDescriptor:"), device, descriptor)
 	return MPSNNMultiaryGradientStateFromID(rv)
 }
 
+// Deprecated: Use [NewMPSNNMultiaryGradientStateWithDeviceTextureDescriptor] instead.
+//
+//go:fix inline
+func NewMultiaryGradientStateWithDeviceTextureDescriptor(device metal.MTLDevice, descriptor metal.MTLTextureDescriptor) MPSNNMultiaryGradientState {
+	return NewMPSNNMultiaryGradientStateWithDeviceTextureDescriptor(device, descriptor)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSState/init(resource:)
-func NewMultiaryGradientStateWithResource(resource metal.MTLResource) MPSNNMultiaryGradientState {
+func NewMPSNNMultiaryGradientStateWithResource(resource metal.MTLResource) MPSNNMultiaryGradientState {
 	instance := getMPSNNMultiaryGradientStateClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithResource:"), resource)
 	return MPSNNMultiaryGradientStateFromID(rv)
 }
 
+// Deprecated: Use [NewMPSNNMultiaryGradientStateWithResource] instead.
+//
+//go:fix inline
+func NewMultiaryGradientStateWithResource(resource metal.MTLResource) MPSNNMultiaryGradientState {
+	return NewMPSNNMultiaryGradientStateWithResource(resource)
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSState/init(resources:)
-func NewMultiaryGradientStateWithResources(resources []objectivec.IObject) MPSNNMultiaryGradientState {
+func NewMPSNNMultiaryGradientStateWithResources(resources []objectivec.IObject) MPSNNMultiaryGradientState {
 	instance := getMPSNNMultiaryGradientStateClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithResources:"), objectivec.IObjectSliceToNSArray(resources))
 	return MPSNNMultiaryGradientStateFromID(rv)
+}
+
+// Deprecated: Use [NewMPSNNMultiaryGradientStateWithResources] instead.
+//
+//go:fix inline
+func NewMultiaryGradientStateWithResources(resources []objectivec.IObject) MPSNNMultiaryGradientState {
+	return NewMPSNNMultiaryGradientStateWithResources(resources)
 }

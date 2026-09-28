@@ -92,11 +92,25 @@ func NewMPSNNReductionSpatialMeanGradientNode() MPSNNReductionSpatialMeanGradien
 	return rv
 }
 
+// Deprecated: Use [NewMPSNNReductionSpatialMeanGradientNode] instead.
+//
+//go:fix inline
+func NewReductionSpatialMeanGradientNode() MPSNNReductionSpatialMeanGradientNode {
+	return NewMPSNNReductionSpatialMeanGradientNode()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNReductionSpatialMeanGradientNode/init(sourceGradient:sourceImage:gradientState:)
-func NewReductionSpatialMeanGradientNodeWithSourceGradientSourceImageGradientState(sourceGradient IMPSNNImageNode, sourceImage IMPSNNImageNode, gradientState IMPSNNGradientStateNode) MPSNNReductionSpatialMeanGradientNode {
+func NewMPSNNReductionSpatialMeanGradientNodeWithSourceGradientSourceImageGradientState(sourceGradient IMPSNNImageNode, sourceImage IMPSNNImageNode, gradientState IMPSNNGradientStateNode) MPSNNReductionSpatialMeanGradientNode {
 	instance := getMPSNNReductionSpatialMeanGradientNodeClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithSourceGradient:sourceImage:gradientState:"), sourceGradient, sourceImage, gradientState)
 	return MPSNNReductionSpatialMeanGradientNodeFromID(rv)
+}
+
+// Deprecated: Use [NewMPSNNReductionSpatialMeanGradientNodeWithSourceGradientSourceImageGradientState] instead.
+//
+//go:fix inline
+func NewReductionSpatialMeanGradientNodeWithSourceGradientSourceImageGradientState(sourceGradient IMPSNNImageNode, sourceImage IMPSNNImageNode, gradientState IMPSNNGradientStateNode) MPSNNReductionSpatialMeanGradientNode {
+	return NewMPSNNReductionSpatialMeanGradientNodeWithSourceGradientSourceImageGradientState(sourceGradient, sourceImage, gradientState)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNReductionSpatialMeanGradientNode/init(sourceGradient:sourceImage:gradientState:)

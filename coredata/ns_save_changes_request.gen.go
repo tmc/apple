@@ -125,6 +125,13 @@ func NewNSSaveChangesRequest() NSSaveChangesRequest {
 	return rv
 }
 
+// Deprecated: Use [NewNSSaveChangesRequest] instead.
+//
+//go:fix inline
+func NewSaveChangesRequest() NSSaveChangesRequest {
+	return NewNSSaveChangesRequest()
+}
+
 // Initializes a save changes request with collections of given changes.
 //
 // insertedObjects: Objects that were inserted into the calling context.
@@ -140,10 +147,17 @@ func NewNSSaveChangesRequest() NSSaveChangesRequest {
 // A save changes request initialized with the given changes.
 //
 // See: https://developer.apple.com/documentation/CoreData/NSSaveChangesRequest/init(inserted:updated:deleted:locked:)
-func NewSaveChangesRequestWithInsertedObjectsUpdatedObjectsDeletedObjectsLockedObjects(insertedObjects foundation.INSSet, updatedObjects foundation.INSSet, deletedObjects foundation.INSSet, lockedObjects foundation.INSSet) NSSaveChangesRequest {
+func NewNSSaveChangesRequestWithInsertedObjectsUpdatedObjectsDeletedObjectsLockedObjects(insertedObjects foundation.INSSet, updatedObjects foundation.INSSet, deletedObjects foundation.INSSet, lockedObjects foundation.INSSet) NSSaveChangesRequest {
 	instance := getNSSaveChangesRequestClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithInsertedObjects:updatedObjects:deletedObjects:lockedObjects:"), insertedObjects, updatedObjects, deletedObjects, lockedObjects)
 	return NSSaveChangesRequestFromID(rv)
+}
+
+// Deprecated: Use [NewNSSaveChangesRequestWithInsertedObjectsUpdatedObjectsDeletedObjectsLockedObjects] instead.
+//
+//go:fix inline
+func NewSaveChangesRequestWithInsertedObjectsUpdatedObjectsDeletedObjectsLockedObjects(insertedObjects foundation.INSSet, updatedObjects foundation.INSSet, deletedObjects foundation.INSSet, lockedObjects foundation.INSSet) NSSaveChangesRequest {
+	return NewNSSaveChangesRequestWithInsertedObjectsUpdatedObjectsDeletedObjectsLockedObjects(insertedObjects, updatedObjects, deletedObjects, lockedObjects)
 }
 
 // Initializes a save changes request with collections of given changes.

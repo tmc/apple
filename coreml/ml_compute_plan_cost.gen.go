@@ -100,6 +100,13 @@ func NewMLComputePlanCost() MLComputePlanCost {
 	return rv
 }
 
+// Deprecated: Use [NewMLComputePlanCost] instead.
+//
+//go:fix inline
+func NewComputePlanCost() MLComputePlanCost {
+	return NewMLComputePlanCost()
+}
+
 // The estimated workload of executing the operation over the total model
 // execution. The value is between [0.0, 1.0].
 //

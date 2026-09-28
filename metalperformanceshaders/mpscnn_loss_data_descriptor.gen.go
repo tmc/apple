@@ -114,10 +114,24 @@ func NewMPSCNNLossDataDescriptor() MPSCNNLossDataDescriptor {
 	return rv
 }
 
+// Deprecated: Use [NewMPSCNNLossDataDescriptor] instead.
+//
+//go:fix inline
+func NewCNNLossDataDescriptor() MPSCNNLossDataDescriptor {
+	return NewMPSCNNLossDataDescriptor()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNLossDataDescriptor/init(data:layout:size:)
-func NewCNNLossDataDescriptorCnnLossDataDescriptorWithDataLayoutSize(data foundation.NSData, layout MPSDataLayout, size metal.MTLSize) MPSCNNLossDataDescriptor {
+func NewMPSCNNLossDataDescriptorCnnLossDataDescriptorWithDataLayoutSize(data foundation.NSData, layout MPSDataLayout, size metal.MTLSize) MPSCNNLossDataDescriptor {
 	rv := objc.Send[objc.ID](objc.ID(getMPSCNNLossDataDescriptorClass().class), objc.Sel("cnnLossDataDescriptorWithData:layout:size:"), data, layout, size)
 	return MPSCNNLossDataDescriptorFromID(rv)
+}
+
+// Deprecated: Use [NewMPSCNNLossDataDescriptorCnnLossDataDescriptorWithDataLayoutSize] instead.
+//
+//go:fix inline
+func NewCNNLossDataDescriptorCnnLossDataDescriptorWithDataLayoutSize(data foundation.NSData, layout MPSDataLayout, size metal.MTLSize) MPSCNNLossDataDescriptor {
+	return NewMPSCNNLossDataDescriptorCnnLossDataDescriptorWithDataLayoutSize(data, layout, size)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNLossDataDescriptor/bytesPerImage

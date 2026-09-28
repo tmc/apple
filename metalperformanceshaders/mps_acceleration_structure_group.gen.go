@@ -98,11 +98,25 @@ func NewMPSAccelerationStructureGroup() MPSAccelerationStructureGroup {
 	return rv
 }
 
+// Deprecated: Use [NewMPSAccelerationStructureGroup] instead.
+//
+//go:fix inline
+func NewAccelerationStructureGroup() MPSAccelerationStructureGroup {
+	return NewMPSAccelerationStructureGroup()
+}
+
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSAccelerationStructureGroup/init(device:)
-func NewAccelerationStructureGroupWithDevice(device metal.MTLDevice) MPSAccelerationStructureGroup {
+func NewMPSAccelerationStructureGroupWithDevice(device metal.MTLDevice) MPSAccelerationStructureGroup {
 	instance := getMPSAccelerationStructureGroupClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:"), device)
 	return MPSAccelerationStructureGroupFromID(rv)
+}
+
+// Deprecated: Use [NewMPSAccelerationStructureGroupWithDevice] instead.
+//
+//go:fix inline
+func NewAccelerationStructureGroupWithDevice(device metal.MTLDevice) MPSAccelerationStructureGroup {
+	return NewMPSAccelerationStructureGroupWithDevice(device)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSAccelerationStructureGroup/device

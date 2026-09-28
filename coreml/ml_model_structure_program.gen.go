@@ -99,6 +99,13 @@ func NewMLModelStructureProgram() MLModelStructureProgram {
 	return rv
 }
 
+// Deprecated: Use [NewMLModelStructureProgram] instead.
+//
+//go:fix inline
+func NewModelStructureProgram() MLModelStructureProgram {
+	return NewMLModelStructureProgram()
+}
+
 // The functions in the program.
 //
 // See: https://developer.apple.com/documentation/CoreML/MLModelStructureProgram/functions

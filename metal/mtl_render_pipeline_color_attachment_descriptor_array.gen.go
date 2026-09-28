@@ -101,6 +101,13 @@ func NewMTLRenderPipelineColorAttachmentDescriptorArray() MTLRenderPipelineColor
 	return rv
 }
 
+// Deprecated: Use [NewMTLRenderPipelineColorAttachmentDescriptorArray] instead.
+//
+//go:fix inline
+func NewRenderPipelineColorAttachmentDescriptorArray() MTLRenderPipelineColorAttachmentDescriptorArray {
+	return NewMTLRenderPipelineColorAttachmentDescriptorArray()
+}
+
 // Returns the render pipeline state for the specified color attachment.
 //
 // attachmentIndex: An index in the color attachment array.

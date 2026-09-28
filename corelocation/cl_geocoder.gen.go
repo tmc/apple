@@ -160,6 +160,13 @@ func NewCLGeocoder() CLGeocoder {
 	return rv
 }
 
+// Deprecated: Use [NewCLGeocoder] instead.
+//
+//go:fix inline
+func NewGeocoder() CLGeocoder {
+	return NewCLGeocoder()
+}
+
 // A Boolean value indicating whether the receiver is in the middle of
 // geocoding its value.
 //
