@@ -157,8 +157,30 @@ func (t Type) Align() int {
 
 // NaturalSize returns the size in bytes of the type assuming natural alignment.
 // It returns -1 if the size cannot be determined (e.g. for opaque struct references,
-// structs containing bitfields, or unparseable fields). Returns 0 for empty structs.
+// unparseable fields, or bitfields whose layout depends on their declared type,
+// which the encoding omits; see AlignRange). Returns 0 for empty structs.
 func (t Type) NaturalSize() int {
+	return t.naturalSize(false)
+}
+
+// MemberSize is NaturalSize for t as a member of an aggregate. The flag cxx
+// reports whether any enclosing aggregate is C++, as IsCxxTag detects. There,
+// a member encoded with an empty member list, such as {Empty=}, is an empty
+// class, which occupies one byte. In C an empty struct occupies none.
+func (t Type) MemberSize(cxx bool) int {
+	return t.naturalSize(cxx)
+}
+
+// IsCxxTag reports whether an aggregate tag has a spelling only C++ allows,
+// such as a template argument list or a qualified name.
+func IsCxxTag(name string) bool {
+	return strings.Contains(name, "<") || strings.Contains(name, "::")
+}
+
+func (t Type) naturalSize(cxx bool) int {
+	if t.hasBitfield() {
+		return t.layout(cxx).size
+	}
 	switch t.Kind {
 	case KindChar, KindUChar, KindBool:
 		return 1
@@ -172,7 +194,7 @@ func (t Type) NaturalSize() int {
 		return -1
 	case KindArray:
 		if t.Elem != nil {
-			elemSize := t.Elem.NaturalSize()
+			elemSize := t.Elem.naturalSize(cxx)
 			if elemSize < 0 {
 				return -1
 			}
@@ -198,10 +220,13 @@ func (t Type) NaturalSize() int {
 		inner := t.Encoding[1 : len(t.Encoding)-1]
 		eq := strings.IndexByte(inner, '=')
 		if eq >= 0 && eq+1 == len(inner) {
+			if cxx {
+				return 1
+			}
 			return -1
 		}
 		if len(t.Fields) > 0 {
-			return calcNaturalSize(t.Fields)
+			return calcNaturalSize(t.Fields, cxx || IsCxxTag(t.Name))
 		}
 		return 0
 	case KindUnion:
@@ -211,13 +236,17 @@ func (t Type) NaturalSize() int {
 		inner := t.Encoding[1 : len(t.Encoding)-1]
 		eq := strings.IndexByte(inner, '=')
 		if eq >= 0 && eq+1 == len(inner) {
+			if cxx {
+				return 1
+			}
 			return -1
 		}
 		if len(t.Fields) > 0 {
+			inner := cxx || IsCxxTag(t.Name)
 			maxSize := 0
 			maxAlign := 1
 			for _, f := range t.Fields {
-				s := f.NaturalSize()
+				s := f.naturalSize(inner)
 				if s < 0 {
 					return -1
 				}
@@ -336,7 +365,7 @@ func ParseStruct(encoding string) (name string, fields []Type, naturalSize int, 
 		fields = append(fields, f)
 	}
 
-	naturalSize = calcNaturalSize(fields)
+	naturalSize = calcNaturalSize(fields, IsCxxTag(name))
 	return sName, fields, naturalSize, nil
 }
 
@@ -763,11 +792,227 @@ func (p *parser) parseType() (Type, error) {
 	}
 }
 
-func calcNaturalSize(fields []Type) int {
+// AlignRange returns the least and greatest alignment, in bytes, that the type
+// can have under the C declarations its encoding admits. The two differ only
+// for an aggregate containing a bitfield: an encoding such as b8 records the
+// field's width but not its declared type, and the declared type sets the
+// alignment the field lends its aggregate. It returns 0, 0 if the layout
+// cannot be determined.
+func (t Type) AlignRange() (lo, hi int) {
+	if !t.hasBitfield() {
+		a := t.Align()
+		return a, a
+	}
+	l := t.layout(false)
+	if l.size < 0 {
+		return 0, 0
+	}
+	return l.alignLo, l.alignHi
+}
+
+// hasBitfield reports whether a bitfield is part of the type's own storage,
+// directly or through a nested aggregate or array. Pointers are not followed.
+func (t Type) hasBitfield() bool {
+	switch t.Kind {
+	case KindBitfield:
+		return true
+	case KindArray:
+		return t.Elem != nil && t.Elem.hasBitfield()
+	case KindStruct, KindUnion:
+		for _, f := range t.Fields {
+			if f.hasBitfield() {
+				return true
+			}
+		}
+	}
+	return false
+}
+
+// A typeLayout is a type's size together with bounds on its alignment.
+// A size of -1 means the declarations the encoding admits disagree on it.
+type typeLayout struct {
+	size             int
+	alignLo, alignHi int
+}
+
+var unknownLayout = typeLayout{size: -1}
+
+// layout computes the storage of a type that may contain bitfields.
+//
+// A bitfield is placed at the next free bit unless that would cross a
+// boundary of its declared type's size, in which case it starts a new unit.
+// The declared type is at least the smallest of char, short, int and long
+// long wide enough to hold the field, and every wider type has boundaries
+// that are a subset of that type's. So a field that does not cross a
+// boundary of its smallest possible type lands at the next free bit whatever
+// its declared type, and its position is known. A field that does cross one
+// might or might not be moved, and the layout is reported as unknown.
+//
+// What stays unknown is alignment: the declared type could be as wide as
+// long long. The size is reported only when rounding to every alignment in
+// the admitted range gives the same result.
+//
+// With cxx set, t appears inside a C++ aggregate; see naturalSize.
+func (t Type) layout(cxx bool) typeLayout {
+	switch t.Kind {
+	case KindBitfield:
+		// A bitfield outside a struct has no defined storage of its own.
+		return unknownLayout
+	case KindArray:
+		if t.Elem == nil {
+			return unknownLayout
+		}
+		n, ok := arrayCount(t.Encoding)
+		if !ok {
+			return unknownLayout
+		}
+		e := t.Elem.layout(cxx)
+		if e.size < 0 {
+			return unknownLayout
+		}
+		return typeLayout{size: n * e.size, alignLo: e.alignLo, alignHi: e.alignHi}
+	case KindStruct, KindUnion:
+		if !hasFieldList(t.Encoding) {
+			if cxx && strings.HasSuffix(t.Encoding[:len(t.Encoding)-1], "=") {
+				return typeLayout{size: 1, alignLo: 1, alignHi: 1}
+			}
+			return unknownLayout
+		}
+		cxx = cxx || IsCxxTag(t.Name)
+		if t.Kind == KindUnion {
+			return unionLayout(t.Fields, cxx)
+		}
+		return structLayout(t.Fields, cxx)
+	}
+	size := t.naturalSize(cxx)
+	if size < 0 {
+		return unknownLayout
+	}
+	a := t.Align()
+	return typeLayout{size: size, alignLo: a, alignHi: a}
+}
+
+func structLayout(fields []Type, cxx bool) typeLayout {
+	bit := 0 // next free bit
+	lo, hi := 1, 1
+	for _, f := range fields {
+		if f.Kind == KindBitfield {
+			w, ok := bitfieldWidth(f.Encoding)
+			if !ok || w == 0 {
+				// A zero-width bitfield pads to its declared type.
+				return unknownLayout
+			}
+			unit := bitfieldUnit(w)
+			if unit == 0 || bit%unit+w > unit {
+				return unknownLayout
+			}
+			bit += w
+			lo = max(lo, unit/8)
+			hi = 8
+			continue
+		}
+		fl := f.layout(cxx)
+		if fl.size < 0 {
+			return unknownLayout
+		}
+		off := (bit + 7) / 8
+		at := roundUp(off, fl.alignLo)
+		if roundUp(off, fl.alignHi) != at {
+			return unknownLayout
+		}
+		bit = (at + fl.size) * 8
+		lo = max(lo, fl.alignLo)
+		hi = max(hi, fl.alignHi)
+	}
+	return finishLayout((bit+7)/8, lo, hi)
+}
+
+func unionLayout(fields []Type, cxx bool) typeLayout {
+	size := 0
+	lo, hi := 1, 1
+	for _, f := range fields {
+		fl := f.layout(cxx)
+		if fl.size < 0 {
+			return unknownLayout
+		}
+		size = max(size, fl.size)
+		lo = max(lo, fl.alignLo)
+		hi = max(hi, fl.alignHi)
+	}
+	return finishLayout(size, lo, hi)
+}
+
+// finishLayout pads size to the aggregate's alignment, which must give the
+// same result at both ends of the admitted range.
+func finishLayout(size, lo, hi int) typeLayout {
+	padded := roundUp(size, lo)
+	if roundUp(size, hi) != padded {
+		return unknownLayout
+	}
+	return typeLayout{size: padded, alignLo: lo, alignHi: hi}
+}
+
+// bitfieldUnit returns the width in bits of the smallest integer type that
+// can declare a bitfield of w bits, or 0 if none can.
+func bitfieldUnit(w int) int {
+	for _, u := range []int{8, 16, 32, 64} {
+		if w <= u {
+			return u
+		}
+	}
+	return 0
+}
+
+func bitfieldWidth(enc string) (int, bool) {
+	if len(enc) < 2 || enc[0] != 'b' {
+		return 0, false
+	}
+	n, err := strconv.Atoi(enc[1:])
+	return n, err == nil
+}
+
+// hasFieldList reports whether an aggregate encoding lists its members:
+// "{CGPoint=dd}" does, "{CGImage}" and "{CGImage=}" do not.
+func hasFieldList(enc string) bool {
+	if len(enc) < 2 {
+		return false
+	}
+	inner := enc[1 : len(enc)-1]
+	eq := strings.IndexByte(inner, '=')
+	return eq >= 0 && eq+1 < len(inner)
+}
+
+func arrayCount(enc string) (int, bool) {
+	if !strings.HasPrefix(enc, "[") || !strings.HasSuffix(enc, "]") {
+		return 0, false
+	}
+	inner := enc[1 : len(enc)-1]
+	i := 0
+	for i < len(inner) && inner[i] >= '0' && inner[i] <= '9' {
+		i++
+	}
+	if i == 0 {
+		return 0, false
+	}
+	n, err := strconv.Atoi(inner[:i])
+	return n, err == nil
+}
+
+func roundUp(n, align int) int {
+	if align <= 1 {
+		return n
+	}
+	if r := n % align; r != 0 {
+		n += align - r
+	}
+	return n
+}
+
+func calcNaturalSize(fields []Type, cxx bool) int {
 	offset := 0
 	maxAlign := 1
 	for _, f := range fields {
-		fSize := f.NaturalSize()
+		fSize := f.naturalSize(cxx)
 		if fSize < 0 {
 			return -1
 		}

@@ -226,6 +226,16 @@ var knownFindings = map[string]string{
 	"private/xcode/gtshaderprofiler/gt_mio_trace_timeline_data.gen.go: GTMioTraceTimelineData.InitializeFromDatabase(arity): 0 params, 1 results -> 0 params, 0 results (signature arity changed)":                                                                                         "correction, not degradation: the runtime encoding returns v; the old result wrapped whatever x0 held as an object",
 	"private/xcode/gtshaderprofiler/gtagx2_shader_profiler.gen.go: GTAGX2ShaderProfiler.DumpTraceBufferPacketsInFileUsingTracePacketsWithExtractedSamplesWithTraceBufferCountForTargetIndex(param 0): appleneuralengine.SFILE -> *appleneuralengine.SFILE (named type lost its identity)":  "correction, not degradation: the runtime encoding has ^{__sFILE}, a pointer; the old by-value form moved the struct's bytes where the other side reads an address",
 	"private/xcode/gtshaderprofiler/gtagx2_shader_profiler.gen.go: GTAGX2ShaderProfiler._dumpTraceBufferPacketsInFileUsingTracePacketsWithExtractedSamplesWithTraceBufferCountForTargetIndex(param 0): appleneuralengine.SFILE -> *appleneuralengine.SFILE (named type lost its identity)": "correction, not degradation: the runtime encoding has ^{__sFILE}, a pointer; the old by-value form moved the struct's bytes where the other side reads an address",
+
+	// The regeneration at appledocs 54a1d153b8b changed the rows below, and
+	// each was read against the header it cites. A "repair" is a binding the
+	// header shows was wrong before; a "neutral" row spells the same type
+	// another way. The objc.ID rows come from appledocs 894686c399b, which
+	// stopped re-qualifying objc.ID through kernel's id_t typedef; bringing
+	// objectivec.IObject back in method and property positions is v0.7.1
+	// work.
+	"objectivec/object_protocol.gen.go: NSObjectObject.Retain(result 0): IObject -> objc.ID (named type lost its identity)": "neutral: appledocs 894686c399b preserve runtime type namespaces; both spellings untyped, same id via objc.Send; header: objc/NSObject.h - (instancetype)retain",
+	"objectivec/object_protocol.gen.go: NSObjectObject.Self(result 0): IObject -> objc.ID (named type lost its identity)":   "neutral: appledocs 894686c399b preserve runtime type namespaces; both spellings untyped, same id via objc.Send; header: objc/NSObject.h - (instancetype)self",
 }
 
 func TestNoTypeDegradationAgainstBaseline(t *testing.T) {

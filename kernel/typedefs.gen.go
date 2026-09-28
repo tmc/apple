@@ -192,7 +192,7 @@ type BluetoothDeviceClassMajor = uint32
 type BluetoothDeviceClassMinor = uint32
 
 // See: https://developer.apple.com/documentation/kernel/bluetoothdevicename
-type BluetoothDeviceName = byte
+type BluetoothDeviceName = uint8
 
 // See: https://developer.apple.com/documentation/kernel/bluetoothencryptionenable
 type BluetoothEncryptionEnable = uint8
@@ -1922,7 +1922,7 @@ type DriverType [36]byte
 type DriverTypePtr = unsafe.Pointer
 
 // See: https://developer.apple.com/documentation/kernel/efi_boolean
-type EFI_BOOLEAN = byte
+type EFI_BOOLEAN = uint8
 
 // See: https://developer.apple.com/documentation/kernel/efi_char16
 type EFI_CHAR16 = int16
@@ -2059,7 +2059,7 @@ type EFI_UINT32 = uint32
 type EFI_UINT64 = uint64
 
 // See: https://developer.apple.com/documentation/kernel/efi_uint8
-type EFI_UINT8 = byte
+type EFI_UINT8 = uint8
 
 // See: https://developer.apple.com/documentation/kernel/efi_uintn
 type EFI_UINTN = uint32
@@ -2993,7 +2993,7 @@ type IOGPoint [2]uint16
 type IOGSize [2]uint16
 
 // See: https://developer.apple.com/documentation/kernel/iohidaccelerationalgorithmtype
-type IOHIDAccelerationAlgorithmType = byte
+type IOHIDAccelerationAlgorithmType = uint8
 
 // See: https://developer.apple.com/documentation/kernel/iohidbiometriceventtype
 type IOHIDBiometricEventType = uint32
@@ -3358,7 +3358,7 @@ type IOReportElement [64]byte
 type IOReportElementValues [32]byte
 
 // See: https://developer.apple.com/documentation/kernel/ioreportformat
-type IOReportFormat = byte
+type IOReportFormat = uint8
 
 // See: https://developer.apple.com/documentation/kernel/ioreportinterest
 // IOReportInterest is opaque storage with the size and alignment C gives IOReportInterest:
@@ -3375,7 +3375,7 @@ type IOReportInterest [3]uint64
 type IOReportInterestList [1]uint64
 
 // See: https://developer.apple.com/documentation/kernel/ioreportquantity
-type IOReportQuantity = byte
+type IOReportQuantity = uint8
 
 // See: https://developer.apple.com/documentation/kernel/ioreportscalefactor
 type IOReportScaleFactor = uint64
@@ -4536,6 +4536,11 @@ type OpaqueDTEntryIterator [5]uint64
 // 24 into.
 type OpaqueDTPropertyIterator [3]uint64
 
+// Deprecated: Deprecated since macOS 10.9.
+//
+// See: https://developer.apple.com/documentation/kernel/optionbits
+type OptionBits = uint32
+
 // See: https://developer.apple.com/documentation/kernel/pbversion
 type PBVersion = uint32
 
@@ -5196,6 +5201,15 @@ type USBStatusPtr = *USBStatus
 
 // See: https://developer.apple.com/documentation/kernel/unichar
 type UniChar = uint16
+
+// Deprecated: Deprecated since macOS 10.9.
+//
+// See: https://developer.apple.com/documentation/kernel/unsignedwide
+// UnsignedWide is opaque storage with the size and alignment C gives UnsignedWide:
+// 8 bytes. C declares a record here, not a handle, so a
+// pointer-width rendering would hand the framework eight bytes to write
+// 8 into.
+type UnsignedWide [4]uint16
 
 // See: https://developer.apple.com/documentation/kernel/userexportdclcallcommandproc
 type UserExportDCLCallCommandProc = *objc.ID
@@ -8591,7 +8605,7 @@ type Network_port_t [5]uint64
 type Nfs_fsid [2]uint64
 
 // See: https://developer.apple.com/documentation/kernel/nfs_handle
-type Nfs_handle = byte
+type Nfs_handle = uint8
 
 // See: https://developer.apple.com/documentation/kernel/nfs_specdata
 // Nfs_specdata is opaque storage with the size and alignment C gives nfs_specdata:
@@ -9389,25 +9403,25 @@ type Sptm_call_regs_t [8]uint64
 type Sptm_consistent_debug_t [2672]byte
 
 // See: https://developer.apple.com/documentation/kernel/sptm_dispatch_endpoint_id_t
-type Sptm_dispatch_endpoint_id_t = byte
+type Sptm_dispatch_endpoint_id_t = uint8
 
 // See: https://developer.apple.com/documentation/kernel/sptm_dispatch_table_id_t
-type Sptm_dispatch_table_id_t = byte
+type Sptm_dispatch_table_id_t = uint8
 
 // See: https://developer.apple.com/documentation/kernel/sptm_dispatch_target_t
 type Sptm_dispatch_target_t = uint64
 
 // See: https://developer.apple.com/documentation/kernel/sptm_domain_t
-type Sptm_domain_t = byte
+type Sptm_domain_t = uint8
 
 // See: https://developer.apple.com/documentation/kernel/sptm_frame_type_t
-type Sptm_frame_type_t = byte
+type Sptm_frame_type_t = uint8
 
 // See: https://developer.apple.com/documentation/kernel/sptm_instance_id_t
 type Sptm_instance_id_t = uint16
 
 // See: https://developer.apple.com/documentation/kernel/sptm_iommu_id_t
-type Sptm_iommu_id_t = byte
+type Sptm_iommu_id_t = uint8
 
 // See: https://developer.apple.com/documentation/kernel/sptm_iommu_retype_params_t
 type Sptm_iommu_retype_params_t = uint32
@@ -9425,7 +9439,7 @@ type Sptm_poff_t = uint64
 type Sptm_ppnum_t = uint32
 
 // See: https://developer.apple.com/documentation/kernel/sptm_pt_level_t
-type Sptm_pt_level_t = byte
+type Sptm_pt_level_t = uint8
 
 // See: https://developer.apple.com/documentation/kernel/sptm_pte_t
 type Sptm_pte_t = uint64
@@ -10287,7 +10301,7 @@ type Uint_fast32_t = uint32
 type Uint_fast64_t = uint64
 
 // See: https://developer.apple.com/documentation/kernel/uint_fast8_t
-type Uint_fast8_t = byte
+type Uint_fast8_t = uint8
 
 // See: https://developer.apple.com/documentation/kernel/uint_least16_t
 type Uint_least16_t = uint16
@@ -10299,7 +10313,7 @@ type Uint_least32_t = uint32
 type Uint_least64_t = uint64
 
 // See: https://developer.apple.com/documentation/kernel/uint_least8_t
-type Uint_least8_t = byte
+type Uint_least8_t = uint8
 
 // See: https://developer.apple.com/documentation/kernel/uintmax_t
 type Uintmax_t = uint

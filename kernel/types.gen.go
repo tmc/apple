@@ -20906,8 +20906,8 @@ type User_termios struct {
 	C_cflag  User_tcflag_t
 	C_lflag  User_tcflag_t
 	C_cc     [20]Cc_t
-	C_ispeed uint64
-	C_ospeed uint64
+	C_ispeed User_speed_t
+	C_ospeed User_speed_t
 }
 
 // Utun_stats_param
@@ -21266,11 +21266,11 @@ type Winsize struct {
 	Ws_ypixel uint16
 }
 
-// Xdrbuf
+// XdrbufCStruct
 //
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/kernel/xdrbuf
-type Xdrbuf struct {
+type XdrbufCStruct struct {
 	Xb_u        [3]uint64
 	Xb_ptr      *byte
 	Xb_left     uintptr

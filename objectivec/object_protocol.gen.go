@@ -19,7 +19,7 @@ type NSObject interface {
 	// Returns the receiver.
 	//
 	// See: https://developer.apple.com/documentation/ObjectiveC/NSObjectProtocol/self()
-	Self() IObject
+	Self() objc.ID
 
 	// Returns a Boolean value that indicates whether the receiver is an instance of given class or an instance of any class that inherits from that class.
 	//
@@ -74,7 +74,7 @@ type NSObject interface {
 	// Increments the receiver’s reference count.
 	//
 	// See: https://developer.apple.com/documentation/ObjectiveC/NSObject-c.protocol/retain
-	Retain() IObject
+	Retain() objc.ID
 
 	// Do not use this method.
 	//
@@ -160,9 +160,9 @@ func (o NSObjectObject) IsEqual(object IObject) bool {
 // The receiver.
 //
 // See: https://developer.apple.com/documentation/ObjectiveC/NSObjectProtocol/self()
-func (o NSObjectObject) Self() IObject {
+func (o NSObjectObject) Self() objc.ID {
 	rv := objc.Send[objc.ID](o.ID, objc.Sel("self"))
-	return Object{ID: rv}
+	return rv
 }
 
 // Returns a Boolean value that indicates whether the receiver is an instance
@@ -518,9 +518,9 @@ func (o NSObjectObject) Release() {
 //
 // [Advanced Memory Management Programming Guide]: https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/MemoryMgmt/Articles/MemoryMgmt.html#//apple_ref/doc/uid/10000011i
 // [Transitioning to ARC Release Notes]: https://developer.apple.com/library/archive/releasenotes/ObjectiveC/RN-TransitioningToARC/Introduction/Introduction.html#//apple_ref/doc/uid/TP40011226
-func (o NSObjectObject) Retain() IObject {
+func (o NSObjectObject) Retain() objc.ID {
 	rv := objc.Send[objc.ID](o.ID, objc.Sel("retain"))
-	return Object{ID: rv}
+	return rv
 }
 
 // Do not use this method.
