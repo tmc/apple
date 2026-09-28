@@ -134,13 +134,27 @@ func NewSKTransformNode() SKTransformNode {
 	return rv
 }
 
+// Deprecated: Use [NewSKTransformNode] instead.
+//
+//go:fix inline
+func NewTransformNode() SKTransformNode {
+	return NewSKTransformNode()
+}
+
 // Called when a node is initialized from an .sks file.
 //
 // See: https://developer.apple.com/documentation/SpriteKit/SKNode/init(coder:)
-func NewTransformNodeWithCoder(aDecoder foundation.INSCoder) SKTransformNode {
+func NewSKTransformNodeWithCoder(aDecoder foundation.INSCoder) SKTransformNode {
 	instance := getSKTransformNodeClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), aDecoder)
 	return SKTransformNodeFromID(rv)
+}
+
+// Deprecated: Use [NewSKTransformNodeWithCoder] instead.
+//
+//go:fix inline
+func NewTransformNodeWithCoder(aDecoder foundation.INSCoder) SKTransformNode {
+	return NewSKTransformNodeWithCoder(aDecoder)
 }
 
 // Creates a new node by loading an archive file from the game’s main
@@ -161,13 +175,20 @@ func NewTransformNodeWithCoder(aDecoder foundation.INSCoder) SKTransformNode {
 // layouts in the Xcode Editor and provide custom behaviors in your subclass.
 //
 // See: https://developer.apple.com/documentation/SpriteKit/SKNode/init(fileNamed:)
-func NewTransformNodeWithFileNamed(filename string) SKTransformNode {
+func NewSKTransformNodeWithFileNamed(filename string) SKTransformNode {
 	rv := objc.Send[objc.ID](objc.ID(getSKTransformNodeClass().class), objc.Sel("nodeWithFileNamed:"), objc.String(filename))
 	return SKTransformNodeFromID(rv)
 }
 
+// Deprecated: Use [NewSKTransformNodeWithFileNamed] instead.
+//
+//go:fix inline
+func NewTransformNodeWithFileNamed(filename string) SKTransformNode {
+	return NewSKTransformNodeWithFileNamed(filename)
+}
+
 // See: https://developer.apple.com/documentation/SpriteKit/SKNode/init(fileNamed:securelyWithClasses:)
-func NewTransformNodeWithFileNamedSecurelyWithClassesAndError(filename string, classes foundation.INSSet) (SKTransformNode, error) {
+func NewSKTransformNodeWithFileNamedSecurelyWithClassesAndError(filename string, classes foundation.INSSet) (SKTransformNode, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](objc.ID(getSKTransformNodeClass().class), objc.Sel("nodeWithFileNamed:securelyWithClasses:andError:"), objc.String(filename), classes, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
@@ -178,6 +199,13 @@ func NewTransformNodeWithFileNamedSecurelyWithClassesAndError(filename string, c
 		return SKTransformNode{}, objc.ErrInitFailed
 	}
 	return SKTransformNodeFromID(rv), nil
+}
+
+// Deprecated: Use [NewSKTransformNodeWithFileNamedSecurelyWithClassesAndError] instead.
+//
+//go:fix inline
+func NewTransformNodeWithFileNamedSecurelyWithClassesAndError(filename string, classes foundation.INSSet) (SKTransformNode, error) {
+	return NewSKTransformNodeWithFileNamedSecurelyWithClassesAndError(filename, classes)
 }
 
 // See: https://developer.apple.com/documentation/SpriteKit/SKTransformNode/setEulerAngles(_:)

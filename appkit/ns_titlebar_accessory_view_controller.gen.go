@@ -53,7 +53,7 @@ func (nc NSTitlebarAccessoryViewControllerClass) Alloc() NSTitlebarAccessoryView
 // blur behind the accessory view and the size and location changes for the
 // content of the view when a window goes in and out of full screen mode. If
 // you’re currently using [NSToolbar] fullscreen accessory APIs, such as
-// [fullScreenAccessoryView], you should use
+// [NSToolbar.FullScreenAccessoryView], you should use
 // [NSTitlebarAccessoryViewController] APIs instead.
 //
 // Typically, you create an [NSTitlebarAccessoryViewController] object, give
@@ -88,8 +88,6 @@ func (nc NSTitlebarAccessoryViewControllerClass) Alloc() NSTitlebarAccessoryView
 //   - [NSTitlebarAccessoryViewController.SetHidden]
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTitlebarAccessoryViewController
-//
-// [fullScreenAccessoryView]: https://developer.apple.com/documentation/AppKit/NSToolbar/fullScreenAccessoryView
 type NSTitlebarAccessoryViewController struct {
 	NSViewController
 }
@@ -180,11 +178,25 @@ func NewNSTitlebarAccessoryViewController() NSTitlebarAccessoryViewController {
 	return rv
 }
 
+// Deprecated: Use [NewNSTitlebarAccessoryViewController] instead.
+//
+//go:fix inline
+func NewTitlebarAccessoryViewController() NSTitlebarAccessoryViewController {
+	return NewNSTitlebarAccessoryViewController()
+}
+
 // See: https://developer.apple.com/documentation/AppKit/NSViewController/init(coder:)
-func NewTitlebarAccessoryViewControllerWithCoder(coder foundation.INSCoder) NSTitlebarAccessoryViewController {
+func NewNSTitlebarAccessoryViewControllerWithCoder(coder foundation.INSCoder) NSTitlebarAccessoryViewController {
 	instance := getNSTitlebarAccessoryViewControllerClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSTitlebarAccessoryViewControllerFromID(rv)
+}
+
+// Deprecated: Use [NewNSTitlebarAccessoryViewControllerWithCoder] instead.
+//
+//go:fix inline
+func NewTitlebarAccessoryViewControllerWithCoder(coder foundation.INSCoder) NSTitlebarAccessoryViewController {
+	return NewNSTitlebarAccessoryViewControllerWithCoder(coder)
 }
 
 // Returns a view controller object initialized to the nib file in the
@@ -215,10 +227,17 @@ func NewTitlebarAccessoryViewControllerWithCoder(coder foundation.INSCoder) NSTi
 // or override [NSViewController.LoadView].
 //
 // See: https://developer.apple.com/documentation/AppKit/NSViewController/init(nibName:bundle:)
-func NewTitlebarAccessoryViewControllerWithNibNameBundle(nibNameOrNil NSNibName, nibBundleOrNil foundation.NSBundle) NSTitlebarAccessoryViewController {
+func NewNSTitlebarAccessoryViewControllerWithNibNameBundle(nibNameOrNil NSNibName, nibBundleOrNil foundation.NSBundle) NSTitlebarAccessoryViewController {
 	instance := getNSTitlebarAccessoryViewControllerClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithNibName:bundle:"), objc.String(string(nibNameOrNil)), nibBundleOrNil)
 	return NSTitlebarAccessoryViewControllerFromID(rv)
+}
+
+// Deprecated: Use [NewNSTitlebarAccessoryViewControllerWithNibNameBundle] instead.
+//
+//go:fix inline
+func NewTitlebarAccessoryViewControllerWithNibNameBundle(nibNameOrNil NSNibName, nibBundleOrNil foundation.NSBundle) NSTitlebarAccessoryViewController {
+	return NewNSTitlebarAccessoryViewControllerWithNibNameBundle(nibNameOrNil, nibBundleOrNil)
 }
 
 // Sent to the delegate when the specified animation completes its run.

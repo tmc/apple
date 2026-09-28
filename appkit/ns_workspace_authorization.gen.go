@@ -93,3 +93,10 @@ func NewNSWorkspaceAuthorization() NSWorkspaceAuthorization {
 	rv := objc.Send[NSWorkspaceAuthorization](objc.ID(class.class), objc.Sel("new"))
 	return rv
 }
+
+// Deprecated: Use [NewNSWorkspaceAuthorization] instead.
+//
+//go:fix inline
+func NewWorkspaceAuthorization() NSWorkspaceAuthorization {
+	return NewNSWorkspaceAuthorization()
+}

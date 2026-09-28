@@ -126,11 +126,25 @@ func NewNSFilePromiseReceiver() NSFilePromiseReceiver {
 	return rv
 }
 
+// Deprecated: Use [NewNSFilePromiseReceiver] instead.
+//
+//go:fix inline
+func NewFilePromiseReceiver() NSFilePromiseReceiver {
+	return NewNSFilePromiseReceiver()
+}
+
 // See: https://developer.apple.com/documentation/AppKit/NSFilePromiseReceiver/init(pasteboardPropertyList:ofType:)
-func NewFilePromiseReceiverWithPasteboardPropertyListOfType(propertyList objectivec.IObject, type_ NSPasteboardType) NSFilePromiseReceiver {
+func NewNSFilePromiseReceiverWithPasteboardPropertyListOfType(propertyList objectivec.IObject, type_ NSPasteboardType) NSFilePromiseReceiver {
 	instance := getNSFilePromiseReceiverClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithPasteboardPropertyList:ofType:"), propertyList, objc.String(string(type_)))
 	return NSFilePromiseReceiverFromID(rv)
+}
+
+// Deprecated: Use [NewNSFilePromiseReceiverWithPasteboardPropertyListOfType] instead.
+//
+//go:fix inline
+func NewFilePromiseReceiverWithPasteboardPropertyListOfType(propertyList objectivec.IObject, type_ NSPasteboardType) NSFilePromiseReceiver {
+	return NewNSFilePromiseReceiverWithPasteboardPropertyListOfType(propertyList, type_)
 }
 
 // Fulfills the promises at the specified destination.

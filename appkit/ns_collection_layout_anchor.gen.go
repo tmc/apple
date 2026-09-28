@@ -163,30 +163,58 @@ func NewNSCollectionLayoutAnchor() NSCollectionLayoutAnchor {
 	return rv
 }
 
+// Deprecated: Use [NewNSCollectionLayoutAnchor] instead.
+//
+//go:fix inline
+func NewCollectionLayoutAnchor() NSCollectionLayoutAnchor {
+	return NewNSCollectionLayoutAnchor()
+}
+
 // Creates an anchor with the specified edges to attach to.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSCollectionLayoutAnchor/init(edges:)
-func NewCollectionLayoutAnchorWithEdges(edges NSDirectionalRectEdge) NSCollectionLayoutAnchor {
+func NewNSCollectionLayoutAnchorWithEdges(edges NSDirectionalRectEdge) NSCollectionLayoutAnchor {
 	rv := objc.Send[objc.ID](objc.ID(getNSCollectionLayoutAnchorClass().class), objc.Sel("layoutAnchorWithEdges:"), edges)
 	return NSCollectionLayoutAnchorFromID(rv)
+}
+
+// Deprecated: Use [NewNSCollectionLayoutAnchorWithEdges] instead.
+//
+//go:fix inline
+func NewCollectionLayoutAnchorWithEdges(edges NSDirectionalRectEdge) NSCollectionLayoutAnchor {
+	return NewNSCollectionLayoutAnchorWithEdges(edges)
 }
 
 // Creates an anchor with the specified edges to attach to, offset by the
 // provided absolute value.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSCollectionLayoutAnchor/init(edges:absoluteOffset:)
-func NewCollectionLayoutAnchorWithEdgesAbsoluteOffset(edges NSDirectionalRectEdge, absoluteOffset corefoundation.CGPoint) NSCollectionLayoutAnchor {
+func NewNSCollectionLayoutAnchorWithEdgesAbsoluteOffset(edges NSDirectionalRectEdge, absoluteOffset corefoundation.CGPoint) NSCollectionLayoutAnchor {
 	rv := objc.Send[objc.ID](objc.ID(getNSCollectionLayoutAnchorClass().class), objc.Sel("layoutAnchorWithEdges:absoluteOffset:"), edges, absoluteOffset)
 	return NSCollectionLayoutAnchorFromID(rv)
+}
+
+// Deprecated: Use [NewNSCollectionLayoutAnchorWithEdgesAbsoluteOffset] instead.
+//
+//go:fix inline
+func NewCollectionLayoutAnchorWithEdgesAbsoluteOffset(edges NSDirectionalRectEdge, absoluteOffset corefoundation.CGPoint) NSCollectionLayoutAnchor {
+	return NewNSCollectionLayoutAnchorWithEdgesAbsoluteOffset(edges, absoluteOffset)
 }
 
 // Creates an anchor with the specified edges to attach to, offset by the
 // provided fractional value.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSCollectionLayoutAnchor/init(edges:fractionalOffset:)
-func NewCollectionLayoutAnchorWithEdgesFractionalOffset(edges NSDirectionalRectEdge, fractionalOffset corefoundation.CGPoint) NSCollectionLayoutAnchor {
+func NewNSCollectionLayoutAnchorWithEdgesFractionalOffset(edges NSDirectionalRectEdge, fractionalOffset corefoundation.CGPoint) NSCollectionLayoutAnchor {
 	rv := objc.Send[objc.ID](objc.ID(getNSCollectionLayoutAnchorClass().class), objc.Sel("layoutAnchorWithEdges:fractionalOffset:"), edges, fractionalOffset)
 	return NSCollectionLayoutAnchorFromID(rv)
+}
+
+// Deprecated: Use [NewNSCollectionLayoutAnchorWithEdgesFractionalOffset] instead.
+//
+//go:fix inline
+func NewCollectionLayoutAnchorWithEdgesFractionalOffset(edges NSDirectionalRectEdge, fractionalOffset corefoundation.CGPoint) NSCollectionLayoutAnchor {
+	return NewNSCollectionLayoutAnchorWithEdgesFractionalOffset(edges, fractionalOffset)
 }
 
 // The edges of the item an anchor is attached to.

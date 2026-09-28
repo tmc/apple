@@ -110,6 +110,13 @@ func NewWKOpenPanelParameters() WKOpenPanelParameters {
 	return rv
 }
 
+// Deprecated: Use [NewWKOpenPanelParameters] instead.
+//
+//go:fix inline
+func NewOpenPanelParameters() WKOpenPanelParameters {
+	return NewWKOpenPanelParameters()
+}
+
 // A Boolean value that indicates whether the file upload control supports
 // multiple files.
 //

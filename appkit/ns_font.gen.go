@@ -305,11 +305,25 @@ func NewNSFont() NSFont {
 	return rv
 }
 
+// Deprecated: Use [NewNSFont] instead.
+//
+//go:fix inline
+func NewFont() NSFont {
+	return NewNSFont()
+}
+
 // See: https://developer.apple.com/documentation/AppKit/NSFont/init(coder:)
-func NewFontWithCoder(coder foundation.INSCoder) NSFont {
+func NewNSFontWithCoder(coder foundation.INSCoder) NSFont {
 	instance := getNSFontClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSFontFromID(rv)
+}
+
+// Deprecated: Use [NewNSFontWithCoder] instead.
+//
+//go:fix inline
+func NewFontWithCoder(coder foundation.INSCoder) NSFont {
+	return NewNSFontWithCoder(coder)
 }
 
 // Returns a font object for the specified font descriptor and font size.
@@ -328,9 +342,16 @@ func NewFontWithCoder(coder foundation.INSCoder) NSFont {
 // standard scaled fonts.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSFont/init(descriptor:size:)
-func NewFontWithDescriptorSize(fontDescriptor INSFontDescriptor, fontSize float64) NSFont {
+func NewNSFontWithDescriptorSize(fontDescriptor INSFontDescriptor, fontSize float64) NSFont {
 	rv := objc.Send[objc.ID](objc.ID(getNSFontClass().class), objc.Sel("fontWithDescriptor:size:"), fontDescriptor, fontSize)
 	return NSFontFromID(rv)
+}
+
+// Deprecated: Use [NewNSFontWithDescriptorSize] instead.
+//
+//go:fix inline
+func NewFontWithDescriptorSize(fontDescriptor INSFontDescriptor, fontSize float64) NSFont {
+	return NewNSFontWithDescriptorSize(fontDescriptor, fontSize)
 }
 
 // Returns a font object for the specified font descriptor and text transform.
@@ -350,9 +371,16 @@ func NewFontWithDescriptorSize(fontDescriptor INSFontDescriptor, fontSize float6
 // over [NSFontMatrixAttribute] in `fontDescriptor`.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSFont/init(descriptor:textTransform:)
-func NewFontWithDescriptorTextTransform(fontDescriptor INSFontDescriptor, textTransform foundation.NSAffineTransform) NSFont {
+func NewNSFontWithDescriptorTextTransform(fontDescriptor INSFontDescriptor, textTransform foundation.NSAffineTransform) NSFont {
 	rv := objc.Send[objc.ID](objc.ID(getNSFontClass().class), objc.Sel("fontWithDescriptor:textTransform:"), fontDescriptor, textTransform)
 	return NSFontFromID(rv)
+}
+
+// Deprecated: Use [NewNSFontWithDescriptorTextTransform] instead.
+//
+//go:fix inline
+func NewFontWithDescriptorTextTransform(fontDescriptor INSFontDescriptor, textTransform foundation.NSAffineTransform) NSFont {
+	return NewNSFontWithDescriptorTextTransform(fontDescriptor, textTransform)
 }
 
 // Returns a font object for the specified font name and matrix.
@@ -379,9 +407,16 @@ func NewFontWithDescriptorTextTransform(fontDescriptor INSFontDescriptor, textTr
 // automatically flip themselves in flipped views.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSFont/init(name:matrix:)
-func NewFontWithNameMatrix(fontName string, fontMatrix *float64) NSFont {
+func NewNSFontWithNameMatrix(fontName string, fontMatrix *float64) NSFont {
 	rv := objc.Send[objc.ID](objc.ID(getNSFontClass().class), objc.Sel("fontWithName:matrix:"), objc.String(fontName), fontMatrix)
 	return NSFontFromID(rv)
+}
+
+// Deprecated: Use [NewNSFontWithNameMatrix] instead.
+//
+//go:fix inline
+func NewFontWithNameMatrix(fontName string, fontMatrix *float64) NSFont {
+	return NewNSFontWithNameMatrix(fontName, fontMatrix)
 }
 
 // Creates a font object for the specified font name and font size.
@@ -409,9 +444,16 @@ func NewFontWithNameMatrix(fontName string, fontMatrix *float64) NSFont {
 // views. This method is the preferred means for creating fonts.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSFont/init(name:size:)
-func NewFontWithNameSize(fontName string, fontSize float64) NSFont {
+func NewNSFontWithNameSize(fontName string, fontSize float64) NSFont {
 	rv := objc.Send[objc.ID](objc.ID(getNSFontClass().class), objc.Sel("fontWithName:size:"), objc.String(fontName), fontSize)
 	return NSFontFromID(rv)
+}
+
+// Deprecated: Use [NewNSFontWithNameSize] instead.
+//
+//go:fix inline
+func NewFontWithNameSize(fontName string, fontSize float64) NSFont {
+	return NewNSFontWithNameSize(fontName, fontSize)
 }
 
 // Sets this font as the font for the current graphics context.

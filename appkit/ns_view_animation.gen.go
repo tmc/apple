@@ -133,11 +133,25 @@ func NewNSViewAnimation() NSViewAnimation {
 	return rv
 }
 
+// Deprecated: Use [NewNSViewAnimation] instead.
+//
+//go:fix inline
+func NewViewAnimation() NSViewAnimation {
+	return NewNSViewAnimation()
+}
+
 // See: https://developer.apple.com/documentation/AppKit/NSAnimation/init(coder:)
-func NewViewAnimationWithCoder(coder foundation.INSCoder) NSViewAnimation {
+func NewNSViewAnimationWithCoder(coder foundation.INSCoder) NSViewAnimation {
 	instance := getNSViewAnimationClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSViewAnimationFromID(rv)
+}
+
+// Deprecated: Use [NewNSViewAnimationWithCoder] instead.
+//
+//go:fix inline
+func NewViewAnimationWithCoder(coder foundation.INSCoder) NSViewAnimation {
+	return NewNSViewAnimationWithCoder(coder)
 }
 
 // Returns an [NSAnimation] object initialized with the specified duration and
@@ -163,10 +177,17 @@ func NewViewAnimationWithCoder(coder foundation.INSCoder) NSViewAnimation {
 // constants.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAnimation/init(duration:animationCurve:)
-func NewViewAnimationWithDurationAnimationCurve(duration foundation.NSTimeInterval, animationCurve NSAnimationCurve) NSViewAnimation {
+func NewNSViewAnimationWithDurationAnimationCurve(duration foundation.NSTimeInterval, animationCurve NSAnimationCurve) NSViewAnimation {
 	instance := getNSViewAnimationClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDuration:animationCurve:"), duration, animationCurve)
 	return NSViewAnimationFromID(rv)
+}
+
+// Deprecated: Use [NewNSViewAnimationWithDurationAnimationCurve] instead.
+//
+//go:fix inline
+func NewViewAnimationWithDurationAnimationCurve(duration foundation.NSTimeInterval, animationCurve NSAnimationCurve) NSViewAnimation {
+	return NewNSViewAnimationWithDurationAnimationCurve(duration, animationCurve)
 }
 
 // Returns an [NSViewAnimation] object initialized with the supplied
@@ -187,10 +208,17 @@ func NewViewAnimationWithDurationAnimationCurve(duration foundation.NSTimeInterv
 // See: https://developer.apple.com/documentation/AppKit/NSViewAnimation/init(viewAnimations:)
 //
 // [NSDictionary]: https://developer.apple.com/documentation/Foundation/NSDictionary
-func NewViewAnimationWithViewAnimations(viewAnimations foundation.INSDictionary) NSViewAnimation {
+func NewNSViewAnimationWithViewAnimations(viewAnimations foundation.INSDictionary) NSViewAnimation {
 	instance := getNSViewAnimationClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithViewAnimations:"), viewAnimations)
 	return NSViewAnimationFromID(rv)
+}
+
+// Deprecated: Use [NewNSViewAnimationWithViewAnimations] instead.
+//
+//go:fix inline
+func NewViewAnimationWithViewAnimations(viewAnimations foundation.INSDictionary) NSViewAnimation {
+	return NewNSViewAnimationWithViewAnimations(viewAnimations)
 }
 
 // Returns an [NSViewAnimation] object initialized with the supplied

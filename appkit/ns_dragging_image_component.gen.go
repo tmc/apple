@@ -146,6 +146,13 @@ func NewNSDraggingImageComponent() NSDraggingImageComponent {
 	return rv
 }
 
+// Deprecated: Use [NewNSDraggingImageComponent] instead.
+//
+//go:fix inline
+func NewDraggingImageComponent() NSDraggingImageComponent {
+	return NewNSDraggingImageComponent()
+}
+
 // Initializes and returns a dragging image component with the specified key.
 //
 // key: The key.
@@ -159,10 +166,17 @@ func NewNSDraggingImageComponent() NSDraggingImageComponent {
 // This method is the designated initializer.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSDraggingImageComponent/init(key:)
-func NewDraggingImageComponentWithKey(key NSDraggingImageComponentKey) NSDraggingImageComponent {
+func NewNSDraggingImageComponentWithKey(key NSDraggingImageComponentKey) NSDraggingImageComponent {
 	instance := getNSDraggingImageComponentClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithKey:"), objc.String(string(key)))
 	return NSDraggingImageComponentFromID(rv)
+}
+
+// Deprecated: Use [NewNSDraggingImageComponentWithKey] instead.
+//
+//go:fix inline
+func NewDraggingImageComponentWithKey(key NSDraggingImageComponentKey) NSDraggingImageComponent {
+	return NewNSDraggingImageComponentWithKey(key)
 }
 
 // Initializes and returns a dragging image component with the specified key.

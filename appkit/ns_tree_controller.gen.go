@@ -315,11 +315,25 @@ func NewNSTreeController() NSTreeController {
 	return rv
 }
 
+// Deprecated: Use [NewNSTreeController] instead.
+//
+//go:fix inline
+func NewTreeController() NSTreeController {
+	return NewNSTreeController()
+}
+
 // See: https://developer.apple.com/documentation/AppKit/NSObjectController/init(coder:)
-func NewTreeControllerWithCoder(coder foundation.INSCoder) NSTreeController {
+func NewNSTreeControllerWithCoder(coder foundation.INSCoder) NSTreeController {
 	instance := getNSTreeControllerClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSTreeControllerFromID(rv)
+}
+
+// Deprecated: Use [NewNSTreeControllerWithCoder] instead.
+//
+//go:fix inline
+func NewTreeControllerWithCoder(coder foundation.INSCoder) NSTreeController {
+	return NewNSTreeControllerWithCoder(coder)
 }
 
 // Initializes and returns an [NSObjectController] object with the given
@@ -333,10 +347,17 @@ func NewTreeControllerWithCoder(coder foundation.INSCoder) NSTreeController {
 // `content`.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSObjectController/init(content:)
-func NewTreeControllerWithContent(content objectivec.IObject) NSTreeController {
+func NewNSTreeControllerWithContent(content objectivec.IObject) NSTreeController {
 	instance := getNSTreeControllerClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithContent:"), content)
 	return NSTreeControllerFromID(rv)
+}
+
+// Deprecated: Use [NewNSTreeControllerWithContent] instead.
+//
+//go:fix inline
+func NewTreeControllerWithContent(content objectivec.IObject) NSTreeController {
+	return NewNSTreeControllerWithContent(content)
 }
 
 // Use this method to trigger reordering of the tree controller’s content.

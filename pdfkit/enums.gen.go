@@ -478,11 +478,6 @@ func (e PDFTextAnnotationIconType) String() string {
 	}
 }
 
-// See: https://developer.apple.com/documentation/PDFKit/PDFThumbnailLayoutMode
-type PDFThumbnailLayoutMode int
-
-const ()
-
 // See: https://developer.apple.com/documentation/PDFKit/PDFWidgetCellState
 type PDFWidgetCellState int
 

@@ -149,11 +149,25 @@ func NewNSGridColumn() NSGridColumn {
 	return rv
 }
 
+// Deprecated: Use [NewNSGridColumn] instead.
+//
+//go:fix inline
+func NewGridColumn() NSGridColumn {
+	return NewNSGridColumn()
+}
+
 // See: https://developer.apple.com/documentation/AppKit/NSGridColumn/init(coder:)
-func NewGridColumnWithCoder(coder foundation.INSCoder) NSGridColumn {
+func NewNSGridColumnWithCoder(coder foundation.INSCoder) NSGridColumn {
 	instance := getNSGridColumnClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSGridColumnFromID(rv)
+}
+
+// Deprecated: Use [NewNSGridColumnWithCoder] instead.
+//
+//go:fix inline
+func NewGridColumnWithCoder(coder foundation.INSCoder) NSGridColumn {
+	return NewNSGridColumnWithCoder(coder)
 }
 
 // See: https://developer.apple.com/documentation/AppKit/NSGridColumn/cell(at:)

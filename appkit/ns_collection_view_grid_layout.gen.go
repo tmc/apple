@@ -192,11 +192,25 @@ func NewNSCollectionViewGridLayout() NSCollectionViewGridLayout {
 	return rv
 }
 
+// Deprecated: Use [NewNSCollectionViewGridLayout] instead.
+//
+//go:fix inline
+func NewCollectionViewGridLayout() NSCollectionViewGridLayout {
+	return NewNSCollectionViewGridLayout()
+}
+
 // See: https://developer.apple.com/documentation/AppKit/NSCollectionViewLayout/init(coder:)
-func NewCollectionViewGridLayoutWithCoder(coder foundation.INSCoder) NSCollectionViewGridLayout {
+func NewNSCollectionViewGridLayoutWithCoder(coder foundation.INSCoder) NSCollectionViewGridLayout {
 	instance := getNSCollectionViewGridLayoutClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSCollectionViewGridLayoutFromID(rv)
+}
+
+// Deprecated: Use [NewNSCollectionViewGridLayoutWithCoder] instead.
+//
+//go:fix inline
+func NewCollectionViewGridLayoutWithCoder(coder foundation.INSCoder) NSCollectionViewGridLayout {
+	return NewNSCollectionViewGridLayoutWithCoder(coder)
 }
 
 // The maximum number of rows to display in the collection view’s visible

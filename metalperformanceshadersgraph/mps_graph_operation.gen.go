@@ -119,6 +119,13 @@ func NewMPSGraphOperation() MPSGraphOperation {
 	return rv
 }
 
+// Deprecated: Use [NewMPSGraphOperation] instead.
+//
+//go:fix inline
+func NewGraphOperation() MPSGraphOperation {
+	return NewMPSGraphOperation()
+}
+
 // The set of operations guaranteed to execute before this operation.
 //
 // See: https://developer.apple.com/documentation/MetalPerformanceShadersGraph/MPSGraphOperation/controlDependencies

@@ -381,8 +381,8 @@ type INSGestureRecognizer interface {
 	// Topic: Accessing the Target and Action
 
 	// The action method to call when the gesture is recognized.
-	Action() objectivec.SEL
-	SetAction(value objectivec.SEL)
+	Action() objc.SEL
+	SetAction(value objc.SEL)
 	// The object that implements the action method.
 	Target() objectivec.IObject
 	SetTarget(value objectivec.IObject)
@@ -526,11 +526,25 @@ func NewNSGestureRecognizer() NSGestureRecognizer {
 	return rv
 }
 
+// Deprecated: Use [NewNSGestureRecognizer] instead.
+//
+//go:fix inline
+func NewGestureRecognizer() NSGestureRecognizer {
+	return NewNSGestureRecognizer()
+}
+
 // See: https://developer.apple.com/documentation/AppKit/NSGestureRecognizer/init(coder:)
-func NewGestureRecognizerWithCoder(coder foundation.INSCoder) NSGestureRecognizer {
+func NewNSGestureRecognizerWithCoder(coder foundation.INSCoder) NSGestureRecognizer {
 	instance := getNSGestureRecognizerClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSGestureRecognizerFromID(rv)
+}
+
+// Deprecated: Use [NewNSGestureRecognizerWithCoder] instead.
+//
+//go:fix inline
+func NewGestureRecognizerWithCoder(coder foundation.INSCoder) NSGestureRecognizer {
+	return NewNSGestureRecognizerWithCoder(coder)
 }
 
 // Initializes the gesture recognizer with the specified target and action
@@ -559,10 +573,17 @@ func NewGestureRecognizerWithCoder(coder foundation.INSCoder) NSGestureRecognize
 // The `action` method must have one of the following signatures:
 //
 // See: https://developer.apple.com/documentation/AppKit/NSGestureRecognizer/init(target:action:)
-func NewGestureRecognizerWithTargetAction(target objectivec.IObject, action objc.SEL) NSGestureRecognizer {
+func NewNSGestureRecognizerWithTargetAction(target objectivec.IObject, action objc.SEL) NSGestureRecognizer {
 	instance := getNSGestureRecognizerClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithTarget:action:"), target, action)
 	return NSGestureRecognizerFromID(rv)
+}
+
+// Deprecated: Use [NewNSGestureRecognizerWithTargetAction] instead.
+//
+//go:fix inline
+func NewGestureRecognizerWithTargetAction(target objectivec.IObject, action objc.SEL) NSGestureRecognizer {
+	return NewNSGestureRecognizerWithTargetAction(target, action)
 }
 
 // Initializes the gesture recognizer with the specified target and action
@@ -1136,11 +1157,11 @@ func (g NSGestureRecognizer) EncodeWithCoder(coder foundation.INSCoder) {
 // and perform appropriate tasks based on that state.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSGestureRecognizer/action
-func (g NSGestureRecognizer) Action() objectivec.SEL {
+func (g NSGestureRecognizer) Action() objc.SEL {
 	rv := objc.Send[objc.SEL](g.ID, objc.Sel("action"))
-	return objectivec.SEL(rv)
+	return rv
 }
-func (g NSGestureRecognizer) SetAction(value objectivec.SEL) {
+func (g NSGestureRecognizer) SetAction(value objc.SEL) {
 	objc.Send[struct{}](g.ID, objc.Sel("setAction:"), value)
 }
 

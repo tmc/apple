@@ -289,7 +289,7 @@ type INSDocumentController interface {
 	// Returns the name of the document type that should be used when creating new documents.
 	DefaultType() string
 	// Returns the [NSDocument] subclass associated with a given document type.
-	DocumentClassForType(typeName string) objectivec.Class
+	DocumentClassForType(typeName string) objc.Class
 	// Returns the descriptive name for the specified document type, which is used in the File Format pop-up menu of the Save As dialog.
 	DisplayNameForType(typeName string) string
 	// Returns, for a specified URL, the document type identifier to use when opening the document at that location, if successful.
@@ -298,8 +298,8 @@ type INSDocumentController interface {
 	// Topic: Autosaving
 
 	// The time interval (in seconds) for periodic autosaving.
-	AutosavingDelay() foundation.NSTimeInterval
-	SetAutosavingDelay(value foundation.NSTimeInterval)
+	AutosavingDelay() foundation.TimeInterval
+	SetAutosavingDelay(value foundation.TimeInterval)
 
 	// Topic: Closing Documents
 
@@ -383,13 +383,27 @@ func NewNSDocumentController() NSDocumentController {
 	return rv
 }
 
+// Deprecated: Use [NewNSDocumentController] instead.
+//
+//go:fix inline
+func NewDocumentController() NSDocumentController {
+	return NewNSDocumentController()
+}
+
 // This method initializes a new NSDocumentController from the coder.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSDocumentController/init(coder:)
-func NewDocumentControllerWithCoder(coder foundation.INSCoder) NSDocumentController {
+func NewNSDocumentControllerWithCoder(coder foundation.INSCoder) NSDocumentController {
 	instance := getNSDocumentControllerClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSDocumentControllerFromID(rv)
+}
+
+// Deprecated: Use [NewNSDocumentControllerWithCoder] instead.
+//
+//go:fix inline
+func NewDocumentControllerWithCoder(coder foundation.INSCoder) NSDocumentController {
+	return NewNSDocumentControllerWithCoder(coder)
 }
 
 // This method initializes a new NSDocumentController from the coder.
@@ -810,9 +824,9 @@ func (d NSDocumentController) RemoveDocument(document INSDocument) {
 // the class cannot be found, returns `nil`.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSDocumentController/documentClass(forType:)
-func (d NSDocumentController) DocumentClassForType(typeName string) objectivec.Class {
-	rv := objc.Send[objectivec.Class](d.ID, objc.Sel("documentClassForType:"), objc.String(typeName))
-	return objectivec.Class(rv)
+func (d NSDocumentController) DocumentClassForType(typeName string) objc.Class {
+	rv := objc.Send[objc.Class](d.ID, objc.Sel("documentClassForType:"), objc.String(typeName))
+	return rv
 }
 
 // Returns the descriptive name for the specified document type, which is used
@@ -1448,11 +1462,11 @@ func (d NSDocumentController) DefaultType() string {
 // message. The default value is `0`.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSDocumentController/autosavingDelay
-func (d NSDocumentController) AutosavingDelay() foundation.NSTimeInterval {
+func (d NSDocumentController) AutosavingDelay() foundation.TimeInterval {
 	rv := objc.Send[foundation.NSTimeInterval](d.ID, objc.Sel("autosavingDelay"))
-	return foundation.NSTimeInterval(rv)
+	return foundation.TimeInterval(rv)
 }
-func (d NSDocumentController) SetAutosavingDelay(value foundation.NSTimeInterval) {
+func (d NSDocumentController) SetAutosavingDelay(value foundation.TimeInterval) {
 	objc.Send[struct{}](d.ID, objc.Sel("setAutosavingDelay:"), value)
 }
 

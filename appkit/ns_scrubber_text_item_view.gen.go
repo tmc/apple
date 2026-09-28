@@ -113,6 +113,13 @@ func NewNSScrubberTextItemView() NSScrubberTextItemView {
 	return rv
 }
 
+// Deprecated: Use [NewNSScrubberTextItemView] instead.
+//
+//go:fix inline
+func NewScrubberTextItemView() NSScrubberTextItemView {
+	return NewNSScrubberTextItemView()
+}
+
 // Initializes a view using from data in the specified coder object.
 //
 // coder: The coder object that contains the view’s configuration details.
@@ -122,10 +129,17 @@ func NewNSScrubberTextItemView() NSScrubberTextItemView {
 // An initialized view or `nil` if AppKit couldn’t create the object.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSView/init(coder:)
-func NewScrubberTextItemViewWithCoder(coder foundation.INSCoder) NSScrubberTextItemView {
+func NewNSScrubberTextItemViewWithCoder(coder foundation.INSCoder) NSScrubberTextItemView {
 	instance := getNSScrubberTextItemViewClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSScrubberTextItemViewFromID(rv)
+}
+
+// Deprecated: Use [NewNSScrubberTextItemViewWithCoder] instead.
+//
+//go:fix inline
+func NewScrubberTextItemViewWithCoder(coder foundation.INSCoder) NSScrubberTextItemView {
+	return NewNSScrubberTextItemViewWithCoder(coder)
 }
 
 // Initializes and returns a newly allocated [NSView] object with a specified
@@ -144,10 +158,17 @@ func NewScrubberTextItemViewWithCoder(coder foundation.INSCoder) NSScrubberTextI
 // [NSView] class.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSView/init(frame:)
-func NewScrubberTextItemViewWithFrame(frameRect corefoundation.CGRect) NSScrubberTextItemView {
+func NewNSScrubberTextItemViewWithFrame(frameRect corefoundation.CGRect) NSScrubberTextItemView {
 	instance := getNSScrubberTextItemViewClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithFrame:"), frameRect)
 	return NSScrubberTextItemViewFromID(rv)
+}
+
+// Deprecated: Use [NewNSScrubberTextItemViewWithFrame] instead.
+//
+//go:fix inline
+func NewScrubberTextItemViewWithFrame(frameRect corefoundation.CGRect) NSScrubberTextItemView {
+	return NewNSScrubberTextItemViewWithFrame(frameRect)
 }
 
 // The text displayed for the scrubber item.

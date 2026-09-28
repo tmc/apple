@@ -146,6 +146,27 @@ func NewGCControllerDirectionPadValueChangedHandlerBlock(handler GCControllerDir
 	return objc.ID(block), func() { block.Release() }
 }
 
+// GCControllerHandler is the signature for a completion handler block.
+type GCControllerHandler = func(*GCController)
+
+// NewGCControllerBlock wraps a Go [GCControllerHandler] as an Objective-C block.
+// The caller must defer the returned cleanup function.
+func NewGCControllerBlock(handler GCControllerHandler) (objc.ID, func()) {
+	if handler == nil {
+		return 0, func() {}
+	}
+	block := objc.NewBlock(func(b objc.Block, resultID objc.ID) {
+		var result *GCController
+		if resultID != 0 {
+			objc.Send[objc.ID](resultID, objc.Sel("retain"))
+			v := GCControllerFromID(resultID)
+			result = &v
+		}
+		handler(result)
+	})
+	return objc.ID(block), func() { block.Release() }
+}
+
 // GCControllerTouchpadFloat32Float32Float32BoolHandler is the signature for a completion handler block.
 type GCControllerTouchpadFloat32Float32Float32BoolHandler = func(*GCControllerTouchpad, float32, float32, float32, bool)
 
@@ -242,6 +263,33 @@ func NewGCExtendedGamepadValueChangedHandlerBlock(handler GCExtendedGamepadValue
 	return objc.ID(block), func() { block.Release() }
 }
 
+// GCGamepadGCControllerElementHandler is the signature for a completion handler block.
+type GCGamepadGCControllerElementHandler = func(*GCGamepad, *GCControllerElement)
+
+// NewGCGamepadGCControllerElementBlock wraps a Go [GCGamepadGCControllerElementHandler] as an Objective-C block.
+// The caller must defer the returned cleanup function.
+func NewGCGamepadGCControllerElementBlock(handler GCGamepadGCControllerElementHandler) (objc.ID, func()) {
+	if handler == nil {
+		return 0, func() {}
+	}
+	block := objc.NewBlock(func(b objc.Block, resultID objc.ID, extra0ID objc.ID) {
+		var result *GCGamepad
+		if resultID != 0 {
+			objc.Send[objc.ID](resultID, objc.Sel("retain"))
+			v := GCGamepadFromID(resultID)
+			result = &v
+		}
+		var extra0 *GCControllerElement
+		if extra0ID != 0 {
+			objc.Send[objc.ID](extra0ID, objc.Sel("retain"))
+			v := GCControllerElementFromID(extra0ID)
+			extra0 = &v
+		}
+		handler(result, extra0)
+	})
+	return objc.ID(block), func() { block.Release() }
+}
+
 // GCGamepadValueChangedHandler handles Signature for the block executed if any element in the gamepad profile changes value.
 
 // NewGCGamepadValueChangedHandlerBlock wraps a Go [GCGamepadValueChangedHandler] as an Objective-C block.
@@ -250,7 +298,7 @@ func NewGCGamepadValueChangedHandlerBlock(handler GCGamepadValueChangedHandler) 
 	if handler == nil {
 		return 0, func() {}
 	}
-	block := objc.NewBlock(func(b objc.Block, primitive *uintptr, extra0 GCControllerElement) {
+	block := objc.NewBlock(func(b objc.Block, primitive GCGamepad, extra0 GCControllerElement) {
 		handler(primitive, extra0)
 	})
 	return objc.ID(block), func() { block.Release() }

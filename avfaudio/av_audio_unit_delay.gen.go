@@ -97,8 +97,8 @@ type IAVAudioUnitDelay interface {
 	// Topic: Getting and setting the delay values
 
 	// The time for the input signal to reach the output.
-	DelayTime() foundation.NSTimeInterval
-	SetDelayTime(value foundation.NSTimeInterval)
+	DelayTime() foundation.TimeInterval
+	SetDelayTime(value foundation.TimeInterval)
 	// The amount of the output signal that feeds back into the delay line.
 	Feedback() float32
 	SetFeedback(value float32)
@@ -129,6 +129,13 @@ func NewAVAudioUnitDelay() AVAudioUnitDelay {
 	return rv
 }
 
+// Deprecated: Use [NewAVAudioUnitDelay] instead.
+//
+//go:fix inline
+func NewAudioUnitDelay() AVAudioUnitDelay {
+	return NewAVAudioUnitDelay()
+}
+
 // Creates an audio unit effect object with the specified description.
 //
 // audioComponentDescription: The description of the audio unit to create.
@@ -143,10 +150,17 @@ func NewAVAudioUnitDelay() AVAudioUnitDelay {
 // A new [AVAudioUnitEffect] instance.
 //
 // See: https://developer.apple.com/documentation/AVFAudio/AVAudioUnitEffect/init(audioComponentDescription:)
-func NewAudioUnitDelayWithAudioComponentDescription(audioComponentDescription audiotoolbox.AudioComponentDescription) AVAudioUnitDelay {
+func NewAVAudioUnitDelayWithAudioComponentDescription(audioComponentDescription audiotoolbox.AudioComponentDescription) AVAudioUnitDelay {
 	instance := getAVAudioUnitDelayClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithAudioComponentDescription:"), audioComponentDescription)
 	return AVAudioUnitDelayFromID(rv)
+}
+
+// Deprecated: Use [NewAVAudioUnitDelayWithAudioComponentDescription] instead.
+//
+//go:fix inline
+func NewAudioUnitDelayWithAudioComponentDescription(audioComponentDescription audiotoolbox.AudioComponentDescription) AVAudioUnitDelay {
+	return NewAVAudioUnitDelayWithAudioComponentDescription(audioComponentDescription)
 }
 
 // The time for the input signal to reach the output.
@@ -157,11 +171,11 @@ func NewAudioUnitDelayWithAudioComponentDescription(audioComponentDescription au
 // of values is `0` to `2` seconds.
 //
 // See: https://developer.apple.com/documentation/AVFAudio/AVAudioUnitDelay/delayTime
-func (a AVAudioUnitDelay) DelayTime() foundation.NSTimeInterval {
+func (a AVAudioUnitDelay) DelayTime() foundation.TimeInterval {
 	rv := objc.Send[foundation.NSTimeInterval](a.ID, objc.Sel("delayTime"))
-	return foundation.NSTimeInterval(rv)
+	return foundation.TimeInterval(rv)
 }
-func (a AVAudioUnitDelay) SetDelayTime(value foundation.NSTimeInterval) {
+func (a AVAudioUnitDelay) SetDelayTime(value foundation.TimeInterval) {
 	objc.Send[struct{}](a.ID, objc.Sel("setDelayTime:"), value)
 }
 

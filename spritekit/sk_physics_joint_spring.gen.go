@@ -114,6 +114,13 @@ func NewSKPhysicsJointSpring() SKPhysicsJointSpring {
 	return rv
 }
 
+// Deprecated: Use [NewSKPhysicsJointSpring] instead.
+//
+//go:fix inline
+func NewPhysicsJointSpring() SKPhysicsJointSpring {
+	return NewSKPhysicsJointSpring()
+}
+
 // Creates a new spring joint.
 //
 // bodyA: The first body to connect. The body must be connected to a node that is

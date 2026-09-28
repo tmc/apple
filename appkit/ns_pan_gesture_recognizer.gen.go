@@ -149,11 +149,25 @@ func NewNSPanGestureRecognizer() NSPanGestureRecognizer {
 	return rv
 }
 
+// Deprecated: Use [NewNSPanGestureRecognizer] instead.
+//
+//go:fix inline
+func NewPanGestureRecognizer() NSPanGestureRecognizer {
+	return NewNSPanGestureRecognizer()
+}
+
 // See: https://developer.apple.com/documentation/AppKit/NSGestureRecognizer/init(coder:)
-func NewPanGestureRecognizerWithCoder(coder foundation.INSCoder) NSPanGestureRecognizer {
+func NewNSPanGestureRecognizerWithCoder(coder foundation.INSCoder) NSPanGestureRecognizer {
 	instance := getNSPanGestureRecognizerClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSPanGestureRecognizerFromID(rv)
+}
+
+// Deprecated: Use [NewNSPanGestureRecognizerWithCoder] instead.
+//
+//go:fix inline
+func NewPanGestureRecognizerWithCoder(coder foundation.INSCoder) NSPanGestureRecognizer {
+	return NewNSPanGestureRecognizerWithCoder(coder)
 }
 
 // Initializes the gesture recognizer with the specified target and action
@@ -182,10 +196,17 @@ func NewPanGestureRecognizerWithCoder(coder foundation.INSCoder) NSPanGestureRec
 // The `action` method must have one of the following signatures:
 //
 // See: https://developer.apple.com/documentation/AppKit/NSGestureRecognizer/init(target:action:)
-func NewPanGestureRecognizerWithTargetAction(target objectivec.IObject, action objc.SEL) NSPanGestureRecognizer {
+func NewNSPanGestureRecognizerWithTargetAction(target objectivec.IObject, action objc.SEL) NSPanGestureRecognizer {
 	instance := getNSPanGestureRecognizerClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithTarget:action:"), target, action)
 	return NSPanGestureRecognizerFromID(rv)
+}
+
+// Deprecated: Use [NewNSPanGestureRecognizerWithTargetAction] instead.
+//
+//go:fix inline
+func NewPanGestureRecognizerWithTargetAction(target objectivec.IObject, action objc.SEL) NSPanGestureRecognizer {
+	return NewNSPanGestureRecognizerWithTargetAction(target, action)
 }
 
 // The distance traveled by the mouse during the gesture.

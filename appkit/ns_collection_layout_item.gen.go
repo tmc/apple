@@ -158,21 +158,42 @@ func NewNSCollectionLayoutItem() NSCollectionLayoutItem {
 	return rv
 }
 
+// Deprecated: Use [NewNSCollectionLayoutItem] instead.
+//
+//go:fix inline
+func NewCollectionLayoutItem() NSCollectionLayoutItem {
+	return NewNSCollectionLayoutItem()
+}
+
 // Creates an item of the specified size.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSCollectionLayoutItem/init(layoutSize:)
-func NewCollectionLayoutItemWithLayoutSize(layoutSize INSCollectionLayoutSize) NSCollectionLayoutItem {
+func NewNSCollectionLayoutItemWithLayoutSize(layoutSize INSCollectionLayoutSize) NSCollectionLayoutItem {
 	rv := objc.Send[objc.ID](objc.ID(getNSCollectionLayoutItemClass().class), objc.Sel("itemWithLayoutSize:"), layoutSize)
 	return NSCollectionLayoutItemFromID(rv)
+}
+
+// Deprecated: Use [NewNSCollectionLayoutItemWithLayoutSize] instead.
+//
+//go:fix inline
+func NewCollectionLayoutItemWithLayoutSize(layoutSize INSCollectionLayoutSize) NSCollectionLayoutItem {
+	return NewNSCollectionLayoutItemWithLayoutSize(layoutSize)
 }
 
 // Creates an item of the specified size with an array of supplementary items
 // to attach to the item.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSCollectionLayoutItem/init(layoutSize:supplementaryItems:)
-func NewCollectionLayoutItemWithLayoutSizeSupplementaryItems(layoutSize INSCollectionLayoutSize, supplementaryItems []NSCollectionLayoutSupplementaryItem) NSCollectionLayoutItem {
+func NewNSCollectionLayoutItemWithLayoutSizeSupplementaryItems(layoutSize INSCollectionLayoutSize, supplementaryItems []NSCollectionLayoutSupplementaryItem) NSCollectionLayoutItem {
 	rv := objc.Send[objc.ID](objc.ID(getNSCollectionLayoutItemClass().class), objc.Sel("itemWithLayoutSize:supplementaryItems:"), layoutSize, objectivec.IObjectSliceToNSArray(supplementaryItems))
 	return NSCollectionLayoutItemFromID(rv)
+}
+
+// Deprecated: Use [NewNSCollectionLayoutItemWithLayoutSizeSupplementaryItems] instead.
+//
+//go:fix inline
+func NewCollectionLayoutItemWithLayoutSizeSupplementaryItems(layoutSize INSCollectionLayoutSize, supplementaryItems []NSCollectionLayoutSupplementaryItem) NSCollectionLayoutItem {
+	return NewNSCollectionLayoutItemWithLayoutSizeSupplementaryItems(layoutSize, supplementaryItems)
 }
 
 // The item’s size expressed in width and height dimensions.

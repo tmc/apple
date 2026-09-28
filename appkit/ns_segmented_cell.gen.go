@@ -273,6 +273,13 @@ func NewNSSegmentedCell() NSSegmentedCell {
 	return rv
 }
 
+// Deprecated: Use [NewNSSegmentedCell] instead.
+//
+//go:fix inline
+func NewSegmentedCell() NSSegmentedCell {
+	return NewNSSegmentedCell()
+}
+
 // Returns an [NSCell] object initialized with the specified image and set to
 // have the cell’s default menu.
 //
@@ -289,10 +296,17 @@ func NewNSSegmentedCell() NSSegmentedCell {
 // subclassing. See [NSCell] for the complete list.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSCell/init(imageCell:)
-func NewSegmentedCellImageCell(image INSImage) NSSegmentedCell {
+func NewNSSegmentedCellImageCell(image INSImage) NSSegmentedCell {
 	instance := getNSSegmentedCellClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initImageCell:"), image)
 	return NSSegmentedCellFromID(rv)
+}
+
+// Deprecated: Use [NewNSSegmentedCellImageCell] instead.
+//
+//go:fix inline
+func NewSegmentedCellImageCell(image INSImage) NSSegmentedCell {
+	return NewNSSegmentedCellImageCell(image)
 }
 
 // Returns an NSCell object initialized with the specified string and set to
@@ -314,17 +328,31 @@ func NewSegmentedCellImageCell(image INSImage) NSSegmentedCell {
 // subclassing. See [NSCell] for the complete list.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSCell/init(textCell:)
-func NewSegmentedCellTextCell(string_ string) NSSegmentedCell {
+func NewNSSegmentedCellTextCell(string_ string) NSSegmentedCell {
 	instance := getNSSegmentedCellClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initTextCell:"), objc.String(string_))
 	return NSSegmentedCellFromID(rv)
 }
 
+// Deprecated: Use [NewNSSegmentedCellTextCell] instead.
+//
+//go:fix inline
+func NewSegmentedCellTextCell(string_ string) NSSegmentedCell {
+	return NewNSSegmentedCellTextCell(string_)
+}
+
 // See: https://developer.apple.com/documentation/AppKit/NSCell/init(coder:)
-func NewSegmentedCellWithCoder(coder foundation.INSCoder) NSSegmentedCell {
+func NewNSSegmentedCellWithCoder(coder foundation.INSCoder) NSSegmentedCell {
 	instance := getNSSegmentedCellClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSSegmentedCellFromID(rv)
+}
+
+// Deprecated: Use [NewNSSegmentedCellWithCoder] instead.
+//
+//go:fix inline
+func NewSegmentedCellWithCoder(coder foundation.INSCoder) NSSegmentedCell {
+	return NewNSSegmentedCellWithCoder(coder)
 }
 
 // Sets the selection state of the specified segment.

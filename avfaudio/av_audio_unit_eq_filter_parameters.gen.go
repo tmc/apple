@@ -131,6 +131,13 @@ func NewAVAudioUnitEQFilterParameters() AVAudioUnitEQFilterParameters {
 	return rv
 }
 
+// Deprecated: Use [NewAVAudioUnitEQFilterParameters] instead.
+//
+//go:fix inline
+func NewAudioUnitEQFilterParameters() AVAudioUnitEQFilterParameters {
+	return NewAVAudioUnitEQFilterParameters()
+}
+
 // The bandwidth of the equalizer filter, in octaves.
 //
 // # Discussion

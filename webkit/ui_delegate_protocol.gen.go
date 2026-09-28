@@ -378,9 +378,9 @@ func (o WKUIDelegateObject) WebViewCommitPreviewingViewController(webView IWKWeb
 // See: https://developer.apple.com/documentation/WebKit/WKUIDelegate/webView(_:previewingViewControllerForElement:defaultActions:)
 //
 // [previewActionItems]: https://developer.apple.com/documentation/UIKit/UIViewController/previewActionItems
-func (o WKUIDelegateObject) WebViewPreviewingViewControllerForElementDefaultActions(webView IWKWebView, elementInfo *uintptr, previewActions []objectivec.IObject) objectivec.IObject {
+func (o WKUIDelegateObject) WebViewPreviewingViewControllerForElementDefaultActions(webView IWKWebView, elementInfo *uintptr, previewActions []objectivec.IObject) objc.ID {
 	rv := objc.Send[objc.ID](o.ID, objc.Sel("webView:previewingViewControllerForElement:defaultActions:"), webView, elementInfo, objectivec.IObjectSliceToNSArray(previewActions))
-	return objectivec.Object{ID: rv}
+	return rv
 }
 
 // Determines whether the given element should show a preview.
@@ -425,9 +425,12 @@ type WKUIDelegateConfig struct {
 
 // NewWKUIDelegate creates an Objective-C object implementing the [WKUIDelegate] protocol.
 //
-// Each call registers a unique Objective-C class containing only the methods
-// set in config. This means [NSObject.RespondsToSelector] works correctly
-// for optional delegate methods — only non-nil callbacks are registered.
+// The object implements only the methods set in config, so
+// [NSObject.RespondsToSelector] reports optional delegate methods
+// accurately. Objects with the same set of methods share one Objective-C
+// class, registered on first use, so creating many of them costs no
+// class or callback registration. The caller owns the returned object;
+// config is dropped when it deallocates.
 //
 // The returned [WKUIDelegateObject] satisfies the [WKUIDelegate] interface
 // and can be passed directly to SetDelegate and similar methods.
@@ -436,74 +439,70 @@ type WKUIDelegateConfig struct {
 //
 // [Apple Documentation]: https://developer.apple.com/documentation/webkit/wkuidelegate
 func NewWKUIDelegate(config WKUIDelegateConfig) WKUIDelegateObject {
-	n := delegateClassCounter.Add(1)
-	className := fmt.Sprintf("GoWKUIDelegate_%d", n)
-
-	var methods []objc.MethodDef
-
-	if config.WebViewCreateWebViewWithConfigurationForNavigationActionWindowFeatures != nil {
-		fn := config.WebViewCreateWebViewWithConfigurationForNavigationActionWindowFeatures
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("webView:createWebViewWithConfiguration:forNavigationAction:windowFeatures:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, webViewID objc.ID, configurationID objc.ID, navigationActionID objc.ID, windowFeaturesID objc.ID) objc.ID {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("WKUIDelegate", "webView:createWebViewWithConfiguration:forNavigationAction:windowFeatures:")
-					}
-				}()
-				webView := WKWebViewFromID(webViewID)
-				configuration := WKWebViewConfigurationFromID(configurationID)
-				navigationAction := WKNavigationActionFromID(navigationActionID)
-				windowFeatures := WKWindowFeaturesFromID(windowFeaturesID)
-				_delegateResult := fn(webView, configuration, navigationAction, windowFeatures).GetID()
-				_delegateDone = true
-				return _delegateResult
-			},
-		})
-	}
-
-	if config.WebViewDidClose != nil {
-		fn := config.WebViewDidClose
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("webViewDidClose:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, webViewID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("WKUIDelegate", "webViewDidClose:")
-					}
-				}()
-				webView := WKWebViewFromID(webViewID)
-				fn(webView)
-				_delegateDone = true
-			},
-		})
-	}
-
-	nsObjectClass := objc.GetClass("NSObject")
-	proto := objc.GetProtocol("WKUIDelegate")
-
-	var protocols []*objc.Protocol
-	if proto != nil {
-		protocols = append(protocols, proto)
-	}
-
-	cls, err := objc.RegisterClass(className, nsObjectClass, protocols, nil, methods)
+	instance, err := delegateClassWKUIDelegate.New(&config, []bool{
+		config.WebViewCreateWebViewWithConfigurationForNavigationActionWindowFeatures != nil,
+		config.WebViewDidClose != nil,
+	})
 	if err != nil {
-		panic(fmt.Sprintf("NewWKUIDelegate: RegisterClass %s: %v", className, err))
+		panic(fmt.Sprintf("NewWKUIDelegate: %v", err))
 	}
-
-	instance := objc.ID(cls).Send(objc.RegisterName("alloc")).Send(objc.RegisterName("init"))
 	return WKUIDelegateObjectFromID(instance)
 }
+
+// delegateClassWKUIDelegate holds the Objective-C classes behind
+// [NewWKUIDelegate]. Its methods are shared by every object and find the
+// object's [WKUIDelegateConfig] with [objc.DelegateConfig].
+var delegateClassWKUIDelegate = objc.NewDelegateClass("WKUIDelegate",
+	objc.DelegateMethod{
+		Selector: "webView:createWebViewWithConfiguration:forNavigationAction:windowFeatures:",
+		Fn: func(self objc.ID, _cmd objc.SEL, webViewID objc.ID, configurationID objc.ID, navigationActionID objc.ID, windowFeaturesID objc.ID) (_delegateResult objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*WKUIDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.WebViewCreateWebViewWithConfigurationForNavigationActionWindowFeatures == nil {
+				return
+			}
+			fn := _delegateConfig.WebViewCreateWebViewWithConfigurationForNavigationActionWindowFeatures
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("WKUIDelegate", "webView:createWebViewWithConfiguration:forNavigationAction:windowFeatures:")
+				}
+			}()
+			webView := WKWebViewFromID(webViewID)
+			configuration := WKWebViewConfigurationFromID(configurationID)
+			navigationAction := WKNavigationActionFromID(navigationActionID)
+			windowFeatures := WKWindowFeaturesFromID(windowFeaturesID)
+			_delegateResult = fn(webView, configuration, navigationAction, windowFeatures).GetID()
+			_delegateDone = true
+			return _delegateResult
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "webViewDidClose:",
+		Fn: func(self objc.ID, _cmd objc.SEL, webViewID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*WKUIDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.WebViewDidClose == nil {
+				return
+			}
+			fn := _delegateConfig.WebViewDidClose
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("WKUIDelegate", "webViewDidClose:")
+				}
+			}()
+			webView := WKWebViewFromID(webViewID)
+			fn(webView)
+			_delegateDone = true
+		},
+	},
+)

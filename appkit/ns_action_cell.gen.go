@@ -125,6 +125,13 @@ func NewNSActionCell() NSActionCell {
 	return rv
 }
 
+// Deprecated: Use [NewNSActionCell] instead.
+//
+//go:fix inline
+func NewActionCell() NSActionCell {
+	return NewNSActionCell()
+}
+
 // Returns an [NSCell] object initialized with the specified image and set to
 // have the cell’s default menu.
 //
@@ -141,10 +148,17 @@ func NewNSActionCell() NSActionCell {
 // subclassing. See [NSCell] for the complete list.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSCell/init(imageCell:)
-func NewActionCellImageCell(image INSImage) NSActionCell {
+func NewNSActionCellImageCell(image INSImage) NSActionCell {
 	instance := getNSActionCellClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initImageCell:"), image)
 	return NSActionCellFromID(rv)
+}
+
+// Deprecated: Use [NewNSActionCellImageCell] instead.
+//
+//go:fix inline
+func NewActionCellImageCell(image INSImage) NSActionCell {
+	return NewNSActionCellImageCell(image)
 }
 
 // Returns an NSCell object initialized with the specified string and set to
@@ -166,15 +180,29 @@ func NewActionCellImageCell(image INSImage) NSActionCell {
 // subclassing. See [NSCell] for the complete list.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSCell/init(textCell:)
-func NewActionCellTextCell(string_ string) NSActionCell {
+func NewNSActionCellTextCell(string_ string) NSActionCell {
 	instance := getNSActionCellClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initTextCell:"), objc.String(string_))
 	return NSActionCellFromID(rv)
 }
 
+// Deprecated: Use [NewNSActionCellTextCell] instead.
+//
+//go:fix inline
+func NewActionCellTextCell(string_ string) NSActionCell {
+	return NewNSActionCellTextCell(string_)
+}
+
 // See: https://developer.apple.com/documentation/AppKit/NSCell/init(coder:)
-func NewActionCellWithCoder(coder foundation.INSCoder) NSActionCell {
+func NewNSActionCellWithCoder(coder foundation.INSCoder) NSActionCell {
 	instance := getNSActionCellClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSActionCellFromID(rv)
+}
+
+// Deprecated: Use [NewNSActionCellWithCoder] instead.
+//
+//go:fix inline
+func NewActionCellWithCoder(coder foundation.INSCoder) NSActionCell {
+	return NewNSActionCellWithCoder(coder)
 }

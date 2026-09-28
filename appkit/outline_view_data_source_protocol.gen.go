@@ -193,6 +193,31 @@ func (o NSOutlineViewDataSourceObject) OutlineViewItemForPersistentObject(outlin
 	return objectivec.Object{ID: rv}
 }
 
+// Returns an array of filenames for the created files that the receiver
+// promises to create.
+//
+// outlineView: The outline view that sent the message.
+//
+// dropDestination: The drop location where the files are created.
+//
+// items: The items being dragged.
+//
+// # Return Value
+//
+// An array of filenames (not full paths) for the created files that the
+// receiver promises to create.
+//
+// # Discussion
+//
+// For more information on file promise dragging, see documentation on the
+// [NSDraggingSource] protocol and [NamesOfPromisedFilesDroppedAtDestination].
+//
+// See: https://developer.apple.com/documentation/AppKit/NSOutlineViewDataSource/outlineView(_:namesOfPromisedFilesDroppedAtDestination:forDraggedItems:)
+func (o NSOutlineViewDataSourceObject) OutlineViewNamesOfPromisedFilesDroppedAtDestinationForDraggedItems(outlineView INSOutlineView, dropDestination foundation.NSURL, items foundation.INSArray) []string {
+	rv := objc.Send[[]objc.ID](o.ID, objc.Sel("outlineView:namesOfPromisedFilesDroppedAtDestination:forDraggedItems:"), outlineView, dropDestination, items)
+	return objc.ConvertSliceToStrings(rv)
+}
+
 // Returns the number of child items encompassed by a given item.
 //
 // outlineView: The outline view that sent the message.
@@ -248,12 +273,10 @@ func (o NSOutlineViewDataSourceObject) OutlineViewObjectValueForTableColumnByIte
 //
 // # Discussion
 //
-// If this method is implemented, then [outlineView(_:writeItems:to:)] is not
-// called.
+// If this method is implemented, then [OutlineViewWriteItemsToPasteboard] is
+// not called.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSOutlineViewDataSource/outlineView(_:pasteboardWriterForItem:)
-//
-// [outlineView(_:writeItems:to:)]: https://developer.apple.com/documentation/AppKit/NSOutlineViewDataSource/outlineView(_:writeItems:to:)
 func (o NSOutlineViewDataSourceObject) OutlineViewPasteboardWriterForItem(outlineView INSOutlineView, item objectivec.IObject) NSPasteboardWriting {
 	rv := objc.Send[objc.ID](o.ID, objc.Sel("outlineView:pasteboardWriterForItem:"), outlineView, item)
 	return NSPasteboardWritingObjectFromID(rv)
@@ -377,5 +400,33 @@ func (o NSOutlineViewDataSourceObject) OutlineViewUpdateDraggingItemsForDrag(out
 // See: https://developer.apple.com/documentation/AppKit/NSOutlineViewDataSource/outlineView(_:validateDrop:proposedItem:proposedChildIndex:)
 func (o NSOutlineViewDataSourceObject) OutlineViewValidateDropProposedItemProposedChildIndex(outlineView INSOutlineView, info NSDraggingInfo, item objectivec.IObject, index int) NSDragOperation {
 	rv := objc.Send[NSDragOperation](o.ID, objc.Sel("outlineView:validateDrop:proposedItem:proposedChildIndex:"), outlineView, info, item, index)
+	return rv
+}
+
+// Returns a Boolean value that indicates whether a drag operation is allowed.
+//
+// outlineView: The outline view that invoked the method.
+//
+// items: An array of the items participating in the drag.
+//
+// pasteboard: The pasteboard to which to write the drag data.
+//
+// # Return Value
+//
+// true if the drag operation is allowed, otherwise false.
+//
+// # Discussion
+//
+// Invoked by `outlineView` after it has been determined that a drag should
+// begin, but before the drag has been started.
+//
+// To refuse the drag, return false. To start a drag, return true and place
+// the drag data onto the `pboard` (data, owner, and so on). The drag image
+// and other drag-related information will be set up and provided by the
+// outline view once this call returns with true.
+//
+// See: https://developer.apple.com/documentation/AppKit/NSOutlineViewDataSource/outlineView(_:writeItems:to:)
+func (o NSOutlineViewDataSourceObject) OutlineViewWriteItemsToPasteboard(outlineView INSOutlineView, items foundation.INSArray, pasteboard INSPasteboard) bool {
+	rv := objc.Send[bool](o.ID, objc.Sel("outlineView:writeItems:toPasteboard:"), outlineView, items, pasteboard)
 	return rv
 }

@@ -123,6 +123,13 @@ func NewMPSGraphFFTDescriptor() MPSGraphFFTDescriptor {
 	return rv
 }
 
+// Deprecated: Use [NewMPSGraphFFTDescriptor] instead.
+//
+//go:fix inline
+func NewGraphFFTDescriptor() MPSGraphFFTDescriptor {
+	return NewMPSGraphFFTDescriptor()
+}
+
 // Creates a fast Fourier transform descriptor with default parameter values.
 //
 // See: https://developer.apple.com/documentation/MetalPerformanceShadersGraph/MPSGraphFFTDescriptor/descriptor

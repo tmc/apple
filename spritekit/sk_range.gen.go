@@ -129,6 +129,13 @@ func NewSKRange() SKRange {
 	return rv
 }
 
+// Deprecated: Use [NewSKRange] instead.
+//
+//go:fix inline
+func NewRange() SKRange {
+	return NewSKRange()
+}
+
 // Creates and initializes a new range object that specifies a constant value.
 //
 // value: A constant.
@@ -139,9 +146,16 @@ func NewSKRange() SKRange {
 // equal to `value`.
 //
 // See: https://developer.apple.com/documentation/SpriteKit/SKRange/init(constantValue:)
-func NewRangeWithConstantValue(value float64) SKRange {
+func NewSKRangeWithConstantValue(value float64) SKRange {
 	rv := objc.Send[objc.ID](objc.ID(getSKRangeClass().class), objc.Sel("rangeWithConstantValue:"), value)
 	return SKRangeFromID(rv)
+}
+
+// Deprecated: Use [NewSKRangeWithConstantValue] instead.
+//
+//go:fix inline
+func NewRangeWithConstantValue(value float64) SKRange {
+	return NewSKRangeWithConstantValue(value)
 }
 
 // Creates and initializes a new range object that specifies only a minimum
@@ -155,9 +169,16 @@ func NewRangeWithConstantValue(value float64) SKRange {
 // maximum value is `+Inf`.
 //
 // See: https://developer.apple.com/documentation/SpriteKit/SKRange/init(lowerLimit:)
-func NewRangeWithLowerLimit(lower float64) SKRange {
+func NewSKRangeWithLowerLimit(lower float64) SKRange {
 	rv := objc.Send[objc.ID](objc.ID(getSKRangeClass().class), objc.Sel("rangeWithLowerLimit:"), lower)
 	return SKRangeFromID(rv)
+}
+
+// Deprecated: Use [NewSKRangeWithLowerLimit] instead.
+//
+//go:fix inline
+func NewRangeWithLowerLimit(lower float64) SKRange {
+	return NewSKRangeWithLowerLimit(lower)
 }
 
 // Initializes a new range object.
@@ -171,10 +192,17 @@ func NewRangeWithLowerLimit(lower float64) SKRange {
 // A newly initialized range object.
 //
 // See: https://developer.apple.com/documentation/SpriteKit/SKRange/init(lowerLimit:upperLimit:)
-func NewRangeWithLowerLimitUpperLimit(lower float64, upper float64) SKRange {
+func NewSKRangeWithLowerLimitUpperLimit(lower float64, upper float64) SKRange {
 	instance := getSKRangeClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithLowerLimit:upperLimit:"), lower, upper)
 	return SKRangeFromID(rv)
+}
+
+// Deprecated: Use [NewSKRangeWithLowerLimitUpperLimit] instead.
+//
+//go:fix inline
+func NewRangeWithLowerLimitUpperLimit(lower float64, upper float64) SKRange {
+	return NewSKRangeWithLowerLimitUpperLimit(lower, upper)
 }
 
 // Creates and initializes a new range object that specifies only a maximum
@@ -188,9 +216,16 @@ func NewRangeWithLowerLimitUpperLimit(lower float64, upper float64) SKRange {
 // maximum value is `upper`.
 //
 // See: https://developer.apple.com/documentation/SpriteKit/SKRange/init(upperLimit:)
-func NewRangeWithUpperLimit(upper float64) SKRange {
+func NewSKRangeWithUpperLimit(upper float64) SKRange {
 	rv := objc.Send[objc.ID](objc.ID(getSKRangeClass().class), objc.Sel("rangeWithUpperLimit:"), upper)
 	return SKRangeFromID(rv)
+}
+
+// Deprecated: Use [NewSKRangeWithUpperLimit] instead.
+//
+//go:fix inline
+func NewRangeWithUpperLimit(upper float64) SKRange {
+	return NewSKRangeWithUpperLimit(upper)
 }
 
 // Creates and initializes a new range object using a value and a maximum
@@ -206,9 +241,16 @@ func NewRangeWithUpperLimit(upper float64) SKRange {
 // and whose maximum value is `value+variance`.
 //
 // See: https://developer.apple.com/documentation/SpriteKit/SKRange/init(value:variance:)
-func NewRangeWithValueVariance(value float64, variance float64) SKRange {
+func NewSKRangeWithValueVariance(value float64, variance float64) SKRange {
 	rv := objc.Send[objc.ID](objc.ID(getSKRangeClass().class), objc.Sel("rangeWithValue:variance:"), value, variance)
 	return SKRangeFromID(rv)
+}
+
+// Deprecated: Use [NewSKRangeWithValueVariance] instead.
+//
+//go:fix inline
+func NewRangeWithValueVariance(value float64, variance float64) SKRange {
+	return NewSKRangeWithValueVariance(value, variance)
 }
 
 // Initializes a new range object.

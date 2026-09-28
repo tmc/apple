@@ -8,6 +8,7 @@ import (
 
 	"github.com/tmc/apple/corefoundation"
 	"github.com/tmc/apple/coregraphics"
+	"github.com/tmc/apple/coreservices"
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
@@ -573,6 +574,13 @@ func NewNSImage() NSImage {
 	return rv
 }
 
+// Deprecated: Use [NewNSImage] instead.
+//
+//go:fix inline
+func NewImage() NSImage {
+	return NewNSImage()
+}
+
 // Initializes and returns an image object using the specified file.
 //
 // fileName: A full or relative path name specifying the file with the desired image
@@ -613,10 +621,17 @@ func NewNSImage() NSImage {
 // See: https://developer.apple.com/documentation/AppKit/NSImage/init(byReferencingFile:)
 //
 // [setDataRetained:]: https://developer.apple.com/documentation/AppKit/NSImage/setDataRetained:
-func NewImageByReferencingFile(fileName string) NSImage {
+func NewNSImageByReferencingFile(fileName string) NSImage {
 	instance := getNSImageClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initByReferencingFile:"), objc.String(fileName))
 	return NSImageFromID(rv)
+}
+
+// Deprecated: Use [NewNSImageByReferencingFile] instead.
+//
+//go:fix inline
+func NewImageByReferencingFile(fileName string) NSImage {
+	return NewNSImageByReferencingFile(fileName)
 }
 
 // Initializes and returns an image object using the specified URL.
@@ -651,10 +666,17 @@ func NewImageByReferencingFile(fileName string) NSImage {
 // See: https://developer.apple.com/documentation/AppKit/NSImage/init(byReferencing:)
 //
 // [setDataRetained:]: https://developer.apple.com/documentation/AppKit/NSImage/setDataRetained:
-func NewImageByReferencingURL(url foundation.NSURL) NSImage {
+func NewNSImageByReferencingURL(url foundation.NSURL) NSImage {
 	instance := getNSImageClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initByReferencingURL:"), url)
 	return NSImageFromID(rv)
+}
+
+// Deprecated: Use [NewNSImageByReferencingURL] instead.
+//
+//go:fix inline
+func NewImageByReferencingURL(url foundation.NSURL) NSImage {
+	return NewNSImageByReferencingURL(url)
 }
 
 // Returns the image object associated with the specified name.
@@ -714,9 +736,16 @@ func NewImageByReferencingURL(url foundation.NSURL) NSImage {
 // [Accessing a Bundle’s Contents]: https://developer.apple.com/library/archive/documentation/CoreFoundation/Conceptual/CFBundles/AccessingaBundlesContents/AccessingaBundlesContents.html#//apple_ref/doc/uid/10000123i-CH104
 // [Bundle Programming Guide]: https://developer.apple.com/library/archive/documentation/CoreFoundation/Conceptual/CFBundles/Introduction/Introduction.html#//apple_ref/doc/uid/10000123i
 // [applicationIconName]: https://developer.apple.com/documentation/AppKit/NSImage/applicationIconName
-func NewImageNamed(name NSImageName) NSImage {
+func NewNSImageNamed(name NSImageName) NSImage {
 	rv := objc.Send[objc.ID](objc.ID(getNSImageClass().class), objc.Sel("imageNamed:"), objc.String(string(name)))
 	return NSImageFromID(rv)
+}
+
+// Deprecated: Use [NewNSImageNamed] instead.
+//
+//go:fix inline
+func NewImageNamed(name NSImageName) NSImage {
+	return NewNSImageNamed(name)
 }
 
 // Creates a new image using the contents of the provided image.
@@ -737,19 +766,33 @@ func NewImageNamed(name NSImageName) NSImage {
 //
 // [NSZeroSize]: https://developer.apple.com/documentation/Foundation/NSZeroSize
 // [zero]: https://developer.apple.com/documentation/CoreFoundation/CGSize/zero
-func NewImageWithCGImageSize(cgImage coregraphics.CGImageRef, size corefoundation.CGSize) NSImage {
+func NewNSImageWithCGImageSize(cgImage coregraphics.CGImageRef, size corefoundation.CGSize) NSImage {
 	instance := getNSImageClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCGImage:size:"), cgImage, size)
 	return NSImageFromID(rv)
 }
 
+// Deprecated: Use [NewNSImageWithCGImageSize] instead.
+//
+//go:fix inline
+func NewImageWithCGImageSize(cgImage coregraphics.CGImageRef, size corefoundation.CGSize) NSImage {
+	return NewNSImageWithCGImageSize(cgImage, size)
+}
+
 // Initializes and returns an image object from data in an unarchiver.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSImage/init(coder:)
-func NewImageWithCoder(coder foundation.INSCoder) NSImage {
+func NewNSImageWithCoder(coder foundation.INSCoder) NSImage {
 	instance := getNSImageClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSImageFromID(rv)
+}
+
+// Deprecated: Use [NewNSImageWithCoder] instead.
+//
+//go:fix inline
+func NewImageWithCoder(coder foundation.INSCoder) NSImage {
+	return NewNSImageWithCoder(coder)
 }
 
 // Initializes and returns an image object with the contents of the specified
@@ -774,10 +817,17 @@ func NewImageWithCoder(coder foundation.INSCoder) NSImage {
 // that handles that data type from among those registered with [NSImage].
 //
 // See: https://developer.apple.com/documentation/AppKit/NSImage/init(contentsOfFile:)
-func NewImageWithContentsOfFile(fileName string) NSImage {
+func NewNSImageWithContentsOfFile(fileName string) NSImage {
 	instance := getNSImageClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithContentsOfFile:"), objc.String(fileName))
 	return NSImageFromID(rv)
+}
+
+// Deprecated: Use [NewNSImageWithContentsOfFile] instead.
+//
+//go:fix inline
+func NewImageWithContentsOfFile(fileName string) NSImage {
+	return NewNSImageWithContentsOfFile(fileName)
 }
 
 // Initializes and returns an image object with the contents of the specified
@@ -791,10 +841,17 @@ func NewImageWithContentsOfFile(fileName string) NSImage {
 // image representation from the contents of the specified URL.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSImage/init(contentsOf:)
-func NewImageWithContentsOfURL(url foundation.NSURL) NSImage {
+func NewNSImageWithContentsOfURL(url foundation.NSURL) NSImage {
 	instance := getNSImageClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithContentsOfURL:"), url)
 	return NSImageFromID(rv)
+}
+
+// Deprecated: Use [NewNSImageWithContentsOfURL] instead.
+//
+//go:fix inline
+func NewImageWithContentsOfURL(url foundation.NSURL) NSImage {
+	return NewNSImageWithContentsOfURL(url)
 }
 
 // Initializes and returns an image object using the provided image data.
@@ -816,10 +873,17 @@ func NewImageWithContentsOfURL(url foundation.NSURL) NSImage {
 // most appropriate for the type of data you provided.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSImage/init(data:)
-func NewImageWithData(data foundation.NSData) NSImage {
+func NewNSImageWithData(data foundation.NSData) NSImage {
 	instance := getNSImageClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithData:"), data)
 	return NSImageFromID(rv)
+}
+
+// Deprecated: Use [NewNSImageWithData] instead.
+//
+//go:fix inline
+func NewImageWithData(data foundation.NSData) NSImage {
+	return NewNSImageWithData(data)
 }
 
 // Initializes and returns an image object using the provided image data and
@@ -835,10 +899,46 @@ func NewImageWithData(data foundation.NSData) NSImage {
 // image representation from the contents of the specified data object.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSImage/init(dataIgnoringOrientation:)
-func NewImageWithDataIgnoringOrientation(data foundation.NSData) NSImage {
+func NewNSImageWithDataIgnoringOrientation(data foundation.NSData) NSImage {
 	instance := getNSImageClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDataIgnoringOrientation:"), data)
 	return NSImageFromID(rv)
+}
+
+// Deprecated: Use [NewNSImageWithDataIgnoringOrientation] instead.
+//
+//go:fix inline
+func NewImageWithDataIgnoringOrientation(data foundation.NSData) NSImage {
+	return NewNSImageWithDataIgnoringOrientation(data)
+}
+
+// Initializes the image object with a Carbon-style icon resource.
+//
+// iconRef: A reference to a Carbon icon resource.
+//
+// # Return Value
+//
+// An initialized [NSImage] object.
+//
+// # Discussion
+//
+// Creates one or more bitmap image representations, one for each size icon
+// contained in the [IconRef] data structure. This initialization method
+// automatically retains the data in the `iconRef` parameter and loads the
+// bitmaps from that data file lazily.
+//
+// See: https://developer.apple.com/documentation/AppKit/NSImage/init(iconRef:)
+func NewNSImageWithIconRef(iconRef coreservices.IconRef) NSImage {
+	instance := getNSImageClass().Alloc()
+	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithIconRef:"), iconRef)
+	return NSImageFromID(rv)
+}
+
+// Deprecated: Use [NewNSImageWithIconRef] instead.
+//
+//go:fix inline
+func NewImageWithIconRef(iconRef coreservices.IconRef) NSImage {
+	return NewNSImageWithIconRef(iconRef)
 }
 
 // Initializes and returns an image object with data from the specified
@@ -870,10 +970,17 @@ func NewImageWithDataIgnoringOrientation(data foundation.NSData) NSImage {
 // See: https://developer.apple.com/documentation/AppKit/NSImage/init(pasteboard:)
 //
 // [imageUnfilteredFileTypes()]: https://developer.apple.com/documentation/AppKit/NSImageRep/imageUnfilteredFileTypes()
-func NewImageWithPasteboard(pasteboard INSPasteboard) NSImage {
+func NewNSImageWithPasteboard(pasteboard INSPasteboard) NSImage {
 	instance := getNSImageClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithPasteboard:"), pasteboard)
 	return NSImageFromID(rv)
+}
+
+// Deprecated: Use [NewNSImageWithPasteboard] instead.
+//
+//go:fix inline
+func NewImageWithPasteboard(pasteboard INSPasteboard) NSImage {
+	return NewNSImageWithPasteboard(pasteboard)
 }
 
 // Initializes an instance with a property list object and a type string.
@@ -902,10 +1009,17 @@ func NewImageWithPasteboard(pasteboard INSPasteboard) NSImage {
 // See: https://developer.apple.com/documentation/AppKit/NSPasteboardReading/init(pasteboardPropertyList:ofType:)
 //
 // [init(coder:)]: https://developer.apple.com/documentation/Foundation/NSCoding/init(coder:)
-func NewImageWithPasteboardPropertyListOfType(propertyList objectivec.IObject, type_ NSPasteboardType) NSImage {
+func NewNSImageWithPasteboardPropertyListOfType(propertyList objectivec.IObject, type_ NSPasteboardType) NSImage {
 	instance := getNSImageClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithPasteboardPropertyList:ofType:"), propertyList, objc.String(string(type_)))
 	return NSImageFromID(rv)
+}
+
+// Deprecated: Use [NewNSImageWithPasteboardPropertyListOfType] instead.
+//
+//go:fix inline
+func NewImageWithPasteboardPropertyListOfType(propertyList objectivec.IObject, type_ NSPasteboardType) NSImage {
+	return NewNSImageWithPasteboardPropertyListOfType(propertyList, type_)
 }
 
 // Initializes and returns an image object with the specified dimensions.
@@ -929,10 +1043,17 @@ func NewImageWithPasteboardPropertyListOfType(propertyList objectivec.IObject, t
 // image representation that you created.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSImage/init(size:)
-func NewImageWithSize(size corefoundation.CGSize) NSImage {
+func NewNSImageWithSize(size corefoundation.CGSize) NSImage {
 	instance := getNSImageClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithSize:"), size)
 	return NSImageFromID(rv)
+}
+
+// Deprecated: Use [NewNSImageWithSize] instead.
+//
+//go:fix inline
+func NewImageWithSize(size corefoundation.CGSize) NSImage {
+	return NewNSImageWithSize(size)
 }
 
 // Creates a symbol image with the specified symbol name and variable value.
@@ -949,9 +1070,16 @@ func NewImageWithSize(size corefoundation.CGSize) NSImage {
 // The `value` parameter is valid for symbols that support variable rendering.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSImage/init(symbolName:bundle:variableValue:)
-func NewImageWithSymbolNameBundleVariableValue(name string, bundle foundation.NSBundle, value float64) NSImage {
+func NewNSImageWithSymbolNameBundleVariableValue(name string, bundle foundation.NSBundle, value float64) NSImage {
 	rv := objc.Send[objc.ID](objc.ID(getNSImageClass().class), objc.Sel("imageWithSymbolName:bundle:variableValue:"), objc.String(name), bundle, value)
 	return NSImageFromID(rv)
+}
+
+// Deprecated: Use [NewNSImageWithSymbolNameBundleVariableValue] instead.
+//
+//go:fix inline
+func NewImageWithSymbolNameBundleVariableValue(name string, bundle foundation.NSBundle, value float64) NSImage {
+	return NewNSImageWithSymbolNameBundleVariableValue(name, bundle, value)
 }
 
 // Creates a symbol image with the symbol name and variable value you specify.
@@ -966,9 +1094,16 @@ func NewImageWithSymbolNameBundleVariableValue(name string, bundle foundation.NS
 // The `value` parameter is valid for symbols that support variable rendering.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSImage/init(symbolName:variableValue:)
-func NewImageWithSymbolNameVariableValue(name string, value float64) NSImage {
+func NewNSImageWithSymbolNameVariableValue(name string, value float64) NSImage {
 	rv := objc.Send[objc.ID](objc.ID(getNSImageClass().class), objc.Sel("imageWithSymbolName:variableValue:"), objc.String(name), value)
 	return NSImageFromID(rv)
+}
+
+// Deprecated: Use [NewNSImageWithSymbolNameVariableValue] instead.
+//
+//go:fix inline
+func NewImageWithSymbolNameVariableValue(name string, value float64) NSImage {
+	return NewNSImageWithSymbolNameVariableValue(name, value)
 }
 
 // Creates a symbol image with the system symbol name and accessibility
@@ -991,9 +1126,16 @@ func NewImageWithSymbolNameVariableValue(name string, value float64) NSImage {
 // See: https://developer.apple.com/documentation/AppKit/NSImage/init(systemSymbolName:accessibilityDescription:)
 //
 // [Apple Design Resources]: https://developer.apple.com/design/resources/
-func NewImageWithSystemSymbolNameAccessibilityDescription(name string, description string) NSImage {
+func NewNSImageWithSystemSymbolNameAccessibilityDescription(name string, description string) NSImage {
 	rv := objc.Send[objc.ID](objc.ID(getNSImageClass().class), objc.Sel("imageWithSystemSymbolName:accessibilityDescription:"), objc.String(name), objc.String(description))
 	return NSImageFromID(rv)
+}
+
+// Deprecated: Use [NewNSImageWithSystemSymbolNameAccessibilityDescription] instead.
+//
+//go:fix inline
+func NewImageWithSystemSymbolNameAccessibilityDescription(name string, description string) NSImage {
+	return NewNSImageWithSystemSymbolNameAccessibilityDescription(name, description)
 }
 
 // Creates a symbol image with the system symbol name and variable value you
@@ -1016,9 +1158,16 @@ func NewImageWithSystemSymbolNameAccessibilityDescription(name string, descripti
 // See: https://developer.apple.com/documentation/AppKit/NSImage/init(systemSymbolName:variableValue:accessibilityDescription:)
 //
 // [Apple Design Resources]: https://developer.apple.com/design/resources/
-func NewImageWithSystemSymbolNameVariableValueAccessibilityDescription(name string, value float64, description string) NSImage {
+func NewNSImageWithSystemSymbolNameVariableValueAccessibilityDescription(name string, value float64, description string) NSImage {
 	rv := objc.Send[objc.ID](objc.ID(getNSImageClass().class), objc.Sel("imageWithSystemSymbolName:variableValue:accessibilityDescription:"), objc.String(name), value, objc.String(description))
 	return NSImageFromID(rv)
+}
+
+// Deprecated: Use [NewNSImageWithSystemSymbolNameVariableValueAccessibilityDescription] instead.
+//
+//go:fix inline
+func NewImageWithSystemSymbolNameVariableValueAccessibilityDescription(name string, value float64, description string) NSImage {
+	return NewNSImageWithSystemSymbolNameVariableValueAccessibilityDescription(name, value, description)
 }
 
 // Registers the image object under the specified name.

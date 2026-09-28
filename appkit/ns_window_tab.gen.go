@@ -151,6 +151,13 @@ func NewNSWindowTab() NSWindowTab {
 	return rv
 }
 
+// Deprecated: Use [NewNSWindowTab] instead.
+//
+//go:fix inline
+func NewWindowTab() NSWindowTab {
+	return NewNSWindowTab()
+}
+
 // The title for the window tab.
 //
 // # Discussion

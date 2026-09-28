@@ -125,7 +125,7 @@ type IMTKMesh interface {
 	// The number of vertices in the vertex buffers.
 	VertexCount() uint
 	// A Model I/O vertex descriptor specifying the data layout in the vertex buffers.
-	VertexDescriptor() objectivec.IObject
+	VertexDescriptor() objc.ID
 
 	// Topic: Identifying Properties
 
@@ -151,6 +151,13 @@ func NewMTKMesh() MTKMesh {
 	class := getMTKMeshClass()
 	rv := objc.Send[MTKMesh](objc.ID(class.class), objc.Sel("new"))
 	return rv
+}
+
+// Deprecated: Use [NewMTKMesh] instead.
+//
+//go:fix inline
+func NewMesh() MTKMesh {
+	return NewMTKMesh()
 }
 
 // Initializes a MetalKit mesh and its submeshes from a Model I/O mesh.
@@ -182,7 +189,7 @@ func NewMTKMesh() MTKMesh {
 // [Table data omitted]
 //
 // See: https://developer.apple.com/documentation/MetalKit/MTKMesh/init(mesh:device:)
-func NewMeshWithMeshDeviceError(mesh objectivec.IObject, device metal.MTLDevice) (MTKMesh, error) {
+func NewMTKMeshWithMeshDeviceError(mesh objectivec.IObject, device metal.MTLDevice) (MTKMesh, error) {
 	var errorPtr objc.ID
 	instance := getMTKMeshClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithMesh:device:error:"), mesh, device, unsafe.Pointer(&errorPtr))
@@ -194,6 +201,13 @@ func NewMeshWithMeshDeviceError(mesh objectivec.IObject, device metal.MTLDevice)
 		return MTKMesh{}, objc.ErrInitFailed
 	}
 	return MTKMeshFromID(rv), nil
+}
+
+// Deprecated: Use [NewMTKMeshWithMeshDeviceError] instead.
+//
+//go:fix inline
+func NewMeshWithMeshDeviceError(mesh objectivec.IObject, device metal.MTLDevice) (MTKMesh, error) {
+	return NewMTKMeshWithMeshDeviceError(mesh, device)
 }
 
 // Initializes a MetalKit mesh and its submeshes from a Model I/O mesh.
@@ -340,9 +354,9 @@ func (m MTKMesh) VertexCount() uint {
 //
 // [MTLRenderPipelineState]: https://developer.apple.com/documentation/Metal/MTLRenderPipelineState
 // [MTLVertexDescriptor]: https://developer.apple.com/documentation/Metal/MTLVertexDescriptor
-func (m MTKMesh) VertexDescriptor() objectivec.IObject {
+func (m MTKMesh) VertexDescriptor() objc.ID {
 	rv := objc.Send[objc.ID](m.ID, objc.Sel("vertexDescriptor"))
-	return objectivec.Object{ID: rv}
+	return rv
 }
 
 // The name of the mesh.

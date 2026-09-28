@@ -263,11 +263,25 @@ func NewNSTabViewItem() NSTabViewItem {
 	return rv
 }
 
+// Deprecated: Use [NewNSTabViewItem] instead.
+//
+//go:fix inline
+func NewTabViewItem() NSTabViewItem {
+	return NewNSTabViewItem()
+}
+
 // See: https://developer.apple.com/documentation/AppKit/NSTabViewItem/init(coder:)
-func NewTabViewItemWithCoder(coder foundation.INSCoder) NSTabViewItem {
+func NewNSTabViewItemWithCoder(coder foundation.INSCoder) NSTabViewItem {
 	instance := getNSTabViewItemClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSTabViewItemFromID(rv)
+}
+
+// Deprecated: Use [NewNSTabViewItemWithCoder] instead.
+//
+//go:fix inline
+func NewTabViewItemWithCoder(coder foundation.INSCoder) NSTabViewItem {
+	return NewNSTabViewItemWithCoder(coder)
 }
 
 // Performs default initialization for the receiver.
@@ -278,16 +292,30 @@ func NewTabViewItemWithCoder(coder foundation.INSCoder) NSTabViewItem {
 // `nil`. Use this method when creating tab view items programmatically.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTabViewItem/init(identifier:)
-func NewTabViewItemWithIdentifier(identifier objectivec.IObject) NSTabViewItem {
+func NewNSTabViewItemWithIdentifier(identifier objectivec.IObject) NSTabViewItem {
 	instance := getNSTabViewItemClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithIdentifier:"), identifier)
 	return NSTabViewItemFromID(rv)
 }
 
+// Deprecated: Use [NewNSTabViewItemWithIdentifier] instead.
+//
+//go:fix inline
+func NewTabViewItemWithIdentifier(identifier objectivec.IObject) NSTabViewItem {
+	return NewNSTabViewItemWithIdentifier(identifier)
+}
+
 // See: https://developer.apple.com/documentation/AppKit/NSTabViewItem/init(viewController:)
-func NewTabViewItemWithViewController(viewController INSViewController) NSTabViewItem {
+func NewNSTabViewItemWithViewController(viewController INSViewController) NSTabViewItem {
 	rv := objc.Send[objc.ID](objc.ID(getNSTabViewItemClass().class), objc.Sel("tabViewItemWithViewController:"), viewController)
 	return NSTabViewItemFromID(rv)
+}
+
+// Deprecated: Use [NewNSTabViewItemWithViewController] instead.
+//
+//go:fix inline
+func NewTabViewItemWithViewController(viewController INSViewController) NSTabViewItem {
+	return NewNSTabViewItemWithViewController(viewController)
 }
 
 // Performs default initialization for the receiver.

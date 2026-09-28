@@ -192,6 +192,13 @@ func NewAVSpeechSynthesizer() AVSpeechSynthesizer {
 	return rv
 }
 
+// Deprecated: Use [NewAVSpeechSynthesizer] instead.
+//
+//go:fix inline
+func NewSpeechSynthesizer() AVSpeechSynthesizer {
+	return NewAVSpeechSynthesizer()
+}
+
 // Adds the utterance you specify to the speech synthesizer’s queue.
 //
 // utterance: An [AVSpeechUtterance] instance that contains text to speak.

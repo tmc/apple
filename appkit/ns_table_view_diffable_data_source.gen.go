@@ -203,6 +203,13 @@ func NewNSTableViewDiffableDataSource() NSTableViewDiffableDataSource {
 	return rv
 }
 
+// Deprecated: Use [NewNSTableViewDiffableDataSource] instead.
+//
+//go:fix inline
+func NewTableViewDiffableDataSource() NSTableViewDiffableDataSource {
+	return NewNSTableViewDiffableDataSource()
+}
+
 // Creates a diffable data source with the specified cell provider, and
 // connects it to the specified table view.
 //
@@ -213,11 +220,18 @@ func NewNSTableViewDiffableDataSource() NSTableViewDiffableDataSource {
 // [TableViewViewForTableColumnRow] delegate method.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTableViewDiffableDataSourceReference/init(tableView:cellProvider:)
-func NewTableViewDiffableDataSourceWithTableViewCellProvider(tableView INSTableView, cellProvider NSViewTableViewTableColumnInt64IObjectHandler) NSTableViewDiffableDataSource {
+func NewNSTableViewDiffableDataSourceWithTableViewCellProvider(tableView INSTableView, cellProvider NSViewTableViewTableColumnInt64IObjectHandler) NSTableViewDiffableDataSource {
 	_block1, _ := NewNSViewTableViewTableColumnInt64IObjectBlock(cellProvider)
 	instance := getNSTableViewDiffableDataSourceClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithTableView:cellProvider:"), tableView, _block1)
 	return NSTableViewDiffableDataSourceFromID(rv)
+}
+
+// Deprecated: Use [NewNSTableViewDiffableDataSourceWithTableViewCellProvider] instead.
+//
+//go:fix inline
+func NewTableViewDiffableDataSourceWithTableViewCellProvider(tableView INSTableView, cellProvider NSViewTableViewTableColumnInt64IObjectHandler) NSTableViewDiffableDataSource {
+	return NewNSTableViewDiffableDataSourceWithTableViewCellProvider(tableView, cellProvider)
 }
 
 var _nstableviewdiffabledatasource_initwithtableview_cellprovider_p1_key byte
@@ -505,12 +519,10 @@ func (t NSTableViewDiffableDataSource) TableViewObjectValueForTableColumnRow(tab
 //
 // This method is required for multi-image dragging.
 //
-// If this method is implemented, then [tableView(_:writeRowsWith:to:)] will
-// not be called.
+// If this method is implemented, then
+// [TableViewWriteRowsWithIndexesToPasteboard] will not be called.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTableViewDataSource/tableView(_:pasteboardWriterForRow:)
-//
-// [tableView(_:writeRowsWith:to:)]: https://developer.apple.com/documentation/AppKit/NSTableViewDataSource/tableView(_:writeRowsWith:to:)
 func (t NSTableViewDiffableDataSource) TableViewPasteboardWriterForRow(tableView INSTableView, row int) NSPasteboardWriting {
 	rv := objc.Send[objc.ID](t.ID, objc.Sel("tableView:pasteboardWriterForRow:"), tableView, row)
 	return NSPasteboardWritingObjectFromID(rv)

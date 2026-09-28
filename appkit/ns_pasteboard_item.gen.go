@@ -216,11 +216,25 @@ func NewNSPasteboardItem() NSPasteboardItem {
 	return rv
 }
 
+// Deprecated: Use [NewNSPasteboardItem] instead.
+//
+//go:fix inline
+func NewPasteboardItem() NSPasteboardItem {
+	return NewNSPasteboardItem()
+}
+
 // See: https://developer.apple.com/documentation/AppKit/NSPasteboardItem/init(pasteboardPropertyList:ofType:)
-func NewPasteboardItemWithPasteboardPropertyListOfType(propertyList objectivec.IObject, type_ NSPasteboardType) NSPasteboardItem {
+func NewNSPasteboardItemWithPasteboardPropertyListOfType(propertyList objectivec.IObject, type_ NSPasteboardType) NSPasteboardItem {
 	instance := getNSPasteboardItemClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithPasteboardPropertyList:ofType:"), propertyList, objc.String(string(type_)))
 	return NSPasteboardItemFromID(rv)
+}
+
+// Deprecated: Use [NewNSPasteboardItemWithPasteboardPropertyListOfType] instead.
+//
+//go:fix inline
+func NewPasteboardItemWithPasteboardPropertyListOfType(propertyList objectivec.IObject, type_ NSPasteboardType) NSPasteboardItem {
+	return NewNSPasteboardItemWithPasteboardPropertyListOfType(propertyList, type_)
 }
 
 // Returns from a given array of types the first type within the pasteboard

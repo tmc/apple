@@ -180,23 +180,44 @@ func NewNSAccessibilityCustomRotor() NSAccessibilityCustomRotor {
 	return rv
 }
 
+// Deprecated: Use [NewNSAccessibilityCustomRotor] instead.
+//
+//go:fix inline
+func NewAccessibilityCustomRotor() NSAccessibilityCustomRotor {
+	return NewNSAccessibilityCustomRotor()
+}
+
 // Creates a custom rotor with the specified label and item search delegate.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityCustomRotor/init(label:itemSearchDelegate:)
-func NewAccessibilityCustomRotorWithLabelItemSearchDelegate(label string, itemSearchDelegate NSAccessibilityCustomRotorItemSearchDelegate) NSAccessibilityCustomRotor {
+func NewNSAccessibilityCustomRotorWithLabelItemSearchDelegate(label string, itemSearchDelegate NSAccessibilityCustomRotorItemSearchDelegate) NSAccessibilityCustomRotor {
 	instance := getNSAccessibilityCustomRotorClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithLabel:itemSearchDelegate:"), objc.String(label), itemSearchDelegate)
 	return NSAccessibilityCustomRotorFromID(rv)
+}
+
+// Deprecated: Use [NewNSAccessibilityCustomRotorWithLabelItemSearchDelegate] instead.
+//
+//go:fix inline
+func NewAccessibilityCustomRotorWithLabelItemSearchDelegate(label string, itemSearchDelegate NSAccessibilityCustomRotorItemSearchDelegate) NSAccessibilityCustomRotor {
+	return NewNSAccessibilityCustomRotorWithLabelItemSearchDelegate(label, itemSearchDelegate)
 }
 
 // Creates a custom rotor with the specified rotor type and item search
 // delegate.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityCustomRotor/init(rotorType:itemSearchDelegate:)
-func NewAccessibilityCustomRotorWithRotorTypeItemSearchDelegate(rotorType NSAccessibilityCustomRotorType, itemSearchDelegate NSAccessibilityCustomRotorItemSearchDelegate) NSAccessibilityCustomRotor {
+func NewNSAccessibilityCustomRotorWithRotorTypeItemSearchDelegate(rotorType NSAccessibilityCustomRotorType, itemSearchDelegate NSAccessibilityCustomRotorItemSearchDelegate) NSAccessibilityCustomRotor {
 	instance := getNSAccessibilityCustomRotorClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithRotorType:itemSearchDelegate:"), rotorType, itemSearchDelegate)
 	return NSAccessibilityCustomRotorFromID(rv)
+}
+
+// Deprecated: Use [NewNSAccessibilityCustomRotorWithRotorTypeItemSearchDelegate] instead.
+//
+//go:fix inline
+func NewAccessibilityCustomRotorWithRotorTypeItemSearchDelegate(rotorType NSAccessibilityCustomRotorType, itemSearchDelegate NSAccessibilityCustomRotorItemSearchDelegate) NSAccessibilityCustomRotor {
+	return NewNSAccessibilityCustomRotorWithRotorTypeItemSearchDelegate(rotorType, itemSearchDelegate)
 }
 
 // Creates a custom rotor with the specified label and item search delegate.

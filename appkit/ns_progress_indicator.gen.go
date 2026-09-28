@@ -225,6 +225,13 @@ func NewNSProgressIndicator() NSProgressIndicator {
 	return rv
 }
 
+// Deprecated: Use [NewNSProgressIndicator] instead.
+//
+//go:fix inline
+func NewProgressIndicator() NSProgressIndicator {
+	return NewNSProgressIndicator()
+}
+
 // Initializes a view using from data in the specified coder object.
 //
 // coder: The coder object that contains the view’s configuration details.
@@ -234,10 +241,17 @@ func NewNSProgressIndicator() NSProgressIndicator {
 // An initialized view or `nil` if AppKit couldn’t create the object.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSView/init(coder:)
-func NewProgressIndicatorWithCoder(coder foundation.INSCoder) NSProgressIndicator {
+func NewNSProgressIndicatorWithCoder(coder foundation.INSCoder) NSProgressIndicator {
 	instance := getNSProgressIndicatorClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSProgressIndicatorFromID(rv)
+}
+
+// Deprecated: Use [NewNSProgressIndicatorWithCoder] instead.
+//
+//go:fix inline
+func NewProgressIndicatorWithCoder(coder foundation.INSCoder) NSProgressIndicator {
+	return NewNSProgressIndicatorWithCoder(coder)
 }
 
 // Initializes and returns a newly allocated [NSView] object with a specified
@@ -256,10 +270,17 @@ func NewProgressIndicatorWithCoder(coder foundation.INSCoder) NSProgressIndicato
 // [NSView] class.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSView/init(frame:)
-func NewProgressIndicatorWithFrame(frameRect corefoundation.CGRect) NSProgressIndicator {
+func NewNSProgressIndicatorWithFrame(frameRect corefoundation.CGRect) NSProgressIndicator {
 	instance := getNSProgressIndicatorClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithFrame:"), frameRect)
 	return NSProgressIndicatorFromID(rv)
+}
+
+// Deprecated: Use [NewNSProgressIndicatorWithFrame] instead.
+//
+//go:fix inline
+func NewProgressIndicatorWithFrame(frameRect corefoundation.CGRect) NSProgressIndicator {
+	return NewNSProgressIndicatorWithFrame(frameRect)
 }
 
 // Starts the animation of an indeterminate progress indicator.

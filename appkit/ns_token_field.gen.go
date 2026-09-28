@@ -123,8 +123,8 @@ type INSTokenField interface {
 	// Topic: Configuring the Completion Delay
 
 	// The receiver’s completion delay.
-	CompletionDelay() foundation.NSTimeInterval
-	SetCompletionDelay(value foundation.NSTimeInterval)
+	CompletionDelay() foundation.TimeInterval
+	SetCompletionDelay(value foundation.TimeInterval)
 }
 
 // Init initializes the instance.
@@ -146,6 +146,13 @@ func NewNSTokenField() NSTokenField {
 	return rv
 }
 
+// Deprecated: Use [NewNSTokenField] instead.
+//
+//go:fix inline
+func NewTokenField() NSTokenField {
+	return NewNSTokenField()
+}
+
 // Creates a text field for use as a static label that displays styled text,
 // doesn’t wrap, and doesn’t have selectable text.
 //
@@ -162,9 +169,16 @@ func NewNSTokenField() NSTokenField {
 // style attributes in the attributed string.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextField/init(labelWithAttributedString:)
-func NewTokenFieldLabelWithAttributedString(attributedStringValue foundation.NSAttributedString) NSTokenField {
+func NewNSTokenFieldLabelWithAttributedString(attributedStringValue foundation.NSAttributedString) NSTokenField {
 	rv := objc.Send[objc.ID](objc.ID(getNSTokenFieldClass().class), objc.Sel("labelWithAttributedString:"), attributedStringValue)
 	return NSTokenFieldFromID(rv)
+}
+
+// Deprecated: Use [NewNSTokenFieldLabelWithAttributedString] instead.
+//
+//go:fix inline
+func NewTokenFieldLabelWithAttributedString(attributedStringValue foundation.NSAttributedString) NSTokenField {
+	return NewNSTokenFieldLabelWithAttributedString(attributedStringValue)
 }
 
 // Initializes a text field for use as a static label that uses the system
@@ -177,9 +191,16 @@ func NewTokenFieldLabelWithAttributedString(attributedStringValue foundation.NSA
 // A text field that displays the specified string as a static label.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextField/init(labelWithString:)
-func NewTokenFieldLabelWithString(stringValue string) NSTokenField {
+func NewNSTokenFieldLabelWithString(stringValue string) NSTokenField {
 	rv := objc.Send[objc.ID](objc.ID(getNSTokenFieldClass().class), objc.Sel("labelWithString:"), objc.String(stringValue))
 	return NSTokenFieldFromID(rv)
+}
+
+// Deprecated: Use [NewNSTokenFieldLabelWithString] instead.
+//
+//go:fix inline
+func NewTokenFieldLabelWithString(stringValue string) NSTokenField {
+	return NewNSTokenFieldLabelWithString(stringValue)
 }
 
 // Initializes a single-line editable text field for user input using the
@@ -192,18 +213,32 @@ func NewTokenFieldLabelWithString(stringValue string) NSTokenField {
 // A single-line editable text field that displays the specified string.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextField/init(string:)
-func NewTokenFieldTextFieldWithString(stringValue string) NSTokenField {
+func NewNSTokenFieldTextFieldWithString(stringValue string) NSTokenField {
 	rv := objc.Send[objc.ID](objc.ID(getNSTokenFieldClass().class), objc.Sel("textFieldWithString:"), objc.String(stringValue))
 	return NSTokenFieldFromID(rv)
+}
+
+// Deprecated: Use [NewNSTokenFieldTextFieldWithString] instead.
+//
+//go:fix inline
+func NewTokenFieldTextFieldWithString(stringValue string) NSTokenField {
+	return NewNSTokenFieldTextFieldWithString(stringValue)
 }
 
 // Initializes a control with data in an unarchiver.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSControl/init(coder:)
-func NewTokenFieldWithCoder(coder foundation.INSCoder) NSTokenField {
+func NewNSTokenFieldWithCoder(coder foundation.INSCoder) NSTokenField {
 	instance := getNSTokenFieldClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSTokenFieldFromID(rv)
+}
+
+// Deprecated: Use [NewNSTokenFieldWithCoder] instead.
+//
+//go:fix inline
+func NewTokenFieldWithCoder(coder foundation.INSCoder) NSTokenField {
+	return NewNSTokenFieldWithCoder(coder)
 }
 
 // Initializes a control with the specified frame rectangle.
@@ -226,10 +261,17 @@ func NewTokenFieldWithCoder(coder foundation.INSCoder) NSTokenField {
 // initializer for [NSControl].
 //
 // See: https://developer.apple.com/documentation/AppKit/NSControl/init(frame:)
-func NewTokenFieldWithFrame(frameRect corefoundation.CGRect) NSTokenField {
+func NewNSTokenFieldWithFrame(frameRect corefoundation.CGRect) NSTokenField {
 	instance := getNSTokenFieldClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithFrame:"), frameRect)
 	return NSTokenFieldFromID(rv)
+}
+
+// Deprecated: Use [NewNSTokenFieldWithFrame] instead.
+//
+//go:fix inline
+func NewTokenFieldWithFrame(frameRect corefoundation.CGRect) NSTokenField {
+	return NewNSTokenFieldWithFrame(frameRect)
 }
 
 // Initializes a text field for use as a multiline static label with
@@ -242,9 +284,16 @@ func NewTokenFieldWithFrame(frameRect corefoundation.CGRect) NSTokenField {
 // A multiline text field that displays the specified string.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextField/init(wrappingLabelWithString:)
-func NewTokenFieldWrappingLabelWithString(stringValue string) NSTokenField {
+func NewNSTokenFieldWrappingLabelWithString(stringValue string) NSTokenField {
 	rv := objc.Send[objc.ID](objc.ID(getNSTokenFieldClass().class), objc.Sel("wrappingLabelWithString:"), objc.String(stringValue))
 	return NSTokenFieldFromID(rv)
+}
+
+// Deprecated: Use [NewNSTokenFieldWrappingLabelWithString] instead.
+//
+//go:fix inline
+func NewTokenFieldWrappingLabelWithString(stringValue string) NSTokenField {
+	return NewNSTokenFieldWrappingLabelWithString(stringValue)
 }
 
 // The token style of the receiver.
@@ -272,11 +321,11 @@ func (t NSTokenField) SetTokenizingCharacterSet(value foundation.NSCharacterSet)
 // The receiver’s completion delay.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTokenField/completionDelay
-func (t NSTokenField) CompletionDelay() foundation.NSTimeInterval {
+func (t NSTokenField) CompletionDelay() foundation.TimeInterval {
 	rv := objc.Send[foundation.NSTimeInterval](t.ID, objc.Sel("completionDelay"))
-	return foundation.NSTimeInterval(rv)
+	return foundation.TimeInterval(rv)
 }
-func (t NSTokenField) SetCompletionDelay(value foundation.NSTimeInterval) {
+func (t NSTokenField) SetCompletionDelay(value foundation.TimeInterval) {
 	objc.Send[struct{}](t.ID, objc.Sel("setCompletionDelay:"), value)
 }
 

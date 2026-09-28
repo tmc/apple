@@ -257,6 +257,13 @@ func NewAVAudioEnvironmentNode() AVAudioEnvironmentNode {
 	return rv
 }
 
+// Deprecated: Use [NewAVAudioEnvironmentNode] instead.
+//
+//go:fix inline
+func NewAudioEnvironmentNode() AVAudioEnvironmentNode {
+	return NewAVAudioEnvironmentNode()
+}
+
 // Gets the audio mixing destination object that corresponds to the specified
 // mixer node and input bus.
 //

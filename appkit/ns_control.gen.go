@@ -169,6 +169,10 @@ func (nc NSControlClass) Alloc() NSControl {
 //   - [NSControl.SendActionTo]: Causes the specified action to be sent to the target.
 //   - [NSControl.SendActionOn]: Sets the conditions on which the receiver sends action messages to its target.
 //
+// # Accessing Tags
+//
+//   - [NSControl.SetTag]: The tag identifying the receiver (not the tag of the receiver’s cell).
+//
 // # Activating from the Keyboard
 //
 //   - [NSControl.PerformClick]: Simulates a single mouse click on the receiver.
@@ -290,6 +294,10 @@ func NSControlFromID(id objc.ID) NSControl {
 //   - [INSControl.SetContinuous]
 //   - [INSControl.SendActionTo]: Causes the specified action to be sent to the target.
 //   - [INSControl.SendActionOn]: Sets the conditions on which the receiver sends action messages to its target.
+//
+// # Accessing Tags
+//
+//   - [INSControl.SetTag]: The tag identifying the receiver (not the tag of the receiver’s cell).
 //
 // # Activating from the Keyboard
 //
@@ -420,8 +428,8 @@ type INSControl interface {
 	// Topic: Implementing the Target-Action Mechanism
 
 	// The default action-message selector associated with the control.
-	Action() objectivec.SEL
-	SetAction(value objectivec.SEL)
+	Action() objc.SEL
+	SetAction(value objc.SEL)
 	// The target object that receives action messages from the cell.
 	Target() objectivec.IObject
 	SetTarget(value objectivec.IObject)
@@ -432,6 +440,11 @@ type INSControl interface {
 	SendActionTo(action objc.SEL, target objectivec.IObject) bool
 	// Sets the conditions on which the receiver sends action messages to its target.
 	SendActionOn(mask NSEventMask) int
+
+	// Topic: Accessing Tags
+
+	// The tag identifying the receiver (not the tag of the receiver’s cell).
+	SetTag(value int)
 
 	// Topic: Activating from the Keyboard
 
@@ -490,13 +503,27 @@ func NewNSControl() NSControl {
 	return rv
 }
 
+// Deprecated: Use [NewNSControl] instead.
+//
+//go:fix inline
+func NewControl() NSControl {
+	return NewNSControl()
+}
+
 // Initializes a control with data in an unarchiver.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSControl/init(coder:)
-func NewControlWithCoder(coder foundation.INSCoder) NSControl {
+func NewNSControlWithCoder(coder foundation.INSCoder) NSControl {
 	instance := getNSControlClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSControlFromID(rv)
+}
+
+// Deprecated: Use [NewNSControlWithCoder] instead.
+//
+//go:fix inline
+func NewControlWithCoder(coder foundation.INSCoder) NSControl {
+	return NewNSControlWithCoder(coder)
 }
 
 // Initializes a control with the specified frame rectangle.
@@ -519,10 +546,17 @@ func NewControlWithCoder(coder foundation.INSCoder) NSControl {
 // initializer for [NSControl].
 //
 // See: https://developer.apple.com/documentation/AppKit/NSControl/init(frame:)
-func NewControlWithFrame(frameRect corefoundation.CGRect) NSControl {
+func NewNSControlWithFrame(frameRect corefoundation.CGRect) NSControl {
 	instance := getNSControlClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithFrame:"), frameRect)
 	return NSControlFromID(rv)
+}
+
+// Deprecated: Use [NewNSControlWithFrame] instead.
+//
+//go:fix inline
+func NewControlWithFrame(frameRect corefoundation.CGRect) NSControl {
+	return NewNSControlWithFrame(frameRect)
 }
 
 // Sets the value of the receiver’s cell to a double-precision
@@ -1407,11 +1441,11 @@ func (c NSControl) SetHighlighted(value bool) {
 // `action` property.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSControl/action
-func (c NSControl) Action() objectivec.SEL {
+func (c NSControl) Action() objc.SEL {
 	rv := objc.Send[objc.SEL](c.ID, objc.Sel("action"))
-	return objectivec.SEL(rv)
+	return rv
 }
-func (c NSControl) SetAction(value objectivec.SEL) {
+func (c NSControl) SetAction(value objc.SEL) {
 	objc.Send[struct{}](c.ID, objc.Sel("setAction:"), value)
 }
 
@@ -1447,6 +1481,13 @@ func (c NSControl) IsContinuous() bool {
 }
 func (c NSControl) SetContinuous(value bool) {
 	objc.Send[struct{}](c.ID, objc.Sel("setContinuous:"), value)
+}
+
+// SetTag sets the tag property. The superclass provides its getter.
+//
+// See: https://developer.apple.com/documentation/AppKit/NSControl/tag
+func (c NSControl) SetTag(value int) {
+	objc.Send[struct{}](c.ID, objc.Sel("setTag:"), value)
 }
 
 // A Boolean value indicating whether the receiver refuses the first responder
@@ -1514,10 +1555,10 @@ func (c NSControl) SetCell(value INSCell) {
 // NSControl).
 //
 // See: https://developer.apple.com/documentation/AppKit/NSControl/cellClass
-func (_NSControlClass NSControlClass) CellClass() objectivec.Class {
-	rv := objc.Send[objectivec.Class](objc.ID(_NSControlClass.class), objc.Sel("cellClass"))
-	return objectivec.Class(rv)
+func (_NSControlClass NSControlClass) CellClass() objc.Class {
+	rv := objc.Send[objc.Class](objc.ID(_NSControlClass.class), objc.Sel("cellClass"))
+	return rv
 }
-func (_NSControlClass NSControlClass) SetCellClass(value objectivec.Class) {
+func (_NSControlClass NSControlClass) SetCellClass(value objc.Class) {
 	objc.Send[struct{}](objc.ID(_NSControlClass.class), objc.Sel("setCellClass:"), value)
 }

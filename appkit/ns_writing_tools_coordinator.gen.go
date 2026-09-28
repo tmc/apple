@@ -246,6 +246,13 @@ func NewNSWritingToolsCoordinator() NSWritingToolsCoordinator {
 	return rv
 }
 
+// Deprecated: Use [NewNSWritingToolsCoordinator] instead.
+//
+//go:fix inline
+func NewWritingToolsCoordinator() NSWritingToolsCoordinator {
+	return NewNSWritingToolsCoordinator()
+}
+
 // Creates a writing tools coordinator and assigns the specified delegate
 // object to it.
 //
@@ -260,10 +267,17 @@ func NewNSWritingToolsCoordinator() NSWritingToolsCoordinator {
 // [NSView.WritingToolsCoordinator] property of your view.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSWritingToolsCoordinator/init(delegate:)
-func NewWritingToolsCoordinatorWithDelegate(delegate NSWritingToolsCoordinatorDelegate) NSWritingToolsCoordinator {
+func NewNSWritingToolsCoordinatorWithDelegate(delegate NSWritingToolsCoordinatorDelegate) NSWritingToolsCoordinator {
 	instance := getNSWritingToolsCoordinatorClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDelegate:"), delegate)
 	return NSWritingToolsCoordinatorFromID(rv)
+}
+
+// Deprecated: Use [NewNSWritingToolsCoordinatorWithDelegate] instead.
+//
+//go:fix inline
+func NewWritingToolsCoordinatorWithDelegate(delegate NSWritingToolsCoordinatorDelegate) NSWritingToolsCoordinator {
+	return NewNSWritingToolsCoordinatorWithDelegate(delegate)
 }
 
 // Creates a writing tools coordinator and assigns the specified delegate

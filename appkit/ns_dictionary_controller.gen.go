@@ -226,11 +226,25 @@ func NewNSDictionaryController() NSDictionaryController {
 	return rv
 }
 
+// Deprecated: Use [NewNSDictionaryController] instead.
+//
+//go:fix inline
+func NewDictionaryController() NSDictionaryController {
+	return NewNSDictionaryController()
+}
+
 // See: https://developer.apple.com/documentation/AppKit/NSObjectController/init(coder:)
-func NewDictionaryControllerWithCoder(coder foundation.INSCoder) NSDictionaryController {
+func NewNSDictionaryControllerWithCoder(coder foundation.INSCoder) NSDictionaryController {
 	instance := getNSDictionaryControllerClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSDictionaryControllerFromID(rv)
+}
+
+// Deprecated: Use [NewNSDictionaryControllerWithCoder] instead.
+//
+//go:fix inline
+func NewDictionaryControllerWithCoder(coder foundation.INSCoder) NSDictionaryController {
+	return NewNSDictionaryControllerWithCoder(coder)
 }
 
 // Initializes and returns an [NSObjectController] object with the given
@@ -244,10 +258,17 @@ func NewDictionaryControllerWithCoder(coder foundation.INSCoder) NSDictionaryCon
 // `content`.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSObjectController/init(content:)
-func NewDictionaryControllerWithContent(content objectivec.IObject) NSDictionaryController {
+func NewNSDictionaryControllerWithContent(content objectivec.IObject) NSDictionaryController {
 	instance := getNSDictionaryControllerClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithContent:"), content)
 	return NSDictionaryControllerFromID(rv)
+}
+
+// Deprecated: Use [NewNSDictionaryControllerWithContent] instead.
+//
+//go:fix inline
+func NewDictionaryControllerWithContent(content objectivec.IObject) NSDictionaryController {
+	return NewNSDictionaryControllerWithContent(content)
 }
 
 // The localized key names that are displayed by the receiver in place of the

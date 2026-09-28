@@ -236,8 +236,9 @@ func (nc NSCollectionViewClass) Alloc() NSCollectionView {
 // view was stored in the [NSCollectionView.Content] property, which was often
 // populated with data using bindings. You specified the visual appearance for
 // the collection view’s data by creating an [NSCollectionViewItem] object
-// and assigning it to the [itemPrototype] property. That item object acted as
-// a template and was used to create all of the items in the collection view.
+// and assigning it to the [NSCollectionView.ItemPrototype] property. That
+// item object acted as a template and was used to create all of the items in
+// the collection view.
 //
 // You are encouraged to use the modern collection view architecture when
 // configuring collection views in macOS 10.11 and later. Use the legacy
@@ -352,8 +353,18 @@ func (nc NSCollectionViewClass) Alloc() NSCollectionView {
 //
 // # Legacy Collection View Support
 //
+//   - [NSCollectionView.ItemPrototype]: The receiver’s collection view item prototype.
+//   - [NSCollectionView.SetItemPrototype]
 //   - [NSCollectionView.SelectionIndexes]: The indexes of the currently selected items.
 //   - [NSCollectionView.SetSelectionIndexes]
+//   - [NSCollectionView.MaxNumberOfRows]: The maximum number of rows that the collection view displays.
+//   - [NSCollectionView.SetMaxNumberOfRows]
+//   - [NSCollectionView.MaxNumberOfColumns]: The maximum number of columns that the collection view displays.
+//   - [NSCollectionView.SetMaxNumberOfColumns]
+//   - [NSCollectionView.MinItemSize]: The minimum size (in points) of items in the collection view grid.
+//   - [NSCollectionView.SetMinItemSize]
+//   - [NSCollectionView.MaxItemSize]: The maximum size (in points) of items in the collection view grid.
+//   - [NSCollectionView.SetMaxItemSize]
 //   - [NSCollectionView.ItemAtIndex]: Returns the collection view item for the represented object at the specified index.
 //   - [NSCollectionView.FrameForItemAtIndex]: Returns the frame of the collection view item at the specified index.
 //   - [NSCollectionView.FrameForItemAtIndexWithNumberOfItems]: Returns the frame of an item based on the number of items in the collection view.
@@ -361,8 +372,6 @@ func (nc NSCollectionViewClass) Alloc() NSCollectionView {
 //   - [NSCollectionView.SetDraggingSourceOperationMaskForLocal]: Configures the drag operation mask.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSCollectionView
-//
-// [itemPrototype]: https://developer.apple.com/documentation/AppKit/NSCollectionView/itemPrototype
 type NSCollectionView struct {
 	NSView
 }
@@ -485,8 +494,18 @@ func NSCollectionViewFromID(id objc.ID) NSCollectionView {
 //
 // # Legacy Collection View Support
 //
+//   - [INSCollectionView.ItemPrototype]: The receiver’s collection view item prototype.
+//   - [INSCollectionView.SetItemPrototype]
 //   - [INSCollectionView.SelectionIndexes]: The indexes of the currently selected items.
 //   - [INSCollectionView.SetSelectionIndexes]
+//   - [INSCollectionView.MaxNumberOfRows]: The maximum number of rows that the collection view displays.
+//   - [INSCollectionView.SetMaxNumberOfRows]
+//   - [INSCollectionView.MaxNumberOfColumns]: The maximum number of columns that the collection view displays.
+//   - [INSCollectionView.SetMaxNumberOfColumns]
+//   - [INSCollectionView.MinItemSize]: The minimum size (in points) of items in the collection view grid.
+//   - [INSCollectionView.SetMinItemSize]
+//   - [INSCollectionView.MaxItemSize]: The maximum size (in points) of items in the collection view grid.
+//   - [INSCollectionView.SetMaxItemSize]
 //   - [INSCollectionView.ItemAtIndex]: Returns the collection view item for the represented object at the specified index.
 //   - [INSCollectionView.FrameForItemAtIndex]: Returns the frame of the collection view item at the specified index.
 //   - [INSCollectionView.FrameForItemAtIndexWithNumberOfItems]: Returns the frame of an item based on the number of items in the collection view.
@@ -526,13 +545,13 @@ type INSCollectionView interface {
 	// Creates or returns a reusable item object of the specified type.
 	MakeItemWithIdentifierForIndexPath(identifier NSUserInterfaceItemIdentifier, indexPath foundation.NSIndexPath) INSCollectionViewItem
 	// Registers a class to use when creating new items in the collection view.
-	RegisterClassForItemWithIdentifier(itemClass objectivec.Class, identifier NSUserInterfaceItemIdentifier)
+	RegisterClassForItemWithIdentifier(itemClass objc.Class, identifier NSUserInterfaceItemIdentifier)
 	// Registers a nib file to use when creating items in the collection view.
 	RegisterNibForItemWithIdentifier(nib INSNib, identifier NSUserInterfaceItemIdentifier)
 	// Creates or returns a reusable supplementary view of the specified type.
 	MakeSupplementaryViewOfKindWithIdentifierForIndexPath(elementKind NSCollectionViewSupplementaryElementKind, identifier NSUserInterfaceItemIdentifier, indexPath foundation.NSIndexPath) INSView
 	// Registers a class to use when creating new supplementary views in the collection view.
-	RegisterClassForSupplementaryViewOfKindWithIdentifier(viewClass objectivec.Class, kind NSCollectionViewSupplementaryElementKind, identifier NSUserInterfaceItemIdentifier)
+	RegisterClassForSupplementaryViewOfKindWithIdentifier(viewClass objc.Class, kind NSCollectionViewSupplementaryElementKind, identifier NSUserInterfaceItemIdentifier)
 	// Registers a nib file to use when creating supplementary views in the collection view.
 	RegisterNibForSupplementaryViewOfKindWithIdentifier(nib INSNib, kind NSCollectionViewSupplementaryElementKind, identifier NSUserInterfaceItemIdentifier)
 
@@ -649,9 +668,24 @@ type INSCollectionView interface {
 
 	// Topic: Legacy Collection View Support
 
+	// The receiver’s collection view item prototype.
+	ItemPrototype() INSCollectionViewItem
+	SetItemPrototype(value INSCollectionViewItem)
 	// The indexes of the currently selected items.
 	SelectionIndexes() foundation.NSIndexSet
 	SetSelectionIndexes(value foundation.NSIndexSet)
+	// The maximum number of rows that the collection view displays.
+	MaxNumberOfRows() uint
+	SetMaxNumberOfRows(value uint)
+	// The maximum number of columns that the collection view displays.
+	MaxNumberOfColumns() uint
+	SetMaxNumberOfColumns(value uint)
+	// The minimum size (in points) of items in the collection view grid.
+	MinItemSize() corefoundation.CGSize
+	SetMinItemSize(value corefoundation.CGSize)
+	// The maximum size (in points) of items in the collection view grid.
+	MaxItemSize() corefoundation.CGSize
+	SetMaxItemSize(value corefoundation.CGSize)
 	// Returns the collection view item for the represented object at the specified index.
 	ItemAtIndex(index uint) INSCollectionViewItem
 	// Returns the frame of the collection view item at the specified index.
@@ -694,6 +728,13 @@ func NewNSCollectionView() NSCollectionView {
 	return rv
 }
 
+// Deprecated: Use [NewNSCollectionView] instead.
+//
+//go:fix inline
+func NewCollectionView() NSCollectionView {
+	return NewNSCollectionView()
+}
+
 // Initializes a view using from data in the specified coder object.
 //
 // coder: The coder object that contains the view’s configuration details.
@@ -703,10 +744,17 @@ func NewNSCollectionView() NSCollectionView {
 // An initialized view or `nil` if AppKit couldn’t create the object.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSView/init(coder:)
-func NewCollectionViewWithCoder(coder foundation.INSCoder) NSCollectionView {
+func NewNSCollectionViewWithCoder(coder foundation.INSCoder) NSCollectionView {
 	instance := getNSCollectionViewClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSCollectionViewFromID(rv)
+}
+
+// Deprecated: Use [NewNSCollectionViewWithCoder] instead.
+//
+//go:fix inline
+func NewCollectionViewWithCoder(coder foundation.INSCoder) NSCollectionView {
+	return NewNSCollectionViewWithCoder(coder)
 }
 
 // Initializes and returns a newly allocated [NSView] object with a specified
@@ -725,10 +773,17 @@ func NewCollectionViewWithCoder(coder foundation.INSCoder) NSCollectionView {
 // [NSView] class.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSView/init(frame:)
-func NewCollectionViewWithFrame(frameRect corefoundation.CGRect) NSCollectionView {
+func NewNSCollectionViewWithFrame(frameRect corefoundation.CGRect) NSCollectionView {
 	instance := getNSCollectionViewClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithFrame:"), frameRect)
 	return NSCollectionViewFromID(rv)
+}
+
+// Deprecated: Use [NewNSCollectionViewWithFrame] instead.
+//
+//go:fix inline
+func NewCollectionViewWithFrame(frameRect corefoundation.CGRect) NSCollectionView {
+	return NewNSCollectionViewWithFrame(frameRect)
 }
 
 // Creates or returns a reusable item object of the specified type.
@@ -796,7 +851,7 @@ func (c NSCollectionView) MakeItemWithIdentifierForIndexPath(identifier NSUserIn
 // See: https://developer.apple.com/documentation/AppKit/NSCollectionView/register(_:forItemWithIdentifier:)-6s4i
 //
 // [init()]: https://developer.apple.com/documentation/ObjectiveC/NSObject-swift.class/init()
-func (c NSCollectionView) RegisterClassForItemWithIdentifier(itemClass objectivec.Class, identifier NSUserInterfaceItemIdentifier) {
+func (c NSCollectionView) RegisterClassForItemWithIdentifier(itemClass objc.Class, identifier NSUserInterfaceItemIdentifier) {
 	objc.Send[objc.ID](c.ID, objc.Sel("registerClass:forItemWithIdentifier:"), itemClass, objc.String(string(identifier)))
 }
 
@@ -912,7 +967,7 @@ func (c NSCollectionView) MakeSupplementaryViewOfKindWithIdentifierForIndexPath(
 // until after you register the corresponding view.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSCollectionView/register(_:forSupplementaryViewOfKind:withIdentifier:)-3dqa
-func (c NSCollectionView) RegisterClassForSupplementaryViewOfKindWithIdentifier(viewClass objectivec.Class, kind NSCollectionViewSupplementaryElementKind, identifier NSUserInterfaceItemIdentifier) {
+func (c NSCollectionView) RegisterClassForSupplementaryViewOfKindWithIdentifier(viewClass objc.Class, kind NSCollectionViewSupplementaryElementKind, identifier NSUserInterfaceItemIdentifier) {
 	objc.Send[objc.ID](c.ID, objc.Sel("registerClass:forSupplementaryViewOfKind:withIdentifier:"), viewClass, objc.String(string(kind)), objc.String(string(identifier)))
 }
 
@@ -1933,14 +1988,12 @@ func (c NSCollectionView) SetBackgroundView(value INSView) {
 // This property contains an array of [NSColor] objects, representing the
 // colors to use when drawing the background grid. Specifying an empty array
 // or `nil` causes the collection view to use the default colors returned by
-// the [controlAlternatingRowBackgroundColors] method.
+// the [NSColorClass.ControlAlternatingRowBackgroundColors] method.
 //
 // When a background view is specified for the collection view, the colors in
 // this property are ignored.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSCollectionView/backgroundColors
-//
-// [controlAlternatingRowBackgroundColors]: https://developer.apple.com/documentation/AppKit/NSColor/controlAlternatingRowBackgroundColors
 func (c NSCollectionView) BackgroundColors() []NSColor {
 	rv := objc.Send[[]objc.ID](c.ID, objc.Sel("backgroundColors"))
 	return objc.ConvertSlice(rv, func(id objc.ID) NSColor {
@@ -2132,6 +2185,22 @@ func (c NSCollectionView) IsFirstResponder() bool {
 	return rv
 }
 
+// The receiver’s collection view item prototype.
+//
+// # Discussion
+//
+// Whenever possible, use a data source object to provide items. For more
+// information, see the [NSCollectionView.DataSource] property.
+//
+// See: https://developer.apple.com/documentation/AppKit/NSCollectionView/itemPrototype
+func (c NSCollectionView) ItemPrototype() INSCollectionViewItem {
+	rv := objc.Send[objc.ID](c.ID, objc.Sel("itemPrototype"))
+	return NSCollectionViewItemFromID(objc.ID(rv))
+}
+func (c NSCollectionView) SetItemPrototype(value INSCollectionViewItem) {
+	objc.Send[struct{}](c.ID, objc.Sel("setItemPrototype:"), value)
+}
+
 // The indexes of the currently selected items.
 //
 // # Discussion
@@ -2148,6 +2217,83 @@ func (c NSCollectionView) SelectionIndexes() foundation.NSIndexSet {
 }
 func (c NSCollectionView) SetSelectionIndexes(value foundation.NSIndexSet) {
 	objc.Send[struct{}](c.ID, objc.Sel("setSelectionIndexes:"), value)
+}
+
+// The maximum number of rows that the collection view displays.
+//
+// # Discussion
+//
+// When the value of this property is `0`, the collection view has no maximum
+// number of rows. The default value of this property is `0`.
+//
+// It is possible for a collection view to specify both a maximum number of
+// rows and a maximum number of columns. If the number of content objects
+// exceeds the number of displayable items (n=`maxNumberOfRows` *
+// `maxNumberOfColumns`) only the first n items of the content array are
+// displayed.
+//
+// See: https://developer.apple.com/documentation/AppKit/NSCollectionView/maxNumberOfRows
+func (c NSCollectionView) MaxNumberOfRows() uint {
+	rv := objc.Send[uint](c.ID, objc.Sel("maxNumberOfRows"))
+	return rv
+}
+func (c NSCollectionView) SetMaxNumberOfRows(value uint) {
+	objc.Send[struct{}](c.ID, objc.Sel("setMaxNumberOfRows:"), value)
+}
+
+// The maximum number of columns that the collection view displays.
+//
+// # Discussion
+//
+// When the value of this property is `0`, the collection view has no maximum
+// number of columns. The default value of this property is `0`.
+//
+// It is possible for a collection view to specify both a maximum number of
+// rows and a maximum number of columns. If the number of content objects
+// exceeds the number of displayable items (n=`maxNumberOfRows` *
+// `maxNumberOfColumns`) only the first n items of the content array are
+// displayed.
+//
+// See: https://developer.apple.com/documentation/AppKit/NSCollectionView/maxNumberOfColumns
+func (c NSCollectionView) MaxNumberOfColumns() uint {
+	rv := objc.Send[uint](c.ID, objc.Sel("maxNumberOfColumns"))
+	return rv
+}
+func (c NSCollectionView) SetMaxNumberOfColumns(value uint) {
+	objc.Send[struct{}](c.ID, objc.Sel("setMaxNumberOfColumns:"), value)
+}
+
+// The minimum size (in points) of items in the collection view grid.
+//
+// # Discussion
+//
+// The default value of this property is (`0`, `0`). If the item’s view is
+// resizable, set the value to the minimum size that the view should use.
+//
+// See: https://developer.apple.com/documentation/AppKit/NSCollectionView/minItemSize
+func (c NSCollectionView) MinItemSize() corefoundation.CGSize {
+	rv := objc.Send[corefoundation.CGSize](c.ID, objc.Sel("minItemSize"))
+	return corefoundation.CGSize(rv)
+}
+func (c NSCollectionView) SetMinItemSize(value corefoundation.CGSize) {
+	objc.Send[struct{}](c.ID, objc.Sel("setMinItemSize:"), value)
+}
+
+// The maximum size (in points) of items in the collection view grid.
+//
+// # Discussion
+//
+// Setting the size to (`0`, `0`) means that there is no maximum grid size.
+// The default value of this property is (`0`, `0`). If an item’s view is
+// resizable, set the value to the maximum size that the view should use.
+//
+// See: https://developer.apple.com/documentation/AppKit/NSCollectionView/maxItemSize
+func (c NSCollectionView) MaxItemSize() corefoundation.CGSize {
+	rv := objc.Send[corefoundation.CGSize](c.ID, objc.Sel("maxItemSize"))
+	return corefoundation.CGSize(rv)
+}
+func (c NSCollectionView) SetMaxItemSize(value corefoundation.CGSize) {
+	objc.Send[struct{}](c.ID, objc.Sel("setMaxItemSize:"), value)
 }
 
 // Protocol methods for NSDraggingSource

@@ -92,16 +92,24 @@ func (o PDFDocumentDelegateObject) DocumentDidFindMatch(notification foundation.
 // Returns a [PDFPage] subclass for a page object.
 //
 // See: https://developer.apple.com/documentation/PDFKit/PDFDocumentDelegate/classForPage()
-func (o PDFDocumentDelegateObject) ClassForPage() objectivec.Class {
-	rv := objc.Send[objectivec.Class](o.ID, objc.Sel("classForPage"))
+func (o PDFDocumentDelegateObject) ClassForPage() objc.Class {
+	rv := objc.Send[objc.Class](o.ID, objc.Sel("classForPage"))
+	return rv
+}
+
+// Returns a [PDFAnnotation] subclass for a class.
+//
+// See: https://developer.apple.com/documentation/PDFKit/PDFDocumentDelegate/class(forAnnotationClass:)
+func (o PDFDocumentDelegateObject) ClassForAnnotationClass(annotationClass objc.Class) objc.Class {
+	rv := objc.Send[objc.Class](o.ID, objc.Sel("classForAnnotationClass:"), annotationClass)
 	return rv
 }
 
 // Returns a [PDFAnnotation] subclass for an annotation type.
 //
 // See: https://developer.apple.com/documentation/PDFKit/PDFDocumentDelegate/class(forAnnotationType:)
-func (o PDFDocumentDelegateObject) ClassForAnnotationType(annotationType string) objectivec.Class {
-	rv := objc.Send[objectivec.Class](o.ID, objc.Sel("classForAnnotationType:"), objc.String(annotationType))
+func (o PDFDocumentDelegateObject) ClassForAnnotationType(annotationType string) objc.Class {
+	rv := objc.Send[objc.Class](o.ID, objc.Sel("classForAnnotationType:"), objc.String(annotationType))
 	return rv
 }
 
@@ -132,13 +140,24 @@ type PDFDocumentDelegateConfig struct {
 	DocumentDidEndPageFind func(notification foundation.NSNotification)
 	// DocumentDidFindMatch — Called when the [PDFDocumentDidFindMatchNotification] notification is posted.
 	DocumentDidFindMatch func(notification foundation.NSNotification)
+
+	// Wrapping Document Elements
+	// ClassForPage — Returns a [PDFPage] subclass for a page object.
+	ClassForPage func() objc.Class
+
+	// Other Methods
+	// ClassForAnnotationClass — Returns a [PDFAnnotation] subclass for a class.
+	ClassForAnnotationClass func(annotationClass objc.Class) objc.Class
 }
 
 // NewPDFDocumentDelegate creates an Objective-C object implementing the [PDFDocumentDelegate] protocol.
 //
-// Each call registers a unique Objective-C class containing only the methods
-// set in config. This means [NSObject.RespondsToSelector] works correctly
-// for optional delegate methods — only non-nil callbacks are registered.
+// The object implements only the methods set in config, so
+// [NSObject.RespondsToSelector] reports optional delegate methods
+// accurately. Objects with the same set of methods share one Objective-C
+// class, registered on first use, so creating many of them costs no
+// class or callback registration. The caller owns the returned object;
+// config is dropped when it deallocates.
 //
 // The returned [PDFDocumentDelegateObject] satisfies the [PDFDocumentDelegate] interface
 // and can be passed directly to SetDelegate and similar methods.
@@ -147,185 +166,241 @@ type PDFDocumentDelegateConfig struct {
 //
 // [Apple Documentation]: https://developer.apple.com/documentation/pdfkit/pdfdocumentdelegate
 func NewPDFDocumentDelegate(config PDFDocumentDelegateConfig) PDFDocumentDelegateObject {
-	n := delegateClassCounter.Add(1)
-	className := fmt.Sprintf("GoPDFDocumentDelegate_%d", n)
-
-	var methods []objc.MethodDef
-
-	if config.DocumentDidUnlock != nil {
-		fn := config.DocumentDidUnlock
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("documentDidUnlock:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, notificationID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("PDFDocumentDelegate", "documentDidUnlock:")
-					}
-				}()
-				notification := foundation.NSNotificationFromID(notificationID)
-				fn(notification)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.DidMatchString != nil {
-		fn := config.DidMatchString
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("didMatchString:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, instanceID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("PDFDocumentDelegate", "didMatchString:")
-					}
-				}()
-				instance := PDFSelectionFromID(instanceID)
-				fn(instance)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.DocumentDidBeginDocumentFind != nil {
-		fn := config.DocumentDidBeginDocumentFind
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("documentDidBeginDocumentFind:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, notificationID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("PDFDocumentDelegate", "documentDidBeginDocumentFind:")
-					}
-				}()
-				notification := foundation.NSNotificationFromID(notificationID)
-				fn(notification)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.DocumentDidBeginPageFind != nil {
-		fn := config.DocumentDidBeginPageFind
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("documentDidBeginPageFind:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, notificationID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("PDFDocumentDelegate", "documentDidBeginPageFind:")
-					}
-				}()
-				notification := foundation.NSNotificationFromID(notificationID)
-				fn(notification)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.DocumentDidEndDocumentFind != nil {
-		fn := config.DocumentDidEndDocumentFind
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("documentDidEndDocumentFind:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, notificationID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("PDFDocumentDelegate", "documentDidEndDocumentFind:")
-					}
-				}()
-				notification := foundation.NSNotificationFromID(notificationID)
-				fn(notification)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.DocumentDidEndPageFind != nil {
-		fn := config.DocumentDidEndPageFind
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("documentDidEndPageFind:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, notificationID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("PDFDocumentDelegate", "documentDidEndPageFind:")
-					}
-				}()
-				notification := foundation.NSNotificationFromID(notificationID)
-				fn(notification)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.DocumentDidFindMatch != nil {
-		fn := config.DocumentDidFindMatch
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("documentDidFindMatch:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, notificationID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("PDFDocumentDelegate", "documentDidFindMatch:")
-					}
-				}()
-				notification := foundation.NSNotificationFromID(notificationID)
-				fn(notification)
-				_delegateDone = true
-			},
-		})
-	}
-
-	nsObjectClass := objc.GetClass("NSObject")
-	proto := objc.GetProtocol("PDFDocumentDelegate")
-
-	var protocols []*objc.Protocol
-	if proto != nil {
-		protocols = append(protocols, proto)
-	}
-
-	cls, err := objc.RegisterClass(className, nsObjectClass, protocols, nil, methods)
+	instance, err := delegateClassPDFDocumentDelegate.New(&config, []bool{
+		config.DocumentDidUnlock != nil,
+		config.DidMatchString != nil,
+		config.DocumentDidBeginDocumentFind != nil,
+		config.DocumentDidBeginPageFind != nil,
+		config.DocumentDidEndDocumentFind != nil,
+		config.DocumentDidEndPageFind != nil,
+		config.DocumentDidFindMatch != nil,
+		config.ClassForPage != nil,
+		config.ClassForAnnotationClass != nil,
+	})
 	if err != nil {
-		panic(fmt.Sprintf("NewPDFDocumentDelegate: RegisterClass %s: %v", className, err))
+		panic(fmt.Sprintf("NewPDFDocumentDelegate: %v", err))
 	}
-
-	instance := objc.ID(cls).Send(objc.RegisterName("alloc")).Send(objc.RegisterName("init"))
 	return PDFDocumentDelegateObjectFromID(instance)
 }
+
+// delegateClassPDFDocumentDelegate holds the Objective-C classes behind
+// [NewPDFDocumentDelegate]. Its methods are shared by every object and find the
+// object's [PDFDocumentDelegateConfig] with [objc.DelegateConfig].
+var delegateClassPDFDocumentDelegate = objc.NewDelegateClass("PDFDocumentDelegate",
+	objc.DelegateMethod{
+		Selector: "documentDidUnlock:",
+		Fn: func(self objc.ID, _cmd objc.SEL, notificationID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*PDFDocumentDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.DocumentDidUnlock == nil {
+				return
+			}
+			fn := _delegateConfig.DocumentDidUnlock
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("PDFDocumentDelegate", "documentDidUnlock:")
+				}
+			}()
+			notification := foundation.NSNotificationFromID(notificationID)
+			fn(notification)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "didMatchString:",
+		Fn: func(self objc.ID, _cmd objc.SEL, instanceID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*PDFDocumentDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.DidMatchString == nil {
+				return
+			}
+			fn := _delegateConfig.DidMatchString
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("PDFDocumentDelegate", "didMatchString:")
+				}
+			}()
+			instance := PDFSelectionFromID(instanceID)
+			fn(instance)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "documentDidBeginDocumentFind:",
+		Fn: func(self objc.ID, _cmd objc.SEL, notificationID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*PDFDocumentDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.DocumentDidBeginDocumentFind == nil {
+				return
+			}
+			fn := _delegateConfig.DocumentDidBeginDocumentFind
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("PDFDocumentDelegate", "documentDidBeginDocumentFind:")
+				}
+			}()
+			notification := foundation.NSNotificationFromID(notificationID)
+			fn(notification)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "documentDidBeginPageFind:",
+		Fn: func(self objc.ID, _cmd objc.SEL, notificationID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*PDFDocumentDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.DocumentDidBeginPageFind == nil {
+				return
+			}
+			fn := _delegateConfig.DocumentDidBeginPageFind
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("PDFDocumentDelegate", "documentDidBeginPageFind:")
+				}
+			}()
+			notification := foundation.NSNotificationFromID(notificationID)
+			fn(notification)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "documentDidEndDocumentFind:",
+		Fn: func(self objc.ID, _cmd objc.SEL, notificationID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*PDFDocumentDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.DocumentDidEndDocumentFind == nil {
+				return
+			}
+			fn := _delegateConfig.DocumentDidEndDocumentFind
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("PDFDocumentDelegate", "documentDidEndDocumentFind:")
+				}
+			}()
+			notification := foundation.NSNotificationFromID(notificationID)
+			fn(notification)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "documentDidEndPageFind:",
+		Fn: func(self objc.ID, _cmd objc.SEL, notificationID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*PDFDocumentDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.DocumentDidEndPageFind == nil {
+				return
+			}
+			fn := _delegateConfig.DocumentDidEndPageFind
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("PDFDocumentDelegate", "documentDidEndPageFind:")
+				}
+			}()
+			notification := foundation.NSNotificationFromID(notificationID)
+			fn(notification)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "documentDidFindMatch:",
+		Fn: func(self objc.ID, _cmd objc.SEL, notificationID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*PDFDocumentDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.DocumentDidFindMatch == nil {
+				return
+			}
+			fn := _delegateConfig.DocumentDidFindMatch
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("PDFDocumentDelegate", "documentDidFindMatch:")
+				}
+			}()
+			notification := foundation.NSNotificationFromID(notificationID)
+			fn(notification)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "classForPage",
+		Fn: func(self objc.ID, _cmd objc.SEL) (_delegateResult objc.Class) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*PDFDocumentDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.ClassForPage == nil {
+				return
+			}
+			fn := _delegateConfig.ClassForPage
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("PDFDocumentDelegate", "classForPage")
+				}
+			}()
+			_delegateResult = fn()
+			_delegateDone = true
+			return _delegateResult
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "classForAnnotationClass:",
+		Fn: func(self objc.ID, _cmd objc.SEL, annotationClass objc.Class) (_delegateResult objc.Class) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*PDFDocumentDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.ClassForAnnotationClass == nil {
+				return
+			}
+			fn := _delegateConfig.ClassForAnnotationClass
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("PDFDocumentDelegate", "classForAnnotationClass:")
+				}
+			}()
+			_delegateResult = fn(annotationClass)
+			_delegateDone = true
+			return _delegateResult
+		},
+	},
+)

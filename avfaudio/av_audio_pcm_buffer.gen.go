@@ -154,6 +154,13 @@ func NewAVAudioPCMBuffer() AVAudioPCMBuffer {
 	return rv
 }
 
+// Deprecated: Use [NewAVAudioPCMBuffer] instead.
+//
+//go:fix inline
+func NewAudioPCMBuffer() AVAudioPCMBuffer {
+	return NewAVAudioPCMBuffer()
+}
+
 // Creates a PCM audio buffer instance for PCM audio data.
 //
 // format: The format of the PCM audio the buffer contains.
@@ -172,10 +179,17 @@ func NewAVAudioPCMBuffer() AVAudioPCMBuffer {
 // buffer byte capacity as an unsigned bit-32 integer.
 //
 // See: https://developer.apple.com/documentation/AVFAudio/AVAudioPCMBuffer/init(pcmFormat:frameCapacity:)
-func NewAudioPCMBufferWithPCMFormatFrameCapacity(format IAVAudioFormat, frameCapacity AVAudioFrameCount) AVAudioPCMBuffer {
+func NewAVAudioPCMBufferWithPCMFormatFrameCapacity(format IAVAudioFormat, frameCapacity AVAudioFrameCount) AVAudioPCMBuffer {
 	instance := getAVAudioPCMBufferClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithPCMFormat:frameCapacity:"), format, frameCapacity)
 	return AVAudioPCMBufferFromID(rv)
+}
+
+// Deprecated: Use [NewAVAudioPCMBufferWithPCMFormatFrameCapacity] instead.
+//
+//go:fix inline
+func NewAudioPCMBufferWithPCMFormatFrameCapacity(format IAVAudioFormat, frameCapacity AVAudioFrameCount) AVAudioPCMBuffer {
+	return NewAVAudioPCMBufferWithPCMFormatFrameCapacity(format, frameCapacity)
 }
 
 // Creates a PCM audio buffer instance for PCM audio data.

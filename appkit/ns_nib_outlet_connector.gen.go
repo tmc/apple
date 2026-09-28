@@ -83,3 +83,10 @@ func NewNSNibOutletConnector() NSNibOutletConnector {
 	rv := objc.Send[NSNibOutletConnector](objc.ID(class.class), objc.Sel("new"))
 	return rv
 }
+
+// Deprecated: Use [NewNSNibOutletConnector] instead.
+//
+//go:fix inline
+func NewNibOutletConnector() NSNibOutletConnector {
+	return NewNSNibOutletConnector()
+}

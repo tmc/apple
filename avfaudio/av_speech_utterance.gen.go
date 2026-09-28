@@ -185,11 +185,11 @@ type IAVSpeechUtterance interface {
 	Rate() float32
 	SetRate(value float32)
 	// The amount of time the speech synthesizer pauses before speaking the utterance.
-	PreUtteranceDelay() foundation.NSTimeInterval
-	SetPreUtteranceDelay(value foundation.NSTimeInterval)
+	PreUtteranceDelay() foundation.TimeInterval
+	SetPreUtteranceDelay(value foundation.TimeInterval)
 	// The amount of time the speech synthesizer pauses after speaking an utterance before handling the next utterance in the queue.
-	PostUtteranceDelay() foundation.NSTimeInterval
-	SetPostUtteranceDelay(value foundation.NSTimeInterval)
+	PostUtteranceDelay() foundation.TimeInterval
+	SetPostUtteranceDelay(value foundation.TimeInterval)
 
 	// Topic: Inspecting utterance text
 
@@ -221,6 +221,13 @@ func NewAVSpeechUtterance() AVSpeechUtterance {
 	return rv
 }
 
+// Deprecated: Use [NewAVSpeechUtterance] instead.
+//
+//go:fix inline
+func NewSpeechUtterance() AVSpeechUtterance {
+	return NewAVSpeechUtterance()
+}
+
 // Creates an utterance with the attributed text string that you specify for
 // the speech synthesizer to speak.
 //
@@ -232,17 +239,31 @@ func NewAVSpeechUtterance() AVSpeechUtterance {
 // [AVSpeechSynthesizer].
 //
 // See: https://developer.apple.com/documentation/AVFAudio/AVSpeechUtterance/init(attributedString:)
-func NewSpeechUtteranceWithAttributedString(string_ foundation.NSAttributedString) AVSpeechUtterance {
+func NewAVSpeechUtteranceWithAttributedString(string_ foundation.NSAttributedString) AVSpeechUtterance {
 	instance := getAVSpeechUtteranceClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithAttributedString:"), string_)
 	return AVSpeechUtteranceFromID(rv)
 }
 
+// Deprecated: Use [NewAVSpeechUtteranceWithAttributedString] instead.
+//
+//go:fix inline
+func NewSpeechUtteranceWithAttributedString(string_ foundation.NSAttributedString) AVSpeechUtterance {
+	return NewAVSpeechUtteranceWithAttributedString(string_)
+}
+
 // See: https://developer.apple.com/documentation/AVFAudio/AVSpeechUtterance/init(coder:)
-func NewSpeechUtteranceWithCoder(coder foundation.INSCoder) AVSpeechUtterance {
+func NewAVSpeechUtteranceWithCoder(coder foundation.INSCoder) AVSpeechUtterance {
 	instance := getAVSpeechUtteranceClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return AVSpeechUtteranceFromID(rv)
+}
+
+// Deprecated: Use [NewAVSpeechUtteranceWithCoder] instead.
+//
+//go:fix inline
+func NewSpeechUtteranceWithCoder(coder foundation.INSCoder) AVSpeechUtterance {
+	return NewAVSpeechUtteranceWithCoder(coder)
 }
 
 // Creates a speech utterance with an Speech Synthesis Markup Language (SSML)
@@ -262,10 +283,17 @@ func NewSpeechUtteranceWithCoder(coder foundation.INSCoder) AVSpeechUtterance {
 // system uses its default voice.
 //
 // See: https://developer.apple.com/documentation/AVFAudio/AVSpeechUtterance/init(ssmlRepresentation:)
-func NewSpeechUtteranceWithSSMLRepresentation(string_ string) AVSpeechUtterance {
+func NewAVSpeechUtteranceWithSSMLRepresentation(string_ string) AVSpeechUtterance {
 	instance := getAVSpeechUtteranceClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithSSMLRepresentation:"), objc.String(string_))
 	return AVSpeechUtteranceFromID(rv)
+}
+
+// Deprecated: Use [NewAVSpeechUtteranceWithSSMLRepresentation] instead.
+//
+//go:fix inline
+func NewSpeechUtteranceWithSSMLRepresentation(string_ string) AVSpeechUtterance {
+	return NewAVSpeechUtteranceWithSSMLRepresentation(string_)
 }
 
 // Creates an utterance with the text string that you specify for the speech
@@ -283,10 +311,17 @@ func NewSpeechUtteranceWithSSMLRepresentation(string_ string) AVSpeechUtterance 
 // [AVSpeechSynthesizer].
 //
 // See: https://developer.apple.com/documentation/AVFAudio/AVSpeechUtterance/init(string:)
-func NewSpeechUtteranceWithString(string_ string) AVSpeechUtterance {
+func NewAVSpeechUtteranceWithString(string_ string) AVSpeechUtterance {
 	instance := getAVSpeechUtteranceClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithString:"), objc.String(string_))
 	return AVSpeechUtteranceFromID(rv)
+}
+
+// Deprecated: Use [NewAVSpeechUtteranceWithString] instead.
+//
+//go:fix inline
+func NewSpeechUtteranceWithString(string_ string) AVSpeechUtterance {
+	return NewAVSpeechUtteranceWithString(string_)
 }
 
 // Creates an utterance with the text string that you specify for the speech
@@ -524,11 +559,11 @@ func (s AVSpeechUtterance) SetRate(value float32) {
 // `preUtteranceDelay`.
 //
 // See: https://developer.apple.com/documentation/AVFAudio/AVSpeechUtterance/preUtteranceDelay
-func (s AVSpeechUtterance) PreUtteranceDelay() foundation.NSTimeInterval {
+func (s AVSpeechUtterance) PreUtteranceDelay() foundation.TimeInterval {
 	rv := objc.Send[foundation.NSTimeInterval](s.ID, objc.Sel("preUtteranceDelay"))
-	return foundation.NSTimeInterval(rv)
+	return foundation.TimeInterval(rv)
 }
-func (s AVSpeechUtterance) SetPreUtteranceDelay(value foundation.NSTimeInterval) {
+func (s AVSpeechUtterance) SetPreUtteranceDelay(value foundation.TimeInterval) {
 	objc.Send[struct{}](s.ID, objc.Sel("setPreUtteranceDelay:"), value)
 }
 
@@ -543,11 +578,11 @@ func (s AVSpeechUtterance) SetPreUtteranceDelay(value foundation.NSTimeInterval)
 // [AVSpeechUtterance.PreUtteranceDelay].
 //
 // See: https://developer.apple.com/documentation/AVFAudio/AVSpeechUtterance/postUtteranceDelay
-func (s AVSpeechUtterance) PostUtteranceDelay() foundation.NSTimeInterval {
+func (s AVSpeechUtterance) PostUtteranceDelay() foundation.TimeInterval {
 	rv := objc.Send[foundation.NSTimeInterval](s.ID, objc.Sel("postUtteranceDelay"))
-	return foundation.NSTimeInterval(rv)
+	return foundation.TimeInterval(rv)
 }
-func (s AVSpeechUtterance) SetPostUtteranceDelay(value foundation.NSTimeInterval) {
+func (s AVSpeechUtterance) SetPostUtteranceDelay(value foundation.TimeInterval) {
 	objc.Send[struct{}](s.ID, objc.Sel("setPostUtteranceDelay:"), value)
 }
 

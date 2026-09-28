@@ -242,6 +242,13 @@ func NewNSVisualEffectView() NSVisualEffectView {
 	return rv
 }
 
+// Deprecated: Use [NewNSVisualEffectView] instead.
+//
+//go:fix inline
+func NewVisualEffectView() NSVisualEffectView {
+	return NewNSVisualEffectView()
+}
+
 // Initializes a view using from data in the specified coder object.
 //
 // coder: The coder object that contains the view’s configuration details.
@@ -251,10 +258,17 @@ func NewNSVisualEffectView() NSVisualEffectView {
 // An initialized view or `nil` if AppKit couldn’t create the object.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSView/init(coder:)
-func NewVisualEffectViewWithCoder(coder foundation.INSCoder) NSVisualEffectView {
+func NewNSVisualEffectViewWithCoder(coder foundation.INSCoder) NSVisualEffectView {
 	instance := getNSVisualEffectViewClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSVisualEffectViewFromID(rv)
+}
+
+// Deprecated: Use [NewNSVisualEffectViewWithCoder] instead.
+//
+//go:fix inline
+func NewVisualEffectViewWithCoder(coder foundation.INSCoder) NSVisualEffectView {
+	return NewNSVisualEffectViewWithCoder(coder)
 }
 
 // Initializes and returns a newly allocated [NSView] object with a specified
@@ -273,10 +287,17 @@ func NewVisualEffectViewWithCoder(coder foundation.INSCoder) NSVisualEffectView 
 // [NSView] class.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSView/init(frame:)
-func NewVisualEffectViewWithFrame(frameRect corefoundation.CGRect) NSVisualEffectView {
+func NewNSVisualEffectViewWithFrame(frameRect corefoundation.CGRect) NSVisualEffectView {
 	instance := getNSVisualEffectViewClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithFrame:"), frameRect)
 	return NSVisualEffectViewFromID(rv)
+}
+
+// Deprecated: Use [NewNSVisualEffectViewWithFrame] instead.
+//
+//go:fix inline
+func NewVisualEffectViewWithFrame(frameRect corefoundation.CGRect) NSVisualEffectView {
+	return NewNSVisualEffectViewWithFrame(frameRect)
 }
 
 // The material shown by the visual effect view.

@@ -103,14 +103,28 @@ func NewNSEPSImageRep() NSEPSImageRep {
 	return rv
 }
 
+// Deprecated: Use [NewNSEPSImageRep] instead.
+//
+//go:fix inline
+func NewEPSImageRep() NSEPSImageRep {
+	return NewNSEPSImageRep()
+}
+
 // Creates and returns an image representation object from data in an
 // unarchiver.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSImageRep/init(coder:)
-func NewEPSImageRepWithCoder(coder foundation.INSCoder) NSEPSImageRep {
+func NewNSEPSImageRepWithCoder(coder foundation.INSCoder) NSEPSImageRep {
 	instance := getNSEPSImageRepClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSEPSImageRepFromID(rv)
+}
+
+// Deprecated: Use [NewNSEPSImageRepWithCoder] instead.
+//
+//go:fix inline
+func NewEPSImageRepWithCoder(coder foundation.INSCoder) NSEPSImageRep {
+	return NewNSEPSImageRepWithCoder(coder)
 }
 
 // Returns a representation of an image initialized with the specified EPS
@@ -129,10 +143,17 @@ func NewEPSImageRepWithCoder(coder foundation.INSCoder) NSEPSImageRep {
 // specified in the EPS header comments.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSEPSImageRep/init(data:)
-func NewEPSImageRepWithData(epsData foundation.NSData) NSEPSImageRep {
+func NewNSEPSImageRepWithData(epsData foundation.NSData) NSEPSImageRep {
 	instance := getNSEPSImageRepClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithData:"), epsData)
 	return NSEPSImageRepFromID(rv)
+}
+
+// Deprecated: Use [NewNSEPSImageRepWithData] instead.
+//
+//go:fix inline
+func NewEPSImageRepWithData(epsData foundation.NSData) NSEPSImageRep {
+	return NewNSEPSImageRepWithData(epsData)
 }
 
 // The rectangle that bounds the image representation.

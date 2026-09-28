@@ -151,6 +151,13 @@ func NewNSTableHeaderView() NSTableHeaderView {
 	return rv
 }
 
+// Deprecated: Use [NewNSTableHeaderView] instead.
+//
+//go:fix inline
+func NewTableHeaderView() NSTableHeaderView {
+	return NewNSTableHeaderView()
+}
+
 // Initializes a view using from data in the specified coder object.
 //
 // coder: The coder object that contains the view’s configuration details.
@@ -160,10 +167,17 @@ func NewNSTableHeaderView() NSTableHeaderView {
 // An initialized view or `nil` if AppKit couldn’t create the object.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSView/init(coder:)
-func NewTableHeaderViewWithCoder(coder foundation.INSCoder) NSTableHeaderView {
+func NewNSTableHeaderViewWithCoder(coder foundation.INSCoder) NSTableHeaderView {
 	instance := getNSTableHeaderViewClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSTableHeaderViewFromID(rv)
+}
+
+// Deprecated: Use [NewNSTableHeaderViewWithCoder] instead.
+//
+//go:fix inline
+func NewTableHeaderViewWithCoder(coder foundation.INSCoder) NSTableHeaderView {
+	return NewNSTableHeaderViewWithCoder(coder)
 }
 
 // Initializes and returns a newly allocated [NSView] object with a specified
@@ -182,10 +196,17 @@ func NewTableHeaderViewWithCoder(coder foundation.INSCoder) NSTableHeaderView {
 // [NSView] class.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSView/init(frame:)
-func NewTableHeaderViewWithFrame(frameRect corefoundation.CGRect) NSTableHeaderView {
+func NewNSTableHeaderViewWithFrame(frameRect corefoundation.CGRect) NSTableHeaderView {
 	instance := getNSTableHeaderViewClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithFrame:"), frameRect)
 	return NSTableHeaderViewFromID(rv)
+}
+
+// Deprecated: Use [NewNSTableHeaderViewWithFrame] instead.
+//
+//go:fix inline
+func NewTableHeaderViewWithFrame(frameRect corefoundation.CGRect) NSTableHeaderView {
+	return NewNSTableHeaderViewWithFrame(frameRect)
 }
 
 // Returns the index of the column whose header lies under `aPoint` in the

@@ -142,6 +142,13 @@ func NewAVAudioEnvironmentReverbParameters() AVAudioEnvironmentReverbParameters 
 	return rv
 }
 
+// Deprecated: Use [NewAVAudioEnvironmentReverbParameters] instead.
+//
+//go:fix inline
+func NewAudioEnvironmentReverbParameters() AVAudioEnvironmentReverbParameters {
+	return NewAVAudioEnvironmentReverbParameters()
+}
+
 // Loads one of the reverbs factory presets.
 //
 // preset: A reverb preset to load.

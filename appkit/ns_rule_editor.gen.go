@@ -311,8 +311,8 @@ type INSRuleEditor interface {
 	// Topic: Supporting Bindings
 
 	// The class used to create a new row in the “rows” binding.
-	RowClass() objectivec.Class
-	SetRowClass(value objectivec.Class)
+	RowClass() objc.Class
+	SetRowClass(value objc.Class)
 	// The key path for the row type.
 	RowTypeKeyPath() string
 	SetRowTypeKeyPath(value string)
@@ -346,13 +346,27 @@ func NewNSRuleEditor() NSRuleEditor {
 	return rv
 }
 
+// Deprecated: Use [NewNSRuleEditor] instead.
+//
+//go:fix inline
+func NewRuleEditor() NSRuleEditor {
+	return NewNSRuleEditor()
+}
+
 // Initializes a control with data in an unarchiver.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSControl/init(coder:)
-func NewRuleEditorWithCoder(coder foundation.INSCoder) NSRuleEditor {
+func NewNSRuleEditorWithCoder(coder foundation.INSCoder) NSRuleEditor {
 	instance := getNSRuleEditorClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSRuleEditorFromID(rv)
+}
+
+// Deprecated: Use [NewNSRuleEditorWithCoder] instead.
+//
+//go:fix inline
+func NewRuleEditorWithCoder(coder foundation.INSCoder) NSRuleEditor {
+	return NewNSRuleEditorWithCoder(coder)
 }
 
 // Initializes a control with the specified frame rectangle.
@@ -375,10 +389,17 @@ func NewRuleEditorWithCoder(coder foundation.INSCoder) NSRuleEditor {
 // initializer for [NSControl].
 //
 // See: https://developer.apple.com/documentation/AppKit/NSControl/init(frame:)
-func NewRuleEditorWithFrame(frameRect corefoundation.CGRect) NSRuleEditor {
+func NewNSRuleEditorWithFrame(frameRect corefoundation.CGRect) NSRuleEditor {
 	instance := getNSRuleEditorClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithFrame:"), frameRect)
 	return NSRuleEditorFromID(rv)
+}
+
+// Deprecated: Use [NewNSRuleEditorWithFrame] instead.
+//
+//go:fix inline
+func NewRuleEditorWithFrame(frameRect corefoundation.CGRect) NSRuleEditor {
+	return NewNSRuleEditorWithFrame(frameRect)
 }
 
 // Instructs the receiver to refetch criteria from its delegate.
@@ -772,11 +793,11 @@ func (r NSRuleEditor) Predicate() foundation.NSPredicate {
 // The default is [NSMutableDictionary].
 //
 // See: https://developer.apple.com/documentation/AppKit/NSRuleEditor/rowClass
-func (r NSRuleEditor) RowClass() objectivec.Class {
-	rv := objc.Send[objectivec.Class](r.ID, objc.Sel("rowClass"))
-	return objectivec.Class(rv)
+func (r NSRuleEditor) RowClass() objc.Class {
+	rv := objc.Send[objc.Class](r.ID, objc.Sel("rowClass"))
+	return rv
 }
-func (r NSRuleEditor) SetRowClass(value objectivec.Class) {
+func (r NSRuleEditor) SetRowClass(value objc.Class) {
 	objc.Send[struct{}](r.ID, objc.Sel("setRowClass:"), value)
 }
 

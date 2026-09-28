@@ -108,12 +108,26 @@ func NewNSCollectionLayoutSize() NSCollectionLayoutSize {
 	return rv
 }
 
+// Deprecated: Use [NewNSCollectionLayoutSize] instead.
+//
+//go:fix inline
+func NewCollectionLayoutSize() NSCollectionLayoutSize {
+	return NewNSCollectionLayoutSize()
+}
+
 // Creates a size with the specified width and height dimensions.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSCollectionLayoutSize/init(widthDimension:heightDimension:)
-func NewCollectionLayoutSizeWithWidthDimensionHeightDimension(width INSCollectionLayoutDimension, height INSCollectionLayoutDimension) NSCollectionLayoutSize {
+func NewNSCollectionLayoutSizeWithWidthDimensionHeightDimension(width INSCollectionLayoutDimension, height INSCollectionLayoutDimension) NSCollectionLayoutSize {
 	rv := objc.Send[objc.ID](objc.ID(getNSCollectionLayoutSizeClass().class), objc.Sel("sizeWithWidthDimension:heightDimension:"), width, height)
 	return NSCollectionLayoutSizeFromID(rv)
+}
+
+// Deprecated: Use [NewNSCollectionLayoutSizeWithWidthDimensionHeightDimension] instead.
+//
+//go:fix inline
+func NewCollectionLayoutSizeWithWidthDimensionHeightDimension(width INSCollectionLayoutDimension, height INSCollectionLayoutDimension) NSCollectionLayoutSize {
+	return NewNSCollectionLayoutSizeWithWidthDimensionHeightDimension(width, height)
 }
 
 // The width dimension of an item in a collection view layout.

@@ -49,7 +49,6 @@ import (
 // shared cache as bundles.
 var frameworkPaths = []string{
 	"/System/Library/Frameworks/MetalKit.framework/MetalKit",
-	"/usr/lib/libMetalKit.dylib",
 }
 
 // frameworkHandle is the handle to the loaded framework.

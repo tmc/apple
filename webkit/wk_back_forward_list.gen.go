@@ -147,6 +147,13 @@ func NewWKBackForwardList() WKBackForwardList {
 	return rv
 }
 
+// Deprecated: Use [NewWKBackForwardList] instead.
+//
+//go:fix inline
+func NewBackForwardList() WKBackForwardList {
+	return NewWKBackForwardList()
+}
+
 // Returns the item at the relative offset from the current item.
 //
 // index: The offset of the desired item from the current item. Specify `0` for the

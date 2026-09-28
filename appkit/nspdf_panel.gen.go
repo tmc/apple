@@ -139,6 +139,13 @@ func NewNSPDFPanel() NSPDFPanel {
 	return rv
 }
 
+// Deprecated: Use [NewNSPDFPanel] instead.
+//
+//go:fix inline
+func NewPDFPanel() NSPDFPanel {
+	return NewNSPDFPanel()
+}
+
 // Presents a document-modal PDF panel.
 //
 // pdfInfo: The [NSPDFInfo] object describing the parameters to be used when creating

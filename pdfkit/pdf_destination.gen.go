@@ -72,8 +72,6 @@ func (pc PDFDestinationClass) Alloc() PDFDestination {
 //   - [PDFDestination.SetZoom]
 //
 // See: https://developer.apple.com/documentation/PDFKit/PDFDestination
-//
-// [PDFAnnotationLink]: https://developer.apple.com/documentation/PDFKit/PDFAnnotationLink
 type PDFDestination struct {
 	objectivec.Object
 }
@@ -175,8 +173,6 @@ func NewPDFDestination() PDFDestination {
 // corner of the current page.
 //
 // See: https://developer.apple.com/documentation/PDFKit/PDFDestination/init(page:at:)
-//
-// [PDFAnnotationLink]: https://developer.apple.com/documentation/PDFKit/PDFAnnotationLink
 func NewPDFDestinationWithPageAtPoint(page IPDFPage, point corefoundation.CGPoint) PDFDestination {
 	instance := getPDFDestinationClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithPage:atPoint:"), page, point)
@@ -204,8 +200,6 @@ func NewPDFDestinationWithPageAtPoint(page IPDFPage, point corefoundation.CGPoin
 // corner of the current page.
 //
 // See: https://developer.apple.com/documentation/PDFKit/PDFDestination/init(page:at:)
-//
-// [PDFAnnotationLink]: https://developer.apple.com/documentation/PDFKit/PDFAnnotationLink
 func (p PDFDestination) InitWithPageAtPoint(page IPDFPage, point corefoundation.CGPoint) PDFDestination {
 	rv := objc.Send[PDFDestination](p.ID, objc.Sel("initWithPage:atPoint:"), page, point)
 	return rv

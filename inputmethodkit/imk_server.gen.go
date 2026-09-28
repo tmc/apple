@@ -103,7 +103,7 @@ type IIMKServer interface {
 	// Creates and returns a server object from property list information contained in the provided bundle.
 	InitWithNameBundleIdentifier(name string, bundleIdentifier string) IMKServer
 	// Creates and returns a server object initialized with the provided parameters.
-	InitWithNameControllerClassDelegateClass(name string, controllerClassID objectivec.Class, delegateClassID objectivec.Class) IMKServer
+	InitWithNameControllerClassDelegateClass(name string, controllerClassID objc.Class, delegateClassID objc.Class) IMKServer
 
 	// Topic: Getting a Bundle for the Input Method
 
@@ -178,7 +178,7 @@ func NewIMKServerWithNameBundleIdentifier(name string, bundleIdentifier string) 
 // An initialized server object.
 //
 // See: https://developer.apple.com/documentation/InputMethodKit/IMKServer/init(name:controllerClass:delegateClass:)
-func NewIMKServerWithNameControllerClassDelegateClass(name string, controllerClassID objectivec.Class, delegateClassID objectivec.Class) IMKServer {
+func NewIMKServerWithNameControllerClassDelegateClass(name string, controllerClassID objc.Class, delegateClassID objc.Class) IMKServer {
 	instance := getIMKServerClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithName:controllerClass:delegateClass:"), objc.String(name), controllerClassID, delegateClassID)
 	return IMKServerFromID(rv)
@@ -226,7 +226,7 @@ func (i IMKServer) InitWithNameBundleIdentifier(name string, bundleIdentifier st
 // An initialized server object.
 //
 // See: https://developer.apple.com/documentation/InputMethodKit/IMKServer/init(name:controllerClass:delegateClass:)
-func (i IMKServer) InitWithNameControllerClassDelegateClass(name string, controllerClassID objectivec.Class, delegateClassID objectivec.Class) IMKServer {
+func (i IMKServer) InitWithNameControllerClassDelegateClass(name string, controllerClassID objc.Class, delegateClassID objc.Class) IMKServer {
 	rv := objc.Send[IMKServer](i.ID, objc.Sel("initWithName:controllerClass:delegateClass:"), objc.String(name), controllerClassID, delegateClassID)
 	return rv
 }

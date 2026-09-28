@@ -145,9 +145,12 @@ type AMWorkflowControllerDelegateConfig struct {
 
 // NewAMWorkflowControllerDelegate creates an Objective-C object implementing the [AMWorkflowControllerDelegate] protocol.
 //
-// Each call registers a unique Objective-C class containing only the methods
-// set in config. This means [NSObject.RespondsToSelector] works correctly
-// for optional delegate methods — only non-nil callbacks are registered.
+// The object implements only the methods set in config, so
+// [NSObject.RespondsToSelector] reports optional delegate methods
+// accurately. Objects with the same set of methods share one Objective-C
+// class, registered on first use, so creating many of them costs no
+// class or callback registration. The caller owns the returned object;
+// config is dropped when it deallocates.
 //
 // The returned [AMWorkflowControllerDelegateObject] satisfies the [AMWorkflowControllerDelegate] interface
 // and can be passed directly to SetDelegate and similar methods.
@@ -156,188 +159,194 @@ type AMWorkflowControllerDelegateConfig struct {
 //
 // [Apple Documentation]: https://developer.apple.com/documentation/automator/amworkflowcontrollerdelegate
 func NewAMWorkflowControllerDelegate(config AMWorkflowControllerDelegateConfig) AMWorkflowControllerDelegateObject {
-	n := delegateClassCounter.Add(1)
-	className := fmt.Sprintf("GoAMWorkflowControllerDelegate_%d", n)
-
-	var methods []objc.MethodDef
-
-	if config.WorkflowControllerWillRunAction != nil {
-		fn := config.WorkflowControllerWillRunAction
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("workflowController:willRunAction:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, controllerID objc.ID, actionID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("AMWorkflowControllerDelegate", "workflowController:willRunAction:")
-					}
-				}()
-				controller := AMWorkflowControllerFromID(controllerID)
-				action := AMActionFromID(actionID)
-				fn(controller, action)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.WorkflowControllerWillRun != nil {
-		fn := config.WorkflowControllerWillRun
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("workflowControllerWillRun:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, controllerID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("AMWorkflowControllerDelegate", "workflowControllerWillRun:")
-					}
-				}()
-				controller := AMWorkflowControllerFromID(controllerID)
-				fn(controller)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.WorkflowControllerDidRunAction != nil {
-		fn := config.WorkflowControllerDidRunAction
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("workflowController:didRunAction:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, controllerID objc.ID, actionID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("AMWorkflowControllerDelegate", "workflowController:didRunAction:")
-					}
-				}()
-				controller := AMWorkflowControllerFromID(controllerID)
-				action := AMActionFromID(actionID)
-				fn(controller, action)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.WorkflowControllerDidRun != nil {
-		fn := config.WorkflowControllerDidRun
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("workflowControllerDidRun:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, controllerID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("AMWorkflowControllerDelegate", "workflowControllerDidRun:")
-					}
-				}()
-				controller := AMWorkflowControllerFromID(controllerID)
-				fn(controller)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.WorkflowControllerWillStop != nil {
-		fn := config.WorkflowControllerWillStop
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("workflowControllerWillStop:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, controllerID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("AMWorkflowControllerDelegate", "workflowControllerWillStop:")
-					}
-				}()
-				controller := AMWorkflowControllerFromID(controllerID)
-				fn(controller)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.WorkflowControllerDidStop != nil {
-		fn := config.WorkflowControllerDidStop
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("workflowControllerDidStop:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, controllerID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("AMWorkflowControllerDelegate", "workflowControllerDidStop:")
-					}
-				}()
-				controller := AMWorkflowControllerFromID(controllerID)
-				fn(controller)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.WorkflowControllerDidError != nil {
-		fn := config.WorkflowControllerDidError
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("workflowController:didError:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, controllerID objc.ID, error_ID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("AMWorkflowControllerDelegate", "workflowController:didError:")
-					}
-				}()
-				controller := AMWorkflowControllerFromID(controllerID)
-				error_ := foundation.NSErrorFromID(error_ID)
-				fn(controller, error_)
-				_delegateDone = true
-			},
-		})
-	}
-
-	nsObjectClass := objc.GetClass("NSObject")
-	proto := objc.GetProtocol("AMWorkflowControllerDelegate")
-
-	var protocols []*objc.Protocol
-	if proto != nil {
-		protocols = append(protocols, proto)
-	}
-
-	cls, err := objc.RegisterClass(className, nsObjectClass, protocols, nil, methods)
+	instance, err := delegateClassAMWorkflowControllerDelegate.New(&config, []bool{
+		config.WorkflowControllerWillRunAction != nil,
+		config.WorkflowControllerWillRun != nil,
+		config.WorkflowControllerDidRunAction != nil,
+		config.WorkflowControllerDidRun != nil,
+		config.WorkflowControllerWillStop != nil,
+		config.WorkflowControllerDidStop != nil,
+		config.WorkflowControllerDidError != nil,
+	})
 	if err != nil {
-		panic(fmt.Sprintf("NewAMWorkflowControllerDelegate: RegisterClass %s: %v", className, err))
+		panic(fmt.Sprintf("NewAMWorkflowControllerDelegate: %v", err))
 	}
-
-	instance := objc.ID(cls).Send(objc.RegisterName("alloc")).Send(objc.RegisterName("init"))
 	return AMWorkflowControllerDelegateObjectFromID(instance)
 }
+
+// delegateClassAMWorkflowControllerDelegate holds the Objective-C classes behind
+// [NewAMWorkflowControllerDelegate]. Its methods are shared by every object and find the
+// object's [AMWorkflowControllerDelegateConfig] with [objc.DelegateConfig].
+var delegateClassAMWorkflowControllerDelegate = objc.NewDelegateClass("AMWorkflowControllerDelegate",
+	objc.DelegateMethod{
+		Selector: "workflowController:willRunAction:",
+		Fn: func(self objc.ID, _cmd objc.SEL, controllerID objc.ID, actionID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*AMWorkflowControllerDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.WorkflowControllerWillRunAction == nil {
+				return
+			}
+			fn := _delegateConfig.WorkflowControllerWillRunAction
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("AMWorkflowControllerDelegate", "workflowController:willRunAction:")
+				}
+			}()
+			controller := AMWorkflowControllerFromID(controllerID)
+			action := AMActionFromID(actionID)
+			fn(controller, action)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "workflowControllerWillRun:",
+		Fn: func(self objc.ID, _cmd objc.SEL, controllerID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*AMWorkflowControllerDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.WorkflowControllerWillRun == nil {
+				return
+			}
+			fn := _delegateConfig.WorkflowControllerWillRun
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("AMWorkflowControllerDelegate", "workflowControllerWillRun:")
+				}
+			}()
+			controller := AMWorkflowControllerFromID(controllerID)
+			fn(controller)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "workflowController:didRunAction:",
+		Fn: func(self objc.ID, _cmd objc.SEL, controllerID objc.ID, actionID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*AMWorkflowControllerDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.WorkflowControllerDidRunAction == nil {
+				return
+			}
+			fn := _delegateConfig.WorkflowControllerDidRunAction
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("AMWorkflowControllerDelegate", "workflowController:didRunAction:")
+				}
+			}()
+			controller := AMWorkflowControllerFromID(controllerID)
+			action := AMActionFromID(actionID)
+			fn(controller, action)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "workflowControllerDidRun:",
+		Fn: func(self objc.ID, _cmd objc.SEL, controllerID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*AMWorkflowControllerDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.WorkflowControllerDidRun == nil {
+				return
+			}
+			fn := _delegateConfig.WorkflowControllerDidRun
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("AMWorkflowControllerDelegate", "workflowControllerDidRun:")
+				}
+			}()
+			controller := AMWorkflowControllerFromID(controllerID)
+			fn(controller)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "workflowControllerWillStop:",
+		Fn: func(self objc.ID, _cmd objc.SEL, controllerID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*AMWorkflowControllerDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.WorkflowControllerWillStop == nil {
+				return
+			}
+			fn := _delegateConfig.WorkflowControllerWillStop
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("AMWorkflowControllerDelegate", "workflowControllerWillStop:")
+				}
+			}()
+			controller := AMWorkflowControllerFromID(controllerID)
+			fn(controller)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "workflowControllerDidStop:",
+		Fn: func(self objc.ID, _cmd objc.SEL, controllerID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*AMWorkflowControllerDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.WorkflowControllerDidStop == nil {
+				return
+			}
+			fn := _delegateConfig.WorkflowControllerDidStop
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("AMWorkflowControllerDelegate", "workflowControllerDidStop:")
+				}
+			}()
+			controller := AMWorkflowControllerFromID(controllerID)
+			fn(controller)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "workflowController:didError:",
+		Fn: func(self objc.ID, _cmd objc.SEL, controllerID objc.ID, error_ID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*AMWorkflowControllerDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.WorkflowControllerDidError == nil {
+				return
+			}
+			fn := _delegateConfig.WorkflowControllerDidError
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("AMWorkflowControllerDelegate", "workflowController:didError:")
+				}
+			}()
+			controller := AMWorkflowControllerFromID(controllerID)
+			error_ := foundation.NSErrorFromID(error_ID)
+			fn(controller, error_)
+			_delegateDone = true
+		},
+	},
+)

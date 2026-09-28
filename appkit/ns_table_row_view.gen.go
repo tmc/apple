@@ -258,6 +258,13 @@ func NewNSTableRowView() NSTableRowView {
 	return rv
 }
 
+// Deprecated: Use [NewNSTableRowView] instead.
+//
+//go:fix inline
+func NewTableRowView() NSTableRowView {
+	return NewNSTableRowView()
+}
+
 // Initializes a view using from data in the specified coder object.
 //
 // coder: The coder object that contains the view’s configuration details.
@@ -267,10 +274,17 @@ func NewNSTableRowView() NSTableRowView {
 // An initialized view or `nil` if AppKit couldn’t create the object.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSView/init(coder:)
-func NewTableRowViewWithCoder(coder foundation.INSCoder) NSTableRowView {
+func NewNSTableRowViewWithCoder(coder foundation.INSCoder) NSTableRowView {
 	instance := getNSTableRowViewClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSTableRowViewFromID(rv)
+}
+
+// Deprecated: Use [NewNSTableRowViewWithCoder] instead.
+//
+//go:fix inline
+func NewTableRowViewWithCoder(coder foundation.INSCoder) NSTableRowView {
+	return NewNSTableRowViewWithCoder(coder)
 }
 
 // Initializes and returns a newly allocated [NSView] object with a specified
@@ -289,10 +303,17 @@ func NewTableRowViewWithCoder(coder foundation.INSCoder) NSTableRowView {
 // [NSView] class.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSView/init(frame:)
-func NewTableRowViewWithFrame(frameRect corefoundation.CGRect) NSTableRowView {
+func NewNSTableRowViewWithFrame(frameRect corefoundation.CGRect) NSTableRowView {
 	instance := getNSTableRowViewClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithFrame:"), frameRect)
 	return NSTableRowViewFromID(rv)
+}
+
+// Deprecated: Use [NewNSTableRowViewWithFrame] instead.
+//
+//go:fix inline
+func NewTableRowViewWithFrame(frameRect corefoundation.CGRect) NSTableRowView {
+	return NewNSTableRowViewWithFrame(frameRect)
 }
 
 // Draws the background of the row in the rectangle.
@@ -393,13 +414,11 @@ func (t NSTableRowView) ViewAtColumn(column int) objectivec.IObject {
 // # Discussion
 //
 // When emphasized is true, the view will draw with the
-// [alternateSelectedControlColor] defined by [NSColor]. When false it will
-// use the [secondarySelectedControlColor] defined by [NSColor].
+// [NSColorClass.AlternateSelectedControlColor] defined by [NSColor]. When
+// false it will use the [NSColorClass.SecondarySelectedControlColor] defined
+// by [NSColor].
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTableRowView/isEmphasized
-//
-// [alternateSelectedControlColor]: https://developer.apple.com/documentation/AppKit/NSColor/alternateSelectedControlColor
-// [secondarySelectedControlColor]: https://developer.apple.com/documentation/AppKit/NSColor/secondarySelectedControlColor
 func (t NSTableRowView) IsEmphasized() bool {
 	rv := objc.Send[bool](t.ID, objc.Sel("isEmphasized"))
 	return rv

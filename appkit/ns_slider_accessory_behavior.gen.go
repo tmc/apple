@@ -99,11 +99,25 @@ func NewNSSliderAccessoryBehavior() NSSliderAccessoryBehavior {
 	return rv
 }
 
+// Deprecated: Use [NewNSSliderAccessoryBehavior] instead.
+//
+//go:fix inline
+func NewSliderAccessoryBehavior() NSSliderAccessoryBehavior {
+	return NewNSSliderAccessoryBehavior()
+}
+
 // See: https://developer.apple.com/documentation/AppKit/NSSliderAccessoryBehavior/init(coder:)
-func NewSliderAccessoryBehaviorWithCoder(coder foundation.INSCoder) NSSliderAccessoryBehavior {
+func NewNSSliderAccessoryBehaviorWithCoder(coder foundation.INSCoder) NSSliderAccessoryBehavior {
 	instance := getNSSliderAccessoryBehaviorClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSSliderAccessoryBehaviorFromID(rv)
+}
+
+// Deprecated: Use [NewNSSliderAccessoryBehaviorWithCoder] instead.
+//
+//go:fix inline
+func NewSliderAccessoryBehaviorWithCoder(coder foundation.INSCoder) NSSliderAccessoryBehavior {
+	return NewNSSliderAccessoryBehaviorWithCoder(coder)
 }
 
 // The action is sent to the target on interaction.
@@ -111,9 +125,16 @@ func NewSliderAccessoryBehaviorWithCoder(coder foundation.INSCoder) NSSliderAcce
 // target: An optional [NSSliderAccessory].
 //
 // See: https://developer.apple.com/documentation/AppKit/NSSliderAccessoryBehavior/init(target:action:)
-func NewSliderAccessoryBehaviorWithTargetAction(target objectivec.IObject, action objc.SEL) NSSliderAccessoryBehavior {
+func NewNSSliderAccessoryBehaviorWithTargetAction(target objectivec.IObject, action objc.SEL) NSSliderAccessoryBehavior {
 	rv := objc.Send[objc.ID](objc.ID(getNSSliderAccessoryBehaviorClass().class), objc.Sel("behaviorWithTarget:action:"), target, action)
 	return NSSliderAccessoryBehaviorFromID(rv)
+}
+
+// Deprecated: Use [NewNSSliderAccessoryBehaviorWithTargetAction] instead.
+//
+//go:fix inline
+func NewSliderAccessoryBehaviorWithTargetAction(target objectivec.IObject, action objc.SEL) NSSliderAccessoryBehavior {
+	return NewNSSliderAccessoryBehaviorWithTargetAction(target, action)
 }
 
 // Override point for custom subclasses to handle interaction.

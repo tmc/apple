@@ -222,11 +222,25 @@ func NewNSTextAttachment() NSTextAttachment {
 	return rv
 }
 
+// Deprecated: Use [NewNSTextAttachment] instead.
+//
+//go:fix inline
+func NewTextAttachment() NSTextAttachment {
+	return NewNSTextAttachment()
+}
+
 // See: https://developer.apple.com/documentation/AppKit/NSTextAttachment/init(coder:)
-func NewTextAttachmentWithCoder(coder foundation.INSCoder) NSTextAttachment {
+func NewNSTextAttachmentWithCoder(coder foundation.INSCoder) NSTextAttachment {
 	instance := getNSTextAttachmentClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSTextAttachmentFromID(rv)
+}
+
+// Deprecated: Use [NewNSTextAttachmentWithCoder] instead.
+//
+//go:fix inline
+func NewTextAttachmentWithCoder(coder foundation.INSCoder) NSTextAttachment {
+	return NewNSTextAttachmentWithCoder(coder)
 }
 
 // Creates a text attachment object with the specified data.
@@ -251,10 +265,17 @@ func NewTextAttachmentWithCoder(coder foundation.INSCoder) NSTextAttachment {
 // the [NSTextAttachment.Image] property instead.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextAttachment/init(data:ofType:)
-func NewTextAttachmentWithDataOfType(contentData foundation.NSData, uti string) NSTextAttachment {
+func NewNSTextAttachmentWithDataOfType(contentData foundation.NSData, uti string) NSTextAttachment {
 	instance := getNSTextAttachmentClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithData:ofType:"), contentData, objc.String(uti))
 	return NSTextAttachmentFromID(rv)
+}
+
+// Deprecated: Use [NewNSTextAttachmentWithDataOfType] instead.
+//
+//go:fix inline
+func NewTextAttachmentWithDataOfType(contentData foundation.NSData, uti string) NSTextAttachment {
+	return NewNSTextAttachmentWithDataOfType(contentData, uti)
 }
 
 // Creates a text attachment object to contain the specified file wrapper.
@@ -275,10 +296,17 @@ func NewTextAttachmentWithDataOfType(contentData foundation.NSData, uti string) 
 // image rather than to the icon of `aWrapper`.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextAttachment/init(fileWrapper:)
-func NewTextAttachmentWithFileWrapper(fileWrapper foundation.NSFileWrapper) NSTextAttachment {
+func NewNSTextAttachmentWithFileWrapper(fileWrapper foundation.NSFileWrapper) NSTextAttachment {
 	instance := getNSTextAttachmentClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithFileWrapper:"), fileWrapper)
 	return NSTextAttachmentFromID(rv)
+}
+
+// Deprecated: Use [NewNSTextAttachmentWithFileWrapper] instead.
+//
+//go:fix inline
+func NewTextAttachmentWithFileWrapper(fileWrapper foundation.NSFileWrapper) NSTextAttachment {
+	return NewNSTextAttachmentWithFileWrapper(fileWrapper)
 }
 
 // Creates a text attachment object to contain the specified file wrapper.
@@ -508,7 +536,7 @@ func (t NSTextAttachment) EncodeWithCoder(coder foundation.INSCoder) {
 // See: https://developer.apple.com/documentation/AppKit/NSTextAttachment/registerViewProviderClass(_:forFileType:)
 //
 // [String]: https://developer.apple.com/documentation/Swift/String
-func (_NSTextAttachmentClass NSTextAttachmentClass) RegisterTextAttachmentViewProviderClassForFileType(textAttachmentViewProviderClass objectivec.Class, fileType string) {
+func (_NSTextAttachmentClass NSTextAttachmentClass) RegisterTextAttachmentViewProviderClassForFileType(textAttachmentViewProviderClass objc.Class, fileType string) {
 	objc.Send[objc.ID](objc.ID(_NSTextAttachmentClass.class), objc.Sel("registerTextAttachmentViewProviderClass:forFileType:"), textAttachmentViewProviderClass, objc.String(fileType))
 }
 
@@ -525,9 +553,9 @@ func (_NSTextAttachmentClass NSTextAttachmentClass) RegisterTextAttachmentViewPr
 // See: https://developer.apple.com/documentation/AppKit/NSTextAttachment/textAttachmentViewProviderClass(forFileType:)
 //
 // [String]: https://developer.apple.com/documentation/Swift/String
-func (_NSTextAttachmentClass NSTextAttachmentClass) TextAttachmentViewProviderClassForFileType(fileType string) objectivec.Class {
-	rv := objc.Send[objectivec.Class](objc.ID(_NSTextAttachmentClass.class), objc.Sel("textAttachmentViewProviderClassForFileType:"), objc.String(fileType))
-	return objectivec.Class(rv)
+func (_NSTextAttachmentClass NSTextAttachmentClass) TextAttachmentViewProviderClassForFileType(fileType string) objc.Class {
+	rv := objc.Send[objc.Class](objc.ID(_NSTextAttachmentClass.class), objc.Sel("textAttachmentViewProviderClassForFileType:"), objc.String(fileType))
+	return rv
 }
 
 // The layout bounds of the text attachment’s graphical representation in

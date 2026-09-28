@@ -214,6 +214,13 @@ func NewWKWebExtension() WKWebExtension {
 	return rv
 }
 
+// Deprecated: Use [NewWKWebExtension] instead.
+//
+//go:fix inline
+func NewWebExtension() WKWebExtension {
+	return NewWKWebExtension()
+}
+
 // Returns the default action icon for the specified size.
 //
 // size: The size to use when looking up the action icon.

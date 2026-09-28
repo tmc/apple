@@ -102,6 +102,13 @@ func NewMPSGraphVariableOp() MPSGraphVariableOp {
 	return rv
 }
 
+// Deprecated: Use [NewMPSGraphVariableOp] instead.
+//
+//go:fix inline
+func NewGraphVariableOp() MPSGraphVariableOp {
+	return NewMPSGraphVariableOp()
+}
+
 // The data type of the variable.
 //
 // See: https://developer.apple.com/documentation/MetalPerformanceShadersGraph/MPSGraphVariableOp/dataType

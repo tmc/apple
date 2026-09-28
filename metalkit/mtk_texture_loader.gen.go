@@ -244,6 +244,13 @@ func NewMTKTextureLoader() MTKTextureLoader {
 	return rv
 }
 
+// Deprecated: Use [NewMTKTextureLoader] instead.
+//
+//go:fix inline
+func NewTextureLoader() MTKTextureLoader {
+	return NewMTKTextureLoader()
+}
+
 // Initializes a new texture loader object.
 //
 // device: The Metal device to create Metal textures with.
@@ -253,10 +260,17 @@ func NewMTKTextureLoader() MTKTextureLoader {
 // An initialized texture loader object.
 //
 // See: https://developer.apple.com/documentation/MetalKit/MTKTextureLoader/init(device:)
-func NewTextureLoaderWithDevice(device metal.MTLDevice) MTKTextureLoader {
+func NewMTKTextureLoaderWithDevice(device metal.MTLDevice) MTKTextureLoader {
 	instance := getMTKTextureLoaderClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:"), device)
 	return MTKTextureLoaderFromID(rv)
+}
+
+// Deprecated: Use [NewMTKTextureLoaderWithDevice] instead.
+//
+//go:fix inline
+func NewTextureLoaderWithDevice(device metal.MTLDevice) MTKTextureLoader {
+	return NewMTKTextureLoaderWithDevice(device)
 }
 
 // Initializes a new texture loader object.

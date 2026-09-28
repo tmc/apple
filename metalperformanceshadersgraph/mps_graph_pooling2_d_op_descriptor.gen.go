@@ -232,6 +232,13 @@ func NewMPSGraphPooling2DOpDescriptor() MPSGraphPooling2DOpDescriptor {
 	return rv
 }
 
+// Deprecated: Use [NewMPSGraphPooling2DOpDescriptor] instead.
+//
+//go:fix inline
+func NewGraphPooling2DOpDescriptor() MPSGraphPooling2DOpDescriptor {
+	return NewMPSGraphPooling2DOpDescriptor()
+}
+
 // Creates a 2D pooling descriptor with given values.
 //
 // kernelWidth: See `kernelWidth` property.
@@ -263,9 +270,16 @@ func NewMPSGraphPooling2DOpDescriptor() MPSGraphPooling2DOpDescriptor {
 // The descriptor on autoreleasepool.
 //
 // See: https://developer.apple.com/documentation/MetalPerformanceShadersGraph/MPSGraphPooling2DOpDescriptor/init(kernelWidth:kernelHeight:strideInX:strideInY:dilationRateInX:dilationRateInY:paddingLeft:paddingRight:paddingTop:paddingBottom:paddingStyle:dataLayout:)
-func NewGraphPooling2DOpDescriptorWithKernelWidthKernelHeightStrideInXStrideInYDilationRateInXDilationRateInYPaddingLeftPaddingRightPaddingTopPaddingBottomPaddingStyleDataLayout(kernelWidth uint, kernelHeight uint, strideInX uint, strideInY uint, dilationRateInX uint, dilationRateInY uint, paddingLeft uint, paddingRight uint, paddingTop uint, paddingBottom uint, paddingStyle MPSGraphPaddingStyle, dataLayout MPSGraphTensorNamedDataLayout) MPSGraphPooling2DOpDescriptor {
+func NewMPSGraphPooling2DOpDescriptorWithKernelWidthKernelHeightStrideInXStrideInYDilationRateInXDilationRateInYPaddingLeftPaddingRightPaddingTopPaddingBottomPaddingStyleDataLayout(kernelWidth uint, kernelHeight uint, strideInX uint, strideInY uint, dilationRateInX uint, dilationRateInY uint, paddingLeft uint, paddingRight uint, paddingTop uint, paddingBottom uint, paddingStyle MPSGraphPaddingStyle, dataLayout MPSGraphTensorNamedDataLayout) MPSGraphPooling2DOpDescriptor {
 	rv := objc.Send[objc.ID](objc.ID(getMPSGraphPooling2DOpDescriptorClass().class), objc.Sel("descriptorWithKernelWidth:kernelHeight:strideInX:strideInY:dilationRateInX:dilationRateInY:paddingLeft:paddingRight:paddingTop:paddingBottom:paddingStyle:dataLayout:"), kernelWidth, kernelHeight, strideInX, strideInY, dilationRateInX, dilationRateInY, paddingLeft, paddingRight, paddingTop, paddingBottom, paddingStyle, dataLayout)
 	return MPSGraphPooling2DOpDescriptorFromID(rv)
+}
+
+// Deprecated: Use [NewMPSGraphPooling2DOpDescriptorWithKernelWidthKernelHeightStrideInXStrideInYDilationRateInXDilationRateInYPaddingLeftPaddingRightPaddingTopPaddingBottomPaddingStyleDataLayout] instead.
+//
+//go:fix inline
+func NewGraphPooling2DOpDescriptorWithKernelWidthKernelHeightStrideInXStrideInYDilationRateInXDilationRateInYPaddingLeftPaddingRightPaddingTopPaddingBottomPaddingStyleDataLayout(kernelWidth uint, kernelHeight uint, strideInX uint, strideInY uint, dilationRateInX uint, dilationRateInY uint, paddingLeft uint, paddingRight uint, paddingTop uint, paddingBottom uint, paddingStyle MPSGraphPaddingStyle, dataLayout MPSGraphTensorNamedDataLayout) MPSGraphPooling2DOpDescriptor {
+	return NewMPSGraphPooling2DOpDescriptorWithKernelWidthKernelHeightStrideInXStrideInYDilationRateInXDilationRateInYPaddingLeftPaddingRightPaddingTopPaddingBottomPaddingStyleDataLayout(kernelWidth, kernelHeight, strideInX, strideInY, dilationRateInX, dilationRateInY, paddingLeft, paddingRight, paddingTop, paddingBottom, paddingStyle, dataLayout)
 }
 
 // Creates a 2D pooling descriptor with given values.
@@ -287,9 +301,16 @@ func NewGraphPooling2DOpDescriptorWithKernelWidthKernelHeightStrideInXStrideInYD
 // The descriptor on autoreleasepool.
 //
 // See: https://developer.apple.com/documentation/MetalPerformanceShadersGraph/MPSGraphPooling2DOpDescriptor/init(kernelWidth:kernelHeight:strideInX:strideInY:paddingStyle:dataLayout:)
-func NewGraphPooling2DOpDescriptorWithKernelWidthKernelHeightStrideInXStrideInYPaddingStyleDataLayout(kernelWidth uint, kernelHeight uint, strideInX uint, strideInY uint, paddingStyle MPSGraphPaddingStyle, dataLayout MPSGraphTensorNamedDataLayout) MPSGraphPooling2DOpDescriptor {
+func NewMPSGraphPooling2DOpDescriptorWithKernelWidthKernelHeightStrideInXStrideInYPaddingStyleDataLayout(kernelWidth uint, kernelHeight uint, strideInX uint, strideInY uint, paddingStyle MPSGraphPaddingStyle, dataLayout MPSGraphTensorNamedDataLayout) MPSGraphPooling2DOpDescriptor {
 	rv := objc.Send[objc.ID](objc.ID(getMPSGraphPooling2DOpDescriptorClass().class), objc.Sel("descriptorWithKernelWidth:kernelHeight:strideInX:strideInY:paddingStyle:dataLayout:"), kernelWidth, kernelHeight, strideInX, strideInY, paddingStyle, dataLayout)
 	return MPSGraphPooling2DOpDescriptorFromID(rv)
+}
+
+// Deprecated: Use [NewMPSGraphPooling2DOpDescriptorWithKernelWidthKernelHeightStrideInXStrideInYPaddingStyleDataLayout] instead.
+//
+//go:fix inline
+func NewGraphPooling2DOpDescriptorWithKernelWidthKernelHeightStrideInXStrideInYPaddingStyleDataLayout(kernelWidth uint, kernelHeight uint, strideInX uint, strideInY uint, paddingStyle MPSGraphPaddingStyle, dataLayout MPSGraphTensorNamedDataLayout) MPSGraphPooling2DOpDescriptor {
+	return NewMPSGraphPooling2DOpDescriptorWithKernelWidthKernelHeightStrideInXStrideInYPaddingStyleDataLayout(kernelWidth, kernelHeight, strideInX, strideInY, paddingStyle, dataLayout)
 }
 
 // Sets the explicit padding values and sets padding style to explicit.

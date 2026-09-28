@@ -118,13 +118,27 @@ func NewAVMIDIChannelPressureEvent() AVMIDIChannelPressureEvent {
 	return rv
 }
 
+// Deprecated: Use [NewAVMIDIChannelPressureEvent] instead.
+//
+//go:fix inline
+func NewMIDIChannelPressureEvent() AVMIDIChannelPressureEvent {
+	return NewAVMIDIChannelPressureEvent()
+}
+
 // Creates a pressure event with a channel and pressure value.
 //
 // See: https://developer.apple.com/documentation/AVFAudio/AVMIDIChannelPressureEvent/init(channel:pressure:)
-func NewMIDIChannelPressureEventWithChannelPressure(channel uint32, pressure uint32) AVMIDIChannelPressureEvent {
+func NewAVMIDIChannelPressureEventWithChannelPressure(channel uint32, pressure uint32) AVMIDIChannelPressureEvent {
 	instance := getAVMIDIChannelPressureEventClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithChannel:pressure:"), channel, pressure)
 	return AVMIDIChannelPressureEventFromID(rv)
+}
+
+// Deprecated: Use [NewAVMIDIChannelPressureEventWithChannelPressure] instead.
+//
+//go:fix inline
+func NewMIDIChannelPressureEventWithChannelPressure(channel uint32, pressure uint32) AVMIDIChannelPressureEvent {
+	return NewAVMIDIChannelPressureEventWithChannelPressure(channel, pressure)
 }
 
 // Creates a pressure event with a channel and pressure value.

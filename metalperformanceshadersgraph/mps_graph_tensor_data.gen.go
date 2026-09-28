@@ -175,6 +175,13 @@ func NewMPSGraphTensorData() MPSGraphTensorData {
 	return rv
 }
 
+// Deprecated: Use [NewMPSGraphTensorData] instead.
+//
+//go:fix inline
+func NewGraphTensorData() MPSGraphTensorData {
+	return NewMPSGraphTensorData()
+}
+
 // Initializes the tensor data with an [NSData] on a device.
 //
 // device: MPSDevice on which the MPSGraphTensorData exists
@@ -190,10 +197,17 @@ func NewMPSGraphTensorData() MPSGraphTensorData {
 // A valid MPSGraphTensorData, or nil if allocation failure.
 //
 // See: https://developer.apple.com/documentation/MetalPerformanceShadersGraph/MPSGraphTensorData/init(device:data:shape:dataType:)
-func NewGraphTensorDataWithDeviceDataShapeDataType(device IMPSGraphDevice, data foundation.NSData, shape foundation.NSArray, dataType uint32) MPSGraphTensorData {
+func NewMPSGraphTensorDataWithDeviceDataShapeDataType(device IMPSGraphDevice, data foundation.NSData, shape foundation.NSArray, dataType uint32) MPSGraphTensorData {
 	instance := getMPSGraphTensorDataClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:data:shape:dataType:"), device, data, shape, dataType)
 	return MPSGraphTensorDataFromID(rv)
+}
+
+// Deprecated: Use [NewMPSGraphTensorDataWithDeviceDataShapeDataType] instead.
+//
+//go:fix inline
+func NewGraphTensorDataWithDeviceDataShapeDataType(device IMPSGraphDevice, data foundation.NSData, shape foundation.NSArray, dataType uint32) MPSGraphTensorData {
+	return NewMPSGraphTensorDataWithDeviceDataShapeDataType(device, data, shape, dataType)
 }
 
 // Initializes a tensor data with an MPS image batch.
@@ -211,10 +225,17 @@ func NewGraphTensorDataWithDeviceDataShapeDataType(device IMPSGraphDevice, data 
 // a layout of your choice.
 //
 // See: https://developer.apple.com/documentation/MetalPerformanceShadersGraph/MPSGraphTensorData/init(_:)-511a
-func NewGraphTensorDataWithMPSImageBatch(imageBatch foundation.NSArray) MPSGraphTensorData {
+func NewMPSGraphTensorDataWithMPSImageBatch(imageBatch foundation.NSArray) MPSGraphTensorData {
 	instance := getMPSGraphTensorDataClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithMPSImageBatch:"), imageBatch)
 	return MPSGraphTensorDataFromID(rv)
+}
+
+// Deprecated: Use [NewMPSGraphTensorDataWithMPSImageBatch] instead.
+//
+//go:fix inline
+func NewGraphTensorDataWithMPSImageBatch(imageBatch foundation.NSArray) MPSGraphTensorData {
+	return NewMPSGraphTensorDataWithMPSImageBatch(imageBatch)
 }
 
 // Initializes a tensor data with an MPS matrix.
@@ -231,10 +252,17 @@ func NewGraphTensorDataWithMPSImageBatch(imageBatch foundation.NSArray) MPSGraph
 // MPSGraphTensorData.
 //
 // See: https://developer.apple.com/documentation/MetalPerformanceShadersGraph/MPSGraphTensorData/init(_:)-2go2
-func NewGraphTensorDataWithMPSMatrix(matrix *metalperformanceshaders.MPSMatrix) MPSGraphTensorData {
+func NewMPSGraphTensorDataWithMPSMatrix(matrix *metalperformanceshaders.MPSMatrix) MPSGraphTensorData {
 	instance := getMPSGraphTensorDataClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithMPSMatrix:"), matrix.ID)
 	return MPSGraphTensorDataFromID(rv)
+}
+
+// Deprecated: Use [NewMPSGraphTensorDataWithMPSMatrix] instead.
+//
+//go:fix inline
+func NewGraphTensorDataWithMPSMatrix(matrix *metalperformanceshaders.MPSMatrix) MPSGraphTensorData {
+	return NewMPSGraphTensorDataWithMPSMatrix(matrix)
 }
 
 // Initializes a tensor data with an MPS matrix enforcing rank of the result.
@@ -254,10 +282,17 @@ func NewGraphTensorDataWithMPSMatrix(matrix *metalperformanceshaders.MPSMatrix) 
 // MPSGraphTensorData.
 //
 // See: https://developer.apple.com/documentation/MetalPerformanceShadersGraph/MPSGraphTensorData/init(_:rank:)-1lnxg
-func NewGraphTensorDataWithMPSMatrixRank(matrix *metalperformanceshaders.MPSMatrix, rank uint) MPSGraphTensorData {
+func NewMPSGraphTensorDataWithMPSMatrixRank(matrix *metalperformanceshaders.MPSMatrix, rank uint) MPSGraphTensorData {
 	instance := getMPSGraphTensorDataClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithMPSMatrix:rank:"), matrix.ID, rank)
 	return MPSGraphTensorDataFromID(rv)
+}
+
+// Deprecated: Use [NewMPSGraphTensorDataWithMPSMatrixRank] instead.
+//
+//go:fix inline
+func NewGraphTensorDataWithMPSMatrixRank(matrix *metalperformanceshaders.MPSMatrix, rank uint) MPSGraphTensorData {
+	return NewMPSGraphTensorDataWithMPSMatrixRank(matrix, rank)
 }
 
 // Initializes an MPSGraphTensorData with an MPS ndarray.
@@ -274,10 +309,17 @@ func NewGraphTensorDataWithMPSMatrixRank(matrix *metalperformanceshaders.MPSMatr
 // MPSGraphTensorData.
 //
 // See: https://developer.apple.com/documentation/MetalPerformanceShadersGraph/MPSGraphTensorData/init(_:)-4bnfb
-func NewGraphTensorDataWithMPSNDArray(ndarray *metalperformanceshaders.MPSNDArray) MPSGraphTensorData {
+func NewMPSGraphTensorDataWithMPSNDArray(ndarray *metalperformanceshaders.MPSNDArray) MPSGraphTensorData {
 	instance := getMPSGraphTensorDataClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithMPSNDArray:"), ndarray.ID)
 	return MPSGraphTensorDataFromID(rv)
+}
+
+// Deprecated: Use [NewMPSGraphTensorDataWithMPSNDArray] instead.
+//
+//go:fix inline
+func NewGraphTensorDataWithMPSNDArray(ndarray *metalperformanceshaders.MPSNDArray) MPSGraphTensorData {
+	return NewMPSGraphTensorDataWithMPSNDArray(ndarray)
 }
 
 // Initializes a tensor data with an MPS vector.
@@ -294,10 +336,17 @@ func NewGraphTensorDataWithMPSNDArray(ndarray *metalperformanceshaders.MPSNDArra
 // MPSGraphTensorData.
 //
 // See: https://developer.apple.com/documentation/MetalPerformanceShadersGraph/MPSGraphTensorData/init(_:)-9kgoe
-func NewGraphTensorDataWithMPSVector(vector *metalperformanceshaders.MPSVector) MPSGraphTensorData {
+func NewMPSGraphTensorDataWithMPSVector(vector *metalperformanceshaders.MPSVector) MPSGraphTensorData {
 	instance := getMPSGraphTensorDataClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithMPSVector:"), vector.ID)
 	return MPSGraphTensorDataFromID(rv)
+}
+
+// Deprecated: Use [NewMPSGraphTensorDataWithMPSVector] instead.
+//
+//go:fix inline
+func NewGraphTensorDataWithMPSVector(vector *metalperformanceshaders.MPSVector) MPSGraphTensorData {
+	return NewMPSGraphTensorDataWithMPSVector(vector)
 }
 
 // Initializes a tensor data with an MPS vector enforcing rank of the result.
@@ -317,10 +366,17 @@ func NewGraphTensorDataWithMPSVector(vector *metalperformanceshaders.MPSVector) 
 // MPSGraphTensorData.
 //
 // See: https://developer.apple.com/documentation/MetalPerformanceShadersGraph/MPSGraphTensorData/init(_:rank:)-1e4ks
-func NewGraphTensorDataWithMPSVectorRank(vector *metalperformanceshaders.MPSVector, rank uint) MPSGraphTensorData {
+func NewMPSGraphTensorDataWithMPSVectorRank(vector *metalperformanceshaders.MPSVector, rank uint) MPSGraphTensorData {
 	instance := getMPSGraphTensorDataClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithMPSVector:rank:"), vector.ID, rank)
 	return MPSGraphTensorDataFromID(rv)
+}
+
+// Deprecated: Use [NewMPSGraphTensorDataWithMPSVectorRank] instead.
+//
+//go:fix inline
+func NewGraphTensorDataWithMPSVectorRank(vector *metalperformanceshaders.MPSVector, rank uint) MPSGraphTensorData {
+	return NewMPSGraphTensorDataWithMPSVectorRank(vector, rank)
 }
 
 // Initializes an tensor data with a metal buffer.
@@ -341,10 +397,17 @@ func NewGraphTensorDataWithMPSVectorRank(vector *metalperformanceshaders.MPSVect
 // MPSGraphTensorData.
 //
 // See: https://developer.apple.com/documentation/MetalPerformanceShadersGraph/MPSGraphTensorData/init(_:shape:dataType:)
-func NewGraphTensorDataWithMTLBufferShapeDataType(buffer metal.MTLBuffer, shape foundation.NSArray, dataType uint32) MPSGraphTensorData {
+func NewMPSGraphTensorDataWithMTLBufferShapeDataType(buffer metal.MTLBuffer, shape foundation.NSArray, dataType uint32) MPSGraphTensorData {
 	instance := getMPSGraphTensorDataClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithMTLBuffer:shape:dataType:"), buffer, shape, dataType)
 	return MPSGraphTensorDataFromID(rv)
+}
+
+// Deprecated: Use [NewMPSGraphTensorDataWithMTLBufferShapeDataType] instead.
+//
+//go:fix inline
+func NewGraphTensorDataWithMTLBufferShapeDataType(buffer metal.MTLBuffer, shape foundation.NSArray, dataType uint32) MPSGraphTensorData {
+	return NewMPSGraphTensorDataWithMTLBufferShapeDataType(buffer, shape, dataType)
 }
 
 // Initializes an tensor data with a metal buffer.
@@ -368,10 +431,17 @@ func NewGraphTensorDataWithMTLBufferShapeDataType(buffer metal.MTLBuffer, shape 
 // MPSGraphTensorData.
 //
 // See: https://developer.apple.com/documentation/MetalPerformanceShadersGraph/MPSGraphTensorData/init(_:shape:dataType:rowBytes:)
-func NewGraphTensorDataWithMTLBufferShapeDataTypeRowBytes(buffer metal.MTLBuffer, shape foundation.NSArray, dataType uint32, rowBytes uint) MPSGraphTensorData {
+func NewMPSGraphTensorDataWithMTLBufferShapeDataTypeRowBytes(buffer metal.MTLBuffer, shape foundation.NSArray, dataType uint32, rowBytes uint) MPSGraphTensorData {
 	instance := getMPSGraphTensorDataClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithMTLBuffer:shape:dataType:rowBytes:"), buffer, shape, dataType, rowBytes)
 	return MPSGraphTensorDataFromID(rv)
+}
+
+// Deprecated: Use [NewMPSGraphTensorDataWithMTLBufferShapeDataTypeRowBytes] instead.
+//
+//go:fix inline
+func NewGraphTensorDataWithMTLBufferShapeDataTypeRowBytes(buffer metal.MTLBuffer, shape foundation.NSArray, dataType uint32, rowBytes uint) MPSGraphTensorData {
+	return NewMPSGraphTensorDataWithMTLBufferShapeDataTypeRowBytes(buffer, shape, dataType, rowBytes)
 }
 
 // Initializes an MPSGraphTensorData with an MTLTensor.
@@ -388,10 +458,17 @@ func NewGraphTensorDataWithMTLBufferShapeDataTypeRowBytes(buffer metal.MTLBuffer
 // support MTLTensorUsageMachineLearning.
 //
 // See: https://developer.apple.com/documentation/MetalPerformanceShadersGraph/MPSGraphTensorData/init(_:)-60j6x
-func NewGraphTensorDataWithMTLTensor(tensor metal.MTLTensor) MPSGraphTensorData {
+func NewMPSGraphTensorDataWithMTLTensor(tensor metal.MTLTensor) MPSGraphTensorData {
 	instance := getMPSGraphTensorDataClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithMTLTensor:"), tensor)
 	return MPSGraphTensorDataFromID(rv)
+}
+
+// Deprecated: Use [NewMPSGraphTensorDataWithMTLTensor] instead.
+//
+//go:fix inline
+func NewGraphTensorDataWithMTLTensor(tensor metal.MTLTensor) MPSGraphTensorData {
+	return NewMPSGraphTensorDataWithMTLTensor(tensor)
 }
 
 // Initializes a tensor data with an MPS matrix.

@@ -203,6 +203,13 @@ func NewNSCollectionViewLayoutAttributes() NSCollectionViewLayoutAttributes {
 	return rv
 }
 
+// Deprecated: Use [NewNSCollectionViewLayoutAttributes] instead.
+//
+//go:fix inline
+func NewCollectionViewLayoutAttributes() NSCollectionViewLayoutAttributes {
+	return NewNSCollectionViewLayoutAttributes()
+}
+
 // Creates and returns a layout attributes object for a decoration view based
 // on the specified information.
 //
@@ -230,9 +237,16 @@ func NewNSCollectionViewLayoutAttributes() NSCollectionViewLayoutAttributes {
 // returned object.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSCollectionViewLayoutAttributes/init(forDecorationViewOfKind:with:)
-func NewCollectionViewLayoutAttributesForDecorationViewOfKindWithIndexPath(decorationViewKind NSCollectionViewDecorationElementKind, indexPath foundation.NSIndexPath) NSCollectionViewLayoutAttributes {
+func NewNSCollectionViewLayoutAttributesForDecorationViewOfKindWithIndexPath(decorationViewKind NSCollectionViewDecorationElementKind, indexPath foundation.NSIndexPath) NSCollectionViewLayoutAttributes {
 	rv := objc.Send[objc.ID](objc.ID(getNSCollectionViewLayoutAttributesClass().class), objc.Sel("layoutAttributesForDecorationViewOfKind:withIndexPath:"), objc.String(string(decorationViewKind)), indexPath)
 	return NSCollectionViewLayoutAttributesFromID(rv)
+}
+
+// Deprecated: Use [NewNSCollectionViewLayoutAttributesForDecorationViewOfKindWithIndexPath] instead.
+//
+//go:fix inline
+func NewCollectionViewLayoutAttributesForDecorationViewOfKindWithIndexPath(decorationViewKind NSCollectionViewDecorationElementKind, indexPath foundation.NSIndexPath) NSCollectionViewLayoutAttributes {
+	return NewNSCollectionViewLayoutAttributesForDecorationViewOfKindWithIndexPath(decorationViewKind, indexPath)
 }
 
 // Creates and returns a layout attributes object for an inter-item gap view
@@ -260,9 +274,16 @@ func NewCollectionViewLayoutAttributesForDecorationViewOfKindWithIndexPath(decor
 // See: https://developer.apple.com/documentation/AppKit/NSCollectionViewLayoutAttributes/init(forInterItemGapBefore:)
 //
 // [elementKindInterItemGapIndicator]: https://developer.apple.com/documentation/AppKit/NSCollectionView/elementKindInterItemGapIndicator
-func NewCollectionViewLayoutAttributesForInterItemGapBeforeIndexPath(indexPath foundation.NSIndexPath) NSCollectionViewLayoutAttributes {
+func NewNSCollectionViewLayoutAttributesForInterItemGapBeforeIndexPath(indexPath foundation.NSIndexPath) NSCollectionViewLayoutAttributes {
 	rv := objc.Send[objc.ID](objc.ID(getNSCollectionViewLayoutAttributesClass().class), objc.Sel("layoutAttributesForInterItemGapBeforeIndexPath:"), indexPath)
 	return NSCollectionViewLayoutAttributesFromID(rv)
+}
+
+// Deprecated: Use [NewNSCollectionViewLayoutAttributesForInterItemGapBeforeIndexPath] instead.
+//
+//go:fix inline
+func NewCollectionViewLayoutAttributesForInterItemGapBeforeIndexPath(indexPath foundation.NSIndexPath) NSCollectionViewLayoutAttributes {
+	return NewNSCollectionViewLayoutAttributesForInterItemGapBeforeIndexPath(indexPath)
 }
 
 // Creates and returns a layout attributes object for the item at the
@@ -287,9 +308,16 @@ func NewCollectionViewLayoutAttributesForInterItemGapBeforeIndexPath(indexPath f
 // returned object.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSCollectionViewLayoutAttributes/init(forItemWith:)
-func NewCollectionViewLayoutAttributesForItemWithIndexPath(indexPath foundation.NSIndexPath) NSCollectionViewLayoutAttributes {
+func NewNSCollectionViewLayoutAttributesForItemWithIndexPath(indexPath foundation.NSIndexPath) NSCollectionViewLayoutAttributes {
 	rv := objc.Send[objc.ID](objc.ID(getNSCollectionViewLayoutAttributesClass().class), objc.Sel("layoutAttributesForItemWithIndexPath:"), indexPath)
 	return NSCollectionViewLayoutAttributesFromID(rv)
+}
+
+// Deprecated: Use [NewNSCollectionViewLayoutAttributesForItemWithIndexPath] instead.
+//
+//go:fix inline
+func NewCollectionViewLayoutAttributesForItemWithIndexPath(indexPath foundation.NSIndexPath) NSCollectionViewLayoutAttributes {
+	return NewNSCollectionViewLayoutAttributesForItemWithIndexPath(indexPath)
 }
 
 // Creates and returns a layout attributes object for a supplementary view
@@ -320,9 +348,16 @@ func NewCollectionViewLayoutAttributesForItemWithIndexPath(indexPath foundation.
 // returned object.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSCollectionViewLayoutAttributes/init(forSupplementaryViewOfKind:with:)
-func NewCollectionViewLayoutAttributesForSupplementaryViewOfKindWithIndexPath(elementKind NSCollectionViewSupplementaryElementKind, indexPath foundation.NSIndexPath) NSCollectionViewLayoutAttributes {
+func NewNSCollectionViewLayoutAttributesForSupplementaryViewOfKindWithIndexPath(elementKind NSCollectionViewSupplementaryElementKind, indexPath foundation.NSIndexPath) NSCollectionViewLayoutAttributes {
 	rv := objc.Send[objc.ID](objc.ID(getNSCollectionViewLayoutAttributesClass().class), objc.Sel("layoutAttributesForSupplementaryViewOfKind:withIndexPath:"), objc.String(string(elementKind)), indexPath)
 	return NSCollectionViewLayoutAttributesFromID(rv)
+}
+
+// Deprecated: Use [NewNSCollectionViewLayoutAttributesForSupplementaryViewOfKindWithIndexPath] instead.
+//
+//go:fix inline
+func NewCollectionViewLayoutAttributesForSupplementaryViewOfKindWithIndexPath(elementKind NSCollectionViewSupplementaryElementKind, indexPath foundation.NSIndexPath) NSCollectionViewLayoutAttributes {
+	return NewNSCollectionViewLayoutAttributesForSupplementaryViewOfKindWithIndexPath(elementKind, indexPath)
 }
 
 // The type of the element.

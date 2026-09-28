@@ -191,6 +191,13 @@ func NewSKShader() SKShader {
 	return rv
 }
 
+// Deprecated: Use [NewSKShader] instead.
+//
+//go:fix inline
+func NewShader() SKShader {
+	return NewSKShader()
+}
+
 // Creates a new shader object by loading the source for a fragment shader
 // from a file stored in the app’s bundle.
 //
@@ -203,9 +210,16 @@ func NewSKShader() SKShader {
 // shader file.
 //
 // See: https://developer.apple.com/documentation/SpriteKit/SKShader/init(fileNamed:)
-func NewShaderWithFileNamed(name string) SKShader {
+func NewSKShaderWithFileNamed(name string) SKShader {
 	rv := objc.Send[objc.ID](objc.ID(getSKShaderClass().class), objc.Sel("shaderWithFileNamed:"), objc.String(name))
 	return SKShaderFromID(rv)
+}
+
+// Deprecated: Use [NewSKShaderWithFileNamed] instead.
+//
+//go:fix inline
+func NewShaderWithFileNamed(name string) SKShader {
+	return NewSKShaderWithFileNamed(name)
 }
 
 // Initializes a new shader object using the specified source code.
@@ -217,10 +231,17 @@ func NewShaderWithFileNamed(name string) SKShader {
 // An initialized shader object.
 //
 // See: https://developer.apple.com/documentation/SpriteKit/SKShader/init(source:)
-func NewShaderWithSource(source string) SKShader {
+func NewSKShaderWithSource(source string) SKShader {
 	instance := getSKShaderClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithSource:"), objc.String(source))
 	return SKShaderFromID(rv)
+}
+
+// Deprecated: Use [NewSKShaderWithSource] instead.
+//
+//go:fix inline
+func NewShaderWithSource(source string) SKShader {
+	return NewSKShaderWithSource(source)
 }
 
 // Initializes a new shader object using the specified source and uniform
@@ -235,10 +256,17 @@ func NewShaderWithSource(source string) SKShader {
 // An initialized shader object.
 //
 // See: https://developer.apple.com/documentation/SpriteKit/SKShader/init(source:uniforms:)
-func NewShaderWithSourceUniforms(source string, uniforms []SKUniform) SKShader {
+func NewSKShaderWithSourceUniforms(source string, uniforms []SKUniform) SKShader {
 	instance := getSKShaderClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithSource:uniforms:"), objc.String(source), objectivec.IObjectSliceToNSArray(uniforms))
 	return SKShaderFromID(rv)
+}
+
+// Deprecated: Use [NewSKShaderWithSourceUniforms] instead.
+//
+//go:fix inline
+func NewShaderWithSourceUniforms(source string, uniforms []SKUniform) SKShader {
+	return NewSKShaderWithSourceUniforms(source, uniforms)
 }
 
 // Initializes a new shader object using the specified source and uniform

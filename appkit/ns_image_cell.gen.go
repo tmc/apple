@@ -146,6 +146,13 @@ func NewNSImageCell() NSImageCell {
 	return rv
 }
 
+// Deprecated: Use [NewNSImageCell] instead.
+//
+//go:fix inline
+func NewImageCell() NSImageCell {
+	return NewNSImageCell()
+}
+
 // Returns an [NSCell] object initialized with the specified image and set to
 // have the cell’s default menu.
 //
@@ -162,10 +169,17 @@ func NewNSImageCell() NSImageCell {
 // subclassing. See [NSCell] for the complete list.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSCell/init(imageCell:)
-func NewImageCellImageCell(image INSImage) NSImageCell {
+func NewNSImageCellImageCell(image INSImage) NSImageCell {
 	instance := getNSImageCellClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initImageCell:"), image)
 	return NSImageCellFromID(rv)
+}
+
+// Deprecated: Use [NewNSImageCellImageCell] instead.
+//
+//go:fix inline
+func NewImageCellImageCell(image INSImage) NSImageCell {
+	return NewNSImageCellImageCell(image)
 }
 
 // Returns an NSCell object initialized with the specified string and set to
@@ -187,17 +201,31 @@ func NewImageCellImageCell(image INSImage) NSImageCell {
 // subclassing. See [NSCell] for the complete list.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSCell/init(textCell:)
-func NewImageCellTextCell(string_ string) NSImageCell {
+func NewNSImageCellTextCell(string_ string) NSImageCell {
 	instance := getNSImageCellClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initTextCell:"), objc.String(string_))
 	return NSImageCellFromID(rv)
 }
 
+// Deprecated: Use [NewNSImageCellTextCell] instead.
+//
+//go:fix inline
+func NewImageCellTextCell(string_ string) NSImageCell {
+	return NewNSImageCellTextCell(string_)
+}
+
 // See: https://developer.apple.com/documentation/AppKit/NSCell/init(coder:)
-func NewImageCellWithCoder(coder foundation.INSCoder) NSImageCell {
+func NewNSImageCellWithCoder(coder foundation.INSCoder) NSImageCell {
 	instance := getNSImageCellClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSImageCellFromID(rv)
+}
+
+// Deprecated: Use [NewNSImageCellWithCoder] instead.
+//
+//go:fix inline
+func NewImageCellWithCoder(coder foundation.INSCoder) NSImageCell {
+	return NewNSImageCellWithCoder(coder)
 }
 
 // The alignment of the receiver’s image relative to its frame.

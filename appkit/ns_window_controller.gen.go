@@ -335,11 +335,25 @@ func NewNSWindowController() NSWindowController {
 	return rv
 }
 
+// Deprecated: Use [NewNSWindowController] instead.
+//
+//go:fix inline
+func NewWindowController() NSWindowController {
+	return NewNSWindowController()
+}
+
 // See: https://developer.apple.com/documentation/AppKit/NSWindowController/init(coder:)
-func NewWindowControllerWithCoder(coder foundation.INSCoder) NSWindowController {
+func NewNSWindowControllerWithCoder(coder foundation.INSCoder) NSWindowController {
 	instance := getNSWindowControllerClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSWindowControllerFromID(rv)
+}
+
+// Deprecated: Use [NewNSWindowControllerWithCoder] instead.
+//
+//go:fix inline
+func NewWindowControllerWithCoder(coder foundation.INSCoder) NSWindowController {
+	return NewNSWindowControllerWithCoder(coder)
 }
 
 // Returns a window controller initialized with a given window.
@@ -366,10 +380,17 @@ func NewWindowControllerWithCoder(coder foundation.INSCoder) NSWindowController 
 // See: https://developer.apple.com/documentation/AppKit/NSWindowController/init(window:)
 //
 // [willCloseNotification]: https://developer.apple.com/documentation/AppKit/NSWindow/willCloseNotification
-func NewWindowControllerWithWindow(window INSWindow) NSWindowController {
+func NewNSWindowControllerWithWindow(window INSWindow) NSWindowController {
 	instance := getNSWindowControllerClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithWindow:"), window)
 	return NSWindowControllerFromID(rv)
+}
+
+// Deprecated: Use [NewNSWindowControllerWithWindow] instead.
+//
+//go:fix inline
+func NewWindowControllerWithWindow(window INSWindow) NSWindowController {
+	return NewNSWindowControllerWithWindow(window)
 }
 
 // Returns a window controller initialized with a nib file.
@@ -385,10 +406,17 @@ func NewWindowControllerWithWindow(window INSWindow) NSWindowController {
 // an empty string.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSWindowController/init(windowNibName:)
-func NewWindowControllerWithWindowNibName(windowNibName NSNibName) NSWindowController {
+func NewNSWindowControllerWithWindowNibName(windowNibName NSNibName) NSWindowController {
 	instance := getNSWindowControllerClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithWindowNibName:"), objc.String(string(windowNibName)))
 	return NSWindowControllerFromID(rv)
+}
+
+// Deprecated: Use [NewNSWindowControllerWithWindowNibName] instead.
+//
+//go:fix inline
+func NewWindowControllerWithWindowNibName(windowNibName NSNibName) NSWindowController {
+	return NewNSWindowControllerWithWindowNibName(windowNibName)
 }
 
 // Returns a window controller initialized with a nib file and a specified
@@ -406,10 +434,17 @@ func NewWindowControllerWithWindowNibName(windowNibName NSNibName) NSWindowContr
 // autosave name for the window’s frame to an empty string.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSWindowController/init(windowNibName:owner:)
-func NewWindowControllerWithWindowNibNameOwner(windowNibName NSNibName, owner objectivec.IObject) NSWindowController {
+func NewNSWindowControllerWithWindowNibNameOwner(windowNibName NSNibName, owner objectivec.IObject) NSWindowController {
 	instance := getNSWindowControllerClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithWindowNibName:owner:"), objc.String(string(windowNibName)), owner)
 	return NSWindowControllerFromID(rv)
+}
+
+// Deprecated: Use [NewNSWindowControllerWithWindowNibNameOwner] instead.
+//
+//go:fix inline
+func NewWindowControllerWithWindowNibNameOwner(windowNibName NSNibName, owner objectivec.IObject) NSWindowController {
+	return NewNSWindowControllerWithWindowNibNameOwner(windowNibName, owner)
 }
 
 // Returns a window controller initialized with a nib file at an absolute path
@@ -430,10 +465,17 @@ func NewWindowControllerWithWindowNibNameOwner(windowNibName NSNibName, owner ob
 // string.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSWindowController/init(windowNibPath:owner:)
-func NewWindowControllerWithWindowNibPathOwner(windowNibPath string, owner objectivec.IObject) NSWindowController {
+func NewNSWindowControllerWithWindowNibPathOwner(windowNibPath string, owner objectivec.IObject) NSWindowController {
 	instance := getNSWindowControllerClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithWindowNibPath:owner:"), objc.String(windowNibPath), owner)
 	return NSWindowControllerFromID(rv)
+}
+
+// Deprecated: Use [NewNSWindowControllerWithWindowNibPathOwner] instead.
+//
+//go:fix inline
+func NewWindowControllerWithWindowNibPathOwner(windowNibPath string, owner objectivec.IObject) NSWindowController {
+	return NewNSWindowControllerWithWindowNibPathOwner(windowNibPath, owner)
 }
 
 // Returns a window controller initialized with a given window.

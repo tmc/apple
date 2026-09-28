@@ -10,7 +10,188 @@ import (
 
 var ()
 
-var ()
+var (
+	//
+	// Deprecated: Deprecated since macOS 10.13. Use [PDFAnnotationKey](<https://developer.apple.com/documentation/PDFKit/PDFAnnotationKey>) constant instead.
+	//
+	// See: https://developer.apple.com/documentation/PDFKit/kPDFAnnotationKey_Action
+	KPDFAnnotationKey_Action PDFAnnotationKey
+	//
+	// Deprecated: Deprecated since macOS 10.13. Use [PDFAnnotationKey](<https://developer.apple.com/documentation/PDFKit/PDFAnnotationKey>) constant instead.
+	//
+	// See: https://developer.apple.com/documentation/PDFKit/kPDFAnnotationKey_AdditionalActions
+	KPDFAnnotationKey_AdditionalActions PDFAnnotationKey
+	//
+	// Deprecated: Deprecated since macOS 10.13. Use [PDFAnnotationKey](<https://developer.apple.com/documentation/PDFKit/PDFAnnotationKey>) constant instead.
+	//
+	// See: https://developer.apple.com/documentation/PDFKit/kPDFAnnotationKey_AppearanceDictionary
+	KPDFAnnotationKey_AppearanceDictionary PDFAnnotationKey
+	//
+	// Deprecated: Deprecated since macOS 10.13. Use [PDFAnnotationKey](<https://developer.apple.com/documentation/PDFKit/PDFAnnotationKey>) constant instead.
+	//
+	// See: https://developer.apple.com/documentation/PDFKit/kPDFAnnotationKey_AppearanceState
+	KPDFAnnotationKey_AppearanceState PDFAnnotationKey
+	//
+	// Deprecated: Deprecated since macOS 10.13. Use [PDFAnnotationKey](<https://developer.apple.com/documentation/PDFKit/PDFAnnotationKey>) constant instead.
+	//
+	// See: https://developer.apple.com/documentation/PDFKit/kPDFAnnotationKey_Border
+	KPDFAnnotationKey_Border PDFAnnotationKey
+	//
+	// Deprecated: Deprecated since macOS 10.13. Use [PDFAnnotationKey](<https://developer.apple.com/documentation/PDFKit/PDFAnnotationKey>) constant instead.
+	//
+	// See: https://developer.apple.com/documentation/PDFKit/kPDFAnnotationKey_BorderStyle
+	KPDFAnnotationKey_BorderStyle PDFAnnotationKey
+	//
+	// Deprecated: Deprecated since macOS 10.13. Use [PDFAnnotationKey](<https://developer.apple.com/documentation/PDFKit/PDFAnnotationKey>) constant instead.
+	//
+	// See: https://developer.apple.com/documentation/PDFKit/kPDFAnnotationKey_Color
+	KPDFAnnotationKey_Color PDFAnnotationKey
+	//
+	// Deprecated: Deprecated since macOS 10.13. Use [PDFAnnotationKey](<https://developer.apple.com/documentation/PDFKit/PDFAnnotationKey>) constant instead.
+	//
+	// See: https://developer.apple.com/documentation/PDFKit/kPDFAnnotationKey_Contents
+	KPDFAnnotationKey_Contents PDFAnnotationKey
+	//
+	// Deprecated: Deprecated since macOS 10.13. Use [PDFAnnotationKey](<https://developer.apple.com/documentation/PDFKit/PDFAnnotationKey>) constant instead.
+	//
+	// See: https://developer.apple.com/documentation/PDFKit/kPDFAnnotationKey_Date
+	KPDFAnnotationKey_Date PDFAnnotationKey
+	//
+	// Deprecated: Deprecated since macOS 10.13. Use [PDFAnnotationKey](<https://developer.apple.com/documentation/PDFKit/PDFAnnotationKey>) constant instead.
+	//
+	// See: https://developer.apple.com/documentation/PDFKit/kPDFAnnotationKey_DefaultAppearance
+	KPDFAnnotationKey_DefaultAppearance PDFAnnotationKey
+	//
+	// Deprecated: Deprecated since macOS 10.13. Use [PDFAnnotationKey](<https://developer.apple.com/documentation/PDFKit/PDFAnnotationKey>) constant instead.
+	//
+	// See: https://developer.apple.com/documentation/PDFKit/kPDFAnnotationKey_Destination
+	KPDFAnnotationKey_Destination PDFAnnotationKey
+	//
+	// Deprecated: Deprecated since macOS 10.13. Use [PDFAnnotationKey](<https://developer.apple.com/documentation/PDFKit/PDFAnnotationKey>) constant instead.
+	//
+	// See: https://developer.apple.com/documentation/PDFKit/kPDFAnnotationKey_Flags
+	KPDFAnnotationKey_Flags PDFAnnotationKey
+	//
+	// Deprecated: Deprecated since macOS 10.13. Use [PDFAnnotationKey](<https://developer.apple.com/documentation/PDFKit/PDFAnnotationKey>) constant instead.
+	//
+	// See: https://developer.apple.com/documentation/PDFKit/kPDFAnnotationKey_HighlightingMode
+	KPDFAnnotationKey_HighlightingMode PDFAnnotationKey
+	//
+	// Deprecated: Deprecated since macOS 10.13. Use [PDFAnnotationKey](<https://developer.apple.com/documentation/PDFKit/PDFAnnotationKey>) constant instead.
+	//
+	// See: https://developer.apple.com/documentation/PDFKit/kPDFAnnotationKey_IconName
+	KPDFAnnotationKey_IconName PDFAnnotationKey
+	//
+	// Deprecated: Deprecated since macOS 10.13. Use [PDFAnnotationKey](<https://developer.apple.com/documentation/PDFKit/PDFAnnotationKey>) constant instead.
+	//
+	// See: https://developer.apple.com/documentation/PDFKit/kPDFAnnotationKey_Inklist
+	KPDFAnnotationKey_Inklist PDFAnnotationKey
+	//
+	// Deprecated: Deprecated since macOS 10.13. Use [PDFAnnotationKey](<https://developer.apple.com/documentation/PDFKit/PDFAnnotationKey>) constant instead.
+	//
+	// See: https://developer.apple.com/documentation/PDFKit/kPDFAnnotationKey_InteriorColor
+	KPDFAnnotationKey_InteriorColor PDFAnnotationKey
+	//
+	// Deprecated: Deprecated since macOS 10.13. Use [PDFAnnotationKey](<https://developer.apple.com/documentation/PDFKit/PDFAnnotationKey>) constant instead.
+	//
+	// See: https://developer.apple.com/documentation/PDFKit/kPDFAnnotationKey_LineEndingStyles
+	KPDFAnnotationKey_LineEndingStyles PDFAnnotationKey
+	//
+	// Deprecated: Deprecated since macOS 10.13. Use [PDFAnnotationKey](<https://developer.apple.com/documentation/PDFKit/PDFAnnotationKey>) constant instead.
+	//
+	// See: https://developer.apple.com/documentation/PDFKit/kPDFAnnotationKey_LinePoints
+	KPDFAnnotationKey_LinePoints PDFAnnotationKey
+	//
+	// Deprecated: Deprecated since macOS 10.13. Use [PDFAnnotationKey](<https://developer.apple.com/documentation/PDFKit/PDFAnnotationKey>) constant instead.
+	//
+	// See: https://developer.apple.com/documentation/PDFKit/kPDFAnnotationKey_Name
+	KPDFAnnotationKey_Name PDFAnnotationKey
+	//
+	// Deprecated: Deprecated since macOS 10.13. Use [PDFAnnotationKey](<https://developer.apple.com/documentation/PDFKit/PDFAnnotationKey>) constant instead.
+	//
+	// See: https://developer.apple.com/documentation/PDFKit/kPDFAnnotationKey_Open
+	KPDFAnnotationKey_Open PDFAnnotationKey
+	//
+	// Deprecated: Deprecated since macOS 10.13. Use [PDFAnnotationKey](<https://developer.apple.com/documentation/PDFKit/PDFAnnotationKey>) constant instead.
+	//
+	// See: https://developer.apple.com/documentation/PDFKit/kPDFAnnotationKey_Page
+	KPDFAnnotationKey_Page PDFAnnotationKey
+	//
+	// Deprecated: Deprecated since macOS 10.13. Use [PDFAnnotationKey](<https://developer.apple.com/documentation/PDFKit/PDFAnnotationKey>) constant instead.
+	//
+	// See: https://developer.apple.com/documentation/PDFKit/kPDFAnnotationKey_Parent
+	KPDFAnnotationKey_Parent PDFAnnotationKey
+	//
+	// Deprecated: Deprecated since macOS 10.13. Use [PDFAnnotationKey](<https://developer.apple.com/documentation/PDFKit/PDFAnnotationKey>) constant instead.
+	//
+	// See: https://developer.apple.com/documentation/PDFKit/kPDFAnnotationKey_Popup
+	KPDFAnnotationKey_Popup PDFAnnotationKey
+	//
+	// Deprecated: Deprecated since macOS 10.13. Use [PDFAnnotationKey](<https://developer.apple.com/documentation/PDFKit/PDFAnnotationKey>) constant instead.
+	//
+	// See: https://developer.apple.com/documentation/PDFKit/kPDFAnnotationKey_QuadPoints
+	KPDFAnnotationKey_QuadPoints PDFAnnotationKey
+	//
+	// Deprecated: Deprecated since macOS 10.13. Use [PDFAnnotationKey](<https://developer.apple.com/documentation/PDFKit/PDFAnnotationKey>) constant instead.
+	//
+	// See: https://developer.apple.com/documentation/PDFKit/kPDFAnnotationKey_Quadding
+	KPDFAnnotationKey_Quadding PDFAnnotationKey
+	//
+	// Deprecated: Deprecated since macOS 10.13. Use [PDFAnnotationKey](<https://developer.apple.com/documentation/PDFKit/PDFAnnotationKey>) constant instead.
+	//
+	// See: https://developer.apple.com/documentation/PDFKit/kPDFAnnotationKey_Rect
+	KPDFAnnotationKey_Rect PDFAnnotationKey
+	//
+	// Deprecated: Deprecated since macOS 10.13. Use [PDFAnnotationKey](<https://developer.apple.com/documentation/PDFKit/PDFAnnotationKey>) constant instead.
+	//
+	// See: https://developer.apple.com/documentation/PDFKit/kPDFAnnotationKey_Subtype
+	KPDFAnnotationKey_Subtype PDFAnnotationKey
+	//
+	// Deprecated: Deprecated since macOS 10.13. Use [PDFAnnotationKey](<https://developer.apple.com/documentation/PDFKit/PDFAnnotationKey>) constant instead.
+	//
+	// See: https://developer.apple.com/documentation/PDFKit/kPDFAnnotationKey_TextLabel
+	KPDFAnnotationKey_TextLabel PDFAnnotationKey
+	//
+	// Deprecated: Deprecated since macOS 10.13. Use [PDFAnnotationKey](<https://developer.apple.com/documentation/PDFKit/PDFAnnotationKey>) constant instead.
+	//
+	// See: https://developer.apple.com/documentation/PDFKit/kPDFAnnotationKey_WidgetAppearanceDictionary
+	KPDFAnnotationKey_WidgetAppearanceDictionary PDFAnnotationKey
+	//
+	// Deprecated: Deprecated since macOS 10.13. Use [PDFAnnotationKey](<https://developer.apple.com/documentation/PDFKit/PDFAnnotationKey>) constant instead.
+	//
+	// See: https://developer.apple.com/documentation/PDFKit/kPDFAnnotationKey_WidgetDefaultValue
+	KPDFAnnotationKey_WidgetDefaultValue PDFAnnotationKey
+	//
+	// Deprecated: Deprecated since macOS 10.13. Use [PDFAnnotationKey](<https://developer.apple.com/documentation/PDFKit/PDFAnnotationKey>) constant instead.
+	//
+	// See: https://developer.apple.com/documentation/PDFKit/kPDFAnnotationKey_WidgetFieldFlags
+	KPDFAnnotationKey_WidgetFieldFlags PDFAnnotationKey
+	//
+	// Deprecated: Deprecated since macOS 10.13. Use [PDFAnnotationKey](<https://developer.apple.com/documentation/PDFKit/PDFAnnotationKey>) constant instead.
+	//
+	// See: https://developer.apple.com/documentation/PDFKit/kPDFAnnotationKey_WidgetFieldType
+	KPDFAnnotationKey_WidgetFieldType PDFAnnotationKey
+	//
+	// Deprecated: Deprecated since macOS 10.13. Use [PDFAnnotationKey](<https://developer.apple.com/documentation/PDFKit/PDFAnnotationKey>) constant instead.
+	//
+	// See: https://developer.apple.com/documentation/PDFKit/kPDFAnnotationKey_WidgetMaxLen
+	KPDFAnnotationKey_WidgetMaxLen PDFAnnotationKey
+	//
+	// Deprecated: Deprecated since macOS 10.13. Use [PDFAnnotationKey](<https://developer.apple.com/documentation/PDFKit/PDFAnnotationKey>) constant instead.
+	//
+	// See: https://developer.apple.com/documentation/PDFKit/kPDFAnnotationKey_WidgetOptions
+	KPDFAnnotationKey_WidgetOptions PDFAnnotationKey
+	//
+	// Deprecated: Deprecated since macOS 10.13. Use [PDFAnnotationKey](<https://developer.apple.com/documentation/PDFKit/PDFAnnotationKey>) constant instead.
+	//
+	// See: https://developer.apple.com/documentation/PDFKit/kPDFAnnotationKey_WidgetTextLabelUI
+	KPDFAnnotationKey_WidgetTextLabelUI PDFAnnotationKey
+	//
+	// Deprecated: Deprecated since macOS 10.13. Use [PDFAnnotationKey](<https://developer.apple.com/documentation/PDFKit/PDFAnnotationKey>) constant instead.
+	//
+	// See: https://developer.apple.com/documentation/PDFKit/kPDFAnnotationKey_WidgetValue
+	KPDFAnnotationKey_WidgetValue PDFAnnotationKey
+)
 
 var ()
 
@@ -965,6 +1146,150 @@ func init() {
 				PDFViewVisiblePagesChangedNotification = foundation.NSNotificationName(objc.GoString(cstr))
 			}
 		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "kPDFAnnotationKey_Action"); err == nil && ptr != 0 {
+		KPDFAnnotationKey_Action = objc.ValueAt[PDFAnnotationKey](ptr)
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "kPDFAnnotationKey_AdditionalActions"); err == nil && ptr != 0 {
+		KPDFAnnotationKey_AdditionalActions = objc.ValueAt[PDFAnnotationKey](ptr)
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "kPDFAnnotationKey_AppearanceDictionary"); err == nil && ptr != 0 {
+		KPDFAnnotationKey_AppearanceDictionary = objc.ValueAt[PDFAnnotationKey](ptr)
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "kPDFAnnotationKey_AppearanceState"); err == nil && ptr != 0 {
+		KPDFAnnotationKey_AppearanceState = objc.ValueAt[PDFAnnotationKey](ptr)
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "kPDFAnnotationKey_Border"); err == nil && ptr != 0 {
+		KPDFAnnotationKey_Border = objc.ValueAt[PDFAnnotationKey](ptr)
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "kPDFAnnotationKey_BorderStyle"); err == nil && ptr != 0 {
+		KPDFAnnotationKey_BorderStyle = objc.ValueAt[PDFAnnotationKey](ptr)
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "kPDFAnnotationKey_Color"); err == nil && ptr != 0 {
+		KPDFAnnotationKey_Color = objc.ValueAt[PDFAnnotationKey](ptr)
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "kPDFAnnotationKey_Contents"); err == nil && ptr != 0 {
+		KPDFAnnotationKey_Contents = objc.ValueAt[PDFAnnotationKey](ptr)
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "kPDFAnnotationKey_Date"); err == nil && ptr != 0 {
+		KPDFAnnotationKey_Date = objc.ValueAt[PDFAnnotationKey](ptr)
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "kPDFAnnotationKey_DefaultAppearance"); err == nil && ptr != 0 {
+		KPDFAnnotationKey_DefaultAppearance = objc.ValueAt[PDFAnnotationKey](ptr)
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "kPDFAnnotationKey_Destination"); err == nil && ptr != 0 {
+		KPDFAnnotationKey_Destination = objc.ValueAt[PDFAnnotationKey](ptr)
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "kPDFAnnotationKey_Flags"); err == nil && ptr != 0 {
+		KPDFAnnotationKey_Flags = objc.ValueAt[PDFAnnotationKey](ptr)
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "kPDFAnnotationKey_HighlightingMode"); err == nil && ptr != 0 {
+		KPDFAnnotationKey_HighlightingMode = objc.ValueAt[PDFAnnotationKey](ptr)
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "kPDFAnnotationKey_IconName"); err == nil && ptr != 0 {
+		KPDFAnnotationKey_IconName = objc.ValueAt[PDFAnnotationKey](ptr)
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "kPDFAnnotationKey_Inklist"); err == nil && ptr != 0 {
+		KPDFAnnotationKey_Inklist = objc.ValueAt[PDFAnnotationKey](ptr)
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "kPDFAnnotationKey_InteriorColor"); err == nil && ptr != 0 {
+		KPDFAnnotationKey_InteriorColor = objc.ValueAt[PDFAnnotationKey](ptr)
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "kPDFAnnotationKey_LineEndingStyles"); err == nil && ptr != 0 {
+		KPDFAnnotationKey_LineEndingStyles = objc.ValueAt[PDFAnnotationKey](ptr)
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "kPDFAnnotationKey_LinePoints"); err == nil && ptr != 0 {
+		KPDFAnnotationKey_LinePoints = objc.ValueAt[PDFAnnotationKey](ptr)
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "kPDFAnnotationKey_Name"); err == nil && ptr != 0 {
+		KPDFAnnotationKey_Name = objc.ValueAt[PDFAnnotationKey](ptr)
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "kPDFAnnotationKey_Open"); err == nil && ptr != 0 {
+		KPDFAnnotationKey_Open = objc.ValueAt[PDFAnnotationKey](ptr)
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "kPDFAnnotationKey_Page"); err == nil && ptr != 0 {
+		KPDFAnnotationKey_Page = objc.ValueAt[PDFAnnotationKey](ptr)
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "kPDFAnnotationKey_Parent"); err == nil && ptr != 0 {
+		KPDFAnnotationKey_Parent = objc.ValueAt[PDFAnnotationKey](ptr)
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "kPDFAnnotationKey_Popup"); err == nil && ptr != 0 {
+		KPDFAnnotationKey_Popup = objc.ValueAt[PDFAnnotationKey](ptr)
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "kPDFAnnotationKey_QuadPoints"); err == nil && ptr != 0 {
+		KPDFAnnotationKey_QuadPoints = objc.ValueAt[PDFAnnotationKey](ptr)
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "kPDFAnnotationKey_Quadding"); err == nil && ptr != 0 {
+		KPDFAnnotationKey_Quadding = objc.ValueAt[PDFAnnotationKey](ptr)
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "kPDFAnnotationKey_Rect"); err == nil && ptr != 0 {
+		KPDFAnnotationKey_Rect = objc.ValueAt[PDFAnnotationKey](ptr)
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "kPDFAnnotationKey_Subtype"); err == nil && ptr != 0 {
+		KPDFAnnotationKey_Subtype = objc.ValueAt[PDFAnnotationKey](ptr)
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "kPDFAnnotationKey_TextLabel"); err == nil && ptr != 0 {
+		KPDFAnnotationKey_TextLabel = objc.ValueAt[PDFAnnotationKey](ptr)
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "kPDFAnnotationKey_WidgetAppearanceDictionary"); err == nil && ptr != 0 {
+		KPDFAnnotationKey_WidgetAppearanceDictionary = objc.ValueAt[PDFAnnotationKey](ptr)
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "kPDFAnnotationKey_WidgetDefaultValue"); err == nil && ptr != 0 {
+		KPDFAnnotationKey_WidgetDefaultValue = objc.ValueAt[PDFAnnotationKey](ptr)
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "kPDFAnnotationKey_WidgetFieldFlags"); err == nil && ptr != 0 {
+		KPDFAnnotationKey_WidgetFieldFlags = objc.ValueAt[PDFAnnotationKey](ptr)
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "kPDFAnnotationKey_WidgetFieldType"); err == nil && ptr != 0 {
+		KPDFAnnotationKey_WidgetFieldType = objc.ValueAt[PDFAnnotationKey](ptr)
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "kPDFAnnotationKey_WidgetMaxLen"); err == nil && ptr != 0 {
+		KPDFAnnotationKey_WidgetMaxLen = objc.ValueAt[PDFAnnotationKey](ptr)
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "kPDFAnnotationKey_WidgetOptions"); err == nil && ptr != 0 {
+		KPDFAnnotationKey_WidgetOptions = objc.ValueAt[PDFAnnotationKey](ptr)
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "kPDFAnnotationKey_WidgetTextLabelUI"); err == nil && ptr != 0 {
+		KPDFAnnotationKey_WidgetTextLabelUI = objc.ValueAt[PDFAnnotationKey](ptr)
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "kPDFAnnotationKey_WidgetValue"); err == nil && ptr != 0 {
+		KPDFAnnotationKey_WidgetValue = objc.ValueAt[PDFAnnotationKey](ptr)
 	}
 
 }

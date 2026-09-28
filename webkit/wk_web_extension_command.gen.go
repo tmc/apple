@@ -137,6 +137,13 @@ func NewWKWebExtensionCommand() WKWebExtensionCommand {
 	return rv
 }
 
+// Deprecated: Use [NewWKWebExtensionCommand] instead.
+//
+//go:fix inline
+func NewWebExtensionCommand() WKWebExtensionCommand {
+	return NewWKWebExtensionCommand()
+}
+
 // The primary key used to trigger the command, distinct from any modifier
 // flags.
 //

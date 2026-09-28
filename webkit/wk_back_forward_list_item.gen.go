@@ -126,6 +126,13 @@ func NewWKBackForwardListItem() WKBackForwardListItem {
 	return rv
 }
 
+// Deprecated: Use [NewWKBackForwardListItem] instead.
+//
+//go:fix inline
+func NewBackForwardListItem() WKBackForwardListItem {
+	return NewWKBackForwardListItem()
+}
+
 // The title of the webpage this item represents.
 //
 // See: https://developer.apple.com/documentation/WebKit/WKBackForwardListItem/title

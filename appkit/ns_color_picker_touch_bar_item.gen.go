@@ -69,6 +69,10 @@ func (nc NSColorPickerTouchBarItemClass) Alloc() NSColorPickerTouchBarItem {
 //   - [NSColorPickerTouchBarItem.Action]: The selector on the target object that is invoked when a user interacts with the color picker.
 //   - [NSColorPickerTouchBarItem.SetAction]
 //
+// # Configuring bar customization
+//
+//   - [NSColorPickerTouchBarItem.SetCustomizationLabel]: The user-visible string identifying this item during touch bar customization.
+//
 // See: https://developer.apple.com/documentation/AppKit/NSColorPickerTouchBarItem
 //
 // [Human Interface Guidelines]: https://developer.apple.com/design/human-interface-guidelines/macos/touch-bar/touch-bar-controls-and-views/#color-pickers
@@ -108,6 +112,10 @@ func NSColorPickerTouchBarItemFromID(id objc.ID) NSColorPickerTouchBarItem {
 //   - [INSColorPickerTouchBarItem.Action]: The selector on the target object that is invoked when a user interacts with the color picker.
 //   - [INSColorPickerTouchBarItem.SetAction]
 //
+// # Configuring bar customization
+//
+//   - [INSColorPickerTouchBarItem.SetCustomizationLabel]: The user-visible string identifying this item during touch bar customization.
+//
 // See: https://developer.apple.com/documentation/AppKit/NSColorPickerTouchBarItem
 type INSColorPickerTouchBarItem interface {
 	INSTouchBarItem
@@ -136,8 +144,13 @@ type INSColorPickerTouchBarItem interface {
 	Target() objectivec.IObject
 	SetTarget(value objectivec.IObject)
 	// The selector on the target object that is invoked when a user interacts with the color picker.
-	Action() objectivec.SEL
-	SetAction(value objectivec.SEL)
+	Action() objc.SEL
+	SetAction(value objc.SEL)
+
+	// Topic: Configuring bar customization
+
+	// The user-visible string identifying this item during touch bar customization.
+	SetCustomizationLabel(value string)
 }
 
 // Init initializes the instance.
@@ -159,13 +172,27 @@ func NewNSColorPickerTouchBarItem() NSColorPickerTouchBarItem {
 	return rv
 }
 
+// Deprecated: Use [NewNSColorPickerTouchBarItem] instead.
+//
+//go:fix inline
+func NewColorPickerTouchBarItem() NSColorPickerTouchBarItem {
+	return NewNSColorPickerTouchBarItem()
+}
+
 // Initializes and returns a new item from a storyboard or nib file.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTouchBarItem/init(coder:)
-func NewColorPickerTouchBarItemWithCoder(coder foundation.INSCoder) NSColorPickerTouchBarItem {
+func NewNSColorPickerTouchBarItemWithCoder(coder foundation.INSCoder) NSColorPickerTouchBarItem {
 	instance := getNSColorPickerTouchBarItemClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSColorPickerTouchBarItemFromID(rv)
+}
+
+// Deprecated: Use [NewNSColorPickerTouchBarItemWithCoder] instead.
+//
+//go:fix inline
+func NewColorPickerTouchBarItemWithCoder(coder foundation.INSCoder) NSColorPickerTouchBarItem {
+	return NewNSColorPickerTouchBarItemWithCoder(coder)
 }
 
 // Creates a new item with the specified identifier.
@@ -176,10 +203,17 @@ func NewColorPickerTouchBarItemWithCoder(coder foundation.INSCoder) NSColorPicke
 // every item, except for space items.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTouchBarItem/init(identifier:)
-func NewColorPickerTouchBarItemWithIdentifier(identifier NSTouchBarItemIdentifier) NSColorPickerTouchBarItem {
+func NewNSColorPickerTouchBarItemWithIdentifier(identifier NSTouchBarItemIdentifier) NSColorPickerTouchBarItem {
 	instance := getNSColorPickerTouchBarItemClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithIdentifier:"), objc.String(string(identifier)))
 	return NSColorPickerTouchBarItemFromID(rv)
+}
+
+// Deprecated: Use [NewNSColorPickerTouchBarItemWithIdentifier] instead.
+//
+//go:fix inline
+func NewColorPickerTouchBarItemWithIdentifier(identifier NSTouchBarItemIdentifier) NSColorPickerTouchBarItem {
+	return NewNSColorPickerTouchBarItemWithIdentifier(identifier)
 }
 
 // Creates a bar item with the standard color picker icon.
@@ -307,10 +341,17 @@ func (c NSColorPickerTouchBarItem) SetTarget(value objectivec.IObject) {
 // with the color picker.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSColorPickerTouchBarItem/action
-func (c NSColorPickerTouchBarItem) Action() objectivec.SEL {
+func (c NSColorPickerTouchBarItem) Action() objc.SEL {
 	rv := objc.Send[objc.SEL](c.ID, objc.Sel("action"))
-	return objectivec.SEL(rv)
+	return rv
 }
-func (c NSColorPickerTouchBarItem) SetAction(value objectivec.SEL) {
+func (c NSColorPickerTouchBarItem) SetAction(value objc.SEL) {
 	objc.Send[struct{}](c.ID, objc.Sel("setAction:"), value)
+}
+
+// SetCustomizationLabel sets the customizationLabel property. The superclass provides its getter.
+//
+// See: https://developer.apple.com/documentation/AppKit/NSColorPickerTouchBarItem/customizationLabel
+func (c NSColorPickerTouchBarItem) SetCustomizationLabel(value string) {
+	objc.Send[struct{}](c.ID, objc.Sel("setCustomizationLabel:"), objc.String(value))
 }

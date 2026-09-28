@@ -207,6 +207,13 @@ func NewNSMediaLibraryBrowserController() NSMediaLibraryBrowserController {
 	return rv
 }
 
+// Deprecated: Use [NewNSMediaLibraryBrowserController] instead.
+//
+//go:fix inline
+func NewMediaLibraryBrowserController() NSMediaLibraryBrowserController {
+	return NewNSMediaLibraryBrowserController()
+}
+
 // Toggles the visibility of the Media Library Browser.
 //
 // sender: The sender of the message.

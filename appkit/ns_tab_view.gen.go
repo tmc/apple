@@ -101,6 +101,11 @@ func (nc NSTabViewClass) Alloc() NSTabView {
 //   - [NSTabView.Font]: The font used for the tab view’s label text.
 //   - [NSTabView.SetFont]
 //
+// # Modifying Controls Tint
+//
+//   - [NSTabView.ControlTint]: The tab view’s control tint.
+//   - [NSTabView.SetControlTint]
+//
 // # Manipulating the Background
 //
 //   - [NSTabView.DrawsBackground]: A Boolean value that indicates if the tab view draws a background color when its type is [NSNoTabsNoBorder].
@@ -184,6 +189,11 @@ func NSTabViewFromID(id objc.ID) NSTabView {
 //
 //   - [INSTabView.Font]: The font used for the tab view’s label text.
 //   - [INSTabView.SetFont]
+//
+// # Modifying Controls Tint
+//
+//   - [INSTabView.ControlTint]: The tab view’s control tint.
+//   - [INSTabView.SetControlTint]
 //
 // # Manipulating the Background
 //
@@ -276,6 +286,12 @@ type INSTabView interface {
 	Font() INSFont
 	SetFont(value INSFont)
 
+	// Topic: Modifying Controls Tint
+
+	// The tab view’s control tint.
+	ControlTint() NSControlTint
+	SetControlTint(value NSControlTint)
+
 	// Topic: Manipulating the Background
 
 	// A Boolean value that indicates if the tab view draws a background color when its type is [NSNoTabsNoBorder].
@@ -323,6 +339,13 @@ func NewNSTabView() NSTabView {
 	return rv
 }
 
+// Deprecated: Use [NewNSTabView] instead.
+//
+//go:fix inline
+func NewTabView() NSTabView {
+	return NewNSTabView()
+}
+
 // Initializes a view using from data in the specified coder object.
 //
 // coder: The coder object that contains the view’s configuration details.
@@ -332,10 +355,17 @@ func NewNSTabView() NSTabView {
 // An initialized view or `nil` if AppKit couldn’t create the object.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSView/init(coder:)
-func NewTabViewWithCoder(coder foundation.INSCoder) NSTabView {
+func NewNSTabViewWithCoder(coder foundation.INSCoder) NSTabView {
 	instance := getNSTabViewClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSTabViewFromID(rv)
+}
+
+// Deprecated: Use [NewNSTabViewWithCoder] instead.
+//
+//go:fix inline
+func NewTabViewWithCoder(coder foundation.INSCoder) NSTabView {
+	return NewNSTabViewWithCoder(coder)
 }
 
 // Initializes and returns a newly allocated [NSView] object with a specified
@@ -354,10 +384,17 @@ func NewTabViewWithCoder(coder foundation.INSCoder) NSTabView {
 // [NSView] class.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSView/init(frame:)
-func NewTabViewWithFrame(frameRect corefoundation.CGRect) NSTabView {
+func NewNSTabViewWithFrame(frameRect corefoundation.CGRect) NSTabView {
 	instance := getNSTabViewClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithFrame:"), frameRect)
 	return NSTabViewFromID(rv)
+}
+
+// Deprecated: Use [NewNSTabViewWithFrame] instead.
+//
+//go:fix inline
+func NewTabViewWithFrame(frameRect corefoundation.CGRect) NSTabView {
+	return NewNSTabViewWithFrame(frameRect)
 }
 
 // Adds the specified tab item.
@@ -691,6 +728,24 @@ func (t NSTabView) Font() INSFont {
 }
 func (t NSTabView) SetFont(value INSFont) {
 	objc.Send[struct{}](t.ID, objc.Sel("setFont:"), value)
+}
+
+// The tab view’s control tint.
+//
+// # Discussion
+//
+// The valid values for this property are described in [NSControlTint]. The
+// default value of this property is [NSDefaultControlTint].
+//
+// See: https://developer.apple.com/documentation/AppKit/NSTabView/controlTint
+//
+// [NSControlTint]: https://developer.apple.com/documentation/AppKit/NSControlTint
+func (t NSTabView) ControlTint() NSControlTint {
+	rv := objc.Send[NSControlTint](t.ID, objc.Sel("controlTint"))
+	return NSControlTint(rv)
+}
+func (t NSTabView) SetControlTint(value NSControlTint) {
+	objc.Send[struct{}](t.ID, objc.Sel("setControlTint:"), value)
 }
 
 // A Boolean value that indicates if the tab view draws a background color

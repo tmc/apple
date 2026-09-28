@@ -120,13 +120,27 @@ func NewNSSwitch() NSSwitch {
 	return rv
 }
 
+// Deprecated: Use [NewNSSwitch] instead.
+//
+//go:fix inline
+func NewSwitch() NSSwitch {
+	return NewNSSwitch()
+}
+
 // Initializes a control with data in an unarchiver.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSControl/init(coder:)
-func NewSwitchWithCoder(coder foundation.INSCoder) NSSwitch {
+func NewNSSwitchWithCoder(coder foundation.INSCoder) NSSwitch {
 	instance := getNSSwitchClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSSwitchFromID(rv)
+}
+
+// Deprecated: Use [NewNSSwitchWithCoder] instead.
+//
+//go:fix inline
+func NewSwitchWithCoder(coder foundation.INSCoder) NSSwitch {
+	return NewNSSwitchWithCoder(coder)
 }
 
 // Initializes a control with the specified frame rectangle.
@@ -149,10 +163,17 @@ func NewSwitchWithCoder(coder foundation.INSCoder) NSSwitch {
 // initializer for [NSControl].
 //
 // See: https://developer.apple.com/documentation/AppKit/NSControl/init(frame:)
-func NewSwitchWithFrame(frameRect corefoundation.CGRect) NSSwitch {
+func NewNSSwitchWithFrame(frameRect corefoundation.CGRect) NSSwitch {
 	instance := getNSSwitchClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithFrame:"), frameRect)
 	return NSSwitchFromID(rv)
+}
+
+// Deprecated: Use [NewNSSwitchWithFrame] instead.
+//
+//go:fix inline
+func NewSwitchWithFrame(frameRect corefoundation.CGRect) NSSwitch {
+	return NewNSSwitchWithFrame(frameRect)
 }
 
 // The current position of the switch.

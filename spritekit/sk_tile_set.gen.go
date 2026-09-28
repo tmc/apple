@@ -159,6 +159,13 @@ func NewSKTileSet() SKTileSet {
 	return rv
 }
 
+// Deprecated: Use [NewSKTileSet] instead.
+//
+//go:fix inline
+func NewTileSet() SKTileSet {
+	return NewSKTileSet()
+}
+
 // Initializes a tile set from a URL to an archived .sks file.
 //
 // url: The URL of a tile set file.
@@ -169,9 +176,16 @@ func NewSKTileSet() SKTileSet {
 // file.
 //
 // See: https://developer.apple.com/documentation/SpriteKit/SKTileSet/init(from:)
-func NewTileSetFromURL(url foundation.NSURL) SKTileSet {
+func NewSKTileSetFromURL(url foundation.NSURL) SKTileSet {
 	rv := objc.Send[objc.ID](objc.ID(getSKTileSetClass().class), objc.Sel("tileSetFromURL:"), url)
 	return SKTileSetFromID(rv)
+}
+
+// Deprecated: Use [NewSKTileSetFromURL] instead.
+//
+//go:fix inline
+func NewTileSetFromURL(url foundation.NSURL) SKTileSet {
+	return NewSKTileSetFromURL(url)
 }
 
 // Initializes a tile set by searching the app bundle for an archived
@@ -184,9 +198,16 @@ func NewTileSetFromURL(url foundation.NSURL) SKTileSet {
 // A new tile set or `nil` if a tile set with a matching name cannot be found.
 //
 // See: https://developer.apple.com/documentation/SpriteKit/SKTileSet/init(named:)
-func NewTileSetNamed(name string) SKTileSet {
+func NewSKTileSetNamed(name string) SKTileSet {
 	rv := objc.Send[objc.ID](objc.ID(getSKTileSetClass().class), objc.Sel("tileSetNamed:"), objc.String(name))
 	return SKTileSetFromID(rv)
+}
+
+// Deprecated: Use [NewSKTileSetNamed] instead.
+//
+//go:fix inline
+func NewTileSetNamed(name string) SKTileSet {
+	return NewSKTileSetNamed(name)
 }
 
 // Initializes a new tile set with an array of tile groups and rectangular
@@ -199,10 +220,17 @@ func NewTileSetNamed(name string) SKTileSet {
 // A new tile set.
 //
 // See: https://developer.apple.com/documentation/SpriteKit/SKTileSet/init(tileGroups:)
-func NewTileSetWithTileGroups(tileGroups []SKTileGroup) SKTileSet {
+func NewSKTileSetWithTileGroups(tileGroups []SKTileGroup) SKTileSet {
 	instance := getSKTileSetClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithTileGroups:"), objectivec.IObjectSliceToNSArray(tileGroups))
 	return SKTileSetFromID(rv)
+}
+
+// Deprecated: Use [NewSKTileSetWithTileGroups] instead.
+//
+//go:fix inline
+func NewTileSetWithTileGroups(tileGroups []SKTileGroup) SKTileSet {
+	return NewSKTileSetWithTileGroups(tileGroups)
 }
 
 // Initializes a new tile set with an array of tile groups and specified
@@ -217,10 +245,17 @@ func NewTileSetWithTileGroups(tileGroups []SKTileGroup) SKTileSet {
 // A new tile set.
 //
 // See: https://developer.apple.com/documentation/SpriteKit/SKTileSet/init(tileGroups:tileSetType:)
-func NewTileSetWithTileGroupsTileSetType(tileGroups []SKTileGroup, tileSetType SKTileSetType) SKTileSet {
+func NewSKTileSetWithTileGroupsTileSetType(tileGroups []SKTileGroup, tileSetType SKTileSetType) SKTileSet {
 	instance := getSKTileSetClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithTileGroups:tileSetType:"), objectivec.IObjectSliceToNSArray(tileGroups), tileSetType)
 	return SKTileSetFromID(rv)
+}
+
+// Deprecated: Use [NewSKTileSetWithTileGroupsTileSetType] instead.
+//
+//go:fix inline
+func NewTileSetWithTileGroupsTileSetType(tileGroups []SKTileGroup, tileSetType SKTileSetType) SKTileSet {
+	return NewSKTileSetWithTileGroupsTileSetType(tileGroups, tileSetType)
 }
 
 // Initializes a new tile set with an array of tile groups and rectangular

@@ -175,6 +175,13 @@ func NewNSOpenPanel() NSOpenPanel {
 	return rv
 }
 
+// Deprecated: Use [NewNSOpenPanel] instead.
+//
+//go:fix inline
+func NewOpenPanel() NSOpenPanel {
+	return NewNSOpenPanel()
+}
+
 // Creates a titled window that contains the specified content view
 // controller.
 //
@@ -200,9 +207,16 @@ func NewNSOpenPanel() NSOpenPanel {
 // retained to keep the window instance alive.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSWindow/init(contentViewController:)
-func NewOpenPanelWindowWithContentViewController(contentViewController INSViewController) NSOpenPanel {
+func NewNSOpenPanelWindowWithContentViewController(contentViewController INSViewController) NSOpenPanel {
 	rv := objc.Send[objc.ID](objc.ID(getNSOpenPanelClass().class), objc.Sel("windowWithContentViewController:"), contentViewController)
 	return NSOpenPanelFromID(rv)
+}
+
+// Deprecated: Use [NewNSOpenPanelWindowWithContentViewController] instead.
+//
+//go:fix inline
+func NewOpenPanelWindowWithContentViewController(contentViewController INSViewController) NSOpenPanel {
+	return NewNSOpenPanelWindowWithContentViewController(contentViewController)
 }
 
 // Creates a new responder object with data in an unarchiver.
@@ -210,10 +224,17 @@ func NewOpenPanelWindowWithContentViewController(contentViewController INSViewCo
 // coder: An unarchiver object.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSResponder/init(coder:)
-func NewOpenPanelWithCoder(coder foundation.INSCoder) NSOpenPanel {
+func NewNSOpenPanelWithCoder(coder foundation.INSCoder) NSOpenPanel {
 	instance := getNSOpenPanelClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSOpenPanelFromID(rv)
+}
+
+// Deprecated: Use [NewNSOpenPanelWithCoder] instead.
+//
+//go:fix inline
+func NewOpenPanelWithCoder(coder foundation.INSCoder) NSOpenPanel {
+	return NewNSOpenPanelWithCoder(coder)
 }
 
 // Initializes the window with the specified values.
@@ -258,10 +279,17 @@ func NewOpenPanelWithCoder(coder foundation.INSCoder) NSOpenPanel {
 //
 // [NSWindow.StyleMask]: https://developer.apple.com/documentation/AppKit/NSWindow/StyleMask-swift.struct
 // [NSWindow.BackingStoreType]: https://developer.apple.com/documentation/AppKit/NSWindow/BackingStoreType
-func NewOpenPanelWithContentRectStyleMaskBackingDefer(contentRect corefoundation.CGRect, style NSWindowStyleMask, backingStoreType NSBackingStoreType, flag bool) NSOpenPanel {
+func NewNSOpenPanelWithContentRectStyleMaskBackingDefer(contentRect corefoundation.CGRect, style NSWindowStyleMask, backingStoreType NSBackingStoreType, flag bool) NSOpenPanel {
 	instance := getNSOpenPanelClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithContentRect:styleMask:backing:defer:"), contentRect, style, backingStoreType, flag)
 	return NSOpenPanelFromID(rv)
+}
+
+// Deprecated: Use [NewNSOpenPanelWithContentRectStyleMaskBackingDefer] instead.
+//
+//go:fix inline
+func NewOpenPanelWithContentRectStyleMaskBackingDefer(contentRect corefoundation.CGRect, style NSWindowStyleMask, backingStoreType NSBackingStoreType, flag bool) NSOpenPanel {
+	return NewNSOpenPanelWithContentRectStyleMaskBackingDefer(contentRect, style, backingStoreType, flag)
 }
 
 // Initializes an allocated window with the specified values.
@@ -309,10 +337,17 @@ func NewOpenPanelWithContentRectStyleMaskBackingDefer(contentRect corefoundation
 //
 // [NSWindow.StyleMask]: https://developer.apple.com/documentation/AppKit/NSWindow/StyleMask-swift.struct
 // [NSWindow.BackingStoreType]: https://developer.apple.com/documentation/AppKit/NSWindow/BackingStoreType
-func NewOpenPanelWithContentRectStyleMaskBackingDeferScreen(contentRect corefoundation.CGRect, style NSWindowStyleMask, backingStoreType NSBackingStoreType, flag bool, screen INSScreen) NSOpenPanel {
+func NewNSOpenPanelWithContentRectStyleMaskBackingDeferScreen(contentRect corefoundation.CGRect, style NSWindowStyleMask, backingStoreType NSBackingStoreType, flag bool, screen INSScreen) NSOpenPanel {
 	instance := getNSOpenPanelClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithContentRect:styleMask:backing:defer:screen:"), contentRect, style, backingStoreType, flag, screen)
 	return NSOpenPanelFromID(rv)
+}
+
+// Deprecated: Use [NewNSOpenPanelWithContentRectStyleMaskBackingDeferScreen] instead.
+//
+//go:fix inline
+func NewOpenPanelWithContentRectStyleMaskBackingDeferScreen(contentRect corefoundation.CGRect, style NSWindowStyleMask, backingStoreType NSBackingStoreType, flag bool, screen INSScreen) NSOpenPanel {
+	return NewNSOpenPanelWithContentRectStyleMaskBackingDeferScreen(contentRect, style, backingStoreType, flag, screen)
 }
 
 // Creates a new Open panel and initializes it with a default configuration.

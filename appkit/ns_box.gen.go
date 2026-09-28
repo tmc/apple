@@ -94,6 +94,8 @@ func (nc NSBoxClass) Alloc() NSBox {
 //   - [NSBox.BorderRect]: The rectangle in which the receiver’s border is drawn.
 //   - [NSBox.BoxType]: The receiver’s box type.
 //   - [NSBox.SetBoxType]
+//   - [NSBox.BorderType]: The receiver’s border type.
+//   - [NSBox.SetBorderType]
 //   - [NSBox.IsTransparent]: A Boolean value that indicates whether the receiver is transparent.
 //   - [NSBox.SetTransparent]
 //   - [NSBox.Title]: The receiver’s title.
@@ -150,6 +152,8 @@ func NSBoxFromID(id objc.ID) NSBox {
 //   - [INSBox.BorderRect]: The rectangle in which the receiver’s border is drawn.
 //   - [INSBox.BoxType]: The receiver’s box type.
 //   - [INSBox.SetBoxType]
+//   - [INSBox.BorderType]: The receiver’s border type.
+//   - [INSBox.SetBorderType]
 //   - [INSBox.IsTransparent]: A Boolean value that indicates whether the receiver is transparent.
 //   - [INSBox.SetTransparent]
 //   - [INSBox.Title]: The receiver’s title.
@@ -195,6 +199,9 @@ type INSBox interface {
 	// The receiver’s box type.
 	BoxType() NSBoxType
 	SetBoxType(value NSBoxType)
+	// The receiver’s border type.
+	BorderType() NSBorderType
+	SetBorderType(value NSBorderType)
 	// A Boolean value that indicates whether the receiver is transparent.
 	IsTransparent() bool
 	SetTransparent(value bool)
@@ -263,6 +270,13 @@ func NewNSBox() NSBox {
 	return rv
 }
 
+// Deprecated: Use [NewNSBox] instead.
+//
+//go:fix inline
+func NewBox() NSBox {
+	return NewNSBox()
+}
+
 // Initializes a view using from data in the specified coder object.
 //
 // coder: The coder object that contains the view’s configuration details.
@@ -272,10 +286,17 @@ func NewNSBox() NSBox {
 // An initialized view or `nil` if AppKit couldn’t create the object.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSView/init(coder:)
-func NewBoxWithCoder(coder foundation.INSCoder) NSBox {
+func NewNSBoxWithCoder(coder foundation.INSCoder) NSBox {
 	instance := getNSBoxClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSBoxFromID(rv)
+}
+
+// Deprecated: Use [NewNSBoxWithCoder] instead.
+//
+//go:fix inline
+func NewBoxWithCoder(coder foundation.INSCoder) NSBox {
+	return NewNSBoxWithCoder(coder)
 }
 
 // Initializes and returns a newly allocated [NSView] object with a specified
@@ -294,10 +315,17 @@ func NewBoxWithCoder(coder foundation.INSCoder) NSBox {
 // [NSView] class.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSView/init(frame:)
-func NewBoxWithFrame(frameRect corefoundation.CGRect) NSBox {
+func NewNSBoxWithFrame(frameRect corefoundation.CGRect) NSBox {
 	instance := getNSBoxClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithFrame:"), frameRect)
 	return NSBoxFromID(rv)
+}
+
+// Deprecated: Use [NewNSBoxWithFrame] instead.
+//
+//go:fix inline
+func NewBoxWithFrame(frameRect corefoundation.CGRect) NSBox {
+	return NewNSBoxWithFrame(frameRect)
 }
 
 // Places the receiver so its content view lies on the specified frame.
@@ -359,6 +387,29 @@ func (b NSBox) BoxType() NSBoxType {
 }
 func (b NSBox) SetBoxType(value NSBoxType) {
 	objc.Send[struct{}](b.ID, objc.Sel("setBoxType:"), value)
+}
+
+// The receiver’s border type.
+//
+// # Discussion
+//
+// A constant describing the type of border. Border types are defined in
+// `NSView.H()`. Currently, the following border types are defined:
+// [NSNoBorder],[NSLineBorder],[NSBezelBorder], [NSGrooveBorder].
+//
+// By default, the border type of an [NSBox] is [NSGrooveBorder].
+//
+// If the size of the new border is different from that of the old border, the
+// content view is resized to absorb the difference, and the box is marked for
+// redisplay.
+//
+// See: https://developer.apple.com/documentation/AppKit/NSBox/borderType
+func (b NSBox) BorderType() NSBorderType {
+	rv := objc.Send[NSBorderType](b.ID, objc.Sel("borderType"))
+	return NSBorderType(rv)
+}
+func (b NSBox) SetBorderType(value NSBorderType) {
+	objc.Send[struct{}](b.ID, objc.Sel("setBorderType:"), value)
 }
 
 // A Boolean value that indicates whether the receiver is transparent.
@@ -460,11 +511,9 @@ func (b NSBox) TitleRect() corefoundation.CGRect {
 // # Special Considerations
 //
 // Functional only when the receiver’s box type ([NSBox.BoxType]) is
-// [NSBoxCustom] and its border type ([borderType]) is [NSLineBorder].
+// [NSBoxCustom] and its border type ([NSBox.BorderType]) is [NSLineBorder].
 //
 // See: https://developer.apple.com/documentation/AppKit/NSBox/borderColor
-//
-// [borderType]: https://developer.apple.com/documentation/AppKit/NSBox/borderType
 func (b NSBox) BorderColor() INSColor {
 	rv := objc.Send[objc.ID](b.ID, objc.Sel("borderColor"))
 	return NSColorFromID(objc.ID(rv))
@@ -484,11 +533,9 @@ func (b NSBox) SetBorderColor(value INSColor) {
 // # Special Considerations
 //
 // Functional only when the receiver’s box type ([NSBox.BoxType]) is
-// [NSBoxCustom] and its border type ([borderType]) is [NSLineBorder].
+// [NSBoxCustom] and its border type ([NSBox.BorderType]) is [NSLineBorder].
 //
 // See: https://developer.apple.com/documentation/AppKit/NSBox/borderWidth
-//
-// [borderType]: https://developer.apple.com/documentation/AppKit/NSBox/borderType
 func (b NSBox) BorderWidth() float64 {
 	rv := objc.Send[float64](b.ID, objc.Sel("borderWidth"))
 	return rv
@@ -508,11 +555,9 @@ func (b NSBox) SetBorderWidth(value float64) {
 // # Special Considerations
 //
 // Functional only when the receiver’s box type ([NSBox.BoxType]) is
-// [NSBoxCustom] and its border type ([borderType]) is [NSLineBorder].
+// [NSBoxCustom] and its border type ([NSBox.BorderType]) is [NSLineBorder].
 //
 // See: https://developer.apple.com/documentation/AppKit/NSBox/cornerRadius
-//
-// [borderType]: https://developer.apple.com/documentation/AppKit/NSBox/borderType
 func (b NSBox) CornerRadius() float64 {
 	rv := objc.Send[float64](b.ID, objc.Sel("cornerRadius"))
 	return rv
@@ -532,11 +577,9 @@ func (b NSBox) SetCornerRadius(value float64) {
 // # Special Considerations
 //
 // Functional only when the receiver’s box type ([NSBox.BoxType]) is
-// [NSBoxCustom] and its border type ([borderType]) is [NSLineBorder].
+// [NSBoxCustom] and its border type ([NSBox.BorderType]) is [NSLineBorder].
 //
 // See: https://developer.apple.com/documentation/AppKit/NSBox/fillColor
-//
-// [borderType]: https://developer.apple.com/documentation/AppKit/NSBox/borderType
 func (b NSBox) FillColor() INSColor {
 	rv := objc.Send[objc.ID](b.ID, objc.Sel("fillColor"))
 	return NSColorFromID(objc.ID(rv))

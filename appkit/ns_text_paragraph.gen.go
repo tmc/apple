@@ -121,6 +121,13 @@ func NewNSTextParagraph() NSTextParagraph {
 	return rv
 }
 
+// Deprecated: Use [NewNSTextParagraph] instead.
+//
+//go:fix inline
+func NewTextParagraph() NSTextParagraph {
+	return NewNSTextParagraph()
+}
+
 // Creates a new paragraph with the attributed string you provide.
 //
 // attributedString: An [NSAttributedString].
@@ -128,10 +135,17 @@ func NewNSTextParagraph() NSTextParagraph {
 // See: https://developer.apple.com/documentation/AppKit/NSTextParagraph/init(attributedString:)
 //
 // [NSAttributedString]: https://developer.apple.com/documentation/Foundation/NSAttributedString
-func NewTextParagraphWithAttributedString(attributedString foundation.NSAttributedString) NSTextParagraph {
+func NewNSTextParagraphWithAttributedString(attributedString foundation.NSAttributedString) NSTextParagraph {
 	instance := getNSTextParagraphClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithAttributedString:"), attributedString)
 	return NSTextParagraphFromID(rv)
+}
+
+// Deprecated: Use [NewNSTextParagraphWithAttributedString] instead.
+//
+//go:fix inline
+func NewTextParagraphWithAttributedString(attributedString foundation.NSAttributedString) NSTextParagraph {
+	return NewNSTextParagraphWithAttributedString(attributedString)
 }
 
 // Creates a new text element with the content manager you provide.
@@ -139,10 +153,17 @@ func NewTextParagraphWithAttributedString(attributedString foundation.NSAttribut
 // textContentManager: The [NSTextContentManager] to apply to this text element.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextElement/init(textContentManager:)
-func NewTextParagraphWithTextContentManager(textContentManager INSTextContentManager) NSTextParagraph {
+func NewNSTextParagraphWithTextContentManager(textContentManager INSTextContentManager) NSTextParagraph {
 	instance := getNSTextParagraphClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithTextContentManager:"), textContentManager)
 	return NSTextParagraphFromID(rv)
+}
+
+// Deprecated: Use [NewNSTextParagraphWithTextContentManager] instead.
+//
+//go:fix inline
+func NewTextParagraphWithTextContentManager(textContentManager INSTextContentManager) NSTextParagraph {
+	return NewNSTextParagraphWithTextContentManager(textContentManager)
 }
 
 // Creates a new paragraph with the attributed string you provide.

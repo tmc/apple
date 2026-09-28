@@ -112,7 +112,6 @@ import (
 // shared cache as bundles.
 var frameworkPaths = []string{
 	"/System/Library/Frameworks/AppKit.framework/AppKit",
-	"/usr/lib/libAppKit.dylib",
 }
 
 // frameworkHandle is the handle to the loaded framework.

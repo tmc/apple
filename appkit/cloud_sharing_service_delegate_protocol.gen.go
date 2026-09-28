@@ -225,8 +225,8 @@ func (o NSCloudSharingServiceDelegateObject) SharingServiceTransitionImageForSha
 // See: https://developer.apple.com/documentation/AppKit/NSSharingServiceDelegate/sharingService(_:sourceWindowForShareItems:sharingContentScope:)
 //
 // [NSSharingService.SharingContentScope]: https://developer.apple.com/documentation/AppKit/NSSharingService/SharingContentScope
-func (o NSCloudSharingServiceDelegateObject) SharingServiceSourceWindowForShareItemsSharingContentScope(sharingService INSSharingService, items foundation.INSArray, sharingContentScope NSSharingContentScope) INSWindow {
-	rv := objc.Send[objc.ID](o.ID, objc.Sel("sharingService:sourceWindowForShareItems:sharingContentScope:"), sharingService, items, sharingContentScope)
+func (o NSCloudSharingServiceDelegateObject) SharingServiceSourceWindowForShareItemsSharingContentScope(sharingService INSSharingService, items foundation.INSArray, sharingContentScope *NSSharingContentScope) INSWindow {
+	rv := objc.Send[objc.ID](o.ID, objc.Sel("sharingService:sourceWindowForShareItems:sharingContentScope:"), sharingService, items, unsafe.Pointer(sharingContentScope))
 	return NSWindowFromID(rv)
 }
 
@@ -273,9 +273,12 @@ type NSCloudSharingServiceDelegateConfig struct {
 
 // NewNSCloudSharingServiceDelegate creates an Objective-C object implementing the [NSCloudSharingServiceDelegate] protocol.
 //
-// Each call registers a unique Objective-C class containing only the methods
-// set in config. This means [NSObject.RespondsToSelector] works correctly
-// for optional delegate methods — only non-nil callbacks are registered.
+// The object implements only the methods set in config, so
+// [NSObject.RespondsToSelector] reports optional delegate methods
+// accurately. Objects with the same set of methods share one Objective-C
+// class, registered on first use, so creating many of them costs no
+// class or callback registration. The caller owns the returned object;
+// config is dropped when it deallocates.
 //
 // The returned [NSCloudSharingServiceDelegateObject] satisfies the [NSCloudSharingServiceDelegate] interface
 // and can be passed directly to SetDelegate and similar methods.
@@ -284,74 +287,70 @@ type NSCloudSharingServiceDelegateConfig struct {
 //
 // [Apple Documentation]: https://developer.apple.com/documentation/appkit/nscloudsharingservicedelegate
 func NewNSCloudSharingServiceDelegate(config NSCloudSharingServiceDelegateConfig) NSCloudSharingServiceDelegateObject {
-	n := delegateClassCounter.Add(1)
-	className := fmt.Sprintf("GoNSCloudSharingServiceDelegate_%d", n)
-
-	var methods []objc.MethodDef
-
-	if config.SharingServiceDidCompleteForItemsError != nil {
-		fn := config.SharingServiceDidCompleteForItemsError
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("sharingService:didCompleteForItems:error:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, sharingServiceID objc.ID, itemsID objc.ID, error_ID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("NSCloudSharingServiceDelegate", "sharingService:didCompleteForItems:error:")
-					}
-				}()
-				sharingService := NSSharingServiceFromID(sharingServiceID)
-				items := foundation.NSArrayFromID(itemsID)
-				error_ := foundation.NSErrorFromID(error_ID)
-				fn(sharingService, items, error_)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.OptionsForSharingServiceShareProvider != nil {
-		fn := config.OptionsForSharingServiceShareProvider
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("optionsForSharingService:shareProvider:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, cloudKitSharingServiceID objc.ID, providerID objc.ID) NSCloudKitSharingServiceOptions {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("NSCloudSharingServiceDelegate", "optionsForSharingService:shareProvider:")
-					}
-				}()
-				cloudKitSharingService := NSSharingServiceFromID(cloudKitSharingServiceID)
-				provider := foundation.NSItemProviderFromID(providerID)
-				_delegateResult := fn(cloudKitSharingService, provider)
-				_delegateDone = true
-				return _delegateResult
-			},
-		})
-	}
-
-	nsObjectClass := objc.GetClass("NSObject")
-	proto := objc.GetProtocol("NSCloudSharingServiceDelegate")
-
-	var protocols []*objc.Protocol
-	if proto != nil {
-		protocols = append(protocols, proto)
-	}
-
-	cls, err := objc.RegisterClass(className, nsObjectClass, protocols, nil, methods)
+	instance, err := delegateClassNSCloudSharingServiceDelegate.New(&config, []bool{
+		config.SharingServiceDidCompleteForItemsError != nil,
+		config.OptionsForSharingServiceShareProvider != nil,
+	})
 	if err != nil {
-		panic(fmt.Sprintf("NewNSCloudSharingServiceDelegate: RegisterClass %s: %v", className, err))
+		panic(fmt.Sprintf("NewNSCloudSharingServiceDelegate: %v", err))
 	}
-
-	instance := objc.ID(cls).Send(objc.RegisterName("alloc")).Send(objc.RegisterName("init"))
 	return NSCloudSharingServiceDelegateObjectFromID(instance)
 }
+
+// delegateClassNSCloudSharingServiceDelegate holds the Objective-C classes behind
+// [NewNSCloudSharingServiceDelegate]. Its methods are shared by every object and find the
+// object's [NSCloudSharingServiceDelegateConfig] with [objc.DelegateConfig].
+var delegateClassNSCloudSharingServiceDelegate = objc.NewDelegateClass("NSCloudSharingServiceDelegate",
+	objc.DelegateMethod{
+		Selector: "sharingService:didCompleteForItems:error:",
+		Fn: func(self objc.ID, _cmd objc.SEL, sharingServiceID objc.ID, itemsID objc.ID, error_ID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*NSCloudSharingServiceDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.SharingServiceDidCompleteForItemsError == nil {
+				return
+			}
+			fn := _delegateConfig.SharingServiceDidCompleteForItemsError
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("NSCloudSharingServiceDelegate", "sharingService:didCompleteForItems:error:")
+				}
+			}()
+			sharingService := NSSharingServiceFromID(sharingServiceID)
+			items := foundation.NSArrayFromID(itemsID)
+			error_ := foundation.NSErrorFromID(error_ID)
+			fn(sharingService, items, error_)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "optionsForSharingService:shareProvider:",
+		Fn: func(self objc.ID, _cmd objc.SEL, cloudKitSharingServiceID objc.ID, providerID objc.ID) (_delegateResult NSCloudKitSharingServiceOptions) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*NSCloudSharingServiceDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.OptionsForSharingServiceShareProvider == nil {
+				return
+			}
+			fn := _delegateConfig.OptionsForSharingServiceShareProvider
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("NSCloudSharingServiceDelegate", "optionsForSharingService:shareProvider:")
+				}
+			}()
+			cloudKitSharingService := NSSharingServiceFromID(cloudKitSharingServiceID)
+			provider := foundation.NSItemProviderFromID(providerID)
+			_delegateResult = fn(cloudKitSharingService, provider)
+			_delegateDone = true
+			return _delegateResult
+		},
+	},
+)

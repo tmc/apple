@@ -15,11 +15,6 @@ import (
 type GCDevice interface {
 	objectivec.IObject
 
-	// The device’s physical input profile, such as a controller’s extended gamepad.
-	//
-	// See: https://developer.apple.com/documentation/GameController/GCDevice/physicalInputProfile
-	PhysicalInputProfile() IGCPhysicalInputProfile
-
 	// The manufacturer-provided name for the device, or the user’s name for the device.
 	//
 	// See: https://developer.apple.com/documentation/GameController/GCDevice/vendorName
@@ -35,6 +30,11 @@ type GCDevice interface {
 	// See: https://developer.apple.com/documentation/GameController/GCDevice/handlerQueue
 	HandlerQueue() dispatch.Queue
 	SetHandlerQueue(value dispatch.Queue)
+
+	// The device’s physical input profile, such as a controller’s extended gamepad.
+	//
+	// See: https://developer.apple.com/documentation/GameController/GCDevice/physicalInputProfile
+	PhysicalInputProfile() IGCPhysicalInputProfile
 }
 
 // GCDeviceObject wraps an existing Objective-C object that conforms to the GCDevice protocol.
@@ -52,15 +52,6 @@ func GCDeviceObjectFromID(id objc.ID) GCDeviceObject {
 	return GCDeviceObject{
 		Object: objectivec.ObjectFromID(id),
 	}
-}
-
-// The device’s physical input profile, such as a controller’s extended
-// gamepad.
-//
-// See: https://developer.apple.com/documentation/GameController/GCDevice/physicalInputProfile
-func (o GCDeviceObject) PhysicalInputProfile() IGCPhysicalInputProfile {
-	rv := objc.Send[objc.ID](o.ID, objc.Sel("physicalInputProfile"))
-	return GCPhysicalInputProfileFromID(rv)
 }
 
 // The manufacturer-provided name for the device, or the user’s name for the
@@ -104,4 +95,13 @@ func (o GCDeviceObject) HandlerQueue() dispatch.Queue {
 
 func (o GCDeviceObject) SetHandlerQueue(value dispatch.Queue) {
 	objc.Send[struct{}](o.ID, objc.Sel("setHandlerQueue:"), value)
+}
+
+// The device’s physical input profile, such as a controller’s extended
+// gamepad.
+//
+// See: https://developer.apple.com/documentation/GameController/GCDevice/physicalInputProfile
+func (o GCDeviceObject) PhysicalInputProfile() IGCPhysicalInputProfile {
+	rv := objc.Send[objc.ID](o.ID, objc.Sel("physicalInputProfile"))
+	return GCPhysicalInputProfileFromID(rv)
 }

@@ -111,6 +111,13 @@ func NewMPSGraphTensor() MPSGraphTensor {
 	return rv
 }
 
+// Deprecated: Use [NewMPSGraphTensor] instead.
+//
+//go:fix inline
+func NewGraphTensor() MPSGraphTensor {
+	return NewMPSGraphTensor()
+}
+
 // The data type of the tensor.
 //
 // See: https://developer.apple.com/documentation/MetalPerformanceShadersGraph/MPSGraphTensor/dataType

@@ -133,6 +133,13 @@ func NewNSScrubberImageItemView() NSScrubberImageItemView {
 	return rv
 }
 
+// Deprecated: Use [NewNSScrubberImageItemView] instead.
+//
+//go:fix inline
+func NewScrubberImageItemView() NSScrubberImageItemView {
+	return NewNSScrubberImageItemView()
+}
+
 // Initializes a view using from data in the specified coder object.
 //
 // coder: The coder object that contains the view’s configuration details.
@@ -142,10 +149,17 @@ func NewNSScrubberImageItemView() NSScrubberImageItemView {
 // An initialized view or `nil` if AppKit couldn’t create the object.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSView/init(coder:)
-func NewScrubberImageItemViewWithCoder(coder foundation.INSCoder) NSScrubberImageItemView {
+func NewNSScrubberImageItemViewWithCoder(coder foundation.INSCoder) NSScrubberImageItemView {
 	instance := getNSScrubberImageItemViewClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSScrubberImageItemViewFromID(rv)
+}
+
+// Deprecated: Use [NewNSScrubberImageItemViewWithCoder] instead.
+//
+//go:fix inline
+func NewScrubberImageItemViewWithCoder(coder foundation.INSCoder) NSScrubberImageItemView {
+	return NewNSScrubberImageItemViewWithCoder(coder)
 }
 
 // Initializes and returns a newly allocated [NSView] object with a specified
@@ -164,10 +178,17 @@ func NewScrubberImageItemViewWithCoder(coder foundation.INSCoder) NSScrubberImag
 // [NSView] class.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSView/init(frame:)
-func NewScrubberImageItemViewWithFrame(frameRect corefoundation.CGRect) NSScrubberImageItemView {
+func NewNSScrubberImageItemViewWithFrame(frameRect corefoundation.CGRect) NSScrubberImageItemView {
 	instance := getNSScrubberImageItemViewClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithFrame:"), frameRect)
 	return NSScrubberImageItemViewFromID(rv)
+}
+
+// Deprecated: Use [NewNSScrubberImageItemViewWithFrame] instead.
+//
+//go:fix inline
+func NewScrubberImageItemViewWithFrame(frameRect corefoundation.CGRect) NSScrubberImageItemView {
+	return NewNSScrubberImageItemViewWithFrame(frameRect)
 }
 
 // The image displayed by the scrubber item.

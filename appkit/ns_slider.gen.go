@@ -233,13 +233,27 @@ func NewNSSlider() NSSlider {
 	return rv
 }
 
+// Deprecated: Use [NewNSSlider] instead.
+//
+//go:fix inline
+func NewSlider() NSSlider {
+	return NewNSSlider()
+}
+
 // Initializes a control with data in an unarchiver.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSControl/init(coder:)
-func NewSliderWithCoder(coder foundation.INSCoder) NSSlider {
+func NewNSSliderWithCoder(coder foundation.INSCoder) NSSlider {
 	instance := getNSSliderClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSSliderFromID(rv)
+}
+
+// Deprecated: Use [NewNSSliderWithCoder] instead.
+//
+//go:fix inline
+func NewSliderWithCoder(coder foundation.INSCoder) NSSlider {
+	return NewNSSliderWithCoder(coder)
 }
 
 // Initializes a control with the specified frame rectangle.
@@ -262,10 +276,17 @@ func NewSliderWithCoder(coder foundation.INSCoder) NSSlider {
 // initializer for [NSControl].
 //
 // See: https://developer.apple.com/documentation/AppKit/NSControl/init(frame:)
-func NewSliderWithFrame(frameRect corefoundation.CGRect) NSSlider {
+func NewNSSliderWithFrame(frameRect corefoundation.CGRect) NSSlider {
 	instance := getNSSliderClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithFrame:"), frameRect)
 	return NSSliderFromID(rv)
+}
+
+// Deprecated: Use [NewNSSliderWithFrame] instead.
+//
+//go:fix inline
+func NewSliderWithFrame(frameRect corefoundation.CGRect) NSSlider {
+	return NewNSSliderWithFrame(frameRect)
 }
 
 // Creates a continuous horizontal slider whose values range from `0.0` to
@@ -280,9 +301,16 @@ func NewSliderWithFrame(frameRect corefoundation.CGRect) NSSlider {
 // An initialized slider control.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSSlider/init(target:action:)
-func NewSliderWithTargetAction(target objectivec.IObject, action objc.SEL) NSSlider {
+func NewNSSliderWithTargetAction(target objectivec.IObject, action objc.SEL) NSSlider {
 	rv := objc.Send[objc.ID](objc.ID(getNSSliderClass().class), objc.Sel("sliderWithTarget:action:"), target, action)
 	return NSSliderFromID(rv)
+}
+
+// Deprecated: Use [NewNSSliderWithTargetAction] instead.
+//
+//go:fix inline
+func NewSliderWithTargetAction(target objectivec.IObject, action objc.SEL) NSSlider {
+	return NewNSSliderWithTargetAction(target, action)
 }
 
 // Creates a continuous horizontal slider that represents values over the
@@ -303,9 +331,16 @@ func NewSliderWithTargetAction(target objectivec.IObject, action objc.SEL) NSSli
 // An initialized slider control.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSSlider/init(value:minValue:maxValue:target:action:)
-func NewSliderWithValueMinValueMaxValueTargetAction(value float64, minValue float64, maxValue float64, target objectivec.IObject, action objc.SEL) NSSlider {
+func NewNSSliderWithValueMinValueMaxValueTargetAction(value float64, minValue float64, maxValue float64, target objectivec.IObject, action objc.SEL) NSSlider {
 	rv := objc.Send[objc.ID](objc.ID(getNSSliderClass().class), objc.Sel("sliderWithValue:minValue:maxValue:target:action:"), value, minValue, maxValue, target, action)
 	return NSSliderFromID(rv)
+}
+
+// Deprecated: Use [NewNSSliderWithValueMinValueMaxValueTargetAction] instead.
+//
+//go:fix inline
+func NewSliderWithValueMinValueMaxValueTargetAction(value float64, minValue float64, maxValue float64, target objectivec.IObject, action objc.SEL) NSSlider {
+	return NewNSSliderWithValueMinValueMaxValueTargetAction(value, minValue, maxValue, target, action)
 }
 
 // Returns the value of the tick mark closest to the specified value.

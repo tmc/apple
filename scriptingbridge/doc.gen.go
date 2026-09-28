@@ -46,7 +46,6 @@ import (
 // shared cache as bundles.
 var frameworkPaths = []string{
 	"/System/Library/Frameworks/ScriptingBridge.framework/ScriptingBridge",
-	"/usr/lib/libScriptingBridge.dylib",
 }
 
 // frameworkHandle is the handle to the loaded framework.

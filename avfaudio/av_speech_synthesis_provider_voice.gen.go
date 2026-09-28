@@ -163,11 +163,25 @@ func NewAVSpeechSynthesisProviderVoice() AVSpeechSynthesisProviderVoice {
 	return rv
 }
 
+// Deprecated: Use [NewAVSpeechSynthesisProviderVoice] instead.
+//
+//go:fix inline
+func NewSpeechSynthesisProviderVoice() AVSpeechSynthesisProviderVoice {
+	return NewAVSpeechSynthesisProviderVoice()
+}
+
 // See: https://developer.apple.com/documentation/AVFAudio/AVSpeechSynthesisProviderVoice/init(coder:)
-func NewSpeechSynthesisProviderVoiceWithCoder(coder foundation.INSCoder) AVSpeechSynthesisProviderVoice {
+func NewAVSpeechSynthesisProviderVoiceWithCoder(coder foundation.INSCoder) AVSpeechSynthesisProviderVoice {
 	instance := getAVSpeechSynthesisProviderVoiceClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return AVSpeechSynthesisProviderVoiceFromID(rv)
+}
+
+// Deprecated: Use [NewAVSpeechSynthesisProviderVoiceWithCoder] instead.
+//
+//go:fix inline
+func NewSpeechSynthesisProviderVoiceWithCoder(coder foundation.INSCoder) AVSpeechSynthesisProviderVoice {
+	return NewAVSpeechSynthesisProviderVoiceWithCoder(coder)
 }
 
 // Creates a voice with a name, an identifier, and language information.
@@ -181,10 +195,17 @@ func NewSpeechSynthesisProviderVoiceWithCoder(coder foundation.INSCoder) AVSpeec
 // supportedLanguages: A list of BCP 47 codes that identify the languages the voice supports.
 //
 // See: https://developer.apple.com/documentation/AVFAudio/AVSpeechSynthesisProviderVoice/init(name:identifier:primaryLanguages:supportedLanguages:)
-func NewSpeechSynthesisProviderVoiceWithNameIdentifierPrimaryLanguagesSupportedLanguages(name string, identifier string, primaryLanguages []string, supportedLanguages []string) AVSpeechSynthesisProviderVoice {
+func NewAVSpeechSynthesisProviderVoiceWithNameIdentifierPrimaryLanguagesSupportedLanguages(name string, identifier string, primaryLanguages []string, supportedLanguages []string) AVSpeechSynthesisProviderVoice {
 	instance := getAVSpeechSynthesisProviderVoiceClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithName:identifier:primaryLanguages:supportedLanguages:"), objc.String(name), objc.String(identifier), objectivec.StringSliceToNSArray(primaryLanguages), objectivec.StringSliceToNSArray(supportedLanguages))
 	return AVSpeechSynthesisProviderVoiceFromID(rv)
+}
+
+// Deprecated: Use [NewAVSpeechSynthesisProviderVoiceWithNameIdentifierPrimaryLanguagesSupportedLanguages] instead.
+//
+//go:fix inline
+func NewSpeechSynthesisProviderVoiceWithNameIdentifierPrimaryLanguagesSupportedLanguages(name string, identifier string, primaryLanguages []string, supportedLanguages []string) AVSpeechSynthesisProviderVoice {
+	return NewAVSpeechSynthesisProviderVoiceWithNameIdentifierPrimaryLanguagesSupportedLanguages(name, identifier, primaryLanguages, supportedLanguages)
 }
 
 // Creates a voice with a name, an identifier, and language information.

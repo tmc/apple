@@ -175,6 +175,13 @@ func NewMPSGraphGRUDescriptor() MPSGraphGRUDescriptor {
 	return rv
 }
 
+// Deprecated: Use [NewMPSGraphGRUDescriptor] instead.
+//
+//go:fix inline
+func NewGraphGRUDescriptor() MPSGraphGRUDescriptor {
+	return NewMPSGraphGRUDescriptor()
+}
+
 // Creates an GRU descriptor with default values.
 //
 // See: https://developer.apple.com/documentation/MetalPerformanceShadersGraph/MPSGraphGRUDescriptor/descriptor

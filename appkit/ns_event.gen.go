@@ -187,6 +187,10 @@ func (nc NSEventClass) Alloc() NSEvent {
 //
 //   - [NSEvent.LocationInNode]: Returns the location of the receiver in the coordinate system of the given node.
 //
+// # Deprecated
+//
+//   - [NSEvent.Context]: The display graphics context for this event.
+//
 // See: https://developer.apple.com/documentation/AppKit/NSEvent
 type NSEvent struct {
 	objectivec.Object
@@ -311,6 +315,10 @@ func NSEventFromID(id objc.ID) NSEvent {
 //
 //   - [INSEvent.LocationInNode]: Returns the location of the receiver in the coordinate system of the given node.
 //
+// # Deprecated
+//
+//   - [INSEvent.Context]: The display graphics context for this event.
+//
 // See: https://developer.apple.com/documentation/AppKit/NSEvent
 type INSEvent interface {
 	objectivec.IObject
@@ -327,7 +335,7 @@ type INSEvent interface {
 	// The event location in the base coordinate system of the associated window.
 	LocationInWindow() corefoundation.CGPoint
 	// The time when the event occurred in seconds since system startup.
-	Timestamp() foundation.NSTimeInterval
+	Timestamp() foundation.TimeInterval
 	// The window object associated with the event.
 	Window() INSWindow
 	// The identifier for the window device associated with the event.
@@ -484,6 +492,11 @@ type INSEvent interface {
 	// Returns the location of the receiver in the coordinate system of the given node.
 	LocationInNode(node objectivec.IObject) corefoundation.CGPoint
 
+	// Topic: Deprecated
+
+	// The display graphics context for this event.
+	Context() INSGraphicsContext
+
 	InitWithCoder(coder foundation.INSCoder) NSEvent
 	EncodeWithCoder(coder foundation.INSCoder)
 }
@@ -507,6 +520,13 @@ func NewNSEvent() NSEvent {
 	return rv
 }
 
+// Deprecated: Use [NewNSEvent] instead.
+//
+//go:fix inline
+func NewEvent() NSEvent {
+	return NewNSEvent()
+}
+
 // Creates and returns an event object for a Core Graphics event.
 //
 // cgEvent: A [CGEvent] opaque type that represents an event.
@@ -525,16 +545,30 @@ func NewNSEvent() NSEvent {
 // See: https://developer.apple.com/documentation/AppKit/NSEvent/init(cgEvent:)
 //
 // [CGEvent]: https://developer.apple.com/documentation/CoreGraphics/CGEvent
-func NewEventWithCGEvent(cgEvent coregraphics.CGEvent) NSEvent {
+func NewNSEventWithCGEvent(cgEvent coregraphics.CGEvent) NSEvent {
 	rv := objc.Send[objc.ID](objc.ID(getNSEventClass().class), objc.Sel("eventWithCGEvent:"), cgEvent)
 	return NSEventFromID(rv)
 }
 
+// Deprecated: Use [NewNSEventWithCGEvent] instead.
+//
+//go:fix inline
+func NewEventWithCGEvent(cgEvent coregraphics.CGEvent) NSEvent {
+	return NewNSEventWithCGEvent(cgEvent)
+}
+
 // See: https://developer.apple.com/documentation/AppKit/NSEvent/init(coder:)
-func NewEventWithCoder(coder foundation.INSCoder) NSEvent {
+func NewNSEventWithCoder(coder foundation.INSCoder) NSEvent {
 	instance := getNSEventClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSEventFromID(rv)
+}
+
+// Deprecated: Use [NewNSEventWithCoder] instead.
+//
+//go:fix inline
+func NewEventWithCoder(coder foundation.INSCoder) NSEvent {
+	return NewNSEventWithCoder(coder)
 }
 
 // Creates and returns a new event object for a Carbon event.
@@ -553,9 +587,16 @@ func NewEventWithCoder(coder foundation.INSCoder) NSEvent {
 // the [EventRef] object and is released when the [NSEvent] object is freed.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSEvent/init(eventRef:)
-func NewEventWithEventRef(eventRef unsafe.Pointer) NSEvent {
+func NewNSEventWithEventRef(eventRef unsafe.Pointer) NSEvent {
 	rv := objc.Send[objc.ID](objc.ID(getNSEventClass().class), objc.Sel("eventWithEventRef:"), eventRef)
 	return NSEventFromID(rv)
+}
+
+// Deprecated: Use [NewNSEventWithEventRef] instead.
+//
+//go:fix inline
+func NewEventWithEventRef(eventRef unsafe.Pointer) NSEvent {
+	return NewNSEventWithEventRef(eventRef)
 }
 
 // Returns the new characters that result if you apply the specified modifier
@@ -1170,9 +1211,9 @@ func (e NSEvent) LocationInWindow() corefoundation.CGPoint {
 // The time when the event occurred in seconds since system startup.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSEvent/timestamp
-func (e NSEvent) Timestamp() foundation.NSTimeInterval {
+func (e NSEvent) Timestamp() foundation.TimeInterval {
 	rv := objc.Send[foundation.NSTimeInterval](e.ID, objc.Sel("timestamp"))
-	return foundation.NSTimeInterval(rv)
+	return foundation.TimeInterval(rv)
 }
 
 // The window object associated with the event.
@@ -2178,6 +2219,14 @@ func (e NSEvent) Data1() int {
 func (e NSEvent) Data2() int {
 	rv := objc.Send[int](e.ID, objc.Sel("data2"))
 	return rv
+}
+
+// The display graphics context for this event.
+//
+// See: https://developer.apple.com/documentation/AppKit/NSEvent/context
+func (e NSEvent) Context() INSGraphicsContext {
+	rv := objc.Send[objc.ID](e.ID, objc.Sel("context"))
+	return NSGraphicsContextFromID(objc.ID(rv))
 }
 
 // The number of seconds someone must hold down a key before the first key

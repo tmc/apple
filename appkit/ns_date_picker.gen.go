@@ -215,8 +215,8 @@ type INSDatePicker interface {
 	DateValue() foundation.NSDate
 	SetDateValue(value foundation.NSDate)
 	// The time interval selected by the date picker.
-	TimeInterval() foundation.NSTimeInterval
-	SetTimeInterval(value foundation.NSTimeInterval)
+	TimeInterval() foundation.TimeInterval
+	SetTimeInterval(value foundation.TimeInterval)
 
 	// Topic: Constraining the Displayable/Selectable Range
 
@@ -247,13 +247,27 @@ func NewNSDatePicker() NSDatePicker {
 	return rv
 }
 
+// Deprecated: Use [NewNSDatePicker] instead.
+//
+//go:fix inline
+func NewDatePicker() NSDatePicker {
+	return NewNSDatePicker()
+}
+
 // Initializes a control with data in an unarchiver.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSControl/init(coder:)
-func NewDatePickerWithCoder(coder foundation.INSCoder) NSDatePicker {
+func NewNSDatePickerWithCoder(coder foundation.INSCoder) NSDatePicker {
 	instance := getNSDatePickerClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSDatePickerFromID(rv)
+}
+
+// Deprecated: Use [NewNSDatePickerWithCoder] instead.
+//
+//go:fix inline
+func NewDatePickerWithCoder(coder foundation.INSCoder) NSDatePicker {
+	return NewNSDatePickerWithCoder(coder)
 }
 
 // Initializes a control with the specified frame rectangle.
@@ -276,10 +290,17 @@ func NewDatePickerWithCoder(coder foundation.INSCoder) NSDatePicker {
 // initializer for [NSControl].
 //
 // See: https://developer.apple.com/documentation/AppKit/NSControl/init(frame:)
-func NewDatePickerWithFrame(frameRect corefoundation.CGRect) NSDatePicker {
+func NewNSDatePickerWithFrame(frameRect corefoundation.CGRect) NSDatePicker {
 	instance := getNSDatePickerClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithFrame:"), frameRect)
 	return NSDatePickerFromID(rv)
+}
+
+// Deprecated: Use [NewNSDatePickerWithFrame] instead.
+//
+//go:fix inline
+func NewDatePickerWithFrame(frameRect corefoundation.CGRect) NSDatePicker {
+	return NewNSDatePickerWithFrame(frameRect)
 }
 
 // A Boolean value that indicates whether the date picker draws a bezeled
@@ -481,11 +502,11 @@ func (d NSDatePicker) SetDateValue(value foundation.NSDate) {
 // returns 0 when the receiver is not in the NSRangeDateMode mode.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSDatePicker/timeInterval
-func (d NSDatePicker) TimeInterval() foundation.NSTimeInterval {
+func (d NSDatePicker) TimeInterval() foundation.TimeInterval {
 	rv := objc.Send[foundation.NSTimeInterval](d.ID, objc.Sel("timeInterval"))
-	return foundation.NSTimeInterval(rv)
+	return foundation.TimeInterval(rv)
 }
-func (d NSDatePicker) SetTimeInterval(value foundation.NSTimeInterval) {
+func (d NSDatePicker) SetTimeInterval(value foundation.TimeInterval) {
 	objc.Send[struct{}](d.ID, objc.Sel("setTimeInterval:"), value)
 }
 

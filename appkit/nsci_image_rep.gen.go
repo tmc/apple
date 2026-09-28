@@ -112,6 +112,13 @@ func NewNSCIImageRep() NSCIImageRep {
 	return rv
 }
 
+// Deprecated: Use [NewNSCIImageRep] instead.
+//
+//go:fix inline
+func NewCIImageRep() NSCIImageRep {
+	return NewNSCIImageRep()
+}
+
 // Returns a representation of an image initialized to the specified Core
 // Image instance.
 //
@@ -125,20 +132,34 @@ func NewNSCIImageRep() NSCIImageRep {
 // See: https://developer.apple.com/documentation/AppKit/NSCIImageRep/init(ciImage:)
 //
 // [CIImage]: https://developer.apple.com/documentation/CoreImage/CIImage
-func NewCIImageRepWithCIImage(image *coreimage.CIImage) NSCIImageRep {
+func NewNSCIImageRepWithCIImage(image *coreimage.CIImage) NSCIImageRep {
 	instance := getNSCIImageRepClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCIImage:"), image.ID)
 	return NSCIImageRepFromID(rv)
+}
+
+// Deprecated: Use [NewNSCIImageRepWithCIImage] instead.
+//
+//go:fix inline
+func NewCIImageRepWithCIImage(image *coreimage.CIImage) NSCIImageRep {
+	return NewNSCIImageRepWithCIImage(image)
 }
 
 // Creates and returns an image representation object from data in an
 // unarchiver.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSImageRep/init(coder:)
-func NewCIImageRepWithCoder(coder foundation.INSCoder) NSCIImageRep {
+func NewNSCIImageRepWithCoder(coder foundation.INSCoder) NSCIImageRep {
 	instance := getNSCIImageRepClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSCIImageRepFromID(rv)
+}
+
+// Deprecated: Use [NewNSCIImageRepWithCoder] instead.
+//
+//go:fix inline
+func NewCIImageRepWithCoder(coder foundation.INSCoder) NSCIImageRep {
+	return NewNSCIImageRepWithCoder(coder)
 }
 
 // Returns a representation of an image initialized to the specified Core

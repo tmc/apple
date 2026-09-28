@@ -230,11 +230,25 @@ func NewNSTextBlock() NSTextBlock {
 	return rv
 }
 
+// Deprecated: Use [NewNSTextBlock] instead.
+//
+//go:fix inline
+func NewTextBlock() NSTextBlock {
+	return NewNSTextBlock()
+}
+
 // See: https://developer.apple.com/documentation/AppKit/NSTextBlock/init(coder:)
-func NewTextBlockWithCoder(coder foundation.INSCoder) NSTextBlock {
+func NewNSTextBlockWithCoder(coder foundation.INSCoder) NSTextBlock {
 	instance := getNSTextBlockClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSTextBlockFromID(rv)
+}
+
+// Deprecated: Use [NewNSTextBlockWithCoder] instead.
+//
+//go:fix inline
+func NewTextBlockWithCoder(coder foundation.INSCoder) NSTextBlock {
+	return NewNSTextBlockWithCoder(coder)
 }
 
 // Sets a dimension of the text block.

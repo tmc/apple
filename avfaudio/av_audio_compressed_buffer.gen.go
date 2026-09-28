@@ -152,6 +152,13 @@ func NewAVAudioCompressedBuffer() AVAudioCompressedBuffer {
 	return rv
 }
 
+// Deprecated: Use [NewAVAudioCompressedBuffer] instead.
+//
+//go:fix inline
+func NewAudioCompressedBuffer() AVAudioCompressedBuffer {
+	return NewAVAudioCompressedBuffer()
+}
+
 // Creates a buffer that contains constant bytes per packet of audio data in a
 // compressed state.
 //
@@ -169,10 +176,17 @@ func NewAVAudioCompressedBuffer() AVAudioCompressedBuffer {
 // packet (for example, `format.StreamDescription()->mBytesPerPacket == 0`).
 //
 // See: https://developer.apple.com/documentation/AVFAudio/AVAudioCompressedBuffer/init(format:packetCapacity:)
-func NewAudioCompressedBufferWithFormatPacketCapacity(format IAVAudioFormat, packetCapacity AVAudioPacketCount) AVAudioCompressedBuffer {
+func NewAVAudioCompressedBufferWithFormatPacketCapacity(format IAVAudioFormat, packetCapacity AVAudioPacketCount) AVAudioCompressedBuffer {
 	instance := getAVAudioCompressedBufferClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithFormat:packetCapacity:"), format, packetCapacity)
 	return AVAudioCompressedBufferFromID(rv)
+}
+
+// Deprecated: Use [NewAVAudioCompressedBufferWithFormatPacketCapacity] instead.
+//
+//go:fix inline
+func NewAudioCompressedBufferWithFormatPacketCapacity(format IAVAudioFormat, packetCapacity AVAudioPacketCount) AVAudioCompressedBuffer {
+	return NewAVAudioCompressedBufferWithFormatPacketCapacity(format, packetCapacity)
 }
 
 // Creates a buffer that contains audio data in a compressed state.
@@ -196,10 +210,17 @@ func NewAudioCompressedBufferWithFormatPacketCapacity(format IAVAudioFormat, pac
 // The method raises an exception if the format is PCM.
 //
 // See: https://developer.apple.com/documentation/AVFAudio/AVAudioCompressedBuffer/init(format:packetCapacity:maximumPacketSize:)
-func NewAudioCompressedBufferWithFormatPacketCapacityMaximumPacketSize(format IAVAudioFormat, packetCapacity AVAudioPacketCount, maximumPacketSize int) AVAudioCompressedBuffer {
+func NewAVAudioCompressedBufferWithFormatPacketCapacityMaximumPacketSize(format IAVAudioFormat, packetCapacity AVAudioPacketCount, maximumPacketSize int) AVAudioCompressedBuffer {
 	instance := getAVAudioCompressedBufferClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithFormat:packetCapacity:maximumPacketSize:"), format, packetCapacity, maximumPacketSize)
 	return AVAudioCompressedBufferFromID(rv)
+}
+
+// Deprecated: Use [NewAVAudioCompressedBufferWithFormatPacketCapacityMaximumPacketSize] instead.
+//
+//go:fix inline
+func NewAudioCompressedBufferWithFormatPacketCapacityMaximumPacketSize(format IAVAudioFormat, packetCapacity AVAudioPacketCount, maximumPacketSize int) AVAudioCompressedBuffer {
+	return NewAVAudioCompressedBufferWithFormatPacketCapacityMaximumPacketSize(format, packetCapacity, maximumPacketSize)
 }
 
 // Creates a buffer that contains constant bytes per packet of audio data in a

@@ -137,8 +137,8 @@ type IAVSpeechSynthesisMarker interface {
 	Phoneme() string
 	SetPhoneme(value string)
 	// The location and length of the request’s text.
-	TextRange() foundation.NSRange
-	SetTextRange(value foundation.NSRange)
+	TextRange() foundation.Range
+	SetTextRange(value foundation.Range)
 	// The byte offset into the audio buffer.
 	ByteSampleOffset() uint
 	SetByteSampleOffset(value uint)
@@ -166,6 +166,13 @@ func NewAVSpeechSynthesisMarker() AVSpeechSynthesisMarker {
 	return rv
 }
 
+// Deprecated: Use [NewAVSpeechSynthesisMarker] instead.
+//
+//go:fix inline
+func NewSpeechSynthesisMarker() AVSpeechSynthesisMarker {
+	return NewAVSpeechSynthesisMarker()
+}
+
 // Creates a bookmark marker with a name and offset into the audio buffer.
 //
 // mark: The name of the bookmark.
@@ -173,17 +180,31 @@ func NewAVSpeechSynthesisMarker() AVSpeechSynthesisMarker {
 // byteSampleOffset: The byte offset into the audio buffer.
 //
 // See: https://developer.apple.com/documentation/AVFAudio/AVSpeechSynthesisMarker/init(bookmarkName:atByteSampleOffset:)
-func NewSpeechSynthesisMarkerWithBookmarkNameAtByteSampleOffset(mark string, byteSampleOffset int) AVSpeechSynthesisMarker {
+func NewAVSpeechSynthesisMarkerWithBookmarkNameAtByteSampleOffset(mark string, byteSampleOffset int) AVSpeechSynthesisMarker {
 	instance := getAVSpeechSynthesisMarkerClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithBookmarkName:atByteSampleOffset:"), objc.String(mark), byteSampleOffset)
 	return AVSpeechSynthesisMarkerFromID(rv)
 }
 
+// Deprecated: Use [NewAVSpeechSynthesisMarkerWithBookmarkNameAtByteSampleOffset] instead.
+//
+//go:fix inline
+func NewSpeechSynthesisMarkerWithBookmarkNameAtByteSampleOffset(mark string, byteSampleOffset int) AVSpeechSynthesisMarker {
+	return NewAVSpeechSynthesisMarkerWithBookmarkNameAtByteSampleOffset(mark, byteSampleOffset)
+}
+
 // See: https://developer.apple.com/documentation/AVFAudio/AVSpeechSynthesisMarker/init(coder:)
-func NewSpeechSynthesisMarkerWithCoder(coder foundation.INSCoder) AVSpeechSynthesisMarker {
+func NewAVSpeechSynthesisMarkerWithCoder(coder foundation.INSCoder) AVSpeechSynthesisMarker {
 	instance := getAVSpeechSynthesisMarkerClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return AVSpeechSynthesisMarkerFromID(rv)
+}
+
+// Deprecated: Use [NewAVSpeechSynthesisMarkerWithCoder] instead.
+//
+//go:fix inline
+func NewSpeechSynthesisMarkerWithCoder(coder foundation.INSCoder) AVSpeechSynthesisMarker {
+	return NewAVSpeechSynthesisMarkerWithCoder(coder)
 }
 
 // Creates a marker with a type and location of the request’s text.
@@ -195,10 +216,17 @@ func NewSpeechSynthesisMarkerWithCoder(coder foundation.INSCoder) AVSpeechSynthe
 // byteSampleOffset: The byte offset into the audio buffer.
 //
 // See: https://developer.apple.com/documentation/AVFAudio/AVSpeechSynthesisMarker/init(markerType:forTextRange:atByteSampleOffset:)
-func NewSpeechSynthesisMarkerWithMarkerTypeForTextRangeAtByteSampleOffset(type_ AVSpeechSynthesisMarkerMark, range_ foundation.NSRange, byteSampleOffset uint) AVSpeechSynthesisMarker {
+func NewAVSpeechSynthesisMarkerWithMarkerTypeForTextRangeAtByteSampleOffset(type_ AVSpeechSynthesisMarkerMark, range_ foundation.NSRange, byteSampleOffset uint) AVSpeechSynthesisMarker {
 	instance := getAVSpeechSynthesisMarkerClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithMarkerType:forTextRange:atByteSampleOffset:"), type_, range_, byteSampleOffset)
 	return AVSpeechSynthesisMarkerFromID(rv)
+}
+
+// Deprecated: Use [NewAVSpeechSynthesisMarkerWithMarkerTypeForTextRangeAtByteSampleOffset] instead.
+//
+//go:fix inline
+func NewSpeechSynthesisMarkerWithMarkerTypeForTextRangeAtByteSampleOffset(type_ AVSpeechSynthesisMarkerMark, range_ foundation.NSRange, byteSampleOffset uint) AVSpeechSynthesisMarker {
+	return NewAVSpeechSynthesisMarkerWithMarkerTypeForTextRangeAtByteSampleOffset(type_, range_, byteSampleOffset)
 }
 
 // Creates a paragraph marker with a range of the paragraph and offset into
@@ -209,10 +237,17 @@ func NewSpeechSynthesisMarkerWithMarkerTypeForTextRangeAtByteSampleOffset(type_ 
 // byteSampleOffset: The byte offset into the audio buffer.
 //
 // See: https://developer.apple.com/documentation/AVFAudio/AVSpeechSynthesisMarker/init(paragraphRange:atByteSampleOffset:)
-func NewSpeechSynthesisMarkerWithParagraphRangeAtByteSampleOffset(range_ foundation.NSRange, byteSampleOffset int) AVSpeechSynthesisMarker {
+func NewAVSpeechSynthesisMarkerWithParagraphRangeAtByteSampleOffset(range_ foundation.NSRange, byteSampleOffset int) AVSpeechSynthesisMarker {
 	instance := getAVSpeechSynthesisMarkerClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithParagraphRange:atByteSampleOffset:"), range_, byteSampleOffset)
 	return AVSpeechSynthesisMarkerFromID(rv)
+}
+
+// Deprecated: Use [NewAVSpeechSynthesisMarkerWithParagraphRangeAtByteSampleOffset] instead.
+//
+//go:fix inline
+func NewSpeechSynthesisMarkerWithParagraphRangeAtByteSampleOffset(range_ foundation.NSRange, byteSampleOffset int) AVSpeechSynthesisMarker {
+	return NewAVSpeechSynthesisMarkerWithParagraphRangeAtByteSampleOffset(range_, byteSampleOffset)
 }
 
 // Creates a phoneme marker with a range of the phoneme and offset into the
@@ -223,10 +258,17 @@ func NewSpeechSynthesisMarkerWithParagraphRangeAtByteSampleOffset(range_ foundat
 // byteSampleOffset: The byte offset into the audio buffer.
 //
 // See: https://developer.apple.com/documentation/AVFAudio/AVSpeechSynthesisMarker/init(phonemeString:atByteSampleOffset:)
-func NewSpeechSynthesisMarkerWithPhonemeStringAtByteSampleOffset(phoneme string, byteSampleOffset int) AVSpeechSynthesisMarker {
+func NewAVSpeechSynthesisMarkerWithPhonemeStringAtByteSampleOffset(phoneme string, byteSampleOffset int) AVSpeechSynthesisMarker {
 	instance := getAVSpeechSynthesisMarkerClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithPhonemeString:atByteSampleOffset:"), objc.String(phoneme), byteSampleOffset)
 	return AVSpeechSynthesisMarkerFromID(rv)
+}
+
+// Deprecated: Use [NewAVSpeechSynthesisMarkerWithPhonemeStringAtByteSampleOffset] instead.
+//
+//go:fix inline
+func NewSpeechSynthesisMarkerWithPhonemeStringAtByteSampleOffset(phoneme string, byteSampleOffset int) AVSpeechSynthesisMarker {
+	return NewAVSpeechSynthesisMarkerWithPhonemeStringAtByteSampleOffset(phoneme, byteSampleOffset)
 }
 
 // Creates a sentence marker with a range of the sentence and offset into the
@@ -237,10 +279,17 @@ func NewSpeechSynthesisMarkerWithPhonemeStringAtByteSampleOffset(phoneme string,
 // byteSampleOffset: The byte offset into the audio buffer.
 //
 // See: https://developer.apple.com/documentation/AVFAudio/AVSpeechSynthesisMarker/init(sentenceRange:atByteSampleOffset:)
-func NewSpeechSynthesisMarkerWithSentenceRangeAtByteSampleOffset(range_ foundation.NSRange, byteSampleOffset int) AVSpeechSynthesisMarker {
+func NewAVSpeechSynthesisMarkerWithSentenceRangeAtByteSampleOffset(range_ foundation.NSRange, byteSampleOffset int) AVSpeechSynthesisMarker {
 	instance := getAVSpeechSynthesisMarkerClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithSentenceRange:atByteSampleOffset:"), range_, byteSampleOffset)
 	return AVSpeechSynthesisMarkerFromID(rv)
+}
+
+// Deprecated: Use [NewAVSpeechSynthesisMarkerWithSentenceRangeAtByteSampleOffset] instead.
+//
+//go:fix inline
+func NewSpeechSynthesisMarkerWithSentenceRangeAtByteSampleOffset(range_ foundation.NSRange, byteSampleOffset int) AVSpeechSynthesisMarker {
+	return NewAVSpeechSynthesisMarkerWithSentenceRangeAtByteSampleOffset(range_, byteSampleOffset)
 }
 
 // Creates a word marker with a range of the word and offset into the audio
@@ -251,10 +300,17 @@ func NewSpeechSynthesisMarkerWithSentenceRangeAtByteSampleOffset(range_ foundati
 // byteSampleOffset: The byte offset into the audio buffer.
 //
 // See: https://developer.apple.com/documentation/AVFAudio/AVSpeechSynthesisMarker/init(wordRange:atByteSampleOffset:)
-func NewSpeechSynthesisMarkerWithWordRangeAtByteSampleOffset(range_ foundation.NSRange, byteSampleOffset int) AVSpeechSynthesisMarker {
+func NewAVSpeechSynthesisMarkerWithWordRangeAtByteSampleOffset(range_ foundation.NSRange, byteSampleOffset int) AVSpeechSynthesisMarker {
 	instance := getAVSpeechSynthesisMarkerClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithWordRange:atByteSampleOffset:"), range_, byteSampleOffset)
 	return AVSpeechSynthesisMarkerFromID(rv)
+}
+
+// Deprecated: Use [NewAVSpeechSynthesisMarkerWithWordRangeAtByteSampleOffset] instead.
+//
+//go:fix inline
+func NewSpeechSynthesisMarkerWithWordRangeAtByteSampleOffset(range_ foundation.NSRange, byteSampleOffset int) AVSpeechSynthesisMarker {
+	return NewAVSpeechSynthesisMarkerWithWordRangeAtByteSampleOffset(range_, byteSampleOffset)
 }
 
 // Creates a marker with a type and location of the request’s text.
@@ -380,11 +436,11 @@ func (s AVSpeechSynthesisMarker) SetPhoneme(value string) {
 // The location and length of the request’s text.
 //
 // See: https://developer.apple.com/documentation/AVFAudio/AVSpeechSynthesisMarker/textRange
-func (s AVSpeechSynthesisMarker) TextRange() foundation.NSRange {
+func (s AVSpeechSynthesisMarker) TextRange() foundation.Range {
 	rv := objc.Send[foundation.NSRange](s.ID, objc.Sel("textRange"))
-	return foundation.NSRange(rv)
+	return foundation.Range(rv)
 }
-func (s AVSpeechSynthesisMarker) SetTextRange(value foundation.NSRange) {
+func (s AVSpeechSynthesisMarker) SetTextRange(value foundation.Range) {
 	objc.Send[struct{}](s.ID, objc.Sel("setTextRange:"), value)
 }
 

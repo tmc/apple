@@ -210,13 +210,27 @@ func NewNSTextInputContext() NSTextInputContext {
 	return rv
 }
 
+// Deprecated: Use [NewNSTextInputContext] instead.
+//
+//go:fix inline
+func NewTextInputContext() NSTextInputContext {
+	return NewNSTextInputContext()
+}
+
 // The designated initializer
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextInputContext/init(client:)
-func NewTextInputContextWithClient(client NSTextInputClient) NSTextInputContext {
+func NewNSTextInputContextWithClient(client NSTextInputClient) NSTextInputContext {
 	instance := getNSTextInputContextClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithClient:"), client)
 	return NSTextInputContextFromID(rv)
+}
+
+// Deprecated: Use [NewNSTextInputContextWithClient] instead.
+//
+//go:fix inline
+func NewTextInputContextWithClient(client NSTextInputClient) NSTextInputContext {
+	return NewNSTextInputContextWithClient(client)
 }
 
 // The designated initializer

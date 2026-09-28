@@ -106,6 +106,13 @@ func NewWKFindResult() WKFindResult {
 	return rv
 }
 
+// Deprecated: Use [NewWKFindResult] instead.
+//
+//go:fix inline
+func NewFindResult() WKFindResult {
+	return NewWKFindResult()
+}
+
 // A Boolean value that indicates whether the web view found a match during
 // the search.
 //

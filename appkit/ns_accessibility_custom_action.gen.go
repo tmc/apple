@@ -139,8 +139,8 @@ type INSAccessibilityCustomAction interface {
 	Target() objectivec.Object
 	SetTarget(value objectivec.Object)
 	// The method to call on the target to perform the action.
-	Selector() objectivec.SEL
-	SetSelector(value objectivec.SEL)
+	Selector() objc.SEL
+	SetSelector(value objc.SEL)
 }
 
 // Init initializes the instance.
@@ -162,23 +162,44 @@ func NewNSAccessibilityCustomAction() NSAccessibilityCustomAction {
 	return rv
 }
 
+// Deprecated: Use [NewNSAccessibilityCustomAction] instead.
+//
+//go:fix inline
+func NewAccessibilityCustomAction() NSAccessibilityCustomAction {
+	return NewNSAccessibilityCustomAction()
+}
+
 // Creates a custom action object with the specified name and handler.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityCustomAction/init(name:handler:)
-func NewAccessibilityCustomActionWithNameHandler(name string, handler bool) NSAccessibilityCustomAction {
+func NewNSAccessibilityCustomActionWithNameHandler(name string, handler bool) NSAccessibilityCustomAction {
 	instance := getNSAccessibilityCustomActionClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithName:handler:"), objc.String(name), handler)
 	return NSAccessibilityCustomActionFromID(rv)
+}
+
+// Deprecated: Use [NewNSAccessibilityCustomActionWithNameHandler] instead.
+//
+//go:fix inline
+func NewAccessibilityCustomActionWithNameHandler(name string, handler bool) NSAccessibilityCustomAction {
+	return NewNSAccessibilityCustomActionWithNameHandler(name, handler)
 }
 
 // Creates a custom action object with the specified name, target, and
 // selector.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityCustomAction/init(name:target:selector:)
-func NewAccessibilityCustomActionWithNameTargetSelector(name string, target objectivec.NSObject, selector objc.SEL) NSAccessibilityCustomAction {
+func NewNSAccessibilityCustomActionWithNameTargetSelector(name string, target objectivec.NSObject, selector objc.SEL) NSAccessibilityCustomAction {
 	instance := getNSAccessibilityCustomActionClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithName:target:selector:"), objc.String(name), target, selector)
 	return NSAccessibilityCustomActionFromID(rv)
+}
+
+// Deprecated: Use [NewNSAccessibilityCustomActionWithNameTargetSelector] instead.
+//
+//go:fix inline
+func NewAccessibilityCustomActionWithNameTargetSelector(name string, target objectivec.NSObject, selector objc.SEL) NSAccessibilityCustomAction {
+	return NewNSAccessibilityCustomActionWithNameTargetSelector(name, target, selector)
 }
 
 // Creates a custom action object with the specified name and handler.
@@ -237,10 +258,10 @@ func (a NSAccessibilityCustomAction) SetTarget(value objectivec.Object) {
 // The method to call on the target to perform the action.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityCustomAction/selector
-func (a NSAccessibilityCustomAction) Selector() objectivec.SEL {
+func (a NSAccessibilityCustomAction) Selector() objc.SEL {
 	rv := objc.Send[objc.SEL](a.ID, objc.Sel("selector"))
-	return objectivec.SEL(rv)
+	return rv
 }
-func (a NSAccessibilityCustomAction) SetSelector(value objectivec.SEL) {
+func (a NSAccessibilityCustomAction) SetSelector(value objc.SEL) {
 	objc.Send[struct{}](a.ID, objc.Sel("setSelector:"), value)
 }

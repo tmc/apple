@@ -129,6 +129,13 @@ func NewAVAudioApplication() AVAudioApplication {
 	return rv
 }
 
+// Deprecated: Use [NewAVAudioApplication] instead.
+//
+//go:fix inline
+func NewAudioApplication() AVAudioApplication {
+	return NewAVAudioApplication()
+}
+
 // Sets a Boolean value that indicates whether the app’s audio input is in a
 // muted state.
 //

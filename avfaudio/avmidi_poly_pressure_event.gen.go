@@ -120,6 +120,13 @@ func NewAVMIDIPolyPressureEvent() AVMIDIPolyPressureEvent {
 	return rv
 }
 
+// Deprecated: Use [NewAVMIDIPolyPressureEvent] instead.
+//
+//go:fix inline
+func NewMIDIPolyPressureEvent() AVMIDIPolyPressureEvent {
+	return NewAVMIDIPolyPressureEvent()
+}
+
 // Creates an event with a channel, MIDI key number, and a key pressure value.
 //
 // channel: The MIDI channel for the message, between `0` and `15`.
@@ -129,10 +136,17 @@ func NewAVMIDIPolyPressureEvent() AVMIDIPolyPressureEvent {
 // pressure: The poly pressure value.
 //
 // See: https://developer.apple.com/documentation/AVFAudio/AVMIDIPolyPressureEvent/init(channel:key:pressure:)
-func NewMIDIPolyPressureEventWithChannelKeyPressure(channel uint32, key uint32, pressure uint32) AVMIDIPolyPressureEvent {
+func NewAVMIDIPolyPressureEventWithChannelKeyPressure(channel uint32, key uint32, pressure uint32) AVMIDIPolyPressureEvent {
 	instance := getAVMIDIPolyPressureEventClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithChannel:key:pressure:"), channel, key, pressure)
 	return AVMIDIPolyPressureEventFromID(rv)
+}
+
+// Deprecated: Use [NewAVMIDIPolyPressureEventWithChannelKeyPressure] instead.
+//
+//go:fix inline
+func NewMIDIPolyPressureEventWithChannelKeyPressure(channel uint32, key uint32, pressure uint32) AVMIDIPolyPressureEvent {
+	return NewAVMIDIPolyPressureEventWithChannelKeyPressure(channel, key, pressure)
 }
 
 // Creates an event with a channel, MIDI key number, and a key pressure value.

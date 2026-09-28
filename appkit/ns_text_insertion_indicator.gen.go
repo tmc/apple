@@ -164,6 +164,13 @@ func NewNSTextInsertionIndicator() NSTextInsertionIndicator {
 	return rv
 }
 
+// Deprecated: Use [NewNSTextInsertionIndicator] instead.
+//
+//go:fix inline
+func NewTextInsertionIndicator() NSTextInsertionIndicator {
+	return NewNSTextInsertionIndicator()
+}
+
 // Initializes a view using from data in the specified coder object.
 //
 // coder: The coder object that contains the view’s configuration details.
@@ -173,10 +180,17 @@ func NewNSTextInsertionIndicator() NSTextInsertionIndicator {
 // An initialized view or `nil` if AppKit couldn’t create the object.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSView/init(coder:)
-func NewTextInsertionIndicatorWithCoder(coder foundation.INSCoder) NSTextInsertionIndicator {
+func NewNSTextInsertionIndicatorWithCoder(coder foundation.INSCoder) NSTextInsertionIndicator {
 	instance := getNSTextInsertionIndicatorClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSTextInsertionIndicatorFromID(rv)
+}
+
+// Deprecated: Use [NewNSTextInsertionIndicatorWithCoder] instead.
+//
+//go:fix inline
+func NewTextInsertionIndicatorWithCoder(coder foundation.INSCoder) NSTextInsertionIndicator {
+	return NewNSTextInsertionIndicatorWithCoder(coder)
 }
 
 // Initializes and returns a newly allocated [NSView] object with a specified
@@ -195,10 +209,17 @@ func NewTextInsertionIndicatorWithCoder(coder foundation.INSCoder) NSTextInserti
 // [NSView] class.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSView/init(frame:)
-func NewTextInsertionIndicatorWithFrame(frameRect corefoundation.CGRect) NSTextInsertionIndicator {
+func NewNSTextInsertionIndicatorWithFrame(frameRect corefoundation.CGRect) NSTextInsertionIndicator {
 	instance := getNSTextInsertionIndicatorClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithFrame:"), frameRect)
 	return NSTextInsertionIndicatorFromID(rv)
+}
+
+// Deprecated: Use [NewNSTextInsertionIndicatorWithFrame] instead.
+//
+//go:fix inline
+func NewTextInsertionIndicatorWithFrame(frameRect corefoundation.CGRect) NSTextInsertionIndicator {
+	return NewNSTextInsertionIndicatorWithFrame(frameRect)
 }
 
 // The color of this indicator.

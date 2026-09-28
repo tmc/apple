@@ -153,24 +153,45 @@ func NewNSMenuItemBadge() NSMenuItemBadge {
 	return rv
 }
 
+// Deprecated: Use [NewNSMenuItemBadge] instead.
+//
+//go:fix inline
+func NewMenuItemBadge() NSMenuItemBadge {
+	return NewNSMenuItemBadge()
+}
+
 // Creates a badge with a count and an empty string.
 //
 // itemCount: The badge count.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSMenuItemBadge/init(count:)
-func NewMenuItemBadgeWithCount(itemCount int) NSMenuItemBadge {
+func NewNSMenuItemBadgeWithCount(itemCount int) NSMenuItemBadge {
 	instance := getNSMenuItemBadgeClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCount:"), itemCount)
 	return NSMenuItemBadgeFromID(rv)
 }
 
+// Deprecated: Use [NewNSMenuItemBadgeWithCount] instead.
+//
+//go:fix inline
+func NewMenuItemBadgeWithCount(itemCount int) NSMenuItemBadge {
+	return NewNSMenuItemBadgeWithCount(itemCount)
+}
+
 // Initializes the badge with a count and a pre-defined badge type.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSMenuItemBadge/initWithCount:type:
-func NewMenuItemBadgeWithCountType(itemCount int, type_ NSMenuItemBadgeType) NSMenuItemBadge {
+func NewNSMenuItemBadgeWithCountType(itemCount int, type_ NSMenuItemBadgeType) NSMenuItemBadge {
 	instance := getNSMenuItemBadgeClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCount:type:"), itemCount, type_)
 	return NSMenuItemBadgeFromID(rv)
+}
+
+// Deprecated: Use [NewNSMenuItemBadgeWithCountType] instead.
+//
+//go:fix inline
+func NewMenuItemBadgeWithCountType(itemCount int, type_ NSMenuItemBadgeType) NSMenuItemBadge {
+	return NewNSMenuItemBadgeWithCountType(itemCount, type_)
 }
 
 // Creates a badge with the provided custom string.
@@ -178,10 +199,17 @@ func NewMenuItemBadgeWithCountType(itemCount int, type_ NSMenuItemBadgeType) NSM
 // string: The string label that displays when the badge appears.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSMenuItemBadge/init(string:)
-func NewMenuItemBadgeWithString(string_ string) NSMenuItemBadge {
+func NewNSMenuItemBadgeWithString(string_ string) NSMenuItemBadge {
 	instance := getNSMenuItemBadgeClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithString:"), objc.String(string_))
 	return NSMenuItemBadgeFromID(rv)
+}
+
+// Deprecated: Use [NewNSMenuItemBadgeWithString] instead.
+//
+//go:fix inline
+func NewMenuItemBadgeWithString(string_ string) NSMenuItemBadge {
+	return NewNSMenuItemBadgeWithString(string_)
 }
 
 // Creates a badge with a count and an empty string.

@@ -124,6 +124,13 @@ func NewNSDictionaryControllerKeyValuePair() NSDictionaryControllerKeyValuePair 
 	return rv
 }
 
+// Deprecated: Use [NewNSDictionaryControllerKeyValuePair] instead.
+//
+//go:fix inline
+func NewDictionaryControllerKeyValuePair() NSDictionaryControllerKeyValuePair {
+	return NewNSDictionaryControllerKeyValuePair()
+}
+
 // See: https://developer.apple.com/documentation/AppKit/NSDictionaryControllerKeyValuePair/isExplicitlyIncluded
 func (d NSDictionaryControllerKeyValuePair) IsExplicitlyIncluded() bool {
 	rv := objc.Send[bool](d.ID, objc.Sel("isExplicitlyIncluded"))

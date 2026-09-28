@@ -125,6 +125,13 @@ func NewWKWebExtensionControllerConfiguration() WKWebExtensionControllerConfigur
 	return rv
 }
 
+// Deprecated: Use [NewWKWebExtensionControllerConfiguration] instead.
+//
+//go:fix inline
+func NewWebExtensionControllerConfiguration() WKWebExtensionControllerConfiguration {
+	return NewWKWebExtensionControllerConfiguration()
+}
+
 // Returns a new configuration that is persistent and unique for the specified
 // identifier.
 //
@@ -135,9 +142,16 @@ func NewWKWebExtensionControllerConfiguration() WKWebExtensionControllerConfigur
 // based on the specified identifier.
 //
 // See: https://developer.apple.com/documentation/WebKit/WKWebExtensionController/Configuration-swift.class/init(identifier:)
-func NewWebExtensionControllerConfigurationWithIdentifier(identifier foundation.NSUUID) WKWebExtensionControllerConfiguration {
+func NewWKWebExtensionControllerConfigurationWithIdentifier(identifier foundation.NSUUID) WKWebExtensionControllerConfiguration {
 	rv := objc.Send[objc.ID](objc.ID(getWKWebExtensionControllerConfigurationClass().class), objc.Sel("configurationWithIdentifier:"), identifier)
 	return WKWebExtensionControllerConfigurationFromID(rv)
+}
+
+// Deprecated: Use [NewWKWebExtensionControllerConfigurationWithIdentifier] instead.
+//
+//go:fix inline
+func NewWebExtensionControllerConfigurationWithIdentifier(identifier foundation.NSUUID) WKWebExtensionControllerConfiguration {
+	return NewWKWebExtensionControllerConfigurationWithIdentifier(identifier)
 }
 
 func (w WKWebExtensionControllerConfiguration) EncodeWithCoder(coder foundation.INSCoder) {

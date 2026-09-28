@@ -203,7 +203,7 @@ type INSPredicateEditorRowTemplate interface {
 	// Returns the compound predicate types.
 	CompoundTypes() []foundation.NSNumber
 	// Returns the comparison predicate modifier for the receiver.
-	Modifier() foundation.NSComparisonPredicateModifier
+	Modifier() foundation.ComparisonPredicateModifier
 	// Returns the array of comparison predicate operators.
 	Operators() []foundation.NSNumber
 	// Returns the comparison predicate options.
@@ -234,11 +234,25 @@ func NewNSPredicateEditorRowTemplate() NSPredicateEditorRowTemplate {
 	return rv
 }
 
+// Deprecated: Use [NewNSPredicateEditorRowTemplate] instead.
+//
+//go:fix inline
+func NewPredicateEditorRowTemplate() NSPredicateEditorRowTemplate {
+	return NewNSPredicateEditorRowTemplate()
+}
+
 // See: https://developer.apple.com/documentation/AppKit/NSPredicateEditorRowTemplate/init(coder:)
-func NewPredicateEditorRowTemplateWithCoder(coder foundation.INSCoder) NSPredicateEditorRowTemplate {
+func NewNSPredicateEditorRowTemplateWithCoder(coder foundation.INSCoder) NSPredicateEditorRowTemplate {
 	instance := getNSPredicateEditorRowTemplateClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSPredicateEditorRowTemplateFromID(rv)
+}
+
+// Deprecated: Use [NewNSPredicateEditorRowTemplateWithCoder] instead.
+//
+//go:fix inline
+func NewPredicateEditorRowTemplateWithCoder(coder foundation.INSCoder) NSPredicateEditorRowTemplate {
+	return NewNSPredicateEditorRowTemplateWithCoder(coder)
 }
 
 // Initializes and returns a row template suitable for displaying compound
@@ -260,10 +274,17 @@ func NewPredicateEditorRowTemplateWithCoder(coder foundation.INSCoder) NSPredica
 //
 // [NSCompoundPredicate.LogicalType]: https://developer.apple.com/documentation/Foundation/NSCompoundPredicate/LogicalType
 // [NSNumber]: https://developer.apple.com/documentation/Foundation/NSNumber
-func NewPredicateEditorRowTemplateWithCompoundTypes(compoundTypes []foundation.NSNumber) NSPredicateEditorRowTemplate {
+func NewNSPredicateEditorRowTemplateWithCompoundTypes(compoundTypes []foundation.NSNumber) NSPredicateEditorRowTemplate {
 	instance := getNSPredicateEditorRowTemplateClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCompoundTypes:"), objectivec.IObjectSliceToNSArray(compoundTypes))
 	return NSPredicateEditorRowTemplateFromID(rv)
+}
+
+// Deprecated: Use [NewNSPredicateEditorRowTemplateWithCompoundTypes] instead.
+//
+//go:fix inline
+func NewPredicateEditorRowTemplateWithCompoundTypes(compoundTypes []foundation.NSNumber) NSPredicateEditorRowTemplate {
+	return NewNSPredicateEditorRowTemplateWithCompoundTypes(compoundTypes)
 }
 
 // Initializes and returns a “pop-up-pop-up-view”–style row template.
@@ -311,10 +332,17 @@ func NewPredicateEditorRowTemplateWithCompoundTypes(compoundTypes []foundation.N
 // [NSAttributeType.dateAttributeType]: https://developer.apple.com/documentation/CoreData/NSAttributeType/dateAttributeType
 // [NSAttributeType.integer64AttributeType]: https://developer.apple.com/documentation/CoreData/NSAttributeType/integer64AttributeType
 // [NSAttributeType.stringAttributeType]: https://developer.apple.com/documentation/CoreData/NSAttributeType/stringAttributeType
-func NewPredicateEditorRowTemplateWithLeftExpressionsRightExpressionAttributeTypeModifierOperatorsOptions(leftExpressions []foundation.NSExpression, attributeType coredata.NSAttributeType, modifier foundation.NSComparisonPredicateModifier, operators []foundation.NSNumber, options uint) NSPredicateEditorRowTemplate {
+func NewNSPredicateEditorRowTemplateWithLeftExpressionsRightExpressionAttributeTypeModifierOperatorsOptions(leftExpressions []foundation.NSExpression, attributeType coredata.NSAttributeType, modifier foundation.NSComparisonPredicateModifier, operators []foundation.NSNumber, options uint) NSPredicateEditorRowTemplate {
 	instance := getNSPredicateEditorRowTemplateClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithLeftExpressions:rightExpressionAttributeType:modifier:operators:options:"), objectivec.IObjectSliceToNSArray(leftExpressions), attributeType, modifier, objectivec.IObjectSliceToNSArray(operators), options)
 	return NSPredicateEditorRowTemplateFromID(rv)
+}
+
+// Deprecated: Use [NewNSPredicateEditorRowTemplateWithLeftExpressionsRightExpressionAttributeTypeModifierOperatorsOptions] instead.
+//
+//go:fix inline
+func NewPredicateEditorRowTemplateWithLeftExpressionsRightExpressionAttributeTypeModifierOperatorsOptions(leftExpressions []foundation.NSExpression, attributeType coredata.NSAttributeType, modifier foundation.NSComparisonPredicateModifier, operators []foundation.NSNumber, options uint) NSPredicateEditorRowTemplate {
+	return NewNSPredicateEditorRowTemplateWithLeftExpressionsRightExpressionAttributeTypeModifierOperatorsOptions(leftExpressions, attributeType, modifier, operators, options)
 }
 
 // Initializes and returns a “pop-up-pop-up-pop-up”–style row template.
@@ -350,10 +378,17 @@ func NewPredicateEditorRowTemplateWithLeftExpressionsRightExpressionAttributeTyp
 // [NSComparisonPredicate.Options]: https://developer.apple.com/documentation/Foundation/NSComparisonPredicate/Options-swift.struct
 //
 // [NSExpression]: https://developer.apple.com/documentation/Foundation/NSExpression
-func NewPredicateEditorRowTemplateWithLeftExpressionsRightExpressionsModifierOperatorsOptions(leftExpressions []foundation.NSExpression, rightExpressions []foundation.NSExpression, modifier foundation.NSComparisonPredicateModifier, operators []foundation.NSNumber, options uint) NSPredicateEditorRowTemplate {
+func NewNSPredicateEditorRowTemplateWithLeftExpressionsRightExpressionsModifierOperatorsOptions(leftExpressions []foundation.NSExpression, rightExpressions []foundation.NSExpression, modifier foundation.NSComparisonPredicateModifier, operators []foundation.NSNumber, options uint) NSPredicateEditorRowTemplate {
 	instance := getNSPredicateEditorRowTemplateClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithLeftExpressions:rightExpressions:modifier:operators:options:"), objectivec.IObjectSliceToNSArray(leftExpressions), objectivec.IObjectSliceToNSArray(rightExpressions), modifier, objectivec.IObjectSliceToNSArray(operators), options)
 	return NSPredicateEditorRowTemplateFromID(rv)
+}
+
+// Deprecated: Use [NewNSPredicateEditorRowTemplateWithLeftExpressionsRightExpressionsModifierOperatorsOptions] instead.
+//
+//go:fix inline
+func NewPredicateEditorRowTemplateWithLeftExpressionsRightExpressionsModifierOperatorsOptions(leftExpressions []foundation.NSExpression, rightExpressions []foundation.NSExpression, modifier foundation.NSComparisonPredicateModifier, operators []foundation.NSNumber, options uint) NSPredicateEditorRowTemplate {
+	return NewNSPredicateEditorRowTemplateWithLeftExpressionsRightExpressionsModifierOperatorsOptions(leftExpressions, rightExpressions, modifier, operators, options)
 }
 
 // Initializes and returns a “pop-up-pop-up-pop-up”–style row template.
@@ -673,9 +708,9 @@ func (p NSPredicateEditorRowTemplate) CompoundTypes() []foundation.NSNumber {
 // The comparison predicate modifier for the receiver.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSPredicateEditorRowTemplate/modifier
-func (p NSPredicateEditorRowTemplate) Modifier() foundation.NSComparisonPredicateModifier {
+func (p NSPredicateEditorRowTemplate) Modifier() foundation.ComparisonPredicateModifier {
 	rv := objc.Send[foundation.NSComparisonPredicateModifier](p.ID, objc.Sel("modifier"))
-	return foundation.NSComparisonPredicateModifier(rv)
+	return foundation.ComparisonPredicateModifier(rv)
 }
 
 // Returns the array of comparison predicate operators.

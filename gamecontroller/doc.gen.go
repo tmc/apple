@@ -74,12 +74,12 @@
 //   - [GCControllerLiveInput] - The input profile for a controller.
 //   - [GCRacingWheelInput] - A controller profile that supports a racing wheel.
 //   - [GCExtendedGamepad] - A controller profile that supports the extended set of gamepad controls.
-//   - [GCPhysicalInputProfile] - The base class for controller profiles that support physical buttons, thumbsticks, and directional pads.
 //   - [GCMotion] - A controller profile that supports orientation and motion.
+//   - [GCPhysicalInputProfile] - The base class for controller profiles that support physical buttons, thumbsticks, and directional pads.
 //   - [GCRacingWheelInputState] - The input for the wheel of a racing wheel controller.
 //   - [GCRacingWheel] - An object that represents a physical racing wheel controller connected to a device.
 //   - [GCControllerInputState] - A class that represents an input state for gamepads and arcade sticks.
-//   - [GCSteeringWheelElement] - The element that represents the wheel of a racing wheel controller.
+//   - [GCMouse] - An object that represents a physical mouse connected to a device.
 //
 // [Adding virtual controls to games that support game controllers in iOS]: https://developer.apple.com/documentation/gamecontroller/adding-virtual-controls-to-games-that-support-game-controllers-in-ios
 // [Discovering and tracking spatial game controllers and styli]: https://developer.apple.com/documentation/gamecontroller/discovering-and-tracking-spatial-game-controllers-and-styli
@@ -105,7 +105,6 @@ import (
 // shared cache as bundles.
 var frameworkPaths = []string{
 	"/System/Library/Frameworks/GameController.framework/GameController",
-	"/usr/lib/libGameController.dylib",
 }
 
 // frameworkHandle is the handle to the loaded framework.

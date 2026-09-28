@@ -107,6 +107,13 @@ func NewWKNavigation() WKNavigation {
 	return rv
 }
 
+// Deprecated: Use [NewWKNavigation] instead.
+//
+//go:fix inline
+func NewNavigation() WKNavigation {
+	return NewWKNavigation()
+}
+
 // The content mode WebKit uses to load the webpage.
 //
 // See: https://developer.apple.com/documentation/WebKit/WKNavigation/effectiveContentMode

@@ -315,11 +315,25 @@ func NewNSArrayController() NSArrayController {
 	return rv
 }
 
+// Deprecated: Use [NewNSArrayController] instead.
+//
+//go:fix inline
+func NewArrayController() NSArrayController {
+	return NewNSArrayController()
+}
+
 // See: https://developer.apple.com/documentation/AppKit/NSObjectController/init(coder:)
-func NewArrayControllerWithCoder(coder foundation.INSCoder) NSArrayController {
+func NewNSArrayControllerWithCoder(coder foundation.INSCoder) NSArrayController {
 	instance := getNSArrayControllerClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSArrayControllerFromID(rv)
+}
+
+// Deprecated: Use [NewNSArrayControllerWithCoder] instead.
+//
+//go:fix inline
+func NewArrayControllerWithCoder(coder foundation.INSCoder) NSArrayController {
+	return NewNSArrayControllerWithCoder(coder)
 }
 
 // Initializes and returns an [NSObjectController] object with the given
@@ -333,10 +347,17 @@ func NewArrayControllerWithCoder(coder foundation.INSCoder) NSArrayController {
 // `content`.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSObjectController/init(content:)
-func NewArrayControllerWithContent(content objectivec.IObject) NSArrayController {
+func NewNSArrayControllerWithContent(content objectivec.IObject) NSArrayController {
 	instance := getNSArrayControllerClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithContent:"), content)
 	return NSArrayControllerFromID(rv)
+}
+
+// Deprecated: Use [NewNSArrayControllerWithContent] instead.
+//
+//go:fix inline
+func NewArrayControllerWithContent(content objectivec.IObject) NSArrayController {
+	return NewNSArrayControllerWithContent(content)
 }
 
 // Returns a given array, appropriately sorted and filtered.

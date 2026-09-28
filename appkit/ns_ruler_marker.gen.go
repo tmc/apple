@@ -203,8 +203,8 @@ type INSRulerMarker interface {
 	// Topic: Setting the represented object
 
 	// The object the receiver represents.
-	RepresentedObject() foundation.NSCopying
-	SetRepresentedObject(value foundation.NSCopying)
+	RepresentedObject() foundation.Copying
+	SetRepresentedObject(value foundation.Copying)
 
 	// Topic: Drawing and event handling
 
@@ -241,11 +241,25 @@ func NewNSRulerMarker() NSRulerMarker {
 	return rv
 }
 
+// Deprecated: Use [NewNSRulerMarker] instead.
+//
+//go:fix inline
+func NewRulerMarker() NSRulerMarker {
+	return NewNSRulerMarker()
+}
+
 // See: https://developer.apple.com/documentation/AppKit/NSRulerMarker/init(coder:)
-func NewRulerMarkerWithCoder(coder foundation.INSCoder) NSRulerMarker {
+func NewNSRulerMarkerWithCoder(coder foundation.INSCoder) NSRulerMarker {
 	instance := getNSRulerMarkerClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSRulerMarkerFromID(rv)
+}
+
+// Deprecated: Use [NewNSRulerMarkerWithCoder] instead.
+//
+//go:fix inline
+func NewRulerMarkerWithCoder(coder foundation.INSCoder) NSRulerMarker {
+	return NewNSRulerMarkerWithCoder(coder)
 }
 
 // Initializes a newly allocated ruler marker, associating it with (but not
@@ -288,10 +302,17 @@ func NewRulerMarkerWithCoder(coder foundation.INSCoder) NSRulerMarker {
 // This method is the designated initializer for the NSRulerMarker class.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSRulerMarker/init(rulerView:markerLocation:image:imageOrigin:)
-func NewRulerMarkerWithRulerViewMarkerLocationImageImageOrigin(ruler INSRulerView, location float64, image INSImage, imageOrigin corefoundation.CGPoint) NSRulerMarker {
+func NewNSRulerMarkerWithRulerViewMarkerLocationImageImageOrigin(ruler INSRulerView, location float64, image INSImage, imageOrigin corefoundation.CGPoint) NSRulerMarker {
 	instance := getNSRulerMarkerClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithRulerView:markerLocation:image:imageOrigin:"), ruler, location, image, imageOrigin)
 	return NSRulerMarkerFromID(rv)
+}
+
+// Deprecated: Use [NewNSRulerMarkerWithRulerViewMarkerLocationImageImageOrigin] instead.
+//
+//go:fix inline
+func NewRulerMarkerWithRulerViewMarkerLocationImageImageOrigin(ruler INSRulerView, location float64, image INSImage, imageOrigin corefoundation.CGPoint) NSRulerMarker {
+	return NewNSRulerMarkerWithRulerViewMarkerLocationImageImageOrigin(ruler, location, image, imageOrigin)
 }
 
 // Initializes a newly allocated ruler marker, associating it with (but not
@@ -563,11 +584,11 @@ func (r NSRulerMarker) SetMarkerLocation(value float64) {
 // See: https://developer.apple.com/documentation/AppKit/NSRulerMarker/representedObject
 //
 // [About Ruler Markers]: https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/Rulers/Concepts/AboutRulerMarkers.html#//apple_ref/doc/uid/20000873
-func (r NSRulerMarker) RepresentedObject() foundation.NSCopying {
+func (r NSRulerMarker) RepresentedObject() foundation.Copying {
 	rv := objc.Send[objc.ID](r.ID, objc.Sel("representedObject"))
 	return foundation.NSCopyingObjectFromID(rv)
 }
-func (r NSRulerMarker) SetRepresentedObject(value foundation.NSCopying) {
+func (r NSRulerMarker) SetRepresentedObject(value foundation.Copying) {
 	objc.Send[struct{}](r.ID, objc.Sel("setRepresentedObject:"), value)
 }
 

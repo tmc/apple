@@ -15,10 +15,10 @@ import (
 type NSDraggingInfo interface {
 	objectivec.IObject
 
-	// The image that represents the dragging item.
+	// Sets the drop location for promised files and returns the names of the files that the receiver promises to create there.
 	//
-	// See: https://developer.apple.com/documentation/AppKit/NSDraggingInfo/draggedImage
-	DraggedImage() INSImage
+	// See: https://developer.apple.com/documentation/AppKit/NSDraggingInfo/namesOfPromisedFilesDropped(atDestination:)
+	NamesOfPromisedFilesDroppedAtDestination(dropDestination foundation.NSURL) []string
 
 	// Slides the image to a specified location.
 	//
@@ -28,7 +28,7 @@ type NSDraggingInfo interface {
 	// Enumerates through each dragging item.
 	//
 	// See: https://developer.apple.com/documentation/AppKit/NSDraggingInfo/enumerateDraggingItems(options:for:classes:searchOptions:using:)
-	EnumerateDraggingItemsWithOptionsForViewClassesSearchOptionsUsingBlock(enumOpts NSDraggingItemEnumerationOptions, view INSView, classArray []objectivec.Class, searchOptions foundation.INSDictionary, block DraggingItemIntBoolHandler)
+	EnumerateDraggingItemsWithOptionsForViewClassesSearchOptionsUsingBlock(enumOpts NSDraggingItemEnumerationOptions, view INSView, classArray []objc.Class, searchOptions foundation.INSDictionary, block DraggingItemIntBoolHandler)
 
 	// Resets a spring-loading operation to its initial state.
 	//
@@ -76,6 +76,11 @@ type NSDraggingInfo interface {
 	// See: https://developer.apple.com/documentation/AppKit/NSDraggingInfo/draggedImageLocation
 	DraggedImageLocation() corefoundation.CGPoint
 
+	// The image that represents the dragging item.
+	//
+	// See: https://developer.apple.com/documentation/AppKit/NSDraggingInfo/draggedImage
+	DraggedImage() INSImage
+
 	// A Boolean value that indicates whether the dragging formation animates while the drag is over the destination.
 	//
 	// See: https://developer.apple.com/documentation/AppKit/NSDraggingInfo/animatesToDestination
@@ -111,12 +116,25 @@ func NSDraggingInfoObjectFromID(id objc.ID) NSDraggingInfoObject {
 	}
 }
 
-// The image that represents the dragging item.
+// Sets the drop location for promised files and returns the names of the
+// files that the receiver promises to create there.
 //
-// See: https://developer.apple.com/documentation/AppKit/NSDraggingInfo/draggedImage
-func (o NSDraggingInfoObject) DraggedImage() INSImage {
-	rv := objc.Send[objc.ID](o.ID, objc.Sel("draggedImage"))
-	return NSImageFromID(rv)
+// dropDestination: A URL object specifying the drop location for promised files.
+//
+// # Return Value
+//
+// An array of file names, which are not full paths.
+//
+// # Discussion
+//
+// Drag destinations should invoke this method within their
+// performDragOperation: method. The source may or may not have created the
+// files by the time this method returns.
+//
+// See: https://developer.apple.com/documentation/AppKit/NSDraggingInfo/namesOfPromisedFilesDropped(atDestination:)
+func (o NSDraggingInfoObject) NamesOfPromisedFilesDroppedAtDestination(dropDestination foundation.NSURL) []string {
+	rv := objc.Send[[]objc.ID](o.ID, objc.Sel("namesOfPromisedFilesDroppedAtDestination:"), dropDestination)
+	return objc.ConvertSliceToStrings(rv)
 }
 
 // Slides the image to a specified location.
@@ -208,7 +226,7 @@ func (o NSDraggingInfoObject) SlideDraggedImageTo(screenPoint corefoundation.CGP
 // See: https://developer.apple.com/documentation/AppKit/NSDraggingInfo/enumerateDraggingItems(options:for:classes:searchOptions:using:)
 //
 // [NSDraggingItemEnumerationOptions]: https://developer.apple.com/documentation/AppKit/NSDraggingItemEnumerationOptions
-func (o NSDraggingInfoObject) EnumerateDraggingItemsWithOptionsForViewClassesSearchOptionsUsingBlock(enumOpts NSDraggingItemEnumerationOptions, view INSView, classArray []objectivec.Class, searchOptions foundation.INSDictionary, block DraggingItemIntBoolHandler) {
+func (o NSDraggingInfoObject) EnumerateDraggingItemsWithOptionsForViewClassesSearchOptionsUsingBlock(enumOpts NSDraggingItemEnumerationOptions, view INSView, classArray []objc.Class, searchOptions foundation.INSDictionary, block DraggingItemIntBoolHandler) {
 	_block4, _cleanup4 := NewDraggingItemIntBoolBlock(block)
 	defer _cleanup4()
 	objc.Send[struct{}](o.ID, objc.Sel("enumerateDraggingItemsWithOptions:forView:classes:searchOptions:usingBlock:"), enumOpts, view, objectivec.ClassSliceToNSArray(classArray), searchOptions, objc.ID(_block4))
@@ -369,6 +387,25 @@ func (o NSDraggingInfoObject) SetNumberOfValidItemsForDrop(value int) {
 func (o NSDraggingInfoObject) DraggedImageLocation() corefoundation.CGPoint {
 	rv := objc.Send[corefoundation.CGPoint](o.ID, objc.Sel("draggedImageLocation"))
 	return corefoundation.CGPoint(rv)
+}
+
+// The image that represents the dragging item.
+//
+// # Discussion
+//
+// This image object visually represents the data put on the pasteboard during
+// the drag operation; however, it is the pasteboard data and not this image
+// that is ultimately utilized in the dragging operation.
+//
+// This method returns non-`nil` for a local drag, but `nil` for a
+// cross-process drag. With the new multi-image dragging capabilities, a
+// cross-process destination may participate and change the drag image. But it
+// still cannot get the current drag image.
+//
+// See: https://developer.apple.com/documentation/AppKit/NSDraggingInfo/draggedImage
+func (o NSDraggingInfoObject) DraggedImage() INSImage {
+	rv := objc.Send[objc.ID](o.ID, objc.Sel("draggedImage"))
+	return NSImageFromID(rv)
 }
 
 // A Boolean value that indicates whether the dragging formation animates

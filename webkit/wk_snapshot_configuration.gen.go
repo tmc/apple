@@ -137,6 +137,13 @@ func NewWKSnapshotConfiguration() WKSnapshotConfiguration {
 	return rv
 }
 
+// Deprecated: Use [NewWKSnapshotConfiguration] instead.
+//
+//go:fix inline
+func NewSnapshotConfiguration() WKSnapshotConfiguration {
+	return NewWKSnapshotConfiguration()
+}
+
 // The portion of your web view to capture, specified as a rectangle in the
 // view’s coordinate system.
 //

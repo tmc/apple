@@ -196,6 +196,13 @@ func NewAVAudioUnitMIDIInstrument() AVAudioUnitMIDIInstrument {
 	return rv
 }
 
+// Deprecated: Use [NewAVAudioUnitMIDIInstrument] instead.
+//
+//go:fix inline
+func NewAudioUnitMIDIInstrument() AVAudioUnitMIDIInstrument {
+	return NewAVAudioUnitMIDIInstrument()
+}
+
 // Creates a MIDI instrument audio unit with the component description you
 // specify.
 //
@@ -211,10 +218,17 @@ func NewAVAudioUnitMIDIInstrument() AVAudioUnitMIDIInstrument {
 // `kAudioUnitType_RemoteInstrument`.
 //
 // See: https://developer.apple.com/documentation/AVFAudio/AVAudioUnitMIDIInstrument/init(audioComponentDescription:)
-func NewAudioUnitMIDIInstrumentWithAudioComponentDescription(description audiotoolbox.AudioComponentDescription) AVAudioUnitMIDIInstrument {
+func NewAVAudioUnitMIDIInstrumentWithAudioComponentDescription(description audiotoolbox.AudioComponentDescription) AVAudioUnitMIDIInstrument {
 	instance := getAVAudioUnitMIDIInstrumentClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithAudioComponentDescription:"), description)
 	return AVAudioUnitMIDIInstrumentFromID(rv)
+}
+
+// Deprecated: Use [NewAVAudioUnitMIDIInstrumentWithAudioComponentDescription] instead.
+//
+//go:fix inline
+func NewAudioUnitMIDIInstrumentWithAudioComponentDescription(description audiotoolbox.AudioComponentDescription) AVAudioUnitMIDIInstrument {
+	return NewAVAudioUnitMIDIInstrumentWithAudioComponentDescription(description)
 }
 
 // Creates a MIDI instrument audio unit with the component description you

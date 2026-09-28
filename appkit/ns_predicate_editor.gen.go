@@ -125,13 +125,27 @@ func NewNSPredicateEditor() NSPredicateEditor {
 	return rv
 }
 
+// Deprecated: Use [NewNSPredicateEditor] instead.
+//
+//go:fix inline
+func NewPredicateEditor() NSPredicateEditor {
+	return NewNSPredicateEditor()
+}
+
 // Initializes a control with data in an unarchiver.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSControl/init(coder:)
-func NewPredicateEditorWithCoder(coder foundation.INSCoder) NSPredicateEditor {
+func NewNSPredicateEditorWithCoder(coder foundation.INSCoder) NSPredicateEditor {
 	instance := getNSPredicateEditorClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSPredicateEditorFromID(rv)
+}
+
+// Deprecated: Use [NewNSPredicateEditorWithCoder] instead.
+//
+//go:fix inline
+func NewPredicateEditorWithCoder(coder foundation.INSCoder) NSPredicateEditor {
+	return NewNSPredicateEditorWithCoder(coder)
 }
 
 // Initializes a control with the specified frame rectangle.
@@ -154,10 +168,17 @@ func NewPredicateEditorWithCoder(coder foundation.INSCoder) NSPredicateEditor {
 // initializer for [NSControl].
 //
 // See: https://developer.apple.com/documentation/AppKit/NSControl/init(frame:)
-func NewPredicateEditorWithFrame(frameRect corefoundation.CGRect) NSPredicateEditor {
+func NewNSPredicateEditorWithFrame(frameRect corefoundation.CGRect) NSPredicateEditor {
 	instance := getNSPredicateEditorClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithFrame:"), frameRect)
 	return NSPredicateEditorFromID(rv)
+}
+
+// Deprecated: Use [NewNSPredicateEditorWithFrame] instead.
+//
+//go:fix inline
+func NewPredicateEditorWithFrame(frameRect corefoundation.CGRect) NSPredicateEditor {
+	return NewNSPredicateEditorWithFrame(frameRect)
 }
 
 // The row templates for the receiver.

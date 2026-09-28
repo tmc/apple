@@ -134,6 +134,13 @@ func NewWKWebExtensionWindowConfiguration() WKWebExtensionWindowConfiguration {
 	return rv
 }
 
+// Deprecated: Use [NewWKWebExtensionWindowConfiguration] instead.
+//
+//go:fix inline
+func NewWebExtensionWindowConfiguration() WKWebExtensionWindowConfiguration {
+	return NewWKWebExtensionWindowConfiguration()
+}
+
 // Indicates the frame where the window should be positioned on the main
 // screen.
 //

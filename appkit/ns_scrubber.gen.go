@@ -547,7 +547,7 @@ type INSScrubber interface {
 	// Topic: Creating scrubber items
 
 	// Registers a class for the scrubber to use when it creates new items.
-	RegisterClassForItemIdentifier(itemViewClass objectivec.Class, itemIdentifier NSUserInterfaceItemIdentifier)
+	RegisterClassForItemIdentifier(itemViewClass objc.Class, itemIdentifier NSUserInterfaceItemIdentifier)
 	// Registers a nib file for the scrubber to use when it creates new items in the scrubber.
 	RegisterNibForItemIdentifier(nib INSNib, itemIdentifier NSUserInterfaceItemIdentifier)
 	// Creates or returns a reusable item object with the specified identifier.
@@ -656,24 +656,45 @@ func NewNSScrubber() NSScrubber {
 	return rv
 }
 
+// Deprecated: Use [NewNSScrubber] instead.
+//
+//go:fix inline
+func NewScrubber() NSScrubber {
+	return NewNSScrubber()
+}
+
 // Initializes and returns a newly allocated scrubber object from a storyboard
 // or nib file.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSScrubber/init(coder:)
-func NewScrubberWithCoder(coder foundation.INSCoder) NSScrubber {
+func NewNSScrubberWithCoder(coder foundation.INSCoder) NSScrubber {
 	instance := getNSScrubberClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSScrubberFromID(rv)
+}
+
+// Deprecated: Use [NewNSScrubberWithCoder] instead.
+//
+//go:fix inline
+func NewScrubberWithCoder(coder foundation.INSCoder) NSScrubber {
+	return NewNSScrubberWithCoder(coder)
 }
 
 // Initializes and returns a newly allocated scrubber object with the
 // specified frame rectangle.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSScrubber/init(frame:)
-func NewScrubberWithFrame(frameRect corefoundation.CGRect) NSScrubber {
+func NewNSScrubberWithFrame(frameRect corefoundation.CGRect) NSScrubber {
 	instance := getNSScrubberClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithFrame:"), frameRect)
 	return NSScrubberFromID(rv)
+}
+
+// Deprecated: Use [NewNSScrubberWithFrame] instead.
+//
+//go:fix inline
+func NewScrubberWithFrame(frameRect corefoundation.CGRect) NSScrubber {
+	return NewNSScrubberWithFrame(frameRect)
 }
 
 // Registers a class for the scrubber to use when it creates new items.
@@ -688,7 +709,7 @@ func NewScrubberWithFrame(frameRect corefoundation.CGRect) NSScrubber {
 // an empty string or `nil`.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSScrubber/register(_:forItemIdentifier:)-2rb69
-func (s NSScrubber) RegisterClassForItemIdentifier(itemViewClass objectivec.Class, itemIdentifier NSUserInterfaceItemIdentifier) {
+func (s NSScrubber) RegisterClassForItemIdentifier(itemViewClass objc.Class, itemIdentifier NSUserInterfaceItemIdentifier) {
 	objc.Send[objc.ID](s.ID, objc.Sel("registerClass:forItemIdentifier:"), itemViewClass, objc.String(string(itemIdentifier)))
 }
 

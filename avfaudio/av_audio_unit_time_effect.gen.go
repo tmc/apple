@@ -121,6 +121,13 @@ func NewAVAudioUnitTimeEffect() AVAudioUnitTimeEffect {
 	return rv
 }
 
+// Deprecated: Use [NewAVAudioUnitTimeEffect] instead.
+//
+//go:fix inline
+func NewAudioUnitTimeEffect() AVAudioUnitTimeEffect {
+	return NewAVAudioUnitTimeEffect()
+}
+
 // Creates a time effect audio unit with the specified description.
 //
 // audioComponentDescription: The description of the audio unit to create.
@@ -136,10 +143,17 @@ func NewAVAudioUnitTimeEffect() AVAudioUnitTimeEffect {
 // raises an exception.
 //
 // See: https://developer.apple.com/documentation/AVFAudio/AVAudioUnitTimeEffect/init(audioComponentDescription:)
-func NewAudioUnitTimeEffectWithAudioComponentDescription(audioComponentDescription audiotoolbox.AudioComponentDescription) AVAudioUnitTimeEffect {
+func NewAVAudioUnitTimeEffectWithAudioComponentDescription(audioComponentDescription audiotoolbox.AudioComponentDescription) AVAudioUnitTimeEffect {
 	instance := getAVAudioUnitTimeEffectClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithAudioComponentDescription:"), audioComponentDescription)
 	return AVAudioUnitTimeEffectFromID(rv)
+}
+
+// Deprecated: Use [NewAVAudioUnitTimeEffectWithAudioComponentDescription] instead.
+//
+//go:fix inline
+func NewAudioUnitTimeEffectWithAudioComponentDescription(audioComponentDescription audiotoolbox.AudioComponentDescription) AVAudioUnitTimeEffect {
+	return NewAVAudioUnitTimeEffectWithAudioComponentDescription(audioComponentDescription)
 }
 
 // Creates a time effect audio unit with the specified description.

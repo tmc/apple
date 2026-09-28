@@ -78,7 +78,6 @@ import (
 // shared cache as bundles.
 var frameworkPaths = []string{
 	"/System/Library/Frameworks/ModelIO.framework/ModelIO",
-	"/usr/lib/libModelIO.dylib",
 }
 
 // frameworkHandle is the handle to the loaded framework.

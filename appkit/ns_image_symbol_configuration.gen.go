@@ -124,12 +124,26 @@ func NewNSImageSymbolConfiguration() NSImageSymbolConfiguration {
 	return rv
 }
 
+// Deprecated: Use [NewNSImageSymbolConfiguration] instead.
+//
+//go:fix inline
+func NewImageSymbolConfiguration() NSImageSymbolConfiguration {
+	return NewNSImageSymbolConfiguration()
+}
+
 // Create a configuration with a specific color rendering mode.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSImage/SymbolConfiguration-swift.class/init(colorRenderingMode:)
-func NewImageSymbolConfigurationWithColorRenderingMode(mode NSImageSymbolColorRenderingMode) NSImageSymbolConfiguration {
+func NewNSImageSymbolConfigurationWithColorRenderingMode(mode NSImageSymbolColorRenderingMode) NSImageSymbolConfiguration {
 	rv := objc.Send[objc.ID](objc.ID(getNSImageSymbolConfigurationClass().class), objc.Sel("configurationWithColorRenderingMode:"), mode)
 	return NSImageSymbolConfigurationFromID(rv)
+}
+
+// Deprecated: Use [NewNSImageSymbolConfigurationWithColorRenderingMode] instead.
+//
+//go:fix inline
+func NewImageSymbolConfigurationWithColorRenderingMode(mode NSImageSymbolColorRenderingMode) NSImageSymbolConfiguration {
+	return NewNSImageSymbolConfigurationWithColorRenderingMode(mode)
 }
 
 // Creates a hierarchical color configuration using the color you specify.
@@ -154,9 +168,16 @@ func NewImageSymbolConfigurationWithColorRenderingMode(mode NSImageSymbolColorRe
 // symbol.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSImage/SymbolConfiguration-swift.class/init(hierarchicalColor:)
-func NewImageSymbolConfigurationWithHierarchicalColor(hierarchicalColor INSColor) NSImageSymbolConfiguration {
+func NewNSImageSymbolConfigurationWithHierarchicalColor(hierarchicalColor INSColor) NSImageSymbolConfiguration {
 	rv := objc.Send[objc.ID](objc.ID(getNSImageSymbolConfigurationClass().class), objc.Sel("configurationWithHierarchicalColor:"), hierarchicalColor)
 	return NSImageSymbolConfigurationFromID(rv)
+}
+
+// Deprecated: Use [NewNSImageSymbolConfigurationWithHierarchicalColor] instead.
+//
+//go:fix inline
+func NewImageSymbolConfigurationWithHierarchicalColor(hierarchicalColor INSColor) NSImageSymbolConfiguration {
+	return NewNSImageSymbolConfigurationWithHierarchicalColor(hierarchicalColor)
 }
 
 // Creates a color configuration by specifying a palette of colors.
@@ -181,27 +202,48 @@ func NewImageSymbolConfigurationWithHierarchicalColor(hierarchicalColor INSColor
 // symbol.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSImage/SymbolConfiguration-swift.class/init(paletteColors:)
-func NewImageSymbolConfigurationWithPaletteColors(paletteColors []NSColor) NSImageSymbolConfiguration {
+func NewNSImageSymbolConfigurationWithPaletteColors(paletteColors []NSColor) NSImageSymbolConfiguration {
 	rv := objc.Send[objc.ID](objc.ID(getNSImageSymbolConfigurationClass().class), objc.Sel("configurationWithPaletteColors:"), objectivec.IObjectSliceToNSArray(paletteColors))
 	return NSImageSymbolConfigurationFromID(rv)
+}
+
+// Deprecated: Use [NewNSImageSymbolConfigurationWithPaletteColors] instead.
+//
+//go:fix inline
+func NewImageSymbolConfigurationWithPaletteColors(paletteColors []NSColor) NSImageSymbolConfiguration {
+	return NewNSImageSymbolConfigurationWithPaletteColors(paletteColors)
 }
 
 // Creates a symbol configuration with the specified point size and font
 // weight.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSImage/SymbolConfiguration-swift.class/init(pointSize:weight:)
-func NewImageSymbolConfigurationWithPointSizeWeight(pointSize float64, weight NSFontWeight) NSImageSymbolConfiguration {
+func NewNSImageSymbolConfigurationWithPointSizeWeight(pointSize float64, weight NSFontWeight) NSImageSymbolConfiguration {
 	rv := objc.Send[objc.ID](objc.ID(getNSImageSymbolConfigurationClass().class), objc.Sel("configurationWithPointSize:weight:"), pointSize, weight)
 	return NSImageSymbolConfigurationFromID(rv)
+}
+
+// Deprecated: Use [NewNSImageSymbolConfigurationWithPointSizeWeight] instead.
+//
+//go:fix inline
+func NewImageSymbolConfigurationWithPointSizeWeight(pointSize float64, weight NSFontWeight) NSImageSymbolConfiguration {
+	return NewNSImageSymbolConfigurationWithPointSizeWeight(pointSize, weight)
 }
 
 // Creates a symbol configuration with the specified point size, font weight,
 // and symbol scale.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSImage/SymbolConfiguration-swift.class/init(pointSize:weight:scale:)
-func NewImageSymbolConfigurationWithPointSizeWeightScale(pointSize float64, weight NSFontWeight, scale NSImageSymbolScale) NSImageSymbolConfiguration {
+func NewNSImageSymbolConfigurationWithPointSizeWeightScale(pointSize float64, weight NSFontWeight, scale NSImageSymbolScale) NSImageSymbolConfiguration {
 	rv := objc.Send[objc.ID](objc.ID(getNSImageSymbolConfigurationClass().class), objc.Sel("configurationWithPointSize:weight:scale:"), pointSize, weight, scale)
 	return NSImageSymbolConfigurationFromID(rv)
+}
+
+// Deprecated: Use [NewNSImageSymbolConfigurationWithPointSizeWeightScale] instead.
+//
+//go:fix inline
+func NewImageSymbolConfigurationWithPointSizeWeightScale(pointSize float64, weight NSFontWeight, scale NSImageSymbolScale) NSImageSymbolConfiguration {
+	return NewNSImageSymbolConfigurationWithPointSizeWeightScale(pointSize, weight, scale)
 }
 
 // Creates a symbol configuration using the scale you specify.
@@ -213,34 +255,62 @@ func NewImageSymbolConfigurationWithPointSizeWeightScale(pointSize float64, weig
 // A new configuration object.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSImage/SymbolConfiguration-swift.class/init(scale:)
-func NewImageSymbolConfigurationWithScale(scale NSImageSymbolScale) NSImageSymbolConfiguration {
+func NewNSImageSymbolConfigurationWithScale(scale NSImageSymbolScale) NSImageSymbolConfiguration {
 	rv := objc.Send[objc.ID](objc.ID(getNSImageSymbolConfigurationClass().class), objc.Sel("configurationWithScale:"), scale)
 	return NSImageSymbolConfigurationFromID(rv)
+}
+
+// Deprecated: Use [NewNSImageSymbolConfigurationWithScale] instead.
+//
+//go:fix inline
+func NewImageSymbolConfigurationWithScale(scale NSImageSymbolScale) NSImageSymbolConfiguration {
+	return NewNSImageSymbolConfigurationWithScale(scale)
 }
 
 // Creates a symbol configuration with the specified text style.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSImage/SymbolConfiguration-swift.class/init(textStyle:)
-func NewImageSymbolConfigurationWithTextStyle(style NSFontTextStyle) NSImageSymbolConfiguration {
+func NewNSImageSymbolConfigurationWithTextStyle(style NSFontTextStyle) NSImageSymbolConfiguration {
 	rv := objc.Send[objc.ID](objc.ID(getNSImageSymbolConfigurationClass().class), objc.Sel("configurationWithTextStyle:"), objc.String(string(style)))
 	return NSImageSymbolConfigurationFromID(rv)
+}
+
+// Deprecated: Use [NewNSImageSymbolConfigurationWithTextStyle] instead.
+//
+//go:fix inline
+func NewImageSymbolConfigurationWithTextStyle(style NSFontTextStyle) NSImageSymbolConfiguration {
+	return NewNSImageSymbolConfigurationWithTextStyle(style)
 }
 
 // Creates a symbol configuration with the specified text style and symbol
 // scale.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSImage/SymbolConfiguration-swift.class/init(textStyle:scale:)
-func NewImageSymbolConfigurationWithTextStyleScale(style NSFontTextStyle, scale NSImageSymbolScale) NSImageSymbolConfiguration {
+func NewNSImageSymbolConfigurationWithTextStyleScale(style NSFontTextStyle, scale NSImageSymbolScale) NSImageSymbolConfiguration {
 	rv := objc.Send[objc.ID](objc.ID(getNSImageSymbolConfigurationClass().class), objc.Sel("configurationWithTextStyle:scale:"), objc.String(string(style)), scale)
 	return NSImageSymbolConfigurationFromID(rv)
+}
+
+// Deprecated: Use [NewNSImageSymbolConfigurationWithTextStyleScale] instead.
+//
+//go:fix inline
+func NewImageSymbolConfigurationWithTextStyleScale(style NSFontTextStyle, scale NSImageSymbolScale) NSImageSymbolConfiguration {
+	return NewNSImageSymbolConfigurationWithTextStyleScale(style, scale)
 }
 
 // Create a configuration with a specified variable value mode.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSImage/SymbolConfiguration-swift.class/init(variableValueMode:)
-func NewImageSymbolConfigurationWithVariableValueMode(variableValueMode NSImageSymbolVariableValueMode) NSImageSymbolConfiguration {
+func NewNSImageSymbolConfigurationWithVariableValueMode(variableValueMode NSImageSymbolVariableValueMode) NSImageSymbolConfiguration {
 	rv := objc.Send[objc.ID](objc.ID(getNSImageSymbolConfigurationClass().class), objc.Sel("configurationWithVariableValueMode:"), variableValueMode)
 	return NSImageSymbolConfigurationFromID(rv)
+}
+
+// Deprecated: Use [NewNSImageSymbolConfigurationWithVariableValueMode] instead.
+//
+//go:fix inline
+func NewImageSymbolConfigurationWithVariableValueMode(variableValueMode NSImageSymbolVariableValueMode) NSImageSymbolConfiguration {
+	return NewNSImageSymbolConfigurationWithVariableValueMode(variableValueMode)
 }
 
 // Creates a configuration object by applying the values from the

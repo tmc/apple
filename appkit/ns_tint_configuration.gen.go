@@ -121,11 +121,25 @@ func NewNSTintConfiguration() NSTintConfiguration {
 	return rv
 }
 
+// Deprecated: Use [NewNSTintConfiguration] instead.
+//
+//go:fix inline
+func NewTintConfiguration() NSTintConfiguration {
+	return NewNSTintConfiguration()
+}
+
 // See: https://developer.apple.com/documentation/AppKit/NSTintConfiguration/init(coder:)
-func NewTintConfigurationWithCoder(coder foundation.INSCoder) NSTintConfiguration {
+func NewNSTintConfigurationWithCoder(coder foundation.INSCoder) NSTintConfiguration {
 	instance := getNSTintConfigurationClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSTintConfigurationFromID(rv)
+}
+
+// Deprecated: Use [NewNSTintConfigurationWithCoder] instead.
+//
+//go:fix inline
+func NewTintConfigurationWithCoder(coder foundation.INSCoder) NSTintConfiguration {
+	return NewNSTintConfigurationWithCoder(coder)
 }
 
 // Creates a new tint configuration using a specific color value.
@@ -133,9 +147,16 @@ func NewTintConfigurationWithCoder(coder foundation.INSCoder) NSTintConfiguratio
 // color: The color used regardless of the system accent color.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTintConfiguration/init(fixedColor:)
-func NewTintConfigurationWithFixedColor(color INSColor) NSTintConfiguration {
+func NewNSTintConfigurationWithFixedColor(color INSColor) NSTintConfiguration {
 	rv := objc.Send[objc.ID](objc.ID(getNSTintConfigurationClass().class), objc.Sel("tintConfigurationWithFixedColor:"), color)
 	return NSTintConfigurationFromID(rv)
+}
+
+// Deprecated: Use [NewNSTintConfigurationWithFixedColor] instead.
+//
+//go:fix inline
+func NewTintConfigurationWithFixedColor(color INSColor) NSTintConfiguration {
+	return NewNSTintConfigurationWithFixedColor(color)
 }
 
 // Creates a new tint configuration for the system to use when the app’s
@@ -152,9 +173,16 @@ func NewTintConfigurationWithFixedColor(color INSColor) NSTintConfiguration {
 // any other color, the tint configuration defers to the accent color.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTintConfiguration/init(preferredColor:)
-func NewTintConfigurationWithPreferredColor(color INSColor) NSTintConfiguration {
+func NewNSTintConfigurationWithPreferredColor(color INSColor) NSTintConfiguration {
 	rv := objc.Send[objc.ID](objc.ID(getNSTintConfigurationClass().class), objc.Sel("tintConfigurationWithPreferredColor:"), color)
 	return NSTintConfigurationFromID(rv)
+}
+
+// Deprecated: Use [NewNSTintConfigurationWithPreferredColor] instead.
+//
+//go:fix inline
+func NewTintConfigurationWithPreferredColor(color INSColor) NSTintConfiguration {
+	return NewNSTintConfigurationWithPreferredColor(color)
 }
 
 // See: https://developer.apple.com/documentation/AppKit/NSTintConfiguration/init(coder:)

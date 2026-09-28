@@ -11,7 +11,7 @@
 //
 // # WebKit APIs
 //
-//   - [WebKit for AppKit and UIKit]: Display web content in AppKit or UIKit apps, or apps built with Objective-C. ([WKWebView], [WKUIDelegate], [WKWebViewConfiguration], [WKWindowFeatures], [WKPreferences])
+//   - [WebKit for AppKit and UIKit]: Display web content in AppKit or UIKit apps, or apps built with Objective-C. ([WKWebView], [WKUIDelegate], [WKWebViewConfiguration], [WKWindowFeatures], [WKProcessPool])
 //
 // # Safari Support
 //
@@ -34,16 +34,16 @@
 //
 // # Key Types
 //
+//   - [DOMCSSStyleDeclaration]
 //   - [WKWebView] - An object that displays interactive web content, such as for an in-app browser.
 //   - [WKWebExtensionContext] - An object that represents the runtime environment for a web extension.
-//   - [WKWebExtension] - An object that encapsulates a web extension’s resources that the manifest file defines.
+//   - [DOMDocument]
+//   - [WebPreferences] - WebPreferences encapsulates the preferences you can change per WebView object.
 //   - [WKWebViewConfiguration] - A collection of properties that you use to initialize a web view.
+//   - [WKWebExtension] - An object that encapsulates a web extension’s resources that the manifest file defines.
+//   - [DOMHTMLInputElement]
+//   - [DOMElement]
 //   - [WKWebExtensionController] - An object that manages a set of loaded extension contexts.
-//   - [WKWebExtensionMatchPattern] - An object that represents a way to specify groups of URLs.
-//   - [WKWebsiteDataStore] - An object that manages cookies, disk and memory caches, and other types of data for a web view.
-//   - [WKUserContentController] - An object for managing interactions between JavaScript code and your web view, and for filtering content in your web view.
-//   - [WKWebExtensionAction] - An object that encapsulates the properties for an individual web extension action.
-//   - [WKPreferences] - An object that encapsulates the standard behaviors to apply to websites.
 //
 // [About WebDriver for Safari]: https://developer.apple.com/documentation/webkit/about-webdriver-for-safari
 // [Delivering Video Content for Safari]: https://developer.apple.com/documentation/webkit/delivering-video-content-for-safari
@@ -69,7 +69,6 @@ import (
 // shared cache as bundles.
 var frameworkPaths = []string{
 	"/System/Library/Frameworks/WebKit.framework/WebKit",
-	"/usr/lib/libWebKit.dylib",
 }
 
 // frameworkHandle is the handle to the loaded framework.

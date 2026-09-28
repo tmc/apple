@@ -128,11 +128,11 @@ func (nc NSCollectionViewItemClass) Alloc() NSCollectionViewItem {
 // # Legacy Item Support
 //
 // For apps built before OS X 10.11, you created a template item and assigned
-// it to the [itemPrototype] property of your collection view. To create new
-// instances of the item, you called the collection view’s
-// [newItem(forRepresentedObject:)] method. For more information about how to
-// support older collection view configurations, see Collection View
-// Programming Guide for macOS.
+// it to the [NSCollectionView.ItemPrototype] property of your collection
+// view. To create new instances of the item, you called the collection
+// view’s [newItem(forRepresentedObject:)] method. For more information
+// about how to support older collection view configurations, see Collection
+// View Programming Guide for macOS.
 //
 // # Getting and Setting Image and Text Fields
 //
@@ -158,7 +158,6 @@ func (nc NSCollectionViewItemClass) Alloc() NSCollectionViewItem {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSCollectionViewItem
 //
-// [itemPrototype]: https://developer.apple.com/documentation/AppKit/NSCollectionView/itemPrototype
 // [newItem(forRepresentedObject:)]: https://developer.apple.com/documentation/AppKit/NSCollectionView/newItem(forRepresentedObject:)
 type NSCollectionViewItem struct {
 	NSViewController
@@ -261,11 +260,25 @@ func NewNSCollectionViewItem() NSCollectionViewItem {
 	return rv
 }
 
+// Deprecated: Use [NewNSCollectionViewItem] instead.
+//
+//go:fix inline
+func NewCollectionViewItem() NSCollectionViewItem {
+	return NewNSCollectionViewItem()
+}
+
 // See: https://developer.apple.com/documentation/AppKit/NSViewController/init(coder:)
-func NewCollectionViewItemWithCoder(coder foundation.INSCoder) NSCollectionViewItem {
+func NewNSCollectionViewItemWithCoder(coder foundation.INSCoder) NSCollectionViewItem {
 	instance := getNSCollectionViewItemClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSCollectionViewItemFromID(rv)
+}
+
+// Deprecated: Use [NewNSCollectionViewItemWithCoder] instead.
+//
+//go:fix inline
+func NewCollectionViewItemWithCoder(coder foundation.INSCoder) NSCollectionViewItem {
+	return NewNSCollectionViewItemWithCoder(coder)
 }
 
 // Returns a view controller object initialized to the nib file in the
@@ -296,10 +309,17 @@ func NewCollectionViewItemWithCoder(coder foundation.INSCoder) NSCollectionViewI
 // or override [NSViewController.LoadView].
 //
 // See: https://developer.apple.com/documentation/AppKit/NSViewController/init(nibName:bundle:)
-func NewCollectionViewItemWithNibNameBundle(nibNameOrNil NSNibName, nibBundleOrNil foundation.NSBundle) NSCollectionViewItem {
+func NewNSCollectionViewItemWithNibNameBundle(nibNameOrNil NSNibName, nibBundleOrNil foundation.NSBundle) NSCollectionViewItem {
 	instance := getNSCollectionViewItemClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithNibName:bundle:"), objc.String(string(nibNameOrNil)), nibBundleOrNil)
 	return NSCollectionViewItemFromID(rv)
+}
+
+// Deprecated: Use [NewNSCollectionViewItemWithNibNameBundle] instead.
+//
+//go:fix inline
+func NewCollectionViewItemWithNibNameBundle(nibNameOrNil NSNibName, nibBundleOrNil foundation.NSBundle) NSCollectionViewItem {
+	return NewNSCollectionViewItemWithNibNameBundle(nibNameOrNil, nibBundleOrNil)
 }
 
 // Applies the specified layout attributes to the element.

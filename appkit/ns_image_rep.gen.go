@@ -226,14 +226,28 @@ func NewNSImageRep() NSImageRep {
 	return rv
 }
 
+// Deprecated: Use [NewNSImageRep] instead.
+//
+//go:fix inline
+func NewImageRep() NSImageRep {
+	return NewNSImageRep()
+}
+
 // Creates and returns an image representation object from data in an
 // unarchiver.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSImageRep/init(coder:)
-func NewImageRepWithCoder(coder foundation.INSCoder) NSImageRep {
+func NewNSImageRepWithCoder(coder foundation.INSCoder) NSImageRep {
 	instance := getNSImageRepClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSImageRepFromID(rv)
+}
+
+// Deprecated: Use [NewNSImageRepWithCoder] instead.
+//
+//go:fix inline
+func NewImageRepWithCoder(coder foundation.INSCoder) NSImageRep {
+	return NewNSImageRepWithCoder(coder)
 }
 
 // Creates and returns an image representation object using the contents of
@@ -273,9 +287,16 @@ func NewImageRepWithCoder(coder foundation.INSCoder) NSImageRep {
 // See: https://developer.apple.com/documentation/AppKit/NSImageRep/init(contentsOfFile:)
 //
 // [class(forFileType:)]: https://developer.apple.com/documentation/AppKit/NSImageRep/class(forFileType:)
-func NewImageRepWithContentsOfFile(filename string) NSImageRep {
+func NewNSImageRepWithContentsOfFile(filename string) NSImageRep {
 	rv := objc.Send[objc.ID](objc.ID(getNSImageRepClass().class), objc.Sel("imageRepWithContentsOfFile:"), objc.String(filename))
 	return NSImageRepFromID(rv)
+}
+
+// Deprecated: Use [NewNSImageRepWithContentsOfFile] instead.
+//
+//go:fix inline
+func NewImageRepWithContentsOfFile(filename string) NSImageRep {
+	return NewNSImageRepWithContentsOfFile(filename)
 }
 
 // Creates and returns an image representation object using the data at the
@@ -309,9 +330,16 @@ func NewImageRepWithContentsOfFile(filename string) NSImageRep {
 // based on the contents of the file, then passing it to the “ method.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSImageRep/init(contentsOf:)
-func NewImageRepWithContentsOfURL(url foundation.NSURL) NSImageRep {
+func NewNSImageRepWithContentsOfURL(url foundation.NSURL) NSImageRep {
 	rv := objc.Send[objc.ID](objc.ID(getNSImageRepClass().class), objc.Sel("imageRepWithContentsOfURL:"), url)
 	return NSImageRepFromID(rv)
+}
+
+// Deprecated: Use [NewNSImageRepWithContentsOfURL] instead.
+//
+//go:fix inline
+func NewImageRepWithContentsOfURL(url foundation.NSURL) NSImageRep {
+	return NewNSImageRepWithContentsOfURL(url)
 }
 
 // Creates and returns an image representation object using the contents of
@@ -345,9 +373,16 @@ func NewImageRepWithContentsOfURL(url foundation.NSURL) NSImageRep {
 // based on the data the specified pasteboard and passing it to the “ method.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSImageRep/init(pasteboard:)
-func NewImageRepWithPasteboard(pasteboard INSPasteboard) NSImageRep {
+func NewNSImageRepWithPasteboard(pasteboard INSPasteboard) NSImageRep {
 	rv := objc.Send[objc.ID](objc.ID(getNSImageRepClass().class), objc.Sel("imageRepWithPasteboard:"), pasteboard)
 	return NSImageRepFromID(rv)
+}
+
+// Deprecated: Use [NewNSImageRepWithPasteboard] instead.
+//
+//go:fix inline
+func NewImageRepWithPasteboard(pasteboard INSPasteboard) NSImageRep {
+	return NewNSImageRepWithPasteboard(pasteboard)
 }
 
 // Creates and returns an image representation object from data in an
@@ -728,9 +763,9 @@ func (_NSImageRepClass NSImageRepClass) CanInitWithPasteboard(pasteboard INSPast
 // `nil` if no image representation could handle the data.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSImageRep/class(forType:)
-func (_NSImageRepClass NSImageRepClass) ImageRepClassForType(type_ string) objectivec.Class {
-	rv := objc.Send[objectivec.Class](objc.ID(_NSImageRepClass.class), objc.Sel("imageRepClassForType:"), objc.String(type_))
-	return objectivec.Class(rv)
+func (_NSImageRepClass NSImageRepClass) ImageRepClassForType(type_ string) objc.Class {
+	rv := objc.Send[objc.Class](objc.ID(_NSImageRepClass.class), objc.Sel("imageRepClassForType:"), objc.String(type_))
+	return rv
 }
 
 // Returns the image representation subclass that handles the specified type
@@ -744,9 +779,9 @@ func (_NSImageRepClass NSImageRepClass) ImageRepClassForType(type_ string) objec
 // `nil` if no image representation could handle the data.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSImageRep/class(for:)
-func (_NSImageRepClass NSImageRepClass) ImageRepClassForData(data foundation.NSData) objectivec.Class {
-	rv := objc.Send[objectivec.Class](objc.ID(_NSImageRepClass.class), objc.Sel("imageRepClassForData:"), data)
-	return objectivec.Class(rv)
+func (_NSImageRepClass NSImageRepClass) ImageRepClassForData(data foundation.NSData) objc.Class {
+	rv := objc.Send[objc.Class](objc.ID(_NSImageRepClass.class), objc.Sel("imageRepClassForData:"), data)
+	return rv
 }
 
 // Adds the specified class to the registry of available image representation
@@ -765,7 +800,7 @@ func (_NSImageRepClass NSImageRepClass) ImageRepClassForData(data foundation.NSD
 // See: https://developer.apple.com/documentation/AppKit/NSImageRep/registerClass(_:)
 //
 // [registryDidChangeNotification]: https://developer.apple.com/documentation/AppKit/NSImageRep/registryDidChangeNotification
-func (_NSImageRepClass NSImageRepClass) RegisterImageRepClass(imageRepClass objectivec.Class) {
+func (_NSImageRepClass NSImageRepClass) RegisterImageRepClass(imageRepClass objc.Class) {
 	objc.Send[objc.ID](objc.ID(_NSImageRepClass.class), objc.Sel("registerImageRepClass:"), imageRepClass)
 }
 
@@ -782,7 +817,7 @@ func (_NSImageRepClass NSImageRepClass) RegisterImageRepClass(imageRepClass obje
 // See: https://developer.apple.com/documentation/AppKit/NSImageRep/unregisterClass(_:)
 //
 // [registryDidChangeNotification]: https://developer.apple.com/documentation/AppKit/NSImageRep/registryDidChangeNotification
-func (_NSImageRepClass NSImageRepClass) UnregisterImageRepClass(imageRepClass objectivec.Class) {
+func (_NSImageRepClass NSImageRepClass) UnregisterImageRepClass(imageRepClass objc.Class) {
 	objc.Send[objc.ID](objc.ID(_NSImageRepClass.class), objc.Sel("unregisterImageRepClass:"), imageRepClass)
 }
 
@@ -1015,9 +1050,9 @@ func (_NSImageRepClass NSImageRepClass) ImageUnfilteredTypes() []string {
 // subclasses.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSImageRep/registeredClasses
-func (_NSImageRepClass NSImageRepClass) RegisteredImageRepClasses() []objectivec.Class {
+func (_NSImageRepClass NSImageRepClass) RegisteredImageRepClasses() []objc.Class {
 	rv := objc.Send[[]objc.ID](objc.ID(_NSImageRepClass.class), objc.Sel("registeredImageRepClasses"))
-	return objc.ConvertSlice(rv, func(id objc.ID) objectivec.Class {
-		return objectivec.Class(id)
+	return objc.ConvertSlice(rv, func(id objc.ID) objc.Class {
+		return objc.Class(id)
 	})
 }

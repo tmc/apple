@@ -198,12 +198,26 @@ func NewNSCollectionLayoutSection() NSCollectionLayoutSection {
 	return rv
 }
 
+// Deprecated: Use [NewNSCollectionLayoutSection] instead.
+//
+//go:fix inline
+func NewCollectionLayoutSection() NSCollectionLayoutSection {
+	return NewNSCollectionLayoutSection()
+}
+
 // Creates a section containing the specified group.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSCollectionLayoutSection/init(group:)
-func NewCollectionLayoutSectionWithGroup(group INSCollectionLayoutGroup) NSCollectionLayoutSection {
+func NewNSCollectionLayoutSectionWithGroup(group INSCollectionLayoutGroup) NSCollectionLayoutSection {
 	rv := objc.Send[objc.ID](objc.ID(getNSCollectionLayoutSectionClass().class), objc.Sel("sectionWithGroup:"), group)
 	return NSCollectionLayoutSectionFromID(rv)
+}
+
+// Deprecated: Use [NewNSCollectionLayoutSectionWithGroup] instead.
+//
+//go:fix inline
+func NewCollectionLayoutSectionWithGroup(group INSCollectionLayoutGroup) NSCollectionLayoutSection {
+	return NewNSCollectionLayoutSectionWithGroup(group)
 }
 
 // The section’s scrolling behavior in relation to the main layout axis.

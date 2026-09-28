@@ -311,11 +311,25 @@ func NewNSRulerView() NSRulerView {
 	return rv
 }
 
+// Deprecated: Use [NewNSRulerView] instead.
+//
+//go:fix inline
+func NewRulerView() NSRulerView {
+	return NewNSRulerView()
+}
+
 // See: https://developer.apple.com/documentation/AppKit/NSRulerView/init(coder:)
-func NewRulerViewWithCoder(coder foundation.INSCoder) NSRulerView {
+func NewNSRulerViewWithCoder(coder foundation.INSCoder) NSRulerView {
 	instance := getNSRulerViewClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSRulerViewFromID(rv)
+}
+
+// Deprecated: Use [NewNSRulerViewWithCoder] instead.
+//
+//go:fix inline
+func NewRulerViewWithCoder(coder foundation.INSCoder) NSRulerView {
+	return NewNSRulerViewWithCoder(coder)
 }
 
 // Initializes and returns a newly allocated [NSView] object with a specified
@@ -334,10 +348,17 @@ func NewRulerViewWithCoder(coder foundation.INSCoder) NSRulerView {
 // [NSView] class.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSView/init(frame:)
-func NewRulerViewWithFrame(frameRect corefoundation.CGRect) NSRulerView {
+func NewNSRulerViewWithFrame(frameRect corefoundation.CGRect) NSRulerView {
 	instance := getNSRulerViewClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithFrame:"), frameRect)
 	return NSRulerViewFromID(rv)
+}
+
+// Deprecated: Use [NewNSRulerViewWithFrame] instead.
+//
+//go:fix inline
+func NewRulerViewWithFrame(frameRect corefoundation.CGRect) NSRulerView {
+	return NewNSRulerViewWithFrame(frameRect)
 }
 
 // Initializes a newly allocated NSRulerView to have `orientation`
@@ -354,10 +375,17 @@ func NewRulerViewWithFrame(frameRect corefoundation.CGRect) NSRulerView {
 // Returns an initialized object.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSRulerView/init(scrollView:orientation:)
-func NewRulerViewWithScrollViewOrientation(scrollView INSScrollView, orientation NSRulerOrientation) NSRulerView {
+func NewNSRulerViewWithScrollViewOrientation(scrollView INSScrollView, orientation NSRulerOrientation) NSRulerView {
 	instance := getNSRulerViewClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithScrollView:orientation:"), scrollView, orientation)
 	return NSRulerViewFromID(rv)
+}
+
+// Deprecated: Use [NewNSRulerViewWithScrollViewOrientation] instead.
+//
+//go:fix inline
+func NewRulerViewWithScrollViewOrientation(scrollView INSScrollView, orientation NSRulerOrientation) NSRulerView {
+	return NewNSRulerViewWithScrollViewOrientation(scrollView, orientation)
 }
 
 // Initializes a newly allocated NSRulerView to have `orientation`

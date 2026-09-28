@@ -1645,6 +1645,13 @@ func NewMPSGraph() MPSGraph {
 	return rv
 }
 
+// Deprecated: Use [NewMPSGraph] instead.
+//
+//go:fix inline
+func NewGraph() MPSGraph {
+	return NewMPSGraph()
+}
+
 // Creates a GRU operation and returns the value and optionally the training
 // state tensor.
 //

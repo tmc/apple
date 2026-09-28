@@ -8,7 +8,6 @@ import (
 	"github.com/tmc/apple/corefoundation"
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
-	"github.com/tmc/apple/objectivec"
 )
 
 // The class instance for the [NSScrollView] class.
@@ -505,18 +504,39 @@ func NewNSScrollView() NSScrollView {
 	return rv
 }
 
+// Deprecated: Use [NewNSScrollView] instead.
+//
+//go:fix inline
+func NewScrollView() NSScrollView {
+	return NewNSScrollView()
+}
+
 // See: https://developer.apple.com/documentation/AppKit/NSScrollView/init(coder:)
-func NewScrollViewWithCoder(coder foundation.INSCoder) NSScrollView {
+func NewNSScrollViewWithCoder(coder foundation.INSCoder) NSScrollView {
 	instance := getNSScrollViewClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSScrollViewFromID(rv)
 }
 
+// Deprecated: Use [NewNSScrollViewWithCoder] instead.
+//
+//go:fix inline
+func NewScrollViewWithCoder(coder foundation.INSCoder) NSScrollView {
+	return NewNSScrollViewWithCoder(coder)
+}
+
 // See: https://developer.apple.com/documentation/AppKit/NSScrollView/init(frame:)
-func NewScrollViewWithFrame(frameRect corefoundation.CGRect) NSScrollView {
+func NewNSScrollViewWithFrame(frameRect corefoundation.CGRect) NSScrollView {
 	instance := getNSScrollViewClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithFrame:"), frameRect)
 	return NSScrollViewFromID(rv)
+}
+
+// Deprecated: Use [NewNSScrollViewWithFrame] instead.
+//
+//go:fix inline
+func NewScrollViewWithFrame(frameRect corefoundation.CGRect) NSScrollView {
+	return NewNSScrollViewWithFrame(frameRect)
 }
 
 // Adds a floating subview to the document view.
@@ -670,7 +690,7 @@ func (s NSScrollView) IsFindBarVisible() bool {
 // [NSControl.ControlSize]: https://developer.apple.com/documentation/AppKit/NSControl/ControlSize-swift.enum
 // [NSMiniControlSize]: https://developer.apple.com/documentation/AppKit/NSMiniControlSize
 // [NSScroller.Style]: https://developer.apple.com/documentation/AppKit/NSScroller/Style
-func (_NSScrollViewClass NSScrollViewClass) FrameSizeForContentSizeHorizontalScrollerClassVerticalScrollerClassBorderTypeControlSizeScrollerStyle(cSize corefoundation.CGSize, horizontalScrollerClass objectivec.Class, verticalScrollerClass objectivec.Class, type_ NSBorderType, controlSize NSControlSize, scrollerStyle NSScrollerStyle) corefoundation.CGSize {
+func (_NSScrollViewClass NSScrollViewClass) FrameSizeForContentSizeHorizontalScrollerClassVerticalScrollerClassBorderTypeControlSizeScrollerStyle(cSize corefoundation.CGSize, horizontalScrollerClass objc.Class, verticalScrollerClass objc.Class, type_ NSBorderType, controlSize NSControlSize, scrollerStyle NSScrollerStyle) corefoundation.CGSize {
 	rv := objc.Send[corefoundation.CGSize](objc.ID(_NSScrollViewClass.class), objc.Sel("frameSizeForContentSize:horizontalScrollerClass:verticalScrollerClass:borderType:controlSize:scrollerStyle:"), cSize, horizontalScrollerClass, verticalScrollerClass, type_, controlSize, scrollerStyle)
 	return corefoundation.CGSize(rv)
 }
@@ -709,7 +729,7 @@ func (_NSScrollViewClass NSScrollViewClass) FrameSizeForContentSizeHorizontalScr
 // [NSControl.ControlSize]: https://developer.apple.com/documentation/AppKit/NSControl/ControlSize-swift.enum
 // [NSMiniControlSize]: https://developer.apple.com/documentation/AppKit/NSMiniControlSize
 // [NSScroller.Style]: https://developer.apple.com/documentation/AppKit/NSScroller/Style
-func (_NSScrollViewClass NSScrollViewClass) ContentSizeForFrameSizeHorizontalScrollerClassVerticalScrollerClassBorderTypeControlSizeScrollerStyle(fSize corefoundation.CGSize, horizontalScrollerClass objectivec.Class, verticalScrollerClass objectivec.Class, type_ NSBorderType, controlSize NSControlSize, scrollerStyle NSScrollerStyle) corefoundation.CGSize {
+func (_NSScrollViewClass NSScrollViewClass) ContentSizeForFrameSizeHorizontalScrollerClassVerticalScrollerClassBorderTypeControlSizeScrollerStyle(fSize corefoundation.CGSize, horizontalScrollerClass objc.Class, verticalScrollerClass objc.Class, type_ NSBorderType, controlSize NSControlSize, scrollerStyle NSScrollerStyle) corefoundation.CGSize {
 	rv := objc.Send[corefoundation.CGSize](objc.ID(_NSScrollViewClass.class), objc.Sel("contentSizeForFrameSize:horizontalScrollerClass:verticalScrollerClass:borderType:controlSize:scrollerStyle:"), fSize, horizontalScrollerClass, verticalScrollerClass, type_, controlSize, scrollerStyle)
 	return corefoundation.CGSize(rv)
 }
@@ -755,14 +775,12 @@ func (s NSScrollView) SetBackgroundColor(value INSColor) {
 // background with its background color.
 //
 // If the scroll view encloses an [NSClipView], setting this property to false
-// also sets the [NSClipView] property [copiesOnScroll] to false. The side
-// effect of setting `drawsBackground` directly on the [NSClipView] instead is
-// the appearance of “trails” (vestiges of previous drawing) in the
-// document view as it is scrolled.
+// also sets the [NSClipView] property [NSClipView.CopiesOnScroll] to false.
+// The side effect of setting `drawsBackground` directly on the [NSClipView]
+// instead is the appearance of “trails” (vestiges of previous drawing) in
+// the document view as it is scrolled.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSScrollView/drawsBackground
-//
-// [copiesOnScroll]: https://developer.apple.com/documentation/AppKit/NSClipView/copiesOnScroll
 func (s NSScrollView) DrawsBackground() bool {
 	rv := objc.Send[bool](s.ID, objc.Sel("drawsBackground"))
 	return rv
@@ -1476,11 +1494,11 @@ func (s NSScrollView) SetMinMagnification(value float64) {
 // This class is normally NSRulerView.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSScrollView/rulerViewClass
-func (_NSScrollViewClass NSScrollViewClass) RulerViewClass() objectivec.Class {
-	rv := objc.Send[objectivec.Class](objc.ID(_NSScrollViewClass.class), objc.Sel("rulerViewClass"))
-	return objectivec.Class(rv)
+func (_NSScrollViewClass NSScrollViewClass) RulerViewClass() objc.Class {
+	rv := objc.Send[objc.Class](objc.ID(_NSScrollViewClass.class), objc.Sel("rulerViewClass"))
+	return rv
 }
-func (_NSScrollViewClass NSScrollViewClass) SetRulerViewClass(value objectivec.Class) {
+func (_NSScrollViewClass NSScrollViewClass) SetRulerViewClass(value objc.Class) {
 	objc.Send[struct{}](objc.ID(_NSScrollViewClass.class), objc.Sel("setRulerViewClass:"), value)
 }
 

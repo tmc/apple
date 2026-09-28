@@ -132,11 +132,25 @@ func NewNSClickGestureRecognizer() NSClickGestureRecognizer {
 	return rv
 }
 
+// Deprecated: Use [NewNSClickGestureRecognizer] instead.
+//
+//go:fix inline
+func NewClickGestureRecognizer() NSClickGestureRecognizer {
+	return NewNSClickGestureRecognizer()
+}
+
 // See: https://developer.apple.com/documentation/AppKit/NSGestureRecognizer/init(coder:)
-func NewClickGestureRecognizerWithCoder(coder foundation.INSCoder) NSClickGestureRecognizer {
+func NewNSClickGestureRecognizerWithCoder(coder foundation.INSCoder) NSClickGestureRecognizer {
 	instance := getNSClickGestureRecognizerClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSClickGestureRecognizerFromID(rv)
+}
+
+// Deprecated: Use [NewNSClickGestureRecognizerWithCoder] instead.
+//
+//go:fix inline
+func NewClickGestureRecognizerWithCoder(coder foundation.INSCoder) NSClickGestureRecognizer {
+	return NewNSClickGestureRecognizerWithCoder(coder)
 }
 
 // Initializes the gesture recognizer with the specified target and action
@@ -165,10 +179,17 @@ func NewClickGestureRecognizerWithCoder(coder foundation.INSCoder) NSClickGestur
 // The `action` method must have one of the following signatures:
 //
 // See: https://developer.apple.com/documentation/AppKit/NSGestureRecognizer/init(target:action:)
-func NewClickGestureRecognizerWithTargetAction(target objectivec.IObject, action objc.SEL) NSClickGestureRecognizer {
+func NewNSClickGestureRecognizerWithTargetAction(target objectivec.IObject, action objc.SEL) NSClickGestureRecognizer {
 	instance := getNSClickGestureRecognizerClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithTarget:action:"), target, action)
 	return NSClickGestureRecognizerFromID(rv)
+}
+
+// Deprecated: Use [NewNSClickGestureRecognizerWithTargetAction] instead.
+//
+//go:fix inline
+func NewClickGestureRecognizerWithTargetAction(target objectivec.IObject, action objc.SEL) NSClickGestureRecognizer {
+	return NewNSClickGestureRecognizerWithTargetAction(target, action)
 }
 
 // A bit mask of the button (or buttons) required to recognize this click.

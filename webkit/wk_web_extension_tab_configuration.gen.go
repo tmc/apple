@@ -137,6 +137,13 @@ func NewWKWebExtensionTabConfiguration() WKWebExtensionTabConfiguration {
 	return rv
 }
 
+// Deprecated: Use [NewWKWebExtensionTabConfiguration] instead.
+//
+//go:fix inline
+func NewWebExtensionTabConfiguration() WKWebExtensionTabConfiguration {
+	return NewWKWebExtensionTabConfiguration()
+}
+
 // Indicates the parent tab with which the tab should be related.
 //
 // # Discussion
@@ -212,7 +219,7 @@ func (w WKWebExtensionTabConfiguration) ShouldReaderModeBeActive() bool {
 //
 // See: https://developer.apple.com/documentation/WebKit/WKWebExtension/TabConfiguration/url
 func (w WKWebExtensionTabConfiguration) Url() foundation.NSURL {
-	rv := objc.Send[objc.ID](w.ID, objc.Sel("URL"))
+	rv := objc.Send[objc.ID](w.ID, objc.Sel("url"))
 	return foundation.NSURLFromID(objc.ID(rv))
 }
 

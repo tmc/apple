@@ -109,6 +109,13 @@ func NewNSColorSampler() NSColorSampler {
 	return rv
 }
 
+// Deprecated: Use [NewNSColorSampler] instead.
+//
+//go:fix inline
+func NewColorSampler() NSColorSampler {
+	return NewNSColorSampler()
+}
+
 // Displays the system color-sampling interface asynchronously and reports the
 // selected color back to your app.
 //

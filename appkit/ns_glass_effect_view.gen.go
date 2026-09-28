@@ -123,6 +123,13 @@ func NewNSGlassEffectView() NSGlassEffectView {
 	return rv
 }
 
+// Deprecated: Use [NewNSGlassEffectView] instead.
+//
+//go:fix inline
+func NewGlassEffectView() NSGlassEffectView {
+	return NewNSGlassEffectView()
+}
+
 // Initializes a view using from data in the specified coder object.
 //
 // coder: The coder object that contains the view’s configuration details.
@@ -132,10 +139,17 @@ func NewNSGlassEffectView() NSGlassEffectView {
 // An initialized view or `nil` if AppKit couldn’t create the object.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSView/init(coder:)
-func NewGlassEffectViewWithCoder(coder foundation.INSCoder) NSGlassEffectView {
+func NewNSGlassEffectViewWithCoder(coder foundation.INSCoder) NSGlassEffectView {
 	instance := getNSGlassEffectViewClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSGlassEffectViewFromID(rv)
+}
+
+// Deprecated: Use [NewNSGlassEffectViewWithCoder] instead.
+//
+//go:fix inline
+func NewGlassEffectViewWithCoder(coder foundation.INSCoder) NSGlassEffectView {
+	return NewNSGlassEffectViewWithCoder(coder)
 }
 
 // Initializes and returns a newly allocated [NSView] object with a specified
@@ -154,10 +168,17 @@ func NewGlassEffectViewWithCoder(coder foundation.INSCoder) NSGlassEffectView {
 // [NSView] class.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSView/init(frame:)
-func NewGlassEffectViewWithFrame(frameRect corefoundation.CGRect) NSGlassEffectView {
+func NewNSGlassEffectViewWithFrame(frameRect corefoundation.CGRect) NSGlassEffectView {
 	instance := getNSGlassEffectViewClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithFrame:"), frameRect)
 	return NSGlassEffectViewFromID(rv)
+}
+
+// Deprecated: Use [NewNSGlassEffectViewWithFrame] instead.
+//
+//go:fix inline
+func NewGlassEffectViewWithFrame(frameRect corefoundation.CGRect) NSGlassEffectView {
+	return NewNSGlassEffectViewWithFrame(frameRect)
 }
 
 // The view to embed in glass.

@@ -177,15 +177,29 @@ func NewNSTextRange() NSTextRange {
 	return rv
 }
 
+// Deprecated: Use [NewNSTextRange] instead.
+//
+//go:fix inline
+func NewTextRange() NSTextRange {
+	return NewNSTextRange()
+}
+
 // Creates a new text range at the location you specify.
 //
 // location: An [NSTextLocation].
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextRange/init(location:)
-func NewTextRangeWithLocation(location NSTextLocation) NSTextRange {
+func NewNSTextRangeWithLocation(location NSTextLocation) NSTextRange {
 	instance := getNSTextRangeClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithLocation:"), location)
 	return NSTextRangeFromID(rv)
+}
+
+// Deprecated: Use [NewNSTextRangeWithLocation] instead.
+//
+//go:fix inline
+func NewTextRangeWithLocation(location NSTextLocation) NSTextRange {
+	return NewNSTextRangeWithLocation(location)
 }
 
 // Creates a new text range with the starting and ending locations you
@@ -196,10 +210,17 @@ func NewTextRangeWithLocation(location NSTextLocation) NSTextRange {
 // endLocation: The ending location.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextRange/init(location:end:)
-func NewTextRangeWithLocationEndLocation(location NSTextLocation, endLocation NSTextLocation) NSTextRange {
+func NewNSTextRangeWithLocationEndLocation(location NSTextLocation, endLocation NSTextLocation) NSTextRange {
 	instance := getNSTextRangeClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithLocation:endLocation:"), location, endLocation)
 	return NSTextRangeFromID(rv)
+}
+
+// Deprecated: Use [NewNSTextRangeWithLocationEndLocation] instead.
+//
+//go:fix inline
+func NewTextRangeWithLocationEndLocation(location NSTextLocation, endLocation NSTextLocation) NSTextRange {
+	return NewNSTextRangeWithLocationEndLocation(location, endLocation)
 }
 
 // Creates a new text range at the location you specify.

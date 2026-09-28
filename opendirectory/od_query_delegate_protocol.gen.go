@@ -78,9 +78,12 @@ type ODQueryDelegateConfig struct {
 
 // NewODQueryDelegate creates an Objective-C object implementing the [ODQueryDelegate] protocol.
 //
-// Each call registers a unique Objective-C class containing only the methods
-// set in config. This means [NSObject.RespondsToSelector] works correctly
-// for optional delegate methods — only non-nil callbacks are registered.
+// The object implements only the methods set in config, so
+// [NSObject.RespondsToSelector] reports optional delegate methods
+// accurately. Objects with the same set of methods share one Objective-C
+// class, registered on first use, so creating many of them costs no
+// class or callback registration. The caller owns the returned object;
+// config is dropped when it deallocates.
 //
 // The returned [ODQueryDelegateObject] satisfies the [ODQueryDelegate] interface
 // and can be passed directly to SetDelegate and similar methods.
@@ -89,49 +92,43 @@ type ODQueryDelegateConfig struct {
 //
 // [Apple Documentation]: https://developer.apple.com/documentation/opendirectory/odquerydelegate
 func NewODQueryDelegate(config ODQueryDelegateConfig) ODQueryDelegateObject {
-	n := delegateClassCounter.Add(1)
-	className := fmt.Sprintf("GoODQueryDelegate_%d", n)
-
-	var methods []objc.MethodDef
-
-	if config.QueryFoundResultsError != nil {
-		fn := config.QueryFoundResultsError
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("query:foundResults:error:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, inQueryID objc.ID, inResultsID objc.ID, inErrorID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("ODQueryDelegate", "query:foundResults:error:")
-					}
-				}()
-				inQuery := ODQueryFromID(inQueryID)
-				inResults := foundation.NSArrayFromID(inResultsID)
-				inError := foundation.NSErrorFromID(inErrorID)
-				fn(inQuery, inResults, inError)
-				_delegateDone = true
-			},
-		})
-	}
-
-	nsObjectClass := objc.GetClass("NSObject")
-	proto := objc.GetProtocol("ODQueryDelegate")
-
-	var protocols []*objc.Protocol
-	if proto != nil {
-		protocols = append(protocols, proto)
-	}
-
-	cls, err := objc.RegisterClass(className, nsObjectClass, protocols, nil, methods)
+	instance, err := delegateClassODQueryDelegate.New(&config, []bool{
+		config.QueryFoundResultsError != nil,
+	})
 	if err != nil {
-		panic(fmt.Sprintf("NewODQueryDelegate: RegisterClass %s: %v", className, err))
+		panic(fmt.Sprintf("NewODQueryDelegate: %v", err))
 	}
-
-	instance := objc.ID(cls).Send(objc.RegisterName("alloc")).Send(objc.RegisterName("init"))
 	return ODQueryDelegateObjectFromID(instance)
 }
+
+// delegateClassODQueryDelegate holds the Objective-C classes behind
+// [NewODQueryDelegate]. Its methods are shared by every object and find the
+// object's [ODQueryDelegateConfig] with [objc.DelegateConfig].
+var delegateClassODQueryDelegate = objc.NewDelegateClass("ODQueryDelegate",
+	objc.DelegateMethod{
+		Selector: "query:foundResults:error:",
+		Fn: func(self objc.ID, _cmd objc.SEL, inQueryID objc.ID, inResultsID objc.ID, inErrorID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*ODQueryDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.QueryFoundResultsError == nil {
+				return
+			}
+			fn := _delegateConfig.QueryFoundResultsError
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("ODQueryDelegate", "query:foundResults:error:")
+				}
+			}()
+			inQuery := ODQueryFromID(inQueryID)
+			inResults := foundation.NSArrayFromID(inResultsID)
+			inError := foundation.NSErrorFromID(inErrorID)
+			fn(inQuery, inResults, inError)
+			_delegateDone = true
+		},
+	},
+)

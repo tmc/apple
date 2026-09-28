@@ -99,3 +99,10 @@ func NewAVAudioOutputNode() AVAudioOutputNode {
 	rv := objc.Send[AVAudioOutputNode](objc.ID(class.class), objc.Sel("new"))
 	return rv
 }
+
+// Deprecated: Use [NewAVAudioOutputNode] instead.
+//
+//go:fix inline
+func NewAudioOutputNode() AVAudioOutputNode {
+	return NewAVAudioOutputNode()
+}

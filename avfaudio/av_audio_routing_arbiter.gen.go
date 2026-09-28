@@ -121,6 +121,13 @@ func NewAVAudioRoutingArbiter() AVAudioRoutingArbiter {
 	return rv
 }
 
+// Deprecated: Use [NewAVAudioRoutingArbiter] instead.
+//
+//go:fix inline
+func NewAudioRoutingArbiter() AVAudioRoutingArbiter {
+	return NewAVAudioRoutingArbiter()
+}
+
 // Begins routing arbitration to take ownership of a nearby Bluetooth audio
 // route.
 //

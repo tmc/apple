@@ -115,15 +115,29 @@ func NewAVMIDISysexEvent() AVMIDISysexEvent {
 	return rv
 }
 
+// Deprecated: Use [NewAVMIDISysexEvent] instead.
+//
+//go:fix inline
+func NewMIDISysexEvent() AVMIDISysexEvent {
+	return NewAVMIDISysexEvent()
+}
+
 // Creates a system event with the data you specify.
 //
 // data: The data that contains the contents of the system event.
 //
 // See: https://developer.apple.com/documentation/AVFAudio/AVMIDISysexEvent/init(data:)
-func NewMIDISysexEventWithData(data foundation.NSData) AVMIDISysexEvent {
+func NewAVMIDISysexEventWithData(data foundation.NSData) AVMIDISysexEvent {
 	instance := getAVMIDISysexEventClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithData:"), data)
 	return AVMIDISysexEventFromID(rv)
+}
+
+// Deprecated: Use [NewAVMIDISysexEventWithData] instead.
+//
+//go:fix inline
+func NewMIDISysexEventWithData(data foundation.NSData) AVMIDISysexEvent {
+	return NewAVMIDISysexEventWithData(data)
 }
 
 // Creates a system event with the data you specify.

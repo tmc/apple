@@ -185,6 +185,7 @@ func (nc NSMatrixClass) Alloc() NSMatrix {
 //
 // # Scrolling Cells in the Matrix
 //
+//   - [NSMatrix.SetAutoscroll]: A Boolean that indicates whether the receiver is automatically scrolled.
 //   - [NSMatrix.SetScrollable]: Specifies whether the cells in the matrix are scrollable.
 //   - [NSMatrix.ScrollCellToVisibleAtRowColumn]: Scrolls the receiver so the specified cell is visible.
 //
@@ -343,6 +344,7 @@ func NSMatrixFromID(id objc.ID) NSMatrix {
 //
 // # Scrolling Cells in the Matrix
 //
+//   - [INSMatrix.SetAutoscroll]: A Boolean that indicates whether the receiver is automatically scrolled.
 //   - [INSMatrix.SetScrollable]: Specifies whether the cells in the matrix are scrollable.
 //   - [INSMatrix.ScrollCellToVisibleAtRowColumn]: Scrolls the receiver so the specified cell is visible.
 //
@@ -370,7 +372,7 @@ type INSMatrix interface {
 	// Topic: Initializing an NSMatrix Object
 
 	// Initializes and returns a newly allocated matrix of the specified size using cells of the given class.
-	InitWithFrameModeCellClassNumberOfRowsNumberOfColumns(frameRect corefoundation.CGRect, mode NSMatrixMode, factoryId objectivec.Class, rowsHigh int, colsWide int) NSMatrix
+	InitWithFrameModeCellClassNumberOfRowsNumberOfColumns(frameRect corefoundation.CGRect, mode NSMatrixMode, factoryId objc.Class, rowsHigh int, colsWide int) NSMatrix
 	// Initializes and returns a newly allocated matrix of the specified size using the given cell as a prototype.
 	InitWithFrameModePrototypeNumberOfRowsNumberOfColumns(frameRect corefoundation.CGRect, mode NSMatrixMode, cell INSCell, rowsHigh int, colsWide int) NSMatrix
 
@@ -435,7 +437,7 @@ type INSMatrix interface {
 	// Changes the number of rows and columns in the receiver.
 	RenewRowsColumns(newRows int, newCols int)
 	// Sorts the receiver’s cells in ascending order as defined by the specified comparison function.
-	SortUsingFunctionContext(compare func(objectivec.IObject, objectivec.IObject, unsafe.Pointer) int, context unsafe.Pointer)
+	SortUsingFunctionContext(compare func(objc.ID, objc.ID, unsafe.Pointer) int, context unsafe.Pointer)
 	// Sorts the receiver’s cells in ascending order as defined by the comparison method.
 	SortUsingSelector(comparator objc.SEL)
 
@@ -548,6 +550,8 @@ type INSMatrix interface {
 
 	// Topic: Scrolling Cells in the Matrix
 
+	// A Boolean that indicates whether the receiver is automatically scrolled.
+	SetAutoscroll(value bool)
 	// Specifies whether the cells in the matrix are scrollable.
 	SetScrollable(flag bool)
 	// Scrolls the receiver so the specified cell is visible.
@@ -567,8 +571,8 @@ type INSMatrix interface {
 	// Iterates through the cells in the receiver, sending the specified selector to an object for each cell.
 	SendActionToForAllCells(selector objc.SEL, object objectivec.IObject, flag bool)
 	// The action sent to the target of the receiver when the user double-clicks a cell.
-	DoubleAction() objectivec.SEL
-	SetDoubleAction(value objectivec.SEL)
+	DoubleAction() objc.SEL
+	SetDoubleAction(value objc.SEL)
 	// Sends the double-click action message to the target of the receiver.
 	SendDoubleAction()
 
@@ -602,13 +606,27 @@ func NewNSMatrix() NSMatrix {
 	return rv
 }
 
+// Deprecated: Use [NewNSMatrix] instead.
+//
+//go:fix inline
+func NewMatrix() NSMatrix {
+	return NewNSMatrix()
+}
+
 // Initializes a control with data in an unarchiver.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSControl/init(coder:)
-func NewMatrixWithCoder(coder foundation.INSCoder) NSMatrix {
+func NewNSMatrixWithCoder(coder foundation.INSCoder) NSMatrix {
 	instance := getNSMatrixClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSMatrixFromID(rv)
+}
+
+// Deprecated: Use [NewNSMatrixWithCoder] instead.
+//
+//go:fix inline
+func NewMatrixWithCoder(coder foundation.INSCoder) NSMatrix {
+	return NewNSMatrixWithCoder(coder)
 }
 
 // Initializes a newly allocated matrix with the specified frame.
@@ -626,10 +644,17 @@ func NewMatrixWithCoder(coder foundation.INSCoder) NSMatrix {
 // .
 //
 // See: https://developer.apple.com/documentation/AppKit/NSMatrix/init(frame:)
-func NewMatrixWithFrame(frameRect corefoundation.CGRect) NSMatrix {
+func NewNSMatrixWithFrame(frameRect corefoundation.CGRect) NSMatrix {
 	instance := getNSMatrixClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithFrame:"), frameRect)
 	return NSMatrixFromID(rv)
+}
+
+// Deprecated: Use [NewNSMatrixWithFrame] instead.
+//
+//go:fix inline
+func NewMatrixWithFrame(frameRect corefoundation.CGRect) NSMatrix {
+	return NewNSMatrixWithFrame(frameRect)
 }
 
 // Initializes and returns a newly allocated matrix of the specified size
@@ -660,10 +685,17 @@ func NewMatrixWithFrame(frameRect corefoundation.CGRect) NSMatrix {
 // See: https://developer.apple.com/documentation/AppKit/NSMatrix/init(frame:mode:cellClass:numberOfRows:numberOfColumns:)
 //
 // [NSMatrix.Mode]: https://developer.apple.com/documentation/AppKit/NSMatrix/Mode-swift.enum
-func NewMatrixWithFrameModeCellClassNumberOfRowsNumberOfColumns(frameRect corefoundation.CGRect, mode NSMatrixMode, factoryId objectivec.Class, rowsHigh int, colsWide int) NSMatrix {
+func NewNSMatrixWithFrameModeCellClassNumberOfRowsNumberOfColumns(frameRect corefoundation.CGRect, mode NSMatrixMode, factoryId objc.Class, rowsHigh int, colsWide int) NSMatrix {
 	instance := getNSMatrixClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithFrame:mode:cellClass:numberOfRows:numberOfColumns:"), frameRect, mode, factoryId, rowsHigh, colsWide)
 	return NSMatrixFromID(rv)
+}
+
+// Deprecated: Use [NewNSMatrixWithFrameModeCellClassNumberOfRowsNumberOfColumns] instead.
+//
+//go:fix inline
+func NewMatrixWithFrameModeCellClassNumberOfRowsNumberOfColumns(frameRect corefoundation.CGRect, mode NSMatrixMode, factoryId objc.Class, rowsHigh int, colsWide int) NSMatrix {
+	return NewNSMatrixWithFrameModeCellClassNumberOfRowsNumberOfColumns(frameRect, mode, factoryId, rowsHigh, colsWide)
 }
 
 // Initializes and returns a newly allocated matrix of the specified size
@@ -689,10 +721,17 @@ func NewMatrixWithFrameModeCellClassNumberOfRowsNumberOfColumns(frameRect corefo
 // See: https://developer.apple.com/documentation/AppKit/NSMatrix/init(frame:mode:prototype:numberOfRows:numberOfColumns:)
 //
 // [NSMatrix.Mode]: https://developer.apple.com/documentation/AppKit/NSMatrix/Mode-swift.enum
-func NewMatrixWithFrameModePrototypeNumberOfRowsNumberOfColumns(frameRect corefoundation.CGRect, mode NSMatrixMode, cell INSCell, rowsHigh int, colsWide int) NSMatrix {
+func NewNSMatrixWithFrameModePrototypeNumberOfRowsNumberOfColumns(frameRect corefoundation.CGRect, mode NSMatrixMode, cell INSCell, rowsHigh int, colsWide int) NSMatrix {
 	instance := getNSMatrixClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithFrame:mode:prototype:numberOfRows:numberOfColumns:"), frameRect, mode, cell, rowsHigh, colsWide)
 	return NSMatrixFromID(rv)
+}
+
+// Deprecated: Use [NewNSMatrixWithFrameModePrototypeNumberOfRowsNumberOfColumns] instead.
+//
+//go:fix inline
+func NewMatrixWithFrameModePrototypeNumberOfRowsNumberOfColumns(frameRect corefoundation.CGRect, mode NSMatrixMode, cell INSCell, rowsHigh int, colsWide int) NSMatrix {
+	return NewNSMatrixWithFrameModePrototypeNumberOfRowsNumberOfColumns(frameRect, mode, cell, rowsHigh, colsWide)
 }
 
 // Initializes and returns a newly allocated matrix of the specified size
@@ -723,7 +762,7 @@ func NewMatrixWithFrameModePrototypeNumberOfRowsNumberOfColumns(frameRect corefo
 // See: https://developer.apple.com/documentation/AppKit/NSMatrix/init(frame:mode:cellClass:numberOfRows:numberOfColumns:)
 //
 // [NSMatrix.Mode]: https://developer.apple.com/documentation/AppKit/NSMatrix/Mode-swift.enum
-func (m NSMatrix) InitWithFrameModeCellClassNumberOfRowsNumberOfColumns(frameRect corefoundation.CGRect, mode NSMatrixMode, factoryId objectivec.Class, rowsHigh int, colsWide int) NSMatrix {
+func (m NSMatrix) InitWithFrameModeCellClassNumberOfRowsNumberOfColumns(frameRect corefoundation.CGRect, mode NSMatrixMode, factoryId objc.Class, rowsHigh int, colsWide int) NSMatrix {
 	rv := objc.Send[NSMatrix](m.ID, objc.Sel("initWithFrame:mode:cellClass:numberOfRows:numberOfColumns:"), frameRect, mode, factoryId, rowsHigh, colsWide)
 	return rv
 }
@@ -1077,7 +1116,7 @@ func (m NSMatrix) RenewRowsColumns(newRows int, newCols int) {
 // case-insensitive.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSMatrix/sort(using:context:)
-func (m NSMatrix) SortUsingFunctionContext(compare func(objectivec.IObject, objectivec.IObject, unsafe.Pointer) int, context unsafe.Pointer) {
+func (m NSMatrix) SortUsingFunctionContext(compare func(objc.ID, objc.ID, unsafe.Pointer) int, context unsafe.Pointer) {
 	objc.Send[objc.ID](m.ID, objc.Sel("sortUsingFunction:context:"), compare, context)
 }
 
@@ -2009,6 +2048,13 @@ func (m NSMatrix) SetAutosizesCells(value bool) {
 	objc.Send[struct{}](m.ID, objc.Sel("setAutosizesCells:"), value)
 }
 
+// SetAutoscroll sets the autoscroll property. The superclass provides its getter.
+//
+// See: https://developer.apple.com/documentation/AppKit/NSMatrix/isAutoscroll
+func (m NSMatrix) SetAutoscroll(value bool) {
+	objc.Send[struct{}](m.ID, objc.Sel("setAutoscroll:"), value)
+}
+
 // The action sent to the target of the receiver when the user double-clicks a
 // cell.
 //
@@ -2023,11 +2069,11 @@ func (m NSMatrix) SetAutosizesCells(value bool) {
 // it leaves `ignoresMultiClick` unchanged.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSMatrix/doubleAction
-func (m NSMatrix) DoubleAction() objectivec.SEL {
+func (m NSMatrix) DoubleAction() objc.SEL {
 	rv := objc.Send[objc.SEL](m.ID, objc.Sel("doubleAction"))
-	return objectivec.SEL(rv)
+	return rv
 }
-func (m NSMatrix) SetDoubleAction(value objectivec.SEL) {
+func (m NSMatrix) SetDoubleAction(value objc.SEL) {
 	objc.Send[struct{}](m.ID, objc.Sel("setDoubleAction:"), value)
 }
 

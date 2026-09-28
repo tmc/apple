@@ -154,6 +154,13 @@ func NewMTKSubmesh() MTKSubmesh {
 	return rv
 }
 
+// Deprecated: Use [NewMTKSubmesh] instead.
+//
+//go:fix inline
+func NewSubmesh() MTKSubmesh {
+	return NewMTKSubmesh()
+}
+
 // The parent mesh containing the vertex data of this submesh.
 //
 // # Discussion

@@ -167,6 +167,9 @@ type IPDFView interface {
 	// A Boolean value indicating whether you can drag a file into the view.
 	AcceptsDraggedFiles() bool
 	SetAcceptsDraggedFiles(value bool)
+	// A Boolean value indicating whether the view can accept new PDF documents dragged into it by the user.
+	AllowsDragging() bool
+	SetAllowsDragging(value bool)
 	// A Boolean value indicating whether autoscaling is set.
 	AutoScales() bool
 	SetAutoScales(value bool)
@@ -215,6 +218,9 @@ type IPDFView interface {
 	// A Boolean value indicating whether to turns on or off data detection, which adds annotations for detected URLs in a page.
 	EnableDataDetectors() bool
 	SetEnableDataDetectors(value bool)
+	// Returns the current greeking threshold for the view.
+	GreekingThreshold() float64
+	SetGreekingThreshold(value float64)
 	// Returns the array of selections that are highlighted using `setHighlightedSelections`.
 	HighlightedSelections() []PDFSelection
 	SetHighlightedSelections(value []PDFSelection)
@@ -235,6 +241,9 @@ type IPDFView interface {
 	SetScaleFactor(value float64)
 	// The “size to fit” scale factor that `autoScales` would use for scaling the current document and layout.
 	ScaleFactorForSizeToFit() float64
+	// A Boolean value indicating whether the view is antialiased.
+	ShouldAntiAlias() bool
+	SetShouldAntiAlias(value bool)
 	// Tells the PDF view that an annotation on the specified page has changed.
 	AnnotationsChangedOnPage(page IPDFPage)
 	// Returns the type of area the mouse cursor is over.
@@ -817,6 +826,18 @@ func (p PDFView) SetAcceptsDraggedFiles(value bool) {
 	objc.Send[struct{}](p.ID, objc.Sel("setAcceptsDraggedFiles:"), value)
 }
 
+// A Boolean value indicating whether the view can accept new PDF documents
+// dragged into it by the user.
+//
+// See: https://developer.apple.com/documentation/PDFKit/PDFView/allowsDragging
+func (p PDFView) AllowsDragging() bool {
+	rv := objc.Send[bool](p.ID, objc.Sel("allowsDragging"))
+	return rv
+}
+func (p PDFView) SetAllowsDragging(value bool) {
+	objc.Send[struct{}](p.ID, objc.Sel("setAllowsDragging:"), value)
+}
+
 // A Boolean value indicating whether autoscaling is set.
 //
 // See: https://developer.apple.com/documentation/PDFKit/PDFView/autoScales
@@ -1067,6 +1088,17 @@ func (p PDFView) SetEnableDataDetectors(value bool) {
 	objc.Send[struct{}](p.ID, objc.Sel("setEnableDataDetectors:"), value)
 }
 
+// Returns the current greeking threshold for the view.
+//
+// See: https://developer.apple.com/documentation/PDFKit/PDFView/greekingThreshold
+func (p PDFView) GreekingThreshold() float64 {
+	rv := objc.Send[float64](p.ID, objc.Sel("greekingThreshold"))
+	return rv
+}
+func (p PDFView) SetGreekingThreshold(value float64) {
+	objc.Send[struct{}](p.ID, objc.Sel("setGreekingThreshold:"), value)
+}
+
 // Returns the array of selections that are highlighted using
 // `setHighlightedSelections`.
 //
@@ -1144,4 +1176,15 @@ func (p PDFView) SetScaleFactor(value float64) {
 func (p PDFView) ScaleFactorForSizeToFit() float64 {
 	rv := objc.Send[float64](p.ID, objc.Sel("scaleFactorForSizeToFit"))
 	return rv
+}
+
+// A Boolean value indicating whether the view is antialiased.
+//
+// See: https://developer.apple.com/documentation/PDFKit/PDFView/shouldAntiAlias
+func (p PDFView) ShouldAntiAlias() bool {
+	rv := objc.Send[bool](p.ID, objc.Sel("shouldAntiAlias"))
+	return rv
+}
+func (p PDFView) SetShouldAntiAlias(value bool) {
+	objc.Send[struct{}](p.ID, objc.Sel("setShouldAntiAlias:"), value)
 }

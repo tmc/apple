@@ -169,6 +169,13 @@ func NewWKWebExtensionMatchPattern() WKWebExtensionMatchPattern {
 	return rv
 }
 
+// Deprecated: Use [NewWKWebExtensionMatchPattern] instead.
+//
+//go:fix inline
+func NewWebExtensionMatchPattern() WKWebExtensionMatchPattern {
+	return NewWKWebExtensionMatchPattern()
+}
+
 // Returns a pattern object for the specified scheme, host, and path strings.
 //
 // scheme: On output, a pointer to an error object that describes why the method
@@ -181,7 +188,7 @@ func NewWKWebExtensionMatchPattern() WKWebExtensionMatchPattern {
 // will be set.
 //
 // See: https://developer.apple.com/documentation/WebKit/WKWebExtension/MatchPattern/init(scheme:host:path:)
-func NewWebExtensionMatchPatternWithSchemeHostPathError(scheme string, host string, path string) (WKWebExtensionMatchPattern, error) {
+func NewWKWebExtensionMatchPatternWithSchemeHostPathError(scheme string, host string, path string) (WKWebExtensionMatchPattern, error) {
 	var errorPtr objc.ID
 	instance := getWKWebExtensionMatchPatternClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithScheme:host:path:error:"), objc.String(scheme), objc.String(host), objc.String(path), unsafe.Pointer(&errorPtr))
@@ -193,6 +200,13 @@ func NewWebExtensionMatchPatternWithSchemeHostPathError(scheme string, host stri
 		return WKWebExtensionMatchPattern{}, objc.ErrInitFailed
 	}
 	return WKWebExtensionMatchPatternFromID(rv), nil
+}
+
+// Deprecated: Use [NewWKWebExtensionMatchPatternWithSchemeHostPathError] instead.
+//
+//go:fix inline
+func NewWebExtensionMatchPatternWithSchemeHostPathError(scheme string, host string, path string) (WKWebExtensionMatchPattern, error) {
+	return NewWKWebExtensionMatchPatternWithSchemeHostPathError(scheme, host, path)
 }
 
 // Returns a pattern object for the specified pattern string.
@@ -207,7 +221,7 @@ func NewWebExtensionMatchPatternWithSchemeHostPathError(scheme string, host stri
 // will be set.
 //
 // See: https://developer.apple.com/documentation/WebKit/WKWebExtension/MatchPattern/init(string:)
-func NewWebExtensionMatchPatternWithStringError(string_ string) (WKWebExtensionMatchPattern, error) {
+func NewWKWebExtensionMatchPatternWithStringError(string_ string) (WKWebExtensionMatchPattern, error) {
 	var errorPtr objc.ID
 	instance := getWKWebExtensionMatchPatternClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithString:error:"), objc.String(string_), unsafe.Pointer(&errorPtr))
@@ -219,6 +233,13 @@ func NewWebExtensionMatchPatternWithStringError(string_ string) (WKWebExtensionM
 		return WKWebExtensionMatchPattern{}, objc.ErrInitFailed
 	}
 	return WKWebExtensionMatchPatternFromID(rv), nil
+}
+
+// Deprecated: Use [NewWKWebExtensionMatchPatternWithStringError] instead.
+//
+//go:fix inline
+func NewWebExtensionMatchPatternWithStringError(string_ string) (WKWebExtensionMatchPattern, error) {
+	return NewWKWebExtensionMatchPatternWithStringError(string_)
 }
 
 // Returns a pattern object for the specified scheme, host, and path strings.

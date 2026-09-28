@@ -399,6 +399,7 @@ func (e NSAnimationCurve) String() string {
 	}
 }
 
+// Deprecated: Deprecated since macOS 14.0. Use +[NSCursor disappearingItemCursor] instead
 // See: https://developer.apple.com/documentation/AppKit/NSAnimationEffect
 type NSAnimationEffect uint
 
@@ -3980,6 +3981,7 @@ func (e NSGlyphAttribute) String() string {
 	}
 }
 
+// Deprecated: Deprecated since macOS 10.11. Use [NSLayoutManager.GlyphProperty](<https://developer.apple.com/documentation/AppKit/NSLayoutManager/GlyphProperty>) instead.
 // See: https://developer.apple.com/documentation/AppKit/NSGlyphInscription
 type NSGlyphInscription uint
 
@@ -4063,6 +4065,7 @@ func (e NSGradientDrawingOptions) String() string {
 	}
 }
 
+// Deprecated: Deprecated since macOS 10.12.
 // See: https://developer.apple.com/documentation/AppKit/NSButton/GradientType
 type NSGradientType uint
 
@@ -5275,6 +5278,7 @@ func (e NSMenuSelectionMode) String() string {
 	}
 }
 
+// Deprecated: Deprecated since macOS 10.13.
 // See: https://developer.apple.com/documentation/AppKit/NSMultibyteGlyphPacking
 type NSMultibyteGlyphPacking uint
 
@@ -5360,6 +5364,7 @@ func (e NSOKButtonConstants) String() string {
 	}
 }
 
+// Deprecated: Deprecated since macOS 10.14. OpenGL API deprecated; please use Metal and MetalKit. (Define GL_SILENCE_DEPRECATION to silence these warnings.)
 // See: https://developer.apple.com/documentation/AppKit/NSOpenGLContext/Parameter
 type NSOpenGLContextParameter int
 
@@ -5433,6 +5438,7 @@ func (e NSOpenGLContextParameter) String() string {
 	}
 }
 
+// Deprecated: Deprecated since macOS 10.14. The OpenGL API is deprecated. Use [Metal](<https://developer.apple.com/documentation/Metal>) and [MetalKit](<https://developer.apple.com/documentation/MetalKit>) instead.
 // See: https://developer.apple.com/documentation/AppKit/NSOpenGLGlobalOption
 type NSOpenGLGlobalOption uint32
 
@@ -5985,6 +5991,7 @@ func (e NSPopUpArrowPosition) String() string {
 	}
 }
 
+// Deprecated: Deprecated since macOS 10.10.
 // See: https://developer.apple.com/documentation/AppKit/NSPopover/Appearance-swift.enum
 type NSPopoverAppearance int
 
@@ -6182,6 +6189,7 @@ func (e NSPrinterTableStatus) String() string {
 	}
 }
 
+// Deprecated: Deprecated since macOS 10.14.
 // See: https://developer.apple.com/documentation/AppKit/NSPrintInfo/Orientation-swift.enum
 type NSPrintingOrientation uint
 
@@ -6275,6 +6283,7 @@ func (e NSProgressIndicatorStyle) String() string {
 	}
 }
 
+// Deprecated: Deprecated since macOS 10.14.
 // See: https://developer.apple.com/documentation/AppKit/NSProgressIndicatorThickness
 type NSProgressIndicatorThickness uint
 
@@ -6537,6 +6546,7 @@ func (e NSSaveOperationType) String() string {
 	}
 }
 
+// Deprecated: Deprecated since macOS 10.14. Scroller arrows are not used anymore.
 // See: https://developer.apple.com/documentation/AppKit/NSScroller/ArrowPosition
 type NSScrollArrowPosition uint
 
@@ -6614,6 +6624,7 @@ func (e NSScrollViewFindBarPosition) String() string {
 	}
 }
 
+// Deprecated: Deprecated since macOS 10.14. Scroller arrows are not used anymore.
 // See: https://developer.apple.com/documentation/AppKit/NSScroller/Arrow
 type NSScrollerArrow uint
 
@@ -7035,6 +7046,7 @@ func (e NSSliderType) String() string {
 	}
 }
 
+// Deprecated: Deprecated since macOS 14.0. Use AVSpeechSynthesizer in AVFoundation instead
 // See: https://developer.apple.com/documentation/AppKit/NSSpeechSynthesizer/Boundary
 type NSSpeechBoundary uint
 
@@ -9099,6 +9111,7 @@ func (e NSToolbarItemStyle) String() string {
 	}
 }
 
+// Deprecated: Deprecated since macOS 26.4. The toolbar no longer uses this type.
 // See: https://developer.apple.com/documentation/AppKit/NSToolbar/SizeMode-swift.enum
 type NSToolbarSizeMode uint
 
@@ -10168,6 +10181,7 @@ func (e NSWindowAnimationBehavior) String() string {
 	}
 }
 
+// Deprecated: Deprecated since macOS 10.14.
 // See: https://developer.apple.com/documentation/AppKit/NSWindow/BackingLocation-swift.enum
 type NSWindowBackingLocation uint
 

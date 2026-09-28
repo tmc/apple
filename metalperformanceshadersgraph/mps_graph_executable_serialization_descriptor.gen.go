@@ -115,6 +115,13 @@ func NewMPSGraphExecutableSerializationDescriptor() MPSGraphExecutableSerializat
 	return rv
 }
 
+// Deprecated: Use [NewMPSGraphExecutableSerializationDescriptor] instead.
+//
+//go:fix inline
+func NewGraphExecutableSerializationDescriptor() MPSGraphExecutableSerializationDescriptor {
+	return NewMPSGraphExecutableSerializationDescriptor()
+}
+
 // Flag to append to an existing .mpsgraphpackage if found at provided url.
 //
 // # Discussion

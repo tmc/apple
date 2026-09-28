@@ -131,6 +131,13 @@ func NewAVAudioSourceNode() AVAudioSourceNode {
 	return rv
 }
 
+// Deprecated: Use [NewAVAudioSourceNode] instead.
+//
+//go:fix inline
+func NewAudioSourceNode() AVAudioSourceNode {
+	return NewAVAudioSourceNode()
+}
+
 // Creates an audio source node with the audio format and a block that
 // supplies audio data.
 //
@@ -152,11 +159,18 @@ func NewAVAudioSourceNode() AVAudioSourceNode {
 // rate, bit depth, and interleaving.
 //
 // See: https://developer.apple.com/documentation/AVFAudio/AVAudioSourceNode/init(format:renderBlock:)
-func NewAudioSourceNodeWithFormatRenderBlock(format IAVAudioFormat, block IntInt8Handler) AVAudioSourceNode {
+func NewAVAudioSourceNodeWithFormatRenderBlock(format IAVAudioFormat, block IntInt8Handler) AVAudioSourceNode {
 	_block1, _ := NewIntInt8Block(block)
 	instance := getAVAudioSourceNodeClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithFormat:renderBlock:"), format, _block1)
 	return AVAudioSourceNodeFromID(rv)
+}
+
+// Deprecated: Use [NewAVAudioSourceNodeWithFormatRenderBlock] instead.
+//
+//go:fix inline
+func NewAudioSourceNodeWithFormatRenderBlock(format IAVAudioFormat, block IntInt8Handler) AVAudioSourceNode {
+	return NewAVAudioSourceNodeWithFormatRenderBlock(format, block)
 }
 
 // Creates an audio source node with a block that supplies audio data.
@@ -177,11 +191,18 @@ func NewAudioSourceNodeWithFormatRenderBlock(format IAVAudioFormat, block IntInt
 // the audio format for the block changes.
 //
 // See: https://developer.apple.com/documentation/AVFAudio/AVAudioSourceNode/init(renderBlock:)
-func NewAudioSourceNodeWithRenderBlock(block IntInt8Handler) AVAudioSourceNode {
+func NewAVAudioSourceNodeWithRenderBlock(block IntInt8Handler) AVAudioSourceNode {
 	_block0, _ := NewIntInt8Block(block)
 	instance := getAVAudioSourceNodeClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithRenderBlock:"), _block0)
 	return AVAudioSourceNodeFromID(rv)
+}
+
+// Deprecated: Use [NewAVAudioSourceNodeWithRenderBlock] instead.
+//
+//go:fix inline
+func NewAudioSourceNodeWithRenderBlock(block IntInt8Handler) AVAudioSourceNode {
+	return NewAVAudioSourceNodeWithRenderBlock(block)
 }
 
 var _avaudiosourcenode_initwithrenderblock_p0_key byte

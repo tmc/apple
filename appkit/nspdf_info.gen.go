@@ -147,11 +147,25 @@ func NewNSPDFInfo() NSPDFInfo {
 	return rv
 }
 
+// Deprecated: Use [NewNSPDFInfo] instead.
+//
+//go:fix inline
+func NewPDFInfo() NSPDFInfo {
+	return NewNSPDFInfo()
+}
+
 // See: https://developer.apple.com/documentation/AppKit/NSPDFInfo/init(coder:)
-func NewPDFInfoWithCoder(coder foundation.INSCoder) NSPDFInfo {
+func NewNSPDFInfoWithCoder(coder foundation.INSCoder) NSPDFInfo {
 	instance := getNSPDFInfoClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSPDFInfoFromID(rv)
+}
+
+// Deprecated: Use [NewNSPDFInfoWithCoder] instead.
+//
+//go:fix inline
+func NewPDFInfoWithCoder(coder foundation.INSCoder) NSPDFInfo {
+	return NewNSPDFInfoWithCoder(coder)
 }
 
 // See: https://developer.apple.com/documentation/AppKit/NSPDFInfo/init(coder:)

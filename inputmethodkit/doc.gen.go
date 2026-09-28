@@ -43,7 +43,6 @@ import (
 // shared cache as bundles.
 var frameworkPaths = []string{
 	"/System/Library/Frameworks/InputMethodKit.framework/InputMethodKit",
-	"/usr/lib/libInputMethodKit.dylib",
 }
 
 // frameworkHandle is the handle to the loaded framework.

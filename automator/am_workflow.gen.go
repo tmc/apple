@@ -431,8 +431,6 @@ func (_AMWorkflowClass AMWorkflowClass) RunWorkflowAtURLWithInputError(fileURL f
 // such as [AMBundleAction], [AMAppleScriptAction], and [AMShellScriptAction].
 //
 // See: https://developer.apple.com/documentation/Automator/AMWorkflow/actions
-//
-// [AMAppleScriptAction]: https://developer.apple.com/documentation/Automator/AMAppleScriptAction
 func (a AMWorkflow) Actions() []AMAction {
 	rv := objc.Send[[]objc.ID](a.ID, objc.Sel("actions"))
 	return objc.ConvertSlice(rv, func(id objc.ID) AMAction {

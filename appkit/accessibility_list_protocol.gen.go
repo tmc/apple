@@ -340,3 +340,15 @@ func (o NSAccessibilityListObject) AccessibilityVisibleRows() []objectivec.IObje
 func (o NSAccessibilityListObject) SetAccessibilitySelectedRows(selectedRows []objectivec.IObject) {
 	objc.Send[struct{}](o.ID, objc.Sel("setAccessibilitySelectedRows:"), objectivec.IObjectSliceToNSArray(selectedRows))
 }
+
+// Returns the header group for the table.
+//
+// # Return Value
+//
+// The table’s header group.
+//
+// See: https://developer.apple.com/documentation/AppKit/NSAccessibilityTable/accessibilityHeaderGroup()
+func (o NSAccessibilityListObject) AccessibilityHeaderGroup() string {
+	rv := objc.Send[objc.ID](o.ID, objc.Sel("accessibilityHeaderGroup"))
+	return foundation.NSStringFromID(rv).String()
+}

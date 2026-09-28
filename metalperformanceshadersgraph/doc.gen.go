@@ -127,7 +127,6 @@ import (
 // shared cache as bundles.
 var frameworkPaths = []string{
 	"/System/Library/Frameworks/MetalPerformanceShadersGraph.framework/MetalPerformanceShadersGraph",
-	"/usr/lib/libMetalPerformanceShadersGraph.dylib",
 }
 
 // frameworkHandle is the handle to the loaded framework.

@@ -127,6 +127,13 @@ func NewSKPhysicsContact() SKPhysicsContact {
 	return rv
 }
 
+// Deprecated: Use [NewSKPhysicsContact] instead.
+//
+//go:fix inline
+func NewPhysicsContact() SKPhysicsContact {
+	return NewSKPhysicsContact()
+}
+
 // The first body in the contact.
 //
 // See: https://developer.apple.com/documentation/SpriteKit/SKPhysicsContact/bodyA

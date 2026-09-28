@@ -184,6 +184,10 @@ func (nc NSColorClass) Alloc() NSColor {
 //   - [NSColor.SetFill]: Sets the fill color of subsequent drawing to the color object’s color.
 //   - [NSColor.SetStroke]: Sets the stroke color of subsequent drawing to the color object’s color.
 //
+// # Deprecated
+//
+//   - [NSColor.ColorSpaceName]: The name of the color space associated with the color.
+//
 // See: https://developer.apple.com/documentation/AppKit/NSColor
 //
 // [CGColorSpace]: https://developer.apple.com/documentation/CoreGraphics/CGColorSpace
@@ -272,6 +276,10 @@ func NSColorFromID(id objc.ID) NSColor {
 //   - [INSColor.Set]: Sets the color of subsequent drawing to the color that the color object represents.
 //   - [INSColor.SetFill]: Sets the fill color of subsequent drawing to the color object’s color.
 //   - [INSColor.SetStroke]: Sets the stroke color of subsequent drawing to the color object’s color.
+//
+// # Deprecated
+//
+//   - [INSColor.ColorSpaceName]: The name of the color space associated with the color.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSColor
 type INSColor interface {
@@ -384,6 +392,11 @@ type INSColor interface {
 	// Sets the stroke color of subsequent drawing to the color object’s color.
 	SetStroke()
 
+	// Topic: Deprecated
+
+	// The name of the color space associated with the color.
+	ColorSpaceName() NSColorSpaceName
+
 	// The pattern image used to paint the target area.
 	PatternImage() INSImage
 	// Returns a localized description of the color for use in accessibility attributes.
@@ -419,6 +432,35 @@ func NewNSColor() NSColor {
 	return rv
 }
 
+// Deprecated: Use [NewNSColor] instead.
+//
+//go:fix inline
+func NewColor() NSColor {
+	return NewNSColor()
+}
+
+// Returns the color object specified by the given control tint.
+//
+// controlTint: The control tint for which to return a color object. This is one of the
+// tint settings.
+//
+// # Return Value
+//
+// The [NSColor] object.
+//
+// See: https://developer.apple.com/documentation/AppKit/NSColor/init(for:)
+func NewNSColorForControlTint(controlTint NSControlTint) NSColor {
+	rv := objc.Send[objc.ID](objc.ID(getNSColorClass().class), objc.Sel("colorForControlTint:"), controlTint)
+	return NSColorFromID(rv)
+}
+
+// Deprecated: Use [NewNSColorForControlTint] instead.
+//
+//go:fix inline
+func NewColorForControlTint(controlTint NSControlTint) NSColor {
+	return NewNSColorForControlTint(controlTint)
+}
+
 // Creates a color object from color data currently on the pasteboard.
 //
 // pasteBoard: The pasteboard from which to return the color.
@@ -430,9 +472,16 @@ func NewNSColor() NSColor {
 // [NSColorClass.IgnoresAlpha] returns true.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSColor/init(from:)
-func NewColorFromPasteboard(pasteBoard INSPasteboard) NSColor {
+func NewNSColorFromPasteboard(pasteBoard INSPasteboard) NSColor {
 	rv := objc.Send[objc.ID](objc.ID(getNSColorClass().class), objc.Sel("colorFromPasteboard:"), pasteBoard)
 	return NSColorFromID(rv)
+}
+
+// Deprecated: Use [NewNSColorFromPasteboard] instead.
+//
+//go:fix inline
+func NewColorFromPasteboard(pasteBoard INSPasteboard) NSColor {
+	return NewNSColorFromPasteboard(pasteBoard)
 }
 
 // Creates a color object from the provided name, which corresponds to a color
@@ -441,9 +490,16 @@ func NewColorFromPasteboard(pasteBoard INSPasteboard) NSColor {
 // name: The name of the color in the asset catalog.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSColor/init(named:)
-func NewColorNamed(name NSColorName) NSColor {
+func NewNSColorNamed(name NSColorName) NSColor {
 	rv := objc.Send[objc.ID](objc.ID(getNSColorClass().class), objc.Sel("colorNamed:"), objc.String(string(name)))
 	return NSColorFromID(rv)
+}
+
+// Deprecated: Use [NewNSColorNamed] instead.
+//
+//go:fix inline
+func NewColorNamed(name NSColorName) NSColor {
+	return NewNSColorNamed(name)
 }
 
 // Creates a color object from the provided name, which corresponds to a color
@@ -454,9 +510,16 @@ func NewColorNamed(name NSColorName) NSColor {
 // bundle: The app bundle.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSColor/init(named:bundle:)
-func NewColorNamedBundle(name NSColorName, bundle foundation.NSBundle) NSColor {
+func NewNSColorNamedBundle(name NSColorName, bundle foundation.NSBundle) NSColor {
 	rv := objc.Send[objc.ID](objc.ID(getNSColorClass().class), objc.Sel("colorNamed:bundle:"), objc.String(string(name)), bundle)
 	return NSColorFromID(rv)
+}
+
+// Deprecated: Use [NewNSColorNamedBundle] instead.
+//
+//go:fix inline
+func NewColorNamedBundle(name NSColorName, bundle foundation.NSBundle) NSColor {
+	return NewNSColorNamedBundle(name, bundle)
 }
 
 // Creates a color object using the specified Core Graphics color.
@@ -472,9 +535,16 @@ func NewColorNamedBundle(name NSColorName, bundle foundation.NSBundle) NSColor {
 // This method may return `nil`.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSColor/init(cgColor:)
-func NewColorWithCGColor(cgColor coregraphics.CGColorRef) NSColor {
+func NewNSColorWithCGColor(cgColor coregraphics.CGColorRef) NSColor {
 	rv := objc.Send[objc.ID](objc.ID(getNSColorClass().class), objc.Sel("colorWithCGColor:"), cgColor)
 	return NSColorFromID(rv)
+}
+
+// Deprecated: Use [NewNSColorWithCGColor] instead.
+//
+//go:fix inline
+func NewColorWithCGColor(cgColor coregraphics.CGColorRef) NSColor {
+	return NewNSColorWithCGColor(cgColor)
 }
 
 // Creates a color object from the specified Core Image color.
@@ -491,9 +561,16 @@ func NewColorWithCGColor(cgColor coregraphics.CGColorRef) NSColor {
 // are `nil` or invalid.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSColor/init(CIColor:)
-func NewColorWithCIColor(color *coreimage.CIColor) NSColor {
+func NewNSColorWithCIColor(color *coreimage.CIColor) NSColor {
 	rv := objc.Send[objc.ID](objc.ID(getNSColorClass().class), objc.Sel("colorWithCIColor:"), color.ID)
 	return NSColorFromID(rv)
+}
+
+// Deprecated: Use [NewNSColorWithCIColor] instead.
+//
+//go:fix inline
+func NewColorWithCIColor(color *coreimage.CIColor) NSColor {
+	return NewNSColorWithCIColor(color)
 }
 
 // Creates a color object using the given opacity and HSB color space
@@ -518,9 +595,16 @@ func NewColorWithCIColor(color *coreimage.CIColor) NSColor {
 // interpreted as 1.0.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSColor/init(calibratedHue:saturation:brightness:alpha:)
-func NewColorWithCalibratedHueSaturationBrightnessAlpha(hue float64, saturation float64, brightness float64, alpha float64) NSColor {
+func NewNSColorWithCalibratedHueSaturationBrightnessAlpha(hue float64, saturation float64, brightness float64, alpha float64) NSColor {
 	rv := objc.Send[objc.ID](objc.ID(getNSColorClass().class), objc.Sel("colorWithCalibratedHue:saturation:brightness:alpha:"), hue, saturation, brightness, alpha)
 	return NSColorFromID(rv)
+}
+
+// Deprecated: Use [NewNSColorWithCalibratedHueSaturationBrightnessAlpha] instead.
+//
+//go:fix inline
+func NewColorWithCalibratedHueSaturationBrightnessAlpha(hue float64, saturation float64, brightness float64, alpha float64) NSColor {
+	return NewNSColorWithCalibratedHueSaturationBrightnessAlpha(hue, saturation, brightness, alpha)
 }
 
 // Creates a color object using the given opacity and RGB components.
@@ -543,9 +627,16 @@ func NewColorWithCalibratedHueSaturationBrightnessAlpha(hue float64, saturation 
 // interpreted as 1.0.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSColor/init(calibratedRed:green:blue:alpha:)
-func NewColorWithCalibratedRedGreenBlueAlpha(red float64, green float64, blue float64, alpha float64) NSColor {
+func NewNSColorWithCalibratedRedGreenBlueAlpha(red float64, green float64, blue float64, alpha float64) NSColor {
 	rv := objc.Send[objc.ID](objc.ID(getNSColorClass().class), objc.Sel("colorWithCalibratedRed:green:blue:alpha:"), red, green, blue, alpha)
 	return NSColorFromID(rv)
+}
+
+// Deprecated: Use [NewNSColorWithCalibratedRedGreenBlueAlpha] instead.
+//
+//go:fix inline
+func NewColorWithCalibratedRedGreenBlueAlpha(red float64, green float64, blue float64, alpha float64) NSColor {
+	return NewNSColorWithCalibratedRedGreenBlueAlpha(red, green, blue, alpha)
 }
 
 // Creates a color object using the given opacity and grayscale values.
@@ -564,9 +655,16 @@ func NewColorWithCalibratedRedGreenBlueAlpha(red float64, green float64, blue fl
 // interpreted as 1.0.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSColor/init(calibratedWhite:alpha:)
-func NewColorWithCalibratedWhiteAlpha(white float64, alpha float64) NSColor {
+func NewNSColorWithCalibratedWhiteAlpha(white float64, alpha float64) NSColor {
 	rv := objc.Send[objc.ID](objc.ID(getNSColorClass().class), objc.Sel("colorWithCalibratedWhite:alpha:"), white, alpha)
 	return NSColorFromID(rv)
+}
+
+// Deprecated: Use [NewNSColorWithCalibratedWhiteAlpha] instead.
+//
+//go:fix inline
+func NewColorWithCalibratedWhiteAlpha(white float64, alpha float64) NSColor {
+	return NewNSColorWithCalibratedWhiteAlpha(white, alpha)
 }
 
 // Creates a color object using the specified asset catalog and color names.
@@ -588,18 +686,32 @@ func NewColorWithCalibratedWhiteAlpha(white float64, alpha float64) NSColor {
 // name matches the value in `colorName`.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSColor/init(catalogName:colorName:)
-func NewColorWithCatalogNameColorName(listName NSColorListName, colorName NSColorName) NSColor {
+func NewNSColorWithCatalogNameColorName(listName NSColorListName, colorName NSColorName) NSColor {
 	rv := objc.Send[objc.ID](objc.ID(getNSColorClass().class), objc.Sel("colorWithCatalogName:colorName:"), objc.String(string(listName)), objc.String(string(colorName)))
 	return NSColorFromID(rv)
+}
+
+// Deprecated: Use [NewNSColorWithCatalogNameColorName] instead.
+//
+//go:fix inline
+func NewColorWithCatalogNameColorName(listName NSColorListName, colorName NSColorName) NSColor {
+	return NewNSColorWithCatalogNameColorName(listName, colorName)
 }
 
 // Creates a color object from data in an unarchiver.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSColor/init(coder:)
-func NewColorWithCoder(coder foundation.INSCoder) NSColor {
+func NewNSColorWithCoder(coder foundation.INSCoder) NSColor {
 	instance := getNSColorClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSColorFromID(rv)
+}
+
+// Deprecated: Use [NewNSColorWithCoder] instead.
+//
+//go:fix inline
+func NewColorWithCoder(coder foundation.INSCoder) NSColor {
+	return NewNSColorWithCoder(coder)
 }
 
 // Creates a color object from the specified components of the given color
@@ -623,9 +735,16 @@ func NewColorWithCoder(coder foundation.INSCoder) NSColor {
 // The color object.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSColor/init(colorSpace:components:count:)
-func NewColorWithColorSpaceComponentsCount(space INSColorSpace, components []float64, numberOfComponents int) NSColor {
+func NewNSColorWithColorSpaceComponentsCount(space INSColorSpace, components []float64, numberOfComponents int) NSColor {
 	rv := objc.Send[objc.ID](objc.ID(getNSColorClass().class), objc.Sel("colorWithColorSpace:components:count:"), space, objc.CArray(components), numberOfComponents)
 	return NSColorFromID(rv)
+}
+
+// Deprecated: Use [NewNSColorWithColorSpaceComponentsCount] instead.
+//
+//go:fix inline
+func NewColorWithColorSpaceComponentsCount(space INSColorSpace, components []float64, numberOfComponents int) NSColor {
+	return NewNSColorWithColorSpaceComponentsCount(space, components, numberOfComponents)
 }
 
 // Creates a color object with the specified color space, hue, saturation,
@@ -651,9 +770,16 @@ func NewColorWithColorSpaceComponentsCount(space INSColorSpace, components []flo
 // The color object.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSColor/init(colorSpace:hue:saturation:brightness:alpha:)
-func NewColorWithColorSpaceHueSaturationBrightnessAlpha(space INSColorSpace, hue float64, saturation float64, brightness float64, alpha float64) NSColor {
+func NewNSColorWithColorSpaceHueSaturationBrightnessAlpha(space INSColorSpace, hue float64, saturation float64, brightness float64, alpha float64) NSColor {
 	rv := objc.Send[objc.ID](objc.ID(getNSColorClass().class), objc.Sel("colorWithColorSpace:hue:saturation:brightness:alpha:"), space, hue, saturation, brightness, alpha)
 	return NSColorFromID(rv)
+}
+
+// Deprecated: Use [NewNSColorWithColorSpaceHueSaturationBrightnessAlpha] instead.
+//
+//go:fix inline
+func NewColorWithColorSpaceHueSaturationBrightnessAlpha(space INSColorSpace, hue float64, saturation float64, brightness float64, alpha float64) NSColor {
+	return NewNSColorWithColorSpaceHueSaturationBrightnessAlpha(space, hue, saturation, brightness, alpha)
 }
 
 // Creates a color object using the given opacity value and CMYK components.
@@ -678,9 +804,16 @@ func NewColorWithColorSpaceHueSaturationBrightnessAlpha(space INSColorSpace, hue
 // interpreted as 1.0.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSColor/init(deviceCyan:magenta:yellow:black:alpha:)
-func NewColorWithDeviceCyanMagentaYellowBlackAlpha(cyan float64, magenta float64, yellow float64, black float64, alpha float64) NSColor {
+func NewNSColorWithDeviceCyanMagentaYellowBlackAlpha(cyan float64, magenta float64, yellow float64, black float64, alpha float64) NSColor {
 	rv := objc.Send[objc.ID](objc.ID(getNSColorClass().class), objc.Sel("colorWithDeviceCyan:magenta:yellow:black:alpha:"), cyan, magenta, yellow, black, alpha)
 	return NSColorFromID(rv)
+}
+
+// Deprecated: Use [NewNSColorWithDeviceCyanMagentaYellowBlackAlpha] instead.
+//
+//go:fix inline
+func NewColorWithDeviceCyanMagentaYellowBlackAlpha(cyan float64, magenta float64, yellow float64, black float64, alpha float64) NSColor {
+	return NewNSColorWithDeviceCyanMagentaYellowBlackAlpha(cyan, magenta, yellow, black, alpha)
 }
 
 // Creates a color object using the given opacity value and HSB color space
@@ -704,9 +837,16 @@ func NewColorWithDeviceCyanMagentaYellowBlackAlpha(cyan float64, magenta float64
 // interpreted as 1.0.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSColor/init(deviceHue:saturation:brightness:alpha:)
-func NewColorWithDeviceHueSaturationBrightnessAlpha(hue float64, saturation float64, brightness float64, alpha float64) NSColor {
+func NewNSColorWithDeviceHueSaturationBrightnessAlpha(hue float64, saturation float64, brightness float64, alpha float64) NSColor {
 	rv := objc.Send[objc.ID](objc.ID(getNSColorClass().class), objc.Sel("colorWithDeviceHue:saturation:brightness:alpha:"), hue, saturation, brightness, alpha)
 	return NSColorFromID(rv)
+}
+
+// Deprecated: Use [NewNSColorWithDeviceHueSaturationBrightnessAlpha] instead.
+//
+//go:fix inline
+func NewColorWithDeviceHueSaturationBrightnessAlpha(hue float64, saturation float64, brightness float64, alpha float64) NSColor {
+	return NewNSColorWithDeviceHueSaturationBrightnessAlpha(hue, saturation, brightness, alpha)
 }
 
 // Creates a color object using the given opacity value and RGB components.
@@ -729,9 +869,16 @@ func NewColorWithDeviceHueSaturationBrightnessAlpha(hue float64, saturation floa
 // interpreted as 1.0.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSColor/init(deviceRed:green:blue:alpha:)
-func NewColorWithDeviceRedGreenBlueAlpha(red float64, green float64, blue float64, alpha float64) NSColor {
+func NewNSColorWithDeviceRedGreenBlueAlpha(red float64, green float64, blue float64, alpha float64) NSColor {
 	rv := objc.Send[objc.ID](objc.ID(getNSColorClass().class), objc.Sel("colorWithDeviceRed:green:blue:alpha:"), red, green, blue, alpha)
 	return NSColorFromID(rv)
+}
+
+// Deprecated: Use [NewNSColorWithDeviceRedGreenBlueAlpha] instead.
+//
+//go:fix inline
+func NewColorWithDeviceRedGreenBlueAlpha(red float64, green float64, blue float64, alpha float64) NSColor {
+	return NewNSColorWithDeviceRedGreenBlueAlpha(red, green, blue, alpha)
 }
 
 // Creates a color object using the given opacity and grayscale values.
@@ -750,9 +897,16 @@ func NewColorWithDeviceRedGreenBlueAlpha(red float64, green float64, blue float6
 // interpreted as 1.0.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSColor/init(deviceWhite:alpha:)
-func NewColorWithDeviceWhiteAlpha(white float64, alpha float64) NSColor {
+func NewNSColorWithDeviceWhiteAlpha(white float64, alpha float64) NSColor {
 	rv := objc.Send[objc.ID](objc.ID(getNSColorClass().class), objc.Sel("colorWithDeviceWhite:alpha:"), white, alpha)
 	return NSColorFromID(rv)
+}
+
+// Deprecated: Use [NewNSColorWithDeviceWhiteAlpha] instead.
+//
+//go:fix inline
+func NewColorWithDeviceWhiteAlpha(white float64, alpha float64) NSColor {
+	return NewNSColorWithDeviceWhiteAlpha(white, alpha)
 }
 
 // Creates a color object from the specified components in the Display P3
@@ -776,9 +930,16 @@ func NewColorWithDeviceWhiteAlpha(white float64, alpha float64) NSColor {
 // interpreted as 1.0.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSColor/init(displayP3Red:green:blue:alpha:)
-func NewColorWithDisplayP3RedGreenBlueAlpha(red float64, green float64, blue float64, alpha float64) NSColor {
+func NewNSColorWithDisplayP3RedGreenBlueAlpha(red float64, green float64, blue float64, alpha float64) NSColor {
 	rv := objc.Send[objc.ID](objc.ID(getNSColorClass().class), objc.Sel("colorWithDisplayP3Red:green:blue:alpha:"), red, green, blue, alpha)
 	return NSColorFromID(rv)
+}
+
+// Deprecated: Use [NewNSColorWithDisplayP3RedGreenBlueAlpha] instead.
+//
+//go:fix inline
+func NewColorWithDisplayP3RedGreenBlueAlpha(red float64, green float64, blue float64, alpha float64) NSColor {
+	return NewNSColorWithDisplayP3RedGreenBlueAlpha(red, green, blue, alpha)
 }
 
 // Returns a color object with the specified white and alpha values in the
@@ -798,9 +959,16 @@ func NewColorWithDisplayP3RedGreenBlueAlpha(red float64, green float64, blue flo
 // interpreted as 1.0.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSColor/init(genericGamma22White:alpha:)
-func NewColorWithGenericGamma22WhiteAlpha(white float64, alpha float64) NSColor {
+func NewNSColorWithGenericGamma22WhiteAlpha(white float64, alpha float64) NSColor {
 	rv := objc.Send[objc.ID](objc.ID(getNSColorClass().class), objc.Sel("colorWithGenericGamma22White:alpha:"), white, alpha)
 	return NSColorFromID(rv)
+}
+
+// Deprecated: Use [NewNSColorWithGenericGamma22WhiteAlpha] instead.
+//
+//go:fix inline
+func NewColorWithGenericGamma22WhiteAlpha(white float64, alpha float64) NSColor {
+	return NewNSColorWithGenericGamma22WhiteAlpha(white, alpha)
 }
 
 // Creates a color object with the specified hue, saturation, brightness, and
@@ -837,16 +1005,30 @@ func NewColorWithGenericGamma22WhiteAlpha(white float64, alpha float64) NSColor 
 // See: https://developer.apple.com/documentation/AppKit/NSColor/init(hue:saturation:brightness:alpha:)
 //
 // [UIColor]: https://developer.apple.com/documentation/UIKit/UIColor
-func NewColorWithHueSaturationBrightnessAlpha(hue float64, saturation float64, brightness float64, alpha float64) NSColor {
+func NewNSColorWithHueSaturationBrightnessAlpha(hue float64, saturation float64, brightness float64, alpha float64) NSColor {
 	rv := objc.Send[objc.ID](objc.ID(getNSColorClass().class), objc.Sel("colorWithHue:saturation:brightness:alpha:"), hue, saturation, brightness, alpha)
 	return NSColorFromID(rv)
 }
 
+// Deprecated: Use [NewNSColorWithHueSaturationBrightnessAlpha] instead.
+//
+//go:fix inline
+func NewColorWithHueSaturationBrightnessAlpha(hue float64, saturation float64, brightness float64, alpha float64) NSColor {
+	return NewNSColorWithHueSaturationBrightnessAlpha(hue, saturation, brightness, alpha)
+}
+
 // See: https://developer.apple.com/documentation/AppKit/NSColor/init(pasteboardPropertyList:ofType:)
-func NewColorWithPasteboardPropertyListOfType(propertyList objectivec.IObject, type_ NSPasteboardType) NSColor {
+func NewNSColorWithPasteboardPropertyListOfType(propertyList objectivec.IObject, type_ NSPasteboardType) NSColor {
 	instance := getNSColorClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithPasteboardPropertyList:ofType:"), propertyList, objc.String(string(type_)))
 	return NSColorFromID(rv)
+}
+
+// Deprecated: Use [NewNSColorWithPasteboardPropertyListOfType] instead.
+//
+//go:fix inline
+func NewColorWithPasteboardPropertyListOfType(propertyList objectivec.IObject, type_ NSPasteboardType) NSColor {
+	return NewNSColorWithPasteboardPropertyListOfType(propertyList, type_)
 }
 
 // Creates a color object that uses the specified image pattern to paint the
@@ -860,9 +1042,16 @@ func NewColorWithPasteboardPropertyListOfType(propertyList objectivec.IObject, t
 // The [NSColor] object. This color object is autoreleased.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSColor/init(patternImage:)
-func NewColorWithPatternImage(image INSImage) NSColor {
+func NewNSColorWithPatternImage(image INSImage) NSColor {
 	rv := objc.Send[objc.ID](objc.ID(getNSColorClass().class), objc.Sel("colorWithPatternImage:"), image)
 	return NSColorFromID(rv)
+}
+
+// Deprecated: Use [NewNSColorWithPatternImage] instead.
+//
+//go:fix inline
+func NewColorWithPatternImage(image INSImage) NSColor {
+	return NewNSColorWithPatternImage(image)
 }
 
 // Creates a color object with the specified red, green, blue, and alpha
@@ -895,9 +1084,16 @@ func NewColorWithPatternImage(image INSImage) NSColor {
 // See: https://developer.apple.com/documentation/AppKit/NSColor/init(red:green:blue:alpha:)
 //
 // [UIColor]: https://developer.apple.com/documentation/UIKit/UIColor
-func NewColorWithRedGreenBlueAlpha(red float64, green float64, blue float64, alpha float64) NSColor {
+func NewNSColorWithRedGreenBlueAlpha(red float64, green float64, blue float64, alpha float64) NSColor {
 	rv := objc.Send[objc.ID](objc.ID(getNSColorClass().class), objc.Sel("colorWithRed:green:blue:alpha:"), red, green, blue, alpha)
 	return NSColorFromID(rv)
+}
+
+// Deprecated: Use [NewNSColorWithRedGreenBlueAlpha] instead.
+//
+//go:fix inline
+func NewColorWithRedGreenBlueAlpha(red float64, green float64, blue float64, alpha float64) NSColor {
+	return NewNSColorWithRedGreenBlueAlpha(red, green, blue, alpha)
 }
 
 // Generates an HDR color in the extended sRGB colorspace by applying an
@@ -910,9 +1106,16 @@ func NewColorWithRedGreenBlueAlpha(red float64, green float64, blue float64, alp
 // that is twice as bright.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSColor/init(red:green:blue:alpha:exposure:)
-func NewColorWithRedGreenBlueAlphaExposure(red float64, green float64, blue float64, alpha float64, exposure float64) NSColor {
+func NewNSColorWithRedGreenBlueAlphaExposure(red float64, green float64, blue float64, alpha float64, exposure float64) NSColor {
 	rv := objc.Send[objc.ID](objc.ID(getNSColorClass().class), objc.Sel("colorWithRed:green:blue:alpha:exposure:"), red, green, blue, alpha, exposure)
 	return NSColorFromID(rv)
+}
+
+// Deprecated: Use [NewNSColorWithRedGreenBlueAlphaExposure] instead.
+//
+//go:fix inline
+func NewColorWithRedGreenBlueAlphaExposure(red float64, green float64, blue float64, alpha float64, exposure float64) NSColor {
+	return NewNSColorWithRedGreenBlueAlphaExposure(red, green, blue, alpha, exposure)
 }
 
 // Generates an HDR color in the extended sRGB colorspace by applying an
@@ -925,9 +1128,16 @@ func NewColorWithRedGreenBlueAlphaExposure(red float64, green float64, blue floa
 // that is twice as bright.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSColor/init(red:green:blue:alpha:linearExposure:)
-func NewColorWithRedGreenBlueAlphaLinearExposure(red float64, green float64, blue float64, alpha float64, linearExposure float64) NSColor {
+func NewNSColorWithRedGreenBlueAlphaLinearExposure(red float64, green float64, blue float64, alpha float64, linearExposure float64) NSColor {
 	rv := objc.Send[objc.ID](objc.ID(getNSColorClass().class), objc.Sel("colorWithRed:green:blue:alpha:linearExposure:"), red, green, blue, alpha, linearExposure)
 	return NSColorFromID(rv)
+}
+
+// Deprecated: Use [NewNSColorWithRedGreenBlueAlphaLinearExposure] instead.
+//
+//go:fix inline
+func NewColorWithRedGreenBlueAlphaLinearExposure(red float64, green float64, blue float64, alpha float64, linearExposure float64) NSColor {
+	return NewNSColorWithRedGreenBlueAlphaLinearExposure(red, green, blue, alpha, linearExposure)
 }
 
 // Creates a color object from the specified components in the sRGB
@@ -951,9 +1161,16 @@ func NewColorWithRedGreenBlueAlphaLinearExposure(red float64, green float64, blu
 // interpreted as 1.0.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSColor/init(srgbRed:green:blue:alpha:)
-func NewColorWithSRGBRedGreenBlueAlpha(red float64, green float64, blue float64, alpha float64) NSColor {
+func NewNSColorWithSRGBRedGreenBlueAlpha(red float64, green float64, blue float64, alpha float64) NSColor {
 	rv := objc.Send[objc.ID](objc.ID(getNSColorClass().class), objc.Sel("colorWithSRGBRed:green:blue:alpha:"), red, green, blue, alpha)
 	return NSColorFromID(rv)
+}
+
+// Deprecated: Use [NewNSColorWithSRGBRedGreenBlueAlpha] instead.
+//
+//go:fix inline
+func NewColorWithSRGBRedGreenBlueAlpha(red float64, green float64, blue float64, alpha float64) NSColor {
+	return NewNSColorWithSRGBRedGreenBlueAlpha(red, green, blue, alpha)
 }
 
 // Creates a color object with the specified brightness and alpha channel
@@ -981,9 +1198,16 @@ func NewColorWithSRGBRedGreenBlueAlpha(red float64, green float64, blue float64,
 // See: https://developer.apple.com/documentation/AppKit/NSColor/init(white:alpha:)
 //
 // [UIColor]: https://developer.apple.com/documentation/UIKit/UIColor
-func NewColorWithWhiteAlpha(white float64, alpha float64) NSColor {
+func NewNSColorWithWhiteAlpha(white float64, alpha float64) NSColor {
 	rv := objc.Send[objc.ID](objc.ID(getNSColorClass().class), objc.Sel("colorWithWhite:alpha:"), white, alpha)
 	return NSColorFromID(rv)
+}
+
+// Deprecated: Use [NewNSColorWithWhiteAlpha] instead.
+//
+//go:fix inline
+func NewColorWithWhiteAlpha(white float64, alpha float64) NSColor {
+	return NewNSColorWithWhiteAlpha(white, alpha)
 }
 
 // Returns a new color object that represents the current color modified to
@@ -1880,6 +2104,14 @@ func (c NSColor) CGColor() coregraphics.CGColorRef {
 	return coregraphics.CGColorRef(rv)
 }
 
+// The name of the color space associated with the color.
+//
+// See: https://developer.apple.com/documentation/AppKit/NSColor/colorSpaceName
+func (c NSColor) ColorSpaceName() NSColorSpaceName {
+	rv := objc.Send[objc.ID](c.ID, objc.Sel("colorSpaceName"))
+	return NSColorSpaceName(foundation.NSStringFromID(rv).String())
+}
+
 // The pattern image used to paint the target area.
 //
 // # Discussion
@@ -1927,6 +2159,28 @@ func (_NSColorClass NSColorClass) IgnoresAlpha() bool {
 }
 func (_NSColorClass NSColorClass) SetIgnoresAlpha(value bool) {
 	objc.Send[struct{}](objc.ID(_NSColorClass.class), objc.Sel("setIgnoresAlpha:"), value)
+}
+
+// The system color used for the face of a selected control in a list or
+// table.
+//
+// # Return Value
+//
+// The system color used for the face of a selected control—a control being
+// clicked or dragged. This color is used in lists and tables.
+//
+// # Discussion
+//
+// This color is the table and list view equivalent to the
+// [NSColorClass.SelectedControlColor] color, which is used for controls in
+// other views.
+//
+// For more information, see [NSColor].
+//
+// See: https://developer.apple.com/documentation/AppKit/NSColor/alternateSelectedControlColor
+func (_NSColorClass NSColorClass) AlternateSelectedControlColor() NSColor {
+	rv := objc.Send[objc.ID](objc.ID(_NSColorClass.class), objc.Sel("alternateSelectedControlColor"))
+	return NSColorFromID(objc.ID(rv))
 }
 
 // The color to use for text in a selected control.
@@ -2020,6 +2274,23 @@ func (_NSColorClass NSColorClass) ControlAccentColor() NSColor {
 	return NSColorFromID(objc.ID(rv))
 }
 
+// An array containing the system specified background colors for alternating
+// rows in tables and lists.
+//
+// # Return Value
+//
+// An array of [NSColor] objects specifying the system colors used for rows in
+// tables and lists. You should not assume the array will contain only two
+// colors. For more information, see [NSColor].
+//
+// See: https://developer.apple.com/documentation/AppKit/NSColor/controlAlternatingRowBackgroundColors
+func (_NSColorClass NSColorClass) ControlAlternatingRowBackgroundColors() []NSColor {
+	rv := objc.Send[[]objc.ID](objc.ID(_NSColorClass.class), objc.Sel("controlAlternatingRowBackgroundColors"))
+	return objc.ConvertSlice(rv, func(id objc.ID) NSColor {
+		return NSColorFromID(id)
+	})
+}
+
 // The color to use for the background of large controls, such as scroll views
 // or table views.
 //
@@ -2059,6 +2330,63 @@ func (_NSColorClass NSColorClass) ControlBackgroundColor() NSColor {
 // See: https://developer.apple.com/documentation/AppKit/NSColor/controlColor
 func (_NSColorClass NSColorClass) ControlColor() NSColor {
 	rv := objc.Send[objc.ID](objc.ID(_NSColorClass.class), objc.Sel("controlColor"))
+	return NSColorFromID(objc.ID(rv))
+}
+
+// The system color used for the dark edge of the shadow dropped from
+// controls.
+//
+// # Return Value
+//
+// Of the two dark borders that run along the bottom and right of controls,
+// representing shadows, the color of the outer, darker border. For more
+// information, see [NSColor].
+//
+// See: https://developer.apple.com/documentation/AppKit/NSColor/controlDarkShadowColor
+func (_NSColorClass NSColorClass) ControlDarkShadowColor() NSColor {
+	rv := objc.Send[objc.ID](objc.ID(_NSColorClass.class), objc.Sel("controlDarkShadowColor"))
+	return NSColorFromID(objc.ID(rv))
+}
+
+// The system color used for the highlighted bezels of controls.
+//
+// # Return Value
+//
+// Of the two light borders that run along the top and left of controls,
+// representing reflections from a light source in the upper left, the color
+// of the inner, duller border. For more information, see [NSColor].
+//
+// See: https://developer.apple.com/documentation/AppKit/NSColor/controlHighlightColor
+func (_NSColorClass NSColorClass) ControlHighlightColor() NSColor {
+	rv := objc.Send[objc.ID](objc.ID(_NSColorClass.class), objc.Sel("controlHighlightColor"))
+	return NSColorFromID(objc.ID(rv))
+}
+
+// The system color used for light highlights in controls.
+//
+// # Return Value
+//
+// Of the two light borders that run along the top and left of controls,
+// representing reflections from a light source in the upper left, the color
+// of the outer, brighter border. For more information, see [NSColor].
+//
+// See: https://developer.apple.com/documentation/AppKit/NSColor/controlLightHighlightColor
+func (_NSColorClass NSColorClass) ControlLightHighlightColor() NSColor {
+	rv := objc.Send[objc.ID](objc.ID(_NSColorClass.class), objc.Sel("controlLightHighlightColor"))
+	return NSColorFromID(objc.ID(rv))
+}
+
+// The system color used for the shadows dropped from controls.
+//
+// # Return Value
+//
+// Of the two dark borders that run along the bottom and right of controls,
+// representing shadows, the color of the inner, lighter border. For more
+// information, see [NSColor].
+//
+// See: https://developer.apple.com/documentation/AppKit/NSColor/controlShadowColor
+func (_NSColorClass NSColorClass) ControlShadowColor() NSColor {
+	rv := objc.Send[objc.ID](objc.ID(_NSColorClass.class), objc.Sel("controlShadowColor"))
 	return NSColorFromID(objc.ID(rv))
 }
 
@@ -2181,6 +2509,20 @@ func (_NSColorClass NSColorClass) GridColor() NSColor {
 	return NSColorFromID(objc.ID(rv))
 }
 
+// The system color used as the background color for header cells in table
+// views and outline views.
+//
+// # Return Value
+//
+// The system color used as the background for header cells in table and
+// outline views. For more information, see [NSColor].
+//
+// See: https://developer.apple.com/documentation/AppKit/NSColor/headerColor
+func (_NSColorClass NSColorClass) HeaderColor() NSColor {
+	rv := objc.Send[objc.ID](objc.ID(_NSColorClass.class), objc.Sel("headerColor"))
+	return NSColorFromID(objc.ID(rv))
+}
+
 // The color to use for text in header cells in table views and outline views.
 //
 // # Return Value
@@ -2216,6 +2558,26 @@ func (_NSColorClass NSColorClass) HighlightColor() NSColor {
 // See: https://developer.apple.com/documentation/AppKit/NSColor/keyboardFocusIndicatorColor
 func (_NSColorClass NSColorClass) KeyboardFocusIndicatorColor() NSColor {
 	rv := objc.Send[objc.ID](objc.ID(_NSColorClass.class), objc.Sel("keyboardFocusIndicatorColor"))
+	return NSColorFromID(objc.ID(rv))
+}
+
+// The system color used for the flat surface of a slider knob that hasn’t
+// been selected.
+//
+// # Return Value
+//
+// The system color used for an unselected slider knob.
+//
+// # Discussion
+//
+// The knob’s beveled edges, which set it in relief, are drawn in
+// highlighted and shadowed versions of the face color. When a knob is
+// selected, its color changes to [NSColorClass.SelectedKnobColor]. For more
+// information, see [NSColor].
+//
+// See: https://developer.apple.com/documentation/AppKit/NSColor/knobColor
+func (_NSColorClass NSColorClass) KnobColor() NSColor {
+	rv := objc.Send[objc.ID](objc.ID(_NSColorClass.class), objc.Sel("knobColor"))
 	return NSColorFromID(objc.ID(rv))
 }
 
@@ -2352,6 +2714,19 @@ func (_NSColorClass NSColorClass) RedColor() NSColor {
 	return NSColorFromID(objc.ID(rv))
 }
 
+// The system color used for scroll “bars”—that is, for the groove in
+// which a scroller’s knob moves
+//
+// # Return Value
+//
+// The system color used for scroll bars. For more information, see [NSColor].
+//
+// See: https://developer.apple.com/documentation/AppKit/NSColor/scrollBarColor
+func (_NSColorClass NSColorClass) ScrollBarColor() NSColor {
+	rv := objc.Send[objc.ID](objc.ID(_NSColorClass.class), objc.Sel("scrollBarColor"))
+	return NSColorFromID(objc.ID(rv))
+}
+
 // The patterned color to use for the background of a scrubber control.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSColor/scrubberTexturedBackground
@@ -2372,6 +2747,19 @@ func (_NSColorClass NSColorClass) ScrubberTexturedBackgroundColor() NSColor {
 // See: https://developer.apple.com/documentation/AppKit/NSColor/secondaryLabelColor
 func (_NSColorClass NSColorClass) SecondaryLabelColor() NSColor {
 	rv := objc.Send[objc.ID](objc.ID(_NSColorClass.class), objc.Sel("secondaryLabelColor"))
+	return NSColorFromID(objc.ID(rv))
+}
+
+// The color used for selected controls in non-key views.
+//
+// # Return Value
+//
+// The system color used for selected controls in non-key views. For more
+// information, see [NSColor].
+//
+// See: https://developer.apple.com/documentation/AppKit/NSColor/secondarySelectedControlColor
+func (_NSColorClass NSColorClass) SecondarySelectedControlColor() NSColor {
+	rv := objc.Send[objc.ID](objc.ID(_NSColorClass.class), objc.Sel("secondarySelectedControlColor"))
 	return NSColorFromID(objc.ID(rv))
 }
 
@@ -2411,6 +2799,32 @@ func (_NSColorClass NSColorClass) SelectedControlColor() NSColor {
 // See: https://developer.apple.com/documentation/AppKit/NSColor/selectedControlTextColor
 func (_NSColorClass NSColorClass) SelectedControlTextColor() NSColor {
 	rv := objc.Send[objc.ID](objc.ID(_NSColorClass.class), objc.Sel("selectedControlTextColor"))
+	return NSColorFromID(objc.ID(rv))
+}
+
+// The system color used for the slider knob when it is selected.
+//
+// # Return Value
+//
+// The system color used for a slider knob that is selected—that is,
+// dragged. For more information, see [NSColor].
+//
+// See: https://developer.apple.com/documentation/AppKit/NSColor/selectedKnobColor
+func (_NSColorClass NSColorClass) SelectedKnobColor() NSColor {
+	rv := objc.Send[objc.ID](objc.ID(_NSColorClass.class), objc.Sel("selectedKnobColor"))
+	return NSColorFromID(objc.ID(rv))
+}
+
+// The color to use for the face of selected menu items.
+//
+// # Return Value
+//
+// The system color used for selected menu items. For more information, see
+// [NSColor].
+//
+// See: https://developer.apple.com/documentation/AppKit/NSColor/selectedMenuItemColor
+func (_NSColorClass NSColorClass) SelectedMenuItemColor() NSColor {
+	rv := objc.Send[objc.ID](objc.ID(_NSColorClass.class), objc.Sel("selectedMenuItemColor"))
 	return NSColorFromID(objc.ID(rv))
 }
 
@@ -2808,6 +3222,18 @@ func (_NSColorClass NSColorClass) WhiteColor() NSColor {
 // See: https://developer.apple.com/documentation/AppKit/NSColor/windowBackgroundColor
 func (_NSColorClass NSColorClass) WindowBackgroundColor() NSColor {
 	rv := objc.Send[objc.ID](objc.ID(_NSColorClass.class), objc.Sel("windowBackgroundColor"))
+	return NSColorFromID(objc.ID(rv))
+}
+
+// The system color used for window frames, except for their text.
+//
+// # Return Value
+//
+// The color used for window frames. For more information, see [NSColor].
+//
+// See: https://developer.apple.com/documentation/AppKit/NSColor/windowFrameColor
+func (_NSColorClass NSColorClass) WindowFrameColor() NSColor {
+	rv := objc.Send[objc.ID](objc.ID(_NSColorClass.class), objc.Sel("windowFrameColor"))
 	return NSColorFromID(objc.ID(rv))
 }
 

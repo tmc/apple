@@ -210,6 +210,13 @@ func NewSKKeyframeSequence() SKKeyframeSequence {
 	return rv
 }
 
+// Deprecated: Use [NewSKKeyframeSequence] instead.
+//
+//go:fix inline
+func NewKeyframeSequence() SKKeyframeSequence {
+	return NewSKKeyframeSequence()
+}
+
 // Initializes a new keyframe sequence.
 //
 // numItems: The initial capacity of the new sequence.
@@ -221,17 +228,31 @@ func NewSKKeyframeSequence() SKKeyframeSequence {
 // # Discussion
 //
 // See: https://developer.apple.com/documentation/SpriteKit/SKKeyframeSequence/init(capacity:)
-func NewKeyframeSequenceWithCapacity(numItems uint) SKKeyframeSequence {
+func NewSKKeyframeSequenceWithCapacity(numItems uint) SKKeyframeSequence {
 	instance := getSKKeyframeSequenceClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCapacity:"), numItems)
 	return SKKeyframeSequenceFromID(rv)
 }
 
+// Deprecated: Use [NewSKKeyframeSequenceWithCapacity] instead.
+//
+//go:fix inline
+func NewKeyframeSequenceWithCapacity(numItems uint) SKKeyframeSequence {
+	return NewSKKeyframeSequenceWithCapacity(numItems)
+}
+
 // See: https://developer.apple.com/documentation/SpriteKit/SKKeyframeSequence/init(coder:)
-func NewKeyframeSequenceWithCoder(aDecoder foundation.INSCoder) SKKeyframeSequence {
+func NewSKKeyframeSequenceWithCoder(aDecoder foundation.INSCoder) SKKeyframeSequence {
 	instance := getSKKeyframeSequenceClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), aDecoder)
 	return SKKeyframeSequenceFromID(rv)
+}
+
+// Deprecated: Use [NewSKKeyframeSequenceWithCoder] instead.
+//
+//go:fix inline
+func NewKeyframeSequenceWithCoder(aDecoder foundation.INSCoder) SKKeyframeSequence {
+	return NewSKKeyframeSequenceWithCoder(aDecoder)
 }
 
 // Initializes a keyframe sequence with an initial set of values and times.
@@ -253,10 +274,17 @@ func NewKeyframeSequenceWithCoder(aDecoder foundation.INSCoder) SKKeyframeSequen
 // See: https://developer.apple.com/documentation/SpriteKit/SKKeyframeSequence/init(keyframeValues:times:)
 //
 // [NSNumber]: https://developer.apple.com/documentation/Foundation/NSNumber
-func NewKeyframeSequenceWithKeyframeValuesTimes(values foundation.INSArray, times []foundation.NSNumber) SKKeyframeSequence {
+func NewSKKeyframeSequenceWithKeyframeValuesTimes(values foundation.INSArray, times []foundation.NSNumber) SKKeyframeSequence {
 	instance := getSKKeyframeSequenceClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithKeyframeValues:times:"), values, objectivec.IObjectSliceToNSArray(times))
 	return SKKeyframeSequenceFromID(rv)
+}
+
+// Deprecated: Use [NewSKKeyframeSequenceWithKeyframeValuesTimes] instead.
+//
+//go:fix inline
+func NewKeyframeSequenceWithKeyframeValuesTimes(values foundation.INSArray, times []foundation.NSNumber) SKKeyframeSequence {
+	return NewSKKeyframeSequenceWithKeyframeValuesTimes(values, times)
 }
 
 // Initializes a keyframe sequence with an initial set of values and times.

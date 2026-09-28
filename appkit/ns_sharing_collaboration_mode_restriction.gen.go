@@ -156,13 +156,27 @@ func NewNSSharingCollaborationModeRestriction() NSSharingCollaborationModeRestri
 	return rv
 }
 
+// Deprecated: Use [NewNSSharingCollaborationModeRestriction] instead.
+//
+//go:fix inline
+func NewSharingCollaborationModeRestriction() NSSharingCollaborationModeRestriction {
+	return NewNSSharingCollaborationModeRestriction()
+}
+
 // disabledMode: The disabled type of sharing
 //
 // See: https://developer.apple.com/documentation/AppKit/NSSharingServicePicker/CollaborationModeRestriction/init(disabledMode:)
-func NewSharingCollaborationModeRestrictionWithDisabledMode(disabledMode NSSharingCollaborationMode) NSSharingCollaborationModeRestriction {
+func NewNSSharingCollaborationModeRestrictionWithDisabledMode(disabledMode NSSharingCollaborationMode) NSSharingCollaborationModeRestriction {
 	instance := getNSSharingCollaborationModeRestrictionClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDisabledMode:"), disabledMode)
 	return NSSharingCollaborationModeRestrictionFromID(rv)
+}
+
+// Deprecated: Use [NewNSSharingCollaborationModeRestrictionWithDisabledMode] instead.
+//
+//go:fix inline
+func NewSharingCollaborationModeRestrictionWithDisabledMode(disabledMode NSSharingCollaborationMode) NSSharingCollaborationModeRestriction {
+	return NewNSSharingCollaborationModeRestrictionWithDisabledMode(disabledMode)
 }
 
 // disabledMode: The disabled type of sharing
@@ -172,10 +186,17 @@ func NewSharingCollaborationModeRestrictionWithDisabledMode(disabledMode NSShari
 // alertMessage: The alert message
 //
 // See: https://developer.apple.com/documentation/AppKit/NSSharingServicePicker/CollaborationModeRestriction/init(disabledMode:alertTitle:alertMessage:)
-func NewSharingCollaborationModeRestrictionWithDisabledModeAlertTitleAlertMessage(disabledMode NSSharingCollaborationMode, alertTitle string, alertMessage string) NSSharingCollaborationModeRestriction {
+func NewNSSharingCollaborationModeRestrictionWithDisabledModeAlertTitleAlertMessage(disabledMode NSSharingCollaborationMode, alertTitle string, alertMessage string) NSSharingCollaborationModeRestriction {
 	instance := getNSSharingCollaborationModeRestrictionClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDisabledMode:alertTitle:alertMessage:"), disabledMode, objc.String(alertTitle), objc.String(alertMessage))
 	return NSSharingCollaborationModeRestrictionFromID(rv)
+}
+
+// Deprecated: Use [NewNSSharingCollaborationModeRestrictionWithDisabledModeAlertTitleAlertMessage] instead.
+//
+//go:fix inline
+func NewSharingCollaborationModeRestrictionWithDisabledModeAlertTitleAlertMessage(disabledMode NSSharingCollaborationMode, alertTitle string, alertMessage string) NSSharingCollaborationModeRestriction {
+	return NewNSSharingCollaborationModeRestrictionWithDisabledModeAlertTitleAlertMessage(disabledMode, alertTitle, alertMessage)
 }
 
 // disabledMode: The disabled type of sharing
@@ -187,10 +208,17 @@ func NewSharingCollaborationModeRestrictionWithDisabledModeAlertTitleAlertMessag
 // alertDismissButtonTitle: The label on the default alert button
 //
 // See: https://developer.apple.com/documentation/AppKit/NSSharingServicePicker/CollaborationModeRestriction/init(disabledMode:alertTitle:alertMessage:alertDismissButtonTitle:)
-func NewSharingCollaborationModeRestrictionWithDisabledModeAlertTitleAlertMessageAlertDismissButtonTitle(disabledMode NSSharingCollaborationMode, alertTitle string, alertMessage string, alertDismissButtonTitle string) NSSharingCollaborationModeRestriction {
+func NewNSSharingCollaborationModeRestrictionWithDisabledModeAlertTitleAlertMessageAlertDismissButtonTitle(disabledMode NSSharingCollaborationMode, alertTitle string, alertMessage string, alertDismissButtonTitle string) NSSharingCollaborationModeRestriction {
 	instance := getNSSharingCollaborationModeRestrictionClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDisabledMode:alertTitle:alertMessage:alertDismissButtonTitle:"), disabledMode, objc.String(alertTitle), objc.String(alertMessage), objc.String(alertDismissButtonTitle))
 	return NSSharingCollaborationModeRestrictionFromID(rv)
+}
+
+// Deprecated: Use [NewNSSharingCollaborationModeRestrictionWithDisabledModeAlertTitleAlertMessageAlertDismissButtonTitle] instead.
+//
+//go:fix inline
+func NewSharingCollaborationModeRestrictionWithDisabledModeAlertTitleAlertMessageAlertDismissButtonTitle(disabledMode NSSharingCollaborationMode, alertTitle string, alertMessage string, alertDismissButtonTitle string) NSSharingCollaborationModeRestriction {
+	return NewNSSharingCollaborationModeRestrictionWithDisabledModeAlertTitleAlertMessageAlertDismissButtonTitle(disabledMode, alertTitle, alertMessage, alertDismissButtonTitle)
 }
 
 // disabledMode: The disabled type of sharing
@@ -207,10 +235,17 @@ func NewSharingCollaborationModeRestrictionWithDisabledModeAlertTitleAlertMessag
 // selected
 //
 // See: https://developer.apple.com/documentation/AppKit/NSSharingServicePicker/CollaborationModeRestriction/init(disabledMode:alertTitle:alertMessage:alertDismissButtonTitle:alertRecoverySuggestionButtonTitle:alertRecoverySuggestionButtonLaunch:)
-func NewSharingCollaborationModeRestrictionWithDisabledModeAlertTitleAlertMessageAlertDismissButtonTitleAlertRecoverySuggestionButtonTitleAlertRecoverySuggestionButtonLaunchURL(disabledMode NSSharingCollaborationMode, alertTitle string, alertMessage string, alertDismissButtonTitle string, alertRecoverySuggestionButtonTitle string, alertRecoverySuggestionButtonLaunchURL foundation.NSURL) NSSharingCollaborationModeRestriction {
+func NewNSSharingCollaborationModeRestrictionWithDisabledModeAlertTitleAlertMessageAlertDismissButtonTitleAlertRecoverySuggestionButtonTitleAlertRecoverySuggestionButtonLaunchURL(disabledMode NSSharingCollaborationMode, alertTitle string, alertMessage string, alertDismissButtonTitle string, alertRecoverySuggestionButtonTitle string, alertRecoverySuggestionButtonLaunchURL foundation.NSURL) NSSharingCollaborationModeRestriction {
 	instance := getNSSharingCollaborationModeRestrictionClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDisabledMode:alertTitle:alertMessage:alertDismissButtonTitle:alertRecoverySuggestionButtonTitle:alertRecoverySuggestionButtonLaunchURL:"), disabledMode, objc.String(alertTitle), objc.String(alertMessage), objc.String(alertDismissButtonTitle), objc.String(alertRecoverySuggestionButtonTitle), alertRecoverySuggestionButtonLaunchURL)
 	return NSSharingCollaborationModeRestrictionFromID(rv)
+}
+
+// Deprecated: Use [NewNSSharingCollaborationModeRestrictionWithDisabledModeAlertTitleAlertMessageAlertDismissButtonTitleAlertRecoverySuggestionButtonTitleAlertRecoverySuggestionButtonLaunchURL] instead.
+//
+//go:fix inline
+func NewSharingCollaborationModeRestrictionWithDisabledModeAlertTitleAlertMessageAlertDismissButtonTitleAlertRecoverySuggestionButtonTitleAlertRecoverySuggestionButtonLaunchURL(disabledMode NSSharingCollaborationMode, alertTitle string, alertMessage string, alertDismissButtonTitle string, alertRecoverySuggestionButtonTitle string, alertRecoverySuggestionButtonLaunchURL foundation.NSURL) NSSharingCollaborationModeRestriction {
+	return NewNSSharingCollaborationModeRestrictionWithDisabledModeAlertTitleAlertMessageAlertDismissButtonTitleAlertRecoverySuggestionButtonTitleAlertRecoverySuggestionButtonLaunchURL(disabledMode, alertTitle, alertMessage, alertDismissButtonTitle, alertRecoverySuggestionButtonTitle, alertRecoverySuggestionButtonLaunchURL)
 }
 
 // disabledMode: The disabled type of sharing

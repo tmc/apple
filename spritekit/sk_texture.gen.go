@@ -182,6 +182,13 @@ func NewSKTexture() SKTexture {
 	return rv
 }
 
+// Deprecated: Use [NewSKTexture] instead.
+//
+//go:fix inline
+func NewTexture() SKTexture {
+	return NewSKTexture()
+}
+
 // Gets the size of the texture.
 //
 // # Return Value

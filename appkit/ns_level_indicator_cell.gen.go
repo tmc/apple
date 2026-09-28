@@ -185,6 +185,13 @@ func NewNSLevelIndicatorCell() NSLevelIndicatorCell {
 	return rv
 }
 
+// Deprecated: Use [NewNSLevelIndicatorCell] instead.
+//
+//go:fix inline
+func NewLevelIndicatorCell() NSLevelIndicatorCell {
+	return NewNSLevelIndicatorCell()
+}
+
 // Returns an [NSCell] object initialized with the specified image and set to
 // have the cell’s default menu.
 //
@@ -201,10 +208,17 @@ func NewNSLevelIndicatorCell() NSLevelIndicatorCell {
 // subclassing. See [NSCell] for the complete list.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSCell/init(imageCell:)
-func NewLevelIndicatorCellImageCell(image INSImage) NSLevelIndicatorCell {
+func NewNSLevelIndicatorCellImageCell(image INSImage) NSLevelIndicatorCell {
 	instance := getNSLevelIndicatorCellClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initImageCell:"), image)
 	return NSLevelIndicatorCellFromID(rv)
+}
+
+// Deprecated: Use [NewNSLevelIndicatorCellImageCell] instead.
+//
+//go:fix inline
+func NewLevelIndicatorCellImageCell(image INSImage) NSLevelIndicatorCell {
+	return NewNSLevelIndicatorCellImageCell(image)
 }
 
 // Returns an NSCell object initialized with the specified string and set to
@@ -226,17 +240,31 @@ func NewLevelIndicatorCellImageCell(image INSImage) NSLevelIndicatorCell {
 // subclassing. See [NSCell] for the complete list.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSCell/init(textCell:)
-func NewLevelIndicatorCellTextCell(string_ string) NSLevelIndicatorCell {
+func NewNSLevelIndicatorCellTextCell(string_ string) NSLevelIndicatorCell {
 	instance := getNSLevelIndicatorCellClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initTextCell:"), objc.String(string_))
 	return NSLevelIndicatorCellFromID(rv)
 }
 
+// Deprecated: Use [NewNSLevelIndicatorCellTextCell] instead.
+//
+//go:fix inline
+func NewLevelIndicatorCellTextCell(string_ string) NSLevelIndicatorCell {
+	return NewNSLevelIndicatorCellTextCell(string_)
+}
+
 // See: https://developer.apple.com/documentation/AppKit/NSCell/init(coder:)
-func NewLevelIndicatorCellWithCoder(coder foundation.INSCoder) NSLevelIndicatorCell {
+func NewNSLevelIndicatorCellWithCoder(coder foundation.INSCoder) NSLevelIndicatorCell {
 	instance := getNSLevelIndicatorCellClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSLevelIndicatorCellFromID(rv)
+}
+
+// Deprecated: Use [NewNSLevelIndicatorCellWithCoder] instead.
+//
+//go:fix inline
+func NewLevelIndicatorCellWithCoder(coder foundation.INSCoder) NSLevelIndicatorCell {
+	return NewNSLevelIndicatorCellWithCoder(coder)
 }
 
 // Initializes the receiver with the style specified by `levelIndicatorStyle`.
@@ -249,10 +277,17 @@ func NewLevelIndicatorCellWithCoder(coder foundation.INSCoder) NSLevelIndicatorC
 // `5.0`.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSLevelIndicatorCell/init(levelIndicatorStyle:)
-func NewLevelIndicatorCellWithLevelIndicatorStyle(levelIndicatorStyle NSLevelIndicatorStyle) NSLevelIndicatorCell {
+func NewNSLevelIndicatorCellWithLevelIndicatorStyle(levelIndicatorStyle NSLevelIndicatorStyle) NSLevelIndicatorCell {
 	instance := getNSLevelIndicatorCellClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithLevelIndicatorStyle:"), levelIndicatorStyle)
 	return NSLevelIndicatorCellFromID(rv)
+}
+
+// Deprecated: Use [NewNSLevelIndicatorCellWithLevelIndicatorStyle] instead.
+//
+//go:fix inline
+func NewLevelIndicatorCellWithLevelIndicatorStyle(levelIndicatorStyle NSLevelIndicatorStyle) NSLevelIndicatorCell {
+	return NewNSLevelIndicatorCellWithLevelIndicatorStyle(levelIndicatorStyle)
 }
 
 // Initializes the receiver with the style specified by `levelIndicatorStyle`.

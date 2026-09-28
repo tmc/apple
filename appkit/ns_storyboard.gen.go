@@ -131,6 +131,13 @@ func NewNSStoryboard() NSStoryboard {
 	return rv
 }
 
+// Deprecated: Use [NewNSStoryboard] instead.
+//
+//go:fix inline
+func NewStoryboard() NSStoryboard {
+	return NewNSStoryboard()
+}
+
 // Creates a storyboard based on the named storyboard file in the specified
 // bundle.
 //
@@ -146,9 +153,16 @@ func NewNSStoryboard() NSStoryboard {
 // A new storyboard object.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSStoryboard/init(name:bundle:)
-func NewStoryboardWithNameBundle(name NSStoryboardName, storyboardBundleOrNil foundation.NSBundle) NSStoryboard {
+func NewNSStoryboardWithNameBundle(name NSStoryboardName, storyboardBundleOrNil foundation.NSBundle) NSStoryboard {
 	rv := objc.Send[objc.ID](objc.ID(getNSStoryboardClass().class), objc.Sel("storyboardWithName:bundle:"), objc.String(string(name)), storyboardBundleOrNil)
 	return NSStoryboardFromID(rv)
+}
+
+// Deprecated: Use [NewNSStoryboardWithNameBundle] instead.
+//
+//go:fix inline
+func NewStoryboardWithNameBundle(name NSStoryboardName, storyboardBundleOrNil foundation.NSBundle) NSStoryboard {
+	return NewNSStoryboardWithNameBundle(name, storyboardBundleOrNil)
 }
 
 // Creates the initial view controller or window controller from a storyboard.

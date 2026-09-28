@@ -141,6 +141,13 @@ func NewWKContentRuleListStore() WKContentRuleListStore {
 	return rv
 }
 
+// Deprecated: Use [NewWKContentRuleListStore] instead.
+//
+//go:fix inline
+func NewContentRuleListStore() WKContentRuleListStore {
+	return NewWKContentRuleListStore()
+}
+
 // Creates a new content rule list store in the specified directory.
 //
 // url: A URL that specifies a directory. The returned object uses this directory
@@ -159,9 +166,16 @@ func NewWKContentRuleListStore() WKContentRuleListStore {
 // to the same directory.
 //
 // See: https://developer.apple.com/documentation/WebKit/WKContentRuleListStore/init(url:)
-func NewContentRuleListStoreWithURL(url foundation.NSURL) WKContentRuleListStore {
+func NewWKContentRuleListStoreWithURL(url foundation.NSURL) WKContentRuleListStore {
 	rv := objc.Send[objc.ID](objc.ID(getWKContentRuleListStoreClass().class), objc.Sel("storeWithURL:"), url)
 	return WKContentRuleListStoreFromID(rv)
+}
+
+// Deprecated: Use [NewWKContentRuleListStoreWithURL] instead.
+//
+//go:fix inline
+func NewContentRuleListStoreWithURL(url foundation.NSURL) WKContentRuleListStore {
+	return NewWKContentRuleListStoreWithURL(url)
 }
 
 // Compiles the specified JSON content into a new rule list and adds it to the

@@ -156,11 +156,25 @@ func NewNSUserDefaultsController() NSUserDefaultsController {
 	return rv
 }
 
+// Deprecated: Use [NewNSUserDefaultsController] instead.
+//
+//go:fix inline
+func NewUserDefaultsController() NSUserDefaultsController {
+	return NewNSUserDefaultsController()
+}
+
 // See: https://developer.apple.com/documentation/AppKit/NSUserDefaultsController/init(coder:)
-func NewUserDefaultsControllerWithCoder(coder foundation.INSCoder) NSUserDefaultsController {
+func NewNSUserDefaultsControllerWithCoder(coder foundation.INSCoder) NSUserDefaultsController {
 	instance := getNSUserDefaultsControllerClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSUserDefaultsControllerFromID(rv)
+}
+
+// Deprecated: Use [NewNSUserDefaultsControllerWithCoder] instead.
+//
+//go:fix inline
+func NewUserDefaultsControllerWithCoder(coder foundation.INSCoder) NSUserDefaultsController {
+	return NewNSUserDefaultsControllerWithCoder(coder)
 }
 
 // Returns an initialized NSUserDefaultsController object using the
@@ -175,10 +189,17 @@ func NewUserDefaultsControllerWithCoder(coder foundation.INSCoder) NSUserDefault
 // This method is the designated initializer.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSUserDefaultsController/init(defaults:initialValues:)
-func NewUserDefaultsControllerWithDefaultsInitialValues(defaults foundation.NSUserDefaults, initialValues foundation.INSDictionary) NSUserDefaultsController {
+func NewNSUserDefaultsControllerWithDefaultsInitialValues(defaults foundation.NSUserDefaults, initialValues foundation.INSDictionary) NSUserDefaultsController {
 	instance := getNSUserDefaultsControllerClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDefaults:initialValues:"), defaults, initialValues)
 	return NSUserDefaultsControllerFromID(rv)
+}
+
+// Deprecated: Use [NewNSUserDefaultsControllerWithDefaultsInitialValues] instead.
+//
+//go:fix inline
+func NewUserDefaultsControllerWithDefaultsInitialValues(defaults foundation.NSUserDefaults, initialValues foundation.INSDictionary) NSUserDefaultsController {
+	return NewNSUserDefaultsControllerWithDefaultsInitialValues(defaults, initialValues)
 }
 
 // Returns an initialized NSUserDefaultsController object using the

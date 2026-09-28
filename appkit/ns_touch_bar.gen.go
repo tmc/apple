@@ -506,7 +506,7 @@ func (nc NSTouchBarClass) Alloc() NSTouchBar {
 // required for a gesture match. - Touch type changes. To enable touch events
 // in a custom view, you must set the value of a view’s
 // [NSGestureRecognizer.AllowedTouchTypes] property to a value of
-// [NSTouchTypeMaskDirect]. (In macOS 10.12.1, the [acceptsTouchEvents]
+// [NSTouchTypeMaskDirect]. (In macOS 10.12.1, the [NSView.AcceptsTouchEvents]
 // property is deprecated in favor of the new
 // [NSGestureRecognizer.AllowedTouchTypes] property.) - Touch changes. The
 // [NSTouch] class has a new property and two new methods for supporting the
@@ -632,7 +632,6 @@ func (nc NSTouchBarClass) Alloc() NSTouchBar {
 // [Local Authentication]: https://developer.apple.com/documentation/LocalAuthentication
 // [NSTouch.TouchTypeMask]: https://developer.apple.com/documentation/AppKit/NSTouch/TouchTypeMask
 // [NSTouch.TouchType]: https://developer.apple.com/documentation/AppKit/NSTouch/TouchType
-// [acceptsTouchEvents]: https://developer.apple.com/documentation/AppKit/NSView/acceptsTouchEvents
 // [otherItemsProxy]: https://developer.apple.com/documentation/AppKit/NSTouchBarItem/Identifier-swift.struct/otherItemsProxy
 // [touchBarAddTemplateName]: https://developer.apple.com/documentation/AppKit/NSImage/touchBarAddTemplateName
 // [touchBarComposeTemplateName]: https://developer.apple.com/documentation/AppKit/NSImage/touchBarComposeTemplateName
@@ -757,6 +756,13 @@ func NewNSTouchBar() NSTouchBar {
 	return rv
 }
 
+// Deprecated: Use [NewNSTouchBar] instead.
+//
+//go:fix inline
+func NewTouchBar() NSTouchBar {
+	return NewNSTouchBar()
+}
+
 // Creates a Touch Bar object from a coder object provided by a storyboard or
 // NIB file.
 //
@@ -766,10 +772,17 @@ func NewNSTouchBar() NSTouchBar {
 // define a Touch Bar object.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTouchBar/init(coder:)
-func NewTouchBarWithCoder(coder foundation.INSCoder) NSTouchBar {
+func NewNSTouchBarWithCoder(coder foundation.INSCoder) NSTouchBar {
 	instance := getNSTouchBarClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSTouchBarFromID(rv)
+}
+
+// Deprecated: Use [NewNSTouchBarWithCoder] instead.
+//
+//go:fix inline
+func NewTouchBarWithCoder(coder foundation.INSCoder) NSTouchBar {
+	return NewNSTouchBarWithCoder(coder)
 }
 
 // Creates a Touch Bar object from a coder object provided by a storyboard or

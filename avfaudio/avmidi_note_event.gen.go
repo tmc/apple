@@ -134,6 +134,13 @@ func NewAVMIDINoteEvent() AVMIDINoteEvent {
 	return rv
 }
 
+// Deprecated: Use [NewAVMIDINoteEvent] instead.
+//
+//go:fix inline
+func NewMIDINoteEvent() AVMIDINoteEvent {
+	return NewAVMIDINoteEvent()
+}
+
 // Creates an event with a MIDI channel, key number, velocity, and duration.
 //
 // channel: The MIDI channel, between `0` and `15`.
@@ -145,10 +152,17 @@ func NewAVMIDINoteEvent() AVMIDINoteEvent {
 // duration: The duration for this note, in beats.
 //
 // See: https://developer.apple.com/documentation/AVFAudio/AVMIDINoteEvent/init(channel:key:velocity:duration:)
-func NewMIDINoteEventWithChannelKeyVelocityDuration(channel uint32, keyNum uint32, velocity uint32, duration AVMusicTimeStamp) AVMIDINoteEvent {
+func NewAVMIDINoteEventWithChannelKeyVelocityDuration(channel uint32, keyNum uint32, velocity uint32, duration AVMusicTimeStamp) AVMIDINoteEvent {
 	instance := getAVMIDINoteEventClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithChannel:key:velocity:duration:"), channel, keyNum, velocity, duration)
 	return AVMIDINoteEventFromID(rv)
+}
+
+// Deprecated: Use [NewAVMIDINoteEventWithChannelKeyVelocityDuration] instead.
+//
+//go:fix inline
+func NewMIDINoteEventWithChannelKeyVelocityDuration(channel uint32, keyNum uint32, velocity uint32, duration AVMusicTimeStamp) AVMIDINoteEvent {
+	return NewAVMIDINoteEventWithChannelKeyVelocityDuration(channel, keyNum, velocity, duration)
 }
 
 // Creates an event with a MIDI channel, key number, velocity, and duration.

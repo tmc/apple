@@ -156,6 +156,13 @@ func NewMPSGraphStencilOpDescriptor() MPSGraphStencilOpDescriptor {
 	return rv
 }
 
+// Deprecated: Use [NewMPSGraphStencilOpDescriptor] instead.
+//
+//go:fix inline
+func NewGraphStencilOpDescriptor() MPSGraphStencilOpDescriptor {
+	return NewMPSGraphStencilOpDescriptor()
+}
+
 // Creates a stencil operation descriptor with default values.
 //
 // explicitPadding: See `explicitPadding` property.
@@ -165,9 +172,16 @@ func NewMPSGraphStencilOpDescriptor() MPSGraphStencilOpDescriptor {
 // # A valid MPSGraphStencilOpDescriptor object
 //
 // See: https://developer.apple.com/documentation/MetalPerformanceShadersGraph/MPSGraphStencilOpDescriptor/init(explicitPadding:)
-func NewGraphStencilOpDescriptorWithExplicitPadding(explicitPadding foundation.NSArray) MPSGraphStencilOpDescriptor {
+func NewMPSGraphStencilOpDescriptorWithExplicitPadding(explicitPadding foundation.NSArray) MPSGraphStencilOpDescriptor {
 	rv := objc.Send[objc.ID](objc.ID(getMPSGraphStencilOpDescriptorClass().class), objc.Sel("descriptorWithExplicitPadding:"), explicitPadding)
 	return MPSGraphStencilOpDescriptorFromID(rv)
+}
+
+// Deprecated: Use [NewMPSGraphStencilOpDescriptorWithExplicitPadding] instead.
+//
+//go:fix inline
+func NewGraphStencilOpDescriptorWithExplicitPadding(explicitPadding foundation.NSArray) MPSGraphStencilOpDescriptor {
+	return NewMPSGraphStencilOpDescriptorWithExplicitPadding(explicitPadding)
 }
 
 // Creates a stencil operation descriptor with default values.
@@ -181,9 +195,16 @@ func NewGraphStencilOpDescriptorWithExplicitPadding(explicitPadding foundation.N
 // # A valid MPSGraphStencilOpDescriptor object
 //
 // See: https://developer.apple.com/documentation/MetalPerformanceShadersGraph/MPSGraphStencilOpDescriptor/init(offsets:explicitPadding:)
-func NewGraphStencilOpDescriptorWithOffsetsExplicitPadding(offsets foundation.NSArray, explicitPadding foundation.NSArray) MPSGraphStencilOpDescriptor {
+func NewMPSGraphStencilOpDescriptorWithOffsetsExplicitPadding(offsets foundation.NSArray, explicitPadding foundation.NSArray) MPSGraphStencilOpDescriptor {
 	rv := objc.Send[objc.ID](objc.ID(getMPSGraphStencilOpDescriptorClass().class), objc.Sel("descriptorWithOffsets:explicitPadding:"), offsets, explicitPadding)
 	return MPSGraphStencilOpDescriptorFromID(rv)
+}
+
+// Deprecated: Use [NewMPSGraphStencilOpDescriptorWithOffsetsExplicitPadding] instead.
+//
+//go:fix inline
+func NewGraphStencilOpDescriptorWithOffsetsExplicitPadding(offsets foundation.NSArray, explicitPadding foundation.NSArray) MPSGraphStencilOpDescriptor {
+	return NewMPSGraphStencilOpDescriptorWithOffsetsExplicitPadding(offsets, explicitPadding)
 }
 
 // Creates a stencil operation descriptor with default values.
@@ -195,9 +216,16 @@ func NewGraphStencilOpDescriptorWithOffsetsExplicitPadding(offsets foundation.NS
 // # A valid MPSGraphStencilOpDescriptor object
 //
 // See: https://developer.apple.com/documentation/MetalPerformanceShadersGraph/MPSGraphStencilOpDescriptor/init(paddingStyle:)
-func NewGraphStencilOpDescriptorWithPaddingStyle(paddingStyle MPSGraphPaddingStyle) MPSGraphStencilOpDescriptor {
+func NewMPSGraphStencilOpDescriptorWithPaddingStyle(paddingStyle MPSGraphPaddingStyle) MPSGraphStencilOpDescriptor {
 	rv := objc.Send[objc.ID](objc.ID(getMPSGraphStencilOpDescriptorClass().class), objc.Sel("descriptorWithPaddingStyle:"), paddingStyle)
 	return MPSGraphStencilOpDescriptorFromID(rv)
+}
+
+// Deprecated: Use [NewMPSGraphStencilOpDescriptorWithPaddingStyle] instead.
+//
+//go:fix inline
+func NewGraphStencilOpDescriptorWithPaddingStyle(paddingStyle MPSGraphPaddingStyle) MPSGraphStencilOpDescriptor {
+	return NewMPSGraphStencilOpDescriptorWithPaddingStyle(paddingStyle)
 }
 
 // Creates a stencil operation descriptor with given values.
@@ -223,9 +251,16 @@ func NewGraphStencilOpDescriptorWithPaddingStyle(paddingStyle MPSGraphPaddingSty
 // # A valid MPSGraphStencilOpDescriptor object
 //
 // See: https://developer.apple.com/documentation/MetalPerformanceShadersGraph/MPSGraphStencilOpDescriptor/init(reductionMode:offsets:strides:dilationRates:explicitPadding:boundaryMode:paddingStyle:paddingConstant:)
-func NewGraphStencilOpDescriptorWithReductionModeOffsetsStridesDilationRatesExplicitPaddingBoundaryModePaddingStylePaddingConstant(reductionMode MPSGraphReductionMode, offsets foundation.NSArray, strides foundation.NSArray, dilationRates foundation.NSArray, explicitPadding foundation.NSArray, boundaryMode MPSGraphPaddingMode, paddingStyle MPSGraphPaddingStyle, paddingConstant float32) MPSGraphStencilOpDescriptor {
+func NewMPSGraphStencilOpDescriptorWithReductionModeOffsetsStridesDilationRatesExplicitPaddingBoundaryModePaddingStylePaddingConstant(reductionMode MPSGraphReductionMode, offsets foundation.NSArray, strides foundation.NSArray, dilationRates foundation.NSArray, explicitPadding foundation.NSArray, boundaryMode MPSGraphPaddingMode, paddingStyle MPSGraphPaddingStyle, paddingConstant float32) MPSGraphStencilOpDescriptor {
 	rv := objc.Send[objc.ID](objc.ID(getMPSGraphStencilOpDescriptorClass().class), objc.Sel("descriptorWithReductionMode:offsets:strides:dilationRates:explicitPadding:boundaryMode:paddingStyle:paddingConstant:"), reductionMode, offsets, strides, dilationRates, explicitPadding, boundaryMode, paddingStyle, paddingConstant)
 	return MPSGraphStencilOpDescriptorFromID(rv)
+}
+
+// Deprecated: Use [NewMPSGraphStencilOpDescriptorWithReductionModeOffsetsStridesDilationRatesExplicitPaddingBoundaryModePaddingStylePaddingConstant] instead.
+//
+//go:fix inline
+func NewGraphStencilOpDescriptorWithReductionModeOffsetsStridesDilationRatesExplicitPaddingBoundaryModePaddingStylePaddingConstant(reductionMode MPSGraphReductionMode, offsets foundation.NSArray, strides foundation.NSArray, dilationRates foundation.NSArray, explicitPadding foundation.NSArray, boundaryMode MPSGraphPaddingMode, paddingStyle MPSGraphPaddingStyle, paddingConstant float32) MPSGraphStencilOpDescriptor {
+	return NewMPSGraphStencilOpDescriptorWithReductionModeOffsetsStridesDilationRatesExplicitPaddingBoundaryModePaddingStylePaddingConstant(reductionMode, offsets, strides, dilationRates, explicitPadding, boundaryMode, paddingStyle, paddingConstant)
 }
 
 // The property that determines which values to use for padding the input

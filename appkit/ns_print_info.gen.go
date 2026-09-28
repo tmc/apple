@@ -350,13 +350,27 @@ func NewNSPrintInfo() NSPrintInfo {
 	return rv
 }
 
+// Deprecated: Use [NewNSPrintInfo] instead.
+//
+//go:fix inline
+func NewPrintInfo() NSPrintInfo {
+	return NewNSPrintInfo()
+}
+
 // Creates a printing information object from data in an unarchiver.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSPrintInfo/init(coder:)
-func NewPrintInfoWithCoder(coder foundation.INSCoder) NSPrintInfo {
+func NewNSPrintInfoWithCoder(coder foundation.INSCoder) NSPrintInfo {
 	instance := getNSPrintInfoClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSPrintInfoFromID(rv)
+}
+
+// Deprecated: Use [NewNSPrintInfoWithCoder] instead.
+//
+//go:fix inline
+func NewPrintInfoWithCoder(coder foundation.INSCoder) NSPrintInfo {
+	return NewNSPrintInfoWithCoder(coder)
 }
 
 // Returns a printing information object initialized with the parameters in
@@ -380,10 +394,17 @@ func NewPrintInfoWithCoder(coder foundation.INSCoder) NSPrintInfo {
 // See: https://developer.apple.com/documentation/AppKit/NSPrintInfo/init(dictionary:)
 //
 // [NSNumber]: https://developer.apple.com/documentation/Foundation/NSNumber
-func NewPrintInfoWithDictionary(attributes foundation.INSDictionary) NSPrintInfo {
+func NewNSPrintInfoWithDictionary(attributes foundation.INSDictionary) NSPrintInfo {
 	instance := getNSPrintInfoClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDictionary:"), attributes)
 	return NSPrintInfoFromID(rv)
+}
+
+// Deprecated: Use [NewNSPrintInfoWithDictionary] instead.
+//
+//go:fix inline
+func NewPrintInfoWithDictionary(attributes foundation.INSDictionary) NSPrintInfo {
+	return NewNSPrintInfoWithDictionary(attributes)
 }
 
 // Returns a printing information object initialized with the parameters in

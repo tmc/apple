@@ -188,6 +188,13 @@ func NewNSSpeechRecognizer() NSSpeechRecognizer {
 	return rv
 }
 
+// Deprecated: Use [NewNSSpeechRecognizer] instead.
+//
+//go:fix inline
+func NewSpeechRecognizer() NSSpeechRecognizer {
+	return NewNSSpeechRecognizer()
+}
+
 // Tells the speech recognition engine to begin listening for commands.
 //
 // # Discussion

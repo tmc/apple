@@ -32,12 +32,12 @@ type GCAxis2DInput interface {
 	// The time of the most recent value change.
 	//
 	// See: https://developer.apple.com/documentation/GameController/GCAxis2DInput/lastValueTimestamp
-	LastValueTimestamp() foundation.NSTimeInterval
+	LastValueTimestamp() foundation.TimeInterval
 
 	// The time in seconds between the last value change and the current time.
 	//
 	// See: https://developer.apple.com/documentation/GameController/GCAxis2DInput/lastValueLatency
-	LastValueLatency() foundation.NSTimeInterval
+	LastValueLatency() foundation.TimeInterval
 
 	// One or more physical actions the user performs to manipulate the input.
 	//
@@ -113,9 +113,9 @@ func (o GCAxis2DInputObject) Value() GCPoint2 {
 // time.
 //
 // See: https://developer.apple.com/documentation/GameController/GCAxis2DInput/lastValueTimestamp
-func (o GCAxis2DInputObject) LastValueTimestamp() foundation.NSTimeInterval {
+func (o GCAxis2DInputObject) LastValueTimestamp() foundation.TimeInterval {
 	rv := objc.Send[foundation.NSTimeInterval](o.ID, objc.Sel("lastValueTimestamp"))
-	return foundation.NSTimeInterval(rv)
+	return foundation.TimeInterval(rv)
 }
 
 // The time in seconds between the last value change and the current time.
@@ -126,9 +126,9 @@ func (o GCAxis2DInputObject) LastValueTimestamp() foundation.NSTimeInterval {
 // that accrues on the device or when it transmits the event.
 //
 // See: https://developer.apple.com/documentation/GameController/GCAxis2DInput/lastValueLatency
-func (o GCAxis2DInputObject) LastValueLatency() foundation.NSTimeInterval {
+func (o GCAxis2DInputObject) LastValueLatency() foundation.TimeInterval {
 	rv := objc.Send[foundation.NSTimeInterval](o.ID, objc.Sel("lastValueLatency"))
-	return foundation.NSTimeInterval(rv)
+	return foundation.TimeInterval(rv)
 }
 
 // One or more physical actions the user performs to manipulate the input.

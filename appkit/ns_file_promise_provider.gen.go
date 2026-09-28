@@ -156,6 +156,13 @@ func NewNSFilePromiseProvider() NSFilePromiseProvider {
 	return rv
 }
 
+// Deprecated: Use [NewNSFilePromiseProvider] instead.
+//
+//go:fix inline
+func NewFilePromiseProvider() NSFilePromiseProvider {
+	return NewNSFilePromiseProvider()
+}
+
 // Initializes a file promise provider for a certain file type.
 //
 // fileType: A string describing the file type.
@@ -164,10 +171,17 @@ func NewNSFilePromiseProvider() NSFilePromiseProvider {
 // providing promised file data.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSFilePromiseProvider/init(fileType:delegate:)
-func NewFilePromiseProviderWithFileTypeDelegate(fileType string, delegate NSFilePromiseProviderDelegate) NSFilePromiseProvider {
+func NewNSFilePromiseProviderWithFileTypeDelegate(fileType string, delegate NSFilePromiseProviderDelegate) NSFilePromiseProvider {
 	instance := getNSFilePromiseProviderClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithFileType:delegate:"), objc.String(fileType), delegate)
 	return NSFilePromiseProviderFromID(rv)
+}
+
+// Deprecated: Use [NewNSFilePromiseProviderWithFileTypeDelegate] instead.
+//
+//go:fix inline
+func NewFilePromiseProviderWithFileTypeDelegate(fileType string, delegate NSFilePromiseProviderDelegate) NSFilePromiseProvider {
+	return NewNSFilePromiseProviderWithFileTypeDelegate(fileType, delegate)
 }
 
 // Initializes a file promise provider for a certain file type.

@@ -148,11 +148,11 @@ func (nc NSCollectionViewLayoutClass) Alloc() NSCollectionViewLayout {
 // layout-related behaviors.
 //
 // -
-// [NSCollectionViewTransitionLayout.InitialLayoutAttributesForAppearingItemAtIndexPath]
+// [NSCollectionViewLayout.InitialLayoutAttributesForAppearingItemAtIndexPath]
 // -
-// [NSCollectionViewTransitionLayout.InitialLayoutAttributesForAppearingSupplementaryElementOfKindAtIndexPath]
+// [NSCollectionViewLayout.InitialLayoutAttributesForAppearingSupplementaryElementOfKindAtIndexPath]
 // -
-// [NSCollectionViewTransitionLayout.InitialLayoutAttributesForAppearingDecorationElementOfKindAtIndexPath]
+// [NSCollectionViewLayout.InitialLayoutAttributesForAppearingDecorationElementOfKindAtIndexPath]
 // -
 // [NSCollectionViewLayout.FinalLayoutAttributesForDisappearingItemAtIndexPath]
 // -
@@ -434,11 +434,11 @@ type INSCollectionViewLayout interface {
 	// Returns the index paths for any decoration views that the layout object wants to add to the collection view.
 	IndexPathsToInsertForDecorationViewOfKind(elementKind NSCollectionViewDecorationElementKind) foundation.INSSet
 	// Returns the starting layout information for an item being inserted into the collection view.
-	InitialLayoutAttributesForAppearingItemAtIndexPath(itemIndexPath foundation.NSIndexPath) NSCollectionViewLayout
+	InitialLayoutAttributesForAppearingItemAtIndexPath(itemIndexPath foundation.NSIndexPath) INSCollectionViewLayoutAttributes
 	// Returns the starting layout information for a supplementary view being added to the collection view.
-	InitialLayoutAttributesForAppearingSupplementaryElementOfKindAtIndexPath(elementKind NSCollectionViewSupplementaryElementKind, elementIndexPath foundation.NSIndexPath) NSCollectionViewLayout
+	InitialLayoutAttributesForAppearingSupplementaryElementOfKindAtIndexPath(elementKind NSCollectionViewSupplementaryElementKind, elementIndexPath foundation.NSIndexPath) INSCollectionViewLayoutAttributes
 	// Returns the starting layout information for a decoration view being added to the collection view.
-	InitialLayoutAttributesForAppearingDecorationElementOfKindAtIndexPath(elementKind NSCollectionViewDecorationElementKind, decorationIndexPath foundation.NSIndexPath) NSCollectionViewLayout
+	InitialLayoutAttributesForAppearingDecorationElementOfKindAtIndexPath(elementKind NSCollectionViewDecorationElementKind, decorationIndexPath foundation.NSIndexPath) INSCollectionViewLayoutAttributes
 	// Returns the index paths for any supplementary views that the layout object wants to remove from the collection view.
 	IndexPathsToDeleteForSupplementaryViewOfKind(elementKind NSCollectionViewSupplementaryElementKind) foundation.INSSet
 	// Returns index paths for any decoration views that the layout object wants to remove from the collection view.
@@ -475,7 +475,7 @@ type INSCollectionViewLayout interface {
 	// Topic: Registering Decoration Views
 
 	// Registers a class to use when creating the layout’s decoration views.
-	RegisterClassForDecorationViewOfKind(viewClass objectivec.Class, elementKind NSCollectionViewDecorationElementKind)
+	RegisterClassForDecorationViewOfKind(viewClass objc.Class, elementKind NSCollectionViewDecorationElementKind)
 	// Registers a nib file to use when creating the layout’s decoration views.
 	RegisterNibForDecorationViewOfKind(nib INSNib, elementKind NSCollectionViewDecorationElementKind)
 
@@ -511,11 +511,25 @@ func NewNSCollectionViewLayout() NSCollectionViewLayout {
 	return rv
 }
 
+// Deprecated: Use [NewNSCollectionViewLayout] instead.
+//
+//go:fix inline
+func NewCollectionViewLayout() NSCollectionViewLayout {
+	return NewNSCollectionViewLayout()
+}
+
 // See: https://developer.apple.com/documentation/AppKit/NSCollectionViewLayout/init(coder:)
-func NewCollectionViewLayoutWithCoder(coder foundation.INSCoder) NSCollectionViewLayout {
+func NewNSCollectionViewLayoutWithCoder(coder foundation.INSCoder) NSCollectionViewLayout {
 	instance := getNSCollectionViewLayoutClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSCollectionViewLayoutFromID(rv)
+}
+
+// Deprecated: Use [NewNSCollectionViewLayoutWithCoder] instead.
+//
+//go:fix inline
+func NewCollectionViewLayoutWithCoder(coder foundation.INSCoder) NSCollectionViewLayout {
+	return NewNSCollectionViewLayoutWithCoder(coder)
 }
 
 // Prepares the layout object to begin laying out content.
@@ -928,9 +942,9 @@ func (c NSCollectionViewLayout) IndexPathsToInsertForDecorationViewOfKind(elemen
 // attributes.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSCollectionViewLayout/initialLayoutAttributesForAppearingItem(at:)
-func (c NSCollectionViewLayout) InitialLayoutAttributesForAppearingItemAtIndexPath(itemIndexPath foundation.NSIndexPath) NSCollectionViewLayout {
-	rv := objc.Send[NSCollectionViewLayout](c.ID, objc.Sel("initialLayoutAttributesForAppearingItemAtIndexPath:"), itemIndexPath)
-	return rv
+func (c NSCollectionViewLayout) InitialLayoutAttributesForAppearingItemAtIndexPath(itemIndexPath foundation.NSIndexPath) INSCollectionViewLayoutAttributes {
+	rv := objc.Send[objc.ID](c.ID, objc.Sel("initialLayoutAttributesForAppearingItemAtIndexPath:"), itemIndexPath)
+	return NSCollectionViewLayoutAttributesFromID(rv)
 }
 
 // Returns the starting layout information for a supplementary view being
@@ -965,9 +979,9 @@ func (c NSCollectionViewLayout) InitialLayoutAttributesForAppearingItemAtIndexPa
 // attributes.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSCollectionViewLayout/initialLayoutAttributesForAppearingSupplementaryElement(ofKind:at:)
-func (c NSCollectionViewLayout) InitialLayoutAttributesForAppearingSupplementaryElementOfKindAtIndexPath(elementKind NSCollectionViewSupplementaryElementKind, elementIndexPath foundation.NSIndexPath) NSCollectionViewLayout {
-	rv := objc.Send[NSCollectionViewLayout](c.ID, objc.Sel("initialLayoutAttributesForAppearingSupplementaryElementOfKind:atIndexPath:"), objc.String(string(elementKind)), elementIndexPath)
-	return rv
+func (c NSCollectionViewLayout) InitialLayoutAttributesForAppearingSupplementaryElementOfKindAtIndexPath(elementKind NSCollectionViewSupplementaryElementKind, elementIndexPath foundation.NSIndexPath) INSCollectionViewLayoutAttributes {
+	rv := objc.Send[objc.ID](c.ID, objc.Sel("initialLayoutAttributesForAppearingSupplementaryElementOfKind:atIndexPath:"), objc.String(string(elementKind)), elementIndexPath)
+	return NSCollectionViewLayoutAttributesFromID(rv)
 }
 
 // Returns the starting layout information for a decoration view being added
@@ -1002,9 +1016,9 @@ func (c NSCollectionViewLayout) InitialLayoutAttributesForAppearingSupplementary
 // attributes.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSCollectionViewLayout/initialLayoutAttributesForAppearingDecorationElement(ofKind:at:)
-func (c NSCollectionViewLayout) InitialLayoutAttributesForAppearingDecorationElementOfKindAtIndexPath(elementKind NSCollectionViewDecorationElementKind, decorationIndexPath foundation.NSIndexPath) NSCollectionViewLayout {
-	rv := objc.Send[NSCollectionViewLayout](c.ID, objc.Sel("initialLayoutAttributesForAppearingDecorationElementOfKind:atIndexPath:"), objc.String(string(elementKind)), decorationIndexPath)
-	return rv
+func (c NSCollectionViewLayout) InitialLayoutAttributesForAppearingDecorationElementOfKindAtIndexPath(elementKind NSCollectionViewDecorationElementKind, decorationIndexPath foundation.NSIndexPath) INSCollectionViewLayoutAttributes {
+	rv := objc.Send[objc.ID](c.ID, objc.Sel("initialLayoutAttributesForAppearingDecorationElementOfKind:atIndexPath:"), objc.String(string(elementKind)), decorationIndexPath)
+	return NSCollectionViewLayoutAttributesFromID(rv)
 }
 
 // Returns the index paths for any supplementary views that the layout object
@@ -1422,7 +1436,7 @@ func (c NSCollectionViewLayout) FinalizeAnimatedBoundsChange() {
 // information to create the corresponding views.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSCollectionViewLayout/register(_:forDecorationViewOfKind:)-44qmc
-func (c NSCollectionViewLayout) RegisterClassForDecorationViewOfKind(viewClass objectivec.Class, elementKind NSCollectionViewDecorationElementKind) {
+func (c NSCollectionViewLayout) RegisterClassForDecorationViewOfKind(viewClass objc.Class, elementKind NSCollectionViewDecorationElementKind) {
 	objc.Send[objc.ID](c.ID, objc.Sel("registerClass:forDecorationViewOfKind:"), viewClass, objc.String(string(elementKind)))
 }
 
@@ -1570,9 +1584,9 @@ func (c NSCollectionViewLayout) CollectionViewContentSize() corefoundation.CGSiz
 // usage of this method is as follows:
 //
 // See: https://developer.apple.com/documentation/AppKit/NSCollectionViewLayout/layoutAttributesClass
-func (_NSCollectionViewLayoutClass NSCollectionViewLayoutClass) LayoutAttributesClass() objectivec.Class {
-	rv := objc.Send[objectivec.Class](objc.ID(_NSCollectionViewLayoutClass.class), objc.Sel("layoutAttributesClass"))
-	return objectivec.Class(rv)
+func (_NSCollectionViewLayoutClass NSCollectionViewLayoutClass) LayoutAttributesClass() objc.Class {
+	rv := objc.Send[objc.Class](objc.ID(_NSCollectionViewLayoutClass.class), objc.Sel("layoutAttributesClass"))
+	return rv
 }
 
 // Returns the class to use when creating an invalidation context object for
@@ -1594,7 +1608,7 @@ func (_NSCollectionViewLayoutClass NSCollectionViewLayoutClass) LayoutAttributes
 // See: https://developer.apple.com/documentation/AppKit/NSCollectionViewLayout/invalidationContextClass
 //
 // [init()]: https://developer.apple.com/documentation/ObjectiveC/NSObject-swift.class/init()
-func (_NSCollectionViewLayoutClass NSCollectionViewLayoutClass) InvalidationContextClass() objectivec.Class {
-	rv := objc.Send[objectivec.Class](objc.ID(_NSCollectionViewLayoutClass.class), objc.Sel("invalidationContextClass"))
-	return objectivec.Class(rv)
+func (_NSCollectionViewLayoutClass NSCollectionViewLayoutClass) InvalidationContextClass() objc.Class {
+	rv := objc.Send[objc.Class](objc.ID(_NSCollectionViewLayoutClass.class), objc.Sel("invalidationContextClass"))
+	return rv
 }

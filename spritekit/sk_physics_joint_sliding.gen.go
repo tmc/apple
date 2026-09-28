@@ -122,6 +122,13 @@ func NewSKPhysicsJointSliding() SKPhysicsJointSliding {
 	return rv
 }
 
+// Deprecated: Use [NewSKPhysicsJointSliding] instead.
+//
+//go:fix inline
+func NewPhysicsJointSliding() SKPhysicsJointSliding {
+	return NewSKPhysicsJointSliding()
+}
+
 // Creates a new sliding joint.
 //
 // bodyA: The first body to connect. The body must be connected to a node that is

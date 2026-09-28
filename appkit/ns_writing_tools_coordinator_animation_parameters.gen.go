@@ -145,6 +145,13 @@ func NewNSWritingToolsCoordinatorAnimationParameters() NSWritingToolsCoordinator
 	return rv
 }
 
+// Deprecated: Use [NewNSWritingToolsCoordinatorAnimationParameters] instead.
+//
+//go:fix inline
+func NewWritingToolsCoordinatorAnimationParameters() NSWritingToolsCoordinatorAnimationParameters {
+	return NewNSWritingToolsCoordinatorAnimationParameters()
+}
+
 // The number of seconds it takes the system animations to run.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSWritingToolsCoordinator/AnimationParameters/duration

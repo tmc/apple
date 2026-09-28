@@ -148,10 +148,10 @@ type IAVMIDIPlayer interface {
 	// Topic: Accessing player timing
 
 	// The current playback position, in seconds.
-	CurrentPosition() foundation.NSTimeInterval
-	SetCurrentPosition(value foundation.NSTimeInterval)
+	CurrentPosition() foundation.TimeInterval
+	SetCurrentPosition(value foundation.TimeInterval)
 	// The duration, in seconds, of the currently loaded file.
-	Duration() foundation.NSTimeInterval
+	Duration() foundation.TimeInterval
 }
 
 // Init initializes the instance.
@@ -173,6 +173,13 @@ func NewAVMIDIPlayer() AVMIDIPlayer {
 	return rv
 }
 
+// Deprecated: Use [NewAVMIDIPlayer] instead.
+//
+//go:fix inline
+func NewMIDIPlayer() AVMIDIPlayer {
+	return NewAVMIDIPlayer()
+}
+
 // Creates a player to play a MIDI file with the specified soundbank.
 //
 // inURL: The URL of the file to play.
@@ -186,7 +193,7 @@ func NewAVMIDIPlayer() AVMIDIPlayer {
 // A new MIDI player, or nil if an error occurred.
 //
 // See: https://developer.apple.com/documentation/AVFAudio/AVMIDIPlayer/init(contentsOf:soundBankURL:)
-func NewMIDIPlayerWithContentsOfURLSoundBankURLError(inURL foundation.NSURL, bankURL foundation.NSURL) (AVMIDIPlayer, error) {
+func NewAVMIDIPlayerWithContentsOfURLSoundBankURLError(inURL foundation.NSURL, bankURL foundation.NSURL) (AVMIDIPlayer, error) {
 	var errorPtr objc.ID
 	instance := getAVMIDIPlayerClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithContentsOfURL:soundBankURL:error:"), inURL, bankURL, unsafe.Pointer(&errorPtr))
@@ -198,6 +205,13 @@ func NewMIDIPlayerWithContentsOfURLSoundBankURLError(inURL foundation.NSURL, ban
 		return AVMIDIPlayer{}, objc.ErrInitFailed
 	}
 	return AVMIDIPlayerFromID(rv), nil
+}
+
+// Deprecated: Use [NewAVMIDIPlayerWithContentsOfURLSoundBankURLError] instead.
+//
+//go:fix inline
+func NewMIDIPlayerWithContentsOfURLSoundBankURLError(inURL foundation.NSURL, bankURL foundation.NSURL) (AVMIDIPlayer, error) {
+	return NewAVMIDIPlayerWithContentsOfURLSoundBankURLError(inURL, bankURL)
 }
 
 // Creates a player to play MIDI data with the specified soundbank.
@@ -213,7 +227,7 @@ func NewMIDIPlayerWithContentsOfURLSoundBankURLError(inURL foundation.NSURL, ban
 // A new MIDI player, or nil if an error occurred.
 //
 // See: https://developer.apple.com/documentation/AVFAudio/AVMIDIPlayer/init(data:soundBankURL:)
-func NewMIDIPlayerWithDataSoundBankURLError(data foundation.NSData, bankURL foundation.NSURL) (AVMIDIPlayer, error) {
+func NewAVMIDIPlayerWithDataSoundBankURLError(data foundation.NSData, bankURL foundation.NSURL) (AVMIDIPlayer, error) {
 	var errorPtr objc.ID
 	instance := getAVMIDIPlayerClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithData:soundBankURL:error:"), data, bankURL, unsafe.Pointer(&errorPtr))
@@ -225,6 +239,13 @@ func NewMIDIPlayerWithDataSoundBankURLError(data foundation.NSData, bankURL foun
 		return AVMIDIPlayer{}, objc.ErrInitFailed
 	}
 	return AVMIDIPlayerFromID(rv), nil
+}
+
+// Deprecated: Use [NewAVMIDIPlayerWithDataSoundBankURLError] instead.
+//
+//go:fix inline
+func NewMIDIPlayerWithDataSoundBankURLError(data foundation.NSData, bankURL foundation.NSURL) (AVMIDIPlayer, error) {
+	return NewAVMIDIPlayerWithDataSoundBankURLError(data, bankURL)
 }
 
 // Creates a player to play a MIDI file with the specified soundbank.
@@ -331,20 +352,20 @@ func (m AVMIDIPlayer) SetRate(value float32) {
 // The current playback position, in seconds.
 //
 // See: https://developer.apple.com/documentation/AVFAudio/AVMIDIPlayer/currentPosition
-func (m AVMIDIPlayer) CurrentPosition() foundation.NSTimeInterval {
+func (m AVMIDIPlayer) CurrentPosition() foundation.TimeInterval {
 	rv := objc.Send[foundation.NSTimeInterval](m.ID, objc.Sel("currentPosition"))
-	return foundation.NSTimeInterval(rv)
+	return foundation.TimeInterval(rv)
 }
-func (m AVMIDIPlayer) SetCurrentPosition(value foundation.NSTimeInterval) {
+func (m AVMIDIPlayer) SetCurrentPosition(value foundation.TimeInterval) {
 	objc.Send[struct{}](m.ID, objc.Sel("setCurrentPosition:"), value)
 }
 
 // The duration, in seconds, of the currently loaded file.
 //
 // See: https://developer.apple.com/documentation/AVFAudio/AVMIDIPlayer/duration
-func (m AVMIDIPlayer) Duration() foundation.NSTimeInterval {
+func (m AVMIDIPlayer) Duration() foundation.TimeInterval {
 	rv := objc.Send[foundation.NSTimeInterval](m.ID, objc.Sel("duration"))
-	return foundation.NSTimeInterval(rv)
+	return foundation.TimeInterval(rv)
 }
 
 // PlaySync is a synchronous wrapper around [AVMIDIPlayer.Play].

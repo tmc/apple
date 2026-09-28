@@ -167,6 +167,13 @@ func NewMPSGraphExecutable() MPSGraphExecutable {
 	return rv
 }
 
+// Deprecated: Use [NewMPSGraphExecutable] instead.
+//
+//go:fix inline
+func NewGraphExecutable() MPSGraphExecutable {
+	return NewMPSGraphExecutable()
+}
+
 // Initialize the executable with the Core ML model package at the provided
 // URL.
 //
@@ -177,10 +184,17 @@ func NewMPSGraphExecutable() MPSGraphExecutable {
 // settings to the extent it can.
 //
 // See: https://developer.apple.com/documentation/MetalPerformanceShadersGraph/MPSGraphExecutable/init(coreMLPackageAtURL:descriptor:)
-func NewGraphExecutableWithCoreMLPackageAtURLCompilationDescriptor(coreMLPackageURL foundation.NSURL, compilationDescriptor IMPSGraphCompilationDescriptor) MPSGraphExecutable {
+func NewMPSGraphExecutableWithCoreMLPackageAtURLCompilationDescriptor(coreMLPackageURL foundation.NSURL, compilationDescriptor IMPSGraphCompilationDescriptor) MPSGraphExecutable {
 	instance := getMPSGraphExecutableClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoreMLPackageAtURL:compilationDescriptor:"), coreMLPackageURL, compilationDescriptor)
 	return MPSGraphExecutableFromID(rv)
+}
+
+// Deprecated: Use [NewMPSGraphExecutableWithCoreMLPackageAtURLCompilationDescriptor] instead.
+//
+//go:fix inline
+func NewGraphExecutableWithCoreMLPackageAtURLCompilationDescriptor(coreMLPackageURL foundation.NSURL, compilationDescriptor IMPSGraphCompilationDescriptor) MPSGraphExecutable {
+	return NewMPSGraphExecutableWithCoreMLPackageAtURLCompilationDescriptor(coreMLPackageURL, compilationDescriptor)
 }
 
 // Initialize the executable with the Metal Performance Shaders Graph package
@@ -193,10 +207,17 @@ func NewGraphExecutableWithCoreMLPackageAtURLCompilationDescriptor(coreMLPackage
 // settings to the extent it can.
 //
 // See: https://developer.apple.com/documentation/MetalPerformanceShadersGraph/MPSGraphExecutable/init(package:descriptor:)
-func NewGraphExecutableWithMPSGraphPackageAtURLCompilationDescriptor(mpsgraphPackageURL foundation.NSURL, compilationDescriptor IMPSGraphCompilationDescriptor) MPSGraphExecutable {
+func NewMPSGraphExecutableWithMPSGraphPackageAtURLCompilationDescriptor(mpsgraphPackageURL foundation.NSURL, compilationDescriptor IMPSGraphCompilationDescriptor) MPSGraphExecutable {
 	instance := getMPSGraphExecutableClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithMPSGraphPackageAtURL:compilationDescriptor:"), mpsgraphPackageURL, compilationDescriptor)
 	return MPSGraphExecutableFromID(rv)
+}
+
+// Deprecated: Use [NewMPSGraphExecutableWithMPSGraphPackageAtURLCompilationDescriptor] instead.
+//
+//go:fix inline
+func NewGraphExecutableWithMPSGraphPackageAtURLCompilationDescriptor(mpsgraphPackageURL foundation.NSURL, compilationDescriptor IMPSGraphCompilationDescriptor) MPSGraphExecutable {
+	return NewMPSGraphExecutableWithMPSGraphPackageAtURLCompilationDescriptor(mpsgraphPackageURL, compilationDescriptor)
 }
 
 // Initialize the executable with the Core ML model package at the provided

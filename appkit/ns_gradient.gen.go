@@ -4,6 +4,7 @@ package appkit
 
 import (
 	"sync"
+	"unsafe"
 
 	"github.com/tmc/apple/corefoundation"
 	"github.com/tmc/apple/foundation"
@@ -179,7 +180,7 @@ type INSGradient interface {
 	// The number of color stops associated with the gradient.
 	NumberOfColorStops() int
 	// Returns information about the color stop at the specified index in the receiver’s color array.
-	GetColorLocationAtIndex(color INSColor, location *float64, index int)
+	GetColorLocationAtIndex(color *NSColor, location *float64, index int)
 	// Returns the color of the rendered gradient at the specified relative location.
 	InterpolatedColorAtLocation(location float64) INSColor
 
@@ -207,13 +208,27 @@ func NewNSGradient() NSGradient {
 	return rv
 }
 
+// Deprecated: Use [NewNSGradient] instead.
+//
+//go:fix inline
+func NewGradient() NSGradient {
+	return NewNSGradient()
+}
+
 // Creates a gradient from data in an unarchiver.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSGradient/init(coder:)
-func NewGradientWithCoder(coder foundation.INSCoder) NSGradient {
+func NewNSGradientWithCoder(coder foundation.INSCoder) NSGradient {
 	instance := getNSGradientClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSGradientFromID(rv)
+}
+
+// Deprecated: Use [NewNSGradientWithCoder] instead.
+//
+//go:fix inline
+func NewGradientWithCoder(coder foundation.INSCoder) NSGradient {
+	return NewNSGradientWithCoder(coder)
 }
 
 // Initializes a newly allocated gradient object with an array of colors.
@@ -229,10 +244,17 @@ func NewGradientWithCoder(coder foundation.INSCoder) NSGradient {
 // The initialized [NSGradient] object.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSGradient/init(colors:)
-func NewGradientWithColors(colorArray []NSColor) NSGradient {
+func NewNSGradientWithColors(colorArray []NSColor) NSGradient {
 	instance := getNSGradientClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithColors:"), objectivec.IObjectSliceToNSArray(colorArray))
 	return NSGradientFromID(rv)
+}
+
+// Deprecated: Use [NewNSGradientWithColors] instead.
+//
+//go:fix inline
+func NewGradientWithColors(colorArray []NSColor) NSGradient {
+	return NewNSGradientWithColors(colorArray)
 }
 
 // Initializes a newly allocated gradient object with a comma-separated list
@@ -256,10 +278,17 @@ func NewGradientWithColors(colorArray []NSColor) NSGradient {
 // the closest color stop is used to fill the gap.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSGradient/initWithColorsAndLocations:
-func NewGradientWithColorsAndLocations(firstColor INSColor) NSGradient {
+func NewNSGradientWithColorsAndLocations(firstColor INSColor) NSGradient {
 	instance := getNSGradientClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithColorsAndLocations:"), firstColor)
 	return NSGradientFromID(rv)
+}
+
+// Deprecated: Use [NewNSGradientWithColorsAndLocations] instead.
+//
+//go:fix inline
+func NewGradientWithColorsAndLocations(firstColor INSColor) NSGradient {
+	return NewNSGradientWithColorsAndLocations(firstColor)
 }
 
 // Initializes a newly allocated gradient object with the specified colors,
@@ -288,10 +317,17 @@ func NewGradientWithColorsAndLocations(firstColor INSColor) NSGradient {
 // the closest color stop is used to fill the gap.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSGradient/init(colors:atLocations:colorSpace:)
-func NewGradientWithColorsAtLocationsColorSpace(colorArray []NSColor, locations *float64, colorSpace INSColorSpace) NSGradient {
+func NewNSGradientWithColorsAtLocationsColorSpace(colorArray []NSColor, locations *float64, colorSpace INSColorSpace) NSGradient {
 	instance := getNSGradientClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithColors:atLocations:colorSpace:"), objectivec.IObjectSliceToNSArray(colorArray), locations, colorSpace)
 	return NSGradientFromID(rv)
+}
+
+// Deprecated: Use [NewNSGradientWithColorsAtLocationsColorSpace] instead.
+//
+//go:fix inline
+func NewGradientWithColorsAtLocationsColorSpace(colorArray []NSColor, locations *float64, colorSpace INSColorSpace) NSGradient {
+	return NewNSGradientWithColorsAtLocationsColorSpace(colorArray, locations, colorSpace)
 }
 
 // Initializes a newly allocated gradient object with two colors.
@@ -307,10 +343,17 @@ func NewGradientWithColorsAtLocationsColorSpace(colorArray []NSColor, locations 
 // The initialized [NSGradient] object.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSGradient/init(starting:ending:)
-func NewGradientWithStartingColorEndingColor(startingColor INSColor, endingColor INSColor) NSGradient {
+func NewNSGradientWithStartingColorEndingColor(startingColor INSColor, endingColor INSColor) NSGradient {
 	instance := getNSGradientClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithStartingColor:endingColor:"), startingColor, endingColor)
 	return NSGradientFromID(rv)
+}
+
+// Deprecated: Use [NewNSGradientWithStartingColorEndingColor] instead.
+//
+//go:fix inline
+func NewGradientWithStartingColorEndingColor(startingColor INSColor, endingColor INSColor) NSGradient {
+	return NewNSGradientWithStartingColorEndingColor(startingColor, endingColor)
 }
 
 // Initializes a newly allocated gradient object with two colors.
@@ -593,8 +636,8 @@ func (g NSGradient) DrawInBezierPathRelativeCenterPosition(path INSBezierPath, r
 // the locations can vary depending on how the receiver was created.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSGradient/getColor(_:location:at:)
-func (g NSGradient) GetColorLocationAtIndex(color INSColor, location *float64, index int) {
-	objc.Send[objc.ID](g.ID, objc.Sel("getColor:location:atIndex:"), color, location, index)
+func (g NSGradient) GetColorLocationAtIndex(color *NSColor, location *float64, index int) {
+	objc.Send[objc.ID](g.ID, objc.Sel("getColor:location:atIndex:"), unsafe.Pointer(color), location, index)
 }
 
 // Returns the color of the rendered gradient at the specified relative

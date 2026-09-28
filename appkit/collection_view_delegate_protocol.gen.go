@@ -4,6 +4,7 @@ package appkit
 
 import (
 	"fmt"
+	"unsafe"
 
 	"github.com/tmc/apple/corefoundation"
 	"github.com/tmc/apple/foundation"
@@ -391,9 +392,10 @@ func (o NSCollectionViewDelegateObject) CollectionViewCanDragItemsAtIndexPathsWi
 //
 // # Discussion
 //
-// You must implement this method or the [collectionView(_:writeItemsAt:to:)]
-// method to support drag operations. The collection view calls this method in
-// preference over the [collectionView(_:writeItemsAt:to:)] method if both are
+// You must implement this method or the
+// [CollectionViewWriteItemsAtIndexesToPasteboard] method to support drag
+// operations. The collection view calls this method in preference over the
+// [CollectionViewWriteItemsAtIndexesToPasteboard] method if both are
 // implemented. If your app supports multi-image drag and drop, you must
 // implement this method.
 //
@@ -415,11 +417,86 @@ func (o NSCollectionViewDelegateObject) CollectionViewCanDragItemsAtIndexPathsWi
 // [NSCollectionView].
 //
 // See: https://developer.apple.com/documentation/AppKit/NSCollectionViewDelegate/collectionView(_:pasteboardWriterForItemAt:)-5eyyl
-//
-// [collectionView(_:writeItemsAt:to:)]: https://developer.apple.com/documentation/AppKit/NSCollectionViewDelegate/collectionView(_:writeItemsAt:to:)-23ozm
 func (o NSCollectionViewDelegateObject) CollectionViewPasteboardWriterForItemAtIndexPath(collectionView INSCollectionView, indexPath foundation.NSIndexPath) NSPasteboardWriting {
 	rv := objc.Send[objc.ID](o.ID, objc.Sel("collectionView:pasteboardWriterForItemAtIndexPath:"), collectionView, indexPath)
 	return NSPasteboardWritingObjectFromID(rv)
+}
+
+// Places the data for the drag operation on the pasteboard.
+//
+// collectionView: The collection view making the request.
+//
+// indexPaths: The index paths of the items being dragged.
+//
+// pasteboard: The pasteboard on which to place the drag data.
+//
+// # Return Value
+//
+// true if the drag operation can continue or false if you want to refuse the
+// drag.
+//
+// # Discussion
+//
+// You must implement this method or the
+// [CollectionViewPasteboardWriterForItemAtIndex] method to support drag
+// operations. The collection view calls the
+// [CollectionViewPasteboardWriterForItemAtIndex] method in preference to this
+// one if both are implemented. If your app supports multi-image drag and
+// drop, you must implement the [CollectionViewPasteboardWriterForItemAtIndex]
+// method.
+//
+// The collection view calls this method after it has determined that a drag
+// should begin but before the drag operation has started. Your implementation
+// of this method should do the following:
+//
+// - Declare the pasteboard types you support using the
+// [NSPasteboard.DeclareTypesOwner] method of the provided `pasteboard`
+// object. - Write data to the pasteboard for each type you declare. - Return
+// true from this method.
+//
+// See: https://developer.apple.com/documentation/AppKit/NSCollectionViewDelegate/collectionView(_:writeItemsAt:to:)-23ozm
+func (o NSCollectionViewDelegateObject) CollectionViewWriteItemsAtIndexPathsToPasteboard(collectionView INSCollectionView, indexPaths foundation.INSSet, pasteboard INSPasteboard) bool {
+	rv := objc.Send[bool](o.ID, objc.Sel("collectionView:writeItemsAtIndexPaths:toPasteboard:"), collectionView, indexPaths, pasteboard)
+	return rv
+}
+
+// Returns the names of the promised files that you created for a drag
+// operation.
+//
+// collectionView: The collection view asking you to provide the list of filenames.
+//
+// dropURL: The URL at which to create the promised files.
+//
+// indexPaths: The index paths of the dragged items.
+//
+// # Return Value
+//
+// An array of strings containing the filenames you created, or intend to
+// create, at the specified URL.
+//
+// # Discussion
+//
+// At the start of a drag operation, your app must provide the data that
+// constitutes the items being dragged. If you specify a file promise, instead
+// of the data itself, use this method to specify the names of the files you
+// promised. If the files already exist, move them to the directory specified
+// by the `dropURL` parameter. If you must create the files first, use this
+// method to specify the names of the files you intend to provide and begin
+// creating those files asynchronously on a background thread.
+//
+// The filenames you return are made available from the
+// [NamesOfPromisedFilesDroppedAtDestination] method of the [NSDraggingInfo]
+// object passed around during the drag operation.
+//
+// For more information about how to use file promises when dragging content,
+// see [Drag and Drop Programming Topics].
+//
+// See: https://developer.apple.com/documentation/AppKit/NSCollectionViewDelegate/collectionView(_:namesOfPromisedFilesDroppedAtDestination:forDraggedItemsAt:)-6yag4
+//
+// [Drag and Drop Programming Topics]: https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/DragandDrop/DragandDrop.html#//apple_ref/doc/uid/10000069i
+func (o NSCollectionViewDelegateObject) CollectionViewNamesOfPromisedFilesDroppedAtDestinationForDraggedItemsAtIndexPaths(collectionView INSCollectionView, dropURL foundation.NSURL, indexPaths foundation.INSSet) []string {
+	rv := objc.Send[[]objc.ID](o.ID, objc.Sel("collectionView:namesOfPromisedFilesDroppedAtDestination:forDraggedItemsAtIndexPaths:"), collectionView, dropURL, indexPaths)
+	return objc.ConvertSliceToStrings(rv)
 }
 
 // Creates and returns a drag image to represent the specified items during a
@@ -568,8 +645,8 @@ func (o NSCollectionViewDelegateObject) CollectionViewUpdateDraggingItemsForDrag
 // it sets the parameter to [NSCollectionViewDropBefore].
 //
 // See: https://developer.apple.com/documentation/AppKit/NSCollectionViewDelegate/collectionView(_:validateDrop:proposedIndexPath:dropOperation:)
-func (o NSCollectionViewDelegateObject) CollectionViewValidateDropProposedIndexPathDropOperation(collectionView INSCollectionView, draggingInfo NSDraggingInfo, proposedDropIndexPath foundation.NSIndexPath, proposedDropOperation NSCollectionViewDropOperation) NSDragOperation {
-	rv := objc.Send[NSDragOperation](o.ID, objc.Sel("collectionView:validateDrop:proposedIndexPath:dropOperation:"), collectionView, draggingInfo, proposedDropIndexPath, proposedDropOperation)
+func (o NSCollectionViewDelegateObject) CollectionViewValidateDropProposedIndexPathDropOperation(collectionView INSCollectionView, draggingInfo NSDraggingInfo, proposedDropIndexPath *foundation.NSIndexPath, proposedDropOperation *NSCollectionViewDropOperation) NSDragOperation {
+	rv := objc.Send[NSDragOperation](o.ID, objc.Sel("collectionView:validateDrop:proposedIndexPath:dropOperation:"), collectionView, draggingInfo, unsafe.Pointer(proposedDropIndexPath), unsafe.Pointer(proposedDropOperation))
 	return rv
 }
 
@@ -683,6 +760,70 @@ func (o NSCollectionViewDelegateObject) CollectionViewPasteboardWriterForItemAtI
 	return NSPasteboardWritingObjectFromID(rv)
 }
 
+// Invoked after it has been determined that a drag should begin, but before
+// the drag has been started.
+//
+// collectionView: The collection view that send the message.
+//
+// indexes: The indexes of the items to write to the pasteboard.
+//
+// pasteboard: The pasteboard containing the content from the dragged items.
+//
+// # Return Value
+//
+// true to begin the drag, otherwise false.
+//
+// # Discussion
+//
+// To start the drag, you must first declare the pasteboard types that are
+// supported by sending `pasteboard` a [NSPasteboard.DeclareTypesOwner]
+// method. You then place the data for the items at the specified indexes on
+// `pasteboard`, and return true from the method.
+//
+// The drag image and other drag related information will be set up and
+// provided by the view once this call returns true.
+//
+// You need to implement this method for your collection view to be a drag
+// source.
+//
+// See: https://developer.apple.com/documentation/AppKit/NSCollectionViewDelegate/collectionView(_:writeItemsAt:to:)-a1lk
+func (o NSCollectionViewDelegateObject) CollectionViewWriteItemsAtIndexesToPasteboard(collectionView INSCollectionView, indexes foundation.NSIndexSet, pasteboard INSPasteboard) bool {
+	rv := objc.Send[bool](o.ID, objc.Sel("collectionView:writeItemsAtIndexes:toPasteboard:"), collectionView, indexes, pasteboard)
+	return rv
+}
+
+// Invoked to return an array of filenames that the receiver promises to
+// create.
+//
+// collectionView: The collection view that send the message.
+//
+// dropURL: The drop location where the files are created.
+//
+// indexes: The indexes of the dragging items.
+//
+// # Return Value
+//
+// An array of filenames (not full paths) for the created files that the
+// receiver promises to create.
+//
+// # Discussion
+//
+// The delegate can support file promise drags by adding
+// NSFilesPromisePboardType to the pasteboard in
+// [CollectionViewWriteItemsAtIndexesToPasteboard].
+//
+// For more information on file promise dragging, see documentation for the
+// NSDraggingSource protocol and [NamesOfPromisedFilesDroppedAtDestination].
+//
+// You do not need to implement this delegate method for your collection view
+// to be a drag source.
+//
+// See: https://developer.apple.com/documentation/AppKit/NSCollectionViewDelegate/collectionView(_:namesOfPromisedFilesDroppedAtDestination:forDraggedItemsAt:)-wwec
+func (o NSCollectionViewDelegateObject) CollectionViewNamesOfPromisedFilesDroppedAtDestinationForDraggedItemsAtIndexes(collectionView INSCollectionView, dropURL foundation.NSURL, indexes foundation.NSIndexSet) []string {
+	rv := objc.Send[[]objc.ID](o.ID, objc.Sel("collectionView:namesOfPromisedFilesDroppedAtDestination:forDraggedItemsAtIndexes:"), collectionView, dropURL, indexes)
+	return objc.ConvertSliceToStrings(rv)
+}
+
 // Creates and returns a drag image to represent the specified items during a
 // drag.
 //
@@ -774,8 +915,8 @@ func (o NSCollectionViewDelegateObject) CollectionViewDraggingSessionWillBeginAt
 // destination.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSCollectionViewDelegate/collectionView(_:validateDrop:proposedIndex:dropOperation:)
-func (o NSCollectionViewDelegateObject) CollectionViewValidateDropProposedIndexDropOperation(collectionView INSCollectionView, draggingInfo NSDraggingInfo, proposedDropIndex *int, proposedDropOperation NSCollectionViewDropOperation) NSDragOperation {
-	rv := objc.Send[NSDragOperation](o.ID, objc.Sel("collectionView:validateDrop:proposedIndex:dropOperation:"), collectionView, draggingInfo, proposedDropIndex, proposedDropOperation)
+func (o NSCollectionViewDelegateObject) CollectionViewValidateDropProposedIndexDropOperation(collectionView INSCollectionView, draggingInfo NSDraggingInfo, proposedDropIndex *int, proposedDropOperation *NSCollectionViewDropOperation) NSDragOperation {
+	rv := objc.Send[NSDragOperation](o.ID, objc.Sel("collectionView:validateDrop:proposedIndex:dropOperation:"), collectionView, draggingInfo, proposedDropIndex, unsafe.Pointer(proposedDropOperation))
 	return rv
 }
 
@@ -848,19 +989,26 @@ type NSCollectionViewDelegateConfig struct {
 	DidEndDisplayingSupplementaryViewForElementOfKindAtIndexPath func(collectionView NSCollectionView, view NSView, elementKind NSCollectionViewSupplementaryElementKind, indexPath foundation.NSIndexPath)
 	// CanDragItemsAtIndexPathsWithEvent — Returns a Boolean indicating whether a drag operation involving the specified items can begin.
 	CanDragItemsAtIndexPathsWithEvent func(collectionView NSCollectionView, indexPaths foundation.INSSet, event NSEvent) bool
+	// WriteItemsAtIndexPathsToPasteboard — Places the data for the drag operation on the pasteboard.
+	WriteItemsAtIndexPathsToPasteboard func(collectionView NSCollectionView, indexPaths foundation.INSSet, pasteboard NSPasteboard) bool
 	// DraggingImageForItemsAtIndexPathsWithEventOffset — Creates and returns a drag image to represent the specified items during a drag.
 	DraggingImageForItemsAtIndexPathsWithEventOffset func(collectionView NSCollectionView, indexPaths foundation.INSSet, event NSEvent, dragImageOffset foundation.NSPointPointer) NSImage
 	// CanDragItemsAtIndexesWithEvent — Returns a Boolean indicating whether the collection view can begin dragging the specified items.
 	CanDragItemsAtIndexesWithEvent func(collectionView NSCollectionView, indexes foundation.NSIndexSet, event NSEvent) bool
+	// WriteItemsAtIndexesToPasteboard — Invoked after it has been determined that a drag should begin, but before the drag has been started.
+	WriteItemsAtIndexesToPasteboard func(collectionView NSCollectionView, indexes foundation.NSIndexSet, pasteboard NSPasteboard) bool
 	// DraggingImageForItemsAtIndexesWithEventOffset — Creates and returns a drag image to represent the specified items during a drag.
 	DraggingImageForItemsAtIndexesWithEventOffset func(collectionView NSCollectionView, indexes foundation.NSIndexSet, event NSEvent, dragImageOffset foundation.NSPointPointer) NSImage
 }
 
 // NewNSCollectionViewDelegate creates an Objective-C object implementing the [NSCollectionViewDelegate] protocol.
 //
-// Each call registers a unique Objective-C class containing only the methods
-// set in config. This means [NSObject.RespondsToSelector] works correctly
-// for optional delegate methods — only non-nil callbacks are registered.
+// The object implements only the methods set in config, so
+// [NSObject.RespondsToSelector] reports optional delegate methods
+// accurately. Objects with the same set of methods share one Objective-C
+// class, registered on first use, so creating many of them costs no
+// class or callback registration. The caller owns the returned object;
+// config is dropped when it deallocates.
 //
 // The returned [NSCollectionViewDelegateObject] satisfies the [NSCollectionViewDelegate] interface
 // and can be passed directly to SetDelegate and similar methods.
@@ -869,403 +1017,481 @@ type NSCollectionViewDelegateConfig struct {
 //
 // [Apple Documentation]: https://developer.apple.com/documentation/appkit/nscollectionviewdelegate
 func NewNSCollectionViewDelegate(config NSCollectionViewDelegateConfig) NSCollectionViewDelegateObject {
-	n := delegateClassCounter.Add(1)
-	className := fmt.Sprintf("GoNSCollectionViewDelegate_%d", n)
-
-	var methods []objc.MethodDef
-
-	if config.ShouldSelectItemsAtIndexPaths != nil {
-		fn := config.ShouldSelectItemsAtIndexPaths
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("collectionView:shouldSelectItemsAtIndexPaths:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, collectionViewID objc.ID, indexPathsID objc.ID) objc.ID {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("NSCollectionViewDelegate", "collectionView:shouldSelectItemsAtIndexPaths:")
-					}
-				}()
-				collectionView := NSCollectionViewFromID(collectionViewID)
-				indexPaths := foundation.NSSetFromID(indexPathsID)
-				_delegateResult := fn(collectionView, indexPaths).GetID()
-				_delegateDone = true
-				return _delegateResult
-			},
-		})
-	}
-
-	if config.DidSelectItemsAtIndexPaths != nil {
-		fn := config.DidSelectItemsAtIndexPaths
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("collectionView:didSelectItemsAtIndexPaths:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, collectionViewID objc.ID, indexPathsID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("NSCollectionViewDelegate", "collectionView:didSelectItemsAtIndexPaths:")
-					}
-				}()
-				collectionView := NSCollectionViewFromID(collectionViewID)
-				indexPaths := foundation.NSSetFromID(indexPathsID)
-				fn(collectionView, indexPaths)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.ShouldDeselectItemsAtIndexPaths != nil {
-		fn := config.ShouldDeselectItemsAtIndexPaths
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("collectionView:shouldDeselectItemsAtIndexPaths:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, collectionViewID objc.ID, indexPathsID objc.ID) objc.ID {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("NSCollectionViewDelegate", "collectionView:shouldDeselectItemsAtIndexPaths:")
-					}
-				}()
-				collectionView := NSCollectionViewFromID(collectionViewID)
-				indexPaths := foundation.NSSetFromID(indexPathsID)
-				_delegateResult := fn(collectionView, indexPaths).GetID()
-				_delegateDone = true
-				return _delegateResult
-			},
-		})
-	}
-
-	if config.DidDeselectItemsAtIndexPaths != nil {
-		fn := config.DidDeselectItemsAtIndexPaths
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("collectionView:didDeselectItemsAtIndexPaths:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, collectionViewID objc.ID, indexPathsID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("NSCollectionViewDelegate", "collectionView:didDeselectItemsAtIndexPaths:")
-					}
-				}()
-				collectionView := NSCollectionViewFromID(collectionViewID)
-				indexPaths := foundation.NSSetFromID(indexPathsID)
-				fn(collectionView, indexPaths)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.ShouldChangeItemsAtIndexPathsToHighlightState != nil {
-		fn := config.ShouldChangeItemsAtIndexPathsToHighlightState
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("collectionView:shouldChangeItemsAtIndexPaths:toHighlightState:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, collectionViewID objc.ID, indexPathsID objc.ID, highlightState NSCollectionViewItemHighlightState) objc.ID {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("NSCollectionViewDelegate", "collectionView:shouldChangeItemsAtIndexPaths:toHighlightState:")
-					}
-				}()
-				collectionView := NSCollectionViewFromID(collectionViewID)
-				indexPaths := foundation.NSSetFromID(indexPathsID)
-				_delegateResult := fn(collectionView, indexPaths, highlightState).GetID()
-				_delegateDone = true
-				return _delegateResult
-			},
-		})
-	}
-
-	if config.DidChangeItemsAtIndexPathsToHighlightState != nil {
-		fn := config.DidChangeItemsAtIndexPathsToHighlightState
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("collectionView:didChangeItemsAtIndexPaths:toHighlightState:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, collectionViewID objc.ID, indexPathsID objc.ID, highlightState NSCollectionViewItemHighlightState) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("NSCollectionViewDelegate", "collectionView:didChangeItemsAtIndexPaths:toHighlightState:")
-					}
-				}()
-				collectionView := NSCollectionViewFromID(collectionViewID)
-				indexPaths := foundation.NSSetFromID(indexPathsID)
-				fn(collectionView, indexPaths, highlightState)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.WillDisplayItemForRepresentedObjectAtIndexPath != nil {
-		fn := config.WillDisplayItemForRepresentedObjectAtIndexPath
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("collectionView:willDisplayItem:forRepresentedObjectAtIndexPath:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, collectionViewID objc.ID, itemID objc.ID, indexPathID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("NSCollectionViewDelegate", "collectionView:willDisplayItem:forRepresentedObjectAtIndexPath:")
-					}
-				}()
-				collectionView := NSCollectionViewFromID(collectionViewID)
-				item := NSCollectionViewItemFromID(itemID)
-				indexPath := foundation.NSIndexPathFromID(indexPathID)
-				fn(collectionView, item, indexPath)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.DidEndDisplayingItemForRepresentedObjectAtIndexPath != nil {
-		fn := config.DidEndDisplayingItemForRepresentedObjectAtIndexPath
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("collectionView:didEndDisplayingItem:forRepresentedObjectAtIndexPath:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, collectionViewID objc.ID, itemID objc.ID, indexPathID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("NSCollectionViewDelegate", "collectionView:didEndDisplayingItem:forRepresentedObjectAtIndexPath:")
-					}
-				}()
-				collectionView := NSCollectionViewFromID(collectionViewID)
-				item := NSCollectionViewItemFromID(itemID)
-				indexPath := foundation.NSIndexPathFromID(indexPathID)
-				fn(collectionView, item, indexPath)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.WillDisplaySupplementaryViewForElementKindAtIndexPath != nil {
-		fn := config.WillDisplaySupplementaryViewForElementKindAtIndexPath
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("collectionView:willDisplaySupplementaryView:forElementKind:atIndexPath:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, collectionViewID objc.ID, viewID objc.ID, elementKindID objc.ID, indexPathID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("NSCollectionViewDelegate", "collectionView:willDisplaySupplementaryView:forElementKind:atIndexPath:")
-					}
-				}()
-				collectionView := NSCollectionViewFromID(collectionViewID)
-				view := NSViewFromID(viewID)
-				elementKind := NSCollectionViewSupplementaryElementKind(objc.GoString(objc.Send[*byte](elementKindID, objc.Sel("UTF8String"))))
-				indexPath := foundation.NSIndexPathFromID(indexPathID)
-				fn(collectionView, view, elementKind, indexPath)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.DidEndDisplayingSupplementaryViewForElementOfKindAtIndexPath != nil {
-		fn := config.DidEndDisplayingSupplementaryViewForElementOfKindAtIndexPath
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("collectionView:didEndDisplayingSupplementaryView:forElementOfKind:atIndexPath:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, collectionViewID objc.ID, viewID objc.ID, elementKindID objc.ID, indexPathID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("NSCollectionViewDelegate", "collectionView:didEndDisplayingSupplementaryView:forElementOfKind:atIndexPath:")
-					}
-				}()
-				collectionView := NSCollectionViewFromID(collectionViewID)
-				view := NSViewFromID(viewID)
-				elementKind := NSCollectionViewSupplementaryElementKind(objc.GoString(objc.Send[*byte](elementKindID, objc.Sel("UTF8String"))))
-				indexPath := foundation.NSIndexPathFromID(indexPathID)
-				fn(collectionView, view, elementKind, indexPath)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.TransitionLayoutForOldLayoutNewLayout != nil {
-		fn := config.TransitionLayoutForOldLayoutNewLayout
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("collectionView:transitionLayoutForOldLayout:newLayout:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, collectionViewID objc.ID, fromLayoutID objc.ID, toLayoutID objc.ID) objc.ID {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("NSCollectionViewDelegate", "collectionView:transitionLayoutForOldLayout:newLayout:")
-					}
-				}()
-				collectionView := NSCollectionViewFromID(collectionViewID)
-				fromLayout := NSCollectionViewLayoutFromID(fromLayoutID)
-				toLayout := NSCollectionViewLayoutFromID(toLayoutID)
-				_delegateResult := fn(collectionView, fromLayout, toLayout).GetID()
-				_delegateDone = true
-				return _delegateResult
-			},
-		})
-	}
-
-	if config.CanDragItemsAtIndexPathsWithEvent != nil {
-		fn := config.CanDragItemsAtIndexPathsWithEvent
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("collectionView:canDragItemsAtIndexPaths:withEvent:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, collectionViewID objc.ID, indexPathsID objc.ID, eventID objc.ID) bool {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("NSCollectionViewDelegate", "collectionView:canDragItemsAtIndexPaths:withEvent:")
-					}
-				}()
-				collectionView := NSCollectionViewFromID(collectionViewID)
-				indexPaths := foundation.NSSetFromID(indexPathsID)
-				event := NSEventFromID(eventID)
-				_delegateResult := fn(collectionView, indexPaths, event)
-				_delegateDone = true
-				return _delegateResult
-			},
-		})
-	}
-
-	if config.DraggingImageForItemsAtIndexPathsWithEventOffset != nil {
-		fn := config.DraggingImageForItemsAtIndexPathsWithEventOffset
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("collectionView:draggingImageForItemsAtIndexPaths:withEvent:offset:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, collectionViewID objc.ID, indexPathsID objc.ID, eventID objc.ID, dragImageOffset foundation.NSPointPointer) objc.ID {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("NSCollectionViewDelegate", "collectionView:draggingImageForItemsAtIndexPaths:withEvent:offset:")
-					}
-				}()
-				collectionView := NSCollectionViewFromID(collectionViewID)
-				indexPaths := foundation.NSSetFromID(indexPathsID)
-				event := NSEventFromID(eventID)
-				_delegateResult := fn(collectionView, indexPaths, event, dragImageOffset).GetID()
-				_delegateDone = true
-				return _delegateResult
-			},
-		})
-	}
-
-	if config.CanDragItemsAtIndexesWithEvent != nil {
-		fn := config.CanDragItemsAtIndexesWithEvent
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("collectionView:canDragItemsAtIndexes:withEvent:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, collectionViewID objc.ID, indexesID objc.ID, eventID objc.ID) bool {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("NSCollectionViewDelegate", "collectionView:canDragItemsAtIndexes:withEvent:")
-					}
-				}()
-				collectionView := NSCollectionViewFromID(collectionViewID)
-				indexes := foundation.NSIndexSetFromID(indexesID)
-				event := NSEventFromID(eventID)
-				_delegateResult := fn(collectionView, indexes, event)
-				_delegateDone = true
-				return _delegateResult
-			},
-		})
-	}
-
-	if config.DraggingImageForItemsAtIndexesWithEventOffset != nil {
-		fn := config.DraggingImageForItemsAtIndexesWithEventOffset
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("collectionView:draggingImageForItemsAtIndexes:withEvent:offset:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, collectionViewID objc.ID, indexesID objc.ID, eventID objc.ID, dragImageOffset foundation.NSPointPointer) objc.ID {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("NSCollectionViewDelegate", "collectionView:draggingImageForItemsAtIndexes:withEvent:offset:")
-					}
-				}()
-				collectionView := NSCollectionViewFromID(collectionViewID)
-				indexes := foundation.NSIndexSetFromID(indexesID)
-				event := NSEventFromID(eventID)
-				_delegateResult := fn(collectionView, indexes, event, dragImageOffset).GetID()
-				_delegateDone = true
-				return _delegateResult
-			},
-		})
-	}
-
-	nsObjectClass := objc.GetClass("NSObject")
-	proto := objc.GetProtocol("NSCollectionViewDelegate")
-
-	var protocols []*objc.Protocol
-	if proto != nil {
-		protocols = append(protocols, proto)
-	}
-
-	cls, err := objc.RegisterClass(className, nsObjectClass, protocols, nil, methods)
+	instance, err := delegateClassNSCollectionViewDelegate.New(&config, []bool{
+		config.ShouldSelectItemsAtIndexPaths != nil,
+		config.DidSelectItemsAtIndexPaths != nil,
+		config.ShouldDeselectItemsAtIndexPaths != nil,
+		config.DidDeselectItemsAtIndexPaths != nil,
+		config.ShouldChangeItemsAtIndexPathsToHighlightState != nil,
+		config.DidChangeItemsAtIndexPathsToHighlightState != nil,
+		config.WillDisplayItemForRepresentedObjectAtIndexPath != nil,
+		config.DidEndDisplayingItemForRepresentedObjectAtIndexPath != nil,
+		config.WillDisplaySupplementaryViewForElementKindAtIndexPath != nil,
+		config.DidEndDisplayingSupplementaryViewForElementOfKindAtIndexPath != nil,
+		config.TransitionLayoutForOldLayoutNewLayout != nil,
+		config.CanDragItemsAtIndexPathsWithEvent != nil,
+		config.WriteItemsAtIndexPathsToPasteboard != nil,
+		config.DraggingImageForItemsAtIndexPathsWithEventOffset != nil,
+		config.CanDragItemsAtIndexesWithEvent != nil,
+		config.WriteItemsAtIndexesToPasteboard != nil,
+		config.DraggingImageForItemsAtIndexesWithEventOffset != nil,
+	})
 	if err != nil {
-		panic(fmt.Sprintf("NewNSCollectionViewDelegate: RegisterClass %s: %v", className, err))
+		panic(fmt.Sprintf("NewNSCollectionViewDelegate: %v", err))
 	}
-
-	instance := objc.ID(cls).Send(objc.RegisterName("alloc")).Send(objc.RegisterName("init"))
 	return NSCollectionViewDelegateObjectFromID(instance)
 }
+
+// delegateClassNSCollectionViewDelegate holds the Objective-C classes behind
+// [NewNSCollectionViewDelegate]. Its methods are shared by every object and find the
+// object's [NSCollectionViewDelegateConfig] with [objc.DelegateConfig].
+var delegateClassNSCollectionViewDelegate = objc.NewDelegateClass("NSCollectionViewDelegate",
+	objc.DelegateMethod{
+		Selector: "collectionView:shouldSelectItemsAtIndexPaths:",
+		Fn: func(self objc.ID, _cmd objc.SEL, collectionViewID objc.ID, indexPathsID objc.ID) (_delegateResult objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*NSCollectionViewDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.ShouldSelectItemsAtIndexPaths == nil {
+				return
+			}
+			fn := _delegateConfig.ShouldSelectItemsAtIndexPaths
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("NSCollectionViewDelegate", "collectionView:shouldSelectItemsAtIndexPaths:")
+				}
+			}()
+			collectionView := NSCollectionViewFromID(collectionViewID)
+			indexPaths := foundation.NSSetFromID(indexPathsID)
+			_delegateResult = fn(collectionView, indexPaths).GetID()
+			_delegateDone = true
+			return _delegateResult
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "collectionView:didSelectItemsAtIndexPaths:",
+		Fn: func(self objc.ID, _cmd objc.SEL, collectionViewID objc.ID, indexPathsID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*NSCollectionViewDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.DidSelectItemsAtIndexPaths == nil {
+				return
+			}
+			fn := _delegateConfig.DidSelectItemsAtIndexPaths
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("NSCollectionViewDelegate", "collectionView:didSelectItemsAtIndexPaths:")
+				}
+			}()
+			collectionView := NSCollectionViewFromID(collectionViewID)
+			indexPaths := foundation.NSSetFromID(indexPathsID)
+			fn(collectionView, indexPaths)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "collectionView:shouldDeselectItemsAtIndexPaths:",
+		Fn: func(self objc.ID, _cmd objc.SEL, collectionViewID objc.ID, indexPathsID objc.ID) (_delegateResult objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*NSCollectionViewDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.ShouldDeselectItemsAtIndexPaths == nil {
+				return
+			}
+			fn := _delegateConfig.ShouldDeselectItemsAtIndexPaths
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("NSCollectionViewDelegate", "collectionView:shouldDeselectItemsAtIndexPaths:")
+				}
+			}()
+			collectionView := NSCollectionViewFromID(collectionViewID)
+			indexPaths := foundation.NSSetFromID(indexPathsID)
+			_delegateResult = fn(collectionView, indexPaths).GetID()
+			_delegateDone = true
+			return _delegateResult
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "collectionView:didDeselectItemsAtIndexPaths:",
+		Fn: func(self objc.ID, _cmd objc.SEL, collectionViewID objc.ID, indexPathsID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*NSCollectionViewDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.DidDeselectItemsAtIndexPaths == nil {
+				return
+			}
+			fn := _delegateConfig.DidDeselectItemsAtIndexPaths
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("NSCollectionViewDelegate", "collectionView:didDeselectItemsAtIndexPaths:")
+				}
+			}()
+			collectionView := NSCollectionViewFromID(collectionViewID)
+			indexPaths := foundation.NSSetFromID(indexPathsID)
+			fn(collectionView, indexPaths)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "collectionView:shouldChangeItemsAtIndexPaths:toHighlightState:",
+		Fn: func(self objc.ID, _cmd objc.SEL, collectionViewID objc.ID, indexPathsID objc.ID, highlightState NSCollectionViewItemHighlightState) (_delegateResult objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*NSCollectionViewDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.ShouldChangeItemsAtIndexPathsToHighlightState == nil {
+				return
+			}
+			fn := _delegateConfig.ShouldChangeItemsAtIndexPathsToHighlightState
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("NSCollectionViewDelegate", "collectionView:shouldChangeItemsAtIndexPaths:toHighlightState:")
+				}
+			}()
+			collectionView := NSCollectionViewFromID(collectionViewID)
+			indexPaths := foundation.NSSetFromID(indexPathsID)
+			_delegateResult = fn(collectionView, indexPaths, highlightState).GetID()
+			_delegateDone = true
+			return _delegateResult
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "collectionView:didChangeItemsAtIndexPaths:toHighlightState:",
+		Fn: func(self objc.ID, _cmd objc.SEL, collectionViewID objc.ID, indexPathsID objc.ID, highlightState NSCollectionViewItemHighlightState) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*NSCollectionViewDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.DidChangeItemsAtIndexPathsToHighlightState == nil {
+				return
+			}
+			fn := _delegateConfig.DidChangeItemsAtIndexPathsToHighlightState
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("NSCollectionViewDelegate", "collectionView:didChangeItemsAtIndexPaths:toHighlightState:")
+				}
+			}()
+			collectionView := NSCollectionViewFromID(collectionViewID)
+			indexPaths := foundation.NSSetFromID(indexPathsID)
+			fn(collectionView, indexPaths, highlightState)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "collectionView:willDisplayItem:forRepresentedObjectAtIndexPath:",
+		Fn: func(self objc.ID, _cmd objc.SEL, collectionViewID objc.ID, itemID objc.ID, indexPathID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*NSCollectionViewDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.WillDisplayItemForRepresentedObjectAtIndexPath == nil {
+				return
+			}
+			fn := _delegateConfig.WillDisplayItemForRepresentedObjectAtIndexPath
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("NSCollectionViewDelegate", "collectionView:willDisplayItem:forRepresentedObjectAtIndexPath:")
+				}
+			}()
+			collectionView := NSCollectionViewFromID(collectionViewID)
+			item := NSCollectionViewItemFromID(itemID)
+			indexPath := foundation.NSIndexPathFromID(indexPathID)
+			fn(collectionView, item, indexPath)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "collectionView:didEndDisplayingItem:forRepresentedObjectAtIndexPath:",
+		Fn: func(self objc.ID, _cmd objc.SEL, collectionViewID objc.ID, itemID objc.ID, indexPathID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*NSCollectionViewDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.DidEndDisplayingItemForRepresentedObjectAtIndexPath == nil {
+				return
+			}
+			fn := _delegateConfig.DidEndDisplayingItemForRepresentedObjectAtIndexPath
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("NSCollectionViewDelegate", "collectionView:didEndDisplayingItem:forRepresentedObjectAtIndexPath:")
+				}
+			}()
+			collectionView := NSCollectionViewFromID(collectionViewID)
+			item := NSCollectionViewItemFromID(itemID)
+			indexPath := foundation.NSIndexPathFromID(indexPathID)
+			fn(collectionView, item, indexPath)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "collectionView:willDisplaySupplementaryView:forElementKind:atIndexPath:",
+		Fn: func(self objc.ID, _cmd objc.SEL, collectionViewID objc.ID, viewID objc.ID, elementKindID objc.ID, indexPathID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*NSCollectionViewDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.WillDisplaySupplementaryViewForElementKindAtIndexPath == nil {
+				return
+			}
+			fn := _delegateConfig.WillDisplaySupplementaryViewForElementKindAtIndexPath
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("NSCollectionViewDelegate", "collectionView:willDisplaySupplementaryView:forElementKind:atIndexPath:")
+				}
+			}()
+			collectionView := NSCollectionViewFromID(collectionViewID)
+			view := NSViewFromID(viewID)
+			elementKind := NSCollectionViewSupplementaryElementKind(objc.GoString(objc.Send[*byte](elementKindID, objc.Sel("UTF8String"))))
+			indexPath := foundation.NSIndexPathFromID(indexPathID)
+			fn(collectionView, view, elementKind, indexPath)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "collectionView:didEndDisplayingSupplementaryView:forElementOfKind:atIndexPath:",
+		Fn: func(self objc.ID, _cmd objc.SEL, collectionViewID objc.ID, viewID objc.ID, elementKindID objc.ID, indexPathID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*NSCollectionViewDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.DidEndDisplayingSupplementaryViewForElementOfKindAtIndexPath == nil {
+				return
+			}
+			fn := _delegateConfig.DidEndDisplayingSupplementaryViewForElementOfKindAtIndexPath
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("NSCollectionViewDelegate", "collectionView:didEndDisplayingSupplementaryView:forElementOfKind:atIndexPath:")
+				}
+			}()
+			collectionView := NSCollectionViewFromID(collectionViewID)
+			view := NSViewFromID(viewID)
+			elementKind := NSCollectionViewSupplementaryElementKind(objc.GoString(objc.Send[*byte](elementKindID, objc.Sel("UTF8String"))))
+			indexPath := foundation.NSIndexPathFromID(indexPathID)
+			fn(collectionView, view, elementKind, indexPath)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "collectionView:transitionLayoutForOldLayout:newLayout:",
+		Fn: func(self objc.ID, _cmd objc.SEL, collectionViewID objc.ID, fromLayoutID objc.ID, toLayoutID objc.ID) (_delegateResult objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*NSCollectionViewDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.TransitionLayoutForOldLayoutNewLayout == nil {
+				return
+			}
+			fn := _delegateConfig.TransitionLayoutForOldLayoutNewLayout
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("NSCollectionViewDelegate", "collectionView:transitionLayoutForOldLayout:newLayout:")
+				}
+			}()
+			collectionView := NSCollectionViewFromID(collectionViewID)
+			fromLayout := NSCollectionViewLayoutFromID(fromLayoutID)
+			toLayout := NSCollectionViewLayoutFromID(toLayoutID)
+			_delegateResult = fn(collectionView, fromLayout, toLayout).GetID()
+			_delegateDone = true
+			return _delegateResult
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "collectionView:canDragItemsAtIndexPaths:withEvent:",
+		Fn: func(self objc.ID, _cmd objc.SEL, collectionViewID objc.ID, indexPathsID objc.ID, eventID objc.ID) (_delegateResult bool) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*NSCollectionViewDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.CanDragItemsAtIndexPathsWithEvent == nil {
+				return
+			}
+			fn := _delegateConfig.CanDragItemsAtIndexPathsWithEvent
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("NSCollectionViewDelegate", "collectionView:canDragItemsAtIndexPaths:withEvent:")
+				}
+			}()
+			collectionView := NSCollectionViewFromID(collectionViewID)
+			indexPaths := foundation.NSSetFromID(indexPathsID)
+			event := NSEventFromID(eventID)
+			_delegateResult = fn(collectionView, indexPaths, event)
+			_delegateDone = true
+			return _delegateResult
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "collectionView:writeItemsAtIndexPaths:toPasteboard:",
+		Fn: func(self objc.ID, _cmd objc.SEL, collectionViewID objc.ID, indexPathsID objc.ID, pasteboardID objc.ID) (_delegateResult bool) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*NSCollectionViewDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.WriteItemsAtIndexPathsToPasteboard == nil {
+				return
+			}
+			fn := _delegateConfig.WriteItemsAtIndexPathsToPasteboard
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("NSCollectionViewDelegate", "collectionView:writeItemsAtIndexPaths:toPasteboard:")
+				}
+			}()
+			collectionView := NSCollectionViewFromID(collectionViewID)
+			indexPaths := foundation.NSSetFromID(indexPathsID)
+			pasteboard := NSPasteboardFromID(pasteboardID)
+			_delegateResult = fn(collectionView, indexPaths, pasteboard)
+			_delegateDone = true
+			return _delegateResult
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "collectionView:draggingImageForItemsAtIndexPaths:withEvent:offset:",
+		Fn: func(self objc.ID, _cmd objc.SEL, collectionViewID objc.ID, indexPathsID objc.ID, eventID objc.ID, dragImageOffset foundation.NSPointPointer) (_delegateResult objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*NSCollectionViewDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.DraggingImageForItemsAtIndexPathsWithEventOffset == nil {
+				return
+			}
+			fn := _delegateConfig.DraggingImageForItemsAtIndexPathsWithEventOffset
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("NSCollectionViewDelegate", "collectionView:draggingImageForItemsAtIndexPaths:withEvent:offset:")
+				}
+			}()
+			collectionView := NSCollectionViewFromID(collectionViewID)
+			indexPaths := foundation.NSSetFromID(indexPathsID)
+			event := NSEventFromID(eventID)
+			_delegateResult = fn(collectionView, indexPaths, event, dragImageOffset).GetID()
+			_delegateDone = true
+			return _delegateResult
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "collectionView:canDragItemsAtIndexes:withEvent:",
+		Fn: func(self objc.ID, _cmd objc.SEL, collectionViewID objc.ID, indexesID objc.ID, eventID objc.ID) (_delegateResult bool) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*NSCollectionViewDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.CanDragItemsAtIndexesWithEvent == nil {
+				return
+			}
+			fn := _delegateConfig.CanDragItemsAtIndexesWithEvent
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("NSCollectionViewDelegate", "collectionView:canDragItemsAtIndexes:withEvent:")
+				}
+			}()
+			collectionView := NSCollectionViewFromID(collectionViewID)
+			indexes := foundation.NSIndexSetFromID(indexesID)
+			event := NSEventFromID(eventID)
+			_delegateResult = fn(collectionView, indexes, event)
+			_delegateDone = true
+			return _delegateResult
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "collectionView:writeItemsAtIndexes:toPasteboard:",
+		Fn: func(self objc.ID, _cmd objc.SEL, collectionViewID objc.ID, indexesID objc.ID, pasteboardID objc.ID) (_delegateResult bool) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*NSCollectionViewDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.WriteItemsAtIndexesToPasteboard == nil {
+				return
+			}
+			fn := _delegateConfig.WriteItemsAtIndexesToPasteboard
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("NSCollectionViewDelegate", "collectionView:writeItemsAtIndexes:toPasteboard:")
+				}
+			}()
+			collectionView := NSCollectionViewFromID(collectionViewID)
+			indexes := foundation.NSIndexSetFromID(indexesID)
+			pasteboard := NSPasteboardFromID(pasteboardID)
+			_delegateResult = fn(collectionView, indexes, pasteboard)
+			_delegateDone = true
+			return _delegateResult
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "collectionView:draggingImageForItemsAtIndexes:withEvent:offset:",
+		Fn: func(self objc.ID, _cmd objc.SEL, collectionViewID objc.ID, indexesID objc.ID, eventID objc.ID, dragImageOffset foundation.NSPointPointer) (_delegateResult objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*NSCollectionViewDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.DraggingImageForItemsAtIndexesWithEventOffset == nil {
+				return
+			}
+			fn := _delegateConfig.DraggingImageForItemsAtIndexesWithEventOffset
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("NSCollectionViewDelegate", "collectionView:draggingImageForItemsAtIndexes:withEvent:offset:")
+				}
+			}()
+			collectionView := NSCollectionViewFromID(collectionViewID)
+			indexes := foundation.NSIndexSetFromID(indexesID)
+			event := NSEventFromID(eventID)
+			_delegateResult = fn(collectionView, indexes, event, dragImageOffset).GetID()
+			_delegateDone = true
+			return _delegateResult
+		},
+	},
+)

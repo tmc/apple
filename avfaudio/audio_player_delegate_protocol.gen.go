@@ -126,9 +126,12 @@ type AVAudioPlayerDelegateConfig struct {
 
 // NewAVAudioPlayerDelegate creates an Objective-C object implementing the [AVAudioPlayerDelegate] protocol.
 //
-// Each call registers a unique Objective-C class containing only the methods
-// set in config. This means [NSObject.RespondsToSelector] works correctly
-// for optional delegate methods — only non-nil callbacks are registered.
+// The object implements only the methods set in config, so
+// [NSObject.RespondsToSelector] reports optional delegate methods
+// accurately. Objects with the same set of methods share one Objective-C
+// class, registered on first use, so creating many of them costs no
+// class or callback registration. The caller owns the returned object;
+// config is dropped when it deallocates.
 //
 // The returned [AVAudioPlayerDelegateObject] satisfies the [AVAudioPlayerDelegate] interface
 // and can be passed directly to SetDelegate and similar methods.
@@ -137,71 +140,67 @@ type AVAudioPlayerDelegateConfig struct {
 //
 // [Apple Documentation]: https://developer.apple.com/documentation/avfaudio/avaudioplayerdelegate
 func NewAVAudioPlayerDelegate(config AVAudioPlayerDelegateConfig) AVAudioPlayerDelegateObject {
-	n := delegateClassCounter.Add(1)
-	className := fmt.Sprintf("GoAVAudioPlayerDelegate_%d", n)
-
-	var methods []objc.MethodDef
-
-	if config.AudioPlayerDidFinishPlayingSuccessfully != nil {
-		fn := config.AudioPlayerDidFinishPlayingSuccessfully
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("audioPlayerDidFinishPlaying:successfully:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, playerID objc.ID, flag bool) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("AVAudioPlayerDelegate", "audioPlayerDidFinishPlaying:successfully:")
-					}
-				}()
-				player := AVAudioPlayerFromID(playerID)
-				fn(player, flag)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.AudioPlayerDecodeErrorDidOccurError != nil {
-		fn := config.AudioPlayerDecodeErrorDidOccurError
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("audioPlayerDecodeErrorDidOccur:error:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, playerID objc.ID, error_ID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("AVAudioPlayerDelegate", "audioPlayerDecodeErrorDidOccur:error:")
-					}
-				}()
-				player := AVAudioPlayerFromID(playerID)
-				error_ := foundation.NSErrorFromID(error_ID)
-				fn(player, error_)
-				_delegateDone = true
-			},
-		})
-	}
-
-	nsObjectClass := objc.GetClass("NSObject")
-	proto := objc.GetProtocol("AVAudioPlayerDelegate")
-
-	var protocols []*objc.Protocol
-	if proto != nil {
-		protocols = append(protocols, proto)
-	}
-
-	cls, err := objc.RegisterClass(className, nsObjectClass, protocols, nil, methods)
+	instance, err := delegateClassAVAudioPlayerDelegate.New(&config, []bool{
+		config.AudioPlayerDidFinishPlayingSuccessfully != nil,
+		config.AudioPlayerDecodeErrorDidOccurError != nil,
+	})
 	if err != nil {
-		panic(fmt.Sprintf("NewAVAudioPlayerDelegate: RegisterClass %s: %v", className, err))
+		panic(fmt.Sprintf("NewAVAudioPlayerDelegate: %v", err))
 	}
-
-	instance := objc.ID(cls).Send(objc.RegisterName("alloc")).Send(objc.RegisterName("init"))
 	return AVAudioPlayerDelegateObjectFromID(instance)
 }
+
+// delegateClassAVAudioPlayerDelegate holds the Objective-C classes behind
+// [NewAVAudioPlayerDelegate]. Its methods are shared by every object and find the
+// object's [AVAudioPlayerDelegateConfig] with [objc.DelegateConfig].
+var delegateClassAVAudioPlayerDelegate = objc.NewDelegateClass("AVAudioPlayerDelegate",
+	objc.DelegateMethod{
+		Selector: "audioPlayerDidFinishPlaying:successfully:",
+		Fn: func(self objc.ID, _cmd objc.SEL, playerID objc.ID, flag bool) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*AVAudioPlayerDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.AudioPlayerDidFinishPlayingSuccessfully == nil {
+				return
+			}
+			fn := _delegateConfig.AudioPlayerDidFinishPlayingSuccessfully
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("AVAudioPlayerDelegate", "audioPlayerDidFinishPlaying:successfully:")
+				}
+			}()
+			player := AVAudioPlayerFromID(playerID)
+			fn(player, flag)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "audioPlayerDecodeErrorDidOccur:error:",
+		Fn: func(self objc.ID, _cmd objc.SEL, playerID objc.ID, error_ID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*AVAudioPlayerDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.AudioPlayerDecodeErrorDidOccurError == nil {
+				return
+			}
+			fn := _delegateConfig.AudioPlayerDecodeErrorDidOccurError
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("AVAudioPlayerDelegate", "audioPlayerDecodeErrorDidOccur:error:")
+				}
+			}()
+			player := AVAudioPlayerFromID(playerID)
+			error_ := foundation.NSErrorFromID(error_ID)
+			fn(player, error_)
+			_delegateDone = true
+		},
+	},
+)

@@ -138,6 +138,13 @@ func NewNSTextListElement() NSTextListElement {
 	return rv
 }
 
+// Deprecated: Use [NewNSTextListElement] instead.
+//
+//go:fix inline
+func NewTextListElement() NSTextListElement {
+	return NewNSTextListElement()
+}
+
 // Creates a new paragraph with the attributed string you provide.
 //
 // attributedString: An [NSAttributedString].
@@ -145,10 +152,17 @@ func NewNSTextListElement() NSTextListElement {
 // See: https://developer.apple.com/documentation/AppKit/NSTextParagraph/init(attributedString:)
 //
 // [NSAttributedString]: https://developer.apple.com/documentation/Foundation/NSAttributedString
-func NewTextListElementWithAttributedString(attributedString foundation.NSAttributedString) NSTextListElement {
+func NewNSTextListElementWithAttributedString(attributedString foundation.NSAttributedString) NSTextListElement {
 	instance := getNSTextListElementClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithAttributedString:"), attributedString)
 	return NSTextListElementFromID(rv)
+}
+
+// Deprecated: Use [NewNSTextListElementWithAttributedString] instead.
+//
+//go:fix inline
+func NewTextListElementWithAttributedString(attributedString foundation.NSAttributedString) NSTextListElement {
+	return NewNSTextListElementWithAttributedString(attributedString)
 }
 
 // Creates a text list element with the list elements and nesting level you
@@ -161,9 +175,16 @@ func NewTextListElementWithAttributedString(attributedString foundation.NSAttrib
 // nestingLevel: An integer value that describes the level of nesting of these elements.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextListElement/init(children:textList:nestingLevel:)
-func NewTextListElementWithChildElementsTextListNestingLevel(children []NSTextListElement, textList INSTextList, nestingLevel int) NSTextListElement {
+func NewNSTextListElementWithChildElementsTextListNestingLevel(children []NSTextListElement, textList INSTextList, nestingLevel int) NSTextListElement {
 	rv := objc.Send[objc.ID](objc.ID(getNSTextListElementClass().class), objc.Sel("textListElementWithChildElements:textList:nestingLevel:"), objectivec.IObjectSliceToNSArray(children), textList, nestingLevel)
 	return NSTextListElementFromID(rv)
+}
+
+// Deprecated: Use [NewNSTextListElementWithChildElementsTextListNestingLevel] instead.
+//
+//go:fix inline
+func NewTextListElementWithChildElementsTextListNestingLevel(children []NSTextListElement, textList INSTextList, nestingLevel int) NSTextListElement {
+	return NewNSTextListElementWithChildElementsTextListNestingLevel(children, textList, nestingLevel)
 }
 
 // Creates a text list element with the list elements, nesting level, and
@@ -183,9 +204,16 @@ func NewTextListElementWithChildElementsTextListNestingLevel(children []NSTextLi
 //
 // [NSAttributedString]: https://developer.apple.com/documentation/Foundation/NSAttributedString
 // [NSAttributedString.Key]: https://developer.apple.com/documentation/Foundation/NSAttributedString/Key
-func NewTextListElementWithContentsMarkerAttributesTextListChildElements(contents foundation.NSAttributedString, markerAttributes foundation.INSDictionary, textList INSTextList, children []NSTextListElement) NSTextListElement {
+func NewNSTextListElementWithContentsMarkerAttributesTextListChildElements(contents foundation.NSAttributedString, markerAttributes foundation.INSDictionary, textList INSTextList, children []NSTextListElement) NSTextListElement {
 	rv := objc.Send[objc.ID](objc.ID(getNSTextListElementClass().class), objc.Sel("textListElementWithContents:markerAttributes:textList:childElements:"), contents, markerAttributes, textList, objectivec.IObjectSliceToNSArray(children))
 	return NSTextListElementFromID(rv)
+}
+
+// Deprecated: Use [NewNSTextListElementWithContentsMarkerAttributesTextListChildElements] instead.
+//
+//go:fix inline
+func NewTextListElementWithContentsMarkerAttributesTextListChildElements(contents foundation.NSAttributedString, markerAttributes foundation.INSDictionary, textList INSTextList, children []NSTextListElement) NSTextListElement {
+	return NewNSTextListElementWithContentsMarkerAttributesTextListChildElements(contents, markerAttributes, textList, children)
 }
 
 // Creates a text list element with the parent, list elements, nesting level,
@@ -207,10 +235,17 @@ func NewTextListElementWithContentsMarkerAttributesTextListChildElements(content
 //
 // [NSAttributedString]: https://developer.apple.com/documentation/Foundation/NSAttributedString
 // [NSAttributedString.Key]: https://developer.apple.com/documentation/Foundation/NSAttributedString/Key
-func NewTextListElementWithParentElementTextListContentsMarkerAttributesChildElements(parent INSTextListElement, textList INSTextList, contents foundation.NSAttributedString, markerAttributes foundation.INSDictionary, children []NSTextListElement) NSTextListElement {
+func NewNSTextListElementWithParentElementTextListContentsMarkerAttributesChildElements(parent INSTextListElement, textList INSTextList, contents foundation.NSAttributedString, markerAttributes foundation.INSDictionary, children []NSTextListElement) NSTextListElement {
 	instance := getNSTextListElementClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithParentElement:textList:contents:markerAttributes:childElements:"), parent, textList, contents, markerAttributes, objectivec.IObjectSliceToNSArray(children))
 	return NSTextListElementFromID(rv)
+}
+
+// Deprecated: Use [NewNSTextListElementWithParentElementTextListContentsMarkerAttributesChildElements] instead.
+//
+//go:fix inline
+func NewTextListElementWithParentElementTextListContentsMarkerAttributesChildElements(parent INSTextListElement, textList INSTextList, contents foundation.NSAttributedString, markerAttributes foundation.INSDictionary, children []NSTextListElement) NSTextListElement {
+	return NewNSTextListElementWithParentElementTextListContentsMarkerAttributesChildElements(parent, textList, contents, markerAttributes, children)
 }
 
 // Creates a new text element with the content manager you provide.
@@ -218,10 +253,17 @@ func NewTextListElementWithParentElementTextListContentsMarkerAttributesChildEle
 // textContentManager: The [NSTextContentManager] to apply to this text element.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextElement/init(textContentManager:)
-func NewTextListElementWithTextContentManager(textContentManager INSTextContentManager) NSTextListElement {
+func NewNSTextListElementWithTextContentManager(textContentManager INSTextContentManager) NSTextListElement {
 	instance := getNSTextListElementClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithTextContentManager:"), textContentManager)
 	return NSTextListElementFromID(rv)
+}
+
+// Deprecated: Use [NewNSTextListElementWithTextContentManager] instead.
+//
+//go:fix inline
+func NewTextListElementWithTextContentManager(textContentManager INSTextContentManager) NSTextListElement {
+	return NewNSTextListElementWithTextContentManager(textContentManager)
 }
 
 // Creates a text list element with the parent, list elements, nesting level,

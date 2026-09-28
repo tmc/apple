@@ -148,6 +148,13 @@ func NewNSCollectionLayoutDimension() NSCollectionLayoutDimension {
 	return rv
 }
 
+// Deprecated: Use [NewNSCollectionLayoutDimension] instead.
+//
+//go:fix inline
+func NewCollectionLayoutDimension() NSCollectionLayoutDimension {
+	return NewNSCollectionLayoutDimension()
+}
+
 // Creates a dimension with an absolute point value.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSCollectionLayoutDimension/absolute(_:)

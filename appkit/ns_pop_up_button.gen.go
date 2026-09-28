@@ -329,6 +329,13 @@ func NewNSPopUpButton() NSPopUpButton {
 	return rv
 }
 
+// Deprecated: Use [NewNSPopUpButton] instead.
+//
+//go:fix inline
+func NewPopUpButton() NSPopUpButton {
+	return NewNSPopUpButton()
+}
+
 // Creates a standard checkbox with the title you specify.
 //
 // title: The localized title string to display on the button.
@@ -338,9 +345,16 @@ func NewNSPopUpButton() NSPopUpButton {
 // action: The action message the button sends to the target.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSButton/init(checkboxWithTitle:target:action:)
-func NewPopUpButtonCheckboxWithTitleTargetAction(title string, target objectivec.IObject, action objc.SEL) NSPopUpButton {
+func NewNSPopUpButtonCheckboxWithTitleTargetAction(title string, target objectivec.IObject, action objc.SEL) NSPopUpButton {
 	rv := objc.Send[objc.ID](objc.ID(getNSPopUpButtonClass().class), objc.Sel("checkboxWithTitle:target:action:"), objc.String(title), target, action)
 	return NSPopUpButtonFromID(rv)
+}
+
+// Deprecated: Use [NewNSPopUpButtonCheckboxWithTitleTargetAction] instead.
+//
+//go:fix inline
+func NewPopUpButtonCheckboxWithTitleTargetAction(title string, target objectivec.IObject, action objc.SEL) NSPopUpButton {
+	return NewNSPopUpButtonCheckboxWithTitleTargetAction(title, target, action)
 }
 
 // Creates a standard radio button with the title you specify.
@@ -352,18 +366,32 @@ func NewPopUpButtonCheckboxWithTitleTargetAction(title string, target objectivec
 // action: The action message the button sends to the target.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSButton/init(radioButtonWithTitle:target:action:)
-func NewPopUpButtonRadioButtonWithTitleTargetAction(title string, target objectivec.IObject, action objc.SEL) NSPopUpButton {
+func NewNSPopUpButtonRadioButtonWithTitleTargetAction(title string, target objectivec.IObject, action objc.SEL) NSPopUpButton {
 	rv := objc.Send[objc.ID](objc.ID(getNSPopUpButtonClass().class), objc.Sel("radioButtonWithTitle:target:action:"), objc.String(title), target, action)
 	return NSPopUpButtonFromID(rv)
+}
+
+// Deprecated: Use [NewNSPopUpButtonRadioButtonWithTitleTargetAction] instead.
+//
+//go:fix inline
+func NewPopUpButtonRadioButtonWithTitleTargetAction(title string, target objectivec.IObject, action objc.SEL) NSPopUpButton {
+	return NewNSPopUpButtonRadioButtonWithTitleTargetAction(title, target, action)
 }
 
 // Initializes a control with data in an unarchiver.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSControl/init(coder:)
-func NewPopUpButtonWithCoder(coder foundation.INSCoder) NSPopUpButton {
+func NewNSPopUpButtonWithCoder(coder foundation.INSCoder) NSPopUpButton {
 	instance := getNSPopUpButtonClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSPopUpButtonFromID(rv)
+}
+
+// Deprecated: Use [NewNSPopUpButtonWithCoder] instead.
+//
+//go:fix inline
+func NewPopUpButtonWithCoder(coder foundation.INSCoder) NSPopUpButton {
+	return NewNSPopUpButtonWithCoder(coder)
 }
 
 // Initializes a control with the specified frame rectangle.
@@ -386,10 +414,17 @@ func NewPopUpButtonWithCoder(coder foundation.INSCoder) NSPopUpButton {
 // initializer for [NSControl].
 //
 // See: https://developer.apple.com/documentation/AppKit/NSControl/init(frame:)
-func NewPopUpButtonWithFrame(frameRect corefoundation.CGRect) NSPopUpButton {
+func NewNSPopUpButtonWithFrame(frameRect corefoundation.CGRect) NSPopUpButton {
 	instance := getNSPopUpButtonClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithFrame:"), frameRect)
 	return NSPopUpButtonFromID(rv)
+}
+
+// Deprecated: Use [NewNSPopUpButtonWithFrame] instead.
+//
+//go:fix inline
+func NewPopUpButtonWithFrame(frameRect corefoundation.CGRect) NSPopUpButton {
+	return NewNSPopUpButtonWithFrame(frameRect)
 }
 
 // Returns an [NSPopUpButton] object initialized to the specified dimensions.
@@ -406,10 +441,17 @@ func NewPopUpButtonWithFrame(frameRect corefoundation.CGRect) NSPopUpButton {
 // initialized.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSPopUpButton/init(frame:pullsDown:)
-func NewPopUpButtonWithFramePullsDown(buttonFrame corefoundation.CGRect, flag bool) NSPopUpButton {
+func NewNSPopUpButtonWithFramePullsDown(buttonFrame corefoundation.CGRect, flag bool) NSPopUpButton {
 	instance := getNSPopUpButtonClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithFrame:pullsDown:"), buttonFrame, flag)
 	return NSPopUpButtonFromID(rv)
+}
+
+// Deprecated: Use [NewNSPopUpButtonWithFramePullsDown] instead.
+//
+//go:fix inline
+func NewPopUpButtonWithFramePullsDown(buttonFrame corefoundation.CGRect, flag bool) NSPopUpButton {
+	return NewNSPopUpButtonWithFramePullsDown(buttonFrame, flag)
 }
 
 // Creates a standard push button with the image you specify.
@@ -426,9 +468,16 @@ func NewPopUpButtonWithFramePullsDown(buttonFrame corefoundation.CGRect, flag bo
 // accessibility for this control.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSButton/init(image:target:action:)
-func NewPopUpButtonWithImageTargetAction(image INSImage, target objectivec.IObject, action objc.SEL) NSPopUpButton {
+func NewNSPopUpButtonWithImageTargetAction(image INSImage, target objectivec.IObject, action objc.SEL) NSPopUpButton {
 	rv := objc.Send[objc.ID](objc.ID(getNSPopUpButtonClass().class), objc.Sel("buttonWithImage:target:action:"), image, target, action)
 	return NSPopUpButtonFromID(rv)
+}
+
+// Deprecated: Use [NewNSPopUpButtonWithImageTargetAction] instead.
+//
+//go:fix inline
+func NewPopUpButtonWithImageTargetAction(image INSImage, target objectivec.IObject, action objc.SEL) NSPopUpButton {
+	return NewNSPopUpButtonWithImageTargetAction(image, target, action)
 }
 
 // Creates a standard push button with a title and image.
@@ -442,9 +491,16 @@ func NewPopUpButtonWithImageTargetAction(image INSImage, target objectivec.IObje
 // action: The action message the button sends to the target.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSButton/init(title:image:target:action:)
-func NewPopUpButtonWithTitleImageTargetAction(title string, image INSImage, target objectivec.IObject, action objc.SEL) NSPopUpButton {
+func NewNSPopUpButtonWithTitleImageTargetAction(title string, image INSImage, target objectivec.IObject, action objc.SEL) NSPopUpButton {
 	rv := objc.Send[objc.ID](objc.ID(getNSPopUpButtonClass().class), objc.Sel("buttonWithTitle:image:target:action:"), objc.String(title), image, target, action)
 	return NSPopUpButtonFromID(rv)
+}
+
+// Deprecated: Use [NewNSPopUpButtonWithTitleImageTargetAction] instead.
+//
+//go:fix inline
+func NewPopUpButtonWithTitleImageTargetAction(title string, image INSImage, target objectivec.IObject, action objc.SEL) NSPopUpButton {
+	return NewNSPopUpButtonWithTitleImageTargetAction(title, image, target, action)
 }
 
 // Creates a standard push button with the title you specify.
@@ -456,9 +512,16 @@ func NewPopUpButtonWithTitleImageTargetAction(title string, image INSImage, targ
 // action: The action message the button sends to the target.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSButton/init(title:target:action:)
-func NewPopUpButtonWithTitleTargetAction(title string, target objectivec.IObject, action objc.SEL) NSPopUpButton {
+func NewNSPopUpButtonWithTitleTargetAction(title string, target objectivec.IObject, action objc.SEL) NSPopUpButton {
 	rv := objc.Send[objc.ID](objc.ID(getNSPopUpButtonClass().class), objc.Sel("buttonWithTitle:target:action:"), objc.String(title), target, action)
 	return NSPopUpButtonFromID(rv)
+}
+
+// Deprecated: Use [NewNSPopUpButtonWithTitleTargetAction] instead.
+//
+//go:fix inline
+func NewPopUpButtonWithTitleTargetAction(title string, target objectivec.IObject, action objc.SEL) NSPopUpButton {
+	return NewNSPopUpButtonWithTitleTargetAction(title, target, action)
 }
 
 // Returns an [NSPopUpButton] object initialized to the specified dimensions.

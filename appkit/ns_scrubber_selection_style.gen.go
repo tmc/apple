@@ -115,6 +115,13 @@ func NewNSScrubberSelectionStyle() NSScrubberSelectionStyle {
 	return rv
 }
 
+// Deprecated: Use [NewNSScrubberSelectionStyle] instead.
+//
+//go:fix inline
+func NewScrubberSelectionStyle() NSScrubberSelectionStyle {
+	return NewNSScrubberSelectionStyle()
+}
+
 // Initializes a scrubber selection style when included from a nib or
 // Storyboard.
 //
@@ -123,10 +130,17 @@ func NewNSScrubberSelectionStyle() NSScrubberSelectionStyle {
 // A properly initialized scrubber selection style object.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSScrubberSelectionStyle/init(coder:)
-func NewScrubberSelectionStyleWithCoder(coder foundation.INSCoder) NSScrubberSelectionStyle {
+func NewNSScrubberSelectionStyleWithCoder(coder foundation.INSCoder) NSScrubberSelectionStyle {
 	instance := getNSScrubberSelectionStyleClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSScrubberSelectionStyleFromID(rv)
+}
+
+// Deprecated: Use [NewNSScrubberSelectionStyleWithCoder] instead.
+//
+//go:fix inline
+func NewScrubberSelectionStyleWithCoder(coder foundation.INSCoder) NSScrubberSelectionStyle {
+	return NewNSScrubberSelectionStyleWithCoder(coder)
 }
 
 // Initializes a scrubber selection style when included from a nib or

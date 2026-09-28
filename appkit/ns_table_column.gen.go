@@ -291,11 +291,25 @@ func NewNSTableColumn() NSTableColumn {
 	return rv
 }
 
+// Deprecated: Use [NewNSTableColumn] instead.
+//
+//go:fix inline
+func NewTableColumn() NSTableColumn {
+	return NewNSTableColumn()
+}
+
 // See: https://developer.apple.com/documentation/AppKit/NSTableColumn/init(coder:)
-func NewTableColumnWithCoder(coder foundation.INSCoder) NSTableColumn {
+func NewNSTableColumnWithCoder(coder foundation.INSCoder) NSTableColumn {
 	instance := getNSTableColumnClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSTableColumnFromID(rv)
+}
+
+// Deprecated: Use [NewNSTableColumnWithCoder] instead.
+//
+//go:fix inline
+func NewTableColumnWithCoder(coder foundation.INSCoder) NSTableColumn {
+	return NewNSTableColumnWithCoder(coder)
 }
 
 // Initializes a newly created table column with a string identifier.
@@ -315,10 +329,17 @@ func NewTableColumnWithCoder(coder foundation.INSCoder) NSTableColumn {
 // This method is the designated initializer for the [NSTableColumn] class.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTableColumn/init(identifier:)
-func NewTableColumnWithIdentifier(identifier NSUserInterfaceItemIdentifier) NSTableColumn {
+func NewNSTableColumnWithIdentifier(identifier NSUserInterfaceItemIdentifier) NSTableColumn {
 	instance := getNSTableColumnClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithIdentifier:"), objc.String(string(identifier)))
 	return NSTableColumnFromID(rv)
+}
+
+// Deprecated: Use [NewNSTableColumnWithIdentifier] instead.
+//
+//go:fix inline
+func NewTableColumnWithIdentifier(identifier NSUserInterfaceItemIdentifier) NSTableColumn {
+	return NewNSTableColumnWithIdentifier(identifier)
 }
 
 // Initializes a newly created table column with a string identifier.

@@ -150,6 +150,13 @@ func NewWKScriptMessage() WKScriptMessage {
 	return rv
 }
 
+// Deprecated: Use [NewWKScriptMessage] instead.
+//
+//go:fix inline
+func NewScriptMessage() WKScriptMessage {
+	return NewWKScriptMessage()
+}
+
 // The body of the message.
 //
 // # Discussion

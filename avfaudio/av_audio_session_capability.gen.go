@@ -104,6 +104,13 @@ func NewAVAudioSessionCapability() AVAudioSessionCapability {
 	return rv
 }
 
+// Deprecated: Use [NewAVAudioSessionCapability] instead.
+//
+//go:fix inline
+func NewAudioSessionCapability() AVAudioSessionCapability {
+	return NewAVAudioSessionCapability()
+}
+
 // A Boolean value that indicates whether the capability is enabled.
 //
 // See: https://developer.apple.com/documentation/AVFAudio/AVAudioSessionCapability/isEnabled

@@ -130,6 +130,13 @@ func NewNSNibConnector() NSNibConnector {
 	return rv
 }
 
+// Deprecated: Use [NewNSNibConnector] instead.
+//
+//go:fix inline
+func NewNibConnector() NSNibConnector {
+	return NewNSNibConnector()
+}
+
 // See: https://developer.apple.com/documentation/AppKit/NSNibConnector/establishConnection
 func (n NSNibConnector) EstablishConnection() {
 	objc.Send[objc.ID](n.ID, objc.Sel("establishConnection"))

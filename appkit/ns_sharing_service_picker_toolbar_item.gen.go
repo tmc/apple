@@ -114,6 +114,13 @@ func NewNSSharingServicePickerToolbarItem() NSSharingServicePickerToolbarItem {
 	return rv
 }
 
+// Deprecated: Use [NewNSSharingServicePickerToolbarItem] instead.
+//
+//go:fix inline
+func NewSharingServicePickerToolbarItem() NSSharingServicePickerToolbarItem {
+	return NewNSSharingServicePickerToolbarItem()
+}
+
 // Creates a toolbar item with the specified identifier.
 //
 // itemIdentifier: The identifier for the toolbar item. You use this value to identify the
@@ -125,10 +132,17 @@ func NewNSSharingServicePickerToolbarItem() NSSharingServicePickerToolbarItem {
 // A new toolbar item.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSToolbarItem/init(itemIdentifier:)
-func NewSharingServicePickerToolbarItemWithItemIdentifier(itemIdentifier NSToolbarItemIdentifier) NSSharingServicePickerToolbarItem {
+func NewNSSharingServicePickerToolbarItemWithItemIdentifier(itemIdentifier NSToolbarItemIdentifier) NSSharingServicePickerToolbarItem {
 	instance := getNSSharingServicePickerToolbarItemClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithItemIdentifier:"), objc.String(string(itemIdentifier)))
 	return NSSharingServicePickerToolbarItemFromID(rv)
+}
+
+// Deprecated: Use [NewNSSharingServicePickerToolbarItemWithItemIdentifier] instead.
+//
+//go:fix inline
+func NewSharingServicePickerToolbarItemWithItemIdentifier(itemIdentifier NSToolbarItemIdentifier) NSSharingServicePickerToolbarItem {
+	return NewNSSharingServicePickerToolbarItemWithItemIdentifier(itemIdentifier)
 }
 
 // The custom object from your app that provides the items to share.

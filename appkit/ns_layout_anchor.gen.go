@@ -170,11 +170,25 @@ func NewNSLayoutAnchor() NSLayoutAnchor {
 	return rv
 }
 
+// Deprecated: Use [NewNSLayoutAnchor] instead.
+//
+//go:fix inline
+func NewLayoutAnchor() NSLayoutAnchor {
+	return NewNSLayoutAnchor()
+}
+
 // See: https://developer.apple.com/documentation/AppKit/NSLayoutAnchor/init(coder:)
-func NewLayoutAnchorWithCoder(coder foundation.INSCoder) NSLayoutAnchor {
+func NewNSLayoutAnchorWithCoder(coder foundation.INSCoder) NSLayoutAnchor {
 	instance := getNSLayoutAnchorClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSLayoutAnchorFromID(rv)
+}
+
+// Deprecated: Use [NewNSLayoutAnchorWithCoder] instead.
+//
+//go:fix inline
+func NewLayoutAnchorWithCoder(coder foundation.INSCoder) NSLayoutAnchor {
+	return NewNSLayoutAnchorWithCoder(coder)
 }
 
 // Returns a constraint that defines one item’s attribute as equal to

@@ -259,6 +259,13 @@ func NewNSLayoutConstraint() NSLayoutConstraint {
 	return rv
 }
 
+// Deprecated: Use [NewNSLayoutConstraint] instead.
+//
+//go:fix inline
+func NewLayoutConstraint() NSLayoutConstraint {
+	return NewNSLayoutConstraint()
+}
+
 // Creates a constraint that defines the relationship between the specified
 // attributes of the given views.
 //
@@ -292,9 +299,16 @@ func NewNSLayoutConstraint() NSLayoutConstraint {
 // [NSLayoutAttributeNotAnAttribute].
 //
 // See: https://developer.apple.com/documentation/AppKit/NSLayoutConstraint/init(item:attribute:relatedBy:toItem:attribute:multiplier:constant:)
-func NewLayoutConstraintWithItemAttributeRelatedByToItemAttributeMultiplierConstant(view1 objectivec.IObject, attr1 NSLayoutAttribute, relation NSLayoutRelation, view2 objectivec.IObject, attr2 NSLayoutAttribute, multiplier float64, c float64) NSLayoutConstraint {
+func NewNSLayoutConstraintWithItemAttributeRelatedByToItemAttributeMultiplierConstant(view1 objectivec.IObject, attr1 NSLayoutAttribute, relation NSLayoutRelation, view2 objectivec.IObject, attr2 NSLayoutAttribute, multiplier float64, c float64) NSLayoutConstraint {
 	rv := objc.Send[objc.ID](objc.ID(getNSLayoutConstraintClass().class), objc.Sel("constraintWithItem:attribute:relatedBy:toItem:attribute:multiplier:constant:"), view1, attr1, relation, view2, attr2, multiplier, c)
 	return NSLayoutConstraintFromID(rv)
+}
+
+// Deprecated: Use [NewNSLayoutConstraintWithItemAttributeRelatedByToItemAttributeMultiplierConstant] instead.
+//
+//go:fix inline
+func NewLayoutConstraintWithItemAttributeRelatedByToItemAttributeMultiplierConstant(view1 objectivec.IObject, attr1 NSLayoutAttribute, relation NSLayoutRelation, view2 objectivec.IObject, attr2 NSLayoutAttribute, multiplier float64, c float64) NSLayoutConstraint {
+	return NewNSLayoutConstraintWithItemAttributeRelatedByToItemAttributeMultiplierConstant(view1, attr1, relation, view2, attr2, multiplier, c)
 }
 
 // Returns the animation that should be performed for the specified key.

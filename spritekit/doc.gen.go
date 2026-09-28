@@ -94,11 +94,11 @@
 //   - [SKPhysicsBody] - An object that adds physics simulation to a node.
 //   - [SKShapeNode] - A mathematical shape that can be stroked or filled.
 //   - [SKSpriteNode] - An image or solid color.
+//   - [SKUniform] - A container for uniform shader data.
 //   - [SKScene] - An object that organizes all of the active SpriteKit content.
 //   - [SKFieldNode] - A node that applies physics effects to nearby nodes.
 //   - [SKTileMapNode] - A two-dimensional array of images.
 //   - [SKView] - A view subclass that renders a SpriteKit scene.
-//   - [SKLabelNode] - A graphical element that draws text.
 //
 // [Choosing a SpriteKit Scene Renderer]: https://developer.apple.com/documentation/spritekit/choosing-a-spritekit-scene-renderer
 // [Drawing SpriteKit Content in a View]: https://developer.apple.com/documentation/spritekit/drawing-spritekit-content-in-a-view
@@ -123,7 +123,6 @@ import (
 // shared cache as bundles.
 var frameworkPaths = []string{
 	"/System/Library/Frameworks/SpriteKit.framework/SpriteKit",
-	"/usr/lib/libSpriteKit.dylib",
 }
 
 // frameworkHandle is the handle to the loaded framework.

@@ -199,6 +199,7 @@ func (e GCDualSenseAdaptiveTriggerStatus) String() string {
 	}
 }
 
+// Deprecated: Deprecated since macOS 10.15. Use the [withExtendedGamepad()](<https://developer.apple.com/documentation/GameController/GCController/withExtendedGamepad()>) method instead.
 // See: https://developer.apple.com/documentation/GameController/GCExtendedGamepadSnapshotDataVersion
 type GCExtendedGamepadSnapshotDataVersion int
 
@@ -220,6 +221,7 @@ func (e GCExtendedGamepadSnapshotDataVersion) String() string {
 	}
 }
 
+// Deprecated: Deprecated since macOS 10.15. Use the -[GCController controllerWithMicroGamepad] method instead
 // See: https://developer.apple.com/documentation/GameController/GCMicroGamepadSnapshotDataVersion
 type GCMicroGamepadSnapshotDataVersion int
 
@@ -319,8 +321,3 @@ func (e GCTouchState) String() string {
 		return fmt.Sprintf("GCTouchState(%d)", e)
 	}
 }
-
-// See: https://developer.apple.com/documentation/GameController/GCUIEventTypes
-type GCUIEventTypes uint
-
-const ()

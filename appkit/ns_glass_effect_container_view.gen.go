@@ -113,6 +113,13 @@ func NewNSGlassEffectContainerView() NSGlassEffectContainerView {
 	return rv
 }
 
+// Deprecated: Use [NewNSGlassEffectContainerView] instead.
+//
+//go:fix inline
+func NewGlassEffectContainerView() NSGlassEffectContainerView {
+	return NewNSGlassEffectContainerView()
+}
+
 // Initializes a view using from data in the specified coder object.
 //
 // coder: The coder object that contains the view’s configuration details.
@@ -122,10 +129,17 @@ func NewNSGlassEffectContainerView() NSGlassEffectContainerView {
 // An initialized view or `nil` if AppKit couldn’t create the object.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSView/init(coder:)
-func NewGlassEffectContainerViewWithCoder(coder foundation.INSCoder) NSGlassEffectContainerView {
+func NewNSGlassEffectContainerViewWithCoder(coder foundation.INSCoder) NSGlassEffectContainerView {
 	instance := getNSGlassEffectContainerViewClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSGlassEffectContainerViewFromID(rv)
+}
+
+// Deprecated: Use [NewNSGlassEffectContainerViewWithCoder] instead.
+//
+//go:fix inline
+func NewGlassEffectContainerViewWithCoder(coder foundation.INSCoder) NSGlassEffectContainerView {
+	return NewNSGlassEffectContainerViewWithCoder(coder)
 }
 
 // Initializes and returns a newly allocated [NSView] object with a specified
@@ -144,10 +158,17 @@ func NewGlassEffectContainerViewWithCoder(coder foundation.INSCoder) NSGlassEffe
 // [NSView] class.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSView/init(frame:)
-func NewGlassEffectContainerViewWithFrame(frameRect corefoundation.CGRect) NSGlassEffectContainerView {
+func NewNSGlassEffectContainerViewWithFrame(frameRect corefoundation.CGRect) NSGlassEffectContainerView {
 	instance := getNSGlassEffectContainerViewClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithFrame:"), frameRect)
 	return NSGlassEffectContainerViewFromID(rv)
+}
+
+// Deprecated: Use [NewNSGlassEffectContainerViewWithFrame] instead.
+//
+//go:fix inline
+func NewGlassEffectContainerViewWithFrame(frameRect corefoundation.CGRect) NSGlassEffectContainerView {
+	return NewNSGlassEffectContainerViewWithFrame(frameRect)
 }
 
 // The view that contains descendant views to merge together when in proximity

@@ -137,6 +137,13 @@ func NewSKPhysicsJointPin() SKPhysicsJointPin {
 	return rv
 }
 
+// Deprecated: Use [NewSKPhysicsJointPin] instead.
+//
+//go:fix inline
+func NewPhysicsJointPin() SKPhysicsJointPin {
+	return NewSKPhysicsJointPin()
+}
+
 // Creates a new pin joint.
 //
 // bodyA: The first body to connect. The body must be connected to a node that is

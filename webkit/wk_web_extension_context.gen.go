@@ -417,6 +417,13 @@ func NewWKWebExtensionContext() WKWebExtensionContext {
 	return rv
 }
 
+// Deprecated: Use [NewWKWebExtensionContext] instead.
+//
+//go:fix inline
+func NewWebExtensionContext() WKWebExtensionContext {
+	return NewWKWebExtensionContext()
+}
+
 // Returns a web extension context initialized with a specified extension.
 //
 // extension: The extension to use for the new web extension context.
@@ -430,10 +437,17 @@ func NewWKWebExtensionContext() WKWebExtensionContext {
 // This is a designated initializer.
 //
 // See: https://developer.apple.com/documentation/WebKit/WKWebExtensionContext/init(for:)
-func NewWebExtensionContextForExtension(extension IWKWebExtension) WKWebExtensionContext {
+func NewWKWebExtensionContextForExtension(extension IWKWebExtension) WKWebExtensionContext {
 	instance := getWKWebExtensionContextClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initForExtension:"), extension)
 	return WKWebExtensionContextFromID(rv)
+}
+
+// Deprecated: Use [NewWKWebExtensionContextForExtension] instead.
+//
+//go:fix inline
+func NewWebExtensionContextForExtension(extension IWKWebExtension) WKWebExtensionContext {
+	return NewWKWebExtensionContextForExtension(extension)
 }
 
 // Returns a web extension context initialized with a specified extension.

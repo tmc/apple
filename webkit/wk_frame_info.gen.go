@@ -116,6 +116,13 @@ func NewWKFrameInfo() WKFrameInfo {
 	return rv
 }
 
+// Deprecated: Use [NewWKFrameInfo] instead.
+//
+//go:fix inline
+func NewFrameInfo() WKFrameInfo {
+	return NewWKFrameInfo()
+}
+
 // A Boolean value indicating whether the frame is the web site’s main frame
 // or a subframe.
 //

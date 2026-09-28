@@ -273,6 +273,13 @@ func NewSKTileDefinition() SKTileDefinition {
 	return rv
 }
 
+// Deprecated: Use [NewSKTileDefinition] instead.
+//
+//go:fix inline
+func NewTileDefinition() SKTileDefinition {
+	return NewSKTileDefinition()
+}
+
 // Initializes a new tile definition with a single texture.
 //
 // texture: The texture to reference for the definition’s size and content.
@@ -287,10 +294,17 @@ func NewSKTileDefinition() SKTileDefinition {
 // texture used to initialize it.
 //
 // See: https://developer.apple.com/documentation/SpriteKit/SKTileDefinition/init(texture:)
-func NewTileDefinitionWithTexture(texture ISKTexture) SKTileDefinition {
+func NewSKTileDefinitionWithTexture(texture ISKTexture) SKTileDefinition {
 	instance := getSKTileDefinitionClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithTexture:"), texture)
 	return SKTileDefinitionFromID(rv)
+}
+
+// Deprecated: Use [NewSKTileDefinitionWithTexture] instead.
+//
+//go:fix inline
+func NewTileDefinitionWithTexture(texture ISKTexture) SKTileDefinition {
+	return NewSKTileDefinitionWithTexture(texture)
 }
 
 // Initializes a new tile definition with a single texture and separate normal
@@ -307,10 +321,17 @@ func NewTileDefinitionWithTexture(texture ISKTexture) SKTileDefinition {
 // A new tile definition.
 //
 // See: https://developer.apple.com/documentation/SpriteKit/SKTileDefinition/init(texture:normalTexture:size:)
-func NewTileDefinitionWithTextureNormalTextureSize(texture ISKTexture, normalTexture ISKTexture, size corefoundation.CGSize) SKTileDefinition {
+func NewSKTileDefinitionWithTextureNormalTextureSize(texture ISKTexture, normalTexture ISKTexture, size corefoundation.CGSize) SKTileDefinition {
 	instance := getSKTileDefinitionClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithTexture:normalTexture:size:"), texture, normalTexture, size)
 	return SKTileDefinitionFromID(rv)
+}
+
+// Deprecated: Use [NewSKTileDefinitionWithTextureNormalTextureSize] instead.
+//
+//go:fix inline
+func NewTileDefinitionWithTextureNormalTextureSize(texture ISKTexture, normalTexture ISKTexture, size corefoundation.CGSize) SKTileDefinition {
+	return NewSKTileDefinitionWithTextureNormalTextureSize(texture, normalTexture, size)
 }
 
 // Initializes a new tile definition of a specified size with a single
@@ -325,10 +346,17 @@ func NewTileDefinitionWithTextureNormalTextureSize(texture ISKTexture, normalTex
 // A new tile definition.
 //
 // See: https://developer.apple.com/documentation/SpriteKit/SKTileDefinition/init(texture:size:)
-func NewTileDefinitionWithTextureSize(texture ISKTexture, size corefoundation.CGSize) SKTileDefinition {
+func NewSKTileDefinitionWithTextureSize(texture ISKTexture, size corefoundation.CGSize) SKTileDefinition {
 	instance := getSKTileDefinitionClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithTexture:size:"), texture, size)
 	return SKTileDefinitionFromID(rv)
+}
+
+// Deprecated: Use [NewSKTileDefinitionWithTextureSize] instead.
+//
+//go:fix inline
+func NewTileDefinitionWithTextureSize(texture ISKTexture, size corefoundation.CGSize) SKTileDefinition {
+	return NewSKTileDefinitionWithTextureSize(texture, size)
 }
 
 // Initializes a new tile definition with arrays of textures and normal
@@ -348,10 +376,17 @@ func NewTileDefinitionWithTextureSize(texture ISKTexture, size corefoundation.CG
 // A new tile definition.
 //
 // See: https://developer.apple.com/documentation/SpriteKit/SKTileDefinition/init(textures:normalTextures:size:timePerFrame:)
-func NewTileDefinitionWithTexturesNormalTexturesSizeTimePerFrame(textures []SKTexture, normalTextures []SKTexture, size corefoundation.CGSize, timePerFrame float64) SKTileDefinition {
+func NewSKTileDefinitionWithTexturesNormalTexturesSizeTimePerFrame(textures []SKTexture, normalTextures []SKTexture, size corefoundation.CGSize, timePerFrame float64) SKTileDefinition {
 	instance := getSKTileDefinitionClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithTextures:normalTextures:size:timePerFrame:"), objectivec.IObjectSliceToNSArray(textures), objectivec.IObjectSliceToNSArray(normalTextures), size, timePerFrame)
 	return SKTileDefinitionFromID(rv)
+}
+
+// Deprecated: Use [NewSKTileDefinitionWithTexturesNormalTexturesSizeTimePerFrame] instead.
+//
+//go:fix inline
+func NewTileDefinitionWithTexturesNormalTexturesSizeTimePerFrame(textures []SKTexture, normalTextures []SKTexture, size corefoundation.CGSize, timePerFrame float64) SKTileDefinition {
+	return NewSKTileDefinitionWithTexturesNormalTexturesSizeTimePerFrame(textures, normalTextures, size, timePerFrame)
 }
 
 // Initializes a new tile definition with an array of textures for animation.
@@ -367,10 +402,17 @@ func NewTileDefinitionWithTexturesNormalTexturesSizeTimePerFrame(textures []SKTe
 // A new tile definition.
 //
 // See: https://developer.apple.com/documentation/SpriteKit/SKTileDefinition/init(textures:size:timePerFrame:)
-func NewTileDefinitionWithTexturesSizeTimePerFrame(textures []SKTexture, size corefoundation.CGSize, timePerFrame float64) SKTileDefinition {
+func NewSKTileDefinitionWithTexturesSizeTimePerFrame(textures []SKTexture, size corefoundation.CGSize, timePerFrame float64) SKTileDefinition {
 	instance := getSKTileDefinitionClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithTextures:size:timePerFrame:"), objectivec.IObjectSliceToNSArray(textures), size, timePerFrame)
 	return SKTileDefinitionFromID(rv)
+}
+
+// Deprecated: Use [NewSKTileDefinitionWithTexturesSizeTimePerFrame] instead.
+//
+//go:fix inline
+func NewTileDefinitionWithTexturesSizeTimePerFrame(textures []SKTexture, size corefoundation.CGSize, timePerFrame float64) SKTileDefinition {
+	return NewSKTileDefinitionWithTexturesSizeTimePerFrame(textures, size, timePerFrame)
 }
 
 // Initializes a new tile definition with a single texture.

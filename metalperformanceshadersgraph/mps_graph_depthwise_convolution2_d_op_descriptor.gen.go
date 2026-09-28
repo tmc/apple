@@ -195,6 +195,13 @@ func NewMPSGraphDepthwiseConvolution2DOpDescriptor() MPSGraphDepthwiseConvolutio
 	return rv
 }
 
+// Deprecated: Use [NewMPSGraphDepthwiseConvolution2DOpDescriptor] instead.
+//
+//go:fix inline
+func NewGraphDepthwiseConvolution2DOpDescriptor() MPSGraphDepthwiseConvolution2DOpDescriptor {
+	return NewMPSGraphDepthwiseConvolution2DOpDescriptor()
+}
+
 // Creates a 2D-depthwise convolution descriptor with given properties and
 // default values.
 //
@@ -207,9 +214,16 @@ func NewMPSGraphDepthwiseConvolution2DOpDescriptor() MPSGraphDepthwiseConvolutio
 // The descriptor on autoreleasepool.
 //
 // See: https://developer.apple.com/documentation/MetalPerformanceShadersGraph/MPSGraphDepthwiseConvolution2DOpDescriptor/init(dataLayout:weightsLayout:)
-func NewGraphDepthwiseConvolution2DOpDescriptorWithDataLayoutWeightsLayout(dataLayout MPSGraphTensorNamedDataLayout, weightsLayout MPSGraphTensorNamedDataLayout) MPSGraphDepthwiseConvolution2DOpDescriptor {
+func NewMPSGraphDepthwiseConvolution2DOpDescriptorWithDataLayoutWeightsLayout(dataLayout MPSGraphTensorNamedDataLayout, weightsLayout MPSGraphTensorNamedDataLayout) MPSGraphDepthwiseConvolution2DOpDescriptor {
 	rv := objc.Send[objc.ID](objc.ID(getMPSGraphDepthwiseConvolution2DOpDescriptorClass().class), objc.Sel("descriptorWithDataLayout:weightsLayout:"), dataLayout, weightsLayout)
 	return MPSGraphDepthwiseConvolution2DOpDescriptorFromID(rv)
+}
+
+// Deprecated: Use [NewMPSGraphDepthwiseConvolution2DOpDescriptorWithDataLayoutWeightsLayout] instead.
+//
+//go:fix inline
+func NewGraphDepthwiseConvolution2DOpDescriptorWithDataLayoutWeightsLayout(dataLayout MPSGraphTensorNamedDataLayout, weightsLayout MPSGraphTensorNamedDataLayout) MPSGraphDepthwiseConvolution2DOpDescriptor {
+	return NewMPSGraphDepthwiseConvolution2DOpDescriptorWithDataLayoutWeightsLayout(dataLayout, weightsLayout)
 }
 
 // Creates a 2D-depthwise convolution descriptor with given values.
@@ -241,9 +255,16 @@ func NewGraphDepthwiseConvolution2DOpDescriptorWithDataLayoutWeightsLayout(dataL
 // The descriptor on autoreleasepool.
 //
 // See: https://developer.apple.com/documentation/MetalPerformanceShadersGraph/MPSGraphDepthwiseConvolution2DOpDescriptor/init(strideInX:strideInY:dilationRateInX:dilationRateInY:paddingLeft:paddingRight:paddingTop:paddingBottom:paddingStyle:dataLayout:weightsLayout:)
-func NewGraphDepthwiseConvolution2DOpDescriptorWithStrideInXStrideInYDilationRateInXDilationRateInYPaddingLeftPaddingRightPaddingTopPaddingBottomPaddingStyleDataLayoutWeightsLayout(strideInX uint, strideInY uint, dilationRateInX uint, dilationRateInY uint, paddingLeft uint, paddingRight uint, paddingTop uint, paddingBottom uint, paddingStyle MPSGraphPaddingStyle, dataLayout MPSGraphTensorNamedDataLayout, weightsLayout MPSGraphTensorNamedDataLayout) MPSGraphDepthwiseConvolution2DOpDescriptor {
+func NewMPSGraphDepthwiseConvolution2DOpDescriptorWithStrideInXStrideInYDilationRateInXDilationRateInYPaddingLeftPaddingRightPaddingTopPaddingBottomPaddingStyleDataLayoutWeightsLayout(strideInX uint, strideInY uint, dilationRateInX uint, dilationRateInY uint, paddingLeft uint, paddingRight uint, paddingTop uint, paddingBottom uint, paddingStyle MPSGraphPaddingStyle, dataLayout MPSGraphTensorNamedDataLayout, weightsLayout MPSGraphTensorNamedDataLayout) MPSGraphDepthwiseConvolution2DOpDescriptor {
 	rv := objc.Send[objc.ID](objc.ID(getMPSGraphDepthwiseConvolution2DOpDescriptorClass().class), objc.Sel("descriptorWithStrideInX:strideInY:dilationRateInX:dilationRateInY:paddingLeft:paddingRight:paddingTop:paddingBottom:paddingStyle:dataLayout:weightsLayout:"), strideInX, strideInY, dilationRateInX, dilationRateInY, paddingLeft, paddingRight, paddingTop, paddingBottom, paddingStyle, dataLayout, weightsLayout)
 	return MPSGraphDepthwiseConvolution2DOpDescriptorFromID(rv)
+}
+
+// Deprecated: Use [NewMPSGraphDepthwiseConvolution2DOpDescriptorWithStrideInXStrideInYDilationRateInXDilationRateInYPaddingLeftPaddingRightPaddingTopPaddingBottomPaddingStyleDataLayoutWeightsLayout] instead.
+//
+//go:fix inline
+func NewGraphDepthwiseConvolution2DOpDescriptorWithStrideInXStrideInYDilationRateInXDilationRateInYPaddingLeftPaddingRightPaddingTopPaddingBottomPaddingStyleDataLayoutWeightsLayout(strideInX uint, strideInY uint, dilationRateInX uint, dilationRateInY uint, paddingLeft uint, paddingRight uint, paddingTop uint, paddingBottom uint, paddingStyle MPSGraphPaddingStyle, dataLayout MPSGraphTensorNamedDataLayout, weightsLayout MPSGraphTensorNamedDataLayout) MPSGraphDepthwiseConvolution2DOpDescriptor {
+	return NewMPSGraphDepthwiseConvolution2DOpDescriptorWithStrideInXStrideInYDilationRateInXDilationRateInYPaddingLeftPaddingRightPaddingTopPaddingBottomPaddingStyleDataLayoutWeightsLayout(strideInX, strideInY, dilationRateInX, dilationRateInY, paddingLeft, paddingRight, paddingTop, paddingBottom, paddingStyle, dataLayout, weightsLayout)
 }
 
 // Sets the explicit padding values.

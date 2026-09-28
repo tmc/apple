@@ -376,6 +376,13 @@ func NewNSButton() NSButton {
 	return rv
 }
 
+// Deprecated: Use [NewNSButton] instead.
+//
+//go:fix inline
+func NewButton() NSButton {
+	return NewNSButton()
+}
+
 // Creates a standard checkbox with the title you specify.
 //
 // title: The localized title string to display on the button.
@@ -385,9 +392,16 @@ func NewNSButton() NSButton {
 // action: The action message the button sends to the target.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSButton/init(checkboxWithTitle:target:action:)
-func NewButtonCheckboxWithTitleTargetAction(title string, target objectivec.IObject, action objc.SEL) NSButton {
+func NewNSButtonCheckboxWithTitleTargetAction(title string, target objectivec.IObject, action objc.SEL) NSButton {
 	rv := objc.Send[objc.ID](objc.ID(getNSButtonClass().class), objc.Sel("checkboxWithTitle:target:action:"), objc.String(title), target, action)
 	return NSButtonFromID(rv)
+}
+
+// Deprecated: Use [NewNSButtonCheckboxWithTitleTargetAction] instead.
+//
+//go:fix inline
+func NewButtonCheckboxWithTitleTargetAction(title string, target objectivec.IObject, action objc.SEL) NSButton {
+	return NewNSButtonCheckboxWithTitleTargetAction(title, target, action)
 }
 
 // Creates a standard radio button with the title you specify.
@@ -399,18 +413,32 @@ func NewButtonCheckboxWithTitleTargetAction(title string, target objectivec.IObj
 // action: The action message the button sends to the target.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSButton/init(radioButtonWithTitle:target:action:)
-func NewButtonRadioButtonWithTitleTargetAction(title string, target objectivec.IObject, action objc.SEL) NSButton {
+func NewNSButtonRadioButtonWithTitleTargetAction(title string, target objectivec.IObject, action objc.SEL) NSButton {
 	rv := objc.Send[objc.ID](objc.ID(getNSButtonClass().class), objc.Sel("radioButtonWithTitle:target:action:"), objc.String(title), target, action)
 	return NSButtonFromID(rv)
+}
+
+// Deprecated: Use [NewNSButtonRadioButtonWithTitleTargetAction] instead.
+//
+//go:fix inline
+func NewButtonRadioButtonWithTitleTargetAction(title string, target objectivec.IObject, action objc.SEL) NSButton {
+	return NewNSButtonRadioButtonWithTitleTargetAction(title, target, action)
 }
 
 // Initializes a control with data in an unarchiver.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSControl/init(coder:)
-func NewButtonWithCoder(coder foundation.INSCoder) NSButton {
+func NewNSButtonWithCoder(coder foundation.INSCoder) NSButton {
 	instance := getNSButtonClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSButtonFromID(rv)
+}
+
+// Deprecated: Use [NewNSButtonWithCoder] instead.
+//
+//go:fix inline
+func NewButtonWithCoder(coder foundation.INSCoder) NSButton {
+	return NewNSButtonWithCoder(coder)
 }
 
 // Initializes a control with the specified frame rectangle.
@@ -433,10 +461,17 @@ func NewButtonWithCoder(coder foundation.INSCoder) NSButton {
 // initializer for [NSControl].
 //
 // See: https://developer.apple.com/documentation/AppKit/NSControl/init(frame:)
-func NewButtonWithFrame(frameRect corefoundation.CGRect) NSButton {
+func NewNSButtonWithFrame(frameRect corefoundation.CGRect) NSButton {
 	instance := getNSButtonClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithFrame:"), frameRect)
 	return NSButtonFromID(rv)
+}
+
+// Deprecated: Use [NewNSButtonWithFrame] instead.
+//
+//go:fix inline
+func NewButtonWithFrame(frameRect corefoundation.CGRect) NSButton {
+	return NewNSButtonWithFrame(frameRect)
 }
 
 // Creates a standard push button with the image you specify.
@@ -453,9 +488,16 @@ func NewButtonWithFrame(frameRect corefoundation.CGRect) NSButton {
 // accessibility for this control.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSButton/init(image:target:action:)
-func NewButtonWithImageTargetAction(image INSImage, target objectivec.IObject, action objc.SEL) NSButton {
+func NewNSButtonWithImageTargetAction(image INSImage, target objectivec.IObject, action objc.SEL) NSButton {
 	rv := objc.Send[objc.ID](objc.ID(getNSButtonClass().class), objc.Sel("buttonWithImage:target:action:"), image, target, action)
 	return NSButtonFromID(rv)
+}
+
+// Deprecated: Use [NewNSButtonWithImageTargetAction] instead.
+//
+//go:fix inline
+func NewButtonWithImageTargetAction(image INSImage, target objectivec.IObject, action objc.SEL) NSButton {
+	return NewNSButtonWithImageTargetAction(image, target, action)
 }
 
 // Creates a standard push button with a title and image.
@@ -469,9 +511,16 @@ func NewButtonWithImageTargetAction(image INSImage, target objectivec.IObject, a
 // action: The action message the button sends to the target.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSButton/init(title:image:target:action:)
-func NewButtonWithTitleImageTargetAction(title string, image INSImage, target objectivec.IObject, action objc.SEL) NSButton {
+func NewNSButtonWithTitleImageTargetAction(title string, image INSImage, target objectivec.IObject, action objc.SEL) NSButton {
 	rv := objc.Send[objc.ID](objc.ID(getNSButtonClass().class), objc.Sel("buttonWithTitle:image:target:action:"), objc.String(title), image, target, action)
 	return NSButtonFromID(rv)
+}
+
+// Deprecated: Use [NewNSButtonWithTitleImageTargetAction] instead.
+//
+//go:fix inline
+func NewButtonWithTitleImageTargetAction(title string, image INSImage, target objectivec.IObject, action objc.SEL) NSButton {
+	return NewNSButtonWithTitleImageTargetAction(title, image, target, action)
 }
 
 // Creates a standard push button with the title you specify.
@@ -483,9 +532,16 @@ func NewButtonWithTitleImageTargetAction(title string, image INSImage, target ob
 // action: The action message the button sends to the target.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSButton/init(title:target:action:)
-func NewButtonWithTitleTargetAction(title string, target objectivec.IObject, action objc.SEL) NSButton {
+func NewNSButtonWithTitleTargetAction(title string, target objectivec.IObject, action objc.SEL) NSButton {
 	rv := objc.Send[objc.ID](objc.ID(getNSButtonClass().class), objc.Sel("buttonWithTitle:target:action:"), objc.String(title), target, action)
 	return NSButtonFromID(rv)
+}
+
+// Deprecated: Use [NewNSButtonWithTitleTargetAction] instead.
+//
+//go:fix inline
+func NewButtonWithTitleTargetAction(title string, target objectivec.IObject, action objc.SEL) NSButton {
+	return NewNSButtonWithTitleTargetAction(title, target, action)
 }
 
 // Sets the button’s type, which affects its user interface and behavior

@@ -56,7 +56,6 @@ import (
 // shared cache as bundles.
 var frameworkPaths = []string{
 	"/System/Library/Frameworks/OpenDirectory.framework/OpenDirectory",
-	"/usr/lib/libOpenDirectory.dylib",
 }
 
 // frameworkHandle is the handle to the loaded framework.

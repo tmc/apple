@@ -145,52 +145,94 @@ func NewNSCollectionViewCompositionalLayout() NSCollectionViewCompositionalLayou
 	return rv
 }
 
+// Deprecated: Use [NewNSCollectionViewCompositionalLayout] instead.
+//
+//go:fix inline
+func NewCollectionViewCompositionalLayout() NSCollectionViewCompositionalLayout {
+	return NewNSCollectionViewCompositionalLayout()
+}
+
 // See: https://developer.apple.com/documentation/AppKit/NSCollectionViewLayout/init(coder:)
-func NewCollectionViewCompositionalLayoutWithCoder(coder foundation.INSCoder) NSCollectionViewCompositionalLayout {
+func NewNSCollectionViewCompositionalLayoutWithCoder(coder foundation.INSCoder) NSCollectionViewCompositionalLayout {
 	instance := getNSCollectionViewCompositionalLayoutClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSCollectionViewCompositionalLayoutFromID(rv)
 }
 
+// Deprecated: Use [NewNSCollectionViewCompositionalLayoutWithCoder] instead.
+//
+//go:fix inline
+func NewCollectionViewCompositionalLayoutWithCoder(coder foundation.INSCoder) NSCollectionViewCompositionalLayout {
+	return NewNSCollectionViewCompositionalLayoutWithCoder(coder)
+}
+
 // Creates a compositional layout object with a single section.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSCollectionViewCompositionalLayout/init(section:)
-func NewCollectionViewCompositionalLayoutWithSection(section INSCollectionLayoutSection) NSCollectionViewCompositionalLayout {
+func NewNSCollectionViewCompositionalLayoutWithSection(section INSCollectionLayoutSection) NSCollectionViewCompositionalLayout {
 	instance := getNSCollectionViewCompositionalLayoutClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithSection:"), section)
 	return NSCollectionViewCompositionalLayoutFromID(rv)
+}
+
+// Deprecated: Use [NewNSCollectionViewCompositionalLayoutWithSection] instead.
+//
+//go:fix inline
+func NewCollectionViewCompositionalLayoutWithSection(section INSCollectionLayoutSection) NSCollectionViewCompositionalLayout {
+	return NewNSCollectionViewCompositionalLayoutWithSection(section)
 }
 
 // Creates a compositional layout object with a single section and an
 // additional configuration.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSCollectionViewCompositionalLayout/init(section:configuration:)
-func NewCollectionViewCompositionalLayoutWithSectionConfiguration(section INSCollectionLayoutSection, configuration INSCollectionViewCompositionalLayoutConfiguration) NSCollectionViewCompositionalLayout {
+func NewNSCollectionViewCompositionalLayoutWithSectionConfiguration(section INSCollectionLayoutSection, configuration INSCollectionViewCompositionalLayoutConfiguration) NSCollectionViewCompositionalLayout {
 	instance := getNSCollectionViewCompositionalLayoutClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithSection:configuration:"), section, configuration)
 	return NSCollectionViewCompositionalLayoutFromID(rv)
+}
+
+// Deprecated: Use [NewNSCollectionViewCompositionalLayoutWithSectionConfiguration] instead.
+//
+//go:fix inline
+func NewCollectionViewCompositionalLayoutWithSectionConfiguration(section INSCollectionLayoutSection, configuration INSCollectionViewCompositionalLayoutConfiguration) NSCollectionViewCompositionalLayout {
+	return NewNSCollectionViewCompositionalLayoutWithSectionConfiguration(section, configuration)
 }
 
 // Creates a compositional layout object with a section provider to supply the
 // layout’s sections.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSCollectionViewCompositionalLayout/init(sectionProvider:)
-func NewCollectionViewCompositionalLayoutWithSectionProvider(sectionProvider NSCollectionLayoutSectionInt64Handler) NSCollectionViewCompositionalLayout {
+func NewNSCollectionViewCompositionalLayoutWithSectionProvider(sectionProvider NSCollectionLayoutSectionInt64Handler) NSCollectionViewCompositionalLayout {
 	_block0, _ := NewNSCollectionLayoutSectionInt64Block(sectionProvider)
 	instance := getNSCollectionViewCompositionalLayoutClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithSectionProvider:"), _block0)
 	return NSCollectionViewCompositionalLayoutFromID(rv)
 }
 
+// Deprecated: Use [NewNSCollectionViewCompositionalLayoutWithSectionProvider] instead.
+//
+//go:fix inline
+func NewCollectionViewCompositionalLayoutWithSectionProvider(sectionProvider NSCollectionLayoutSectionInt64Handler) NSCollectionViewCompositionalLayout {
+	return NewNSCollectionViewCompositionalLayoutWithSectionProvider(sectionProvider)
+}
+
 // Creates a compositional layout object with a section provider and an
 // additional configuration.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSCollectionViewCompositionalLayout/init(sectionProvider:configuration:)
-func NewCollectionViewCompositionalLayoutWithSectionProviderConfiguration(sectionProvider NSCollectionLayoutSectionInt64Handler, configuration INSCollectionViewCompositionalLayoutConfiguration) NSCollectionViewCompositionalLayout {
+func NewNSCollectionViewCompositionalLayoutWithSectionProviderConfiguration(sectionProvider NSCollectionLayoutSectionInt64Handler, configuration INSCollectionViewCompositionalLayoutConfiguration) NSCollectionViewCompositionalLayout {
 	_block0, _ := NewNSCollectionLayoutSectionInt64Block(sectionProvider)
 	instance := getNSCollectionViewCompositionalLayoutClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithSectionProvider:configuration:"), _block0, configuration)
 	return NSCollectionViewCompositionalLayoutFromID(rv)
+}
+
+// Deprecated: Use [NewNSCollectionViewCompositionalLayoutWithSectionProviderConfiguration] instead.
+//
+//go:fix inline
+func NewCollectionViewCompositionalLayoutWithSectionProviderConfiguration(sectionProvider NSCollectionLayoutSectionInt64Handler, configuration INSCollectionViewCompositionalLayoutConfiguration) NSCollectionViewCompositionalLayout {
+	return NewNSCollectionViewCompositionalLayoutWithSectionProviderConfiguration(sectionProvider, configuration)
 }
 
 // Creates a compositional layout object with a single section.

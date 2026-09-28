@@ -74,6 +74,10 @@ func (nc NSCandidateListTouchBarItemClass) Alloc() NSCandidateListTouchBarItem {
 //   - [NSCandidateListTouchBarItem.IsCandidateListVisible]: A Boolean value that represents the visibility of this item’s candidate list.
 //   - [NSCandidateListTouchBarItem.UpdateWithInsertionPointVisibility]: Updates the candidate list visibility configuration based on the client’s insertion point state.
 //
+// # Configuring bar customization
+//
+//   - [NSCandidateListTouchBarItem.SetCustomizationLabel]: The user-visible string identifying this item during bar customization.
+//
 // See: https://developer.apple.com/documentation/AppKit/NSCandidateListTouchBarItem
 type NSCandidateListTouchBarItem struct {
 	NSTouchBarItem
@@ -120,6 +124,10 @@ func NSCandidateListTouchBarItemFromID(id objc.ID) NSCandidateListTouchBarItem {
 //   - [INSCandidateListTouchBarItem.IsCandidateListVisible]: A Boolean value that represents the visibility of this item’s candidate list.
 //   - [INSCandidateListTouchBarItem.UpdateWithInsertionPointVisibility]: Updates the candidate list visibility configuration based on the client’s insertion point state.
 //
+// # Configuring bar customization
+//
+//   - [INSCandidateListTouchBarItem.SetCustomizationLabel]: The user-visible string identifying this item during bar customization.
+//
 // See: https://developer.apple.com/documentation/AppKit/NSCandidateListTouchBarItem
 type INSCandidateListTouchBarItem interface {
 	INSTouchBarItem
@@ -161,6 +169,11 @@ type INSCandidateListTouchBarItem interface {
 	IsCandidateListVisible() bool
 	// Updates the candidate list visibility configuration based on the client’s insertion point state.
 	UpdateWithInsertionPointVisibility(isVisible bool)
+
+	// Topic: Configuring bar customization
+
+	// The user-visible string identifying this item during bar customization.
+	SetCustomizationLabel(value string)
 }
 
 // Init initializes the instance.
@@ -182,13 +195,27 @@ func NewNSCandidateListTouchBarItem() NSCandidateListTouchBarItem {
 	return rv
 }
 
+// Deprecated: Use [NewNSCandidateListTouchBarItem] instead.
+//
+//go:fix inline
+func NewCandidateListTouchBarItem() NSCandidateListTouchBarItem {
+	return NewNSCandidateListTouchBarItem()
+}
+
 // Initializes and returns a new item from a storyboard or nib file.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTouchBarItem/init(coder:)
-func NewCandidateListTouchBarItemWithCoder(coder foundation.INSCoder) NSCandidateListTouchBarItem {
+func NewNSCandidateListTouchBarItemWithCoder(coder foundation.INSCoder) NSCandidateListTouchBarItem {
 	instance := getNSCandidateListTouchBarItemClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSCandidateListTouchBarItemFromID(rv)
+}
+
+// Deprecated: Use [NewNSCandidateListTouchBarItemWithCoder] instead.
+//
+//go:fix inline
+func NewCandidateListTouchBarItemWithCoder(coder foundation.INSCoder) NSCandidateListTouchBarItem {
+	return NewNSCandidateListTouchBarItemWithCoder(coder)
 }
 
 // Creates a new item with the specified identifier.
@@ -199,10 +226,17 @@ func NewCandidateListTouchBarItemWithCoder(coder foundation.INSCoder) NSCandidat
 // every item, except for space items.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTouchBarItem/init(identifier:)
-func NewCandidateListTouchBarItemWithIdentifier(identifier NSTouchBarItemIdentifier) NSCandidateListTouchBarItem {
+func NewNSCandidateListTouchBarItemWithIdentifier(identifier NSTouchBarItemIdentifier) NSCandidateListTouchBarItem {
 	instance := getNSCandidateListTouchBarItemClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithIdentifier:"), objc.String(string(identifier)))
 	return NSCandidateListTouchBarItemFromID(rv)
+}
+
+// Deprecated: Use [NewNSCandidateListTouchBarItemWithIdentifier] instead.
+//
+//go:fix inline
+func NewCandidateListTouchBarItemWithIdentifier(identifier NSTouchBarItemIdentifier) NSCandidateListTouchBarItem {
+	return NewNSCandidateListTouchBarItemWithIdentifier(identifier)
 }
 
 // Sets an array of candidate objects to be displayed in the candidate list
@@ -385,4 +419,11 @@ func (c NSCandidateListTouchBarItem) SetCollapsed(value bool) {
 func (c NSCandidateListTouchBarItem) IsCandidateListVisible() bool {
 	rv := objc.Send[bool](c.ID, objc.Sel("isCandidateListVisible"))
 	return rv
+}
+
+// SetCustomizationLabel sets the customizationLabel property. The superclass provides its getter.
+//
+// See: https://developer.apple.com/documentation/AppKit/NSCandidateListTouchBarItem/customizationLabel
+func (c NSCandidateListTouchBarItem) SetCustomizationLabel(value string) {
+	objc.Send[struct{}](c.ID, objc.Sel("setCustomizationLabel:"), objc.String(value))
 }

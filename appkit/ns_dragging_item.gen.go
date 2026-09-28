@@ -159,6 +159,13 @@ func NewNSDraggingItem() NSDraggingItem {
 	return rv
 }
 
+// Deprecated: Use [NewNSDraggingItem] instead.
+//
+//go:fix inline
+func NewDraggingItem() NSDraggingItem {
+	return NewNSDraggingItem()
+}
+
 // Creates and returns a dragging item using the specified content.
 //
 // pasteboardWriter: The object that provides the dragging content. The object must implement
@@ -179,10 +186,17 @@ func NewNSDraggingItem() NSDraggingItem {
 // The designated initializer.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSDraggingItem/init(pasteboardWriter:)
-func NewDraggingItemWithPasteboardWriter(pasteboardWriter NSPasteboardWriting) NSDraggingItem {
+func NewNSDraggingItemWithPasteboardWriter(pasteboardWriter NSPasteboardWriting) NSDraggingItem {
 	instance := getNSDraggingItemClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithPasteboardWriter:"), pasteboardWriter)
 	return NSDraggingItemFromID(rv)
+}
+
+// Deprecated: Use [NewNSDraggingItemWithPasteboardWriter] instead.
+//
+//go:fix inline
+func NewDraggingItemWithPasteboardWriter(pasteboardWriter NSPasteboardWriting) NSDraggingItem {
+	return NewNSDraggingItemWithPasteboardWriter(pasteboardWriter)
 }
 
 // Creates and returns a dragging item using the specified content.

@@ -150,39 +150,74 @@ func NewNSCollectionLayoutSupplementaryItem() NSCollectionLayoutSupplementaryIte
 	return rv
 }
 
+// Deprecated: Use [NewNSCollectionLayoutSupplementaryItem] instead.
+//
+//go:fix inline
+func NewCollectionLayoutSupplementaryItem() NSCollectionLayoutSupplementaryItem {
+	return NewNSCollectionLayoutSupplementaryItem()
+}
+
 // Creates an item of the specified size.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSCollectionLayoutItem/init(layoutSize:)
-func NewCollectionLayoutSupplementaryItemWithLayoutSize(layoutSize INSCollectionLayoutSize) NSCollectionLayoutSupplementaryItem {
+func NewNSCollectionLayoutSupplementaryItemWithLayoutSize(layoutSize INSCollectionLayoutSize) NSCollectionLayoutSupplementaryItem {
 	rv := objc.Send[objc.ID](objc.ID(getNSCollectionLayoutSupplementaryItemClass().class), objc.Sel("itemWithLayoutSize:"), layoutSize)
 	return NSCollectionLayoutSupplementaryItemFromID(rv)
+}
+
+// Deprecated: Use [NewNSCollectionLayoutSupplementaryItemWithLayoutSize] instead.
+//
+//go:fix inline
+func NewCollectionLayoutSupplementaryItemWithLayoutSize(layoutSize INSCollectionLayoutSize) NSCollectionLayoutSupplementaryItem {
+	return NewNSCollectionLayoutSupplementaryItemWithLayoutSize(layoutSize)
 }
 
 // Creates a supplementary item of the specified size and element kind, with
 // an anchor relative to a container.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSCollectionLayoutSupplementaryItem/init(layoutSize:elementKind:containerAnchor:)
-func NewCollectionLayoutSupplementaryItemWithLayoutSizeElementKindContainerAnchor(layoutSize INSCollectionLayoutSize, elementKind string, containerAnchor INSCollectionLayoutAnchor) NSCollectionLayoutSupplementaryItem {
+func NewNSCollectionLayoutSupplementaryItemWithLayoutSizeElementKindContainerAnchor(layoutSize INSCollectionLayoutSize, elementKind string, containerAnchor INSCollectionLayoutAnchor) NSCollectionLayoutSupplementaryItem {
 	rv := objc.Send[objc.ID](objc.ID(getNSCollectionLayoutSupplementaryItemClass().class), objc.Sel("supplementaryItemWithLayoutSize:elementKind:containerAnchor:"), layoutSize, objc.String(elementKind), containerAnchor)
 	return NSCollectionLayoutSupplementaryItemFromID(rv)
+}
+
+// Deprecated: Use [NewNSCollectionLayoutSupplementaryItemWithLayoutSizeElementKindContainerAnchor] instead.
+//
+//go:fix inline
+func NewCollectionLayoutSupplementaryItemWithLayoutSizeElementKindContainerAnchor(layoutSize INSCollectionLayoutSize, elementKind string, containerAnchor INSCollectionLayoutAnchor) NSCollectionLayoutSupplementaryItem {
+	return NewNSCollectionLayoutSupplementaryItemWithLayoutSizeElementKindContainerAnchor(layoutSize, elementKind, containerAnchor)
 }
 
 // Creates a supplementary item of the specified size and element kind, an
 // anchor relative to a container, and an anchor relative to an item.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSCollectionLayoutSupplementaryItem/init(layoutSize:elementKind:containerAnchor:itemAnchor:)
-func NewCollectionLayoutSupplementaryItemWithLayoutSizeElementKindContainerAnchorItemAnchor(layoutSize INSCollectionLayoutSize, elementKind string, containerAnchor INSCollectionLayoutAnchor, itemAnchor INSCollectionLayoutAnchor) NSCollectionLayoutSupplementaryItem {
+func NewNSCollectionLayoutSupplementaryItemWithLayoutSizeElementKindContainerAnchorItemAnchor(layoutSize INSCollectionLayoutSize, elementKind string, containerAnchor INSCollectionLayoutAnchor, itemAnchor INSCollectionLayoutAnchor) NSCollectionLayoutSupplementaryItem {
 	rv := objc.Send[objc.ID](objc.ID(getNSCollectionLayoutSupplementaryItemClass().class), objc.Sel("supplementaryItemWithLayoutSize:elementKind:containerAnchor:itemAnchor:"), layoutSize, objc.String(elementKind), containerAnchor, itemAnchor)
 	return NSCollectionLayoutSupplementaryItemFromID(rv)
+}
+
+// Deprecated: Use [NewNSCollectionLayoutSupplementaryItemWithLayoutSizeElementKindContainerAnchorItemAnchor] instead.
+//
+//go:fix inline
+func NewCollectionLayoutSupplementaryItemWithLayoutSizeElementKindContainerAnchorItemAnchor(layoutSize INSCollectionLayoutSize, elementKind string, containerAnchor INSCollectionLayoutAnchor, itemAnchor INSCollectionLayoutAnchor) NSCollectionLayoutSupplementaryItem {
+	return NewNSCollectionLayoutSupplementaryItemWithLayoutSizeElementKindContainerAnchorItemAnchor(layoutSize, elementKind, containerAnchor, itemAnchor)
 }
 
 // Creates an item of the specified size with an array of supplementary items
 // to attach to the item.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSCollectionLayoutItem/init(layoutSize:supplementaryItems:)
-func NewCollectionLayoutSupplementaryItemWithLayoutSizeSupplementaryItems(layoutSize INSCollectionLayoutSize, supplementaryItems []NSCollectionLayoutSupplementaryItem) NSCollectionLayoutSupplementaryItem {
+func NewNSCollectionLayoutSupplementaryItemWithLayoutSizeSupplementaryItems(layoutSize INSCollectionLayoutSize, supplementaryItems []NSCollectionLayoutSupplementaryItem) NSCollectionLayoutSupplementaryItem {
 	rv := objc.Send[objc.ID](objc.ID(getNSCollectionLayoutSupplementaryItemClass().class), objc.Sel("itemWithLayoutSize:supplementaryItems:"), layoutSize, objectivec.IObjectSliceToNSArray(supplementaryItems))
 	return NSCollectionLayoutSupplementaryItemFromID(rv)
+}
+
+// Deprecated: Use [NewNSCollectionLayoutSupplementaryItemWithLayoutSizeSupplementaryItems] instead.
+//
+//go:fix inline
+func NewCollectionLayoutSupplementaryItemWithLayoutSizeSupplementaryItems(layoutSize INSCollectionLayoutSize, supplementaryItems []NSCollectionLayoutSupplementaryItem) NSCollectionLayoutSupplementaryItem {
+	return NewNSCollectionLayoutSupplementaryItemWithLayoutSizeSupplementaryItems(layoutSize, supplementaryItems)
 }
 
 // The anchor between the supplementary item and the item it’s attached to.

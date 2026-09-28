@@ -118,6 +118,13 @@ func NewAVMIDIProgramChangeEvent() AVMIDIProgramChangeEvent {
 	return rv
 }
 
+// Deprecated: Use [NewAVMIDIProgramChangeEvent] instead.
+//
+//go:fix inline
+func NewMIDIProgramChangeEvent() AVMIDIProgramChangeEvent {
+	return NewAVMIDIProgramChangeEvent()
+}
+
 // Creates a program change event with a channel and program number.
 //
 // channel: The MIDI channel for the message, between `0` and `15`.
@@ -130,10 +137,17 @@ func NewAVMIDIProgramChangeEvent() AVMIDIProgramChangeEvent {
 // [AVMIDIControlChangeMessageTypeBankSelect] events sent prior to this event.
 //
 // See: https://developer.apple.com/documentation/AVFAudio/AVMIDIProgramChangeEvent/init(channel:programNumber:)
-func NewMIDIProgramChangeEventWithChannelProgramNumber(channel uint32, programNumber uint32) AVMIDIProgramChangeEvent {
+func NewAVMIDIProgramChangeEventWithChannelProgramNumber(channel uint32, programNumber uint32) AVMIDIProgramChangeEvent {
 	instance := getAVMIDIProgramChangeEventClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithChannel:programNumber:"), channel, programNumber)
 	return AVMIDIProgramChangeEventFromID(rv)
+}
+
+// Deprecated: Use [NewAVMIDIProgramChangeEventWithChannelProgramNumber] instead.
+//
+//go:fix inline
+func NewMIDIProgramChangeEventWithChannelProgramNumber(channel uint32, programNumber uint32) AVMIDIProgramChangeEvent {
+	return NewAVMIDIProgramChangeEventWithChannelProgramNumber(channel, programNumber)
 }
 
 // Creates a program change event with a channel and program number.

@@ -310,6 +310,13 @@ func NewAVAudioConverter() AVAudioConverter {
 	return rv
 }
 
+// Deprecated: Use [NewAVAudioConverter] instead.
+//
+//go:fix inline
+func NewAudioConverter() AVAudioConverter {
+	return NewAVAudioConverter()
+}
+
 // Creates an audio converter object from the specified input and output
 // formats.
 //
@@ -323,10 +330,17 @@ func NewAVAudioConverter() AVAudioConverter {
 // possible.
 //
 // See: https://developer.apple.com/documentation/AVFAudio/AVAudioConverter/init(from:to:)
-func NewAudioConverterFromFormatToFormat(fromFormat IAVAudioFormat, toFormat IAVAudioFormat) AVAudioConverter {
+func NewAVAudioConverterFromFormatToFormat(fromFormat IAVAudioFormat, toFormat IAVAudioFormat) AVAudioConverter {
 	instance := getAVAudioConverterClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initFromFormat:toFormat:"), fromFormat, toFormat)
 	return AVAudioConverterFromID(rv)
+}
+
+// Deprecated: Use [NewAVAudioConverterFromFormatToFormat] instead.
+//
+//go:fix inline
+func NewAudioConverterFromFormatToFormat(fromFormat IAVAudioFormat, toFormat IAVAudioFormat) AVAudioConverter {
+	return NewAVAudioConverterFromFormatToFormat(fromFormat, toFormat)
 }
 
 // Creates an audio converter object from the specified input and output

@@ -156,6 +156,13 @@ func NewNSColorSpace() NSColorSpace {
 	return rv
 }
 
+// Deprecated: Use [NewNSColorSpace] instead.
+//
+//go:fix inline
+func NewColorSpace() NSColorSpace {
+	return NewNSColorSpace()
+}
+
 // Initializes and returns a color space object initialized from a Core
 // Graphics color-space object.
 //
@@ -178,17 +185,31 @@ func NewNSColorSpace() NSColorSpace {
 // See: https://developer.apple.com/documentation/AppKit/NSColorSpace/init(cgColorSpace:)
 //
 // [CGColorSpace]: https://developer.apple.com/documentation/CoreGraphics/CGColorSpace
-func NewColorSpaceWithCGColorSpace(cgColorSpace coregraphics.CGColorSpaceRef) NSColorSpace {
+func NewNSColorSpaceWithCGColorSpace(cgColorSpace coregraphics.CGColorSpaceRef) NSColorSpace {
 	instance := getNSColorSpaceClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCGColorSpace:"), cgColorSpace)
 	return NSColorSpaceFromID(rv)
 }
 
+// Deprecated: Use [NewNSColorSpaceWithCGColorSpace] instead.
+//
+//go:fix inline
+func NewColorSpaceWithCGColorSpace(cgColorSpace coregraphics.CGColorSpaceRef) NSColorSpace {
+	return NewNSColorSpaceWithCGColorSpace(cgColorSpace)
+}
+
 // See: https://developer.apple.com/documentation/AppKit/NSColorSpace/init(coder:)
-func NewColorSpaceWithCoder(coder foundation.INSCoder) NSColorSpace {
+func NewNSColorSpaceWithCoder(coder foundation.INSCoder) NSColorSpace {
 	instance := getNSColorSpaceClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSColorSpaceFromID(rv)
+}
+
+// Deprecated: Use [NewNSColorSpaceWithCoder] instead.
+//
+//go:fix inline
+func NewColorSpaceWithCoder(coder foundation.INSCoder) NSColorSpace {
+	return NewNSColorSpaceWithCoder(coder)
 }
 
 // Initializes and returns a color space object from the specified ColorSync
@@ -206,10 +227,17 @@ func NewColorSpaceWithCoder(coder foundation.INSCoder) NSColorSpace {
 // See: https://developer.apple.com/documentation/AppKit/NSColorSpace/init(colorSyncProfile:)
 //
 // [ColorSync Manager]: https://developer.apple.com/documentation/applicationservices/colorsync_manager
-func NewColorSpaceWithColorSyncProfile(prof coregraphics.ColorSyncProfileRef) NSColorSpace {
+func NewNSColorSpaceWithColorSyncProfile(prof coregraphics.ColorSyncProfileRef) NSColorSpace {
 	instance := getNSColorSpaceClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithColorSyncProfile:"), prof)
 	return NSColorSpaceFromID(rv)
+}
+
+// Deprecated: Use [NewNSColorSpaceWithColorSyncProfile] instead.
+//
+//go:fix inline
+func NewColorSpaceWithColorSyncProfile(prof coregraphics.ColorSyncProfileRef) NSColorSpace {
+	return NewNSColorSpaceWithColorSyncProfile(prof)
 }
 
 // Initializes and returns a color space object from the specified ICC
@@ -227,10 +255,17 @@ func NewColorSpaceWithColorSyncProfile(prof coregraphics.ColorSyncProfileRef) NS
 // See: https://developer.apple.com/documentation/AppKit/NSColorSpace/init(iccProfileData:)
 //
 // [International Color Consortium website]: http://www.color.org/icc_specs2.html
-func NewColorSpaceWithICCProfileData(iccData foundation.NSData) NSColorSpace {
+func NewNSColorSpaceWithICCProfileData(iccData foundation.NSData) NSColorSpace {
 	instance := getNSColorSpaceClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithICCProfileData:"), iccData)
 	return NSColorSpaceFromID(rv)
+}
+
+// Deprecated: Use [NewNSColorSpaceWithICCProfileData] instead.
+//
+//go:fix inline
+func NewColorSpaceWithICCProfileData(iccData foundation.NSData) NSColorSpace {
+	return NewNSColorSpaceWithICCProfileData(iccData)
 }
 
 // Initializes and returns a color space object initialized from a Core

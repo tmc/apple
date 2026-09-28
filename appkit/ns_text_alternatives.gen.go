@@ -148,11 +148,25 @@ func NewNSTextAlternatives() NSTextAlternatives {
 	return rv
 }
 
+// Deprecated: Use [NewNSTextAlternatives] instead.
+//
+//go:fix inline
+func NewTextAlternatives() NSTextAlternatives {
+	return NewNSTextAlternatives()
+}
+
 // See: https://developer.apple.com/documentation/AppKit/NSTextAlternatives/init(coder:)
-func NewTextAlternativesWithCoder(coder foundation.INSCoder) NSTextAlternatives {
+func NewNSTextAlternativesWithCoder(coder foundation.INSCoder) NSTextAlternatives {
 	instance := getNSTextAlternativesClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSTextAlternativesFromID(rv)
+}
+
+// Deprecated: Use [NewNSTextAlternativesWithCoder] instead.
+//
+//go:fix inline
+func NewTextAlternativesWithCoder(coder foundation.INSCoder) NSTextAlternatives {
+	return NewNSTextAlternativesWithCoder(coder)
 }
 
 // Initializes an [NSTextAlternatives] instance.
@@ -167,10 +181,17 @@ func NewTextAlternativesWithCoder(coder foundation.INSCoder) NSTextAlternatives 
 // An initialized [NSTextAlternatives] instance.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextAlternatives/init(primaryString:alternativeStrings:)
-func NewTextAlternativesWithPrimaryStringAlternativeStrings(primaryString string, alternativeStrings []string) NSTextAlternatives {
+func NewNSTextAlternativesWithPrimaryStringAlternativeStrings(primaryString string, alternativeStrings []string) NSTextAlternatives {
 	instance := getNSTextAlternativesClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithPrimaryString:alternativeStrings:"), objc.String(primaryString), objectivec.StringSliceToNSArray(alternativeStrings))
 	return NSTextAlternativesFromID(rv)
+}
+
+// Deprecated: Use [NewNSTextAlternativesWithPrimaryStringAlternativeStrings] instead.
+//
+//go:fix inline
+func NewTextAlternativesWithPrimaryStringAlternativeStrings(primaryString string, alternativeStrings []string) NSTextAlternatives {
+	return NewNSTextAlternativesWithPrimaryStringAlternativeStrings(primaryString, alternativeStrings)
 }
 
 // Initializes an [NSTextAlternatives] instance.

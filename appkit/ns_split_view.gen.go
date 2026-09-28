@@ -253,6 +253,13 @@ func NewNSSplitView() NSSplitView {
 	return rv
 }
 
+// Deprecated: Use [NewNSSplitView] instead.
+//
+//go:fix inline
+func NewSplitView() NSSplitView {
+	return NewNSSplitView()
+}
+
 // Initializes a view using from data in the specified coder object.
 //
 // coder: The coder object that contains the view’s configuration details.
@@ -262,10 +269,17 @@ func NewNSSplitView() NSSplitView {
 // An initialized view or `nil` if AppKit couldn’t create the object.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSView/init(coder:)
-func NewSplitViewWithCoder(coder foundation.INSCoder) NSSplitView {
+func NewNSSplitViewWithCoder(coder foundation.INSCoder) NSSplitView {
 	instance := getNSSplitViewClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSSplitViewFromID(rv)
+}
+
+// Deprecated: Use [NewNSSplitViewWithCoder] instead.
+//
+//go:fix inline
+func NewSplitViewWithCoder(coder foundation.INSCoder) NSSplitView {
+	return NewNSSplitViewWithCoder(coder)
 }
 
 // Initializes and returns a newly allocated [NSView] object with a specified
@@ -284,10 +298,17 @@ func NewSplitViewWithCoder(coder foundation.INSCoder) NSSplitView {
 // [NSView] class.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSView/init(frame:)
-func NewSplitViewWithFrame(frameRect corefoundation.CGRect) NSSplitView {
+func NewNSSplitViewWithFrame(frameRect corefoundation.CGRect) NSSplitView {
 	instance := getNSSplitViewClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithFrame:"), frameRect)
 	return NSSplitViewFromID(rv)
+}
+
+// Deprecated: Use [NewNSSplitViewWithFrame] instead.
+//
+//go:fix inline
+func NewSplitViewWithFrame(frameRect corefoundation.CGRect) NSSplitView {
+	return NewNSSplitViewWithFrame(frameRect)
 }
 
 // Adds a view as an arranged split pane.

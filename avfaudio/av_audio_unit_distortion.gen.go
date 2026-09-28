@@ -121,6 +121,13 @@ func NewAVAudioUnitDistortion() AVAudioUnitDistortion {
 	return rv
 }
 
+// Deprecated: Use [NewAVAudioUnitDistortion] instead.
+//
+//go:fix inline
+func NewAudioUnitDistortion() AVAudioUnitDistortion {
+	return NewAVAudioUnitDistortion()
+}
+
 // Creates an audio unit effect object with the specified description.
 //
 // audioComponentDescription: The description of the audio unit to create.
@@ -135,10 +142,17 @@ func NewAVAudioUnitDistortion() AVAudioUnitDistortion {
 // A new [AVAudioUnitEffect] instance.
 //
 // See: https://developer.apple.com/documentation/AVFAudio/AVAudioUnitEffect/init(audioComponentDescription:)
-func NewAudioUnitDistortionWithAudioComponentDescription(audioComponentDescription audiotoolbox.AudioComponentDescription) AVAudioUnitDistortion {
+func NewAVAudioUnitDistortionWithAudioComponentDescription(audioComponentDescription audiotoolbox.AudioComponentDescription) AVAudioUnitDistortion {
 	instance := getAVAudioUnitDistortionClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithAudioComponentDescription:"), audioComponentDescription)
 	return AVAudioUnitDistortionFromID(rv)
+}
+
+// Deprecated: Use [NewAVAudioUnitDistortionWithAudioComponentDescription] instead.
+//
+//go:fix inline
+func NewAudioUnitDistortionWithAudioComponentDescription(audioComponentDescription audiotoolbox.AudioComponentDescription) AVAudioUnitDistortion {
+	return NewAVAudioUnitDistortionWithAudioComponentDescription(audioComponentDescription)
 }
 
 // Configures the audio distortion unit by loading a distortion preset.

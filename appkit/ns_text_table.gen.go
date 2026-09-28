@@ -185,11 +185,25 @@ func NewNSTextTable() NSTextTable {
 	return rv
 }
 
+// Deprecated: Use [NewNSTextTable] instead.
+//
+//go:fix inline
+func NewTextTable() NSTextTable {
+	return NewNSTextTable()
+}
+
 // See: https://developer.apple.com/documentation/AppKit/NSTextBlock/init(coder:)
-func NewTextTableWithCoder(coder foundation.INSCoder) NSTextTable {
+func NewNSTextTableWithCoder(coder foundation.INSCoder) NSTextTable {
 	instance := getNSTextTableClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSTextTableFromID(rv)
+}
+
+// Deprecated: Use [NewNSTextTableWithCoder] instead.
+//
+//go:fix inline
+func NewTextTableWithCoder(coder foundation.INSCoder) NSTextTable {
+	return NewNSTextTableWithCoder(coder)
 }
 
 // Returns the rectangle within which glyphs should be laid out for a text

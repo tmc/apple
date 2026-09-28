@@ -103,6 +103,7 @@ func (gc GCControllerClass) Alloc() GCController {
 //   - [GCController.ExtendedGamepad]: The extended gamepad profile.
 //   - [GCController.MicroGamepad]: The micro gamepad profile.
 //   - [GCController.Motion]: The motion input profile.
+//   - [GCController.Gamepad]: The gamepad profile.
 //
 // # Identifying controllers and displaying a player index
 //
@@ -119,6 +120,11 @@ func (gc GCControllerClass) Alloc() GCController {
 //
 //   - [GCController.Capture]: Returns a snapshot of the controller with its current element values.
 //   - [GCController.IsSnapshot]: A Boolean value that indicates whether the controller is a snapshot of a controller.
+//
+// # Responding to a paused controller or controller event
+//
+//   - [GCController.ControllerPausedHandler]: The block that the framework calls when the user presses the pause button on the controller.
+//   - [GCController.SetControllerPausedHandler]
 //
 // See: https://developer.apple.com/documentation/GameController/GCController
 type GCController struct {
@@ -151,6 +157,7 @@ func GCControllerFromID(id objc.ID) GCController {
 //   - [IGCController.ExtendedGamepad]: The extended gamepad profile.
 //   - [IGCController.MicroGamepad]: The micro gamepad profile.
 //   - [IGCController.Motion]: The motion input profile.
+//   - [IGCController.Gamepad]: The gamepad profile.
 //
 // # Identifying controllers and displaying a player index
 //
@@ -167,6 +174,11 @@ func GCControllerFromID(id objc.ID) GCController {
 //
 //   - [IGCController.Capture]: Returns a snapshot of the controller with its current element values.
 //   - [IGCController.IsSnapshot]: A Boolean value that indicates whether the controller is a snapshot of a controller.
+//
+// # Responding to a paused controller or controller event
+//
+//   - [IGCController.ControllerPausedHandler]: The block that the framework calls when the user presses the pause button on the controller.
+//   - [IGCController.SetControllerPausedHandler]
 //
 // See: https://developer.apple.com/documentation/GameController/GCController
 type IGCController interface {
@@ -190,6 +202,8 @@ type IGCController interface {
 	MicroGamepad() IGCMicroGamepad
 	// The motion input profile.
 	Motion() IGCMotion
+	// The gamepad profile.
+	Gamepad() IGCGamepad
 
 	// Topic: Identifying controllers and displaying a player index
 
@@ -212,6 +226,12 @@ type IGCController interface {
 	Capture() IGCController
 	// A Boolean value that indicates whether the controller is a snapshot of a controller.
 	IsSnapshot() bool
+
+	// Topic: Responding to a paused controller or controller event
+
+	// The block that the framework calls when the user presses the pause button on the controller.
+	ControllerPausedHandler() GCControllerHandler
+	SetControllerPausedHandler(value GCControllerHandler)
 
 	// The dispatch queue that the framework uses to call element value change handlers.
 	HandlerQueue() dispatch.Queue
@@ -503,6 +523,21 @@ func (g GCController) PhysicalInputProfile() IGCPhysicalInputProfile {
 	return GCPhysicalInputProfileFromID(objc.ID(rv))
 }
 
+// The gamepad profile.
+//
+// # Discussion
+//
+// If the controller supports the gamepad profile, this property is a
+// [GCGamepad] object that you use to access the input elements of the
+// controller. If the controller doesn’t support the gamepad profile, this
+// property is `nil`.
+//
+// See: https://developer.apple.com/documentation/GameController/GCController/gamepad
+func (g GCController) Gamepad() IGCGamepad {
+	rv := objc.Send[objc.ID](g.ID, objc.Sel("gamepad"))
+	return GCGamepadFromID(objc.ID(rv))
+}
+
 // The player index for the controller.
 //
 // # Discussion
@@ -585,6 +620,29 @@ func (g GCController) Light() IGCDeviceLight {
 func (g GCController) IsSnapshot() bool {
 	rv := objc.Send[bool](g.ID, objc.Sel("isSnapshot"))
 	return rv
+}
+
+// The block that the framework calls when the user presses the pause button
+// on the controller.
+//
+// # Discussion
+//
+// Implement this handler to toggle between pausing and resuming gameplay.
+// Provide an interface that displays when the user pauses the game, and
+// allows the user to resume gameplay. If your game suspends gameplay for some
+// other reason, also implement this handler to resume gameplay when it’s
+// possible.
+//
+// See: https://developer.apple.com/documentation/GameController/GCController/controllerPausedHandler
+func (g GCController) ControllerPausedHandler() GCControllerHandler {
+	rv := objc.Send[objc.ID](g.ID, objc.Sel("controllerPausedHandler"))
+	_ = rv
+	return nil
+}
+func (g GCController) SetControllerPausedHandler(value GCControllerHandler) {
+	block, cleanup := NewGCControllerBlock(value)
+	defer cleanup()
+	objc.Send[struct{}](g.ID, objc.Sel("setControllerPausedHandler:"), block)
 }
 
 // The most recently used game controller.

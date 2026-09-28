@@ -127,6 +127,13 @@ func NewWKWebsiteDataRecord() WKWebsiteDataRecord {
 	return rv
 }
 
+// Deprecated: Use [NewWKWebsiteDataRecord] instead.
+//
+//go:fix inline
+func NewWebsiteDataRecord() WKWebsiteDataRecord {
+	return NewWKWebsiteDataRecord()
+}
+
 // The display name for the data record.
 //
 // # Discussion

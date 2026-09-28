@@ -49,7 +49,7 @@ type GLKQuaternion unsafe.Pointer
 // GLKTextureLoaderCallback is signature for the block executed after an asynchronous texture loading operation completes.
 //
 // See: https://developer.apple.com/documentation/GLKit/GLKTextureLoaderCallback
-type GLKTextureLoaderCallback = func(*uintptr, foundation.NSError)
+type GLKTextureLoaderCallback = func(GLKTextureInfo, foundation.NSError)
 
 // GLKVector2 is a representation of a 2-component vector.
 //

@@ -107,6 +107,13 @@ func NewMPSGraphCreateSparseOpDescriptor() MPSGraphCreateSparseOpDescriptor {
 	return rv
 }
 
+// Deprecated: Use [NewMPSGraphCreateSparseOpDescriptor] instead.
+//
+//go:fix inline
+func NewGraphCreateSparseOpDescriptor() MPSGraphCreateSparseOpDescriptor {
+	return NewMPSGraphCreateSparseOpDescriptor()
+}
+
 // Creates a descriptor for a sparse tensor.
 //
 // sparseStorageType: A sparseStorageType.

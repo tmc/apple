@@ -127,14 +127,28 @@ func NewNSPDFImageRep() NSPDFImageRep {
 	return rv
 }
 
+// Deprecated: Use [NewNSPDFImageRep] instead.
+//
+//go:fix inline
+func NewPDFImageRep() NSPDFImageRep {
+	return NewNSPDFImageRep()
+}
+
 // Creates and returns an image representation object from data in an
 // unarchiver.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSImageRep/init(coder:)
-func NewPDFImageRepWithCoder(coder foundation.INSCoder) NSPDFImageRep {
+func NewNSPDFImageRepWithCoder(coder foundation.INSCoder) NSPDFImageRep {
 	instance := getNSPDFImageRepClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSPDFImageRepFromID(rv)
+}
+
+// Deprecated: Use [NewNSPDFImageRepWithCoder] instead.
+//
+//go:fix inline
+func NewPDFImageRepWithCoder(coder foundation.INSCoder) NSPDFImageRep {
+	return NewNSPDFImageRepWithCoder(coder)
 }
 
 // Returns a representation of an image initialized with the specified PDF
@@ -149,10 +163,17 @@ func NewPDFImageRepWithCoder(coder foundation.INSCoder) NSPDFImageRep {
 // the PDF file format.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSPDFImageRep/init(data:)
-func NewPDFImageRepWithData(pdfData foundation.NSData) NSPDFImageRep {
+func NewNSPDFImageRepWithData(pdfData foundation.NSData) NSPDFImageRep {
 	instance := getNSPDFImageRepClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithData:"), pdfData)
 	return NSPDFImageRepFromID(rv)
+}
+
+// Deprecated: Use [NewNSPDFImageRepWithData] instead.
+//
+//go:fix inline
+func NewPDFImageRepWithData(pdfData foundation.NSData) NSPDFImageRep {
+	return NewNSPDFImageRepWithData(pdfData)
 }
 
 // Returns a representation of an image initialized with the specified PDF

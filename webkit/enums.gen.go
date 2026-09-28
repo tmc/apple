@@ -6,6 +6,7 @@ import (
 	"fmt"
 )
 
+// Deprecated: Deprecated since macOS 10.14.
 // See: https://developer.apple.com/documentation/WebKit/DOMEventExceptionCode
 type DOMEventExceptionCode uint32
 
@@ -22,6 +23,7 @@ func (e DOMEventExceptionCode) String() string {
 	}
 }
 
+// Deprecated: Deprecated since macOS 10.14.
 // See: https://developer.apple.com/documentation/WebKit/DOMExceptionCode
 type DOMExceptionCode uint32
 
@@ -80,6 +82,7 @@ func (e DOMExceptionCode) String() string {
 	}
 }
 
+// Deprecated: Deprecated since macOS 10.14.
 // See: https://developer.apple.com/documentation/WebKit/DOMRangeExceptionCode
 type DOMRangeExceptionCode uint32
 
@@ -99,6 +102,7 @@ func (e DOMRangeExceptionCode) String() string {
 	}
 }
 
+// Deprecated: Deprecated since macOS 10.14.
 // See: https://developer.apple.com/documentation/WebKit/DOMXPathExceptionCode
 type DOMXPathExceptionCode uint32
 
@@ -679,11 +683,6 @@ func (e WKCookiePolicy) String() string {
 	}
 }
 
-// See: https://developer.apple.com/documentation/WebKit/WKDataDetectorTypes
-type WKDataDetectorTypes uint
-
-const ()
-
 // See: https://developer.apple.com/documentation/WebKit/WKDialogResult
 type WKDialogResult int
 
@@ -1092,11 +1091,6 @@ func (e WKSecurityRestrictionMode) String() string {
 		return fmt.Sprintf("WKSecurityRestrictionMode(%d)", e)
 	}
 }
-
-// See: https://developer.apple.com/documentation/WebKit/WKSelectionGranularity
-type WKSelectionGranularity int
-
-const ()
 
 // See: https://developer.apple.com/documentation/WebKit/WKUserInterfaceDirectionPolicy
 type WKUserInterfaceDirectionPolicy int
@@ -1523,6 +1517,7 @@ func (e WKWebpagePreferencesUpgradeToHTTPSPolicy) String() string {
 	}
 }
 
+// Deprecated: Deprecated since macOS 10.14.
 // See: https://developer.apple.com/documentation/WebKit/WebCacheModel
 type WebCacheModel uint
 
@@ -1548,6 +1543,7 @@ func (e WebCacheModel) String() string {
 	}
 }
 
+// Deprecated: Deprecated since macOS 10.14.
 // See: https://developer.apple.com/documentation/WebKit/WebDragDestinationAction
 type WebDragDestinationAction uint
 
@@ -1581,6 +1577,7 @@ func (e WebDragDestinationAction) String() string {
 	}
 }
 
+// Deprecated: Deprecated since macOS 10.14.
 // See: https://developer.apple.com/documentation/WebKit/WebDragSourceAction
 type WebDragSourceAction uint
 
@@ -1803,6 +1800,7 @@ func (e WebMenuItem) String() string {
 	}
 }
 
+// Deprecated: Deprecated since macOS 10.14.
 // See: https://developer.apple.com/documentation/WebKit/WebNavigationType
 type WebNavigationType int
 
@@ -1840,6 +1838,7 @@ func (e WebNavigationType) String() string {
 	}
 }
 
+// Deprecated: Deprecated since macOS 10.14.
 // See: https://developer.apple.com/documentation/WebKit/WebViewInsertAction
 type WebViewInsertAction int
 

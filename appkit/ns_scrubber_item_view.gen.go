@@ -86,6 +86,13 @@ func NewNSScrubberItemView() NSScrubberItemView {
 	return rv
 }
 
+// Deprecated: Use [NewNSScrubberItemView] instead.
+//
+//go:fix inline
+func NewScrubberItemView() NSScrubberItemView {
+	return NewNSScrubberItemView()
+}
+
 // Initializes a view using from data in the specified coder object.
 //
 // coder: The coder object that contains the view’s configuration details.
@@ -95,10 +102,17 @@ func NewNSScrubberItemView() NSScrubberItemView {
 // An initialized view or `nil` if AppKit couldn’t create the object.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSView/init(coder:)
-func NewScrubberItemViewWithCoder(coder foundation.INSCoder) NSScrubberItemView {
+func NewNSScrubberItemViewWithCoder(coder foundation.INSCoder) NSScrubberItemView {
 	instance := getNSScrubberItemViewClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSScrubberItemViewFromID(rv)
+}
+
+// Deprecated: Use [NewNSScrubberItemViewWithCoder] instead.
+//
+//go:fix inline
+func NewScrubberItemViewWithCoder(coder foundation.INSCoder) NSScrubberItemView {
+	return NewNSScrubberItemViewWithCoder(coder)
 }
 
 // Initializes and returns a newly allocated [NSView] object with a specified
@@ -117,8 +131,15 @@ func NewScrubberItemViewWithCoder(coder foundation.INSCoder) NSScrubberItemView 
 // [NSView] class.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSView/init(frame:)
-func NewScrubberItemViewWithFrame(frameRect corefoundation.CGRect) NSScrubberItemView {
+func NewNSScrubberItemViewWithFrame(frameRect corefoundation.CGRect) NSScrubberItemView {
 	instance := getNSScrubberItemViewClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithFrame:"), frameRect)
 	return NSScrubberItemViewFromID(rv)
+}
+
+// Deprecated: Use [NewNSScrubberItemViewWithFrame] instead.
+//
+//go:fix inline
+func NewScrubberItemViewWithFrame(frameRect corefoundation.CGRect) NSScrubberItemView {
+	return NewNSScrubberItemViewWithFrame(frameRect)
 }

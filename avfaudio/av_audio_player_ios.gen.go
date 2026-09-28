@@ -8,7 +8,6 @@ import (
 	"unsafe"
 
 	"github.com/tmc/apple/objc"
-	"github.com/tmc/apple/objectivec"
 )
 
 // The intended spatial experience for this player.
@@ -32,12 +31,10 @@ func (a AVAudioPlayer) SetIntendedSpatialExperience(value unsafe.Pointer) {
 // property to assign output to play to different channels.
 //
 // See: https://developer.apple.com/documentation/AVFAudio/AVAudioPlayer/channelAssignments
-func (a AVAudioPlayer) ChannelAssignments() []objectivec.IObject {
+func (a AVAudioPlayer) ChannelAssignments() []objc.ID {
 	rv := objc.Send[[]objc.ID](a.ID, objc.Sel("channelAssignments"))
-	return objc.ConvertSlice(rv, func(id objc.ID) objectivec.IObject {
-		return objectivec.Object{ID: id}
-	})
+	return rv
 }
-func (a AVAudioPlayer) SetChannelAssignments(value []objectivec.IObject) {
-	objc.Send[struct{}](a.ID, objc.Sel("setChannelAssignments:"), objectivec.IObjectSliceToNSArray(value))
+func (a AVAudioPlayer) SetChannelAssignments(value []objc.ID) {
+	objc.Send[struct{}](a.ID, objc.Sel("setChannelAssignments:"), value)
 }

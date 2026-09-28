@@ -134,6 +134,13 @@ func NewWKWebExtensionDataRecord() WKWebExtensionDataRecord {
 	return rv
 }
 
+// Deprecated: Use [NewWKWebExtensionDataRecord] instead.
+//
+//go:fix inline
+func NewWebExtensionDataRecord() WKWebExtensionDataRecord {
+	return NewWKWebExtensionDataRecord()
+}
+
 // Retrieves the size in bytes of the specific data types in this data record.
 //
 // dataTypes: The set of data types to measure the size for.

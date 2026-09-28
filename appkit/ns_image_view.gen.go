@@ -228,13 +228,27 @@ func NewNSImageView() NSImageView {
 	return rv
 }
 
+// Deprecated: Use [NewNSImageView] instead.
+//
+//go:fix inline
+func NewImageView() NSImageView {
+	return NewNSImageView()
+}
+
 // Initializes a control with data in an unarchiver.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSControl/init(coder:)
-func NewImageViewWithCoder(coder foundation.INSCoder) NSImageView {
+func NewNSImageViewWithCoder(coder foundation.INSCoder) NSImageView {
 	instance := getNSImageViewClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSImageViewFromID(rv)
+}
+
+// Deprecated: Use [NewNSImageViewWithCoder] instead.
+//
+//go:fix inline
+func NewImageViewWithCoder(coder foundation.INSCoder) NSImageView {
+	return NewNSImageViewWithCoder(coder)
 }
 
 // Initializes a control with the specified frame rectangle.
@@ -257,10 +271,17 @@ func NewImageViewWithCoder(coder foundation.INSCoder) NSImageView {
 // initializer for [NSControl].
 //
 // See: https://developer.apple.com/documentation/AppKit/NSControl/init(frame:)
-func NewImageViewWithFrame(frameRect corefoundation.CGRect) NSImageView {
+func NewNSImageViewWithFrame(frameRect corefoundation.CGRect) NSImageView {
 	instance := getNSImageViewClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithFrame:"), frameRect)
 	return NSImageViewFromID(rv)
+}
+
+// Deprecated: Use [NewNSImageViewWithFrame] instead.
+//
+//go:fix inline
+func NewImageViewWithFrame(frameRect corefoundation.CGRect) NSImageView {
+	return NewNSImageViewWithFrame(frameRect)
 }
 
 // Creates a non-editable image view containing the provided image. The image
@@ -274,9 +295,16 @@ func NewImageViewWithFrame(frameRect corefoundation.CGRect) NSImageView {
 // An initialized image view.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSImageView/init(image:)
-func NewImageViewWithImage(image INSImage) NSImageView {
+func NewNSImageViewWithImage(image INSImage) NSImageView {
 	rv := objc.Send[objc.ID](objc.ID(getNSImageViewClass().class), objc.Sel("imageViewWithImage:"), image)
 	return NSImageViewFromID(rv)
+}
+
+// Deprecated: Use [NewNSImageViewWithImage] instead.
+//
+//go:fix inline
+func NewImageViewWithImage(image INSImage) NSImageView {
+	return NewNSImageViewWithImage(image)
 }
 
 // Adds a symbol effect to the image view with default options and animation.

@@ -243,8 +243,8 @@ type INSObjectController interface {
 	// Topic: Setting the content class
 
 	// The object class to use when creating new objects.
-	ObjectClass() objectivec.Class
-	SetObjectClass(value objectivec.Class)
+	ObjectClass() objc.Class
+	SetObjectClass(value objc.Class)
 
 	// Topic: Managing objects
 
@@ -322,11 +322,25 @@ func NewNSObjectController() NSObjectController {
 	return rv
 }
 
+// Deprecated: Use [NewNSObjectController] instead.
+//
+//go:fix inline
+func NewObjectController() NSObjectController {
+	return NewNSObjectController()
+}
+
 // See: https://developer.apple.com/documentation/AppKit/NSObjectController/init(coder:)
-func NewObjectControllerWithCoder(coder foundation.INSCoder) NSObjectController {
+func NewNSObjectControllerWithCoder(coder foundation.INSCoder) NSObjectController {
 	instance := getNSObjectControllerClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSObjectControllerFromID(rv)
+}
+
+// Deprecated: Use [NewNSObjectControllerWithCoder] instead.
+//
+//go:fix inline
+func NewObjectControllerWithCoder(coder foundation.INSCoder) NSObjectController {
+	return NewNSObjectControllerWithCoder(coder)
 }
 
 // Initializes and returns an [NSObjectController] object with the given
@@ -340,10 +354,17 @@ func NewObjectControllerWithCoder(coder foundation.INSCoder) NSObjectController 
 // `content`.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSObjectController/init(content:)
-func NewObjectControllerWithContent(content objectivec.IObject) NSObjectController {
+func NewNSObjectControllerWithContent(content objectivec.IObject) NSObjectController {
 	instance := getNSObjectControllerClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithContent:"), content)
 	return NSObjectControllerFromID(rv)
+}
+
+// Deprecated: Use [NewNSObjectControllerWithContent] instead.
+//
+//go:fix inline
+func NewObjectControllerWithContent(content objectivec.IObject) NSObjectController {
+	return NewNSObjectControllerWithContent(content)
 }
 
 // Initializes and returns an [NSObjectController] object with the given
@@ -601,11 +622,11 @@ func (o NSObjectController) SetAutomaticallyPreparesContent(value bool) {
 // arguments.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSObjectController/objectClass
-func (o NSObjectController) ObjectClass() objectivec.Class {
-	rv := objc.Send[objectivec.Class](o.ID, objc.Sel("objectClass"))
-	return objectivec.Class(rv)
+func (o NSObjectController) ObjectClass() objc.Class {
+	rv := objc.Send[objc.Class](o.ID, objc.Sel("objectClass"))
+	return rv
 }
-func (o NSObjectController) SetObjectClass(value objectivec.Class) {
+func (o NSObjectController) SetObjectClass(value objc.Class) {
 	objc.Send[struct{}](o.ID, objc.Sel("setObjectClass:"), value)
 }
 

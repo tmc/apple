@@ -91,6 +91,13 @@ func NewSKPhysicsJointFixed() SKPhysicsJointFixed {
 	return rv
 }
 
+// Deprecated: Use [NewSKPhysicsJointFixed] instead.
+//
+//go:fix inline
+func NewPhysicsJointFixed() SKPhysicsJointFixed {
+	return NewSKPhysicsJointFixed()
+}
+
 // Creates a new fixed joint.
 //
 // bodyA: The first body to connect. The body must be connected to a node that is

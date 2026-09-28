@@ -198,11 +198,25 @@ func NewNSTrackingArea() NSTrackingArea {
 	return rv
 }
 
+// Deprecated: Use [NewNSTrackingArea] instead.
+//
+//go:fix inline
+func NewTrackingArea() NSTrackingArea {
+	return NewNSTrackingArea()
+}
+
 // See: https://developer.apple.com/documentation/AppKit/NSTrackingArea/init(coder:)
-func NewTrackingAreaWithCoder(coder foundation.INSCoder) NSTrackingArea {
+func NewNSTrackingAreaWithCoder(coder foundation.INSCoder) NSTrackingArea {
 	instance := getNSTrackingAreaClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSTrackingAreaFromID(rv)
+}
+
+// Deprecated: Use [NewNSTrackingAreaWithCoder] instead.
+//
+//go:fix inline
+func NewTrackingAreaWithCoder(coder foundation.INSCoder) NSTrackingArea {
+	return NewNSTrackingAreaWithCoder(coder)
 }
 
 // Initializes and returns an object defining a region of a view to receive
@@ -257,10 +271,17 @@ func NewTrackingAreaWithCoder(coder foundation.INSCoder) NSTrackingArea {
 // See: https://developer.apple.com/documentation/AppKit/NSTrackingArea/init(rect:options:owner:userInfo:)
 //
 // [NSTrackingArea.Options]: https://developer.apple.com/documentation/AppKit/NSTrackingArea/Options-swift.struct
-func NewTrackingAreaWithRectOptionsOwnerUserInfo(rect corefoundation.CGRect, options NSTrackingAreaOptions, owner objectivec.IObject, userInfo foundation.INSDictionary) NSTrackingArea {
+func NewNSTrackingAreaWithRectOptionsOwnerUserInfo(rect corefoundation.CGRect, options NSTrackingAreaOptions, owner objectivec.IObject, userInfo foundation.INSDictionary) NSTrackingArea {
 	instance := getNSTrackingAreaClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithRect:options:owner:userInfo:"), rect, options, owner, userInfo)
 	return NSTrackingAreaFromID(rv)
+}
+
+// Deprecated: Use [NewNSTrackingAreaWithRectOptionsOwnerUserInfo] instead.
+//
+//go:fix inline
+func NewTrackingAreaWithRectOptionsOwnerUserInfo(rect corefoundation.CGRect, options NSTrackingAreaOptions, owner objectivec.IObject, userInfo foundation.INSDictionary) NSTrackingArea {
+	return NewNSTrackingAreaWithRectOptionsOwnerUserInfo(rect, options, owner, userInfo)
 }
 
 // Initializes and returns an object defining a region of a view to receive

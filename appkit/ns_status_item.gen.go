@@ -76,6 +76,31 @@ func (nc NSStatusItemClass) Alloc() NSStatusItem {
 //   - [NSStatusItem.AutosaveName]: A unique name for saving and restoring information about a status item.
 //   - [NSStatusItem.SetAutosaveName]
 //
+// # Deprecated
+//
+//   - [NSStatusItem.IsEnabled]: A Boolean that indicates whether the status item is enabled to respond to clicks.
+//   - [NSStatusItem.SetEnabled]
+//   - [NSStatusItem.Target]: The target object to which the status item’s action message is sent when the status item is clicked.
+//   - [NSStatusItem.SetTarget]
+//   - [NSStatusItem.Action]: The selector that is sent to the status item’s target when the status item is clicked.
+//   - [NSStatusItem.SetAction]
+//   - [NSStatusItem.DoubleAction]: The selector that is sent to the status item’s target when the status item is double-clicked.
+//   - [NSStatusItem.SetDoubleAction]
+//   - [NSStatusItem.Title]: The string that is displayed at the status item’s position in the status bar.
+//   - [NSStatusItem.SetTitle]
+//   - [NSStatusItem.AttributedTitle]: The attributed string that is displayed at the status item’s position in the status bar.
+//   - [NSStatusItem.SetAttributedTitle]
+//   - [NSStatusItem.Image]: The image that is displayed at the status item’s position in the status bar.
+//   - [NSStatusItem.SetImage]
+//   - [NSStatusItem.AlternateImage]: The alternate image to be displayed when a status bar item is highlighted.
+//   - [NSStatusItem.SetAlternateImage]
+//   - [NSStatusItem.HighlightMode]: A Boolean that indicates whether the status item is highlighted when it is clicked.
+//   - [NSStatusItem.SetHighlightMode]
+//   - [NSStatusItem.ToolTip]: The tool tip string that is displayed when the cursor pauses over the status item.
+//   - [NSStatusItem.SetToolTip]
+//   - [NSStatusItem.View]: The custom view that is displayed at the status item’s position in the status bar.
+//   - [NSStatusItem.SetView]
+//
 // See: https://developer.apple.com/documentation/AppKit/NSStatusItem
 type NSStatusItem struct {
 	objectivec.Object
@@ -117,6 +142,31 @@ func NSStatusItemFromID(id objc.ID) NSStatusItem {
 //   - [INSStatusItem.AutosaveName]: A unique name for saving and restoring information about a status item.
 //   - [INSStatusItem.SetAutosaveName]
 //
+// # Deprecated
+//
+//   - [INSStatusItem.IsEnabled]: A Boolean that indicates whether the status item is enabled to respond to clicks.
+//   - [INSStatusItem.SetEnabled]
+//   - [INSStatusItem.Target]: The target object to which the status item’s action message is sent when the status item is clicked.
+//   - [INSStatusItem.SetTarget]
+//   - [INSStatusItem.Action]: The selector that is sent to the status item’s target when the status item is clicked.
+//   - [INSStatusItem.SetAction]
+//   - [INSStatusItem.DoubleAction]: The selector that is sent to the status item’s target when the status item is double-clicked.
+//   - [INSStatusItem.SetDoubleAction]
+//   - [INSStatusItem.Title]: The string that is displayed at the status item’s position in the status bar.
+//   - [INSStatusItem.SetTitle]
+//   - [INSStatusItem.AttributedTitle]: The attributed string that is displayed at the status item’s position in the status bar.
+//   - [INSStatusItem.SetAttributedTitle]
+//   - [INSStatusItem.Image]: The image that is displayed at the status item’s position in the status bar.
+//   - [INSStatusItem.SetImage]
+//   - [INSStatusItem.AlternateImage]: The alternate image to be displayed when a status bar item is highlighted.
+//   - [INSStatusItem.SetAlternateImage]
+//   - [INSStatusItem.HighlightMode]: A Boolean that indicates whether the status item is highlighted when it is clicked.
+//   - [INSStatusItem.SetHighlightMode]
+//   - [INSStatusItem.ToolTip]: The tool tip string that is displayed when the cursor pauses over the status item.
+//   - [INSStatusItem.SetToolTip]
+//   - [INSStatusItem.View]: The custom view that is displayed at the status item’s position in the status bar.
+//   - [INSStatusItem.SetView]
+//
 // See: https://developer.apple.com/documentation/AppKit/NSStatusItem
 type INSStatusItem interface {
 	objectivec.IObject
@@ -151,6 +201,42 @@ type INSStatusItem interface {
 	// A unique name for saving and restoring information about a status item.
 	AutosaveName() NSStatusItemAutosaveName
 	SetAutosaveName(value NSStatusItemAutosaveName)
+
+	// Topic: Deprecated
+
+	// A Boolean that indicates whether the status item is enabled to respond to clicks.
+	IsEnabled() bool
+	SetEnabled(value bool)
+	// The target object to which the status item’s action message is sent when the status item is clicked.
+	Target() objectivec.IObject
+	SetTarget(value objectivec.IObject)
+	// The selector that is sent to the status item’s target when the status item is clicked.
+	Action() objc.SEL
+	SetAction(value objc.SEL)
+	// The selector that is sent to the status item’s target when the status item is double-clicked.
+	DoubleAction() objc.SEL
+	SetDoubleAction(value objc.SEL)
+	// The string that is displayed at the status item’s position in the status bar.
+	Title() string
+	SetTitle(value string)
+	// The attributed string that is displayed at the status item’s position in the status bar.
+	AttributedTitle() foundation.NSAttributedString
+	SetAttributedTitle(value foundation.NSAttributedString)
+	// The image that is displayed at the status item’s position in the status bar.
+	Image() INSImage
+	SetImage(value INSImage)
+	// The alternate image to be displayed when a status bar item is highlighted.
+	AlternateImage() INSImage
+	SetAlternateImage(value INSImage)
+	// A Boolean that indicates whether the status item is highlighted when it is clicked.
+	HighlightMode() bool
+	SetHighlightMode(value bool)
+	// The tool tip string that is displayed when the cursor pauses over the status item.
+	ToolTip() string
+	SetToolTip(value string)
+	// The custom view that is displayed at the status item’s position in the status bar.
+	View() INSView
+	SetView(value INSView)
 }
 
 // Init initializes the instance.
@@ -170,6 +256,13 @@ func NewNSStatusItem() NSStatusItem {
 	class := getNSStatusItemClass()
 	rv := objc.Send[NSStatusItem](objc.ID(class.class), objc.Sel("new"))
 	return rv
+}
+
+// Deprecated: Use [NewNSStatusItem] instead.
+//
+//go:fix inline
+func NewStatusItem() NSStatusItem {
+	return NewNSStatusItem()
 }
 
 // The status bar that displays the status item.
@@ -292,4 +385,171 @@ func (s NSStatusItem) AutosaveName() NSStatusItemAutosaveName {
 }
 func (s NSStatusItem) SetAutosaveName(value NSStatusItemAutosaveName) {
 	objc.Send[struct{}](s.ID, objc.Sel("setAutosaveName:"), objc.String(string(value)))
+}
+
+// A Boolean that indicates whether the status item is enabled to respond to
+// clicks.
+//
+// See: https://developer.apple.com/documentation/AppKit/NSStatusItem/isEnabled
+func (s NSStatusItem) IsEnabled() bool {
+	rv := objc.Send[bool](s.ID, objc.Sel("isEnabled"))
+	return rv
+}
+func (s NSStatusItem) SetEnabled(value bool) {
+	objc.Send[struct{}](s.ID, objc.Sel("setEnabled:"), value)
+}
+
+// The target object to which the status item’s action message is sent when
+// the status item is clicked.
+//
+// # Discussion
+//
+// If the status item has a menu set, the action is not sent to the target
+// when the status item is clicked; instead, the click causes the menu to
+// appear.
+//
+// See: https://developer.apple.com/documentation/AppKit/NSStatusItem/target
+func (s NSStatusItem) Target() objectivec.IObject {
+	rv := objc.Send[objc.ID](s.ID, objc.Sel("target"))
+	return objectivec.Object{ID: rv}
+}
+func (s NSStatusItem) SetTarget(value objectivec.IObject) {
+	objc.Send[struct{}](s.ID, objc.Sel("setTarget:"), value)
+}
+
+// The selector that is sent to the status item’s target when the status
+// item is clicked.
+//
+// # Discussion
+//
+// If the status item has a menu set, the action is not sent to the target
+// when the status item is clicked; instead, the click causes the menu to
+// appear.
+//
+// See: https://developer.apple.com/documentation/AppKit/NSStatusItem/action
+func (s NSStatusItem) Action() objc.SEL {
+	rv := objc.Send[objc.SEL](s.ID, objc.Sel("action"))
+	return rv
+}
+func (s NSStatusItem) SetAction(value objc.SEL) {
+	objc.Send[struct{}](s.ID, objc.Sel("setAction:"), value)
+}
+
+// The selector that is sent to the status item’s target when the status
+// item is double-clicked.
+//
+// See: https://developer.apple.com/documentation/AppKit/NSStatusItem/doubleAction
+func (s NSStatusItem) DoubleAction() objc.SEL {
+	rv := objc.Send[objc.SEL](s.ID, objc.Sel("doubleAction"))
+	return rv
+}
+func (s NSStatusItem) SetDoubleAction(value objc.SEL) {
+	objc.Send[struct{}](s.ID, objc.Sel("setDoubleAction:"), value)
+}
+
+// The string that is displayed at the status item’s position in the status
+// bar.
+//
+// # Discussion
+//
+// If an image is also set, the title appears to the right of the image.
+//
+// See: https://developer.apple.com/documentation/AppKit/NSStatusItem/title
+func (s NSStatusItem) Title() string {
+	rv := objc.Send[objc.ID](s.ID, objc.Sel("title"))
+	return foundation.NSStringFromID(rv).String()
+}
+func (s NSStatusItem) SetTitle(value string) {
+	objc.Send[struct{}](s.ID, objc.Sel("setTitle:"), objc.String(value))
+}
+
+// The attributed string that is displayed at the status item’s position in
+// the status bar.
+//
+// # Discussion
+//
+// If an image is also set, the title appears to the right of the image.
+//
+// See: https://developer.apple.com/documentation/AppKit/NSStatusItem/attributedTitle
+func (s NSStatusItem) AttributedTitle() foundation.NSAttributedString {
+	rv := objc.Send[objc.ID](s.ID, objc.Sel("attributedTitle"))
+	return foundation.NSAttributedStringFromID(objc.ID(rv))
+}
+func (s NSStatusItem) SetAttributedTitle(value foundation.NSAttributedString) {
+	objc.Send[struct{}](s.ID, objc.Sel("setAttributedTitle:"), value)
+}
+
+// The image that is displayed at the status item’s position in the status
+// bar.
+//
+// # Discussion
+//
+// If a title is also set, the image appears to the left of the title.
+//
+// See: https://developer.apple.com/documentation/AppKit/NSStatusItem/image
+func (s NSStatusItem) Image() INSImage {
+	rv := objc.Send[objc.ID](s.ID, objc.Sel("image"))
+	return NSImageFromID(objc.ID(rv))
+}
+func (s NSStatusItem) SetImage(value INSImage) {
+	objc.Send[struct{}](s.ID, objc.Sel("setImage:"), value)
+}
+
+// The alternate image to be displayed when a status bar item is highlighted.
+//
+// See: https://developer.apple.com/documentation/AppKit/NSStatusItem/alternateImage
+func (s NSStatusItem) AlternateImage() INSImage {
+	rv := objc.Send[objc.ID](s.ID, objc.Sel("alternateImage"))
+	return NSImageFromID(objc.ID(rv))
+}
+func (s NSStatusItem) SetAlternateImage(value INSImage) {
+	objc.Send[struct{}](s.ID, objc.Sel("setAlternateImage:"), value)
+}
+
+// A Boolean that indicates whether the status item is highlighted when it is
+// clicked.
+//
+// # Discussion
+//
+// When the value of this property is true, the status item is highlighted
+// when it is clicked. The default value of this property is false.
+//
+// See: https://developer.apple.com/documentation/AppKit/NSStatusItem/highlightMode
+func (s NSStatusItem) HighlightMode() bool {
+	rv := objc.Send[bool](s.ID, objc.Sel("highlightMode"))
+	return rv
+}
+func (s NSStatusItem) SetHighlightMode(value bool) {
+	objc.Send[struct{}](s.ID, objc.Sel("setHighlightMode:"), value)
+}
+
+// The tool tip string that is displayed when the cursor pauses over the
+// status item.
+//
+// See: https://developer.apple.com/documentation/AppKit/NSStatusItem/toolTip
+func (s NSStatusItem) ToolTip() string {
+	rv := objc.Send[objc.ID](s.ID, objc.Sel("toolTip"))
+	return foundation.NSStringFromID(rv).String()
+}
+func (s NSStatusItem) SetToolTip(value string) {
+	objc.Send[struct{}](s.ID, objc.Sel("setToolTip:"), objc.String(value))
+}
+
+// The custom view that is displayed at the status item’s position in the
+// status bar.
+//
+// # Discussion
+//
+// Setting a custom view overrides all the other appearance and behavior
+// settings defined by [NSStatusItem]. The custom view is responsible for
+// drawing itself and providing its own behaviors, such as processing mouse
+// clicks and sending action messages.
+//
+// See: https://developer.apple.com/documentation/AppKit/NSStatusItem/view
+func (s NSStatusItem) View() INSView {
+	rv := objc.Send[objc.ID](s.ID, objc.Sel("view"))
+	return NSViewFromID(objc.ID(rv))
+}
+func (s NSStatusItem) SetView(value INSView) {
+	objc.Send[struct{}](s.ID, objc.Sel("setView:"), value)
 }

@@ -147,6 +147,13 @@ func NewNSStoryboardSegue() NSStoryboardSegue {
 	return rv
 }
 
+// Deprecated: Use [NewNSStoryboardSegue] instead.
+//
+//go:fix inline
+func NewStoryboardSegue() NSStoryboardSegue {
+	return NewNSStoryboardSegue()
+}
+
 // The designated initializer for a storyboard segue.
 //
 // identifier: The unique identifier for the storyboard segue. See the
@@ -172,10 +179,17 @@ func NewNSStoryboardSegue() NSStoryboardSegue {
 // [NSStoryboardSegue.Perform] method.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSStoryboardSegue/init(identifier:source:destination:)
-func NewStoryboardSegueWithIdentifierSourceDestination(identifier NSStoryboardSegueIdentifier, sourceController objectivec.IObject, destinationController objectivec.IObject) NSStoryboardSegue {
+func NewNSStoryboardSegueWithIdentifierSourceDestination(identifier NSStoryboardSegueIdentifier, sourceController objectivec.IObject, destinationController objectivec.IObject) NSStoryboardSegue {
 	instance := getNSStoryboardSegueClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithIdentifier:source:destination:"), objc.String(string(identifier)), sourceController, destinationController)
 	return NSStoryboardSegueFromID(rv)
+}
+
+// Deprecated: Use [NewNSStoryboardSegueWithIdentifierSourceDestination] instead.
+//
+//go:fix inline
+func NewStoryboardSegueWithIdentifierSourceDestination(identifier NSStoryboardSegueIdentifier, sourceController objectivec.IObject, destinationController objectivec.IObject) NSStoryboardSegue {
+	return NewNSStoryboardSegueWithIdentifierSourceDestination(identifier, sourceController, destinationController)
 }
 
 // The designated initializer for a storyboard segue.

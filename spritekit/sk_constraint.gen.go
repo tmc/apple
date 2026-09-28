@@ -149,6 +149,13 @@ func NewSKConstraint() SKConstraint {
 	return rv
 }
 
+// Deprecated: Use [NewSKConstraint] instead.
+//
+//go:fix inline
+func NewConstraint() SKConstraint {
+	return NewSKConstraint()
+}
+
 func (c SKConstraint) EncodeWithCoder(coder foundation.INSCoder) {
 	objc.Send[objc.ID](c.ID, objc.Sel("encodeWithCoder:"), coder)
 }

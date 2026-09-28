@@ -595,15 +595,29 @@ func NewNSResponder() NSResponder {
 	return rv
 }
 
+// Deprecated: Use [NewNSResponder] instead.
+//
+//go:fix inline
+func NewResponder() NSResponder {
+	return NewNSResponder()
+}
+
 // Creates a new responder object with data in an unarchiver.
 //
 // coder: An unarchiver object.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSResponder/init(coder:)
-func NewResponderWithCoder(coder foundation.INSCoder) NSResponder {
+func NewNSResponderWithCoder(coder foundation.INSCoder) NSResponder {
 	instance := getNSResponderClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSResponderFromID(rv)
+}
+
+// Deprecated: Use [NewNSResponderWithCoder] instead.
+//
+//go:fix inline
+func NewResponderWithCoder(coder foundation.INSCoder) NSResponder {
+	return NewNSResponderWithCoder(coder)
 }
 
 // Notifies the receiver that it’s about to become first responder in its
@@ -897,8 +911,6 @@ func (r NSResponder) KeyUp(event INSEvent) {
 // specifications for more information on input management.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSResponder/interpretKeyEvents(_:)
-//
-// [NSInputManager]: https://developer.apple.com/documentation/AppKit/NSInputManager
 func (r NSResponder) InterpretKeyEvents(eventArray []NSEvent) {
 	objc.Send[objc.ID](r.ID, objc.Sel("interpretKeyEvents:"), objectivec.IObjectSliceToNSArray(eventArray))
 }
@@ -2455,10 +2467,10 @@ func (r NSResponder) EncodeWithCoder(coder foundation.INSCoder) {
 // restores values only for the allowed classes your app returns in the array.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSResponder/allowedClasses(forRestorableStateKeyPath:)
-func (_NSResponderClass NSResponderClass) AllowedClassesForRestorableStateKeyPath(keyPath string) []objectivec.Class {
+func (_NSResponderClass NSResponderClass) AllowedClassesForRestorableStateKeyPath(keyPath string) []objc.Class {
 	rv := objc.Send[[]objc.ID](objc.ID(_NSResponderClass.class), objc.Sel("allowedClassesForRestorableStateKeyPath:"), objc.String(keyPath))
-	return objc.ConvertSlice(rv, func(id objc.ID) objectivec.Class {
-		return objectivec.Class(id)
+	return objc.ConvertSlice(rv, func(id objc.ID) objc.Class {
+		return objc.Class(id)
 	})
 }
 

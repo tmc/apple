@@ -197,8 +197,8 @@ type INSPathControl interface {
 	// Topic: Setting the Double-Click Action
 
 	// The receiver’s double-click action method.
-	DoubleAction() objectivec.SEL
-	SetDoubleAction(value objectivec.SEL)
+	DoubleAction() objc.SEL
+	SetDoubleAction(value objc.SEL)
 
 	// Topic: Setting the Path
 
@@ -251,13 +251,27 @@ func NewNSPathControl() NSPathControl {
 	return rv
 }
 
+// Deprecated: Use [NewNSPathControl] instead.
+//
+//go:fix inline
+func NewPathControl() NSPathControl {
+	return NewNSPathControl()
+}
+
 // Initializes a control with data in an unarchiver.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSControl/init(coder:)
-func NewPathControlWithCoder(coder foundation.INSCoder) NSPathControl {
+func NewNSPathControlWithCoder(coder foundation.INSCoder) NSPathControl {
 	instance := getNSPathControlClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSPathControlFromID(rv)
+}
+
+// Deprecated: Use [NewNSPathControlWithCoder] instead.
+//
+//go:fix inline
+func NewPathControlWithCoder(coder foundation.INSCoder) NSPathControl {
+	return NewNSPathControlWithCoder(coder)
 }
 
 // Initializes a control with the specified frame rectangle.
@@ -280,10 +294,17 @@ func NewPathControlWithCoder(coder foundation.INSCoder) NSPathControl {
 // initializer for [NSControl].
 //
 // See: https://developer.apple.com/documentation/AppKit/NSControl/init(frame:)
-func NewPathControlWithFrame(frameRect corefoundation.CGRect) NSPathControl {
+func NewNSPathControlWithFrame(frameRect corefoundation.CGRect) NSPathControl {
 	instance := getNSPathControlClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithFrame:"), frameRect)
 	return NSPathControlFromID(rv)
+}
+
+// Deprecated: Use [NewNSPathControlWithFrame] instead.
+//
+//go:fix inline
+func NewPathControlWithFrame(frameRect corefoundation.CGRect) NSPathControl {
+	return NewNSPathControlWithFrame(frameRect)
 }
 
 // Configures the drag operation mask.
@@ -339,11 +360,11 @@ func (p NSPathControl) SetBackgroundColor(value INSColor) {
 // The receiver’s double-click action method.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSPathControl/doubleAction
-func (p NSPathControl) DoubleAction() objectivec.SEL {
+func (p NSPathControl) DoubleAction() objc.SEL {
 	rv := objc.Send[objc.SEL](p.ID, objc.Sel("doubleAction"))
-	return objectivec.SEL(rv)
+	return rv
 }
-func (p NSPathControl) SetDoubleAction(value objectivec.SEL) {
+func (p NSPathControl) SetDoubleAction(value objc.SEL) {
 	objc.Send[struct{}](p.ID, objc.Sel("setDoubleAction:"), value)
 }
 

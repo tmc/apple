@@ -205,11 +205,25 @@ func NewNSTabViewController() NSTabViewController {
 	return rv
 }
 
+// Deprecated: Use [NewNSTabViewController] instead.
+//
+//go:fix inline
+func NewTabViewController() NSTabViewController {
+	return NewNSTabViewController()
+}
+
 // See: https://developer.apple.com/documentation/AppKit/NSViewController/init(coder:)
-func NewTabViewControllerWithCoder(coder foundation.INSCoder) NSTabViewController {
+func NewNSTabViewControllerWithCoder(coder foundation.INSCoder) NSTabViewController {
 	instance := getNSTabViewControllerClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSTabViewControllerFromID(rv)
+}
+
+// Deprecated: Use [NewNSTabViewControllerWithCoder] instead.
+//
+//go:fix inline
+func NewTabViewControllerWithCoder(coder foundation.INSCoder) NSTabViewController {
+	return NewNSTabViewControllerWithCoder(coder)
 }
 
 // Returns a view controller object initialized to the nib file in the
@@ -240,10 +254,17 @@ func NewTabViewControllerWithCoder(coder foundation.INSCoder) NSTabViewControlle
 // or override [NSViewController.LoadView].
 //
 // See: https://developer.apple.com/documentation/AppKit/NSViewController/init(nibName:bundle:)
-func NewTabViewControllerWithNibNameBundle(nibNameOrNil NSNibName, nibBundleOrNil foundation.NSBundle) NSTabViewController {
+func NewNSTabViewControllerWithNibNameBundle(nibNameOrNil NSNibName, nibBundleOrNil foundation.NSBundle) NSTabViewController {
 	instance := getNSTabViewControllerClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithNibName:bundle:"), objc.String(string(nibNameOrNil)), nibBundleOrNil)
 	return NSTabViewControllerFromID(rv)
+}
+
+// Deprecated: Use [NewNSTabViewControllerWithNibNameBundle] instead.
+//
+//go:fix inline
+func NewTabViewControllerWithNibNameBundle(nibNameOrNil NSNibName, nibBundleOrNil foundation.NSBundle) NSTabViewController {
+	return NewNSTabViewControllerWithNibNameBundle(nibNameOrNil, nibBundleOrNil)
 }
 
 // Returns the tab view item for the specified child view controller.

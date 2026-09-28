@@ -332,6 +332,13 @@ func NewNSTextLayoutManager() NSTextLayoutManager {
 	return rv
 }
 
+// Deprecated: Use [NewNSTextLayoutManager] instead.
+//
+//go:fix inline
+func NewTextLayoutManager() NSTextLayoutManager {
+	return NewNSTextLayoutManager()
+}
+
 // Creates a new text layout manager with the coder you provide.
 //
 // coder: A coder that implements [NSCoder].
@@ -339,10 +346,17 @@ func NewNSTextLayoutManager() NSTextLayoutManager {
 // See: https://developer.apple.com/documentation/AppKit/NSTextLayoutManager/init(coder:)
 //
 // [NSCoder]: https://developer.apple.com/documentation/Foundation/NSCoder
-func NewTextLayoutManagerWithCoder(coder foundation.INSCoder) NSTextLayoutManager {
+func NewNSTextLayoutManagerWithCoder(coder foundation.INSCoder) NSTextLayoutManager {
 	instance := getNSTextLayoutManagerClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSTextLayoutManagerFromID(rv)
+}
+
+// Deprecated: Use [NewNSTextLayoutManagerWithCoder] instead.
+//
+//go:fix inline
+func NewTextLayoutManagerWithCoder(coder foundation.INSCoder) NSTextLayoutManager {
+	return NewNSTextLayoutManagerWithCoder(coder)
 }
 
 // Creates a new text layout manager with the coder you provide.

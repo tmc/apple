@@ -127,6 +127,13 @@ func NewWKNavigationResponse() WKNavigationResponse {
 	return rv
 }
 
+// Deprecated: Use [NewWKNavigationResponse] instead.
+//
+//go:fix inline
+func NewNavigationResponse() WKNavigationResponse {
+	return NewWKNavigationResponse()
+}
+
 // The frame’s response.
 //
 // # Discussion

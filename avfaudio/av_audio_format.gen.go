@@ -215,6 +215,13 @@ func NewAVAudioFormat() AVAudioFormat {
 	return rv
 }
 
+// Deprecated: Use [NewAVAudioFormat] instead.
+//
+//go:fix inline
+func NewAudioFormat() AVAudioFormat {
+	return NewAVAudioFormat()
+}
+
 // Creates an audio format instance as a deinterleaved float with the
 // specified sample rate and channel layout.
 //
@@ -232,10 +239,17 @@ func NewAVAudioFormat() AVAudioFormat {
 // format.
 //
 // See: https://developer.apple.com/documentation/AVFAudio/AVAudioFormat/init(standardFormatWithSampleRate:channelLayout:)
-func NewAudioFormatStandardFormatWithSampleRateChannelLayout(sampleRate float64, layout IAVAudioChannelLayout) AVAudioFormat {
+func NewAVAudioFormatStandardFormatWithSampleRateChannelLayout(sampleRate float64, layout IAVAudioChannelLayout) AVAudioFormat {
 	instance := getAVAudioFormatClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initStandardFormatWithSampleRate:channelLayout:"), sampleRate, layout)
 	return AVAudioFormatFromID(rv)
+}
+
+// Deprecated: Use [NewAVAudioFormatStandardFormatWithSampleRateChannelLayout] instead.
+//
+//go:fix inline
+func NewAudioFormatStandardFormatWithSampleRateChannelLayout(sampleRate float64, layout IAVAudioChannelLayout) AVAudioFormat {
+	return NewAVAudioFormatStandardFormatWithSampleRateChannelLayout(sampleRate, layout)
 }
 
 // Creates an audio format instance with the specified sample rate and channel
@@ -255,10 +269,17 @@ func NewAudioFormatStandardFormatWithSampleRateChannelLayout(sampleRate float64,
 // format.
 //
 // See: https://developer.apple.com/documentation/AVFAudio/AVAudioFormat/init(standardFormatWithSampleRate:channels:)
-func NewAudioFormatStandardFormatWithSampleRateChannels(sampleRate float64, channels AVAudioChannelCount) AVAudioFormat {
+func NewAVAudioFormatStandardFormatWithSampleRateChannels(sampleRate float64, channels AVAudioChannelCount) AVAudioFormat {
 	instance := getAVAudioFormatClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initStandardFormatWithSampleRate:channels:"), sampleRate, channels)
 	return AVAudioFormatFromID(rv)
+}
+
+// Deprecated: Use [NewAVAudioFormatStandardFormatWithSampleRateChannels] instead.
+//
+//go:fix inline
+func NewAudioFormatStandardFormatWithSampleRateChannels(sampleRate float64, channels AVAudioChannelCount) AVAudioFormat {
+	return NewAVAudioFormatStandardFormatWithSampleRateChannels(sampleRate, channels)
 }
 
 // Creates an audio format instance from a Core Media audio format
@@ -272,17 +293,31 @@ func NewAudioFormatStandardFormatWithSampleRateChannels(sampleRate float64, chan
 // valid.
 //
 // See: https://developer.apple.com/documentation/AVFAudio/AVAudioFormat/init(cmAudioFormatDescription:)
-func NewAudioFormatWithCMAudioFormatDescription(formatDescription coremedia.CMAudioFormatDescriptionRef) AVAudioFormat {
+func NewAVAudioFormatWithCMAudioFormatDescription(formatDescription coremedia.CMAudioFormatDescriptionRef) AVAudioFormat {
 	instance := getAVAudioFormatClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCMAudioFormatDescription:"), formatDescription)
 	return AVAudioFormatFromID(rv)
 }
 
+// Deprecated: Use [NewAVAudioFormatWithCMAudioFormatDescription] instead.
+//
+//go:fix inline
+func NewAudioFormatWithCMAudioFormatDescription(formatDescription coremedia.CMAudioFormatDescriptionRef) AVAudioFormat {
+	return NewAVAudioFormatWithCMAudioFormatDescription(formatDescription)
+}
+
 // See: https://developer.apple.com/documentation/AVFAudio/AVAudioFormat/init(coder:)
-func NewAudioFormatWithCoder(coder foundation.INSCoder) AVAudioFormat {
+func NewAVAudioFormatWithCoder(coder foundation.INSCoder) AVAudioFormat {
 	instance := getAVAudioFormatClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return AVAudioFormatFromID(rv)
+}
+
+// Deprecated: Use [NewAVAudioFormatWithCoder] instead.
+//
+//go:fix inline
+func NewAudioFormatWithCoder(coder foundation.INSCoder) AVAudioFormat {
+	return NewAVAudioFormatWithCoder(coder)
 }
 
 // Creates an audio format instance.
@@ -307,10 +342,17 @@ func NewAudioFormatWithCoder(coder foundation.INSCoder) AVAudioFormat {
 // See: https://developer.apple.com/documentation/AVFAudio/AVAudioFormat/init(commonFormat:sampleRate:channels:interleaved:)
 //
 // [AVAudioCommonFormat]: https://developer.apple.com/documentation/AVFAudio/AVAudioCommonFormat
-func NewAudioFormatWithCommonFormatSampleRateChannelsInterleaved(format AVAudioCommonFormat, sampleRate float64, channels AVAudioChannelCount, interleaved bool) AVAudioFormat {
+func NewAVAudioFormatWithCommonFormatSampleRateChannelsInterleaved(format AVAudioCommonFormat, sampleRate float64, channels AVAudioChannelCount, interleaved bool) AVAudioFormat {
 	instance := getAVAudioFormatClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCommonFormat:sampleRate:channels:interleaved:"), format, sampleRate, channels, interleaved)
 	return AVAudioFormatFromID(rv)
+}
+
+// Deprecated: Use [NewAVAudioFormatWithCommonFormatSampleRateChannelsInterleaved] instead.
+//
+//go:fix inline
+func NewAudioFormatWithCommonFormatSampleRateChannelsInterleaved(format AVAudioCommonFormat, sampleRate float64, channels AVAudioChannelCount, interleaved bool) AVAudioFormat {
+	return NewAVAudioFormatWithCommonFormatSampleRateChannelsInterleaved(format, sampleRate, channels, interleaved)
 }
 
 // Creates an audio format instance with the specified audio format, sample
@@ -336,10 +378,17 @@ func NewAudioFormatWithCommonFormatSampleRateChannelsInterleaved(format AVAudioC
 // See: https://developer.apple.com/documentation/AVFAudio/AVAudioFormat/init(commonFormat:sampleRate:interleaved:channelLayout:)
 //
 // [AVAudioCommonFormat]: https://developer.apple.com/documentation/AVFAudio/AVAudioCommonFormat
-func NewAudioFormatWithCommonFormatSampleRateInterleavedChannelLayout(format AVAudioCommonFormat, sampleRate float64, interleaved bool, layout IAVAudioChannelLayout) AVAudioFormat {
+func NewAVAudioFormatWithCommonFormatSampleRateInterleavedChannelLayout(format AVAudioCommonFormat, sampleRate float64, interleaved bool, layout IAVAudioChannelLayout) AVAudioFormat {
 	instance := getAVAudioFormatClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCommonFormat:sampleRate:interleaved:channelLayout:"), format, sampleRate, interleaved, layout)
 	return AVAudioFormatFromID(rv)
+}
+
+// Deprecated: Use [NewAVAudioFormatWithCommonFormatSampleRateInterleavedChannelLayout] instead.
+//
+//go:fix inline
+func NewAudioFormatWithCommonFormatSampleRateInterleavedChannelLayout(format AVAudioCommonFormat, sampleRate float64, interleaved bool, layout IAVAudioChannelLayout) AVAudioFormat {
+	return NewAVAudioFormatWithCommonFormatSampleRateInterleavedChannelLayout(format, sampleRate, interleaved, layout)
 }
 
 // formatDescription: The CMAudioFormatDescriptionRef.
@@ -351,10 +400,17 @@ func NewAudioFormatWithCommonFormatSampleRateInterleavedChannelLayout(format AVA
 // If formatDescription is invalid, this method fails (returns nil).
 //
 // See: https://developer.apple.com/documentation/AVFAudio/AVAudioFormat/init(formatDescription:)
-func NewAudioFormatWithFormatDescription(formatDescription coremedia.CMAudioFormatDescriptionRef) AVAudioFormat {
+func NewAVAudioFormatWithFormatDescription(formatDescription coremedia.CMAudioFormatDescriptionRef) AVAudioFormat {
 	instance := getAVAudioFormatClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithFormatDescription:"), formatDescription)
 	return AVAudioFormatFromID(rv)
+}
+
+// Deprecated: Use [NewAVAudioFormatWithFormatDescription] instead.
+//
+//go:fix inline
+func NewAudioFormatWithFormatDescription(formatDescription coremedia.CMAudioFormatDescriptionRef) AVAudioFormat {
+	return NewAVAudioFormatWithFormatDescription(formatDescription)
 }
 
 // Creates an audio format instance using the specified settings dictionary.
@@ -374,10 +430,17 @@ func NewAudioFormatWithFormatDescription(formatDescription coremedia.CMAudioForm
 // See: https://developer.apple.com/documentation/AVFAudio/AVAudioFormat/init(settings:)
 //
 // [Audio settings]: https://developer.apple.com/documentation/AVFoundation/audio-settings
-func NewAudioFormatWithSettings(settings foundation.INSDictionary) AVAudioFormat {
+func NewAVAudioFormatWithSettings(settings foundation.INSDictionary) AVAudioFormat {
 	instance := getAVAudioFormatClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithSettings:"), settings)
 	return AVAudioFormatFromID(rv)
+}
+
+// Deprecated: Use [NewAVAudioFormatWithSettings] instead.
+//
+//go:fix inline
+func NewAudioFormatWithSettings(settings foundation.INSDictionary) AVAudioFormat {
+	return NewAVAudioFormatWithSettings(settings)
 }
 
 // Creates an audio format instance from a stream description.
@@ -397,10 +460,17 @@ func NewAudioFormatWithSettings(settings foundation.INSDictionary) AVAudioFormat
 // See: https://developer.apple.com/documentation/AVFAudio/AVAudioFormat/init(streamDescription:)
 //
 // [AudioStreamBasicDescription]: https://developer.apple.com/documentation/CoreAudioTypes/AudioStreamBasicDescription
-func NewAudioFormatWithStreamDescription(asbd *coreaudiotypes.AudioStreamBasicDescription) AVAudioFormat {
+func NewAVAudioFormatWithStreamDescription(asbd *coreaudiotypes.AudioStreamBasicDescription) AVAudioFormat {
 	instance := getAVAudioFormatClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithStreamDescription:"), unsafe.Pointer(asbd))
 	return AVAudioFormatFromID(rv)
+}
+
+// Deprecated: Use [NewAVAudioFormatWithStreamDescription] instead.
+//
+//go:fix inline
+func NewAudioFormatWithStreamDescription(asbd *coreaudiotypes.AudioStreamBasicDescription) AVAudioFormat {
+	return NewAVAudioFormatWithStreamDescription(asbd)
 }
 
 // Creates an audio format instance from a stream description and channel
@@ -425,10 +495,17 @@ func NewAudioFormatWithStreamDescription(asbd *coreaudiotypes.AudioStreamBasicDe
 // See: https://developer.apple.com/documentation/AVFAudio/AVAudioFormat/init(streamDescription:channelLayout:)
 //
 // [AudioStreamBasicDescription]: https://developer.apple.com/documentation/CoreAudioTypes/AudioStreamBasicDescription
-func NewAudioFormatWithStreamDescriptionChannelLayout(asbd *coreaudiotypes.AudioStreamBasicDescription, layout IAVAudioChannelLayout) AVAudioFormat {
+func NewAVAudioFormatWithStreamDescriptionChannelLayout(asbd *coreaudiotypes.AudioStreamBasicDescription, layout IAVAudioChannelLayout) AVAudioFormat {
 	instance := getAVAudioFormatClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithStreamDescription:channelLayout:"), unsafe.Pointer(asbd), layout)
 	return AVAudioFormatFromID(rv)
+}
+
+// Deprecated: Use [NewAVAudioFormatWithStreamDescriptionChannelLayout] instead.
+//
+//go:fix inline
+func NewAudioFormatWithStreamDescriptionChannelLayout(asbd *coreaudiotypes.AudioStreamBasicDescription, layout IAVAudioChannelLayout) AVAudioFormat {
+	return NewAVAudioFormatWithStreamDescriptionChannelLayout(asbd, layout)
 }
 
 // Creates an audio format instance as a deinterleaved float with the

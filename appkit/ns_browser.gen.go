@@ -74,9 +74,9 @@ func (nc NSBrowserClass) Alloc() NSBrowser {
 // # Protocol implementations
 //
 // - The [NSBrowser] implementation of
-// [namesOfPromisedFilesDropped(atDestination:)] provides the names of the
-// files that the browser promises to create at a specified location, the
-// result of sending “ to the delegate.
+// [NamesOfPromisedFilesDroppedAtDestination] provides the names of the files
+// that the browser promises to create at a specified location, the result of
+// sending “ to the delegate.
 //
 // # Configuring Browsers
 //
@@ -232,8 +232,6 @@ func (nc NSBrowserClass) Alloc() NSBrowser {
 //   - [NSBrowser.SetRowHeight]
 //
 // See: https://developer.apple.com/documentation/AppKit/NSBrowser
-//
-// [namesOfPromisedFilesDropped(atDestination:)]: https://developer.apple.com/documentation/AppKit/NSDraggingInfo/namesOfPromisedFilesDropped(atDestination:)
 type NSBrowser struct {
 	NSControl
 }
@@ -595,8 +593,8 @@ type INSBrowser interface {
 	// Topic: Managing Actions
 
 	// The browser’s double-click action method.
-	DoubleAction() objectivec.SEL
-	SetDoubleAction(value objectivec.SEL)
+	DoubleAction() objc.SEL
+	SetDoubleAction(value objc.SEL)
 	// A Boolean that indicates whether pressing an arrow key causes an action message to be sent.
 	SendsActionOnArrowKeys() bool
 	SetSendsActionOnArrowKeys(value bool)
@@ -661,13 +659,27 @@ func NewNSBrowser() NSBrowser {
 	return rv
 }
 
+// Deprecated: Use [NewNSBrowser] instead.
+//
+//go:fix inline
+func NewBrowser() NSBrowser {
+	return NewNSBrowser()
+}
+
 // Initializes a control with data in an unarchiver.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSControl/init(coder:)
-func NewBrowserWithCoder(coder foundation.INSCoder) NSBrowser {
+func NewNSBrowserWithCoder(coder foundation.INSCoder) NSBrowser {
 	instance := getNSBrowserClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSBrowserFromID(rv)
+}
+
+// Deprecated: Use [NewNSBrowserWithCoder] instead.
+//
+//go:fix inline
+func NewBrowserWithCoder(coder foundation.INSCoder) NSBrowser {
+	return NewNSBrowserWithCoder(coder)
 }
 
 // Initializes a control with the specified frame rectangle.
@@ -690,10 +702,17 @@ func NewBrowserWithCoder(coder foundation.INSCoder) NSBrowser {
 // initializer for [NSControl].
 //
 // See: https://developer.apple.com/documentation/AppKit/NSControl/init(frame:)
-func NewBrowserWithFrame(frameRect corefoundation.CGRect) NSBrowser {
+func NewNSBrowserWithFrame(frameRect corefoundation.CGRect) NSBrowser {
 	instance := getNSBrowserClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithFrame:"), frameRect)
 	return NSBrowserFromID(rv)
+}
+
+// Deprecated: Use [NewNSBrowserWithFrame] instead.
+//
+//go:fix inline
+func NewBrowserWithFrame(frameRect corefoundation.CGRect) NSBrowser {
+	return NewNSBrowserWithFrame(frameRect)
 }
 
 // Adjusts the various subviews of the browser—scrollers, columns, titles,
@@ -1743,11 +1762,11 @@ func (b NSBrowser) SetHasHorizontalScroller(value bool) {
 // The browser’s double-click action method.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSBrowser/doubleAction
-func (b NSBrowser) DoubleAction() objectivec.SEL {
+func (b NSBrowser) DoubleAction() objc.SEL {
 	rv := objc.Send[objc.SEL](b.ID, objc.Sel("doubleAction"))
-	return objectivec.SEL(rv)
+	return rv
 }
-func (b NSBrowser) SetDoubleAction(value objectivec.SEL) {
+func (b NSBrowser) SetDoubleAction(value objc.SEL) {
 	objc.Send[struct{}](b.ID, objc.Sel("setDoubleAction:"), value)
 }
 

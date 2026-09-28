@@ -253,6 +253,13 @@ func NewNSSliderCell() NSSliderCell {
 	return rv
 }
 
+// Deprecated: Use [NewNSSliderCell] instead.
+//
+//go:fix inline
+func NewSliderCell() NSSliderCell {
+	return NewNSSliderCell()
+}
+
 // Returns an [NSCell] object initialized with the specified image and set to
 // have the cell’s default menu.
 //
@@ -269,10 +276,17 @@ func NewNSSliderCell() NSSliderCell {
 // subclassing. See [NSCell] for the complete list.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSCell/init(imageCell:)
-func NewSliderCellImageCell(image INSImage) NSSliderCell {
+func NewNSSliderCellImageCell(image INSImage) NSSliderCell {
 	instance := getNSSliderCellClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initImageCell:"), image)
 	return NSSliderCellFromID(rv)
+}
+
+// Deprecated: Use [NewNSSliderCellImageCell] instead.
+//
+//go:fix inline
+func NewSliderCellImageCell(image INSImage) NSSliderCell {
+	return NewNSSliderCellImageCell(image)
 }
 
 // Returns an NSCell object initialized with the specified string and set to
@@ -294,17 +308,31 @@ func NewSliderCellImageCell(image INSImage) NSSliderCell {
 // subclassing. See [NSCell] for the complete list.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSCell/init(textCell:)
-func NewSliderCellTextCell(string_ string) NSSliderCell {
+func NewNSSliderCellTextCell(string_ string) NSSliderCell {
 	instance := getNSSliderCellClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initTextCell:"), objc.String(string_))
 	return NSSliderCellFromID(rv)
 }
 
+// Deprecated: Use [NewNSSliderCellTextCell] instead.
+//
+//go:fix inline
+func NewSliderCellTextCell(string_ string) NSSliderCell {
+	return NewNSSliderCellTextCell(string_)
+}
+
 // See: https://developer.apple.com/documentation/AppKit/NSCell/init(coder:)
-func NewSliderCellWithCoder(coder foundation.INSCoder) NSSliderCell {
+func NewNSSliderCellWithCoder(coder foundation.INSCoder) NSSliderCell {
 	instance := getNSSliderCellClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSSliderCellFromID(rv)
+}
+
+// Deprecated: Use [NewNSSliderCellWithCoder] instead.
+//
+//go:fix inline
+func NewSliderCellWithCoder(coder foundation.INSCoder) NSSliderCell {
+	return NewNSSliderCellWithCoder(coder)
 }
 
 // Returns the rectangle in which the bar is drawn.

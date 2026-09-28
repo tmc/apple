@@ -83,3 +83,10 @@ func NewMPSGraphType() MPSGraphType {
 	rv := objc.Send[MPSGraphType](objc.ID(class.class), objc.Sel("new"))
 	return rv
 }
+
+// Deprecated: Use [NewMPSGraphType] instead.
+//
+//go:fix inline
+func NewGraphType() MPSGraphType {
+	return NewMPSGraphType()
+}

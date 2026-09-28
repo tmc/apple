@@ -201,6 +201,11 @@ func (sc SKNodeClass) Alloc() SKNode {
 //   - [SKNode.SetAccessibilityEnabled]
 //   - [SKNode.AccessibilityHitTest]: Returns the frontmost user interface element in the element hierarchy.
 //
+// # Setting a Node’s Unique Attributes for a Shader
+//
+//   - [SKNode.AttributeValues]: The values of each attribute associated with the node’s attached shader.
+//   - [SKNode.SetAttributeValues]
+//
 // See: https://developer.apple.com/documentation/SpriteKit/SKNode
 //
 // [Nodes for Scene Building]: https://developer.apple.com/documentation/SpriteKit/nodes-for-scene-building
@@ -360,6 +365,11 @@ func SKNodeFromID(id objc.ID) SKNode {
 //   - [ISKNode.IsAccessibilityEnabled]: A toggle you implement to indicate to the system whether this user interface element should respond to user input.
 //   - [ISKNode.SetAccessibilityEnabled]
 //   - [ISKNode.AccessibilityHitTest]: Returns the frontmost user interface element in the element hierarchy.
+//
+// # Setting a Node’s Unique Attributes for a Shader
+//
+//   - [ISKNode.AttributeValues]: The values of each attribute associated with the node’s attached shader.
+//   - [ISKNode.SetAttributeValues]
 //
 // See: https://developer.apple.com/documentation/SpriteKit/SKNode
 type ISKNode interface {
@@ -564,6 +574,12 @@ type ISKNode interface {
 	// Returns the frontmost user interface element in the element hierarchy.
 	AccessibilityHitTest(point corefoundation.CGPoint) objectivec.IObject
 
+	// Topic: Setting a Node’s Unique Attributes for a Shader
+
+	// The values of each attribute associated with the node’s attached shader.
+	AttributeValues() foundation.INSDictionary
+	SetAttributeValues(value foundation.INSDictionary)
+
 	EncodeWithCoder(coder foundation.INSCoder)
 }
 
@@ -586,13 +602,27 @@ func NewSKNode() SKNode {
 	return rv
 }
 
+// Deprecated: Use [NewSKNode] instead.
+//
+//go:fix inline
+func NewNode() SKNode {
+	return NewSKNode()
+}
+
 // Called when a node is initialized from an .sks file.
 //
 // See: https://developer.apple.com/documentation/SpriteKit/SKNode/init(coder:)
-func NewNodeWithCoder(aDecoder foundation.INSCoder) SKNode {
+func NewSKNodeWithCoder(aDecoder foundation.INSCoder) SKNode {
 	instance := getSKNodeClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), aDecoder)
 	return SKNodeFromID(rv)
+}
+
+// Deprecated: Use [NewSKNodeWithCoder] instead.
+//
+//go:fix inline
+func NewNodeWithCoder(aDecoder foundation.INSCoder) SKNode {
+	return NewSKNodeWithCoder(aDecoder)
 }
 
 // Creates a new node by loading an archive file from the game’s main
@@ -613,13 +643,20 @@ func NewNodeWithCoder(aDecoder foundation.INSCoder) SKNode {
 // layouts in the Xcode Editor and provide custom behaviors in your subclass.
 //
 // See: https://developer.apple.com/documentation/SpriteKit/SKNode/init(fileNamed:)
-func NewNodeWithFileNamed(filename string) SKNode {
+func NewSKNodeWithFileNamed(filename string) SKNode {
 	rv := objc.Send[objc.ID](objc.ID(getSKNodeClass().class), objc.Sel("nodeWithFileNamed:"), objc.String(filename))
 	return SKNodeFromID(rv)
 }
 
+// Deprecated: Use [NewSKNodeWithFileNamed] instead.
+//
+//go:fix inline
+func NewNodeWithFileNamed(filename string) SKNode {
+	return NewSKNodeWithFileNamed(filename)
+}
+
 // See: https://developer.apple.com/documentation/SpriteKit/SKNode/init(fileNamed:securelyWithClasses:)
-func NewNodeWithFileNamedSecurelyWithClassesAndError(filename string, classes foundation.INSSet) (SKNode, error) {
+func NewSKNodeWithFileNamedSecurelyWithClassesAndError(filename string, classes foundation.INSSet) (SKNode, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](objc.ID(getSKNodeClass().class), objc.Sel("nodeWithFileNamed:securelyWithClasses:andError:"), objc.String(filename), classes, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
@@ -630,6 +667,13 @@ func NewNodeWithFileNamedSecurelyWithClassesAndError(filename string, classes fo
 		return SKNode{}, objc.ErrInitFailed
 	}
 	return SKNodeFromID(rv), nil
+}
+
+// Deprecated: Use [NewSKNodeWithFileNamedSecurelyWithClassesAndError] instead.
+//
+//go:fix inline
+func NewNodeWithFileNamedSecurelyWithClassesAndError(filename string, classes foundation.INSSet) (SKNode, error) {
+	return NewSKNodeWithFileNamedSecurelyWithClassesAndError(filename, classes)
 }
 
 // Called when a node is initialized from an .sks file.
@@ -1698,6 +1742,25 @@ func (n SKNode) IsAccessibilityEnabled() bool {
 }
 func (n SKNode) SetAccessibilityEnabled(value bool) {
 	objc.Send[struct{}](n.ID, objc.Sel("setAccessibilityEnabled:"), value)
+}
+
+// The values of each attribute associated with the node’s attached shader.
+//
+// # Discussion
+//
+// All nodes have their own copy of an attribute value and therefore the
+// attribute values can be different across the same [SKShader]. If instead
+// you need all nodes to share the same value, use [SKUniform]. Uniforms can
+// change values every frame, but uniforms cannot vary per-node like
+// attributes can.
+//
+// See: https://developer.apple.com/documentation/SpriteKit/SKNode/attributeValues
+func (n SKNode) AttributeValues() foundation.INSDictionary {
+	rv := objc.Send[objc.ID](n.ID, objc.Sel("attributeValues"))
+	return foundation.NSDictionaryFromID(objc.ID(rv))
+}
+func (n SKNode) SetAttributeValues(value foundation.INSDictionary) {
+	objc.Send[struct{}](n.ID, objc.Sel("setAttributeValues:"), value)
 }
 
 // RunActionCompletionSync is a synchronous wrapper around [SKNode.RunActionCompletion].

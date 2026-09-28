@@ -35,7 +35,7 @@ type GCExtendedGamepadValueChangedHandler = func(gamepad GCExtendedGamepad, elem
 // GCGamepadValueChangedHandler is signature for the block executed if any element in the gamepad profile changes value.
 //
 // See: https://developer.apple.com/documentation/GameController/GCGamepadValueChangedHandler
-type GCGamepadValueChangedHandler = func(*uintptr, GCControllerElement)
+type GCGamepadValueChangedHandler = func(GCGamepad, GCControllerElement)
 
 // GCHapticsLocality is the location of one or more haptics actuators on a game controller.
 //

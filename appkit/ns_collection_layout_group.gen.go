@@ -78,6 +78,7 @@ func (nc NSCollectionLayoutGroupClass) Alloc() NSCollectionLayoutGroup {
 // # Getting the group’s items
 //
 //   - [NSCollectionLayoutGroup.Subitems]: An array of the items contained in the group.
+//   - [NSCollectionLayoutGroup.SetSupplementaryItems]: An array of the supplementary items that are anchored to the group.
 //
 // # Configuring group spacing
 //
@@ -108,6 +109,7 @@ func NSCollectionLayoutGroupFromID(id objc.ID) NSCollectionLayoutGroup {
 // # Getting the group’s items
 //
 //   - [INSCollectionLayoutGroup.Subitems]: An array of the items contained in the group.
+//   - [INSCollectionLayoutGroup.SetSupplementaryItems]: An array of the supplementary items that are anchored to the group.
 //
 // # Configuring group spacing
 //
@@ -126,6 +128,8 @@ type INSCollectionLayoutGroup interface {
 
 	// An array of the items contained in the group.
 	Subitems() []NSCollectionLayoutItem
+	// An array of the supplementary items that are anchored to the group.
+	SetSupplementaryItems(value []NSCollectionLayoutSupplementaryItem)
 
 	// Topic: Configuring group spacing
 
@@ -158,21 +162,42 @@ func NewNSCollectionLayoutGroup() NSCollectionLayoutGroup {
 	return rv
 }
 
+// Deprecated: Use [NewNSCollectionLayoutGroup] instead.
+//
+//go:fix inline
+func NewCollectionLayoutGroup() NSCollectionLayoutGroup {
+	return NewNSCollectionLayoutGroup()
+}
+
 // Creates an item of the specified size.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSCollectionLayoutItem/init(layoutSize:)
-func NewCollectionLayoutGroupItemWithLayoutSize(layoutSize INSCollectionLayoutSize) NSCollectionLayoutGroup {
+func NewNSCollectionLayoutGroupItemWithLayoutSize(layoutSize INSCollectionLayoutSize) NSCollectionLayoutGroup {
 	rv := objc.Send[objc.ID](objc.ID(getNSCollectionLayoutGroupClass().class), objc.Sel("itemWithLayoutSize:"), layoutSize)
 	return NSCollectionLayoutGroupFromID(rv)
+}
+
+// Deprecated: Use [NewNSCollectionLayoutGroupItemWithLayoutSize] instead.
+//
+//go:fix inline
+func NewCollectionLayoutGroupItemWithLayoutSize(layoutSize INSCollectionLayoutSize) NSCollectionLayoutGroup {
+	return NewNSCollectionLayoutGroupItemWithLayoutSize(layoutSize)
 }
 
 // Creates an item of the specified size with an array of supplementary items
 // to attach to the item.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSCollectionLayoutItem/init(layoutSize:supplementaryItems:)
-func NewCollectionLayoutGroupItemWithLayoutSizeSupplementaryItems(layoutSize INSCollectionLayoutSize, supplementaryItems []NSCollectionLayoutSupplementaryItem) NSCollectionLayoutGroup {
+func NewNSCollectionLayoutGroupItemWithLayoutSizeSupplementaryItems(layoutSize INSCollectionLayoutSize, supplementaryItems []NSCollectionLayoutSupplementaryItem) NSCollectionLayoutGroup {
 	rv := objc.Send[objc.ID](objc.ID(getNSCollectionLayoutGroupClass().class), objc.Sel("itemWithLayoutSize:supplementaryItems:"), layoutSize, objectivec.IObjectSliceToNSArray(supplementaryItems))
 	return NSCollectionLayoutGroupFromID(rv)
+}
+
+// Deprecated: Use [NewNSCollectionLayoutGroupItemWithLayoutSizeSupplementaryItems] instead.
+//
+//go:fix inline
+func NewCollectionLayoutGroupItemWithLayoutSizeSupplementaryItems(layoutSize INSCollectionLayoutSize, supplementaryItems []NSCollectionLayoutSupplementaryItem) NSCollectionLayoutGroup {
+	return NewNSCollectionLayoutGroupItemWithLayoutSizeSupplementaryItems(layoutSize, supplementaryItems)
 }
 
 // Returns a string with an ASCII representation of the group.
@@ -249,6 +274,13 @@ func (c NSCollectionLayoutGroup) Subitems() []NSCollectionLayoutItem {
 	return objc.ConvertSlice(rv, func(id objc.ID) NSCollectionLayoutItem {
 		return NSCollectionLayoutItemFromID(id)
 	})
+}
+
+// SetSupplementaryItems sets the supplementaryItems property. The superclass provides its getter.
+//
+// See: https://developer.apple.com/documentation/AppKit/NSCollectionLayoutGroup/supplementaryItems
+func (c NSCollectionLayoutGroup) SetSupplementaryItems(value []NSCollectionLayoutSupplementaryItem) {
+	objc.Send[struct{}](c.ID, objc.Sel("setSupplementaryItems:"), objectivec.IObjectSliceToNSArray(value))
 }
 
 // The amount of space between the items in the group.

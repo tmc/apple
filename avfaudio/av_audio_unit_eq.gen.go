@@ -123,6 +123,13 @@ func NewAVAudioUnitEQ() AVAudioUnitEQ {
 	return rv
 }
 
+// Deprecated: Use [NewAVAudioUnitEQ] instead.
+//
+//go:fix inline
+func NewAudioUnitEQ() AVAudioUnitEQ {
+	return NewAVAudioUnitEQ()
+}
+
 // Creates an audio unit effect object with the specified description.
 //
 // audioComponentDescription: The description of the audio unit to create.
@@ -137,10 +144,17 @@ func NewAVAudioUnitEQ() AVAudioUnitEQ {
 // A new [AVAudioUnitEffect] instance.
 //
 // See: https://developer.apple.com/documentation/AVFAudio/AVAudioUnitEffect/init(audioComponentDescription:)
-func NewAudioUnitEQWithAudioComponentDescription(audioComponentDescription audiotoolbox.AudioComponentDescription) AVAudioUnitEQ {
+func NewAVAudioUnitEQWithAudioComponentDescription(audioComponentDescription audiotoolbox.AudioComponentDescription) AVAudioUnitEQ {
 	instance := getAVAudioUnitEQClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithAudioComponentDescription:"), audioComponentDescription)
 	return AVAudioUnitEQFromID(rv)
+}
+
+// Deprecated: Use [NewAVAudioUnitEQWithAudioComponentDescription] instead.
+//
+//go:fix inline
+func NewAudioUnitEQWithAudioComponentDescription(audioComponentDescription audiotoolbox.AudioComponentDescription) AVAudioUnitEQ {
+	return NewAVAudioUnitEQWithAudioComponentDescription(audioComponentDescription)
 }
 
 // Creates an audio unit equalizer object with the specified number of bands.
@@ -152,10 +166,17 @@ func NewAudioUnitEQWithAudioComponentDescription(audioComponentDescription audio
 // A new [AVAudioUnitEQ] instance.
 //
 // See: https://developer.apple.com/documentation/AVFAudio/AVAudioUnitEQ/init(numberOfBands:)
-func NewAudioUnitEQWithNumberOfBands(numberOfBands uint) AVAudioUnitEQ {
+func NewAVAudioUnitEQWithNumberOfBands(numberOfBands uint) AVAudioUnitEQ {
 	instance := getAVAudioUnitEQClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithNumberOfBands:"), numberOfBands)
 	return AVAudioUnitEQFromID(rv)
+}
+
+// Deprecated: Use [NewAVAudioUnitEQWithNumberOfBands] instead.
+//
+//go:fix inline
+func NewAudioUnitEQWithNumberOfBands(numberOfBands uint) AVAudioUnitEQ {
+	return NewAVAudioUnitEQWithNumberOfBands(numberOfBands)
 }
 
 // Creates an audio unit equalizer object with the specified number of bands.

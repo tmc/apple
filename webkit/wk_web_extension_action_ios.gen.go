@@ -6,7 +6,6 @@ package webkit
 
 import (
 	"github.com/tmc/apple/objc"
-	"github.com/tmc/apple/objectivec"
 )
 
 // A view controller that presents a web view loaded with the pop-up page for
@@ -26,7 +25,7 @@ import (
 // view.
 //
 // See: https://developer.apple.com/documentation/WebKit/WKWebExtension/Action/popupViewController
-func (w WKWebExtensionAction) PopupViewController() objectivec.IObject {
+func (w WKWebExtensionAction) PopupViewController() objc.ID {
 	rv := objc.Send[objc.ID](w.ID, objc.Sel("popupViewController"))
-	return objectivec.Object{ID: rv}
+	return rv
 }

@@ -112,11 +112,25 @@ func NewNSMagnificationGestureRecognizer() NSMagnificationGestureRecognizer {
 	return rv
 }
 
+// Deprecated: Use [NewNSMagnificationGestureRecognizer] instead.
+//
+//go:fix inline
+func NewMagnificationGestureRecognizer() NSMagnificationGestureRecognizer {
+	return NewNSMagnificationGestureRecognizer()
+}
+
 // See: https://developer.apple.com/documentation/AppKit/NSGestureRecognizer/init(coder:)
-func NewMagnificationGestureRecognizerWithCoder(coder foundation.INSCoder) NSMagnificationGestureRecognizer {
+func NewNSMagnificationGestureRecognizerWithCoder(coder foundation.INSCoder) NSMagnificationGestureRecognizer {
 	instance := getNSMagnificationGestureRecognizerClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSMagnificationGestureRecognizerFromID(rv)
+}
+
+// Deprecated: Use [NewNSMagnificationGestureRecognizerWithCoder] instead.
+//
+//go:fix inline
+func NewMagnificationGestureRecognizerWithCoder(coder foundation.INSCoder) NSMagnificationGestureRecognizer {
+	return NewNSMagnificationGestureRecognizerWithCoder(coder)
 }
 
 // Initializes the gesture recognizer with the specified target and action
@@ -145,10 +159,17 @@ func NewMagnificationGestureRecognizerWithCoder(coder foundation.INSCoder) NSMag
 // The `action` method must have one of the following signatures:
 //
 // See: https://developer.apple.com/documentation/AppKit/NSGestureRecognizer/init(target:action:)
-func NewMagnificationGestureRecognizerWithTargetAction(target objectivec.IObject, action objc.SEL) NSMagnificationGestureRecognizer {
+func NewNSMagnificationGestureRecognizerWithTargetAction(target objectivec.IObject, action objc.SEL) NSMagnificationGestureRecognizer {
 	instance := getNSMagnificationGestureRecognizerClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithTarget:action:"), target, action)
 	return NSMagnificationGestureRecognizerFromID(rv)
+}
+
+// Deprecated: Use [NewNSMagnificationGestureRecognizerWithTargetAction] instead.
+//
+//go:fix inline
+func NewMagnificationGestureRecognizerWithTargetAction(target objectivec.IObject, action objc.SEL) NSMagnificationGestureRecognizer {
+	return NewNSMagnificationGestureRecognizerWithTargetAction(target, action)
 }
 
 // The amount of magnification to apply.

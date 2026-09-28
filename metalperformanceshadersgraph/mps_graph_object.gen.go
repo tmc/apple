@@ -88,3 +88,10 @@ func NewMPSGraphObject() MPSGraphObject {
 	rv := objc.Send[MPSGraphObject](objc.ID(class.class), objc.Sel("new"))
 	return rv
 }
+
+// Deprecated: Use [NewMPSGraphObject] instead.
+//
+//go:fix inline
+func NewGraphObject() MPSGraphObject {
+	return NewMPSGraphObject()
+}

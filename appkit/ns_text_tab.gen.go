@@ -164,11 +164,25 @@ func NewNSTextTab() NSTextTab {
 	return rv
 }
 
+// Deprecated: Use [NewNSTextTab] instead.
+//
+//go:fix inline
+func NewTextTab() NSTextTab {
+	return NewNSTextTab()
+}
+
 // See: https://developer.apple.com/documentation/AppKit/NSTextTab/init(coder:)
-func NewTextTabWithCoder(coder foundation.INSCoder) NSTextTab {
+func NewNSTextTabWithCoder(coder foundation.INSCoder) NSTextTab {
 	instance := getNSTextTabClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSTextTabFromID(rv)
+}
+
+// Deprecated: Use [NewNSTextTabWithCoder] instead.
+//
+//go:fix inline
+func NewTextTabWithCoder(coder foundation.INSCoder) NSTextTab {
+	return NewNSTextTabWithCoder(coder)
 }
 
 // Initializes a text tab with the specified text alignment, location, and
@@ -193,10 +207,17 @@ func NewTextTabWithCoder(coder foundation.INSCoder) NSTextTab {
 // See: https://developer.apple.com/documentation/AppKit/NSTextTab/init(textAlignment:location:options:)
 //
 // [NSParagraphStyle.TextTabType]: https://developer.apple.com/documentation/AppKit/NSParagraphStyle/TextTabType
-func NewTextTabWithTextAlignmentLocationOptions(alignment NSTextAlignment, loc float64, options foundation.INSDictionary) NSTextTab {
+func NewNSTextTabWithTextAlignmentLocationOptions(alignment NSTextAlignment, loc float64, options foundation.INSDictionary) NSTextTab {
 	instance := getNSTextTabClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithTextAlignment:location:options:"), alignment, loc, options)
 	return NSTextTabFromID(rv)
+}
+
+// Deprecated: Use [NewNSTextTabWithTextAlignmentLocationOptions] instead.
+//
+//go:fix inline
+func NewTextTabWithTextAlignmentLocationOptions(alignment NSTextAlignment, loc float64, options foundation.INSDictionary) NSTextTab {
+	return NewNSTextTabWithTextAlignmentLocationOptions(alignment, loc, options)
 }
 
 // Initializes a newly allocated text tab with the specified alignment and
@@ -211,10 +232,17 @@ func NewTextTabWithTextAlignmentLocationOptions(alignment NSTextAlignment, loc f
 // See: https://developer.apple.com/documentation/AppKit/NSTextTab/init(type:location:)
 //
 // [NSParagraphStyle.TextTabType]: https://developer.apple.com/documentation/AppKit/NSParagraphStyle/TextTabType
-func NewTextTabWithTypeLocation(type_ NSTextTabType, loc float64) NSTextTab {
+func NewNSTextTabWithTypeLocation(type_ NSTextTabType, loc float64) NSTextTab {
 	instance := getNSTextTabClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithType:location:"), type_, loc)
 	return NSTextTabFromID(rv)
+}
+
+// Deprecated: Use [NewNSTextTabWithTypeLocation] instead.
+//
+//go:fix inline
+func NewTextTabWithTypeLocation(type_ NSTextTabType, loc float64) NSTextTab {
+	return NewNSTextTabWithTypeLocation(type_, loc)
 }
 
 // Initializes a text tab with the specified text alignment, location, and

@@ -186,6 +186,13 @@ func NewNSTableCellView() NSTableCellView {
 	return rv
 }
 
+// Deprecated: Use [NewNSTableCellView] instead.
+//
+//go:fix inline
+func NewTableCellView() NSTableCellView {
+	return NewNSTableCellView()
+}
+
 // Initializes a view using from data in the specified coder object.
 //
 // coder: The coder object that contains the view’s configuration details.
@@ -195,10 +202,17 @@ func NewNSTableCellView() NSTableCellView {
 // An initialized view or `nil` if AppKit couldn’t create the object.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSView/init(coder:)
-func NewTableCellViewWithCoder(coder foundation.INSCoder) NSTableCellView {
+func NewNSTableCellViewWithCoder(coder foundation.INSCoder) NSTableCellView {
 	instance := getNSTableCellViewClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSTableCellViewFromID(rv)
+}
+
+// Deprecated: Use [NewNSTableCellViewWithCoder] instead.
+//
+//go:fix inline
+func NewTableCellViewWithCoder(coder foundation.INSCoder) NSTableCellView {
+	return NewNSTableCellViewWithCoder(coder)
 }
 
 // Initializes and returns a newly allocated [NSView] object with a specified
@@ -217,10 +231,17 @@ func NewTableCellViewWithCoder(coder foundation.INSCoder) NSTableCellView {
 // [NSView] class.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSView/init(frame:)
-func NewTableCellViewWithFrame(frameRect corefoundation.CGRect) NSTableCellView {
+func NewNSTableCellViewWithFrame(frameRect corefoundation.CGRect) NSTableCellView {
 	instance := getNSTableCellViewClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithFrame:"), frameRect)
 	return NSTableCellViewFromID(rv)
+}
+
+// Deprecated: Use [NewNSTableCellViewWithFrame] instead.
+//
+//go:fix inline
+func NewTableCellViewWithFrame(frameRect corefoundation.CGRect) NSTableCellView {
+	return NewNSTableCellViewWithFrame(frameRect)
 }
 
 // The object that represents the cell data.

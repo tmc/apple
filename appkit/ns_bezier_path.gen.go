@@ -405,17 +405,38 @@ func NewNSBezierPath() NSBezierPath {
 	return rv
 }
 
+// Deprecated: Use [NewNSBezierPath] instead.
+//
+//go:fix inline
+func NewBezierPath() NSBezierPath {
+	return NewNSBezierPath()
+}
+
 // See: https://developer.apple.com/documentation/AppKit/NSBezierPath/init(CGPath:)-4nao7
-func NewBezierPathWithCGPath(cgPath coregraphics.CGPathRef) NSBezierPath {
+func NewNSBezierPathWithCGPath(cgPath coregraphics.CGPathRef) NSBezierPath {
 	rv := objc.Send[objc.ID](objc.ID(getNSBezierPathClass().class), objc.Sel("bezierPathWithCGPath:"), cgPath)
 	return NSBezierPathFromID(rv)
 }
 
+// Deprecated: Use [NewNSBezierPathWithCGPath] instead.
+//
+//go:fix inline
+func NewBezierPathWithCGPath(cgPath coregraphics.CGPathRef) NSBezierPath {
+	return NewNSBezierPathWithCGPath(cgPath)
+}
+
 // See: https://developer.apple.com/documentation/AppKit/NSBezierPath/init(coder:)
-func NewBezierPathWithCoder(coder foundation.INSCoder) NSBezierPath {
+func NewNSBezierPathWithCoder(coder foundation.INSCoder) NSBezierPath {
 	instance := getNSBezierPathClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSBezierPathFromID(rv)
+}
+
+// Deprecated: Use [NewNSBezierPathWithCoder] instead.
+//
+//go:fix inline
+func NewBezierPathWithCoder(coder foundation.INSCoder) NSBezierPath {
+	return NewNSBezierPathWithCoder(coder)
 }
 
 // Creates and returns a new Bézier path object initialized with an oval path
@@ -435,9 +456,16 @@ func NewBezierPathWithCoder(coder foundation.INSCoder) NSBezierPath {
 // oval.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSBezierPath/init(ovalIn:)
-func NewBezierPathWithOvalInRect(rect corefoundation.CGRect) NSBezierPath {
+func NewNSBezierPathWithOvalInRect(rect corefoundation.CGRect) NSBezierPath {
 	rv := objc.Send[objc.ID](objc.ID(getNSBezierPathClass().class), objc.Sel("bezierPathWithOvalInRect:"), rect)
 	return NSBezierPathFromID(rv)
+}
+
+// Deprecated: Use [NewNSBezierPathWithOvalInRect] instead.
+//
+//go:fix inline
+func NewBezierPathWithOvalInRect(rect corefoundation.CGRect) NSBezierPath {
+	return NewNSBezierPathWithOvalInRect(rect)
 }
 
 // Creates and returns a new Bézier path object initialized with a
@@ -455,9 +483,16 @@ func NewBezierPathWithOvalInRect(rect corefoundation.CGRect) NSBezierPath {
 // line segments in a counterclockwise direction.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSBezierPath/init(rect:)
-func NewBezierPathWithRect(rect corefoundation.CGRect) NSBezierPath {
+func NewNSBezierPathWithRect(rect corefoundation.CGRect) NSBezierPath {
 	rv := objc.Send[objc.ID](objc.ID(getNSBezierPathClass().class), objc.Sel("bezierPathWithRect:"), rect)
 	return NSBezierPathFromID(rv)
+}
+
+// Deprecated: Use [NewNSBezierPathWithRect] instead.
+//
+//go:fix inline
+func NewBezierPathWithRect(rect corefoundation.CGRect) NSBezierPath {
+	return NewNSBezierPathWithRect(rect)
 }
 
 // Creates and returns a new Bézier path object initialized with a rounded
@@ -483,9 +518,16 @@ func NewBezierPathWithRect(rect corefoundation.CGRect) NSBezierPath {
 // rounded corners.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSBezierPath/init(roundedRect:xRadius:yRadius:)
-func NewBezierPathWithRoundedRectXRadiusYRadius(rect corefoundation.CGRect, xRadius float64, yRadius float64) NSBezierPath {
+func NewNSBezierPathWithRoundedRectXRadiusYRadius(rect corefoundation.CGRect, xRadius float64, yRadius float64) NSBezierPath {
 	rv := objc.Send[objc.ID](objc.ID(getNSBezierPathClass().class), objc.Sel("bezierPathWithRoundedRect:xRadius:yRadius:"), rect, xRadius, yRadius)
 	return NSBezierPathFromID(rv)
+}
+
+// Deprecated: Use [NewNSBezierPathWithRoundedRectXRadiusYRadius] instead.
+//
+//go:fix inline
+func NewBezierPathWithRoundedRectXRadiusYRadius(rect corefoundation.CGRect, xRadius float64, yRadius float64) NSBezierPath {
+	return NewNSBezierPathWithRoundedRectXRadiusYRadius(rect, xRadius, yRadius)
 }
 
 // Moves the path’s current point to the specified location.

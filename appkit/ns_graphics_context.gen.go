@@ -4,6 +4,7 @@ package appkit
 
 import (
 	"sync"
+	"unsafe"
 
 	"github.com/tmc/apple/corefoundation"
 	"github.com/tmc/apple/coregraphics"
@@ -60,7 +61,7 @@ func (nc NSGraphicsContextClass) Alloc() NSGraphicsContext {
 // [NSGraphicsContextClass.GraphicsContextWithAttributes],
 // [NSGraphicsContextClass.GraphicsContextWithBitmapImageRep],
 // [NSGraphicsContextClass.GraphicsContextWithCGContextFlipped], and
-// [init(window:)].
+// [NSGraphicsContextClass.GraphicsContextWithWindow].
 //
 // At any time there is the notion of the current context. The current context
 // for the current thread may be set using
@@ -77,6 +78,7 @@ func (nc NSGraphicsContextClass) Alloc() NSGraphicsContext {
 // # Managing the Current Context
 //
 //   - [NSGraphicsContext.CGContext]: The Core Graphics context, which is a low-level, platform-specific graphics context.
+//   - [NSGraphicsContext.GraphicsPort]: The low-level, platform-specific graphics context represented by the graphic port.
 //
 // # Testing the Drawing Destination
 //
@@ -112,8 +114,6 @@ func (nc NSGraphicsContextClass) Alloc() NSGraphicsContext {
 //   - [NSGraphicsContext.SetColorRenderingIntent]
 //
 // See: https://developer.apple.com/documentation/AppKit/NSGraphicsContext
-//
-// [init(window:)]: https://developer.apple.com/documentation/AppKit/NSGraphicsContext/init(window:)
 type NSGraphicsContext struct {
 	objectivec.Object
 }
@@ -133,6 +133,7 @@ func NSGraphicsContextFromID(id objc.ID) NSGraphicsContext {
 // # Managing the Current Context
 //
 //   - [INSGraphicsContext.CGContext]: The Core Graphics context, which is a low-level, platform-specific graphics context.
+//   - [INSGraphicsContext.GraphicsPort]: The low-level, platform-specific graphics context represented by the graphic port.
 //
 // # Testing the Drawing Destination
 //
@@ -175,6 +176,8 @@ type INSGraphicsContext interface {
 
 	// The Core Graphics context, which is a low-level, platform-specific graphics context.
 	CGContext() coregraphics.CGContextRef
+	// The low-level, platform-specific graphics context represented by the graphic port.
+	GraphicsPort() unsafe.Pointer
 
 	// Topic: Testing the Drawing Destination
 
@@ -239,6 +242,13 @@ func NewNSGraphicsContext() NSGraphicsContext {
 	return rv
 }
 
+// Deprecated: Use [NewNSGraphicsContext] instead.
+//
+//go:fix inline
+func NewGraphicsContext() NSGraphicsContext {
+	return NewNSGraphicsContext()
+}
+
 // Creates a graphics context using the specified attributes.
 //
 // attributes: A dictionary of values associated with the keys described in
@@ -259,9 +269,16 @@ func NewNSGraphicsContext() NSGraphicsContext {
 // generate that type of information.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSGraphicsContext/init(attributes:)
-func NewGraphicsContextWithAttributes(attributes foundation.INSDictionary) NSGraphicsContext {
+func NewNSGraphicsContextWithAttributes(attributes foundation.INSDictionary) NSGraphicsContext {
 	rv := objc.Send[objc.ID](objc.ID(getNSGraphicsContextClass().class), objc.Sel("graphicsContextWithAttributes:"), attributes)
 	return NSGraphicsContextFromID(rv)
+}
+
+// Deprecated: Use [NewNSGraphicsContextWithAttributes] instead.
+//
+//go:fix inline
+func NewGraphicsContextWithAttributes(attributes foundation.INSDictionary) NSGraphicsContext {
+	return NewNSGraphicsContextWithAttributes(attributes)
 }
 
 // Creates a new graphics context using the specified bitmap image
@@ -284,9 +301,16 @@ func NewGraphicsContextWithAttributes(attributes foundation.INSDictionary) NSGra
 // See: https://developer.apple.com/documentation/AppKit/NSGraphicsContext/init(bitmapImageRep:)
 //
 // [destination]: https://developer.apple.com/documentation/AppKit/NSGraphicsContext/AttributeKey/destination
-func NewGraphicsContextWithBitmapImageRep(bitmapRep INSBitmapImageRep) NSGraphicsContext {
+func NewNSGraphicsContextWithBitmapImageRep(bitmapRep INSBitmapImageRep) NSGraphicsContext {
 	rv := objc.Send[objc.ID](objc.ID(getNSGraphicsContextClass().class), objc.Sel("graphicsContextWithBitmapImageRep:"), bitmapRep)
 	return NSGraphicsContextFromID(rv)
+}
+
+// Deprecated: Use [NewNSGraphicsContextWithBitmapImageRep] instead.
+//
+//go:fix inline
+func NewGraphicsContextWithBitmapImageRep(bitmapRep INSBitmapImageRep) NSGraphicsContext {
+	return NewNSGraphicsContextWithBitmapImageRep(bitmapRep)
 }
 
 // Creates a new graphics context from the specified Core Graphics context and
@@ -306,9 +330,66 @@ func NewGraphicsContextWithBitmapImageRep(bitmapRep INSBitmapImageRep) NSGraphic
 // See: https://developer.apple.com/documentation/AppKit/NSGraphicsContext/init(cgContext:flipped:)
 //
 // [CGContext]: https://developer.apple.com/documentation/CoreGraphics/CGContext
-func NewGraphicsContextWithCGContextFlipped(graphicsPort coregraphics.CGContextRef, initialFlippedState bool) NSGraphicsContext {
+func NewNSGraphicsContextWithCGContextFlipped(graphicsPort coregraphics.CGContextRef, initialFlippedState bool) NSGraphicsContext {
 	rv := objc.Send[objc.ID](objc.ID(getNSGraphicsContextClass().class), objc.Sel("graphicsContextWithCGContext:flipped:"), graphicsPort, initialFlippedState)
 	return NSGraphicsContextFromID(rv)
+}
+
+// Deprecated: Use [NewNSGraphicsContextWithCGContextFlipped] instead.
+//
+//go:fix inline
+func NewGraphicsContextWithCGContextFlipped(graphicsPort coregraphics.CGContextRef, initialFlippedState bool) NSGraphicsContext {
+	return NewNSGraphicsContextWithCGContextFlipped(graphicsPort, initialFlippedState)
+}
+
+// Creates a new graphics context from the specified graphics port.
+//
+// graphicsPort: The graphics port used to create the graphics-context object. Typically
+// `graphicsPort` is a [CGContext] (opaque type) object.
+//
+// initialFlippedState: Specifies the receiver’s initial flipped state. This is the value
+// returned by [NSGraphicsContext.Flipped] when no view has focus.
+//
+// # Return Value
+//
+// The created [NSGraphicsContext] object, or `nil` if the object could not be
+// created.
+//
+// See: https://developer.apple.com/documentation/AppKit/NSGraphicsContext/init(graphicsPort:flipped:)
+//
+// [CGContext]: https://developer.apple.com/documentation/CoreGraphics/CGContext
+func NewNSGraphicsContextWithGraphicsPortFlipped(graphicsPort unsafe.Pointer, initialFlippedState bool) NSGraphicsContext {
+	rv := objc.Send[objc.ID](objc.ID(getNSGraphicsContextClass().class), objc.Sel("graphicsContextWithGraphicsPort:flipped:"), graphicsPort, initialFlippedState)
+	return NSGraphicsContextFromID(rv)
+}
+
+// Deprecated: Use [NewNSGraphicsContextWithGraphicsPortFlipped] instead.
+//
+//go:fix inline
+func NewGraphicsContextWithGraphicsPortFlipped(graphicsPort unsafe.Pointer, initialFlippedState bool) NSGraphicsContext {
+	return NewNSGraphicsContextWithGraphicsPortFlipped(graphicsPort, initialFlippedState)
+}
+
+// Creates a new graphics context for drawing into a window.
+//
+// window: The window object representing the window to use for drawing.
+//
+// # Return Value
+//
+// The created [NSGraphicsContext] object, or `nil` if the object could not be
+// created.
+//
+// See: https://developer.apple.com/documentation/AppKit/NSGraphicsContext/init(window:)
+func NewNSGraphicsContextWithWindow(window INSWindow) NSGraphicsContext {
+	rv := objc.Send[objc.ID](objc.ID(getNSGraphicsContextClass().class), objc.Sel("graphicsContextWithWindow:"), window)
+	return NSGraphicsContextFromID(rv)
+}
+
+// Deprecated: Use [NewNSGraphicsContextWithWindow] instead.
+//
+//go:fix inline
+func NewGraphicsContextWithWindow(window INSWindow) NSGraphicsContext {
+	return NewNSGraphicsContextWithWindow(window)
 }
 
 // Forces any buffered operations or data to be sent to the graphics
@@ -372,6 +453,22 @@ func (_NSGraphicsContextClass NSGraphicsContextClass) CurrentContextDrawingToScr
 func (g NSGraphicsContext) CGContext() coregraphics.CGContextRef {
 	rv := objc.Send[coregraphics.CGContextRef](g.ID, objc.Sel("CGContext"))
 	return coregraphics.CGContextRef(rv)
+}
+
+// The low-level, platform-specific graphics context represented by the
+// graphic port.
+//
+// # Discussion
+//
+// In macOS, this is the Core Graphics context, a [CGContext] object (opaque
+// type).
+//
+// See: https://developer.apple.com/documentation/AppKit/NSGraphicsContext/graphicsPort
+//
+// [CGContext]: https://developer.apple.com/documentation/CoreGraphics/CGContext
+func (g NSGraphicsContext) GraphicsPort() unsafe.Pointer {
+	rv := objc.Send[unsafe.Pointer](g.ID, objc.Sel("graphicsPort"))
+	return rv
 }
 
 // A Boolean value that indicates whether the drawing destination is the

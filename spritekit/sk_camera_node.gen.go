@@ -108,13 +108,27 @@ func NewSKCameraNode() SKCameraNode {
 	return rv
 }
 
+// Deprecated: Use [NewSKCameraNode] instead.
+//
+//go:fix inline
+func NewCameraNode() SKCameraNode {
+	return NewSKCameraNode()
+}
+
 // Called when a node is initialized from an .sks file.
 //
 // See: https://developer.apple.com/documentation/SpriteKit/SKNode/init(coder:)
-func NewCameraNodeWithCoder(aDecoder foundation.INSCoder) SKCameraNode {
+func NewSKCameraNodeWithCoder(aDecoder foundation.INSCoder) SKCameraNode {
 	instance := getSKCameraNodeClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), aDecoder)
 	return SKCameraNodeFromID(rv)
+}
+
+// Deprecated: Use [NewSKCameraNodeWithCoder] instead.
+//
+//go:fix inline
+func NewCameraNodeWithCoder(aDecoder foundation.INSCoder) SKCameraNode {
+	return NewSKCameraNodeWithCoder(aDecoder)
 }
 
 // Creates a new node by loading an archive file from the game’s main
@@ -135,13 +149,20 @@ func NewCameraNodeWithCoder(aDecoder foundation.INSCoder) SKCameraNode {
 // layouts in the Xcode Editor and provide custom behaviors in your subclass.
 //
 // See: https://developer.apple.com/documentation/SpriteKit/SKNode/init(fileNamed:)
-func NewCameraNodeWithFileNamed(filename string) SKCameraNode {
+func NewSKCameraNodeWithFileNamed(filename string) SKCameraNode {
 	rv := objc.Send[objc.ID](objc.ID(getSKCameraNodeClass().class), objc.Sel("nodeWithFileNamed:"), objc.String(filename))
 	return SKCameraNodeFromID(rv)
 }
 
+// Deprecated: Use [NewSKCameraNodeWithFileNamed] instead.
+//
+//go:fix inline
+func NewCameraNodeWithFileNamed(filename string) SKCameraNode {
+	return NewSKCameraNodeWithFileNamed(filename)
+}
+
 // See: https://developer.apple.com/documentation/SpriteKit/SKNode/init(fileNamed:securelyWithClasses:)
-func NewCameraNodeWithFileNamedSecurelyWithClassesAndError(filename string, classes foundation.INSSet) (SKCameraNode, error) {
+func NewSKCameraNodeWithFileNamedSecurelyWithClassesAndError(filename string, classes foundation.INSSet) (SKCameraNode, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](objc.ID(getSKCameraNodeClass().class), objc.Sel("nodeWithFileNamed:securelyWithClasses:andError:"), objc.String(filename), classes, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
@@ -152,6 +173,13 @@ func NewCameraNodeWithFileNamedSecurelyWithClassesAndError(filename string, clas
 		return SKCameraNode{}, objc.ErrInitFailed
 	}
 	return SKCameraNodeFromID(rv), nil
+}
+
+// Deprecated: Use [NewSKCameraNodeWithFileNamedSecurelyWithClassesAndError] instead.
+//
+//go:fix inline
+func NewCameraNodeWithFileNamedSecurelyWithClassesAndError(filename string, classes foundation.INSSet) (SKCameraNode, error) {
+	return NewSKCameraNodeWithFileNamedSecurelyWithClassesAndError(filename, classes)
 }
 
 // Finds nodes that are visible in the camera’s viewport.

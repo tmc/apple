@@ -131,13 +131,27 @@ func NewNSCollectionLayoutEdgeSpacing() NSCollectionLayoutEdgeSpacing {
 	return rv
 }
 
+// Deprecated: Use [NewNSCollectionLayoutEdgeSpacing] instead.
+//
+//go:fix inline
+func NewCollectionLayoutEdgeSpacing() NSCollectionLayoutEdgeSpacing {
+	return NewNSCollectionLayoutEdgeSpacing()
+}
+
 // Creates an edge spacing object with the specified leading, top, trailing,
 // and bottom spacing.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSCollectionLayoutEdgeSpacing/init(leading:top:trailing:bottom:)
-func NewCollectionLayoutEdgeSpacingForLeadingTopTrailingBottom(leading INSCollectionLayoutSpacing, top INSCollectionLayoutSpacing, trailing INSCollectionLayoutSpacing, bottom INSCollectionLayoutSpacing) NSCollectionLayoutEdgeSpacing {
+func NewNSCollectionLayoutEdgeSpacingForLeadingTopTrailingBottom(leading INSCollectionLayoutSpacing, top INSCollectionLayoutSpacing, trailing INSCollectionLayoutSpacing, bottom INSCollectionLayoutSpacing) NSCollectionLayoutEdgeSpacing {
 	rv := objc.Send[objc.ID](objc.ID(getNSCollectionLayoutEdgeSpacingClass().class), objc.Sel("spacingForLeading:top:trailing:bottom:"), leading, top, trailing, bottom)
 	return NSCollectionLayoutEdgeSpacingFromID(rv)
+}
+
+// Deprecated: Use [NewNSCollectionLayoutEdgeSpacingForLeadingTopTrailingBottom] instead.
+//
+//go:fix inline
+func NewCollectionLayoutEdgeSpacingForLeadingTopTrailingBottom(leading INSCollectionLayoutSpacing, top INSCollectionLayoutSpacing, trailing INSCollectionLayoutSpacing, bottom INSCollectionLayoutSpacing) NSCollectionLayoutEdgeSpacing {
+	return NewNSCollectionLayoutEdgeSpacingForLeadingTopTrailingBottom(leading, top, trailing, bottom)
 }
 
 // The leading edge spacing value.

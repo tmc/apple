@@ -227,6 +227,13 @@ func NewNSSearchFieldCell() NSSearchFieldCell {
 	return rv
 }
 
+// Deprecated: Use [NewNSSearchFieldCell] instead.
+//
+//go:fix inline
+func NewSearchFieldCell() NSSearchFieldCell {
+	return NewNSSearchFieldCell()
+}
+
 // Returns an [NSCell] object initialized with the specified image and set to
 // have the cell’s default menu.
 //
@@ -243,24 +250,45 @@ func NewNSSearchFieldCell() NSSearchFieldCell {
 // subclassing. See [NSCell] for the complete list.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSCell/init(imageCell:)
-func NewSearchFieldCellImageCell(image INSImage) NSSearchFieldCell {
+func NewNSSearchFieldCellImageCell(image INSImage) NSSearchFieldCell {
 	instance := getNSSearchFieldCellClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initImageCell:"), image)
 	return NSSearchFieldCellFromID(rv)
 }
 
+// Deprecated: Use [NewNSSearchFieldCellImageCell] instead.
+//
+//go:fix inline
+func NewSearchFieldCellImageCell(image INSImage) NSSearchFieldCell {
+	return NewNSSearchFieldCellImageCell(image)
+}
+
 // See: https://developer.apple.com/documentation/AppKit/NSSearchFieldCell/init(textCell:)
-func NewSearchFieldCellTextCell(string_ string) NSSearchFieldCell {
+func NewNSSearchFieldCellTextCell(string_ string) NSSearchFieldCell {
 	instance := getNSSearchFieldCellClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initTextCell:"), objc.String(string_))
 	return NSSearchFieldCellFromID(rv)
 }
 
+// Deprecated: Use [NewNSSearchFieldCellTextCell] instead.
+//
+//go:fix inline
+func NewSearchFieldCellTextCell(string_ string) NSSearchFieldCell {
+	return NewNSSearchFieldCellTextCell(string_)
+}
+
 // See: https://developer.apple.com/documentation/AppKit/NSSearchFieldCell/init(coder:)
-func NewSearchFieldCellWithCoder(coder foundation.INSCoder) NSSearchFieldCell {
+func NewNSSearchFieldCellWithCoder(coder foundation.INSCoder) NSSearchFieldCell {
 	instance := getNSSearchFieldCellClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSSearchFieldCellFromID(rv)
+}
+
+// Deprecated: Use [NewNSSearchFieldCellWithCoder] instead.
+//
+//go:fix inline
+func NewSearchFieldCellWithCoder(coder foundation.INSCoder) NSSearchFieldCell {
+	return NewNSSearchFieldCellWithCoder(coder)
 }
 
 // Resets the search button cell to its default attributes.

@@ -100,6 +100,13 @@ func NewAVMIDIChannelEvent() AVMIDIChannelEvent {
 	return rv
 }
 
+// Deprecated: Use [NewAVMIDIChannelEvent] instead.
+//
+//go:fix inline
+func NewMIDIChannelEvent() AVMIDIChannelEvent {
+	return NewAVMIDIChannelEvent()
+}
+
 // The MIDI channel.
 //
 // # Discussion

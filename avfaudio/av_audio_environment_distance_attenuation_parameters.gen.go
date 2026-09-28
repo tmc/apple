@@ -135,6 +135,13 @@ func NewAVAudioEnvironmentDistanceAttenuationParameters() AVAudioEnvironmentDist
 	return rv
 }
 
+// Deprecated: Use [NewAVAudioEnvironmentDistanceAttenuationParameters] instead.
+//
+//go:fix inline
+func NewAudioEnvironmentDistanceAttenuationParameters() AVAudioEnvironmentDistanceAttenuationParameters {
+	return NewAVAudioEnvironmentDistanceAttenuationParameters()
+}
+
 // The distance attenuation model that describes the drop-off in gain as the
 // source moves away from the listener.
 //

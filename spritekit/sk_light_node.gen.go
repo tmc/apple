@@ -175,13 +175,27 @@ func NewSKLightNode() SKLightNode {
 	return rv
 }
 
+// Deprecated: Use [NewSKLightNode] instead.
+//
+//go:fix inline
+func NewLightNode() SKLightNode {
+	return NewSKLightNode()
+}
+
 // Called when a node is initialized from an .sks file.
 //
 // See: https://developer.apple.com/documentation/SpriteKit/SKNode/init(coder:)
-func NewLightNodeWithCoder(aDecoder foundation.INSCoder) SKLightNode {
+func NewSKLightNodeWithCoder(aDecoder foundation.INSCoder) SKLightNode {
 	instance := getSKLightNodeClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), aDecoder)
 	return SKLightNodeFromID(rv)
+}
+
+// Deprecated: Use [NewSKLightNodeWithCoder] instead.
+//
+//go:fix inline
+func NewLightNodeWithCoder(aDecoder foundation.INSCoder) SKLightNode {
+	return NewSKLightNodeWithCoder(aDecoder)
 }
 
 // Creates a new node by loading an archive file from the game’s main
@@ -202,13 +216,20 @@ func NewLightNodeWithCoder(aDecoder foundation.INSCoder) SKLightNode {
 // layouts in the Xcode Editor and provide custom behaviors in your subclass.
 //
 // See: https://developer.apple.com/documentation/SpriteKit/SKNode/init(fileNamed:)
-func NewLightNodeWithFileNamed(filename string) SKLightNode {
+func NewSKLightNodeWithFileNamed(filename string) SKLightNode {
 	rv := objc.Send[objc.ID](objc.ID(getSKLightNodeClass().class), objc.Sel("nodeWithFileNamed:"), objc.String(filename))
 	return SKLightNodeFromID(rv)
 }
 
+// Deprecated: Use [NewSKLightNodeWithFileNamed] instead.
+//
+//go:fix inline
+func NewLightNodeWithFileNamed(filename string) SKLightNode {
+	return NewSKLightNodeWithFileNamed(filename)
+}
+
 // See: https://developer.apple.com/documentation/SpriteKit/SKNode/init(fileNamed:securelyWithClasses:)
-func NewLightNodeWithFileNamedSecurelyWithClassesAndError(filename string, classes foundation.INSSet) (SKLightNode, error) {
+func NewSKLightNodeWithFileNamedSecurelyWithClassesAndError(filename string, classes foundation.INSSet) (SKLightNode, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](objc.ID(getSKLightNodeClass().class), objc.Sel("nodeWithFileNamed:securelyWithClasses:andError:"), objc.String(filename), classes, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
@@ -219,6 +240,13 @@ func NewLightNodeWithFileNamedSecurelyWithClassesAndError(filename string, class
 		return SKLightNode{}, objc.ErrInitFailed
 	}
 	return SKLightNodeFromID(rv), nil
+}
+
+// Deprecated: Use [NewSKLightNodeWithFileNamedSecurelyWithClassesAndError] instead.
+//
+//go:fix inline
+func NewLightNodeWithFileNamedSecurelyWithClassesAndError(filename string, classes foundation.INSSet) (SKLightNode, error) {
+	return NewSKLightNodeWithFileNamedSecurelyWithClassesAndError(filename, classes)
 }
 
 // A Boolean value that indicates whether the node is casting light.

@@ -146,6 +146,13 @@ func NewSKTextureAtlas() SKTextureAtlas {
 	return rv
 }
 
+// Deprecated: Use [NewSKTextureAtlas] instead.
+//
+//go:fix inline
+func NewTextureAtlas() SKTextureAtlas {
+	return NewSKTextureAtlas()
+}
+
 // Creates a texture atlas from data stored in the app bundle.
 //
 // name: The name of the texture atlas, without the `XCUIElementTypeAtlas`
@@ -160,9 +167,16 @@ func NewSKTextureAtlas() SKTextureAtlas {
 // If the texture atlas cannot be found, an exception is thrown.
 //
 // See: https://developer.apple.com/documentation/SpriteKit/SKTextureAtlas/init(named:)
-func NewTextureAtlasNamed(name string) SKTextureAtlas {
+func NewSKTextureAtlasNamed(name string) SKTextureAtlas {
 	rv := objc.Send[objc.ID](objc.ID(getSKTextureAtlasClass().class), objc.Sel("atlasNamed:"), objc.String(name))
 	return SKTextureAtlasFromID(rv)
+}
+
+// Deprecated: Use [NewSKTextureAtlasNamed] instead.
+//
+//go:fix inline
+func NewTextureAtlasNamed(name string) SKTextureAtlas {
+	return NewSKTextureAtlasNamed(name)
 }
 
 // Creates a texture atlas from a set of image files.
@@ -199,9 +213,16 @@ func NewTextureAtlasNamed(name string) SKTextureAtlas {
 // [NSString]: https://developer.apple.com/documentation/Foundation/NSString
 // [NSURL]: https://developer.apple.com/documentation/Foundation/NSURL
 // [UIImage]: https://developer.apple.com/documentation/UIKit/UIImage
-func NewTextureAtlasWithDictionary(properties foundation.INSDictionary) SKTextureAtlas {
+func NewSKTextureAtlasWithDictionary(properties foundation.INSDictionary) SKTextureAtlas {
 	rv := objc.Send[objc.ID](objc.ID(getSKTextureAtlasClass().class), objc.Sel("atlasWithDictionary:"), properties)
 	return SKTextureAtlasFromID(rv)
+}
+
+// Deprecated: Use [NewSKTextureAtlasWithDictionary] instead.
+//
+//go:fix inline
+func NewTextureAtlasWithDictionary(properties foundation.INSDictionary) SKTextureAtlas {
+	return NewSKTextureAtlasWithDictionary(properties)
 }
 
 // Creates a texture from data stored in the texture atlas.

@@ -107,6 +107,13 @@ func NewNSSecureTextFieldCell() NSSecureTextFieldCell {
 	return rv
 }
 
+// Deprecated: Use [NewNSSecureTextFieldCell] instead.
+//
+//go:fix inline
+func NewSecureTextFieldCell() NSSecureTextFieldCell {
+	return NewNSSecureTextFieldCell()
+}
+
 // Returns an [NSCell] object initialized with the specified image and set to
 // have the cell’s default menu.
 //
@@ -123,10 +130,17 @@ func NewNSSecureTextFieldCell() NSSecureTextFieldCell {
 // subclassing. See [NSCell] for the complete list.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSCell/init(imageCell:)
-func NewSecureTextFieldCellImageCell(image INSImage) NSSecureTextFieldCell {
+func NewNSSecureTextFieldCellImageCell(image INSImage) NSSecureTextFieldCell {
 	instance := getNSSecureTextFieldCellClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initImageCell:"), image)
 	return NSSecureTextFieldCellFromID(rv)
+}
+
+// Deprecated: Use [NewNSSecureTextFieldCellImageCell] instead.
+//
+//go:fix inline
+func NewSecureTextFieldCellImageCell(image INSImage) NSSecureTextFieldCell {
+	return NewNSSecureTextFieldCellImageCell(image)
 }
 
 // Initializes a text field cell that displays the specified string.
@@ -138,10 +152,17 @@ func NewSecureTextFieldCellImageCell(image INSImage) NSSecureTextFieldCell {
 // A text field cell that displays a string.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextFieldCell/init(textCell:)
-func NewSecureTextFieldCellTextCell(string_ string) NSSecureTextFieldCell {
+func NewNSSecureTextFieldCellTextCell(string_ string) NSSecureTextFieldCell {
 	instance := getNSSecureTextFieldCellClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initTextCell:"), objc.String(string_))
 	return NSSecureTextFieldCellFromID(rv)
+}
+
+// Deprecated: Use [NewNSSecureTextFieldCellTextCell] instead.
+//
+//go:fix inline
+func NewSecureTextFieldCellTextCell(string_ string) NSSecureTextFieldCell {
+	return NewNSSecureTextFieldCellTextCell(string_)
 }
 
 // Initializes a text field cell from data in the provided unarchiver.
@@ -153,10 +174,17 @@ func NewSecureTextFieldCellTextCell(string_ string) NSSecureTextFieldCell {
 // A text field cell that displays a string.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextFieldCell/init(coder:)
-func NewSecureTextFieldCellWithCoder(coder foundation.INSCoder) NSSecureTextFieldCell {
+func NewNSSecureTextFieldCellWithCoder(coder foundation.INSCoder) NSSecureTextFieldCell {
 	instance := getNSSecureTextFieldCellClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSSecureTextFieldCellFromID(rv)
+}
+
+// Deprecated: Use [NewNSSecureTextFieldCellWithCoder] instead.
+//
+//go:fix inline
+func NewSecureTextFieldCellWithCoder(coder foundation.INSCoder) NSSecureTextFieldCell {
+	return NewNSSecureTextFieldCellWithCoder(coder)
 }
 
 // A Boolean that indicates whether the receiver echoes a bullet character

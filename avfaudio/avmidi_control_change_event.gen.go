@@ -114,6 +114,13 @@ func NewAVMIDIControlChangeEvent() AVMIDIControlChangeEvent {
 	return rv
 }
 
+// Deprecated: Use [NewAVMIDIControlChangeEvent] instead.
+//
+//go:fix inline
+func NewMIDIControlChangeEvent() AVMIDIControlChangeEvent {
+	return NewAVMIDIControlChangeEvent()
+}
+
 // Creates an event with a channel, control change type, and a value.
 //
 // channel: The MIDI channel for the control change, between `0` and `15`.
@@ -123,10 +130,17 @@ func NewAVMIDIControlChangeEvent() AVMIDIControlChangeEvent {
 // value: The value for the control change.
 //
 // See: https://developer.apple.com/documentation/AVFAudio/AVMIDIControlChangeEvent/init(channel:messageType:value:)
-func NewMIDIControlChangeEventWithChannelMessageTypeValue(channel uint32, messageType AVMIDIControlChangeMessageType, value uint32) AVMIDIControlChangeEvent {
+func NewAVMIDIControlChangeEventWithChannelMessageTypeValue(channel uint32, messageType AVMIDIControlChangeMessageType, value uint32) AVMIDIControlChangeEvent {
 	instance := getAVMIDIControlChangeEventClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithChannel:messageType:value:"), channel, messageType, value)
 	return AVMIDIControlChangeEventFromID(rv)
+}
+
+// Deprecated: Use [NewAVMIDIControlChangeEventWithChannelMessageTypeValue] instead.
+//
+//go:fix inline
+func NewMIDIControlChangeEventWithChannelMessageTypeValue(channel uint32, messageType AVMIDIControlChangeMessageType, value uint32) AVMIDIControlChangeEvent {
+	return NewAVMIDIControlChangeEventWithChannelMessageTypeValue(channel, messageType, value)
 }
 
 // Creates an event with a channel, control change type, and a value.

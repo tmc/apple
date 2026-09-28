@@ -64,6 +64,10 @@ func (nc NSStepperTouchBarItemClass) Alloc() NSStepperTouchBarItem {
 //   - [NSStepperTouchBarItem.Increment]: The stepper’s increment value.
 //   - [NSStepperTouchBarItem.SetIncrement]
 //
+// # Configuring bar customization
+//
+//   - [NSStepperTouchBarItem.SetCustomizationLabel]: The localized string labeling this item during user customization.
+//
 // See: https://developer.apple.com/documentation/AppKit/NSStepperTouchBarItem
 type NSStepperTouchBarItem struct {
 	NSTouchBarItem
@@ -100,6 +104,10 @@ func NSStepperTouchBarItemFromID(id objc.ID) NSStepperTouchBarItem {
 //   - [INSStepperTouchBarItem.Increment]: The stepper’s increment value.
 //   - [INSStepperTouchBarItem.SetIncrement]
 //
+// # Configuring bar customization
+//
+//   - [INSStepperTouchBarItem.SetCustomizationLabel]: The localized string labeling this item during user customization.
+//
 // See: https://developer.apple.com/documentation/AppKit/NSStepperTouchBarItem
 type INSStepperTouchBarItem interface {
 	INSTouchBarItem
@@ -109,8 +117,8 @@ type INSStepperTouchBarItem interface {
 	Target() objectivec.IObject
 	SetTarget(value objectivec.IObject)
 	// The action-message selector associated with the stepper.
-	Action() objectivec.SEL
-	SetAction(value objectivec.SEL)
+	Action() objc.SEL
+	SetAction(value objc.SEL)
 
 	// Topic: Managing the stepper’s value
 
@@ -123,6 +131,11 @@ type INSStepperTouchBarItem interface {
 	// The stepper’s increment value.
 	Increment() float64
 	SetIncrement(value float64)
+
+	// Topic: Configuring bar customization
+
+	// The localized string labeling this item during user customization.
+	SetCustomizationLabel(value string)
 }
 
 // Init initializes the instance.
@@ -144,13 +157,27 @@ func NewNSStepperTouchBarItem() NSStepperTouchBarItem {
 	return rv
 }
 
+// Deprecated: Use [NewNSStepperTouchBarItem] instead.
+//
+//go:fix inline
+func NewStepperTouchBarItem() NSStepperTouchBarItem {
+	return NewNSStepperTouchBarItem()
+}
+
 // Initializes and returns a new item from a storyboard or nib file.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTouchBarItem/init(coder:)
-func NewStepperTouchBarItemWithCoder(coder foundation.INSCoder) NSStepperTouchBarItem {
+func NewNSStepperTouchBarItemWithCoder(coder foundation.INSCoder) NSStepperTouchBarItem {
 	instance := getNSStepperTouchBarItemClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSStepperTouchBarItemFromID(rv)
+}
+
+// Deprecated: Use [NewNSStepperTouchBarItemWithCoder] instead.
+//
+//go:fix inline
+func NewStepperTouchBarItemWithCoder(coder foundation.INSCoder) NSStepperTouchBarItem {
+	return NewNSStepperTouchBarItemWithCoder(coder)
 }
 
 // Creates a new item with the specified identifier.
@@ -161,10 +188,17 @@ func NewStepperTouchBarItemWithCoder(coder foundation.INSCoder) NSStepperTouchBa
 // every item, except for space items.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTouchBarItem/init(identifier:)
-func NewStepperTouchBarItemWithIdentifier(identifier NSTouchBarItemIdentifier) NSStepperTouchBarItem {
+func NewNSStepperTouchBarItemWithIdentifier(identifier NSTouchBarItemIdentifier) NSStepperTouchBarItem {
 	instance := getNSStepperTouchBarItemClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithIdentifier:"), objc.String(string(identifier)))
 	return NSStepperTouchBarItemFromID(rv)
+}
+
+// Deprecated: Use [NewNSStepperTouchBarItemWithIdentifier] instead.
+//
+//go:fix inline
+func NewStepperTouchBarItemWithIdentifier(identifier NSTouchBarItemIdentifier) NSStepperTouchBarItem {
+	return NewNSStepperTouchBarItemWithIdentifier(identifier)
 }
 
 // Creates a [NSStepperTouchBarItem] with a `formatter` to display the
@@ -174,9 +208,16 @@ func NewStepperTouchBarItemWithIdentifier(identifier NSTouchBarItemIdentifier) N
 // value
 //
 // See: https://developer.apple.com/documentation/AppKit/NSStepperTouchBarItem/init(identifier:formatter:)
-func NewStepperTouchBarItemWithIdentifierFormatter(identifier NSTouchBarItemIdentifier, formatter foundation.NSFormatter) NSStepperTouchBarItem {
+func NewNSStepperTouchBarItemWithIdentifierFormatter(identifier NSTouchBarItemIdentifier, formatter foundation.NSFormatter) NSStepperTouchBarItem {
 	rv := objc.Send[objc.ID](objc.ID(getNSStepperTouchBarItemClass().class), objc.Sel("stepperTouchBarItemWithIdentifier:formatter:"), objc.String(string(identifier)), formatter)
 	return NSStepperTouchBarItemFromID(rv)
+}
+
+// Deprecated: Use [NewNSStepperTouchBarItemWithIdentifierFormatter] instead.
+//
+//go:fix inline
+func NewStepperTouchBarItemWithIdentifierFormatter(identifier NSTouchBarItemIdentifier, formatter foundation.NSFormatter) NSStepperTouchBarItem {
+	return NewNSStepperTouchBarItemWithIdentifierFormatter(identifier, formatter)
 }
 
 // Creates a [NSStepperTouchBarItem] using the result of `drawingHandler` to
@@ -205,11 +246,11 @@ func (s NSStepperTouchBarItem) SetTarget(value objectivec.IObject) {
 // The action-message selector associated with the stepper.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSStepperTouchBarItem/action
-func (s NSStepperTouchBarItem) Action() objectivec.SEL {
+func (s NSStepperTouchBarItem) Action() objc.SEL {
 	rv := objc.Send[objc.SEL](s.ID, objc.Sel("action"))
-	return objectivec.SEL(rv)
+	return rv
 }
-func (s NSStepperTouchBarItem) SetAction(value objectivec.SEL) {
+func (s NSStepperTouchBarItem) SetAction(value objc.SEL) {
 	objc.Send[struct{}](s.ID, objc.Sel("setAction:"), value)
 }
 
@@ -253,4 +294,11 @@ func (s NSStepperTouchBarItem) Increment() float64 {
 }
 func (s NSStepperTouchBarItem) SetIncrement(value float64) {
 	objc.Send[struct{}](s.ID, objc.Sel("setIncrement:"), value)
+}
+
+// SetCustomizationLabel sets the customizationLabel property. The superclass provides its getter.
+//
+// See: https://developer.apple.com/documentation/AppKit/NSStepperTouchBarItem/customizationLabel
+func (s NSStepperTouchBarItem) SetCustomizationLabel(value string) {
+	objc.Send[struct{}](s.ID, objc.Sel("setCustomizationLabel:"), objc.String(value))
 }

@@ -114,6 +114,13 @@ func NewMTKMeshBufferAllocator() MTKMeshBufferAllocator {
 	return rv
 }
 
+// Deprecated: Use [NewMTKMeshBufferAllocator] instead.
+//
+//go:fix inline
+func NewMeshBufferAllocator() MTKMeshBufferAllocator {
+	return NewMTKMeshBufferAllocator()
+}
+
 // Initializes a new allocator object.
 //
 // device: The Metal device on which to create buffers.
@@ -123,10 +130,17 @@ func NewMTKMeshBufferAllocator() MTKMeshBufferAllocator {
 // An initialized allocator object.
 //
 // See: https://developer.apple.com/documentation/MetalKit/MTKMeshBufferAllocator/init(device:)
-func NewMeshBufferAllocatorWithDevice(device metal.MTLDevice) MTKMeshBufferAllocator {
+func NewMTKMeshBufferAllocatorWithDevice(device metal.MTLDevice) MTKMeshBufferAllocator {
 	instance := getMTKMeshBufferAllocatorClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:"), device)
 	return MTKMeshBufferAllocatorFromID(rv)
+}
+
+// Deprecated: Use [NewMTKMeshBufferAllocatorWithDevice] instead.
+//
+//go:fix inline
+func NewMeshBufferAllocatorWithDevice(device metal.MTLDevice) MTKMeshBufferAllocator {
+	return NewMTKMeshBufferAllocatorWithDevice(device)
 }
 
 // Initializes a new allocator object.

@@ -81,8 +81,6 @@ func (sc SKEffectNodeClass) Alloc() SKEffectNode {
 //
 //   - [SKEffectNode.Shader]: A custom shader that is called when the effect node is blended into the parent’s framebuffer.
 //   - [SKEffectNode.SetShader]
-//   - [SKEffectNode.AttributeValues]: The values of each attribute associated with the node’s attached shader.
-//   - [SKEffectNode.SetAttributeValues]
 //   - [SKEffectNode.SetValueForAttributeNamed]: Sets an attribute value for an attached shader.
 //   - [SKEffectNode.ValueForAttributeNamed]: Gets the value of a shader attribute.
 //
@@ -127,8 +125,6 @@ func SKEffectNodeFromID(id objc.ID) SKEffectNode {
 //
 //   - [ISKEffectNode.Shader]: A custom shader that is called when the effect node is blended into the parent’s framebuffer.
 //   - [ISKEffectNode.SetShader]
-//   - [ISKEffectNode.AttributeValues]: The values of each attribute associated with the node’s attached shader.
-//   - [ISKEffectNode.SetAttributeValues]
 //   - [ISKEffectNode.SetValueForAttributeNamed]: Sets an attribute value for an attached shader.
 //   - [ISKEffectNode.ValueForAttributeNamed]: Gets the value of a shader attribute.
 //
@@ -163,9 +159,6 @@ type ISKEffectNode interface {
 	// A custom shader that is called when the effect node is blended into the parent’s framebuffer.
 	Shader() ISKShader
 	SetShader(value ISKShader)
-	// The values of each attribute associated with the node’s attached shader.
-	AttributeValues() foundation.INSDictionary
-	SetAttributeValues(value foundation.INSDictionary)
 	// Sets an attribute value for an attached shader.
 	SetValueForAttributeNamed(value ISKAttributeValue, key string)
 	// Gets the value of a shader attribute.
@@ -208,13 +201,27 @@ func NewSKEffectNode() SKEffectNode {
 	return rv
 }
 
+// Deprecated: Use [NewSKEffectNode] instead.
+//
+//go:fix inline
+func NewEffectNode() SKEffectNode {
+	return NewSKEffectNode()
+}
+
 // Called when a node is initialized from an .sks file.
 //
 // See: https://developer.apple.com/documentation/SpriteKit/SKNode/init(coder:)
-func NewEffectNodeWithCoder(aDecoder foundation.INSCoder) SKEffectNode {
+func NewSKEffectNodeWithCoder(aDecoder foundation.INSCoder) SKEffectNode {
 	instance := getSKEffectNodeClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), aDecoder)
 	return SKEffectNodeFromID(rv)
+}
+
+// Deprecated: Use [NewSKEffectNodeWithCoder] instead.
+//
+//go:fix inline
+func NewEffectNodeWithCoder(aDecoder foundation.INSCoder) SKEffectNode {
+	return NewSKEffectNodeWithCoder(aDecoder)
 }
 
 // Creates a new node by loading an archive file from the game’s main
@@ -235,13 +242,20 @@ func NewEffectNodeWithCoder(aDecoder foundation.INSCoder) SKEffectNode {
 // layouts in the Xcode Editor and provide custom behaviors in your subclass.
 //
 // See: https://developer.apple.com/documentation/SpriteKit/SKNode/init(fileNamed:)
-func NewEffectNodeWithFileNamed(filename string) SKEffectNode {
+func NewSKEffectNodeWithFileNamed(filename string) SKEffectNode {
 	rv := objc.Send[objc.ID](objc.ID(getSKEffectNodeClass().class), objc.Sel("nodeWithFileNamed:"), objc.String(filename))
 	return SKEffectNodeFromID(rv)
 }
 
+// Deprecated: Use [NewSKEffectNodeWithFileNamed] instead.
+//
+//go:fix inline
+func NewEffectNodeWithFileNamed(filename string) SKEffectNode {
+	return NewSKEffectNodeWithFileNamed(filename)
+}
+
 // See: https://developer.apple.com/documentation/SpriteKit/SKNode/init(fileNamed:securelyWithClasses:)
-func NewEffectNodeWithFileNamedSecurelyWithClassesAndError(filename string, classes foundation.INSSet) (SKEffectNode, error) {
+func NewSKEffectNodeWithFileNamedSecurelyWithClassesAndError(filename string, classes foundation.INSSet) (SKEffectNode, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](objc.ID(getSKEffectNodeClass().class), objc.Sel("nodeWithFileNamed:securelyWithClasses:andError:"), objc.String(filename), classes, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
@@ -252,6 +266,13 @@ func NewEffectNodeWithFileNamedSecurelyWithClassesAndError(filename string, clas
 		return SKEffectNode{}, objc.ErrInitFailed
 	}
 	return SKEffectNodeFromID(rv), nil
+}
+
+// Deprecated: Use [NewSKEffectNodeWithFileNamedSecurelyWithClassesAndError] instead.
+//
+//go:fix inline
+func NewEffectNodeWithFileNamedSecurelyWithClassesAndError(filename string, classes foundation.INSSet) (SKEffectNode, error) {
+	return NewSKEffectNodeWithFileNamedSecurelyWithClassesAndError(filename, classes)
 }
 
 // Sets an attribute value for an attached shader.
@@ -379,25 +400,6 @@ func (e SKEffectNode) Shader() ISKShader {
 }
 func (e SKEffectNode) SetShader(value ISKShader) {
 	objc.Send[struct{}](e.ID, objc.Sel("setShader:"), value)
-}
-
-// The values of each attribute associated with the node’s attached shader.
-//
-// # Discussion
-//
-// All nodes have their own copy of an attribute value and therefore the
-// attribute values can be different per-node across the same [SKShader]. If
-// instead you need all nodes to share the same value, use [SKUniform].
-// Uniforms can change values every frame, but uniforms cannot vary per-node
-// like attributes can.
-//
-// See: https://developer.apple.com/documentation/SpriteKit/SKEffectNode/attributeValues
-func (e SKEffectNode) AttributeValues() foundation.INSDictionary {
-	rv := objc.Send[objc.ID](e.ID, objc.Sel("attributeValues"))
-	return foundation.NSDictionaryFromID(objc.ID(rv))
-}
-func (e SKEffectNode) SetAttributeValues(value foundation.INSDictionary) {
-	objc.Send[struct{}](e.ID, objc.Sel("setAttributeValues:"), value)
 }
 
 // A Boolean value that indicates whether the results of rendering the child

@@ -369,8 +369,8 @@ type INSText interface {
 	// Topic: Changing the selection
 
 	// The receiver’s characters within `aRange`.
-	SelectedRange() foundation.NSRange
-	SetSelectedRange(value foundation.NSRange)
+	SelectedRange() foundation.Range
+	SetSelectedRange(value foundation.Range)
 
 	// Topic: Replacing text
 
@@ -520,18 +520,39 @@ func NewNSText() NSText {
 	return rv
 }
 
+// Deprecated: Use [NewNSText] instead.
+//
+//go:fix inline
+func NewText() NSText {
+	return NewNSText()
+}
+
 // See: https://developer.apple.com/documentation/AppKit/NSText/init(coder:)
-func NewTextWithCoder(coder foundation.INSCoder) NSText {
+func NewNSTextWithCoder(coder foundation.INSCoder) NSText {
 	instance := getNSTextClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSTextFromID(rv)
 }
 
+// Deprecated: Use [NewNSTextWithCoder] instead.
+//
+//go:fix inline
+func NewTextWithCoder(coder foundation.INSCoder) NSText {
+	return NewNSTextWithCoder(coder)
+}
+
 // See: https://developer.apple.com/documentation/AppKit/NSText/init(frame:)
-func NewTextWithFrame(frameRect corefoundation.CGRect) NSText {
+func NewNSTextWithFrame(frameRect corefoundation.CGRect) NSText {
 	instance := getNSTextClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithFrame:"), frameRect)
 	return NSTextFromID(rv)
+}
+
+// Deprecated: Use [NewNSTextWithFrame] instead.
+//
+//go:fix inline
+func NewTextWithFrame(frameRect corefoundation.CGRect) NSText {
+	return NewNSTextWithFrame(frameRect)
 }
 
 // This action method shows or hides the ruler, if the receiver is enclosed in
@@ -1134,11 +1155,11 @@ func (t NSText) IsRulerVisible() bool {
 // The receiver’s characters within `aRange`.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSText/selectedRange
-func (t NSText) SelectedRange() foundation.NSRange {
+func (t NSText) SelectedRange() foundation.Range {
 	rv := objc.Send[foundation.NSRange](t.ID, objc.Sel("selectedRange"))
-	return foundation.NSRange(rv)
+	return foundation.Range(rv)
 }
-func (t NSText) SetSelectedRange(value foundation.NSRange) {
+func (t NSText) SetSelectedRange(value foundation.Range) {
 	objc.Send[struct{}](t.ID, objc.Sel("setSelectedRange:"), value)
 }
 

@@ -51,9 +51,8 @@ func (nc NSPageLayoutClass) Alloc() NSPageLayout {
 // A page layout panel is typically displayed in response to the user
 // selecting the Page Setup menu item. You obtain an instance with the
 // [NSPageLayoutClass.PageLayout] class method. The pane can then be run as a
-// sheet using
-// [NSPageLayout.BeginSheetWithPrintInfoModalForWindowDelegateDidEndSelectorContextInfo]
-// or modally using [NSPageLayout.RunModal] or
+// sheet using [beginSheet(with:modalFor:delegate:didEnd:contextInfo:)] or
+// modally using [NSPageLayout.RunModal] or
 // [NSPageLayout.RunModalWithPrintInfo].
 //
 // For design guidance, see [Human Interface Guidelines].
@@ -77,6 +76,7 @@ func (nc NSPageLayoutClass) Alloc() NSPageLayout {
 // See: https://developer.apple.com/documentation/AppKit/NSPageLayout
 //
 // [Human Interface Guidelines]: https://developer.apple.com/design/human-interface-guidelines/macos/system-capabilities/printing#page-setup-dialogs
+// [beginSheet(with:modalFor:delegate:didEnd:contextInfo:)]: https://developer.apple.com/documentation/AppKit/NSPageLayout/beginSheet(with:modalFor:delegate:didEnd:contextInfo:)
 type NSPageLayout struct {
 	objectivec.Object
 }
@@ -154,6 +154,13 @@ func NewNSPageLayout() NSPageLayout {
 	class := getNSPageLayoutClass()
 	rv := objc.Send[NSPageLayout](objc.ID(class.class), objc.Sel("new"))
 	return rv
+}
+
+// Deprecated: Use [NewNSPageLayout] instead.
+//
+//go:fix inline
+func NewPageLayout() NSPageLayout {
+	return NewNSPageLayout()
 }
 
 // See: https://developer.apple.com/documentation/AppKit/NSPageLayout/beginSheet(using:on:completionHandler:)
@@ -247,11 +254,13 @@ func (p NSPageLayout) AccessoryControllers() []NSViewController {
 // # Discussion
 //
 // The NSPrintInfo object is set using the
-// [NSPageLayout.BeginSheetWithPrintInfoModalForWindowDelegateDidEndSelectorContextInfo]
-// or [NSPageLayout.RunModalWithPrintInfo] method. The shared NSPrintInfo
-// object is used if the receiver is run using [NSPageLayout.RunModal].
+// [beginSheet(with:modalFor:delegate:didEnd:contextInfo:)] or
+// [NSPageLayout.RunModalWithPrintInfo] method. The shared NSPrintInfo object
+// is used if the receiver is run using [NSPageLayout.RunModal].
 //
 // See: https://developer.apple.com/documentation/AppKit/NSPageLayout/printInfo
+//
+// [beginSheet(with:modalFor:delegate:didEnd:contextInfo:)]: https://developer.apple.com/documentation/AppKit/NSPageLayout/beginSheet(with:modalFor:delegate:didEnd:contextInfo:)
 func (p NSPageLayout) PrintInfo() INSPrintInfo {
 	rv := objc.Send[objc.ID](p.ID, objc.Sel("printInfo"))
 	return NSPrintInfoFromID(objc.ID(rv))

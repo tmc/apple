@@ -316,8 +316,8 @@ type INSFontManager interface {
 	// Topic: Accessing the Action Property
 
 	// The action sent to the first responder when the user selects a new font from the Font panel or chooses a command from the Font menu.
-	Action() objectivec.SEL
-	SetAction(value objectivec.SEL)
+	Action() objc.SEL
+	SetAction(value objc.SEL)
 	// The object that receives action messages related to the font manager.
 	Target() objectivec.IObject
 	SetTarget(value objectivec.IObject)
@@ -329,6 +329,11 @@ type INSFontManager interface {
 	// Converts attributes in response to an object initiating an attribute change, typically the Font panel or Font menu.
 	ConvertAttributes(attributes foundation.INSDictionary) foundation.INSDictionary
 
+	// The names of the currently loaded font collections.
+	CollectionNames() foundation.INSArray
+	// The font manager’s delegate.
+	Delegate() objectivec.IObject
+	SetDelegate(value objectivec.IObject)
 	// Implemented to override the default action of enabling or disabling a specific menu item.
 	ValidateMenuItem(menuItem INSMenuItem) bool
 }
@@ -350,6 +355,13 @@ func NewNSFontManager() NSFontManager {
 	class := getNSFontManagerClass()
 	rv := objc.Send[NSFontManager](objc.ID(class.class), objc.Sel("new"))
 	return rv
+}
+
+// Deprecated: Use [NewNSFontManager] instead.
+//
+//go:fix inline
+func NewFontManager() NSFontManager {
+	return NewNSFontManager()
 }
 
 // Returns the names of the fonts available in the system whose traits are
@@ -984,7 +996,7 @@ func (f NSFontManager) ValidateMenuItem(menuItem INSMenuItem) bool {
 // such as in your app delegate’s [ApplicationWillFinishLaunching] method.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSFontManager/setFontManagerFactory(_:)
-func (_NSFontManagerClass NSFontManagerClass) SetFontManagerFactory(factoryId objectivec.Class) {
+func (_NSFontManagerClass NSFontManagerClass) SetFontManagerFactory(factoryId objc.Class) {
 	objc.Send[objc.ID](objc.ID(_NSFontManagerClass.class), objc.Sel("setFontManagerFactory:"), factoryId)
 }
 
@@ -999,7 +1011,7 @@ func (_NSFontManagerClass NSFontManagerClass) SetFontManagerFactory(factoryId ob
 // your app delegate’s [ApplicationWillFinishLaunching] method.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSFontManager/setFontPanelFactory(_:)
-func (_NSFontManagerClass NSFontManagerClass) SetFontPanelFactory(factoryId objectivec.Class) {
+func (_NSFontManagerClass NSFontManagerClass) SetFontPanelFactory(factoryId objc.Class) {
 	objc.Send[objc.ID](objc.ID(_NSFontManagerClass.class), objc.Sel("setFontPanelFactory:"), factoryId)
 }
 
@@ -1106,11 +1118,11 @@ func (f NSFontManager) SetEnabled(value bool) {
 // See: https://developer.apple.com/documentation/AppKit/NSFontManager/action
 //
 // [changeFont:]: https://developer.apple.com/documentation/ObjectiveC/NSObject-swift.class/changeFont:
-func (f NSFontManager) Action() objectivec.SEL {
+func (f NSFontManager) Action() objc.SEL {
 	rv := objc.Send[objc.SEL](f.ID, objc.Sel("action"))
-	return objectivec.SEL(rv)
+	return rv
 }
-func (f NSFontManager) SetAction(value objectivec.SEL) {
+func (f NSFontManager) SetAction(value objc.SEL) {
 	objc.Send[struct{}](f.ID, objc.Sel("setAction:"), value)
 }
 
@@ -1123,6 +1135,25 @@ func (f NSFontManager) Target() objectivec.IObject {
 }
 func (f NSFontManager) SetTarget(value objectivec.IObject) {
 	objc.Send[struct{}](f.ID, objc.Sel("setTarget:"), value)
+}
+
+// The names of the currently loaded font collections.
+//
+// See: https://developer.apple.com/documentation/AppKit/NSFontManager/collectionNames
+func (f NSFontManager) CollectionNames() foundation.INSArray {
+	rv := objc.Send[objc.ID](f.ID, objc.Sel("collectionNames"))
+	return foundation.NSArrayFromID(objc.ID(rv))
+}
+
+// The font manager’s delegate.
+//
+// See: https://developer.apple.com/documentation/AppKit/NSFontManager/delegate
+func (f NSFontManager) Delegate() objectivec.IObject {
+	rv := objc.Send[objc.ID](f.ID, objc.Sel("delegate"))
+	return objectivec.Object{ID: rv}
+}
+func (f NSFontManager) SetDelegate(value objectivec.IObject) {
+	objc.Send[struct{}](f.ID, objc.Sel("setDelegate:"), value)
 }
 
 // Returns the shared instance of the font manager for the application,

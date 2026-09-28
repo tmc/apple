@@ -354,6 +354,13 @@ func NewAVAudioEngine() AVAudioEngine {
 	return rv
 }
 
+// Deprecated: Use [NewAVAudioEngine] instead.
+//
+//go:fix inline
+func NewAudioEngine() AVAudioEngine {
+	return NewAVAudioEngine()
+}
+
 // Attaches an audio node to the audio engine.
 //
 // node: The audio node to attach.

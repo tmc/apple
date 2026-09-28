@@ -120,11 +120,25 @@ func NewNSRotationGestureRecognizer() NSRotationGestureRecognizer {
 	return rv
 }
 
+// Deprecated: Use [NewNSRotationGestureRecognizer] instead.
+//
+//go:fix inline
+func NewRotationGestureRecognizer() NSRotationGestureRecognizer {
+	return NewNSRotationGestureRecognizer()
+}
+
 // See: https://developer.apple.com/documentation/AppKit/NSGestureRecognizer/init(coder:)
-func NewRotationGestureRecognizerWithCoder(coder foundation.INSCoder) NSRotationGestureRecognizer {
+func NewNSRotationGestureRecognizerWithCoder(coder foundation.INSCoder) NSRotationGestureRecognizer {
 	instance := getNSRotationGestureRecognizerClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSRotationGestureRecognizerFromID(rv)
+}
+
+// Deprecated: Use [NewNSRotationGestureRecognizerWithCoder] instead.
+//
+//go:fix inline
+func NewRotationGestureRecognizerWithCoder(coder foundation.INSCoder) NSRotationGestureRecognizer {
+	return NewNSRotationGestureRecognizerWithCoder(coder)
 }
 
 // Initializes the gesture recognizer with the specified target and action
@@ -153,10 +167,17 @@ func NewRotationGestureRecognizerWithCoder(coder foundation.INSCoder) NSRotation
 // The `action` method must have one of the following signatures:
 //
 // See: https://developer.apple.com/documentation/AppKit/NSGestureRecognizer/init(target:action:)
-func NewRotationGestureRecognizerWithTargetAction(target objectivec.IObject, action objc.SEL) NSRotationGestureRecognizer {
+func NewNSRotationGestureRecognizerWithTargetAction(target objectivec.IObject, action objc.SEL) NSRotationGestureRecognizer {
 	instance := getNSRotationGestureRecognizerClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithTarget:action:"), target, action)
 	return NSRotationGestureRecognizerFromID(rv)
+}
+
+// Deprecated: Use [NewNSRotationGestureRecognizerWithTargetAction] instead.
+//
+//go:fix inline
+func NewRotationGestureRecognizerWithTargetAction(target objectivec.IObject, action objc.SEL) NSRotationGestureRecognizer {
+	return NewNSRotationGestureRecognizerWithTargetAction(target, action)
 }
 
 // The rotation of the gesture in radians.

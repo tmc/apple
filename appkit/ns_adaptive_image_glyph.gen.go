@@ -157,11 +157,25 @@ func NewNSAdaptiveImageGlyph() NSAdaptiveImageGlyph {
 	return rv
 }
 
+// Deprecated: Use [NewNSAdaptiveImageGlyph] instead.
+//
+//go:fix inline
+func NewAdaptiveImageGlyph() NSAdaptiveImageGlyph {
+	return NewNSAdaptiveImageGlyph()
+}
+
 // See: https://developer.apple.com/documentation/AppKit/NSAdaptiveImageGlyph/init(coder:)
-func NewAdaptiveImageGlyphWithCoder(coder foundation.INSCoder) NSAdaptiveImageGlyph {
+func NewNSAdaptiveImageGlyphWithCoder(coder foundation.INSCoder) NSAdaptiveImageGlyph {
 	instance := getNSAdaptiveImageGlyphClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSAdaptiveImageGlyphFromID(rv)
+}
+
+// Deprecated: Use [NewNSAdaptiveImageGlyphWithCoder] instead.
+//
+//go:fix inline
+func NewAdaptiveImageGlyphWithCoder(coder foundation.INSCoder) NSAdaptiveImageGlyph {
+	return NewNSAdaptiveImageGlyphWithCoder(coder)
 }
 
 // Create an adaptive image glyph from the previously saved data.
@@ -182,10 +196,17 @@ func NewAdaptiveImageGlyphWithCoder(coder foundation.INSCoder) NSAdaptiveImageGl
 // previously saved.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAdaptiveImageGlyph/init(imageContent:)
-func NewAdaptiveImageGlyphWithImageContent(imageContent foundation.NSData) NSAdaptiveImageGlyph {
+func NewNSAdaptiveImageGlyphWithImageContent(imageContent foundation.NSData) NSAdaptiveImageGlyph {
 	instance := getNSAdaptiveImageGlyphClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithImageContent:"), imageContent)
 	return NSAdaptiveImageGlyphFromID(rv)
+}
+
+// Deprecated: Use [NewNSAdaptiveImageGlyphWithImageContent] instead.
+//
+//go:fix inline
+func NewAdaptiveImageGlyphWithImageContent(imageContent foundation.NSData) NSAdaptiveImageGlyph {
+	return NewNSAdaptiveImageGlyphWithImageContent(imageContent)
 }
 
 // Create an adaptive image glyph from the previously saved data.

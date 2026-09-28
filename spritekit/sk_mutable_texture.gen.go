@@ -133,6 +133,13 @@ func NewSKMutableTexture() SKMutableTexture {
 	return rv
 }
 
+// Deprecated: Use [NewSKMutableTexture] instead.
+//
+//go:fix inline
+func NewMutableTexture() SKMutableTexture {
+	return NewSKMutableTexture()
+}
+
 // Initializes an empty texture with a specific size.
 //
 // size: The size of the texture, in pixels.
@@ -147,10 +154,17 @@ func NewSKMutableTexture() SKMutableTexture {
 // least once before using this texture.
 //
 // See: https://developer.apple.com/documentation/SpriteKit/SKMutableTexture/init(size:)
-func NewMutableTextureWithSize(size corefoundation.CGSize) SKMutableTexture {
+func NewSKMutableTextureWithSize(size corefoundation.CGSize) SKMutableTexture {
 	instance := getSKMutableTextureClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithSize:"), size)
 	return SKMutableTextureFromID(rv)
+}
+
+// Deprecated: Use [NewSKMutableTextureWithSize] instead.
+//
+//go:fix inline
+func NewMutableTextureWithSize(size corefoundation.CGSize) SKMutableTexture {
+	return NewSKMutableTextureWithSize(size)
 }
 
 // Initializes an empty texture with a specific size and format.
@@ -176,10 +190,17 @@ func NewMutableTextureWithSize(size corefoundation.CGSize) SKMutableTexture {
 // [kCVPixelFormatType_128RGBAFloat]: https://developer.apple.com/documentation/CoreVideo/kCVPixelFormatType_128RGBAFloat
 // [kCVPixelFormatType_32RGBA]: https://developer.apple.com/documentation/CoreVideo/kCVPixelFormatType_32RGBA
 // [kCVPixelFormatType_64RGBAHalf]: https://developer.apple.com/documentation/CoreVideo/kCVPixelFormatType_64RGBAHalf
-func NewMutableTextureWithSizePixelFormat(size corefoundation.CGSize, format int32) SKMutableTexture {
+func NewSKMutableTextureWithSizePixelFormat(size corefoundation.CGSize, format int32) SKMutableTexture {
 	instance := getSKMutableTextureClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithSize:pixelFormat:"), size, format)
 	return SKMutableTextureFromID(rv)
+}
+
+// Deprecated: Use [NewSKMutableTextureWithSizePixelFormat] instead.
+//
+//go:fix inline
+func NewMutableTextureWithSizePixelFormat(size corefoundation.CGSize, format int32) SKMutableTexture {
+	return NewSKMutableTextureWithSizePixelFormat(size, format)
 }
 
 // Initializes an empty texture with a specific size and format.

@@ -183,6 +183,13 @@ func NewNSAppearance() NSAppearance {
 	return rv
 }
 
+// Deprecated: Use [NewNSAppearance] instead.
+//
+//go:fix inline
+func NewAppearance() NSAppearance {
+	return NewNSAppearance()
+}
+
 // Creates an appearance object based on the name of one of the standard
 // system appearances.
 //
@@ -201,9 +208,16 @@ func NewNSAppearance() NSAppearance {
 // See: https://developer.apple.com/documentation/AppKit/NSAppearance/init(named:)
 //
 // [aqua]: https://developer.apple.com/documentation/AppKit/NSAppearance/Name-swift.struct/aqua
-func NewAppearanceNamed(name NSAppearanceName) NSAppearance {
+func NewNSAppearanceNamed(name NSAppearanceName) NSAppearance {
 	rv := objc.Send[objc.ID](objc.ID(getNSAppearanceClass().class), objc.Sel("appearanceNamed:"), objc.String(string(name)))
 	return NSAppearanceFromID(rv)
+}
+
+// Deprecated: Use [NewNSAppearanceNamed] instead.
+//
+//go:fix inline
+func NewAppearanceNamed(name NSAppearanceName) NSAppearance {
+	return NewNSAppearanceNamed(name)
 }
 
 // Creates an appearance object from the named appearance file located in the
@@ -220,17 +234,31 @@ func NewAppearanceNamed(name NSAppearanceName) NSAppearance {
 // An initialized appearance object, or `nil` if an error occurs.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAppearance/init(appearanceNamed:bundle:)
-func NewAppearanceWithAppearanceNamedBundle(name NSAppearanceName, bundle foundation.NSBundle) NSAppearance {
+func NewNSAppearanceWithAppearanceNamedBundle(name NSAppearanceName, bundle foundation.NSBundle) NSAppearance {
 	instance := getNSAppearanceClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithAppearanceNamed:bundle:"), objc.String(string(name)), bundle)
 	return NSAppearanceFromID(rv)
 }
 
+// Deprecated: Use [NewNSAppearanceWithAppearanceNamedBundle] instead.
+//
+//go:fix inline
+func NewAppearanceWithAppearanceNamedBundle(name NSAppearanceName, bundle foundation.NSBundle) NSAppearance {
+	return NewNSAppearanceWithAppearanceNamedBundle(name, bundle)
+}
+
 // See: https://developer.apple.com/documentation/AppKit/NSAppearance/init(coder:)
-func NewAppearanceWithCoder(coder foundation.INSCoder) NSAppearance {
+func NewNSAppearanceWithCoder(coder foundation.INSCoder) NSAppearance {
 	instance := getNSAppearanceClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSAppearanceFromID(rv)
+}
+
+// Deprecated: Use [NewNSAppearanceWithCoder] instead.
+//
+//go:fix inline
+func NewAppearanceWithCoder(coder foundation.INSCoder) NSAppearance {
+	return NewNSAppearanceWithCoder(coder)
 }
 
 // Creates an appearance object from the named appearance file located in the
@@ -321,6 +349,26 @@ func (a NSAppearance) Name() NSAppearanceName {
 func (a NSAppearance) AllowsVibrancy() bool {
 	rv := objc.Send[bool](a.ID, objc.Sel("allowsVibrancy"))
 	return rv
+}
+
+// Returns the appearance object that’s active on the current thread.
+//
+// # Return Value
+//
+// The appearance object that’s set on the current thread.
+//
+// # Discussion
+//
+// When a UI element draws to the screen, it automatically sets its appearance
+// object to the active appearance on the current thread.
+//
+// See: https://developer.apple.com/documentation/AppKit/NSAppearance/current
+func (_NSAppearanceClass NSAppearanceClass) CurrentAppearance() NSAppearance {
+	rv := objc.Send[objc.ID](objc.ID(_NSAppearanceClass.class), objc.Sel("currentAppearance"))
+	return NSAppearanceFromID(objc.ID(rv))
+}
+func (_NSAppearanceClass NSAppearanceClass) SetCurrentAppearance(value NSAppearance) {
+	objc.Send[struct{}](objc.ID(_NSAppearanceClass.class), objc.Sel("setCurrentAppearance:"), value)
 }
 
 // The appearance that the system uses for color and asset resolution, and

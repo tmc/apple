@@ -295,9 +295,12 @@ type WKWebExtensionControllerDelegateConfig struct {
 
 // NewWKWebExtensionControllerDelegate creates an Objective-C object implementing the [WKWebExtensionControllerDelegate] protocol.
 //
-// Each call registers a unique Objective-C class containing only the methods
-// set in config. This means [NSObject.RespondsToSelector] works correctly
-// for optional delegate methods — only non-nil callbacks are registered.
+// The object implements only the methods set in config, so
+// [NSObject.RespondsToSelector] reports optional delegate methods
+// accurately. Objects with the same set of methods share one Objective-C
+// class, registered on first use, so creating many of them costs no
+// class or callback registration. The caller owns the returned object;
+// config is dropped when it deallocates.
 //
 // The returned [WKWebExtensionControllerDelegateObject] satisfies the [WKWebExtensionControllerDelegate] interface
 // and can be passed directly to SetDelegate and similar methods.
@@ -306,49 +309,43 @@ type WKWebExtensionControllerDelegateConfig struct {
 //
 // [Apple Documentation]: https://developer.apple.com/documentation/webkit/wkwebextensioncontrollerdelegate
 func NewWKWebExtensionControllerDelegate(config WKWebExtensionControllerDelegateConfig) WKWebExtensionControllerDelegateObject {
-	n := delegateClassCounter.Add(1)
-	className := fmt.Sprintf("GoWKWebExtensionControllerDelegate_%d", n)
-
-	var methods []objc.MethodDef
-
-	if config.WebExtensionControllerDidUpdateActionForExtensionContext != nil {
-		fn := config.WebExtensionControllerDidUpdateActionForExtensionContext
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("webExtensionController:didUpdateAction:forExtensionContext:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, controllerID objc.ID, actionID objc.ID, contextID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("WKWebExtensionControllerDelegate", "webExtensionController:didUpdateAction:forExtensionContext:")
-					}
-				}()
-				controller := WKWebExtensionControllerFromID(controllerID)
-				action := WKWebExtensionActionFromID(actionID)
-				context := WKWebExtensionContextFromID(contextID)
-				fn(controller, action, context)
-				_delegateDone = true
-			},
-		})
-	}
-
-	nsObjectClass := objc.GetClass("NSObject")
-	proto := objc.GetProtocol("WKWebExtensionControllerDelegate")
-
-	var protocols []*objc.Protocol
-	if proto != nil {
-		protocols = append(protocols, proto)
-	}
-
-	cls, err := objc.RegisterClass(className, nsObjectClass, protocols, nil, methods)
+	instance, err := delegateClassWKWebExtensionControllerDelegate.New(&config, []bool{
+		config.WebExtensionControllerDidUpdateActionForExtensionContext != nil,
+	})
 	if err != nil {
-		panic(fmt.Sprintf("NewWKWebExtensionControllerDelegate: RegisterClass %s: %v", className, err))
+		panic(fmt.Sprintf("NewWKWebExtensionControllerDelegate: %v", err))
 	}
-
-	instance := objc.ID(cls).Send(objc.RegisterName("alloc")).Send(objc.RegisterName("init"))
 	return WKWebExtensionControllerDelegateObjectFromID(instance)
 }
+
+// delegateClassWKWebExtensionControllerDelegate holds the Objective-C classes behind
+// [NewWKWebExtensionControllerDelegate]. Its methods are shared by every object and find the
+// object's [WKWebExtensionControllerDelegateConfig] with [objc.DelegateConfig].
+var delegateClassWKWebExtensionControllerDelegate = objc.NewDelegateClass("WKWebExtensionControllerDelegate",
+	objc.DelegateMethod{
+		Selector: "webExtensionController:didUpdateAction:forExtensionContext:",
+		Fn: func(self objc.ID, _cmd objc.SEL, controllerID objc.ID, actionID objc.ID, contextID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*WKWebExtensionControllerDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.WebExtensionControllerDidUpdateActionForExtensionContext == nil {
+				return
+			}
+			fn := _delegateConfig.WebExtensionControllerDidUpdateActionForExtensionContext
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("WKWebExtensionControllerDelegate", "webExtensionController:didUpdateAction:forExtensionContext:")
+				}
+			}()
+			controller := WKWebExtensionControllerFromID(controllerID)
+			action := WKWebExtensionActionFromID(actionID)
+			context := WKWebExtensionContextFromID(contextID)
+			fn(controller, action, context)
+			_delegateDone = true
+		},
+	},
+)

@@ -208,11 +208,25 @@ func NewNSSplitViewController() NSSplitViewController {
 	return rv
 }
 
+// Deprecated: Use [NewNSSplitViewController] instead.
+//
+//go:fix inline
+func NewSplitViewController() NSSplitViewController {
+	return NewNSSplitViewController()
+}
+
 // See: https://developer.apple.com/documentation/AppKit/NSViewController/init(coder:)
-func NewSplitViewControllerWithCoder(coder foundation.INSCoder) NSSplitViewController {
+func NewNSSplitViewControllerWithCoder(coder foundation.INSCoder) NSSplitViewController {
 	instance := getNSSplitViewControllerClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSSplitViewControllerFromID(rv)
+}
+
+// Deprecated: Use [NewNSSplitViewControllerWithCoder] instead.
+//
+//go:fix inline
+func NewSplitViewControllerWithCoder(coder foundation.INSCoder) NSSplitViewController {
+	return NewNSSplitViewControllerWithCoder(coder)
 }
 
 // Returns a view controller object initialized to the nib file in the
@@ -243,10 +257,17 @@ func NewSplitViewControllerWithCoder(coder foundation.INSCoder) NSSplitViewContr
 // or override [NSViewController.LoadView].
 //
 // See: https://developer.apple.com/documentation/AppKit/NSViewController/init(nibName:bundle:)
-func NewSplitViewControllerWithNibNameBundle(nibNameOrNil NSNibName, nibBundleOrNil foundation.NSBundle) NSSplitViewController {
+func NewNSSplitViewControllerWithNibNameBundle(nibNameOrNil NSNibName, nibBundleOrNil foundation.NSBundle) NSSplitViewController {
 	instance := getNSSplitViewControllerClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithNibName:bundle:"), objc.String(string(nibNameOrNil)), nibBundleOrNil)
 	return NSSplitViewControllerFromID(rv)
+}
+
+// Deprecated: Use [NewNSSplitViewControllerWithNibNameBundle] instead.
+//
+//go:fix inline
+func NewSplitViewControllerWithNibNameBundle(nibNameOrNil NSNibName, nibBundleOrNil foundation.NSBundle) NSSplitViewController {
+	return NewNSSplitViewControllerWithNibNameBundle(nibNameOrNil, nibBundleOrNil)
 }
 
 // Returns the corresponding split view item for the specified child view

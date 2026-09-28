@@ -64,45 +64,6 @@ func (e AXCustomContentImportance) String() string {
 	}
 }
 
-// See: https://developer.apple.com/documentation/Accessibility/AXFeatureOverrideSessionError-swift.struct/Code
-type AXFeatureOverrideSessionError int
-
-const ()
-
-// See: https://developer.apple.com/documentation/Accessibility/AXFeatureOverrideSession/Options
-type AXFeatureOverrideSessionOptions uint
-
-const ()
-
-// See: https://developer.apple.com/documentation/Accessibility/AXMFiHearingDevice/Ear
-type AXHearingDeviceEar uint
-
-const (
-	// AXHearingDeviceEarBoth: A constant that represents both ears.
-	AXHearingDeviceEarBoth AXHearingDeviceEar = 6
-	// AXHearingDeviceEarLeft: A constant that represents the left ear.
-	AXHearingDeviceEarLeft AXHearingDeviceEar = 2
-	// AXHearingDeviceEarNone: A constant that represents neither ear.
-	AXHearingDeviceEarNone AXHearingDeviceEar = 0
-	// AXHearingDeviceEarRight: A constant that represents the right ear.
-	AXHearingDeviceEarRight AXHearingDeviceEar = 4
-)
-
-func (e AXHearingDeviceEar) String() string {
-	switch e {
-	case AXHearingDeviceEarBoth:
-		return "AXHearingDeviceEarBoth"
-	case AXHearingDeviceEarLeft:
-		return "AXHearingDeviceEarLeft"
-	case AXHearingDeviceEarNone:
-		return "AXHearingDeviceEarNone"
-	case AXHearingDeviceEarRight:
-		return "AXHearingDeviceEarRight"
-	default:
-		return fmt.Sprintf("AXHearingDeviceEar(%d)", e)
-	}
-}
-
 // See: https://developer.apple.com/documentation/Accessibility/AXNumericDataAxisDescriptor/ScaleType-swift.enum
 type AXNumericDataAxisDescriptorScale int
 

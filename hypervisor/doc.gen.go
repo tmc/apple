@@ -54,7 +54,6 @@ import (
 // shared cache as bundles.
 var frameworkPaths = []string{
 	"/System/Library/Frameworks/Hypervisor.framework/Hypervisor",
-	"/usr/lib/libHypervisor.dylib",
 }
 
 // frameworkHandle is the handle to the loaded framework.

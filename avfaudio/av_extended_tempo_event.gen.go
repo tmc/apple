@@ -115,6 +115,13 @@ func NewAVExtendedTempoEvent() AVExtendedTempoEvent {
 	return rv
 }
 
+// Deprecated: Use [NewAVExtendedTempoEvent] instead.
+//
+//go:fix inline
+func NewExtendedTempoEvent() AVExtendedTempoEvent {
+	return NewAVExtendedTempoEvent()
+}
+
 // Creates an extended tempo event.
 //
 // tempo: The tempo in beats per minute as a positive value.
@@ -124,10 +131,17 @@ func NewAVExtendedTempoEvent() AVExtendedTempoEvent {
 // The new tempo begins at the timestamp for this event.
 //
 // See: https://developer.apple.com/documentation/AVFAudio/AVExtendedTempoEvent/init(tempo:)
-func NewExtendedTempoEventWithTempo(tempo float64) AVExtendedTempoEvent {
+func NewAVExtendedTempoEventWithTempo(tempo float64) AVExtendedTempoEvent {
 	instance := getAVExtendedTempoEventClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithTempo:"), tempo)
 	return AVExtendedTempoEventFromID(rv)
+}
+
+// Deprecated: Use [NewAVExtendedTempoEventWithTempo] instead.
+//
+//go:fix inline
+func NewExtendedTempoEventWithTempo(tempo float64) AVExtendedTempoEvent {
+	return NewAVExtendedTempoEventWithTempo(tempo)
 }
 
 // Creates an extended tempo event.

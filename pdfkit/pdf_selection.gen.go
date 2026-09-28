@@ -177,7 +177,7 @@ type IPDFSelection interface {
 
 	ExtendSelectionForLineBoundaries()
 	NumberOfTextRangesOnPage(page IPDFPage) uint
-	RangeAtIndexOnPage(index uint, page IPDFPage) foundation.NSRange
+	RangeAtIndexOnPage(index uint, page IPDFPage) foundation.Range
 }
 
 // Init initializes the instance.
@@ -356,9 +356,9 @@ func (p PDFSelection) NumberOfTextRangesOnPage(page IPDFPage) uint {
 }
 
 // See: https://developer.apple.com/documentation/PDFKit/PDFSelection/range(at:on:)
-func (p PDFSelection) RangeAtIndexOnPage(index uint, page IPDFPage) foundation.NSRange {
+func (p PDFSelection) RangeAtIndexOnPage(index uint, page IPDFPage) foundation.Range {
 	rv := objc.Send[foundation.NSRange](p.ID, objc.Sel("rangeAtIndex:onPage:"), index, page)
-	return foundation.NSRange(rv)
+	return foundation.Range(rv)
 }
 
 // Returns the array of pages contained in the selection.

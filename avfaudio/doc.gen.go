@@ -16,7 +16,7 @@
 //   - [Routing audio to specific devices in multidevice sessions]: Map audio channels to specific devices in multiroute sessions for recording and playback.
 //   - [Adding synthesized speech to calls]: Provide a more accessible experience by adding your app’s audio to a call.
 //   - [Capturing stereo audio from built-In microphones]: Configure an iOS device’s built-in microphones to add stereo recording capabilities to your app.
-//   - AVAudioSession: An object that communicates to the system how you intend to use audio in your app. ([AVAudioSessionSpatialExperience], [AVAudioSessionActivationOptions])
+//   - AVAudioSession: An object that communicates to the system how you intend to use audio in your app. ([AVAudioSessionActivationOptions])
 //   - [AVAudioApplication]: An object that manages one or more audio sessions that belong to an app.
 //   - [AVAudioRoutingArbiter]: An object for configuring macOS apps to participate in AirPods Automatic Switching.
 //
@@ -71,7 +71,6 @@ import (
 // shared cache as bundles.
 var frameworkPaths = []string{
 	"/System/Library/Frameworks/AVFAudio.framework/AVFAudio",
-	"/usr/lib/libAVFAudio.dylib",
 }
 
 // frameworkHandle is the handle to the loaded framework.

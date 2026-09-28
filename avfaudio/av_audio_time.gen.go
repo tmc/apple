@@ -180,6 +180,13 @@ func NewAVAudioTime() AVAudioTime {
 	return rv
 }
 
+// Deprecated: Use [NewAVAudioTime] instead.
+//
+//go:fix inline
+func NewAudioTime() AVAudioTime {
+	return NewAVAudioTime()
+}
+
 // Creates an audio time object with the specified timestamp and sample rate.
 //
 // ts: The timestamp.
@@ -191,10 +198,17 @@ func NewAVAudioTime() AVAudioTime {
 // A new [AVAudioTime] instance.
 //
 // See: https://developer.apple.com/documentation/AVFAudio/AVAudioTime/init(audioTimeStamp:sampleRate:)
-func NewAudioTimeWithAudioTimeStampSampleRate(ts *coreaudiotypes.AudioTimeStamp, sampleRate float64) AVAudioTime {
+func NewAVAudioTimeWithAudioTimeStampSampleRate(ts *coreaudiotypes.AudioTimeStamp, sampleRate float64) AVAudioTime {
 	instance := getAVAudioTimeClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithAudioTimeStamp:sampleRate:"), unsafe.Pointer(ts), sampleRate)
 	return AVAudioTimeFromID(rv)
+}
+
+// Deprecated: Use [NewAVAudioTimeWithAudioTimeStampSampleRate] instead.
+//
+//go:fix inline
+func NewAudioTimeWithAudioTimeStampSampleRate(ts *coreaudiotypes.AudioTimeStamp, sampleRate float64) AVAudioTime {
+	return NewAVAudioTimeWithAudioTimeStampSampleRate(ts, sampleRate)
 }
 
 // Creates an audio time object with the specified host time.
@@ -206,10 +220,17 @@ func NewAudioTimeWithAudioTimeStampSampleRate(ts *coreaudiotypes.AudioTimeStamp,
 // A new [AVAudioTime] instance.
 //
 // See: https://developer.apple.com/documentation/AVFAudio/AVAudioTime/init(hostTime:)
-func NewAudioTimeWithHostTime(hostTime uint64) AVAudioTime {
+func NewAVAudioTimeWithHostTime(hostTime uint64) AVAudioTime {
 	instance := getAVAudioTimeClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithHostTime:"), hostTime)
 	return AVAudioTimeFromID(rv)
+}
+
+// Deprecated: Use [NewAVAudioTimeWithHostTime] instead.
+//
+//go:fix inline
+func NewAudioTimeWithHostTime(hostTime uint64) AVAudioTime {
+	return NewAVAudioTimeWithHostTime(hostTime)
 }
 
 // Creates an audio time object with the specified host time, sample time, and
@@ -226,10 +247,17 @@ func NewAudioTimeWithHostTime(hostTime uint64) AVAudioTime {
 // A new [AVAudioTime] instance.
 //
 // See: https://developer.apple.com/documentation/AVFAudio/AVAudioTime/init(hostTime:sampleTime:atRate:)
-func NewAudioTimeWithHostTimeSampleTimeAtRate(hostTime uint64, sampleTime AVAudioFramePosition, sampleRate float64) AVAudioTime {
+func NewAVAudioTimeWithHostTimeSampleTimeAtRate(hostTime uint64, sampleTime AVAudioFramePosition, sampleRate float64) AVAudioTime {
 	instance := getAVAudioTimeClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithHostTime:sampleTime:atRate:"), hostTime, sampleTime, sampleRate)
 	return AVAudioTimeFromID(rv)
+}
+
+// Deprecated: Use [NewAVAudioTimeWithHostTimeSampleTimeAtRate] instead.
+//
+//go:fix inline
+func NewAudioTimeWithHostTimeSampleTimeAtRate(hostTime uint64, sampleTime AVAudioFramePosition, sampleRate float64) AVAudioTime {
+	return NewAVAudioTimeWithHostTimeSampleTimeAtRate(hostTime, sampleTime, sampleRate)
 }
 
 // Creates an audio time object with the specified timestamp and sample rate.
@@ -243,10 +271,17 @@ func NewAudioTimeWithHostTimeSampleTimeAtRate(hostTime uint64, sampleTime AVAudi
 // A new [AVAudioTime] instance.
 //
 // See: https://developer.apple.com/documentation/AVFAudio/AVAudioTime/init(sampleTime:atRate:)
-func NewAudioTimeWithSampleTimeAtRate(sampleTime AVAudioFramePosition, sampleRate float64) AVAudioTime {
+func NewAVAudioTimeWithSampleTimeAtRate(sampleTime AVAudioFramePosition, sampleRate float64) AVAudioTime {
 	instance := getAVAudioTimeClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithSampleTime:atRate:"), sampleTime, sampleRate)
 	return AVAudioTimeFromID(rv)
+}
+
+// Deprecated: Use [NewAVAudioTimeWithSampleTimeAtRate] instead.
+//
+//go:fix inline
+func NewAudioTimeWithSampleTimeAtRate(sampleTime AVAudioFramePosition, sampleRate float64) AVAudioTime {
+	return NewAVAudioTimeWithSampleTimeAtRate(sampleTime, sampleRate)
 }
 
 // Creates an audio time object with the specified timestamp and sample rate.

@@ -128,6 +128,13 @@ func NewSKTransition() SKTransition {
 	return rv
 }
 
+// Deprecated: Use [NewSKTransition] instead.
+//
+//go:fix inline
+func NewTransition() SKTransition {
+	return NewSKTransition()
+}
+
 // Creates a transition that uses a Core Image filter to perform the
 // transition.
 //
@@ -148,9 +155,16 @@ func NewSKTransition() SKTransition {
 // You must set up any other filter properties before creating the transition.
 //
 // See: https://developer.apple.com/documentation/SpriteKit/SKTransition/init(ciFilter:duration:)
-func NewTransitionWithCIFilterDuration(filter *coreimage.CIFilter, sec foundation.NSTimeInterval) SKTransition {
+func NewSKTransitionWithCIFilterDuration(filter *coreimage.CIFilter, sec foundation.NSTimeInterval) SKTransition {
 	rv := objc.Send[objc.ID](objc.ID(getSKTransitionClass().class), objc.Sel("transitionWithCIFilter:duration:"), filter.ID, sec)
 	return SKTransitionFromID(rv)
+}
+
+// Deprecated: Use [NewSKTransitionWithCIFilterDuration] instead.
+//
+//go:fix inline
+func NewTransitionWithCIFilterDuration(filter *coreimage.CIFilter, sec foundation.NSTimeInterval) SKTransition {
+	return NewSKTransitionWithCIFilterDuration(filter, sec)
 }
 
 // Creates a cross fade transition.

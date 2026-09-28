@@ -17,7 +17,7 @@ type NSAnimatablePropertyContainer interface {
 	// Returns a proxy object for the receiver that can be used to initiate implied animation for property changes.
 	//
 	// See: https://developer.apple.com/documentation/AppKit/NSAnimatablePropertyContainer/animator()
-	Animator() objectivec.IObject
+	Animator() objc.ID
 
 	// Returns the animation that should be performed for the specified key.
 	//
@@ -69,9 +69,9 @@ func NSAnimatablePropertyContainerObjectFromID(id objc.ID) NSAnimatablePropertyC
 // found by the [NSAnimatablePropertyContainer] search mechanism.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAnimatablePropertyContainer/animator()
-func (o NSAnimatablePropertyContainerObject) Animator() objectivec.IObject {
+func (o NSAnimatablePropertyContainerObject) Animator() objc.ID {
 	rv := objc.Send[objc.ID](o.ID, objc.Sel("animator"))
-	return objectivec.Object{ID: rv}
+	return rv
 }
 
 // Returns the animation that should be performed for the specified key.

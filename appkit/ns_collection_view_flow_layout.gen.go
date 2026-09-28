@@ -207,11 +207,11 @@ func (nc NSCollectionViewFlowLayoutClass) Alloc() NSCollectionViewFlowLayout {
 // override some or all of the following methods:
 //
 // -
-// [NSCollectionViewTransitionLayout.InitialLayoutAttributesForAppearingItemAtIndexPath]
+// [NSCollectionViewLayout.InitialLayoutAttributesForAppearingItemAtIndexPath]
 // -
-// [NSCollectionViewTransitionLayout.InitialLayoutAttributesForAppearingSupplementaryElementOfKindAtIndexPath]
+// [NSCollectionViewLayout.InitialLayoutAttributesForAppearingSupplementaryElementOfKindAtIndexPath]
 // -
-// [NSCollectionViewTransitionLayout.InitialLayoutAttributesForAppearingDecorationElementOfKindAtIndexPath]
+// [NSCollectionViewLayout.InitialLayoutAttributesForAppearingDecorationElementOfKindAtIndexPath]
 // -
 // [NSCollectionViewLayout.FinalLayoutAttributesForDisappearingItemAtIndexPath]
 // -
@@ -415,11 +415,25 @@ func NewNSCollectionViewFlowLayout() NSCollectionViewFlowLayout {
 	return rv
 }
 
+// Deprecated: Use [NewNSCollectionViewFlowLayout] instead.
+//
+//go:fix inline
+func NewCollectionViewFlowLayout() NSCollectionViewFlowLayout {
+	return NewNSCollectionViewFlowLayout()
+}
+
 // See: https://developer.apple.com/documentation/AppKit/NSCollectionViewLayout/init(coder:)
-func NewCollectionViewFlowLayoutWithCoder(coder foundation.INSCoder) NSCollectionViewFlowLayout {
+func NewNSCollectionViewFlowLayoutWithCoder(coder foundation.INSCoder) NSCollectionViewFlowLayout {
 	instance := getNSCollectionViewFlowLayoutClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSCollectionViewFlowLayoutFromID(rv)
+}
+
+// Deprecated: Use [NewNSCollectionViewFlowLayoutWithCoder] instead.
+//
+//go:fix inline
+func NewCollectionViewFlowLayoutWithCoder(coder foundation.INSCoder) NSCollectionViewFlowLayout {
+	return NewNSCollectionViewFlowLayoutWithCoder(coder)
 }
 
 // See: https://developer.apple.com/documentation/AppKit/NSCollectionViewFlowLayout/collapseSection(at:)

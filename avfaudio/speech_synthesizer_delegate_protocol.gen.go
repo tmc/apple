@@ -193,9 +193,12 @@ type AVSpeechSynthesizerDelegateConfig struct {
 
 // NewAVSpeechSynthesizerDelegate creates an Objective-C object implementing the [AVSpeechSynthesizerDelegate] protocol.
 //
-// Each call registers a unique Objective-C class containing only the methods
-// set in config. This means [NSObject.RespondsToSelector] works correctly
-// for optional delegate methods — only non-nil callbacks are registered.
+// The object implements only the methods set in config, so
+// [NSObject.RespondsToSelector] reports optional delegate methods
+// accurately. Objects with the same set of methods share one Objective-C
+// class, registered on first use, so creating many of them costs no
+// class or callback registration. The caller owns the returned object;
+// config is dropped when it deallocates.
 //
 // The returned [AVSpeechSynthesizerDelegateObject] satisfies the [AVSpeechSynthesizerDelegate] interface
 // and can be passed directly to SetDelegate and similar methods.
@@ -204,193 +207,199 @@ type AVSpeechSynthesizerDelegateConfig struct {
 //
 // [Apple Documentation]: https://developer.apple.com/documentation/avfaudio/avspeechsynthesizerdelegate
 func NewAVSpeechSynthesizerDelegate(config AVSpeechSynthesizerDelegateConfig) AVSpeechSynthesizerDelegateObject {
-	n := delegateClassCounter.Add(1)
-	className := fmt.Sprintf("GoAVSpeechSynthesizerDelegate_%d", n)
-
-	var methods []objc.MethodDef
-
-	if config.SpeechSynthesizerDidStartSpeechUtterance != nil {
-		fn := config.SpeechSynthesizerDidStartSpeechUtterance
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("speechSynthesizer:didStartSpeechUtterance:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, synthesizerID objc.ID, utteranceID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("AVSpeechSynthesizerDelegate", "speechSynthesizer:didStartSpeechUtterance:")
-					}
-				}()
-				synthesizer := AVSpeechSynthesizerFromID(synthesizerID)
-				utterance := AVSpeechUtteranceFromID(utteranceID)
-				fn(synthesizer, utterance)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.SpeechSynthesizerWillSpeakRangeOfSpeechStringUtterance != nil {
-		fn := config.SpeechSynthesizerWillSpeakRangeOfSpeechStringUtterance
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("speechSynthesizer:willSpeakRangeOfSpeechString:utterance:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, synthesizerID objc.ID, characterRange foundation.NSRange, utteranceID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("AVSpeechSynthesizerDelegate", "speechSynthesizer:willSpeakRangeOfSpeechString:utterance:")
-					}
-				}()
-				synthesizer := AVSpeechSynthesizerFromID(synthesizerID)
-				utterance := AVSpeechUtteranceFromID(utteranceID)
-				fn(synthesizer, characterRange, utterance)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.SpeechSynthesizerWillSpeakMarkerUtterance != nil {
-		fn := config.SpeechSynthesizerWillSpeakMarkerUtterance
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("speechSynthesizer:willSpeakMarker:utterance:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, synthesizerID objc.ID, markerID objc.ID, utteranceID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("AVSpeechSynthesizerDelegate", "speechSynthesizer:willSpeakMarker:utterance:")
-					}
-				}()
-				synthesizer := AVSpeechSynthesizerFromID(synthesizerID)
-				marker := AVSpeechSynthesisMarkerFromID(markerID)
-				utterance := AVSpeechUtteranceFromID(utteranceID)
-				fn(synthesizer, marker, utterance)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.SpeechSynthesizerDidPauseSpeechUtterance != nil {
-		fn := config.SpeechSynthesizerDidPauseSpeechUtterance
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("speechSynthesizer:didPauseSpeechUtterance:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, synthesizerID objc.ID, utteranceID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("AVSpeechSynthesizerDelegate", "speechSynthesizer:didPauseSpeechUtterance:")
-					}
-				}()
-				synthesizer := AVSpeechSynthesizerFromID(synthesizerID)
-				utterance := AVSpeechUtteranceFromID(utteranceID)
-				fn(synthesizer, utterance)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.SpeechSynthesizerDidContinueSpeechUtterance != nil {
-		fn := config.SpeechSynthesizerDidContinueSpeechUtterance
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("speechSynthesizer:didContinueSpeechUtterance:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, synthesizerID objc.ID, utteranceID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("AVSpeechSynthesizerDelegate", "speechSynthesizer:didContinueSpeechUtterance:")
-					}
-				}()
-				synthesizer := AVSpeechSynthesizerFromID(synthesizerID)
-				utterance := AVSpeechUtteranceFromID(utteranceID)
-				fn(synthesizer, utterance)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.SpeechSynthesizerDidFinishSpeechUtterance != nil {
-		fn := config.SpeechSynthesizerDidFinishSpeechUtterance
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("speechSynthesizer:didFinishSpeechUtterance:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, synthesizerID objc.ID, utteranceID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("AVSpeechSynthesizerDelegate", "speechSynthesizer:didFinishSpeechUtterance:")
-					}
-				}()
-				synthesizer := AVSpeechSynthesizerFromID(synthesizerID)
-				utterance := AVSpeechUtteranceFromID(utteranceID)
-				fn(synthesizer, utterance)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.SpeechSynthesizerDidCancelSpeechUtterance != nil {
-		fn := config.SpeechSynthesizerDidCancelSpeechUtterance
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("speechSynthesizer:didCancelSpeechUtterance:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, synthesizerID objc.ID, utteranceID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("AVSpeechSynthesizerDelegate", "speechSynthesizer:didCancelSpeechUtterance:")
-					}
-				}()
-				synthesizer := AVSpeechSynthesizerFromID(synthesizerID)
-				utterance := AVSpeechUtteranceFromID(utteranceID)
-				fn(synthesizer, utterance)
-				_delegateDone = true
-			},
-		})
-	}
-
-	nsObjectClass := objc.GetClass("NSObject")
-	proto := objc.GetProtocol("AVSpeechSynthesizerDelegate")
-
-	var protocols []*objc.Protocol
-	if proto != nil {
-		protocols = append(protocols, proto)
-	}
-
-	cls, err := objc.RegisterClass(className, nsObjectClass, protocols, nil, methods)
+	instance, err := delegateClassAVSpeechSynthesizerDelegate.New(&config, []bool{
+		config.SpeechSynthesizerDidStartSpeechUtterance != nil,
+		config.SpeechSynthesizerWillSpeakRangeOfSpeechStringUtterance != nil,
+		config.SpeechSynthesizerWillSpeakMarkerUtterance != nil,
+		config.SpeechSynthesizerDidPauseSpeechUtterance != nil,
+		config.SpeechSynthesizerDidContinueSpeechUtterance != nil,
+		config.SpeechSynthesizerDidFinishSpeechUtterance != nil,
+		config.SpeechSynthesizerDidCancelSpeechUtterance != nil,
+	})
 	if err != nil {
-		panic(fmt.Sprintf("NewAVSpeechSynthesizerDelegate: RegisterClass %s: %v", className, err))
+		panic(fmt.Sprintf("NewAVSpeechSynthesizerDelegate: %v", err))
 	}
-
-	instance := objc.ID(cls).Send(objc.RegisterName("alloc")).Send(objc.RegisterName("init"))
 	return AVSpeechSynthesizerDelegateObjectFromID(instance)
 }
+
+// delegateClassAVSpeechSynthesizerDelegate holds the Objective-C classes behind
+// [NewAVSpeechSynthesizerDelegate]. Its methods are shared by every object and find the
+// object's [AVSpeechSynthesizerDelegateConfig] with [objc.DelegateConfig].
+var delegateClassAVSpeechSynthesizerDelegate = objc.NewDelegateClass("AVSpeechSynthesizerDelegate",
+	objc.DelegateMethod{
+		Selector: "speechSynthesizer:didStartSpeechUtterance:",
+		Fn: func(self objc.ID, _cmd objc.SEL, synthesizerID objc.ID, utteranceID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*AVSpeechSynthesizerDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.SpeechSynthesizerDidStartSpeechUtterance == nil {
+				return
+			}
+			fn := _delegateConfig.SpeechSynthesizerDidStartSpeechUtterance
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("AVSpeechSynthesizerDelegate", "speechSynthesizer:didStartSpeechUtterance:")
+				}
+			}()
+			synthesizer := AVSpeechSynthesizerFromID(synthesizerID)
+			utterance := AVSpeechUtteranceFromID(utteranceID)
+			fn(synthesizer, utterance)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "speechSynthesizer:willSpeakRangeOfSpeechString:utterance:",
+		Fn: func(self objc.ID, _cmd objc.SEL, synthesizerID objc.ID, characterRange foundation.NSRange, utteranceID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*AVSpeechSynthesizerDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.SpeechSynthesizerWillSpeakRangeOfSpeechStringUtterance == nil {
+				return
+			}
+			fn := _delegateConfig.SpeechSynthesizerWillSpeakRangeOfSpeechStringUtterance
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("AVSpeechSynthesizerDelegate", "speechSynthesizer:willSpeakRangeOfSpeechString:utterance:")
+				}
+			}()
+			synthesizer := AVSpeechSynthesizerFromID(synthesizerID)
+			utterance := AVSpeechUtteranceFromID(utteranceID)
+			fn(synthesizer, characterRange, utterance)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "speechSynthesizer:willSpeakMarker:utterance:",
+		Fn: func(self objc.ID, _cmd objc.SEL, synthesizerID objc.ID, markerID objc.ID, utteranceID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*AVSpeechSynthesizerDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.SpeechSynthesizerWillSpeakMarkerUtterance == nil {
+				return
+			}
+			fn := _delegateConfig.SpeechSynthesizerWillSpeakMarkerUtterance
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("AVSpeechSynthesizerDelegate", "speechSynthesizer:willSpeakMarker:utterance:")
+				}
+			}()
+			synthesizer := AVSpeechSynthesizerFromID(synthesizerID)
+			marker := AVSpeechSynthesisMarkerFromID(markerID)
+			utterance := AVSpeechUtteranceFromID(utteranceID)
+			fn(synthesizer, marker, utterance)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "speechSynthesizer:didPauseSpeechUtterance:",
+		Fn: func(self objc.ID, _cmd objc.SEL, synthesizerID objc.ID, utteranceID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*AVSpeechSynthesizerDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.SpeechSynthesizerDidPauseSpeechUtterance == nil {
+				return
+			}
+			fn := _delegateConfig.SpeechSynthesizerDidPauseSpeechUtterance
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("AVSpeechSynthesizerDelegate", "speechSynthesizer:didPauseSpeechUtterance:")
+				}
+			}()
+			synthesizer := AVSpeechSynthesizerFromID(synthesizerID)
+			utterance := AVSpeechUtteranceFromID(utteranceID)
+			fn(synthesizer, utterance)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "speechSynthesizer:didContinueSpeechUtterance:",
+		Fn: func(self objc.ID, _cmd objc.SEL, synthesizerID objc.ID, utteranceID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*AVSpeechSynthesizerDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.SpeechSynthesizerDidContinueSpeechUtterance == nil {
+				return
+			}
+			fn := _delegateConfig.SpeechSynthesizerDidContinueSpeechUtterance
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("AVSpeechSynthesizerDelegate", "speechSynthesizer:didContinueSpeechUtterance:")
+				}
+			}()
+			synthesizer := AVSpeechSynthesizerFromID(synthesizerID)
+			utterance := AVSpeechUtteranceFromID(utteranceID)
+			fn(synthesizer, utterance)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "speechSynthesizer:didFinishSpeechUtterance:",
+		Fn: func(self objc.ID, _cmd objc.SEL, synthesizerID objc.ID, utteranceID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*AVSpeechSynthesizerDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.SpeechSynthesizerDidFinishSpeechUtterance == nil {
+				return
+			}
+			fn := _delegateConfig.SpeechSynthesizerDidFinishSpeechUtterance
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("AVSpeechSynthesizerDelegate", "speechSynthesizer:didFinishSpeechUtterance:")
+				}
+			}()
+			synthesizer := AVSpeechSynthesizerFromID(synthesizerID)
+			utterance := AVSpeechUtteranceFromID(utteranceID)
+			fn(synthesizer, utterance)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "speechSynthesizer:didCancelSpeechUtterance:",
+		Fn: func(self objc.ID, _cmd objc.SEL, synthesizerID objc.ID, utteranceID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*AVSpeechSynthesizerDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.SpeechSynthesizerDidCancelSpeechUtterance == nil {
+				return
+			}
+			fn := _delegateConfig.SpeechSynthesizerDidCancelSpeechUtterance
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("AVSpeechSynthesizerDelegate", "speechSynthesizer:didCancelSpeechUtterance:")
+				}
+			}()
+			synthesizer := AVSpeechSynthesizerFromID(synthesizerID)
+			utterance := AVSpeechUtteranceFromID(utteranceID)
+			fn(synthesizer, utterance)
+			_delegateDone = true
+		},
+	},
+)

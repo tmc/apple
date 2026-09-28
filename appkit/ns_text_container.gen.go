@@ -252,6 +252,13 @@ func NewNSTextContainer() NSTextContainer {
 	return rv
 }
 
+// Deprecated: Use [NewNSTextContainer] instead.
+//
+//go:fix inline
+func NewTextContainer() NSTextContainer {
+	return NewNSTextContainer()
+}
+
 // Creates a text container from data in an unarchiver.
 //
 // coder: A coder that implements [NSCoder].
@@ -259,10 +266,17 @@ func NewNSTextContainer() NSTextContainer {
 // See: https://developer.apple.com/documentation/AppKit/NSTextContainer/init(coder:)
 //
 // [NSCoder]: https://developer.apple.com/documentation/Foundation/NSCoder
-func NewTextContainerWithCoder(coder foundation.INSCoder) NSTextContainer {
+func NewNSTextContainerWithCoder(coder foundation.INSCoder) NSTextContainer {
 	instance := getNSTextContainerClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSTextContainerFromID(rv)
+}
+
+// Deprecated: Use [NewNSTextContainerWithCoder] instead.
+//
+//go:fix inline
+func NewTextContainerWithCoder(coder foundation.INSCoder) NSTextContainer {
+	return NewNSTextContainerWithCoder(coder)
 }
 
 // Initializes a text container with a specified bounding rectangle.
@@ -281,10 +295,17 @@ func NewTextContainerWithCoder(coder foundation.INSCoder) NSTextContainer {
 // the [NSTextContainer] class.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextContainer/init(containerSize:)
-func NewTextContainerWithContainerSize(aContainerSize corefoundation.CGSize) NSTextContainer {
+func NewNSTextContainerWithContainerSize(aContainerSize corefoundation.CGSize) NSTextContainer {
 	instance := getNSTextContainerClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithContainerSize:"), aContainerSize)
 	return NSTextContainerFromID(rv)
+}
+
+// Deprecated: Use [NewNSTextContainerWithContainerSize] instead.
+//
+//go:fix inline
+func NewTextContainerWithContainerSize(aContainerSize corefoundation.CGSize) NSTextContainer {
+	return NewNSTextContainerWithContainerSize(aContainerSize)
 }
 
 // Initializes a text container with a specified bounding rectangle.
@@ -299,10 +320,17 @@ func NewTextContainerWithContainerSize(aContainerSize corefoundation.CGSize) NST
 // initializer for the [NSTextContainer] class.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextContainer/init(size:)
-func NewTextContainerWithSize(size corefoundation.CGSize) NSTextContainer {
+func NewNSTextContainerWithSize(size corefoundation.CGSize) NSTextContainer {
 	instance := getNSTextContainerClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithSize:"), size)
 	return NSTextContainerFromID(rv)
+}
+
+// Deprecated: Use [NewNSTextContainerWithSize] instead.
+//
+//go:fix inline
+func NewTextContainerWithSize(size corefoundation.CGSize) NSTextContainer {
+	return NewNSTextContainerWithSize(size)
 }
 
 // Initializes a text container with a specified bounding rectangle.

@@ -173,7 +173,7 @@ type IPDFDocument interface {
 	OutlineRoot() IPDFOutline
 	SetOutlineRoot(value IPDFOutline)
 	// The class that is allocated and initialized when page objects are created for the document.
-	PageClass() objectivec.Class
+	PageClass() objc.Class
 	// The number of pages in the document.
 	PageCount() uint
 	// The permissions status of the PDF document.
@@ -882,9 +882,9 @@ func (p PDFDocument) SetOutlineRoot(value IPDFOutline) {
 // The default implementation of `pageClass` returns `[PDFPage class]`.
 //
 // See: https://developer.apple.com/documentation/PDFKit/PDFDocument/pageClass
-func (p PDFDocument) PageClass() objectivec.Class {
-	rv := objc.Send[objectivec.Class](p.ID, objc.Sel("pageClass"))
-	return objectivec.Class(rv)
+func (p PDFDocument) PageClass() objc.Class {
+	rv := objc.Send[objc.Class](p.ID, objc.Sel("pageClass"))
+	return rv
 }
 
 // The number of pages in the document.

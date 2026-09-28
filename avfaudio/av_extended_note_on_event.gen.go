@@ -154,6 +154,13 @@ func NewAVExtendedNoteOnEvent() AVExtendedNoteOnEvent {
 	return rv
 }
 
+// Deprecated: Use [NewAVExtendedNoteOnEvent] instead.
+//
+//go:fix inline
+func NewExtendedNoteOnEvent() AVExtendedNoteOnEvent {
+	return NewAVExtendedNoteOnEvent()
+}
+
 // Creates an event with a MIDI note, velocity, group identifier, and
 // duration.
 //
@@ -167,10 +174,17 @@ func NewAVExtendedNoteOnEvent() AVExtendedNoteOnEvent {
 // duration: The duration of the event, in beats.
 //
 // See: https://developer.apple.com/documentation/AVFAudio/AVExtendedNoteOnEvent/init(midiNote:velocity:groupID:duration:)
-func NewExtendedNoteOnEventWithMIDINoteVelocityGroupIDDuration(midiNote float32, velocity float32, groupID uint32, duration AVMusicTimeStamp) AVExtendedNoteOnEvent {
+func NewAVExtendedNoteOnEventWithMIDINoteVelocityGroupIDDuration(midiNote float32, velocity float32, groupID uint32, duration AVMusicTimeStamp) AVExtendedNoteOnEvent {
 	instance := getAVExtendedNoteOnEventClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithMIDINote:velocity:groupID:duration:"), midiNote, velocity, groupID, duration)
 	return AVExtendedNoteOnEventFromID(rv)
+}
+
+// Deprecated: Use [NewAVExtendedNoteOnEventWithMIDINoteVelocityGroupIDDuration] instead.
+//
+//go:fix inline
+func NewExtendedNoteOnEventWithMIDINoteVelocityGroupIDDuration(midiNote float32, velocity float32, groupID uint32, duration AVMusicTimeStamp) AVExtendedNoteOnEvent {
+	return NewAVExtendedNoteOnEventWithMIDINoteVelocityGroupIDDuration(midiNote, velocity, groupID, duration)
 }
 
 // Creates a note on event with the default instrument.
@@ -193,10 +207,17 @@ func NewExtendedNoteOnEventWithMIDINoteVelocityGroupIDDuration(midiNote float32,
 // See: https://developer.apple.com/documentation/AVFAudio/AVExtendedNoteOnEvent/init(midiNote:velocity:instrumentID:groupID:duration:)
 //
 // [defaultInstrument]: https://developer.apple.com/documentation/AVFAudio/AVExtendedNoteOnEvent/defaultInstrument
-func NewExtendedNoteOnEventWithMIDINoteVelocityInstrumentIDGroupIDDuration(midiNote float32, velocity float32, instrumentID uint32, groupID uint32, duration AVMusicTimeStamp) AVExtendedNoteOnEvent {
+func NewAVExtendedNoteOnEventWithMIDINoteVelocityInstrumentIDGroupIDDuration(midiNote float32, velocity float32, instrumentID uint32, groupID uint32, duration AVMusicTimeStamp) AVExtendedNoteOnEvent {
 	instance := getAVExtendedNoteOnEventClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithMIDINote:velocity:instrumentID:groupID:duration:"), midiNote, velocity, instrumentID, groupID, duration)
 	return AVExtendedNoteOnEventFromID(rv)
+}
+
+// Deprecated: Use [NewAVExtendedNoteOnEventWithMIDINoteVelocityInstrumentIDGroupIDDuration] instead.
+//
+//go:fix inline
+func NewExtendedNoteOnEventWithMIDINoteVelocityInstrumentIDGroupIDDuration(midiNote float32, velocity float32, instrumentID uint32, groupID uint32, duration AVMusicTimeStamp) AVExtendedNoteOnEvent {
+	return NewAVExtendedNoteOnEventWithMIDINoteVelocityInstrumentIDGroupIDDuration(midiNote, velocity, instrumentID, groupID, duration)
 }
 
 // Creates an event with a MIDI note, velocity, group identifier, and

@@ -119,6 +119,12 @@ func (nc NSToolbarClass) Alloc() NSToolbar {
 //
 //   - [NSToolbar.CenteredItemIdentifier]: The item to display in the center of the toolbar.
 //   - [NSToolbar.SetCenteredItemIdentifier]
+//   - [NSToolbar.FullScreenAccessoryView]: The toolbar’s full screen accessory view.
+//   - [NSToolbar.SetFullScreenAccessoryView]
+//   - [NSToolbar.FullScreenAccessoryViewMinHeight]: The minimum height of the toolbar’s full screen accessory view.
+//   - [NSToolbar.SetFullScreenAccessoryViewMinHeight]
+//   - [NSToolbar.FullScreenAccessoryViewMaxHeight]: The maximum height of the toolbar’s full screen accessory view, in points.
+//   - [NSToolbar.SetFullScreenAccessoryViewMaxHeight]
 //   - [NSToolbar.SizeMode]: The toolbar’s size mode.
 //   - [NSToolbar.SetSizeMode]
 //
@@ -209,6 +215,12 @@ func NSToolbarFromID(id objc.ID) NSToolbar {
 //
 //   - [INSToolbar.CenteredItemIdentifier]: The item to display in the center of the toolbar.
 //   - [INSToolbar.SetCenteredItemIdentifier]
+//   - [INSToolbar.FullScreenAccessoryView]: The toolbar’s full screen accessory view.
+//   - [INSToolbar.SetFullScreenAccessoryView]
+//   - [INSToolbar.FullScreenAccessoryViewMinHeight]: The minimum height of the toolbar’s full screen accessory view.
+//   - [INSToolbar.SetFullScreenAccessoryViewMinHeight]
+//   - [INSToolbar.FullScreenAccessoryViewMaxHeight]: The maximum height of the toolbar’s full screen accessory view, in points.
+//   - [INSToolbar.SetFullScreenAccessoryViewMaxHeight]
 //   - [INSToolbar.SizeMode]: The toolbar’s size mode.
 //   - [INSToolbar.SetSizeMode]
 //
@@ -303,6 +315,15 @@ type INSToolbar interface {
 	// The item to display in the center of the toolbar.
 	CenteredItemIdentifier() NSToolbarItemIdentifier
 	SetCenteredItemIdentifier(value NSToolbarItemIdentifier)
+	// The toolbar’s full screen accessory view.
+	FullScreenAccessoryView() INSView
+	SetFullScreenAccessoryView(value INSView)
+	// The minimum height of the toolbar’s full screen accessory view.
+	FullScreenAccessoryViewMinHeight() float64
+	SetFullScreenAccessoryViewMinHeight(value float64)
+	// The maximum height of the toolbar’s full screen accessory view, in points.
+	FullScreenAccessoryViewMaxHeight() float64
+	SetFullScreenAccessoryViewMaxHeight(value float64)
 	// The toolbar’s size mode.
 	SizeMode() NSToolbarSizeMode
 	SetSizeMode(value NSToolbarSizeMode)
@@ -341,6 +362,13 @@ func NewNSToolbar() NSToolbar {
 	return rv
 }
 
+// Deprecated: Use [NewNSToolbar] instead.
+//
+//go:fix inline
+func NewToolbar() NSToolbar {
+	return NewNSToolbar()
+}
+
 // Creates a newly allocated toolbar with the specified identifier.
 //
 // identifier: A string used by the class to identify the kind of the toolbar.
@@ -355,10 +383,17 @@ func NewNSToolbar() NSToolbar {
 // [NSToolbar.Identifier] property for important information.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSToolbar/init(identifier:)
-func NewToolbarWithIdentifier(identifier NSToolbarIdentifier) NSToolbar {
+func NewNSToolbarWithIdentifier(identifier NSToolbarIdentifier) NSToolbar {
 	instance := getNSToolbarClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithIdentifier:"), objc.String(string(identifier)))
 	return NSToolbarFromID(rv)
+}
+
+// Deprecated: Use [NewNSToolbarWithIdentifier] instead.
+//
+//go:fix inline
+func NewToolbarWithIdentifier(identifier NSToolbarIdentifier) NSToolbar {
+	return NewNSToolbarWithIdentifier(identifier)
 }
 
 // Creates a newly allocated toolbar with the specified identifier.
@@ -754,6 +789,80 @@ func (t NSToolbar) CenteredItemIdentifier() NSToolbarItemIdentifier {
 }
 func (t NSToolbar) SetCenteredItemIdentifier(value NSToolbarItemIdentifier) {
 	objc.Send[struct{}](t.ID, objc.Sel("setCenteredItemIdentifier:"), objc.String(string(value)))
+}
+
+// The toolbar’s full screen accessory view.
+//
+// # Discussion
+//
+// When entering full screen mode, the accessory view is removed from the
+// window if necessary, and attaches underneath the toolbar.
+//
+// When leaving full screen mode, the accessory view is returned to the
+// window, if it was in the window previously.
+//
+// To customize this behavior, you can implement the [NSWindow] delegate
+// method [WindowWillExitFullScreen].
+//
+// See: https://developer.apple.com/documentation/AppKit/NSToolbar/fullScreenAccessoryView
+func (t NSToolbar) FullScreenAccessoryView() INSView {
+	rv := objc.Send[objc.ID](t.ID, objc.Sel("fullScreenAccessoryView"))
+	return NSViewFromID(objc.ID(rv))
+}
+func (t NSToolbar) SetFullScreenAccessoryView(value INSView) {
+	objc.Send[struct{}](t.ID, objc.Sel("setFullScreenAccessoryView:"), value)
+}
+
+// The minimum height of the toolbar’s full screen accessory view.
+//
+// # Discussion
+//
+// The [NSToolbar.FullScreenAccessoryViewMinHeight] is used when the menu bar
+// is hidden. During the reveal, the toolbar’s accessory view’s frame is
+// interpolated between its [NSToolbar.FullScreenAccessoryViewMinHeight] and
+// [NSToolbar.FullScreenAccessoryViewMaxHeight].
+//
+// If the minimum height is 0 the accessory view isn’t resized; instead a
+// special transition is used to reveal it with the menu bar. This simplifies
+// the accessory view’s task, because it doesn’t have to handle the case
+// of the height being set to `0`.
+//
+// To create a fixed-height accessory view, set the
+// [NSToolbar.FullScreenAccessoryViewMaxHeight] and
+// [NSToolbar.FullScreenAccessoryViewMinHeight] properties to be equal.
+//
+// The default value is 0.
+//
+// See: https://developer.apple.com/documentation/AppKit/NSToolbar/fullScreenAccessoryViewMinHeight
+func (t NSToolbar) FullScreenAccessoryViewMinHeight() float64 {
+	rv := objc.Send[float64](t.ID, objc.Sel("fullScreenAccessoryViewMinHeight"))
+	return rv
+}
+func (t NSToolbar) SetFullScreenAccessoryViewMinHeight(value float64) {
+	objc.Send[struct{}](t.ID, objc.Sel("setFullScreenAccessoryViewMinHeight:"), value)
+}
+
+// The maximum height of the toolbar’s full screen accessory view, in
+// points.
+//
+// # Discussion
+//
+// The [NSToolbar.FullScreenAccessoryViewMaxHeight] is used when displaying a
+// fully revealed menu bar. During the reveal, the toolbar’s accessory
+// view’s frame is interpolated between its
+// [NSToolbar.FullScreenAccessoryViewMinHeight] and
+// `fullScreenAccessoryViewMaxHeight` properties.
+//
+// By default the maximum height gets set to the height of the accessory
+// view’s frame when it’s set.
+//
+// See: https://developer.apple.com/documentation/AppKit/NSToolbar/fullScreenAccessoryViewMaxHeight
+func (t NSToolbar) FullScreenAccessoryViewMaxHeight() float64 {
+	rv := objc.Send[float64](t.ID, objc.Sel("fullScreenAccessoryViewMaxHeight"))
+	return rv
+}
+func (t NSToolbar) SetFullScreenAccessoryViewMaxHeight(value float64) {
+	objc.Send[struct{}](t.ID, objc.Sel("setFullScreenAccessoryViewMaxHeight:"), value)
 }
 
 // The toolbar’s size mode.

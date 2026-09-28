@@ -68,6 +68,8 @@ func (wc WKWebViewConfigurationClass) Alloc() WKWebViewConfiguration {
 //   - [WKWebViewConfiguration.SetWebsiteDataStore]
 //   - [WKWebViewConfiguration.UserContentController]: The object that coordinates interactions between your app’s native code and the webpage’s scripts and other content.
 //   - [WKWebViewConfiguration.SetUserContentController]
+//   - [WKWebViewConfiguration.ProcessPool]: The object that coordinates the processes the web view uses to render its web content and execute scripts.
+//   - [WKWebViewConfiguration.SetProcessPool]
 //   - [WKWebViewConfiguration.ApplicationNameForUserAgent]: The app name that appears in the user agent string.
 //   - [WKWebViewConfiguration.SetApplicationNameForUserAgent]
 //   - [WKWebViewConfiguration.LimitsNavigationsToAppBoundDomains]: A Boolean value that indicates whether the web view limits navigation to pages within the app’s domain.
@@ -140,6 +142,8 @@ func WKWebViewConfigurationFromID(id objc.ID) WKWebViewConfiguration {
 //   - [IWKWebViewConfiguration.SetWebsiteDataStore]
 //   - [IWKWebViewConfiguration.UserContentController]: The object that coordinates interactions between your app’s native code and the webpage’s scripts and other content.
 //   - [IWKWebViewConfiguration.SetUserContentController]
+//   - [IWKWebViewConfiguration.ProcessPool]: The object that coordinates the processes the web view uses to render its web content and execute scripts.
+//   - [IWKWebViewConfiguration.SetProcessPool]
 //   - [IWKWebViewConfiguration.ApplicationNameForUserAgent]: The app name that appears in the user agent string.
 //   - [IWKWebViewConfiguration.SetApplicationNameForUserAgent]
 //   - [IWKWebViewConfiguration.LimitsNavigationsToAppBoundDomains]: A Boolean value that indicates whether the web view limits navigation to pages within the app’s domain.
@@ -201,6 +205,9 @@ type IWKWebViewConfiguration interface {
 	// The object that coordinates interactions between your app’s native code and the webpage’s scripts and other content.
 	UserContentController() IWKUserContentController
 	SetUserContentController(value IWKUserContentController)
+	// The object that coordinates the processes the web view uses to render its web content and execute scripts.
+	ProcessPool() IWKProcessPool
+	SetProcessPool(value IWKProcessPool)
 	// The app name that appears in the user agent string.
 	ApplicationNameForUserAgent() string
 	SetApplicationNameForUserAgent(value string)
@@ -284,11 +291,25 @@ func NewWKWebViewConfiguration() WKWebViewConfiguration {
 	return rv
 }
 
+// Deprecated: Use [NewWKWebViewConfiguration] instead.
+//
+//go:fix inline
+func NewWebViewConfiguration() WKWebViewConfiguration {
+	return NewWKWebViewConfiguration()
+}
+
 // See: https://developer.apple.com/documentation/WebKit/WKWebViewConfiguration/init(coder:)
-func NewWebViewConfigurationWithCoder(coder foundation.INSCoder) WKWebViewConfiguration {
+func NewWKWebViewConfigurationWithCoder(coder foundation.INSCoder) WKWebViewConfiguration {
 	instance := getWKWebViewConfigurationClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return WKWebViewConfigurationFromID(rv)
+}
+
+// Deprecated: Use [NewWKWebViewConfigurationWithCoder] instead.
+//
+//go:fix inline
+func NewWebViewConfigurationWithCoder(coder foundation.INSCoder) WKWebViewConfiguration {
+	return NewWKWebViewConfigurationWithCoder(coder)
 }
 
 // Registers an object to load resources associated with the specified URL
@@ -384,6 +405,23 @@ func (w WKWebViewConfiguration) UserContentController() IWKUserContentController
 }
 func (w WKWebViewConfiguration) SetUserContentController(value IWKUserContentController) {
 	objc.Send[struct{}](w.ID, objc.Sel("setUserContentController:"), value)
+}
+
+// The object that coordinates the processes the web view uses to render its
+// web content and execute scripts.
+//
+// # Discussion
+//
+// When it initializes a web view, WebKit either creates a new web content
+// process in the specified pool, or uses an existing process from that pool.
+//
+// See: https://developer.apple.com/documentation/WebKit/WKWebViewConfiguration/processPool
+func (w WKWebViewConfiguration) ProcessPool() IWKProcessPool {
+	rv := objc.Send[objc.ID](w.ID, objc.Sel("processPool"))
+	return WKProcessPoolFromID(objc.ID(rv))
+}
+func (w WKWebViewConfiguration) SetProcessPool(value IWKProcessPool) {
+	objc.Send[struct{}](w.ID, objc.Sel("setProcessPool:"), value)
 }
 
 // The app name that appears in the user agent string.

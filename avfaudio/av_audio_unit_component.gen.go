@@ -72,6 +72,7 @@ func (ac AVAudioUnitComponentClass) Alloc() AVAudioUnitComponent {
 //   - [AVAudioUnitComponent.TypeName]: The audio unit component type.
 //   - [AVAudioUnitComponent.Version]: The audio unit component version number.
 //   - [AVAudioUnitComponent.VersionString]: A string that represents the audio unit component version number.
+//   - [AVAudioUnitComponent.ComponentURL]: The URL of the audio unit component.
 //
 // # Getting audio unit component tags
 //
@@ -119,6 +120,7 @@ func AVAudioUnitComponentFromID(id objc.ID) AVAudioUnitComponent {
 //   - [IAVAudioUnitComponent.TypeName]: The audio unit component type.
 //   - [IAVAudioUnitComponent.Version]: The audio unit component version number.
 //   - [IAVAudioUnitComponent.VersionString]: A string that represents the audio unit component version number.
+//   - [IAVAudioUnitComponent.ComponentURL]: The URL of the audio unit component.
 //
 // # Getting audio unit component tags
 //
@@ -168,6 +170,8 @@ type IAVAudioUnitComponent interface {
 	Version() uint
 	// A string that represents the audio unit component version number.
 	VersionString() string
+	// The URL of the audio unit component.
+	ComponentURL() foundation.NSURL
 
 	// Topic: Getting audio unit component tags
 
@@ -201,6 +205,13 @@ func NewAVAudioUnitComponent() AVAudioUnitComponent {
 	class := getAVAudioUnitComponentClass()
 	rv := objc.Send[AVAudioUnitComponent](objc.ID(class.class), objc.Sel("new"))
 	return rv
+}
+
+// Deprecated: Use [NewAVAudioUnitComponent] instead.
+//
+//go:fix inline
+func NewAudioUnitComponent() AVAudioUnitComponent {
+	return NewAVAudioUnitComponent()
 }
 
 // Gets a Boolean value that indicates whether the audio unit component
@@ -377,6 +388,14 @@ func (a AVAudioUnitComponent) Version() uint {
 func (a AVAudioUnitComponent) VersionString() string {
 	rv := objc.Send[objc.ID](a.ID, objc.Sel("versionString"))
 	return foundation.NSStringFromID(rv).String()
+}
+
+// The URL of the audio unit component.
+//
+// See: https://developer.apple.com/documentation/AVFAudio/AVAudioUnitComponent/componentURL
+func (a AVAudioUnitComponent) ComponentURL() foundation.NSURL {
+	rv := objc.Send[objc.ID](a.ID, objc.Sel("componentURL"))
+	return foundation.NSURLFromID(objc.ID(rv))
 }
 
 // The URL of an icon that represents the audio unit component.

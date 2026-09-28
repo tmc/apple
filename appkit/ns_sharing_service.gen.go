@@ -239,6 +239,13 @@ func NewNSSharingService() NSSharingService {
 	return rv
 }
 
+// Deprecated: Use [NewNSSharingService] instead.
+//
+//go:fix inline
+func NewSharingService() NSSharingService {
+	return NewNSSharingService()
+}
+
 // Returns a sharing service instance representing the specified service name.
 //
 // serviceName: The service name. The possible system provided values are listed in
@@ -249,9 +256,16 @@ func NewNSSharingService() NSSharingService {
 // An instance of [NSSharingService] for the specified service name.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSSharingService/init(named:)
-func NewSharingServiceNamed(serviceName NSSharingServiceName) NSSharingService {
+func NewNSSharingServiceNamed(serviceName NSSharingServiceName) NSSharingService {
 	rv := objc.Send[objc.ID](objc.ID(getNSSharingServiceClass().class), objc.Sel("sharingServiceNamed:"), objc.String(string(serviceName)))
 	return NSSharingServiceFromID(rv)
+}
+
+// Deprecated: Use [NewNSSharingServiceNamed] instead.
+//
+//go:fix inline
+func NewSharingServiceNamed(serviceName NSSharingServiceName) NSSharingService {
+	return NewNSSharingServiceNamed(serviceName)
 }
 
 // Creates a custom sharing service object.

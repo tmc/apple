@@ -135,13 +135,27 @@ func NewSKWarpGeometryGrid() SKWarpGeometryGrid {
 	return rv
 }
 
+// Deprecated: Use [NewSKWarpGeometryGrid] instead.
+//
+//go:fix inline
+func NewWarpGeometryGrid() SKWarpGeometryGrid {
+	return NewSKWarpGeometryGrid()
+}
+
 // Tells you when to intialize a grid that was loaded from an archive.
 //
 // See: https://developer.apple.com/documentation/SpriteKit/SKWarpGeometryGrid/init(coder:)
-func NewWarpGeometryGridWithCoder(aDecoder foundation.INSCoder) SKWarpGeometryGrid {
+func NewSKWarpGeometryGridWithCoder(aDecoder foundation.INSCoder) SKWarpGeometryGrid {
 	instance := getSKWarpGeometryGridClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), aDecoder)
 	return SKWarpGeometryGridFromID(rv)
+}
+
+// Deprecated: Use [NewSKWarpGeometryGridWithCoder] instead.
+//
+//go:fix inline
+func NewWarpGeometryGridWithCoder(aDecoder foundation.INSCoder) SKWarpGeometryGrid {
+	return NewSKWarpGeometryGridWithCoder(aDecoder)
 }
 
 // Creates a warp geometry grid of a specified size.
@@ -165,9 +179,16 @@ func NewWarpGeometryGridWithCoder(aDecoder foundation.INSCoder) SKWarpGeometryGr
 // [Table data omitted]
 //
 // See: https://developer.apple.com/documentation/SpriteKit/SKWarpGeometryGrid/init(columns:rows:)
-func NewWarpGeometryGridWithColumnsRows(cols int, rows int) SKWarpGeometryGrid {
+func NewSKWarpGeometryGridWithColumnsRows(cols int, rows int) SKWarpGeometryGrid {
 	rv := objc.Send[objc.ID](objc.ID(getSKWarpGeometryGridClass().class), objc.Sel("gridWithColumns:rows:"), cols, rows)
 	return SKWarpGeometryGridFromID(rv)
+}
+
+// Deprecated: Use [NewSKWarpGeometryGridWithColumnsRows] instead.
+//
+//go:fix inline
+func NewWarpGeometryGridWithColumnsRows(cols int, rows int) SKWarpGeometryGrid {
+	return NewSKWarpGeometryGridWithColumnsRows(cols, rows)
 }
 
 // Returns the destination position of a vertex.

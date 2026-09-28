@@ -178,6 +178,13 @@ func NewNSColorPicker() NSColorPicker {
 	return rv
 }
 
+// Deprecated: Use [NewNSColorPicker] instead.
+//
+//go:fix inline
+func NewColorPicker() NSColorPicker {
+	return NewNSColorPicker()
+}
+
 // Initializes the color picker with the specified color panel and color
 // picker mode mask.
 //
@@ -197,10 +204,17 @@ func NewNSColorPicker() NSColorPicker {
 // forward the message to `super` as part of the implementation.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSColorPicker/init(pickerMask:colorPanel:)
-func NewColorPickerWithPickerMaskColorPanel(mask uint, owningColorPanel INSColorPanel) NSColorPicker {
+func NewNSColorPickerWithPickerMaskColorPanel(mask uint, owningColorPanel INSColorPanel) NSColorPicker {
 	instance := getNSColorPickerClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithPickerMask:colorPanel:"), mask, owningColorPanel)
 	return NSColorPickerFromID(rv)
+}
+
+// Deprecated: Use [NewNSColorPickerWithPickerMaskColorPanel] instead.
+//
+//go:fix inline
+func NewColorPickerWithPickerMaskColorPanel(mask uint, owningColorPanel INSColorPanel) NSColorPicker {
+	return NewNSColorPickerWithPickerMaskColorPanel(mask, owningColorPanel)
 }
 
 // Initializes the color picker with the specified color panel and color

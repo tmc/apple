@@ -296,6 +296,13 @@ func NewNSComboBox() NSComboBox {
 	return rv
 }
 
+// Deprecated: Use [NewNSComboBox] instead.
+//
+//go:fix inline
+func NewComboBox() NSComboBox {
+	return NewNSComboBox()
+}
+
 // Creates a text field for use as a static label that displays styled text,
 // doesn’t wrap, and doesn’t have selectable text.
 //
@@ -312,9 +319,16 @@ func NewNSComboBox() NSComboBox {
 // style attributes in the attributed string.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextField/init(labelWithAttributedString:)
-func NewComboBoxLabelWithAttributedString(attributedStringValue foundation.NSAttributedString) NSComboBox {
+func NewNSComboBoxLabelWithAttributedString(attributedStringValue foundation.NSAttributedString) NSComboBox {
 	rv := objc.Send[objc.ID](objc.ID(getNSComboBoxClass().class), objc.Sel("labelWithAttributedString:"), attributedStringValue)
 	return NSComboBoxFromID(rv)
+}
+
+// Deprecated: Use [NewNSComboBoxLabelWithAttributedString] instead.
+//
+//go:fix inline
+func NewComboBoxLabelWithAttributedString(attributedStringValue foundation.NSAttributedString) NSComboBox {
+	return NewNSComboBoxLabelWithAttributedString(attributedStringValue)
 }
 
 // Initializes a text field for use as a static label that uses the system
@@ -327,9 +341,16 @@ func NewComboBoxLabelWithAttributedString(attributedStringValue foundation.NSAtt
 // A text field that displays the specified string as a static label.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextField/init(labelWithString:)
-func NewComboBoxLabelWithString(stringValue string) NSComboBox {
+func NewNSComboBoxLabelWithString(stringValue string) NSComboBox {
 	rv := objc.Send[objc.ID](objc.ID(getNSComboBoxClass().class), objc.Sel("labelWithString:"), objc.String(stringValue))
 	return NSComboBoxFromID(rv)
+}
+
+// Deprecated: Use [NewNSComboBoxLabelWithString] instead.
+//
+//go:fix inline
+func NewComboBoxLabelWithString(stringValue string) NSComboBox {
+	return NewNSComboBoxLabelWithString(stringValue)
 }
 
 // Initializes a single-line editable text field for user input using the
@@ -342,18 +363,32 @@ func NewComboBoxLabelWithString(stringValue string) NSComboBox {
 // A single-line editable text field that displays the specified string.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextField/init(string:)
-func NewComboBoxTextFieldWithString(stringValue string) NSComboBox {
+func NewNSComboBoxTextFieldWithString(stringValue string) NSComboBox {
 	rv := objc.Send[objc.ID](objc.ID(getNSComboBoxClass().class), objc.Sel("textFieldWithString:"), objc.String(stringValue))
 	return NSComboBoxFromID(rv)
+}
+
+// Deprecated: Use [NewNSComboBoxTextFieldWithString] instead.
+//
+//go:fix inline
+func NewComboBoxTextFieldWithString(stringValue string) NSComboBox {
+	return NewNSComboBoxTextFieldWithString(stringValue)
 }
 
 // Initializes a control with data in an unarchiver.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSControl/init(coder:)
-func NewComboBoxWithCoder(coder foundation.INSCoder) NSComboBox {
+func NewNSComboBoxWithCoder(coder foundation.INSCoder) NSComboBox {
 	instance := getNSComboBoxClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSComboBoxFromID(rv)
+}
+
+// Deprecated: Use [NewNSComboBoxWithCoder] instead.
+//
+//go:fix inline
+func NewComboBoxWithCoder(coder foundation.INSCoder) NSComboBox {
+	return NewNSComboBoxWithCoder(coder)
 }
 
 // Initializes a control with the specified frame rectangle.
@@ -376,10 +411,17 @@ func NewComboBoxWithCoder(coder foundation.INSCoder) NSComboBox {
 // initializer for [NSControl].
 //
 // See: https://developer.apple.com/documentation/AppKit/NSControl/init(frame:)
-func NewComboBoxWithFrame(frameRect corefoundation.CGRect) NSComboBox {
+func NewNSComboBoxWithFrame(frameRect corefoundation.CGRect) NSComboBox {
 	instance := getNSComboBoxClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithFrame:"), frameRect)
 	return NSComboBoxFromID(rv)
+}
+
+// Deprecated: Use [NewNSComboBoxWithFrame] instead.
+//
+//go:fix inline
+func NewComboBoxWithFrame(frameRect corefoundation.CGRect) NSComboBox {
+	return NewNSComboBoxWithFrame(frameRect)
 }
 
 // Initializes a text field for use as a multiline static label with
@@ -392,9 +434,16 @@ func NewComboBoxWithFrame(frameRect corefoundation.CGRect) NSComboBox {
 // A multiline text field that displays the specified string.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextField/init(wrappingLabelWithString:)
-func NewComboBoxWrappingLabelWithString(stringValue string) NSComboBox {
+func NewNSComboBoxWrappingLabelWithString(stringValue string) NSComboBox {
 	rv := objc.Send[objc.ID](objc.ID(getNSComboBoxClass().class), objc.Sel("wrappingLabelWithString:"), objc.String(stringValue))
 	return NSComboBoxFromID(rv)
+}
+
+// Deprecated: Use [NewNSComboBoxWrappingLabelWithString] instead.
+//
+//go:fix inline
+func NewComboBoxWrappingLabelWithString(stringValue string) NSComboBox {
+	return NewNSComboBoxWrappingLabelWithString(stringValue)
 }
 
 // Adds multiple objects to the end of the receiver’s internal item list.

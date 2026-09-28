@@ -120,14 +120,28 @@ func NewNSPICTImageRep() NSPICTImageRep {
 	return rv
 }
 
+// Deprecated: Use [NewNSPICTImageRep] instead.
+//
+//go:fix inline
+func NewPICTImageRep() NSPICTImageRep {
+	return NewNSPICTImageRep()
+}
+
 // Creates and returns an image representation object from data in an
 // unarchiver.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSImageRep/init(coder:)
-func NewPICTImageRepWithCoder(coder foundation.INSCoder) NSPICTImageRep {
+func NewNSPICTImageRepWithCoder(coder foundation.INSCoder) NSPICTImageRep {
 	instance := getNSPICTImageRepClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSPICTImageRepFromID(rv)
+}
+
+// Deprecated: Use [NewNSPICTImageRepWithCoder] instead.
+//
+//go:fix inline
+func NewPICTImageRepWithCoder(coder foundation.INSCoder) NSPICTImageRep {
+	return NewNSPICTImageRepWithCoder(coder)
 }
 
 // Returns a representation of an image from the specified data in the PICT
@@ -149,10 +163,17 @@ func NewPICTImageRepWithCoder(coder foundation.INSCoder) NSPICTImageRep {
 // from the header.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSPICTImageRep/init(data:)
-func NewPICTImageRepWithData(pictData foundation.NSData) NSPICTImageRep {
+func NewNSPICTImageRepWithData(pictData foundation.NSData) NSPICTImageRep {
 	instance := getNSPICTImageRepClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithData:"), pictData)
 	return NSPICTImageRepFromID(rv)
+}
+
+// Deprecated: Use [NewNSPICTImageRepWithData] instead.
+//
+//go:fix inline
+func NewPICTImageRepWithData(pictData foundation.NSData) NSPICTImageRep {
+	return NewNSPICTImageRepWithData(pictData)
 }
 
 // Returns a representation of an image from the specified data in the PICT

@@ -133,11 +133,25 @@ func NewNSFontCollection() NSFontCollection {
 	return rv
 }
 
+// Deprecated: Use [NewNSFontCollection] instead.
+//
+//go:fix inline
+func NewFontCollection() NSFontCollection {
+	return NewNSFontCollection()
+}
+
 // See: https://developer.apple.com/documentation/AppKit/NSFontCollection/init(coder:)
-func NewFontCollectionWithCoder(coder foundation.INSCoder) NSFontCollection {
+func NewNSFontCollectionWithCoder(coder foundation.INSCoder) NSFontCollection {
 	instance := getNSFontCollectionClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSFontCollectionFromID(rv)
+}
+
+// Deprecated: Use [NewNSFontCollectionWithCoder] instead.
+//
+//go:fix inline
+func NewFontCollectionWithCoder(coder foundation.INSCoder) NSFontCollection {
+	return NewNSFontCollectionWithCoder(coder)
 }
 
 // Returns a font collection matching the given descriptors.
@@ -149,9 +163,16 @@ func NewFontCollectionWithCoder(coder foundation.INSCoder) NSFontCollection {
 // The font collection matching the given descriptors.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSFontCollection/init(descriptors:)
-func NewFontCollectionWithDescriptors(queryDescriptors []NSFontDescriptor) NSFontCollection {
+func NewNSFontCollectionWithDescriptors(queryDescriptors []NSFontDescriptor) NSFontCollection {
 	rv := objc.Send[objc.ID](objc.ID(getNSFontCollectionClass().class), objc.Sel("fontCollectionWithDescriptors:"), objectivec.IObjectSliceToNSArray(queryDescriptors))
 	return NSFontCollectionFromID(rv)
+}
+
+// Deprecated: Use [NewNSFontCollectionWithDescriptors] instead.
+//
+//go:fix inline
+func NewFontCollectionWithDescriptors(queryDescriptors []NSFontDescriptor) NSFontCollection {
+	return NewNSFontCollectionWithDescriptors(queryDescriptors)
 }
 
 // Returns a collection of fonts matching the given locale.
@@ -163,9 +184,16 @@ func NewFontCollectionWithDescriptors(queryDescriptors []NSFontDescriptor) NSFon
 // A collection of fonts matching the given locale.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSFontCollection/init(locale:)
-func NewFontCollectionWithLocale(locale foundation.NSLocale) NSFontCollection {
+func NewNSFontCollectionWithLocale(locale foundation.NSLocale) NSFontCollection {
 	rv := objc.Send[objc.ID](objc.ID(getNSFontCollectionClass().class), objc.Sel("fontCollectionWithLocale:"), locale)
 	return NSFontCollectionFromID(rv)
+}
+
+// Deprecated: Use [NewNSFontCollectionWithLocale] instead.
+//
+//go:fix inline
+func NewFontCollectionWithLocale(locale foundation.NSLocale) NSFontCollection {
+	return NewNSFontCollectionWithLocale(locale)
 }
 
 // Creates a named font collection object.
@@ -177,9 +205,16 @@ func NewFontCollectionWithLocale(locale foundation.NSLocale) NSFontCollection {
 // The named font collection.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSFontCollection/init(name:)
-func NewFontCollectionWithName(name NSFontCollectionName) NSFontCollection {
+func NewNSFontCollectionWithName(name NSFontCollectionName) NSFontCollection {
 	rv := objc.Send[objc.ID](objc.ID(getNSFontCollectionClass().class), objc.Sel("fontCollectionWithName:"), objc.String(string(name)))
 	return NSFontCollectionFromID(rv)
+}
+
+// Deprecated: Use [NewNSFontCollectionWithName] instead.
+//
+//go:fix inline
+func NewFontCollectionWithName(name NSFontCollectionName) NSFontCollection {
+	return NewNSFontCollectionWithName(name)
 }
 
 // Creates a font collection with the specified name and font visibility.
@@ -193,9 +228,16 @@ func NewFontCollectionWithName(name NSFontCollectionName) NSFontCollection {
 // The font collection with the specified name and visibility.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSFontCollection/init(name:visibility:)
-func NewFontCollectionWithNameVisibility(name NSFontCollectionName, visibility NSFontCollectionVisibility) NSFontCollection {
+func NewNSFontCollectionWithNameVisibility(name NSFontCollectionName, visibility NSFontCollectionVisibility) NSFontCollection {
 	rv := objc.Send[objc.ID](objc.ID(getNSFontCollectionClass().class), objc.Sel("fontCollectionWithName:visibility:"), objc.String(string(name)), visibility)
 	return NSFontCollectionFromID(rv)
+}
+
+// Deprecated: Use [NewNSFontCollectionWithNameVisibility] instead.
+//
+//go:fix inline
+func NewFontCollectionWithNameVisibility(name NSFontCollectionName, visibility NSFontCollectionVisibility) NSFontCollection {
+	return NewNSFontCollectionWithNameVisibility(name, visibility)
 }
 
 // Returns an array of font descriptors matching the logical descriptors for

@@ -146,6 +146,13 @@ func NewWKWindowFeatures() WKWindowFeatures {
 	return rv
 }
 
+// Deprecated: Use [NewWKWindowFeatures] instead.
+//
+//go:fix inline
+func NewWindowFeatures() WKWindowFeatures {
+	return NewWKWindowFeatures()
+}
+
 // A Boolean value that indicates whether to make the containing window window
 // resizable.
 //

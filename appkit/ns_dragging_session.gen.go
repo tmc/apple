@@ -154,7 +154,7 @@ type INSDraggingSession interface {
 	// Topic: Enumerating Dragging Items
 
 	// Enumerates through each dragging item.
-	EnumerateDraggingItemsWithOptionsForViewClassesSearchOptionsUsingBlock(enumOpts NSDraggingItemEnumerationOptions, view INSView, classArray []objectivec.Class, searchOptions foundation.INSDictionary, block DraggingItemIntBoolHandler)
+	EnumerateDraggingItemsWithOptionsForViewClassesSearchOptionsUsingBlock(enumOpts NSDraggingItemEnumerationOptions, view INSView, classArray []objc.Class, searchOptions foundation.INSDictionary, block DraggingItemIntBoolHandler)
 
 	// Topic: Dragging Session Location
 
@@ -185,6 +185,13 @@ func NewNSDraggingSession() NSDraggingSession {
 	class := getNSDraggingSessionClass()
 	rv := objc.Send[NSDraggingSession](objc.ID(class.class), objc.Sel("new"))
 	return rv
+}
+
+// Deprecated: Use [NewNSDraggingSession] instead.
+//
+//go:fix inline
+func NewDraggingSession() NSDraggingSession {
+	return NewNSDraggingSession()
 }
 
 // Enumerates through each dragging item.
@@ -250,7 +257,7 @@ func NewNSDraggingSession() NSDraggingSession {
 // See: https://developer.apple.com/documentation/AppKit/NSDraggingSession/enumerateDraggingItems(options:for:classes:searchOptions:using:)
 //
 // [NSDraggingItemEnumerationOptions]: https://developer.apple.com/documentation/AppKit/NSDraggingItemEnumerationOptions
-func (d NSDraggingSession) EnumerateDraggingItemsWithOptionsForViewClassesSearchOptionsUsingBlock(enumOpts NSDraggingItemEnumerationOptions, view INSView, classArray []objectivec.Class, searchOptions foundation.INSDictionary, block DraggingItemIntBoolHandler) {
+func (d NSDraggingSession) EnumerateDraggingItemsWithOptionsForViewClassesSearchOptionsUsingBlock(enumOpts NSDraggingItemEnumerationOptions, view INSView, classArray []objc.Class, searchOptions foundation.INSDictionary, block DraggingItemIntBoolHandler) {
 	_block4, _cleanup4 := NewDraggingItemIntBoolBlock(block)
 	defer _cleanup4()
 	objc.Send[objc.ID](d.ID, objc.Sel("enumerateDraggingItemsWithOptions:forView:classes:searchOptions:usingBlock:"), enumOpts, view, classArray, searchOptions, _block4)

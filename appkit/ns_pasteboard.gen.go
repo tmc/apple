@@ -229,7 +229,7 @@ type INSPasteboard interface {
 	// Topic: Reading data
 
 	// Reads from the receiver objects that best match the specified array of classes.
-	ReadObjectsForClassesOptions(classArray []objectivec.Class, options foundation.INSDictionary) foundation.INSArray
+	ReadObjectsForClassesOptions(classArray []objc.Class, options foundation.INSDictionary) foundation.INSArray
 	// An array that contains all the items held by the pasteboard.
 	PasteboardItems() []NSPasteboardItem
 	// Returns the index of the specified pasteboard item.
@@ -248,7 +248,7 @@ type INSPasteboard interface {
 	// Returns a Boolean value that indicates whether the receiver contains any items that conform to the specified UTIs.
 	CanReadItemWithDataConformingToTypes(types []string) bool
 	// Returns a Boolean value that indicates whether the receiver contains any items that can be represented as an instance of any class in a given array.
-	CanReadObjectForClassesOptions(classArray []objectivec.Class, options foundation.INSDictionary) bool
+	CanReadObjectForClassesOptions(classArray []objc.Class, options foundation.INSDictionary) bool
 	// An array of the receiver’s supported data types.
 	Types() []string
 
@@ -345,6 +345,13 @@ func NewNSPasteboard() NSPasteboard {
 	return rv
 }
 
+// Deprecated: Use [NewNSPasteboard] instead.
+//
+//go:fix inline
+func NewPasteboard() NSPasteboard {
+	return NewNSPasteboard()
+}
+
 // Creates a new pasteboard object that supplies the specified data in as many
 // types as possible based on the available filter services.
 //
@@ -364,9 +371,16 @@ func NewNSPasteboard() NSPasteboard {
 // invoking this method is reasonably inexpensive.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSPasteboard/init(byFilteringData:ofType:)
-func NewPasteboardByFilteringDataOfType(data foundation.NSData, type_ NSPasteboardType) NSPasteboard {
+func NewNSPasteboardByFilteringDataOfType(data foundation.NSData, type_ NSPasteboardType) NSPasteboard {
 	rv := objc.Send[objc.ID](objc.ID(getNSPasteboardClass().class), objc.Sel("pasteboardByFilteringData:ofType:"), data, objc.String(string(type_)))
 	return NSPasteboardFromID(rv)
+}
+
+// Deprecated: Use [NewNSPasteboardByFilteringDataOfType] instead.
+//
+//go:fix inline
+func NewPasteboardByFilteringDataOfType(data foundation.NSData, type_ NSPasteboardType) NSPasteboard {
+	return NewNSPasteboardByFilteringDataOfType(data, type_)
 }
 
 // Creates a new pasteboard object that supplies the specified file in as many
@@ -384,9 +398,16 @@ func NewPasteboardByFilteringDataOfType(data foundation.NSData, type_ NSPasteboa
 // invoking this method is reasonably inexpensive.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSPasteboard/init(byFilteringFile:)
-func NewPasteboardByFilteringFile(filename string) NSPasteboard {
+func NewNSPasteboardByFilteringFile(filename string) NSPasteboard {
 	rv := objc.Send[objc.ID](objc.ID(getNSPasteboardClass().class), objc.Sel("pasteboardByFilteringFile:"), objc.String(filename))
 	return NSPasteboardFromID(rv)
+}
+
+// Deprecated: Use [NewNSPasteboardByFilteringFile] instead.
+//
+//go:fix inline
+func NewPasteboardByFilteringFile(filename string) NSPasteboard {
+	return NewNSPasteboardByFilteringFile(filename)
 }
 
 // Creates a new pasteboard object that supplies the specified pasteboard data
@@ -415,9 +436,16 @@ func NewPasteboardByFilteringFile(filename string) NSPasteboard {
 // invoking this method is reasonably inexpensive.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSPasteboard/init(byFilteringTypesInPasteboard:)
-func NewPasteboardByFilteringTypesInPasteboard(pboard INSPasteboard) NSPasteboard {
+func NewNSPasteboardByFilteringTypesInPasteboard(pboard INSPasteboard) NSPasteboard {
 	rv := objc.Send[objc.ID](objc.ID(getNSPasteboardClass().class), objc.Sel("pasteboardByFilteringTypesInPasteboard:"), pboard)
 	return NSPasteboardFromID(rv)
+}
+
+// Deprecated: Use [NewNSPasteboardByFilteringTypesInPasteboard] instead.
+//
+//go:fix inline
+func NewPasteboardByFilteringTypesInPasteboard(pboard INSPasteboard) NSPasteboard {
+	return NewNSPasteboardByFilteringTypesInPasteboard(pboard)
 }
 
 // Returns the pasteboard with the specified name.
@@ -437,9 +465,16 @@ func NewPasteboardByFilteringTypesInPasteboard(pboard INSPasteboard) NSPasteboar
 // purposes.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSPasteboard/init(name:)
-func NewPasteboardWithName(name NSPasteboardName) NSPasteboard {
+func NewNSPasteboardWithName(name NSPasteboardName) NSPasteboard {
 	rv := objc.Send[objc.ID](objc.ID(getNSPasteboardClass().class), objc.Sel("pasteboardWithName:"), objc.String(string(name)))
 	return NSPasteboardFromID(rv)
+}
+
+// Deprecated: Use [NewNSPasteboardWithName] instead.
+//
+//go:fix inline
+func NewPasteboardWithName(name NSPasteboardName) NSPasteboard {
+	return NewNSPasteboardWithName(name)
 }
 
 // Releases the receiver’s resources in the pasteboard server.
@@ -602,7 +637,7 @@ func (p NSPasteboard) SetStringForType(string_ string, dataType NSPasteboardType
 // [Table data omitted]
 //
 // See: https://developer.apple.com/documentation/AppKit/NSPasteboard/readObjects(forClasses:options:)
-func (p NSPasteboard) ReadObjectsForClassesOptions(classArray []objectivec.Class, options foundation.INSDictionary) foundation.INSArray {
+func (p NSPasteboard) ReadObjectsForClassesOptions(classArray []objc.Class, options foundation.INSDictionary) foundation.INSArray {
 	rv := objc.Send[objc.ID](p.ID, objc.Sel("readObjectsForClasses:options:"), objectivec.ClassSliceToNSArray(classArray), options)
 	return foundation.NSArrayFromID(rv)
 }
@@ -808,7 +843,7 @@ func (p NSPasteboard) CanReadItemWithDataConformingToTypes(types []string) bool 
 // instance of a class specified in `classArray`, otherwise false.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSPasteboard/canReadObject(forClasses:options:)
-func (p NSPasteboard) CanReadObjectForClassesOptions(classArray []objectivec.Class, options foundation.INSDictionary) bool {
+func (p NSPasteboard) CanReadObjectForClassesOptions(classArray []objc.Class, options foundation.INSDictionary) bool {
 	rv := objc.Send[bool](p.ID, objc.Sel("canReadObjectForClasses:options:"), objectivec.ClassSliceToNSArray(classArray), options)
 	return rv
 }

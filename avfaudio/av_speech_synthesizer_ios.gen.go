@@ -6,7 +6,6 @@ package avfaudio
 
 import (
 	"github.com/tmc/apple/objc"
-	"github.com/tmc/apple/objectivec"
 )
 
 // A Boolean value that specifies whether the app manages the audio session.
@@ -49,12 +48,10 @@ func (s AVSpeechSynthesizer) SetMixToTelephonyUplink(value bool) {
 // The system replicates speech audio to each audio session channel.
 //
 // See: https://developer.apple.com/documentation/AVFAudio/AVSpeechSynthesizer/outputChannels
-func (s AVSpeechSynthesizer) OutputChannels() []objectivec.IObject {
+func (s AVSpeechSynthesizer) OutputChannels() []objc.ID {
 	rv := objc.Send[[]objc.ID](s.ID, objc.Sel("outputChannels"))
-	return objc.ConvertSlice(rv, func(id objc.ID) objectivec.IObject {
-		return objectivec.Object{ID: id}
-	})
+	return rv
 }
-func (s AVSpeechSynthesizer) SetOutputChannels(value []objectivec.IObject) {
-	objc.Send[struct{}](s.ID, objc.Sel("setOutputChannels:"), objectivec.IObjectSliceToNSArray(value))
+func (s AVSpeechSynthesizer) SetOutputChannels(value []objc.ID) {
+	objc.Send[struct{}](s.ID, objc.Sel("setOutputChannels:"), value)
 }

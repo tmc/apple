@@ -119,11 +119,25 @@ func NewAVSpeechSynthesisProviderRequest() AVSpeechSynthesisProviderRequest {
 	return rv
 }
 
+// Deprecated: Use [NewAVSpeechSynthesisProviderRequest] instead.
+//
+//go:fix inline
+func NewSpeechSynthesisProviderRequest() AVSpeechSynthesisProviderRequest {
+	return NewAVSpeechSynthesisProviderRequest()
+}
+
 // See: https://developer.apple.com/documentation/AVFAudio/AVSpeechSynthesisProviderRequest/init(coder:)
-func NewSpeechSynthesisProviderRequestWithCoder(coder foundation.INSCoder) AVSpeechSynthesisProviderRequest {
+func NewAVSpeechSynthesisProviderRequestWithCoder(coder foundation.INSCoder) AVSpeechSynthesisProviderRequest {
 	instance := getAVSpeechSynthesisProviderRequestClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return AVSpeechSynthesisProviderRequestFromID(rv)
+}
+
+// Deprecated: Use [NewAVSpeechSynthesisProviderRequestWithCoder] instead.
+//
+//go:fix inline
+func NewSpeechSynthesisProviderRequestWithCoder(coder foundation.INSCoder) AVSpeechSynthesisProviderRequest {
+	return NewAVSpeechSynthesisProviderRequestWithCoder(coder)
 }
 
 // Creates a request with a voice and a description.
@@ -133,10 +147,17 @@ func NewSpeechSynthesisProviderRequestWithCoder(coder foundation.INSCoder) AVSpe
 // voice: The voice to use in the speech request.
 //
 // See: https://developer.apple.com/documentation/AVFAudio/AVSpeechSynthesisProviderRequest/init(ssmlRepresentation:voice:)
-func NewSpeechSynthesisProviderRequestWithSSMLRepresentationVoice(text string, voice IAVSpeechSynthesisProviderVoice) AVSpeechSynthesisProviderRequest {
+func NewAVSpeechSynthesisProviderRequestWithSSMLRepresentationVoice(text string, voice IAVSpeechSynthesisProviderVoice) AVSpeechSynthesisProviderRequest {
 	instance := getAVSpeechSynthesisProviderRequestClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithSSMLRepresentation:voice:"), objc.String(text), voice)
 	return AVSpeechSynthesisProviderRequestFromID(rv)
+}
+
+// Deprecated: Use [NewAVSpeechSynthesisProviderRequestWithSSMLRepresentationVoice] instead.
+//
+//go:fix inline
+func NewSpeechSynthesisProviderRequestWithSSMLRepresentationVoice(text string, voice IAVSpeechSynthesisProviderVoice) AVSpeechSynthesisProviderRequest {
+	return NewAVSpeechSynthesisProviderRequestWithSSMLRepresentationVoice(text, voice)
 }
 
 // Creates a request with a voice and a description.

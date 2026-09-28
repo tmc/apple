@@ -161,6 +161,13 @@ func NewNSSharingServicePicker() NSSharingServicePicker {
 	return rv
 }
 
+// Deprecated: Use [NewNSSharingServicePicker] instead.
+//
+//go:fix inline
+func NewSharingServicePicker() NSSharingServicePicker {
+	return NewNSSharingServicePicker()
+}
+
 // Creates a new sharing service picker for the selected items.
 //
 // items: The items to be shared. The items in the array must conform to the
@@ -187,10 +194,17 @@ func NewNSSharingServicePicker() NSSharingServicePicker {
 // [NSURL]: https://developer.apple.com/documentation/Foundation/NSURL
 //
 // [NSURL]: https://developer.apple.com/documentation/Foundation/NSURL
-func NewSharingServicePickerWithItems(items foundation.INSArray) NSSharingServicePicker {
+func NewNSSharingServicePickerWithItems(items foundation.INSArray) NSSharingServicePicker {
 	instance := getNSSharingServicePickerClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithItems:"), items)
 	return NSSharingServicePickerFromID(rv)
+}
+
+// Deprecated: Use [NewNSSharingServicePickerWithItems] instead.
+//
+//go:fix inline
+func NewSharingServicePickerWithItems(items foundation.INSArray) NSSharingServicePicker {
+	return NewNSSharingServicePickerWithItems(items)
 }
 
 // Creates a new sharing service picker for the selected items.

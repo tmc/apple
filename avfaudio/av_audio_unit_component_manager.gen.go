@@ -143,6 +143,13 @@ func NewAVAudioUnitComponentManager() AVAudioUnitComponentManager {
 	return rv
 }
 
+// Deprecated: Use [NewAVAudioUnitComponentManager] instead.
+//
+//go:fix inline
+func NewAudioUnitComponentManager() AVAudioUnitComponentManager {
+	return NewAVAudioUnitComponentManager()
+}
+
 // Gets an array of audio component objects that match the description.
 //
 // # Return Value

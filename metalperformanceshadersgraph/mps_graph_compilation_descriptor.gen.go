@@ -156,6 +156,13 @@ func NewMPSGraphCompilationDescriptor() MPSGraphCompilationDescriptor {
 	return rv
 }
 
+// Deprecated: Use [NewMPSGraphCompilationDescriptor] instead.
+//
+//go:fix inline
+func NewGraphCompilationDescriptor() MPSGraphCompilationDescriptor {
+	return NewMPSGraphCompilationDescriptor()
+}
+
 // Turns off type inference and relies on type inference during runtime.
 //
 // See: https://developer.apple.com/documentation/MetalPerformanceShadersGraph/MPSGraphCompilationDescriptor/disableTypeInference()

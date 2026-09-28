@@ -144,6 +144,13 @@ func NewAVAudioMixerNode() AVAudioMixerNode {
 	return rv
 }
 
+// Deprecated: Use [NewAVAudioMixerNode] instead.
+//
+//go:fix inline
+func NewAudioMixerNode() AVAudioMixerNode {
+	return NewAVAudioMixerNode()
+}
+
 // Gets the audio mixing destination object that corresponds to the specified
 // mixer node and input bus.
 //

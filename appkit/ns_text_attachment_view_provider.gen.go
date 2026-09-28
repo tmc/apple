@@ -172,6 +172,13 @@ func NewNSTextAttachmentViewProvider() NSTextAttachmentViewProvider {
 	return rv
 }
 
+// Deprecated: Use [NewNSTextAttachmentViewProvider] instead.
+//
+//go:fix inline
+func NewTextAttachmentViewProvider() NSTextAttachmentViewProvider {
+	return NewNSTextAttachmentViewProvider()
+}
+
 // Creates a new text attachment view whose content starts at the location you
 // provide.
 //
@@ -184,10 +191,17 @@ func NewNSTextAttachmentViewProvider() NSTextAttachmentViewProvider {
 // location: The [NSTextLocation] that identifies the start of the text.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextAttachmentViewProvider/init(textAttachment:parentView:textLayoutManager:location:)
-func NewTextAttachmentViewProviderWithTextAttachmentParentViewTextLayoutManagerLocation(textAttachment INSTextAttachment, parentView INSView, textLayoutManager INSTextLayoutManager, location NSTextLocation) NSTextAttachmentViewProvider {
+func NewNSTextAttachmentViewProviderWithTextAttachmentParentViewTextLayoutManagerLocation(textAttachment INSTextAttachment, parentView INSView, textLayoutManager INSTextLayoutManager, location NSTextLocation) NSTextAttachmentViewProvider {
 	instance := getNSTextAttachmentViewProviderClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithTextAttachment:parentView:textLayoutManager:location:"), textAttachment, parentView, textLayoutManager, location)
 	return NSTextAttachmentViewProviderFromID(rv)
+}
+
+// Deprecated: Use [NewNSTextAttachmentViewProviderWithTextAttachmentParentViewTextLayoutManagerLocation] instead.
+//
+//go:fix inline
+func NewTextAttachmentViewProviderWithTextAttachmentParentViewTextLayoutManagerLocation(textAttachment INSTextAttachment, parentView INSView, textLayoutManager INSTextLayoutManager, location NSTextLocation) NSTextAttachmentViewProvider {
+	return NewNSTextAttachmentViewProviderWithTextAttachmentParentViewTextLayoutManagerLocation(textAttachment, parentView, textLayoutManager, location)
 }
 
 // Creates a new text attachment view whose content starts at the location you

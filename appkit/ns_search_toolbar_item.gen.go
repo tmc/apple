@@ -140,6 +140,13 @@ func NewNSSearchToolbarItem() NSSearchToolbarItem {
 	return rv
 }
 
+// Deprecated: Use [NewNSSearchToolbarItem] instead.
+//
+//go:fix inline
+func NewSearchToolbarItem() NSSearchToolbarItem {
+	return NewNSSearchToolbarItem()
+}
+
 // Creates a toolbar item with the specified identifier.
 //
 // itemIdentifier: The identifier for the toolbar item. You use this value to identify the
@@ -151,10 +158,17 @@ func NewNSSearchToolbarItem() NSSearchToolbarItem {
 // A new toolbar item.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSToolbarItem/init(itemIdentifier:)
-func NewSearchToolbarItemWithItemIdentifier(itemIdentifier NSToolbarItemIdentifier) NSSearchToolbarItem {
+func NewNSSearchToolbarItemWithItemIdentifier(itemIdentifier NSToolbarItemIdentifier) NSSearchToolbarItem {
 	instance := getNSSearchToolbarItemClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithItemIdentifier:"), objc.String(string(itemIdentifier)))
 	return NSSearchToolbarItemFromID(rv)
+}
+
+// Deprecated: Use [NewNSSearchToolbarItemWithItemIdentifier] instead.
+//
+//go:fix inline
+func NewSearchToolbarItemWithItemIdentifier(itemIdentifier NSToolbarItemIdentifier) NSSearchToolbarItem {
+	return NewNSSearchToolbarItemWithItemIdentifier(itemIdentifier)
 }
 
 // Starts a search interaction and moves the keyboard focus to the search

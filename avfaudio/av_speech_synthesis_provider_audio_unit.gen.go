@@ -158,6 +158,13 @@ func NewAVSpeechSynthesisProviderAudioUnit() AVSpeechSynthesisProviderAudioUnit 
 	return rv
 }
 
+// Deprecated: Use [NewAVSpeechSynthesisProviderAudioUnit] instead.
+//
+//go:fix inline
+func NewSpeechSynthesisProviderAudioUnit() AVSpeechSynthesisProviderAudioUnit {
+	return NewAVSpeechSynthesisProviderAudioUnit()
+}
+
 // Sets the text to synthesize and the voice to use.
 //
 // speechRequest: A speech request to synthesize.

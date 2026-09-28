@@ -4,6 +4,7 @@ package appkit
 
 import (
 	"github.com/tmc/apple/corefoundation"
+	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -18,6 +19,11 @@ type NSDraggingSource interface {
 	//
 	// See: https://developer.apple.com/documentation/AppKit/NSDraggingSource/draggingSession(_:sourceOperationMaskFor:)
 	DraggingSessionSourceOperationMaskForDraggingContext(session INSDraggingSession, context NSDraggingContext) NSDragOperation
+
+	// Returns the names of the files that the receiver promises to create at a specified location.
+	//
+	// See: https://developer.apple.com/documentation/ObjectiveC/NSObject-swift.class/namesOfPromisedFilesDropped(atDestination:)
+	NamesOfPromisedFilesDroppedAtDestination(dropDestination foundation.NSURL) []string
 }
 
 // NSDraggingSourceObject wraps an existing Objective-C object that conforms to the NSDraggingSource protocol.
@@ -59,6 +65,31 @@ func NSDraggingSourceObjectFromID(id objc.ID) NSDraggingSourceObject {
 func (o NSDraggingSourceObject) DraggingSessionSourceOperationMaskForDraggingContext(session INSDraggingSession, context NSDraggingContext) NSDragOperation {
 	rv := objc.Send[NSDragOperation](o.ID, objc.Sel("draggingSession:sourceOperationMaskForDraggingContext:"), session, context)
 	return rv
+}
+
+// Returns the names of the files that the receiver promises to create at a
+// specified location.
+//
+// dropDestination: A URL object that identifies the location at which the promised files will
+// be created.
+//
+// # Return Value
+//
+// An array of the names of files (not full paths) that the receiver promises
+// to create at `dropDestination`.
+//
+// # Discussion
+//
+// This method is invoked when the drop has been accepted by the destination
+// and the destination, in the case of another Cocoa application, invokes the
+// NSDraggingInfo method [NamesOfPromisedFilesDroppedAtDestination]. For long
+// operations, you can cache `dropDestination` and defer the creation of the
+// files until the “ method to avoid blocking the destination application.
+//
+// See: https://developer.apple.com/documentation/ObjectiveC/NSObject-swift.class/namesOfPromisedFilesDropped(atDestination:)
+func (o NSDraggingSourceObject) NamesOfPromisedFilesDroppedAtDestination(dropDestination foundation.NSURL) []string {
+	rv := objc.Send[[]objc.ID](o.ID, objc.Sel("namesOfPromisedFilesDroppedAtDestination:"), dropDestination)
+	return objc.ConvertSliceToStrings(rv)
 }
 
 // Invoked when the drag will begin.

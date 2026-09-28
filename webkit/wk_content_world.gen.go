@@ -131,6 +131,13 @@ func NewWKContentWorld() WKContentWorld {
 	return rv
 }
 
+// Deprecated: Use [NewWKContentWorld] instead.
+//
+//go:fix inline
+func NewContentWorld() WKContentWorld {
+	return NewWKContentWorld()
+}
+
 // Returns the custom content world with the specified name.
 //
 // name: The name of the content world you want. If no content world with that name

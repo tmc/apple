@@ -153,15 +153,29 @@ func NewNSTextElement() NSTextElement {
 	return rv
 }
 
+// Deprecated: Use [NewNSTextElement] instead.
+//
+//go:fix inline
+func NewTextElement() NSTextElement {
+	return NewNSTextElement()
+}
+
 // Creates a new text element with the content manager you provide.
 //
 // textContentManager: The [NSTextContentManager] to apply to this text element.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextElement/init(textContentManager:)
-func NewTextElementWithTextContentManager(textContentManager INSTextContentManager) NSTextElement {
+func NewNSTextElementWithTextContentManager(textContentManager INSTextContentManager) NSTextElement {
 	instance := getNSTextElementClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithTextContentManager:"), textContentManager)
 	return NSTextElementFromID(rv)
+}
+
+// Deprecated: Use [NewNSTextElementWithTextContentManager] instead.
+//
+//go:fix inline
+func NewTextElementWithTextContentManager(textContentManager INSTextContentManager) NSTextElement {
+	return NewNSTextElementWithTextContentManager(textContentManager)
 }
 
 // Creates a new text element with the content manager you provide.

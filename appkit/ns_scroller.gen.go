@@ -62,6 +62,11 @@ func (nc NSScrollerClass) Alloc() NSScroller {
 // relative position of the visible portion of a view and lets the user choose
 // which portion to view.
 //
+// # Laying out a Scroller
+//
+//   - [NSScroller.ArrowsPosition]: The location of the scroll buttons within the scroller, as described in [NSScroller.ArrowPosition](<https://developer.apple.com/documentation/AppKit/NSScroller/ArrowPosition>).
+//   - [NSScroller.SetArrowsPosition]
+//
 // # Setting the Knob Position
 //
 //   - [NSScroller.KnobProportion]: The proportion of the knob slot that the knob should fill.
@@ -83,6 +88,11 @@ func (nc NSScrollerClass) Alloc() NSScroller {
 //
 //   - [NSScroller.HitPart]: A part code indicating the manner in which the scrolling should be performed.
 //   - [NSScroller.TrackKnob]: Tracks the knob and sends action messages to the receiver’s target.
+//
+// # Setting Control Tint
+//
+//   - [NSScroller.ControlTint]: The scroller’s control tint.
+//   - [NSScroller.SetControlTint]
 //
 // # Managing Presentation Style
 //
@@ -111,6 +121,11 @@ func NSScrollerFromID(id objc.ID) NSScroller {
 
 // An interface definition for the [NSScroller] class.
 //
+// # Laying out a Scroller
+//
+//   - [INSScroller.ArrowsPosition]: The location of the scroll buttons within the scroller, as described in [NSScroller.ArrowPosition](<https://developer.apple.com/documentation/AppKit/NSScroller/ArrowPosition>).
+//   - [INSScroller.SetArrowsPosition]
+//
 // # Setting the Knob Position
 //
 //   - [INSScroller.KnobProportion]: The proportion of the knob slot that the knob should fill.
@@ -133,6 +148,11 @@ func NSScrollerFromID(id objc.ID) NSScroller {
 //   - [INSScroller.HitPart]: A part code indicating the manner in which the scrolling should be performed.
 //   - [INSScroller.TrackKnob]: Tracks the knob and sends action messages to the receiver’s target.
 //
+// # Setting Control Tint
+//
+//   - [INSScroller.ControlTint]: The scroller’s control tint.
+//   - [INSScroller.SetControlTint]
+//
 // # Managing Presentation Style
 //
 //   - [INSScroller.ScrollerStyle]: The scroller style for this scroller.
@@ -143,6 +163,12 @@ func NSScrollerFromID(id objc.ID) NSScroller {
 // See: https://developer.apple.com/documentation/AppKit/NSScroller
 type INSScroller interface {
 	INSControl
+
+	// Topic: Laying out a Scroller
+
+	// The location of the scroll buttons within the scroller, as described in [NSScroller.ArrowPosition](<https://developer.apple.com/documentation/AppKit/NSScroller/ArrowPosition>).
+	ArrowsPosition() NSScrollArrowPosition
+	SetArrowsPosition(value NSScrollArrowPosition)
 
 	// Topic: Setting the Knob Position
 
@@ -175,6 +201,12 @@ type INSScroller interface {
 	// Tracks the knob and sends action messages to the receiver’s target.
 	TrackKnob(event INSEvent)
 
+	// Topic: Setting Control Tint
+
+	// The scroller’s control tint.
+	ControlTint() NSControlTint
+	SetControlTint(value NSControlTint)
+
 	// Topic: Managing Presentation Style
 
 	// The scroller style for this scroller.
@@ -204,13 +236,27 @@ func NewNSScroller() NSScroller {
 	return rv
 }
 
+// Deprecated: Use [NewNSScroller] instead.
+//
+//go:fix inline
+func NewScroller() NSScroller {
+	return NewNSScroller()
+}
+
 // Initializes a control with data in an unarchiver.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSControl/init(coder:)
-func NewScrollerWithCoder(coder foundation.INSCoder) NSScroller {
+func NewNSScrollerWithCoder(coder foundation.INSCoder) NSScroller {
 	instance := getNSScrollerClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSScrollerFromID(rv)
+}
+
+// Deprecated: Use [NewNSScrollerWithCoder] instead.
+//
+//go:fix inline
+func NewScrollerWithCoder(coder foundation.INSCoder) NSScroller {
+	return NewNSScrollerWithCoder(coder)
 }
 
 // Initializes a control with the specified frame rectangle.
@@ -233,10 +279,17 @@ func NewScrollerWithCoder(coder foundation.INSCoder) NSScroller {
 // initializer for [NSControl].
 //
 // See: https://developer.apple.com/documentation/AppKit/NSControl/init(frame:)
-func NewScrollerWithFrame(frameRect corefoundation.CGRect) NSScroller {
+func NewNSScrollerWithFrame(frameRect corefoundation.CGRect) NSScroller {
 	instance := getNSScrollerClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithFrame:"), frameRect)
 	return NSScrollerFromID(rv)
+}
+
+// Deprecated: Use [NewNSScrollerWithFrame] instead.
+//
+//go:fix inline
+func NewScrollerWithFrame(frameRect corefoundation.CGRect) NSScroller {
+	return NewNSScrollerWithFrame(frameRect)
 }
 
 // Returns the rectangle occupied by `aPart`, which for this method is
@@ -369,6 +422,27 @@ func (_NSScrollerClass NSScrollerClass) ScrollerWidthForControlSizeScrollerStyle
 	return rv
 }
 
+// The location of the scroll buttons within the scroller, as described in
+// [NSScroller.ArrowPosition].
+//
+// # Discussion
+//
+// See [NSScroller.ArrowPosition] for a list of possible values for
+// `location`.
+//
+// See: https://developer.apple.com/documentation/AppKit/NSScroller/arrowsPosition
+//
+// [NSScroller.ArrowPosition]: https://developer.apple.com/documentation/AppKit/NSScroller/ArrowPosition
+//
+// [NSScroller.ArrowPosition]: https://developer.apple.com/documentation/AppKit/NSScroller/ArrowPosition
+func (s NSScroller) ArrowsPosition() NSScrollArrowPosition {
+	rv := objc.Send[NSScrollArrowPosition](s.ID, objc.Sel("arrowsPosition"))
+	return NSScrollArrowPosition(rv)
+}
+func (s NSScroller) SetArrowsPosition(value NSScrollArrowPosition) {
+	objc.Send[struct{}](s.ID, objc.Sel("setArrowsPosition:"), value)
+}
+
 // A value that indicates which parts of the receiver are displayed and
 // usable.
 //
@@ -403,6 +477,23 @@ func (s NSScroller) UsableParts() NSUsableScrollerParts {
 func (s NSScroller) HitPart() NSScrollerPart {
 	rv := objc.Send[NSScrollerPart](s.ID, objc.Sel("hitPart"))
 	return NSScrollerPart(rv)
+}
+
+// The scroller’s control tint.
+//
+// # Discussion
+//
+// The valid values for `controlTint` are described in [NSControlTint].
+//
+// See: https://developer.apple.com/documentation/AppKit/NSScroller/controlTint
+//
+// [NSControlTint]: https://developer.apple.com/documentation/AppKit/NSControlTint
+func (s NSScroller) ControlTint() NSControlTint {
+	rv := objc.Send[NSControlTint](s.ID, objc.Sel("controlTint"))
+	return NSControlTint(rv)
+}
+func (s NSScroller) SetControlTint(value NSControlTint) {
+	objc.Send[struct{}](s.ID, objc.Sel("setControlTint:"), value)
 }
 
 // The scroller style for this scroller.

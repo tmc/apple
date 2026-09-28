@@ -121,6 +121,13 @@ func NewAVAudioUnitReverb() AVAudioUnitReverb {
 	return rv
 }
 
+// Deprecated: Use [NewAVAudioUnitReverb] instead.
+//
+//go:fix inline
+func NewAudioUnitReverb() AVAudioUnitReverb {
+	return NewAVAudioUnitReverb()
+}
+
 // Creates an audio unit effect object with the specified description.
 //
 // audioComponentDescription: The description of the audio unit to create.
@@ -135,10 +142,17 @@ func NewAVAudioUnitReverb() AVAudioUnitReverb {
 // A new [AVAudioUnitEffect] instance.
 //
 // See: https://developer.apple.com/documentation/AVFAudio/AVAudioUnitEffect/init(audioComponentDescription:)
-func NewAudioUnitReverbWithAudioComponentDescription(audioComponentDescription audiotoolbox.AudioComponentDescription) AVAudioUnitReverb {
+func NewAVAudioUnitReverbWithAudioComponentDescription(audioComponentDescription audiotoolbox.AudioComponentDescription) AVAudioUnitReverb {
 	instance := getAVAudioUnitReverbClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithAudioComponentDescription:"), audioComponentDescription)
 	return AVAudioUnitReverbFromID(rv)
+}
+
+// Deprecated: Use [NewAVAudioUnitReverbWithAudioComponentDescription] instead.
+//
+//go:fix inline
+func NewAudioUnitReverbWithAudioComponentDescription(audioComponentDescription audiotoolbox.AudioComponentDescription) AVAudioUnitReverb {
+	return NewAVAudioUnitReverbWithAudioComponentDescription(audioComponentDescription)
 }
 
 // Configures the audio unit as a reverb preset.

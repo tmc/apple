@@ -129,6 +129,13 @@ func NewAVAudioConnectionPoint() AVAudioConnectionPoint {
 	return rv
 }
 
+// Deprecated: Use [NewAVAudioConnectionPoint] instead.
+//
+//go:fix inline
+func NewAudioConnectionPoint() AVAudioConnectionPoint {
+	return NewAVAudioConnectionPoint()
+}
+
 // Creates a connection point object.
 //
 // node: The source or destination node.
@@ -140,10 +147,17 @@ func NewAVAudioConnectionPoint() AVAudioConnectionPoint {
 // If the node is `nil`, this method fails and returns `nil`.
 //
 // See: https://developer.apple.com/documentation/AVFAudio/AVAudioConnectionPoint/init(node:bus:)
-func NewAudioConnectionPointWithNodeBus(node IAVAudioNode, bus AVAudioNodeBus) AVAudioConnectionPoint {
+func NewAVAudioConnectionPointWithNodeBus(node IAVAudioNode, bus AVAudioNodeBus) AVAudioConnectionPoint {
 	instance := getAVAudioConnectionPointClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithNode:bus:"), node, bus)
 	return AVAudioConnectionPointFromID(rv)
+}
+
+// Deprecated: Use [NewAVAudioConnectionPointWithNodeBus] instead.
+//
+//go:fix inline
+func NewAudioConnectionPointWithNodeBus(node IAVAudioNode, bus AVAudioNodeBus) AVAudioConnectionPoint {
+	return NewAVAudioConnectionPointWithNodeBus(node, bus)
 }
 
 // Creates a connection point object.

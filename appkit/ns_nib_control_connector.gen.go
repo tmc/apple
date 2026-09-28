@@ -83,3 +83,10 @@ func NewNSNibControlConnector() NSNibControlConnector {
 	rv := objc.Send[NSNibControlConnector](objc.ID(class.class), objc.Sel("new"))
 	return rv
 }
+
+// Deprecated: Use [NewNSNibControlConnector] instead.
+//
+//go:fix inline
+func NewNibControlConnector() NSNibControlConnector {
+	return NewNSNibControlConnector()
+}

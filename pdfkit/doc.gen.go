@@ -61,7 +61,6 @@ import (
 // shared cache as bundles.
 var frameworkPaths = []string{
 	"/System/Library/Frameworks/PDFKit.framework/PDFKit",
-	"/usr/lib/libPDFKit.dylib",
 }
 
 // frameworkHandle is the handle to the loaded framework.

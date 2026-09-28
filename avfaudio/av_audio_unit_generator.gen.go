@@ -145,6 +145,13 @@ func NewAVAudioUnitGenerator() AVAudioUnitGenerator {
 	return rv
 }
 
+// Deprecated: Use [NewAVAudioUnitGenerator] instead.
+//
+//go:fix inline
+func NewAudioUnitGenerator() AVAudioUnitGenerator {
+	return NewAVAudioUnitGenerator()
+}
+
 // Creates a generator audio unit with the specified description.
 //
 // audioComponentDescription: The audio component description.
@@ -162,10 +169,17 @@ func NewAVAudioUnitGenerator() AVAudioUnitGenerator {
 //
 // [AudioComponentDescription]: https://developer.apple.com/documentation/AudioToolbox/AudioComponentDescription
 // [kAudioUnitType_RemoteGenerator]: https://developer.apple.com/documentation/AudioToolbox/kAudioUnitType_RemoteGenerator
-func NewAudioUnitGeneratorWithAudioComponentDescription(audioComponentDescription audiotoolbox.AudioComponentDescription) AVAudioUnitGenerator {
+func NewAVAudioUnitGeneratorWithAudioComponentDescription(audioComponentDescription audiotoolbox.AudioComponentDescription) AVAudioUnitGenerator {
 	instance := getAVAudioUnitGeneratorClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithAudioComponentDescription:"), audioComponentDescription)
 	return AVAudioUnitGeneratorFromID(rv)
+}
+
+// Deprecated: Use [NewAVAudioUnitGeneratorWithAudioComponentDescription] instead.
+//
+//go:fix inline
+func NewAudioUnitGeneratorWithAudioComponentDescription(audioComponentDescription audiotoolbox.AudioComponentDescription) AVAudioUnitGenerator {
+	return NewAVAudioUnitGeneratorWithAudioComponentDescription(audioComponentDescription)
 }
 
 // Creates a generator audio unit with the specified description.

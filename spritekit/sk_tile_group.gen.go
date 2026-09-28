@@ -147,6 +147,13 @@ func NewSKTileGroup() SKTileGroup {
 	return rv
 }
 
+// Deprecated: Use [NewSKTileGroup] instead.
+//
+//go:fix inline
+func NewTileGroup() SKTileGroup {
+	return NewSKTileGroup()
+}
+
 // Creates and initializes a tile group with the specified tile group rules.
 //
 // rules: The tile group rules to determine tile placement.
@@ -156,10 +163,17 @@ func NewSKTileGroup() SKTileGroup {
 // A new tile group.
 //
 // See: https://developer.apple.com/documentation/SpriteKit/SKTileGroup/init(rules:)
-func NewTileGroupWithRules(rules []SKTileGroupRule) SKTileGroup {
+func NewSKTileGroupWithRules(rules []SKTileGroupRule) SKTileGroup {
 	instance := getSKTileGroupClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithRules:"), objectivec.IObjectSliceToNSArray(rules))
 	return SKTileGroupFromID(rv)
+}
+
+// Deprecated: Use [NewSKTileGroupWithRules] instead.
+//
+//go:fix inline
+func NewTileGroupWithRules(rules []SKTileGroupRule) SKTileGroup {
+	return NewSKTileGroupWithRules(rules)
 }
 
 // Creates and initializes a simple tile group with a single tile definition.
@@ -171,10 +185,17 @@ func NewTileGroupWithRules(rules []SKTileGroupRule) SKTileGroup {
 // A new tile group.
 //
 // See: https://developer.apple.com/documentation/SpriteKit/SKTileGroup/init(tileDefinition:)
-func NewTileGroupWithTileDefinition(tileDefinition ISKTileDefinition) SKTileGroup {
+func NewSKTileGroupWithTileDefinition(tileDefinition ISKTileDefinition) SKTileGroup {
 	instance := getSKTileGroupClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithTileDefinition:"), tileDefinition)
 	return SKTileGroupFromID(rv)
+}
+
+// Deprecated: Use [NewSKTileGroupWithTileDefinition] instead.
+//
+//go:fix inline
+func NewTileGroupWithTileDefinition(tileDefinition ISKTileDefinition) SKTileGroup {
+	return NewSKTileGroupWithTileDefinition(tileDefinition)
 }
 
 // Creates and initializes a simple tile group with a single tile definition.

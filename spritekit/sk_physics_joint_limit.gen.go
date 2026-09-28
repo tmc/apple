@@ -103,6 +103,13 @@ func NewSKPhysicsJointLimit() SKPhysicsJointLimit {
 	return rv
 }
 
+// Deprecated: Use [NewSKPhysicsJointLimit] instead.
+//
+//go:fix inline
+func NewPhysicsJointLimit() SKPhysicsJointLimit {
+	return NewSKPhysicsJointLimit()
+}
+
 // Creates a new limit joint.
 //
 // bodyA: The first body to connect. The body must be connected to a node that is

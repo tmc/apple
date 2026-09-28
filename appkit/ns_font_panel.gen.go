@@ -158,6 +158,13 @@ func NewNSFontPanel() NSFontPanel {
 	return rv
 }
 
+// Deprecated: Use [NewNSFontPanel] instead.
+//
+//go:fix inline
+func NewFontPanel() NSFontPanel {
+	return NewNSFontPanel()
+}
+
 // Creates a titled window that contains the specified content view
 // controller.
 //
@@ -183,9 +190,16 @@ func NewNSFontPanel() NSFontPanel {
 // retained to keep the window instance alive.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSWindow/init(contentViewController:)
-func NewFontPanelWindowWithContentViewController(contentViewController INSViewController) NSFontPanel {
+func NewNSFontPanelWindowWithContentViewController(contentViewController INSViewController) NSFontPanel {
 	rv := objc.Send[objc.ID](objc.ID(getNSFontPanelClass().class), objc.Sel("windowWithContentViewController:"), contentViewController)
 	return NSFontPanelFromID(rv)
+}
+
+// Deprecated: Use [NewNSFontPanelWindowWithContentViewController] instead.
+//
+//go:fix inline
+func NewFontPanelWindowWithContentViewController(contentViewController INSViewController) NSFontPanel {
+	return NewNSFontPanelWindowWithContentViewController(contentViewController)
 }
 
 // Creates a new responder object with data in an unarchiver.
@@ -193,10 +207,17 @@ func NewFontPanelWindowWithContentViewController(contentViewController INSViewCo
 // coder: An unarchiver object.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSResponder/init(coder:)
-func NewFontPanelWithCoder(coder foundation.INSCoder) NSFontPanel {
+func NewNSFontPanelWithCoder(coder foundation.INSCoder) NSFontPanel {
 	instance := getNSFontPanelClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSFontPanelFromID(rv)
+}
+
+// Deprecated: Use [NewNSFontPanelWithCoder] instead.
+//
+//go:fix inline
+func NewFontPanelWithCoder(coder foundation.INSCoder) NSFontPanel {
+	return NewNSFontPanelWithCoder(coder)
 }
 
 // Initializes the window with the specified values.
@@ -241,10 +262,17 @@ func NewFontPanelWithCoder(coder foundation.INSCoder) NSFontPanel {
 //
 // [NSWindow.StyleMask]: https://developer.apple.com/documentation/AppKit/NSWindow/StyleMask-swift.struct
 // [NSWindow.BackingStoreType]: https://developer.apple.com/documentation/AppKit/NSWindow/BackingStoreType
-func NewFontPanelWithContentRectStyleMaskBackingDefer(contentRect corefoundation.CGRect, style NSWindowStyleMask, backingStoreType NSBackingStoreType, flag bool) NSFontPanel {
+func NewNSFontPanelWithContentRectStyleMaskBackingDefer(contentRect corefoundation.CGRect, style NSWindowStyleMask, backingStoreType NSBackingStoreType, flag bool) NSFontPanel {
 	instance := getNSFontPanelClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithContentRect:styleMask:backing:defer:"), contentRect, style, backingStoreType, flag)
 	return NSFontPanelFromID(rv)
+}
+
+// Deprecated: Use [NewNSFontPanelWithContentRectStyleMaskBackingDefer] instead.
+//
+//go:fix inline
+func NewFontPanelWithContentRectStyleMaskBackingDefer(contentRect corefoundation.CGRect, style NSWindowStyleMask, backingStoreType NSBackingStoreType, flag bool) NSFontPanel {
+	return NewNSFontPanelWithContentRectStyleMaskBackingDefer(contentRect, style, backingStoreType, flag)
 }
 
 // Initializes an allocated window with the specified values.
@@ -292,10 +320,17 @@ func NewFontPanelWithContentRectStyleMaskBackingDefer(contentRect corefoundation
 //
 // [NSWindow.StyleMask]: https://developer.apple.com/documentation/AppKit/NSWindow/StyleMask-swift.struct
 // [NSWindow.BackingStoreType]: https://developer.apple.com/documentation/AppKit/NSWindow/BackingStoreType
-func NewFontPanelWithContentRectStyleMaskBackingDeferScreen(contentRect corefoundation.CGRect, style NSWindowStyleMask, backingStoreType NSBackingStoreType, flag bool, screen INSScreen) NSFontPanel {
+func NewNSFontPanelWithContentRectStyleMaskBackingDeferScreen(contentRect corefoundation.CGRect, style NSWindowStyleMask, backingStoreType NSBackingStoreType, flag bool, screen INSScreen) NSFontPanel {
 	instance := getNSFontPanelClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithContentRect:styleMask:backing:defer:screen:"), contentRect, style, backingStoreType, flag, screen)
 	return NSFontPanelFromID(rv)
+}
+
+// Deprecated: Use [NewNSFontPanelWithContentRectStyleMaskBackingDeferScreen] instead.
+//
+//go:fix inline
+func NewFontPanelWithContentRectStyleMaskBackingDeferScreen(contentRect corefoundation.CGRect, style NSWindowStyleMask, backingStoreType NSBackingStoreType, flag bool, screen INSScreen) NSFontPanel {
+	return NewNSFontPanelWithContentRectStyleMaskBackingDeferScreen(contentRect, style, backingStoreType, flag, screen)
 }
 
 // Triggers a reload to the default state, so that the delegate is called.

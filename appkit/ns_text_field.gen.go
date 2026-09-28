@@ -427,6 +427,13 @@ func NewNSTextField() NSTextField {
 	return rv
 }
 
+// Deprecated: Use [NewNSTextField] instead.
+//
+//go:fix inline
+func NewTextField() NSTextField {
+	return NewNSTextField()
+}
+
 // Creates a text field for use as a static label that displays styled text,
 // doesn’t wrap, and doesn’t have selectable text.
 //
@@ -443,9 +450,16 @@ func NewNSTextField() NSTextField {
 // style attributes in the attributed string.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextField/init(labelWithAttributedString:)
-func NewTextFieldLabelWithAttributedString(attributedStringValue foundation.NSAttributedString) NSTextField {
+func NewNSTextFieldLabelWithAttributedString(attributedStringValue foundation.NSAttributedString) NSTextField {
 	rv := objc.Send[objc.ID](objc.ID(getNSTextFieldClass().class), objc.Sel("labelWithAttributedString:"), attributedStringValue)
 	return NSTextFieldFromID(rv)
+}
+
+// Deprecated: Use [NewNSTextFieldLabelWithAttributedString] instead.
+//
+//go:fix inline
+func NewTextFieldLabelWithAttributedString(attributedStringValue foundation.NSAttributedString) NSTextField {
+	return NewNSTextFieldLabelWithAttributedString(attributedStringValue)
 }
 
 // Initializes a text field for use as a static label that uses the system
@@ -458,18 +472,32 @@ func NewTextFieldLabelWithAttributedString(attributedStringValue foundation.NSAt
 // A text field that displays the specified string as a static label.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextField/init(labelWithString:)
-func NewTextFieldLabelWithString(stringValue string) NSTextField {
+func NewNSTextFieldLabelWithString(stringValue string) NSTextField {
 	rv := objc.Send[objc.ID](objc.ID(getNSTextFieldClass().class), objc.Sel("labelWithString:"), objc.String(stringValue))
 	return NSTextFieldFromID(rv)
+}
+
+// Deprecated: Use [NewNSTextFieldLabelWithString] instead.
+//
+//go:fix inline
+func NewTextFieldLabelWithString(stringValue string) NSTextField {
+	return NewNSTextFieldLabelWithString(stringValue)
 }
 
 // Initializes a control with data in an unarchiver.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSControl/init(coder:)
-func NewTextFieldWithCoder(coder foundation.INSCoder) NSTextField {
+func NewNSTextFieldWithCoder(coder foundation.INSCoder) NSTextField {
 	instance := getNSTextFieldClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSTextFieldFromID(rv)
+}
+
+// Deprecated: Use [NewNSTextFieldWithCoder] instead.
+//
+//go:fix inline
+func NewTextFieldWithCoder(coder foundation.INSCoder) NSTextField {
+	return NewNSTextFieldWithCoder(coder)
 }
 
 // Initializes a control with the specified frame rectangle.
@@ -492,10 +520,17 @@ func NewTextFieldWithCoder(coder foundation.INSCoder) NSTextField {
 // initializer for [NSControl].
 //
 // See: https://developer.apple.com/documentation/AppKit/NSControl/init(frame:)
-func NewTextFieldWithFrame(frameRect corefoundation.CGRect) NSTextField {
+func NewNSTextFieldWithFrame(frameRect corefoundation.CGRect) NSTextField {
 	instance := getNSTextFieldClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithFrame:"), frameRect)
 	return NSTextFieldFromID(rv)
+}
+
+// Deprecated: Use [NewNSTextFieldWithFrame] instead.
+//
+//go:fix inline
+func NewTextFieldWithFrame(frameRect corefoundation.CGRect) NSTextField {
+	return NewNSTextFieldWithFrame(frameRect)
 }
 
 // Initializes a single-line editable text field for user input using the
@@ -508,9 +543,16 @@ func NewTextFieldWithFrame(frameRect corefoundation.CGRect) NSTextField {
 // A single-line editable text field that displays the specified string.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextField/init(string:)
-func NewTextFieldWithString(stringValue string) NSTextField {
+func NewNSTextFieldWithString(stringValue string) NSTextField {
 	rv := objc.Send[objc.ID](objc.ID(getNSTextFieldClass().class), objc.Sel("textFieldWithString:"), objc.String(stringValue))
 	return NSTextFieldFromID(rv)
+}
+
+// Deprecated: Use [NewNSTextFieldWithString] instead.
+//
+//go:fix inline
+func NewTextFieldWithString(stringValue string) NSTextField {
+	return NewNSTextFieldWithString(stringValue)
 }
 
 // Initializes a text field for use as a multiline static label with
@@ -523,9 +565,16 @@ func NewTextFieldWithString(stringValue string) NSTextField {
 // A multiline text field that displays the specified string.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextField/init(wrappingLabelWithString:)
-func NewTextFieldWrappingLabelWithString(stringValue string) NSTextField {
+func NewNSTextFieldWrappingLabelWithString(stringValue string) NSTextField {
 	rv := objc.Send[objc.ID](objc.ID(getNSTextFieldClass().class), objc.Sel("wrappingLabelWithString:"), objc.String(stringValue))
 	return NSTextFieldFromID(rv)
+}
+
+// Deprecated: Use [NewNSTextFieldWrappingLabelWithString] instead.
+//
+//go:fix inline
+func NewTextFieldWrappingLabelWithString(stringValue string) NSTextField {
+	return NewNSTextFieldWrappingLabelWithString(stringValue)
 }
 
 // Ends editing in the text field and, if it’s selectable, selects the

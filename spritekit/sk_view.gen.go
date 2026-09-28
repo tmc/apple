@@ -68,6 +68,10 @@ func (sc SKViewClass) Alloc() SKView {
 //   - [SKView.SetPreferredFramesPerSecond]
 //   - [SKView.Delegate]: A delegate that allows dynamic control of the view’s render rate.
 //   - [SKView.SetDelegate]
+//   - [SKView.FrameInterval]: The number of frames that must pass before the scene is called to update its contents.
+//   - [SKView.SetFrameInterval]
+//   - [SKView.PreferredFrameRate]
+//   - [SKView.SetPreferredFrameRate]
 //
 // # Configuring Performance Related Toggles
 //
@@ -141,6 +145,10 @@ func SKViewFromID(id objc.ID) SKView {
 //   - [ISKView.SetPreferredFramesPerSecond]
 //   - [ISKView.Delegate]: A delegate that allows dynamic control of the view’s render rate.
 //   - [ISKView.SetDelegate]
+//   - [ISKView.FrameInterval]: The number of frames that must pass before the scene is called to update its contents.
+//   - [ISKView.SetFrameInterval]
+//   - [ISKView.PreferredFrameRate]
+//   - [ISKView.SetPreferredFrameRate]
 //
 // # Configuring Performance Related Toggles
 //
@@ -207,6 +215,11 @@ type ISKView interface {
 	// A delegate that allows dynamic control of the view’s render rate.
 	Delegate() objectivec.Object
 	SetDelegate(value objectivec.Object)
+	// The number of frames that must pass before the scene is called to update its contents.
+	FrameInterval() int
+	SetFrameInterval(value int)
+	PreferredFrameRate() float32
+	SetPreferredFrameRate(value float32)
 
 	// Topic: Configuring Performance Related Toggles
 
@@ -281,6 +294,13 @@ func NewSKView() SKView {
 	class := getSKViewClass()
 	rv := objc.Send[SKView](objc.ID(class.class), objc.Sel("new"))
 	return rv
+}
+
+// Deprecated: Use [NewSKView] instead.
+//
+//go:fix inline
+func NewView() SKView {
+	return NewSKView()
 }
 
 // Presents a scene.
@@ -479,6 +499,44 @@ func (v SKView) Delegate() objectivec.Object {
 }
 func (v SKView) SetDelegate(value objectivec.Object) {
 	objc.Send[struct{}](v.ID, objc.Sel("setDelegate:"), value)
+}
+
+// The number of frames that must pass before the scene is called to update
+// its contents.
+//
+// # Discussion
+//
+// The default value is `1`, which results in your game being notified at the
+// refresh rate of the display. If the value is set to a value larger than
+// `1`, the display link notifies your game at a fraction of the native
+// refresh rate. For example, setting the interval to `2` causes the scene to
+// be called every other frame, providing half the frame rate.
+//
+// Behavior is undefined with a value less than `1`.
+//
+// This property is deprecated. Use [SKView.PreferredFramesPerSecond], or
+// [ViewShouldRenderAtTime] instead.
+//
+// See: https://developer.apple.com/documentation/SpriteKit/SKView/frameInterval
+func (v SKView) FrameInterval() int {
+	rv := objc.Send[int](v.ID, objc.Sel("frameInterval"))
+	return rv
+}
+func (v SKView) SetFrameInterval(value int) {
+	objc.Send[struct{}](v.ID, objc.Sel("setFrameInterval:"), value)
+}
+
+// # Discussion
+//
+// This function is deprecated. Use [SKView.PreferredFramesPerSecond] instead.
+//
+// See: https://developer.apple.com/documentation/SpriteKit/SKView/preferredFrameRate
+func (v SKView) PreferredFrameRate() float32 {
+	rv := objc.Send[float32](v.ID, objc.Sel("preferredFrameRate"))
+	return rv
+}
+func (v SKView) SetPreferredFrameRate(value float32) {
+	objc.Send[struct{}](v.ID, objc.Sel("setPreferredFrameRate:"), value)
 }
 
 // A Boolean value that indicates whether parent-child and sibling

@@ -238,6 +238,13 @@ func NewNSTextLayoutFragment() NSTextLayoutFragment {
 	return rv
 }
 
+// Deprecated: Use [NewNSTextLayoutFragment] instead.
+//
+//go:fix inline
+func NewTextLayoutFragment() NSTextLayoutFragment {
+	return NewNSTextLayoutFragment()
+}
+
 // Creates a new layout fragment with the coder you provide.
 //
 // coder: A coder that conforms to [NSCoder].
@@ -245,10 +252,17 @@ func NewNSTextLayoutFragment() NSTextLayoutFragment {
 // See: https://developer.apple.com/documentation/AppKit/NSTextLayoutFragment/init(coder:)
 //
 // [NSCoder]: https://developer.apple.com/documentation/Foundation/NSCoder
-func NewTextLayoutFragmentWithCoder(coder foundation.INSCoder) NSTextLayoutFragment {
+func NewNSTextLayoutFragmentWithCoder(coder foundation.INSCoder) NSTextLayoutFragment {
 	instance := getNSTextLayoutFragmentClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSTextLayoutFragmentFromID(rv)
+}
+
+// Deprecated: Use [NewNSTextLayoutFragmentWithCoder] instead.
+//
+//go:fix inline
+func NewTextLayoutFragmentWithCoder(coder foundation.INSCoder) NSTextLayoutFragment {
+	return NewNSTextLayoutFragmentWithCoder(coder)
 }
 
 // Create a new layout fragment using the provided text element and range.
@@ -259,10 +273,17 @@ func NewTextLayoutFragmentWithCoder(coder foundation.INSCoder) NSTextLayoutFragm
 // fragment.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextLayoutFragment/init(textElement:range:)
-func NewTextLayoutFragmentWithTextElementRange(textElement INSTextElement, rangeInElement INSTextRange) NSTextLayoutFragment {
+func NewNSTextLayoutFragmentWithTextElementRange(textElement INSTextElement, rangeInElement INSTextRange) NSTextLayoutFragment {
 	instance := getNSTextLayoutFragmentClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithTextElement:range:"), textElement, rangeInElement)
 	return NSTextLayoutFragmentFromID(rv)
+}
+
+// Deprecated: Use [NewNSTextLayoutFragmentWithTextElementRange] instead.
+//
+//go:fix inline
+func NewTextLayoutFragmentWithTextElementRange(textElement INSTextElement, rangeInElement INSTextRange) NSTextLayoutFragment {
+	return NewNSTextLayoutFragmentWithTextElementRange(textElement, rangeInElement)
 }
 
 // Creates a new layout fragment with the coder you provide.

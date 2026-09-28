@@ -95,6 +95,13 @@ func NewNSScrubberSelectionView() NSScrubberSelectionView {
 	return rv
 }
 
+// Deprecated: Use [NewNSScrubberSelectionView] instead.
+//
+//go:fix inline
+func NewScrubberSelectionView() NSScrubberSelectionView {
+	return NewNSScrubberSelectionView()
+}
+
 // Initializes a view using from data in the specified coder object.
 //
 // coder: The coder object that contains the view’s configuration details.
@@ -104,10 +111,17 @@ func NewNSScrubberSelectionView() NSScrubberSelectionView {
 // An initialized view or `nil` if AppKit couldn’t create the object.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSView/init(coder:)
-func NewScrubberSelectionViewWithCoder(coder foundation.INSCoder) NSScrubberSelectionView {
+func NewNSScrubberSelectionViewWithCoder(coder foundation.INSCoder) NSScrubberSelectionView {
 	instance := getNSScrubberSelectionViewClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSScrubberSelectionViewFromID(rv)
+}
+
+// Deprecated: Use [NewNSScrubberSelectionViewWithCoder] instead.
+//
+//go:fix inline
+func NewScrubberSelectionViewWithCoder(coder foundation.INSCoder) NSScrubberSelectionView {
+	return NewNSScrubberSelectionViewWithCoder(coder)
 }
 
 // Initializes and returns a newly allocated [NSView] object with a specified
@@ -126,8 +140,15 @@ func NewScrubberSelectionViewWithCoder(coder foundation.INSCoder) NSScrubberSele
 // [NSView] class.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSView/init(frame:)
-func NewScrubberSelectionViewWithFrame(frameRect corefoundation.CGRect) NSScrubberSelectionView {
+func NewNSScrubberSelectionViewWithFrame(frameRect corefoundation.CGRect) NSScrubberSelectionView {
 	instance := getNSScrubberSelectionViewClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithFrame:"), frameRect)
 	return NSScrubberSelectionViewFromID(rv)
+}
+
+// Deprecated: Use [NewNSScrubberSelectionViewWithFrame] instead.
+//
+//go:fix inline
+func NewScrubberSelectionViewWithFrame(frameRect corefoundation.CGRect) NSScrubberSelectionView {
+	return NewNSScrubberSelectionViewWithFrame(frameRect)
 }

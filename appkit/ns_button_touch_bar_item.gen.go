@@ -66,6 +66,10 @@ func (nc NSButtonTouchBarItemClass) Alloc() NSButtonTouchBarItem {
 //   - [NSButtonTouchBarItem.Action]
 //   - [NSButtonTouchBarItem.SetAction]
 //
+// # Configuring bar customization
+//
+//   - [NSButtonTouchBarItem.SetCustomizationLabel]: The localized string labeling this item during user customization. The default value is empty string.
+//
 // See: https://developer.apple.com/documentation/AppKit/NSButtonTouchBarItem
 type NSButtonTouchBarItem struct {
 	NSTouchBarItem
@@ -104,6 +108,10 @@ func NSButtonTouchBarItemFromID(id objc.ID) NSButtonTouchBarItem {
 //   - [INSButtonTouchBarItem.Action]
 //   - [INSButtonTouchBarItem.SetAction]
 //
+// # Configuring bar customization
+//
+//   - [INSButtonTouchBarItem.SetCustomizationLabel]: The localized string labeling this item during user customization. The default value is empty string.
+//
 // See: https://developer.apple.com/documentation/AppKit/NSButtonTouchBarItem
 type INSButtonTouchBarItem interface {
 	INSTouchBarItem
@@ -126,8 +134,13 @@ type INSButtonTouchBarItem interface {
 
 	Target() objectivec.IObject
 	SetTarget(value objectivec.IObject)
-	Action() objectivec.SEL
-	SetAction(value objectivec.SEL)
+	Action() objc.SEL
+	SetAction(value objc.SEL)
+
+	// Topic: Configuring bar customization
+
+	// The localized string labeling this item during user customization. The default value is empty string.
+	SetCustomizationLabel(value string)
 }
 
 // Init initializes the instance.
@@ -149,13 +162,27 @@ func NewNSButtonTouchBarItem() NSButtonTouchBarItem {
 	return rv
 }
 
+// Deprecated: Use [NewNSButtonTouchBarItem] instead.
+//
+//go:fix inline
+func NewButtonTouchBarItem() NSButtonTouchBarItem {
+	return NewNSButtonTouchBarItem()
+}
+
 // Initializes and returns a new item from a storyboard or nib file.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTouchBarItem/init(coder:)
-func NewButtonTouchBarItemWithCoder(coder foundation.INSCoder) NSButtonTouchBarItem {
+func NewNSButtonTouchBarItemWithCoder(coder foundation.INSCoder) NSButtonTouchBarItem {
 	instance := getNSButtonTouchBarItemClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSButtonTouchBarItemFromID(rv)
+}
+
+// Deprecated: Use [NewNSButtonTouchBarItemWithCoder] instead.
+//
+//go:fix inline
+func NewButtonTouchBarItemWithCoder(coder foundation.INSCoder) NSButtonTouchBarItem {
+	return NewNSButtonTouchBarItemWithCoder(coder)
 }
 
 // Creates a new item with the specified identifier.
@@ -166,28 +193,56 @@ func NewButtonTouchBarItemWithCoder(coder foundation.INSCoder) NSButtonTouchBarI
 // every item, except for space items.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTouchBarItem/init(identifier:)
-func NewButtonTouchBarItemWithIdentifier(identifier NSTouchBarItemIdentifier) NSButtonTouchBarItem {
+func NewNSButtonTouchBarItemWithIdentifier(identifier NSTouchBarItemIdentifier) NSButtonTouchBarItem {
 	instance := getNSButtonTouchBarItemClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithIdentifier:"), objc.String(string(identifier)))
 	return NSButtonTouchBarItemFromID(rv)
 }
 
+// Deprecated: Use [NewNSButtonTouchBarItemWithIdentifier] instead.
+//
+//go:fix inline
+func NewButtonTouchBarItemWithIdentifier(identifier NSTouchBarItemIdentifier) NSButtonTouchBarItem {
+	return NewNSButtonTouchBarItemWithIdentifier(identifier)
+}
+
 // See: https://developer.apple.com/documentation/AppKit/NSButtonTouchBarItem/init(identifier:image:target:action:)
-func NewButtonTouchBarItemWithIdentifierImageTargetAction(identifier NSTouchBarItemIdentifier, image INSImage, target objectivec.IObject, action objc.SEL) NSButtonTouchBarItem {
+func NewNSButtonTouchBarItemWithIdentifierImageTargetAction(identifier NSTouchBarItemIdentifier, image INSImage, target objectivec.IObject, action objc.SEL) NSButtonTouchBarItem {
 	rv := objc.Send[objc.ID](objc.ID(getNSButtonTouchBarItemClass().class), objc.Sel("buttonTouchBarItemWithIdentifier:image:target:action:"), objc.String(string(identifier)), image, target, action)
 	return NSButtonTouchBarItemFromID(rv)
 }
 
+// Deprecated: Use [NewNSButtonTouchBarItemWithIdentifierImageTargetAction] instead.
+//
+//go:fix inline
+func NewButtonTouchBarItemWithIdentifierImageTargetAction(identifier NSTouchBarItemIdentifier, image INSImage, target objectivec.IObject, action objc.SEL) NSButtonTouchBarItem {
+	return NewNSButtonTouchBarItemWithIdentifierImageTargetAction(identifier, image, target, action)
+}
+
 // See: https://developer.apple.com/documentation/AppKit/NSButtonTouchBarItem/init(identifier:title:image:target:action:)
-func NewButtonTouchBarItemWithIdentifierTitleImageTargetAction(identifier NSTouchBarItemIdentifier, title string, image INSImage, target objectivec.IObject, action objc.SEL) NSButtonTouchBarItem {
+func NewNSButtonTouchBarItemWithIdentifierTitleImageTargetAction(identifier NSTouchBarItemIdentifier, title string, image INSImage, target objectivec.IObject, action objc.SEL) NSButtonTouchBarItem {
 	rv := objc.Send[objc.ID](objc.ID(getNSButtonTouchBarItemClass().class), objc.Sel("buttonTouchBarItemWithIdentifier:title:image:target:action:"), objc.String(string(identifier)), objc.String(title), image, target, action)
 	return NSButtonTouchBarItemFromID(rv)
 }
 
+// Deprecated: Use [NewNSButtonTouchBarItemWithIdentifierTitleImageTargetAction] instead.
+//
+//go:fix inline
+func NewButtonTouchBarItemWithIdentifierTitleImageTargetAction(identifier NSTouchBarItemIdentifier, title string, image INSImage, target objectivec.IObject, action objc.SEL) NSButtonTouchBarItem {
+	return NewNSButtonTouchBarItemWithIdentifierTitleImageTargetAction(identifier, title, image, target, action)
+}
+
 // See: https://developer.apple.com/documentation/AppKit/NSButtonTouchBarItem/init(identifier:title:target:action:)
-func NewButtonTouchBarItemWithIdentifierTitleTargetAction(identifier NSTouchBarItemIdentifier, title string, target objectivec.IObject, action objc.SEL) NSButtonTouchBarItem {
+func NewNSButtonTouchBarItemWithIdentifierTitleTargetAction(identifier NSTouchBarItemIdentifier, title string, target objectivec.IObject, action objc.SEL) NSButtonTouchBarItem {
 	rv := objc.Send[objc.ID](objc.ID(getNSButtonTouchBarItemClass().class), objc.Sel("buttonTouchBarItemWithIdentifier:title:target:action:"), objc.String(string(identifier)), objc.String(title), target, action)
 	return NSButtonTouchBarItemFromID(rv)
+}
+
+// Deprecated: Use [NewNSButtonTouchBarItemWithIdentifierTitleTargetAction] instead.
+//
+//go:fix inline
+func NewButtonTouchBarItemWithIdentifierTitleTargetAction(identifier NSTouchBarItemIdentifier, title string, target objectivec.IObject, action objc.SEL) NSButtonTouchBarItem {
+	return NewNSButtonTouchBarItemWithIdentifierTitleTargetAction(identifier, title, target, action)
 }
 
 // See: https://developer.apple.com/documentation/AppKit/NSButtonTouchBarItem/title
@@ -236,10 +291,17 @@ func (b NSButtonTouchBarItem) SetTarget(value objectivec.IObject) {
 }
 
 // See: https://developer.apple.com/documentation/AppKit/NSButtonTouchBarItem/action
-func (b NSButtonTouchBarItem) Action() objectivec.SEL {
+func (b NSButtonTouchBarItem) Action() objc.SEL {
 	rv := objc.Send[objc.SEL](b.ID, objc.Sel("action"))
-	return objectivec.SEL(rv)
+	return rv
 }
-func (b NSButtonTouchBarItem) SetAction(value objectivec.SEL) {
+func (b NSButtonTouchBarItem) SetAction(value objc.SEL) {
 	objc.Send[struct{}](b.ID, objc.Sel("setAction:"), value)
+}
+
+// SetCustomizationLabel sets the customizationLabel property. The superclass provides its getter.
+//
+// See: https://developer.apple.com/documentation/AppKit/NSButtonTouchBarItem/customizationLabel
+func (b NSButtonTouchBarItem) SetCustomizationLabel(value string) {
+	objc.Send[struct{}](b.ID, objc.Sel("setCustomizationLabel:"), objc.String(value))
 }

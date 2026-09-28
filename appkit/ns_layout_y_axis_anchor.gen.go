@@ -129,11 +129,25 @@ func NewNSLayoutYAxisAnchor() NSLayoutYAxisAnchor {
 	return rv
 }
 
+// Deprecated: Use [NewNSLayoutYAxisAnchor] instead.
+//
+//go:fix inline
+func NewLayoutYAxisAnchor() NSLayoutYAxisAnchor {
+	return NewNSLayoutYAxisAnchor()
+}
+
 // See: https://developer.apple.com/documentation/AppKit/NSLayoutAnchor/init(coder:)
-func NewLayoutYAxisAnchorWithCoder(coder foundation.INSCoder) NSLayoutYAxisAnchor {
+func NewNSLayoutYAxisAnchorWithCoder(coder foundation.INSCoder) NSLayoutYAxisAnchor {
 	instance := getNSLayoutYAxisAnchorClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSLayoutYAxisAnchorFromID(rv)
+}
+
+// Deprecated: Use [NewNSLayoutYAxisAnchorWithCoder] instead.
+//
+//go:fix inline
+func NewLayoutYAxisAnchorWithCoder(coder foundation.INSCoder) NSLayoutYAxisAnchor {
+	return NewNSLayoutYAxisAnchorWithCoder(coder)
 }
 
 // Returns a constraint that defines the specific distance at which the

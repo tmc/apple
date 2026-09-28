@@ -160,6 +160,8 @@ func (nc NSStackViewClass) Alloc() NSStackView {
 //   - [NSStackView.SetSpacing]
 //   - [NSStackView.EdgeInsets]: The geometric padding, in points, inside the stack view, surrounding its views.
 //   - [NSStackView.SetEdgeInsets]
+//   - [NSStackView.HasEqualSpacing]: A Boolean value that indicates whether the spacing between adjacent views should be equal to each other.
+//   - [NSStackView.SetHasEqualSpacing]
 //   - [NSStackView.Distribution]: The spacing and sizing distribution of stacked views along the primary axis.
 //   - [NSStackView.SetDistribution]
 //
@@ -239,6 +241,8 @@ func NSStackViewFromID(id objc.ID) NSStackView {
 //   - [INSStackView.SetSpacing]
 //   - [INSStackView.EdgeInsets]: The geometric padding, in points, inside the stack view, surrounding its views.
 //   - [INSStackView.SetEdgeInsets]
+//   - [INSStackView.HasEqualSpacing]: A Boolean value that indicates whether the spacing between adjacent views should be equal to each other.
+//   - [INSStackView.SetHasEqualSpacing]
 //   - [INSStackView.Distribution]: The spacing and sizing distribution of stacked views along the primary axis.
 //   - [INSStackView.SetDistribution]
 //
@@ -315,6 +319,9 @@ type INSStackView interface {
 	// The geometric padding, in points, inside the stack view, surrounding its views.
 	EdgeInsets() foundation.NSEdgeInsets
 	SetEdgeInsets(value foundation.NSEdgeInsets)
+	// A Boolean value that indicates whether the spacing between adjacent views should be equal to each other.
+	HasEqualSpacing() bool
+	SetHasEqualSpacing(value bool)
 	// The spacing and sizing distribution of stacked views along the primary axis.
 	Distribution() NSStackViewDistribution
 	SetDistribution(value NSStackViewDistribution)
@@ -360,6 +367,13 @@ func NewNSStackView() NSStackView {
 	return rv
 }
 
+// Deprecated: Use [NewNSStackView] instead.
+//
+//go:fix inline
+func NewStackView() NSStackView {
+	return NewNSStackView()
+}
+
 // Initializes a view using from data in the specified coder object.
 //
 // coder: The coder object that contains the view’s configuration details.
@@ -369,10 +383,17 @@ func NewNSStackView() NSStackView {
 // An initialized view or `nil` if AppKit couldn’t create the object.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSView/init(coder:)
-func NewStackViewWithCoder(coder foundation.INSCoder) NSStackView {
+func NewNSStackViewWithCoder(coder foundation.INSCoder) NSStackView {
 	instance := getNSStackViewClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSStackViewFromID(rv)
+}
+
+// Deprecated: Use [NewNSStackViewWithCoder] instead.
+//
+//go:fix inline
+func NewStackViewWithCoder(coder foundation.INSCoder) NSStackView {
+	return NewNSStackViewWithCoder(coder)
 }
 
 // Initializes and returns a newly allocated [NSView] object with a specified
@@ -391,10 +412,17 @@ func NewStackViewWithCoder(coder foundation.INSCoder) NSStackView {
 // [NSView] class.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSView/init(frame:)
-func NewStackViewWithFrame(frameRect corefoundation.CGRect) NSStackView {
+func NewNSStackViewWithFrame(frameRect corefoundation.CGRect) NSStackView {
 	instance := getNSStackViewClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithFrame:"), frameRect)
 	return NSStackViewFromID(rv)
+}
+
+// Deprecated: Use [NewNSStackViewWithFrame] instead.
+//
+//go:fix inline
+func NewStackViewWithFrame(frameRect corefoundation.CGRect) NSStackView {
+	return NewNSStackViewWithFrame(frameRect)
 }
 
 // Creates and returns a stack view with a specified array of views.
@@ -413,9 +441,16 @@ func NewStackViewWithFrame(frameRect corefoundation.CGRect) NSStackView {
 // placed into the stack view’s leading gravity area.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSStackView/init(views:)
-func NewStackViewWithViews(views []NSView) NSStackView {
+func NewNSStackViewWithViews(views []NSView) NSStackView {
 	rv := objc.Send[objc.ID](objc.ID(getNSStackViewClass().class), objc.Sel("stackViewWithViews:"), objectivec.IObjectSliceToNSArray(views))
 	return NSStackViewFromID(rv)
+}
+
+// Deprecated: Use [NewNSStackViewWithViews] instead.
+//
+//go:fix inline
+func NewStackViewWithViews(views []NSView) NSStackView {
+	return NewNSStackViewWithViews(views)
 }
 
 // Adds a view to the end of the stack view gravity area.
@@ -1037,22 +1072,21 @@ func (s NSStackView) SetAlignment(value NSLayoutAttribute) {
 // NSLayoutPriorityRequired.
 //
 // In combination, these constraints result in the following typical stack
-// view behavior: In a stack view whose [hasEqualSpacing] property is set to
-// false (the default) and whose hugging priority is left at [defaultLow] (the
-// default), views within a gravity area remain a fixed distance from each
-// other (equal to the value of the [NSStackView.Spacing] property), and the
-// distance between gravity areas grows and shrinks as the stack view grows
-// and shrinks along its layout direction axis. If you set the
-// [hasEqualSpacing] property to true and use the default hugging priority,
-// then the distance between all adjacent views, including adjacent views in
-// neighboring gravity areas, grows and shrinks as the stack view grows and
-// shrinks.
+// view behavior: In a stack view whose [NSStackView.HasEqualSpacing] property
+// is set to false (the default) and whose hugging priority is left at
+// [defaultLow] (the default), views within a gravity area remain a fixed
+// distance from each other (equal to the value of the [NSStackView.Spacing]
+// property), and the distance between gravity areas grows and shrinks as the
+// stack view grows and shrinks along its layout direction axis. If you set
+// the [NSStackView.HasEqualSpacing] property to true and use the default
+// hugging priority, then the distance between all adjacent views, including
+// adjacent views in neighboring gravity areas, grows and shrinks as the stack
+// view grows and shrinks.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSStackView/spacing
 //
 // [defaultHigh]: https://developer.apple.com/documentation/AppKit/NSLayoutConstraint/Priority-swift.struct/defaultHigh
 // [defaultLow]: https://developer.apple.com/documentation/AppKit/NSLayoutConstraint/Priority-swift.struct/defaultLow
-// [hasEqualSpacing]: https://developer.apple.com/documentation/AppKit/NSStackView/hasEqualSpacing
 func (s NSStackView) Spacing() float64 {
 	rv := objc.Send[float64](s.ID, objc.Sel("spacing"))
 	return rv
@@ -1077,6 +1111,42 @@ func (s NSStackView) EdgeInsets() foundation.NSEdgeInsets {
 }
 func (s NSStackView) SetEdgeInsets(value foundation.NSEdgeInsets) {
 	objc.Send[struct{}](s.ID, objc.Sel("setEdgeInsets:"), value)
+}
+
+// A Boolean value that indicates whether the spacing between adjacent views
+// should be equal to each other.
+//
+// # Discussion
+//
+// The distances between adjacent views in a stack view are either constrained
+// to equal each other or settable to custom spacings using the
+// [NSStackView.SetCustomSpacingAfterView] method. The default value for the
+// [NSStackView.HasEqualSpacing] property is false, which enables custom
+// spacing. To require equal spacing, set this property to true, which
+// disables the [NSStackView.SetCustomSpacingAfterView] method.
+//
+// With [NSStackView.HasEqualSpacing] set to false (the default), the Auto
+// Layout constraints for spacing between views in a gravity area are as shown
+// in the table of the [NSStackView.Spacing] property.
+//
+// If you specify equal spacing, the system changes these constraints to the
+// values shown in the table below.
+//
+// [Table data omitted]
+//
+// Stack view hugging priority, identified as the constraint value in row 1,
+// has the default value [defaultLow]. You can adjust hugging priority by
+// using the [NSStackView.SetHuggingPriorityForOrientation] method.
+//
+// See: https://developer.apple.com/documentation/AppKit/NSStackView/hasEqualSpacing
+//
+// [defaultLow]: https://developer.apple.com/documentation/AppKit/NSLayoutConstraint/Priority-swift.struct/defaultLow
+func (s NSStackView) HasEqualSpacing() bool {
+	rv := objc.Send[bool](s.ID, objc.Sel("hasEqualSpacing"))
+	return rv
+}
+func (s NSStackView) SetHasEqualSpacing(value bool) {
+	objc.Send[struct{}](s.ID, objc.Sel("setHasEqualSpacing:"), value)
 }
 
 // The spacing and sizing distribution of stacked views along the primary

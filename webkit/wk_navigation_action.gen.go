@@ -165,6 +165,13 @@ func NewWKNavigationAction() WKNavigationAction {
 	return rv
 }
 
+// Deprecated: Use [NewWKNavigationAction] instead.
+//
+//go:fix inline
+func NewNavigationAction() WKNavigationAction {
+	return NewWKNavigationAction()
+}
+
 // The type of action that triggered the navigation.
 //
 // # Discussion

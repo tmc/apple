@@ -81,10 +81,10 @@ func (nc NSClipViewClass) Alloc() NSClipView {
 //
 // It is also important to note that setting [NSClipView.DrawsBackground] to
 // false in an [NSScrollView] has the added effect of setting the [NSClipView]
-// property [copiesOnScroll] to false. The side effect of setting the
-// [NSClipView.DrawsBackground] property directly to the [NSClipView] is the
-// appearance of “trails” (vestiges of previous drawing) in the document
-// view as it is scrolled.
+// property [NSClipView.CopiesOnScroll] to false. The side effect of setting
+// the [NSClipView.DrawsBackground] property directly to the [NSClipView] is
+// the appearance of “trails” (vestiges of previous drawing) in the
+// document view as it is scrolled.
 //
 // # Setting the Document View
 //
@@ -95,6 +95,11 @@ func (nc NSClipViewClass) Alloc() NSClipView {
 //
 //   - [NSClipView.ScrollToPoint]: Changes the origin of the clip view’s bounds rectangle to `newOrigin`.
 //   - [NSClipView.ConstrainBoundsRect]: Constrains the bounds of the clip view while the user is magnifying and scrolling.
+//
+// # Determining Scrolling Efficiency
+//
+//   - [NSClipView.CopiesOnScroll]: A Boolean value that indicates if the clip view copies rendered images while scrolling.
+//   - [NSClipView.SetCopiesOnScroll]
 //
 // # Accessing the Content Insets
 //
@@ -126,8 +131,6 @@ func (nc NSClipViewClass) Alloc() NSClipView {
 //   - [NSClipView.ViewFrameChanged]: Handles an [frameDidChangeNotification](<https://developer.apple.com/documentation/AppKit/NSView/frameDidChangeNotification>), passed in the `aNotification` argument, by updating a containing [NSScrollView](<https://developer.apple.com/documentation/AppKit/NSScrollView>) based on the new frame.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSClipView
-//
-// [copiesOnScroll]: https://developer.apple.com/documentation/AppKit/NSClipView/copiesOnScroll
 type NSClipView struct {
 	NSView
 }
@@ -153,6 +156,11 @@ func NSClipViewFromID(id objc.ID) NSClipView {
 //
 //   - [INSClipView.ScrollToPoint]: Changes the origin of the clip view’s bounds rectangle to `newOrigin`.
 //   - [INSClipView.ConstrainBoundsRect]: Constrains the bounds of the clip view while the user is magnifying and scrolling.
+//
+// # Determining Scrolling Efficiency
+//
+//   - [INSClipView.CopiesOnScroll]: A Boolean value that indicates if the clip view copies rendered images while scrolling.
+//   - [INSClipView.SetCopiesOnScroll]
 //
 // # Accessing the Content Insets
 //
@@ -199,6 +207,12 @@ type INSClipView interface {
 	ScrollToPoint(newOrigin corefoundation.CGPoint)
 	// Constrains the bounds of the clip view while the user is magnifying and scrolling.
 	ConstrainBoundsRect(proposedBounds corefoundation.CGRect) corefoundation.CGRect
+
+	// Topic: Determining Scrolling Efficiency
+
+	// A Boolean value that indicates if the clip view copies rendered images while scrolling.
+	CopiesOnScroll() bool
+	SetCopiesOnScroll(value bool)
 
 	// Topic: Accessing the Content Insets
 
@@ -258,6 +272,13 @@ func NewNSClipView() NSClipView {
 	return rv
 }
 
+// Deprecated: Use [NewNSClipView] instead.
+//
+//go:fix inline
+func NewClipView() NSClipView {
+	return NewNSClipView()
+}
+
 // Initializes a view using from data in the specified coder object.
 //
 // coder: The coder object that contains the view’s configuration details.
@@ -267,10 +288,17 @@ func NewNSClipView() NSClipView {
 // An initialized view or `nil` if AppKit couldn’t create the object.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSView/init(coder:)
-func NewClipViewWithCoder(coder foundation.INSCoder) NSClipView {
+func NewNSClipViewWithCoder(coder foundation.INSCoder) NSClipView {
 	instance := getNSClipViewClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSClipViewFromID(rv)
+}
+
+// Deprecated: Use [NewNSClipViewWithCoder] instead.
+//
+//go:fix inline
+func NewClipViewWithCoder(coder foundation.INSCoder) NSClipView {
+	return NewNSClipViewWithCoder(coder)
 }
 
 // Initializes and returns a newly allocated [NSView] object with a specified
@@ -289,10 +317,17 @@ func NewClipViewWithCoder(coder foundation.INSCoder) NSClipView {
 // [NSView] class.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSView/init(frame:)
-func NewClipViewWithFrame(frameRect corefoundation.CGRect) NSClipView {
+func NewNSClipViewWithFrame(frameRect corefoundation.CGRect) NSClipView {
 	instance := getNSClipViewClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithFrame:"), frameRect)
 	return NSClipViewFromID(rv)
+}
+
+// Deprecated: Use [NewNSClipViewWithFrame] instead.
+//
+//go:fix inline
+func NewClipViewWithFrame(frameRect corefoundation.CGRect) NSClipView {
+	return NewNSClipViewWithFrame(frameRect)
 }
 
 // Changes the origin of the clip view’s bounds rectangle to `newOrigin`.
@@ -373,6 +408,25 @@ func (c NSClipView) DocumentView() INSView {
 }
 func (c NSClipView) SetDocumentView(value INSView) {
 	objc.Send[struct{}](c.ID, objc.Sel("setDocumentView:"), value)
+}
+
+// A Boolean value that indicates if the clip view copies rendered images
+// while scrolling.
+//
+// # Discussion
+//
+// When the value of this property is true, the clip view copies its existing
+// rendered image while scrolling (only drawing exposed portions of its
+// document view); when it is false, the view forces its contents to be
+// redrawn each time.
+//
+// See: https://developer.apple.com/documentation/AppKit/NSClipView/copiesOnScroll
+func (c NSClipView) CopiesOnScroll() bool {
+	rv := objc.Send[bool](c.ID, objc.Sel("copiesOnScroll"))
+	return rv
+}
+func (c NSClipView) SetCopiesOnScroll(value bool) {
+	objc.Send[struct{}](c.ID, objc.Sel("setCopiesOnScroll:"), value)
 }
 
 // The distance that the content view is inset from the enclosing scroll view.
@@ -480,14 +534,12 @@ func (c NSClipView) SetDocumentCursor(value INSCursor) {
 // If your [NSClipView] is enclosed in an [NSScrollView], you should set the
 // [NSClipView.DrawsBackground] property on the [NSScrollView]. Setting this
 // property to false on an [NSScrollView] has the added effect of setting the
-// [NSClipView] property [copiesOnScroll] to false. The side effect of setting
-// the [NSClipView.DrawsBackground] property on the [NSClipView] is the
-// appearance of “trails” (vestiges of previous drawing) in the document
-// view as it is scrolled.
+// [NSClipView] property [NSClipView.CopiesOnScroll] to false. The side effect
+// of setting the [NSClipView.DrawsBackground] property on the [NSClipView] is
+// the appearance of “trails” (vestiges of previous drawing) in the
+// document view as it is scrolled.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSClipView/drawsBackground
-//
-// [copiesOnScroll]: https://developer.apple.com/documentation/AppKit/NSClipView/copiesOnScroll
 func (c NSClipView) DrawsBackground() bool {
 	rv := objc.Send[bool](c.ID, objc.Sel("drawsBackground"))
 	return rv

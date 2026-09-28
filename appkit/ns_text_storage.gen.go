@@ -253,7 +253,7 @@ type INSTextStorage interface {
 	// A mask that describes the kinds of edits pending for the text storage object.
 	EditedMask() NSTextStorageEditActions
 	// The range of text that contains changes.
-	EditedRange() foundation.NSRange
+	EditedRange() foundation.Range
 	// The difference between the current length of the edited range and its length before editing.
 	ChangeInLength() int
 
@@ -313,6 +313,13 @@ func NewNSTextStorage() NSTextStorage {
 	return rv
 }
 
+// Deprecated: Use [NewNSTextStorage] instead.
+//
+//go:fix inline
+func NewTextStorage() NSTextStorage {
+	return NewNSTextStorage()
+}
+
 // Initializes an instance with a property list object and a type string.
 //
 // propertyList: A property list containing data to initialize the receiver.
@@ -339,10 +346,17 @@ func NewNSTextStorage() NSTextStorage {
 // See: https://developer.apple.com/documentation/AppKit/NSPasteboardReading/init(pasteboardPropertyList:ofType:)
 //
 // [init(coder:)]: https://developer.apple.com/documentation/Foundation/NSCoding/init(coder:)
-func NewTextStorageWithPasteboardPropertyListOfType(propertyList objectivec.IObject, type_ NSPasteboardType) NSTextStorage {
+func NewNSTextStorageWithPasteboardPropertyListOfType(propertyList objectivec.IObject, type_ NSPasteboardType) NSTextStorage {
 	instance := getNSTextStorageClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithPasteboardPropertyList:ofType:"), propertyList, objc.String(string(type_)))
 	return NSTextStorageFromID(rv)
+}
+
+// Deprecated: Use [NewNSTextStorageWithPasteboardPropertyListOfType] instead.
+//
+//go:fix inline
+func NewTextStorageWithPasteboardPropertyListOfType(propertyList objectivec.IObject, type_ NSPasteboardType) NSTextStorage {
+	return NewNSTextStorageWithPasteboardPropertyListOfType(propertyList, type_)
 }
 
 // Adds a layout manager to the text storage object’s set of layout
@@ -712,9 +726,9 @@ func (t NSTextStorage) EditedMask() NSTextStorageEditActions {
 // notification methods.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextStorage/editedRange
-func (t NSTextStorage) EditedRange() foundation.NSRange {
+func (t NSTextStorage) EditedRange() foundation.Range {
 	rv := objc.Send[foundation.NSRange](t.ID, objc.Sel("editedRange"))
-	return foundation.NSRange(rv)
+	return foundation.Range(rv)
 }
 
 // The difference between the current length of the edited range and its

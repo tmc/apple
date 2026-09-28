@@ -172,6 +172,13 @@ func NewNSScrubberLayout() NSScrubberLayout {
 	return rv
 }
 
+// Deprecated: Use [NewNSScrubberLayout] instead.
+//
+//go:fix inline
+func NewScrubberLayout() NSScrubberLayout {
+	return NewNSScrubberLayout()
+}
+
 // Initializes and returns a newly allocated scrubber layout object from a
 // storyboard or nib file.
 //
@@ -180,10 +187,17 @@ func NewNSScrubberLayout() NSScrubberLayout {
 // A properly initialized scrubber layout object.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSScrubberLayout/init(coder:)
-func NewScrubberLayoutWithCoder(coder foundation.INSCoder) NSScrubberLayout {
+func NewNSScrubberLayoutWithCoder(coder foundation.INSCoder) NSScrubberLayout {
 	instance := getNSScrubberLayoutClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSScrubberLayoutFromID(rv)
+}
+
+// Deprecated: Use [NewNSScrubberLayoutWithCoder] instead.
+//
+//go:fix inline
+func NewScrubberLayoutWithCoder(coder foundation.INSCoder) NSScrubberLayout {
+	return NewNSScrubberLayoutWithCoder(coder)
 }
 
 // Initializes and returns a newly allocated scrubber layout object from a
@@ -378,7 +392,7 @@ func (s NSScrubberLayout) AutomaticallyMirrorsInRightToLeftLayout() bool {
 // you wish to use a custom layout attributes subclass.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSScrubberLayout/layoutAttributesClass
-func (_NSScrubberLayoutClass NSScrubberLayoutClass) LayoutAttributesClass() objectivec.Class {
-	rv := objc.Send[objectivec.Class](objc.ID(_NSScrubberLayoutClass.class), objc.Sel("layoutAttributesClass"))
-	return objectivec.Class(rv)
+func (_NSScrubberLayoutClass NSScrubberLayoutClass) LayoutAttributesClass() objc.Class {
+	rv := objc.Send[objc.Class](objc.ID(_NSScrubberLayoutClass.class), objc.Sel("layoutAttributesClass"))
+	return rv
 }

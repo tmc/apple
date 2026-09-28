@@ -168,6 +168,13 @@ func NewWKHTTPCookieStore() WKHTTPCookieStore {
 	return rv
 }
 
+// Deprecated: Use [NewWKHTTPCookieStore] instead.
+//
+//go:fix inline
+func NewHTTPCookieStore() WKHTTPCookieStore {
+	return NewWKHTTPCookieStore()
+}
+
 // Fetches all stored cookies asynchronously and delivers them to the
 // specified completion handler.
 //

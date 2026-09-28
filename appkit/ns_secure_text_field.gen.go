@@ -92,6 +92,13 @@ func NewNSSecureTextField() NSSecureTextField {
 	return rv
 }
 
+// Deprecated: Use [NewNSSecureTextField] instead.
+//
+//go:fix inline
+func NewSecureTextField() NSSecureTextField {
+	return NewNSSecureTextField()
+}
+
 // Creates a text field for use as a static label that displays styled text,
 // doesn’t wrap, and doesn’t have selectable text.
 //
@@ -108,9 +115,16 @@ func NewNSSecureTextField() NSSecureTextField {
 // style attributes in the attributed string.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextField/init(labelWithAttributedString:)
-func NewSecureTextFieldLabelWithAttributedString(attributedStringValue foundation.NSAttributedString) NSSecureTextField {
+func NewNSSecureTextFieldLabelWithAttributedString(attributedStringValue foundation.NSAttributedString) NSSecureTextField {
 	rv := objc.Send[objc.ID](objc.ID(getNSSecureTextFieldClass().class), objc.Sel("labelWithAttributedString:"), attributedStringValue)
 	return NSSecureTextFieldFromID(rv)
+}
+
+// Deprecated: Use [NewNSSecureTextFieldLabelWithAttributedString] instead.
+//
+//go:fix inline
+func NewSecureTextFieldLabelWithAttributedString(attributedStringValue foundation.NSAttributedString) NSSecureTextField {
+	return NewNSSecureTextFieldLabelWithAttributedString(attributedStringValue)
 }
 
 // Initializes a text field for use as a static label that uses the system
@@ -123,18 +137,32 @@ func NewSecureTextFieldLabelWithAttributedString(attributedStringValue foundatio
 // A text field that displays the specified string as a static label.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextField/init(labelWithString:)
-func NewSecureTextFieldLabelWithString(stringValue string) NSSecureTextField {
+func NewNSSecureTextFieldLabelWithString(stringValue string) NSSecureTextField {
 	rv := objc.Send[objc.ID](objc.ID(getNSSecureTextFieldClass().class), objc.Sel("labelWithString:"), objc.String(stringValue))
 	return NSSecureTextFieldFromID(rv)
+}
+
+// Deprecated: Use [NewNSSecureTextFieldLabelWithString] instead.
+//
+//go:fix inline
+func NewSecureTextFieldLabelWithString(stringValue string) NSSecureTextField {
+	return NewNSSecureTextFieldLabelWithString(stringValue)
 }
 
 // Initializes a control with data in an unarchiver.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSControl/init(coder:)
-func NewSecureTextFieldWithCoder(coder foundation.INSCoder) NSSecureTextField {
+func NewNSSecureTextFieldWithCoder(coder foundation.INSCoder) NSSecureTextField {
 	instance := getNSSecureTextFieldClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSSecureTextFieldFromID(rv)
+}
+
+// Deprecated: Use [NewNSSecureTextFieldWithCoder] instead.
+//
+//go:fix inline
+func NewSecureTextFieldWithCoder(coder foundation.INSCoder) NSSecureTextField {
+	return NewNSSecureTextFieldWithCoder(coder)
 }
 
 // Initializes a control with the specified frame rectangle.
@@ -157,10 +185,17 @@ func NewSecureTextFieldWithCoder(coder foundation.INSCoder) NSSecureTextField {
 // initializer for [NSControl].
 //
 // See: https://developer.apple.com/documentation/AppKit/NSControl/init(frame:)
-func NewSecureTextFieldWithFrame(frameRect corefoundation.CGRect) NSSecureTextField {
+func NewNSSecureTextFieldWithFrame(frameRect corefoundation.CGRect) NSSecureTextField {
 	instance := getNSSecureTextFieldClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithFrame:"), frameRect)
 	return NSSecureTextFieldFromID(rv)
+}
+
+// Deprecated: Use [NewNSSecureTextFieldWithFrame] instead.
+//
+//go:fix inline
+func NewSecureTextFieldWithFrame(frameRect corefoundation.CGRect) NSSecureTextField {
+	return NewNSSecureTextFieldWithFrame(frameRect)
 }
 
 // Initializes a single-line editable text field for user input using the
@@ -173,9 +208,16 @@ func NewSecureTextFieldWithFrame(frameRect corefoundation.CGRect) NSSecureTextFi
 // A single-line editable text field that displays the specified string.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextField/init(string:)
-func NewSecureTextFieldWithString(stringValue string) NSSecureTextField {
+func NewNSSecureTextFieldWithString(stringValue string) NSSecureTextField {
 	rv := objc.Send[objc.ID](objc.ID(getNSSecureTextFieldClass().class), objc.Sel("textFieldWithString:"), objc.String(stringValue))
 	return NSSecureTextFieldFromID(rv)
+}
+
+// Deprecated: Use [NewNSSecureTextFieldWithString] instead.
+//
+//go:fix inline
+func NewSecureTextFieldWithString(stringValue string) NSSecureTextField {
+	return NewNSSecureTextFieldWithString(stringValue)
 }
 
 // Initializes a text field for use as a multiline static label with
@@ -188,7 +230,14 @@ func NewSecureTextFieldWithString(stringValue string) NSSecureTextField {
 // A multiline text field that displays the specified string.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextField/init(wrappingLabelWithString:)
-func NewSecureTextFieldWrappingLabelWithString(stringValue string) NSSecureTextField {
+func NewNSSecureTextFieldWrappingLabelWithString(stringValue string) NSSecureTextField {
 	rv := objc.Send[objc.ID](objc.ID(getNSSecureTextFieldClass().class), objc.Sel("wrappingLabelWithString:"), objc.String(stringValue))
 	return NSSecureTextFieldFromID(rv)
+}
+
+// Deprecated: Use [NewNSSecureTextFieldWrappingLabelWithString] instead.
+//
+//go:fix inline
+func NewSecureTextFieldWrappingLabelWithString(stringValue string) NSSecureTextField {
+	return NewNSSecureTextFieldWrappingLabelWithString(stringValue)
 }

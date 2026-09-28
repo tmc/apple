@@ -1190,6 +1190,12 @@ var (
 	//
 	// See: https://developer.apple.com/documentation/OpenDirectory/kODAuthenticationTypeKerberosTickets
 	KODAuthenticationTypeKerberosTickets ODAuthenticationType
+	// KODAuthenticationTypeMPPEMasterKeys is the authentication type used to specify primary keys for MPPE encryption.
+	//
+	// Deprecated: Deprecated since macOS 12.0.
+	//
+	// See: https://developer.apple.com/documentation/OpenDirectory/kODAuthenticationTypeMPPEMasterKeys
+	KODAuthenticationTypeMPPEMasterKeys ODAuthenticationType
 	// See: https://developer.apple.com/documentation/OpenDirectory/kODAuthenticationTypeMPPEPrimaryKeys
 	KODAuthenticationTypeMPPEPrimaryKeys ODAuthenticationType
 	// KODAuthenticationTypeMSCHAP2 is the authentication type used to specify MS-CHAPv2 encryption.
@@ -1248,6 +1254,12 @@ var (
 	//
 	// See: https://developer.apple.com/documentation/OpenDirectory/kODAuthenticationTypeSMB_NT_WithUserSessionKey
 	KODAuthenticationTypeSMB_NT_WithUserSessionKey ODAuthenticationType
+	// KODAuthenticationTypeSecureHash is the authentication type used to specify secure hash authentication.
+	//
+	// Deprecated: Deprecated since macOS 10.7.
+	//
+	// See: https://developer.apple.com/documentation/OpenDirectory/kODAuthenticationTypeSecureHash
+	KODAuthenticationTypeSecureHash ODAuthenticationType
 	// KODAuthenticationTypeSetGlobalPolicy is the authentication type used to set the global authentication policy.
 	//
 	// See: https://developer.apple.com/documentation/OpenDirectory/kODAuthenticationTypeSetGlobalPolicy
@@ -3552,6 +3564,16 @@ func init() {
 		}
 	}
 
+	if ptr, err := purego.Dlsym(frameworkHandle, "kODAuthenticationTypeMPPEMasterKeys"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				KODAuthenticationTypeMPPEMasterKeys = ODAuthenticationType(objc.GoString(cstr))
+			}
+		}
+	}
+
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAuthenticationTypeMPPEPrimaryKeys"); err == nil && ptr != 0 {
 		nsStringID := objc.IDValueAt(ptr)
 		if nsStringID != 0 {
@@ -3698,6 +3720,16 @@ func init() {
 			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
 			if cstr != nil {
 				KODAuthenticationTypeSMB_NT_WithUserSessionKey = ODAuthenticationType(objc.GoString(cstr))
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "kODAuthenticationTypeSecureHash"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				KODAuthenticationTypeSecureHash = ODAuthenticationType(objc.GoString(cstr))
 			}
 		}
 	}

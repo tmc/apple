@@ -144,6 +144,13 @@ func NewWKWebExtensionMessagePort() WKWebExtensionMessagePort {
 	return rv
 }
 
+// Deprecated: Use [NewWKWebExtensionMessagePort] instead.
+//
+//go:fix inline
+func NewWebExtensionMessagePort() WKWebExtensionMessagePort {
+	return NewWKWebExtensionMessagePort()
+}
+
 // Disconnects the port, terminating all further messages.
 //
 // See: https://developer.apple.com/documentation/WebKit/WKWebExtension/MessagePort/disconnect()

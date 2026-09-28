@@ -138,6 +138,13 @@ func NewSKTileGroupRule() SKTileGroupRule {
 	return rv
 }
 
+// Deprecated: Use [NewSKTileGroupRule] instead.
+//
+//go:fix inline
+func NewTileGroupRule() SKTileGroupRule {
+	return NewSKTileGroupRule()
+}
+
 // Initializes a new tile group rule with adjacency rules and tile
 // definitions.
 //
@@ -150,10 +157,17 @@ func NewSKTileGroupRule() SKTileGroupRule {
 // A new tile group rule.
 //
 // See: https://developer.apple.com/documentation/SpriteKit/SKTileGroupRule/init(adjacency:tileDefinitions:)
-func NewTileGroupRuleWithAdjacencyTileDefinitions(adjacency SKTileAdjacencyMask, tileDefinitions []SKTileDefinition) SKTileGroupRule {
+func NewSKTileGroupRuleWithAdjacencyTileDefinitions(adjacency SKTileAdjacencyMask, tileDefinitions []SKTileDefinition) SKTileGroupRule {
 	instance := getSKTileGroupRuleClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithAdjacency:tileDefinitions:"), adjacency, objectivec.IObjectSliceToNSArray(tileDefinitions))
 	return SKTileGroupRuleFromID(rv)
+}
+
+// Deprecated: Use [NewSKTileGroupRuleWithAdjacencyTileDefinitions] instead.
+//
+//go:fix inline
+func NewTileGroupRuleWithAdjacencyTileDefinitions(adjacency SKTileAdjacencyMask, tileDefinitions []SKTileDefinition) SKTileGroupRule {
+	return NewSKTileGroupRuleWithAdjacencyTileDefinitions(adjacency, tileDefinitions)
 }
 
 // Initializes a new tile group rule with adjacency rules and tile

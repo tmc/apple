@@ -83,6 +83,15 @@ func (wc WKPreferencesClass) Alloc() WKPreferences {
 //   - [WKPreferences.IsFraudulentWebsiteWarningEnabled]: A Boolean value that indicates whether the web view shows warnings for suspected fraudulent content, such as malware or phishing attemps.
 //   - [WKPreferences.SetFraudulentWebsiteWarningEnabled]
 //
+// # Deprecated
+//
+//   - [WKPreferences.JavaEnabled]: A Boolean value that indicates whether Java is enabled.
+//   - [WKPreferences.SetJavaEnabled]
+//   - [WKPreferences.JavaScriptEnabled]: A Boolean value that indicates whether JavaScript is enabled.
+//   - [WKPreferences.SetJavaScriptEnabled]
+//   - [WKPreferences.PlugInsEnabled]: A Boolean value that indicates whether plug-ins are enabled.
+//   - [WKPreferences.SetPlugInsEnabled]
+//
 // See: https://developer.apple.com/documentation/WebKit/WKPreferences
 type WKPreferences struct {
 	objectivec.Object
@@ -130,6 +139,15 @@ func WKPreferencesFromID(id objc.ID) WKPreferences {
 //   - [IWKPreferences.IsFraudulentWebsiteWarningEnabled]: A Boolean value that indicates whether the web view shows warnings for suspected fraudulent content, such as malware or phishing attemps.
 //   - [IWKPreferences.SetFraudulentWebsiteWarningEnabled]
 //
+// # Deprecated
+//
+//   - [IWKPreferences.JavaEnabled]: A Boolean value that indicates whether Java is enabled.
+//   - [IWKPreferences.SetJavaEnabled]
+//   - [IWKPreferences.JavaScriptEnabled]: A Boolean value that indicates whether JavaScript is enabled.
+//   - [IWKPreferences.SetJavaScriptEnabled]
+//   - [IWKPreferences.PlugInsEnabled]: A Boolean value that indicates whether plug-ins are enabled.
+//   - [IWKPreferences.SetPlugInsEnabled]
+//
 // See: https://developer.apple.com/documentation/WebKit/WKPreferences
 type IWKPreferences interface {
 	objectivec.IObject
@@ -173,6 +191,18 @@ type IWKPreferences interface {
 	IsFraudulentWebsiteWarningEnabled() bool
 	SetFraudulentWebsiteWarningEnabled(value bool)
 
+	// Topic: Deprecated
+
+	// A Boolean value that indicates whether Java is enabled.
+	JavaEnabled() bool
+	SetJavaEnabled(value bool)
+	// A Boolean value that indicates whether JavaScript is enabled.
+	JavaScriptEnabled() bool
+	SetJavaScriptEnabled(value bool)
+	// A Boolean value that indicates whether plug-ins are enabled.
+	PlugInsEnabled() bool
+	SetPlugInsEnabled(value bool)
+
 	InitWithCoder(coder foundation.INSCoder) WKPreferences
 	EncodeWithCoder(coder foundation.INSCoder)
 }
@@ -196,11 +226,25 @@ func NewWKPreferences() WKPreferences {
 	return rv
 }
 
+// Deprecated: Use [NewWKPreferences] instead.
+//
+//go:fix inline
+func NewPreferences() WKPreferences {
+	return NewWKPreferences()
+}
+
 // See: https://developer.apple.com/documentation/WebKit/WKPreferences/init(coder:)
-func NewPreferencesWithCoder(coder foundation.INSCoder) WKPreferences {
+func NewWKPreferencesWithCoder(coder foundation.INSCoder) WKPreferences {
 	instance := getWKPreferencesClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return WKPreferencesFromID(rv)
+}
+
+// Deprecated: Use [NewWKPreferencesWithCoder] instead.
+//
+//go:fix inline
+func NewPreferencesWithCoder(coder foundation.INSCoder) WKPreferences {
+	return NewWKPreferencesWithCoder(coder)
 }
 
 // See: https://developer.apple.com/documentation/WebKit/WKPreferences/init(coder:)
@@ -362,4 +406,51 @@ func (p WKPreferences) IsFraudulentWebsiteWarningEnabled() bool {
 }
 func (p WKPreferences) SetFraudulentWebsiteWarningEnabled(value bool) {
 	objc.Send[struct{}](p.ID, objc.Sel("setFraudulentWebsiteWarningEnabled:"), value)
+}
+
+// A Boolean value that indicates whether Java is enabled.
+//
+// # Discussion
+//
+// The default value is false.
+//
+// See: https://developer.apple.com/documentation/WebKit/WKPreferences/javaEnabled
+func (p WKPreferences) JavaEnabled() bool {
+	rv := objc.Send[bool](p.ID, objc.Sel("javaEnabled"))
+	return rv
+}
+func (p WKPreferences) SetJavaEnabled(value bool) {
+	objc.Send[struct{}](p.ID, objc.Sel("setJavaEnabled:"), value)
+}
+
+// A Boolean value that indicates whether JavaScript is enabled.
+//
+// # Discussion
+//
+// The default value is true. Setting this property to false disables
+// JavaScripts that are loaded or executed by the webpage. This setting does
+// not affect user scripts. See [WKUserContentController].
+//
+// See: https://developer.apple.com/documentation/WebKit/WKPreferences/javaScriptEnabled
+func (p WKPreferences) JavaScriptEnabled() bool {
+	rv := objc.Send[bool](p.ID, objc.Sel("javaScriptEnabled"))
+	return rv
+}
+func (p WKPreferences) SetJavaScriptEnabled(value bool) {
+	objc.Send[struct{}](p.ID, objc.Sel("setJavaScriptEnabled:"), value)
+}
+
+// A Boolean value that indicates whether plug-ins are enabled.
+//
+// # Discussion
+//
+// The default value is false.
+//
+// See: https://developer.apple.com/documentation/WebKit/WKPreferences/plugInsEnabled
+func (p WKPreferences) PlugInsEnabled() bool {
+	rv := objc.Send[bool](p.ID, objc.Sel("plugInsEnabled"))
+	return rv
+}
+func (p WKPreferences) SetPlugInsEnabled(value bool) {
+	objc.Send[struct{}](p.ID, objc.Sel("setPlugInsEnabled:"), value)
 }

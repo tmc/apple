@@ -371,11 +371,25 @@ func NewNSPageController() NSPageController {
 	return rv
 }
 
+// Deprecated: Use [NewNSPageController] instead.
+//
+//go:fix inline
+func NewPageController() NSPageController {
+	return NewNSPageController()
+}
+
 // See: https://developer.apple.com/documentation/AppKit/NSViewController/init(coder:)
-func NewPageControllerWithCoder(coder foundation.INSCoder) NSPageController {
+func NewNSPageControllerWithCoder(coder foundation.INSCoder) NSPageController {
 	instance := getNSPageControllerClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSPageControllerFromID(rv)
+}
+
+// Deprecated: Use [NewNSPageControllerWithCoder] instead.
+//
+//go:fix inline
+func NewPageControllerWithCoder(coder foundation.INSCoder) NSPageController {
+	return NewNSPageControllerWithCoder(coder)
 }
 
 // Returns a view controller object initialized to the nib file in the
@@ -406,10 +420,17 @@ func NewPageControllerWithCoder(coder foundation.INSCoder) NSPageController {
 // or override [NSViewController.LoadView].
 //
 // See: https://developer.apple.com/documentation/AppKit/NSViewController/init(nibName:bundle:)
-func NewPageControllerWithNibNameBundle(nibNameOrNil NSNibName, nibBundleOrNil foundation.NSBundle) NSPageController {
+func NewNSPageControllerWithNibNameBundle(nibNameOrNil NSNibName, nibBundleOrNil foundation.NSBundle) NSPageController {
 	instance := getNSPageControllerClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithNibName:bundle:"), objc.String(string(nibNameOrNil)), nibBundleOrNil)
 	return NSPageControllerFromID(rv)
+}
+
+// Deprecated: Use [NewNSPageControllerWithNibNameBundle] instead.
+//
+//go:fix inline
+func NewPageControllerWithNibNameBundle(nibNameOrNil NSNibName, nibBundleOrNil foundation.NSBundle) NSPageController {
+	return NewNSPageControllerWithNibNameBundle(nibNameOrNil, nibBundleOrNil)
 }
 
 // Navigates to the specific object.

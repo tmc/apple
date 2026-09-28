@@ -130,7 +130,7 @@ type INSTextLineFragment interface {
 	// The source attributed string.
 	AttributedString() foundation.NSAttributedString
 	// The string range for the source attributed string that corresponds to this line fragment.
-	CharacterRange() foundation.NSRange
+	CharacterRange() foundation.Range
 	// Rendering origin for the left-most glyph in the line fragment coordinate system.
 	GlyphOrigin() corefoundation.CGPoint
 	// The typographic bounds that specifies the dimensions of the line fragment for laying out line fragments to each other.
@@ -172,6 +172,13 @@ func NewNSTextLineFragment() NSTextLineFragment {
 	return rv
 }
 
+// Deprecated: Use [NewNSTextLineFragment] instead.
+//
+//go:fix inline
+func NewTextLineFragment() NSTextLineFragment {
+	return NewNSTextLineFragment()
+}
+
 // Creates a new line fragment from the attributed string for the range of
 // characters you specify.
 //
@@ -182,10 +189,17 @@ func NewNSTextLineFragment() NSTextLineFragment {
 // See: https://developer.apple.com/documentation/AppKit/NSTextLineFragment/init(attributedString:range:)
 //
 // [NSRange]: https://developer.apple.com/documentation/Foundation/NSRange-c.struct
-func NewTextLineFragmentWithAttributedStringRange(attributedString foundation.NSAttributedString, range_ foundation.NSRange) NSTextLineFragment {
+func NewNSTextLineFragmentWithAttributedStringRange(attributedString foundation.NSAttributedString, range_ foundation.NSRange) NSTextLineFragment {
 	instance := getNSTextLineFragmentClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithAttributedString:range:"), attributedString, range_)
 	return NSTextLineFragmentFromID(rv)
+}
+
+// Deprecated: Use [NewNSTextLineFragmentWithAttributedStringRange] instead.
+//
+//go:fix inline
+func NewTextLineFragmentWithAttributedStringRange(attributedString foundation.NSAttributedString, range_ foundation.NSRange) NSTextLineFragment {
+	return NewNSTextLineFragmentWithAttributedStringRange(attributedString, range_)
 }
 
 // Creates a new line fragment with from data in an unarchiver.
@@ -195,10 +209,17 @@ func NewTextLineFragmentWithAttributedStringRange(attributedString foundation.NS
 // See: https://developer.apple.com/documentation/AppKit/NSTextLineFragment/init(coder:)
 //
 // [NSCoder]: https://developer.apple.com/documentation/Foundation/NSCoder
-func NewTextLineFragmentWithCoder(aDecoder foundation.INSCoder) NSTextLineFragment {
+func NewNSTextLineFragmentWithCoder(aDecoder foundation.INSCoder) NSTextLineFragment {
 	instance := getNSTextLineFragmentClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), aDecoder)
 	return NSTextLineFragmentFromID(rv)
+}
+
+// Deprecated: Use [NewNSTextLineFragmentWithCoder] instead.
+//
+//go:fix inline
+func NewTextLineFragmentWithCoder(aDecoder foundation.INSCoder) NSTextLineFragment {
+	return NewNSTextLineFragmentWithCoder(aDecoder)
 }
 
 // Creates a new line fragment using the string, attributes, and range you
@@ -211,10 +232,17 @@ func NewTextLineFragmentWithCoder(aDecoder foundation.INSCoder) NSTextLineFragme
 // range: The range to use from `string`.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextLineFragment/init(string:attributes:range:)
-func NewTextLineFragmentWithStringAttributesRange(string_ string, attributes foundation.INSDictionary, range_ foundation.NSRange) NSTextLineFragment {
+func NewNSTextLineFragmentWithStringAttributesRange(string_ string, attributes foundation.INSDictionary, range_ foundation.NSRange) NSTextLineFragment {
 	instance := getNSTextLineFragmentClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithString:attributes:range:"), objc.String(string_), attributes, range_)
 	return NSTextLineFragmentFromID(rv)
+}
+
+// Deprecated: Use [NewNSTextLineFragmentWithStringAttributesRange] instead.
+//
+//go:fix inline
+func NewTextLineFragmentWithStringAttributesRange(string_ string, attributes foundation.INSDictionary, range_ foundation.NSRange) NSTextLineFragment {
+	return NewNSTextLineFragmentWithStringAttributesRange(string_, attributes, range_)
 }
 
 // Creates a new line fragment from the attributed string for the range of
@@ -340,9 +368,9 @@ func (t NSTextLineFragment) AttributedString() foundation.NSAttributedString {
 // line fragment.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextLineFragment/characterRange
-func (t NSTextLineFragment) CharacterRange() foundation.NSRange {
+func (t NSTextLineFragment) CharacterRange() foundation.Range {
 	rv := objc.Send[foundation.NSRange](t.ID, objc.Sel("characterRange"))
-	return foundation.NSRange(rv)
+	return foundation.Range(rv)
 }
 
 // Rendering origin for the left-most glyph in the line fragment coordinate

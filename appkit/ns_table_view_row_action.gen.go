@@ -145,6 +145,13 @@ func NewNSTableViewRowAction() NSTableViewRowAction {
 	return rv
 }
 
+// Deprecated: Use [NewNSTableViewRowAction] instead.
+//
+//go:fix inline
+func NewTableViewRowAction() NSTableViewRowAction {
+	return NewNSTableViewRowAction()
+}
+
 // Creates and returns a new table view row action object.
 //
 // style: The style characteristics to apply to the button. Use this value to apply

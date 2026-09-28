@@ -121,7 +121,7 @@ type INSCustomImageRep interface {
 	// The delegate object that renders the image for the image representation.
 	Delegate() objectivec.IObject
 	// The selector for the delegate’s drawing method.
-	DrawSelector() objectivec.SEL
+	DrawSelector() objc.SEL
 }
 
 // Init initializes the instance.
@@ -143,14 +143,28 @@ func NewNSCustomImageRep() NSCustomImageRep {
 	return rv
 }
 
+// Deprecated: Use [NewNSCustomImageRep] instead.
+//
+//go:fix inline
+func NewCustomImageRep() NSCustomImageRep {
+	return NewNSCustomImageRep()
+}
+
 // Creates and returns an image representation object from data in an
 // unarchiver.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSImageRep/init(coder:)
-func NewCustomImageRepWithCoder(coder foundation.INSCoder) NSCustomImageRep {
+func NewNSCustomImageRepWithCoder(coder foundation.INSCoder) NSCustomImageRep {
 	instance := getNSCustomImageRepClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSCustomImageRepFromID(rv)
+}
+
+// Deprecated: Use [NewNSCustomImageRepWithCoder] instead.
+//
+//go:fix inline
+func NewCustomImageRepWithCoder(coder foundation.INSCoder) NSCustomImageRep {
+	return NewNSCustomImageRepWithCoder(coder)
 }
 
 // Returns a representation of an image initialized with the specified
@@ -175,10 +189,17 @@ func NewCustomImageRepWithCoder(coder foundation.INSCoder) NSCustomImageRep {
 // method. The delegate’s drawing method should have the following form:
 //
 // See: https://developer.apple.com/documentation/AppKit/NSCustomImageRep/init(draw:delegate:)
-func NewCustomImageRepWithDrawSelectorDelegate(selector objc.SEL, delegate objectivec.IObject) NSCustomImageRep {
+func NewNSCustomImageRepWithDrawSelectorDelegate(selector objc.SEL, delegate objectivec.IObject) NSCustomImageRep {
 	instance := getNSCustomImageRepClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDrawSelector:delegate:"), selector, delegate)
 	return NSCustomImageRepFromID(rv)
+}
+
+// Deprecated: Use [NewNSCustomImageRepWithDrawSelectorDelegate] instead.
+//
+//go:fix inline
+func NewCustomImageRepWithDrawSelectorDelegate(selector objc.SEL, delegate objectivec.IObject) NSCustomImageRep {
+	return NewNSCustomImageRepWithDrawSelectorDelegate(selector, delegate)
 }
 
 // Returns a representation of an image initialized with the specified
@@ -223,10 +244,10 @@ func (c NSCustomImageRep) InitWithDrawSelectorDelegate(selector objc.SEL, delega
 // is drawn on. Care should be taken to ensure that all state accessed within
 // the drawingHandler block is done so in a thread safe manner.
 //
-// This Block replaces the [NSImage.LockFocus] and [NSImage.UnlockFocus]
-// technique of creating drawing content. The block is invoked at draw time,
-// the drawing can be adjusted to suit the destination’s pixel density,
-// color space, and other properties.
+// This Block replaces the [lockFocus()] and [unlockFocus()] technique of
+// creating drawing content. The block is invoked at draw time, the drawing
+// can be adjusted to suit the destination’s pixel density, color space, and
+// other properties.
 //
 // # Return Value
 //
@@ -245,6 +266,9 @@ func (c NSCustomImageRep) InitWithDrawSelectorDelegate(selector objc.SEL, delega
 // to the same type of destination will reuse the previously generated bitmap.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSCustomImageRep/init(size:flipped:drawingHandler:)
+//
+// [lockFocus()]: https://developer.apple.com/documentation/AppKit/NSImage/lockFocus()
+// [unlockFocus()]: https://developer.apple.com/documentation/AppKit/NSImage/unlockFocus()
 func (c NSCustomImageRep) InitWithSizeFlippedDrawingHandler(size corefoundation.CGSize, drawingHandlerShouldBeCalledWithFlippedContext bool, drawingHandler BoolCGRectHandler) NSCustomImageRep {
 	_block2, _ := NewBoolCGRectBlock(drawingHandler)
 	rv := objc.Send[NSCustomImageRep](c.ID, objc.Sel("initWithSize:flipped:drawingHandler:"), size, drawingHandlerShouldBeCalledWithFlippedContext, _block2)
@@ -271,7 +295,7 @@ func (c NSCustomImageRep) Delegate() objectivec.IObject {
 // The selector for the delegate’s drawing method.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSCustomImageRep/drawSelector
-func (c NSCustomImageRep) DrawSelector() objectivec.SEL {
+func (c NSCustomImageRep) DrawSelector() objc.SEL {
 	rv := objc.Send[objc.SEL](c.ID, objc.Sel("drawSelector"))
-	return objectivec.SEL(rv)
+	return rv
 }

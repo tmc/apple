@@ -87,6 +87,11 @@ func (nc NSSearchFieldClass) Alloc() NSSearchField {
 //   - [NSSearchField.SearchButtonBounds]: The rectangle for the search button within the bounds of the search field.
 //   - [NSSearchField.SearchTextBounds]: The rectangle for the search text within the bounds of the search field.
 //
+// # Deprecated Symbols
+//
+//   - [NSSearchField.CentersPlaceholder]: A Boolean value that determines whether the search field’s components are centered within the control.
+//   - [NSSearchField.SetCentersPlaceholder]
+//
 // See: https://developer.apple.com/documentation/AppKit/NSSearchField
 type NSSearchField struct {
 	NSTextField
@@ -131,6 +136,11 @@ func NSSearchFieldFromID(id objc.ID) NSSearchField {
 //   - [INSSearchField.SearchButtonBounds]: The rectangle for the search button within the bounds of the search field.
 //   - [INSSearchField.SearchTextBounds]: The rectangle for the search text within the bounds of the search field.
 //
+// # Deprecated Symbols
+//
+//   - [INSSearchField.CentersPlaceholder]: A Boolean value that determines whether the search field’s components are centered within the control.
+//   - [INSSearchField.SetCentersPlaceholder]
+//
 // See: https://developer.apple.com/documentation/AppKit/NSSearchField
 type INSSearchField interface {
 	INSTextField
@@ -170,6 +180,12 @@ type INSSearchField interface {
 	SearchButtonBounds() corefoundation.CGRect
 	// The rectangle for the search text within the bounds of the search field.
 	SearchTextBounds() corefoundation.CGRect
+
+	// Topic: Deprecated Symbols
+
+	// A Boolean value that determines whether the search field’s components are centered within the control.
+	CentersPlaceholder() bool
+	SetCentersPlaceholder(value bool)
 }
 
 // Init initializes the instance.
@@ -191,6 +207,13 @@ func NewNSSearchField() NSSearchField {
 	return rv
 }
 
+// Deprecated: Use [NewNSSearchField] instead.
+//
+//go:fix inline
+func NewSearchField() NSSearchField {
+	return NewNSSearchField()
+}
+
 // Creates a text field for use as a static label that displays styled text,
 // doesn’t wrap, and doesn’t have selectable text.
 //
@@ -207,9 +230,16 @@ func NewNSSearchField() NSSearchField {
 // style attributes in the attributed string.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextField/init(labelWithAttributedString:)
-func NewSearchFieldLabelWithAttributedString(attributedStringValue foundation.NSAttributedString) NSSearchField {
+func NewNSSearchFieldLabelWithAttributedString(attributedStringValue foundation.NSAttributedString) NSSearchField {
 	rv := objc.Send[objc.ID](objc.ID(getNSSearchFieldClass().class), objc.Sel("labelWithAttributedString:"), attributedStringValue)
 	return NSSearchFieldFromID(rv)
+}
+
+// Deprecated: Use [NewNSSearchFieldLabelWithAttributedString] instead.
+//
+//go:fix inline
+func NewSearchFieldLabelWithAttributedString(attributedStringValue foundation.NSAttributedString) NSSearchField {
+	return NewNSSearchFieldLabelWithAttributedString(attributedStringValue)
 }
 
 // Initializes a text field for use as a static label that uses the system
@@ -222,9 +252,16 @@ func NewSearchFieldLabelWithAttributedString(attributedStringValue foundation.NS
 // A text field that displays the specified string as a static label.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextField/init(labelWithString:)
-func NewSearchFieldLabelWithString(stringValue string) NSSearchField {
+func NewNSSearchFieldLabelWithString(stringValue string) NSSearchField {
 	rv := objc.Send[objc.ID](objc.ID(getNSSearchFieldClass().class), objc.Sel("labelWithString:"), objc.String(stringValue))
 	return NSSearchFieldFromID(rv)
+}
+
+// Deprecated: Use [NewNSSearchFieldLabelWithString] instead.
+//
+//go:fix inline
+func NewSearchFieldLabelWithString(stringValue string) NSSearchField {
+	return NewNSSearchFieldLabelWithString(stringValue)
 }
 
 // Initializes a single-line editable text field for user input using the
@@ -237,18 +274,32 @@ func NewSearchFieldLabelWithString(stringValue string) NSSearchField {
 // A single-line editable text field that displays the specified string.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextField/init(string:)
-func NewSearchFieldTextFieldWithString(stringValue string) NSSearchField {
+func NewNSSearchFieldTextFieldWithString(stringValue string) NSSearchField {
 	rv := objc.Send[objc.ID](objc.ID(getNSSearchFieldClass().class), objc.Sel("textFieldWithString:"), objc.String(stringValue))
 	return NSSearchFieldFromID(rv)
+}
+
+// Deprecated: Use [NewNSSearchFieldTextFieldWithString] instead.
+//
+//go:fix inline
+func NewSearchFieldTextFieldWithString(stringValue string) NSSearchField {
+	return NewNSSearchFieldTextFieldWithString(stringValue)
 }
 
 // Initializes a control with data in an unarchiver.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSControl/init(coder:)
-func NewSearchFieldWithCoder(coder foundation.INSCoder) NSSearchField {
+func NewNSSearchFieldWithCoder(coder foundation.INSCoder) NSSearchField {
 	instance := getNSSearchFieldClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSSearchFieldFromID(rv)
+}
+
+// Deprecated: Use [NewNSSearchFieldWithCoder] instead.
+//
+//go:fix inline
+func NewSearchFieldWithCoder(coder foundation.INSCoder) NSSearchField {
+	return NewNSSearchFieldWithCoder(coder)
 }
 
 // Initializes a control with the specified frame rectangle.
@@ -271,10 +322,17 @@ func NewSearchFieldWithCoder(coder foundation.INSCoder) NSSearchField {
 // initializer for [NSControl].
 //
 // See: https://developer.apple.com/documentation/AppKit/NSControl/init(frame:)
-func NewSearchFieldWithFrame(frameRect corefoundation.CGRect) NSSearchField {
+func NewNSSearchFieldWithFrame(frameRect corefoundation.CGRect) NSSearchField {
 	instance := getNSSearchFieldClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithFrame:"), frameRect)
 	return NSSearchFieldFromID(rv)
+}
+
+// Deprecated: Use [NewNSSearchFieldWithFrame] instead.
+//
+//go:fix inline
+func NewSearchFieldWithFrame(frameRect corefoundation.CGRect) NSSearchField {
+	return NewNSSearchFieldWithFrame(frameRect)
 }
 
 // Initializes a text field for use as a multiline static label with
@@ -287,9 +345,16 @@ func NewSearchFieldWithFrame(frameRect corefoundation.CGRect) NSSearchField {
 // A multiline text field that displays the specified string.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextField/init(wrappingLabelWithString:)
-func NewSearchFieldWrappingLabelWithString(stringValue string) NSSearchField {
+func NewNSSearchFieldWrappingLabelWithString(stringValue string) NSSearchField {
 	rv := objc.Send[objc.ID](objc.ID(getNSSearchFieldClass().class), objc.Sel("wrappingLabelWithString:"), objc.String(stringValue))
 	return NSSearchFieldFromID(rv)
+}
+
+// Deprecated: Use [NewNSSearchFieldWrappingLabelWithString] instead.
+//
+//go:fix inline
+func NewSearchFieldWrappingLabelWithString(stringValue string) NSSearchField {
+	return NewNSSearchFieldWrappingLabelWithString(stringValue)
 }
 
 // The menu object used to dynamically construct the search field’s pop-up
@@ -435,4 +500,24 @@ func (s NSSearchField) SearchButtonBounds() corefoundation.CGRect {
 func (s NSSearchField) SearchTextBounds() corefoundation.CGRect {
 	rv := objc.Send[corefoundation.CGRect](s.ID, objc.Sel("searchTextBounds"))
 	return corefoundation.CGRect(rv)
+}
+
+// A Boolean value that determines whether the search field’s components are
+// centered within the control.
+//
+// # Discussion
+//
+// When this property is set to true, the search field’s components become
+// centered within the control if the field is empty and doesn’t have focus.
+// If the field is empty when receiving focus, the centered objects animate to
+// the edges of the control. When this property is set to false, the
+// components are always at the edge. The default value is true.
+//
+// See: https://developer.apple.com/documentation/AppKit/NSSearchField/centersPlaceholder
+func (s NSSearchField) CentersPlaceholder() bool {
+	rv := objc.Send[bool](s.ID, objc.Sel("centersPlaceholder"))
+	return rv
+}
+func (s NSSearchField) SetCentersPlaceholder(value bool) {
+	objc.Send[struct{}](s.ID, objc.Sel("setCentersPlaceholder:"), value)
 }

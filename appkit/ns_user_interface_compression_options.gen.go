@@ -163,13 +163,27 @@ func NewNSUserInterfaceCompressionOptions() NSUserInterfaceCompressionOptions {
 	return rv
 }
 
+// Deprecated: Use [NewNSUserInterfaceCompressionOptions] instead.
+//
+//go:fix inline
+func NewUserInterfaceCompressionOptions() NSUserInterfaceCompressionOptions {
+	return NewNSUserInterfaceCompressionOptions()
+}
+
 // Creates an option object from data in an unarchiver.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSUserInterfaceCompressionOptions/init(coder:)
-func NewUserInterfaceCompressionOptionsWithCoder(coder foundation.INSCoder) NSUserInterfaceCompressionOptions {
+func NewNSUserInterfaceCompressionOptionsWithCoder(coder foundation.INSCoder) NSUserInterfaceCompressionOptions {
 	instance := getNSUserInterfaceCompressionOptionsClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSUserInterfaceCompressionOptionsFromID(rv)
+}
+
+// Deprecated: Use [NewNSUserInterfaceCompressionOptionsWithCoder] instead.
+//
+//go:fix inline
+func NewUserInterfaceCompressionOptionsWithCoder(coder foundation.INSCoder) NSUserInterfaceCompressionOptions {
+	return NewNSUserInterfaceCompressionOptionsWithCoder(coder)
 }
 
 // Creates an option object that represents the union of the supplied options.
@@ -177,10 +191,17 @@ func NewUserInterfaceCompressionOptionsWithCoder(coder foundation.INSCoder) NSUs
 // options: A set of [NSUserInterfaceCompressionOptions] objects.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSUserInterfaceCompressionOptions/init(options:)
-func NewUserInterfaceCompressionOptionsWithCompressionOptions(options foundation.INSSet) NSUserInterfaceCompressionOptions {
+func NewNSUserInterfaceCompressionOptionsWithCompressionOptions(options foundation.INSSet) NSUserInterfaceCompressionOptions {
 	instance := getNSUserInterfaceCompressionOptionsClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCompressionOptions:"), options)
 	return NSUserInterfaceCompressionOptionsFromID(rv)
+}
+
+// Deprecated: Use [NewNSUserInterfaceCompressionOptionsWithCompressionOptions] instead.
+//
+//go:fix inline
+func NewUserInterfaceCompressionOptionsWithCompressionOptions(options foundation.INSSet) NSUserInterfaceCompressionOptions {
+	return NewNSUserInterfaceCompressionOptionsWithCompressionOptions(options)
 }
 
 // Creates an option object with the given identifier string.
@@ -190,10 +211,17 @@ func NewUserInterfaceCompressionOptionsWithCompressionOptions(options foundation
 // Use this initializer to create custom compression options.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSUserInterfaceCompressionOptions/init(identifier:)
-func NewUserInterfaceCompressionOptionsWithIdentifier(identifier string) NSUserInterfaceCompressionOptions {
+func NewNSUserInterfaceCompressionOptionsWithIdentifier(identifier string) NSUserInterfaceCompressionOptions {
 	instance := getNSUserInterfaceCompressionOptionsClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithIdentifier:"), objc.String(identifier))
 	return NSUserInterfaceCompressionOptionsFromID(rv)
+}
+
+// Deprecated: Use [NewNSUserInterfaceCompressionOptionsWithIdentifier] instead.
+//
+//go:fix inline
+func NewUserInterfaceCompressionOptionsWithIdentifier(identifier string) NSUserInterfaceCompressionOptions {
+	return NewNSUserInterfaceCompressionOptionsWithIdentifier(identifier)
 }
 
 // Creates an option object that represents the union of the supplied options.

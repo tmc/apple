@@ -118,6 +118,8 @@ func (sc SKEmitterNodeClass) Alloc() SKEmitterNode {
 //   - [SKEmitterNode.SetParticlePositionRange]
 //   - [SKEmitterNode.ParticleZPosition]: The average starting depth of a particle.
 //   - [SKEmitterNode.SetParticleZPosition]
+//   - [SKEmitterNode.ParticleZPositionRange]: The range of allowed random values for a particle’s depth.
+//   - [SKEmitterNode.SetParticleZPositionRange]
 //
 // # Controlling Particle Velocity and Acceleration
 //
@@ -133,6 +135,8 @@ func (sc SKEmitterNodeClass) Alloc() SKEmitterNode {
 //   - [SKEmitterNode.SetXAcceleration]
 //   - [SKEmitterNode.YAcceleration]: The acceleration to apply to a particle’s vertical velocity.
 //   - [SKEmitterNode.SetYAcceleration]
+//   - [SKEmitterNode.ParticleZPositionSpeed]: The speed at which the particle’s depth changes.
+//   - [SKEmitterNode.SetParticleZPositionSpeed]
 //
 // # Adjusting a Particle’s Rotation
 //
@@ -222,8 +226,6 @@ func (sc SKEmitterNodeClass) Alloc() SKEmitterNode {
 //
 //   - [SKEmitterNode.Shader]: A custom shader used to determine how particles are rendered.
 //   - [SKEmitterNode.SetShader]
-//   - [SKEmitterNode.AttributeValues]: The values of each attribute associated with the node’s attached shader.
-//   - [SKEmitterNode.SetAttributeValues]
 //   - [SKEmitterNode.SetValueForAttributeNamed]: Sets an attribute value for an attached shader.
 //   - [SKEmitterNode.ValueForAttributeNamed]: Gets the value of a shader attribute.
 //
@@ -280,6 +282,8 @@ func SKEmitterNodeFromID(id objc.ID) SKEmitterNode {
 //   - [ISKEmitterNode.SetParticlePositionRange]
 //   - [ISKEmitterNode.ParticleZPosition]: The average starting depth of a particle.
 //   - [ISKEmitterNode.SetParticleZPosition]
+//   - [ISKEmitterNode.ParticleZPositionRange]: The range of allowed random values for a particle’s depth.
+//   - [ISKEmitterNode.SetParticleZPositionRange]
 //
 // # Controlling Particle Velocity and Acceleration
 //
@@ -295,6 +299,8 @@ func SKEmitterNodeFromID(id objc.ID) SKEmitterNode {
 //   - [ISKEmitterNode.SetXAcceleration]
 //   - [ISKEmitterNode.YAcceleration]: The acceleration to apply to a particle’s vertical velocity.
 //   - [ISKEmitterNode.SetYAcceleration]
+//   - [ISKEmitterNode.ParticleZPositionSpeed]: The speed at which the particle’s depth changes.
+//   - [ISKEmitterNode.SetParticleZPositionSpeed]
 //
 // # Adjusting a Particle’s Rotation
 //
@@ -384,8 +390,6 @@ func SKEmitterNodeFromID(id objc.ID) SKEmitterNode {
 //
 //   - [ISKEmitterNode.Shader]: A custom shader used to determine how particles are rendered.
 //   - [ISKEmitterNode.SetShader]
-//   - [ISKEmitterNode.AttributeValues]: The values of each attribute associated with the node’s attached shader.
-//   - [ISKEmitterNode.SetAttributeValues]
 //   - [ISKEmitterNode.SetValueForAttributeNamed]: Sets an attribute value for an attached shader.
 //   - [ISKEmitterNode.ValueForAttributeNamed]: Gets the value of a shader attribute.
 //
@@ -438,6 +442,9 @@ type ISKEmitterNode interface {
 	// The average starting depth of a particle.
 	ParticleZPosition() float64
 	SetParticleZPosition(value float64)
+	// The range of allowed random values for a particle’s depth.
+	ParticleZPositionRange() float64
+	SetParticleZPositionRange(value float64)
 
 	// Topic: Controlling Particle Velocity and Acceleration
 
@@ -459,6 +466,9 @@ type ISKEmitterNode interface {
 	// The acceleration to apply to a particle’s vertical velocity.
 	YAcceleration() float64
 	SetYAcceleration(value float64)
+	// The speed at which the particle’s depth changes.
+	ParticleZPositionSpeed() float64
+	SetParticleZPositionSpeed(value float64)
 
 	// Topic: Adjusting a Particle’s Rotation
 
@@ -579,9 +589,6 @@ type ISKEmitterNode interface {
 	// A custom shader used to determine how particles are rendered.
 	Shader() ISKShader
 	SetShader(value ISKShader)
-	// The values of each attribute associated with the node’s attached shader.
-	AttributeValues() foundation.INSDictionary
-	SetAttributeValues(value foundation.INSDictionary)
 	// Sets an attribute value for an attached shader.
 	SetValueForAttributeNamed(value ISKAttributeValue, key string)
 	// Gets the value of a shader attribute.
@@ -607,13 +614,27 @@ func NewSKEmitterNode() SKEmitterNode {
 	return rv
 }
 
+// Deprecated: Use [NewSKEmitterNode] instead.
+//
+//go:fix inline
+func NewEmitterNode() SKEmitterNode {
+	return NewSKEmitterNode()
+}
+
 // Called when a node is initialized from an .sks file.
 //
 // See: https://developer.apple.com/documentation/SpriteKit/SKNode/init(coder:)
-func NewEmitterNodeWithCoder(aDecoder foundation.INSCoder) SKEmitterNode {
+func NewSKEmitterNodeWithCoder(aDecoder foundation.INSCoder) SKEmitterNode {
 	instance := getSKEmitterNodeClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), aDecoder)
 	return SKEmitterNodeFromID(rv)
+}
+
+// Deprecated: Use [NewSKEmitterNodeWithCoder] instead.
+//
+//go:fix inline
+func NewEmitterNodeWithCoder(aDecoder foundation.INSCoder) SKEmitterNode {
+	return NewSKEmitterNodeWithCoder(aDecoder)
 }
 
 // Creates a new node by loading an archive file from the game’s main
@@ -634,13 +655,20 @@ func NewEmitterNodeWithCoder(aDecoder foundation.INSCoder) SKEmitterNode {
 // layouts in the Xcode Editor and provide custom behaviors in your subclass.
 //
 // See: https://developer.apple.com/documentation/SpriteKit/SKNode/init(fileNamed:)
-func NewEmitterNodeWithFileNamed(filename string) SKEmitterNode {
+func NewSKEmitterNodeWithFileNamed(filename string) SKEmitterNode {
 	rv := objc.Send[objc.ID](objc.ID(getSKEmitterNodeClass().class), objc.Sel("nodeWithFileNamed:"), objc.String(filename))
 	return SKEmitterNodeFromID(rv)
 }
 
+// Deprecated: Use [NewSKEmitterNodeWithFileNamed] instead.
+//
+//go:fix inline
+func NewEmitterNodeWithFileNamed(filename string) SKEmitterNode {
+	return NewSKEmitterNodeWithFileNamed(filename)
+}
+
 // See: https://developer.apple.com/documentation/SpriteKit/SKNode/init(fileNamed:securelyWithClasses:)
-func NewEmitterNodeWithFileNamedSecurelyWithClassesAndError(filename string, classes foundation.INSSet) (SKEmitterNode, error) {
+func NewSKEmitterNodeWithFileNamedSecurelyWithClassesAndError(filename string, classes foundation.INSSet) (SKEmitterNode, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](objc.ID(getSKEmitterNodeClass().class), objc.Sel("nodeWithFileNamed:securelyWithClasses:andError:"), objc.String(filename), classes, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
@@ -651,6 +679,13 @@ func NewEmitterNodeWithFileNamedSecurelyWithClassesAndError(filename string, cla
 		return SKEmitterNode{}, objc.ErrInitFailed
 	}
 	return SKEmitterNodeFromID(rv), nil
+}
+
+// Deprecated: Use [NewSKEmitterNodeWithFileNamedSecurelyWithClassesAndError] instead.
+//
+//go:fix inline
+func NewEmitterNodeWithFileNamedSecurelyWithClassesAndError(filename string, classes foundation.INSSet) (SKEmitterNode, error) {
+	return NewSKEmitterNodeWithFileNamedSecurelyWithClassesAndError(filename, classes)
 }
 
 // Advances the emitter particle simulation.
@@ -884,6 +919,22 @@ func (e SKEmitterNode) SetParticleZPosition(value float64) {
 	objc.Send[struct{}](e.ID, objc.Sel("setParticleZPosition:"), value)
 }
 
+// The range of allowed random values for a particle’s depth.
+//
+// # Discussion
+//
+// The default value is `0.0`. If non-zero, the z position of each particle is
+// randomly determined and may vary by plus or minus half of the range value.
+//
+// See: https://developer.apple.com/documentation/SpriteKit/SKEmitterNode/particleZPositionRange
+func (e SKEmitterNode) ParticleZPositionRange() float64 {
+	rv := objc.Send[float64](e.ID, objc.Sel("particleZPositionRange"))
+	return rv
+}
+func (e SKEmitterNode) SetParticleZPositionRange(value float64) {
+	objc.Send[struct{}](e.ID, objc.Sel("setParticleZPositionRange:"), value)
+}
+
 // The average initial speed of a new particle, in points per second.
 //
 // # Discussion
@@ -983,6 +1034,21 @@ func (e SKEmitterNode) YAcceleration() float64 {
 }
 func (e SKEmitterNode) SetYAcceleration(value float64) {
 	objc.Send[struct{}](e.ID, objc.Sel("setYAcceleration:"), value)
+}
+
+// The speed at which the particle’s depth changes.
+//
+// # Discussion
+//
+// The default value is `0.0`.
+//
+// See: https://developer.apple.com/documentation/SpriteKit/SKEmitterNode/particleZPositionSpeed
+func (e SKEmitterNode) ParticleZPositionSpeed() float64 {
+	rv := objc.Send[float64](e.ID, objc.Sel("particleZPositionSpeed"))
+	return rv
+}
+func (e SKEmitterNode) SetParticleZPositionSpeed(value float64) {
+	objc.Send[struct{}](e.ID, objc.Sel("setParticleZPositionSpeed:"), value)
 }
 
 // The average initial rotation of a particle, expressed as an angle in
@@ -1536,23 +1602,4 @@ func (e SKEmitterNode) Shader() ISKShader {
 }
 func (e SKEmitterNode) SetShader(value ISKShader) {
 	objc.Send[struct{}](e.ID, objc.Sel("setShader:"), value)
-}
-
-// The values of each attribute associated with the node’s attached shader.
-//
-// # Discussion
-//
-// All nodes have their own copy of an attribute value and therefore the
-// attribute values can be different per-node across the same [SKShader]. If
-// instead you need all nodes to share the same value, use [SKUniform].
-// Uniforms can change values every frame, but uniforms cannot vary per-node
-// like attributes can.
-//
-// See: https://developer.apple.com/documentation/SpriteKit/SKEmitterNode/attributeValues
-func (e SKEmitterNode) AttributeValues() foundation.INSDictionary {
-	rv := objc.Send[objc.ID](e.ID, objc.Sel("attributeValues"))
-	return foundation.NSDictionaryFromID(objc.ID(rv))
-}
-func (e SKEmitterNode) SetAttributeValues(value foundation.INSDictionary) {
-	objc.Send[struct{}](e.ID, objc.Sel("setAttributeValues:"), value)
 }

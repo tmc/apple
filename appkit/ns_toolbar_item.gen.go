@@ -5,6 +5,7 @@ package appkit
 import (
 	"sync"
 
+	"github.com/tmc/apple/corefoundation"
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
@@ -136,6 +137,10 @@ func (nc NSToolbarItemClass) Alloc() NSToolbarItem {
 // # Deprecated
 //
 //   - [NSToolbarItem.AllowsDuplicatesInToolbar]: A Boolean value that indicates whether the toolbar item can appear more than once in a toolbar.
+//   - [NSToolbarItem.MinSize]: The toolbar item’s minimum size.
+//   - [NSToolbarItem.SetMinSize]
+//   - [NSToolbarItem.MaxSize]: The toolbar item’s maximum size.
+//   - [NSToolbarItem.SetMaxSize]
 //
 // See: https://developer.apple.com/documentation/AppKit/NSToolbarItem
 type NSToolbarItem struct {
@@ -225,6 +230,10 @@ func NSToolbarItemFromID(id objc.ID) NSToolbarItem {
 // # Deprecated
 //
 //   - [INSToolbarItem.AllowsDuplicatesInToolbar]: A Boolean value that indicates whether the toolbar item can appear more than once in a toolbar.
+//   - [INSToolbarItem.MinSize]: The toolbar item’s minimum size.
+//   - [INSToolbarItem.SetMinSize]
+//   - [INSToolbarItem.MaxSize]: The toolbar item’s maximum size.
+//   - [INSToolbarItem.SetMaxSize]
 //
 // See: https://developer.apple.com/documentation/AppKit/NSToolbarItem
 type INSToolbarItem interface {
@@ -324,6 +333,12 @@ type INSToolbarItem interface {
 
 	// A Boolean value that indicates whether the toolbar item can appear more than once in a toolbar.
 	AllowsDuplicatesInToolbar() bool
+	// The toolbar item’s minimum size.
+	MinSize() corefoundation.CGSize
+	SetMinSize(value corefoundation.CGSize)
+	// The toolbar item’s maximum size.
+	MaxSize() corefoundation.CGSize
+	SetMaxSize(value corefoundation.CGSize)
 
 	// Implemented to override the default action of enabling or disabling a specific menu item.
 	ValidateMenuItem(menuItem INSMenuItem) bool
@@ -348,6 +363,13 @@ func NewNSToolbarItem() NSToolbarItem {
 	return rv
 }
 
+// Deprecated: Use [NewNSToolbarItem] instead.
+//
+//go:fix inline
+func NewToolbarItem() NSToolbarItem {
+	return NewNSToolbarItem()
+}
+
 // Creates a toolbar item with the specified identifier.
 //
 // itemIdentifier: The identifier for the toolbar item. You use this value to identify the
@@ -359,10 +381,17 @@ func NewNSToolbarItem() NSToolbarItem {
 // A new toolbar item.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSToolbarItem/init(itemIdentifier:)
-func NewToolbarItemWithItemIdentifier(itemIdentifier NSToolbarItemIdentifier) NSToolbarItem {
+func NewNSToolbarItemWithItemIdentifier(itemIdentifier NSToolbarItemIdentifier) NSToolbarItem {
 	instance := getNSToolbarItemClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithItemIdentifier:"), objc.String(string(itemIdentifier)))
 	return NSToolbarItemFromID(rv)
+}
+
+// Deprecated: Use [NewNSToolbarItemWithItemIdentifier] instead.
+//
+//go:fix inline
+func NewToolbarItemWithItemIdentifier(itemIdentifier NSToolbarItemIdentifier) NSToolbarItem {
+	return NewNSToolbarItemWithItemIdentifier(itemIdentifier)
 }
 
 // Creates a toolbar item with the specified identifier.
@@ -614,11 +643,11 @@ func (t NSToolbarItem) SetTarget(value objectivec.IObject) {
 // manages the action directly.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSToolbarItem/action
-func (t NSToolbarItem) Action() objectivec.SEL {
+func (t NSToolbarItem) Action() objc.SEL {
 	rv := objc.Send[objc.SEL](t.ID, objc.Sel("action"))
-	return objectivec.SEL(rv)
+	return rv
 }
-func (t NSToolbarItem) SetAction(value objectivec.SEL) {
+func (t NSToolbarItem) SetAction(value objc.SEL) {
 	objc.Send[struct{}](t.ID, objc.Sel("setAction:"), value)
 }
 
@@ -841,6 +870,40 @@ func (t NSToolbarItem) SetAutovalidates(value bool) {
 func (t NSToolbarItem) AllowsDuplicatesInToolbar() bool {
 	rv := objc.Send[bool](t.ID, objc.Sel("allowsDuplicatesInToolbar"))
 	return rv
+}
+
+// The toolbar item’s minimum size.
+//
+// # Discussion
+//
+// See [Setting a Toolbar Item’s Size] for a discussion on item sizes.
+//
+// See: https://developer.apple.com/documentation/AppKit/NSToolbarItem/minSize
+//
+// [Setting a Toolbar Item’s Size]: https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/Toolbars/Tasks/SettingTBItemSize.html#//apple_ref/doc/uid/20000754
+func (t NSToolbarItem) MinSize() corefoundation.CGSize {
+	rv := objc.Send[corefoundation.CGSize](t.ID, objc.Sel("minSize"))
+	return corefoundation.CGSize(rv)
+}
+func (t NSToolbarItem) SetMinSize(value corefoundation.CGSize) {
+	objc.Send[struct{}](t.ID, objc.Sel("setMinSize:"), value)
+}
+
+// The toolbar item’s maximum size.
+//
+// # Discussion
+//
+// See [Setting a Toolbar Item’s Size] for a discussion on item sizes.
+//
+// See: https://developer.apple.com/documentation/AppKit/NSToolbarItem/maxSize
+//
+// [Setting a Toolbar Item’s Size]: https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/Toolbars/Tasks/SettingTBItemSize.html#//apple_ref/doc/uid/20000754
+func (t NSToolbarItem) MaxSize() corefoundation.CGSize {
+	rv := objc.Send[corefoundation.CGSize](t.ID, objc.Sel("maxSize"))
+	return corefoundation.CGSize(rv)
+}
+func (t NSToolbarItem) SetMaxSize(value corefoundation.CGSize) {
+	objc.Send[struct{}](t.ID, objc.Sel("setMaxSize:"), value)
 }
 
 // Protocol methods for NSMenuItemValidation

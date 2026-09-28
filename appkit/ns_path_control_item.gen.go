@@ -112,6 +112,13 @@ func NewNSPathControlItem() NSPathControlItem {
 	return rv
 }
 
+// Deprecated: Use [NewNSPathControlItem] instead.
+//
+//go:fix inline
+func NewPathControlItem() NSPathControlItem {
+	return NewNSPathControlItem()
+}
+
 // See: https://developer.apple.com/documentation/AppKit/NSPathControlItem/attributedTitle
 func (p NSPathControlItem) AttributedTitle() foundation.NSAttributedString {
 	rv := objc.Send[objc.ID](p.ID, objc.Sel("attributedTitle"))

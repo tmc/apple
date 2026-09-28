@@ -302,6 +302,10 @@ type INSSavePanel interface {
 	// [NSSavePanel]: Whether or not to show a control for selecting the type of the saved file. The control shows the types in `allowedContentTypes`. Default is [NO]. [NSOpenPanel]: Not used.
 	ShowsContentTypes() bool
 	SetShowsContentTypes(value bool)
+
+	// An array of filename extensions or UTIs that represent the allowed file types for the panel.
+	AllowedFileTypes() []string
+	SetAllowedFileTypes(value []string)
 }
 
 // Init initializes the instance.
@@ -321,6 +325,13 @@ func NewNSSavePanel() NSSavePanel {
 	class := getNSSavePanelClass()
 	rv := objc.Send[NSSavePanel](objc.ID(class.class), objc.Sel("new"))
 	return rv
+}
+
+// Deprecated: Use [NewNSSavePanel] instead.
+//
+//go:fix inline
+func NewSavePanel() NSSavePanel {
+	return NewNSSavePanel()
 }
 
 // Creates a titled window that contains the specified content view
@@ -348,9 +359,16 @@ func NewNSSavePanel() NSSavePanel {
 // retained to keep the window instance alive.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSWindow/init(contentViewController:)
-func NewSavePanelWindowWithContentViewController(contentViewController INSViewController) NSSavePanel {
+func NewNSSavePanelWindowWithContentViewController(contentViewController INSViewController) NSSavePanel {
 	rv := objc.Send[objc.ID](objc.ID(getNSSavePanelClass().class), objc.Sel("windowWithContentViewController:"), contentViewController)
 	return NSSavePanelFromID(rv)
+}
+
+// Deprecated: Use [NewNSSavePanelWindowWithContentViewController] instead.
+//
+//go:fix inline
+func NewSavePanelWindowWithContentViewController(contentViewController INSViewController) NSSavePanel {
+	return NewNSSavePanelWindowWithContentViewController(contentViewController)
 }
 
 // Creates a new responder object with data in an unarchiver.
@@ -358,10 +376,17 @@ func NewSavePanelWindowWithContentViewController(contentViewController INSViewCo
 // coder: An unarchiver object.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSResponder/init(coder:)
-func NewSavePanelWithCoder(coder foundation.INSCoder) NSSavePanel {
+func NewNSSavePanelWithCoder(coder foundation.INSCoder) NSSavePanel {
 	instance := getNSSavePanelClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSSavePanelFromID(rv)
+}
+
+// Deprecated: Use [NewNSSavePanelWithCoder] instead.
+//
+//go:fix inline
+func NewSavePanelWithCoder(coder foundation.INSCoder) NSSavePanel {
+	return NewNSSavePanelWithCoder(coder)
 }
 
 // Initializes the window with the specified values.
@@ -406,10 +431,17 @@ func NewSavePanelWithCoder(coder foundation.INSCoder) NSSavePanel {
 //
 // [NSWindow.StyleMask]: https://developer.apple.com/documentation/AppKit/NSWindow/StyleMask-swift.struct
 // [NSWindow.BackingStoreType]: https://developer.apple.com/documentation/AppKit/NSWindow/BackingStoreType
-func NewSavePanelWithContentRectStyleMaskBackingDefer(contentRect corefoundation.CGRect, style NSWindowStyleMask, backingStoreType NSBackingStoreType, flag bool) NSSavePanel {
+func NewNSSavePanelWithContentRectStyleMaskBackingDefer(contentRect corefoundation.CGRect, style NSWindowStyleMask, backingStoreType NSBackingStoreType, flag bool) NSSavePanel {
 	instance := getNSSavePanelClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithContentRect:styleMask:backing:defer:"), contentRect, style, backingStoreType, flag)
 	return NSSavePanelFromID(rv)
+}
+
+// Deprecated: Use [NewNSSavePanelWithContentRectStyleMaskBackingDefer] instead.
+//
+//go:fix inline
+func NewSavePanelWithContentRectStyleMaskBackingDefer(contentRect corefoundation.CGRect, style NSWindowStyleMask, backingStoreType NSBackingStoreType, flag bool) NSSavePanel {
+	return NewNSSavePanelWithContentRectStyleMaskBackingDefer(contentRect, style, backingStoreType, flag)
 }
 
 // Initializes an allocated window with the specified values.
@@ -457,10 +489,17 @@ func NewSavePanelWithContentRectStyleMaskBackingDefer(contentRect corefoundation
 //
 // [NSWindow.StyleMask]: https://developer.apple.com/documentation/AppKit/NSWindow/StyleMask-swift.struct
 // [NSWindow.BackingStoreType]: https://developer.apple.com/documentation/AppKit/NSWindow/BackingStoreType
-func NewSavePanelWithContentRectStyleMaskBackingDeferScreen(contentRect corefoundation.CGRect, style NSWindowStyleMask, backingStoreType NSBackingStoreType, flag bool, screen INSScreen) NSSavePanel {
+func NewNSSavePanelWithContentRectStyleMaskBackingDeferScreen(contentRect corefoundation.CGRect, style NSWindowStyleMask, backingStoreType NSBackingStoreType, flag bool, screen INSScreen) NSSavePanel {
 	instance := getNSSavePanelClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithContentRect:styleMask:backing:defer:screen:"), contentRect, style, backingStoreType, flag, screen)
 	return NSSavePanelFromID(rv)
+}
+
+// Deprecated: Use [NewNSSavePanelWithContentRectStyleMaskBackingDeferScreen] instead.
+//
+//go:fix inline
+func NewSavePanelWithContentRectStyleMaskBackingDeferScreen(contentRect corefoundation.CGRect, style NSWindowStyleMask, backingStoreType NSBackingStoreType, flag bool, screen INSScreen) NSSavePanel {
+	return NewNSSavePanelWithContentRectStyleMaskBackingDeferScreen(contentRect, style, backingStoreType, flag, screen)
 }
 
 // Presents the panel as a sheet modal to the specified window.
@@ -918,6 +957,40 @@ func (s NSSavePanel) ShowsContentTypes() bool {
 }
 func (s NSSavePanel) SetShowsContentTypes(value bool) {
 	objc.Send[struct{}](s.ID, objc.Sel("setShowsContentTypes:"), value)
+}
+
+// An array of filename extensions or UTIs that represent the allowed file
+// types for the panel.
+//
+// # Discussion
+//
+// Use this property to specify the file types for the user to select from. A
+// file type can be a common filename extension, or a UTI. The default value
+// of this property is `nil`, which indicates that any file type can be used.
+// If you specify an empty array for this parameter, the Save panel raises an
+// exception.
+//
+// If the user doesn’t select a type, the panel uses the first item in the
+// `allowedFileTypes` array. If [NSSavePanel.AllowsOtherFileTypes] is true,
+// and the user enters a filename extension that doesn’t match one of the
+// types in the array, AppKit prompts the user to confirm the choice.
+//
+// [NSOpenPanel]: In versions of macOS earlier than v10.6, this property is
+// ignored. For applications that link against v10.6 and higher, this property
+// determines which files the open panel enables. Don’t use the deprecated
+// methods to show the open panel (that is, the methods that take a “
+// parameter) because they will overwrite this value. The allowed file types
+// can be changed while the panel is running (for example, from an accessory
+// view). This is also known as the “enabled file types.” A `nil` value
+// indicates that all files should be enabled.
+//
+// See: https://developer.apple.com/documentation/AppKit/NSSavePanel/allowedFileTypes
+func (s NSSavePanel) AllowedFileTypes() []string {
+	rv := objc.Send[[]objc.ID](s.ID, objc.Sel("allowedFileTypes"))
+	return objc.ConvertSliceToStrings(rv)
+}
+func (s NSSavePanel) SetAllowedFileTypes(value []string) {
+	objc.Send[struct{}](s.ID, objc.Sel("setAllowedFileTypes:"), objectivec.StringSliceToNSArray(value))
 }
 
 // BeginSheetModalForWindow is a synchronous wrapper around [NSSavePanel.BeginSheetModalForWindowCompletionHandler].

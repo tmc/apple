@@ -140,6 +140,13 @@ func NewMPSGraphSingleGateRNNDescriptor() MPSGraphSingleGateRNNDescriptor {
 	return rv
 }
 
+// Deprecated: Use [NewMPSGraphSingleGateRNNDescriptor] instead.
+//
+//go:fix inline
+func NewGraphSingleGateRNNDescriptor() MPSGraphSingleGateRNNDescriptor {
+	return NewMPSGraphSingleGateRNNDescriptor()
+}
+
 // Creates a single gate RNN descriptor with default values.
 //
 // See: https://developer.apple.com/documentation/MetalPerformanceShadersGraph/MPSGraphSingleGateRNNDescriptor/descriptor

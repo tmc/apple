@@ -74,6 +74,8 @@ func (ac AVAudioUnitSamplerClass) Alloc() AVAudioUnitSampler {
 //   - [AVAudioUnitSampler.SetOverallGain]
 //   - [AVAudioUnitSampler.StereoPan]: An adjustment for the stereo panning of all the played notes.
 //   - [AVAudioUnitSampler.SetStereoPan]
+//   - [AVAudioUnitSampler.MasterGain]: An adjustment for the gain of all the played notes, in decibels.
+//   - [AVAudioUnitSampler.SetMasterGain]
 //
 // See: https://developer.apple.com/documentation/AVFAudio/AVAudioUnitSampler
 type AVAudioUnitSampler struct {
@@ -107,6 +109,8 @@ func AVAudioUnitSamplerFromID(id objc.ID) AVAudioUnitSampler {
 //   - [IAVAudioUnitSampler.SetOverallGain]
 //   - [IAVAudioUnitSampler.StereoPan]: An adjustment for the stereo panning of all the played notes.
 //   - [IAVAudioUnitSampler.SetStereoPan]
+//   - [IAVAudioUnitSampler.MasterGain]: An adjustment for the gain of all the played notes, in decibels.
+//   - [IAVAudioUnitSampler.SetMasterGain]
 //
 // See: https://developer.apple.com/documentation/AVFAudio/AVAudioUnitSampler
 type IAVAudioUnitSampler interface {
@@ -132,6 +136,9 @@ type IAVAudioUnitSampler interface {
 	// An adjustment for the stereo panning of all the played notes.
 	StereoPan() float32
 	SetStereoPan(value float32)
+	// An adjustment for the gain of all the played notes, in decibels.
+	MasterGain() float32
+	SetMasterGain(value float32)
 }
 
 // Init initializes the instance.
@@ -153,6 +160,13 @@ func NewAVAudioUnitSampler() AVAudioUnitSampler {
 	return rv
 }
 
+// Deprecated: Use [NewAVAudioUnitSampler] instead.
+//
+//go:fix inline
+func NewAudioUnitSampler() AVAudioUnitSampler {
+	return NewAVAudioUnitSampler()
+}
+
 // Creates a MIDI instrument audio unit with the component description you
 // specify.
 //
@@ -168,10 +182,17 @@ func NewAVAudioUnitSampler() AVAudioUnitSampler {
 // `kAudioUnitType_RemoteInstrument`.
 //
 // See: https://developer.apple.com/documentation/AVFAudio/AVAudioUnitMIDIInstrument/init(audioComponentDescription:)
-func NewAudioUnitSamplerWithAudioComponentDescription(description audiotoolbox.AudioComponentDescription) AVAudioUnitSampler {
+func NewAVAudioUnitSamplerWithAudioComponentDescription(description audiotoolbox.AudioComponentDescription) AVAudioUnitSampler {
 	instance := getAVAudioUnitSamplerClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithAudioComponentDescription:"), description)
 	return AVAudioUnitSamplerFromID(rv)
+}
+
+// Deprecated: Use [NewAVAudioUnitSamplerWithAudioComponentDescription] instead.
+//
+//go:fix inline
+func NewAudioUnitSamplerWithAudioComponentDescription(description audiotoolbox.AudioComponentDescription) AVAudioUnitSampler {
+	return NewAVAudioUnitSamplerWithAudioComponentDescription(description)
 }
 
 // Configures the sampler with the specified instrument file.
@@ -306,4 +327,20 @@ func (a AVAudioUnitSampler) StereoPan() float32 {
 }
 func (a AVAudioUnitSampler) SetStereoPan(value float32) {
 	objc.Send[struct{}](a.ID, objc.Sel("setStereoPan:"), value)
+}
+
+// An adjustment for the gain of all the played notes, in decibels.
+//
+// # Discussion
+//
+// The default value is `0.0` dB, and the range of valid values is `-90.0` dB
+// to `12.0` dB.
+//
+// See: https://developer.apple.com/documentation/AVFAudio/AVAudioUnitSampler/masterGain
+func (a AVAudioUnitSampler) MasterGain() float32 {
+	rv := objc.Send[float32](a.ID, objc.Sel("masterGain"))
+	return rv
+}
+func (a AVAudioUnitSampler) SetMasterGain(value float32) {
+	objc.Send[struct{}](a.ID, objc.Sel("setMasterGain:"), value)
 }

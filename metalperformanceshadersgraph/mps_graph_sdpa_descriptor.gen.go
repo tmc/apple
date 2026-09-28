@@ -130,13 +130,27 @@ func NewMPSGraphSDPADescriptor() MPSGraphSDPADescriptor {
 	return rv
 }
 
+// Deprecated: Use [NewMPSGraphSDPADescriptor] instead.
+//
+//go:fix inline
+func NewGraphSDPADescriptor() MPSGraphSDPADescriptor {
+	return NewMPSGraphSDPADescriptor()
+}
+
 // Creates a descriptor with the given scale and all other properties set to
 // their defaults (no mask, isCausal = NO, no sinks).
 //
 // See: https://developer.apple.com/documentation/MetalPerformanceShadersGraph/MPSGraphSDPADescriptor/init(scale:)
-func NewGraphSDPADescriptorWithScale(scale float32) MPSGraphSDPADescriptor {
+func NewMPSGraphSDPADescriptorWithScale(scale float32) MPSGraphSDPADescriptor {
 	rv := objc.Send[objc.ID](objc.ID(getMPSGraphSDPADescriptorClass().class), objc.Sel("descriptorWithScale:"), scale)
 	return MPSGraphSDPADescriptorFromID(rv)
+}
+
+// Deprecated: Use [NewMPSGraphSDPADescriptorWithScale] instead.
+//
+//go:fix inline
+func NewGraphSDPADescriptorWithScale(scale float32) MPSGraphSDPADescriptor {
+	return NewMPSGraphSDPADescriptorWithScale(scale)
 }
 
 // When YES, a causal (lower-triangular) mask is applied so that each query

@@ -107,6 +107,13 @@ func NewNSPathComponentCell() NSPathComponentCell {
 	return rv
 }
 
+// Deprecated: Use [NewNSPathComponentCell] instead.
+//
+//go:fix inline
+func NewPathComponentCell() NSPathComponentCell {
+	return NewNSPathComponentCell()
+}
+
 // Returns an [NSCell] object initialized with the specified image and set to
 // have the cell’s default menu.
 //
@@ -123,10 +130,17 @@ func NewNSPathComponentCell() NSPathComponentCell {
 // subclassing. See [NSCell] for the complete list.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSCell/init(imageCell:)
-func NewPathComponentCellImageCell(image INSImage) NSPathComponentCell {
+func NewNSPathComponentCellImageCell(image INSImage) NSPathComponentCell {
 	instance := getNSPathComponentCellClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initImageCell:"), image)
 	return NSPathComponentCellFromID(rv)
+}
+
+// Deprecated: Use [NewNSPathComponentCellImageCell] instead.
+//
+//go:fix inline
+func NewPathComponentCellImageCell(image INSImage) NSPathComponentCell {
+	return NewNSPathComponentCellImageCell(image)
 }
 
 // Initializes a text field cell that displays the specified string.
@@ -138,10 +152,17 @@ func NewPathComponentCellImageCell(image INSImage) NSPathComponentCell {
 // A text field cell that displays a string.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextFieldCell/init(textCell:)
-func NewPathComponentCellTextCell(string_ string) NSPathComponentCell {
+func NewNSPathComponentCellTextCell(string_ string) NSPathComponentCell {
 	instance := getNSPathComponentCellClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initTextCell:"), objc.String(string_))
 	return NSPathComponentCellFromID(rv)
+}
+
+// Deprecated: Use [NewNSPathComponentCellTextCell] instead.
+//
+//go:fix inline
+func NewPathComponentCellTextCell(string_ string) NSPathComponentCell {
+	return NewNSPathComponentCellTextCell(string_)
 }
 
 // Initializes a text field cell from data in the provided unarchiver.
@@ -153,10 +174,17 @@ func NewPathComponentCellTextCell(string_ string) NSPathComponentCell {
 // A text field cell that displays a string.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextFieldCell/init(coder:)
-func NewPathComponentCellWithCoder(coder foundation.INSCoder) NSPathComponentCell {
+func NewNSPathComponentCellWithCoder(coder foundation.INSCoder) NSPathComponentCell {
 	instance := getNSPathComponentCellClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSPathComponentCellFromID(rv)
+}
+
+// Deprecated: Use [NewNSPathComponentCellWithCoder] instead.
+//
+//go:fix inline
+func NewPathComponentCellWithCoder(coder foundation.INSCoder) NSPathComponentCell {
+	return NewNSPathComponentCellWithCoder(coder)
 }
 
 // The portion of the path from the root through the component represented by

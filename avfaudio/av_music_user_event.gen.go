@@ -117,15 +117,29 @@ func NewAVMusicUserEvent() AVMusicUserEvent {
 	return rv
 }
 
+// Deprecated: Use [NewAVMusicUserEvent] instead.
+//
+//go:fix inline
+func NewMusicUserEvent() AVMusicUserEvent {
+	return NewAVMusicUserEvent()
+}
+
 // Creates a user event with the data you specify.
 //
 // data: The contents a music track returns on callback.
 //
 // See: https://developer.apple.com/documentation/AVFAudio/AVMusicUserEvent/init(data:)
-func NewMusicUserEventWithData(data foundation.NSData) AVMusicUserEvent {
+func NewAVMusicUserEventWithData(data foundation.NSData) AVMusicUserEvent {
 	instance := getAVMusicUserEventClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithData:"), data)
 	return AVMusicUserEventFromID(rv)
+}
+
+// Deprecated: Use [NewAVMusicUserEventWithData] instead.
+//
+//go:fix inline
+func NewMusicUserEventWithData(data foundation.NSData) AVMusicUserEvent {
+	return NewAVMusicUserEventWithData(data)
 }
 
 // Creates a user event with the data you specify.

@@ -402,13 +402,27 @@ func NewNSTouchBarItem() NSTouchBarItem {
 	return rv
 }
 
+// Deprecated: Use [NewNSTouchBarItem] instead.
+//
+//go:fix inline
+func NewTouchBarItem() NSTouchBarItem {
+	return NewNSTouchBarItem()
+}
+
 // Initializes and returns a new item from a storyboard or nib file.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTouchBarItem/init(coder:)
-func NewTouchBarItemWithCoder(coder foundation.INSCoder) NSTouchBarItem {
+func NewNSTouchBarItemWithCoder(coder foundation.INSCoder) NSTouchBarItem {
 	instance := getNSTouchBarItemClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSTouchBarItemFromID(rv)
+}
+
+// Deprecated: Use [NewNSTouchBarItemWithCoder] instead.
+//
+//go:fix inline
+func NewTouchBarItemWithCoder(coder foundation.INSCoder) NSTouchBarItem {
+	return NewNSTouchBarItemWithCoder(coder)
 }
 
 // Creates a new item with the specified identifier.
@@ -419,10 +433,17 @@ func NewTouchBarItemWithCoder(coder foundation.INSCoder) NSTouchBarItem {
 // every item, except for space items.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTouchBarItem/init(identifier:)
-func NewTouchBarItemWithIdentifier(identifier NSTouchBarItemIdentifier) NSTouchBarItem {
+func NewNSTouchBarItemWithIdentifier(identifier NSTouchBarItemIdentifier) NSTouchBarItem {
 	instance := getNSTouchBarItemClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithIdentifier:"), objc.String(string(identifier)))
 	return NSTouchBarItemFromID(rv)
+}
+
+// Deprecated: Use [NewNSTouchBarItemWithIdentifier] instead.
+//
+//go:fix inline
+func NewTouchBarItemWithIdentifier(identifier NSTouchBarItemIdentifier) NSTouchBarItem {
+	return NewNSTouchBarItemWithIdentifier(identifier)
 }
 
 // Creates a new item with the specified identifier.

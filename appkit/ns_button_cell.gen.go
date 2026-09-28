@@ -105,6 +105,9 @@ func (nc NSButtonCellClass) Alloc() NSButtonCell {
 //
 // # Managing the Key Equivalent
 //
+//   - [NSButtonCell.SetKeyEquivalent]: The button’s key-equivalent character.
+//   - [NSButtonCell.KeyEquivalentFont]: The font used to draw the button’s key equivalent.
+//   - [NSButtonCell.SetKeyEquivalentFont]
 //   - [NSButtonCell.KeyEquivalentModifierMask]: The mask that identifies the modifier keys for the button’s key equivalent.
 //   - [NSButtonCell.SetKeyEquivalentModifierMask]
 //
@@ -114,6 +117,8 @@ func (nc NSButtonCellClass) Alloc() NSButtonCell {
 //   - [NSButtonCell.SetBackgroundColor]
 //   - [NSButtonCell.BezelStyle]: The appearance of the button’s border, if it has one.
 //   - [NSButtonCell.SetBezelStyle]
+//   - [NSButtonCell.GradientType]: The gradient of the button’s border.
+//   - [NSButtonCell.SetGradientType]
 //   - [NSButtonCell.ImageDimsWhenDisabled]: A Boolean value that indicates if the button’s image and text appear “dim” when the button is disabled.
 //   - [NSButtonCell.SetImageDimsWhenDisabled]
 //   - [NSButtonCell.IsTransparent]: A Boolean value that indicates if the button is transparent.
@@ -191,6 +196,9 @@ func NSButtonCellFromID(id objc.ID) NSButtonCell {
 //
 // # Managing the Key Equivalent
 //
+//   - [INSButtonCell.SetKeyEquivalent]: The button’s key-equivalent character.
+//   - [INSButtonCell.KeyEquivalentFont]: The font used to draw the button’s key equivalent.
+//   - [INSButtonCell.SetKeyEquivalentFont]
 //   - [INSButtonCell.KeyEquivalentModifierMask]: The mask that identifies the modifier keys for the button’s key equivalent.
 //   - [INSButtonCell.SetKeyEquivalentModifierMask]
 //
@@ -200,6 +208,8 @@ func NSButtonCellFromID(id objc.ID) NSButtonCell {
 //   - [INSButtonCell.SetBackgroundColor]
 //   - [INSButtonCell.BezelStyle]: The appearance of the button’s border, if it has one.
 //   - [INSButtonCell.SetBezelStyle]
+//   - [INSButtonCell.GradientType]: The gradient of the button’s border.
+//   - [INSButtonCell.SetGradientType]
 //   - [INSButtonCell.ImageDimsWhenDisabled]: A Boolean value that indicates if the button’s image and text appear “dim” when the button is disabled.
 //   - [INSButtonCell.SetImageDimsWhenDisabled]
 //   - [INSButtonCell.IsTransparent]: A Boolean value that indicates if the button is transparent.
@@ -266,6 +276,11 @@ type INSButtonCell interface {
 
 	// Topic: Managing the Key Equivalent
 
+	// The button’s key-equivalent character.
+	SetKeyEquivalent(value string)
+	// The font used to draw the button’s key equivalent.
+	KeyEquivalentFont() INSFont
+	SetKeyEquivalentFont(value INSFont)
 	// The mask that identifies the modifier keys for the button’s key equivalent.
 	KeyEquivalentModifierMask() NSEventModifierFlags
 	SetKeyEquivalentModifierMask(value NSEventModifierFlags)
@@ -278,6 +293,9 @@ type INSButtonCell interface {
 	// The appearance of the button’s border, if it has one.
 	BezelStyle() NSBezelStyle
 	SetBezelStyle(value NSBezelStyle)
+	// The gradient of the button’s border.
+	GradientType() NSGradientType
+	SetGradientType(value NSGradientType)
 	// A Boolean value that indicates if the button’s image and text appear “dim” when the button is disabled.
 	ImageDimsWhenDisabled() bool
 	SetImageDimsWhenDisabled(value bool)
@@ -341,25 +359,53 @@ func NewNSButtonCell() NSButtonCell {
 	return rv
 }
 
+// Deprecated: Use [NewNSButtonCell] instead.
+//
+//go:fix inline
+func NewButtonCell() NSButtonCell {
+	return NewNSButtonCell()
+}
+
 // See: https://developer.apple.com/documentation/AppKit/NSButtonCell/init(imageCell:)
-func NewButtonCellImageCell(image INSImage) NSButtonCell {
+func NewNSButtonCellImageCell(image INSImage) NSButtonCell {
 	instance := getNSButtonCellClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initImageCell:"), image)
 	return NSButtonCellFromID(rv)
 }
 
+// Deprecated: Use [NewNSButtonCellImageCell] instead.
+//
+//go:fix inline
+func NewButtonCellImageCell(image INSImage) NSButtonCell {
+	return NewNSButtonCellImageCell(image)
+}
+
 // See: https://developer.apple.com/documentation/AppKit/NSButtonCell/init(textCell:)
-func NewButtonCellTextCell(string_ string) NSButtonCell {
+func NewNSButtonCellTextCell(string_ string) NSButtonCell {
 	instance := getNSButtonCellClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initTextCell:"), objc.String(string_))
 	return NSButtonCellFromID(rv)
 }
 
+// Deprecated: Use [NewNSButtonCellTextCell] instead.
+//
+//go:fix inline
+func NewButtonCellTextCell(string_ string) NSButtonCell {
+	return NewNSButtonCellTextCell(string_)
+}
+
 // See: https://developer.apple.com/documentation/AppKit/NSButtonCell/init(coder:)
-func NewButtonCellWithCoder(coder foundation.INSCoder) NSButtonCell {
+func NewNSButtonCellWithCoder(coder foundation.INSCoder) NSButtonCell {
 	instance := getNSButtonCellClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSButtonCellFromID(rv)
+}
+
+// Deprecated: Use [NewNSButtonCellWithCoder] instead.
+//
+//go:fix inline
+func NewButtonCellWithCoder(coder foundation.INSCoder) NSButtonCell {
+	return NewNSButtonCellWithCoder(coder)
 }
 
 // Sets the message delay and interval for the button.
@@ -614,6 +660,34 @@ func (b NSButtonCell) SetImageScaling(value NSImageScaling) {
 	objc.Send[struct{}](b.ID, objc.Sel("setImageScaling:"), value)
 }
 
+// SetKeyEquivalent sets the keyEquivalent property. The superclass provides its getter.
+//
+// See: https://developer.apple.com/documentation/AppKit/NSButtonCell/keyEquivalent
+func (b NSButtonCell) SetKeyEquivalent(value string) {
+	objc.Send[struct{}](b.ID, objc.Sel("setKeyEquivalent:"), objc.String(value))
+}
+
+// The font used to draw the button’s key equivalent.
+//
+// # Discussion
+//
+// The value of this property is the font object that describes the font used
+// to draw the button’s key equivalent. If the property value is `nil`, the
+// button doesn’t have a key equivalent. Setting this property redraws the
+// button if necessary. Setting this property on a button that has no key
+// equivalent does nothing.
+//
+// Note that the default font is the same as the font used to draw the title.
+//
+// See: https://developer.apple.com/documentation/AppKit/NSButtonCell/keyEquivalentFont
+func (b NSButtonCell) KeyEquivalentFont() INSFont {
+	rv := objc.Send[objc.ID](b.ID, objc.Sel("keyEquivalentFont"))
+	return NSFontFromID(objc.ID(rv))
+}
+func (b NSButtonCell) SetKeyEquivalentFont(value INSFont) {
+	objc.Send[struct{}](b.ID, objc.Sel("setKeyEquivalentFont:"), value)
+}
+
 // The mask that identifies the modifier keys for the button’s key
 // equivalent.
 //
@@ -658,18 +732,42 @@ func (b NSButtonCell) SetBackgroundColor(value INSColor) {
 // values. If a button is borderless, the value of this property is ignored.
 //
 // A button uses shading to look like it’s sticking out or pushed in. You
-// can set the shading with the [gradientType] property.
+// can set the shading with the [NSButtonCell.GradientType] property.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSButtonCell/bezelStyle
 //
 // [NSButton.BezelStyle]: https://developer.apple.com/documentation/AppKit/NSButton/BezelStyle-swift.enum
-// [gradientType]: https://developer.apple.com/documentation/AppKit/NSButtonCell/gradientType
 func (b NSButtonCell) BezelStyle() NSBezelStyle {
 	rv := objc.Send[NSBezelStyle](b.ID, objc.Sel("bezelStyle"))
 	return NSBezelStyle(rv)
 }
 func (b NSButtonCell) SetBezelStyle(value NSBezelStyle) {
 	objc.Send[struct{}](b.ID, objc.Sel("setBezelStyle:"), value)
+}
+
+// The gradient of the button’s border.
+//
+// # Discussion
+//
+// The value of this property is a constant that specifies the gradient used
+// for the button’s border. See [NSButton.GradientType] for a list of
+// possible values.
+//
+// If the button has no border, setting this property has no effect on the
+// button’s appearance. A concave gradient is darkest in the top-left
+// corner; a convex gradient is darkest in the bottom-right corner. Weak
+// versus strong is how much contrast exists between the colors used in
+// opposite corners.
+//
+// See: https://developer.apple.com/documentation/AppKit/NSButtonCell/gradientType
+//
+// [NSButton.GradientType]: https://developer.apple.com/documentation/AppKit/NSButton/GradientType
+func (b NSButtonCell) GradientType() NSGradientType {
+	rv := objc.Send[NSGradientType](b.ID, objc.Sel("gradientType"))
+	return NSGradientType(rv)
+}
+func (b NSButtonCell) SetGradientType(value NSGradientType) {
+	objc.Send[struct{}](b.ID, objc.Sel("setGradientType:"), value)
 }
 
 // A Boolean value that indicates if the button’s image and text appear

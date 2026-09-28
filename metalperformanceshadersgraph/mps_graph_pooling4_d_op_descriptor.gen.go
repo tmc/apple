@@ -174,6 +174,13 @@ func NewMPSGraphPooling4DOpDescriptor() MPSGraphPooling4DOpDescriptor {
 	return rv
 }
 
+// Deprecated: Use [NewMPSGraphPooling4DOpDescriptor] instead.
+//
+//go:fix inline
+func NewGraphPooling4DOpDescriptor() MPSGraphPooling4DOpDescriptor {
+	return NewMPSGraphPooling4DOpDescriptor()
+}
+
 // Creates a 4D pooling descriptor with default values.
 //
 // kernelSizes: See `kernelSizes` property.
@@ -185,9 +192,16 @@ func NewMPSGraphPooling4DOpDescriptor() MPSGraphPooling4DOpDescriptor {
 // The descriptor on autoreleasepool.
 //
 // See: https://developer.apple.com/documentation/MetalPerformanceShadersGraph/MPSGraphPooling4DOpDescriptor/init(kernelSizes:paddingStyle:)
-func NewGraphPooling4DOpDescriptorWithKernelSizesPaddingStyle(kernelSizes []foundation.NSNumber, paddingStyle MPSGraphPaddingStyle) MPSGraphPooling4DOpDescriptor {
+func NewMPSGraphPooling4DOpDescriptorWithKernelSizesPaddingStyle(kernelSizes []foundation.NSNumber, paddingStyle MPSGraphPaddingStyle) MPSGraphPooling4DOpDescriptor {
 	rv := objc.Send[objc.ID](objc.ID(getMPSGraphPooling4DOpDescriptorClass().class), objc.Sel("descriptorWithKernelSizes:paddingStyle:"), objectivec.IObjectSliceToNSArray(kernelSizes), paddingStyle)
 	return MPSGraphPooling4DOpDescriptorFromID(rv)
+}
+
+// Deprecated: Use [NewMPSGraphPooling4DOpDescriptorWithKernelSizesPaddingStyle] instead.
+//
+//go:fix inline
+func NewGraphPooling4DOpDescriptorWithKernelSizesPaddingStyle(kernelSizes []foundation.NSNumber, paddingStyle MPSGraphPaddingStyle) MPSGraphPooling4DOpDescriptor {
+	return NewMPSGraphPooling4DOpDescriptorWithKernelSizesPaddingStyle(kernelSizes, paddingStyle)
 }
 
 // Creates a 4D pooling descriptor with given values.
@@ -207,9 +221,16 @@ func NewGraphPooling4DOpDescriptorWithKernelSizesPaddingStyle(kernelSizes []foun
 // The descriptor on autoreleasepool.
 //
 // See: https://developer.apple.com/documentation/MetalPerformanceShadersGraph/MPSGraphPooling4DOpDescriptor/init(kernelSizes:strides:dilationRates:paddingValues:paddingStyle:)
-func NewGraphPooling4DOpDescriptorWithKernelSizesStridesDilationRatesPaddingValuesPaddingStyle(kernelSizes []foundation.NSNumber, strides []foundation.NSNumber, dilationRates []foundation.NSNumber, paddingValues []foundation.NSNumber, paddingStyle MPSGraphPaddingStyle) MPSGraphPooling4DOpDescriptor {
+func NewMPSGraphPooling4DOpDescriptorWithKernelSizesStridesDilationRatesPaddingValuesPaddingStyle(kernelSizes []foundation.NSNumber, strides []foundation.NSNumber, dilationRates []foundation.NSNumber, paddingValues []foundation.NSNumber, paddingStyle MPSGraphPaddingStyle) MPSGraphPooling4DOpDescriptor {
 	rv := objc.Send[objc.ID](objc.ID(getMPSGraphPooling4DOpDescriptorClass().class), objc.Sel("descriptorWithKernelSizes:strides:dilationRates:paddingValues:paddingStyle:"), objectivec.IObjectSliceToNSArray(kernelSizes), objectivec.IObjectSliceToNSArray(strides), objectivec.IObjectSliceToNSArray(dilationRates), objectivec.IObjectSliceToNSArray(paddingValues), paddingStyle)
 	return MPSGraphPooling4DOpDescriptorFromID(rv)
+}
+
+// Deprecated: Use [NewMPSGraphPooling4DOpDescriptorWithKernelSizesStridesDilationRatesPaddingValuesPaddingStyle] instead.
+//
+//go:fix inline
+func NewGraphPooling4DOpDescriptorWithKernelSizesStridesDilationRatesPaddingValuesPaddingStyle(kernelSizes []foundation.NSNumber, strides []foundation.NSNumber, dilationRates []foundation.NSNumber, paddingValues []foundation.NSNumber, paddingStyle MPSGraphPaddingStyle) MPSGraphPooling4DOpDescriptor {
+	return NewMPSGraphPooling4DOpDescriptorWithKernelSizesStridesDilationRatesPaddingValuesPaddingStyle(kernelSizes, strides, dilationRates, paddingValues, paddingStyle)
 }
 
 // Affects how MPSGraph computes the output size: if set to [YES] then output

@@ -6,7 +6,6 @@ package avfaudio
 
 import (
 	"github.com/tmc/apple/objc"
-	"github.com/tmc/apple/objectivec"
 )
 
 // An array of channel descriptions associated with the audio recorder.
@@ -21,12 +20,10 @@ import (
 // See: https://developer.apple.com/documentation/AVFAudio/AVAudioRecorder/channelAssignments
 //
 // [AVNumberOfChannelsKey]: https://developer.apple.com/documentation/AVFAudio/AVNumberOfChannelsKey
-func (a AVAudioRecorder) ChannelAssignments() []objectivec.IObject {
+func (a AVAudioRecorder) ChannelAssignments() []objc.ID {
 	rv := objc.Send[[]objc.ID](a.ID, objc.Sel("channelAssignments"))
-	return objc.ConvertSlice(rv, func(id objc.ID) objectivec.IObject {
-		return objectivec.Object{ID: id}
-	})
+	return rv
 }
-func (a AVAudioRecorder) SetChannelAssignments(value []objectivec.IObject) {
-	objc.Send[struct{}](a.ID, objc.Sel("setChannelAssignments:"), objectivec.IObjectSliceToNSArray(value))
+func (a AVAudioRecorder) SetChannelAssignments(value []objc.ID) {
+	objc.Send[struct{}](a.ID, objc.Sel("setChannelAssignments:"), value)
 }

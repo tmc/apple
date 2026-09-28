@@ -387,6 +387,13 @@ func NewSKPhysicsBody() SKPhysicsBody {
 	return rv
 }
 
+// Deprecated: Use [NewSKPhysicsBody] instead.
+//
+//go:fix inline
+func NewPhysicsBody() SKPhysicsBody {
+	return NewSKPhysicsBody()
+}
+
 // Creates a physics body that’s shaped like a union of the argument physics
 // bodies.
 //
@@ -412,9 +419,16 @@ func NewSKPhysicsBody() SKPhysicsBody {
 // the shapes of the child bodies are used.
 //
 // See: https://developer.apple.com/documentation/SpriteKit/SKPhysicsBody/init(bodies:)
-func NewPhysicsBodyWithBodies(bodies []SKPhysicsBody) SKPhysicsBody {
+func NewSKPhysicsBodyWithBodies(bodies []SKPhysicsBody) SKPhysicsBody {
 	rv := objc.Send[objc.ID](objc.ID(getSKPhysicsBodyClass().class), objc.Sel("bodyWithBodies:"), objectivec.IObjectSliceToNSArray(bodies))
 	return SKPhysicsBodyFromID(rv)
+}
+
+// Deprecated: Use [NewSKPhysicsBodyWithBodies] instead.
+//
+//go:fix inline
+func NewPhysicsBodyWithBodies(bodies []SKPhysicsBody) SKPhysicsBody {
+	return NewSKPhysicsBodyWithBodies(bodies)
 }
 
 // Creates a circular physics body centered on the owning node’s origin.
@@ -440,9 +454,16 @@ func NewPhysicsBodyWithBodies(bodies []SKPhysicsBody) SKPhysicsBody {
 // other source, such as a property list.
 //
 // See: https://developer.apple.com/documentation/SpriteKit/SKPhysicsBody/init(circleOfRadius:)
-func NewPhysicsBodyWithCircleOfRadius(r float64) SKPhysicsBody {
+func NewSKPhysicsBodyWithCircleOfRadius(r float64) SKPhysicsBody {
 	rv := objc.Send[objc.ID](objc.ID(getSKPhysicsBodyClass().class), objc.Sel("bodyWithCircleOfRadius:"), r)
 	return SKPhysicsBodyFromID(rv)
+}
+
+// Deprecated: Use [NewSKPhysicsBodyWithCircleOfRadius] instead.
+//
+//go:fix inline
+func NewPhysicsBodyWithCircleOfRadius(r float64) SKPhysicsBody {
+	return NewSKPhysicsBodyWithCircleOfRadius(r)
 }
 
 // Creates a circular physics body centered on an arbitrary point.
@@ -456,9 +477,16 @@ func NewPhysicsBodyWithCircleOfRadius(r float64) SKPhysicsBody {
 // A new volume-based physics body.
 //
 // See: https://developer.apple.com/documentation/SpriteKit/SKPhysicsBody/init(circleOfRadius:center:)
-func NewPhysicsBodyWithCircleOfRadiusCenter(r float64, center corefoundation.CGPoint) SKPhysicsBody {
+func NewSKPhysicsBodyWithCircleOfRadiusCenter(r float64, center corefoundation.CGPoint) SKPhysicsBody {
 	rv := objc.Send[objc.ID](objc.ID(getSKPhysicsBodyClass().class), objc.Sel("bodyWithCircleOfRadius:center:"), r, center)
 	return SKPhysicsBodyFromID(rv)
+}
+
+// Deprecated: Use [NewSKPhysicsBodyWithCircleOfRadiusCenter] instead.
+//
+//go:fix inline
+func NewPhysicsBodyWithCircleOfRadiusCenter(r float64, center corefoundation.CGPoint) SKPhysicsBody {
+	return NewSKPhysicsBodyWithCircleOfRadiusCenter(r, center)
 }
 
 // Creates an edge chain from a path.
@@ -477,9 +505,16 @@ func NewPhysicsBodyWithCircleOfRadiusCenter(r float64, center corefoundation.CGP
 // with volume-based physics bodies.
 //
 // See: https://developer.apple.com/documentation/SpriteKit/SKPhysicsBody/init(edgeChainFrom:)
-func NewPhysicsBodyWithEdgeChainFromPath(path coregraphics.CGPathRef) SKPhysicsBody {
+func NewSKPhysicsBodyWithEdgeChainFromPath(path coregraphics.CGPathRef) SKPhysicsBody {
 	rv := objc.Send[objc.ID](objc.ID(getSKPhysicsBodyClass().class), objc.Sel("bodyWithEdgeChainFromPath:"), path)
 	return SKPhysicsBodyFromID(rv)
+}
+
+// Deprecated: Use [NewSKPhysicsBodyWithEdgeChainFromPath] instead.
+//
+//go:fix inline
+func NewPhysicsBodyWithEdgeChainFromPath(path coregraphics.CGPathRef) SKPhysicsBody {
+	return NewSKPhysicsBodyWithEdgeChainFromPath(path)
 }
 
 // Creates an edge between two points.
@@ -499,9 +534,16 @@ func NewPhysicsBodyWithEdgeChainFromPath(path coregraphics.CGPathRef) SKPhysicsB
 // with volume-based physics bodies.
 //
 // See: https://developer.apple.com/documentation/SpriteKit/SKPhysicsBody/init(edgeFrom:to:)
-func NewPhysicsBodyWithEdgeFromPointToPoint(p1 corefoundation.CGPoint, p2 corefoundation.CGPoint) SKPhysicsBody {
+func NewSKPhysicsBodyWithEdgeFromPointToPoint(p1 corefoundation.CGPoint, p2 corefoundation.CGPoint) SKPhysicsBody {
 	rv := objc.Send[objc.ID](objc.ID(getSKPhysicsBodyClass().class), objc.Sel("bodyWithEdgeFromPoint:toPoint:"), p1, p2)
 	return SKPhysicsBodyFromID(rv)
+}
+
+// Deprecated: Use [NewSKPhysicsBodyWithEdgeFromPointToPoint] instead.
+//
+//go:fix inline
+func NewPhysicsBodyWithEdgeFromPointToPoint(p1 corefoundation.CGPoint, p2 corefoundation.CGPoint) SKPhysicsBody {
+	return NewSKPhysicsBodyWithEdgeFromPointToPoint(p1, p2)
 }
 
 // Creates an edge loop from a path.
@@ -523,9 +565,16 @@ func NewPhysicsBodyWithEdgeFromPointToPoint(p1 corefoundation.CGPoint, p2 corefo
 // with volume-based physics bodies.
 //
 // See: https://developer.apple.com/documentation/SpriteKit/SKPhysicsBody/init(edgeLoopFrom:)-5grxu
-func NewPhysicsBodyWithEdgeLoopFromPath(path coregraphics.CGPathRef) SKPhysicsBody {
+func NewSKPhysicsBodyWithEdgeLoopFromPath(path coregraphics.CGPathRef) SKPhysicsBody {
 	rv := objc.Send[objc.ID](objc.ID(getSKPhysicsBodyClass().class), objc.Sel("bodyWithEdgeLoopFromPath:"), path)
 	return SKPhysicsBodyFromID(rv)
+}
+
+// Deprecated: Use [NewSKPhysicsBodyWithEdgeLoopFromPath] instead.
+//
+//go:fix inline
+func NewPhysicsBodyWithEdgeLoopFromPath(path coregraphics.CGPathRef) SKPhysicsBody {
+	return NewSKPhysicsBodyWithEdgeLoopFromPath(path)
 }
 
 // Creates an edge loop from a rectangle.
@@ -544,9 +593,16 @@ func NewPhysicsBodyWithEdgeLoopFromPath(path coregraphics.CGPathRef) SKPhysicsBo
 // with volume-based physics bodies.
 //
 // See: https://developer.apple.com/documentation/SpriteKit/SKPhysicsBody/init(edgeLoopFrom:)-8sqfy
-func NewPhysicsBodyWithEdgeLoopFromRect(rect corefoundation.CGRect) SKPhysicsBody {
+func NewSKPhysicsBodyWithEdgeLoopFromRect(rect corefoundation.CGRect) SKPhysicsBody {
 	rv := objc.Send[objc.ID](objc.ID(getSKPhysicsBodyClass().class), objc.Sel("bodyWithEdgeLoopFromRect:"), rect)
 	return SKPhysicsBodyFromID(rv)
+}
+
+// Deprecated: Use [NewSKPhysicsBodyWithEdgeLoopFromRect] instead.
+//
+//go:fix inline
+func NewPhysicsBodyWithEdgeLoopFromRect(rect corefoundation.CGRect) SKPhysicsBody {
+	return NewSKPhysicsBodyWithEdgeLoopFromRect(rect)
 }
 
 // Creates a polygonal physics body.
@@ -560,9 +616,16 @@ func NewPhysicsBodyWithEdgeLoopFromRect(rect corefoundation.CGRect) SKPhysicsBod
 // A new volume-based physics body.
 //
 // See: https://developer.apple.com/documentation/SpriteKit/SKPhysicsBody/init(polygonFrom:)
-func NewPhysicsBodyWithPolygonFromPath(path coregraphics.CGPathRef) SKPhysicsBody {
+func NewSKPhysicsBodyWithPolygonFromPath(path coregraphics.CGPathRef) SKPhysicsBody {
 	rv := objc.Send[objc.ID](objc.ID(getSKPhysicsBodyClass().class), objc.Sel("bodyWithPolygonFromPath:"), path)
 	return SKPhysicsBodyFromID(rv)
+}
+
+// Deprecated: Use [NewSKPhysicsBodyWithPolygonFromPath] instead.
+//
+//go:fix inline
+func NewPhysicsBodyWithPolygonFromPath(path coregraphics.CGPathRef) SKPhysicsBody {
+	return NewSKPhysicsBodyWithPolygonFromPath(path)
 }
 
 // Creates a rectangular physics body centered on the owning node’s origin.
@@ -574,9 +637,16 @@ func NewPhysicsBodyWithPolygonFromPath(path coregraphics.CGPathRef) SKPhysicsBod
 // A new volume-based physics body.
 //
 // See: https://developer.apple.com/documentation/SpriteKit/SKPhysicsBody/init(rectangleOf:)
-func NewPhysicsBodyWithRectangleOfSize(s corefoundation.CGSize) SKPhysicsBody {
+func NewSKPhysicsBodyWithRectangleOfSize(s corefoundation.CGSize) SKPhysicsBody {
 	rv := objc.Send[objc.ID](objc.ID(getSKPhysicsBodyClass().class), objc.Sel("bodyWithRectangleOfSize:"), s)
 	return SKPhysicsBodyFromID(rv)
+}
+
+// Deprecated: Use [NewSKPhysicsBodyWithRectangleOfSize] instead.
+//
+//go:fix inline
+func NewPhysicsBodyWithRectangleOfSize(s corefoundation.CGSize) SKPhysicsBody {
+	return NewSKPhysicsBodyWithRectangleOfSize(s)
 }
 
 // Creates a rectangular physics body centered on an arbitrary point.
@@ -590,9 +660,16 @@ func NewPhysicsBodyWithRectangleOfSize(s corefoundation.CGSize) SKPhysicsBody {
 // A new volume-based physics body.
 //
 // See: https://developer.apple.com/documentation/SpriteKit/SKPhysicsBody/init(rectangleOf:center:)
-func NewPhysicsBodyWithRectangleOfSizeCenter(s corefoundation.CGSize, center corefoundation.CGPoint) SKPhysicsBody {
+func NewSKPhysicsBodyWithRectangleOfSizeCenter(s corefoundation.CGSize, center corefoundation.CGPoint) SKPhysicsBody {
 	rv := objc.Send[objc.ID](objc.ID(getSKPhysicsBodyClass().class), objc.Sel("bodyWithRectangleOfSize:center:"), s, center)
 	return SKPhysicsBodyFromID(rv)
+}
+
+// Deprecated: Use [NewSKPhysicsBodyWithRectangleOfSizeCenter] instead.
+//
+//go:fix inline
+func NewPhysicsBodyWithRectangleOfSizeCenter(s corefoundation.CGSize, center corefoundation.CGPoint) SKPhysicsBody {
+	return NewSKPhysicsBodyWithRectangleOfSizeCenter(s, center)
 }
 
 // Creates a physics body from the contents of a texture, capturing only the
@@ -620,9 +697,16 @@ func NewPhysicsBodyWithRectangleOfSizeCenter(s corefoundation.CGSize, center cor
 // keeping them would cause a significant performance penalty.
 //
 // See: https://developer.apple.com/documentation/SpriteKit/SKPhysicsBody/init(texture:alphaThreshold:size:)
-func NewPhysicsBodyWithTextureAlphaThresholdSize(texture ISKTexture, alphaThreshold float32, size corefoundation.CGSize) SKPhysicsBody {
+func NewSKPhysicsBodyWithTextureAlphaThresholdSize(texture ISKTexture, alphaThreshold float32, size corefoundation.CGSize) SKPhysicsBody {
 	rv := objc.Send[objc.ID](objc.ID(getSKPhysicsBodyClass().class), objc.Sel("bodyWithTexture:alphaThreshold:size:"), texture, alphaThreshold, size)
 	return SKPhysicsBodyFromID(rv)
+}
+
+// Deprecated: Use [NewSKPhysicsBodyWithTextureAlphaThresholdSize] instead.
+//
+//go:fix inline
+func NewPhysicsBodyWithTextureAlphaThresholdSize(texture ISKTexture, alphaThreshold float32, size corefoundation.CGSize) SKPhysicsBody {
+	return NewSKPhysicsBodyWithTextureAlphaThresholdSize(texture, alphaThreshold, size)
 }
 
 // Creates a physics body from the contents of a texture.
@@ -646,9 +730,16 @@ func NewPhysicsBodyWithTextureAlphaThresholdSize(texture ISKTexture, alphaThresh
 // performance penalty.
 //
 // See: https://developer.apple.com/documentation/SpriteKit/SKPhysicsBody/init(texture:size:)
-func NewPhysicsBodyWithTextureSize(texture ISKTexture, size corefoundation.CGSize) SKPhysicsBody {
+func NewSKPhysicsBodyWithTextureSize(texture ISKTexture, size corefoundation.CGSize) SKPhysicsBody {
 	rv := objc.Send[objc.ID](objc.ID(getSKPhysicsBodyClass().class), objc.Sel("bodyWithTexture:size:"), texture, size)
 	return SKPhysicsBodyFromID(rv)
+}
+
+// Deprecated: Use [NewSKPhysicsBodyWithTextureSize] instead.
+//
+//go:fix inline
+func NewPhysicsBodyWithTextureSize(texture ISKTexture, size corefoundation.CGSize) SKPhysicsBody {
+	return NewSKPhysicsBodyWithTextureSize(texture, size)
 }
 
 // The physics bodies that this physics body is in contact with.

@@ -205,6 +205,13 @@ func NewWKWebsiteDataStore() WKWebsiteDataStore {
 	return rv
 }
 
+// Deprecated: Use [NewWKWebsiteDataStore] instead.
+//
+//go:fix inline
+func NewWebsiteDataStore() WKWebsiteDataStore {
+	return NewWKWebsiteDataStore()
+}
+
 // Returns the persistent data store with the unique identifier you provide.
 //
 // identifier: An identifier that uniquely identifies a data store.
@@ -218,16 +225,30 @@ func NewWKWebsiteDataStore() WKWebsiteDataStore {
 // This method throws an exception if the identifier is not valid.
 //
 // See: https://developer.apple.com/documentation/WebKit/WKWebsiteDataStore/init(forIdentifier:)
-func NewWebsiteDataStoreForIdentifier(identifier foundation.NSUUID) WKWebsiteDataStore {
+func NewWKWebsiteDataStoreForIdentifier(identifier foundation.NSUUID) WKWebsiteDataStore {
 	rv := objc.Send[objc.ID](objc.ID(getWKWebsiteDataStoreClass().class), objc.Sel("dataStoreForIdentifier:"), identifier)
 	return WKWebsiteDataStoreFromID(rv)
 }
 
+// Deprecated: Use [NewWKWebsiteDataStoreForIdentifier] instead.
+//
+//go:fix inline
+func NewWebsiteDataStoreForIdentifier(identifier foundation.NSUUID) WKWebsiteDataStore {
+	return NewWKWebsiteDataStoreForIdentifier(identifier)
+}
+
 // See: https://developer.apple.com/documentation/WebKit/WKWebsiteDataStore/init(coder:)
-func NewWebsiteDataStoreWithCoder(coder foundation.INSCoder) WKWebsiteDataStore {
+func NewWKWebsiteDataStoreWithCoder(coder foundation.INSCoder) WKWebsiteDataStore {
 	instance := getWKWebsiteDataStoreClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return WKWebsiteDataStoreFromID(rv)
+}
+
+// Deprecated: Use [NewWKWebsiteDataStoreWithCoder] instead.
+//
+//go:fix inline
+func NewWebsiteDataStoreWithCoder(coder foundation.INSCoder) WKWebsiteDataStore {
+	return NewWKWebsiteDataStoreWithCoder(coder)
 }
 
 // Fetches the specified types of records from the data store.

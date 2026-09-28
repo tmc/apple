@@ -191,25 +191,53 @@ func NewNSMenuItemCell() NSMenuItemCell {
 	return rv
 }
 
+// Deprecated: Use [NewNSMenuItemCell] instead.
+//
+//go:fix inline
+func NewMenuItemCell() NSMenuItemCell {
+	return NewNSMenuItemCell()
+}
+
 // See: https://developer.apple.com/documentation/AppKit/NSButtonCell/init(imageCell:)
-func NewMenuItemCellImageCell(image INSImage) NSMenuItemCell {
+func NewNSMenuItemCellImageCell(image INSImage) NSMenuItemCell {
 	instance := getNSMenuItemCellClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initImageCell:"), image)
 	return NSMenuItemCellFromID(rv)
 }
 
+// Deprecated: Use [NewNSMenuItemCellImageCell] instead.
+//
+//go:fix inline
+func NewMenuItemCellImageCell(image INSImage) NSMenuItemCell {
+	return NewNSMenuItemCellImageCell(image)
+}
+
 // See: https://developer.apple.com/documentation/AppKit/NSMenuItemCell/init(textCell:)
-func NewMenuItemCellTextCell(string_ string) NSMenuItemCell {
+func NewNSMenuItemCellTextCell(string_ string) NSMenuItemCell {
 	instance := getNSMenuItemCellClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initTextCell:"), objc.String(string_))
 	return NSMenuItemCellFromID(rv)
 }
 
+// Deprecated: Use [NewNSMenuItemCellTextCell] instead.
+//
+//go:fix inline
+func NewMenuItemCellTextCell(string_ string) NSMenuItemCell {
+	return NewNSMenuItemCellTextCell(string_)
+}
+
 // See: https://developer.apple.com/documentation/AppKit/NSMenuItemCell/init(coder:)
-func NewMenuItemCellWithCoder(coder foundation.INSCoder) NSMenuItemCell {
+func NewNSMenuItemCellWithCoder(coder foundation.INSCoder) NSMenuItemCell {
 	instance := getNSMenuItemCellClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSMenuItemCellFromID(rv)
+}
+
+// Deprecated: Use [NewNSMenuItemCellWithCoder] instead.
+//
+//go:fix inline
+func NewMenuItemCellWithCoder(coder foundation.INSCoder) NSMenuItemCell {
+	return NewNSMenuItemCellWithCoder(coder)
 }
 
 // Calculates the minimum required width and height of the receiver’s menu

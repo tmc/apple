@@ -142,6 +142,13 @@ func NewAVAudioUnit() AVAudioUnit {
 	return rv
 }
 
+// Deprecated: Use [NewAVAudioUnit] instead.
+//
+//go:fix inline
+func NewAudioUnit() AVAudioUnit {
+	return NewAVAudioUnit()
+}
+
 // Loads an audio unit using a specified preset.
 //
 // url: The URL of an audio unit preset file.

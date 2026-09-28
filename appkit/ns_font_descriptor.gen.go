@@ -233,11 +233,25 @@ func NewNSFontDescriptor() NSFontDescriptor {
 	return rv
 }
 
+// Deprecated: Use [NewNSFontDescriptor] instead.
+//
+//go:fix inline
+func NewFontDescriptor() NSFontDescriptor {
+	return NewNSFontDescriptor()
+}
+
 // See: https://developer.apple.com/documentation/AppKit/NSFontDescriptor/init(coder:)
-func NewFontDescriptorWithCoder(coder foundation.INSCoder) NSFontDescriptor {
+func NewNSFontDescriptorWithCoder(coder foundation.INSCoder) NSFontDescriptor {
 	instance := getNSFontDescriptorClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSFontDescriptorFromID(rv)
+}
+
+// Deprecated: Use [NewNSFontDescriptorWithCoder] instead.
+//
+//go:fix inline
+func NewFontDescriptorWithCoder(coder foundation.INSCoder) NSFontDescriptor {
+	return NewNSFontDescriptorWithCoder(coder)
 }
 
 // Initializes and returns a new font descriptor with the specified
@@ -251,10 +265,17 @@ func NewFontDescriptorWithCoder(coder foundation.INSCoder) NSFontDescriptor {
 // The new font descriptor.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSFontDescriptor/init(fontAttributes:)
-func NewFontDescriptorWithFontAttributes(attributes foundation.INSDictionary) NSFontDescriptor {
+func NewNSFontDescriptorWithFontAttributes(attributes foundation.INSDictionary) NSFontDescriptor {
 	instance := getNSFontDescriptorClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithFontAttributes:"), attributes)
 	return NSFontDescriptorFromID(rv)
+}
+
+// Deprecated: Use [NewNSFontDescriptorWithFontAttributes] instead.
+//
+//go:fix inline
+func NewFontDescriptorWithFontAttributes(attributes foundation.INSDictionary) NSFontDescriptor {
+	return NewNSFontDescriptorWithFontAttributes(attributes)
 }
 
 // Returns a font descriptor with the name and matrix attributes set to the
@@ -269,9 +290,16 @@ func NewFontDescriptorWithFontAttributes(attributes foundation.INSDictionary) NS
 // The new font descriptor.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSFontDescriptor/init(name:matrix:)
-func NewFontDescriptorWithNameMatrix(fontName string, matrix foundation.NSAffineTransform) NSFontDescriptor {
+func NewNSFontDescriptorWithNameMatrix(fontName string, matrix foundation.NSAffineTransform) NSFontDescriptor {
 	rv := objc.Send[objc.ID](objc.ID(getNSFontDescriptorClass().class), objc.Sel("fontDescriptorWithName:matrix:"), objc.String(fontName), matrix)
 	return NSFontDescriptorFromID(rv)
+}
+
+// Deprecated: Use [NewNSFontDescriptorWithNameMatrix] instead.
+//
+//go:fix inline
+func NewFontDescriptorWithNameMatrix(fontName string, matrix foundation.NSAffineTransform) NSFontDescriptor {
+	return NewNSFontDescriptorWithNameMatrix(fontName, matrix)
 }
 
 // Returns a font descriptor with the name and size attributes set to the
@@ -286,9 +314,16 @@ func NewFontDescriptorWithNameMatrix(fontName string, matrix foundation.NSAffine
 // The new font descriptor.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSFontDescriptor/init(name:size:)
-func NewFontDescriptorWithNameSize(fontName string, size float64) NSFontDescriptor {
+func NewNSFontDescriptorWithNameSize(fontName string, size float64) NSFontDescriptor {
 	rv := objc.Send[objc.ID](objc.ID(getNSFontDescriptorClass().class), objc.Sel("fontDescriptorWithName:size:"), objc.String(fontName), size)
 	return NSFontDescriptorFromID(rv)
+}
+
+// Deprecated: Use [NewNSFontDescriptorWithNameSize] instead.
+//
+//go:fix inline
+func NewFontDescriptorWithNameSize(fontName string, size float64) NSFontDescriptor {
+	return NewNSFontDescriptorWithNameSize(fontName, size)
 }
 
 // Initializes and returns a new font descriptor with the specified

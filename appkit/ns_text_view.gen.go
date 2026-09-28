@@ -179,6 +179,7 @@ func (nc NSTextViewClass) Alloc() NSTextView {
 //
 //   - [NSTextView.UsesRuler]: A Boolean value that controls whether the text views sharing the receiver’s layout manager use a ruler.
 //   - [NSTextView.SetUsesRuler]
+//   - [NSTextView.SetRulerVisible]: A Boolean value that controls whether the scroll view enclosing text views sharing the receiver’s layout manager displays the ruler.
 //   - [NSTextView.UsesInspectorBar]: A Boolean value that indicates whether this text view uses the inspector bar.
 //   - [NSTextView.SetUsesInspectorBar]
 //
@@ -469,6 +470,7 @@ func NSTextViewFromID(id objc.ID) NSTextView {
 //
 //   - [INSTextView.UsesRuler]: A Boolean value that controls whether the text views sharing the receiver’s layout manager use a ruler.
 //   - [INSTextView.SetUsesRuler]
+//   - [INSTextView.SetRulerVisible]: A Boolean value that controls whether the scroll view enclosing text views sharing the receiver’s layout manager displays the ruler.
 //   - [INSTextView.UsesInspectorBar]: A Boolean value that indicates whether this text view uses the inspector bar.
 //   - [INSTextView.SetUsesInspectorBar]
 //
@@ -674,7 +676,6 @@ func NSTextViewFromID(id objc.ID) NSTextView {
 type INSTextView interface {
 	INSText
 	NSCandidateListTouchBarItemDelegate
-	NSTextInput
 	NSTouchBarDelegate
 
 	// Topic: Creating a text view
@@ -780,6 +781,8 @@ type INSTextView interface {
 	// A Boolean value that controls whether the text views sharing the receiver’s layout manager use a ruler.
 	UsesRuler() bool
 	SetUsesRuler(value bool)
+	// A Boolean value that controls whether the scroll view enclosing text views sharing the receiver’s layout manager displays the ruler.
+	SetRulerVisible(value bool)
 	// A Boolean value that indicates whether this text view uses the inspector bar.
 	UsesInspectorBar() bool
 	SetUsesInspectorBar(value bool)
@@ -892,17 +895,17 @@ type INSTextView interface {
 	// Updates the acceptable drag types of all text views associated with the receiver’s layout manager.
 	UpdateDragTypeRegistration()
 	// Returns an adjusted selected range based on the selection granularity.
-	SelectionRangeForProposedRangeGranularity(proposedCharRange foundation.NSRange, granularity NSSelectionGranularity) foundation.NSRange
+	SelectionRangeForProposedRangeGranularity(proposedCharRange foundation.NSRange, granularity NSSelectionGranularity) foundation.Range
 	// The range of characters affected by an action method that changes character (not paragraph) attributes.
-	RangeForUserCharacterAttributeChange() foundation.NSRange
+	RangeForUserCharacterAttributeChange() foundation.Range
 	// An array containing the ranges of characters affected by an action method that changes character (not paragraph) attributes.
 	RangesForUserCharacterAttributeChange() []foundation.NSValue
 	// The range of characters affected by an action method that changes paragraph (not character) attributes.
-	RangeForUserParagraphAttributeChange() foundation.NSRange
+	RangeForUserParagraphAttributeChange() foundation.Range
 	// An array containing the ranges of characters affected by a method that changes paragraph (not character) attributes.
 	RangesForUserParagraphAttributeChange() []foundation.NSValue
 	// The range of characters affected by a method that changes characters (as opposed to attributes).
-	RangeForUserTextChange() foundation.NSRange
+	RangeForUserTextChange() foundation.Range
 	// An array containing the ranges of characters affected by a method that changes characters (as opposed to attributes).
 	RangesForUserTextChange() []foundation.NSValue
 	// Initiates a series of delegate messages (and general notifications) to determine whether modifications can be made to the characters and attributes of the receiver’s text.
@@ -915,7 +918,7 @@ type INSTextView interface {
 	SmartInsertDeleteEnabled() bool
 	SetSmartInsertDeleteEnabled(value bool)
 	// Returns an extended range that includes adjacent whitespace that should be deleted along with the proposed range in order to preserve proper spacing and punctuation.
-	SmartDeleteRangeForProposedRange(proposedCharRange foundation.NSRange) foundation.NSRange
+	SmartDeleteRangeForProposedRange(proposedCharRange foundation.NSRange) foundation.Range
 	// Returns any whitespace that needs to be added after the string to preserve proper spacing and punctuation when the string replaces the characters in the specified range.
 	SmartInsertAfterStringForStringReplacingRange(pasteString string, charRangeToReplace foundation.NSRange) string
 	// Returns any whitespace that needs to be added before the string to preserve proper spacing and punctuation when the string replaces the characters in the specified range.
@@ -991,7 +994,7 @@ type INSTextView interface {
 	// Inserts the selected completion into the text at the appropriate location.
 	InsertCompletionForPartialWordRangeMovementIsFinal(word string, charRange foundation.NSRange, movement int, flag bool)
 	// The partial range from the most recent beginning of a word up to the insertion point.
-	RangeForUserCompletion() foundation.NSRange
+	RangeForUserCompletion() foundation.Range
 
 	// Topic: Checking and substituting text
 
@@ -1091,6 +1094,8 @@ type INSTextView interface {
 	AttributedSubstringForProposedRangeActualRange(range_ foundation.NSRange, actualRange foundation.NSRangePointer) foundation.NSAttributedString
 	// Returns the baseline position of a given character relative to the origin of rectangle returned by [firstRect(forCharacterRange:actualRange:)](<https://developer.apple.com/documentation/AppKit/NSTextInputClient/firstRect(forCharacterRange:actualRange:)>).
 	BaselineDeltaForCharacterAtIndex(anIndex uint) float64
+	// Returns the index of the character whose bounding rectangle includes the given point.
+	CharacterIndexForPoint(point corefoundation.CGPoint) uint
 	// The semantic meaning for a text input area.
 	ContentType() NSTextContentType
 	DocumentVisibleRect() corefoundation.CGRect
@@ -1108,6 +1113,8 @@ type INSTextView interface {
 	FirstRectForCharacterRangeActualRange(range_ foundation.NSRange, actualRange foundation.NSRangePointer) corefoundation.CGRect
 	// Returns the fraction of the distance from the left side of the character to the right side that a given point lies.
 	FractionOfDistanceThroughGlyphForPoint(point corefoundation.CGPoint) float64
+	// Returns a Boolean value indicating whether the receiver has marked text.
+	HasMarkedText() bool
 	// Returns whether the modifier keys will be ignored for this dragging session.
 	IgnoreModifierKeysForDraggingSession(session INSDraggingSession) bool
 	// Inserts an adaptive image into the text at the specifed location.
@@ -1116,28 +1123,24 @@ type INSTextView interface {
 	InsertTextReplacementRange(string_ objectivec.IObject, replacementRange foundation.NSRange)
 	// The default layout orientation.
 	LayoutOrientation() NSTextLayoutOrientation
+	// Returns the range of the marked text.
+	MarkedRange() foundation.Range
 	PreferredTextAccessoryPlacement() NSTextCursorAccessoryPlacement
 	// Replaces a specified range in the receiver’s text storage with the given string and sets the selection.
 	SetMarkedTextSelectedRangeReplacementRange(string_ objectivec.IObject, selectedRange foundation.NSRange, replacementRange foundation.NSRange)
 	// A Boolean value that indicates whether the document supports adaptive images in the input.
 	SupportsAdaptiveImageGlyph() bool
 	UnionRectInVisibleSelectedRange() corefoundation.CGRect
+	// Unmarks the marked text.
+	UnmarkText()
+	// Returns an array of attribute names recognized by the receiver.
+	ValidAttributesForMarkedText() []string
 	// Implemented to override the default action of enabling or disabling a specific menu item.
 	ValidateMenuItem(menuItem INSMenuItem) bool
 	// Returns a Boolean value that indicates whether the sender should be enabled.
 	ValidateUserInterfaceItem(item NSValidatedUserInterfaceItem) bool
 	// Returns the window level of the receiver.
 	WindowLevel() int
-	// Returns a Boolean value indicating whether the receiver has marked text.
-	HasMarkedText() bool
-	// Returns the range of the marked text.
-	MarkedRange() foundation.NSRange
-	// Unmarks the marked text.
-	UnmarkText()
-	// Returns an array of attribute names recognized by the receiver.
-	ValidAttributesForMarkedText() []string
-	// Returns the index of the character whose bounding rectangle includes the given point.
-	CharacterIndexForPoint(point corefoundation.CGPoint) uint
 }
 
 // Init initializes the instance.
@@ -1159,20 +1162,41 @@ func NewNSTextView() NSTextView {
 	return rv
 }
 
+// Deprecated: Use [NewNSTextView] instead.
+//
+//go:fix inline
+func NewTextView() NSTextView {
+	return NewNSTextView()
+}
+
 // See: https://developer.apple.com/documentation/AppKit/NSTextView/init(usingTextLayoutManager:)
-func NewTextViewUsingTextLayoutManager(usingTextLayoutManager bool) NSTextView {
+func NewNSTextViewUsingTextLayoutManager(usingTextLayoutManager bool) NSTextView {
 	instance := getNSTextViewClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initUsingTextLayoutManager:"), usingTextLayoutManager)
 	return NSTextViewFromID(rv)
 }
 
+// Deprecated: Use [NewNSTextViewUsingTextLayoutManager] instead.
+//
+//go:fix inline
+func NewTextViewUsingTextLayoutManager(usingTextLayoutManager bool) NSTextView {
+	return NewNSTextViewUsingTextLayoutManager(usingTextLayoutManager)
+}
+
 // Initializes a text view with data in an unarchiver.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextView/init(coder:)
-func NewTextViewWithCoder(coder foundation.INSCoder) NSTextView {
+func NewNSTextViewWithCoder(coder foundation.INSCoder) NSTextView {
 	instance := getNSTextViewClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSTextViewFromID(rv)
+}
+
+// Deprecated: Use [NewNSTextViewWithCoder] instead.
+//
+//go:fix inline
+func NewTextViewWithCoder(coder foundation.INSCoder) NSTextView {
+	return NewNSTextViewWithCoder(coder)
 }
 
 // Initializes a text view.
@@ -1193,10 +1217,17 @@ func NewTextViewWithCoder(coder foundation.INSCoder) NSTextView {
 // principal owner of the objects in the web.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextView/init(frame:)
-func NewTextViewWithFrame(frameRect corefoundation.CGRect) NSTextView {
+func NewNSTextViewWithFrame(frameRect corefoundation.CGRect) NSTextView {
 	instance := getNSTextViewClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithFrame:"), frameRect)
 	return NSTextViewFromID(rv)
+}
+
+// Deprecated: Use [NewNSTextViewWithFrame] instead.
+//
+//go:fix inline
+func NewTextViewWithFrame(frameRect corefoundation.CGRect) NSTextView {
+	return NewNSTextViewWithFrame(frameRect)
 }
 
 // Initializes a text view.
@@ -1234,10 +1265,17 @@ func NewTextViewWithFrame(frameRect corefoundation.CGRect) NSTextView {
 // [NSLayoutManager] and [NSTextStorage] instead:
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextView/init(frame:textContainer:)
-func NewTextViewWithFrameTextContainer(frameRect corefoundation.CGRect, container INSTextContainer) NSTextView {
+func NewNSTextViewWithFrameTextContainer(frameRect corefoundation.CGRect, container INSTextContainer) NSTextView {
 	instance := getNSTextViewClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithFrame:textContainer:"), frameRect, container)
 	return NSTextViewFromID(rv)
+}
+
+// Deprecated: Use [NewNSTextViewWithFrameTextContainer] instead.
+//
+//go:fix inline
+func NewTextViewWithFrameTextContainer(frameRect corefoundation.CGRect, container INSTextContainer) NSTextView {
+	return NewNSTextViewWithFrameTextContainer(frameRect, container)
 }
 
 // Initializes a text view.
@@ -1600,12 +1638,10 @@ func (t NSTextView) UpdateInsertionPointStateAndRestartTimer(restartFlag bool) {
 // clicks, drag events, and so forth. For other purposes, it is better to use
 // [NSLayoutManager] methods.
 //
-// The [NSTextInput] method [characterIndexForPoint:] is not suitable for this
+// The [NSTextInput] method [CharacterIndexForPoint] is not suitable for this
 // role; it is intended only for uses related to text input methods.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextView/characterIndexForInsertion(at:)
-//
-// [characterIndexForPoint:]: https://developer.apple.com/documentation/AppKit/NSTextInput/characterIndexForPoint:
 func (t NSTextView) CharacterIndexForInsertionAtPoint(point corefoundation.CGPoint) uint {
 	rv := objc.Send[uint](t.ID, objc.Sel("characterIndexForInsertionAtPoint:"), point)
 	return rv
@@ -2060,9 +2096,9 @@ func (t NSTextView) UpdateDragTypeRegistration() {
 // of the selection. Override this method to specialize selection behavior.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextView/selectionRange(forProposedRange:granularity:)
-func (t NSTextView) SelectionRangeForProposedRangeGranularity(proposedCharRange foundation.NSRange, granularity NSSelectionGranularity) foundation.NSRange {
+func (t NSTextView) SelectionRangeForProposedRangeGranularity(proposedCharRange foundation.NSRange, granularity NSSelectionGranularity) foundation.Range {
 	rv := objc.Send[foundation.NSRange](t.ID, objc.Sel("selectionRangeForProposedRange:granularity:"), proposedCharRange, granularity)
-	return foundation.NSRange(rv)
+	return foundation.Range(rv)
 }
 
 // Initiates a series of delegate messages (and general notifications) to
@@ -2195,9 +2231,9 @@ func (t NSTextView) DidChangeText() {
 // characters from the proposed range onto the pasteboard.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextView/smartDeleteRange(forProposedRange:)
-func (t NSTextView) SmartDeleteRangeForProposedRange(proposedCharRange foundation.NSRange) foundation.NSRange {
+func (t NSTextView) SmartDeleteRangeForProposedRange(proposedCharRange foundation.NSRange) foundation.Range {
 	rv := objc.Send[foundation.NSRange](t.ID, objc.Sel("smartDeleteRangeForProposedRange:"), proposedCharRange)
-	return foundation.NSRange(rv)
+	return foundation.Range(rv)
 }
 
 // Returns any whitespace that needs to be added after the string to preserve
@@ -2987,6 +3023,23 @@ func (t NSTextView) CandidateListTouchBarItemEndSelectingCandidateAtIndex(anItem
 	objc.Send[objc.ID](t.ID, objc.Sel("candidateListTouchBarItem:endSelectingCandidateAtIndex:"), anItem, index)
 }
 
+// Returns the index of the character whose bounding rectangle includes the
+// given point.
+//
+// point: The point to test, in screen coordinates.
+//
+// # Return Value
+//
+// The character index, measured from the start of the receiver’s text
+// storage, of the character containing the given point. Returns [NSNotFound]
+// if the cursor is not within a character’s bounding rectangle.
+//
+// See: https://developer.apple.com/documentation/AppKit/NSTextInputClient/characterIndex(for:)
+func (t NSTextView) CharacterIndexForPoint(point corefoundation.CGPoint) uint {
+	rv := objc.Send[uint](t.ID, objc.Sel("characterIndexForPoint:"), point)
+	return rv
+}
+
 // The semantic meaning for a text input area.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextContent/contentType
@@ -3146,6 +3199,24 @@ func (t NSTextView) FractionOfDistanceThroughGlyphForPoint(point corefoundation.
 	return rv
 }
 
+// Returns a Boolean value indicating whether the receiver has marked text.
+//
+// # Return Value
+//
+// true if the receiver has marked text; otherwise false.
+//
+// # Discussion
+//
+// The text view itself may call this method to determine whether there
+// currently is marked text. [NSTextView], for example, disables the Edit >
+// Copy menu item when this method returns true.
+//
+// See: https://developer.apple.com/documentation/AppKit/NSTextInputClient/hasMarkedText()
+func (t NSTextView) HasMarkedText() bool {
+	rv := objc.Send[bool](t.ID, objc.Sel("hasMarkedText"))
+	return rv
+}
+
 // Returns whether the modifier keys will be ignored for this dragging
 // session.
 //
@@ -3198,6 +3269,24 @@ func (t NSTextView) InsertTextReplacementRange(string_ objectivec.IObject, repla
 func (t NSTextView) LayoutOrientation() NSTextLayoutOrientation {
 	rv := objc.Send[NSTextLayoutOrientation](t.ID, objc.Sel("layoutOrientation"))
 	return NSTextLayoutOrientation(rv)
+}
+
+// Returns the range of the marked text.
+//
+// # Return Value
+//
+// The range of marked text or `{NSNotFound, 0}` if there is no marked range.
+//
+// # Discussion
+//
+// The returned range measures from the start of the receiver’s text
+// storage. The return value’s `location` is [NSNotFound] and its `length`
+// is 0 if and only if [HasMarkedText] returns false.
+//
+// See: https://developer.apple.com/documentation/AppKit/NSTextInputClient/markedRange()
+func (t NSTextView) MarkedRange() foundation.Range {
+	rv := objc.Send[foundation.NSRange](t.ID, objc.Sel("markedRange"))
+	return foundation.Range(rv)
 }
 
 // See: https://developer.apple.com/documentation/AppKit/NSTextInputClient/preferredTextAccessoryPlacement()
@@ -3270,6 +3359,39 @@ func (t NSTextView) UnionRectInVisibleSelectedRange() corefoundation.CGRect {
 	return corefoundation.CGRect(rv)
 }
 
+// Unmarks the marked text.
+//
+// # Discussion
+//
+// The receiver removes any marking from pending input text and disposes of
+// the marked text as it wishes. The text view should accept the marked text
+// as if it had been inserted normally. If there is no marked text, the
+// invocation of this method has no effect.
+//
+// See: https://developer.apple.com/documentation/AppKit/NSTextInputClient/unmarkText()
+func (t NSTextView) UnmarkText() {
+	objc.Send[objc.ID](t.ID, objc.Sel("unmarkText"))
+}
+
+// Returns an array of attribute names recognized by the receiver.
+//
+// # Return Value
+//
+// An array of [NSString] objects representing names for the supported
+// attributes.
+//
+// # Discussion
+//
+// Returns an empty array if no attributes are supported. See
+// NSAttributedString Application Kit Additions Reference for the set of
+// string constants representing standard attributes.
+//
+// See: https://developer.apple.com/documentation/AppKit/NSTextInputClient/validAttributesForMarkedText()
+func (t NSTextView) ValidAttributesForMarkedText() []string {
+	rv := objc.Send[[]objc.ID](t.ID, objc.Sel("validAttributesForMarkedText"))
+	return objc.ConvertSliceToStrings(rv)
+}
+
 // Implemented to override the default action of enabling or disabling a
 // specific menu item.
 //
@@ -3329,92 +3451,6 @@ func (t NSTextView) ValidateUserInterfaceItem(item NSValidatedUserInterfaceItem)
 // See: https://developer.apple.com/documentation/AppKit/NSTextInputClient/windowLevel()
 func (t NSTextView) WindowLevel() int {
 	rv := objc.Send[int](t.ID, objc.Sel("windowLevel"))
-	return rv
-}
-
-// Returns a Boolean value indicating whether the receiver has marked text.
-//
-// # Return Value
-//
-// true if the receiver has marked text; otherwise false.
-//
-// # Discussion
-//
-// The text view itself may call this method to determine whether there
-// currently is marked text. [NSTextView], for example, disables the Edit >
-// Copy menu item when this method returns true.
-//
-// See: https://developer.apple.com/documentation/AppKit/NSTextInputClient/hasMarkedText()
-func (t NSTextView) HasMarkedText() bool {
-	rv := objc.Send[bool](t.ID, objc.Sel("hasMarkedText"))
-	return rv
-}
-
-// Returns the range of the marked text.
-//
-// # Return Value
-//
-// The range of marked text or `{NSNotFound, 0}` if there is no marked range.
-//
-// # Discussion
-//
-// The returned range measures from the start of the receiver’s text
-// storage. The return value’s `location` is [NSNotFound] and its `length`
-// is 0 if and only if [HasMarkedText] returns false.
-//
-// See: https://developer.apple.com/documentation/AppKit/NSTextInputClient/markedRange()
-func (t NSTextView) MarkedRange() foundation.NSRange {
-	rv := objc.Send[foundation.NSRange](t.ID, objc.Sel("markedRange"))
-	return foundation.NSRange(rv)
-}
-
-// Unmarks the marked text.
-//
-// # Discussion
-//
-// The receiver removes any marking from pending input text and disposes of
-// the marked text as it wishes. The text view should accept the marked text
-// as if it had been inserted normally. If there is no marked text, the
-// invocation of this method has no effect.
-//
-// See: https://developer.apple.com/documentation/AppKit/NSTextInputClient/unmarkText()
-func (t NSTextView) UnmarkText() {
-	objc.Send[objc.ID](t.ID, objc.Sel("unmarkText"))
-}
-
-// Returns an array of attribute names recognized by the receiver.
-//
-// # Return Value
-//
-// An array of [NSString] objects representing names for the supported
-// attributes.
-//
-// # Discussion
-//
-// Returns an empty array if no attributes are supported. See
-// NSAttributedString Application Kit Additions Reference for the set of
-// string constants representing standard attributes.
-//
-// See: https://developer.apple.com/documentation/AppKit/NSTextInputClient/validAttributesForMarkedText()
-func (t NSTextView) ValidAttributesForMarkedText() []string {
-	rv := objc.Send[[]objc.ID](t.ID, objc.Sel("validAttributesForMarkedText"))
-	return objc.ConvertSliceToStrings(rv)
-}
-
-// Returns the index of the character whose bounding rectangle includes the
-// given point.
-//
-// point: The point to test, in screen coordinates.
-//
-// # Return Value
-//
-// The character index, measured from the start of the receiver’s text
-// storage, of the character containing the given point. Returns [NSNotFound]
-// if the cursor is not within a character’s bounding rectangle.
-//
-// See: https://developer.apple.com/documentation/AppKit/NSTextInputClient/characterIndex(for:)
-func (t NSTextView) CharacterIndexForPoint(point corefoundation.CGPoint) uint {
-	rv := objc.Send[uint](t.ID, objc.Sel("characterIndexForPoint:"), point)
 	return rv
 }
 
@@ -3745,6 +3781,13 @@ func (t NSTextView) SetUsesRuler(value bool) {
 	objc.Send[struct{}](t.ID, objc.Sel("setUsesRuler:"), value)
 }
 
+// SetRulerVisible sets the rulerVisible property. The superclass provides its getter.
+//
+// See: https://developer.apple.com/documentation/AppKit/NSTextView/isRulerVisible
+func (t NSTextView) SetRulerVisible(value bool) {
+	objc.Send[struct{}](t.ID, objc.Sel("setRulerVisible:"), value)
+}
+
 // A Boolean value that indicates whether this text view uses the inspector
 // bar.
 //
@@ -3966,9 +4009,9 @@ func (t NSTextView) AcceptableDragTypes() []string {
 // the range has a location of [NSNotFound].
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextView/rangeForUserCharacterAttributeChange
-func (t NSTextView) RangeForUserCharacterAttributeChange() foundation.NSRange {
+func (t NSTextView) RangeForUserCharacterAttributeChange() foundation.Range {
 	rv := objc.Send[foundation.NSRange](t.ID, objc.Sel("rangeForUserCharacterAttributeChange"))
-	return foundation.NSRange(rv)
+	return foundation.Range(rv)
 }
 
 // An array containing the ranges of characters affected by an action method
@@ -4004,9 +4047,9 @@ func (t NSTextView) RangesForUserCharacterAttributeChange() []foundation.NSValue
 // of [NSNotFound].
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextView/rangeForUserParagraphAttributeChange
-func (t NSTextView) RangeForUserParagraphAttributeChange() foundation.NSRange {
+func (t NSTextView) RangeForUserParagraphAttributeChange() foundation.Range {
 	rv := objc.Send[foundation.NSRange](t.ID, objc.Sel("rangeForUserParagraphAttributeChange"))
-	return foundation.NSRange(rv)
+	return foundation.Range(rv)
 }
 
 // An array containing the ranges of characters affected by a method that
@@ -4034,9 +4077,9 @@ func (t NSTextView) RangesForUserParagraphAttributeChange() []foundation.NSValue
 // If the receiver isn’t editable the range has a location of [NSNotFound].
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextView/rangeForUserTextChange
-func (t NSTextView) RangeForUserTextChange() foundation.NSRange {
+func (t NSTextView) RangeForUserTextChange() foundation.Range {
 	rv := objc.Send[foundation.NSRange](t.ID, objc.Sel("rangeForUserTextChange"))
-	return foundation.NSRange(rv)
+	return foundation.Range(rv)
 }
 
 // An array containing the ranges of characters affected by a method that
@@ -4160,9 +4203,9 @@ func (t NSTextView) SetUsesFindPanel(value bool) {
 // [NSTextView.CompletionsForPartialWordRangeIndexOfSelectedItem].
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextView/rangeForUserCompletion
-func (t NSTextView) RangeForUserCompletion() foundation.NSRange {
+func (t NSTextView) RangeForUserCompletion() foundation.Range {
 	rv := objc.Send[foundation.NSRange](t.ID, objc.Sel("rangeForUserCompletion"))
-	return foundation.NSRange(rv)
+	return foundation.Range(rv)
 }
 
 // The default text checking types.

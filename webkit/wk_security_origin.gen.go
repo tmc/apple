@@ -129,6 +129,13 @@ func NewWKSecurityOrigin() WKSecurityOrigin {
 	return rv
 }
 
+// Deprecated: Use [NewWKSecurityOrigin] instead.
+//
+//go:fix inline
+func NewSecurityOrigin() WKSecurityOrigin {
+	return NewWKSecurityOrigin()
+}
+
 // The security origin’s host.
 //
 // See: https://developer.apple.com/documentation/WebKit/WKSecurityOrigin/host

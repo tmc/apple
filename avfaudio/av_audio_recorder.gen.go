@@ -194,9 +194,9 @@ type IAVAudioRecorder interface {
 	// Topic: Accessing recorder timing
 
 	// The time, in seconds, since the beginning of the recording.
-	CurrentTime() foundation.NSTimeInterval
+	CurrentTime() foundation.TimeInterval
 	// The time, in seconds, of the host audio device.
-	DeviceCurrentTime() foundation.NSTimeInterval
+	DeviceCurrentTime() foundation.TimeInterval
 
 	// Topic: Managing audio-level metering
 
@@ -245,6 +245,13 @@ func NewAVAudioRecorder() AVAudioRecorder {
 	return rv
 }
 
+// Deprecated: Use [NewAVAudioRecorder] instead.
+//
+//go:fix inline
+func NewAudioRecorder() AVAudioRecorder {
+	return NewAVAudioRecorder()
+}
+
 // Creates an audio recorder with an audio format.
 //
 // url: The file system location to record to.
@@ -256,7 +263,7 @@ func NewAVAudioRecorder() AVAudioRecorder {
 // A new audio recorder, or nil if an error occurred.
 //
 // See: https://developer.apple.com/documentation/AVFAudio/AVAudioRecorder/init(url:format:)
-func NewAudioRecorderWithURLFormatError(url foundation.NSURL, format IAVAudioFormat) (AVAudioRecorder, error) {
+func NewAVAudioRecorderWithURLFormatError(url foundation.NSURL, format IAVAudioFormat) (AVAudioRecorder, error) {
 	var errorPtr objc.ID
 	instance := getAVAudioRecorderClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithURL:format:error:"), url, format, unsafe.Pointer(&errorPtr))
@@ -268,6 +275,13 @@ func NewAudioRecorderWithURLFormatError(url foundation.NSURL, format IAVAudioFor
 		return AVAudioRecorder{}, objc.ErrInitFailed
 	}
 	return AVAudioRecorderFromID(rv), nil
+}
+
+// Deprecated: Use [NewAVAudioRecorderWithURLFormatError] instead.
+//
+//go:fix inline
+func NewAudioRecorderWithURLFormatError(url foundation.NSURL, format IAVAudioFormat) (AVAudioRecorder, error) {
+	return NewAVAudioRecorderWithURLFormatError(url, format)
 }
 
 // Creates an audio recorder with settings.
@@ -295,7 +309,7 @@ func NewAudioRecorderWithURLFormatError(url foundation.NSURL, format IAVAudioFor
 //
 // [Encoder settings]: https://developer.apple.com/documentation/AVFoundation/encoder-settings
 // [Linear PCM format settings]: https://developer.apple.com/documentation/AVFoundation/linear-pcm-format-settings
-func NewAudioRecorderWithURLSettingsError(url foundation.NSURL, settings foundation.INSDictionary) (AVAudioRecorder, error) {
+func NewAVAudioRecorderWithURLSettingsError(url foundation.NSURL, settings foundation.INSDictionary) (AVAudioRecorder, error) {
 	var errorPtr objc.ID
 	instance := getAVAudioRecorderClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithURL:settings:error:"), url, settings, unsafe.Pointer(&errorPtr))
@@ -307,6 +321,13 @@ func NewAudioRecorderWithURLSettingsError(url foundation.NSURL, settings foundat
 		return AVAudioRecorder{}, objc.ErrInitFailed
 	}
 	return AVAudioRecorderFromID(rv), nil
+}
+
+// Deprecated: Use [NewAVAudioRecorderWithURLSettingsError] instead.
+//
+//go:fix inline
+func NewAudioRecorderWithURLSettingsError(url foundation.NSURL, settings foundation.INSDictionary) (AVAudioRecorder, error) {
+	return NewAVAudioRecorderWithURLSettingsError(url, settings)
 }
 
 // Creates an audio recorder with settings.
@@ -583,9 +604,9 @@ func (a AVAudioRecorder) IsRecording() bool {
 // recorder.
 //
 // See: https://developer.apple.com/documentation/AVFAudio/AVAudioRecorder/currentTime
-func (a AVAudioRecorder) CurrentTime() foundation.NSTimeInterval {
+func (a AVAudioRecorder) CurrentTime() foundation.TimeInterval {
 	rv := objc.Send[foundation.NSTimeInterval](a.ID, objc.Sel("currentTime"))
-	return foundation.NSTimeInterval(rv)
+	return foundation.TimeInterval(rv)
 }
 
 // The time, in seconds, of the host audio device.
@@ -597,9 +618,9 @@ func (a AVAudioRecorder) CurrentTime() foundation.NSTimeInterval {
 // [AVAudioRecorder.RecordAtTimeForDuration] methods.
 //
 // See: https://developer.apple.com/documentation/AVFAudio/AVAudioRecorder/deviceCurrentTime
-func (a AVAudioRecorder) DeviceCurrentTime() foundation.NSTimeInterval {
+func (a AVAudioRecorder) DeviceCurrentTime() foundation.TimeInterval {
 	rv := objc.Send[foundation.NSTimeInterval](a.ID, objc.Sel("deviceCurrentTime"))
-	return foundation.NSTimeInterval(rv)
+	return foundation.TimeInterval(rv)
 }
 
 // A Boolean value that indicates whether you’ve enabled the recorder to
@@ -635,7 +656,7 @@ func (a AVAudioRecorder) SetDelegate(value AVAudioRecorderDelegate) {
 //
 // See: https://developer.apple.com/documentation/AVFAudio/AVAudioRecorder/url
 func (a AVAudioRecorder) Url() foundation.NSURL {
-	rv := objc.Send[objc.ID](a.ID, objc.Sel("URL"))
+	rv := objc.Send[objc.ID](a.ID, objc.Sel("url"))
 	return foundation.NSURLFromID(objc.ID(rv))
 }
 

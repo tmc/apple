@@ -285,6 +285,13 @@ func NewNSAlert() NSAlert {
 	return rv
 }
 
+// Deprecated: Use [NewNSAlert] instead.
+//
+//go:fix inline
+func NewAlert() NSAlert {
+	return NewNSAlert()
+}
+
 // Returns an alert initialized from information in an error object.
 //
 // error: Error information to display.
@@ -301,9 +308,16 @@ func NewNSAlert() NSAlert {
 // respectively.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAlert/init(error:)
-func NewAlertWithError(error_ foundation.NSError) NSAlert {
+func NewNSAlertWithError(error_ foundation.NSError) NSAlert {
 	rv := objc.Send[objc.ID](objc.ID(getNSAlertClass().class), objc.Sel("alertWithError:"), error_)
 	return NSAlertFromID(rv)
+}
+
+// Deprecated: Use [NewNSAlertWithError] instead.
+//
+//go:fix inline
+func NewAlertWithError(error_ foundation.NSError) NSAlert {
+	return NewNSAlertWithError(error_)
 }
 
 // Specifies that the alert must do immediate layout instead of lazily just

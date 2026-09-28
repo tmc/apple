@@ -333,18 +333,39 @@ func NewNSPopUpButtonCell() NSPopUpButtonCell {
 	return rv
 }
 
+// Deprecated: Use [NewNSPopUpButtonCell] instead.
+//
+//go:fix inline
+func NewPopUpButtonCell() NSPopUpButtonCell {
+	return NewNSPopUpButtonCell()
+}
+
 // See: https://developer.apple.com/documentation/AppKit/NSButtonCell/init(imageCell:)
-func NewPopUpButtonCellImageCell(image INSImage) NSPopUpButtonCell {
+func NewNSPopUpButtonCellImageCell(image INSImage) NSPopUpButtonCell {
 	instance := getNSPopUpButtonCellClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initImageCell:"), image)
 	return NSPopUpButtonCellFromID(rv)
 }
 
+// Deprecated: Use [NewNSPopUpButtonCellImageCell] instead.
+//
+//go:fix inline
+func NewPopUpButtonCellImageCell(image INSImage) NSPopUpButtonCell {
+	return NewNSPopUpButtonCellImageCell(image)
+}
+
 // See: https://developer.apple.com/documentation/AppKit/NSMenuItemCell/init(textCell:)
-func NewPopUpButtonCellTextCell(string_ string) NSPopUpButtonCell {
+func NewNSPopUpButtonCellTextCell(string_ string) NSPopUpButtonCell {
 	instance := getNSPopUpButtonCellClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initTextCell:"), objc.String(string_))
 	return NSPopUpButtonCellFromID(rv)
+}
+
+// Deprecated: Use [NewNSPopUpButtonCellTextCell] instead.
+//
+//go:fix inline
+func NewPopUpButtonCellTextCell(string_ string) NSPopUpButtonCell {
+	return NewNSPopUpButtonCellTextCell(string_)
 }
 
 // Returns an [NSPopUpButtonCell] object initialized with the specified title.
@@ -369,17 +390,31 @@ func NewPopUpButtonCellTextCell(string_ string) NSPopUpButtonCell {
 // This method is the designated initializer of the class.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSPopUpButtonCell/init(textCell:pullsDown:)
-func NewPopUpButtonCellTextCellPullsDown(stringValue string, pullDown bool) NSPopUpButtonCell {
+func NewNSPopUpButtonCellTextCellPullsDown(stringValue string, pullDown bool) NSPopUpButtonCell {
 	instance := getNSPopUpButtonCellClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initTextCell:pullsDown:"), objc.String(stringValue), pullDown)
 	return NSPopUpButtonCellFromID(rv)
 }
 
+// Deprecated: Use [NewNSPopUpButtonCellTextCellPullsDown] instead.
+//
+//go:fix inline
+func NewPopUpButtonCellTextCellPullsDown(stringValue string, pullDown bool) NSPopUpButtonCell {
+	return NewNSPopUpButtonCellTextCellPullsDown(stringValue, pullDown)
+}
+
 // See: https://developer.apple.com/documentation/AppKit/NSPopUpButtonCell/init(coder:)
-func NewPopUpButtonCellWithCoder(coder foundation.INSCoder) NSPopUpButtonCell {
+func NewNSPopUpButtonCellWithCoder(coder foundation.INSCoder) NSPopUpButtonCell {
 	instance := getNSPopUpButtonCellClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSPopUpButtonCellFromID(rv)
+}
+
+// Deprecated: Use [NewNSPopUpButtonCellWithCoder] instead.
+//
+//go:fix inline
+func NewPopUpButtonCellWithCoder(coder foundation.INSCoder) NSPopUpButtonCell {
+	return NewNSPopUpButtonCellWithCoder(coder)
 }
 
 // Returns an [NSPopUpButtonCell] object initialized with the specified title.

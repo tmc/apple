@@ -129,6 +129,13 @@ func NewNSScrubberLayoutAttributes() NSScrubberLayoutAttributes {
 	return rv
 }
 
+// Deprecated: Use [NewNSScrubberLayoutAttributes] instead.
+//
+//go:fix inline
+func NewScrubberLayoutAttributes() NSScrubberLayoutAttributes {
+	return NewNSScrubberLayoutAttributes()
+}
+
 // Creates a new layout attributes object for the specified scrubber item
 // index.
 //
@@ -140,9 +147,16 @@ func NewNSScrubberLayoutAttributes() NSScrubberLayoutAttributes {
 // A layout attributes object configured for the specified index.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSScrubberLayoutAttributes/init(forItemAt:)
-func NewScrubberLayoutAttributesForItemAtIndex(index int) NSScrubberLayoutAttributes {
+func NewNSScrubberLayoutAttributesForItemAtIndex(index int) NSScrubberLayoutAttributes {
 	rv := objc.Send[objc.ID](objc.ID(getNSScrubberLayoutAttributesClass().class), objc.Sel("layoutAttributesForItemAtIndex:"), index)
 	return NSScrubberLayoutAttributesFromID(rv)
+}
+
+// Deprecated: Use [NewNSScrubberLayoutAttributesForItemAtIndex] instead.
+//
+//go:fix inline
+func NewScrubberLayoutAttributesForItemAtIndex(index int) NSScrubberLayoutAttributes {
+	return NewNSScrubberLayoutAttributesForItemAtIndex(index)
 }
 
 // The item’s alpha value.

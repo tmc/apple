@@ -111,6 +111,34 @@ func (o NSSplitViewDelegateObject) SplitViewCanCollapseSubview(splitView INSSpli
 	return rv
 }
 
+// Allows a delegate to determine if a subview collapses in response to a
+// double click.
+//
+// splitView: The split view that sends the message.
+//
+// subview: The subview to collapse.
+//
+// dividerIndex: The index of the divider.
+//
+// # Return Value
+//
+// true if the subview should collapse; otherwise, false.
+//
+// # Discussion
+//
+// If the delegate implements this method, it receives this message once for
+// the subview before a divider when the user double-clicks that divider, and
+// again for the subview after the divider, but only if the delegate returns
+// true when it receives [SplitViewCanCollapseSubview] for the subview in
+// question. When the delegate indicates that both subviews should collapse,
+// the behavior of [NSSplitView] is undefined.
+//
+// See: https://developer.apple.com/documentation/AppKit/NSSplitViewDelegate/splitView(_:shouldCollapseSubview:forDoubleClickOnDividerAt:)
+func (o NSSplitViewDelegateObject) SplitViewShouldCollapseSubviewForDoubleClickOnDividerAtIndex(splitView INSSplitView, subview INSView, dividerIndex int) bool {
+	rv := objc.Send[bool](o.ID, objc.Sel("splitView:shouldCollapseSubview:forDoubleClickOnDividerAtIndex:"), splitView, subview, dividerIndex)
+	return rv
+}
+
 // Allows the delegate to modify the rectangle where mouse clicks initiate
 // divider dragging.
 //
@@ -360,28 +388,25 @@ type NSSplitViewDelegateConfig struct {
 	// CanCollapseSubview — Allows the delegate to determine whether the user can collapse and expand the specified subview.
 	CanCollapseSubview func(splitView NSSplitView, subview NSView) bool
 
-	// Constraining Split Position
-	// ConstrainSplitPositionOfSubviewAt — Allows the delegate to constrain the divider to certain positions.
-	ConstrainSplitPositionOfSubviewAt func(splitView NSSplitView, proposedPosition float64, dividerIndex int) float64
-
 	// Adjusting Subviews Manually
-	// ConstrainMinCoordinateOfSubviewAt — Allows the delegate to constrain the minimum coordinate limit of a divider when the user drags it.
-	ConstrainMinCoordinateOfSubviewAt func(splitView NSSplitView, proposedMinimumPosition float64, dividerIndex int) float64
-	// ConstrainMaxCoordinateOfSubviewAt — Allows the delegate to constrain the maximum coordinate limit of a divider when the user drags it.
-	ConstrainMaxCoordinateOfSubviewAt func(splitView NSSplitView, proposedMaximumPosition float64, dividerIndex int) float64
 	// ShouldAdjustSizeOfSubview — Allows the delegate to specify whether to resize the subview.
 	ShouldAdjustSizeOfSubview func(splitView NSSplitView, view NSView) bool
 
 	// Other Methods
+	// ShouldCollapseSubviewForDoubleClickOnDividerAtIndex — Allows a delegate to determine if a subview collapses in response to a double click.
+	ShouldCollapseSubviewForDoubleClickOnDividerAtIndex func(splitView NSSplitView, subview NSView, dividerIndex int) bool
 	// ShouldHideDividerAtIndex — Allows the delegate to determine whether the user can drag a divider or adjust it off the edge of the split view.
 	ShouldHideDividerAtIndex func(splitView NSSplitView, dividerIndex int) bool
 }
 
 // NewNSSplitViewDelegate creates an Objective-C object implementing the [NSSplitViewDelegate] protocol.
 //
-// Each call registers a unique Objective-C class containing only the methods
-// set in config. This means [NSObject.RespondsToSelector] works correctly
-// for optional delegate methods — only non-nil callbacks are registered.
+// The object implements only the methods set in config, so
+// [NSObject.RespondsToSelector] reports optional delegate methods
+// accurately. Objects with the same set of methods share one Objective-C
+// class, registered on first use, so creating many of them costs no
+// class or callback registration. The caller owns the returned object;
+// config is dropped when it deallocates.
 //
 // The returned [NSSplitViewDelegateObject] satisfies the [NSSplitViewDelegate] interface
 // and can be passed directly to SetDelegate and similar methods.
@@ -390,216 +415,173 @@ type NSSplitViewDelegateConfig struct {
 //
 // [Apple Documentation]: https://developer.apple.com/documentation/appkit/nssplitviewdelegate
 func NewNSSplitViewDelegate(config NSSplitViewDelegateConfig) NSSplitViewDelegateObject {
-	n := delegateClassCounter.Add(1)
-	className := fmt.Sprintf("GoNSSplitViewDelegate_%d", n)
-
-	var methods []objc.MethodDef
-
-	if config.WillResizeSubviews != nil {
-		fn := config.WillResizeSubviews
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("splitViewWillResizeSubviews:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, notificationID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("NSSplitViewDelegate", "splitViewWillResizeSubviews:")
-					}
-				}()
-				notification := foundation.NSNotificationFromID(notificationID)
-				fn(notification)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.DidResizeSubviews != nil {
-		fn := config.DidResizeSubviews
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("splitViewDidResizeSubviews:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, notificationID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("NSSplitViewDelegate", "splitViewDidResizeSubviews:")
-					}
-				}()
-				notification := foundation.NSNotificationFromID(notificationID)
-				fn(notification)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.CanCollapseSubview != nil {
-		fn := config.CanCollapseSubview
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("splitView:canCollapseSubview:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, splitViewID objc.ID, subviewID objc.ID) bool {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("NSSplitViewDelegate", "splitView:canCollapseSubview:")
-					}
-				}()
-				splitView := NSSplitViewFromID(splitViewID)
-				subview := NSViewFromID(subviewID)
-				_delegateResult := fn(splitView, subview)
-				_delegateDone = true
-				return _delegateResult
-			},
-		})
-	}
-
-	if config.ShouldHideDividerAtIndex != nil {
-		fn := config.ShouldHideDividerAtIndex
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("splitView:shouldHideDividerAtIndex:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, splitViewID objc.ID, dividerIndex int) bool {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("NSSplitViewDelegate", "splitView:shouldHideDividerAtIndex:")
-					}
-				}()
-				splitView := NSSplitViewFromID(splitViewID)
-				_delegateResult := fn(splitView, dividerIndex)
-				_delegateDone = true
-				return _delegateResult
-			},
-		})
-	}
-
-	if config.ConstrainSplitPositionOfSubviewAt != nil {
-		fn := config.ConstrainSplitPositionOfSubviewAt
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("splitView:constrainSplitPosition:ofSubviewAt:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, splitViewID objc.ID, proposedPosition float64, dividerIndex int) float64 {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("NSSplitViewDelegate", "splitView:constrainSplitPosition:ofSubviewAt:")
-					}
-				}()
-				splitView := NSSplitViewFromID(splitViewID)
-				_delegateResult := fn(splitView, proposedPosition, dividerIndex)
-				_delegateDone = true
-				return _delegateResult
-			},
-		})
-	}
-
-	if config.ConstrainMinCoordinateOfSubviewAt != nil {
-		fn := config.ConstrainMinCoordinateOfSubviewAt
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("splitView:constrainMinCoordinate:ofSubviewAt:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, splitViewID objc.ID, proposedMinimumPosition float64, dividerIndex int) float64 {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("NSSplitViewDelegate", "splitView:constrainMinCoordinate:ofSubviewAt:")
-					}
-				}()
-				splitView := NSSplitViewFromID(splitViewID)
-				_delegateResult := fn(splitView, proposedMinimumPosition, dividerIndex)
-				_delegateDone = true
-				return _delegateResult
-			},
-		})
-	}
-
-	if config.ConstrainMaxCoordinateOfSubviewAt != nil {
-		fn := config.ConstrainMaxCoordinateOfSubviewAt
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("splitView:constrainMaxCoordinate:ofSubviewAt:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, splitViewID objc.ID, proposedMaximumPosition float64, dividerIndex int) float64 {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("NSSplitViewDelegate", "splitView:constrainMaxCoordinate:ofSubviewAt:")
-					}
-				}()
-				splitView := NSSplitViewFromID(splitViewID)
-				_delegateResult := fn(splitView, proposedMaximumPosition, dividerIndex)
-				_delegateDone = true
-				return _delegateResult
-			},
-		})
-	}
-
-	if config.ShouldAdjustSizeOfSubview != nil {
-		fn := config.ShouldAdjustSizeOfSubview
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("splitView:shouldAdjustSizeOfSubview:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, splitViewID objc.ID, viewID objc.ID) bool {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("NSSplitViewDelegate", "splitView:shouldAdjustSizeOfSubview:")
-					}
-				}()
-				splitView := NSSplitViewFromID(splitViewID)
-				view := NSViewFromID(viewID)
-				_delegateResult := fn(splitView, view)
-				_delegateDone = true
-				return _delegateResult
-			},
-		})
-	}
-
-	nsObjectClass := objc.GetClass("NSObject")
-	proto := objc.GetProtocol("NSSplitViewDelegate")
-
-	var protocols []*objc.Protocol
-	if proto != nil {
-		protocols = append(protocols, proto)
-	}
-
-	cls, err := objc.RegisterClass(className, nsObjectClass, protocols, nil, methods)
+	instance, err := delegateClassNSSplitViewDelegate.New(&config, []bool{
+		config.WillResizeSubviews != nil,
+		config.DidResizeSubviews != nil,
+		config.CanCollapseSubview != nil,
+		config.ShouldCollapseSubviewForDoubleClickOnDividerAtIndex != nil,
+		config.ShouldHideDividerAtIndex != nil,
+		config.ShouldAdjustSizeOfSubview != nil,
+	})
 	if err != nil {
-		panic(fmt.Sprintf("NewNSSplitViewDelegate: RegisterClass %s: %v", className, err))
+		panic(fmt.Sprintf("NewNSSplitViewDelegate: %v", err))
 	}
-
-	instance := objc.ID(cls).Send(objc.RegisterName("alloc")).Send(objc.RegisterName("init"))
 	return NSSplitViewDelegateObjectFromID(instance)
 }
+
+// delegateClassNSSplitViewDelegate holds the Objective-C classes behind
+// [NewNSSplitViewDelegate]. Its methods are shared by every object and find the
+// object's [NSSplitViewDelegateConfig] with [objc.DelegateConfig].
+var delegateClassNSSplitViewDelegate = objc.NewDelegateClass("NSSplitViewDelegate",
+	objc.DelegateMethod{
+		Selector: "splitViewWillResizeSubviews:",
+		Fn: func(self objc.ID, _cmd objc.SEL, notificationID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*NSSplitViewDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.WillResizeSubviews == nil {
+				return
+			}
+			fn := _delegateConfig.WillResizeSubviews
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("NSSplitViewDelegate", "splitViewWillResizeSubviews:")
+				}
+			}()
+			notification := foundation.NSNotificationFromID(notificationID)
+			fn(notification)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "splitViewDidResizeSubviews:",
+		Fn: func(self objc.ID, _cmd objc.SEL, notificationID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*NSSplitViewDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.DidResizeSubviews == nil {
+				return
+			}
+			fn := _delegateConfig.DidResizeSubviews
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("NSSplitViewDelegate", "splitViewDidResizeSubviews:")
+				}
+			}()
+			notification := foundation.NSNotificationFromID(notificationID)
+			fn(notification)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "splitView:canCollapseSubview:",
+		Fn: func(self objc.ID, _cmd objc.SEL, splitViewID objc.ID, subviewID objc.ID) (_delegateResult bool) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*NSSplitViewDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.CanCollapseSubview == nil {
+				return
+			}
+			fn := _delegateConfig.CanCollapseSubview
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("NSSplitViewDelegate", "splitView:canCollapseSubview:")
+				}
+			}()
+			splitView := NSSplitViewFromID(splitViewID)
+			subview := NSViewFromID(subviewID)
+			_delegateResult = fn(splitView, subview)
+			_delegateDone = true
+			return _delegateResult
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "splitView:shouldCollapseSubview:forDoubleClickOnDividerAtIndex:",
+		Fn: func(self objc.ID, _cmd objc.SEL, splitViewID objc.ID, subviewID objc.ID, dividerIndex int) (_delegateResult bool) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*NSSplitViewDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.ShouldCollapseSubviewForDoubleClickOnDividerAtIndex == nil {
+				return
+			}
+			fn := _delegateConfig.ShouldCollapseSubviewForDoubleClickOnDividerAtIndex
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("NSSplitViewDelegate", "splitView:shouldCollapseSubview:forDoubleClickOnDividerAtIndex:")
+				}
+			}()
+			splitView := NSSplitViewFromID(splitViewID)
+			subview := NSViewFromID(subviewID)
+			_delegateResult = fn(splitView, subview, dividerIndex)
+			_delegateDone = true
+			return _delegateResult
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "splitView:shouldHideDividerAtIndex:",
+		Fn: func(self objc.ID, _cmd objc.SEL, splitViewID objc.ID, dividerIndex int) (_delegateResult bool) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*NSSplitViewDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.ShouldHideDividerAtIndex == nil {
+				return
+			}
+			fn := _delegateConfig.ShouldHideDividerAtIndex
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("NSSplitViewDelegate", "splitView:shouldHideDividerAtIndex:")
+				}
+			}()
+			splitView := NSSplitViewFromID(splitViewID)
+			_delegateResult = fn(splitView, dividerIndex)
+			_delegateDone = true
+			return _delegateResult
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "splitView:shouldAdjustSizeOfSubview:",
+		Fn: func(self objc.ID, _cmd objc.SEL, splitViewID objc.ID, viewID objc.ID) (_delegateResult bool) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*NSSplitViewDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.ShouldAdjustSizeOfSubview == nil {
+				return
+			}
+			fn := _delegateConfig.ShouldAdjustSizeOfSubview
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("NSSplitViewDelegate", "splitView:shouldAdjustSizeOfSubview:")
+				}
+			}()
+			splitView := NSSplitViewFromID(splitViewID)
+			view := NSViewFromID(viewID)
+			_delegateResult = fn(splitView, view)
+			_delegateDone = true
+			return _delegateResult
+		},
+	},
+)

@@ -687,6 +687,22 @@ var (
 )
 
 var (
+	//
+	// Deprecated: Deprecated since macOS 10.15. Use the [withExtendedGamepad()](<https://developer.apple.com/documentation/GameController/GCController/withExtendedGamepad()>) method instead.
+	//
+	// See: https://developer.apple.com/documentation/GameController/GCCurrentExtendedGamepadSnapshotDataVersion
+	GCCurrentExtendedGamepadSnapshotDataVersion GCExtendedGamepadSnapshotDataVersion
+)
+
+var (
+	//
+	// Deprecated: Deprecated since macOS 10.15. Use the [withMicroGamepad()](<https://developer.apple.com/documentation/GameController/GCController/withMicroGamepad()>) method instead.
+	//
+	// See: https://developer.apple.com/documentation/GameController/GCCurrentMicroGamepadSnapshotDataVersion
+	GCCurrentMicroGamepadSnapshotDataVersion GCMicroGamepadSnapshotDataVersion
+)
+
+var (
 	// GCHapticDurationInfinite is an infinite duration for a haptics event.
 	//
 	// See: https://developer.apple.com/documentation/GameController/GCHapticDurationInfinite
@@ -913,6 +929,14 @@ func init() {
 				GCControllerUserCustomizationsDidChangeNotification = objc.GoString(cstr)
 			}
 		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "GCCurrentExtendedGamepadSnapshotDataVersion"); err == nil && ptr != 0 {
+		GCCurrentExtendedGamepadSnapshotDataVersion = objc.ValueAt[GCExtendedGamepadSnapshotDataVersion](ptr)
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "GCCurrentMicroGamepadSnapshotDataVersion"); err == nil && ptr != 0 {
+		GCCurrentMicroGamepadSnapshotDataVersion = objc.ValueAt[GCMicroGamepadSnapshotDataVersion](ptr)
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "GCHapticDurationInfinite"); err == nil && ptr != 0 {

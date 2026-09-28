@@ -135,11 +135,25 @@ func NewAVAudioChannelLayout() AVAudioChannelLayout {
 	return rv
 }
 
+// Deprecated: Use [NewAVAudioChannelLayout] instead.
+//
+//go:fix inline
+func NewAudioChannelLayout() AVAudioChannelLayout {
+	return NewAVAudioChannelLayout()
+}
+
 // See: https://developer.apple.com/documentation/AVFAudio/AVAudioChannelLayout/init(coder:)
-func NewAudioChannelLayoutWithCoder(coder foundation.INSCoder) AVAudioChannelLayout {
+func NewAVAudioChannelLayoutWithCoder(coder foundation.INSCoder) AVAudioChannelLayout {
 	instance := getAVAudioChannelLayoutClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return AVAudioChannelLayoutFromID(rv)
+}
+
+// Deprecated: Use [NewAVAudioChannelLayoutWithCoder] instead.
+//
+//go:fix inline
+func NewAudioChannelLayoutWithCoder(coder foundation.INSCoder) AVAudioChannelLayout {
+	return NewAVAudioChannelLayoutWithCoder(coder)
 }
 
 // Creates an audio channel layout object from an existing one.
@@ -159,10 +173,17 @@ func NewAudioChannelLayoutWithCoder(coder foundation.INSCoder) AVAudioChannelLay
 // See: https://developer.apple.com/documentation/AVFAudio/AVAudioChannelLayout/init(layout:)
 //
 // [kAudioChannelLayoutTag_UseChannelDescriptions]: https://developer.apple.com/documentation/CoreAudioTypes/kAudioChannelLayoutTag_UseChannelDescriptions
-func NewAudioChannelLayoutWithLayout(layout IAVAudioChannelLayout) AVAudioChannelLayout {
+func NewAVAudioChannelLayoutWithLayout(layout IAVAudioChannelLayout) AVAudioChannelLayout {
 	instance := getAVAudioChannelLayoutClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithLayout:"), layout)
 	return AVAudioChannelLayoutFromID(rv)
+}
+
+// Deprecated: Use [NewAVAudioChannelLayoutWithLayout] instead.
+//
+//go:fix inline
+func NewAudioChannelLayoutWithLayout(layout IAVAudioChannelLayout) AVAudioChannelLayout {
+	return NewAVAudioChannelLayoutWithLayout(layout)
 }
 
 // Creates an audio channel layout object from a layout tag.
@@ -179,10 +200,17 @@ func NewAudioChannelLayoutWithLayout(layout IAVAudioChannelLayout) AVAudioChanne
 //
 // [kAudioChannelLayoutTag_UseChannelBitmap]: https://developer.apple.com/documentation/CoreAudioTypes/kAudioChannelLayoutTag_UseChannelBitmap
 // [kAudioChannelLayoutTag_UseChannelDescriptions]: https://developer.apple.com/documentation/CoreAudioTypes/kAudioChannelLayoutTag_UseChannelDescriptions
-func NewAudioChannelLayoutWithLayoutTag(layoutTag coreaudiotypes.AudioChannelLayoutTag) AVAudioChannelLayout {
+func NewAVAudioChannelLayoutWithLayoutTag(layoutTag coreaudiotypes.AudioChannelLayoutTag) AVAudioChannelLayout {
 	instance := getAVAudioChannelLayoutClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithLayoutTag:"), layoutTag)
 	return AVAudioChannelLayoutFromID(rv)
+}
+
+// Deprecated: Use [NewAVAudioChannelLayoutWithLayoutTag] instead.
+//
+//go:fix inline
+func NewAudioChannelLayoutWithLayoutTag(layoutTag coreaudiotypes.AudioChannelLayoutTag) AVAudioChannelLayout {
+	return NewAVAudioChannelLayoutWithLayoutTag(layoutTag)
 }
 
 // Creates an audio channel layout object from an existing one.

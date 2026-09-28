@@ -141,21 +141,42 @@ func NewNSCollectionLayoutBoundarySupplementaryItem() NSCollectionLayoutBoundary
 	return rv
 }
 
+// Deprecated: Use [NewNSCollectionLayoutBoundarySupplementaryItem] instead.
+//
+//go:fix inline
+func NewCollectionLayoutBoundarySupplementaryItem() NSCollectionLayoutBoundarySupplementaryItem {
+	return NewNSCollectionLayoutBoundarySupplementaryItem()
+}
+
 // Creates an item of the specified size.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSCollectionLayoutItem/init(layoutSize:)
-func NewCollectionLayoutBoundarySupplementaryItemWithLayoutSize(layoutSize INSCollectionLayoutSize) NSCollectionLayoutBoundarySupplementaryItem {
+func NewNSCollectionLayoutBoundarySupplementaryItemWithLayoutSize(layoutSize INSCollectionLayoutSize) NSCollectionLayoutBoundarySupplementaryItem {
 	rv := objc.Send[objc.ID](objc.ID(getNSCollectionLayoutBoundarySupplementaryItemClass().class), objc.Sel("itemWithLayoutSize:"), layoutSize)
 	return NSCollectionLayoutBoundarySupplementaryItemFromID(rv)
+}
+
+// Deprecated: Use [NewNSCollectionLayoutBoundarySupplementaryItemWithLayoutSize] instead.
+//
+//go:fix inline
+func NewCollectionLayoutBoundarySupplementaryItemWithLayoutSize(layoutSize INSCollectionLayoutSize) NSCollectionLayoutBoundarySupplementaryItem {
+	return NewNSCollectionLayoutBoundarySupplementaryItemWithLayoutSize(layoutSize)
 }
 
 // Creates a boundary supplementary item of the specified size and element
 // kind, with an alignment relative to a section or layout.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSCollectionLayoutBoundarySupplementaryItem/init(layoutSize:elementKind:alignment:)
-func NewCollectionLayoutBoundarySupplementaryItemWithLayoutSizeElementKindAlignment(layoutSize INSCollectionLayoutSize, elementKind string, alignment NSRectAlignment) NSCollectionLayoutBoundarySupplementaryItem {
+func NewNSCollectionLayoutBoundarySupplementaryItemWithLayoutSizeElementKindAlignment(layoutSize INSCollectionLayoutSize, elementKind string, alignment NSRectAlignment) NSCollectionLayoutBoundarySupplementaryItem {
 	rv := objc.Send[objc.ID](objc.ID(getNSCollectionLayoutBoundarySupplementaryItemClass().class), objc.Sel("boundarySupplementaryItemWithLayoutSize:elementKind:alignment:"), layoutSize, objc.String(elementKind), alignment)
 	return NSCollectionLayoutBoundarySupplementaryItemFromID(rv)
+}
+
+// Deprecated: Use [NewNSCollectionLayoutBoundarySupplementaryItemWithLayoutSizeElementKindAlignment] instead.
+//
+//go:fix inline
+func NewCollectionLayoutBoundarySupplementaryItemWithLayoutSizeElementKindAlignment(layoutSize INSCollectionLayoutSize, elementKind string, alignment NSRectAlignment) NSCollectionLayoutBoundarySupplementaryItem {
+	return NewNSCollectionLayoutBoundarySupplementaryItemWithLayoutSizeElementKindAlignment(layoutSize, elementKind, alignment)
 }
 
 // Creates a boundary supplementary item of the specified size and element
@@ -163,36 +184,64 @@ func NewCollectionLayoutBoundarySupplementaryItemWithLayoutSizeElementKindAlignm
 // offset.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSCollectionLayoutBoundarySupplementaryItem/init(layoutSize:elementKind:alignment:absoluteOffset:)
-func NewCollectionLayoutBoundarySupplementaryItemWithLayoutSizeElementKindAlignmentAbsoluteOffset(layoutSize INSCollectionLayoutSize, elementKind string, alignment NSRectAlignment, absoluteOffset corefoundation.CGPoint) NSCollectionLayoutBoundarySupplementaryItem {
+func NewNSCollectionLayoutBoundarySupplementaryItemWithLayoutSizeElementKindAlignmentAbsoluteOffset(layoutSize INSCollectionLayoutSize, elementKind string, alignment NSRectAlignment, absoluteOffset corefoundation.CGPoint) NSCollectionLayoutBoundarySupplementaryItem {
 	rv := objc.Send[objc.ID](objc.ID(getNSCollectionLayoutBoundarySupplementaryItemClass().class), objc.Sel("boundarySupplementaryItemWithLayoutSize:elementKind:alignment:absoluteOffset:"), layoutSize, objc.String(elementKind), alignment, absoluteOffset)
 	return NSCollectionLayoutBoundarySupplementaryItemFromID(rv)
+}
+
+// Deprecated: Use [NewNSCollectionLayoutBoundarySupplementaryItemWithLayoutSizeElementKindAlignmentAbsoluteOffset] instead.
+//
+//go:fix inline
+func NewCollectionLayoutBoundarySupplementaryItemWithLayoutSizeElementKindAlignmentAbsoluteOffset(layoutSize INSCollectionLayoutSize, elementKind string, alignment NSRectAlignment, absoluteOffset corefoundation.CGPoint) NSCollectionLayoutBoundarySupplementaryItem {
+	return NewNSCollectionLayoutBoundarySupplementaryItemWithLayoutSizeElementKindAlignmentAbsoluteOffset(layoutSize, elementKind, alignment, absoluteOffset)
 }
 
 // Creates a supplementary item of the specified size and element kind, with
 // an anchor relative to a container.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSCollectionLayoutSupplementaryItem/init(layoutSize:elementKind:containerAnchor:)
-func NewCollectionLayoutBoundarySupplementaryItemWithLayoutSizeElementKindContainerAnchor(layoutSize INSCollectionLayoutSize, elementKind string, containerAnchor INSCollectionLayoutAnchor) NSCollectionLayoutBoundarySupplementaryItem {
+func NewNSCollectionLayoutBoundarySupplementaryItemWithLayoutSizeElementKindContainerAnchor(layoutSize INSCollectionLayoutSize, elementKind string, containerAnchor INSCollectionLayoutAnchor) NSCollectionLayoutBoundarySupplementaryItem {
 	rv := objc.Send[objc.ID](objc.ID(getNSCollectionLayoutBoundarySupplementaryItemClass().class), objc.Sel("supplementaryItemWithLayoutSize:elementKind:containerAnchor:"), layoutSize, objc.String(elementKind), containerAnchor)
 	return NSCollectionLayoutBoundarySupplementaryItemFromID(rv)
+}
+
+// Deprecated: Use [NewNSCollectionLayoutBoundarySupplementaryItemWithLayoutSizeElementKindContainerAnchor] instead.
+//
+//go:fix inline
+func NewCollectionLayoutBoundarySupplementaryItemWithLayoutSizeElementKindContainerAnchor(layoutSize INSCollectionLayoutSize, elementKind string, containerAnchor INSCollectionLayoutAnchor) NSCollectionLayoutBoundarySupplementaryItem {
+	return NewNSCollectionLayoutBoundarySupplementaryItemWithLayoutSizeElementKindContainerAnchor(layoutSize, elementKind, containerAnchor)
 }
 
 // Creates a supplementary item of the specified size and element kind, an
 // anchor relative to a container, and an anchor relative to an item.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSCollectionLayoutSupplementaryItem/init(layoutSize:elementKind:containerAnchor:itemAnchor:)
-func NewCollectionLayoutBoundarySupplementaryItemWithLayoutSizeElementKindContainerAnchorItemAnchor(layoutSize INSCollectionLayoutSize, elementKind string, containerAnchor INSCollectionLayoutAnchor, itemAnchor INSCollectionLayoutAnchor) NSCollectionLayoutBoundarySupplementaryItem {
+func NewNSCollectionLayoutBoundarySupplementaryItemWithLayoutSizeElementKindContainerAnchorItemAnchor(layoutSize INSCollectionLayoutSize, elementKind string, containerAnchor INSCollectionLayoutAnchor, itemAnchor INSCollectionLayoutAnchor) NSCollectionLayoutBoundarySupplementaryItem {
 	rv := objc.Send[objc.ID](objc.ID(getNSCollectionLayoutBoundarySupplementaryItemClass().class), objc.Sel("supplementaryItemWithLayoutSize:elementKind:containerAnchor:itemAnchor:"), layoutSize, objc.String(elementKind), containerAnchor, itemAnchor)
 	return NSCollectionLayoutBoundarySupplementaryItemFromID(rv)
+}
+
+// Deprecated: Use [NewNSCollectionLayoutBoundarySupplementaryItemWithLayoutSizeElementKindContainerAnchorItemAnchor] instead.
+//
+//go:fix inline
+func NewCollectionLayoutBoundarySupplementaryItemWithLayoutSizeElementKindContainerAnchorItemAnchor(layoutSize INSCollectionLayoutSize, elementKind string, containerAnchor INSCollectionLayoutAnchor, itemAnchor INSCollectionLayoutAnchor) NSCollectionLayoutBoundarySupplementaryItem {
+	return NewNSCollectionLayoutBoundarySupplementaryItemWithLayoutSizeElementKindContainerAnchorItemAnchor(layoutSize, elementKind, containerAnchor, itemAnchor)
 }
 
 // Creates an item of the specified size with an array of supplementary items
 // to attach to the item.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSCollectionLayoutItem/init(layoutSize:supplementaryItems:)
-func NewCollectionLayoutBoundarySupplementaryItemWithLayoutSizeSupplementaryItems(layoutSize INSCollectionLayoutSize, supplementaryItems []NSCollectionLayoutSupplementaryItem) NSCollectionLayoutBoundarySupplementaryItem {
+func NewNSCollectionLayoutBoundarySupplementaryItemWithLayoutSizeSupplementaryItems(layoutSize INSCollectionLayoutSize, supplementaryItems []NSCollectionLayoutSupplementaryItem) NSCollectionLayoutBoundarySupplementaryItem {
 	rv := objc.Send[objc.ID](objc.ID(getNSCollectionLayoutBoundarySupplementaryItemClass().class), objc.Sel("itemWithLayoutSize:supplementaryItems:"), layoutSize, objectivec.IObjectSliceToNSArray(supplementaryItems))
 	return NSCollectionLayoutBoundarySupplementaryItemFromID(rv)
+}
+
+// Deprecated: Use [NewNSCollectionLayoutBoundarySupplementaryItemWithLayoutSizeSupplementaryItems] instead.
+//
+//go:fix inline
+func NewCollectionLayoutBoundarySupplementaryItemWithLayoutSizeSupplementaryItems(layoutSize INSCollectionLayoutSize, supplementaryItems []NSCollectionLayoutSupplementaryItem) NSCollectionLayoutBoundarySupplementaryItem {
+	return NewNSCollectionLayoutBoundarySupplementaryItemWithLayoutSizeSupplementaryItems(layoutSize, supplementaryItems)
 }
 
 // A Boolean value that indicates whether a header or footer is pinned to the

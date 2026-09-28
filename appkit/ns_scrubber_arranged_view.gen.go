@@ -122,6 +122,13 @@ func NewNSScrubberArrangedView() NSScrubberArrangedView {
 	return rv
 }
 
+// Deprecated: Use [NewNSScrubberArrangedView] instead.
+//
+//go:fix inline
+func NewScrubberArrangedView() NSScrubberArrangedView {
+	return NewNSScrubberArrangedView()
+}
+
 // Initializes a view using from data in the specified coder object.
 //
 // coder: The coder object that contains the view’s configuration details.
@@ -131,10 +138,17 @@ func NewNSScrubberArrangedView() NSScrubberArrangedView {
 // An initialized view or `nil` if AppKit couldn’t create the object.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSView/init(coder:)
-func NewScrubberArrangedViewWithCoder(coder foundation.INSCoder) NSScrubberArrangedView {
+func NewNSScrubberArrangedViewWithCoder(coder foundation.INSCoder) NSScrubberArrangedView {
 	instance := getNSScrubberArrangedViewClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSScrubberArrangedViewFromID(rv)
+}
+
+// Deprecated: Use [NewNSScrubberArrangedViewWithCoder] instead.
+//
+//go:fix inline
+func NewScrubberArrangedViewWithCoder(coder foundation.INSCoder) NSScrubberArrangedView {
+	return NewNSScrubberArrangedViewWithCoder(coder)
 }
 
 // Initializes and returns a newly allocated [NSView] object with a specified
@@ -153,10 +167,17 @@ func NewScrubberArrangedViewWithCoder(coder foundation.INSCoder) NSScrubberArran
 // [NSView] class.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSView/init(frame:)
-func NewScrubberArrangedViewWithFrame(frameRect corefoundation.CGRect) NSScrubberArrangedView {
+func NewNSScrubberArrangedViewWithFrame(frameRect corefoundation.CGRect) NSScrubberArrangedView {
 	instance := getNSScrubberArrangedViewClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithFrame:"), frameRect)
 	return NSScrubberArrangedViewFromID(rv)
+}
+
+// Deprecated: Use [NewNSScrubberArrangedViewWithFrame] instead.
+//
+//go:fix inline
+func NewScrubberArrangedViewWithFrame(frameRect corefoundation.CGRect) NSScrubberArrangedView {
+	return NewNSScrubberArrangedViewWithFrame(frameRect)
 }
 
 // Updates the layout of the arranged view to respect the provided layout

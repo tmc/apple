@@ -160,6 +160,13 @@ func NewWKWebpagePreferences() WKWebpagePreferences {
 	return rv
 }
 
+// Deprecated: Use [NewWKWebpagePreferences] instead.
+//
+//go:fix inline
+func NewWebpagePreferences() WKWebpagePreferences {
+	return NewWKWebpagePreferences()
+}
+
 // A Boolean value that indicates whether JavaScript from web content is
 // allowed to run.
 //

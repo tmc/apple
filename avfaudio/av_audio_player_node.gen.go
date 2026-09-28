@@ -273,6 +273,13 @@ func NewAVAudioPlayerNode() AVAudioPlayerNode {
 	return rv
 }
 
+// Deprecated: Use [NewAVAudioPlayerNode] instead.
+//
+//go:fix inline
+func NewAudioPlayerNode() AVAudioPlayerNode {
+	return NewAVAudioPlayerNode()
+}
+
 // Schedules the playing of an entire audio file.
 //
 // file: The URL of the file to play.

@@ -155,6 +155,13 @@ func NewNSTreeNode() NSTreeNode {
 	return rv
 }
 
+// Deprecated: Use [NewNSTreeNode] instead.
+//
+//go:fix inline
+func NewTreeNode() NSTreeNode {
+	return NewNSTreeNode()
+}
+
 // Initializes a newly allocated tree node that represents the specified
 // object.
 //
@@ -165,10 +172,17 @@ func NewNSTreeNode() NSTreeNode {
 // An initialized tree node that represents `modelObject`.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTreeNode/init(representedObject:)
-func NewTreeNodeWithRepresentedObject(modelObject objectivec.IObject) NSTreeNode {
+func NewNSTreeNodeWithRepresentedObject(modelObject objectivec.IObject) NSTreeNode {
 	instance := getNSTreeNodeClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithRepresentedObject:"), modelObject)
 	return NSTreeNodeFromID(rv)
+}
+
+// Deprecated: Use [NewNSTreeNodeWithRepresentedObject] instead.
+//
+//go:fix inline
+func NewTreeNodeWithRepresentedObject(modelObject objectivec.IObject) NSTreeNode {
+	return NewNSTreeNodeWithRepresentedObject(modelObject)
 }
 
 // Initializes a newly allocated tree node that represents the specified

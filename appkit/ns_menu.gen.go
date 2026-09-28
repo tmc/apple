@@ -90,6 +90,7 @@ func (nc NSMenuClass) Alloc() NSMenu {
 //   - [NSMenu.SubmenuAction]: The action method assigned to menu items that open submenus.
 //   - [NSMenu.Supermenu]: The parent menu that contains the menu as a submenu.
 //   - [NSMenu.SetSupermenu]
+//   - [NSMenu.IsTornOff]: Indicates whether the menu is offscreen or attached to another menu (or if it’s the main menu).
 //
 // # Enabling and Disabling Menu Items
 //
@@ -136,6 +137,11 @@ func (nc NSMenuClass) Alloc() NSMenu {
 //
 //   - [NSMenu.PresentationStyle]: The presentation style of the menu.
 //   - [NSMenu.SetPresentationStyle]
+//
+// # Managing Menu Change Notifications
+//
+//   - [NSMenu.MenuChangedMessagesEnabled]: Indicates whether messages are sent to the application’s windows each time the menu changes.
+//   - [NSMenu.SetMenuChangedMessagesEnabled]
 //
 // # Displaying Contextual Menus
 //
@@ -236,6 +242,7 @@ func NSMenuFromID(id objc.ID) NSMenu {
 //   - [INSMenu.SubmenuAction]: The action method assigned to menu items that open submenus.
 //   - [INSMenu.Supermenu]: The parent menu that contains the menu as a submenu.
 //   - [INSMenu.SetSupermenu]
+//   - [INSMenu.IsTornOff]: Indicates whether the menu is offscreen or attached to another menu (or if it’s the main menu).
 //
 // # Enabling and Disabling Menu Items
 //
@@ -282,6 +289,11 @@ func NSMenuFromID(id objc.ID) NSMenu {
 //
 //   - [INSMenu.PresentationStyle]: The presentation style of the menu.
 //   - [INSMenu.SetPresentationStyle]
+//
+// # Managing Menu Change Notifications
+//
+//   - [INSMenu.MenuChangedMessagesEnabled]: Indicates whether messages are sent to the application’s windows each time the menu changes.
+//   - [INSMenu.SetMenuChangedMessagesEnabled]
 //
 // # Displaying Contextual Menus
 //
@@ -393,6 +405,8 @@ type INSMenu interface {
 	// The parent menu that contains the menu as a submenu.
 	Supermenu() INSMenu
 	SetSupermenu(value INSMenu)
+	// Indicates whether the menu is offscreen or attached to another menu (or if it’s the main menu).
+	IsTornOff() bool
 
 	// Topic: Enabling and Disabling Menu Items
 
@@ -451,6 +465,12 @@ type INSMenu interface {
 	// The presentation style of the menu.
 	PresentationStyle() NSMenuPresentationStyle
 	SetPresentationStyle(value NSMenuPresentationStyle)
+
+	// Topic: Managing Menu Change Notifications
+
+	// Indicates whether messages are sent to the application’s windows each time the menu changes.
+	MenuChangedMessagesEnabled() bool
+	SetMenuChangedMessagesEnabled(value bool)
 
 	// Topic: Displaying Contextual Menus
 
@@ -524,7 +544,7 @@ type INSMenu interface {
 	// Returns the column header accessibility elements for the table or outline.
 	AccessibilityColumnHeaderUIElements() foundation.INSArray
 	// Returns the column index range of the cell.
-	AccessibilityColumnIndexRange() foundation.NSRange
+	AccessibilityColumnIndexRange() foundation.Range
 	// Returns the column titles for the accessibility element.
 	AccessibilityColumnTitles() foundation.INSArray
 	// Returns the column accessibility elements for the table or outline.
@@ -656,11 +676,11 @@ type INSMenu interface {
 	// Returns the rich text format (RTF) data that describes the specified range of characters.
 	AccessibilityRTFForRange(range_ foundation.NSRange) foundation.NSData
 	// Returns the range of characters for the glyph that includes the specified character.
-	AccessibilityRangeForIndex(index int) foundation.NSRange
+	AccessibilityRangeForIndex(index int) foundation.Range
 	// Returns the range of characters in the specified line.
-	AccessibilityRangeForLine(line int) foundation.NSRange
+	AccessibilityRangeForLine(line int) foundation.Range
 	// Returns the range of characters for the glyph at the specified point.
-	AccessibilityRangeForPosition(point corefoundation.CGPoint) foundation.NSRange
+	AccessibilityRangeForPosition(point corefoundation.CGPoint) foundation.Range
 	// Returns the type of interface element that the accessibility element represents.
 	AccessibilityRole() NSAccessibilityRole
 	// Returns a localized, human-intelligible description of the accessibility element’s role, such as radio button.
@@ -670,7 +690,7 @@ type INSMenu interface {
 	// Returns the row header accessibility elements for the table or outline.
 	AccessibilityRowHeaderUIElements() foundation.INSArray
 	// Returns the row index range of the cell.
-	AccessibilityRowIndexRange() foundation.NSRange
+	AccessibilityRowIndexRange() foundation.Range
 	// Returns the row accessibility elements for the table or outline.
 	AccessibilityRows() foundation.INSArray
 	// Returns the type of markers for the ruler.
@@ -694,13 +714,13 @@ type INSMenu interface {
 	// Returns the currently selected text.
 	AccessibilitySelectedText() string
 	// Returns the range of the currently selected text.
-	AccessibilitySelectedTextRange() foundation.NSRange
+	AccessibilitySelectedTextRange() foundation.Range
 	// Returns an array of ranges for the currently selected text.
 	AccessibilitySelectedTextRanges() []foundation.NSValue
 	// Returns the list of elements that the accessibility element is a title for.
 	AccessibilityServesAsTitleForUIElements() foundation.INSArray
 	// Returns the range of characters that the accessibility element displays.
-	AccessibilitySharedCharacterRange() foundation.NSRange
+	AccessibilitySharedCharacterRange() foundation.Range
 	// Returns the array of elements that shares the keyboard focus with the accessibility element.
 	AccessibilitySharedFocusElements() foundation.INSArray
 	// Returns the other elements that share text with the accessibility element.
@@ -714,7 +734,7 @@ type INSMenu interface {
 	// Returns the substring for the specified range.
 	AccessibilityStringForRange(range_ foundation.NSRange) string
 	// Returns a range of characters that all have the same style as the specified character.
-	AccessibilityStyleRangeForIndex(index int) foundation.NSRange
+	AccessibilityStyleRangeForIndex(index int) foundation.Range
 	// Returns the specialized interface element type that the accessibility element represents.
 	AccessibilitySubrole() NSAccessibilitySubrole
 	// Returns the tab accessibility elements for the tab view.
@@ -747,7 +767,7 @@ type INSMenu interface {
 	// Returns the visible cells for the table.
 	AccessibilityVisibleCells() foundation.INSArray
 	// Returns the range of visible characters in the document.
-	AccessibilityVisibleCharacterRange() foundation.NSRange
+	AccessibilityVisibleCharacterRange() foundation.Range
 	// Returns the accessibility element’s visible child accessibility elements.
 	AccessibilityVisibleChildren() foundation.INSArray
 	// Returns the visible columns for the table or outline.
@@ -1070,11 +1090,25 @@ func NewNSMenu() NSMenu {
 	return rv
 }
 
+// Deprecated: Use [NewNSMenu] instead.
+//
+//go:fix inline
+func NewMenu() NSMenu {
+	return NewNSMenu()
+}
+
 // See: https://developer.apple.com/documentation/AppKit/NSMenu/init(coder:)
-func NewMenuWithCoder(coder foundation.INSCoder) NSMenu {
+func NewNSMenuWithCoder(coder foundation.INSCoder) NSMenu {
 	instance := getNSMenuClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSMenuFromID(rv)
+}
+
+// Deprecated: Use [NewNSMenuWithCoder] instead.
+//
+//go:fix inline
+func NewMenuWithCoder(coder foundation.INSCoder) NSMenu {
+	return NewNSMenuWithCoder(coder)
 }
 
 // Initializes and returns a menu having the specified title and with
@@ -1092,10 +1126,17 @@ func NewMenuWithCoder(coder foundation.INSCoder) NSMenu {
 // This method is the designated initializer for the class.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSMenu/init(title:)
-func NewMenuWithTitle(title string) NSMenu {
+func NewNSMenuWithTitle(title string) NSMenu {
 	instance := getNSMenuClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithTitle:"), objc.String(title))
 	return NSMenuFromID(rv)
+}
+
+// Deprecated: Use [NewNSMenuWithTitle] instead.
+//
+//go:fix inline
+func NewMenuWithTitle(title string) NSMenu {
+	return NewNSMenuWithTitle(title)
 }
 
 // Initializes and returns a menu having the specified title and with
@@ -1675,9 +1716,9 @@ func (m NSMenu) AccessibilityColumnHeaderUIElements() foundation.INSArray {
 // Returns the column index range of the cell.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol/accessibilityColumnIndexRange()
-func (m NSMenu) AccessibilityColumnIndexRange() foundation.NSRange {
+func (m NSMenu) AccessibilityColumnIndexRange() foundation.Range {
 	rv := objc.Send[foundation.NSRange](m.ID, objc.Sel("accessibilityColumnIndexRange"))
-	return foundation.NSRange(rv)
+	return foundation.Range(rv)
 }
 
 // Returns the column titles for the accessibility element.
@@ -2413,9 +2454,9 @@ func (m NSMenu) AccessibilityRTFForRange(range_ foundation.NSRange) foundation.N
 // additional characters if that character is part of a multicharacter glyph.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol/accessibilityRange(for:)-6kv3
-func (m NSMenu) AccessibilityRangeForIndex(index int) foundation.NSRange {
+func (m NSMenu) AccessibilityRangeForIndex(index int) foundation.Range {
 	rv := objc.Send[foundation.NSRange](m.ID, objc.Sel("accessibilityRangeForIndex:"), index)
-	return foundation.NSRange(rv)
+	return foundation.Range(rv)
 }
 
 // Returns the range of characters in the specified line.
@@ -2428,9 +2469,9 @@ func (m NSMenu) AccessibilityRangeForIndex(index int) foundation.NSRange {
 // with a newline character, including the newline is preferred.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol/accessibilityRange(forLine:)
-func (m NSMenu) AccessibilityRangeForLine(line int) foundation.NSRange {
+func (m NSMenu) AccessibilityRangeForLine(line int) foundation.Range {
 	rv := objc.Send[foundation.NSRange](m.ID, objc.Sel("accessibilityRangeForLine:"), line)
-	return foundation.NSRange(rv)
+	return foundation.Range(rv)
 }
 
 // Returns the range of characters for the glyph at the specified point.
@@ -2442,9 +2483,9 @@ func (m NSMenu) AccessibilityRangeForLine(line int) foundation.NSRange {
 // The range of characters that make up the glyph at the given point.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol/accessibilityRange(for:)-1iudm
-func (m NSMenu) AccessibilityRangeForPosition(point corefoundation.CGPoint) foundation.NSRange {
+func (m NSMenu) AccessibilityRangeForPosition(point corefoundation.CGPoint) foundation.Range {
 	rv := objc.Send[foundation.NSRange](m.ID, objc.Sel("accessibilityRangeForPosition:"), point)
-	return foundation.NSRange(rv)
+	return foundation.Range(rv)
 }
 
 // Returns the type of interface element that the accessibility element
@@ -2484,9 +2525,9 @@ func (m NSMenu) AccessibilityRowHeaderUIElements() foundation.INSArray {
 // Returns the row index range of the cell.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol/accessibilityRowIndexRange()
-func (m NSMenu) AccessibilityRowIndexRange() foundation.NSRange {
+func (m NSMenu) AccessibilityRowIndexRange() foundation.Range {
 	rv := objc.Send[foundation.NSRange](m.ID, objc.Sel("accessibilityRowIndexRange"))
-	return foundation.NSRange(rv)
+	return foundation.Range(rv)
 }
 
 // Returns the row accessibility elements for the table or outline.
@@ -2594,9 +2635,9 @@ func (m NSMenu) AccessibilitySelectedText() string {
 // Returns the range of the currently selected text.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol/accessibilitySelectedTextRange()
-func (m NSMenu) AccessibilitySelectedTextRange() foundation.NSRange {
+func (m NSMenu) AccessibilitySelectedTextRange() foundation.Range {
 	rv := objc.Send[foundation.NSRange](m.ID, objc.Sel("accessibilitySelectedTextRange"))
-	return foundation.NSRange(rv)
+	return foundation.Range(rv)
 }
 
 // Returns an array of ranges for the currently selected text.
@@ -2620,9 +2661,9 @@ func (m NSMenu) AccessibilityServesAsTitleForUIElements() foundation.INSArray {
 // Returns the range of characters that the accessibility element displays.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol/accessibilitySharedCharacterRange()
-func (m NSMenu) AccessibilitySharedCharacterRange() foundation.NSRange {
+func (m NSMenu) AccessibilitySharedCharacterRange() foundation.Range {
 	rv := objc.Send[foundation.NSRange](m.ID, objc.Sel("accessibilitySharedCharacterRange"))
-	return foundation.NSRange(rv)
+	return foundation.Range(rv)
 }
 
 // Returns the array of elements that shares the keyboard focus with the
@@ -2699,9 +2740,9 @@ func (m NSMenu) AccessibilityStringForRange(range_ foundation.NSRange) string {
 // returns only the specified character.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol/accessibilityStyleRange(for:)
-func (m NSMenu) AccessibilityStyleRangeForIndex(index int) foundation.NSRange {
+func (m NSMenu) AccessibilityStyleRangeForIndex(index int) foundation.Range {
 	rv := objc.Send[foundation.NSRange](m.ID, objc.Sel("accessibilityStyleRangeForIndex:"), index)
-	return foundation.NSRange(rv)
+	return foundation.Range(rv)
 }
 
 // Returns the specialized interface element type that the accessibility
@@ -2838,9 +2879,9 @@ func (m NSMenu) AccessibilityVisibleCells() foundation.INSArray {
 // Returns the range of visible characters in the document.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol/accessibilityVisibleCharacterRange()
-func (m NSMenu) AccessibilityVisibleCharacterRange() foundation.NSRange {
+func (m NSMenu) AccessibilityVisibleCharacterRange() foundation.Range {
 	rv := objc.Send[foundation.NSRange](m.ID, objc.Sel("accessibilityVisibleCharacterRange"))
-	return foundation.NSRange(rv)
+	return foundation.Range(rv)
 }
 
 // Returns the accessibility element’s visible child accessibility elements.
@@ -4156,6 +4197,25 @@ func (m NSMenu) SetSupermenu(value INSMenu) {
 	objc.Send[struct{}](m.ID, objc.Sel("setSupermenu:"), value)
 }
 
+// Indicates whether the menu is offscreen or attached to another menu (or if
+// it’s the main menu).
+//
+// # Discussion
+//
+// This property has a value of false if the menu is offscreen, is attached to
+// another menu, or is the main menu. Otherwise, this property has a value of
+// true.
+//
+// # Special Considerations
+//
+// This property has no effect in macOS 10.6 and later.
+//
+// See: https://developer.apple.com/documentation/AppKit/NSMenu/isTornOff
+func (m NSMenu) IsTornOff() bool {
+	rv := objc.Send[bool](m.ID, objc.Sel("isTornOff"))
+	return rv
+}
+
 // Indicates whether the menu automatically enables and disables its menu
 // items.
 //
@@ -4328,6 +4388,32 @@ func (m NSMenu) PresentationStyle() NSMenuPresentationStyle {
 }
 func (m NSMenu) SetPresentationStyle(value NSMenuPresentationStyle) {
 	objc.Send[struct{}](m.ID, objc.Sel("setPresentationStyle:"), value)
+}
+
+// Indicates whether messages are sent to the application’s windows each
+// time the menu changes.
+//
+// # Discussion
+//
+// This property indicates whether messages are sent to the application’s
+// windows each time the menu changes.
+//
+// To avoid the “flickering” effect of many successive menu changes, set
+// the value of this property to false, make changes to the menu, and then set
+// the value of this property to true. This approach has the effect of
+// batching changes and applying them all at once.
+//
+// # Special Considerations
+//
+// In macOS 10.6 and later this property has no effect.
+//
+// See: https://developer.apple.com/documentation/AppKit/NSMenu/menuChangedMessagesEnabled
+func (m NSMenu) MenuChangedMessagesEnabled() bool {
+	rv := objc.Send[bool](m.ID, objc.Sel("menuChangedMessagesEnabled"))
+	return rv
+}
+func (m NSMenu) SetMenuChangedMessagesEnabled(value bool) {
+	objc.Send[struct{}](m.ID, objc.Sel("setMenuChangedMessagesEnabled:"), value)
 }
 
 // Indicates whether the pop-up menu allows appending of contextual menu

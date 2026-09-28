@@ -124,21 +124,42 @@ func NewNSCollectionLayoutDecorationItem() NSCollectionLayoutDecorationItem {
 	return rv
 }
 
+// Deprecated: Use [NewNSCollectionLayoutDecorationItem] instead.
+//
+//go:fix inline
+func NewCollectionLayoutDecorationItem() NSCollectionLayoutDecorationItem {
+	return NewNSCollectionLayoutDecorationItem()
+}
+
 // Creates an item of the specified size.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSCollectionLayoutItem/init(layoutSize:)
-func NewCollectionLayoutDecorationItemWithLayoutSize(layoutSize INSCollectionLayoutSize) NSCollectionLayoutDecorationItem {
+func NewNSCollectionLayoutDecorationItemWithLayoutSize(layoutSize INSCollectionLayoutSize) NSCollectionLayoutDecorationItem {
 	rv := objc.Send[objc.ID](objc.ID(getNSCollectionLayoutDecorationItemClass().class), objc.Sel("itemWithLayoutSize:"), layoutSize)
 	return NSCollectionLayoutDecorationItemFromID(rv)
+}
+
+// Deprecated: Use [NewNSCollectionLayoutDecorationItemWithLayoutSize] instead.
+//
+//go:fix inline
+func NewCollectionLayoutDecorationItemWithLayoutSize(layoutSize INSCollectionLayoutSize) NSCollectionLayoutDecorationItem {
+	return NewNSCollectionLayoutDecorationItemWithLayoutSize(layoutSize)
 }
 
 // Creates an item of the specified size with an array of supplementary items
 // to attach to the item.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSCollectionLayoutItem/init(layoutSize:supplementaryItems:)
-func NewCollectionLayoutDecorationItemWithLayoutSizeSupplementaryItems(layoutSize INSCollectionLayoutSize, supplementaryItems []NSCollectionLayoutSupplementaryItem) NSCollectionLayoutDecorationItem {
+func NewNSCollectionLayoutDecorationItemWithLayoutSizeSupplementaryItems(layoutSize INSCollectionLayoutSize, supplementaryItems []NSCollectionLayoutSupplementaryItem) NSCollectionLayoutDecorationItem {
 	rv := objc.Send[objc.ID](objc.ID(getNSCollectionLayoutDecorationItemClass().class), objc.Sel("itemWithLayoutSize:supplementaryItems:"), layoutSize, objectivec.IObjectSliceToNSArray(supplementaryItems))
 	return NSCollectionLayoutDecorationItemFromID(rv)
+}
+
+// Deprecated: Use [NewNSCollectionLayoutDecorationItemWithLayoutSizeSupplementaryItems] instead.
+//
+//go:fix inline
+func NewCollectionLayoutDecorationItemWithLayoutSizeSupplementaryItems(layoutSize INSCollectionLayoutSize, supplementaryItems []NSCollectionLayoutSupplementaryItem) NSCollectionLayoutDecorationItem {
+	return NewNSCollectionLayoutDecorationItemWithLayoutSizeSupplementaryItems(layoutSize, supplementaryItems)
 }
 
 // Creates a section background with a string to identify the element kind.

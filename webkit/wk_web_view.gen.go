@@ -608,6 +608,8 @@ type IWKWebView interface {
 	FetchDataOfTypesCompletionHandler(dataTypes WKWebViewDataType, completionHandler DataErrorHandler)
 	RestoreDataCompletionHandler(data foundation.NSData, completionHandler ErrorHandler)
 
+	// An array of objects forming the certificate chain for the currently committed navigation.
+	CertificateChain() foundation.INSArray
 	// Generates PDF data from the web view’s contents asynchronously.
 	CreatePDFWithConfigurationCompletionHandler(pdfConfiguration IWKPDFConfiguration, completionHandler DataErrorHandler)
 	// Creates a web archive of the web view’s contents asynchronously.
@@ -640,10 +642,17 @@ func NewWKWebView() WKWebView {
 // coder: The coder object that contains the object’s data.
 //
 // See: https://developer.apple.com/documentation/WebKit/WKWebView/init(coder:)
-func NewWebViewWithCoder(coder foundation.INSCoder) WKWebView {
+func NewWKWebViewWithCoder(coder foundation.INSCoder) WKWebView {
 	instance := getWKWebViewClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return WKWebViewFromID(rv)
+}
+
+// Deprecated: Use [NewWKWebViewWithCoder] instead.
+//
+//go:fix inline
+func NewWebViewWithCoder(coder foundation.INSCoder) WKWebView {
+	return NewWKWebViewWithCoder(coder)
 }
 
 // Creates a web view and initializes it with the specified frame and
@@ -674,10 +683,17 @@ func NewWebViewWithCoder(coder foundation.INSCoder) WKWebView {
 // See: https://developer.apple.com/documentation/WebKit/WKWebView/init(frame:configuration:)
 //
 // [init(frame:)]: https://developer.apple.com/documentation/UIKit/UIView/init(frame:)
-func NewWebViewWithFrameConfiguration(frame corefoundation.CGRect, configuration IWKWebViewConfiguration) WKWebView {
+func NewWKWebViewWithFrameConfiguration(frame corefoundation.CGRect, configuration IWKWebViewConfiguration) WKWebView {
 	instance := getWKWebViewClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithFrame:configuration:"), frame, configuration)
 	return WKWebViewFromID(rv)
+}
+
+// Deprecated: Use [NewWKWebViewWithFrameConfiguration] instead.
+//
+//go:fix inline
+func NewWebViewWithFrameConfiguration(frame corefoundation.CGRect, configuration IWKWebViewConfiguration) WKWebView {
+	return NewWKWebViewWithFrameConfiguration(frame, configuration)
 }
 
 // Creates a web view and initializes it with the specified frame and
@@ -1741,6 +1757,21 @@ func (w WKWebView) ObscuredContentInsets() foundation.NSEdgeInsets {
 }
 func (w WKWebView) SetObscuredContentInsets(value foundation.NSEdgeInsets) {
 	objc.Send[struct{}](w.ID, objc.Sel("setObscuredContentInsets:"), value)
+}
+
+// An array of objects forming the certificate chain for the currently
+// committed navigation.
+//
+// # Discussion
+//
+// Each item in the array is a [SecCertificate] object.
+//
+// See: https://developer.apple.com/documentation/WebKit/WKWebView/certificateChain
+//
+// [SecCertificate]: https://developer.apple.com/documentation/Security/SecCertificate
+func (w WKWebView) CertificateChain() foundation.INSArray {
+	rv := objc.Send[objc.ID](w.ID, objc.Sel("certificateChain"))
+	return foundation.NSArrayFromID(objc.ID(rv))
 }
 
 // StartDownloadUsingRequest is a synchronous wrapper around [WKWebView.StartDownloadUsingRequestCompletionHandler].

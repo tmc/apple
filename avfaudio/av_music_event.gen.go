@@ -84,3 +84,10 @@ func NewAVMusicEvent() AVMusicEvent {
 	rv := objc.Send[AVMusicEvent](objc.ID(class.class), objc.Sel("new"))
 	return rv
 }
+
+// Deprecated: Use [NewAVMusicEvent] instead.
+//
+//go:fix inline
+func NewMusicEvent() AVMusicEvent {
+	return NewAVMusicEvent()
+}

@@ -334,3 +334,15 @@ func (o NSAccessibilityOutlineObject) AccessibilityVisibleRows() foundation.INSA
 func (o NSAccessibilityOutlineObject) SetAccessibilitySelectedRows(selectedRows foundation.INSArray) {
 	objc.Send[struct{}](o.ID, objc.Sel("setAccessibilitySelectedRows:"), selectedRows)
 }
+
+// Returns the header group for the table.
+//
+// # Return Value
+//
+// The table’s header group.
+//
+// See: https://developer.apple.com/documentation/AppKit/NSAccessibilityTable/accessibilityHeaderGroup()
+func (o NSAccessibilityOutlineObject) AccessibilityHeaderGroup() string {
+	rv := objc.Send[objc.ID](o.ID, objc.Sel("accessibilityHeaderGroup"))
+	return foundation.NSStringFromID(rv).String()
+}

@@ -223,6 +223,13 @@ func NewNSTextContentManager() NSTextContentManager {
 	return rv
 }
 
+// Deprecated: Use [NewNSTextContentManager] instead.
+//
+//go:fix inline
+func NewTextContentManager() NSTextContentManager {
+	return NewNSTextContentManager()
+}
+
 // Creates a new content manager object from data in an unarchiver.
 //
 // coder: An unachiver that conforms to the [NSCoder] class.
@@ -230,10 +237,17 @@ func NewNSTextContentManager() NSTextContentManager {
 // See: https://developer.apple.com/documentation/AppKit/NSTextContentManager/init(coder:)
 //
 // [NSCoder]: https://developer.apple.com/documentation/Foundation/NSCoder
-func NewTextContentManagerWithCoder(coder foundation.INSCoder) NSTextContentManager {
+func NewNSTextContentManagerWithCoder(coder foundation.INSCoder) NSTextContentManager {
 	instance := getNSTextContentManagerClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSTextContentManagerFromID(rv)
+}
+
+// Deprecated: Use [NewNSTextContentManagerWithCoder] instead.
+//
+//go:fix inline
+func NewTextContentManagerWithCoder(coder foundation.INSCoder) NSTextContentManager {
+	return NewNSTextContentManagerWithCoder(coder)
 }
 
 // Creates a new content manager object from data in an unarchiver.

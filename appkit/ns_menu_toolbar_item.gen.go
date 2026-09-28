@@ -119,6 +119,13 @@ func NewNSMenuToolbarItem() NSMenuToolbarItem {
 	return rv
 }
 
+// Deprecated: Use [NewNSMenuToolbarItem] instead.
+//
+//go:fix inline
+func NewMenuToolbarItem() NSMenuToolbarItem {
+	return NewNSMenuToolbarItem()
+}
+
 // Creates a toolbar item with the specified identifier.
 //
 // itemIdentifier: The identifier for the toolbar item. You use this value to identify the
@@ -130,10 +137,17 @@ func NewNSMenuToolbarItem() NSMenuToolbarItem {
 // A new toolbar item.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSToolbarItem/init(itemIdentifier:)
-func NewMenuToolbarItemWithItemIdentifier(itemIdentifier NSToolbarItemIdentifier) NSMenuToolbarItem {
+func NewNSMenuToolbarItemWithItemIdentifier(itemIdentifier NSToolbarItemIdentifier) NSMenuToolbarItem {
 	instance := getNSMenuToolbarItemClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithItemIdentifier:"), objc.String(string(itemIdentifier)))
 	return NSMenuToolbarItemFromID(rv)
+}
+
+// Deprecated: Use [NewNSMenuToolbarItemWithItemIdentifier] instead.
+//
+//go:fix inline
+func NewMenuToolbarItemWithItemIdentifier(itemIdentifier NSToolbarItemIdentifier) NSMenuToolbarItem {
+	return NewNSMenuToolbarItemWithItemIdentifier(itemIdentifier)
 }
 
 // A Boolean value that determines whether the toolbar item displays an

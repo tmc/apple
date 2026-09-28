@@ -71,6 +71,7 @@ func (gc GCMotionClass) Alloc() GCMotion {
 //   - [GCMotion.HasAttitude]: A Boolean value that indicates whether the controller provides attitude data.
 //   - [GCMotion.HasRotationRate]: A Boolean value that indicates whether the controller provides rotation data.
 //   - [GCMotion.HasGravityAndUserAcceleration]: A Boolean value that indicates whether the controller provides gravity and user acceleration data.
+//   - [GCMotion.HasAttitudeAndRotationRate]: A Boolean value that indicates whether the controller provides attitude and rotation data.
 //
 // # Accessing Attitude and Rotation Data
 //
@@ -124,6 +125,7 @@ func GCMotionFromID(id objc.ID) GCMotion {
 //   - [IGCMotion.HasAttitude]: A Boolean value that indicates whether the controller provides attitude data.
 //   - [IGCMotion.HasRotationRate]: A Boolean value that indicates whether the controller provides rotation data.
 //   - [IGCMotion.HasGravityAndUserAcceleration]: A Boolean value that indicates whether the controller provides gravity and user acceleration data.
+//   - [IGCMotion.HasAttitudeAndRotationRate]: A Boolean value that indicates whether the controller provides attitude and rotation data.
 //
 // # Accessing Attitude and Rotation Data
 //
@@ -169,6 +171,8 @@ type IGCMotion interface {
 	HasRotationRate() bool
 	// A Boolean value that indicates whether the controller provides gravity and user acceleration data.
 	HasGravityAndUserAcceleration() bool
+	// A Boolean value that indicates whether the controller provides attitude and rotation data.
+	HasAttitudeAndRotationRate() bool
 
 	// Topic: Accessing Attitude and Rotation Data
 
@@ -294,6 +298,20 @@ func (g GCMotion) HasRotationRate() bool {
 // See: https://developer.apple.com/documentation/GameController/GCMotion/hasGravityAndUserAcceleration
 func (g GCMotion) HasGravityAndUserAcceleration() bool {
 	rv := objc.Send[bool](g.ID, objc.Sel("hasGravityAndUserAcceleration"))
+	return rv
+}
+
+// A Boolean value that indicates whether the controller provides attitude and
+// rotation data.
+//
+// # Discussion
+//
+// true if the controller provides attitude and rotation rate data; otherwise,
+// false.
+//
+// See: https://developer.apple.com/documentation/GameController/GCMotion/hasAttitudeAndRotationRate
+func (g GCMotion) HasAttitudeAndRotationRate() bool {
+	rv := objc.Send[bool](g.ID, objc.Sel("hasAttitudeAndRotationRate"))
 	return rv
 }
 

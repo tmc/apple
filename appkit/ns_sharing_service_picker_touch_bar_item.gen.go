@@ -142,13 +142,27 @@ func NewNSSharingServicePickerTouchBarItem() NSSharingServicePickerTouchBarItem 
 	return rv
 }
 
+// Deprecated: Use [NewNSSharingServicePickerTouchBarItem] instead.
+//
+//go:fix inline
+func NewSharingServicePickerTouchBarItem() NSSharingServicePickerTouchBarItem {
+	return NewNSSharingServicePickerTouchBarItem()
+}
+
 // Initializes and returns a new item from a storyboard or nib file.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTouchBarItem/init(coder:)
-func NewSharingServicePickerTouchBarItemWithCoder(coder foundation.INSCoder) NSSharingServicePickerTouchBarItem {
+func NewNSSharingServicePickerTouchBarItemWithCoder(coder foundation.INSCoder) NSSharingServicePickerTouchBarItem {
 	instance := getNSSharingServicePickerTouchBarItemClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSSharingServicePickerTouchBarItemFromID(rv)
+}
+
+// Deprecated: Use [NewNSSharingServicePickerTouchBarItemWithCoder] instead.
+//
+//go:fix inline
+func NewSharingServicePickerTouchBarItemWithCoder(coder foundation.INSCoder) NSSharingServicePickerTouchBarItem {
+	return NewNSSharingServicePickerTouchBarItemWithCoder(coder)
 }
 
 // Creates a new item with the specified identifier.
@@ -159,10 +173,17 @@ func NewSharingServicePickerTouchBarItemWithCoder(coder foundation.INSCoder) NSS
 // every item, except for space items.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTouchBarItem/init(identifier:)
-func NewSharingServicePickerTouchBarItemWithIdentifier(identifier NSTouchBarItemIdentifier) NSSharingServicePickerTouchBarItem {
+func NewNSSharingServicePickerTouchBarItemWithIdentifier(identifier NSTouchBarItemIdentifier) NSSharingServicePickerTouchBarItem {
 	instance := getNSSharingServicePickerTouchBarItemClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithIdentifier:"), objc.String(string(identifier)))
 	return NSSharingServicePickerTouchBarItemFromID(rv)
+}
+
+// Deprecated: Use [NewNSSharingServicePickerTouchBarItemWithIdentifier] instead.
+//
+//go:fix inline
+func NewSharingServicePickerTouchBarItemWithIdentifier(identifier NSTouchBarItemIdentifier) NSSharingServicePickerTouchBarItem {
+	return NewNSSharingServicePickerTouchBarItemWithIdentifier(identifier)
 }
 
 // The object that acts as the delegate of the sharing service picker bar

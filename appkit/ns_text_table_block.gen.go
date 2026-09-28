@@ -136,11 +136,25 @@ func NewNSTextTableBlock() NSTextTableBlock {
 	return rv
 }
 
+// Deprecated: Use [NewNSTextTableBlock] instead.
+//
+//go:fix inline
+func NewTextTableBlock() NSTextTableBlock {
+	return NewNSTextTableBlock()
+}
+
 // See: https://developer.apple.com/documentation/AppKit/NSTextBlock/init(coder:)
-func NewTextTableBlockWithCoder(coder foundation.INSCoder) NSTextTableBlock {
+func NewNSTextTableBlockWithCoder(coder foundation.INSCoder) NSTextTableBlock {
 	instance := getNSTextTableBlockClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSTextTableBlockFromID(rv)
+}
+
+// Deprecated: Use [NewNSTextTableBlockWithCoder] instead.
+//
+//go:fix inline
+func NewTextTableBlockWithCoder(coder foundation.INSCoder) NSTextTableBlock {
+	return NewNSTextTableBlockWithCoder(coder)
 }
 
 // Returns an initialized text table block.
@@ -160,10 +174,17 @@ func NewTextTableBlockWithCoder(coder foundation.INSCoder) NSTextTableBlock {
 // This is the designated initializer.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextTableBlock/init(table:startingRow:rowSpan:startingColumn:columnSpan:)
-func NewTextTableBlockWithTableStartingRowRowSpanStartingColumnColumnSpan(table INSTextTable, row int, rowSpan int, col int, colSpan int) NSTextTableBlock {
+func NewNSTextTableBlockWithTableStartingRowRowSpanStartingColumnColumnSpan(table INSTextTable, row int, rowSpan int, col int, colSpan int) NSTextTableBlock {
 	instance := getNSTextTableBlockClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithTable:startingRow:rowSpan:startingColumn:columnSpan:"), table, row, rowSpan, col, colSpan)
 	return NSTextTableBlockFromID(rv)
+}
+
+// Deprecated: Use [NewNSTextTableBlockWithTableStartingRowRowSpanStartingColumnColumnSpan] instead.
+//
+//go:fix inline
+func NewTextTableBlockWithTableStartingRowRowSpanStartingColumnColumnSpan(table INSTextTable, row int, rowSpan int, col int, colSpan int) NSTextTableBlock {
+	return NewNSTextTableBlockWithTableStartingRowRowSpanStartingColumnColumnSpan(table, row, rowSpan, col, colSpan)
 }
 
 // Returns an initialized text table block.

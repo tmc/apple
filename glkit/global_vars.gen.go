@@ -31,13 +31,27 @@ var (
 var (
 	// GLKTextureLoaderApplyPremultiplication is whether image data should be premultiplied before being loaded into the sharegroup.
 	//
-	// Deprecated: Deprecated.
-	//
 	// See: https://developer.apple.com/documentation/GLKit/GLKTextureLoaderApplyPremultiplication
 	GLKTextureLoaderApplyPremultiplication string
-	// GLKTextureLoaderGenerateMipmaps is whether or not to create mipmaps for a texture.
+	// GLKTextureLoaderErrorDomain is the error domain used by GLKit when returning texture loading errors.
 	//
-	// Deprecated: Deprecated.
+	// Deprecated: Deprecated since macOS 10.14. OpenGLES API deprecated. (Define GLES_SILENCE_DEPRECATION to silence these warnings)
+	//
+	// See: https://developer.apple.com/documentation/GLKit/GLKTextureLoaderErrorDomain
+	GLKTextureLoaderErrorDomain string
+	// GLKTextureLoaderErrorKey is a key used to retrieve an error string from an error object userinfo dictionary.
+	//
+	// Deprecated: Deprecated since macOS 10.14. OpenGLES API deprecated. (Define GLES_SILENCE_DEPRECATION to silence these warnings)
+	//
+	// See: https://developer.apple.com/documentation/GLKit/GLKTextureLoaderErrorKey
+	GLKTextureLoaderErrorKey string
+	// GLKTextureLoaderGLErrorKey is a key used to retrieve additional information from an error object’s userinfo dictionary.
+	//
+	// Deprecated: Deprecated since macOS 10.14. OpenGLES API deprecated. (Define GLES_SILENCE_DEPRECATION to silence these warnings)
+	//
+	// See: https://developer.apple.com/documentation/GLKit/GLKTextureLoaderGLErrorKey
+	GLKTextureLoaderGLErrorKey string
+	// GLKTextureLoaderGenerateMipmaps is whether or not to create mipmaps for a texture.
 	//
 	// See: https://developer.apple.com/documentation/GLKit/GLKTextureLoaderGenerateMipmaps
 	GLKTextureLoaderGenerateMipmaps string
@@ -47,10 +61,24 @@ var (
 	GLKTextureLoaderGrayscaleAsAlpha string
 	// GLKTextureLoaderOriginBottomLeft is whether or not to vertically flip image data to match OpenGL’s coordinate system.
 	//
-	// Deprecated: Deprecated.
-	//
 	// See: https://developer.apple.com/documentation/GLKit/GLKTextureLoaderOriginBottomLeft
 	GLKTextureLoaderOriginBottomLeft string
+	// GLKTextureLoaderSRGB is whether or not to treat texture image data as sRGB data.
+	//
+	// Deprecated: Deprecated since macOS 10.14. OpenGLES API deprecated. (Define GLES_SILENCE_DEPRECATION to silence these warnings)
+	//
+	// See: https://developer.apple.com/documentation/GLKit/GLKTextureLoaderSRGB
+	GLKTextureLoaderSRGB string
+	//
+	// Deprecated: Deprecated since macOS 10.14. OpenGLES API deprecated. (Define GLES_SILENCE_DEPRECATION to silence these warnings)
+	//
+	// See: https://developer.apple.com/documentation/GLKit/kGLKModelErrorDomain
+	KGLKModelErrorDomain string
+	//
+	// Deprecated: Deprecated since macOS 10.14. OpenGLES API deprecated. (Define GLES_SILENCE_DEPRECATION to silence these warnings)
+	//
+	// See: https://developer.apple.com/documentation/GLKit/kGLKModelErrorKey
+	KGLKModelErrorKey string
 )
 
 func init() {
@@ -76,6 +104,36 @@ func init() {
 			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
 			if cstr != nil {
 				GLKTextureLoaderApplyPremultiplication = objc.GoString(cstr)
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "GLKTextureLoaderErrorDomain"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				GLKTextureLoaderErrorDomain = objc.GoString(cstr)
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "GLKTextureLoaderErrorKey"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				GLKTextureLoaderErrorKey = objc.GoString(cstr)
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "GLKTextureLoaderGLErrorKey"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				GLKTextureLoaderGLErrorKey = objc.GoString(cstr)
 			}
 		}
 	}
@@ -106,6 +164,36 @@ func init() {
 			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
 			if cstr != nil {
 				GLKTextureLoaderOriginBottomLeft = objc.GoString(cstr)
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "GLKTextureLoaderSRGB"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				GLKTextureLoaderSRGB = objc.GoString(cstr)
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "kGLKModelErrorDomain"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				KGLKModelErrorDomain = objc.GoString(cstr)
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "kGLKModelErrorKey"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				KGLKModelErrorKey = objc.GoString(cstr)
 			}
 		}
 	}

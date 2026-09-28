@@ -149,13 +149,27 @@ func NewSKReferenceNode() SKReferenceNode {
 	return rv
 }
 
+// Deprecated: Use [NewSKReferenceNode] instead.
+//
+//go:fix inline
+func NewReferenceNode() SKReferenceNode {
+	return NewSKReferenceNode()
+}
+
 // A method that initializes a reference node from an archive.
 //
 // See: https://developer.apple.com/documentation/SpriteKit/SKReferenceNode/init(coder:)
-func NewReferenceNodeWithCoder(aDecoder foundation.INSCoder) SKReferenceNode {
+func NewSKReferenceNodeWithCoder(aDecoder foundation.INSCoder) SKReferenceNode {
 	instance := getSKReferenceNodeClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), aDecoder)
 	return SKReferenceNodeFromID(rv)
+}
+
+// Deprecated: Use [NewSKReferenceNodeWithCoder] instead.
+//
+//go:fix inline
+func NewReferenceNodeWithCoder(aDecoder foundation.INSCoder) SKReferenceNode {
+	return NewSKReferenceNodeWithCoder(aDecoder)
 }
 
 // Initializes a reference node from a file in the app’s main bundle.
@@ -171,14 +185,21 @@ func NewReferenceNodeWithCoder(aDecoder foundation.INSCoder) SKReferenceNode {
 // This initializer is for loading files that reside inside of the app bundle.
 //
 // See: https://developer.apple.com/documentation/SpriteKit/SKReferenceNode/init(fileNamed:)-2yeh2
-func NewReferenceNodeWithFileNamed(fileName string) SKReferenceNode {
+func NewSKReferenceNodeWithFileNamed(fileName string) SKReferenceNode {
 	instance := getSKReferenceNodeClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithFileNamed:"), objc.String(fileName))
 	return SKReferenceNodeFromID(rv)
 }
 
+// Deprecated: Use [NewSKReferenceNodeWithFileNamed] instead.
+//
+//go:fix inline
+func NewReferenceNodeWithFileNamed(fileName string) SKReferenceNode {
+	return NewSKReferenceNodeWithFileNamed(fileName)
+}
+
 // See: https://developer.apple.com/documentation/SpriteKit/SKNode/init(fileNamed:securelyWithClasses:)
-func NewReferenceNodeWithFileNamedSecurelyWithClassesAndError(filename string, classes foundation.INSSet) (SKReferenceNode, error) {
+func NewSKReferenceNodeWithFileNamedSecurelyWithClassesAndError(filename string, classes foundation.INSSet) (SKReferenceNode, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](objc.ID(getSKReferenceNodeClass().class), objc.Sel("nodeWithFileNamed:securelyWithClasses:andError:"), objc.String(filename), classes, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
@@ -189,6 +210,13 @@ func NewReferenceNodeWithFileNamedSecurelyWithClassesAndError(filename string, c
 		return SKReferenceNode{}, objc.ErrInitFailed
 	}
 	return SKReferenceNodeFromID(rv), nil
+}
+
+// Deprecated: Use [NewSKReferenceNodeWithFileNamedSecurelyWithClassesAndError] instead.
+//
+//go:fix inline
+func NewReferenceNodeWithFileNamedSecurelyWithClassesAndError(filename string, classes foundation.INSSet) (SKReferenceNode, error) {
+	return NewSKReferenceNodeWithFileNamedSecurelyWithClassesAndError(filename, classes)
 }
 
 // Initializes a reference node from a URL.
@@ -205,10 +233,17 @@ func NewReferenceNodeWithFileNamedSecurelyWithClassesAndError(filename string, c
 // bundle.
 //
 // See: https://developer.apple.com/documentation/SpriteKit/SKReferenceNode/init(url:)-429mo
-func NewReferenceNodeWithURL(url foundation.NSURL) SKReferenceNode {
+func NewSKReferenceNodeWithURL(url foundation.NSURL) SKReferenceNode {
 	instance := getSKReferenceNodeClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithURL:"), url)
 	return SKReferenceNodeFromID(rv)
+}
+
+// Deprecated: Use [NewSKReferenceNodeWithURL] instead.
+//
+//go:fix inline
+func NewReferenceNodeWithURL(url foundation.NSURL) SKReferenceNode {
+	return NewSKReferenceNodeWithURL(url)
 }
 
 // Initializes a reference node from a URL.

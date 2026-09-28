@@ -133,6 +133,13 @@ func NewWKUserScript() WKUserScript {
 	return rv
 }
 
+// Deprecated: Use [NewWKUserScript] instead.
+//
+//go:fix inline
+func NewUserScript() WKUserScript {
+	return NewWKUserScript()
+}
+
 // Creates a user script object that contains the specified source code and
 // attributes.
 //
@@ -157,10 +164,17 @@ func NewWKUserScript() WKUserScript {
 // See: https://developer.apple.com/documentation/WebKit/WKUserScript/init(source:injectionTime:forMainFrameOnly:)
 //
 // [WKUserScriptInjectionTime]: https://developer.apple.com/documentation/WebKit/WKUserScriptInjectionTime
-func NewUserScriptWithSourceInjectionTimeForMainFrameOnly(source string, injectionTime WKUserScriptInjectionTime, forMainFrameOnly bool) WKUserScript {
+func NewWKUserScriptWithSourceInjectionTimeForMainFrameOnly(source string, injectionTime WKUserScriptInjectionTime, forMainFrameOnly bool) WKUserScript {
 	instance := getWKUserScriptClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithSource:injectionTime:forMainFrameOnly:"), objc.String(source), injectionTime, forMainFrameOnly)
 	return WKUserScriptFromID(rv)
+}
+
+// Deprecated: Use [NewWKUserScriptWithSourceInjectionTimeForMainFrameOnly] instead.
+//
+//go:fix inline
+func NewUserScriptWithSourceInjectionTimeForMainFrameOnly(source string, injectionTime WKUserScriptInjectionTime, forMainFrameOnly bool) WKUserScript {
+	return NewWKUserScriptWithSourceInjectionTimeForMainFrameOnly(source, injectionTime, forMainFrameOnly)
 }
 
 // Creates a user script object that is scoped to a particular content world.
@@ -187,10 +201,17 @@ func NewUserScriptWithSourceInjectionTimeForMainFrameOnly(source string, injecti
 // See: https://developer.apple.com/documentation/WebKit/WKUserScript/init(source:injectionTime:forMainFrameOnly:in:)
 //
 // [WKUserScriptInjectionTime]: https://developer.apple.com/documentation/WebKit/WKUserScriptInjectionTime
-func NewUserScriptWithSourceInjectionTimeForMainFrameOnlyInContentWorld(source string, injectionTime WKUserScriptInjectionTime, forMainFrameOnly bool, contentWorld IWKContentWorld) WKUserScript {
+func NewWKUserScriptWithSourceInjectionTimeForMainFrameOnlyInContentWorld(source string, injectionTime WKUserScriptInjectionTime, forMainFrameOnly bool, contentWorld IWKContentWorld) WKUserScript {
 	instance := getWKUserScriptClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithSource:injectionTime:forMainFrameOnly:inContentWorld:"), objc.String(source), injectionTime, forMainFrameOnly, contentWorld)
 	return WKUserScriptFromID(rv)
+}
+
+// Deprecated: Use [NewWKUserScriptWithSourceInjectionTimeForMainFrameOnlyInContentWorld] instead.
+//
+//go:fix inline
+func NewUserScriptWithSourceInjectionTimeForMainFrameOnlyInContentWorld(source string, injectionTime WKUserScriptInjectionTime, forMainFrameOnly bool, contentWorld IWKContentWorld) WKUserScript {
+	return NewWKUserScriptWithSourceInjectionTimeForMainFrameOnlyInContentWorld(source, injectionTime, forMainFrameOnly, contentWorld)
 }
 
 // Creates a user script object that contains the specified source code and

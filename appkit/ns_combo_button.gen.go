@@ -146,13 +146,27 @@ func NewNSComboButton() NSComboButton {
 	return rv
 }
 
+// Deprecated: Use [NewNSComboButton] instead.
+//
+//go:fix inline
+func NewComboButton() NSComboButton {
+	return NewNSComboButton()
+}
+
 // Initializes a control with data in an unarchiver.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSControl/init(coder:)
-func NewComboButtonWithCoder(coder foundation.INSCoder) NSComboButton {
+func NewNSComboButtonWithCoder(coder foundation.INSCoder) NSComboButton {
 	instance := getNSComboButtonClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSComboButtonFromID(rv)
+}
+
+// Deprecated: Use [NewNSComboButtonWithCoder] instead.
+//
+//go:fix inline
+func NewComboButtonWithCoder(coder foundation.INSCoder) NSComboButton {
+	return NewNSComboButtonWithCoder(coder)
 }
 
 // Initializes a control with the specified frame rectangle.
@@ -175,10 +189,17 @@ func NewComboButtonWithCoder(coder foundation.INSCoder) NSComboButton {
 // initializer for [NSControl].
 //
 // See: https://developer.apple.com/documentation/AppKit/NSControl/init(frame:)
-func NewComboButtonWithFrame(frameRect corefoundation.CGRect) NSComboButton {
+func NewNSComboButtonWithFrame(frameRect corefoundation.CGRect) NSComboButton {
 	instance := getNSComboButtonClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithFrame:"), frameRect)
 	return NSComboButtonFromID(rv)
+}
+
+// Deprecated: Use [NewNSComboButtonWithFrame] instead.
+//
+//go:fix inline
+func NewComboButtonWithFrame(frameRect corefoundation.CGRect) NSComboButton {
+	return NewNSComboButtonWithFrame(frameRect)
 }
 
 // Creates a combo button that displays an image.
@@ -201,9 +222,16 @@ func NewComboButtonWithFrame(frameRect corefoundation.CGRect) NSComboButton {
 // This method sets the [NSComboButton.Title] property to an empty string.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSComboButton/init(image:menu:target:action:)
-func NewComboButtonWithImageMenuTargetAction(image INSImage, menu INSMenu, target objectivec.IObject, action objc.SEL) NSComboButton {
+func NewNSComboButtonWithImageMenuTargetAction(image INSImage, menu INSMenu, target objectivec.IObject, action objc.SEL) NSComboButton {
 	rv := objc.Send[objc.ID](objc.ID(getNSComboButtonClass().class), objc.Sel("comboButtonWithImage:menu:target:action:"), image, menu, target, action)
 	return NSComboButtonFromID(rv)
+}
+
+// Deprecated: Use [NewNSComboButtonWithImageMenuTargetAction] instead.
+//
+//go:fix inline
+func NewComboButtonWithImageMenuTargetAction(image INSImage, menu INSMenu, target objectivec.IObject, action objc.SEL) NSComboButton {
+	return NewNSComboButtonWithImageMenuTargetAction(image, menu, target, action)
 }
 
 // Creates a combo button that displays both a title and image.
@@ -225,9 +253,16 @@ func NewComboButtonWithImageMenuTargetAction(image INSImage, menu INSMenu, targe
 // A combo button configured with both a title and image.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSComboButton/init(title:image:menu:target:action:)
-func NewComboButtonWithTitleImageMenuTargetAction(title string, image INSImage, menu INSMenu, target objectivec.IObject, action objc.SEL) NSComboButton {
+func NewNSComboButtonWithTitleImageMenuTargetAction(title string, image INSImage, menu INSMenu, target objectivec.IObject, action objc.SEL) NSComboButton {
 	rv := objc.Send[objc.ID](objc.ID(getNSComboButtonClass().class), objc.Sel("comboButtonWithTitle:image:menu:target:action:"), objc.String(title), image, menu, target, action)
 	return NSComboButtonFromID(rv)
+}
+
+// Deprecated: Use [NewNSComboButtonWithTitleImageMenuTargetAction] instead.
+//
+//go:fix inline
+func NewComboButtonWithTitleImageMenuTargetAction(title string, image INSImage, menu INSMenu, target objectivec.IObject, action objc.SEL) NSComboButton {
+	return NewNSComboButtonWithTitleImageMenuTargetAction(title, image, menu, target, action)
 }
 
 // Creates a combo button that displays a title.
@@ -251,9 +286,16 @@ func NewComboButtonWithTitleImageMenuTargetAction(title string, image INSImage, 
 // This method sets the [NSComboButton.Image] property to `nil`.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSComboButton/init(title:menu:target:action:)
-func NewComboButtonWithTitleMenuTargetAction(title string, menu INSMenu, target objectivec.IObject, action objc.SEL) NSComboButton {
+func NewNSComboButtonWithTitleMenuTargetAction(title string, menu INSMenu, target objectivec.IObject, action objc.SEL) NSComboButton {
 	rv := objc.Send[objc.ID](objc.ID(getNSComboButtonClass().class), objc.Sel("comboButtonWithTitle:menu:target:action:"), objc.String(title), menu, target, action)
 	return NSComboButtonFromID(rv)
+}
+
+// Deprecated: Use [NewNSComboButtonWithTitleMenuTargetAction] instead.
+//
+//go:fix inline
+func NewComboButtonWithTitleMenuTargetAction(title string, menu INSMenu, target objectivec.IObject, action objc.SEL) NSComboButton {
+	return NewNSComboButtonWithTitleMenuTargetAction(title, menu, target, action)
 }
 
 // The appearance setting that determines how the button presents its menu .

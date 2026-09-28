@@ -215,6 +215,13 @@ func NewWKWebExtensionController() WKWebExtensionController {
 	return rv
 }
 
+// Deprecated: Use [NewWKWebExtensionController] instead.
+//
+//go:fix inline
+func NewWebExtensionController() WKWebExtensionController {
+	return NewWKWebExtensionController()
+}
+
 // Returns a web extension controller initialized with the specified
 // configuration.
 //
@@ -234,10 +241,17 @@ func NewWKWebExtensionController() WKWebExtensionController {
 // the web extension controller.
 //
 // See: https://developer.apple.com/documentation/WebKit/WKWebExtensionController/init(configuration:)
-func NewWebExtensionControllerWithConfiguration(configuration IWKWebExtensionControllerConfiguration) WKWebExtensionController {
+func NewWKWebExtensionControllerWithConfiguration(configuration IWKWebExtensionControllerConfiguration) WKWebExtensionController {
 	instance := getWKWebExtensionControllerClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithConfiguration:"), configuration)
 	return WKWebExtensionControllerFromID(rv)
+}
+
+// Deprecated: Use [NewWKWebExtensionControllerWithConfiguration] instead.
+//
+//go:fix inline
+func NewWebExtensionControllerWithConfiguration(configuration IWKWebExtensionControllerConfiguration) WKWebExtensionController {
+	return NewWKWebExtensionControllerWithConfiguration(configuration)
 }
 
 // Returns a web extension controller initialized with the specified

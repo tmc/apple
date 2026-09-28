@@ -182,11 +182,25 @@ func NewNSGridRow() NSGridRow {
 	return rv
 }
 
+// Deprecated: Use [NewNSGridRow] instead.
+//
+//go:fix inline
+func NewGridRow() NSGridRow {
+	return NewNSGridRow()
+}
+
 // See: https://developer.apple.com/documentation/AppKit/NSGridRow/init(coder:)
-func NewGridRowWithCoder(coder foundation.INSCoder) NSGridRow {
+func NewNSGridRowWithCoder(coder foundation.INSCoder) NSGridRow {
 	instance := getNSGridRowClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSGridRowFromID(rv)
+}
+
+// Deprecated: Use [NewNSGridRowWithCoder] instead.
+//
+//go:fix inline
+func NewGridRowWithCoder(coder foundation.INSCoder) NSGridRow {
+	return NewNSGridRowWithCoder(coder)
 }
 
 // See: https://developer.apple.com/documentation/AppKit/NSGridRow/cell(at:)

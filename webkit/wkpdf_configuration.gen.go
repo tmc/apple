@@ -130,6 +130,13 @@ func NewWKPDFConfiguration() WKPDFConfiguration {
 	return rv
 }
 
+// Deprecated: Use [NewWKPDFConfiguration] instead.
+//
+//go:fix inline
+func NewPDFConfiguration() WKPDFConfiguration {
+	return NewWKPDFConfiguration()
+}
+
 // The portion of your web view to capture, specified as a rectangle in the
 // view’s coordinate system.
 //

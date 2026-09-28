@@ -142,25 +142,53 @@ func NewNSBrowserCell() NSBrowserCell {
 	return rv
 }
 
+// Deprecated: Use [NewNSBrowserCell] instead.
+//
+//go:fix inline
+func NewBrowserCell() NSBrowserCell {
+	return NewNSBrowserCell()
+}
+
 // See: https://developer.apple.com/documentation/AppKit/NSBrowserCell/init(imageCell:)
-func NewBrowserCellImageCell(image INSImage) NSBrowserCell {
+func NewNSBrowserCellImageCell(image INSImage) NSBrowserCell {
 	instance := getNSBrowserCellClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initImageCell:"), image)
 	return NSBrowserCellFromID(rv)
 }
 
+// Deprecated: Use [NewNSBrowserCellImageCell] instead.
+//
+//go:fix inline
+func NewBrowserCellImageCell(image INSImage) NSBrowserCell {
+	return NewNSBrowserCellImageCell(image)
+}
+
 // See: https://developer.apple.com/documentation/AppKit/NSBrowserCell/init(textCell:)
-func NewBrowserCellTextCell(string_ string) NSBrowserCell {
+func NewNSBrowserCellTextCell(string_ string) NSBrowserCell {
 	instance := getNSBrowserCellClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initTextCell:"), objc.String(string_))
 	return NSBrowserCellFromID(rv)
 }
 
+// Deprecated: Use [NewNSBrowserCellTextCell] instead.
+//
+//go:fix inline
+func NewBrowserCellTextCell(string_ string) NSBrowserCell {
+	return NewNSBrowserCellTextCell(string_)
+}
+
 // See: https://developer.apple.com/documentation/AppKit/NSBrowserCell/init(coder:)
-func NewBrowserCellWithCoder(coder foundation.INSCoder) NSBrowserCell {
+func NewNSBrowserCellWithCoder(coder foundation.INSCoder) NSBrowserCell {
 	instance := getNSBrowserCellClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSBrowserCellFromID(rv)
+}
+
+// Deprecated: Use [NewNSBrowserCellWithCoder] instead.
+//
+//go:fix inline
+func NewBrowserCellWithCoder(coder foundation.INSCoder) NSBrowserCell {
+	return NewNSBrowserCellWithCoder(coder)
 }
 
 // Unhighlights the receiver and unsets its state.

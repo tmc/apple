@@ -148,6 +148,13 @@ func NewAVParameterEvent() AVParameterEvent {
 	return rv
 }
 
+// Deprecated: Use [NewAVParameterEvent] instead.
+//
+//go:fix inline
+func NewParameterEvent() AVParameterEvent {
+	return NewAVParameterEvent()
+}
+
 // Creates an event with a parameter identifier, scope, element, and value for
 // the parameter to set.
 //
@@ -170,10 +177,17 @@ func NewAVParameterEvent() AVParameterEvent {
 // [AudioUnitElement]: https://developer.apple.com/documentation/AudioToolbox/AudioUnitElement
 // [AudioUnitParameterID]: https://developer.apple.com/documentation/AudioToolbox/AudioUnitParameterID
 // [AudioUnitScope]: https://developer.apple.com/documentation/AudioToolbox/AudioUnitScope
-func NewParameterEventWithParameterIDScopeElementValue(parameterID uint32, scope uint32, element uint32, value float32) AVParameterEvent {
+func NewAVParameterEventWithParameterIDScopeElementValue(parameterID uint32, scope uint32, element uint32, value float32) AVParameterEvent {
 	instance := getAVParameterEventClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithParameterID:scope:element:value:"), parameterID, scope, element, value)
 	return AVParameterEventFromID(rv)
+}
+
+// Deprecated: Use [NewAVParameterEventWithParameterIDScopeElementValue] instead.
+//
+//go:fix inline
+func NewParameterEventWithParameterIDScopeElementValue(parameterID uint32, scope uint32, element uint32, value float32) AVParameterEvent {
+	return NewAVParameterEventWithParameterIDScopeElementValue(parameterID, scope, element, value)
 }
 
 // Creates an event with a parameter identifier, scope, element, and value for

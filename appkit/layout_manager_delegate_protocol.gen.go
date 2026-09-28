@@ -88,8 +88,8 @@ func (o NSLayoutManagerDelegateObject) LayoutManagerDidInvalidateLayout(sender I
 // modified glyph information.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSLayoutManagerDelegate/layoutManager(_:shouldGenerateGlyphs:properties:characterIndexes:font:forGlyphRange:)
-func (o NSLayoutManagerDelegateObject) LayoutManagerShouldGenerateGlyphsPropertiesCharacterIndexesFontForGlyphRange(layoutManager INSLayoutManager, glyphs *coregraphics.CGGlyph, props NSGlyphProperty, charIndexes *uint, aFont INSFont, glyphRange foundation.NSRange) uint {
-	rv := objc.Send[uint](o.ID, objc.Sel("layoutManager:shouldGenerateGlyphs:properties:characterIndexes:font:forGlyphRange:"), layoutManager, unsafe.Pointer(glyphs), props, unsafe.Pointer(charIndexes), aFont, glyphRange)
+func (o NSLayoutManagerDelegateObject) LayoutManagerShouldGenerateGlyphsPropertiesCharacterIndexesFontForGlyphRange(layoutManager INSLayoutManager, glyphs *coregraphics.CGGlyph, props *NSGlyphProperty, charIndexes *uint, aFont INSFont, glyphRange foundation.NSRange) uint {
+	rv := objc.Send[uint](o.ID, objc.Sel("layoutManager:shouldGenerateGlyphs:properties:characterIndexes:font:forGlyphRange:"), layoutManager, unsafe.Pointer(glyphs), unsafe.Pointer(props), unsafe.Pointer(charIndexes), aFont, glyphRange)
 	return rv
 }
 
@@ -378,7 +378,7 @@ type NSLayoutManagerDelegateConfig struct {
 	// LayoutManagerDidInvalidateLayout — Informs the delegate when the specified layout manager invalidates layout information (not glyph information).
 	LayoutManagerDidInvalidateLayout func(sender NSLayoutManager)
 	// LayoutManagerShouldGenerateGlyphsPropertiesCharacterIndexesFontForGlyphRange — Enables customization of the initial glyph generation process.
-	LayoutManagerShouldGenerateGlyphsPropertiesCharacterIndexesFontForGlyphRange func(layoutManager NSLayoutManager, glyphs *coregraphics.CGGlyph, props NSGlyphProperty, charIndexes *uint, aFont NSFont, glyphRange foundation.NSRange) uint
+	LayoutManagerShouldGenerateGlyphsPropertiesCharacterIndexesFontForGlyphRange func(layoutManager NSLayoutManager, glyphs *coregraphics.CGGlyph, props *NSGlyphProperty, charIndexes *uint, aFont NSFont, glyphRange foundation.NSRange) uint
 
 	// Managing temporary attribute support
 	// LayoutManagerShouldUseTemporaryAttributesForDrawingToScreenAtCharacterIndexEffectiveRange — Asks the delegate whether to use temporary attributes when drawing the text.
@@ -399,9 +399,12 @@ type NSLayoutManagerDelegateConfig struct {
 
 // NewNSLayoutManagerDelegate creates an Objective-C object implementing the [NSLayoutManagerDelegate] protocol.
 //
-// Each call registers a unique Objective-C class containing only the methods
-// set in config. This means [NSObject.RespondsToSelector] works correctly
-// for optional delegate methods — only non-nil callbacks are registered.
+// The object implements only the methods set in config, so
+// [NSObject.RespondsToSelector] reports optional delegate methods
+// accurately. Objects with the same set of methods share one Objective-C
+// class, registered on first use, so creating many of them costs no
+// class or callback registration. The caller owns the returned object;
+// config is dropped when it deallocates.
 //
 // The returned [NSLayoutManagerDelegateObject] satisfies the [NSLayoutManagerDelegate] interface
 // and can be passed directly to SetDelegate and similar methods.
@@ -410,218 +413,226 @@ type NSLayoutManagerDelegateConfig struct {
 //
 // [Apple Documentation]: https://developer.apple.com/documentation/appkit/nslayoutmanagerdelegate
 func NewNSLayoutManagerDelegate(config NSLayoutManagerDelegateConfig) NSLayoutManagerDelegateObject {
-	n := delegateClassCounter.Add(1)
-	className := fmt.Sprintf("GoNSLayoutManagerDelegate_%d", n)
-
-	var methods []objc.MethodDef
-
-	if config.LayoutManagerDidInvalidateLayout != nil {
-		fn := config.LayoutManagerDidInvalidateLayout
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("layoutManagerDidInvalidateLayout:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, senderID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("NSLayoutManagerDelegate", "layoutManagerDidInvalidateLayout:")
-					}
-				}()
-				sender := NSLayoutManagerFromID(senderID)
-				fn(sender)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.LayoutManagerShouldGenerateGlyphsPropertiesCharacterIndexesFontForGlyphRange != nil {
-		fn := config.LayoutManagerShouldGenerateGlyphsPropertiesCharacterIndexesFontForGlyphRange
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("layoutManager:shouldGenerateGlyphs:properties:characterIndexes:font:forGlyphRange:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, layoutManagerID objc.ID, glyphs *coregraphics.CGGlyph, props NSGlyphProperty, charIndexes *uint, aFontID objc.ID, glyphRange foundation.NSRange) uint {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("NSLayoutManagerDelegate", "layoutManager:shouldGenerateGlyphs:properties:characterIndexes:font:forGlyphRange:")
-					}
-				}()
-				layoutManager := NSLayoutManagerFromID(layoutManagerID)
-				aFont := NSFontFromID(aFontID)
-				_delegateResult := fn(layoutManager, glyphs, props, charIndexes, aFont, glyphRange)
-				_delegateDone = true
-				return _delegateResult
-			},
-		})
-	}
-
-	if config.LayoutManagerShouldUseActionForControlCharacterAtIndex != nil {
-		fn := config.LayoutManagerShouldUseActionForControlCharacterAtIndex
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("layoutManager:shouldUseAction:forControlCharacterAtIndex:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, layoutManagerID objc.ID, action NSControlCharacterAction, charIndex uint) NSControlCharacterAction {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("NSLayoutManagerDelegate", "layoutManager:shouldUseAction:forControlCharacterAtIndex:")
-					}
-				}()
-				layoutManager := NSLayoutManagerFromID(layoutManagerID)
-				_delegateResult := fn(layoutManager, action, charIndex)
-				_delegateDone = true
-				return _delegateResult
-			},
-		})
-	}
-
-	if config.LayoutManagerDidCompleteLayoutForTextContainerAtEnd != nil {
-		fn := config.LayoutManagerDidCompleteLayoutForTextContainerAtEnd
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("layoutManager:didCompleteLayoutForTextContainer:atEnd:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, layoutManagerID objc.ID, textContainerID objc.ID, layoutFinishedFlag bool) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("NSLayoutManagerDelegate", "layoutManager:didCompleteLayoutForTextContainer:atEnd:")
-					}
-				}()
-				layoutManager := NSLayoutManagerFromID(layoutManagerID)
-				textContainer := NSTextContainerFromID(textContainerID)
-				fn(layoutManager, textContainer, layoutFinishedFlag)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.LayoutManagerShouldBreakLineByHyphenatingBeforeCharacterAtIndex != nil {
-		fn := config.LayoutManagerShouldBreakLineByHyphenatingBeforeCharacterAtIndex
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("layoutManager:shouldBreakLineByHyphenatingBeforeCharacterAtIndex:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, layoutManagerID objc.ID, charIndex uint) bool {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("NSLayoutManagerDelegate", "layoutManager:shouldBreakLineByHyphenatingBeforeCharacterAtIndex:")
-					}
-				}()
-				layoutManager := NSLayoutManagerFromID(layoutManagerID)
-				_delegateResult := fn(layoutManager, charIndex)
-				_delegateDone = true
-				return _delegateResult
-			},
-		})
-	}
-
-	if config.LayoutManagerShouldBreakLineByWordBeforeCharacterAtIndex != nil {
-		fn := config.LayoutManagerShouldBreakLineByWordBeforeCharacterAtIndex
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("layoutManager:shouldBreakLineByWordBeforeCharacterAtIndex:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, layoutManagerID objc.ID, charIndex uint) bool {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("NSLayoutManagerDelegate", "layoutManager:shouldBreakLineByWordBeforeCharacterAtIndex:")
-					}
-				}()
-				layoutManager := NSLayoutManagerFromID(layoutManagerID)
-				_delegateResult := fn(layoutManager, charIndex)
-				_delegateDone = true
-				return _delegateResult
-			},
-		})
-	}
-
-	if config.LayoutManagerShouldSetLineFragmentRectLineFragmentUsedRectBaselineOffsetInTextContainerForGlyphRange != nil {
-		fn := config.LayoutManagerShouldSetLineFragmentRectLineFragmentUsedRectBaselineOffsetInTextContainerForGlyphRange
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("layoutManager:shouldSetLineFragmentRect:lineFragmentUsedRect:baselineOffset:inTextContainer:forGlyphRange:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, layoutManagerID objc.ID, lineFragmentRect *corefoundation.CGRect, lineFragmentUsedRect *corefoundation.CGRect, baselineOffset *float64, textContainerID objc.ID, glyphRange foundation.NSRange) bool {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("NSLayoutManagerDelegate", "layoutManager:shouldSetLineFragmentRect:lineFragmentUsedRect:baselineOffset:inTextContainer:forGlyphRange:")
-					}
-				}()
-				layoutManager := NSLayoutManagerFromID(layoutManagerID)
-				textContainer := NSTextContainerFromID(textContainerID)
-				_delegateResult := fn(layoutManager, lineFragmentRect, lineFragmentUsedRect, baselineOffset, textContainer, glyphRange)
-				_delegateDone = true
-				return _delegateResult
-			},
-		})
-	}
-
-	if config.LayoutManagerShouldUseTemporaryAttributesForDrawingToScreenAtCharacterIndexEffectiveRange != nil {
-		fn := config.LayoutManagerShouldUseTemporaryAttributesForDrawingToScreenAtCharacterIndexEffectiveRange
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("layoutManager:shouldUseTemporaryAttributes:forDrawingToScreen:atCharacterIndex:effectiveRange:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, layoutManagerID objc.ID, attrsID objc.ID, toScreen bool, charIndex uint, effectiveCharRange foundation.NSRangePointer) objc.ID {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("NSLayoutManagerDelegate", "layoutManager:shouldUseTemporaryAttributes:forDrawingToScreen:atCharacterIndex:effectiveRange:")
-					}
-				}()
-				layoutManager := NSLayoutManagerFromID(layoutManagerID)
-				attrs := foundation.NSDictionaryFromID(attrsID)
-				_delegateResult := fn(layoutManager, attrs, toScreen, charIndex, effectiveCharRange).GetID()
-				_delegateDone = true
-				return _delegateResult
-			},
-		})
-	}
-
-	nsObjectClass := objc.GetClass("NSObject")
-	proto := objc.GetProtocol("NSLayoutManagerDelegate")
-
-	var protocols []*objc.Protocol
-	if proto != nil {
-		protocols = append(protocols, proto)
-	}
-
-	cls, err := objc.RegisterClass(className, nsObjectClass, protocols, nil, methods)
+	instance, err := delegateClassNSLayoutManagerDelegate.New(&config, []bool{
+		config.LayoutManagerDidInvalidateLayout != nil,
+		config.LayoutManagerShouldGenerateGlyphsPropertiesCharacterIndexesFontForGlyphRange != nil,
+		config.LayoutManagerShouldUseActionForControlCharacterAtIndex != nil,
+		config.LayoutManagerDidCompleteLayoutForTextContainerAtEnd != nil,
+		config.LayoutManagerShouldBreakLineByHyphenatingBeforeCharacterAtIndex != nil,
+		config.LayoutManagerShouldBreakLineByWordBeforeCharacterAtIndex != nil,
+		config.LayoutManagerShouldSetLineFragmentRectLineFragmentUsedRectBaselineOffsetInTextContainerForGlyphRange != nil,
+		config.LayoutManagerShouldUseTemporaryAttributesForDrawingToScreenAtCharacterIndexEffectiveRange != nil,
+	})
 	if err != nil {
-		panic(fmt.Sprintf("NewNSLayoutManagerDelegate: RegisterClass %s: %v", className, err))
+		panic(fmt.Sprintf("NewNSLayoutManagerDelegate: %v", err))
 	}
-
-	instance := objc.ID(cls).Send(objc.RegisterName("alloc")).Send(objc.RegisterName("init"))
 	return NSLayoutManagerDelegateObjectFromID(instance)
 }
+
+// delegateClassNSLayoutManagerDelegate holds the Objective-C classes behind
+// [NewNSLayoutManagerDelegate]. Its methods are shared by every object and find the
+// object's [NSLayoutManagerDelegateConfig] with [objc.DelegateConfig].
+var delegateClassNSLayoutManagerDelegate = objc.NewDelegateClass("NSLayoutManagerDelegate",
+	objc.DelegateMethod{
+		Selector: "layoutManagerDidInvalidateLayout:",
+		Fn: func(self objc.ID, _cmd objc.SEL, senderID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*NSLayoutManagerDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.LayoutManagerDidInvalidateLayout == nil {
+				return
+			}
+			fn := _delegateConfig.LayoutManagerDidInvalidateLayout
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("NSLayoutManagerDelegate", "layoutManagerDidInvalidateLayout:")
+				}
+			}()
+			sender := NSLayoutManagerFromID(senderID)
+			fn(sender)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "layoutManager:shouldGenerateGlyphs:properties:characterIndexes:font:forGlyphRange:",
+		Fn: func(self objc.ID, _cmd objc.SEL, layoutManagerID objc.ID, glyphs *coregraphics.CGGlyph, props *NSGlyphProperty, charIndexes *uint, aFontID objc.ID, glyphRange foundation.NSRange) (_delegateResult uint) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*NSLayoutManagerDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.LayoutManagerShouldGenerateGlyphsPropertiesCharacterIndexesFontForGlyphRange == nil {
+				return
+			}
+			fn := _delegateConfig.LayoutManagerShouldGenerateGlyphsPropertiesCharacterIndexesFontForGlyphRange
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("NSLayoutManagerDelegate", "layoutManager:shouldGenerateGlyphs:properties:characterIndexes:font:forGlyphRange:")
+				}
+			}()
+			layoutManager := NSLayoutManagerFromID(layoutManagerID)
+			aFont := NSFontFromID(aFontID)
+			_delegateResult = fn(layoutManager, glyphs, props, charIndexes, aFont, glyphRange)
+			_delegateDone = true
+			return _delegateResult
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "layoutManager:shouldUseAction:forControlCharacterAtIndex:",
+		Fn: func(self objc.ID, _cmd objc.SEL, layoutManagerID objc.ID, action NSControlCharacterAction, charIndex uint) (_delegateResult NSControlCharacterAction) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*NSLayoutManagerDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.LayoutManagerShouldUseActionForControlCharacterAtIndex == nil {
+				return
+			}
+			fn := _delegateConfig.LayoutManagerShouldUseActionForControlCharacterAtIndex
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("NSLayoutManagerDelegate", "layoutManager:shouldUseAction:forControlCharacterAtIndex:")
+				}
+			}()
+			layoutManager := NSLayoutManagerFromID(layoutManagerID)
+			_delegateResult = fn(layoutManager, action, charIndex)
+			_delegateDone = true
+			return _delegateResult
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "layoutManager:didCompleteLayoutForTextContainer:atEnd:",
+		Fn: func(self objc.ID, _cmd objc.SEL, layoutManagerID objc.ID, textContainerID objc.ID, layoutFinishedFlag bool) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*NSLayoutManagerDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.LayoutManagerDidCompleteLayoutForTextContainerAtEnd == nil {
+				return
+			}
+			fn := _delegateConfig.LayoutManagerDidCompleteLayoutForTextContainerAtEnd
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("NSLayoutManagerDelegate", "layoutManager:didCompleteLayoutForTextContainer:atEnd:")
+				}
+			}()
+			layoutManager := NSLayoutManagerFromID(layoutManagerID)
+			textContainer := NSTextContainerFromID(textContainerID)
+			fn(layoutManager, textContainer, layoutFinishedFlag)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "layoutManager:shouldBreakLineByHyphenatingBeforeCharacterAtIndex:",
+		Fn: func(self objc.ID, _cmd objc.SEL, layoutManagerID objc.ID, charIndex uint) (_delegateResult bool) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*NSLayoutManagerDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.LayoutManagerShouldBreakLineByHyphenatingBeforeCharacterAtIndex == nil {
+				return
+			}
+			fn := _delegateConfig.LayoutManagerShouldBreakLineByHyphenatingBeforeCharacterAtIndex
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("NSLayoutManagerDelegate", "layoutManager:shouldBreakLineByHyphenatingBeforeCharacterAtIndex:")
+				}
+			}()
+			layoutManager := NSLayoutManagerFromID(layoutManagerID)
+			_delegateResult = fn(layoutManager, charIndex)
+			_delegateDone = true
+			return _delegateResult
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "layoutManager:shouldBreakLineByWordBeforeCharacterAtIndex:",
+		Fn: func(self objc.ID, _cmd objc.SEL, layoutManagerID objc.ID, charIndex uint) (_delegateResult bool) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*NSLayoutManagerDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.LayoutManagerShouldBreakLineByWordBeforeCharacterAtIndex == nil {
+				return
+			}
+			fn := _delegateConfig.LayoutManagerShouldBreakLineByWordBeforeCharacterAtIndex
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("NSLayoutManagerDelegate", "layoutManager:shouldBreakLineByWordBeforeCharacterAtIndex:")
+				}
+			}()
+			layoutManager := NSLayoutManagerFromID(layoutManagerID)
+			_delegateResult = fn(layoutManager, charIndex)
+			_delegateDone = true
+			return _delegateResult
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "layoutManager:shouldSetLineFragmentRect:lineFragmentUsedRect:baselineOffset:inTextContainer:forGlyphRange:",
+		Fn: func(self objc.ID, _cmd objc.SEL, layoutManagerID objc.ID, lineFragmentRect *corefoundation.CGRect, lineFragmentUsedRect *corefoundation.CGRect, baselineOffset *float64, textContainerID objc.ID, glyphRange foundation.NSRange) (_delegateResult bool) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*NSLayoutManagerDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.LayoutManagerShouldSetLineFragmentRectLineFragmentUsedRectBaselineOffsetInTextContainerForGlyphRange == nil {
+				return
+			}
+			fn := _delegateConfig.LayoutManagerShouldSetLineFragmentRectLineFragmentUsedRectBaselineOffsetInTextContainerForGlyphRange
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("NSLayoutManagerDelegate", "layoutManager:shouldSetLineFragmentRect:lineFragmentUsedRect:baselineOffset:inTextContainer:forGlyphRange:")
+				}
+			}()
+			layoutManager := NSLayoutManagerFromID(layoutManagerID)
+			textContainer := NSTextContainerFromID(textContainerID)
+			_delegateResult = fn(layoutManager, lineFragmentRect, lineFragmentUsedRect, baselineOffset, textContainer, glyphRange)
+			_delegateDone = true
+			return _delegateResult
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "layoutManager:shouldUseTemporaryAttributes:forDrawingToScreen:atCharacterIndex:effectiveRange:",
+		Fn: func(self objc.ID, _cmd objc.SEL, layoutManagerID objc.ID, attrsID objc.ID, toScreen bool, charIndex uint, effectiveCharRange foundation.NSRangePointer) (_delegateResult objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*NSLayoutManagerDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.LayoutManagerShouldUseTemporaryAttributesForDrawingToScreenAtCharacterIndexEffectiveRange == nil {
+				return
+			}
+			fn := _delegateConfig.LayoutManagerShouldUseTemporaryAttributesForDrawingToScreenAtCharacterIndexEffectiveRange
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("NSLayoutManagerDelegate", "layoutManager:shouldUseTemporaryAttributes:forDrawingToScreen:atCharacterIndex:effectiveRange:")
+				}
+			}()
+			layoutManager := NSLayoutManagerFromID(layoutManagerID)
+			attrs := foundation.NSDictionaryFromID(attrsID)
+			_delegateResult = fn(layoutManager, attrs, toScreen, charIndex, effectiveCharRange).GetID()
+			_delegateDone = true
+			return _delegateResult
+		},
+	},
+)

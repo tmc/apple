@@ -117,6 +117,13 @@ func NewNSTableHeaderCell() NSTableHeaderCell {
 	return rv
 }
 
+// Deprecated: Use [NewNSTableHeaderCell] instead.
+//
+//go:fix inline
+func NewTableHeaderCell() NSTableHeaderCell {
+	return NewNSTableHeaderCell()
+}
+
 // Returns an [NSCell] object initialized with the specified image and set to
 // have the cell’s default menu.
 //
@@ -133,10 +140,17 @@ func NewNSTableHeaderCell() NSTableHeaderCell {
 // subclassing. See [NSCell] for the complete list.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSCell/init(imageCell:)
-func NewTableHeaderCellImageCell(image INSImage) NSTableHeaderCell {
+func NewNSTableHeaderCellImageCell(image INSImage) NSTableHeaderCell {
 	instance := getNSTableHeaderCellClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initImageCell:"), image)
 	return NSTableHeaderCellFromID(rv)
+}
+
+// Deprecated: Use [NewNSTableHeaderCellImageCell] instead.
+//
+//go:fix inline
+func NewTableHeaderCellImageCell(image INSImage) NSTableHeaderCell {
+	return NewNSTableHeaderCellImageCell(image)
 }
 
 // Initializes a text field cell that displays the specified string.
@@ -148,10 +162,17 @@ func NewTableHeaderCellImageCell(image INSImage) NSTableHeaderCell {
 // A text field cell that displays a string.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextFieldCell/init(textCell:)
-func NewTableHeaderCellTextCell(string_ string) NSTableHeaderCell {
+func NewNSTableHeaderCellTextCell(string_ string) NSTableHeaderCell {
 	instance := getNSTableHeaderCellClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initTextCell:"), objc.String(string_))
 	return NSTableHeaderCellFromID(rv)
+}
+
+// Deprecated: Use [NewNSTableHeaderCellTextCell] instead.
+//
+//go:fix inline
+func NewTableHeaderCellTextCell(string_ string) NSTableHeaderCell {
+	return NewNSTableHeaderCellTextCell(string_)
 }
 
 // Initializes a text field cell from data in the provided unarchiver.
@@ -163,10 +184,17 @@ func NewTableHeaderCellTextCell(string_ string) NSTableHeaderCell {
 // A text field cell that displays a string.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextFieldCell/init(coder:)
-func NewTableHeaderCellWithCoder(coder foundation.INSCoder) NSTableHeaderCell {
+func NewNSTableHeaderCellWithCoder(coder foundation.INSCoder) NSTableHeaderCell {
 	instance := getNSTableHeaderCellClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSTableHeaderCellFromID(rv)
+}
+
+// Deprecated: Use [NewNSTableHeaderCellWithCoder] instead.
+//
+//go:fix inline
+func NewTableHeaderCellWithCoder(coder foundation.INSCoder) NSTableHeaderCell {
+	return NewNSTableHeaderCellWithCoder(coder)
 }
 
 // Draws a sorting indicator given a cell frame contained inside a view.

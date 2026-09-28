@@ -193,6 +193,13 @@ func NewNSPrintPanel() NSPrintPanel {
 	return rv
 }
 
+// Deprecated: Use [NewNSPrintPanel] instead.
+//
+//go:fix inline
+func NewPrintPanel() NSPrintPanel {
+	return NewNSPrintPanel()
+}
+
 // Returns the title of the Print panel’s default button.
 //
 // # Return Value

@@ -115,6 +115,13 @@ func NewWKContentRuleList() WKContentRuleList {
 	return rv
 }
 
+// Deprecated: Use [NewWKContentRuleList] instead.
+//
+//go:fix inline
+func NewContentRuleList() WKContentRuleList {
+	return NewWKContentRuleList()
+}
+
 // The identifier for the rule list.
 //
 // # Discussion

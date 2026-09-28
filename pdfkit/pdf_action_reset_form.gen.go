@@ -133,8 +133,6 @@ func NewPDFActionResetForm() PDFActionResetForm {
 // PDF page. This method can return [NULL].
 //
 // See: https://developer.apple.com/documentation/PDFKit/PDFActionResetForm/fields
-//
-// [PDFAnnotationButtonWidget]: https://developer.apple.com/documentation/PDFKit/PDFAnnotationButtonWidget
 func (p PDFActionResetForm) Fields() []string {
 	rv := objc.Send[[]objc.ID](p.ID, objc.Sel("fields"))
 	return objc.ConvertSliceToStrings(rv)

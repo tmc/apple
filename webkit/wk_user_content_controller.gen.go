@@ -186,11 +186,25 @@ func NewWKUserContentController() WKUserContentController {
 	return rv
 }
 
+// Deprecated: Use [NewWKUserContentController] instead.
+//
+//go:fix inline
+func NewUserContentController() WKUserContentController {
+	return NewWKUserContentController()
+}
+
 // See: https://developer.apple.com/documentation/WebKit/WKUserContentController/init(coder:)
-func NewUserContentControllerWithCoder(coder foundation.INSCoder) WKUserContentController {
+func NewWKUserContentControllerWithCoder(coder foundation.INSCoder) WKUserContentController {
 	instance := getWKUserContentControllerClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return WKUserContentControllerFromID(rv)
+}
+
+// Deprecated: Use [NewWKUserContentControllerWithCoder] instead.
+//
+//go:fix inline
+func NewUserContentControllerWithCoder(coder foundation.INSCoder) WKUserContentController {
+	return NewWKUserContentControllerWithCoder(coder)
 }
 
 // Injects the specified script into the webpage’s content.

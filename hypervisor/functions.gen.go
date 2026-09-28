@@ -77,10 +77,60 @@ func registerSymbol(dst *uintptr, errDst *error, handle uintptr, name, introduce
 	*errDst = nil
 }
 
+// SymbolAddress returns the address of name in Hypervisor, whether or not
+// this package generated a binding for it.
+//
+// What is generated is bounded by what is documented, and for a private
+// framework that is whatever a manifest happened to enumerate. The dylib
+// usually exports far more. Without this, a symbol nobody wrote down is
+// unreachable from a package that has already loaded the image holding it, and
+// the generated surface becomes a ceiling instead of a floor.
+//
+// The lookup is scoped to this framework's handle, not RTLD_DEFAULT, so a
+// symbol some other loaded image exports is not reported as this one's.
+func SymbolAddress(name string) (uintptr, error) {
+	if frameworkHandle == 0 {
+		return 0, fmt.Errorf("Hypervisor: symbol %s unavailable because the framework could not be loaded", name)
+	}
+	sym, err := purego.Dlsym(frameworkHandle, name)
+	if err != nil || sym == 0 {
+		return 0, missingSymbolError(name, "", err)
+	}
+	return sym, nil
+}
+
+// BindFunc binds the Hypervisor symbol name into fptr, which must be a
+// pointer to a func variable.
+//
+// The caller supplies the signature, and nothing checks it. A dylib records no
+// argument count or types for a C symbol, so a wrong signature here is not a
+// type error: it is the wrong number of machine words moved on a live stack,
+// and the failure surfaces somewhere else entirely. Prefer a generated binding,
+// whose signature carries recorded evidence, and reach for this only for a
+// symbol that has none.
+// purego.RegisterFunc panics on a signature it cannot lower; that is recovered
+// and returned, because an escape hatch that takes down the process on a
+// mistyped experiment is not one anybody can experiment with.
+func BindFunc(fptr any, name string) (err error) {
+	sym, err := SymbolAddress(name)
+	if err != nil {
+		return err
+	}
+	defer func() {
+		if r := recover(); r != nil {
+			err = fmt.Errorf("Hypervisor: bind symbol %s: %v", name, r)
+		}
+	}()
+	purego.RegisterFunc(fptr, sym)
+	return nil
+}
+
 var _hVGICConfigCreate func() unsafe.Pointer
 var _hVGICConfigCreateErr error
 
-func tryHVGICConfigCreate() (unsafe.Pointer, error) {
+// TryHVGICConfigCreate is like [HVGICConfigCreate] but returns an error
+// instead of panicking if hv_gic_config_create is unavailable at run time.
+func TryHVGICConfigCreate() (unsafe.Pointer, error) {
 	if _hVGICConfigCreate == nil {
 		return nil, symbolCallError("hv_gic_config_create", "15.0", _hVGICConfigCreateErr)
 	}
@@ -89,9 +139,12 @@ func tryHVGICConfigCreate() (unsafe.Pointer, error) {
 
 // HVGICConfigCreate creates a generic interrupt controller (GIC) configuration object.
 //
+// It panics if hv_gic_config_create is unavailable at run time;
+// use [TryHVGICConfigCreate] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Hypervisor/hv_gic_config_create()
 func HVGICConfigCreate() unsafe.Pointer {
-	result, callErr := tryHVGICConfigCreate()
+	result, callErr := TryHVGICConfigCreate()
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -101,7 +154,9 @@ func HVGICConfigCreate() unsafe.Pointer {
 var _hVGICConfigSetDistributorBase func(config unsafe.Pointer, distributor_base_address HVIPA) HVReturn
 var _hVGICConfigSetDistributorBaseErr error
 
-func tryHVGICConfigSetDistributorBase(config unsafe.Pointer, distributor_base_address HVIPA) (HVReturn, error) {
+// TryHVGICConfigSetDistributorBase is like [HVGICConfigSetDistributorBase] but returns an error
+// instead of panicking if hv_gic_config_set_distributor_base is unavailable at run time.
+func TryHVGICConfigSetDistributorBase(config unsafe.Pointer, distributor_base_address HVIPA) (HVReturn, error) {
 	if _hVGICConfigSetDistributorBase == nil {
 		return *new(HVReturn), symbolCallError("hv_gic_config_set_distributor_base", "15.0", _hVGICConfigSetDistributorBaseErr)
 	}
@@ -110,9 +165,12 @@ func tryHVGICConfigSetDistributorBase(config unsafe.Pointer, distributor_base_ad
 
 // HVGICConfigSetDistributorBase sets the generic interrupt controller (GIC) distributor region’s base address.
 //
+// It panics if hv_gic_config_set_distributor_base is unavailable at run time;
+// use [TryHVGICConfigSetDistributorBase] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Hypervisor/hv_gic_config_set_distributor_base(_:_:)
 func HVGICConfigSetDistributorBase(config unsafe.Pointer, distributor_base_address HVIPA) HVReturn {
-	result, callErr := tryHVGICConfigSetDistributorBase(config, distributor_base_address)
+	result, callErr := TryHVGICConfigSetDistributorBase(config, distributor_base_address)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -122,7 +180,9 @@ func HVGICConfigSetDistributorBase(config unsafe.Pointer, distributor_base_addre
 var _hVGICConfigSetMsiInterruptRange func(config unsafe.Pointer, msi_intid_base uint32, msi_intid_count uint32) HVReturn
 var _hVGICConfigSetMsiInterruptRangeErr error
 
-func tryHVGICConfigSetMsiInterruptRange(config unsafe.Pointer, msi_intid_base uint32, msi_intid_count uint32) (HVReturn, error) {
+// TryHVGICConfigSetMsiInterruptRange is like [HVGICConfigSetMsiInterruptRange] but returns an error
+// instead of panicking if hv_gic_config_set_msi_interrupt_range is unavailable at run time.
+func TryHVGICConfigSetMsiInterruptRange(config unsafe.Pointer, msi_intid_base uint32, msi_intid_count uint32) (HVReturn, error) {
 	if _hVGICConfigSetMsiInterruptRange == nil {
 		return *new(HVReturn), symbolCallError("hv_gic_config_set_msi_interrupt_range", "15.0", _hVGICConfigSetMsiInterruptRangeErr)
 	}
@@ -131,9 +191,12 @@ func tryHVGICConfigSetMsiInterruptRange(config unsafe.Pointer, msi_intid_base ui
 
 // HVGICConfigSetMsiInterruptRange sets the range of message signaled interrupts (MSIs) the generic interrupt controller supports.
 //
+// It panics if hv_gic_config_set_msi_interrupt_range is unavailable at run time;
+// use [TryHVGICConfigSetMsiInterruptRange] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Hypervisor/hv_gic_config_set_msi_interrupt_range(_:_:_:)
 func HVGICConfigSetMsiInterruptRange(config unsafe.Pointer, msi_intid_base uint32, msi_intid_count uint32) HVReturn {
-	result, callErr := tryHVGICConfigSetMsiInterruptRange(config, msi_intid_base, msi_intid_count)
+	result, callErr := TryHVGICConfigSetMsiInterruptRange(config, msi_intid_base, msi_intid_count)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -143,7 +206,9 @@ func HVGICConfigSetMsiInterruptRange(config unsafe.Pointer, msi_intid_base uint3
 var _hVGICConfigSetMsiRegionBase func(config unsafe.Pointer, msi_region_base_address HVIPA) HVReturn
 var _hVGICConfigSetMsiRegionBaseErr error
 
-func tryHVGICConfigSetMsiRegionBase(config unsafe.Pointer, msi_region_base_address HVIPA) (HVReturn, error) {
+// TryHVGICConfigSetMsiRegionBase is like [HVGICConfigSetMsiRegionBase] but returns an error
+// instead of panicking if hv_gic_config_set_msi_region_base is unavailable at run time.
+func TryHVGICConfigSetMsiRegionBase(config unsafe.Pointer, msi_region_base_address HVIPA) (HVReturn, error) {
 	if _hVGICConfigSetMsiRegionBase == nil {
 		return *new(HVReturn), symbolCallError("hv_gic_config_set_msi_region_base", "15.0", _hVGICConfigSetMsiRegionBaseErr)
 	}
@@ -152,9 +217,12 @@ func tryHVGICConfigSetMsiRegionBase(config unsafe.Pointer, msi_region_base_addre
 
 // HVGICConfigSetMsiRegionBase sets the generic interrupt controllers message signaled interrupts (MSIs) region base address.
 //
+// It panics if hv_gic_config_set_msi_region_base is unavailable at run time;
+// use [TryHVGICConfigSetMsiRegionBase] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Hypervisor/hv_gic_config_set_msi_region_base(_:_:)
 func HVGICConfigSetMsiRegionBase(config unsafe.Pointer, msi_region_base_address HVIPA) HVReturn {
-	result, callErr := tryHVGICConfigSetMsiRegionBase(config, msi_region_base_address)
+	result, callErr := TryHVGICConfigSetMsiRegionBase(config, msi_region_base_address)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -164,7 +232,9 @@ func HVGICConfigSetMsiRegionBase(config unsafe.Pointer, msi_region_base_address 
 var _hVGICConfigSetRedistributorBase func(config unsafe.Pointer, redistributor_base_address HVIPA) HVReturn
 var _hVGICConfigSetRedistributorBaseErr error
 
-func tryHVGICConfigSetRedistributorBase(config unsafe.Pointer, redistributor_base_address HVIPA) (HVReturn, error) {
+// TryHVGICConfigSetRedistributorBase is like [HVGICConfigSetRedistributorBase] but returns an error
+// instead of panicking if hv_gic_config_set_redistributor_base is unavailable at run time.
+func TryHVGICConfigSetRedistributorBase(config unsafe.Pointer, redistributor_base_address HVIPA) (HVReturn, error) {
 	if _hVGICConfigSetRedistributorBase == nil {
 		return *new(HVReturn), symbolCallError("hv_gic_config_set_redistributor_base", "15.0", _hVGICConfigSetRedistributorBaseErr)
 	}
@@ -173,9 +243,12 @@ func tryHVGICConfigSetRedistributorBase(config unsafe.Pointer, redistributor_bas
 
 // HVGICConfigSetRedistributorBase sets the generic interrupt controller (GIC) redistributor region base address.
 //
+// It panics if hv_gic_config_set_redistributor_base is unavailable at run time;
+// use [TryHVGICConfigSetRedistributorBase] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Hypervisor/hv_gic_config_set_redistributor_base(_:_:)
 func HVGICConfigSetRedistributorBase(config unsafe.Pointer, redistributor_base_address HVIPA) HVReturn {
-	result, callErr := tryHVGICConfigSetRedistributorBase(config, redistributor_base_address)
+	result, callErr := TryHVGICConfigSetRedistributorBase(config, redistributor_base_address)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -185,7 +258,9 @@ func HVGICConfigSetRedistributorBase(config unsafe.Pointer, redistributor_base_a
 var _hVGICCreate func(gic_config unsafe.Pointer) HVReturn
 var _hVGICCreateErr error
 
-func tryHVGICCreate(gic_config unsafe.Pointer) (HVReturn, error) {
+// TryHVGICCreate is like [HVGICCreate] but returns an error
+// instead of panicking if hv_gic_create is unavailable at run time.
+func TryHVGICCreate(gic_config unsafe.Pointer) (HVReturn, error) {
 	if _hVGICCreate == nil {
 		return *new(HVReturn), symbolCallError("hv_gic_create", "15.0", _hVGICCreateErr)
 	}
@@ -194,9 +269,12 @@ func tryHVGICCreate(gic_config unsafe.Pointer) (HVReturn, error) {
 
 // HVGICCreate creates a generic interrupt controller (GIC) v3 device for a VM configuration.
 //
+// It panics if hv_gic_create is unavailable at run time;
+// use [TryHVGICCreate] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Hypervisor/hv_gic_create(_:)
 func HVGICCreate(gic_config unsafe.Pointer) HVReturn {
-	result, callErr := tryHVGICCreate(gic_config)
+	result, callErr := TryHVGICCreate(gic_config)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -206,7 +284,9 @@ func HVGICCreate(gic_config unsafe.Pointer) HVReturn {
 var _hVGICGetDistributorBaseAlignment func(distributor_base_alignment *uintptr) HVReturn
 var _hVGICGetDistributorBaseAlignmentErr error
 
-func tryHVGICGetDistributorBaseAlignment(distributor_base_alignment *uintptr) (HVReturn, error) {
+// TryHVGICGetDistributorBaseAlignment is like [HVGICGetDistributorBaseAlignment] but returns an error
+// instead of panicking if hv_gic_get_distributor_base_alignment is unavailable at run time.
+func TryHVGICGetDistributorBaseAlignment(distributor_base_alignment *uintptr) (HVReturn, error) {
 	if _hVGICGetDistributorBaseAlignment == nil {
 		return *new(HVReturn), symbolCallError("hv_gic_get_distributor_base_alignment", "15.0", _hVGICGetDistributorBaseAlignmentErr)
 	}
@@ -215,9 +295,12 @@ func tryHVGICGetDistributorBaseAlignment(distributor_base_alignment *uintptr) (H
 
 // HVGICGetDistributorBaseAlignment gets the alignment for the base address of the generic interrupt controller (GIC) distributor region, in bytes.
 //
+// It panics if hv_gic_get_distributor_base_alignment is unavailable at run time;
+// use [TryHVGICGetDistributorBaseAlignment] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Hypervisor/hv_gic_get_distributor_base_alignment(_:)
 func HVGICGetDistributorBaseAlignment(distributor_base_alignment *uintptr) HVReturn {
-	result, callErr := tryHVGICGetDistributorBaseAlignment(distributor_base_alignment)
+	result, callErr := TryHVGICGetDistributorBaseAlignment(distributor_base_alignment)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -227,7 +310,9 @@ func HVGICGetDistributorBaseAlignment(distributor_base_alignment *uintptr) HVRet
 var _hVGICGetDistributorReg func(reg HVGICDistributorReg, value *uint64) HVReturn
 var _hVGICGetDistributorRegErr error
 
-func tryHVGICGetDistributorReg(reg HVGICDistributorReg, value *uint64) (HVReturn, error) {
+// TryHVGICGetDistributorReg is like [HVGICGetDistributorReg] but returns an error
+// instead of panicking if hv_gic_get_distributor_reg is unavailable at run time.
+func TryHVGICGetDistributorReg(reg HVGICDistributorReg, value *uint64) (HVReturn, error) {
 	if _hVGICGetDistributorReg == nil {
 		return *new(HVReturn), symbolCallError("hv_gic_get_distributor_reg", "15.0", _hVGICGetDistributorRegErr)
 	}
@@ -236,9 +321,12 @@ func tryHVGICGetDistributorReg(reg HVGICDistributorReg, value *uint64) (HVReturn
 
 // HVGICGetDistributorReg reads a generic interrupt controller (GIC) distributor register.
 //
+// It panics if hv_gic_get_distributor_reg is unavailable at run time;
+// use [TryHVGICGetDistributorReg] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Hypervisor/hv_gic_get_distributor_reg(_:_:)
 func HVGICGetDistributorReg(reg HVGICDistributorReg, value *uint64) HVReturn {
-	result, callErr := tryHVGICGetDistributorReg(reg, value)
+	result, callErr := TryHVGICGetDistributorReg(reg, value)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -248,7 +336,9 @@ func HVGICGetDistributorReg(reg HVGICDistributorReg, value *uint64) HVReturn {
 var _hVGICGetDistributorSize func(distributor_size *uintptr) HVReturn
 var _hVGICGetDistributorSizeErr error
 
-func tryHVGICGetDistributorSize(distributor_size *uintptr) (HVReturn, error) {
+// TryHVGICGetDistributorSize is like [HVGICGetDistributorSize] but returns an error
+// instead of panicking if hv_gic_get_distributor_size is unavailable at run time.
+func TryHVGICGetDistributorSize(distributor_size *uintptr) (HVReturn, error) {
 	if _hVGICGetDistributorSize == nil {
 		return *new(HVReturn), symbolCallError("hv_gic_get_distributor_size", "15.0", _hVGICGetDistributorSizeErr)
 	}
@@ -257,9 +347,12 @@ func tryHVGICGetDistributorSize(distributor_size *uintptr) (HVReturn, error) {
 
 // HVGICGetDistributorSize gets the size of the generic interrupt controller (GIC) distributor region, in bytes.
 //
+// It panics if hv_gic_get_distributor_size is unavailable at run time;
+// use [TryHVGICGetDistributorSize] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Hypervisor/hv_gic_get_distributor_size(_:)
 func HVGICGetDistributorSize(distributor_size *uintptr) HVReturn {
-	result, callErr := tryHVGICGetDistributorSize(distributor_size)
+	result, callErr := TryHVGICGetDistributorSize(distributor_size)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -269,7 +362,9 @@ func HVGICGetDistributorSize(distributor_size *uintptr) HVReturn {
 var _hVGICGetIccReg func(vcpu HVVCPU, reg HVGICIccReg, value *uint64) HVReturn
 var _hVGICGetIccRegErr error
 
-func tryHVGICGetIccReg(vcpu HVVCPU, reg HVGICIccReg, value *uint64) (HVReturn, error) {
+// TryHVGICGetIccReg is like [HVGICGetIccReg] but returns an error
+// instead of panicking if hv_gic_get_icc_reg is unavailable at run time.
+func TryHVGICGetIccReg(vcpu HVVCPU, reg HVGICIccReg, value *uint64) (HVReturn, error) {
 	if _hVGICGetIccReg == nil {
 		return *new(HVReturn), symbolCallError("hv_gic_get_icc_reg", "15.0", _hVGICGetIccRegErr)
 	}
@@ -278,9 +373,12 @@ func tryHVGICGetIccReg(vcpu HVVCPU, reg HVGICIccReg, value *uint64) (HVReturn, e
 
 // HVGICGetIccReg reads a generic interrupt controller’s ICC CPU system register.
 //
+// It panics if hv_gic_get_icc_reg is unavailable at run time;
+// use [TryHVGICGetIccReg] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Hypervisor/hv_gic_get_icc_reg(_:_:_:)
 func HVGICGetIccReg(vcpu HVVCPU, reg HVGICIccReg, value *uint64) HVReturn {
-	result, callErr := tryHVGICGetIccReg(vcpu, reg, value)
+	result, callErr := TryHVGICGetIccReg(vcpu, reg, value)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -290,7 +388,9 @@ func HVGICGetIccReg(vcpu HVVCPU, reg HVGICIccReg, value *uint64) HVReturn {
 var _hVGICGetIchReg func(vcpu HVVCPU, reg HVGICIchReg, value *uint64) HVReturn
 var _hVGICGetIchRegErr error
 
-func tryHVGICGetIchReg(vcpu HVVCPU, reg HVGICIchReg, value *uint64) (HVReturn, error) {
+// TryHVGICGetIchReg is like [HVGICGetIchReg] but returns an error
+// instead of panicking if hv_gic_get_ich_reg is unavailable at run time.
+func TryHVGICGetIchReg(vcpu HVVCPU, reg HVGICIchReg, value *uint64) (HVReturn, error) {
 	if _hVGICGetIchReg == nil {
 		return *new(HVReturn), symbolCallError("hv_gic_get_ich_reg", "15.0", _hVGICGetIchRegErr)
 	}
@@ -299,9 +399,12 @@ func tryHVGICGetIchReg(vcpu HVVCPU, reg HVGICIchReg, value *uint64) (HVReturn, e
 
 // HVGICGetIchReg reads a generic interrupt controller’s (GIC) ICH virtualization control system register.
 //
+// It panics if hv_gic_get_ich_reg is unavailable at run time;
+// use [TryHVGICGetIchReg] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Hypervisor/hv_gic_get_ich_reg(_:_:_:)
 func HVGICGetIchReg(vcpu HVVCPU, reg HVGICIchReg, value *uint64) HVReturn {
-	result, callErr := tryHVGICGetIchReg(vcpu, reg, value)
+	result, callErr := TryHVGICGetIchReg(vcpu, reg, value)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -311,7 +414,9 @@ func HVGICGetIchReg(vcpu HVVCPU, reg HVGICIchReg, value *uint64) HVReturn {
 var _hVGICGetIcvReg func(vcpu HVVCPU, reg HVGICIcvReg, value *uint64) HVReturn
 var _hVGICGetIcvRegErr error
 
-func tryHVGICGetIcvReg(vcpu HVVCPU, reg HVGICIcvReg, value *uint64) (HVReturn, error) {
+// TryHVGICGetIcvReg is like [HVGICGetIcvReg] but returns an error
+// instead of panicking if hv_gic_get_icv_reg is unavailable at run time.
+func TryHVGICGetIcvReg(vcpu HVVCPU, reg HVGICIcvReg, value *uint64) (HVReturn, error) {
 	if _hVGICGetIcvReg == nil {
 		return *new(HVReturn), symbolCallError("hv_gic_get_icv_reg", "15.0", _hVGICGetIcvRegErr)
 	}
@@ -320,9 +425,12 @@ func tryHVGICGetIcvReg(vcpu HVVCPU, reg HVGICIcvReg, value *uint64) (HVReturn, e
 
 // HVGICGetIcvReg writes a generic interrupt controller’s (GIC) ICV system register.
 //
+// It panics if hv_gic_get_icv_reg is unavailable at run time;
+// use [TryHVGICGetIcvReg] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Hypervisor/hv_gic_get_icv_reg(_:_:_:)
 func HVGICGetIcvReg(vcpu HVVCPU, reg HVGICIcvReg, value *uint64) HVReturn {
-	result, callErr := tryHVGICGetIcvReg(vcpu, reg, value)
+	result, callErr := TryHVGICGetIcvReg(vcpu, reg, value)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -332,7 +440,9 @@ func HVGICGetIcvReg(vcpu HVVCPU, reg HVGICIcvReg, value *uint64) HVReturn {
 var _hVGICGetIntid func(interrupt HVGICIntid, intid *uint32) HVReturn
 var _hVGICGetIntidErr error
 
-func tryHVGICGetIntid(interrupt HVGICIntid, intid *uint32) (HVReturn, error) {
+// TryHVGICGetIntid is like [HVGICGetIntid] but returns an error
+// instead of panicking if hv_gic_get_intid is unavailable at run time.
+func TryHVGICGetIntid(interrupt HVGICIntid, intid *uint32) (HVReturn, error) {
 	if _hVGICGetIntid == nil {
 		return *new(HVReturn), symbolCallError("hv_gic_get_intid", "15.0", _hVGICGetIntidErr)
 	}
@@ -341,9 +451,12 @@ func tryHVGICGetIntid(interrupt HVGICIntid, intid *uint32) (HVReturn, error) {
 
 // HVGICGetIntid gets the interrupt ID for reserved interrupts.
 //
+// It panics if hv_gic_get_intid is unavailable at run time;
+// use [TryHVGICGetIntid] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Hypervisor/hv_gic_get_intid(_:_:)
 func HVGICGetIntid(interrupt HVGICIntid, intid *uint32) HVReturn {
-	result, callErr := tryHVGICGetIntid(interrupt, intid)
+	result, callErr := TryHVGICGetIntid(interrupt, intid)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -353,7 +466,9 @@ func HVGICGetIntid(interrupt HVGICIntid, intid *uint32) HVReturn {
 var _hVGICGetMsiReg func(reg HVGICMsiReg, value *uint64) HVReturn
 var _hVGICGetMsiRegErr error
 
-func tryHVGICGetMsiReg(reg HVGICMsiReg, value *uint64) (HVReturn, error) {
+// TryHVGICGetMsiReg is like [HVGICGetMsiReg] but returns an error
+// instead of panicking if hv_gic_get_msi_reg is unavailable at run time.
+func TryHVGICGetMsiReg(reg HVGICMsiReg, value *uint64) (HVReturn, error) {
 	if _hVGICGetMsiReg == nil {
 		return *new(HVReturn), symbolCallError("hv_gic_get_msi_reg", "15.0", _hVGICGetMsiRegErr)
 	}
@@ -362,9 +477,12 @@ func tryHVGICGetMsiReg(reg HVGICMsiReg, value *uint64) (HVReturn, error) {
 
 // HVGICGetMsiReg reads a generic interrupt controller (GIC) distributor message signaled interrupt (MSI) register.
 //
+// It panics if hv_gic_get_msi_reg is unavailable at run time;
+// use [TryHVGICGetMsiReg] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Hypervisor/hv_gic_get_msi_reg(_:_:)
 func HVGICGetMsiReg(reg HVGICMsiReg, value *uint64) HVReturn {
-	result, callErr := tryHVGICGetMsiReg(reg, value)
+	result, callErr := TryHVGICGetMsiReg(reg, value)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -374,7 +492,9 @@ func HVGICGetMsiReg(reg HVGICMsiReg, value *uint64) HVReturn {
 var _hVGICGetMsiRegionBaseAlignment func(msi_region_base_alignment *uintptr) HVReturn
 var _hVGICGetMsiRegionBaseAlignmentErr error
 
-func tryHVGICGetMsiRegionBaseAlignment(msi_region_base_alignment *uintptr) (HVReturn, error) {
+// TryHVGICGetMsiRegionBaseAlignment is like [HVGICGetMsiRegionBaseAlignment] but returns an error
+// instead of panicking if hv_gic_get_msi_region_base_alignment is unavailable at run time.
+func TryHVGICGetMsiRegionBaseAlignment(msi_region_base_alignment *uintptr) (HVReturn, error) {
 	if _hVGICGetMsiRegionBaseAlignment == nil {
 		return *new(HVReturn), symbolCallError("hv_gic_get_msi_region_base_alignment", "15.0", _hVGICGetMsiRegionBaseAlignmentErr)
 	}
@@ -383,9 +503,12 @@ func tryHVGICGetMsiRegionBaseAlignment(msi_region_base_alignment *uintptr) (HVRe
 
 // HVGICGetMsiRegionBaseAlignment gets the alignment, in bytes, for the base address of the generic interrupt controller’s message signaled interrupts (MSI) region.
 //
+// It panics if hv_gic_get_msi_region_base_alignment is unavailable at run time;
+// use [TryHVGICGetMsiRegionBaseAlignment] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Hypervisor/hv_gic_get_msi_region_base_alignment(_:)
 func HVGICGetMsiRegionBaseAlignment(msi_region_base_alignment *uintptr) HVReturn {
-	result, callErr := tryHVGICGetMsiRegionBaseAlignment(msi_region_base_alignment)
+	result, callErr := TryHVGICGetMsiRegionBaseAlignment(msi_region_base_alignment)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -395,7 +518,9 @@ func HVGICGetMsiRegionBaseAlignment(msi_region_base_alignment *uintptr) HVReturn
 var _hVGICGetMsiRegionSize func(msi_region_size *uintptr) HVReturn
 var _hVGICGetMsiRegionSizeErr error
 
-func tryHVGICGetMsiRegionSize(msi_region_size *uintptr) (HVReturn, error) {
+// TryHVGICGetMsiRegionSize is like [HVGICGetMsiRegionSize] but returns an error
+// instead of panicking if hv_gic_get_msi_region_size is unavailable at run time.
+func TryHVGICGetMsiRegionSize(msi_region_size *uintptr) (HVReturn, error) {
 	if _hVGICGetMsiRegionSize == nil {
 		return *new(HVReturn), symbolCallError("hv_gic_get_msi_region_size", "15.0", _hVGICGetMsiRegionSizeErr)
 	}
@@ -404,9 +529,12 @@ func tryHVGICGetMsiRegionSize(msi_region_size *uintptr) (HVReturn, error) {
 
 // HVGICGetMsiRegionSize gets the size in bytes of the generic interrupt controller’s (GIC) message signaled interrupts (MSI) region.
 //
+// It panics if hv_gic_get_msi_region_size is unavailable at run time;
+// use [TryHVGICGetMsiRegionSize] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Hypervisor/hv_gic_get_msi_region_size(_:)
 func HVGICGetMsiRegionSize(msi_region_size *uintptr) HVReturn {
-	result, callErr := tryHVGICGetMsiRegionSize(msi_region_size)
+	result, callErr := TryHVGICGetMsiRegionSize(msi_region_size)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -416,7 +544,9 @@ func HVGICGetMsiRegionSize(msi_region_size *uintptr) HVReturn {
 var _hVGICGetRedistributorBase func(vcpu HVVCPU, redistributor_base_address *HVIPA) HVReturn
 var _hVGICGetRedistributorBaseErr error
 
-func tryHVGICGetRedistributorBase(vcpu HVVCPU, redistributor_base_address *HVIPA) (HVReturn, error) {
+// TryHVGICGetRedistributorBase is like [HVGICGetRedistributorBase] but returns an error
+// instead of panicking if hv_gic_get_redistributor_base is unavailable at run time.
+func TryHVGICGetRedistributorBase(vcpu HVVCPU, redistributor_base_address *HVIPA) (HVReturn, error) {
 	if _hVGICGetRedistributorBase == nil {
 		return *new(HVReturn), symbolCallError("hv_gic_get_redistributor_base", "15.0", _hVGICGetRedistributorBaseErr)
 	}
@@ -425,9 +555,12 @@ func tryHVGICGetRedistributorBase(vcpu HVVCPU, redistributor_base_address *HVIPA
 
 // HVGICGetRedistributorBase gets the redistributor base guest physical address for the given vCPU.
 //
+// It panics if hv_gic_get_redistributor_base is unavailable at run time;
+// use [TryHVGICGetRedistributorBase] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Hypervisor/hv_gic_get_redistributor_base(_:_:)
 func HVGICGetRedistributorBase(vcpu HVVCPU, redistributor_base_address *HVIPA) HVReturn {
-	result, callErr := tryHVGICGetRedistributorBase(vcpu, redistributor_base_address)
+	result, callErr := TryHVGICGetRedistributorBase(vcpu, redistributor_base_address)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -437,7 +570,9 @@ func HVGICGetRedistributorBase(vcpu HVVCPU, redistributor_base_address *HVIPA) H
 var _hVGICGetRedistributorBaseAlignment func(redistributor_base_alignment *uintptr) HVReturn
 var _hVGICGetRedistributorBaseAlignmentErr error
 
-func tryHVGICGetRedistributorBaseAlignment(redistributor_base_alignment *uintptr) (HVReturn, error) {
+// TryHVGICGetRedistributorBaseAlignment is like [HVGICGetRedistributorBaseAlignment] but returns an error
+// instead of panicking if hv_gic_get_redistributor_base_alignment is unavailable at run time.
+func TryHVGICGetRedistributorBaseAlignment(redistributor_base_alignment *uintptr) (HVReturn, error) {
 	if _hVGICGetRedistributorBaseAlignment == nil {
 		return *new(HVReturn), symbolCallError("hv_gic_get_redistributor_base_alignment", "15.0", _hVGICGetRedistributorBaseAlignmentErr)
 	}
@@ -446,9 +581,12 @@ func tryHVGICGetRedistributorBaseAlignment(redistributor_base_alignment *uintptr
 
 // HVGICGetRedistributorBaseAlignment gets the alignment for the base address of the generic interrupt controller (GIC) redistributor region, in bytes.
 //
+// It panics if hv_gic_get_redistributor_base_alignment is unavailable at run time;
+// use [TryHVGICGetRedistributorBaseAlignment] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Hypervisor/hv_gic_get_redistributor_base_alignment(_:)
 func HVGICGetRedistributorBaseAlignment(redistributor_base_alignment *uintptr) HVReturn {
-	result, callErr := tryHVGICGetRedistributorBaseAlignment(redistributor_base_alignment)
+	result, callErr := TryHVGICGetRedistributorBaseAlignment(redistributor_base_alignment)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -458,7 +596,9 @@ func HVGICGetRedistributorBaseAlignment(redistributor_base_alignment *uintptr) H
 var _hVGICGetRedistributorReg func(vcpu HVVCPU, reg HVGICRedistributorReg, value *uint64) HVReturn
 var _hVGICGetRedistributorRegErr error
 
-func tryHVGICGetRedistributorReg(vcpu HVVCPU, reg HVGICRedistributorReg, value *uint64) (HVReturn, error) {
+// TryHVGICGetRedistributorReg is like [HVGICGetRedistributorReg] but returns an error
+// instead of panicking if hv_gic_get_redistributor_reg is unavailable at run time.
+func TryHVGICGetRedistributorReg(vcpu HVVCPU, reg HVGICRedistributorReg, value *uint64) (HVReturn, error) {
 	if _hVGICGetRedistributorReg == nil {
 		return *new(HVReturn), symbolCallError("hv_gic_get_redistributor_reg", "15.0", _hVGICGetRedistributorRegErr)
 	}
@@ -467,9 +607,12 @@ func tryHVGICGetRedistributorReg(vcpu HVVCPU, reg HVGICRedistributorReg, value *
 
 // HVGICGetRedistributorReg read a generic interrupt controller (GIC) redistributor register.
 //
+// It panics if hv_gic_get_redistributor_reg is unavailable at run time;
+// use [TryHVGICGetRedistributorReg] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Hypervisor/hv_gic_get_redistributor_reg(_:_:_:)
 func HVGICGetRedistributorReg(vcpu HVVCPU, reg HVGICRedistributorReg, value *uint64) HVReturn {
-	result, callErr := tryHVGICGetRedistributorReg(vcpu, reg, value)
+	result, callErr := TryHVGICGetRedistributorReg(vcpu, reg, value)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -479,7 +622,9 @@ func HVGICGetRedistributorReg(vcpu HVVCPU, reg HVGICRedistributorReg, value *uin
 var _hVGICGetRedistributorRegionSize func(redistributor_region_size *uintptr) HVReturn
 var _hVGICGetRedistributorRegionSizeErr error
 
-func tryHVGICGetRedistributorRegionSize(redistributor_region_size *uintptr) (HVReturn, error) {
+// TryHVGICGetRedistributorRegionSize is like [HVGICGetRedistributorRegionSize] but returns an error
+// instead of panicking if hv_gic_get_redistributor_region_size is unavailable at run time.
+func TryHVGICGetRedistributorRegionSize(redistributor_region_size *uintptr) (HVReturn, error) {
 	if _hVGICGetRedistributorRegionSize == nil {
 		return *new(HVReturn), symbolCallError("hv_gic_get_redistributor_region_size", "15.0", _hVGICGetRedistributorRegionSizeErr)
 	}
@@ -488,9 +633,12 @@ func tryHVGICGetRedistributorRegionSize(redistributor_region_size *uintptr) (HVR
 
 // HVGICGetRedistributorRegionSize gets the total size in bytes of the generic interrupt controller (GIC) redistributor region.
 //
+// It panics if hv_gic_get_redistributor_region_size is unavailable at run time;
+// use [TryHVGICGetRedistributorRegionSize] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Hypervisor/hv_gic_get_redistributor_region_size(_:)
 func HVGICGetRedistributorRegionSize(redistributor_region_size *uintptr) HVReturn {
-	result, callErr := tryHVGICGetRedistributorRegionSize(redistributor_region_size)
+	result, callErr := TryHVGICGetRedistributorRegionSize(redistributor_region_size)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -500,7 +648,9 @@ func HVGICGetRedistributorRegionSize(redistributor_region_size *uintptr) HVRetur
 var _hVGICGetRedistributorSize func(redistributor_size *uintptr) HVReturn
 var _hVGICGetRedistributorSizeErr error
 
-func tryHVGICGetRedistributorSize(redistributor_size *uintptr) (HVReturn, error) {
+// TryHVGICGetRedistributorSize is like [HVGICGetRedistributorSize] but returns an error
+// instead of panicking if hv_gic_get_redistributor_size is unavailable at run time.
+func TryHVGICGetRedistributorSize(redistributor_size *uintptr) (HVReturn, error) {
 	if _hVGICGetRedistributorSize == nil {
 		return *new(HVReturn), symbolCallError("hv_gic_get_redistributor_size", "15.0", _hVGICGetRedistributorSizeErr)
 	}
@@ -509,9 +659,12 @@ func tryHVGICGetRedistributorSize(redistributor_size *uintptr) (HVReturn, error)
 
 // HVGICGetRedistributorSize gets the size in bytes of a single generic interrupt controller (GIC) redistributor.
 //
+// It panics if hv_gic_get_redistributor_size is unavailable at run time;
+// use [TryHVGICGetRedistributorSize] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Hypervisor/hv_gic_get_redistributor_size(_:)
 func HVGICGetRedistributorSize(redistributor_size *uintptr) HVReturn {
-	result, callErr := tryHVGICGetRedistributorSize(redistributor_size)
+	result, callErr := TryHVGICGetRedistributorSize(redistributor_size)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -521,7 +674,9 @@ func HVGICGetRedistributorSize(redistributor_size *uintptr) HVReturn {
 var _hVGICGetSpiInterruptRange func(spi_intid_base *uint32, spi_intid_count *uint32) HVReturn
 var _hVGICGetSpiInterruptRangeErr error
 
-func tryHVGICGetSpiInterruptRange(spi_intid_base *uint32, spi_intid_count *uint32) (HVReturn, error) {
+// TryHVGICGetSpiInterruptRange is like [HVGICGetSpiInterruptRange] but returns an error
+// instead of panicking if hv_gic_get_spi_interrupt_range is unavailable at run time.
+func TryHVGICGetSpiInterruptRange(spi_intid_base *uint32, spi_intid_count *uint32) (HVReturn, error) {
 	if _hVGICGetSpiInterruptRange == nil {
 		return *new(HVReturn), symbolCallError("hv_gic_get_spi_interrupt_range", "15.0", _hVGICGetSpiInterruptRangeErr)
 	}
@@ -530,9 +685,12 @@ func tryHVGICGetSpiInterruptRange(spi_intid_base *uint32, spi_intid_count *uint3
 
 // HVGICGetSpiInterruptRange gets the range of shared peripheral interrupts (SPIs) the generic interrupt controller supports.
 //
+// It panics if hv_gic_get_spi_interrupt_range is unavailable at run time;
+// use [TryHVGICGetSpiInterruptRange] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Hypervisor/hv_gic_get_spi_interrupt_range(_:_:)
 func HVGICGetSpiInterruptRange(spi_intid_base *uint32, spi_intid_count *uint32) HVReturn {
-	result, callErr := tryHVGICGetSpiInterruptRange(spi_intid_base, spi_intid_count)
+	result, callErr := TryHVGICGetSpiInterruptRange(spi_intid_base, spi_intid_count)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -542,7 +700,9 @@ func HVGICGetSpiInterruptRange(spi_intid_base *uint32, spi_intid_count *uint32) 
 var _hVGICReset func() HVReturn
 var _hVGICResetErr error
 
-func tryHVGICReset() (HVReturn, error) {
+// TryHVGICReset is like [HVGICReset] but returns an error
+// instead of panicking if hv_gic_reset is unavailable at run time.
+func TryHVGICReset() (HVReturn, error) {
 	if _hVGICReset == nil {
 		return *new(HVReturn), symbolCallError("hv_gic_reset", "15.0", _hVGICResetErr)
 	}
@@ -551,9 +711,12 @@ func tryHVGICReset() (HVReturn, error) {
 
 // HVGICReset resets the generic interrupt controller (GIC) device.
 //
+// It panics if hv_gic_reset is unavailable at run time;
+// use [TryHVGICReset] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Hypervisor/hv_gic_reset()
 func HVGICReset() HVReturn {
-	result, callErr := tryHVGICReset()
+	result, callErr := TryHVGICReset()
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -563,7 +726,9 @@ func HVGICReset() HVReturn {
 var _hVGICSendMsi func(address HVIPA, intid uint32) HVReturn
 var _hVGICSendMsiErr error
 
-func tryHVGICSendMsi(address HVIPA, intid uint32) (HVReturn, error) {
+// TryHVGICSendMsi is like [HVGICSendMsi] but returns an error
+// instead of panicking if hv_gic_send_msi is unavailable at run time.
+func TryHVGICSendMsi(address HVIPA, intid uint32) (HVReturn, error) {
 	if _hVGICSendMsi == nil {
 		return *new(HVReturn), symbolCallError("hv_gic_send_msi", "15.0", _hVGICSendMsiErr)
 	}
@@ -572,9 +737,12 @@ func tryHVGICSendMsi(address HVIPA, intid uint32) (HVReturn, error) {
 
 // HVGICSendMsi sends a message signaled interrupt (MSI).
 //
+// It panics if hv_gic_send_msi is unavailable at run time;
+// use [TryHVGICSendMsi] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Hypervisor/hv_gic_send_msi(_:_:)
 func HVGICSendMsi(address HVIPA, intid uint32) HVReturn {
-	result, callErr := tryHVGICSendMsi(address, intid)
+	result, callErr := TryHVGICSendMsi(address, intid)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -584,7 +752,9 @@ func HVGICSendMsi(address HVIPA, intid uint32) HVReturn {
 var _hVGICSetDistributorReg func(reg HVGICDistributorReg, value uint64) HVReturn
 var _hVGICSetDistributorRegErr error
 
-func tryHVGICSetDistributorReg(reg HVGICDistributorReg, value uint64) (HVReturn, error) {
+// TryHVGICSetDistributorReg is like [HVGICSetDistributorReg] but returns an error
+// instead of panicking if hv_gic_set_distributor_reg is unavailable at run time.
+func TryHVGICSetDistributorReg(reg HVGICDistributorReg, value uint64) (HVReturn, error) {
 	if _hVGICSetDistributorReg == nil {
 		return *new(HVReturn), symbolCallError("hv_gic_set_distributor_reg", "15.0", _hVGICSetDistributorRegErr)
 	}
@@ -593,9 +763,12 @@ func tryHVGICSetDistributorReg(reg HVGICDistributorReg, value uint64) (HVReturn,
 
 // HVGICSetDistributorReg writes the provided value to a generic interrupt controller (GIC) distributor register you specify.
 //
+// It panics if hv_gic_set_distributor_reg is unavailable at run time;
+// use [TryHVGICSetDistributorReg] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Hypervisor/hv_gic_set_distributor_reg(_:_:)
 func HVGICSetDistributorReg(reg HVGICDistributorReg, value uint64) HVReturn {
-	result, callErr := tryHVGICSetDistributorReg(reg, value)
+	result, callErr := TryHVGICSetDistributorReg(reg, value)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -605,7 +778,9 @@ func HVGICSetDistributorReg(reg HVGICDistributorReg, value uint64) HVReturn {
 var _hVGICSetIccReg func(vcpu HVVCPU, reg HVGICIccReg, value uint64) HVReturn
 var _hVGICSetIccRegErr error
 
-func tryHVGICSetIccReg(vcpu HVVCPU, reg HVGICIccReg, value uint64) (HVReturn, error) {
+// TryHVGICSetIccReg is like [HVGICSetIccReg] but returns an error
+// instead of panicking if hv_gic_set_icc_reg is unavailable at run time.
+func TryHVGICSetIccReg(vcpu HVVCPU, reg HVGICIccReg, value uint64) (HVReturn, error) {
 	if _hVGICSetIccReg == nil {
 		return *new(HVReturn), symbolCallError("hv_gic_set_icc_reg", "15.0", _hVGICSetIccRegErr)
 	}
@@ -614,9 +789,12 @@ func tryHVGICSetIccReg(vcpu HVVCPU, reg HVGICIccReg, value uint64) (HVReturn, er
 
 // HVGICSetIccReg writes to a generic interrupt controller (GIC) ICC cpu system register.
 //
+// It panics if hv_gic_set_icc_reg is unavailable at run time;
+// use [TryHVGICSetIccReg] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Hypervisor/hv_gic_set_icc_reg(_:_:_:)
 func HVGICSetIccReg(vcpu HVVCPU, reg HVGICIccReg, value uint64) HVReturn {
-	result, callErr := tryHVGICSetIccReg(vcpu, reg, value)
+	result, callErr := TryHVGICSetIccReg(vcpu, reg, value)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -626,7 +804,9 @@ func HVGICSetIccReg(vcpu HVVCPU, reg HVGICIccReg, value uint64) HVReturn {
 var _hVGICSetIchReg func(vcpu HVVCPU, reg HVGICIchReg, value uint64) HVReturn
 var _hVGICSetIchRegErr error
 
-func tryHVGICSetIchReg(vcpu HVVCPU, reg HVGICIchReg, value uint64) (HVReturn, error) {
+// TryHVGICSetIchReg is like [HVGICSetIchReg] but returns an error
+// instead of panicking if hv_gic_set_ich_reg is unavailable at run time.
+func TryHVGICSetIchReg(vcpu HVVCPU, reg HVGICIchReg, value uint64) (HVReturn, error) {
 	if _hVGICSetIchReg == nil {
 		return *new(HVReturn), symbolCallError("hv_gic_set_ich_reg", "15.0", _hVGICSetIchRegErr)
 	}
@@ -635,9 +815,12 @@ func tryHVGICSetIchReg(vcpu HVVCPU, reg HVGICIchReg, value uint64) (HVReturn, er
 
 // HVGICSetIchReg writes to a generic interrupt controller (GIC) ICH virtualization control system register.
 //
+// It panics if hv_gic_set_ich_reg is unavailable at run time;
+// use [TryHVGICSetIchReg] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Hypervisor/hv_gic_set_ich_reg(_:_:_:)
 func HVGICSetIchReg(vcpu HVVCPU, reg HVGICIchReg, value uint64) HVReturn {
-	result, callErr := tryHVGICSetIchReg(vcpu, reg, value)
+	result, callErr := TryHVGICSetIchReg(vcpu, reg, value)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -647,7 +830,9 @@ func HVGICSetIchReg(vcpu HVVCPU, reg HVGICIchReg, value uint64) HVReturn {
 var _hVGICSetIcvReg func(vcpu HVVCPU, reg HVGICIcvReg, value uint64) HVReturn
 var _hVGICSetIcvRegErr error
 
-func tryHVGICSetIcvReg(vcpu HVVCPU, reg HVGICIcvReg, value uint64) (HVReturn, error) {
+// TryHVGICSetIcvReg is like [HVGICSetIcvReg] but returns an error
+// instead of panicking if hv_gic_set_icv_reg is unavailable at run time.
+func TryHVGICSetIcvReg(vcpu HVVCPU, reg HVGICIcvReg, value uint64) (HVReturn, error) {
 	if _hVGICSetIcvReg == nil {
 		return *new(HVReturn), symbolCallError("hv_gic_set_icv_reg", "15.0", _hVGICSetIcvRegErr)
 	}
@@ -656,9 +841,12 @@ func tryHVGICSetIcvReg(vcpu HVVCPU, reg HVGICIcvReg, value uint64) (HVReturn, er
 
 // HVGICSetIcvReg writes to a generic interrupt controller (GIC) ICV system register.
 //
+// It panics if hv_gic_set_icv_reg is unavailable at run time;
+// use [TryHVGICSetIcvReg] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Hypervisor/hv_gic_set_icv_reg(_:_:_:)
 func HVGICSetIcvReg(vcpu HVVCPU, reg HVGICIcvReg, value uint64) HVReturn {
-	result, callErr := tryHVGICSetIcvReg(vcpu, reg, value)
+	result, callErr := TryHVGICSetIcvReg(vcpu, reg, value)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -668,7 +856,9 @@ func HVGICSetIcvReg(vcpu HVVCPU, reg HVGICIcvReg, value uint64) HVReturn {
 var _hVGICSetMsiReg func(reg HVGICMsiReg, value uint64) HVReturn
 var _hVGICSetMsiRegErr error
 
-func tryHVGICSetMsiReg(reg HVGICMsiReg, value uint64) (HVReturn, error) {
+// TryHVGICSetMsiReg is like [HVGICSetMsiReg] but returns an error
+// instead of panicking if hv_gic_set_msi_reg is unavailable at run time.
+func TryHVGICSetMsiReg(reg HVGICMsiReg, value uint64) (HVReturn, error) {
 	if _hVGICSetMsiReg == nil {
 		return *new(HVReturn), symbolCallError("hv_gic_set_msi_reg", "15.0", _hVGICSetMsiRegErr)
 	}
@@ -677,9 +867,12 @@ func tryHVGICSetMsiReg(reg HVGICMsiReg, value uint64) (HVReturn, error) {
 
 // HVGICSetMsiReg writes to a generic interrupt controller distributor message signaled interrupt (MSI) register.
 //
+// It panics if hv_gic_set_msi_reg is unavailable at run time;
+// use [TryHVGICSetMsiReg] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Hypervisor/hv_gic_set_msi_reg(_:_:)
 func HVGICSetMsiReg(reg HVGICMsiReg, value uint64) HVReturn {
-	result, callErr := tryHVGICSetMsiReg(reg, value)
+	result, callErr := TryHVGICSetMsiReg(reg, value)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -689,7 +882,9 @@ func HVGICSetMsiReg(reg HVGICMsiReg, value uint64) HVReturn {
 var _hVGICSetRedistributorReg func(vcpu HVVCPU, reg HVGICRedistributorReg, value uint64) HVReturn
 var _hVGICSetRedistributorRegErr error
 
-func tryHVGICSetRedistributorReg(vcpu HVVCPU, reg HVGICRedistributorReg, value uint64) (HVReturn, error) {
+// TryHVGICSetRedistributorReg is like [HVGICSetRedistributorReg] but returns an error
+// instead of panicking if hv_gic_set_redistributor_reg is unavailable at run time.
+func TryHVGICSetRedistributorReg(vcpu HVVCPU, reg HVGICRedistributorReg, value uint64) (HVReturn, error) {
 	if _hVGICSetRedistributorReg == nil {
 		return *new(HVReturn), symbolCallError("hv_gic_set_redistributor_reg", "15.0", _hVGICSetRedistributorRegErr)
 	}
@@ -698,9 +893,12 @@ func tryHVGICSetRedistributorReg(vcpu HVVCPU, reg HVGICRedistributorReg, value u
 
 // HVGICSetRedistributorReg writes to a GIC redistributor register.
 //
+// It panics if hv_gic_set_redistributor_reg is unavailable at run time;
+// use [TryHVGICSetRedistributorReg] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Hypervisor/hv_gic_set_redistributor_reg(_:_:_:)
 func HVGICSetRedistributorReg(vcpu HVVCPU, reg HVGICRedistributorReg, value uint64) HVReturn {
-	result, callErr := tryHVGICSetRedistributorReg(vcpu, reg, value)
+	result, callErr := TryHVGICSetRedistributorReg(vcpu, reg, value)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -710,7 +908,9 @@ func HVGICSetRedistributorReg(vcpu HVVCPU, reg HVGICRedistributorReg, value uint
 var _hVGICSetSpi func(intid uint32, level bool) HVReturn
 var _hVGICSetSpiErr error
 
-func tryHVGICSetSpi(intid uint32, level bool) (HVReturn, error) {
+// TryHVGICSetSpi is like [HVGICSetSpi] but returns an error
+// instead of panicking if hv_gic_set_spi is unavailable at run time.
+func TryHVGICSetSpi(intid uint32, level bool) (HVReturn, error) {
 	if _hVGICSetSpi == nil {
 		return *new(HVReturn), symbolCallError("hv_gic_set_spi", "15.0", _hVGICSetSpiErr)
 	}
@@ -719,9 +919,12 @@ func tryHVGICSetSpi(intid uint32, level bool) (HVReturn, error) {
 
 // HVGICSetSpi triggers a shared peripheral interrupt (SPI).
 //
+// It panics if hv_gic_set_spi is unavailable at run time;
+// use [TryHVGICSetSpi] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Hypervisor/hv_gic_set_spi(_:_:)
 func HVGICSetSpi(intid uint32, level bool) HVReturn {
-	result, callErr := tryHVGICSetSpi(intid, level)
+	result, callErr := TryHVGICSetSpi(intid, level)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -731,7 +934,9 @@ func HVGICSetSpi(intid uint32, level bool) HVReturn {
 var _hVGICSetState func(gic_state_data unsafe.Pointer, gic_state_size uintptr) HVReturn
 var _hVGICSetStateErr error
 
-func tryHVGICSetState(gic_state_data unsafe.Pointer, gic_state_size uintptr) (HVReturn, error) {
+// TryHVGICSetState is like [HVGICSetState] but returns an error
+// instead of panicking if hv_gic_set_state is unavailable at run time.
+func TryHVGICSetState(gic_state_data unsafe.Pointer, gic_state_size uintptr) (HVReturn, error) {
 	if _hVGICSetState == nil {
 		return *new(HVReturn), symbolCallError("hv_gic_set_state", "15.0", _hVGICSetStateErr)
 	}
@@ -740,9 +945,12 @@ func tryHVGICSetState(gic_state_data unsafe.Pointer, gic_state_size uintptr) (HV
 
 // HVGICSetState sets the state of a generic interrupt controller (GIC) device.
 //
+// It panics if hv_gic_set_state is unavailable at run time;
+// use [TryHVGICSetState] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Hypervisor/hv_gic_set_state(_:_:)
 func HVGICSetState(gic_state_data unsafe.Pointer, gic_state_size uintptr) HVReturn {
-	result, callErr := tryHVGICSetState(gic_state_data, gic_state_size)
+	result, callErr := TryHVGICSetState(gic_state_data, gic_state_size)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -752,7 +960,9 @@ func HVGICSetState(gic_state_data unsafe.Pointer, gic_state_size uintptr) HVRetu
 var _hVGICStateCreate func() unsafe.Pointer
 var _hVGICStateCreateErr error
 
-func tryHVGICStateCreate() (unsafe.Pointer, error) {
+// TryHVGICStateCreate is like [HVGICStateCreate] but returns an error
+// instead of panicking if hv_gic_state_create is unavailable at run time.
+func TryHVGICStateCreate() (unsafe.Pointer, error) {
 	if _hVGICStateCreate == nil {
 		return nil, symbolCallError("hv_gic_state_create", "15.0", _hVGICStateCreateErr)
 	}
@@ -761,9 +971,12 @@ func tryHVGICStateCreate() (unsafe.Pointer, error) {
 
 // HVGICStateCreate create a generic interrupt controller (GIC) state object.
 //
+// It panics if hv_gic_state_create is unavailable at run time;
+// use [TryHVGICStateCreate] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Hypervisor/hv_gic_state_create()
 func HVGICStateCreate() unsafe.Pointer {
-	result, callErr := tryHVGICStateCreate()
+	result, callErr := TryHVGICStateCreate()
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -773,7 +986,9 @@ func HVGICStateCreate() unsafe.Pointer {
 var _hVGICStateGetData func(state unsafe.Pointer, gic_state_data unsafe.Pointer) HVReturn
 var _hVGICStateGetDataErr error
 
-func tryHVGICStateGetData(state unsafe.Pointer, gic_state_data unsafe.Pointer) (HVReturn, error) {
+// TryHVGICStateGetData is like [HVGICStateGetData] but returns an error
+// instead of panicking if hv_gic_state_get_data is unavailable at run time.
+func TryHVGICStateGetData(state unsafe.Pointer, gic_state_data unsafe.Pointer) (HVReturn, error) {
 	if _hVGICStateGetData == nil {
 		return *new(HVReturn), symbolCallError("hv_gic_state_get_data", "15.0", _hVGICStateGetDataErr)
 	}
@@ -782,9 +997,12 @@ func tryHVGICStateGetData(state unsafe.Pointer, gic_state_data unsafe.Pointer) (
 
 // HVGICStateGetData gets the state data for generic interrupt controller (GIC).
 //
+// It panics if hv_gic_state_get_data is unavailable at run time;
+// use [TryHVGICStateGetData] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Hypervisor/hv_gic_state_get_data(_:_:)
 func HVGICStateGetData(state unsafe.Pointer, gic_state_data unsafe.Pointer) HVReturn {
-	result, callErr := tryHVGICStateGetData(state, gic_state_data)
+	result, callErr := TryHVGICStateGetData(state, gic_state_data)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -794,7 +1012,9 @@ func HVGICStateGetData(state unsafe.Pointer, gic_state_data unsafe.Pointer) HVRe
 var _hVGICStateGetSize func(state unsafe.Pointer, gic_state_size *uintptr) HVReturn
 var _hVGICStateGetSizeErr error
 
-func tryHVGICStateGetSize(state unsafe.Pointer, gic_state_size *uintptr) (HVReturn, error) {
+// TryHVGICStateGetSize is like [HVGICStateGetSize] but returns an error
+// instead of panicking if hv_gic_state_get_size is unavailable at run time.
+func TryHVGICStateGetSize(state unsafe.Pointer, gic_state_size *uintptr) (HVReturn, error) {
 	if _hVGICStateGetSize == nil {
 		return *new(HVReturn), symbolCallError("hv_gic_state_get_size", "15.0", _hVGICStateGetSizeErr)
 	}
@@ -803,9 +1023,12 @@ func tryHVGICStateGetSize(state unsafe.Pointer, gic_state_size *uintptr) (HVRetu
 
 // HVGICStateGetSize gets the size of the buffer required for generic interrupt controller (GIC) state.
 //
+// It panics if hv_gic_state_get_size is unavailable at run time;
+// use [TryHVGICStateGetSize] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Hypervisor/hv_gic_state_get_size(_:_:)
 func HVGICStateGetSize(state unsafe.Pointer, gic_state_size *uintptr) HVReturn {
-	result, callErr := tryHVGICStateGetSize(state, gic_state_size)
+	result, callErr := TryHVGICStateGetSize(state, gic_state_size)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -815,7 +1038,9 @@ func HVGICStateGetSize(state unsafe.Pointer, gic_state_size *uintptr) HVReturn {
 var _hVSMEConfigGetMaxSvlBytes func(value *uintptr) HVReturn
 var _hVSMEConfigGetMaxSvlBytesErr error
 
-func tryHVSMEConfigGetMaxSvlBytes(value *uintptr) (HVReturn, error) {
+// TryHVSMEConfigGetMaxSvlBytes is like [HVSMEConfigGetMaxSvlBytes] but returns an error
+// instead of panicking if hv_sme_config_get_max_svl_bytes is unavailable at run time.
+func TryHVSMEConfigGetMaxSvlBytes(value *uintptr) (HVReturn, error) {
 	if _hVSMEConfigGetMaxSvlBytes == nil {
 		return *new(HVReturn), symbolCallError("hv_sme_config_get_max_svl_bytes", "15.2", _hVSMEConfigGetMaxSvlBytesErr)
 	}
@@ -824,9 +1049,12 @@ func tryHVSMEConfigGetMaxSvlBytes(value *uintptr) (HVReturn, error) {
 
 // HVSMEConfigGetMaxSvlBytes.
 //
+// It panics if hv_sme_config_get_max_svl_bytes is unavailable at run time;
+// use [TryHVSMEConfigGetMaxSvlBytes] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Hypervisor/hv_sme_config_get_max_svl_bytes(_:)
 func HVSMEConfigGetMaxSvlBytes(value *uintptr) HVReturn {
-	result, callErr := tryHVSMEConfigGetMaxSvlBytes(value)
+	result, callErr := TryHVSMEConfigGetMaxSvlBytes(value)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -836,7 +1064,9 @@ func HVSMEConfigGetMaxSvlBytes(value *uintptr) HVReturn {
 var _hVVCPUConfigCreate func() unsafe.Pointer
 var _hVVCPUConfigCreateErr error
 
-func tryHVVCPUConfigCreate() (unsafe.Pointer, error) {
+// TryHVVCPUConfigCreate is like [HVVCPUConfigCreate] but returns an error
+// instead of panicking if hv_vcpu_config_create is unavailable at run time.
+func TryHVVCPUConfigCreate() (unsafe.Pointer, error) {
 	if _hVVCPUConfigCreate == nil {
 		return nil, symbolCallError("hv_vcpu_config_create", "11.0", _hVVCPUConfigCreateErr)
 	}
@@ -845,9 +1075,12 @@ func tryHVVCPUConfigCreate() (unsafe.Pointer, error) {
 
 // HVVCPUConfigCreate creates a vCPU configuration object.
 //
+// It panics if hv_vcpu_config_create is unavailable at run time;
+// use [TryHVVCPUConfigCreate] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Hypervisor/hv_vcpu_config_create()
 func HVVCPUConfigCreate() unsafe.Pointer {
-	result, callErr := tryHVVCPUConfigCreate()
+	result, callErr := TryHVVCPUConfigCreate()
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -857,7 +1090,9 @@ func HVVCPUConfigCreate() unsafe.Pointer {
 var _hVVCPUConfigGetCcsidrEl1SysRegValues func(config unsafe.Pointer, cache_type HVCacheType, values uint64) HVReturn
 var _hVVCPUConfigGetCcsidrEl1SysRegValuesErr error
 
-func tryHVVCPUConfigGetCcsidrEl1SysRegValues(config unsafe.Pointer, cache_type HVCacheType, values uint64) (HVReturn, error) {
+// TryHVVCPUConfigGetCcsidrEl1SysRegValues is like [HVVCPUConfigGetCcsidrEl1SysRegValues] but returns an error
+// instead of panicking if hv_vcpu_config_get_ccsidr_el1_sys_reg_values is unavailable at run time.
+func TryHVVCPUConfigGetCcsidrEl1SysRegValues(config unsafe.Pointer, cache_type HVCacheType, values uint64) (HVReturn, error) {
 	if _hVVCPUConfigGetCcsidrEl1SysRegValues == nil {
 		return *new(HVReturn), symbolCallError("hv_vcpu_config_get_ccsidr_el1_sys_reg_values", "11.0", _hVVCPUConfigGetCcsidrEl1SysRegValuesErr)
 	}
@@ -866,9 +1101,12 @@ func tryHVVCPUConfigGetCcsidrEl1SysRegValues(config unsafe.Pointer, cache_type H
 
 // HVVCPUConfigGetCcsidrEl1SysRegValues returns the Cache Size ID Register (CCSIDR_EL1) values for the vCPU configuration and cache type you specify.
 //
+// It panics if hv_vcpu_config_get_ccsidr_el1_sys_reg_values is unavailable at run time;
+// use [TryHVVCPUConfigGetCcsidrEl1SysRegValues] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Hypervisor/hv_vcpu_config_get_ccsidr_el1_sys_reg_values(_:_:_:)
 func HVVCPUConfigGetCcsidrEl1SysRegValues(config unsafe.Pointer, cache_type HVCacheType, values uint64) HVReturn {
-	result, callErr := tryHVVCPUConfigGetCcsidrEl1SysRegValues(config, cache_type, values)
+	result, callErr := TryHVVCPUConfigGetCcsidrEl1SysRegValues(config, cache_type, values)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -878,7 +1116,9 @@ func HVVCPUConfigGetCcsidrEl1SysRegValues(config unsafe.Pointer, cache_type HVCa
 var _hVVCPUConfigGetFeatureReg func(config unsafe.Pointer, feature_reg HVFeatureReg, value *uint64) HVReturn
 var _hVVCPUConfigGetFeatureRegErr error
 
-func tryHVVCPUConfigGetFeatureReg(config unsafe.Pointer, feature_reg HVFeatureReg, value *uint64) (HVReturn, error) {
+// TryHVVCPUConfigGetFeatureReg is like [HVVCPUConfigGetFeatureReg] but returns an error
+// instead of panicking if hv_vcpu_config_get_feature_reg is unavailable at run time.
+func TryHVVCPUConfigGetFeatureReg(config unsafe.Pointer, feature_reg HVFeatureReg, value *uint64) (HVReturn, error) {
 	if _hVVCPUConfigGetFeatureReg == nil {
 		return *new(HVReturn), symbolCallError("hv_vcpu_config_get_feature_reg", "11.0", _hVVCPUConfigGetFeatureRegErr)
 	}
@@ -887,9 +1127,12 @@ func tryHVVCPUConfigGetFeatureReg(config unsafe.Pointer, feature_reg HVFeatureRe
 
 // HVVCPUConfigGetFeatureReg gets the value of a feature register.
 //
+// It panics if hv_vcpu_config_get_feature_reg is unavailable at run time;
+// use [TryHVVCPUConfigGetFeatureReg] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Hypervisor/hv_vcpu_config_get_feature_reg(_:_:_:)
 func HVVCPUConfigGetFeatureReg(config unsafe.Pointer, feature_reg HVFeatureReg, value *uint64) HVReturn {
-	result, callErr := tryHVVCPUConfigGetFeatureReg(config, feature_reg, value)
+	result, callErr := TryHVVCPUConfigGetFeatureReg(config, feature_reg, value)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -899,7 +1142,9 @@ func HVVCPUConfigGetFeatureReg(config unsafe.Pointer, feature_reg HVFeatureReg, 
 var _hVVCPUCreate func(vcpu *HVVCPU, exit **HVVCPUExit, config unsafe.Pointer) HVReturn
 var _hVVCPUCreateErr error
 
-func tryHVVCPUCreate(vcpu *HVVCPU, exit **HVVCPUExit, config unsafe.Pointer) (HVReturn, error) {
+// TryHVVCPUCreate is like [HVVCPUCreate] but returns an error
+// instead of panicking if hv_vcpu_create is unavailable at run time.
+func TryHVVCPUCreate(vcpu *HVVCPU, exit **HVVCPUExit, config unsafe.Pointer) (HVReturn, error) {
 	if _hVVCPUCreate == nil {
 		return *new(HVReturn), symbolCallError("hv_vcpu_create", "11.0", _hVVCPUCreateErr)
 	}
@@ -908,9 +1153,12 @@ func tryHVVCPUCreate(vcpu *HVVCPU, exit **HVVCPUExit, config unsafe.Pointer) (HV
 
 // HVVCPUCreate creates a vCPU instance for the current thread.
 //
+// It panics if hv_vcpu_create is unavailable at run time;
+// use [TryHVVCPUCreate] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Hypervisor/hv_vcpu_create(_:_:_:)
 func HVVCPUCreate(vcpu *HVVCPU, exit **HVVCPUExit, config unsafe.Pointer) HVReturn {
-	result, callErr := tryHVVCPUCreate(vcpu, exit, config)
+	result, callErr := TryHVVCPUCreate(vcpu, exit, config)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -920,7 +1168,9 @@ func HVVCPUCreate(vcpu *HVVCPU, exit **HVVCPUExit, config unsafe.Pointer) HVRetu
 var _hVVCPUDestroy func(vcpu HVVCPU) HVReturn
 var _hVVCPUDestroyErr error
 
-func tryHVVCPUDestroy(vcpu HVVCPU) (HVReturn, error) {
+// TryHVVCPUDestroy is like [HVVCPUDestroy] but returns an error
+// instead of panicking if hv_vcpu_destroy is unavailable at run time.
+func TryHVVCPUDestroy(vcpu HVVCPU) (HVReturn, error) {
 	if _hVVCPUDestroy == nil {
 		return *new(HVReturn), symbolCallError("hv_vcpu_destroy", "11.0", _hVVCPUDestroyErr)
 	}
@@ -929,9 +1179,12 @@ func tryHVVCPUDestroy(vcpu HVVCPU) (HVReturn, error) {
 
 // HVVCPUDestroy destroys the vCPU instance associated with the current thread.
 //
+// It panics if hv_vcpu_destroy is unavailable at run time;
+// use [TryHVVCPUDestroy] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Hypervisor/hv_vcpu_destroy(_:)
 func HVVCPUDestroy(vcpu HVVCPU) HVReturn {
-	result, callErr := tryHVVCPUDestroy(vcpu)
+	result, callErr := TryHVVCPUDestroy(vcpu)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -941,7 +1194,9 @@ func HVVCPUDestroy(vcpu HVVCPU) HVReturn {
 var _hVVCPUGetExecTime func(vcpu HVVCPU, time *uint64) HVReturn
 var _hVVCPUGetExecTimeErr error
 
-func tryHVVCPUGetExecTime(vcpu HVVCPU, time *uint64) (HVReturn, error) {
+// TryHVVCPUGetExecTime is like [HVVCPUGetExecTime] but returns an error
+// instead of panicking if hv_vcpu_get_exec_time is unavailable at run time.
+func TryHVVCPUGetExecTime(vcpu HVVCPU, time *uint64) (HVReturn, error) {
 	if _hVVCPUGetExecTime == nil {
 		return *new(HVReturn), symbolCallError("hv_vcpu_get_exec_time", "11.0", _hVVCPUGetExecTimeErr)
 	}
@@ -950,9 +1205,12 @@ func tryHVVCPUGetExecTime(vcpu HVVCPU, time *uint64) (HVReturn, error) {
 
 // HVVCPUGetExecTime returns, by reference, the cumulative execution time of a vCPU, in nanoseconds.
 //
+// It panics if hv_vcpu_get_exec_time is unavailable at run time;
+// use [TryHVVCPUGetExecTime] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Hypervisor/hv_vcpu_get_exec_time(_:_:)
 func HVVCPUGetExecTime(vcpu HVVCPU, time *uint64) HVReturn {
-	result, callErr := tryHVVCPUGetExecTime(vcpu, time)
+	result, callErr := TryHVVCPUGetExecTime(vcpu, time)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -962,7 +1220,9 @@ func HVVCPUGetExecTime(vcpu HVVCPU, time *uint64) HVReturn {
 var _hVVCPUGetPendingInterrupt func(vcpu HVVCPU, type_ HVInterruptType, pending *bool) HVReturn
 var _hVVCPUGetPendingInterruptErr error
 
-func tryHVVCPUGetPendingInterrupt(vcpu HVVCPU, type_ HVInterruptType, pending *bool) (HVReturn, error) {
+// TryHVVCPUGetPendingInterrupt is like [HVVCPUGetPendingInterrupt] but returns an error
+// instead of panicking if hv_vcpu_get_pending_interrupt is unavailable at run time.
+func TryHVVCPUGetPendingInterrupt(vcpu HVVCPU, type_ HVInterruptType, pending *bool) (HVReturn, error) {
 	if _hVVCPUGetPendingInterrupt == nil {
 		return *new(HVReturn), symbolCallError("hv_vcpu_get_pending_interrupt", "11.0", _hVVCPUGetPendingInterruptErr)
 	}
@@ -971,9 +1231,12 @@ func tryHVVCPUGetPendingInterrupt(vcpu HVVCPU, type_ HVInterruptType, pending *b
 
 // HVVCPUGetPendingInterrupt gets pending interrupts for a vCPU.
 //
+// It panics if hv_vcpu_get_pending_interrupt is unavailable at run time;
+// use [TryHVVCPUGetPendingInterrupt] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Hypervisor/hv_vcpu_get_pending_interrupt(_:_:_:)
 func HVVCPUGetPendingInterrupt(vcpu HVVCPU, type_ HVInterruptType, pending *bool) HVReturn {
-	result, callErr := tryHVVCPUGetPendingInterrupt(vcpu, type_, pending)
+	result, callErr := TryHVVCPUGetPendingInterrupt(vcpu, type_, pending)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -983,7 +1246,9 @@ func HVVCPUGetPendingInterrupt(vcpu HVVCPU, type_ HVInterruptType, pending *bool
 var _hVVCPUGetReg func(vcpu HVVCPU, reg HVReg, value *uint64) HVReturn
 var _hVVCPUGetRegErr error
 
-func tryHVVCPUGetReg(vcpu HVVCPU, reg HVReg, value *uint64) (HVReturn, error) {
+// TryHVVCPUGetReg is like [HVVCPUGetReg] but returns an error
+// instead of panicking if hv_vcpu_get_reg is unavailable at run time.
+func TryHVVCPUGetReg(vcpu HVVCPU, reg HVReg, value *uint64) (HVReturn, error) {
 	if _hVVCPUGetReg == nil {
 		return *new(HVReturn), symbolCallError("hv_vcpu_get_reg", "11.0", _hVVCPUGetRegErr)
 	}
@@ -992,9 +1257,12 @@ func tryHVVCPUGetReg(vcpu HVVCPU, reg HVReg, value *uint64) (HVReturn, error) {
 
 // HVVCPUGetReg gets the current value of a vCPU register.
 //
+// It panics if hv_vcpu_get_reg is unavailable at run time;
+// use [TryHVVCPUGetReg] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Hypervisor/hv_vcpu_get_reg(_:_:_:)
 func HVVCPUGetReg(vcpu HVVCPU, reg HVReg, value *uint64) HVReturn {
-	result, callErr := tryHVVCPUGetReg(vcpu, reg, value)
+	result, callErr := TryHVVCPUGetReg(vcpu, reg, value)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1004,7 +1272,9 @@ func HVVCPUGetReg(vcpu HVVCPU, reg HVReg, value *uint64) HVReturn {
 var _hVVCPUGetSIMDFPReg func(vcpu HVVCPU, reg HVSIMDFPReg, value *[16]byte) HVReturn
 var _hVVCPUGetSIMDFPRegErr error
 
-func tryHVVCPUGetSIMDFPReg(vcpu HVVCPU, reg HVSIMDFPReg, value *[16]byte) (HVReturn, error) {
+// TryHVVCPUGetSIMDFPReg is like [HVVCPUGetSIMDFPReg] but returns an error
+// instead of panicking if hv_vcpu_get_simd_fp_reg is unavailable at run time.
+func TryHVVCPUGetSIMDFPReg(vcpu HVVCPU, reg HVSIMDFPReg, value *[16]byte) (HVReturn, error) {
 	if _hVVCPUGetSIMDFPReg == nil {
 		return *new(HVReturn), symbolCallError("hv_vcpu_get_simd_fp_reg", "11.0", _hVVCPUGetSIMDFPRegErr)
 	}
@@ -1013,9 +1283,12 @@ func tryHVVCPUGetSIMDFPReg(vcpu HVVCPU, reg HVSIMDFPReg, value *[16]byte) (HVRet
 
 // HVVCPUGetSIMDFPReg gets the current value of a vCPU SIMD and FP register.
 //
+// It panics if hv_vcpu_get_simd_fp_reg is unavailable at run time;
+// use [TryHVVCPUGetSIMDFPReg] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Hypervisor/hv_vcpu_get_simd_fp_reg(_:_:_:)
 func HVVCPUGetSIMDFPReg(vcpu HVVCPU, reg HVSIMDFPReg, value *[16]byte) HVReturn {
-	result, callErr := tryHVVCPUGetSIMDFPReg(vcpu, reg, value)
+	result, callErr := TryHVVCPUGetSIMDFPReg(vcpu, reg, value)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1025,7 +1298,9 @@ func HVVCPUGetSIMDFPReg(vcpu HVVCPU, reg HVSIMDFPReg, value *[16]byte) HVReturn 
 var _hVVCPUGetSMEPReg func(vcpu HVVCPU, reg HVSMEPReg, value *byte, length uintptr) HVReturn
 var _hVVCPUGetSMEPRegErr error
 
-func tryHVVCPUGetSMEPReg(vcpu HVVCPU, reg HVSMEPReg, value []byte, length uintptr) (HVReturn, error) {
+// TryHVVCPUGetSMEPReg is like [HVVCPUGetSMEPReg] but returns an error
+// instead of panicking if hv_vcpu_get_sme_p_reg is unavailable at run time.
+func TryHVVCPUGetSMEPReg(vcpu HVVCPU, reg HVSMEPReg, value []byte, length uintptr) (HVReturn, error) {
 	if _hVVCPUGetSMEPReg == nil {
 		return *new(HVReturn), symbolCallError("hv_vcpu_get_sme_p_reg", "15.2", _hVVCPUGetSMEPRegErr)
 	}
@@ -1034,9 +1309,12 @@ func tryHVVCPUGetSMEPReg(vcpu HVVCPU, reg HVSMEPReg, value []byte, length uintpt
 
 // HVVCPUGetSMEPReg returns the value of a vCPU P predicate register in streaming Scalable Vector Extension (SVE) mode.
 //
+// It panics if hv_vcpu_get_sme_p_reg is unavailable at run time;
+// use [TryHVVCPUGetSMEPReg] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Hypervisor/hv_vcpu_get_sme_p_reg(_:_:_:_:)
 func HVVCPUGetSMEPReg(vcpu HVVCPU, reg HVSMEPReg, value []byte, length uintptr) HVReturn {
-	result, callErr := tryHVVCPUGetSMEPReg(vcpu, reg, value, length)
+	result, callErr := TryHVVCPUGetSMEPReg(vcpu, reg, value, length)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1046,7 +1324,9 @@ func HVVCPUGetSMEPReg(vcpu HVVCPU, reg HVSMEPReg, value []byte, length uintptr) 
 var _hVVCPUGetSMEState func(vcpu HVVCPU, sme_state *HVVCPUSMEState) HVReturn
 var _hVVCPUGetSMEStateErr error
 
-func tryHVVCPUGetSMEState(vcpu HVVCPU, sme_state *HVVCPUSMEState) (HVReturn, error) {
+// TryHVVCPUGetSMEState is like [HVVCPUGetSMEState] but returns an error
+// instead of panicking if hv_vcpu_get_sme_state is unavailable at run time.
+func TryHVVCPUGetSMEState(vcpu HVVCPU, sme_state *HVVCPUSMEState) (HVReturn, error) {
 	if _hVVCPUGetSMEState == nil {
 		return *new(HVReturn), symbolCallError("hv_vcpu_get_sme_state", "15.2", _hVVCPUGetSMEStateErr)
 	}
@@ -1055,9 +1335,12 @@ func tryHVVCPUGetSMEState(vcpu HVVCPU, sme_state *HVVCPUSMEState) (HVReturn, err
 
 // HVVCPUGetSMEState gets the current Scalable Matrix Extension (SME) state.
 //
+// It panics if hv_vcpu_get_sme_state is unavailable at run time;
+// use [TryHVVCPUGetSMEState] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Hypervisor/hv_vcpu_get_sme_state(_:_:)
 func HVVCPUGetSMEState(vcpu HVVCPU, sme_state *HVVCPUSMEState) HVReturn {
-	result, callErr := tryHVVCPUGetSMEState(vcpu, sme_state)
+	result, callErr := TryHVVCPUGetSMEState(vcpu, sme_state)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1067,7 +1350,9 @@ func HVVCPUGetSMEState(vcpu HVVCPU, sme_state *HVVCPUSMEState) HVReturn {
 var _hVVCPUGetSMEZReg func(vcpu HVVCPU, reg HVSMEZReg, value *byte, length uintptr) HVReturn
 var _hVVCPUGetSMEZRegErr error
 
-func tryHVVCPUGetSMEZReg(vcpu HVVCPU, reg HVSMEZReg, value []byte, length uintptr) (HVReturn, error) {
+// TryHVVCPUGetSMEZReg is like [HVVCPUGetSMEZReg] but returns an error
+// instead of panicking if hv_vcpu_get_sme_z_reg is unavailable at run time.
+func TryHVVCPUGetSMEZReg(vcpu HVVCPU, reg HVSMEZReg, value []byte, length uintptr) (HVReturn, error) {
 	if _hVVCPUGetSMEZReg == nil {
 		return *new(HVReturn), symbolCallError("hv_vcpu_get_sme_z_reg", "15.2", _hVVCPUGetSMEZRegErr)
 	}
@@ -1076,9 +1361,12 @@ func tryHVVCPUGetSMEZReg(vcpu HVVCPU, reg HVSMEZReg, value []byte, length uintpt
 
 // HVVCPUGetSMEZReg returns the value of a vCPU Z vector register in streaming Scalable Vector Extension (SVE) mode.
 //
+// It panics if hv_vcpu_get_sme_z_reg is unavailable at run time;
+// use [TryHVVCPUGetSMEZReg] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Hypervisor/hv_vcpu_get_sme_z_reg(_:_:_:_:)
 func HVVCPUGetSMEZReg(vcpu HVVCPU, reg HVSMEZReg, value []byte, length uintptr) HVReturn {
-	result, callErr := tryHVVCPUGetSMEZReg(vcpu, reg, value, length)
+	result, callErr := TryHVVCPUGetSMEZReg(vcpu, reg, value, length)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1088,7 +1376,9 @@ func HVVCPUGetSMEZReg(vcpu HVVCPU, reg HVSMEZReg, value []byte, length uintptr) 
 var _hVVCPUGetSMEZaReg func(vcpu HVVCPU, value *byte, length uintptr) HVReturn
 var _hVVCPUGetSMEZaRegErr error
 
-func tryHVVCPUGetSMEZaReg(vcpu HVVCPU, value []byte, length uintptr) (HVReturn, error) {
+// TryHVVCPUGetSMEZaReg is like [HVVCPUGetSMEZaReg] but returns an error
+// instead of panicking if hv_vcpu_get_sme_za_reg is unavailable at run time.
+func TryHVVCPUGetSMEZaReg(vcpu HVVCPU, value []byte, length uintptr) (HVReturn, error) {
 	if _hVVCPUGetSMEZaReg == nil {
 		return *new(HVReturn), symbolCallError("hv_vcpu_get_sme_za_reg", "15.2", _hVVCPUGetSMEZaRegErr)
 	}
@@ -1097,9 +1387,12 @@ func tryHVVCPUGetSMEZaReg(vcpu HVVCPU, value []byte, length uintptr) (HVReturn, 
 
 // HVVCPUGetSMEZaReg returns the value of the vCPU ZA matrix register in streaming Scalable Vector Extension (SVE) mode.
 //
+// It panics if hv_vcpu_get_sme_za_reg is unavailable at run time;
+// use [TryHVVCPUGetSMEZaReg] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Hypervisor/hv_vcpu_get_sme_za_reg(_:_:_:)
 func HVVCPUGetSMEZaReg(vcpu HVVCPU, value []byte, length uintptr) HVReturn {
-	result, callErr := tryHVVCPUGetSMEZaReg(vcpu, value, length)
+	result, callErr := TryHVVCPUGetSMEZaReg(vcpu, value, length)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1109,7 +1402,9 @@ func HVVCPUGetSMEZaReg(vcpu HVVCPU, value []byte, length uintptr) HVReturn {
 var _hVVCPUGetSMEZt0Reg func(vcpu HVVCPU, value *[64]byte) HVReturn
 var _hVVCPUGetSMEZt0RegErr error
 
-func tryHVVCPUGetSMEZt0Reg(vcpu HVVCPU, value *[64]byte) (HVReturn, error) {
+// TryHVVCPUGetSMEZt0Reg is like [HVVCPUGetSMEZt0Reg] but returns an error
+// instead of panicking if hv_vcpu_get_sme_zt0_reg is unavailable at run time.
+func TryHVVCPUGetSMEZt0Reg(vcpu HVVCPU, value *[64]byte) (HVReturn, error) {
 	if _hVVCPUGetSMEZt0Reg == nil {
 		return *new(HVReturn), symbolCallError("hv_vcpu_get_sme_zt0_reg", "15.2", _hVVCPUGetSMEZt0RegErr)
 	}
@@ -1118,9 +1413,12 @@ func tryHVVCPUGetSMEZt0Reg(vcpu HVVCPU, value *[64]byte) (HVReturn, error) {
 
 // HVVCPUGetSMEZt0Reg returns the current value of the vCPU ZT0 register in streaming Scalable Vector Extension (SVE) mode.
 //
+// It panics if hv_vcpu_get_sme_zt0_reg is unavailable at run time;
+// use [TryHVVCPUGetSMEZt0Reg] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Hypervisor/hv_vcpu_get_sme_zt0_reg(_:_:)
 func HVVCPUGetSMEZt0Reg(vcpu HVVCPU, value *[64]byte) HVReturn {
-	result, callErr := tryHVVCPUGetSMEZt0Reg(vcpu, value)
+	result, callErr := TryHVVCPUGetSMEZt0Reg(vcpu, value)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1130,7 +1428,9 @@ func HVVCPUGetSMEZt0Reg(vcpu HVVCPU, value *[64]byte) HVReturn {
 var _hVVCPUGetSysReg func(vcpu HVVCPU, reg HVSysReg, value *uint64) HVReturn
 var _hVVCPUGetSysRegErr error
 
-func tryHVVCPUGetSysReg(vcpu HVVCPU, reg HVSysReg, value *uint64) (HVReturn, error) {
+// TryHVVCPUGetSysReg is like [HVVCPUGetSysReg] but returns an error
+// instead of panicking if hv_vcpu_get_sys_reg is unavailable at run time.
+func TryHVVCPUGetSysReg(vcpu HVVCPU, reg HVSysReg, value *uint64) (HVReturn, error) {
 	if _hVVCPUGetSysReg == nil {
 		return *new(HVReturn), symbolCallError("hv_vcpu_get_sys_reg", "11.0", _hVVCPUGetSysRegErr)
 	}
@@ -1139,9 +1439,12 @@ func tryHVVCPUGetSysReg(vcpu HVVCPU, reg HVSysReg, value *uint64) (HVReturn, err
 
 // HVVCPUGetSysReg gets the current value of a vCPU system register.
 //
+// It panics if hv_vcpu_get_sys_reg is unavailable at run time;
+// use [TryHVVCPUGetSysReg] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Hypervisor/hv_vcpu_get_sys_reg(_:_:_:)
 func HVVCPUGetSysReg(vcpu HVVCPU, reg HVSysReg, value *uint64) HVReturn {
-	result, callErr := tryHVVCPUGetSysReg(vcpu, reg, value)
+	result, callErr := TryHVVCPUGetSysReg(vcpu, reg, value)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1151,7 +1454,9 @@ func HVVCPUGetSysReg(vcpu HVVCPU, reg HVSysReg, value *uint64) HVReturn {
 var _hVVCPUGetTrapDebugExceptions func(vcpu HVVCPU, value *bool) HVReturn
 var _hVVCPUGetTrapDebugExceptionsErr error
 
-func tryHVVCPUGetTrapDebugExceptions(vcpu HVVCPU, value *bool) (HVReturn, error) {
+// TryHVVCPUGetTrapDebugExceptions is like [HVVCPUGetTrapDebugExceptions] but returns an error
+// instead of panicking if hv_vcpu_get_trap_debug_exceptions is unavailable at run time.
+func TryHVVCPUGetTrapDebugExceptions(vcpu HVVCPU, value *bool) (HVReturn, error) {
 	if _hVVCPUGetTrapDebugExceptions == nil {
 		return *new(HVReturn), symbolCallError("hv_vcpu_get_trap_debug_exceptions", "11.0", _hVVCPUGetTrapDebugExceptionsErr)
 	}
@@ -1160,9 +1465,12 @@ func tryHVVCPUGetTrapDebugExceptions(vcpu HVVCPU, value *bool) (HVReturn, error)
 
 // HVVCPUGetTrapDebugExceptions gets whether debug exceptions exit the guest.
 //
+// It panics if hv_vcpu_get_trap_debug_exceptions is unavailable at run time;
+// use [TryHVVCPUGetTrapDebugExceptions] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Hypervisor/hv_vcpu_get_trap_debug_exceptions(_:_:)
 func HVVCPUGetTrapDebugExceptions(vcpu HVVCPU, value *bool) HVReturn {
-	result, callErr := tryHVVCPUGetTrapDebugExceptions(vcpu, value)
+	result, callErr := TryHVVCPUGetTrapDebugExceptions(vcpu, value)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1172,7 +1480,9 @@ func HVVCPUGetTrapDebugExceptions(vcpu HVVCPU, value *bool) HVReturn {
 var _hVVCPUGetTrapDebugRegAccesses func(vcpu HVVCPU, value *bool) HVReturn
 var _hVVCPUGetTrapDebugRegAccessesErr error
 
-func tryHVVCPUGetTrapDebugRegAccesses(vcpu HVVCPU, value *bool) (HVReturn, error) {
+// TryHVVCPUGetTrapDebugRegAccesses is like [HVVCPUGetTrapDebugRegAccesses] but returns an error
+// instead of panicking if hv_vcpu_get_trap_debug_reg_accesses is unavailable at run time.
+func TryHVVCPUGetTrapDebugRegAccesses(vcpu HVVCPU, value *bool) (HVReturn, error) {
 	if _hVVCPUGetTrapDebugRegAccesses == nil {
 		return *new(HVReturn), symbolCallError("hv_vcpu_get_trap_debug_reg_accesses", "11.0", _hVVCPUGetTrapDebugRegAccessesErr)
 	}
@@ -1181,9 +1491,12 @@ func tryHVVCPUGetTrapDebugRegAccesses(vcpu HVVCPU, value *bool) (HVReturn, error
 
 // HVVCPUGetTrapDebugRegAccesses gets whether debug-register accesses exit the guest.
 //
+// It panics if hv_vcpu_get_trap_debug_reg_accesses is unavailable at run time;
+// use [TryHVVCPUGetTrapDebugRegAccesses] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Hypervisor/hv_vcpu_get_trap_debug_reg_accesses(_:_:)
 func HVVCPUGetTrapDebugRegAccesses(vcpu HVVCPU, value *bool) HVReturn {
-	result, callErr := tryHVVCPUGetTrapDebugRegAccesses(vcpu, value)
+	result, callErr := TryHVVCPUGetTrapDebugRegAccesses(vcpu, value)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1193,7 +1506,9 @@ func HVVCPUGetTrapDebugRegAccesses(vcpu HVVCPU, value *bool) HVReturn {
 var _hVVCPUGetVtimerMask func(vcpu HVVCPU, vtimer_is_masked *bool) HVReturn
 var _hVVCPUGetVtimerMaskErr error
 
-func tryHVVCPUGetVtimerMask(vcpu HVVCPU, vtimer_is_masked *bool) (HVReturn, error) {
+// TryHVVCPUGetVtimerMask is like [HVVCPUGetVtimerMask] but returns an error
+// instead of panicking if hv_vcpu_get_vtimer_mask is unavailable at run time.
+func TryHVVCPUGetVtimerMask(vcpu HVVCPU, vtimer_is_masked *bool) (HVReturn, error) {
 	if _hVVCPUGetVtimerMask == nil {
 		return *new(HVReturn), symbolCallError("hv_vcpu_get_vtimer_mask", "11.0", _hVVCPUGetVtimerMaskErr)
 	}
@@ -1202,9 +1517,12 @@ func tryHVVCPUGetVtimerMask(vcpu HVVCPU, vtimer_is_masked *bool) (HVReturn, erro
 
 // HVVCPUGetVtimerMask gets the virtual timer mask.
 //
+// It panics if hv_vcpu_get_vtimer_mask is unavailable at run time;
+// use [TryHVVCPUGetVtimerMask] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Hypervisor/hv_vcpu_get_vtimer_mask(_:_:)
 func HVVCPUGetVtimerMask(vcpu HVVCPU, vtimer_is_masked *bool) HVReturn {
-	result, callErr := tryHVVCPUGetVtimerMask(vcpu, vtimer_is_masked)
+	result, callErr := TryHVVCPUGetVtimerMask(vcpu, vtimer_is_masked)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1214,7 +1532,9 @@ func HVVCPUGetVtimerMask(vcpu HVVCPU, vtimer_is_masked *bool) HVReturn {
 var _hVVCPUGetVtimerOffset func(vcpu HVVCPU, vtimer_offset *uint64) HVReturn
 var _hVVCPUGetVtimerOffsetErr error
 
-func tryHVVCPUGetVtimerOffset(vcpu HVVCPU, vtimer_offset *uint64) (HVReturn, error) {
+// TryHVVCPUGetVtimerOffset is like [HVVCPUGetVtimerOffset] but returns an error
+// instead of panicking if hv_vcpu_get_vtimer_offset is unavailable at run time.
+func TryHVVCPUGetVtimerOffset(vcpu HVVCPU, vtimer_offset *uint64) (HVReturn, error) {
 	if _hVVCPUGetVtimerOffset == nil {
 		return *new(HVReturn), symbolCallError("hv_vcpu_get_vtimer_offset", "11.0", _hVVCPUGetVtimerOffsetErr)
 	}
@@ -1223,9 +1543,12 @@ func tryHVVCPUGetVtimerOffset(vcpu HVVCPU, vtimer_offset *uint64) (HVReturn, err
 
 // HVVCPUGetVtimerOffset returns the vTimer offset for the vCPU ID you specify.
 //
+// It panics if hv_vcpu_get_vtimer_offset is unavailable at run time;
+// use [TryHVVCPUGetVtimerOffset] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Hypervisor/hv_vcpu_get_vtimer_offset(_:_:)
 func HVVCPUGetVtimerOffset(vcpu HVVCPU, vtimer_offset *uint64) HVReturn {
-	result, callErr := tryHVVCPUGetVtimerOffset(vcpu, vtimer_offset)
+	result, callErr := TryHVVCPUGetVtimerOffset(vcpu, vtimer_offset)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1235,7 +1558,9 @@ func HVVCPUGetVtimerOffset(vcpu HVVCPU, vtimer_offset *uint64) HVReturn {
 var _hVVCPURun func(vcpu HVVCPU) HVReturn
 var _hVVCPURunErr error
 
-func tryHVVCPURun(vcpu HVVCPU) (HVReturn, error) {
+// TryHVVCPURun is like [HVVCPURun] but returns an error
+// instead of panicking if hv_vcpu_run is unavailable at run time.
+func TryHVVCPURun(vcpu HVVCPU) (HVReturn, error) {
 	if _hVVCPURun == nil {
 		return *new(HVReturn), symbolCallError("hv_vcpu_run", "11.0", _hVVCPURunErr)
 	}
@@ -1244,9 +1569,12 @@ func tryHVVCPURun(vcpu HVVCPU) (HVReturn, error) {
 
 // HVVCPURun starts the execution of a vCPU.
 //
+// It panics if hv_vcpu_run is unavailable at run time;
+// use [TryHVVCPURun] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Hypervisor/hv_vcpu_run(_:)
 func HVVCPURun(vcpu HVVCPU) HVReturn {
-	result, callErr := tryHVVCPURun(vcpu)
+	result, callErr := TryHVVCPURun(vcpu)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1256,7 +1584,9 @@ func HVVCPURun(vcpu HVVCPU) HVReturn {
 var _hVVCPUSetPendingInterrupt func(vcpu HVVCPU, type_ HVInterruptType, pending bool) HVReturn
 var _hVVCPUSetPendingInterruptErr error
 
-func tryHVVCPUSetPendingInterrupt(vcpu HVVCPU, type_ HVInterruptType, pending bool) (HVReturn, error) {
+// TryHVVCPUSetPendingInterrupt is like [HVVCPUSetPendingInterrupt] but returns an error
+// instead of panicking if hv_vcpu_set_pending_interrupt is unavailable at run time.
+func TryHVVCPUSetPendingInterrupt(vcpu HVVCPU, type_ HVInterruptType, pending bool) (HVReturn, error) {
 	if _hVVCPUSetPendingInterrupt == nil {
 		return *new(HVReturn), symbolCallError("hv_vcpu_set_pending_interrupt", "11.0", _hVVCPUSetPendingInterruptErr)
 	}
@@ -1265,9 +1595,12 @@ func tryHVVCPUSetPendingInterrupt(vcpu HVVCPU, type_ HVInterruptType, pending bo
 
 // HVVCPUSetPendingInterrupt sets pending interrupts for a vCPU.
 //
+// It panics if hv_vcpu_set_pending_interrupt is unavailable at run time;
+// use [TryHVVCPUSetPendingInterrupt] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Hypervisor/hv_vcpu_set_pending_interrupt(_:_:_:)
 func HVVCPUSetPendingInterrupt(vcpu HVVCPU, type_ HVInterruptType, pending bool) HVReturn {
-	result, callErr := tryHVVCPUSetPendingInterrupt(vcpu, type_, pending)
+	result, callErr := TryHVVCPUSetPendingInterrupt(vcpu, type_, pending)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1277,7 +1610,9 @@ func HVVCPUSetPendingInterrupt(vcpu HVVCPU, type_ HVInterruptType, pending bool)
 var _hVVCPUSetReg func(vcpu HVVCPU, reg HVReg, value uint64) HVReturn
 var _hVVCPUSetRegErr error
 
-func tryHVVCPUSetReg(vcpu HVVCPU, reg HVReg, value uint64) (HVReturn, error) {
+// TryHVVCPUSetReg is like [HVVCPUSetReg] but returns an error
+// instead of panicking if hv_vcpu_set_reg is unavailable at run time.
+func TryHVVCPUSetReg(vcpu HVVCPU, reg HVReg, value uint64) (HVReturn, error) {
 	if _hVVCPUSetReg == nil {
 		return *new(HVReturn), symbolCallError("hv_vcpu_set_reg", "11.0", _hVVCPUSetRegErr)
 	}
@@ -1286,9 +1621,12 @@ func tryHVVCPUSetReg(vcpu HVVCPU, reg HVReg, value uint64) (HVReturn, error) {
 
 // HVVCPUSetReg sets the value of a vCPU register.
 //
+// It panics if hv_vcpu_set_reg is unavailable at run time;
+// use [TryHVVCPUSetReg] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Hypervisor/hv_vcpu_set_reg(_:_:_:)
 func HVVCPUSetReg(vcpu HVVCPU, reg HVReg, value uint64) HVReturn {
-	result, callErr := tryHVVCPUSetReg(vcpu, reg, value)
+	result, callErr := TryHVVCPUSetReg(vcpu, reg, value)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1298,7 +1636,9 @@ func HVVCPUSetReg(vcpu HVVCPU, reg HVReg, value uint64) HVReturn {
 var _hVVCPUSetSIMDFPReg func(vcpu HVVCPU, reg HVSIMDFPReg, value *[16]byte) HVReturn
 var _hVVCPUSetSIMDFPRegErr error
 
-func tryHVVCPUSetSIMDFPReg(vcpu HVVCPU, reg HVSIMDFPReg, value [16]byte) (HVReturn, error) {
+// TryHVVCPUSetSIMDFPReg is like [HVVCPUSetSIMDFPReg] but returns an error
+// instead of panicking if hv_vcpu_set_simd_fp_reg is unavailable at run time.
+func TryHVVCPUSetSIMDFPReg(vcpu HVVCPU, reg HVSIMDFPReg, value [16]byte) (HVReturn, error) {
 	if _hVVCPUSetSIMDFPReg == nil {
 		return *new(HVReturn), symbolCallError("hv_vcpu_set_simd_fp_reg", "11.0", _hVVCPUSetSIMDFPRegErr)
 	}
@@ -1307,9 +1647,12 @@ func tryHVVCPUSetSIMDFPReg(vcpu HVVCPU, reg HVSIMDFPReg, value [16]byte) (HVRetu
 
 // HVVCPUSetSIMDFPReg sets the value of a vCPU SIMD&FP register.
 //
+// It panics if hv_vcpu_set_simd_fp_reg is unavailable at run time;
+// use [TryHVVCPUSetSIMDFPReg] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Hypervisor/hv_vcpu_set_simd_fp_reg(_:_:_:)
 func HVVCPUSetSIMDFPReg(vcpu HVVCPU, reg HVSIMDFPReg, value [16]byte) HVReturn {
-	result, callErr := tryHVVCPUSetSIMDFPReg(vcpu, reg, value)
+	result, callErr := TryHVVCPUSetSIMDFPReg(vcpu, reg, value)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1319,7 +1662,9 @@ func HVVCPUSetSIMDFPReg(vcpu HVVCPU, reg HVSIMDFPReg, value [16]byte) HVReturn {
 var _hVVCPUSetSMEPReg func(vcpu HVVCPU, reg HVSMEPReg, value *byte, length uintptr) HVReturn
 var _hVVCPUSetSMEPRegErr error
 
-func tryHVVCPUSetSMEPReg(vcpu HVVCPU, reg HVSMEPReg, value []byte, length uintptr) (HVReturn, error) {
+// TryHVVCPUSetSMEPReg is like [HVVCPUSetSMEPReg] but returns an error
+// instead of panicking if hv_vcpu_set_sme_p_reg is unavailable at run time.
+func TryHVVCPUSetSMEPReg(vcpu HVVCPU, reg HVSMEPReg, value []byte, length uintptr) (HVReturn, error) {
 	if _hVVCPUSetSMEPReg == nil {
 		return *new(HVReturn), symbolCallError("hv_vcpu_set_sme_p_reg", "15.2", _hVVCPUSetSMEPRegErr)
 	}
@@ -1328,9 +1673,12 @@ func tryHVVCPUSetSMEPReg(vcpu HVVCPU, reg HVSMEPReg, value []byte, length uintpt
 
 // HVVCPUSetSMEPReg sets the value of a vCPU P predicate register in streaming Scalable Vector Extension (SVE) mode.
 //
+// It panics if hv_vcpu_set_sme_p_reg is unavailable at run time;
+// use [TryHVVCPUSetSMEPReg] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Hypervisor/hv_vcpu_set_sme_p_reg(_:_:_:_:)
 func HVVCPUSetSMEPReg(vcpu HVVCPU, reg HVSMEPReg, value []byte, length uintptr) HVReturn {
-	result, callErr := tryHVVCPUSetSMEPReg(vcpu, reg, value, length)
+	result, callErr := TryHVVCPUSetSMEPReg(vcpu, reg, value, length)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1340,7 +1688,9 @@ func HVVCPUSetSMEPReg(vcpu HVVCPU, reg HVSMEPReg, value []byte, length uintptr) 
 var _hVVCPUSetSMEState func(vcpu HVVCPU, sme_state *HVVCPUSMEState) HVReturn
 var _hVVCPUSetSMEStateErr error
 
-func tryHVVCPUSetSMEState(vcpu HVVCPU, sme_state *HVVCPUSMEState) (HVReturn, error) {
+// TryHVVCPUSetSMEState is like [HVVCPUSetSMEState] but returns an error
+// instead of panicking if hv_vcpu_set_sme_state is unavailable at run time.
+func TryHVVCPUSetSMEState(vcpu HVVCPU, sme_state *HVVCPUSMEState) (HVReturn, error) {
 	if _hVVCPUSetSMEState == nil {
 		return *new(HVReturn), symbolCallError("hv_vcpu_set_sme_state", "15.2", _hVVCPUSetSMEStateErr)
 	}
@@ -1349,9 +1699,12 @@ func tryHVVCPUSetSMEState(vcpu HVVCPU, sme_state *HVVCPUSMEState) (HVReturn, err
 
 // HVVCPUSetSMEState sets the SME state consisting of the streaming Scalable Vector Extension (SVE) mode and ZA storage enable.
 //
+// It panics if hv_vcpu_set_sme_state is unavailable at run time;
+// use [TryHVVCPUSetSMEState] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Hypervisor/hv_vcpu_set_sme_state(_:_:)
 func HVVCPUSetSMEState(vcpu HVVCPU, sme_state *HVVCPUSMEState) HVReturn {
-	result, callErr := tryHVVCPUSetSMEState(vcpu, sme_state)
+	result, callErr := TryHVVCPUSetSMEState(vcpu, sme_state)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1361,7 +1714,9 @@ func HVVCPUSetSMEState(vcpu HVVCPU, sme_state *HVVCPUSMEState) HVReturn {
 var _hVVCPUSetSMEZReg func(vcpu HVVCPU, reg HVSMEZReg, value *byte, length uintptr) HVReturn
 var _hVVCPUSetSMEZRegErr error
 
-func tryHVVCPUSetSMEZReg(vcpu HVVCPU, reg HVSMEZReg, value []byte, length uintptr) (HVReturn, error) {
+// TryHVVCPUSetSMEZReg is like [HVVCPUSetSMEZReg] but returns an error
+// instead of panicking if hv_vcpu_set_sme_z_reg is unavailable at run time.
+func TryHVVCPUSetSMEZReg(vcpu HVVCPU, reg HVSMEZReg, value []byte, length uintptr) (HVReturn, error) {
 	if _hVVCPUSetSMEZReg == nil {
 		return *new(HVReturn), symbolCallError("hv_vcpu_set_sme_z_reg", "15.2", _hVVCPUSetSMEZRegErr)
 	}
@@ -1370,9 +1725,12 @@ func tryHVVCPUSetSMEZReg(vcpu HVVCPU, reg HVSMEZReg, value []byte, length uintpt
 
 // HVVCPUSetSMEZReg sets the value of a vCPU Z vector register in streaming Scalable Vector Extension (SVE) mode.
 //
+// It panics if hv_vcpu_set_sme_z_reg is unavailable at run time;
+// use [TryHVVCPUSetSMEZReg] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Hypervisor/hv_vcpu_set_sme_z_reg(_:_:_:_:)
 func HVVCPUSetSMEZReg(vcpu HVVCPU, reg HVSMEZReg, value []byte, length uintptr) HVReturn {
-	result, callErr := tryHVVCPUSetSMEZReg(vcpu, reg, value, length)
+	result, callErr := TryHVVCPUSetSMEZReg(vcpu, reg, value, length)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1382,7 +1740,9 @@ func HVVCPUSetSMEZReg(vcpu HVVCPU, reg HVSMEZReg, value []byte, length uintptr) 
 var _hVVCPUSetSMEZaReg func(vcpu HVVCPU, value *byte, length uintptr) HVReturn
 var _hVVCPUSetSMEZaRegErr error
 
-func tryHVVCPUSetSMEZaReg(vcpu HVVCPU, value []byte, length uintptr) (HVReturn, error) {
+// TryHVVCPUSetSMEZaReg is like [HVVCPUSetSMEZaReg] but returns an error
+// instead of panicking if hv_vcpu_set_sme_za_reg is unavailable at run time.
+func TryHVVCPUSetSMEZaReg(vcpu HVVCPU, value []byte, length uintptr) (HVReturn, error) {
 	if _hVVCPUSetSMEZaReg == nil {
 		return *new(HVReturn), symbolCallError("hv_vcpu_set_sme_za_reg", "15.2", _hVVCPUSetSMEZaRegErr)
 	}
@@ -1391,9 +1751,12 @@ func tryHVVCPUSetSMEZaReg(vcpu HVVCPU, value []byte, length uintptr) (HVReturn, 
 
 // HVVCPUSetSMEZaReg sets the value of the vCPU ZA matrix register in streaming Scalable Vector Extension (SVE) mode.
 //
+// It panics if hv_vcpu_set_sme_za_reg is unavailable at run time;
+// use [TryHVVCPUSetSMEZaReg] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Hypervisor/hv_vcpu_set_sme_za_reg(_:_:_:)
 func HVVCPUSetSMEZaReg(vcpu HVVCPU, value []byte, length uintptr) HVReturn {
-	result, callErr := tryHVVCPUSetSMEZaReg(vcpu, value, length)
+	result, callErr := TryHVVCPUSetSMEZaReg(vcpu, value, length)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1403,7 +1766,9 @@ func HVVCPUSetSMEZaReg(vcpu HVVCPU, value []byte, length uintptr) HVReturn {
 var _hVVCPUSetSMEZt0Reg func(vcpu HVVCPU, value *[64]byte) HVReturn
 var _hVVCPUSetSMEZt0RegErr error
 
-func tryHVVCPUSetSMEZt0Reg(vcpu HVVCPU, value *[64]byte) (HVReturn, error) {
+// TryHVVCPUSetSMEZt0Reg is like [HVVCPUSetSMEZt0Reg] but returns an error
+// instead of panicking if hv_vcpu_set_sme_zt0_reg is unavailable at run time.
+func TryHVVCPUSetSMEZt0Reg(vcpu HVVCPU, value *[64]byte) (HVReturn, error) {
 	if _hVVCPUSetSMEZt0Reg == nil {
 		return *new(HVReturn), symbolCallError("hv_vcpu_set_sme_zt0_reg", "15.2", _hVVCPUSetSMEZt0RegErr)
 	}
@@ -1412,9 +1777,12 @@ func tryHVVCPUSetSMEZt0Reg(vcpu HVVCPU, value *[64]byte) (HVReturn, error) {
 
 // HVVCPUSetSMEZt0Reg sets the value of the vCPU ZT0 register in streaming Scalable Vector Extension (SVE) mode.
 //
+// It panics if hv_vcpu_set_sme_zt0_reg is unavailable at run time;
+// use [TryHVVCPUSetSMEZt0Reg] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Hypervisor/hv_vcpu_set_sme_zt0_reg(_:_:)
 func HVVCPUSetSMEZt0Reg(vcpu HVVCPU, value *[64]byte) HVReturn {
-	result, callErr := tryHVVCPUSetSMEZt0Reg(vcpu, value)
+	result, callErr := TryHVVCPUSetSMEZt0Reg(vcpu, value)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1424,7 +1792,9 @@ func HVVCPUSetSMEZt0Reg(vcpu HVVCPU, value *[64]byte) HVReturn {
 var _hVVCPUSetSysReg func(vcpu HVVCPU, reg HVSysReg, value uint64) HVReturn
 var _hVVCPUSetSysRegErr error
 
-func tryHVVCPUSetSysReg(vcpu HVVCPU, reg HVSysReg, value uint64) (HVReturn, error) {
+// TryHVVCPUSetSysReg is like [HVVCPUSetSysReg] but returns an error
+// instead of panicking if hv_vcpu_set_sys_reg is unavailable at run time.
+func TryHVVCPUSetSysReg(vcpu HVVCPU, reg HVSysReg, value uint64) (HVReturn, error) {
 	if _hVVCPUSetSysReg == nil {
 		return *new(HVReturn), symbolCallError("hv_vcpu_set_sys_reg", "11.0", _hVVCPUSetSysRegErr)
 	}
@@ -1433,9 +1803,12 @@ func tryHVVCPUSetSysReg(vcpu HVVCPU, reg HVSysReg, value uint64) (HVReturn, erro
 
 // HVVCPUSetSysReg sets the value of a vCPU system register.
 //
+// It panics if hv_vcpu_set_sys_reg is unavailable at run time;
+// use [TryHVVCPUSetSysReg] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Hypervisor/hv_vcpu_set_sys_reg(_:_:_:)
 func HVVCPUSetSysReg(vcpu HVVCPU, reg HVSysReg, value uint64) HVReturn {
-	result, callErr := tryHVVCPUSetSysReg(vcpu, reg, value)
+	result, callErr := TryHVVCPUSetSysReg(vcpu, reg, value)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1445,7 +1818,9 @@ func HVVCPUSetSysReg(vcpu HVVCPU, reg HVSysReg, value uint64) HVReturn {
 var _hVVCPUSetTrapDebugExceptions func(vcpu HVVCPU, value bool) HVReturn
 var _hVVCPUSetTrapDebugExceptionsErr error
 
-func tryHVVCPUSetTrapDebugExceptions(vcpu HVVCPU, value bool) (HVReturn, error) {
+// TryHVVCPUSetTrapDebugExceptions is like [HVVCPUSetTrapDebugExceptions] but returns an error
+// instead of panicking if hv_vcpu_set_trap_debug_exceptions is unavailable at run time.
+func TryHVVCPUSetTrapDebugExceptions(vcpu HVVCPU, value bool) (HVReturn, error) {
 	if _hVVCPUSetTrapDebugExceptions == nil {
 		return *new(HVReturn), symbolCallError("hv_vcpu_set_trap_debug_exceptions", "11.0", _hVVCPUSetTrapDebugExceptionsErr)
 	}
@@ -1454,9 +1829,12 @@ func tryHVVCPUSetTrapDebugExceptions(vcpu HVVCPU, value bool) (HVReturn, error) 
 
 // HVVCPUSetTrapDebugExceptions sets whether debug exceptions exit the guest.
 //
+// It panics if hv_vcpu_set_trap_debug_exceptions is unavailable at run time;
+// use [TryHVVCPUSetTrapDebugExceptions] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Hypervisor/hv_vcpu_set_trap_debug_exceptions(_:_:)
 func HVVCPUSetTrapDebugExceptions(vcpu HVVCPU, value bool) HVReturn {
-	result, callErr := tryHVVCPUSetTrapDebugExceptions(vcpu, value)
+	result, callErr := TryHVVCPUSetTrapDebugExceptions(vcpu, value)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1466,7 +1844,9 @@ func HVVCPUSetTrapDebugExceptions(vcpu HVVCPU, value bool) HVReturn {
 var _hVVCPUSetTrapDebugRegAccesses func(vcpu HVVCPU, value bool) HVReturn
 var _hVVCPUSetTrapDebugRegAccessesErr error
 
-func tryHVVCPUSetTrapDebugRegAccesses(vcpu HVVCPU, value bool) (HVReturn, error) {
+// TryHVVCPUSetTrapDebugRegAccesses is like [HVVCPUSetTrapDebugRegAccesses] but returns an error
+// instead of panicking if hv_vcpu_set_trap_debug_reg_accesses is unavailable at run time.
+func TryHVVCPUSetTrapDebugRegAccesses(vcpu HVVCPU, value bool) (HVReturn, error) {
 	if _hVVCPUSetTrapDebugRegAccesses == nil {
 		return *new(HVReturn), symbolCallError("hv_vcpu_set_trap_debug_reg_accesses", "11.0", _hVVCPUSetTrapDebugRegAccessesErr)
 	}
@@ -1475,9 +1855,12 @@ func tryHVVCPUSetTrapDebugRegAccesses(vcpu HVVCPU, value bool) (HVReturn, error)
 
 // HVVCPUSetTrapDebugRegAccesses sets whether debug-register accesses exit the guest.
 //
+// It panics if hv_vcpu_set_trap_debug_reg_accesses is unavailable at run time;
+// use [TryHVVCPUSetTrapDebugRegAccesses] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Hypervisor/hv_vcpu_set_trap_debug_reg_accesses(_:_:)
 func HVVCPUSetTrapDebugRegAccesses(vcpu HVVCPU, value bool) HVReturn {
-	result, callErr := tryHVVCPUSetTrapDebugRegAccesses(vcpu, value)
+	result, callErr := TryHVVCPUSetTrapDebugRegAccesses(vcpu, value)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1487,7 +1870,9 @@ func HVVCPUSetTrapDebugRegAccesses(vcpu HVVCPU, value bool) HVReturn {
 var _hVVCPUSetVtimerMask func(vcpu HVVCPU, vtimer_is_masked bool) HVReturn
 var _hVVCPUSetVtimerMaskErr error
 
-func tryHVVCPUSetVtimerMask(vcpu HVVCPU, vtimer_is_masked bool) (HVReturn, error) {
+// TryHVVCPUSetVtimerMask is like [HVVCPUSetVtimerMask] but returns an error
+// instead of panicking if hv_vcpu_set_vtimer_mask is unavailable at run time.
+func TryHVVCPUSetVtimerMask(vcpu HVVCPU, vtimer_is_masked bool) (HVReturn, error) {
 	if _hVVCPUSetVtimerMask == nil {
 		return *new(HVReturn), symbolCallError("hv_vcpu_set_vtimer_mask", "11.0", _hVVCPUSetVtimerMaskErr)
 	}
@@ -1496,9 +1881,12 @@ func tryHVVCPUSetVtimerMask(vcpu HVVCPU, vtimer_is_masked bool) (HVReturn, error
 
 // HVVCPUSetVtimerMask sets or clears the virtual timer mask.
 //
+// It panics if hv_vcpu_set_vtimer_mask is unavailable at run time;
+// use [TryHVVCPUSetVtimerMask] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Hypervisor/hv_vcpu_set_vtimer_mask(_:_:)
 func HVVCPUSetVtimerMask(vcpu HVVCPU, vtimer_is_masked bool) HVReturn {
-	result, callErr := tryHVVCPUSetVtimerMask(vcpu, vtimer_is_masked)
+	result, callErr := TryHVVCPUSetVtimerMask(vcpu, vtimer_is_masked)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1508,7 +1896,9 @@ func HVVCPUSetVtimerMask(vcpu HVVCPU, vtimer_is_masked bool) HVReturn {
 var _hVVCPUSetVtimerOffset func(vcpu HVVCPU, vtimer_offset uint64) HVReturn
 var _hVVCPUSetVtimerOffsetErr error
 
-func tryHVVCPUSetVtimerOffset(vcpu HVVCPU, vtimer_offset uint64) (HVReturn, error) {
+// TryHVVCPUSetVtimerOffset is like [HVVCPUSetVtimerOffset] but returns an error
+// instead of panicking if hv_vcpu_set_vtimer_offset is unavailable at run time.
+func TryHVVCPUSetVtimerOffset(vcpu HVVCPU, vtimer_offset uint64) (HVReturn, error) {
 	if _hVVCPUSetVtimerOffset == nil {
 		return *new(HVReturn), symbolCallError("hv_vcpu_set_vtimer_offset", "11.0", _hVVCPUSetVtimerOffsetErr)
 	}
@@ -1517,9 +1907,12 @@ func tryHVVCPUSetVtimerOffset(vcpu HVVCPU, vtimer_offset uint64) (HVReturn, erro
 
 // HVVCPUSetVtimerOffset sets the vTimer offset to a value that you provide.
 //
+// It panics if hv_vcpu_set_vtimer_offset is unavailable at run time;
+// use [TryHVVCPUSetVtimerOffset] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Hypervisor/hv_vcpu_set_vtimer_offset(_:_:)
 func HVVCPUSetVtimerOffset(vcpu HVVCPU, vtimer_offset uint64) HVReturn {
-	result, callErr := tryHVVCPUSetVtimerOffset(vcpu, vtimer_offset)
+	result, callErr := TryHVVCPUSetVtimerOffset(vcpu, vtimer_offset)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1529,7 +1922,9 @@ func HVVCPUSetVtimerOffset(vcpu HVVCPU, vtimer_offset uint64) HVReturn {
 var _hVVcpusExit func(vcpus *HVVCPU, vcpu_count uint32) HVReturn
 var _hVVcpusExitErr error
 
-func tryHVVcpusExit(vcpus *HVVCPU, vcpu_count uint32) (HVReturn, error) {
+// TryHVVcpusExit is like [HVVcpusExit] but returns an error
+// instead of panicking if hv_vcpus_exit is unavailable at run time.
+func TryHVVcpusExit(vcpus *HVVCPU, vcpu_count uint32) (HVReturn, error) {
 	if _hVVcpusExit == nil {
 		return *new(HVReturn), symbolCallError("hv_vcpus_exit", "11.0", _hVVcpusExitErr)
 	}
@@ -1538,9 +1933,12 @@ func tryHVVcpusExit(vcpus *HVVCPU, vcpu_count uint32) (HVReturn, error) {
 
 // HVVcpusExit forces an immediate exit of a set of vCPUs of the VM.
 //
+// It panics if hv_vcpus_exit is unavailable at run time;
+// use [TryHVVcpusExit] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Hypervisor/hv_vcpus_exit(_:_:)
 func HVVcpusExit(vcpus *HVVCPU, vcpu_count uint32) HVReturn {
-	result, callErr := tryHVVcpusExit(vcpus, vcpu_count)
+	result, callErr := TryHVVcpusExit(vcpus, vcpu_count)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1550,7 +1948,9 @@ func HVVcpusExit(vcpus *HVVCPU, vcpu_count uint32) HVReturn {
 var _hVVmAllocate func(uvap unsafe.Pointer, size uintptr, flags HVAllocateFlags) HVReturn
 var _hVVmAllocateErr error
 
-func tryHVVmAllocate(uvap unsafe.Pointer, size uintptr, flags HVAllocateFlags) (HVReturn, error) {
+// TryHVVmAllocate is like [HVVmAllocate] but returns an error
+// instead of panicking if hv_vm_allocate is unavailable at run time.
+func TryHVVmAllocate(uvap unsafe.Pointer, size uintptr, flags HVAllocateFlags) (HVReturn, error) {
 	if _hVVmAllocate == nil {
 		return *new(HVReturn), symbolCallError("hv_vm_allocate", "12.1", _hVVmAllocateErr)
 	}
@@ -1559,9 +1959,12 @@ func tryHVVmAllocate(uvap unsafe.Pointer, size uintptr, flags HVAllocateFlags) (
 
 // HVVmAllocate.
 //
+// It panics if hv_vm_allocate is unavailable at run time;
+// use [TryHVVmAllocate] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Hypervisor/hv_vm_allocate(_:_:_:)
 func HVVmAllocate(uvap unsafe.Pointer, size uintptr, flags HVAllocateFlags) HVReturn {
-	result, callErr := tryHVVmAllocate(uvap, size, flags)
+	result, callErr := TryHVVmAllocate(uvap, size, flags)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1571,7 +1974,9 @@ func HVVmAllocate(uvap unsafe.Pointer, size uintptr, flags HVAllocateFlags) HVRe
 var _hVVmConfigCreate func() unsafe.Pointer
 var _hVVmConfigCreateErr error
 
-func tryHVVmConfigCreate() (unsafe.Pointer, error) {
+// TryHVVmConfigCreate is like [HVVmConfigCreate] but returns an error
+// instead of panicking if hv_vm_config_create is unavailable at run time.
+func TryHVVmConfigCreate() (unsafe.Pointer, error) {
 	if _hVVmConfigCreate == nil {
 		return nil, symbolCallError("hv_vm_config_create", "13.0", _hVVmConfigCreateErr)
 	}
@@ -1580,9 +1985,12 @@ func tryHVVmConfigCreate() (unsafe.Pointer, error) {
 
 // HVVmConfigCreate creates a virtual machine configuration object.
 //
+// It panics if hv_vm_config_create is unavailable at run time;
+// use [TryHVVmConfigCreate] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Hypervisor/hv_vm_config_create()
 func HVVmConfigCreate() unsafe.Pointer {
-	result, callErr := tryHVVmConfigCreate()
+	result, callErr := TryHVVmConfigCreate()
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1592,7 +2000,9 @@ func HVVmConfigCreate() unsafe.Pointer {
 var _hVVmConfigGetDefaultIPAGranule func(granule *HVIPAGranule) HVReturn
 var _hVVmConfigGetDefaultIPAGranuleErr error
 
-func tryHVVmConfigGetDefaultIPAGranule(granule *HVIPAGranule) (HVReturn, error) {
+// TryHVVmConfigGetDefaultIPAGranule is like [HVVmConfigGetDefaultIPAGranule] but returns an error
+// instead of panicking if hv_vm_config_get_default_ipa_granule is unavailable at run time.
+func TryHVVmConfigGetDefaultIPAGranule(granule *HVIPAGranule) (HVReturn, error) {
 	if _hVVmConfigGetDefaultIPAGranule == nil {
 		return *new(HVReturn), symbolCallError("hv_vm_config_get_default_ipa_granule", "26.0", _hVVmConfigGetDefaultIPAGranuleErr)
 	}
@@ -1601,9 +2011,12 @@ func tryHVVmConfigGetDefaultIPAGranule(granule *HVIPAGranule) (HVReturn, error) 
 
 // HVVmConfigGetDefaultIPAGranule.
 //
+// It panics if hv_vm_config_get_default_ipa_granule is unavailable at run time;
+// use [TryHVVmConfigGetDefaultIPAGranule] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Hypervisor/hv_vm_config_get_default_ipa_granule(_:)
 func HVVmConfigGetDefaultIPAGranule(granule *HVIPAGranule) HVReturn {
-	result, callErr := tryHVVmConfigGetDefaultIPAGranule(granule)
+	result, callErr := TryHVVmConfigGetDefaultIPAGranule(granule)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1613,7 +2026,9 @@ func HVVmConfigGetDefaultIPAGranule(granule *HVIPAGranule) HVReturn {
 var _hVVmConfigGetDefaultIPASize func(ipa_bit_length *uint32) HVReturn
 var _hVVmConfigGetDefaultIPASizeErr error
 
-func tryHVVmConfigGetDefaultIPASize(ipa_bit_length *uint32) (HVReturn, error) {
+// TryHVVmConfigGetDefaultIPASize is like [HVVmConfigGetDefaultIPASize] but returns an error
+// instead of panicking if hv_vm_config_get_default_ipa_size is unavailable at run time.
+func TryHVVmConfigGetDefaultIPASize(ipa_bit_length *uint32) (HVReturn, error) {
 	if _hVVmConfigGetDefaultIPASize == nil {
 		return *new(HVReturn), symbolCallError("hv_vm_config_get_default_ipa_size", "13.0", _hVVmConfigGetDefaultIPASizeErr)
 	}
@@ -1622,9 +2037,12 @@ func tryHVVmConfigGetDefaultIPASize(ipa_bit_length *uint32) (HVReturn, error) {
 
 // HVVmConfigGetDefaultIPASize.
 //
+// It panics if hv_vm_config_get_default_ipa_size is unavailable at run time;
+// use [TryHVVmConfigGetDefaultIPASize] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Hypervisor/hv_vm_config_get_default_ipa_size(_:)
 func HVVmConfigGetDefaultIPASize(ipa_bit_length *uint32) HVReturn {
-	result, callErr := tryHVVmConfigGetDefaultIPASize(ipa_bit_length)
+	result, callErr := TryHVVmConfigGetDefaultIPASize(ipa_bit_length)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1634,7 +2052,9 @@ func HVVmConfigGetDefaultIPASize(ipa_bit_length *uint32) HVReturn {
 var _hVVmConfigGetEl2Enabled func(config unsafe.Pointer, el2_enabled *bool) HVReturn
 var _hVVmConfigGetEl2EnabledErr error
 
-func tryHVVmConfigGetEl2Enabled(config unsafe.Pointer, el2_enabled *bool) (HVReturn, error) {
+// TryHVVmConfigGetEl2Enabled is like [HVVmConfigGetEl2Enabled] but returns an error
+// instead of panicking if hv_vm_config_get_el2_enabled is unavailable at run time.
+func TryHVVmConfigGetEl2Enabled(config unsafe.Pointer, el2_enabled *bool) (HVReturn, error) {
 	if _hVVmConfigGetEl2Enabled == nil {
 		return *new(HVReturn), symbolCallError("hv_vm_config_get_el2_enabled", "15.0", _hVVmConfigGetEl2EnabledErr)
 	}
@@ -1643,9 +2063,12 @@ func tryHVVmConfigGetEl2Enabled(config unsafe.Pointer, el2_enabled *bool) (HVRet
 
 // HVVmConfigGetEl2Enabled return a status value that indicates whether the VM configuration enables support for Exception Level 2 (EL2).
 //
+// It panics if hv_vm_config_get_el2_enabled is unavailable at run time;
+// use [TryHVVmConfigGetEl2Enabled] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Hypervisor/hv_vm_config_get_el2_enabled(_:_:)
 func HVVmConfigGetEl2Enabled(config unsafe.Pointer, el2_enabled *bool) HVReturn {
-	result, callErr := tryHVVmConfigGetEl2Enabled(config, el2_enabled)
+	result, callErr := TryHVVmConfigGetEl2Enabled(config, el2_enabled)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1655,7 +2078,9 @@ func HVVmConfigGetEl2Enabled(config unsafe.Pointer, el2_enabled *bool) HVReturn 
 var _hVVmConfigGetEl2Supported func(el2_supported *bool) HVReturn
 var _hVVmConfigGetEl2SupportedErr error
 
-func tryHVVmConfigGetEl2Supported(el2_supported *bool) (HVReturn, error) {
+// TryHVVmConfigGetEl2Supported is like [HVVmConfigGetEl2Supported] but returns an error
+// instead of panicking if hv_vm_config_get_el2_supported is unavailable at run time.
+func TryHVVmConfigGetEl2Supported(el2_supported *bool) (HVReturn, error) {
 	if _hVVmConfigGetEl2Supported == nil {
 		return *new(HVReturn), symbolCallError("hv_vm_config_get_el2_supported", "15.0", _hVVmConfigGetEl2SupportedErr)
 	}
@@ -1664,9 +2089,12 @@ func tryHVVmConfigGetEl2Supported(el2_supported *bool) (HVReturn, error) {
 
 // HVVmConfigGetEl2Supported returns a status value that indicates whether the current platform supports Exception Level 2 (EL2).
 //
+// It panics if hv_vm_config_get_el2_supported is unavailable at run time;
+// use [TryHVVmConfigGetEl2Supported] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Hypervisor/hv_vm_config_get_el2_supported(_:)
 func HVVmConfigGetEl2Supported(el2_supported *bool) HVReturn {
-	result, callErr := tryHVVmConfigGetEl2Supported(el2_supported)
+	result, callErr := TryHVVmConfigGetEl2Supported(el2_supported)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1676,7 +2104,9 @@ func HVVmConfigGetEl2Supported(el2_supported *bool) HVReturn {
 var _hVVmConfigGetIPAGranule func(config unsafe.Pointer, granule *HVIPAGranule) HVReturn
 var _hVVmConfigGetIPAGranuleErr error
 
-func tryHVVmConfigGetIPAGranule(config unsafe.Pointer, granule *HVIPAGranule) (HVReturn, error) {
+// TryHVVmConfigGetIPAGranule is like [HVVmConfigGetIPAGranule] but returns an error
+// instead of panicking if hv_vm_config_get_ipa_granule is unavailable at run time.
+func TryHVVmConfigGetIPAGranule(config unsafe.Pointer, granule *HVIPAGranule) (HVReturn, error) {
 	if _hVVmConfigGetIPAGranule == nil {
 		return *new(HVReturn), symbolCallError("hv_vm_config_get_ipa_granule", "26.0", _hVVmConfigGetIPAGranuleErr)
 	}
@@ -1685,9 +2115,12 @@ func tryHVVmConfigGetIPAGranule(config unsafe.Pointer, granule *HVIPAGranule) (H
 
 // HVVmConfigGetIPAGranule.
 //
+// It panics if hv_vm_config_get_ipa_granule is unavailable at run time;
+// use [TryHVVmConfigGetIPAGranule] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Hypervisor/hv_vm_config_get_ipa_granule(_:_:)
 func HVVmConfigGetIPAGranule(config unsafe.Pointer, granule *HVIPAGranule) HVReturn {
-	result, callErr := tryHVVmConfigGetIPAGranule(config, granule)
+	result, callErr := TryHVVmConfigGetIPAGranule(config, granule)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1697,7 +2130,9 @@ func HVVmConfigGetIPAGranule(config unsafe.Pointer, granule *HVIPAGranule) HVRet
 var _hVVmConfigGetIPASize func(config unsafe.Pointer, ipa_bit_length *uint32) HVReturn
 var _hVVmConfigGetIPASizeErr error
 
-func tryHVVmConfigGetIPASize(config unsafe.Pointer, ipa_bit_length *uint32) (HVReturn, error) {
+// TryHVVmConfigGetIPASize is like [HVVmConfigGetIPASize] but returns an error
+// instead of panicking if hv_vm_config_get_ipa_size is unavailable at run time.
+func TryHVVmConfigGetIPASize(config unsafe.Pointer, ipa_bit_length *uint32) (HVReturn, error) {
 	if _hVVmConfigGetIPASize == nil {
 		return *new(HVReturn), symbolCallError("hv_vm_config_get_ipa_size", "13.0", _hVVmConfigGetIPASizeErr)
 	}
@@ -1706,9 +2141,12 @@ func tryHVVmConfigGetIPASize(config unsafe.Pointer, ipa_bit_length *uint32) (HVR
 
 // HVVmConfigGetIPASize.
 //
+// It panics if hv_vm_config_get_ipa_size is unavailable at run time;
+// use [TryHVVmConfigGetIPASize] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Hypervisor/hv_vm_config_get_ipa_size(_:_:)
 func HVVmConfigGetIPASize(config unsafe.Pointer, ipa_bit_length *uint32) HVReturn {
-	result, callErr := tryHVVmConfigGetIPASize(config, ipa_bit_length)
+	result, callErr := TryHVVmConfigGetIPASize(config, ipa_bit_length)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1718,7 +2156,9 @@ func HVVmConfigGetIPASize(config unsafe.Pointer, ipa_bit_length *uint32) HVRetur
 var _hVVmConfigGetMaxIPASize func(ipa_bit_length *uint32) HVReturn
 var _hVVmConfigGetMaxIPASizeErr error
 
-func tryHVVmConfigGetMaxIPASize(ipa_bit_length *uint32) (HVReturn, error) {
+// TryHVVmConfigGetMaxIPASize is like [HVVmConfigGetMaxIPASize] but returns an error
+// instead of panicking if hv_vm_config_get_max_ipa_size is unavailable at run time.
+func TryHVVmConfigGetMaxIPASize(ipa_bit_length *uint32) (HVReturn, error) {
 	if _hVVmConfigGetMaxIPASize == nil {
 		return *new(HVReturn), symbolCallError("hv_vm_config_get_max_ipa_size", "13.0", _hVVmConfigGetMaxIPASizeErr)
 	}
@@ -1727,9 +2167,12 @@ func tryHVVmConfigGetMaxIPASize(ipa_bit_length *uint32) (HVReturn, error) {
 
 // HVVmConfigGetMaxIPASize.
 //
+// It panics if hv_vm_config_get_max_ipa_size is unavailable at run time;
+// use [TryHVVmConfigGetMaxIPASize] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Hypervisor/hv_vm_config_get_max_ipa_size(_:)
 func HVVmConfigGetMaxIPASize(ipa_bit_length *uint32) HVReturn {
-	result, callErr := tryHVVmConfigGetMaxIPASize(ipa_bit_length)
+	result, callErr := TryHVVmConfigGetMaxIPASize(ipa_bit_length)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1739,7 +2182,9 @@ func HVVmConfigGetMaxIPASize(ipa_bit_length *uint32) HVReturn {
 var _hVVmConfigSetEl2Enabled func(config unsafe.Pointer, el2_enabled bool) HVReturn
 var _hVVmConfigSetEl2EnabledErr error
 
-func tryHVVmConfigSetEl2Enabled(config unsafe.Pointer, el2_enabled bool) (HVReturn, error) {
+// TryHVVmConfigSetEl2Enabled is like [HVVmConfigSetEl2Enabled] but returns an error
+// instead of panicking if hv_vm_config_set_el2_enabled is unavailable at run time.
+func TryHVVmConfigSetEl2Enabled(config unsafe.Pointer, el2_enabled bool) (HVReturn, error) {
 	if _hVVmConfigSetEl2Enabled == nil {
 		return *new(HVReturn), symbolCallError("hv_vm_config_set_el2_enabled", "15.0", _hVVmConfigSetEl2EnabledErr)
 	}
@@ -1748,9 +2193,12 @@ func tryHVVmConfigSetEl2Enabled(config unsafe.Pointer, el2_enabled bool) (HVRetu
 
 // HVVmConfigSetEl2Enabled sets whether the specified VM configuration enables support for Exception Level 2 (EL2).
 //
+// It panics if hv_vm_config_set_el2_enabled is unavailable at run time;
+// use [TryHVVmConfigSetEl2Enabled] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Hypervisor/hv_vm_config_set_el2_enabled(_:_:)
 func HVVmConfigSetEl2Enabled(config unsafe.Pointer, el2_enabled bool) HVReturn {
-	result, callErr := tryHVVmConfigSetEl2Enabled(config, el2_enabled)
+	result, callErr := TryHVVmConfigSetEl2Enabled(config, el2_enabled)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1760,7 +2208,9 @@ func HVVmConfigSetEl2Enabled(config unsafe.Pointer, el2_enabled bool) HVReturn {
 var _hVVmConfigSetIPAGranule func(config unsafe.Pointer, granule HVIPAGranule) HVReturn
 var _hVVmConfigSetIPAGranuleErr error
 
-func tryHVVmConfigSetIPAGranule(config unsafe.Pointer, granule HVIPAGranule) (HVReturn, error) {
+// TryHVVmConfigSetIPAGranule is like [HVVmConfigSetIPAGranule] but returns an error
+// instead of panicking if hv_vm_config_set_ipa_granule is unavailable at run time.
+func TryHVVmConfigSetIPAGranule(config unsafe.Pointer, granule HVIPAGranule) (HVReturn, error) {
 	if _hVVmConfigSetIPAGranule == nil {
 		return *new(HVReturn), symbolCallError("hv_vm_config_set_ipa_granule", "26.0", _hVVmConfigSetIPAGranuleErr)
 	}
@@ -1769,9 +2219,12 @@ func tryHVVmConfigSetIPAGranule(config unsafe.Pointer, granule HVIPAGranule) (HV
 
 // HVVmConfigSetIPAGranule.
 //
+// It panics if hv_vm_config_set_ipa_granule is unavailable at run time;
+// use [TryHVVmConfigSetIPAGranule] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Hypervisor/hv_vm_config_set_ipa_granule(_:_:)
 func HVVmConfigSetIPAGranule(config unsafe.Pointer, granule HVIPAGranule) HVReturn {
-	result, callErr := tryHVVmConfigSetIPAGranule(config, granule)
+	result, callErr := TryHVVmConfigSetIPAGranule(config, granule)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1781,7 +2234,9 @@ func HVVmConfigSetIPAGranule(config unsafe.Pointer, granule HVIPAGranule) HVRetu
 var _hVVmConfigSetIPASize func(config unsafe.Pointer, ipa_bit_length uint32) HVReturn
 var _hVVmConfigSetIPASizeErr error
 
-func tryHVVmConfigSetIPASize(config unsafe.Pointer, ipa_bit_length uint32) (HVReturn, error) {
+// TryHVVmConfigSetIPASize is like [HVVmConfigSetIPASize] but returns an error
+// instead of panicking if hv_vm_config_set_ipa_size is unavailable at run time.
+func TryHVVmConfigSetIPASize(config unsafe.Pointer, ipa_bit_length uint32) (HVReturn, error) {
 	if _hVVmConfigSetIPASize == nil {
 		return *new(HVReturn), symbolCallError("hv_vm_config_set_ipa_size", "13.0", _hVVmConfigSetIPASizeErr)
 	}
@@ -1790,9 +2245,12 @@ func tryHVVmConfigSetIPASize(config unsafe.Pointer, ipa_bit_length uint32) (HVRe
 
 // HVVmConfigSetIPASize.
 //
+// It panics if hv_vm_config_set_ipa_size is unavailable at run time;
+// use [TryHVVmConfigSetIPASize] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Hypervisor/hv_vm_config_set_ipa_size(_:_:)
 func HVVmConfigSetIPASize(config unsafe.Pointer, ipa_bit_length uint32) HVReturn {
-	result, callErr := tryHVVmConfigSetIPASize(config, ipa_bit_length)
+	result, callErr := TryHVVmConfigSetIPASize(config, ipa_bit_length)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1802,7 +2260,9 @@ func HVVmConfigSetIPASize(config unsafe.Pointer, ipa_bit_length uint32) HVReturn
 var _hVVmCreate func(config unsafe.Pointer) HVReturn
 var _hVVmCreateErr error
 
-func tryHVVmCreate(config unsafe.Pointer) (HVReturn, error) {
+// TryHVVmCreate is like [HVVmCreate] but returns an error
+// instead of panicking if hv_vm_create is unavailable at run time.
+func TryHVVmCreate(config unsafe.Pointer) (HVReturn, error) {
 	if _hVVmCreate == nil {
 		return *new(HVReturn), symbolCallError("hv_vm_create", "11.0", _hVVmCreateErr)
 	}
@@ -1811,9 +2271,12 @@ func tryHVVmCreate(config unsafe.Pointer) (HVReturn, error) {
 
 // HVVmCreate creates a VM instance for the current process.
 //
+// It panics if hv_vm_create is unavailable at run time;
+// use [TryHVVmCreate] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Hypervisor/hv_vm_create(_:)
 func HVVmCreate(config unsafe.Pointer) HVReturn {
-	result, callErr := tryHVVmCreate(config)
+	result, callErr := TryHVVmCreate(config)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1823,7 +2286,9 @@ func HVVmCreate(config unsafe.Pointer) HVReturn {
 var _hVVmDeallocate func(uva unsafe.Pointer, size uintptr) HVReturn
 var _hVVmDeallocateErr error
 
-func tryHVVmDeallocate(uva unsafe.Pointer, size uintptr) (HVReturn, error) {
+// TryHVVmDeallocate is like [HVVmDeallocate] but returns an error
+// instead of panicking if hv_vm_deallocate is unavailable at run time.
+func TryHVVmDeallocate(uva unsafe.Pointer, size uintptr) (HVReturn, error) {
 	if _hVVmDeallocate == nil {
 		return *new(HVReturn), symbolCallError("hv_vm_deallocate", "12.1", _hVVmDeallocateErr)
 	}
@@ -1832,9 +2297,12 @@ func tryHVVmDeallocate(uva unsafe.Pointer, size uintptr) (HVReturn, error) {
 
 // HVVmDeallocate.
 //
+// It panics if hv_vm_deallocate is unavailable at run time;
+// use [TryHVVmDeallocate] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Hypervisor/hv_vm_deallocate(_:_:)
 func HVVmDeallocate(uva unsafe.Pointer, size uintptr) HVReturn {
-	result, callErr := tryHVVmDeallocate(uva, size)
+	result, callErr := TryHVVmDeallocate(uva, size)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1844,7 +2312,9 @@ func HVVmDeallocate(uva unsafe.Pointer, size uintptr) HVReturn {
 var _hVVmDestroy func() HVReturn
 var _hVVmDestroyErr error
 
-func tryHVVmDestroy() (HVReturn, error) {
+// TryHVVmDestroy is like [HVVmDestroy] but returns an error
+// instead of panicking if hv_vm_destroy is unavailable at run time.
+func TryHVVmDestroy() (HVReturn, error) {
 	if _hVVmDestroy == nil {
 		return *new(HVReturn), symbolCallError("hv_vm_destroy", "11.0", _hVVmDestroyErr)
 	}
@@ -1853,9 +2323,12 @@ func tryHVVmDestroy() (HVReturn, error) {
 
 // HVVmDestroy destroys the VM instance associated with the current process.
 //
+// It panics if hv_vm_destroy is unavailable at run time;
+// use [TryHVVmDestroy] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Hypervisor/hv_vm_destroy()
 func HVVmDestroy() HVReturn {
-	result, callErr := tryHVVmDestroy()
+	result, callErr := TryHVVmDestroy()
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1865,7 +2338,9 @@ func HVVmDestroy() HVReturn {
 var _hVVmGetMaxVCPUCount func(max_vcpu_count *uint32) HVReturn
 var _hVVmGetMaxVCPUCountErr error
 
-func tryHVVmGetMaxVCPUCount(max_vcpu_count *uint32) (HVReturn, error) {
+// TryHVVmGetMaxVCPUCount is like [HVVmGetMaxVCPUCount] but returns an error
+// instead of panicking if hv_vm_get_max_vcpu_count is unavailable at run time.
+func TryHVVmGetMaxVCPUCount(max_vcpu_count *uint32) (HVReturn, error) {
 	if _hVVmGetMaxVCPUCount == nil {
 		return *new(HVReturn), symbolCallError("hv_vm_get_max_vcpu_count", "11.0", _hVVmGetMaxVCPUCountErr)
 	}
@@ -1874,9 +2349,12 @@ func tryHVVmGetMaxVCPUCount(max_vcpu_count *uint32) (HVReturn, error) {
 
 // HVVmGetMaxVCPUCount returns the maximum number of vCPUs that the hypervisor supports.
 //
+// It panics if hv_vm_get_max_vcpu_count is unavailable at run time;
+// use [TryHVVmGetMaxVCPUCount] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Hypervisor/hv_vm_get_max_vcpu_count(_:)
 func HVVmGetMaxVCPUCount(max_vcpu_count *uint32) HVReturn {
-	result, callErr := tryHVVmGetMaxVCPUCount(max_vcpu_count)
+	result, callErr := TryHVVmGetMaxVCPUCount(max_vcpu_count)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1886,7 +2364,9 @@ func HVVmGetMaxVCPUCount(max_vcpu_count *uint32) HVReturn {
 var _hVVmMap func(addr unsafe.Pointer, ipa HVIPA, size uintptr, flags HVMemoryFlags) HVReturn
 var _hVVmMapErr error
 
-func tryHVVmMap(addr unsafe.Pointer, ipa HVIPA, size uintptr, flags HVMemoryFlags) (HVReturn, error) {
+// TryHVVmMap is like [HVVmMap] but returns an error
+// instead of panicking if hv_vm_map is unavailable at run time.
+func TryHVVmMap(addr unsafe.Pointer, ipa HVIPA, size uintptr, flags HVMemoryFlags) (HVReturn, error) {
 	if _hVVmMap == nil {
 		return *new(HVReturn), symbolCallError("hv_vm_map", "11.0", _hVVmMapErr)
 	}
@@ -1895,9 +2375,12 @@ func tryHVVmMap(addr unsafe.Pointer, ipa HVIPA, size uintptr, flags HVMemoryFlag
 
 // HVVmMap maps a region in the virtual address space of the current process into the guest physical address space of the VM.
 //
+// It panics if hv_vm_map is unavailable at run time;
+// use [TryHVVmMap] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Hypervisor/hv_vm_map(_:_:_:_:)
 func HVVmMap(addr unsafe.Pointer, ipa HVIPA, size uintptr, flags HVMemoryFlags) HVReturn {
-	result, callErr := tryHVVmMap(addr, ipa, size, flags)
+	result, callErr := TryHVVmMap(addr, ipa, size, flags)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1907,7 +2390,9 @@ func HVVmMap(addr unsafe.Pointer, ipa HVIPA, size uintptr, flags HVMemoryFlags) 
 var _hVVmProtect func(ipa HVIPA, size uintptr, flags HVMemoryFlags) HVReturn
 var _hVVmProtectErr error
 
-func tryHVVmProtect(ipa HVIPA, size uintptr, flags HVMemoryFlags) (HVReturn, error) {
+// TryHVVmProtect is like [HVVmProtect] but returns an error
+// instead of panicking if hv_vm_protect is unavailable at run time.
+func TryHVVmProtect(ipa HVIPA, size uintptr, flags HVMemoryFlags) (HVReturn, error) {
 	if _hVVmProtect == nil {
 		return *new(HVReturn), symbolCallError("hv_vm_protect", "11.0", _hVVmProtectErr)
 	}
@@ -1916,9 +2401,12 @@ func tryHVVmProtect(ipa HVIPA, size uintptr, flags HVMemoryFlags) (HVReturn, err
 
 // HVVmProtect modifies the permissions of a region in the guest physical address space of the VM.
 //
+// It panics if hv_vm_protect is unavailable at run time;
+// use [TryHVVmProtect] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Hypervisor/hv_vm_protect(_:_:_:)
 func HVVmProtect(ipa HVIPA, size uintptr, flags HVMemoryFlags) HVReturn {
-	result, callErr := tryHVVmProtect(ipa, size, flags)
+	result, callErr := TryHVVmProtect(ipa, size, flags)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1928,7 +2416,9 @@ func HVVmProtect(ipa HVIPA, size uintptr, flags HVMemoryFlags) HVReturn {
 var _hVVmUnmap func(ipa HVIPA, size uintptr) HVReturn
 var _hVVmUnmapErr error
 
-func tryHVVmUnmap(ipa HVIPA, size uintptr) (HVReturn, error) {
+// TryHVVmUnmap is like [HVVmUnmap] but returns an error
+// instead of panicking if hv_vm_unmap is unavailable at run time.
+func TryHVVmUnmap(ipa HVIPA, size uintptr) (HVReturn, error) {
 	if _hVVmUnmap == nil {
 		return *new(HVReturn), symbolCallError("hv_vm_unmap", "11.0", _hVVmUnmapErr)
 	}
@@ -1937,9 +2427,12 @@ func tryHVVmUnmap(ipa HVIPA, size uintptr) (HVReturn, error) {
 
 // HVVmUnmap unmaps a region in the guest physical address space of the VM.
 //
+// It panics if hv_vm_unmap is unavailable at run time;
+// use [TryHVVmUnmap] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/Hypervisor/hv_vm_unmap(_:_:)
 func HVVmUnmap(ipa HVIPA, size uintptr) HVReturn {
-	result, callErr := tryHVVmUnmap(ipa, size)
+	result, callErr := TryHVVmUnmap(ipa, size)
 	if callErr != nil {
 		panic(callErr)
 	}

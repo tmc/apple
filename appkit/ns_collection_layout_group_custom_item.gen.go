@@ -122,21 +122,42 @@ func NewNSCollectionLayoutGroupCustomItem() NSCollectionLayoutGroupCustomItem {
 	return rv
 }
 
+// Deprecated: Use [NewNSCollectionLayoutGroupCustomItem] instead.
+//
+//go:fix inline
+func NewCollectionLayoutGroupCustomItem() NSCollectionLayoutGroupCustomItem {
+	return NewNSCollectionLayoutGroupCustomItem()
+}
+
 // Creates a custom item with the specified frame.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSCollectionLayoutGroupCustomItem/init(frame:)
-func NewCollectionLayoutGroupCustomItemWithFrame(frame corefoundation.CGRect) NSCollectionLayoutGroupCustomItem {
+func NewNSCollectionLayoutGroupCustomItemWithFrame(frame corefoundation.CGRect) NSCollectionLayoutGroupCustomItem {
 	rv := objc.Send[objc.ID](objc.ID(getNSCollectionLayoutGroupCustomItemClass().class), objc.Sel("customItemWithFrame:"), frame)
 	return NSCollectionLayoutGroupCustomItemFromID(rv)
+}
+
+// Deprecated: Use [NewNSCollectionLayoutGroupCustomItemWithFrame] instead.
+//
+//go:fix inline
+func NewCollectionLayoutGroupCustomItemWithFrame(frame corefoundation.CGRect) NSCollectionLayoutGroupCustomItem {
+	return NewNSCollectionLayoutGroupCustomItemWithFrame(frame)
 }
 
 // Creates a custom item with the specified frame and vertical stacking order
 // in relation to other items in the group.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSCollectionLayoutGroupCustomItem/init(frame:zIndex:)
-func NewCollectionLayoutGroupCustomItemWithFrameZIndex(frame corefoundation.CGRect, zIndex int) NSCollectionLayoutGroupCustomItem {
+func NewNSCollectionLayoutGroupCustomItemWithFrameZIndex(frame corefoundation.CGRect, zIndex int) NSCollectionLayoutGroupCustomItem {
 	rv := objc.Send[objc.ID](objc.ID(getNSCollectionLayoutGroupCustomItemClass().class), objc.Sel("customItemWithFrame:zIndex:"), frame, zIndex)
 	return NSCollectionLayoutGroupCustomItemFromID(rv)
+}
+
+// Deprecated: Use [NewNSCollectionLayoutGroupCustomItemWithFrameZIndex] instead.
+//
+//go:fix inline
+func NewCollectionLayoutGroupCustomItemWithFrameZIndex(frame corefoundation.CGRect, zIndex int) NSCollectionLayoutGroupCustomItem {
+	return NewNSCollectionLayoutGroupCustomItemWithFrameZIndex(frame, zIndex)
 }
 
 // The frame of the custom item.

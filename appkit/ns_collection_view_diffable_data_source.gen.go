@@ -184,6 +184,13 @@ func NewNSCollectionViewDiffableDataSource() NSCollectionViewDiffableDataSource 
 	return rv
 }
 
+// Deprecated: Use [NewNSCollectionViewDiffableDataSource] instead.
+//
+//go:fix inline
+func NewCollectionViewDiffableDataSource() NSCollectionViewDiffableDataSource {
+	return NewNSCollectionViewDiffableDataSource()
+}
+
 // Creates a diffable data source with the specified item provider, and
 // connects it to the specified collection view.
 //
@@ -194,11 +201,18 @@ func NewNSCollectionViewDiffableDataSource() NSCollectionViewDiffableDataSource 
 // view from the data the diffable data source provides.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSCollectionViewDiffableDataSourceReference/init(collectionView:itemProvider:)
-func NewCollectionViewDiffableDataSourceWithCollectionViewItemProvider(collectionView INSCollectionView, itemProvider NSCollectionViewItemCollectionViewIndexPathIObjectHandler) NSCollectionViewDiffableDataSource {
+func NewNSCollectionViewDiffableDataSourceWithCollectionViewItemProvider(collectionView INSCollectionView, itemProvider NSCollectionViewItemCollectionViewIndexPathIObjectHandler) NSCollectionViewDiffableDataSource {
 	_block1, _ := NewNSCollectionViewItemCollectionViewIndexPathIObjectBlock(itemProvider)
 	instance := getNSCollectionViewDiffableDataSourceClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCollectionView:itemProvider:"), collectionView, _block1)
 	return NSCollectionViewDiffableDataSourceFromID(rv)
+}
+
+// Deprecated: Use [NewNSCollectionViewDiffableDataSourceWithCollectionViewItemProvider] instead.
+//
+//go:fix inline
+func NewCollectionViewDiffableDataSourceWithCollectionViewItemProvider(collectionView INSCollectionView, itemProvider NSCollectionViewItemCollectionViewIndexPathIObjectHandler) NSCollectionViewDiffableDataSource {
+	return NewNSCollectionViewDiffableDataSourceWithCollectionViewItemProvider(collectionView, itemProvider)
 }
 
 var _nscollectionviewdiffabledatasource_initwithcollectionview_itemprovider_p1_key byte

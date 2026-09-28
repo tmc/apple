@@ -160,7 +160,7 @@ type ISBObject interface {
 	// Topic: Getting Properties and Elements
 
 	// Returns an object of the designated scripting class representing the specified property of the receiver
-	PropertyWithClassCode(cls objectivec.Class, code coreservices.AEKeyword) ISBObject
+	PropertyWithClassCode(cls objc.Class, code coreservices.AEKeyword) ISBObject
 	// Returns an object representing the specified property of the receiver.
 	PropertyWithCode(code coreservices.AEKeyword) ISBObject
 	// Returns an array containing every child of the receiver with the given class-type code.
@@ -410,7 +410,7 @@ func (s SBObject) SetTo(value objectivec.IObject) {
 // directly.
 //
 // See: https://developer.apple.com/documentation/ScriptingBridge/SBObject/property(with:code:)
-func (s SBObject) PropertyWithClassCode(cls objectivec.Class, code coreservices.AEKeyword) ISBObject {
+func (s SBObject) PropertyWithClassCode(cls objc.Class, code coreservices.AEKeyword) ISBObject {
 	rv := objc.Send[objc.ID](s.ID, objc.Sel("propertyWithClass:code:"), cls, code)
 	return SBObjectFromID(rv)
 }

@@ -185,8 +185,8 @@ type INSSound interface {
 	Volume() float32
 	SetVolume(value float32)
 	// The sound’s playback progress, in seconds.
-	CurrentTime() foundation.NSTimeInterval
-	SetCurrentTime(value foundation.NSTimeInterval)
+	CurrentTime() foundation.TimeInterval
+	SetCurrentTime(value foundation.TimeInterval)
 	// A Boolean that indicates whether the sound restarts playback when it reaches the end of its content.
 	Loops() bool
 	SetLoops(value bool)
@@ -197,7 +197,7 @@ type INSSound interface {
 	// Topic: Getting Sound Information
 
 	// The duration of the sound, in seconds.
-	Duration() foundation.NSTimeInterval
+	Duration() foundation.TimeInterval
 
 	// Topic: Playing Sounds
 
@@ -247,6 +247,13 @@ func NewNSSound() NSSound {
 	return rv
 }
 
+// Deprecated: Use [NewNSSound] instead.
+//
+//go:fix inline
+func NewSound() NSSound {
+	return NewNSSound()
+}
+
 // Returns the [NSSound] instance associated with a given name.
 //
 // name: Name that identifies sound data.
@@ -282,16 +289,30 @@ func NewNSSound() NSSound {
 // See: https://developer.apple.com/documentation/AppKit/NSSound/init(named:)
 //
 // [Bundle]: https://developer.apple.com/documentation/Foundation/Bundle
-func NewSoundNamed(name NSSoundName) NSSound {
+func NewNSSoundNamed(name NSSoundName) NSSound {
 	rv := objc.Send[objc.ID](objc.ID(getNSSoundClass().class), objc.Sel("soundNamed:"), objc.String(string(name)))
 	return NSSoundFromID(rv)
 }
 
+// Deprecated: Use [NewNSSoundNamed] instead.
+//
+//go:fix inline
+func NewSoundNamed(name NSSoundName) NSSound {
+	return NewNSSoundNamed(name)
+}
+
 // See: https://developer.apple.com/documentation/AppKit/NSSound/init(coder:)
-func NewSoundWithCoder(coder foundation.INSCoder) NSSound {
+func NewNSSoundWithCoder(coder foundation.INSCoder) NSSound {
 	instance := getNSSoundClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSSoundFromID(rv)
+}
+
+// Deprecated: Use [NewNSSoundWithCoder] instead.
+//
+//go:fix inline
+func NewSoundWithCoder(coder foundation.INSCoder) NSSound {
+	return NewNSSoundWithCoder(coder)
 }
 
 // Initializes the receiver with the audio data located at a given filepath.
@@ -309,10 +330,17 @@ func NewSoundWithCoder(coder foundation.INSCoder) NSSound {
 // See: https://developer.apple.com/documentation/AppKit/NSSound/init(contentsOfFile:byReference:)
 //
 // [encode(with:)]: https://developer.apple.com/documentation/Foundation/NSCoding/encode(with:)
-func NewSoundWithContentsOfFileByReference(path string, byRef bool) NSSound {
+func NewNSSoundWithContentsOfFileByReference(path string, byRef bool) NSSound {
 	instance := getNSSoundClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithContentsOfFile:byReference:"), objc.String(path), byRef)
 	return NSSoundFromID(rv)
+}
+
+// Deprecated: Use [NewNSSoundWithContentsOfFileByReference] instead.
+//
+//go:fix inline
+func NewSoundWithContentsOfFileByReference(path string, byRef bool) NSSound {
+	return NewNSSoundWithContentsOfFileByReference(path, byRef)
 }
 
 // Initializes the receiver with the audio data located at a given URL.
@@ -330,10 +358,17 @@ func NewSoundWithContentsOfFileByReference(path string, byRef bool) NSSound {
 // See: https://developer.apple.com/documentation/AppKit/NSSound/init(contentsOf:byReference:)
 //
 // [encode(with:)]: https://developer.apple.com/documentation/Foundation/NSCoding/encode(with:)
-func NewSoundWithContentsOfURLByReference(url foundation.NSURL, byRef bool) NSSound {
+func NewNSSoundWithContentsOfURLByReference(url foundation.NSURL, byRef bool) NSSound {
 	instance := getNSSoundClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithContentsOfURL:byReference:"), url, byRef)
 	return NSSoundFromID(rv)
+}
+
+// Deprecated: Use [NewNSSoundWithContentsOfURLByReference] instead.
+//
+//go:fix inline
+func NewSoundWithContentsOfURLByReference(url foundation.NSURL, byRef bool) NSSound {
+	return NewNSSoundWithContentsOfURLByReference(url, byRef)
 }
 
 // Initializes the receiver with a given audio data.
@@ -347,10 +382,17 @@ func NewSoundWithContentsOfURLByReference(url foundation.NSURL, byRef bool) NSSo
 // Initialized [NSSound] instance.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSSound/init(data:)
-func NewSoundWithData(data foundation.NSData) NSSound {
+func NewNSSoundWithData(data foundation.NSData) NSSound {
 	instance := getNSSoundClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithData:"), data)
 	return NSSoundFromID(rv)
+}
+
+// Deprecated: Use [NewNSSoundWithData] instead.
+//
+//go:fix inline
+func NewSoundWithData(data foundation.NSData) NSSound {
+	return NewNSSoundWithData(data)
 }
 
 // Initializes the receiver with data from a pasteboard. The pasteboard should
@@ -367,17 +409,31 @@ func NewSoundWithData(data foundation.NSData) NSSound {
 // Initialized [NSSound] instance.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSSound/init(pasteboard:)
-func NewSoundWithPasteboard(pasteboard INSPasteboard) NSSound {
+func NewNSSoundWithPasteboard(pasteboard INSPasteboard) NSSound {
 	instance := getNSSoundClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithPasteboard:"), pasteboard)
 	return NSSoundFromID(rv)
 }
 
+// Deprecated: Use [NewNSSoundWithPasteboard] instead.
+//
+//go:fix inline
+func NewSoundWithPasteboard(pasteboard INSPasteboard) NSSound {
+	return NewNSSoundWithPasteboard(pasteboard)
+}
+
 // See: https://developer.apple.com/documentation/AppKit/NSSound/init(pasteboardPropertyList:ofType:)
-func NewSoundWithPasteboardPropertyListOfType(propertyList objectivec.IObject, type_ NSPasteboardType) NSSound {
+func NewNSSoundWithPasteboardPropertyListOfType(propertyList objectivec.IObject, type_ NSPasteboardType) NSSound {
 	instance := getNSSoundClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithPasteboardPropertyList:ofType:"), propertyList, objc.String(string(type_)))
 	return NSSoundFromID(rv)
+}
+
+// Deprecated: Use [NewNSSoundWithPasteboardPropertyListOfType] instead.
+//
+//go:fix inline
+func NewSoundWithPasteboardPropertyListOfType(propertyList objectivec.IObject, type_ NSPasteboardType) NSSound {
+	return NewNSSoundWithPasteboardPropertyListOfType(propertyList, type_)
 }
 
 // Initializes the receiver with the audio data located at a given filepath.
@@ -751,11 +807,11 @@ func (s NSSound) SetVolume(value float32) {
 // This property is not archived, copied, or stored on the pasteboard.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSSound/currentTime
-func (s NSSound) CurrentTime() foundation.NSTimeInterval {
+func (s NSSound) CurrentTime() foundation.TimeInterval {
 	rv := objc.Send[foundation.NSTimeInterval](s.ID, objc.Sel("currentTime"))
-	return foundation.NSTimeInterval(rv)
+	return foundation.TimeInterval(rv)
 }
-func (s NSSound) SetCurrentTime(value foundation.NSTimeInterval) {
+func (s NSSound) SetCurrentTime(value foundation.TimeInterval) {
 	objc.Send[struct{}](s.ID, objc.Sel("setCurrentTime:"), value)
 }
 
@@ -792,9 +848,9 @@ func (s NSSound) SetPlaybackDeviceIdentifier(value NSSoundPlaybackDeviceIdentifi
 // The duration of the sound, in seconds.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSSound/duration
-func (s NSSound) Duration() foundation.NSTimeInterval {
+func (s NSSound) Duration() foundation.TimeInterval {
 	rv := objc.Send[foundation.NSTimeInterval](s.ID, objc.Sel("duration"))
-	return foundation.NSTimeInterval(rv)
+	return foundation.TimeInterval(rv)
 }
 
 // A Boolean that indicates whether the sound is playing its audio data.

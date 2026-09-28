@@ -463,11 +463,25 @@ func NewNSViewController() NSViewController {
 	return rv
 }
 
+// Deprecated: Use [NewNSViewController] instead.
+//
+//go:fix inline
+func NewViewController() NSViewController {
+	return NewNSViewController()
+}
+
 // See: https://developer.apple.com/documentation/AppKit/NSViewController/init(coder:)
-func NewViewControllerWithCoder(coder foundation.INSCoder) NSViewController {
+func NewNSViewControllerWithCoder(coder foundation.INSCoder) NSViewController {
 	instance := getNSViewControllerClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSViewControllerFromID(rv)
+}
+
+// Deprecated: Use [NewNSViewControllerWithCoder] instead.
+//
+//go:fix inline
+func NewViewControllerWithCoder(coder foundation.INSCoder) NSViewController {
+	return NewNSViewControllerWithCoder(coder)
 }
 
 // Returns a view controller object initialized to the nib file in the
@@ -498,10 +512,17 @@ func NewViewControllerWithCoder(coder foundation.INSCoder) NSViewController {
 // or override [NSViewController.LoadView].
 //
 // See: https://developer.apple.com/documentation/AppKit/NSViewController/init(nibName:bundle:)
-func NewViewControllerWithNibNameBundle(nibNameOrNil NSNibName, nibBundleOrNil foundation.NSBundle) NSViewController {
+func NewNSViewControllerWithNibNameBundle(nibNameOrNil NSNibName, nibBundleOrNil foundation.NSBundle) NSViewController {
 	instance := getNSViewControllerClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithNibName:bundle:"), objc.String(string(nibNameOrNil)), nibBundleOrNil)
 	return NSViewControllerFromID(rv)
+}
+
+// Deprecated: Use [NewNSViewControllerWithNibNameBundle] instead.
+//
+//go:fix inline
+func NewViewControllerWithNibNameBundle(nibNameOrNil NSNibName, nibBundleOrNil foundation.NSBundle) NSViewController {
+	return NewNSViewControllerWithNibNameBundle(nibNameOrNil, nibBundleOrNil)
 }
 
 // Returns a view controller object initialized to the nib file in the

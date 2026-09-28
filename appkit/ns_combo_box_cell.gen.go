@@ -289,6 +289,13 @@ func NewNSComboBoxCell() NSComboBoxCell {
 	return rv
 }
 
+// Deprecated: Use [NewNSComboBoxCell] instead.
+//
+//go:fix inline
+func NewComboBoxCell() NSComboBoxCell {
+	return NewNSComboBoxCell()
+}
+
 // Returns an [NSCell] object initialized with the specified image and set to
 // have the cell’s default menu.
 //
@@ -305,10 +312,17 @@ func NewNSComboBoxCell() NSComboBoxCell {
 // subclassing. See [NSCell] for the complete list.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSCell/init(imageCell:)
-func NewComboBoxCellImageCell(image INSImage) NSComboBoxCell {
+func NewNSComboBoxCellImageCell(image INSImage) NSComboBoxCell {
 	instance := getNSComboBoxCellClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initImageCell:"), image)
 	return NSComboBoxCellFromID(rv)
+}
+
+// Deprecated: Use [NewNSComboBoxCellImageCell] instead.
+//
+//go:fix inline
+func NewComboBoxCellImageCell(image INSImage) NSComboBoxCell {
+	return NewNSComboBoxCellImageCell(image)
 }
 
 // Initializes a text field cell that displays the specified string.
@@ -320,10 +334,17 @@ func NewComboBoxCellImageCell(image INSImage) NSComboBoxCell {
 // A text field cell that displays a string.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextFieldCell/init(textCell:)
-func NewComboBoxCellTextCell(string_ string) NSComboBoxCell {
+func NewNSComboBoxCellTextCell(string_ string) NSComboBoxCell {
 	instance := getNSComboBoxCellClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initTextCell:"), objc.String(string_))
 	return NSComboBoxCellFromID(rv)
+}
+
+// Deprecated: Use [NewNSComboBoxCellTextCell] instead.
+//
+//go:fix inline
+func NewComboBoxCellTextCell(string_ string) NSComboBoxCell {
+	return NewNSComboBoxCellTextCell(string_)
 }
 
 // Initializes a text field cell from data in the provided unarchiver.
@@ -335,10 +356,17 @@ func NewComboBoxCellTextCell(string_ string) NSComboBoxCell {
 // A text field cell that displays a string.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextFieldCell/init(coder:)
-func NewComboBoxCellWithCoder(coder foundation.INSCoder) NSComboBoxCell {
+func NewNSComboBoxCellWithCoder(coder foundation.INSCoder) NSComboBoxCell {
 	instance := getNSComboBoxCellClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSComboBoxCellFromID(rv)
+}
+
+// Deprecated: Use [NewNSComboBoxCellWithCoder] instead.
+//
+//go:fix inline
+func NewComboBoxCellWithCoder(coder foundation.INSCoder) NSComboBoxCell {
+	return NewNSComboBoxCellWithCoder(coder)
 }
 
 // Adds multiple objects to the internal item list.

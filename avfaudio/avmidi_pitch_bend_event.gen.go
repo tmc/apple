@@ -113,6 +113,13 @@ func NewAVMIDIPitchBendEvent() AVMIDIPitchBendEvent {
 	return rv
 }
 
+// Deprecated: Use [NewAVMIDIPitchBendEvent] instead.
+//
+//go:fix inline
+func NewMIDIPitchBendEvent() AVMIDIPitchBendEvent {
+	return NewAVMIDIPitchBendEvent()
+}
+
 // Creates an event with a channel and pitch bend value.
 //
 // channel: The MIDI channel for the message, between `0` and `15`.
@@ -120,10 +127,17 @@ func NewAVMIDIPitchBendEvent() AVMIDIPitchBendEvent {
 // value: The pitch bend value, between `0` and `16383`.
 //
 // See: https://developer.apple.com/documentation/AVFAudio/AVMIDIPitchBendEvent/init(channel:value:)
-func NewMIDIPitchBendEventWithChannelValue(channel uint32, value uint32) AVMIDIPitchBendEvent {
+func NewAVMIDIPitchBendEventWithChannelValue(channel uint32, value uint32) AVMIDIPitchBendEvent {
 	instance := getAVMIDIPitchBendEventClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithChannel:value:"), channel, value)
 	return AVMIDIPitchBendEventFromID(rv)
+}
+
+// Deprecated: Use [NewAVMIDIPitchBendEventWithChannelValue] instead.
+//
+//go:fix inline
+func NewMIDIPitchBendEventWithChannelValue(channel uint32, value uint32) AVMIDIPitchBendEvent {
+	return NewAVMIDIPitchBendEventWithChannelValue(channel, value)
 }
 
 // Creates an event with a channel and pitch bend value.

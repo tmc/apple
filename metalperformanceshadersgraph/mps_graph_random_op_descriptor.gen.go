@@ -156,12 +156,26 @@ func NewMPSGraphRandomOpDescriptor() MPSGraphRandomOpDescriptor {
 	return rv
 }
 
+// Deprecated: Use [NewMPSGraphRandomOpDescriptor] instead.
+//
+//go:fix inline
+func NewGraphRandomOpDescriptor() MPSGraphRandomOpDescriptor {
+	return NewMPSGraphRandomOpDescriptor()
+}
+
 // Class method to initialize a distribution descriptor.
 //
 // See: https://developer.apple.com/documentation/MetalPerformanceShadersGraph/MPSGraphRandomOpDescriptor/init(distribution:dataType:)
-func NewGraphRandomOpDescriptorWithDistributionDataType(distribution MPSGraphRandomDistribution, dataType uint32) MPSGraphRandomOpDescriptor {
+func NewMPSGraphRandomOpDescriptorWithDistributionDataType(distribution MPSGraphRandomDistribution, dataType uint32) MPSGraphRandomOpDescriptor {
 	rv := objc.Send[objc.ID](objc.ID(getMPSGraphRandomOpDescriptorClass().class), objc.Sel("descriptorWithDistribution:dataType:"), distribution, dataType)
 	return MPSGraphRandomOpDescriptorFromID(rv)
+}
+
+// Deprecated: Use [NewMPSGraphRandomOpDescriptorWithDistributionDataType] instead.
+//
+//go:fix inline
+func NewGraphRandomOpDescriptorWithDistributionDataType(distribution MPSGraphRandomDistribution, dataType uint32) MPSGraphRandomOpDescriptor {
+	return NewMPSGraphRandomOpDescriptorWithDistributionDataType(distribution, dataType)
 }
 
 // The data type of the generated result values.

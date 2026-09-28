@@ -65,6 +65,10 @@ func (nc NSGroupTouchBarItemClass) Alloc() NSGroupTouchBarItem {
 //   - [NSGroupTouchBarItem.PrioritizedCompressionOptions]: The allowed compression options, in the order they should be applied.
 //   - [NSGroupTouchBarItem.SetPrioritizedCompressionOptions]
 //
+// # Configuring bar customization
+//
+//   - [NSGroupTouchBarItem.SetCustomizationLabel]: The user-visible string identifying this item during bar customization.
+//
 // See: https://developer.apple.com/documentation/AppKit/NSGroupTouchBarItem
 type NSGroupTouchBarItem struct {
 	NSTouchBarItem
@@ -102,6 +106,10 @@ func NSGroupTouchBarItemFromID(id objc.ID) NSGroupTouchBarItem {
 //   - [INSGroupTouchBarItem.PrioritizedCompressionOptions]: The allowed compression options, in the order they should be applied.
 //   - [INSGroupTouchBarItem.SetPrioritizedCompressionOptions]
 //
+// # Configuring bar customization
+//
+//   - [INSGroupTouchBarItem.SetCustomizationLabel]: The user-visible string identifying this item during bar customization.
+//
 // See: https://developer.apple.com/documentation/AppKit/NSGroupTouchBarItem
 type INSGroupTouchBarItem interface {
 	INSTouchBarItem
@@ -131,6 +139,11 @@ type INSGroupTouchBarItem interface {
 	// The allowed compression options, in the order they should be applied.
 	PrioritizedCompressionOptions() []NSUserInterfaceCompressionOptions
 	SetPrioritizedCompressionOptions(value []NSUserInterfaceCompressionOptions)
+
+	// Topic: Configuring bar customization
+
+	// The user-visible string identifying this item during bar customization.
+	SetCustomizationLabel(value string)
 }
 
 // Init initializes the instance.
@@ -152,6 +165,13 @@ func NewNSGroupTouchBarItem() NSGroupTouchBarItem {
 	return rv
 }
 
+// Deprecated: Use [NewNSGroupTouchBarItem] instead.
+//
+//go:fix inline
+func NewGroupTouchBarItem() NSGroupTouchBarItem {
+	return NewNSGroupTouchBarItem()
+}
+
 // Initializes and returns a group item configured to match system alerts.
 //
 // # Discussion
@@ -165,18 +185,32 @@ func NewNSGroupTouchBarItem() NSGroupTouchBarItem {
 // See: https://developer.apple.com/documentation/AppKit/NSGroupTouchBarItem/init(alertStyleWithIdentifier:)
 //
 // [fixedSpaceLarge]: https://developer.apple.com/documentation/AppKit/NSTouchBarItem/Identifier-swift.struct/fixedSpaceLarge
-func NewGroupTouchBarItemAlertStyleGroupItemWithIdentifier(identifier NSTouchBarItemIdentifier) NSGroupTouchBarItem {
+func NewNSGroupTouchBarItemAlertStyleGroupItemWithIdentifier(identifier NSTouchBarItemIdentifier) NSGroupTouchBarItem {
 	rv := objc.Send[objc.ID](objc.ID(getNSGroupTouchBarItemClass().class), objc.Sel("alertStyleGroupItemWithIdentifier:"), objc.String(string(identifier)))
 	return NSGroupTouchBarItemFromID(rv)
+}
+
+// Deprecated: Use [NewNSGroupTouchBarItemAlertStyleGroupItemWithIdentifier] instead.
+//
+//go:fix inline
+func NewGroupTouchBarItemAlertStyleGroupItemWithIdentifier(identifier NSTouchBarItemIdentifier) NSGroupTouchBarItem {
+	return NewNSGroupTouchBarItemAlertStyleGroupItemWithIdentifier(identifier)
 }
 
 // Initializes and returns a group item whose bar is constructed from the
 // supplied items.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSGroupTouchBarItem/init(identifier:items:)
-func NewGroupTouchBarItemGroupItemWithIdentifierItems(identifier NSTouchBarItemIdentifier, items []NSTouchBarItem) NSGroupTouchBarItem {
+func NewNSGroupTouchBarItemGroupItemWithIdentifierItems(identifier NSTouchBarItemIdentifier, items []NSTouchBarItem) NSGroupTouchBarItem {
 	rv := objc.Send[objc.ID](objc.ID(getNSGroupTouchBarItemClass().class), objc.Sel("groupItemWithIdentifier:items:"), objc.String(string(identifier)), objectivec.IObjectSliceToNSArray(items))
 	return NSGroupTouchBarItemFromID(rv)
+}
+
+// Deprecated: Use [NewNSGroupTouchBarItemGroupItemWithIdentifierItems] instead.
+//
+//go:fix inline
+func NewGroupTouchBarItemGroupItemWithIdentifierItems(identifier NSTouchBarItemIdentifier, items []NSTouchBarItem) NSGroupTouchBarItem {
+	return NewNSGroupTouchBarItemGroupItemWithIdentifierItems(identifier, items)
 }
 
 // Initializes and returns a group item whose bar is constructed from the
@@ -192,18 +226,32 @@ func NewGroupTouchBarItemGroupItemWithIdentifierItems(identifier NSTouchBarItemI
 // [NSGroupTouchBarItem.PrioritizedCompressionOptions] property.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSGroupTouchBarItem/init(identifier:items:allowedCompressionOptions:)
-func NewGroupTouchBarItemGroupItemWithIdentifierItemsAllowedCompressionOptions(identifier NSTouchBarItemIdentifier, items []NSTouchBarItem, allowedCompressionOptions INSUserInterfaceCompressionOptions) NSGroupTouchBarItem {
+func NewNSGroupTouchBarItemGroupItemWithIdentifierItemsAllowedCompressionOptions(identifier NSTouchBarItemIdentifier, items []NSTouchBarItem, allowedCompressionOptions INSUserInterfaceCompressionOptions) NSGroupTouchBarItem {
 	rv := objc.Send[objc.ID](objc.ID(getNSGroupTouchBarItemClass().class), objc.Sel("groupItemWithIdentifier:items:allowedCompressionOptions:"), objc.String(string(identifier)), objectivec.IObjectSliceToNSArray(items), allowedCompressionOptions)
 	return NSGroupTouchBarItemFromID(rv)
+}
+
+// Deprecated: Use [NewNSGroupTouchBarItemGroupItemWithIdentifierItemsAllowedCompressionOptions] instead.
+//
+//go:fix inline
+func NewGroupTouchBarItemGroupItemWithIdentifierItemsAllowedCompressionOptions(identifier NSTouchBarItemIdentifier, items []NSTouchBarItem, allowedCompressionOptions INSUserInterfaceCompressionOptions) NSGroupTouchBarItem {
+	return NewNSGroupTouchBarItemGroupItemWithIdentifierItemsAllowedCompressionOptions(identifier, items, allowedCompressionOptions)
 }
 
 // Initializes and returns a new item from a storyboard or nib file.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTouchBarItem/init(coder:)
-func NewGroupTouchBarItemWithCoder(coder foundation.INSCoder) NSGroupTouchBarItem {
+func NewNSGroupTouchBarItemWithCoder(coder foundation.INSCoder) NSGroupTouchBarItem {
 	instance := getNSGroupTouchBarItemClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSGroupTouchBarItemFromID(rv)
+}
+
+// Deprecated: Use [NewNSGroupTouchBarItemWithCoder] instead.
+//
+//go:fix inline
+func NewGroupTouchBarItemWithCoder(coder foundation.INSCoder) NSGroupTouchBarItem {
+	return NewNSGroupTouchBarItemWithCoder(coder)
 }
 
 // Creates a new item with the specified identifier.
@@ -214,10 +262,17 @@ func NewGroupTouchBarItemWithCoder(coder foundation.INSCoder) NSGroupTouchBarIte
 // every item, except for space items.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTouchBarItem/init(identifier:)
-func NewGroupTouchBarItemWithIdentifier(identifier NSTouchBarItemIdentifier) NSGroupTouchBarItem {
+func NewNSGroupTouchBarItemWithIdentifier(identifier NSTouchBarItemIdentifier) NSGroupTouchBarItem {
 	instance := getNSGroupTouchBarItemClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithIdentifier:"), objc.String(string(identifier)))
 	return NSGroupTouchBarItemFromID(rv)
+}
+
+// Deprecated: Use [NewNSGroupTouchBarItemWithIdentifier] instead.
+//
+//go:fix inline
+func NewGroupTouchBarItemWithIdentifier(identifier NSTouchBarItemIdentifier) NSGroupTouchBarItem {
+	return NewNSGroupTouchBarItemWithIdentifier(identifier)
 }
 
 // A bar that holds this group’s items.
@@ -322,4 +377,11 @@ func (g NSGroupTouchBarItem) PrioritizedCompressionOptions() []NSUserInterfaceCo
 }
 func (g NSGroupTouchBarItem) SetPrioritizedCompressionOptions(value []NSUserInterfaceCompressionOptions) {
 	objc.Send[struct{}](g.ID, objc.Sel("setPrioritizedCompressionOptions:"), objectivec.IObjectSliceToNSArray(value))
+}
+
+// SetCustomizationLabel sets the customizationLabel property. The superclass provides its getter.
+//
+// See: https://developer.apple.com/documentation/AppKit/NSGroupTouchBarItem/customizationLabel
+func (g NSGroupTouchBarItem) SetCustomizationLabel(value string) {
+	objc.Send[struct{}](g.ID, objc.Sel("setCustomizationLabel:"), objc.String(value))
 }

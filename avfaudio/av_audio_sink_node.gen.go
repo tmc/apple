@@ -114,6 +114,13 @@ func NewAVAudioSinkNode() AVAudioSinkNode {
 	return rv
 }
 
+// Deprecated: Use [NewAVAudioSinkNode] instead.
+//
+//go:fix inline
+func NewAudioSinkNode() AVAudioSinkNode {
+	return NewAVAudioSinkNode()
+}
+
 // Creates an audio sink node with a block that receives audio data.
 //
 // block: The block that receives audio data from the input.
@@ -130,11 +137,18 @@ func NewAVAudioSinkNode() AVAudioSinkNode {
 // input format.
 //
 // See: https://developer.apple.com/documentation/AVFAudio/AVAudioSinkNode/init(receiverBlock:)
-func NewAudioSinkNodeWithReceiverBlock(block IntAudioTimeStampHandler) AVAudioSinkNode {
+func NewAVAudioSinkNodeWithReceiverBlock(block IntAudioTimeStampHandler) AVAudioSinkNode {
 	_block0, _ := NewIntAudioTimeStampBlock(block)
 	instance := getAVAudioSinkNodeClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithReceiverBlock:"), _block0)
 	return AVAudioSinkNodeFromID(rv)
+}
+
+// Deprecated: Use [NewAVAudioSinkNodeWithReceiverBlock] instead.
+//
+//go:fix inline
+func NewAudioSinkNodeWithReceiverBlock(block IntAudioTimeStampHandler) AVAudioSinkNode {
+	return NewAVAudioSinkNodeWithReceiverBlock(block)
 }
 
 var _avaudiosinknode_initwithreceiverblock_p0_key byte

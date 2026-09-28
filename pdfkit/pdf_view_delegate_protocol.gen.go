@@ -88,9 +88,9 @@ func (o PDFViewDelegateObject) PDFViewPrintJobTitle(sender IPDFView) string {
 }
 
 // See: https://developer.apple.com/documentation/PDFKit/PDFViewDelegate/pdfViewParentViewController()
-func (o PDFViewDelegateObject) PDFViewParentViewController() objectivec.IObject {
+func (o PDFViewDelegateObject) PDFViewParentViewController() objc.ID {
 	rv := objc.Send[objc.ID](o.ID, objc.Sel("PDFViewParentViewController"))
-	return objectivec.Object{ID: rv}
+	return rv
 }
 
 // PDFViewDelegateConfig holds optional typed callbacks for [PDFViewDelegate] methods.
@@ -112,17 +112,18 @@ type PDFViewDelegateConfig struct {
 	PDFViewPerformPrint func(sender PDFView)
 	// PDFViewOpenPDFForRemoteGoToAction — Opens a specified page.
 	PDFViewOpenPDFForRemoteGoToAction func(sender PDFView, action PDFActionRemoteGoTo)
-	// PDFViewWillChangeScaleFactorToScale — Overrides changes to the scale factor.
-	PDFViewWillChangeScaleFactorToScale func(sender PDFView, scaler float64) float64
 	// PDFViewWillClickOnLinkWithURL — Handle clicks on URL links in a view.
 	PDFViewWillClickOnLinkWithURL func(sender PDFView, url foundation.NSURL)
 }
 
 // NewPDFViewDelegate creates an Objective-C object implementing the [PDFViewDelegate] protocol.
 //
-// Each call registers a unique Objective-C class containing only the methods
-// set in config. This means [NSObject.RespondsToSelector] works correctly
-// for optional delegate methods — only non-nil callbacks are registered.
+// The object implements only the methods set in config, so
+// [NSObject.RespondsToSelector] reports optional delegate methods
+// accurately. Objects with the same set of methods share one Objective-C
+// class, registered on first use, so creating many of them costs no
+// class or callback registration. The caller owns the returned object;
+// config is dropped when it deallocates.
 //
 // The returned [PDFViewDelegateObject] satisfies the [PDFViewDelegate] interface
 // and can be passed directly to SetDelegate and similar methods.
@@ -131,165 +132,143 @@ type PDFViewDelegateConfig struct {
 //
 // [Apple Documentation]: https://developer.apple.com/documentation/pdfkit/pdfviewdelegate
 func NewPDFViewDelegate(config PDFViewDelegateConfig) PDFViewDelegateObject {
-	n := delegateClassCounter.Add(1)
-	className := fmt.Sprintf("GoPDFViewDelegate_%d", n)
-
-	var methods []objc.MethodDef
-
-	if config.PDFViewPerformFind != nil {
-		fn := config.PDFViewPerformFind
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("PDFViewPerformFind:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, senderID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("PDFViewDelegate", "PDFViewPerformFind:")
-					}
-				}()
-				sender := PDFViewFromID(senderID)
-				fn(sender)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.PDFViewPerformGoToPage != nil {
-		fn := config.PDFViewPerformGoToPage
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("PDFViewPerformGoToPage:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, senderID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("PDFViewDelegate", "PDFViewPerformGoToPage:")
-					}
-				}()
-				sender := PDFViewFromID(senderID)
-				fn(sender)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.PDFViewPerformPrint != nil {
-		fn := config.PDFViewPerformPrint
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("PDFViewPerformPrint:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, senderID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("PDFViewDelegate", "PDFViewPerformPrint:")
-					}
-				}()
-				sender := PDFViewFromID(senderID)
-				fn(sender)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.PDFViewOpenPDFForRemoteGoToAction != nil {
-		fn := config.PDFViewOpenPDFForRemoteGoToAction
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("PDFViewOpenPDF:forRemoteGoToAction:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, senderID objc.ID, actionID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("PDFViewDelegate", "PDFViewOpenPDF:forRemoteGoToAction:")
-					}
-				}()
-				sender := PDFViewFromID(senderID)
-				action := PDFActionRemoteGoToFromID(actionID)
-				fn(sender, action)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.PDFViewWillChangeScaleFactorToScale != nil {
-		fn := config.PDFViewWillChangeScaleFactorToScale
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("PDFViewWillChangeScaleFactor:toScale:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, senderID objc.ID, scaler float64) float64 {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("PDFViewDelegate", "PDFViewWillChangeScaleFactor:toScale:")
-					}
-				}()
-				sender := PDFViewFromID(senderID)
-				_delegateResult := fn(sender, scaler)
-				_delegateDone = true
-				return _delegateResult
-			},
-		})
-	}
-
-	if config.PDFViewWillClickOnLinkWithURL != nil {
-		fn := config.PDFViewWillClickOnLinkWithURL
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("PDFViewWillClickOnLink:withURL:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, senderID objc.ID, urlID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("PDFViewDelegate", "PDFViewWillClickOnLink:withURL:")
-					}
-				}()
-				sender := PDFViewFromID(senderID)
-				url := foundation.NSURLFromID(urlID)
-				fn(sender, url)
-				_delegateDone = true
-			},
-		})
-	}
-
-	nsObjectClass := objc.GetClass("NSObject")
-	proto := objc.GetProtocol("PDFViewDelegate")
-
-	var protocols []*objc.Protocol
-	if proto != nil {
-		protocols = append(protocols, proto)
-	}
-
-	cls, err := objc.RegisterClass(className, nsObjectClass, protocols, nil, methods)
+	instance, err := delegateClassPDFViewDelegate.New(&config, []bool{
+		config.PDFViewPerformFind != nil,
+		config.PDFViewPerformGoToPage != nil,
+		config.PDFViewPerformPrint != nil,
+		config.PDFViewOpenPDFForRemoteGoToAction != nil,
+		config.PDFViewWillClickOnLinkWithURL != nil,
+	})
 	if err != nil {
-		panic(fmt.Sprintf("NewPDFViewDelegate: RegisterClass %s: %v", className, err))
+		panic(fmt.Sprintf("NewPDFViewDelegate: %v", err))
 	}
-
-	instance := objc.ID(cls).Send(objc.RegisterName("alloc")).Send(objc.RegisterName("init"))
 	return PDFViewDelegateObjectFromID(instance)
 }
+
+// delegateClassPDFViewDelegate holds the Objective-C classes behind
+// [NewPDFViewDelegate]. Its methods are shared by every object and find the
+// object's [PDFViewDelegateConfig] with [objc.DelegateConfig].
+var delegateClassPDFViewDelegate = objc.NewDelegateClass("PDFViewDelegate",
+	objc.DelegateMethod{
+		Selector: "PDFViewPerformFind:",
+		Fn: func(self objc.ID, _cmd objc.SEL, senderID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*PDFViewDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.PDFViewPerformFind == nil {
+				return
+			}
+			fn := _delegateConfig.PDFViewPerformFind
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("PDFViewDelegate", "PDFViewPerformFind:")
+				}
+			}()
+			sender := PDFViewFromID(senderID)
+			fn(sender)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "PDFViewPerformGoToPage:",
+		Fn: func(self objc.ID, _cmd objc.SEL, senderID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*PDFViewDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.PDFViewPerformGoToPage == nil {
+				return
+			}
+			fn := _delegateConfig.PDFViewPerformGoToPage
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("PDFViewDelegate", "PDFViewPerformGoToPage:")
+				}
+			}()
+			sender := PDFViewFromID(senderID)
+			fn(sender)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "PDFViewPerformPrint:",
+		Fn: func(self objc.ID, _cmd objc.SEL, senderID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*PDFViewDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.PDFViewPerformPrint == nil {
+				return
+			}
+			fn := _delegateConfig.PDFViewPerformPrint
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("PDFViewDelegate", "PDFViewPerformPrint:")
+				}
+			}()
+			sender := PDFViewFromID(senderID)
+			fn(sender)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "PDFViewOpenPDF:forRemoteGoToAction:",
+		Fn: func(self objc.ID, _cmd objc.SEL, senderID objc.ID, actionID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*PDFViewDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.PDFViewOpenPDFForRemoteGoToAction == nil {
+				return
+			}
+			fn := _delegateConfig.PDFViewOpenPDFForRemoteGoToAction
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("PDFViewDelegate", "PDFViewOpenPDF:forRemoteGoToAction:")
+				}
+			}()
+			sender := PDFViewFromID(senderID)
+			action := PDFActionRemoteGoToFromID(actionID)
+			fn(sender, action)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "PDFViewWillClickOnLink:withURL:",
+		Fn: func(self objc.ID, _cmd objc.SEL, senderID objc.ID, urlID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*PDFViewDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.PDFViewWillClickOnLinkWithURL == nil {
+				return
+			}
+			fn := _delegateConfig.PDFViewWillClickOnLinkWithURL
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("PDFViewDelegate", "PDFViewWillClickOnLink:withURL:")
+				}
+			}()
+			sender := PDFViewFromID(senderID)
+			url := foundation.NSURLFromID(urlID)
+			fn(sender, url)
+			_delegateDone = true
+		},
+	},
+)

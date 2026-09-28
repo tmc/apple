@@ -154,6 +154,13 @@ func NewSKVideoNode() SKVideoNode {
 	return rv
 }
 
+// Deprecated: Use [NewSKVideoNode] instead.
+//
+//go:fix inline
+func NewVideoNode() SKVideoNode {
+	return NewSKVideoNode()
+}
+
 // Initializes a video node using an existing [AVPlayer] object.
 //
 // player: A player object.
@@ -176,10 +183,17 @@ func NewSKVideoNode() SKVideoNode {
 // [AVPlayer]: https://developer.apple.com/documentation/AVFoundation/AVPlayer
 //
 // [AVPlayer]: https://developer.apple.com/documentation/AVFoundation/AVPlayer
-func NewVideoNodeWithAVPlayer(player objectivec.IObject) SKVideoNode {
+func NewSKVideoNodeWithAVPlayer(player objectivec.IObject) SKVideoNode {
 	instance := getSKVideoNodeClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithAVPlayer:"), player)
 	return SKVideoNodeFromID(rv)
+}
+
+// Deprecated: Use [NewSKVideoNodeWithAVPlayer] instead.
+//
+//go:fix inline
+func NewVideoNodeWithAVPlayer(player objectivec.IObject) SKVideoNode {
+	return NewSKVideoNodeWithAVPlayer(player)
 }
 
 // Tells you when to initialize a video node that was created from an archive.
@@ -190,10 +204,17 @@ func NewVideoNodeWithAVPlayer(player objectivec.IObject) SKVideoNode {
 // should intialize a video node that was created from an archive.
 //
 // See: https://developer.apple.com/documentation/SpriteKit/SKVideoNode/init(coder:)
-func NewVideoNodeWithCoder(aDecoder foundation.INSCoder) SKVideoNode {
+func NewSKVideoNodeWithCoder(aDecoder foundation.INSCoder) SKVideoNode {
 	instance := getSKVideoNodeClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), aDecoder)
 	return SKVideoNodeFromID(rv)
+}
+
+// Deprecated: Use [NewSKVideoNodeWithCoder] instead.
+//
+//go:fix inline
+func NewVideoNodeWithCoder(aDecoder foundation.INSCoder) SKVideoNode {
+	return NewSKVideoNodeWithCoder(aDecoder)
 }
 
 // Initializes a video node using a video file stored in the app bundle.
@@ -205,14 +226,21 @@ func NewVideoNodeWithCoder(aDecoder foundation.INSCoder) SKVideoNode {
 // An initialized video node.
 //
 // See: https://developer.apple.com/documentation/SpriteKit/SKVideoNode/init(fileNamed:)
-func NewVideoNodeWithFileNamed(videoFile string) SKVideoNode {
+func NewSKVideoNodeWithFileNamed(videoFile string) SKVideoNode {
 	instance := getSKVideoNodeClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithFileNamed:"), objc.String(videoFile))
 	return SKVideoNodeFromID(rv)
 }
 
+// Deprecated: Use [NewSKVideoNodeWithFileNamed] instead.
+//
+//go:fix inline
+func NewVideoNodeWithFileNamed(videoFile string) SKVideoNode {
+	return NewSKVideoNodeWithFileNamed(videoFile)
+}
+
 // See: https://developer.apple.com/documentation/SpriteKit/SKNode/init(fileNamed:securelyWithClasses:)
-func NewVideoNodeWithFileNamedSecurelyWithClassesAndError(filename string, classes foundation.INSSet) (SKVideoNode, error) {
+func NewSKVideoNodeWithFileNamedSecurelyWithClassesAndError(filename string, classes foundation.INSSet) (SKVideoNode, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](objc.ID(getSKVideoNodeClass().class), objc.Sel("nodeWithFileNamed:securelyWithClasses:andError:"), objc.String(filename), classes, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
@@ -225,6 +253,13 @@ func NewVideoNodeWithFileNamedSecurelyWithClassesAndError(filename string, class
 	return SKVideoNodeFromID(rv), nil
 }
 
+// Deprecated: Use [NewSKVideoNodeWithFileNamedSecurelyWithClassesAndError] instead.
+//
+//go:fix inline
+func NewVideoNodeWithFileNamedSecurelyWithClassesAndError(filename string, classes foundation.INSSet) (SKVideoNode, error) {
+	return NewSKVideoNodeWithFileNamedSecurelyWithClassesAndError(filename, classes)
+}
+
 // Initializes a video node using a URL.
 //
 // url: The URL for the video to play.
@@ -234,10 +269,61 @@ func NewVideoNodeWithFileNamedSecurelyWithClassesAndError(filename string, class
 // An initialized video node.
 //
 // See: https://developer.apple.com/documentation/SpriteKit/SKVideoNode/init(url:)
-func NewVideoNodeWithURL(url foundation.NSURL) SKVideoNode {
+func NewSKVideoNodeWithURL(url foundation.NSURL) SKVideoNode {
 	instance := getSKVideoNodeClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithURL:"), url)
 	return SKVideoNodeFromID(rv)
+}
+
+// Deprecated: Use [NewSKVideoNodeWithURL] instead.
+//
+//go:fix inline
+func NewVideoNodeWithURL(url foundation.NSURL) SKVideoNode {
+	return NewSKVideoNodeWithURL(url)
+}
+
+// Initializes a video node using a video file stored in the app bundle.
+//
+// videoFile: The name of the video file.
+//
+// # Return Value
+//
+// An initialized video node.
+//
+// See: https://developer.apple.com/documentation/SpriteKit/SKVideoNode/init(videoFileNamed:)
+func NewSKVideoNodeWithVideoFileNamed(videoFile string) SKVideoNode {
+	instance := getSKVideoNodeClass().Alloc()
+	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithVideoFileNamed:"), objc.String(videoFile))
+	return SKVideoNodeFromID(rv)
+}
+
+// Deprecated: Use [NewSKVideoNodeWithVideoFileNamed] instead.
+//
+//go:fix inline
+func NewVideoNodeWithVideoFileNamed(videoFile string) SKVideoNode {
+	return NewSKVideoNodeWithVideoFileNamed(videoFile)
+}
+
+// Initializes a video node using a URL that points to a video file.
+//
+// url: The URL for the video to play.
+//
+// # Return Value
+//
+// An initialized video node.
+//
+// See: https://developer.apple.com/documentation/SpriteKit/SKVideoNode/init(videoURL:)
+func NewSKVideoNodeWithVideoURL(url foundation.NSURL) SKVideoNode {
+	instance := getSKVideoNodeClass().Alloc()
+	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithVideoURL:"), url)
+	return SKVideoNodeFromID(rv)
+}
+
+// Deprecated: Use [NewSKVideoNodeWithVideoURL] instead.
+//
+//go:fix inline
+func NewVideoNodeWithVideoURL(url foundation.NSURL) SKVideoNode {
+	return NewSKVideoNodeWithVideoURL(url)
 }
 
 // Initializes a video node using an existing [AVPlayer] object.

@@ -148,11 +148,25 @@ func NewAVSpeechSynthesisVoice() AVSpeechSynthesisVoice {
 	return rv
 }
 
+// Deprecated: Use [NewAVSpeechSynthesisVoice] instead.
+//
+//go:fix inline
+func NewSpeechSynthesisVoice() AVSpeechSynthesisVoice {
+	return NewAVSpeechSynthesisVoice()
+}
+
 // See: https://developer.apple.com/documentation/AVFAudio/AVSpeechSynthesisVoice/init(coder:)
-func NewSpeechSynthesisVoiceWithCoder(coder foundation.INSCoder) AVSpeechSynthesisVoice {
+func NewAVSpeechSynthesisVoiceWithCoder(coder foundation.INSCoder) AVSpeechSynthesisVoice {
 	instance := getAVSpeechSynthesisVoiceClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return AVSpeechSynthesisVoiceFromID(rv)
+}
+
+// Deprecated: Use [NewAVSpeechSynthesisVoiceWithCoder] instead.
+//
+//go:fix inline
+func NewSpeechSynthesisVoiceWithCoder(coder foundation.INSCoder) AVSpeechSynthesisVoice {
+	return NewAVSpeechSynthesisVoiceWithCoder(coder)
 }
 
 // Retrieves a voice for the identifier you specify.
@@ -165,9 +179,16 @@ func NewSpeechSynthesisVoiceWithCoder(coder foundation.INSCoder) AVSpeechSynthes
 // voice is available on the device; otherwise, `nil`.
 //
 // See: https://developer.apple.com/documentation/AVFAudio/AVSpeechSynthesisVoice/init(identifier:)
-func NewSpeechSynthesisVoiceWithIdentifier(identifier string) AVSpeechSynthesisVoice {
+func NewAVSpeechSynthesisVoiceWithIdentifier(identifier string) AVSpeechSynthesisVoice {
 	rv := objc.Send[objc.ID](objc.ID(getAVSpeechSynthesisVoiceClass().class), objc.Sel("voiceWithIdentifier:"), objc.String(identifier))
 	return AVSpeechSynthesisVoiceFromID(rv)
+}
+
+// Deprecated: Use [NewAVSpeechSynthesisVoiceWithIdentifier] instead.
+//
+//go:fix inline
+func NewSpeechSynthesisVoiceWithIdentifier(identifier string) AVSpeechSynthesisVoice {
+	return NewAVSpeechSynthesisVoiceWithIdentifier(identifier)
 }
 
 // Retrieves a voice for the BCP 47 code language code you specify.
@@ -188,9 +209,16 @@ func NewSpeechSynthesisVoiceWithIdentifier(identifier string) AVSpeechSynthesisV
 // system’s language and region.
 //
 // See: https://developer.apple.com/documentation/AVFAudio/AVSpeechSynthesisVoice/init(language:)
-func NewSpeechSynthesisVoiceWithLanguage(languageCode string) AVSpeechSynthesisVoice {
+func NewAVSpeechSynthesisVoiceWithLanguage(languageCode string) AVSpeechSynthesisVoice {
 	rv := objc.Send[objc.ID](objc.ID(getAVSpeechSynthesisVoiceClass().class), objc.Sel("voiceWithLanguage:"), objc.String(languageCode))
 	return AVSpeechSynthesisVoiceFromID(rv)
+}
+
+// Deprecated: Use [NewAVSpeechSynthesisVoiceWithLanguage] instead.
+//
+//go:fix inline
+func NewSpeechSynthesisVoiceWithLanguage(languageCode string) AVSpeechSynthesisVoice {
+	return NewAVSpeechSynthesisVoiceWithLanguage(languageCode)
 }
 
 // See: https://developer.apple.com/documentation/AVFAudio/AVSpeechSynthesisVoice/init(coder:)

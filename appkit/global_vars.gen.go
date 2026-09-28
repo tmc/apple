@@ -6,6 +6,7 @@ import (
 	"github.com/ebitengine/purego"
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
+	"github.com/tmc/apple/objectivec"
 )
 
 // NSModalResponse values.
@@ -27,13 +28,15 @@ const (
 	AlertThirdButtonReturn NSModalResponse = 1002
 )
 
-// foundation.NSTimeInterval values.
+// Deprecated NSEventMask values.
 const (
 
-	// EventDurationForever is the longest time duration possible.
+	// AnyEventMask is a mask that matches any type of event.
 	//
-	// See: https://developer.apple.com/documentation/AppKit/NSEvent/foreverDuration
-	EventDurationForever foundation.NSTimeInterval = 1.7976931348623157
+	// Deprecated: Deprecated since macOS 10.12.
+	//
+	// See: https://developer.apple.com/documentation/AppKit/NSAnyEventMask
+	AnyEventMask NSEventMask = 9223372036854775807
 )
 
 // NSWindowLevel values.
@@ -85,6 +88,26 @@ const (
 	TornOffMenuWindowLevel NSWindowLevel = 3
 )
 
+// Deprecated NSWindowLevel values.
+const (
+
+	// DockWindowLevel is the level for the dock.
+	//
+	// Deprecated: Deprecated since macOS 10.13. Deprecated. There is no replacement.
+	//
+	// See: https://developer.apple.com/documentation/AppKit/NSWindow/Level-swift.struct/dock
+	DockWindowLevel NSWindowLevel = 20
+)
+
+// foundation.NSTimeInterval values.
+const (
+
+	// EventDurationForever is the longest time duration possible.
+	//
+	// See: https://developer.apple.com/documentation/AppKit/NSEvent/foreverDuration
+	EventDurationForever foundation.NSTimeInterval = 1.7976931348623157
+)
+
 // int values.
 const (
 
@@ -127,11 +150,26 @@ const (
 	VariableStatusItemLength float64 = -1.0
 )
 
+// Deprecated NSWindowStyleMask values.
+const (
+
+	//
+	// Deprecated: Deprecated since macOS 10.9.
+	//
+	// See: https://developer.apple.com/documentation/AppKit/NSUnscaledWindowMask
+	UnscaledWindowMask NSWindowStyleMask = 1
+)
+
 var (
 	// See: https://developer.apple.com/documentation/AppKit/NSAbortModalException
 	AbortModalException foundation.NSExceptionName
 	// See: https://developer.apple.com/documentation/AppKit/NSAbortPrintingException
 	AbortPrintingException foundation.NSExceptionName
+	//
+	// Deprecated: Deprecated since macOS 10.11.
+	//
+	// See: https://developer.apple.com/documentation/AppKit/NSAccessibilityException
+	AccessibilityException foundation.NSExceptionName
 	// See: https://developer.apple.com/documentation/AppKit/NSAppKitIgnoredException
 	AppKitIgnoredException foundation.NSExceptionName
 	// See: https://developer.apple.com/documentation/AppKit/NSAppKitVirtualMemoryException
@@ -232,6 +270,10 @@ var (
 var (
 	// See: https://developer.apple.com/documentation/AppKit/NSAccessibility-swift.struct/Attribute/activationPoint
 	AccessibilityActivationPointAttribute string
+	// AccessibilityAllowedValuesAttribute is the allowed values in the slider ([NSArray]).
+	//
+	// See: https://developer.apple.com/documentation/AppKit/NSAccessibility-swift.struct/Attribute/allowedValues
+	AccessibilityAllowedValuesAttribute string
 	// See: https://developer.apple.com/documentation/AppKit/NSAccessibility-swift.struct/Attribute/alternateUIVisible
 	AccessibilityAlternateUIVisibleAttribute string
 	// See: https://developer.apple.com/documentation/AppKit/NSAccessibility-swift.struct/Attribute/autoInteractableAttribute
@@ -242,8 +284,24 @@ var (
 	//
 	// See: https://developer.apple.com/documentation/AppKit/NSAccessibility-swift.struct/Attribute/cancelButton
 	AccessibilityCancelButtonAttribute string
+	// AccessibilityChildrenAttribute is the element’s child elements in the accessibility hierarchy ([NSArray]).
+	//
+	// See: https://developer.apple.com/documentation/AppKit/NSAccessibility-swift.struct/Attribute/children
+	AccessibilityChildrenAttribute string
 	// See: https://developer.apple.com/documentation/AppKit/NSAccessibility-swift.struct/Attribute/childrenInNavigationOrderAttribute
 	AccessibilityChildrenInNavigationOrderAttribute string
+	// AccessibilityClearButtonAttribute is the element that represents the clear button in a search field (`id`).
+	//
+	// See: https://developer.apple.com/documentation/AppKit/NSAccessibility-swift.struct/Attribute/clearButton
+	AccessibilityClearButtonAttribute string
+	// AccessibilityCloseButtonAttribute is the element representing the close button (`id`).
+	//
+	// See: https://developer.apple.com/documentation/AppKit/NSAccessibility-swift.struct/Attribute/closeButton
+	AccessibilityCloseButtonAttribute string
+	// AccessibilityColumnCountAttribute is the number of columns in the grid ([NSNumber] as `intValue`).
+	//
+	// See: https://developer.apple.com/documentation/AppKit/NSAccessibility-swift.struct/Attribute/columnCount
+	AccessibilityColumnCountAttribute string
 	// AccessibilityColumnHeaderUIElementsAttribute is the table’s column headers ([NSArray]).
 	//
 	// See: https://developer.apple.com/documentation/AppKit/NSAccessibility-swift.struct/Attribute/columnHeaderUIElements
@@ -286,6 +344,10 @@ var (
 	//
 	// See: https://developer.apple.com/documentation/AppKit/NSAccessibility-swift.struct/Attribute/description
 	AccessibilityDescriptionAttribute string
+	// AccessibilityDisclosedByRowAttribute is the row disclosing this row (`id`).
+	//
+	// See: https://developer.apple.com/documentation/AppKit/NSAccessibility-swift.struct/Attribute/disclosedByRow
+	AccessibilityDisclosedByRowAttribute string
 	// AccessibilityDisclosedRowsAttribute is the rows disclosed by this row ([NSArray]).
 	//
 	// See: https://developer.apple.com/documentation/AppKit/NSAccessibility-swift.struct/Attribute/disclosedRows
@@ -332,6 +394,10 @@ var (
 	//
 	// See: https://developer.apple.com/documentation/AppKit/NSAccessibility-swift.struct/Attribute/focused
 	AccessibilityFocusedAttribute string
+	// AccessibilityFocusedUIElementAttribute is the element with the current focus (`id`).
+	//
+	// See: https://developer.apple.com/documentation/AppKit/NSAccessibility-swift.struct/Attribute/focusedUIElement
+	AccessibilityFocusedUIElementAttribute string
 	// AccessibilityFocusedWindowAttribute is the app’s window that has current focus (`id`).
 	//
 	// See: https://developer.apple.com/documentation/AppKit/NSAccessibility-swift.struct/Attribute/focusedWindow
@@ -348,6 +414,10 @@ var (
 	//
 	// See: https://developer.apple.com/documentation/AppKit/NSAccessibility-swift.struct/Attribute/growArea
 	AccessibilityGrowAreaAttribute string
+	// AccessibilityHandlesAttribute is the drag handles of the item ([NSArray]).
+	//
+	// See: https://developer.apple.com/documentation/AppKit/NSAccessibility-swift.struct/Attribute/handles
+	AccessibilityHandlesAttribute string
 	// AccessibilityHeaderAttribute is the element that represents a table view’s header (`id`).
 	//
 	// See: https://developer.apple.com/documentation/AppKit/NSAccessibility-swift.struct/Attribute/header
@@ -370,6 +440,10 @@ var (
 	//
 	// See: https://developer.apple.com/documentation/AppKit/NSAccessibility-swift.struct/Attribute/horizontalUnitDescription
 	AccessibilityHorizontalUnitDescriptionAttribute string
+	// AccessibilityHorizontalUnitsAttribute is the units that the layout view uses for horizontal values ([NSString]).
+	//
+	// See: https://developer.apple.com/documentation/AppKit/NSAccessibility-swift.struct/Attribute/horizontalUnits
+	AccessibilityHorizontalUnitsAttribute string
 	// AccessibilityIdentifierAttribute is the identity of the element ([NSString]).
 	//
 	// See: https://developer.apple.com/documentation/AppKit/NSAccessibility-swift.struct/Attribute/identifier
@@ -382,6 +456,10 @@ var (
 	//
 	// See: https://developer.apple.com/documentation/AppKit/NSAccessibility-swift.struct/Attribute/index
 	AccessibilityIndexAttribute string
+	// AccessibilityInsertionPointLineNumberAttribute is the line number containing the insertion point ([NSNumber]).
+	//
+	// See: https://developer.apple.com/documentation/AppKit/NSAccessibility-swift.struct/Attribute/insertionPointLineNumber
+	AccessibilityInsertionPointLineNumberAttribute string
 	// AccessibilityLabelUIElementsAttribute is the elements that represent the slider’s labels ([NSArray]).
 	//
 	// See: https://developer.apple.com/documentation/AppKit/NSAccessibility-swift.struct/Attribute/labelUIElements
@@ -392,6 +470,10 @@ var (
 	AccessibilityLabelValueAttribute string
 	// See: https://developer.apple.com/documentation/AppKit/NSAccessibility-swift.struct/Attribute/languageAttribute
 	AccessibilityLanguageAttribute string
+	// AccessibilityLinkedUIElementsAttribute is the elements with which this element is related ([NSArray]).
+	//
+	// See: https://developer.apple.com/documentation/AppKit/NSAccessibility-swift.struct/Attribute/linkedUIElements
+	AccessibilityLinkedUIElementsAttribute string
 	// AccessibilityMainAttribute is a flag that indicates whether the window is the main window ([NSNumber]).
 	//
 	// See: https://developer.apple.com/documentation/AppKit/NSAccessibility-swift.struct/Attribute/main
@@ -400,6 +482,10 @@ var (
 	//
 	// See: https://developer.apple.com/documentation/AppKit/NSAccessibility-swift.struct/Attribute/mainWindow
 	AccessibilityMainWindowAttribute string
+	// AccessibilityMarkerGroupUIElementAttribute is a marker group user interface element (`id`).
+	//
+	// See: https://developer.apple.com/documentation/AppKit/NSAccessibility-swift.struct/Attribute/markerGroupUIElement
+	AccessibilityMarkerGroupUIElementAttribute string
 	// AccessibilityMarkerTypeAttribute is the type of the marker ([NSString]).
 	//
 	// See: https://developer.apple.com/documentation/AppKit/NSAccessibility-swift.struct/Attribute/markerType
@@ -416,6 +502,18 @@ var (
 	//
 	// See: https://developer.apple.com/documentation/AppKit/NSAccessibility-swift.struct/Attribute/markerValues
 	AccessibilityMarkerValuesAttribute string
+	// AccessibilityMatteContentUIElementAttribute is the element that is clipped by the matte (`id`).
+	//
+	// Deprecated: Deprecated since macOS 10.10.
+	//
+	// See: https://developer.apple.com/documentation/AppKit/NSAccessibility-swift.struct/Attribute/matteContentUIElement
+	AccessibilityMatteContentUIElementAttribute string
+	// AccessibilityMatteHoleAttribute is the bounds of the matte hole, in screen coordinates in points ([NSValue] containing an [NSRect]).
+	//
+	// Deprecated: Deprecated since macOS 10.10. Use of these constants is discouraged. Use the new method-based API instead. For more information, see [Accessibility Programming Guide for OS X](<https://developer.apple.com/library/archive/documentation/Accessibility/Conceptual/AccessibilityMacOSX/index.html#//apple_ref/doc/uid/TP40001078>) or [NSAccessibilityProtocol](<https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol>).
+	//
+	// See: https://developer.apple.com/documentation/AppKit/NSAccessibility-swift.struct/Attribute/matteHole
+	AccessibilityMatteHoleAttribute string
 	// AccessibilityMaxValueAttribute is the element’s maximum value (`id`).
 	//
 	// See: https://developer.apple.com/documentation/AppKit/NSAccessibility-swift.struct/Attribute/maxValue
@@ -500,6 +598,10 @@ var (
 	//
 	// See: https://developer.apple.com/documentation/AppKit/NSAccessibility-swift.struct/Attribute/rowHeaderUIElements
 	AccessibilityRowHeaderUIElementsAttribute string
+	// AccessibilityRowIndexRangeAttribute is the row index range of the cell (an [NSValue] instance that contains the row’s starting index and index span in the table).
+	//
+	// See: https://developer.apple.com/documentation/AppKit/NSAccessibility-swift.struct/Attribute/rowIndexRange
+	AccessibilityRowIndexRangeAttribute string
 	// AccessibilityRowsAttribute is the table’s rows ([NSArray]).
 	//
 	// See: https://developer.apple.com/documentation/AppKit/NSAccessibility-swift.struct/Attribute/rows
@@ -540,6 +642,10 @@ var (
 	//
 	// See: https://developer.apple.com/documentation/AppKit/NSAccessibility-swift.struct/Attribute/selected
 	AccessibilitySelectedAttribute string
+	// AccessibilitySelectedCellsAttribute is the table’s selected cells ([NSArray]). This attribute is required for cell-based tables.
+	//
+	// See: https://developer.apple.com/documentation/AppKit/NSAccessibility-swift.struct/Attribute/selectedCells
+	AccessibilitySelectedCellsAttribute string
 	// AccessibilitySelectedChildrenAttribute is the currently selected children of the element ([NSArray]).
 	//
 	// See: https://developer.apple.com/documentation/AppKit/NSAccessibility-swift.struct/Attribute/selectedChildren
@@ -718,10 +824,22 @@ var (
 	AnimationDelayBinding string
 	// See: https://developer.apple.com/documentation/AppKit/NSAnimation/progressMarkUserInfoKey
 	AnimationProgressMark string
+	// ApplicationFileType is cocoa app.
+	//
+	// Deprecated: Deprecated since macOS 10.6.
+	//
+	// See: https://developer.apple.com/documentation/AppKit/NSApplicationFileType
+	ApplicationFileType string
 	// ApplicationLaunchIsDefaultLaunchKey is a Boolean value that indicates if the app launch is a default launch.
 	//
 	// See: https://developer.apple.com/documentation/AppKit/NSApplication/launchIsDefaultUserInfoKey
 	ApplicationLaunchIsDefaultLaunchKey string
+	// ApplicationLaunchRemoteNotificationKey is use this key to access the JSON push-notification payload from the user info dictionary of the `didFinishLaunchingNotification` notification.
+	//
+	// Deprecated: Deprecated since macOS 10.8.
+	//
+	// See: https://developer.apple.com/documentation/AppKit/NSApplicationLaunchRemoteNotificationKey
+	ApplicationLaunchRemoteNotificationKey string
 	// ApplicationLaunchUserNotificationKey is a key that indicates your app was launched because a user activated a notification in the Notification Center.
 	//
 	// See: https://developer.apple.com/documentation/AppKit/NSApplication/launchUserNotificationUserInfoKey
@@ -790,6 +908,12 @@ var (
 	//
 	// See: https://developer.apple.com/documentation/AppKit/NSBindingName/data
 	DataBinding string
+	// DirectoryFileType is directory.
+	//
+	// Deprecated: Deprecated since macOS 10.6.
+	//
+	// See: https://developer.apple.com/documentation/AppKit/NSDirectoryFileType
+	DirectoryFileType string
 	// DisplayPatternTitleBinding is a constant that identifies a display pattern title binding.
 	//
 	// See: https://developer.apple.com/documentation/AppKit/NSBindingName/displayPatternTitle
@@ -822,6 +946,12 @@ var (
 	//
 	// See: https://developer.apple.com/documentation/AppKit/NSBindingName/excludedKeys
 	ExcludedKeysBinding string
+	// FilesystemFileType is file-system mount point.
+	//
+	// Deprecated: Deprecated since macOS 10.6.
+	//
+	// See: https://developer.apple.com/documentation/AppKit/NSFilesystemFileType
+	FilesystemFileType string
 	// FilterPredicateBinding is a constant that identifies a filter predicate binding.
 	//
 	// See: https://developer.apple.com/documentation/AppKit/NSBindingName/filterPredicate
@@ -834,6 +964,12 @@ var (
 	//
 	// See: https://developer.apple.com/documentation/AppKit/NSBindingName/fontBold
 	FontBoldBinding string
+	// FontColorAttribute is an optional [NSData] object that specifies the font color.
+	//
+	// Deprecated: Deprecated since macOS 10.4. Use [foregroundColor](<https://developer.apple.com/documentation/Foundation/NSAttributedString/Key/foregroundColor>) instead.
+	//
+	// See: https://developer.apple.com/documentation/AppKit/NSFontColorAttribute
+	FontColorAttribute string
 	// FontFamilyNameBinding is a constant that identifies a font family name binding.
 	//
 	// See: https://developer.apple.com/documentation/AppKit/NSBindingName/fontFamilyName
@@ -882,6 +1018,12 @@ var (
 	//
 	// See: https://developer.apple.com/documentation/AppKit/NSBindingName/initialValue
 	InitialValueBinding string
+	// InterfaceStyleDefault is for more information, see the function [NSInterfaceStyleForKey].
+	//
+	// Deprecated: Deprecated since macOS 10.8.
+	//
+	// See: https://developer.apple.com/documentation/AppKit/NSInterfaceStyleDefault
+	InterfaceStyleDefault string
 	// IsIndeterminateBinding is a constant that identifies an is indeterminate binding.
 	//
 	// See: https://developer.apple.com/documentation/AppKit/NSBindingName/isIndeterminate
@@ -922,6 +1064,18 @@ var (
 	//
 	// See: https://developer.apple.com/documentation/AppKit/NSBindingName/mixedStateImage
 	MixedStateImageBinding string
+	// NibOwner is the external object that is responsible for the instantiated nib.
+	//
+	// Deprecated: Deprecated since macOS 10.8.
+	//
+	// See: https://developer.apple.com/documentation/AppKit/NSNibOwner
+	NibOwner string
+	// NibTopLevelObjects is an [NSMutableArray] object that, if present, is populated with the top-level objects of the newly instantiated nib.
+	//
+	// Deprecated: Deprecated since macOS 10.8.
+	//
+	// See: https://developer.apple.com/documentation/AppKit/NSNibTopLevelObjects
+	NibTopLevelObjects string
 	// OffStateImageBinding is a constant that identifies an off state image binding.
 	//
 	// See: https://developer.apple.com/documentation/AppKit/NSBindingName/offStateImage
@@ -930,6 +1084,12 @@ var (
 	//
 	// See: https://developer.apple.com/documentation/AppKit/NSBindingName/onStateImage
 	OnStateImageBinding string
+	// PlainFileType is plain (untyped) file.
+	//
+	// Deprecated: Deprecated since macOS 10.6.
+	//
+	// See: https://developer.apple.com/documentation/AppKit/NSPlainFileType
+	PlainFileType string
 	// PopoverCloseReasonKey is the `userInfo` key containing the reason for the [willCloseNotification].
 	//
 	// See: https://developer.apple.com/documentation/AppKit/NSPopover/closeReasonUserInfoKey
@@ -942,6 +1102,37 @@ var (
 	//
 	// See: https://developer.apple.com/documentation/AppKit/NSBindingName/predicate
 	PredicateBinding string
+	//
+	// Deprecated: Deprecated since macOS 10.2. Use the keys described in `Print job attributes` instead.
+	//
+	// See: https://developer.apple.com/documentation/AppKit/NSPrintFormName
+	PrintFormName string
+	//
+	// Deprecated: Deprecated since macOS 10.2.
+	//
+	// See: https://developer.apple.com/documentation/AppKit/NSPrintJobFeatures
+	PrintJobFeatures string
+	//
+	// Deprecated: Deprecated since macOS 10.2.
+	//
+	// See: https://developer.apple.com/documentation/AppKit/NSPrintManualFeed
+	PrintManualFeed string
+	//
+	// Deprecated: Deprecated since macOS 10.2.
+	//
+	// See: https://developer.apple.com/documentation/AppKit/NSPrintPagesPerSheet
+	PrintPagesPerSheet string
+	//
+	// Deprecated: Deprecated since macOS 10.2.
+	//
+	// See: https://developer.apple.com/documentation/AppKit/NSPrintPaperFeed
+	PrintPaperFeed string
+	// PrintSavePath is an [NSString] object that specifies the pathname to which the job file will be saved when the [jobDisposition] is [save].
+	//
+	// Deprecated: Deprecated since macOS 10.6.
+	//
+	// See: https://developer.apple.com/documentation/AppKit/NSPrintSavePath
+	PrintSavePath string
 	// RecentSearchesBinding is a constant that identifies a recent searches binding.
 	//
 	// See: https://developer.apple.com/documentation/AppKit/NSBindingName/recentSearches
@@ -994,6 +1185,12 @@ var (
 	//
 	// See: https://developer.apple.com/documentation/AppKit/NSBindingName/selectionIndexes
 	SelectionIndexesBinding string
+	// ShellCommandFileType is executable shell command.
+	//
+	// Deprecated: Deprecated since macOS 10.6.
+	//
+	// See: https://developer.apple.com/documentation/AppKit/NSShellCommandFileType
+	ShellCommandFileType string
 	// SortDescriptorsBinding is a constant that identifies a sort descriptors binding.
 	//
 	// See: https://developer.apple.com/documentation/AppKit/NSBindingName/sortDescriptors
@@ -1098,6 +1295,10 @@ var (
 var (
 	// See: https://developer.apple.com/documentation/AppKit/NSAccessibilityAnnotationTextAttribute
 	AccessibilityAnnotationTextAttribute foundation.NSAttributedStringKey
+	// AccessibilityAttachmentTextAttribute is text attachment (`id`).
+	//
+	// See: https://developer.apple.com/documentation/AppKit/NSAccessibilityAttachmentTextAttribute
+	AccessibilityAttachmentTextAttribute foundation.NSAttributedStringKey
 	// AccessibilityAutocorrectedTextAttribute is autocorrected text ([NSNumber] as a Boolean value).
 	//
 	// See: https://developer.apple.com/documentation/AppKit/NSAccessibilityAutocorrectedTextAttribute
@@ -1182,6 +1383,12 @@ var (
 	//
 	// See: https://developer.apple.com/documentation/AppKit/NSBaselineOffsetAttributeName
 	BaselineOffsetAttributeName foundation.NSAttributedStringKey
+	// CharacterShapeAttributeName is the character shape attribute.
+	//
+	// Deprecated: Deprecated since macOS 10.11.
+	//
+	// See: https://developer.apple.com/documentation/AppKit/NSCharacterShapeAttributeName
+	CharacterShapeAttributeName foundation.NSAttributedStringKey
 	// CursorAttributeName is the cursor object.
 	//
 	// See: https://developer.apple.com/documentation/AppKit/NSCursorAttributeName
@@ -1290,6 +1497,12 @@ var (
 	//
 	// See: https://developer.apple.com/documentation/AppKit/NSUnderlineStyleAttributeName
 	UnderlineStyleAttributeName foundation.NSAttributedStringKey
+	// UsesScreenFontsDocumentAttribute is the screen fonts attribute.
+	//
+	// Deprecated: Deprecated since macOS 10.11.
+	//
+	// See: https://developer.apple.com/documentation/AppKit/NSUsesScreenFontsDocumentAttribute
+	UsesScreenFontsDocumentAttribute foundation.NSAttributedStringKey
 	// VerticalGlyphFormAttributeName is the vertical glyph form of the text.
 	//
 	// Deprecated: Deprecated since macOS 26.2.
@@ -1742,6 +1955,12 @@ var (
 	//
 	// See: https://developer.apple.com/documentation/AppKit/NSAccessibility-swift.struct/Role/slider
 	AccessibilitySliderRole NSAccessibilityRole
+	// AccessibilitySortButtonRole is the sort button role.
+	//
+	// Deprecated: Deprecated since macOS 10.6.
+	//
+	// See: https://developer.apple.com/documentation/AppKit/NSAccessibilitySortButtonRole
+	AccessibilitySortButtonRole NSAccessibilityRole
 	// AccessibilitySplitGroupRole is the split view role.
 	//
 	// See: https://developer.apple.com/documentation/AppKit/NSAccessibility-swift.struct/Role/splitGroup
@@ -1795,6 +2014,21 @@ var (
 )
 
 var (
+	// AccessibilityAscendingSortDirectionValue is the column is sorted in ascending values.
+	//
+	// See: https://developer.apple.com/documentation/AppKit/NSAccessibility-swift.struct/SortDirectionValue/ascending
+	AccessibilityAscendingSortDirectionValue NSAccessibilitySortDirectionValue
+	// AccessibilityDescendingSortDirectionValue is the column is sorted in descending values.
+	//
+	// See: https://developer.apple.com/documentation/AppKit/NSAccessibility-swift.struct/SortDirectionValue/descending
+	AccessibilityDescendingSortDirectionValue NSAccessibilitySortDirectionValue
+	// AccessibilityUnknownSortDirectionValue is the sort direction is unknown.
+	//
+	// See: https://developer.apple.com/documentation/AppKit/NSAccessibility-swift.struct/SortDirectionValue/unknown
+	AccessibilityUnknownSortDirectionValue NSAccessibilitySortDirectionValue
+)
+
+var (
 	// AccessibilityAttributedStringForRangeParameterizedAttribute is does not use attributes from Appkit/AttributedString.h ([NSAttributedString]).
 	//
 	// See: https://developer.apple.com/documentation/AppKit/NSAccessibility-swift.struct/ParameterizedAttribute/attributedStringForRange
@@ -1803,14 +2037,26 @@ var (
 	//
 	// See: https://developer.apple.com/documentation/AppKit/NSAccessibility-swift.struct/ParameterizedAttribute/boundsForRange
 	AccessibilityBoundsForRangeParameterizedAttribute NSAccessibilityParameterizedAttributeName
+	// AccessibilityCellForColumnAndRowParameterizedAttribute is the cell at the specified row and column.
+	//
+	// See: https://developer.apple.com/documentation/AppKit/NSAccessibility-swift.struct/ParameterizedAttribute/cellForColumnAndRow
+	AccessibilityCellForColumnAndRowParameterizedAttribute NSAccessibilityParameterizedAttributeName
 	// See: https://developer.apple.com/documentation/AppKit/NSAccessibility-swift.struct/ParameterizedAttribute/indexForChildUIElementAttribute
 	AccessibilityIndexForChildUIElementAttribute NSAccessibilityParameterizedAttributeName
 	// See: https://developer.apple.com/documentation/AppKit/NSAccessibility-swift.struct/ParameterizedAttribute/indexForChildUIElementInNavigationOrderAttribute
 	AccessibilityIndexForChildUIElementInNavigationOrderAttribute NSAccessibilityParameterizedAttributeName
+	// AccessibilityLayoutPointForScreenPointParameterizedAttribute is the point in the layout area ([NSValue]) corresponding to the specified point on the screen ([NSValue]).
+	//
+	// See: https://developer.apple.com/documentation/AppKit/NSAccessibility-swift.struct/ParameterizedAttribute/layoutPointForScreenPoint
+	AccessibilityLayoutPointForScreenPointParameterizedAttribute NSAccessibilityParameterizedAttributeName
 	// AccessibilityLayoutSizeForScreenSizeParameterizedAttribute is the size of the layout area in points ([NSValue]) corresponding to the specified screen size ([NSValue]).
 	//
 	// See: https://developer.apple.com/documentation/AppKit/NSAccessibility-swift.struct/ParameterizedAttribute/layoutSizeForScreenSize
 	AccessibilityLayoutSizeForScreenSizeParameterizedAttribute NSAccessibilityParameterizedAttributeName
+	// AccessibilityLineForIndexParameterizedAttribute is the line number ([NSNumber]) of the specified character ([NSNumber]).
+	//
+	// See: https://developer.apple.com/documentation/AppKit/NSAccessibility-swift.struct/ParameterizedAttribute/lineForIndex
+	AccessibilityLineForIndexParameterizedAttribute NSAccessibilityParameterizedAttributeName
 	// AccessibilityRTFForRangeParameterizedAttribute is the RTF data ([NSData]) describing the specified range of characters ([NSValue] containing an [NSRange] value).
 	//
 	// See: https://developer.apple.com/documentation/AppKit/NSAccessibility-swift.struct/ParameterizedAttribute/rtfForRange
@@ -1854,6 +2100,10 @@ var (
 	//
 	// See: https://developer.apple.com/documentation/AppKit/NSAccessibility-swift.struct/Action/cancel
 	AccessibilityCancelAction NSAccessibilityActionName
+	// AccessibilityConfirmAction is an action that simulates pressing Return in the object, such as a text field.
+	//
+	// See: https://developer.apple.com/documentation/AppKit/NSAccessibility-swift.struct/Action/confirm
+	AccessibilityConfirmAction NSAccessibilityActionName
 	// AccessibilityDecrementAction is an action that decrements the value of the object.
 	//
 	// See: https://developer.apple.com/documentation/AppKit/NSAccessibility-swift.struct/Action/decrement
@@ -1911,6 +2161,10 @@ var (
 	//
 	// See: https://developer.apple.com/documentation/AppKit/NSAccessibility-swift.struct/RulerMarkerTypeValue/headIndent
 	AccessibilityHeadIndentMarkerTypeValue NSAccessibilityRulerMarkerTypeValue
+	// AccessibilityLeftTabStopMarkerTypeValue is left tab stop.
+	//
+	// See: https://developer.apple.com/documentation/AppKit/NSAccessibility-swift.struct/RulerMarkerTypeValue/leftTabStop
+	AccessibilityLeftTabStopMarkerTypeValue NSAccessibilityRulerMarkerTypeValue
 	// AccessibilityRightTabStopMarkerTypeValue is right tab stop.
 	//
 	// See: https://developer.apple.com/documentation/AppKit/NSAccessibility-swift.struct/RulerMarkerTypeValue/rightTabStop
@@ -1930,6 +2184,10 @@ var (
 	//
 	// See: https://developer.apple.com/documentation/AppKit/NSAccessibility-swift.struct/RulerUnitValue/centimeters
 	AccessibilityCentimetersUnitValue NSAccessibilityRulerUnitValue
+	// AccessibilityInchesUnitValue is the units are inches.
+	//
+	// See: https://developer.apple.com/documentation/AppKit/NSAccessibility-swift.struct/RulerUnitValue/inches
+	AccessibilityInchesUnitValue NSAccessibilityRulerUnitValue
 	// AccessibilityPicasUnitValue is the units are picas.
 	//
 	// See: https://developer.apple.com/documentation/AppKit/NSAccessibility-swift.struct/RulerUnitValue/picas
@@ -2072,17 +2330,6 @@ var (
 )
 
 var (
-	// AccessibilityDescendingSortDirectionValue is the column is sorted in descending values.
-	//
-	// See: https://developer.apple.com/documentation/AppKit/NSAccessibility-swift.struct/SortDirectionValue/descending
-	AccessibilityDescendingSortDirectionValue NSAccessibilitySortDirectionValue
-	// AccessibilityUnknownSortDirectionValue is the sort direction is unknown.
-	//
-	// See: https://developer.apple.com/documentation/AppKit/NSAccessibility-swift.struct/SortDirectionValue/unknown
-	AccessibilityUnknownSortDirectionValue NSAccessibilitySortDirectionValue
-)
-
-var (
 	// AccessibilityFontFamilyKey is an optional key for a font family.
 	//
 	// See: https://developer.apple.com/documentation/AppKit/NSAccessibility-swift.struct/FontAttributeKey/fontFamily
@@ -2102,6 +2349,10 @@ var (
 )
 
 var (
+	// AccessibilityHorizontalOrientationValue is the element is oriented horizontally.
+	//
+	// See: https://developer.apple.com/documentation/AppKit/NSAccessibility-swift.struct/OrientationValue/horizontal
+	AccessibilityHorizontalOrientationValue NSAccessibilityOrientationValue
 	// AccessibilityUnknownOrientationValue is the element has unknown orientation.
 	//
 	// See: https://developer.apple.com/documentation/AppKit/NSAccessibility-swift.struct/OrientationValue/unknown
@@ -2348,6 +2599,36 @@ var (
 	//
 	// See: https://developer.apple.com/documentation/AppKit/NSControl/textDidEndEditingNotification
 	ControlTextDidEndEditingNotification foundation.NSNotificationName
+	// ControlTintDidChangeNotification is sent after the user changes control tint preference.
+	//
+	// Deprecated: Deprecated since macOS 11.0. Changes to the accent color can be manually observed by implementing -viewDidChangeEffectiveAppearance in a NSView subclass, or by Key-Value Observing the -effectiveAppearance property on NSApplication. Views are automatically redisplayed when the accent color changes.
+	//
+	// See: https://developer.apple.com/documentation/AppKit/NSColor/currentControlTintDidChangeNotification
+	ControlTintDidChangeNotification foundation.NSNotificationName
+	// DrawerDidCloseNotification is posted whenever the drawer is closed.
+	//
+	// Deprecated: Deprecated since macOS 10.13. Drawers are deprecated; consider using NSSplitViewController
+	//
+	// See: https://developer.apple.com/documentation/AppKit/NSDrawer/didCloseNotification
+	DrawerDidCloseNotification foundation.NSNotificationName
+	// DrawerDidOpenNotification is posted whenever the drawer is opened.
+	//
+	// Deprecated: Deprecated since macOS 10.13. Drawers are deprecated; consider using NSSplitViewController
+	//
+	// See: https://developer.apple.com/documentation/AppKit/NSDrawer/didOpenNotification
+	DrawerDidOpenNotification foundation.NSNotificationName
+	// DrawerWillCloseNotification is posted whenever the drawer is about to close.
+	//
+	// Deprecated: Deprecated since macOS 10.13. Drawers are deprecated; consider using NSSplitViewController
+	//
+	// See: https://developer.apple.com/documentation/AppKit/NSDrawer/willCloseNotification
+	DrawerWillCloseNotification foundation.NSNotificationName
+	// DrawerWillOpenNotification is posted whenever the drawer is about to open.
+	//
+	// Deprecated: Deprecated since macOS 10.13. Drawers are deprecated; consider using NSSplitViewController
+	//
+	// See: https://developer.apple.com/documentation/AppKit/NSDrawer/willOpenNotification
+	DrawerWillOpenNotification foundation.NSNotificationName
 	// FontCollectionDidChangeNotification is posted whenever a font collection is changed.
 	//
 	// See: https://developer.apple.com/documentation/AppKit/NSFontCollection/didChangeNotification
@@ -2590,10 +2871,22 @@ var (
 	//
 	// See: https://developer.apple.com/documentation/AppKit/NSView/didUpdateTrackingAreasNotification
 	ViewDidUpdateTrackingAreasNotification foundation.NSNotificationName
+	// ViewFocusDidChangeNotification is deprecated in macOS 10.4 and later. Posted for an [NSView] object and each of its descendants (recursively) whenever the frame or bounds geometry of the view changed.
+	//
+	// Deprecated: Deprecated since macOS 10.4.
+	//
+	// See: https://developer.apple.com/documentation/AppKit/NSViewFocusDidChangeNotification
+	ViewFocusDidChangeNotification foundation.NSNotificationName
 	// ViewFrameDidChangeNotification is a notification that posts when the view’s frame rectangle changes to a new value.
 	//
 	// See: https://developer.apple.com/documentation/AppKit/NSView/frameDidChangeNotification
 	ViewFrameDidChangeNotification foundation.NSNotificationName
+	// ViewGlobalFrameDidChangeNotification is posted whenever an [NSView] object that has attached surfaces (that is, [NSOpenGLContext] objects) moves to a different screen, or other cases where the [NSOpenGLContext] object needs to be updated.
+	//
+	// Deprecated: Deprecated since macOS 10.14. Use NSOpenGLView instead.
+	//
+	// See: https://developer.apple.com/documentation/AppKit/NSView/globalFrameDidChangeNotification
+	ViewGlobalFrameDidChangeNotification foundation.NSNotificationName
 	// WindowDidBecomeKeyNotification is a notification that the window object became the key window.
 	//
 	// See: https://developer.apple.com/documentation/AppKit/NSWindow/didBecomeKeyNotification
@@ -2742,6 +3035,12 @@ var (
 	//
 	// See: https://developer.apple.com/documentation/AppKit/NSWorkspace/didMountNotification
 	WorkspaceDidMountNotification foundation.NSNotificationName
+	// WorkspaceDidPerformFileOperationNotification is posted when a file operation has been performed in the receiving app.
+	//
+	// Deprecated: Deprecated since macOS 10.11.
+	//
+	// See: https://developer.apple.com/documentation/AppKit/NSWorkspace/didPerformFileOperationNotification
+	WorkspaceDidPerformFileOperationNotification foundation.NSNotificationName
 	// WorkspaceDidRenameVolumeNotification is a notification that the workspace posts when a volume changes its name or mount path.
 	//
 	// See: https://developer.apple.com/documentation/AppKit/NSWorkspace/didRenameVolumeNotification
@@ -3049,6 +3348,12 @@ var (
 	//
 	// See: https://developer.apple.com/documentation/AppKit/NSSplitViewItem/unspecifiedDimension
 	SplitViewItemUnspecifiedDimension float64
+	// ViewNoInstrinsicMetric is used to indicate that a view has no intrinsic metric for a given numeric property.
+	//
+	// Deprecated: Deprecated since macOS 10.14.
+	//
+	// See: https://developer.apple.com/documentation/AppKit/NSViewNoInstrinsicMetric
+	ViewNoInstrinsicMetric float64
 	// ViewNoIntrinsicMetric is a value that tells the layout system to ignore the intrinsic size value for a given dimension.
 	//
 	// See: https://developer.apple.com/documentation/AppKit/NSView/noIntrinsicMetric
@@ -3060,6 +3365,12 @@ var (
 )
 
 var (
+	// CalibratedBlackColorSpace is calibrated color space with black and alpha components (pure black is 1.0).
+	//
+	// Deprecated: Deprecated since macOS 10.6.
+	//
+	// See: https://developer.apple.com/documentation/AppKit/NSCalibratedBlackColorSpace
+	CalibratedBlackColorSpace NSColorSpaceName
 	// CalibratedRGBColorSpace is calibrated color space with red, green, blue, and alpha components.
 	//
 	// See: https://developer.apple.com/documentation/AppKit/NSColorSpaceName/calibratedRGB
@@ -3072,6 +3383,12 @@ var (
 	//
 	// See: https://developer.apple.com/documentation/AppKit/NSColorSpaceName/custom
 	CustomColorSpace NSColorSpaceName
+	// DeviceBlackColorSpace is device-dependent color space with black and alpha components (pure black is 1.0).
+	//
+	// Deprecated: Deprecated since macOS 10.6.
+	//
+	// See: https://developer.apple.com/documentation/AppKit/NSDeviceBlackColorSpace
+	DeviceBlackColorSpace NSColorSpaceName
 	// DeviceCMYKColorSpace is device-dependent color space with cyan, magenta, yellow, black, and alpha components.
 	//
 	// See: https://developer.apple.com/documentation/AppKit/NSColorSpaceName/deviceCMYK
@@ -3107,6 +3424,129 @@ var (
 	//
 	// See: https://developer.apple.com/documentation/AppKit/NSCollectionView/elementKindSectionHeader
 	CollectionElementKindSectionHeader NSCollectionViewSupplementaryElementKind
+)
+
+var (
+	// ColorPboardType is [NSColor] data.
+	//
+	// Deprecated: Deprecated since macOS 10.14.
+	//
+	// See: https://developer.apple.com/documentation/AppKit/NSColorPboardType
+	ColorPboardType NSPasteboardType
+	// FileContentsPboardType is a representation of a file’s contents.
+	//
+	// See: https://developer.apple.com/documentation/AppKit/NSPasteboard/PasteboardType/fileContents
+	FileContentsPboardType NSPasteboardType
+	// FilenamesPboardType is an array of [NSString] objects designating one or more filenames.
+	//
+	// Deprecated: Deprecated since macOS 10.14.
+	//
+	// See: https://developer.apple.com/documentation/AppKit/NSFilenamesPboardType
+	FilenamesPboardType NSPasteboardType
+	// FilesPromisePboardType is promised files.
+	//
+	// Deprecated: Deprecated since macOS 10.14.
+	//
+	// See: https://developer.apple.com/documentation/AppKit/NSPasteboard/PasteboardType/filePromise
+	FilesPromisePboardType NSPasteboardType
+	// FindPanelSearchOptionsPboardType is type for the find panel metadata property list.
+	//
+	// See: https://developer.apple.com/documentation/AppKit/NSPasteboard/PasteboardType/findPanelSearchOptions
+	FindPanelSearchOptionsPboardType NSPasteboardType
+	// FontPboardType is font and character information.
+	//
+	// Deprecated: Deprecated since macOS 10.14.
+	//
+	// See: https://developer.apple.com/documentation/AppKit/NSFontPboardType
+	FontPboardType NSPasteboardType
+	// HTMLPboardType is hTML (which an [NSTextView] object can read from, but not write to).
+	//
+	// Deprecated: Deprecated since macOS 10.14.
+	//
+	// See: https://developer.apple.com/documentation/AppKit/NSHTMLPboardType
+	HTMLPboardType NSPasteboardType
+	// InkTextPboardType is ink text data.
+	//
+	// Deprecated: Deprecated since macOS 10.14.
+	//
+	// See: https://developer.apple.com/documentation/AppKit/NSPasteboard/PasteboardType/inkText
+	InkTextPboardType NSPasteboardType
+	// MultipleTextSelectionPboardType is multiple text selection.
+	//
+	// Deprecated: Deprecated since macOS 10.14.
+	//
+	// See: https://developer.apple.com/documentation/AppKit/NSMultipleTextSelectionPboardType
+	MultipleTextSelectionPboardType NSPasteboardType
+	// PDFPboardType is pDF data.
+	//
+	// Deprecated: Deprecated since macOS 10.14.
+	//
+	// See: https://developer.apple.com/documentation/AppKit/NSPDFPboardType
+	PDFPboardType NSPasteboardType
+	// PICTPboardType is quickDraw picture data.
+	//
+	// Deprecated: Deprecated since macOS 10.6.
+	//
+	// See: https://developer.apple.com/documentation/AppKit/NSPICTPboardType
+	PICTPboardType NSPasteboardType
+	// PostScriptPboardType is encapsulated PostScript (EPS) code.
+	//
+	// Deprecated: Deprecated since macOS 10.14.
+	//
+	// See: https://developer.apple.com/documentation/AppKit/NSPasteboard/PasteboardType/postScript
+	PostScriptPboardType NSPasteboardType
+	// RTFDPboardType is rTFD formatted file contents.
+	//
+	// Deprecated: Deprecated since macOS 10.14.
+	//
+	// See: https://developer.apple.com/documentation/AppKit/NSRTFDPboardType
+	RTFDPboardType NSPasteboardType
+	// RTFPboardType is rich Text Format (RTF) data.
+	//
+	// Deprecated: Deprecated since macOS 10.14.
+	//
+	// See: https://developer.apple.com/documentation/AppKit/NSRTFPboardType
+	RTFPboardType NSPasteboardType
+	// RulerPboardType is paragraph formatting information.
+	//
+	// Deprecated: Deprecated since macOS 10.14.
+	//
+	// See: https://developer.apple.com/documentation/AppKit/NSRulerPboardType
+	RulerPboardType NSPasteboardType
+	// SoundPboardType is [NSSound] data.
+	//
+	// See: https://developer.apple.com/documentation/AppKit/NSSoundPboardType
+	SoundPboardType NSPasteboardType
+	// StringPboardType is [NSString] data.
+	//
+	// Deprecated: Deprecated since macOS 10.14.
+	//
+	// See: https://developer.apple.com/documentation/AppKit/NSStringPboardType
+	StringPboardType NSPasteboardType
+	// TIFFPboardType is [NSString] data.
+	//
+	// Deprecated: Deprecated since macOS 10.14. In apps that adopt App Sandbox, use an [NSURL](<https://developer.apple.com/documentation/Foundation/NSURL>) object, a bookmark, or a filename pasteboard type instead. In a nonsandboxed app, you can also use the [string](<https://developer.apple.com/documentation/AppKit/NSPasteboard/PasteboardType/string>) pasteboard type.
+	//
+	// See: https://developer.apple.com/documentation/AppKit/NSTIFFPboardType
+	TIFFPboardType NSPasteboardType
+	// TabularTextPboardType is an [NSString] object containing tab-separated fields of text.
+	//
+	// Deprecated: Deprecated since macOS 10.14.
+	//
+	// See: https://developer.apple.com/documentation/AppKit/NSTabularTextPboardType
+	TabularTextPboardType NSPasteboardType
+	// URLPboardType is [NSURL] data for one file or resource.
+	//
+	// Deprecated: Deprecated since macOS 10.14.
+	//
+	// See: https://developer.apple.com/documentation/AppKit/NSURLPboardType
+	URLPboardType NSPasteboardType
+	// VCardPboardType is vCard data.
+	//
+	// Deprecated: Deprecated since macOS 10.14.
+	//
+	// See: https://developer.apple.com/documentation/AppKit/NSPasteboard/PasteboardType/vCard
+	VCardPboardType NSPasteboardType
 )
 
 var ()
@@ -3196,6 +3636,39 @@ var (
 )
 
 var (
+	// DragPboard is the pasteboard that stores data to be moved as the result of a drag operation.
+	//
+	// Deprecated: Deprecated since macOS 10.13.
+	//
+	// See: https://developer.apple.com/documentation/AppKit/NSPasteboard/Name-swift.struct/dragPboard
+	DragPboard NSPasteboardName
+	// FindPboard is the pasteboard that holds information about the current state of the active application’s find panel.
+	//
+	// Deprecated: Deprecated since macOS 10.13.
+	//
+	// See: https://developer.apple.com/documentation/AppKit/NSPasteboard/Name-swift.struct/findPboard
+	FindPboard NSPasteboardName
+	// FontPboard is the pasteboard that holds font and character information and supports Copy Font and Paste Font commands that may be implemented in a text editor.
+	//
+	// Deprecated: Deprecated since macOS 10.13.
+	//
+	// See: https://developer.apple.com/documentation/AppKit/NSPasteboard/Name-swift.struct/fontPboard
+	FontPboard NSPasteboardName
+	// GeneralPboard is the pasteboard used for ordinary cut, copy, and paste operations.
+	//
+	// Deprecated: Deprecated since macOS 10.13.
+	//
+	// See: https://developer.apple.com/documentation/AppKit/NSPasteboard/Name-swift.struct/generalPboard
+	GeneralPboard NSPasteboardName
+	// RulerPboard is the pasteboard that holds information about paragraph formats and supports the Copy Ruler and Paste Ruler commands implemented in a text editor.
+	//
+	// Deprecated: Deprecated since macOS 10.13.
+	//
+	// See: https://developer.apple.com/documentation/AppKit/NSPasteboard/Name-swift.struct/rulerPboard
+	RulerPboard NSPasteboardName
+)
+
+var (
 	// DraggingImageComponentIconKey is a key for a corresponding value that is a dragging item’s image.
 	//
 	// See: https://developer.apple.com/documentation/AppKit/NSDraggingItem/ImageComponentKey/icon
@@ -3215,21 +3688,6 @@ var (
 	//
 	// See: https://developer.apple.com/documentation/AppKit/NSModalPanelRunLoopMode
 	ModalPanelRunLoopMode foundation.NSRunLoopMode
-)
-
-var (
-	// FileContentsPboardType is a representation of a file’s contents.
-	//
-	// See: https://developer.apple.com/documentation/AppKit/NSPasteboard/PasteboardType/fileContents
-	FileContentsPboardType NSPasteboardType
-	// FindPanelSearchOptionsPboardType is type for the find panel metadata property list.
-	//
-	// See: https://developer.apple.com/documentation/AppKit/NSPasteboard/PasteboardType/findPanelSearchOptions
-	FindPanelSearchOptionsPboardType NSPasteboardType
-	// SoundPboardType is [NSSound] data.
-	//
-	// See: https://developer.apple.com/documentation/AppKit/NSSoundPboardType
-	SoundPboardType NSPasteboardType
 )
 
 var (
@@ -3551,6 +4009,27 @@ var (
 )
 
 var (
+	// MultipleValuesMarker is this marker indicates that a key’s value contains multiple values that differ.
+	//
+	// Deprecated: Deprecated since macOS 11.0.
+	//
+	// See: https://developer.apple.com/documentation/AppKit/NSMultipleValuesMarker
+	MultipleValuesMarker objectivec.Object
+	// NoSelectionMarker is this marker indicates that the controller’s selection is currently empty.
+	//
+	// Deprecated: Deprecated since macOS 11.0.
+	//
+	// See: https://developer.apple.com/documentation/AppKit/NSNoSelectionMarker
+	NoSelectionMarker objectivec.Object
+	// NotApplicableMarker is this marker indicates that an object is not key-value coding compliant for the requested key.
+	//
+	// Deprecated: Deprecated since macOS 11.0.
+	//
+	// See: https://developer.apple.com/documentation/AppKit/NSNotApplicableMarker
+	NotApplicableMarker objectivec.Object
+)
+
+var (
 	// ObservedKeyPathKey is an [NSString] object containing the key path of the binding.
 	//
 	// See: https://developer.apple.com/documentation/AppKit/NSBindingInfoKey/observedKeyPath
@@ -3573,8 +4052,6 @@ var (
 	// See: https://developer.apple.com/documentation/AppKit/NSPasteboardMetadataTypeContentType
 	PasteboardMetadataTypeContentType NSPasteboardMetadataType
 )
-
-var ()
 
 var (
 	// PasteboardURLReadingContentsConformToTypesKey is option for reading URLs to restrict the results to URLs with contents that conform to any of the provided UTI types.
@@ -4159,6 +4636,12 @@ var (
 	//
 	// See: https://developer.apple.com/documentation/AppKit/NSToolbarItem/Identifier/cloudSharing
 	ToolbarCloudSharingItemIdentifier NSToolbarItemIdentifier
+	// ToolbarCustomizeToolbarItemIdentifier is the Customize item, which shows the customization palette.
+	//
+	// Deprecated: Deprecated since macOS 11.0. In macOS 10.7 and later, the customization icon is removed from the toolbar and customization palettes. The system ignores this constant.
+	//
+	// See: https://developer.apple.com/documentation/AppKit/NSToolbarItem/Identifier/customizeToolbar
+	ToolbarCustomizeToolbarItemIdentifier NSToolbarItemIdentifier
 	// ToolbarFlexibleSpaceItemIdentifier is the identifier for a toolbar item that displays an empty space with a flexible width.
 	//
 	// See: https://developer.apple.com/documentation/AppKit/NSToolbarItem/Identifier/flexibleSpace
@@ -4169,6 +4652,12 @@ var (
 	//
 	// See: https://developer.apple.com/documentation/AppKit/NSToolbarItem/Identifier/print
 	ToolbarPrintItemIdentifier NSToolbarItemIdentifier
+	// ToolbarSeparatorItemIdentifier is the Separator item.
+	//
+	// Deprecated: Deprecated since macOS 11.0. In macOS 10.7 and later, the separator icon is removed from the toolbar and customization palettes. The system ignores this constant.
+	//
+	// See: https://developer.apple.com/documentation/AppKit/NSToolbarItem/Identifier/separator
+	ToolbarSeparatorItemIdentifier NSToolbarItemIdentifier
 	// ToolbarShowColorsItemIdentifier is the identifier for a toolbar item that shows the standard color panel.
 	//
 	// See: https://developer.apple.com/documentation/AppKit/NSToolbarItem/Identifier/showColors
@@ -4207,6 +4696,20 @@ var (
 )
 
 var ()
+
+var (
+	// UnderlineByWordMask is draw the underline only underneath words, not underneath whitespace.
+	//
+	// Deprecated: Deprecated since macOS 10.11. Use the [byWord](<https://developer.apple.com/documentation/AppKit/NSUnderlineStyle/byWord>) constant instead.
+	//
+	// See: https://developer.apple.com/documentation/AppKit/NSUnderlineByWordMask
+	UnderlineByWordMask uint
+	//
+	// Deprecated: Deprecated since macOS 10.9.
+	//
+	// See: https://developer.apple.com/documentation/AppKit/NSUnderlineStrikethroughMask
+	UnderlineStrikethroughMask uint
+)
 
 var (
 	// ViewAnimationEffectKey is an effect to apply to the animation.
@@ -4267,6 +4770,12 @@ var (
 	//
 	// See: https://developer.apple.com/documentation/AppKit/NSSpeechSynthesizer/VoiceAttributeKey/individuallySpokenCharacters
 	VoiceIndividuallySpokenCharacters NSVoiceAttributeKey
+	// VoiceLanguage is the language of the voice (currently US English only). An [NSString].
+	//
+	// Deprecated: Deprecated since macOS 10.5.
+	//
+	// See: https://developer.apple.com/documentation/AppKit/NSVoiceLanguage
+	VoiceLanguage NSVoiceAttributeKey
 	// VoiceLocaleIdentifier is the language of the voice. An [NSString].
 	//
 	// See: https://developer.apple.com/documentation/AppKit/NSSpeechSynthesizer/VoiceAttributeKey/localeIdentifier
@@ -4307,6 +4816,69 @@ var (
 )
 
 var (
+	// WorkspaceCompressOperation is compress file. This operation always returns an error.
+	//
+	// Deprecated: Deprecated since macOS 10.11. This operation is unimplemented.
+	//
+	// See: https://developer.apple.com/documentation/AppKit/NSWorkspace/FileOperationName/compressOperation
+	WorkspaceCompressOperation NSWorkspaceFileOperationName
+	// WorkspaceCopyOperation is copy file to destination.
+	//
+	// Deprecated: Deprecated since macOS 10.11. Use -[NSFileManager copyItemAtURL:toURL:error:] instead.
+	//
+	// See: https://developer.apple.com/documentation/AppKit/NSWorkspace/FileOperationName/copyOperation
+	WorkspaceCopyOperation NSWorkspaceFileOperationName
+	// WorkspaceDecompressOperation is decompress file. This operation always returns an error.
+	//
+	// Deprecated: Deprecated since macOS 10.11. This operation is unimplemented.
+	//
+	// See: https://developer.apple.com/documentation/AppKit/NSWorkspace/FileOperationName/decompressOperation
+	WorkspaceDecompressOperation NSWorkspaceFileOperationName
+	// WorkspaceDecryptOperation is decrypt file. This operation always returns an error.
+	//
+	// Deprecated: Deprecated since macOS 10.11. This operation is unimplemented.
+	//
+	// See: https://developer.apple.com/documentation/AppKit/NSWorkspace/FileOperationName/decryptOperation
+	WorkspaceDecryptOperation NSWorkspaceFileOperationName
+	// WorkspaceDestroyOperation is destroy file.
+	//
+	// Deprecated: Deprecated since macOS 10.11. Use -[NSFileManager removeItemAtURL:error:] instead.
+	//
+	// See: https://developer.apple.com/documentation/AppKit/NSWorkspace/FileOperationName/destroyOperation
+	WorkspaceDestroyOperation NSWorkspaceFileOperationName
+	// WorkspaceDuplicateOperation is duplicate file in source directory.
+	//
+	// Deprecated: Deprecated since macOS 10.11. Use -[NSWorkspace duplicateURLs:completionHandler:] instead.
+	//
+	// See: https://developer.apple.com/documentation/AppKit/NSWorkspace/FileOperationName/duplicateOperation
+	WorkspaceDuplicateOperation NSWorkspaceFileOperationName
+	// WorkspaceEncryptOperation is encrypt file. This operation always returns an error.
+	//
+	// Deprecated: Deprecated since macOS 10.11. This operation is unimplemented.
+	//
+	// See: https://developer.apple.com/documentation/AppKit/NSWorkspace/FileOperationName/encryptOperation
+	WorkspaceEncryptOperation NSWorkspaceFileOperationName
+	// WorkspaceLinkOperation is create hard link to file in destination.
+	//
+	// Deprecated: Deprecated since macOS 10.11. Use -[NSFileManager linkItemAtURL:toURL:error:] instead.
+	//
+	// See: https://developer.apple.com/documentation/AppKit/NSWorkspace/FileOperationName/linkOperation
+	WorkspaceLinkOperation NSWorkspaceFileOperationName
+	// WorkspaceMoveOperation is move file to destination.
+	//
+	// Deprecated: Deprecated since macOS 10.11. Use -[NSFileManager moveItemAtURL:toURL:error:] instead.
+	//
+	// See: https://developer.apple.com/documentation/AppKit/NSWorkspace/FileOperationName/moveOperation
+	WorkspaceMoveOperation NSWorkspaceFileOperationName
+	// WorkspaceRecycleOperation is move file to trash.
+	//
+	// Deprecated: Deprecated since macOS 10.11. Use -[NSWorkspace recycleURLs:completionHandler:] instead.
+	//
+	// See: https://developer.apple.com/documentation/AppKit/NSWorkspace/FileOperationName/recycleOperation
+	WorkspaceRecycleOperation NSWorkspaceFileOperationName
+)
+
+var (
 	// WorkspaceDesktopImageAllowClippingKey is a key that contains the behavior to use when clipping the image.
 	//
 	// See: https://developer.apple.com/documentation/AppKit/NSWorkspace/DesktopImageOptionKey/allowClipping
@@ -4319,6 +4891,33 @@ var (
 	//
 	// See: https://developer.apple.com/documentation/AppKit/NSWorkspace/DesktopImageOptionKey/imageScaling
 	WorkspaceDesktopImageScalingKey NSWorkspaceDesktopImageOptionKey
+)
+
+var (
+	// WorkspaceLaunchConfigurationAppleEvent is the value is the first NSAppleEventDescriptor to send to the new app. If an instance of the app is already running, this is sent to that app.
+	//
+	// Deprecated: Deprecated since macOS 11.0. Use -[NSWorkspaceOpenConfiguration setAppleEvent:] instead.
+	//
+	// See: https://developer.apple.com/documentation/AppKit/NSWorkspace/LaunchConfigurationKey/appleEvent
+	WorkspaceLaunchConfigurationAppleEvent NSWorkspaceLaunchConfigurationKey
+	// WorkspaceLaunchConfigurationArchitecture is the value is an NSNumber containing an Mach-O Architecture constant. Ignored if a new instance of the app is not launched.
+	//
+	// Deprecated: Deprecated since macOS 11.0. Do not specify an architecutre. When unspecified, the architecture for a new application instance will be determined based on the available architectures in its executable.
+	//
+	// See: https://developer.apple.com/documentation/AppKit/NSWorkspace/LaunchConfigurationKey/architecture
+	WorkspaceLaunchConfigurationArchitecture NSWorkspaceLaunchConfigurationKey
+	// WorkspaceLaunchConfigurationArguments is the value is an [NSArray] of [NSStrings], passed to the new app in the `argv` parameter. Ignored if a new instance of the app is not launched. This constant is not available to sandboxed apps.
+	//
+	// Deprecated: Deprecated since macOS 11.0. Use -[NSWorkspaceOpenConfiguration setArguments:] instead.
+	//
+	// See: https://developer.apple.com/documentation/AppKit/NSWorkspace/LaunchConfigurationKey/arguments
+	WorkspaceLaunchConfigurationArguments NSWorkspaceLaunchConfigurationKey
+	// WorkspaceLaunchConfigurationEnvironment is the value is an [NSDictionary], mapping [NSStrings] to [NSStrings], containing environment variables to set for the new app. Ignored if a new instance of the app is not launched. This constant is not available to sandboxed apps.
+	//
+	// Deprecated: Deprecated since macOS 11.0. Use -[NSWorkspaceOpenConfiguration setEnvironment:] instead.
+	//
+	// See: https://developer.apple.com/documentation/AppKit/NSWorkspace/LaunchConfigurationKey/environment
+	WorkspaceLaunchConfigurationEnvironment NSWorkspaceLaunchConfigurationKey
 )
 
 func init() {
@@ -4402,6 +5001,16 @@ func init() {
 			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
 			if cstr != nil {
 				AccessibilityActivationPointAttribute = string(objc.GoString(cstr))
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "NSAccessibilityAllowedValuesAttribute"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				AccessibilityAllowedValuesAttribute = string(objc.GoString(cstr))
 			}
 		}
 	}
@@ -4542,6 +5151,26 @@ func init() {
 			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
 			if cstr != nil {
 				AccessibilityArticleSearchKey = NSAccessibilitySearchKey(objc.GoString(cstr))
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "NSAccessibilityAscendingSortDirectionValue"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				AccessibilityAscendingSortDirectionValue = NSAccessibilitySortDirectionValue(objc.GoString(cstr))
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "NSAccessibilityAttachmentTextAttribute"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				AccessibilityAttachmentTextAttribute = foundation.NSAttributedStringKey(objc.GoString(cstr))
 			}
 		}
 	}
@@ -4706,6 +5335,16 @@ func init() {
 		}
 	}
 
+	if ptr, err := purego.Dlsym(frameworkHandle, "NSAccessibilityCellForColumnAndRowParameterizedAttribute"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				AccessibilityCellForColumnAndRowParameterizedAttribute = NSAccessibilityParameterizedAttributeName(objc.GoString(cstr))
+			}
+		}
+	}
+
 	if ptr, err := purego.Dlsym(frameworkHandle, "NSAccessibilityCellRole"); err == nil && ptr != 0 {
 		nsStringID := objc.IDValueAt(ptr)
 		if nsStringID != 0 {
@@ -4756,12 +5395,42 @@ func init() {
 		}
 	}
 
+	if ptr, err := purego.Dlsym(frameworkHandle, "NSAccessibilityChildrenAttribute"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				AccessibilityChildrenAttribute = string(objc.GoString(cstr))
+			}
+		}
+	}
+
 	if ptr, err := purego.Dlsym(frameworkHandle, "NSAccessibilityChildrenInNavigationOrderAttribute"); err == nil && ptr != 0 {
 		nsStringID := objc.IDValueAt(ptr)
 		if nsStringID != 0 {
 			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
 			if cstr != nil {
 				AccessibilityChildrenInNavigationOrderAttribute = string(objc.GoString(cstr))
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "NSAccessibilityClearButtonAttribute"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				AccessibilityClearButtonAttribute = string(objc.GoString(cstr))
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "NSAccessibilityCloseButtonAttribute"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				AccessibilityCloseButtonAttribute = string(objc.GoString(cstr))
 			}
 		}
 	}
@@ -4792,6 +5461,16 @@ func init() {
 			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
 			if cstr != nil {
 				AccessibilityColorWellRole = NSAccessibilityRole(objc.GoString(cstr))
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "NSAccessibilityColumnCountAttribute"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				AccessibilityColumnCountAttribute = string(objc.GoString(cstr))
 			}
 		}
 	}
@@ -4852,6 +5531,16 @@ func init() {
 			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
 			if cstr != nil {
 				AccessibilityComboBoxRole = NSAccessibilityRole(objc.GoString(cstr))
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "NSAccessibilityConfirmAction"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				AccessibilityConfirmAction = NSAccessibilityActionName(objc.GoString(cstr))
 			}
 		}
 	}
@@ -5076,6 +5765,16 @@ func init() {
 		}
 	}
 
+	if ptr, err := purego.Dlsym(frameworkHandle, "NSAccessibilityDisclosedByRowAttribute"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				AccessibilityDisclosedByRowAttribute = string(objc.GoString(cstr))
+			}
+		}
+	}
+
 	if ptr, err := purego.Dlsym(frameworkHandle, "NSAccessibilityDisclosedRowsAttribute"); err == nil && ptr != 0 {
 		nsStringID := objc.IDValueAt(ptr)
 		if nsStringID != 0 {
@@ -5246,6 +5945,16 @@ func init() {
 		}
 	}
 
+	if ptr, err := purego.Dlsym(frameworkHandle, "NSAccessibilityException"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				AccessibilityException = foundation.NSExceptionName(objc.GoString(cstr))
+			}
+		}
+	}
+
 	if ptr, err := purego.Dlsym(frameworkHandle, "NSAccessibilityExpandedAttribute"); err == nil && ptr != 0 {
 		nsStringID := objc.IDValueAt(ptr)
 		if nsStringID != 0 {
@@ -5302,6 +6011,16 @@ func init() {
 			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
 			if cstr != nil {
 				AccessibilityFocusedAttribute = string(objc.GoString(cstr))
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "NSAccessibilityFocusedUIElementAttribute"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				AccessibilityFocusedUIElementAttribute = string(objc.GoString(cstr))
 			}
 		}
 	}
@@ -5526,6 +6245,16 @@ func init() {
 		}
 	}
 
+	if ptr, err := purego.Dlsym(frameworkHandle, "NSAccessibilityHandlesAttribute"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				AccessibilityHandlesAttribute = string(objc.GoString(cstr))
+			}
+		}
+	}
+
 	if ptr, err := purego.Dlsym(frameworkHandle, "NSAccessibilityHeadIndentMarkerTypeValue"); err == nil && ptr != 0 {
 		nsStringID := objc.IDValueAt(ptr)
 		if nsStringID != 0 {
@@ -5686,6 +6415,16 @@ func init() {
 		}
 	}
 
+	if ptr, err := purego.Dlsym(frameworkHandle, "NSAccessibilityHorizontalOrientationValue"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				AccessibilityHorizontalOrientationValue = NSAccessibilityOrientationValue(objc.GoString(cstr))
+			}
+		}
+	}
+
 	if ptr, err := purego.Dlsym(frameworkHandle, "NSAccessibilityHorizontalScrollBarAttribute"); err == nil && ptr != 0 {
 		nsStringID := objc.IDValueAt(ptr)
 		if nsStringID != 0 {
@@ -5706,6 +6445,16 @@ func init() {
 		}
 	}
 
+	if ptr, err := purego.Dlsym(frameworkHandle, "NSAccessibilityHorizontalUnitsAttribute"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				AccessibilityHorizontalUnitsAttribute = string(objc.GoString(cstr))
+			}
+		}
+	}
+
 	if ptr, err := purego.Dlsym(frameworkHandle, "NSAccessibilityIdentifierAttribute"); err == nil && ptr != 0 {
 		nsStringID := objc.IDValueAt(ptr)
 		if nsStringID != 0 {
@@ -5722,6 +6471,16 @@ func init() {
 			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
 			if cstr != nil {
 				AccessibilityImageRole = NSAccessibilityRole(objc.GoString(cstr))
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "NSAccessibilityInchesUnitValue"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				AccessibilityInchesUnitValue = NSAccessibilityRulerUnitValue(objc.GoString(cstr))
 			}
 		}
 	}
@@ -5802,6 +6561,16 @@ func init() {
 			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
 			if cstr != nil {
 				AccessibilityIndexForChildUIElementInNavigationOrderAttribute = NSAccessibilityParameterizedAttributeName(objc.GoString(cstr))
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "NSAccessibilityInsertionPointLineNumberAttribute"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				AccessibilityInsertionPointLineNumberAttribute = string(objc.GoString(cstr))
 			}
 		}
 	}
@@ -5906,6 +6675,16 @@ func init() {
 		}
 	}
 
+	if ptr, err := purego.Dlsym(frameworkHandle, "NSAccessibilityLayoutPointForScreenPointParameterizedAttribute"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				AccessibilityLayoutPointForScreenPointParameterizedAttribute = NSAccessibilityParameterizedAttributeName(objc.GoString(cstr))
+			}
+		}
+	}
+
 	if ptr, err := purego.Dlsym(frameworkHandle, "NSAccessibilityLayoutSizeForScreenSizeParameterizedAttribute"); err == nil && ptr != 0 {
 		nsStringID := objc.IDValueAt(ptr)
 		if nsStringID != 0 {
@@ -5916,12 +6695,32 @@ func init() {
 		}
 	}
 
+	if ptr, err := purego.Dlsym(frameworkHandle, "NSAccessibilityLeftTabStopMarkerTypeValue"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				AccessibilityLeftTabStopMarkerTypeValue = NSAccessibilityRulerMarkerTypeValue(objc.GoString(cstr))
+			}
+		}
+	}
+
 	if ptr, err := purego.Dlsym(frameworkHandle, "NSAccessibilityLevelIndicatorRole"); err == nil && ptr != 0 {
 		nsStringID := objc.IDValueAt(ptr)
 		if nsStringID != 0 {
 			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
 			if cstr != nil {
 				AccessibilityLevelIndicatorRole = NSAccessibilityRole(objc.GoString(cstr))
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "NSAccessibilityLineForIndexParameterizedAttribute"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				AccessibilityLineForIndexParameterizedAttribute = NSAccessibilityParameterizedAttributeName(objc.GoString(cstr))
 			}
 		}
 	}
@@ -5952,6 +6751,16 @@ func init() {
 			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
 			if cstr != nil {
 				AccessibilityLinkTextAttribute = foundation.NSAttributedStringKey(objc.GoString(cstr))
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "NSAccessibilityLinkedUIElementsAttribute"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				AccessibilityLinkedUIElementsAttribute = string(objc.GoString(cstr))
 			}
 		}
 	}
@@ -6066,6 +6875,16 @@ func init() {
 		}
 	}
 
+	if ptr, err := purego.Dlsym(frameworkHandle, "NSAccessibilityMarkerGroupUIElementAttribute"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				AccessibilityMarkerGroupUIElementAttribute = string(objc.GoString(cstr))
+			}
+		}
+	}
+
 	if ptr, err := purego.Dlsym(frameworkHandle, "NSAccessibilityMarkerTypeAttribute"); err == nil && ptr != 0 {
 		nsStringID := objc.IDValueAt(ptr)
 		if nsStringID != 0 {
@@ -6102,6 +6921,26 @@ func init() {
 			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
 			if cstr != nil {
 				AccessibilityMarkerValuesAttribute = string(objc.GoString(cstr))
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "NSAccessibilityMatteContentUIElementAttribute"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				AccessibilityMatteContentUIElementAttribute = string(objc.GoString(cstr))
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "NSAccessibilityMatteHoleAttribute"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				AccessibilityMatteHoleAttribute = string(objc.GoString(cstr))
 			}
 		}
 	}
@@ -6716,6 +7555,16 @@ func init() {
 		}
 	}
 
+	if ptr, err := purego.Dlsym(frameworkHandle, "NSAccessibilityRowIndexRangeAttribute"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				AccessibilityRowIndexRangeAttribute = string(objc.GoString(cstr))
+			}
+		}
+	}
+
 	if ptr, err := purego.Dlsym(frameworkHandle, "NSAccessibilityRowRole"); err == nil && ptr != 0 {
 		nsStringID := objc.IDValueAt(ptr)
 		if nsStringID != 0 {
@@ -6996,6 +7845,16 @@ func init() {
 		}
 	}
 
+	if ptr, err := purego.Dlsym(frameworkHandle, "NSAccessibilitySelectedCellsAttribute"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				AccessibilitySelectedCellsAttribute = string(objc.GoString(cstr))
+			}
+		}
+	}
+
 	if ptr, err := purego.Dlsym(frameworkHandle, "NSAccessibilitySelectedCellsChangedNotification"); err == nil && ptr != 0 {
 		nsStringID := objc.IDValueAt(ptr)
 		if nsStringID != 0 {
@@ -7242,6 +8101,16 @@ func init() {
 			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
 			if cstr != nil {
 				AccessibilitySliderRole = NSAccessibilityRole(objc.GoString(cstr))
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "NSAccessibilitySortButtonRole"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				AccessibilitySortButtonRole = NSAccessibilityRole(objc.GoString(cstr))
 			}
 		}
 	}
@@ -8434,6 +9303,16 @@ func init() {
 		}
 	}
 
+	if ptr, err := purego.Dlsym(frameworkHandle, "NSAppearanceNameLightContent"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				NSAppearanceNames.LightContent = NSAppearanceName(objc.GoString(cstr))
+			}
+		}
+	}
+
 	if ptr, err := purego.Dlsym(frameworkHandle, "NSAppearanceNameVibrantDark"); err == nil && ptr != 0 {
 		nsStringID := objc.IDValueAt(ptr)
 		if nsStringID != 0 {
@@ -8544,12 +9423,32 @@ func init() {
 		}
 	}
 
+	if ptr, err := purego.Dlsym(frameworkHandle, "NSApplicationFileType"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				ApplicationFileType = objc.GoString(cstr)
+			}
+		}
+	}
+
 	if ptr, err := purego.Dlsym(frameworkHandle, "NSApplicationLaunchIsDefaultLaunchKey"); err == nil && ptr != 0 {
 		nsStringID := objc.IDValueAt(ptr)
 		if nsStringID != 0 {
 			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
 			if cstr != nil {
 				ApplicationLaunchIsDefaultLaunchKey = objc.GoString(cstr)
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "NSApplicationLaunchRemoteNotificationKey"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				ApplicationLaunchRemoteNotificationKey = objc.GoString(cstr)
 			}
 		}
 	}
@@ -8868,6 +9767,16 @@ func init() {
 		}
 	}
 
+	if ptr, err := purego.Dlsym(frameworkHandle, "NSCalibratedBlackColorSpace"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				CalibratedBlackColorSpace = NSColorSpaceName(objc.GoString(cstr))
+			}
+		}
+	}
+
 	if ptr, err := purego.Dlsym(frameworkHandle, "NSCalibratedRGBColorSpace"); err == nil && ptr != 0 {
 		nsStringID := objc.IDValueAt(ptr)
 		if nsStringID != 0 {
@@ -8914,6 +9823,16 @@ func init() {
 			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
 			if cstr != nil {
 				CharacterEncodingDocumentOption = NSAttributedStringDocumentReadingOptionKey(objc.GoString(cstr))
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "NSCharacterShapeAttributeName"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				CharacterShapeAttributeName = foundation.NSAttributedStringKey(objc.GoString(cstr))
 			}
 		}
 	}
@@ -8994,6 +9913,16 @@ func init() {
 			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
 			if cstr != nil {
 				ColorPanelColorDidChangeNotification = foundation.NSNotificationName(objc.GoString(cstr))
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "NSColorPboardType"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				ColorPboardType = NSPasteboardType(objc.GoString(cstr))
 			}
 		}
 	}
@@ -9258,6 +10187,16 @@ func init() {
 		}
 	}
 
+	if ptr, err := purego.Dlsym(frameworkHandle, "NSControlTintDidChangeNotification"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				ControlTintDidChangeNotification = foundation.NSNotificationName(objc.GoString(cstr))
+			}
+		}
+	}
+
 	if ptr, err := purego.Dlsym(frameworkHandle, "NSConvertedDocumentAttribute"); err == nil && ptr != 0 {
 		nsStringID := objc.IDValueAt(ptr)
 		if nsStringID != 0 {
@@ -9432,6 +10371,16 @@ func init() {
 		}
 	}
 
+	if ptr, err := purego.Dlsym(frameworkHandle, "NSDeviceBlackColorSpace"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				DeviceBlackColorSpace = NSColorSpaceName(objc.GoString(cstr))
+			}
+		}
+	}
+
 	if ptr, err := purego.Dlsym(frameworkHandle, "NSDeviceCMYKColorSpace"); err == nil && ptr != 0 {
 		nsStringID := objc.IDValueAt(ptr)
 		if nsStringID != 0 {
@@ -9514,6 +10463,16 @@ func init() {
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "NSDirectionalEdgeInsetsZero"); err == nil && ptr != 0 {
 		DirectionalEdgeInsetsZero = objc.ValueAt[NSDirectionalEdgeInsets](ptr)
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "NSDirectoryFileType"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				DirectoryFileType = objc.GoString(cstr)
+			}
+		}
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "NSDisplayNameBindingOption"); err == nil && ptr != 0 {
@@ -9616,6 +10575,16 @@ func init() {
 		}
 	}
 
+	if ptr, err := purego.Dlsym(frameworkHandle, "NSDragPboard"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				DragPboard = NSPasteboardName(objc.GoString(cstr))
+			}
+		}
+	}
+
 	if ptr, err := purego.Dlsym(frameworkHandle, "NSDraggingException"); err == nil && ptr != 0 {
 		nsStringID := objc.IDValueAt(ptr)
 		if nsStringID != 0 {
@@ -9642,6 +10611,46 @@ func init() {
 			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
 			if cstr != nil {
 				DraggingImageComponentLabelKey = NSDraggingImageComponentKey(objc.GoString(cstr))
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "NSDrawerDidCloseNotification"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				DrawerDidCloseNotification = foundation.NSNotificationName(objc.GoString(cstr))
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "NSDrawerDidOpenNotification"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				DrawerDidOpenNotification = foundation.NSNotificationName(objc.GoString(cstr))
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "NSDrawerWillCloseNotification"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				DrawerWillCloseNotification = foundation.NSNotificationName(objc.GoString(cstr))
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "NSDrawerWillOpenNotification"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				DrawerWillOpenNotification = foundation.NSNotificationName(objc.GoString(cstr))
 			}
 		}
 	}
@@ -9746,6 +10755,36 @@ func init() {
 		}
 	}
 
+	if ptr, err := purego.Dlsym(frameworkHandle, "NSFilenamesPboardType"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				FilenamesPboardType = NSPasteboardType(objc.GoString(cstr))
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "NSFilesPromisePboardType"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				FilesPromisePboardType = NSPasteboardType(objc.GoString(cstr))
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "NSFilesystemFileType"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				FilesystemFileType = objc.GoString(cstr)
+			}
+		}
+	}
+
 	if ptr, err := purego.Dlsym(frameworkHandle, "NSFilterPredicateBinding"); err == nil && ptr != 0 {
 		nsStringID := objc.IDValueAt(ptr)
 		if nsStringID != 0 {
@@ -9782,6 +10821,16 @@ func init() {
 			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
 			if cstr != nil {
 				FindPanelSubstringMatch = NSPasteboardTypeFindPanelSearchOptionKey(objc.GoString(cstr))
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "NSFindPboard"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				FindPboard = NSPasteboardName(objc.GoString(cstr))
 			}
 		}
 	}
@@ -9986,6 +11035,16 @@ func init() {
 		}
 	}
 
+	if ptr, err := purego.Dlsym(frameworkHandle, "NSFontColorAttribute"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				FontColorAttribute = objc.GoString(cstr)
+			}
+		}
+	}
+
 	if ptr, err := purego.Dlsym(frameworkHandle, "NSFontDescriptorSystemDesignDefault"); err == nil && ptr != 0 {
 		nsStringID := objc.IDValueAt(ptr)
 		if nsStringID != 0 {
@@ -10136,6 +11195,26 @@ func init() {
 			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
 			if cstr != nil {
 				FontNameBinding = string(objc.GoString(cstr))
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "NSFontPboard"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				FontPboard = NSPasteboardName(objc.GoString(cstr))
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "NSFontPboardType"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				FontPboardType = NSPasteboardType(objc.GoString(cstr))
 			}
 		}
 	}
@@ -10512,6 +11591,16 @@ func init() {
 		}
 	}
 
+	if ptr, err := purego.Dlsym(frameworkHandle, "NSGeneralPboard"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				GeneralPboard = NSPasteboardName(objc.GoString(cstr))
+			}
+		}
+	}
+
 	if ptr, err := purego.Dlsym(frameworkHandle, "NSGlyphInfoAttributeName"); err == nil && ptr != 0 {
 		nsStringID := objc.IDValueAt(ptr)
 		if nsStringID != 0 {
@@ -10564,6 +11653,16 @@ func init() {
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "NSGridViewSizeForContent"); err == nil && ptr != 0 {
 		GridViewSizeForContent = objc.ValueAt[float64](ptr)
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "NSHTMLPboardType"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				HTMLPboardType = NSPasteboardType(objc.GoString(cstr))
+			}
+		}
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "NSHTMLTextDocumentType"); err == nil && ptr != 0 {
@@ -10912,6 +12011,16 @@ func init() {
 			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
 			if cstr != nil {
 				NSImageNames.Computer = NSImageName(objc.GoString(cstr))
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "NSImageNameDotMac"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				NSImageNames.DotMac = NSImageName(objc.GoString(cstr))
 			}
 		}
 	}
@@ -12246,12 +13355,32 @@ func init() {
 		}
 	}
 
+	if ptr, err := purego.Dlsym(frameworkHandle, "NSInkTextPboardType"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				InkTextPboardType = NSPasteboardType(objc.GoString(cstr))
+			}
+		}
+	}
+
 	if ptr, err := purego.Dlsym(frameworkHandle, "NSInsertsNullPlaceholderBindingOption"); err == nil && ptr != 0 {
 		nsStringID := objc.IDValueAt(ptr)
 		if nsStringID != 0 {
 			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
 			if cstr != nil {
 				InsertsNullPlaceholderBindingOption = NSBindingOption(objc.GoString(cstr))
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "NSInterfaceStyleDefault"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				InterfaceStyleDefault = objc.GoString(cstr)
 			}
 		}
 	}
@@ -12550,6 +13679,20 @@ func init() {
 		}
 	}
 
+	if ptr, err := purego.Dlsym(frameworkHandle, "NSMultipleTextSelectionPboardType"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				MultipleTextSelectionPboardType = NSPasteboardType(objc.GoString(cstr))
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "NSMultipleValuesMarker"); err == nil && ptr != 0 {
+		MultipleValuesMarker = objectivec.ObjectFromID(objc.IDValueAt(ptr))
+	}
+
 	if ptr, err := purego.Dlsym(frameworkHandle, "NSMultipleValuesPlaceholderBindingOption"); err == nil && ptr != 0 {
 		nsStringID := objc.IDValueAt(ptr)
 		if nsStringID != 0 {
@@ -12580,6 +13723,30 @@ func init() {
 		}
 	}
 
+	if ptr, err := purego.Dlsym(frameworkHandle, "NSNibOwner"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				NibOwner = objc.GoString(cstr)
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "NSNibTopLevelObjects"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				NibTopLevelObjects = objc.GoString(cstr)
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "NSNoSelectionMarker"); err == nil && ptr != 0 {
+		NoSelectionMarker = objectivec.ObjectFromID(objc.IDValueAt(ptr))
+	}
+
 	if ptr, err := purego.Dlsym(frameworkHandle, "NSNoSelectionPlaceholderBindingOption"); err == nil && ptr != 0 {
 		nsStringID := objc.IDValueAt(ptr)
 		if nsStringID != 0 {
@@ -12588,6 +13755,10 @@ func init() {
 				NoSelectionPlaceholderBindingOption = NSBindingOption(objc.GoString(cstr))
 			}
 		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "NSNotApplicableMarker"); err == nil && ptr != 0 {
+		NotApplicableMarker = objectivec.ObjectFromID(objc.IDValueAt(ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "NSNotApplicablePlaceholderBindingOption"); err == nil && ptr != 0 {
@@ -12786,6 +13957,26 @@ func init() {
 			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
 			if cstr != nil {
 				OutlineViewShowHideButtonKey = NSUserInterfaceItemIdentifier(objc.GoString(cstr))
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "NSPDFPboardType"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				PDFPboardType = NSPasteboardType(objc.GoString(cstr))
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "NSPICTPboardType"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				PICTPboardType = NSPasteboardType(objc.GoString(cstr))
 			}
 		}
 	}
@@ -13050,6 +14241,16 @@ func init() {
 		}
 	}
 
+	if ptr, err := purego.Dlsym(frameworkHandle, "NSPasteboardTypeFindPanelSearchOptions"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				NSPasteboardTypes.FindPanelSearchOptions = NSPasteboardType(objc.GoString(cstr))
+			}
+		}
+	}
+
 	if ptr, err := purego.Dlsym(frameworkHandle, "NSPasteboardTypeFont"); err == nil && ptr != 0 {
 		nsStringID := objc.IDValueAt(ptr)
 		if nsStringID != 0 {
@@ -13220,6 +14421,16 @@ func init() {
 		}
 	}
 
+	if ptr, err := purego.Dlsym(frameworkHandle, "NSPlainFileType"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				PlainFileType = objc.GoString(cstr)
+			}
+		}
+	}
+
 	if ptr, err := purego.Dlsym(frameworkHandle, "NSPlainTextDocumentType"); err == nil && ptr != 0 {
 		nsStringID := objc.IDValueAt(ptr)
 		if nsStringID != 0 {
@@ -13326,6 +14537,16 @@ func init() {
 			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
 			if cstr != nil {
 				PositioningRectBinding = string(objc.GoString(cstr))
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "NSPostScriptPboardType"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				PostScriptPboardType = NSPasteboardType(objc.GoString(cstr))
 			}
 		}
 	}
@@ -13450,6 +14671,16 @@ func init() {
 		}
 	}
 
+	if ptr, err := purego.Dlsym(frameworkHandle, "NSPrintFormName"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				PrintFormName = objc.GoString(cstr)
+			}
+		}
+	}
+
 	if ptr, err := purego.Dlsym(frameworkHandle, "NSPrintHeaderAndFooter"); err == nil && ptr != 0 {
 		nsStringID := objc.IDValueAt(ptr)
 		if nsStringID != 0 {
@@ -13490,6 +14721,16 @@ func init() {
 		}
 	}
 
+	if ptr, err := purego.Dlsym(frameworkHandle, "NSPrintJobFeatures"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				PrintJobFeatures = objc.GoString(cstr)
+			}
+		}
+	}
+
 	if ptr, err := purego.Dlsym(frameworkHandle, "NSPrintJobSavingFileNameExtensionHidden"); err == nil && ptr != 0 {
 		nsStringID := objc.IDValueAt(ptr)
 		if nsStringID != 0 {
@@ -13526,6 +14767,16 @@ func init() {
 			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
 			if cstr != nil {
 				PrintLeftMargin = NSPrintInfoAttributeKey(objc.GoString(cstr))
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "NSPrintManualFeed"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				PrintManualFeed = objc.GoString(cstr)
 			}
 		}
 	}
@@ -13600,6 +14851,16 @@ func init() {
 		}
 	}
 
+	if ptr, err := purego.Dlsym(frameworkHandle, "NSPrintPagesPerSheet"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				PrintPagesPerSheet = objc.GoString(cstr)
+			}
+		}
+	}
+
 	if ptr, err := purego.Dlsym(frameworkHandle, "NSPrintPanelAccessorySummaryItemDescriptionKey"); err == nil && ptr != 0 {
 		nsStringID := objc.IDValueAt(ptr)
 		if nsStringID != 0 {
@@ -13616,6 +14877,16 @@ func init() {
 			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
 			if cstr != nil {
 				PrintPanelAccessorySummaryItemNameKey = NSPrintPanelAccessorySummaryKey(objc.GoString(cstr))
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "NSPrintPaperFeed"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				PrintPaperFeed = objc.GoString(cstr)
 			}
 		}
 	}
@@ -13710,6 +14981,16 @@ func init() {
 		}
 	}
 
+	if ptr, err := purego.Dlsym(frameworkHandle, "NSPrintSavePath"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				PrintSavePath = objc.GoString(cstr)
+			}
+		}
+	}
+
 	if ptr, err := purego.Dlsym(frameworkHandle, "NSPrintScalingFactor"); err == nil && ptr != 0 {
 		nsStringID := objc.IDValueAt(ptr)
 		if nsStringID != 0 {
@@ -13790,12 +15071,32 @@ func init() {
 		}
 	}
 
+	if ptr, err := purego.Dlsym(frameworkHandle, "NSRTFDPboardType"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				RTFDPboardType = NSPasteboardType(objc.GoString(cstr))
+			}
+		}
+	}
+
 	if ptr, err := purego.Dlsym(frameworkHandle, "NSRTFDTextDocumentType"); err == nil && ptr != 0 {
 		nsStringID := objc.IDValueAt(ptr)
 		if nsStringID != 0 {
 			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
 			if cstr != nil {
 				RTFDTextDocumentType = NSAttributedStringDocumentType(objc.GoString(cstr))
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "NSRTFPboardType"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				RTFPboardType = NSPasteboardType(objc.GoString(cstr))
 			}
 		}
 	}
@@ -13956,6 +15257,26 @@ func init() {
 			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
 			if cstr != nil {
 				RuleEditorRowsDidChangeNotification = foundation.NSNotificationName(objc.GoString(cstr))
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "NSRulerPboard"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				RulerPboard = NSPasteboardName(objc.GoString(cstr))
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "NSRulerPboardType"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				RulerPboardType = NSPasteboardType(objc.GoString(cstr))
 			}
 		}
 	}
@@ -14250,6 +15571,96 @@ func init() {
 		}
 	}
 
+	if ptr, err := purego.Dlsym(frameworkHandle, "NSSharingServiceNamePostImageOnFlickr"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				NSSharingServiceNames.PostImageOnFlickr = NSSharingServiceName(objc.GoString(cstr))
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "NSSharingServiceNamePostOnFacebook"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				NSSharingServiceNames.PostOnFacebook = NSSharingServiceName(objc.GoString(cstr))
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "NSSharingServiceNamePostOnLinkedIn"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				NSSharingServiceNames.PostOnLinkedIn = NSSharingServiceName(objc.GoString(cstr))
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "NSSharingServiceNamePostOnSinaWeibo"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				NSSharingServiceNames.PostOnSinaWeibo = NSSharingServiceName(objc.GoString(cstr))
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "NSSharingServiceNamePostOnTencentWeibo"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				NSSharingServiceNames.PostOnTencentWeibo = NSSharingServiceName(objc.GoString(cstr))
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "NSSharingServiceNamePostOnTwitter"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				NSSharingServiceNames.PostOnTwitter = NSSharingServiceName(objc.GoString(cstr))
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "NSSharingServiceNamePostVideoOnTudou"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				NSSharingServiceNames.PostVideoOnTudou = NSSharingServiceName(objc.GoString(cstr))
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "NSSharingServiceNamePostVideoOnVimeo"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				NSSharingServiceNames.PostVideoOnVimeo = NSSharingServiceName(objc.GoString(cstr))
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "NSSharingServiceNamePostVideoOnYouku"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				NSSharingServiceNames.PostVideoOnYouku = NSSharingServiceName(objc.GoString(cstr))
+			}
+		}
+	}
+
 	if ptr, err := purego.Dlsym(frameworkHandle, "NSSharingServiceNameSendViaAirDrop"); err == nil && ptr != 0 {
 		nsStringID := objc.IDValueAt(ptr)
 		if nsStringID != 0 {
@@ -14266,6 +15677,46 @@ func init() {
 			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
 			if cstr != nil {
 				NSSharingServiceNames.UseAsDesktopPicture = NSSharingServiceName(objc.GoString(cstr))
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "NSSharingServiceNameUseAsFacebookProfileImage"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				NSSharingServiceNames.UseAsFacebookProfileImage = NSSharingServiceName(objc.GoString(cstr))
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "NSSharingServiceNameUseAsLinkedInProfileImage"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				NSSharingServiceNames.UseAsLinkedInProfileImage = NSSharingServiceName(objc.GoString(cstr))
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "NSSharingServiceNameUseAsTwitterProfileImage"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				NSSharingServiceNames.UseAsTwitterProfileImage = NSSharingServiceName(objc.GoString(cstr))
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "NSShellCommandFileType"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				ShellCommandFileType = objc.GoString(cstr)
 			}
 		}
 	}
@@ -14896,6 +16347,16 @@ func init() {
 		}
 	}
 
+	if ptr, err := purego.Dlsym(frameworkHandle, "NSStringPboardType"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				StringPboardType = NSPasteboardType(objc.GoString(cstr))
+			}
+		}
+	}
+
 	if ptr, err := purego.Dlsym(frameworkHandle, "NSStrokeColorAttributeName"); err == nil && ptr != 0 {
 		nsStringID := objc.IDValueAt(ptr)
 		if nsStringID != 0 {
@@ -14956,6 +16417,16 @@ func init() {
 		}
 	}
 
+	if ptr, err := purego.Dlsym(frameworkHandle, "NSTIFFPboardType"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				TIFFPboardType = NSPasteboardType(objc.GoString(cstr))
+			}
+		}
+	}
+
 	if ptr, err := purego.Dlsym(frameworkHandle, "NSTabColumnTerminatorsAttributeName"); err == nil && ptr != 0 {
 		nsStringID := objc.IDValueAt(ptr)
 		if nsStringID != 0 {
@@ -15012,6 +16483,16 @@ func init() {
 			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
 			if cstr != nil {
 				TableViewSelectionIsChangingNotification = foundation.NSNotificationName(objc.GoString(cstr))
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "NSTabularTextPboardType"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				TabularTextPboardType = NSPasteboardType(objc.GoString(cstr))
 			}
 		}
 	}
@@ -16216,6 +17697,16 @@ func init() {
 		}
 	}
 
+	if ptr, err := purego.Dlsym(frameworkHandle, "NSToolbarCustomizeToolbarItemIdentifier"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				ToolbarCustomizeToolbarItemIdentifier = NSToolbarItemIdentifier(objc.GoString(cstr))
+			}
+		}
+	}
+
 	if ptr, err := purego.Dlsym(frameworkHandle, "NSToolbarDidRemoveItemNotification"); err == nil && ptr != 0 {
 		nsStringID := objc.IDValueAt(ptr)
 		if nsStringID != 0 {
@@ -16272,6 +17763,16 @@ func init() {
 			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
 			if cstr != nil {
 				ToolbarPrintItemIdentifier = NSToolbarItemIdentifier(objc.GoString(cstr))
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "NSToolbarSeparatorItemIdentifier"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				ToolbarSeparatorItemIdentifier = NSToolbarItemIdentifier(objc.GoString(cstr))
 			}
 		}
 	}
@@ -16546,6 +18047,20 @@ func init() {
 		}
 	}
 
+	if ptr, err := purego.Dlsym(frameworkHandle, "NSURLPboardType"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				URLPboardType = NSPasteboardType(objc.GoString(cstr))
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "NSUnderlineByWordMask"); err == nil && ptr != 0 {
+		UnderlineByWordMask = objc.ValueAt[uint](ptr)
+	}
+
 	if ptr, err := purego.Dlsym(frameworkHandle, "NSUnderlineColorAttributeName"); err == nil && ptr != 0 {
 		nsStringID := objc.IDValueAt(ptr)
 		if nsStringID != 0 {
@@ -16554,6 +18069,10 @@ func init() {
 				UnderlineColorAttributeName = foundation.NSAttributedStringKey(objc.GoString(cstr))
 			}
 		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "NSUnderlineStrikethroughMask"); err == nil && ptr != 0 {
+		UnderlineStrikethroughMask = objc.ValueAt[uint](ptr)
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "NSUnderlineStyleAttributeName"); err == nil && ptr != 0 {
@@ -16572,6 +18091,26 @@ func init() {
 			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
 			if cstr != nil {
 				UserActivityDocumentURLKey = objc.GoString(cstr)
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "NSUsesScreenFontsDocumentAttribute"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				UsesScreenFontsDocumentAttribute = foundation.NSAttributedStringKey(objc.GoString(cstr))
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "NSVCardPboardType"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				VCardPboardType = NSPasteboardType(objc.GoString(cstr))
 			}
 		}
 	}
@@ -16726,12 +18265,32 @@ func init() {
 		}
 	}
 
+	if ptr, err := purego.Dlsym(frameworkHandle, "NSViewFocusDidChangeNotification"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				ViewFocusDidChangeNotification = foundation.NSNotificationName(objc.GoString(cstr))
+			}
+		}
+	}
+
 	if ptr, err := purego.Dlsym(frameworkHandle, "NSViewFrameDidChangeNotification"); err == nil && ptr != 0 {
 		nsStringID := objc.IDValueAt(ptr)
 		if nsStringID != 0 {
 			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
 			if cstr != nil {
 				ViewFrameDidChangeNotification = foundation.NSNotificationName(objc.GoString(cstr))
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "NSViewGlobalFrameDidChangeNotification"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				ViewGlobalFrameDidChangeNotification = foundation.NSNotificationName(objc.GoString(cstr))
 			}
 		}
 	}
@@ -16744,6 +18303,10 @@ func init() {
 				ViewModeDocumentAttribute = NSAttributedStringDocumentAttributeKey(objc.GoString(cstr))
 			}
 		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "NSViewNoInstrinsicMetric"); err == nil && ptr != 0 {
+		ViewNoInstrinsicMetric = objc.ValueAt[float64](ptr)
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "NSViewNoIntrinsicMetric"); err == nil && ptr != 0 {
@@ -16866,6 +18429,16 @@ func init() {
 			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
 			if cstr != nil {
 				VoiceIndividuallySpokenCharacters = NSVoiceAttributeKey(objc.GoString(cstr))
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "NSVoiceLanguage"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				VoiceLanguage = NSVoiceAttributeKey(objc.GoString(cstr))
 			}
 		}
 	}
@@ -17314,6 +18887,46 @@ func init() {
 		}
 	}
 
+	if ptr, err := purego.Dlsym(frameworkHandle, "NSWorkspaceCompressOperation"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				WorkspaceCompressOperation = NSWorkspaceFileOperationName(objc.GoString(cstr))
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "NSWorkspaceCopyOperation"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				WorkspaceCopyOperation = NSWorkspaceFileOperationName(objc.GoString(cstr))
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "NSWorkspaceDecompressOperation"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				WorkspaceDecompressOperation = NSWorkspaceFileOperationName(objc.GoString(cstr))
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "NSWorkspaceDecryptOperation"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				WorkspaceDecryptOperation = NSWorkspaceFileOperationName(objc.GoString(cstr))
+			}
+		}
+	}
+
 	if ptr, err := purego.Dlsym(frameworkHandle, "NSWorkspaceDesktopImageAllowClippingKey"); err == nil && ptr != 0 {
 		nsStringID := objc.IDValueAt(ptr)
 		if nsStringID != 0 {
@@ -17340,6 +18953,16 @@ func init() {
 			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
 			if cstr != nil {
 				WorkspaceDesktopImageScalingKey = NSWorkspaceDesktopImageOptionKey(objc.GoString(cstr))
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "NSWorkspaceDestroyOperation"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				WorkspaceDestroyOperation = NSWorkspaceFileOperationName(objc.GoString(cstr))
 			}
 		}
 	}
@@ -17404,6 +19027,16 @@ func init() {
 		}
 	}
 
+	if ptr, err := purego.Dlsym(frameworkHandle, "NSWorkspaceDidPerformFileOperationNotification"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				WorkspaceDidPerformFileOperationNotification = foundation.NSNotificationName(objc.GoString(cstr))
+			}
+		}
+	}
+
 	if ptr, err := purego.Dlsym(frameworkHandle, "NSWorkspaceDidRenameVolumeNotification"); err == nil && ptr != 0 {
 		nsStringID := objc.IDValueAt(ptr)
 		if nsStringID != 0 {
@@ -17450,6 +19083,96 @@ func init() {
 			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
 			if cstr != nil {
 				WorkspaceDidWakeNotification = foundation.NSNotificationName(objc.GoString(cstr))
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "NSWorkspaceDuplicateOperation"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				WorkspaceDuplicateOperation = NSWorkspaceFileOperationName(objc.GoString(cstr))
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "NSWorkspaceEncryptOperation"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				WorkspaceEncryptOperation = NSWorkspaceFileOperationName(objc.GoString(cstr))
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "NSWorkspaceLaunchConfigurationAppleEvent"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				WorkspaceLaunchConfigurationAppleEvent = NSWorkspaceLaunchConfigurationKey(objc.GoString(cstr))
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "NSWorkspaceLaunchConfigurationArchitecture"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				WorkspaceLaunchConfigurationArchitecture = NSWorkspaceLaunchConfigurationKey(objc.GoString(cstr))
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "NSWorkspaceLaunchConfigurationArguments"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				WorkspaceLaunchConfigurationArguments = NSWorkspaceLaunchConfigurationKey(objc.GoString(cstr))
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "NSWorkspaceLaunchConfigurationEnvironment"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				WorkspaceLaunchConfigurationEnvironment = NSWorkspaceLaunchConfigurationKey(objc.GoString(cstr))
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "NSWorkspaceLinkOperation"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				WorkspaceLinkOperation = NSWorkspaceFileOperationName(objc.GoString(cstr))
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "NSWorkspaceMoveOperation"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				WorkspaceMoveOperation = NSWorkspaceFileOperationName(objc.GoString(cstr))
+			}
+		}
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "NSWorkspaceRecycleOperation"); err == nil && ptr != 0 {
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				WorkspaceRecycleOperation = NSWorkspaceFileOperationName(objc.GoString(cstr))
 			}
 		}
 	}
@@ -17732,6 +19455,8 @@ var NSAppearanceNames struct {
 	Aqua NSAppearanceName
 	// DarkAqua: The standard dark system appearance.
 	DarkAqua NSAppearanceName
+	// LightContent: The standard appearance that can be used by controls in light content areas (not including window-frame areas).
+	LightContent NSAppearanceName
 	// VibrantDark: A dark vibrant appearance, available only in visual effect views.
 	VibrantDark NSAppearanceName
 	// VibrantLight: The light vibrant appearance, available only in visual effect views.
@@ -17848,6 +19573,8 @@ var NSImageNames struct {
 	ColumnViewTemplate NSImageName
 	// Computer: A computer icon.
 	Computer NSImageName
+	// DotMac: A Dot Mac icon.
+	DotMac NSImageName
 	// EnterFullScreenTemplate: An enter full-screen mode template image.
 	EnterFullScreenTemplate NSImageName
 	// Everyone: Permissions for all users.
@@ -18182,6 +19909,8 @@ var NSPasteboardTypes struct {
 	Color NSPasteboardType
 	// FileURL: A file URL.
 	FileURL NSPasteboardType
+	// FindPanelSearchOptions: Type for the Find panel metadata property list.
+	FindPanelSearchOptions NSPasteboardType
 	// Font: Font and character information.
 	Font NSPasteboardType
 	// HTML: Type for HTML content.
@@ -18226,10 +19955,34 @@ var NSSharingServiceNames struct {
 	ComposeEmail NSSharingServiceName
 	// ComposeMessage: A service that uses an item provider’s contents to compose a message.
 	ComposeMessage NSSharingServiceName
+	// PostImageOnFlickr: Posts the image on Flickr.
+	PostImageOnFlickr NSSharingServiceName
+	// PostOnFacebook: Posts the content on Facebook.
+	PostOnFacebook NSSharingServiceName
+	// PostOnLinkedIn: Posts the content on LinkedIn.
+	PostOnLinkedIn NSSharingServiceName
+	// PostOnSinaWeibo: Posts the content on a Sina Weibo, Chinese microblogging (weibo) website. Akin to a hybrid of Twitter and Facebook.
+	PostOnSinaWeibo NSSharingServiceName
+	// PostOnTencentWeibo: Posts the content on a Tencent Weibo, Chinese microblogging (weibo) website.
+	PostOnTencentWeibo NSSharingServiceName
+	// PostOnTwitter: Posts the content on Twitter.
+	PostOnTwitter NSSharingServiceName
+	// PostVideoOnTudou: Posts the video on the video sharing service Tudou, based in the People’s Republic of China.
+	PostVideoOnTudou NSSharingServiceName
+	// PostVideoOnVimeo: Posts the video on the video sharing service Vimeo.
+	PostVideoOnVimeo NSSharingServiceName
+	// PostVideoOnYouku: Posts the video on the video sharing service Youku, based in the People’s Republic of China.
+	PostVideoOnYouku NSSharingServiceName
 	// SendViaAirDrop: A service that sends an item provider’s contents to another device using AirDrop.
 	SendViaAirDrop NSSharingServiceName
 	// UseAsDesktopPicture: A service that sets the item provider’s contents as the current user’s desktop picture.
 	UseAsDesktopPicture NSSharingServiceName
+	// UseAsFacebookProfileImage: Replaces the user’s Facebook profile image with the provided image.
+	UseAsFacebookProfileImage NSSharingServiceName
+	// UseAsLinkedInProfileImage: Replaces the user’s LinkedIn profile image with the provided image.
+	UseAsLinkedInProfileImage NSSharingServiceName
+	// UseAsTwitterProfileImage: Replaces the user’s Twitter profile image with the provided image.
+	UseAsTwitterProfileImage NSSharingServiceName
 }
 
 // NSSliderAccessoryWidths provides typed accessors for [NSSliderAccessoryWidth] constants.

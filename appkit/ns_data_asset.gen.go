@@ -171,6 +171,13 @@ func NewNSDataAsset() NSDataAsset {
 	return rv
 }
 
+// Deprecated: Use [NewNSDataAsset] instead.
+//
+//go:fix inline
+func NewDataAsset() NSDataAsset {
+	return NewNSDataAsset()
+}
+
 // Initializes and returns an object with a reference to the named data asset
 // in an asset catalog.
 //
@@ -191,10 +198,17 @@ func NewNSDataAsset() NSDataAsset {
 // data set.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSDataAsset/init(name:)
-func NewDataAssetWithName(name NSDataAssetName) NSDataAsset {
+func NewNSDataAssetWithName(name NSDataAssetName) NSDataAsset {
 	instance := getNSDataAssetClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithName:"), objc.String(string(name)))
 	return NSDataAssetFromID(rv)
+}
+
+// Deprecated: Use [NewNSDataAssetWithName] instead.
+//
+//go:fix inline
+func NewDataAssetWithName(name NSDataAssetName) NSDataAsset {
+	return NewNSDataAssetWithName(name)
 }
 
 // Initializes and returns an object with a reference to the named data asset
@@ -220,10 +234,17 @@ func NewDataAssetWithName(name NSDataAssetName) NSDataAsset {
 // `bundle` parameter for the named data set.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSDataAsset/init(name:bundle:)
-func NewDataAssetWithNameBundle(name NSDataAssetName, bundle foundation.NSBundle) NSDataAsset {
+func NewNSDataAssetWithNameBundle(name NSDataAssetName, bundle foundation.NSBundle) NSDataAsset {
 	instance := getNSDataAssetClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithName:bundle:"), objc.String(string(name)), bundle)
 	return NSDataAssetFromID(rv)
+}
+
+// Deprecated: Use [NewNSDataAssetWithNameBundle] instead.
+//
+//go:fix inline
+func NewDataAssetWithNameBundle(name NSDataAssetName, bundle foundation.NSBundle) NSDataAsset {
+	return NewNSDataAssetWithNameBundle(name, bundle)
 }
 
 // Initializes and returns an object with a reference to the named data asset

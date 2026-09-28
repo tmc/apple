@@ -139,6 +139,13 @@ func NewWKDownload() WKDownload {
 	return rv
 }
 
+// Deprecated: Use [NewWKDownload] instead.
+//
+//go:fix inline
+func NewDownload() WKDownload {
+	return NewWKDownload()
+}
+
 // Cancels the download, and optionally captures data so that you can resume
 // the download later.
 //

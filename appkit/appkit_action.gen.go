@@ -11,7 +11,7 @@ import (
 type Actionable interface {
 	objectivec.IObject
 	SetTarget(objectivec.IObject)
-	SetAction(objectivec.SEL)
+	SetAction(objc.SEL)
 }
 
 // SetActionHandler sets fn as the control's action handler, replacing
@@ -28,7 +28,7 @@ func (b NSButtonTouchBarItem) SetActionHandler(fn func()) {
 	}
 	target, sel := objc.NewActionTarget(b.ID, func(_ objc.ID) { fn() })
 	b.SetTarget(objectivec.Object{ID: target})
-	b.SetAction(objectivec.SEL(sel))
+	b.SetAction(objc.SEL(sel))
 }
 
 // SetActionHandler sets fn as the control's action handler, replacing
@@ -45,7 +45,7 @@ func (c NSCell) SetActionHandler(fn func()) {
 	}
 	target, sel := objc.NewActionTarget(c.ID, func(_ objc.ID) { fn() })
 	c.SetTarget(objectivec.Object{ID: target})
-	c.SetAction(objectivec.SEL(sel))
+	c.SetAction(objc.SEL(sel))
 }
 
 // SetActionHandler sets fn as the control's action handler, replacing
@@ -79,7 +79,7 @@ func (c NSColorPickerTouchBarItem) SetActionHandler(fn func()) {
 	}
 	target, sel := objc.NewActionTarget(c.ID, func(_ objc.ID) { fn() })
 	c.SetTarget(objectivec.Object{ID: target})
-	c.SetAction(objectivec.SEL(sel))
+	c.SetAction(objc.SEL(sel))
 }
 
 // SetActionHandler sets fn as the control's action handler, replacing
@@ -96,7 +96,7 @@ func (c NSControl) SetActionHandler(fn func()) {
 	}
 	target, sel := objc.NewActionTarget(c.ID, func(_ objc.ID) { fn() })
 	c.SetTarget(objectivec.Object{ID: target})
-	c.SetAction(objectivec.SEL(sel))
+	c.SetAction(objc.SEL(sel))
 }
 
 // SetActionHandler sets fn as the control's action handler, replacing
@@ -113,7 +113,7 @@ func (f NSFontManager) SetActionHandler(fn func()) {
 	}
 	target, sel := objc.NewActionTarget(f.ID, func(_ objc.ID) { fn() })
 	f.SetTarget(objectivec.Object{ID: target})
-	f.SetAction(objectivec.SEL(sel))
+	f.SetAction(objc.SEL(sel))
 }
 
 // SetActionHandler sets fn as the control's action handler, replacing
@@ -130,7 +130,7 @@ func (g NSGestureRecognizer) SetActionHandler(fn func()) {
 	}
 	target, sel := objc.NewActionTarget(g.ID, func(_ objc.ID) { fn() })
 	g.SetTarget(objectivec.Object{ID: target})
-	g.SetAction(objectivec.SEL(sel))
+	g.SetAction(objc.SEL(sel))
 }
 
 // SetActionHandler sets fn as the control's action handler, replacing
@@ -147,7 +147,7 @@ func (m NSMenuItem) SetActionHandler(fn func()) {
 	}
 	target, sel := objc.NewActionTarget(m.ID, func(_ objc.ID) { fn() })
 	m.SetTarget(objectivec.Object{ID: target})
-	m.SetAction(objectivec.SEL(sel))
+	m.SetAction(objc.SEL(sel))
 }
 
 // SetActionHandler sets fn as the control's action handler, replacing
@@ -164,7 +164,7 @@ func (p NSPickerTouchBarItem) SetActionHandler(fn func()) {
 	}
 	target, sel := objc.NewActionTarget(p.ID, func(_ objc.ID) { fn() })
 	p.SetTarget(objectivec.Object{ID: target})
-	p.SetAction(objectivec.SEL(sel))
+	p.SetAction(objc.SEL(sel))
 }
 
 // SetActionHandler sets fn as the control's action handler, replacing
@@ -181,7 +181,24 @@ func (s NSSliderTouchBarItem) SetActionHandler(fn func()) {
 	}
 	target, sel := objc.NewActionTarget(s.ID, func(_ objc.ID) { fn() })
 	s.SetTarget(objectivec.Object{ID: target})
-	s.SetAction(objectivec.SEL(sel))
+	s.SetAction(objc.SEL(sel))
+}
+
+// SetActionHandler sets fn as the control's action handler, replacing
+// any previous handler or target/action pair (last wins, matching
+// ObjC's single target/action semantics). The handler always runs on
+// the main thread. Its lifetime is tied to the control; no manual
+// cleanup is required. SetActionHandler(nil) clears the action.
+func (s NSStatusItem) SetActionHandler(fn func()) {
+	if fn == nil {
+		s.SetTarget(nil)
+		s.SetAction(0)
+		objc.ClearActionTarget(s.ID)
+		return
+	}
+	target, sel := objc.NewActionTarget(s.ID, func(_ objc.ID) { fn() })
+	s.SetTarget(objectivec.Object{ID: target})
+	s.SetAction(objc.SEL(sel))
 }
 
 // SetActionHandler sets fn as the control's action handler, replacing
@@ -198,7 +215,7 @@ func (s NSStepperTouchBarItem) SetActionHandler(fn func()) {
 	}
 	target, sel := objc.NewActionTarget(s.ID, func(_ objc.ID) { fn() })
 	s.SetTarget(objectivec.Object{ID: target})
-	s.SetAction(objectivec.SEL(sel))
+	s.SetAction(objc.SEL(sel))
 }
 
 // SetActionHandler sets fn as the control's action handler, replacing
@@ -215,5 +232,5 @@ func (t NSToolbarItem) SetActionHandler(fn func()) {
 	}
 	target, sel := objc.NewActionTarget(t.ID, func(_ objc.ID) { fn() })
 	t.SetTarget(objectivec.Object{ID: target})
-	t.SetAction(objectivec.SEL(sel))
+	t.SetAction(objc.SEL(sel))
 }

@@ -201,15 +201,29 @@ func NewNSTextSelectionNavigation() NSTextSelectionNavigation {
 	return rv
 }
 
+// Deprecated: Use [NewNSTextSelectionNavigation] instead.
+//
+//go:fix inline
+func NewTextSelectionNavigation() NSTextSelectionNavigation {
+	return NewNSTextSelectionNavigation()
+}
+
 // Creates a new object using the text selection data source you provide.
 //
 // dataSource: An [NSTextSelectionDataSource].
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextSelectionNavigation/init(dataSource:)
-func NewTextSelectionNavigationWithDataSource(dataSource NSTextSelectionDataSource) NSTextSelectionNavigation {
+func NewNSTextSelectionNavigationWithDataSource(dataSource NSTextSelectionDataSource) NSTextSelectionNavigation {
 	instance := getNSTextSelectionNavigationClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDataSource:"), dataSource)
 	return NSTextSelectionNavigationFromID(rv)
+}
+
+// Deprecated: Use [NewNSTextSelectionNavigationWithDataSource] instead.
+//
+//go:fix inline
+func NewTextSelectionNavigationWithDataSource(dataSource NSTextSelectionDataSource) NSTextSelectionNavigation {
+	return NewNSTextSelectionNavigationWithDataSource(dataSource)
 }
 
 // Creates a new object using the text selection data source you provide.

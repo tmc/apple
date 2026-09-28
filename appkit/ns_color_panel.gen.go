@@ -210,6 +210,13 @@ func NewNSColorPanel() NSColorPanel {
 	return rv
 }
 
+// Deprecated: Use [NewNSColorPanel] instead.
+//
+//go:fix inline
+func NewColorPanel() NSColorPanel {
+	return NewNSColorPanel()
+}
+
 // Creates a titled window that contains the specified content view
 // controller.
 //
@@ -235,9 +242,16 @@ func NewNSColorPanel() NSColorPanel {
 // retained to keep the window instance alive.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSWindow/init(contentViewController:)
-func NewColorPanelWindowWithContentViewController(contentViewController INSViewController) NSColorPanel {
+func NewNSColorPanelWindowWithContentViewController(contentViewController INSViewController) NSColorPanel {
 	rv := objc.Send[objc.ID](objc.ID(getNSColorPanelClass().class), objc.Sel("windowWithContentViewController:"), contentViewController)
 	return NSColorPanelFromID(rv)
+}
+
+// Deprecated: Use [NewNSColorPanelWindowWithContentViewController] instead.
+//
+//go:fix inline
+func NewColorPanelWindowWithContentViewController(contentViewController INSViewController) NSColorPanel {
+	return NewNSColorPanelWindowWithContentViewController(contentViewController)
 }
 
 // Creates a new responder object with data in an unarchiver.
@@ -245,10 +259,17 @@ func NewColorPanelWindowWithContentViewController(contentViewController INSViewC
 // coder: An unarchiver object.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSResponder/init(coder:)
-func NewColorPanelWithCoder(coder foundation.INSCoder) NSColorPanel {
+func NewNSColorPanelWithCoder(coder foundation.INSCoder) NSColorPanel {
 	instance := getNSColorPanelClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSColorPanelFromID(rv)
+}
+
+// Deprecated: Use [NewNSColorPanelWithCoder] instead.
+//
+//go:fix inline
+func NewColorPanelWithCoder(coder foundation.INSCoder) NSColorPanel {
+	return NewNSColorPanelWithCoder(coder)
 }
 
 // Initializes the window with the specified values.
@@ -293,10 +314,17 @@ func NewColorPanelWithCoder(coder foundation.INSCoder) NSColorPanel {
 //
 // [NSWindow.StyleMask]: https://developer.apple.com/documentation/AppKit/NSWindow/StyleMask-swift.struct
 // [NSWindow.BackingStoreType]: https://developer.apple.com/documentation/AppKit/NSWindow/BackingStoreType
-func NewColorPanelWithContentRectStyleMaskBackingDefer(contentRect corefoundation.CGRect, style NSWindowStyleMask, backingStoreType NSBackingStoreType, flag bool) NSColorPanel {
+func NewNSColorPanelWithContentRectStyleMaskBackingDefer(contentRect corefoundation.CGRect, style NSWindowStyleMask, backingStoreType NSBackingStoreType, flag bool) NSColorPanel {
 	instance := getNSColorPanelClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithContentRect:styleMask:backing:defer:"), contentRect, style, backingStoreType, flag)
 	return NSColorPanelFromID(rv)
+}
+
+// Deprecated: Use [NewNSColorPanelWithContentRectStyleMaskBackingDefer] instead.
+//
+//go:fix inline
+func NewColorPanelWithContentRectStyleMaskBackingDefer(contentRect corefoundation.CGRect, style NSWindowStyleMask, backingStoreType NSBackingStoreType, flag bool) NSColorPanel {
+	return NewNSColorPanelWithContentRectStyleMaskBackingDefer(contentRect, style, backingStoreType, flag)
 }
 
 // Initializes an allocated window with the specified values.
@@ -344,10 +372,17 @@ func NewColorPanelWithContentRectStyleMaskBackingDefer(contentRect corefoundatio
 //
 // [NSWindow.StyleMask]: https://developer.apple.com/documentation/AppKit/NSWindow/StyleMask-swift.struct
 // [NSWindow.BackingStoreType]: https://developer.apple.com/documentation/AppKit/NSWindow/BackingStoreType
-func NewColorPanelWithContentRectStyleMaskBackingDeferScreen(contentRect corefoundation.CGRect, style NSWindowStyleMask, backingStoreType NSBackingStoreType, flag bool, screen INSScreen) NSColorPanel {
+func NewNSColorPanelWithContentRectStyleMaskBackingDeferScreen(contentRect corefoundation.CGRect, style NSWindowStyleMask, backingStoreType NSBackingStoreType, flag bool, screen INSScreen) NSColorPanel {
 	instance := getNSColorPanelClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithContentRect:styleMask:backing:defer:screen:"), contentRect, style, backingStoreType, flag, screen)
 	return NSColorPanelFromID(rv)
+}
+
+// Deprecated: Use [NewNSColorPanelWithContentRectStyleMaskBackingDeferScreen] instead.
+//
+//go:fix inline
+func NewColorPanelWithContentRectStyleMaskBackingDeferScreen(contentRect corefoundation.CGRect, style NSWindowStyleMask, backingStoreType NSBackingStoreType, flag bool, screen INSScreen) NSColorPanel {
+	return NewNSColorPanelWithContentRectStyleMaskBackingDeferScreen(contentRect, style, backingStoreType, flag, screen)
 }
 
 // Sets the color panel’s action message.

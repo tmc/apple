@@ -117,6 +117,13 @@ func NewAVAudioUnitTimePitch() AVAudioUnitTimePitch {
 	return rv
 }
 
+// Deprecated: Use [NewAVAudioUnitTimePitch] instead.
+//
+//go:fix inline
+func NewAudioUnitTimePitch() AVAudioUnitTimePitch {
+	return NewAVAudioUnitTimePitch()
+}
+
 // Creates a time effect audio unit with the specified description.
 //
 // audioComponentDescription: The description of the audio unit to create.
@@ -132,10 +139,17 @@ func NewAVAudioUnitTimePitch() AVAudioUnitTimePitch {
 // raises an exception.
 //
 // See: https://developer.apple.com/documentation/AVFAudio/AVAudioUnitTimeEffect/init(audioComponentDescription:)
-func NewAudioUnitTimePitchWithAudioComponentDescription(audioComponentDescription audiotoolbox.AudioComponentDescription) AVAudioUnitTimePitch {
+func NewAVAudioUnitTimePitchWithAudioComponentDescription(audioComponentDescription audiotoolbox.AudioComponentDescription) AVAudioUnitTimePitch {
 	instance := getAVAudioUnitTimePitchClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithAudioComponentDescription:"), audioComponentDescription)
 	return AVAudioUnitTimePitchFromID(rv)
+}
+
+// Deprecated: Use [NewAVAudioUnitTimePitchWithAudioComponentDescription] instead.
+//
+//go:fix inline
+func NewAudioUnitTimePitchWithAudioComponentDescription(audioComponentDescription audiotoolbox.AudioComponentDescription) AVAudioUnitTimePitch {
+	return NewAVAudioUnitTimePitchWithAudioComponentDescription(audioComponentDescription)
 }
 
 // The amount of overlap between segments of the input audio signal.

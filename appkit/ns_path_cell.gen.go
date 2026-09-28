@@ -275,8 +275,8 @@ type INSPathCell interface {
 	// Topic: Setting the Double-Click Action
 
 	// Sets the receiver’s double-click action.
-	DoubleAction() objectivec.SEL
-	SetDoubleAction(value objectivec.SEL)
+	DoubleAction() objc.SEL
+	SetDoubleAction(value objc.SEL)
 
 	// Topic: Setting the Path
 
@@ -329,6 +329,13 @@ func NewNSPathCell() NSPathCell {
 	return rv
 }
 
+// Deprecated: Use [NewNSPathCell] instead.
+//
+//go:fix inline
+func NewPathCell() NSPathCell {
+	return NewNSPathCell()
+}
+
 // Returns an [NSCell] object initialized with the specified image and set to
 // have the cell’s default menu.
 //
@@ -345,10 +352,17 @@ func NewNSPathCell() NSPathCell {
 // subclassing. See [NSCell] for the complete list.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSCell/init(imageCell:)
-func NewPathCellImageCell(image INSImage) NSPathCell {
+func NewNSPathCellImageCell(image INSImage) NSPathCell {
 	instance := getNSPathCellClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initImageCell:"), image)
 	return NSPathCellFromID(rv)
+}
+
+// Deprecated: Use [NewNSPathCellImageCell] instead.
+//
+//go:fix inline
+func NewPathCellImageCell(image INSImage) NSPathCell {
+	return NewNSPathCellImageCell(image)
 }
 
 // Returns an NSCell object initialized with the specified string and set to
@@ -370,17 +384,31 @@ func NewPathCellImageCell(image INSImage) NSPathCell {
 // subclassing. See [NSCell] for the complete list.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSCell/init(textCell:)
-func NewPathCellTextCell(string_ string) NSPathCell {
+func NewNSPathCellTextCell(string_ string) NSPathCell {
 	instance := getNSPathCellClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initTextCell:"), objc.String(string_))
 	return NSPathCellFromID(rv)
 }
 
+// Deprecated: Use [NewNSPathCellTextCell] instead.
+//
+//go:fix inline
+func NewPathCellTextCell(string_ string) NSPathCell {
+	return NewNSPathCellTextCell(string_)
+}
+
 // See: https://developer.apple.com/documentation/AppKit/NSCell/init(coder:)
-func NewPathCellWithCoder(coder foundation.INSCoder) NSPathCell {
+func NewNSPathCellWithCoder(coder foundation.INSCoder) NSPathCell {
 	instance := getNSPathCellClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSPathCellFromID(rv)
+}
+
+// Deprecated: Use [NewNSPathCellWithCoder] instead.
+//
+//go:fix inline
+func NewPathCellWithCoder(coder foundation.INSCoder) NSPathCell {
+	return NewNSPathCellWithCoder(coder)
 }
 
 // Displays the cell component over which the mouse is hovering.
@@ -745,11 +773,11 @@ func (p NSPathCell) SetPathComponentCells(value []NSPathComponentCell) {
 // Sets the receiver’s double-click action.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSPathCell/doubleAction
-func (p NSPathCell) DoubleAction() objectivec.SEL {
+func (p NSPathCell) DoubleAction() objc.SEL {
 	rv := objc.Send[objc.SEL](p.ID, objc.Sel("doubleAction"))
-	return objectivec.SEL(rv)
+	return rv
 }
-func (p NSPathCell) SetDoubleAction(value objectivec.SEL) {
+func (p NSPathCell) SetDoubleAction(value objc.SEL) {
 	objc.Send[struct{}](p.ID, objc.Sel("setDoubleAction:"), value)
 }
 
@@ -814,9 +842,9 @@ func (p NSPathCell) SetDelegate(value NSPathCellDelegate) {
 // class]`, or a specialized subclass thereof.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSPathCell/pathComponentCellClass
-func (_NSPathCellClass NSPathCellClass) PathComponentCellClass() objectivec.Class {
-	rv := objc.Send[objectivec.Class](objc.ID(_NSPathCellClass.class), objc.Sel("pathComponentCellClass"))
-	return objectivec.Class(rv)
+func (_NSPathCellClass NSPathCellClass) PathComponentCellClass() objc.Class {
+	rv := objc.Send[objc.Class](objc.ID(_NSPathCellClass.class), objc.Sel("pathComponentCellClass"))
+	return rv
 }
 
 // Protocol methods for NSMenuItemValidation

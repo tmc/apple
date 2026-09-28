@@ -124,6 +124,13 @@ func NewWKFindConfiguration() WKFindConfiguration {
 	return rv
 }
 
+// Deprecated: Use [NewWKFindConfiguration] instead.
+//
+//go:fix inline
+func NewFindConfiguration() WKFindConfiguration {
+	return NewWKFindConfiguration()
+}
+
 // A Boolean value that indicates the search direction, relative to the
 // current selection.
 //

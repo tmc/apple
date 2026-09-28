@@ -539,7 +539,9 @@ func NewBoolBlock(handler BoolHandler) (objc.ID, func()) {
 // ErrorHandler handles If not [NULL], the source node’s event list block calls this on the real-time thread.
 //
 // Used by:
+//   - [AVAudioEngine.ConnectMIDIToFormatBlock]
 //   - [AVAudioEngine.ConnectMIDIToFormatEventListBlock]
+//   - [AVAudioEngine.ConnectMIDIToNodesFormatBlock]
 //   - [AVAudioEngine.ConnectMIDIToNodesFormatEventListBlock]
 type ErrorHandler = func()
 
@@ -547,7 +549,9 @@ type ErrorHandler = func()
 // The caller must defer the returned cleanup function.
 //
 // Used by:
+//   - [AVAudioEngine.ConnectMIDIToFormatBlock]
 //   - [AVAudioEngine.ConnectMIDIToFormatEventListBlock]
+//   - [AVAudioEngine.ConnectMIDIToNodesFormatBlock]
 //   - [AVAudioEngine.ConnectMIDIToNodesFormatEventListBlock]
 func NewErrorBlock(handler ErrorHandler) (objc.ID, func()) {
 	if handler == nil {

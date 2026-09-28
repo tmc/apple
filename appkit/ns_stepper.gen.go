@@ -153,13 +153,27 @@ func NewNSStepper() NSStepper {
 	return rv
 }
 
+// Deprecated: Use [NewNSStepper] instead.
+//
+//go:fix inline
+func NewStepper() NSStepper {
+	return NewNSStepper()
+}
+
 // Initializes a control with data in an unarchiver.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSControl/init(coder:)
-func NewStepperWithCoder(coder foundation.INSCoder) NSStepper {
+func NewNSStepperWithCoder(coder foundation.INSCoder) NSStepper {
 	instance := getNSStepperClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSStepperFromID(rv)
+}
+
+// Deprecated: Use [NewNSStepperWithCoder] instead.
+//
+//go:fix inline
+func NewStepperWithCoder(coder foundation.INSCoder) NSStepper {
+	return NewNSStepperWithCoder(coder)
 }
 
 // Initializes a control with the specified frame rectangle.
@@ -182,10 +196,17 @@ func NewStepperWithCoder(coder foundation.INSCoder) NSStepper {
 // initializer for [NSControl].
 //
 // See: https://developer.apple.com/documentation/AppKit/NSControl/init(frame:)
-func NewStepperWithFrame(frameRect corefoundation.CGRect) NSStepper {
+func NewNSStepperWithFrame(frameRect corefoundation.CGRect) NSStepper {
 	instance := getNSStepperClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithFrame:"), frameRect)
 	return NSStepperFromID(rv)
+}
+
+// Deprecated: Use [NewNSStepperWithFrame] instead.
+//
+//go:fix inline
+func NewStepperWithFrame(frameRect corefoundation.CGRect) NSStepper {
+	return NewNSStepperWithFrame(frameRect)
 }
 
 // The stepper’s maximum value.

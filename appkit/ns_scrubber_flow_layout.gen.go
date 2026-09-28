@@ -129,6 +129,13 @@ func NewNSScrubberFlowLayout() NSScrubberFlowLayout {
 	return rv
 }
 
+// Deprecated: Use [NewNSScrubberFlowLayout] instead.
+//
+//go:fix inline
+func NewScrubberFlowLayout() NSScrubberFlowLayout {
+	return NewNSScrubberFlowLayout()
+}
+
 // Initializes and returns a newly allocated scrubber layout object from a
 // storyboard or nib file.
 //
@@ -137,10 +144,17 @@ func NewNSScrubberFlowLayout() NSScrubberFlowLayout {
 // A properly initialized scrubber layout object.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSScrubberLayout/init(coder:)
-func NewScrubberFlowLayoutWithCoder(coder foundation.INSCoder) NSScrubberFlowLayout {
+func NewNSScrubberFlowLayoutWithCoder(coder foundation.INSCoder) NSScrubberFlowLayout {
 	instance := getNSScrubberFlowLayoutClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSScrubberFlowLayoutFromID(rv)
+}
+
+// Deprecated: Use [NewNSScrubberFlowLayoutWithCoder] instead.
+//
+//go:fix inline
+func NewScrubberFlowLayoutWithCoder(coder foundation.INSCoder) NSScrubberFlowLayout {
+	return NewNSScrubberFlowLayoutWithCoder(coder)
 }
 
 // Informs the scrubber that it should perform a new layout pass for the items

@@ -349,13 +349,27 @@ func NewNSSegmentedControl() NSSegmentedControl {
 	return rv
 }
 
+// Deprecated: Use [NewNSSegmentedControl] instead.
+//
+//go:fix inline
+func NewSegmentedControl() NSSegmentedControl {
+	return NewNSSegmentedControl()
+}
+
 // Initializes a control with data in an unarchiver.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSControl/init(coder:)
-func NewSegmentedControlWithCoder(coder foundation.INSCoder) NSSegmentedControl {
+func NewNSSegmentedControlWithCoder(coder foundation.INSCoder) NSSegmentedControl {
 	instance := getNSSegmentedControlClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSSegmentedControlFromID(rv)
+}
+
+// Deprecated: Use [NewNSSegmentedControlWithCoder] instead.
+//
+//go:fix inline
+func NewSegmentedControlWithCoder(coder foundation.INSCoder) NSSegmentedControl {
+	return NewNSSegmentedControlWithCoder(coder)
 }
 
 // Initializes a control with the specified frame rectangle.
@@ -378,10 +392,17 @@ func NewSegmentedControlWithCoder(coder foundation.INSCoder) NSSegmentedControl 
 // initializer for [NSControl].
 //
 // See: https://developer.apple.com/documentation/AppKit/NSControl/init(frame:)
-func NewSegmentedControlWithFrame(frameRect corefoundation.CGRect) NSSegmentedControl {
+func NewNSSegmentedControlWithFrame(frameRect corefoundation.CGRect) NSSegmentedControl {
 	instance := getNSSegmentedControlClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithFrame:"), frameRect)
 	return NSSegmentedControlFromID(rv)
+}
+
+// Deprecated: Use [NewNSSegmentedControlWithFrame] instead.
+//
+//go:fix inline
+func NewSegmentedControlWithFrame(frameRect corefoundation.CGRect) NSSegmentedControl {
+	return NewNSSegmentedControlWithFrame(frameRect)
 }
 
 // Creates a standard segmented control containing one segment for each of the
@@ -406,9 +427,16 @@ func NewSegmentedControlWithFrame(frameRect corefoundation.CGRect) NSSegmentedCo
 // `accessibilityDescription` property on each of the provided images.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSSegmentedControl/init(images:trackingMode:target:action:)
-func NewSegmentedControlWithImagesTrackingModeTargetAction(images []NSImage, trackingMode NSSegmentSwitchTracking, target objectivec.IObject, action objc.SEL) NSSegmentedControl {
+func NewNSSegmentedControlWithImagesTrackingModeTargetAction(images []NSImage, trackingMode NSSegmentSwitchTracking, target objectivec.IObject, action objc.SEL) NSSegmentedControl {
 	rv := objc.Send[objc.ID](objc.ID(getNSSegmentedControlClass().class), objc.Sel("segmentedControlWithImages:trackingMode:target:action:"), objectivec.IObjectSliceToNSArray(images), trackingMode, target, action)
 	return NSSegmentedControlFromID(rv)
+}
+
+// Deprecated: Use [NewNSSegmentedControlWithImagesTrackingModeTargetAction] instead.
+//
+//go:fix inline
+func NewSegmentedControlWithImagesTrackingModeTargetAction(images []NSImage, trackingMode NSSegmentSwitchTracking, target objectivec.IObject, action objc.SEL) NSSegmentedControl {
+	return NewNSSegmentedControlWithImagesTrackingModeTargetAction(images, trackingMode, target, action)
 }
 
 // Creates a standard segmented control containing one segment for each of the
@@ -428,9 +456,16 @@ func NewSegmentedControlWithImagesTrackingModeTargetAction(images []NSImage, tra
 // An initialized segmented control.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSSegmentedControl/init(labels:trackingMode:target:action:)
-func NewSegmentedControlWithLabelsTrackingModeTargetAction(labels []string, trackingMode NSSegmentSwitchTracking, target objectivec.IObject, action objc.SEL) NSSegmentedControl {
+func NewNSSegmentedControlWithLabelsTrackingModeTargetAction(labels []string, trackingMode NSSegmentSwitchTracking, target objectivec.IObject, action objc.SEL) NSSegmentedControl {
 	rv := objc.Send[objc.ID](objc.ID(getNSSegmentedControlClass().class), objc.Sel("segmentedControlWithLabels:trackingMode:target:action:"), objectivec.StringSliceToNSArray(labels), trackingMode, target, action)
 	return NSSegmentedControlFromID(rv)
+}
+
+// Deprecated: Use [NewNSSegmentedControlWithLabelsTrackingModeTargetAction] instead.
+//
+//go:fix inline
+func NewSegmentedControlWithLabelsTrackingModeTargetAction(labels []string, trackingMode NSSegmentSwitchTracking, target objectivec.IObject, action objc.SEL) NSSegmentedControl {
+	return NewNSSegmentedControlWithLabelsTrackingModeTargetAction(labels, trackingMode, target, action)
 }
 
 // Returns the label of the specified segment.

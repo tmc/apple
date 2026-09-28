@@ -168,6 +168,13 @@ func NewNSTextContentStorage() NSTextContentStorage {
 	return rv
 }
 
+// Deprecated: Use [NewNSTextContentStorage] instead.
+//
+//go:fix inline
+func NewTextContentStorage() NSTextContentStorage {
+	return NewNSTextContentStorage()
+}
+
 // Creates a new content manager object from data in an unarchiver.
 //
 // coder: An unachiver that conforms to the [NSCoder] class.
@@ -175,10 +182,17 @@ func NewNSTextContentStorage() NSTextContentStorage {
 // See: https://developer.apple.com/documentation/AppKit/NSTextContentManager/init(coder:)
 //
 // [NSCoder]: https://developer.apple.com/documentation/Foundation/NSCoder
-func NewTextContentStorageWithCoder(coder foundation.INSCoder) NSTextContentStorage {
+func NewNSTextContentStorageWithCoder(coder foundation.INSCoder) NSTextContentStorage {
 	instance := getNSTextContentStorageClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSTextContentStorageFromID(rv)
+}
+
+// Deprecated: Use [NewNSTextContentStorageWithCoder] instead.
+//
+//go:fix inline
+func NewTextContentStorageWithCoder(coder foundation.INSCoder) NSTextContentStorage {
+	return NewNSTextContentStorageWithCoder(coder)
 }
 
 // Returns the text element corresponding to object’s attributed string.

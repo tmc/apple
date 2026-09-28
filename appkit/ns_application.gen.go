@@ -636,6 +636,8 @@ type INSApplication interface {
 	// A Boolean value indicating whether the main menu contains an item for customizing the contents of the Touch Bar.
 	IsAutomaticCustomizeTouchBarMenuItemEnabled() bool
 	SetAutomaticCustomizeTouchBarMenuItemEnabled(value bool)
+	// The graphics context associated with the app.
+	Context() INSGraphicsContext
 	// A Boolean value indicating whether the app is hidden.
 	IsHidden() bool
 	// The window that currently receives keyboard events.
@@ -686,7 +688,7 @@ type INSApplication interface {
 	// Returns the column header accessibility elements for the table or outline.
 	AccessibilityColumnHeaderUIElements() foundation.INSArray
 	// Returns the column index range of the cell.
-	AccessibilityColumnIndexRange() foundation.NSRange
+	AccessibilityColumnIndexRange() foundation.Range
 	// Returns the column titles for the accessibility element.
 	AccessibilityColumnTitles() foundation.INSArray
 	// Returns the column accessibility elements for the table or outline.
@@ -818,11 +820,11 @@ type INSApplication interface {
 	// Returns the rich text format (RTF) data that describes the specified range of characters.
 	AccessibilityRTFForRange(range_ foundation.NSRange) foundation.NSData
 	// Returns the range of characters for the glyph that includes the specified character.
-	AccessibilityRangeForIndex(index int) foundation.NSRange
+	AccessibilityRangeForIndex(index int) foundation.Range
 	// Returns the range of characters in the specified line.
-	AccessibilityRangeForLine(line int) foundation.NSRange
+	AccessibilityRangeForLine(line int) foundation.Range
 	// Returns the range of characters for the glyph at the specified point.
-	AccessibilityRangeForPosition(point corefoundation.CGPoint) foundation.NSRange
+	AccessibilityRangeForPosition(point corefoundation.CGPoint) foundation.Range
 	// Returns the type of interface element that the accessibility element represents.
 	AccessibilityRole() NSAccessibilityRole
 	// Returns a localized, human-intelligible description of the accessibility element’s role, such as radio button.
@@ -832,7 +834,7 @@ type INSApplication interface {
 	// Returns the row header accessibility elements for the table or outline.
 	AccessibilityRowHeaderUIElements() foundation.INSArray
 	// Returns the row index range of the cell.
-	AccessibilityRowIndexRange() foundation.NSRange
+	AccessibilityRowIndexRange() foundation.Range
 	// Returns the row accessibility elements for the table or outline.
 	AccessibilityRows() foundation.INSArray
 	// Returns the type of markers for the ruler.
@@ -856,13 +858,13 @@ type INSApplication interface {
 	// Returns the currently selected text.
 	AccessibilitySelectedText() string
 	// Returns the range of the currently selected text.
-	AccessibilitySelectedTextRange() foundation.NSRange
+	AccessibilitySelectedTextRange() foundation.Range
 	// Returns an array of ranges for the currently selected text.
 	AccessibilitySelectedTextRanges() []foundation.NSValue
 	// Returns the list of elements that the accessibility element is a title for.
 	AccessibilityServesAsTitleForUIElements() foundation.INSArray
 	// Returns the range of characters that the accessibility element displays.
-	AccessibilitySharedCharacterRange() foundation.NSRange
+	AccessibilitySharedCharacterRange() foundation.Range
 	// Returns the array of elements that shares the keyboard focus with the accessibility element.
 	AccessibilitySharedFocusElements() foundation.INSArray
 	// Returns the other elements that share text with the accessibility element.
@@ -876,7 +878,7 @@ type INSApplication interface {
 	// Returns the substring for the specified range.
 	AccessibilityStringForRange(range_ foundation.NSRange) string
 	// Returns a range of characters that all have the same style as the specified character.
-	AccessibilityStyleRangeForIndex(index int) foundation.NSRange
+	AccessibilityStyleRangeForIndex(index int) foundation.Range
 	// Returns the specialized interface element type that the accessibility element represents.
 	AccessibilitySubrole() NSAccessibilitySubrole
 	// Returns the tab accessibility elements for the tab view.
@@ -909,7 +911,7 @@ type INSApplication interface {
 	// Returns the visible cells for the table.
 	AccessibilityVisibleCells() foundation.INSArray
 	// Returns the range of visible characters in the document.
-	AccessibilityVisibleCharacterRange() foundation.NSRange
+	AccessibilityVisibleCharacterRange() foundation.Range
 	// Returns the accessibility element’s visible child accessibility elements.
 	AccessibilityVisibleChildren() foundation.INSArray
 	// Returns the visible columns for the table or outline.
@@ -1287,15 +1289,29 @@ func NewNSApplication() NSApplication {
 	return rv
 }
 
+// Deprecated: Use [NewNSApplication] instead.
+//
+//go:fix inline
+func NewApplication() NSApplication {
+	return NewNSApplication()
+}
+
 // Creates a new responder object with data in an unarchiver.
 //
 // coder: An unarchiver object.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSResponder/init(coder:)
-func NewApplicationWithCoder(coder foundation.INSCoder) NSApplication {
+func NewNSApplicationWithCoder(coder foundation.INSCoder) NSApplication {
 	instance := getNSApplicationClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSApplicationFromID(rv)
+}
+
+// Deprecated: Use [NewNSApplicationWithCoder] instead.
+//
+//go:fix inline
+func NewApplicationWithCoder(coder foundation.INSCoder) NSApplication {
+	return NewNSApplicationWithCoder(coder)
 }
 
 // Returns the next event matching a given mask, or `nil` if no such event is
@@ -2190,9 +2206,9 @@ func (a NSApplication) AccessibilityColumnHeaderUIElements() foundation.INSArray
 // Returns the column index range of the cell.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol/accessibilityColumnIndexRange()
-func (a NSApplication) AccessibilityColumnIndexRange() foundation.NSRange {
+func (a NSApplication) AccessibilityColumnIndexRange() foundation.Range {
 	rv := objc.Send[foundation.NSRange](a.ID, objc.Sel("accessibilityColumnIndexRange"))
-	return foundation.NSRange(rv)
+	return foundation.Range(rv)
 }
 
 // Returns the column titles for the accessibility element.
@@ -2928,9 +2944,9 @@ func (a NSApplication) AccessibilityRTFForRange(range_ foundation.NSRange) found
 // additional characters if that character is part of a multicharacter glyph.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol/accessibilityRange(for:)-6kv3
-func (a NSApplication) AccessibilityRangeForIndex(index int) foundation.NSRange {
+func (a NSApplication) AccessibilityRangeForIndex(index int) foundation.Range {
 	rv := objc.Send[foundation.NSRange](a.ID, objc.Sel("accessibilityRangeForIndex:"), index)
-	return foundation.NSRange(rv)
+	return foundation.Range(rv)
 }
 
 // Returns the range of characters in the specified line.
@@ -2943,9 +2959,9 @@ func (a NSApplication) AccessibilityRangeForIndex(index int) foundation.NSRange 
 // with a newline character, including the newline is preferred.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol/accessibilityRange(forLine:)
-func (a NSApplication) AccessibilityRangeForLine(line int) foundation.NSRange {
+func (a NSApplication) AccessibilityRangeForLine(line int) foundation.Range {
 	rv := objc.Send[foundation.NSRange](a.ID, objc.Sel("accessibilityRangeForLine:"), line)
-	return foundation.NSRange(rv)
+	return foundation.Range(rv)
 }
 
 // Returns the range of characters for the glyph at the specified point.
@@ -2957,9 +2973,9 @@ func (a NSApplication) AccessibilityRangeForLine(line int) foundation.NSRange {
 // The range of characters that make up the glyph at the given point.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol/accessibilityRange(for:)-1iudm
-func (a NSApplication) AccessibilityRangeForPosition(point corefoundation.CGPoint) foundation.NSRange {
+func (a NSApplication) AccessibilityRangeForPosition(point corefoundation.CGPoint) foundation.Range {
 	rv := objc.Send[foundation.NSRange](a.ID, objc.Sel("accessibilityRangeForPosition:"), point)
-	return foundation.NSRange(rv)
+	return foundation.Range(rv)
 }
 
 // Returns the type of interface element that the accessibility element
@@ -2999,9 +3015,9 @@ func (a NSApplication) AccessibilityRowHeaderUIElements() foundation.INSArray {
 // Returns the row index range of the cell.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol/accessibilityRowIndexRange()
-func (a NSApplication) AccessibilityRowIndexRange() foundation.NSRange {
+func (a NSApplication) AccessibilityRowIndexRange() foundation.Range {
 	rv := objc.Send[foundation.NSRange](a.ID, objc.Sel("accessibilityRowIndexRange"))
-	return foundation.NSRange(rv)
+	return foundation.Range(rv)
 }
 
 // Returns the row accessibility elements for the table or outline.
@@ -3109,9 +3125,9 @@ func (a NSApplication) AccessibilitySelectedText() string {
 // Returns the range of the currently selected text.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol/accessibilitySelectedTextRange()
-func (a NSApplication) AccessibilitySelectedTextRange() foundation.NSRange {
+func (a NSApplication) AccessibilitySelectedTextRange() foundation.Range {
 	rv := objc.Send[foundation.NSRange](a.ID, objc.Sel("accessibilitySelectedTextRange"))
-	return foundation.NSRange(rv)
+	return foundation.Range(rv)
 }
 
 // Returns an array of ranges for the currently selected text.
@@ -3135,9 +3151,9 @@ func (a NSApplication) AccessibilityServesAsTitleForUIElements() foundation.INSA
 // Returns the range of characters that the accessibility element displays.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol/accessibilitySharedCharacterRange()
-func (a NSApplication) AccessibilitySharedCharacterRange() foundation.NSRange {
+func (a NSApplication) AccessibilitySharedCharacterRange() foundation.Range {
 	rv := objc.Send[foundation.NSRange](a.ID, objc.Sel("accessibilitySharedCharacterRange"))
-	return foundation.NSRange(rv)
+	return foundation.Range(rv)
 }
 
 // Returns the array of elements that shares the keyboard focus with the
@@ -3214,9 +3230,9 @@ func (a NSApplication) AccessibilityStringForRange(range_ foundation.NSRange) st
 // returns only the specified character.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol/accessibilityStyleRange(for:)
-func (a NSApplication) AccessibilityStyleRangeForIndex(index int) foundation.NSRange {
+func (a NSApplication) AccessibilityStyleRangeForIndex(index int) foundation.Range {
 	rv := objc.Send[foundation.NSRange](a.ID, objc.Sel("accessibilityStyleRangeForIndex:"), index)
-	return foundation.NSRange(rv)
+	return foundation.Range(rv)
 }
 
 // Returns the specialized interface element type that the accessibility
@@ -3353,9 +3369,9 @@ func (a NSApplication) AccessibilityVisibleCells() foundation.INSArray {
 // Returns the range of visible characters in the document.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol/accessibilityVisibleCharacterRange()
-func (a NSApplication) AccessibilityVisibleCharacterRange() foundation.NSRange {
+func (a NSApplication) AccessibilityVisibleCharacterRange() foundation.Range {
 	rv := objc.Send[foundation.NSRange](a.ID, objc.Sel("accessibilityVisibleCharacterRange"))
-	return foundation.NSRange(rv)
+	return foundation.Range(rv)
 }
 
 // Returns the accessibility element’s visible child accessibility elements.
@@ -5544,6 +5560,18 @@ func (a NSApplication) IsAutomaticCustomizeTouchBarMenuItemEnabled() bool {
 }
 func (a NSApplication) SetAutomaticCustomizeTouchBarMenuItemEnabled(value bool) {
 	objc.Send[struct{}](a.ID, objc.Sel("setAutomaticCustomizeTouchBarMenuItemEnabled:"), value)
+}
+
+// The graphics context associated with the app.
+//
+// # Discussion
+//
+// This property contains the graphics context most recently used by your app.
+//
+// See: https://developer.apple.com/documentation/AppKit/NSApplication/context
+func (a NSApplication) Context() INSGraphicsContext {
+	rv := objc.Send[objc.ID](a.ID, objc.Sel("context"))
+	return NSGraphicsContextFromID(objc.ID(rv))
 }
 
 // A Boolean value indicating whether the app is hidden.

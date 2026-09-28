@@ -187,6 +187,13 @@ func NewNSTextList() NSTextList {
 	return rv
 }
 
+// Deprecated: Use [NewNSTextList] instead.
+//
+//go:fix inline
+func NewTextList() NSTextList {
+	return NewNSTextList()
+}
+
 // Initializes and returns a newly allocated text list item.
 //
 // coder: An instance of [NSCoder].
@@ -194,10 +201,17 @@ func NewNSTextList() NSTextList {
 // See: https://developer.apple.com/documentation/AppKit/NSTextList/init(coder:)
 //
 // [NSCoder]: https://developer.apple.com/documentation/Foundation/NSCoder
-func NewTextListWithCoder(coder foundation.INSCoder) NSTextList {
+func NewNSTextListWithCoder(coder foundation.INSCoder) NSTextList {
 	instance := getNSTextListClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSTextListFromID(rv)
+}
+
+// Deprecated: Use [NewNSTextListWithCoder] instead.
+//
+//go:fix inline
+func NewTextListWithCoder(coder foundation.INSCoder) NSTextList {
+	return NewNSTextListWithCoder(coder)
 }
 
 // Returns an initialized text list.
@@ -228,10 +242,17 @@ func NewTextListWithCoder(coder foundation.INSCoder) NSTextList {
 // keywords are included in the Cascading Style Sheets level 3 specification.)
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextList/init(markerFormat:options:)
-func NewTextListWithMarkerFormatOptions(markerFormat NSTextListMarkerFormat, options uint) NSTextList {
+func NewNSTextListWithMarkerFormatOptions(markerFormat NSTextListMarkerFormat, options uint) NSTextList {
 	instance := getNSTextListClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithMarkerFormat:options:"), objc.String(string(markerFormat)), options)
 	return NSTextListFromID(rv)
+}
+
+// Deprecated: Use [NewNSTextListWithMarkerFormatOptions] instead.
+//
+//go:fix inline
+func NewTextListWithMarkerFormatOptions(markerFormat NSTextListMarkerFormat, options uint) NSTextList {
+	return NewNSTextListWithMarkerFormatOptions(markerFormat, options)
 }
 
 // Returns a new text list with the format, options, and starting item number
@@ -246,10 +267,17 @@ func NewTextListWithMarkerFormatOptions(markerFormat NSTextListMarkerFormat, opt
 // See: https://developer.apple.com/documentation/AppKit/NSTextList/init(markerFormat:options:startingItemNumber:)
 //
 // [NSTextList.Options]: https://developer.apple.com/documentation/AppKit/NSTextList/Options
-func NewTextListWithMarkerFormatOptionsStartingItemNumber(markerFormat NSTextListMarkerFormat, options NSTextListOptions, startingItemNumber int) NSTextList {
+func NewNSTextListWithMarkerFormatOptionsStartingItemNumber(markerFormat NSTextListMarkerFormat, options NSTextListOptions, startingItemNumber int) NSTextList {
 	instance := getNSTextListClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithMarkerFormat:options:startingItemNumber:"), objc.String(string(markerFormat)), options, startingItemNumber)
 	return NSTextListFromID(rv)
+}
+
+// Deprecated: Use [NewNSTextListWithMarkerFormatOptionsStartingItemNumber] instead.
+//
+//go:fix inline
+func NewTextListWithMarkerFormatOptionsStartingItemNumber(markerFormat NSTextListMarkerFormat, options NSTextListOptions, startingItemNumber int) NSTextList {
+	return NewNSTextListWithMarkerFormatOptionsStartingItemNumber(markerFormat, options, startingItemNumber)
 }
 
 // Initializes and returns a newly allocated text list item.

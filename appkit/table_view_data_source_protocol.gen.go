@@ -118,12 +118,10 @@ func (o NSTableViewDataSourceObject) TableViewSetObjectValueForTableColumnRow(ta
 //
 // This method is required for multi-image dragging.
 //
-// If this method is implemented, then [tableView(_:writeRowsWith:to:)] will
-// not be called.
+// If this method is implemented, then
+// [TableViewWriteRowsWithIndexesToPasteboard] will not be called.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTableViewDataSource/tableView(_:pasteboardWriterForRow:)
-//
-// [tableView(_:writeRowsWith:to:)]: https://developer.apple.com/documentation/AppKit/NSTableViewDataSource/tableView(_:writeRowsWith:to:)
 func (o NSTableViewDataSourceObject) TableViewPasteboardWriterForRow(tableView INSTableView, row int) NSPasteboardWriting {
 	rv := objc.Send[objc.ID](o.ID, objc.Sel("tableView:pasteboardWriterForRow:"), tableView, row)
 	return NSPasteboardWritingObjectFromID(rv)
@@ -161,6 +159,33 @@ func (o NSTableViewDataSourceObject) TableViewAcceptDropRowDropOperation(tableVi
 	return rv
 }
 
+// Returns an array of filenames that represent the `indexSet` rows for a drag
+// to `dropDestination`.
+//
+// tableView: The table view that sent the message.
+//
+// dropDestination: The drop location where the files are created.
+//
+// indexSet: The indexes of the items being dragged.
+//
+// # Return Value
+//
+// An array of filenames (not full paths) for the created files that the
+// receiver promises to create.
+//
+// # Discussion
+//
+// This method is called when a destination has accepted a promise drag.
+//
+// For more information on file promise dragging, see documentation on the
+// NSDraggingSource protocol and [NamesOfPromisedFilesDroppedAtDestination].
+//
+// See: https://developer.apple.com/documentation/AppKit/NSTableViewDataSource/tableView(_:namesOfPromisedFilesDroppedAtDestination:forDraggedRowsWith:)
+func (o NSTableViewDataSourceObject) TableViewNamesOfPromisedFilesDroppedAtDestinationForDraggedRowsWithIndexes(tableView INSTableView, dropDestination foundation.NSURL, indexSet foundation.NSIndexSet) []string {
+	rv := objc.Send[[]objc.ID](o.ID, objc.Sel("tableView:namesOfPromisedFilesDroppedAtDestination:forDraggedRowsWithIndexes:"), tableView, dropDestination, indexSet)
+	return objc.ConvertSliceToStrings(rv)
+}
+
 // Used by `aTableView` to determine a valid drop target.
 //
 // tableView: The table view that sent the message.
@@ -191,6 +216,34 @@ func (o NSTableViewDataSourceObject) TableViewAcceptDropRowDropOperation(tableVi
 // See: https://developer.apple.com/documentation/AppKit/NSTableViewDataSource/tableView(_:validateDrop:proposedRow:proposedDropOperation:)
 func (o NSTableViewDataSourceObject) TableViewValidateDropProposedRowProposedDropOperation(tableView INSTableView, info NSDraggingInfo, row int, dropOperation NSTableViewDropOperation) NSDragOperation {
 	rv := objc.Send[NSDragOperation](o.ID, objc.Sel("tableView:validateDrop:proposedRow:proposedDropOperation:"), tableView, info, row, dropOperation)
+	return rv
+}
+
+// Returns a Boolean value that indicates whether a drag operation is allowed.
+//
+// tableView: The table view that sent the message.
+//
+// rowIndexes: An index set of row numbers that will be participating in the drag.
+//
+// pboard: The pasteboard to which to write the drag data.
+//
+// # Return Value
+//
+// [YES] if the drag operation is allowed, [NO] otherwise.
+//
+// # Discussion
+//
+// Called by `aTableView` after it has been determined that a drag should
+// begin, but before the drag has been started.
+//
+// To refuse the drag, return false. To start a drag, return true and place
+// the drag data onto `pboard` (data, owner, and so on). The drag image and
+// other drag-related information will be set up and provided by the table
+// view once this call returns with true.
+//
+// See: https://developer.apple.com/documentation/AppKit/NSTableViewDataSource/tableView(_:writeRowsWith:to:)
+func (o NSTableViewDataSourceObject) TableViewWriteRowsWithIndexesToPasteboard(tableView INSTableView, rowIndexes foundation.NSIndexSet, pboard INSPasteboard) bool {
+	rv := objc.Send[bool](o.ID, objc.Sel("tableView:writeRowsWithIndexes:toPasteboard:"), tableView, rowIndexes, pboard)
 	return rv
 }
 

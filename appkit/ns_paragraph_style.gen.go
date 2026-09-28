@@ -247,11 +247,25 @@ func NewNSParagraphStyle() NSParagraphStyle {
 	return rv
 }
 
+// Deprecated: Use [NewNSParagraphStyle] instead.
+//
+//go:fix inline
+func NewParagraphStyle() NSParagraphStyle {
+	return NewNSParagraphStyle()
+}
+
 // See: https://developer.apple.com/documentation/AppKit/NSParagraphStyle/init(coder:)
-func NewParagraphStyleWithCoder(coder foundation.INSCoder) NSParagraphStyle {
+func NewNSParagraphStyleWithCoder(coder foundation.INSCoder) NSParagraphStyle {
 	instance := getNSParagraphStyleClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSParagraphStyleFromID(rv)
+}
+
+// Deprecated: Use [NewNSParagraphStyleWithCoder] instead.
+//
+//go:fix inline
+func NewParagraphStyleWithCoder(coder foundation.INSCoder) NSParagraphStyle {
+	return NewNSParagraphStyleWithCoder(coder)
 }
 
 // See: https://developer.apple.com/documentation/AppKit/NSParagraphStyle/init(coder:)

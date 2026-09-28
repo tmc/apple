@@ -162,7 +162,7 @@ type ISBApplication interface {
 	// Topic: Creating a Scripting Class
 
 	// Returns a class object that represents a particular class in the target application.
-	ClassForScriptingClass(className string) objectivec.Class
+	ClassForScriptingClass(className string) objc.Class
 
 	// Topic: Controlling the Application
 
@@ -500,9 +500,9 @@ func (s SBApplication) InitWithURL(url foundation.NSURL) SBApplication {
 // See: https://developer.apple.com/documentation/ScriptingBridge/SBApplication/class(forScriptingClass:)
 //
 // [isKind(of:)]: https://developer.apple.com/documentation/ObjectiveC/NSObjectProtocol/isKind(of:)
-func (s SBApplication) ClassForScriptingClass(className string) objectivec.Class {
-	rv := objc.Send[objectivec.Class](s.ID, objc.Sel("classForScriptingClass:"), objc.String(className))
-	return objectivec.Class(rv)
+func (s SBApplication) ClassForScriptingClass(className string) objc.Class {
+	rv := objc.Send[objc.Class](s.ID, objc.Sel("classForScriptingClass:"), objc.String(className))
+	return rv
 }
 
 // Moves the target application to the foreground immediately.

@@ -1155,7 +1155,7 @@ type INSWindow interface {
 	// Sets the origin and size of the window’s frame rectangle, with optional animation, according to a given frame rectangle, thereby setting its position and size onscreen.
 	SetFrameDisplayAnimate(frameRect corefoundation.CGRect, displayFlag bool, animateFlag bool)
 	// Specifies the duration of a smooth frame-size change.
-	AnimationResizeTime(newFrame corefoundation.CGRect) foundation.NSTimeInterval
+	AnimationResizeTime(newFrame corefoundation.CGRect) foundation.TimeInterval
 	// The window’s aspect ratio, which constrains the size of its frame rectangle to integral multiples of this ratio when the user resizes it.
 	AspectRatio() corefoundation.CGSize
 	SetAspectRatio(value corefoundation.CGSize)
@@ -1472,8 +1472,8 @@ type INSWindow interface {
 	IsRestorable() bool
 	SetRestorable(value bool)
 	// The restoration class associated with the window.
-	RestorationClass() objectivec.Class
-	SetRestorationClass(value objectivec.Class)
+	RestorationClass() objc.Class
+	SetRestorationClass(value objc.Class)
 	// Disables snapshot restoration.
 	DisableSnapshotRestoration()
 	// Enables snapshot restoration.
@@ -1705,6 +1705,23 @@ type INSWindow interface {
 	RequestSharingOfWindowCompletionHandler(window INSWindow, completionHandler ErrorHandler)
 	RequestSharingOfWindowUsingPreviewTitleCompletionHandler(image INSImage, title string, completionHandler ErrorHandler)
 
+	// A Boolean value that indicates whether the window automatically displays views that need to be displayed.
+	IsAutodisplay() bool
+	SetAutodisplay(value bool)
+	// The location of the window’s backing store.
+	BackingLocation() NSWindowBackingLocation
+	// The collection of drawers associated with the window.
+	Drawers() []objc.ID
+	// A Boolean value that indicates whether the window’s flushing ability is disabled.
+	IsFlushWindowDisabled() bool
+	// The graphics context associated with the window for the current thread.
+	GraphicsContext() INSGraphicsContext
+	// A Boolean value that indicates whether the window device the window manages is freed when it’s removed from the screen list.
+	IsOneShot() bool
+	SetOneShot(value bool)
+	// A Boolean value that indicates the preferred location for the window’s backing store.
+	PreferredBackingLocation() NSWindowBackingLocation
+	SetPreferredBackingLocation(value NSWindowBackingLocation)
 	// A Boolean value that indicates whether the window’s resize indicator is visible.
 	ShowsResizeIndicator() bool
 	SetShowsResizeIndicator(value bool)
@@ -1736,7 +1753,7 @@ type INSWindow interface {
 	// Returns the column header accessibility elements for the table or outline.
 	AccessibilityColumnHeaderUIElements() foundation.INSArray
 	// Returns the column index range of the cell.
-	AccessibilityColumnIndexRange() foundation.NSRange
+	AccessibilityColumnIndexRange() foundation.Range
 	// Returns the column titles for the accessibility element.
 	AccessibilityColumnTitles() foundation.INSArray
 	// Returns the column accessibility elements for the table or outline.
@@ -1868,11 +1885,11 @@ type INSWindow interface {
 	// Returns the rich text format (RTF) data that describes the specified range of characters.
 	AccessibilityRTFForRange(range_ foundation.NSRange) foundation.NSData
 	// Returns the range of characters for the glyph that includes the specified character.
-	AccessibilityRangeForIndex(index int) foundation.NSRange
+	AccessibilityRangeForIndex(index int) foundation.Range
 	// Returns the range of characters in the specified line.
-	AccessibilityRangeForLine(line int) foundation.NSRange
+	AccessibilityRangeForLine(line int) foundation.Range
 	// Returns the range of characters for the glyph at the specified point.
-	AccessibilityRangeForPosition(point corefoundation.CGPoint) foundation.NSRange
+	AccessibilityRangeForPosition(point corefoundation.CGPoint) foundation.Range
 	// Returns the type of interface element that the accessibility element represents.
 	AccessibilityRole() NSAccessibilityRole
 	// Returns a localized, human-intelligible description of the accessibility element’s role, such as radio button.
@@ -1882,7 +1899,7 @@ type INSWindow interface {
 	// Returns the row header accessibility elements for the table or outline.
 	AccessibilityRowHeaderUIElements() foundation.INSArray
 	// Returns the row index range of the cell.
-	AccessibilityRowIndexRange() foundation.NSRange
+	AccessibilityRowIndexRange() foundation.Range
 	// Returns the row accessibility elements for the table or outline.
 	AccessibilityRows() foundation.INSArray
 	// Returns the type of markers for the ruler.
@@ -1906,13 +1923,13 @@ type INSWindow interface {
 	// Returns the currently selected text.
 	AccessibilitySelectedText() string
 	// Returns the range of the currently selected text.
-	AccessibilitySelectedTextRange() foundation.NSRange
+	AccessibilitySelectedTextRange() foundation.Range
 	// Returns an array of ranges for the currently selected text.
 	AccessibilitySelectedTextRanges() []foundation.NSValue
 	// Returns the list of elements that the accessibility element is a title for.
 	AccessibilityServesAsTitleForUIElements() foundation.INSArray
 	// Returns the range of characters that the accessibility element displays.
-	AccessibilitySharedCharacterRange() foundation.NSRange
+	AccessibilitySharedCharacterRange() foundation.Range
 	// Returns the array of elements that shares the keyboard focus with the accessibility element.
 	AccessibilitySharedFocusElements() foundation.INSArray
 	// Returns the other elements that share text with the accessibility element.
@@ -1926,7 +1943,7 @@ type INSWindow interface {
 	// Returns the substring for the specified range.
 	AccessibilityStringForRange(range_ foundation.NSRange) string
 	// Returns a range of characters that all have the same style as the specified character.
-	AccessibilityStyleRangeForIndex(index int) foundation.NSRange
+	AccessibilityStyleRangeForIndex(index int) foundation.Range
 	// Returns the specialized interface element type that the accessibility element represents.
 	AccessibilitySubrole() NSAccessibilitySubrole
 	// Returns the tab accessibility elements for the tab view.
@@ -1959,7 +1976,7 @@ type INSWindow interface {
 	// Returns the visible cells for the table.
 	AccessibilityVisibleCells() foundation.INSArray
 	// Returns the range of visible characters in the document.
-	AccessibilityVisibleCharacterRange() foundation.NSRange
+	AccessibilityVisibleCharacterRange() foundation.Range
 	// Returns the accessibility element’s visible child accessibility elements.
 	AccessibilityVisibleChildren() foundation.INSArray
 	// Returns the visible columns for the table or outline.
@@ -2291,15 +2308,29 @@ func NewNSWindow() NSWindow {
 	return rv
 }
 
+// Deprecated: Use [NewNSWindow] instead.
+//
+//go:fix inline
+func NewWindow() NSWindow {
+	return NewNSWindow()
+}
+
 // Creates a new responder object with data in an unarchiver.
 //
 // coder: An unarchiver object.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSResponder/init(coder:)
-func NewWindowWithCoder(coder foundation.INSCoder) NSWindow {
+func NewNSWindowWithCoder(coder foundation.INSCoder) NSWindow {
 	instance := getNSWindowClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSWindowFromID(rv)
+}
+
+// Deprecated: Use [NewNSWindowWithCoder] instead.
+//
+//go:fix inline
+func NewWindowWithCoder(coder foundation.INSCoder) NSWindow {
+	return NewNSWindowWithCoder(coder)
 }
 
 // Initializes the window with the specified values.
@@ -2344,10 +2375,17 @@ func NewWindowWithCoder(coder foundation.INSCoder) NSWindow {
 //
 // [NSWindow.StyleMask]: https://developer.apple.com/documentation/AppKit/NSWindow/StyleMask-swift.struct
 // [NSWindow.BackingStoreType]: https://developer.apple.com/documentation/AppKit/NSWindow/BackingStoreType
-func NewWindowWithContentRectStyleMaskBackingDefer(contentRect corefoundation.CGRect, style NSWindowStyleMask, backingStoreType NSBackingStoreType, flag bool) NSWindow {
+func NewNSWindowWithContentRectStyleMaskBackingDefer(contentRect corefoundation.CGRect, style NSWindowStyleMask, backingStoreType NSBackingStoreType, flag bool) NSWindow {
 	instance := getNSWindowClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithContentRect:styleMask:backing:defer:"), contentRect, style, backingStoreType, flag)
 	return NSWindowFromID(rv)
+}
+
+// Deprecated: Use [NewNSWindowWithContentRectStyleMaskBackingDefer] instead.
+//
+//go:fix inline
+func NewWindowWithContentRectStyleMaskBackingDefer(contentRect corefoundation.CGRect, style NSWindowStyleMask, backingStoreType NSBackingStoreType, flag bool) NSWindow {
+	return NewNSWindowWithContentRectStyleMaskBackingDefer(contentRect, style, backingStoreType, flag)
 }
 
 // Initializes an allocated window with the specified values.
@@ -2395,10 +2433,17 @@ func NewWindowWithContentRectStyleMaskBackingDefer(contentRect corefoundation.CG
 //
 // [NSWindow.StyleMask]: https://developer.apple.com/documentation/AppKit/NSWindow/StyleMask-swift.struct
 // [NSWindow.BackingStoreType]: https://developer.apple.com/documentation/AppKit/NSWindow/BackingStoreType
-func NewWindowWithContentRectStyleMaskBackingDeferScreen(contentRect corefoundation.CGRect, style NSWindowStyleMask, backingStoreType NSBackingStoreType, flag bool, screen INSScreen) NSWindow {
+func NewNSWindowWithContentRectStyleMaskBackingDeferScreen(contentRect corefoundation.CGRect, style NSWindowStyleMask, backingStoreType NSBackingStoreType, flag bool, screen INSScreen) NSWindow {
 	instance := getNSWindowClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithContentRect:styleMask:backing:defer:screen:"), contentRect, style, backingStoreType, flag, screen)
 	return NSWindowFromID(rv)
+}
+
+// Deprecated: Use [NewNSWindowWithContentRectStyleMaskBackingDeferScreen] instead.
+//
+//go:fix inline
+func NewWindowWithContentRectStyleMaskBackingDeferScreen(contentRect corefoundation.CGRect, style NSWindowStyleMask, backingStoreType NSBackingStoreType, flag bool, screen INSScreen) NSWindow {
+	return NewNSWindowWithContentRectStyleMaskBackingDeferScreen(contentRect, style, backingStoreType, flag, screen)
 }
 
 // Creates a titled window that contains the specified content view
@@ -2426,9 +2471,16 @@ func NewWindowWithContentRectStyleMaskBackingDeferScreen(contentRect corefoundat
 // retained to keep the window instance alive.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSWindow/init(contentViewController:)
-func NewWindowWithContentViewController(contentViewController INSViewController) NSWindow {
+func NewNSWindowWithContentViewController(contentViewController INSViewController) NSWindow {
 	rv := objc.Send[objc.ID](objc.ID(getNSWindowClass().class), objc.Sel("windowWithContentViewController:"), contentViewController)
 	return NSWindowFromID(rv)
+}
+
+// Deprecated: Use [NewNSWindowWithContentViewController] instead.
+//
+//go:fix inline
+func NewWindowWithContentViewController(contentViewController INSViewController) NSWindow {
+	return NewNSWindowWithContentViewController(contentViewController)
 }
 
 // Returns a Cocoa window created from a Carbon window.
@@ -2453,10 +2505,17 @@ func NewWindowWithContentViewController(contentViewController INSViewController)
 // it.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSWindow/init(windowRef:)
-func NewWindowWithWindowRef(windowRef WindowRef) NSWindow {
+func NewNSWindowWithWindowRef(windowRef WindowRef) NSWindow {
 	instance := getNSWindowClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithWindowRef:"), windowRef)
 	return NSWindowFromID(rv)
+}
+
+// Deprecated: Use [NewNSWindowWithWindowRef] instead.
+//
+//go:fix inline
+func NewWindowWithWindowRef(windowRef WindowRef) NSWindow {
+	return NewNSWindowWithWindowRef(windowRef)
 }
 
 // Initializes the window with the specified values.
@@ -2968,9 +3027,9 @@ func (w NSWindow) SetFrameDisplayAnimate(frameRect corefoundation.CGRect, displa
 // may be different in different releases of macOS).
 //
 // See: https://developer.apple.com/documentation/AppKit/NSWindow/animationResizeTime(_:)
-func (w NSWindow) AnimationResizeTime(newFrame corefoundation.CGRect) foundation.NSTimeInterval {
+func (w NSWindow) AnimationResizeTime(newFrame corefoundation.CGRect) foundation.TimeInterval {
 	rv := objc.Send[foundation.NSTimeInterval](w.ID, objc.Sel("animationResizeTime:"), newFrame)
-	return foundation.NSTimeInterval(rv)
+	return foundation.TimeInterval(rv)
 }
 
 // This action method simulates the user clicking the zoom box by momentarily
@@ -4770,9 +4829,9 @@ func (w NSWindow) AccessibilityColumnHeaderUIElements() foundation.INSArray {
 // Returns the column index range of the cell.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol/accessibilityColumnIndexRange()
-func (w NSWindow) AccessibilityColumnIndexRange() foundation.NSRange {
+func (w NSWindow) AccessibilityColumnIndexRange() foundation.Range {
 	rv := objc.Send[foundation.NSRange](w.ID, objc.Sel("accessibilityColumnIndexRange"))
-	return foundation.NSRange(rv)
+	return foundation.Range(rv)
 }
 
 // Returns the column titles for the accessibility element.
@@ -5508,9 +5567,9 @@ func (w NSWindow) AccessibilityRTFForRange(range_ foundation.NSRange) foundation
 // additional characters if that character is part of a multicharacter glyph.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol/accessibilityRange(for:)-6kv3
-func (w NSWindow) AccessibilityRangeForIndex(index int) foundation.NSRange {
+func (w NSWindow) AccessibilityRangeForIndex(index int) foundation.Range {
 	rv := objc.Send[foundation.NSRange](w.ID, objc.Sel("accessibilityRangeForIndex:"), index)
-	return foundation.NSRange(rv)
+	return foundation.Range(rv)
 }
 
 // Returns the range of characters in the specified line.
@@ -5523,9 +5582,9 @@ func (w NSWindow) AccessibilityRangeForIndex(index int) foundation.NSRange {
 // with a newline character, including the newline is preferred.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol/accessibilityRange(forLine:)
-func (w NSWindow) AccessibilityRangeForLine(line int) foundation.NSRange {
+func (w NSWindow) AccessibilityRangeForLine(line int) foundation.Range {
 	rv := objc.Send[foundation.NSRange](w.ID, objc.Sel("accessibilityRangeForLine:"), line)
-	return foundation.NSRange(rv)
+	return foundation.Range(rv)
 }
 
 // Returns the range of characters for the glyph at the specified point.
@@ -5537,9 +5596,9 @@ func (w NSWindow) AccessibilityRangeForLine(line int) foundation.NSRange {
 // The range of characters that make up the glyph at the given point.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol/accessibilityRange(for:)-1iudm
-func (w NSWindow) AccessibilityRangeForPosition(point corefoundation.CGPoint) foundation.NSRange {
+func (w NSWindow) AccessibilityRangeForPosition(point corefoundation.CGPoint) foundation.Range {
 	rv := objc.Send[foundation.NSRange](w.ID, objc.Sel("accessibilityRangeForPosition:"), point)
-	return foundation.NSRange(rv)
+	return foundation.Range(rv)
 }
 
 // Returns the type of interface element that the accessibility element
@@ -5579,9 +5638,9 @@ func (w NSWindow) AccessibilityRowHeaderUIElements() foundation.INSArray {
 // Returns the row index range of the cell.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol/accessibilityRowIndexRange()
-func (w NSWindow) AccessibilityRowIndexRange() foundation.NSRange {
+func (w NSWindow) AccessibilityRowIndexRange() foundation.Range {
 	rv := objc.Send[foundation.NSRange](w.ID, objc.Sel("accessibilityRowIndexRange"))
-	return foundation.NSRange(rv)
+	return foundation.Range(rv)
 }
 
 // Returns the row accessibility elements for the table or outline.
@@ -5689,9 +5748,9 @@ func (w NSWindow) AccessibilitySelectedText() string {
 // Returns the range of the currently selected text.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol/accessibilitySelectedTextRange()
-func (w NSWindow) AccessibilitySelectedTextRange() foundation.NSRange {
+func (w NSWindow) AccessibilitySelectedTextRange() foundation.Range {
 	rv := objc.Send[foundation.NSRange](w.ID, objc.Sel("accessibilitySelectedTextRange"))
-	return foundation.NSRange(rv)
+	return foundation.Range(rv)
 }
 
 // Returns an array of ranges for the currently selected text.
@@ -5715,9 +5774,9 @@ func (w NSWindow) AccessibilityServesAsTitleForUIElements() foundation.INSArray 
 // Returns the range of characters that the accessibility element displays.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol/accessibilitySharedCharacterRange()
-func (w NSWindow) AccessibilitySharedCharacterRange() foundation.NSRange {
+func (w NSWindow) AccessibilitySharedCharacterRange() foundation.Range {
 	rv := objc.Send[foundation.NSRange](w.ID, objc.Sel("accessibilitySharedCharacterRange"))
-	return foundation.NSRange(rv)
+	return foundation.Range(rv)
 }
 
 // Returns the array of elements that shares the keyboard focus with the
@@ -5794,9 +5853,9 @@ func (w NSWindow) AccessibilityStringForRange(range_ foundation.NSRange) string 
 // returns only the specified character.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol/accessibilityStyleRange(for:)
-func (w NSWindow) AccessibilityStyleRangeForIndex(index int) foundation.NSRange {
+func (w NSWindow) AccessibilityStyleRangeForIndex(index int) foundation.Range {
 	rv := objc.Send[foundation.NSRange](w.ID, objc.Sel("accessibilityStyleRangeForIndex:"), index)
-	return foundation.NSRange(rv)
+	return foundation.Range(rv)
 }
 
 // Returns the specialized interface element type that the accessibility
@@ -5933,9 +5992,9 @@ func (w NSWindow) AccessibilityVisibleCells() foundation.INSArray {
 // Returns the range of visible characters in the document.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol/accessibilityVisibleCharacterRange()
-func (w NSWindow) AccessibilityVisibleCharacterRange() foundation.NSRange {
+func (w NSWindow) AccessibilityVisibleCharacterRange() foundation.Range {
 	rv := objc.Send[foundation.NSRange](w.ID, objc.Sel("accessibilityVisibleCharacterRange"))
-	return foundation.NSRange(rv)
+	return foundation.Range(rv)
 }
 
 // Returns the accessibility element’s visible child accessibility elements.
@@ -8888,11 +8947,11 @@ func (w NSWindow) SetRestorable(value bool) {
 // windows, you must set the restoration class explicitly.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSWindow/restorationClass
-func (w NSWindow) RestorationClass() objectivec.Class {
-	rv := objc.Send[objectivec.Class](w.ID, objc.Sel("restorationClass"))
-	return objectivec.Class(rv)
+func (w NSWindow) RestorationClass() objc.Class {
+	rv := objc.Send[objc.Class](w.ID, objc.Sel("restorationClass"))
+	return rv
 }
-func (w NSWindow) SetRestorationClass(value objectivec.Class) {
+func (w NSWindow) SetRestorationClass(value objc.Class) {
 	objc.Send[struct{}](w.ID, objc.Sel("setRestorationClass:"), value)
 }
 
@@ -9448,6 +9507,112 @@ func (w NSWindow) SetOrderedIndex(value int) {
 func (w NSWindow) CascadingReferenceFrame() corefoundation.CGRect {
 	rv := objc.Send[corefoundation.CGRect](w.ID, objc.Sel("cascadingReferenceFrame"))
 	return corefoundation.CGRect(rv)
+}
+
+// A Boolean value that indicates whether the window automatically displays
+// views that need to be displayed.
+//
+// # Discussion
+//
+// The value of this property is true when the window automatically displays
+// views that need to be displayed; otherwise, false. If `autodisplay` is
+// false, the window or its views must be explicitly displayed.
+//
+// Automatic display typically occurs on each pass through the event loop.
+//
+// See: https://developer.apple.com/documentation/AppKit/NSWindow/isAutodisplay
+func (w NSWindow) IsAutodisplay() bool {
+	rv := objc.Send[bool](w.ID, objc.Sel("isAutodisplay"))
+	return rv
+}
+func (w NSWindow) SetAutodisplay(value bool) {
+	objc.Send[struct{}](w.ID, objc.Sel("setAutodisplay:"), value)
+}
+
+// The location of the window’s backing store.
+//
+// # Discussion
+//
+// See [NSWindow.BackingLocation] for possible values.
+//
+// See: https://developer.apple.com/documentation/AppKit/NSWindow/backingLocation-swift.property
+//
+// [NSWindow.BackingLocation]: https://developer.apple.com/documentation/AppKit/NSWindow/BackingLocation-swift.enum
+func (w NSWindow) BackingLocation() NSWindowBackingLocation {
+	rv := objc.Send[NSWindowBackingLocation](w.ID, objc.Sel("backingLocation"))
+	return NSWindowBackingLocation(rv)
+}
+
+// The collection of drawers associated with the window.
+//
+// See: https://developer.apple.com/documentation/AppKit/NSWindow/drawers
+func (w NSWindow) Drawers() []objc.ID {
+	rv := objc.Send[[]objc.ID](w.ID, objc.Sel("drawers"))
+	return rv
+}
+
+// A Boolean value that indicates whether the window’s flushing ability is
+// disabled.
+//
+// # Discussion
+//
+// The value of this property is true when the window’s flushing ability has
+// been disabled; otherwise, false.
+//
+// See: https://developer.apple.com/documentation/AppKit/NSWindow/isFlushWindowDisabled
+func (w NSWindow) IsFlushWindowDisabled() bool {
+	rv := objc.Send[bool](w.ID, objc.Sel("isFlushWindowDisabled"))
+	return rv
+}
+
+// The graphics context associated with the window for the current thread.
+//
+// See: https://developer.apple.com/documentation/AppKit/NSWindow/graphicsContext
+func (w NSWindow) GraphicsContext() INSGraphicsContext {
+	rv := objc.Send[objc.ID](w.ID, objc.Sel("graphicsContext"))
+	return NSGraphicsContextFromID(objc.ID(rv))
+}
+
+// A Boolean value that indicates whether the window device the window manages
+// is freed when it’s removed from the screen list.
+//
+// # Discussion
+//
+// When the value of this property is true, the window’s window device is
+// freed when it’s removed from the screen list (that is, hidden) and
+// another is created when it’s returned to the screen. When the value is
+// false, the window device is reused. Freeing the window device when it’s
+// removed from the screen list can result in memory savings and performance
+// improvement for window objects that don’t take long to display. Doing so
+// is particularly appropriate for window objects the user might use once or
+// twice, but not display continually.
+//
+// See: https://developer.apple.com/documentation/AppKit/NSWindow/isOneShot
+func (w NSWindow) IsOneShot() bool {
+	rv := objc.Send[bool](w.ID, objc.Sel("isOneShot"))
+	return rv
+}
+func (w NSWindow) SetOneShot(value bool) {
+	objc.Send[struct{}](w.ID, objc.Sel("setOneShot:"), value)
+}
+
+// A Boolean value that indicates the preferred location for the window’s
+// backing store.
+//
+// # Discussion
+//
+// See [NSWindow.BackingLocation] for possible values. It’s recommended that
+// you set this property only when optimizing for performance.
+//
+// See: https://developer.apple.com/documentation/AppKit/NSWindow/preferredBackingLocation
+//
+// [NSWindow.BackingLocation]: https://developer.apple.com/documentation/AppKit/NSWindow/BackingLocation-swift.enum
+func (w NSWindow) PreferredBackingLocation() NSWindowBackingLocation {
+	rv := objc.Send[NSWindowBackingLocation](w.ID, objc.Sel("preferredBackingLocation"))
+	return NSWindowBackingLocation(rv)
+}
+func (w NSWindow) SetPreferredBackingLocation(value NSWindowBackingLocation) {
+	objc.Send[struct{}](w.ID, objc.Sel("setPreferredBackingLocation:"), value)
 }
 
 // A Boolean value that indicates whether the window’s resize indicator is

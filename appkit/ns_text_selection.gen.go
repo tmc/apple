@@ -181,6 +181,13 @@ func NewNSTextSelection() NSTextSelection {
 	return rv
 }
 
+// Deprecated: Use [NewNSTextSelection] instead.
+//
+//go:fix inline
+func NewTextSelection() NSTextSelection {
+	return NewNSTextSelection()
+}
+
 // Creates a test selection from data in an unarchiver.
 //
 // coder: A coder that subclasses [NSCoder].
@@ -188,10 +195,17 @@ func NewNSTextSelection() NSTextSelection {
 // See: https://developer.apple.com/documentation/AppKit/NSTextSelection/init(coder:)
 //
 // [NSCoder]: https://developer.apple.com/documentation/Foundation/NSCoder
-func NewTextSelectionWithCoder(coder foundation.INSCoder) NSTextSelection {
+func NewNSTextSelectionWithCoder(coder foundation.INSCoder) NSTextSelection {
 	instance := getNSTextSelectionClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSTextSelectionFromID(rv)
+}
+
+// Deprecated: Use [NewNSTextSelectionWithCoder] instead.
+//
+//go:fix inline
+func NewTextSelectionWithCoder(coder foundation.INSCoder) NSTextSelection {
+	return NewNSTextSelectionWithCoder(coder)
 }
 
 // Creates a new text selection with the location and selection affinity you
@@ -204,10 +218,17 @@ func NewTextSelectionWithCoder(coder foundation.INSCoder) NSTextSelection {
 // See: https://developer.apple.com/documentation/AppKit/NSTextSelection/init(_:affinity:)
 //
 // [NSTextSelection.Affinity]: https://developer.apple.com/documentation/AppKit/NSTextSelection/Affinity-swift.enum
-func NewTextSelectionWithLocationAffinity(location NSTextLocation, affinity NSTextSelectionAffinity) NSTextSelection {
+func NewNSTextSelectionWithLocationAffinity(location NSTextLocation, affinity NSTextSelectionAffinity) NSTextSelection {
 	instance := getNSTextSelectionClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithLocation:affinity:"), location, affinity)
 	return NSTextSelectionFromID(rv)
+}
+
+// Deprecated: Use [NewNSTextSelectionWithLocationAffinity] instead.
+//
+//go:fix inline
+func NewTextSelectionWithLocationAffinity(location NSTextLocation, affinity NSTextSelectionAffinity) NSTextSelection {
+	return NewNSTextSelectionWithLocationAffinity(location, affinity)
 }
 
 // Creates a new text selection with the range, selection affinity, and
@@ -223,10 +244,17 @@ func NewTextSelectionWithLocationAffinity(location NSTextLocation, affinity NSTe
 //
 // [NSTextSelection.Affinity]: https://developer.apple.com/documentation/AppKit/NSTextSelection/Affinity-swift.enum
 // [NSTextSelection.Granularity]: https://developer.apple.com/documentation/AppKit/NSTextSelection/Granularity-swift.enum
-func NewTextSelectionWithRangeAffinityGranularity(range_ INSTextRange, affinity NSTextSelectionAffinity, granularity NSTextSelectionGranularity) NSTextSelection {
+func NewNSTextSelectionWithRangeAffinityGranularity(range_ INSTextRange, affinity NSTextSelectionAffinity, granularity NSTextSelectionGranularity) NSTextSelection {
 	instance := getNSTextSelectionClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithRange:affinity:granularity:"), range_, affinity, granularity)
 	return NSTextSelectionFromID(rv)
+}
+
+// Deprecated: Use [NewNSTextSelectionWithRangeAffinityGranularity] instead.
+//
+//go:fix inline
+func NewTextSelectionWithRangeAffinityGranularity(range_ INSTextRange, affinity NSTextSelectionAffinity, granularity NSTextSelectionGranularity) NSTextSelection {
+	return NewNSTextSelectionWithRangeAffinityGranularity(range_, affinity, granularity)
 }
 
 // Creates a new text selection with the ranges, selection affinity, and
@@ -242,10 +270,17 @@ func NewTextSelectionWithRangeAffinityGranularity(range_ INSTextRange, affinity 
 //
 // [NSTextSelection.Affinity]: https://developer.apple.com/documentation/AppKit/NSTextSelection/Affinity-swift.enum
 // [NSTextSelection.Granularity]: https://developer.apple.com/documentation/AppKit/NSTextSelection/Granularity-swift.enum
-func NewTextSelectionWithRangesAffinityGranularity(textRanges []NSTextRange, affinity NSTextSelectionAffinity, granularity NSTextSelectionGranularity) NSTextSelection {
+func NewNSTextSelectionWithRangesAffinityGranularity(textRanges []NSTextRange, affinity NSTextSelectionAffinity, granularity NSTextSelectionGranularity) NSTextSelection {
 	instance := getNSTextSelectionClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithRanges:affinity:granularity:"), objectivec.IObjectSliceToNSArray(textRanges), affinity, granularity)
 	return NSTextSelectionFromID(rv)
+}
+
+// Deprecated: Use [NewNSTextSelectionWithRangesAffinityGranularity] instead.
+//
+//go:fix inline
+func NewTextSelectionWithRangesAffinityGranularity(textRanges []NSTextRange, affinity NSTextSelectionAffinity, granularity NSTextSelectionGranularity) NSTextSelection {
+	return NewNSTextSelectionWithRangesAffinityGranularity(textRanges, affinity, granularity)
 }
 
 // Creates a new text selection with the location and selection affinity you

@@ -439,6 +439,13 @@ func NewMTKView() MTKView {
 	return rv
 }
 
+// Deprecated: Use [NewMTKView] instead.
+//
+//go:fix inline
+func NewView() MTKView {
+	return NewMTKView()
+}
+
 // Initializes a view from data in a given unarchiver.
 //
 // coder: An unarchiver object.
@@ -448,10 +455,17 @@ func NewMTKView() MTKView {
 // An initialized view object.
 //
 // See: https://developer.apple.com/documentation/MetalKit/MTKView/init(coder:)
-func NewViewWithCoder(coder foundation.INSCoder) MTKView {
+func NewMTKViewWithCoder(coder foundation.INSCoder) MTKView {
 	instance := getMTKViewClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return MTKViewFromID(rv)
+}
+
+// Deprecated: Use [NewMTKViewWithCoder] instead.
+//
+//go:fix inline
+func NewViewWithCoder(coder foundation.INSCoder) MTKView {
+	return NewMTKViewWithCoder(coder)
 }
 
 // Initializes a view with the specified frame rectangle and Metal device.
@@ -465,10 +479,17 @@ func NewViewWithCoder(coder foundation.INSCoder) MTKView {
 // An initialized view object.
 //
 // See: https://developer.apple.com/documentation/MetalKit/MTKView/init(frame:device:)
-func NewViewWithFrameDevice(frameRect corefoundation.CGRect, device metal.MTLDevice) MTKView {
+func NewMTKViewWithFrameDevice(frameRect corefoundation.CGRect, device metal.MTLDevice) MTKView {
 	instance := getMTKViewClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithFrame:device:"), frameRect, device)
 	return MTKViewFromID(rv)
+}
+
+// Deprecated: Use [NewMTKViewWithFrameDevice] instead.
+//
+//go:fix inline
+func NewViewWithFrameDevice(frameRect corefoundation.CGRect, device metal.MTLDevice) MTKView {
+	return NewMTKViewWithFrameDevice(frameRect, device)
 }
 
 // Initializes a view with the specified frame rectangle and Metal device.

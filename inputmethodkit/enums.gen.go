@@ -34,47 +34,47 @@ func (e KIMKLocateCandidates) String() string {
 	}
 }
 
-type KIMKMain uint32
+type KIMKMainConstants uint32
 
 const (
-	KIMKAnnotation KIMKMain = 1
-	KIMKMainValue  KIMKMain = 0
-	KIMKSubList    KIMKMain = 2
+	KIMKAnnotation KIMKMainConstants = 1
+	KIMKMain       KIMKMainConstants = 0
+	KIMKSubList    KIMKMainConstants = 2
 )
 
-func (e KIMKMain) String() string {
+func (e KIMKMainConstants) String() string {
 	switch e {
 	case KIMKAnnotation:
 		return "KIMKAnnotation"
-	case KIMKMainValue:
-		return "KIMKMainValue"
+	case KIMKMain:
+		return "KIMKMain"
 	case KIMKSubList:
 		return "KIMKSubList"
 	default:
-		return fmt.Sprintf("KIMKMain(%d)", e)
+		return fmt.Sprintf("KIMKMainConstants(%d)", e)
 	}
 }
 
-type KIMKSingleColumnScrollingCandidatePanel uint32
+type KIMKSingleColumnScrollingCandidatePanelConstants uint32
 
 const (
 	// KIMKScrollingGridCandidatePanel: # Discussion
-	KIMKScrollingGridCandidatePanel KIMKSingleColumnScrollingCandidatePanel = 2
-	// KIMKSingleColumnScrollingCandidatePanelValue: # Discussion
-	KIMKSingleColumnScrollingCandidatePanelValue KIMKSingleColumnScrollingCandidatePanel = 1
+	KIMKScrollingGridCandidatePanel KIMKSingleColumnScrollingCandidatePanelConstants = 2
+	// KIMKSingleColumnScrollingCandidatePanel: # Discussion
+	KIMKSingleColumnScrollingCandidatePanel KIMKSingleColumnScrollingCandidatePanelConstants = 1
 	// KIMKSingleRowSteppingCandidatePanel: # Discussion
-	KIMKSingleRowSteppingCandidatePanel KIMKSingleColumnScrollingCandidatePanel = 3
+	KIMKSingleRowSteppingCandidatePanel KIMKSingleColumnScrollingCandidatePanelConstants = 3
 )
 
-func (e KIMKSingleColumnScrollingCandidatePanel) String() string {
+func (e KIMKSingleColumnScrollingCandidatePanelConstants) String() string {
 	switch e {
 	case KIMKScrollingGridCandidatePanel:
 		return "KIMKScrollingGridCandidatePanel"
-	case KIMKSingleColumnScrollingCandidatePanelValue:
-		return "KIMKSingleColumnScrollingCandidatePanelValue"
+	case KIMKSingleColumnScrollingCandidatePanel:
+		return "KIMKSingleColumnScrollingCandidatePanel"
 	case KIMKSingleRowSteppingCandidatePanel:
 		return "KIMKSingleRowSteppingCandidatePanel"
 	default:
-		return fmt.Sprintf("KIMKSingleColumnScrollingCandidatePanel(%d)", e)
+		return fmt.Sprintf("KIMKSingleColumnScrollingCandidatePanelConstants(%d)", e)
 	}
 }

@@ -192,9 +192,12 @@ type WKDownloadDelegateConfig struct {
 
 // NewWKDownloadDelegate creates an Objective-C object implementing the [WKDownloadDelegate] protocol.
 //
-// Each call registers a unique Objective-C class containing only the methods
-// set in config. This means [NSObject.RespondsToSelector] works correctly
-// for optional delegate methods — only non-nil callbacks are registered.
+// The object implements only the methods set in config, so
+// [NSObject.RespondsToSelector] reports optional delegate methods
+// accurately. Objects with the same set of methods share one Objective-C
+// class, registered on first use, so creating many of them costs no
+// class or callback registration. The caller owns the returned object;
+// config is dropped when it deallocates.
 //
 // The returned [WKDownloadDelegateObject] satisfies the [WKDownloadDelegate] interface
 // and can be passed directly to SetDelegate and similar methods.
@@ -203,96 +206,94 @@ type WKDownloadDelegateConfig struct {
 //
 // [Apple Documentation]: https://developer.apple.com/documentation/webkit/wkdownloaddelegate
 func NewWKDownloadDelegate(config WKDownloadDelegateConfig) WKDownloadDelegateObject {
-	n := delegateClassCounter.Add(1)
-	className := fmt.Sprintf("GoWKDownloadDelegate_%d", n)
-
-	var methods []objc.MethodDef
-
-	if config.DownloadDidFinish != nil {
-		fn := config.DownloadDidFinish
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("downloadDidFinish:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, downloadID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("WKDownloadDelegate", "downloadDidFinish:")
-					}
-				}()
-				download := WKDownloadFromID(downloadID)
-				fn(download)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.DownloadDidFailWithErrorResumeData != nil {
-		fn := config.DownloadDidFailWithErrorResumeData
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("download:didFailWithError:resumeData:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, downloadID objc.ID, error_ID objc.ID, resumeDataID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("WKDownloadDelegate", "download:didFailWithError:resumeData:")
-					}
-				}()
-				download := WKDownloadFromID(downloadID)
-				error_ := foundation.NSErrorFromID(error_ID)
-				resumeData := foundation.NSDataFromID(resumeDataID)
-				fn(download, error_, resumeData)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.DownloadDidReceiveFinalURL != nil {
-		fn := config.DownloadDidReceiveFinalURL
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("download:didReceiveFinalURL:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, downloadID objc.ID, urlID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("WKDownloadDelegate", "download:didReceiveFinalURL:")
-					}
-				}()
-				download := WKDownloadFromID(downloadID)
-				url := foundation.NSURLFromID(urlID)
-				fn(download, url)
-				_delegateDone = true
-			},
-		})
-	}
-
-	nsObjectClass := objc.GetClass("NSObject")
-	proto := objc.GetProtocol("WKDownloadDelegate")
-
-	var protocols []*objc.Protocol
-	if proto != nil {
-		protocols = append(protocols, proto)
-	}
-
-	cls, err := objc.RegisterClass(className, nsObjectClass, protocols, nil, methods)
+	instance, err := delegateClassWKDownloadDelegate.New(&config, []bool{
+		config.DownloadDidFinish != nil,
+		config.DownloadDidFailWithErrorResumeData != nil,
+		config.DownloadDidReceiveFinalURL != nil,
+	})
 	if err != nil {
-		panic(fmt.Sprintf("NewWKDownloadDelegate: RegisterClass %s: %v", className, err))
+		panic(fmt.Sprintf("NewWKDownloadDelegate: %v", err))
 	}
-
-	instance := objc.ID(cls).Send(objc.RegisterName("alloc")).Send(objc.RegisterName("init"))
 	return WKDownloadDelegateObjectFromID(instance)
 }
+
+// delegateClassWKDownloadDelegate holds the Objective-C classes behind
+// [NewWKDownloadDelegate]. Its methods are shared by every object and find the
+// object's [WKDownloadDelegateConfig] with [objc.DelegateConfig].
+var delegateClassWKDownloadDelegate = objc.NewDelegateClass("WKDownloadDelegate",
+	objc.DelegateMethod{
+		Selector: "downloadDidFinish:",
+		Fn: func(self objc.ID, _cmd objc.SEL, downloadID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*WKDownloadDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.DownloadDidFinish == nil {
+				return
+			}
+			fn := _delegateConfig.DownloadDidFinish
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("WKDownloadDelegate", "downloadDidFinish:")
+				}
+			}()
+			download := WKDownloadFromID(downloadID)
+			fn(download)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "download:didFailWithError:resumeData:",
+		Fn: func(self objc.ID, _cmd objc.SEL, downloadID objc.ID, error_ID objc.ID, resumeDataID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*WKDownloadDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.DownloadDidFailWithErrorResumeData == nil {
+				return
+			}
+			fn := _delegateConfig.DownloadDidFailWithErrorResumeData
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("WKDownloadDelegate", "download:didFailWithError:resumeData:")
+				}
+			}()
+			download := WKDownloadFromID(downloadID)
+			error_ := foundation.NSErrorFromID(error_ID)
+			resumeData := foundation.NSDataFromID(resumeDataID)
+			fn(download, error_, resumeData)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "download:didReceiveFinalURL:",
+		Fn: func(self objc.ID, _cmd objc.SEL, downloadID objc.ID, urlID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*WKDownloadDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.DownloadDidReceiveFinalURL == nil {
+				return
+			}
+			fn := _delegateConfig.DownloadDidReceiveFinalURL
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("WKDownloadDelegate", "download:didReceiveFinalURL:")
+				}
+			}()
+			download := WKDownloadFromID(downloadID)
+			url := foundation.NSURLFromID(urlID)
+			fn(download, url)
+			_delegateDone = true
+		},
+	},
+)

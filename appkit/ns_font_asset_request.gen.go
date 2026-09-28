@@ -121,11 +121,25 @@ func NewNSFontAssetRequest() NSFontAssetRequest {
 	return rv
 }
 
+// Deprecated: Use [NewNSFontAssetRequest] instead.
+//
+//go:fix inline
+func NewFontAssetRequest() NSFontAssetRequest {
+	return NewNSFontAssetRequest()
+}
+
 // See: https://developer.apple.com/documentation/AppKit/NSFontAssetRequest/init(fontDescriptors:options:)
-func NewFontAssetRequestWithFontDescriptorsOptions(fontDescriptors []NSFontDescriptor, options NSFontAssetRequestOptions) NSFontAssetRequest {
+func NewNSFontAssetRequestWithFontDescriptorsOptions(fontDescriptors []NSFontDescriptor, options NSFontAssetRequestOptions) NSFontAssetRequest {
 	instance := getNSFontAssetRequestClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithFontDescriptors:options:"), objectivec.IObjectSliceToNSArray(fontDescriptors), options)
 	return NSFontAssetRequestFromID(rv)
+}
+
+// Deprecated: Use [NewNSFontAssetRequestWithFontDescriptorsOptions] instead.
+//
+//go:fix inline
+func NewFontAssetRequestWithFontDescriptorsOptions(fontDescriptors []NSFontDescriptor, options NSFontAssetRequestOptions) NSFontAssetRequest {
+	return NewNSFontAssetRequestWithFontDescriptorsOptions(fontDescriptors, options)
 }
 
 // See: https://developer.apple.com/documentation/AppKit/NSFontAssetRequest/init(fontDescriptors:options:)

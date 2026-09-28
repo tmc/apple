@@ -116,6 +116,13 @@ func NewNSBackgroundExtensionView() NSBackgroundExtensionView {
 	return rv
 }
 
+// Deprecated: Use [NewNSBackgroundExtensionView] instead.
+//
+//go:fix inline
+func NewBackgroundExtensionView() NSBackgroundExtensionView {
+	return NewNSBackgroundExtensionView()
+}
+
 // Initializes a view using from data in the specified coder object.
 //
 // coder: The coder object that contains the view’s configuration details.
@@ -125,10 +132,17 @@ func NewNSBackgroundExtensionView() NSBackgroundExtensionView {
 // An initialized view or `nil` if AppKit couldn’t create the object.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSView/init(coder:)
-func NewBackgroundExtensionViewWithCoder(coder foundation.INSCoder) NSBackgroundExtensionView {
+func NewNSBackgroundExtensionViewWithCoder(coder foundation.INSCoder) NSBackgroundExtensionView {
 	instance := getNSBackgroundExtensionViewClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSBackgroundExtensionViewFromID(rv)
+}
+
+// Deprecated: Use [NewNSBackgroundExtensionViewWithCoder] instead.
+//
+//go:fix inline
+func NewBackgroundExtensionViewWithCoder(coder foundation.INSCoder) NSBackgroundExtensionView {
+	return NewNSBackgroundExtensionViewWithCoder(coder)
 }
 
 // Initializes and returns a newly allocated [NSView] object with a specified
@@ -147,10 +161,17 @@ func NewBackgroundExtensionViewWithCoder(coder foundation.INSCoder) NSBackground
 // [NSView] class.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSView/init(frame:)
-func NewBackgroundExtensionViewWithFrame(frameRect corefoundation.CGRect) NSBackgroundExtensionView {
+func NewNSBackgroundExtensionViewWithFrame(frameRect corefoundation.CGRect) NSBackgroundExtensionView {
 	instance := getNSBackgroundExtensionViewClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithFrame:"), frameRect)
 	return NSBackgroundExtensionViewFromID(rv)
+}
+
+// Deprecated: Use [NewNSBackgroundExtensionViewWithFrame] instead.
+//
+//go:fix inline
+func NewBackgroundExtensionViewWithFrame(frameRect corefoundation.CGRect) NSBackgroundExtensionView {
+	return NewNSBackgroundExtensionViewWithFrame(frameRect)
 }
 
 // Controls the automatic safe area placement of the `contentView` within the

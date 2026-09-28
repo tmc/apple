@@ -303,6 +303,13 @@ func NewSKScene() SKScene {
 	return rv
 }
 
+// Deprecated: Use [NewSKScene] instead.
+//
+//go:fix inline
+func NewScene() SKScene {
+	return NewSKScene()
+}
+
 // Creates a new node by loading an archive file from the game’s main
 // bundle.
 //
@@ -321,13 +328,20 @@ func NewSKScene() SKScene {
 // layouts in the Xcode Editor and provide custom behaviors in your subclass.
 //
 // See: https://developer.apple.com/documentation/SpriteKit/SKNode/init(fileNamed:)
-func NewSceneNodeWithFileNamed(filename string) SKScene {
+func NewSKSceneNodeWithFileNamed(filename string) SKScene {
 	rv := objc.Send[objc.ID](objc.ID(getSKSceneClass().class), objc.Sel("nodeWithFileNamed:"), objc.String(filename))
 	return SKSceneFromID(rv)
 }
 
+// Deprecated: Use [NewSKSceneNodeWithFileNamed] instead.
+//
+//go:fix inline
+func NewSceneNodeWithFileNamed(filename string) SKScene {
+	return NewSKSceneNodeWithFileNamed(filename)
+}
+
 // See: https://developer.apple.com/documentation/SpriteKit/SKNode/init(fileNamed:securelyWithClasses:)
-func NewSceneNodeWithFileNamedSecurelyWithClassesAndError(filename string, classes foundation.INSSet) (SKScene, error) {
+func NewSKSceneNodeWithFileNamedSecurelyWithClassesAndError(filename string, classes foundation.INSSet) (SKScene, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](objc.ID(getSKSceneClass().class), objc.Sel("nodeWithFileNamed:securelyWithClasses:andError:"), objc.String(filename), classes, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
@@ -340,13 +354,27 @@ func NewSceneNodeWithFileNamedSecurelyWithClassesAndError(filename string, class
 	return SKSceneFromID(rv), nil
 }
 
+// Deprecated: Use [NewSKSceneNodeWithFileNamedSecurelyWithClassesAndError] instead.
+//
+//go:fix inline
+func NewSceneNodeWithFileNamedSecurelyWithClassesAndError(filename string, classes foundation.INSSet) (SKScene, error) {
+	return NewSKSceneNodeWithFileNamedSecurelyWithClassesAndError(filename, classes)
+}
+
 // Called when a node is initialized from an .sks file.
 //
 // See: https://developer.apple.com/documentation/SpriteKit/SKNode/init(coder:)
-func NewSceneWithCoder(aDecoder foundation.INSCoder) SKScene {
+func NewSKSceneWithCoder(aDecoder foundation.INSCoder) SKScene {
 	instance := getSKSceneClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), aDecoder)
 	return SKSceneFromID(rv)
+}
+
+// Deprecated: Use [NewSKSceneWithCoder] instead.
+//
+//go:fix inline
+func NewSceneWithCoder(aDecoder foundation.INSCoder) SKScene {
+	return NewSKSceneWithCoder(aDecoder)
 }
 
 // Initializes a new scene object.
@@ -362,10 +390,17 @@ func NewSceneWithCoder(aDecoder foundation.INSCoder) SKScene {
 // This is the class’s designated initializer method.
 //
 // See: https://developer.apple.com/documentation/SpriteKit/SKScene/init(size:)
-func NewSceneWithSize(size corefoundation.CGSize) SKScene {
+func NewSKSceneWithSize(size corefoundation.CGSize) SKScene {
 	instance := getSKSceneClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithSize:"), size)
 	return SKSceneFromID(rv)
+}
+
+// Deprecated: Use [NewSKSceneWithSize] instead.
+//
+//go:fix inline
+func NewSceneWithSize(size corefoundation.CGSize) SKScene {
+	return NewSKSceneWithSize(size)
 }
 
 // Initializes a new scene object.

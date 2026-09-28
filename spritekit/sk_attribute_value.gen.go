@@ -152,6 +152,13 @@ func NewSKAttributeValue() SKAttributeValue {
 	return rv
 }
 
+// Deprecated: Use [NewSKAttributeValue] instead.
+//
+//go:fix inline
+func NewAttributeValue() SKAttributeValue {
+	return NewSKAttributeValue()
+}
+
 // Creates and initializes a new attribute value object that holds a floating
 // point number.
 //
@@ -162,9 +169,16 @@ func NewSKAttributeValue() SKAttributeValue {
 // A new attribute value object.
 //
 // See: https://developer.apple.com/documentation/SpriteKit/SKAttributeValue/init(float:)
-func NewAttributeValueWithFloat(value float32) SKAttributeValue {
+func NewSKAttributeValueWithFloat(value float32) SKAttributeValue {
 	rv := objc.Send[objc.ID](objc.ID(getSKAttributeValueClass().class), objc.Sel("valueWithFloat:"), value)
 	return SKAttributeValueFromID(rv)
+}
+
+// Deprecated: Use [NewSKAttributeValueWithFloat] instead.
+//
+//go:fix inline
+func NewAttributeValueWithFloat(value float32) SKAttributeValue {
+	return NewSKAttributeValueWithFloat(value)
 }
 
 // Creates and initializes a new attribute value object that holds a vector of
@@ -177,9 +191,16 @@ func NewAttributeValueWithFloat(value float32) SKAttributeValue {
 // A new attribute value object.
 //
 // See: https://developer.apple.com/documentation/SpriteKit/SKAttributeValue/init(vectorFloat2:)
-func NewAttributeValueWithVectorFloat2(value [2]float32) SKAttributeValue {
+func NewSKAttributeValueWithVectorFloat2(value [2]float32) SKAttributeValue {
 	rv := objc.Send[objc.ID](objc.ID(getSKAttributeValueClass().class), objc.Sel("valueWithVectorFloat2:"), value)
 	return SKAttributeValueFromID(rv)
+}
+
+// Deprecated: Use [NewSKAttributeValueWithVectorFloat2] instead.
+//
+//go:fix inline
+func NewAttributeValueWithVectorFloat2(value [2]float32) SKAttributeValue {
+	return NewSKAttributeValueWithVectorFloat2(value)
 }
 
 // Creates and initializes a new attribute value object that holds a vector of
@@ -192,9 +213,16 @@ func NewAttributeValueWithVectorFloat2(value [2]float32) SKAttributeValue {
 // A new attribute value object.
 //
 // See: https://developer.apple.com/documentation/SpriteKit/SKAttributeValue/init(vectorFloat3:)
-func NewAttributeValueWithVectorFloat3(value Vector_float3) SKAttributeValue {
+func NewSKAttributeValueWithVectorFloat3(value Vector_float3) SKAttributeValue {
 	rv := objc.Send[objc.ID](objc.ID(getSKAttributeValueClass().class), objc.Sel("valueWithVectorFloat3:"), value)
 	return SKAttributeValueFromID(rv)
+}
+
+// Deprecated: Use [NewSKAttributeValueWithVectorFloat3] instead.
+//
+//go:fix inline
+func NewAttributeValueWithVectorFloat3(value Vector_float3) SKAttributeValue {
+	return NewSKAttributeValueWithVectorFloat3(value)
 }
 
 // Creates and initializes a new attribute value object that holds a vector of
@@ -207,9 +235,16 @@ func NewAttributeValueWithVectorFloat3(value Vector_float3) SKAttributeValue {
 // A new attribute value object.
 //
 // See: https://developer.apple.com/documentation/SpriteKit/SKAttributeValue/init(vectorFloat4:)
-func NewAttributeValueWithVectorFloat4(value [4]float32) SKAttributeValue {
+func NewSKAttributeValueWithVectorFloat4(value [4]float32) SKAttributeValue {
 	rv := objc.Send[objc.ID](objc.ID(getSKAttributeValueClass().class), objc.Sel("valueWithVectorFloat4:"), value)
 	return SKAttributeValueFromID(rv)
+}
+
+// Deprecated: Use [NewSKAttributeValueWithVectorFloat4] instead.
+//
+//go:fix inline
+func NewAttributeValueWithVectorFloat4(value [4]float32) SKAttributeValue {
+	return NewSKAttributeValueWithVectorFloat4(value)
 }
 
 func (a SKAttributeValue) EncodeWithCoder(coder foundation.INSCoder) {

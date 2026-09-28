@@ -126,6 +126,13 @@ func NewMTKMeshBuffer() MTKMeshBuffer {
 	return rv
 }
 
+// Deprecated: Use [NewMTKMeshBuffer] instead.
+//
+//go:fix inline
+func NewMeshBuffer() MTKMeshBuffer {
+	return NewMTKMeshBuffer()
+}
+
 // The allocator object used to create this mesh buffer.
 //
 // # Discussion

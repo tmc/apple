@@ -152,6 +152,13 @@ func NewSKRegion() SKRegion {
 	return rv
 }
 
+// Deprecated: Use [NewSKRegion] instead.
+//
+//go:fix inline
+func NewRegion() SKRegion {
+	return NewSKRegion()
+}
+
 // Initializes a new region using a Core Graphics path.
 //
 // path: A path that defines the new region’s shape. The path is assumed to use
@@ -162,10 +169,17 @@ func NewSKRegion() SKRegion {
 // A newly initialized region.
 //
 // See: https://developer.apple.com/documentation/SpriteKit/SKRegion/init(path:)
-func NewRegionWithPath(path coregraphics.CGPathRef) SKRegion {
+func NewSKRegionWithPath(path coregraphics.CGPathRef) SKRegion {
 	instance := getSKRegionClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithPath:"), path)
 	return SKRegionFromID(rv)
+}
+
+// Deprecated: Use [NewSKRegionWithPath] instead.
+//
+//go:fix inline
+func NewRegionWithPath(path coregraphics.CGPathRef) SKRegion {
+	return NewSKRegionWithPath(path)
 }
 
 // Initializes a new region with a circular area.
@@ -178,10 +192,17 @@ func NewRegionWithPath(path coregraphics.CGPathRef) SKRegion {
 // origin.
 //
 // See: https://developer.apple.com/documentation/SpriteKit/SKRegion/init(radius:)
-func NewRegionWithRadius(radius float32) SKRegion {
+func NewSKRegionWithRadius(radius float32) SKRegion {
 	instance := getSKRegionClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithRadius:"), radius)
 	return SKRegionFromID(rv)
+}
+
+// Deprecated: Use [NewSKRegionWithRadius] instead.
+//
+//go:fix inline
+func NewRegionWithRadius(radius float32) SKRegion {
+	return NewSKRegionWithRadius(radius)
 }
 
 // Initializes a new region with a rectangular area.
@@ -194,10 +215,17 @@ func NewRegionWithRadius(radius float32) SKRegion {
 // origin.
 //
 // See: https://developer.apple.com/documentation/SpriteKit/SKRegion/init(size:)
-func NewRegionWithSize(size corefoundation.CGSize) SKRegion {
+func NewSKRegionWithSize(size corefoundation.CGSize) SKRegion {
 	instance := getSKRegionClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithSize:"), size)
 	return SKRegionFromID(rv)
+}
+
+// Deprecated: Use [NewSKRegionWithSize] instead.
+//
+//go:fix inline
+func NewRegionWithSize(size corefoundation.CGSize) SKRegion {
+	return NewSKRegionWithSize(size)
 }
 
 // Initializes a new region with a rectangular area.

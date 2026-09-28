@@ -146,11 +146,25 @@ func NewNSPrinter() NSPrinter {
 	return rv
 }
 
+// Deprecated: Use [NewNSPrinter] instead.
+//
+//go:fix inline
+func NewPrinter() NSPrinter {
+	return NewNSPrinter()
+}
+
 // See: https://developer.apple.com/documentation/AppKit/NSPrinter/init(coder:)
-func NewPrinterWithCoder(coder foundation.INSCoder) NSPrinter {
+func NewNSPrinterWithCoder(coder foundation.INSCoder) NSPrinter {
 	instance := getNSPrinterClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSPrinterFromID(rv)
+}
+
+// Deprecated: Use [NewNSPrinterWithCoder] instead.
+//
+//go:fix inline
+func NewPrinterWithCoder(coder foundation.INSCoder) NSPrinter {
+	return NewNSPrinterWithCoder(coder)
 }
 
 // Creates and returns a printer object initialized with the specified printer
@@ -164,9 +178,16 @@ func NewPrinterWithCoder(coder foundation.INSCoder) NSPrinter {
 // not available.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSPrinter/init(name:)
-func NewPrinterWithName(name string) NSPrinter {
+func NewNSPrinterWithName(name string) NSPrinter {
 	rv := objc.Send[objc.ID](objc.ID(getNSPrinterClass().class), objc.Sel("printerWithName:"), objc.String(name))
 	return NSPrinterFromID(rv)
+}
+
+// Deprecated: Use [NewNSPrinterWithName] instead.
+//
+//go:fix inline
+func NewPrinterWithName(name string) NSPrinter {
+	return NewNSPrinterWithName(name)
 }
 
 // Creates and returns a printer object initialized to the first available
@@ -181,9 +202,16 @@ func NewPrinterWithName(name string) NSPrinter {
 // not available.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSPrinter/init(type:)
-func NewPrinterWithType(type_ NSPrinterTypeName) NSPrinter {
+func NewNSPrinterWithType(type_ NSPrinterTypeName) NSPrinter {
 	rv := objc.Send[objc.ID](objc.ID(getNSPrinterClass().class), objc.Sel("printerWithType:"), objc.String(string(type_)))
 	return NSPrinterFromID(rv)
+}
+
+// Deprecated: Use [NewNSPrinterWithType] instead.
+//
+//go:fix inline
+func NewPrinterWithType(type_ NSPrinterTypeName) NSPrinter {
+	return NewNSPrinterWithType(type_)
 }
 
 // Returns the size of the page for the specified paper type.

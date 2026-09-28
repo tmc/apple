@@ -81,6 +81,13 @@ func NewNSViewLayoutRegion() NSViewLayoutRegion {
 	return rv
 }
 
+// Deprecated: Use [NewNSViewLayoutRegion] instead.
+//
+//go:fix inline
+func NewViewLayoutRegion() NSViewLayoutRegion {
+	return NewNSViewLayoutRegion()
+}
+
 // See: https://developer.apple.com/documentation/AppKit/NSViewLayoutRegion/marginsLayoutRegionWithCornerAdaptation:
 func (_NSViewLayoutRegionClass NSViewLayoutRegionClass) MarginsLayoutRegionWithCornerAdaptation(adaptivityAxis NSViewLayoutRegionAdaptivityAxis) NSViewLayoutRegion {
 	rv := objc.Send[objc.ID](objc.ID(_NSViewLayoutRegionClass.class), objc.Sel("marginsLayoutRegionWithCornerAdaptation:"), adaptivityAxis)

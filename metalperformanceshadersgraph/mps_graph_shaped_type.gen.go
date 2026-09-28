@@ -121,6 +121,13 @@ func NewMPSGraphShapedType() MPSGraphShapedType {
 	return rv
 }
 
+// Deprecated: Use [NewMPSGraphShapedType] instead.
+//
+//go:fix inline
+func NewGraphShapedType() MPSGraphShapedType {
+	return NewMPSGraphShapedType()
+}
+
 // Initializes a shaped type.
 //
 // shape: The shape of the shaped type.
@@ -132,10 +139,17 @@ func NewMPSGraphShapedType() MPSGraphShapedType {
 // A valid MPSGraphShapedType, or nil if allocation failure.
 //
 // See: https://developer.apple.com/documentation/MetalPerformanceShadersGraph/MPSGraphShapedType/init(shape:dataType:)
-func NewGraphShapedTypeWithShapeDataType(shape foundation.NSArray, dataType uint32) MPSGraphShapedType {
+func NewMPSGraphShapedTypeWithShapeDataType(shape foundation.NSArray, dataType uint32) MPSGraphShapedType {
 	instance := getMPSGraphShapedTypeClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithShape:dataType:"), shape, dataType)
 	return MPSGraphShapedTypeFromID(rv)
+}
+
+// Deprecated: Use [NewMPSGraphShapedTypeWithShapeDataType] instead.
+//
+//go:fix inline
+func NewGraphShapedTypeWithShapeDataType(shape foundation.NSArray, dataType uint32) MPSGraphShapedType {
+	return NewMPSGraphShapedTypeWithShapeDataType(shape, dataType)
 }
 
 // Initializes a shaped type.

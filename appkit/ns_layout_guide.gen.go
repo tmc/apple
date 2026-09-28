@@ -231,11 +231,25 @@ func NewNSLayoutGuide() NSLayoutGuide {
 	return rv
 }
 
+// Deprecated: Use [NewNSLayoutGuide] instead.
+//
+//go:fix inline
+func NewLayoutGuide() NSLayoutGuide {
+	return NewNSLayoutGuide()
+}
+
 // See: https://developer.apple.com/documentation/AppKit/NSLayoutGuide/init(coder:)
-func NewLayoutGuideWithCoder(coder foundation.INSCoder) NSLayoutGuide {
+func NewNSLayoutGuideWithCoder(coder foundation.INSCoder) NSLayoutGuide {
 	instance := getNSLayoutGuideClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSLayoutGuideFromID(rv)
+}
+
+// Deprecated: Use [NewNSLayoutGuideWithCoder] instead.
+//
+//go:fix inline
+func NewLayoutGuideWithCoder(coder foundation.INSCoder) NSLayoutGuide {
+	return NewNSLayoutGuideWithCoder(coder)
 }
 
 // See: https://developer.apple.com/documentation/AppKit/NSLayoutGuide/constraintsAffectingLayout(for:)

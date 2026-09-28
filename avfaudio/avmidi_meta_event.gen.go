@@ -120,6 +120,13 @@ func NewAVMIDIMetaEvent() AVMIDIMetaEvent {
 	return rv
 }
 
+// Deprecated: Use [NewAVMIDIMetaEvent] instead.
+//
+//go:fix inline
+func NewMIDIMetaEvent() AVMIDIMetaEvent {
+	return NewAVMIDIMetaEvent()
+}
+
 // Creates an event with a MIDI meta event type and data.
 //
 // type: The meta event type.
@@ -127,10 +134,17 @@ func NewAVMIDIMetaEvent() AVMIDIMetaEvent {
 // data: The data that contains the contents of the meta event.
 //
 // See: https://developer.apple.com/documentation/AVFAudio/AVMIDIMetaEvent/init(type:data:)
-func NewMIDIMetaEventWithTypeData(type_ AVMIDIMetaEventType, data foundation.NSData) AVMIDIMetaEvent {
+func NewAVMIDIMetaEventWithTypeData(type_ AVMIDIMetaEventType, data foundation.NSData) AVMIDIMetaEvent {
 	instance := getAVMIDIMetaEventClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithType:data:"), type_, data)
 	return AVMIDIMetaEventFromID(rv)
+}
+
+// Deprecated: Use [NewAVMIDIMetaEventWithTypeData] instead.
+//
+//go:fix inline
+func NewMIDIMetaEventWithTypeData(type_ AVMIDIMetaEventType, data foundation.NSData) AVMIDIMetaEvent {
+	return NewAVMIDIMetaEventWithTypeData(type_, data)
 }
 
 // Creates an event with a MIDI meta event type and data.

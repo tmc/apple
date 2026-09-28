@@ -102,6 +102,13 @@ func NewMPSGraphDevice() MPSGraphDevice {
 	return rv
 }
 
+// Deprecated: Use [NewMPSGraphDevice] instead.
+//
+//go:fix inline
+func NewGraphDevice() MPSGraphDevice {
+	return NewMPSGraphDevice()
+}
+
 // Creates a device from a given Metal device.
 //
 // metalDevice: [MTLDevice] to create an MPSGraphDevice from.
@@ -111,9 +118,16 @@ func NewMPSGraphDevice() MPSGraphDevice {
 // A valid device.
 //
 // See: https://developer.apple.com/documentation/MetalPerformanceShadersGraph/MPSGraphDevice/init(mtlDevice:)
-func NewGraphDeviceWithMTLDevice(metalDevice metal.MTLDevice) MPSGraphDevice {
+func NewMPSGraphDeviceWithMTLDevice(metalDevice metal.MTLDevice) MPSGraphDevice {
 	rv := objc.Send[objc.ID](objc.ID(getMPSGraphDeviceClass().class), objc.Sel("deviceWithMTLDevice:"), metalDevice)
 	return MPSGraphDeviceFromID(rv)
+}
+
+// Deprecated: Use [NewMPSGraphDeviceWithMTLDevice] instead.
+//
+//go:fix inline
+func NewGraphDeviceWithMTLDevice(metalDevice metal.MTLDevice) MPSGraphDevice {
+	return NewMPSGraphDeviceWithMTLDevice(metalDevice)
 }
 
 // If device type is Metal then returns the corresponding MTLDevice else nil.

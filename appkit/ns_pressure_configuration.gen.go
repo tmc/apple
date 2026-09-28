@@ -124,6 +124,13 @@ func NewNSPressureConfiguration() NSPressureConfiguration {
 	return rv
 }
 
+// Deprecated: Use [NewNSPressureConfiguration] instead.
+//
+//go:fix inline
+func NewPressureConfiguration() NSPressureConfiguration {
+	return NewNSPressureConfiguration()
+}
+
 // Initializes a pressure configuration object with a specified pressure
 // behavior.
 //
@@ -142,10 +149,17 @@ func NewNSPressureConfiguration() NSPressureConfiguration {
 // pressure event sequence.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSPressureConfiguration/init(pressureBehavior:)
-func NewPressureConfigurationWithPressureBehavior(pressureBehavior NSPressureBehavior) NSPressureConfiguration {
+func NewNSPressureConfigurationWithPressureBehavior(pressureBehavior NSPressureBehavior) NSPressureConfiguration {
 	instance := getNSPressureConfigurationClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithPressureBehavior:"), pressureBehavior)
 	return NSPressureConfigurationFromID(rv)
+}
+
+// Deprecated: Use [NewNSPressureConfigurationWithPressureBehavior] instead.
+//
+//go:fix inline
+func NewPressureConfigurationWithPressureBehavior(pressureBehavior NSPressureBehavior) NSPressureConfiguration {
+	return NewNSPressureConfigurationWithPressureBehavior(pressureBehavior)
 }
 
 // Initializes a pressure configuration object with a specified pressure

@@ -123,6 +123,13 @@ func NewSKReachConstraints() SKReachConstraints {
 	return rv
 }
 
+// Deprecated: Use [NewSKReachConstraints] instead.
+//
+//go:fix inline
+func NewReachConstraints() SKReachConstraints {
+	return NewSKReachConstraints()
+}
+
 // Initializes a new reach constraint object.
 //
 // lowerAngleLimit: The minimum angle that the node can have when it is rotated by a reach
@@ -144,10 +151,17 @@ func NewSKReachConstraints() SKReachConstraints {
 // property.
 //
 // See: https://developer.apple.com/documentation/SpriteKit/SKReachConstraints/init(lowerAngleLimit:upperAngleLimit:)
-func NewReachConstraintsWithLowerAngleLimitUpperAngleLimit(lowerAngleLimit float64, upperAngleLimit float64) SKReachConstraints {
+func NewSKReachConstraintsWithLowerAngleLimitUpperAngleLimit(lowerAngleLimit float64, upperAngleLimit float64) SKReachConstraints {
 	instance := getSKReachConstraintsClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithLowerAngleLimit:upperAngleLimit:"), lowerAngleLimit, upperAngleLimit)
 	return SKReachConstraintsFromID(rv)
+}
+
+// Deprecated: Use [NewSKReachConstraintsWithLowerAngleLimitUpperAngleLimit] instead.
+//
+//go:fix inline
+func NewReachConstraintsWithLowerAngleLimitUpperAngleLimit(lowerAngleLimit float64, upperAngleLimit float64) SKReachConstraints {
+	return NewSKReachConstraintsWithLowerAngleLimitUpperAngleLimit(lowerAngleLimit, upperAngleLimit)
 }
 
 // Initializes a new reach constraint object.

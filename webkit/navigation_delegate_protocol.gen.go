@@ -387,9 +387,12 @@ type WKNavigationDelegateConfig struct {
 
 // NewWKNavigationDelegate creates an Objective-C object implementing the [WKNavigationDelegate] protocol.
 //
-// Each call registers a unique Objective-C class containing only the methods
-// set in config. This means [NSObject.RespondsToSelector] works correctly
-// for optional delegate methods — only non-nil callbacks are registered.
+// The object implements only the methods set in config, so
+// [NSObject.RespondsToSelector] reports optional delegate methods
+// accurately. Objects with the same set of methods share one Objective-C
+// class, registered on first use, so creating many of them costs no
+// class or callback registration. The caller owns the returned object;
+// config is dropped when it deallocates.
 //
 // The returned [WKNavigationDelegateObject] satisfies the [WKNavigationDelegate] interface
 // and can be passed directly to SetDelegate and similar methods.
@@ -398,243 +401,253 @@ type WKNavigationDelegateConfig struct {
 //
 // [Apple Documentation]: https://developer.apple.com/documentation/webkit/wknavigationdelegate
 func NewWKNavigationDelegate(config WKNavigationDelegateConfig) WKNavigationDelegateObject {
-	n := delegateClassCounter.Add(1)
-	className := fmt.Sprintf("GoWKNavigationDelegate_%d", n)
-
-	var methods []objc.MethodDef
-
-	if config.WebViewDidStartProvisionalNavigation != nil {
-		fn := config.WebViewDidStartProvisionalNavigation
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("webView:didStartProvisionalNavigation:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, webViewID objc.ID, navigationID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("WKNavigationDelegate", "webView:didStartProvisionalNavigation:")
-					}
-				}()
-				webView := WKWebViewFromID(webViewID)
-				navigation := WKNavigationFromID(navigationID)
-				fn(webView, navigation)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.WebViewDidReceiveServerRedirectForProvisionalNavigation != nil {
-		fn := config.WebViewDidReceiveServerRedirectForProvisionalNavigation
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("webView:didReceiveServerRedirectForProvisionalNavigation:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, webViewID objc.ID, navigationID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("WKNavigationDelegate", "webView:didReceiveServerRedirectForProvisionalNavigation:")
-					}
-				}()
-				webView := WKWebViewFromID(webViewID)
-				navigation := WKNavigationFromID(navigationID)
-				fn(webView, navigation)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.WebViewDidCommitNavigation != nil {
-		fn := config.WebViewDidCommitNavigation
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("webView:didCommitNavigation:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, webViewID objc.ID, navigationID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("WKNavigationDelegate", "webView:didCommitNavigation:")
-					}
-				}()
-				webView := WKWebViewFromID(webViewID)
-				navigation := WKNavigationFromID(navigationID)
-				fn(webView, navigation)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.WebViewDidFinishNavigation != nil {
-		fn := config.WebViewDidFinishNavigation
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("webView:didFinishNavigation:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, webViewID objc.ID, navigationID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("WKNavigationDelegate", "webView:didFinishNavigation:")
-					}
-				}()
-				webView := WKWebViewFromID(webViewID)
-				navigation := WKNavigationFromID(navigationID)
-				fn(webView, navigation)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.WebViewDidFailNavigationWithError != nil {
-		fn := config.WebViewDidFailNavigationWithError
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("webView:didFailNavigation:withError:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, webViewID objc.ID, navigationID objc.ID, error_ID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("WKNavigationDelegate", "webView:didFailNavigation:withError:")
-					}
-				}()
-				webView := WKWebViewFromID(webViewID)
-				navigation := WKNavigationFromID(navigationID)
-				error_ := foundation.NSErrorFromID(error_ID)
-				fn(webView, navigation, error_)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.WebViewDidFailProvisionalNavigationWithError != nil {
-		fn := config.WebViewDidFailProvisionalNavigationWithError
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("webView:didFailProvisionalNavigation:withError:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, webViewID objc.ID, navigationID objc.ID, error_ID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("WKNavigationDelegate", "webView:didFailProvisionalNavigation:withError:")
-					}
-				}()
-				webView := WKWebViewFromID(webViewID)
-				navigation := WKNavigationFromID(navigationID)
-				error_ := foundation.NSErrorFromID(error_ID)
-				fn(webView, navigation, error_)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.WebViewWebContentProcessDidTerminate != nil {
-		fn := config.WebViewWebContentProcessDidTerminate
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("webViewWebContentProcessDidTerminate:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, webViewID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("WKNavigationDelegate", "webViewWebContentProcessDidTerminate:")
-					}
-				}()
-				webView := WKWebViewFromID(webViewID)
-				fn(webView)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.WebViewNavigationResponseDidBecomeDownload != nil {
-		fn := config.WebViewNavigationResponseDidBecomeDownload
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("webView:navigationResponse:didBecomeDownload:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, webViewID objc.ID, navigationResponseID objc.ID, downloadID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("WKNavigationDelegate", "webView:navigationResponse:didBecomeDownload:")
-					}
-				}()
-				webView := WKWebViewFromID(webViewID)
-				navigationResponse := WKNavigationResponseFromID(navigationResponseID)
-				download := WKDownloadFromID(downloadID)
-				fn(webView, navigationResponse, download)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.WebViewNavigationActionDidBecomeDownload != nil {
-		fn := config.WebViewNavigationActionDidBecomeDownload
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("webView:navigationAction:didBecomeDownload:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, webViewID objc.ID, navigationActionID objc.ID, downloadID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("WKNavigationDelegate", "webView:navigationAction:didBecomeDownload:")
-					}
-				}()
-				webView := WKWebViewFromID(webViewID)
-				navigationAction := WKNavigationActionFromID(navigationActionID)
-				download := WKDownloadFromID(downloadID)
-				fn(webView, navigationAction, download)
-				_delegateDone = true
-			},
-		})
-	}
-
-	nsObjectClass := objc.GetClass("NSObject")
-	proto := objc.GetProtocol("WKNavigationDelegate")
-
-	var protocols []*objc.Protocol
-	if proto != nil {
-		protocols = append(protocols, proto)
-	}
-
-	cls, err := objc.RegisterClass(className, nsObjectClass, protocols, nil, methods)
+	instance, err := delegateClassWKNavigationDelegate.New(&config, []bool{
+		config.WebViewDidStartProvisionalNavigation != nil,
+		config.WebViewDidReceiveServerRedirectForProvisionalNavigation != nil,
+		config.WebViewDidCommitNavigation != nil,
+		config.WebViewDidFinishNavigation != nil,
+		config.WebViewDidFailNavigationWithError != nil,
+		config.WebViewDidFailProvisionalNavigationWithError != nil,
+		config.WebViewWebContentProcessDidTerminate != nil,
+		config.WebViewNavigationResponseDidBecomeDownload != nil,
+		config.WebViewNavigationActionDidBecomeDownload != nil,
+	})
 	if err != nil {
-		panic(fmt.Sprintf("NewWKNavigationDelegate: RegisterClass %s: %v", className, err))
+		panic(fmt.Sprintf("NewWKNavigationDelegate: %v", err))
 	}
-
-	instance := objc.ID(cls).Send(objc.RegisterName("alloc")).Send(objc.RegisterName("init"))
 	return WKNavigationDelegateObjectFromID(instance)
 }
+
+// delegateClassWKNavigationDelegate holds the Objective-C classes behind
+// [NewWKNavigationDelegate]. Its methods are shared by every object and find the
+// object's [WKNavigationDelegateConfig] with [objc.DelegateConfig].
+var delegateClassWKNavigationDelegate = objc.NewDelegateClass("WKNavigationDelegate",
+	objc.DelegateMethod{
+		Selector: "webView:didStartProvisionalNavigation:",
+		Fn: func(self objc.ID, _cmd objc.SEL, webViewID objc.ID, navigationID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*WKNavigationDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.WebViewDidStartProvisionalNavigation == nil {
+				return
+			}
+			fn := _delegateConfig.WebViewDidStartProvisionalNavigation
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("WKNavigationDelegate", "webView:didStartProvisionalNavigation:")
+				}
+			}()
+			webView := WKWebViewFromID(webViewID)
+			navigation := WKNavigationFromID(navigationID)
+			fn(webView, navigation)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "webView:didReceiveServerRedirectForProvisionalNavigation:",
+		Fn: func(self objc.ID, _cmd objc.SEL, webViewID objc.ID, navigationID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*WKNavigationDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.WebViewDidReceiveServerRedirectForProvisionalNavigation == nil {
+				return
+			}
+			fn := _delegateConfig.WebViewDidReceiveServerRedirectForProvisionalNavigation
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("WKNavigationDelegate", "webView:didReceiveServerRedirectForProvisionalNavigation:")
+				}
+			}()
+			webView := WKWebViewFromID(webViewID)
+			navigation := WKNavigationFromID(navigationID)
+			fn(webView, navigation)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "webView:didCommitNavigation:",
+		Fn: func(self objc.ID, _cmd objc.SEL, webViewID objc.ID, navigationID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*WKNavigationDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.WebViewDidCommitNavigation == nil {
+				return
+			}
+			fn := _delegateConfig.WebViewDidCommitNavigation
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("WKNavigationDelegate", "webView:didCommitNavigation:")
+				}
+			}()
+			webView := WKWebViewFromID(webViewID)
+			navigation := WKNavigationFromID(navigationID)
+			fn(webView, navigation)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "webView:didFinishNavigation:",
+		Fn: func(self objc.ID, _cmd objc.SEL, webViewID objc.ID, navigationID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*WKNavigationDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.WebViewDidFinishNavigation == nil {
+				return
+			}
+			fn := _delegateConfig.WebViewDidFinishNavigation
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("WKNavigationDelegate", "webView:didFinishNavigation:")
+				}
+			}()
+			webView := WKWebViewFromID(webViewID)
+			navigation := WKNavigationFromID(navigationID)
+			fn(webView, navigation)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "webView:didFailNavigation:withError:",
+		Fn: func(self objc.ID, _cmd objc.SEL, webViewID objc.ID, navigationID objc.ID, error_ID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*WKNavigationDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.WebViewDidFailNavigationWithError == nil {
+				return
+			}
+			fn := _delegateConfig.WebViewDidFailNavigationWithError
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("WKNavigationDelegate", "webView:didFailNavigation:withError:")
+				}
+			}()
+			webView := WKWebViewFromID(webViewID)
+			navigation := WKNavigationFromID(navigationID)
+			error_ := foundation.NSErrorFromID(error_ID)
+			fn(webView, navigation, error_)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "webView:didFailProvisionalNavigation:withError:",
+		Fn: func(self objc.ID, _cmd objc.SEL, webViewID objc.ID, navigationID objc.ID, error_ID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*WKNavigationDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.WebViewDidFailProvisionalNavigationWithError == nil {
+				return
+			}
+			fn := _delegateConfig.WebViewDidFailProvisionalNavigationWithError
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("WKNavigationDelegate", "webView:didFailProvisionalNavigation:withError:")
+				}
+			}()
+			webView := WKWebViewFromID(webViewID)
+			navigation := WKNavigationFromID(navigationID)
+			error_ := foundation.NSErrorFromID(error_ID)
+			fn(webView, navigation, error_)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "webViewWebContentProcessDidTerminate:",
+		Fn: func(self objc.ID, _cmd objc.SEL, webViewID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*WKNavigationDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.WebViewWebContentProcessDidTerminate == nil {
+				return
+			}
+			fn := _delegateConfig.WebViewWebContentProcessDidTerminate
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("WKNavigationDelegate", "webViewWebContentProcessDidTerminate:")
+				}
+			}()
+			webView := WKWebViewFromID(webViewID)
+			fn(webView)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "webView:navigationResponse:didBecomeDownload:",
+		Fn: func(self objc.ID, _cmd objc.SEL, webViewID objc.ID, navigationResponseID objc.ID, downloadID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*WKNavigationDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.WebViewNavigationResponseDidBecomeDownload == nil {
+				return
+			}
+			fn := _delegateConfig.WebViewNavigationResponseDidBecomeDownload
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("WKNavigationDelegate", "webView:navigationResponse:didBecomeDownload:")
+				}
+			}()
+			webView := WKWebViewFromID(webViewID)
+			navigationResponse := WKNavigationResponseFromID(navigationResponseID)
+			download := WKDownloadFromID(downloadID)
+			fn(webView, navigationResponse, download)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "webView:navigationAction:didBecomeDownload:",
+		Fn: func(self objc.ID, _cmd objc.SEL, webViewID objc.ID, navigationActionID objc.ID, downloadID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*WKNavigationDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.WebViewNavigationActionDidBecomeDownload == nil {
+				return
+			}
+			fn := _delegateConfig.WebViewNavigationActionDidBecomeDownload
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("WKNavigationDelegate", "webView:navigationAction:didBecomeDownload:")
+				}
+			}()
+			webView := WKWebViewFromID(webViewID)
+			navigationAction := WKNavigationActionFromID(navigationActionID)
+			download := WKDownloadFromID(downloadID)
+			fn(webView, navigationAction, download)
+			_delegateDone = true
+		},
+	},
+)

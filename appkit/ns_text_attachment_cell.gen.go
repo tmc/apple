@@ -103,6 +103,13 @@ func NewNSTextAttachmentCell() NSTextAttachmentCell {
 	return rv
 }
 
+// Deprecated: Use [NewNSTextAttachmentCell] instead.
+//
+//go:fix inline
+func NewTextAttachmentCell() NSTextAttachmentCell {
+	return NewNSTextAttachmentCell()
+}
+
 // Returns an [NSCell] object initialized with the specified image and set to
 // have the cell’s default menu.
 //
@@ -119,10 +126,17 @@ func NewNSTextAttachmentCell() NSTextAttachmentCell {
 // subclassing. See [NSCell] for the complete list.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSCell/init(imageCell:)
-func NewTextAttachmentCellImageCell(image INSImage) NSTextAttachmentCell {
+func NewNSTextAttachmentCellImageCell(image INSImage) NSTextAttachmentCell {
 	instance := getNSTextAttachmentCellClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initImageCell:"), image)
 	return NSTextAttachmentCellFromID(rv)
+}
+
+// Deprecated: Use [NewNSTextAttachmentCellImageCell] instead.
+//
+//go:fix inline
+func NewTextAttachmentCellImageCell(image INSImage) NSTextAttachmentCell {
+	return NewNSTextAttachmentCellImageCell(image)
 }
 
 // Returns an NSCell object initialized with the specified string and set to
@@ -144,17 +158,31 @@ func NewTextAttachmentCellImageCell(image INSImage) NSTextAttachmentCell {
 // subclassing. See [NSCell] for the complete list.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSCell/init(textCell:)
-func NewTextAttachmentCellTextCell(string_ string) NSTextAttachmentCell {
+func NewNSTextAttachmentCellTextCell(string_ string) NSTextAttachmentCell {
 	instance := getNSTextAttachmentCellClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initTextCell:"), objc.String(string_))
 	return NSTextAttachmentCellFromID(rv)
 }
 
+// Deprecated: Use [NewNSTextAttachmentCellTextCell] instead.
+//
+//go:fix inline
+func NewTextAttachmentCellTextCell(string_ string) NSTextAttachmentCell {
+	return NewNSTextAttachmentCellTextCell(string_)
+}
+
 // See: https://developer.apple.com/documentation/AppKit/NSCell/init(coder:)
-func NewTextAttachmentCellWithCoder(coder foundation.INSCoder) NSTextAttachmentCell {
+func NewNSTextAttachmentCellWithCoder(coder foundation.INSCoder) NSTextAttachmentCell {
 	instance := getNSTextAttachmentCellClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSTextAttachmentCellFromID(rv)
+}
+
+// Deprecated: Use [NewNSTextAttachmentCellWithCoder] instead.
+//
+//go:fix inline
+func NewTextAttachmentCellWithCoder(coder foundation.INSCoder) NSTextAttachmentCell {
+	return NewNSTextAttachmentCellWithCoder(coder)
 }
 
 // Returns the text attachment object that owns the cell.

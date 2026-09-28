@@ -420,6 +420,13 @@ func NewNSWorkspace() NSWorkspace {
 	return rv
 }
 
+// Deprecated: Use [NewNSWorkspace] instead.
+//
+//go:fix inline
+func NewWorkspace() NSWorkspace {
+	return NewNSWorkspace()
+}
+
 // Opens a URL asynchronously using the provided options.
 //
 // url: The URL to open.

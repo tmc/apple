@@ -1040,6 +1040,13 @@ func NewNSDocument() NSDocument {
 	return rv
 }
 
+// Deprecated: Use [NewNSDocument] instead.
+//
+//go:fix inline
+func NewDocument() NSDocument {
+	return NewNSDocument()
+}
+
 // Initializes a document with the specified contents, and places the
 // resulting document’s file at the designated location.
 //
@@ -1069,7 +1076,7 @@ func NewNSDocument() NSDocument {
 // change type.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSDocument/init(for:withContentsOf:ofType:)
-func NewDocumentForURLWithContentsOfURLOfTypeError(urlOrNil foundation.NSURL, contentsURL foundation.NSURL, typeName string) (NSDocument, error) {
+func NewNSDocumentForURLWithContentsOfURLOfTypeError(urlOrNil foundation.NSURL, contentsURL foundation.NSURL, typeName string) (NSDocument, error) {
 	var errorPtr objc.ID
 	instance := getNSDocumentClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initForURL:withContentsOfURL:ofType:error:"), urlOrNil, contentsURL, objc.String(typeName), unsafe.Pointer(&errorPtr))
@@ -1081,6 +1088,73 @@ func NewDocumentForURLWithContentsOfURLOfTypeError(urlOrNil foundation.NSURL, co
 		return NSDocument{}, objc.ErrInitFailed
 	}
 	return NSDocumentFromID(rv), nil
+}
+
+// Deprecated: Use [NewNSDocumentForURLWithContentsOfURLOfTypeError] instead.
+//
+//go:fix inline
+func NewDocumentForURLWithContentsOfURLOfTypeError(urlOrNil foundation.NSURL, contentsURL foundation.NSURL, typeName string) (NSDocument, error) {
+	return NewNSDocumentForURLWithContentsOfURLOfTypeError(urlOrNil, contentsURL, typeName)
+}
+
+// Initializes and returns a document object.
+//
+// # Discussion
+//
+// Initializes and returns an NSDocument object of document type `docType`
+// containing data stored in the file `fileName`. In opening the file, invokes
+// the [readFromFile:ofType:] method. If the document successfully opens the
+// file, it updates [NSDocument.FileURL] and [NSDocument.FileType]. If the
+// file cannot be opened, or the document is unable to load the contents of
+// the file, this method returns `nil`. This initializer is typically invoked
+// by the [NSDocumentController] method
+// [makeDocumentWithContentsOfFile:ofType:].
+//
+// See: https://developer.apple.com/documentation/AppKit/NSDocument/initWithContentsOfFile:ofType:
+//
+// [makeDocumentWithContentsOfFile:ofType:]: https://developer.apple.com/documentation/AppKit/NSDocumentController/makeDocumentWithContentsOfFile:ofType:
+// [readFromFile:ofType:]: https://developer.apple.com/documentation/AppKit/NSDocument/readFromFile:ofType:
+func NewNSDocumentWithContentsOfFileOfType(absolutePath string, typeName string) NSDocument {
+	instance := getNSDocumentClass().Alloc()
+	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithContentsOfFile:ofType:"), objc.String(absolutePath), objc.String(typeName))
+	return NSDocumentFromID(rv)
+}
+
+// Deprecated: Use [NewNSDocumentWithContentsOfFileOfType] instead.
+//
+//go:fix inline
+func NewDocumentWithContentsOfFileOfType(absolutePath string, typeName string) NSDocument {
+	return NewNSDocumentWithContentsOfFileOfType(absolutePath, typeName)
+}
+
+// Initializes and returns a document object of a given type.
+//
+// # Discussion
+//
+// Initializes and returns an [NSDocument] object of document type `docType`
+// containing data stored at `aURL`. In opening the location, invokes the
+// [readFromURL:ofType:] method. If the document successfully opens the
+// location, it updates [NSDocument.FileURL] and [NSDocument.FileType]. If the
+// location cannot be opened, or the document is unable to load the contents
+// of the location, this method returns `nil`. This initializer is typically
+// invoked by the [NSDocumentController] method
+// [makeDocumentWithContentsOfURL:ofType:].
+//
+// See: https://developer.apple.com/documentation/AppKit/NSDocument/initWithContentsOfURL:ofType:
+//
+// [makeDocumentWithContentsOfURL:ofType:]: https://developer.apple.com/documentation/AppKit/NSDocumentController/makeDocumentWithContentsOfURL:ofType:
+// [readFromURL:ofType:]: https://developer.apple.com/documentation/AppKit/NSDocument/readFromURL:ofType:
+func NewNSDocumentWithContentsOfURLOfType(url foundation.NSURL, typeName string) NSDocument {
+	instance := getNSDocumentClass().Alloc()
+	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithContentsOfURL:ofType:"), url, objc.String(typeName))
+	return NSDocumentFromID(rv)
+}
+
+// Deprecated: Use [NewNSDocumentWithContentsOfURLOfType] instead.
+//
+//go:fix inline
+func NewDocumentWithContentsOfURLOfType(url foundation.NSURL, typeName string) NSDocument {
+	return NewNSDocumentWithContentsOfURLOfType(url, typeName)
 }
 
 // Initializes a document located by a URL of a specified type.
@@ -1108,14 +1182,12 @@ func NewDocumentForURLWithContentsOfURLOfTypeError(urlOrNil foundation.NSURL, co
 //
 // For backward binary compatibility with OS X v10.3 and earlier, the default
 // implementation of this method instead invokes
-// [initWithContentsOfFile:ofType:] if it is overridden and the URL uses the
-// “ scheme. It still updates the [NSDocument.FileModificationDate] property
-// in this situation.
+// [NSPersistentDocument.InitWithContentsOfFileOfType] if it is overridden and
+// the URL uses the “ scheme. It still updates the
+// [NSDocument.FileModificationDate] property in this situation.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSDocument/init(contentsOf:ofType:)
-//
-// [initWithContentsOfFile:ofType:]: https://developer.apple.com/documentation/AppKit/NSDocument/initWithContentsOfFile:ofType:
-func NewDocumentWithContentsOfURLOfTypeError(url foundation.NSURL, typeName string) (NSDocument, error) {
+func NewNSDocumentWithContentsOfURLOfTypeError(url foundation.NSURL, typeName string) (NSDocument, error) {
 	var errorPtr objc.ID
 	instance := getNSDocumentClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithContentsOfURL:ofType:error:"), url, objc.String(typeName), unsafe.Pointer(&errorPtr))
@@ -1127,6 +1199,13 @@ func NewDocumentWithContentsOfURLOfTypeError(url foundation.NSURL, typeName stri
 		return NSDocument{}, objc.ErrInitFailed
 	}
 	return NSDocumentFromID(rv), nil
+}
+
+// Deprecated: Use [NewNSDocumentWithContentsOfURLOfTypeError] instead.
+//
+//go:fix inline
+func NewDocumentWithContentsOfURLOfTypeError(url foundation.NSURL, typeName string) (NSDocument, error) {
+	return NewNSDocumentWithContentsOfURLOfTypeError(url, typeName)
 }
 
 // Initializes a document of a specified type.
@@ -1150,7 +1229,7 @@ func NewDocumentWithContentsOfURLOfTypeError(url foundation.NSURL, typeName stri
 // initializer, to initialize the [NSDocument] private instance variables.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSDocument/init(type:)
-func NewDocumentWithTypeError(typeName string) (NSDocument, error) {
+func NewNSDocumentWithTypeError(typeName string) (NSDocument, error) {
 	var errorPtr objc.ID
 	instance := getNSDocumentClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithType:error:"), objc.String(typeName), unsafe.Pointer(&errorPtr))
@@ -1162,6 +1241,13 @@ func NewDocumentWithTypeError(typeName string) (NSDocument, error) {
 		return NSDocument{}, objc.ErrInitFailed
 	}
 	return NSDocumentFromID(rv), nil
+}
+
+// Deprecated: Use [NewNSDocumentWithTypeError] instead.
+//
+//go:fix inline
+func NewDocumentWithTypeError(typeName string) (NSDocument, error) {
+	return NewNSDocumentWithTypeError(typeName)
 }
 
 // Initializes a document located by a URL of a specified type.
@@ -1189,13 +1275,11 @@ func NewDocumentWithTypeError(typeName string) (NSDocument, error) {
 //
 // For backward binary compatibility with OS X v10.3 and earlier, the default
 // implementation of this method instead invokes
-// [initWithContentsOfFile:ofType:] if it is overridden and the URL uses the
-// “ scheme. It still updates the [NSDocument.FileModificationDate] property
-// in this situation.
+// [NSPersistentDocument.InitWithContentsOfFileOfType] if it is overridden and
+// the URL uses the “ scheme. It still updates the
+// [NSDocument.FileModificationDate] property in this situation.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSDocument/init(contentsOf:ofType:)
-//
-// [initWithContentsOfFile:ofType:]: https://developer.apple.com/documentation/AppKit/NSDocument/initWithContentsOfFile:ofType:
 func (d NSDocument) InitWithContentsOfURLOfTypeError(url foundation.NSURL, typeName string) (NSDocument, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](d.ID, objc.Sel("initWithContentsOfURL:ofType:error:"), url, objc.String(typeName), unsafe.Pointer(&errorPtr))
@@ -3972,10 +4056,10 @@ func (_NSDocumentClass NSDocumentClass) IsNativeType(type_ string) bool {
 // restores values only for the allowed classes your app returns in the array.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSDocument/allowedClasses(forRestorableStateKeyPath:)
-func (_NSDocumentClass NSDocumentClass) AllowedClassesForRestorableStateKeyPath(keyPath string) []objectivec.Class {
+func (_NSDocumentClass NSDocumentClass) AllowedClassesForRestorableStateKeyPath(keyPath string) []objc.Class {
 	rv := objc.Send[[]objc.ID](objc.ID(_NSDocumentClass.class), objc.Sel("allowedClassesForRestorableStateKeyPath:"), objc.String(keyPath))
-	return objc.ConvertSlice(rv, func(id objc.ID) objectivec.Class {
-		return objectivec.Class(id)
+	return objc.ConvertSlice(rv, func(id objc.ID) objc.Class {
+		return objc.Class(id)
 	})
 }
 

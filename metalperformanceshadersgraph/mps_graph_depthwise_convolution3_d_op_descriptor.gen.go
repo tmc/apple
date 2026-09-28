@@ -142,6 +142,13 @@ func NewMPSGraphDepthwiseConvolution3DOpDescriptor() MPSGraphDepthwiseConvolutio
 	return rv
 }
 
+// Deprecated: Use [NewMPSGraphDepthwiseConvolution3DOpDescriptor] instead.
+//
+//go:fix inline
+func NewGraphDepthwiseConvolution3DOpDescriptor() MPSGraphDepthwiseConvolution3DOpDescriptor {
+	return NewMPSGraphDepthwiseConvolution3DOpDescriptor()
+}
+
 // Creates a 3D depthwise convolution descriptor with default values.
 //
 // paddingStyle: See `paddingStyle` property.
@@ -151,9 +158,16 @@ func NewMPSGraphDepthwiseConvolution3DOpDescriptor() MPSGraphDepthwiseConvolutio
 // The descriptor on autoreleasepool.
 //
 // See: https://developer.apple.com/documentation/MetalPerformanceShadersGraph/MPSGraphDepthwiseConvolution3DOpDescriptor/init(paddingStyle:)
-func NewGraphDepthwiseConvolution3DOpDescriptorWithPaddingStyle(paddingStyle MPSGraphPaddingStyle) MPSGraphDepthwiseConvolution3DOpDescriptor {
+func NewMPSGraphDepthwiseConvolution3DOpDescriptorWithPaddingStyle(paddingStyle MPSGraphPaddingStyle) MPSGraphDepthwiseConvolution3DOpDescriptor {
 	rv := objc.Send[objc.ID](objc.ID(getMPSGraphDepthwiseConvolution3DOpDescriptorClass().class), objc.Sel("descriptorWithPaddingStyle:"), paddingStyle)
 	return MPSGraphDepthwiseConvolution3DOpDescriptorFromID(rv)
+}
+
+// Deprecated: Use [NewMPSGraphDepthwiseConvolution3DOpDescriptorWithPaddingStyle] instead.
+//
+//go:fix inline
+func NewGraphDepthwiseConvolution3DOpDescriptorWithPaddingStyle(paddingStyle MPSGraphPaddingStyle) MPSGraphDepthwiseConvolution3DOpDescriptor {
+	return NewMPSGraphDepthwiseConvolution3DOpDescriptorWithPaddingStyle(paddingStyle)
 }
 
 // Creates a 3D depthwise convolution descriptor with given values.
@@ -171,9 +185,16 @@ func NewGraphDepthwiseConvolution3DOpDescriptorWithPaddingStyle(paddingStyle MPS
 // The descriptor on autoreleasepool.
 //
 // See: https://developer.apple.com/documentation/MetalPerformanceShadersGraph/MPSGraphDepthwiseConvolution3DOpDescriptor/init(strides:dilationRates:paddingValues:paddingStyle:)
-func NewGraphDepthwiseConvolution3DOpDescriptorWithStridesDilationRatesPaddingValuesPaddingStyle(strides []foundation.NSNumber, dilationRates []foundation.NSNumber, paddingValues []foundation.NSNumber, paddingStyle MPSGraphPaddingStyle) MPSGraphDepthwiseConvolution3DOpDescriptor {
+func NewMPSGraphDepthwiseConvolution3DOpDescriptorWithStridesDilationRatesPaddingValuesPaddingStyle(strides []foundation.NSNumber, dilationRates []foundation.NSNumber, paddingValues []foundation.NSNumber, paddingStyle MPSGraphPaddingStyle) MPSGraphDepthwiseConvolution3DOpDescriptor {
 	rv := objc.Send[objc.ID](objc.ID(getMPSGraphDepthwiseConvolution3DOpDescriptorClass().class), objc.Sel("descriptorWithStrides:dilationRates:paddingValues:paddingStyle:"), objectivec.IObjectSliceToNSArray(strides), objectivec.IObjectSliceToNSArray(dilationRates), objectivec.IObjectSliceToNSArray(paddingValues), paddingStyle)
 	return MPSGraphDepthwiseConvolution3DOpDescriptorFromID(rv)
+}
+
+// Deprecated: Use [NewMPSGraphDepthwiseConvolution3DOpDescriptorWithStridesDilationRatesPaddingValuesPaddingStyle] instead.
+//
+//go:fix inline
+func NewGraphDepthwiseConvolution3DOpDescriptorWithStridesDilationRatesPaddingValuesPaddingStyle(strides []foundation.NSNumber, dilationRates []foundation.NSNumber, paddingValues []foundation.NSNumber, paddingStyle MPSGraphPaddingStyle) MPSGraphDepthwiseConvolution3DOpDescriptor {
+	return NewMPSGraphDepthwiseConvolution3DOpDescriptorWithStridesDilationRatesPaddingValuesPaddingStyle(strides, dilationRates, paddingValues, paddingStyle)
 }
 
 // The axis that contains the channels in the input and the weights, within

@@ -184,6 +184,13 @@ func NewMPSGraphLSTMDescriptor() MPSGraphLSTMDescriptor {
 	return rv
 }
 
+// Deprecated: Use [NewMPSGraphLSTMDescriptor] instead.
+//
+//go:fix inline
+func NewGraphLSTMDescriptor() MPSGraphLSTMDescriptor {
+	return NewMPSGraphLSTMDescriptor()
+}
+
 // Creates an LSTM descriptor with default values.
 //
 // See: https://developer.apple.com/documentation/MetalPerformanceShadersGraph/MPSGraphLSTMDescriptor/descriptor

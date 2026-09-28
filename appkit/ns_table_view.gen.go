@@ -542,7 +542,6 @@ func NSTableViewFromID(id objc.ID) NSTableView {
 type INSTableView interface {
 	INSControl
 	NSTextDelegate
-	NSTextViewDelegate
 
 	// Topic: Managing the Table’s Data
 
@@ -593,8 +592,8 @@ type INSTableView interface {
 	// Topic: Target-action Behavior
 
 	// The message sent to the table view’s target when the user double-clicks a cell or column header.
-	DoubleAction() objectivec.SEL
-	SetDoubleAction(value objectivec.SEL)
+	DoubleAction() objc.SEL
+	SetDoubleAction(value objc.SEL)
 	// The index of the column the user clicked.
 	ClickedColumn() int
 	// The index of the row the user clicked.
@@ -762,7 +761,7 @@ type INSTableView interface {
 	// Returns the rectangle containing the row at the specified index.
 	RectOfRow(row int) corefoundation.CGRect
 	// Returns a range of indexes for the rows that lie wholly or partially within the vertical boundaries of the specified rectangle.
-	RowsInRect(rect corefoundation.CGRect) foundation.NSRange
+	RowsInRect(rect corefoundation.CGRect) foundation.Range
 	// Returns the indexes of the table view’s columns that intersect the specified rectangle.
 	ColumnIndexesInRect(rect corefoundation.CGRect) foundation.NSIndexSet
 	// Returns the index of the column the specified point lies in.
@@ -870,6 +869,63 @@ type INSTableView interface {
 	DraggingSessionWillBeginAtPoint(session INSDraggingSession, screenPoint corefoundation.CGPoint)
 	// Returns whether the modifier keys will be ignored for this dragging session.
 	IgnoreModifierKeysForDraggingSession(session INSDraggingSession) bool
+	// Returns an array of text objects to include in a text selection.
+	TextViewWithCandidatesForSelectedRange(textView INSTextView, candidates []foundation.NSTextCheckingResult, selectedRange foundation.NSRange) []foundation.NSTextCheckingResult
+	// Returns an array of objects that represent the elements of a selection.
+	TextViewCandidatesForSelectedRange(textView INSTextView, selectedRange foundation.NSRange) foundation.INSArray
+	// Sent when the user clicks a cell.
+	TextViewClickedOnCellInRectAtIndex(textView INSTextView, cell INSTextAttachmentCell, cellFrame corefoundation.CGRect, charIndex uint)
+	// Sent after the user clicks a link.
+	TextViewClickedOnLinkAtIndex(textView INSTextView, link objectivec.IObject, charIndex uint) bool
+	// Returns the actual completions for a partial word.
+	TextViewCompletionsForPartialWordRangeIndexOfSelectedItem(textView INSTextView, words []string, charRange foundation.NSRange, index *int) []string
+	// Sent when the selection changes in the text view.
+	TextViewDidChangeSelection(notification foundation.NSNotification)
+	// Sent when a text view’s typing attributes change.
+	TextViewDidChangeTypingAttributes(notification foundation.NSNotification)
+	// Invoked to allow the delegate to modify the text checking results after checking has occurred.
+	TextViewDidCheckTextInRangeTypesOptionsResultsOrthographyWordCount(view INSTextView, range_ foundation.NSRange, checkingTypes foundation.NSTextCheckingTypes, options foundation.INSDictionary, results []foundation.NSTextCheckingResult, orthography foundation.NSOrthography, wordCount int) []foundation.NSTextCheckingResult
+	// Sent to allow the delegate to perform the command for the text view.
+	TextViewDoCommandBySelector(textView INSTextView, commandSelector objc.SEL) bool
+	// Sent when the user double-clicks a cell.
+	TextViewDoubleClickedOnCellInRectAtIndex(textView INSTextView, cell INSTextAttachmentCell, cellFrame corefoundation.CGRect, charIndex uint)
+	// Sent when the user attempts to drag a cell.
+	TextViewDraggedCellInRectEventAtIndex(view INSTextView, cell INSTextAttachmentCell, rect corefoundation.CGRect, event INSEvent, charIndex uint)
+	// Allows delegate to control the context menu returned by the text view.
+	TextViewMenuForEventAtIndex(view INSTextView, menu INSMenu, event INSEvent, charIndex uint) INSMenu
+	// Sent when a text view needs to determine if text in a specified range should be changed.
+	TextViewShouldChangeTextInRangeReplacementString(textView INSTextView, affectedCharRange foundation.NSRange, replacementString string) bool
+	// Sent when a text view needs to determine if text in an array of specified ranges should be changed.
+	TextViewShouldChangeTextInRangesReplacementStrings(textView INSTextView, affectedRanges []foundation.NSValue, replacementStrings []string) bool
+	// Sent when the typing attributes are changed.
+	TextViewShouldChangeTypingAttributesToAttributes(textView INSTextView, oldTypingAttributes foundation.INSDictionary, newTypingAttributes foundation.INSDictionary) foundation.INSDictionary
+	// Returns a Boolean value that indicates whether to select the text object at the index.
+	TextViewShouldSelectCandidateAtIndex(textView INSTextView, index uint) bool
+	// Sent when the spelling state is changed.
+	TextViewShouldSetSpellingStateRange(textView INSTextView, value int, affectedCharRange foundation.NSRange) int
+	// Returns and array of touch bar elements for the framework to update.
+	TextViewShouldUpdateTouchBarItemIdentifiers(textView INSTextView, identifiers []string) []string
+	// Returns a URL representing the document contents for a text attachment.
+	TextViewURLForContentsOfTextAttachmentAtIndex(textView INSTextView, textAttachment INSTextAttachment, charIndex uint) foundation.NSURL
+	// Returns the actual range to select.
+	TextViewWillChangeSelectionFromCharacterRangeToCharacterRange(textView INSTextView, oldSelectedCharRange foundation.NSRange, newSelectedCharRange foundation.NSRange) foundation.Range
+	// Returns the actual character ranges to select.
+	TextViewWillChangeSelectionFromCharacterRangesToCharacterRanges(textView INSTextView, oldSelectedCharRanges []foundation.NSValue, newSelectedCharRanges []foundation.NSValue) []foundation.NSValue
+	// Invoked to allow the delegate to modify the text checking process before it occurs.
+	TextViewWillCheckTextInRangeOptionsTypes(view INSTextView, range_ foundation.NSRange, options foundation.INSDictionary, checkingTypes *foundation.NSTextCheckingTypes) foundation.INSDictionary
+	// Returns the actual tooltip to display.
+	TextViewWillDisplayToolTipForCharacterAtIndex(textView INSTextView, tooltip string, characterIndex uint) string
+	// Returns a sharing service picker for the current selection.
+	TextViewWillShowSharingServicePickerForItems(textView INSTextView, servicePicker INSSharingServicePicker, items foundation.INSArray) INSSharingServicePicker
+	// Returns the writable pasteboard types for a given cell.
+	TextViewWritablePasteboardTypesForCellAtIndex(view INSTextView, cell INSTextAttachmentCell, charIndex uint) []string
+	// Returns whether data of the specified type for the given cell could be written to the specified pasteboard.
+	TextViewWriteCellAtIndexToPasteboardType(view INSTextView, cell INSTextAttachmentCell, charIndex uint, pboard INSPasteboard, type_ NSPasteboardType) bool
+	TextViewWritingToolsDidEnd(textView INSTextView)
+	TextViewWritingToolsIgnoredRangesInEnclosingRange(textView INSTextView, enclosingRange foundation.NSRange) []foundation.NSValue
+	TextViewWritingToolsWillBegin(textView INSTextView)
+	// Returns the undo manager for the specified text view.
+	UndoManagerForTextView(view INSTextView) foundation.UndoManager
 	// Returns a Boolean value that indicates whether the sender should be enabled.
 	ValidateUserInterfaceItem(item NSValidatedUserInterfaceItem) bool
 }
@@ -893,18 +949,39 @@ func NewNSTableView() NSTableView {
 	return rv
 }
 
+// Deprecated: Use [NewNSTableView] instead.
+//
+//go:fix inline
+func NewTableView() NSTableView {
+	return NewNSTableView()
+}
+
 // See: https://developer.apple.com/documentation/AppKit/NSTableView/init(coder:)
-func NewTableViewWithCoder(coder foundation.INSCoder) NSTableView {
+func NewNSTableViewWithCoder(coder foundation.INSCoder) NSTableView {
 	instance := getNSTableViewClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSTableViewFromID(rv)
 }
 
+// Deprecated: Use [NewNSTableViewWithCoder] instead.
+//
+//go:fix inline
+func NewTableViewWithCoder(coder foundation.INSCoder) NSTableView {
+	return NewNSTableViewWithCoder(coder)
+}
+
 // See: https://developer.apple.com/documentation/AppKit/NSTableView/init(frame:)
-func NewTableViewWithFrame(frameRect corefoundation.CGRect) NSTableView {
+func NewNSTableViewWithFrame(frameRect corefoundation.CGRect) NSTableView {
 	instance := getNSTableViewClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithFrame:"), frameRect)
 	return NSTableViewFromID(rv)
+}
+
+// Deprecated: Use [NewNSTableViewWithFrame] instead.
+//
+//go:fix inline
+func NewTableViewWithFrame(frameRect corefoundation.CGRect) NSTableView {
+	return NewNSTableViewWithFrame(frameRect)
 }
 
 // Marks the table view as needing redisplay, so it will reload the data for
@@ -1666,9 +1743,9 @@ func (t NSTableView) RectOfRow(row int) corefoundation.CGRect {
 // and the length is the number of rows that lie in the rectangle.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTableView/rows(in:)
-func (t NSTableView) RowsInRect(rect corefoundation.CGRect) foundation.NSRange {
+func (t NSTableView) RowsInRect(rect corefoundation.CGRect) foundation.Range {
 	rv := objc.Send[foundation.NSRange](t.ID, objc.Sel("rowsInRect:"), rect)
-	return foundation.NSRange(rv)
+	return foundation.Range(rv)
 }
 
 // Returns the indexes of the table view’s columns that intersect the
@@ -2575,9 +2652,9 @@ func (t NSTableView) TextViewURLForContentsOfTextAttachmentAtIndex(textView INST
 // only a single selected range is set.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextViewDelegate/textView(_:willChangeSelectionFromCharacterRange:toCharacterRange:)
-func (t NSTableView) TextViewWillChangeSelectionFromCharacterRangeToCharacterRange(textView INSTextView, oldSelectedCharRange foundation.NSRange, newSelectedCharRange foundation.NSRange) foundation.NSRange {
+func (t NSTableView) TextViewWillChangeSelectionFromCharacterRangeToCharacterRange(textView INSTextView, oldSelectedCharRange foundation.NSRange, newSelectedCharRange foundation.NSRange) foundation.Range {
 	rv := objc.Send[foundation.NSRange](t.ID, objc.Sel("textView:willChangeSelectionFromCharacterRange:toCharacterRange:"), textView, oldSelectedCharRange, newSelectedCharRange)
-	return foundation.NSRange(rv)
+	return foundation.Range(rv)
 }
 
 // Returns the actual character ranges to select.
@@ -2992,11 +3069,11 @@ func (t NSTableView) RegisteredNibsByIdentifier() foundation.INSDictionary {
 // First the Cocoa binding message is sent, then the “ message.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTableView/doubleAction
-func (t NSTableView) DoubleAction() objectivec.SEL {
+func (t NSTableView) DoubleAction() objc.SEL {
 	rv := objc.Send[objc.SEL](t.ID, objc.Sel("doubleAction"))
-	return objectivec.SEL(rv)
+	return rv
 }
-func (t NSTableView) SetDoubleAction(value objectivec.SEL) {
+func (t NSTableView) SetDoubleAction(value objc.SEL) {
 	objc.Send[struct{}](t.ID, objc.Sel("setDoubleAction:"), value)
 }
 

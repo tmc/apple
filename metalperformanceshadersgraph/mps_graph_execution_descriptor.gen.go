@@ -141,6 +141,13 @@ func NewMPSGraphExecutionDescriptor() MPSGraphExecutionDescriptor {
 	return rv
 }
 
+// Deprecated: Use [NewMPSGraphExecutionDescriptor] instead.
+//
+//go:fix inline
+func NewGraphExecutionDescriptor() MPSGraphExecutionDescriptor {
+	return NewMPSGraphExecutionDescriptor()
+}
+
 // Executable signals these shared events at execution stage and immediately
 // proceeds.
 //

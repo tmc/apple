@@ -140,6 +140,13 @@ func NewNSStepperCell() NSStepperCell {
 	return rv
 }
 
+// Deprecated: Use [NewNSStepperCell] instead.
+//
+//go:fix inline
+func NewStepperCell() NSStepperCell {
+	return NewNSStepperCell()
+}
+
 // Returns an [NSCell] object initialized with the specified image and set to
 // have the cell’s default menu.
 //
@@ -156,10 +163,17 @@ func NewNSStepperCell() NSStepperCell {
 // subclassing. See [NSCell] for the complete list.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSCell/init(imageCell:)
-func NewStepperCellImageCell(image INSImage) NSStepperCell {
+func NewNSStepperCellImageCell(image INSImage) NSStepperCell {
 	instance := getNSStepperCellClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initImageCell:"), image)
 	return NSStepperCellFromID(rv)
+}
+
+// Deprecated: Use [NewNSStepperCellImageCell] instead.
+//
+//go:fix inline
+func NewStepperCellImageCell(image INSImage) NSStepperCell {
+	return NewNSStepperCellImageCell(image)
 }
 
 // Returns an NSCell object initialized with the specified string and set to
@@ -181,17 +195,31 @@ func NewStepperCellImageCell(image INSImage) NSStepperCell {
 // subclassing. See [NSCell] for the complete list.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSCell/init(textCell:)
-func NewStepperCellTextCell(string_ string) NSStepperCell {
+func NewNSStepperCellTextCell(string_ string) NSStepperCell {
 	instance := getNSStepperCellClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initTextCell:"), objc.String(string_))
 	return NSStepperCellFromID(rv)
 }
 
+// Deprecated: Use [NewNSStepperCellTextCell] instead.
+//
+//go:fix inline
+func NewStepperCellTextCell(string_ string) NSStepperCell {
+	return NewNSStepperCellTextCell(string_)
+}
+
 // See: https://developer.apple.com/documentation/AppKit/NSCell/init(coder:)
-func NewStepperCellWithCoder(coder foundation.INSCoder) NSStepperCell {
+func NewNSStepperCellWithCoder(coder foundation.INSCoder) NSStepperCell {
 	instance := getNSStepperCellClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSStepperCellFromID(rv)
+}
+
+// Deprecated: Use [NewNSStepperCellWithCoder] instead.
+//
+//go:fix inline
+func NewStepperCellWithCoder(coder foundation.INSCoder) NSStepperCell {
+	return NewNSStepperCellWithCoder(coder)
 }
 
 // The maximum value for the receiver.

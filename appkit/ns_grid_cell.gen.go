@@ -150,11 +150,25 @@ func NewNSGridCell() NSGridCell {
 	return rv
 }
 
+// Deprecated: Use [NewNSGridCell] instead.
+//
+//go:fix inline
+func NewGridCell() NSGridCell {
+	return NewNSGridCell()
+}
+
 // See: https://developer.apple.com/documentation/AppKit/NSGridCell/init(coder:)
-func NewGridCellWithCoder(coder foundation.INSCoder) NSGridCell {
+func NewNSGridCellWithCoder(coder foundation.INSCoder) NSGridCell {
 	instance := getNSGridCellClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSGridCellFromID(rv)
+}
+
+// Deprecated: Use [NewNSGridCellWithCoder] instead.
+//
+//go:fix inline
+func NewGridCellWithCoder(coder foundation.INSCoder) NSGridCell {
+	return NewNSGridCellWithCoder(coder)
 }
 
 // See: https://developer.apple.com/documentation/AppKit/NSGridCell/init(coder:)

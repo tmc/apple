@@ -27,12 +27,12 @@ type GCDevicePhysicalInputState interface {
 	// The time of the most recent event.
 	//
 	// See: https://developer.apple.com/documentation/GameController/GCDevicePhysicalInputState/lastEventTimestamp
-	LastEventTimestamp() foundation.NSTimeInterval
+	LastEventTimestamp() foundation.TimeInterval
 
 	// The time in seconds between the last event and the current time.
 	//
 	// See: https://developer.apple.com/documentation/GameController/GCDevicePhysicalInputState/lastEventLatency
-	LastEventLatency() foundation.NSTimeInterval
+	LastEventLatency() foundation.TimeInterval
 
 	// The device’s elements as key-value pairs for lookup by name.
 	//
@@ -109,9 +109,9 @@ func (o GCDevicePhysicalInputStateObject) Device() GCDevice {
 // two different devices to determine which event occurs first.
 //
 // See: https://developer.apple.com/documentation/GameController/GCDevicePhysicalInputState/lastEventTimestamp
-func (o GCDevicePhysicalInputStateObject) LastEventTimestamp() foundation.NSTimeInterval {
+func (o GCDevicePhysicalInputStateObject) LastEventTimestamp() foundation.TimeInterval {
 	rv := objc.Send[foundation.NSTimeInterval](o.ID, objc.Sel("lastEventTimestamp"))
-	return foundation.NSTimeInterval(rv)
+	return foundation.TimeInterval(rv)
 }
 
 // The time in seconds between the last event and the current time.
@@ -124,9 +124,9 @@ func (o GCDevicePhysicalInputStateObject) LastEventTimestamp() foundation.NSTime
 // value may not be accurate.
 //
 // See: https://developer.apple.com/documentation/GameController/GCDevicePhysicalInputState/lastEventLatency
-func (o GCDevicePhysicalInputStateObject) LastEventLatency() foundation.NSTimeInterval {
+func (o GCDevicePhysicalInputStateObject) LastEventLatency() foundation.TimeInterval {
 	rv := objc.Send[foundation.NSTimeInterval](o.ID, objc.Sel("lastEventLatency"))
-	return foundation.NSTimeInterval(rv)
+	return foundation.TimeInterval(rv)
 }
 
 // The device’s elements as key-value pairs for lookup by name.

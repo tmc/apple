@@ -147,6 +147,13 @@ func NewNSTextPreview() NSTextPreview {
 	return rv
 }
 
+// Deprecated: Use [NewNSTextPreview] instead.
+//
+//go:fix inline
+func NewTextPreview() NSTextPreview {
+	return NewNSTextPreview()
+}
+
 // Creates a text preview using the specified image.
 //
 // snapshotImage: An image that contains the requested text from your view. Create the image
@@ -159,10 +166,17 @@ func NewNSTextPreview() NSTextPreview {
 // point that allows the system to place your image directly over the text.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextPreview/init(snapshotImage:presentationFrame:)
-func NewTextPreviewWithSnapshotImagePresentationFrame(snapshotImage coregraphics.CGImageRef, presentationFrame corefoundation.CGRect) NSTextPreview {
+func NewNSTextPreviewWithSnapshotImagePresentationFrame(snapshotImage coregraphics.CGImageRef, presentationFrame corefoundation.CGRect) NSTextPreview {
 	instance := getNSTextPreviewClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithSnapshotImage:presentationFrame:"), snapshotImage, presentationFrame)
 	return NSTextPreviewFromID(rv)
+}
+
+// Deprecated: Use [NewNSTextPreviewWithSnapshotImagePresentationFrame] instead.
+//
+//go:fix inline
+func NewTextPreviewWithSnapshotImagePresentationFrame(snapshotImage coregraphics.CGImageRef, presentationFrame corefoundation.CGRect) NSTextPreview {
+	return NewNSTextPreviewWithSnapshotImagePresentationFrame(snapshotImage, presentationFrame)
 }
 
 // Creates a text preview using the specified image and rectangles that
@@ -187,10 +201,17 @@ func NewTextPreviewWithSnapshotImagePresentationFrame(snapshotImage coregraphics
 //
 // [NSRect]: https://developer.apple.com/documentation/Foundation/NSRect
 // [NSValue]: https://developer.apple.com/documentation/Foundation/NSValue
-func NewTextPreviewWithSnapshotImagePresentationFrameCandidateRects(snapshotImage coregraphics.CGImageRef, presentationFrame corefoundation.CGRect, candidateRects []foundation.NSValue) NSTextPreview {
+func NewNSTextPreviewWithSnapshotImagePresentationFrameCandidateRects(snapshotImage coregraphics.CGImageRef, presentationFrame corefoundation.CGRect, candidateRects []foundation.NSValue) NSTextPreview {
 	instance := getNSTextPreviewClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithSnapshotImage:presentationFrame:candidateRects:"), snapshotImage, presentationFrame, objectivec.IObjectSliceToNSArray(candidateRects))
 	return NSTextPreviewFromID(rv)
+}
+
+// Deprecated: Use [NewNSTextPreviewWithSnapshotImagePresentationFrameCandidateRects] instead.
+//
+//go:fix inline
+func NewTextPreviewWithSnapshotImagePresentationFrameCandidateRects(snapshotImage coregraphics.CGImageRef, presentationFrame corefoundation.CGRect, candidateRects []foundation.NSValue) NSTextPreview {
+	return NewNSTextPreviewWithSnapshotImagePresentationFrameCandidateRects(snapshotImage, presentationFrame, candidateRects)
 }
 
 // Creates a text preview using the specified image.

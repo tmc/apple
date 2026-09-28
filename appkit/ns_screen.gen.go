@@ -4,6 +4,7 @@ package appkit
 
 import (
 	"sync"
+	"unsafe"
 
 	"github.com/tmc/apple/corefoundation"
 	"github.com/tmc/apple/coregraphics"
@@ -185,7 +186,7 @@ type INSScreen interface {
 	// The dimensions and location of the screen.
 	Frame() corefoundation.CGRect
 	// A zero-terminated array of the window depths supported by the screen.
-	SupportedWindowDepths() NSWindowDepth
+	SupportedWindowDepths() *NSWindowDepth
 	// The device dictionary for the screen.
 	DeviceDescription() foundation.INSDictionary
 	// The color space of the screen.
@@ -229,13 +230,13 @@ type INSScreen interface {
 	// The maximum number of frames per second that the screen supports.
 	MaximumFramesPerSecond() int
 	// The shortest refresh interval that the screen supports.
-	MinimumRefreshInterval() foundation.NSTimeInterval
+	MinimumRefreshInterval() foundation.TimeInterval
 	// The largest refresh interval that the screen supports.
-	MaximumRefreshInterval() foundation.NSTimeInterval
+	MaximumRefreshInterval() foundation.TimeInterval
 	// The number of seconds between the screen’s supported update rates, for screens that support fixed update rates.
-	DisplayUpdateGranularity() foundation.NSTimeInterval
+	DisplayUpdateGranularity() foundation.TimeInterval
 	// The time of the last framebuffer update, expressed as the number of seconds since system startup.
-	LastDisplayUpdateTimestamp() foundation.NSTimeInterval
+	LastDisplayUpdateTimestamp() foundation.TimeInterval
 
 	// Topic: Synchronizing with the display’s refresh rate
 
@@ -265,6 +266,13 @@ func NewNSScreen() NSScreen {
 	class := getNSScreenClass()
 	rv := objc.Send[NSScreen](objc.ID(class.class), objc.Sel("new"))
 	return rv
+}
+
+// Deprecated: Use [NewNSScreen] instead.
+//
+//go:fix inline
+func NewScreen() NSScreen {
+	return NewNSScreen()
 }
 
 // A Boolean value indicating whether the color space of the screen is capable
@@ -387,9 +395,9 @@ func (s NSScreen) Frame() corefoundation.CGRect {
 // value for the desired screen.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSScreen/supportedWindowDepths
-func (s NSScreen) SupportedWindowDepths() NSWindowDepth {
-	rv := objc.Send[NSWindowDepth](s.ID, objc.Sel("supportedWindowDepths"))
-	return NSWindowDepth(rv)
+func (s NSScreen) SupportedWindowDepths() *NSWindowDepth {
+	rv := objc.Send[unsafe.Pointer](s.ID, objc.Sel("supportedWindowDepths"))
+	return (*NSWindowDepth)(rv)
 }
 
 // The device dictionary for the screen.
@@ -590,9 +598,9 @@ func (s NSScreen) MaximumFramesPerSecond() int {
 // the display.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSScreen/minimumRefreshInterval
-func (s NSScreen) MinimumRefreshInterval() foundation.NSTimeInterval {
+func (s NSScreen) MinimumRefreshInterval() foundation.TimeInterval {
 	rv := objc.Send[foundation.NSTimeInterval](s.ID, objc.Sel("minimumRefreshInterval"))
-	return foundation.NSTimeInterval(rv)
+	return foundation.TimeInterval(rv)
 }
 
 // The largest refresh interval that the screen supports.
@@ -604,9 +612,9 @@ func (s NSScreen) MinimumRefreshInterval() foundation.NSTimeInterval {
 // the display.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSScreen/maximumRefreshInterval
-func (s NSScreen) MaximumRefreshInterval() foundation.NSTimeInterval {
+func (s NSScreen) MaximumRefreshInterval() foundation.TimeInterval {
 	rv := objc.Send[foundation.NSTimeInterval](s.ID, objc.Sel("maximumRefreshInterval"))
-	return foundation.NSTimeInterval(rv)
+	return foundation.TimeInterval(rv)
 }
 
 // The number of seconds between the screen’s supported update rates, for
@@ -626,9 +634,9 @@ func (s NSScreen) MaximumRefreshInterval() foundation.NSTimeInterval {
 // between the minimum and maximum refresh intervals.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSScreen/displayUpdateGranularity
-func (s NSScreen) DisplayUpdateGranularity() foundation.NSTimeInterval {
+func (s NSScreen) DisplayUpdateGranularity() foundation.TimeInterval {
 	rv := objc.Send[foundation.NSTimeInterval](s.ID, objc.Sel("displayUpdateGranularity"))
-	return foundation.NSTimeInterval(rv)
+	return foundation.TimeInterval(rv)
 }
 
 // The time of the last framebuffer update, expressed as the number of seconds
@@ -640,9 +648,9 @@ func (s NSScreen) DisplayUpdateGranularity() foundation.NSTimeInterval {
 // update.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSScreen/lastDisplayUpdateTimestamp
-func (s NSScreen) LastDisplayUpdateTimestamp() foundation.NSTimeInterval {
+func (s NSScreen) LastDisplayUpdateTimestamp() foundation.TimeInterval {
 	rv := objc.Send[foundation.NSTimeInterval](s.ID, objc.Sel("lastDisplayUpdateTimestamp"))
-	return foundation.NSTimeInterval(rv)
+	return foundation.TimeInterval(rv)
 }
 
 // The CGDirectDisplayID for this screen. This will return

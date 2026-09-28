@@ -360,18 +360,39 @@ func NewNSOutlineView() NSOutlineView {
 	return rv
 }
 
+// Deprecated: Use [NewNSOutlineView] instead.
+//
+//go:fix inline
+func NewOutlineView() NSOutlineView {
+	return NewNSOutlineView()
+}
+
 // See: https://developer.apple.com/documentation/AppKit/NSTableView/init(coder:)
-func NewOutlineViewWithCoder(coder foundation.INSCoder) NSOutlineView {
+func NewNSOutlineViewWithCoder(coder foundation.INSCoder) NSOutlineView {
 	instance := getNSOutlineViewClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSOutlineViewFromID(rv)
 }
 
+// Deprecated: Use [NewNSOutlineViewWithCoder] instead.
+//
+//go:fix inline
+func NewOutlineViewWithCoder(coder foundation.INSCoder) NSOutlineView {
+	return NewNSOutlineViewWithCoder(coder)
+}
+
 // See: https://developer.apple.com/documentation/AppKit/NSTableView/init(frame:)
-func NewOutlineViewWithFrame(frameRect corefoundation.CGRect) NSOutlineView {
+func NewNSOutlineViewWithFrame(frameRect corefoundation.CGRect) NSOutlineView {
 	instance := getNSOutlineViewClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithFrame:"), frameRect)
 	return NSOutlineViewFromID(rv)
+}
+
+// Deprecated: Use [NewNSOutlineViewWithFrame] instead.
+//
+//go:fix inline
+func NewOutlineViewWithFrame(frameRect corefoundation.CGRect) NSOutlineView {
+	return NewNSOutlineViewWithFrame(frameRect)
 }
 
 // Returns a Boolean value that indicates whether a given item is expandable.

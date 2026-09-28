@@ -123,6 +123,13 @@ func NewAVAudioUnitEffect() AVAudioUnitEffect {
 	return rv
 }
 
+// Deprecated: Use [NewAVAudioUnitEffect] instead.
+//
+//go:fix inline
+func NewAudioUnitEffect() AVAudioUnitEffect {
+	return NewAVAudioUnitEffect()
+}
+
 // Creates an audio unit effect object with the specified description.
 //
 // audioComponentDescription: The description of the audio unit to create.
@@ -137,10 +144,17 @@ func NewAVAudioUnitEffect() AVAudioUnitEffect {
 // A new [AVAudioUnitEffect] instance.
 //
 // See: https://developer.apple.com/documentation/AVFAudio/AVAudioUnitEffect/init(audioComponentDescription:)
-func NewAudioUnitEffectWithAudioComponentDescription(audioComponentDescription audiotoolbox.AudioComponentDescription) AVAudioUnitEffect {
+func NewAVAudioUnitEffectWithAudioComponentDescription(audioComponentDescription audiotoolbox.AudioComponentDescription) AVAudioUnitEffect {
 	instance := getAVAudioUnitEffectClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithAudioComponentDescription:"), audioComponentDescription)
 	return AVAudioUnitEffectFromID(rv)
+}
+
+// Deprecated: Use [NewAVAudioUnitEffectWithAudioComponentDescription] instead.
+//
+//go:fix inline
+func NewAudioUnitEffectWithAudioComponentDescription(audioComponentDescription audiotoolbox.AudioComponentDescription) AVAudioUnitEffect {
+	return NewAVAudioUnitEffectWithAudioComponentDescription(audioComponentDescription)
 }
 
 // Creates an audio unit effect object with the specified description.

@@ -183,8 +183,8 @@ type INSDatePickerCell interface {
 	DateValue() foundation.NSDate
 	SetDateValue(value foundation.NSDate)
 	// The time interval that represents the date range.
-	TimeInterval() foundation.NSTimeInterval
-	SetTimeInterval(value foundation.NSTimeInterval)
+	TimeInterval() foundation.TimeInterval
+	SetTimeInterval(value foundation.TimeInterval)
 	// The calendar used by the date picker.
 	Calendar() foundation.NSCalendar
 	SetCalendar(value foundation.NSCalendar)
@@ -230,6 +230,13 @@ func NewNSDatePickerCell() NSDatePickerCell {
 	return rv
 }
 
+// Deprecated: Use [NewNSDatePickerCell] instead.
+//
+//go:fix inline
+func NewDatePickerCell() NSDatePickerCell {
+	return NewNSDatePickerCell()
+}
+
 // Returns an [NSCell] object initialized with the specified image and set to
 // have the cell’s default menu.
 //
@@ -246,24 +253,45 @@ func NewNSDatePickerCell() NSDatePickerCell {
 // subclassing. See [NSCell] for the complete list.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSCell/init(imageCell:)
-func NewDatePickerCellImageCell(image INSImage) NSDatePickerCell {
+func NewNSDatePickerCellImageCell(image INSImage) NSDatePickerCell {
 	instance := getNSDatePickerCellClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initImageCell:"), image)
 	return NSDatePickerCellFromID(rv)
 }
 
+// Deprecated: Use [NewNSDatePickerCellImageCell] instead.
+//
+//go:fix inline
+func NewDatePickerCellImageCell(image INSImage) NSDatePickerCell {
+	return NewNSDatePickerCellImageCell(image)
+}
+
 // See: https://developer.apple.com/documentation/AppKit/NSDatePickerCell/init(textCell:)
-func NewDatePickerCellTextCell(string_ string) NSDatePickerCell {
+func NewNSDatePickerCellTextCell(string_ string) NSDatePickerCell {
 	instance := getNSDatePickerCellClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initTextCell:"), objc.String(string_))
 	return NSDatePickerCellFromID(rv)
 }
 
+// Deprecated: Use [NewNSDatePickerCellTextCell] instead.
+//
+//go:fix inline
+func NewDatePickerCellTextCell(string_ string) NSDatePickerCell {
+	return NewNSDatePickerCellTextCell(string_)
+}
+
 // See: https://developer.apple.com/documentation/AppKit/NSDatePickerCell/init(coder:)
-func NewDatePickerCellWithCoder(coder foundation.INSCoder) NSDatePickerCell {
+func NewNSDatePickerCellWithCoder(coder foundation.INSCoder) NSDatePickerCell {
 	instance := getNSDatePickerCellClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSDatePickerCellFromID(rv)
+}
+
+// Deprecated: Use [NewNSDatePickerCellWithCoder] instead.
+//
+//go:fix inline
+func NewDatePickerCellWithCoder(coder foundation.INSCoder) NSDatePickerCell {
+	return NewNSDatePickerCellWithCoder(coder)
 }
 
 // The cell’s background color.
@@ -384,11 +412,11 @@ func (d NSDatePickerCell) SetDateValue(value foundation.NSDate) {
 // See: https://developer.apple.com/documentation/AppKit/NSDatePickerCell/timeInterval
 //
 // [NSRangeDateMode]: https://developer.apple.com/documentation/AppKit/NSRangeDateMode
-func (d NSDatePickerCell) TimeInterval() foundation.NSTimeInterval {
+func (d NSDatePickerCell) TimeInterval() foundation.TimeInterval {
 	rv := objc.Send[foundation.NSTimeInterval](d.ID, objc.Sel("timeInterval"))
-	return foundation.NSTimeInterval(rv)
+	return foundation.TimeInterval(rv)
 }
-func (d NSDatePickerCell) SetTimeInterval(value foundation.NSTimeInterval) {
+func (d NSDatePickerCell) SetTimeInterval(value foundation.TimeInterval) {
 	objc.Send[struct{}](d.ID, objc.Sel("setTimeInterval:"), value)
 }
 

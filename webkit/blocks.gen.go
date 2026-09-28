@@ -607,9 +607,12 @@ type URLSetDateHandler = func(*foundation.INSSet, *foundation.NSDate)
 //   - [WKWebExtensionController.RemoveDataOfTypesFromDataRecordsCompletionHandler]
 //   - [WKWebView.CloseAllMediaPresentationsWithCompletionHandler]
 //   - [WKWebView.PauseAllMediaPlaybackWithCompletionHandler]
+//   - [WKWebView.PauseAllMediaPlayback]
+//   - [WKWebView.ResumeAllMediaPlayback]
 //   - [WKWebView.SetAllMediaPlaybackSuspendedCompletionHandler]
 //   - [WKWebView.SetCameraCaptureStateCompletionHandler]
 //   - [WKWebView.SetMicrophoneCaptureStateCompletionHandler]
+//   - [WKWebView.SuspendAllMediaPlayback]
 //   - [WKWebsiteDataStore.RemoveDataOfTypesForDataRecordsCompletionHandler]
 //   - [WKWebsiteDataStore.RemoveDataOfTypesModifiedSinceCompletionHandler]
 type VoidHandler = func()
@@ -627,9 +630,12 @@ type VoidHandler = func()
 //   - [WKWebExtensionController.RemoveDataOfTypesFromDataRecordsCompletionHandler]
 //   - [WKWebView.CloseAllMediaPresentationsWithCompletionHandler]
 //   - [WKWebView.PauseAllMediaPlaybackWithCompletionHandler]
+//   - [WKWebView.PauseAllMediaPlayback]
+//   - [WKWebView.ResumeAllMediaPlayback]
 //   - [WKWebView.SetAllMediaPlaybackSuspendedCompletionHandler]
 //   - [WKWebView.SetCameraCaptureStateCompletionHandler]
 //   - [WKWebView.SetMicrophoneCaptureStateCompletionHandler]
+//   - [WKWebView.SuspendAllMediaPlayback]
 //   - [WKWebsiteDataStore.RemoveDataOfTypesForDataRecordsCompletionHandler]
 //   - [WKWebsiteDataStore.RemoveDataOfTypesModifiedSinceCompletionHandler]
 func NewVoidBlock(handler VoidHandler) (objc.ID, func()) {
@@ -801,6 +807,7 @@ func NewWKFindResultBlock(handler WKFindResultHandler) (objc.ID, func()) {
 //
 // Used by:
 //   - [WKWebView.RequestMediaPlaybackStateWithCompletionHandler]
+//   - [WKWebView.RequestMediaPlaybackState]
 type WKMediaPlaybackStateHandler = func(int)
 
 // NewWKMediaPlaybackStateBlock wraps a Go [WKMediaPlaybackStateHandler] as an Objective-C block.
@@ -808,6 +815,7 @@ type WKMediaPlaybackStateHandler = func(int)
 //
 // Used by:
 //   - [WKWebView.RequestMediaPlaybackStateWithCompletionHandler]
+//   - [WKWebView.RequestMediaPlaybackState]
 func NewWKMediaPlaybackStateBlock(handler WKMediaPlaybackStateHandler) (objc.ID, func()) {
 	if handler == nil {
 		return 0, func() {}

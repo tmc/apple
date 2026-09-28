@@ -188,6 +188,13 @@ func NewAVAudioFile() AVAudioFile {
 	return rv
 }
 
+// Deprecated: Use [NewAVAudioFile] instead.
+//
+//go:fix inline
+func NewAudioFile() AVAudioFile {
+	return NewAVAudioFile()
+}
+
 // Opens a file for reading using the specified processing format.
 //
 // fileURL: The file to read.
@@ -210,7 +217,7 @@ func NewAVAudioFile() AVAudioFile {
 // determines whether the processing buffer is in an interleaved float format.
 //
 // See: https://developer.apple.com/documentation/AVFAudio/AVAudioFile/init(forReading:commonFormat:interleaved:)
-func NewAudioFileForReadingCommonFormatInterleavedError(fileURL foundation.NSURL, format AVAudioCommonFormat, interleaved bool) (AVAudioFile, error) {
+func NewAVAudioFileForReadingCommonFormatInterleavedError(fileURL foundation.NSURL, format AVAudioCommonFormat, interleaved bool) (AVAudioFile, error) {
 	var errorPtr objc.ID
 	instance := getAVAudioFileClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initForReading:commonFormat:interleaved:error:"), fileURL, format, interleaved, unsafe.Pointer(&errorPtr))
@@ -224,6 +231,13 @@ func NewAudioFileForReadingCommonFormatInterleavedError(fileURL foundation.NSURL
 	return AVAudioFileFromID(rv), nil
 }
 
+// Deprecated: Use [NewAVAudioFileForReadingCommonFormatInterleavedError] instead.
+//
+//go:fix inline
+func NewAudioFileForReadingCommonFormatInterleavedError(fileURL foundation.NSURL, format AVAudioCommonFormat, interleaved bool) (AVAudioFile, error) {
+	return NewAVAudioFileForReadingCommonFormatInterleavedError(fileURL, format, interleaved)
+}
+
 // Opens a file for reading using the standard, deinterleaved floating point
 // format.
 //
@@ -234,7 +248,7 @@ func NewAudioFileForReadingCommonFormatInterleavedError(fileURL foundation.NSURL
 // A new [AVAudioFile] instance you use for reading.
 //
 // See: https://developer.apple.com/documentation/AVFAudio/AVAudioFile/init(forReading:)
-func NewAudioFileForReadingError(fileURL foundation.NSURL) (AVAudioFile, error) {
+func NewAVAudioFileForReadingError(fileURL foundation.NSURL) (AVAudioFile, error) {
 	var errorPtr objc.ID
 	instance := getAVAudioFileClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initForReading:error:"), fileURL, unsafe.Pointer(&errorPtr))
@@ -246,6 +260,13 @@ func NewAudioFileForReadingError(fileURL foundation.NSURL) (AVAudioFile, error) 
 		return AVAudioFile{}, objc.ErrInitFailed
 	}
 	return AVAudioFileFromID(rv), nil
+}
+
+// Deprecated: Use [NewAVAudioFileForReadingError] instead.
+//
+//go:fix inline
+func NewAudioFileForReadingError(fileURL foundation.NSURL) (AVAudioFile, error) {
+	return NewAVAudioFileForReadingError(fileURL)
 }
 
 // Opens a file for writing using a specified processing format and settings.
@@ -272,7 +293,7 @@ func NewAudioFileForReadingError(fileURL foundation.NSURL) (AVAudioFile, error) 
 // [AVAudioRecorder.Settings] property in the [AVAudioRecorder] class.
 //
 // See: https://developer.apple.com/documentation/AVFAudio/AVAudioFile/init(forWriting:settings:commonFormat:interleaved:)
-func NewAudioFileForWritingSettingsCommonFormatInterleavedError(fileURL foundation.NSURL, settings foundation.INSDictionary, format AVAudioCommonFormat, interleaved bool) (AVAudioFile, error) {
+func NewAVAudioFileForWritingSettingsCommonFormatInterleavedError(fileURL foundation.NSURL, settings foundation.INSDictionary, format AVAudioCommonFormat, interleaved bool) (AVAudioFile, error) {
 	var errorPtr objc.ID
 	instance := getAVAudioFileClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initForWriting:settings:commonFormat:interleaved:error:"), fileURL, settings, format, interleaved, unsafe.Pointer(&errorPtr))
@@ -284,6 +305,13 @@ func NewAudioFileForWritingSettingsCommonFormatInterleavedError(fileURL foundati
 		return AVAudioFile{}, objc.ErrInitFailed
 	}
 	return AVAudioFileFromID(rv), nil
+}
+
+// Deprecated: Use [NewAVAudioFileForWritingSettingsCommonFormatInterleavedError] instead.
+//
+//go:fix inline
+func NewAudioFileForWritingSettingsCommonFormatInterleavedError(fileURL foundation.NSURL, settings foundation.INSDictionary, format AVAudioCommonFormat, interleaved bool) (AVAudioFile, error) {
+	return NewAVAudioFileForWritingSettingsCommonFormatInterleavedError(fileURL, settings, format, interleaved)
 }
 
 // Opens a file for writing using the specified settings.
@@ -307,7 +335,7 @@ func NewAudioFileForWritingSettingsCommonFormatInterleavedError(fileURL foundati
 // [AVAudioRecorder] class.
 //
 // See: https://developer.apple.com/documentation/AVFAudio/AVAudioFile/init(forWriting:settings:)
-func NewAudioFileForWritingSettingsError(fileURL foundation.NSURL, settings foundation.INSDictionary) (AVAudioFile, error) {
+func NewAVAudioFileForWritingSettingsError(fileURL foundation.NSURL, settings foundation.INSDictionary) (AVAudioFile, error) {
 	var errorPtr objc.ID
 	instance := getAVAudioFileClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initForWriting:settings:error:"), fileURL, settings, unsafe.Pointer(&errorPtr))
@@ -319,6 +347,13 @@ func NewAudioFileForWritingSettingsError(fileURL foundation.NSURL, settings foun
 		return AVAudioFile{}, objc.ErrInitFailed
 	}
 	return AVAudioFileFromID(rv), nil
+}
+
+// Deprecated: Use [NewAVAudioFileForWritingSettingsError] instead.
+//
+//go:fix inline
+func NewAudioFileForWritingSettingsError(fileURL foundation.NSURL, settings foundation.INSDictionary) (AVAudioFile, error) {
+	return NewAVAudioFileForWritingSettingsError(fileURL, settings)
 }
 
 // Opens a file for reading using the standard, deinterleaved floating point
@@ -540,7 +575,7 @@ func (a AVAudioFile) Close() {
 //
 // See: https://developer.apple.com/documentation/AVFAudio/AVAudioFile/url
 func (a AVAudioFile) Url() foundation.NSURL {
-	rv := objc.Send[objc.ID](a.ID, objc.Sel("URL"))
+	rv := objc.Send[objc.ID](a.ID, objc.Sel("url"))
 	return foundation.NSURLFromID(objc.ID(rv))
 }
 

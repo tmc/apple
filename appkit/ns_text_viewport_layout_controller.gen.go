@@ -167,16 +167,30 @@ func NewNSTextViewportLayoutController() NSTextViewportLayoutController {
 	return rv
 }
 
+// Deprecated: Use [NewNSTextViewportLayoutController] instead.
+//
+//go:fix inline
+func NewTextViewportLayoutController() NSTextViewportLayoutController {
+	return NewNSTextViewportLayoutController()
+}
+
 // Creates a new instance with the text layout manager you provide.
 //
 // textLayoutManager: The [NSTextLayoutManager] to associate with this viewport layout
 // controller.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextViewportLayoutController/init(textLayoutManager:)
-func NewTextViewportLayoutControllerWithTextLayoutManager(textLayoutManager INSTextLayoutManager) NSTextViewportLayoutController {
+func NewNSTextViewportLayoutControllerWithTextLayoutManager(textLayoutManager INSTextLayoutManager) NSTextViewportLayoutController {
 	instance := getNSTextViewportLayoutControllerClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithTextLayoutManager:"), textLayoutManager)
 	return NSTextViewportLayoutControllerFromID(rv)
+}
+
+// Deprecated: Use [NewNSTextViewportLayoutControllerWithTextLayoutManager] instead.
+//
+//go:fix inline
+func NewTextViewportLayoutControllerWithTextLayoutManager(textLayoutManager INSTextLayoutManager) NSTextViewportLayoutController {
+	return NewNSTextViewportLayoutControllerWithTextLayoutManager(textLayoutManager)
 }
 
 // Creates a new instance with the text layout manager you provide.

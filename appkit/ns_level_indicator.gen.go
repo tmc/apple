@@ -268,13 +268,27 @@ func NewNSLevelIndicator() NSLevelIndicator {
 	return rv
 }
 
+// Deprecated: Use [NewNSLevelIndicator] instead.
+//
+//go:fix inline
+func NewLevelIndicator() NSLevelIndicator {
+	return NewNSLevelIndicator()
+}
+
 // Initializes a control with data in an unarchiver.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSControl/init(coder:)
-func NewLevelIndicatorWithCoder(coder foundation.INSCoder) NSLevelIndicator {
+func NewNSLevelIndicatorWithCoder(coder foundation.INSCoder) NSLevelIndicator {
 	instance := getNSLevelIndicatorClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSLevelIndicatorFromID(rv)
+}
+
+// Deprecated: Use [NewNSLevelIndicatorWithCoder] instead.
+//
+//go:fix inline
+func NewLevelIndicatorWithCoder(coder foundation.INSCoder) NSLevelIndicator {
+	return NewNSLevelIndicatorWithCoder(coder)
 }
 
 // Initializes a control with the specified frame rectangle.
@@ -297,10 +311,17 @@ func NewLevelIndicatorWithCoder(coder foundation.INSCoder) NSLevelIndicator {
 // initializer for [NSControl].
 //
 // See: https://developer.apple.com/documentation/AppKit/NSControl/init(frame:)
-func NewLevelIndicatorWithFrame(frameRect corefoundation.CGRect) NSLevelIndicator {
+func NewNSLevelIndicatorWithFrame(frameRect corefoundation.CGRect) NSLevelIndicator {
 	instance := getNSLevelIndicatorClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithFrame:"), frameRect)
 	return NSLevelIndicatorFromID(rv)
+}
+
+// Deprecated: Use [NewNSLevelIndicatorWithFrame] instead.
+//
+//go:fix inline
+func NewLevelIndicatorWithFrame(frameRect corefoundation.CGRect) NSLevelIndicator {
+	return NewNSLevelIndicatorWithFrame(frameRect)
 }
 
 // Returns the receiver’s value represented by the tick mark at the

@@ -171,6 +171,13 @@ func NewWKWebExtensionAction() WKWebExtensionAction {
 	return rv
 }
 
+// Deprecated: Use [NewWKWebExtensionAction] instead.
+//
+//go:fix inline
+func NewWebExtensionAction() WKWebExtensionAction {
+	return NewWKWebExtensionAction()
+}
+
 // Triggers the dismissal process of the pop-up.
 //
 // # Discussion

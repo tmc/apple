@@ -615,6 +615,11 @@ type IPDFAnnotation interface {
 
 	IsActivatableTextField() bool
 
+	// The action to perform when a user releases the mouse button within an annotation.
+	MouseUpAction() IPDFAction
+	SetMouseUpAction(value IPDFAction)
+	// Returns text for display as a help tag.
+	ToolTip() string
 	InitWithCoder(coder foundation.INSCoder) PDFAnnotation
 	EncodeWithCoder(coder foundation.INSCoder)
 }
@@ -638,6 +643,31 @@ func NewPDFAnnotation() PDFAnnotation {
 	return rv
 }
 
+// Creates a PDF annotation object.
+//
+// bounds: The bounding box of the annotation in page-space coordinates.
+//
+// # Return Value
+//
+// An initialized [PDFAnnotation] instance, or [NULL] if the object can’t
+// initialize.
+//
+// # Discussion
+//
+// Subclasses of [PDFAnnotation] use this method to initialize annotation
+// instances. Provide `bounds` in page-space coordinates. Invoking “ directly
+// on a [PDFAnnotation] object creates an illegal [NULL] type.
+//
+// Page space is a 72 dpi coordinate system with the origin at the lower-left
+// corner of the current page.
+//
+// See: https://developer.apple.com/documentation/PDFKit/PDFAnnotation/init(bounds:)
+func NewPDFAnnotationWithBounds(bounds corefoundation.CGRect) PDFAnnotation {
+	instance := getPDFAnnotationClass().Alloc()
+	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithBounds:"), bounds)
+	return PDFAnnotationFromID(rv)
+}
+
 // Creates a PDF annotation with the specified bounds, type, and optional
 // properties.
 //
@@ -658,6 +688,13 @@ func NewPDFAnnotationWithBoundsForTypeWithProperties(bounds corefoundation.CGRec
 func NewPDFAnnotationWithCoder(coder foundation.INSCoder) PDFAnnotation {
 	instance := getPDFAnnotationClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
+	return PDFAnnotationFromID(rv)
+}
+
+// See: https://developer.apple.com/documentation/PDFKit/PDFAnnotation/init(dictionary:for:)
+func NewPDFAnnotationWithDictionaryForPage(dictionary foundation.INSDictionary, page IPDFPage) PDFAnnotation {
+	instance := getPDFAnnotationClass().Alloc()
+	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDictionary:forPage:"), dictionary, page)
 	return PDFAnnotationFromID(rv)
 }
 
@@ -1544,4 +1581,40 @@ func (p PDFAnnotation) SetStampName(value string) {
 func (p PDFAnnotation) IsActivatableTextField() bool {
 	rv := objc.Send[bool](p.ID, objc.Sel("isActivatableTextField"))
 	return rv
+}
+
+// The action to perform when a user releases the mouse button within an
+// annotation.
+//
+// # Discussion
+//
+// The mouse-up action is optional.
+//
+// See: https://developer.apple.com/documentation/PDFKit/PDFAnnotation/mouseUpAction
+func (p PDFAnnotation) MouseUpAction() IPDFAction {
+	rv := objc.Send[objc.ID](p.ID, objc.Sel("mouseUpAction"))
+	return PDFActionFromID(objc.ID(rv))
+}
+func (p PDFAnnotation) SetMouseUpAction(value IPDFAction) {
+	objc.Send[struct{}](p.ID, objc.Sel("setMouseUpAction:"), value)
+}
+
+// Returns text for display as a help tag.
+//
+// # Return Value
+//
+// A string that contains help tag content, or [NULL] if there is no text
+// associated with the annotation.
+//
+// # Discussion
+//
+// This method is equivalent to sending the message `[self contents]`. PDF
+// Kit’s annotation subclasses override this behavior as appropriate. For
+// example, a [PDFAnnotationLink] object displays a URL or page destination
+// for its help tag.
+//
+// See: https://developer.apple.com/documentation/PDFKit/PDFAnnotation/toolTip
+func (p PDFAnnotation) ToolTip() string {
+	rv := objc.Send[objc.ID](p.ID, objc.Sel("toolTip"))
+	return foundation.NSStringFromID(rv).String()
 }

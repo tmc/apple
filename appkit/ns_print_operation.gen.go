@@ -257,7 +257,7 @@ type INSPrintOperation interface {
 	// The current page number being printed.
 	CurrentPage() int
 	// The range of pages associated with the print operation.
-	PageRange() foundation.NSRange
+	PageRange() foundation.Range
 	// The print order for the pages of the operation.
 	PageOrder() NSPrintingPageOrder
 	SetPageOrder(value NSPrintingPageOrder)
@@ -288,6 +288,13 @@ func NewNSPrintOperation() NSPrintOperation {
 	return rv
 }
 
+// Deprecated: Use [NewNSPrintOperation] instead.
+//
+//go:fix inline
+func NewPrintOperation() NSPrintOperation {
+	return NewNSPrintOperation()
+}
+
 // Creates and returns an print operation object ready to control the printing
 // of the specified view.
 //
@@ -307,9 +314,16 @@ func NewNSPrintOperation() NSPrintOperation {
 // for this thread.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSPrintOperation/init(view:)
-func NewPrintOperationWithView(view INSView) NSPrintOperation {
+func NewNSPrintOperationWithView(view INSView) NSPrintOperation {
 	rv := objc.Send[objc.ID](objc.ID(getNSPrintOperationClass().class), objc.Sel("printOperationWithView:"), view)
 	return NSPrintOperationFromID(rv)
+}
+
+// Deprecated: Use [NewNSPrintOperationWithView] instead.
+//
+//go:fix inline
+func NewPrintOperationWithView(view INSView) NSPrintOperation {
+	return NewNSPrintOperationWithView(view)
 }
 
 // Creates and returns an print operation object ready to control the printing
@@ -331,9 +345,16 @@ func NewPrintOperationWithView(view INSView) NSPrintOperation {
 // current print operation for this thread.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSPrintOperation/init(view:printInfo:)
-func NewPrintOperationWithViewPrintInfo(view INSView, printInfo INSPrintInfo) NSPrintOperation {
+func NewNSPrintOperationWithViewPrintInfo(view INSView, printInfo INSPrintInfo) NSPrintOperation {
 	rv := objc.Send[objc.ID](objc.ID(getNSPrintOperationClass().class), objc.Sel("printOperationWithView:printInfo:"), view, printInfo)
 	return NSPrintOperationFromID(rv)
+}
+
+// Deprecated: Use [NewNSPrintOperationWithViewPrintInfo] instead.
+//
+//go:fix inline
+func NewPrintOperationWithViewPrintInfo(view INSView, printInfo INSPrintInfo) NSPrintOperation {
+	return NewNSPrintOperationWithViewPrintInfo(view, printInfo)
 }
 
 // Runs the print operation on the current thread.
@@ -806,9 +827,9 @@ func (p NSPrintOperation) CurrentPage() int {
 // count may be set to [NSIntegerMax].
 //
 // See: https://developer.apple.com/documentation/AppKit/NSPrintOperation/pageRange
-func (p NSPrintOperation) PageRange() foundation.NSRange {
+func (p NSPrintOperation) PageRange() foundation.Range {
 	rv := objc.Send[foundation.NSRange](p.ID, objc.Sel("pageRange"))
-	return foundation.NSRange(rv)
+	return foundation.Range(rv)
 }
 
 // The print order for the pages of the operation.

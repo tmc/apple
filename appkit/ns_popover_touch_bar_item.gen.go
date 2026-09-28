@@ -70,6 +70,10 @@ func (nc NSPopoverTouchBarItemClass) Alloc() NSPopoverTouchBarItem {
 //   - [NSPopoverTouchBarItem.DismissPopover]: Restores the previously visible main bar.
 //   - [NSPopoverTouchBarItem.MakeStandardActivatePopoverGestureRecognizer]: Returns a gesture recognizer, configured to invoke the [showPopover(_:)](<https://developer.apple.com/documentation/AppKit/NSPopoverTouchBarItem/showPopover(_:)>) method.
 //
+// # Configuring bar customization
+//
+//   - [NSPopoverTouchBarItem.SetCustomizationLabel]: The user-visible string identifying this item during bar customization.
+//
 // See: https://developer.apple.com/documentation/AppKit/NSPopoverTouchBarItem
 type NSPopoverTouchBarItem struct {
 	NSTouchBarItem
@@ -112,6 +116,10 @@ func NSPopoverTouchBarItemFromID(id objc.ID) NSPopoverTouchBarItem {
 //   - [INSPopoverTouchBarItem.DismissPopover]: Restores the previously visible main bar.
 //   - [INSPopoverTouchBarItem.MakeStandardActivatePopoverGestureRecognizer]: Returns a gesture recognizer, configured to invoke the [showPopover(_:)](<https://developer.apple.com/documentation/AppKit/NSPopoverTouchBarItem/showPopover(_:)>) method.
 //
+// # Configuring bar customization
+//
+//   - [INSPopoverTouchBarItem.SetCustomizationLabel]: The user-visible string identifying this item during bar customization.
+//
 // See: https://developer.apple.com/documentation/AppKit/NSPopoverTouchBarItem
 type INSPopoverTouchBarItem interface {
 	INSTouchBarItem
@@ -148,6 +156,11 @@ type INSPopoverTouchBarItem interface {
 	DismissPopover(sender objectivec.IObject)
 	// Returns a gesture recognizer, configured to invoke the [showPopover(_:)](<https://developer.apple.com/documentation/AppKit/NSPopoverTouchBarItem/showPopover(_:)>) method.
 	MakeStandardActivatePopoverGestureRecognizer() INSGestureRecognizer
+
+	// Topic: Configuring bar customization
+
+	// The user-visible string identifying this item during bar customization.
+	SetCustomizationLabel(value string)
 }
 
 // Init initializes the instance.
@@ -169,13 +182,27 @@ func NewNSPopoverTouchBarItem() NSPopoverTouchBarItem {
 	return rv
 }
 
+// Deprecated: Use [NewNSPopoverTouchBarItem] instead.
+//
+//go:fix inline
+func NewPopoverTouchBarItem() NSPopoverTouchBarItem {
+	return NewNSPopoverTouchBarItem()
+}
+
 // Initializes and returns a new item from a storyboard or nib file.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTouchBarItem/init(coder:)
-func NewPopoverTouchBarItemWithCoder(coder foundation.INSCoder) NSPopoverTouchBarItem {
+func NewNSPopoverTouchBarItemWithCoder(coder foundation.INSCoder) NSPopoverTouchBarItem {
 	instance := getNSPopoverTouchBarItemClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSPopoverTouchBarItemFromID(rv)
+}
+
+// Deprecated: Use [NewNSPopoverTouchBarItemWithCoder] instead.
+//
+//go:fix inline
+func NewPopoverTouchBarItemWithCoder(coder foundation.INSCoder) NSPopoverTouchBarItem {
+	return NewNSPopoverTouchBarItemWithCoder(coder)
 }
 
 // Creates a new item with the specified identifier.
@@ -186,10 +213,17 @@ func NewPopoverTouchBarItemWithCoder(coder foundation.INSCoder) NSPopoverTouchBa
 // every item, except for space items.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTouchBarItem/init(identifier:)
-func NewPopoverTouchBarItemWithIdentifier(identifier NSTouchBarItemIdentifier) NSPopoverTouchBarItem {
+func NewNSPopoverTouchBarItemWithIdentifier(identifier NSTouchBarItemIdentifier) NSPopoverTouchBarItem {
 	instance := getNSPopoverTouchBarItemClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithIdentifier:"), objc.String(string(identifier)))
 	return NSPopoverTouchBarItemFromID(rv)
+}
+
+// Deprecated: Use [NewNSPopoverTouchBarItemWithIdentifier] instead.
+//
+//go:fix inline
+func NewPopoverTouchBarItemWithIdentifier(identifier NSTouchBarItemIdentifier) NSPopoverTouchBarItem {
+	return NewNSPopoverTouchBarItemWithIdentifier(identifier)
 }
 
 // Replaces the main bar with this item’s popover bar.
@@ -334,4 +368,11 @@ func (p NSPopoverTouchBarItem) PressAndHoldTouchBar() INSTouchBar {
 }
 func (p NSPopoverTouchBarItem) SetPressAndHoldTouchBar(value INSTouchBar) {
 	objc.Send[struct{}](p.ID, objc.Sel("setPressAndHoldTouchBar:"), value)
+}
+
+// SetCustomizationLabel sets the customizationLabel property. The superclass provides its getter.
+//
+// See: https://developer.apple.com/documentation/AppKit/NSPopoverTouchBarItem/customizationLabel
+func (p NSPopoverTouchBarItem) SetCustomizationLabel(value string) {
+	objc.Send[struct{}](p.ID, objc.Sel("setCustomizationLabel:"), objc.String(value))
 }

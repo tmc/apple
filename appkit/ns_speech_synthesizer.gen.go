@@ -69,8 +69,7 @@ func (nc NSSpeechSynthesizerClass) Alloc() NSSpeechSynthesizer {
 // Preferences > Speech. Alternatively, you can select a specific voice for an
 // [NSSpeechSynthesizer] instance by initializing it with
 // [NSSpeechSynthesizer.InitWithVoice]. To begin synthesis, send either
-// [NSSpeechSynthesizer.StartSpeakingString] or
-// [NSSpeechSynthesizer.StartSpeakingStringToURL] to the instance. The former
+// [startSpeaking(_:)] or [startSpeaking(_:to:)] to the instance. The former
 // generates speech through the system’s default sound output device; the
 // latter saves the generated speech to a file. If you wish to be notified
 // when the current speech concludes, set the [NSSpeechSynthesizer.Delegate]
@@ -121,6 +120,9 @@ func (nc NSSpeechSynthesizerClass) Alloc() NSSpeechSynthesizer {
 //   - [NSSpeechSynthesizer.IsSpeaking]: Indicates whether the receiver is currently generating synthesized speech.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSSpeechSynthesizer
+//
+// [startSpeaking(_:)]: https://developer.apple.com/documentation/AppKit/NSSpeechSynthesizer/startSpeaking(_:)
+// [startSpeaking(_:to:)]: https://developer.apple.com/documentation/AppKit/NSSpeechSynthesizer/startSpeaking(_:to:)
 type NSSpeechSynthesizer struct {
 	objectivec.Object
 }
@@ -205,6 +207,13 @@ func NewNSSpeechSynthesizer() NSSpeechSynthesizer {
 	return rv
 }
 
+// Deprecated: Use [NewNSSpeechSynthesizer] instead.
+//
+//go:fix inline
+func NewSpeechSynthesizer() NSSpeechSynthesizer {
+	return NewNSSpeechSynthesizer()
+}
+
 // Initializes the receiver with a voice.
 //
 // voice: Identifier of the voice to set as the current voice. When `nil`, the
@@ -219,10 +228,17 @@ func NewNSSpeechSynthesizer() NSSpeechSynthesizer {
 // `voiceIdentifier` is not available or when there’s an allocation error.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSSpeechSynthesizer/init(voice:)
-func NewSpeechSynthesizerWithVoice(voice NSSpeechSynthesizerVoiceName) NSSpeechSynthesizer {
+func NewNSSpeechSynthesizerWithVoice(voice NSSpeechSynthesizerVoiceName) NSSpeechSynthesizer {
 	instance := getNSSpeechSynthesizerClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithVoice:"), objc.String(string(voice)))
 	return NSSpeechSynthesizerFromID(rv)
+}
+
+// Deprecated: Use [NewNSSpeechSynthesizerWithVoice] instead.
+//
+//go:fix inline
+func NewSpeechSynthesizerWithVoice(voice NSSpeechSynthesizerVoiceName) NSSpeechSynthesizer {
+	return NewNSSpeechSynthesizerWithVoice(voice)
 }
 
 // The synthesizer’s delegate.

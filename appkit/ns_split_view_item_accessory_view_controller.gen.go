@@ -128,11 +128,25 @@ func NewNSSplitViewItemAccessoryViewController() NSSplitViewItemAccessoryViewCon
 	return rv
 }
 
+// Deprecated: Use [NewNSSplitViewItemAccessoryViewController] instead.
+//
+//go:fix inline
+func NewSplitViewItemAccessoryViewController() NSSplitViewItemAccessoryViewController {
+	return NewNSSplitViewItemAccessoryViewController()
+}
+
 // See: https://developer.apple.com/documentation/AppKit/NSViewController/init(coder:)
-func NewSplitViewItemAccessoryViewControllerWithCoder(coder foundation.INSCoder) NSSplitViewItemAccessoryViewController {
+func NewNSSplitViewItemAccessoryViewControllerWithCoder(coder foundation.INSCoder) NSSplitViewItemAccessoryViewController {
 	instance := getNSSplitViewItemAccessoryViewControllerClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSSplitViewItemAccessoryViewControllerFromID(rv)
+}
+
+// Deprecated: Use [NewNSSplitViewItemAccessoryViewControllerWithCoder] instead.
+//
+//go:fix inline
+func NewSplitViewItemAccessoryViewControllerWithCoder(coder foundation.INSCoder) NSSplitViewItemAccessoryViewController {
+	return NewNSSplitViewItemAccessoryViewControllerWithCoder(coder)
 }
 
 // Returns a view controller object initialized to the nib file in the
@@ -163,10 +177,17 @@ func NewSplitViewItemAccessoryViewControllerWithCoder(coder foundation.INSCoder)
 // or override [NSViewController.LoadView].
 //
 // See: https://developer.apple.com/documentation/AppKit/NSViewController/init(nibName:bundle:)
-func NewSplitViewItemAccessoryViewControllerWithNibNameBundle(nibNameOrNil NSNibName, nibBundleOrNil foundation.NSBundle) NSSplitViewItemAccessoryViewController {
+func NewNSSplitViewItemAccessoryViewControllerWithNibNameBundle(nibNameOrNil NSNibName, nibBundleOrNil foundation.NSBundle) NSSplitViewItemAccessoryViewController {
 	instance := getNSSplitViewItemAccessoryViewControllerClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithNibName:bundle:"), objc.String(string(nibNameOrNil)), nibBundleOrNil)
 	return NSSplitViewItemAccessoryViewControllerFromID(rv)
+}
+
+// Deprecated: Use [NewNSSplitViewItemAccessoryViewControllerWithNibNameBundle] instead.
+//
+//go:fix inline
+func NewSplitViewItemAccessoryViewControllerWithNibNameBundle(nibNameOrNil NSNibName, nibBundleOrNil foundation.NSBundle) NSSplitViewItemAccessoryViewController {
+	return NewNSSplitViewItemAccessoryViewControllerWithNibNameBundle(nibNameOrNil, nibBundleOrNil)
 }
 
 // Returns the animation that should be performed for the specified key.

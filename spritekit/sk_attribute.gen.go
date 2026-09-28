@@ -136,6 +136,13 @@ func NewSKAttribute() SKAttribute {
 	return rv
 }
 
+// Deprecated: Use [NewSKAttribute] instead.
+//
+//go:fix inline
+func NewAttribute() SKAttribute {
+	return NewSKAttribute()
+}
+
 // Creates and initializes a new attribute object of a specified type with a
 // name that can be referenced within the shader.
 //
@@ -156,10 +163,17 @@ func NewSKAttribute() SKAttribute {
 // See: https://developer.apple.com/documentation/SpriteKit/SKAttribute/init(name:type:)
 //
 // [SKAttributeType.float]: https://developer.apple.com/documentation/SpriteKit/SKAttributeType/float
-func NewAttributeWithNameType(name string, type_ SKAttributeType) SKAttribute {
+func NewSKAttributeWithNameType(name string, type_ SKAttributeType) SKAttribute {
 	instance := getSKAttributeClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithName:type:"), objc.String(name), type_)
 	return SKAttributeFromID(rv)
+}
+
+// Deprecated: Use [NewSKAttributeWithNameType] instead.
+//
+//go:fix inline
+func NewAttributeWithNameType(name string, type_ SKAttributeType) SKAttribute {
+	return NewSKAttributeWithNameType(name, type_)
 }
 
 // Creates and initializes a new attribute object of a specified type with a

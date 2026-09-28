@@ -192,6 +192,13 @@ func NewAVAudioInputNode() AVAudioInputNode {
 	return rv
 }
 
+// Deprecated: Use [NewAVAudioInputNode] instead.
+//
+//go:fix inline
+func NewAudioInputNode() AVAudioInputNode {
+	return NewAVAudioInputNode()
+}
+
 // Supplies the data through the input node to the engine while operating in
 // the manual rendering mode.
 //

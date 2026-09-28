@@ -242,15 +242,29 @@ func NewNSGridView() NSGridView {
 	return rv
 }
 
+// Deprecated: Use [NewNSGridView] instead.
+//
+//go:fix inline
+func NewGridView() NSGridView {
+	return NewNSGridView()
+}
+
 // Creates a newly allocated grid view object from the coder.
 //
 // coder: The coder object.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSGridView/init(coder:)
-func NewGridViewWithCoder(coder foundation.INSCoder) NSGridView {
+func NewNSGridViewWithCoder(coder foundation.INSCoder) NSGridView {
 	instance := getNSGridViewClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSGridViewFromID(rv)
+}
+
+// Deprecated: Use [NewNSGridViewWithCoder] instead.
+//
+//go:fix inline
+func NewGridViewWithCoder(coder foundation.INSCoder) NSGridView {
+	return NewNSGridViewWithCoder(coder)
 }
 
 // Creates a newly allocated grid view object with the specified frame
@@ -260,10 +274,17 @@ func NewGridViewWithCoder(coder foundation.INSCoder) NSGridView {
 // frame is relative to the superview in which you plan to add it.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSGridView/init(frame:)
-func NewGridViewWithFrame(frameRect corefoundation.CGRect) NSGridView {
+func NewNSGridViewWithFrame(frameRect corefoundation.CGRect) NSGridView {
 	instance := getNSGridViewClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithFrame:"), frameRect)
 	return NSGridViewFromID(rv)
+}
+
+// Deprecated: Use [NewNSGridViewWithFrame] instead.
+//
+//go:fix inline
+func NewGridViewWithFrame(frameRect corefoundation.CGRect) NSGridView {
+	return NewNSGridViewWithFrame(frameRect)
 }
 
 // Creates a newly allocated grid view object with the specified number of
@@ -274,9 +295,16 @@ func NewGridViewWithFrame(frameRect corefoundation.CGRect) NSGridView {
 // rowCount: The number of rows for this grid view.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSGridView/init(numberOfColumns:rows:)
-func NewGridViewWithNumberOfColumnsRows(columnCount int, rowCount int) NSGridView {
+func NewNSGridViewWithNumberOfColumnsRows(columnCount int, rowCount int) NSGridView {
 	rv := objc.Send[objc.ID](objc.ID(getNSGridViewClass().class), objc.Sel("gridViewWithNumberOfColumns:rows:"), columnCount, rowCount)
 	return NSGridViewFromID(rv)
+}
+
+// Deprecated: Use [NewNSGridViewWithNumberOfColumnsRows] instead.
+//
+//go:fix inline
+func NewGridViewWithNumberOfColumnsRows(columnCount int, rowCount int) NSGridView {
+	return NewNSGridViewWithNumberOfColumnsRows(columnCount, rowCount)
 }
 
 // Creates a newly allocated grid view object with the specified array of
@@ -291,9 +319,16 @@ func NewGridViewWithNumberOfColumnsRows(columnCount int, rowCount int) NSGridVie
 // for that row.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSGridView/init(views:)
-func NewGridViewWithViews(rows []foundation.NSArray) NSGridView {
+func NewNSGridViewWithViews(rows []foundation.NSArray) NSGridView {
 	rv := objc.Send[objc.ID](objc.ID(getNSGridViewClass().class), objc.Sel("gridViewWithViews:"), objectivec.IObjectSliceToNSArray(rows))
 	return NSGridViewFromID(rv)
+}
+
+// Deprecated: Use [NewNSGridViewWithViews] instead.
+//
+//go:fix inline
+func NewGridViewWithViews(rows []foundation.NSArray) NSGridView {
+	return NewNSGridViewWithViews(rows)
 }
 
 // Returns the index of the specified grid column.

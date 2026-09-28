@@ -210,8 +210,8 @@ type INSColorWell interface {
 	// Topic: Customizing the color selection behavior
 
 	// The action to perform when someone clicks in the color area of the color well.
-	PulldownAction() objectivec.SEL
-	SetPulldownAction(value objectivec.SEL)
+	PulldownAction() objc.SEL
+	SetPulldownAction(value objc.SEL)
 	// The target object that defines the action you want to perform when someone interacts with the color well.
 	PulldownTarget() objectivec.IObject
 	SetPulldownTarget(value objectivec.IObject)
@@ -236,13 +236,27 @@ func NewNSColorWell() NSColorWell {
 	return rv
 }
 
+// Deprecated: Use [NewNSColorWell] instead.
+//
+//go:fix inline
+func NewColorWell() NSColorWell {
+	return NewNSColorWell()
+}
+
 // Initializes a control with data in an unarchiver.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSControl/init(coder:)
-func NewColorWellWithCoder(coder foundation.INSCoder) NSColorWell {
+func NewNSColorWellWithCoder(coder foundation.INSCoder) NSColorWell {
 	instance := getNSColorWellClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSColorWellFromID(rv)
+}
+
+// Deprecated: Use [NewNSColorWellWithCoder] instead.
+//
+//go:fix inline
+func NewColorWellWithCoder(coder foundation.INSCoder) NSColorWell {
+	return NewNSColorWellWithCoder(coder)
 }
 
 // Initializes a control with the specified frame rectangle.
@@ -265,10 +279,17 @@ func NewColorWellWithCoder(coder foundation.INSCoder) NSColorWell {
 // initializer for [NSControl].
 //
 // See: https://developer.apple.com/documentation/AppKit/NSControl/init(frame:)
-func NewColorWellWithFrame(frameRect corefoundation.CGRect) NSColorWell {
+func NewNSColorWellWithFrame(frameRect corefoundation.CGRect) NSColorWell {
 	instance := getNSColorWellClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithFrame:"), frameRect)
 	return NSColorWellFromID(rv)
+}
+
+// Deprecated: Use [NewNSColorWellWithFrame] instead.
+//
+//go:fix inline
+func NewColorWellWithFrame(frameRect corefoundation.CGRect) NSColorWell {
+	return NewNSColorWellWithFrame(frameRect)
 }
 
 // Creates a color well that adopts the specified appearance style.
@@ -283,9 +304,16 @@ func NewColorWellWithFrame(frameRect corefoundation.CGRect) NSColorWell {
 // See: https://developer.apple.com/documentation/AppKit/NSColorWell/init(style:)
 //
 // [NSColorWell.Style]: https://developer.apple.com/documentation/AppKit/NSColorWell/Style
-func NewColorWellWithStyle(style NSColorWellStyle) NSColorWell {
+func NewNSColorWellWithStyle(style NSColorWellStyle) NSColorWell {
 	rv := objc.Send[objc.ID](objc.ID(getNSColorWellClass().class), objc.Sel("colorWellWithStyle:"), style)
 	return NSColorWellFromID(rv)
+}
+
+// Deprecated: Use [NewNSColorWellWithStyle] instead.
+//
+//go:fix inline
+func NewColorWellWithStyle(style NSColorWellStyle) NSColorWell {
+	return NewNSColorWellWithStyle(style)
 }
 
 // Changes the currently selected color to the color of the specified object.
@@ -477,11 +505,11 @@ func (c NSColorWell) IsActive() bool {
 // area execute your custom action method instead.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSColorWell/pulldownAction
-func (c NSColorWell) PulldownAction() objectivec.SEL {
+func (c NSColorWell) PulldownAction() objc.SEL {
 	rv := objc.Send[objc.SEL](c.ID, objc.Sel("pulldownAction"))
-	return objectivec.SEL(rv)
+	return rv
 }
-func (c NSColorWell) SetPulldownAction(value objectivec.SEL) {
+func (c NSColorWell) SetPulldownAction(value objc.SEL) {
 	objc.Send[struct{}](c.ID, objc.Sel("setPulldownAction:"), value)
 }
 

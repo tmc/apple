@@ -1218,9 +1218,12 @@ type NSApplicationDelegateConfig struct {
 
 // NewNSApplicationDelegate creates an Objective-C object implementing the [NSApplicationDelegate] protocol.
 //
-// Each call registers a unique Objective-C class containing only the methods
-// set in config. This means [NSObject.RespondsToSelector] works correctly
-// for optional delegate methods — only non-nil callbacks are registered.
+// The object implements only the methods set in config, so
+// [NSObject.RespondsToSelector] reports optional delegate methods
+// accurately. Objects with the same set of methods share one Objective-C
+// class, registered on first use, so creating many of them costs no
+// class or callback registration. The caller owns the returned object;
+// config is dropped when it deallocates.
 //
 // The returned [NSApplicationDelegateObject] satisfies the [NSApplicationDelegate] interface
 // and can be passed directly to SetDelegate and similar methods.
@@ -1229,776 +1232,832 @@ type NSApplicationDelegateConfig struct {
 //
 // [Apple Documentation]: https://developer.apple.com/documentation/appkit/nsapplicationdelegate
 func NewNSApplicationDelegate(config NSApplicationDelegateConfig) NSApplicationDelegateObject {
-	n := delegateClassCounter.Add(1)
-	className := fmt.Sprintf("GoNSApplicationDelegate_%d", n)
-
-	var methods []objc.MethodDef
-
-	if config.WillFinishLaunching != nil {
-		fn := config.WillFinishLaunching
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("applicationWillFinishLaunching:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, notificationID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("NSApplicationDelegate", "applicationWillFinishLaunching:")
-					}
-				}()
-				notification := foundation.NSNotificationFromID(notificationID)
-				fn(notification)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.DidFinishLaunching != nil {
-		fn := config.DidFinishLaunching
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("applicationDidFinishLaunching:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, notificationID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("NSApplicationDelegate", "applicationDidFinishLaunching:")
-					}
-				}()
-				notification := foundation.NSNotificationFromID(notificationID)
-				fn(notification)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.WillBecomeActive != nil {
-		fn := config.WillBecomeActive
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("applicationWillBecomeActive:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, notificationID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("NSApplicationDelegate", "applicationWillBecomeActive:")
-					}
-				}()
-				notification := foundation.NSNotificationFromID(notificationID)
-				fn(notification)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.DidBecomeActive != nil {
-		fn := config.DidBecomeActive
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("applicationDidBecomeActive:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, notificationID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("NSApplicationDelegate", "applicationDidBecomeActive:")
-					}
-				}()
-				notification := foundation.NSNotificationFromID(notificationID)
-				fn(notification)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.WillResignActive != nil {
-		fn := config.WillResignActive
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("applicationWillResignActive:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, notificationID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("NSApplicationDelegate", "applicationWillResignActive:")
-					}
-				}()
-				notification := foundation.NSNotificationFromID(notificationID)
-				fn(notification)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.DidResignActive != nil {
-		fn := config.DidResignActive
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("applicationDidResignActive:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, notificationID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("NSApplicationDelegate", "applicationDidResignActive:")
-					}
-				}()
-				notification := foundation.NSNotificationFromID(notificationID)
-				fn(notification)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.ShouldTerminate != nil {
-		fn := config.ShouldTerminate
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("applicationShouldTerminate:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, senderID objc.ID) NSApplicationTerminateReply {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("NSApplicationDelegate", "applicationShouldTerminate:")
-					}
-				}()
-				sender := NSApplicationFromID(senderID)
-				_delegateResult := fn(sender)
-				_delegateDone = true
-				return _delegateResult
-			},
-		})
-	}
-
-	if config.ShouldTerminateAfterLastWindowClosed != nil {
-		fn := config.ShouldTerminateAfterLastWindowClosed
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("applicationShouldTerminateAfterLastWindowClosed:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, senderID objc.ID) bool {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("NSApplicationDelegate", "applicationShouldTerminateAfterLastWindowClosed:")
-					}
-				}()
-				sender := NSApplicationFromID(senderID)
-				_delegateResult := fn(sender)
-				_delegateDone = true
-				return _delegateResult
-			},
-		})
-	}
-
-	if config.WillTerminate != nil {
-		fn := config.WillTerminate
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("applicationWillTerminate:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, notificationID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("NSApplicationDelegate", "applicationWillTerminate:")
-					}
-				}()
-				notification := foundation.NSNotificationFromID(notificationID)
-				fn(notification)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.WillHide != nil {
-		fn := config.WillHide
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("applicationWillHide:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, notificationID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("NSApplicationDelegate", "applicationWillHide:")
-					}
-				}()
-				notification := foundation.NSNotificationFromID(notificationID)
-				fn(notification)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.DidHide != nil {
-		fn := config.DidHide
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("applicationDidHide:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, notificationID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("NSApplicationDelegate", "applicationDidHide:")
-					}
-				}()
-				notification := foundation.NSNotificationFromID(notificationID)
-				fn(notification)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.WillUnhide != nil {
-		fn := config.WillUnhide
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("applicationWillUnhide:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, notificationID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("NSApplicationDelegate", "applicationWillUnhide:")
-					}
-				}()
-				notification := foundation.NSNotificationFromID(notificationID)
-				fn(notification)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.DidUnhide != nil {
-		fn := config.DidUnhide
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("applicationDidUnhide:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, notificationID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("NSApplicationDelegate", "applicationDidUnhide:")
-					}
-				}()
-				notification := foundation.NSNotificationFromID(notificationID)
-				fn(notification)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.WillUpdate != nil {
-		fn := config.WillUpdate
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("applicationWillUpdate:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, notificationID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("NSApplicationDelegate", "applicationWillUpdate:")
-					}
-				}()
-				notification := foundation.NSNotificationFromID(notificationID)
-				fn(notification)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.DidUpdate != nil {
-		fn := config.DidUpdate
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("applicationDidUpdate:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, notificationID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("NSApplicationDelegate", "applicationDidUpdate:")
-					}
-				}()
-				notification := foundation.NSNotificationFromID(notificationID)
-				fn(notification)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.ShouldHandleReopenHasVisibleWindows != nil {
-		fn := config.ShouldHandleReopenHasVisibleWindows
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("applicationShouldHandleReopen:hasVisibleWindows:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, senderID objc.ID, hasVisibleWindows bool) bool {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("NSApplicationDelegate", "applicationShouldHandleReopen:hasVisibleWindows:")
-					}
-				}()
-				sender := NSApplicationFromID(senderID)
-				_delegateResult := fn(sender, hasVisibleWindows)
-				_delegateDone = true
-				return _delegateResult
-			},
-		})
-	}
-
-	if config.DockMenu != nil {
-		fn := config.DockMenu
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("applicationDockMenu:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, senderID objc.ID) objc.ID {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("NSApplicationDelegate", "applicationDockMenu:")
-					}
-				}()
-				sender := NSApplicationFromID(senderID)
-				_delegateResult := fn(sender).GetID()
-				_delegateDone = true
-				return _delegateResult
-			},
-		})
-	}
-
-	if config.ShouldAutomaticallyLocalizeKeyEquivalents != nil {
-		fn := config.ShouldAutomaticallyLocalizeKeyEquivalents
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("applicationShouldAutomaticallyLocalizeKeyEquivalents:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, applicationID objc.ID) bool {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("NSApplicationDelegate", "applicationShouldAutomaticallyLocalizeKeyEquivalents:")
-					}
-				}()
-				application := NSApplicationFromID(applicationID)
-				_delegateResult := fn(application)
-				_delegateDone = true
-				return _delegateResult
-			},
-		})
-	}
-
-	if config.WillPresentError != nil {
-		fn := config.WillPresentError
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("application:willPresentError:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, applicationID objc.ID, error_ID objc.ID) objc.ID {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("NSApplicationDelegate", "application:willPresentError:")
-					}
-				}()
-				application := NSApplicationFromID(applicationID)
-				error_ := foundation.NSErrorFromID(error_ID)
-				_delegateResult := fn(application, error_).GetID()
-				_delegateDone = true
-				return _delegateResult
-			},
-		})
-	}
-
-	if config.DidChangeScreenParameters != nil {
-		fn := config.DidChangeScreenParameters
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("applicationDidChangeScreenParameters:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, notificationID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("NSApplicationDelegate", "applicationDidChangeScreenParameters:")
-					}
-				}()
-				notification := foundation.NSNotificationFromID(notificationID)
-				fn(notification)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.DidUpdateUserActivity != nil {
-		fn := config.DidUpdateUserActivity
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("application:didUpdateUserActivity:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, applicationID objc.ID, userActivityID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("NSApplicationDelegate", "application:didUpdateUserActivity:")
-					}
-				}()
-				application := NSApplicationFromID(applicationID)
-				userActivity := foundation.NSUserActivityFromID(userActivityID)
-				fn(application, userActivity)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.DidRegisterForRemoteNotificationsWithDeviceToken != nil {
-		fn := config.DidRegisterForRemoteNotificationsWithDeviceToken
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("application:didRegisterForRemoteNotificationsWithDeviceToken:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, applicationID objc.ID, deviceTokenID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("NSApplicationDelegate", "application:didRegisterForRemoteNotificationsWithDeviceToken:")
-					}
-				}()
-				application := NSApplicationFromID(applicationID)
-				deviceToken := foundation.NSDataFromID(deviceTokenID)
-				fn(application, deviceToken)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.DidFailToRegisterForRemoteNotificationsWithError != nil {
-		fn := config.DidFailToRegisterForRemoteNotificationsWithError
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("application:didFailToRegisterForRemoteNotificationsWithError:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, applicationID objc.ID, error_ID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("NSApplicationDelegate", "application:didFailToRegisterForRemoteNotificationsWithError:")
-					}
-				}()
-				application := NSApplicationFromID(applicationID)
-				error_ := foundation.NSErrorFromID(error_ID)
-				fn(application, error_)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.DidReceiveRemoteNotification != nil {
-		fn := config.DidReceiveRemoteNotification
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("application:didReceiveRemoteNotification:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, applicationID objc.ID, userInfoID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("NSApplicationDelegate", "application:didReceiveRemoteNotification:")
-					}
-				}()
-				application := NSApplicationFromID(applicationID)
-				userInfo := foundation.NSDictionaryFromID(userInfoID)
-				fn(application, userInfo)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.ShouldOpenUntitledFile != nil {
-		fn := config.ShouldOpenUntitledFile
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("applicationShouldOpenUntitledFile:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, senderID objc.ID) bool {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("NSApplicationDelegate", "applicationShouldOpenUntitledFile:")
-					}
-				}()
-				sender := NSApplicationFromID(senderID)
-				_delegateResult := fn(sender)
-				_delegateDone = true
-				return _delegateResult
-			},
-		})
-	}
-
-	if config.OpenUntitledFile != nil {
-		fn := config.OpenUntitledFile
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("applicationOpenUntitledFile:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, senderID objc.ID) bool {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("NSApplicationDelegate", "applicationOpenUntitledFile:")
-					}
-				}()
-				sender := NSApplicationFromID(senderID)
-				_delegateResult := fn(sender)
-				_delegateDone = true
-				return _delegateResult
-			},
-		})
-	}
-
-	if config.SupportsSecureRestorableState != nil {
-		fn := config.SupportsSecureRestorableState
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("applicationSupportsSecureRestorableState:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, appID objc.ID) bool {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("NSApplicationDelegate", "applicationSupportsSecureRestorableState:")
-					}
-				}()
-				app := NSApplicationFromID(appID)
-				_delegateResult := fn(app)
-				_delegateDone = true
-				return _delegateResult
-			},
-		})
-	}
-
-	if config.ProtectedDataDidBecomeAvailable != nil {
-		fn := config.ProtectedDataDidBecomeAvailable
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("applicationProtectedDataDidBecomeAvailable:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, notificationID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("NSApplicationDelegate", "applicationProtectedDataDidBecomeAvailable:")
-					}
-				}()
-				notification := foundation.NSNotificationFromID(notificationID)
-				fn(notification)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.ProtectedDataWillBecomeUnavailable != nil {
-		fn := config.ProtectedDataWillBecomeUnavailable
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("applicationProtectedDataWillBecomeUnavailable:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, notificationID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("NSApplicationDelegate", "applicationProtectedDataWillBecomeUnavailable:")
-					}
-				}()
-				notification := foundation.NSNotificationFromID(notificationID)
-				fn(notification)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.WillEncodeRestorableState != nil {
-		fn := config.WillEncodeRestorableState
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("application:willEncodeRestorableState:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, appID objc.ID, coderID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("NSApplicationDelegate", "application:willEncodeRestorableState:")
-					}
-				}()
-				app := NSApplicationFromID(appID)
-				coder := foundation.NSCoderFromID(coderID)
-				fn(app, coder)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.DidDecodeRestorableState != nil {
-		fn := config.DidDecodeRestorableState
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("application:didDecodeRestorableState:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, appID objc.ID, coderID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("NSApplicationDelegate", "application:didDecodeRestorableState:")
-					}
-				}()
-				app := NSApplicationFromID(appID)
-				coder := foundation.NSCoderFromID(coderID)
-				fn(app, coder)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.DidChangeOcclusionState != nil {
-		fn := config.DidChangeOcclusionState
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("applicationDidChangeOcclusionState:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, notificationID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("NSApplicationDelegate", "applicationDidChangeOcclusionState:")
-					}
-				}()
-				notification := foundation.NSNotificationFromID(notificationID)
-				fn(notification)
-				_delegateDone = true
-			},
-		})
-	}
-
-	nsObjectClass := objc.GetClass("NSObject")
-	proto := objc.GetProtocol("NSApplicationDelegate")
-
-	var protocols []*objc.Protocol
-	if proto != nil {
-		protocols = append(protocols, proto)
-	}
-
-	cls, err := objc.RegisterClass(className, nsObjectClass, protocols, nil, methods)
+	instance, err := delegateClassNSApplicationDelegate.New(&config, []bool{
+		config.WillFinishLaunching != nil,
+		config.DidFinishLaunching != nil,
+		config.WillBecomeActive != nil,
+		config.DidBecomeActive != nil,
+		config.WillResignActive != nil,
+		config.DidResignActive != nil,
+		config.ShouldTerminate != nil,
+		config.ShouldTerminateAfterLastWindowClosed != nil,
+		config.WillTerminate != nil,
+		config.WillHide != nil,
+		config.DidHide != nil,
+		config.WillUnhide != nil,
+		config.DidUnhide != nil,
+		config.WillUpdate != nil,
+		config.DidUpdate != nil,
+		config.ShouldHandleReopenHasVisibleWindows != nil,
+		config.DockMenu != nil,
+		config.ShouldAutomaticallyLocalizeKeyEquivalents != nil,
+		config.WillPresentError != nil,
+		config.DidChangeScreenParameters != nil,
+		config.DidUpdateUserActivity != nil,
+		config.DidRegisterForRemoteNotificationsWithDeviceToken != nil,
+		config.DidFailToRegisterForRemoteNotificationsWithError != nil,
+		config.DidReceiveRemoteNotification != nil,
+		config.ShouldOpenUntitledFile != nil,
+		config.OpenUntitledFile != nil,
+		config.SupportsSecureRestorableState != nil,
+		config.ProtectedDataDidBecomeAvailable != nil,
+		config.ProtectedDataWillBecomeUnavailable != nil,
+		config.WillEncodeRestorableState != nil,
+		config.DidDecodeRestorableState != nil,
+		config.DidChangeOcclusionState != nil,
+	})
 	if err != nil {
-		panic(fmt.Sprintf("NewNSApplicationDelegate: RegisterClass %s: %v", className, err))
+		panic(fmt.Sprintf("NewNSApplicationDelegate: %v", err))
 	}
-
-	instance := objc.ID(cls).Send(objc.RegisterName("alloc")).Send(objc.RegisterName("init"))
 	return NSApplicationDelegateObjectFromID(instance)
 }
+
+// delegateClassNSApplicationDelegate holds the Objective-C classes behind
+// [NewNSApplicationDelegate]. Its methods are shared by every object and find the
+// object's [NSApplicationDelegateConfig] with [objc.DelegateConfig].
+var delegateClassNSApplicationDelegate = objc.NewDelegateClass("NSApplicationDelegate",
+	objc.DelegateMethod{
+		Selector: "applicationWillFinishLaunching:",
+		Fn: func(self objc.ID, _cmd objc.SEL, notificationID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*NSApplicationDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.WillFinishLaunching == nil {
+				return
+			}
+			fn := _delegateConfig.WillFinishLaunching
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("NSApplicationDelegate", "applicationWillFinishLaunching:")
+				}
+			}()
+			notification := foundation.NSNotificationFromID(notificationID)
+			fn(notification)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "applicationDidFinishLaunching:",
+		Fn: func(self objc.ID, _cmd objc.SEL, notificationID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*NSApplicationDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.DidFinishLaunching == nil {
+				return
+			}
+			fn := _delegateConfig.DidFinishLaunching
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("NSApplicationDelegate", "applicationDidFinishLaunching:")
+				}
+			}()
+			notification := foundation.NSNotificationFromID(notificationID)
+			fn(notification)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "applicationWillBecomeActive:",
+		Fn: func(self objc.ID, _cmd objc.SEL, notificationID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*NSApplicationDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.WillBecomeActive == nil {
+				return
+			}
+			fn := _delegateConfig.WillBecomeActive
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("NSApplicationDelegate", "applicationWillBecomeActive:")
+				}
+			}()
+			notification := foundation.NSNotificationFromID(notificationID)
+			fn(notification)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "applicationDidBecomeActive:",
+		Fn: func(self objc.ID, _cmd objc.SEL, notificationID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*NSApplicationDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.DidBecomeActive == nil {
+				return
+			}
+			fn := _delegateConfig.DidBecomeActive
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("NSApplicationDelegate", "applicationDidBecomeActive:")
+				}
+			}()
+			notification := foundation.NSNotificationFromID(notificationID)
+			fn(notification)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "applicationWillResignActive:",
+		Fn: func(self objc.ID, _cmd objc.SEL, notificationID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*NSApplicationDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.WillResignActive == nil {
+				return
+			}
+			fn := _delegateConfig.WillResignActive
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("NSApplicationDelegate", "applicationWillResignActive:")
+				}
+			}()
+			notification := foundation.NSNotificationFromID(notificationID)
+			fn(notification)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "applicationDidResignActive:",
+		Fn: func(self objc.ID, _cmd objc.SEL, notificationID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*NSApplicationDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.DidResignActive == nil {
+				return
+			}
+			fn := _delegateConfig.DidResignActive
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("NSApplicationDelegate", "applicationDidResignActive:")
+				}
+			}()
+			notification := foundation.NSNotificationFromID(notificationID)
+			fn(notification)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "applicationShouldTerminate:",
+		Fn: func(self objc.ID, _cmd objc.SEL, senderID objc.ID) (_delegateResult NSApplicationTerminateReply) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*NSApplicationDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.ShouldTerminate == nil {
+				return
+			}
+			fn := _delegateConfig.ShouldTerminate
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("NSApplicationDelegate", "applicationShouldTerminate:")
+				}
+			}()
+			sender := NSApplicationFromID(senderID)
+			_delegateResult = fn(sender)
+			_delegateDone = true
+			return _delegateResult
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "applicationShouldTerminateAfterLastWindowClosed:",
+		Fn: func(self objc.ID, _cmd objc.SEL, senderID objc.ID) (_delegateResult bool) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*NSApplicationDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.ShouldTerminateAfterLastWindowClosed == nil {
+				return
+			}
+			fn := _delegateConfig.ShouldTerminateAfterLastWindowClosed
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("NSApplicationDelegate", "applicationShouldTerminateAfterLastWindowClosed:")
+				}
+			}()
+			sender := NSApplicationFromID(senderID)
+			_delegateResult = fn(sender)
+			_delegateDone = true
+			return _delegateResult
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "applicationWillTerminate:",
+		Fn: func(self objc.ID, _cmd objc.SEL, notificationID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*NSApplicationDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.WillTerminate == nil {
+				return
+			}
+			fn := _delegateConfig.WillTerminate
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("NSApplicationDelegate", "applicationWillTerminate:")
+				}
+			}()
+			notification := foundation.NSNotificationFromID(notificationID)
+			fn(notification)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "applicationWillHide:",
+		Fn: func(self objc.ID, _cmd objc.SEL, notificationID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*NSApplicationDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.WillHide == nil {
+				return
+			}
+			fn := _delegateConfig.WillHide
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("NSApplicationDelegate", "applicationWillHide:")
+				}
+			}()
+			notification := foundation.NSNotificationFromID(notificationID)
+			fn(notification)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "applicationDidHide:",
+		Fn: func(self objc.ID, _cmd objc.SEL, notificationID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*NSApplicationDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.DidHide == nil {
+				return
+			}
+			fn := _delegateConfig.DidHide
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("NSApplicationDelegate", "applicationDidHide:")
+				}
+			}()
+			notification := foundation.NSNotificationFromID(notificationID)
+			fn(notification)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "applicationWillUnhide:",
+		Fn: func(self objc.ID, _cmd objc.SEL, notificationID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*NSApplicationDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.WillUnhide == nil {
+				return
+			}
+			fn := _delegateConfig.WillUnhide
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("NSApplicationDelegate", "applicationWillUnhide:")
+				}
+			}()
+			notification := foundation.NSNotificationFromID(notificationID)
+			fn(notification)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "applicationDidUnhide:",
+		Fn: func(self objc.ID, _cmd objc.SEL, notificationID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*NSApplicationDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.DidUnhide == nil {
+				return
+			}
+			fn := _delegateConfig.DidUnhide
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("NSApplicationDelegate", "applicationDidUnhide:")
+				}
+			}()
+			notification := foundation.NSNotificationFromID(notificationID)
+			fn(notification)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "applicationWillUpdate:",
+		Fn: func(self objc.ID, _cmd objc.SEL, notificationID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*NSApplicationDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.WillUpdate == nil {
+				return
+			}
+			fn := _delegateConfig.WillUpdate
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("NSApplicationDelegate", "applicationWillUpdate:")
+				}
+			}()
+			notification := foundation.NSNotificationFromID(notificationID)
+			fn(notification)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "applicationDidUpdate:",
+		Fn: func(self objc.ID, _cmd objc.SEL, notificationID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*NSApplicationDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.DidUpdate == nil {
+				return
+			}
+			fn := _delegateConfig.DidUpdate
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("NSApplicationDelegate", "applicationDidUpdate:")
+				}
+			}()
+			notification := foundation.NSNotificationFromID(notificationID)
+			fn(notification)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "applicationShouldHandleReopen:hasVisibleWindows:",
+		Fn: func(self objc.ID, _cmd objc.SEL, senderID objc.ID, hasVisibleWindows bool) (_delegateResult bool) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*NSApplicationDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.ShouldHandleReopenHasVisibleWindows == nil {
+				return
+			}
+			fn := _delegateConfig.ShouldHandleReopenHasVisibleWindows
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("NSApplicationDelegate", "applicationShouldHandleReopen:hasVisibleWindows:")
+				}
+			}()
+			sender := NSApplicationFromID(senderID)
+			_delegateResult = fn(sender, hasVisibleWindows)
+			_delegateDone = true
+			return _delegateResult
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "applicationDockMenu:",
+		Fn: func(self objc.ID, _cmd objc.SEL, senderID objc.ID) (_delegateResult objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*NSApplicationDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.DockMenu == nil {
+				return
+			}
+			fn := _delegateConfig.DockMenu
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("NSApplicationDelegate", "applicationDockMenu:")
+				}
+			}()
+			sender := NSApplicationFromID(senderID)
+			_delegateResult = fn(sender).GetID()
+			_delegateDone = true
+			return _delegateResult
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "applicationShouldAutomaticallyLocalizeKeyEquivalents:",
+		Fn: func(self objc.ID, _cmd objc.SEL, applicationID objc.ID) (_delegateResult bool) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*NSApplicationDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.ShouldAutomaticallyLocalizeKeyEquivalents == nil {
+				return
+			}
+			fn := _delegateConfig.ShouldAutomaticallyLocalizeKeyEquivalents
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("NSApplicationDelegate", "applicationShouldAutomaticallyLocalizeKeyEquivalents:")
+				}
+			}()
+			application := NSApplicationFromID(applicationID)
+			_delegateResult = fn(application)
+			_delegateDone = true
+			return _delegateResult
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "application:willPresentError:",
+		Fn: func(self objc.ID, _cmd objc.SEL, applicationID objc.ID, error_ID objc.ID) (_delegateResult objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*NSApplicationDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.WillPresentError == nil {
+				return
+			}
+			fn := _delegateConfig.WillPresentError
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("NSApplicationDelegate", "application:willPresentError:")
+				}
+			}()
+			application := NSApplicationFromID(applicationID)
+			error_ := foundation.NSErrorFromID(error_ID)
+			_delegateResult = fn(application, error_).GetID()
+			_delegateDone = true
+			return _delegateResult
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "applicationDidChangeScreenParameters:",
+		Fn: func(self objc.ID, _cmd objc.SEL, notificationID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*NSApplicationDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.DidChangeScreenParameters == nil {
+				return
+			}
+			fn := _delegateConfig.DidChangeScreenParameters
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("NSApplicationDelegate", "applicationDidChangeScreenParameters:")
+				}
+			}()
+			notification := foundation.NSNotificationFromID(notificationID)
+			fn(notification)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "application:didUpdateUserActivity:",
+		Fn: func(self objc.ID, _cmd objc.SEL, applicationID objc.ID, userActivityID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*NSApplicationDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.DidUpdateUserActivity == nil {
+				return
+			}
+			fn := _delegateConfig.DidUpdateUserActivity
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("NSApplicationDelegate", "application:didUpdateUserActivity:")
+				}
+			}()
+			application := NSApplicationFromID(applicationID)
+			userActivity := foundation.NSUserActivityFromID(userActivityID)
+			fn(application, userActivity)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "application:didRegisterForRemoteNotificationsWithDeviceToken:",
+		Fn: func(self objc.ID, _cmd objc.SEL, applicationID objc.ID, deviceTokenID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*NSApplicationDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.DidRegisterForRemoteNotificationsWithDeviceToken == nil {
+				return
+			}
+			fn := _delegateConfig.DidRegisterForRemoteNotificationsWithDeviceToken
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("NSApplicationDelegate", "application:didRegisterForRemoteNotificationsWithDeviceToken:")
+				}
+			}()
+			application := NSApplicationFromID(applicationID)
+			deviceToken := foundation.NSDataFromID(deviceTokenID)
+			fn(application, deviceToken)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "application:didFailToRegisterForRemoteNotificationsWithError:",
+		Fn: func(self objc.ID, _cmd objc.SEL, applicationID objc.ID, error_ID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*NSApplicationDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.DidFailToRegisterForRemoteNotificationsWithError == nil {
+				return
+			}
+			fn := _delegateConfig.DidFailToRegisterForRemoteNotificationsWithError
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("NSApplicationDelegate", "application:didFailToRegisterForRemoteNotificationsWithError:")
+				}
+			}()
+			application := NSApplicationFromID(applicationID)
+			error_ := foundation.NSErrorFromID(error_ID)
+			fn(application, error_)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "application:didReceiveRemoteNotification:",
+		Fn: func(self objc.ID, _cmd objc.SEL, applicationID objc.ID, userInfoID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*NSApplicationDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.DidReceiveRemoteNotification == nil {
+				return
+			}
+			fn := _delegateConfig.DidReceiveRemoteNotification
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("NSApplicationDelegate", "application:didReceiveRemoteNotification:")
+				}
+			}()
+			application := NSApplicationFromID(applicationID)
+			userInfo := foundation.NSDictionaryFromID(userInfoID)
+			fn(application, userInfo)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "applicationShouldOpenUntitledFile:",
+		Fn: func(self objc.ID, _cmd objc.SEL, senderID objc.ID) (_delegateResult bool) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*NSApplicationDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.ShouldOpenUntitledFile == nil {
+				return
+			}
+			fn := _delegateConfig.ShouldOpenUntitledFile
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("NSApplicationDelegate", "applicationShouldOpenUntitledFile:")
+				}
+			}()
+			sender := NSApplicationFromID(senderID)
+			_delegateResult = fn(sender)
+			_delegateDone = true
+			return _delegateResult
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "applicationOpenUntitledFile:",
+		Fn: func(self objc.ID, _cmd objc.SEL, senderID objc.ID) (_delegateResult bool) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*NSApplicationDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.OpenUntitledFile == nil {
+				return
+			}
+			fn := _delegateConfig.OpenUntitledFile
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("NSApplicationDelegate", "applicationOpenUntitledFile:")
+				}
+			}()
+			sender := NSApplicationFromID(senderID)
+			_delegateResult = fn(sender)
+			_delegateDone = true
+			return _delegateResult
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "applicationSupportsSecureRestorableState:",
+		Fn: func(self objc.ID, _cmd objc.SEL, appID objc.ID) (_delegateResult bool) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*NSApplicationDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.SupportsSecureRestorableState == nil {
+				return
+			}
+			fn := _delegateConfig.SupportsSecureRestorableState
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("NSApplicationDelegate", "applicationSupportsSecureRestorableState:")
+				}
+			}()
+			app := NSApplicationFromID(appID)
+			_delegateResult = fn(app)
+			_delegateDone = true
+			return _delegateResult
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "applicationProtectedDataDidBecomeAvailable:",
+		Fn: func(self objc.ID, _cmd objc.SEL, notificationID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*NSApplicationDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.ProtectedDataDidBecomeAvailable == nil {
+				return
+			}
+			fn := _delegateConfig.ProtectedDataDidBecomeAvailable
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("NSApplicationDelegate", "applicationProtectedDataDidBecomeAvailable:")
+				}
+			}()
+			notification := foundation.NSNotificationFromID(notificationID)
+			fn(notification)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "applicationProtectedDataWillBecomeUnavailable:",
+		Fn: func(self objc.ID, _cmd objc.SEL, notificationID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*NSApplicationDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.ProtectedDataWillBecomeUnavailable == nil {
+				return
+			}
+			fn := _delegateConfig.ProtectedDataWillBecomeUnavailable
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("NSApplicationDelegate", "applicationProtectedDataWillBecomeUnavailable:")
+				}
+			}()
+			notification := foundation.NSNotificationFromID(notificationID)
+			fn(notification)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "application:willEncodeRestorableState:",
+		Fn: func(self objc.ID, _cmd objc.SEL, appID objc.ID, coderID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*NSApplicationDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.WillEncodeRestorableState == nil {
+				return
+			}
+			fn := _delegateConfig.WillEncodeRestorableState
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("NSApplicationDelegate", "application:willEncodeRestorableState:")
+				}
+			}()
+			app := NSApplicationFromID(appID)
+			coder := foundation.NSCoderFromID(coderID)
+			fn(app, coder)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "application:didDecodeRestorableState:",
+		Fn: func(self objc.ID, _cmd objc.SEL, appID objc.ID, coderID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*NSApplicationDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.DidDecodeRestorableState == nil {
+				return
+			}
+			fn := _delegateConfig.DidDecodeRestorableState
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("NSApplicationDelegate", "application:didDecodeRestorableState:")
+				}
+			}()
+			app := NSApplicationFromID(appID)
+			coder := foundation.NSCoderFromID(coderID)
+			fn(app, coder)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "applicationDidChangeOcclusionState:",
+		Fn: func(self objc.ID, _cmd objc.SEL, notificationID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*NSApplicationDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.DidChangeOcclusionState == nil {
+				return
+			}
+			fn := _delegateConfig.DidChangeOcclusionState
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("NSApplicationDelegate", "applicationDidChangeOcclusionState:")
+				}
+			}()
+			notification := foundation.NSNotificationFromID(notificationID)
+			fn(notification)
+			_delegateDone = true
+		},
+	},
+)

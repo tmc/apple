@@ -142,6 +142,13 @@ type NSBitmapImageRepPropertyKey = string
 // See: https://developer.apple.com/documentation/AppKit/NSBrowser/ColumnsAutosaveName-swift.typealias
 type NSBrowserColumnsAutosaveName = string
 
+// NSCellStateValue is constants for specifying a cell’s state and are used mostly for buttons.
+//
+// Deprecated: Deprecated since macOS 10.14.
+//
+// See: https://developer.apple.com/documentation/AppKit/NSCell/StateValue
+type NSCellStateValue = int
+
 // NSCollectionLayoutGroupCustomItemProvider is a closure that creates and returns each of the custom group’s items.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSCollectionLayoutGroupCustomItemProvider
@@ -323,6 +330,13 @@ type NSImageHintKey = string
 // See: https://developer.apple.com/documentation/AppKit/NSImage/Name-swift.typealias
 type NSImageName = string
 
+// NSInterfaceStyle is these constants are used in [NSResponder]’s [interfaceStyle] method.
+//
+// Deprecated: Deprecated since macOS 10.8.
+//
+// See: https://developer.apple.com/documentation/AppKit/NSInterfaceStyle
+type NSInterfaceStyle = uint
+
 // NSLayoutPriority is layout priority used to indicate the relative importance of constraints, allowing Auto Layout to make appropriate tradeoffs when satisfying the constraints of the system as a whole.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSLayoutConstraint/Priority-swift.struct
@@ -340,6 +354,13 @@ type NSModalSession = uintptr
 
 // See: https://developer.apple.com/documentation/AppKit/NSNib/Name
 type NSNibName = string
+
+// NSOpenGLPixelFormatAttribute is pixel format attributes for OpenGL.
+//
+// Deprecated: Deprecated since macOS 10.14. OpenGL API deprecated; please use Metal and MetalKit. (Define GL_SILENCE_DEPRECATION to silence these warnings.)
+//
+// See: https://developer.apple.com/documentation/AppKit/NSOpenGLPixelFormatAttribute
+type NSOpenGLPixelFormatAttribute = uint32
 
 // See: https://developer.apple.com/documentation/AppKit/NSPageController/ObjectIdentifier
 type NSPageControllerObjectIdentifier = string
@@ -708,6 +729,20 @@ type NSWindowTabbingIdentifier = string
 //
 // See: https://developer.apple.com/documentation/AppKit/NSWorkspace/DesktopImageOptionKey
 type NSWorkspaceDesktopImageOptionKey = string
+
+// NSWorkspaceFileOperationName is constants that define types of file operations.
+//
+// Deprecated: Deprecated since macOS 10.11. Use [FileManager](<https://developer.apple.com/documentation/Foundation/FileManager>) methods instead.
+//
+// See: https://developer.apple.com/documentation/AppKit/NSWorkspace/FileOperationName
+type NSWorkspaceFileOperationName = string
+
+// NSWorkspaceLaunchConfigurationKey is the following keys can be used in the configuration dictionary of the [launchApplication(at:options:configuration:)] method. Each key is optional, and if omitted, default behavior is applied.
+//
+// Deprecated: Deprecated since macOS 11.0. Use [NSWorkspace.OpenConfiguration](<https://developer.apple.com/documentation/AppKit/NSWorkspace/OpenConfiguration>) instead.
+//
+// See: https://developer.apple.com/documentation/AppKit/NSWorkspace/LaunchConfigurationKey
+type NSWorkspaceLaunchConfigurationKey = string
 
 // WindowRef is an opaque Carbon window reference.
 type WindowRef = unsafe.Pointer

@@ -117,6 +117,13 @@ func NewAVAudioBuffer() AVAudioBuffer {
 	return rv
 }
 
+// Deprecated: Use [NewAVAudioBuffer] instead.
+//
+//go:fix inline
+func NewAudioBuffer() AVAudioBuffer {
+	return NewAVAudioBuffer()
+}
+
 // The format of the audio in the buffer.
 //
 // See: https://developer.apple.com/documentation/AVFAudio/AVAudioBuffer/format

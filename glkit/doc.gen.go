@@ -48,7 +48,6 @@ import (
 // shared cache as bundles.
 var frameworkPaths = []string{
 	"/System/Library/Frameworks/GLKit.framework/GLKit",
-	"/usr/lib/libGLKit.dylib",
 }
 
 // frameworkHandle is the handle to the loaded framework.

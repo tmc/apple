@@ -127,6 +127,13 @@ func NewAVAUPresetEvent() AVAUPresetEvent {
 	return rv
 }
 
+// Deprecated: Use [NewAVAUPresetEvent] instead.
+//
+//go:fix inline
+func NewAUPresetEvent() AVAUPresetEvent {
+	return NewAVAUPresetEvent()
+}
+
 // Creates an event with the scope, element, and dictionary for the preset.
 //
 // scope: The audio unit scope.
@@ -144,10 +151,17 @@ func NewAVAUPresetEvent() AVAUPresetEvent {
 // See: https://developer.apple.com/documentation/AVFAudio/AVAUPresetEvent/init(scope:element:dictionary:)
 //
 // [kAudioUnitScope_Global]: https://developer.apple.com/documentation/AudioToolbox/kAudioUnitScope_Global
-func NewAUPresetEventWithScopeElementDictionary(scope uint32, element uint32, presetDictionary foundation.INSDictionary) AVAUPresetEvent {
+func NewAVAUPresetEventWithScopeElementDictionary(scope uint32, element uint32, presetDictionary foundation.INSDictionary) AVAUPresetEvent {
 	instance := getAVAUPresetEventClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithScope:element:dictionary:"), scope, element, presetDictionary)
 	return AVAUPresetEventFromID(rv)
+}
+
+// Deprecated: Use [NewAVAUPresetEventWithScopeElementDictionary] instead.
+//
+//go:fix inline
+func NewAUPresetEventWithScopeElementDictionary(scope uint32, element uint32, presetDictionary foundation.INSDictionary) AVAUPresetEvent {
+	return NewAVAUPresetEventWithScopeElementDictionary(scope, element, presetDictionary)
 }
 
 // Creates an event with the scope, element, and dictionary for the preset.
