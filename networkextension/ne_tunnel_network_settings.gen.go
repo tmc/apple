@@ -128,15 +128,29 @@ func NewNETunnelNetworkSettings() NETunnelNetworkSettings {
 	return rv
 }
 
+// Deprecated: Use [NewNETunnelNetworkSettings] instead.
+//
+//go:fix inline
+func NewTunnelNetworkSettings() NETunnelNetworkSettings {
+	return NewNETunnelNetworkSettings()
+}
+
 // Initialize a [NETunnelNetworkSettings] object.
 //
 // address: The IP address of the tunnel server.
 //
 // See: https://developer.apple.com/documentation/NetworkExtension/NETunnelNetworkSettings/init(tunnelRemoteAddress:)
-func NewTunnelNetworkSettingsWithTunnelRemoteAddress(address string) NETunnelNetworkSettings {
+func NewNETunnelNetworkSettingsWithTunnelRemoteAddress(address string) NETunnelNetworkSettings {
 	instance := getNETunnelNetworkSettingsClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithTunnelRemoteAddress:"), objc.String(address))
 	return NETunnelNetworkSettingsFromID(rv)
+}
+
+// Deprecated: Use [NewNETunnelNetworkSettingsWithTunnelRemoteAddress] instead.
+//
+//go:fix inline
+func NewTunnelNetworkSettingsWithTunnelRemoteAddress(address string) NETunnelNetworkSettings {
+	return NewNETunnelNetworkSettingsWithTunnelRemoteAddress(address)
 }
 
 // Initialize a [NETunnelNetworkSettings] object.

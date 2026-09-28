@@ -326,6 +326,13 @@ func NewNETunnelProviderManager() NETunnelProviderManager {
 	return rv
 }
 
+// Deprecated: Use [NewNETunnelProviderManager] instead.
+//
+//go:fix inline
+func NewTunnelProviderManager() NETunnelProviderManager {
+	return NewNETunnelProviderManager()
+}
+
 // Returns a copy of the app rules currently set in the configuration.
 //
 // # Return Value

@@ -109,6 +109,13 @@ func NewNEFilterVerdict() NEFilterVerdict {
 	return rv
 }
 
+// Deprecated: Use [NewNEFilterVerdict] instead.
+//
+//go:fix inline
+func NewFilterVerdict() NEFilterVerdict {
+	return NewNEFilterVerdict()
+}
+
 func (f NEFilterVerdict) EncodeWithCoder(coder foundation.INSCoder) {
 	objc.Send[objc.ID](f.ID, objc.Sel("encodeWithCoder:"), coder)
 }

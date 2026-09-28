@@ -124,6 +124,13 @@ func NewNEFilterReport() NEFilterReport {
 	return rv
 }
 
+// Deprecated: Use [NewNEFilterReport] instead.
+//
+//go:fix inline
+func NewFilterReport() NEFilterReport {
+	return NewNEFilterReport()
+}
+
 func (f NEFilterReport) EncodeWithCoder(coder foundation.INSCoder) {
 	objc.Send[objc.ID](f.ID, objc.Sel("encodeWithCoder:"), coder)
 }

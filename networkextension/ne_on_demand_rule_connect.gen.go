@@ -88,3 +88,10 @@ func NewNEOnDemandRuleConnect() NEOnDemandRuleConnect {
 	rv := objc.Send[NEOnDemandRuleConnect](objc.ID(class.class), objc.Sel("new"))
 	return rv
 }
+
+// Deprecated: Use [NewNEOnDemandRuleConnect] instead.
+//
+//go:fix inline
+func NewOnDemandRuleConnect() NEOnDemandRuleConnect {
+	return NewNEOnDemandRuleConnect()
+}

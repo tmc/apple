@@ -147,6 +147,13 @@ func NewNEIPv6Settings() NEIPv6Settings {
 	return rv
 }
 
+// Deprecated: Use [NewNEIPv6Settings] instead.
+//
+//go:fix inline
+func NewIPv6Settings() NEIPv6Settings {
+	return NewNEIPv6Settings()
+}
+
 // Initializes the IPv6 settings object.
 //
 // addresses: An array of IPv6 address strings. These IPv6 addresses will be assigned to
@@ -162,10 +169,17 @@ func NewNEIPv6Settings() NEIPv6Settings {
 // The initialized [NEIPv6Settings] object.
 //
 // See: https://developer.apple.com/documentation/NetworkExtension/NEIPv6Settings/init(addresses:networkPrefixLengths:)
-func NewIPv6SettingsWithAddressesNetworkPrefixLengths(addresses []string, networkPrefixLengths []foundation.NSNumber) NEIPv6Settings {
+func NewNEIPv6SettingsWithAddressesNetworkPrefixLengths(addresses []string, networkPrefixLengths []foundation.NSNumber) NEIPv6Settings {
 	instance := getNEIPv6SettingsClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithAddresses:networkPrefixLengths:"), objectivec.StringSliceToNSArray(addresses), objectivec.IObjectSliceToNSArray(networkPrefixLengths))
 	return NEIPv6SettingsFromID(rv)
+}
+
+// Deprecated: Use [NewNEIPv6SettingsWithAddressesNetworkPrefixLengths] instead.
+//
+//go:fix inline
+func NewIPv6SettingsWithAddressesNetworkPrefixLengths(addresses []string, networkPrefixLengths []foundation.NSNumber) NEIPv6Settings {
+	return NewNEIPv6SettingsWithAddressesNetworkPrefixLengths(addresses, networkPrefixLengths)
 }
 
 // Initializes the IPv6 settings object.

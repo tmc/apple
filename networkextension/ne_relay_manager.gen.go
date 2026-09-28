@@ -212,6 +212,13 @@ func NewNERelayManager() NERelayManager {
 	return rv
 }
 
+// Deprecated: Use [NewNERelayManager] instead.
+//
+//go:fix inline
+func NewRelayManager() NERelayManager {
+	return NewNERelayManager()
+}
+
 // Load your relay configuration from the system networking preferences.
 //
 // completionHandler: A block that takes an [NSError] object. This block runs on your

@@ -153,6 +153,13 @@ func NewNEDNSSettingsManager() NEDNSSettingsManager {
 	return rv
 }
 
+// Deprecated: Use [NewNEDNSSettingsManager] instead.
+//
+//go:fix inline
+func NewDNSSettingsManager() NEDNSSettingsManager {
+	return NewNEDNSSettingsManager()
+}
+
 // Load your DNS settings configuration from the system networking
 // preferences.
 //

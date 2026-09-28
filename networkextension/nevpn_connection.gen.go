@@ -156,6 +156,13 @@ func NewNEVPNConnection() NEVPNConnection {
 	return rv
 }
 
+// Deprecated: Use [NewNEVPNConnection] instead.
+//
+//go:fix inline
+func NewVPNConnection() NEVPNConnection {
+	return NewNEVPNConnection()
+}
+
 // Start the process of connecting the VPN.
 //
 // # Discussion

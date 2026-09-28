@@ -172,6 +172,13 @@ func NewNEFilterProvider() NEFilterProvider {
 	return rv
 }
 
+// Deprecated: Use [NewNEFilterProvider] instead.
+//
+//go:fix inline
+func NewFilterProvider() NEFilterProvider {
+	return NewNEFilterProvider()
+}
+
 // Start the filter.
 //
 // completionHandler: A block that must be executed when the filter is running and is ready to

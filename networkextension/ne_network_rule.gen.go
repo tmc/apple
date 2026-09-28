@@ -140,11 +140,25 @@ func NewNENetworkRule() NENetworkRule {
 	return rv
 }
 
+// Deprecated: Use [NewNENetworkRule] instead.
+//
+//go:fix inline
+func NewNetworkRule() NENetworkRule {
+	return NewNENetworkRule()
+}
+
 // See: https://developer.apple.com/documentation/NetworkExtension/NENetworkRule/initWithDestinationHostEndpoint:protocol:
-func NewNetworkRuleWithDestinationHostEndpointProtocol(hostEndpoint network.NWEndpoint, protocol_ NENetworkRuleProtocol) NENetworkRule {
+func NewNENetworkRuleWithDestinationHostEndpointProtocol(hostEndpoint network.NWEndpoint, protocol_ NENetworkRuleProtocol) NENetworkRule {
 	instance := getNENetworkRuleClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDestinationHostEndpoint:protocol:"), hostEndpoint, protocol_)
 	return NENetworkRuleFromID(rv)
+}
+
+// Deprecated: Use [NewNENetworkRuleWithDestinationHostEndpointProtocol] instead.
+//
+//go:fix inline
+func NewNetworkRuleWithDestinationHostEndpointProtocol(hostEndpoint network.NWEndpoint, protocol_ NENetworkRuleProtocol) NENetworkRule {
+	return NewNENetworkRuleWithDestinationHostEndpointProtocol(hostEndpoint, protocol_)
 }
 
 // Creates a rule that matches network traffic destined for a host within a
@@ -193,17 +207,31 @@ func NewNetworkRuleWithDestinationHostEndpointProtocol(hostEndpoint network.NWEn
 // Here’s the same example in ObjectiveC.
 //
 // See: https://developer.apple.com/documentation/NetworkExtension/NENetworkRule/init(destinationHost:protocol:)
-func NewNetworkRuleWithDestinationHostProtocol(hostEndpoint INWHostEndpoint, protocol_ NENetworkRuleProtocol) NENetworkRule {
+func NewNENetworkRuleWithDestinationHostProtocol(hostEndpoint INWHostEndpoint, protocol_ NENetworkRuleProtocol) NENetworkRule {
 	instance := getNENetworkRuleClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDestinationHost:protocol:"), hostEndpoint, protocol_)
 	return NENetworkRuleFromID(rv)
 }
 
+// Deprecated: Use [NewNENetworkRuleWithDestinationHostProtocol] instead.
+//
+//go:fix inline
+func NewNetworkRuleWithDestinationHostProtocol(hostEndpoint INWHostEndpoint, protocol_ NENetworkRuleProtocol) NENetworkRule {
+	return NewNENetworkRuleWithDestinationHostProtocol(hostEndpoint, protocol_)
+}
+
 // See: https://developer.apple.com/documentation/NetworkExtension/NENetworkRule/initWithDestinationNetworkEndpoint:prefix:protocol:
-func NewNetworkRuleWithDestinationNetworkEndpointPrefixProtocol(networkEndpoint network.NWEndpoint, destinationPrefix uint, protocol_ NENetworkRuleProtocol) NENetworkRule {
+func NewNENetworkRuleWithDestinationNetworkEndpointPrefixProtocol(networkEndpoint network.NWEndpoint, destinationPrefix uint, protocol_ NENetworkRuleProtocol) NENetworkRule {
 	instance := getNENetworkRuleClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDestinationNetworkEndpoint:prefix:protocol:"), networkEndpoint, destinationPrefix, protocol_)
 	return NENetworkRuleFromID(rv)
+}
+
+// Deprecated: Use [NewNENetworkRuleWithDestinationNetworkEndpointPrefixProtocol] instead.
+//
+//go:fix inline
+func NewNetworkRuleWithDestinationNetworkEndpointPrefixProtocol(networkEndpoint network.NWEndpoint, destinationPrefix uint, protocol_ NENetworkRuleProtocol) NENetworkRule {
+	return NewNENetworkRuleWithDestinationNetworkEndpointPrefixProtocol(networkEndpoint, destinationPrefix, protocol_)
 }
 
 // Creates a rule that matches network traffic destined for a host within a
@@ -223,17 +251,31 @@ func NewNetworkRuleWithDestinationNetworkEndpointPrefixProtocol(networkEndpoint 
 // rule matches traffic on any port destined for the given address or network.
 //
 // See: https://developer.apple.com/documentation/NetworkExtension/NENetworkRule/init(destinationNetwork:prefix:protocol:)
-func NewNetworkRuleWithDestinationNetworkPrefixProtocol(networkEndpoint INWHostEndpoint, destinationPrefix uint, protocol_ NENetworkRuleProtocol) NENetworkRule {
+func NewNENetworkRuleWithDestinationNetworkPrefixProtocol(networkEndpoint INWHostEndpoint, destinationPrefix uint, protocol_ NENetworkRuleProtocol) NENetworkRule {
 	instance := getNENetworkRuleClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDestinationNetwork:prefix:protocol:"), networkEndpoint, destinationPrefix, protocol_)
 	return NENetworkRuleFromID(rv)
 }
 
+// Deprecated: Use [NewNENetworkRuleWithDestinationNetworkPrefixProtocol] instead.
+//
+//go:fix inline
+func NewNetworkRuleWithDestinationNetworkPrefixProtocol(networkEndpoint INWHostEndpoint, destinationPrefix uint, protocol_ NENetworkRuleProtocol) NENetworkRule {
+	return NewNENetworkRuleWithDestinationNetworkPrefixProtocol(networkEndpoint, destinationPrefix, protocol_)
+}
+
 // See: https://developer.apple.com/documentation/NetworkExtension/NENetworkRule/initWithRemoteNetworkEndpoint:remotePrefix:localNetworkEndpoint:localPrefix:protocol:direction:
-func NewNetworkRuleWithRemoteNetworkEndpointRemotePrefixLocalNetworkEndpointLocalPrefixProtocolDirection(remoteNetwork network.NWEndpoint, remotePrefix uint, localNetwork network.NWEndpoint, localPrefix uint, protocol_ NENetworkRuleProtocol, direction NETrafficDirection) NENetworkRule {
+func NewNENetworkRuleWithRemoteNetworkEndpointRemotePrefixLocalNetworkEndpointLocalPrefixProtocolDirection(remoteNetwork network.NWEndpoint, remotePrefix uint, localNetwork network.NWEndpoint, localPrefix uint, protocol_ NENetworkRuleProtocol, direction NETrafficDirection) NENetworkRule {
 	instance := getNENetworkRuleClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithRemoteNetworkEndpoint:remotePrefix:localNetworkEndpoint:localPrefix:protocol:direction:"), remoteNetwork, remotePrefix, localNetwork, localPrefix, protocol_, direction)
 	return NENetworkRuleFromID(rv)
+}
+
+// Deprecated: Use [NewNENetworkRuleWithRemoteNetworkEndpointRemotePrefixLocalNetworkEndpointLocalPrefixProtocolDirection] instead.
+//
+//go:fix inline
+func NewNetworkRuleWithRemoteNetworkEndpointRemotePrefixLocalNetworkEndpointLocalPrefixProtocolDirection(remoteNetwork network.NWEndpoint, remotePrefix uint, localNetwork network.NWEndpoint, localPrefix uint, protocol_ NENetworkRuleProtocol, direction NETrafficDirection) NENetworkRule {
+	return NewNENetworkRuleWithRemoteNetworkEndpointRemotePrefixLocalNetworkEndpointLocalPrefixProtocolDirection(remoteNetwork, remotePrefix, localNetwork, localPrefix, protocol_, direction)
 }
 
 // Creates a rule that matches traffic by remote network, local network,
@@ -269,10 +311,17 @@ func NewNetworkRuleWithRemoteNetworkEndpointRemotePrefixLocalNetworkEndpointLoca
 // `localNetwork` is `nil`, the rule matches any local network.
 //
 // See: https://developer.apple.com/documentation/NetworkExtension/NENetworkRule/init(remoteNetwork:remotePrefix:localNetwork:localPrefix:protocol:direction:)
-func NewNetworkRuleWithRemoteNetworkRemotePrefixLocalNetworkLocalPrefixProtocolDirection(remoteNetwork INWHostEndpoint, remotePrefix uint, localNetwork INWHostEndpoint, localPrefix uint, protocol_ NENetworkRuleProtocol, direction NETrafficDirection) NENetworkRule {
+func NewNENetworkRuleWithRemoteNetworkRemotePrefixLocalNetworkLocalPrefixProtocolDirection(remoteNetwork INWHostEndpoint, remotePrefix uint, localNetwork INWHostEndpoint, localPrefix uint, protocol_ NENetworkRuleProtocol, direction NETrafficDirection) NENetworkRule {
 	instance := getNENetworkRuleClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithRemoteNetwork:remotePrefix:localNetwork:localPrefix:protocol:direction:"), remoteNetwork, remotePrefix, localNetwork, localPrefix, protocol_, direction)
 	return NENetworkRuleFromID(rv)
+}
+
+// Deprecated: Use [NewNENetworkRuleWithRemoteNetworkRemotePrefixLocalNetworkLocalPrefixProtocolDirection] instead.
+//
+//go:fix inline
+func NewNetworkRuleWithRemoteNetworkRemotePrefixLocalNetworkLocalPrefixProtocolDirection(remoteNetwork INWHostEndpoint, remotePrefix uint, localNetwork INWHostEndpoint, localPrefix uint, protocol_ NENetworkRuleProtocol, direction NETrafficDirection) NENetworkRule {
+	return NewNENetworkRuleWithRemoteNetworkRemotePrefixLocalNetworkLocalPrefixProtocolDirection(remoteNetwork, remotePrefix, localNetwork, localPrefix, protocol_, direction)
 }
 
 // See: https://developer.apple.com/documentation/NetworkExtension/NENetworkRule/initWithDestinationHostEndpoint:protocol:

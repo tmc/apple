@@ -139,6 +139,13 @@ func NewNEProvider() NEProvider {
 	return rv
 }
 
+// Deprecated: Use [NewNEProvider] instead.
+//
+//go:fix inline
+func NewProvider() NEProvider {
+	return NewNEProvider()
+}
+
 // Handle a sleep event.
 //
 // completionHandler: Implementations of this method must execute this block when the provider is

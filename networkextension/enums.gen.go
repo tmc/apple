@@ -59,35 +59,6 @@ func (e NEAppProxyFlowError) String() string {
 	}
 }
 
-// See: https://developer.apple.com/documentation/NetworkExtension/NEAppPushManagerError-swift.struct/Code
-type NEAppPushManagerError int
-
-const (
-	// NEAppPushManagerErrorConfigurationInvalid: An error code that indicates the app push configuration is invalid.
-	NEAppPushManagerErrorConfigurationInvalid NEAppPushManagerError = 1
-	// NEAppPushManagerErrorConfigurationNotLoaded: An error code that indicates the manager hasn’t loaded the app push configuration.
-	NEAppPushManagerErrorConfigurationNotLoaded NEAppPushManagerError = 2
-	// NEAppPushManagerErrorInactiveSession: An error code that indicates an invalid attempt to perform an operation on an inactive session.
-	NEAppPushManagerErrorInactiveSession NEAppPushManagerError = 4
-	// NEAppPushManagerErrorInternalError: An error code that indicates an internal error in the local push connectivity framework.
-	NEAppPushManagerErrorInternalError NEAppPushManagerError = 3
-)
-
-func (e NEAppPushManagerError) String() string {
-	switch e {
-	case NEAppPushManagerErrorConfigurationInvalid:
-		return "NEAppPushManagerErrorConfigurationInvalid"
-	case NEAppPushManagerErrorConfigurationNotLoaded:
-		return "NEAppPushManagerErrorConfigurationNotLoaded"
-	case NEAppPushManagerErrorInactiveSession:
-		return "NEAppPushManagerErrorInactiveSession"
-	case NEAppPushManagerErrorInternalError:
-		return "NEAppPushManagerErrorInternalError"
-	default:
-		return fmt.Sprintf("NEAppPushManagerError(%d)", e)
-	}
-}
-
 // See: https://developer.apple.com/documentation/NetworkExtension/NEDNSProtocol
 type NEDNSProtocol int
 
@@ -380,316 +351,6 @@ func (e NEFilterReportFrequency) String() string {
 		return "NEFilterReportFrequencyNone"
 	default:
 		return fmt.Sprintf("NEFilterReportFrequency(%d)", e)
-	}
-}
-
-// See: https://developer.apple.com/documentation/NetworkExtension/NEHotspotEAPSettings/TLSVersion
-type NEHotspotConfigurationEAPTLSVersion int
-
-const (
-	// NEHotspotConfigurationEAPTLSVersion_1_0: Network EAPTLS version 1.0.
-	NEHotspotConfigurationEAPTLSVersion_1_0 NEHotspotConfigurationEAPTLSVersion = 0
-	// NEHotspotConfigurationEAPTLSVersion_1_1: Network EAPTLS version 1.1.
-	NEHotspotConfigurationEAPTLSVersion_1_1 NEHotspotConfigurationEAPTLSVersion = 1
-	// NEHotspotConfigurationEAPTLSVersion_1_2: Network EAPTLS version 1.2.
-	NEHotspotConfigurationEAPTLSVersion_1_2 NEHotspotConfigurationEAPTLSVersion = 2
-)
-
-func (e NEHotspotConfigurationEAPTLSVersion) String() string {
-	switch e {
-	case NEHotspotConfigurationEAPTLSVersion_1_0:
-		return "NEHotspotConfigurationEAPTLSVersion_1_0"
-	case NEHotspotConfigurationEAPTLSVersion_1_1:
-		return "NEHotspotConfigurationEAPTLSVersion_1_1"
-	case NEHotspotConfigurationEAPTLSVersion_1_2:
-		return "NEHotspotConfigurationEAPTLSVersion_1_2"
-	default:
-		return fmt.Sprintf("NEHotspotConfigurationEAPTLSVersion(%d)", e)
-	}
-}
-
-// See: https://developer.apple.com/documentation/NetworkExtension/NEHotspotEAPSettings/EAPType
-type NEHotspotConfigurationEAPType int
-
-const (
-	// NEHotspotConfigurationEAPTypeEAPFAST: Network EAP type is [EAPFAST].
-	NEHotspotConfigurationEAPTypeEAPFAST NEHotspotConfigurationEAPType = 43
-	// NEHotspotConfigurationEAPTypeEAPPEAP: Network EAP type is [EAPPEAP].
-	NEHotspotConfigurationEAPTypeEAPPEAP NEHotspotConfigurationEAPType = 25
-	// NEHotspotConfigurationEAPTypeEAPTLS: Network EAP type is [EAPTLS].
-	NEHotspotConfigurationEAPTypeEAPTLS NEHotspotConfigurationEAPType = 13
-	// NEHotspotConfigurationEAPTypeEAPTTLS: Network EAP type is [EAPTTLS].
-	NEHotspotConfigurationEAPTypeEAPTTLS NEHotspotConfigurationEAPType = 21
-)
-
-func (e NEHotspotConfigurationEAPType) String() string {
-	switch e {
-	case NEHotspotConfigurationEAPTypeEAPFAST:
-		return "NEHotspotConfigurationEAPTypeEAPFAST"
-	case NEHotspotConfigurationEAPTypeEAPPEAP:
-		return "NEHotspotConfigurationEAPTypeEAPPEAP"
-	case NEHotspotConfigurationEAPTypeEAPTLS:
-		return "NEHotspotConfigurationEAPTypeEAPTLS"
-	case NEHotspotConfigurationEAPTypeEAPTTLS:
-		return "NEHotspotConfigurationEAPTypeEAPTTLS"
-	default:
-		return fmt.Sprintf("NEHotspotConfigurationEAPType(%d)", e)
-	}
-}
-
-// See: https://developer.apple.com/documentation/NetworkExtension/NEHotspotConfigurationError
-type NEHotspotConfigurationError int
-
-const (
-	// NEHotspotConfigurationErrorAlreadyAssociated: The configuration is already associated with the hotspot.
-	NEHotspotConfigurationErrorAlreadyAssociated NEHotspotConfigurationError = 13
-	// NEHotspotConfigurationErrorApplicationIsNotInForeground: The application is not running in the foreground.
-	NEHotspotConfigurationErrorApplicationIsNotInForeground NEHotspotConfigurationError = 14
-	// NEHotspotConfigurationErrorInternal: Internal error, otherwise undefined.
-	NEHotspotConfigurationErrorInternal NEHotspotConfigurationError = 8
-	// NEHotspotConfigurationErrorInvalid: The configuration is not valid.
-	NEHotspotConfigurationErrorInvalid NEHotspotConfigurationError = 0
-	// NEHotspotConfigurationErrorInvalidEAPSettings: EAP settings are not valid.
-	NEHotspotConfigurationErrorInvalidEAPSettings NEHotspotConfigurationError = 4
-	// NEHotspotConfigurationErrorInvalidHS20DomainName: The HS 2.0 domain name is not valid.
-	NEHotspotConfigurationErrorInvalidHS20DomainName NEHotspotConfigurationError = 6
-	// NEHotspotConfigurationErrorInvalidHS20Settings: The HS 2.0 settings are not valid.
-	NEHotspotConfigurationErrorInvalidHS20Settings NEHotspotConfigurationError = 5
-	// NEHotspotConfigurationErrorInvalidSSID: The SSID value is not valid.
-	NEHotspotConfigurationErrorInvalidSSID NEHotspotConfigurationError = 1
-	// NEHotspotConfigurationErrorInvalidSSIDPrefix: The SSID prefix used to create the hotspot configuration is invalid.
-	NEHotspotConfigurationErrorInvalidSSIDPrefix NEHotspotConfigurationError = 15
-	// NEHotspotConfigurationErrorInvalidWEPPassphrase: The WEP passphrase is not valid.
-	NEHotspotConfigurationErrorInvalidWEPPassphrase NEHotspotConfigurationError = 3
-	// NEHotspotConfigurationErrorInvalidWPAPassphrase: The WPA passphrase is not valid.
-	NEHotspotConfigurationErrorInvalidWPAPassphrase NEHotspotConfigurationError = 2
-	// NEHotspotConfigurationErrorJoinOnceNotSupported: The join-once option isn’t support for EAP configuration.
-	NEHotspotConfigurationErrorJoinOnceNotSupported NEHotspotConfigurationError = 12
-	// NEHotspotConfigurationErrorPending: The network configuration action has not completed.
-	NEHotspotConfigurationErrorPending NEHotspotConfigurationError = 9
-	// NEHotspotConfigurationErrorSystemConfiguration: The system configuration is not valid.
-	NEHotspotConfigurationErrorSystemConfiguration NEHotspotConfigurationError = 10
-	NEHotspotConfigurationErrorSystemDenied        NEHotspotConfigurationError = 17
-	// NEHotspotConfigurationErrorUnknown: An unknown error has occurred.
-	NEHotspotConfigurationErrorUnknown NEHotspotConfigurationError = 11
-	// NEHotspotConfigurationErrorUserDenied: The user has refused the network configuration.
-	NEHotspotConfigurationErrorUserDenied       NEHotspotConfigurationError = 7
-	NEHotspotConfigurationErrorUserUnauthorized NEHotspotConfigurationError = 16
-)
-
-func (e NEHotspotConfigurationError) String() string {
-	switch e {
-	case NEHotspotConfigurationErrorAlreadyAssociated:
-		return "NEHotspotConfigurationErrorAlreadyAssociated"
-	case NEHotspotConfigurationErrorApplicationIsNotInForeground:
-		return "NEHotspotConfigurationErrorApplicationIsNotInForeground"
-	case NEHotspotConfigurationErrorInternal:
-		return "NEHotspotConfigurationErrorInternal"
-	case NEHotspotConfigurationErrorInvalid:
-		return "NEHotspotConfigurationErrorInvalid"
-	case NEHotspotConfigurationErrorInvalidEAPSettings:
-		return "NEHotspotConfigurationErrorInvalidEAPSettings"
-	case NEHotspotConfigurationErrorInvalidHS20DomainName:
-		return "NEHotspotConfigurationErrorInvalidHS20DomainName"
-	case NEHotspotConfigurationErrorInvalidHS20Settings:
-		return "NEHotspotConfigurationErrorInvalidHS20Settings"
-	case NEHotspotConfigurationErrorInvalidSSID:
-		return "NEHotspotConfigurationErrorInvalidSSID"
-	case NEHotspotConfigurationErrorInvalidSSIDPrefix:
-		return "NEHotspotConfigurationErrorInvalidSSIDPrefix"
-	case NEHotspotConfigurationErrorInvalidWEPPassphrase:
-		return "NEHotspotConfigurationErrorInvalidWEPPassphrase"
-	case NEHotspotConfigurationErrorInvalidWPAPassphrase:
-		return "NEHotspotConfigurationErrorInvalidWPAPassphrase"
-	case NEHotspotConfigurationErrorJoinOnceNotSupported:
-		return "NEHotspotConfigurationErrorJoinOnceNotSupported"
-	case NEHotspotConfigurationErrorPending:
-		return "NEHotspotConfigurationErrorPending"
-	case NEHotspotConfigurationErrorSystemConfiguration:
-		return "NEHotspotConfigurationErrorSystemConfiguration"
-	case NEHotspotConfigurationErrorSystemDenied:
-		return "NEHotspotConfigurationErrorSystemDenied"
-	case NEHotspotConfigurationErrorUnknown:
-		return "NEHotspotConfigurationErrorUnknown"
-	case NEHotspotConfigurationErrorUserDenied:
-		return "NEHotspotConfigurationErrorUserDenied"
-	case NEHotspotConfigurationErrorUserUnauthorized:
-		return "NEHotspotConfigurationErrorUserUnauthorized"
-	default:
-		return fmt.Sprintf("NEHotspotConfigurationError(%d)", e)
-	}
-}
-
-// See: https://developer.apple.com/documentation/NetworkExtension/NEHotspotEAPSettings/TTLSInnerAuthenticationType-swift.enum
-type NEHotspotConfigurationTTLSInnerAuthenticationType int
-
-const (
-	// NEHotspotConfigurationEAPTTLSInnerAuthenticationCHAP: Network EAPTTLS inner authentication type is CHAP.
-	NEHotspotConfigurationEAPTTLSInnerAuthenticationCHAP NEHotspotConfigurationTTLSInnerAuthenticationType = 1
-	// NEHotspotConfigurationEAPTTLSInnerAuthenticationEAP: Network EAPTTLS inner authentication type is EAP.
-	NEHotspotConfigurationEAPTTLSInnerAuthenticationEAP NEHotspotConfigurationTTLSInnerAuthenticationType = 4
-	// NEHotspotConfigurationEAPTTLSInnerAuthenticationMSCHAP: Network EAPTTLS inner authentication type is MSCHAP.
-	NEHotspotConfigurationEAPTTLSInnerAuthenticationMSCHAP NEHotspotConfigurationTTLSInnerAuthenticationType = 2
-	// NEHotspotConfigurationEAPTTLSInnerAuthenticationMSCHAPv2: Network EAPTTLS inner authentication type is MSCHAP, version 2.
-	NEHotspotConfigurationEAPTTLSInnerAuthenticationMSCHAPv2 NEHotspotConfigurationTTLSInnerAuthenticationType = 3
-	// NEHotspotConfigurationEAPTTLSInnerAuthenticationPAP: Network EAPTTLS inner authentication type is PAP.
-	NEHotspotConfigurationEAPTTLSInnerAuthenticationPAP NEHotspotConfigurationTTLSInnerAuthenticationType = 0
-)
-
-func (e NEHotspotConfigurationTTLSInnerAuthenticationType) String() string {
-	switch e {
-	case NEHotspotConfigurationEAPTTLSInnerAuthenticationCHAP:
-		return "NEHotspotConfigurationEAPTTLSInnerAuthenticationCHAP"
-	case NEHotspotConfigurationEAPTTLSInnerAuthenticationEAP:
-		return "NEHotspotConfigurationEAPTTLSInnerAuthenticationEAP"
-	case NEHotspotConfigurationEAPTTLSInnerAuthenticationMSCHAP:
-		return "NEHotspotConfigurationEAPTTLSInnerAuthenticationMSCHAP"
-	case NEHotspotConfigurationEAPTTLSInnerAuthenticationMSCHAPv2:
-		return "NEHotspotConfigurationEAPTTLSInnerAuthenticationMSCHAPv2"
-	case NEHotspotConfigurationEAPTTLSInnerAuthenticationPAP:
-		return "NEHotspotConfigurationEAPTTLSInnerAuthenticationPAP"
-	default:
-		return fmt.Sprintf("NEHotspotConfigurationTTLSInnerAuthenticationType(%d)", e)
-	}
-}
-
-// See: https://developer.apple.com/documentation/NetworkExtension/NEHotspotHelperCommandType
-type NEHotspotHelperCommandType int
-
-const (
-	// KNEHotspotHelperCommandTypeAuthenticate: Authenticate to the network.
-	KNEHotspotHelperCommandTypeAuthenticate NEHotspotHelperCommandType = 3
-	// KNEHotspotHelperCommandTypeEvaluate: Evaluate the network.
-	KNEHotspotHelperCommandTypeEvaluate NEHotspotHelperCommandType = 2
-	// KNEHotspotHelperCommandTypeFilterScanList: Filter the Wi-Fi scan list.
-	KNEHotspotHelperCommandTypeFilterScanList NEHotspotHelperCommandType = 1
-	// KNEHotspotHelperCommandTypeLogoff: Logoff the network.
-	KNEHotspotHelperCommandTypeLogoff NEHotspotHelperCommandType = 6
-	// KNEHotspotHelperCommandTypeMaintain: Maintain the connection to the network.
-	KNEHotspotHelperCommandTypeMaintain NEHotspotHelperCommandType = 5
-	// KNEHotspotHelperCommandTypeNone: Placeholder for the null command.
-	KNEHotspotHelperCommandTypeNone NEHotspotHelperCommandType = 0
-	// KNEHotspotHelperCommandTypePresentUI: Present user interface.
-	KNEHotspotHelperCommandTypePresentUI NEHotspotHelperCommandType = 4
-)
-
-func (e NEHotspotHelperCommandType) String() string {
-	switch e {
-	case KNEHotspotHelperCommandTypeAuthenticate:
-		return "KNEHotspotHelperCommandTypeAuthenticate"
-	case KNEHotspotHelperCommandTypeEvaluate:
-		return "KNEHotspotHelperCommandTypeEvaluate"
-	case KNEHotspotHelperCommandTypeFilterScanList:
-		return "KNEHotspotHelperCommandTypeFilterScanList"
-	case KNEHotspotHelperCommandTypeLogoff:
-		return "KNEHotspotHelperCommandTypeLogoff"
-	case KNEHotspotHelperCommandTypeMaintain:
-		return "KNEHotspotHelperCommandTypeMaintain"
-	case KNEHotspotHelperCommandTypeNone:
-		return "KNEHotspotHelperCommandTypeNone"
-	case KNEHotspotHelperCommandTypePresentUI:
-		return "KNEHotspotHelperCommandTypePresentUI"
-	default:
-		return fmt.Sprintf("NEHotspotHelperCommandType(%d)", e)
-	}
-}
-
-// See: https://developer.apple.com/documentation/NetworkExtension/NEHotspotHelperConfidence
-type NEHotspotHelperConfidence int
-
-const (
-	// KNEHotspotHelperConfidenceHigh: The helper has high confidence in being able to handle the network.
-	KNEHotspotHelperConfidenceHigh NEHotspotHelperConfidence = 2
-	// KNEHotspotHelperConfidenceLow: The helper has some confidence in being able to handle the network.
-	KNEHotspotHelperConfidenceLow NEHotspotHelperConfidence = 1
-	// KNEHotspotHelperConfidenceNone: The helper is unable to handle the network.
-	KNEHotspotHelperConfidenceNone NEHotspotHelperConfidence = 0
-)
-
-func (e NEHotspotHelperConfidence) String() string {
-	switch e {
-	case KNEHotspotHelperConfidenceHigh:
-		return "KNEHotspotHelperConfidenceHigh"
-	case KNEHotspotHelperConfidenceLow:
-		return "KNEHotspotHelperConfidenceLow"
-	case KNEHotspotHelperConfidenceNone:
-		return "KNEHotspotHelperConfidenceNone"
-	default:
-		return fmt.Sprintf("NEHotspotHelperConfidence(%d)", e)
-	}
-}
-
-// See: https://developer.apple.com/documentation/NetworkExtension/NEHotspotHelperResult
-type NEHotspotHelperResult int
-
-const (
-	// KNEHotspotHelperResultAuthenticationRequired: The network requires authentication again.
-	KNEHotspotHelperResultAuthenticationRequired NEHotspotHelperResult = 4
-	// KNEHotspotHelperResultCommandNotRecognized: The helper did not recognize the command type.
-	KNEHotspotHelperResultCommandNotRecognized NEHotspotHelperResult = 3
-	// KNEHotspotHelperResultFailure: The command failed to be handled.
-	KNEHotspotHelperResultFailure NEHotspotHelperResult = 1
-	// KNEHotspotHelperResultSuccess: The command was handled successfully.
-	KNEHotspotHelperResultSuccess NEHotspotHelperResult = 0
-	// KNEHotspotHelperResultTemporaryFailure: The Hotspot Helper app determined that it is temporarily unable to perform the authentication.
-	KNEHotspotHelperResultTemporaryFailure NEHotspotHelperResult = 6
-	// KNEHotspotHelperResultUIRequired: The operation requires user interaction.
-	KNEHotspotHelperResultUIRequired NEHotspotHelperResult = 2
-	// KNEHotspotHelperResultUnsupportedNetwork: After attempting to authenticate, the Hotspot Helper app determined that it can’t perform the authentication.
-	KNEHotspotHelperResultUnsupportedNetwork NEHotspotHelperResult = 5
-)
-
-func (e NEHotspotHelperResult) String() string {
-	switch e {
-	case KNEHotspotHelperResultAuthenticationRequired:
-		return "KNEHotspotHelperResultAuthenticationRequired"
-	case KNEHotspotHelperResultCommandNotRecognized:
-		return "KNEHotspotHelperResultCommandNotRecognized"
-	case KNEHotspotHelperResultFailure:
-		return "KNEHotspotHelperResultFailure"
-	case KNEHotspotHelperResultSuccess:
-		return "KNEHotspotHelperResultSuccess"
-	case KNEHotspotHelperResultTemporaryFailure:
-		return "KNEHotspotHelperResultTemporaryFailure"
-	case KNEHotspotHelperResultUIRequired:
-		return "KNEHotspotHelperResultUIRequired"
-	case KNEHotspotHelperResultUnsupportedNetwork:
-		return "KNEHotspotHelperResultUnsupportedNetwork"
-	default:
-		return fmt.Sprintf("NEHotspotHelperResult(%d)", e)
-	}
-}
-
-// See: https://developer.apple.com/documentation/NetworkExtension/NEHotspotNetworkSecurityType
-type NEHotspotNetworkSecurityType int
-
-const (
-	// NEHotspotNetworkSecurityTypeEnterprise: A security type to represent use of Wi-Fi protected access (WPA), WPA2, and WPA3 standards using enterprise-level seciurity.
-	NEHotspotNetworkSecurityTypeEnterprise NEHotspotNetworkSecurityType = 3
-	// NEHotspotNetworkSecurityTypeOpen: A security type to represent an open network with no security protocol.
-	NEHotspotNetworkSecurityTypeOpen NEHotspotNetworkSecurityType = 0
-	// NEHotspotNetworkSecurityTypePersonal: A security type to represent use of Wi-Fi protected access (WPA), WPA2, and WPA3 standards using a pre-shared secret.
-	NEHotspotNetworkSecurityTypePersonal NEHotspotNetworkSecurityType = 2
-	// NEHotspotNetworkSecurityTypeUnknown: A value that represents an unknown security type.
-	NEHotspotNetworkSecurityTypeUnknown NEHotspotNetworkSecurityType = 4
-	// NEHotspotNetworkSecurityTypeWEP: A security type to represent use of Wired Equivalent Privacy (WEP).
-	NEHotspotNetworkSecurityTypeWEP NEHotspotNetworkSecurityType = 1
-)
-
-func (e NEHotspotNetworkSecurityType) String() string {
-	switch e {
-	case NEHotspotNetworkSecurityTypeEnterprise:
-		return "NEHotspotNetworkSecurityTypeEnterprise"
-	case NEHotspotNetworkSecurityTypeOpen:
-		return "NEHotspotNetworkSecurityTypeOpen"
-	case NEHotspotNetworkSecurityTypePersonal:
-		return "NEHotspotNetworkSecurityTypePersonal"
-	case NEHotspotNetworkSecurityTypeUnknown:
-		return "NEHotspotNetworkSecurityTypeUnknown"
-	case NEHotspotNetworkSecurityTypeWEP:
-		return "NEHotspotNetworkSecurityTypeWEP"
-	default:
-		return fmt.Sprintf("NEHotspotNetworkSecurityType(%d)", e)
 	}
 }
 
@@ -1486,6 +1147,7 @@ func (e NEVPNStatus) String() string {
 	}
 }
 
+// Deprecated: Deprecated since macOS 15.0. Use the [nw_path_status_t](<https://developer.apple.com/documentation/Network/nw_path_status_t>) type from the [Network](<https://developer.apple.com/documentation/Network>) framework instead.
 // See: https://developer.apple.com/documentation/NetworkExtension/NWPathStatus
 type NWPathStatus int
 
@@ -1515,6 +1177,7 @@ func (e NWPathStatus) String() string {
 	}
 }
 
+// Deprecated: Deprecated since macOS 15.0. Use the [nw_connection_state_t](<https://developer.apple.com/documentation/Network/nw_connection_state_t>) type from the [Network](<https://developer.apple.com/documentation/Network>) framework instead.
 // See: https://developer.apple.com/documentation/NetworkExtension/NWTCPConnectionState
 type NWTCPConnectionState int
 
@@ -1552,6 +1215,7 @@ func (e NWTCPConnectionState) String() string {
 	}
 }
 
+// Deprecated: Deprecated since macOS 15.0. Use the [nw_connection_state_t](<https://developer.apple.com/documentation/Network/nw_connection_state_t>) type from the [Network](<https://developer.apple.com/documentation/Network>) framework instead.
 // See: https://developer.apple.com/documentation/NetworkExtension/NWUDPSessionState
 type NWUDPSessionState int
 

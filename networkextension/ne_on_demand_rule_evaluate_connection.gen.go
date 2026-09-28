@@ -110,6 +110,13 @@ func NewNEOnDemandRuleEvaluateConnection() NEOnDemandRuleEvaluateConnection {
 	return rv
 }
 
+// Deprecated: Use [NewNEOnDemandRuleEvaluateConnection] instead.
+//
+//go:fix inline
+func NewOnDemandRuleEvaluateConnection() NEOnDemandRuleEvaluateConnection {
+	return NewNEOnDemandRuleEvaluateConnection()
+}
+
 // An array of [NEEvaluateConnectionRule] objects
 //
 // # Discussion

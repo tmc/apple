@@ -122,11 +122,25 @@ func NewNEPacket() NEPacket {
 	return rv
 }
 
+// Deprecated: Use [NewNEPacket] instead.
+//
+//go:fix inline
+func NewPacket() NEPacket {
+	return NewNEPacket()
+}
+
 // See: https://developer.apple.com/documentation/NetworkExtension/NEPacket/init(data:protocolFamily:)
-func NewPacketWithDataProtocolFamily(data foundation.NSData, protocolFamily uint8) NEPacket {
+func NewNEPacketWithDataProtocolFamily(data foundation.NSData, protocolFamily uint8) NEPacket {
 	instance := getNEPacketClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithData:protocolFamily:"), data, protocolFamily)
 	return NEPacketFromID(rv)
+}
+
+// Deprecated: Use [NewNEPacketWithDataProtocolFamily] instead.
+//
+//go:fix inline
+func NewPacketWithDataProtocolFamily(data foundation.NSData, protocolFamily uint8) NEPacket {
+	return NewNEPacketWithDataProtocolFamily(data, protocolFamily)
 }
 
 // See: https://developer.apple.com/documentation/NetworkExtension/NEPacket/init(data:protocolFamily:)

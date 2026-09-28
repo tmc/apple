@@ -118,6 +118,13 @@ func NewNEDNSOverTLSSettings() NEDNSOverTLSSettings {
 	return rv
 }
 
+// Deprecated: Use [NewNEDNSOverTLSSettings] instead.
+//
+//go:fix inline
+func NewDNSOverTLSSettings() NEDNSOverTLSSettings {
+	return NewNEDNSOverTLSSettings()
+}
+
 // Initialize the [NEDNSSetting] object.
 //
 // servers: An array of DNS server IP address strings. These IP addresses can be a
@@ -128,10 +135,17 @@ func NewNEDNSOverTLSSettings() NEDNSOverTLSSettings {
 // The initialized [NEDNSSettings] object.
 //
 // See: https://developer.apple.com/documentation/NetworkExtension/NEDNSSettings/init(servers:)
-func NewDNSOverTLSSettingsWithServers(servers []string) NEDNSOverTLSSettings {
+func NewNEDNSOverTLSSettingsWithServers(servers []string) NEDNSOverTLSSettings {
 	instance := getNEDNSOverTLSSettingsClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithServers:"), objectivec.StringSliceToNSArray(servers))
 	return NEDNSOverTLSSettingsFromID(rv)
+}
+
+// Deprecated: Use [NewNEDNSOverTLSSettingsWithServers] instead.
+//
+//go:fix inline
+func NewDNSOverTLSSettingsWithServers(servers []string) NEDNSOverTLSSettings {
+	return NewNEDNSOverTLSSettingsWithServers(servers)
 }
 
 // The TLS name of a DNS-over-TLS server.

@@ -179,6 +179,13 @@ func NewNERelay() NERelay {
 	return rv
 }
 
+// Deprecated: Use [NewNERelay] instead.
+//
+//go:fix inline
+func NewRelay() NERelay {
+	return NewNERelay()
+}
+
 func (r NERelay) EncodeWithCoder(coder foundation.INSCoder) {
 	objc.Send[objc.ID](r.ID, objc.Sel("encodeWithCoder:"), coder)
 }

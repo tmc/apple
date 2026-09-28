@@ -139,6 +139,13 @@ func NewNEAppRule() NEAppRule {
 	return rv
 }
 
+// Deprecated: Use [NewNEAppRule] instead.
+//
+//go:fix inline
+func NewAppRule() NEAppRule {
+	return NewNEAppRule()
+}
+
 // Create an app rule that matches an app with a given signing identifier.
 //
 // signingIdentifier: The signing identifier of the app that matches the rule. For apps that are
@@ -150,10 +157,17 @@ func NewNEAppRule() NEAppRule {
 // A newly-initialized [NEAppRule] object.
 //
 // See: https://developer.apple.com/documentation/NetworkExtension/NEAppRule/init(signingIdentifier:)
-func NewAppRuleWithSigningIdentifier(signingIdentifier string) NEAppRule {
+func NewNEAppRuleWithSigningIdentifier(signingIdentifier string) NEAppRule {
 	instance := getNEAppRuleClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithSigningIdentifier:"), objc.String(signingIdentifier))
 	return NEAppRuleFromID(rv)
+}
+
+// Deprecated: Use [NewNEAppRuleWithSigningIdentifier] instead.
+//
+//go:fix inline
+func NewAppRuleWithSigningIdentifier(signingIdentifier string) NEAppRule {
+	return NewNEAppRuleWithSigningIdentifier(signingIdentifier)
 }
 
 // Create an app rule that matches an app with a given signing identifier and
@@ -172,10 +186,17 @@ func NewAppRuleWithSigningIdentifier(signingIdentifier string) NEAppRule {
 // A newly-initialized [NEAppRule] object.
 //
 // See: https://developer.apple.com/documentation/NetworkExtension/NEAppRule/init(signingIdentifier:designatedRequirement:)
-func NewAppRuleWithSigningIdentifierDesignatedRequirement(signingIdentifier string, designatedRequirement string) NEAppRule {
+func NewNEAppRuleWithSigningIdentifierDesignatedRequirement(signingIdentifier string, designatedRequirement string) NEAppRule {
 	instance := getNEAppRuleClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithSigningIdentifier:designatedRequirement:"), objc.String(signingIdentifier), objc.String(designatedRequirement))
 	return NEAppRuleFromID(rv)
+}
+
+// Deprecated: Use [NewNEAppRuleWithSigningIdentifierDesignatedRequirement] instead.
+//
+//go:fix inline
+func NewAppRuleWithSigningIdentifierDesignatedRequirement(signingIdentifier string, designatedRequirement string) NEAppRule {
+	return NewNEAppRuleWithSigningIdentifierDesignatedRequirement(signingIdentifier, designatedRequirement)
 }
 
 // Create an app rule that matches an app with a given signing identifier and

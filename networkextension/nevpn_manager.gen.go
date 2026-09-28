@@ -68,6 +68,8 @@ func (nc NEVPNManagerClass) Alloc() NEVPNManager {
 //   - [NEVPNManager.SetEnabled]
 //   - [NEVPNManager.ProtocolConfiguration]: An [NEVPNProtocol](<https://developer.apple.com/documentation/NetworkExtension/NEVPNProtocol>) object containing the configuration settings of the VPN tunneling protocol.
 //   - [NEVPNManager.SetProtocolConfiguration]
+//   - [NEVPNManager.Protocol]: An [NEVPNProtocol] object containing the configuration settings of the VPN tunneling protocol.
+//   - [NEVPNManager.SetProtocol]
 //   - [NEVPNManager.LocalizedDescription]: A string containing the display name of the VPN configuration.
 //   - [NEVPNManager.SetLocalizedDescription]
 //   - [NEVPNManager.IsOnDemandEnabled]: A Boolean used to toggle the Connect On Demand capability.
@@ -109,6 +111,8 @@ func NEVPNManagerFromID(id objc.ID) NEVPNManager {
 //   - [INEVPNManager.SetEnabled]
 //   - [INEVPNManager.ProtocolConfiguration]: An [NEVPNProtocol](<https://developer.apple.com/documentation/NetworkExtension/NEVPNProtocol>) object containing the configuration settings of the VPN tunneling protocol.
 //   - [INEVPNManager.SetProtocolConfiguration]
+//   - [INEVPNManager.Protocol]: An [NEVPNProtocol] object containing the configuration settings of the VPN tunneling protocol.
+//   - [INEVPNManager.SetProtocol]
 //   - [INEVPNManager.LocalizedDescription]: A string containing the display name of the VPN configuration.
 //   - [INEVPNManager.SetLocalizedDescription]
 //   - [INEVPNManager.IsOnDemandEnabled]: A Boolean used to toggle the Connect On Demand capability.
@@ -142,6 +146,9 @@ type INEVPNManager interface {
 	// An [NEVPNProtocol](<https://developer.apple.com/documentation/NetworkExtension/NEVPNProtocol>) object containing the configuration settings of the VPN tunneling protocol.
 	ProtocolConfiguration() INEVPNProtocol
 	SetProtocolConfiguration(value INEVPNProtocol)
+	// An [NEVPNProtocol] object containing the configuration settings of the VPN tunneling protocol.
+	Protocol() INEVPNProtocol
+	SetProtocol(value INEVPNProtocol)
 	// A string containing the display name of the VPN configuration.
 	LocalizedDescription() string
 	SetLocalizedDescription(value string)
@@ -175,6 +182,13 @@ func NewNEVPNManager() NEVPNManager {
 	class := getNEVPNManagerClass()
 	rv := objc.Send[NEVPNManager](objc.ID(class.class), objc.Sel("new"))
 	return rv
+}
+
+// Deprecated: Use [NewNEVPNManager] instead.
+//
+//go:fix inline
+func NewVPNManager() NEVPNManager {
+	return NewNEVPNManager()
 }
 
 // Load the VPN configuration from the Network Extension preferences.
@@ -307,6 +321,23 @@ func (v NEVPNManager) ProtocolConfiguration() INEVPNProtocol {
 }
 func (v NEVPNManager) SetProtocolConfiguration(value INEVPNProtocol) {
 	objc.Send[struct{}](v.ID, objc.Sel("setProtocolConfiguration:"), value)
+}
+
+// An [NEVPNProtocol] object containing the configuration settings of the VPN
+// tunneling protocol.
+//
+// # Discussion
+//
+// For [NEVPNManager] objects, this property can be set to either an
+// [NEVPNProtocolIPSec] object or an [NEVPNProtocolIKEv2] object.
+//
+// See: https://developer.apple.com/documentation/NetworkExtension/NEVPNManager/protocol
+func (v NEVPNManager) Protocol() INEVPNProtocol {
+	rv := objc.Send[objc.ID](v.ID, objc.Sel("protocol"))
+	return NEVPNProtocolFromID(objc.ID(rv))
+}
+func (v NEVPNManager) SetProtocol(value INEVPNProtocol) {
+	objc.Send[struct{}](v.ID, objc.Sel("setProtocol:"), value)
 }
 
 // A string containing the display name of the VPN configuration.

@@ -127,6 +127,13 @@ func NewNETunnelProviderSession() NETunnelProviderSession {
 	return rv
 }
 
+// Deprecated: Use [NewNETunnelProviderSession] instead.
+//
+//go:fix inline
+func NewTunnelProviderSession() NETunnelProviderSession {
+	return NewNETunnelProviderSession()
+}
+
 // Start the process of connecting the tunnel.
 //
 // options: A dictionary containing options to be passed to the Tunnel Provider

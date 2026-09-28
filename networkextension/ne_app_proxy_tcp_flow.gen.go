@@ -136,6 +136,13 @@ func NewNEAppProxyTCPFlow() NEAppProxyTCPFlow {
 	return rv
 }
 
+// Deprecated: Use [NewNEAppProxyTCPFlow] instead.
+//
+//go:fix inline
+func NewAppProxyTCPFlow() NEAppProxyTCPFlow {
+	return NewNEAppProxyTCPFlow()
+}
+
 // Write data to the flow.
 //
 // data: An [NSData] object containing the data to write.

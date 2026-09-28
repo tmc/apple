@@ -129,6 +129,13 @@ func NewNEFlowMetaData() NEFlowMetaData {
 	return rv
 }
 
+// Deprecated: Use [NewNEFlowMetaData] instead.
+//
+//go:fix inline
+func NewFlowMetaData() NEFlowMetaData {
+	return NewNEFlowMetaData()
+}
+
 func (f NEFlowMetaData) EncodeWithCoder(coder foundation.INSCoder) {
 	objc.Send[objc.ID](f.ID, objc.Sel("encodeWithCoder:"), coder)
 }

@@ -144,6 +144,13 @@ func NewNEProxyServer() NEProxyServer {
 	return rv
 }
 
+// Deprecated: Use [NewNEProxyServer] instead.
+//
+//go:fix inline
+func NewProxyServer() NEProxyServer {
+	return NewNEProxyServer()
+}
+
 // Initialize a newly-allocated [NEProxyServer] object
 //
 // address: The address of the proxy server.
@@ -151,10 +158,17 @@ func NewNEProxyServer() NEProxyServer {
 // port: The TCP port on which the proxy server is listening for connections.
 //
 // See: https://developer.apple.com/documentation/NetworkExtension/NEProxyServer/init(address:port:)
-func NewProxyServerWithAddressPort(address string, port int) NEProxyServer {
+func NewNEProxyServerWithAddressPort(address string, port int) NEProxyServer {
 	instance := getNEProxyServerClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithAddress:port:"), objc.String(address), port)
 	return NEProxyServerFromID(rv)
+}
+
+// Deprecated: Use [NewNEProxyServerWithAddressPort] instead.
+//
+//go:fix inline
+func NewProxyServerWithAddressPort(address string, port int) NEProxyServer {
+	return NewNEProxyServerWithAddressPort(address, port)
 }
 
 // Initialize a newly-allocated [NEProxyServer] object

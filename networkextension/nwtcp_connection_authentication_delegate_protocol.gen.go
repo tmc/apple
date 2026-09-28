@@ -163,9 +163,12 @@ type NWTCPConnectionAuthenticationDelegateConfig struct {
 
 // NewNWTCPConnectionAuthenticationDelegate creates an Objective-C object implementing the [NWTCPConnectionAuthenticationDelegate] protocol.
 //
-// Each call registers a unique Objective-C class containing only the methods
-// set in config. This means [NSObject.RespondsToSelector] works correctly
-// for optional delegate methods — only non-nil callbacks are registered.
+// The object implements only the methods set in config, so
+// [NSObject.RespondsToSelector] reports optional delegate methods
+// accurately. Objects with the same set of methods share one Objective-C
+// class, registered on first use, so creating many of them costs no
+// class or callback registration. The caller owns the returned object;
+// config is dropped when it deallocates.
 //
 // The returned [NWTCPConnectionAuthenticationDelegateObject] satisfies the [NWTCPConnectionAuthenticationDelegate] interface
 // and can be passed directly to SetDelegate and similar methods.
@@ -174,72 +177,68 @@ type NWTCPConnectionAuthenticationDelegateConfig struct {
 //
 // [Apple Documentation]: https://developer.apple.com/documentation/networkextension/nwtcpconnectionauthenticationdelegate
 func NewNWTCPConnectionAuthenticationDelegate(config NWTCPConnectionAuthenticationDelegateConfig) NWTCPConnectionAuthenticationDelegateObject {
-	n := delegateClassCounter.Add(1)
-	className := fmt.Sprintf("GoNWTCPConnectionAuthenticationDelegate_%d", n)
-
-	var methods []objc.MethodDef
-
-	if config.ShouldEvaluateTrustForConnection != nil {
-		fn := config.ShouldEvaluateTrustForConnection
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("shouldEvaluateTrustForConnection:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, connectionID objc.ID) bool {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("NWTCPConnectionAuthenticationDelegate", "shouldEvaluateTrustForConnection:")
-					}
-				}()
-				connection := NWTCPConnectionFromID(connectionID)
-				_delegateResult := fn(connection)
-				_delegateDone = true
-				return _delegateResult
-			},
-		})
-	}
-
-	if config.ShouldProvideIdentityForConnection != nil {
-		fn := config.ShouldProvideIdentityForConnection
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("shouldProvideIdentityForConnection:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, connectionID objc.ID) bool {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("NWTCPConnectionAuthenticationDelegate", "shouldProvideIdentityForConnection:")
-					}
-				}()
-				connection := NWTCPConnectionFromID(connectionID)
-				_delegateResult := fn(connection)
-				_delegateDone = true
-				return _delegateResult
-			},
-		})
-	}
-
-	nsObjectClass := objc.GetClass("NSObject")
-	proto := objc.GetProtocol("NWTCPConnectionAuthenticationDelegate")
-
-	var protocols []*objc.Protocol
-	if proto != nil {
-		protocols = append(protocols, proto)
-	}
-
-	cls, err := objc.RegisterClass(className, nsObjectClass, protocols, nil, methods)
+	instance, err := delegateClassNWTCPConnectionAuthenticationDelegate.New(&config, []bool{
+		config.ShouldEvaluateTrustForConnection != nil,
+		config.ShouldProvideIdentityForConnection != nil,
+	})
 	if err != nil {
-		panic(fmt.Sprintf("NewNWTCPConnectionAuthenticationDelegate: RegisterClass %s: %v", className, err))
+		panic(fmt.Sprintf("NewNWTCPConnectionAuthenticationDelegate: %v", err))
 	}
-
-	instance := objc.ID(cls).Send(objc.RegisterName("alloc")).Send(objc.RegisterName("init"))
 	return NWTCPConnectionAuthenticationDelegateObjectFromID(instance)
 }
+
+// delegateClassNWTCPConnectionAuthenticationDelegate holds the Objective-C classes behind
+// [NewNWTCPConnectionAuthenticationDelegate]. Its methods are shared by every object and find the
+// object's [NWTCPConnectionAuthenticationDelegateConfig] with [objc.DelegateConfig].
+var delegateClassNWTCPConnectionAuthenticationDelegate = objc.NewDelegateClass("NWTCPConnectionAuthenticationDelegate",
+	objc.DelegateMethod{
+		Selector: "shouldEvaluateTrustForConnection:",
+		Fn: func(self objc.ID, _cmd objc.SEL, connectionID objc.ID) (_delegateResult bool) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*NWTCPConnectionAuthenticationDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.ShouldEvaluateTrustForConnection == nil {
+				return
+			}
+			fn := _delegateConfig.ShouldEvaluateTrustForConnection
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("NWTCPConnectionAuthenticationDelegate", "shouldEvaluateTrustForConnection:")
+				}
+			}()
+			connection := NWTCPConnectionFromID(connectionID)
+			_delegateResult = fn(connection)
+			_delegateDone = true
+			return _delegateResult
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "shouldProvideIdentityForConnection:",
+		Fn: func(self objc.ID, _cmd objc.SEL, connectionID objc.ID) (_delegateResult bool) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*NWTCPConnectionAuthenticationDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.ShouldProvideIdentityForConnection == nil {
+				return
+			}
+			fn := _delegateConfig.ShouldProvideIdentityForConnection
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("NWTCPConnectionAuthenticationDelegate", "shouldProvideIdentityForConnection:")
+				}
+			}()
+			connection := NWTCPConnectionFromID(connectionID)
+			_delegateResult = fn(connection)
+			_delegateDone = true
+			return _delegateResult
+		},
+	},
+)

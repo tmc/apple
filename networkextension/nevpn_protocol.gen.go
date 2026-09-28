@@ -231,6 +231,13 @@ func NewNEVPNProtocol() NEVPNProtocol {
 	return rv
 }
 
+// Deprecated: Use [NewNEVPNProtocol] instead.
+//
+//go:fix inline
+func NewVPNProtocol() NEVPNProtocol {
+	return NewNEVPNProtocol()
+}
+
 func (v NEVPNProtocol) EncodeWithCoder(coder foundation.INSCoder) {
 	objc.Send[objc.ID](v.ID, objc.Sel("encodeWithCoder:"), coder)
 }

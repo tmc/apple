@@ -132,6 +132,13 @@ func NewNEVPNIKEv2SecurityAssociationParameters() NEVPNIKEv2SecurityAssociationP
 	return rv
 }
 
+// Deprecated: Use [NewNEVPNIKEv2SecurityAssociationParameters] instead.
+//
+//go:fix inline
+func NewVPNIKEv2SecurityAssociationParameters() NEVPNIKEv2SecurityAssociationParameters {
+	return NewNEVPNIKEv2SecurityAssociationParameters()
+}
+
 func (v NEVPNIKEv2SecurityAssociationParameters) EncodeWithCoder(coder foundation.INSCoder) {
 	objc.Send[objc.ID](v.ID, objc.Sel("encodeWithCoder:"), coder)
 }

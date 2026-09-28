@@ -118,6 +118,13 @@ func NewNEDNSOverHTTPSSettings() NEDNSOverHTTPSSettings {
 	return rv
 }
 
+// Deprecated: Use [NewNEDNSOverHTTPSSettings] instead.
+//
+//go:fix inline
+func NewDNSOverHTTPSSettings() NEDNSOverHTTPSSettings {
+	return NewNEDNSOverHTTPSSettings()
+}
+
 // Initialize the [NEDNSSetting] object.
 //
 // servers: An array of DNS server IP address strings. These IP addresses can be a
@@ -128,10 +135,17 @@ func NewNEDNSOverHTTPSSettings() NEDNSOverHTTPSSettings {
 // The initialized [NEDNSSettings] object.
 //
 // See: https://developer.apple.com/documentation/NetworkExtension/NEDNSSettings/init(servers:)
-func NewDNSOverHTTPSSettingsWithServers(servers []string) NEDNSOverHTTPSSettings {
+func NewNEDNSOverHTTPSSettingsWithServers(servers []string) NEDNSOverHTTPSSettings {
 	instance := getNEDNSOverHTTPSSettingsClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithServers:"), objectivec.StringSliceToNSArray(servers))
 	return NEDNSOverHTTPSSettingsFromID(rv)
+}
+
+// Deprecated: Use [NewNEDNSOverHTTPSSettingsWithServers] instead.
+//
+//go:fix inline
+func NewDNSOverHTTPSSettingsWithServers(servers []string) NEDNSOverHTTPSSettings {
+	return NewNEDNSOverHTTPSSettingsWithServers(servers)
 }
 
 // The URL of a DNS-over-HTTPS server.

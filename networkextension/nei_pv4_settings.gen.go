@@ -154,6 +154,13 @@ func NewNEIPv4Settings() NEIPv4Settings {
 	return rv
 }
 
+// Deprecated: Use [NewNEIPv4Settings] instead.
+//
+//go:fix inline
+func NewIPv4Settings() NEIPv4Settings {
+	return NewNEIPv4Settings()
+}
+
 // Initializes an IPv4 settings object.
 //
 // addresses: An array of IPv4 address strings. These IPv4 addresses will be assigned to
@@ -168,10 +175,17 @@ func NewNEIPv4Settings() NEIPv4Settings {
 // The initialized NEIPv4Settings object.
 //
 // See: https://developer.apple.com/documentation/NetworkExtension/NEIPv4Settings/init(addresses:subnetMasks:)
-func NewIPv4SettingsWithAddressesSubnetMasks(addresses []string, subnetMasks []string) NEIPv4Settings {
+func NewNEIPv4SettingsWithAddressesSubnetMasks(addresses []string, subnetMasks []string) NEIPv4Settings {
 	instance := getNEIPv4SettingsClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithAddresses:subnetMasks:"), objectivec.StringSliceToNSArray(addresses), objectivec.StringSliceToNSArray(subnetMasks))
 	return NEIPv4SettingsFromID(rv)
+}
+
+// Deprecated: Use [NewNEIPv4SettingsWithAddressesSubnetMasks] instead.
+//
+//go:fix inline
+func NewIPv4SettingsWithAddressesSubnetMasks(addresses []string, subnetMasks []string) NEIPv4Settings {
+	return NewNEIPv4SettingsWithAddressesSubnetMasks(addresses, subnetMasks)
 }
 
 // Initializes an IPv4 settings object.

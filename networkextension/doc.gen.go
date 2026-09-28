@@ -61,12 +61,12 @@
 //   - [NERelayManager] - An object you use to create and manage a network relay configuration.
 //   - [NEVPNProtocol] - Settings common to both IKEv2 and IPsec VPN configurations.
 //   - [NENetworkRule] - A rule to match attributes of network traffic.
-//   - [NETunnelProviderManager] - An object to create and manage the tunnel provider’s VPN configuration.
 //   - [NEVPNManager] - An object to create and manage a Personal VPN configuration.
-//   - [NEFilterDataProvider] - The principal class for a filter data provider extension.
 //   - [NEFilterProviderConfiguration] - Configuration parameters for a content filter.
+//   - [NETunnelProviderManager] - An object to create and manage the tunnel provider’s VPN configuration.
+//   - [NEFilterDataProvider] - The principal class for a filter data provider extension.
 //   - [NEProxySettings] - [NEProxySettings] contains HTTP proxy settings.
-//   - [NEAppProxyFlow] - An abstract base class shared by NEAppProxyTCPFlow and NEAppProxyUDPFlow.
+//   - [NEFilterManager] - An object to create and manage a content filter’s configuration.
 //
 // [App proxy provider]: https://developer.apple.com/documentation/networkextension/app-proxy-provider
 // [Configuring a Wi-Fi accessory to join a network]: https://developer.apple.com/documentation/networkextension/configuring-a-wi-fi-accessory-to-join-a-network
@@ -96,7 +96,6 @@ import (
 // shared cache as bundles.
 var frameworkPaths = []string{
 	"/System/Library/Frameworks/NetworkExtension.framework/NetworkExtension",
-	"/usr/lib/libNetworkExtension.dylib",
 }
 
 // frameworkHandle is the handle to the loaded framework.

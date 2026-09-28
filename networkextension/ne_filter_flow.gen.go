@@ -126,6 +126,13 @@ func NewNEFilterFlow() NEFilterFlow {
 	return rv
 }
 
+// Deprecated: Use [NewNEFilterFlow] instead.
+//
+//go:fix inline
+func NewFilterFlow() NEFilterFlow {
+	return NewNEFilterFlow()
+}
+
 func (f NEFilterFlow) EncodeWithCoder(coder foundation.INSCoder) {
 	objc.Send[objc.ID](f.ID, objc.Sel("encodeWithCoder:"), coder)
 }

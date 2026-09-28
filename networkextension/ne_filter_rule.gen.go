@@ -120,6 +120,13 @@ func NewNEFilterRule() NEFilterRule {
 	return rv
 }
 
+// Deprecated: Use [NewNEFilterRule] instead.
+//
+//go:fix inline
+func NewFilterRule() NEFilterRule {
+	return NewNEFilterRule()
+}
+
 // Creates a new filter rule from a network rule and an action to take when
 // network traffic matches.
 //
@@ -129,10 +136,17 @@ func NewNEFilterRule() NEFilterRule {
 // action: The action to take when the network rule matches.
 //
 // See: https://developer.apple.com/documentation/NetworkExtension/NEFilterRule/init(networkRule:action:)
-func NewFilterRuleWithNetworkRuleAction(networkRule INENetworkRule, action NEFilterAction) NEFilterRule {
+func NewNEFilterRuleWithNetworkRuleAction(networkRule INENetworkRule, action NEFilterAction) NEFilterRule {
 	instance := getNEFilterRuleClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithNetworkRule:action:"), networkRule, action)
 	return NEFilterRuleFromID(rv)
+}
+
+// Deprecated: Use [NewNEFilterRuleWithNetworkRuleAction] instead.
+//
+//go:fix inline
+func NewFilterRuleWithNetworkRuleAction(networkRule INENetworkRule, action NEFilterAction) NEFilterRule {
+	return NewNEFilterRuleWithNetworkRuleAction(networkRule, action)
 }
 
 // Creates a new filter rule from a network rule and an action to take when

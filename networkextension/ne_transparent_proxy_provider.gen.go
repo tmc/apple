@@ -50,10 +50,10 @@ func (nc NETransparentProxyProviderClass) Alloc() NETransparentProxyProvider {
 // differences from its superclass [NEAppProxyProvider]:
 //
 // - Returning [NO] from [NEAppProxyProvider.HandleNewFlow] and
-// [NEAppProxyProvider.HandleNewUDPFlowInitialRemoteEndpoint] causes the flow
-// to proceed to communicate directly with the flow’s ultimate destination,
-// instead of closing the flow with a “Connection Refused” error. - This
-// provider ignores [NEDNSSettings] and [NEProxySettings] specified within
+// [handleNewUDPFlow(_:initialRemoteEndpoint:)] causes the flow to proceed to
+// communicate directly with the flow’s ultimate destination, instead of
+// closing the flow with a “Connection Refused” error. - This provider
+// ignores [NEDNSSettings] and [NEProxySettings] specified within
 // [NETransparentProxyNetworkSettings]. Flows that match the
 // [NETransparentProxyNetworkSettings.IncludedNetworkRules] within
 // [NETransparentProxyNetworkSettings] use the same DNS and proxy settings
@@ -67,6 +67,7 @@ func (nc NETransparentProxyProviderClass) Alloc() NETransparentProxyProvider {
 //
 // [Network]: https://developer.apple.com/documentation/Network
 // [URLSession]: https://developer.apple.com/documentation/Foundation/URLSession
+// [handleNewUDPFlow(_:initialRemoteEndpoint:)]: https://developer.apple.com/documentation/NetworkExtension/NEAppProxyProvider/handleNewUDPFlow(_:initialRemoteEndpoint:)
 type NETransparentProxyProvider struct {
 	NEAppProxyProvider
 }
@@ -106,4 +107,11 @@ func NewNETransparentProxyProvider() NETransparentProxyProvider {
 	class := getNETransparentProxyProviderClass()
 	rv := objc.Send[NETransparentProxyProvider](objc.ID(class.class), objc.Sel("new"))
 	return rv
+}
+
+// Deprecated: Use [NewNETransparentProxyProvider] instead.
+//
+//go:fix inline
+func NewTransparentProxyProvider() NETransparentProxyProvider {
+	return NewNETransparentProxyProvider()
 }

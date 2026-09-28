@@ -107,6 +107,13 @@ func NewNEFilterDataVerdict() NEFilterDataVerdict {
 	return rv
 }
 
+// Deprecated: Use [NewNEFilterDataVerdict] instead.
+//
+//go:fix inline
+func NewFilterDataVerdict() NEFilterDataVerdict {
+	return NewNEFilterDataVerdict()
+}
+
 // Creates a verdict that tells the system to pass a chunk of network data to
 // its final destination, and specifies the next chunk of data to provide.
 //
@@ -129,9 +136,16 @@ func NewNEFilterDataVerdict() NEFilterDataVerdict {
 // See: https://developer.apple.com/documentation/NetworkExtension/NEFilterDataVerdict/init(passBytes:peekBytes:)
 //
 // [NEFilterFlowBytesMax]: https://developer.apple.com/documentation/NetworkExtension/NEFilterFlowBytesMax
-func NewFilterDataVerdictWithPassBytesPeekBytes(passBytes uint, peekBytes uint) NEFilterDataVerdict {
+func NewNEFilterDataVerdictWithPassBytesPeekBytes(passBytes uint, peekBytes uint) NEFilterDataVerdict {
 	rv := objc.Send[objc.ID](objc.ID(getNEFilterDataVerdictClass().class), objc.Sel("dataVerdictWithPassBytes:peekBytes:"), passBytes, peekBytes)
 	return NEFilterDataVerdictFromID(rv)
+}
+
+// Deprecated: Use [NewNEFilterDataVerdictWithPassBytesPeekBytes] instead.
+//
+//go:fix inline
+func NewFilterDataVerdictWithPassBytesPeekBytes(passBytes uint, peekBytes uint) NEFilterDataVerdict {
+	return NewNEFilterDataVerdictWithPassBytesPeekBytes(passBytes, peekBytes)
 }
 
 // Creates a verdict that tells the system to pass the current chunk of

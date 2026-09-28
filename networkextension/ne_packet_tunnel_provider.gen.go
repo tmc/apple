@@ -195,6 +195,13 @@ func NewNEPacketTunnelProvider() NEPacketTunnelProvider {
 	return rv
 }
 
+// Deprecated: Use [NewNEPacketTunnelProvider] instead.
+//
+//go:fix inline
+func NewPacketTunnelProvider() NEPacketTunnelProvider {
+	return NewNEPacketTunnelProvider()
+}
+
 // Start the network tunnel.
 //
 // options: A dictionary passed by the app that requested that the tunnel be started.

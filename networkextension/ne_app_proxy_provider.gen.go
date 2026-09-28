@@ -191,6 +191,13 @@ func NewNEAppProxyProvider() NEAppProxyProvider {
 	return rv
 }
 
+// Deprecated: Use [NewNEAppProxyProvider] instead.
+//
+//go:fix inline
+func NewAppProxyProvider() NEAppProxyProvider {
+	return NewNEAppProxyProvider()
+}
+
 // Start the network proxy.
 //
 // options: A dictionary passed by the app that requested that the proxy be started. If

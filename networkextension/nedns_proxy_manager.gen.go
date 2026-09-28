@@ -156,6 +156,13 @@ func NewNEDNSProxyManager() NEDNSProxyManager {
 	return rv
 }
 
+// Deprecated: Use [NewNEDNSProxyManager] instead.
+//
+//go:fix inline
+func NewDNSProxyManager() NEDNSProxyManager {
+	return NewNEDNSProxyManager()
+}
+
 // Loads the current DNS proxy configuration from the caller’s DNS proxy
 // preferences.
 //

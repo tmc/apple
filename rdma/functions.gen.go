@@ -76,6 +76,54 @@ func registerSymbol(dst *uintptr, errDst *error, handle uintptr, name, introduce
 	*errDst = nil
 }
 
+// SymbolAddress returns the address of name in rdma, whether or not
+// this package generated a binding for it.
+//
+// What is generated is bounded by what is documented, and for a private
+// framework that is whatever a manifest happened to enumerate. The dylib
+// usually exports far more. Without this, a symbol nobody wrote down is
+// unreachable from a package that has already loaded the image holding it, and
+// the generated surface becomes a ceiling instead of a floor.
+//
+// The lookup is scoped to this framework's handle, not RTLD_DEFAULT, so a
+// symbol some other loaded image exports is not reported as this one's.
+func SymbolAddress(name string) (uintptr, error) {
+	if frameworkHandle == 0 {
+		return 0, fmt.Errorf("rdma: symbol %s unavailable because the framework could not be loaded", name)
+	}
+	sym, err := purego.Dlsym(frameworkHandle, name)
+	if err != nil || sym == 0 {
+		return 0, missingSymbolError(name, "", err)
+	}
+	return sym, nil
+}
+
+// BindFunc binds the rdma symbol name into fptr, which must be a
+// pointer to a func variable.
+//
+// The caller supplies the signature, and nothing checks it. A dylib records no
+// argument count or types for a C symbol, so a wrong signature here is not a
+// type error: it is the wrong number of machine words moved on a live stack,
+// and the failure surfaces somewhere else entirely. Prefer a generated binding,
+// whose signature carries recorded evidence, and reach for this only for a
+// symbol that has none.
+// purego.RegisterFunc panics on a signature it cannot lower; that is recovered
+// and returned, because an escape hatch that takes down the process on a
+// mistyped experiment is not one anybody can experiment with.
+func BindFunc(fptr any, name string) (err error) {
+	sym, err := SymbolAddress(name)
+	if err != nil {
+		return err
+	}
+	defer func() {
+		if r := recover(); r != nil {
+			err = fmt.Errorf("rdma: bind symbol %s: %v", name, r)
+		}
+	}()
+	purego.RegisterFunc(fptr, sym)
+	return nil
+}
+
 var _ibvAllocPd func(context RDMAContext) RDMAPD
 var _ibvAllocPdErr error
 
@@ -95,7 +143,7 @@ func tryIbvAllocPd(context RDMAContext) (RDMAPD, error) {
 	return rv, nil
 }
 
-// IbvAllocPd.
+// IbvAllocPd signature evidence: none recorded; the argument count, order, and types are unverified and may all be wrong.
 func IbvAllocPd(context RDMAContext) (RDMAPD, error) {
 	return tryIbvAllocPd(context)
 }
@@ -113,7 +161,7 @@ func tryIbvCloseDevice(context RDMAContext) (int32, error) {
 	return _ibvCloseDevice(context), nil
 }
 
-// IbvCloseDevice.
+// IbvCloseDevice signature evidence: none recorded; the argument count, order, and types are unverified and may all be wrong.
 func IbvCloseDevice(context RDMAContext) (int32, error) {
 	return tryIbvCloseDevice(context)
 }
@@ -137,7 +185,7 @@ func tryIbvCreateCq(context RDMAContext, cqe int32, cq_context uintptr, channel 
 	return rv, nil
 }
 
-// IbvCreateCq.
+// IbvCreateCq signature evidence: none recorded; the argument count, order, and types are unverified and may all be wrong.
 func IbvCreateCq(context RDMAContext, cqe int32, cq_context uintptr, channel uintptr, comp_vector int32) (RDMACQ, error) {
 	return tryIbvCreateCq(context, cqe, cq_context, channel, comp_vector)
 }
@@ -161,7 +209,7 @@ func tryIbvCreateQp(pd RDMAPD, qp_init_attr uintptr) (RDMAQP, error) {
 	return rv, nil
 }
 
-// IbvCreateQp.
+// IbvCreateQp signature evidence: none recorded; the argument count, order, and types are unverified and may all be wrong.
 func IbvCreateQp(pd RDMAPD, qp_init_attr uintptr) (RDMAQP, error) {
 	return tryIbvCreateQp(pd, qp_init_attr)
 }
@@ -179,7 +227,7 @@ func tryIbvDeallocPd(pd RDMAPD) (int32, error) {
 	return _ibvDeallocPd(pd), nil
 }
 
-// IbvDeallocPd.
+// IbvDeallocPd signature evidence: none recorded; the argument count, order, and types are unverified and may all be wrong.
 func IbvDeallocPd(pd RDMAPD) (int32, error) {
 	return tryIbvDeallocPd(pd)
 }
@@ -197,7 +245,7 @@ func tryIbvDeregMr(mr RDMAMR) (int32, error) {
 	return _ibvDeregMr(mr), nil
 }
 
-// IbvDeregMr.
+// IbvDeregMr signature evidence: none recorded; the argument count, order, and types are unverified and may all be wrong.
 func IbvDeregMr(mr RDMAMR) (int32, error) {
 	return tryIbvDeregMr(mr)
 }
@@ -215,7 +263,7 @@ func tryIbvDestroyCq(cq RDMACQ) (int32, error) {
 	return _ibvDestroyCq(cq), nil
 }
 
-// IbvDestroyCq.
+// IbvDestroyCq signature evidence: none recorded; the argument count, order, and types are unverified and may all be wrong.
 func IbvDestroyCq(cq RDMACQ) (int32, error) {
 	return tryIbvDestroyCq(cq)
 }
@@ -233,7 +281,7 @@ func tryIbvDestroyQp(qp RDMAQP) (int32, error) {
 	return _ibvDestroyQp(qp), nil
 }
 
-// IbvDestroyQp.
+// IbvDestroyQp signature evidence: none recorded; the argument count, order, and types are unverified and may all be wrong.
 func IbvDestroyQp(qp RDMAQP) (int32, error) {
 	return tryIbvDestroyQp(qp)
 }
@@ -252,7 +300,7 @@ func tryIbvFreeDeviceList(list RDMADeviceList) error {
 	return nil
 }
 
-// IbvFreeDeviceList.
+// IbvFreeDeviceList signature evidence: none recorded; the argument count, order, and types are unverified and may all be wrong.
 func IbvFreeDeviceList(list RDMADeviceList) error {
 	return tryIbvFreeDeviceList(list)
 }
@@ -273,7 +321,7 @@ func tryIbvGetDeviceList(num_devices uintptr) (RDMADeviceList, error) {
 	return rv, nil
 }
 
-// IbvGetDeviceList.
+// IbvGetDeviceList signature evidence: none recorded; the argument count, order, and types are unverified and may all be wrong.
 func IbvGetDeviceList(num_devices uintptr) (RDMADeviceList, error) {
 	return tryIbvGetDeviceList(num_devices)
 }
@@ -291,7 +339,7 @@ func tryIbvGetDeviceName(device RDMADevice) (uintptr, error) {
 	return _ibvGetDeviceName(device), nil
 }
 
-// IbvGetDeviceName.
+// IbvGetDeviceName signature evidence: none recorded; the argument count, order, and types are unverified and may all be wrong.
 func IbvGetDeviceName(device RDMADevice) (uintptr, error) {
 	return tryIbvGetDeviceName(device)
 }
@@ -315,7 +363,7 @@ func tryIbvModifyQp(qp RDMAQP, attr uintptr, attr_mask int32) (int32, error) {
 	return rv, nil
 }
 
-// IbvModifyQp.
+// IbvModifyQp signature evidence: none recorded; the argument count, order, and types are unverified and may all be wrong.
 func IbvModifyQp(qp RDMAQP, attr uintptr, attr_mask int32) (int32, error) {
 	return tryIbvModifyQp(qp, attr, attr_mask)
 }
@@ -339,7 +387,7 @@ func tryIbvOpenDevice(device RDMADevice) (RDMAContext, error) {
 	return rv, nil
 }
 
-// IbvOpenDevice.
+// IbvOpenDevice signature evidence: none recorded; the argument count, order, and types are unverified and may all be wrong.
 func IbvOpenDevice(device RDMADevice) (RDMAContext, error) {
 	return tryIbvOpenDevice(device)
 }
@@ -363,7 +411,7 @@ func tryIbvQueryDevice(context RDMAContext, device_attr uintptr) (int32, error) 
 	return rv, nil
 }
 
-// IbvQueryDevice.
+// IbvQueryDevice signature evidence: none recorded; the argument count, order, and types are unverified and may all be wrong.
 func IbvQueryDevice(context RDMAContext, device_attr uintptr) (int32, error) {
 	return tryIbvQueryDevice(context, device_attr)
 }
@@ -387,7 +435,7 @@ func tryIbvQueryGid(context RDMAContext, port_num uint8, index int32, gid uintpt
 	return rv, nil
 }
 
-// IbvQueryGid.
+// IbvQueryGid signature evidence: none recorded; the argument count, order, and types are unverified and may all be wrong.
 func IbvQueryGid(context RDMAContext, port_num uint8, index int32, gid uintptr) (int32, error) {
 	return tryIbvQueryGid(context, port_num, index, gid)
 }
@@ -411,7 +459,7 @@ func tryIbvQueryPort(context RDMAContext, port_num uint8, port_attr uintptr) (in
 	return rv, nil
 }
 
-// IbvQueryPort.
+// IbvQueryPort signature evidence: none recorded; the argument count, order, and types are unverified and may all be wrong.
 func IbvQueryPort(context RDMAContext, port_num uint8, port_attr uintptr) (int32, error) {
 	return tryIbvQueryPort(context, port_num, port_attr)
 }
@@ -435,7 +483,7 @@ func tryIbvRegMr(pd RDMAPD, addr uintptr, length uintptr, access int32) (RDMAMR,
 	return rv, nil
 }
 
-// IbvRegMr.
+// IbvRegMr signature evidence: none recorded; the argument count, order, and types are unverified and may all be wrong.
 func IbvRegMr(pd RDMAPD, addr uintptr, length uintptr, access int32) (RDMAMR, error) {
 	return tryIbvRegMr(pd, addr, length, access)
 }

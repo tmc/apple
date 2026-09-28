@@ -47,6 +47,8 @@ func (nc NEFilterProviderConfigurationClass) Alloc() NEFilterProviderConfigurati
 //
 // # Configuring filter behavior
 //
+//   - [NEFilterProviderConfiguration.FilterBrowsers]: A Boolean value that indicates that the system applies the filter to flows of network data originated from WebKit browser objects.
+//   - [NEFilterProviderConfiguration.SetFilterBrowsers]
 //   - [NEFilterProviderConfiguration.FilterSockets]: A Boolean value that indicates that the system applies the filter to flows of network data originated from sockets.
 //   - [NEFilterProviderConfiguration.SetFilterSockets]
 //   - [NEFilterProviderConfiguration.FilterPackets]: A Boolean value that indicates that the system applies the filter to packets of network data.
@@ -93,6 +95,8 @@ func NEFilterProviderConfigurationFromID(id objc.ID) NEFilterProviderConfigurati
 //
 // # Configuring filter behavior
 //
+//   - [INEFilterProviderConfiguration.FilterBrowsers]: A Boolean value that indicates that the system applies the filter to flows of network data originated from WebKit browser objects.
+//   - [INEFilterProviderConfiguration.SetFilterBrowsers]
 //   - [INEFilterProviderConfiguration.FilterSockets]: A Boolean value that indicates that the system applies the filter to flows of network data originated from sockets.
 //   - [INEFilterProviderConfiguration.SetFilterSockets]
 //   - [INEFilterProviderConfiguration.FilterPackets]: A Boolean value that indicates that the system applies the filter to packets of network data.
@@ -126,6 +130,9 @@ type INEFilterProviderConfiguration interface {
 
 	// Topic: Configuring filter behavior
 
+	// A Boolean value that indicates that the system applies the filter to flows of network data originated from WebKit browser objects.
+	FilterBrowsers() bool
+	SetFilterBrowsers(value bool)
 	// A Boolean value that indicates that the system applies the filter to flows of network data originated from sockets.
 	FilterSockets() bool
 	SetFilterSockets(value bool)
@@ -185,8 +192,31 @@ func NewNEFilterProviderConfiguration() NEFilterProviderConfiguration {
 	return rv
 }
 
+// Deprecated: Use [NewNEFilterProviderConfiguration] instead.
+//
+//go:fix inline
+func NewFilterProviderConfiguration() NEFilterProviderConfiguration {
+	return NewNEFilterProviderConfiguration()
+}
+
 func (f NEFilterProviderConfiguration) EncodeWithCoder(coder foundation.INSCoder) {
 	objc.Send[objc.ID](f.ID, objc.Sel("encodeWithCoder:"), coder)
+}
+
+// A Boolean value that indicates that the system applies the filter to flows
+// of network data originated from WebKit browser objects.
+//
+// # Discussion
+//
+// The default value of this property is false.
+//
+// See: https://developer.apple.com/documentation/NetworkExtension/NEFilterProviderConfiguration/filterBrowsers
+func (f NEFilterProviderConfiguration) FilterBrowsers() bool {
+	rv := objc.Send[bool](f.ID, objc.Sel("filterBrowsers"))
+	return rv
+}
+func (f NEFilterProviderConfiguration) SetFilterBrowsers(value bool) {
+	objc.Send[struct{}](f.ID, objc.Sel("setFilterBrowsers:"), value)
 }
 
 // A Boolean value that indicates that the system applies the filter to flows

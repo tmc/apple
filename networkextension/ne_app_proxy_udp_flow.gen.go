@@ -121,6 +121,13 @@ func NewNEAppProxyUDPFlow() NEAppProxyUDPFlow {
 	return rv
 }
 
+// Deprecated: Use [NewNEAppProxyUDPFlow] instead.
+//
+//go:fix inline
+func NewAppProxyUDPFlow() NEAppProxyUDPFlow {
+	return NewNEAppProxyUDPFlow()
+}
+
 // See: https://developer.apple.com/documentation/NetworkExtension/NEAppProxyUDPFlow/readDatagramsAndFlowEndpointsWithCompletionHandler:
 func (a NEAppProxyUDPFlow) ReadDatagramsAndFlowEndpointsWithCompletionHandler(completionHandler NSDataArrayObjectArrayErrorHandler) {
 	_block0, _ := NewNSDataArrayObjectArrayErrorBlock(completionHandler)
@@ -140,9 +147,11 @@ func (a NEAppProxyUDPFlow) WriteDatagramsSentByFlowEndpointsCompletionHandler(da
 //
 // This property may be nil if the corresponding UDP socket was not bound to a
 // port by the application and the App Proxy Provider did not set a local
-// endpoint in [NEAppProxyFlow.OpenWithLocalEndpointCompletionHandler].
+// endpoint in [open(withLocalEndpoint:completionHandler:)].
 //
 // See: https://developer.apple.com/documentation/NetworkExtension/NEAppProxyUDPFlow/localEndpoint
+//
+// [open(withLocalEndpoint:completionHandler:)]: https://developer.apple.com/documentation/NetworkExtension/NEAppProxyFlow/open(withLocalEndpoint:completionHandler:)
 func (a NEAppProxyUDPFlow) LocalEndpoint() INWEndpoint {
 	rv := objc.Send[objc.ID](a.ID, objc.Sel("localEndpoint"))
 	return NWEndpointFromID(objc.ID(rv))

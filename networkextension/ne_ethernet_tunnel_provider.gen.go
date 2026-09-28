@@ -85,3 +85,10 @@ func NewNEEthernetTunnelProvider() NEEthernetTunnelProvider {
 	rv := objc.Send[NEEthernetTunnelProvider](objc.ID(class.class), objc.Sel("new"))
 	return rv
 }
+
+// Deprecated: Use [NewNEEthernetTunnelProvider] instead.
+//
+//go:fix inline
+func NewEthernetTunnelProvider() NEEthernetTunnelProvider {
+	return NewNEEthernetTunnelProvider()
+}

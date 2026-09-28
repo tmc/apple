@@ -192,6 +192,13 @@ func NewNEProxySettings() NEProxySettings {
 	return rv
 }
 
+// Deprecated: Use [NewNEProxySettings] instead.
+//
+//go:fix inline
+func NewProxySettings() NEProxySettings {
+	return NewNEProxySettings()
+}
+
 func (p NEProxySettings) EncodeWithCoder(coder foundation.INSCoder) {
 	objc.Send[objc.ID](p.ID, objc.Sel("encodeWithCoder:"), coder)
 }

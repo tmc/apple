@@ -134,6 +134,13 @@ func NewNEVPNProtocolIPSec() NEVPNProtocolIPSec {
 	return rv
 }
 
+// Deprecated: Use [NewNEVPNProtocolIPSec] instead.
+//
+//go:fix inline
+func NewVPNProtocolIPSec() NEVPNProtocolIPSec {
+	return NewNEVPNProtocolIPSec()
+}
+
 // The method used to authenticate the device with the IPSec server. For IKE
 // version 2, when using extended authentication, this authentication method
 // only affects how the client validates the authentication payload presented

@@ -108,6 +108,13 @@ func NewNEDNSProxyProviderProtocol() NEDNSProxyProviderProtocol {
 	return rv
 }
 
+// Deprecated: Use [NewNEDNSProxyProviderProtocol] instead.
+//
+//go:fix inline
+func NewDNSProxyProviderProtocol() NEDNSProxyProviderProtocol {
+	return NewNEDNSProxyProviderProtocol()
+}
+
 // A dictionary containing vendor-specific configuration parameters for a
 // proxy provider.
 //

@@ -102,6 +102,13 @@ func NewNEFilterNewFlowVerdict() NEFilterNewFlowVerdict {
 	return rv
 }
 
+// Deprecated: Use [NewNEFilterNewFlowVerdict] instead.
+//
+//go:fix inline
+func NewFilterNewFlowVerdict() NEFilterNewFlowVerdict {
+	return NewNEFilterNewFlowVerdict()
+}
+
 // Create a verdict that indicates to the system that the all of the new
 // flow’s data should be allowed to pass to its final destination.
 //

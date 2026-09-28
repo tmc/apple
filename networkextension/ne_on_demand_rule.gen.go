@@ -160,6 +160,13 @@ func NewNEOnDemandRule() NEOnDemandRule {
 	return rv
 }
 
+// Deprecated: Use [NewNEOnDemandRule] instead.
+//
+//go:fix inline
+func NewOnDemandRule() NEOnDemandRule {
+	return NewNEOnDemandRule()
+}
+
 func (o NEOnDemandRule) EncodeWithCoder(coder foundation.INSCoder) {
 	objc.Send[objc.ID](o.ID, objc.Sel("encodeWithCoder:"), coder)
 }

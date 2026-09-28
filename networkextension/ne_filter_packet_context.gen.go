@@ -84,3 +84,10 @@ func NewNEFilterPacketContext() NEFilterPacketContext {
 	rv := objc.Send[NEFilterPacketContext](objc.ID(class.class), objc.Sel("new"))
 	return rv
 }
+
+// Deprecated: Use [NewNEFilterPacketContext] instead.
+//
+//go:fix inline
+func NewFilterPacketContext() NEFilterPacketContext {
+	return NewNEFilterPacketContext()
+}

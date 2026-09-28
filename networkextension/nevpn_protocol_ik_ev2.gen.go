@@ -247,6 +247,13 @@ func NewNEVPNProtocolIKEv2() NEVPNProtocolIKEv2 {
 	return rv
 }
 
+// Deprecated: Use [NewNEVPNProtocolIKEv2] instead.
+//
+//go:fix inline
+func NewVPNProtocolIKEv2() NEVPNProtocolIKEv2 {
+	return NewNEVPNProtocolIKEv2()
+}
+
 // An [NEVPNIKEv2SecurityAssociationParameters] object containing the
 // parameters for the initial IKE security association to be negotiated with
 // the IKEv2 server.

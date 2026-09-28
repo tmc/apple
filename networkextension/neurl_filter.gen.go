@@ -100,6 +100,13 @@ func NewNEURLFilter() NEURLFilter {
 	return rv
 }
 
+// Deprecated: Use [NewNEURLFilter] instead.
+//
+//go:fix inline
+func NewURLFilter() NEURLFilter {
+	return NewNEURLFilter()
+}
+
 // Determines if accessing the specified URL is allowed or denied.
 //
 // url: The URL to be validated.

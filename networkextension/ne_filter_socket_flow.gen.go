@@ -134,6 +134,13 @@ func NewNEFilterSocketFlow() NEFilterSocketFlow {
 	return rv
 }
 
+// Deprecated: Use [NewNEFilterSocketFlow] instead.
+//
+//go:fix inline
+func NewFilterSocketFlow() NEFilterSocketFlow {
+	return NewNEFilterSocketFlow()
+}
+
 // An object containing details about the socket’s remote endpoint.
 //
 // # Discussion

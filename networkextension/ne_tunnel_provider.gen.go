@@ -165,6 +165,13 @@ func NewNETunnelProvider() NETunnelProvider {
 	return rv
 }
 
+// Deprecated: Use [NewNETunnelProvider] instead.
+//
+//go:fix inline
+func NewTunnelProvider() NETunnelProvider {
+	return NewNETunnelProvider()
+}
+
 // Specify the network settings for the current tunneling session.
 //
 // tunnelNetworkSettings: The network settings to use for the tunnel. Pass nil to clear out the

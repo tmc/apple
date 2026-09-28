@@ -119,25 +119,46 @@ func NewNEEthernetTunnelNetworkSettings() NEEthernetTunnelNetworkSettings {
 	return rv
 }
 
+// Deprecated: Use [NewNEEthernetTunnelNetworkSettings] instead.
+//
+//go:fix inline
+func NewEthernetTunnelNetworkSettings() NEEthernetTunnelNetworkSettings {
+	return NewNEEthernetTunnelNetworkSettings()
+}
+
 // Initialize a [NETunnelNetworkSettings] object.
 //
 // address: The IP address of the tunnel server.
 //
 // See: https://developer.apple.com/documentation/NetworkExtension/NETunnelNetworkSettings/init(tunnelRemoteAddress:)
-func NewEthernetTunnelNetworkSettingsWithTunnelRemoteAddress(address string) NEEthernetTunnelNetworkSettings {
+func NewNEEthernetTunnelNetworkSettingsWithTunnelRemoteAddress(address string) NEEthernetTunnelNetworkSettings {
 	instance := getNEEthernetTunnelNetworkSettingsClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithTunnelRemoteAddress:"), objc.String(address))
 	return NEEthernetTunnelNetworkSettingsFromID(rv)
+}
+
+// Deprecated: Use [NewNEEthernetTunnelNetworkSettingsWithTunnelRemoteAddress] instead.
+//
+//go:fix inline
+func NewEthernetTunnelNetworkSettingsWithTunnelRemoteAddress(address string) NEEthernetTunnelNetworkSettings {
+	return NewNEEthernetTunnelNetworkSettingsWithTunnelRemoteAddress(address)
 }
 
 // Creates a settings object with a given tunnel remote address and MAC
 // address.
 //
 // See: https://developer.apple.com/documentation/NetworkExtension/NEEthernetTunnelNetworkSettings/init(tunnelRemoteAddress:ethernetAddress:mtu:)
-func NewEthernetTunnelNetworkSettingsWithTunnelRemoteAddressEthernetAddressMtu(address string, ethernetAddress string, mtu int) NEEthernetTunnelNetworkSettings {
+func NewNEEthernetTunnelNetworkSettingsWithTunnelRemoteAddressEthernetAddressMtu(address string, ethernetAddress string, mtu int) NEEthernetTunnelNetworkSettings {
 	instance := getNEEthernetTunnelNetworkSettingsClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithTunnelRemoteAddress:ethernetAddress:mtu:"), objc.String(address), objc.String(ethernetAddress), mtu)
 	return NEEthernetTunnelNetworkSettingsFromID(rv)
+}
+
+// Deprecated: Use [NewNEEthernetTunnelNetworkSettingsWithTunnelRemoteAddressEthernetAddressMtu] instead.
+//
+//go:fix inline
+func NewEthernetTunnelNetworkSettingsWithTunnelRemoteAddressEthernetAddressMtu(address string, ethernetAddress string, mtu int) NEEthernetTunnelNetworkSettings {
+	return NewNEEthernetTunnelNetworkSettingsWithTunnelRemoteAddressEthernetAddressMtu(address, ethernetAddress, mtu)
 }
 
 // Creates a settings object with a given tunnel remote address and MAC

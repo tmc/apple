@@ -127,6 +127,13 @@ func NewNEVPNIKEv2PPKConfiguration() NEVPNIKEv2PPKConfiguration {
 	return rv
 }
 
+// Deprecated: Use [NewNEVPNIKEv2PPKConfiguration] instead.
+//
+//go:fix inline
+func NewVPNIKEv2PPKConfiguration() NEVPNIKEv2PPKConfiguration {
+	return NewNEVPNIKEv2PPKConfiguration()
+}
+
 // Initializes a quantum-secure pre-shared key (PPK) configuration.
 //
 // identifier: The identifier for the PPK.
@@ -137,10 +144,17 @@ func NewNEVPNIKEv2PPKConfiguration() NEVPNIKEv2PPKConfiguration {
 // See: https://developer.apple.com/documentation/NetworkExtension/NEVPNIKEv2PPKConfiguration/init(identifier:keychainReference:)
 //
 // [kSecClassGenericPassword]: https://developer.apple.com/documentation/Security/kSecClassGenericPassword
-func NewVPNIKEv2PPKConfigurationWithIdentifierKeychainReference(identifier string, keychainReference foundation.NSData) NEVPNIKEv2PPKConfiguration {
+func NewNEVPNIKEv2PPKConfigurationWithIdentifierKeychainReference(identifier string, keychainReference foundation.NSData) NEVPNIKEv2PPKConfiguration {
 	instance := getNEVPNIKEv2PPKConfigurationClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithIdentifier:keychainReference:"), objc.String(identifier), keychainReference)
 	return NEVPNIKEv2PPKConfigurationFromID(rv)
+}
+
+// Deprecated: Use [NewNEVPNIKEv2PPKConfigurationWithIdentifierKeychainReference] instead.
+//
+//go:fix inline
+func NewVPNIKEv2PPKConfigurationWithIdentifierKeychainReference(identifier string, keychainReference foundation.NSData) NEVPNIKEv2PPKConfiguration {
+	return NewNEVPNIKEv2PPKConfigurationWithIdentifierKeychainReference(identifier, keychainReference)
 }
 
 // Initializes a quantum-secure pre-shared key (PPK) configuration.

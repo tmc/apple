@@ -232,6 +232,13 @@ func NewNEFilterDataProvider() NEFilterDataProvider {
 	return rv
 }
 
+// Deprecated: Use [NewNEFilterDataProvider] instead.
+//
+//go:fix inline
+func NewFilterDataProvider() NEFilterDataProvider {
+	return NewNEFilterDataProvider()
+}
+
 // Make a filtering decision for a newly-created flow of network content.
 //
 // flow: An [NEFilterFlow] object containing information about the new flow.

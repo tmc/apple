@@ -163,6 +163,13 @@ func NewNEDNSSettings() NEDNSSettings {
 	return rv
 }
 
+// Deprecated: Use [NewNEDNSSettings] instead.
+//
+//go:fix inline
+func NewDNSSettings() NEDNSSettings {
+	return NewNEDNSSettings()
+}
+
 // Initialize the [NEDNSSetting] object.
 //
 // servers: An array of DNS server IP address strings. These IP addresses can be a
@@ -173,10 +180,17 @@ func NewNEDNSSettings() NEDNSSettings {
 // The initialized [NEDNSSettings] object.
 //
 // See: https://developer.apple.com/documentation/NetworkExtension/NEDNSSettings/init(servers:)
-func NewDNSSettingsWithServers(servers []string) NEDNSSettings {
+func NewNEDNSSettingsWithServers(servers []string) NEDNSSettings {
 	instance := getNEDNSSettingsClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithServers:"), objectivec.StringSliceToNSArray(servers))
 	return NEDNSSettingsFromID(rv)
+}
+
+// Deprecated: Use [NewNEDNSSettingsWithServers] instead.
+//
+//go:fix inline
+func NewDNSSettingsWithServers(servers []string) NEDNSSettings {
+	return NewNEDNSSettingsWithServers(servers)
 }
 
 // Initialize the [NEDNSSetting] object.

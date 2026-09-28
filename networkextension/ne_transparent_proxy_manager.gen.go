@@ -85,6 +85,13 @@ func NewNETransparentProxyManager() NETransparentProxyManager {
 	return rv
 }
 
+// Deprecated: Use [NewNETransparentProxyManager] instead.
+//
+//go:fix inline
+func NewTransparentProxyManager() NETransparentProxyManager {
+	return NewNETransparentProxyManager()
+}
+
 // Loads all previously-saved transparent proxy configurations.
 //
 // completionHandler: A Swift closure or an ObjectiveC block that receives as parameters an array

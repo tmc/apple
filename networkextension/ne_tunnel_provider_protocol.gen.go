@@ -113,6 +113,13 @@ func NewNETunnelProviderProtocol() NETunnelProviderProtocol {
 	return rv
 }
 
+// Deprecated: Use [NewNETunnelProviderProtocol] instead.
+//
+//go:fix inline
+func NewTunnelProviderProtocol() NETunnelProviderProtocol {
+	return NewNETunnelProviderProtocol()
+}
+
 // A dictionary containing keys and values defined by the Tunnel Provider
 // developer.
 //

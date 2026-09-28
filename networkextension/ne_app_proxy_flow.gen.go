@@ -55,9 +55,8 @@ func (nc NEAppProxyFlowClass) Alloc() NEAppProxyFlow {
 //
 // [NEAppProxyFlow] objects are initially in an unopened state. Before they
 // can be used to transmit network data, they must be opened using the
-// [NEAppProxyFlow.OpenWithLocalEndpointCompletionHandler] method. When you
-// are finished with a flow, you should call
-// [NEAppProxyFlow.CloseReadWithError] and
+// [open(withLocalEndpoint:completionHandler:)] method. When you are finished
+// with a flow, you should call [NEAppProxyFlow.CloseReadWithError] and
 // [NEAppProxyFlow.CloseWriteWithError], and then release the [NEAppProxyFlow]
 // object.
 //
@@ -76,6 +75,8 @@ func (nc NEAppProxyFlowClass) Alloc() NEAppProxyFlow {
 //   - [NEAppProxyFlow.RemoteHostname]: The remote host name for flows created from a hostname.
 //
 // See: https://developer.apple.com/documentation/NetworkExtension/NEAppProxyFlow
+//
+// [open(withLocalEndpoint:completionHandler:)]: https://developer.apple.com/documentation/NetworkExtension/NEAppProxyFlow/open(withLocalEndpoint:completionHandler:)
 type NEAppProxyFlow struct {
 	objectivec.Object
 }
@@ -151,6 +152,13 @@ func NewNEAppProxyFlow() NEAppProxyFlow {
 	class := getNEAppProxyFlowClass()
 	rv := objc.Send[NEAppProxyFlow](objc.ID(class.class), objc.Sel("new"))
 	return rv
+}
+
+// Deprecated: Use [NewNEAppProxyFlow] instead.
+//
+//go:fix inline
+func NewAppProxyFlow() NEAppProxyFlow {
+	return NewNEAppProxyFlow()
 }
 
 // Close the flow for further read operations.

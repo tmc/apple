@@ -158,6 +158,13 @@ func NewNEDNSProxyProvider() NEDNSProxyProvider {
 	return rv
 }
 
+// Deprecated: Use [NewNEDNSProxyProvider] instead.
+//
+//go:fix inline
+func NewDNSProxyProvider() NEDNSProxyProvider {
+	return NewNEDNSProxyProvider()
+}
+
 // Starts the DNS proxy.
 //
 // options: A dictionary that you define as part of a device configuration profile. You
@@ -239,13 +246,14 @@ func (d NEDNSProxyProvider) CancelProxyWithError(error_ foundation.NSError) {
 // from the flow.
 //
 // The proxy provider indicates that the proxy is ready to handle flow data by
-// calling the flow’s
-// [NEAppProxyFlow.OpenWithLocalEndpointCompletionHandler] method.
+// calling the flow’s [open(withLocalEndpoint:completionHandler:)] method.
 //
 // If the proxy implementation decides to handle the flow, it’s responsible
 // for retaining a reference to the flow instance.
 //
 // See: https://developer.apple.com/documentation/NetworkExtension/NEDNSProxyProvider/handleNewFlow(_:)
+//
+// [open(withLocalEndpoint:completionHandler:)]: https://developer.apple.com/documentation/NetworkExtension/NEAppProxyFlow/open(withLocalEndpoint:completionHandler:)
 func (d NEDNSProxyProvider) HandleNewFlow(flow INEAppProxyFlow) bool {
 	rv := objc.Send[bool](d.ID, objc.Sel("handleNewFlow:"), flow)
 	return rv

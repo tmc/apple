@@ -125,6 +125,13 @@ func NewNEIPv6Route() NEIPv6Route {
 	return rv
 }
 
+// Deprecated: Use [NewNEIPv6Route] instead.
+//
+//go:fix inline
+func NewIPv6Route() NEIPv6Route {
+	return NewNEIPv6Route()
+}
+
 // Initialize the NEIPv6Route
 //
 // address: An IPv6 address string. This string is combined with `networkPrefixLength`
@@ -139,10 +146,17 @@ func NewNEIPv6Route() NEIPv6Route {
 // The initialized [NEIPv6Route] object.
 //
 // See: https://developer.apple.com/documentation/NetworkExtension/NEIPv6Route/init(destinationAddress:networkPrefixLength:)
-func NewIPv6RouteWithDestinationAddressNetworkPrefixLength(address string, networkPrefixLength foundation.NSNumber) NEIPv6Route {
+func NewNEIPv6RouteWithDestinationAddressNetworkPrefixLength(address string, networkPrefixLength foundation.NSNumber) NEIPv6Route {
 	instance := getNEIPv6RouteClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDestinationAddress:networkPrefixLength:"), objc.String(address), networkPrefixLength)
 	return NEIPv6RouteFromID(rv)
+}
+
+// Deprecated: Use [NewNEIPv6RouteWithDestinationAddressNetworkPrefixLength] instead.
+//
+//go:fix inline
+func NewIPv6RouteWithDestinationAddressNetworkPrefixLength(address string, networkPrefixLength foundation.NSNumber) NEIPv6Route {
+	return NewNEIPv6RouteWithDestinationAddressNetworkPrefixLength(address, networkPrefixLength)
 }
 
 // Initialize the NEIPv6Route

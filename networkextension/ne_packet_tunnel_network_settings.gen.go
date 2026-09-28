@@ -122,15 +122,29 @@ func NewNEPacketTunnelNetworkSettings() NEPacketTunnelNetworkSettings {
 	return rv
 }
 
+// Deprecated: Use [NewNEPacketTunnelNetworkSettings] instead.
+//
+//go:fix inline
+func NewPacketTunnelNetworkSettings() NEPacketTunnelNetworkSettings {
+	return NewNEPacketTunnelNetworkSettings()
+}
+
 // Initialize a [NETunnelNetworkSettings] object.
 //
 // address: The IP address of the tunnel server.
 //
 // See: https://developer.apple.com/documentation/NetworkExtension/NETunnelNetworkSettings/init(tunnelRemoteAddress:)
-func NewPacketTunnelNetworkSettingsWithTunnelRemoteAddress(address string) NEPacketTunnelNetworkSettings {
+func NewNEPacketTunnelNetworkSettingsWithTunnelRemoteAddress(address string) NEPacketTunnelNetworkSettings {
 	instance := getNEPacketTunnelNetworkSettingsClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithTunnelRemoteAddress:"), objc.String(address))
 	return NEPacketTunnelNetworkSettingsFromID(rv)
+}
+
+// Deprecated: Use [NewNEPacketTunnelNetworkSettingsWithTunnelRemoteAddress] instead.
+//
+//go:fix inline
+func NewPacketTunnelNetworkSettingsWithTunnelRemoteAddress(address string) NEPacketTunnelNetworkSettings {
+	return NewNEPacketTunnelNetworkSettingsWithTunnelRemoteAddress(address)
 }
 
 // The tunnel IP version 4 settings.

@@ -124,6 +124,13 @@ func NewNEFilterSettings() NEFilterSettings {
 	return rv
 }
 
+// Deprecated: Use [NewNEFilterSettings] instead.
+//
+//go:fix inline
+func NewFilterSettings() NEFilterSettings {
+	return NewNEFilterSettings()
+}
+
 // Creates a new settings instance from an array of rules and a default
 // action.
 //
@@ -139,10 +146,17 @@ func NewNEFilterSettings() NEFilterSettings {
 // See: https://developer.apple.com/documentation/NetworkExtension/NEFilterSettings/init(rules:defaultAction:)
 //
 // [NEFilterAction]: https://developer.apple.com/documentation/NetworkExtension/NEFilterAction
-func NewFilterSettingsWithRulesDefaultAction(rules []NEFilterRule, defaultAction NEFilterAction) NEFilterSettings {
+func NewNEFilterSettingsWithRulesDefaultAction(rules []NEFilterRule, defaultAction NEFilterAction) NEFilterSettings {
 	instance := getNEFilterSettingsClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithRules:defaultAction:"), objectivec.IObjectSliceToNSArray(rules), defaultAction)
 	return NEFilterSettingsFromID(rv)
+}
+
+// Deprecated: Use [NewNEFilterSettingsWithRulesDefaultAction] instead.
+//
+//go:fix inline
+func NewFilterSettingsWithRulesDefaultAction(rules []NEFilterRule, defaultAction NEFilterAction) NEFilterSettings {
+	return NewNEFilterSettingsWithRulesDefaultAction(rules, defaultAction)
 }
 
 // Creates a new settings instance from an array of rules and a default

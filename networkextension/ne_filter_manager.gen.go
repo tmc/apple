@@ -203,6 +203,13 @@ func NewNEFilterManager() NEFilterManager {
 	return rv
 }
 
+// Deprecated: Use [NewNEFilterManager] instead.
+//
+//go:fix inline
+func NewFilterManager() NEFilterManager {
+	return NewNEFilterManager()
+}
+
 // Load the filter configuration from the Network Extension preferences.
 //
 // completionHandler: A block that takes an [NSError] object. This block will be executed on the

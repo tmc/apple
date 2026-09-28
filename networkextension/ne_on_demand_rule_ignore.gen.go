@@ -88,3 +88,10 @@ func NewNEOnDemandRuleIgnore() NEOnDemandRuleIgnore {
 	rv := objc.Send[NEOnDemandRuleIgnore](objc.ID(class.class), objc.Sel("new"))
 	return rv
 }
+
+// Deprecated: Use [NewNEOnDemandRuleIgnore] instead.
+//
+//go:fix inline
+func NewOnDemandRuleIgnore() NEOnDemandRuleIgnore {
+	return NewNEOnDemandRuleIgnore()
+}

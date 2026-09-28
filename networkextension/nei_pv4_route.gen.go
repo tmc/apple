@@ -125,6 +125,13 @@ func NewNEIPv4Route() NEIPv4Route {
 	return rv
 }
 
+// Deprecated: Use [NewNEIPv4Route] instead.
+//
+//go:fix inline
+func NewIPv4Route() NEIPv4Route {
+	return NewNEIPv4Route()
+}
+
 // Initialize the [NEIPv4Route] object.
 //
 // address: An IPv4 address string. This string is combined with `subnetMask` to
@@ -134,10 +141,17 @@ func NewNEIPv4Route() NEIPv4Route {
 // specify the destination network of the route.
 //
 // See: https://developer.apple.com/documentation/NetworkExtension/NEIPv4Route/init(destinationAddress:subnetMask:)
-func NewIPv4RouteWithDestinationAddressSubnetMask(address string, subnetMask string) NEIPv4Route {
+func NewNEIPv4RouteWithDestinationAddressSubnetMask(address string, subnetMask string) NEIPv4Route {
 	instance := getNEIPv4RouteClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDestinationAddress:subnetMask:"), objc.String(address), objc.String(subnetMask))
 	return NEIPv4RouteFromID(rv)
+}
+
+// Deprecated: Use [NewNEIPv4RouteWithDestinationAddressSubnetMask] instead.
+//
+//go:fix inline
+func NewIPv4RouteWithDestinationAddressSubnetMask(address string, subnetMask string) NEIPv4Route {
+	return NewNEIPv4RouteWithDestinationAddressSubnetMask(address, subnetMask)
 }
 
 // Initialize the [NEIPv4Route] object.

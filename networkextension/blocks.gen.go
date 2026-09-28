@@ -11,6 +11,27 @@ import (
 	"github.com/tmc/apple/security"
 )
 
+// BoolHandler handles A block that the system calls after you call this method.
+//
+// Used by:
+//   - [NEProvider.DisplayMessageCompletionHandler]
+type BoolHandler = func(bool)
+
+// NewBoolBlock wraps a Go [BoolHandler] as an Objective-C block.
+// The caller must defer the returned cleanup function.
+//
+// Used by:
+//   - [NEProvider.DisplayMessageCompletionHandler]
+func NewBoolBlock(handler BoolHandler) (objc.ID, func()) {
+	if handler == nil {
+		return 0, func() {}
+	}
+	block := objc.NewBlock(func(b objc.Block, primitiveVal bool) {
+		handler(primitiveVal)
+	})
+	return objc.ID(block), func() { block.Release() }
+}
+
 // DataErrorHandler handles A block that will be executed by the system on an internal system thread when some data is read from the flow.
 // The error can be type-asserted to *foundation.NSError for Domain, Code, and UserInfo.
 //
@@ -191,16 +212,16 @@ func NewNEAppProxyProviderManagerArrayErrorBlock(handler NEAppProxyProviderManag
 	return objc.ID(block), func() { block.Release() }
 }
 
-// NEFilterPacketProviderVerdictNEFilterPacketContextOS_nw_interfaceObjectIntUnsafePointerUint32Handler is the signature for a completion handler block.
-type NEFilterPacketProviderVerdictNEFilterPacketContextOS_nw_interfaceObjectIntUnsafePointerUint32Handler = func(*NEFilterPacketContext, *objectivec.Object, int, unsafe.Pointer, uint32) NEFilterPacketProviderVerdict
+// NEFilterPacketProviderVerdictNEFilterPacketContextOS_nw_interfaceObjectIntUnsafePointerUint64Handler is the signature for a completion handler block.
+type NEFilterPacketProviderVerdictNEFilterPacketContextOS_nw_interfaceObjectIntUnsafePointerUint64Handler = func(*NEFilterPacketContext, *objectivec.Object, int, unsafe.Pointer, uint64) NEFilterPacketProviderVerdict
 
-// NewNEFilterPacketProviderVerdictNEFilterPacketContextOS_nw_interfaceObjectIntUnsafePointerUint32Block wraps a Go [NEFilterPacketProviderVerdictNEFilterPacketContextOS_nw_interfaceObjectIntUnsafePointerUint32Handler] as an Objective-C block.
+// NewNEFilterPacketProviderVerdictNEFilterPacketContextOS_nw_interfaceObjectIntUnsafePointerUint64Block wraps a Go [NEFilterPacketProviderVerdictNEFilterPacketContextOS_nw_interfaceObjectIntUnsafePointerUint64Handler] as an Objective-C block.
 // The caller must defer the returned cleanup function.
-func NewNEFilterPacketProviderVerdictNEFilterPacketContextOS_nw_interfaceObjectIntUnsafePointerUint32Block(handler NEFilterPacketProviderVerdictNEFilterPacketContextOS_nw_interfaceObjectIntUnsafePointerUint32Handler) (objc.ID, func()) {
+func NewNEFilterPacketProviderVerdictNEFilterPacketContextOS_nw_interfaceObjectIntUnsafePointerUint64Block(handler NEFilterPacketProviderVerdictNEFilterPacketContextOS_nw_interfaceObjectIntUnsafePointerUint64Handler) (objc.ID, func()) {
 	if handler == nil {
 		return 0, func() {}
 	}
-	block := objc.NewBlock(func(b objc.Block, resultID objc.ID, extra0ID objc.ID, extra1 int, extra2 unsafe.Pointer, extra3 uint32) NEFilterPacketProviderVerdict {
+	block := objc.NewBlock(func(b objc.Block, resultID objc.ID, extra0ID objc.ID, extra1 int, extra2 unsafe.Pointer, extra3 uint64) NEFilterPacketProviderVerdict {
 		var result *NEFilterPacketContext
 		if resultID != 0 {
 			objc.Send[objc.ID](resultID, objc.Sel("retain"))

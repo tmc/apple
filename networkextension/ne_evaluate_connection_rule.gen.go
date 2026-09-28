@@ -143,6 +143,13 @@ func NewNEEvaluateConnectionRule() NEEvaluateConnectionRule {
 	return rv
 }
 
+// Deprecated: Use [NewNEEvaluateConnectionRule] instead.
+//
+//go:fix inline
+func NewEvaluateConnectionRule() NEEvaluateConnectionRule {
+	return NewNEEvaluateConnectionRule()
+}
+
 // Initialize an [NEEvaluateConnectionRule] instance with a list of
 // destination host domains and an action.
 //
@@ -158,10 +165,17 @@ func NewNEEvaluateConnectionRule() NEEvaluateConnectionRule {
 // action: The action to apply for connections matching the rule.
 //
 // See: https://developer.apple.com/documentation/NetworkExtension/NEEvaluateConnectionRule/init(matchDomains:andAction:)
-func NewEvaluateConnectionRuleWithMatchDomainsAndAction(domains []string, action NEEvaluateConnectionRuleAction) NEEvaluateConnectionRule {
+func NewNEEvaluateConnectionRuleWithMatchDomainsAndAction(domains []string, action NEEvaluateConnectionRuleAction) NEEvaluateConnectionRule {
 	instance := getNEEvaluateConnectionRuleClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithMatchDomains:andAction:"), objectivec.StringSliceToNSArray(domains), action)
 	return NEEvaluateConnectionRuleFromID(rv)
+}
+
+// Deprecated: Use [NewNEEvaluateConnectionRuleWithMatchDomainsAndAction] instead.
+//
+//go:fix inline
+func NewEvaluateConnectionRuleWithMatchDomainsAndAction(domains []string, action NEEvaluateConnectionRuleAction) NEEvaluateConnectionRule {
+	return NewNEEvaluateConnectionRuleWithMatchDomainsAndAction(domains, action)
 }
 
 // Initialize an [NEEvaluateConnectionRule] instance with a list of

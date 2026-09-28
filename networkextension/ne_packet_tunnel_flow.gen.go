@@ -123,6 +123,13 @@ func NewNEPacketTunnelFlow() NEPacketTunnelFlow {
 	return rv
 }
 
+// Deprecated: Use [NewNEPacketTunnelFlow] instead.
+//
+//go:fix inline
+func NewPacketTunnelFlow() NEPacketTunnelFlow {
+	return NewNEPacketTunnelFlow()
+}
+
 // Read multiple IP packets from the TUN interface.
 //
 // See: https://developer.apple.com/documentation/NetworkExtension/NEPacketTunnelFlow/readPacketObjects(completionHandler:)

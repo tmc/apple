@@ -121,15 +121,29 @@ func NewNETransparentProxyNetworkSettings() NETransparentProxyNetworkSettings {
 	return rv
 }
 
+// Deprecated: Use [NewNETransparentProxyNetworkSettings] instead.
+//
+//go:fix inline
+func NewTransparentProxyNetworkSettings() NETransparentProxyNetworkSettings {
+	return NewNETransparentProxyNetworkSettings()
+}
+
 // Initialize a [NETunnelNetworkSettings] object.
 //
 // address: The IP address of the tunnel server.
 //
 // See: https://developer.apple.com/documentation/NetworkExtension/NETunnelNetworkSettings/init(tunnelRemoteAddress:)
-func NewTransparentProxyNetworkSettingsWithTunnelRemoteAddress(address string) NETransparentProxyNetworkSettings {
+func NewNETransparentProxyNetworkSettingsWithTunnelRemoteAddress(address string) NETransparentProxyNetworkSettings {
 	instance := getNETransparentProxyNetworkSettingsClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithTunnelRemoteAddress:"), objc.String(address))
 	return NETransparentProxyNetworkSettingsFromID(rv)
+}
+
+// Deprecated: Use [NewNETransparentProxyNetworkSettingsWithTunnelRemoteAddress] instead.
+//
+//go:fix inline
+func NewTransparentProxyNetworkSettingsWithTunnelRemoteAddress(address string) NETransparentProxyNetworkSettings {
+	return NewNETransparentProxyNetworkSettingsWithTunnelRemoteAddress(address)
 }
 
 // An array of rules that collectively specify what traffic to route through

@@ -88,3 +88,10 @@ func NewNEOnDemandRuleDisconnect() NEOnDemandRuleDisconnect {
 	rv := objc.Send[NEOnDemandRuleDisconnect](objc.ID(class.class), objc.Sel("new"))
 	return rv
 }
+
+// Deprecated: Use [NewNEOnDemandRuleDisconnect] instead.
+//
+//go:fix inline
+func NewOnDemandRuleDisconnect() NEOnDemandRuleDisconnect {
+	return NewNEOnDemandRuleDisconnect()
+}
