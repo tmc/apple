@@ -4,8 +4,6 @@ package objcbridge
 import (
 	"errors"
 	"fmt"
-	"reflect"
-	"strings"
 	"sync"
 	"unsafe"
 
@@ -34,108 +32,7 @@ func AddMethods(cls objc.Class, className string, methods []objc.MethodDef) erro
 }
 
 func methodTypeEncoding(fn any) (string, error) {
-	typ := reflect.TypeOf(fn)
-	if typ == nil || typ.Kind() != reflect.Func || reflect.ValueOf(fn).IsNil() {
-		return "", errors.New("method implementation is not a function")
-	}
-	if typ.IsVariadic() {
-		return "", errors.New("method implementation is variadic")
-	}
-	if typ.NumIn() < 2 || typ.In(0) != reflect.TypeFor[objc.ID]() || typ.In(1) != reflect.TypeFor[objc.SEL]() {
-		return "", errors.New("method implementation must start with objc.ID and objc.SEL")
-	}
-
-	var encoding strings.Builder
-	switch typ.NumOut() {
-	case 0:
-		encoding.WriteByte('v')
-	case 1:
-		value, err := encodeMethodType(typ.Out(0), false)
-		if err != nil {
-			return "", err
-		}
-		encoding.WriteString(value)
-	default:
-		return "", errors.New("method implementation has more than one result")
-	}
-	for i := range typ.NumIn() {
-		value, err := encodeMethodType(typ.In(i), false)
-		if err != nil {
-			return "", err
-		}
-		encoding.WriteString(value)
-	}
-	return encoding.String(), nil
-}
-
-func encodeMethodType(typ reflect.Type, insidePointer bool) (string, error) {
-	switch typ {
-	case reflect.TypeFor[objc.Class]():
-		return "#", nil
-	case reflect.TypeFor[objc.ID]():
-		return "@", nil
-	case reflect.TypeFor[objc.Block]():
-		return "@?", nil
-	case reflect.TypeFor[objc.SEL]():
-		return ":", nil
-	}
-
-	switch typ.Kind() {
-	case reflect.Bool:
-		return "B", nil
-	case reflect.Int:
-		return "q", nil
-	case reflect.Int8:
-		return "c", nil
-	case reflect.Int16:
-		return "s", nil
-	case reflect.Int32:
-		return "i", nil
-	case reflect.Int64:
-		return "q", nil
-	case reflect.Uint:
-		return "Q", nil
-	case reflect.Uint8:
-		return "C", nil
-	case reflect.Uint16:
-		return "S", nil
-	case reflect.Uint32:
-		return "I", nil
-	case reflect.Uint64:
-		return "Q", nil
-	case reflect.Uintptr:
-		return "Q", nil
-	case reflect.Float32:
-		return "f", nil
-	case reflect.Float64:
-		return "d", nil
-	case reflect.Pointer:
-		value, err := encodeMethodType(typ.Elem(), true)
-		return "^" + value, err
-	case reflect.Struct:
-		if insidePointer {
-			return "{" + typ.Name() + "}", nil
-		}
-		var encoding strings.Builder
-		encoding.WriteByte('{')
-		encoding.WriteString(typ.Name())
-		encoding.WriteByte('=')
-		for i := range typ.NumField() {
-			value, err := encodeMethodType(typ.Field(i).Type, false)
-			if err != nil {
-				return "", err
-			}
-			encoding.WriteString(value)
-		}
-		encoding.WriteByte('}')
-		return encoding.String(), nil
-	case reflect.UnsafePointer:
-		return "^v", nil
-	case reflect.String:
-		return "*", nil
-	default:
-		return "", fmt.Errorf("unsupported method type %v", typ)
-	}
+	return objc.MethodTypeEncoding(fn)
 }
 
 // AddProtocols declares that cls conforms to each protocol.

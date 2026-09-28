@@ -704,21 +704,119 @@ var (
 	objc_autoreleasePoolPush func() uintptr
 	objc_autoreleasePoolPop  func(uintptr)
 	libobjc                  uintptr
+	libObjCOnce              sync.Once
 )
 
 func ensureLibObjC() {
-	if libobjc != 0 {
-		return
+	libObjCOnce.Do(func() {
+		var err error
+		libobjc, err = purego.Dlopen("libobjc.A.dylib", purego.RTLD_GLOBAL)
+		if err != nil {
+			panic(err)
+		}
+		purego.RegisterLibFunc(&class_addMethod, libobjc, "class_addMethod")
+		purego.RegisterLibFunc(&objc_registerClassPair, libobjc, "objc_registerClassPair")
+		purego.RegisterLibFunc(&objc_autoreleasePoolPush, libobjc, "objc_autoreleasePoolPush")
+		purego.RegisterLibFunc(&objc_autoreleasePoolPop, libobjc, "objc_autoreleasePoolPop")
+	})
+}
+
+// MethodTypeEncoding returns the Objective-C type encoding for a Go method
+// implementation. The function must not be variadic and may return at most
+// one value.
+func MethodTypeEncoding(fn any) (string, error) {
+	typ := reflect.TypeOf(fn)
+	if typ == nil || typ.Kind() != reflect.Func || reflect.ValueOf(fn).IsNil() {
+		return "", errors.New("method implementation is not a function")
 	}
-	var err error
-	libobjc, err = purego.Dlopen("libobjc.A.dylib", purego.RTLD_GLOBAL)
-	if err != nil {
-		panic(err)
+	if typ.IsVariadic() {
+		return "", errors.New("method implementation is variadic")
 	}
-	purego.RegisterLibFunc(&class_addMethod, libobjc, "class_addMethod")
-	purego.RegisterLibFunc(&objc_registerClassPair, libobjc, "objc_registerClassPair")
-	purego.RegisterLibFunc(&objc_autoreleasePoolPush, libobjc, "objc_autoreleasePoolPush")
-	purego.RegisterLibFunc(&objc_autoreleasePoolPop, libobjc, "objc_autoreleasePoolPop")
+	if typ.NumIn() < 2 || typ.In(0) != reflect.TypeFor[ID]() || typ.In(1) != reflect.TypeFor[SEL]() {
+		return "", errors.New("method implementation must start with objc.ID and objc.SEL")
+	}
+	if typ.NumOut() > 1 {
+		return "", errors.New("method implementation has more than one result")
+	}
+	var encoding strings.Builder
+	if typ.NumOut() == 0 {
+		encoding.WriteByte('v')
+	} else {
+		value, err := objcTypeEncoding(typ.Out(0), false)
+		if err != nil {
+			return "", err
+		}
+		encoding.WriteString(value)
+	}
+	for i := range typ.NumIn() {
+		value, err := objcTypeEncoding(typ.In(i), false)
+		if err != nil {
+			return "", err
+		}
+		encoding.WriteString(value)
+	}
+	return encoding.String(), nil
+}
+
+func objcTypeEncoding(typ reflect.Type, insidePointer bool) (string, error) {
+	switch typ {
+	case reflect.TypeFor[Class]():
+		return "#", nil
+	case reflect.TypeFor[ID]():
+		return "@", nil
+	case reflect.TypeFor[Block]():
+		return "@?", nil
+	case reflect.TypeFor[SEL]():
+		return ":", nil
+	}
+	switch typ.Kind() {
+	case reflect.Bool:
+		return "B", nil
+	case reflect.Int, reflect.Int64:
+		return "q", nil
+	case reflect.Int8:
+		return "c", nil
+	case reflect.Int16:
+		return "s", nil
+	case reflect.Int32:
+		return "i", nil
+	case reflect.Uint, reflect.Uint64, reflect.Uintptr:
+		return "Q", nil
+	case reflect.Uint8:
+		return "C", nil
+	case reflect.Uint16:
+		return "S", nil
+	case reflect.Uint32:
+		return "I", nil
+	case reflect.Float32:
+		return "f", nil
+	case reflect.Float64:
+		return "d", nil
+	case reflect.UnsafePointer:
+		return "^v", nil
+	case reflect.String:
+		return "*", nil
+	case reflect.Pointer:
+		value, err := objcTypeEncoding(typ.Elem(), true)
+		return "^" + value, err
+	case reflect.Struct:
+		if insidePointer {
+			return "{" + typ.Name() + "}", nil
+		}
+		var encoding strings.Builder
+		encoding.WriteString("{" + typ.Name() + "=")
+		for i := range typ.NumField() {
+			value, err := objcTypeEncoding(typ.Field(i).Type, false)
+			if err != nil {
+				return "", err
+			}
+			encoding.WriteString(value)
+		}
+		encoding.WriteByte('}')
+		return encoding.String(), nil
+	default:
+		return "", fmt.Errorf("unsupported method type %v", typ)
+	}
 }
 
 // AutoreleasePool executes fn within an Objective-C autorelease pool.

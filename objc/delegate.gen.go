@@ -6,7 +6,6 @@ import (
 	"errors"
 	"fmt"
 	"reflect"
-	"strings"
 	"sync"
 	"sync/atomic"
 
@@ -351,91 +350,8 @@ func protocolMethodTypes(proto *Protocol, sel SEL) string {
 // Go signature, for a method its protocol does not describe.
 func delegateMethodTypes(fn any) (string, error) {
 	typ := reflect.TypeOf(fn)
-	if typ == nil || typ.Kind() != reflect.Func {
-		return "", errors.New("implementation is not a function")
+	if typ != nil && typ.Kind() == reflect.Func && typ.NumOut() == 1 && (typ.Out(0).Kind() == reflect.Float32 || typ.Out(0).Kind() == reflect.Float64) {
+		return "", errors.New("floating-point callback returns are not supported by purego")
 	}
-	var b strings.Builder
-	switch typ.NumOut() {
-	case 0:
-		b.WriteByte('v')
-	case 1:
-		if typ.Out(0).Kind() == reflect.Float32 || typ.Out(0).Kind() == reflect.Float64 {
-			return "", errors.New("floating-point callback returns are not supported by purego")
-		}
-		enc, err := delegateTypeEncoding(typ.Out(0), false)
-		if err != nil {
-			return "", err
-		}
-		b.WriteString(enc)
-	default:
-		return "", errors.New("implementation has more than one result")
-	}
-	for i := range typ.NumIn() {
-		enc, err := delegateTypeEncoding(typ.In(i), false)
-		if err != nil {
-			return "", err
-		}
-		b.WriteString(enc)
-	}
-	return b.String(), nil
-}
-
-func delegateTypeEncoding(typ reflect.Type, insidePointer bool) (string, error) {
-	switch typ {
-	case reflect.TypeFor[Class]():
-		return "#", nil
-	case reflect.TypeFor[ID]():
-		return "@", nil
-	case reflect.TypeFor[Block]():
-		return "@?", nil
-	case reflect.TypeFor[SEL]():
-		return ":", nil
-	}
-	switch typ.Kind() {
-	case reflect.Bool:
-		return "B", nil
-	case reflect.Int, reflect.Int64:
-		return "q", nil
-	case reflect.Int8:
-		return "c", nil
-	case reflect.Int16:
-		return "s", nil
-	case reflect.Int32:
-		return "i", nil
-	case reflect.Uint, reflect.Uint64, reflect.Uintptr:
-		return "Q", nil
-	case reflect.Uint8:
-		return "C", nil
-	case reflect.Uint16:
-		return "S", nil
-	case reflect.Uint32:
-		return "I", nil
-	case reflect.Float32:
-		return "f", nil
-	case reflect.Float64:
-		return "d", nil
-	case reflect.UnsafePointer:
-		return "^v", nil
-	case reflect.String:
-		return "*", nil
-	case reflect.Pointer:
-		enc, err := delegateTypeEncoding(typ.Elem(), true)
-		return "^" + enc, err
-	case reflect.Struct:
-		if insidePointer {
-			return "{" + typ.Name() + "}", nil
-		}
-		var b strings.Builder
-		b.WriteString("{" + typ.Name() + "=")
-		for i := range typ.NumField() {
-			enc, err := delegateTypeEncoding(typ.Field(i).Type, false)
-			if err != nil {
-				return "", err
-			}
-			b.WriteString(enc)
-		}
-		b.WriteByte('}')
-		return b.String(), nil
-	}
-	return "", fmt.Errorf("unsupported type %v", typ)
+	return MethodTypeEncoding(fn)
 }

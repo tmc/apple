@@ -4,12 +4,21 @@ package objc
 
 import (
 	"errors"
+	"sync"
 	"testing"
 
 	pobjc "github.com/ebitengine/purego/objc"
 )
 
 var _ func(Class, SEL, IMP, string) bool = AddMethod
+
+func TestEnsureLibObjCConcurrent(t *testing.T) {
+	var wg sync.WaitGroup
+	for range 32 {
+		wg.Go(ensureLibObjC)
+	}
+	wg.Wait()
+}
 
 func TestGetClassIsExact(t *testing.T) {
 	const (
