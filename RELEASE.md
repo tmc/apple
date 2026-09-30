@@ -88,8 +88,11 @@ bindings in `foundation` and `quartzcore` come from `9e485534160`.
 
 The GTShaderProfiler loader comes from `appledocs` `d9a5ac919f`, which also
 contains the nested private override and parameter-emission fixes. The loader
-path-selection tests and generator suites pass locally. Loading with the
-selected Xcode-beta installation on macOS 27 remains unverified.
+path-selection tests and generator suites pass locally. On macOS 27 with
+Xcode-beta 27 installed, the old loader fails and the new loader loads the
+framework and returns its `AppleGPU` name. Both beta fallback with Command
+Line Tools selected and explicit `DEVELOPER_DIR` selection pass. This
+qualifies the loader and name call, not the full private framework ABI.
 
 The private packages do not regenerate byte for byte from the current
 generator. Regenerating the eight census packages changes 551 files: 385 only
