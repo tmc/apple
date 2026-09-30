@@ -49,6 +49,10 @@ Other changes:
 - `x/espresso`: `Trainer.MoveToGPU` passes the GPU index as `int32`.
 - `examples/avfoundation/capture` is a new camera and microphone example.
 - purego is updated to v0.11.1.
+- `private/xcode/gtshaderprofiler` finds its framework in the Xcode selected
+  by `DEVELOPER_DIR` or `xcode-select`, with fallbacks to `Xcode.app` and
+  `Xcode-beta.app`. Entries in `APPLE_GTSHADERPROFILER_FRAMEWORK_PATH` are
+  tried first.
 
 ### Known issues
 
@@ -64,7 +68,11 @@ functions carry such a citation in their doc comment, which pkg.go.dev renders.
 The generator should emit a repository-relative path.
 
 `go vet ./...` reports 1150 findings, up from 660 at `v0.6.18`.
-`go build ./...` and `go test ./...` are clean.
+`go build ./...` is clean. Local qualification ran
+`go test -p=2 -count=1 ./...` with the default test vet checks. Five
+ANE-related packages failed with a custom `TMPDIR` and passed when rerun
+with the standard macOS temporary directory; all other packages passed
+in the full run.
 
 `private/xcode/gtshaderprofiler.ExecutionHistoryCacheKey` is declared as a
 16-byte struct, but its runtime encoding is an 8-byte union.
@@ -77,6 +85,11 @@ The public packages come from `appledocs` `54a1d153b8b`, run with
 `--constructor-aliases --skip-deprecated=0`, one `go generate` per package on a
 cold parsed cache. Two cold full runs produce byte-identical trees. The census
 bindings in `foundation` and `quartzcore` come from `9e485534160`.
+
+The GTShaderProfiler loader comes from `appledocs` `d9a5ac919f`, which also
+contains the nested private override and parameter-emission fixes. The loader
+path-selection tests and generator suites pass locally. Loading with the
+selected Xcode-beta installation on macOS 27 remains unverified.
 
 The private packages do not regenerate byte for byte from the current
 generator. Regenerating the eight census packages changes 551 files: 385 only
