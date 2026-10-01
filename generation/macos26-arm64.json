@@ -8,7 +8,7 @@
   "compiler_sha256": "7def90dd8829726686213a747fc5bff1583df933dae5edc55d755479e0bfe00a",
   "libclang_sha256": "b6b3c42e36a977f8093698a9553a8ed5e4bf9782dbb5bb8c0c8d4523ef6cc5d7",
   "target": "arm64-apple-macosx26.0",
-  "api_ceiling": "26.0",
+  "api_ceiling": "26.5",
   "runtime_floor": "26.0",
   "skip_deprecated": "0"
 }

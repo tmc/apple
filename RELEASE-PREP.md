@@ -2,9 +2,10 @@
 
 The generation profile is [generation/macos26-arm64.json](generation/macos26-arm64.json).
 It pins SDK 26.5 build 25F70 and the compiler/libclang hashes used for this
-candidate. It selects arm64 deployment 26.0, API ceiling 26.0, intended runtime
+candidate. It selects arm64 deployment 26.0, API ceiling 26.5, intended runtime
 floor 26.0, and retains deprecated declarations. Installation paths are supplied
-separately. This policy does not prove execution on macOS 26.0; the current
+separately. The API ceiling retains SDK 26.5 declarations, including existing
+macOS 26.4 Metal APIs, while excluding later introductions. This policy does not prove execution on macOS 26.0; the current
 native measurements were made on macOS 26.6.2.
 
 Build one applegen binary from an exact appledocs source revision. Use isolated
