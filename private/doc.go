@@ -15,6 +15,8 @@
 
 //go:generate applegen-bootstrap --private --extra-flags=--framework-path=/System/Library/Frameworks/ApplicationServices.framework/Versions/A/Frameworks/HIServices.framework/Versions/A/HIServices HIServices
 
+//go:generate applegen-bootstrap --private -f "DVTInstrumentsFoundation" --extra-flags=--framework-path=/Applications/Xcode.app/Contents/SharedFrameworks/DVTInstrumentsFoundation.framework/Versions/A/DVTInstrumentsFoundation
+
 // Package private holds bindings to Apple API that carries no support
 // contract: symbols that are undocumented, may change or disappear between
 // OS releases, and will not pass App Store review.
