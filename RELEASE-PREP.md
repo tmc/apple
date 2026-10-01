@@ -8,6 +8,9 @@ separately. The API ceiling retains SDK 26.5 declarations, including existing
 macOS 26.4 Metal APIs, while excluding later introductions. This policy does not prove execution on macOS 26.0; the current
 native measurements were made on macOS 26.6.2.
 
+Availability still applies to each API. Exporting a macOS 26.4 declaration does
+not make it callable on macOS 26.0.
+
 Build one applegen binary from an exact appledocs source revision. Use isolated
 output snapshots and an immutable sibling binding tree. Inspect the complete
 directive sweep before generation:
@@ -15,7 +18,7 @@ directive sweep before generation:
 ```sh
 applegen regen "$candidate" --binary "$generator" --strict \
   --generation-profile "$candidate/generation/macos26-arm64.json" \
-  --sibling-root "$siblings" --dry-run
+  --sibling-root "$siblings" --input "$docs" --readonly --dry-run
 ```
 
 Remove `--dry-run` only after checking every directive and skipped package.
