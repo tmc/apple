@@ -1,52 +1,70 @@
 # Preparing a macOS 26 release
 
-The generation profile is [generation/macos26-arm64.json](generation/macos26-arm64.json).
-It pins SDK 26.5 build 25F70 and the compiler/libclang hashes used for this
-candidate. It selects arm64 deployment 26.0, API ceiling 26.5, intended runtime
-floor 26.0, and retains deprecated declarations. Installation paths are supplied
-separately. The API ceiling retains SDK 26.5 declarations, including existing
-macOS 26.4 Metal APIs, while excluding later introductions. This policy does not prove execution on macOS 26.0; the current
-native measurements were made on macOS 26.6.2.
+The reviewed profile is [generation/macos26-arm64.json](generation/macos26-arm64.json).
+It pins SDK 26.5 build 25F70 and compiler/libclang hashes, arm64 deployment 26.0,
+API ceiling 26.5, intended runtime floor 26.0, and retention of deprecated APIs.
+Select the actual Xcode with `DEVELOPER_DIR`, its SDK with `SDKROOT`, and
+`MACOSX_DEPLOYMENT_TARGET=26.0`. Capture those tools with applegen's `profile`
+command and compare the result with the reviewed profile before generation.
+Installation paths are not part of the portable profile.
 
-Availability still applies to each API. Exporting a macOS 26.4 declaration does
-not make it callable on macOS 26.0.
+The API ceiling and runtime floor are separate. Availability still applies to
+each exported API; exporting a macOS 26.4 declaration does not make it callable
+on 26.0. Current native measurements on macOS 26.6.2 do not qualify the 26.0
+runtime floor.
 
-Build one applegen binary from an exact appledocs source revision. Use isolated
-output snapshots and an immutable sibling binding tree. Inspect the complete
-directive sweep before generation:
-
-Set `docs` to a frozen cache root containing
+Build one retained generator binary from an exact clean appledocs revision.
+Use two fresh equivalent Apple source worktrees, an immutable sibling binding
+tree, and a frozen public cache root containing
 `developer.apple.com/tutorials/data/documentation`. A bare documentation
-directory can leave actual reads on the ambient cache in the current driver.
+directory can leave reads on the ambient cache in the current driver. Retain
+source, profile, tools, documentation and sibling identities before and after
+both runs.
+
+In the pinned Darwin/arm64 Go 1.25.0 context, inspect the complete dry run:
 
 ```sh
-applegen regen "$candidate" --binary "$generator" --strict \
-  --generation-profile "$candidate/generation/macos26-arm64.json" \
-  --sibling-root "$siblings" --input "$docs" --readonly --dry-run
+export GOWORK=off GOOS=darwin GOARCH=arm64 GOTOOLCHAIN=go1.25.0
+export GOFLAGS=-mod=readonly
+export NO_CACHE=1 APPLEGEN_OWNERSHIP_CACHE=off APPLEGEN_KEEP_TMP=1
+"$generator" regen "$candidate" --binary "$generator" --strict \
+  --generation-profile "$profile" --sibling-root "$siblings" \
+  --input "$docs" --readonly --packed \
+  --verify-goos darwin --verify-goarch arm64 --dry-run
 ```
 
-Remove `--dry-run` only after checking every directive and skipped package.
-Repeat generation sequentially from equivalent snapshots with the same binary
-and inputs. Preserve each package's complete flags, including constructor
-aliases, prefixes, and deprecation policy. Compare emitted file populations and
-contents; record the exact generator binary hash and package provenance.
+Preserve every original shipping directive flag, including prefixes,
+constructor aliases and deprecation policy. Inventory all directives, emitted
+packages and exclusions; do not qualify a filtered sweep as full generation.
+The current reviewed scope is 103 directives, 104 emitted packages and 16
+private native scopes, subject to actual source/dry-run inventory verification.
 
-The common documentation input applies to public directives. Private and
-private-companion directives retain their manifest and native discovery inputs.
-Pin those images separately, including shared-cache UUIDs and hashes where
-applicable, and compare their identities before and after both runs. Set
-`APPLEGEN_KEEP_TMP=1` to retain each actual synthetic input. Preserve its
-prepared manifest, signature-gated manifest, options, and documentation bytes;
-verify that the prepared manifest hash matches the recorded options. A public
-docs snapshot and generation profile alone do not qualify private inputs.
+Common `--input` pins public documentation children only. Private and
+private-companion directives retain their own manifest/discovery inputs;
+runtime bootstrap is separate. Qualify all actual private images, including
+loaded paths, OS build, hashes and shared-cache UUIDs where applicable. Retain
+actual synthetic documents, prepared and gated manifests, and options. The
+prepared manifest hash must match the options identity. Public docs and a
+profile alone do not qualify private inputs.
 
-Run the signature gates, standalone default package tests, full vet, native
-layout checks for repaired records, and exact-candidate downstream checks.
-Retain failures and skips individually. Default tests cannot establish tagged
-consumer behavior; gputrace's additional tag is `gputrace_private_bindings`.
-Fixture parsing does not establish live GPU capture or replay.
+Run the two cold generations sequentially with the same binary, environment and
+inputs. Require the first run's successful completion, provenance/input checks
+and native qualification before starting the second. Compare complete emitted
+populations and contents; retain failures and classify metadata differences.
 
-The candidate is still under qualification. Do not treat this profile, a dry
-run, or a successful representative package check as a complete release pass.
-Follow appledocs' `docs/macos26-release.md` for the full evidence requirements.
-Keep existing release tags intact. Local preparation does not publish or push.
+Require all five signature gates, native layout/enum/payload-adapter checks,
+full standalone build/tests/vet and generator build/tests/vet in the explicitly
+pinned Go 1.25.6 qualification context. Test the nested apple-vet module
+separately, build it from its own module directory, and require a positive
+original release-gate Bad/Good canary and an additional unpinned-block canary
+with the same retained analyzer binary before the whole-candidate scan.
+Review full-module API changes against v0.6.20; an apidiff exit of zero does not
+mean compatibility. Test the exact consumer snapshot against the final candidate
+in both default and `gputrace_private_bindings` contexts. Retain fixture and
+dependency identities. Synthetic adapter/trace fixtures do not establish live
+GPU capture, replay, future private-image behavior or missing physical runtimes.
+
+Whole-candidate qualification is still pending. Follow appledocs'
+`docs/macos26-release.md` for exact profile capture, generation, test and API
+commands and evidence requirements. Preserve historical `RELEASE.md` and all
+existing tags. Local preparation does not publish or push.
