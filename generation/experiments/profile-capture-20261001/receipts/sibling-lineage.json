@@ -1,0 +1,27 @@
+{
+  "apple_input_commit": "4e737632a481f97b231f35f958c9cbf9cf5f863c",
+  "compared_tracked_blobs": 7188,
+  "missing": [],
+  "mismatched": [],
+  "extra_files": [],
+  "comparison": "Git blob object hashes over every tracked sibling file; symlink target bytes used for symlinks",
+  "source_artifact_commit": "436575a0f9e38ac4b9e2a3f5d07f249763da8b46",
+  "package_sources": {
+    "out26-1": {
+      "non_output_files_checked": 2,
+      "mismatched_or_missing": []
+    },
+    "out26-2": {
+      "non_output_files_checked": 2,
+      "mismatched_or_missing": []
+    },
+    "out27-1": {
+      "non_output_files_checked": 2,
+      "mismatched_or_missing": []
+    },
+    "out27-2": {
+      "non_output_files_checked": 2,
+      "mismatched_or_missing": []
+    }
+  }
+}

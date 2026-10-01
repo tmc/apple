@@ -1,0 +1,48 @@
+{
+  "generator_binary_sha256": "fc7a4743d00eb8910f96ed1adb9ae9d79f089973c99a55e38c861c671e17a2e4",
+  "generator_source_commit": "8b2f09bc2a685aed7533d3f4085e1f852ee5be4b",
+  "generator_binary_built_before_commit": true,
+  "apple_input_commit": "4e737632a481f97b231f35f958c9cbf9cf5f863c",
+  "scope": "CoreFoundation only; no runtime or full ABI qualification",
+  "profiles": {
+    "26": {
+      "strict_runs": 2,
+      "provenance_checks": 2,
+      "emitted_files": 9,
+      "emitted_hashes_equal": true,
+      "compared_input_components": {
+        "docs": "51868d2cdd3b599d67a34afe2103890bc4ba65b92ddd9e8b84eda8d436ccae8d",
+        "tools": "66bd9c5d2f65214a8714bdf061c9557a3bba26ddcd4ea0cd15d0b0552e2a79bc",
+        "siblings": "937557f8e529fe41ba9e888f929709bd5aa96c1b3178b6d38110943235cd779f",
+        "package_sources": "cbf107ca2e4fdb07a6071a23f48c622f7222cc42db2075142cf67275d068e6e8",
+        "generator": "fc7a4743d00eb8910f96ed1adb9ae9d79f089973c99a55e38c861c671e17a2e4",
+        "profile_key": "286e6f46838b14b0d823529d6609f896d10153790a51cb577c45bd2f3e66bf86"
+      },
+      "sdk": {
+        "version": "26.5",
+        "build": "25F70"
+      }
+    },
+    "27": {
+      "strict_runs": 2,
+      "provenance_checks": 2,
+      "emitted_files": 9,
+      "emitted_hashes_equal": true,
+      "compared_input_components": {
+        "docs": "51868d2cdd3b599d67a34afe2103890bc4ba65b92ddd9e8b84eda8d436ccae8d",
+        "tools": "e2a9ba21202abbd61336246d19b717d2b1dd8128daa1f7558fbf481b670261bc",
+        "siblings": "937557f8e529fe41ba9e888f929709bd5aa96c1b3178b6d38110943235cd779f",
+        "package_sources": "cbf107ca2e4fdb07a6071a23f48c622f7222cc42db2075142cf67275d068e6e8",
+        "generator": "fc7a4743d00eb8910f96ed1adb9ae9d79f089973c99a55e38c861c671e17a2e4",
+        "profile_key": "872b952473329c99680bd280284d89663098bfeb5ddca1cac48912a8674c2928"
+      },
+      "sdk": {
+        "version": "27.0",
+        "build": "26A5406c"
+      }
+    }
+  },
+  "evidence_status": "historical experiment; API ceiling26.0/27.0; not current ceiling26.5 qualification",
+  "source_artifact_commit": "436575a0f9e38ac4b9e2a3f5d07f249763da8b46",
+  "input_commit_correction": "corrected malformed 37-character transcription to exact v0.6.20 commit; receipt input digests unchanged"
+}

@@ -1,0 +1,51 @@
+{
+  "binary_sha": "fc7a4743d00eb8910f96ed1adb9ae9d79f089973c99a55e38c861c671e17a2e4",
+  "started_at": "2026-10-01T07:32:20.990036Z",
+  "module_root": "/Users/tmc/tmp/apple-profile-D3A5758F/out26-1",
+  "frameworks": [
+    {
+      "sibling_root": "/Users/tmc/tmp/apple-profile-D3A5758F/siblings",
+      "inputs_compared": true,
+      "output": {
+        "directory": "corefoundation",
+        "files": {
+          "constants.gen.go": "69c63aafdac150ded5336efe685cd6aa164628bff08a4e8a3f838ee30d3d6240",
+          "corefoundation_inline_helpers.gen.go": "538272c9d4826e147b4c859bc8558027af72c2bc2bde791361b10b83bad272c9",
+          "doc.gen.go": "dfefed889e077be055a06a90083edb572f7e0b42c156515daf764f0a0fcc2025",
+          "enums.gen.go": "c6309dbcad6028864904333f894c4d8832e6b3838bf7690118bb4743d5f3d4a5",
+          "functions.gen.go": "74f9f3c32bfa21103e69ef9ad37f601d78bccd3b3cece784ac72d659eb2c390b",
+          "global_vars.gen.go": "575c9d4596db695c99dabf6d84a5a98604add84e5b40a8b282c61c0cdc3c5840",
+          "typedefs.gen.go": "1e3d2e9343a7e053e4b0f8be41e8d457c4d324a0233dc556f560ca605a61c7b2",
+          "types.gen.go": "1a6bb37c430eeed51582b1958bb8448f7b34cdb7e00d54cad02902c4bf355fe5",
+          "undefined_types.gen.go": "f56aa91fd4e4d5820a181e2423ff795baae3c6966f0233cadafd5e0c00f3273b"
+        }
+      },
+      "profile": {
+        "version": 2,
+        "name": "macos26-arm64",
+        "sdk": {
+          "version": "26.5",
+          "build": "25F70"
+        },
+        "compiler_sha256": "7def90dd8829726686213a747fc5bff1583df933dae5edc55d755479e0bfe00a",
+        "libclang_sha256": "b6b3c42e36a977f8093698a9553a8ed5e4bf9782dbb5bb8c0c8d4523ef6cc5d7",
+        "target": "arm64-apple-macosx26.0",
+        "api_ceiling": "26.0",
+        "runtime_floor": "26.0",
+        "skip_deprecated": "0"
+      },
+      "name": "CoreFoundation",
+      "key": "55325b90df6013d508b2d648c9434856d2d3e0036c67230b8c826277a66f71bf",
+      "recorded_at": "2026-10-01T07:34:08.954851Z",
+      "package_sources": "cbf107ca2e4fdb07a6071a23f48c622f7222cc42db2075142cf67275d068e6e8",
+      "siblings": "937557f8e529fe41ba9e888f929709bd5aa96c1b3178b6d38110943235cd779f",
+      "profile_key": "286e6f46838b14b0d823529d6609f896d10153790a51cb577c45bd2f3e66bf86",
+      "generator": "fc7a4743d00eb8910f96ed1adb9ae9d79f089973c99a55e38c861c671e17a2e4",
+      "docs": "51868d2cdd3b599d67a34afe2103890bc4ba65b92ddd9e8b84eda8d436ccae8d",
+      "env": "f1e42723e973203831d560c0eb055cec80566c9c872e693648ed6d6b6c98698f",
+      "tools": "66bd9c5d2f65214a8714bdf061c9557a3bba26ddcd4ea0cd15d0b0552e2a79bc",
+      "cwd": "f7e039450bd2c917eb80add5471ae07376d019cf1e757dffb0c5c3c7f0dd5d7c",
+      "argv": "9a5502f3ce056070a649af6ddf57b90773cacc3f8bdb69d9a3058504f3a6365c"
+    }
+  ]
+}
