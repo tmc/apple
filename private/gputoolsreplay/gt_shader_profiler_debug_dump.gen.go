@@ -1,0 +1,119 @@
+// Code generated from Apple documentation for gputoolsreplay. DO NOT EDIT.
+
+package gputoolsreplay
+
+import (
+	"sync"
+
+	"github.com/tmc/apple/objc"
+	"github.com/tmc/apple/objectivec"
+)
+
+// The class instance for the [GTShaderProfilerDebugDump] class.
+var (
+	_GTShaderProfilerDebugDumpClass     GTShaderProfilerDebugDumpClass
+	_GTShaderProfilerDebugDumpClassOnce sync.Once
+)
+
+func getGTShaderProfilerDebugDumpClass() GTShaderProfilerDebugDumpClass {
+	_GTShaderProfilerDebugDumpClassOnce.Do(func() {
+		_GTShaderProfilerDebugDumpClass = GTShaderProfilerDebugDumpClass{class: objc.GetClass("GTShaderProfilerDebugDump")}
+	})
+	return _GTShaderProfilerDebugDumpClass
+}
+
+// GetGTShaderProfilerDebugDumpClass returns the class object for GTShaderProfilerDebugDump.
+func GetGTShaderProfilerDebugDumpClass() GTShaderProfilerDebugDumpClass {
+	return getGTShaderProfilerDebugDumpClass()
+}
+
+type GTShaderProfilerDebugDumpClass struct {
+	class objc.Class
+}
+
+// Class returns the underlying Objective-C class pointer.
+func (gc GTShaderProfilerDebugDumpClass) Class() objc.Class {
+	return gc.class
+}
+
+// Alloc allocates memory for a new instance of the class.
+func (gc GTShaderProfilerDebugDumpClass) Alloc() GTShaderProfilerDebugDump {
+	rv := objc.SendIfResponds[GTShaderProfilerDebugDump](objc.ID(gc.class), objc.Sel("alloc"))
+	return rv
+}
+
+// # Methods
+//
+//   - [GTShaderProfilerDebugDump.SetDirectory]
+//   - [GTShaderProfilerDebugDump.FilePathFromFileName]
+//   - [GTShaderProfilerDebugDump.InitWithDirectory]
+type GTShaderProfilerDebugDump struct {
+	objectivec.Object
+}
+
+// GTShaderProfilerDebugDumpFromID constructs a [GTShaderProfilerDebugDump] from an objc.ID.
+func GTShaderProfilerDebugDumpFromID(id objc.ID) GTShaderProfilerDebugDump {
+	return GTShaderProfilerDebugDump{objectivec.Object{ID: id}}
+}
+
+// Ensure GTShaderProfilerDebugDump implements IGTShaderProfilerDebugDump.
+var _ IGTShaderProfilerDebugDump = GTShaderProfilerDebugDump{}
+
+// An interface definition for the [GTShaderProfilerDebugDump] class.
+//
+// # Methods
+//
+//   - [IGTShaderProfilerDebugDump.SetDirectory]
+//   - [IGTShaderProfilerDebugDump.FilePathFromFileName]
+//   - [IGTShaderProfilerDebugDump.InitWithDirectory]
+type IGTShaderProfilerDebugDump interface {
+	objectivec.IObject
+
+	// Topic: Methods
+
+	SetDirectory(directory objectivec.IObject)
+	FilePathFromFileName(name objectivec.IObject) objectivec.IObject
+	InitWithDirectory(directory objectivec.IObject) GTShaderProfilerDebugDump
+}
+
+// Init initializes the instance.
+func (g GTShaderProfilerDebugDump) Init() GTShaderProfilerDebugDump {
+	rv := objc.SendIfResponds[GTShaderProfilerDebugDump](g.ID, objc.Sel("init"))
+	return rv
+}
+
+// Autorelease adds the receiver to the current autorelease pool.
+func (g GTShaderProfilerDebugDump) Autorelease() GTShaderProfilerDebugDump {
+	rv := objc.SendIfResponds[GTShaderProfilerDebugDump](g.ID, objc.Sel("autorelease"))
+	return rv
+}
+
+// NewGTShaderProfilerDebugDump creates a new GTShaderProfilerDebugDump instance.
+func NewGTShaderProfilerDebugDump() GTShaderProfilerDebugDump {
+	class := getGTShaderProfilerDebugDumpClass()
+	rv := objc.SendIfResponds[GTShaderProfilerDebugDump](objc.ID(class.class), objc.Sel("new"))
+	return rv
+}
+
+func NewGTShaderProfilerDebugDumpWithDirectory(directory objectivec.IObject) GTShaderProfilerDebugDump {
+	instance := getGTShaderProfilerDebugDumpClass().Alloc()
+	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithDirectory:"), directory)
+	return GTShaderProfilerDebugDumpFromID(rv)
+}
+
+func (g GTShaderProfilerDebugDump) SetDirectory(directory objectivec.IObject) {
+	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("setDirectory:"), directory)
+}
+func (g GTShaderProfilerDebugDump) FilePathFromFileName(name objectivec.IObject) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("filePathFromFileName:"), name)
+	return objectivec.Object{ID: rv}
+}
+func (g GTShaderProfilerDebugDump) InitWithDirectory(directory objectivec.IObject) GTShaderProfilerDebugDump {
+	rv := objc.SendIfResponds[GTShaderProfilerDebugDump](g.ID, objc.Sel("initWithDirectory:"), directory)
+	return rv
+}
+
+func (_GTShaderProfilerDebugDumpClass GTShaderProfilerDebugDumpClass) DebugDump() objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](objc.ID(_GTShaderProfilerDebugDumpClass.class), objc.Sel("debugDump"))
+	return objectivec.Object{ID: rv}
+}

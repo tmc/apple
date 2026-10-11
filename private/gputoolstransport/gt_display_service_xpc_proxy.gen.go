@@ -1,0 +1,122 @@
+// Code generated from Apple documentation for gputoolstransport. DO NOT EDIT.
+
+package gputoolstransport
+
+import (
+	"sync"
+	"unsafe"
+
+	"github.com/tmc/apple/objc"
+	"github.com/tmc/apple/objectivec"
+)
+
+// The class instance for the [GTDisplayServiceXPCProxy] class.
+var (
+	_GTDisplayServiceXPCProxyClass     GTDisplayServiceXPCProxyClass
+	_GTDisplayServiceXPCProxyClassOnce sync.Once
+)
+
+func getGTDisplayServiceXPCProxyClass() GTDisplayServiceXPCProxyClass {
+	_GTDisplayServiceXPCProxyClassOnce.Do(func() {
+		_GTDisplayServiceXPCProxyClass = GTDisplayServiceXPCProxyClass{class: objc.GetClass("GTDisplayServiceXPCProxy")}
+	})
+	return _GTDisplayServiceXPCProxyClass
+}
+
+// GetGTDisplayServiceXPCProxyClass returns the class object for GTDisplayServiceXPCProxy.
+func GetGTDisplayServiceXPCProxyClass() GTDisplayServiceXPCProxyClass {
+	return getGTDisplayServiceXPCProxyClass()
+}
+
+type GTDisplayServiceXPCProxyClass struct {
+	class objc.Class
+}
+
+// Class returns the underlying Objective-C class pointer.
+func (gc GTDisplayServiceXPCProxyClass) Class() objc.Class {
+	return gc.class
+}
+
+// Alloc allocates memory for a new instance of the class.
+func (gc GTDisplayServiceXPCProxyClass) Alloc() GTDisplayServiceXPCProxy {
+	rv := objc.SendIfResponds[GTDisplayServiceXPCProxy](objc.ID(gc.class), objc.Sel("alloc"))
+	return rv
+}
+
+// # Methods
+//
+//   - [GTDisplayServiceXPCProxy.TerminateProcess]
+//   - [GTDisplayServiceXPCProxy.ShowCompletionHandler]
+//   - [GTDisplayServiceXPCProxy.UpdateCompletionHandler]
+//   - [GTDisplayServiceXPCProxy.InitWithConnectionRemoteProperties]
+type GTDisplayServiceXPCProxy struct {
+	objectivec.Object
+}
+
+// GTDisplayServiceXPCProxyFromID constructs a [GTDisplayServiceXPCProxy] from an objc.ID.
+func GTDisplayServiceXPCProxyFromID(id objc.ID) GTDisplayServiceXPCProxy {
+	return GTDisplayServiceXPCProxy{objectivec.Object{ID: id}}
+}
+
+// Ensure GTDisplayServiceXPCProxy implements IGTDisplayServiceXPCProxy.
+var _ IGTDisplayServiceXPCProxy = GTDisplayServiceXPCProxy{}
+
+// An interface definition for the [GTDisplayServiceXPCProxy] class.
+//
+// # Methods
+//
+//   - [IGTDisplayServiceXPCProxy.TerminateProcess]
+//   - [IGTDisplayServiceXPCProxy.ShowCompletionHandler]
+//   - [IGTDisplayServiceXPCProxy.UpdateCompletionHandler]
+//   - [IGTDisplayServiceXPCProxy.InitWithConnectionRemoteProperties]
+type IGTDisplayServiceXPCProxy interface {
+	objectivec.IObject
+
+	// Topic: Methods
+
+	TerminateProcess()
+	ShowCompletionHandler(show objectivec.IObject, handler unsafe.Pointer) objectivec.IObject
+	UpdateCompletionHandler(update objectivec.IObject, handler unsafe.Pointer) objectivec.IObject
+	InitWithConnectionRemoteProperties(connection objectivec.IObject, properties objectivec.IObject) GTDisplayServiceXPCProxy
+}
+
+// Init initializes the instance.
+func (g GTDisplayServiceXPCProxy) Init() GTDisplayServiceXPCProxy {
+	rv := objc.SendIfResponds[GTDisplayServiceXPCProxy](g.ID, objc.Sel("init"))
+	return rv
+}
+
+// Autorelease adds the receiver to the current autorelease pool.
+func (g GTDisplayServiceXPCProxy) Autorelease() GTDisplayServiceXPCProxy {
+	rv := objc.SendIfResponds[GTDisplayServiceXPCProxy](g.ID, objc.Sel("autorelease"))
+	return rv
+}
+
+// NewGTDisplayServiceXPCProxy creates a new GTDisplayServiceXPCProxy instance.
+func NewGTDisplayServiceXPCProxy() GTDisplayServiceXPCProxy {
+	class := getGTDisplayServiceXPCProxyClass()
+	rv := objc.SendIfResponds[GTDisplayServiceXPCProxy](objc.ID(class.class), objc.Sel("new"))
+	return rv
+}
+
+func NewGTDisplayServiceXPCProxyWithConnectionRemoteProperties(connection objectivec.IObject, properties objectivec.IObject) GTDisplayServiceXPCProxy {
+	instance := getGTDisplayServiceXPCProxyClass().Alloc()
+	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithConnection:remoteProperties:"), connection, properties)
+	return GTDisplayServiceXPCProxyFromID(rv)
+}
+
+func (g GTDisplayServiceXPCProxy) TerminateProcess() {
+	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("terminateProcess"))
+}
+func (g GTDisplayServiceXPCProxy) ShowCompletionHandler(show objectivec.IObject, handler unsafe.Pointer) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("show:completionHandler:"), show, handler)
+	return objectivec.Object{ID: rv}
+}
+func (g GTDisplayServiceXPCProxy) UpdateCompletionHandler(update objectivec.IObject, handler unsafe.Pointer) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("update:completionHandler:"), update, handler)
+	return objectivec.Object{ID: rv}
+}
+func (g GTDisplayServiceXPCProxy) InitWithConnectionRemoteProperties(connection objectivec.IObject, properties objectivec.IObject) GTDisplayServiceXPCProxy {
+	rv := objc.SendIfResponds[GTDisplayServiceXPCProxy](g.ID, objc.Sel("initWithConnection:remoteProperties:"), connection, properties)
+	return rv
+}

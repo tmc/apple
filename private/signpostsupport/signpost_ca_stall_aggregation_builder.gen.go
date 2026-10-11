@@ -1,0 +1,278 @@
+// Code generated from Apple documentation for signpostsupport. DO NOT EDIT.
+
+package signpostsupport
+
+import (
+	"sync"
+
+	"github.com/tmc/apple/objc"
+	"github.com/tmc/apple/objectivec"
+)
+
+// The class instance for the [SignpostCAStallAggregationBuilder] class.
+var (
+	_SignpostCAStallAggregationBuilderClass     SignpostCAStallAggregationBuilderClass
+	_SignpostCAStallAggregationBuilderClassOnce sync.Once
+)
+
+func getSignpostCAStallAggregationBuilderClass() SignpostCAStallAggregationBuilderClass {
+	_SignpostCAStallAggregationBuilderClassOnce.Do(func() {
+		_SignpostCAStallAggregationBuilderClass = SignpostCAStallAggregationBuilderClass{class: objc.GetClass("SignpostCAStallAggregationBuilder")}
+	})
+	return _SignpostCAStallAggregationBuilderClass
+}
+
+// GetSignpostCAStallAggregationBuilderClass returns the class object for SignpostCAStallAggregationBuilder.
+func GetSignpostCAStallAggregationBuilderClass() SignpostCAStallAggregationBuilderClass {
+	return getSignpostCAStallAggregationBuilderClass()
+}
+
+type SignpostCAStallAggregationBuilderClass struct {
+	class objc.Class
+}
+
+// Class returns the underlying Objective-C class pointer.
+func (sc SignpostCAStallAggregationBuilderClass) Class() objc.Class {
+	return sc.class
+}
+
+// Alloc allocates memory for a new instance of the class.
+func (sc SignpostCAStallAggregationBuilderClass) Alloc() SignpostCAStallAggregationBuilder {
+	rv := objc.SendIfResponds[SignpostCAStallAggregationBuilder](objc.ID(sc.class), objc.Sel("alloc"))
+	return rv
+}
+
+// # Methods
+//
+//   - [SignpostCAStallAggregationBuilder.HandleSignpostInterval]
+//   - [SignpostCAStallAggregationBuilder.HandleDeviceReboot]
+//   - [SignpostCAStallAggregationBuilder.HandleSignpostEvent]
+//   - [SignpostCAStallAggregationBuilder.HandleSignpostIntervalBegin]
+//   - [SignpostCAStallAggregationBuilder.NewConfiguredExtractor]
+//   - [SignpostCAStallAggregationBuilder._handleLongCommit]
+//   - [SignpostCAStallAggregationBuilder._handleLongFrameLifetime]
+//   - [SignpostCAStallAggregationBuilder._initializeCAInstrumentationProcessor]
+//   - [SignpostCAStallAggregationBuilder._isOverThreshold]
+//   - [SignpostCAStallAggregationBuilder._processDurationNsTypeProcessExecutablePathPidAggregateForSystem]
+//   - [SignpostCAStallAggregationBuilder.AddSubsystemCategoriesOfInterestToAllowlist]
+//   - [SignpostCAStallAggregationBuilder.AddSubsystemCategoriesOfInterestToWhitelist]
+//   - [SignpostCAStallAggregationBuilder.SyncQueue]
+//   - [SignpostCAStallAggregationBuilder.StallAggregation]
+//   - [SignpostCAStallAggregationBuilder.CaInstrumentationProcessor]
+//   - [SignpostCAStallAggregationBuilder.StallAggregationSnapshot]
+//   - [SignpostCAStallAggregationBuilder.MaxDurationSec]
+//   - [SignpostCAStallAggregationBuilder.SetMaxDurationSec]
+type SignpostCAStallAggregationBuilder struct {
+	objectivec.Object
+}
+
+// SignpostCAStallAggregationBuilderFromID constructs a [SignpostCAStallAggregationBuilder] from an objc.ID.
+func SignpostCAStallAggregationBuilderFromID(id objc.ID) SignpostCAStallAggregationBuilder {
+	return SignpostCAStallAggregationBuilder{objectivec.Object{ID: id}}
+}
+
+// Ensure SignpostCAStallAggregationBuilder implements ISignpostCAStallAggregationBuilder.
+var _ ISignpostCAStallAggregationBuilder = SignpostCAStallAggregationBuilder{}
+
+// An interface definition for the [SignpostCAStallAggregationBuilder] class.
+//
+// # Methods
+//
+//   - [ISignpostCAStallAggregationBuilder.HandleSignpostInterval]
+//   - [ISignpostCAStallAggregationBuilder.HandleDeviceReboot]
+//   - [ISignpostCAStallAggregationBuilder.HandleSignpostEvent]
+//   - [ISignpostCAStallAggregationBuilder.HandleSignpostIntervalBegin]
+//   - [ISignpostCAStallAggregationBuilder.NewConfiguredExtractor]
+//   - [ISignpostCAStallAggregationBuilder._handleLongCommit]
+//   - [ISignpostCAStallAggregationBuilder._handleLongFrameLifetime]
+//   - [ISignpostCAStallAggregationBuilder._initializeCAInstrumentationProcessor]
+//   - [ISignpostCAStallAggregationBuilder._isOverThreshold]
+//   - [ISignpostCAStallAggregationBuilder._processDurationNsTypeProcessExecutablePathPidAggregateForSystem]
+//   - [ISignpostCAStallAggregationBuilder.AddSubsystemCategoriesOfInterestToAllowlist]
+//   - [ISignpostCAStallAggregationBuilder.AddSubsystemCategoriesOfInterestToWhitelist]
+//   - [ISignpostCAStallAggregationBuilder.SyncQueue]
+//   - [ISignpostCAStallAggregationBuilder.StallAggregation]
+//   - [ISignpostCAStallAggregationBuilder.CaInstrumentationProcessor]
+//   - [ISignpostCAStallAggregationBuilder.StallAggregationSnapshot]
+//   - [ISignpostCAStallAggregationBuilder.MaxDurationSec]
+//   - [ISignpostCAStallAggregationBuilder.SetMaxDurationSec]
+type ISignpostCAStallAggregationBuilder interface {
+	objectivec.IObject
+
+	// Topic: Methods
+
+	HandleSignpostInterval(interval objectivec.IObject)
+	HandleDeviceReboot()
+	HandleSignpostEvent(event objectivec.IObject)
+	HandleSignpostIntervalBegin(begin objectivec.IObject)
+	NewConfiguredExtractor() objectivec.IObject
+	_handleLongCommit(commit objectivec.IObject)
+	_handleLongFrameLifetime(lifetime objectivec.IObject)
+	_initializeCAInstrumentationProcessor()
+	_isOverThreshold(threshold objectivec.IObject) bool
+	_processDurationNsTypeProcessExecutablePathPidAggregateForSystem(ns uint64, type_ byte, path objectivec.IObject, pid int, system bool)
+	AddSubsystemCategoriesOfInterestToAllowlist(allowlist objectivec.IObject)
+	AddSubsystemCategoriesOfInterestToWhitelist(whitelist objectivec.IObject)
+	SyncQueue() objectivec.Object
+	StallAggregation() ISignpostCAStallAggregation
+	CaInstrumentationProcessor() ISignpostCAInstrumentationProcessor
+	StallAggregationSnapshot() ISignpostCAStallAggregation
+	MaxDurationSec() float32
+	SetMaxDurationSec(value float32)
+}
+
+// Init initializes the instance.
+func (s SignpostCAStallAggregationBuilder) Init() SignpostCAStallAggregationBuilder {
+	rv := objc.SendIfResponds[SignpostCAStallAggregationBuilder](s.ID, objc.Sel("init"))
+	return rv
+}
+
+// Autorelease adds the receiver to the current autorelease pool.
+func (s SignpostCAStallAggregationBuilder) Autorelease() SignpostCAStallAggregationBuilder {
+	rv := objc.SendIfResponds[SignpostCAStallAggregationBuilder](s.ID, objc.Sel("autorelease"))
+	return rv
+}
+
+// NewSignpostCAStallAggregationBuilder creates a new SignpostCAStallAggregationBuilder instance.
+func NewSignpostCAStallAggregationBuilder() SignpostCAStallAggregationBuilder {
+	class := getSignpostCAStallAggregationBuilderClass()
+	rv := objc.SendIfResponds[SignpostCAStallAggregationBuilder](objc.ID(class.class), objc.Sel("new"))
+	return rv
+}
+
+func (s SignpostCAStallAggregationBuilder) HandleSignpostInterval(interval objectivec.IObject) {
+	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("handleSignpostInterval:"), interval)
+}
+func (s SignpostCAStallAggregationBuilder) HandleDeviceReboot() {
+	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("handleDeviceReboot"))
+}
+func (s SignpostCAStallAggregationBuilder) HandleSignpostEvent(event objectivec.IObject) {
+	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("handleSignpostEvent:"), event)
+}
+func (s SignpostCAStallAggregationBuilder) HandleSignpostIntervalBegin(begin objectivec.IObject) {
+	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("handleSignpostIntervalBegin:"), begin)
+}
+func (s SignpostCAStallAggregationBuilder) NewConfiguredExtractor() objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("newConfiguredExtractor"))
+	return objectivec.Object{ID: rv}
+}
+func (s SignpostCAStallAggregationBuilder) _handleLongCommit(commit objectivec.IObject) {
+	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("_handleLongCommit:"), commit)
+}
+
+// HandleLongCommit is an exported wrapper for the private method _handleLongCommit.
+func (s SignpostCAStallAggregationBuilder) HandleLongCommit(commit objectivec.IObject) error {
+	if !objc.RespondsToSelector(s.ID, objc.Sel("_handleLongCommit:")) {
+		err := &objc.UnrecognizedSelectorError{Selector: "_handleLongCommit:"}
+		return err
+	}
+	s._handleLongCommit(commit)
+	return nil
+}
+
+// CanHandleLongCommit reports whether the receiver responds to the private selector _handleLongCommit:.
+func (s SignpostCAStallAggregationBuilder) CanHandleLongCommit() bool {
+	return objc.RespondsToSelector(s.ID, objc.Sel("_handleLongCommit:"))
+}
+func (s SignpostCAStallAggregationBuilder) _handleLongFrameLifetime(lifetime objectivec.IObject) {
+	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("_handleLongFrameLifetime:"), lifetime)
+}
+
+// HandleLongFrameLifetime is an exported wrapper for the private method _handleLongFrameLifetime.
+func (s SignpostCAStallAggregationBuilder) HandleLongFrameLifetime(lifetime objectivec.IObject) error {
+	if !objc.RespondsToSelector(s.ID, objc.Sel("_handleLongFrameLifetime:")) {
+		err := &objc.UnrecognizedSelectorError{Selector: "_handleLongFrameLifetime:"}
+		return err
+	}
+	s._handleLongFrameLifetime(lifetime)
+	return nil
+}
+
+// CanHandleLongFrameLifetime reports whether the receiver responds to the private selector _handleLongFrameLifetime:.
+func (s SignpostCAStallAggregationBuilder) CanHandleLongFrameLifetime() bool {
+	return objc.RespondsToSelector(s.ID, objc.Sel("_handleLongFrameLifetime:"))
+}
+func (s SignpostCAStallAggregationBuilder) _initializeCAInstrumentationProcessor() {
+	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("_initializeCAInstrumentationProcessor"))
+}
+
+// InitializeCAInstrumentationProcessor is an exported wrapper for the private method _initializeCAInstrumentationProcessor.
+func (s SignpostCAStallAggregationBuilder) InitializeCAInstrumentationProcessor() error {
+	if !objc.RespondsToSelector(s.ID, objc.Sel("_initializeCAInstrumentationProcessor")) {
+		err := &objc.UnrecognizedSelectorError{Selector: "_initializeCAInstrumentationProcessor"}
+		return err
+	}
+	s._initializeCAInstrumentationProcessor()
+	return nil
+}
+
+// CanInitializeCAInstrumentationProcessor reports whether the receiver responds to the private selector _initializeCAInstrumentationProcessor.
+func (s SignpostCAStallAggregationBuilder) CanInitializeCAInstrumentationProcessor() bool {
+	return objc.RespondsToSelector(s.ID, objc.Sel("_initializeCAInstrumentationProcessor"))
+}
+func (s SignpostCAStallAggregationBuilder) _isOverThreshold(threshold objectivec.IObject) bool {
+	rv := objc.SendIfResponds[bool](s.ID, objc.Sel("_isOverThreshold:"), threshold)
+	return rv
+}
+
+// IsOverThreshold is an exported wrapper for the private method _isOverThreshold.
+func (s SignpostCAStallAggregationBuilder) IsOverThreshold(threshold objectivec.IObject) (bool, error) {
+	if !objc.RespondsToSelector(s.ID, objc.Sel("_isOverThreshold:")) {
+		err := &objc.UnrecognizedSelectorError{Selector: "_isOverThreshold:"}
+		return false, err
+	}
+	return s._isOverThreshold(threshold), nil
+}
+
+// CanIsOverThreshold reports whether the receiver responds to the private selector _isOverThreshold:.
+func (s SignpostCAStallAggregationBuilder) CanIsOverThreshold() bool {
+	return objc.RespondsToSelector(s.ID, objc.Sel("_isOverThreshold:"))
+}
+func (s SignpostCAStallAggregationBuilder) _processDurationNsTypeProcessExecutablePathPidAggregateForSystem(ns uint64, type_ byte, path objectivec.IObject, pid int, system bool) {
+	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("_processDurationNs:type:processExecutablePath:pid:aggregateForSystem:"), ns, type_, path, pid, system)
+}
+
+// ProcessDurationNsTypeProcessExecutablePathPidAggregateForSystem is an exported wrapper for the private method _processDurationNsTypeProcessExecutablePathPidAggregateForSystem.
+func (s SignpostCAStallAggregationBuilder) ProcessDurationNsTypeProcessExecutablePathPidAggregateForSystem(ns uint64, type_ byte, path objectivec.IObject, pid int, system bool) error {
+	if !objc.RespondsToSelector(s.ID, objc.Sel("_processDurationNs:type:processExecutablePath:pid:aggregateForSystem:")) {
+		err := &objc.UnrecognizedSelectorError{Selector: "_processDurationNs:type:processExecutablePath:pid:aggregateForSystem:"}
+		return err
+	}
+	s._processDurationNsTypeProcessExecutablePathPidAggregateForSystem(ns, type_, path, pid, system)
+	return nil
+}
+
+// CanProcessDurationNsTypeProcessExecutablePathPidAggregateForSystem reports whether the receiver responds to the private selector _processDurationNs:type:processExecutablePath:pid:aggregateForSystem:.
+func (s SignpostCAStallAggregationBuilder) CanProcessDurationNsTypeProcessExecutablePathPidAggregateForSystem() bool {
+	return objc.RespondsToSelector(s.ID, objc.Sel("_processDurationNs:type:processExecutablePath:pid:aggregateForSystem:"))
+}
+func (s SignpostCAStallAggregationBuilder) AddSubsystemCategoriesOfInterestToAllowlist(allowlist objectivec.IObject) {
+	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("addSubsystemCategoriesOfInterestToAllowlist:"), allowlist)
+}
+func (s SignpostCAStallAggregationBuilder) AddSubsystemCategoriesOfInterestToWhitelist(whitelist objectivec.IObject) {
+	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("addSubsystemCategoriesOfInterestToWhitelist:"), whitelist)
+}
+
+func (s SignpostCAStallAggregationBuilder) SyncQueue() objectivec.Object {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("syncQueue"))
+	return objectivec.ObjectFromID(objc.ID(rv))
+}
+func (s SignpostCAStallAggregationBuilder) StallAggregation() ISignpostCAStallAggregation {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("stallAggregation"))
+	return SignpostCAStallAggregationFromID(objc.ID(rv))
+}
+func (s SignpostCAStallAggregationBuilder) CaInstrumentationProcessor() ISignpostCAInstrumentationProcessor {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("caInstrumentationProcessor"))
+	return SignpostCAInstrumentationProcessorFromID(objc.ID(rv))
+}
+func (s SignpostCAStallAggregationBuilder) StallAggregationSnapshot() ISignpostCAStallAggregation {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("stallAggregationSnapshot"))
+	return SignpostCAStallAggregationFromID(objc.ID(rv))
+}
+func (s SignpostCAStallAggregationBuilder) MaxDurationSec() float32 {
+	rv := objc.SendIfResponds[float32](s.ID, objc.Sel("maxDurationSec"))
+	return rv
+}
+func (s SignpostCAStallAggregationBuilder) SetMaxDurationSec(value float32) {
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setMaxDurationSec:"), value)
+}

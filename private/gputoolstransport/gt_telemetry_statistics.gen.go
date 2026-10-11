@@ -1,0 +1,153 @@
+// Code generated from Apple documentation for gputoolstransport. DO NOT EDIT.
+
+package gputoolstransport
+
+import (
+	"sync"
+
+	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/objc"
+	"github.com/tmc/apple/objectivec"
+)
+
+// The class instance for the [GTTelemetryStatistics] class.
+var (
+	_GTTelemetryStatisticsClass     GTTelemetryStatisticsClass
+	_GTTelemetryStatisticsClassOnce sync.Once
+)
+
+func getGTTelemetryStatisticsClass() GTTelemetryStatisticsClass {
+	_GTTelemetryStatisticsClassOnce.Do(func() {
+		_GTTelemetryStatisticsClass = GTTelemetryStatisticsClass{class: objc.GetClass("GTTelemetryStatistics")}
+	})
+	return _GTTelemetryStatisticsClass
+}
+
+// GetGTTelemetryStatisticsClass returns the class object for GTTelemetryStatistics.
+func GetGTTelemetryStatisticsClass() GTTelemetryStatisticsClass {
+	return getGTTelemetryStatisticsClass()
+}
+
+type GTTelemetryStatisticsClass struct {
+	class objc.Class
+}
+
+// Class returns the underlying Objective-C class pointer.
+func (gc GTTelemetryStatisticsClass) Class() objc.Class {
+	return gc.class
+}
+
+// Alloc allocates memory for a new instance of the class.
+func (gc GTTelemetryStatisticsClass) Alloc() GTTelemetryStatistics {
+	rv := objc.SendIfResponds[GTTelemetryStatistics](objc.ID(gc.class), objc.Sel("alloc"))
+	return rv
+}
+
+// # Methods
+//
+//   - [GTTelemetryStatistics.EncodeWithCoder]
+//   - [GTTelemetryStatistics.InitWithCoder]
+//   - [GTTelemetryStatistics.Devices]
+//   - [GTTelemetryStatistics.SetDevices]
+//   - [GTTelemetryStatistics.Queues]
+//   - [GTTelemetryStatistics.SetQueues]
+//   - [GTTelemetryStatistics.Layers]
+//   - [GTTelemetryStatistics.SetLayers]
+type GTTelemetryStatistics struct {
+	objectivec.Object
+}
+
+// GTTelemetryStatisticsFromID constructs a [GTTelemetryStatistics] from an objc.ID.
+func GTTelemetryStatisticsFromID(id objc.ID) GTTelemetryStatistics {
+	return GTTelemetryStatistics{objectivec.Object{ID: id}}
+}
+
+// Ensure GTTelemetryStatistics implements IGTTelemetryStatistics.
+var _ IGTTelemetryStatistics = GTTelemetryStatistics{}
+
+// An interface definition for the [GTTelemetryStatistics] class.
+//
+// # Methods
+//
+//   - [IGTTelemetryStatistics.EncodeWithCoder]
+//   - [IGTTelemetryStatistics.InitWithCoder]
+//   - [IGTTelemetryStatistics.Devices]
+//   - [IGTTelemetryStatistics.SetDevices]
+//   - [IGTTelemetryStatistics.Queues]
+//   - [IGTTelemetryStatistics.SetQueues]
+//   - [IGTTelemetryStatistics.Layers]
+//   - [IGTTelemetryStatistics.SetLayers]
+type IGTTelemetryStatistics interface {
+	objectivec.IObject
+
+	// Topic: Methods
+
+	EncodeWithCoder(coder foundation.INSCoder)
+	InitWithCoder(coder foundation.INSCoder) GTTelemetryStatistics
+	Devices() foundation.INSArray
+	SetDevices(value foundation.INSArray)
+	Queues() foundation.INSArray
+	SetQueues(value foundation.INSArray)
+	Layers() foundation.INSArray
+	SetLayers(value foundation.INSArray)
+}
+
+// Init initializes the instance.
+func (g GTTelemetryStatistics) Init() GTTelemetryStatistics {
+	rv := objc.SendIfResponds[GTTelemetryStatistics](g.ID, objc.Sel("init"))
+	return rv
+}
+
+// Autorelease adds the receiver to the current autorelease pool.
+func (g GTTelemetryStatistics) Autorelease() GTTelemetryStatistics {
+	rv := objc.SendIfResponds[GTTelemetryStatistics](g.ID, objc.Sel("autorelease"))
+	return rv
+}
+
+// NewGTTelemetryStatistics creates a new GTTelemetryStatistics instance.
+func NewGTTelemetryStatistics() GTTelemetryStatistics {
+	class := getGTTelemetryStatisticsClass()
+	rv := objc.SendIfResponds[GTTelemetryStatistics](objc.ID(class.class), objc.Sel("new"))
+	return rv
+}
+
+func NewGTTelemetryStatisticsWithCoder(coder objectivec.IObject) GTTelemetryStatistics {
+	instance := getGTTelemetryStatisticsClass().Alloc()
+	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
+	return GTTelemetryStatisticsFromID(rv)
+}
+
+func (g GTTelemetryStatistics) EncodeWithCoder(coder foundation.INSCoder) {
+	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("encodeWithCoder:"), coder)
+}
+func (g GTTelemetryStatistics) InitWithCoder(coder foundation.INSCoder) GTTelemetryStatistics {
+	rv := objc.SendIfResponds[GTTelemetryStatistics](g.ID, objc.Sel("initWithCoder:"), coder)
+	return rv
+}
+
+func (_GTTelemetryStatisticsClass GTTelemetryStatisticsClass) SupportsSecureCoding() bool {
+	rv := objc.SendIfResponds[bool](objc.ID(_GTTelemetryStatisticsClass.class), objc.Sel("supportsSecureCoding"))
+	return rv
+}
+
+func (g GTTelemetryStatistics) Devices() foundation.INSArray {
+	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("devices"))
+	return foundation.NSArrayFromID(objc.ID(rv))
+}
+func (g GTTelemetryStatistics) SetDevices(value foundation.INSArray) {
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setDevices:"), value)
+}
+func (g GTTelemetryStatistics) Queues() foundation.INSArray {
+	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("queues"))
+	return foundation.NSArrayFromID(objc.ID(rv))
+}
+func (g GTTelemetryStatistics) SetQueues(value foundation.INSArray) {
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setQueues:"), value)
+}
+func (g GTTelemetryStatistics) Layers() foundation.INSArray {
+	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("layers"))
+	return foundation.NSArrayFromID(objc.ID(rv))
+}
+func (g GTTelemetryStatistics) SetLayers(value foundation.INSArray) {
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setLayers:"), value)
+}

@@ -1,0 +1,264 @@
+// Code generated from Apple documentation for gputoolstransport. DO NOT EDIT.
+
+package gputoolstransport
+
+import (
+	"errors"
+	"sync"
+	"unsafe"
+
+	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/objc"
+	"github.com/tmc/apple/objectivec"
+)
+
+// The class instance for the [GTFileWriterSessionUncompressed] class.
+var (
+	_GTFileWriterSessionUncompressedClass     GTFileWriterSessionUncompressedClass
+	_GTFileWriterSessionUncompressedClassOnce sync.Once
+)
+
+func getGTFileWriterSessionUncompressedClass() GTFileWriterSessionUncompressedClass {
+	_GTFileWriterSessionUncompressedClassOnce.Do(func() {
+		_GTFileWriterSessionUncompressedClass = GTFileWriterSessionUncompressedClass{class: objc.GetClass("GTFileWriterSessionUncompressed")}
+	})
+	return _GTFileWriterSessionUncompressedClass
+}
+
+// GetGTFileWriterSessionUncompressedClass returns the class object for GTFileWriterSessionUncompressed.
+func GetGTFileWriterSessionUncompressedClass() GTFileWriterSessionUncompressedClass {
+	return getGTFileWriterSessionUncompressedClass()
+}
+
+type GTFileWriterSessionUncompressedClass struct {
+	class objc.Class
+}
+
+// Class returns the underlying Objective-C class pointer.
+func (gc GTFileWriterSessionUncompressedClass) Class() objc.Class {
+	return gc.class
+}
+
+// Alloc allocates memory for a new instance of the class.
+func (gc GTFileWriterSessionUncompressedClass) Alloc() GTFileWriterSessionUncompressed {
+	rv := objc.SendIfResponds[GTFileWriterSessionUncompressed](objc.ID(gc.class), objc.Sel("alloc"))
+	return rv
+}
+
+// # Methods
+//
+//   - [GTFileWriterSessionUncompressed.Finish]
+//   - [GTFileWriterSessionUncompressed._closeCurrentFileDescriptor]
+//   - [GTFileWriterSessionUncompressed._getCurrentFileDescriptor]
+//   - [GTFileWriterSessionUncompressed._openNextFile]
+//   - [GTFileWriterSessionUncompressed._writeUncompressedFileDataLengthError]
+//   - [GTFileWriterSessionUncompressed.WriteFileDataCompletionHandler]
+//   - [GTFileWriterSessionUncompressed.InitWithFileEntriesRelativeToURLOptionsError]
+//   - [GTFileWriterSessionUncompressed.Hash]
+//   - [GTFileWriterSessionUncompressed.Superclass]
+//   - [GTFileWriterSessionUncompressed.Description]
+//   - [GTFileWriterSessionUncompressed.DebugDescription]
+type GTFileWriterSessionUncompressed struct {
+	objectivec.Object
+}
+
+// GTFileWriterSessionUncompressedFromID constructs a [GTFileWriterSessionUncompressed] from an objc.ID.
+func GTFileWriterSessionUncompressedFromID(id objc.ID) GTFileWriterSessionUncompressed {
+	return GTFileWriterSessionUncompressed{objectivec.Object{ID: id}}
+}
+
+// Ensure GTFileWriterSessionUncompressed implements IGTFileWriterSessionUncompressed.
+var _ IGTFileWriterSessionUncompressed = GTFileWriterSessionUncompressed{}
+
+// An interface definition for the [GTFileWriterSessionUncompressed] class.
+//
+// # Methods
+//
+//   - [IGTFileWriterSessionUncompressed.Finish]
+//   - [IGTFileWriterSessionUncompressed._closeCurrentFileDescriptor]
+//   - [IGTFileWriterSessionUncompressed._getCurrentFileDescriptor]
+//   - [IGTFileWriterSessionUncompressed._openNextFile]
+//   - [IGTFileWriterSessionUncompressed._writeUncompressedFileDataLengthError]
+//   - [IGTFileWriterSessionUncompressed.WriteFileDataCompletionHandler]
+//   - [IGTFileWriterSessionUncompressed.InitWithFileEntriesRelativeToURLOptionsError]
+//   - [IGTFileWriterSessionUncompressed.Hash]
+//   - [IGTFileWriterSessionUncompressed.Superclass]
+//   - [IGTFileWriterSessionUncompressed.Description]
+//   - [IGTFileWriterSessionUncompressed.DebugDescription]
+type IGTFileWriterSessionUncompressed interface {
+	objectivec.IObject
+
+	// Topic: Methods
+
+	Finish(finish []objectivec.IObject) bool
+	_closeCurrentFileDescriptor(descriptor []objectivec.IObject) bool
+	_getCurrentFileDescriptor(descriptor []objectivec.IObject) int
+	_openNextFile(file []objectivec.IObject) int
+	_writeUncompressedFileDataLengthError(data string, length uint64) (bool, error)
+	WriteFileDataCompletionHandler(data objectivec.IObject, handler unsafe.Pointer)
+	InitWithFileEntriesRelativeToURLOptionsError(entries objectivec.IObject, url foundation.NSURL, options objectivec.IObject) (GTFileWriterSessionUncompressed, error)
+	Hash() uint64
+	Superclass() objectivec.Class
+	Description() string
+	DebugDescription() string
+}
+
+// Init initializes the instance.
+func (g GTFileWriterSessionUncompressed) Init() GTFileWriterSessionUncompressed {
+	rv := objc.SendIfResponds[GTFileWriterSessionUncompressed](g.ID, objc.Sel("init"))
+	return rv
+}
+
+// Autorelease adds the receiver to the current autorelease pool.
+func (g GTFileWriterSessionUncompressed) Autorelease() GTFileWriterSessionUncompressed {
+	rv := objc.SendIfResponds[GTFileWriterSessionUncompressed](g.ID, objc.Sel("autorelease"))
+	return rv
+}
+
+// NewGTFileWriterSessionUncompressed creates a new GTFileWriterSessionUncompressed instance.
+func NewGTFileWriterSessionUncompressed() GTFileWriterSessionUncompressed {
+	class := getGTFileWriterSessionUncompressedClass()
+	rv := objc.SendIfResponds[GTFileWriterSessionUncompressed](objc.ID(class.class), objc.Sel("new"))
+	return rv
+}
+
+func NewGTFileWriterSessionUncompressedWithFileEntriesRelativeToURLOptionsError(entries objectivec.IObject, url foundation.NSURL, options objectivec.IObject) (GTFileWriterSessionUncompressed, error) {
+	var errorPtr objc.ID
+	instance := getGTFileWriterSessionUncompressedClass().Alloc()
+	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithFileEntries:relativeToURL:options:error:"), entries, url, options, unsafe.Pointer(&errorPtr))
+	if errorPtr != 0 {
+		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
+		return GTFileWriterSessionUncompressed{}, foundation.NSErrorFrom(errorPtr)
+	}
+	if rv == 0 {
+		return GTFileWriterSessionUncompressed{}, objc.ErrInitFailed
+	}
+	return GTFileWriterSessionUncompressedFromID(rv), nil
+}
+
+func (g GTFileWriterSessionUncompressed) Finish(finish []objectivec.IObject) bool {
+	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("finish:"), objectivec.IObjectSliceToNSArray(finish))
+	return rv
+}
+func (g GTFileWriterSessionUncompressed) _closeCurrentFileDescriptor(descriptor []objectivec.IObject) bool {
+	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("_closeCurrentFileDescriptor:"), objectivec.IObjectSliceToNSArray(descriptor))
+	return rv
+}
+
+// CloseCurrentFileDescriptor is an exported wrapper for the private method _closeCurrentFileDescriptor.
+func (g GTFileWriterSessionUncompressed) CloseCurrentFileDescriptor(descriptor []objectivec.IObject) (bool, error) {
+	if !objc.RespondsToSelector(g.ID, objc.Sel("_closeCurrentFileDescriptor:")) {
+		err := &objc.UnrecognizedSelectorError{Selector: "_closeCurrentFileDescriptor:"}
+		return false, err
+	}
+	return g._closeCurrentFileDescriptor(descriptor), nil
+}
+
+// CanCloseCurrentFileDescriptor reports whether the receiver responds to the private selector _closeCurrentFileDescriptor:.
+func (g GTFileWriterSessionUncompressed) CanCloseCurrentFileDescriptor() bool {
+	return objc.RespondsToSelector(g.ID, objc.Sel("_closeCurrentFileDescriptor:"))
+}
+func (g GTFileWriterSessionUncompressed) _getCurrentFileDescriptor(descriptor []objectivec.IObject) int {
+	rv := objc.SendIfResponds[int](g.ID, objc.Sel("_getCurrentFileDescriptor:"), objectivec.IObjectSliceToNSArray(descriptor))
+	return rv
+}
+
+// GetCurrentFileDescriptor is an exported wrapper for the private method _getCurrentFileDescriptor.
+func (g GTFileWriterSessionUncompressed) GetCurrentFileDescriptor(descriptor []objectivec.IObject) (int, error) {
+	if !objc.RespondsToSelector(g.ID, objc.Sel("_getCurrentFileDescriptor:")) {
+		err := &objc.UnrecognizedSelectorError{Selector: "_getCurrentFileDescriptor:"}
+		return 0, err
+	}
+	return g._getCurrentFileDescriptor(descriptor), nil
+}
+
+// CanGetCurrentFileDescriptor reports whether the receiver responds to the private selector _getCurrentFileDescriptor:.
+func (g GTFileWriterSessionUncompressed) CanGetCurrentFileDescriptor() bool {
+	return objc.RespondsToSelector(g.ID, objc.Sel("_getCurrentFileDescriptor:"))
+}
+func (g GTFileWriterSessionUncompressed) _openNextFile(file []objectivec.IObject) int {
+	rv := objc.SendIfResponds[int](g.ID, objc.Sel("_openNextFile:"), objectivec.IObjectSliceToNSArray(file))
+	return rv
+}
+
+// OpenNextFile is an exported wrapper for the private method _openNextFile.
+func (g GTFileWriterSessionUncompressed) OpenNextFile(file []objectivec.IObject) (int, error) {
+	if !objc.RespondsToSelector(g.ID, objc.Sel("_openNextFile:")) {
+		err := &objc.UnrecognizedSelectorError{Selector: "_openNextFile:"}
+		return 0, err
+	}
+	return g._openNextFile(file), nil
+}
+
+// CanOpenNextFile reports whether the receiver responds to the private selector _openNextFile:.
+func (g GTFileWriterSessionUncompressed) CanOpenNextFile() bool {
+	return objc.RespondsToSelector(g.ID, objc.Sel("_openNextFile:"))
+}
+func (g GTFileWriterSessionUncompressed) _writeUncompressedFileDataLengthError(data string, length uint64) (bool, error) {
+	var errorPtr objc.ID
+	rv := objc.Send[bool](g.ID, objc.Sel("_writeUncompressedFileData:length:error:"), unsafe.Pointer(unsafe.StringData(data+"\x00")), length, unsafe.Pointer(&errorPtr))
+	if errorPtr != 0 {
+		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
+		return false, foundation.NSErrorFrom(errorPtr)
+	}
+	if !rv {
+		return false, errors.New("_writeUncompressedFileData:length:error: returned NO with nil NSError")
+	}
+	return rv, nil
+
+}
+
+// WriteUncompressedFileDataLengthError is an exported wrapper for the private method _writeUncompressedFileDataLengthError.
+func (g GTFileWriterSessionUncompressed) WriteUncompressedFileDataLengthError(data string, length uint64) (bool, error) {
+	if !objc.RespondsToSelector(g.ID, objc.Sel("_writeUncompressedFileData:length:error:")) {
+		err := &objc.UnrecognizedSelectorError{Selector: "_writeUncompressedFileData:length:error:"}
+		return false, err
+	}
+	return g._writeUncompressedFileDataLengthError(data, length)
+}
+
+// CanWriteUncompressedFileDataLengthError reports whether the receiver responds to the private selector _writeUncompressedFileData:length:error:.
+func (g GTFileWriterSessionUncompressed) CanWriteUncompressedFileDataLengthError() bool {
+	return objc.RespondsToSelector(g.ID, objc.Sel("_writeUncompressedFileData:length:error:"))
+}
+func (g GTFileWriterSessionUncompressed) WriteFileDataCompletionHandler(data objectivec.IObject, handler unsafe.Pointer) {
+	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("writeFileData:completionHandler:"), data, handler)
+}
+func (g GTFileWriterSessionUncompressed) InitWithFileEntriesRelativeToURLOptionsError(entries objectivec.IObject, url foundation.NSURL, options objectivec.IObject) (GTFileWriterSessionUncompressed, error) {
+	var errorPtr objc.ID
+	rv := objc.Send[objc.ID](g.ID, objc.Sel("initWithFileEntries:relativeToURL:options:error:"), entries, url, options, unsafe.Pointer(&errorPtr))
+	if errorPtr != 0 {
+		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
+		return GTFileWriterSessionUncompressed{}, foundation.NSErrorFrom(errorPtr)
+	}
+	return GTFileWriterSessionUncompressedFromID(rv), nil
+
+}
+
+func (_GTFileWriterSessionUncompressedClass GTFileWriterSessionUncompressedClass) SessionWithFileEntriesRelativeToURLOptionsError(entries objectivec.IObject, url foundation.NSURL, options objectivec.IObject) (objectivec.IObject, error) {
+	var errorPtr objc.ID
+	rv := objc.Send[objc.ID](objc.ID(_GTFileWriterSessionUncompressedClass.class), objc.Sel("sessionWithFileEntries:relativeToURL:options:error:"), entries, url, options, unsafe.Pointer(&errorPtr))
+	if errorPtr != 0 {
+		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
+		return nil, foundation.NSErrorFrom(errorPtr)
+	}
+	return objectivec.Object{ID: rv}, nil
+
+}
+
+func (g GTFileWriterSessionUncompressed) Hash() uint64 {
+	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("hash"))
+	return rv
+}
+func (g GTFileWriterSessionUncompressed) Superclass() objectivec.Class {
+	rv := objc.SendIfResponds[objectivec.Class](g.ID, objc.Sel("superclass"))
+	return objectivec.Class(rv)
+}
+func (g GTFileWriterSessionUncompressed) Description() string {
+	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("description"))
+	return foundation.NSStringFromID(rv).String()
+}
+func (g GTFileWriterSessionUncompressed) DebugDescription() string {
+	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("debugDescription"))
+	return foundation.NSStringFromID(rv).String()
+}

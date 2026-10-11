@@ -1,0 +1,138 @@
+// Code generated from Apple documentation for gputoolsreplay. DO NOT EDIT.
+
+package gputoolsreplay
+
+import (
+	"sync"
+	"unsafe"
+
+	"github.com/tmc/apple/objc"
+	"github.com/tmc/apple/objectivec"
+)
+
+// The class instance for the [GTAccelerationStructureServerSession] class.
+var (
+	_GTAccelerationStructureServerSessionClass     GTAccelerationStructureServerSessionClass
+	_GTAccelerationStructureServerSessionClassOnce sync.Once
+)
+
+func getGTAccelerationStructureServerSessionClass() GTAccelerationStructureServerSessionClass {
+	_GTAccelerationStructureServerSessionClassOnce.Do(func() {
+		_GTAccelerationStructureServerSessionClass = GTAccelerationStructureServerSessionClass{class: objc.GetClass("GTAccelerationStructureServerSession")}
+	})
+	return _GTAccelerationStructureServerSessionClass
+}
+
+// GetGTAccelerationStructureServerSessionClass returns the class object for GTAccelerationStructureServerSession.
+func GetGTAccelerationStructureServerSessionClass() GTAccelerationStructureServerSessionClass {
+	return getGTAccelerationStructureServerSessionClass()
+}
+
+type GTAccelerationStructureServerSessionClass struct {
+	class objc.Class
+}
+
+// Class returns the underlying Objective-C class pointer.
+func (gc GTAccelerationStructureServerSessionClass) Class() objc.Class {
+	return gc.class
+}
+
+// Alloc allocates memory for a new instance of the class.
+func (gc GTAccelerationStructureServerSessionClass) Alloc() GTAccelerationStructureServerSession {
+	rv := objc.SendIfResponds[GTAccelerationStructureServerSession](objc.ID(gc.class), objc.Sel("alloc"))
+	return rv
+}
+
+// # Methods
+//
+//   - [GTAccelerationStructureServerSession.Dealloc]
+//   - [GTAccelerationStructureServerSession.ReceiveData]
+//   - [GTAccelerationStructureServerSession.NextSample]
+//   - [GTAccelerationStructureServerSession.RequestID]
+//   - [GTAccelerationStructureServerSession.SetRequestID]
+//   - [GTAccelerationStructureServerSession.SessionID]
+//   - [GTAccelerationStructureServerSession.SetSessionID]
+type GTAccelerationStructureServerSession struct {
+	objectivec.Object
+}
+
+// GTAccelerationStructureServerSessionFromID constructs a [GTAccelerationStructureServerSession] from an objc.ID.
+func GTAccelerationStructureServerSessionFromID(id objc.ID) GTAccelerationStructureServerSession {
+	return GTAccelerationStructureServerSession{objectivec.Object{ID: id}}
+}
+
+// Ensure GTAccelerationStructureServerSession implements IGTAccelerationStructureServerSession.
+var _ IGTAccelerationStructureServerSession = GTAccelerationStructureServerSession{}
+
+// An interface definition for the [GTAccelerationStructureServerSession] class.
+//
+// # Methods
+//
+//   - [IGTAccelerationStructureServerSession.Dealloc]
+//   - [IGTAccelerationStructureServerSession.ReceiveData]
+//   - [IGTAccelerationStructureServerSession.NextSample]
+//   - [IGTAccelerationStructureServerSession.RequestID]
+//   - [IGTAccelerationStructureServerSession.SetRequestID]
+//   - [IGTAccelerationStructureServerSession.SessionID]
+//   - [IGTAccelerationStructureServerSession.SetSessionID]
+type IGTAccelerationStructureServerSession interface {
+	objectivec.IObject
+
+	// Topic: Methods
+
+	Dealloc()
+	ReceiveData(data objectivec.IObject)
+	NextSample(sample uint64)
+	RequestID() uint64
+	SetRequestID(value uint64)
+	SessionID() uint64
+	SetSessionID(value uint64)
+}
+
+// Init initializes the instance.
+func (g GTAccelerationStructureServerSession) Init() GTAccelerationStructureServerSession {
+	rv := objc.SendIfResponds[GTAccelerationStructureServerSession](g.ID, objc.Sel("init"))
+	return rv
+}
+
+// Autorelease adds the receiver to the current autorelease pool.
+func (g GTAccelerationStructureServerSession) Autorelease() GTAccelerationStructureServerSession {
+	rv := objc.SendIfResponds[GTAccelerationStructureServerSession](g.ID, objc.Sel("autorelease"))
+	return rv
+}
+
+// NewGTAccelerationStructureServerSession creates a new GTAccelerationStructureServerSession instance.
+func NewGTAccelerationStructureServerSession() GTAccelerationStructureServerSession {
+	class := getGTAccelerationStructureServerSessionClass()
+	rv := objc.SendIfResponds[GTAccelerationStructureServerSession](objc.ID(class.class), objc.Sel("new"))
+	return rv
+}
+
+func (g GTAccelerationStructureServerSession) Dealloc() {
+	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("dealloc"))
+}
+func (g GTAccelerationStructureServerSession) ReceiveData(data objectivec.IObject) {
+	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("receiveData:"), data)
+}
+func (g GTAccelerationStructureServerSession) NextSample(sample uint64) {
+	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("nextSample:"), sample)
+}
+
+func (_GTAccelerationStructureServerSessionClass GTAccelerationStructureServerSessionClass) SessionWithReplayClientFunctionIndexRequestIDTransportDataHandlerAccelerationStructureKeyCompletionHandler(client *uintptr, index uint64, id objectivec.IObject, transport objectivec.IObject, handler unsafe.Pointer, key uint64, handler2 unsafe.Pointer) {
+	objc.SendIfResponds[objc.ID](objc.ID(_GTAccelerationStructureServerSessionClass.class), objc.Sel("sessionWithReplayClient:functionIndex:requestID:transport:dataHandler:accelerationStructureKey:completionHandler:"), client, index, id, transport, handler, key, handler2)
+}
+
+func (g GTAccelerationStructureServerSession) RequestID() uint64 {
+	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("requestID"))
+	return rv
+}
+func (g GTAccelerationStructureServerSession) SetRequestID(value uint64) {
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setRequestID:"), value)
+}
+func (g GTAccelerationStructureServerSession) SessionID() uint64 {
+	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("sessionID"))
+	return rv
+}
+func (g GTAccelerationStructureServerSession) SetSessionID(value uint64) {
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setSessionID:"), value)
+}

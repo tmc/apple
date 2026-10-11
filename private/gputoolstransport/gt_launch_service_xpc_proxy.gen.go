@@ -1,0 +1,164 @@
+// Code generated from Apple documentation for gputoolstransport. DO NOT EDIT.
+
+package gputoolstransport
+
+import (
+	"errors"
+	"sync"
+	"unsafe"
+
+	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/objc"
+	"github.com/tmc/apple/objectivec"
+)
+
+// The class instance for the [GTLaunchServiceXPCProxy] class.
+var (
+	_GTLaunchServiceXPCProxyClass     GTLaunchServiceXPCProxyClass
+	_GTLaunchServiceXPCProxyClassOnce sync.Once
+)
+
+func getGTLaunchServiceXPCProxyClass() GTLaunchServiceXPCProxyClass {
+	_GTLaunchServiceXPCProxyClassOnce.Do(func() {
+		_GTLaunchServiceXPCProxyClass = GTLaunchServiceXPCProxyClass{class: objc.GetClass("GTLaunchServiceXPCProxy")}
+	})
+	return _GTLaunchServiceXPCProxyClass
+}
+
+// GetGTLaunchServiceXPCProxyClass returns the class object for GTLaunchServiceXPCProxy.
+func GetGTLaunchServiceXPCProxyClass() GTLaunchServiceXPCProxyClass {
+	return getGTLaunchServiceXPCProxyClass()
+}
+
+type GTLaunchServiceXPCProxyClass struct {
+	class objc.Class
+}
+
+// Class returns the underlying Objective-C class pointer.
+func (gc GTLaunchServiceXPCProxyClass) Class() objc.Class {
+	return gc.class
+}
+
+// Alloc allocates memory for a new instance of the class.
+func (gc GTLaunchServiceXPCProxyClass) Alloc() GTLaunchServiceXPCProxy {
+	rv := objc.SendIfResponds[GTLaunchServiceXPCProxy](objc.ID(gc.class), objc.Sel("alloc"))
+	return rv
+}
+
+// # Methods
+//
+//   - [GTLaunchServiceXPCProxy.ForegroundServiceError]
+//   - [GTLaunchServiceXPCProxy.LaunchReplayServiceError]
+//   - [GTLaunchServiceXPCProxy.ProcessStateForServiceCompletionHandler]
+//   - [GTLaunchServiceXPCProxy.ResumeServiceError]
+//   - [GTLaunchServiceXPCProxy.SymbolicatorForServiceCompletionHandler]
+//   - [GTLaunchServiceXPCProxy.InitWithConnectionRemoteProperties]
+type GTLaunchServiceXPCProxy struct {
+	objectivec.Object
+}
+
+// GTLaunchServiceXPCProxyFromID constructs a [GTLaunchServiceXPCProxy] from an objc.ID.
+func GTLaunchServiceXPCProxyFromID(id objc.ID) GTLaunchServiceXPCProxy {
+	return GTLaunchServiceXPCProxy{objectivec.Object{ID: id}}
+}
+
+// Ensure GTLaunchServiceXPCProxy implements IGTLaunchServiceXPCProxy.
+var _ IGTLaunchServiceXPCProxy = GTLaunchServiceXPCProxy{}
+
+// An interface definition for the [GTLaunchServiceXPCProxy] class.
+//
+// # Methods
+//
+//   - [IGTLaunchServiceXPCProxy.ForegroundServiceError]
+//   - [IGTLaunchServiceXPCProxy.LaunchReplayServiceError]
+//   - [IGTLaunchServiceXPCProxy.ProcessStateForServiceCompletionHandler]
+//   - [IGTLaunchServiceXPCProxy.ResumeServiceError]
+//   - [IGTLaunchServiceXPCProxy.SymbolicatorForServiceCompletionHandler]
+//   - [IGTLaunchServiceXPCProxy.InitWithConnectionRemoteProperties]
+type IGTLaunchServiceXPCProxy interface {
+	objectivec.IObject
+
+	// Topic: Methods
+
+	ForegroundServiceError(service uint64) (bool, error)
+	LaunchReplayServiceError(service objectivec.IObject) (bool, error)
+	ProcessStateForServiceCompletionHandler(service uint64, handler unsafe.Pointer)
+	ResumeServiceError(service uint64) (bool, error)
+	SymbolicatorForServiceCompletionHandler(service uint64, handler unsafe.Pointer)
+	InitWithConnectionRemoteProperties(connection objectivec.IObject, properties objectivec.IObject) GTLaunchServiceXPCProxy
+}
+
+// Init initializes the instance.
+func (g GTLaunchServiceXPCProxy) Init() GTLaunchServiceXPCProxy {
+	rv := objc.SendIfResponds[GTLaunchServiceXPCProxy](g.ID, objc.Sel("init"))
+	return rv
+}
+
+// Autorelease adds the receiver to the current autorelease pool.
+func (g GTLaunchServiceXPCProxy) Autorelease() GTLaunchServiceXPCProxy {
+	rv := objc.SendIfResponds[GTLaunchServiceXPCProxy](g.ID, objc.Sel("autorelease"))
+	return rv
+}
+
+// NewGTLaunchServiceXPCProxy creates a new GTLaunchServiceXPCProxy instance.
+func NewGTLaunchServiceXPCProxy() GTLaunchServiceXPCProxy {
+	class := getGTLaunchServiceXPCProxyClass()
+	rv := objc.SendIfResponds[GTLaunchServiceXPCProxy](objc.ID(class.class), objc.Sel("new"))
+	return rv
+}
+
+func NewGTLaunchServiceXPCProxyWithConnectionRemoteProperties(connection objectivec.IObject, properties objectivec.IObject) GTLaunchServiceXPCProxy {
+	instance := getGTLaunchServiceXPCProxyClass().Alloc()
+	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithConnection:remoteProperties:"), connection, properties)
+	return GTLaunchServiceXPCProxyFromID(rv)
+}
+
+func (g GTLaunchServiceXPCProxy) ForegroundServiceError(service uint64) (bool, error) {
+	var errorPtr objc.ID
+	rv := objc.Send[bool](g.ID, objc.Sel("foregroundService:error:"), service, unsafe.Pointer(&errorPtr))
+	if errorPtr != 0 {
+		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
+		return false, foundation.NSErrorFrom(errorPtr)
+	}
+	if !rv {
+		return false, errors.New("foregroundService:error: returned NO with nil NSError")
+	}
+	return rv, nil
+
+}
+func (g GTLaunchServiceXPCProxy) LaunchReplayServiceError(service objectivec.IObject) (bool, error) {
+	var errorPtr objc.ID
+	rv := objc.Send[bool](g.ID, objc.Sel("launchReplayService:error:"), service, unsafe.Pointer(&errorPtr))
+	if errorPtr != 0 {
+		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
+		return false, foundation.NSErrorFrom(errorPtr)
+	}
+	if !rv {
+		return false, errors.New("launchReplayService:error: returned NO with nil NSError")
+	}
+	return rv, nil
+
+}
+func (g GTLaunchServiceXPCProxy) ProcessStateForServiceCompletionHandler(service uint64, handler unsafe.Pointer) {
+	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("processStateForService:completionHandler:"), service, handler)
+}
+func (g GTLaunchServiceXPCProxy) ResumeServiceError(service uint64) (bool, error) {
+	var errorPtr objc.ID
+	rv := objc.Send[bool](g.ID, objc.Sel("resumeService:error:"), service, unsafe.Pointer(&errorPtr))
+	if errorPtr != 0 {
+		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
+		return false, foundation.NSErrorFrom(errorPtr)
+	}
+	if !rv {
+		return false, errors.New("resumeService:error: returned NO with nil NSError")
+	}
+	return rv, nil
+
+}
+func (g GTLaunchServiceXPCProxy) SymbolicatorForServiceCompletionHandler(service uint64, handler unsafe.Pointer) {
+	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("symbolicatorForService:completionHandler:"), service, handler)
+}
+func (g GTLaunchServiceXPCProxy) InitWithConnectionRemoteProperties(connection objectivec.IObject, properties objectivec.IObject) GTLaunchServiceXPCProxy {
+	rv := objc.SendIfResponds[GTLaunchServiceXPCProxy](g.ID, objc.Sel("initWithConnection:remoteProperties:"), connection, properties)
+	return rv
+}

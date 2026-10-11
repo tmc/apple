@@ -1,0 +1,215 @@
+// Code generated from Apple documentation for signpostsupport. DO NOT EDIT.
+
+package signpostsupport
+
+import (
+	"sync"
+
+	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/objc"
+	"github.com/tmc/apple/objectivec"
+)
+
+// The class instance for the [SSCAMetalLayerFrameStats] class.
+var (
+	_SSCAMetalLayerFrameStatsClass     SSCAMetalLayerFrameStatsClass
+	_SSCAMetalLayerFrameStatsClassOnce sync.Once
+)
+
+func getSSCAMetalLayerFrameStatsClass() SSCAMetalLayerFrameStatsClass {
+	_SSCAMetalLayerFrameStatsClassOnce.Do(func() {
+		_SSCAMetalLayerFrameStatsClass = SSCAMetalLayerFrameStatsClass{class: objc.GetClass("SSCAMetalLayerFrameStats")}
+	})
+	return _SSCAMetalLayerFrameStatsClass
+}
+
+// GetSSCAMetalLayerFrameStatsClass returns the class object for SSCAMetalLayerFrameStats.
+func GetSSCAMetalLayerFrameStatsClass() SSCAMetalLayerFrameStatsClass {
+	return getSSCAMetalLayerFrameStatsClass()
+}
+
+type SSCAMetalLayerFrameStatsClass struct {
+	class objc.Class
+}
+
+// Class returns the underlying Objective-C class pointer.
+func (sc SSCAMetalLayerFrameStatsClass) Class() objc.Class {
+	return sc.class
+}
+
+// Alloc allocates memory for a new instance of the class.
+func (sc SSCAMetalLayerFrameStatsClass) Alloc() SSCAMetalLayerFrameStats {
+	rv := objc.SendIfResponds[SSCAMetalLayerFrameStats](objc.ID(sc.class), objc.Sel("alloc"))
+	return rv
+}
+
+// # Methods
+//
+//   - [SSCAMetalLayerFrameStats.DictionaryRepresentation]
+//   - [SSCAMetalLayerFrameStats.JsonDescription]
+//   - [SSCAMetalLayerFrameStats.InitWithSignpostAggregationParentIntervalStats]
+//   - [SSCAMetalLayerFrameStats.ParentIntervalStats]
+//   - [SSCAMetalLayerFrameStats.FrameCount]
+//   - [SSCAMetalLayerFrameStats.FramesPerSecond]
+//   - [SSCAMetalLayerFrameStats.TotalEndToEndWalltimeStats]
+//   - [SSCAMetalLayerFrameStats.CpuEndToEndWalltimeStats]
+//   - [SSCAMetalLayerFrameStats.GpuEndToEndWalltimeStats]
+//   - [SSCAMetalLayerFrameStats.OnGPUWalltimeStats]
+//   - [SSCAMetalLayerFrameStats.GpuDoneToCompletedWalltimeStats]
+//   - [SSCAMetalLayerFrameStats.CommandBufferCount]
+//   - [SSCAMetalLayerFrameStats.CommandBuffersPerSecond]
+//   - [SSCAMetalLayerFrameStats.Hash]
+//   - [SSCAMetalLayerFrameStats.Superclass]
+//   - [SSCAMetalLayerFrameStats.Description]
+//   - [SSCAMetalLayerFrameStats.DebugDescription]
+type SSCAMetalLayerFrameStats struct {
+	objectivec.Object
+}
+
+// SSCAMetalLayerFrameStatsFromID constructs a [SSCAMetalLayerFrameStats] from an objc.ID.
+func SSCAMetalLayerFrameStatsFromID(id objc.ID) SSCAMetalLayerFrameStats {
+	return SSCAMetalLayerFrameStats{objectivec.Object{ID: id}}
+}
+
+// Ensure SSCAMetalLayerFrameStats implements ISSCAMetalLayerFrameStats.
+var _ ISSCAMetalLayerFrameStats = SSCAMetalLayerFrameStats{}
+
+// An interface definition for the [SSCAMetalLayerFrameStats] class.
+//
+// # Methods
+//
+//   - [ISSCAMetalLayerFrameStats.DictionaryRepresentation]
+//   - [ISSCAMetalLayerFrameStats.JsonDescription]
+//   - [ISSCAMetalLayerFrameStats.InitWithSignpostAggregationParentIntervalStats]
+//   - [ISSCAMetalLayerFrameStats.ParentIntervalStats]
+//   - [ISSCAMetalLayerFrameStats.FrameCount]
+//   - [ISSCAMetalLayerFrameStats.FramesPerSecond]
+//   - [ISSCAMetalLayerFrameStats.TotalEndToEndWalltimeStats]
+//   - [ISSCAMetalLayerFrameStats.CpuEndToEndWalltimeStats]
+//   - [ISSCAMetalLayerFrameStats.GpuEndToEndWalltimeStats]
+//   - [ISSCAMetalLayerFrameStats.OnGPUWalltimeStats]
+//   - [ISSCAMetalLayerFrameStats.GpuDoneToCompletedWalltimeStats]
+//   - [ISSCAMetalLayerFrameStats.CommandBufferCount]
+//   - [ISSCAMetalLayerFrameStats.CommandBuffersPerSecond]
+//   - [ISSCAMetalLayerFrameStats.Hash]
+//   - [ISSCAMetalLayerFrameStats.Superclass]
+//   - [ISSCAMetalLayerFrameStats.Description]
+//   - [ISSCAMetalLayerFrameStats.DebugDescription]
+type ISSCAMetalLayerFrameStats interface {
+	objectivec.IObject
+
+	// Topic: Methods
+
+	DictionaryRepresentation() objectivec.IObject
+	JsonDescription(description uint64) objectivec.IObject
+	InitWithSignpostAggregationParentIntervalStats(aggregation objectivec.IObject, stats objectivec.IObject) SSCAMetalLayerFrameStats
+	ParentIntervalStats() ISSCAMetalLayerStats
+	FrameCount() uint64
+	FramesPerSecond() float64
+	TotalEndToEndWalltimeStats() ISSCAMLDurationStats
+	CpuEndToEndWalltimeStats() ISSCAMLDurationStats
+	GpuEndToEndWalltimeStats() ISSCAMLDurationStats
+	OnGPUWalltimeStats() ISSCAMLDurationStats
+	GpuDoneToCompletedWalltimeStats() ISSCAMLDurationStats
+	CommandBufferCount() uint64
+	CommandBuffersPerSecond() float64
+	Hash() uint64
+	Superclass() objectivec.Class
+	Description() string
+	DebugDescription() string
+}
+
+// Init initializes the instance.
+func (s SSCAMetalLayerFrameStats) Init() SSCAMetalLayerFrameStats {
+	rv := objc.SendIfResponds[SSCAMetalLayerFrameStats](s.ID, objc.Sel("init"))
+	return rv
+}
+
+// Autorelease adds the receiver to the current autorelease pool.
+func (s SSCAMetalLayerFrameStats) Autorelease() SSCAMetalLayerFrameStats {
+	rv := objc.SendIfResponds[SSCAMetalLayerFrameStats](s.ID, objc.Sel("autorelease"))
+	return rv
+}
+
+// NewSSCAMetalLayerFrameStats creates a new SSCAMetalLayerFrameStats instance.
+func NewSSCAMetalLayerFrameStats() SSCAMetalLayerFrameStats {
+	class := getSSCAMetalLayerFrameStatsClass()
+	rv := objc.SendIfResponds[SSCAMetalLayerFrameStats](objc.ID(class.class), objc.Sel("new"))
+	return rv
+}
+
+func NewSSCAMetalLayerFrameStatsWithSignpostAggregationParentIntervalStats(aggregation objectivec.IObject, stats objectivec.IObject) SSCAMetalLayerFrameStats {
+	instance := getSSCAMetalLayerFrameStatsClass().Alloc()
+	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithSignpostAggregation:parentIntervalStats:"), aggregation, stats)
+	return SSCAMetalLayerFrameStatsFromID(rv)
+}
+
+func (s SSCAMetalLayerFrameStats) DictionaryRepresentation() objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("dictionaryRepresentation"))
+	return objectivec.Object{ID: rv}
+}
+func (s SSCAMetalLayerFrameStats) JsonDescription(description uint64) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("jsonDescription:"), description)
+	return objectivec.Object{ID: rv}
+}
+func (s SSCAMetalLayerFrameStats) InitWithSignpostAggregationParentIntervalStats(aggregation objectivec.IObject, stats objectivec.IObject) SSCAMetalLayerFrameStats {
+	rv := objc.SendIfResponds[SSCAMetalLayerFrameStats](s.ID, objc.Sel("initWithSignpostAggregation:parentIntervalStats:"), aggregation, stats)
+	return rv
+}
+
+func (s SSCAMetalLayerFrameStats) ParentIntervalStats() ISSCAMetalLayerStats {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("parentIntervalStats"))
+	return SSCAMetalLayerStatsFromID(objc.ID(rv))
+}
+func (s SSCAMetalLayerFrameStats) FrameCount() uint64 {
+	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("frameCount"))
+	return rv
+}
+func (s SSCAMetalLayerFrameStats) FramesPerSecond() float64 {
+	rv := objc.SendIfResponds[float64](s.ID, objc.Sel("framesPerSecond"))
+	return rv
+}
+func (s SSCAMetalLayerFrameStats) TotalEndToEndWalltimeStats() ISSCAMLDurationStats {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("totalEndToEndWalltimeStats"))
+	return SSCAMLDurationStatsFromID(objc.ID(rv))
+}
+func (s SSCAMetalLayerFrameStats) CpuEndToEndWalltimeStats() ISSCAMLDurationStats {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("cpuEndToEndWalltimeStats"))
+	return SSCAMLDurationStatsFromID(objc.ID(rv))
+}
+func (s SSCAMetalLayerFrameStats) GpuEndToEndWalltimeStats() ISSCAMLDurationStats {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("gpuEndToEndWalltimeStats"))
+	return SSCAMLDurationStatsFromID(objc.ID(rv))
+}
+func (s SSCAMetalLayerFrameStats) OnGPUWalltimeStats() ISSCAMLDurationStats {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("onGPUWalltimeStats"))
+	return SSCAMLDurationStatsFromID(objc.ID(rv))
+}
+func (s SSCAMetalLayerFrameStats) GpuDoneToCompletedWalltimeStats() ISSCAMLDurationStats {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("gpuDoneToCompletedWalltimeStats"))
+	return SSCAMLDurationStatsFromID(objc.ID(rv))
+}
+func (s SSCAMetalLayerFrameStats) CommandBufferCount() uint64 {
+	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("commandBufferCount"))
+	return rv
+}
+func (s SSCAMetalLayerFrameStats) CommandBuffersPerSecond() float64 {
+	rv := objc.SendIfResponds[float64](s.ID, objc.Sel("commandBuffersPerSecond"))
+	return rv
+}
+func (s SSCAMetalLayerFrameStats) Hash() uint64 {
+	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("hash"))
+	return rv
+}
+func (s SSCAMetalLayerFrameStats) Superclass() objectivec.Class {
+	rv := objc.SendIfResponds[objectivec.Class](s.ID, objc.Sel("superclass"))
+	return objectivec.Class(rv)
+}
+func (s SSCAMetalLayerFrameStats) Description() string {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("description"))
+	return foundation.NSStringFromID(rv).String()
+}
+func (s SSCAMetalLayerFrameStats) DebugDescription() string {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("debugDescription"))
+	return foundation.NSStringFromID(rv).String()
+}

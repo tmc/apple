@@ -1,0 +1,166 @@
+// Code generated from Apple documentation for gputoolsreplay. DO NOT EDIT.
+
+package gputoolsreplay
+
+import (
+	"sync"
+	"unsafe"
+
+	"github.com/tmc/apple/objc"
+	"github.com/tmc/apple/objectivec"
+)
+
+// The class instance for the [GTBufferedSendOperationReplayer] class.
+var (
+	_GTBufferedSendOperationReplayerClass     GTBufferedSendOperationReplayerClass
+	_GTBufferedSendOperationReplayerClassOnce sync.Once
+)
+
+func getGTBufferedSendOperationReplayerClass() GTBufferedSendOperationReplayerClass {
+	_GTBufferedSendOperationReplayerClassOnce.Do(func() {
+		_GTBufferedSendOperationReplayerClass = GTBufferedSendOperationReplayerClass{class: objc.GetClass("GTBufferedSendOperation_replayer")}
+	})
+	return _GTBufferedSendOperationReplayerClass
+}
+
+// GetGTBufferedSendOperationReplayerClass returns the class object for GTBufferedSendOperation_replayer.
+func GetGTBufferedSendOperationReplayerClass() GTBufferedSendOperationReplayerClass {
+	return getGTBufferedSendOperationReplayerClass()
+}
+
+type GTBufferedSendOperationReplayerClass struct {
+	class objc.Class
+}
+
+// Class returns the underlying Objective-C class pointer.
+func (gc GTBufferedSendOperationReplayerClass) Class() objc.Class {
+	return gc.class
+}
+
+// Alloc allocates memory for a new instance of the class.
+func (gc GTBufferedSendOperationReplayerClass) Alloc() GTBufferedSendOperationReplayer {
+	rv := objc.SendIfResponds[GTBufferedSendOperationReplayer](objc.ID(gc.class), objc.Sel("alloc"))
+	return rv
+}
+
+// # Methods
+//
+//   - [GTBufferedSendOperationReplayer.Dealloc]
+//   - [GTBufferedSendOperationReplayer.Message]
+//   - [GTBufferedSendOperationReplayer.SetMessage]
+//   - [GTBufferedSendOperationReplayer.ReplyTo]
+//   - [GTBufferedSendOperationReplayer.SetReplyTo]
+//   - [GTBufferedSendOperationReplayer.Queue]
+//   - [GTBufferedSendOperationReplayer.SetQueue]
+//   - [GTBufferedSendOperationReplayer.Timeout]
+//   - [GTBufferedSendOperationReplayer.SetTimeout]
+//   - [GTBufferedSendOperationReplayer.ReplyBlock]
+//   - [GTBufferedSendOperationReplayer.SetReplyBlock]
+type GTBufferedSendOperationReplayer struct {
+	objectivec.Object
+}
+
+// GTBufferedSendOperationReplayerFromID constructs a [GTBufferedSendOperationReplayer] from an objc.ID.
+func GTBufferedSendOperationReplayerFromID(id objc.ID) GTBufferedSendOperationReplayer {
+	return GTBufferedSendOperationReplayer{objectivec.Object{ID: id}}
+}
+
+// GTBufferedSendOperation_replayerFromID is an alias for [GTBufferedSendOperationReplayerFromID] for cross-framework compatibility.
+func GTBufferedSendOperation_replayerFromID(id objc.ID) GTBufferedSendOperationReplayer {
+	return GTBufferedSendOperationReplayerFromID(id)
+}
+
+// Ensure GTBufferedSendOperationReplayer implements IGTBufferedSendOperationReplayer.
+var _ IGTBufferedSendOperationReplayer = GTBufferedSendOperationReplayer{}
+
+// An interface definition for the [GTBufferedSendOperationReplayer] class.
+//
+// # Methods
+//
+//   - [IGTBufferedSendOperationReplayer.Dealloc]
+//   - [IGTBufferedSendOperationReplayer.Message]
+//   - [IGTBufferedSendOperationReplayer.SetMessage]
+//   - [IGTBufferedSendOperationReplayer.ReplyTo]
+//   - [IGTBufferedSendOperationReplayer.SetReplyTo]
+//   - [IGTBufferedSendOperationReplayer.Queue]
+//   - [IGTBufferedSendOperationReplayer.SetQueue]
+//   - [IGTBufferedSendOperationReplayer.Timeout]
+//   - [IGTBufferedSendOperationReplayer.SetTimeout]
+//   - [IGTBufferedSendOperationReplayer.ReplyBlock]
+//   - [IGTBufferedSendOperationReplayer.SetReplyBlock]
+type IGTBufferedSendOperationReplayer interface {
+	objectivec.IObject
+
+	// Topic: Methods
+
+	Dealloc()
+	Message() IGTTransportMessageReplayer
+	SetMessage(value IGTTransportMessageReplayer)
+	ReplyTo() IGTTransportMessageReplayer
+	SetReplyTo(value IGTTransportMessageReplayer)
+	Queue() objectivec.Object
+	SetQueue(value objectivec.Object)
+	Timeout() uint64
+	SetTimeout(value uint64)
+	ReplyBlock() unsafe.Pointer
+	SetReplyBlock(value unsafe.Pointer)
+}
+
+// Init initializes the instance.
+func (g GTBufferedSendOperationReplayer) Init() GTBufferedSendOperationReplayer {
+	rv := objc.SendIfResponds[GTBufferedSendOperationReplayer](g.ID, objc.Sel("init"))
+	return rv
+}
+
+// Autorelease adds the receiver to the current autorelease pool.
+func (g GTBufferedSendOperationReplayer) Autorelease() GTBufferedSendOperationReplayer {
+	rv := objc.SendIfResponds[GTBufferedSendOperationReplayer](g.ID, objc.Sel("autorelease"))
+	return rv
+}
+
+// NewGTBufferedSendOperationReplayer creates a new GTBufferedSendOperationReplayer instance.
+func NewGTBufferedSendOperationReplayer() GTBufferedSendOperationReplayer {
+	class := getGTBufferedSendOperationReplayerClass()
+	rv := objc.SendIfResponds[GTBufferedSendOperationReplayer](objc.ID(class.class), objc.Sel("new"))
+	return rv
+}
+
+func (g GTBufferedSendOperationReplayer) Dealloc() {
+	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("dealloc"))
+}
+
+func (g GTBufferedSendOperationReplayer) Message() IGTTransportMessageReplayer {
+	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("message"))
+	return GTTransportMessageReplayerFromID(objc.ID(rv))
+}
+func (g GTBufferedSendOperationReplayer) SetMessage(value IGTTransportMessageReplayer) {
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setMessage:"), value)
+}
+func (g GTBufferedSendOperationReplayer) ReplyTo() IGTTransportMessageReplayer {
+	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("replyTo"))
+	return GTTransportMessageReplayerFromID(objc.ID(rv))
+}
+func (g GTBufferedSendOperationReplayer) SetReplyTo(value IGTTransportMessageReplayer) {
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setReplyTo:"), value)
+}
+func (g GTBufferedSendOperationReplayer) Queue() objectivec.Object {
+	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("queue"))
+	return objectivec.ObjectFromID(objc.ID(rv))
+}
+func (g GTBufferedSendOperationReplayer) SetQueue(value objectivec.Object) {
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setQueue:"), value)
+}
+func (g GTBufferedSendOperationReplayer) Timeout() uint64 {
+	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("timeout"))
+	return rv
+}
+func (g GTBufferedSendOperationReplayer) SetTimeout(value uint64) {
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setTimeout:"), value)
+}
+func (g GTBufferedSendOperationReplayer) ReplyBlock() unsafe.Pointer {
+	rv := objc.SendIfResponds[unsafe.Pointer](g.ID, objc.Sel("replyBlock"))
+	return rv
+}
+func (g GTBufferedSendOperationReplayer) SetReplyBlock(value unsafe.Pointer) {
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setReplyBlock:"), value)
+}

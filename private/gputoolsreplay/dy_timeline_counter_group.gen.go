@@ -1,0 +1,153 @@
+// Code generated from Apple documentation for gputoolsreplay. DO NOT EDIT.
+
+package gputoolsreplay
+
+import (
+	"sync"
+
+	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/objc"
+	"github.com/tmc/apple/objectivec"
+)
+
+// The class instance for the [DYTimelineCounterGroup] class.
+var (
+	_DYTimelineCounterGroupClass     DYTimelineCounterGroupClass
+	_DYTimelineCounterGroupClassOnce sync.Once
+)
+
+func getDYTimelineCounterGroupClass() DYTimelineCounterGroupClass {
+	_DYTimelineCounterGroupClassOnce.Do(func() {
+		_DYTimelineCounterGroupClass = DYTimelineCounterGroupClass{class: objc.GetClass("DYTimelineCounterGroup")}
+	})
+	return _DYTimelineCounterGroupClass
+}
+
+// GetDYTimelineCounterGroupClass returns the class object for DYTimelineCounterGroup.
+func GetDYTimelineCounterGroupClass() DYTimelineCounterGroupClass {
+	return getDYTimelineCounterGroupClass()
+}
+
+type DYTimelineCounterGroupClass struct {
+	class objc.Class
+}
+
+// Class returns the underlying Objective-C class pointer.
+func (dc DYTimelineCounterGroupClass) Class() objc.Class {
+	return dc.class
+}
+
+// Alloc allocates memory for a new instance of the class.
+func (dc DYTimelineCounterGroupClass) Alloc() DYTimelineCounterGroup {
+	rv := objc.SendIfResponds[DYTimelineCounterGroup](objc.ID(dc.class), objc.Sel("alloc"))
+	return rv
+}
+
+// # Methods
+//
+//   - [DYTimelineCounterGroup.EncodeWithCoder]
+//   - [DYTimelineCounterGroup.InitWithCoder]
+//   - [DYTimelineCounterGroup.Timestamps]
+//   - [DYTimelineCounterGroup.SetTimestamps]
+//   - [DYTimelineCounterGroup.Counters]
+//   - [DYTimelineCounterGroup.SetCounters]
+//   - [DYTimelineCounterGroup.CounterNames]
+//   - [DYTimelineCounterGroup.SetCounterNames]
+type DYTimelineCounterGroup struct {
+	objectivec.Object
+}
+
+// DYTimelineCounterGroupFromID constructs a [DYTimelineCounterGroup] from an objc.ID.
+func DYTimelineCounterGroupFromID(id objc.ID) DYTimelineCounterGroup {
+	return DYTimelineCounterGroup{objectivec.Object{ID: id}}
+}
+
+// Ensure DYTimelineCounterGroup implements IDYTimelineCounterGroup.
+var _ IDYTimelineCounterGroup = DYTimelineCounterGroup{}
+
+// An interface definition for the [DYTimelineCounterGroup] class.
+//
+// # Methods
+//
+//   - [IDYTimelineCounterGroup.EncodeWithCoder]
+//   - [IDYTimelineCounterGroup.InitWithCoder]
+//   - [IDYTimelineCounterGroup.Timestamps]
+//   - [IDYTimelineCounterGroup.SetTimestamps]
+//   - [IDYTimelineCounterGroup.Counters]
+//   - [IDYTimelineCounterGroup.SetCounters]
+//   - [IDYTimelineCounterGroup.CounterNames]
+//   - [IDYTimelineCounterGroup.SetCounterNames]
+type IDYTimelineCounterGroup interface {
+	objectivec.IObject
+
+	// Topic: Methods
+
+	EncodeWithCoder(coder foundation.INSCoder)
+	InitWithCoder(coder foundation.INSCoder) DYTimelineCounterGroup
+	Timestamps() foundation.NSData
+	SetTimestamps(value foundation.NSData)
+	Counters() foundation.INSArray
+	SetCounters(value foundation.INSArray)
+	CounterNames() foundation.INSArray
+	SetCounterNames(value foundation.INSArray)
+}
+
+// Init initializes the instance.
+func (d DYTimelineCounterGroup) Init() DYTimelineCounterGroup {
+	rv := objc.SendIfResponds[DYTimelineCounterGroup](d.ID, objc.Sel("init"))
+	return rv
+}
+
+// Autorelease adds the receiver to the current autorelease pool.
+func (d DYTimelineCounterGroup) Autorelease() DYTimelineCounterGroup {
+	rv := objc.SendIfResponds[DYTimelineCounterGroup](d.ID, objc.Sel("autorelease"))
+	return rv
+}
+
+// NewDYTimelineCounterGroup creates a new DYTimelineCounterGroup instance.
+func NewDYTimelineCounterGroup() DYTimelineCounterGroup {
+	class := getDYTimelineCounterGroupClass()
+	rv := objc.SendIfResponds[DYTimelineCounterGroup](objc.ID(class.class), objc.Sel("new"))
+	return rv
+}
+
+func NewDYTimelineCounterGroupWithCoder(coder objectivec.IObject) DYTimelineCounterGroup {
+	instance := getDYTimelineCounterGroupClass().Alloc()
+	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
+	return DYTimelineCounterGroupFromID(rv)
+}
+
+func (d DYTimelineCounterGroup) EncodeWithCoder(coder foundation.INSCoder) {
+	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("encodeWithCoder:"), coder)
+}
+func (d DYTimelineCounterGroup) InitWithCoder(coder foundation.INSCoder) DYTimelineCounterGroup {
+	rv := objc.SendIfResponds[DYTimelineCounterGroup](d.ID, objc.Sel("initWithCoder:"), coder)
+	return rv
+}
+
+func (_DYTimelineCounterGroupClass DYTimelineCounterGroupClass) SupportsSecureCoding() bool {
+	rv := objc.SendIfResponds[bool](objc.ID(_DYTimelineCounterGroupClass.class), objc.Sel("supportsSecureCoding"))
+	return rv
+}
+
+func (d DYTimelineCounterGroup) Timestamps() foundation.NSData {
+	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("timestamps"))
+	return foundation.NSDataFromID(objc.ID(rv))
+}
+func (d DYTimelineCounterGroup) SetTimestamps(value foundation.NSData) {
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setTimestamps:"), value)
+}
+func (d DYTimelineCounterGroup) Counters() foundation.INSArray {
+	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("counters"))
+	return foundation.NSArrayFromID(objc.ID(rv))
+}
+func (d DYTimelineCounterGroup) SetCounters(value foundation.INSArray) {
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setCounters:"), value)
+}
+func (d DYTimelineCounterGroup) CounterNames() foundation.INSArray {
+	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("counterNames"))
+	return foundation.NSArrayFromID(objc.ID(rv))
+}
+func (d DYTimelineCounterGroup) SetCounterNames(value foundation.INSArray) {
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setCounterNames:"), value)
+}
