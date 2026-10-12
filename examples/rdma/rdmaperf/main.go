@@ -286,7 +286,7 @@ type ibvDeviceAttr struct {
 
 func main() {
 	if len(os.Args) < 2 {
-		usage()
+		usage(os.Stderr)
 		os.Exit(2)
 	}
 	switch os.Args[1] {
@@ -317,16 +317,16 @@ func main() {
 	case "interfaces":
 		interfaces(os.Args[2:])
 	case "help", "-h", "--help":
-		usage()
+		usage(os.Stderr)
 	default:
 		fmt.Fprintf(os.Stderr, "rdmaperf: unknown command %q\n\n", os.Args[1])
-		usage()
+		usage(os.Stderr)
 		os.Exit(2)
 	}
 }
 
-func usage() {
-	fmt.Fprintf(os.Stderr, `usage: rdmaperf <command> [options]
+func usage(w io.Writer) {
+	fmt.Fprintf(w, `usage: rdmaperf <command> [options]
 
 Commands:
   serve       Serve TCP benchmark connections.
