@@ -3,15 +3,18 @@
 package signaturegate
 
 import (
+	"bufio"
 	"bytes"
 	"fmt"
 	"go/ast"
 	"go/parser"
 	"go/printer"
 	"go/token"
+	"io"
 	"os"
 	"os/exec"
 	"sort"
+	"strconv"
 	"strings"
 	"testing"
 )
@@ -381,10 +384,18 @@ func TestNoTypeDegradationAgainstBaseline(t *testing.T) {
 		unparsed int
 		findings []string
 	)
-	for _, path := range files {
-		name := rel(root, path)
-		oldSrc, err := git(root, "show", base+":"+name)
-		if err != nil {
+	names := make([]string, len(files))
+	for i, path := range files {
+		names[i] = rel(root, path)
+	}
+	baseSrc, err := gitBlobs(root, base, names)
+	if err != nil {
+		t.Fatalf("reading %s: %v", base, err)
+	}
+	for i, path := range files {
+		name := names[i]
+		oldSrc, ok := baseSrc[name]
+		if !ok {
 			added++
 			continue
 		}
@@ -493,10 +504,18 @@ func TestNoUncommittedTypeDegradation(t *testing.T) {
 
 	var compared, added int
 	var findings []string
-	for _, path := range files {
-		name := rel(root, path)
-		oldSrc, err := git(root, "show", "HEAD:"+name)
-		if err != nil {
+	names := make([]string, len(files))
+	for i, path := range files {
+		names[i] = rel(root, path)
+	}
+	headSrc, err := gitBlobs(root, "HEAD", names)
+	if err != nil {
+		t.Fatalf("reading HEAD: %v", err)
+	}
+	for i, path := range files {
+		name := names[i]
+		oldSrc, ok := headSrc[name]
+		if !ok {
 			continue // not tracked at HEAD; a new file degrades nothing
 		}
 		newSrc, err := os.ReadFile(path)
@@ -881,6 +900,71 @@ func git(dir string, args ...string) ([]byte, error) {
 		return nil, fmt.Errorf("git %s: %v: %s", strings.Join(args, " "), err, stderr.String())
 	}
 	return stdout.Bytes(), nil
+}
+
+// gitBlobs returns the contents of the named files at rev, read by one
+// git cat-file process. A name that rev does not contain is absent from
+// the map; any other failure is an error.
+//
+// Running git show once per file costs a process per generated file,
+// several thousand per test, which on a loaded machine is most of an hour.
+func gitBlobs(dir, rev string, names []string) (map[string][]byte, error) {
+	cmd := exec.Command("git", "cat-file", "--batch")
+	cmd.Dir = dir
+	var stderr bytes.Buffer
+	cmd.Stderr = &stderr
+	stdin, err := cmd.StdinPipe()
+	if err != nil {
+		return nil, err
+	}
+	stdout, err := cmd.StdoutPipe()
+	if err != nil {
+		return nil, err
+	}
+	if err := cmd.Start(); err != nil {
+		return nil, err
+	}
+	go func() {
+		w := bufio.NewWriter(stdin)
+		for _, name := range names {
+			fmt.Fprintf(w, "%s:%s\n", rev, name)
+		}
+		w.Flush()
+		stdin.Close()
+	}()
+
+	blobs := make(map[string][]byte, len(names))
+	r := bufio.NewReader(stdout)
+	for _, name := range names {
+		header, err := r.ReadString('\n')
+		if err != nil {
+			cmd.Wait()
+			return nil, fmt.Errorf("git cat-file %s:%s: %v: %s", rev, name, err, stderr.String())
+		}
+		fields := strings.Fields(header)
+		if len(fields) == 2 && fields[1] == "missing" {
+			continue
+		}
+		if len(fields) != 3 || fields[1] != "blob" {
+			cmd.Wait()
+			return nil, fmt.Errorf("git cat-file %s:%s: unexpected header %q", rev, name, header)
+		}
+		size, err := strconv.Atoi(fields[2])
+		if err != nil {
+			cmd.Wait()
+			return nil, fmt.Errorf("git cat-file %s:%s: bad size in %q", rev, name, header)
+		}
+		data := make([]byte, size+1) // contents plus trailing newline
+		if _, err := io.ReadFull(r, data); err != nil {
+			cmd.Wait()
+			return nil, fmt.Errorf("git cat-file %s:%s: %v", rev, name, err)
+		}
+		blobs[name] = data[:size]
+	}
+	if err := cmd.Wait(); err != nil {
+		return nil, fmt.Errorf("git cat-file: %v: %s", err, stderr.String())
+	}
+	return blobs, nil
 }
 
 func TestRemovalsDetectsDroppedExports(t *testing.T) {
