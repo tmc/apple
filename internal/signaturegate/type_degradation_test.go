@@ -908,7 +908,7 @@ func git(dir string, args ...string) ([]byte, error) {
 //
 // Running git show once per file costs a process per generated file,
 // several thousand per test, which on a loaded machine is most of an hour.
-func gitBlobs(dir, rev string, names []string) (map[string][]byte, error) {
+func gitBlobs(dir, rev string, names []string) (blobs map[string][]byte, err error) {
 	cmd := exec.Command("git", "cat-file", "--batch")
 	cmd.Dir = dir
 	var stderr bytes.Buffer
@@ -924,48 +924,86 @@ func gitBlobs(dir, rev string, names []string) (map[string][]byte, error) {
 	if err := cmd.Start(); err != nil {
 		return nil, err
 	}
+
+	// Feed the requests concurrently: git answers as it reads, and a
+	// request list larger than the pipe would otherwise deadlock.
+	writeErr := make(chan error, 1)
 	go func() {
 		w := bufio.NewWriter(stdin)
+		var err error
 		for _, name := range names {
-			fmt.Fprintf(w, "%s:%s\n", rev, name)
+			if _, err = fmt.Fprintf(w, "%s:%s\n", rev, name); err != nil {
+				break
+			}
 		}
-		w.Flush()
-		stdin.Close()
+		if err == nil {
+			err = w.Flush()
+		}
+		if cerr := stdin.Close(); err == nil {
+			err = cerr
+		}
+		writeErr <- err
 	}()
 
-	blobs := make(map[string][]byte, len(names))
+	// On any failure git may still be writing output nobody will read, or
+	// waiting for input, so kill it before reaping it. Killing it also
+	// closes the pipe the writer is blocked on. Its stderr is read only
+	// after Wait, when os/exec has stopped writing to the buffer.
+	written := false
+	defer func() {
+		if err != nil {
+			cmd.Process.Kill()
+			cmd.Wait()
+			if !written {
+				<-writeErr
+			}
+			if msg := strings.TrimSpace(stderr.String()); msg != "" {
+				err = fmt.Errorf("%w: %s", err, msg)
+			}
+		}
+	}()
+
+	blobs = make(map[string][]byte, len(names))
 	r := bufio.NewReader(stdout)
 	for _, name := range names {
 		header, err := r.ReadString('\n')
 		if err != nil {
-			cmd.Wait()
-			return nil, fmt.Errorf("git cat-file %s:%s: %v: %s", rev, name, err, stderr.String())
+			return nil, fmt.Errorf("git cat-file %s:%s: %v", rev, name, err)
 		}
 		fields := strings.Fields(header)
 		if len(fields) == 2 && fields[1] == "missing" {
 			continue
 		}
 		if len(fields) != 3 || fields[1] != "blob" {
-			cmd.Wait()
-			return nil, fmt.Errorf("git cat-file %s:%s: unexpected header %q", rev, name, header)
+			return nil, fmt.Errorf("git cat-file %s:%s: not a blob: %q", rev, name, header)
 		}
 		size, err := strconv.Atoi(fields[2])
-		if err != nil {
-			cmd.Wait()
+		if err != nil || size < 0 || size > maxBlobSize {
 			return nil, fmt.Errorf("git cat-file %s:%s: bad size in %q", rev, name, header)
 		}
-		data := make([]byte, size+1) // contents plus trailing newline
+		data := make([]byte, size+1) // contents plus the delimiting newline
 		if _, err := io.ReadFull(r, data); err != nil {
-			cmd.Wait()
 			return nil, fmt.Errorf("git cat-file %s:%s: %v", rev, name, err)
+		}
+		if data[size] != '\n' {
+			return nil, fmt.Errorf("git cat-file %s:%s: missing delimiter after %d bytes", rev, name, size)
 		}
 		blobs[name] = data[:size]
 	}
+	werr := <-writeErr
+	written = true
+	if werr != nil {
+		return nil, fmt.Errorf("git cat-file: writing requests: %v", werr)
+	}
 	if err := cmd.Wait(); err != nil {
-		return nil, fmt.Errorf("git cat-file: %v: %s", err, stderr.String())
+		return nil, fmt.Errorf("git cat-file: %v", err)
 	}
 	return blobs, nil
 }
+
+// maxBlobSize bounds a single file gitBlobs will read. The largest
+// generated file is a few megabytes; a header claiming more is corrupt.
+const maxBlobSize = 256 << 20
 
 func TestRemovalsDetectsDroppedExports(t *testing.T) {
 	tests := []struct {
