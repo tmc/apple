@@ -5,8 +5,8 @@
 ### New packages
 
 This release adds 28 packages under `private/` for GPU tools, Xcode's
-GPU debugger and instruments, and system tracing. No existing package
-changes: apidiff reports no incompatible change from v0.6.20.
+GPU debugger and instruments, and system tracing. apidiff reports no
+incompatible change from v0.6.20 in the module's exported API.
 
 - GPU tools: `gpuinfo`, `gpurawcounter`, `gputoolscapture`,
   `gputoolsdeviceservices`, `gputoolsdiagnostics`, `gputoolsreplay`,
@@ -37,14 +37,15 @@ and they ignore `DEVELOPER_DIR`. `private/xcode/gtshaderprofiler` already
 uses the selected Xcode; the generator change that does the same for the
 others is not yet adopted.
 
-The runtime class metadata has been checked against the bindings for ten of
-the fifteen frameworks selected for that check. `gttimeline` fails that check on the
-`GTTimelineRuler` protocol, and the other four were not reached.
+The bindings' class metadata has not been checked against the running
+frameworks for this release. An earlier, bounded check covered 14 of the 15
+frameworks selected for it; it does not apply to the current generator.
 `symbolicationdt` declares `VMUCommonGraphInterface` with two different
 object types.
 
-The profile declares macOS 26.0 as the oldest supported runtime. This
-release was tested on macOS 26.6.2 (25G83) on arm64 only.
+The profile targets macOS 26.0 as its deployment floor. Nothing has been
+run on 26.0: this release was tested on macOS 26.6.2 (25G83) on arm64
+only.
 
 `go vet ./...` reports 1150 findings, all possible misuse of
 `unsafe.Pointer`, the same count as v0.6.20. The new packages add none.
