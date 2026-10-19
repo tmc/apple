@@ -287,8 +287,10 @@ func Send[T any](id ID, sel SEL, args ...any) T {
 	}
 
 	// Slow path: full argument processing.
-	selector := selName(sel)
-	cArrayArgs := cArrayArgIndexes(selector, len(args))
+	var cArrayArgs map[int]struct{}
+	if len(args) >= 2 {
+		cArrayArgs = cArrayArgIndexes(selName(sel), len(args))
+	}
 	keepAlive := make([]any, 0, len(args))
 
 	// Process args to extract IDs from object wrappers and handle nil
