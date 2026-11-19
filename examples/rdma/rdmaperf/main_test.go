@@ -3,7 +3,6 @@ package main
 import (
 	"encoding/json"
 	"fmt"
-	"io"
 	"net"
 	"os"
 	"os/exec"
@@ -332,20 +331,9 @@ func TestRDMAPingpongRequiresRTRConfirm(t *testing.T) {
 }
 
 func TestUsageWarnsBeforeRDMAPingpongExamples(t *testing.T) {
-	old := os.Stderr
-	r, w, err := os.Pipe()
-	if err != nil {
-		t.Fatal(err)
-	}
-	os.Stderr = w
-	usage()
-	w.Close()
-	os.Stderr = old
-	out, err := io.ReadAll(r)
-	if err != nil {
-		t.Fatal(err)
-	}
-	text := string(out)
+	var buf strings.Builder
+	usage(&buf)
+	text := buf.String()
 	warn := strings.Index(text, "rdma-pingpong drives QP INIT->RTR")
 	example := strings.Index(text, "rdmaperf rdma-pingpong -listen")
 	if warn < 0 {
