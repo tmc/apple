@@ -131,7 +131,7 @@ func NewEspressoMetalKernelsCacheWithDevice(device objectivec.IObject) EspressoM
 }
 
 func (e EspressoMetalKernelsCache) AddLibraryAtPath(path objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](e.ID, objc.Sel("addLibraryAtPath:"), path)
+	objc.SendIfResponds[struct{}](e.ID, objc.Sel("addLibraryAtPath:"), path)
 }
 func (e EspressoMetalKernelsCache) KernelForFunction(function string) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](e.ID, objc.Sel("kernelForFunction:"), unsafe.Pointer(unsafe.StringData(function+"\x00")))
@@ -142,10 +142,10 @@ func (e EspressoMetalKernelsCache) KernelForFunctionCacheStringWithConstants(fun
 	return objectivec.Object{ID: rv}
 }
 func (e EspressoMetalKernelsCache) LazySetup() {
-	objc.SendIfResponds[objc.ID](e.ID, objc.Sel("lazySetup"))
+	objc.SendIfResponds[struct{}](e.ID, objc.Sel("lazySetup"))
 }
 func (e EspressoMetalKernelsCache) LoadLibraryNamed(named objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](e.ID, objc.Sel("loadLibraryNamed:"), named)
+	objc.SendIfResponds[struct{}](e.ID, objc.Sel("loadLibraryNamed:"), named)
 }
 func (e EspressoMetalKernelsCache) ShouldUseTexArray() bool {
 	rv := objc.SendIfResponds[bool](e.ID, objc.Sel("shouldUseTexArray"))

@@ -79,5 +79,5 @@ func NewEspressoBrickRegistry() EspressoBrickRegistry {
 }
 
 func (_EspressoBrickRegistryClass EspressoBrickRegistryClass) RegisterBrickClass(class objc.Class) {
-	objc.SendIfResponds[objc.ID](objc.ID(_EspressoBrickRegistryClass.class), objc.Sel("registerBrickClass:"), class)
+	objc.SendIfResponds[struct{}](objc.ID(_EspressoBrickRegistryClass.class), objc.Sel("registerBrickClass:"), class)
 }

@@ -145,7 +145,7 @@ type IEspressoImage2Image interface {
 	EncodeToCommandBufferSourceTextureDestinationTextureCropRectDestinationRect(buffer objectivec.IObject, texture objectivec.IObject, texture2 objectivec.IObject, rect unsafe.Pointer, rect2 unsafe.Pointer) int32
 	Flip_y() int32
 	SetFlip_y(value int32)
-	GetEspressoNetwork() unsafe.Pointer
+	GetEspressoNetwork() EspressoNetworkCStruct
 	GetInternalDataForKey(key objectivec.IObject) objectivec.IObject
 	Height() int32
 	Load(load objectivec.IObject) int32
@@ -202,10 +202,10 @@ func NewEspressoImage2ImageWithQueue(queue objectivec.IObject) EspressoImage2Ima
 }
 
 func (e EspressoImage2Image) AddNoiseLayer() {
-	objc.SendIfResponds[objc.ID](e.ID, objc.Sel("addNoiseLayer"))
+	objc.SendIfResponds[struct{}](e.ID, objc.Sel("addNoiseLayer"))
 }
 func (e EspressoImage2Image) AggregateWisdom(wisdom unsafe.Pointer) {
-	objc.SendIfResponds[objc.ID](e.ID, objc.Sel("aggregateWisdom:"), wisdom)
+	objc.SendIfResponds[struct{}](e.ID, objc.Sel("aggregateWisdom:"), wisdom)
 }
 func (e EspressoImage2Image) Benchmark() float32 {
 	rv := objc.SendIfResponds[float32](e.ID, objc.Sel("benchmark"))
@@ -219,8 +219,8 @@ func (e EspressoImage2Image) EncodeToCommandBufferSourceTextureDestinationTextur
 	rv := objc.SendIfResponds[int32](e.ID, objc.Sel("encodeToCommandBuffer:sourceTexture:destinationTexture:cropRect:destinationRect:"), buffer, texture, texture2, rect, rect2)
 	return rv
 }
-func (e EspressoImage2Image) GetEspressoNetwork() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](e.ID, objc.Sel("getEspressoNetwork"))
+func (e EspressoImage2Image) GetEspressoNetwork() EspressoNetworkCStruct {
+	rv := objc.SendIfResponds[EspressoNetworkCStruct](e.ID, objc.Sel("getEspressoNetwork"))
 	return rv
 }
 func (e EspressoImage2Image) GetInternalDataForKey(key objectivec.IObject) objectivec.IObject {
@@ -244,14 +244,14 @@ func (e EspressoImage2Image) NewOutputTexture() objectivec.IObject {
 	return objectivec.Object{ID: rv}
 }
 func (e EspressoImage2Image) PostProcessCameraSourceTextureInputTextureDestinationTexture(process objectivec.IObject, texture objectivec.IObject, texture2 objectivec.IObject, texture3 objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](e.ID, objc.Sel("postProcess:cameraSourceTexture:inputTexture:destinationTexture:"), process, texture, texture2, texture3)
+	objc.SendIfResponds[struct{}](e.ID, objc.Sel("postProcess:cameraSourceTexture:inputTexture:destinationTexture:"), process, texture, texture2, texture3)
 }
 func (e EspressoImage2Image) Reload() int32 {
 	rv := objc.SendIfResponds[int32](e.ID, objc.Sel("reload"))
 	return rv
 }
 func (e EspressoImage2Image) ResetTemporalState() {
-	objc.SendIfResponds[objc.ID](e.ID, objc.Sel("resetTemporalState"))
+	objc.SendIfResponds[struct{}](e.ID, objc.Sel("resetTemporalState"))
 }
 func (e EspressoImage2Image) ReshapeToResolutionPreset(preset int64) int32 {
 	rv := objc.SendIfResponds[int32](e.ID, objc.Sel("reshapeToResolutionPreset:"), preset)
@@ -266,15 +266,14 @@ func (e EspressoImage2Image) ReshapeToWidthAndHeight(width int32, height int32) 
 	return rv
 }
 func (e EspressoImage2Image) ResolutionForPreset(preset int64) unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](e.ID, objc.Sel("resolutionForPreset:"), preset)
-	return rv
+	panic("espresso: ResolutionForPreset (resolutionForPreset:) uses C++ std::pair<int,int> by value (not a pointer); unsupported ABI")
 }
 func (e EspressoImage2Image) SetupWithQueue(queue objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](e.ID, objc.Sel("setupWithQueue:"), queue)
 	return objectivec.Object{ID: rv}
 }
 func (e EspressoImage2Image) SimpleLinearResizeSourceTextureDestinationTexture(resize objectivec.IObject, texture objectivec.IObject, texture2 objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](e.ID, objc.Sel("simpleLinearResize:sourceTexture:destinationTexture:"), resize, texture, texture2)
+	objc.SendIfResponds[struct{}](e.ID, objc.Sel("simpleLinearResize:sourceTexture:destinationTexture:"), resize, texture, texture2)
 }
 func (e EspressoImage2Image) StyleName() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](e.ID, objc.Sel("styleName"))
@@ -289,10 +288,10 @@ func (e EspressoImage2Image) SubmitToQueueWithSourceTextureDestinationTextureCro
 	return rv
 }
 func (e EspressoImage2Image) Tune() {
-	objc.SendIfResponds[objc.ID](e.ID, objc.Sel("tune"))
+	objc.SendIfResponds[struct{}](e.ID, objc.Sel("tune"))
 }
 func (e EspressoImage2Image) TweakValue(tweak objectivec.IObject, value float32) {
-	objc.SendIfResponds[objc.ID](e.ID, objc.Sel("tweak:value:"), tweak, value)
+	objc.SendIfResponds[struct{}](e.ID, objc.Sel("tweak:value:"), tweak, value)
 }
 func (e EspressoImage2Image) WasReshaped() int32 {
 	rv := objc.SendIfResponds[int32](e.ID, objc.Sel("wasReshaped"))
@@ -303,7 +302,7 @@ func (e EspressoImage2Image) Width() int32 {
 	return rv
 }
 func (e EspressoImage2Image) _resetTemporalState() {
-	objc.SendIfResponds[objc.ID](e.ID, objc.Sel("_resetTemporalState"))
+	objc.SendIfResponds[struct{}](e.ID, objc.Sel("_resetTemporalState"))
 }
 func (e EspressoImage2Image) _reshapeToResolutionPreset(preset int64) int32 {
 	rv := objc.SendIfResponds[int32](e.ID, objc.Sel("_reshapeToResolutionPreset:"), preset)
@@ -314,7 +313,7 @@ func (e EspressoImage2Image) _reshapeToWidthAndHeight(width int32, height int32)
 	return rv
 }
 func (e EspressoImage2Image) _tune() {
-	objc.SendIfResponds[objc.ID](e.ID, objc.Sel("_tune"))
+	objc.SendIfResponds[struct{}](e.ID, objc.Sel("_tune"))
 }
 func (e EspressoImage2Image) InitWithQueue(queue objectivec.IObject) EspressoImage2Image {
 	rv := objc.SendIfResponds[EspressoImage2Image](e.ID, objc.Sel("initWithQueue:"), queue)
@@ -330,7 +329,7 @@ func (_EspressoImage2ImageClass EspressoImage2ImageClass) GetStylesKeys() object
 	return objectivec.Object{ID: rv}
 }
 func (_EspressoImage2ImageClass EspressoImage2ImageClass) GpuSyncTex(sync objectivec.IObject, tex objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](objc.ID(_EspressoImage2ImageClass.class), objc.Sel("gpuSync:tex:"), sync, tex)
+	objc.SendIfResponds[struct{}](objc.ID(_EspressoImage2ImageClass.class), objc.Sel("gpuSync:tex:"), sync, tex)
 }
 func (_EspressoImage2ImageClass EspressoImage2ImageClass) LoadStylesConfigAtDefaultsKey(key objectivec.IObject) bool {
 	rv := objc.SendIfResponds[bool](objc.ID(_EspressoImage2ImageClass.class), objc.Sel("loadStylesConfigAtDefaultsKey:"), key)
@@ -341,13 +340,13 @@ func (_EspressoImage2ImageClass EspressoImage2ImageClass) LoadStylesConfigAtPath
 	return rv
 }
 func (_EspressoImage2ImageClass EspressoImage2ImageClass) SetDefaultOptionToValue(option objectivec.IObject, value objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](objc.ID(_EspressoImage2ImageClass.class), objc.Sel("setDefaultOption:toValue:"), option, value)
+	objc.SendIfResponds[struct{}](objc.ID(_EspressoImage2ImageClass.class), objc.Sel("setDefaultOption:toValue:"), option, value)
 }
 func (_EspressoImage2ImageClass EspressoImage2ImageClass) TuneNetworks(networks objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](objc.ID(_EspressoImage2ImageClass.class), objc.Sel("tuneNetworks:"), networks)
+	objc.SendIfResponds[struct{}](objc.ID(_EspressoImage2ImageClass.class), objc.Sel("tuneNetworks:"), networks)
 }
 func (_EspressoImage2ImageClass EspressoImage2ImageClass) TuneNetworksWGWindowSize(size objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](objc.ID(_EspressoImage2ImageClass.class), objc.Sel("tuneNetworksWGWindowSize:"), size)
+	objc.SendIfResponds[struct{}](objc.ID(_EspressoImage2ImageClass.class), objc.Sel("tuneNetworksWGWindowSize:"), size)
 }
 
 func (e EspressoImage2Image) Flip_y() int32 {

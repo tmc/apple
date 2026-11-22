@@ -144,16 +144,14 @@ func (e ETDataPointDictionary) SetImageForKey(image appleneuralengine.VImageBuff
 }
 
 func (e ETDataPointDictionary) Float_buffers() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](e.ID, objc.Sel("float_buffers"))
-	return rv
+	panic("espresso: Float_buffers (float_buffers) uses C++ std::map by value; unsupported ABI")
 }
 func (e ETDataPointDictionary) SetFloat_buffers(value unsafe.Pointer) {
-	objc.SendIfResponds[struct{}](e.ID, objc.Sel("setFloat_buffers:"), value)
+	panic("espresso: SetFloat_buffers (setFloat_buffers:) uses C++ std::map by value; unsupported ABI")
 }
 func (e ETDataPointDictionary) Image_buffers() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](e.ID, objc.Sel("image_buffers"))
-	return rv
+	panic("espresso: Image_buffers (image_buffers) uses C++ std::map by value; unsupported ABI")
 }
 func (e ETDataPointDictionary) SetImage_buffers(value unsafe.Pointer) {
-	objc.SendIfResponds[struct{}](e.ID, objc.Sel("setImage_buffers:"), value)
+	panic("espresso: SetImage_buffers (setImage_buffers:) uses C++ std::map by value; unsupported ABI")
 }

@@ -143,7 +143,7 @@ func NewEspressoDCNEspressoOverfeatDetectorWithOptions(options objectivec.IObjec
 }
 
 func (e EspressoDCNEspressoOverfeatDetector) CommonInit() {
-	objc.SendIfResponds[objc.ID](e.ID, objc.Sel("commonInit"))
+	objc.SendIfResponds[struct{}](e.ID, objc.Sel("commonInit"))
 }
 func (e EspressoDCNEspressoOverfeatDetector) CompareObjectWithObjectError(object objectivec.IObject, object2 objectivec.IObject) (float64, error) {
 	var errorPtr objc.ID
@@ -156,7 +156,7 @@ func (e EspressoDCNEspressoOverfeatDetector) CompareObjectWithObjectError(object
 
 }
 func (e EspressoDCNEspressoOverfeatDetector) FillFaceList() {
-	objc.SendIfResponds[objc.ID](e.ID, objc.Sel("fillFaceList"))
+	objc.SendIfResponds[struct{}](e.ID, objc.Sel("fillFaceList"))
 }
 func (e EspressoDCNEspressoOverfeatDetector) GetDescription() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](e.ID, objc.Sel("getDescription"))
@@ -167,7 +167,7 @@ func (e EspressoDCNEspressoOverfeatDetector) GetFacesFromNetworkResultOriginalWi
 	return objectivec.Object{ID: rv}
 }
 func (e EspressoDCNEspressoOverfeatDetector) MergeFaceList() {
-	objc.SendIfResponds[objc.ID](e.ID, objc.Sel("mergeFaceList"))
+	objc.SendIfResponds[struct{}](e.ID, objc.Sel("mergeFaceList"))
 }
 func (e EspressoDCNEspressoOverfeatDetector) InitWithNetwork(network objectivec.IObject) EspressoDCNEspressoOverfeatDetector {
 	rv := objc.SendIfResponds[EspressoDCNEspressoOverfeatDetector](e.ID, objc.Sel("initWithNetwork:"), network)

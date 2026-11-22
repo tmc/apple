@@ -292,7 +292,7 @@ func (e ETTaskDefinition) PrivateDoTrainingOnDataForNumberOfEpochsWithCallbackEr
 
 }
 func (e ETTaskDefinition) ReloadOnRuntimePlatform(platform []objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](e.ID, objc.Sel("reloadOnRuntimePlatform:"), objectivec.IObjectSliceToNSArray(platform))
+	objc.SendIfResponds[struct{}](e.ID, objc.Sel("reloadOnRuntimePlatform:"), objectivec.IObjectSliceToNSArray(platform))
 }
 func (e ETTaskDefinition) SaveNetworkInplaceError(network objectivec.IObject, inplace bool) (bool, error) {
 	var errorPtr objc.ID
@@ -360,7 +360,7 @@ func (e ETTaskDefinition) SetWeightsOfInferenceNetworkLoadedFromAndSaveToError(f
 
 }
 func (e ETTaskDefinition) SetupInputOutputShapes(shapes []objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](e.ID, objc.Sel("setupInputOutputShapes:"), objectivec.IObjectSliceToNSArray(shapes))
+	objc.SendIfResponds[struct{}](e.ID, objc.Sel("setupInputOutputShapes:"), objectivec.IObjectSliceToNSArray(shapes))
 }
 func (e ETTaskDefinition) SetupShapesForBlobsWithError(shapes unsafe.Pointer, blobs objectivec.IObject) error {
 	var errorPtr objc.ID
@@ -373,7 +373,7 @@ func (e ETTaskDefinition) SetupShapesForBlobsWithError(shapes unsafe.Pointer, bl
 
 }
 func (e ETTaskDefinition) ShareWeights() {
-	objc.SendIfResponds[objc.ID](e.ID, objc.Sel("shareWeights"))
+	objc.SendIfResponds[struct{}](e.ID, objc.Sel("shareWeights"))
 }
 func (e ETTaskDefinition) InitWithModelDefinitionLossDefinitionVariablesDefinitionOptimizerDefinitionForPlatformError(definition objectivec.IObject, definition2 objectivec.IObject, definition3 objectivec.IObject, definition4 objectivec.IObject, platform uint64) (ETTaskDefinition, error) {
 	var errorPtr objc.ID
@@ -397,11 +397,10 @@ func (e ETTaskDefinition) InitWithTrainingModelDefinitionForPlatformError(defini
 }
 
 func (e ETTaskDefinition) InferenceGraphNetPtr() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](e.ID, objc.Sel("inferenceGraphNetPtr"))
-	return rv
+	panic("espresso: InferenceGraphNetPtr (inferenceGraphNetPtr) uses C++ std::shared_ptr by value; unsupported ABI")
 }
 func (e ETTaskDefinition) SetInferenceGraphNetPtr(value unsafe.Pointer) {
-	objc.SendIfResponds[struct{}](e.ID, objc.Sel("setInferenceGraphNetPtr:"), value)
+	panic("espresso: SetInferenceGraphNetPtr (setInferenceGraphNetPtr:) uses C++ std::shared_ptr by value; unsupported ABI")
 }
 func (e ETTaskDefinition) InferenceModel() IETModelDefinition {
 	rv := objc.SendIfResponds[objc.ID](e.ID, objc.Sel("inferenceModel"))
@@ -432,9 +431,8 @@ func (e ETTaskDefinition) SetTaskState(value IETTaskState) {
 	objc.SendIfResponds[struct{}](e.ID, objc.Sel("setTaskState:"), value)
 }
 func (e ETTaskDefinition) TrainingGraphNetPtr() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](e.ID, objc.Sel("trainingGraphNetPtr"))
-	return rv
+	panic("espresso: TrainingGraphNetPtr (trainingGraphNetPtr) uses C++ std::shared_ptr by value; unsupported ABI")
 }
 func (e ETTaskDefinition) SetTrainingGraphNetPtr(value unsafe.Pointer) {
-	objc.SendIfResponds[struct{}](e.ID, objc.Sel("setTrainingGraphNetPtr:"), value)
+	panic("espresso: SetTrainingGraphNetPtr (setTrainingGraphNetPtr:) uses C++ std::shared_ptr by value; unsupported ABI")
 }

@@ -109,9 +109,7 @@ func NewETTaskStateWithBlobMap(map_ unsafe.Pointer) ETTaskState {
 }
 
 func NewETTaskStateWithNetwork(network unsafe.Pointer) ETTaskState {
-	instance := getETTaskStateClass().Alloc()
-	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithNetwork:"), network)
-	return ETTaskStateFromID(rv)
+	panic("espresso: NewETTaskStateWithNetwork (initWithNetwork:) uses C++ std::shared_ptr by value; unsupported ABI")
 }
 
 func (e ETTaskState) InitWithBlobMap(map_ unsafe.Pointer) ETTaskState {
@@ -120,16 +118,14 @@ func (e ETTaskState) InitWithBlobMap(map_ unsafe.Pointer) ETTaskState {
 }
 
 func (e ETTaskState) Blobs() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](e.ID, objc.Sel("blobs"))
-	return rv
+	panic("espresso: Blobs (blobs) uses C++ std::shared_ptr by value; unsupported ABI")
 }
 func (e ETTaskState) SetBlobs(value unsafe.Pointer) {
-	objc.SendIfResponds[struct{}](e.ID, objc.Sel("setBlobs:"), value)
+	panic("espresso: SetBlobs (setBlobs:) uses C++ std::shared_ptr by value; unsupported ABI")
 }
 func (e ETTaskState) NetworkPointer() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](e.ID, objc.Sel("networkPointer"))
-	return rv
+	panic("espresso: NetworkPointer (networkPointer) uses C++ std::shared_ptr by value; unsupported ABI")
 }
 func (e ETTaskState) SetNetworkPointer(value unsafe.Pointer) {
-	objc.SendIfResponds[struct{}](e.ID, objc.Sel("setNetworkPointer:"), value)
+	panic("espresso: SetNetworkPointer (setNetworkPointer:) uses C++ std::shared_ptr by value; unsupported ABI")
 }

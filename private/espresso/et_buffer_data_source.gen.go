@@ -193,18 +193,16 @@ func (e ETBufferDataSource) SetBatchSize(value uint64) {
 	objc.SendIfResponds[struct{}](e.ID, objc.Sel("setBatchSize:"), value)
 }
 func (e ETBufferDataSource) BlobShapes() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](e.ID, objc.Sel("blobShapes"))
-	return rv
+	panic("espresso: BlobShapes (blobShapes) uses C++ std::unordered_map by value; unsupported ABI")
 }
 func (e ETBufferDataSource) SetBlobShapes(value unsafe.Pointer) {
-	objc.SendIfResponds[struct{}](e.ID, objc.Sel("setBlobShapes:"), value)
+	panic("espresso: SetBlobShapes (setBlobShapes:) uses C++ std::unordered_map by value; unsupported ABI")
 }
 func (e ETBufferDataSource) DataStorage() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](e.ID, objc.Sel("dataStorage"))
-	return rv
+	panic("espresso: DataStorage (dataStorage) uses C++ std::shared_ptr by value; unsupported ABI")
 }
 func (e ETBufferDataSource) SetDataStorage(value unsafe.Pointer) {
-	objc.SendIfResponds[struct{}](e.ID, objc.Sel("setDataStorage:"), value)
+	panic("espresso: SetDataStorage (setDataStorage:) uses C++ std::shared_ptr by value; unsupported ABI")
 }
 func (e ETBufferDataSource) DebugDescription() string {
 	rv := objc.SendIfResponds[objc.ID](e.ID, objc.Sel("debugDescription"))
@@ -219,11 +217,10 @@ func (e ETBufferDataSource) Hash() uint64 {
 	return rv
 }
 func (e ETBufferDataSource) NonBatchBlobNames() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](e.ID, objc.Sel("nonBatchBlobNames"))
-	return rv
+	panic("espresso: NonBatchBlobNames (nonBatchBlobNames) uses C++ std::vector by value; unsupported ABI")
 }
 func (e ETBufferDataSource) SetNonBatchBlobNames(value unsafe.Pointer) {
-	objc.SendIfResponds[struct{}](e.ID, objc.Sel("setNonBatchBlobNames:"), value)
+	panic("espresso: SetNonBatchBlobNames (setNonBatchBlobNames:) uses C++ std::vector by value; unsupported ABI")
 }
 func (e ETBufferDataSource) Number_of_data_points() uint64 {
 	rv := objc.SendIfResponds[uint64](e.ID, objc.Sel("number_of_data_points"))

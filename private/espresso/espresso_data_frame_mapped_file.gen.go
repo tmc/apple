@@ -4,6 +4,7 @@ package espresso
 
 import (
 	"sync"
+	"unsafe"
 
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
@@ -118,7 +119,7 @@ func (e EspressoDataFrameMappedFile) BasePtr() string {
 	return objc.GoString(rv)
 }
 func (e EspressoDataFrameMappedFile) SetBasePtr(value string) {
-	objc.SendIfResponds[struct{}](e.ID, objc.Sel("setBasePtr:"), objc.String(value))
+	objc.SendIfResponds[struct{}](e.ID, objc.Sel("setBasePtr:"), unsafe.Pointer(unsafe.StringData(value+"\x00")))
 }
 func (e EspressoDataFrameMappedFile) Path() string {
 	rv := objc.SendIfResponds[objc.ID](e.ID, objc.Sel("path"))

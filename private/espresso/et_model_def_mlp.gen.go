@@ -114,7 +114,7 @@ func NewETModelDefMLPWithNetwork(network objectivec.IObject) ETModelDefMLP {
 }
 
 func (e ETModelDefMLP) BuildNetwork() {
-	objc.SendIfResponds[objc.ID](e.ID, objc.Sel("buildNetwork"))
+	objc.SendIfResponds[struct{}](e.ID, objc.Sel("buildNetwork"))
 }
 
 func (e ETModelDefMLP) Hidden_size() int32 {

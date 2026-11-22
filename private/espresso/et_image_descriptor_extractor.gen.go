@@ -178,7 +178,7 @@ func (e ETImageDescriptorExtractor) ExtractDescriptorForDataPointFreeWhenDone(po
 	return rv
 }
 func (e ETImageDescriptorExtractor) ExtractForDataPoint(point objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](e.ID, objc.Sel("extractForDataPoint:"), point)
+	objc.SendIfResponds[struct{}](e.ID, objc.Sel("extractForDataPoint:"), point)
 }
 func (e ETImageDescriptorExtractor) NumberOfChannels() int32 {
 	rv := objc.SendIfResponds[int32](e.ID, objc.Sel("numberOfChannels"))

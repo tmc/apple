@@ -157,15 +157,11 @@ func NewETDataTensor() ETDataTensor {
 }
 
 func NewETDataTensorWithBlobContainer(container unsafe.Pointer) ETDataTensor {
-	instance := getETDataTensorClass().Alloc()
-	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithBlobContainer:"), container)
-	return ETDataTensorFromID(rv)
+	panic("espresso: NewETDataTensorWithBlobContainer (initWithBlobContainer:) uses C++ std::shared_ptr by value; unsupported ABI")
 }
 
 func NewETDataTensorWithBlobContainerDirectBind(container unsafe.Pointer, bind bool) ETDataTensor {
-	instance := getETDataTensorClass().Alloc()
-	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithBlobContainer:directBind:"), container, bind)
-	return ETDataTensorFromID(rv)
+	panic("espresso: NewETDataTensorWithBlobContainerDirectBind (initWithBlobContainer:directBind:) uses C++ std::shared_ptr by value; unsupported ABI")
 }
 
 func NewETDataTensorWithCVPixelBufferImageParametersError(buffer corevideo.CVImageBufferRef, parameters objectivec.IObject) (ETDataTensor, error) {
@@ -204,18 +200,16 @@ func (e ETDataTensor) InitWithDataTypeShapeStrides(data unsafe.Pointer, type_ ui
 }
 
 func (e ETDataTensor) AllocatedImageData() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](e.ID, objc.Sel("allocatedImageData"))
-	return rv
+	panic("espresso: AllocatedImageData (allocatedImageData) uses C++ std::shared_ptr by value; unsupported ABI")
 }
 func (e ETDataTensor) SetAllocatedImageData(value unsafe.Pointer) {
-	objc.SendIfResponds[struct{}](e.ID, objc.Sel("setAllocatedImageData:"), value)
+	panic("espresso: SetAllocatedImageData (setAllocatedImageData:) uses C++ std::shared_ptr by value; unsupported ABI")
 }
 func (e ETDataTensor) Blob() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](e.ID, objc.Sel("blob"))
-	return rv
+	panic("espresso: Blob (blob) uses C++ std::shared_ptr by value; unsupported ABI")
 }
 func (e ETDataTensor) SetBlob(value unsafe.Pointer) {
-	objc.SendIfResponds[struct{}](e.ID, objc.Sel("setBlob:"), value)
+	panic("espresso: SetBlob (setBlob:) uses C++ std::shared_ptr by value; unsupported ABI")
 }
 func (e ETDataTensor) DataArray() foundation.INSArray {
 	rv := objc.SendIfResponds[objc.ID](e.ID, objc.Sel("dataArray"))

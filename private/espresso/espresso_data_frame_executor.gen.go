@@ -4,7 +4,6 @@ package espresso
 
 import (
 	"sync"
-	"unsafe"
 
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
@@ -93,12 +92,12 @@ type IEspressoDataFrameExecutor interface {
 
 	// Topic: Methods
 
-	BindInputFromImageAttachmentToNetwork(input objectivec.IObject, attachment objectivec.IObject, network unsafe.Pointer) int32
-	BindInputFromTensorAttachmentToNetwork(input objectivec.IObject, attachment objectivec.IObject, network unsafe.Pointer) int32
-	BindInputsFromFrameToNetwork(frame objectivec.IObject, network unsafe.Pointer) int32
-	BindOutputsFromFrameToNetwork(frame objectivec.IObject, network unsafe.Pointer) int32
-	BindOutputsFromFrameToNetworkExecutionStatus(frame objectivec.IObject, network unsafe.Pointer, status int32) int32
-	BindOutputsFromFrameToNetworkReferenceNetwork(frame objectivec.IObject, network unsafe.Pointer, network2 unsafe.Pointer) int32
+	BindInputFromImageAttachmentToNetwork(input objectivec.IObject, attachment objectivec.IObject, network EspressoNetworkCStruct) int32
+	BindInputFromTensorAttachmentToNetwork(input objectivec.IObject, attachment objectivec.IObject, network EspressoNetworkCStruct) int32
+	BindInputsFromFrameToNetwork(frame objectivec.IObject, network EspressoNetworkCStruct) int32
+	BindOutputsFromFrameToNetwork(frame objectivec.IObject, network EspressoNetworkCStruct) int32
+	BindOutputsFromFrameToNetworkExecutionStatus(frame objectivec.IObject, network EspressoNetworkCStruct, status int32) int32
+	BindOutputsFromFrameToNetworkReferenceNetwork(frame objectivec.IObject, network EspressoNetworkCStruct, network2 EspressoNetworkCStruct) int32
 	FreeTemporaryResources()
 	OutputMatchingBuffers() foundation.INSArray
 	SetOutputMatchingBuffers(value foundation.INSArray)
@@ -127,32 +126,32 @@ func NewEspressoDataFrameExecutor() EspressoDataFrameExecutor {
 	return rv
 }
 
-func (e EspressoDataFrameExecutor) BindInputFromImageAttachmentToNetwork(input objectivec.IObject, attachment objectivec.IObject, network unsafe.Pointer) int32 {
+func (e EspressoDataFrameExecutor) BindInputFromImageAttachmentToNetwork(input objectivec.IObject, attachment objectivec.IObject, network EspressoNetworkCStruct) int32 {
 	rv := objc.SendIfResponds[int32](e.ID, objc.Sel("bindInput:fromImageAttachment:toNetwork:"), input, attachment, network)
 	return rv
 }
-func (e EspressoDataFrameExecutor) BindInputFromTensorAttachmentToNetwork(input objectivec.IObject, attachment objectivec.IObject, network unsafe.Pointer) int32 {
+func (e EspressoDataFrameExecutor) BindInputFromTensorAttachmentToNetwork(input objectivec.IObject, attachment objectivec.IObject, network EspressoNetworkCStruct) int32 {
 	rv := objc.SendIfResponds[int32](e.ID, objc.Sel("bindInput:fromTensorAttachment:toNetwork:"), input, attachment, network)
 	return rv
 }
-func (e EspressoDataFrameExecutor) BindInputsFromFrameToNetwork(frame objectivec.IObject, network unsafe.Pointer) int32 {
+func (e EspressoDataFrameExecutor) BindInputsFromFrameToNetwork(frame objectivec.IObject, network EspressoNetworkCStruct) int32 {
 	rv := objc.SendIfResponds[int32](e.ID, objc.Sel("bindInputsFromFrame:toNetwork:"), frame, network)
 	return rv
 }
-func (e EspressoDataFrameExecutor) BindOutputsFromFrameToNetwork(frame objectivec.IObject, network unsafe.Pointer) int32 {
+func (e EspressoDataFrameExecutor) BindOutputsFromFrameToNetwork(frame objectivec.IObject, network EspressoNetworkCStruct) int32 {
 	rv := objc.SendIfResponds[int32](e.ID, objc.Sel("bindOutputsFromFrame:toNetwork:"), frame, network)
 	return rv
 }
-func (e EspressoDataFrameExecutor) BindOutputsFromFrameToNetworkExecutionStatus(frame objectivec.IObject, network unsafe.Pointer, status int32) int32 {
+func (e EspressoDataFrameExecutor) BindOutputsFromFrameToNetworkExecutionStatus(frame objectivec.IObject, network EspressoNetworkCStruct, status int32) int32 {
 	rv := objc.SendIfResponds[int32](e.ID, objc.Sel("bindOutputsFromFrame:toNetwork:executionStatus:"), frame, network, status)
 	return rv
 }
-func (e EspressoDataFrameExecutor) BindOutputsFromFrameToNetworkReferenceNetwork(frame objectivec.IObject, network unsafe.Pointer, network2 unsafe.Pointer) int32 {
+func (e EspressoDataFrameExecutor) BindOutputsFromFrameToNetworkReferenceNetwork(frame objectivec.IObject, network EspressoNetworkCStruct, network2 EspressoNetworkCStruct) int32 {
 	rv := objc.SendIfResponds[int32](e.ID, objc.Sel("bindOutputsFromFrame:toNetwork:referenceNetwork:"), frame, network, network2)
 	return rv
 }
 func (e EspressoDataFrameExecutor) FreeTemporaryResources() {
-	objc.SendIfResponds[objc.ID](e.ID, objc.Sel("freeTemporaryResources"))
+	objc.SendIfResponds[struct{}](e.ID, objc.Sel("freeTemporaryResources"))
 }
 func (e EspressoDataFrameExecutor) UseCVPixelBuffers() bool {
 	rv := objc.SendIfResponds[bool](e.ID, objc.Sel("useCVPixelBuffers"))

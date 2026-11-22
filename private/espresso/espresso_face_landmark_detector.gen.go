@@ -104,9 +104,7 @@ func NewEspressoFaceLandmarkDetectorWithNetworkAtPathContextObjCPlatformComputeP
 }
 
 func NewEspressoFaceLandmarkDetectorWithNetworkAtPathContextPlatformComputePath(path objectivec.IObject, context unsafe.Pointer, platform int32, path2 int32) EspressoFaceLandmarkDetector {
-	instance := getEspressoFaceLandmarkDetectorClass().Alloc()
-	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithNetworkAtPath:context:platform:computePath:"), path, context, platform, path2)
-	return EspressoFaceLandmarkDetectorFromID(rv)
+	panic("espresso: NewEspressoFaceLandmarkDetectorWithNetworkAtPathContextPlatformComputePath (initWithNetworkAtPath:context:platform:computePath:) uses C++ std::shared_ptr by value; unsupported ABI")
 }
 
 func (e EspressoFaceLandmarkDetector) InitWithNetworkAtPathContextObjCPlatformComputePath(path objectivec.IObject, c objectivec.IObject, platform int32, path2 int32) EspressoFaceLandmarkDetector {

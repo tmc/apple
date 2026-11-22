@@ -106,9 +106,7 @@ func NewEspressoContext() EspressoContext {
 }
 
 func NewEspressoContextWithContext(context unsafe.Pointer) EspressoContext {
-	instance := getEspressoContextClass().Alloc()
-	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithContext:"), context)
-	return EspressoContextFromID(rv)
+	panic("espresso: NewEspressoContextWithContext (initWithContext:) uses C++ std::shared_ptr by value; unsupported ABI")
 }
 
 func NewEspressoContextWithDeviceAndWisdomParams(device objectivec.IObject, params objectivec.IObject) EspressoContext {
@@ -130,7 +128,7 @@ func NewEspressoContextWithPlatform(platform int32) EspressoContext {
 }
 
 func (e EspressoContext) Set_priorityLow_priority_max_ms_per_command_bufferGpu_priority(set_priority bool, low_priority_max_ms_per_command_buffer float32, gpu_priority uint32) {
-	objc.SendIfResponds[objc.ID](e.ID, objc.Sel("set_priority:low_priority_max_ms_per_command_buffer:gpu_priority:"), set_priority, low_priority_max_ms_per_command_buffer, gpu_priority)
+	objc.SendIfResponds[struct{}](e.ID, objc.Sel("set_priority:low_priority_max_ms_per_command_buffer:gpu_priority:"), set_priority, low_priority_max_ms_per_command_buffer, gpu_priority)
 }
 func (e EspressoContext) InitWithDeviceAndWisdomParams(device objectivec.IObject, params objectivec.IObject) EspressoContext {
 	rv := objc.SendIfResponds[EspressoContext](e.ID, objc.Sel("initWithDevice:andWisdomParams:"), device, params)
@@ -146,8 +144,7 @@ func (e EspressoContext) InitWithPlatform(platform int32) EspressoContext {
 }
 
 func (e EspressoContext) Ctx() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](e.ID, objc.Sel("ctx"))
-	return rv
+	panic("espresso: Ctx (ctx) uses C++ std::shared_ptr by value; unsupported ABI")
 }
 func (e EspressoContext) Platform() int32 {
 	rv := objc.SendIfResponds[int32](e.ID, objc.Sel("platform"))

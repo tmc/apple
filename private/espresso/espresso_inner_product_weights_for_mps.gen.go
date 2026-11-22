@@ -158,7 +158,7 @@ func (e EspressoInnerProductWeightsForMPS) LookupTableForUInt8Kernel() unsafe.Po
 	return rv
 }
 func (e EspressoInnerProductWeightsForMPS) Purge() {
-	objc.SendIfResponds[objc.ID](e.ID, objc.Sel("purge"))
+	objc.SendIfResponds[struct{}](e.ID, objc.Sel("purge"))
 }
 func (e EspressoInnerProductWeightsForMPS) RangesForUInt8Kernel() unsafe.Pointer {
 	rv := objc.SendIfResponds[unsafe.Pointer](e.ID, objc.Sel("rangesForUInt8Kernel"))

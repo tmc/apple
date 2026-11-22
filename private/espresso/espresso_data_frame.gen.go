@@ -152,7 +152,7 @@ func (e EspressoDataFrame) GetOutputAttachment(attachment objectivec.IObject) ob
 	return objectivec.Object{ID: rv}
 }
 func (e EspressoDataFrame) LoadFromDictFrameStorage(dict objectivec.IObject, storage objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](e.ID, objc.Sel("loadFromDict:frameStorage:"), dict, storage)
+	objc.SendIfResponds[struct{}](e.ID, objc.Sel("loadFromDict:frameStorage:"), dict, storage)
 }
 
 func (e EspressoDataFrame) Function_name() string {

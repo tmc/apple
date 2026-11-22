@@ -158,16 +158,16 @@ func (e ETModelDef) LayerNames() objectivec.IObject {
 	return objectivec.Object{ID: rv}
 }
 func (e ETModelDef) RandomizeWeightsForLayerWithSeed(layer objectivec.IObject, seed float32) {
-	objc.SendIfResponds[objc.ID](e.ID, objc.Sel("randomizeWeightsForLayer:withSeed:"), layer, seed)
+	objc.SendIfResponds[struct{}](e.ID, objc.Sel("randomizeWeightsForLayer:withSeed:"), layer, seed)
 }
 func (e ETModelDef) SetupVariablesDef() {
-	objc.SendIfResponds[objc.ID](e.ID, objc.Sel("setupVariablesDef"))
+	objc.SendIfResponds[struct{}](e.ID, objc.Sel("setupVariablesDef"))
 }
 func (e ETModelDef) UpdateLayerWithBiasesLength(layer objectivec.IObject, biases unsafe.Pointer, length uint64) {
-	objc.SendIfResponds[objc.ID](e.ID, objc.Sel("updateLayer:withBiases:length:"), layer, biases, length)
+	panic("espresso: UpdateLayerWithBiasesLength (updateLayer:withBiases:length:) uses C++ std::shared_ptr by value; unsupported ABI")
 }
 func (e ETModelDef) UpdateLayerWithWeightsLength(layer objectivec.IObject, weights unsafe.Pointer, length uint64) {
-	objc.SendIfResponds[objc.ID](e.ID, objc.Sel("updateLayer:withWeights:length:"), layer, weights, length)
+	panic("espresso: UpdateLayerWithWeightsLength (updateLayer:withWeights:length:) uses C++ std::shared_ptr by value; unsupported ABI")
 }
 func (e ETModelDef) VariableForLayerKind(layer objectivec.IObject, kind uint64) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](e.ID, objc.Sel("variableForLayer:kind:"), layer, kind)
@@ -194,16 +194,14 @@ func (e ETModelDef) SetAll_variables(value foundation.INSArray) {
 	objc.SendIfResponds[struct{}](e.ID, objc.Sel("setAll_variables:"), value)
 }
 func (e ETModelDef) Gb() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](e.ID, objc.Sel("gb"))
-	return rv
+	panic("espresso: Gb (gb) uses C++ std::shared_ptr by value; unsupported ABI")
 }
 func (e ETModelDef) SetGb(value unsafe.Pointer) {
-	objc.SendIfResponds[struct{}](e.ID, objc.Sel("setGb:"), value)
+	panic("espresso: SetGb (setGb:) uses C++ std::shared_ptr by value; unsupported ABI")
 }
 func (e ETModelDef) Network() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](e.ID, objc.Sel("network"))
-	return rv
+	panic("espresso: Network (network) uses C++ std::shared_ptr by value; unsupported ABI")
 }
 func (e ETModelDef) SetNetwork(value unsafe.Pointer) {
-	objc.SendIfResponds[struct{}](e.ID, objc.Sel("setNetwork:"), value)
+	panic("espresso: SetNetwork (setNetwork:) uses C++ std::shared_ptr by value; unsupported ABI")
 }

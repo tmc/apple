@@ -96,7 +96,7 @@ func NewETDataSourceBlobF4() ETDataSourceBlobF4 {
 }
 
 func (e ETDataSourceBlobF4) AddBlobForKey(blob objectivec.IObject, key objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](e.ID, objc.Sel("addBlob:forKey:"), blob, key)
+	objc.SendIfResponds[struct{}](e.ID, objc.Sel("addBlob:forKey:"), blob, key)
 }
 func (e ETDataSourceBlobF4) DataPointAtIndex(index int32) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](e.ID, objc.Sel("dataPointAtIndex:"), index)
