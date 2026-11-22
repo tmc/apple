@@ -30,6 +30,18 @@ func (p Platform) String() string {
 	}
 }
 
+// StorageType selects the numeric storage representation for Espresso C-API
+// networks and buffers.
+type StorageType int32
+
+const (
+	StorageFP16  StorageType = 0x10010
+	StorageFP32  StorageType = 0x10020
+	StorageINT8  StorageType = 0x20008
+	StorageINT32 StorageType = 0x20020
+	StorageUINT8 StorageType = 0x40008
+)
+
 // Engine identifies which hardware executed a layer.
 type Engine int
 

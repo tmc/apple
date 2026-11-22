@@ -13,9 +13,17 @@ type pass struct {
 func (p *pass) Name() string { return p.name }
 
 func (p *pass) Run(n *Network) bool {
-	// The underlying Espresso pass expects a raw pointer to the espresso_net_t struct,
-	// which is the ObjC object returned by Net(). We pass the object ID as the pointer.
-	return p.p.RunOnNetwork(n.net.Net())
+	if n == nil || n.closed {
+		return false
+	}
+	// Read the raw Espresso::net* pointer directly from EspressoNetwork._net
+	// (__ptr_) instead of calling EspressoNetwork.Net(), which returns a C++
+	// std::shared_ptr by value (unsupported ABI).
+	netPtr, found := networkNetPointer(n.net)
+	if !found || netPtr == nil {
+		return false
+	}
+	return p.p.RunOnNetwork(netPtr)
 }
 
 // Fusion passes.
@@ -155,6 +163,9 @@ func Optimize(n *Network) error {
 
 // OptimizeWith applies the given passes in order.
 func OptimizeWith(n *Network, passes ...Pass) error {
+	if n == nil {
+		return ErrNilNetwork
+	}
 	n.mu.Lock()
 	defer n.mu.Unlock()
 	if n.closed {

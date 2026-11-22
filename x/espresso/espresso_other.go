@@ -308,3 +308,59 @@ func (p *Profile) CPUFallbackLayers() []LayerProfile { return nil }
 // profiling selectors. Use ReadProfile with an externally obtained
 // EspressoProfilingNetworkInfo instead.
 func ProfileNetwork(_ *Network) (*Profile, error) { return nil, ErrUnsupported }
+
+// Plan manages an Espresso C-API execution plan.
+type Plan struct{}
+
+// PlanNetwork identifies a network added to a Plan.
+type PlanNetwork struct{}
+
+// Buffer wraps a bound Espresso C-API tensor buffer.
+type Buffer struct{}
+
+// OpenPlan creates a new Espresso C-API execution plan.
+func OpenPlan(_ ...ContextOption) (*Plan, error) { return nil, ErrUnsupported }
+
+// Platform returns the resolved platform code used by the plan.
+func (p *Plan) Platform() int { return 0 }
+
+// AddNetwork loads an Espresso network into the plan.
+func (p *Plan) AddNetwork(_ string, _ StorageType) (*PlanNetwork, error) { return nil, ErrUnsupported }
+
+// Build compiles and finalizes all networks added to the plan.
+func (p *Plan) Build() error { return ErrUnsupported }
+
+// ExecuteSync executes the built plan synchronously.
+func (p *Plan) ExecuteSync() error { return ErrUnsupported }
+
+// ErrorInfo returns the plan's last error phase, status, and description.
+func (p *Plan) ErrorInfo() (int32, int32, string) { return 0, 0, "" }
+
+// Close destroys the Espresso plan and its backing C context.
+func (p *Plan) Close() error { return nil }
+
+// QueryBlobDimensions returns the 4D dimensions of the named tensor blob.
+func (n *PlanNetwork) QueryBlobDimensions(_ string) ([4]uint64, error) {
+	return [4]uint64{}, ErrUnsupported
+}
+
+// BindInputBuffer binds a named input blob to an Espresso-managed CPU buffer.
+func (n *PlanNetwork) BindInputBuffer(_ string) (*Buffer, error) { return nil, ErrUnsupported }
+
+// BindOutputBuffer binds a named output blob to an Espresso-managed CPU buffer.
+func (n *PlanNetwork) BindOutputBuffer(_ string) (*Buffer, error) { return nil, ErrUnsupported }
+
+// BindBuffer binds a named blob to an Espresso-managed CPU buffer.
+func (n *PlanNetwork) BindBuffer(_ string) (*Buffer, error) { return nil, ErrUnsupported }
+
+// Dimensions returns the 4D dimensions of the buffer.
+func (b *Buffer) Dimensions() [4]uint64 { return [4]uint64{} }
+
+// Count returns the total number of elements in the buffer.
+func (b *Buffer) Count() int { return 0 }
+
+// Float32 returns a float32 slice backed by the buffer's memory.
+func (b *Buffer) Float32() []float32 { return nil }
+
+// Bytes returns a byte slice backed by the buffer's memory.
+func (b *Buffer) Bytes() []byte { return nil }

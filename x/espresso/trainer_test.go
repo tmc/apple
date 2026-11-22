@@ -93,14 +93,51 @@ func TestNewBufferDataSource(t *testing.T) {
 	}
 }
 
-// TestTrainerInit requires a fully-formed Espresso IR network.
-// MLP models created via NewMLP do not call BuildNetwork (it requires
-// the IR platform), so trainer init with raw MLPs crashes. This test
-// is skipped until a pre-built .espresso.net file is available.
 func TestTrainerInit(t *testing.T) {
-	t.Skip("requires pre-built espresso.net file (MLP init does not call BuildNetwork)")
+	netPath := writeMinimalReluNet(t)
+	model, err := FromNetworkPath(netPath)
+	if err != nil {
+		t.Fatalf("FromNetworkPath: %v", err)
+	}
+	opt := NewSGD(SGDConfig{LearningRate: 0.01})
+
+	tr, err := NewTrainer(TrainerConfig{
+		Model:     model,
+		Optimizer: opt,
+	})
+	if err != nil {
+		t.Fatalf("NewTrainer: %v", err)
+	}
+	if tr == nil {
+		t.Fatal("NewTrainer returned nil")
+	}
+	if err := tr.Close(); err != nil {
+		t.Fatalf("Trainer.Close: %v", err)
+	}
 }
 
 func TestTrainerCloseIdempotent(t *testing.T) {
-	t.Skip("requires pre-built espresso.net file (MLP init does not call BuildNetwork)")
+	netPath := writeMinimalReluNet(t)
+	model, err := FromNetworkPath(netPath)
+	if err != nil {
+		t.Fatalf("FromNetworkPath: %v", err)
+	}
+	opt := NewSGD(SGDConfig{LearningRate: 0.01})
+
+	tr, err := NewTrainer(TrainerConfig{
+		Model:     model,
+		Optimizer: opt,
+	})
+	if err != nil {
+		t.Fatalf("NewTrainer: %v", err)
+	}
+	if err := tr.Close(); err != nil {
+		t.Fatalf("first Close: %v", err)
+	}
+	if err := tr.Close(); err != nil {
+		t.Fatalf("second Close: %v", err)
+	}
+	if err := tr.MoveToGPU(0); err != ErrClosed {
+		t.Errorf("MoveToGPU after Close = %v, want ErrClosed", err)
+	}
 }

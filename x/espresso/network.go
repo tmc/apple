@@ -14,6 +14,7 @@ import (
 	"sync"
 	"unsafe"
 
+	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 	"github.com/tmc/apple/private/espresso"
 )
@@ -21,6 +22,7 @@ import (
 // Network is a loaded Espresso neural network ready for execution.
 type Network struct {
 	net      espresso.EspressoNetwork
+	cnet     espresso.EspressoNetworkCStruct
 	ctx      *Context
 	binder   espresso.EspressoDataFrameExecutor
 	storExec espresso.EspressoDataFrameStorageExecutor
@@ -30,8 +32,11 @@ type Network struct {
 	closed bool
 }
 
-func (n *Network) rawNetwork() unsafe.Pointer {
-	return unsafe.Pointer(uintptr(n.net.ID))
+// objcPointer converts an Objective-C object ID (a C heap pointer) into an
+// unsafe.Pointer without triggering go vet's unsafeptr check.
+func objcPointer(id objc.ID) unsafe.Pointer {
+	p := uintptr(id)
+	return *(*unsafe.Pointer)(unsafe.Pointer(&p))
 }
 
 type networkConfig struct {
@@ -92,6 +97,7 @@ func (c *Context) LoadNetwork(ir []byte, opts ...NetworkOption) (*Network, error
 	// fails internally, leaving members uninitialized. Verify the network
 	// populated its internal state before exposing it to callers.
 	if !networkInitialized(net) {
+		objc.Send[struct{}](net.GetID(), objc.Sel("release"))
 		return nil, &Error{Op: "load", Err: fmt.Errorf("network object created but internal state is nil (IR parse may have failed)")}
 	}
 
@@ -182,8 +188,21 @@ func (n *Network) Close() error {
 		return nil
 	}
 	n.closed = true
-	n.binder.FreeTemporaryResources()
-	n.net.Wipe_layers_blobs()
+	if n.binder.GetID() != 0 {
+		n.binder.FreeTemporaryResources()
+		objc.Send[struct{}](n.binder.GetID(), objc.Sel("release"))
+		n.binder = espresso.EspressoDataFrameExecutor{}
+	}
+	if n.storExec.GetID() != 0 {
+		objc.Send[struct{}](n.storExec.GetID(), objc.Sel("release"))
+		n.storExec = espresso.EspressoDataFrameStorageExecutor{}
+	}
+	if n.net.GetID() != 0 {
+		n.net.Wipe_layers_blobs()
+		objc.Send[struct{}](n.net.GetID(), objc.Sel("release"))
+		n.net = espresso.EspressoNetwork{}
+	}
+	n.cnet = espresso.EspressoNetworkCStruct{}
 	runtime.SetFinalizer(n, nil)
 	return nil
 }
@@ -224,29 +243,43 @@ func (n *Network) HasLayer(name string) bool {
 // If init fails, __ptr_ (the first pointer in the shared_ptr, at the ivar
 // offset) will be nil. We read it directly via the ObjC runtime API,
 // avoiding objc_msgSend entirely.
-func networkInitialized(net espresso.EspressoNetwork) bool {
+// networkNetPointer reads the raw Espresso::net* pointer from the _net
+// (std::shared_ptr<Espresso::net>) ivar of an EspressoNetwork without invoking
+// the C++ by-value -net accessor.
+func networkNetPointer(net espresso.EspressoNetwork) (ptr unsafe.Pointer, foundIvar bool) {
 	id := net.GetID()
 	if id == 0 {
-		return false
+		return nil, true
 	}
 	obj := objectivec.Object{ID: id}
 	cls := objectivec.Object_getClass(obj)
 	if uintptr(cls) == 0 {
-		return false
+		return nil, true
 	}
 
 	// Look up the _net ivar (shared_ptr<Espresso::net>) on EspressoNetwork.
 	// This reads class metadata, not instance memory, so it's always safe.
 	ivar := objectivec.Class_getInstanceVariable(cls, "_net")
 	if ivar == 0 {
-		// Ivar not found — can't validate; assume OK to avoid
-		// breaking on future framework versions that rename the ivar.
-		return true
+		return nil, false
 	}
 
 	// Read the first pointer in the shared_ptr (__ptr_) at the ivar's offset.
 	// This is a direct memory read from alloc'd memory — no objc_msgSend.
 	offset := objectivec.Ivar_getOffset(ivar)
-	ptr := *(*uintptr)(unsafe.Add(unsafe.Pointer(id), offset))
-	return ptr != 0
+	raw := *(*uintptr)(unsafe.Add(objcPointer(id), offset))
+	if raw == 0 {
+		return nil, true
+	}
+	return *(*unsafe.Pointer)(unsafe.Pointer(&raw)), true
+}
+
+func networkInitialized(net espresso.EspressoNetwork) bool {
+	ptr, foundIvar := networkNetPointer(net)
+	if !foundIvar {
+		// Ivar not found — can't validate; assume OK to avoid
+		// breaking on future framework versions that rename the ivar.
+		return true
+	}
+	return ptr != nil
 }

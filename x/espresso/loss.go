@@ -18,7 +18,8 @@ const (
 
 // LossDef wraps an Espresso loss definition for training.
 type LossDef struct {
-	raw pe.ETLossDefinition
+	raw    pe.ETLossDefinition
+	config pe.ETLossConfig
 }
 
 // LossConfig specifies loss function parameters.
@@ -32,20 +33,42 @@ type LossConfig struct {
 // NewLoss creates a loss definition from the given config.
 func NewLoss(cfg LossConfig) *LossDef {
 	cls := pe.GetETLossDefinitionClass()
+	cfgCls := pe.GetETLossConfigClass()
 	nsInput := objectivec.Object{ID: objc.String(cfg.InputName)}
 	nsTarget := objectivec.Object{ID: objc.String(cfg.TargetName)}
 	nsOutput := objectivec.Object{ID: objc.String(cfg.LossOutputName)}
 
-	var raw objectivec.IObject
+	var (
+		raw    objectivec.IObject
+		lcObj  objectivec.IObject
+	)
 	switch cfg.Type {
 	case LossCrossEntropy:
 		raw = cls.CrossEntropyLossWithInputNameTargetInputNameLossOutputName(nsInput, nsTarget, nsOutput)
+		lcObj = cfgCls.SoftmaxCrossEntropyLoss()
 	case LossL2:
 		raw = cls.L2LossWithInputNameTargetInputNameLossOutputName(nsInput, nsTarget, nsOutput)
+		lcObj = cfgCls.L2Loss()
 	default:
 		raw = cls.CrossEntropyLossWithInputNameTargetInputNameLossOutputName(nsInput, nsTarget, nsOutput)
+		lcObj = cfgCls.SoftmaxCrossEntropyLoss()
 	}
-	return &LossDef{raw: pe.ETLossDefinitionFromID(raw.GetID())}
+	lc := pe.ETLossConfigFromID(lcObj.GetID())
+	if lc.GetID() != 0 {
+		if cfg.InputName != "" {
+			lc.SetOutput_name(cfg.InputName)
+		}
+		if cfg.TargetName != "" {
+			lc.SetLabel_name(cfg.TargetName)
+		}
+		if cfg.LossOutputName != "" {
+			lc.SetLoss_name(cfg.LossOutputName)
+		}
+	}
+	return &LossDef{
+		raw:    pe.ETLossDefinitionFromID(raw.GetID()),
+		config: lc,
+	}
 }
 
 // CrossEntropyLoss creates a cross-entropy loss function.

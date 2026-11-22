@@ -19,23 +19,18 @@ import (
 type Frame struct {
 	df espresso.EspressoDataFrame
 
-	// inputs tracks pinned Go slices so they aren't GC'd during execution.
-	inputs map[string][]byte
+	// inputs and groundTruth track pinned Go slices so they aren't GC'd during execution.
+	inputs      map[string][]byte
+	groundTruth map[string][]byte
 }
 
 // NewFrame creates an empty data frame.
 func NewFrame() *Frame {
 	return &Frame{
-		df:     espresso.NewEspressoDataFrame(),
-		inputs: make(map[string][]byte),
+		df:          espresso.NewEspressoDataFrame(),
+		inputs:      make(map[string][]byte),
+		groundTruth: make(map[string][]byte),
 	}
-}
-
-func objectPointer(obj objectivec.IObject) unsafe.Pointer {
-	if obj == nil {
-		return nil
-	}
-	return unsafe.Pointer(uintptr(obj.GetID()))
 }
 
 // SetInput attaches a named float32 input tensor.
@@ -107,20 +102,27 @@ func (f *Frame) SetInputANESurface(name string, surface *ANESurface, frame uint6
 	return f.SetInputIOSurface(name, ref)
 }
 
-// SetInputCVPixelBuffer attaches a named input from a CVPixelBuffer.
-// Uses EspressoDataFrameTensorAttachment.CopyFromCVPixelBuffer.
+// SetInputCVPixelBuffer attaches a named input from a CVPixelBuffer by
+// locking its base address and copying its contiguous pixel bytes.
 func (f *Frame) SetInputCVPixelBuffer(name string, buf corevideo.CVImageBufferRef) error {
-	cls := espresso.GetEspressoDataFrameTensorAttachmentClass()
-	raw := cls.CopyFromCVPixelBuffer(buf)
-	if raw == nil {
-		return fmt.Errorf("espresso set input %q: failed to copy from CVPixelBuffer", name)
+	if buf == 0 {
+		return fmt.Errorf("espresso set input %q: CVPixelBuffer is nil", name)
 	}
-	att := objectivec.ObjectFromID(objc.ID(uintptr(raw)))
+	const lockReadOnly corevideo.CVPixelBufferLockFlags = 1
+	pb := corevideo.CVPixelBufferRef(buf)
+	if rc := corevideo.CVPixelBufferLockBaseAddress(pb, lockReadOnly); rc != 0 {
+		return fmt.Errorf("espresso set input %q: lock CVPixelBuffer failed (%d)", name, rc)
+	}
+	defer corevideo.CVPixelBufferUnlockBaseAddress(pb, lockReadOnly)
 
-	dict := f.inputDict()
-	dict.SetObjectForKey(att, foundation.NSStringFromID(objc.String(name)))
-	f.df.SetInputAttachments(dict)
-	return nil
+	base := corevideo.CVPixelBufferGetBaseAddress(pb)
+	size := corevideo.CVPixelBufferGetDataSize(pb)
+	if base == nil || size == 0 {
+		return fmt.Errorf("espresso set input %q: CVPixelBuffer has no contiguous base address", name)
+	}
+	copied := make([]byte, size)
+	copy(copied, unsafe.Slice((*byte)(base), size))
+	return f.SetInputBytes(name, copied)
 }
 
 // SetInputImage attaches a named image input with raw pixel data and channel count.
@@ -143,11 +145,21 @@ func (f *Frame) SetGroundTruth(name string, data []float32, shape Shape) error {
 	if shape.Elements() == 0 {
 		return fmt.Errorf("espresso set ground truth %q: empty shape", name)
 	}
+	if len(data) < shape.Elements() {
+		return fmt.Errorf("espresso set ground truth %q: data length %d < shape elements %d", name, len(data), shape.Elements())
+	}
 
 	att := espresso.NewEspressoDataFrameTensorAttachment()
 	raw := unsafe.Pointer(unsafe.SliceData(data))
 	att.SetRawPointer(raw)
 	att.SetSize(uint64(len(data)) * 4)
+
+	// Pin the data to prevent GC.
+	buf := unsafe.Slice((*byte)(raw), len(data)*4)
+	if f.groundTruth == nil {
+		f.groundTruth = make(map[string][]byte)
+	}
+	f.groundTruth[name] = buf
 
 	dict := f.groundTruthDict()
 	dict.SetObjectForKey(att, foundation.NSStringFromID(objc.String(name)))

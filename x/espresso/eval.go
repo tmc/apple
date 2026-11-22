@@ -8,6 +8,7 @@ import (
 	"time"
 
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/private/espresso"
 )
 
@@ -76,7 +77,10 @@ func (n *Network) EvalWithStorage(fs *FrameStorage, opts EvalOptions) error {
 	if opts.UseCVPixelBuffers {
 		n.binder.SetUse_cvpixelbuffer(1)
 	}
-	net := n.rawNetwork()
+	net := n.cnet
+	if net.Field0 == 0 {
+		return fmt.Errorf("%w: network has no C plan handle (use OpenPlan)", ErrEval)
+	}
 
 	// Bind inputs for each frame in storage.
 	nFrames := fs.storage.NumberOfDataFrames()
@@ -132,7 +136,10 @@ func (n *Network) EvalWithOptions(f *Frame, opts EvalOptions) error {
 	if opts.UseCVPixelBuffers {
 		n.binder.SetUse_cvpixelbuffer(1)
 	}
-	net := n.rawNetwork()
+	net := n.cnet
+	if net.Field0 == 0 {
+		return fmt.Errorf("%w: network has no C plan handle (use OpenPlan)", ErrEval)
+	}
 
 	// Bind inputs from frame to network.
 	rc := n.binder.BindInputsFromFrameToNetwork(f.df, net)
@@ -142,7 +149,9 @@ func (n *Network) EvalWithOptions(f *Frame, opts EvalOptions) error {
 
 	// Create a single-frame storage for the storage executor.
 	storage := espresso.NewEspressoDataFrameStorage()
+	defer objc.Send[struct{}](storage.GetID(), objc.Sel("release"))
 	frames := foundation.NewArrayWithObject(f.df)
+	defer objc.Send[struct{}](frames.GetID(), objc.Sel("release"))
 	storage.SetDataFrames(frames)
 
 	// Execute with timeout.
