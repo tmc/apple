@@ -139,7 +139,7 @@ func NewANEChainingRequestWithInputsOutputsLbInputSymbolIdLbOutputSymbolIdProced
 }
 
 func (a ANEChainingRequest) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 func (a ANEChainingRequest) Validate() bool {
 	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("validate"))

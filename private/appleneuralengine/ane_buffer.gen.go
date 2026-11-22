@@ -118,7 +118,7 @@ func NewANEBufferWithIOSurfaceObjectSymbolIndexSource(object objectivec.IObject,
 }
 
 func (a ANEBuffer) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 func (a ANEBuffer) InitWithCoder(coder foundation.INSCoder) ANEBuffer {
 	rv := objc.SendIfResponds[ANEBuffer](a.ID, objc.Sel("initWithCoder:"), coder)

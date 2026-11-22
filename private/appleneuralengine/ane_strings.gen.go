@@ -4,6 +4,7 @@ package appleneuralengine
 
 import (
 	"sync"
+	"unsafe"
 
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
@@ -390,8 +391,8 @@ func (_ANEStringsClass ANEStringsClass) Testing_zeroModelName() objectivec.IObje
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_ANEStringsClass.class), objc.Sel("testing_zeroModelName"))
 	return objectivec.Object{ID: rv}
 }
-func (_ANEStringsClass ANEStringsClass) TrimmedModelPathTrimmedPath(path objectivec.IObject, path2 []objectivec.IObject) bool {
-	rv := objc.SendIfResponds[bool](objc.ID(_ANEStringsClass.class), objc.Sel("trimmedModelPath:trimmedPath:"), path, objectivec.IObjectSliceToNSArray(path2))
+func (_ANEStringsClass ANEStringsClass) TrimmedModelPathTrimmedPath(path objectivec.IObject, path2 *objc.ID) bool {
+	rv := objc.SendIfResponds[bool](objc.ID(_ANEStringsClass.class), objc.Sel("trimmedModelPath:trimmedPath:"), path, unsafe.Pointer(path2))
 	return rv
 }
 func (_ANEStringsClass ANEStringsClass) UserCloneDirectory() objectivec.IObject {

@@ -293,8 +293,8 @@ type VMData struct {
 	Field13 unsafe.Pointer
 	Field14 unsafe.Pointer
 	Field15 unsafe.Pointer
-	Field16 unsafe.Pointer
-	Field17 unsafe.Pointer
+	Field16 [32]unsafe.Pointer
+	Field17 [32]unsafe.Pointer
 	Field18 VirtANEModel
 	Field19 VirtANEModel
 	Field20 unsafe.Pointer

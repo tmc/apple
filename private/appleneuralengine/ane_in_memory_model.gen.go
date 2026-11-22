@@ -274,7 +274,7 @@ func (a ANEInMemoryModel) MapIOSurfacesWithRequestCacheInferenceError(request ob
 
 }
 func (a ANEInMemoryModel) PurgeCompiledModel() {
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("purgeCompiledModel"))
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("purgeCompiledModel"))
 }
 func (a ANEInMemoryModel) SaveModelFiles() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](a.ID, objc.Sel("saveModelFiles"))
@@ -294,7 +294,7 @@ func (a ANEInMemoryModel) UnloadWithQoSError(s uint32) (bool, error) {
 
 }
 func (a ANEInMemoryModel) UnmapIOSurfacesWithRequest(request objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("unmapIOSurfacesWithRequest:"), request)
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("unmapIOSurfacesWithRequest:"), request)
 }
 func (a ANEInMemoryModel) InitWithDesctiptor(desctiptor objectivec.IObject) ANEInMemoryModel {
 	rv := objc.SendIfResponds[ANEInMemoryModel](a.ID, objc.Sel("initWithDesctiptor:"), desctiptor)

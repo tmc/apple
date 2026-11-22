@@ -254,7 +254,7 @@ func NewANEModelWithModelIdentifier(identifier objectivec.IObject) ANEModel {
 }
 
 func (a ANEModel) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 func (a ANEModel) GetCacheURLIdentifier() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](a.ID, objc.Sel("getCacheURLIdentifier"))
@@ -281,7 +281,7 @@ func (a ANEModel) ProcedureInfoForProcedureIndex(index uint32) objectivec.IObjec
 	return objectivec.Object{ID: rv}
 }
 func (a ANEModel) ResetOnUnload() {
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("resetOnUnload"))
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("resetOnUnload"))
 }
 func (a ANEModel) ShallowCopy() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](a.ID, objc.Sel("shallowCopy"))
@@ -292,10 +292,10 @@ func (a ANEModel) SymbolIndicesForProcedureIndexIndexArrayKey(index uint32, key 
 	return objectivec.Object{ID: rv}
 }
 func (a ANEModel) UpdateModelAttributesState(attributes objectivec.IObject, state uint64) {
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("updateModelAttributes:state:"), attributes, state)
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("updateModelAttributes:state:"), attributes, state)
 }
 func (a ANEModel) UpdateModelAttributesStateProgramHandleIntermediateBufferHandleQueueDepth(attributes objectivec.IObject, state uint64, handle uint64, handle2 uint64, depth int8) {
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("updateModelAttributes:state:programHandle:intermediateBufferHandle:queueDepth:"), attributes, state, handle, handle2, depth)
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("updateModelAttributes:state:programHandle:intermediateBufferHandle:queueDepth:"), attributes, state, handle, handle2, depth)
 }
 func (a ANEModel) InitWithCoder(coder foundation.INSCoder) ANEModel {
 	rv := objc.SendIfResponds[ANEModel](a.ID, objc.Sel("initWithCoder:"), coder)

@@ -133,7 +133,7 @@ func NewANESharedSignalEventWithValueSymbolIndexEventTypeSharedEventAgentMask(va
 }
 
 func (a ANESharedSignalEvent) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 func (a ANESharedSignalEvent) WaitEvent() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](a.ID, objc.Sel("waitEvent"))

@@ -144,54 +144,54 @@ func NewANEDaemonConnectionWithMachServiceNameRestricted(name objectivec.IObject
 
 func (a ANEDaemonConnection) BeginRealTimeTaskWithReply(reply VoidHandler) {
 	_block0, _ := NewVoidBlock(reply)
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("beginRealTimeTaskWithReply:"), _block0)
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("beginRealTimeTaskWithReply:"), _block0)
 }
 func (a ANEDaemonConnection) CompileModelSandboxExtensionOptionsQosWithReply(model objectivec.IObject, extension objectivec.IObject, options objectivec.IObject, qos uint32, reply VoidHandler) {
 	_block4, _ := NewVoidBlock(reply)
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("compileModel:sandboxExtension:options:qos:withReply:"), model, extension, options, qos, _block4)
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("compileModel:sandboxExtension:options:qos:withReply:"), model, extension, options, qos, _block4)
 }
 func (a ANEDaemonConnection) CompiledModelExistsForWithReply(for_ objectivec.IObject, reply VoidHandler) {
 	_block1, _ := NewVoidBlock(reply)
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("compiledModelExistsFor:withReply:"), for_, _block1)
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("compiledModelExistsFor:withReply:"), for_, _block1)
 }
 func (a ANEDaemonConnection) CompiledModelExistsMatchingHashWithReply(hash objectivec.IObject, reply VoidHandler) {
 	_block1, _ := NewVoidBlock(reply)
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("compiledModelExistsMatchingHash:withReply:"), hash, _block1)
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("compiledModelExistsMatchingHash:withReply:"), hash, _block1)
 }
 func (a ANEDaemonConnection) EchoWithReply(echo objectivec.IObject, reply VoidHandler) {
 	_block1, _ := NewVoidBlock(reply)
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("echo:withReply:"), echo, _block1)
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("echo:withReply:"), echo, _block1)
 }
 func (a ANEDaemonConnection) EndRealTimeTaskWithReply(reply VoidHandler) {
 	_block0, _ := NewVoidBlock(reply)
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("endRealTimeTaskWithReply:"), _block0)
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("endRealTimeTaskWithReply:"), _block0)
 }
 func (a ANEDaemonConnection) LoadModelSandboxExtensionOptionsQosWithReply(model objectivec.IObject, extension objectivec.IObject, options objectivec.IObject, qos uint32, reply VoidHandler) {
 	_block4, _ := NewVoidBlock(reply)
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("loadModel:sandboxExtension:options:qos:withReply:"), model, extension, options, qos, _block4)
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("loadModel:sandboxExtension:options:qos:withReply:"), model, extension, options, qos, _block4)
 }
 func (a ANEDaemonConnection) LoadModelNewInstanceOptionsModelInstParamsQosWithReply(instance objectivec.IObject, options objectivec.IObject, params objectivec.IObject, qos uint32, reply VoidHandler) {
 	_block4, _ := NewVoidBlock(reply)
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("loadModelNewInstance:options:modelInstParams:qos:withReply:"), instance, options, params, qos, _block4)
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("loadModelNewInstance:options:modelInstParams:qos:withReply:"), instance, options, params, qos, _block4)
 }
 func (a ANEDaemonConnection) PrepareChainingWithModelOptionsChainingReqQosWithReply(model objectivec.IObject, options objectivec.IObject, req objectivec.IObject, qos uint32, reply VoidHandler) {
 	_block4, _ := NewVoidBlock(reply)
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("prepareChainingWithModel:options:chainingReq:qos:withReply:"), model, options, req, qos, _block4)
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("prepareChainingWithModel:options:chainingReq:qos:withReply:"), model, options, req, qos, _block4)
 }
 func (a ANEDaemonConnection) PurgeCompiledModelWithReply(model objectivec.IObject, reply VoidHandler) {
 	_block1, _ := NewVoidBlock(reply)
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("purgeCompiledModel:withReply:"), model, _block1)
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("purgeCompiledModel:withReply:"), model, _block1)
 }
 func (a ANEDaemonConnection) PurgeCompiledModelMatchingHashWithReply(hash objectivec.IObject, reply VoidHandler) {
 	_block1, _ := NewVoidBlock(reply)
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("purgeCompiledModelMatchingHash:withReply:"), hash, _block1)
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("purgeCompiledModelMatchingHash:withReply:"), hash, _block1)
 }
 func (a ANEDaemonConnection) ReportTelemetryToPPSPlayload(pps objectivec.IObject, playload objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("reportTelemetryToPPS:playload:"), pps, playload)
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("reportTelemetryToPPS:playload:"), pps, playload)
 }
 func (a ANEDaemonConnection) UnloadModelOptionsQosWithReply(model objectivec.IObject, options objectivec.IObject, qos uint32, reply VoidHandler) {
 	_block3, _ := NewVoidBlock(reply)
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("unloadModel:options:qos:withReply:"), model, options, qos, _block3)
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("unloadModel:options:qos:withReply:"), model, options, qos, _block3)
 }
 func (a ANEDaemonConnection) InitWithMachServiceNameRestricted(name objectivec.IObject, restricted bool) ANEDaemonConnection {
 	rv := objc.SendIfResponds[ANEDaemonConnection](a.ID, objc.Sel("initWithMachServiceName:restricted:"), name, restricted)

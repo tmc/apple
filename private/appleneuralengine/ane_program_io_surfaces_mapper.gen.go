@@ -133,7 +133,7 @@ func (a ANEProgramIOSurfacesMapper) MapIOSurfacesWithModelRequestCacheInferenceE
 
 }
 func (a ANEProgramIOSurfacesMapper) PrepareANEMemoryMappingParamsRequest(params *ANEMemoryMappingParamsStruct, request objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("prepareANEMemoryMappingParams:request:"), unsafe.Pointer(params), request)
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("prepareANEMemoryMappingParams:request:"), unsafe.Pointer(params), request)
 }
 func (a ANEProgramIOSurfacesMapper) UnmapIOSurfacesWithModelRequestError(model objectivec.IObject, request objectivec.IObject) (bool, error) {
 	var errorPtr objc.ID

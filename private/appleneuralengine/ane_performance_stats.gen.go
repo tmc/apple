@@ -134,7 +134,7 @@ func NewANEPerformanceStatsWithRequestPerformanceBufferStatsBufferSize(buffer un
 }
 
 func (a ANEPerformanceStats) EmitPerfcounterSignpostsWithModelStringID(id uint64) {
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("emitPerfcounterSignpostsWithModelStringID:"), id)
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("emitPerfcounterSignpostsWithModelStringID:"), id)
 }
 func (a ANEPerformanceStats) PerformanceCounters() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](a.ID, objc.Sel("performanceCounters"))

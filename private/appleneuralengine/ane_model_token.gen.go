@@ -83,7 +83,7 @@ type IANEModelToken interface {
 	ModelIdentifier() string
 	ProcessIdentifier() int32
 	TeamIdentity() string
-	InitWithAuditTokenModelIdentifierProcessIdentifier(token unsafe.Pointer, identifier objectivec.IObject, identifier2 int32) ANEModelToken
+	InitWithAuditTokenModelIdentifierProcessIdentifier(token *[8]uint32, identifier objectivec.IObject, identifier2 int32) ANEModelToken
 	InitWithCsIdentityTeamIdentityModelIdentifierProcessIdentifier(identity objectivec.IObject, identity2 objectivec.IObject, identifier objectivec.IObject, identifier2 int32) ANEModelToken
 }
 
@@ -106,9 +106,12 @@ func NewANEModelToken() ANEModelToken {
 	return rv
 }
 
-func NewANEModelTokenWithAuditTokenModelIdentifierProcessIdentifier(token unsafe.Pointer, identifier objectivec.IObject, identifier2 int32) ANEModelToken {
+func NewANEModelTokenWithAuditTokenModelIdentifierProcessIdentifier(token *[8]uint32, identifier objectivec.IObject, identifier2 int32) ANEModelToken {
+	if token == nil {
+		return ANEModelToken{}
+	}
 	instance := getANEModelTokenClass().Alloc()
-	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithAuditToken:modelIdentifier:processIdentifier:"), token, identifier, identifier2)
+	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithAuditToken:modelIdentifier:processIdentifier:"), unsafe.Pointer(token), identifier, identifier2)
 	return ANEModelTokenFromID(rv)
 }
 
@@ -118,8 +121,11 @@ func NewANEModelTokenWithCsIdentityTeamIdentityModelIdentifierProcessIdentifier(
 	return ANEModelTokenFromID(rv)
 }
 
-func (a ANEModelToken) InitWithAuditTokenModelIdentifierProcessIdentifier(token unsafe.Pointer, identifier objectivec.IObject, identifier2 int32) ANEModelToken {
-	rv := objc.SendIfResponds[ANEModelToken](a.ID, objc.Sel("initWithAuditToken:modelIdentifier:processIdentifier:"), token, identifier, identifier2)
+func (a ANEModelToken) InitWithAuditTokenModelIdentifierProcessIdentifier(token *[8]uint32, identifier objectivec.IObject, identifier2 int32) ANEModelToken {
+	if token == nil {
+		return ANEModelToken{}
+	}
+	rv := objc.SendIfResponds[ANEModelToken](a.ID, objc.Sel("initWithAuditToken:modelIdentifier:processIdentifier:"), unsafe.Pointer(token), identifier, identifier2)
 	return rv
 }
 func (a ANEModelToken) InitWithCsIdentityTeamIdentityModelIdentifierProcessIdentifier(identity objectivec.IObject, identity2 objectivec.IObject, identifier objectivec.IObject, identifier2 int32) ANEModelToken {
@@ -127,20 +133,32 @@ func (a ANEModelToken) InitWithCsIdentityTeamIdentityModelIdentifierProcessIdent
 	return rv
 }
 
-func (_ANEModelTokenClass ANEModelTokenClass) CodeSigningIDForProcessIdentifier(iDFor unsafe.Pointer, identifier int32) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](objc.ID(_ANEModelTokenClass.class), objc.Sel("codeSigningIDFor:processIdentifier:"), iDFor, identifier)
+func (_ANEModelTokenClass ANEModelTokenClass) CodeSigningIDForProcessIdentifier(iDFor *[8]uint32, identifier int32) objectivec.IObject {
+	if iDFor == nil {
+		return objectivec.Object{}
+	}
+	rv := objc.SendIfResponds[objc.ID](objc.ID(_ANEModelTokenClass.class), objc.Sel("codeSigningIDFor:processIdentifier:"), unsafe.Pointer(iDFor), identifier)
 	return objectivec.Object{ID: rv}
 }
-func (_ANEModelTokenClass ANEModelTokenClass) ProcessNameForIdentifier(for_ unsafe.Pointer, identifier int32) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](objc.ID(_ANEModelTokenClass.class), objc.Sel("processNameFor:identifier:"), for_, identifier)
+func (_ANEModelTokenClass ANEModelTokenClass) ProcessNameForIdentifier(for_ *[8]uint32, identifier int32) objectivec.IObject {
+	if for_ == nil {
+		return objectivec.Object{}
+	}
+	rv := objc.SendIfResponds[objc.ID](objc.ID(_ANEModelTokenClass.class), objc.Sel("processNameFor:identifier:"), unsafe.Pointer(for_), identifier)
 	return objectivec.Object{ID: rv}
 }
-func (_ANEModelTokenClass ANEModelTokenClass) TeamIDForProcessIdentifier(iDFor unsafe.Pointer, identifier int32) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](objc.ID(_ANEModelTokenClass.class), objc.Sel("teamIDFor:processIdentifier:"), iDFor, identifier)
+func (_ANEModelTokenClass ANEModelTokenClass) TeamIDForProcessIdentifier(iDFor *[8]uint32, identifier int32) objectivec.IObject {
+	if iDFor == nil {
+		return objectivec.Object{}
+	}
+	rv := objc.SendIfResponds[objc.ID](objc.ID(_ANEModelTokenClass.class), objc.Sel("teamIDFor:processIdentifier:"), unsafe.Pointer(iDFor), identifier)
 	return objectivec.Object{ID: rv}
 }
-func (_ANEModelTokenClass ANEModelTokenClass) TokenWithAuditTokenModelIdentifierProcessIdentifier(token unsafe.Pointer, identifier objectivec.IObject, identifier2 int32) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](objc.ID(_ANEModelTokenClass.class), objc.Sel("tokenWithAuditToken:modelIdentifier:processIdentifier:"), token, identifier, identifier2)
+func (_ANEModelTokenClass ANEModelTokenClass) TokenWithAuditTokenModelIdentifierProcessIdentifier(token *[8]uint32, identifier objectivec.IObject, identifier2 int32) objectivec.IObject {
+	if token == nil {
+		return objectivec.Object{}
+	}
+	rv := objc.SendIfResponds[objc.ID](objc.ID(_ANEModelTokenClass.class), objc.Sel("tokenWithAuditToken:modelIdentifier:processIdentifier:"), unsafe.Pointer(token), identifier, identifier2)
 	return objectivec.Object{ID: rv}
 }
 func (_ANEModelTokenClass ANEModelTokenClass) TokenWithCsIdentityTeamIdentityModelIdentifierProcessIdentifier(identity objectivec.IObject, identity2 objectivec.IObject, identifier objectivec.IObject, identifier2 int32) objectivec.IObject {

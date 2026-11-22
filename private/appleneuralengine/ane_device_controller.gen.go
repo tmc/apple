@@ -130,10 +130,10 @@ func NewANEDeviceControllerWithProgramHandlePriviledged(handle uint64, priviledg
 }
 
 func (a ANEDeviceController) Start() {
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("start"))
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("start"))
 }
 func (a ANEDeviceController) Stop() {
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("stop"))
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("stop"))
 }
 func (a ANEDeviceController) InitWithANEPrivilegedVM(vm bool) ANEDeviceController {
 	rv := objc.SendIfResponds[ANEDeviceController](a.ID, objc.Sel("initWithANEPrivilegedVM:"), vm)

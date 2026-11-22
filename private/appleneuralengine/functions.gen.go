@@ -6,6 +6,7 @@ import (
 	"fmt"
 
 	"github.com/ebitengine/purego"
+	"github.com/tmc/apple/corefoundation"
 	"github.com/tmc/apple/objectivec"
 )
 
@@ -170,6 +171,81 @@ func ANEValidateNetworkCreateVMHost(arg0 objectivec.Object, arg1 objectivec.Obje
 	return tryANEValidateNetworkCreateVMHost(arg0, arg1, arg2, arg3, arg4)
 }
 
+var _aNEValidateNetworkCreateGenerateFailedGlobalIdentifier func(arg0 objectivec.Object) corefoundation.CFDictionaryRef
+var _aNEValidateNetworkCreateGenerateFailedGlobalIdentifierErr error
+
+func tryANEValidateNetworkCreateGenerateFailedGlobalIdentifier(arg0 objectivec.Object) (corefoundation.CFDictionaryRef, error) {
+	if _aNEValidateNetworkCreateGenerateFailedGlobalIdentifier == nil {
+		return 0, symbolCallError("ANEValidateNetworkCreateGenerateFailedGlobalIdentifier", "", _aNEValidateNetworkCreateGenerateFailedGlobalIdentifierErr)
+	}
+	return _aNEValidateNetworkCreateGenerateFailedGlobalIdentifier(arg0), nil
+}
+
+// ANEValidateNetworkCreateGenerateFailedGlobalIdentifier signature evidence: disassembly, macOS 26.6.2 arm64e, binary extracted from the dyld shared cache with ipsw: takes 1 ObjC object in x0 (retained via objc_retain and inserted via setValue:forKey:), returns CFMutableDictionaryRef created by CFDictionaryCreateMutable.
+func ANEValidateNetworkCreateGenerateFailedGlobalIdentifier(arg0 objectivec.Object) (corefoundation.CFDictionaryRef, error) {
+	return tryANEValidateNetworkCreateGenerateFailedGlobalIdentifier(arg0)
+}
+
+var _aNEValidateMILNetworkOnHost func(arg0 uint64, arg1 corefoundation.CFDictionaryRef) corefoundation.CFDictionaryRef
+var _aNEValidateMILNetworkOnHostErr error
+
+func tryANEValidateMILNetworkOnHost(arg0 uint64, arg1 corefoundation.CFDictionaryRef) (corefoundation.CFDictionaryRef, error) {
+	if _aNEValidateMILNetworkOnHost == nil {
+		return 0, symbolCallError("ANEValidateMILNetworkOnHost", "", _aNEValidateMILNetworkOnHostErr)
+	}
+	return _aNEValidateMILNetworkOnHost(arg0, arg1), nil
+}
+
+// ANEValidateMILNetworkOnHost signature evidence: disassembly, macOS 26.6.2 arm64e, binary extracted from the dyld shared cache with ipsw: x0 forwarded as uint64 first arg to -[_ANEVirtualClient validateNetworkCreate:uuid:function:directoryPath:scratchPadPath:milTextData:], x1 passed to CFDictionaryGetValue, returns the CFDictionaryRef from validateNetworkCreate:...
+func ANEValidateMILNetworkOnHost(arg0 uint64, arg1 corefoundation.CFDictionaryRef) (corefoundation.CFDictionaryRef, error) {
+	return tryANEValidateMILNetworkOnHost(arg0, arg1)
+}
+
+var _aNEValidateMLIRNetworkOnHost func(arg0 uint64, arg1 corefoundation.CFDictionaryRef) corefoundation.CFDictionaryRef
+var _aNEValidateMLIRNetworkOnHostErr error
+
+func tryANEValidateMLIRNetworkOnHost(arg0 uint64, arg1 corefoundation.CFDictionaryRef) (corefoundation.CFDictionaryRef, error) {
+	if _aNEValidateMLIRNetworkOnHost == nil {
+		return 0, symbolCallError("ANEValidateMLIRNetworkOnHost", "", _aNEValidateMLIRNetworkOnHostErr)
+	}
+	return _aNEValidateMLIRNetworkOnHost(arg0, arg1), nil
+}
+
+// ANEValidateMLIRNetworkOnHost signature evidence: disassembly, macOS 26.6.2 arm64e, binary extracted from the dyld shared cache with ipsw: forwards (x0, x1) directly to -[_ANEVirtualClient validateNetworkCreateMLIR:validation_params:] and returns its CFDictionaryRef result.
+func ANEValidateMLIRNetworkOnHost(arg0 uint64, arg1 corefoundation.CFDictionaryRef) (corefoundation.CFDictionaryRef, error) {
+	return tryANEValidateMLIRNetworkOnHost(arg0, arg1)
+}
+
+var _aNEDaemonInterface func() objectivec.Object
+var _aNEDaemonInterfaceErr error
+
+func tryANEDaemonInterface() (objectivec.Object, error) {
+	if _aNEDaemonInterface == nil {
+		return objectivec.Object{}, symbolCallError("_ANEDaemonInterface", "", _aNEDaemonInterfaceErr)
+	}
+	return _aNEDaemonInterface(), nil
+}
+
+// ANEDaemonInterface signature evidence: disassembly, macOS 26.6.2 arm64e, binary extracted from the dyld shared cache with ipsw: reads no argument registers, calls +[NSXPCInterface interfaceWithProtocol:] for _ANEDaemonProtocol, initializes allowed classes, and returns autoreleased NSXPCInterface*.
+func ANEDaemonInterface() (objectivec.Object, error) {
+	return tryANEDaemonInterface()
+}
+
+var _aNEDaemonInterfacePrivate func() objectivec.Object
+var _aNEDaemonInterfacePrivateErr error
+
+func tryANEDaemonInterfacePrivate() (objectivec.Object, error) {
+	if _aNEDaemonInterfacePrivate == nil {
+		return objectivec.Object{}, symbolCallError("_ANEDaemonInterfacePrivate", "", _aNEDaemonInterfacePrivateErr)
+	}
+	return _aNEDaemonInterfacePrivate(), nil
+}
+
+// ANEDaemonInterfacePrivate signature evidence: disassembly, macOS 26.6.2 arm64e, binary extracted from the dyld shared cache with ipsw: reads no argument registers, calls +[NSXPCInterface interfaceWithProtocol:] for _ANEDaemonProtocolPrivate, initializes allowed classes, and returns autoreleased NSXPCInterface*.
+func ANEDaemonInterfacePrivate() (objectivec.Object, error) {
+	return tryANEDaemonInterfacePrivate()
+}
+
 func init() {
 	if frameworkHandle == 0 {
 		return
@@ -177,4 +253,9 @@ func init() {
 	registerFunc(&_aNEGetValidateNetworkSupportedVersion, &_aNEGetValidateNetworkSupportedVersionErr, frameworkHandle, "ANEGetValidateNetworkSupportedVersion", "")
 	registerFunc(&_aNEValidateNetworkCreate, &_aNEValidateNetworkCreateErr, frameworkHandle, "ANEValidateNetworkCreate", "")
 	registerFunc(&_aNEValidateNetworkCreateVMHost, &_aNEValidateNetworkCreateVMHostErr, frameworkHandle, "ANEValidateNetworkCreateVMHost", "")
+	registerFunc(&_aNEValidateNetworkCreateGenerateFailedGlobalIdentifier, &_aNEValidateNetworkCreateGenerateFailedGlobalIdentifierErr, frameworkHandle, "ANEValidateNetworkCreateGenerateFailedGlobalIdentifier", "")
+	registerFunc(&_aNEValidateMILNetworkOnHost, &_aNEValidateMILNetworkOnHostErr, frameworkHandle, "ANEValidateMILNetworkOnHost", "")
+	registerFunc(&_aNEValidateMLIRNetworkOnHost, &_aNEValidateMLIRNetworkOnHostErr, frameworkHandle, "ANEValidateMLIRNetworkOnHost", "")
+	registerFunc(&_aNEDaemonInterface, &_aNEDaemonInterfaceErr, frameworkHandle, "_ANEDaemonInterface", "")
+	registerFunc(&_aNEDaemonInterfacePrivate, &_aNEDaemonInterfacePrivateErr, frameworkHandle, "_ANEDaemonInterfacePrivate", "")
 }
