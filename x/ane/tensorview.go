@@ -170,7 +170,7 @@ func WithMultiArrayBytes(arr coreml.MLMultiArray, fn func(view *TensorView)) err
 		})
 	})
 	defer block.Release()
-	objc.Send[objc.ID](arr.ID, objc.Sel("getBytesWithHandler:"), objc.ID(block))
+	objc.Send[struct{}](arr.ID, objc.Sel("getBytesWithHandler:"), objc.ID(block))
 	return nil
 }
 
@@ -216,7 +216,7 @@ func WithMultiArrayMutableBytes(arr coreml.MLMultiArray, fn func(view *TensorVie
 		})
 	})
 	defer block.Release()
-	objc.Send[objc.ID](arr.ID, objc.Sel("getMutableBytesWithHandler:"), objc.ID(block))
+	objc.Send[struct{}](arr.ID, objc.Sel("getMutableBytesWithHandler:"), objc.ID(block))
 	return nil
 }
 

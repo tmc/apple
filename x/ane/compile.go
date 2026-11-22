@@ -147,6 +147,7 @@ func compileMIL(c *Client, opts CompileOptions) (*Model, error) {
 	// Parse model attributes to get the compiled tensor layouts.
 	aneModel := model.Model()
 	if aneModel == nil {
+		model.UnloadWithQoSError(opts.QoS)
 		return nil, &ANEError{Op: "compile", Err: fmt.Errorf("in-memory model has no underlying ANEModel after compile")}
 	}
 	inputLayouts, outputLayouts, err := parseModelLayouts(aneModel.ModelAttributes())
@@ -167,6 +168,8 @@ func compileMIL(c *Client, opts CompileOptions) (*Model, error) {
 	if err != nil || !ok {
 		ok, err = model.MapIOSurfacesWithRequestCacheInferenceError(request, false)
 		if err != nil || !ok {
+			releaseSurfaces(inputs)
+			releaseSurfaces(outputs)
 			model.UnloadWithQoSError(opts.QoS)
 			return nil, &ANEError{Op: "map", Err: fmt.Errorf("map IOSurfaces failed: %w", err)}
 		}
@@ -333,6 +336,8 @@ func compilePackage(c *Client, opts CompileOptions) (*Model, error) {
 	if err != nil || !ok {
 		ok, err = aneClient.MapIOSurfacesWithModelRequestCacheInferenceError(model, request, false)
 		if err != nil || !ok {
+			releaseSurfaces(inputs)
+			releaseSurfaces(outputs)
 			aneClient.UnloadModelOptionsQosError(model, nil, opts.QoS)
 			return nil, &ANEError{Op: "map", Err: fmt.Errorf("map IOSurfaces failed: %w", err)}
 		}
@@ -521,6 +526,12 @@ func newPerfStats() appleneuralengine.ANEPerformanceStats {
 	return appleneuralengine.ANEPerformanceStatsFromID(obj.GetID())
 }
 
+func releaseSurfaces(refs []coregraphics.IOSurfaceRef) {
+	for _, ref := range refs {
+		cfRelease(uintptr(ref))
+	}
+}
+
 // createRequestAndSurfaces creates IOSurfaces from model-driven layouts
 // and wraps them in an ANERequest.
 func createRequestAndSurfaces(inputLayouts, outputLayouts []TensorLayout) (appleneuralengine.ANERequest, []coregraphics.IOSurfaceRef, []coregraphics.IOSurfaceRef, error) {
@@ -533,6 +544,7 @@ func createRequestAndSurfaces(inputLayouts, outputLayouts []TensorLayout) (apple
 	for i, layout := range inputLayouts {
 		ref, err := createSurfaceForLayout(layout)
 		if err != nil {
+			releaseSurfaces(inputs[:i])
 			return appleneuralengine.ANERequest{}, nil, nil, &ANEError{Op: "map", Err: err}
 		}
 		inputs[i] = ref
@@ -543,6 +555,8 @@ func createRequestAndSurfaces(inputLayouts, outputLayouts []TensorLayout) (apple
 	for i, layout := range outputLayouts {
 		ref, err := createSurfaceForLayout(layout)
 		if err != nil {
+			releaseSurfaces(inputs)
+			releaseSurfaces(outputs[:i])
 			return appleneuralengine.ANERequest{}, nil, nil, &ANEError{Op: "map", Err: err}
 		}
 		outputs[i] = ref
@@ -550,6 +564,8 @@ func createRequestAndSurfaces(inputLayouts, outputLayouts []TensorLayout) (apple
 
 	request, err := buildRequest(inputs, outputs, inputLayouts, outputLayouts)
 	if err != nil {
+		releaseSurfaces(inputs)
+		releaseSurfaces(outputs)
 		return appleneuralengine.ANERequest{}, nil, nil, err
 	}
 	return request, inputs, outputs, nil
@@ -815,6 +831,7 @@ func compileMILWithStats(c *Client, opts CompileOptions, cs *CompileStats) (*Mod
 
 	aneModel := model.Model()
 	if aneModel == nil {
+		model.UnloadWithQoSError(opts.QoS)
 		return nil, &ANEError{Op: "compile", Err: fmt.Errorf("in-memory model has no underlying ANEModel after compile")}
 	}
 	inputLayouts, outputLayouts, err := parseModelLayouts(aneModel.ModelAttributes())
@@ -833,6 +850,8 @@ func compileMILWithStats(c *Client, opts CompileOptions, cs *CompileStats) (*Mod
 	if err != nil || !ok {
 		ok, err = model.MapIOSurfacesWithRequestCacheInferenceError(request, false)
 		if err != nil || !ok {
+			releaseSurfaces(inputs)
+			releaseSurfaces(outputs)
 			model.UnloadWithQoSError(opts.QoS)
 			return nil, &ANEError{Op: "map", Err: fmt.Errorf("map IOSurfaces failed: %w", err)}
 		}
@@ -941,6 +960,8 @@ func compilePackageWithStats(c *Client, opts CompileOptions, cs *CompileStats) (
 	if err != nil || !ok {
 		ok, err = aneClient.MapIOSurfacesWithModelRequestCacheInferenceError(model, request, false)
 		if err != nil || !ok {
+			releaseSurfaces(inputs)
+			releaseSurfaces(outputs)
 			aneClient.UnloadModelOptionsQosError(model, nil, opts.QoS)
 			return nil, &ANEError{Op: "map", Err: fmt.Errorf("map IOSurfaces failed: %w", err)}
 		}

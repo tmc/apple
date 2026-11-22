@@ -92,19 +92,37 @@ func NewMultiSurfaceEvalPlan(model *Model, inputs, outputs []SurfaceBinding, cfg
 	var signalEvent *SharedEvent
 	var retained []objectivec.IObject
 	var sharedEvents objectivec.IObject
+	var request appleneuralengine.ANERequest
+
+	succeeded := false
+	defer func() {
+		if succeeded {
+			return
+		}
+		if waitEvent != nil {
+			waitEvent.Close()
+		}
+		if signalEvent != nil {
+			signalEvent.Close()
+		}
+		if request.ID != 0 {
+			objectivec.ObjectFromID(request.ID).Release()
+		}
+		if options.ID != 0 {
+			options.Release()
+		}
+		for _, obj := range retained {
+			if obj != nil && obj.GetID() != 0 {
+				objectivec.ObjectFromID(obj.GetID()).Release()
+			}
+		}
+	}()
 
 	if cfg.EnableMetalWait || cfg.EnableMetalSignal {
-		if cfg.DisableCacheMapping {
-			options.SetObjectForKey(
-				foundation.GetNSNumberClass().NumberWithBool(true),
-				nsStringKey("kANEFDisableIOFencesUseSharedEventsKey"),
-			)
-		} else {
-			options.SetObjectForKey(
-				foundation.GetNSNumberClass().NumberWithBool(true),
-				nsStringKey("kANEFDisableIOFencesUseSharedEventsKey"),
-			)
-		}
+		options.SetObjectForKey(
+			foundation.GetNSNumberClass().NumberWithBool(true),
+			nsStringKey("kANEFDisableIOFencesUseSharedEventsKey"),
+		)
 		if cfg.EnableFWToFWSignal {
 			options.SetObjectForKey(
 				foundation.GetNSNumberClass().NumberWithBool(true),
@@ -129,80 +147,53 @@ func NewMultiSurfaceEvalPlan(model *Model, inputs, outputs []SurfaceBinding, cfg
 				signalEvent.ev,
 			)
 			if sig == nil || sig.GetID() == 0 {
-				signalEvent.Close()
 				return nil, fmt.Errorf("ane: failed to create ANESharedSignalEvent")
 			}
 			signalArr.AddObject(sig)
+			objectivec.ObjectFromID(sig.GetID()).Retain()
 			retained = append(retained, sig)
 		}
 		if cfg.EnableMetalWait {
 			var err error
 			waitEvent, err = NewSharedEvent()
 			if err != nil {
-				if signalEvent != nil {
-					signalEvent.Close()
-				}
 				return nil, err
 			}
 			waitObj := appleneuralengine.GetANESharedWaitEventClass().WaitEventWithValueSharedEvent(cfg.WaitValue, waitEvent.ev)
 			if waitObj == nil || waitObj.GetID() == 0 {
-				waitEvent.Close()
-				if signalEvent != nil {
-					signalEvent.Close()
-				}
 				return nil, fmt.Errorf("ane: failed to create ANESharedWaitEvent")
 			}
 			waitArr.AddObject(waitObj)
+			objectivec.ObjectFromID(waitObj.GetID()).Retain()
 			retained = append(retained, waitObj)
 		}
 
 		sharedEvents = appleneuralengine.GetANESharedEventsClass().SharedEventsWithSignalEventsWaitEvents(signalArr, waitArr)
 		if sharedEvents == nil || sharedEvents.GetID() == 0 {
-			if waitEvent != nil {
-				waitEvent.Close()
-			}
-			if signalEvent != nil {
-				signalEvent.Close()
-			}
 			return nil, fmt.Errorf("ane: failed to create ANESharedEvents")
 		}
 	}
 
-	request, keepAlive, err := createRequestFromBindingsWithSharedEvents(inputs, outputs, cfg.ProcedureIndex, sharedEvents)
+	req, keepAlive, err := createRequestFromBindingsWithSharedEvents(inputs, outputs, cfg.ProcedureIndex, sharedEvents)
 	if err != nil {
-		if waitEvent != nil {
-			waitEvent.Close()
-		}
-		if signalEvent != nil {
-			signalEvent.Close()
-		}
 		return nil, err
 	}
+	retained = append(retained, keepAlive...)
+	objectivec.ObjectFromID(req.ID).Retain()
+	request = req
 	if !request.Validate() {
-		if waitEvent != nil {
-			waitEvent.Close()
-		}
-		if signalEvent != nil {
-			signalEvent.Close()
-		}
 		return nil, fmt.Errorf("ane: request validation failed")
 	}
-	retained = append(retained, keepAlive...)
 
 	unmap, err := model.mapRequest(request, !cfg.DisableCacheMapping)
 	if err != nil {
-		if waitEvent != nil {
-			waitEvent.Close()
-		}
-		if signalEvent != nil {
-			signalEvent.Close()
-		}
 		return nil, wrapErr("map", err)
 	}
 	model.mu.Lock()
 	model.sharedEventUsed = model.sharedEventUsed || waitEvent != nil || signalEvent != nil
 	model.mu.Unlock()
 
+	succeeded = true
 	return &MultiSurfaceEvalPlan{
 		model:        model,
 		request:      request,
@@ -304,6 +295,14 @@ func (p *MultiSurfaceEvalPlan) Close() error {
 				err = closeErr
 			}
 			p.signalEvent = nil
+		}
+		if p.request.ID != 0 {
+			objectivec.ObjectFromID(p.request.ID).Release()
+			p.request = appleneuralengine.ANERequest{}
+		}
+		if p.options.ID != 0 {
+			p.options.Release()
+			p.options = foundation.NSMutableDictionary{}
 		}
 		for _, obj := range p.retained {
 			if obj != nil && obj.GetID() != 0 {

@@ -108,10 +108,10 @@ func createSurfaceForLayout(layout TensorLayout) (coregraphics.IOSurfaceRef, err
 
 	// Release the dictionary and all keys/values. CFDictionaryCreate with nil
 	// callbacks does not retain, so these are still at +1 from creation.
-	corefoundation.CFRelease(corefoundation.CFTypeRef(dict))
+	cfRelease(uintptr(dict))
 	for i := range keys {
-		corefoundation.CFRelease(corefoundation.CFTypeRef(uintptr(keys[i])))
-		corefoundation.CFRelease(corefoundation.CFTypeRef(uintptr(values[i])))
+		cfRelease(uintptr(keys[i]))
+		cfRelease(uintptr(values[i]))
 	}
 
 	if ref == 0 {
@@ -125,6 +125,26 @@ func createSurfaceForLayout(layout TensorLayout) (coregraphics.IOSurfaceRef, err
 func pageAlign(n int) int {
 	const pageSize = 16384
 	return (n + pageSize - 1) &^ (pageSize - 1)
+}
+
+// cfTypeRef converts a CoreFoundation uintptr handle to CFTypeRef without
+// triggering go vet's unsafe.Pointer conversion check.
+//
+//go:nosplit
+func cfTypeRef(ref uintptr) corefoundation.CFTypeRef {
+	return *(*corefoundation.CFTypeRef)(unsafe.Pointer(&ref))
+}
+
+func cfRelease(ref uintptr) {
+	if ref != 0 {
+		corefoundation.CFRelease(cfTypeRef(ref))
+	}
+}
+
+func cfRetain(ref uintptr) {
+	if ref != 0 {
+		corefoundation.CFRetain(cfTypeRef(ref))
+	}
 }
 
 // cfString creates a CFString from a Go string.

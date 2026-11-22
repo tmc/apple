@@ -30,6 +30,7 @@ func (rt *RealTimeTask) Eval(m *Model) error {
 		return &ANEError{Op: "eval-rt", Err: fmt.Errorf("real-time task not active")}
 	}
 	emptyOpts := foundation.NewNSMutableDictionary()
+	defer emptyOpts.Release()
 
 	var model appleneuralengine.ANEModel
 	switch m.modelType {
@@ -46,7 +47,7 @@ func (rt *RealTimeTask) Eval(m *Model) error {
 	}
 
 	ok, err := rt.client.aneClient.EvaluateRealTimeWithModelOptionsRequestError(model, emptyOpts, m.request)
-	if err != nil || !ok {
+	if err := boolNSError("real-time evaluate failed", ok, err); err != nil {
 		return wrapErr("eval-rt", err)
 	}
 	return nil

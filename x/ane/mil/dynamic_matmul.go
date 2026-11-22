@@ -1,5 +1,3 @@
-//go:build darwin
-
 package mil
 
 import "fmt"

@@ -5,7 +5,6 @@ package model
 import (
 	"fmt"
 
-	"github.com/tmc/apple/coregraphics"
 	xane "github.com/tmc/apple/x/ane"
 	xanetelemetry "github.com/tmc/apple/x/ane/telemetry"
 )
@@ -49,11 +48,11 @@ func (k *Kernel) InputBytes(int) int  { return 0 }
 func (k *Kernel) NumInputs() int      { return 0 }
 func (k *Kernel) OutputBytes(int) int { return 0 }
 func (k *Kernel) NumOutputs() int     { return 0 }
-func (k *Kernel) InputSurface(int) coregraphics.IOSurfaceRef {
+func (k *Kernel) InputSurface(int) uintptr {
 	return 0
 }
 func (k *Kernel) InputLayout(int) xane.TensorLayout { return xane.TensorLayout{} }
-func (k *Kernel) OutputSurface(int) coregraphics.IOSurfaceRef {
+func (k *Kernel) OutputSurface(int) uintptr {
 	return 0
 }
 func (k *Kernel) OutputLayout(int) xane.TensorLayout { return xane.TensorLayout{} }

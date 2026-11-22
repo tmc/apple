@@ -143,9 +143,9 @@ func StartDRAM() (*DRAMMeter, error) {
 		return nil, fmt.Errorf("telemetry: dram counters: %w", err)
 	}
 	group := cfstr(dramGroup)
-	defer cf.CFRelease(cf.CFTypeRef(group))
+	defer releaseRef(uintptr(group))
 	sub := cfstr(dramSubgroup)
-	defer cf.CFRelease(cf.CFTypeRef(sub))
+	defer releaseRef(uintptr(sub))
 	channels := iorCopyChannelsInGroup(group, sub, 0, 0, 0)
 	if channels == 0 {
 		return nil, fmt.Errorf("telemetry: no %q/%q channels", dramGroup, dramSubgroup)
@@ -184,9 +184,7 @@ func (m *DRAMMeter) Stop() (DRAMBytes, time.Duration, error) {
 	// unexercised here.
 	defer func() {
 		release(cf.CFDictionaryRef(m.subbed))
-		if m.sub != 0 {
-			cf.CFRelease(cf.CFTypeRef(m.sub))
-		}
+		releaseRef(m.sub)
 	}()
 	cur := iorCreateSamples(m.sub, m.subbed, 0)
 	if cur == 0 {
@@ -212,8 +210,8 @@ func (m *DRAMMeter) Stop() (DRAMBytes, time.Duration, error) {
 // accumulate adds the ANE channels of an IOReport delta dictionary into b.
 func accumulate(delta cf.CFDictionaryRef, b *DRAMBytes) error {
 	key := cfstr("IOReportChannels")
-	defer cf.CFRelease(cf.CFTypeRef(key))
-	arr := cf.CFArrayRef(uintptr(cf.CFDictionaryGetValue(delta, unsafe.Pointer(uintptr(key)))))
+	defer releaseRef(uintptr(key))
+	arr := cf.CFArrayRef(uintptr(cf.CFDictionaryGetValue(delta, cfPtr(uintptr(key)))))
 	if arr == 0 {
 		return fmt.Errorf("telemetry: IOReport delta has no channels")
 	}
@@ -267,17 +265,17 @@ func DRAMChannels() ([]string, error) {
 		return nil, err
 	}
 	group := cfstr(dramGroup)
-	defer cf.CFRelease(cf.CFTypeRef(group))
+	defer releaseRef(uintptr(group))
 	sub := cfstr(dramSubgroup)
-	defer cf.CFRelease(cf.CFTypeRef(sub))
+	defer releaseRef(uintptr(sub))
 	channels := iorCopyChannelsInGroup(group, sub, 0, 0, 0)
 	if channels == 0 {
 		return nil, fmt.Errorf("no %q/%q channels", dramGroup, dramSubgroup)
 	}
 	defer release(cf.CFDictionaryRef(channels))
 	key := cfstr("IOReportChannels")
-	defer cf.CFRelease(cf.CFTypeRef(key))
-	arr := cf.CFArrayRef(uintptr(cf.CFDictionaryGetValue(cf.CFDictionaryRef(channels), unsafe.Pointer(uintptr(key)))))
+	defer releaseRef(uintptr(key))
+	arr := cf.CFArrayRef(uintptr(cf.CFDictionaryGetValue(cf.CFDictionaryRef(channels), cfPtr(uintptr(key)))))
 	if arr == 0 {
 		return nil, fmt.Errorf("no channel list")
 	}
@@ -311,8 +309,22 @@ func gostr(s cf.CFStringRef) string {
 	return string(buf)
 }
 
-func release(d cf.CFDictionaryRef) {
-	if d != 0 {
-		cf.CFRelease(cf.CFTypeRef(d))
+//go:nosplit
+func cfTypeRef(ref uintptr) cf.CFTypeRef {
+	return *(*cf.CFTypeRef)(unsafe.Pointer(&ref))
+}
+
+//go:nosplit
+func cfPtr(ref uintptr) unsafe.Pointer {
+	return *(*unsafe.Pointer)(unsafe.Pointer(&ref))
+}
+
+func releaseRef(ref uintptr) {
+	if ref != 0 {
+		cf.CFRelease(cfTypeRef(ref))
 	}
+}
+
+func release(d cf.CFDictionaryRef) {
+	releaseRef(uintptr(d))
 }

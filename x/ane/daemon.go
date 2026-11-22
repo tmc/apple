@@ -7,6 +7,7 @@ import (
 	"runtime"
 	"sync"
 
+	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 	"github.com/tmc/apple/private/appleneuralengine"
@@ -20,7 +21,7 @@ var ErrDaemonClosed = fmt.Errorf("ane: daemon client closed")
 // All methods are synchronous — they block until the daemon's async
 // reply fires.
 type DaemonClient struct {
-	conn objectivec.Object // XPC connection proxy conforming to _ANEDaemonProtocol
+	conn objectivec.Object // _ANEDaemonConnection conforming to _ANEDaemonProtocol
 
 	mu     sync.Mutex
 	closed bool
@@ -39,17 +40,44 @@ func (o *DaemonOptions) qos() uint32 {
 }
 
 // ConnectDaemon establishes a connection to the ANE daemon (aned)
-// via the shared ANEClient XPC proxy.
+// via _ANEDaemonConnection.
 func ConnectDaemon() (*DaemonClient, error) {
-	ac, err := acquireClient()
+	if _, err := Probe(); err != nil {
+		return nil, err
+	}
+	conn, err := acquireDaemonConnection()
 	if err != nil {
 		return nil, fmt.Errorf("ane daemon: %w", err)
 	}
 	c := &DaemonClient{
-		conn: objectivec.Object{ID: ac.ID},
+		conn: conn,
 	}
 	runtime.SetFinalizer(c, (*DaemonClient).Close)
 	return c, nil
+}
+
+func acquireDaemonConnection() (objectivec.Object, error) {
+	cls := appleneuralengine.GetANEDaemonConnectionClass()
+	if cls.Class() == 0 {
+		return objectivec.Object{}, fmt.Errorf("missing _ANEDaemonConnection class")
+	}
+
+	if obj := cls.UserDaemonConnection(); obj != nil && obj.GetID() != 0 {
+		o := objectivec.ObjectFromID(obj.GetID())
+		o.Retain()
+		return o, nil
+	}
+	if id := objc.SendIfResponds[objc.ID](objc.ID(cls.Class()), objc.Sel("daemonConnection")); id != 0 {
+		o := objectivec.ObjectFromID(id)
+		o.Retain()
+		return o, nil
+	}
+	if obj := cls.DaemonConnectionRestricted(); obj != nil && obj.GetID() != 0 {
+		o := objectivec.ObjectFromID(obj.GetID())
+		o.Retain()
+		return o, nil
+	}
+	return objectivec.Object{}, fmt.Errorf("could not acquire _ANEDaemonConnection")
 }
 
 func (d *DaemonClient) checkClosed() error {
@@ -61,10 +89,22 @@ func (d *DaemonClient) checkClosed() error {
 	return nil
 }
 
-// voidReply creates a VoidHandler block and waits for it to fire.
-func voidReply() (appleneuralengine.VoidHandler, <-chan struct{}) {
-	done := make(chan struct{}, 1)
-	return func() { done <- struct{}{} }, done
+func objcID(obj objectivec.IObject) objc.ID {
+	if obj == nil {
+		return 0
+	}
+	return obj.GetID()
+}
+
+func daemonNSError(op string, ok bool, errID objc.ID) error {
+	if errID != 0 {
+		nsErr := foundation.NSErrorFromID(errID)
+		return &ANEError{Op: op, Err: fmt.Errorf("%s", nsErr.LocalizedDescription())}
+	}
+	if !ok {
+		return &ANEError{Op: op, Err: fmt.Errorf("%s failed", op)}
+	}
+	return nil
 }
 
 // CompileModel requests the daemon to compile a model descriptor.
@@ -72,13 +112,14 @@ func (d *DaemonClient) CompileModel(model objectivec.IObject, opts *DaemonOption
 	if err := d.checkClosed(); err != nil {
 		return err
 	}
-	reply, done := voidReply()
-	block, cleanup := appleneuralengine.NewVoidBlock(reply)
-	defer cleanup()
+	done := make(chan error, 1)
+	block := objc.NewBlock(func(_ objc.Block, ok bool, _ objc.ID, _ objc.ID, errID objc.ID) {
+		done <- daemonNSError("daemon-compile", ok, errID)
+	})
+	defer block.Release()
 	objc.Send[struct{}](d.conn.ID, objc.Sel("compileModel:sandboxExtension:options:qos:withReply:"),
-		model, nil, nil, opts.qos(), block)
-	<-done
-	return nil
+		objcID(model), objc.ID(0), objc.ID(0), opts.qos(), objc.ID(block))
+	return <-done
 }
 
 // LoadModel requests the daemon to load a compiled model.
@@ -86,13 +127,14 @@ func (d *DaemonClient) LoadModel(model objectivec.IObject, opts *DaemonOptions) 
 	if err := d.checkClosed(); err != nil {
 		return err
 	}
-	reply, done := voidReply()
-	block, cleanup := appleneuralengine.NewVoidBlock(reply)
-	defer cleanup()
+	done := make(chan error, 1)
+	block := objc.NewBlock(func(_ objc.Block, ok bool, _ objc.ID, _ uint64, _ uint64, _ int8, _ objc.ID, errID objc.ID) {
+		done <- daemonNSError("daemon-load", ok, errID)
+	})
+	defer block.Release()
 	objc.Send[struct{}](d.conn.ID, objc.Sel("loadModel:sandboxExtension:options:qos:withReply:"),
-		model, nil, nil, opts.qos(), block)
-	<-done
-	return nil
+		objcID(model), objc.ID(0), objc.ID(0), opts.qos(), objc.ID(block))
+	return <-done
 }
 
 // CompiledModelExists checks whether a compiled model exists in the daemon cache.
@@ -100,13 +142,14 @@ func (d *DaemonClient) CompiledModelExists(identifier objectivec.IObject) error 
 	if err := d.checkClosed(); err != nil {
 		return err
 	}
-	reply, done := voidReply()
-	block, cleanup := appleneuralengine.NewVoidBlock(reply)
-	defer cleanup()
+	done := make(chan error, 1)
+	block := objc.NewBlock(func(_ objc.Block, exists bool, _ objc.ID, errID objc.ID) {
+		done <- daemonNSError("daemon-exists", exists, errID)
+	})
+	defer block.Release()
 	objc.Send[struct{}](d.conn.ID, objc.Sel("compiledModelExistsFor:withReply:"),
-		identifier, block)
-	<-done
-	return nil
+		objcID(identifier), objc.ID(block))
+	return <-done
 }
 
 // CompiledModelExistsHash checks the cache by content hash string.
@@ -114,14 +157,15 @@ func (d *DaemonClient) CompiledModelExistsHash(hash string) error {
 	if err := d.checkClosed(); err != nil {
 		return err
 	}
-	nsHash := objectivec.Object{ID: objc.String(hash)}
-	reply, done := voidReply()
-	block, cleanup := appleneuralengine.NewVoidBlock(reply)
-	defer cleanup()
+	nsHash := objc.String(hash)
+	done := make(chan error, 1)
+	block := objc.NewBlock(func(_ objc.Block, exists bool, errID objc.ID) {
+		done <- daemonNSError("daemon-exists-hash", exists, errID)
+	})
+	defer block.Release()
 	objc.Send[struct{}](d.conn.ID, objc.Sel("compiledModelExistsMatchingHash:withReply:"),
-		nsHash, block)
-	<-done
-	return nil
+		nsHash, objc.ID(block))
+	return <-done
 }
 
 // PurgeModel removes a compiled model from the daemon cache.
@@ -129,13 +173,14 @@ func (d *DaemonClient) PurgeModel(model objectivec.IObject) error {
 	if err := d.checkClosed(); err != nil {
 		return err
 	}
-	reply, done := voidReply()
-	block, cleanup := appleneuralengine.NewVoidBlock(reply)
-	defer cleanup()
+	done := make(chan error, 1)
+	block := objc.NewBlock(func(_ objc.Block, ok bool, errID objc.ID) {
+		done <- daemonNSError("daemon-purge", ok, errID)
+	})
+	defer block.Release()
 	objc.Send[struct{}](d.conn.ID, objc.Sel("purgeCompiledModel:withReply:"),
-		model, block)
-	<-done
-	return nil
+		objcID(model), objc.ID(block))
+	return <-done
 }
 
 // PurgeModelHash removes a compiled model by content hash.
@@ -143,14 +188,15 @@ func (d *DaemonClient) PurgeModelHash(hash string) error {
 	if err := d.checkClosed(); err != nil {
 		return err
 	}
-	nsHash := objectivec.Object{ID: objc.String(hash)}
-	reply, done := voidReply()
-	block, cleanup := appleneuralengine.NewVoidBlock(reply)
-	defer cleanup()
+	nsHash := objc.String(hash)
+	done := make(chan error, 1)
+	block := objc.NewBlock(func(_ objc.Block, ok bool, errID objc.ID) {
+		done <- daemonNSError("daemon-purge-hash", ok, errID)
+	})
+	defer block.Release()
 	objc.Send[struct{}](d.conn.ID, objc.Sel("purgeCompiledModelMatchingHash:withReply:"),
-		nsHash, block)
-	<-done
-	return nil
+		nsHash, objc.ID(block))
+	return <-done
 }
 
 // UnloadModel requests the daemon to unload a model from memory.
@@ -158,13 +204,14 @@ func (d *DaemonClient) UnloadModel(model objectivec.IObject, opts *DaemonOptions
 	if err := d.checkClosed(); err != nil {
 		return err
 	}
-	reply, done := voidReply()
-	block, cleanup := appleneuralengine.NewVoidBlock(reply)
-	defer cleanup()
+	done := make(chan error, 1)
+	block := objc.NewBlock(func(_ objc.Block, ok bool, errID objc.ID) {
+		done <- daemonNSError("daemon-unload", ok, errID)
+	})
+	defer block.Release()
 	objc.Send[struct{}](d.conn.ID, objc.Sel("unloadModel:options:qos:withReply:"),
-		model, nil, opts.qos(), block)
-	<-done
-	return nil
+		objcID(model), objc.ID(0), opts.qos(), objc.ID(block))
+	return <-done
 }
 
 // PrepareChainingReq sets up IOSurface chaining between models for
@@ -173,13 +220,14 @@ func (d *DaemonClient) PrepareChainingReq(model, chainingReq objectivec.IObject,
 	if err := d.checkClosed(); err != nil {
 		return err
 	}
-	reply, done := voidReply()
-	block, cleanup := appleneuralengine.NewVoidBlock(reply)
-	defer cleanup()
+	done := make(chan error, 1)
+	block := objc.NewBlock(func(_ objc.Block, ok bool, errID objc.ID) {
+		done <- daemonNSError("daemon-prepare-chaining", ok, errID)
+	})
+	defer block.Release()
 	objc.Send[struct{}](d.conn.ID, objc.Sel("prepareChainingWithModel:options:chainingReq:qos:withReply:"),
-		model, nil, chainingReq, opts.qos(), block)
-	<-done
-	return nil
+		objcID(model), objc.ID(0), objcID(chainingReq), opts.qos(), objc.ID(block))
+	return <-done
 }
 
 // Close disconnects from the daemon.
@@ -191,5 +239,9 @@ func (d *DaemonClient) Close() error {
 	}
 	d.closed = true
 	runtime.SetFinalizer(d, nil)
+	if d.conn.ID != 0 {
+		d.conn.Release()
+		d.conn = objectivec.Object{}
+	}
 	return nil
 }

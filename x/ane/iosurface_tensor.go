@@ -53,7 +53,7 @@ func NewIOSurfaceTensor(shape []int) (*IOSurfaceTensor, error) {
 
 	// Create IOSurface-backed CVPixelBuffer.
 	attrs := iosurfacePixelBufferAttrs()
-	defer corefoundation.CFRelease(corefoundation.CFTypeRef(attrs))
+	defer cfRelease(uintptr(attrs))
 
 	var pixelBuf corevideo.CVPixelBufferRef
 	status := corevideo.CVPixelBufferCreate(
@@ -74,7 +74,7 @@ func NewIOSurfaceTensor(shape []int) (*IOSurfaceTensor, error) {
 	// Verify IOSurface backing.
 	ioSurf := corevideo.CVPixelBufferGetIOSurface(pixelBuf)
 	if ioSurf == nil {
-		corefoundation.CFRelease(corefoundation.CFTypeRef(pixelBuf))
+		cfRelease(uintptr(pixelBuf))
 		return nil, fmt.Errorf("ane: pixel buffer is not IOSurface-backed for shape %v", shape)
 	}
 
@@ -92,7 +92,7 @@ func NewIOSurfaceTensor(shape []int) (*IOSurfaceTensor, error) {
 // Close releases the CVPixelBuffer and its backing IOSurface.
 func (t *IOSurfaceTensor) Close() {
 	if t.pixelBuf != 0 {
-		corefoundation.CFRelease(corefoundation.CFTypeRef(t.pixelBuf))
+		cfRelease(uintptr(t.pixelBuf))
 		t.pixelBuf = 0
 	}
 }
@@ -266,9 +266,9 @@ func (t *IOSurfaceTensor) MLFeatureValue() (coreml.MLFeatureValue, error) {
 // Useful when passing the pixel buffer to CoreML and needing to ensure it
 // survives until prediction completes.
 func (t *IOSurfaceTensor) Retain() func() {
-	corefoundation.CFRetain(corefoundation.CFTypeRef(t.pixelBuf))
+	cfRetain(uintptr(t.pixelBuf))
 	return func() {
-		corefoundation.CFRelease(corefoundation.CFTypeRef(t.pixelBuf))
+		cfRelease(uintptr(t.pixelBuf))
 	}
 }
 
@@ -292,7 +292,7 @@ func iosurfacePixelBufferAttrs() corefoundation.CFDictionaryRef {
 		nil,
 	)
 
-	corefoundation.CFRelease(corefoundation.CFTypeRef(uintptr(key)))
-	corefoundation.CFRelease(corefoundation.CFTypeRef(emptyDict))
+	cfRelease(uintptr(key))
+	cfRelease(uintptr(emptyDict))
 	return dict
 }
