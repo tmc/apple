@@ -52,6 +52,9 @@ type EvalStats struct {
 	Metrics       map[string]float64
 }
 
+// SurfaceRef is the platform IOSurface handle type (coregraphics.IOSurfaceRef on darwin).
+type SurfaceRef = coregraphics.IOSurfaceRef
+
 // Kernel adapts github.com/tmc/apple/x/ane for the local model API.
 type Kernel struct {
 	rt     *xane.Client
@@ -200,7 +203,7 @@ func (k *Kernel) NumOutputs() int {
 	return len(k.outputLayout)
 }
 
-func (k *Kernel) InputSurface(i int) coregraphics.IOSurfaceRef {
+func (k *Kernel) InputSurface(i int) SurfaceRef {
 	if k == nil || k.closed() || i < 0 || i >= len(k.inputLayout) {
 		return 0
 	}
@@ -217,7 +220,7 @@ func (k *Kernel) InputLayout(i int) xane.TensorLayout {
 	return k.inputLayout[i]
 }
 
-func (k *Kernel) OutputSurface(i int) coregraphics.IOSurfaceRef {
+func (k *Kernel) OutputSurface(i int) SurfaceRef {
 	if k == nil || k.closed() || i < 0 || i >= len(k.outputLayout) {
 		return 0
 	}

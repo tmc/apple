@@ -124,3 +124,125 @@ func TestModelBoundsChecks(t *testing.T) {
 		t.Errorf("ReadOutputFP16Channels(-1) = nil, want error")
 	}
 }
+
+func TestNewMultiSurfaceEvalPlanErrors(t *testing.T) {
+	var m Model
+	validBinding := []SurfaceBinding{{Surface: 1, SymbolIndex: 0}}
+
+	tests := []struct {
+		name    string
+		model   *Model
+		inputs  []SurfaceBinding
+		outputs []SurfaceBinding
+		cfg     MultiSurfaceEvalPlanConfig
+	}{
+		{
+			name:    "nil model",
+			model:   nil,
+			inputs:  validBinding,
+			outputs: validBinding,
+		},
+		{
+			name:    "empty inputs",
+			model:   &m,
+			inputs:  nil,
+			outputs: validBinding,
+		},
+		{
+			name:    "empty outputs",
+			model:   &m,
+			inputs:  validBinding,
+			outputs: nil,
+		},
+		{
+			name:    "signal output binding negative",
+			model:   &m,
+			inputs:  validBinding,
+			outputs: validBinding,
+			cfg: MultiSurfaceEvalPlanConfig{
+				EnableMetalSignal:   true,
+				SignalOutputBinding: -1,
+			},
+		},
+		{
+			name:    "signal output binding out of range",
+			model:   &m,
+			inputs:  validBinding,
+			outputs: validBinding,
+			cfg: MultiSurfaceEvalPlanConfig{
+				EnableMetalSignal:   true,
+				SignalOutputBinding: 1,
+			},
+		},
+		{
+			name:    "signal output binding invalid symbol index",
+			model:   &m,
+			inputs:  validBinding,
+			outputs: []SurfaceBinding{{Surface: 1, SymbolIndex: -1}},
+			cfg: MultiSurfaceEvalPlanConfig{
+				EnableMetalSignal:   true,
+				SignalOutputBinding: 0,
+			},
+		},
+		{
+			name:    "input nil surface",
+			model:   &m,
+			inputs:  []SurfaceBinding{{Surface: 0, SymbolIndex: 0}},
+			outputs: validBinding,
+		},
+		{
+			name:    "input negative symbol index",
+			model:   &m,
+			inputs:  []SurfaceBinding{{Surface: 1, SymbolIndex: -1}},
+			outputs: validBinding,
+		},
+		{
+			name:    "output nil surface",
+			model:   &m,
+			inputs:  validBinding,
+			outputs: []SurfaceBinding{{Surface: 0, SymbolIndex: 0}},
+		},
+		{
+			name:    "output negative symbol index",
+			model:   &m,
+			inputs:  validBinding,
+			outputs: []SurfaceBinding{{Surface: 1, SymbolIndex: -1}},
+		},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			plan, err := NewMultiSurfaceEvalPlan(tt.model, tt.inputs, tt.outputs, tt.cfg)
+			if err == nil {
+				plan.Close()
+				t.Fatalf("NewMultiSurfaceEvalPlan(%s) = nil error, want error", tt.name)
+			}
+		})
+	}
+
+	var nilPlan *MultiSurfaceEvalPlan
+	if err := nilPlan.Eval(); err == nil {
+		t.Errorf("nilPlan.Eval() = nil, want error")
+	}
+	if got := nilPlan.WaitEventPort(); got != 0 {
+		t.Errorf("nilPlan.WaitEventPort() = %d, want 0", got)
+	}
+	if got := nilPlan.SignalEventPort(); got != 0 {
+		t.Errorf("nilPlan.SignalEventPort() = %d, want 0", got)
+	}
+	if got := nilPlan.WaitValue(); got != 0 {
+		t.Errorf("nilPlan.WaitValue() = %d, want 0", got)
+	}
+	if got := nilPlan.SignalValue(); got != 0 {
+		t.Errorf("nilPlan.SignalValue() = %d, want 0", got)
+	}
+	if got := nilPlan.WaitEvent(); got != nil {
+		t.Errorf("nilPlan.WaitEvent() = %v, want nil", got)
+	}
+	if got := nilPlan.SignalEvent(); got != nil {
+		t.Errorf("nilPlan.SignalEvent() = %v, want nil", got)
+	}
+	if err := nilPlan.Close(); err != nil {
+		t.Errorf("nilPlan.Close() = %v, want nil", err)
+	}
+}

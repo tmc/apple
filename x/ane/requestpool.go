@@ -135,6 +135,23 @@ func NewRequestPool(m *Model, depth int) (*RequestPool, error) {
 // Every object returned in keepAlive has a +1 retain count that the caller must
 // release when the request is no longer needed.
 func createRequestFromBindingsWithSharedEvents(inputs, outputs []SurfaceBinding, procedureIndex int, sharedEvents objectivec.IObject) (appleneuralengine.ANERequest, []objectivec.IObject, error) {
+	for i, binding := range inputs {
+		if binding.Surface == 0 {
+			return appleneuralengine.ANERequest{}, nil, &ANEError{Op: "pool", Err: fmt.Errorf("input[%d] has nil IOSurface", i)}
+		}
+		if binding.SymbolIndex < 0 {
+			return appleneuralengine.ANERequest{}, nil, &ANEError{Op: "pool", Err: fmt.Errorf("input[%d] has invalid symbol index %d", i, binding.SymbolIndex)}
+		}
+	}
+	for i, binding := range outputs {
+		if binding.Surface == 0 {
+			return appleneuralengine.ANERequest{}, nil, &ANEError{Op: "pool", Err: fmt.Errorf("output[%d] has nil IOSurface", i)}
+		}
+		if binding.SymbolIndex < 0 {
+			return appleneuralengine.ANERequest{}, nil, &ANEError{Op: "pool", Err: fmt.Errorf("output[%d] has invalid symbol index %d", i, binding.SymbolIndex)}
+		}
+	}
+
 	ioClass := appleneuralengine.GetANEIOSurfaceObjectClass()
 
 	inputArr := foundation.NewNSMutableArray()
@@ -153,25 +170,13 @@ func createRequestFromBindingsWithSharedEvents(inputs, outputs []SurfaceBinding,
 		outputIdxArr.Release()
 	}()
 
-	for i, binding := range inputs {
-		if binding.Surface == 0 {
-			return appleneuralengine.ANERequest{}, nil, &ANEError{Op: "pool", Err: fmt.Errorf("input[%d] has nil IOSurface", i)}
-		}
-		if binding.SymbolIndex < 0 {
-			return appleneuralengine.ANERequest{}, nil, &ANEError{Op: "pool", Err: fmt.Errorf("input[%d] has invalid symbol index %d", i, binding.SymbolIndex)}
-		}
+	for _, binding := range inputs {
 		wrapped := ioClass.ObjectWithIOSurface(iosurface.IOSurfaceRef(binding.Surface))
 		inputArr.AddObject(wrapped)
 		inputIdxArr.AddObject(foundation.GetNSNumberClass().NumberWithInt(int32(binding.SymbolIndex)))
 	}
 
-	for i, binding := range outputs {
-		if binding.Surface == 0 {
-			return appleneuralengine.ANERequest{}, nil, &ANEError{Op: "pool", Err: fmt.Errorf("output[%d] has nil IOSurface", i)}
-		}
-		if binding.SymbolIndex < 0 {
-			return appleneuralengine.ANERequest{}, nil, &ANEError{Op: "pool", Err: fmt.Errorf("output[%d] has invalid symbol index %d", i, binding.SymbolIndex)}
-		}
+	for _, binding := range outputs {
 		wrapped := ioClass.ObjectWithIOSurface(iosurface.IOSurfaceRef(binding.Surface))
 		outputArr.AddObject(wrapped)
 		outputIdxArr.AddObject(foundation.GetNSNumberClass().NumberWithInt(int32(binding.SymbolIndex)))

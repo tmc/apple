@@ -278,15 +278,11 @@ func (t *IOSurfaceTensor) Retain() func() {
 func iosurfacePixelBufferAttrs() corefoundation.CFDictionaryRef {
 	key := cfString("IOSurfacePropertiesKey")
 	emptyDict := corefoundation.CFDictionaryCreate(0, nil, nil, 0, nil, nil)
-	// Convert CFDictionaryRef (uintptr) to unsafe.Pointer via a local,
-	// matching the pattern in surface.go's cfString/cfInt helpers.
-	emptyDictPtr := uintptr(emptyDict)
-	val := *(*unsafe.Pointer)(unsafe.Pointer(&emptyDictPtr))
 
 	dict := corefoundation.CFDictionaryCreate(
 		0,
 		unsafe.Pointer(&key),
-		unsafe.Pointer(&val),
+		unsafe.Pointer(&emptyDict),
 		1,
 		nil,
 		nil,

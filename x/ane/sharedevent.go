@@ -10,6 +10,7 @@ import (
 
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/iosurface"
+	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 	"github.com/tmc/apple/private/appleneuralengine"
 )
@@ -127,6 +128,7 @@ func (m *Model) evalWithSharedEvents(wait *SharedEvent, waitValue uint64, signal
 	m.mu.Unlock()
 
 	signalArr := foundation.NewNSMutableArray()
+	defer signalArr.Release()
 	if signal != nil {
 		symbolIndex := 0
 		if len(m.outputLayouts) > 0 && m.outputLayouts[0].SymbolIndex >= 0 {
@@ -143,6 +145,7 @@ func (m *Model) evalWithSharedEvents(wait *SharedEvent, waitValue uint64, signal
 	}
 
 	waitArr := foundation.NewNSMutableArray()
+	defer waitArr.Release()
 	var waitEvtObj objectivec.IObject
 	if wait != nil {
 		waitEvtClass := appleneuralengine.GetANESharedWaitEventClass()
@@ -163,6 +166,13 @@ func (m *Model) evalWithSharedEvents(wait *SharedEvent, waitValue uint64, signal
 	if err != nil {
 		return err
 	}
+	defer func() {
+		for _, obj := range reqObjects {
+			if obj != nil && obj.GetID() != 0 {
+				objectivec.ObjectFromID(obj.GetID()).Release()
+			}
+		}
+	}()
 	keepAlive := []objectivec.IObject{signalArr, sharedEventsObj}
 	keepAlive = append(keepAlive, reqObjects...)
 	if signal != nil {
@@ -180,6 +190,7 @@ func (m *Model) evalWithSharedEvents(wait *SharedEvent, waitValue uint64, signal
 	}()
 
 	opts := foundation.NewNSMutableDictionary()
+	defer opts.Release()
 	if cfg.DisableIOFencesUseSharedEvents {
 		opts.SetObjectForKey(
 			foundation.GetNSNumberClass().NumberWithBool(true),
@@ -216,8 +227,9 @@ func (e *SharedEvent) TimeWait(value uint64, timeout time.Duration) (bool, time.
 	return ok, time.Since(start)
 }
 
-// nsStringKey creates an NSCopying-compatible key from a string for use with NSDictionary.
+// nsStringKey creates an autoreleased NSCopying-compatible key from a string
+// for use with NSDictionary.
 func nsStringKey(s string) foundation.NSCopyingObject {
-	nsStr := foundation.NewStringWithString(s)
+	nsStr := foundation.NSStringFromID(objc.String(s))
 	return foundation.NSCopyingObject{Object: nsStr.Object}
 }

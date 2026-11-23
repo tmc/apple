@@ -7,7 +7,6 @@ import (
 	"strings"
 	"sync"
 	"time"
-	"unsafe"
 
 	"github.com/ebitengine/purego"
 
@@ -47,10 +46,21 @@ var (
 	iorChannelName         func(ch cf.CFDictionaryRef) cf.CFStringRef
 	iorChannelUnitLabel    func(ch cf.CFDictionaryRef) cf.CFStringRef
 	iorSimpleIntegerValue  func(ch cf.CFDictionaryRef, err uintptr) int64
+
+	cfReleaseFn    func(ref uintptr)
+	cfDictGetValue func(dict cf.CFDictionaryRef, key cf.CFStringRef) uintptr
 )
 
 func iorInit() error {
 	iorOnce.Do(func() {
+		cfLib, err := purego.Dlopen("/System/Library/Frameworks/CoreFoundation.framework/CoreFoundation", purego.RTLD_LAZY|purego.RTLD_GLOBAL)
+		if err != nil {
+			iorErr = fmt.Errorf("load CoreFoundation: %w", err)
+			return
+		}
+		purego.RegisterLibFunc(&cfReleaseFn, cfLib, "CFRelease")
+		purego.RegisterLibFunc(&cfDictGetValue, cfLib, "CFDictionaryGetValue")
+
 		lib, err := purego.Dlopen("/usr/lib/libIOReport.dylib", purego.RTLD_NOW|purego.RTLD_GLOBAL)
 		if err != nil {
 			iorErr = fmt.Errorf("load libIOReport: %w", err)
@@ -211,7 +221,7 @@ func (m *DRAMMeter) Stop() (DRAMBytes, time.Duration, error) {
 func accumulate(delta cf.CFDictionaryRef, b *DRAMBytes) error {
 	key := cfstr("IOReportChannels")
 	defer releaseRef(uintptr(key))
-	arr := cf.CFArrayRef(uintptr(cf.CFDictionaryGetValue(delta, cfPtr(uintptr(key)))))
+	arr := cf.CFArrayRef(cfDictGetValue(delta, key))
 	if arr == 0 {
 		return fmt.Errorf("telemetry: IOReport delta has no channels")
 	}
@@ -275,7 +285,7 @@ func DRAMChannels() ([]string, error) {
 	defer release(cf.CFDictionaryRef(channels))
 	key := cfstr("IOReportChannels")
 	defer releaseRef(uintptr(key))
-	arr := cf.CFArrayRef(uintptr(cf.CFDictionaryGetValue(cf.CFDictionaryRef(channels), cfPtr(uintptr(key)))))
+	arr := cf.CFArrayRef(cfDictGetValue(cf.CFDictionaryRef(channels), key))
 	if arr == 0 {
 		return nil, fmt.Errorf("no channel list")
 	}
@@ -309,19 +319,9 @@ func gostr(s cf.CFStringRef) string {
 	return string(buf)
 }
 
-//go:nosplit
-func cfTypeRef(ref uintptr) cf.CFTypeRef {
-	return *(*cf.CFTypeRef)(unsafe.Pointer(&ref))
-}
-
-//go:nosplit
-func cfPtr(ref uintptr) unsafe.Pointer {
-	return *(*unsafe.Pointer)(unsafe.Pointer(&ref))
-}
-
 func releaseRef(ref uintptr) {
-	if ref != 0 {
-		cf.CFRelease(cfTypeRef(ref))
+	if ref != 0 && cfReleaseFn != nil {
+		cfReleaseFn(ref)
 	}
 }
 
